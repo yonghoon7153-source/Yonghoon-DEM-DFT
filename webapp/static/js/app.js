@@ -162,6 +162,21 @@
 
   var refreshEpoch = 0;
   var allStocksReqSeq = 0;
+  var allStocksInFlightCount = 0;
+  var snapshotPromise = null;
+  var rerenderOpenCmdk = null;
+
+  function isVisibleDom(el) {
+    if (!el || !document.body || !document.body.contains(el)) return false;
+    var cur = el;
+    while (cur && cur !== document.body) {
+      if (cur.hidden) return false;
+      if (cur.style && cur.style.display === "none") return false;
+      if (cur.id === "sc-cards" && cur.classList && !cur.classList.contains("active")) return false;
+      cur = cur.parentNode;
+    }
+    return true;
+  }
 
   function extractReleaseTag(snap) {
     if (!snap || !snap.meta) return "";
@@ -200,26 +215,70 @@
 
   function ensureSnapshot() {
     if (state.snapshot) return Promise.resolve(state.snapshot);
+    if (snapshotPromise) return snapshotPromise;
     var myEpoch = refreshEpoch;
-    return fetchJson("/api/snapshot.json").then(function (d) {
+    var p = fetchJson("/api/snapshot.json").then(function (d) {
+      if (snapshotPromise === p) snapshotPromise = null;
       if (myEpoch !== refreshEpoch) return state.snapshot || d;
       state.snapshot = d;
       syncReleaseTag(d);
+      // Codex 6.3 R7 P0-2: Defensively purge any incompatible pre-snapshot caches
+      if (state.allStocks && !isPayloadTagCompatible(state.allStocksTag, state.releaseTag)) {
+        state.allStocks = null;
+        state.allStocksTag = "";
+      }
+      if (state.featuredDetails) {
+        var fks = Object.keys(state.featuredDetails);
+        for (var fi0 = 0; fi0 < fks.length; fi0++) {
+          var fv = state.featuredDetails[fks[fi0]];
+          if (fv && typeof fv === "object" && !isPayloadTagCompatible(fv.release_tag, state.releaseTag)) {
+            state.featuredDetails = null;
+            break;
+          }
+        }
+      }
+      Object.keys(state.detailShards).forEach(function (bk) {
+        var mp = state.detailShards[bk];
+        if (!mp || typeof mp !== "object") return;
+        var mks = Object.keys(mp);
+        for (var mi0 = 0; mi0 < mks.length; mi0++) {
+          var mv = mp[mks[mi0]];
+          if (mv && typeof mv === "object" && !isPayloadTagCompatible(mv.release_tag, state.releaseTag)) {
+            delete state.detailShards[bk];
+            break;
+          }
+        }
+      });
       return d;
+    }).catch(function (err) {
+      if (snapshotPromise === p) snapshotPromise = null;
+      throw err;
     });
+    snapshotPromise = p;
+    return p;
   }
 
   function ensureAllStocks(forceRefresh) {
+    // Codex 6.3 R7 P0-2: Wait for initial snapshot generation tag BEFORE requesting stocks.json so tagless old-gen payloads can never slip in!
+    if (!state.snapshot && !state.releaseTag) {
+      return ensureSnapshot().then(function () {
+        return ensureAllStocks(forceRefresh);
+      }).catch(function () {
+        return state.allStocks || [];
+      });
+    }
     if (state.allStocks && !forceRefresh && state.allStocksTag === state.releaseTag) {
       return Promise.resolve(state.allStocks);
     }
-    // Codex 6.3 R5/R6 P0-C/P0-2: Bind request sequence + generation epoch + strict expected releaseTag so delayed or tagless old-gen responses are discarded
+    // Codex 6.3 R5/R6/R7 P0-C/P0-2: Bind request sequence + generation epoch + strict expected releaseTag so delayed or tagless old-gen responses are discarded
     var mySeq = ++allStocksReqSeq;
     var myEpoch = refreshEpoch;
     var reqTag = state.releaseTag;
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
     var url = "/api/stocks.json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
+    allStocksInFlightCount += 1;
     return fetchJson(url, opts).then(function (d) {
+      allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
       if (mySeq !== allStocksReqSeq || myEpoch !== refreshEpoch) {
         return state.allStocks || [];
       }
@@ -239,15 +298,24 @@
       if (d && Array.isArray(d.items)) {
         state.allStocks = d.items;
         state.allStocksTag = d.release_tag || state.releaseTag;
+        if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
       }
       return state.allStocks || [];
     }).catch(function () {
+      allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
       // Codex 6.3 R4 P1-6: Preserve existing allStocks on 503/network failure instead of wiping to 0
       return state.allStocks || [];
     });
   }
 
   function ensureFeaturedDetails() {
+    if (!state.snapshot && !state.releaseTag) {
+      return ensureSnapshot().then(function () {
+        return ensureFeaturedDetails();
+      }).catch(function () {
+        return state.featuredDetails || {};
+      });
+    }
     if (state.featuredDetails) return Promise.resolve(state.featuredDetails);
     var reqEpoch = refreshEpoch;
     var reqTag = state.releaseTag;
@@ -271,6 +339,13 @@
   }
 
   function loadShardedDetail(code, forceRefresh) {
+    if (!state.snapshot && !state.releaseTag) {
+      return ensureSnapshot().then(function () {
+        return loadShardedDetail(code, forceRefresh);
+      }).catch(function () {
+        return null;
+      });
+    }
     var bucket = detailBucket(code);
     if (state.detailShards[bucket] && !forceRefresh) {
       var cached = state.detailShards[bucket][code] || null;
@@ -545,42 +620,50 @@
       setTimeout(focusClose, 60);
     }
 
-    // P0-7 & Codex 6.3 R2/R5/R6: Fetch lightweight ~80KB shard directly in static mode & enforce strict generation tag on ALL detail paths
-    var detailPromise = IS_STATIC
-      ? ((!forceNoStore && state.featuredDetails && state.featuredDetails[code] && isPayloadTagCompatible(state.featuredDetails[code].release_tag, state.releaseTag))
-          ? Promise.resolve(state.featuredDetails[code])
-          : loadShardedDetail(code, forceNoStore).then(function (sh) {
-              if (sh) return sh;
-              return ensureFeaturedDetails().then(function (feat) {
-                if (feat[code] && isPayloadTagCompatible(feat[code].release_tag, state.releaseTag)) return feat[code];
-                return ensureAllStocks().then(function (all) {
-                  var found = all.find(function (x) { return x.code === code; });
-                  if (!found) throw new Error("Not found");
-                  return found;
-                });
-              });
-            }))
-      : fetchJson(
-          "/api/stock/" + encodeURIComponent(code) + releaseQueryFor(state.releaseTag, forceNoStore ? Date.now() : 0),
-          forceNoStore ? { cache: "no-store" } : undefined
-        ).then(function (d) {
-          if (d && !isPayloadTagCompatible(d.release_tag, state.releaseTag)) {
-            throw new Error("stock detail generation mismatch");
-          }
-          return d;
-        }).catch(function () {
-          return loadShardedDetail(code, forceNoStore).then(function (sh) {
-            if (sh) return sh;
-            return ensureFeaturedDetails().then(function (feat) {
-              if (feat[code] && isPayloadTagCompatible(feat[code].release_tag, state.releaseTag)) return feat[code];
-              return ensureAllStocks().then(function (all) {
-                var found = all.find(function (x) { return x.code === code; });
-                if (!found) throw new Error("Not found");
-                return found;
-              });
+    // P0-7 & Codex 6.3 R2/R5/R6/R7: Always wait for initial snapshot generation tag before fetching ANY stock detail
+    var snapReady = (state.snapshot || state.releaseTag) ? Promise.resolve(state.snapshot) : ensureSnapshot();
+    var detailPromise = snapReady.then(function () {
+      if (thisDrawerReq !== drawerReqSeq || thisEpoch !== refreshEpoch) {
+        throw new Error("stale");
+      }
+      if (IS_STATIC) {
+        if (!forceNoStore && state.featuredDetails && state.featuredDetails[code] && isPayloadTagCompatible(state.featuredDetails[code].release_tag, state.releaseTag)) {
+          return state.featuredDetails[code];
+        }
+        return loadShardedDetail(code, forceNoStore).then(function (sh) {
+          if (sh) return sh;
+          return ensureFeaturedDetails().then(function (feat) {
+            if (feat[code] && isPayloadTagCompatible(feat[code].release_tag, state.releaseTag)) return feat[code];
+            return ensureAllStocks().then(function (all) {
+              var found = all.find(function (x) { return x.code === code; });
+              if (!found) throw new Error("Not found");
+              return found;
             });
           });
         });
+      }
+      return fetchJson(
+        "/api/stock/" + encodeURIComponent(code) + releaseQueryFor(state.releaseTag, forceNoStore ? Date.now() : 0),
+        forceNoStore ? { cache: "no-store" } : undefined
+      ).then(function (d) {
+        if (d && !isPayloadTagCompatible(d.release_tag, state.releaseTag)) {
+          throw new Error("stock detail generation mismatch");
+        }
+        return d;
+      }).catch(function () {
+        return loadShardedDetail(code, forceNoStore).then(function (sh) {
+          if (sh) return sh;
+          return ensureFeaturedDetails().then(function (feat) {
+            if (feat[code] && isPayloadTagCompatible(feat[code].release_tag, state.releaseTag)) return feat[code];
+            return ensureAllStocks().then(function (all) {
+              var found = all.find(function (x) { return x.code === code; });
+              if (!found) throw new Error("Not found");
+              return found;
+            });
+          });
+        });
+      });
+    });
 
     detailPromise
       .then(function (d) {
@@ -1181,8 +1264,8 @@
               return res[0];
             });
           } else {
-            // Codex 6.3 R5/R6 P0-C/P0-2 & P1-D: Stage snapshot + detail shard (+ stocks if loaded) atomically with no-store
-            // and strict generation-tag enforcement; invalidate any stale allStocks that landed mid-flight.
+            // Codex 6.3 R5/R6/R7 P0-C/P0-2/P1: Stage snapshot + detail shard + stocks (when loaded, in-flight, or cmdk open)
+            // atomically BEFORE committing or reporting success, and re-render open search results in the same generation.
             var myEpoch = ++refreshEpoch;
             var bkt = detailBucket(d.code);
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
@@ -1190,8 +1273,11 @@
               .then(function (snap) {
                 var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
                 var nextTag = extractReleaseTag(snap) || state.releaseTag;
+                var cmdkEl = document.getElementById("cmdk");
+                var cmdkOpen0 = Boolean(cmdkEl && !cmdkEl.hidden);
+                var needIdx0 = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0);
                 var pShard = fetchJson("/api/details/" + bkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" });
-                var pIdx = state.allStocks
+                var pIdx = needIdx0
                   ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
                   : Promise.resolve(null);
                 return Promise.all([pShard, pIdx]).then(function (pair) {
@@ -1201,43 +1287,44 @@
                   var fresh = map && map[d.code];
                   if (!fresh || !fresh.chart || !fresh.chart.length) return null;
                   if (!isPayloadTagCompatible(fresh.release_tag, nextTag, nextStrict)) return null;
-                  if (idxRes) {
-                    if (!Array.isArray(idxRes.items) || !isPayloadTagCompatible(idxRes.release_tag, nextTag, nextStrict)) {
-                      return null;
+                  var cmdkOpenNow = Boolean(cmdkEl && !cmdkEl.hidden);
+                  var needLateIdx = !idxRes && Boolean(
+                    (state.allStocks && state.allStocksTag !== nextTag) ||
+                    allStocksInFlightCount > 0 ||
+                    cmdkOpenNow
+                  );
+                  var pFinalIdx = needLateIdx
+                    ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
+                    : Promise.resolve(idxRes);
+                  return pFinalIdx.then(function (finalIdx) {
+                    if (myEpoch !== refreshEpoch || activeDrawerCode !== d.code) return null;
+                    if (needIdx0 || needLateIdx) {
+                      if (!finalIdx || !Array.isArray(finalIdx.items) || !isPayloadTagCompatible(finalIdx.release_tag, nextTag, nextStrict)) {
+                        return null;
+                      }
                     }
-                  }
-                  state.snapshot = snap;
-                  state.releaseTagStrict = nextStrict;
-                  if (nextTag) state.releaseTag = nextTag;
-                  var needReloadAll = false;
-                  if (idxRes && Array.isArray(idxRes.items)) {
+                    state.snapshot = snap;
+                    state.releaseTagStrict = nextStrict;
+                    if (nextTag) state.releaseTag = nextTag;
                     allStocksReqSeq += 1;
-                    state.allStocks = idxRes.items;
-                    state.allStocksTag = idxRes.release_tag || state.releaseTag;
-                  } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
-                    // An initial ensureAllStocks() completed mid-flight with an older generation -> drop & re-sync!
-                    allStocksReqSeq += 1;
-                    state.allStocks = null;
-                    state.allStocksTag = "";
-                    needReloadAll = Boolean(document.getElementById("screener-root"));
-                  } else {
-                    allStocksReqSeq += 1;
-                  }
-                  state.detailShards = {};
-                  state.detailShards[bkt] = map || {};
-                  state.featuredDetails = null;
-                  if (document.getElementById("screener-root")) {
-                    if (needReloadAll) {
-                      ensureAllStocks(true).then(function () { renderScreener(); });
-                    } else {
-                      renderScreener();
+                    if (finalIdx && Array.isArray(finalIdx.items)) {
+                      state.allStocks = finalIdx.items;
+                      state.allStocksTag = finalIdx.release_tag || state.releaseTag;
+                    } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
+                      state.allStocks = null;
+                      state.allStocksTag = "";
                     }
-                  }
-                  if (typeof onBarsUpdated === "function") {
-                    onBarsUpdated(fresh.chart, { discontinuity: Boolean(fresh.has_price_discontinuity) });
-                  }
-                  openStockDrawer(d.code, null, { forceNoStore: false });
-                  return fresh.chart;
+                    state.detailShards = {};
+                    state.detailShards[bkt] = map || {};
+                    state.featuredDetails = null;
+                    if (document.getElementById("screener-root")) renderScreener();
+                    if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
+                    if (typeof onBarsUpdated === "function") {
+                      onBarsUpdated(fresh.chart, { discontinuity: Boolean(fresh.has_price_discontinuity) });
+                    }
+                    openStockDrawer(d.code, null, { forceNoStore: false });
+                    return fresh.chart;
+                  });
                 });
               })
               .catch(function () { return null; });
@@ -1506,29 +1593,29 @@
       refBtn.classList.remove("is-spinning");
       refBtn.onclick = null;
     }
-    // Codex 6.3 R6 P2-1: Recover focus cleanly even if screener re-rendered and detached the original trigger button
+    // Codex 6.3 R6/R7 P2-1: Recover focus to the VISIBLE re-rendered button (#sc-cards on mobile card view, #sc-tbody on desktop table view)
     var closedCode = lastDrawerCode;
     var targetTrigger = null;
     if (
       lastDrawerTrigger &&
       typeof lastDrawerTrigger.focus === "function" &&
-      document.body.contains(lastDrawerTrigger) &&
-      !drawerEl.contains(lastDrawerTrigger)
+      !drawerEl.contains(lastDrawerTrigger) &&
+      isVisibleDom(lastDrawerTrigger)
     ) {
       targetTrigger = lastDrawerTrigger;
     } else if (closedCode) {
       var safeCode = String(closedCode).replace(/[^0-9A-Za-z_-]/g, "");
       if (safeCode) {
         var prefSel = state.viewMode === "card"
-          ? '#screener-cards [data-stock-btn="' + safeCode + '"]'
-          : '#screener-tbody [data-stock-btn="' + safeCode + '"]';
+          ? '#sc-cards [data-stock-btn="' + safeCode + '"]'
+          : '#sc-tbody [data-stock-btn="' + safeCode + '"]';
         var prefBtn = document.querySelector(prefSel);
-        if (prefBtn && !drawerEl.contains(prefBtn)) {
+        if (prefBtn && !drawerEl.contains(prefBtn) && isVisibleDom(prefBtn)) {
           targetTrigger = prefBtn;
         } else {
           var candBtns = document.querySelectorAll('[data-stock-btn="' + safeCode + '"], [data-open-code="' + safeCode + '"]');
           for (var fi = 0; fi < candBtns.length; fi++) {
-            if (!drawerEl.contains(candBtns[fi])) {
+            if (!drawerEl.contains(candBtns[fi]) && isVisibleDom(candBtns[fi])) {
               targetTrigger = candBtns[fi];
               break;
             }
@@ -1538,7 +1625,7 @@
     }
     if (!targetTrigger) {
       var fbBtn = document.getElementById("public-refresh-btn") || document.querySelector("main button, main a[href]");
-      if (fbBtn && !drawerEl.contains(fbBtn)) targetTrigger = fbBtn;
+      if (fbBtn && !drawerEl.contains(fbBtn) && isVisibleDom(fbBtn)) targetTrigger = fbBtn;
     }
     if (targetTrigger && typeof targetTrigger.focus === "function") {
       try { targetTrigger.focus(); } catch (e) {}
@@ -2403,13 +2490,21 @@
       box.hidden = false;
       qInput.value = "";
       qInput.focus();
-      Promise.all([
-        state.palette ? Promise.resolve(state.palette) : fetchJson("/api/palette.json").then(function (d) { state.palette = d.items || []; return state.palette; }),
-        ensureAllStocks(),
-      ]).then(function () { renderCmdk(""); });
+      ensureSnapshot().catch(function () { return null; }).then(function () {
+        return Promise.all([
+          state.palette ? Promise.resolve(state.palette) : fetchJson("/api/palette.json" + releaseQuery(0)).then(function (d) { state.palette = d.items || []; return state.palette; }).catch(function () { return state.palette || []; }),
+          ensureAllStocks(),
+        ]);
+      }).then(function () {
+        if (!box.hidden) renderCmdk(qInput.value);
+      });
     }
 
     function closeCmdk() { box.hidden = true; }
+
+    rerenderOpenCmdk = function () {
+      if (!box.hidden) renderCmdk(qInput.value);
+    };
 
     function renderCmdk(query) {
       var q = query.trim().toLowerCase();
@@ -2804,7 +2899,9 @@
             .then(function (snap) {
               var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
               var nextTag = extractReleaseTag(snap) || state.releaseTag;
-              var needAll = Boolean(state.allStocks) || state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
+              var cmdkEl = document.getElementById("cmdk");
+              var cmdkOpen0 = Boolean(cmdkEl && !cmdkEl.hidden);
+              var needAll = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0) || state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
               var drawerOpen = Boolean(drawerEl && drawerEl.classList.contains("open") && activeDrawerCode);
               var openCode = drawerOpen ? activeDrawerCode : null;
               var openBkt = (openCode && IS_STATIC) ? detailBucket(openCode) : null;
@@ -2832,37 +2929,44 @@
                 if (myEpoch !== refreshEpoch) return null;
                 var idxData = pair[0];
                 var shardMap = pair[1];
-                state.snapshot = snap;
-                state.releaseTagStrict = nextStrict;
-                if (nextTag) state.releaseTag = nextTag;
-                var needReloadAll = false;
-                if (idxData) {
+                var cmdkOpenNow = Boolean(cmdkEl && !cmdkEl.hidden);
+                var needLateIdx = !idxData && Boolean(
+                  (state.allStocks && state.allStocksTag !== nextTag) ||
+                  allStocksInFlightCount > 0 ||
+                  cmdkOpenNow
+                );
+                var pFinalIdx = needLateIdx
+                  ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idx2) {
+                      if (!idx2 || !Array.isArray(idx2.items) || !isPayloadTagCompatible(idx2.release_tag, nextTag, nextStrict)) {
+                        throw new Error("stocks late generation mismatch");
+                      }
+                      return idx2;
+                    })
+                  : Promise.resolve(idxData);
+                return pFinalIdx.then(function (finalIdx) {
+                  if (myEpoch !== refreshEpoch) return null;
+                  state.snapshot = snap;
+                  state.releaseTagStrict = nextStrict;
+                  if (nextTag) state.releaseTag = nextTag;
                   allStocksReqSeq += 1;
-                  state.allStocks = idxData.items;
-                  state.allStocksTag = idxData.release_tag || state.releaseTag;
-                } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
-                  allStocksReqSeq += 1;
-                  state.allStocks = null;
-                  state.allStocksTag = "";
-                  needReloadAll = Boolean(document.getElementById("screener-root"));
-                } else {
-                  allStocksReqSeq += 1;
-                }
-                state.detailShards = {};
-                if (openBkt && shardMap) state.detailShards[openBkt] = shardMap;
-                state.featuredDetails = null;
-                if (document.getElementById("screener-root")) {
-                  if (needReloadAll) {
-                    ensureAllStocks(true).then(function () { renderScreener(); });
-                  } else {
-                    renderScreener();
+                  if (finalIdx) {
+                    state.allStocks = finalIdx.items;
+                    state.allStocksTag = finalIdx.release_tag || state.releaseTag;
+                  } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
+                    state.allStocks = null;
+                    state.allStocksTag = "";
                   }
-                }
-                if (drawerEl && drawerEl.classList.contains("open") && activeDrawerCode) {
-                  var hasStagedShard = Boolean(openBkt && activeDrawerCode === openCode && state.detailShards[openBkt]);
-                  openStockDrawer(activeDrawerCode, null, { forceNoStore: !hasStagedShard });
-                }
-                return snap;
+                  state.detailShards = {};
+                  if (openBkt && shardMap) state.detailShards[openBkt] = shardMap;
+                  state.featuredDetails = null;
+                  if (document.getElementById("screener-root")) renderScreener();
+                  if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
+                  if (drawerEl && drawerEl.classList.contains("open") && activeDrawerCode) {
+                    var hasStagedShard = Boolean(openBkt && activeDrawerCode === openCode && state.detailShards[openBkt]);
+                    openStockDrawer(activeDrawerCode, null, { forceNoStore: !hasStagedShard });
+                  }
+                  return snap;
+                });
               });
             })
             .catch(function () { return null; });

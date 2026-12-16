@@ -517,18 +517,26 @@ def collect_ohlcv_incremental(
                     if old_cnt > 0:
                         prev_map = short_prior_closes.get(code_k) or prior_closes.get(code_k) or {}
                         overlap_found = False
+                        last_overlap_td = ""
+                        shifted_ratios: list[float] = []
                         for r_tup in rows:
                             td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
                             old_cl = prev_map.get(td_r, 0)
                             if old_cl > 0 and cl_r > 0 and td_r < today_iso:
                                 overlap_found = True
-                                if abs(cl_r - old_cl) / old_cl >= 0.12:
+                                if td_r > last_overlap_td:
+                                    last_overlap_td = td_r
+                                # Codex 6.3 R7 P0-1: Past completed trading days NEVER shift by >=2% unless adjusted
+                                # (catches 0.9x, 0.95x, 0.8x, 0.2x partial or full adjustments on ALL history lengths!)
+                                if abs(cl_r - old_cl) / old_cl >= 0.02:
                                     rebased = True
                                     verify_pts[td_r] = cl_r
-                                    if det_ratio is None:
-                                        det_ratio = cl_r / old_cl
-                                    if not ratio_before or td_r > ratio_before:
-                                        ratio_before = td_r
+                                    shifted_ratios.append(cl_r / old_cl)
+                        if shifted_ratios:
+                            shifted_ratios.sort()
+                            det_ratio = shifted_ratios[len(shifted_ratios) // 2]
+                            # Verify EVERY overlapping historical bar (< today_iso), not just bars before the last shifted bar!
+                            ratio_before = last_overlap_td
                         # Unconditional gap check (handles 51+, 90+, 365+ day trading halts without 50-day window blindspot)
                         if not rebased and not overlap_found and code_k in latest_prior_closes:
                             prev_td_last, boundary_old = latest_prior_closes[code_k]

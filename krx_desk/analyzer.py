@@ -430,6 +430,17 @@ def analyze_ohlcv_series(
     if chart_series and official_chg_1d is not None:
         chart_series[-1]["chg"] = chg_1d
 
+    # Codex 6.3 R7 P2-2: Null out top-level scalar MA5/MA20/MA60 whenever their rolling window crosses a discontinuity
+    if last_disc_idx > 0:
+        post_disc_bars = n - last_disc_idx
+        out_ma5 = round(ma5, 1) if post_disc_bars >= 5 else None
+        out_ma20 = round(ma20, 1) if post_disc_bars >= 20 else None
+        out_ma60 = round(ma60, 1) if (not has_price_discontinuity and post_disc_bars >= 60) else None
+    else:
+        out_ma5 = round(ma5, 1)
+        out_ma20 = round(ma20, 1)
+        out_ma60 = round(ma60, 1)
+
     return {
         "as_of": dates[-1],
         "first_date": dates[0],
@@ -449,9 +460,9 @@ def analyze_ohlcv_series(
         "dd_6m": dd_6m,
         "dd_3m": dd_3m,
         "dd_1m": dd_1m,
-        "ma5": round(ma5, 1),
-        "ma20": round(ma20, 1),
-        "ma60": round(ma60, 1),
+        "ma5": out_ma5,
+        "ma20": out_ma20,
+        "ma60": out_ma60,
         "rsi14": out_rsi14,
         "vol_ratio": vol_ratio,
         "avg_tval20": int(avg_tval20),

@@ -1211,3 +1211,69 @@ def test_codex63_r6_short_history_rebase_tagless_promotion_499_guard_and_ma_seed
             assert "m60" not in bw
         else:
             assert bw["m60"] == 4695.0
+
+
+def test_codex63_r7_09x_partial_rebase_and_top_level_ma_null(tmp_path, monkeypatch):
+    """gpt-6.3-astra R7 회귀: 0.9배·0.95배 중간 100봉 부분 조정 차단(P0-1), 정상 전체 0.9배 조정 승인(IPO 급등 이력 포함),
+    상세 최상위 ma5/ma20/ma60 경계 혼합 null 처리(P2-2)."""
+    from datetime import date, timedelta
+    from krx_desk import collector, db
+
+    re_db = tmp_path / "r7_09x.db"
+    db.init_db(re_db)
+    end_d = date.today() - timedelta(days=2)
+    base_199 = end_d - timedelta(days=198)
+    # Include a pre-existing legitimate IPO debut +60% jump on bar 1 so normal 0.9x full adjustment MUST still succeed!
+    hist_199 = []
+    for i in range(199):
+        px = 30000 if i == 0 else 50000
+        hist_199.append(("0193M0", (base_199 + timedelta(days=i)).strftime("%Y-%m-%d"), px, px + 500, px - 500, px, 100000))
+    db.upsert_ohlcv_batch(hist_199, db_path=re_db)
+
+    # 1) 0.9x and 0.95x mixed middle-100 unadjusted responses MUST both be rejected & preserve DB 100%
+    for mult in (0.9, 0.95):
+        def _fake_mixed(code, count=1260, _m=mult):
+            out = []
+            for idx_r, r in enumerate(hist_199):
+                if 50 <= idx_r < 150:
+                    out.append(r)  # unadjusted middle 100 bars!
+                else:
+                    sc = int(round(r[5] * _m))
+                    out.append((code, r[1], sc, sc + 200, max(1, sc - 200), sc, r[6]))
+            return out
+
+        monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_mixed)
+        res_m = collector.collect_ohlcv_incremental(["0193M0"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+        assert res_m["succeeded"] == 0 and res_m["failed"] == 1 and "0193M0" in res_m["rebase_failed"]
+        with db.get_conn(re_db) as conn:
+            assert tuple(conn.execute("SELECT COUNT(*), MAX(close) FROM daily_ohlcv WHERE code='0193M0'").fetchone()) == (199, 50000)
+
+    # 2) Clean full 0.9x adjustment (even with pre-existing +60% bar-1 jump!) MUST succeed cleanly
+    next_td = (end_d + timedelta(days=1)).strftime("%Y-%m-%d")
+
+    def _fake_clean_09(code, count=1260):
+        out = []
+        for r in hist_199:
+            sc = int(round(r[5] * 0.9))
+            out.append((code, r[1], sc, sc + 200, max(1, sc - 200), sc, r[6]))
+        out.append((code, next_td, 45000, 45200, 44800, 45000, 100000))
+        return out
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_clean_09)
+    res_ok = collector.collect_ohlcv_incremental(["0193M0"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert res_ok["succeeded"] == 1 and res_ok["failed"] == 0
+    with db.get_conn(re_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MIN(close), MAX(close) FROM daily_ohlcv WHERE code='0193M0'").fetchone()) == (200, 27000, 45000)
+
+    # 3) P2-2: Top-level scalar ma5/ma20/ma60 MUST be None whenever their rolling window crosses a discontinuity
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    c_d = c.copy()
+    c_d[-3] = 599.0
+    c_d[-2:] = 4695.0  # 2 bars post-jump (<5, <20, <60) -> all three scalar MAs None!
+    res_2 = analyze_ohlcv_series(dates, c_d, c_d, c_d, c_d, v, official_chg_1d=0.0)
+    assert res_2["ma5"] is None and res_2["ma20"] is None and res_2["ma60"] is None
+    c_d10 = c.copy()
+    c_d10[-11] = 599.0
+    c_d10[-10:] = 4695.0  # 10 bars post-jump (>=5, <20, <60) -> ma5 valid 4695.0, ma20/ma60 None!
+    res_10 = analyze_ohlcv_series(dates, c_d10, c_d10, c_d10, c_d10, v, official_chg_1d=0.0)
+    assert res_10["ma5"] == 4695.0 and res_10["ma20"] is None and res_10["ma60"] is None

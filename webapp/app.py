@@ -787,13 +787,27 @@ def api_stock_detail(code: str):
     shard = C.load_detail_shard(f"{acc:02d}", release_tag=r_tag)
     if code in shard:
         return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]) if is_loopback else shard[code])
+    # Codex 6.3 R7 P0-2: Never serve unpromoted live SQLite prices disguised under a promoted release!
+    # If the stock exists in the active/requested release's stocks_index (meaning its detail shard is missing or corrupt),
+    # return HTTP 503 instead of mixing unpromoted DB prices into the promoted generation.
+    idx_payload = C.load_stocks_index(release_tag=r_tag)
+    idx_codes = {
+        str(it.get("code", ""))
+        for it in (idx_payload.get("items") or [])
+        if isinstance(it, dict) and it.get("code")
+    }
+    if code in idx_codes:
+        return jsonify({"error": "release-shard-unavailable", "code": code}), 503
+    if r_tag:
+        # Explicit release tag requested for a code absent from that release's index
+        rel_dir = C.resolve_release_dir_for_tag(r_tag)
+        if not (rel_dir / "details" / f"{acc:02d}.json").exists():
+            return jsonify({"error": "release-shard-unavailable", "code": code}), 503
+        abort(404)
     if DB_PATH.exists():
         from krx_desk import analyzer  # Lazy import
         detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
         if detail:
-            active_tag = str((C.load_snapshot().get("meta") or {}).get("release_tag") or "").strip()
-            if active_tag and not detail.get("release_tag"):
-                detail["release_tag"] = active_tag
             return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
     abort(404)
 

@@ -438,3 +438,11 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     assert res_trav["release_tag"] == "run99_20261216143500"  # Unsafe tag falls back safely to active release
     sh_98 = client.get("/api/details/00.json?r=run98_20261216141000").get_json()
     assert sh_98["009310"]["rebound_score"] == 0
+
+    # Codex 6.3 R7 P0-2: Missing or corrupt shard for a stock present in promoted stocks_index MUST return 503 (NEVER live DB price under active release_tag!)
+    (r99 / "details" / "00.json").unlink()
+    r_missing = client.get("/api/stock/009310")
+    assert r_missing.status_code == 503
+    (r99 / "details" / "00.json").write_text("{CORRUPT JSON", encoding="utf-8")
+    r_corrupt = client.get("/api/stock/009310")
+    assert r_corrupt.status_code == 503
