@@ -116,17 +116,23 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     c3 = roe is not None and roe >= 5.0
     c3_detail = f"ROE {roe:.1f}% (기준 ≥ 5%){period_tag}" if roe is not None else "ROE 정보 부족"
 
-    # 4. 재무 건전성 & 적정 밸류 (부채비율 <= 200% AND (PBR <= 3.5 OR 0 < PER <= 25))
+    # 4. 재무 건전성 & 적정 밸류 (0 <= 부채비율 <= 200% AND (PBR <= 3.5 OR 0 < PER <= 25))
+    # Codex 6.3 P1: 음수 부채비율(자본잠식)은 안정 통과 불가!
     per_valid = per if (per is not None and per > 0) else None
     pbr_valid = pbr if (pbr is not None and pbr > 0) else None
-    debt_ok = (debt is not None and debt <= 200.0)
+    debt_negative = bool(debt is not None and debt < 0)
+    debt_ok = (debt is not None and 0.0 <= debt <= 200.0)
     val_ok = (pbr_valid is not None and pbr_valid <= 3.5) or (per_valid is not None and per_valid <= 25.0)
-    if debt is None:
+    if debt_negative:
+        c4 = False
+    elif debt is None:
         c4 = (pbr_valid is not None and pbr_valid <= 2.5) and (per_valid is not None and per_valid <= 20.0)
     else:
         c4 = bool(debt_ok and val_ok)
     parts4 = []
-    if debt is not None:
+    if debt_negative:
+        parts4.append(f"부채비율 {debt:.0f}% (⚠ 자본잠식 주의)")
+    elif debt is not None:
         parts4.append(f"부채비율 {debt:.0f}%")
     else:
         parts4.append("부채비율 N/A")
@@ -168,14 +174,29 @@ def analyze_ohlcv_series(
     prev_close = float(closes[-2])
     chg_1d = round(((close_now - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0
 
-    # 1-week (5 trading days) return
+    # 1-week (5 trading days) return (keep raw float for strict threshold checks before rounding)
     idx_1w = max(0, n - 6)
     c_1w = float(closes[idx_1w])
-    ret_1w = round(((close_now - c_1w) / c_1w) * 100.0, 1) if c_1w > 0 else 0.0
+    ret_1w_raw = ((close_now - c_1w) / c_1w) * 100.0 if c_1w > 0 else 0.0
+    ret_1w = round(ret_1w_raw, 1)
 
     # 3-day return for sharp-spike detection
     c_3d = float(closes[max(0, n - 4)])
-    ret_3d = ((close_now - c_3d) / c_3d) * 100.0 if c_3d > 0 else 0.0
+    ret_3d_raw = ((close_now - c_3d) / c_3d) * 100.0 if c_3d > 0 else 0.0
+    ret_3d = round(ret_3d_raw, 1)
+
+    # Codex 6.3 P0-A: Detect unadjusted corporate-action / post-halt price discontinuity
+    # (KRX daily price limit is ±30%; a single-day jump > 35% or drop < -35% in the recent 5 bars
+    # indicates consolidation/reverse-split/resumption like 루멘스바이오스 +683.8%)
+    has_price_discontinuity = False
+    for k_i in range(max(1, n - 5), n):
+        pc = float(closes[k_i - 1])
+        cc = float(closes[k_i])
+        if pc > 0:
+            day_r = ((cc - pc) / pc) * 100.0
+            if day_r > 35.0 or day_r < -35.0:
+                has_price_discontinuity = True
+                break
 
     # High drawdowns (5Y, 1Y, 6M, 3M, 1M)
     dd_5y = _drawdown_pct(close_now, highs, 1250)
@@ -260,7 +281,10 @@ def analyze_ohlcv_series(
     ]
     rebound_score = sum(1 for c in rebound_checks if c["passed"])
 
-    is_surge = bool(ret_1w >= SURGE_1W_PCT or ret_3d >= 12.0)
+    is_surge_1w = bool((not has_price_discontinuity) and ret_1w_raw >= SURGE_1W_PCT)
+    is_surge_3d = bool((not has_price_discontinuity) and ret_3d_raw >= 12.0)
+    is_surge = bool(is_surge_1w or is_surge_3d)
+    surge_reason = "1w" if is_surge_1w else ("3d" if is_surge_3d else "")
     is_weak = bool(rebound_score <= 2 and dd_3m <= -15.0)
 
     # Compact last 60-day chart points for slide-over drawer
@@ -295,6 +319,8 @@ def analyze_ohlcv_series(
         "close": int(close_now),
         "change_1d": chg_1d,
         "ret_1w": ret_1w,
+        "ret_1w_raw": ret_1w_raw,
+        "ret_3d": ret_3d,
         "dd_5y": dd_5y,
         "dd_1y": dd_1y,
         "dd_6m": dd_6m,
@@ -314,13 +340,15 @@ def analyze_ohlcv_series(
         "rebound_checks": rebound_checks,
         "is_confirmed": rebound_score == 5,
         "is_surge": is_surge,
+        "surge_reason": surge_reason,
+        "has_price_discontinuity": has_price_discontinuity,
         "is_weak": is_weak,
         "higher_low_ok": higher_low_ok,
         "chart": chart_series,
     }
 
 
-_DETAIL_ONLY_KEYS = frozenset({"chart", "profile", "fin_statement"})
+_DETAIL_ONLY_KEYS = frozenset({"chart", "profile", "fin_statement", "ret_1w_raw"})
 
 
 def _compact_tab_row(item: dict[str, Any]) -> dict[str, Any]:
@@ -345,9 +373,10 @@ def _parse_profile_row(prof: dict[str, Any] | None) -> dict[str, Any] | None:
         try:
             parsed_lv = json.loads(raw_lv)
             if isinstance(parsed_lv, dict):
-                live_val = {str(k): str(v) for k, v in parsed_lv.items() if v}
+                live_val = {str(k): str(v) for k, v in parsed_lv.items() if v is not None and str(v).strip() != ""}
         except Exception:
             live_val = {}
+    val_ts_raw = str(prof.get("val_updated_at") or "").strip().replace("T", " ")
     out = {
         "raw_industry": str(prof.get("raw_industry") or "").strip(),
         "products": str(prof.get("products") or "").strip(),
@@ -357,8 +386,9 @@ def _parse_profile_row(prof: dict[str, Any] | None) -> dict[str, Any] | None:
         "region": str(prof.get("region") or "").strip(),
         "overview": overview,
         "live_val": live_val,
+        "val_as_of": val_ts_raw[:16] if len(val_ts_raw) >= 16 else val_ts_raw[:10],
     }
-    if not any(out.values()):
+    if not any(v for k, v in out.items() if k != "val_as_of"):
         return None
     return out
 
@@ -447,12 +477,20 @@ def run_full_analysis(
 
         is_etf = bool(sym["is_etf"]) or sym["market"] == "ETF"
         fin = fin_rows.get(code)
+        has_fin_data = bool(
+            fin
+            and any(
+                fin.get(k) is not None
+                for k in ("op_income", "net_income", "revenue_yoy", "roe", "debt_ratio", "per", "pbr")
+            )
+        )
+        fin_for_score = fin if has_fin_data else None
         prof_parsed = None if is_etf else _parse_profile_row(prof_rows.get(code))
         fin_statement = None if is_etf else _parse_statement_row(fin)
-        fin_score, fin_checks = score_financials(fin, is_etf=is_etf)
-        fin_status = "na_etf" if is_etf else ("collected" if fin else "uncollected")
-        fin_period = str(fin.get("fin_period") or "").strip() if fin else ""
-        fin_basis = (str(fin.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if fin else ""
+        fin_score, fin_checks = score_financials(fin_for_score, is_etf=is_etf)
+        fin_status = "na_etf" if is_etf else ("collected" if has_fin_data else "uncollected")
+        fin_period = str(fin.get("fin_period") or "").strip() if has_fin_data else ""
+        fin_basis = (str(fin.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if has_fin_data else ""
         op_declined = bool(
             fin
             and fin.get("op_income") is not None
@@ -466,6 +504,26 @@ def run_full_analysis(
             and fin["revenue_yoy"] > 0
         )
 
+        # Codex 6.3 P0-A: Reconcile daily % change with official KRX marketValue change_pct!
+        # Naver fchart historical bars use KRX+Nextrade integrated 20:00 closes, which can reverse daily sign
+        # vs official KRX regular-session reference close (and distort post-consolidation resumptions like +683%).
+        sym_close = int(sym.get("close") or 0)
+        sym_chg = sym.get("change_pct")
+        disp_chg_1d = tech["change_1d"]
+        if (
+            sym_close > 0
+            and sym_chg is not None
+            and abs(sym_close - tech["close"]) / max(1, tech["close"]) <= 0.02
+        ):
+            disp_chg_1d = round(float(sym_chg), 2)
+
+        disp_ret_1w = tech["ret_1w"]
+        disp_ret_1w_raw = tech["ret_1w_raw"]
+        if tech.get("has_price_discontinuity"):
+            # Unadjusted consolidation/split jump in 5-day window: cap to official daily % if post-halt, never fake +684%
+            disp_ret_1w = round(float(disp_chg_1d), 1)
+            disp_ret_1w_raw = float(disp_chg_1d)
+
         item = {
             "code": code,
             "name": sym["name"],
@@ -476,8 +534,11 @@ def run_full_analysis(
             "is_spac": _is_spac_or_preferred(sym["name"], code),
             "market_cap": int(sym["market_cap"] or 0),
             "close": tech["close"],
-            "change_1d": tech["change_1d"],
-            "ret_1w": tech["ret_1w"],
+            "change_1d": disp_chg_1d,
+            "ret_1w": disp_ret_1w,
+            "ret_1w_raw": disp_ret_1w_raw,
+            "ret_3d": tech["ret_3d"],
+            "has_price_discontinuity": tech.get("has_price_discontinuity", False),
             "dd_5y": tech["dd_5y"],
             "dd_1y": tech["dd_1y"],
             "dd_6m": tech["dd_6m"],
@@ -515,6 +576,7 @@ def run_full_analysis(
             "rebound_checks": tech["rebound_checks"],
             "is_confirmed": tech["is_confirmed"],
             "is_surge": tech["is_surge"],
+            "surge_reason": tech["surge_reason"],
             "is_weak": tech["is_weak"],
             "is_low_liquidity": tech["is_low_liquidity"],
             "higher_low_ok": tech["higher_low_ok"],
@@ -534,10 +596,14 @@ def run_full_analysis(
 
     as_of_date = latest_trade_date or datetime.now().strftime("%Y-%m-%d")
 
-    # Eligible corporate stocks for core rebound screener (liquid, non-ETF, non-SPAC/preferred)
+    # Codex 6.3 P0-B: Flag stale symbols whose last OHLCV date lags behind latest_trade_date (e.g. delisted/halted)
+    for x in analyzed_all:
+        x["is_stale"] = bool(as_of_date and x.get("as_of") != as_of_date)
+
+    # Eligible corporate stocks for core rebound/surge screeners (fresh trading day, liquid, non-ETF, non-SPAC/preferred)
     corp_stocks = [
         x for x in analyzed_all
-        if not x["is_etf"] and not x["is_spac"] and x["avg_tval20"] >= MIN_AVG_TRADING_VALUE_KRW
+        if not x["is_etf"] and not x["is_spac"] and not x["is_stale"] and x["avg_tval20"] >= MIN_AVG_TRADING_VALUE_KRW
     ]
 
     # ── TAB 1: TOP 30 (낙폭과대 + 반등 >= 3/5, 재무 4/4 우선 -> 반등 5/5 우선) ──
@@ -709,26 +775,31 @@ def run_full_analysis(
     fin3_rebound5 = sum(1 for x in corp_stocks if x["fin_score"] >= 3 and x["rebound_score"] == 5)
     fin4_rebound5_exact = sum(1 for x in corp_stocks if x["fin_score"] == 4 and x["rebound_score"] == 5)
     etf_rebound = sorted(
-        [x for x in analyzed_all if x["is_etf"] and x["rebound_score"] >= 4 and x["avg_tval20"] >= 500_000_000],
+        [x for x in analyzed_all if x["is_etf"] and not x["is_stale"] and x["rebound_score"] >= 4 and x["avg_tval20"] >= 500_000_000],
         key=lambda x: (x["rebound_score"], x["avg_tval20"]),
         reverse=True,
     )[:20]
 
-    # ── TAB 5: 최근 1주 급등주 (20일 중앙 거래대금 5억↑·주가 1,000원↑ 유동성 통과 법인주 중 1주 +15%↑, 10개 미만 시 +10% 완화) ──
+    # ── TAB 5: 최근 1주 급등주 (20일 중앙 거래대금 5억↑·주가 1,000원↑ 유동성 통과·당일 정상거래 법인주 중 1주 +15%↑) ──
+    # Codex P0-2 & 6.3 P1: 전체 급등 후보를 누락 없이 보존해 홈 거래대금 TOP 10·업종 칩 건수·스크리너 모집단을 100% 일치시킴.
     top30_delta = {x["code"]: x.get("delta_badge", "—") for x in top30}
-    liquid_surge_base = [x for x in corp_stocks if not x["is_low_liquidity"]]
-    surge_pool = [x for x in liquid_surge_base if x["ret_1w"] >= SURGE_1W_PCT]
+    liquid_surge_base = [
+        x for x in corp_stocks
+        if not x["is_low_liquidity"] and not x.get("has_price_discontinuity")
+    ]
+    surge_pool = [x for x in liquid_surge_base if x.get("ret_1w_raw", x["ret_1w"]) >= SURGE_1W_PCT]
     surge_threshold = SURGE_1W_PCT
     if len(surge_pool) < 10:
-        surge_pool = [x for x in liquid_surge_base if x["ret_1w"] >= 10.0]
+        surge_pool = [x for x in liquid_surge_base if x.get("ret_1w_raw", x["ret_1w"]) >= 10.0]
         surge_threshold = 10.0
     surge_pool.sort(
-        key=lambda x: (x["ret_1w"], x["median_tval20"], x["avg_tval20"]),
+        key=lambda x: (x.get("ret_1w_raw", x["ret_1w"]), x["median_tval20"], x["avg_tval20"]),
         reverse=True,
     )
     weekly_surge: list[dict[str, Any]] = []
-    for idx, x in enumerate(surge_pool[:60], start=1):
+    for idx, x in enumerate(surge_pool, start=1):
         row = _compact_tab_row(x)
+        row.pop("ret_1w_raw", None)
         row["rank"] = idx
         row["median_tval20_eok"] = round(x["median_tval20"] / 100_000_000, 1)
         row["ma20_gap_pct"] = round(((x["close"] / x["ma20"]) - 1.0) * 100.0, 1) if x.get("ma20") else 0.0
@@ -794,6 +865,8 @@ def run_full_analysis(
             "is_surge": x["is_surge"],
             "is_weak": x["is_weak"],
             "is_low_liquidity": x["is_low_liquidity"],
+            "is_stale": x.get("is_stale", False),
+            "as_of": x.get("as_of", ""),
             "rsi14": x["rsi14"],
             "vol_ratio": x["vol_ratio"],
             "market_cap_eok": round(x["market_cap"] / 100_000_000),
@@ -908,12 +981,20 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
 
     is_etf = bool(sym["is_etf"]) or sym["market"] == "ETF"
     fin_dict = dict(fin) if fin else None
+    has_fin_data = bool(
+        fin_dict
+        and any(
+            fin_dict.get(k) is not None
+            for k in ("op_income", "net_income", "revenue_yoy", "roe", "debt_ratio", "per", "pbr")
+        )
+    )
+    fin_for_score = fin_dict if has_fin_data else None
     prof_parsed = None if is_etf else _parse_profile_row(dict(prof) if prof else None)
     fin_statement = None if is_etf else _parse_statement_row(fin_dict)
-    fin_score, fin_checks = score_financials(fin_dict, is_etf=is_etf)
-    fin_status = "na_etf" if is_etf else ("collected" if fin_dict else "uncollected")
-    fin_period = str(fin_dict.get("fin_period") or "").strip() if fin_dict else ""
-    fin_basis = (str(fin_dict.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if fin_dict else ""
+    fin_score, fin_checks = score_financials(fin_for_score, is_etf=is_etf)
+    fin_status = "na_etf" if is_etf else ("collected" if has_fin_data else "uncollected")
+    fin_period = str(fin_dict.get("fin_period") or "").strip() if has_fin_data else ""
+    fin_basis = (str(fin_dict.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if has_fin_data else ""
     op_declined = bool(
         fin_dict
         and fin_dict.get("op_income") is not None
@@ -926,6 +1007,12 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         and fin_dict.get("revenue_yoy") is not None
         and fin_dict["revenue_yoy"] > 0
     )
+    sym_close = int(sym["close"] or 0)
+    sym_chg = sym["change_pct"]
+    disp_chg_1d = tech["change_1d"]
+    if sym_close > 0 and sym_chg is not None and abs(sym_close - tech["close"]) / max(1, tech["close"]) <= 0.02:
+        disp_chg_1d = round(float(sym_chg), 2)
+    disp_ret_1w = round(float(disp_chg_1d), 1) if tech.get("has_price_discontinuity") else tech["ret_1w"]
     return {
         "code": sym["code"],
         "name": sym["name"],
@@ -935,8 +1022,10 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         "is_etf": is_etf,
         "market_cap": int(sym["market_cap"] or 0),
         "close": tech["close"],
-        "change_1d": tech["change_1d"],
-        "ret_1w": tech["ret_1w"],
+        "change_1d": disp_chg_1d,
+        "ret_1w": disp_ret_1w,
+        "ret_3d": tech["ret_3d"],
+        "has_price_discontinuity": tech.get("has_price_discontinuity", False),
         "dd_5y": tech["dd_5y"],
         "dd_1y": tech["dd_1y"],
         "dd_6m": tech["dd_6m"],
@@ -974,6 +1063,7 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         "rebound_checks": tech["rebound_checks"],
         "is_confirmed": tech["is_confirmed"],
         "is_surge": tech["is_surge"],
+        "surge_reason": tech["surge_reason"],
         "is_weak": tech["is_weak"],
         "is_low_liquidity": tech["is_low_liquidity"],
         "higher_low_ok": tech["higher_low_ok"],

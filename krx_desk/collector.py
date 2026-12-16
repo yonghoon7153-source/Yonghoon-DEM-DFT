@@ -158,6 +158,33 @@ def simplify_sector(raw_industry: str, name: str = "", is_etf: bool = False) -> 
     return "기타 제조·서비스"
 
 
+def normalize_homepage_url(raw: str) -> str:
+    """KRX KIND 홈페이지 문자열을 안전하게 정규화·검증한다 (중복 스킴·공백·잘못된 호스트 차단)."""
+    from urllib.parse import urlparse
+
+    s = str(raw or "").strip()
+    if not s or s.lower() in ("nan", "none", "-", "http://", "https://"):
+        return ""
+    if any(ch.isspace() for ch in s):
+        return ""
+    # Collapse broken duplicated schemes such as "http://https://www.doosanenerbility.com/kr"
+    s = re.sub(r"^(?:https?://)+", lambda m: "https://" if "https://" in m.group(0).lower() else "http://", s, flags=re.I)
+    if not re.match(r"^https?://", s, re.I):
+        s = "https://" + s
+    try:
+        parsed = urlparse(s)
+    except Exception:
+        return ""
+    host = (parsed.hostname or "").strip().lower()
+    if parsed.scheme not in ("http", "https") or not host or "." not in host:
+        return ""
+    if host in ("http", "https") or not re.match(r"^[a-z0-9.-]+$", host):
+        return ""
+    if host.startswith(".") or host.endswith(".") or ".." in host:
+        return ""
+    return s
+
+
 def fetch_kind_sectors() -> dict[str, dict[str, str]]:
     """KRX KIND 공식 상장법인 목록에서 종목코드별 업종·주요제품·시장구분 수집 (1회 요청)."""
     url = "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"
@@ -185,9 +212,7 @@ def fetch_kind_sectors() -> dict[str, dict[str, str]]:
             name = _clean_cell(row.get("회사명"))
             listing_date = _clean_cell(row.get("상장일"))[:10]
             ceo = _clean_cell(row.get("대표자명"))
-            hp = _clean_cell(row.get("홈페이지"))
-            if hp and not re.match(r"^https?://", hp, re.I):
-                hp = f"https://{hp}" if "." in hp and " " not in hp else ""
+            hp = normalize_homepage_url(_clean_cell(row.get("홈페이지")))
             region = _clean_cell(row.get("지역"))
             mapping[code] = {
                 "code": code,
@@ -557,10 +582,29 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
             if not cols or not row_list:
                 return None
 
-            # P1-7: Strictly prefer confirmed actual annual columns (isConsensus == 'N')
-            # and record fiscal period + actual/estimate basis explicitly instead of silently mixing.
-            actual_cols = [c for c in cols if c.get("isConsensus") == "N" and c.get("key")]
-            all_cols = [c for c in cols if c.get("key")]
+            by_title: dict[str, dict[str, Any]] = {}
+            for row in row_list:
+                t = str(row.get("title", "")).strip()
+                by_title[t] = row.get("columns") or {}
+
+            def get_val(title: str, key: str | None) -> float | None:
+                if not key:
+                    return None
+                cell = by_title.get(title, {}).get(key)
+                if isinstance(cell, dict):
+                    return _parse_num(cell.get("value"))
+                return _parse_num(cell)
+
+            def _col_has_data(col_key: str) -> bool:
+                return any(
+                    get_val(t, col_key) is not None
+                    for t in ("매출액", "영업이익", "당기순이익", "ROE", "부채비율")
+                )
+
+            # P1-7 & Codex P1-2: Strictly prefer confirmed actual annual columns that actually have financial data;
+            # never mark a completely blank future consensus column (e.g. 2027.12 all null) as collected 0/4!
+            actual_cols = [c for c in cols if c.get("isConsensus") == "N" and c.get("key") and _col_has_data(c["key"])]
+            all_cols = [c for c in cols if c.get("key") and _col_has_data(c["key"])]
             if actual_cols:
                 use_cols = actual_cols
                 fin_basis = "확정"
@@ -575,19 +619,6 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
             latest_key = latest_col["key"]
             fin_period = str(latest_col.get("title") or latest_key).strip()
             prev_key = use_keys[-2] if len(use_keys) >= 2 else None
-
-            by_title: dict[str, dict[str, Any]] = {}
-            for row in row_list:
-                t = str(row.get("title", "")).strip()
-                by_title[t] = row.get("columns") or {}
-
-            def get_val(title: str, key: str | None) -> float | None:
-                if not key:
-                    return None
-                cell = by_title.get(title, {}).get(key)
-                if isinstance(cell, dict):
-                    return _parse_num(cell.get("value"))
-                return _parse_num(cell)
 
             rev_curr = get_val("매출액", latest_key)
             rev_prev = get_val("매출액", prev_key)
@@ -633,6 +664,10 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
             except Exception:
                 pass
 
+            div_y = get_val("시가배당률", latest_key)
+            if div_y is None:
+                div_y = get_val("배당수익률", latest_key)
+
             return {
                 "code": code,
                 "per": per,
@@ -643,7 +678,7 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
                 "op_income": int(round(op_curr)) if op_curr is not None else None,
                 "op_income_prev": int(round(op_prev)) if op_prev is not None else None,
                 "net_income": int(round(net_curr)) if net_curr is not None else None,
-                "div_yield": get_val("시가배당률", latest_key) or get_val("배당수익률", latest_key),
+                "div_yield": div_y,
                 "fin_period": fin_period,
                 "fin_basis": fin_basis,
                 "statement_json": json.dumps(stmt, ensure_ascii=False) if stmt else "",
@@ -694,8 +729,11 @@ def fetch_company_overview_and_valuation(code: str) -> dict[str, Any] | None:
             for ti in j.get("totalInfos") or []:
                 k = keep_keys.get(str(ti.get("code") or ""))
                 val = str(ti.get("value") or "").strip()
-                if k and val and val not in ("-", "N/A", "0.00배", "0.00%"):
-                    live_val[k] = val
+                if not k or not val or val in ("-", "N/A"):
+                    continue
+                if k in ("per", "pbr") and val in ("0.00배", "0배"):
+                    continue
+                live_val[k] = val
     except Exception:
         pass
 
@@ -707,11 +745,16 @@ def fetch_company_overview_and_valuation(code: str) -> dict[str, Any] | None:
 def collect_company_profiles_smart(
     target_codes: list[str],
     max_age_days: int = 30,
+    val_max_age_days: int = 1,
     workers: int = 16,
     db_path=DB_PATH,
 ) -> dict[str, int]:
-    """우선순위 종목의 WiseReport 기업개요 + 현재 밸류에이션을 30일 캐시 기반으로 증분 수집."""
-    fresh = db.get_fresh_profile_codes(max_age_days=max_age_days, db_path=db_path)
+    """우선순위 종목의 WiseReport 기업개요(30일) + 현재 밸류에이션(1일)을 독립 캐시 시각 기준으로 증분 수집."""
+    fresh = db.get_fresh_profile_codes(
+        max_age_days=max_age_days,
+        val_max_age_days=val_max_age_days,
+        db_path=db_path,
+    )
     todo = [c for c in target_codes if c not in fresh]
     logger.info("기업개요 수집 대상: %d개 (캐시 스킵 %d개)", len(todo), len(target_codes) - len(todo))
     if not todo:
@@ -1178,32 +1221,43 @@ def fetch_stock_recent_news(code: str, limit: int = 5, name: str = "") -> list[d
     if items or not name or len(name.strip()) < 2:
         return items
 
-    # Fallback: Google News KR RSS for newly listed or thinly tagged stocks
+    # Fallback: Google News KR RSS for newly listed or thinly tagged stocks (strictly recent <= 45d)
     try:
         from email.utils import parsedate_to_datetime
         from urllib.parse import quote
 
-        q = quote(f'"{name.strip()}" (주가 OR 주식 OR 실적 OR 상장)')
+        q = quote(f'"{name.strip()}" (주가 OR 주식 OR 실적 OR 상장) when:30d')
         rss_url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
         rr = _session().get(rss_url, timeout=8)
         if rr.status_code != 200:
             return []
         root = ET.fromstring(rr.text)
-        for el in root.findall(".//item")[:limit]:
+        now_kst = datetime.now(KST)
+        cutoff = now_kst - timedelta(days=45)
+        future_cap = now_kst + timedelta(hours=6)
+        for el in root.findall(".//item")[: limit * 3]:
             raw_t = html.unescape((el.findtext("title") or "").strip())
             press = html.unescape((el.findtext("source") or "Google 뉴스").strip())
             if press and raw_t.endswith(f" - {press}"):
                 raw_t = raw_t[: -(len(press) + 3)].strip()
             link = (el.findtext("link") or "").strip()
             pub_raw = (el.findtext("pubDate") or "").strip()
-            pub_fmt = pub_raw
+            if not pub_raw:
+                continue
             try:
                 dt = parsedate_to_datetime(pub_raw)
-                pub_fmt = dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                dt_kst = dt.astimezone(KST)
+                if dt_kst < cutoff or dt_kst > future_cap:
+                    continue
+                pub_fmt = dt_kst.strftime("%Y-%m-%d %H:%M")
             except Exception:
-                pass
+                continue
             if raw_t and link.startswith(("http://", "https://")):
                 items.append({"title": raw_t, "press": press, "published": pub_fmt, "url": link})
+            if len(items) >= limit:
+                break
         return items[:limit]
     except Exception:
         return []

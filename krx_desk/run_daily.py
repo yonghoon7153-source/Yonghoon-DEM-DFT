@@ -444,6 +444,7 @@ def run_pipeline(
         (stage_dir / "briefing.json").write_text(
             json.dumps(briefing, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
+            newline="\n",
         )
 
         # P0-3: Validate & promote full release atomically to data/latest/ (commits rankings only after validation)

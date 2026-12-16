@@ -280,3 +280,201 @@ def test_company_profile_and_financial_statement_wired(tmp_path):
     snap = run_full_analysis(db_path=db_file, write_outputs=False, commit_rankings=False)
     assert snap["tabs"]["top100"][0]["products"] == "AI 관제 인프라, AI 관제 플랫폼 등"
     assert "fin_statement" not in snap["tabs"]["top100"][0]  # keep snapshot.json lean
+
+
+def test_codex_review_p0_p1_backend_regressions(tmp_path):
+    """Codex CLI P0/P1 회귀: URL 정규화, KIND 독립 캐시 시각, 부분 재무 병합, 빈 연간 평가제외, 61번째 급등 유동성 포함, 반올림 전 임계."""
+    import json
+    from krx_desk import collector, db
+    from krx_desk.analyzer import get_stock_detail_from_db, run_full_analysis
+
+    # 1) Homepage URL normalization (두산에너빌리티 중복 스킴 등)
+    assert collector.normalize_homepage_url("http://https://www.doosanenerbility.com/kr") == "https://www.doosanenerbility.com/kr"
+    assert collector.normalize_homepage_url("www.ahnlab.com") == "https://www.ahnlab.com"
+    assert collector.normalize_homepage_url("http://bad host.com") == ""
+    assert collector.normalize_homepage_url("http://") == ""
+
+    # 2) KIND refresh must NOT poison overview_updated_at / val_updated_at freshness
+    db_file = tmp_path / "codex_reg.db"
+    db.init_db(db_file)
+    db.upsert_company_profiles([{
+        "code": "053800",
+        "products": "구제품",
+        "overview": ["기존 개요"],
+        "live_val": {"per": "10배"},
+        "overview_updated_at": "2000-01-01T00:00:00",
+        "val_updated_at": "2000-01-01T00:00:00",
+    }], db_path=db_file)
+    assert "053800" not in db.get_fresh_profile_codes(max_age_days=30, val_max_age_days=1, db_path=db_file)
+    # KIND-only update bumps updated_at but NOT overview_updated_at/val_updated_at
+    db.upsert_company_profiles([{"code": "053800", "products": "바이러스백신 프로그램"}], db_path=db_file)
+    assert "053800" not in db.get_fresh_profile_codes(max_age_days=30, val_max_age_days=1, db_path=db_file)
+
+    # 3) Partial financial update preserves existing quarter block & same-period fields without leaking across periods
+    full_stmt = {
+        "annual": {"cols": [{"key": "202512", "title": "2025.12", "est": False}], "rows": {"매출액": [100]}},
+        "quarter": {"cols": [{"key": "202609", "title": "2026.09", "est": False}], "rows": {"매출액": [30]}},
+    }
+    db.upsert_financials([{
+        "code": "053800", "per": 12.3, "roe": 14.7, "op_income": 333, "net_income": 515,
+        "fin_period": "2025.12", "fin_basis": "확정", "statement_json": json.dumps(full_stmt, ensure_ascii=False),
+    }], db_path=db_file)
+    # Quarter fails -> incoming statement has only annual, per=None on same period
+    ann_only = {"annual": {"cols": [{"key": "202512", "title": "2025.12", "est": False}], "rows": {"매출액": [101]}}}
+    db.upsert_financials([{
+        "code": "053800", "per": None, "roe": 14.7, "op_income": 333, "net_income": 515,
+        "fin_period": "2025.12", "fin_basis": "확정", "statement_json": json.dumps(ann_only, ensure_ascii=False),
+    }], db_path=db_file)
+    with db.get_conn(db_file) as conn:
+        row = dict(conn.execute("SELECT * FROM financials WHERE code='053800'").fetchone())
+    merged_st = json.loads(row["statement_json"])
+    assert "quarter" in merged_st and merged_st["annual"]["rows"]["매출액"] == [101]
+    assert row["per"] == 12.3  # preserved on same fiscal period
+
+    # 4) Empty annual row (all metrics None) must stay uncollected, NOT bogus 0/4 collected
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    with db.get_conn(db_file) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?)",
+            ("0220W0", "빈재무홀딩스", "KOSPI", "금융·증권·지주", 200_000_000_000, 0, "2026-12-16T09:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("0220W0", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))],
+        )
+    db.upsert_financials([{"code": "0220W0", "fin_period": "2027.12", "fin_basis": "추정"}], db_path=db_file)
+    det_empty = get_stock_detail_from_db("0220W0", db_path=db_file)
+    assert det_empty is not None and det_empty["fin_status"] == "uncollected"
+
+    # 5) Raw unrounded ret_1w (+9.989%) must NOT pass >= 10.0% fallback threshold, AND 65-item surge pool keeps liquidity leader #65!
+    with db.get_conn(db_file) as conn:
+        # Insert 64 surging stocks (+20%..+50%) with normal volume + 1 stock at +16% with huge volume (rank #65 by ret_1w, #1 by tval)
+        for idx in range(65):
+            code = f"90{idx:04d}"
+            mult = 1.16 if idx == 64 else (1.20 + idx * 0.005)
+            vscale = 50.0 if idx == 64 else 2.0
+            c2 = c.copy()
+            c2[-5:] = c2[-6] * np.linspace(1.0 + (mult - 1.0) * 0.2, mult, 5)
+            conn.execute(
+                "INSERT INTO symbols(code, name, market, sector, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?)",
+                (code, f"급등주{idx}", "KOSDAQ", "소프트웨어·AI", 300_000_000_000, 0, "2026-12-16T09:00:00"),
+            )
+            conn.executemany(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                [(code, dates[i], float(c2[i] * 0.995), float(c2[i] * 1.01), float(c2[i] * 0.99), float(c2[i]), int(v[i] * vscale)) for i in range(len(dates))],
+            )
+        # Also insert +9.989% stock (rounds to 10.0, must NOT pass 15% or 10% raw!)
+        c_edge = c.copy()
+        c_edge[-6] = 9110.0
+        c_edge[-5:] = np.linspace(9300.0, 10020.0, 5)  # +9.98902%
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?)",
+            ("999999", "경계주", "KOSDAQ", "소프트웨어·AI", 200_000_000_000, 0, "2026-12-16T09:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("999999", dates[i], float(c_edge[i]), float(c_edge[i]), float(c_edge[i]), float(c_edge[i]), 500_000) for i in range(len(dates))],
+        )
+    snap2 = run_full_analysis(db_path=db_file, write_outputs=False, commit_rankings=False)
+    ws_codes = [x["code"] for x in snap2["tabs"]["weekly_surge"]]
+    assert "900064" in ws_codes  # 65th by ret_1w, #1 by liquidity MUST be preserved!
+    assert "999999" not in ws_codes
+    assert len(ws_codes) == snap2["meta"]["weekly_surge_count"] == 65
+
+
+def test_codex63_p0_p1_regressions(tmp_path):
+    """gpt-6.3-astra P0-A/B/C 및 P1 회귀: KRX 공식 등락률 정합·±35% 급변동 차단·구일자 종목 제외·확정/추정 분리·자본잠식 경고·0% 보존."""
+    from krx_desk import db
+    from krx_desk.analyzer import get_stock_detail_from_db, run_full_analysis
+
+    # P1: 음수 부채비율(자본잠식, EDGC -295.39%)은 안정·밸류 불합격 및 경고 문구 포함
+    sc_imp, chks_imp = score_financials(
+        {"op_income": 10, "op_income_prev": 5, "net_income": 10, "revenue_yoy": 10.0, "roe": 12.0, "debt_ratio": -295.39, "per": 0.61, "pbr": 1.2},
+        is_etf=False,
+    )
+    health_imp = [c for c in chks_imp if c["key"] == "health"][0]
+    assert health_imp["passed"] is False
+    assert "자본잠식" in health_imp["detail"]
+    assert sc_imp == 3
+
+    db_file = tmp_path / "codex63.db"
+    db.init_db(db_file)
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+
+    # P0-C: 2025.12 추정 PER/ROE가 적자 전환된 2025.12 확정 행으로 절대 승격되지 않아야 함
+    db.upsert_financials([{
+        "code": "111111", "per": 12.3, "pbr": 1.5, "roe": 11.5, "debt_ratio": 80.0,
+        "op_income": 50, "net_income": 40, "fin_period": "2025.12", "fin_basis": "추정",
+    }], db_path=db_file)
+    db.upsert_financials([{
+        "code": "111111", "per": None, "pbr": 1.4, "roe": None, "debt_ratio": 120.0,
+        "op_income": -120, "net_income": -150, "div_yield": 0.0, "fin_period": "2025.12", "fin_basis": "확정",
+    }], db_path=db_file)
+    with db.get_conn(db_file) as conn:
+        frow = dict(conn.execute("SELECT * FROM financials WHERE code='111111'").fetchone())
+    assert frow["fin_basis"] == "확정"
+    assert frow["per"] is None
+    assert frow["roe"] is None
+    assert frow["div_yield"] == 0.0
+    sc_loss, _ = score_financials(frow, is_etf=False)
+    assert sc_loss == 1  # only debt_ratio/pbr passes; NEVER promoted PER/ROE!
+
+    with db.get_conn(db_file) as conn:
+        # 1) RFHIC case: fchart prev close higher than today (-1.13%), but official KRX change_pct is +0.25%
+        c_rf = c.copy()
+        c_rf[-2] = 79700.0
+        c_rf[-1] = 78800.0
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("218410", "RFHIC", "KOSDAQ", "통신·미디어·엔터", 78800, 0.25, 2_000_000_000_000, 0, "2026-12-16T10:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("218410", dates[i], float(c_rf[i]), float(c_rf[i] * 1.01), float(c_rf[i] * 0.99), float(c_rf[i]), 500_000) for i in range(len(dates))],
+        )
+
+        # 2) 루멘스바이오스 case: unadjusted +683.8% single-day jump in recent 5 bars -> excluded from weekly_surge, ret_1w capped to official %
+        c_jump = c.copy()
+        c_jump[-2] = 600.0
+        c_jump[-1] = 4700.0  # +683.33% unadjusted jump
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("038060", "루멘스바이오스", "KOSDAQ", "반도체", 4700, 29.88, 150_000_000_000, 0, "2026-12-16T10:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("038060", dates[i], float(c_jump[i]), float(c_jump[i] * 1.01), float(c_jump[i] * 0.99), float(c_jump[i]), 500_000) for i in range(len(dates))],
+        )
+
+        # 3) 티엘엔지니어링 case: stale last OHLCV date (lags latest_trade_date) with +200% surge -> excluded from weekly_surge/top100, flagged is_stale
+        stale_n = len(dates) - 8
+        c_stale = c[:stale_n].copy()
+        c_stale[-5:] = c_stale[-6] * np.linspace(1.4, 3.0, 5)
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("413300", "티엘엔지니어링", "KOSDAQ", "기계·전력장비", int(c_stale[-1]), 0.0, 100_000_000_000, 0, "2026-12-16T10:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("413300", dates[i], float(c_stale[i]), float(c_stale[i] * 1.01), float(c_stale[i] * 0.99), float(c_stale[i]), 500_000) for i in range(stale_n)],
+        )
+
+    out_dir = tmp_path / "out"
+    snap = run_full_analysis(db_path=db_file, write_outputs=True, output_dir=out_dir, commit_rankings=False)
+    ws_codes = {x["code"] for x in snap["tabs"]["weekly_surge"]}
+    assert "038060" not in ws_codes  # price discontinuity excluded from weekly_surge
+    assert "413300" not in ws_codes  # stale stock excluded from weekly_surge
+    assert "413300" not in {x["code"] for x in snap["tabs"]["top100"]}
+
+    import json
+    idx_items = {x["code"]: x for x in json.loads((out_dir / "stocks_index.json").read_text(encoding="utf-8"))["items"]}
+    assert idx_items["218410"]["change_1d"] == 0.25
+    assert idx_items["038060"]["change_1d"] == 29.88
+    assert idx_items["038060"]["ret_1w"] == 29.9
+    assert idx_items["413300"]["is_stale"] is True
+    assert idx_items["218410"]["is_stale"] is False
+
+    det_rf = get_stock_detail_from_db("218410", db_path=db_file)
+    assert det_rf is not None and det_rf["change_1d"] == 0.25
+    det_jump = get_stock_detail_from_db("038060", db_path=db_file)
+    assert det_jump is not None and det_jump["ret_1w"] == 29.9 and det_jump["has_price_discontinuity"] is True

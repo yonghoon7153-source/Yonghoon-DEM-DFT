@@ -573,8 +573,79 @@ def api_live_macro():
     return jsonify(data)
 
 
+_enrich_locks_guard = threading.Lock()
+_enrich_locks: dict[str, threading.Lock] = {}
+_enrich_neg_cache: dict[tuple[str, str], float] = {}
+
+
+def _get_enrich_lock(code: str) -> threading.Lock:
+    with _enrich_locks_guard:
+        lk = _enrich_locks.get(code)
+        if lk is None:
+            lk = threading.Lock()
+            _enrich_locks[code] = lk
+        return lk
+
+
+def _apply_fin_and_prof_to_detail(detail: dict[str, Any], fin_row: dict[str, Any] | None, prof_row: dict[str, Any] | None) -> dict[str, Any]:
+    """SQLite 최신 재무/프로필 행을 상세 응답에 반영하며 점수·체크·기간·상태를 일관되게 재계산."""
+    from krx_desk import analyzer  # Lazy import
+
+    out = dict(detail)
+    if fin_row:
+        has_fin_data = any(
+            fin_row.get(k) is not None
+            for k in ("op_income", "net_income", "revenue_yoy", "roe", "debt_ratio", "per", "pbr")
+        )
+        fin_for_score = fin_row if has_fin_data else None
+        fin_score, fin_checks = analyzer.score_financials(fin_for_score, is_etf=False)
+        fin_period = str(fin_row.get("fin_period") or "").strip() if has_fin_data else ""
+        fin_basis = (str(fin_row.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if has_fin_data else ""
+        op_declined = bool(
+            fin_row.get("op_income") is not None
+            and fin_row.get("op_income_prev") is not None
+            and fin_row["op_income"] < fin_row["op_income_prev"]
+        )
+        rev_up_op_down = bool(
+            op_declined and fin_row.get("revenue_yoy") is not None and fin_row["revenue_yoy"] > 0
+        )
+        out["fin_score"] = fin_score
+        out["fin_status"] = "collected" if has_fin_data else "uncollected"
+        out["fin_period"] = fin_period
+        out["fin_basis"] = fin_basis
+        out["op_profit_declined"] = op_declined
+        out["rev_up_op_down"] = rev_up_op_down
+        out["fin_checks"] = fin_checks
+        out["fin_metrics"] = {
+            "per": (fin_row.get("per") if fin_row.get("per") and fin_row.get("per") > 0 else None),
+            "pbr": (fin_row.get("pbr") if fin_row.get("pbr") and fin_row.get("pbr") > 0 else None),
+            "roe": fin_row.get("roe"),
+            "debt_ratio": fin_row.get("debt_ratio"),
+            "revenue_yoy": fin_row.get("revenue_yoy"),
+            "op_income": fin_row.get("op_income"),
+            "op_income_prev": fin_row.get("op_income_prev"),
+            "net_income": fin_row.get("net_income"),
+            "div_yield": fin_row.get("div_yield"),
+            "fin_period": fin_period,
+            "fin_basis": fin_basis,
+        }
+        parsed_stmt = analyzer._parse_statement_row(fin_row)
+        if parsed_stmt:
+            out["fin_statement"] = parsed_stmt
+    if prof_row:
+        parsed_prof = analyzer._parse_profile_row(prof_row)
+        if parsed_prof:
+            merged_prof = dict(out.get("profile") or {})
+            for k, v in parsed_prof.items():
+                if v:
+                    merged_prof[k] = v
+            out["profile"] = merged_prof
+            out["products"] = analyzer._short_products(merged_prof) or out.get("products", "")
+    return out
+
+
 def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[str, Any]:
-    """로컬 호스트 서버 전용: 미수집 롱테일 종목 클릭 시 기업개요·요약재무제표를 즉석 보강하고 SQLite에 캐시."""
+    """로컬 호스트 서버 전용: DB 캐시를 우선 반영하고, 미수집 시 종목별 락으로 중복 없이 즉석 보강."""
     if app.config.get("STATIC_FREEZE") or detail.get("is_etf") or not DB_PATH.exists():
         return detail
     prof = detail.get("profile") or {}
@@ -583,29 +654,53 @@ def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[s
     if not need_stmt and not need_ov:
         return detail
     try:
+        import time as _t
         from krx_desk import collector, db  # Lazy import
 
-        out = dict(detail)
-        if need_stmt:
-            fin_res = collector.fetch_stock_financials_naver(code)
-            if fin_res:
-                db.upsert_financials([fin_res], db_path=DB_PATH)
-                if fin_res.get("statement_json"):
-                    try:
-                        out["fin_statement"] = json.loads(fin_res["statement_json"])
-                    except Exception:
-                        pass
-        if need_ov:
-            ov_res = collector.fetch_company_overview_and_valuation(code)
-            if ov_res:
-                db.upsert_company_profiles([ov_res], db_path=DB_PATH)
-                merged_prof = dict(prof)
-                if ov_res.get("overview"):
-                    merged_prof["overview"] = ov_res["overview"]
-                if ov_res.get("live_val"):
-                    merged_prof["live_val"] = ov_res["live_val"]
-                out["profile"] = merged_prof
-        return out
+        lk = _get_enrich_lock(code)
+        with lk:
+            with db.get_conn(DB_PATH) as conn:
+                fin_r = conn.execute("SELECT * FROM financials WHERE code = ?", (code,)).fetchone()
+                try:
+                    prof_r = conn.execute("SELECT * FROM company_profiles WHERE code = ?", (code,)).fetchone()
+                except Exception:
+                    prof_r = None
+            fin_dict = dict(fin_r) if fin_r else None
+            prof_dict = dict(prof_r) if prof_r else None
+
+            out = _apply_fin_and_prof_to_detail(detail, fin_dict, prof_dict)
+            now_t = _t.time()
+            still_need_stmt = not out.get("fin_statement")
+            still_need_ov = not (out.get("profile") or {}).get("overview")
+            updated_fin = False
+            updated_prof = False
+
+            if still_need_stmt and (now_t - _enrich_neg_cache.get((code, "fin"), 0.0)) > 600.0:
+                fin_res = collector.fetch_stock_financials_naver(code)
+                if fin_res:
+                    db.upsert_financials([fin_res], db_path=DB_PATH)
+                    updated_fin = True
+                if not (fin_res and fin_res.get("statement_json")):
+                    _enrich_neg_cache[(code, "fin")] = now_t
+
+            if still_need_ov and (now_t - _enrich_neg_cache.get((code, "ov"), 0.0)) > 600.0:
+                ov_res = collector.fetch_company_overview_and_valuation(code)
+                if ov_res:
+                    db.upsert_company_profiles([ov_res], db_path=DB_PATH)
+                    updated_prof = True
+                if not (ov_res and ov_res.get("overview")):
+                    _enrich_neg_cache[(code, "ov")] = now_t
+
+            if updated_fin or updated_prof:
+                with db.get_conn(DB_PATH) as conn:
+                    if updated_fin:
+                        fin_r2 = conn.execute("SELECT * FROM financials WHERE code = ?", (code,)).fetchone()
+                        fin_dict = dict(fin_r2) if fin_r2 else fin_dict
+                    if updated_prof:
+                        prof_r2 = conn.execute("SELECT * FROM company_profiles WHERE code = ?", (code,)).fetchone()
+                        prof_dict = dict(prof_r2) if prof_r2 else prof_dict
+                out = _apply_fin_and_prof_to_detail(detail, fin_dict, prof_dict)
+            return out
     except Exception:
         return detail
 
@@ -614,21 +709,22 @@ def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[s
 def api_stock_detail(code: str):
     """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트·기업개요·요약재무제표 반환."""
     code = code.strip()
-    if not code or len(code) > 12:
+    if not code or not re.match(r"^[0-9A-Za-z]{4,12}$", code):
         abort(400)
+    is_loopback = (request.remote_addr or "") in ("127.0.0.1", "::1", "")
     featured = C.load_featured_details()
     if code in featured:
-        return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]))
+        return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]) if is_loopback else featured[code])
     # Fast sharded lookup before SQLite
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
     shard = C.load_detail_shard(f"{acc:02d}")
     if code in shard:
-        return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]))
+        return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]) if is_loopback else shard[code])
     if DB_PATH.exists():
         from krx_desk import analyzer  # Lazy import
         detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
         if detail:
-            return jsonify(_maybe_enrich_stock_detail_live(code, detail))
+            return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
     abort(404)
 
 
@@ -658,15 +754,26 @@ def api_stock_chart(code: str):
 def api_stock_news(code: str):
     if app.config.get("STATIC_FREEZE"):
         return jsonify({"items": []})
-    from krx_desk import collector  # Lazy import
     c = code.strip()
+    if not c or not re.match(r"^[0-9A-Za-z]{4,12}$", c):
+        abort(400)
+    if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
+        return jsonify({"items": []})
+    from krx_desk import collector  # Lazy import
     stock_name = ""
     featured = C.load_featured_details()
     if c in featured:
         stock_name = str(featured[c].get("name") or "")
     if not stock_name:
-        for it in C.load_stocks_index():
-            if it.get("code") == c:
+        acc = sum((i + 1) * ord(ch) for i, ch in enumerate(c)) % 64
+        shard = C.load_detail_shard(f"{acc:02d}")
+        if c in shard:
+            stock_name = str(shard[c].get("name") or "")
+    if not stock_name:
+        idx_payload = C.load_stocks_index()
+        idx_items = idx_payload.get("items", []) if isinstance(idx_payload, dict) else (idx_payload or [])
+        for it in idx_items:
+            if isinstance(it, dict) and it.get("code") == c:
                 stock_name = str(it.get("name") or "")
                 break
     return jsonify({"items": collector.fetch_stock_recent_news(c, limit=5, name=stock_name)})

@@ -250,7 +250,7 @@
     <a href="/screener?tab=surge" class="kpi-card kpi-link">
       <div class="kpi-label">🔥 단기 급등 주의</div>
       <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
-      <div class="kpi-note">1주 +15% 이상 급등 — 추격 매수 주의</div>
+      <div class="kpi-note">1주 +15%↑·3일 급등 전체 · 유동성 통과 1주 급등 {{ S.meta.get('weekly_surge_count', 0) | fmt_int }}종목 →</div>
     </a>
   </section>
 </details>

@@ -234,6 +234,10 @@ def test_weekly_surge_ui_and_csp_clean():
         "drawer-briefing-match",
         "drawer-company-sec",
         "drawer-fin-stmt-sec",
+        "drawer-fin-tip",
+        "drawer-fin-gloss-btn",
+        "FIN_TERM_GUIDE",
+        "normalizeHttpUrl",
         "fin-stmt-tbl",
         "data-fin-period",
         "st-prod",
@@ -242,3 +246,112 @@ def test_weekly_surge_ui_and_csp_clean():
         "median_tval20_eok",
     ):
         assert token in app_js
+
+
+def test_non_featured_stock_news_route_no_500_and_live_enrich_reuses_cache(monkeypatch, tmp_path):
+    """Codex P0-3 & P0-5: 비대표 종목 뉴스 API는 500 없이 정상 응답하고, 즉석 보강은 점수·상태를 갱신하며 재클릭 시 DB 캐시를 재사용."""
+    import json
+    from krx_desk import collector, db
+
+    # 1) Non-featured stock news route must iterate stocks_index['items'] cleanly (never HTTP 500!)
+    seen_calls = []
+
+    def _fake_news(code, limit=5, name=""):
+        seen_calls.append((code, name))
+        return [{"title": f"{name} 실적 공시", "press": "테스트", "published": "2026-12-16 10:00", "url": "https://example.com/1"}]
+
+    monkeypatch.setattr(collector, "fetch_stock_recent_news", _fake_news)
+    client = web_app.app.test_client()
+    r = client.get("/api/stock/012200/news")
+    assert r.status_code == 200
+    body = r.get_json()
+    assert len(body["items"]) == 1
+    assert seen_calls and seen_calls[0][0] == "012200" and seen_calls[0][1] != ""
+
+    # 2) Live enrich updates fin_status/fin_score/fin_statement on 1st call and hits SQLite cache on 2nd call
+    db_file = tmp_path / "enrich.db"
+    db.init_db(db_file)
+    monkeypatch.setattr(web_app, "DB_PATH", db_file)
+    web_app._enrich_neg_cache.clear()
+
+    fin_fetches = []
+    ov_fetches = []
+    stmt = {"annual": {"cols": [{"key": "202512", "title": "2025.12", "est": False}], "rows": {"매출액": [500], "영업이익": [60]}}}
+
+    def _fake_fin(code):
+        fin_fetches.append(code)
+        return {
+            "code": code, "per": 10.5, "pbr": 1.2, "roe": 12.0, "debt_ratio": 70.0,
+            "revenue_yoy": 15.0, "op_income": 60, "op_income_prev": 40, "net_income": 45,
+            "fin_period": "2025.12", "fin_basis": "확정", "statement_json": json.dumps(stmt, ensure_ascii=False),
+        }
+
+    def _fake_ov(code):
+        ov_fetches.append(code)
+        return {"code": code, "overview": ["전동공구 및 자동차 전장모터 제조 기업임."], "live_val": {"per": "10.5배", "pbr": "1.20배"}}
+
+    monkeypatch.setattr(collector, "fetch_stock_financials_naver", _fake_fin)
+    monkeypatch.setattr(collector, "fetch_company_overview_and_valuation", _fake_ov)
+
+    base_detail = {"code": "012200", "name": "계양전기", "is_etf": False, "fin_status": "uncollected", "fin_score": 0, "fin_checks": [], "fin_metrics": {}}
+    first = web_app._maybe_enrich_stock_detail_live("012200", base_detail)
+    assert first["fin_status"] == "collected"
+    assert first["fin_score"] == 4
+    assert first["fin_statement"]["annual"]["rows"]["매출액"] == [500]
+    assert first["profile"]["overview"] == ["전동공구 및 자동차 전장모터 제조 기업임."]
+    assert len(fin_fetches) == 1 and len(ov_fetches) == 1
+
+    # Second call with the same stale shard dict must read SQLite cache with ZERO external refetches!
+    second = web_app._maybe_enrich_stock_detail_live("012200", base_detail)
+    assert second["fin_status"] == "collected" and second["fin_score"] == 4
+    assert len(fin_fetches) == 1 and len(ov_fetches) == 1
+
+
+def test_codex63_partial_enrich_negative_cache_and_loopback_guard(monkeypatch, tmp_path):
+    """gpt-6.3-astra P1: 개요 미제공 리츠 부분응답 재클릭 시 중복 외부 호출 차단 및 비로컬/비정상 종목코드 차단."""
+    import json
+    from krx_desk import collector, db
+
+    db_file = tmp_path / "reit.db"
+    db.init_db(db_file)
+    monkeypatch.setattr(web_app, "DB_PATH", db_file)
+    web_app._enrich_neg_cache.clear()
+
+    ov_calls = []
+    fin_calls = []
+
+    def _fake_ov_reit(code):
+        ov_calls.append(code)
+        # Simulates REITs (e.g. 신한알파리츠) where live_val exists but overview bullets are empty
+        return {"code": code, "overview": [], "live_val": {"per": "25.0배", "div_yield": "0.00%"}}
+
+    def _fake_fin_reit(code):
+        fin_calls.append(code)
+        stmt = {"annual": {"cols": [{"key": "202512", "title": "2025.12", "est": False}], "rows": {"매출액": [100]}}}
+        return {
+            "code": code, "per": 25.0, "pbr": 0.9, "roe": 6.0, "debt_ratio": 110.0,
+            "op_income": 40, "net_income": 30, "div_yield": 0.0,
+            "fin_period": "2025.12", "fin_basis": "확정", "statement_json": json.dumps(stmt, ensure_ascii=False),
+        }
+
+    monkeypatch.setattr(collector, "fetch_company_overview_and_valuation", _fake_ov_reit)
+    monkeypatch.setattr(collector, "fetch_stock_financials_naver", _fake_fin_reit)
+
+    base = {"code": "293940", "name": "신한알파리츠", "is_etf": False, "fin_status": "uncollected", "fin_score": 0, "fin_checks": [], "fin_metrics": {}}
+    first = web_app._maybe_enrich_stock_detail_live("293940", base)
+    assert first["profile"]["live_val"]["div_yield"] == "0.00%"
+    assert len(ov_calls) == 1 and len(fin_calls) == 1
+
+    # Second click must respect per-field overview negative cache (ZERO duplicate WiseReport fetches!)
+    second = web_app._maybe_enrich_stock_detail_live("293940", base)
+    assert second["profile"]["live_val"]["per"] == "25.0배"
+    assert len(ov_calls) == 1 and len(fin_calls) == 1
+
+    # Invalid code rejected with 400; non-loopback news request never triggers external fetch
+    news_calls = []
+    monkeypatch.setattr(collector, "fetch_stock_recent_news", lambda *a, **kw: news_calls.append(a) or [{"title": "x"}])
+    client = web_app.app.test_client()
+    assert client.get("/api/stock/BAD!/news").status_code == 400
+    r_lan = client.get("/api/stock/012200/news", environ_base={"REMOTE_ADDR": "192.168.0.99"})
+    assert r_lan.status_code == 200 and r_lan.get_json()["items"] == []
+    assert news_calls == []
