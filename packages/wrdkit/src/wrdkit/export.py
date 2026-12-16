@@ -25,6 +25,7 @@ from .cycles import CycleSummary, Profile
 from .dva import DifferentialVoltage
 from .ica import DifferentialCapacity
 from .normalize import Basis, ResolvedCell, normalize_capacity, normalize_per_capacity
+from .phases import PhasePlan
 from .wrd import WrdFile
 
 __all__ = [
@@ -98,7 +99,8 @@ def _raw_label(name: str, wrd: WrdFile) -> str:
 def write_cycles_csv(cycles: Iterable[CycleSummary], cell: ResolvedCell,
                      stream: TextIO, *, basis: str = Basis.ABSOLUTE,
                      include_absolute: bool = True,
-                     include_incomplete: bool = False) -> None:
+                     include_incomplete: bool = False,
+                     plan: PhasePlan | None = None) -> None:
     """One row per cycle, capacities expressed in *basis*.
 
     Incomplete cycles are left out by default.  The last cycle of a running
@@ -112,6 +114,12 @@ def write_cycles_csv(cycles: Iterable[CycleSummary], cell: ResolvedCell,
     come back with their capacity, energy and efficiency columns blank rather
     than filled, because a partial number in a numeric column is read as a
     measurement no matter what the ``complete`` column says.
+
+    With a *plan* (ADR 0049) two columns follow the rest: ``label`` (``F1``,
+    ``F2``, ``1``, ``2`` ...) and ``main_cycle`` (blank before the main run).
+    ``cycle`` stays the file's own number.  They go at the end, not beside
+    ``cycle``: the lab reads these tables with macros that count columns, and
+    a column slipped in at the front would shift every number after it.
     """
     cycles = list(cycles)
     if not include_incomplete:
@@ -130,6 +138,8 @@ def write_cycles_csv(cycles: Iterable[CycleSummary], cell: ResolvedCell,
                "mean_charge_voltage (V)", "mean_discharge_voltage (V)",
                "voltage_hysteresis (V)", "v_max (V)", "v_min (V)",
                "duration (h)", "points", "complete"]
+    if plan is not None:
+        header += ["label", "main_cycle"]
     writer.writerow(header)
     del unit
 
@@ -165,6 +175,9 @@ def write_cycles_csv(cycles: Iterable[CycleSummary], cell: ResolvedCell,
             f"{cycle.duration_s / 3600:.12g}", cycle.n_points,
             "yes" if cycle.complete else "no",
         ]
+        if plan is not None:
+            main = plan.main_number(cycle.cycle_number)
+            row += [plan.label(cycle.cycle_number), "" if main is None else main]
         writer.writerow(row)
 
 
@@ -509,8 +522,12 @@ def dvdq_csv_string(curves, cell, **kwargs) -> str:
 
 def write_xlsx(path, wrd: WrdFile, cycles: Sequence[CycleSummary],
                profiles: Sequence[Profile], cell: ResolvedCell, *,
-               basis: str = Basis.ABSOLUTE, include_raw: bool = False) -> None:
+               basis: str = Basis.ABSOLUTE, include_raw: bool = False,
+               plan: PhasePlan | None = None) -> None:
     """Write a multi-sheet workbook (metadata / cycles / profiles [/ raw]).
+
+    *plan* adds the ``label`` and ``main_cycle`` columns to the cycles sheet
+    (see :func:`write_cycles_csv`).
 
     Requires ``openpyxl``; CSV export has no third-party dependency and stays
     the guaranteed path.
@@ -552,7 +569,7 @@ def write_xlsx(path, wrd: WrdFile, cycles: Sequence[CycleSummary],
     for row in rows:
         meta_sheet.append(list(row))
 
-    _sheet_from_csv(book, "cycles", cycles_csv_string(cycles, cell, basis=basis))
+    _sheet_from_csv(book, "cycles", cycles_csv_string(cycles, cell, basis=basis, plan=plan))
     if profiles:
         _sheet_from_csv(book, "profiles", profiles_csv_string(profiles, cell, basis=basis))
     if include_raw:

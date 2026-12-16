@@ -13,6 +13,7 @@ from wrdkit.phases import (
     DEFAULT_REFERENCE_CYCLE,
     MAX_FORMATION_CYCLES,
     CycleFacts,
+    PhasePlan,
     facts_from_summaries,
     plan_phases,
 )
@@ -249,3 +250,15 @@ def test_a_file_whose_first_cycle_only_rests_anchors_at_four():
     assert report.reference.cycle == 4
     # 휴지만 있는 1번은 사이클 용량이 없는 사이클이다 -- 그래서 화성으로도 안 센다.
     assert summaries[0].complete is False
+
+
+def test_labels_read_rest_then_formation_then_main():
+    plan = PhasePlan(main_start=4, reason="default", formation=(2, 3), rest=(1,))
+    assert [plan.label(cycle) for cycle in range(1, 7)] == ["rest", "F1", "F2", "1", "2", "3"]
+
+
+def test_a_formation_cycle_the_plan_never_saw_is_only_f():
+    """목록은 앞쪽만 읽는다 — 몇 번째 화성인지 모르면 F 라고만 한다 (F3 은 추측이다)."""
+    plan = PhasePlan(main_start=20, reason="user", formation=(1, 2), rest=())
+    assert plan.label(2) == "F2"
+    assert plan.label(5) == "F"

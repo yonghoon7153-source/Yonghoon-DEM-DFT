@@ -51,6 +51,7 @@ from ..services import (
     resolve_cell,
     run_order_key,
     sample_cycle_records,
+    sample_phase_plan,
 )
 from .analysis import _parse_cycles
 
@@ -220,11 +221,13 @@ def export_sample_cycles(
     cell = resolve_cell(sample)
     records = sample_cycle_records(session, sample)
     summaries = records_to_summaries(records)
+    # 화면과 같은 번호 (F1·F2·1·2) 를 끝 열에 — 판정은 거르기 전의 행으로 한다.
+    plan = sample_phase_plan(sample, records)
     # 거르는 일은 writer 한 곳에서 한다.  라우터가 미리 걸러 놓고 writer 도
     # 기본값으로 거르면, complete_only=false 로 달라고 한 행이 두 번째 체에서
     # 조용히 사라진다 — 요청한 것이 아예 안 나오는데 오류도 없다.
     text = cycles_csv_string(summaries, cell, basis=basis,
-                             include_incomplete=not complete_only)
+                             include_incomplete=not complete_only, plan=plan)
     return _csv_response(text, f"{_safe(sample.name)}_cycles.csv")
 
 
@@ -353,7 +356,10 @@ def export_sample_workbook(
     validate_basis(basis)
     sample = get_sample(session, sample_id)
     cell = resolve_cell(sample)
-    records = [r for r in sample_cycle_records(session, sample) if r.complete]
+    every = sample_cycle_records(session, sample)
+    # 휴지뿐인 1번은 미완료 행이다 — 먼저 거르면 2번이 메인 앞의 첫 사이클로 안 보인다.
+    plan = sample_phase_plan(sample, every)
+    records = [r for r in every if r.complete]
     if not records:
         raise HTTPException(404, "this sample has no completed cycle yet")
 
@@ -366,7 +372,7 @@ def export_sample_workbook(
     buffer = io.BytesIO()
     try:
         write_xlsx(buffer, wrd, summaries, profiles, cell, basis=basis,
-                   include_raw=include_raw)
+                   include_raw=include_raw, plan=plan)
     except RuntimeError as exc:
         raise HTTPException(501, str(exc)) from exc
     buffer.seek(0)

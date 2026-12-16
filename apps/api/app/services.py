@@ -521,14 +521,12 @@ def leading_records(session: Session, samples) -> dict[int, list]:
 
 
 def cycle_label(plan: PhasePlan, cycle: int) -> str:
-    """화면 번호: 메인은 1, 2, 3 …, 그 앞은 F1, F2 … 와 '휴지' (ADR 0049 §3)."""
-    phase = plan.phase(cycle)
-    if phase == "main":
-        return str(plan.main_number(cycle))
-    if phase == "rest":
-        return "휴지"
-    number = plan.formation_number(cycle)
-    return f"F{number}" if number else "F"
+    """화면 번호: 메인은 1, 2, 3 …, 그 앞은 F1, F2 … 와 '휴지' (ADR 0049 §3).
+
+    번호 규칙은 ``PhasePlan.label`` 한 곳이다 — 화면에 갈 말만 여기서 바꾼다.
+    CSV 는 영어 머리글이라 ``rest`` 그대로 둔다."""
+    label = plan.label(cycle)
+    return "휴지" if label == "rest" else label
 
 
 def phases_out(plan: PhasePlan) -> dict:

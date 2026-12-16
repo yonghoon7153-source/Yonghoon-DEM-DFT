@@ -135,6 +135,22 @@ class PhasePlan:
         """Where a plot draws this cycle: main numbering, formation at <= 0."""
         return cycle - self.main_start + 1
 
+    def label(self, cycle: int) -> str:
+        """The number a person reads (ADR 0049 §3).
+
+        ``1``, ``2`` ... from ``main_start``; ``F1``, ``F2`` ... for formation;
+        ``rest`` for a cycle with neither branch.  A formation cycle the plan
+        was not shown is ``F`` alone -- which one it was is unknown, and a
+        guessed ``F3`` would read as a fact.
+        """
+        phase = self.phase(cycle)
+        if phase == "main":
+            return str(self.main_number(cycle))
+        if phase == "rest":
+            return "rest"
+        number = self.formation_number(cycle)
+        return f"F{number}" if number else "F"
+
 
 def facts_from_summaries(summaries: Iterable[CycleSummary]) -> list[CycleFacts]:
     """Read the facts off parsed cycles: a branch exists when a step does.

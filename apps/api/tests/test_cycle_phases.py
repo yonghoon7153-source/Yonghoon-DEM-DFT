@@ -7,6 +7,9 @@
 
 from __future__ import annotations
 
+import csv
+import io
+
 import pytest
 from sqlalchemy import event
 
@@ -151,3 +154,28 @@ def test_the_cell_list_reads_the_leading_cycles_of_every_cell_in_one_query(clien
         event.remove(engine, "before_cursor_execute", record)
     assert [row["reference_cycle_effective"] for row in rows] == [4, 4, 4]
     assert len(statements) == 1
+
+
+def test_the_cycle_csv_keeps_file_numbers_and_adds_the_screen_s_at_the_end(client, rest_first):
+    """파일 번호(``cycle``)는 그대로, 화면 번호는 끝 열 — 랩 매크로는 열 번호로 읽는다."""
+    response = client.get(f"/api/export/samples/{rest_first}/cycles.csv")
+    assert response.status_code == 200
+    text = response.content.decode("utf-8-sig")
+    header = next(csv.reader(io.StringIO(text)))
+    assert header[0] == "cycle"
+    assert header[-2:] == ["label", "main_cycle"]
+    rows = list(csv.DictReader(io.StringIO(text)))
+    assert [(r["cycle"], r["label"], r["main_cycle"]) for r in rows[:4]] == [
+        ("2", "F1", ""), ("3", "F2", ""), ("4", "1", "1"), ("5", "2", "2")]
+
+
+def test_the_workbook_cycles_sheet_numbers_the_same_way(client, rest_first):
+    openpyxl = pytest.importorskip("openpyxl")
+    response = client.get(f"/api/export/samples/{rest_first}/workbook.xlsx",
+                          params={"cycles": "4"})
+    assert response.status_code == 200
+    sheet = openpyxl.load_workbook(io.BytesIO(response.content))["cycles"]
+    rows = list(sheet.iter_rows(values_only=True))
+    assert rows[0][-2:] == ("label", "main_cycle")
+    assert [(r[-2], r[-1] if r[-1] != "" else None) for r in rows[1:4]] == [
+        ("F1", None), ("F2", None), (1, 1)]

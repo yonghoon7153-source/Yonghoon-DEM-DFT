@@ -17,6 +17,7 @@ from wrdkit import (
     summarize_cycles,
 )
 from wrdkit.export import REPORT_COLUMNS, REPORT_UNSOURCED
+from wrdkit.phases import PhasePlan
 
 import synthetic
 
@@ -373,3 +374,20 @@ def test_the_header_block_says_how_many_rows(synthetic_wrd):
     head, _, rows = _report(report_txt_string(synthetic_wrd))
     line = next(line for line in head if "데이터 개수" in line)
     assert line.endswith(str(len(rows)))
+
+
+def test_the_plan_adds_its_numbers_at_the_end_and_moves_nothing(synthetic_wrd, cell):
+    """ADR 0049.  랩은 이 표를 열 번호로 읽는 매크로를 쓴다 — 새 열은 끝에만 붙는다.
+
+    ``cycle`` 은 파일 번호 그대로: Smart Interface 화면이나 원본과 맞춰 볼 수 있어야 한다.
+    """
+    summaries = summarize_cycles(synthetic_wrd)
+    plain = _rows(cycles_csv_string(summaries, cell, basis=Basis.SPECIFIC))
+    plan = PhasePlan(main_start=3, reason="default", formation=(1, 2))
+    rows = _rows(cycles_csv_string(summaries, cell, basis=Basis.SPECIFIC, plan=plan))
+
+    width = len(plain[0])
+    assert rows[0][:width] == plain[0]
+    assert rows[0][width:] == ["label", "main_cycle"]
+    assert [row[:width] for row in rows[1:]] == plain[1:]
+    assert [row[width:] for row in rows[1:]] == [["F1", ""], ["F2", ""], ["1", "1"]]
