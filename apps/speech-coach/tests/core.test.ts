@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { applyDecay, applySession, initialHabit, stageFor, floorFor, type HabitState } from "../src/lib/habit.ts";
 import { itemScore } from "../src/lib/score.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
-import { say, vocative, gateEmotion, toneFor, endsWithHonorific } from "../src/lib/dialogue.ts";
+import { say, vocative, gateEmotion, toneFor, endsWithHonorific, josa, applyJosa } from "../src/lib/dialogue.ts";
+import { CRITIQUES } from "../src/data/kb.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
 
@@ -165,4 +166,34 @@ test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 �
   assert.deepEqual(validateEvent(t), []);
   const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
   assert.ok(!idx.files.some((f: string) => f.includes("banmal")), "더미 장면이 실제로 뜨면 안 된다");
+});
+
+test("조사: 슬롯 바로 뒤 조사는 {~조사} 로만 · 받침 따라 은/는 · 이/가 · 을/를 · 이면/면 · 이었/였 · 이야/야 · 으로/로", () => {
+  const RAW = /\{\w+\}(은|는|이|가|을|를|과|와|으로|로|였|이었|이에요|예요|이야|야|이면|면|이라|라)/;
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t)) for (const x of [...set!.lines, ...(set!.voice ?? [])]) if (x) assert.ok(!RAW.test(x), `슬롯 뒤 맨 조사: ${x}`);
+  assert.equal(applyJosa("말 속도{~은}"), "말 속도는");
+  assert.equal(applyJosa("긴 멈춤{~은}"), "긴 멈춤은");
+  assert.equal(applyJosa("군말 (음·어·그){~은}"), "군말 (음·어·그)은");
+  assert.equal(applyJosa("300{~이면}"), "300이면");
+  assert.equal(applyJosa("2{~이면}"), "2면");
+  assert.equal(applyJosa("60%{~이야}"), "60%야");
+  assert.equal(applyJosa("300음절/분{~이었}어요"), "300음절/분이었어요");
+  assert.equal(applyJosa("−40dBFS{~이야}"), "−40dBFS야");
+  assert.equal(josa("서울", "으로"), "로");
+  assert.equal(josa("집", "으로"), "으로");
+  assert.equal(josa("나", "을"), "를");
+  assert.throws(() => josa("나", "께서"));
+  // 실제 항목 이름 · 단위 전부로 돌려도 {~ 가 남지 않고 '받침 없는 말 + 은' 같은 어긋남이 없다
+  for (const c of CRITIQUES)
+    for (let stage = 1; stage <= 5; stage++)
+      for (const sit of ["critique", "praise_met", "praise_improved"] as any[])
+        for (let k = 0; k < 8; k++) {
+          const u = say(sit, { stage, name: "용훈", banmal: true, vars: { ...ALL_VARS, title: c.title, unit: c.threshold?.unit ?? "" } });
+          if (!u) continue;
+          const all = u.bubbles.join(" ") + " " + u.voice;
+          assert.ok(!all.includes("{~"), all);
+          const i = all.indexOf(c.title + (applyJosa(c.title + "{~은}").slice(c.title.length) === "은" ? "는" : "은"));
+          assert.equal(i, -1, `조사 어긋남 ${c.title}: ${all}`);
+        }
 });

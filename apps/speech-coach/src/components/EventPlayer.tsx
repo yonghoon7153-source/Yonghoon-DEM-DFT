@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
 import { clampChoiceAffinity } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
-import { typingMs } from "../lib/dialogue.ts";
+import { typingMs, applyJosa } from "../lib/dialogue.ts";
 import { useVoiceLine } from "./useVoiceLine.ts";
 import type { Settings } from "../lib/store.ts";
 
@@ -52,7 +52,7 @@ export default function EventPlayer({
     }
   }, [ev.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fill = (t: string) => t.replace(/\{name\}/g, name);
+  const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, name));
   const v = useVoiceLine(settings);
   useEffect(() => {
     if (!line || (line as any).type === "choice") return;

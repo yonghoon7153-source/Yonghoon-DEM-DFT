@@ -66,6 +66,46 @@ export interface DialogueCtx {
   blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
 }
 
+/** 끝 글자 받침 — 한글은 글자로, 숫자·기호·로마자는 읽는 소리로 · 끝의 괄호 설명은 건너뛴다 ('군말 (음·어)' → 말).
+ *  못 하는 것: 영어 단어 전체 발음 (끝 글자만 본다) · 'ㄹ 받침' 은 으로/로 에서만 따로 본다. */
+export function finalConsonant(text: string): "none" | "rieul" | "other" {
+  const t = text.replace(/\s*\([^()]*\)\s*$/, "").replace(/[\s.,!?…~'"]+$/, "");
+  const c = t.slice(-1);
+  if (!c) return "none";
+  const code = c.charCodeAt(0) - 0xac00;
+  if (code >= 0 && code <= 11171) { const f = code % 28; return f === 0 ? "none" : f === 8 ? "rieul" : "other"; }
+  const DIGIT: Record<string, "none" | "rieul" | "other"> = { "0": "other", "1": "rieul", "2": "none", "3": "other", "4": "none", "5": "none", "6": "other", "7": "rieul", "8": "rieul", "9": "none" };
+  if (c in DIGIT) return DIGIT[c];
+  if (/[lr]/i.test(c)) return "rieul"; // 엘 · 알
+  if (/[mn]/i.test(c)) return "other"; // 엠 · 엔
+  return "none"; // % (퍼센트) · 그 밖의 로마자 · 기호
+}
+
+/** 받침 따라 조사 고르기 — key 는 받침 있을 때 꼴 (은 · 이 · 을 · 과 · 으로 · 이면 · 이었 · 이야 · 이에요 · 이라) */
+export const JOSA: Record<string, [string, string]> = {
+  은: ["은", "는"], 이: ["이", "가"], 을: ["을", "를"], 과: ["과", "와"], 으로: ["으로", "로"],
+  이면: ["이면", "면"], 이었: ["이었", "였"], 이야: ["이야", "야"], 이에요: ["이에요", "예요"], 이라: ["이라", "라"],
+};
+export function josa(before: string, j: string): string {
+  const pair = JOSA[j];
+  if (!pair) throw new Error(`모르는 조사 표기: {~${j}}`);
+  const f = finalConsonant(before);
+  if (j === "으로") return f === "other" ? "으로" : "로";
+  return f === "none" ? pair[1] : pair[0];
+}
+
+/** 채워진 글의 {~조사} 를 바로 앞 글자에 맞춘다 */
+export function applyJosa(text: string): string {
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(/\{~([^}]+)\}/g)) {
+    out += text.slice(last, m.index);
+    out += josa(out, m[1]);
+    last = m.index! + m[0].length;
+  }
+  return out + text.slice(last);
+}
+
 /** 받침 있으면 '아', 없으면 '야' */
 export function vocative(name: string): string {
   const last = name.trim().slice(-1);
@@ -100,14 +140,14 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
     if (!cand) continue;
     options = cand.lines
       .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
-      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1])));
+      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1]))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
   const pickFrom = fresh.length ? fresh : options;
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const fill = (x: string) => x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ""));
+  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : "")));
   let text = fill(o.t);
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
