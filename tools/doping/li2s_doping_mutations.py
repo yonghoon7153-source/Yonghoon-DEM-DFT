@@ -7,6 +7,9 @@
                                                                    #   문법이 깨지는 변이 · 판독기가 초록 · 빨강을 가르는지)
   python3 tools/doping/li2s_doping_mutations.py                    # 변이 전부 (약 4 분 · CPU 1 코어) → '깨기 N/N 빨강'
   python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb)
+  python3 tools/doping/li2s_doping_mutations.py --only screen --match 'MP|화학식'   # 이름이 정규식에 맞는 변이만
+  python3 tools/doping/li2s_doping_mutations.py --only screen --shard 0/4           # 넷으로 나눠 동시에 (조각 i 는 i 번째부터 넷마다 ·
+                                                                   #   사본 이름 _mut<i>_ 라 조각끼리 안 겹친다 · 넷을 다 돌리면 전수)
 
 대상 넷 — 바꾼 것 (2026-12-08) 의 검사만 끈다:
   orbits       tools/doping/li2s_orbits.py           (궤도 정규형 · Burnside · 문법 · 홉 · 먼 자리 · 심기)
@@ -867,11 +870,20 @@ M_SCR = [
   "                if False:"),
  # FZ R8 봉인·0단계 진입 차단 (P0-1 · P0-2 · P1 · P2-1 · P2-2 · P3) 신규 방어선
  ("FZ P0-1 MP 엄격 양의 정수 화학식 파서 (소수식 Li1.9S 차단)",
-  "def _mp_strict_formula_counts(formula_pretty):\n    \"\"\"FZ P0-1: 공용 dissolution_energy.formula_counts 가 손실 없이 해석할 수 있는 엄격한 양의 정수 화학식만 허용한다.\"\"\"\n    import dissolution_energy as DE\n    if not _nonblank_str(formula_pretty):\n        return None",
+  "def _mp_strict_formula_counts(formula_pretty):\n    \"\"\"FZ P0-1 (12-16 개정): 엄격한 양의 정수 화학식만 허용한다 — 소수 · 0 · 선행 0 · 지수 · 앞뒤 공백 · 빈 괄호 · 짝 안 맞는 괄호는 None.\n    괄호 배수는 이 파서가 직접 센다 (MP formula_pretty 가 실제로 준다 — 12-16 gabia 스냅숏 6 개: Li(TaS2)2 · Li(TiS2)2 ·\n    Li(ZrS2)2 · Li7(Cu6S5)2 · Li5(NbS2)7 · Li7(SbS)2). ⚠ 공용 dissolution_energy.formula_counts 는 괄호를 못 읽는다\n    (Li(TaS2)2 → Li1 Ta1 S2) — MP 화학식은 그 함수로 세지 않고 이 함수로만 센다 (옛 판은 그 함수와 같은 답만 받아서\n    괄호 배수를 다 거부했고, 실제 스냅숏이 mp-fill 에서 막혔다).\"\"\"\n    if not _nonblank_str(formula_pretty):\n        return None",
   "def _mp_strict_formula_counts(formula_pretty):\n    import dissolution_energy as DE\n    if not _nonblank_str(formula_pretty):\n        return None\n    s_ = formula_pretty.strip()\n    return (DE.formula_counts(s_) or None) if re.fullmatch(r'(?:[A-Z][a-z]?(?:\\d+(?:\\.\\d+)?)?|[()])+', s_) else None"),
- ("FZ P0-1 MP 괄호 배수 화학식 ↔ 공용 formula_counts 완전 일치 검증",
-  "    if DE.formula_counts(s) != counts:\n        return None",
-  "    if False:\n        return None"),
+ ("FZ P0-1 개정 (12-16) MP 괄호 배수를 곱한다 (Li(TaS2)2 → Ta 2 · S 4)",
+  "                stack[-1][el] = stack[-1].get(el, 0) + cnt * mul",
+  "                stack[-1][el] = stack[-1].get(el, 0) + cnt"),
+ ("FZ P0-1 개정 (12-16) MP 괄호 배수 선행 0 거부 (Li(TaS2)02)",
+  "            m_mul = re.match(r'[1-9]\\d*', s[pos:])",
+  "            m_mul = re.match(r'\\d+', s[pos:])"),
+ ("FZ P0-1 개정 (12-16) MP 빈 괄호 거부 (Li()2)",
+  "            if len(stack) == 1 or not has_elem[-1]:",
+  "            if len(stack) == 1:"),
+ ("FZ P0-1 개정 (12-16) MP 짝 안 맞는 괄호 거부 (Li(TaS2)",
+  "    if len(stack) != 1 or not stack[0]:",
+  "    if not stack[0]:"),
  ("FZ P0-1 _mp_can_balance_target 비정수 선택 상 즉시 거부",
   "        cnts = _mp_strict_formula_counts(fp)\n        if not cnts:\n            return False, f'양의 정수 화학식이 아닌 선택 상: {fp!r}'",
   "        cnts = DE.formula_counts(fp.strip()) if _nonblank_str(fp) else None\n        if not cnts:\n            continue"),
@@ -1109,9 +1121,24 @@ TARGETS = {
 }
 
 
-def mut_path(tool: Path) -> Path:
-    """사본은 도구와 같은 폴더 · 이름 앞에 _mut_ (도구 자신을 덮어쓰지 않는다)."""
-    return tool.with_name("_mut_" + tool.name)
+def mut_path(tool: Path, slot: str = "") -> Path:
+    """사본은 도구와 같은 폴더 · 이름 앞에 _mut_ (도구 자신을 덮어쓰지 않는다) · --shard i/n 이면 _mut<i>_ (동시에 도는 조각끼리 안 겹친다)."""
+    return tool.with_name(f"_mut{slot}_" + tool.name)
+
+
+def parse_shard(text: str):
+    """'i/n' (0 ≤ i < n · n ≥ 1) → (i, n) · 아니면 None."""
+    m = re.fullmatch(r"(\d+)/(\d+)", text or "")
+    if not m or int(m.group(2)) < 1 or int(m.group(1)) >= int(m.group(2)):
+        return None
+    return int(m.group(1)), int(m.group(2))
+
+
+def pick(muts, prefix=None, match=None, shard=None):
+    """이름 앞부분 (--prefix) · 정규식 (--match) 으로 고른 뒤 shard (i, n) 이면 i 번째부터 n 개마다 하나 —
+    같은 n 의 조각 0 … n−1 을 다 모으면 고른 변이 전부 (빠짐 · 겹침 없음)."""
+    sel = [m for m in muts if (prefix is None or m[0].startswith(prefix)) and (match is None or re.search(match, m[0]))]
+    return sel if shard is None else sel[shard[0]::shard[1]]
 
 
 def classify_red(kind: str, stdout: str, stderr: str, rc: int):
@@ -1160,6 +1187,16 @@ def _selftest() -> int:
         chk(len({n for n, _, _ in muts}) == len(muts), f"[양성] {k} 변이 이름이 안 겹친다")
         chk(mut_path(p) != p and mut_path(p).parent == p.parent and mut_path(p).name.startswith("_mut_"),
             f"[양성] {k} 사본은 같은 폴더의 _mut_ 파일 (도구를 덮어쓰지 않는다)")
+    ten = [(f"n{i}", "a", "b") for i in range(10)]
+    parts = [pick(ten, shard=(i, 4)) for i in range(4)]
+    chk(sorted(x for pp in parts for x in pp) == sorted(ten) and sum(map(len, parts)) == 10
+        and pick(ten, match=r"^n[13]$") == [ten[1], ten[3]] and pick(ten, prefix="n1") == [ten[1]]
+        and mut_path(HERE / "x.py", "2").name == "_mut2_x.py" and mut_path(HERE / "x.py", "2") != mut_path(HERE / "x.py")
+        and mut_path(HERE / "x.py", "0") != mut_path(HERE / "x.py", "1"),
+        "[양성] --shard 조각 넷을 모으면 전부 (빠짐 · 겹침 없음) · --match 정규식 · --prefix · 조각마다 사본 이름이 다르다 (_mut<i>_)")
+    chk(parse_shard("0/4") == (0, 4) and parse_shard("3/4") == (3, 4) and parse_shard("4/4") is None and parse_shard("1/0") is None
+        and parse_shard("a/4") is None and parse_shard("") is None and parse_shard("1/4x") is None,
+        "[음성] --shard 형식: i ≥ n · n = 0 · 숫자 아님 · 빈칸 · 꼬리 글자 거부")
     src = srcs["screen"]
     fake = [("없는 대상", "if 이런_줄은_없다:", "if False:")]
     chk(problems(src, fake) and "0 곳" in problems(src, fake)[0][1], "[음성] 도구에 없는 대상을 잡는다 (낡은 변이)")
@@ -1201,6 +1238,14 @@ def main() -> int:
         return _selftest()
     only = args[args.index("--only") + 1] if "--only" in args else None
     prefix = args[args.index("--prefix") + 1] if "--prefix" in args else None
+    match = args[args.index("--match") + 1] if "--match" in args else None
+    shard = None
+    if "--shard" in args:
+        shard = parse_shard(args[args.index("--shard") + 1] if args.index("--shard") + 1 < len(args) else "")
+        if shard is None:
+            print("⛔ --shard 는 i/n (0 ≤ i < n)")
+            return 2
+    slot = str(shard[0]) if shard else ""
     no_exc = "--no-exceptions" in args
     if only is not None and only not in TARGETS:
         print(f"⛔ --only 는 {list(TARGETS)} 중 하나")
@@ -1209,11 +1254,11 @@ def main() -> int:
     for k, (tool, muts, kind) in TARGETS.items():
         if only not in (None, k):
             continue
-        sel = [m for m in muts if prefix is None or m[0].startswith(prefix)]
+        sel = pick(muts, prefix, match, shard)
         if sel:
             todo[k] = (tool, sel, kind)
     if not todo:
-        print(f"⛔ 선택된 변이가 없다 (only={only!r}, prefix={prefix!r})")
+        print(f"⛔ 선택된 변이가 없다 (only={only!r}, prefix={prefix!r}, match={match!r}, shard={shard!r})")
         return 2
     srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in todo.items()}
     bad = [(k,) + b for k, (p, muts, _) in todo.items() for b in problems(srcs[k], muts)]
@@ -1223,7 +1268,7 @@ def main() -> int:
     red = exp_fail = exc_crash = n = 0
     green, crashes = [], []
     for k, (tool, muts, kind) in todo.items():
-        mp = mut_path(tool)
+        mp = mut_path(tool, slot)
         if mp.exists():
             print(f"⛔ {mp} 가 이미 있다 (앞 실행이 끊겼나) — 지우고 다시 돌린다")
             return 2
@@ -1247,7 +1292,7 @@ def main() -> int:
                 print(f"  {tag} {name} ({summ}) {why[:110]}", flush=True)
         finally:
             mp.unlink(missing_ok=True)
-    left = [str(mut_path(p)) for p, _, _ in TARGETS.values() if mut_path(p).exists()]
+    left = [str(mut_path(p, slot)) for p, _, _ in TARGETS.values() if mut_path(p, slot).exists()]
     print(f"깨기 {red}/{n} 빨강 [예상단언실패 {exp_fail} · 예외종료 {exc_crash}] ("
           + " · ".join(f"{k} {len(v[1])}" for k, v in todo.items()) + ")"
           + (f" · 초록 {green}" if green else "") + (f" · 예외목록 {crashes}" if crashes else "")

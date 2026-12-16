@@ -471,6 +471,11 @@ pool.append({"material_id": "mp-995393", "formula_pretty": "LiS4", "energy_above
 pool.append({"material_id": "mp-1186", "formula_pretty": "ZrS2", "energy_above_hull": 0.0, "theoretical": False, "nsites": 3,
              "deprecated": False, "spacegroup": "P-3m1", "cell": [[3.66, 0, 0], [-1.83, 3.17, 0], [0, 0, 5.83]],
              "symbols": ["Zr", "S", "S"], "scaled": [[0, 0, 0], [1 / 3, 2 / 3, 0.25], [2 / 3, 1 / 3, 0.75]]})
+# 12-16 gabia 실측: MP formula_pretty 는 괄호 배수를 준다 (Li(ZrS2)2 등 여섯) — 블록 A → L1 mp-fill 이 그 꼴을 지나가는지 (가짜 id)
+pool.append({"material_id": "mp-77701", "formula_pretty": "Li(ZrS2)2", "energy_above_hull": 0.02, "theoretical": True, "nsites": 7,
+             "deprecated": False, "spacegroup": "P1", "cell": [[6.0, 0, 0], [0, 6.0, 0], [0, 0, 6.0]],
+             "symbols": ["Li", "Zr", "Zr", "S", "S", "S", "S"],
+             "scaled": [[0, 0, 0], [0.5, 0, 0], [0, 0.5, 0], [0.25, 0.25, 0.25], [0.75, 0.25, 0.25], [0.25, 0.75, 0.25], [0.25, 0.25, 0.75]]})
 json.dump(pool, open(sys.argv[3], "w", encoding="utf-8"), indent=1)
 PY
 
@@ -701,19 +706,19 @@ run_suite() {  # run_suite <A> <B> <L1> <L2>
   fi
   if want s04; then
     local okp=0 s
-    for s in 9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095 \
+    for s in 49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095 \
              59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa 0369973016775f06511149da2778d2c6ffb85878a0ff239799dc60f540af6580 \
              40306eaea0ed76d733d9fd46c8c9cff920bdc71f79de9d1107385433e1200163 fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464 \
              "$CARD_SHA" "$MAN_SHA" 02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5 84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df; do
       grep -q "$s  " <<< "$BA" || okp=1
     done
-    for s in 9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095 \
+    for s in 49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095 \
              7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05 \
              "$CARD_SHA" "$MAN_SHA" 0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e \
              de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; do
       grep -q "$s  " <<< "$BB" || okp=1
     done
-    for s in "$MAN_SHA" "$CARD_SHA" 9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f; do grep -q "$s  " <<< "$BL1" || okp=1; done
+    for s in "$MAN_SHA" "$CARD_SHA" 49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914; do grep -q "$s  " <<< "$BL1" || okp=1; done
     grep -q "CK=$CK_REAL;" <<< "$BB" || okp=1
     [ "$(git -C "$REPO" show "HEAD:$LEDGER" | "$PY_BIN" -c 'import json,sys; print(json.load(sys.stdin)["기준_체크포인트"]["sha256"])')" = "$CK_REAL" ] || okp=1
     [ "$(git -C "$REPO" show "HEAD:$CARD" | sha256sum | cut -c1-64)" = "$CARD_SHA" ] || okp=1

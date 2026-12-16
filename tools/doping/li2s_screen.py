@@ -766,8 +766,11 @@ def _mp_doc_record(d):
 
 
 def _mp_strict_formula_counts(formula_pretty):
-    """FZ P0-1: 공용 dissolution_energy.formula_counts 가 손실 없이 해석할 수 있는 엄격한 양의 정수 화학식만 허용한다."""
-    import dissolution_energy as DE
+    """FZ P0-1 (12-16 개정): 엄격한 양의 정수 화학식만 허용한다 — 소수 · 0 · 선행 0 · 지수 · 앞뒤 공백 · 빈 괄호 · 짝 안 맞는 괄호는 None.
+    괄호 배수는 이 파서가 직접 센다 (MP formula_pretty 가 실제로 준다 — 12-16 gabia 스냅숏 6 개: Li(TaS2)2 · Li(TiS2)2 ·
+    Li(ZrS2)2 · Li7(Cu6S5)2 · Li5(NbS2)7 · Li7(SbS)2). ⚠ 공용 dissolution_energy.formula_counts 는 괄호를 못 읽는다
+    (Li(TaS2)2 → Li1 Ta1 S2) — MP 화학식은 그 함수로 세지 않고 이 함수로만 센다 (옛 판은 그 함수와 같은 답만 받아서
+    괄호 배수를 다 거부했고, 실제 스냅숏이 mp-fill 에서 막혔다)."""
     if not _nonblank_str(formula_pretty):
         return None
     s = formula_pretty.strip()
@@ -821,8 +824,6 @@ def _mp_strict_formula_counts(formula_pretty):
         return None
     counts = stack[0]
     if any(not isinstance(v, int) or v <= 0 for v in counts.values()):
-        return None
-    if DE.formula_counts(s) != counts:
         return None
     return counts
 
@@ -7559,7 +7560,10 @@ def _selftest():
         _rc_fz_frac, _m_fz_frac, _raw_fz_frac, _u_fz_frac = _fw_mp_run('fz_frac', _fz_no_s_snap('Li1.9S', 29))
         _rc_fz_eqint, _m_fz_eqint, _raw_fz_eqint, _u_fz_eqint = _fw_mp_run('fz_eqint', _fz_no_s_snap('Li19S10', 29))
         _rc_fz_valid_nos, _m_fz_valid_nos, _raw_fz_valid_nos, _ = _fw_mp_run('fz_valid_nos', _fz_no_s_snap('LiS', 2))
-        _rc_fz_paren, _m_fz_paren, _raw_fz_paren, _u_fz_paren = _fw_mp_run('fz_paren', _fz_no_s_snap('Li2(LiS)2', 6))
+        _rc_fz_paren, _m_fz_paren, _raw_fz_paren, _u_fz_paren = _fw_mp_run('fz_paren', _fz_no_s_snap('Li2(LiS3)2', 10))
+        # 괄호 화학식도 원자 수지 검사를 그대로 받는다: Li2(LiS)2 = Li4S2 (Li2S 와 같은 비) 는 S 상을 뺀 스냅숏에서 S 가 모자라 거부
+        _rc_fz_paren_bal, _m_fz_paren_bal, _raw_fz_paren_bal, _u_fz_paren_bal = _fw_mp_run('fz_paren_bal', _fz_no_s_snap('Li2(LiS)2', 6))
+        _rc_fz_paren_bad, _m_fz_paren_bad, _raw_fz_paren_bad, _u_fz_paren_bad = _fw_mp_run('fz_paren_bad', _fz_no_s_snap('Li2(LiS', 3))
         _bal_frac_ok, _ = _mp_can_balance_target({'Li': 50, 'Zr': 1, 'S': 27},
                                                  [{'formula_pretty': 'Li2S'}, {'formula_pretty': 'Li1.9S'}, {'formula_pretty': 'Zr'}])
         _bal_lis_ok, _ = _mp_can_balance_target({'Li': 50, 'Zr': 1, 'S': 27},
@@ -7593,7 +7597,7 @@ def _selftest():
             and _mp_strict_formula_counts('Li19S10') == {'Li': 19, 'S': 10}
             and _mp_strict_formula_counts('Li2(PS4)') == {'Li': 2, 'P': 1, 'S': 4}
             and _mp_strict_formula_counts('Li1.9S') is None
-            and _mp_strict_formula_counts('Li2(PS4)2') is None
+            and _mp_strict_formula_counts('Li2(PS4)2') == {'Li': 2, 'P': 2, 'S': 8}
             and _mp_strict_formula_counts('Li0S') is None
             and _mp_strict_formula_counts('Li02S') is None
             and _mp_strict_formula_counts('Li1e2S') is None
@@ -7605,8 +7609,12 @@ def _selftest():
             and raises(lambda: seal_manifest(_m_fz_frac, shell_manifest=_raw_fz_frac), ReadoutRefused)
             and _rc_fz_eqint == 2 and _u_fz_eqint
             and raises(lambda: seal_manifest(_m_fz_eqint), ReadoutRefused)
-            and _rc_fz_paren == 2 and _u_fz_paren
-            and raises(lambda: seal_manifest(_m_fz_paren), ReadoutRefused)
+            and _rc_fz_paren == 0 and bool(verify_sealed(seal_manifest(_m_fz_paren, shell_manifest=_raw_fz_paren), shell_manifest=_raw_fz_paren))
+            and _rc_fz_paren_bad == 2 and _u_fz_paren_bad
+            and _rc_fz_paren_bal == 2 and _u_fz_paren_bal
+            and raises(lambda: seal_manifest(_m_fz_paren_bal, shell_manifest=_raw_fz_paren_bal), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_fz_paren_bad), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_fz_paren_bad, shell_manifest=_raw_fz_paren_bad), ReadoutRefused)
             and _rc_fz_int1 == 2 and _u_fz_int1
             and raises(lambda: seal_manifest(_m_fz_int1, shell_manifest=_raw_fz_int1), ReadoutRefused)
             and _rc_fz_obs0 == 2 and _u_fz_obs0
@@ -7616,7 +7624,25 @@ def _selftest():
             and _rc_fz_xyz_ok == 0
             and _rc_fz_xyz_bad == 2 and _u_fz_xyz_bad
             and raises(lambda: seal_manifest(_m_fz_xyz_bad, shell_manifest=_raw_fz_xyz_bad), ReadoutRefused),
-            'FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존')
+            'FZ P0-1/P2-1/P3: 소수 화학식 차단 · 괄호 배수는 바로 센다 (12-16 개정 · Li2(LiS3)2 통과 · Li2(LiS)2 는 원자 수지로 차단 · 짝 안 맞는 괄호 차단 · LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존')
+        # 12-16 개정: 실제 MP 스냅숏 (gabia) 의 괄호 화학식 여섯 · 괄호 음성 · 공용 파서가 괄호를 못 읽는다는 사실 (그래서 MP 화학식은 이 파서로만)
+        import dissolution_energy as _DE_paren
+        chk(_mp_strict_formula_counts('Li(TaS2)2') == {'Li': 1, 'Ta': 2, 'S': 4}
+            and _mp_strict_formula_counts('Li(TiS2)2') == {'Li': 1, 'Ti': 2, 'S': 4}
+            and _mp_strict_formula_counts('Li(ZrS2)2') == {'Li': 1, 'Zr': 2, 'S': 4}
+            and _mp_strict_formula_counts('Li7(Cu6S5)2') == {'Li': 7, 'Cu': 12, 'S': 10}
+            and _mp_strict_formula_counts('Li5(NbS2)7') == {'Li': 5, 'Nb': 7, 'S': 14}
+            and _mp_strict_formula_counts('Li7(SbS)2') == {'Li': 7, 'Sb': 2, 'S': 2}
+            and _mp_doc_elements('Li7(Cu6S5)2') == {'Li', 'Cu', 'S'}
+            and _mp_strict_formula_counts('Li(TaS2)0') is None
+            and _mp_strict_formula_counts('Li(TaS2)02') is None
+            and _mp_strict_formula_counts('Li()2') is None
+            and _mp_strict_formula_counts('Li(TaS2') is None
+            and _mp_strict_formula_counts('LiTaS2)2') is None
+            and _mp_strict_formula_counts('Li(Ta1.5S2)2') is None
+            and _mp_strict_formula_counts('Li(TaS2)2 ') is None
+            and _DE_paren.formula_counts('Li(TaS2)2') == {'Li': 1, 'Ta': 1, 'S': 2},
+            '12-16 개정: MP 괄호 화학식 여섯을 바로 센다 (Li(TaS2)2 → Li1 Ta2 S4 …) · 괄호 0 · 선행 0 · 빈 괄호 · 짝 안 맞음 · 괄호 안 소수 · 뒤 공백 차단 · 공용 파서는 괄호를 못 읽는다 (MP 화학식은 이 파서로만)')
 
         # FZ P0-2: 순방향 G0 셀 ↔ 봉인 host.uma 검증 (단일/전체 1.01배 · cell_A 단독 모순 · a_conv_A 단독 · 무힌트 좌표 · DFT↔UMA 혼용 · CLI readout)
         def _fz_uma_fwd(g_src, scale_mult=1.0, roles=None, *, set_cell=True, set_a=True, scale_pos=True):

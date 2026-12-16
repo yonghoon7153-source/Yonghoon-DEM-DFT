@@ -17,7 +17,7 @@ evidenceScope: single-source
 
 트랙 Li₂S 양극 도핑 (1저자 = 재민 · 계산 쪽 결정 = 사용자). 카드 `db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json` (안 고친다 · sha256 `5d3209d3…`) ·
 매니페스트 `db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json` (지금 sha256 `814bde23…` · D01–D16 채움 · 기계 칸 30 개 빔) ·
-도구 `tools/doping/li2s_screen.py` (Codex GF 최종 GO 판 · sha256 `9fd9ca0d…`) · 허브 `kb/projects/li2s_cathode_doping_track_2026_12_08.md` §⏭.
+도구 `tools/doping/li2s_screen.py` (sha256 `49cc63fa…` = Codex GF 최종 GO 판 `9fd9ca0d…` + 12-16 괄호 화학식 고침 — 블록 A · B 는 옛 판 `9fd9ca0d…` 로 돌았고, 그 뒤 세 블록의 지문을 새 판으로 바꿨어요 (다시 돌릴 때 ② · ③ 에서 안 멈추게 · 고친 곳은 MP 화학식 세기뿐이라 A · B 원자료는 그대로 써요) · 허브 `kb/projects/li2s_cathode_doping_track_2026_12_08.md` §⏭.
 **결과 전** — 이 노트에는 B₀ · V₀ · 격자 · MP 후보 같은 값이 없어요. 블록이 그 값을 화면에 찍지만 기계 칸이지 인용값이 아니에요.
 
 ## 한눈에 — 붙여넣는 것은 둘, 나머지는 여기서
@@ -265,7 +265,7 @@ PY
  && git -C $W log --oneline -1 | cut -c1-90 \
  && echo "== ② 지문 — 도구 여섯 · 카드 · 매니페스트 · 10-09 Li/S PP" \
  && ( cd $W && printf '%s\n' \
-   "9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f  tools/doping/li2s_screen.py" \
+   "49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914  tools/doping/li2s_screen.py" \
    "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py" \
    "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa  tools/cascade/dissolution_energy.py" \
    "0369973016775f06511149da2778d2c6ffb85878a0ff239799dc60f540af6580  tools/cascade/element_effects.py" \
@@ -311,10 +311,10 @@ PY
 - 정리는 **그 런 폴더 이름으로만** 해요 (`pkill -f "<그 런 폴더>/s0_gabia.py"` · 공용 이름 금지). 옛 런 폴더는 저장소 밖이라 그대로 둬도 돼요.
 - 다시 돌릴 때는 **tmux 안에서**: `tmux new -A -s li2s_a` (처음이면 만들고 있으면 붙는다 · 끊긴 뒤 다시 들어올 때도 같은 줄) → (③ 에서 키가 없다고 멈추면) `export MP_API_KEY=…` 따로 한 줄 → 블록.
   블록은 ① 에서 있는 worktree 를 받아 쓰고 ③ 이 올릴 폴더가 비었는지 보니까 다시 돌려도 덮어쓰지 않아요 (끊긴 런은 ⑧ 전이라 폴더가 없다).
-- 블록을 채팅에서 다시 붙이지 않고 저장소에서 꺼내 돌리는 한 줄 — 꺼낸 글자의 sha256 앞 16 자리가 `7252fcd03e95e6fe` (= 위 블록 · 225 줄) 일 때만 돌려요 (여기서 awk · mawk 둘 다 같은 바이트 확인 · 위 블록을 고치면 이 지문도 같이 고친다):
+- 블록을 채팅에서 다시 붙이지 않고 저장소에서 꺼내 돌리는 한 줄 — 꺼낸 글자의 sha256 앞 16 자리가 `53e074d83c0b8bbc` (= 위 블록 · 225 줄) 일 때만 돌려요 (여기서 awk · mawk 둘 다 같은 바이트 확인 · 위 블록을 고치면 이 지문도 같이 고친다):
 
 ```bash
-F=/data/work/runs/blockA_rerun.sh; rm -f $F; git -C /data/work/repo fetch -q origin claude/friendly-meitner-lldvar && git -C /data/work/repo show FETCH_HEAD:kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md | awk 'BEGIN{t="``" "`"} /^## 블록 A — gabia/{a=1} a&&$0==t"bash"{f=1;next} f&&$0==t{exit} f' > $F; if [ "$(sha256sum < $F | cut -c1-16)" = 7252fcd03e95e6fe ]; then echo "  블록 A $(wc -l < $F) 줄 · 지문 맞음 — 시작"; bash $F; else echo "⛔ 꺼낸 블록 지문이 다르다 — 돌리지 않았다"; fi
+F=/data/work/runs/blockA_rerun.sh; rm -f $F; git -C /data/work/repo fetch -q origin claude/friendly-meitner-lldvar && git -C /data/work/repo show FETCH_HEAD:kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md | awk 'BEGIN{t="``" "`"} /^## 블록 A — gabia/{a=1} a&&$0==t"bash"{f=1;next} f&&$0==t{exit} f' > $F; if [ "$(sha256sum < $F | cut -c1-16)" = 53e074d83c0b8bbc ]; then echo "  블록 A $(wc -l < $F) 줄 · 지문 맞음 — 시작"; bash $F; else echo "⛔ 꺼낸 블록 지문이 다르다 — 돌리지 않았다"; fi
 ```
 
 ## 블록 B — kgy (UMA 호스트 이완 · 7 점 E(V) · 체크포인트 · QE 판 · GPU · 푸시까지)
@@ -474,7 +474,7 @@ PY
  && git -C $W log --oneline -1 | cut -c1-90 \
  && echo "== ③ 지문 — 도구 다섯 (QE 런타임 함수 포함) · 카드 · 매니페스트 · 10-09 호스트 출력" \
  && ( cd $W && printf '%s\n' \
-   "9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f  tools/doping/li2s_screen.py" \
+   "49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914  tools/doping/li2s_screen.py" \
    "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py" \
    "7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a  tools/doping/run_uma_screening.py" \
    "f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py" \
@@ -543,7 +543,7 @@ echo "== L1 ① 받은 것 지문 · 매니페스트 · 카드 · 도구 그대�
 ( cd $P && sha256sum -c --quiet SHA256SUMS )
 printf '%s\n' "814bde23006bb5dd56df81a7e0a108d30bb3fffd753ef012369b1f441cf0a39b  $M" \
   "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777  db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json" \
-  "9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f  tools/doping/li2s_screen.py" | sha256sum -c --quiet -
+  "49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914  tools/doping/li2s_screen.py" | sha256sum -c --quiet -
 echo "== L1 ② 칸 값 모으기 (판 · 체크포인트 · id 메모) · 이완 · fcc · B₀ 미리 보기 확인"
 python3 - "$S" "$TD/set.json" <<'PY'
 import json, sys
