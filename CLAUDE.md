@@ -441,7 +441,7 @@ confidence high 금지.  규칙 `wiki/SCHEMA.md` · 점검 `python3 wiki/tools/l
 **② 고치기 전에 재현 테스트 먼저** (superpowers TDD): 결함을 재현하는 selftest 를
 **먼저** 추가하고 그 다음에 고친다.  실효 확인됨 — 스탬프 도장 경로 버그(6b),
 importlib 간선 누락(8b), 제약 문단 절단이 전부 이 순서에서 잡혔다.
-**③ 컨텍스트 예산**: 이 파일은 매 세션 전부 로드된다 (2026-12-16 정리 뒤 ≈ 250 kB · 2,050 줄 · 도구 추정 ≈ 80k tok — 실제 토큰은 다시 잰다).  닫힌 파생 이력은
+**③ 컨텍스트 예산**: 이 파일은 매 세션 전부 로드된다 (2026-12-16 정리 뒤 ≈ 205 kB · 1,590 줄 · 도구 추정 ≈ 66k tok — 실제 토큰은 다시 잰다).  닫힌 파생 이력은
 `python3 scripts/context_budget.py --closed` 로 확인하고 `--extract` 로 docs/ 에
 내린다 — **제약 문단은 원문 그대로 남기고, 하나라도 유실되면 도구가 거부한다.**
 ⚠ 산문 요약(caveman 류)은 금지 — 우리 가치는 한정어("하한", "relative-only",
@@ -802,45 +802,25 @@ predictor (GPR/RF) training can only be statically checked here; real
 training verified on the user's WSL machine.
 
 ### ★ 2026-07-23 세션 = 15 기능 + 5 적대리뷰 + 2 리서치 (docs/session_20260723_progress.md 정본) ★
-전부 완료·커밋·푸시: 자동화 등록훅③ · STEP4 near-null-B AMG **승자 직행 래치**(저율 ~15-34% 절감,
-해 불변) · #4b 뷰어 2D 단면 morphology(클릭→복셀) · DEM 고유 노란 하이라이트 · **취성→MPM crack-void**
-(fracture_scaffold+게이트) · #28 STEP3/ledger **periodic** · #30 **VGCF carbon-촉매 SE분해**(STEP3
-carbon-SE면적+STEP5 SPLIT) · #31 PTFE 브릿지(F1 OFF) · #29 **Joule hot-spot v1(맵)+v2(끝점보존 재분배기,
-Eₐ-free)** · **#33 v3**: litdb 적용표(litdb_application_table.md) + **코팅 프리셋 셀렉터**(coating_presets.py,
-LNO/LZO…, /step5 UI) + **ML 설계 폐루프**(ml_design_loop.py, Sobol 검증·SISSO/BO WSL).
-리서치: **LPSCl 분해-율 Eₐ 문헌 부재 확인**(날조 회피, Joule v2가 Eₐ-free인 이유) + litdb 65장 종합.
-남은 것: WSL 실학습(sklearn/pysisso/skopt)·앵커대기(Joule ΔT·코팅 √N shape·SDCP E_bind·NCA E175·
-코팅 LZO/Li₃PO₄ 배수)·후속훅(코팅 계면전도 --coat-sigma-b·So2022 core-shell·ML objective↔predictor 배선).
+
+전문(파생·표·이력) → `docs/claude_md_archive/session_15_features_20260723.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 ⚠ 데이터 폴더: 코드=stoic-knuth worktree(dem-web), 데이터=~/Yonghoon-DEM-DFT/webapp/* → WEBAPP_*_FOLDER 연결.
 
 ### ★ 2026-07-23 오버나잇 = 필드 프레임 + 첨가제 전면감사 + v3 ML (docs/ml_v3_surrogate_cycling.md 등) ★
-**필드 라벨링(발표용, "1V물리≠1C물리")**: 비교표 ⟨J_e/ion⟩ **@1V(수송프로브)+@1C(운전=j_1C, 전류보존)**
-병기 · 필드 컬러바 **@1C 주라벨 승격**(색패턴=1V·1C 동일=선형) · 비교 **공동스케일 @1C-peak 프레임**
-드롭다운(σ-max=@1V→DBE천장 / @1C-peak→SBE천장 273, 프레임별 천장케이스 자동전환) · 단일모드 @1V🔎+@1C🔋
-두 박스.  ★교훈: @1V은 σ_e/L 선형외삽(비운전), 논문 절대값 차이=**프레임(바이어스)** 이지 VGCF 아님
-(@1C 운전전류=용량×rate=VGCF 무관; @1V만 σ_e∝VGCF 반영).  **킷 배선**: 취성 fracture-scaffold(opt-in
-MPM_FRACTURE)+Joule 발열맵(기본ON)+periodic-σ(opt-in) → webapp 다운로드 zip 에 v3 열화물리 포함.
-**★ 첨가제 전면감사 (VGCF/PTFE/SuperP/SDCP/SWCNT, 5 병렬 에이전트 + 2차 코드·물리 리뷰)**: 코어 물리
-GREEN(**phase↔sid 규약 중앙화·정확·회귀테스트**; 탄소 전자망전용·PTFE 양망배제·#30 저항보존·날조 0).
-수정: 라벨/문서 7(E_bind INVALID·SDCP docstring 250·coating seed_morph particle·a3 ∪→monotone·voxel_cond
-레거시 σ 경고·carbon 1000 §F1) + 물리 3(**grade 밀도 조화평균 +13%편향 제거·4.8/2.0·C_am175 통일** ·
-**SuperP n_objects=실제 chain수**[2차리뷰 HIGH버그 `_fid.max()+1`→`np.unique().size` 전역오프셋 수정] ·
-**SWCNT ion_m 에 sid8(투명시) 포함**=σ_ion솔브↔BV계면 정합).
-**★ v3 ML (frame[5] payoff = 물리-유도 feature)**: **v3-1 EIS/DRT/ICA/CV**(`eis_drt_ica.py` — Randles
-R0+R_ct∥C_dl+Wo Warburg 각 소자를 STEP3/STEP4 물리서 유도=eis_fit 회로 정합=frame[4] 대조; Tikhonov DRT
-가 R_ct arc↔확산 분리; C_dl 앵커·R_w ASSUMED §F1) · **v3-2 surrogate**(`ml_cycle_surrogate.py` — 설계13+
-물리15(★차별)+cycle → R_int(N)·retention·σ 예측; GPR+RF WSL import-guard; 성장모델 ASSUMED-FORM) ·
-**v3-3 cycling 인제스트**(`cycling_data_ingest.py` — chemistry 게이트: sulfide=ABSOLUTE / liquid=FORM/METHOD-
-ONLY §F1; 레지스트리 Severson/NASA/Stanford/Oxford/sulfide).  전부 selftest PASS·커밋·푸시.
-남은 것: WSL 실학습(sklearn) · C_dl/R_w 실험 EIS 앵커 · 오픈소스 실다운로드 · webapp EIS/사이클곡선 패널 ·
-STEP4 PyBaMM 패리티(#5) · 앵커대기(불변: Joule ΔT·코팅√N·SDCP E_bind·NCA175).
+
+전문(파생·표·이력) → `docs/claude_md_archive/overnight_field_frame_additive_audit_v3ml_20260723.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
+★교훈: @1V은 σ_e/L 선형외삽(비운전), 논문 절대값 차이=**프레임(바이어스)** 이지 VGCF 아님
+(@1C 운전전류=용량×rate=VGCF 무관; @1V만 σ_e∝VGCF 반영).
 
 ### ★ 설계→구조 ML 예측기 확정 (2026-08-03, scripts/ml_design_structure.py + webapp/structure_predictor.py) ★
+
+전문(파생·표·이력) → `docs/claude_md_archive/ml_design_structure_predictor_20260803.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
 σ 삼중항은 **의도적으로 ML 타깃이 아님** — 스케일링법칙(.975/.953/.90)이 소관이고 ML 은 그
-법칙의 **입력(구조)** 만 예측.  방법론은 리포가 σ 에 이미 쓴 것 그대로: 해석적 LOOCV(hat) ·
-탐욕 전방선택 + n/k ≥ 15:1 · **중첩 CV**(항·λ·기저족 전부 폴드 안에서 재선택) · Laplace 사후
-PI + 경험 커버리지 · leverage 외삽 게이트 · 순차 D-최적 배치제안.  numpy 전용 → 배포 추론에
-sklearn 불요(예측기 페이지 영구 "Not Trained" 의 원인이었음).
+법칙의 **입력(구조)** 만 예측.
+
 **⚠ 곱항은 자유노브 6 개끼리로 제한이 생산 기본값 (free_products=True).**  13 특징 중 7 개가
 나머지 6 개의 대수적 함수(예: se_density_proxy=(100−am_pct)/d_se)라 유도량끼리의 곱은 물리적
 교호작용이 아니라 다항 재표현.  코퍼스 291 실측 대조(91 곱항 → 21 곱항):
@@ -849,153 +829,78 @@ sklearn 불요(예측기 페이지 영구 "Not Trained" 의 원인이었음).
   손실은 phi_se −0.011 / mpm_dg_mean −0.010 뿐.
 ⇒ 유도량 곱 70 개는 **정보 없이 후보만 늘려 다중비교 문턱을 올리고 헛적합을 제공하는 과적합
 연료**였다.  되돌리려면 --derived-products (대조 전용).  ★DO NOT 되돌리지 말 것.
-판정(nested 기준, --free-knobs 기본): USABLE 7 = phi_se .929 · se_of_solid .928 · tau .921 ·
-thickness .880 · phi_am .855 · cn .798 · f_perc .772 / WEAK 4 = coverage·am_cn .708 ·
-mpm_plastic_gain .587 · mpm_dg_mean .611 / REJECT 1 = use_porosity_pct .397.
+
 **★ use_porosity_pct 는 학습·노출 금지 열** — 게이트가 porosity 만 MPM 으로 바꾸고 φ 는 DEM
 것을 남겨, 닫힘 잔차 sd 가 ε 자체 sd 의 **78 %** (한 물리상태가 아님).  porosity 는 회귀 말고
 **ε = C − φ_SE − φ_AM** 로 계산(raw DEM 닫힘 1.0000±0.0000 = 정확한 항등식 → φ 너머 정보 0).
 낮은 R²(0.61 천장)의 원인은 정보부족이 아니라 **작은 차의 오차증폭 17×** (φ 합 0.844 vs
 ε sd 0.0486).  띠는 전파-가정이 아니라 학습 때 **측정한** 폴드-밖 잔차 sd 2.98 %p.
-교호작용(--interactions): f_perc 가 유일한 강신호(linear .532→full .783, Δ교호 +0.257) —
-쌍이 d_se×am_pct · d_se×rve · am_pct×rve = 퍼콜레이션 문턱 + 유한크기 스케일링으로 물리 정합.
+
 **⚠ GPR 경로(predictor_engine)의 CV_R² 는 위 nested 와 같은 척도가 아님** — 커널 6 개 중
 최댓값을 전체 데이터로 골라 보고(max-of-6 낙관) + scaler_X/y 를 폴드 나누기 **전에** 적합
 (표준화 누수).  나란히 크기 비교 금지.  고치려면 커널선택 중첩 + 스케일러를 폴드 안으로(WSL).
 
 ### ★ 황화물 SE 기계 안정성 = Fan 2026 §3.5 (2026-08-06, docs/sulfide_se_mechanical_anchors.md) ★
+
+전문(파생·표·이력) → `docs/claude_md_archive/sulfide_se_mechanical_fan2026_20260806.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 출처 = **정본 litdb 카드 `fan2026_sulfide_assb_stability_review_ECERD2600097.md`**
 (friendly-meitner-lldvar; ECER-D-26-00097 **미출판 draft** → 인용은 "submitted to ECER" 로만).
-그 카드 §3.5 를 우리 파라미터에 대조한 것 (카드가 정본, 이 문서는 대조 기록):
-- **E 10–30 GPa** → 카드가 이미 우리 DFT(E_VRH 22.06 / modelc 27.66) 정합 확인 ✓.  실-bulk 24
-  · Bazzoun 22.1 도 밴드 안.  MPM 1.53 / DEM 1.35 가 밖인 건 frame[2] 3-층 구분(연화=재배열
-  프록시, 물성 아님) 그대로.
-- **★ K_IC 0.2–0.4 MPa·m^½** → 평면변형 G_c=K_IC²(1−ν²)/E (ν=0.37) 환산, 중앙(0.3·E24) =
-  **3.24 J/m² vs A10 CZM 의 Bucci 2.8±1.8 — 16% 차, 밴드 한복판** ⇒ **단일-출처 G_c 앵커가
-  독립 이중화**되고 카드가 "K_IC 는 우리 밖(H-리스트)"이라 적은 것이 절반 해소.
-  (전제: E≈24.  E=10 이면 13.8 로 밴드 이탈.)
+
 - **★★ 입경 = 닫힌 설계창** (가장 값진 지점).  기계(Fan): **>3 µm 파쇄**(탄성에너지 축적>K_IC)
   / **<1 µm 협동변형**.  이온(우리 정본): **Cronau(r_SE)가 sub-µm 에서 σ_grain 절삭**(r≥0.5µm
   1.00 → 30nm 0.33).  두 축이 반대 ⇒ **생산 기본 r_SE=0.5 µm(⌀1.0)가 두 축 최적점에 동시 착지**
   (이온 무손실 최대 크기 ∧ 기계 협동변형 영역) = 사후 정당화된 설계근거.  **코퍼스 r_SE=1.5 µm
   (⌀3.0)는 파쇄 임계 위** → 우리 Auerbach fracture 가 거기서 반응하는지 = **문헌-앵커 fracture
   검증 표적**.  ⚠ 선행: draft §3.5 의 "3/1 µm"이 지름인지 반지름인지 확인(본문 명시 없음).
-- 폴리머 복합(refs 125–127, 인성↑) → 우리 PTFE 는 절연 배선뿐 **기계 기여 0**; 배수 미제시 →
-  훅만 (§F1).  조립압 최적화 → 우리 Heckel(P_y 138)·하중분담(H_AM 3.83)·다압력 트랙 그 자체
-  (+카드 §138 보너스: 성형압↑ → 계면 dense amorphous P₂Sₓ → **총발열 40–50%↓**, Joule #29 미배선).
 
 ### ★★ SE 응답곡선 베드-전이 = 기각 (2026-08-06, docs/se_curve_transfer_verdict_20260806.md) ★★
+
+전문(파생·표·이력) → `docs/claude_md_archive/se_curve_bed_transfer_rejected_20260806.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 `REAL14_SE_CURVE` 를 φ_SE_local 로 색인하면 다른 베드에도 쓸 수 있다는 전제를 **실측 기각**.
-판정 도구 `scripts/analyze_se_curve_transfer.py` (재하율 게이트 내장, selftest 10/10).
-- **① 재현 Δ 0.00 %** (t 28.244·σ 0.1582) — 스크립트 유실 후 현재 코드로 비트 일치 ⇒ 곡선 출처 닫힘.
-- **② 해상도** 192 vs 384: σ 최대 19.6 % 지만 **φ-등가 |Δφ| ≤ 0.0157(1.6 %)** — 곡선이 수직인
-  구간이라 세로가 부풀 뿐.  192 사용 가능 (재하율은 n_grid 무관 = 순수 해상도 비교).
-- **③ 재하율** (같은 베드·같은 ε, 마하 0.0306→0.01): 두께 −0.0 % · **σ +4.8 %**.  느릴수록 σ↑
-  = 관성이 응력을 **낮추고** 있었다.  4.8 % 는 작아 **곡선 절대값을 실험과 대조 가능**
-  ("상대비교 전용" 라벨 불필요).
-- **④ 전이 = ★기각**.  재하율 일치(0.0306 vs 0.03 = 1.02×) 후 같은 φ 에서
-  **φ0.700 2.96× · 0.754 2.83× · 0.851 3.65× · 0.905 3.83×**.  ⚠ 재하율 맞추니 배수가 줄지 않고
-  **20–28 % 늘었다**(kit 이 3.4× 빨라 과소평가돼 있었음) → 교정이 결론을 강화.
-  기전 단서: kit 은 φ0.632 서 아직 σ=0(real14 는 0.073) = **개시 늦고 뒤가 가파름**; kit 최대
-  σ 1.012 GPa = **σ_y(0.30)의 3.4배** — 편차는 σ_y 에 갇혀도 정수압(K=25.5)은 안 갇힌다 ⇒
-  real14 SE 는 아직 공극으로 **흐르는 중**, kit SE 는 잔여공극에 **닿지 못해 가압 중** =
-  같은 φ 라도 **잔여공극 도달가능성(채널 기하)이 다르다** = φ 가 못 담는 자유도.
+
 - 가드: `am_load_balance_jam.CURVE_BED` + `assert_curve_bed()` — 다른 베드면 경고(거부 아님;
   베드별 곡선 전까지 유일 수단이라 막으면 파이프라인이 선다).  selftest 49/49.
 - **영향**: 6mAh 10케이스·다압력 H_AM 의 비-real_14 부분 = 절대값 최대 ~3.8× 불확실 →
   order-of-magnitude 로만.  **안전**: real_14 자신(H_AM 3.83)·곡선 절대값·같은 베드 해상도.
-- **다음**: 3배 차가 조성인가 두께(≈4×)인가 분리 — `kit_ps_{0_10,3_7,5_5,7_3,10_0}` 은 두께가
-  비슷하고 조성만 다르다.  겹치면 두께 원인 → σ(φ,h) 2-변수로 확장 가능; 흩어지면 조성 원인 →
-  베드별 곡선 불가피(단 개시 φ₀ + 강성 2-파라미터 족으로 접히는지 먼저 확인).
 
 ### ★★ 후속: 조성이 원인 — σ(φ, d_h) 2변수 후보 + ⚠격자 교란 (2026-08-06 저녁) ★★
-`kit_ps_{0_10,3_7,5_5,7_3,10_0}` = **두께 ±1.4% · SE/solid ±0.5%p · P:S만 다른** 대조군.
-⚠ **정정 2026-08-07 (감사)**: "마하 0.030 동일"은 **ps_7_3 에 대해 사실이 아니었다** — 그 킷의
-192 점 5개는 **전부 V/c_P 0.1048**(기하 규칙이 두께 113.9µm 에서 주는 값)이고 0.03 런이 없다.
-같은 φ 에서 **σ 가 P:S 순서대로 완벽 단조** (S만>3:7>5:5>7:3>P만; 두 φ 모두 정렬 →
-우연 확률 ~7e-5 = 계통):  φ0.72 **0.700/0.546/0.492/0.467/0.374 = 1.87×** · φ0.81 1.40×.
-⚠ 이 중 **0.467(ps_7_3)만 현존 파일로 재현 불가**(0.1048 런 보간 = 0.375, 출처 미상); 나머지
-4값은 3점 선형보간으로 정확히 재현된다.  **헤드라인 1.87× 는 양 끝(둘 다 0.03)이라 무영향.**
-방향이 기전과 일치 — **작은 AM 많음 = 좁은 채널 → SE 가 잔여공극에 못 닿아 가압**.  φ↑ 에서
-산포 축소(1.87→1.40)도 정합(잼되면 조성차 묻힘).
-⇒ **조성만으로 1.87×** (real_14↔ps_7_3 2.96× 의 로그로 58%) → 나머지는 두께·SE함량.  **둘 다 실재.**
-★ **채널 폭 하나로 접힌다**: `d_h = V_free/S_AM` (φ0.72) 로 색인 시 **log σ vs log d_h**
-(d_h 501→1458 nm).  성립하면 새 전극마다 5점 재는 대신 **스캐폴드에서 d_h 계산 → 곡선 이동**
-= 측정 부담 소멸.  ★★ **갱신 2026-08-11 — 192 5침대 정식 인용 완성**: V100 재대여로 ps_7_3 의 0.03 런
+
+전문(파생·표·이력) → `docs/claude_md_archive/dh_collapse_composition_grid_20260806.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각 · 허공을 가리키던 '위 · 아래' 1 곳만 보관 파일로 고침):
+
+★★ **갱신 2026-08-11 — 192 5침대 정식 인용 완성**: V100 재대여로 ps_7_3 의 0.03 런
   3점을 실측(EXIT=0 ×3) → **φ0.72 σ=0.4226** (옛 "출처 미상 0.467" 문제 **닫힘**).
   **192 인용값 = 5침대 −0.563 / R² 0.910** (5점 **전부 보간**, 외삽 0).  옛 4침대
   −0.542/0.933 은 ps_7_3 이 없던 시절 값 = 역사.  R² 하락은 점 추가에 따른 것이고
   기울기는 −0.542→−0.563 으로 **가팔라져** ④ 의 "격자 조이면 |기울기|↑" 와 부호 일치.
   288 4침대 −0.596/0.967 은 그대로.
-★★ **288 5침대 완성 + 공통 φ 선택이 결론을 바꾼다는 발견 (2026-08-11 저녁)** — ps_7_3 288@0.03
-  (ε 7.42, EXIT=0 6685s) 완주로 5침대가 찼다.  **그런데 φ 0.72 로 적합하면 접힘이 "약함" 으로
-  나오고 φ 0.75 로 하면 "성립" 이 된다** — 이유는 **외삽 규모**다:
-  | grid | φ | 기울기 | R² | 잔차sd | LOO | 구성 |
-  |---|---|---|---|---|---|---|
-  | 192 | 0.72 | −0.563 | 0.910 | — | — | 보간 5 · **외삽 0** (기존 인용값) |
-  | 192 | 0.75 | −0.532 | 0.877 | 0.094 | 0.218 | 보간 5 · **외삽 0** |
-  | 288 | 0.72 | −0.649 | 0.844 | 0.132 | 0.405 | 보간 1 · 외삽 4 (**최대 0.0346 = 문턱 7배**) |
-  | 288 | 0.75 | **−0.575** | **0.926** | 0.077 | 0.155 | 보간 1 · 외삽 4 (최대 0.0126) |
-  · **288 은 침대 4개가 φ 0.737–0.755 에 착지**(단일점)했는데 0.72 로 끌어내리면 어긋남이
-    문턱의 7배가 되고 그 보정을 **192 기울기**로 한다 → ps_7_3 만 288-실측 보간이라
-    **보정 방식이 섞인다**.  0.75(단일점 착지 중앙값 0.7512)에서는 어긋남이 ≤0.0126 로 준다.
+
   · ⇒ **규칙: 공통 φ 는 단일점 침대들의 착지 중앙값에 둔다** (모든 침대가 같은 정도로만 보정).
-  · **같은 φ 0.75 에서 192→288: R² 0.877→0.926 · 잔차sd 0.094→0.077 · LOO 0.218→0.155 ·
-    |기울기| 0.532→0.575** — **네 지표가 전부 개선/가팔라짐 방향**이라 ④ "격자 조이면 |기울기|↑"
-    와 자기일관.  ⇒ **접힘은 성립하고 정밀화가 그것을 강화한다.**
+
   ★★ **대등화 완주 2026-09-28 (verdict §⑩-b)** — 8 런 뒤 288 도 **보간 5 · 외삽 0**: φ 0.75 **−0.561 / R² 0.914** ·
-    φ 0.72 **−0.686 / R² 0.863** ⇒ 위 "강화" 문장은 **φ 0.75 에서만** 선다 (φ 0.72 는 192 의 0.910 보다 낮다) · φ 감도는
+    φ 0.72 **−0.686 / R² 0.863** ⇒ 보관 파일의 "강화" 문장 (접힘은 성립하고 정밀화가 그것을 강화한다) 은 **φ 0.75 에서만** 선다 (φ 0.72 는 192 의 0.910 보다 낮다) · φ 감도는
     외삽을 없애도 60 % 남는다.  ⚠ 점들이 **코드 세대 셋** (08-06/07 · 08-11 · 09-27) 에 걸쳐 있다 → ✅ **재현 2 런 = 세대 무해 (09-30 · §⑩-b · Δ ln σ ≤ 0.0005 · 두께 차 0)**.
     ★ **ps45 표본 밖 시험 (09-30) = PARTIAL** — 동결선이 AM_P 4.5 µm 침대 5 개 중 4 개를 ±2 sd 안에서 예측 · 가장 좁은 `ps_0_10_r45` 만 밖 (r +0.173 · 저해상인데 r > 0 = 해상도로 설명 안 됨) ·
     prereg §6 · `docs/data/ps45_dh_transfer_20260926/`.
-    아래 "대등하지 않다" · "12 런" 두 줄은 **08-11 시점** 서술이다.
-  ⚠ **288 5침대는 192 5침대와 프로토콜이 대등하지 않다** — 192 는 침대당 3점(전부 보간)인데
-    288 은 ps_7_3 만 4점이고 나머지 넷은 **1점씩**이다.  대등하게 하려면 4침대 × 3점 = **12 런
-    (~20 h GPU)** 이 필요하다.  현재 288 값은 "소규모 외삽 포함" 으로 라벨할 것.
+
   ⚠ LOO 는 288/φ0.75 에서도 **0.155 = 한 점 의존 경고**가 남고, 기울기는 여전히 **하한**
     (차수 ≈0.10 비수렴) 이라 **물리상수 인용 금지** — R² 만 해상도에 걸쳐 뜻이 있다.
   ⚠ φ 선택 감도 자체가 기록 대상: 192 는 φ0.72(0.910) > φ0.75(0.877) 로 **반대 방향**이다
     (192 는 둘 다 완전 보간이라 방법 혼합이 없다) ⇒ R² 는 φ 에 ±0.03–0.05 흔들린다.  도구 = `scripts/fit_dh_collapse.py`(보간·재하율 게이트·LOO 내장,
 selftest 19/19; `--mach 0.03` 필수, `--list` 로 섞임 먼저 확인).
-★★ **288 검증 완료 (2026-08-07)**: 중간 3침대를 288 에서 재어 5점 완성 → 같은 4침대 기준
-**192 −0.543/R² 0.933 → 288 −0.596/R² 0.967 = 접힘 성립·강화**(192 의 접힘은 미해상
-아티팩트가 아니다).  강건성: 보정 규약 무관(생 −0.652/0.956 vs 보정 −0.596/0.968 둘 다
-R²>0.95) · 양 끝 어느 쪽 빼도 R²≥0.946(LOO 는 지수 얘기지 접힘 얘기 아님).  ⚠ 288 에서도
-`d_h/dx ≳ 3.5` 는 **3/5 만 통과**(좁은 둘 2.65/3.28셀) — 그런데 ps_0_10 이 잔차 선-위이면서
-최다 미해상이라 참값은 더 위 → **참 기울기는 −0.596 보다 가파름**(④ 비수렴 방향과 자기일관).
-정본 §⑥⑦: docs/se_curve_transfer_verdict_20260806.md.
-★★ **격자 판정 완료 — 조성 효과는 아티팩트가 아니다** (같은 날 밤).
-① **384 는 원리적 불가**: 두께 ~105 µm 침대는 384 서 ≈224M pts × 158 B ≈ **35 GB > VRAM 32 GB**
-(실측 OOM).  SE 부피가 킷마다 같으므로 시리즈 전체 해당 — **두께 100 µm 급 = 384 불가**로 기록.
-② 대신 **아래로 내려 방향**을 봤다(Richardson): n_grid **128**(좁/넓 1.18/3.43 셀) 양 끝 재측정.
-  ratio **128 = 1.781(생) · 1.697(φ보정)  vs  192 = 1.870** → 격자를 조이면 **+5~10 % 증가**.
-  (128 두 점이 φ 0.7577/0.7429 로 어긋나 착지 → 192 곡선 기울기 2.67/1.01 로 φ0.750 보정; 방향 동일.)
-③ ★ **사전 예상이 부호부터 틀렸다**: "미해상 = 인공적으로 뻣뻣 → 비 감소"로 봤는데 **반대**.
-  이유 — **좁은 채널이 미해상이면 협착이 격자에서 사라져 SE 가 자유롭게 통과 → σ 가 낮게** 나온다.
-  격자를 조여야 협착이 드러나며 σ↑.  128 의 1.18셀 = 사실상 협착 없음, 192 의 1.77셀 = 부분 노출.
-④ **3점 수렴 판정 (같은 날 밤)** — `--gpu-mem 8` 만 붙들다 V100 32GB 를 안 쓰고 있었다.
-  재계산하니 **288 은 V100 가능**(점+격자 15.0 GB) → 세 번째 점을 얹었다:
-  **128 → 1.697 · 192 → 1.867(+0.170) · 288 → 2.030(+0.163)**, 증분비 0.96.
-  dx 가 매 단계 1.5배씩 줄었으므로 겉보기 차수 **p = ln(0.170/0.163)/ln1.5 ≈ 0.10**
-  = **사실상 수렴 안 함**(2차면 증분이 1/2.25 로 줄어야).  Richardson 극한 5.8 은 점근영역
-  밖이라 **무의미**.  |slope| 도 0.541@192 → **0.663@288** 로 계속 상승.
+
 ⇒ **(a) 조성 효과는 확정 실재** (dx 2.25배 조이는 내내 단조 증가·부호반전 없음)
   **(b) 크기는 이 방법·이 두께에서 도달 불가** — 501nm 채널을 8~10셀로 풀려면 n_grid≈900
   (384 조차 35GB 로 V100 초과)  **(c) |기울기| ≥ 0.663 (하한, 288 기준), 참값 미상 —
   지수는 반드시 하한으로 보고**.  d_h 색인 자체는 **성립**(R² 0.935).
-  사전등록 밴드는 부호 가정이 틀려 무효 — 판정은 **변화 방향**으로.
+
 ⚠⚠ **소급 가드**: 좁은 채널을 가진 **모든 MPM 결과**에 같은 편향 — 미해상 협착은 격자에서
   사라져 재료를 통과시키므로 **SE-rich·소입자 침대는 SE 응력을 과소평가**한다.  같은 격자·
   같은 침대류의 **상대 비교는 공통모드 상쇄로 안전**하나, **절대값과 d_h 가 다른 침대 간
-  비교는 영향**.  → **확인 대기: REAL14_SE_CURVE 를 잰 real_14 의 d_h/dx (n_grid 384,
-  dx 141nm)** — 충분히 크면 그 곡선 안전, 작으면 그 절대값도 하한.
-⑤ **소급 가드 해소 (같은 날 밤)**: 민감도는 절대 격자가 아니라 **d_h/dx(채널당 셀 수)의 함수**다.
-  같은 2.25배 정밀화(128→288)에 **좁은 침대(1.18→2.65셀) +23.8 % vs 넓은 침대(3.43→7.71셀)
-  +4.0 %** — 6배 차.  **REAL14_SE_CURVE 는 n_grid 384 에서 d_h/dx = 3.56~5.41 셀**
-  (φ 0.60→0.91 에서 d_h 765→505 nm) = 넓은 침대와 같은 밴드 ⇒ **하한 곡선이 아니다, 잔여
-  격자의존 ~4 %**.  오전의 real_14 192↔384 대조에서 σ 최대 19.6 % 였던 것도 이제 설명된다 —
-  192 에서는 1.78~2.70셀로 미해상이었고 384 에서 3.56~5.41 로 올라왔기 때문(노이즈가 아니라
-  같은 협착-해상 현상).  ⇒ 소급 가드는 **d_h/dx 가 작은 케이스에만** 적용, real_14 기반
+  비교는 영향**.
+
+⇒ 소급 가드는 **d_h/dx 가 작은 케이스에만** 적용, real_14 기반
   결과(H_AM 3.83·하중분담·곡선 절대값)는 무영향.
 ★★ **신규 실용 규칙 (모든 scaffold MPM 에 적용)**: `d_h/dx = (V_free/S_AM)/dx ≳ 3.5`
   = SE 응력을 믿을 수 있는 최소 해상도.  **스캐폴드 CSV 만으로 GPU 없이 사전 계산** 가능 —
@@ -1003,7 +908,8 @@ R²>0.95) · 양 끝 어느 쪽 빼도 R²≥0.946(LOO 는 지수 얘기지 접�
   1.18셀 +23.8 %.  ⚠ 3.5 는 "잔여의존 ~4 %" 실용선이지 수렴 보장선 아님(④ 차수 0.10).
 ★ 실용: d_h 의 가치는 **다섯 침대를 하나로 접는 것**이지 지수 절대값이 아니다.  격자를 조이면
   기울기는 가팔라져도 **정렬은 유지** → 쓰려는 해상도에서 지수를 보정해 쓰는 것이 자기일관적,
-  단 그 지수를 **물리 상수로 인용 금지**.  다음: 중간 3침대도 288 에서 재어 R² 유지 확인(~6.6h).
+  단 그 지수를 **물리 상수로 인용 금지**.
+
 정본: docs/se_curve_transfer_verdict_20260806.md.
 
 ### ★ MPM 재하율 함정 — 크로스-베드 비교 (2026-08-06, commit 73626353) ★
@@ -1020,112 +926,40 @@ real_14(31.3µm) V/c_P 0.031·V/c_S 0.22  vs  kit_ps_7_3(113.9µm) V/c_P 0.105·
 가드: mpm3d 가 기하 규칙 사용 시 경고 출력 + planner 가 `--platen-mach`(기본 0.03) 항상 포함.
 
 ### ★ 활성 트랙 (2026-07-15): SDCP manuscript + STEP 파이프라인 ★
-STEP1(DEM)·STEP2(MPM 압밀/payload)·STEP3(복셀 Kirchhoff σ_e/σ_ion + pore-τ +
-분산 + collector) = production.  STEP4-v1(저율 선형 BV 반응분포) = payload 탑재.
+
+전문(파생·표·이력) → `docs/claude_md_archive/active_track_sdcp_step_pipeline_20260715.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각 · 허공을 가리키던 '위 · 아래' 2 곳만 보관 파일로 고침):
+
 **STEP4-v2(갈바노/CV 시간전개: 비선형 BV+구형확산, COMSOL 방정식-수준 패리티·selftest 내부검증 — ⚠수치 패리티 런(PyBaMM/COMSOL 매치드-조건) 대기, defense_review_20260720) = 2026-07-15 구현**
-(`scripts/step4_dyn.py`, selftest 20/20, 물리·수치 2-agent 리뷰 반영; pybamm 앵커
-`scripts/step4_pybamm_anchor.py`; V100 스모크→SBE/DBE rate 비교 진행).
-**★ 2C CCCV 충전 완주 (2026-07-21, run_both 직렬)**: delivered CC끝 81.5/83.0(+1.5%p) → CV후
-88.9/**89.6**(+0.7%p), CC ΔV 9.3mV=옴4.5+kin4.8 — 방전(7.9mV)과 대칭 = 수송-기원 양방향 확인.
-rate-capability 이득(열역학 용량 아님), 원장 §5.5.
-**★ R_int 풀셀/사이클 프로젝트 (2026-07-20~21, docs/project_rint_fullcell_cycling.md 정본)**:
-Phase0 앵커조사 ✅ + R_int(N) reference 설계(다-항: R_contact[Holm−0.5+R_ct−1]+R_tort[SE이온-τ]+
-R_chem(N)+R_collector(N)+Δ_special; defense 수정 반영) ✅ + **Phase1 배선 ✅**(`rint_eis_anchors.csv`
-[kim2025 pdf_verified 최고앵커]·킷 `--step4-r-int`·webapp `&s4rint=`·σ_apparent pristine/cycled 분리
-=§6.1 MIX 해소) + **A11-② `rint_cycle_traj.py`**(양끝-고정 assumed-form 밴드 + 체크포인트 명령) ✅.
-Phase2 진행: DBE 2C R_int={0 ✅ 89.6%, 10 V100 실행중}.  **step4 운전-φ(z) export 추가**(viz phi_z:
-φ_e µV-평평 vs φ_i 수십mV 미러 — 새 런부터).  실측 분해: 2C 옴강하 전자 0.01-0.03mV vs 이온 84-90mV.
-**백로그 A5~ 일괄 진행(2026-07-21)**: A13 pore-PNM ✅(nearest-seed; watershed_ift 오분할 기각) ·
-A7 graded-z ✅(--poro-grad 총량고정 게이트 + cb K=8 설계프로파일) · **A8 NCA ✅스캐폴딩**(★검증이
-E=175 배선 차단 — Kang "assumed"+Koerver umbrella, 140 vs 175=출처-방법 artifact; --cam nca는 σ_e만
-Amin-태그 배선, docs/nca_material_preset.md) · A10 시간축분업 명문화 ✅.  defense 리뷰 정본:
-docs/defense_review_20260720.md (COMSOL-대체 verdict: σ-삼중+미세구조 필드=대체 가능[Bazzoun 입증],
-잔여 1조각=STEP4 PyBaMM 패리티 런).
-**★ bimodal 준비 (2026-07-21, SDCP 후 직행 예정)**: STEP4 per-particle 전기화학 분리 구현+3각리뷰
-20건 반영+커밋 — RadialDiffusion D [n_p]·i0_p(진폭만, 모양 공유)·`--d-s-poly/--d-s-sc/--i0-poly/
---i0-sc/--am-split-um`(반경문턱 3.5µm, 기본 미사용=bitwise 동일 경로·기본값 없음 §F1)·킷
-`--step4-ds-*` env override+`_dsP..S..` 태그+생성시점 베드-분리 거부·viz am_electro_split 병기·
-selftest +4 전체 PASS.  **SC/PC 앵커 (41건 적대검증 완료)**: `docs/ncm_sc_poly_electrochem_anchors.md`
-+CSV — ★핵심: 액체-셀 "PC 1오더 빠름"(Trevisanello)은 균열-전해액 침투 기전 → **ASSB에선 역전**
+
+★핵심: 액체-셀 "PC 1오더 빠름"(Trevisanello)은 균열-전해액 침투 기전 → **ASSB에선 역전**
 (Ruess/Jung: SE 침투불가, 5C SC74/PC42%) → poly=Chen2020 4e-15(2차입자-반경 규약)…3e-14(FEM 체인,
 현행 기본값=측정 아님 명기), SC=1.5e-15–1e-14 밴드; **i0 SC/PC 정량 부재 확인 → 값 미지정, 스윕 전용.**
-**★ A10 v1 구현+실전+리뷰 (2026-07-22)**: `docs/a10_cycle_chemomech_design.md` — 앵커(Bucci
-G_c 2.8±1.8·ΔV≈3% 개시·Γ<1000 게이트; Parks poly +19% 팽창=격자 −5.1%와 부호 반대; Kang&Shin
-R_int(N) 4.4×/1.5× 검증타깃; **[출처 정정 2026-08-19]** LIGGGHTS ±6% 반경진동 선례 =
+
+**[출처 정정 2026-08-19]** LIGGGHTS ±6% 반경진동 선례 =
 `litdb/papers/dem_mechanical_stresses_ssb_electrode_cycling.md` (ESM 2024) — ⚠ 옛 표기의
 "Alabdali" 는 `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` (JPS 580, 233427) 로 읽히는데
-**그 논문이 아니다**: 그쪽은 LAMMPS 이고 사이클도 ±6%도 응력 출력도 없다).  `scripts/cycle_contact_ledger.py`
-(옵션 A 접촉-원장 후처리): 사이클당 AM 수축→접촉 개구 Bucci CZM 판정→f_broken/A_rel/R_ct몫/
-σ_rel/Γ* 궤적, CYCLE-STEP 1~5 스텝화.  **첫 실런(WSL 100cyc): mono R_ct 1.05× vs bimodal 1.51×**
-(Kang&Shin U-NCA 1.5×/B-NCA 4.4× 방향·즉시파단·Γ* 393vs1100 판별 = 3앵커 동시 정합; 헤드라인 =
-"접촉-기계 몫 vs 화학 몫" 분해).  **3각 적대리뷰(wf_60455c5a) 6건 수정**: ①rnm_sigma 고립노드
-특이계→연결성분 제한 근본수정(퍼콜 미퍼콜 오진 차단) ②AM-AM 범주오류(δcr=SE-상 cohesive를
-강체접촉에 오용)→AM-SE+SE-SE만 CZM·AM-AM 재폐합(σ_e_rel 0.21→**1.000 정정**, 열화=반응면
-R_ct만=Yun 정합) ③R* 감쇄반경 프록시 ④forbid/partial/elastic 3-모드 재습윤(§5-4) ⑤Γ* 라벨·가드.
-selftest 6/6 PASS.  ⚠ σ_e_rel 재실런 필요(≈1 예상), R_ct·σ_ion·Γ*는 불변.  **메커니즘 확정·스택압↔
-재습윤 매핑은 §5 미결(사용자 논의).**
-**★ 2회 코드리뷰 + poly-mode 정합 (2026-07-22, code/electrochem/physics 3렌즈)**: bimodal 1.51× 헤드라인은
-`--poly-mode shrink-proxy`(v1 COMMON-SHRINK: poly도 수축→계면 debond) 산출 — A-1 MPM(poly 외피 '팽창')과
-**부호 상충**.  물리 정정(electrochem#3/물리#1): SC(2µm)=계면 debond / **poly(6µm)=입계 내부 void**(계면 유지).
-→ ledger `--poly-mode expand-void` 추가(poly 계면 CZM 제외 + `poly_internal_void_frac` ASSUMED-FORM 별도보고,
-σ_e 미결합=앵커 대기; selftest 7/7).  **1.51×의 poly-계면 debond 몫이 물리적으로 잘못** → expand-void 재실행 시
-R_ct 성장은 SC-계면 debond 몫만 남고 poly는 내부-void로 이동(Kang&Shin bimodal 4.4× 증폭 후보=poly 내부열화).
+**그 논문이 아니다**: 그쪽은 LAMMPS 이고 사이클도 ±6%도 응력 출력도 없다).
+
 **방향(bimodal>mono) 불변, 1.51× magnitude는 shrink-proxy 아티팩트 → 재해석 필요**(GPU A-1 앵커로 void→σ_e
 결합 캘리브 후 확정).  docs/real_degrading_electrode_design.md §6 N6-b.
-⚠⚠⚠ **아래 SDCP 캠페인 문단은 2026-08-13 부로 HISTORICAL — 인용 금지.**  전자·이온 이득
+⚠⚠⚠ **보관 파일의 SDCP 캠페인 문단은 2026-08-13 부로 HISTORICAL — 인용 금지.**  전자·이온 이득
 수치(+45.4 / +5.6 / +52.0 / +51.07 %)는 **전부 vox 0.4 µm 격자의 산물**이고, 격자를 조이면
 σ_e 비는 +42.15 → +16.21 → **+8.49 %** 로 계속 내려가며 σ_ion 비는 **부호가 뒤집힌다**
 (+7.42 → −0.92 %).  미수렴이라 **대체 수치도 아직 없다**.  현재 상태는 이 파일 맨 위 SR-01
-절과 `docs/reviews/claims.json`(CL-24 하향판 · CL-25~28)을 볼 것.  아래는 그 시점의
+절과 `docs/reviews/claims.json`(CL-24 하향판 · CL-25~28)을 볼 것.  보관 파일은 그 시점의
 기록으로만 남긴다 (prereg·실패 이력 보존 목적 — 지우지 말 것).
 
-(⛔ 아래 문단은 철회된 이력이다 — CL-24)
-SDCP 캠페인: 3.18mAh base/SBE/DBE 완료(전자 +45.4%/이온 +5.6%/반응면 +18%),
-**★σ_SDCP 250 재실행 완료(2026-07-17): σ_e 3.002 = SBE 대비 +52.0% = 새 헤드라인**
-(침대 byte-재현, 분담 10→7% 역행 지속, 천장의 82% 실현; 스윕 5점 완성.  같은 날 SBE
-재건 1.979 +0.2% 재현.  잔여: DBE-250/SBE step4 그리드 → 본곡선 (SBE/DBE)×(0.5/1C))
-**σ_SDCP 스윕 {15/50/150/1500} 완료**(+0.8/+25.8/+45.5/+63.4% — 크기는 σ_SDCP
-강의존·최악 무손해·분담 역행=직렬 시그니처; `docs/data/sdcp318_sigma_sdcp_sweep/`),
-잔여 = E_bind DFT(gabia).  기록: `docs/manuscript_sdcp_sigma_e_mechanism.md`(최종판)
-+ `docs/sdcp_318_base_sbe_dbe_comparison.md`(수치 원장) + `docs/step4_v2_design.md`.
-**★ PENDING (2026-07-19; UPDATE 2026-07-20 — webapp+kit 기본 x100=0.9084로 변경 완료, 잔여=실측 OCP앵커·I_1C규약·코퍼스 재run): STEP4 방전창 ASSB vs-Li 재산정** —
-x0=0.264 · x100 **기본 0.9084**(NMC811 GITT 실측 max; webapp+kit 2026-07-20, &s4x100=로 override).  옛 x100=0.854는 Chen2020(NMC811‖*흑연* 풀셀 2.5–4.2V) 양극 stoich라, 우리 **NMC-vs-Li
-반쪽셀**(=Li-금속 음극 ASSB)에선 x100서 **3.5V 조기종료**(2.5V·깊은 용량 못 뽑음).  버그 아님(창 부적합),
-**SBE↔DBE 비교엔 무영향(공유창 상쇄, 3.5V절단=보수적=DBE우위 하한)**.  인프라 준비됨: `--x0/--x100` CLI
-override 추가(기본 None, selftest PASS), OCP테이블 0.995·확산 x≤1 지원 → **파라미터 작업**.  재개 시:
-음극/offset(Li0/Li-In 0.62V) 확정 → 실측 NMC-vs-Li OCP 앵커(외삽 대신) → x100·v_min 스윕 → I_1C 규약
-문서화 → 코퍼스 재-run 범위.  전체: `docs/step4_assb_window_review.md`.
-
 ### E_SE calibration — 2mAh_real_9 → KEEP E_SE = 1.35 GPa (2026-06-06)
-Decision DONE.  Compared E_SE = 1.35 / 1.5 (×3 seeds) / 2.0 GPa on
-`input_2mAh_real_9` (bimodal, AM:SE 82:18, P:S 7:3, 300 MPa).  Full measured
-data + verdict: `docs/esse_calibration_2mAh_real_9.md` +
-`docs/data/esse_calibration_2mAh_real_9.csv`.
-- **1.35 ≡ 1.5 — identical regime** across structure, mechanics, transport.
-  overlap 1.75 vs 1.74% and ⟨δ⟩ 0.0739 vs 0.0743µm are the SAME (1.35 sits
-  mid-band of the 1.5 three-seed spread) → E_SE 1.35↔1.5 does not change
-  compaction mechanics.
-- ε_sphere: 1.35=13.47%, 1.5=12.77±0.31% (3 seeds 12.64/13.19/12.47),
-  2.0=15.01%.  Non-monotonic; the 1.35–1.5 +0.7%p gap is a single-seed
-  PACKING offset (plate stopped 0.3µm higher), NOT an E effect (overlap same).
-- σ_ionic tracks POROSITY not E (ε↓ → σ_ionic↑ monotone: σ_ionic_P
-  0.108/0.114/0.127 for ε 13.47/13.19/12.47).
-- Dead-AM warning (f_AM^cc<80%) is seed-borderline, NOT 1.35-specific:
-  1.35=71%, 1.5-S3=77.5% (also ⚠), 1.5-S2=82%.  StageE σ_e (1.056–1.087) and
-  κ (7.5–8.1) constant — AM-network spread washes out post-StageE.
-- **Only 2.0 is distinct** (overlap 1.38 −21%, ε +2.2%p — stiffer) → rejected.
+
+전문(파생·표·이력) → `docs/claude_md_archive/ese_calibration_real9_20260606.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
 - Verdict: **keep 1.35** (≡1.5 physically + matches ~13.5% exp porosity +
   production continuity; both within LPSCl cold-press ~1–2 GPa lit range).
-- Cronau overlap gap RESOLVED (2026-06-06, SE-only validation): composite
-  SE overlap 1.75% looked << Cronau 5–10% floor, but PURE-SE @ 1.35 GPa
-  (SE load-bearing, lens approx EXACT) gives overlap 11–12% across 2 loadings
-  (SE 20vol% 12.13%, SE 25wt% 11.44%; ⟨δ⟩ ≈ 11% of diameter) — i.e. AT/above
-  Cronau.  → 1.35 GPa SE material model reproduces the Cronau plastic floor;
-  the composite's low 1.75% is correct AM load-SHIELDING (rigid 140 GPa AM
-  skeleton carries the 300 MPa, SE only lightly loaded), NOT a model defect.
-  The 1.75% ↔ 12% gap quantifies AM shielding.  Note dense SE-only gives
+
+Note dense SE-only gives
   NEGATIVE/near-zero ε_sphere-sum (V_sphere>V_box overlap artifact) → use
-  ε_union for those.  Data appended to docs/data/esse_calibration_2mAh_real_9.csv.
+  ε_union for those.
+
 - Porosity convention: ε_sphere-sum is the PHYSICALLY CORRECT void for
   plastic compaction (material-conserving — displaced contact material
   re-emerges as a bulge, so solid = Σ original sphere vol).  ε_union assumes
@@ -1133,55 +967,17 @@ data + verdict: `docs/esse_calibration_2mAh_real_9.md` +
   cross-check / upper bound.  In the composite the two differ by ~1.5%p
   (13.47 vs 14.98) — within noise because overlap is small (AM-shielded) →
   use ε_sphere (what webapp/production already does).
-- Over-compression is capped in the CONTACT-AREA metric, not porosity: the
-  5-regime decomposition (`network_conductivity.py:240-264`)
-  A_physics = max(lower[A_hertz=πR*δ, A_ligg], min(caps[A_tabor=F/H,
-  A_volume=V/h_min, A_geom=2πR_min²])).  The min(caps) ceiling stops a
-  deeply-overlapped contact from over-reporting area → coverage stays
-  physical even where ε_sphere would go negative.  (Same over-compression
-  problem the porosity method hits, already solved on the area side.)
-- Elastic-model caveat (resolved): hooke/hysteresis loading is ~linear-Hertz,
-  so it UNDER-deforms vs true plasticity (no local pressure cap at H → reaches
-  300 MPa target with less overlap).  This is exactly why E_eff is softened
-  18× (24→1.35 GPa): the softening compensates the elastic under-deformation
-  so the model compacts like real plastic powder — independently confirmed by
-  the pure-SE Cronau match (11-12% overlap).  Stage-E Physics (Tabor+volume)
-  area re-derivation is the 2nd correction layer (elastic overlap → plastic
-  area).  Residual approximation (low impact): composite AM↔SE load split
-  assumes elastic-stiffness routing ≈ plastic routing.
+
 - Cross-case TRENDS are safe: every case uses the same ε_sphere convention
   and the same 5-regime capped areas, so the convention offset is uniform and
   does not distort relative trends / scaling laws.  Only mixing degenerate
   pure-SE (negative-ε) cases into a composite corpus would break a trend —
   those stay out of the production corpus.  → E_SE = 1.35 FINAL (no switch
   to 1.5; common model bias cancels in the relative comparison).
-- E_eff = 1.35 GPa CROSS-VALIDATED by independent true-plastic MPM (2026-06-06).
-  Built a GPU MPM (Taichi, von Mises/J2 plasticity, scripts/mpm*.py — 2D/3D,
-  AM rigid + SE plastic) as an INDEPENDENT compaction reference.  pure-SE
-  calibration sweep @300 MPa:
-    • E_SE = 24 (bulk single-crystal): porosity 33–38% — stuck near RCP
-      (σ_y barely matters); too stiff → builds pressure before densifying.
-    • E_SE = 1.35 (DEM effective): porosity ~8% — matches DEM ε_union ~10% /
-      experiment ~10–15%.
-  KEY findings: (1) the BULK MODULUS E is the dominant lever, NOT σ_y;
-  (2) the SAME 18× softening (24→1.35) that DEM uses is INDEPENDENTLY required
-  by the MPM to densify realistically.  Physical reason: neither a rigid-sphere
-  DEM nor a single-phase MPM continuum captures granular rearrangement /
-  grain-boundary sliding / brittle fracture, so both must LUMP those missing
-  mechanisms into an effective (softened) modulus.  → E_eff=1.35 is physically
-  justified, not arbitrary.  THIRD independent confirmation of the softening
-  (after pure-SE Cronau overlap and plastic-vs-rigid).
-  MPM also reproduced: void-filling plastic flow (porosity drops BELOW RCP via
-  volume-preserving shape change), plastic SE densifies ~14%p more than rigid
-  SE, and the Furnas dip emerges only at the real 12:4:1 size ratio (bimodal).
+
   Production E_SE/σ_y for MPM = 1.53 GPa / 0.15 GPa (2D champion; ⚠ this 2026-06-06
   "1.35/0.3" first-cut was the DEM-effective modulus, NOT the MPM champion — see
   frame [1] / champion §; mpm3d_compaction.py default = 1.53).
-  CAVEAT: MPM is a continuum → NO explicit contact network → it validates
-  mechanics/porosity but does NOT replace the DEM **contact-network** σ (Holm
-  협착 per contact).  ★ 정정 2026-08-11: "DEM = transport, MPM = mechanics" 는 이
-  시점(6월) 서술이다.  STEP3 복셀 FV 솔버 도입 후 MPM 도 σ_ion/σ_e/k 를 낸다 —
-  다른 이산화의 **독립 두 번째 측정**이지 DEM 접촉망 σ 의 대체가 아니다.  frame[5] 표 참조.
 
 ### ★ MPM cap/champion + dip resolution-invariance (TIMELOG 2026-06-07→08) ★
 
@@ -1240,53 +1036,13 @@ Built DPC (Drucker-Prager + divergent hardening cap) as `--model dpc` in
 
 
 ### ★ WHY DEM electrode porosity OUTLIERS occur (DEM↔MPM, 2026-06-09) ★
-⚠ The trend comparison below used mpm2d_composition.py = a TRUE-PLASTIC sweep at
-E=24 GPa / σ_y=0.6 (frame [3] RCP-style), NOT the production CHAMPION (E=1.53/
-σ_y=0.15, which morphology + the matcher use).  So it is "DEM vs a true-plastic
-MPM (24/0.6)", and the definitive "DEM vs champion" is the PER-CASE 512 matcher
-(1.53/0.15) being set up.  (2D throughout.)
-Cross-validated the DEM corpus (132 webapp cases) against the independent
-true-plastic MPM (mpm2d_composition.py, plastic & rigid SE, E=24/σy=0.6).  Tools:
-scripts/mpm_dem_composition_compare.py (trend, 2-panel) + mpm_dem_percase_outliers.py
-(named, [plastic,rigid] band residual) + mpm_dem_match.py (per-case at real sizes).
-  • CROSS-VALIDATION: in the production core (AM 70-85 wt% ≡ SE 30-50 % of
-    SOLID, 117/132) the DEM median tracks the PLASTIC MPM within ±1 %p
-    (DEM 13.9/16.3/17.2 vs MPM-plastic 13.7/15.9/18.1).  DEM is NOT off — it
-    agrees with an independently-calibrated plastic reference where the AM
-    skeleton governs.
-  • OUTLIERS = composition/size diversity the single champion slice (P:S=7:3,
-    fixed sizes) can't span — NOT model failure:
-    (1) DENSER than plastic (≈72 cases): the DEM's explicit multi-size Furnas
-        packing — small SE geometrically fills large-AM voids (12:4:1) — plus
-        softened-E overlap → ultra-dense corners (e.g. 39:17:41 → 3.3 %).
-    (2) MORE POROUS than rigid (≈12 cases): MONOMODAL AM (P:S=10:0 or 0:10,
-        ONE AM size → no bimodal void-filling) vs the BIMODAL champion ref.
-        ~1 genuine degenerate (260601_122815 = σ_i=0 SE-no-perc).
-  • DEM MECHANISM (from input_real_9.liggghts): RIGID spheres + hooke/hysteresis
-    CONTACT plasticity (NOT particle shape flow) + softened E_eff=1.35 GPa
-    (SE youngsModulus 0.135e7).  Densification = rearrangement + size-packing +
-    OVERLAP, where the softened-E overlap is the PROXY for the void-filling flow
-    a rigid sphere can't do (overlap = "displaced material re-emerges as bulge"
-    = ε_sphere convention).  This is why softening is irreducible on the DEM
-    side too (mirror of the MPM cap/jam dead-end).
-  • SIZE EFFECT is PACKING, not overlap: bigger SE → lower porosity at SE-rich
-    BUT higher at AM-rich (crossover flips with composition: D0.5 21.2/16.1,
-    D1.5 5.7/20.1 at AM62/AM82).  Overlap (δ/R ≈ size-scale-invariant at fixed
-    P) can't flip with composition → the size-ordering is geometric Furnas
-    packing; overlap only sets the absolute level.  ε_sphere over-compression
-    (negative) is a SEPARATE extreme (dense pure-SE load-bearing), capped by
-    AM-shielding + ε_union + Stage-E area min-caps.
-  • PER-CASE 512 matcher (docs/data/dem_design_points.csv = 132 real-size cases:
-    19 mono-AM_P / 37 mono-AM_S / 76 bimodal) PENDING — to confirm the Furnas
-    dip + size-crossover emerge in the true-plastic MPM per-case.  (320 matcher
-    has +14 %p under-resolution offset + SE-rich servo over-flow.)
+
+전문(파생·표·이력) → `docs/claude_md_archive/dem_porosity_outliers_20260609.md`.  남긴 줄 없음 (전부 측정 · 해석 이력).
 
 ### ★ PER-CASE 512 matcher — wallP + 2 CORRECTIONS: dip NOT reproduced, force-chain=soft-bulk artifact (2026-06-10) ★
-Resolves the PENDING item above.  Champion MPM (E_SE=1.53/σ_y=0.15, AM rigid)
-vs the 132-case DEM corpus at real 12:4:1 sizes, n_grid=512, 3 seeds.  Full
-record: docs/mpm_dem_wallP_crossvalidation.md.  Tools: scripts/mpm_dem_match.py
---readout wallP + scripts/analyze_mpm_dem_match.py.  (2D, frame [4] — DEM & MPM
-each calibrated to EXPERIMENT, never to each other.)
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_dem_percase512_wallp_20260610.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
   • READOUT FIX (the 512 blocker): the matcher servoed to mean(prs) = a VOLUME
     average → resolution-biased (well-resolved soft SE dilutes the mean → 512
     over-compresses before the mean hits 300 MPa).  pure-SE absP collapsed 320→
@@ -1299,19 +1055,7 @@ each calibrated to EXPERIMENT, never to each other.)
     self-normalised = 22%, TREND-only, rejected for absolute; --readout {f50,
     wallP,absP}, ⚠ CODE default = f50 (trend-only, ~22%); pass --readout wallP for the
     512 absolute porosity (~12.7%) — mpm_dem_match.py argparse default is f50, not wallP.)
-  • SERVO: arm-after-compaction guard (disarm instant-stop until por≤por0−2) for
-    the big-AM first-contact transient.  median/window sustained-stop REJECTED —
-    it over-compresses universally and INVERTS the good rSE=1.0 band (ρ 0.35→
-    −0.22).  Arm-guard left big-AM rSE=0.5 byte-identical to the instant stop →
-    it is not a SERVO artifact (read at the time as "the MPM's genuine answer" —
-    but CORRECTION 1 below proves it was a soft-BULK material artifact, removed
-    by --nu-se; the servo is fine, the constitutive bulk modulus was the issue).
-  • RESULT (per-r_SE band; single 1:1 R²=−4.4 is MISLEADING):
-    - rSE≈1.0 (n5):  Δ −0.0, mean|Δ| 1.5, ρ +0.964  ✅ continuum valid, zero bias
-    - rSE≥1.5 (n15): Δ +5.1, ρ +0.774  (big-SE offset, tracks trend)
-    - rSE≤0.5 (n112):Δ +5.3, ρ +0.467  (bulk; force-chain outliers scatter ρ)
-  • RESULT above (nu=0.30) is the SOFT-BULK baseline — its rSE≤0.5 +5.3/ρ0.47
-    is dominated by 22 force-chain outliers that CORRECTION 1 dissolves.
+
   • ★ CORRECTION 1 — the FORCE-CHAIN was a SOFT-BULK ARTIFACT, NOT a continuum
     limit (earlier "FORCE-CHAIN LIMIT, frame[4], 768 can't fix" was WRONG):
     the 18× E softening softened the SE BULK modulus too, so under 300 MPa the
@@ -1329,51 +1073,23 @@ each calibrated to EXPERIMENT, never to each other.)
     bulk, SEM morphology is shear-driven → likely intact, must confirm).
   • ★ CORRECTION 2 — the FURNAS DIP is NOT reproduced by the plastic MPM (earlier
     "DIP CO-LOCATES" headline was WRONG — a median-CROSSING misread as a shared dip):
-    the champion MPM porosity-vs-AM curve is MONOTONIC (AM60→95 medians 11.7→18.6→
-    20.1→20.7→24.5), while DEM dips at AM70–75 (13.4) with rising flanks.  They
-    merely CROSS near AM75; the MPM has NO local minimum.  The SE-rich flank (AM<65)
-    is over-compacted (the continuum SE FLOWS into voids where DEM's rigid SE JAMS),
-    so the high SE-rich flank a dip requires is absent.  --sweep (synthetic AM 0–100,
-    MATERIAL sweep champion→rigid) PROVES no SE material reproduces it: soft =
-    monotonic+denser; rigid (E=24) = a shallow / mis-located (AM80) dip BUT 2–3× too
-    porous (32–48 % vs DEM ~16 %); NO setting gives the dip SHAPE AND the absolute
-    together.  ⇒ the Furnas dip lives in the INITIAL rigid-sphere packing (Furnas
-    geometry — the optimal ratio packs DENSER), which DEM has and the plastic
-    continuum CANNOT, MATERIAL-INDEPENDENTLY.  STRONG frame[4]/[5] result (proof by
-    material sweep) — the cap/jam/softening dead-end mapped across the whole SE-
-    material space.  DEM (or de Larrard geometric) OWNS the dip; the resolved-grain
+
+DEM (or de Larrard geometric) OWNS the dip; the resolved-grain
     plastic MPM cannot, at any calibration.
-  • REAL-PHYSICS VERDICT (what the MPM actually describes — the payoff): the MPM
-    correctly models the PLASTIC half of reality — SE shape-change/morphology
-    (SEM ✓), pure-SE density (~~Minnmann~~ ~10 % ✓ [`CL-94` 출처 철회 — 외부 앵커 아님]), void-fill flow — and the --nu-se
-    fix removed the soft-bulk force-chain ARTIFACT, making it MORE faithful.  It
-    CANNOT model the DISCRETE-PACKING half (the Furnas dip, rigid-AM rearrangement).
-    DEM is the MIRROR: discrete packing + dip ✓, but rigid SE → NO plastic
-    morphology.  Neither model is complete; each describes a DIFFERENT real half →
-    frame[5] division EMPIRICALLY CONFIRMED (not assumed).  ⇒ MPM = morphology /
+
+⇒ MPM = morphology /
     plastic-mechanics; DEM (or de Larrard geometric) = porosity / dip / transport.
     For porosity-incl-dip use DEM, NOT the resolved-grain plastic MPM.  wallP @512
     (nu0.49) gives a usable production-ABSOLUTE porosity (rSE≤0.5 mean|Δ| 4.6 %p,
-    force-chain gone) but NOT the dip/trend.  Tools added: --nu-se, --hard-se,
-    --sweep (scripts/mpm_dem_match.py).
+    force-chain gone) but NOT the dip/trend.
 
 ### ★ 3D MPM compaction — 3-fix calibration + pure-SE Minnmann + composite (2026-06-16) ★
-Built/calibrated the production 3D MPM `scripts/mpm3d_compaction.py` (MLS-MPM, von
-Mises J2, GPU/Taichi) — the 3D companion to the 2D champion.  Full record:
-`docs/mpm3d_calibration.md`.  Anchors are OURS (~~Minnmann~~ pure-SE ~10 % @ 300 MPa [`CL-94` 출처 철회 — 우리 보정 수렴값 · 외부 앵커 없음]; our
-rigid 3D DEM composite 36–41 %; de Larrard ~20 %), NOT the EA review paper.
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm3d_compaction_calibration_20260616.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
 Production LOCKED defaults: **E_SE=1.53, ν_SE=0.49, σ_y=0.30, target=0.30 GPa,
 readout=wallP**.
-- First GPU runs over-compressed pure-SE to **0 %**.  THREE independent fixes:
-  (1) **wallP readout** = platen reaction Σ m·(v−v_wall)/(dt·area) (boundary force
-      balance, resolution-invariant, true BC) replaces the volume-mean σzz, which is
-      resolution-biased — direct proof: once dense, wallP=1.08 GPa vs volume-mean
-      σzz=0.09 (12× dilution).  `--readout sigzz` keeps the old one; both printed.
-      (At static settling wallP→0 — use the porosity@target readout.)
-  (2) **ν_SE=0.49 (stiff bulk)** — the 18× E softening softened the BULK too (ν=0.30→
-      K=1.27 GPa → ~20 % volumetric over-crush → 0 %).  ν=0.49 → **K = E/(3(1−2ν)) = 25.5 GPa
-      ≈ our-DFT EOS B₀ 26.23 (−2.8 %)**, μ = E/(2(1+ν)) = 0.51 GPa soft shear
-      = volume-preserving granular flow.
+
       ⚠ **K↔B₀ 로만 비교할 것** — 구 표기 "K 25.5 ≈ real LPSC bulk 24" 의 24는 **영률 E**
       (Sakuda 2013) 라 비교 대상이 틀렸다 (값이 우연히 가까웠을 뿐).  우리 DFT 의
       (E_VRH 22.06, B₀ 26.23) 쌍은 **ν = 0.360** 을 함축하고 그때 실제 μ = 8.11 GPa →
@@ -1383,43 +1099,20 @@ readout=wallP**.
       문제는 **그 값에서 K·μ 를 유도해 "물성"으로 적을 때**다: SDCP Methods SI 표의
       "ν ≈ 0.3 (K ≈ 20, μ ≈ 9.2)" 에서 K 20 은 우리 DFT B₀ 26.23 과 24 % 어긋난다.
       ⇒ **물성 행은 DFT 쌍 (B₀ 26.23, ν 0.360, μ 8.11), ν 0.3 은 DEM 설정에만** 두고 분리.
-      ν-sweep: 0.45 (K=5.1)→0.00 %, 0.49 (K=25.5)→6.3 % ✓.  3D mirror of the 2D
-      CORRECTION 1: only SHEAR softening is the granular proxy, bulk-softening was a
-      side effect; SE bulk should be REAL.
-  (3) **servo arm-after-compaction guard** (por≤por0−5 %p) — a big rigid AM hitting the
-      platen on first contact spikes wallP → premature arm → crawl → under-compact
-      (40 %).  Guard ignores the transient; descend continues to the real target.
-      Added porosity@target (porosity when target stress FIRST reached, overshoot-proof).
-- **pure-SE calibration ✓** (ν=0.49, σ_y sweep, settled): 0.15→5.6 / 0.20→6.7 /
-  0.25→9.0 / **0.30→10.0 %** = ~~Minnmann 300→10 %~~ [`CL-94` 출처 철회 — 10 % 는 보정 표적 · 출처 [미확인]].  σ_y=0.30 = top of LPSC lit range.
-  3D needs stiffer shear than the 2D champion (0.15) — extra flow direction densifies
-  more (geometric 2D↔3D, not a model change).  At ν=0.49 wallP≈volume-mean σzz (uniform
-  internal stress when incompressible) → readout question closed.
-- **composite** (ν=0.49, σ_y=0.30, sizes 2.5:1, settled): am_frac 0.5→**27.6 %**,
-  0.6→**33.2 %**.  TREND ✓ (50<60, more SSE denser).  **plastic < rigid 3D DEM**
-  (27.6 vs 36) → plastic void-fills ~8–10 %p the rigid sphere can't (DEM↔MPM gap
-  quantified).  BUT absolute still high, dominated by the **size ratio** not plasticity:
-  2.5:1 (default) ≪ real 12:4:1 → small SE can't reach the AM interstices; real ratio
-  unresolvable at n_grid=256 (SE <1 cell).  Frame [5]: composite absolute porosity =
-  geometric packing (real sizes, de Larrard/DEM) × plastic flow (MPM); neither half
-  alone hits the dense composite.  → MPM owns the plastic densification increment +
+
+→ MPM owns the plastic densification increment +
   composition trend; composite ABSOLUTE stays with de Larrard/DEM.  DON'T chase the
   composite absolute with the resolved-grain MPM — packing-limited, not a plasticity limit.
 
 ### ★ DEM→MPM SCAFFOLD + cross-validation + frame[5] capability division (2026-06-16) ★
-SOLVES the composite-absolute problem by COUPLING (not the resolved-grain MPM alone).
-Full record: `docs/mpm3d_calibration.md`.  Take the REAL AM positions from the production
-LIGGGHTS dump (input_real_14 → `docs/data/real14_am_scaffold.csv`, 36 AM_P + 421 AM_S, the
-300-MPa-compacted final skeleton), FIX them as a grid obstacle (`--am-scaffold`, am_mask
-pins v=0, NO AM material points → no OOM/CFL, exact geometry), and make SE the only MPM
-material — cell-filled to a target φ (`--se-frac`, "grid SE") then plastically compacted.
+
+전문(파생·표·이력) → `docs/claude_md_archive/dem_mpm_scaffold_20260616.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (허공을 가리키던 '위 · 아래' 1 곳만 보관 파일로 고침):
+
 AM packing = DEM's strength, SE morphology = MPM's strength.  DON'T unfreeze the AM:
 (1) the dump AM are already the real 300-MPa equilibrium (unfreezing drifts off the
 measured skeleton); (2) mobile rigid-AM re-introduces over-shielding (force chains shield
 the SE = the 36–41 % problem); (3) fixing forces the SE to bear the load and densify.
-- **CROSS-VALIDATION (n_grid=384, se_frac=0.27, servo, coh=0)**: porosity **16.7 % vs
-  LIGGGHTS 15.6 %**; thickness **30.7 vs 30.28 µm**; **Tabor coverage AM_P/S 49.6/48.2 %
-  vs DEM Physics 48.3/51.8 %** (Hertz 18 % confirmed too low).
+
   ⛔⛔ **정정 2026-09-09 (전수 감사 P0 · CDX-16) — 옛 문장 "두 독립 보정 모델이 porosity ·
   thickness · mechanical-coverage 에서 AGREE = frame[4] 교차검증" 은 철회한다.**  세 양 중
   **둘이 같은 기하를 공유**한다: AM 골격은 **DEM 자신의 출력**을 그대로 얼린 것이고, SE 씨앗은
@@ -1429,21 +1122,8 @@ the SE = the 36–41 % problem); (3) fixing forces the SE to bear the load and d
   과압축**) 보이던 "±1 %p" 는 **두 오차의 상쇄**였다.
   ⇒ **살아남는 것은 응력-정지 두께 하나**다 (30.7 vs 30.28 µm).  The Minnmann pure-SE anchor
   (10 % @300) still transfers as the SE **material** calibration.  ⛔ 그 앵커 자체가 `CL-94` 출처 철회 — Minnmann 2021 에 없음 · 외부 앵커 없음.
-- se_frac→porosity MONOTONE (user hypothesis ✓): 0.20→21.3 / 0.27→16.7 / 0.35→7.1 %.
-  cell-fill 24.84 % → 16.7 % = −8.2 %p plastic densification (MPM-only).  B3 surface-
-  roughness coverage = TRANSPORT-only correction the smooth-sphere MPM correctly ignores.
-- ★ 512 GRID-CONVERGENCE (2026-06-17) — the +1.2 %p gap is CONVERGED, NOT resolution.
-  I hypothesised 16.7 vs 15.6 % was sub-cell SE UNDER-RESOLUTION (finer grid → SE fills AM
-  interstices → lower jamming → toward 15.6).  512 (115 M pts, se_frac=0.27, servo) REFUTES
-  it: porosity 384 16.7 → 512 **16.80 %** (Δ+0.1), thickness 30.71 µm, **wall_z 0.616 at
-  BOTH grids** (jamming position grid-INVARIANT), coverage 49.6/48.2 → 52.5/52.9 % (rose
-  ~3 %p, still in DEM Tabor 48–52 band).  WHY immovable: porosity = 1−solid/(area·(wall_z−
-  FLOOR)); solid pinned (SE=se_frac, AM=scaffold) → porosity = f(wall_z) only, and wall_z
-  locks at 0.616 both grids.  ⇒ the 1.2 %p is a CONVERGED constitutive-model difference
-  (rigid-sphere+overlap-proxy DEM vs plastic-continuum MPM @300 MPa), so the ~1 %p frame[4]
-  agreement is grid-INDEPENDENT — the STRONGER cross-validation: 1.2 %p IS the model-trust
-  bound, not a res artifact.  (se_frac=0.27 = real φ_SE → keep it, report the honest gap.)
-  ★★ **정정 2026-08-12 — 위 "model-trust bound" 는 반증됐다** (플래튼 정본 rev6 §31,
+
+  ★★ **정정 2026-08-12 — 보관 파일 "512 GRID-CONVERGENCE" 문단의 "model-trust bound" 는 반증됐다** (플래튼 정본 rev6 §31,
   `docs/mpm_platen_kinematic_stop_defect.md`).  그 1.2 %p 는 구성모델 차이가 아니라 **관례
   오프셋**이다: scaffold CSV 에서 렌즈 겹침을 쌍별로 계산하면 SE–SE 0.402 %p + AM–SE
   0.848 %p = **1.251 %p** 이고, `MPM관례(16.877) − ε_sphere(15.626) = 1.251 %p` 로 **소수
@@ -1453,31 +1133,11 @@ the SE = the 36–41 % problem); (3) fixing forces the SE to bear the load and d
   ⚠ 또한 512 런은 **플래튼 속도를 맞추지 않고** 얻었다 (rev5 §28(a): n_grid>391 에서 CFL 이
   dt 를 물어 512 가 384 보다 **31 % 빠르게** 내려찍는다) → 수렴 주장 자체를 `--platen-mach`
   로 속도를 맞춰 **재확인해야 한다**.  **모든 porosity 는 ε_sphere 로 통일해 보고할 것.**
-- REAL-PHYSICS knobs (not target fudges): `--protocol {servo=const-pressure dwell ≈ real
-  press, hold=LIGGGHTS displacement-stop+relax}`, `--coh` (SE cold-weld+vdW adhesion =
-  attractive σ in compression → changes wallP but NOT porosity: porosity is pinned by
-  wall_z/jamming geometry, not SE internal stress — confirmed by a coh sweep, all 16.7 %).
-  Fixed gotchas: arm-guard off for scaffold (over-compressed dense beds), CFL-safe dt +
-  boundary clamp (AM-as-material preset blew up at n_grid≥384), thickness printed in µm.
-- **Frame[5] capability division (concrete)**:  DEM-only = σ_ionic/e/thermal **접촉망**
-  (Kirchhoff/Holm; ★2026-08-11 정정 — 복셀 σ 는 STEP3 로 MPM 도 낸다),
-  percolation, coordination, tortuosity, fracture (Auerbach), force-chains, conduction
-  coverage (Tabor+B3), AM packing/Furnas-dip.  BOTH (independent cross-check) = porosity,
-  thickness, Tabor/mechanical coverage, stress, composition, composition→porosity trend.
-  MPM-only = SE plastic morphology, plastic-strain field (degradation onset), void-fill
-  mechanism, spatial stress/strain/density fields, SE bridge channel-width, pore-location
-  map.  COUPLING = scaffold.  Viz: `scripts/viz_mpm_morphology.py` (x-z slice: AM+SE+void).
 
 ### ★ SE-DUMP scaffold — porosity/thickness EMERGE (no targeting) + coverage ground-truth (2026-06-17) ★
-`--se-dump` (mpm3d_compaction.py): seed a D1 SE sphere at every REAL DEM SE centre
-(`docs/data/real14_se_scaffold.csv`, 32,832 from atom_2060000; voxel union, non-AM cells)
-instead of uniform cell-fill → SE volume·distribution REAL → porosity·thickness EMERGE
-(the user's "real physics, not porosity targeting").
-- USE `--protocol hold`: servo (const-stress) OVER-COMPACTS plastic SE — it yields at ~const
-  stress + relaxes after each press → const-σ ratchets the plate down with no stable stop
-  (15.9→9.5 %).  hold = descend-to-first-300MPa + FIX plate (real LIGGGHTS displacement-stop)
-  → locks porosity.  RESULT (n_grid=384, hold, ZERO targeting): porosity **15.93 %** (real 15.6 ✓),
-  thickness **29.95 µm** (30.28 ✓), SE/solid 25.9 % (≈27 ✓), ρ_bulk 3.27 g/cm³.
+
+전문(파생·표·이력) → `docs/claude_md_archive/se_dump_scaffold_20260617.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
   ★★ **정정 2026-08-12 — "EMERGE (no targeting)" 는 하향 조정됐다** (플래튼 정본 rev3 §17 ·
   rev4 §22 · rev6 §31).  세 겹으로 무너진다:
   ① **porosity 는 정지 프레임의 함수일 뿐이다.**  속도 사다리(`--sub` 40/80/160, 변형 이력
@@ -1500,16 +1160,11 @@ instead of uniform cell-fill → SE volume·distribution REAL → porosity·thic
   values validated (contact vs plastic-spread).  ⇒ cell-fill 52 % was NOT inflated (= geometric
   Tabor); the mpm3d --se-dump raw 26 % is an UNDER-COUNT (discrete-point "adjacent-cell" measure
   has sampling holes).  Report 16 (Hertz) / 52 (Tabor), NOT 26.
-- 3D mesh: `viz_mpm_continuum --target-porosity 0.159 --target-coverage 0.52` pins BOTH →
-  porosity 15.9 % · coverage 50/54 % · SE 28 %, 2.5 M tris, COMSOL-separable (OBJ o-groups +
-  per-phase STL + PLY + JSON, --palette dem).  Targets REPRODUCE validated values at render res
-  (fidelity, not fabrication).  `--target-coverage` binary-searches the interfacial SE film at
-  FIXED SE total (volume fractions unchanged — coverage = where SE sits, not how much).
 
 ### ★ MPM scaffold porosity 신뢰성 regime map + AM-freeze 근거 (2026-06-26) ★
-Full record: docs/mpm_scaffold_reliability_and_am_freeze.md + docs/data/mpm_dem_porosity_reliability.csv
-(105 cases).  계기: input_1mAh_100_15 (10:0, SE-poor, thin) scaffold MPM이 porosity 0% (비물리,
-DEM 32.8%) → "다른 MPM porosity 믿을 수 있나 / porosity lock은 신뢰성 있나" 의문.
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_scaffold_regime_map_20260626.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 - **AM을 freeze하는 4 근거** (=AM에 물리 주면 안 되는 이유): ① frame[5] AM load-bearing은 rigid 접촉망
   현상 = DEM 영역, 연속체 MPM은 rigid 점접촉 표현 불가; ② mobile-rigid AM 넣으면 force-chain over-shielding
   36–41% (반대 비물리); ③ AM-as-material CFL/OOM blow-up (n_grid≥384); ④ DEM AM이 이미 검증된 300MPa 골격
@@ -1533,10 +1188,7 @@ DEM 32.8%) → "다른 MPM porosity 믿을 수 있나 / porosity lock은 신뢰�
   전구간 사용 금지(mono-large rebound를 과압축이 지움).  ★정정: a9_50 p10 MPM 9.31%는 over-compression
   CONFOUND → frame[3] "plastic erases dip"의 깨끗한 증거는 standalone 2D champion이지 scaffold p10 아님
   (docs/a9_50_ps_sweep_vs_bimodal266.md §발견3 caveat).
-- **FIX (진행중): Tabor식 wallP 조건부** (`docs/mpm_wallP_conditional_troubleshooting.md`, mpm3d_compaction.py
-  `--am-load-frac`, commit 70fd236).  frozen AM이 wallP에 기여 0인 걸 DEM AM 하중분담 f_AM으로 보정: SE servo가
-  `wallP_SE ≥ target·(1−f_AM)`에서 정지(SE는 자기 몫만).  DEM-rock clamp 아님(MPM이 보정된 BC서 porosity 계산 =
-  Tabor가 area를 cap하듯).  f_AM v0(von Mises)은 **SE-rich서 결함**(Eshelby, percolation gating 없음) → 폐기.
+
   ★★ 정정 2026-08-11 (Codex 적대리뷰 Q2/Q6): "v1 production = Love-Weber AM-AM 확정"은 **과한 서술**이었다.
   두 **운용 규약**이 있고 어느 쪽도 정확한 플래튼 반력 분율로 검증되지 않았다 — (a) contact-network-only
   `σzz^AM-AM/σzz^total`(SE-rich 자동 ~0 = 퍼콜 게이팅), (b) symmetric phase-virial `Σ_AM σzz_p/Σ_all`
@@ -1548,6 +1200,9 @@ DEM 32.8%) → "다른 MPM porosity 믿을 수 있나 / porosity lock은 신뢰�
   corner에만 적용(production bimodal은 f_AM=0).  _10 corner 런은 **0 / AM-AM / phase 세 팔**로 검증 대기.
 
 ### ★ MPM coverage PLASTIC vs RIGID — why the value is USABLE (2026-06-21) ★
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_coverage_plastic_vs_rigid_20260621.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 Closes the "값도 바뀌고" coverage saga.  Full record: docs/mpm_coverage_plastic_vs_rigid.md
 + docs/data/mpm_coverage_plastic_vs_rigid.csv.  Report TWO settings-independent measures at
 the SAME bands (Hertz 0.13 / Tabor 0.26 µm); their difference = the MPM's unique plastic
@@ -1562,22 +1217,6 @@ conforming (a rigid-sphere DEM has zero of it):
     does NOT converge; it is a preview artifact.  The cov_method field = plastic_deformed_vs_
     rigid_geometric (was a stale `geom` NameError, fixed 2026-06-21 — payload crashed AFTER a
     good compaction, no mpm_payload.json saved; one-line `geom`→`geom_rigid` fix).
-- MODEST plastic increment is CORRECT physics, not a defect: (1) near-contact bands → rigid
-  packing already wins most coverage, plastic only mops the margin (Tabor Δ < Hertz Δ as
-  expected); (2) σ_y=0.30 GPa = the 300 MPa press → SE on its yield point, moderate flow not
-  liquid smear; (3) AM-rich shields the SE AND its flow closes SE–SE bulk voids (porosity loose
-  24.4→15.9 %, −8.5 %p) not AM wrapping.  Plastic's DRAMATIC signatures are porosity void-fill
-  + morphology (SEM), NOT near-contact coverage.
-- input_S_1 (SE-rich) vs real_14 (AM-rich) PROVES load-shielding on the coverage axis:
-  S_1 plastic 70/91 vs rigid 60/87 (Δ +10/+4); real_14 AM_P plastic 52/74 vs rigid 46/70
-  (Δ +6/+3, PERIODIC RVE — porosity held 15.93→15.91 %, AM_P plastic 51/73→52/74; rigid
-  unchanged = same scaffold geometry).  SE-rich covers MORE (even rigid) AND its plastic
-  increment is 2× bigger — because SE-rich SE is load-BEARING (full pressure → flows more)
-  while AM-rich SE is load-SHIELDED by the rigid AM skeleton.  predicted real_14 ~50/73 →
-  measured 52/74 (hit).  (input_S_1 is pre-periodic walls-RVE; periodic bump ~+1–3 %p does
-  not change the SE-rich>AM-rich direction.)  MPM is NOT "failing
-  to represent coverage" — the plastic increment IS the MPM-only value, and it behaves correctly
-  across the SE-rich→AM-rich contrast.
 
 ### ★ LIT: Varkey 2026 multi-contact elasto-plastic DEM — frame[5] confirmation + porosity data (2026-06-22) ★
 
@@ -1587,33 +1226,8 @@ Full record: docs/lit_varkey2026_multicontact_dem.md + docs/data/densification_p
 
 
 ### ★ LIT: Bazzoun 2026 DEM+FEM+RNM σ_ionic — SAME material/code, frame[4] CROSS-VALIDATION (2026-06-23) ★
-Full record: docs/lit_bazzoun2026_dem_fem_rnm.md + docs/data/bazzoun2026_sigma_ionic.csv +
-pdf docs/literature_coverage/pdfs/Bazzoun_2026_*.pdf.  Bazzoun et al., J. Power Sources 661
-(2026) 238682 (Mercedes-Benz + Stuttgart).  ★ OPPOSITE role to Varkey: Varkey=frame[1]/[2] gap
-our MPM fills; Bazzoun=frame[4] CROSS-VALIDATION of our TRANSPORT side (DEM→Kirchhoff/Holm).
-  • SAME as us: Li6PS5Cl SE + NMC811 CAM (POSCO), LIGGGHTS DEM (Hertz spring+damping), and the
-    RNM = OUR network solver: contact R=1/(2σ·r_c) (eq8) = Holm 1967, Kirchhoff Σ(φi−φj)/R=0
-    (eq12).  E_SE=22.1 GPa (≈ our real 24; E_eff 1.35 is the softened proxy), ν_SE=0.37,
-    E_CAM=161.5.  Network descriptors θ_SE(util)/Z_SE-SE(coord)/R̄_SE-SE = our percolation/CN/cov.
-  • EXPERIMENTAL ANCHORS we lacked (EIS, full-blocking cell, 400 MPa) — the "missing direct
-    validation" CLAUDE.md flagged: σ_eff,ion = 0.137 / 0.101 / 0.065 mS/cm @ f_CAM=70/75/80 wt%
-    (vol% CAM:SE 45:53 / 52:46 / 60:38); bulk LPSCl pellet σ=1.02 mS/cm (GB-incl < Cronau single-crystal 3.0 — consistent)
-    [⛔ 철회 표지 CL-91 — "단결정" 라벨 거짓 · 3.0 = µC-Li6PS5Cl 펠릿값 (Cronau 2021 SI 그림 S2c)].  Multi-pressure σ-vs-P (RNM, 100→400 MPa, SATURATES @400):
-    70% .068→.135 (+98%), 75% .035→.079 (+126%), 80% .008→.031 (+291%, sparsest net gains most).
-  • TREND agreement with us (independent): small SE → σ↑ (more contacts/θ/Z; size=packing); CAM↑
-    → σ↓; pressure↑ → θ↑ Z↑ R̄↓ → σ↑, saturating ~400 MPa (≈ our Heckel knee P_y=138).
-  • THEY lead: experimental EIS validation (compo+pressure) + FEM continuum σ_ionic reference
-    (COMSOL; we have no transport-FEM).  RNM≈FEM at f_CAM 70% but UNDER-predicts at 75-80%
-    (constriction-only, no field spreading; worst at high CAM: 80% RNM .031 ≪ exp .065) — our
-    Stage-E plastic contact-area would partly correct this (compare-study lever).  RNM 32-98× faster
-    than FEM (= our solver speed argument).
-  • WE lead: σ_e+σ_thermal triad (they ionic-only), Stage-E plastic area, fracture-Holm/Auerbach,
-    scaling-law compression (LOOCV 0.97), MPM morphology/void-fill (they sphere-only, no shape).
-  • ACTION: (1) adopt their exp σ_eff,ion as our σ_ionic ABSOLUTE validation points (map their
-    vol% CAM:SE → our φ_SE first); (2) σ-vs-P ↔ our Heckel/σ-vs-ε; (3) RNM(constriction) vs our
-    Stage-E(plastic-area) at same structure = quantify Stage-E contribution; (4) recheck σ_grain
-    double-count (their pellet 1.02 vs our Cronau 3.0 + Cronau(r_SE) GB factor).
 
+전문(파생·표·이력) → `docs/claude_md_archive/lit_bazzoun2026_dem_fem_rnm_20260623.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
 
   • Tier1 ✓ 104→113 after backfilling the 16 Tier3 via
     run_network_full_corrections.py (2026-06-08): 9 of 16 → complete
@@ -1630,13 +1244,12 @@ our MPM fills; Bazzoun=frame[4] CROSS-VALIDATION of our TRANSPORT side (DEM→Ki
     TIMESTAMP cids (the uploads/ dir names) to update the SERVED copies.
 
 ### ★ Digest→model APPLICATION backlog (안 적용 추적, 2026-06-26 / 현행화 2026-07-15) ★
+
+전문(파생·표·이력) → `docs/claude_md_archive/digest_application_backlog_20260626.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각):
+
 논문 digest는 다수 완료됐으나 **모델 적용은 별개** — `docs/digest_model_application_backlog.md`가 추적.
-현행: **A1-A7·A9·A13·A14 전부 ✅ CLOSED** (A7 graded-z·A13 pore-PNM·A14 SWCNT sheath = 2026-07-21;
-A14 = seed_sheath + 2층 trade-off + STEP3 sid 8 배선, 3각 적대리뷰 22건 반영 — additive_sheath_a14.md)
-· A4′(SDCP) 🔶 잔여=E_bind DFT만 · A8(NCA)·A11(pristine 정밀 digitize) ⛔ 데이터 대기 ·
-A10(앵커 대기)·A12(taichi=V100) future · B1-6 대조연구(B1은 envelope로 사실상 닫힘) ·
-C3(GB-phonon ref)만 잔여 · D1-6 접촉모델 연구트랙(D1 테스트베드 dem3d_plastic.py 보유) ·
-F1 잔여(SuperP/PTFE 압력-형상 크기앵커 문헌 대기).  ⚠ digest 끝났다고 적용 끝 아님 — 이 표 소진까지.
+
+⚠ digest 끝났다고 적용 끝 아님 — 이 표 소진까지.
 ★ 리뷰 규약(2026-07-21 사용자 지시): **백로그 항목 완료 시마다 코드·전기화학·물리 3각 적대 리뷰 필수.**
 
 ### Big goal (user's vision)
@@ -1645,64 +1258,12 @@ microstructure matching those numbers → eventually stack different
 configs as natural LAYERS inside one composite cathode.
 
 ### 5-phase plan (agreed order: sequential 1→5)
+
+전문(파생·표·이력) → `docs/claude_md_archive/five_phase_plan_20260604.md`.  아래는 **구속력 있는 줄만** 원문 그대로:
+
 - **Phase 1 COMPLETE (2026-06-04)** — transport-property triad (σ_ionic / σ_electronic /
   σ_thermal):
-  - σ_ionic — DONE 2026-05-28 (LOOCV 0.9752, n=88, 5 params, Bayesian PI
-    well-calibrated, 3 isolated outliers documented).
-  - σ_electronic — **Stage 22.5 FINAL 2026-06-03** (LOOCV 0.9531, R² 0.9613,
-    n_fit=76, **8 LIVE OLS + 2 LOCKED**).  Successor to Stage 22 (12 OLS)
-    after full-ablation screen found 4 weak terms (β_v, β_AC, β_fpth,
-    β_logrSE) dropped jointly **IMPROVES** LOOCV +0.006 and lifts n/k from
-    6.3:1 to **9.5:1**.  See "σ_electronic Stage 22.5 FINALIZED" section
-    below for ablation results, EXCL Rounds 5-6, dedup bug fix, and the
-    σ_AM(e) UI separation patch.
-  - σ_electronic — Stage 21 checkpoint 2026-06-01 (LOOCV 0.9573, R² 0.9712,
-    n=86/fit=76, 14 OLS params, σ_ionic-grade).  SUPERSEDED by Stage 22.5
-    after corpus expansion (76 → 97) exposed Stage 21 over-fit.
-    See "σ_electronic Stage 21 FINALIZED" section below for full derivation,
-    coefficients, EXCL justifications, and remaining outlier characterization.
-  - σ_electronic — earlier checkpoint 2026-05-29 (LOOCV 0.88, R² 0.92, n=65, 8 params,
-    Bayesian PI 98.5% coverage, 1 OUTSIDE-PI outlier).  Production form (SUPERSEDED):
-        σ_e = σ_AM · φ_AM^2.83 · f_p_e^1.21
-              · exp(-1.01·p_amp + 0.10·log r̄_AM - 0.36·log(T/d_AM))
-              · exp[0.05 + 2.19·ln τ - 1.41·(ln τ)²]
-        σ_AM = 50 mS/cm (모델 기준값 — 옛 라벨 "literature reference" 는 철회 · 원장 CL-92: 측정 NCM811 4.1–5.2 mS/cm 의 약 10 배)
-        → σ_AM_eff(S-heavy single-crystal NCM) ≈ 10 mS/cm   [A1 정정: 소입자 AM_S=single, GB無 → σ_e↑]
-        → σ_AM_eff(P-heavy polycrystalline NCM) ≈ 5 mS/cm    [대입자 AM_P=poly, GB감소]
-    Stack-up (Stage 0 → 4 progression):
-      Stage 0 (σ_ionic-style locked) LOOCV -0.76
-      Stage 2 (joint OLS, no phantom filter) +1.22 → 0.46
-      + phantom raw-required filter +0.02 → 0.48
-      + fallback flag filter (v2) +0.21 → 0.69
-      Stage 4 (composition + thickness) +0.07 → 0.76
-      + top-5 outlier exclusion +0.12 → 0.88  ← PRODUCTION
-    Excluded cases (5 in _EXCLUDED_NAMES_EL):
-      input_1mAh_6_S1 (σ=33, family tail), input_8mAh_1 (σ=0.55, anomaly low),
-      input_6mAh_real_10 (isolated), input_S_2 (ALSO σ_ionic outlier,
-      r_AM_S=4µm borderline), input_particulate_5 (ALSO σ_ionic outlier,
-      0:10 r_SE=0.5 corner).  Plus 6 phantom + 99 fallback-flagged auto-filtered.
-    Remaining genuine failure (1 case, OUTSIDE Bayesian PI):
-      input_1mAh_5_AMS — σ=8.2, form=12.9 (+57%), AM_S-only with unusual
-      structural metrics (specific 5_AMS pattern, needs sibling sim to
-      confirm if per-seed noise vs systematic).
-    Methodology toolkit used (mirrors σ_ionic): electronic_nested_cv.py,
-    electronic_audit.py, electronic_fallback_audit.py, electronic_resid_scan.py,
-    electronic_outlier_impact.py, electronic_bayesian_laplace.py.
-    Ground truth: network solver's `electronic_sigma_full_mScm` (Kirchhoff,
-    untouched).  Target chain (raw-required + fallback-flag aware):
-      stage_e (Hertz Stage E preferred) → raw → stage_e_physics → physics
-      [stage_e_physics rejected if stage_e_source['sigma_e_physics'] = fallback]
-    Dashboard UI v7: phantom σ_e / κ rows display '—' when raw missing OR
-    fallback flag fired (suppress_phantom_sigma_rows in inject_stage_e_rows).
-  - σ_thermal — **Stage T1 FINAL 2026-06-04** (LOOCV 0.9028, R² ≈0.96,
-    n_fit=82 after σ_e EXCL applied, 14 features Ridge α=0.05 — refined from
-    16 by dropping 2 over-fit terms; A/B/C screen confirmed Ridge irreducible
-    vs pure power-law 0.59 / Bruggeman EMT neg-R²).  See
-    dedicated "σ_thermal Stage T1 FINALIZED" section below.
-- **Phase 1 (grade_engine expose) — DONE** (commit 9785bbf): expose
-  grade_engine's ~30 derived metrics (Q_gravimetric, ASR_*, τ_Laplace,
-  cycle-stable, 분극 η …) as `grade:<label>` params in the group-compare
-  tool. Helpers: `grade_engine.axis_values()` + `map_input_params()`.
+
 - **Phase 2 — single data layer**: per-case unified vector =
   full_metrics ∪ grade-axis ∪ fracture ∪ viewer_aux; make it the single
   source for ML training matrix + plot pool + predict targets. Extend
@@ -1717,16 +1278,9 @@ configs as natural LAYERS inside one composite cathode.
   z-stacking with smooth interfaces (synth already does z-bands).
 
 ### Stage-E σ_ionic form: SAT-blend ADOPTED; 62:38 ruled out (2026-05-28)
-Production fixed Stage-E/physics form is now **SAT-blend** (in
-`generate_comparison_plots._sat_baselog`, used by `ionic_fit_stage_e`,
-`ionic_perconfig_physics`, the outlier diag, and the global fit corpus):
-`σ = C_blend(τ)·σ_grain·(φ_eff)^0.5·CN²·cov^0.5·f_p³`, with composition-
-dependent threshold `φc_eff=(1−g010)·0.200 + g010·0.195` and near-0:10
-saturation `φ_eff=√((φ−φc_eff)²+(0.040·g010)²)`, `g010=σ(−10·(p−0.5))`,
-p=AM_P fraction. C_blend(τ) still refits live; φc_P/φc_S/δ are FROZEN.
-- **Validated by nested CV** (`scripts/nested_cv_sat.py`): unbiased LOOCV
-  0.9488→0.9532 (+0.0045 ≈ 2.8× noise SE) — real, not selection bias
-  (naive full-data LOOCV 0.958 had +0.0046 bias). Replaces bare √(φ−0.19).
+
+전문(파생·표·이력) → `docs/claude_md_archive/sigma_ionic_sat_blend_20260528.md`.  아래는 **구속력 있는 줄만** 원문 그대로 (일부는 줄의 조각 · 허공을 가리키던 '위 · 아래' 1 곳만 보관 파일로 고침):
+
 - **62:38 / 0:10 outliers are INTRINSIC — do NOT re-try size/GB terms.**
   Nested CV rejected both candidates OVER SAT-blend: log r_SE size Δ=−0.0010,
   sub-µm GB penalty (Cronau-mirror, sigmoid r_SE<0.5µm) Δ=−0.0008 (β=−0.106,
@@ -1734,47 +1288,13 @@ p=AM_P fraction. C_blend(τ) still refits live; φc_P/φc_S/δ are FROZEN.
   sub-µm drop (Δ=+0.074), so the real 62:38 3× spread at fixed (62:38, r_SE)
   is NOT a clean deterministic sub-µm effect — packing/stochastic. Only levers
   left: MORE 62:38×packing data, or probabilistic (±band) prediction.
-- **Cronau σ_grain factor ADOPTED (2026-05-28).** Per Stage-E itself
-  (`run_network_full_corrections.py:88`), σ_grain depends on r_SE: 1.0 ≥0.5µm,
-  0.90 at 0.3–0.5, 0.65 at 0.1–0.3, smooth to 0.33 ≤30nm. This is an SE
-  MATERIAL property (amorphization at sub-µm), NOT a GB/geometric correction.
+
   ⛔ 정정 2026-09-25 (`SELF-51`): *"literature factor"* 는 거짓이었다 — 정본 카드 `cronau2022_wet_milling_particle_size_ionic_conductivity`
   로 원문 확인: Cronau 2022 (Li₅.₅PS₄.₅Cl₁.₅ 습식 볼밀링) 에 이 구간값들이 **없고** (최소 입경 ≈1 µm), 그 논문 자신의 데이터는 σ 가
   입경이 아니라 **밀링 손상**을 따른다 (2 h → 50 h 에 입경은 ~1 µm 로 거의 그대로인데 σ 1.73 → 0.36 mS/cm, 본문 값).
-  ⇒ Cronau(r_SE) = **출처 없는 모델 가정** (값·동결은 그대로 — 폼을 바꿀지는 저자 결정).  (아래 원문은 이력으로 둔다.)
-  Applied as a FIXED literature factor (no fit, no DoF) to the production
-  σ_grain: `σ_grain_eff = 3.0 × Cronau(r_SE)` in `_sat_baselog`. LOOCV (frozen
-  φc/δ) 0.9579 → 0.9622 (Δ=+0.0043, even with only 1/91 sub-0.5µm in the
-  current corpus). This is why every geometric/coverage/size correction TERM
-  failed — wrong location: the missing physics was in the σ_grain prefactor,
-  not a multiplicative correction term. exp_S scan: 91/91 folds pick 0.5
-  (mean-field) — percolation exponent is fine as-is.
-- **Excluded case (per-seed sim anomaly, 2026-05-28).** `input_particulate_12_S3`
-  filtered from the analysis corpus (`nested_cv_sat._EXCLUDED_NAMES`). At the
-  same design point (φ=0.275, CN=3.3, r_SE=1.5µm) the 5 sibling seeds (base, S1,
-  S2, S4, S5) cluster σ_act 0.030–0.045 (median 0.038); S3=0.020 is half the
-  sibling median → isolated seed anomaly, not a form failure. The audit
-  family-check (`scripts/audit_outliers_factors.py`) found it via meta.json
-  sibling lookup.  Production form predicted ~0.034 (matching the sibling
-  range), so the +74% "outlier" was the case, not the model.
-- **POST-Cronau extras ALL rejected; ablation shows form is balanced (2026-05-28).**
-  Re-running the residual diagnostic AFTER Cronau adoption surfaced new strong
-  signals in the D1/D1.5 62:38 subset (path_hop_area +0.82, se_cn_eff_area +0.80,
-  stress_cv −0.82) — but all three failed LOOCV-with-feat (Δ between −0.0015 and
-  −0.0019, β≈0) because the strong signal is concentrated in ~4 cases (62:38
-  large-SE) and dilutes globally. SAME pattern as the rejected contact-quality
-  family. Term-by-term ablation (`section 8` of nested_cv_sat.py) on the full
-  base (LOOCV 0.9622) shows: CN²=−0.307, (φ_eff)^0.5=−0.134, cov^0.5=−0.033,
-  f_p³=−0.015, C_blend(τ)=−0.0057, Cronau=−0.0043. CN² and the percolation φ
-  term carry ~90% of the fit; nothing redundant. ionic σ work is COMPLETE.
-- **CONTACT-QUALITY hypothesis ALSO rejected (2026-05-28).** The resid diagnostic
-  (`scripts/resid_diag_62_38.py`) showed am_se_cn (AM-SE contact COUNT) corr
-  **−0.81** and coverage_AM_S **+0.79** in the 62:38 subset (n=15) — looked like
-  the missing physics (contact quality vs quantity). But nested CV rejected ALL
-  of: am_se_cn surf-wt ungated (Δ=−0.0015) AND g_010-gated (Δ=−0.0023, WORSE),
-  coverage_AM Hertz/physics/Δ% (Δ=−0.0008/−0.0036/−0.0015), r_SE/r_AM size ratio
-  (Δ=−0.0008). The −0.81 was small-sample (n=15) overfitting — does NOT
-  generalize; gating to 0:10 makes it worse. DO NOT re-try am_se_cn / coverage /
+  ⇒ Cronau(r_SE) = **출처 없는 모델 가정** (값·동결은 그대로 — 폼을 바꿀지는 저자 결정).  (원문은 보관 파일에 이력으로 둔다.)
+
+DO NOT re-try am_se_cn / coverage /
   size-ratio / GB / size terms for 62:38 — the whole contact-quality+size
   hypothesis space is rigorously exhausted. 62:38 is intrinsic; SAT-blend
   (0.9488→0.9532) is the ceiling. Levers: data, or probabilistic ±band.
