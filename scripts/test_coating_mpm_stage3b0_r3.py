@@ -10,6 +10,12 @@ R3VA-P201 / P301 / P302 and R3WC-P201 / R3WA-P301 / P302 are tested here).
 DEVELOPMENT_DATA_ONLY: these tests check tools only.  Short MPM runs below are smoke tests (labelled, never arms,
 never registered runs, the s404 arms are never stepped).  Synthetic receipts are built from the repository r2
 receipt S3B0R2_C36_MU50_DT36H_S202 (already-seen cell) with relabelled identity; their numbers are fixtures.
+Correction 12-16 (Codex T111 / R3T-P111 / SELF-246, the sentence above is kept as written): registered-arm main runs
+were 0, but the official tests-first-era test_51 did integrate the seven s404 arms for 5 steps each (2 + 1 + 1 + 1,
+35 steps per test run, no gate value logged, tiny receipts rejected by --verify-out, never used for a verdict).
+From tool v2 no test integrates s404: test_51 runs the nine registered ids on a stand-in core (no MPM), the real
+short integration uses the control seeds s202 / s101 only (test_51b), and a module guard (test_63) fails any test
+that reaches the real core with seed 404.  The pre-launch probe seed stays s202.
 
 Hygiene note (SELF-232): this file must not contain server addresses, address prefixes, host aliases, account
 names, ports or absolute home paths.  Synthetic violations are assembled at run time from neutral pieces.
@@ -674,9 +680,12 @@ class TestR3ObserverSmoke(unittest.TestCase):
                                 test_hook=_hook_inject_energy({3: "nan"}, log))
             # NaN grid velocity reaches the frozen material update first (plastic_project raises ValueError on a
             # non-finite trial deformation) before the core's own x-finite check at 3B L1400 (ArithmeticError).
-            self.assertIn(rec["status"], ("EXCEPTION:ValueError", "EXCEPTION:ArithmeticError"))
+            # v2 (R3T-P203): the measured exception and module are fixed and the module is checked against the
+            # independent locked-core list (test_66), not against the tool's own constant.
+            self.assertEqual(rec["status"], "EXCEPTION:ValueError")
             ex = rec["exception"]
-            self.assertIn(ex["first_repo_module"], drv.LOCKED_CORE_FILES)
+            self.assertEqual(ex["first_repo_module"], "scripts/dem_suyoung_sf2d_dev.py")
+            self.assertIn(ex["first_repo_module"], LOCKED_CORE_INDEPENDENT)
             self.assertIs(ex["locked_core"], True)
             self.assertEqual(ex["timing"], "IN_STEP")
             self.assertEqual(ex["phase"], "PINCH")
@@ -1078,7 +1087,12 @@ class TestR3AllExitedAndEarlyStop(unittest.TestCase):
         drv = _drv()
 
         def res(cls, ident="x", env="A", att=1, pin="P"):
-            return {"class": cls, "identity": ident, "env_key": {"k": env}, "attempt": att, "input_pin": pin,
+            # complete repeat evidence (v2 · R3T-P106): a full step record identity and a complete environment key
+            identity = {"nonfinite_first": {"reason": "NONFINITE_STEP_VALUE", "site": "step", "path": f"j_bn_{ident}",
+                                            "phase": "PINCH", "phase_step": 3, "step": 3, "kind": "nan"}}
+            key = {"python_version": f"3.10.{env}", "numpy_version": "1.26.4", "blas_name": "openblas",
+                   "blas_version": ["0", "3", "23"], "blas_core": "SkylakeX", "cpu_model": "Synthetic CPU"}
+            return {"class": cls, "identity": identity, "env_key": key, "attempt": att, "input_pin": pin,
                     "fail_gate": "L", "receipt_sha256": f"sha{att}", "tech_reasons": [], "fail_reasons": []}
 
         T, A, R, O, F = drv.CLASS_TECH_TOOL, drv.CLASS_TECH_ARM, drv.CLASS_TECH_RESOURCE, drv.CLASS_OK, drv.CLASS_FAIL
@@ -1866,7 +1880,7 @@ class TestR3Runner(unittest.TestCase):
             dest = tdp / "code"
             dest.mkdir()
             with tarfile.open(a, "r:gz") as tf:
-                tf.extractall(dest)
+                tf.extractall(dest, filter="data")   # explicit filter (R3T-P301; Python 3.12+ warns, 3.14 changes the default)
             p = subprocess.run([sys.executable, "-I", str(dest / DRIVER_REL), "--check"], capture_output=True, text=True,
                                timeout=1800, cwd=str(tdp))
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
@@ -2146,23 +2160,59 @@ class TestR3Frozen(unittest.TestCase):
 
 
 class TestR3RunPath(unittest.TestCase):
+    """--run plumbing.  v2 (R3T-P111 / SELF-246): no test integrates the s404 gate seed.  test_51 drives the nine
+    registered ids through --run on a stand-in core (no MPM step, in-process so the stand-in reaches every arm whatever
+    the worker start method); test_51b keeps a real short integration through the worker pool for the control seeds
+    s202 (R7) and s101 (R8) only."""
+
+    @staticmethod
+    def _tiny(dt):
+        full = r2.build_stage3b_r2_phases(float(dt))
+        return [(p[0], 2 if p[0] == "PINCH" else 1, p[2], p[3], p[4]) for p in full]
+
     def test_51_run_path_plumbing_with_tiny_phases(self) -> None:
-        """--run end to end with a worker pool and tiny patched schedules (smoke only: 2 + 1 + 1 + 1 steps per arm)."""
+        """--run for the nine registered ids with tiny schedules on a stand-in core (0 MPM steps for every seed)."""
         drv = _drv()
-
-        def tiny(dt):
-            full = r2.build_stage3b_r2_phases(float(dt))
-            return [(p[0], 2 if p[0] == "PINCH" else 1, p[2], p[3], p[4]) for p in full]
-
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "out"
-            with mock.patch.object(drv, "r3_phases", tiny), \
+            with mock.patch.object(drv, "r3_phases", self._tiny), \
                     mock.patch.dict(drv.PLAN_STEPS, {k: 5 for k in drv.PLAN_STEPS}), \
+                    mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()), \
                     contextlib.redirect_stdout(io.StringIO()) as buf:
-                rc = drv.main(["--run", "--out", str(out), "--workers", "2", "--limit-s", "3600", "--attempt", "1", "--arms", "all"])
+                rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--limit-s", "3600", "--attempt", "1", "--arms", "all"])
                 self.assertEqual(rc, 0)
                 inp = drv.load_out(out)
-                self.assertEqual(len(inp), 9)
+                self.assertEqual(sorted(inp), sorted(sp["arm_id"] for sp in drv.arm_specs()))
+                for aid, atts in inp.items():
+                    self.assertEqual(len(atts), 1, aid)
+                    self.assertIsInstance(atts[0]["receipt"], dict, aid)
+                    rr = atts[0]["run_record"]
+                    self.assertEqual(rr["attempt"], 1)
+                    self.assertEqual(rr["input_pin"], drv.code_pin())
+                    self.assertEqual(rr["arm_id"], aid)
+                summ = json.loads((out / drv.SUMMARY_NAME).read_text(encoding="utf-8"))
+                self.assertIn(summ["verdict"], (drv.VERDICT_TECH, drv.VERDICT_HOLD, drv.VERDICT_PASS))
+                log = buf.getvalue()
+                self.assertIn("R3_RUN_DONE", log)
+                self.assertNotIn("verdict", log)
+                self.assertIsNone(re.search(r"\d\.\d{4,}", log), "run log carries no gate values")
+            self.assertEqual(drv.main(["--verify-out", "--out", str(out)]), 2, "stand-in receipts are outside the registration")
+
+    def test_51b_run_path_real_tiny_control_seeds_only(self) -> None:
+        """Real short integration through the worker pool for R7 (s202) and R8 (s101): 2 + 1 + 1 + 1 steps each."""
+        drv = _drv()
+        ids = [drv.spec_by_tag()[t]["arm_id"] for t in ("R7", "R8")]
+        self.assertEqual({drv.spec_by_tag()[t]["seed"] for t in ("R7", "R8")}, {202, 101})
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            with mock.patch.object(drv, "r3_phases", self._tiny), \
+                    mock.patch.dict(drv.PLAN_STEPS, {k: 5 for k in drv.PLAN_STEPS}), \
+                    contextlib.redirect_stdout(io.StringIO()) as buf:
+                rc = drv.main(["--run", "--out", str(out), "--workers", "2", "--limit-s", "3600", "--attempt", "1",
+                               "--arms", ",".join(ids)])
+                self.assertEqual(rc, 0)
+                inp = drv.load_out(out)
+                self.assertEqual(sorted(inp), sorted(ids))
                 for aid, atts in inp.items():
                     self.assertEqual(len(atts), 1, aid)
                     rec = atts[0]["receipt"]
@@ -2173,13 +2223,1035 @@ class TestR3RunPath(unittest.TestCase):
                     self.assertEqual(rr["attempt"], 1)
                     self.assertEqual(rr["input_pin"], drv.code_pin())
                     self.assertTrue(all(drv.crosscheck(rec).values()), (aid, drv.crosscheck(rec)))
-                summ = json.loads((out / drv.SUMMARY_NAME).read_text(encoding="utf-8"))
-                self.assertIn(summ["verdict"], (drv.VERDICT_TECH, drv.VERDICT_HOLD, drv.VERDICT_PASS))
                 log = buf.getvalue()
                 self.assertIn("R3_RUN_DONE", log)
                 self.assertNotIn("verdict", log)
                 self.assertIsNone(re.search(r"\d\.\d{4,}", log), "run log carries no gate values")
             self.assertEqual(drv.main(["--verify-out", "--out", str(out)]), 2, "tiny receipts are outside the registration")
+
+
+# ---------------------------------------------------------------------------
+# v2 (COAT3B0R3-TOOL-RECHECK-1216 · two windows · plan docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md):
+# counterexamples of Codex T101-T111 / T201-T203 / T301 and agy P1-01-P1-04 / P2-01-P2-06 / P3-01-P3-02, grouped by the
+# ledger ids R3T-P101 ... R3T-P302.  Synthetic receipts and short smoke runs only (s202 / s101 / stand-in cores).
+# ---------------------------------------------------------------------------
+
+# Independent of the tool's constant (R3T-P203 · registration 3A · 3B · pilot · r2 + the frozen modules they import):
+# the C-0 frozen runtime Python files, written out here so a change of the tool's list is visible.
+LOCKED_CORE_INDEPENDENT = frozenset({
+    "scripts/coating_mpm_stage3a.py",
+    "scripts/coating_mpm_stage3b.py",
+    "scripts/coating_mpm_impact_pilot.py",
+    "scripts/coating_mpm_stage3b_r2.py",
+    "scripts/coating_mpm_cluster_pilot.py",
+    "scripts/coating_mpm_cluster_stage2b.py",
+    "scripts/coating_mpm_cluster_stage2c.py",
+    "scripts/suyoung_u6_first_dev.py",
+    "scripts/dem_suyoung_sf2d_dev.py",
+    "scripts/suyoung_multicontact_dev.py",
+    "scripts/suyoung_u6b_dev.py",
+    "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py",
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py",
+})
+
+_V2_OLD_ENV = {"python_version": "3.10.0", "numpy_version": "1.26.0", "cpu_model": "synthetic",
+               "blas_lapack": {"blas": {"name": "synthetic", "version_parts": ["1"]}}, "blas_core": "synthetic"}
+_V2_NEW_ENV = dict(_V2_OLD_ENV, python_version="3.11.0")
+_S404_GUARD: dict = {}
+
+
+def setUpModule() -> None:
+    """R3T-P111 / SELF-246: no test may integrate the s404 gate seed.  The guard wraps the two run entry points; a call
+    with seed 404 while the real locked core is in place fails at once (before any engine work).  A stand-in core
+    (mock.patch of the core function) passes through.  Worker processes started by fork inherit the guard."""
+    drv = _drv()
+    if _S404_GUARD.get("installed"):
+        return
+    orig_core = s3b._run_multifield_7disk_core
+    real_arm = drv.run_r3_arm
+    real_smoke = drv.run_smoke
+
+    def _blocked(seed) -> bool:
+        try:
+            return int(seed) == 404 and s3b._run_multifield_7disk_core is orig_core
+        except (TypeError, ValueError):
+            return False
+
+    def guard_arm(engine, spec, *a, **k):
+        if _blocked((spec or {}).get("seed")):
+            _S404_GUARD["blocked"] += 1
+            raise AssertionError("S404_GUARD: a test reached the real locked core with the s404 gate seed")
+        return real_arm(engine, spec, *a, **k)
+
+    def guard_smoke(engine, *a, **k):
+        if _blocked(k.get("seed")):
+            _S404_GUARD["blocked"] += 1
+            raise AssertionError("S404_GUARD: a smoke run asked for the s404 gate seed on the real locked core")
+        return real_smoke(engine, *a, **k)
+
+    guard_arm.s404_guard = True
+    guard_smoke.s404_guard = True
+    drv.run_r3_arm = guard_arm
+    drv.run_smoke = guard_smoke
+    _S404_GUARD.update(installed=True, blocked=0, orig_core=orig_core, real_arm=real_arm, real_smoke=real_smoke)
+
+
+def tearDownModule() -> None:
+    if _S404_GUARD.get("installed"):
+        drv = _drv()
+        drv.run_r3_arm = _S404_GUARD["real_arm"]
+        drv.run_smoke = _S404_GUARD["real_smoke"]
+        _S404_GUARD.clear()
+
+
+def _pin_from_files(drv, files: dict) -> str:
+    """The driver's code-pin expression applied to a receipt's own file hashes."""
+    lines = "\n".join(f"{rel} {files[rel]}" for rel in drv.runtime_files())
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
+def _make_old_pin(drv, rec: dict, rr: dict | None) -> str:
+    """Make a receipt (and its run record) self-consistent with an older driver version (another pin)."""
+    rec["code_sha256"]["files"][DRIVER_REL] = "a" * 64
+    pin = _pin_from_files(drv, rec["code_sha256"]["files"])
+    rec["input_pin"] = pin
+    if rr is not None:
+        rr["input_pin"] = pin
+    return pin
+
+
+def _v2_att(drv, tag: str, i: int, *, env=None, reason=None, vals=None, receipt=True, run_rec=True, cause="NORMAL", **kw) -> dict:
+    v = (vals or s202_values())[tag]
+    e = env if env is not None else _V2_OLD_ENV
+    rec = make_receipt(drv, tag, vals=v, attempt=i, env=e, **kw) if receipt else None
+    rr = run_record(drv, tag, attempt=i, env=e, cause=cause, env_change_reason=reason) if run_rec else None
+    return {"attempt": i, "receipt": rec, "run_record": rr}
+
+
+def _v2_nan_load(drv, tag: str, i: int, val=float("nan"), **kw) -> dict:
+    return _v2_att(drv, tag, i, core_mut=lambda c: c.update(P_bar_W=val),
+                   obs_mut=lambda o: o["loads_observed"].update(P_bar_W=val), **kw)
+
+
+def _v2_write(drv, root: Path, suite: dict) -> None:
+    for tag, atts in suite.items():
+        aid = drv.spec_by_tag()[tag]["arm_id"]
+        for a in atts:
+            d = root / aid / f"attempt_{a['attempt']}"
+            d.mkdir(parents=True)
+            if a.get("receipt") is not None:
+                (d / drv.RECEIPT_NAME).write_text(json.dumps(a["receipt"], allow_nan=False), encoding="utf-8")
+            if a.get("run_record") is not None:
+                (d / drv.RUN_RECORD_NAME).write_text(json.dumps(a["run_record"], allow_nan=False), encoding="utf-8")
+
+
+def _v2_suite(drv, overrides: dict, *, base_env=None) -> dict:
+    """Nine arms on disk (first attempts completed in the old environment) with overrides[tag] = list of attempts."""
+    vals = s202_values()
+    suite = {tag: [_v2_att(drv, tag, 1, vals=vals, env=base_env)] for tag in TAGS}
+    suite.update(overrides)
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _v2_write(drv, root, suite)
+        inp = drv.load_out(root)
+        summ = drv.make_summary(root, wall_s=0)
+        res = {"summary": summ, "verdict": summ["verdict"],
+               "cls": {t: (summ.get("arms") or {}).get(drv.spec_by_tag()[t]["arm_id"], {}).get("class") for t in TAGS},
+               "rerun": {t: drv.rerun_allowed(inp, drv.spec_by_tag()[t]["arm_id"]) for t in TAGS},
+               "verified": drv.verify_summary(summ, inp)["pass"]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            res["verify_rc"] = drv.main(["--verify-out", "--out", str(root)])
+        return res
+
+
+def _renv(td: Path, fake: _FakeSlurm, run_dir: Path, extra: dict | None = None) -> dict:
+    e = {k: v for k, v in os.environ.items() if not k.startswith("S3R3_")}
+    e["PATH"] = f"{fake.bin}:{e.get('PATH', '')}"
+    e["S3R3_RUN_DIR"] = str(run_dir)
+    e["S3R3_CODE_DIR"] = str(REPO)
+    e["S3R3_PY"] = sys.executable
+    if extra:
+        e.update(extra)
+    return e
+
+
+def _rsh(env: dict, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["bash", str(RUNNER), *args], env=env, capture_output=True, text=True, timeout=1800)
+
+
+def _probe_rec(cells: int, ms: float, *, steps: int = 200, rss: float = 0.2) -> dict:
+    return {"cells": cells, "status": "COMPLETE", "steps_done": steps, "elapsed_s": ms * steps / 1000.0, "ms_per_step": ms,
+            "I_pinch": 1e-4, "peak_rss_gb": rss, "observer_consistent": True,
+            "machine": {"cpu_model": "Synthetic CPU", "os_cpu_count": 16}}
+
+
+def _r7_dwell_nan(phase_step: int) -> dict:
+    """A DWELL normal-impulse NaN record at a DWELL step of R7 (DWELL = global steps 54963 ... 61640)."""
+    return nf_step("j_bn", "DWELL", phase_step, 54962 + phase_step)
+
+
+class TestR3V2DerivedScope(unittest.TestCase):
+    def test_53_derived_exemption_scoped_to_window_phase_and_path(self) -> None:
+        """R3T-P101 (Codex T101 · agy P1-04 · R3WC-P201 · R3VA-P201): only cells derived from the non-finite cause skip."""
+        drv = _drv()
+        spec = drv.spec_by_tag()["R7"]
+        n_dw = int(dict((p[0], p[1]) for p in spec["phases"])["DWELL"])
+        self.assertEqual(n_dw, 6678)
+        # Observer (Codex observer A): a DWELL NaN before the averaging window leaves P_dwell bit-identical; inside it, NaN.
+        pinch, dwell = spec["phases"][:2]
+
+        def dwell_p(bad):
+            obs = drv.R3Observer(spec["phases"], sigma_y=cm.SIGMA_Y)
+            obs.e_scale, obs.e_scale_status = 7.0 * cm.U_REF, "OK"
+            for k in range(1, n_dw + 1):
+                obs.real_calls = pinch[1] + k
+                imp = float("nan") if k == bad else 0.49 * obs.norm * dwell[2]
+                obs.on_step((imp, 0.0), 0.0, 0.0, np.ones(3), 0.0, 0.0, dwell[2])
+            return obs.report()["loads_observed"]["P_dwell"]
+
+        ref = dwell_p(0)
+        self.assertEqual(dwell_p(n_dw // 2).hex(), ref.hex(), "phase step 3339 is outside the second-half mean")
+        self.assertTrue(math.isnan(dwell_p(n_dw // 2 + 1)), "phase step 3340 is the first step inside the mean")
+        with self.subTest("DWELL NaN outside the window + observed P_dwell 1 ULP = TECH_TOOL"):
+            rec = make_receipt(drv, "R7", extra_records=[_r7_dwell_nan(n_dw // 2)])
+            lo = rec["observer"]["loads_observed"]
+            lo["P_dwell"] = math.nextafter(lo["P_dwell"], math.inf)
+            res = classify(drv, "R7", rec)
+            self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+            self.assertTrue(any("P_dwell_bit_equal" in r for r in res["tech_reasons_tool"]), res)
+        with self.subTest("DWELL NaN inside the window + the same edit = TECH_ARM (P_dwell derived)"):
+            rec = make_receipt(drv, "R7", extra_records=[_r7_dwell_nan(n_dw // 2 + 1)])
+            lo = rec["observer"]["loads_observed"]
+            lo["P_dwell"] = math.nextafter(lo["P_dwell"], math.inf)
+            self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_ARM)
+        with self.subTest("DWELL NaN outside the window, no edit = TECH_ARM (the record itself)"):
+            rec = make_receipt(drv, "R7", extra_records=[_r7_dwell_nan(n_dw // 2)])
+            self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_ARM)
+        with self.subTest("agy P1-04a: DWELL first-step NaN + core P_dwell 999 = TECH_TOOL, never a repeat FAIL"):
+            orig = make_receipt(drv, "R7")["core_result_raw"]["P_dwell"]
+            rec = make_receipt(drv, "R7", core_mut=lambda c: c.__setitem__("P_dwell", 999.0), extra_records=[_r7_dwell_nan(1)])
+            rec["observer"]["loads_observed"]["P_dwell"] = orig
+            r1 = classify(drv, "R7", rec)
+            self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, r1)
+            rec2 = copy.deepcopy(rec)
+            rec2["attempt"] = 2
+            fin = drv.resolve_arm([r1, classify(drv, "R7", rec2, run_record(drv, "R7", attempt=2))])
+            self.assertNotEqual(fin["class"], drv.CLASS_FAIL)
+        # Codex phase.py / agy P1-04e: a step NaN in one phase does not switch off the other phases' row totals
+        sp = make_receipt(drv, "R7")["observer"]["positive_rows"]
+
+        def k_nan(c):
+            c["ledger_summary"]["sum_pos_blade"] = float("nan")
+            c["ledger_summary"]["sum_pos_subproj"] = float("nan")
+
+        for nan_phase, nan_ps, nan_step, edit_phase in (("DWELL", 1, 54963, "PINCH"), ("PINCH", 2, 2, "DWELL")):
+            for edit in ("none", "sum", "count"):
+                with self.subTest(nan_phase=nan_phase, edit=edit):
+                    rows = sp if edit_phase == "PINCH" else []
+                    rec = make_receipt(drv, "R7", core_mut=k_nan, rows=rows,
+                                       obs_mut=lambda o: o.__setitem__("sum_pos_blade_observed", float("nan")),
+                                       extra_records=[nf_step("K_after", nan_phase, nan_ps, nan_step),
+                                                      nf_step("w_blade", nan_phase, nan_ps, nan_step)])
+                    st = rec["observer"]["per_phase"][edit_phase]
+                    if edit == "sum":
+                        st["sum_w_blade_positive"] = (math.nextafter(st["sum_w_blade_positive"], math.inf)
+                                                      if edit_phase == "PINCH" else 999.0)
+                    if edit == "count":
+                        st["n_w_blade_positive"] = int(st["n_w_blade_positive"]) + (1 if edit_phase == "PINCH" else 999)
+                    res = classify(drv, "R7", rec)
+                    want = drv.CLASS_TECH_ARM if edit == "none" else drv.CLASS_TECH_TOOL
+                    self.assertEqual(res["class"], want, res)
+        # agy P1-04b: a PINCH load NaN does not excuse a missing / string / boolean load field
+        for label, fn in (("missing", lambda c: c.pop("P_bar_W")), ("string", lambda c: c.__setitem__("P_bar_W", "CORRUPT")),
+                          ("bool", lambda c: c.__setitem__("P_bar_W", True))):
+            with self.subTest(pinch_load_field=label):
+                res = classify(drv, "R7", make_receipt(drv, "R7", core_mut=fn, extra_records=[nf_step("j_bn", "PINCH", 2, 2)]))
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        # agy P1-04c / P1-04d: a non-finite sub-path does not mask a different sub-path of the same top-level key
+        def blade_inf(c):
+            c["blade_projection_diag"]["PINCH"]["max_jbn"] = float("inf")
+            c["P_bar_W"] = c["P_bar_W_half"] = c["P_bar_W_double"] = c["I_pinch"] = float("inf")
+            c["dwell_second_half_diag"] = "CORRUPT"
+
+        with self.subTest("blade_projection_diag.PINCH +inf + dwell_second_half_diag corrupt"):
+            res = classify(drv, "R7", make_receipt(drv, "R7", core_mut=blade_inf,
+                                                   extra_records=[nf_step("j_bn", "PINCH", 2, 2, kind="+inf")]))
+            self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+
+        def adh(c):
+            c["adhesion"]["max_E_coh"] = float("nan")
+            c["adhesion"]["enabled"] = True
+
+        with self.subTest("adhesion.max_E_coh NaN + adhesion.enabled True (W_ad = 0)"):
+            res = classify(drv, "R7", make_receipt(drv, "R7", core_mut=adh))
+            self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        # controls kept from test_30: PINCH NaN loads stay TECH_ARM (not FAIL, not TOOL)
+        for pbar in (-1.0, 0.10000000000000005):
+            with self.subTest(pinch_nan_control=pbar):
+                def mut(c, p=pbar):
+                    c.update(P_bar_W=p, P_bar_W_half=p, P_bar_W_double=p, I_pinch=float("nan"))
+                rec = make_receipt(drv, "R7", core_mut=mut,
+                                   obs_mut=lambda o, p=pbar: o["loads_observed"].update(P_bar_W=p, P_bar_W_half=p,
+                                                                                        P_bar_W_double=p, I_pinch=float("nan")),
+                                   extra_records=[nf_step("j_bn", "PINCH", 2, 2)])
+                self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_ARM)
+
+
+class TestR3V2Counters(unittest.TestCase):
+    def test_54_counters_and_row_cap_range_checked(self) -> None:
+        """R3T-P102 (Codex T102 · agy P1-03): impossible counters and row bookkeeping are record defects (TECH_TOOL)."""
+        drv = _drv()
+        vals = s202_values()
+        calls = make_receipt(drv, "R7")["observer"]["real_projection_calls"]
+        for v, want in ((-1, drv.CLASS_TECH_TOOL), (True, drv.CLASS_TECH_TOOL), (10 ** 310, drv.CLASS_TECH_TOOL),
+                        (calls + 1, drv.CLASS_TECH_TOOL), (0, drv.CLASS_OK), (1, drv.CLASS_FAIL)):
+            with self.subTest(n_viol_b=v if not isinstance(v, int) or v < 10 ** 9 else "1e310"):
+                res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=lambda o, x=v: o.__setitem__("n_viol_b", x)))
+                self.assertEqual(res["class"], want, res)
+        with self.subTest("judge_la and the classifier agree (one (b) rule)"):
+            rec = make_receipt(drv, "R7", obs_mut=lambda o: o.__setitem__("n_viol_b", -1))
+            self.assertIs(drv.judge_la(rec)["b"]["pass"], False)
+            self.assertNotEqual(classify(drv, "R7", rec)["class"], drv.CLASS_OK)
+        with self.subTest("nine-arm suite with n_viol_b = -1 on R1 is not a PASS (agy P1-03a)"):
+            recs = {t: make_receipt(drv, t, vals=vals[t],
+                                    obs_mut=(lambda o: o.__setitem__("n_viol_b", -1)) if t == "R1" else None) for t in TAGS}
+            self.assertEqual(drv.evaluate_r3(suite_input(drv, recs))["verdict"], drv.VERDICT_TECH)
+        for key in ("memory_errors", "internal_errors", "unmapped_calls"):
+            with self.subTest(counter=key):
+                res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=lambda o, k=key: o.__setitem__(k, -1)))
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        for dropped in (-1, 1):
+            with self.subTest(positive_rows_dropped=dropped):
+                def drop(o, dv=dropped):
+                    o["positive_rows_dropped"] = dv
+                    o["positive_rows"] = []
+                res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=drop))
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        with self.subTest("dropped 1 with empty rows and per-phase totals 999 (agy P1-03c)"):
+            def drop999(o):
+                o["positive_rows_dropped"] = 1
+                o["positive_rows"] = []
+                o["per_phase"]["PINCH"]["n_w_blade_positive"] = 999
+                o["per_phase"]["PINCH"]["sum_w_blade_positive"] = 1e-5
+            self.assertEqual(classify(drv, "R7", make_receipt(drv, "R7", obs_mut=drop999))["class"], drv.CLASS_TECH_TOOL)
+        with self.subTest("a positive row without its maximum position"):
+            rec = make_receipt(drv, "R7")
+            self.assertGreater(rec["observer"]["per_phase"]["PINCH"]["n_w_blade_positive"], 0)
+            rec["observer"]["per_phase"]["PINCH"]["max_at_phase_step"] = None
+            self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_TOOL)
+        with self.subTest("cap reached: kept + dropped = per-phase count is accepted"):
+            cap = drv.POS_ROW_CAP
+            w = 2.0 ** -80
+            rows = [row("PINCH", k, k, w) for k in range(1, cap + 1)]
+            total = (cap + 1) * w
+
+            def core_cap(c):
+                set_ledger_positive(c, blade=total)
+
+            def obs_cap(o):
+                o["positive_rows_dropped"] = 1
+                st = o["per_phase"]["PINCH"]
+                st["n_w_blade_positive"] = cap + 1
+                st["sum_w_blade_positive"] = total
+                o["sum_pos_blade_observed"] = total
+
+            rec = make_receipt(drv, "R7", core_mut=core_cap, obs_mut=obs_cap, rows=rows)
+            res = classify(drv, "R7", rec)
+            self.assertEqual(res["class"], drv.CLASS_OK, res)
+            rec["observer"]["per_phase"]["PINCH"]["n_w_blade_positive"] = cap + 2
+            self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_TOOL)
+
+
+class TestR3V2ObserverErrors(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.engine = cm.load_engine(REPO)
+
+    def test_55_observer_frame_and_extra_call_errors(self) -> None:
+        """R3T-P103 (Codex T103) + R3T-P205 (agy P2-04): observation failures keep their own class; derived cells only."""
+        drv = _drv()
+        spec = drv.spec_by_tag()["R7"]
+        pinch, dwell = spec["phases"][:2]
+        p, n = pinch[1], dwell[1]
+
+        def observer():
+            obs = drv.R3Observer(spec["phases"], sigma_y=cm.SIGMA_Y)
+            obs.e_scale, obs.e_scale_status = 7.0 * cm.U_REF, "OK"
+            return obs
+
+        for fault, want in ((MemoryError, drv.CLASS_TECH_RESOURCE), (ArithmeticError, drv.CLASS_TECH_TOOL)):
+            with self.subTest(frame_read=fault.__name__):
+                class Frame:
+                    f_lineno = drv.CORE_BLADE_LINE
+
+                    @property
+                    def f_locals(self, _f=fault):
+                        raise _f()
+
+                obs = observer()
+                obs.real_calls = p + n - 1
+                obs._core_frame = lambda: Frame()
+                raw = (0.0, 0.0)
+                out = obs.wrap(lambda *a, **k: raw)(np.zeros((1, 2)), np.ones(1), np.zeros((1, 2)), 0.0, 0.0, 0.0, dwell[2], 600)
+                self.assertIs(out, raw, "the projection result is returned unchanged")
+                rep = obs.report()
+                self.assertEqual(rep["memory_errors"] + rep["internal_errors"], 1, rep["ke_status"])
+                rec = make_receipt(drv, "R7", obs_mut=lambda o, r=rep: o.update(
+                    {k: r[k] for k in ("ke_status", "ke_over_e_tot_dwell_last_step_start", "memory_errors", "internal_errors")}))
+                self.assertEqual(classify(drv, "R7", rec)["class"], want)
+        base = make_receipt(drv, "R7")
+        row1, = base["observer"]["positive_rows"]
+        for side in (0, 1):
+            with self.subTest(extra_call_memory_error_at=("before", "after")[side]):
+                obs = observer()
+                obs.real_calls = row1["step"] - 1
+                raw = (row1["j_bn"], row1["j_bt"])
+                reads: list = [row1["k_before"], row1["k_after"]]
+                reads[side] = MemoryError()
+                with mock.patch.object(cm, "grid_ke", side_effect=reads):
+                    obs.wrap(lambda *a, **k: raw)(np.zeros((1, 2)), np.ones(row1["n_mass_nodes"]), np.zeros((1, 2)), 0.0,
+                                                  pinch[3], pinch[4], pinch[2], 600)
+                rep = obs.report()
+                keep = {k: v for k, v in rep.items() if k in ("memory_errors", "internal_errors", "extra_call_failures")}
+                rec = make_receipt(drv, "R7", rows=obs.pos_rows,
+                                   obs_mut=lambda o, kp=keep, r=rep: o.update(kp, sum_pos_blade_observed=r["sum_pos_blade_observed"]))
+                res = classify(drv, "R7", rec)
+                self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, res)
+                self.assertEqual(drv.resolve_arm([res])["next_action"], "RERUN_ONCE")
+                rec["observer"]["calls_by_phase"]["PINCH"] += 1
+                self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_TOOL, "independent checks stay on")
+        with self.subTest("0-step TIME_LIMIT smoke (agy P2-04): TECH_RESOURCE, not TECH_TOOL"):
+            dt12 = 0.5 * cm.dt_cfl(12)
+            rec = drv.run_smoke(self.engine, cells=12, seed=202, phases=[("PINCH", 10, dt12, 0.0, -cm.V_B)],
+                                y_blade0=r2.Y_BLADE0_R2, y_b_end_snap=None, limit_s=0.0)
+            self.assertEqual((rec["status"], rec["steps_done"], rec["observer"]["e_scale_status"]), ("TIME_LIMIT", 0, "NOT_READ"))
+            rr = drv.build_run_record(rec["arm_id"], attempt=1, cause="TIME_LIMIT", env_key=drv.env_key(rec["env"]),
+                                      input_pin=drv.code_pin())
+            res = drv.classify_attempt(rec, rr, None, check_identity=False)
+            self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, res)
+
+
+class TestR3V2PostLoopCause(unittest.TestCase):
+    def test_56_postloop_cause_matches_failing_disk(self) -> None:
+        """R3T-P104 (Codex T104): a post-loop exception is derived only when the failing place holds the non-finite input."""
+        drv = _drv()
+
+        def run(u0_bad, ke_nan_at):
+            obs = drv.PostLoopRecorder()
+            fn = obs.wrap("compute_pinched_subset_and_lambdas", r2.compute_pinched_subset_and_lambdas,
+                          ("n_dir_per_disk", "lc_corr_per_disk", "u_el_per_disk", "ke_per_disk", "lc_theta_total", "w_ad"))
+            u = [0.1] * 7
+            ke = [0.0] * 7
+            if u0_bad:
+                u[0] = -0.01
+            if ke_nan_at is not None:
+                ke[ke_nan_at] = float("nan")
+            err = None
+            try:
+                fn([0] * 7, [0.0] * 7, u, ke, 0.05, 0.0)
+            except ValueError as exc:   # keep the traceback (assertRaises strips it)
+                err = exc
+            self.assertIsInstance(err, ValueError)
+            ex = drv.attribute_exception(err, core_returned=True, postloop=obs.calls)
+            self.assertEqual((ex["first_repo_module"], ex["first_repo_line"]), ("scripts/coating_mpm_stage3b_r2.py", 347))
+            return drv.classify_exception(ex)
+
+        self.assertEqual(run(True, None), drv.CLASS_TECH_TOOL, "finite invalid input")
+        self.assertEqual(run(False, 6), drv.CLASS_TECH_ARM, "the failing disk 6 holds the NaN")
+        self.assertEqual(run(False, 0), drv.CLASS_TECH_ARM, "the failing disk 0 holds the NaN")
+        self.assertEqual(run(True, 6), drv.CLASS_TECH_TOOL, "disk 0 fails on a finite input; the NaN at disk 6 is not the cause")
+
+
+class TestR3V2RunRecord(unittest.TestCase):
+    def test_57_run_record_checked_with_and_without_receipt(self) -> None:
+        """R3T-P105 (Codex T105 · agy P3-02): run record identity, labels, key, cause and pins are checked always."""
+        drv = _drv()
+        P, T = drv.VERDICT_PASS, drv.VERDICT_TECH
+        limit = lambda tag="R1": {"attempt": 1, "receipt": None,  # noqa: E731
+                                  "run_record": run_record(drv, tag, env=_V2_OLD_ENV, cause="TIME_LIMIT")}
+        with self.subTest("controls"):
+            self.assertEqual(_v2_suite(drv, {})["verdict"], P)
+            gt = _v2_suite(drv, {"R1": [limit()]})
+            self.assertEqual((gt["cls"]["R1"], gt["verdict"], gt["rerun"]["R1"]["allowed"]), (drv.CLASS_TECH_RESOURCE, T, True))
+            rec = _v2_suite(drv, {"R1": [limit(), _v2_att(drv, "R1", 2)]})
+            self.assertEqual((rec["cls"]["R1"], rec["verdict"]), (drv.CLASS_OK, P))
+        cases = []
+        cases.append(("minimal run record (cause only)", [{"attempt": 1, "receipt": None, "run_record": {"cause": "TIME_LIMIT"}}]))
+        cases.append(("another arm's run record", [limit("R2")]))
+        cases.append(("another arm's run record, then a recovery", [limit("R2"), _v2_att(drv, "R1", 2)]))
+        a = _v2_att(drv, "R1", 1)
+        a["run_record"]["physics_result"] = True
+        cases.append(("run record label only", [a]))
+        a = _v2_att(drv, "R1", 1)
+        a["run_record"]["env_key"] = drv.env_key(_V2_NEW_ENV)
+        cases.append(("run record key differs from the receipt key", [a]))
+        a = _v2_att(drv, "R1", 1)
+        a["receipt"]["code_sha256"]["files"][DRIVER_REL] = "0" * 64
+        cases.append(("receipt code hash only", [a]))
+        a = _v2_att(drv, "R1", 1)
+        a["receipt"]["input_pin"] = a["run_record"]["input_pin"] = "0" * 64
+        cases.append(("both input pins vs the file hashes", [a]))
+        a = _v2_att(drv, "R1", 1)
+        a["run_record"]["exception"] = {"type": "MemoryError"}
+        cases.append(("NORMAL with an exception", [a]))
+        for label, atts in cases:
+            with self.subTest(label):
+                r = _v2_suite(drv, {"R1": atts})
+                self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T), r["summary"].get("arms"))
+                self.assertIs(r["rerun"]["R1"]["allowed"], False)
+
+
+class TestR3V2Repeat(unittest.TestCase):
+    def test_58_repeat_fail_needs_complete_evidence(self) -> None:
+        """R3T-P106 (Codex T106 · agy P2-05 ③): a repeat is FAIL only on complete, matching evidence."""
+        drv = _drv()
+        H, T = drv.VERDICT_HOLD, drv.VERDICT_TECH
+        with self.subTest("control: same NaN twice = FAIL"):
+            r = _v2_suite(drv, {"R1": [_v2_nan_load(drv, "R1", 1), _v2_nan_load(drv, "R1", 2)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_FAIL, H))
+        with self.subTest("control: second Inf = TECH kept"):
+            r = _v2_suite(drv, {"R1": [_v2_nan_load(drv, "R1", 1), _v2_nan_load(drv, "R1", 2, float("inf"))]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_ARM, T))
+        both = [_v2_nan_load(drv, "R1", 1), _v2_nan_load(drv, "R1", 2)]
+        for a in both:
+            for item in a["receipt"]["nonfinite_records"]:
+                item.pop("kind")
+        with self.subTest("kind removed on both"):
+            r = _v2_suite(drv, {"R1": both})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        both = [_v2_nan_load(drv, "R1", 1), _v2_nan_load(drv, "R1", 2)]
+        for a in both:
+            for k in ("receipt", "run_record"):
+                del a[k]["env_key"]
+        with self.subTest("environment key removed on both"):
+            r = _v2_suite(drv, {"R1": both})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        same_ex = {"type": "ArithmeticError", "first_repo_module": "scripts/coating_mpm_stage3b.py", "first_repo_line": 1400,
+                   "timing": "IN_STEP", "phase": "PINCH", "phase_step": 1, "steps_done": 0, "message": "synthetic test",
+                   "locked_core": True, "derived_from_nonfinite": False}
+        two = [{"attempt": i, "receipt": None,
+                "run_record": run_record(drv, "R1", attempt=i, env=_V2_OLD_ENV, cause="EXCEPTION", exception=same_ex)}
+               for i in (1, 2)]
+        with self.subTest("identical complete core exceptions without receipts = FAIL"):
+            r = _v2_suite(drv, {"R1": two})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_FAIL, H))
+        # Codex derive_probe 4-6: the official post-loop stand-in (no simulation)
+        case = TestR3V04PostLoop()
+        orig = []
+        for i in (1, 2):
+            _d, rec = case._run(_fake_core_factory(nan_field="u_el_release_start_per_disk"), attempt=i)
+            orig.append((rec, run_record(drv, "R7", attempt=i, cause="EXCEPTION", env=rec["env"], exception=rec["exception"])))
+        for mode, want in (("control", drv.CLASS_FAIL), ("pre_record_removed", drv.CLASS_TECH_TOOL),
+                           ("run_exception_differs", drv.CLASS_TECH_TOOL)):
+            with self.subTest(post_loop=mode):
+                res = []
+                for rec, rr in copy.deepcopy(orig):
+                    if mode == "pre_record_removed":
+                        rec["nonfinite_records"] = []
+                    if mode == "run_exception_differs":
+                        rr["exception"] = dict(rr["exception"], type="ValueError")
+                    res.append(drv.classify_attempt(rec, rr, drv.spec_by_tag()["R7"]))
+                self.assertEqual(drv.resolve_arm(res)["class"], want, [x["tech_reasons"] for x in res])
+        with self.subTest("agy: env_key None on both attempts is never a repeat FAIL"):
+            ident = {"nonfinite_first": {"reason": "NONFINITE_STEP_VALUE", "site": "step", "path": "j_bn", "phase": "PINCH",
+                                         "phase_step": 3, "step": 3, "kind": "nan"}}
+            res = [{"class": drv.CLASS_TECH_ARM, "attempt": i, "input_pin": "P", "env_key": None, "identity": ident,
+                    "fail_gate": "L", "receipt_sha256": f"s{i}", "tech_reasons": [], "fail_reasons": []} for i in (1, 2)]
+            self.assertNotEqual(drv.resolve_arm(res)["class"], drv.CLASS_FAIL)
+
+
+class TestR3V2Sequence(unittest.TestCase):
+    def test_59_attempt_pin_env_sequence_suite_level(self) -> None:
+        """R3T-P107 (Codex T107 · agy P2-05 ① ② ④): attempts, pins and environments are checked over the whole suite."""
+        drv = _drv()
+        P, H, T = drv.VERDICT_PASS, drv.VERDICT_HOLD, drv.VERDICT_TECH
+        with self.subTest("attempt 2 only"):
+            r = _v2_suite(drv, {"R1": [_v2_att(drv, "R1", 2)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        with self.subTest("attempt 3 only"):
+            r = _v2_suite(drv, {"R1": [_v2_att(drv, "R1", 3)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        with self.subTest("an empty attempt 1 folder, then attempt 2 OK (agy ①)"):
+            r = _v2_suite(drv, {"R1": [{"attempt": 1, "receipt": None, "run_record": None}, _v2_att(drv, "R1", 2)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        with self.subTest("one arm alone in a new software environment after TECH_ARM"):
+            r = _v2_suite(drv, {"R1": [_v2_nan_load(drv, "R1", 1), _v2_att(drv, "R1", 2, env=_V2_NEW_ENV)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        with self.subTest("approved nine-arm environment change: judged by the new runs (Q5 minimal)"):
+            over = {t: [_v2_att(drv, t, 1), _v2_att(drv, t, 2, env=_V2_NEW_ENV, reason="synthetic_change")] for t in TAGS}
+            over["R1"][0] = _v2_nan_load(drv, "R1", 1)
+            r = _v2_suite(drv, over)
+            self.assertEqual(r["verdict"], P, r["summary"].get("arms"))
+            self.assertTrue(all(a.get("first_attempt_receipt_sha256") for a in r["summary"]["arms"].values()))
+        with self.subTest("nine-arm change with one reason missing = TECH_TOOL"):
+            over = {t: [_v2_att(drv, t, 1), _v2_att(drv, t, 2, env=_V2_NEW_ENV, reason="synthetic_change")] for t in TAGS}
+            over["R9"][1] = _v2_att(drv, "R9", 2, env=_V2_NEW_ENV, reason=None)
+            self.assertEqual(_v2_suite(drv, over)["verdict"], T)
+        with self.subTest("old-pin FAIL, then a new-pin OK: the FAIL stands (agy ②)"):
+            res = drv.resolve_arm([
+                {"class": drv.CLASS_FAIL, "attempt": 1, "input_pin": "OLD_PIN", "env_key": {"k": "A"}, "fail_gate": "C",
+                 "receipt_sha256": "s1", "fail_reasons": ["NONZERO_PINCH:P_dwell"], "tech_reasons": []},
+                {"class": drv.CLASS_OK, "attempt": 2, "input_pin": "NEW_PIN", "env_key": {"k": "A"}, "receipt_sha256": "s2",
+                 "fail_reasons": [], "tech_reasons": []}])
+            self.assertEqual(res["class"], drv.CLASS_FAIL, res)
+            bad = _v2_att(drv, "R1", 1, vals={**s202_values(), "R1": {**s202_values()["R1"], "P_dwell": 0.0}})
+            _make_old_pin(drv, bad["receipt"], bad["run_record"])
+            r = _v2_suite(drv, {"R1": [bad, _v2_att(drv, "R1", 2)]})
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_FAIL, H))
+        with self.subTest("old-pin TECH_TOOL, new-pin TIME_LIMIT: the next attempt number is the same everywhere (agy ④)"):
+            t1 = _v2_att(drv, "R1", 1)
+            t1["receipt"]["registration"] = "old_registration"
+            _make_old_pin(drv, t1["receipt"], t1["run_record"])
+            tl = {"attempt": 2, "receipt": None, "run_record": run_record(drv, "R1", attempt=2, env=_V2_OLD_ENV, cause="TIME_LIMIT")}
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                fake = _FakeSlurm(tdp)
+                run_dir = tdp / "r3run"
+                run_dir.mkdir()
+                env = _renv(tdp, fake, run_dir)
+                self.assertEqual(_rsh(env, "check").returncode, 0)
+                out = run_dir / "out"
+                vals = s202_values()
+                _v2_write(drv, out, {**{t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}, "R1": [t1, tl]})
+                (run_dir / "jobid.txt").write_text("999000\n", encoding="utf-8")
+                r1 = drv.spec_by_tag()["R1"]["arm_id"]
+                ra = drv.rerun_allowed(drv.load_out(out), r1)
+                self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 3), ra)
+                p = _rsh(env, "rerun", "--arm", r1, "--confirm-first-author-go", "--confirm-dft-notified")
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                self.assertIn("--attempt 3", fake.sbatch_copy.read_text(encoding="utf-8"))
+                self.assertEqual(fake.calls(), 1)
+        with self.subTest("--run refuses a third run of an arm in the same pin (before any work)"):
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                r7 = drv.spec_by_tag()["R7"]["arm_id"]
+                _v2_write(drv, out, {"R7": [_v2_att(drv, "R7", 1), _v2_att(drv, "R7", 2)]})
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--limit-s", "1", "--attempt", "3",
+                                   "--arms", r7])
+                self.assertEqual(rc, 2)
+                self.assertFalse((out / r7 / "attempt_3").exists())
+
+
+class TestR3V2Launch(unittest.TestCase):
+    def test_60_start_binds_probe_to_current_launch(self) -> None:
+        """R3T-P108 (Codex T108 · agy P2-01) + R3T-P302 (agy P3-01): the launch rule uses the launch's own values."""
+        drv = _drv()
+        go = ("start", "--confirm-first-author-go", "--confirm-dft-notified", "--confirm-r2-hold-sealed")
+
+        def stored(steps, mem, workers=9, rss=0.2):
+            return drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36], steps=steps, rss=rss),
+                                      _probe_rec(48, drv.C0_PROBE_MS[48], steps=steps, rss=rss),
+                                      workers=workers, slurm_mem_gb=mem, steps=steps)
+
+        for label, (steps, mem, workers, rss), req_mem, want_rc in (
+                ("control 32 GB", (200, 32, 9, 0.2), 32, 0),
+                ("control 1 GB blocked", (200, 1, 9, 0.2), 1, 2),
+                ("32 GB record, 1 GB launch", (200, 32, 9, 0.2), 1, 2),
+                ("1-worker record, 9-worker launch", (200, 1, 1, 0.2), 1, 2),
+                ("2-step record", (2, 32, 9, 0.2), 32, 2),
+                ("agy P2-01: 4 GB RSS, 1 worker, 2 steps", (2, 32, 1, 4.0), 32, 2)):
+            with self.subTest(label):
+                with tempfile.TemporaryDirectory() as td:
+                    tdp = Path(td)
+                    fake = _FakeSlurm(tdp)
+                    run_dir = tdp / "r3run"
+                    run_dir.mkdir()
+                    (run_dir / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+                    st = stored(steps, mem, workers, rss)
+                    (run_dir / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+                    (run_dir / ".s3r3_probe_status").write_text(st["decision"] + "\n", encoding="utf-8")
+                    env = _renv(tdp, fake, run_dir, {"S3R3_SLURM_MEM_GB": str(req_mem)})
+                    p = _rsh(env, *go)
+                    self.assertEqual(p.returncode, want_rc, p.stdout[-600:])
+                    self.assertEqual(fake.calls(), 1 if want_rc == 0 else 0)
+        with tempfile.TemporaryDirectory() as td:
+            pth = Path(td) / "probe.json"
+            ok = stored(200, 32)
+            for key, value in (("probe_seed", 404), ("registration", "different"), ("decision", "LAUNCH_BLOCKED")):
+                with self.subTest(read_probe=key):
+                    pth.write_text(json.dumps({**ok, key: value}), encoding="utf-8")
+                    self.assertEqual(drv.read_probe(pth), "FAIL")
+        with self.subTest("multi-cluster job id: only the job number is kept (R3T-P302)"):
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                fake = _FakeSlurm(tdp)
+                _mkexe(fake.bin / "sbatch", f'echo "$*" >> "{fake.sbatch_log}"\necho "999123;clusterx"\n')
+                run_dir = tdp / "r3run"
+                run_dir.mkdir()
+                (run_dir / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+                st = stored(200, 32)
+                (run_dir / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+                (run_dir / ".s3r3_probe_status").write_text(st["decision"] + "\n", encoding="utf-8")
+                p = _rsh(_renv(tdp, fake, run_dir), *go)
+                self.assertEqual(p.returncode, 0, p.stdout[-600:])
+                self.assertEqual((run_dir / "jobid.txt").read_text(encoding="utf-8"), "999123\n")
+        with self.subTest("the runner calls the driver in isolated mode only (R3T-P302)"):
+            txt = RUNNER.read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r'"\$\{?PY\}?" +"\$\{?DRIVER\}?"', txt), [])
+            self.assertGreaterEqual(len(re.findall(r'"\$\{?PY\}?" -I "\$\{?DRIVER\}?"', txt)), 6)
+        # rerun = the same pre-submit checks as start (agy P2-01: slurm checks, driver --check) and the code pins (agy N07)
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            fake = _FakeSlurm(tdp)
+            run_dir = tdp / "r3run"
+            run_dir.mkdir()
+            env = _renv(tdp, fake, run_dir)
+            self.assertEqual(_rsh(env, "check").returncode, 0)
+            out = run_dir / "out"
+            vals = s202_values()
+            suite = {t: [_v2_att(drv, t, 1, vals=vals, env=drv.env_record())] for t in TAGS}
+            suite["R9"] = [{"attempt": 1, "receipt": None,
+                            "run_record": run_record(drv, "R9", cause="TIME_LIMIT")}]
+            _v2_write(drv, out, suite)
+            (run_dir / "jobid.txt").write_text("999000\n", encoding="utf-8")
+            r9 = drv.spec_by_tag()["R9"]["arm_id"]
+            rgo = ("--confirm-first-author-go", "--confirm-dft-notified")
+            with self.subTest("rerun refused when the qos is full"):
+                fake.set("qos", "cpu-60 60")
+                self.assertEqual(_rsh(env, "rerun", "--arm", r9, *rgo).returncode, 2)
+                fake.set("qos", "cpu-60 20")
+                self.assertEqual(fake.calls(), 0)
+            with self.subTest("rerun refused when a pinned code file changed (agy N07)"):
+                code = tdp / "code"
+                tgz = tdp / "code.tgz"
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(_maker().main(["--make-code-tgz", str(tgz)]), 0)
+                with tarfile.open(tgz, "r:gz") as tf:
+                    tf.extractall(code, filter="data")
+                g = code / "docs" / "reviews" / "coating_stage3b0_c0_diag_20261215" / "geom_s404_20261216.json"
+                g.write_bytes(g.read_bytes() + b" ")
+                envc = dict(env, S3R3_CODE_DIR=str(code))
+                self.assertEqual(_rsh(envc, "rerun", "--arm", r9, *rgo).returncode, 2)
+                self.assertEqual(fake.calls(), 0)
+            with self.subTest("rerun allowed after the checks pass"):
+                p = _rsh(env, "rerun", "--arm", r9, *rgo)
+                self.assertEqual(p.returncode, 0, p.stdout[-600:])
+                self.assertEqual(fake.calls(), 1)
+
+
+class TestR3V2Accounting(unittest.TestCase):
+    def test_61_accounting_failure_not_recorded(self) -> None:
+        """R3T-P109 (Codex T109 · SELF-241): a failed or ambiguous accounting query never grants a rerun."""
+        drv = _drv()
+        spec = drv.spec_by_tag()["R1"]
+        aid = spec["arm_id"]
+        rgo = ("--confirm-first-author-go", "--confirm-dft-notified")
+        for label, output, rc, want_rec, want_cls in (
+                ("query failed, no output", "", 1, None, drv.CLASS_TECH_TOOL),
+                ("query ok, OUT_OF_MEMORY", "OUT_OF_MEMORY|", 0, "OUT_OF_MEMORY", drv.CLASS_TECH_RESOURCE),
+                ("query failed with partial TIMEOUT output", "TIMEOUT|", 1, None, drv.CLASS_TECH_TOOL),
+                ("two different lines", "TIMEOUT|\nCOMPLETED|", 0, None, drv.CLASS_TECH_TOOL)):
+            with self.subTest(label):
+                with tempfile.TemporaryDirectory() as td:
+                    tdp = Path(td)
+                    fake = _FakeSlurm(tdp)
+                    run_dir = tdp / "r3run"
+                    run_dir.mkdir()
+                    (run_dir / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+                    env = _renv(tdp, fake, run_dir)
+                    (run_dir / "jobid.txt").write_text("999123\n", encoding="utf-8")
+                    fake.set("jrc", "1")
+                    rr = run_record(drv, "R1", cause="STARTED", job_id="999123")
+                    d = run_dir / "out" / aid / "attempt_1"
+                    d.mkdir(parents=True)
+                    (d / drv.RUN_RECORD_NAME).write_text(json.dumps(rr), encoding="utf-8")
+                    body = "".join(f"echo '{ln}'\n" for ln in output.split("\n")) if output else ""
+                    _mkexe(fake.bin / "sacct", body + f"exit {rc}\n")
+                    st = _rsh(env, "status")
+                    self.assertEqual(st.returncode, 0, st.stdout + st.stderr)
+                    acc = drv.load_accounting(run_dir / "out")
+                    self.assertEqual(acc.get("999123"), want_rec, (st.stdout, acc))
+                    self.assertEqual(drv.classify_attempt(None, rr, spec, accounting=acc)["class"], want_cls)
+                    allowed = drv.rerun_allowed(drv.load_out(run_dir / "out"), aid, accounting=acc)["allowed"]
+                    self.assertIs(allowed, want_cls == drv.CLASS_TECH_RESOURCE)
+                    if want_cls != drv.CLASS_TECH_RESOURCE:
+                        self.assertEqual(_rsh(env, "rerun", "--arm", aid, *rgo).returncode, 2)
+                        self.assertEqual(fake.calls(), 0)
+        with self.subTest("conflicting lines already in the accounting file = unresolved"):
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td)
+                (out / drv.ACCOUNTING_NAME).write_text("999123 COMPLETED\n999123 TIMEOUT\n", encoding="utf-8")
+                acc = drv.load_accounting(out)
+                rr = run_record(drv, "R1", cause="STARTED", job_id="999123")
+                self.assertEqual(drv.classify_attempt(None, rr, spec, accounting=acc)["class"], drv.CLASS_TECH_TOOL)
+
+
+class TestR3V2Bundle(unittest.TestCase):
+    def _out(self, drv, root: Path, *, r9=None) -> Path:
+        out = root / "out"
+        vals = s202_values()
+        suite = {t: [_v2_att(drv, t, 1, vals=vals, env=drv.env_record())] for t in TAGS}
+        if r9 is not None:
+            suite["R9"] = r9
+        _v2_write(drv, out, suite)
+        return out
+
+    def _bundle(self, drv, out: Path, run: Path) -> tuple[int, str, Path]:
+        dest = run / "b.tgz"
+        if dest.exists():
+            dest.unlink()
+        rc, msg = drv.make_bundle(out_dir=out, run_dir=run, dest=dest, partial=False, extra_paths=[], deny_tokens=[])
+        return rc, msg, dest
+
+    def _restore(self, dest: Path, where: Path) -> Path:
+        with tarfile.open(dest, "r:gz") as tf:
+            tf.extractall(where, filter="data")
+        return where
+
+    def test_62_bundle_roundtrip_keeps_class_and_exposure(self) -> None:
+        """R3T-P110 (Codex T110 · agy P2-03) + R3T-P204 (agy P2-02): a verified bundle restores to the same summary."""
+        drv = _drv()
+        with self.subTest("control: PASS bundle restores to the same PASS"):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                out = self._out(drv, root)
+                summ = drv.make_summary(out, wall_s=1.0)
+                rc, msg, dest = self._bundle(drv, out, root)
+                self.assertEqual(rc, 0, msg)
+                back = self._restore(dest, root / "back")
+                again = drv.evaluate_r3(drv.load_out(back), accounting=drv.load_accounting(back))
+                self.assertEqual((summ["verdict"], again["verdict"]), (drv.VERDICT_PASS, drv.VERDICT_PASS))
+        with self.subTest("an unregistered folder: refused, or restored to the same TECH (Codex q5_bundle)"):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                out = self._out(drv, root)
+                (out / "extra").mkdir()
+                summ = drv.make_summary(out, wall_s=1.0)
+                self.assertEqual(summ["verdict"], drv.VERDICT_TECH)
+                rc, msg, dest = self._bundle(drv, out, root)
+                if rc == 0:
+                    back = self._restore(dest, root / "back")
+                    again = drv.evaluate_r3(drv.load_out(back), accounting=drv.load_accounting(back))
+                    self.assertEqual(again["verdict"], drv.VERDICT_TECH)
+                else:
+                    self.assertEqual(rc, 2)
+        for label, extra in (("Codex: old gates + a comparison value", {"gates": {"G3B0-R3-L": True},
+                                                                         "report_only": {"x": {"rel_diff": 0.06234}}}),
+                             ("agy P2-03: details + hypothetical table", {"details": {"C": {"P_bar_W": 0.4900950242573405}},
+                                                                          "hypothetical_table": [{"id": "S1", "local": True}]})):
+            with self.subTest(label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    tl = [{"attempt": 1, "receipt": None, "run_record": run_record(drv, "R9", cause="TIME_LIMIT")}]
+                    out = self._out(drv, root, r9=tl)
+                    summ = drv.make_summary(out, wall_s=1.0)
+                    self.assertEqual(summ["verdict"], drv.VERDICT_TECH)
+                    leaked = dict(summ, **extra)
+                    (out / drv.SUMMARY_NAME).write_text(json.dumps(leaked), encoding="utf-8")
+                    self.assertIs(drv.verify_summary(leaked, drv.load_out(out))["pass"], False)
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(drv.main(["--verify-out", "--out", str(out)]), 2)
+                    self.assertEqual(self._bundle(drv, out, root)[0], 2)
+        with self.subTest("agy P2-02: OOM attempt 1 without a receipt, attempt 2 OK = a complete bundle"):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                r9 = [{"attempt": 1, "receipt": None, "run_record": run_record(drv, "R9", cause="STARTED", job_id="900001")},
+                      _v2_att(drv, "R9", 2, env=drv.env_record())]
+                out = self._out(drv, root, r9=r9)
+                (out / drv.ACCOUNTING_NAME).write_text("900001 OUT_OF_MEMORY\n", encoding="utf-8")
+                summ = drv.make_summary(out, wall_s=1.0)
+                self.assertEqual(summ["verdict"], drv.VERDICT_PASS, summ.get("arms"))
+                rc, msg, dest = self._bundle(drv, out, root)
+                self.assertEqual(rc, 0, msg)
+                back = self._restore(dest, root / "back")
+                self.assertIs(drv.verify_summary(json.loads((back / drv.SUMMARY_NAME).read_text(encoding="utf-8")),
+                                                 drv.load_out(back), accounting=drv.load_accounting(back))["pass"], True)
+
+
+class TestR3V2S404Guard(unittest.TestCase):
+    def test_63_no_test_integrates_s404(self) -> None:
+        """R3T-P111 (Codex T111 / SELF-246): the module guard is installed and refuses the s404 seed on the real core."""
+        drv = _drv()
+        self.assertTrue(_S404_GUARD.get("installed"), "setUpModule installs the guard")
+        self.assertIs(getattr(drv.run_r3_arm, "s404_guard", False), True)
+        self.assertIs(getattr(drv.run_smoke, "s404_guard", False), True)
+        spec = drv.spec_by_tag()["R1"]
+        self.assertEqual(spec["seed"], 404)
+        eng = mock.Mock()
+        eng.solver.model.E = cm.E_MOD
+        before = _S404_GUARD["blocked"]
+        with self.assertRaises(AssertionError) as cmx:
+            drv.run_r3_arm(eng, spec)
+        self.assertIn("S404_GUARD", str(cmx.exception))
+        with self.assertRaises(AssertionError):
+            drv.run_smoke(eng, cells=12, seed=404, phases=[("PINCH", 1, 0.1, 0.0, -cm.V_B)], y_blade0=r2.Y_BLADE0_R2,
+                          y_b_end_snap=None)
+        self.assertEqual(_S404_GUARD["blocked"], before + 2)
+        with mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()):
+            rec = drv.run_r3_arm(eng, spec)
+        self.assertIsInstance(rec, dict, "the s404 wiring runs on a stand-in core (no MPM step)")
+        # static: no other test asks for seed 404 in a smoke or arm call
+        tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+        hits = []
+        for fn in ast.walk(tree):
+            if isinstance(fn, ast.FunctionDef) and fn.name not in ("test_63_no_test_integrates_s404",):
+                for node in ast.walk(fn):
+                    if isinstance(node, ast.Call):
+                        for kw in node.keywords:
+                            if kw.arg == "seed" and isinstance(kw.value, ast.Constant) and kw.value.value == 404:
+                                hits.append((fn.name, node.lineno))
+        self.assertEqual(hits, [])
+
+
+class TestR3V2MissingKeys(unittest.TestCase):
+    def test_64_missing_required_keys_are_tech_tool(self) -> None:
+        """R3T-P112 (agy P1-01): a missing key is a record defect, never an L FAIL by an empty all()."""
+        drv = _drv()
+        vals = s202_values()
+        for label, fn in (("min_j_bn", lambda c: c.pop("min_j_bn")), ("min_am_jn_node_raw", lambda c: c.pop("min_am_jn_node_raw")),
+                          ("min_am_jn_node", lambda c: c.pop("min_am_jn_node")),
+                          ("both", lambda c: (c.pop("min_am_jn_node"), c.pop("min_am_jn_node_raw")))):
+            with self.subTest(missing=label):
+                res = classify(drv, "R3", make_receipt(drv, "R3", core_mut=fn))
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        recs = {t: make_receipt(drv, t, vals=vals[t], core_mut=(lambda c: c.pop("min_j_bn")) if t == "R3" else None) for t in TAGS}
+        self.assertEqual(drv.evaluate_r3(suite_input(drv, recs))["verdict"], drv.VERDICT_TECH)
+        # controls (agy N06): finite negative min_j_bn and a finite min_am_jn_node mismatch are L FAILs
+        res = classify(drv, "R3", make_receipt(drv, "R3", core_mut=lambda c: c.__setitem__("min_j_bn", -1e-9)))
+        self.assertEqual((res["class"], res["fail_gate"]), (drv.CLASS_FAIL, "L"), res)
+        res = classify(drv, "R3", make_receipt(drv, "R3", core_mut=lambda c: c.update(min_am_jn_node=1e-3, min_am_jn_node_raw=2e-3)))
+        self.assertEqual((res["class"], res["fail_gate"]), (drv.CLASS_FAIL, "L"), res)
+
+
+class TestR3V2GateReport(unittest.TestCase):
+    def test_65_early_exit_and_det_fail_gate_report(self) -> None:
+        """R3T-P113 (agy P1-02 · P3-02): cells emptied by a confirmed cause are 'not computable', not a gate FAIL."""
+        drv = _drv()
+        vals = s202_values()
+        info = {"exit_phase": "PINCH", "exit_step": 500, "exit_disks": [2]}
+        for tag in ("R7", "R3"):
+            with self.subTest(early_exit=tag):
+                mut = early_stop_mut(drv, drv.spec_by_tag()[tag], "DOMAIN_EXIT_PINCH", 500, info)
+                s = drv.evaluate_r3(suite_input(drv, {t: make_receipt(drv, t, vals=vals[t], core_mut=mut if t == tag else None)
+                                                      for t in TAGS}))
+                self.assertEqual(s["verdict"], drv.VERDICT_HOLD)
+                self.assertEqual(s["reasons"], ["GATE_FAIL_L"], s["gates"])
+                self.assertIs(s["details"]["L"][tag]["gate_L"], False)
+                self.assertNotIn("TECH_TOOL", json.dumps(s["details"]["C"]))
+        with self.subTest("R3 deterministic L FAIL (core exception twice, no core result)"):
+            spec = drv.spec_by_tag()["R3"]
+            ex = {"type": "ArithmeticError", "message": "nonfinite SE state", "first_repo_module": "scripts/coating_mpm_stage3b.py",
+                  "first_repo_line": 1400, "first_repo_function": "_run_multifield_7disk_core", "timing": "IN_STEP",
+                  "phase": "PINCH", "phase_step": 3, "steps_done": 3, "locked_core": True, "python_cause_type": None,
+                  "wrapped_cause": None, "derived_from_nonfinite": False}
+            inp = suite_input(drv, {t: make_receipt(drv, t, vals=vals[t]) for t in TAGS})
+            inp[spec["arm_id"]] = [
+                {"attempt": att,
+                 "receipt": drv.build_receipt(spec, None, {"memory_errors": 0, "internal_errors": 0, "unmapped_calls": 0,
+                                                           "n_viol_b": 0},
+                                              attempt=att, env=drv.env_record(), code=drv.code_sha256_record(),
+                                              nonfinite_records=[nf_step("K_after", "PINCH", 3, 3)], exception=ex, smoke=False),
+                 "run_record": run_record(drv, "R3", attempt=att, cause="EXCEPTION", exception=ex), "receipt_sha256": f"sha{att}"}
+                for att in (1, 2)]
+            s = drv.evaluate_r3(inp)
+            self.assertEqual(s["verdict"], drv.VERDICT_HOLD)
+            self.assertEqual(s["reasons"], ["GATE_FAIL_L"], s["gates"])
+            self.assertIs(s["details"]["L"]["R3"]["gate_L"], False)
+            self.assertNotIn("TECH_TOOL", json.dumps(s["details"]["C"]))
+            s7 = {r["id"]: r for r in s["hypothetical_table"]}["S7"]
+            self.assertEqual(s7["local"], "NOT_COMPUTABLE", s7)
+
+
+class TestR3V2LockedCore(unittest.TestCase):
+    def test_66_locked_core_list_independent(self) -> None:
+        """R3T-P203 (Codex T203 · Q4): 'locked core' = the 15 frozen runtime modules, written out independently."""
+        drv = _drv()
+        self.assertEqual(len(LOCKED_CORE_INDEPENDENT), 15)
+        self.assertEqual(set(drv.LOCKED_CORE_FILES), set(LOCKED_CORE_INDEPENDENT))
+        for rel in ("scripts/coating_mpm_stage3a.py", "scripts/coating_mpm_stage3b.py", "scripts/coating_mpm_impact_pilot.py",
+                    "scripts/coating_mpm_stage3b_r2.py"):
+            self.assertIn(rel, LOCKED_CORE_INDEPENDENT, "the registration's four")
+        for rel in LOCKED_CORE_INDEPENDENT:
+            self.assertEqual(_sha256(REPO / rel), drv.FROZEN_PINS[rel], rel)
+        txt = README.read_text(encoding="utf-8")
+        self.assertIn("동결 런타임 15", txt)
+
+
+class TestR3V2Relay(unittest.TestCase):
+    def test_67_deploy_return_repo_roundtrip(self) -> None:
+        """R3T-P201 (Codex T201) + R3T-P110: deployed bundle -> return archive -> pinned repository give the same answer."""
+        drv = _drv()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            fake = _FakeSlurm(tdp)
+            run_dir = tdp / "r3run"
+            run_dir.mkdir()
+            code = run_dir / "code"
+            tgz = tdp / "r3_code.tgz"
+            mk = _maker()
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(mk.main(["--make-code-tgz", str(tgz)]), 0)
+            with tarfile.open(tgz, "r:gz") as tf:
+                tf.extractall(code, filter="data")
+                names = {m.name for m in tf if m.isfile()}
+            self.assertEqual(names, set(mk.CODE_PINS))
+            for tag, (rel, _sha) in drv.REPLAY_REFS.items():
+                self.assertIn(rel, names, f"replay reference for {tag} ships with the code")
+            env = _renv(tdp, fake, run_dir, {"S3R3_CODE_DIR": str(code)})
+            self.assertEqual(_rsh(env, "check").returncode, 0)
+            out = run_dir / "out"
+            vals = s202_values()
+            _v2_write(drv, out, {t: [_v2_att(drv, t, 1, vals=vals, env=drv.env_record())] for t in TAGS})
+            body = ("import sys; from pathlib import Path; sys.path.insert(0, str(Path('scripts').resolve())); "
+                    "import coating_mpm_stage3b0_r3 as d; d.make_summary(Path(sys.argv[1]), wall_s=1.0)")
+            subprocess.run([sys.executable, "-I", "-B", "-c", body, str(out)], cwd=code, check=True, timeout=1800)
+            (run_dir / "launched.txt").write_text("all\n", encoding="utf-8")
+            b = _rsh(env, "bundle")
+            self.assertEqual(b.returncode, 0, b.stdout + b.stderr)
+            back = tdp / "restored"
+            with tarfile.open(run_dir / "r3_receipt.tgz", "r:gz") as tf:
+                tf.extractall(back, filter="data")
+
+            def verify(root: Path) -> int:
+                return subprocess.run([sys.executable, "-I", "-B", str(root / DRIVER_REL), "--verify-out", "--out", str(back)],
+                                      cwd=root, capture_output=True, text=True, timeout=1800).returncode
+
+            self.assertEqual(verify(code), 0, "deployed copy")
+            self.assertEqual(verify(REPO), 0, "pinned repository")
+            stored = json.loads((back / drv.SUMMARY_NAME).read_text(encoding="utf-8"))
+            again = drv.evaluate_r3(drv.load_out(back), accounting=drv.load_accounting(back))
+            self.assertEqual(stored["verdict"], again["verdict"])
+            self.assertEqual(set(stored) - {"wall_s", "env", "code_sha256"}, set(again))
+            self.assertEqual(stored["replay"], json.loads(json.dumps(again["replay"])))
+
+
+class TestR3V2GatePaths(unittest.TestCase):
+    def test_68_gate_fail_paths_and_s9_pairs(self) -> None:
+        """R3T-P202 (Codex T202 · agy P2-06 N01-N05): each gate FAIL path and each S9 pair is seen by a test."""
+        drv = _drv()
+        vals = s202_values()
+        base = {t: dict.fromkeys(drv.LOADS, 1.0) for t in TAGS}
+        ctx = {"l_ok": True, "l_c_ok": {"all": True, "per_arm": {}}, "neg_ok": True, "nonzero_ok": True}
+        for q, tag in (("P_bar_W", "R7"), ("P_bar_W", "R8"), ("P_dwell", "R7"), ("P_dwell", "R8")):
+            with self.subTest(s9_pair=(q, tag)):
+                v = copy.deepcopy(base)
+                v[tag][q] = 1.06
+                s9 = {r["id"]: r for r in drv.hypothetical_table(dict(ctx, values=v))}["S9"]
+                self.assertIs(s9["local"], False, s9)
+                self.assertEqual(s9["full"], drv.VERDICT_HOLD)
+        with self.subTest("N01: S10 = 0.05 / 1.5 exactly (boundary 1.10332, 1.03332, 1.0)"):
+            self.assertEqual(drv.S10_GA_FRAC, 0.05 / 1.5)
+            self.assertIs(drv.eval_ladder(1.10332, 1.03332, 1.0, r_min=1.677, ga_frac=drv.S10_GA_FRAC)["pass"], True)
+            self.assertIs(drv.eval_ladder(1.10332, 1.03332, 1.0, r_min=1.677, ga_frac=0.0333)["pass"], False)
+        with self.subTest("N02: a replay mismatch with equal keys makes the arm TECH_TOOL inside the suite"):
+            recs = {t: make_receipt(drv, t, vals=vals[t]) for t in TAGS}
+            with mock.patch.object(drv, "replay_compare", return_value={"mode": "TECH_CHECK", "tech_class": drv.CLASS_TECH_TOOL}):
+                s = drv.evaluate_r3(suite_input(drv, recs))
+            self.assertEqual(s["verdict"], drv.VERDICT_TECH)
+        with self.subTest("N03: a finite reaction-angle eps > 0 on a NEG arm is a NEG FAIL"):
+            res = classify(drv, "R7", make_receipt(drv, "R7", core_mut=lambda c: c["bar_theta_react_total_deg"].__setitem__("eps", 1e-12)))
+            self.assertEqual(res["class"], drv.CLASS_FAIL, res)
+            self.assertIn("NEG_CONDITION", res["fail_reasons"])
+        with self.subTest("N04: n_pinched_dwell_end = 0 is a C FAIL"):
+            res = classify(drv, "R3", make_receipt(drv, "R3", core_mut=lambda c: c.__setitem__("n_pinched_dwell_end", 0)))
+            self.assertIn("NONZERO_PINCH:n_pinched_dwell_end", res["fail_reasons"], res)
+        with self.subTest("N05: a negative finite I_pinch is a C FAIL"):
+            res = classify(drv, "R3", make_receipt(drv, "R3", core_mut=lambda c: c.__setitem__("I_pinch", -1e-6),
+                                                   obs_mut=lambda o: o["loads_observed"].__setitem__("I_pinch", -1e-6)))
+            self.assertIn("NONZERO_PINCH:I_pinch_negative", res["fail_reasons"], res)
 
 
 class TestR3Readme(unittest.TestCase):
