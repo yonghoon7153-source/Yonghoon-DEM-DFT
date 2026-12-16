@@ -1,0 +1,30 @@
+
+=== S0_SCOPE_AND_FROZEN_PINS ===
+FROZEN_OK scripts/coating_mpm_stage3a.py 4a06dcd79bce bytes=153733
+FROZEN_OK scripts/coating_mpm_stage3b.py b31cb64b7c20 bytes=155972
+FROZEN_OK scripts/coating_mpm_impact_pilot.py 793931b45c6b bytes=34092
+FROZEN_OK scripts/coating_mpm_stage3b_r2.py ab689901ba36 bytes=113358
+FROZEN_OK scripts/coating_mpm_stage3b0_c0_diag.py d3bd6cedc796 bytes=87112
+DIFF_SCOPE_LINES: 1
+  47	22	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+TARGET_HYGIENE_OK docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md cr=0 bom=0 bytes=150178
+CHECK_DOC_REFS rc=0
+
+=== S1_V03_EVIDENCE_REGRESSION_AND_LINE_CITATIONS ===
+V03_EVIDENCE_REPLAY_OK rc=0 bytes=3338 lines_same=52/53 diff_line=13 old_bytes=130409 new_bytes=150178
+CITED_FROZEN_LINES_VERIFIED count=24 all_exact=True
+
+=== S2_V04_CHECKS_AND_EDGE_PROBES ===
+REQ4_1_S10_S9 d2_rel=0.033320 exact=True trunc=False s9_zero=ZERO_DENOMINATOR s9_neg_rel=1.4901
+REQ4_2_Q5_NORMAL_NULL x=(1.01, 1.0, 1.0) R=None ord=False sat=True ga=True
+REQ4_2_Q5_NORMAL_NULL x=(1.03, 1.0, 1.0) R=None ord=False sat=False ga=True
+REQ4_3_PINCH_NAN neg_case=-1.0 pos_case=0.10000000000000005
+REQ4_4_L517_ke_sum_nan flag=False type=bool
+REQ4_4_L517_kp_nan flag=False type=bool
+REQ4_4_L517_finite_mismatch flag=False type=bool
+V04_P3_01_R2_L403_WRAP exc=RuntimeError cause=None context=None has_mem_str=True
+R3VA_P101_HOOK_FEASIBILITY captured=2 innermost_frames_frozen=True
+R3VC_P203_SWAP_VERIFIED bit_eq_sum=True max_step=3
+V04_P3_02_FSUM nan_prop=True inf_prop=True huge_finite_exc=OverflowError
+
+VERIFY_COAT3B0R3_V04_RECHECK_ALL_OK
