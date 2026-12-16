@@ -5,17 +5,21 @@
   python3 tools/doping/li2s_doping_mutations.py --selftest         # 정적 검사 (몇 초) — 변이 대상이 도구에 정확히 한 번씩 ·
                                                                    #   바꾼 소스가 문법상 맞는지 + 음성 (없는 대상 · 두 번 있는 대상 ·
                                                                    #   문법이 깨지는 변이 · 판독기가 초록 · 빨강을 가르는지)
-  python3 tools/doping/li2s_doping_mutations.py                    # 변이 전부 (약 4 분 · CPU 1 코어) → '깨기 N/N 빨강'
-  python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb)
+  python3 tools/doping/li2s_doping_mutations.py                    # 변이 전부 (run 빼고 약 4 분 · run 67 개는 1 코어 약 22 분 —
+                                                                   #   selftest 한 번 ≈ 20 s · 2026-12-16 3 조각 약 8 분) → '깨기 N/N 빨강'
+  python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb · run)
   python3 tools/doping/li2s_doping_mutations.py --only screen --match 'MP|화학식'   # 이름이 정규식에 맞는 변이만
   python3 tools/doping/li2s_doping_mutations.py --only screen --shard 0/4           # 넷으로 나눠 동시에 (조각 i 는 i 번째부터 넷마다 ·
                                                                    #   사본 이름 _mut<i>_ 라 조각끼리 안 겹친다 · 넷을 다 돌리면 전수)
 
-대상 넷 — 바꾼 것 (2026-12-08) 의 검사만 끈다:
+대상 다섯 — 바꾼 것 (2026-12-08 · run 은 2026-12-16) 의 검사만 끈다:
   orbits       tools/doping/li2s_orbits.py           (궤도 정규형 · Burnside · 문법 · 홉 · 먼 자리 · 심기)
   screen       tools/doping/li2s_screen.py           (값 형식 · 매니페스트 봉인 · 자리 검사 · E1–E4 · G0–G4 · 순위 · UMA 구동기)
   dissolution  tools/cascade/dissolution_energy.py   (껍질 LP · 껍질 후보 · shell-fetch 갈래만 — 옛 fetch · combine 은 안 건드린다)
   neb          tools/sei/build_neb_inputs.py         (중성 셀 갈래 neutral_cell_inputs · relaxed_rows 만)
+  run          tools/doping/li2s_stage0_run.py       (0 단계 kgy 구동기 — 봉인 · 판 · 체크포인트 · 기록 · 이어 돌기 · 고르기 ·
+                                                      풀어낸 상태 · E2 멈춤 · picks 지문 · QE 출력 판정 · 회수 · 내보내기 · fix-tail ·
+                                                      러너 · watch (bash) 는 tools/doping/test_stage0_kgy_run_blocks.sh 가 본다)
 
 변이마다 도구를 고친 사본 _mut_<도구>.py 를 **그 도구와 같은 폴더**에 만들어 '--selftest' 를 돌리고 지운다 (같은 폴더의 다른 도구를
 import 하고 · 저장소 뿌리를 __file__ 로 찾기 때문). 빨강 = selftest 가 N/N 이 아님 (crash 포함 · neb 은 종료코드 ≠ 0) ·
@@ -1090,6 +1094,80 @@ M_NEB = [
   "            if False:\n                return None"),
 ]
 
+# ── li2s_stage0_run (0 단계 kgy 구동기 · 2026-12-16) ─────────────────────────
+M_RUN = [
+ ("봉인 형식 (64 자리 16진)", "    if not isinstance(expect_seal, str) or not re.fullmatch(r'[0-9a-f]{64}', expect_seal):",
+  "    if not isinstance(expect_seal, str):"),
+ ("봉인 없는 매니페스트 거부", "    if not seal:\n        raise Stop('봉인 안 된", "    if False:\n        raise Stop('봉인 안 된"),
+ ("블록이 기대한 봉인과 같아야", "    if seal != expect_seal:\n", "    if False:\n"),
+ ("봉인 검증 (verify_official_seal)", "        got = S.verify_official_seal(m, sp, pd, root=ROOT)", "        got = expect_seal"),
+ ("fairchem · ase 판 = 봉인", "        if got[key] != ctx['sw'][key]:", "        if False:"),
+ ("판을 못 읽으면 거부", "            raise Stop(f'{dist} 판을 못 읽었다", "            continue\n            raise Stop(f'{dist} 판을 못 읽었다"),
+ ("ase 판도 본다", "    for dist, key in (('fairchem-core', 'fairchem'), ('ase', 'ase')):", "    for dist, key in (('fairchem-core', 'fairchem'),):"),
+ ("HF_HUB_OFFLINE=1 필수", "    if os.environ.get('HF_HUB_OFFLINE') != '1':", "    if False:"),
+ ("CUDA 안 보이면 거부", "        if not torch.cuda.is_available():", "        if False:"),
+ ("연 .pt 정확히 하나", "    if len(pts) != 1:", "    if len(pts) == 0:"),
+ ("연 체크포인트 해시 = 봉인", "    if S._sha256_file(pts[0]) != ctx['ck_sha']:", "    if False:"),
+ ("기록 봉인 = 이번 봉인", "    if rec.get('manifest_sha256') != ctx['seal']:", "    if False:"),
+ ("열거 계획 밖 배치 거부", "    if role == 'enum' and oid not in _expected_set(name):", "    if False:"),
+ ("에너지 단위 · 상태 일치", "    if rec['energy'].get('unit') != 'eV/cell' or rec.get('state') != rec['energy']['status']:", "    if False:"),
+ ("자리 바뀜인데 ok 거부", "    if rec['reconstructed'] and rec['state'] == 'ok':", "    if False:"),
+ ("표지 = 자리 바뀜뿐", "    if rec['state'] == 'flagged' and not rec['reconstructed']:", "    if False:"),
+ ("기록 조성 = 묶음", "    if composition(syms) != S.G0_ROLE_COMPOSITION[FAMILIES[name]['comp_role']]:", "    if False:"),
+ ("기록 좌표 유한", "    if P.shape != (len(syms), 3) or not np.isfinite(P).all():", "    if False:"),
+ ("기록 벽시계", "    if _fin(rec.get('wall_s')) is None or rec['wall_s'] < 0:", "    if False:"),
+ ("잘린 마지막 줄 멈춤", "        if not tolerate_tail:\n", "        if False:\n"),
+ ("남의 조각 꼬리만 건너뜀", "tolerate_tail=(own is not None and os.path.abspath(p) != os.path.abspath(own))", "tolerate_tail=(own is not None)"),
+ ("조각 나눔 i::n", "    mine = items[shard_i::shard_n]", "    mine = items"),
+ ("이어 돌기 — 기록 있는 배치 건너뜀", "    return mine, [it for it in mine if it not in done], own", "    return mine, list(mine), own"),
+ ("init — 설정이 다르면 섞지 않음", "        if {k: v for k, v in old.items() if k != 'created'} != meta:", "        if False:"),
+ ("require_run — init 먼저", "    if not os.path.exists(p):\n        raise Stop(f'{_rel(p)} 이 없다", "    if False:\n        raise Stop(f'{_rel(p)} 이 없다"),
+ ("require_run — 설정이 다르면 멈춤", "    if {k: v for k, v in old.items() if k != 'created'} != _run_meta(ctx)[1]:", "    if False:"),
+ ("고르기: 빠진 배치", "        if p['missing_orbits']:\n", "        if False:\n"),
+ ("고르기: 실패 배치", "        if p['failed_orbits']:\n", "        if False:\n"),
+ ("Se · 무도핑은 ok 여야", "        elif rs[0]['state'] != 'ok':", "        elif False:"),
+ ("고르기 문제 → 멈춤 (UMA · QE 입력 없음)", "    if problems:\n        raise Stop('고르기 멈춤", "    if False:\n        raise Stop('고르기 멈춤"),
+ ("released.jsonl 중복 거부", "        if r['role'] != 'released' or key in have:", "        if False:"),
+ ("기록된 풀어낸 상태 = far_site", "                if r['orbit_id'] != fs['released_orbit'] or r['V'] != sorted(int(i) for i in fs['released']['V']):",
+  "                if False:"),
+ ("E2 승자 없음 → 문제", "        if not win:\n", "        if False:\n"),
+ ("E2 문제 → 멈춤", "    if problems:\n        raise Stop('E2 멈춤", "    if False:\n        raise Stop('E2 멈춤"),
+ ("앞방향 단일점 = 이완 기록 (SP 허용치)", "    if abs(e_sp - rec['energy']['value']) > SP_RELAX_TOL_EV:", "    if False:"),
+ ("PP 원본 해시 = 봉인", "        if not os.path.isfile(src) or S._sha256_file(src) != ctx['pp_sha'][el]:", "        if not os.path.isfile(src):"),
+ ("QE 입력 조성 = 역할", "    if composition(row['symbols']) != comp_t:", "    if False:"),
+ ("picks/ 있으면 지문 확인", "    if os.path.isdir(pdir):\n        verify_picks(ctx, R)\n        log(", "    if os.path.isdir(pdir):\n        log("),
+ ("picks/ 봉인", "    if pk.get('manifest_sha256') != ctx['seal'] or ix.get('manifest_sha256') != ctx['seal']:", "    if False:"),
+ ("picks/ SHA256SUMS", "        if S._sha256_file(os.path.join(pdir, 'qe', p)) != h:", "        if False:"),
+ ("picks/ forward 행 지문", "        if S._sha256_file(os.path.join(pdir, 'forward', r['role'] + '.json')) != r['forward_json_sha256']:", "        if False:"),
+ ("forward 행 봉인 · 역할", "    if row.get('manifest_sha256') != ctx['seal'] or row.get('role') != role:", "    if False:"),
+ ("forward 행 geometry_hash", "    if geometry_hash(row['cell_A'], row['symbols'], row['positions_A']) != row.get('geometry_hash'):", "    if False:"),
+ ("qe: scf.in = 고르기 때 (SHA256SUMS)", "    if S._sha256_file(sin) != sums.get(f'{role}/scf.in'):", "    if False:"),
+ ("qe: pw.x 판 = 봉인", "    if p['version'] is not None and p['version'] != ctx['sw']['qe']:", "    if False:"),
+ ("qe: GPU 줄 없음 → 2", "    if p['header_done'] and not p['gpu']:", "    if False:"),
+ ("qe: GPU 판정은 도는 중에도 (k 점 줄 뒤)", "    if p['header_done'] and not p['gpu']:", "    if p['complete'] and not p['gpu']:"),
+ ("qe: 미수렴 줄 → 2 (JOB DONE 전에도)", "    if p['not_converged']:\n", "    if False:\n"),
+ ("qe: QE 오류 → 2", "    if p['error']:\n", "    if False:\n"),
+ ("qe: 덜 끝남 → 3 (다시 돌려도 됨)", "    if not p['complete']:\n        return 3", "    if False:\n        return 3"),
+ ("qe: 수렴 표지 필수", "    if not p['converged']:\n        bad.append", "    if False:\n        bad.append"),
+ ("qe: '!' 총에너지 하나", "    if p['n_bang'] != 1:", "    if False:"),
+ ("qe: 원자 목록 = 입력", "    if p['symbols'] != row['symbols'] or len(p['positions_A']) != nat:", "    if len(p['positions_A']) != nat:"),
+ ("qe: 좌표 허용치", "    elif float(np.abs(np.asarray(p['positions_A']) - np.asarray(row['positions_A'])).max()) > QE_POS_TOL_A:", "    elif False:"),
+ ("qe: 셀 허용치", "    if p['axes_A'] is None or float(np.abs(np.asarray(p['axes_A']) - np.asarray(row['cell_A'])).max()) > QE_POS_TOL_A:",
+  "    if p['axes_A'] is None:"),
+ ("qe: 힘 줄 atom 1…nat", "    if p['force_idx'] != list(range(1, nat + 1)):", "    if False:"),
+ ("단위: Ry/bohr → eV/Å", "RYB_EVA = RY_EV / S.BOHR_TO_A", "RYB_EVA = RY_EV * S.BOHR_TO_A"),
+ ("에너지: Ry → eV", "'energy_eV': p['energy_Ry'] * RY_EV,", "'energy_eV': p['energy_Ry'],"),
+ ("벽시계 h 단위", "'h': 3600.0", "'h': 60.0"),
+ ("회수: 빠진 · 나쁜 역할 → 멈춤", "        if code:\n", "        if False:\n"),
+ ("회수 다시: 다르면 멈춤 (섞지 않음)", "        if _files(cdir) != _files(tmp):", "        if False:"),
+ ("내보내기: 덮어쓰지 않음", "    if os.path.exists(out):\n        raise Stop", "    if False:\n        raise Stop"),
+ ("내보내기: picks 지문 확인", "        verify_picks(ctx, R)\n        state['picks'] = True", "        state['picks'] = True"),
+ ("내보내기: scf.out = 회수 판정", "            if S._sha256_file(os.path.join(tmp, 'qe', role, 'scf.out')) != info.get('scf_out_sha256'):", "            if False:"),
+ ("fix-tail: 러너가 살아 있으면 거부", "            os.kill(pid, 0)\n", "            raise ProcessLookupError\n"),
+ ("fix-tail: 잘린 꼬리만 옮김", "        if not data or data.endswith(b'\\n'):", "        if not data:"),
+ ("판정 줄: 멈춤 표시", "        s01 = f'S0-1 {\"멈춤 (사용자 결정)\" if stop else \"진행 중\"} ({s01})'", "        s01 = f'S0-1 진행 중 ({s01})'"),
+]
+
 # 두 겹 지킴 · 다른 줄이 같은 오류를 먼저 잡는 곳 — 목록에서 뺀 이유 (조용히 빼지 않는다)
 SKIPPED = [
  ("screen", "FT P0-2 _validate_g0_escape_hop <100> 최근접 선검사",
@@ -1111,6 +1189,21 @@ SKIPPED = [
  ("screen", "P0-2 봉인 B₀ 부피 일정 선검사", "바로 아래 fit_b0(..., expected_fractions=exp_fr, v_ref=v_host) 가 check_b0_schedule 을 동일하게 호출한다 — 두 겹 지킴"),
  ("screen", "P0-4 선언 k점 블록 수 선검사", "바로 아래 스핀 채널별 len(ch_blocks) != nk_declared 검사가 동일하게 차단한다 — 두 겹 지킴"),
  ("screen", "P0-4 SCF↔NSCF 원자 수 계보 선검사", "완전 구조 지문(structure_fingerprint)이 nat·axes·tau 를 함께 해시해 불일치를 차단한다 — 두 겹 지킴"),
+ ("run", "봉인 값 넷 (FIRE · n_cap · 체크포인트 이름/과제 · PP 원소 여섯)",
+  "봉인 검증 (verify_official_seal → manifest_missing) 이 정본 계획과 다른 값을 먼저 거부한다 — 다시 봉인한 매니페스트로도 그 줄에서 멈춘다 "
+  "(2026-12-16 넷 다 확인 · 두 겹 지킴)"),
+ ("run", "봉인 검증 해시 ≠ 기대", "바로 위 seal ≠ expect_seal 검사 뒤에는 verify_official_seal 이 같은 seal 을 돌려준다 — 내부 단언"),
+ ("run", "앞방향 기록 상태 ok 만", "pick_cstar (C* · 둘째) 와 e2_record (풀어낸 승자) 가 ok 배치만 고른다 — 두 겹 지킴"),
+ ("run", "앞방향 자리 검사", "이완 때 같은 site_check_pos 로 자리 바뀜이면 flagged 가 되고 고르기가 빼낸다 — 두 겹 지킴 (같은 좌표 · 같은 함수)"),
+ ("run", "앞방향 원자 순서 = 다시 만든 순서", "같은 build 로 만든 기록이라 어긋남을 시험으로 만들 길이 없고 · 어긋나면 다음 단일점 대조 (SP 허용치) 가 잡는다 — 두 겹 지킴"),
+ ("run", "앞방향 조성 = G0 역할", "FORWARD 표의 역할 ↔ 묶음 조성이 고정 · validate_record 가 기록 조성 = 묶음 조성을 먼저 본다 — 내부 단언"),
+ ("run", "쓴 scf.in 다시 읽기 대조", "neutral_cell_inputs 가 같은 Atoms 로 쓴 입력 — 다르게 쓰인 입력을 시험으로 만들 길이 없다 (내부 단언)"),
+ ("run", "roles.txt = G0 앞방향 11", "바로 다음 picks/index.json 역할 대조가 같은 바뀜을 잡는다 — 두 겹 지킴"),
+ ("run", "qe: scf.in 좌표 = forward 행", "바로 위 SHA256SUMS 대조가 scf.in 바뀜을 먼저 잡는다 — 두 겹 지킴 (SHA256SUMS 까지 같이 고친 경우만 남는다)"),
+ ("run", "qe: 원자 수 = forward 행", "아래 원자 목록 · 좌표 길이 대조가 같은 어긋남을 잡는다 — 두 겹 지킴"),
+ ("run", "qe: 힘 블록 nat 줄에서 끊기", "힘 줄 다음 줄 (빈 줄 · 기여 블록 머리) 에서 '줄이 안 맞으면 끊기' 가 같은 일을 한다 — 두 겹 지킴"),
+ ("run", "회수: gate_g0 구조 거부 → 멈춤", "qe_check_role 의 원자 · 좌표 · 셀 대조가 판독기 구조 검사보다 먼저 같은 어긋남을 잡는다 · 판독기 거부 자체는 ⑨ 에서 직접 시험 — 두 겹 지킴"),
+ ("run", "내보내기: collect/ 봉인", "같은 실행 폴더는 require_run (run_meta 봉인) 이 한 봉인만 받게 한다 — collect/ 를 손으로 옮겨 오지 않으면 생길 길이 없다 (두 겹 지킴)"),
 ]
 
 TARGETS = {
@@ -1118,6 +1211,7 @@ TARGETS = {
     "screen": (HERE / "li2s_screen.py", M_SCR, "nm"),
     "dissolution": (ROOT / "tools" / "cascade" / "dissolution_energy.py", M_DIS, "nm"),
     "neb": (ROOT / "tools" / "sei" / "build_neb_inputs.py", M_NEB, "neb"),
+    "run": (HERE / "li2s_stage0_run.py", M_RUN, "nm"),
 }
 
 

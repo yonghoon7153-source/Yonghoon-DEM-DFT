@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 816
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 817
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 607건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 608건)
 - 2026-12-16 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
 - 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
@@ -14,6 +14,7 @@
 - 2026-12-16 · `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — Codex GL 회신 — DEM 요청문 03 묶음 (4a037a534 · 하네스 403cc8838) — A13 ① 010r1 입력 조건부 GO · ② 가린 회수 증명 자동 판독 NO-GO · ③ 110 · 010r1 제출 조건부 GO / 회수 v2 NO-GO · B6 도달 불가 · C6 V1 검사 · 실행 조건부 GO / 자동 회수 → 판정 NO-GO · 수령 2026-12-16 (P0 1 · P1 3 · P2 7 · P3…
 - 2026-12-16 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · 리뷰 전 — θ 개정 4 '리뷰' 대로 결박 고침 (relax_uma…
 - 2026-12-16 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
+- 2026-12-16 · `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수) · 블록 준비 (아직 안 돌림) · 사용자 '권고대로 kgy로 0단계 블…
 - 2026-12-16 · `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2) · B (kgy) 끝 12-16 (92b440808) · A (gabia…
 - 2026-12-15 · `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
@@ -26,7 +27,6 @@
 - 2026-12-15 · `kb/projects/dem_req03_gbrlx010_fetch_block_2026_12_15.md` — DEM 03 2 단계 gbrlx010 (402147) 회수 블록 — EXIT 정지 뒤 잡 폴더를 저장소로 · 2026-12-15 · 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가…
 - 2026-12-15 · `kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md` — DEM 03 2 단계 gbrlx010r1 제출 블록 — 010 카드 R1 다시 돌리기 (3 장 · 7 일) · 2026-12-15 · ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · EX…
 - 2026-12-15 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 전 (판독 쪽 고침 =…
-- 2026-12-15 · `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` — DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · 잡 환경 셋 · 큐 먼저 · 2026-12-15 · 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 154/15…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -664,7 +664,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (98)
+## projects/ (99)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -733,6 +733,7 @@
 - `kb/projects/li2s_glass_external_first_author_letter_2026_09_25.md` — li2s 소셀 유리 MD — 외부 1저자에게 보내는 보고 · 질문 (파일럿 결과 · 갈래0 멈춤 · 게이트 A 두 판 · Q1–Q8)  (2026-09-25 · 초안 — 사용자(실행자) 검토 뒤 외부 1저자에게 발송 · 판정은 외…)
 - `kb/projects/li2s_glass_external_first_author_report_2026_09_26.md` — li2s 소셀 유리 MD — 회신 CC 이행 보고 (외부 1저자에게) · B 실측 3 건 · 카드 개정 초안 확인 요청 · 400 K prod 800 ps 채택 제안  (2026-09-26 · 초안 — 사용자(실행자 · 카드 저자) 검토 뒤 외부 1저자에게 발송…)
 - `kb/projects/li2s_glass_external_first_author_report_send_2026_09_26.md` — li2s_glass_external_first_author_report_send_2026_09_26
+- `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수)  (2026-12-16 · 블록 준비 (아직 안 돌림) · 사용자 '권고대로 kgy로 0단계 블…)
 - `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2)  (2026-12-16 · B (kgy) 끝 12-16 (92b440808) · A (gabia…)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
