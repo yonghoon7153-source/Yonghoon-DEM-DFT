@@ -32,11 +32,19 @@ solver grid height (12c 232 / 14c 269), the t16 provenance bytes_after, the 14c 
 asked) the run stamp.  These fixture changes are neutral for v0.2.  Reason texts with numbers are now detail-only, so
 the one v0.2 assertion that read a number from a reason (test_25 'npz_full_precision=149') reads it from the detail
 record instead (public reason = the fixed code 'layers_mismatch').
+
+v0.4 (two-window narrow recheck W1H-FIX2-RECHECK-1216, tests written before the tool fix): class TestV04* turns Codex
+H2F-P101 / H2F-P201 and agy W1HFX2-P2-01 / P3-01 (ledger W1HGC-P101, W1HGC-P201, W1HGA-P201, W1HGA-P301) into failing
+tests: the stored digits read from the JSON source text and from Decimal / Fraction values given to the API (no float
+in between), a fixed code for an output write failure, the API adopted tool = the running tool, and the w1h_window rule
+name.  No earlier test or fixture is changed.
 """
 from __future__ import annotations
 
 import contextlib
 import copy
+from decimal import Decimal
+from fractions import Fraction
 import gc
 import hashlib
 import io
@@ -2296,6 +2304,283 @@ class TestV03RunStamp(unittest.TestCase):
                 self.assertTrue(any("run_stamp" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
                 rc, _ = _run_main(w1h, argv)                    # nothing changed on disk: GO again
                 self.assertEqual(rc, 0)
+
+
+# ---------------------------------------------------------------------------
+# v0.4 — two-window narrow recheck W1H-FIX2-RECHECK-1216 findings as tests (written before the tool fix)
+# ---------------------------------------------------------------------------
+
+#: Codex W1H-FIX2-RECHECK-1216 recipe (evidence boundary.py, rows 'recipe' and 'raw_decimal'): the 16 H1 offsets in
+#: 4-digit units around 45900 put the exact 16-fold product next to the strict 10 % line against the sealed G1 t16
+#: (4.59 -> GO, 4.5899 -> transport HOLD); offset 1 (not the origin) carries the JSON token under test.
+RECIPE_UNITS = (0,) * 7 + (1, -127, -82, 98, 112, -108, -60, 74, 95)
+
+
+def _recipe_h1_texts(t16_bytes: bytes, rec_bytes: bytes, *, token: str = "4.59", vl_token: str | None = None,
+                     c1r_token: str | None = None) -> tuple:
+    """(14c t16 text, 14c receipt text) of the Codex recipe: offsets from RECIPE_UNITS with matching sigma, aggregates
+    refreshed, receipt GPU origin row 4.59; then offset 1's tau2 is written as the given JSON token (and, if asked,
+    the receipt voxel_load tau2 and the t16 C1R rel_tau2_raw).  The float the loader makes of a token is what v0.3 saw."""
+    tb = json.loads(t16_bytes)
+    for row, off in zip(tb["offsets"], RECIPE_UNITS):
+        v = (45900 + off) / 10000
+        row.update(tau2_bulk_fv=v, sigma_se_rel_fv=round(0.3125 / v, 6))
+    if token == "4.5899":
+        tb["offsets"][1].update(tau2_bulk_fv=4.5899, sigma_se_rel_fv=round(0.3125 / 4.5899, 6))
+    tb.update(w1g.aggregate_tau2_geom16_w1g(tb["offsets"]))
+    rec = json.loads(rec_bytes)
+    rec["voxel_load"].update(tau2_bulk_fv=4.59, sigma_se_rel_fv=round(0.3125 / 4.59, 6))
+    tb["offsets"][1]["tau2_bulk_fv"] = "TOKEN_T16"
+    if c1r_token is not None:
+        tb["c1r_roll"]["rel_tau2_raw"] = "TOKEN_C1R"
+    t16_text = json.dumps(tb).replace('"TOKEN_T16"', token).replace('"TOKEN_C1R"', str(c1r_token))
+    if vl_token is not None:
+        rec["voxel_load"]["tau2_bulk_fv"] = "TOKEN_VL"
+    rec_text = json.dumps(rec).replace('"TOKEN_VL"', str(vl_token))
+    return t16_text, rec_text
+
+
+def _run_main_both(w1h, argv: list) -> tuple:
+    """main() in process with stdout and stderr captured; an exception escaping main() is reported by type only."""
+    out, err = io.StringIO(), io.StringIO()
+    escaped = None
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            rc = w1h.main([str(x) for x in argv])
+        except Exception as exc:  # noqa: BLE001 - the finding is that it escaped
+            rc, escaped = None, type(exc).__name__
+    return rc, out.getvalue(), err.getvalue(), escaped
+
+
+class TestV04RawDigits(unittest.TestCase):
+    def test_50_cli_reads_stored_digits_from_the_json_source_text(self):
+        """Codex H2F-P101 (ledger W1HGC-P101, P1): the JSON token 4.5899999999999998 (stored precision is 4 digits) was
+        turned into the float 4.59 by the loader, passed the v0.3 digit rule and gave GO / GO although the exact
+        product of the source text is below the strict 10 % line.  v0.4: on the percolating converged rows (t16 offsets,
+        receipt voxel_load) the tau2 / phi / sigma digits are read from the JSON source text itself (a decimal twin of
+        the same bytes, no float in between); more than 4 / 5 / 6 digits after the point (trailing zeros ignored,
+        exponent spellings allowed) = TECH_ERROR on both gates with a fixed code.  Same for the 14c receipt's GPU origin
+        row and the 12c recompute; a number the decimal reader cannot hold (the float reader made 0.0 of it) is TECH."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            argv, patched, paths = _cli_full_setup(w1h, tdp)
+            t16_p, rec_p, rc_p = paths["h1_t16"], tdp / "h1_rec.json", paths["r101_recomputed_t16"]
+            t16_bytes, rec_bytes, rc_bytes = t16_p.read_bytes(), rec_p.read_bytes(), rc_p.read_bytes()
+
+            def run(token="4.59", **kw):
+                t16_text, rec_text = _recipe_h1_texts(t16_bytes, rec_bytes, token=token, **kw)
+                t16_p.write_text(t16_text, encoding="utf-8")
+                rec_p.write_text(rec_text, encoding="utf-8")
+                rc, text = _run_main(w1h, argv)
+                return rc, text, json.loads((tdp / "eval.json").read_text(encoding="utf-8"))
+
+            def tech(token, needle, **kw):
+                rc, text, ev = run(token, **kw)
+                _assert_tech(self, ev)
+                self.assertIn(needle, ev["tech_reasons"], (token, kw))
+                self.assertEqual(rc, 2)
+                _scan_public(self, w1h, ev, where=f"eval:{token}:{kw}")
+                _scan_public(self, w1h, json.loads(text), where=f"console:{token}:{kw}", text=text)
+
+            raw_t16 = "s101_14c:t16:row_storage_raw_off_precision:t16_offset"
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
+                # same number in other spellings (trailing zeros, exponent) and the clean 4-digit HOLD control
+                for token, want in (("4.59", ("GO", "GO")), ("4.5900", ("GO", "GO")), ("459e-2", ("GO", "GO")),
+                                    ("4.5899", ("GO", "SCIENTIFIC_HOLD"))):
+                    rc, _text, ev = run(token)
+                    self.assertEqual((ev["mechanical_verdict"], ev["transport_verdict"], ev["tech_reasons"], rc),
+                                     (*want, [], 0), token)
+                    self.assertEqual((ev["check_scope"], ev["run_stamp_scope"]), ("FULL", "THIS_RUN"), token)
+                # Codex rows: 4.5899999999999998 (float 4.59: v0.3 GO / GO) and 4.5899999999999990 (already TECH in
+                # v0.3 through the float) differ in one byte of the source text; both are refused
+                for token in ("4.5899999999999998", "4.5899999999999990"):
+                    tech(token, raw_t16)
+                # the receipt's GPU origin row (float 4.59, source text 17 digits after the point)
+                tech("4.59", "s101_14c:receipt:row_storage_raw_off_precision:voxel_load", vl_token="4.5900000000000001")
+                # the 12c recompute: the same float as the sealed t16 (binding OK in v0.3), longer source text
+                rcd = json.loads(rc_bytes)
+                v = rcd["offsets"][1]["tau2_bulk_fv"]
+                tok = repr(v) + "00000000000001"
+                self.assertEqual(float(tok), v)
+                rcd["offsets"][1]["tau2_bulk_fv"] = "TOKEN_RC"
+                rc_p.write_text(json.dumps(rcd).replace('"TOKEN_RC"', tok), encoding="utf-8")
+                tech("4.59", "s101_12c:recomputed_t16:row_storage_raw_off_precision:t16_offset")
+                rc_p.write_bytes(rc_bytes)
+                # a token the float reader turns into 0.0 and the decimal reader cannot hold: refused, no exception
+                tech("4.59", "s101_14c:t16:json_decimal_out_of_range", c1r_token="0e-99999999999999999999")
+                rc, _text, ev = run("4.59")                       # controls restored: GO / GO again
+                self.assertEqual((rc, ev["both_go"]), (0, True), ev["tech_reasons"])
+
+    def test_51_api_reads_decimal_values_by_their_own_digits(self):
+        """Codex H2F-P101 API rows (boundary.py 'API_decimal'): Decimal('4.5900000000000001') given to the Python API
+        passed the v0.3 digit rule through float() (off = []) and turned transport HOLD into GO.  v0.4: a Decimal value
+        is checked by its own digits before any float conversion; a str or Fraction is not a stored number (a JSON
+        reader never yields one); only rows that pass go on to the transport arithmetic (no number from a refused row)."""
+        w1h = _import_w1h()
+
+        def ev(value, sink=None):
+            r101, h1, r202, h2 = _four_receipts(w1h, t_h1=4.59, run_id=TEST_RUN_ID)   # exactly 10 % -> HOLD
+            h1["tau2_geom16"]["offsets"][1]["tau2_bulk_fv"] = value
+            b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+            return w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                   run_id=TEST_RUN_ID, detail_sink=sink)
+
+        hold = ([], "GO", "SCIENTIFIC_HOLD")
+        base = ev(4.59)
+        self.assertEqual((base["tech_reasons"], base["mechanical_verdict"], base["transport_verdict"]), hold)
+        for value in (Decimal("4.5900000000000001"), Decimal("4.5899999999999998"), Decimal("4.59000001"),
+                      Fraction(45900000000000001, 10 ** 16), Fraction(459, 100), "4.59", "4.5900000000000001"):
+            sink: dict = {}
+            _assert_tech(self, ev(value, sink), "row_storage_off_precision")
+            self.assertIsNone(sink["seeds"]["s101"]["rel_tau2_geom16"], repr(value))   # no number from a refused row
+        for value in (Decimal("4.59"), Decimal("4.5900"), Decimal("459e-2"), Decimal("0.459E1")):
+            res = ev(value)
+            self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]), hold, repr(value))
+        row = {"se_percolating": True, "fv_converged": True, "phi_se_voxel": Decimal("0.31250"),
+               "sigma_se_rel_fv": Decimal("0.068083"), "tau2_bulk_fv": Decimal("459e-2")}
+        self.assertEqual(w1h.row_storage_off_precision_w1h(row), [])
+        self.assertIs(w1h.row_storage_consistent_w1h(row), True)
+        for key, bad in (("phi_se_voxel", Decimal("0.312500001")), ("sigma_se_rel_fv", Decimal("0.0680830000001")),
+                         ("tau2_bulk_fv", Decimal("4.5899999999999998")),
+                         ("phi_se_voxel", Decimal("1E-999999999999999999")),   # float() reads 0.0; ~1e18 digits
+                         ("tau2_bulk_fv", Decimal("NaN")), ("tau2_bulk_fv", Fraction(459, 100))):
+            self.assertEqual(w1h.row_storage_off_precision_w1h({**row, key: bad}), [key], (key, bad))
+            self.assertIs(w1h.row_storage_consistent_w1h({**row, key: bad}), False, (key, bad))
+
+
+class TestV04OutputsAndTools(unittest.TestCase):
+    def test_52_output_write_failure_is_a_fixed_code(self):
+        """Codex H2F-P201 (ledger W1HGC-P201, P2): with the output's parent path an ordinary file, RUN_TAU2_16 and
+        EVAL_W1H ended with rc 1, an empty stdout and a traceback carrying the path on stderr.  v0.4: at the outermost
+        level an output write failure prints one fixed-code record (status OUTPUT_WRITE_FAILED) and exits 2; nothing on
+        stderr, no path, no traceback.  EVAL writes its detail record before the published one, so a failed write leaves
+        no published verdict behind; RUN_TAU2_16 writes the refusal marker before its detail."""
+        import subprocess  # noqa: PLC0415
+        w1h = _import_w1h()
+        tool = SCRIPTS / "suyoung_3d_wave1h.py"
+        flags = w1h._flags()
+
+        def expected(step):
+            return {"step": step, "rc": 2, "status": "OUTPUT_WRITE_FAILED", "tool_version": w1h.WAVE1H_TOOL_VERSION,
+                    **flags}
+
+        def check_failure(where, rc, stdout, stderr, step, root):
+            self.assertEqual(rc, 2, where)
+            self.assertEqual(stderr, "", where)
+            for text in (stdout, stderr):
+                self.assertNotIn("Traceback", text, where)
+                self.assertNotIn("CANARY", text, where)
+                self.assertNotIn(str(root), text, where)
+            obj = json.loads(stdout)
+            codes = obj.pop("reason_codes", None)
+            self.assertEqual(obj, expected(step), where)
+            self.assertTrue(isinstance(codes, list) and codes, (where, codes))
+            for c in codes:
+                self.assertTrue(c.startswith("output_write_failed") and _is_fixed_code(w1h, c), (where, c))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "CANARY").write_text("an ordinary file where a directory is expected\n", encoding="utf-8")
+            eval_args = []
+            for role in ("r101", "r202", "h1", "h2"):
+                for flag in (("receipt", "npz", "t16", "recomputed-t16") if role[0] == "r" else ("receipt", "npz", "t16")):
+                    eval_args += [f"--{role}-{flag}", "absent"]
+            cases = (("RUN_TAU2_16", ["--arm", H1, "--npz", "absent.npz"]),
+                     ("EVAL_W1H", eval_args + ["--run-id", TEST_RUN_ID]),
+                     ("VERIFY_REUSE", ["--arm", G1, "--receipt", "absent", "--t16", "absent"]))
+            for cmd, args in cases:
+                for dest in ("ordinary.json", "CANARY/out.json"):
+                    r = subprocess.run([sys.executable, "-B", str(tool), cmd, *args, "--out", dest], cwd=root,
+                                       capture_output=True, text=True, check=False)
+                    where = f"{cmd}:{dest}"
+                    if dest.startswith("CANARY"):
+                        check_failure(where, r.returncode, r.stdout, r.stderr, cmd, root)
+                    else:                                         # control: the ordinary refusal / TECH, rc 2
+                        self.assertEqual((r.returncode, r.stderr), (2, ""), where)
+                        self.assertNotIn("Traceback", r.stdout, where)
+                        self.assertNotEqual(json.loads(r.stdout).get("status"), "OUTPUT_WRITE_FAILED", where)
+            # EVAL: the detail record cannot be written (a directory stands at its path) -> no published record
+            (root / "ev2.detail.json").mkdir()
+            r = subprocess.run([sys.executable, "-B", str(tool), "EVAL_W1H", *eval_args, "--run-id", TEST_RUN_ID,
+                                "--out", "ev2.json"], cwd=root, capture_output=True, text=True, check=False)
+            check_failure("EVAL_W1H:detail_blocked", r.returncode, r.stdout, r.stderr, "EVAL_W1H", root)
+            self.assertFalse((root / "ev2.json").exists())
+            # RUN_TAU2_16 refusal: the refusal marker is written first; its detail cannot be -> fixed code, marker kept
+            (root / "t16b.json.refused.detail.json").mkdir()
+            r = subprocess.run([sys.executable, "-B", str(tool), "RUN_TAU2_16", "--arm", H1, "--npz", "absent.npz",
+                                "--out", "t16b.json"], cwd=root, capture_output=True, text=True, check=False)
+            check_failure("RUN_TAU2_16:detail_blocked", r.returncode, r.stdout, r.stderr, "RUN_TAU2_16", root)
+            self.assertTrue((root / "t16b.json.refused.json").is_file())
+            # RUN_TAU2_16 success path (in process, estimator mocked): the result file cannot be written
+            rec14 = _four_receipts(w1h)[1]
+            p = root / "state.npz"
+            _write_state_npz(p, rec14)
+            est = {"status": "OK", "rc": 0, "arm": H1, "tau2_geom16": 4.321, "window_box": [0.025, 0.55],
+                   "vox_nx": 280, "vox_ny": 280, "offsets": [{"tau2_bulk_fv": 4.321}]}
+            with mock.patch.object(w1g, "run_tau2_geom16_from_npz_w1g", return_value=dict(est)), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
+                rc, out, err, escaped = _run_main_both(w1h, ["RUN_TAU2_16", "--npz", p, "--arm", H1,
+                                                             "--expect-npz-sha256", _sha(p), "--run-id", TEST_RUN_ID,
+                                                             "--out", root / "CANARY" / "t16_ok.json"])
+            self.assertIsNone(escaped)
+            check_failure("RUN_TAU2_16:success_write", rc, out, err, "RUN_TAU2_16", root)
+            self.assertNotIn("4.321", out)
+
+    def test_53_api_adopted_tool_is_the_running_tool(self):
+        """agy W1HFX2-P2-01 (ledger W1HGA-P201, P2): the Python API accepted an adopted tool set whose Wave 1H tool sha
+        was any 64-hex ('0' * 64: EVAL GO / GO, binding OK); the CLI already compares it with the running file
+        (verify_manifest_w1h).  v0.4: the API does the same comparison (sha256 of the running tool file)."""
+        w1h = _import_w1h()
+        live = _tool_fingerprints()
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+        b_ok = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+
+        def stamped(adopted):
+            r101, h1, r202, h2 = _four_receipts(w1h, run_id=TEST_RUN_ID)
+            for rec in (h1, h2):
+                rec["tau2_geom16"]["w1h_provenance"]["tools"] = copy.deepcopy(adopted)
+                rec["tau2_geom16"]["w1h_run"]["wave1h_tool_sha256"] = adopted["wave1h_tool_sha256"]
+            recomp = copy.deepcopy(sealed)
+            recomp["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+            recomp["w1h_provenance"]["tools"] = copy.deepcopy(adopted)
+            recomp["w1h_test_only"] = False
+            recomp["w1h_run"] = {"run_id": TEST_RUN_ID, "wave1h_tool_sha256": adopted["wave1h_tool_sha256"]}
+            return (r101, h1, r202, h2), recomp
+
+        rotated = live["wave1h_tool_sha256"][1:] + live["wave1h_tool_sha256"][:1]
+        for other in ("0" * 64, rotated):
+            adopted = {**live, "wave1h_tool_sha256": other}
+            arms, recomp = stamped(adopted)
+            res = w1h.evaluate_w1h_refine_12c_14c(*arms, reuse_binding=b_ok, reuse_inputs={G1: [], G3: []},
+                                                  adopted_tools=adopted, run_id=TEST_RUN_ID)
+            _assert_tech(self, res, "adopted_tools_not_running_tool:wave1h_tool_sha256")
+            bnd = w1h.check_reuse_binding_w1h(sealed, recomp, arm_name=G1, adopted_tools=adopted, run_id=TEST_RUN_ID)
+            self.assertEqual(bnd["status"], "TECH_ERROR", bnd["reasons"])
+            self.assertIn("adopted_tools_not_running_tool:wave1h_tool_sha256", bnd["reasons"])
+        arms, recomp = stamped(live)                              # control: the running tool's own set
+        res = w1h.evaluate_w1h_refine_12c_14c(*arms, reuse_binding=b_ok, reuse_inputs={G1: [], G3: []},
+                                              adopted_tools=live, run_id=TEST_RUN_ID)
+        self.assertTrue(res["both_go"], res["tech_reasons"])
+        bnd = w1h.check_reuse_binding_w1h(sealed, recomp, arm_name=G1, adopted_tools=live, run_id=TEST_RUN_ID)
+        self.assertEqual(bnd["status"], "OK", bnd["reasons"])
+
+    def test_54_w1h_window_rule_name_is_the_registered_rule(self):
+        """agy W1HFX2-P3-01 (ledger W1HGA-P301, P3): a 14c w1h_window record whose 'rule' said 'intersect' passed GO / GO
+        (only its ends and grid were compared).  v0.4: rule = own_window_each_arm exactly, else TECH_ERROR."""
+        w1h = _import_w1h()
+        self.assertTrue(_eval4(w1h, *_four_receipts(w1h))["both_go"])          # control
+        for side in ("h1", "h2"):
+            for rule in ("intersect", "", None, "own_window_each_arm ", "OWN_WINDOW_EACH_ARM", KeyError):
+                r101, h1, r202, h2 = _four_receipts(w1h)
+                ww = {"h1": h1, "h2": h2}[side]["tau2_geom16"]["w1h_window"]
+                if rule is KeyError:
+                    del ww["rule"]
+                else:
+                    ww["rule"] = rule
+                _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "window_chain:w1h_window_rule_not_own")
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
