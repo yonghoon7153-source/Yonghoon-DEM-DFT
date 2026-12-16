@@ -13,7 +13,7 @@
         "close": 5039.69,
         "change_pct": 0.59,
         "trade_date": "2026-12-16",
-        "observed_at": "12-16 15:46 KST",
+        "observed_at": "12-16 15:47 KST",
         "session": "마감"
       },
       {
@@ -65,7 +65,7 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261216",
-        "observed_at": "12-16 15:46 KST",
+        "observed_at": "12-16 15:47 KST",
         "session": "마감",
         "source": "네이버금융/KRX",
         "personal_eok": -1981,
