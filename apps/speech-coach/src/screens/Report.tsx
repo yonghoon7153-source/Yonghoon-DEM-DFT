@@ -8,7 +8,7 @@ import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { say, contextVars, PAUSE, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
-import { MISSIONS, COMEBACK_MISSION, stageFor, temperature, practiceDays } from "../lib/habit.ts";
+import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
 import { pickEvents } from "../lib/events.ts";
 import { personaById } from "../data/personas.ts";
 import type { ExpertReview, SessionRecord } from "../lib/types.ts";
@@ -74,7 +74,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );

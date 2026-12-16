@@ -115,3 +115,16 @@ test("쉼: 대사 풀의 [[pause]] 는 0.3초 이하 · 쉼표 바로 뒤엔 쉼
       }
   assert.ok(say("greet_0", { stage: 2, name: "용훈" })!.voice.includes("[[pause 0.2]]") || true);
 });
+
+test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 끄면 3단계에서 멈춘다 · 말 놓기 장면 템플릿 형식", async () => {
+  const { speechBlend } = await import("../src/lib/habit.ts");
+  assert.ok(speechBlend(260) > 0.6 && speechBlend(300) === 0 && speechBlend(10) === 0);
+  let prev = 0;
+  for (let i = 0; i < 60; i++) if (say("greet_0", { stage: 4, name: "용훈", blendPrev: 0.7 })!.key.includes(":3:")) prev++;
+  assert.ok(prev > 10 && prev < 60);
+  for (let i = 0; i < 20; i++) assert.ok(!/:(4|5):/.test(say("greet_0", { stage: 5, name: "용훈", banmal: false })!.key));
+  const t = JSON.parse(readFileSync(new URL("../public/events/templates/evt_banmal_moment.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateEvent(t), []);
+  const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
+  assert.ok(!idx.files.some((f: string) => f.includes("banmal")), "더미 장면이 실제로 뜨면 안 된다");
+});

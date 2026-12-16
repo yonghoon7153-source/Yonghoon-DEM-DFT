@@ -20,6 +20,7 @@ export interface DialogueCtx {
   banmal?: boolean; // 5단계 반말 허용 (설정)
   vars?: Record<string, string | number>;
   recent?: string[]; // 최근에 쓴 key (최근 5개 제외)
+  blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
 }
 
 /** 받침 있으면 '아', 없으면 '야' */
@@ -43,7 +44,8 @@ export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
 
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
-  if (lv === 5 && ctx.banmal === false) lv = 4; // 반말 끄면 4단계 말투
+  if (lv >= 4 && ctx.banmal === false) lv = 3; // 반말 끄면 3단계(존댓말 끝)에서 멈춘다
+  if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
   const recent = new Set(ctx.recent ?? []);
   const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
   const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";

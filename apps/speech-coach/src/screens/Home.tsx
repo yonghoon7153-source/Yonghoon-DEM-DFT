@@ -6,7 +6,7 @@ import { say, greetSituation, contextVars, type Utterance } from "../lib/dialogu
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
-import { addDays, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, STAGES, temperature } from "../lib/habit.ts";
+import { addDays, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, STAGES, temperature } from "../lib/habit.ts";
 
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -25,8 +25,9 @@ export default function Home({ app }: { app: AppApi }) {
   const [utt] = useState<Utterance | null>(() => {
     const away = daysSinceLast(data.habit, today);
     const firstToday = data.lastGreetDate !== today;
-    const sit = data.habit.pendingComeback ? "comeback_intro" : firstToday ? greetSituation(data.sessions.length ? away : null) : "mission_intro";
-    const ctx = { stage: stage.level, temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const drift = stage.level < data.habit.peakLevel && (away ?? 0) <= 1; // 식은 뒤 돌아와 연습 중 — 서운함만
+    const sit = data.habit.pendingComeback ? "comeback_intro" : firstToday ? (drift ? "greet_drift" : greetSituation(data.sessions.length ? away : null)) : "mission_intro";
+    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
     const a = say(sit, ctx);
     if (firstToday && sit !== "comeback_intro") {
       const b = say("mission_intro", ctx);
