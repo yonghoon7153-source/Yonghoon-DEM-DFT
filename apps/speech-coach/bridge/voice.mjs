@@ -93,13 +93,24 @@ export async function resolveVoice() {
   if (!r.ok) throw new Error(`목소리 목록 ${r.status}`);
   const list = await r.json();
   const id = process.env.TYPECAST_VOICE_ID;
-  const v = list.find((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
+  const matches = list.filter((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
+  // 동명이 여럿이면: 최신 모델(ssfm-v31)을 지원하는 것 → 그다음 목록 순서. 고른 근거를 같이 돌려준다.
+  matches.sort((a, b) => +!!b.models?.some((m) => m.version === "ssfm-v31") - +!!a.models?.some((m) => m.version === "ssfm-v31"));
+  const v = matches[0];
   if (!v) throw new Error(id ? `TYPECAST_VOICE_ID 없음: ${id}` : `'${want}' 목소리를 못 찾음 — TYPECAST_VOICE_ID 를 직접 주세요`);
   const order = ["ssfm-v31", "ssfm-v30", "ssfm-v21"];
   const models = v.models ?? [];
   const pick = process.env.TYPECAST_MODEL ?? order.find((o) => models.some((m) => m.version === o)) ?? "ssfm-v30";
   const emotions = models.find((m) => m.version === pick)?.emotions ?? ["normal"];
-  voiceCache = { voiceId: v.voice_id, name: v.voice_name?.kor ?? want, model: pick, emotions };
+  voiceCache = {
+    voiceId: v.voice_id,
+    name: v.voice_name?.kor ?? want,
+    model: pick,
+    emotions,
+    matched: matches.length,
+    candidates: matches.map((x) => `${x.voice_id} ${x.gender ?? ""}/${x.age ?? ""} [${(x.models ?? []).map((m) => m.version).join(",")}]`),
+    byId: !!id,
+  };
   return voiceCache;
 }
 

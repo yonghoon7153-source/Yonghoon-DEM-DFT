@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { DIALOGUE } from "../src/data/yongsuni.ts";
 import { say } from "../src/lib/dialogue.ts";
 // @ts-ignore — .mjs
-import { synthesize, voiceConfigured } from "../bridge/voice.mjs";
+import { synthesize, voiceConfigured, resolveVoice, CACHE_DIR } from "../bridge/voice.mjs";
 
 const arg = (k: string, d?: string) => {
   const i = process.argv.indexOf(k);
@@ -51,10 +51,15 @@ if (!voiceConfigured()) {
   console.error("TYPECAST_API_KEY 가 없어요 — bridge/.env.local 또는 셸 환경변수에 넣어 주세요.");
   process.exit(2);
 }
+const v = await resolveVoice();
+console.log(`목소리: ${v.name} · ${v.byId ? "TYPECAST_VOICE_ID 로 지정" : `이름으로 찾음 (일치 ${v.matched}개)`} · 모델 ${v.model} · 감정 ${v.emotions.join(",")}`);
+v.candidates.forEach((c: string, i: number) => console.log(`  ${i === 0 ? "고름" : "후보"} ${c}`));
+console.log(`캐시 폴더: ${CACHE_DIR}`);
 let made = 0;
 for (const j of uniq.slice(0, limit)) {
   const r = await synthesize(j.text, j.emotion, j.stage);
   made += r.cached ? 0 : 1;
-  console.log(`${r.cached ? "캐시" : "생성"} ${r.key} ${j.why} (${r.audio.length} B)`);
+  const sec = (r.audio.length * 8) / 320000; // mp3 320 kbps (문서) 로 어림
+  console.log(`${r.cached ? "캐시" : "생성"} ${r.key}.mp3 · ${j.why} · [${j.emotion}] · ${r.audio.length} B · 약 ${sec.toFixed(1)}초 · 글자 ${j.text.length}\n    ${j.text}`);
 }
 console.log(`새로 만든 것 ${made}줄`);
