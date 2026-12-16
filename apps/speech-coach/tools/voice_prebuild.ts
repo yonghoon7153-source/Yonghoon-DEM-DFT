@@ -16,9 +16,17 @@ const arg = (k: string, d?: string) => {
 };
 const go = process.argv.includes("--go");
 // 비교 시험: --voice 하은|하율|tc_… (환경변수 TYPECAST_VOICE_ID 보다 앞선다 · 기본 = 하은)
-const NAMED: Record<string, string> = { 하은: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c", 하율: "tc_65fbe54e2668bc4ddbd8b2a6" };
+// 하율 = 12-16 조회로 확인된 API voice_id (이미 만든 캐시를 그대로 쓴다) · 하은 = 이름 조회
+const KNOWN_ID: Record<string, string> = { 하율: "tc_65fbe54e2668bc4ddbd8b2a6" };
 const pickVoice = arg("--voice");
-if (pickVoice) process.env.TYPECAST_VOICE_ID = NAMED[pickVoice] ?? pickVoice;
+if (pickVoice) {
+  if (/^(tc|uc)_/.test(pickVoice)) process.env.TYPECAST_VOICE_ID = pickVoice;
+  else if (KNOWN_ID[pickVoice]) process.env.TYPECAST_VOICE_ID = KNOWN_ID[pickVoice];
+  else {
+    process.env.TYPECAST_VOICE_ID = "";
+    process.env.TYPECAST_VOICE_NAME = pickVoice;
+  }
+}
 const limit = +(arg("--limit", "2") ?? 2);
 const name = arg("--name", "용훈")!;
 const FIXED = ["greet_first", "greet_0", "greet_2", "greet_4", "greet_8", "comeback_intro", "comeback_done", "praise_effort", "levelup", "farewell"];
@@ -64,7 +72,7 @@ if (process.argv.includes("--voices")) {
   process.exit(0);
 }
 const v = await resolveVoice();
-console.log(`목소리: ${v.name} (${v.gender}/${v.age}) · ${v.byId ? "TYPECAST_VOICE_ID 로 지정" : `이름으로 찾음 (일치 ${v.matched}개)`} · 모델 ${v.model} · 감정 ${v.emotions.join(",")}`);
+console.log(`목소리: ${v.name} (${v.gender}/${v.age}) · voice_id ${v.voiceId} · ${v.why} · 모델 ${v.model} · 감정 ${v.emotions.join(",")}`);
 v.candidates.forEach((c: string, i: number) => console.log(`  ${i === 0 ? "고름" : "후보"} ${c}`));
 console.log(`캐시 폴더: ${CACHE_DIR}`);
 let made = 0;

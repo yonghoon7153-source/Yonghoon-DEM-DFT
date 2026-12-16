@@ -26,8 +26,8 @@ export const env = (k) => {
   return v === "" ? undefined : v;
 };
 const KEY = () => env("TYPECAST_API_KEY") ?? "";
-/** 기본 목소리 = 하은 (사용자 결정 2026-12-16 · 게임/애니 카테고리). TYPECAST_VOICE_ID 가 있으면 그것이 이긴다. */
-export const DEFAULT_VOICE_ID = "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c";
+/** 기본 목소리 = 이름 '하은' 조회 (사용자 결정 2026-12-16). 스튜디오 actor_id 는 API voice_id 가 아니라서 박아 두지 않는다. */
+export const DEFAULT_VOICE_NAME = "하은";
 export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
 const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
@@ -94,19 +94,33 @@ export function stripMarkup(text) {
 }
 
 let voiceCache = null;
-/** 목소리 = TYPECAST_VOICE_ID → (TYPECAST_VOICE_NAME 을 줬으면 이름 조회) → 기본 하은 · 쓸 모델과 그 목소리가 지원하는 감정을 같이 */
+
+const CATEGORY = /game|anime|animation|cartoon|게임|애니/i;
+/** 목록에서 고른다 (순수 함수 · 시험 대상). id 가 있으면 id, 없으면 이름(기본 하은).
+ *  동명이 여럿이면: 게임/애니 쓰임새 → ssfm-v31 지원 → 목록 순서. 없으면 후보를 보여 주고 실패. */
+export function chooseVoice(list, { id, name } = {}) {
+  const want = name ?? DEFAULT_VOICE_NAME;
+  const matches = list.filter((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
+  if (!matches.length) {
+    const near = list.filter((x) => !id && (x.voice_name?.kor ?? "").includes(want.slice(0, 1))).slice(0, 15);
+    const show = (near.length ? near : list.slice(0, 15)).map((x) => `${x.voice_name?.kor ?? x.voice_name?.eng}(${x.voice_id})`).join(", ");
+    throw new Error(id ? `voice_id 없음: ${id} (스튜디오 actor_id 가 아닌지 확인) · 후보: ${show}` : `'${want}' 이름이 목록에 없음 · 후보: ${show}`);
+  }
+  const score = (x) => (CATEGORY.test((x.use_cases ?? []).join(" ")) ? 2 : 0) + (x.models?.some((m) => m.version === "ssfm-v31") ? 1 : 0);
+  const sorted = [...matches].sort((a, b) => score(b) - score(a));
+  const v = sorted[0];
+  const why = id ? "voice_id 지정" : `이름 '${want}' 일치 ${matches.length}개 중 ${matches.length > 1 ? "게임/애니 쓰임새 → ssfm-v31 → 목록 순서로" : "하나"}`;
+  return { v, matches: sorted, why };
+}
+
+/** 목소리 = TYPECAST_VOICE_ID → TYPECAST_VOICE_NAME → 기본 이름 '하은' */
 export async function resolveVoice() {
   if (voiceCache) return voiceCache;
-  const want = env("TYPECAST_VOICE_NAME"); // 이름 조회는 이 값을 줬을 때만 (기본 경로 아님)
   const r = await fetch(`${API}/v3/voices`, { headers: { "X-API-KEY": KEY() } });
   if (!r.ok) throw new Error(`목소리 목록 ${r.status}`);
   const list = await r.json();
-  const id = env("TYPECAST_VOICE_ID") ?? (want ? undefined : DEFAULT_VOICE_ID);
-  const matches = list.filter((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
-  // 동명이 여럿이면: 최신 모델(ssfm-v31)을 지원하는 것 → 그다음 목록 순서. 고른 근거를 같이 돌려준다.
-  matches.sort((a, b) => +!!b.models?.some((m) => m.version === "ssfm-v31") - +!!a.models?.some((m) => m.version === "ssfm-v31"));
-  const v = matches[0];
-  if (!v) throw new Error(id ? `TYPECAST_VOICE_ID 없음: ${id}` : `'${want}' 목소리를 못 찾음 — TYPECAST_VOICE_ID 를 직접 주세요`);
+  const id = env("TYPECAST_VOICE_ID");
+  const { v, matches, why } = chooseVoice(list, { id, name: env("TYPECAST_VOICE_NAME") });
   const models = v.models ?? [];
   const forced = env("TYPECAST_MODEL");
   if (forced && !MODELS.includes(forced)) throw new Error(`TYPECAST_MODEL 값이 문서 enum 밖: ${forced}`);
@@ -116,11 +130,12 @@ export async function resolveVoice() {
   const emotions = models.find((m) => m.version === pick)?.emotions ?? ["normal"];
   voiceCache = {
     voiceId: v.voice_id,
-    name: v.voice_name?.kor ?? want,
+    name: v.voice_name?.kor ?? v.voice_name?.eng ?? "?",
     model: pick,
     emotions,
+    why,
     matched: matches.length,
-    candidates: matches.map((x) => `${x.voice_id} ${x.gender ?? ""}/${x.age ?? ""} [${(x.models ?? []).map((m) => m.version).join(",")}]`),
+    candidates: matches.map((x) => `${x.voice_id} ${x.gender ?? ""}/${x.age ?? ""} [${(x.models ?? []).map((m) => m.version).join(",")}] {${(x.use_cases ?? []).join(",")}}`),
     byId: !!id,
     gender: v.gender,
     age: v.age,

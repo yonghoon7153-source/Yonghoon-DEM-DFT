@@ -49,3 +49,20 @@ test("목소리가 다르면 캐시 키가 다르다 (하율 ↔ 하은 비교)"
   const b = buildRequest({ ...voice, voiceId: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c" }, "같은 글", "idle", 1);
   assert.notEqual(cacheKey(a), cacheKey(b));
 });
+
+test("회귀: 기본 목소리는 이름 '하은' 조회 · 스튜디오 actor_id 를 박아 두지 않는다 · 없으면 후보와 함께 실패", async () => {
+  // @ts-ignore
+  const { chooseVoice, DEFAULT_VOICE_NAME } = await import("../bridge/voice.mjs");
+  const { readFileSync } = await import("node:fs");
+  assert.equal(DEFAULT_VOICE_NAME, "하은");
+  assert.ok(!readFileSync(new URL("../bridge/voice.mjs", import.meta.url), "utf8").includes("tc_63143fa1"), "스튜디오 ID 하드코딩");
+  const list = [
+    { voice_id: "tc_a", voice_name: { kor: "하은" }, use_cases: ["Audiobook"], models: [{ version: "ssfm-v30" }] },
+    { voice_id: "tc_b", voice_name: { kor: "하은" }, use_cases: ["Game", "Anime"], models: [{ version: "ssfm-v30" }] },
+    { voice_id: "tc_c", voice_name: { kor: "하율" }, models: [{ version: "ssfm-v31" }] },
+  ];
+  assert.equal(chooseVoice(list).v.voice_id, "tc_b"); // 이름 기본 + 게임/애니 우선
+  assert.equal(chooseVoice(list, { id: "tc_c" }).v.voice_id, "tc_c");
+  assert.throws(() => chooseVoice(list, { name: "없는이름" }), /후보/);
+  assert.throws(() => chooseVoice(list, { id: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c" }), /actor_id/);
+});
