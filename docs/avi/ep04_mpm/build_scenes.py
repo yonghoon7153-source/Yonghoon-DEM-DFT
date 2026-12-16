@@ -1393,6 +1393,9 @@ SHOT("s16b", p5, END_CARD, pre=0.3)
 # ------------------------------------------------------------------ 장면 번호 표지 (Codex 판에서 살림 · 1저자 12-08 "잘했다")
 # 데이터 클립 샷 (끝 그림을 까는 샷) 에서 먼저 생기면 구운 표지 칩 위에 얹힌다 → 그 장의 클립 아닌 첫 샷에서 만든다 (S4 r1 · s12a)
 _CLIP_SHOTS = {c["shot"] for c in EP["overlay_clips"]} - {"s08a"}     # s08a = 원판 클립 (끝 그림을 줄여 깔아 번호와 안 겹침)
+# (S4 r5b · 재리뷰 r5 P3-2 · 화면만) s13a 는 앞 장의 다리 문장 s12_l09 부터 시작해 장 번호 '13 / 16' 이 s12 마지막 문장 첫머리에
+# 떴다 (장 시각보다 약 5 s 앞) → 그 번호 하나만 s13 첫 문장 (s13_l01) 첫머리에 (상자 · 칩 · 머리 글 · 다른 장 번호 = 그대로)
+_NAV_AT = {"s13": m1 + "+0.0"}
 for k, sc in enumerate(EP["scenes"], 1):
     nid = f"nav_{sc['id']}"
     first = next((i for i, sh in enumerate(sc["shots"]) if sh["id"] not in _CLIP_SHOTS), 0)
@@ -1400,8 +1403,8 @@ for k, sc in enumerate(EP["scenes"], 1):
         if sh["id"] == "s16b" or si < first:
             continue            # 끝 화면 · 첫머리 클립 샷에는 번호를 두지 않는다
         if si == first:
-            sh["elements"].append(text(nid, 1720, 120, f"{k:02d} / {N_SCENES}", "shot+0.35", size=22, color="grey",
-                                       weight="semibold", align="right"))
+            sh["elements"].append(text(nid, 1720, 120, f"{k:02d} / {N_SCENES}", _NAV_AT.get(sc["id"], "shot+0.35"), size=22,
+                                       color="grey", weight="semibold", align="right"))
         else:
             sh["elements"].append(keep(nid))
 
