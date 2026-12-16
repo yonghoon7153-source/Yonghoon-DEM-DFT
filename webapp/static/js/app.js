@@ -1378,7 +1378,7 @@
         : (state.tab === "weekly" && state.snapshot && state.snapshot.meta && state.snapshot.meta.weekly_compare_status === "waiting"
             ? "첫 기준일(" + escapeHtml(state.snapshot.meta.as_of_date) + ")입니다. 과거 거래일 확정 명단이 축적되면 실제 IN/OUT 변동을 표시합니다."
             : "조건에 맞는 종목이 없습니다. 필터를 완화해 보세요.");
-      if (tbody) tbody.innerHTML = '<tr><td colspan="12" class="muted" style="text-align:center;padding:32px;">' + emptyMsg + "</td></tr>";
+      if (tbody) tbody.innerHTML = '<tr><td colspan="11" class="muted" style="text-align:center;padding:32px;">' + emptyMsg + "</td></tr>";
       if (cardBox) cardBox.innerHTML = '<div class="panel muted" style="text-align:center;padding:28px;">' + emptyMsg + "</div>";
     } else {
       if (tbody) {
@@ -1395,6 +1395,7 @@
             }
           }
           var dispRank = (state.tab === "weekly" || state.sortKey === "rank") ? (x.rank || (start + i + 1)) : (start + i + 1);
+          var weeklyTag = (state.tab === "weekly" && x.delta_badge && x.delta_badge !== "—") ? (" " + deltaBadgeHtml(x)) : "";
           var prodHtml = x.products ? '<div class="st-prod" title="' + escapeHtml(x.products) + '">' + escapeHtml(x.products) + "</div>" : "";
           return (
             '<tr data-code="' + escapeHtml(x.code) + '">' +
@@ -1402,7 +1403,7 @@
               '<td class="td-stock">' +
                 '<div class="st-main">' +
                   '<button type="button" class="star-btn' + wCls + '" data-watch="' + escapeHtml(x.code) + '" aria-label="관심종목">' + wChar + "</button>" +
-                  '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) +
+                  '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) + weeklyTag +
                 "</div>" +
                 '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + surgeExtra + "</div>" +
                 prodHtml +
@@ -1416,7 +1417,6 @@
               '<td class="num ' + ddClass(x.dd_3m) + '">' + fmtPct(x.dd_3m, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_1m) + '">' + fmtPct(x.dd_1m, false, 0) + "</td>" +
               '<td class="num ' + r1wCls + '" style="font-weight:620;">' + fmtPct(x.ret_1w, true, 0) + "</td>" +
-              '<td class="num">' + deltaBadgeHtml(x) + "</td>" +
             "</tr>"
           );
         }).join("");
@@ -1454,7 +1454,7 @@
                   '<div class="mono ' + r1wCls + '" style="font-size:12px;font-weight:650;">1주 ' + fmtPct(x.ret_1w, true, 1) + "</div>" +
                 "</div>" +
               "</div>" +
-              '<div class="sc-scores">재무 ' + finBadgeHtml(x) + " · 기술 " + rebBadgeHtml(x) + " " + deltaBadgeHtml(x) + "</div>" +
+              '<div class="sc-scores">재무 ' + finBadgeHtml(x) + " · 기술 " + rebBadgeHtml(x) + ((state.tab === "weekly" && x.delta_badge && x.delta_badge !== "—") ? (" " + deltaBadgeHtml(x)) : "") + "</div>" +
               '<div class="sc-dd-row">' +
                 '<div class="sc-dd-item"><span>5Y</span><b class="' + ddClass(x.dd_5y) + '">' + fmtPct(x.dd_5y, false, 0) + "</b></div>" +
                 '<div class="sc-dd-item"><span>1Y</span><b class="' + ddClass(x.dd_1y) + '">' + fmtPct(x.dd_1y, false, 0) + "</b></div>" +
