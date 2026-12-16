@@ -514,7 +514,13 @@ def api_faq():
 # ── JSON APIs (both live server & static freeze.py compatible) ──────────────
 @app.route("/api/snapshot.json")
 def api_snapshot():
-    return jsonify(C.load_snapshot())
+    snap = C.load_snapshot_strict()
+    if snap is None:
+        resp = jsonify({"error": "snapshot-unavailable"})
+        resp.status_code = 503
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+    return jsonify(snap)
 
 
 @app.route("/api/stocks.json")

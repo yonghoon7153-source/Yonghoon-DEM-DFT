@@ -1277,3 +1277,96 @@ def test_codex63_r7_09x_partial_rebase_and_top_level_ma_null(tmp_path, monkeypat
     c_d10[-10:] = 4695.0  # 10 bars post-jump (>=5, <20, <60) -> ma5 valid 4695.0, ma20/ma60 None!
     res_10 = analyze_ohlcv_series(dates, c_d10, c_d10, c_d10, c_d10, v, official_chg_1d=0.0)
     assert res_10["ma5"] == 4695.0 and res_10["ma20"] is None and res_10["ma60"] is None
+
+
+def test_codex63_r8_single_unadjusted_bar_penny_rounding_int32_vol_and_short_ma60(tmp_path, monkeypatch):
+    """gpt-6.3-astra R8 회귀: 단일 구가격 봉 차단(P0-1), 극저가 5~8원 정상 0.9배 승인(P2-1),
+    증분 경로 기존 급변 스킵(P0-3), fchart int32 거래량 상한 보정(P1-2), 60봉 미만 ma60=None(P2-2)."""
+    from datetime import date, timedelta
+    from krx_desk import collector, db
+
+    # 1) P0-1: Even ONE single unadjusted old-price bar in a 150-bar 0.9x/0.95x adjustment MUST be rejected!
+    r8_db = tmp_path / "r8.db"
+    db.init_db(r8_db)
+    end_d = date.today() - timedelta(days=2)
+    base_150 = end_d - timedelta(days=149)
+    hist_150 = [
+        ("0039P0", (base_150 + timedelta(days=i)).strftime("%Y-%m-%d"), 10780, 10850, 10700, 10780, 50000)
+        for i in range(150)
+    ]
+    db.upsert_ohlcv_batch(hist_150, db_path=r8_db)
+
+    for mult in (0.9, 0.95):
+        def _fake_one_old(code, count=1260, _m=mult):
+            out = []
+            for idx_r, r in enumerate(hist_150):
+                if idx_r == 144:  # SINGLE unadjusted bar 5 days ago!
+                    out.append(r)
+                else:
+                    sc = int(round(r[5] * _m))
+                    out.append((code, r[1], sc, sc + 50, max(1, sc - 50), sc, r[6]))
+            return out
+
+        monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_one_old)
+        res_1 = collector.collect_ohlcv_incremental(["0039P0"], workers=1, full_count=1260, inc_count=20, db_path=r8_db)
+        assert res_1["succeeded"] == 0 and res_1["failed"] == 1
+        with db.get_conn(r8_db) as conn:
+            assert tuple(conn.execute("SELECT COUNT(*), MIN(close), MAX(close) FROM daily_ohlcv WHERE code='0039P0'").fetchone()) == (150, 10780, 10780)
+
+    # 2) P2-1: Ultra-cheap penny stock (5~8원 -> 4~7원 under 0.9x) clean full adjustment MUST succeed!
+    base_200 = end_d - timedelta(days=199)
+    hist_penny = [
+        ("238500", (base_200 + timedelta(days=i)).strftime("%Y-%m-%d"), 5 + abs((i % 6) - 3), 6 + abs((i % 6) - 3), 4 + abs((i % 6) - 3), 5 + abs((i % 6) - 3), 100000)
+        for i in range(200)
+    ]
+    db.upsert_ohlcv_batch(hist_penny, db_path=r8_db)
+
+    def _fake_penny_09(code, count=1260):
+        src = hist_penny[-20:] if count < 500 else hist_penny
+        return [
+            (code, r[1], max(1, int(round(r[2] * 0.9))), max(1, int(round(r[3] * 0.9))), max(1, int(round(r[4] * 0.9))), max(1, int(round(r[5] * 0.9))), r[6])
+            for r in src
+        ]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_penny_09)
+    res_p = collector.collect_ohlcv_incremental(["238500"], workers=1, full_count=1260, inc_count=20, db_path=r8_db)
+    assert res_p["succeeded"] == 1 and res_p["failed"] == 0
+
+    # 3) P0-3: 20-bar incremental update on a 250-bar stock with an ALREADY-STORED historical >35% jump MUST update today's closing bar cleanly!
+    today_str = date.today().strftime("%Y-%m-%d")
+    base_250 = date.today() - timedelta(days=250)
+    hist_250 = []
+    for i in range(250):
+        px = 5000 if i < 240 else 7200  # +44% jump already stored 10 bars ago!
+        hist_250.append(("009140", (base_250 + timedelta(days=i)).strftime("%Y-%m-%d"), px, px + 100, px - 100, px, 10000))
+    db.upsert_ohlcv_batch(hist_250, db_path=r8_db)
+
+    def _fake_inc_with_existing_jump(code, count=1260):
+        assert count < 500, "Must NOT trigger spurious full rebase refetch for already-stored historical jump!"
+        return hist_250[-19:] + [("009140", today_str, 7200, 7350, 7150, 7290, 5501)]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_inc_with_existing_jump)
+    res_inc = collector.collect_ohlcv_incremental(["009140"], workers=1, full_count=1260, inc_count=20, db_path=r8_db)
+    assert res_inc["succeeded"] == 1 and res_inc["failed"] == 0
+    with db.get_conn(r8_db) as conn:
+        assert tuple(conn.execute("SELECT close, volume FROM daily_ohlcv WHERE code='009140' AND trade_date=?", (today_str,)).fetchone()) == (7290, 5501)
+
+    # 4) P1-2: reconcile_int32_capped_volumes corrects 2,147,483,647 cap to verified 64-bit symbols.volume
+    with db.get_conn(r8_db) as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("252670", "KODEX 200선물인버스2X", "ETF", "ETF·국내지수", 115, -1.0, 500_000_000_000, 8_230_202_536, 984_704_000_000, 1, f"{today_str}T15:46:26"),
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            ("252670", today_str, 118, 126, 114, 115, 2_147_483_647),
+        )
+    fixed_v = collector.reconcile_int32_capped_volumes(db_path=r8_db)
+    assert fixed_v == 1
+    with db.get_conn(r8_db) as conn:
+        assert conn.execute("SELECT volume FROM daily_ohlcv WHERE code='252670' AND trade_date=?", (today_str,)).fetchone()[0] == 8_230_202_536
+
+    # 5) P2-2: <60 bars MUST return ma60=None (NEVER fallback copy of ma20!)
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    res_57 = analyze_ohlcv_series(dates[:57], o[:57], h[:57], l[:57], c[:57], v[:57], official_chg_1d=0.5)
+    assert res_57 is not None and res_57["ma20"] is not None and res_57["ma60"] is None

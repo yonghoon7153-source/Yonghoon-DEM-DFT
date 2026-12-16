@@ -353,16 +353,30 @@ def replace_ohlcv_for_code(
                     if str(td) <= cutoff_td and str(td) in dedup and int(old_c or 0) > 0
                 ]
                 if pre_pairs:
+                    import math as _math
+                    unadjusted_cnt = 0
                     bad_cnt = 0
                     rel_tol = min(0.03, max(0.015, abs(verify_ratio - 1.0) * 0.35))
                     for td_p, old_c, new_c in pre_pairs:
                         expected_c = old_c * verify_ratio
+                        # Codex 6.3 R8 P2-1: Allow exact integer rounding of old_c * verify_ratio first
+                        # so ultra-cheap stocks (e.g. 5~8원 -> 4~7원 under 0.9x) are never false-rejected.
+                        lo_r = max(1, _math.floor(expected_c))
+                        hi_r = max(1, _math.ceil(expected_c))
+                        if lo_r <= new_c <= hi_r:
+                            continue
+                        # Codex 6.3 R8 P0-1: ZERO tolerance for even 1 unadjusted old-price bar!
+                        if abs(verify_ratio - 1.0) >= 0.02 and abs(new_c - old_c) <= max(1.0, old_c * 0.01):
+                            unadjusted_cnt += 1
+                            continue
                         tick_slack = max(2.0, expected_c * rel_tol)
                         if abs(new_c - expected_c) > tick_slack:
                             bad_cnt += 1
-                        elif abs(verify_ratio - 1.0) >= 0.02 and abs(new_c - old_c) <= max(1.0, old_c * 0.01):
-                            bad_cnt += 1
-                    # Allow at most 1% tiny Nextrade outliers, NEVER unadjusted middle bars
+                    if unadjusted_cnt > 0:
+                        raise ValueError(
+                            f"Rebase contains {unadjusted_cnt} unadjusted old-price bar(s) for {code} (expected ratio={verify_ratio:.4f})"
+                        )
+                    # Allow at most 1% tiny Nextrade tick outliers, NEVER unadjusted bars
                     max_outliers = max(0, int(len(pre_pairs) * 0.01))
                     if bad_cnt > max_outliers:
                         raise ValueError(

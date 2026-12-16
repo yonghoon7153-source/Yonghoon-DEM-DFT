@@ -203,10 +203,24 @@
     return releaseQueryFor(state.releaseTag, forceTs);
   }
 
+  function hasValidSnapshotTag(snap) {
+    if (!snap || !snap.meta) return false;
+    if (Number(snap.meta.analyzed_count || 0) <= 0) return false;
+    var asOf = String(snap.meta.as_of_date || "").trim();
+    if (!asOf || asOf === "-") return false;
+    return Boolean(extractReleaseTag(snap));
+  }
+
+  function screenerTabNeedsAllStocks() {
+    if (!document.getElementById("screener-root")) return false;
+    return state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
+  }
+
   function isPayloadTagCompatible(payloadTag, expectedTag, forceStrict) {
-    // Codex 6.3 R6 P0-2: Tagged releases MUST strictly reject tagless legacy payloads (e.g. run_98/99 mixed into run_100)!
+    // Codex 6.3 R6/R8 P0-2: NEVER accept payloads when no valid generation tag is established,
+    // and tagged releases MUST strictly reject tagless legacy payloads!
     var exp = String(expectedTag || "").trim();
-    if (!exp) return true;
+    if (!exp) return false;
     var got = String(payloadTag || "").trim();
     var strict = Boolean(forceStrict || state.releaseTagStrict || /^run\d+_/.test(exp));
     if (!got) return !strict;
@@ -214,12 +228,16 @@
   }
 
   function ensureSnapshot() {
-    if (state.snapshot) return Promise.resolve(state.snapshot);
+    if (state.snapshot && state.releaseTag) return Promise.resolve(state.snapshot);
     if (snapshotPromise) return snapshotPromise;
     var myEpoch = refreshEpoch;
     var p = fetchJson("/api/snapshot.json").then(function (d) {
       if (snapshotPromise === p) snapshotPromise = null;
       if (myEpoch !== refreshEpoch) return state.snapshot || d;
+      // Codex 6.3 R8 P0-2: Reject corrupt/placeholder snapshot (analyzed_count=0, as_of='-', missing tag) instead of allowing tagless follow-up fetches!
+      if (!hasValidSnapshotTag(d)) {
+        throw new Error("invalid snapshot metadata");
+      }
       state.snapshot = d;
       syncReleaseTag(d);
       // Codex 6.3 R7 P0-2: Defensively purge any incompatible pre-snapshot caches
@@ -259,9 +277,10 @@
   }
 
   function ensureAllStocks(forceRefresh) {
-    // Codex 6.3 R7 P0-2: Wait for initial snapshot generation tag BEFORE requesting stocks.json so tagless old-gen payloads can never slip in!
-    if (!state.snapshot && !state.releaseTag) {
+    // Codex 6.3 R7/R8 P0-2: Require a verified snapshot generation tag BEFORE requesting stocks.json!
+    if (!state.snapshot || !state.releaseTag) {
       return ensureSnapshot().then(function () {
+        if (!state.releaseTag) return state.allStocks || [];
         return ensureAllStocks(forceRefresh);
       }).catch(function () {
         return state.allStocks || [];
@@ -309,8 +328,9 @@
   }
 
   function ensureFeaturedDetails() {
-    if (!state.snapshot && !state.releaseTag) {
+    if (!state.snapshot || !state.releaseTag) {
       return ensureSnapshot().then(function () {
+        if (!state.releaseTag) return state.featuredDetails || {};
         return ensureFeaturedDetails();
       }).catch(function () {
         return state.featuredDetails || {};
@@ -339,8 +359,9 @@
   }
 
   function loadShardedDetail(code, forceRefresh) {
-    if (!state.snapshot && !state.releaseTag) {
+    if (!state.snapshot || !state.releaseTag) {
       return ensureSnapshot().then(function () {
+        if (!state.releaseTag) return null;
         return loadShardedDetail(code, forceRefresh);
       }).catch(function () {
         return null;
@@ -620,9 +641,12 @@
       setTimeout(focusClose, 60);
     }
 
-    // P0-7 & Codex 6.3 R2/R5/R6/R7: Always wait for initial snapshot generation tag before fetching ANY stock detail
-    var snapReady = (state.snapshot || state.releaseTag) ? Promise.resolve(state.snapshot) : ensureSnapshot();
+    // P0-7 & Codex 6.3 R2/R5/R6/R7/R8: Always wait for a VALID snapshot generation tag before fetching ANY stock detail
+    var snapReady = (state.snapshot && state.releaseTag) ? Promise.resolve(state.snapshot) : ensureSnapshot();
     var detailPromise = snapReady.then(function () {
+      if (!state.releaseTag) {
+        throw new Error("snapshot-generation-unavailable");
+      }
       if (thisDrawerReq !== drawerReqSeq || thisEpoch !== refreshEpoch) {
         throw new Error("stale");
       }
@@ -1271,11 +1295,13 @@
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
             var pFresh = fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
               .then(function (snap) {
+                if (!hasValidSnapshotTag(snap)) throw new Error("invalid snapshot");
                 var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
-                var nextTag = extractReleaseTag(snap) || state.releaseTag;
+                var nextTag = extractReleaseTag(snap);
                 var cmdkEl = document.getElementById("cmdk");
                 var cmdkOpen0 = Boolean(cmdkEl && !cmdkEl.hidden);
-                var needIdx0 = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0);
+                // Codex 6.3 R8 P1-1: Always include list-dependent screener tabs (all/watchlist/surge-ETF/ETN) even if an earlier initial list load was aborted mid-flight!
+                var needIdx0 = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0 || screenerTabNeedsAllStocks());
                 var pShard = fetchJson("/api/details/" + bkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" });
                 var pIdx = needIdx0
                   ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
@@ -1291,7 +1317,8 @@
                   var needLateIdx = !idxRes && Boolean(
                     (state.allStocks && state.allStocksTag !== nextTag) ||
                     allStocksInFlightCount > 0 ||
-                    cmdkOpenNow
+                    cmdkOpenNow ||
+                    screenerTabNeedsAllStocks()
                   );
                   var pFinalIdx = needLateIdx
                     ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
@@ -2490,13 +2517,18 @@
       box.hidden = false;
       qInput.value = "";
       qInput.focus();
-      ensureSnapshot().catch(function () { return null; }).then(function () {
+      ensureSnapshot().then(function () {
+        if (!state.releaseTag) throw new Error("snapshot-generation-unavailable");
         return Promise.all([
           state.palette ? Promise.resolve(state.palette) : fetchJson("/api/palette.json" + releaseQuery(0)).then(function (d) { state.palette = d.items || []; return state.palette; }).catch(function () { return state.palette || []; }),
           ensureAllStocks(),
         ]);
       }).then(function () {
         if (!box.hidden) renderCmdk(qInput.value);
+      }).catch(function () {
+        if (!box.hidden) {
+          listEl.innerHTML = '<li class="muted" style="padding:18px;text-align:center;font-size:13px;">최신 기준 데이터를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.</li>';
+        }
       });
     }
 
@@ -2897,11 +2929,12 @@
           var myEpoch = ++refreshEpoch;
           return fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
             .then(function (snap) {
+              if (!hasValidSnapshotTag(snap)) throw new Error("invalid snapshot");
               var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
-              var nextTag = extractReleaseTag(snap) || state.releaseTag;
+              var nextTag = extractReleaseTag(snap);
               var cmdkEl = document.getElementById("cmdk");
               var cmdkOpen0 = Boolean(cmdkEl && !cmdkEl.hidden);
-              var needAll = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0) || state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
+              var needAll = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0 || screenerTabNeedsAllStocks());
               var drawerOpen = Boolean(drawerEl && drawerEl.classList.contains("open") && activeDrawerCode);
               var openCode = drawerOpen ? activeDrawerCode : null;
               var openBkt = (openCode && IS_STATIC) ? detailBucket(openCode) : null;

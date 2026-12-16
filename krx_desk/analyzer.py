@@ -280,10 +280,10 @@ def analyze_ohlcv_series(
     dd_3m = _drawdown_pct(close_now, highs, 63)
     dd_1m = _drawdown_pct(close_now, highs, 21)
 
-    # Moving averages
+    # Moving averages (Codex 6.3 R8 P2-2: Return None for ma60 when <60 bars instead of copying ma20!)
     ma5 = float(np.mean(closes[-5:]))
     ma20 = float(np.mean(closes[-20:]))
-    ma60 = float(np.mean(closes[-60:])) if n >= 60 else ma20
+    ma60: float | None = float(np.mean(closes[-60:])) if n >= 60 else None
     ma20_prev5 = float(np.mean(closes[-25:-5])) if n >= 25 else ma20
 
     # MACD (12, 26, 9) & RSI(14) — re-seed cleanly after any historical discontinuity > 60 bars ago
@@ -430,16 +430,16 @@ def analyze_ohlcv_series(
     if chart_series and official_chg_1d is not None:
         chart_series[-1]["chg"] = chg_1d
 
-    # Codex 6.3 R7 P2-2: Null out top-level scalar MA5/MA20/MA60 whenever their rolling window crosses a discontinuity
+    # Codex 6.3 R7/R8 P2-2: Null out top-level scalar MA5/MA20/MA60 whenever rolling window crosses a discontinuity OR lacks 60 bars
     if last_disc_idx > 0:
         post_disc_bars = n - last_disc_idx
         out_ma5 = round(ma5, 1) if post_disc_bars >= 5 else None
         out_ma20 = round(ma20, 1) if post_disc_bars >= 20 else None
-        out_ma60 = round(ma60, 1) if (not has_price_discontinuity and post_disc_bars >= 60) else None
+        out_ma60 = round(ma60, 1) if (ma60 is not None and not has_price_discontinuity and post_disc_bars >= 60) else None
     else:
         out_ma5 = round(ma5, 1)
         out_ma20 = round(ma20, 1)
-        out_ma60 = round(ma60, 1)
+        out_ma60 = round(ma60, 1) if ma60 is not None else None
 
     return {
         "as_of": dates[-1],
@@ -617,6 +617,17 @@ def run_full_analysis(
         lows = np.array([b[3] for b in bars], dtype=np.float64)
         closes = np.array([b[4] for b in bars], dtype=np.float64)
         volumes = np.array([b[5] for b in bars], dtype=np.float64)
+        # Codex 6.3 R8 P1-2: Reconcile Naver fchart signed int32 volume cap (2,147,483,647) with verified 64-bit symbols.volume
+        if len(volumes) and int(volumes[-1]) == 2_147_483_647:
+            sym_v64 = int(sym.get("volume") or 0)
+            sym_u_td = str(sym.get("updated_at") or "").strip()[:10]
+            sym_c_i = int(sym.get("close") or 0)
+            sym_tv_i = int(sym.get("trading_value") or 0)
+            if sym_v64 > 2_147_483_647 and sym_u_td == dates[-1] and sym_c_i == int(round(closes[-1])):
+                lo_f, hi_f = float(lows[-1]), float(highs[-1])
+                tval_ok = (sym_tv_i <= 0) or (sym_v64 * lo_f <= sym_tv_i * 1.15 and sym_v64 * hi_f >= sym_tv_i * 0.85)
+                if tval_ok:
+                    volumes[-1] = float(sym_v64)
 
         official_chg = _resolve_official_chg_1d(sym, float(closes[-1]) if len(closes) else 0.0, bar_date=dates[-1])
         tech = analyze_ohlcv_series(

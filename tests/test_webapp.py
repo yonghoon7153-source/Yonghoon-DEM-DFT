@@ -446,3 +446,9 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     (r99 / "details" / "00.json").write_text("{CORRUPT JSON", encoding="utf-8")
     r_corrupt = client.get("/api/stock/009310")
     assert r_corrupt.status_code == 503
+
+    # Codex 6.3 R8 P0-2: Corrupt or missing snapshot.json MUST return HTTP 503 (NEVER HTTP 200 tagless placeholder!)
+    (r99 / "snapshot.json").write_text("{CORRUPT SNAPSHOT", encoding="utf-8")
+    r_snap_bad = client.get("/api/snapshot.json")
+    assert r_snap_bad.status_code == 503
+    assert "no-store" in (r_snap_bad.headers.get("Cache-Control") or "")

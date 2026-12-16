@@ -92,6 +92,23 @@ def load_release_meta() -> dict[str, Any]:
     }
 
 
+def load_snapshot_strict() -> dict[str, Any] | None:
+    """Codex 6.3 R8 P0-2: /api/snapshot.json 전용 엄격 로더 — 스냅샷 파일 누락·손상·유효 메타 부재 시 None 반환(503 유도)."""
+    rel_dir = active_release_dir()
+    raw = _load_json(rel_dir / "snapshot.json", None)
+    if not isinstance(raw, dict):
+        return None
+    meta = raw.get("meta")
+    if not isinstance(meta, dict):
+        return None
+    if int(meta.get("analyzed_count") or 0) <= 0:
+        return None
+    as_of = str(meta.get("as_of_date") or "").strip()
+    if not as_of or as_of == "-":
+        return None
+    return raw
+
+
 def load_snapshot() -> dict[str, Any]:
     rel_dir = active_release_dir()
     return _load_json(

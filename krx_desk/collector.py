@@ -495,6 +495,17 @@ def collect_ohlcv_incremental(
     short_existing_codes = [c_t for c_t, rc_t in tasks if rc_t >= full_count and existing.get(c_t, (0, ""))[0] > 0]
     short_prior_closes = db.get_ohlcv_closes_for_codes(short_existing_codes, today_iso, db_path=db_path)
     latest_prior_closes = db.get_latest_ohlcv_closes(today_iso, db_path=db_path)
+    today_prior_closes: dict[str, int] = {}
+    if db_path.exists():
+        try:
+            with db.get_conn(db_path) as conn:
+                for tc_code, tc_close in conn.execute(
+                    "SELECT code, close FROM daily_ohlcv WHERE trade_date = ?",
+                    (today_iso,),
+                ).fetchall():
+                    today_prior_closes[str(tc_code)] = int(tc_close or 0)
+        except Exception:
+            pass
     rebase_specs: list[tuple[str, int, str, dict[str, int], float | None, str]] = []
     direct_rebase_rows: list[tuple[str, list[tuple[str, str, int, int, int, int, int]], int, str, dict[str, int], float | None, str]] = []
     rebase_failed: list[str] = []
@@ -546,19 +557,28 @@ def collect_ohlcv_incremental(
                                 verify_pts[first_td] = first_new
                                 det_ratio = first_new / boundary_old
                                 ratio_before = prev_td_last
-                        # P1-3 & P0-A/P0-1: Mixed response after long halt or newly introduced >=35% internal jump
+                        # P1-3 & P0-A/P0-1/R8 P0-3: Mixed response after long halt or newly introduced >=35% internal jump.
+                        # Skip jumps that ALREADY exist identically in DB (both incremental AND full paths!) so stocks with
+                        # historical jumps (009140/261780/417010) or already-recorded today resumption (038060) still receive closing updates!
                         if not rebased and len(rows) >= 2:
                             for idx_m in range(1, len(rows)):
                                 td_prev_m, c_prev_m = rows[idx_m - 1][1], int(rows[idx_m - 1][5] or 0)
                                 td_curr_m, c_curr_m = rows[idx_m][1], int(rows[idx_m][5] or 0)
                                 if c_prev_m > 0 and c_curr_m > 0 and abs(c_curr_m - c_prev_m) / c_prev_m >= 0.35:
-                                    # On full_count refresh of <200-bar stocks, skip jumps already stored identically in DB
                                     if (
-                                        req_cnt >= full_count
-                                        and td_prev_m in prev_map
+                                        td_prev_m in prev_map
                                         and td_curr_m in prev_map
                                         and prev_map[td_prev_m] == c_prev_m
                                         and prev_map[td_curr_m] == c_curr_m
+                                    ):
+                                        continue
+                                    if (
+                                        td_curr_m == today_iso
+                                        and td_prev_m in prev_map
+                                        and prev_map[td_prev_m] == c_prev_m
+                                        and code_k in today_prior_closes
+                                        and today_prior_closes[code_k] > 0
+                                        and abs(c_curr_m - today_prior_closes[code_k]) / today_prior_closes[code_k] < 0.12
                                     ):
                                         continue
                                     rebased = True
@@ -650,6 +670,8 @@ def collect_ohlcv_incremental(
                     failed += 1
                     rebase_failed.append(c_r)
 
+    reconcile_int32_capped_volumes(db_path=db_path)
+
     logger.info(
         "OHLCV 수집 완료: 시도 %d / 성공 %d / 실패 %d (리베이스 실패 %d) / 저장 %d행",
         done_codes, succeeded, failed, len(rebase_failed), total_rows,
@@ -663,6 +685,48 @@ def collect_ohlcv_incremental(
         "failed": failed,
         "rebase_failed": rebase_failed,
     }
+
+
+def reconcile_int32_capped_volumes(db_path: Path = DB_PATH) -> int:
+    """Codex 6.3 R8 P1-2: Naver fchart XML의 signed int32(2,147,483,647) 거래량 상한 절단을
+    동일 거래일·동일 종가의 신뢰 가능한 64비트 symbols.volume 및 거래대금/가격 범위 교차 검증으로 보정."""
+    if not db_path.exists():
+        return 0
+    INT32_MAX = 2_147_483_647
+    fixed = 0
+    try:
+        with db.get_conn(db_path) as conn:
+            cands = conn.execute(
+                """
+                SELECT o.code, o.trade_date, o.low, o.high, o.close, s.volume, s.trading_value
+                FROM daily_ohlcv o
+                JOIN symbols s ON o.code = s.code
+                WHERE o.volume = ?
+                  AND s.volume > ?
+                  AND o.trade_date = substr(s.updated_at, 1, 10)
+                  AND s.close = o.close
+                """,
+                (INT32_MAX, INT32_MAX),
+            ).fetchall()
+            updates = []
+            for code_v, td_v, lo_v, hi_v, cl_v, sym_vol, sym_tval in cands:
+                sym_vol_i = int(sym_vol or 0)
+                sym_tval_i = int(sym_tval or 0)
+                lo_i, hi_i = int(lo_v or cl_v), int(hi_v or cl_v)
+                if sym_tval_i > 0 and lo_i > 0 and hi_i > 0:
+                    if not (sym_vol_i * lo_i <= sym_tval_i * 1.15 and sym_vol_i * hi_i >= sym_tval_i * 0.85):
+                        continue
+                updates.append((sym_vol_i, str(code_v), str(td_v)))
+            if updates:
+                conn.executemany(
+                    "UPDATE daily_ohlcv SET volume = ? WHERE code = ? AND trade_date = ?",
+                    updates,
+                )
+                fixed = len(updates)
+                logger.info("fchart int32 거래량 상한 보정 완료: %d건", fixed)
+    except Exception as exc:
+        logger.warning("int32 거래량 상한 보정 중 경고: %s", exc)
+    return fixed
 
 
 def _extract_finance_table(

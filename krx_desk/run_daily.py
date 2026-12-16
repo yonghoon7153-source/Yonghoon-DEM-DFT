@@ -192,6 +192,51 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
+    # Codex 6.3 R8 P0-3 & P1-2: On final closing snapshots (is_intraday_snapshot=False), verify that NO active
+    # closing symbol lags behind its 15:35+ observed close or retains an uncapped int32 volume clamp!
+    if is_full_market_context and not bool(snap_meta.get("is_intraday_snapshot")) and db_path.exists():
+        closing_syms: dict[str, tuple[int, int]] = {}
+        try:
+            with db.get_conn(db_path) as conn:
+                for sc, scl, svol in conn.execute(
+                    """
+                    SELECT code, close, volume FROM symbols
+                    WHERE substr(updated_at, 1, 10) = ?
+                      AND substr(updated_at, 12, 5) >= '15:35'
+                      AND close > 0 AND volume > 0
+                    """,
+                    (as_of_date,),
+                ).fetchall():
+                    closing_syms[str(sc)] = (int(scl), int(svol))
+        except Exception:
+            closing_syms = {}
+        if closing_syms:
+            closing_mismatches: list[str] = []
+            for b_idx2 in range(64):
+                sp2 = stage_details / f"{b_idx2:02d}.json"
+                sdata2 = json.loads(sp2.read_text(encoding="utf-8"))
+                for cd2, d2 in sdata2.items():
+                    if cd2 not in closing_syms or not isinstance(d2, dict):
+                        continue
+                    if str(d2.get("as_of") or "") != as_of_date:
+                        continue
+                    s_cl, s_vol = closing_syms[cd2]
+                    d_cl = int(d2.get("close") or 0)
+                    d_vol = int(d2.get("last_vol") or 0)
+                    # Reject stale intraday bars (volume below 15:35+ KRX close or int32 cap) and same-vol price mismatch;
+                    # allow genuine NXT aftermarket consolidated bars whose volume exceeds KRX 15:30 close volume!
+                    if d_vol == 2_147_483_647 and s_vol > 2_147_483_647:
+                        closing_mismatches.append(f"{cd2}(vol int32_cap<{s_vol})")
+                    elif s_vol > 0 and d_vol < s_vol:
+                        closing_mismatches.append(f"{cd2}(stale_vol {d_vol}<{s_vol}, close {d_cl}/{s_cl})")
+                    elif d_cl != s_cl and d_vol == s_vol:
+                        closing_mismatches.append(f"{cd2}(close {d_cl}!={s_cl} at vol {d_vol})")
+            if closing_mismatches:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: 마감 시세({as_of_date}) 일봉 미확정/불일치 {len(closing_mismatches)}건 "
+                    f"(예: {closing_mismatches[:5]})"
+                )
+
     manifest = {
         "run_id": run_id,
         "release_dir": stage_dir.name,
