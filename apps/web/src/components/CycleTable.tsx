@@ -34,12 +34,27 @@ export function CycleTable({
   referenceCycle?: number | null
 }) {
   const unit = basisUnit(basis)
+  // 화면 번호가 파일 번호와 다른 행이 하나라도 있으면 파일 번호를 열로 함께 둔다
+  // (ADR 0049) — Smart Interface 화면이나 원본과 맞춰 볼 수 있어야 한다.  모든
+  // 행이 같으면 같은 숫자를 두 번 찍을 이유가 없다.
+  const showFile = cycles.some((cycle) => (cycle.label ?? String(cycle.cycle)) !== String(cycle.cycle))
+  // 단차의 비교 대상도 화면 번호로 말한다 — 표는 'F2' 라고 적혀 있는데 툴팁만
+  // '3번 대비' 면 그 3 이 어느 3 인지 다시 따져야 한다.
+  const labels = new Map(cycles.map((cycle) => [cycle.cycle, cycle.label ?? String(cycle.cycle)]))
+  const nameOf = (file: number) => {
+    const label = labels.get(file)
+    if (label === undefined) return `파일 ${file}번`
+    return /^\d+$/.test(label) ? `${label}번` : label
+  }
   return (
     <div className="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>사이클</th>
+            <th title="메인은 1, 2, 3 …, 그 앞의 화성은 F1, F2 … (ADR 0049)">사이클</th>
+            {showFile ? (
+              <th title="Smart Interface·원본 파일이 쓰는 사이클 번호">파일 #</th>
+            ) : null}
             <th>방전 ({unit})</th>
             {/* 단차는 그 옆에 붙어야 뜻이 산다 — 값과 그 값의 변화는 같이 읽는다. */}
             <th title="직전 완료 사이클 대비 방전용량 변화. 유지율(기준 사이클 대비)과는 다른 질문입니다.">
@@ -70,8 +85,17 @@ export function CycleTable({
                 .join(' ')}
               onClick={() => onSelect?.(cycle.cycle)}
             >
-              <td className="text">
-                {cycle.cycle}
+              <td
+                className="text"
+                title={
+                  cycle.phase === 'formation'
+                    ? `화성 — 메인 앞 · 파일 ${cycle.cycle}번`
+                    : cycle.phase === 'rest'
+                      ? `휴지뿐인 사이클 — 화성으로도 메인으로도 세지 않음 · 파일 ${cycle.cycle}번`
+                      : undefined
+                }
+              >
+                {cycle.label ?? cycle.cycle}
                 {referenceCycle === cycle.cycle ? (
                   <span className="badge plain" style={{ marginLeft: 5 }}>
                     기준
@@ -83,11 +107,12 @@ export function CycleTable({
                   </span>
                 )}
               </td>
+              {showFile ? <td className="faint">{cycle.cycle}</td> : null}
               <td>{num(cycle.discharge_capacity)}</td>
               <td
                 title={
                   cycle.delta_base_cycle
-                    ? `${cycle.delta_base_cycle}번 대비` +
+                    ? `${nameOf(cycle.delta_base_cycle)} 대비` +
                       (cycle.delta_span && cycle.delta_span > 1
                         ? ` · ${cycle.delta_span}사이클치 (사이클당 ${num(cycle.discharge_delta_per_cycle, 4)})`
                         : '')

@@ -229,3 +229,47 @@ describe('블록을 뺀 뒤의 knee 이유 (Codex #11)', () => {
     expect(text).not.toContain('were left out')
   })
 })
+
+describe('문장 속 사이클 번호는 부르는 쪽이 정한다 (ADR 0049)', () => {
+  // 1번이 휴지, 2·3번이 화성인 셀 — 파일 N번은 메인 N−3번.
+  const main = (raw: string) => `${Number(raw) - 3}번`
+
+  it('knee 이유의 번호를 넘긴 이름으로 부른다', () => {
+    expect(
+      ko.kneeReason('fade rate steepens 6.90x at cycle 22 (-0.179 -> -1.233 %/cycle)', main),
+    ).toBe('19번 사이클에서 열화율이 6.90배로 급해집니다 (-0.179 → -1.233 %/cycle)')
+  })
+
+  it('꼬리표 속 번호와 범위도 같이 바뀐다', () => {
+    const text = ko.kneeReason(
+      'fade rate steepens 3.20x at cycle 50 (-0.050 -> -0.160 %/cycle); ' +
+        'cycles 20-37 were measured differently and were left out',
+      main,
+    )
+    expect(text).toContain('47번 사이클에서 열화율이')
+    expect(text).toContain('17–34번은 측정 조건이 달라 뺐습니다')
+    expect(
+      ko.kneeReason('maximum curvature at cycle 30; another criterion puts it at cycle 41', main),
+    ).toBe('27번 사이클에서 곡률이 가장 큽니다 · 다른 기준은 38번을 짚습니다')
+  })
+
+  it('유지율 메모와 상태 근거도 같은 번호로', () => {
+    expect(ko.retentionNote('cycle 31 vs cycle 4', main)).toBe('28번 사이클 vs 기준 1번 사이클')
+    expect(ko.evidence('cycle 31 is cut off mid-step', main)).toBe(
+      '28번 사이클이 스텝 도중에 잘렸습니다')
+  })
+
+  it('사이클 수와 기울기는 번호가 아니라 그대로 둔다', () => {
+    expect(ko.evidence('29 of 100 planned cycles completed', main)).toBe(
+      '계획 100 사이클 중 29 사이클을 마쳤습니다')
+    expect(ko.kneeReason('a three-line fit needs at least 12 cycles, has 8', main)).toBe(
+      '세 직선으로 보려면 사이클이 12개 이상이어야 합니다 (현재 8개)')
+  })
+
+  it('안 넘기면 예전 문장 그대로다', () => {
+    expect(ko.retentionNote('cycle 31 vs cycle 4')).toBe('31번 사이클 vs 기준 4번 사이클')
+    expect(
+      ko.kneeReason('cycles 5-9 sat 2.1% below the trend and rejoined it -- a change in how the cell was measured, not degradation'),
+    ).toContain('5~9번이 추세보다')
+  })
+})

@@ -10,6 +10,7 @@ import { Plot, PlotLegend, type PlotSeries } from '../components/Plot'
 import { Alert, Card, Empty, Spinner } from '../components/ui'
 import { keepInPlace } from '../lib/anchor'
 import { api } from '../lib/api'
+import { cycleAxis, cycleNameWithFile } from '../lib/cycleplan'
 import { basisAxis, basisUnit, seriesColor } from '../lib/format'
 import {
   compareCyclesWideTsv, dqdvWideTsv, dvdqWideTsv, profileWideTsv, skippedForCopy,
@@ -158,9 +159,20 @@ export function Compare() {
     return []
   }, [mode, profileCompare.data, dqdvCompare.data, dvdqCompare.data])
 
+  // 셀마다 메인 번호로 옮긴 추세 (ADR 0049).  화성 길이가 셀마다 다르면 파일
+  // 번호로는 같은 x 가 다른 시점이다 — 휴지로 시작한 셀만 한 칸 밀려 그려진다.
+  // 그래프와 복사가 같은 것을 쓴다: 붙여 넣은 그림이 여기 그림과 같아야 한다.
+  const alignedCycles = useMemo(
+    () => (cycleCompare.data?.series ?? []).map((item) => ({
+      ...item,
+      points: item.points.map((point) => ({ ...point, cycle: cycleAxis(item.phases, point.cycle) })),
+    })),
+    [cycleCompare.data],
+  )
+
   const series: PlotSeries[] = useMemo(() => {
     if (mode === 'cycles') {
-      return (cycleCompare.data?.series ?? []).map((item, index) => ({
+      return alignedCycles.map((item, index) => ({
         label: item.sample_name,
         x: item.points.map((p) => p.cycle),
         y: item.points.map((p) => p.value),
@@ -179,7 +191,7 @@ export function Compare() {
       dash: item.branch === 'charge' ? [5, 3] : undefined,
       hidden: hidden.includes(item.label),
     }))
-  }, [mode, cycleCompare.data, curveSeries, hidden])
+  }, [mode, alignedCycles, curveSeries, hidden])
 
   // 서버가 실제로 그린 사이클과, 골라 뽑았다면 그 한 줄.  `all` 은 요청만
   // 봐서는 무엇이 그려졌는지 알 수 없다 -- 고른 셀마다 다르다.
@@ -225,6 +237,7 @@ export function Compare() {
       .map((item) => ({
         name: item.sample_name,
         cycle: item.reference_cycle_used ?? null,
+        phases: item.phases,
       }))
   }, [mode, metric, cycleCompare.data])
 
@@ -263,7 +276,7 @@ export function Compare() {
             ? capacityAxis
             : (METRICS.find((m) => m.value === metric)?.label ?? '')
   const xLabel =
-    mode === 'cycles' ? '사이클'
+    mode === 'cycles' ? '사이클 (메인 번호)'
     : mode === 'dqdv' ? '전압 (V)'
     : capacityAxis
 
@@ -395,8 +408,8 @@ export function Compare() {
                   disabled: !(cycleCompare.data?.series ?? []).length,
                   // 열마다 어느 셀인지 이름을 얹는다.  여기서는 열 한 쌍이
                   // 저마다 다른 셀이라, 워크시트에는 그것을 적을 자리가 없다.
-                  build: () => compareCyclesWideTsv(cycleCompare.data?.series ?? [], {
-                    x: '사이클',
+                  build: () => compareCyclesWideTsv(alignedCycles, {
+                    x: '사이클 (메인 번호)',
                     y: METRICS.find((m) => m.value === metric)?.label ?? '값',
                   }),
                 }] : mode === 'profiles' ? [{
@@ -447,7 +460,9 @@ export function Compare() {
                       기준 사이클이 없어 다른 사이클을 기준으로 삼은 셀이 있습니다 —{' '}
                       {rebased
                         .map((item) =>
-                          item.cycle ? `${item.name} (${item.cycle}번 대비)` : item.name,
+                          item.cycle
+                            ? `${item.name} (${cycleNameWithFile(item.phases, item.cycle)} 대비)`
+                            : item.name,
                         )
                         .join(', ')}
                       . 곡선마다 100% 의 뜻이 다르므로 유지율을 그대로 비교하지 마세요.

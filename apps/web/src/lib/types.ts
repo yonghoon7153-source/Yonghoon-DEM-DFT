@@ -3,9 +3,22 @@
 export type Basis = 'mAh' | 'mAh/g' | 'mAh/cm2' | 'mAh/cm3' | '%'
 export type CellState = 'running' | 'finished' | 'unknown'
 export type DeclaredState = 'auto' | 'running' | 'finished'
-/** 기준 사이클을 누가 정했나 (ADR 0018).  `formationless` 는 스케줄에
- *  formation 이 없어 1번에 앵커했다는 뜻이다. */
-export type ReferenceReason = 'user' | 'formationless' | 'default'
+/** 기준 사이클(= 메인 1번)을 누가 정했나 (ADR 0018 · 0049).  `formationless` 는
+ *  스케줄에 formation 이 없어 첫 충방전 사이클에 앵커했다는 뜻이고, `currents` 는
+ *  스케줄의 화성·메인 충전 전류와 기록된 전류를 맞춰 화성을 셌다는 뜻이다. */
+export type ReferenceReason = 'user' | 'formationless' | 'currents' | 'default'
+
+/** 메인 1번과 그 앞 (ADR 0049).  사이클 번호는 모두 **파일 번호**다.
+ *  화면 번호로 바꾸는 일은 `lib/cycleplan.ts` 한 곳이 한다. */
+export interface CyclePhases {
+  /** 메인 1번의 파일 번호 — 유지율의 분모, 초기 CE, knee 탐색의 앵커. */
+  main_start: number
+  reason: ReferenceReason
+  /** 메인 앞의 충방전 사이클 (F1, F2 …). */
+  formation: number[]
+  /** 메인 앞의 휴지뿐인 사이클. */
+  rest: number[]
+}
 export type Branch = 'charge' | 'discharge'
 
 export type ComponentRole = 'active' | 'electrolyte' | 'conductive' | 'binder' | 'other'
@@ -123,6 +136,8 @@ export interface Sample {
    *  저장값을, 문구는 쓰이는 값을 보여 준다. */
   reference_cycle_effective?: number
   reference_cycle_reason?: ReferenceReason
+  /** 메인 1번과 그 앞 (ADR 0049).  목록에서는 앞쪽 사이클만 읽고 판정한다. */
+  phases?: CyclePhases | null
   /** 스케줄이 말하는 formation 유무. */
   formation?: 'yes' | 'no' | 'unclear'
   declared_state: DeclaredState
@@ -202,9 +217,15 @@ export interface Run {
 }
 
 export interface Cycle {
+  /** 파일 번호 (offset 적용).  API 에 사이클을 말할 때는 언제나 이것이다. */
   cycle: number
   cycle_index: number
   run_id: number
+  /** 화면 번호 (ADR 0049): 메인은 '1' '2' …, 그 앞은 'F1' … 과 '휴지'. */
+  label?: string
+  phase?: 'main' | 'formation' | 'rest'
+  /** 메인 몇 번째인가 — 메인 앞이면 null. */
+  main_cycle?: number | null
   charge_capacity: number | null
   discharge_capacity: number | null
   charge_capacity_mah: number | null
@@ -248,6 +269,8 @@ export interface CycleTable {
   reference_cycle_used?: number | null
   reference_available?: boolean
   retention_note?: string
+  /** 메인 1번과 그 앞 (ADR 0049) — 이 표의 모든 사이클로 판정한 것. */
+  phases?: CyclePhases | null
   resolved_cell: ResolvedCell
   cycles: Cycle[]
   /** 표에서 빠진 사이클들 — 숫자가 없어서 뺀 것이지, 없는 사이클이 아니다. */
@@ -266,6 +289,8 @@ export interface PartialCycle {
   reason: string
   has_charge: boolean
   has_discharge: boolean
+  label?: string
+  phase?: 'main' | 'formation' | 'rest'
 }
 
 export interface ProfileSeries {
@@ -446,6 +471,8 @@ export interface Report {
   in_progress_cycle: number | null
   reference_cycle_requested: number
   reference_cycle_reason?: ReferenceReason
+  /** 메인 1번과 그 앞 (ADR 0049) — knee 와 사이클 번호를 화면 번호로 읽는 데. */
+  phases?: CyclePhases | null
   reference_available: boolean
   retention_pct: number | null
   retention_note: string
@@ -485,6 +512,8 @@ export interface DashboardRow {
   retention_pct: number | null
   reference_cycle: number | null
   reference_available: boolean
+  /** 메인 1번과 그 앞 (ADR 0049). */
+  phases?: CyclePhases | null
   initial_coulombic_efficiency: number | null
   knee_cycle: number | null
   /** 이탈이 시작되는 곳 — dbw 가 두 전환을 분해했을 때만 (ADR 0021). */
@@ -524,7 +553,10 @@ export interface CompareSeries {
   reference_cycle_used?: number | null
   reference_available?: boolean
   retention_note?: string
-  points: { cycle: number; value: number }[]
+  /** 메인 1번과 그 앞 (ADR 0049) — 셀마다 화성 길이가 달라도 메인 번호로 줄을 세운다. */
+  phases?: CyclePhases | null
+  /** `cycle` 은 파일 번호, `label` 은 화면 번호. */
+  points: { cycle: number; label?: string; value: number }[]
 }
 
 export interface CompareResponse {

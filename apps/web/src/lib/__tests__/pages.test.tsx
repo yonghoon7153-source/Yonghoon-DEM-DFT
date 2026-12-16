@@ -949,6 +949,66 @@ describe('SampleDetail', () => {
     ).toBeInTheDocument()
   })
 
+  it('1번이 휴지뿐인 셀: 표는 F1·F2·1 로 적고, 칸과 표 머리가 메인 1번이 왜 4번인지 말한다', async () => {
+    // 랩 제안 (2026-12-16, ADR 0049): "지금은 고정되어 있어서 바꿀 수가 없네요".
+    // 칸은 있었다 — 무엇이 왜 기준인지가 유지율을 읽는 자리에 없었다.
+    const phases = { main_start: 4, reason: 'default' as const, formation: [2, 3], rest: [1] }
+    installFetch(
+      sampleDetailHandler((url) => {
+        if (path(url) === '/api/samples/1') {
+          return sample({ reference_cycle: 3, reference_cycle_effective: 4,
+                          reference_cycle_reason: 'default', phases })
+        }
+        if (path(url) === '/api/samples/1/cycles') {
+          return {
+            basis: 'mAh', basis_label: 'mAh', requested_basis: 'mAh/g',
+            basis_fallback_reason: null, reference_cycle: 4, reference_cycle_used: 4,
+            reference_cycle_reason: 'default', phases, resolved_cell: CELL,
+            cycles: [
+              { ...cycle(2), label: 'F1', phase: 'formation', main_cycle: null },
+              { ...cycle(3), label: 'F2', phase: 'formation', main_cycle: null },
+              { ...cycle(4), label: '1', phase: 'main', main_cycle: 1 },
+            ],
+          }
+        }
+        return undefined
+      }),
+    )
+
+    renderSampleDetail()
+
+    const input = await screen.findByRole('spinbutton', { name: /메인 1번 \(기준 사이클\)/ })
+    expect(input).toHaveValue(4)
+    const line = '1번이 휴지뿐이라 건너뜀 · 화성 F1·F2 → 메인 1번 = 파일 4번'
+    expect(await screen.findByText(new RegExp(`${line}.*바꾸려면`))).toBeInTheDocument()
+    expect(screen.getByText('F1', { selector: 'td.text' })).toBeInTheDocument()
+    expect(screen.getByRole('columnheader', { name: '파일 #' })).toBeInTheDocument()
+  })
+
+  it('직접 정한 메인 1번은 풀 수 있다 — 풀면 자동 판정으로 돌아간다', async () => {
+    const patched: unknown[] = []
+    installFetch(
+      sampleDetailHandler((url, init) => {
+        if (path(url) === '/api/samples/1' && init?.method === 'PATCH') {
+          patched.push(JSON.parse(String(init.body)))
+          return sample({ reference_cycle: 3, reference_cycle_effective: 3,
+                          reference_cycle_reason: 'default',
+                          updated_at: '2026-12-16T00:00:00' })
+        }
+        if (path(url) === '/api/samples/1') {
+          return sample({ reference_cycle: 5, reference_cycle_effective: 5,
+                          reference_cycle_reason: 'user' })
+        }
+        return undefined
+      }),
+    )
+
+    renderSampleDetail()
+
+    await userEvent.click(await screen.findByRole('button', { name: '자동 판정으로' }))
+    await waitFor(() => expect(patched).toEqual([{ clear: ['reference_cycle'] }]))
+  })
+
   it('자동으로 1번이 된 셀에 1 을 쳐도 고정된다', async () => {
     // 저장값(3)과 비교하면 통과하지만, 쓰이는 값(1)과 비교하면 "같다" 로 걸린다.
     // 사람이 고정하려던 의도가 거기서 사라지면 스케줄이 계속 정하게 된다.

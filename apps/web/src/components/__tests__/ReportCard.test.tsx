@@ -296,3 +296,53 @@ describe('근거 판은 줄 밑 제자리에 있다', () => {
     expect(within(panel()).getByText('34번')).toBeInTheDocument()
   })
 })
+
+describe('리포트는 메인 번호로 말한다 (ADR 0049)', () => {
+  // 1번이 휴지, 2·3번이 화성 — 메인 1번 = 파일 4번.  서버는 파일 번호로 말한다.
+  function restFirst(): Report {
+    const knee: KneeResult = {
+      method: 'dbw', detected: true, cycle: 24, onset_cycle: null, candidate_cycle: null,
+      status: 'detected',
+      reason: 'fade rate steepens 6.90x at cycle 24 (-0.179 -> -1.233 %/cycle)',
+      detail: { breakpoint: 34, slope_ratio: 6.9 },
+    }
+    return {
+      ...REPORT,
+      reference_cycle_requested: 4,
+      retention_note: 'cycle 44 vs cycle 4',
+      evidence: [
+        { signal: 'partial cycle', detail: 'cycle 45 is cut off mid-step', points_to: 'finished' },
+      ],
+      reference: { ...REPORT.reference!, cycle: 4 },
+      phases: { main_start: 4, reason: 'default', formation: [2, 3], rest: [1] },
+      knee: {
+        primary: knee,
+        results: [knee],
+        reference_cycle: 4,
+        reference_capacity_mah: 5.25,
+        search_start_cycle: 4,
+        n_points: 41,
+        fade_rate_early_pct_per_cycle: -0.1,
+        fade_rate_late_pct_per_cycle: -0.8,
+        projected_cycle_at_80pct: null,
+        reference_note: '',
+      },
+    }
+  }
+
+  it('유지율 메모·knee 이유·상태 근거의 번호가 메인 번호다', () => {
+    render(<ReportCard report={restFirst()} />)
+    expect(screen.getByText('41번 사이클 vs 기준 1번 사이클')).toBeInTheDocument()
+    expect(screen.getByText(/^21번 사이클에서 열화율이 6.90배로/)).toBeInTheDocument()
+    expect(screen.getByText('42번 사이클이 스텝 도중에 잘렸습니다')).toBeInTheDocument()
+    expect(screen.queryByText(/44번 사이클 vs/)).toBeNull()
+  })
+
+  it('knee 근거 판의 전환 지점도 메인 번호다', () => {
+    render(<KneeDetail report={restFirst()} selected="dbw" onSelect={() => {}} />)
+    const panel = screen.getByRole('note')
+    expect(within(panel).getByText('전환 지점')).toBeInTheDocument()
+    expect(within(panel).getByText('31번')).toBeInTheDocument()
+    expect(within(panel).getByText(/^21번 사이클에서/)).toBeInTheDocument()
+  })
+})

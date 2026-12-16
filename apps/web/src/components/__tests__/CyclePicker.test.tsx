@@ -242,3 +242,37 @@ describe('숫자 없는 사이클 고르기', () => {
     expect(screen.queryByText(/곡선은 그리지만/)).toBeNull()
   })
 })
+
+describe('CyclePicker · 화면 번호 (ADR 0049)', () => {
+  // 1번이 휴지뿐이고 화성이 2·3번인 셀: 메인 1번 = 파일 4번.
+  const phases = { main_start: 4, reason: 'default' as const, formation: [2, 3], rest: [1] }
+  const ruled = [cycle(2, 5.3), cycle(3, 5.2), cycle(4, 4.95), cycle(5, 4.94), cycle(6, 4.93)]
+
+  it('고른 것을 화면 번호로 적는다 — 파일 2·4번은 F1, 1', () => {
+    render(<CyclePicker cycles={ruled} value={[2, 4]} onChange={() => {}} basis="mAh"
+                        phases={phases} />)
+    expect(screen.getByLabelText('사이클 선택')).toHaveValue('F1,1')
+  })
+
+  it('친 숫자는 메인 번호다 — "1,3" 은 파일 4·6번', async () => {
+    const onChange = vi.fn()
+    render(<CyclePicker cycles={ruled} value={[]} onChange={onChange} basis="mAh"
+                        phases={phases} />)
+    await userEvent.type(screen.getByLabelText('사이클 선택'), '1,3')
+    expect(onChange).toHaveBeenLastCalledWith([4, 6])
+  })
+
+  it('F2 는 두 번째 화성이다', async () => {
+    const onChange = vi.fn()
+    render(<CyclePicker cycles={ruled} value={[]} onChange={onChange} basis="mAh"
+                        phases={phases} />)
+    await userEvent.type(screen.getByLabelText('사이클 선택'), 'F2')
+    expect(onChange).toHaveBeenLastCalledWith([3])
+  })
+
+  it('고른 사이클의 숫자 줄은 메인 번호와 파일 번호를 함께 말한다', () => {
+    render(<CyclePicker cycles={ruled} value={[4]} onChange={() => {}} basis="mAh"
+                        phases={phases} />)
+    expect(screen.getByText('1번 (파일 4번)')).toBeInTheDocument()
+  })
+})

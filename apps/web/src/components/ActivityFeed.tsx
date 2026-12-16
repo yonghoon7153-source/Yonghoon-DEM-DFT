@@ -38,7 +38,7 @@ const FIELD_NAMES: Record<string, string> = {
   nominal_specific_capacity_mah_g: '공칭 비용량',
   reference_electrode: '기준전극',
   reference_offset_v: '전압 오프셋',
-  reference_cycle: '기준 사이클',
+  reference_cycle: '메인 1번 (기준 사이클)',
   declared_state: '상태',
   group_id: '그룹',
   name: '이름',

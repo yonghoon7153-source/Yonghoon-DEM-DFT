@@ -270,6 +270,11 @@ function stackedPairs<T extends { points: number }>(
   return tsvColumns([left, right])
 }
 
+/** 첫 열에 쓸 사이클 번호.  기본은 파일 번호이고, 화면은 그래프와 같은 메인 번호
+ *  (화성은 0 이하, ADR 0049)를 넘긴다 — 붙여 넣은 그림이 여기 그림과 같아야 한다. */
+export type CycleX = (cycle: Cycle) => number
+const fileNumber: CycleX = (cycle) => cycle.cycle
+
 /** Two columns: cycle number and one value per complete cycle.
  *
  * One button copies one thing.  A block with eight columns in it is a
@@ -283,15 +288,16 @@ function stackedPairs<T extends { points: number }>(
 export function cycleColumnTsv(
   cycles: Cycle[],
   value: (cycle: Cycle) => number | null | undefined,
+  x: CycleX = fileNumber,
 ): string {
   const complete = cycles.filter((cycle) => cycle.complete)
   if (!complete.length) return ''
-  return tsvColumns([complete.map((c) => String(c.cycle)), complete.map((c) => cell(value(c)))])
+  return tsvColumns([complete.map((c) => cell(x(c))), complete.map((c) => cell(value(c)))])
 }
 
 /** The cycle-trend curve: discharge capacity, in whatever unit is on screen. */
-export function dischargeTsv(cycles: Cycle[]): string {
-  return cycleColumnTsv(cycles, (cycle) => cycle.discharge_capacity)
+export function dischargeTsv(cycles: Cycle[], x: CycleX = fileNumber): string {
+  return cycleColumnTsv(cycles, (cycle) => cycle.discharge_capacity, x)
 }
 
 /** 고른 사이클만 남긴다.  `want` 가 null 이면 전부 (지금까지의 동작).
@@ -312,8 +318,8 @@ export function onlyCycles<T extends { cycle: number }>(
 }
 
 /** Coulombic efficiency, per cycle. */
-export function efficiencyTsv(cycles: Cycle[]): string {
-  return cycleColumnTsv(cycles, (cycle) => cycle.coulombic_efficiency)
+export function efficiencyTsv(cycles: Cycle[], x: CycleX = fileNumber): string {
+  return cycleColumnTsv(cycles, (cycle) => cycle.coulombic_efficiency, x)
 }
 
 /** Three columns at once: cycle number, discharge capacity, coulombic efficiency.
@@ -327,11 +333,11 @@ export function efficiencyTsv(cycles: Cycle[]): string {
  * Same rule as the two-column blocks: only complete cycles, and a value that
  * is missing comes out as an empty cell rather than a zero.
  */
-export function cycleAndEfficiencyTsv(cycles: Cycle[]): string {
+export function cycleAndEfficiencyTsv(cycles: Cycle[], x: CycleX = fileNumber): string {
   const complete = cycles.filter((cycle) => cycle.complete)
   if (!complete.length) return ''
   return tsvColumns([
-    complete.map((c) => String(c.cycle)),
+    complete.map((c) => cell(x(c))),
     complete.map((c) => cell(c.discharge_capacity)),
     complete.map((c) => cell(c.coulombic_efficiency)),
   ])

@@ -153,3 +153,47 @@ describe('사이클 표 · 단차', () => {
     expect(cellTexts(rowFor(2)).filter((t) => t === '—').length).toBeGreaterThanOrEqual(3)
   })
 })
+
+describe('사이클 표 · 화면 번호 (ADR 0049)', () => {
+  it('화성은 F1·F2, 메인은 1·2 로 적고 파일 번호를 옆 열에 남긴다', () => {
+    render(
+      <CycleTable
+        basis="mAh"
+        referenceCycle={4}
+        cycles={[
+          cycle({ cycle: 2, label: 'F1', phase: 'formation', main_cycle: null }),
+          cycle({ cycle: 3, label: 'F2', phase: 'formation', main_cycle: null }),
+          cycle({ cycle: 4, label: '1', phase: 'main', main_cycle: 1 }),
+        ]}
+      />,
+    )
+    const headers = [...document.querySelectorAll('th')].map((th) => th.textContent ?? '')
+    expect(headers).toContain('파일 #')
+    const main = screen.getByText('1', { selector: 'td.text' }).closest('tr') as HTMLElement
+    expect(cellTexts(main).slice(0, 2)).toEqual(['1기준', '4'])
+    const formation = screen.getByText('F1', { selector: 'td.text' }).closest('tr') as HTMLElement
+    expect(cellTexts(formation)[1]).toBe('2')
+  })
+
+  it('단차의 비교 대상도 화면 번호로 말한다', () => {
+    render(
+      <CycleTable
+        basis="mAh"
+        cycles={[
+          cycle({ cycle: 3, label: 'F2', phase: 'formation', main_cycle: null }),
+          cycle({ cycle: 4, label: '1', phase: 'main', main_cycle: 1, discharge_delta: -0.1,
+                  delta_base_cycle: 3, delta_span: 1 }),
+        ]}
+      />,
+    )
+    const row = screen.getByText('1', { selector: 'td.text' }).closest('tr') as HTMLElement
+    const cell = [...row.querySelectorAll('td')].find((td) => td.title.includes('대비'))
+    expect(cell?.title).toContain('F2 대비')
+  })
+
+  it('번호가 파일 번호와 같으면 파일 열을 두지 않는다', () => {
+    render(<CycleTable basis="mAh" cycles={[cycle({ cycle: 2, label: '2' })]} />)
+    const headers = [...document.querySelectorAll('th')].map((th) => th.textContent ?? '')
+    expect(headers).not.toContain('파일 #')
+  })
+})

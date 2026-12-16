@@ -7,7 +7,16 @@
 
 import { useState } from 'react'
 
-import { basisUnit, cycleNumber, num, pct } from '../lib/format'
+import {
+  axisNumber,
+  cycleAxis,
+  cycleName,
+  cycleNameWithFile,
+  cycleOrdinal,
+  cyclePhase,
+  cycleText,
+} from '../lib/cycleplan'
+import { basisUnit, num, pct } from '../lib/format'
 import { ko } from '../lib/i18n'
 import type { Report } from '../lib/types'
 import { Alert, CapacityMetric, Metric, MetricBand, StateBadge } from './ui'
@@ -16,6 +25,19 @@ export function ReportCard({ report }: { report: Report }) {
   const { reported, reference, knee } = report
   const running = report.state === 'running'
   const threshold = knee?.results.find((r) => r.method === 'threshold')
+  // 서버는 사이클을 파일 번호로 말한다.  사람에게는 메인 번호로 (ADR 0049).
+  const phases = report.phases
+  const name = (cycle: number) => cycleName(phases, cycle)
+  const at = (cycle: number | null | undefined) => axisNumber(phases, cycle)
+  // 서버 문장 속 번호도 같은 이름으로 — 숫자만 바꾸고 문장 속 번호를 두면 한 카드가 두 번호로 말한다.
+  const said = cycleText(phases)
+  const first = report.first_cycle
+  // 첫 완료 사이클이 화성일 때만 따로 적는다 — 메인 1번 그 자체면 옆 칸과 같은 말이다.
+  const firstNote =
+    first && first.cycle !== reference?.cycle
+      ? `${name(first.cycle)} 사이클은 ${pct(first.coulombic_efficiency, 2)}%` +
+        (cyclePhase(phases, first.cycle) === 'formation' ? ' (화성)' : '')
+      : undefined
 
   return (
     <div>
@@ -24,6 +46,11 @@ export function ReportCard({ report }: { report: Report }) {
           state={report.state}
           confidence={report.state_confidence}
           cycle={report.in_progress_cycle}
+          cycleText={
+            report.in_progress_cycle != null
+              ? cycleOrdinal(phases, report.in_progress_cycle)
+              : undefined
+          }
         />
         <span className="badge plain">
           {report.planned_cycles
@@ -59,8 +86,9 @@ export function ReportCard({ report }: { report: Report }) {
       {!report.reference_available && report.retention_note ? (
         <div style={{ padding: '12px 16px 0' }}>
           <Alert kind="warn">
-            {report.reference_cycle_requested}번 사이클이 이 기록에 없어
-            {reference ? ` ${reference.cycle}번` : ''} 사이클을 기준으로 계산했습니다.
+            {cycleNameWithFile(phases, report.reference_cycle_requested)} 사이클이 이 기록에 없어
+            {reference ? ` ${cycleNameWithFile(phases, reference.cycle)}` : ''} 사이클을 기준으로
+            계산했습니다.
           </Alert>
         </div>
       ) : null}
@@ -74,8 +102,8 @@ export function ReportCard({ report }: { report: Report }) {
           note={
             reported
               ? running
-                ? `${reported.cycle}번 — ${report.in_progress_cycle}번이 진행 중이라 그 직전 값`
-                : `${reported.cycle}번 사이클`
+                ? `${name(reported.cycle)} — ${report.in_progress_cycle != null ? name(report.in_progress_cycle) : ''} 진행 중이라 그 직전 값`
+                : `${name(reported.cycle)} 사이클`
               : report.no_complete_reason === 'no_discharge'
                 ? '방전이 없어 사이클 용량이 없습니다'
                 : '완료된 사이클이 아직 없습니다'
@@ -85,18 +113,14 @@ export function ReportCard({ report }: { report: Report }) {
           label="용량 유지율"
           value={pct(report.retention_pct, 1)}
           unit="%"
-          note={report.retention_note ? ko.retentionNote(report.retention_note) : undefined}
+          note={report.retention_note ? ko.retentionNote(report.retention_note, said) : undefined}
           muted={report.retention_pct === null}
         />
         <Metric
-          label={`${reference?.cycle ?? report.reference_cycle_requested}번 사이클 쿨롱효율`}
+          label={`${name(reference?.cycle ?? report.reference_cycle_requested)} 사이클 쿨롱효율`}
           value={pct(reference?.coulombic_efficiency ?? null)}
           unit="%"
-          note={
-            report.first_cycle
-              ? `1번 사이클은 ${pct(report.first_cycle.coulombic_efficiency, 2)}% (formation)`
-              : undefined
-          }
+          note={firstNote}
           muted={!reference?.coulombic_efficiency}
         />
         <Metric
@@ -104,23 +128,23 @@ export function ReportCard({ report }: { report: Report }) {
           value={
             knee?.primary.detected
               ? knee.primary.onset_cycle != null
-                ? `${cycleNumber(knee.primary.onset_cycle)}→${cycleNumber(knee.primary.cycle)}`
-                : cycleNumber(knee.primary.cycle)
+                ? `${at(knee.primary.onset_cycle)}→${at(knee.primary.cycle)}`
+                : at(knee.primary.cycle)
               : knee?.primary.status === 'insufficient'
-                ? `${cycleNumber(knee.primary.candidate_cycle)}?`
+                ? `${at(knee.primary.candidate_cycle)}?`
                 : knee?.primary.status === 'indeterminate'
                   ? '판정 불가'
                   : '검출 안 됨'
           }
           unit={knee?.primary.detected ? '번째' : undefined}
-          note={knee ? ko.kneeReason(knee.primary.reason) : undefined}
+          note={knee ? ko.kneeReason(knee.primary.reason, said) : undefined}
           muted={!knee?.primary.detected}
         />
       </MetricBand>
 
       <MetricBand>
         <CapacityMetric
-          label={`기준 ${reference?.cycle ?? '—'}번 방전용량`}
+          label={`기준 ${reference ? name(reference.cycle) : '—'} 방전용량`}
           value={reference?.discharge_capacity}
           basis={report.basis}
           note={
@@ -140,16 +164,16 @@ export function ReportCard({ report }: { report: Report }) {
               : '—'
           }
           unit="%/cyc"
-          note={knee ? `${knee.search_start_cycle}번 사이클부터 계산` : undefined}
+          note={knee ? `${name(knee.search_start_cycle)} 사이클부터 계산` : undefined}
           muted={knee?.fade_rate_early_pct_per_cycle == null}
         />
         <Metric
           label="80% 도달"
           value={
             knee?.projected_cycle_at_80pct
-              ? cycleNumber(Math.round(knee.projected_cycle_at_80pct))
+              ? at(Math.round(knee.projected_cycle_at_80pct))
               : threshold?.detected
-                ? cycleNumber(threshold.cycle)
+                ? at(threshold.cycle)
                 : '—'
           }
           unit="번째"
@@ -185,7 +209,7 @@ export function ReportCard({ report }: { report: Report }) {
             <li key={index}>
               <span className="tag">{ko.signal(item.signal)}</span>
               <span>
-                {ko.evidence(item.detail)}
+                {ko.evidence(item.detail, said)}
                 <span className="arrow"> → {ko.stateTarget(item.points_to)}</span>
               </span>
             </li>
@@ -202,35 +226,37 @@ export function ReportCard({ report }: { report: Report }) {
  * rebuilding it here from the parts is more reliable than translating a
  * compound sentence, and stays correct as new fields appear. */
 function summarize(report: Report): string {
+  const phases = report.phases
+  const name = (cycle: number) => cycleName(phases, cycle)
   const parts: string[] = []
   if (report.state === 'running') {
     parts.push(
       report.in_progress_cycle
-        ? `구동 중 · ${report.in_progress_cycle}번 사이클 진행`
+        ? `구동 중 · ${name(report.in_progress_cycle)} 사이클 진행`
         : '구동 중',
     )
   } else if (report.state === 'finished') {
     parts.push(
       report.in_progress_cycle
-        ? `구동 중 아님 · 기록이 ${report.in_progress_cycle}번 사이클 도중에 끝남 (완료 ${report.cycles_complete})`
+        ? `구동 중 아님 · 기록이 ${name(report.in_progress_cycle)} 사이클 도중에 끝남 (완료 ${report.cycles_complete})`
         : `${report.cycles_complete} 사이클 후 종료`,
     )
   } else {
     parts.push(`${report.cycles_complete} 사이클 기록 · 상태 불명`)
   }
   if (report.reported) {
-    parts.push(`${report.reported.cycle}번 방전 ${num(report.reported.discharge_capacity_mah)} mAh`)
+    parts.push(`${name(report.reported.cycle)} 방전 ${num(report.reported.discharge_capacity_mah)} mAh`)
   }
   if (report.retention_pct !== null) parts.push(`유지율 ${pct(report.retention_pct, 1)}%`)
   if (report.reference?.coulombic_efficiency) {
-    parts.push(`${report.reference.cycle}번 CE ${pct(report.reference.coulombic_efficiency)}%`)
+    parts.push(`${name(report.reference.cycle)} CE ${pct(report.reference.coulombic_efficiency)}%`)
   }
   if (report.knee?.primary.detected && report.knee.primary.cycle !== null) {
     const onset = report.knee.primary.onset_cycle
     parts.push(
       onset != null
-        ? `급감 ${Math.round(onset)}→${Math.round(report.knee.primary.cycle)}번`
-        : `급감 ${Math.round(report.knee.primary.cycle)}번`,
+        ? `급감 ${Math.round(cycleAxis(phases, onset))}→${Math.round(cycleAxis(phases, report.knee.primary.cycle))}번`
+        : `급감 ${Math.round(cycleAxis(phases, report.knee.primary.cycle))}번`,
     )
   }
   return parts.join(' · ')
@@ -258,6 +284,8 @@ interface Measured {
 export function kneeEvidence(
   detail: Record<string, number>,
   thresholds: Record<string, number> = {},
+  /** 사이클 위치를 글자로 — 화면은 메인 번호로 넘긴다 (ADR 0049).  기본은 파일 번호. */
+  at: (cycle: number) => string = (cycle) => num(cycle, 0),
 ): Measured[] {
   const has = (key: string) => typeof detail[key] === 'number'
   const rows: Measured[] = []
@@ -293,7 +321,7 @@ export function kneeEvidence(
   }
   if (has('first_cycle_below')) {
     rows.push({
-      label: '처음 내려간 사이클', value: `${num(detail.first_cycle_below, 0)}번`,
+      label: '처음 내려간 사이클', value: `${at(detail.first_cycle_below as number)}번`,
     })
   }
 
@@ -334,13 +362,13 @@ export function kneeEvidence(
   }
 
   if (has('knee_onset')) {
-    rows.push({ label: '이탈 시작(onset)', value: `${num(detail.knee_onset, 0)}번` })
+    rows.push({ label: '이탈 시작(onset)', value: `${at(detail.knee_onset as number)}번` })
   }
   if (has('breakpoint')) {
-    rows.push({ label: '전환 지점', value: `${num(detail.breakpoint, 0)}번` })
+    rows.push({ label: '전환 지점', value: `${at(detail.breakpoint as number)}번` })
   }
   if (has('second_transition')) {
-    rows.push({ label: '두 번째 전환', value: `${num(detail.second_transition, 0)}번` })
+    rows.push({ label: '두 번째 전환', value: `${at(detail.second_transition as number)}번` })
   }
   push('slope_before', '앞 기울기', 4, ' %/cycle')
   push('slope_after', '뒤 기울기', 4, ' %/cycle')
@@ -397,7 +425,12 @@ export function KneeDetail({
   // 있으니 다섯 기준을 훑을 때 눈이 따라다니지 않아도 된다.
   const shownMethod = hovered ?? selected
   const shown = knee.results.find((result) => result.method === shownMethod)
-  const shownEvidence = shown ? kneeEvidence(shown.detail, knee.thresholds ?? {}) : []
+  const phases = report.phases
+  const at = (cycle: number | null | undefined) => axisNumber(phases, cycle)
+  const said = cycleText(phases)
+  const shownEvidence = shown
+    ? kneeEvidence(shown.detail, knee.thresholds ?? {}, (cycle) => at(Math.round(cycle)))
+    : []
 
   return (
     <div className="col" style={{ gap: 8 }}>
@@ -436,17 +469,17 @@ export function KneeDetail({
                       쓰면, 일찍 뽑은 셀이 안 꺾인 셀과 똑같아 보인다. */}
                   {result.detected
                     ? result.onset_cycle != null
-                      ? `${cycleNumber(result.onset_cycle)}→${cycleNumber(result.cycle)}번`
-                      : `${cycleNumber(result.cycle)}번`
+                      ? `${at(result.onset_cycle)}→${at(result.cycle)}번`
+                      : `${at(result.cycle)}번`
                     : result.status === 'insufficient' && result.candidate_cycle !== null
-                      ? `${cycleNumber(result.candidate_cycle)}번?`
+                      ? `${at(result.candidate_cycle)}번?`
                       : result.status === 'indeterminate'
                         ? '판정 불가'
                         : '—'}
                 </span>
               </span>
               <span className="why">{METHOD_HINTS[result.method]}</span>
-              <span className="why">{ko.kneeReason(result.reason)}</span>
+              <span className="why">{ko.kneeReason(result.reason, said)}</span>
             </button>
           )
         })}
@@ -460,7 +493,7 @@ export function KneeDetail({
             <strong className="tiny">
               {METHOD_LABELS[shown.method] ?? shown.method}
             </strong>
-            <span className="tiny faint">{ko.kneeReason(shown.reason)}</span>
+            <span className="tiny faint">{ko.kneeReason(shown.reason, said)}</span>
           </div>
           <table>
             <tbody>
@@ -477,9 +510,9 @@ export function KneeDetail({
       ) : null}
 
       <div className="tiny faint">
-        기준 사이클 {knee.reference_cycle}번 ({num(knee.reference_capacity_mah)} mAh
+        기준 {cycleNameWithFile(phases, knee.reference_cycle)} ({num(knee.reference_capacity_mah)} mAh
         {report.basis !== 'mAh' ? ` · 표시는 ${basisUnit(report.basis)}` : ''}) · 탐색 시작{' '}
-        {knee.search_start_cycle}번 · 표본 {knee.n_points} 사이클
+        {cycleName(phases, knee.search_start_cycle)} · 표본 {knee.n_points} 사이클
       </div>
     </div>
   )

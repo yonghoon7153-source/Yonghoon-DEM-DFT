@@ -106,10 +106,13 @@ export function StateBadge({
   state,
   confidence,
   cycle,
+  cycleText,
 }: {
   state: CellState
   confidence?: string
   cycle?: number | null
+  /** 진행 중인 사이클을 화면 번호로 ('98번째', 'F2') — 주면 `cycle` 대신 쓴다 (ADR 0049). */
+  cycleText?: string
 }) {
   return (
     <span
@@ -118,7 +121,7 @@ export function StateBadge({
     >
       {state === 'running' ? <span className="pulse" /> : null}
       {STATE_TEXT[state]}
-      {state === 'running' && cycle ? ` · ${cycle}번째 진행` : ''}
+      {state === 'running' && cycle ? ` · ${cycleText ?? `${cycle}번째`} 진행` : ''}
     </span>
   )
 }

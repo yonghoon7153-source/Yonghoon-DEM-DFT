@@ -18,6 +18,7 @@ import { Plot, PlotLegend, type PlotSeries } from '../components/Plot'
 import { Sparkline } from '../components/Sparkline'
 import { Alert, Card, Empty, StateBadge, TableSkeleton } from '../components/ui'
 import { api } from '../lib/api'
+import { axisNumber, cycleAxis, cycleLabel, cycleNameWithFile, cycleOrdinal } from '../lib/cycleplan'
 import { basisUnit, num, pct, seriesColor } from '../lib/format'
 import { useAsync, useStickyState } from '../lib/hooks'
 import type { Basis, CellState, DashboardRow } from '../lib/types'
@@ -123,10 +124,13 @@ export function Dashboard() {
           // cycles 3, 4, 100 at 3, 51.5, 100, which bends the fade curve and
           // moves the knee marker onto a cycle that was never measured.
           const step = row.trend.length > 1 ? (last - first) / (row.trend.length - 1) : 1
-          const x =
+          const files =
             row.trend_cycles?.length === row.trend.length
               ? row.trend_cycles
               : row.trend.map((_, i) => first + i * step)
+          // 메인 번호로 겹친다 (ADR 0049).  셀마다 화성 길이가 다르면 파일
+          // 번호로는 같은 x 가 다른 시점이다 — 휴지로 시작한 셀만 한 칸 밀린다.
+          const x = files.map((cycle) => cycleAxis(row.phases, cycle))
           return {
             label: row.sample_name,
             x,
@@ -174,8 +178,8 @@ export function Dashboard() {
           <h1>대시보드</h1>
           <div className="sub">
             구동 중인 셀은 진행 중인 사이클 <strong>직전</strong> 값을, 종료된 셀은 마지막
-            사이클 값을 보여 줍니다. 유지율과 초기 쿨롱효율은 각 셀의 기준 사이클(기본 3번)
-            대비입니다.
+            사이클 값을 보여 줍니다. 유지율과 초기 쿨롱효율은 각 셀의 메인 1번(기준 사이클)
+            대비이고, 사이클 번호는 화성(F1·F2 …)을 뺀 메인 번호입니다.
           </div>
         </div>
         <span className="spacer" />
@@ -278,7 +282,7 @@ export function Dashboard() {
           >
             <Plot
               series={overlay}
-              xLabel="사이클"
+              xLabel="사이클 (메인 번호)"
               yLabel="용량 유지율 (%)"
               height={260}
               yRange={span.range}
@@ -443,10 +447,21 @@ function DashboardTable({
                   state={row.state}
                   confidence={row.state_confidence}
                   cycle={row.in_progress_cycle}
+                  cycleText={
+                    row.in_progress_cycle != null
+                      ? cycleOrdinal(row.phases, row.in_progress_cycle)
+                      : undefined
+                  }
                 />
               </td>
-              <td>
-                {row.reported_cycle ?? '—'}
+              <td
+                title={
+                  row.reported_cycle != null
+                    ? `${cycleNameWithFile(row.phases, row.reported_cycle)} · 완료 ${row.cycles_complete} 사이클 (화성 포함)`
+                    : undefined
+                }
+              >
+                {row.reported_cycle != null ? cycleLabel(row.phases, row.reported_cycle) : '—'}
                 <span className="faint"> / {row.cycles_complete}</span>
               </td>
               <td style={{ fontWeight: 600 }}>
@@ -485,7 +500,7 @@ function DashboardTable({
                   onsetIndex={row.knee_onset_trend_index}
                   title={
                     row.trend.length
-                      ? `사이클 ${row.trend_first_cycle}–${row.trend_last_cycle} 유지율`
+                      ? `사이클 ${axisNumber(row.phases, row.trend_first_cycle)}–${axisNumber(row.phases, row.trend_last_cycle)} 유지율 (메인 번호)`
                       : '데이터 없음'
                   }
                 />
@@ -495,13 +510,21 @@ function DashboardTable({
                     머리말이 "급감 시작" 이면 화면이 거짓을 말한다. */}
                 {row.knee_cycle
                   ? row.knee_onset_cycle
-                    ? `${Math.round(row.knee_onset_cycle)}→${Math.round(row.knee_cycle)}`
-                    : Math.round(row.knee_cycle)
+                    ? `${Math.round(cycleAxis(row.phases, row.knee_onset_cycle))}→${Math.round(cycleAxis(row.phases, row.knee_cycle))}`
+                    : Math.round(cycleAxis(row.phases, row.knee_cycle))
                   : '—'}
               </td>
               <td>{pct(row.initial_coulombic_efficiency)}</td>
-              <td>
-                {row.reference_cycle ?? '—'}
+              <td
+                title={
+                  row.reference_cycle != null
+                    ? `유지율 분모 = ${cycleNameWithFile(row.phases, row.reference_cycle)}`
+                    : undefined
+                }
+              >
+                {/* 메인 1번의 **파일 번호**다 — 다른 칸이 모두 메인 번호로 말하므로,
+                    여기마저 "1" 이면 어느 사이클인지 알 길이 없다. */}
+                {row.reference_cycle != null ? `파일 ${row.reference_cycle}` : '—'}
                 {row.reference_cycle && !row.reference_available ? (
                   <span className="badge warn" style={{ marginLeft: 4 }} title="기준 사이클이 없어 대체했습니다">
                     대체

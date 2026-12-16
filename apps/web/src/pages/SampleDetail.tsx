@@ -18,11 +18,20 @@ import { KneeDetail, ReportCard } from '../components/ReportCard'
 import { Alert, Card, Empty, Field, KeyValues, Spinner, TableSkeleton } from '../components/ui'
 import { By } from '../components/WhoAmI'
 import { api } from '../lib/api'
+import {
+  cycleAxis,
+  cycleName,
+  cycleNameWithFile,
+  describeAxis,
+  formatCycleLabels,
+  phaseLine,
+  renumbers,
+} from '../lib/cycleplan'
 import { copyText, cycleAndEfficiencyTsv, dischargeTsv, dqdvTsv, dvdqTsv, efficiencyTsv, onlyCycles, profileTsv, skippedForCopy } from '../lib/origin'
 import { basisAxis, basisUnit, bytes, dateTime, num, seriesColor, spread } from '../lib/format'
 import { useAsync, useStickyState } from '../lib/hooks'
 import { ko } from '../lib/i18n'
-import type { Basis, Run, Sample, Smoother } from '../lib/types'
+import type { Basis, Cycle, Run, Sample, Smoother } from '../lib/types'
 
 type LifeMetric = 'discharge' | 'efficiency' | 'retention' | 'hysteresis'
 
@@ -120,6 +129,11 @@ export function SampleDetail() {
                              { live: true })
 
   const cycles = useMemo(() => cycleState.data?.cycles ?? [], [cycleState.data])
+  // 메인 1번과 그 앞 (ADR 0049).  사이클 표의 것을 먼저 쓴다 — 모든 사이클로
+  // 판정한 것이고, 그래프의 점과 knee 세로선이 같은 판정으로 놓여야 한다.
+  const phases = cycleState.data?.phases ?? sample?.phases ?? null
+  /** 복사 블록의 첫 열 — 그래프와 같은 메인 번호.  붙여 넣은 그림이 여기 그림과 같아야 한다. */
+  const plotX = (cycle: Cycle) => cycleAxis(phases, cycle.cycle)
   //: 표에 없는 사이클들 — 잘렸거나 한쪽 브랜치가 없어서 지표를 못 내는 것들.
   //  곡선은 실측이므로 그릴 수는 있다.  기본은 끔: 완료 사이클들 사이에 잘린
   //  곡선이 아무 표시 없이 끼면 셀이 갑자기 용량을 잃은 것처럼 보인다.
@@ -208,7 +222,7 @@ export function SampleDetail() {
       // 잘린 방전 곡선이 실선으로 옆에 서면 용량이 떨어진 것으로 읽힌다.
       const partial = item.complete === false
       const label =
-        `${item.cycle}번 ${item.branch === 'charge' ? '충전' : '방전'}` +
+        `${cycleName(phases, item.cycle)} ${item.branch === 'charge' ? '충전' : '방전'}` +
         (partial ? ` (${ko.partialReason(item.incomplete_reason ?? '')})` : '')
       return {
         label,
@@ -223,7 +237,7 @@ export function SampleDetail() {
         hidden: hidden.includes(label),
       }
     })
-  }, [profileState.data, hidden, selected.length])
+  }, [profileState.data, hidden, selected.length, phases])
 
   const dqdvSeries: PlotSeries[] = useMemo(() => {
     if (!selected.length) return []
@@ -232,7 +246,7 @@ export function SampleDetail() {
     const series = (dqdvState.data?.series ?? []).filter((item) => item.points > 0)
     const cycleOrder = [...new Set(series.map((s) => s.cycle))]
     return series.map((item) => {
-      const label = `${item.cycle}번 ${item.branch === 'charge' ? '충전' : '방전'}`
+      const label = `${cycleName(phases, item.cycle)} ${item.branch === 'charge' ? '충전' : '방전'}`
       return {
         label,
         x: item.voltage,
@@ -242,14 +256,14 @@ export function SampleDetail() {
         hidden: hidden.includes(label),
       }
     })
-  }, [dqdvState.data, hidden, selected.length])
+  }, [dqdvState.data, hidden, selected.length, phases])
 
   const dvdqSeries: PlotSeries[] = useMemo(() => {
     if (!selected.length) return []
     const series = (dvdqState.data?.series ?? []).filter((item) => item.points > 0)
     const cycleOrder = [...new Set(series.map((s) => s.cycle))]
     return series.map((item) => {
-      const label = `${item.cycle}번 ${item.branch === 'charge' ? '충전' : '방전'}`
+      const label = `${cycleName(phases, item.cycle)} ${item.branch === 'charge' ? '충전' : '방전'}`
       return {
         label,
         x: item.capacity,
@@ -259,7 +273,7 @@ export function SampleDetail() {
         hidden: hidden.includes(label),
       }
     })
-  }, [dvdqState.data, hidden, selected.length])
+  }, [dvdqState.data, hidden, selected.length, phases])
 
   /** 지금 모드가 보고 있는 요청.  로딩과 오류를 세 번 쓰지 않는다. */
   const curve = mode === 'dqdv' ? dqdvState : mode === 'dvdq' ? dvdqState : profileState
@@ -330,8 +344,10 @@ export function SampleDetail() {
           return cycle.voltage_hysteresis
       }
     }
+    // 가로축은 메인 번호다 (ADR 0049) — 화성은 0 이하에 놓인다.  숨기지 않는다:
+    // 화성 용량도 실측이고, 숨기면 "왜 1번 앞이 비었나" 를 물을 곳이 없다.
     const points = complete
-      .map((cycle) => ({ x: cycle.cycle, y: pick(cycle) }))
+      .map((cycle) => ({ x: cycleAxis(phases, cycle.cycle), y: pick(cycle) }))
       .filter((p): p is { x: number; y: number } => p.y !== null)
     return [
       {
@@ -343,7 +359,7 @@ export function SampleDetail() {
         width: 1.8,
       },
     ]
-  }, [cycles, lifeMetric])
+  }, [cycles, lifeMetric, phases])
 
   // The reference cycle is the denominator of retention, initial CE and the
   // knee search, so it is typed into local state and committed once — a PATCH
@@ -374,27 +390,31 @@ export function SampleDetail() {
     if (result.detected && result.cycle !== null) {
       // DBW 는 한 사건의 앞끝과 뒷끝을 함께 준다 (ADR 0021): 이탈이 시작되는
       // onset 은 흐린 선, 급감이 자리 잡는 point 는 진한 선.
-      if (result.onset_cycle != null) {
+      // 서버는 파일 번호로 말하고 그래프는 메인 번호로 그린다 — 점과 같은 판정으로 옮긴다.
+      const onset = result.onset_cycle != null ? cycleAxis(phases, result.onset_cycle) : null
+      const point = cycleAxis(phases, result.cycle)
+      if (onset !== null) {
         return [
-          { x: result.onset_cycle, label: `이탈 ${Math.round(result.onset_cycle)}`, tentative: true },
-          { x: result.cycle, label: `급감 ${Math.round(result.cycle)}` },
+          { x: onset, label: `이탈 ${Math.round(onset)}`, tentative: true },
+          { x: point, label: `급감 ${Math.round(point)}` },
         ]
       }
-      return [{ x: result.cycle, label: `급감 ${Math.round(result.cycle)}` }]
+      return [{ x: point, label: `급감 ${Math.round(point)}` }]
     }
     // 확정이 아니어도 짚은 곳은 그린다 — 흐리게, 물음표를 달아서.  아무것도 안
     // 그리면 "안 꺾였다" 와 "아직 확인할 데이터가 없다" 가 같은 그림이 된다.
     if (result.status === 'insufficient' && result.candidate_cycle !== null) {
+      const candidate = cycleAxis(phases, result.candidate_cycle)
       return [
         {
-          x: result.candidate_cycle,
-          label: `급감? ${Math.round(result.candidate_cycle)}`,
+          x: candidate,
+          label: `급감? ${Math.round(candidate)}`,
           tentative: true,
         },
       ]
     }
     return []
-  }, [reportState.data, kneeMethod])
+  }, [reportState.data, kneeMethod, phases])
 
   if (sampleState.loading && !sample) {
     return (
@@ -440,7 +460,7 @@ export function SampleDetail() {
     if (!refDirty) return
     const value = Number(refDraft)
     if (!Number.isFinite(value) || value < 1) {
-      setSettingsError('기준 사이클은 1 이상이어야 합니다.')
+      setSettingsError('메인 1번(기준 사이클)은 파일 번호 1 이상이어야 합니다.')
       setRefDraft(String(referenceCycle ?? sample.reference_cycle))
       setRefDirty(false)
       return
@@ -456,6 +476,18 @@ export function SampleDetail() {
       setSettingsError(cause instanceof Error ? cause.message : String(cause))
       setRefDraft(String(referenceCycle ?? sample.reference_cycle))
       setRefDirty(false)
+    }
+  }
+
+  /** 사람이 고정한 메인 1번을 풀고 자동 판정으로 돌린다 (ADR 0049).
+   *  고정만 하고 풀 길이 없으면, 한 번 잘못 친 값이 그 셀에 영원히 남는다. */
+  const unlockReference = async () => {
+    try {
+      setSettingsError(null)
+      setOverride(await api.updateSample(sample.id, { clear: ['reference_cycle'] }))
+      setRefDirty(false)
+    } catch (cause) {
+      setSettingsError(cause instanceof Error ? cause.message : String(cause))
     }
   }
 
@@ -496,12 +528,18 @@ export function SampleDetail() {
     <Card title="분석 설정" padSmall>
       <div className="col" style={{ gap: 9 }}>
         {settingsError ? <Alert kind="error">{settingsError}</Alert> : null}
+        {/* 유지율의 분모를 정하는 칸이다 (ADR 0049 §5).  "고정돼서 못 바꾼다" 는
+            제보는 칸이 없어서가 아니라, 무엇이 왜 기준인지가 안 보여서 나왔다 —
+            그래서 판정의 이유를 칸에 붙인다. */}
         <Field
-          label="기준 사이클"
+          label="메인 1번 (기준 사이클)"
           hint={
-            referenceReason === 'formationless'
-              ? 'formation 이 없는 스케줄이라 1번에 앵커합니다 · 입력하면 고정'
-              : '유지율·초기 CE·knee 탐색 기준 · Enter 로 적용'
+            (phases
+              ? phaseLine(phases)
+              : referenceReason === 'formationless'
+                // 판정을 안 보내는 옛 서버 — 이유만이라도 말한다.
+                ? 'formation 이 없는 스케줄이라 1번에 앵커합니다'
+                : '유지율·초기 CE·knee 탐색의 기준') + ' · 파일 번호로 입력, Enter 로 적용'
           }
         >
           <input
@@ -518,6 +556,14 @@ export function SampleDetail() {
             }}
           />
         </Field>
+        {referenceReason === 'user' ? (
+          <div className="row tiny" style={{ gap: 8 }}>
+            <span className="faint">직접 정한 값으로 고정돼 있습니다</span>
+            <button type="button" className="sm" onClick={() => void unlockReference()}>
+              자동 판정으로
+            </button>
+          </div>
+        ) : null}
         <Field label="상태 판정" hint="자동은 파일 근거로 판정">
           <select
             value={sample.declared_state}
@@ -680,7 +726,7 @@ export function SampleDetail() {
                 aria-pressed={cycleScope === 'picked'}
                 className={cycleScope === 'picked' ? 'on' : undefined}
                 title={selected.length
-                  ? `위에서 고른 ${selected.length}개만 담습니다 (${selected.join(', ')})`
+                  ? `위에서 고른 ${selected.length}개만 담습니다 (${formatCycleLabels(selected, phases)})`
                   : '고른 사이클이 없습니다'}
                 onClick={() => setCycleScope('picked')}
               >
@@ -692,7 +738,7 @@ export function SampleDetail() {
               className="link-btn"
               aria-label={copied === '사이클' ? '사이클 복사됨' : '사이클 복사'}
               title={`사이클별 방전용량 (${scopeNote}) · ${basisUnit(cycleState.data?.basis ?? basis)}`}
-              onClick={() => void copyBlock('사이클', dischargeTsv(copyCycles))}
+              onClick={() => void copyBlock('사이클', dischargeTsv(copyCycles, plotX))}
             >
               {copied === '사이클' ? '복사됨 ✓' : '사이클'}
             </button>
@@ -701,7 +747,7 @@ export function SampleDetail() {
               className="link-btn"
               aria-label={copied === '쿨롱효율' ? '쿨롱효율 복사됨' : '쿨롱효율 복사'}
               title={`사이클별 쿨롱효율 (%) · ${scopeNote}`}
-              onClick={() => void copyBlock('쿨롱효율', efficiencyTsv(copyCycles))}
+              onClick={() => void copyBlock('쿨롱효율', efficiencyTsv(copyCycles, plotX))}
             >
               {copied === '쿨롱효율' ? '복사됨 ✓' : '쿨롱효율'}
             </button>
@@ -710,7 +756,7 @@ export function SampleDetail() {
               className="link-btn"
               aria-label={copied === '사이클+쿨롱' ? '사이클과 쿨롱효율 복사됨' : '사이클과 쿨롱효율 복사'}
               title={`한 번에 세 열 — 사이클 · 방전용량(${basisUnit(cycleState.data?.basis ?? basis)}) · 쿨롱효율(%) · ${scopeNote}`}
-              onClick={() => void copyBlock('사이클+쿨롱', cycleAndEfficiencyTsv(copyCycles))}
+              onClick={() => void copyBlock('사이클+쿨롱', cycleAndEfficiencyTsv(copyCycles, plotX))}
             >
               {copied === '사이클+쿨롱' ? '복사됨 ✓' : '사이클+쿨롱'}
             </button>
@@ -816,6 +862,7 @@ export function SampleDetail() {
                   onChange={setChosen}
                   basis={cycleState.data?.basis ?? basis}
                   partial={includePartial ? partialCycles : []}
+                  phases={phases}
                 />
                 {/* 누른 자리에도 표시를 둔다.  그림 위의 것은 스크롤을 내려야
                     보이는데, `전체` 를 누른 손은 아직 여기 있다. */}
@@ -842,7 +889,7 @@ export function SampleDetail() {
                   <span className="tiny faint">
                     {partialCycles
                       .slice(0, 4)
-                      .map((item) => `${item.cycle}번 ${ko.partialReason(item.reason)}`)
+                      .map((item) => `${cycleName(phases, item.cycle)} ${ko.partialReason(item.reason)}`)
                       .join(' · ')}
                     {partialCycles.length > 4 ? ` 외 ${partialCycles.length - 4}개` : ''}
                     {' — 곡선은 실측이지만 사이클 용량은 나오지 않습니다'}
@@ -1036,7 +1083,8 @@ export function SampleDetail() {
             >
               <Plot
                 series={lifeSeries}
-                xLabel="사이클"
+                xLabel={renumbers(phases) ? '사이클 (메인 번호 · 화성은 0 이하)' : '사이클'}
+                describeX={(x) => describeAxis(phases, x)}
                 yLabel={lifeYLabel}
                 height={280}
                 markers={kneeMarkers}
@@ -1084,13 +1132,22 @@ export function SampleDetail() {
                 <TableSkeleton rows={6} columns={9} />
               ) : cycles.length ? (
                 <>
+                  {/* 어디부터가 메인이고 왜 그런지, 바꾸는 곳은 어디인지 — 표 머리에 한 줄
+                      (ADR 0049 §5).  유지율을 읽는 자리에 이 줄이 없어서 "기준이 고정돼
+                      있다" 로 읽혔다. */}
+                  {phases ? (
+                    <div className="tiny dim" style={{ padding: '0 0 8px' }}>
+                      {phaseLine(phases)} · 바꾸려면 위 '분석 설정'의 메인 1번 칸
+                    </div>
+                  ) : null}
                   {cycleState.data?.reference_available === false ? (
                     <div style={{ padding: '0 0 10px' }}>
                       <Alert kind="warn">
                         {cycleState.data.retention_note
                           ? ko.cellNote(cycleState.data.retention_note)
-                          : `기준 사이클 ${cycleState.data.reference_cycle} 번이 없어 ` +
-                            `${cycleState.data.reference_cycle_used} 번을 기준으로 삼았습니다.`}
+                          : `메인 1번 ${cycleNameWithFile(phases, cycleState.data.reference_cycle ?? 0)}이 ` +
+                            `이 기록에 없어 ${cycleNameWithFile(phases, cycleState.data.reference_cycle_used ?? 0)}을 ` +
+                            '기준으로 삼았습니다.'}
                       </Alert>
                     </div>
                   ) : null}

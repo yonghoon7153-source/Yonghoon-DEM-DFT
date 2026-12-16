@@ -7,7 +7,26 @@
  * recognised — an untranslated sentence is far better than a missing one.
  */
 
-type Rule = [RegExp, (match: RegExpMatchArray) => string]
+/** 서버 문장 속 사이클 번호 하나를 화면 이름으로 — '98번', 'F1'.
+ *
+ *  서버는 사이클을 파일 번호로 말하고, 셀 화면은 메인 번호로 읽는다
+ *  (ADR 0049).  번역은 번호가 들어갈 자리만 안다 — 어떻게 부를지는 부르는
+ *  쪽이 넘긴다 (`cycleText` in cycleplan.ts).  안 넘기면 숫자에 '번' 만
+ *  붙인다.  사이클 수·기울기·% 는 번호가 아니라서 이것을 거치지 않는다. */
+export type CycleText = (raw: string) => string
+
+const asFiled: CycleText = (raw) => `${raw}번`
+
+/** 'a–b번' — 둘 다 'N번' 이면 앞의 '번' 은 뗀다. */
+function span(cycle: CycleText, a: string, b: string, dash = '–'): string {
+  const from = cycle(a)
+  const to = cycle(b)
+  return from.endsWith('번') && to.endsWith('번')
+    ? `${from.slice(0, -1)}${dash}${to}`
+    : `${from}${dash}${to}`
+}
+
+type Rule = [RegExp, (match: RegExpMatchArray, cycle: CycleText) => string]
 
 const KNEE_REASONS: Rule[] = [
   // 기준끼리 갈렸다는 꼬리표는 문장 뒤에 붙는다 — 앞부분을 먼저 번역하고
@@ -15,18 +34,18 @@ const KNEE_REASONS: Rule[] = [
   // 통째로 영어로 나간다.
   [
     /^(.*); another criterion puts it at cycle ([\d.]+)$/,
-    (m) => `${apply(KNEE_REASONS, m[1]!)} · 다른 기준은 ${m[2]}번을 짚습니다`,
+    (m, c) => `${apply(KNEE_REASONS, m[1]!, c)} · 다른 기준은 ${c(m[2]!)}을 짚습니다`,
   ],
   // 블록을 빼고 다시 얻은 이유에 붙는 꼬리표.  앞 문장을 먼저 번역하고 다시
   // 붙이지 않으면 한국어 패널의 한 줄이 통째로 영어로 남는다.
   [
     /^(.*); cycles ([\d.]+)-([\d.]+) were measured differently and were left out$/,
-    (m) =>
-      `${apply(KNEE_REASONS, m[1]!)} · ${m[2]}–${m[3]}번은 측정 조건이 달라 뺐습니다`,
+    (m, c) =>
+      `${apply(KNEE_REASONS, m[1]!, c)} · ${span(c, m[2]!, m[3]!)}은 측정 조건이 달라 뺐습니다`,
   ],
   [
     /^retention crossed (\S+)% at cycle ([\d.]+)$/,
-    (m) => `유지율이 ${m[2]}번 사이클에서 ${m[1]}% 를 통과했습니다`,
+    (m, c) => `유지율이 ${c(m[2]!)} 사이클에서 ${m[1]}% 를 통과했습니다`,
   ],
   [
     /^capacity never fell below (\S+)% \(lowest ([\d.]+)%\)$/,
@@ -34,11 +53,11 @@ const KNEE_REASONS: Rule[] = [
   ],
   [
     /^fade rate steepens ([\d.]+)x at cycle ([\d.]+) \(([-\d.]+) -> ([-\d.]+) %\/cycle\)$/,
-    (m) => `${m[2]}번 사이클에서 열화율이 ${m[1]}배로 급해집니다 (${m[3]} → ${m[4]} %/cycle)`,
+    (m, c) => `${c(m[2]!)} 사이클에서 열화율이 ${m[1]}배로 급해집니다 (${m[3]} → ${m[4]} %/cycle)`,
   ],
   [
     /^fade rate reached (\S+)x the early-life rate \(([-\d.]+) vs ([-\d.]+) %\/cycle\) at cycle ([\d.]+)$/,
-    (m) => `${m[4]}번 사이클에서 열화율이 초기의 ${m[1]}배에 도달했습니다 (${m[2]} vs ${m[3]} %/cycle)`,
+    (m, c) => `${c(m[4]!)} 사이클에서 열화율이 초기의 ${m[1]}배에 도달했습니다 (${m[2]} vs ${m[3]} %/cycle)`,
   ],
   [
     /^fade rate never reached (\S+)x the early-life rate$/,
@@ -50,23 +69,23 @@ const KNEE_REASONS: Rule[] = [
   ],
   [
     /^fade steepens at cycle ([\d.]+) \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\) and eases off again from cycle ([\d.]+) \(([-+\d.]+) %\/cycle\)$/,
-    (m) =>
-      `${m[1]}번 사이클에서 열화가 급해졌다가 (${m[2]} → ${m[3]} %/cycle) ` +
-      `${m[4]}번부터 다시 완만해집니다 (${m[5]} %/cycle)`,
+    (m, c) =>
+      `${c(m[1]!)} 사이클에서 열화가 급해졌다가 (${m[2]} → ${m[3]} %/cycle) ` +
+      `${c(m[4]!)}부터 다시 완만해집니다 (${m[5]} %/cycle)`,
   ],
   [
     /^fade begins at cycle ([\d.]+) \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) => `${m[1]}번 사이클에서 열화가 시작됩니다 (${m[2]} → ${m[3]} %/cycle)`,
+    (m, c) => `${c(m[1]!)} 사이클에서 열화가 시작됩니다 (${m[2]} → ${m[3]} %/cycle)`,
   ],
   [
     /^only ([\d.]+)% is lost after cycle ([\d.]+) \(needs ([\d.]+)%\), and a line bent there fits no better than a straight one$/,
-    (m) =>
-      `${m[2]}번 이후로 잃는 것이 ${m[1]}% 뿐이고 (${m[3]}% 이상 필요), ` +
+    (m, c) =>
+      `${c(m[2]!)} 이후로 잃는 것이 ${m[1]}% 뿐이고 (${m[3]}% 이상 필요), ` +
       `거기서 꺾은 선이 곧은 선보다 잘 맞지도 않습니다`,
   ],
   [
     /^only ([\d.]+)% is lost after cycle ([\d.]+) \(needs ([\d.]+)%\)$/,
-    (m) => `${m[2]}번 이후로 잃는 것이 ${m[1]}% 뿐입니다 (${m[3]}% 이상이어야 knee 로 인정)`,
+    (m, c) => `${c(m[2]!)} 이후로 잃는 것이 ${m[1]}% 뿐입니다 (${m[3]}% 이상이어야 knee 로 인정)`,
   ],
   [
     /^the rate does steepen, but only ([\d.]+)% is lost afterwards \(needs ([\d.]+)%\)$/,
@@ -74,7 +93,7 @@ const KNEE_REASONS: Rule[] = [
   ],
   [
     /^curvature peaks at cycle ([\d.]+) but only ([\d.]+)% is lost afterwards \(needs ([\d.]+)%\)$/,
-    (m) => `${m[1]}번에서 곡률이 가장 크지만 그 뒤로 잃는 것이 ${m[2]}% 뿐입니다 (${m[3]}% 이상 필요)`,
+    (m, c) => `${c(m[1]!)}에서 곡률이 가장 크지만 그 뒤로 잃는 것이 ${m[2]}% 뿐입니다 (${m[3]}% 이상 필요)`,
   ],
   [
     /^a bent line fits no better than a straight one$/,
@@ -82,11 +101,11 @@ const KNEE_REASONS: Rule[] = [
   ],
   [
     /^the rate steepens around cycle ([\d.]+), but a line bent there fits no better than a straight one$/,
-    (m) => `${m[1]}번 부근에서 열화율이 급해지지만, 거기서 꺾은 선이 곧은 선보다 잘 맞지 않습니다`,
+    (m, c) => `${c(m[1]!)} 부근에서 열화율이 급해지지만, 거기서 꺾은 선이 곧은 선보다 잘 맞지 않습니다`,
   ],
   [
     /^curvature peaks at cycle ([\d.]+), but a line bent there fits no better than a straight one$/,
-    (m) => `${m[1]}번에서 곡률이 가장 크지만, 거기서 꺾은 선이 곧은 선보다 잘 맞지 않습니다`,
+    (m, c) => `${c(m[1]!)}에서 곡률이 가장 크지만, 거기서 꺾은 선이 곧은 선보다 잘 맞지 않습니다`,
   ],
   [
     /^neither of the two best break points accelerates the fade$/,
@@ -99,38 +118,38 @@ const KNEE_REASONS: Rule[] = [
   [/^no three-line break point fits$/, () => '세 직선으로도 맞는 절점이 없습니다'],
   [
     /^cycles ([\d.]+)-([\d.]+) sat ([\d.]+)% below the trend and rejoined it -- a change in how the cell was measured, not degradation$/,
-    (m) =>
-      `${m[1]}~${m[2]}번이 추세보다 ${m[3]}% 아래 있다가 다시 붙었습니다 — ` +
+    (m, c) =>
+      `${span(c, m[1]!, m[2]!, '~')}이 추세보다 ${m[3]}% 아래 있다가 다시 붙었습니다 — ` +
       `측정 조건이 바뀌었다 돌아온 것이지 열화가 아닙니다`,
   ],
   [
     /^fade steepens at cycle ([\d.]+) \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) => `${m[1]}번 사이클에서 열화가 급해집니다 (${m[2]} → ${m[3]} %/cycle)`,
+    (m, c) => `${c(m[1]!)} 사이클에서 열화가 급해집니다 (${m[2]} → ${m[3]} %/cycle)`,
   ],
   [
     /^cycle ([\d.]+) bends, but only (\d+) cycles follow it and ([\d.]+)% has been lost so far -- at this rate the ([\d.]+)% that makes it a knee needs about (\d+)$/,
-    (m) =>
-      `${m[1]}번에서 꺾이지만 그 뒤가 ${m[2]} 사이클뿐이고 아직 ${m[3]}% 를 잃었습니다 — ` +
+    (m, c) =>
+      `${c(m[1]!)}에서 꺾이지만 그 뒤가 ${m[2]} 사이클뿐이고 아직 ${m[3]}% 를 잃었습니다 — ` +
       `이 속도라면 knee 로 인정하는 ${m[4]}% 까지 ${m[5]} 사이클쯤 더 필요합니다`,
   ],
   [
     /^fell below (\S+)% at cycle ([\d.]+), the last cycle in the record -- nothing follows to confirm it$/,
-    (m) => `기록의 마지막 사이클인 ${m[2]}번에서 ${m[1]}% 아래로 내려갔습니다 — 확인할 뒤가 없습니다`,
+    (m, c) => `기록의 마지막 사이클인 ${c(m[2]!)}에서 ${m[1]}% 아래로 내려갔습니다 — 확인할 뒤가 없습니다`,
   ],
   [
     /^no usable cycle at or after cycle (\d+); the record ends at cycle (\d+)$/,
-    (m) => `${m[1]}번 이후로 쓸 수 있는 사이클이 없습니다 (기록은 ${m[2]}번에서 끝납니다)`,
+    (m, c) => `${c(m[1]!)} 이후로 쓸 수 있는 사이클이 없습니다 (기록은 ${c(m[2]!)}에서 끝납니다)`,
   ],
-  [/^maximum curvature at cycle ([\d.]+)$/, (m) => `${m[1]}번 사이클에서 곡률이 가장 큽니다`],
+  [/^maximum curvature at cycle ([\d.]+)$/, (m, c) => `${c(m[1]!)} 사이클에서 곡률이 가장 큽니다`],
   [
     /^curvature peaks at cycle ([\d.]+) but fade accelerates only ([\d.]+)x there \(needs ([\d.]+)x\)$/,
-    (m) =>
-      `${m[1]}번에서 곡률이 가장 크지만 거기서 가속이 ${m[2]}배뿐입니다 ` +
+    (m, c) =>
+      `${c(m[1]!)}에서 곡률이 가장 크지만 거기서 가속이 ${m[2]}배뿐입니다 ` +
       `(${m[3]}배 이상이어야 knee 로 인정)`,
   ],
   [
     /^dipped below (\S+)% at cycle ([\d.]+) but recovered$/,
-    (m) => `${m[2]}번 사이클에서 ${m[1]}% 아래로 내려갔다가 회복했습니다`,
+    (m, c) => `${c(m[2]!)} 사이클에서 ${m[1]}% 아래로 내려갔다가 회복했습니다`,
   ],
   [
     /^fade accelerates only ([\d.]+)x \(needs ([\d.]+)x\)$/,
@@ -144,26 +163,26 @@ const KNEE_REASONS: Rule[] = [
   // Double Bacon-Watts (ADR 0021) — onset 과 point 를 한 적합으로.
   [
     /^fade leaves its early trend at cycle ([\d.]+) \(onset\), knee-point at cycle ([\d.]+), steepening ([\d.]+)x \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) =>
-      `${m[1]}번부터 초기 추세를 벗어나기 시작해(onset) ${m[2]}번이 ` +
+    (m, c) =>
+      `${c(m[1]!)}부터 초기 추세를 벗어나기 시작해(onset) ${c(m[2]!)}이 ` +
       `knee-point 입니다 — ${m[3]}배 (${m[4]} → ${m[5]} %/cycle)`,
   ],
   [
     /^fade begins at cycle ([\d.]+) \(onset\), knee-point at cycle ([\d.]+) \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) =>
-      `${m[1]}번에서 열화가 시작되고(onset) ${m[2]}번이 knee-point 입니다 ` +
+    (m, c) =>
+      `${c(m[1]!)}에서 열화가 시작되고(onset) ${c(m[2]!)}이 knee-point 입니다 ` +
       `(${m[3]} → ${m[4]} %/cycle)`,
   ],
   [
     /^fade leaves its early trend at cycle ([\d.]+) \(one transition; no separate onset resolved\), steepening ([\d.]+)x \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) =>
-      `${m[1]}번에서 꺾입니다 — 전환이 하나뿐이라 별도의 onset 은 없습니다 ` +
+    (m, c) =>
+      `${c(m[1]!)}에서 꺾입니다 — 전환이 하나뿐이라 별도의 onset 은 없습니다 ` +
       `(${m[2]}배, ${m[3]} → ${m[4]} %/cycle)`,
   ],
   [
     /^fade begins at cycle ([\d.]+) \(one transition; no separate onset resolved\) \(([-+\d.]+) -> ([-+\d.]+) %\/cycle\)$/,
-    (m) =>
-      `${m[1]}번에서 열화가 시작됩니다 — 전환이 하나뿐이라 별도의 onset 은 ` +
+    (m, c) =>
+      `${c(m[1]!)}에서 열화가 시작됩니다 — 전환이 하나뿐이라 별도의 onset 은 ` +
       `없습니다 (${m[2]} → ${m[3]} %/cycle)`,
   ],
   [
@@ -172,20 +191,20 @@ const KNEE_REASONS: Rule[] = [
   ],
   [
     /^the later transition \(cycle ([\d.]+)\) eases the fade rather than steepening it -- a crash that eases off or a lull, not an onset-to-point knee; the segmented criterion handles that shape$/,
-    (m) =>
-      `뒤쪽 전환(${m[1]}번)이 열화를 늦춥니다 — 급감 후 완화이거나 소강이라 ` +
+    (m, c) =>
+      `뒤쪽 전환(${c(m[1]!)})이 열화를 늦춥니다 — 급감 후 완화이거나 소강이라 ` +
       `onset→point 모양이 아닙니다. 이 모양은 직선 분할 기준이 다룹니다`,
   ],
   [
     /^the two fitted transitions \(([\d.]+) and ([\d.]+)\) are separate events, not one knee's onset and point -- the stretch between them is straight; the segmented criterion reports the earliest$/,
-    (m) =>
-      `두 전환(${m[1]}번, ${m[2]}번)은 별개의 사건입니다 — 사이가 직선이라 한 ` +
+    (m, c) =>
+      `두 전환(${c(m[1]!)}, ${c(m[2]!)})은 별개의 사건입니다 — 사이가 직선이라 한 ` +
       `knee 의 onset·point 가 아닙니다. 직선 분할 기준이 이른 쪽을 짚습니다`,
   ],
   [
     /^the fitted knee-point sits at cycle ([\d.]+), within the last (\d+) cycles of the record -- either the bend is too recent to confirm, or the fit pushed it to the edge, which is what this model does on sub-linear fades$/,
-    (m) =>
-      `적합된 knee-point 가 기록 끝 ${m[2]}사이클 안(${m[1]}번)에 있습니다 — ` +
+    (m, c) =>
+      `적합된 knee-point 가 기록 끝 ${m[2]}사이클 안(${c(m[1]!)})에 있습니다 — ` +
       `너무 최근이라 확인할 수 없거나, sub-linear 곡선에서 이 모델이 끝으로 ` +
       `밀어낸 것입니다`,
   ],
@@ -216,11 +235,11 @@ const EVIDENCE: Rule[] = [
     /^only (\d+) of (\d+) planned cycles are present$/,
     (m) => `계획 ${m[2]} 사이클 중 ${m[1]} 사이클만 있습니다`,
   ],
-  [/^cycle (\d+) is cut off mid-step$/, (m) => `${m[1]}번 사이클이 스텝 도중에 잘렸습니다`],
+  [/^cycle (\d+) is cut off mid-step$/, (m, c) => `${c(m[1]!)} 사이클이 스텝 도중에 잘렸습니다`],
   [
     /^cycle (\d+) has no (charge|discharge) - the schedule never asked for one$/,
-    (m) =>
-      `${m[1]}번 사이클에 ${m[2] === 'charge' ? '충전' : '방전'}이 없습니다 — ` +
+    (m, c) =>
+      `${c(m[1]!)} 사이클에 ${m[2] === 'charge' ? '충전' : '방전'}이 없습니다 — ` +
       `스케줄에 그 스텝이 아예 없습니다`,
   ],
   [
@@ -241,11 +260,11 @@ const EVIDENCE: Rule[] = [
 ]
 
 const RETENTION_NOTES: Rule[] = [
-  [/^cycle (\d+) vs cycle (\d+)$/, (m) => `${m[1]}번 사이클 vs 기준 ${m[2]}번 사이클`],
+  [/^cycle (\d+) vs cycle (\d+)$/, (m, c) => `${c(m[1]!)} 사이클 vs 기준 ${c(m[2]!)} 사이클`],
   [
     /^cycle (\d+) vs cycle (\d+) - cycle (\d+) is not in this record, so retention is measured from the earliest cycle available$/,
-    (m) =>
-      `${m[1]}번 사이클 vs ${m[2]}번 사이클 — ${m[3]}번 사이클이 이 기록에 없어 ` +
+    (m, c) =>
+      `${c(m[1]!)} 사이클 vs ${c(m[2]!)} 사이클 — ${c(m[3]!)} 사이클이 이 기록에 없어 ` +
       `가장 이른 사이클을 기준으로 계산했습니다`,
   ],
 ]
@@ -343,18 +362,19 @@ function passThrough(text: string): string {
   return text
 }
 
-function apply(rules: Rule[], text: string): string {
+function apply(rules: Rule[], text: string, cycle: CycleText = asFiled): string {
   for (const [pattern, render] of rules) {
     const match = text.match(pattern)
-    if (match) return render(match)
+    if (match) return render(match, cycle)
   }
   return passThrough(text)
 }
 
 export const ko = {
-  kneeReason: (text: string) => apply(KNEE_REASONS, text),
-  retentionNote: (text: string) => apply(RETENTION_NOTES, text),
-  evidence: (text: string) => apply(EVIDENCE, text),
+  /** `cycle` 를 넘기면 문장 속 사이클 번호를 그것으로 부른다 (메인 번호). */
+  kneeReason: (text: string, cycle?: CycleText) => apply(KNEE_REASONS, text, cycle),
+  retentionNote: (text: string, cycle?: CycleText) => apply(RETENTION_NOTES, text, cycle),
+  evidence: (text: string, cycle?: CycleText) => apply(EVIDENCE, text, cycle),
   cellNote: (text: string) => apply(CELL_NOTES, text),
   compositionProblem: (text: string) => apply(COMPOSITION_PROBLEMS, text),
   basisReason: (text: string) => BASIS_REASONS[text] ?? passThrough(text),

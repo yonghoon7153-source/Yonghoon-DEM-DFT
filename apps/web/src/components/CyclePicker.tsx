@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { basisUnit, num, parseCycleSpec, pct, spread } from '../lib/format'
+import {
+  cycleLabel,
+  cycleNameWithFile,
+  formatCycleLabels,
+  parseCycleLabels,
+  renumbers,
+} from '../lib/cycleplan'
+import { basisUnit, num, pct, spread } from '../lib/format'
 import { ko } from '../lib/i18n'
-import type { Basis, Cycle, PartialCycle } from '../lib/types'
+import type { Basis, Cycle, CyclePhases, PartialCycle } from '../lib/types'
 
 /** As many cycles as the API will draw in one response.  Keep in step with
  *  `_PROFILE_CYCLE_LIMIT` in apps/api/app/routers/analysis.py. */
@@ -16,19 +23,23 @@ export function CyclePicker({
   onChange,
   basis,
   partial = [],
+  phases = null,
 }: {
   cycles: Cycle[]
+  /** 고른 사이클 — **파일 번호**.  API 에 가는 것은 언제나 이것이다. */
   value: number[]
   onChange: (cycles: number[]) => void
   basis: Basis
   /** 숫자는 없지만 곡선은 그릴 수 있는 사이클들.  비어 있으면 없는 것과 같다 --
    *  고를 수 없는 번호를 목록에 넣으면 `전체` 가 그릴 수 없는 것을 고른다. */
   partial?: PartialCycle[]
+  /** 메인 1번과 그 앞 (ADR 0049).  있으면 칸은 화면 번호(`1, 50, F1`)로 읽고 쓴다. */
+  phases?: CyclePhases | null
 }) {
   const available = [...cycles.map((c) => c.cycle), ...partial.map((p) => p.cycle)].sort(
     (a, b) => a - b,
   )
-  const [spec, setSpec] = useState(() => value.join(','))
+  const [spec, setSpec] = useState(() => formatCycleLabels(value, phases))
   const [invalid, setInvalid] = useState(false)
   // What this box last handed upward.  The selection also changes from
   // elsewhere -- clicking a row in the cycle table, the table's own 초기화 --
@@ -37,13 +48,22 @@ export function CyclePicker({
   // ten clicks ago.
   const emitted = useRef(value.join(','))
   const incoming = value.join(',')
+  // 판정이 바뀌면(파일이 하나 더 붙어 메인 1번이 움직이면) 같은 사이클도 다른
+  // 글자로 읽힌다.  칸의 글자를 고른 것에 맞춰 다시 쓴다.
+  const numbering = phases
+    ? `${phases.main_start}|${phases.formation.join('.')}|${phases.rest.join('.')}`
+    : ''
+  const shownNumbering = useRef(numbering)
 
   useEffect(() => {
-    if (incoming === emitted.current) return
+    if (incoming === emitted.current && numbering === shownNumbering.current) return
     emitted.current = incoming
-    setSpec(incoming)
+    shownNumbering.current = numbering
+    setSpec(formatCycleLabels(incoming ? incoming.split(',').map(Number) : [], phases))
     setInvalid(false)
-  }, [incoming])
+    // phases 는 numbering 이 대신한다 — 같은 판정의 새 객체로 칸을 덮어쓰지 않는다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incoming, numbering])
 
   function send(picks: number[]) {
     emitted.current = picks.join(',')
@@ -52,7 +72,7 @@ export function CyclePicker({
 
   function apply(text: string) {
     setSpec(text)
-    const parsed = parseCycleSpec(text, available)
+    const parsed = parseCycleLabels(text, available, phases)
     setInvalid(text.trim() !== '' && parsed.length === 0)
     // An emptied box means an empty selection, not "keep the last one".
     if (text.trim() === '') send([])
@@ -61,7 +81,7 @@ export function CyclePicker({
 
   function preset(picks: number[]) {
     setInvalid(false)
-    setSpec(picks.join(','))
+    setSpec(formatCycleLabels(picks, phases))
     send(picks)
   }
 
@@ -108,7 +128,12 @@ export function CyclePicker({
           type="text"
           value={spec}
           onChange={(event) => apply(event.target.value)}
-          placeholder="예: 1,3,10-20 또는 all"
+          placeholder={renumbers(phases) ? '예: 1,3,10-20 · F1 · all' : '예: 1,3,10-20 또는 all'}
+          title={
+            renumbers(phases)
+              ? '숫자는 메인 번호입니다 — 화성은 F1, F2 …, 휴지뿐인 사이클은 "휴지"'
+              : undefined
+          }
           style={{ maxWidth: 220, borderColor: invalid ? 'var(--danger)' : undefined }}
           aria-label="사이클 선택"
         />
@@ -154,13 +179,16 @@ export function CyclePicker({
 
       {invalid ? (
         <div className="tiny" style={{ color: 'var(--danger)' }}>
-          선택된 사이클이 없습니다. 이 셀은 {available.at(0)}–{last}번을 가지고 있습니다.
+          선택된 사이클이 없습니다.{' '}
+          {renumbers(phases) && first !== undefined && last !== undefined
+            ? `이 셀은 ${cycleLabel(phases, first)}부터 메인 ${cycleLabel(phases, last)}번까지 있습니다 (숫자는 메인 번호, 화성은 F1·F2 …).`
+            : `이 셀은 ${available.at(0)}–${last}번을 가지고 있습니다.`}
         </div>
       ) : null}
 
       {focusPartial ? (
         <div className="row small" style={{ gap: 14 }}>
-          <span className="dim">{focusPartial.cycle}번</span>
+          <span className="dim">{cycleNameWithFile(phases, focusPartial.cycle)}</span>
           <span className="faint">
             {ko.partialReason(focusPartial.reason)} — 곡선은 그리지만 사이클 용량은
             없습니다
@@ -170,7 +198,7 @@ export function CyclePicker({
 
       {focus ? (
         <div className="row small" style={{ gap: 14 }}>
-          <span className="dim">{focus.cycle}번</span>
+          <span className="dim">{cycleNameWithFile(phases, focus.cycle)}</span>
           <span className="mono">
             방전 {num(focus.discharge_capacity)} {basisUnit(basis)}
           </span>
