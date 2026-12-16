@@ -10,6 +10,7 @@
     releaseTagStrict: false,
     allStocks: null,
     allStocksTag: "",
+    allStocksError: false,
     featuredDetails: null,
     detailShards: {},
     palette: null,
@@ -202,13 +203,22 @@
   }
 
   function hasValidSnapshotTag(snap) {
-    // Codex 6.3 R9 P0-A: Require explicit release_tag, finite positive analyzed_count, and valid as_of_date
+    // Codex 6.3 R9/R10 P0-A & P1-C: Require strict positive integer analyzed_count, valid as_of_date,
+    // explicit release_tag, AND generation-ID equality between meta.run_id and release_tag (run<N>_...)
     if (!snap || !snap.meta) return false;
-    var cnt = Number(snap.meta.analyzed_count);
-    if (!isFinite(cnt) || cnt <= 0) return false;
+    var rawCnt = snap.meta.analyzed_count;
+    if (typeof rawCnt !== "number" || !Number.isInteger(rawCnt) || rawCnt <= 0) return false;
     var asOf = String(snap.meta.as_of_date || "").trim();
     if (!asOf || asOf === "-") return false;
-    return Boolean(extractReleaseTag(snap));
+    var tag = extractReleaseTag(snap);
+    if (!tag) return false;
+    var tagMatch = /^run(\d+)(?:_[0-9A-Za-z]+)?$/.exec(tag);
+    if (snap.meta.run_id !== undefined && snap.meta.run_id !== null) {
+      var rawRid = snap.meta.run_id;
+      if (typeof rawRid !== "number" || !Number.isInteger(rawRid) || rawRid <= 0) return false;
+      if (!tagMatch || Number(tagMatch[1]) !== rawRid) return false;
+    }
+    return true;
   }
 
   function screenerTabNeedsAllStocks() {
@@ -225,13 +235,19 @@
   }
 
   function isValidStocksPayload(idxData, snapObj, expectedTag) {
-    // Codex 6.3 R9 P1-A: Verify stocks.json completeness (non-empty, matches count & snapshot.analyzed_count, unique codes, exact tag)
+    // Codex 6.3 R9/R10 P1-A: Verify stocks.json completeness (non-empty, matches strict int count & snapshot.analyzed_count, unique codes, exact tag)
     if (!idxData || !Array.isArray(idxData.items)) return false;
     if (!isPayloadTagCompatible(idxData.release_tag, expectedTag)) return false;
     var items = idxData.items;
     var n = items.length;
     if (n <= 0) return false;
-    if (idxData.count !== undefined && idxData.count !== null && Number(idxData.count) !== n) return false;
+    if (
+      idxData.count !== undefined &&
+      idxData.count !== null &&
+      (typeof idxData.count !== "number" || !Number.isInteger(idxData.count) || idxData.count !== n)
+    ) {
+      return false;
+    }
     var snapCnt = snapObj && snapObj.meta ? Number(snapObj.meta.analyzed_count || 0) : 0;
     if (snapCnt > 0 && n !== snapCnt) return false;
     var snapAsOf = snapObj && snapObj.meta ? String(snapObj.meta.as_of_date || "").trim() : "";
@@ -297,22 +313,29 @@
   }
 
   function ensureAllStocks(forceRefresh) {
-    // Codex 6.3 R7/R8 P0-2: Require a verified snapshot generation tag BEFORE requesting stocks.json!
+    // Codex 6.3 R7/R8/R10 P0-2 & P1-A: Require a verified snapshot generation tag BEFORE requesting stocks.json,
+    // and record state.allStocksError whenever initial validation/network fails so renderScreener shows an explicit error + retry!
     if (!state.snapshot || !state.releaseTag) {
       return ensureSnapshot().then(function () {
-        if (!state.releaseTag) return state.allStocks || [];
+        if (!state.releaseTag) {
+          if (!state.allStocks) state.allStocksError = true;
+          return state.allStocks || [];
+        }
         return ensureAllStocks(forceRefresh);
       }).catch(function () {
+        if (!state.allStocks) state.allStocksError = true;
         return state.allStocks || [];
       });
     }
     if (state.allStocks && !forceRefresh && state.allStocksTag === state.releaseTag) {
+      state.allStocksError = false;
       return Promise.resolve(state.allStocks);
     }
     // Codex 6.3 R5/R6/R7 P0-C/P0-2: Bind request sequence + generation epoch + strict expected releaseTag so delayed or tagless old-gen responses are discarded
     var mySeq = ++allStocksReqSeq;
     var myEpoch = refreshEpoch;
     var reqTag = state.releaseTag;
+    state.allStocksError = false;
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
     var url = "/api/stocks.json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
     allStocksInFlightCount += 1;
@@ -325,14 +348,19 @@
         return state.allStocks || [];
       }
       if (!isValidStocksPayload(d, state.snapshot, state.releaseTag)) {
+        if (!state.allStocks) state.allStocksError = true;
         return state.allStocks || [];
       }
       state.allStocks = d.items;
       state.allStocksTag = d.release_tag || state.releaseTag;
+      state.allStocksError = false;
       if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
       return state.allStocks || [];
     }).catch(function () {
       allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
+      if (mySeq === allStocksReqSeq && myEpoch === refreshEpoch && !state.allStocks) {
+        state.allStocksError = true;
+      }
       // Codex 6.3 R4 P1-6: Preserve existing allStocks on 503/network failure instead of wiping to 0
       return state.allStocks || [];
     });
@@ -1348,6 +1376,7 @@
                     if (finalIdx && isValidStocksPayload(finalIdx, snap, nextTag)) {
                       state.allStocks = finalIdx.items;
                       state.allStocksTag = finalIdx.release_tag || state.releaseTag;
+                      state.allStocksError = false;
                     } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
                       state.allStocks = null;
                       state.allStocksTag = "";
@@ -1893,6 +1922,32 @@
     }
   }
 
+  function renderScreenerError(msg) {
+    // Codex 6.3 R10 P1-A & P2-A: Unified accessible error state using real #sc-result-count live region + role="alert" + CSP-safe retry button
+    var tbody = document.getElementById("sc-tbody");
+    var cardBox = document.getElementById("sc-cards");
+    var tableWrap = document.getElementById("sc-table-wrap");
+    var countEl = document.getElementById("sc-result-count");
+    var pagerEl = document.getElementById("sc-pager");
+    var topPagerEl = document.getElementById("sc-pager-top");
+    var isCard = state.viewMode === "card";
+    if (tableWrap) tableWrap.style.display = isCard ? "none" : "block";
+    if (cardBox) cardBox.classList.toggle("active", isCard);
+    if (countEl) {
+      countEl.setAttribute("role", "status");
+      countEl.setAttribute("aria-live", "polite");
+      countEl.textContent = "데이터 불러오기 실패";
+    }
+    var errHtml = '<div role="alert" style="padding:28px;text-align:center;">' +
+      '<div class="muted" style="margin-bottom:12px;">' + escapeHtml(msg) + "</div>" +
+      '<button type="button" class="btn-soft" data-sc-retry>다시 시도</button>' +
+      "</div>";
+    if (tbody) tbody.innerHTML = '<tr><td colspan="11">' + errHtml + "</td></tr>";
+    if (cardBox) cardBox.innerHTML = '<div class="panel">' + errHtml + "</div>";
+    if (pagerEl) pagerEl.innerHTML = "";
+    if (topPagerEl) topPagerEl.innerHTML = "";
+  }
+
   function renderScreener() {
     var root = document.getElementById("screener-root");
     if (!root) return;
@@ -2079,6 +2134,19 @@
       }
     }
 
+    var isCard = state.viewMode === "card";
+    if (tableWrap) tableWrap.style.display = isCard ? "none" : "block";
+    if (cardBox) cardBox.classList.toggle("active", isCard);
+
+    if (!state.snapshot || !state.releaseTag) {
+      renderScreenerError("최신 스냅샷 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+    if (screenerTabNeedsAllStocks() && !state.allStocks && state.allStocksError) {
+      renderScreenerError("전종목 색인 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+
     var filtered = sortRows(getActiveRows());
     var total = filtered.length;
     var totalPages = Math.max(1, Math.ceil(total / state.pageSize));
@@ -2086,11 +2154,11 @@
     var start = (state.page - 1) * state.pageSize;
     var slice = filtered.slice(start, start + state.pageSize);
 
-    if (countEl) countEl.textContent = "표시 " + fmtInt(total) + "종목";
-
-    var isCard = state.viewMode === "card";
-    if (tableWrap) tableWrap.style.display = isCard ? "none" : "block";
-    if (cardBox) cardBox.classList.toggle("active", isCard);
+    if (countEl) {
+      countEl.setAttribute("role", "status");
+      countEl.setAttribute("aria-live", "polite");
+      countEl.textContent = "표시 " + fmtInt(total) + "종목";
+    }
 
     if (!slice.length) {
       var emptyMsg = state.tab === "watchlist"
@@ -2504,34 +2572,20 @@
       }
     });
 
-    // Codex 6.3 R9 P2-A: Handle initial ensureSnapshot() failure cleanly with alert, ARIA live announcement, and CSP-safe retry button
+    // Codex 6.3 R9/R10 P1-A & P2-A: Handle initial ensureSnapshot() & ensureAllStocks() failures cleanly with #sc-result-count aria-live, role="alert", and CSP-safe retry button
     function loadInitialScreener() {
       ensureSnapshot().then(function () {
         syncSectorOptions();
         document.querySelectorAll("[data-tab]").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
         });
-        if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"))) {
+        if (screenerTabNeedsAllStocks()) {
           ensureAllStocks().then(renderScreener);
         } else {
           renderScreener();
         }
       }).catch(function () {
-        var tbody = document.getElementById("sc-tbody");
-        var cardBox = document.getElementById("sc-cards");
-        var countEl = document.getElementById("sc-count");
-        var msg = "최신 스냅샷 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
-        if (countEl) {
-          countEl.setAttribute("role", "status");
-          countEl.setAttribute("aria-live", "polite");
-          countEl.textContent = "데이터 불러오기 실패";
-        }
-        var errHtml = '<div role="alert" style="padding:28px;text-align:center;">' +
-          '<div class="muted" style="margin-bottom:12px;">' + msg + "</div>" +
-          '<button type="button" class="btn-soft" data-sc-retry>다시 시도</button>' +
-          "</div>";
-        if (tbody) tbody.innerHTML = '<tr><td colspan="11">' + errHtml + "</td></tr>";
-        if (cardBox) cardBox.innerHTML = '<div class="panel">' + errHtml + "</div>";
+        renderScreenerError("최신 스냅샷 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
       });
     }
 
@@ -2539,11 +2593,24 @@
       if (ev.target && ev.target.closest("[data-sc-retry]")) {
         var tbody = document.getElementById("sc-tbody");
         var cardBox = document.getElementById("sc-cards");
-        var countEl = document.getElementById("sc-count");
-        if (countEl) countEl.textContent = "데이터 불러오는 중…";
+        var tableWrap = document.getElementById("sc-table-wrap");
+        var countEl = document.getElementById("sc-result-count");
+        var isCard = state.viewMode === "card";
+        if (tableWrap) tableWrap.style.display = isCard ? "none" : "block";
+        if (cardBox) cardBox.classList.toggle("active", isCard);
+        if (countEl) {
+          countEl.setAttribute("role", "status");
+          countEl.setAttribute("aria-live", "polite");
+          countEl.textContent = "데이터 불러오는 중…";
+        }
         if (tbody) tbody.innerHTML = '<tr><td colspan="11" class="muted" style="text-align:center;padding:32px;">종목 데이터를 불러오는 중…</td></tr>';
         if (cardBox) cardBox.innerHTML = '<div class="panel muted" style="text-align:center;padding:28px;">종목 데이터를 불러오는 중…</div>';
-        loadInitialScreener();
+        state.allStocksError = false;
+        if (state.snapshot && state.releaseTag && screenerTabNeedsAllStocks()) {
+          ensureAllStocks(true).then(renderScreener);
+        } else {
+          loadInitialScreener();
+        }
       }
     });
 
@@ -3030,6 +3097,7 @@
                   if (finalIdx) {
                     state.allStocks = finalIdx.items;
                     state.allStocksTag = finalIdx.release_tag || state.releaseTag;
+                    state.allStocksError = false;
                   } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
                     state.allStocks = null;
                     state.allStocksTag = "";

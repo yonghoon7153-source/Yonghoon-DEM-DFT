@@ -1393,8 +1393,8 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
                 "is_intraday_snapshot": False,
             },
             "tabs": {
-                "top30": [{"code": c} for c in codes[:30]],
-                "top100": [{"code": c} for c in codes[:100]],
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
@@ -1473,3 +1473,141 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
         assert False, "Expected RuntimeError on symbols int32 cap!"
     except RuntimeError as exc:
         assert "symbols_int32_cap" in str(exc)
+
+
+def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp_path):
+    """gpt-6.3-astra R10 P0-B & P1-B: 문자열 'false' 마감 검증 우회 차단, 분석 교집합 <500 차단,
+    차트 최신봉 날짜/거래량 불일치 차단, 분석 대상 밖 종목(0091L0) INT32_MAX 차단."""
+    import json
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    codes = [f"{200000 + i:06d}" for i in range(505)]
+
+    def _build_stage(sdir, *, intraday_flag=False, chart_d_override=None, chart_v_override=None, last_vol_override=None):
+        sdir.mkdir(parents=True, exist_ok=True)
+        ddir = sdir / "details"
+        ddir.mkdir(exist_ok=True)
+        tag = "run106_20261216164500"
+        snap = {
+            "meta": {
+                "run_id": 106,
+                "as_of_date": "2026-12-16",
+                "release_tag": tag,
+                "analyzed_count": len(codes),
+                "corp_liquid_count": len(codes),
+                "is_intraday_snapshot": intraday_flag,
+            },
+            "tabs": {
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+            },
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (sdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c} for c in codes]}),
+            encoding="utf-8",
+        )
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
+            encoding="utf-8",
+        )
+        (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        for idx_c, c in enumerate(codes):
+            cd = chart_d_override if (idx_c == 0 and chart_d_override) else "2026-12-16"
+            lv = last_vol_override if (idx_c == 0 and last_vol_override is not None) else 1500
+            cv = chart_v_override if (idx_c == 0 and chart_v_override is not None) else 1500
+            shards[detail_bucket(c)][c] = {
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "last_vol": lv,
+                "chart": [{"d": cd, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
+            }
+        for bk, mp in shards.items():
+            (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap
+
+    valid_db = tmp_path / "r10_valid.db"
+    db.init_db(valid_db)
+    with db.get_conn(valid_db) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
+        )
+
+    # 1) P0-B: Non-boolean is_intraday_snapshot ("false", None, 0, 1) MUST be blocked!
+    for bad_flag in ("false", "true", None, 0, 1):
+        s_flag = tmp_path / f"st_flag_{type(bad_flag).__name__}_{bad_flag}"
+        sn_flag = _build_stage(s_flag, intraday_flag=bad_flag)
+        try:
+            run_daily._promote_release(s_flag, tmp_path / f"l_flag_{bad_flag}" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_flag, db_path=valid_db)
+            assert False, f"Expected RuntimeError for non-boolean is_intraday_snapshot={bad_flag!r}"
+        except RuntimeError as exc:
+            assert "불리언 타입 오류" in str(exc)
+
+    # 2) P1-B(a): 505 closing symbols with 0 analyzed intersection -> MUST block!
+    disjoint_db = tmp_path / "r10_disjoint.db"
+    db.init_db(disjoint_db)
+    with db.get_conn(disjoint_db) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(f"{900000 + i:06d}", f"가상{i}", "KOSPI", "기타", 10000, 0.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i in range(505)],
+        )
+    s_ok = tmp_path / "st_ok_base"
+    sn_ok = _build_stage(s_ok)
+    try:
+        run_daily._promote_release(s_ok, tmp_path / "l_disjoint" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=disjoint_db)
+        assert False, "Expected RuntimeError for 0 analyzed intersection!"
+    except RuntimeError as exc:
+        assert "분석 대조 가능 마감 관측 부족" in str(exc)
+
+    # 3) P1-B(b): 500 closing observations with only 499 analyzed intersection -> MUST block!
+    partial_db = tmp_path / "r10_499.db"
+    db.init_db(partial_db)
+    with db.get_conn(partial_db) as conn:
+        rows_499 = [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes[:499])]
+        rows_499.append(("0091L0", "신규상장", "KOSDAQ", "기타", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00"))
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            rows_499,
+        )
+    try:
+        run_daily._promote_release(s_ok, tmp_path / "l_499" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=partial_db)
+        assert False, "Expected RuntimeError for 499 analyzed intersection!"
+    except RuntimeError as exc:
+        assert "분석 대조 가능 마감 관측 부족" in str(exc)
+
+    # 4) P1-B(c): Detail as_of=2026-12-16 while chart[-1].d=2026-12-15 -> MUST block!
+    s_chd = tmp_path / "st_ch_date"
+    sn_chd = _build_stage(s_chd, chart_d_override="2026-12-15")
+    try:
+        run_daily._promote_release(s_chd, tmp_path / "l_chd" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_chd, db_path=valid_db)
+        assert False, "Expected RuntimeError on chart[-1].d mismatch!"
+    except RuntimeError as exc:
+        assert "chart_date_mismatch" in str(exc)
+
+    # 5) P1-B(d): Detail last_vol=1500 while chart[-1].v=1 -> MUST block!
+    s_chv = tmp_path / "st_ch_vol"
+    sn_chv = _build_stage(s_chv, last_vol_override=1500, chart_v_override=1)
+    try:
+        run_daily._promote_release(s_chv, tmp_path / "l_chv" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_chv, db_path=valid_db)
+        assert False, "Expected RuntimeError on chart[-1].v != last_vol!"
+    except RuntimeError as exc:
+        assert "chart_vol_mismatch" in str(exc)
+
+    # 6) P1-B(e): Out-of-analysis symbol (0091L0) with symbols.volume == INT32_MAX -> MUST block!
+    with db.get_conn(valid_db) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("0091L0", "신규상장", "KOSDAQ", "기타", 10000, 1.0, 100_000_000_000, 2_147_483_647, 15_000_000, 0, "2026-12-16T15:46:00"),
+        )
+    try:
+        run_daily._promote_release(s_ok, tmp_path / "l_unlisted_i32" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=valid_db)
+        assert False, "Expected RuntimeError for out-of-analysis symbol INT32_MAX!"
+    except RuntimeError as exc:
+        assert "0091L0(symbols_int32_cap" in str(exc)
+
+    # 7) Control: Clean valid_db (remove 0091L0 cap) -> MUST promote cleanly!
+    with db.get_conn(valid_db) as conn:
+        conn.execute("DELETE FROM symbols WHERE code = '0091L0'")
+    manifest_ok = run_daily._promote_release(s_ok, tmp_path / "l_clean_ok" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=valid_db)
+    assert manifest_ok["run_id"] == 106 and manifest_ok["analyzed_count"] == 505

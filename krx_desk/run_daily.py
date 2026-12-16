@@ -123,10 +123,25 @@ def _promote_release(
         if list_key in brief_check and not isinstance(brief_check[list_key], list):
             raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
 
-    # Codex 6.3 R6 P0-2: Enforce release_tag equality across snapshot, stocks_index, featured_details, AND all 64 detail shards!
+    # Codex 6.3 R6/R10 P0-2/P0-A: Enforce release_tag format & run_id equality across snapshot, stocks_index, featured_details, AND all 64 detail shards!
     expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
     if is_full_market_context and not expected_rel_tag:
         raise RuntimeError("릴리스 검증 실패: snapshot.meta.release_tag 누락")
+    if "run_id" in snap_meta and snap_meta.get("run_id") is not None:
+        if type(snap_meta.get("run_id")) is not int or snap_meta.get("run_id") != run_id:
+            raise RuntimeError(
+                f"릴리스 검증 실패: snapshot.meta.run_id 불일치 (got={snap_meta.get('run_id')!r} expected={run_id})"
+            )
+    if expected_rel_tag:
+        import re as _re_tag
+        _m_rel = _re_tag.match(r"^run(\d+)(?:_[0-9A-Za-z]+)?$", expected_rel_tag)
+        if _m_rel:
+            if int(_m_rel.group(1)) != run_id:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: release_tag 세대 번호 불일치 (tag={expected_rel_tag!r} run_id={run_id})"
+                )
+        elif is_full_market_context:
+            raise RuntimeError(f"릴리스 검증 실패: release_tag 형식 오류 ({expected_rel_tag!r})")
 
     stocks_check = parsed["stocks_index.json"]
     items_list = stocks_check.get("items")
@@ -192,14 +207,24 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
-    # Codex 6.3 R8/R9 P0-3/P0-B & P1-2: Fail-closed closing verification!
-    # Never swallow DB lookup errors or treat 0 closing observations as success; check stale-date regression
-    # AND unresolved INT32_MAX (2,147,483,647) volume caps across last_vol, chart[-1].v, AND symbols.volume!
+    # Codex 6.3 R8/R9/R10 P0-B & P1-B: Fail-closed closing verification!
+    # Strictly require exact bool for is_intraday_snapshot (blocking string "false" bypass),
+    # verify >=500 ANALYZED-INTERSECTION closing observations, cross-check chart[-1] date/volume/close,
+    # AND detect unresolved INT32_MAX (2,147,483,647) volume caps across ALL symbols (including <25-bar symbols),
+    # daily_ohlcv, last_vol, and chart[-1].v!
     INT32_MAX = 2_147_483_647
-    if is_full_market_context and not bool(snap_meta.get("is_intraday_snapshot")):
+    raw_intraday = snap_meta.get("is_intraday_snapshot")
+    if is_full_market_context:
+        if type(raw_intraday) is not bool:
+            raise RuntimeError(
+                f"릴리스 검증 실패: is_intraday_snapshot 불리언 타입 오류 ({raw_intraday!r})"
+            )
+    if is_full_market_context and raw_intraday is False:
         if not db_path.exists():
             raise RuntimeError(f"릴리스 검증 실패: 마감 검증용 SQLite DB 부재 ({db_path})")
         closing_syms: dict[str, tuple[int, int]] = {}
+        closing_mismatches: list[str] = []
+        sym_int32_flagged: set[str] = set()
         try:
             with db.get_conn(db_path) as conn:
                 for sc, scl, svol in conn.execute(
@@ -212,41 +237,78 @@ def _promote_release(
                     (as_of_date,),
                 ).fetchall():
                     closing_syms[str(sc)] = (int(scl), int(svol))
+                for (sc_cap,) in conn.execute(
+                    """
+                    SELECT code FROM symbols
+                    WHERE substr(updated_at, 1, 10) = ?
+                      AND volume = ?
+                    """,
+                    (as_of_date, INT32_MAX),
+                ).fetchall():
+                    sc_str = str(sc_cap)
+                    sym_int32_flagged.add(sc_str)
+                    closing_mismatches.append(f"{sc_str}(symbols_int32_cap {INT32_MAX})")
+                for (dc_cap,) in conn.execute(
+                    "SELECT code FROM daily_ohlcv WHERE trade_date = ? AND volume = ?",
+                    (as_of_date, INT32_MAX),
+                ).fetchall():
+                    closing_mismatches.append(f"{dc_cap}(ohlcv_int32_cap {INT32_MAX})")
         except Exception as exc:
             raise RuntimeError(f"릴리스 검증 실패: 마감 관측 시세(symbols) 조회 실패: {exc}") from exc
         if len(closing_syms) < 500:
             raise RuntimeError(
                 f"릴리스 검증 실패: 마감 스냅샷({as_of_date})에 15:35 이후 관측 시세 부족 ({len(closing_syms)}건 < 500)"
             )
-        closing_mismatches: list[str] = []
+        matched_closing_cnt = 0
         for b_idx2 in range(64):
             sp2 = stage_details / f"{b_idx2:02d}.json"
             sdata2 = json.loads(sp2.read_text(encoding="utf-8"))
             for cd2, d2 in sdata2.items():
                 if not isinstance(d2, dict):
                     continue
+                d_as_of = str(d2.get("as_of") or "").strip()
+                d_cl = int(round(float(d2.get("close") or 0)))
                 d_vol = int(d2.get("last_vol") or 0)
-                chart_arr = d2.get("chart") or []
-                chart_last_v = (
-                    int(chart_arr[-1].get("v") or 0)
-                    if chart_arr and isinstance(chart_arr[-1], dict)
-                    else -1
-                )
+                chart_arr = d2.get("chart")
+                has_chart = isinstance(chart_arr, list) and len(chart_arr) > 0 and isinstance(chart_arr[-1], dict)
+                chart_last_d = str(chart_arr[-1].get("d") or "").strip() if has_chart else ""
+                chart_last_v = int(chart_arr[-1].get("v") or 0) if has_chart else -1
+                chart_last_c = int(round(float(chart_arr[-1].get("c") or 0))) if has_chart else -1
                 if d_vol == INT32_MAX or chart_last_v == INT32_MAX:
                     closing_mismatches.append(f"{cd2}(unresolved_int32_vol {d_vol}/{chart_last_v})")
                     continue
+                if not has_chart:
+                    closing_mismatches.append(f"{cd2}(missing_chart)")
+                    continue
+                if chart_last_d != d_as_of:
+                    closing_mismatches.append(f"{cd2}(chart_date_mismatch {chart_last_d}!={d_as_of})")
+                    continue
+                if chart_last_v != d_vol:
+                    closing_mismatches.append(f"{cd2}(chart_vol_mismatch {chart_last_v}!={d_vol})")
+                    continue
+                if chart_last_c != d_cl:
+                    closing_mismatches.append(f"{cd2}(chart_close_mismatch {chart_last_c}!={d_cl})")
+                    continue
                 if cd2 not in closing_syms:
                     continue
+                matched_closing_cnt += 1
                 s_cl, s_vol = closing_syms[cd2]
-                d_cl = int(d2.get("close") or 0)
                 if s_vol == INT32_MAX:
-                    closing_mismatches.append(f"{cd2}(symbols_int32_cap {s_vol})")
-                elif str(d2.get("as_of") or "") != as_of_date:
-                    closing_mismatches.append(f"{cd2}(stale_date {d2.get('as_of')}!={as_of_date})")
+                    if cd2 not in sym_int32_flagged:
+                        closing_mismatches.append(f"{cd2}(symbols_int32_cap {s_vol})")
+                elif d_as_of != as_of_date:
+                    closing_mismatches.append(f"{cd2}(stale_date {d_as_of}!={as_of_date})")
+                elif chart_last_d != as_of_date:
+                    closing_mismatches.append(f"{cd2}(chart_stale_date {chart_last_d}!={as_of_date})")
                 elif s_vol > 0 and d_vol < s_vol:
                     closing_mismatches.append(f"{cd2}(stale_vol {d_vol}<{s_vol}, close {d_cl}/{s_cl})")
                 elif d_cl != s_cl and d_vol == s_vol:
                     closing_mismatches.append(f"{cd2}(close {d_cl}!={s_cl} at vol {d_vol})")
+        if matched_closing_cnt < 500:
+            raise RuntimeError(
+                f"릴리스 검증 실패: 마감 스냅샷({as_of_date})의 분석 대조 가능 마감 관측 부족 "
+                f"({matched_closing_cnt}건 < 500, 전체 관측 {len(closing_syms)}건)"
+            )
         if closing_mismatches:
             raise RuntimeError(
                 f"릴리스 검증 실패: 마감 시세({as_of_date}) 일봉 미확정/불일치 {len(closing_mismatches)}건 "

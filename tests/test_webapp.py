@@ -468,3 +468,43 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     r_missing_active = client.get("/api/snapshot.json")
     assert r_missing_active.status_code == 503
     assert "no-store" in (r_missing_active.headers.get("Cache-Control") or "")
+
+    # Codex 6.3 R10 P0-A & P1-C: Enforce generation-ID equality across pointer run_id, snapshot meta.run_id, and release_tag,
+    # AND reject float/bool/1e999(inf) analyzed_count or run_id with HTTP 503 (ZERO HTTP 500!)
+    r105 = rel_root / "run_105_20261216_163000"
+    r105.mkdir(parents=True, exist_ok=True)
+    (tmp_path / "current_release.json").write_text(
+        json.dumps({"run_id": 105, "release_dir": "run_105_20261216_163000"}),
+        encoding="utf-8",
+    )
+    bad_snap_payloads = [
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 104, "release_tag": "run104_20261216161000"}}),
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "release_tag": "run104_20261216161000"}}),
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run104_20261216161000"}}),
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run103_20261216154723"}}),
+        json.dumps({"meta": {"analyzed_count": 4418.5, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}),
+        json.dumps({"meta": {"analyzed_count": True, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}),
+        '{"meta": {"analyzed_count": 1e999, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}',
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": True, "release_tag": "run105_20261216163000"}}),
+        '{"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 1e999, "release_tag": "run105_20261216163000"}}',
+    ]
+    for bad_raw in bad_snap_payloads:
+        (r105 / "snapshot.json").write_text(bad_raw, encoding="utf-8")
+        resp_bad = client.get("/api/snapshot.json")
+        assert resp_bad.status_code == 503, f"Expected 503 for {bad_raw}, got {resp_bad.status_code}"
+        assert "no-store" in (resp_bad.headers.get("Cache-Control") or "")
+
+    # Valid matched run_105 snapshot MUST return HTTP 200
+    (r105 / "snapshot.json").write_text(
+        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}),
+        encoding="utf-8",
+    )
+    assert client.get("/api/snapshot.json").status_code == 200
+    # Non-int / 1e999 pointer run_id MUST also return 503 (never 500)
+    for bad_ptr in (
+        '{"run_id": 1e999, "release_dir": "run_105_20261216_163000"}',
+        '{"run_id": true, "release_dir": "run_105_20261216_163000"}',
+        '{"run_id": 105.5, "release_dir": "run_105_20261216_163000"}',
+    ):
+        (tmp_path / "current_release.json").write_text(bad_ptr, encoding="utf-8")
+        assert client.get("/api/snapshot.json").status_code == 503

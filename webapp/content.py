@@ -92,11 +92,23 @@ def load_release_meta() -> dict[str, Any]:
     }
 
 
+_REL_TAG_RE = re.compile(r"^run(\d+)(?:_([0-9A-Za-z]+))?$")
+_REL_DIR_RE = re.compile(r"^run_(\d+)(?:_|$)")
+
+
+def _strict_pos_int(v: Any) -> int | None:
+    """Strict positive integer check rejecting bool, float, inf/nan (e.g. JSON 1e999), and strings."""
+    if type(v) is int and v > 0:
+        return v
+    return None
+
+
 def load_snapshot_strict() -> dict[str, Any] | None:
-    """Codex 6.3 R8/R9 P0-2/P0-A: /api/snapshot.json 전용 엄격 로더.
+    """Codex 6.3 R8/R9/R10 P0-A & P1-C: /api/snapshot.json 전용 엄격 로더.
     외부 활성 포인터(current_release.json)가 존재하면 해당 불변 릴리스의 snapshot.json을 직접 검증하며,
     활성본 누락 시 이전 세대 latest/로 조용히 폴백하지 않고 None(HTTP 503)을 반환한다.
-    메타데이터 손상·비정수 analyzed_count·명시적 세대 식별자(release_tag) 누락도 모두 None 처리한다.
+    비정수(float/bool/inf/str) analyzed_count·run_id, 명시적 release_tag 누락,
+    그리고 포인터 run_id·스냅샷 meta.run_id·release_tag 세대 번호 간 불일치를 모두 None(503)으로 차단한다.
     """
     ext_ptr_path = DATA_DIR / "current_release.json"
     ptr_run_id: int | None = None
@@ -108,10 +120,16 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         if not rel_name:
             return None
         if ptr.get("run_id") is not None:
-            try:
-                ptr_run_id = int(ptr["run_id"])
-            except (TypeError, ValueError):
+            ptr_run_id = _strict_pos_int(ptr.get("run_id"))
+            if ptr_run_id is None:
                 return None
+        m_ptr_dir = _REL_DIR_RE.match(rel_name)
+        if m_ptr_dir:
+            dir_rid = int(m_ptr_dir.group(1))
+            if ptr_run_id is not None and ptr_run_id != dir_rid:
+                return None
+            if ptr_run_id is None:
+                ptr_run_id = dir_rid
         releases_root = (DATA_DIR / "releases").resolve()
         rel_dir = (releases_root / rel_name).resolve()
         if rel_dir.parent != releases_root or not (rel_dir / "snapshot.json").exists():
@@ -125,11 +143,8 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     meta = raw.get("meta")
     if not isinstance(meta, dict):
         return None
-    try:
-        analyzed_cnt = int(meta.get("analyzed_count"))
-    except (TypeError, ValueError):
-        return None
-    if analyzed_cnt <= 0:
+    analyzed_cnt = _strict_pos_int(meta.get("analyzed_count"))
+    if analyzed_cnt is None:
         return None
     as_of = str(meta.get("as_of_date") or "").strip()
     if not as_of or as_of == "-":
@@ -137,12 +152,33 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     rel_tag = str(meta.get("release_tag") or "").strip()
     if not rel_tag:
         return None
-    if ptr_run_id is not None and meta.get("run_id") is not None:
-        try:
-            if int(meta["run_id"]) != ptr_run_id:
-                return None
-        except (TypeError, ValueError):
+
+    m_tag = _REL_TAG_RE.match(rel_tag)
+    tag_run_id = int(m_tag.group(1)) if m_tag else None
+
+    meta_run_id: int | None = None
+    if "run_id" in meta and meta.get("run_id") is not None:
+        meta_run_id = _strict_pos_int(meta.get("run_id"))
+        if meta_run_id is None:
             return None
+
+    if ptr_run_id is not None:
+        if meta_run_id is None or meta_run_id != ptr_run_id:
+            return None
+        if tag_run_id is None or tag_run_id != ptr_run_id:
+            return None
+    else:
+        m_active_dir = _REL_DIR_RE.match(rel_dir.name)
+        if m_active_dir:
+            active_dir_rid = int(m_active_dir.group(1))
+            if meta_run_id is not None and meta_run_id != active_dir_rid:
+                return None
+            if tag_run_id is None or tag_run_id != active_dir_rid:
+                return None
+        if meta_run_id is not None:
+            if tag_run_id is None or tag_run_id != meta_run_id:
+                return None
+
     return raw
 
 
@@ -175,9 +211,6 @@ def load_snapshot() -> dict[str, Any]:
             },
         },
     )
-
-
-_REL_TAG_RE = re.compile(r"^run(\d+)(?:_([0-9A-Za-z]+))?$")
 
 
 def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
