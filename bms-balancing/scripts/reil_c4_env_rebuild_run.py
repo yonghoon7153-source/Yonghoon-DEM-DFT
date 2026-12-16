@@ -67,12 +67,15 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
   - agy CE-N1 ③: K records 보고의 RECORD 밖 수는 `type(k) is int and k == 0` 일 때만 0 으로 본다 (False · 0.0 은 멈춤).
 - (v3 판 2 차 · 2026-12-16 · 본 세션 검토 S10-P2 · P2b · P3 · P4 · PC-1) 고친 것:
   - S10-P2: 게시 뒤의 git (실제 index 맞춤 `reset` · `rev-parse HEAD` · 관측 `diff --cached` · 아래 가지 읽기) 은 timeout 을 `Run.left()` (최소 1 s) 가
-    아니라 정해진 `post_publish_timeout_s` (15 s) 로 부르고, 시간으로 건너뛰지 않는다. 고정 관계 (시험 T27c): 하네스 run 상한 − `total_s` (1,860 − 1,800 =
-    60 s) ≥ 2 × 15 + 10 (정상 게시 뒤 git 셋은 3 × 15 + 10 = 55 ≤ 60 · update-ref 가 성공을 알리지 않은 길은 가지 읽기까지 넷 = 4 × 15 — 그 최악은 시험
-    증거 README §10). 전체 배정을 넘기면 전처럼 `total.within` 거짓 → ok 아님 → rc 1 (`11_after_commit.json` 에 남는다).
+    아니라 정해진 `post_publish_timeout_s` (15 s) 로 부르고, 시간으로 건너뛰지 않는다. (3 차 · 주 세션 결정 D-a) 게시 뒤 git 은 어느 길에서도 셋
+    이하다 — A (update-ref rc 0): reset · rev-parse HEAD · 관측 / B (update-ref 가 성공을 알리지 않았지만 가지 = 새 커밋): 가지 읽기 · reset · rev-parse
+    HEAD (관측은 생략 · `real_index_staged_after` = 표지) / 알 수 없음 · 게시 0: 가지 읽기 하나 / reset 실패: 거기서 멈춤. 그래서 고정 관계 (시험 T27c):
+    하네스 run 상한 − `total_s` (1,860 − 1,800 = 60 s) ≥ 3 × 15 + 10 = 55. 전체 배정을 넘기면 전처럼 `total.within` 거짓 → ok 아님 → rc 1
+    (`11_after_commit.json` 에 남는다).
   - S10-P2b: 게시 여부는 update-ref 의 rc 만이 아니라 **가지 값**으로 정한다 — update-ref 가 timeout 이거나 rc ≠ 0 이면 `rev-parse --verify -q <가지>`
-    (같은 정해진 timeout) 를 읽어 = 새 커밋 → 게시됨 (`new_commit` 참 · `publish_check` 에 근거) → 실제 index 를 맞춘 뒤 첫 원인으로 멈춘다 (rc 1 · 검토) ·
-    = 기대 HEAD → 게시 0 (전처럼 멈춤) · 그 밖 · 못 읽음 → '가지가 움직였거나 알 수 없음' 으로 멈춤 (실제 index 맞춤 0).
+    (같은 정해진 timeout) 를 읽어 = 새 커밋 → 게시됨 (`new_commit` 참 · `publish_check` 에 근거) → 실제 index 를 맞춘 뒤 첫 원인으로 멈춘다 (rc 1 · 검토 ·
+    관측 생략 — 위 D-a) · = 기대 HEAD → 게시 0 (전처럼 멈춤) · 그 밖 · 못 읽음 (rc ≠ 0 · timeout · OSError — 3 차 D-c) → '가지가 움직였거나 알 수 없음'
+    으로 멈춤 (실제 index 맞춤 0 · `Run.published` = 알 수 없음 — rc 3 이어도 '게시 전' 이라 적지 않는다).
   - S10-P3: 게시 뒤 단계 (가지 읽기 · 실제 index 맞춤 · HEAD 확인 · 관측) 는 R · E2 에 쓰지 않으므로 소유 정체로 막지 않는다 — 정체를 잃었어도 실제
     index 를 게시한 커밋에 맞춘다. 쓰기 (`STOP.json` · `11_after_commit.json`) 는 전처럼 소유 대조 뒤에만 (잃으면 IdentityLost → rc 3). 게시한 sha 를
     `Run.published` 에 두고, rc 3 의 stderr 는 게시 여부 · sha · 실제 index 맞춤 여부를 적는다 (앞 판은 게시한 뒤에도 '커밋 없이' 라고 적었다).
@@ -114,6 +117,7 @@ DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC         
 NEW_FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC     # x 모드 (있으면 실패 · 링크 거부)
 READ_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC                  # CE-B3 · B4 — 링크 거부 · FIFO 에 매이지 않음
 PRECHECK_FILES = ("outer_return.json", "stderr.log", "stdout.log")                       # CE-B3 — precheck 폴더는 정확히 이 셋
+OBS_SKIPPED_PATH_B = "생략 — 길 B (게시 뒤 git 셋 이내 · T27c)"   # 3 차 D-a — 길 B 의 commit.real_index_staged_after (관측 diff --cached 를 부르지 않음)
 
 
 def production_plan() -> dict:
@@ -229,7 +233,7 @@ def production_plan() -> dict:
         ],
         "disk_after": ["S2", "S3", "S5", "S6", "S8", "S9"],
         "s10_allot": 90.0,
-        "post_publish_timeout_s": 15.0,   # S10-P2 — 게시 뒤 git (가지 읽기 · reset · HEAD 확인 · 관측) 의 timeout (Run.left() 아님) · 하네스 run 상한 − total_s (60 s) ≥ 2 × 이것 + 10 (T27c)
+        "post_publish_timeout_s": 15.0,   # S10-P2 — 게시 뒤 git (가지 읽기 · reset · HEAD 확인 · 관측) 의 timeout (Run.left() 아님) · 게시 뒤 git 은 길마다 셋 이하 (D-a) → 하네스 run 상한 − total_s (60 s) ≥ 3 × 이것 + 10 (T27c)
         "check_ok_step": "08_check",
         "records_step": "09a_records",
         "seal_step": "09b_seal",
@@ -1256,8 +1260,10 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     (`git commit` 과 같은 설정 · 같은 서명 도구).
     (S10-P2 · P3) 게시 뒤의 git (실제 index 맞춤 · HEAD 확인 · 관측 · 아래 가지 읽기) 은 timeout = `post_publish_timeout_s` (Run.left() 아님) · 시간으로
     건너뛰지 않음 · 소유 정체로 막지 않음 (R · E2 에 쓰지 않는다 — 실제 index · ref 만). (S10-P2b) update-ref 가 timeout 이거나 rc ≠ 0 이면 게시 여부를
-    가지 값 (`rev-parse --verify -q <가지>`) 으로 정한다: = 새 커밋 → 게시됨 → 실제 index 를 맞춘 뒤 첫 원인 (검토) · = 기대 HEAD → 게시 0 · 그 밖 ·
-    못 읽음 → '알 수 없음' (reset 0). (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>`."""
+    가지 값 (`rev-parse --verify -q <가지>`) 으로 정한다: = 새 커밋 → 게시됨 → 실제 index 를 맞춘 뒤 첫 원인 (검토 · 관측 생략) · = 기대 HEAD → 게시 0 ·
+    그 밖 · 못 읽음 (rc ≠ 0 · timeout · OSError — 3 차 D-c) → '알 수 없음' (reset 0). (3 차 · D-a) 게시 뒤 git 은 길마다 셋 이하 — A: reset · rev-parse
+    HEAD · 관측 / B: 가지 읽기 · reset · rev-parse HEAD / 알 수 없음 · 게시 0: 가지 읽기 / reset 실패: 거기서 멈춤 (하네스 여유 60 ≥ 3 × 15 + 10 · T27c).
+    (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>`."""
     plan, c = run.plan, after["commit"]
     E_rel = plan["E_rel"]
     t_post = plan["post_publish_timeout_s"]
@@ -1291,11 +1297,14 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
 
     def branch_value(branch: str) -> tuple[str | None, str]:
         """(S10-P2b) 가지 값 — `rev-parse --verify -q <가지>` (timeout = post_publish_timeout_s · 소유 정체로 막지 않음 · c["steps"] 밖 — publish_check
-        에 적는다). 돌려줌 = (40 자 sha 또는 None, 읽은 꼴)."""
+        에 적는다). 돌려줌 = (40 자 sha 또는 None, 읽은 꼴). 끊김 (timeout) · 부르지 못함 (OSError — 3 차 D-c) 도 None (못 읽음 → '알 수 없음' 길 ·
+        Run.published 를 남긴다 — 예외로 올리면 Run.published 가 None 이라 rc 3 의 stderr 가 '게시 전' 이라고 잘못 적는다)."""
         try:
             g = run.git("rev-parse", "--verify", "-q", branch, timeout=t_post)
         except subprocess.TimeoutExpired:
             return None, f"timeout ({t_post:g} s 고정)"
+        except OSError as exc:                                         # 3 차 D-c
+            return None, f"OSError — {type(exc).__name__}: {exc}"[:200]
         v = g.stdout.strip()
         if g.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", v):
             return None, f"rc {g.returncode} · {g.stderr.strip()[:120]!r}"
@@ -1367,7 +1376,9 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     # 자체 검토 (v3 판 · 2026-12-16): 게시는 10 s 가 남았을 때만 한다 (게시 뒤 단계가 보통 배정 안에서 끝나게). 게시한 뒤의 단계는 남은 시간으로
     # 건너뛰지 않는다 — 건너뛰면 가지에는 E2 가 있는데 실제 index 에는 없어 'E2 삭제' 가 스테이지된 채 남는다 (다음 `git commit` 이 E2 를 지운다).
     # S10-P2 · P3 (본 세션 검토): 게시 뒤 git 의 timeout 은 정해진 값 (Run.left() 의 최소 1 s 가 아님) · 소유 정체로 막지 않는다 (쓰기가 아니다).
-    # 배정을 넘기면 within 거짓 → ok 아님 → rc 1 (11_after_commit.json) · 넘는 몫의 상한은 하네스 여유 (T27c).
+    # 배정을 넘기면 within 거짓 → ok 아님 → rc 1 (11_after_commit.json). 3 차 (D-a): 게시 뒤 git 은 길마다 셋 이하 (A: reset · rev-parse HEAD · 관측 /
+    # B: 가지 읽기 · reset · rev-parse HEAD — 관측 생략 / 알 수 없음 · 게시 0: 가지 읽기 / reset 실패: 거기서 멈춤) → 넘는 몫 ≤ 3 × 15 s + du ≤ 하네스
+    # 여유 60 s (T27c).
     ur_fail = None
     try:
         step("update-ref", "update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, head_before, need=10.0)
@@ -1405,14 +1416,15 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     c["head_after"] = head_after or None
     if head_after != new:
         raise RuntimeError(f"게시 뒤 HEAD 가 새 커밋이 아니다 ({head_after[:12]} ≠ {new[:12]}) — 다른 쓰기가 끼어듦 (새 커밋은 남긴다)")
-    try:                                                               # 관측만 — 실제 index 에 남은 스테이지 (남의 것 · 실패 아님)
+    if ur_fail is not None:                       # S10-P2b — 게시됨 · 맞춤 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토 · fail-closed)
+        c["real_index_staged_after"] = OBS_SKIPPED_PATH_B             # 3 차 D-a — 길 B 는 관측 생략 (게시 뒤 git = 가지 읽기 · reset · rev-parse HEAD 셋)
+        raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_fail}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
+                           "(게시됨 · 맞춤 끝 · 검토)")
+    try:                                                               # 관측만 (길 A · update-ref rc 0) — 실제 index 에 남은 스테이지 (남의 것 · 실패 아님)
         rest = run.git("diff", "--cached", "--name-only", "-z", timeout=t_post)
         c["real_index_staged_after"] = sorted(x for x in rest.stdout.split("\0") if x) if rest.returncode == 0 else f"rc {rest.returncode}"
     except subprocess.TimeoutExpired:
         c["real_index_staged_after"] = f"timeout ({t_post:g} s 고정)"
-    if ur_fail is not None:                       # S10-P2b — 게시됨 · 맞춤 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토 · fail-closed)
-        raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_fail}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
-                           "(게시됨 · 맞춤 끝 · 검토)")
     c.update({"rc": 0, "timed_out": False})
 
 
