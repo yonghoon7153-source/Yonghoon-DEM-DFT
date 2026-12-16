@@ -32,3 +32,14 @@ test("단계가 오르면 감정 폭·속도가 커진다 · 같은 요청 = 같
   assert.equal(cacheKey(buildRequest(voice, "a", "idle", 1)), cacheKey(buildRequest(voice, "a", "idle", 1)));
   assert.notEqual(cacheKey(buildRequest(voice, "a", "idle", 1)), cacheKey(buildRequest(voice, "a", "idle", 2)));
 });
+
+test("회귀: 빈 model·빈 환경변수는 보내기 전에 잡는다 (2026-12-16 422)", async () => {
+  // @ts-ignore
+  const { env, validateSegment } = await import("../bridge/voice.mjs");
+  process.env.TYPECAST_MODEL = "";
+  assert.equal(env("TYPECAST_MODEL"), undefined);
+  assert.throws(() => buildRequest({ ...voice, model: "" }, "안녕", "idle", 1), /model/);
+  assert.throws(() => buildRequest({ ...voice, model: undefined }, "네 [[pause 0.3]] 좋아요", "idle", 1), /model/);
+  assert.deepEqual(validateSegment(buildRequest(voice, "안녕", "idle", 1).body && { type: "tts", ...buildRequest(voice, "안녕", "idle", 1).body }), []);
+  assert.ok(validateSegment({ type: "tts", voice_id: "tc_x", model: "ssfm-v30", text: "a", output: { audio_tempo: 3 } }).length > 0);
+});

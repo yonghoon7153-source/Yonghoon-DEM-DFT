@@ -19,8 +19,15 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const API = "https://api.typecast.ai";
-export const CACHE_DIR = process.env.VOICE_CACHE_DIR ?? join(here, ".cache", "voice");
-const KEY = () => process.env.TYPECAST_API_KEY ?? "";
+export const CACHE_DIR = process.env.VOICE_CACHE_DIR ||  join(here, ".cache", "voice");
+/** 빈 값("TYPECAST_MODEL=")은 없는 것으로 본다 — `??` 는 "" 를 못 거른다 (2026-12-16 422 원인) */
+export const env = (k) => {
+  const v = (process.env[k] ?? "").trim();
+  return v === "" ? undefined : v;
+};
+const KEY = () => env("TYPECAST_API_KEY") ?? "";
+export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
+const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
 // ── 감정 키 · 단계 → 파라미터 (docs/04 · 06 의 12 표정과 같은 이름) ──
 const EMO = {
@@ -88,19 +95,22 @@ let voiceCache = null;
 /** TYPECAST_VOICE_ID 가 없으면 이름(기본 '하율')으로 찾는다 · 쓸 모델과 그 목소리가 지원하는 감정을 같이 */
 export async function resolveVoice() {
   if (voiceCache) return voiceCache;
-  const want = process.env.TYPECAST_VOICE_NAME ?? "하율";
+  const want = env("TYPECAST_VOICE_NAME") ?? "하율";
   const r = await fetch(`${API}/v3/voices`, { headers: { "X-API-KEY": KEY() } });
   if (!r.ok) throw new Error(`목소리 목록 ${r.status}`);
   const list = await r.json();
-  const id = process.env.TYPECAST_VOICE_ID;
+  const id = env("TYPECAST_VOICE_ID");
   const matches = list.filter((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
   // 동명이 여럿이면: 최신 모델(ssfm-v31)을 지원하는 것 → 그다음 목록 순서. 고른 근거를 같이 돌려준다.
   matches.sort((a, b) => +!!b.models?.some((m) => m.version === "ssfm-v31") - +!!a.models?.some((m) => m.version === "ssfm-v31"));
   const v = matches[0];
   if (!v) throw new Error(id ? `TYPECAST_VOICE_ID 없음: ${id}` : `'${want}' 목소리를 못 찾음 — TYPECAST_VOICE_ID 를 직접 주세요`);
-  const order = ["ssfm-v31", "ssfm-v30", "ssfm-v21"];
   const models = v.models ?? [];
-  const pick = process.env.TYPECAST_MODEL ?? order.find((o) => models.some((m) => m.version === o)) ?? "ssfm-v30";
+  const forced = env("TYPECAST_MODEL");
+  if (forced && !MODELS.includes(forced)) throw new Error(`TYPECAST_MODEL 값이 문서 enum 밖: ${forced}`);
+  if (forced && !models.some((m) => m.version === forced)) throw new Error(`이 목소리는 ${forced} 를 지원하지 않음 (지원: ${models.map((m) => m.version).join(",")})`);
+  const pick = forced ?? MODELS.find((o) => models.some((m) => m.version === o));
+  if (!pick) throw new Error("이 목소리가 지원하는 모델이 없음");
   const emotions = models.find((m) => m.version === pick)?.emotions ?? ["normal"];
   voiceCache = {
     voiceId: v.voice_id,
@@ -110,6 +120,8 @@ export async function resolveVoice() {
     matched: matches.length,
     candidates: matches.map((x) => `${x.voice_id} ${x.gender ?? ""}/${x.age ?? ""} [${(x.models ?? []).map((m) => m.version).join(",")}]`),
     byId: !!id,
+    gender: v.gender,
+    age: v.age,
   };
   return voiceCache;
 }
@@ -130,11 +142,30 @@ export function buildRequest(voice, text, emotion, stage, volume = 100) {
           output: { audio_format: "mp3", audio_tempo: p.tempo, audio_pitch: p.pitch, volume },
         },
   );
+  const bad = segs.flatMap(validateSegment);
+  if (bad.length) throw Object.assign(new Error(`요청 검사 실패: ${bad.join(" · ")}`), { code: "BAD_REQUEST" });
   if (segs.length === 1) {
     const { type, ...one } = segs[0];
     return { path: "/v1/text-to-speech", body: one };
   }
   return { path: "/v1/text-to-speech/compose", body: { segments: segs } };
+}
+
+/** 문서 스키마 대조 (보내기 전에 잡는다): 필수 · enum · 범위 */
+export function validateSegment(s) {
+  if (s.type === "pause") return s.duration_seconds > 0 && s.duration_seconds <= 10 ? [] : ["pause duration_seconds 0<…≤10"];
+  const e = [];
+  if (!/^(tc|uc)_/.test(s.voice_id ?? "")) e.push("voice_id 는 tc_/uc_ 로 시작");
+  if (!MODELS.includes(s.model)) e.push(`model 비었거나 enum 밖 (${JSON.stringify(s.model)})`);
+  if (!s.text || s.text.length > 2000) e.push("text 1–2000자");
+  const p = s.prompt;
+  if (p && (p.emotion_type !== "preset" || !PRESETS.includes(p.emotion_preset) || !(p.emotion_intensity >= 0 && p.emotion_intensity <= 2))) e.push("prompt preset/intensity 0–2");
+  const o = s.output ?? {};
+  if (o.volume !== undefined && !(Number.isInteger(o.volume) && o.volume >= 0 && o.volume <= 200)) e.push("volume 정수 0–200");
+  if (o.audio_pitch !== undefined && !(Number.isInteger(o.audio_pitch) && o.audio_pitch >= -12 && o.audio_pitch <= 12)) e.push("audio_pitch 정수 −12–12");
+  if (o.audio_tempo !== undefined && !(o.audio_tempo >= 0.5 && o.audio_tempo <= 2)) e.push("audio_tempo 0.5–2");
+  if (o.audio_format !== undefined && !["wav", "mp3"].includes(o.audio_format)) e.push("audio_format wav|mp3");
+  return e;
 }
 
 export function cacheKey(req) {
@@ -159,8 +190,12 @@ export async function synthesize(text, emotion, stage) {
     body: JSON.stringify(req.body),
   });
   if (!r.ok) {
-    const e = await r.json().catch(() => ({}));
-    throw new Error(`Typecast ${r.status} ${e.error_code ?? ""}`.trim());
+    // 응답 본문의 사유를 그대로 (키는 요청 헤더에만 있고 응답·로그엔 안 들어간다) + 보낸 모양 요약
+    const raw = (await r.text().catch(() => "")).slice(0, 1500);
+    const shape = req.body.segments
+      ? req.body.segments.map((s) => (s.type === "pause" ? `pause ${s.duration_seconds}` : `tts ${s.model} ${s.prompt?.emotion_preset}`)).join(" | ")
+      : `tts ${req.body.model} ${req.body.prompt?.emotion_preset}`;
+    throw new Error(`Typecast ${r.status} ${req.path} [${shape}] 응답: ${raw}`);
   }
   const audio = Buffer.from(await r.arrayBuffer());
   await mkdir(CACHE_DIR, { recursive: true });

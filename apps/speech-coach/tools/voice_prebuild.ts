@@ -51,8 +51,16 @@ if (!voiceConfigured()) {
   console.error("TYPECAST_API_KEY 가 없어요 — bridge/.env.local 또는 셸 환경변수에 넣어 주세요.");
   process.exit(2);
 }
+if (process.argv.includes("--voices")) {
+  // 성인 여성 대안 목록 (생성 없음 · 조회만): 문서의 /v3/voices 필터 gender · age · model
+  const r = await fetch("https://api.typecast.ai/v3/voices?model=ssfm-v31&gender=female&age=young_adult", { headers: { "X-API-KEY": process.env.TYPECAST_API_KEY! } });
+  const list = r.ok ? await r.json() : [];
+  console.log(`성인(young_adult) 여성 · ssfm-v31: ${list.length}개 (HTTP ${r.status})`);
+  for (const x of list.slice(0, 20)) console.log(`  ${x.voice_name?.kor ?? x.voice_name?.eng} · ${x.voice_id} · ${x.age} · ${(x.use_cases ?? []).join(",")} · 감정 ${(x.models ?? []).find((m: any) => m.version === "ssfm-v31")?.emotions?.join(",") ?? ""} · 미리듣기 ${x.preview_url ?? "-"}`);
+  process.exit(0);
+}
 const v = await resolveVoice();
-console.log(`목소리: ${v.name} · ${v.byId ? "TYPECAST_VOICE_ID 로 지정" : `이름으로 찾음 (일치 ${v.matched}개)`} · 모델 ${v.model} · 감정 ${v.emotions.join(",")}`);
+console.log(`목소리: ${v.name} (${v.gender}/${v.age}) · ${v.byId ? "TYPECAST_VOICE_ID 로 지정" : `이름으로 찾음 (일치 ${v.matched}개)`} · 모델 ${v.model} · 감정 ${v.emotions.join(",")}`);
 v.candidates.forEach((c: string, i: number) => console.log(`  ${i === 0 ? "고름" : "후보"} ${c}`));
 console.log(`캐시 폴더: ${CACHE_DIR}`);
 let made = 0;
