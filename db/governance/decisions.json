@@ -18520,6 +18520,85 @@
         }
       ],
       "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다 (판독 도구가 대조한다)."
+    },
+    {
+      "id": "D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_gbrlx010_rerun_r1_amend2_legacy_parent",
+      "amends": [
+        "D-2026-12-15-dem-req03-gbrlx010-rerun-r1"
+      ],
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 — 402147 (gbrlx010 · 옛 실행기) → gbrlx010r1 (다시 돌리기)"
+        ],
+        "tasks": [
+          "relaxed_separation_work"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield · BFGS relax"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 2 단계 — 010r1 결과 전 개정 ①: 옛 실행기 부모 (402147) 예외는 02 좌표에만 · 01 은 기존 증거 수준 표시 · R7 · R8 고친 뒤 r1 입력",
+      "statement": "D-2026-12-15-dem-req03-gbrlx010-rerun-r1 에 결과 전 개정을 단다 (F 노트 §9 의 ① 길 · 반박 두 곳 GL 회신 뒤). ① 옛 실행기로 돈 402147 을 gbrlx010r1 의 부모로 받는 예외는 402147 의 02_open_relax 마지막 다 쓰인 ATOMIC_POSITIONS (verified-carry · 실물 블록 79/79) 에만 쓴다 — 다른 잡 · 다른 단계 · 다른 옛 실행기 잡 · 111 · 110 으로 넘어가지 않는다. ② r1 이 옮겨 오는 01_gb_relax 는 기존 증거 수준으로 표시한다 — 옛 실행기는 입력 · PP 를 MD5 로만 대조했고 RUNTIME_SHA256 · 실행 뒤 입력/PP 대조가 없다 (지금 실행기의 사후 검사보다 약하다). 그 수준을 r1 기록 (증명 legacy_parent_proof.json · rerun_ledger.json) 과 허브에 적는다. ③ r1 입력을 만들기 전에 GL 대조표 R7 (PP 걸름 _pp_source_reasons) · R8 (옛 .receipt 손 영수증) 과 증명 원장 · 검사 (R9 · R10) 를 고친다. 고친 도구로 실물 회수본 (db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147) 에서 증명 · r1 입력을 다시 내서 F 노트 §5 · Codex GL 재현값 (증명 1b51c8cd… · r1 SHA256SUMS 035ad112… · 02_open_relax_r1.in 0c00d163…) 과 바이트로 대조한다 — 다르면 r1 을 내지 않고 어디가 왜 다른지 적고 묻는다. ④ r1 폴더를 커밋할 때 rerun_ledger.json 을 같이 커밋한다 (agy A-P2-1). ⑤ 나머지 (R1 다시 돌리기 길 · mixing_beta 0.2 → 0.1 · 7 일 제출 줄 · 한 번에 하나 · amend1-order 의 차례 gbrlx111 → gbrlx010r1 → gbrlx110 · 010r1 은 111 이 큐를 떠난 뒤 · 010r1 도 한도 · R1 에 걸리면 010 값 없음 · 그때 결과 전 개정 여부를 묻는다) 는 그대로다. ② 길 (옛 실행기 부모를 받지 않고 010 을 처음부터) 은 택하지 않는다.",
+      "rationale": "F 고침 (옛 실행기 잇기 · 가림 증명) 으로 r1 결정의 전제 ('카드에 이미 있는 길이라 새 코드 · 새 반박 없이 바로 잇는다') 가 깨졌다 — 새 모듈 · 새 판독 길이 생겼고 실패 부모를 사후 검사보다 약한 증거로 받는다. 그래서 반박 두 곳에 같은 요청서 (GL) 를 보냈고 둘 다 ① 길 조건부 GO 다: Codex A1 '이 예외를 402147 02 좌표에 한정하고, 01은 기존 증거 수준을 표시' (원회수 커밋 0be078d00 → 기준 커밋 해당 경로 변경 0 건 · RAW 19 건 대조 통과 · 증명 · SHA256SUMS · 입력 sha 재현) · agy A1 ⚑보조 '단일 고정 이력 잡 402147 에 한해 · 개정 비준 + A-P1-1 · A-P1-2 · A-P2-2 수정 전제 · r1 커밋 시 rerun_ledger.json 동반'. ② 길은 402147 벽시계 516010 s ≈ 6.0 일이 더 들고 ibb 는 01-02 까지라 110 몫이 사라진다. 01 은 실물에서 R1 을 넘었고 허용 목록이 실물에서 다 통과했다 (F 노트 §5). R7 · R8 은 agy P1 · Codex P2 로 엇갈렸고 사용자가 '입력 만들기 전에 고친다' 로 정했다 (010r1 은 111 이 큐를 떠난 뒤라 여유 있음).",
+      "decision_state": "active",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "2 단계 W 0 건 · 402147 회수 판독은 단계 · 대조 잡 · G2 · R0 통과 여부만 봤다 (W_sep_relax 없음) · 이 개정은 부모 증거 수준과 입력 만들기 순서만 정한다 (W 값과 무관)",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "kb/projects/dem_req03_gb_relax_legacy_redaction_fix_2026_12_15.md",
+        "kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md",
+        "kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md",
+        "kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md",
+        "tools/wad/gb_relax_parent_proofs.py",
+        "tools/wad/gb_rigid_separation.py"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-16",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-16",
+          "state": "proposed",
+          "by": "claude",
+          "note": "GL 대조표 §5 네 질문 — 권고: ① 재현한 것 다 고침 ② R7 · R8 입력 전에 고침 + 402147 실물 바이트 대조 ③ θ V1 고치고 핀 다시 뒤 실행 ④ F 노트 §9 ① (예외 = 402147 02 좌표 · 01 = 기존 증거 수준 표시)"
+        },
+        {
+          "at": "2026-12-16",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-16 KST 'ㅇㅇ' — 질문: 'GL 질문 네 개를 위 권고대로 정하고, 고친 묶음 (회수 블록 v2 · θ V1 핀) 작업을 시작할까요?' · 네 질문 (대조표 claude_GL_reconcile_… §5): ① 한쪽만 낸 지적 — 우리가 재현한 것은 고친 묶음에 다 넣는다 ② PP 걸름 · 손 영수증 (R7 · R8) — r1 입력을 만들기 전에 고치고 402147 실물로 다시 내서 바이트 대조 ③ θ V1 kgy — 고치고 핀 다시 · 그다음 실행 ④ 010r1 결과 전 개정 (F 노트 §9) — ① (예외를 402147 02 좌표에 한정 · 01 은 기존 증거 수준 표시)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-16T13:27:45Z",
+        "commit": "e5128252f99b45e40391c8fde820da813f80df69",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-16 KST 'ㅇㅇ' — 질문: 'GL 질문 네 개를 위 권고대로 정하고, 고친 묶음 (회수 블록 v2 · θ V1 핀) 작업을 시작할까요?' · 네 질문 (대조표 claude_GL_reconcile_… §5): ① 한쪽만 낸 지적 — 우리가 재현한 것은 고친 묶음에 다 넣는다 ② PP 걸름 · 손 영수증 (R7 · R8) — r1 입력을 만들기 전에 고치고 402147 실물로 다시 내서 바이트 대조 ③ θ V1 kgy — 고치고 핀 다시 · 그다음 실행 ④ 010r1 결과 전 개정 (F 노트 §9) — ① (예외를 402147 02 좌표에 한정 · 01 은 기존 증거 수준 표시)",
+        "decision_digest": "sha256:2b4a0ab8177abf4f6144e4d1715c9a01e5db5d70f7f7a9fc4b72628b3b39b409"
+      }
     }
   ]
 }
