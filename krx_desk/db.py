@@ -1075,12 +1075,21 @@ def _rename_retry_local(src: Path, dst: Path) -> None:
 
 def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = None) -> int | None:
     """재시작·장애 복구 시 외부 활성 포인터(current_release.json)의 run_id를 기준으로
-    SQLite active_releases 및 daily_rankings를 단일 트랜잭션으로 수렴시킵니다 (0건 빈 탭 포함)."""
+    불변 릴리스의 68/68 SHA-256 무결성을 먼저 검증한 뒤 SQLite active_releases 및 daily_rankings를
+    단일 트랜잭션으로 수렴시킵니다 (0건 빈 탭 포함, 손상 릴리스는 DB 활성화 차단)."""
     ptr = _read_external_release_pointer(db_path, data_dir=data_dir)
     if not ptr:
         return None
     rid = ptr["run_id"]
     as_of = ptr["as_of_date"]
+    ddir = data_dir if data_dir is not None else db_path.parent
+    rel_name = str(ptr.get("release_dir") or "").strip()
+    if rel_name:
+        active_rel_dir = ddir / "releases" / rel_name
+        if not active_rel_dir.is_dir() or not _verify_release_dir_full_hashes(
+            active_rel_dir, expected_run_id=rid, expected_rel_dir=rel_name
+        ):
+            return None
     try:
         with get_conn(db_path) as conn:
             has_staged = conn.execute(
@@ -1422,6 +1431,10 @@ def reconcile_runtime_state(
         ptr_rid: int | None = None
         ptr_rel_name = ""
         active_dir: Path | None = None
+        # Codex 6.3 R17 P0-1: Track external pointer target INDEPENDENTLY of hash validity so a corrupted
+        # committed active release is NEVER quarantined and its staged DB rows are NEVER deleted or activated!
+        pointed_dir: Path | None = None
+        pointed_rid: int | None = None
 
         if ptr_path.exists():
             try:
@@ -1435,6 +1448,8 @@ def reconcile_runtime_state(
                         and (cand_rid is None or (type(cand_rid) is int and cand_rid > 0))
                     ):
                         cand_dir = ddir / "releases" / cand_rel
+                        pointed_dir = cand_dir
+                        pointed_rid = cand_rid
                         if cand_dir.is_dir() and _verify_release_dir_full_hashes(
                             cand_dir, expected_run_id=cand_rid, expected_rel_dir=cand_rel
                         ):
@@ -1446,21 +1461,50 @@ def reconcile_runtime_state(
             except Exception:
                 ptr_valid = False
 
-        rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
-        repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=False)
+        # Codex 6.3 R17 P0-1: Only activate DB & mirror when external pointer is verified 68/68 intact!
+        if ptr_valid:
+            rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
+            repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=False)
+        else:
+            rid = None
+            repaired = False
 
-        # Quarantine any uncommitted orphan stages in releases/ (NEVER touch committed active_dir!)
+        # Quarantine any uncommitted orphan stages in releases/ (NEVER touch committed active_dir OR pointed_dir!)
         releases_root = ddir / "releases"
         if releases_root.is_dir():
-            act_resolved = active_dir.resolve() if active_dir is not None else None
+            protected_dirs: set[Path] = set()
+            if active_dir is not None:
+                protected_dirs.add(active_dir.resolve())
+            if pointed_dir is not None:
+                protected_dirs.add(pointed_dir.resolve())
             for sub in list(releases_root.iterdir()):
                 if not sub.is_dir():
                     continue
-                if act_resolved is not None and sub.resolve() == act_resolved:
+                if sub.resolve() in protected_dirs:
                     continue
+                if pointed_rid is not None:
+                    m_sub = _REL_DIR_RID_RE.match(sub.name)
+                    if m_sub and int(m_sub.group(1)) == pointed_rid:
+                        continue
                 if (sub / ".uncommitted").exists():
                     if _quarantine_uncommitted_stage(ddir, sub, db_path=db_path):
                         markers_cleaned = True
+
+        def _find_valid_backups(pm_rid_hint: int | None = None) -> list[Path]:
+            cands: list[Path] = []
+            if pm_rid_hint is not None:
+                exact_b = lat.parent / f".{lat.name}_backup_{pm_rid_hint}"
+                if exact_b.is_dir():
+                    cands.append(exact_b)
+            for b in sorted(lat.parent.glob(f".{lat.name}_backup_*"), key=lambda p: p.stat().st_mtime, reverse=True):
+                if b.is_dir() and b not in cands:
+                    cands.append(b)
+            return [
+                b for b in cands
+                if not (b / ".uncommitted").exists()
+                and (b / "current.json").exists()
+                and _verify_release_dir_full_hashes(b)
+            ]
 
         # Reconcile .release_promoting marker(s) based on external commit pointer & verified integrity
         pm_paths = list({(ddir / ".release_promoting").resolve(), (lat.parent / ".release_promoting").resolve()})
@@ -1522,50 +1566,64 @@ def reconcile_runtime_state(
                     else:
                         delete_staged_release_rankings(pm_rid, db_path=db_path)
 
-                # If latest holds uncommitted artifacts, restore backup if available, else remove uncommitted latest!
-                lat_is_uncommitted = lat.exists() and (
-                    (lat / ".uncommitted").exists()
-                    or not (lat / "current.json").exists()
-                    or not _verify_release_dir_full_hashes(lat)
-                )
-                if lat_is_uncommitted:
-                    backup_cand = lat.parent / f".{lat.name}_backup_{pm_rid}" if pm_rid is not None else None
-                    tmp_rm = lat.parent / f".{lat.name}_recover_rm_{os.getpid()}"
-                    if backup_cand is not None and backup_cand.is_dir() and not (backup_cand / ".uncommitted").exists():
+                # Codex 6.3 R17 P0-2: Restore valid backup even when latest/ is ABSENT (after failed rollback)!
+                valid_backups = _find_valid_backups(pm_rid)
+                backup_cand = valid_backups[0] if valid_backups else None
+                tmp_rm = lat.parent / f".{lat.name}_recover_rm_{os.getpid()}"
+
+                if not lat.exists():
+                    if backup_cand is not None:
                         try:
-                            if tmp_rm.exists():
-                                shutil.rmtree(tmp_rm, ignore_errors=True)
-                            _rename_retry_local(lat, tmp_rm)
                             _rename_retry_local(backup_cand, lat)
-                            shutil.rmtree(tmp_rm, ignore_errors=True)
                             repaired = True
                         except Exception:
                             pass
-                    else:
-                        try:
-                            if tmp_rm.exists():
+                else:
+                    lat_is_uncommitted = (
+                        (lat / ".uncommitted").exists()
+                        or not (lat / "current.json").exists()
+                        or not _verify_release_dir_full_hashes(lat)
+                    )
+                    if lat_is_uncommitted:
+                        if backup_cand is not None:
+                            try:
+                                if tmp_rm.exists():
+                                    shutil.rmtree(tmp_rm, ignore_errors=True)
+                                _rename_retry_local(lat, tmp_rm)
+                                _rename_retry_local(backup_cand, lat)
                                 shutil.rmtree(tmp_rm, ignore_errors=True)
-                            _rename_retry_local(lat, tmp_rm)
-                            shutil.rmtree(tmp_rm, ignore_errors=True)
-                        except Exception:
-                            shutil.rmtree(lat, ignore_errors=True)
-                        if lat.exists():
-                            # Still locked: strip release.json/current.json so it can NEVER verify cleanly
-                            for mfn in ("release.json", "current.json"):
-                                mp = lat / mfn
-                                if mp.exists():
-                                    try:
-                                        _unlink_retry_local(mp)
-                                    except OSError:
-                                        pass
+                                repaired = True
+                            except Exception:
+                                pass
                         else:
-                            repaired = True
+                            try:
+                                if tmp_rm.exists():
+                                    shutil.rmtree(tmp_rm, ignore_errors=True)
+                                _rename_retry_local(lat, tmp_rm)
+                                shutil.rmtree(tmp_rm, ignore_errors=True)
+                            except Exception:
+                                shutil.rmtree(lat, ignore_errors=True)
+                            if lat.exists():
+                                # Still locked: strip release.json/current.json so it can NEVER verify cleanly
+                                for mfn in ("release.json", "current.json"):
+                                    mp = lat / mfn
+                                    if mp.exists():
+                                        try:
+                                            _unlink_retry_local(mp)
+                                        except OSError:
+                                            pass
+                            else:
+                                repaired = True
 
-                # Clear promote_marker ONLY when uncommitted latest is completely removed or validly restored!
-                lat_safe_now = (not lat.exists()) or (
-                    not (lat / ".uncommitted").exists()
-                    and (lat / "current.json").exists()
-                    and _verify_release_dir_full_hashes(lat)
+                # Clear promote_marker ONLY when no unrestored valid backup remains AND latest is cleanly absent or verified!
+                remaining_valid_backups = _find_valid_backups(pm_rid)
+                lat_safe_now = (not remaining_valid_backups) and (
+                    (not lat.exists())
+                    or (
+                        not (lat / ".uncommitted").exists()
+                        and (lat / "current.json").exists()
+                        and _verify_release_dir_full_hashes(lat)
+                    )
                 )
                 if lat_safe_now:
                     try:
@@ -1573,6 +1631,17 @@ def reconcile_runtime_state(
                         markers_cleaned = True
                     except OSError:
                         pass
+
+        # Codex 6.3 R17 P0-2: Even if .release_promoting was already absent while external pointer & latest/ are absent,
+        # restore any intact 68/68 verified backup directory automatically!
+        if not ptr_path.exists() and not lat.exists():
+            valid_backups_orphan = _find_valid_backups(None)
+            if valid_backups_orphan:
+                try:
+                    _rename_retry_local(valid_backups_orphan[0], lat)
+                    repaired = True
+                except Exception:
+                    pass
 
         # Clean stale temporary pointer files
         for tmp_p in ddir.glob(".current_release_*.tmp"):

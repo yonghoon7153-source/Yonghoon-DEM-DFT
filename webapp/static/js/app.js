@@ -199,21 +199,29 @@
     return true;
   }
 
+  var STRICT_RELEASE_TAG_RE = /^run([1-9]\d*)(?:_([0-9A-Za-z]+))?$/;
+
+  function isStrictReleaseTag(val) {
+    if (typeof val !== "string" || !val || val !== val.trim()) return false;
+    return STRICT_RELEASE_TAG_RE.test(val);
+  }
+
   function extractReleaseTag(snap) {
     if (!snap || !snap.meta) return "";
-    if (snap.meta.release_tag) return String(snap.meta.release_tag).trim();
-    return "";
+    var raw = snap.meta.release_tag;
+    if (!isStrictReleaseTag(raw)) return "";
+    return raw;
   }
 
   function syncReleaseTag(snap) {
-    state.releaseTagStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
     var tag = extractReleaseTag(snap);
+    state.releaseTagStrict = Boolean(tag);
     if (tag) state.releaseTag = tag;
   }
 
   function releaseQueryFor(tag, forceTs) {
     var parts = [];
-    if (tag) parts.push("r=" + encodeURIComponent(tag));
+    if (isStrictReleaseTag(tag)) parts.push("r=" + encodeURIComponent(tag));
     if (forceTs) parts.push("t=" + encodeURIComponent(String(forceTs)));
     return parts.length ? ("?" + parts.join("&")) : "";
   }
@@ -223,8 +231,8 @@
   }
 
   function hasValidSnapshotTag(snap) {
-    // Codex 6.3 R9/R10/R11 P0-1 & P1-C: Require strict positive integer analyzed_count AND meta.run_id,
-    // valid as_of_date, explicit run<N>_... release_tag, AND exact generation-ID equality
+    // Codex 6.3 R9/R10/R11/R17 P0-1, P1-C & P2-1: Require strict positive integer analyzed_count AND meta.run_id,
+    // valid as_of_date, strict non-padded non-zero-leading run<N>_... release_tag, AND exact generation-ID equality
     if (!snap || !snap.meta) return false;
     var rawCnt = snap.meta.analyzed_count;
     if (typeof rawCnt !== "number" || !Number.isInteger(rawCnt) || rawCnt <= 0) return false;
@@ -232,7 +240,7 @@
     if (!asOf || asOf === "-") return false;
     var tag = extractReleaseTag(snap);
     if (!tag) return false;
-    var tagMatch = /^run(\d+)(?:_[0-9A-Za-z]+)?$/.exec(tag);
+    var tagMatch = STRICT_RELEASE_TAG_RE.exec(tag);
     if (!tagMatch) return false;
     var rawRid = snap.meta.run_id;
     if (typeof rawRid !== "number" || !Number.isInteger(rawRid) || rawRid <= 0) return false;
@@ -246,15 +254,13 @@
   }
 
   function isPayloadTagCompatible(payloadTag, expectedTag) {
-    // Codex 6.3 R9 P0-A: Strictly require non-empty matching explicit generation tags (ZERO tagless acceptance path!)
-    var exp = String(expectedTag || "").trim();
-    var got = String(payloadTag || "").trim();
-    if (!exp || !got) return false;
-    return got === exp;
+    // Codex 6.3 R9/R17 P0-A & P2-1: Strictly require valid non-padded matching explicit generation tags!
+    if (!isStrictReleaseTag(payloadTag) || !isStrictReleaseTag(expectedTag)) return false;
+    return payloadTag === expectedTag;
   }
 
   function isValidStocksPayload(idxData, snapObj, expectedTag) {
-    // Codex 6.3 R9/R10 P1-A: Verify stocks.json completeness (non-empty, matches strict int count & snapshot.analyzed_count, unique codes, exact tag)
+    // Codex 6.3 R9/R10/R17 P1-A & P2-1: Verify stocks.json completeness (non-empty, strict int count, unique non-padded codes, exact tag)
     if (!idxData || !Array.isArray(idxData.items)) return false;
     if (!isPayloadTagCompatible(idxData.release_tag, expectedTag)) return false;
     var items = idxData.items;
@@ -275,9 +281,9 @@
     }
     var seen = Object.create(null);
     for (var i = 0; i < n; i++) {
-      var cd = items[i] && items[i].code ? String(items[i].code) : "";
-      if (!cd || seen[cd]) return false;
-      seen[cd] = 1;
+      var rawCd = items[i] && items[i].code;
+      if (typeof rawCd !== "string" || !rawCd || rawCd !== rawCd.trim() || seen[rawCd]) return false;
+      seen[rawCd] = 1;
     }
     return true;
   }

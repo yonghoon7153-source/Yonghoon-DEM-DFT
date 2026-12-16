@@ -1252,3 +1252,172 @@ def test_codex63_r16_p0_1_p0_2_p1_4_p2_1_p2_2_promotion_recovery_tags_and_briefi
         raw_txt = resp_b.get_data(as_text=True)
         for forbidden in ('"generator"', '"revision"', '"codex_review"', "nano_banana"):
             assert forbidden not in raw_txt, f"[P2-2] leaked {forbidden} on dynamic {ep}"
+
+
+def test_codex63_r17_p0_1_p0_2_p1_4_corrupt_active_backup_restore_and_lock_release(tmp_path, monkeypatch):
+    """gpt-6.3-astra R17 P0-1, P0-2 & P1-4 종합 회귀 검증:
+    1) P0-1: 포인터가 커밋된 활성 릴리스의 샤드가 손상(67/68)된 상태에서 reconcile_runtime_state() 실행 시
+       활성 디렉터리 격리 금지, DB 활성화 금지(111 유지), 스테이징 랭킹 보존, intact 미러 보존.
+    2) P0-2A: 외부 포인터 부재 + 백업 복원 rename 실패 시 이전 세대 보호 포인터 유지 -> 즉시 200 & 복구 후 latest 복원.
+    3) P0-2B: 외부 포인터 부재 + latest 부재 + 정상 백업 잔존 시 재시작 복구로 백업에서 latest 복원 (잠금 중 마커 조기 삭제 금지).
+    4) P1-4: run_pipeline() 시작 직후 reconcile_runtime_state() 예외 발생 시 배치 락 확실히 해제."""
+    import json
+    import shutil
+    from pathlib import Path
+    import freeze as F
+    import content as C
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    tdb = tmp_path / "r17.db"
+    db.init_db(tdb)
+
+    def _mk_rel(rdir: Path, rid: int, tag: str, close_px: int):
+        (rdir / "details").mkdir(parents=True, exist_ok=True)
+        bkt = detail_bucket("005930")
+        snap = {
+            "meta": {
+                "run_id": rid, "release_tag": tag, "as_of_date": "2026-12-16",
+                "analyzed_count": 1, "corp_liquid_count": 1,
+                "confirmed_5_5_count": 1, "fin_and_rebound_count": 1,
+                "market_counts": {"KOSPI": 1},
+            },
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {
+                "top30": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "fin_score": 4, "rebound_score": 5}],
+                "top100": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}],
+                "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": [],
+            },
+        }
+        det = {
+            "code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16",
+            "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "last_vol": 1000,
+            "fin_score": 4, "rebound_score": 5,
+            "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}],
+        }
+        (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": 1, "items": [{"code": "005930", "as_of": "2026-12-16", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}]}),
+            encoding="utf-8",
+        )
+        (rdir / "featured_details.json").write_text(json.dumps({"005930": det}), encoding="utf-8")
+        (rdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        for bi in range(64):
+            (rdir / "details" / f"{bi:02d}.json").write_text(
+                json.dumps({"005930": det} if f"{bi:02d}" == bkt else {}),
+                encoding="utf-8",
+            )
+        return snap
+
+    # ── 1) R17 P0-1: Corrupted committed active release MUST NOT be quarantined or DB-activated! ──
+    d1 = tmp_path / "p01_corrupt"
+    lat1 = d1 / "latest"
+    r111 = d1 / "releases" / "run_111_20261216_183800"
+    sn111 = _mk_rel(r111, 111, "run111_20261216183800", 71000)
+    run_daily._promote_release(r111, lat1, run_id=111, as_of_date="2026-12-16", snapshot=sn111, db_path=tdb)
+
+    r112 = d1 / "releases" / "run_112_20261216_190000"
+    sn112 = _mk_rel(r112, 112, "run112_20261216190000", 72000)
+    orig_commit = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash after ptr")))
+    try:
+        run_daily._promote_release(r112, lat1, run_id=112, as_of_date="2026-12-16", snapshot=sn112, db_path=tdb)
+        assert False
+    except RuntimeError:
+        pass
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+
+    # Corrupt 1 byte in r112/details/63.json (67/68 SHA-256)
+    s63 = r112 / "details" / "63.json"
+    s63.write_bytes(s63.read_bytes() + b" ")
+    res_p01 = db.reconcile_runtime_state(db_path=tdb, data_dir=d1, latest_dir=lat1, hold_lock=True)
+    assert res_p01["reconciled_run_id"] is None
+    assert r112.is_dir(), "Committed active dir MUST NOT be quarantined on hash failure!"
+    assert (r112 / ".uncommitted").exists() and (d1 / ".release_promoting").exists()
+    assert lat1.is_dir() and (lat1 / "details" / "63.json").exists()
+    with db.get_conn(tdb) as conn:
+        act_rid = conn.execute("SELECT run_id FROM active_releases WHERE as_of_date='2026-12-16'").fetchone()[0]
+        assert act_rid == 111, f"Corrupted 112 must NOT activate in DB (got {act_rid})"
+        assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 112").fetchone()[0] == 2
+        assert conn.execute("SELECT COUNT(*) FROM ranking_version_tabs WHERE run_id = 112").fetchone()[0] == 2
+
+    # ── 2) R17 P0-2A: Missing ext pointer + backup restore fail MUST keep guard pointer & recover cleanly ──
+    d2 = tmp_path / "p02a"
+    lat2 = d2 / "latest"
+    r111_2 = d2 / "releases" / "run_111_20261216_183800"
+    sn111_2 = _mk_rel(r111_2, 111, "run111_20261216183800", 71000)
+    run_daily._promote_release(r111_2, lat2, run_id=111, as_of_date="2026-12-16", snapshot=sn111_2, db_path=tdb)
+    (d2 / "current_release.json").unlink()  # External pointer absent, latest/ & r111_2 valid
+
+    monkeypatch.setattr(C, "DATA_DIR", d2)
+    monkeypatch.setattr(C, "LATEST_DIR", lat2)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb)
+    monkeypatch.setattr(F, "STAGING", d2 / "dist_st")
+    monkeypatch.setattr(F, "DIST", d2 / "dist_out")
+    client = web_app.app.test_client()
+
+    r112_2 = d2 / "releases" / "run_112_20261216_191000"
+    sn112_2 = _mk_rel(r112_2, 112, "run112_20261216191000", 72000)
+    orig_replace = Path.replace
+    orig_rn = run_daily._rename_retry
+    monkeypatch.setattr(Path, "replace", lambda self, t: (_ for _ in ()).throw(PermissionError("ptr fail")) if Path(t).name == "current_release.json" and "init" not in self.name else orig_replace(self, t))
+    monkeypatch.setattr(run_daily, "_rename_retry", lambda s, d: (_ for _ in ()).throw(PermissionError("backup restore fail")) if "_backup_" in Path(s).name else orig_rn(s, d))
+    try:
+        run_daily._promote_release(r112_2, lat2, run_id=112, as_of_date="2026-12-16", snapshot=sn112_2, db_path=tdb)
+        assert False
+    except PermissionError:
+        pass
+    monkeypatch.setattr(Path, "replace", orig_replace)
+    monkeypatch.setattr(run_daily, "_rename_retry", orig_rn)
+
+    # Guard pointer MUST survive failed rollback -> service immediately serves run_111 HTTP 200!
+    assert (d2 / "current_release.json").exists()
+    assert json.loads((d2 / "current_release.json").read_text(encoding="utf-8"))["run_id"] == 111
+    assert client.get("/api/snapshot.json").status_code == 200
+    res_p02a = db.reconcile_runtime_state(db_path=tdb, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_p02a["mirror_repaired"] is True and res_p02a["markers_cleaned"] is True
+    assert lat2.is_dir() and not (d2 / ".release_promoting").exists()
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert F.build_dist().exists()
+
+    # ── 3) R17 P0-2B: Even if ext pointer AND latest/ are BOTH absent while valid backup remains -> recover! ──
+    (d2 / "current_release.json").unlink()
+    shutil.move(str(lat2), str(d2 / ".latest_backup_112"))
+    (d2 / ".release_promoting").write_text(json.dumps({"run_id": 112, "release_dir": "run_112_x"}), encoding="utf-8")
+    assert not lat2.exists() and not (d2 / "current_release.json").exists()
+
+    # First reconcile while rename is still locked -> MUST NOT clear .release_promoting early!
+    orig_db_rn = db._rename_retry_local
+    monkeypatch.setattr(db, "_rename_retry_local", lambda s, d: (_ for _ in ()).throw(PermissionError("locked")))
+    res_locked = db.reconcile_runtime_state(db_path=tdb, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_locked["mirror_repaired"] is False and res_locked["markers_cleaned"] is False
+    assert (d2 / ".release_promoting").exists() and (d2 / ".latest_backup_112").is_dir()
+    monkeypatch.setattr(db, "_rename_retry_local", orig_db_rn)
+
+    # Lock released -> reconcile restores latest/ from backup and clears .release_promoting!
+    res_p02b = db.reconcile_runtime_state(db_path=tdb, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_p02b["mirror_repaired"] is True and res_p02b["markers_cleaned"] is True
+    assert lat2.is_dir() and not (d2 / ".release_promoting").exists()
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert F.build_dist().exists()
+
+    # ── 4) R17 P1-4: Batch lock MUST be released when reconcile_runtime_state raises in run_pipeline()! ──
+    d4 = tmp_path / "p14_lock"
+    d4.mkdir()
+    lp4 = d4 / "run_daily.lock"
+    orig_acq = db.acquire_batch_lock
+    orig_rec = db.reconcile_runtime_state
+    monkeypatch.setattr(db, "acquire_batch_lock", lambda *a, **kw: orig_acq(lock_path=lp4))
+    monkeypatch.setattr(db, "reconcile_runtime_state", lambda *a, **kw: (_ for _ in ()).throw(PermissionError("shard lock")))
+    try:
+        run_daily.run_pipeline(fast=True, db_path=tdb)
+        assert False, "Expected PermissionError from reconcile_runtime_state!"
+    except PermissionError:
+        pass
+    monkeypatch.setattr(db, "acquire_batch_lock", orig_acq)
+    monkeypatch.setattr(db, "reconcile_runtime_state", orig_rec)
+    assert not lp4.exists(), "Batch lock MUST be released in finally even if reconcile_runtime_state raises!"
+    lk_next = db.acquire_batch_lock(lock_path=lp4)
+    assert lk_next is not None
+    db.release_batch_lock(lk_next)
