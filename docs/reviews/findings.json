@@ -25466,6 +25466,16 @@
    "opened_in": "docs/data/coating_stage3b0_c0_diag_20261215/README.md",
    "title": "코팅 C-0 실행기 c0_diag_run.sh 의 status 가 끝나서 큐에서 빠진 잡을 squeue 오류로 찍음 — squeue -j 가 지워진 잡 번호에 rc 1 을 내면 SQUEUE_ERROR_RC_1 · FINISHED_OR_LEFT_QUEUE 는 rc 0 + 빈 출력일 때만",
    "note": "실제 잡 412184 = 정상 종료 (arms_done 8/8 · summary yes · 묶음 verified_complete · 요약 wall_s 42,847.66 s) · 반입 c519ab7f0 · 다음 실행기 판 (r3 · 계획 docs/reviews/coating_3b0r2_hold_disposition_plan_20261215.md §10 단계 3) 에서 지워진 잡 번호 오류를 큐에서 빠짐으로 읽고 sacct 로 교차 확인"
+  },
+  {
+   "id": "SELF-242",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "본 세션 (12-16 코팅 r3 초안 조수 둘의 자기 보고)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+   "title": "조수의 넓은 검색이 제한 자료 경로를 검색 범위에 넣고 출력만 나중에 거름 (grep -l · 파일 이름만 화면에 · 내용 비표시) — 12-16 코팅 r3 초안 조수 둘 (트랙 B 12-07 폴더 · W_ad · 언로딩 파일 이름) · Stage 2B results 폴더 최상위 이름 목록 한 번",
+   "note": "지시서에는 \"검색에서 제외\" 라고 적었으나 검색 명령 자체에서 빼지 않음 · 제한 자료 내용 열람은 보고되지 않음 · 다음 지시서 = 검색 명령에서 --exclude-dir / pathspec 제외로 막고, 넓은 검색은 대상 폴더를 좁혀서 · 등록 초안 §12 에 공개 기록 · v0.2 반입 6fc4be09c"
   }
  ]
 }
