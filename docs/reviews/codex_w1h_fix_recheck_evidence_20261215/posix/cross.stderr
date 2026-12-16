@@ -1,0 +1,66 @@
+test_17_cli_smoke_and_fail_closed_eval (__main__.TestCli.test_17_cli_smoke_and_fail_closed_eval) ... ok
+test_12_go_go_and_seed_matrix (__main__.TestEvaluator.test_12_go_go_and_seed_matrix) ... ok
+test_13_exact_10pct_boundary_strict (__main__.TestEvaluator.test_13_exact_10pct_boundary_strict) ... ok
+test_14_tech_precedence_and_identity_checks (__main__.TestEvaluator.test_14_tech_precedence_and_identity_checks) ... ok
+test_15_own_window_rule_enforced (__main__.TestEvaluator.test_15_own_window_rule_enforced) ... ok
+test_g1_ram_workload_for_14c_is_12c_gate (__main__.TestFrozenWave1GGapFor14c.test_g1_ram_workload_for_14c_is_12c_gate) ... ok
+test_g2_vram_preflight_refuses_cells_14 (__main__.TestFrozenWave1GGapFor14c.test_g2_vram_preflight_refuses_cells_14) ... ok
+test_g3_receipt_validation_refuses_14c_arm (__main__.TestFrozenWave1GGapFor14c.test_g3_receipt_validation_refuses_14c_arm) ... ok
+test_g4_run_tau2_16_has_no_input_fingerprint (__main__.TestFrozenWave1GGapFor14c.test_g4_run_tau2_16_has_no_input_fingerprint) ... ok
+test_16_locked_producer_accepts_14c_until_ti_init (__main__.TestProducerPreTaichiPath14c.test_16_locked_producer_accepts_14c_until_ti_init)
+Stub taichi: run the locked producer for a real 14c arm up to ti.init (floor pin, clock, VRAM estimate). ... skipped 'heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1'
+test_04_ram_workload_and_thresholds (__main__.TestRamAndVramPreflight.test_04_ram_workload_and_thresholds) ... ok
+test_05_vram_preflight_14c (__main__.TestRamAndVramPreflight.test_05_vram_preflight_14c) ... ok
+test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells (__main__.TestRegistryAndProducerCLI.test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells) ... ok
+test_02_relative_out_dir_required_and_reuse_arm_refused (__main__.TestRegistryAndProducerCLI.test_02_relative_out_dir_required_and_reuse_arm_refused) ... ok
+test_03_self_check_pins_and_plan (__main__.TestRegistryAndProducerCLI.test_03_self_check_pins_and_plan) ... ok
+test_09_real_stage1_files_match_pins (__main__.TestReusePins.test_09_real_stage1_files_match_pins) ... ok
+test_10_reuse_pin_tamper_refused (__main__.TestReusePins.test_10_reuse_pin_tamper_refused) ... ok
+test_11_reuse_binding_recompute (__main__.TestReusePins.test_11_reuse_binding_recompute) ... ok
+test_06_fingerprinted_tau2_16_same_numbers_as_frozen (__main__.TestTau2WrapperCpuSmall.test_06_fingerprinted_tau2_16_same_numbers_as_frozen) ... ok
+test_07_refusals_before_loading (__main__.TestTau2WrapperCpuSmall.test_07_refusals_before_loading) ... ok
+test_08_window_record_rounding (__main__.TestTau2WrapperCpuSmall.test_08_window_record_rounding) ... ok
+test_21_strict_loader_rejects_duplicate_keys_at_any_depth (__main__.TestV02DuplicateKeys.test_21_strict_loader_rejects_duplicate_keys_at_any_depth) ... ok
+test_22_cli_eval_duplicate_key_is_tech_in_both_orders (__main__.TestV02DuplicateKeys.test_22_cli_eval_duplicate_key_is_tech_in_both_orders)
+Codex H-P102: the two key orders gave GO / HOLD; both must be TECH_ERROR at the tool entry. ... ok
+test_27_two_seeds_same_state_file_refused (__main__.TestV02Identity.test_27_two_seeds_same_state_file_refused)
+Codex H-P104 H2_file_both_seeds + agy CE-6: the four state fingerprints must be distinct. ... ok
+test_28_14c_t16_arm_rc_hashes_bytes_tools (__main__.TestV02Identity.test_28_14c_t16_arm_rc_hashes_bytes_tools)
+Codex H-P104 + agy P1-02 CE-2: the 14c t16 must be this arm's, rc 0, unchanged input, adopted tool set. ... ok
+test_29_reuse_binding_provenance_and_c1r_allowed_set (__main__.TestV02Identity.test_29_reuse_binding_provenance_and_c1r_allowed_set)
+Codex binding mutations + agy CE-3 / CE-4 on the 12c recompute. ... ok
+test_30_adopted_manifest (__main__.TestV02Identity.test_30_adopted_manifest)
+Codex H-P104: one adopted manifest (2 tools + 3 producer files + 2 sealed t16 pins) for every CPU output. ... ok
+test_31_evaluator_checks_tool_pins (__main__.TestV02Identity.test_31_evaluator_checks_tool_pins)
+agy P1-02: EVAL runs verify_pins_w1h() itself. ... ok
+test_32_identity_checked_before_any_compute (__main__.TestV02Intake.test_32_identity_checked_before_any_compute)
+Codex H-P104 intake: no expected hash, other seed metadata, fractional grid -> refused before computing. ... ok
+test_33_input_deleted_or_tool_changed_during_run (__main__.TestV02Intake.test_33_input_deleted_or_tool_changed_during_run)
+agy CE-11: deletion during the run is TECH_ERROR (no traceback, no path); tool file change too. ... ok
+test_34_error_outputs_are_reason_codes (__main__.TestV02OutputsAndHygiene.test_34_error_outputs_are_reason_codes)
+Codex H-P203 + agy CE-10: refusals and exceptions carry reason codes, never an input path. ... ok
+test_35_partial_check_is_labelled (__main__.TestV02OutputsAndHygiene.test_35_partial_check_is_labelled)
+Codex H-P201 + agy CE-14: without the .npz the reuse / eval check is labelled partial. ... ok
+test_36_hygiene_scans_out_bodies_and_raw_gpu_uuids (__main__.TestV02OutputsAndHygiene.test_36_hygiene_scans_out_bodies_and_raw_gpu_uuids)
+agy CE-13: the Wave 1H hygiene check reads .out bodies and finds unmasked GPU UUIDs. ... ok
+test_37_linked_state_files_keep_go (__main__.TestV02OutputsAndHygiene.test_37_linked_state_files_keep_go)
+Control: genuine-looking 14c records bound to registered state files stay GO / GO. ... ok
+test_23_common_fields_friction_damp_arch (__main__.TestV02PairAndGrid.test_23_common_fields_friction_damp_arch)
+Codex H-P103 + agy CE-5: friction set, damping (must be present), arch and the other common fields. ... ok
+test_24_registered_grid_receipt_t16_voxel_npz (__main__.TestV02PairAndGrid.test_24_registered_grid_receipt_t16_voxel_npz)
+agy P1-01 CE-1 + Codex H-P103 paired_y_240: 14c = 280 x 280 and 12c = 240 x 240, each record independently. ... ok
+test_25_state_file_layers_vs_t16_layers (__main__.TestV02PairAndGrid.test_25_state_file_layers_vs_t16_layers)
+Codex H-P103 cross_layer: the receipt keeps 6 decimals, the t16 window must give the state file's layer count. ... ok
+test_26_window_types_r_gb_false_and_float_grid (__main__.TestV02PairAndGrid.test_26_window_types_r_gb_false_and_float_grid)
+agy CE-7: r_gb = False (Python False == 0.0) and a float vox_nx must not pass the own-window rule. ... ok
+test_18_row_storage_contradiction_is_tech (__main__.TestV02RowsAndRequiredFields.test_18_row_storage_contradiction_is_tech)
+Codex H-P101: a non-origin row whose stored tau2 cannot come from its stored phi / sigma -> TECH_ERROR. ... ok
+test_19_storage_rule_accepts_every_sealed_row (__main__.TestV02RowsAndRequiredFields.test_19_storage_rule_accepts_every_sealed_row)
+Control: every percolating converged row in the sealed Wave 1F / 1G records passes the storage rule. ... ok
+test_20_required_gate_fields_missing_or_not_finite_is_tech (__main__.TestV02RowsAndRequiredFields.test_20_required_gate_fields_missing_or_not_finite_is_tech)
+Codex H-P102: a missing / non-numeric gate field is TECH_ERROR, not a physics threshold failure. ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 7.651s
+
+OK (skipped=1)

@@ -1,0 +1,382 @@
+{
+  "4d88d1f3bfe750a28e221ec531670638c8d70dd5": {
+    "sha": "4d88d1f3bfe750a28e221ec531670638c8d70dd5",
+    "tool": "c19de0441508b16da6b5bc1195f15b48fd89c43590754fa814056d24b95c2b9d",
+    "test": "9e6f852b7081cd319d0029b6e01f25ef424cd8f3f20279bce426ef2361136e46",
+    "registration_blob": "989ce39fc9893f3a726d85be19f3d09d8a16946b"
+  },
+  "b482114af": {
+    "sha": "b482114af1aaf9772d22ace8766497d5b7cbc68f",
+    "tool": "c19de0441508b16da6b5bc1195f15b48fd89c43590754fa814056d24b95c2b9d",
+    "test": "fe60c61b786a3c21ae222a3efa263c4e49a81b086a8153a7df3cb711312d1cdc",
+    "registration_blob": "e9a263cface2d9fa000da867c8c1d98a5938be8a",
+    "delta": [
+      "713\t4\tscripts/test_suyoung_3d_wave1h.py"
+    ]
+  },
+  "3d3d557cd": {
+    "sha": "3d3d557cd293797b5bc717b5da98c3732bccd211",
+    "tool": "6da7bd138141117c24c1752ad7d36500244c0d981463a25d6e2b36236d0a852e",
+    "test": "8d6c7839cf99ba733c1f41b706f82e0e3a69bceaa481c30deb55d45e568ed8ab",
+    "registration_blob": "e9a263cface2d9fa000da867c8c1d98a5938be8a",
+    "delta": [
+      "904\t97\tscripts/suyoung_3d_wave1h.py",
+      "70\t4\tscripts/test_suyoung_3d_wave1h.py"
+    ]
+  },
+  "501ce691a": {
+    "sha": "501ce691a63a6aa4de524d3c7645ad3b6d2e7f55",
+    "tool": "6da7bd138141117c24c1752ad7d36500244c0d981463a25d6e2b36236d0a852e",
+    "test": "8d6c7839cf99ba733c1f41b706f82e0e3a69bceaa481c30deb55d45e568ed8ab",
+    "registration_blob": "8ffb5031aec72cafc845f3ef614cad4b0fc195c6",
+    "delta": []
+  },
+  "ab735a2394df58dc0169d24860b2b9183f6e50c6": {
+    "sha": "ab735a2394df58dc0169d24860b2b9183f6e50c6",
+    "tool": "6da7bd138141117c24c1752ad7d36500244c0d981463a25d6e2b36236d0a852e",
+    "test": "8d6c7839cf99ba733c1f41b706f82e0e3a69bceaa481c30deb55d45e568ed8ab",
+    "registration_blob": "8ffb5031aec72cafc845f3ef614cad4b0fc195c6",
+    "delta": [
+      "64\t0\tdocs/reviews/rebuttal_w1h_fix_recheck_request_20261215.md"
+    ]
+  },
+  "review_pin_delta": [
+    "47\t0\tdocs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
+    "1840\t0\tscripts/coating_mpm_stage3b0_c0_diag.py",
+    "203\t0\tscripts/make_coating_stage3b0_c0_diag_block.py",
+    "904\t97\tscripts/suyoung_3d_wave1h.py",
+    "1032\t0\tscripts/test_coating_mpm_stage3b0_c0_diag.py",
+    "779\t4\tscripts/test_suyoung_3d_wave1h.py"
+  ],
+  "from_test_parent": [
+    "904\t97\tscripts/suyoung_3d_wave1h.py",
+    "779\t4\tscripts/test_suyoung_3d_wave1h.py"
+  ],
+  "same_AST": [
+    "_arm_expectation",
+    "_flags",
+    "_maxrss_kb",
+    "_redact_gpu_id",
+    "_redact_gpu_text",
+    "_utc_now",
+    "_window_of",
+    "_write_and_print",
+    "assemble_eval_input_w1h",
+    "evaluate_assigned_gpu_vram_preflight_w1h",
+    "evaluate_cpu_ram_preflight_w1h",
+    "select_ram_workload_w1h",
+    "verify_pins_w1h",
+    "wave1h_plan_sha256",
+    "window_record_w1h"
+  ],
+  "source_match": {
+    "red": true,
+    "cross": true
+  },
+  "probe_path": "docs/reviews/codex_w1h_prereg_evidence_20261215/probe.py",
+  "probe_sha256": "494a71f409a56d4e4b8d497e33c00bd48f02a090a264c0348c024b0f38a92730",
+  "changed_outcome_or_echo": [
+    [
+      8,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      9,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      10,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      17,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      18,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      19,
+      "binding",
+      {
+        "status": [
+          "OK",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      21,
+      "single:mu_se_se",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      22,
+      "single:mu_am_am",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      23,
+      "single:tau2_geom16/arm",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      24,
+      "single:tau2_geom16/rc",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      25,
+      "single:tau2_geom16/w1h_provenance/input_npz/sha256_after",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      26,
+      "single:tau2_geom16/w1h_provenance/tools/wave1h_tool_sha256",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      32,
+      "single:ke_am_over_wext_target",
+      {
+        "mechanical_verdict": [
+          "SCIENTIFIC_HOLD",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      33,
+      "single:p_top_at_target_gpa",
+      {
+        "mechanical_verdict": [
+          "SCIENTIFIC_HOLD",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      35,
+      "paired_y_240",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      36,
+      "H2_file_both_seeds",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      37,
+      "cross_layer",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      40,
+      "row_1_3.9",
+      {
+        "mechanical_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "transport_verdict": [
+          "GO",
+          "TECH_ERROR"
+        ]
+      }
+    ],
+    [
+      59,
+      "intake:other_seed",
+      {
+        "rc": [
+          0,
+          2
+        ],
+        "called": [
+          1,
+          0
+        ],
+        "status": [
+          "SENTINEL",
+          "REFUSED_INPUT_IDENTITY"
+        ]
+      }
+    ],
+    [
+      60,
+      "intake:no_expected",
+      {
+        "rc": [
+          0,
+          2
+        ],
+        "called": [
+          1,
+          0
+        ],
+        "status": [
+          "SENTINEL",
+          "REFUSED_INPUT_IDENTITY"
+        ]
+      }
+    ],
+    [
+      61,
+      "intake:fractional_grid",
+      {
+        "rc": [
+          0,
+          2
+        ],
+        "called": [
+          1,
+          0
+        ],
+        "status": [
+          "SENTINEL",
+          "REFUSED_INPUT_IDENTITY"
+        ]
+      }
+    ],
+    [
+      63,
+      "reject_echo",
+      {
+        "echoed": [
+          true,
+          false
+        ]
+      }
+    ]
+  ],
+  "repeat_identities": {
+    "legacy_direct": {
+      "n": 64,
+      "sha256": "b130b7ddd84143f5f2ee6caf2ef994abc142868cd91b6cb288e19dd500da4bdc"
+    },
+    "verify": {
+      "n": 27,
+      "sha256": "64158270b04bf78b7beeb32a91ef9cc3846ca255438714821e880c4b08f763ff"
+    }
+  }
+}
