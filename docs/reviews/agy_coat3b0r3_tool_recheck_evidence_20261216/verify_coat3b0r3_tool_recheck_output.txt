@@ -1,0 +1,61 @@
+
+[1. FINGERPRINTS_AND_FROZEN_PINS]
+frozen_pins_ok=True errors=[]
+locked_3a_3b_ok=True errors=[]
+test_frozen_table_match=True count=28
+driver_sha256_prefix=561f5b621bec01ed match_expected=True
+runner_md5=512f04d59e1923e3da0bd9e083f71df2 match_expected=True
+reg_v04_sha256_prefix=e75a0ef7306ec8a6 match_expected=True
+maker_check_rc=0 out=CHECK_OK r3_block.txt md5=512f04d59e1923e3da0bd9e083f71df2 pins=18
+
+[2. AGY_TOOL_STAGE_FIVE_ITEMS]
+R3VA-P201_core_pinch_nan=[(-1.0, 'TECH_ARM', [], []), (0.10000000000000005, 'TECH_ARM', [], [])]
+R3VA-P301_sanitize_depth0 count=3 paths=[('a[0]', 'nan'), ('b.c', '+inf'), ('b.d[1]', '-inf')] out={'a': [None], 'b': {'c': None, 'd': [1.0, None]}}
+R3VA-P302_gc1_overlay_R_none open_pass=True cap_pass=False r_inf=True
+R3WA-P301_lock_check=[('MemoryError', 'RuntimeError', 'MemoryError', 'scripts/coating_mpm_stage3b_r2.py', 'TECH_RESOURCE'), ('ValueError', 'RuntimeError', 'ValueError', 'scripts/coating_mpm_stage3b_r2.py', 'TECH_TOOL')] restored=True
+R3WA-P302_safe_fsum=(None, 'OVERFLOW') gc_101=(comp=True,pass=True,R=None) gc_103=(comp=True,pass=False,R=None)
+
+[3. NEW_P1_COUNTEREXAMPLES]
+P1-01 pop_min_j_bn: expected=TECH_TOOL actual=FAIL fail=['R2:min_j_bn_invalid'] tech=[]
+P1-01 pop_min_am_jn_node_raw: expected=TECH_TOOL actual=FAIL fail=['R2:min_am_jn_node_invalid'] tech=[]
+P1-01 pop_min_am_jn_node: expected=TECH_TOOL actual=FAIL fail=['R2:min_am_jn_node_invalid'] tech=[]
+P1-01 pop_both_min_am_jn_node: expected=TECH_TOOL actual=FAIL fail=['R2:min_am_jn_node_invalid'] tech=[]
+P1-01 suite_R3_pop_min_j_bn: expected=3B0_R3_TECH_HOLD actual=3B0_R3_HOLD reasons=['GATE_FAIL_L'] gates={'G3B0-R3-L': False, 'G3B0-R3-NEG': True, 'G3B0-R3-C': True}
+P1-02a R7_DOMAIN_EXIT_PINCH: verdict=3B0_R3_HOLD reasons=['GATE_FAIL_L', 'GATE_FAIL_NEG'] gates={'G3B0-R3-L': False, 'G3B0-R3-NEG': False, 'G3B0-R3-C': True} details.L.R7={'class': 'FAIL', 'gate_L': True} details.NEG={'R7': None, 'R8': True}
+P1-02b R3_DOMAIN_EXIT_PINCH: verdict=3B0_R3_HOLD reasons=['GATE_FAIL_L', 'GATE_FAIL_C'] gates={'G3B0-R3-L': False, 'G3B0-R3-NEG': True, 'G3B0-R3-C': False} details.L.R3={'class': 'FAIL', 'gate_L': True} P_dwell_ladder={'computable': False, 'pass': None, 'reason': 'MISSING', 'tech_class': 'TECH_TOOL'}
+P1-02c R3_2x_IN_STEP_exc_det_fail: verdict=3B0_R3_HOLD reasons=['GATE_FAIL_L', 'GATE_FAIL_C'] gates={'G3B0-R3-L': False, 'G3B0-R3-NEG': True, 'G3B0-R3-C': False} P_bar_W_ladder={'computable': False, 'pass': None, 'reason': 'MISSING', 'tech_class': 'TECH_TOOL'}
+P1-03a n_viol_b=-1: expected=3B0_R3_TECH_HOLD actual_verdict=3B0_R3_PASS arm_class=OK report_la_b_pass=False
+P1-03b memory_errors=-1: expected=TECH_TOOL actual=TECH_RESOURCE res=['OBSERVER_EXTRA_CALL_MEMORY_ERROR'] tool=[]
+P1-03c positive_rows_dropped=-1_empty_rows_tampered_totals: expected=TECH_TOOL actual=OK tool=[]
+P1-03c positive_rows_dropped=1_empty_rows_tampered_totals: expected=TECH_TOOL actual=OK tool=[]
+P1-04a dwell_first_half_nan+core_P_dwell=999: expected=TECH_TOOL actual_1=TECH_ARM tool=[] repeat_2x=FAIL fail_gate=L
+P1-04b pinch_load_nf+pop_P_bar_W: expected=TECH_TOOL actual=TECH_ARM tool=[]
+P1-04b pinch_load_nf+P_bar_W_str: expected=TECH_TOOL actual=TECH_ARM tool=[]
+P1-04b pinch_load_nf+P_bar_W_bool: expected=TECH_TOOL actual=TECH_ARM tool=[]
+P1-04c nf_top_blade_diag+dwell_second_half_diag=CORRUPT: expected=TECH_TOOL actual=TECH_ARM tool=[]
+P1-04d nf_top_adhesion+adhesion_enabled=True: expected=TECH_TOOL actual=TECH_ARM tool=[]
+P1-04e pinch_w_nf+tampered_DWELL_per_phase_sum=999: expected=TECH_TOOL actual=TECH_ARM tool=[]
+
+[4. NEW_P2_COUNTEREXAMPLES]
+P2-01 probe_param_bypass: rule_9w=LAUNCH_BLOCKED rule_1w=LAUNCH_OK start_9w_rc=0 sbatch_calls=1
+P2-02 oom_recovery_bundle: verdict=3B0_R3_PASS verify_out_rc=0 bundle_rc=2 msg=STOP bundle content validation failed (incomplete:S3B0R3_C48_MU50_DT48H_S404) - use bundle-partial for recovery
+P2-03 tech_summary_extra_keys: verify_summary_pass=True bundle_rc=0 class_in_msg=True
+P2-04 step0_time_limit: status=TIME_LIMIT steps=0 e_scale_status=NOT_READ expected=TECH_RESOURCE actual=TECH_TOOL tool=['CROSSCHECK:e_scale_matches_ledger']
+P2-05 resolve_rerun_edges: empty_att1+ok_att2=OK old_fail+new_ok=OK env_none_2x=FAIL next_att_after_pin_fix=3
+
+[5. CUSTOM_MUTATIONS_OUTSIDE_49_TARGETED]
+CUSTOM_MUT N01: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N02: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N03: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N04: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N05: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N06: maker_rc=0 tests_rc=0 result=SURVIVED
+CUSTOM_MUT N07: maker_rc=0 tests_rc=0 result=SURVIVED
+
+[6. SACCT_P_AND_S10_BOUNDARY]
+S10_boundary(1.10332,1.03332,1.0): exact_0.05/1.5_pass=True trunc_0.0333_pass=False
+sacct_P raw='CANCELLED by 1001|' accounting='999123 CANCELLED' state_ok=True
+sacct_P raw='OUT_OF_MEMORY|' accounting='999123 OUT_OF_MEMORY' state_ok=True
+sacct_P raw='NODE_FAIL|' accounting='999123 NODE_FAIL' state_ok=True
+
+ALL_CHECKS_COMPLETED
