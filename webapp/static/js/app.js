@@ -181,9 +181,7 @@
   function extractReleaseTag(snap) {
     if (!snap || !snap.meta) return "";
     if (snap.meta.release_tag) return String(snap.meta.release_tag).trim();
-    var rid = snap.meta.run_id;
-    var rawTag = String(snap.meta.generated_at || snap.meta.as_of_date || "").replace(/[^0-9A-Za-z]/g, "");
-    return rid ? ("run" + rid + "_" + rawTag) : rawTag;
+    return "";
   }
 
   function syncReleaseTag(snap) {
@@ -204,8 +202,10 @@
   }
 
   function hasValidSnapshotTag(snap) {
+    // Codex 6.3 R9 P0-A: Require explicit release_tag, finite positive analyzed_count, and valid as_of_date
     if (!snap || !snap.meta) return false;
-    if (Number(snap.meta.analyzed_count || 0) <= 0) return false;
+    var cnt = Number(snap.meta.analyzed_count);
+    if (!isFinite(cnt) || cnt <= 0) return false;
     var asOf = String(snap.meta.as_of_date || "").trim();
     if (!asOf || asOf === "-") return false;
     return Boolean(extractReleaseTag(snap));
@@ -216,15 +216,35 @@
     return state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
   }
 
-  function isPayloadTagCompatible(payloadTag, expectedTag, forceStrict) {
-    // Codex 6.3 R6/R8 P0-2: NEVER accept payloads when no valid generation tag is established,
-    // and tagged releases MUST strictly reject tagless legacy payloads!
+  function isPayloadTagCompatible(payloadTag, expectedTag) {
+    // Codex 6.3 R9 P0-A: Strictly require non-empty matching explicit generation tags (ZERO tagless acceptance path!)
     var exp = String(expectedTag || "").trim();
-    if (!exp) return false;
     var got = String(payloadTag || "").trim();
-    var strict = Boolean(forceStrict || state.releaseTagStrict || /^run\d+_/.test(exp));
-    if (!got) return !strict;
+    if (!exp || !got) return false;
     return got === exp;
+  }
+
+  function isValidStocksPayload(idxData, snapObj, expectedTag) {
+    // Codex 6.3 R9 P1-A: Verify stocks.json completeness (non-empty, matches count & snapshot.analyzed_count, unique codes, exact tag)
+    if (!idxData || !Array.isArray(idxData.items)) return false;
+    if (!isPayloadTagCompatible(idxData.release_tag, expectedTag)) return false;
+    var items = idxData.items;
+    var n = items.length;
+    if (n <= 0) return false;
+    if (idxData.count !== undefined && idxData.count !== null && Number(idxData.count) !== n) return false;
+    var snapCnt = snapObj && snapObj.meta ? Number(snapObj.meta.analyzed_count || 0) : 0;
+    if (snapCnt > 0 && n !== snapCnt) return false;
+    var snapAsOf = snapObj && snapObj.meta ? String(snapObj.meta.as_of_date || "").trim() : "";
+    if (idxData.as_of_date && snapAsOf && snapAsOf !== "-" && String(idxData.as_of_date).trim() !== snapAsOf) {
+      return false;
+    }
+    var seen = Object.create(null);
+    for (var i = 0; i < n; i++) {
+      var cd = items[i] && items[i].code ? String(items[i].code) : "";
+      if (!cd || seen[cd]) return false;
+      seen[cd] = 1;
+    }
+    return true;
   }
 
   function ensureSnapshot() {
@@ -304,21 +324,12 @@
       if (reqTag && state.releaseTag && reqTag !== state.releaseTag) {
         return state.allStocks || [];
       }
-      if (d && !isPayloadTagCompatible(d.release_tag, state.releaseTag)) {
+      if (!isValidStocksPayload(d, state.snapshot, state.releaseTag)) {
         return state.allStocks || [];
       }
-      if (
-        d && d.as_of_date && state.snapshot && state.snapshot.meta &&
-        state.snapshot.meta.as_of_date && state.snapshot.meta.as_of_date !== "-" &&
-        d.as_of_date !== state.snapshot.meta.as_of_date
-      ) {
-        return state.allStocks || [];
-      }
-      if (d && Array.isArray(d.items)) {
-        state.allStocks = d.items;
-        state.allStocksTag = d.release_tag || state.releaseTag;
-        if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
-      }
+      state.allStocks = d.items;
+      state.allStocksTag = d.release_tag || state.releaseTag;
+      if (typeof rerenderOpenCmdk === "function") rerenderOpenCmdk();
       return state.allStocks || [];
     }).catch(function () {
       allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
@@ -1326,7 +1337,7 @@
                   return pFinalIdx.then(function (finalIdx) {
                     if (myEpoch !== refreshEpoch || activeDrawerCode !== d.code) return null;
                     if (needIdx0 || needLateIdx) {
-                      if (!finalIdx || !Array.isArray(finalIdx.items) || !isPayloadTagCompatible(finalIdx.release_tag, nextTag, nextStrict)) {
+                      if (!isValidStocksPayload(finalIdx, snap, nextTag)) {
                         return null;
                       }
                     }
@@ -1334,7 +1345,7 @@
                     state.releaseTagStrict = nextStrict;
                     if (nextTag) state.releaseTag = nextTag;
                     allStocksReqSeq += 1;
-                    if (finalIdx && Array.isArray(finalIdx.items)) {
+                    if (finalIdx && isValidStocksPayload(finalIdx, snap, nextTag)) {
                       state.allStocks = finalIdx.items;
                       state.allStocksTag = finalIdx.release_tag || state.releaseTag;
                     } else if (state.allStocks && state.allStocksTag !== state.releaseTag) {
@@ -2493,17 +2504,50 @@
       }
     });
 
-    ensureSnapshot().then(function () {
-      syncSectorOptions();
-      document.querySelectorAll("[data-tab]").forEach(function (b) {
-        b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
+    // Codex 6.3 R9 P2-A: Handle initial ensureSnapshot() failure cleanly with alert, ARIA live announcement, and CSP-safe retry button
+    function loadInitialScreener() {
+      ensureSnapshot().then(function () {
+        syncSectorOptions();
+        document.querySelectorAll("[data-tab]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
+        });
+        if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"))) {
+          ensureAllStocks().then(renderScreener);
+        } else {
+          renderScreener();
+        }
+      }).catch(function () {
+        var tbody = document.getElementById("sc-tbody");
+        var cardBox = document.getElementById("sc-cards");
+        var countEl = document.getElementById("sc-count");
+        var msg = "최신 스냅샷 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        if (countEl) {
+          countEl.setAttribute("role", "status");
+          countEl.setAttribute("aria-live", "polite");
+          countEl.textContent = "데이터 불러오기 실패";
+        }
+        var errHtml = '<div role="alert" style="padding:28px;text-align:center;">' +
+          '<div class="muted" style="margin-bottom:12px;">' + msg + "</div>" +
+          '<button type="button" class="btn-soft" data-sc-retry>다시 시도</button>' +
+          "</div>";
+        if (tbody) tbody.innerHTML = '<tr><td colspan="11">' + errHtml + "</td></tr>";
+        if (cardBox) cardBox.innerHTML = '<div class="panel">' + errHtml + "</div>";
       });
-      if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"))) {
-        ensureAllStocks().then(renderScreener);
-      } else {
-        renderScreener();
+    }
+
+    root.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest("[data-sc-retry]")) {
+        var tbody = document.getElementById("sc-tbody");
+        var cardBox = document.getElementById("sc-cards");
+        var countEl = document.getElementById("sc-count");
+        if (countEl) countEl.textContent = "데이터 불러오는 중…";
+        if (tbody) tbody.innerHTML = '<tr><td colspan="11" class="muted" style="text-align:center;padding:32px;">종목 데이터를 불러오는 중…</td></tr>';
+        if (cardBox) cardBox.innerHTML = '<div class="panel muted" style="text-align:center;padding:28px;">종목 데이터를 불러오는 중…</div>';
+        loadInitialScreener();
       }
     });
+
+    loadInitialScreener();
   }
 
   /* ── ⌘K 전종목 초고속 검색 팔레트 ── */
@@ -2941,8 +2985,8 @@
 
               var pIdx = needAll
                 ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idxData) {
-                    if (!idxData || !Array.isArray(idxData.items) || !isPayloadTagCompatible(idxData.release_tag, nextTag, nextStrict)) {
-                      throw new Error("stocks generation mismatch");
+                    if (!isValidStocksPayload(idxData, snap, nextTag)) {
+                      throw new Error("stocks generation or completeness mismatch");
                     }
                     return idxData;
                   })
@@ -2951,7 +2995,7 @@
               var pDrawerShard = openBkt
                 ? fetchJson("/api/details/" + openBkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (map) {
                     var item = map && map[openCode];
-                    if (!item || !isPayloadTagCompatible(item.release_tag, nextTag, nextStrict)) {
+                    if (!item || !isPayloadTagCompatible(item.release_tag, nextTag)) {
                       throw new Error("detail generation mismatch");
                     }
                     return map || {};
@@ -2966,12 +3010,13 @@
                 var needLateIdx = !idxData && Boolean(
                   (state.allStocks && state.allStocksTag !== nextTag) ||
                   allStocksInFlightCount > 0 ||
-                  cmdkOpenNow
+                  cmdkOpenNow ||
+                  screenerTabNeedsAllStocks()
                 );
                 var pFinalIdx = needLateIdx
                   ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idx2) {
-                      if (!idx2 || !Array.isArray(idx2.items) || !isPayloadTagCompatible(idx2.release_tag, nextTag, nextStrict)) {
-                        throw new Error("stocks late generation mismatch");
+                      if (!isValidStocksPayload(idx2, snap, nextTag)) {
+                        throw new Error("stocks late generation or completeness mismatch");
                       }
                       return idx2;
                     })

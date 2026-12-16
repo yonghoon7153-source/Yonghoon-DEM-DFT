@@ -1370,3 +1370,106 @@ def test_codex63_r8_single_unadjusted_bar_penny_rounding_int32_vol_and_short_ma6
     dates, o, h, l, c, v = _synthetic_rebound_series()
     res_57 = analyze_ohlcv_series(dates[:57], o[:57], h[:57], l[:57], c[:57], v[:57], official_chg_1d=0.5)
     assert res_57 is not None and res_57["ma20"] is not None and res_57["ma60"] is None
+
+
+def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
+    """gpt-6.3-astra R9 P0-B: 마감 승격 검증에서 DB 조회 실패·15:35+ 관측 부재·전일 후퇴·int32 거래량 상한을 모두 fail-closed 차단."""
+    import json
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    def _make_full_closing_stage(sdir, *, chart_v=1000, last_vol=1000, as_of_override=None):
+        sdir.mkdir(parents=True, exist_ok=True)
+        ddir = sdir / "details"
+        ddir.mkdir(exist_ok=True)
+        tag = "run105_20261216163000"
+        codes = [f"{100000 + i:06d}" for i in range(505)]
+        snap = {
+            "meta": {
+                "as_of_date": "2026-12-16",
+                "release_tag": tag,
+                "analyzed_count": len(codes),
+                "corp_liquid_count": len(codes),
+                "is_intraday_snapshot": False,
+            },
+            "tabs": {
+                "top30": [{"code": c} for c in codes[:30]],
+                "top100": [{"code": c} for c in codes[:100]],
+            },
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (sdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c} for c in codes]}),
+            encoding="utf-8",
+        )
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
+            encoding="utf-8",
+        )
+        (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        for idx_c, c in enumerate(codes):
+            ao = as_of_override if (idx_c == 0 and as_of_override) else "2026-12-16"
+            lv = last_vol if idx_c == 0 else 1000
+            cv = chart_v if idx_c == 0 else 1000
+            shards[detail_bucket(c)][c] = {
+                "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "last_vol": lv,
+                "chart": [{"d": ao, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
+            }
+        for bk, mp in shards.items():
+            (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap, codes
+
+    # 1) Missing DB -> MUST fail closed (NOT skip closing verification!)
+    s1 = tmp_path / "st_nodb"
+    sn1, codes = _make_full_closing_stage(s1)
+    try:
+        run_daily._promote_release(s1, tmp_path / "l1" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn1, db_path=tmp_path / "nonexistent.db")
+        assert False, "Expected RuntimeError when closing DB is missing!"
+    except RuntimeError as exc:
+        assert "SQLite DB 부재" in str(exc)
+
+    # 2) DB with 0 post-15:35 closing observations -> MUST fail closed!
+    empty_db = tmp_path / "empty_syms.db"
+    db.init_db(empty_db)
+    try:
+        run_daily._promote_release(s1, tmp_path / "l2" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn1, db_path=empty_db)
+        assert False, "Expected RuntimeError when <500 closing observations exist!"
+    except RuntimeError as exc:
+        assert "관측 시세 부족" in str(exc)
+
+    # Populate 505 valid 15:46 closing symbols in full_db
+    full_db = tmp_path / "full_syms.db"
+    db.init_db(full_db)
+    with db.get_conn(full_db) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1000, 10_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
+        )
+
+    # 3) Regressed prior-day bar on a symbol with valid 15:46 closing observation -> MUST block!
+    s3 = tmp_path / "st_stale_date"
+    sn3, _ = _make_full_closing_stage(s3, as_of_override="2026-12-15")
+    try:
+        run_daily._promote_release(s3, tmp_path / "l3" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn3, db_path=full_db)
+        assert False, "Expected RuntimeError on regressed prior-day bar!"
+    except RuntimeError as exc:
+        assert "stale_date" in str(exc)
+
+    # 4) Chart-only int32 cap (2,147,483,647) -> MUST block!
+    s4 = tmp_path / "st_chart_int32"
+    sn4, _ = _make_full_closing_stage(s4, chart_v=2_147_483_647, last_vol=1000)
+    try:
+        run_daily._promote_release(s4, tmp_path / "l4" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn4, db_path=full_db)
+        assert False, "Expected RuntimeError on chart-only int32 volume cap!"
+    except RuntimeError as exc:
+        assert "unresolved_int32_vol" in str(exc)
+
+    # 5) Both symbols & detail at int32 cap -> MUST block!
+    with db.get_conn(full_db) as conn:
+        conn.execute("UPDATE symbols SET volume = 2147483647 WHERE code = ?", (codes[0],))
+    try:
+        run_daily._promote_release(s1, tmp_path / "l5" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn1, db_path=full_db)
+        assert False, "Expected RuntimeError on symbols int32 cap!"
+    except RuntimeError as exc:
+        assert "symbols_int32_cap" in str(exc)

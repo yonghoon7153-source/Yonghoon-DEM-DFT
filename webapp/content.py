@@ -93,19 +93,56 @@ def load_release_meta() -> dict[str, Any]:
 
 
 def load_snapshot_strict() -> dict[str, Any] | None:
-    """Codex 6.3 R8 P0-2: /api/snapshot.json 전용 엄격 로더 — 스냅샷 파일 누락·손상·유효 메타 부재 시 None 반환(503 유도)."""
-    rel_dir = active_release_dir()
+    """Codex 6.3 R8/R9 P0-2/P0-A: /api/snapshot.json 전용 엄격 로더.
+    외부 활성 포인터(current_release.json)가 존재하면 해당 불변 릴리스의 snapshot.json을 직접 검증하며,
+    활성본 누락 시 이전 세대 latest/로 조용히 폴백하지 않고 None(HTTP 503)을 반환한다.
+    메타데이터 손상·비정수 analyzed_count·명시적 세대 식별자(release_tag) 누락도 모두 None 처리한다.
+    """
+    ext_ptr_path = DATA_DIR / "current_release.json"
+    ptr_run_id: int | None = None
+    if ext_ptr_path.exists():
+        ptr = _load_json(ext_ptr_path, None)
+        if not isinstance(ptr, dict):
+            return None
+        rel_name = str(ptr.get("release_dir") or "").strip()
+        if not rel_name:
+            return None
+        if ptr.get("run_id") is not None:
+            try:
+                ptr_run_id = int(ptr["run_id"])
+            except (TypeError, ValueError):
+                return None
+        releases_root = (DATA_DIR / "releases").resolve()
+        rel_dir = (releases_root / rel_name).resolve()
+        if rel_dir.parent != releases_root or not (rel_dir / "snapshot.json").exists():
+            return None
+    else:
+        rel_dir = active_release_dir()
+
     raw = _load_json(rel_dir / "snapshot.json", None)
     if not isinstance(raw, dict):
         return None
     meta = raw.get("meta")
     if not isinstance(meta, dict):
         return None
-    if int(meta.get("analyzed_count") or 0) <= 0:
+    try:
+        analyzed_cnt = int(meta.get("analyzed_count"))
+    except (TypeError, ValueError):
+        return None
+    if analyzed_cnt <= 0:
         return None
     as_of = str(meta.get("as_of_date") or "").strip()
     if not as_of or as_of == "-":
         return None
+    rel_tag = str(meta.get("release_tag") or "").strip()
+    if not rel_tag:
+        return None
+    if ptr_run_id is not None and meta.get("run_id") is not None:
+        try:
+            if int(meta["run_id"]) != ptr_run_id:
+                return None
+        except (TypeError, ValueError):
+            return None
     return raw
 
 

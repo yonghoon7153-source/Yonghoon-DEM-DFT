@@ -447,8 +447,24 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     r_corrupt = client.get("/api/stock/009310")
     assert r_corrupt.status_code == 503
 
-    # Codex 6.3 R8 P0-2: Corrupt or missing snapshot.json MUST return HTTP 503 (NEVER HTTP 200 tagless placeholder!)
+    # Codex 6.3 R8/R9 P0-2/P0-A: Corrupt, non-int analyzed_count, missing release_tag, or missing active pointer snapshot MUST all return HTTP 503 (no-store)!
     (r99 / "snapshot.json").write_text("{CORRUPT SNAPSHOT", encoding="utf-8")
     r_snap_bad = client.get("/api/snapshot.json")
     assert r_snap_bad.status_code == 503
     assert "no-store" in (r_snap_bad.headers.get("Cache-Control") or "")
+
+    (r99 / "snapshot.json").write_text(json.dumps({"meta": {"analyzed_count": "bad", "as_of_date": "2026-12-16", "release_tag": "run99_x"}}), encoding="utf-8")
+    assert client.get("/api/snapshot.json").status_code == 503
+
+    (r99 / "snapshot.json").write_text(json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16"}}), encoding="utf-8")
+    assert client.get("/api/snapshot.json").status_code == 503
+
+    # External pointer points to run_104 whose snapshot.json is missing while latest/ holds older run_99 -> MUST return 503 (never leak run_99!)
+    (r99 / "snapshot.json").write_text(json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "release_tag": "run99_x", "run_id": 99}}), encoding="utf-8")
+    (tmp_path / "latest").mkdir(exist_ok=True)
+    (tmp_path / "latest" / "snapshot.json").write_text((r99 / "snapshot.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (rel_root / "run_104_20261216_161037").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 104, "release_dir": "run_104_20261216_161037"}), encoding="utf-8")
+    r_missing_active = client.get("/api/snapshot.json")
+    assert r_missing_active.status_code == 503
+    assert "no-store" in (r_missing_active.headers.get("Cache-Control") or "")
