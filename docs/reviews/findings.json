@@ -24955,16 +24955,17 @@
   {
    "id": "W1HPC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "EVAL_W1H 가 14c t16 한 행의 저장 φ · σ 와 τ² 모순 (비원점 한 행 τ² 3.9 ↔ φ/σ 저장 구간 [3.49991, 3.50006]) 을 거부하지 않아 수송 SCIENTIFIC_HOLD 가 GO 로 바뀜 (합성 반례 row_1_3.9)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 종결 → 재개방 · 기존 비원점 3.5 → 3.9 모순은 TECH_ERROR 로 닫힘 · 잔여 = W1HFC-P101 (저장 자릿수 밖 한 칸)",
-   "claimed_fixed_sha": "3d3d557cd",
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 종결 → 재개방 · 기존 비원점 3.5 → 3.9 모순은 TECH_ERROR 로 닫힘 · 잔여 = W1HFC-P101 (저장 자릿수 밖 한 칸) · 잔여 W1HFC-P101 = F1 — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
    "evidence_tests": [
-    "scripts/test_suyoung_3d_wave1h.py"
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
    ]
   },
   {
@@ -24990,16 +24991,17 @@
   {
    "id": "W1HPC-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P103 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "짝 조건 대조가 마찰 셋 가운데 AM–SE 만 봄 (mu_se_se · mu_am_am 다름 → GO/GO) · 수신 grid[1] · t16 vox_ny = 240 (NPZ · voxel_load = 280) 통과 · NPZ 원정밀도 층 수 149 ↔ t16 기록 148 통과",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 종결 → 재개방 · 마찰 · 감쇠 · arch · 240 으로 줄인 y 격자 · 148/149 층 모순은 거부 · 잔여 = W1HFC-P102 (같은 층 수 다른 창)",
-   "claimed_fixed_sha": "3d3d557cd",
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 종결 → 재개방 · 마찰 · 감쇠 · arch · 240 으로 줄인 y 격자 · 148/149 층 모순은 거부 · 잔여 = W1HFC-P102 (같은 층 수 다른 창) · 잔여 W1HFC-P102 = F2 — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
    "evidence_tests": [
-    "scripts/test_suyoung_3d_wave1h.py"
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
    ]
   },
   {
@@ -25025,13 +25027,18 @@
   {
    "id": "W1HPC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "VERIFY_REUSE 에서 NPZ 를 지정하지 않으면 오류 목록이 비어 '전체 확인' 처럼 보임 (부분 확인 표지 필요) · 실패한 재실행 뒤 이전 성공 파일이 남음 (게시 대상 구분 필요)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: NPZ 미지정 = PARTIAL_OK 표지 (고침) · 실패한 재실행 뒤 이전 성공 파일은 도구가 아니라 블록 v0.2 (새 post_v02 · afterok) 로 막음 → 부분 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 — NPZ 생략 시 PARTIAL_OK_NPZ_NOT_CHECKED · 실패 재시도 뒤 옛 성공 파일과 거부 기록 공존 → 새 출력 폴더 · 의존 조건 · 이번 실행 성공을 함께 확인 (v0.3 몫)"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: NPZ 미지정 = PARTIAL_OK 표지 (고침) · 실패한 재실행 뒤 이전 성공 파일은 도구가 아니라 블록 v0.2 (새 post_v02 · afterok) 로 막음 → 부분 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 — NPZ 생략 시 PARTIAL_OK_NPZ_NOT_CHECKED · 실패 재시도 뒤 옛 성공 파일과 거부 기록 공존 → 새 출력 폴더 · 의존 조건 · 이번 실행 성공을 함께 확인 (v0.3 몫) · F7 이번 실행 표지 (run id · 도구 sha · CLI 필수 · API 생략 = NOT_CHECKED 표지) + 등록 §8-A A-6 (새 폴더 post_v03 · afterok · 한 run id — 서버 블록은 재확인 GO 뒤 리포 밖) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HPC-P202",
@@ -25047,13 +25054,18 @@
   {
    "id": "W1HPC-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P203 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "거부 출력에 입력 경로 표식이 남음 (오류도 사유 코드로 한정) · Windows (Python 3.12.14 · NumPy 2.3.5) 에서 시험 01 · 02 · 17 실패 · 06 오류 (경로 구분자 · 드라이브 없는 루트 · resource 부재 · POSIX 결과와 구분)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: 오류 출력 경로 누출 고침 · Windows 이식 (경로 구분자 · resource) 은 그대로 → 부분 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 — 기존 거부 경로 반향은 사라짐 · 잔여 = W1HFC-P201 (사유 고정 코드) · Windows 이식성 [미확인]"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: 오류 출력 경로 누출 고침 · Windows 이식 (경로 구분자 · resource) 은 그대로 → 부분 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) = 부분 — 기존 거부 경로 반향은 사라짐 · 잔여 = W1HFC-P201 (사유 고정 코드) · Windows 이식성 [미확인] · 잔여 W1HFC-P201 = F3 · Windows 이식성 [미확인] — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HPC-P204",
@@ -25305,100 +25317,145 @@
   {
    "id": "SELF-240",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Wave 1H v0.2 고침 조수 (12-15 · 두 창 지적 아님)",
    "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
    "title": "Wave 1H 평가 출력이 TECH_ERROR 여도 두 시드 비교 수치 (rel_tau2_geom16 등) 를 그대로 담는다 (v0.1 · v0.2 같음) — TECH 뒤 다시 평가해야 할 때 결과 전 열람 경계 (§8-A) 와 부딪힘",
-   "note": "지금 막는 법 = 블록 v0.2 README 의 한 줄 명령 (판정 · 사유 코드만 보기) · 고칠지 = 다음 도구 판에서 TECH 일 때 수치 칸을 비우기 (지금 고치면 기록한 도구 sha256 이 바뀜) · 12-16 agy 좁은 재확인 (Antigravity · W1H-FIX-RECHECK-1215 · docs/reviews/agy_review_w1h_fix_recheck_20261215.md) = 조건부 수용 + 확장 관찰 W1HFA-P202 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) 의 HF-P201 (W1HFC-P201) 과 같은 부류 → v0.3 사유 = 고정 코드"
+   "note": "지금 막는 법 = 블록 v0.2 README 의 한 줄 명령 (판정 · 사유 코드만 보기) · 고칠지 = 다음 도구 판에서 TECH 일 때 수치 칸을 비우기 (지금 고치면 기록한 도구 sha256 이 바뀜) · 12-16 agy 좁은 재확인 (Antigravity · W1H-FIX-RECHECK-1215 · docs/reviews/agy_review_w1h_fix_recheck_20261215.md) = 조건부 수용 + 확장 관찰 W1HFA-P202 · 12-16 Codex 좁은 재확인 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · docs/reviews/codex_review_w1h_fix_recheck_20261215.md) 의 HF-P201 (W1HFC-P201) 과 같은 부류 → v0.3 사유 = 고정 코드 · F3 — TECH_ERROR 때 평가 출력의 비교 수치 = null · 수치는 상세 기록에만 — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "HF-P101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 489d12ccc351 · stable patch-id 97c898dc5cd8 · 반입 46b447eca)",
    "opened_in": "docs/reviews/codex_review_w1h_fix_recheck_20261215.md",
    "title": "EVAL_W1H 가 관통 · 수렴 행의 τ² · φ · σ 를 생산자 저장 자릿수 (4 · 5 · 6 자리) 로 대조하지 않아, 저장할 수 없는 자릿수 한 칸 (합성 H1 비원점 1 행 τ² 4.5762 → 4.57620001) 으로 수송 SCIENTIFIC_HOLD 가 GO 로 바뀜 (집계까지 다시 만든 4.5902 → 4.59022 도 같음)",
-   "note": "판정문 §HF-P101 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 18–22 행 · 자리 (핀 ab735a239) = scripts/suyoung_3d_wave1h.py 540–563 · 1304–1317 (저장값 중심 구간의 교집합만) · 생산자 저장 자릿수 = scripts/suyoung_3d_am_benchmark.py 1459 · 1475 · 1496–1497 · 권고 고침 = 구간 검사 전에 Fraction(str(v)) × 10^digits 가 정수인지 세 값 모두 · 어긋나면 양 관문 TECH_ERROR · 말단 0 표기 차이 허용 · 반올림 채택 · φ/σ 로 τ² 대체 금지 · 기존 W1HPC-P101 (H-P101) 부분 종결의 잔여 · agy 같은 회차 = 이 부류 지적 없음 (GO) · 합성 반례 = 실제 14c 값 오류 아님 (14c 결과 비열람) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §HF-P101 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 18–22 행 · 자리 (핀 ab735a239) = scripts/suyoung_3d_wave1h.py 540–563 · 1304–1317 (저장값 중심 구간의 교집합만) · 생산자 저장 자릿수 = scripts/suyoung_3d_am_benchmark.py 1459 · 1475 · 1496–1497 · 권고 고침 = 구간 검사 전에 Fraction(str(v)) × 10^digits 가 정수인지 세 값 모두 · 어긋나면 양 관문 TECH_ERROR · 말단 0 표기 차이 허용 · 반올림 채택 · φ/σ 로 τ² 대체 금지 · 기존 W1HPC-P101 (H-P101) 부분 종결의 잔여 · agy 같은 회차 = 이 부류 지적 없음 (GO) · 합성 반례 = 실제 14c 값 오류 아님 (14c 결과 비열람) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F1 저장 자릿수 정확성 (τ² 4 · φ 5 · σ 6 · 생산자 자릿수 고정 시험) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFC-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "HF-P102 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 489d12ccc351 · stable patch-id 97c898dc5cd8 · 반입 46b447eca)",
    "opened_in": "docs/reviews/codex_review_w1h_fix_recheck_20261215.md",
    "title": "14c 팔의 상태 · 추가 창 대조가 층 수만 봄 — 상태 NPZ · w1h_window 바닥 0.026 인데 t16 바닥만 영수증 0.025 에 맞추면 같은 148 층으로 GO/GO (0.001 box = 0.020 µm = 0.28 dx 다른 창을 제 창으로 인정)",
-   "note": "판정문 §HF-P102 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 23–27 행 · 자리 = H 1193–1216 (t16 ↔ 영수증) · 1265–1301 (상태 · 추가 창 = 층 수만) · 원정밀도 기록 경로 = M 3642–3643 · G 2724 · 2735 · 2781 · H 982 · 권고 고침 = 14c 는 상태 파일의 원정밀도 양 끝을 t16 · w1h_window 의 두 끝과 직접 대조 + 6 자리 영수증 허용폭 · 층 수 검사 유지 · 봉인 12c 에 새 필드 요구 없음 · 같은 부류 = agy W1HFA-P203 (영수증 floor_plane_box ↔ k_exp/nx 미대조) · 기존 W1HPC-P103 (H-P103) 부분 종결의 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §HF-P102 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 23–27 행 · 자리 = H 1193–1216 (t16 ↔ 영수증) · 1265–1301 (상태 · 추가 창 = 층 수만) · 원정밀도 기록 경로 = M 3642–3643 · G 2724 · 2735 · 2781 · H 982 · 권고 고침 = 14c 는 상태 파일의 원정밀도 양 끝을 t16 · w1h_window 의 두 끝과 직접 대조 + 6 자리 영수증 허용폭 · 층 수 검사 유지 · 봉인 12c 에 새 필드 요구 없음 · 같은 부류 = agy W1HFA-P203 (영수증 floor_plane_box ↔ k_exp/nx 미대조) · 기존 W1HPC-P103 (H-P103) 부분 종결의 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F2 바닥 사슬 (k_exp/nx ↔ 영수증 · 상태 NPZ 원정밀도 양 끝 = t16 = w1h_window) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "HF-P201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 489d12ccc351 · stable patch-id 97c898dc5cd8 · 반입 46b447eca)",
    "opened_in": "docs/reviews/codex_review_w1h_fix_recheck_20261215.md",
    "title": "거부 · TECH_ERROR 사유 문자열에 입력 유래 숫자 · 문자열이 남음 (mech_reasons 에 Φ 차이 0.061390 · tech_reasons 에 표지 문자열 ../CANARY) — §8-A A-1 열람 전 감시에는 고정 사유 코드만",
-   "note": "판정문 §HF-P201 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 16–17 행 · 자리 = H 1449 · 1761–1763 · 판정 자체는 안전하게 거부 · 실제 개인 정보 노출 [미확인] · 같은 부류 = SELF-240 · agy W1HFA-P202 · 기존 W1HPC-P203 (H-P203) 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §HF-P201 · 증거 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/ (verify.py · posix/verify.jsonl) 16–17 행 · 자리 = H 1449 · 1761–1763 · 판정 자체는 안전하게 거부 · 실제 개인 정보 노출 [미확인] · 같은 부류 = SELF-240 · agy W1HFA-P202 · 기존 W1HPC-P203 (H-P203) 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F3 사유 = 고정 코드 (허용 목록 · 수치 · 원 사유는 상세 기록 <record>.detail.json = 결과 파일과 같이 열람 경계 안) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HFX-P2-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 b07170b18b25 · stable patch-id a05bea1f32ce · 반입 381002902 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_fix_recheck_20261215.md",
    "title": "파이썬 API 로 빈 adopted_tools={} 를 넘기면 check_t16_provenance_w1h 도구 대조가 None == None 으로 통과 (CLI EVAL_W1H · 기본값 None 은 안전)",
-   "note": "판정문 §W1HFX-P2-01 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · agy 표지 = 비차단 (판정 GO) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §W1HFX-P2-01 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · agy 표지 = 비차단 (판정 GO) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F4 빈 adopted_tools · 7 줄 미충족 = TECH (API · CLI 같은 길) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HFX-P2-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 b07170b18b25 · stable patch-id a05bea1f32ce · 반입 381002902 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_fix_recheck_20261215.md",
    "title": "TECH_ERROR 때 EVAL_W1H 비교 수치 (SELF-240) 에 더해 RUN_TAU2_16 tech_after (중간 변조 · 삭제) 에서도 tau2_geom16 · offsets 가 .refused.json · 표준출력에 남음",
-   "note": "판정문 §W1HFX-P2-02 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · agy 권고 = 서버 판정 · 사유 전용 조회를 *.refused.json 에도 · 같은 부류 = SELF-240 · Codex W1HFC-P201 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §W1HFX-P2-02 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · agy 권고 = 서버 판정 · 사유 전용 조회를 *.refused.json 에도 · 같은 부류 = SELF-240 · Codex W1HFC-P201 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F3 · RUN_TAU2_16 거부 출력에서 tau2_geom16 · offsets 뺌 — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HFX-P2-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 b07170b18b25 · stable patch-id a05bea1f32ce · 반입 381002902 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_fix_recheck_20261215.md",
    "title": "validate_w1h_new_arm_receipt 가 floor_plane_box == k_exp/nx (7/280 = 0.025) 를 대조하지 않음 (0.10 합성 통과 · 실제 생산자는 그 값에서 차단 = 판정문 표기 L4087)",
-   "note": "판정문 §W1HFX-P2-03 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · W1HPA-P204 (W1HPR-P2-04) 잔여 · 같은 부류 = Codex W1HFC-P102 (상태 · 창 바닥) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §W1HFX-P2-03 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · W1HPA-P204 (W1HPR-P2-04) 잔여 · 같은 부류 = Codex W1HFC-P102 (상태 · 창 바닥) · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F2 영수증 floor_plane_box ↔ 등록 k_exp/nx — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFA-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HFX-P2-04 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 b07170b18b25 · stable patch-id a05bea1f32ce · 반입 381002902 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_fix_recheck_20261215.md",
    "title": "scan_hygiene_w1h 가 .out · .err 의 CR · BOM 을 검사하지 않고 손상 .tgz 의 ReadError 를 잡지 않음",
-   "note": "판정문 §W1HFX-P2-04 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · W1HPA-P203 (W1HPR-P2-03) 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §W1HFX-P2-04 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · W1HPA-P203 (W1HPR-P2-03) 잔여 · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F5 위생 = .out · .err CR · BOM · 손상 tgz = 위생 위반 (예외 없음) — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HFA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HFX-P3-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-FIX-RECHECK-1215 · 리뷰 핀 ab735a239 · 원커밋 b07170b18b25 · stable patch-id a05bea1f32ce · 반입 381002902 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_fix_recheck_20261215.md",
    "title": "grid[2] 는 > 0 만 검사 · 선택 키 (load_target_nz_expected · tau_grid · bytes_after) 삭제 때 세부 방어",
-   "note": "판정문 §W1HFX-P3-01 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md"
+   "note": "판정문 §W1HFX-P3-01 · 증거 docs/reviews/agy_w1h_fix_recheck_evidence_20261215/verify_w1h_fix_recheck.py [S3] · 대조표 docs/reviews/rebuttal_compare_w1hfix_20261216.md · F6 grid[2] = 등록 높이 (12c 232 · 14c 269) · 선택 키 삭제 = 명시 거부 — 12-16 도구 v0.3 (sha256 800eca66… · 시험 먼저 a76bb5451 = v0.2 에서 54 중 실패 10 · 오류 3 → v0.3 54 통과 · 2 건너뜀 · 무거운 54/54 · 동결 1G 20/20 · --check-w1h OK · 새 관문 끔 변이 20/20 잡힘 · 두 창 증거 다시 돌림 = 반례 → TECH · 정상 그대로) · 닫힘 확인 = 두 창 좁은 재확인 W1H-FIX2-RECHECK-1216 (요청서 docs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "bd483b59e",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v03_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "SELF-241",

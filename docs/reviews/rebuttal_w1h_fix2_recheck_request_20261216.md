@@ -48,7 +48,7 @@
 - 두 창 증거 스크립트 (리포 밖 사본 · 원 출력은 커밋 안 함 · 앞 · 뒤 표 = 증거 README §4):
   - Codex `verify.py` = 고치지 않고 그대로 · rc 0 · 27 행 · 두 번 돌려 바이트 같음.  반례 행 19 · 22 · 25 = `GO/GO` → `TECH/TECH` · 16 · 17 = 사유에 숫자 · CANARY 없음 · TECH 행 (12–15 · 24 · 26 · 27) = rel `null` · 나머지 (정상 · 정수 구간 기준 10,240 · 봉인 1F 128 / 1G 54 · 결속 124 · 중복 키 · 필수 칸 320 · HOLD 대조) 같음.
   - agy `verify_w1h_fix_recheck.py` = v0.3 에서 돌리려고 고친 사본 (지문 두 줄 · 판 낱말 · S3 다섯 단언 → 출력 · S4 에 run id 와 표지) · rc 0.  S1 실제 생산자 호환 오류 0 · S2 정상 `GO/GO` · CE-1 … CE-14 그대로 (CE-1 코드 8 = 7 + `registered_grid:receipt_grid_z`) · S3 다섯 탐침 모두 거부 쪽 · S4 CLI `FULL GO` rc 0.
-- 잠긴 생산자 3 · 동결 1G · `docs/data/` 바이트 변경 0.
+- 잠긴 생산자 3 · 동결 1G · Wave 1H · 1G 자료 바이트 변경 0 — 같은 구간 (ab735a239 → 핀) 의 `docs/data/` 변경은 다른 트랙 (코팅 C-0 회수 `docs/data/coating_stage3b0_c0_diag_20261215/` 13 파일) 뿐이고 이 요청 밖이다.
 
 ## 4. 돌릴 명령 (서버 없이)
 
@@ -58,7 +58,7 @@ W1H_HEAVY=1 python3 scripts/test_suyoung_3d_wave1h.py     # 54/54
 python3 scripts/test_suyoung_3d_wave1g.py                 # 20/20
 python3 scripts/suyoung_3d_wave1h.py --check-w1h
 sha256sum scripts/suyoung_3d_wave1h.py scripts/test_suyoung_3d_wave1h.py scripts/suyoung_3d_wave1g.py scripts/suyoung_3d_am_benchmark.py scripts/suyoung_3d_stage4_dev.py scripts/additives.py
-git diff --stat ab735a239 HEAD -- scripts docs/data   # Wave 1H 로 바뀐 코드 = scripts/suyoung_3d_wave1h.py · 그 시험뿐 (다른 트랙 커밋이 끼어 있으면 그 파일은 이 요청 밖 · docs/data 0)
+git diff --stat ab735a239 HEAD -- scripts docs/data   # Wave 1H 로 바뀐 코드 = scripts/suyoung_3d_wave1h.py · 그 시험뿐 (다른 트랙 커밋의 파일은 이 요청 밖 · docs/data 변경 = 코팅 C-0 회수 13 파일뿐)
 git diff ab735a239 HEAD -- docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md   # 삭제 0 줄
 python3 -B -W default docs/reviews/codex_w1h_fix_recheck_evidence_20261215/verify.py   # Codex 지난 증거 (그대로 돌아감)
 ```
