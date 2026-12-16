@@ -1,15 +1,19 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 813
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 816
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 604건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 607건)
 - 2026-12-16 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
+- 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
 - 2026-12-16 · `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글) · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …
+- 2026-12-16 · `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — Codex GL 회신 — DEM 요청문 03 묶음 (4a037a534 · 하네스 403cc8838) — A13 ① 010r1 입력 조건부 GO · ② 가린 회수 증명 자동 판독 NO-GO · ③ 110 · 010r1 제출 조건부 GO / 회수 v2 NO-GO · B6 도달 불가 · C6 V1 검사 · 실행 조건부 GO / 자동 회수 → 판정 NO-GO · 수령 2026-12-16 (P0 1 · P1 3 · P2 7 · P3…
 - 2026-12-16 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · 리뷰 전 — θ 개정 4 '리뷰' 대로 결박 고침 (relax_uma…
+- 2026-12-16 · `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2) · B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 9…
 - 2026-12-15 · `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 처분표 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (Codex GK · a01e4a64d / a199865ad) — ✅ V1 단독 최종 GO 마감 (3트랙 전원 GO 완료) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
@@ -23,10 +27,6 @@
 - 2026-12-15 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 전 (판독 쪽 고침 =…
 - 2026-12-15 · `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` — DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · 잡 환경 셋 · 큐 먼저 · 2026-12-15 · 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 154/15…
 - 2026-12-15 · `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` — DEM 03 θ 카드 V1 단독 — ibb 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-15 · ⛔ 다시 쓰지 않음 — 412113 이 UMA 결속 거부 (rc 2 …
-- 2026-12-15 · `kb/projects/handoff_2026_12_09_agy.md` — agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비) · 완료 — 2026-12-15 3대 DFT 트랙(GF·GI·GK) 전원…
-- 2026-12-15 · `kb/projects/handoff_2026_12_15_return_review.md` — 복귀 검수 기록 — agy 대피 작업 반입 (서브 claude/evac-2026-12-09 · 2026-12-15) + friendly 복귀 프롬프트 · 검수 끝 — agy 82 커밋 fast-forward 반입 · 점검 …
-- 2026-12-15 · `kb/projects/handoff_2026_12_15_return_to_origin.md` — 복귀 카드 — 대피 브랜치 agy/evac-2026-12-09 (claude/evac-2026-12-09 포함) 를 friendly 로 (2026-12-15 · 3대 DFT 트랙 GF·GI·GK 전원 최종 GO · W_ad 10차 완결 · K1 정식 보류 마감) · 준비 끝 — origin/claude/friendly-meitner-…
-- 2026-12-15 · `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2) · 블록 준비 · 가짜 HOME 시험 통과 · 아직 안 돌림 (계산 0 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (431)
+## reviews/ (434)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-16 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -241,6 +241,7 @@
 - `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯)  (2026-12-08 · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-11 · Codex 회신 수령 2026-12-11 (agy 반박 생략 · Co…)
 - `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글)  (2026-12-11 · Codex 회신 수령 2026-12-11 (agy 반박 생략 · Co…)
+- `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9  (2026-12-16 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -285,6 +286,7 @@
 - `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감  (2026-12-15 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…)
 - `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건)  (2026-12-15 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…)
 - `kb/reviews/claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 처분표 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (Codex GK · a01e4a64d / a199865ad) — ✅ V1 단독 최종 GO 마감 (3트랙 전원 GO 완료)  (2026-12-15 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…)
+- `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-16 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -547,6 +549,7 @@
 - `kb/reviews/codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex GJ 수정 v12) 최종 좁은 재확인 — relax_uma_d3.py 1파일 _extra_state P0-1(유일 차단) + P2 2건 해소 V1 단독 GO 여부  (2026-12-15 · 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔…)
 - `kb/reviews/codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` — Codex GK 회신 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (a01e4a64d · a199865ad) — ✅ V1 단독 최종 GO (잔여 P0–P3 0건 · 추가 재승인 불필요)  (2026-12-15 · 수령 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P…)
 - `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-16 · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …)
+- `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — Codex GL 회신 — DEM 요청문 03 묶음 (4a037a534 · 하네스 403cc8838) — A13 ① 010r1 입력 조건부 GO · ② 가린 회수 증명 자동 판독 NO-GO · ③ 110 · 010r1 제출 조건부 GO / 회수 v2 NO-GO · B6 도달 불가 · C6 V1 검사 · 실행 조건부 GO / 자동 회수 → 판정 NO-GO  (2026-12-16 · 수령 2026-12-16 (P0 1 · P1 3 · P2 7 · P3…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)
@@ -730,7 +733,7 @@
 - `kb/projects/li2s_glass_external_first_author_letter_2026_09_25.md` — li2s 소셀 유리 MD — 외부 1저자에게 보내는 보고 · 질문 (파일럿 결과 · 갈래0 멈춤 · 게이트 A 두 판 · Q1–Q8)  (2026-09-25 · 초안 — 사용자(실행자) 검토 뒤 외부 1저자에게 발송 · 판정은 외…)
 - `kb/projects/li2s_glass_external_first_author_report_2026_09_26.md` — li2s 소셀 유리 MD — 회신 CC 이행 보고 (외부 1저자에게) · B 실측 3 건 · 카드 개정 초안 확인 요청 · 400 K prod 800 ps 채택 제안  (2026-09-26 · 초안 — 사용자(실행자 · 카드 저자) 검토 뒤 외부 1저자에게 발송…)
 - `kb/projects/li2s_glass_external_first_author_report_send_2026_09_26.md` — li2s_glass_external_first_author_report_send_2026_09_26
-- `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2)  (2026-12-15 · 블록 준비 · 가짜 HOME 시험 통과 · 아직 안 돌림 (계산 0 …)
+- `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2)  (2026-12-16 · B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 9…)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)

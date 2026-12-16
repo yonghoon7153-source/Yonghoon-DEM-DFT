@@ -723,3 +723,13 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - ✅ **kgy 설정 칸 프로브 (12-16 · 검사용 · CPU · 형만 · 사용자 실행)**: 판 torch 2.8.0 · fairchem-core 2.21.0 · omegaconf 2.3.1 · `model_config` = 최상위 dict 안에 OmegaConf 노드 2 · `tasks_config` = 최상위 `ListConfig` (노드 1) · 둘 다 편 뒤 순수가 아닌 것 없음 → 이 도구가 받는다. ⇒ **구현 중 찾은 P0 는 실물에도 있었다** (펴기 고침이 없었으면 kgy 에서 다시 결박 거부).
 - 회수 커밋 작성자 = 자리표시 `gbthv1 <gbthv1@localhost>` (ibb θ V1 블록과 같은 꼴 · 기계 신원을 쓰지 않음 · 메인 세션 결정).
 - 다음: ~~kgy 설정 칸 프로브~~ ✅ → ~~dict 최상위 결정 (사용자)~~ ✅ 개정 1 → ✅ **GL 요청서 작성 (12-16)** — `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` (Codex · agy 같은 글 · A1–A13 = F 고침 · B1–B8 = 이 고침 (B6 = 개정 1 유지 조건) · C1–C6 = kgy 블록) · 증거 폴더 `kb/reviews/codex_GL_evidence_2026_12_16/` (진짜 로더 하네스 사본 · 합성 체크포인트 만드는 법 · 사례별 결과 27 · 지금 판 `f7b53dc6…` 으로 다시 돌려 27/27 · 보조 파일 해시 그대로 · `plain_dict_top` 의 멈춤은 fairchem `predict.py` 134 줄 `checkpoint.model_config` · 변이 자리 v1 12 · v2 57 모두 지금 파일에 한 번씩 · kgy 프로브 출력 · SHA256SUMS) · **✅ 발송 12-16 (사용자 · Codex · agy 두 창 · 같은 글) · 회신 대기** → 두 회신 반입 · 대조표 → 둘 다 GO → kgy 제출 블록 (§2) · 412113 은 다시 내지 않는다.
+
+### 28-3. GL 회신 둘 반입 · 대조 (12-16)
+
+- 회신: Codex `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` (증거 ZIP sha256 `852da847…` 일치 · 20/20) · agy ⚑보조 `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` (붙인 글 · ZIP 없음 · 읽기 전용) · 대조표 `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md`.
+- **B6 — 둘 다 도달 불가** (Codex 는 실물 fairchem-core 2.21.0 에서 dict · OrderedDict 둘 다 `predict.py:134` 재현 · agy 는 읽기 전용) ⇒ 개정 1 (dict 겉포장) 유지 조건 충족 · 그대로 둔다.
+- **회수 블록 둘은 고치기 전 사용 금지** (둘 다): 2 단계 회수 v2 (Codex P0-1 — 결속과 가림이 같은 출력을 두 번 연다 · 누출 검사 빈틈 · 있던 worktree 강제 지움) · V1 kgy §4 (EXIT 트랩이 서브셸 밖 · 봉인 쌍 교체 · 누출 · `*.log` 무시).
+- 우리 재현 (scratch · 저장소 안 바꿈): `grep -w` 가 `_kgy` 를 못 봄 · `! grep` 이 rc 2 를 통과로 읽음 · `GIT_AUTHOR_*` 가 `-c user.name` 을 이김 · EXIT 트랩이 나중 `TMP` 를 지움 · PP 정규식이 공백 둘 · PP 줄 없음 · 남의 `pseudo_local` 을 통과 — 나머지 (경쟁 · 봉인 쌍 · `relax_uma_d3.py:2302` · 손 영수증) 는 줄 판독으로 확인.
+- 엇갈림 → 사용자 질문 넷 (대조표 §5): ① 한쪽만 낸 지적 넣기 ② PP · 손 영수증 고침 시점 (agy P1 · Codex P2) ③ V1 실행 시점 (Codex 지금 · agy B-P1-1 뒤) ④ 010r1 결과 전 개정 (둘 다 ① 길).
+- 정오: 요청서 §1 표의 `gb_relax_parent_proofs.py` 지문 앞 16 자는 `f792222a0867ff5f` (요청서 `f792222a08678ff5` 는 오타 · 둘 다 지적 · 보낸 본문은 그대로 둔다).
+- 다음: 답 받으면 고친 묶음 (대조표 R1–R8 + 싼 P2) → 음성 시험 · 전수 변이 → 블록 지문 · θ V1 핀 다시 → 402147 실물 재생성 바이트 대조 → 111 이 끝나기 전에 회수 v2 준비 끝.

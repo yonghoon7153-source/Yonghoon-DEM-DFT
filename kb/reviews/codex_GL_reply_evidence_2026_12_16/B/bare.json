@@ -1,0 +1,16 @@
+{
+  "version": "2.21.0",
+  "predict_sha256": "7fb9a790092e4c8172c765164e168fbcf93919eeab84e119f63d978b0c88ce52",
+  "source_type": "MLIPInferenceCheckpoint",
+  "tracking_imported": false,
+  "dict": [
+    "predict.py",
+    134,
+    "'dict' object has no attribute 'model_config'"
+  ],
+  "OrderedDict": [
+    "predict.py",
+    134,
+    "'collections.OrderedDict' object has no attribute 'model_config'"
+  ]
+}

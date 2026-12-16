@@ -1,0 +1,22 @@
+{
+  "normal": {
+    "rc": 0,
+    "commit_mock": true,
+    "push_mock": true,
+    "marker_in_staged_log": false,
+    "staged": true,
+    "changed_seal": false,
+    "hash_matches_progress": true,
+    "matches_sidecar": true
+  },
+  "pair_swap": {
+    "rc": 0,
+    "commit_mock": true,
+    "push_mock": true,
+    "marker_in_staged_log": true,
+    "staged": true,
+    "changed_seal": true,
+    "hash_matches_progress": false,
+    "matches_sidecar": true
+  }
+}

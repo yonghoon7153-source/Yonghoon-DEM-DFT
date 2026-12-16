@@ -1,0 +1,208 @@
+"""Offline GL-A probes. python3 -B gl_a.py <source_at_4a037a534> [--real] [--gi <GI_implementation.py>]
+Linux, Python 3.10+, Bash, GNU core tools. All writing takes place on temporary copies.
+No queue, network, git, GPUs, engines or science values in the output.
+"""
+import argparse, contextlib, hashlib, importlib.util, io, json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+sys.dont_write_bytecode=True
+ap=argparse.ArgumentParser()
+ap.add_argument("source",type=Path)
+ap.add_argument("--real", action="store_true")
+ap.add_argument("--gi",type=Path)
+args=ap.parse_args()
+root=args.source.resolve()
+wad=root/"tools/wad"
+prj=root/"kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md"
+def sha(f):
+    return hashlib.sha256(Path(f).read_bytes()).hexdigest()
+assert sha(prj).startswith("f58b848c")
+assert sha(wad/"gb_rigid_separation.py").startswith("472621e6d43b3abb")
+assert sha(wad/"gb_relax_parent_proofs.py").startswith("f792222a0867ff5f")
+sys.path.insert(0,str(wad))
+import gb_relax_parent_proofs as p, gb_rigid_separation as g
+report={"source_sha256":{z.name:sha(z) for z in [prj,wad/"gb_rigid_separation.py",wad/"gb_relax_parent_proofs.py"]}}
+raw=Path("db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147")
+tag="02_open_relax"
+def accepted(fn,*args):
+    try: fn(*args)
+    except ValueError: return False
+    return True
+def mock_receipt(jd,step,rc=0):
+    path=jd/(step+(".postcheck" if rc else ".receipt"))
+    content=[f"STEP={step}",f"RC={rc}"]+(["POSTCHECK=ok"] if rc else [])
+    for k,v in [("IN",jd/(step+".in")),("PP",jd/"PSEUDO_SHA256"),("OUT",jd/(step+".out"))]:
+        content.append(k+"_SHA256="+sha(v))
+    content.append("RUNTIME_SHA256="+g.RUNTIME_LIB_SHA256)
+    path.write_text("\n".join(content)+"\n")
+    return path
+def fragment(a,b,env):
+    lines=prj.read_text().splitlines()
+    code="\n".join(lines[a-1:b]).removeprefix(" && ").removesuffix(" \\")
+    assert not re.search(r"\b(?:git|squeue|sacct|sbatch|ssh)\b",code)
+    result=subprocess.run(["bash","-c",code],env=env,capture_output=True)
+    if result.returncode: raise AssertionError(("fragment failed",a,b,result.returncode))
+def fetch(temp,jd,output,mutation=None,drc=0):
+    temp.mkdir()
+    output.mkdir()
+    env=dict(TMP=str(temp),G=str(output),JD=str(jd),J="888",N="gbrlx110",RT=g.RUNTIME_LIB_SHA256,NR="1",NPC="0",DRC=str(drc),
+             E1="/fictional_root",E2="/fictional_alternate",PATH="/usr/bin:/bin")
+    # Exact offline pieces of the original collection block. An optional change stands for
+    # a write between the first check and the second read, without forging any receipt.
+    fragment(155,164,env)
+    env["NB"]=str(len((temp/"bound").read_text().splitlines()))
+    if mutation: mutation()
+    fragment(175,179,env)
+    fragment(187,187,env)
+def light(t):
+    jd=t/"job"
+    jd.mkdir()
+    (jd/"PSEUDO_SHA256").write_text(g._pseudo_text())
+    (jd/"done.txt").write_text("RC=0 WALL_S=5\n")
+    (jd/(tag+".in")).write_text("synthetic\n")
+    out=jd/(tag+".out")
+    out.write_text(p._fake_out(tag,"/fictional_root/jobs/gbrlx110_888/pseudo_local"))
+    proof=mock_receipt(jd,tag)
+    initial=out.read_bytes()
+    t1=t/"good"
+    t2=t/"race"
+    fetch(t/"step1",jd,t1)
+    fetch(t/"step2",jd,t2,lambda:out.write_bytes(initial+b"late change\n"))
+    def ok(d):
+        return g._check_runner_status(str(d),[tag])["pass"]
+    checks={"intact_receipt_pass":ok(t1),"edited_between_check_and_copy_pass":ok(t2),
+            "receipt_still_original":(t2/proof.name).read_bytes()==proof.read_bytes(),
+            "redaction_not_equal_to_expected":(t2/out.name).read_bytes()!=initial.replace(b"/fictional_root",b"~"),
+            "proof_accepted_by_diagnostic":p.check_redaction_folder(g,t2)[0][1]=="가림 증명",
+            "raw_sums_pass":p.raw_sums(t2)[1] is None}
+    assert checks["intact_receipt_pass"] and checks["raw_sums_pass"]
+    (t2/out.name).write_bytes((t2/out.name).read_bytes()+b"late again\n")
+    checks["edit_after_collection_refused"]=not ok(t2)
+    (t1/p.REDACTION_PROOF_FILE).write_text("BROKEN\n")
+    checks["broken_proof_refused_if_needed"]=not ok(t1)
+    (jd/p.REDACTION_PROOF_FILE).write_text("BROKEN\n")
+    (jd/out.name).write_bytes(initial)
+    checks["direct_receipt_ignores_invalid_redaction_proof"]=ok(jd)
+    (jd/"collect_402147.txt").write_text("stale legacy marker\n")
+    checks["here_receipt_accepts_legacy_marker"]=ok(jd)
+    checks["no_records_diagnostic_RC"]=None
+    with contextlib.redirect_stdout(io.StringIO()):
+        checks["no_records_diagnostic_RC"]=p.main(["redaction","--dir",str(t)])
+    report["A7_A12"]=checks
+    initial=initial.decode()
+    tests={"old":initial.replace("/fictional_root/jobs/gbrlx110_888/pseudo_local","~/work/pseudo"),
+           "all_other_job":initial.replace("gbrlx110_888","another_111"),
+           "foreign_pp_md5":initial.replace(next(iter(p.CANONICAL_PP_MD5.values())),"f"*32),
+           "missing_pp_section":p.PP_BLOCK_RE.sub("",initial)}
+    tests["other_job_and_different_md5"]=tests["foreign_pp_md5"].replace("gbrlx110_888","another_111")
+    tests["old_with_extra_blank"]=tests["old"].replace("PseudoPot. #","PseudoPot.  #")
+    report["A5_pp_source_filter_did_refuse"]={}
+    for name,data in tests.items():
+        out.write_text(data)
+        report["A5_pp_source_filter_did_refuse"][name]=bool(g._pp_source_reasons(out))
+
+def real(t):
+    d=t/raw
+    shutil.copytree(root/raw,d,ignore=shutil.ignore_patterns(*p.LATER_WRITTEN))
+    g._repo_root=lambda: str(t)
+    out=t/"db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1"
+    shared=t/"shared.json"
+    os.environ["GB_RELAX_LEDGER"]=str(shared)
+    issue=lambda src,new: g.prepare_rerun(str(src),tag,str(new))
+    assert p.raw_sums(d)[1] is None
+    if args.gi:
+        assert sha(args.gi).startswith("d9fd4699")
+        tools=t/"tools/wad"
+        tools.mkdir(parents=True)
+        for name,src in [("old.py",args.gi),("new.py",wad/"gb_rigid_separation.py")]:
+            shutil.copyfile(src,tools/name)
+        for dbref in ["dem_req03_gb_sep_010_398866","dem_req03_gb_sep_010_398866_read_2026_12_08"]:
+            if (root/"db/raw"/dbref).is_dir():
+                shutil.copytree(root/"db/raw"/dbref,t/"db/raw"/dbref)
+        def cli(name,method):
+            result=t/"report.json"
+            result.unlink(missing_ok=True)
+            argv=([method,"--relax","--dir",str(raw),"--json",str(result)] if method=="read" else
+                  [method,"--rerun","--from",str(raw),"--tag",tag,"--out",str(out)])
+            run=subprocess.run([sys.executable,"-B","tools/wad/"+name]+argv,cwd=t,capture_output=True)
+            return (run.returncode,run.stdout,run.stderr,result.read_bytes() if result.exists() else None)
+        for method in ["read","prepare"]:
+            old=cli("old.py",method)
+            new=cli("new.py",method)
+            report["A12_"+method+"_no_proof"]={"rc_old":old[0],"rc_new":new[0],"stdout_equal":old[1]==new[1],"stderr_equal":old[2]==new[2],"json_equal":old[3]==new[3]}
+    assert p.write_legacy(g,d)[0]==0
+    proof=d/p.LEGACY_PROOF_FILE
+    issue(d,out)
+    report["A1_real"]={"proof":sha(proof),"sums":sha(out/"SHA256SUMS"),"input":sha(out/(tag+"_r1.in"))}
+    assert sha(proof).startswith("1b51c8cd") and sha(out/"SHA256SUMS").startswith("035ad112")
+    local=d/g.RERUN_LEDGER_FILE
+    local.write_text("{}")
+    rr={"edited_ledger_refused":not accepted(issue,d,t/"duplicate")}
+    local.unlink()
+    rr["missing_ledger_shared_intact_refused"]=not accepted(issue,d,t/"duplicate")
+    (d/"stress_ledger.json").write_text("{}")
+    rr["changed_stress_ledger_proof_still_valid"]=p.write_legacy(g,d,check=True)[0]==0
+    os.environ["GB_RELAX_LEDGER"]=str(t/"other.json")
+    rr["missing_ledger_new_shared_reissued"]=accepted(issue,d,t/"duplicate")
+    if rr["missing_ledger_new_shared_reissued"]:
+        rr["duplicate_input_identical"]=sha(t/"duplicate"/(tag+"_r1.in"))==sha(out/(tag+"_r1.in"))
+    report["A9_real"]=rr
+    proof.unlink()
+    legacy_checks={"missing_proof_refused":not g._verify_step_postcheck(str(d),tag,d/(tag+".in"),d/(tag+".out"),done_rc=4)[0]}
+    sacct=d/"sacct_402147.txt"
+    original=sacct.read_text()
+    for name,line in [("wrong_batch_name",original.replace("|batch|","|other|")),
+                      ("repeated_extern",original+"402147.extern|extern|COMPLETED|0:0|||\n"*2),
+                      ("sub_failed",original+"402147.1|pw|FAILED|4:0|||\n"),
+                      ("missing_batch",original.split("402147.batch")[0])]:
+        sacct.write_text(line)
+        p._reraw(d)
+        legacy_checks[name+"_accepted"]=p.derive_legacy(g,d)[0] is not None
+    sacct.write_text(original)
+    cl=d/"collect_402147.txt"
+    cl.write_text(cl.read_text().replace("EXIT_LEFT=없음","EXIT_LEFT=mock.EXIT "))
+    p._reraw(d)
+    legacy_checks["EXIT_left_accepted"]=p.derive_legacy(g,d)[0] is not None
+    report["A2_A4_A8_real"]=legacy_checks
+
+    # Simulate a receipt-based interrupted job in matching QE format. No live job.
+    jd=t/"job2"
+    jd.mkdir()
+    for f in d.iterdir():
+        if f.name not in p.LATER_WRITTEN+("collect_402147.txt","sacct_402147.txt","RAW_SHA256SUMS"):
+            shutil.copyfile(f,jd/f.name)
+    old=jd/(tag+".out")
+    src=old.read_bytes()
+    assert src.count(b"~/work/pseudo/")==4
+    mock_receipt(jd,tag,4)
+    oldpp=g._verify_step_postcheck(str(jd),tag,jd/(tag+".in"),old,4)[0]
+    old.write_bytes(src.replace(b"PseudoPot. #",b"PseudoPot.  #"))
+    mock_receipt(jd,tag,4)
+    os.environ["GB_RELAX_LEDGER"]=str(t/"pp.json")
+    case={"old_pp_as_is_rejected":not oldpp,"old_pp_extra_space_with_synthetic_postcheck_r1_issued":accepted(issue,jd,t/"test_pp")}
+    local=jd/g.RERUN_LEDGER_FILE
+    local.unlink(missing_ok=True)
+    report["A5_A6_simulated"]=case
+    for step in ["01_gb_relax",tag]:
+        f=jd/(step+".out")
+        f.write_bytes((d/f.name).read_bytes().replace(b"~/work/pseudo/",b"/fictional_root/jobs/gbrlx110_888/pseudo_local/"))
+        mock_receipt(jd,step,4 if step==tag else 0)
+    initial=old.read_bytes()
+    t2=t/"race2"
+    m=list(re.finditer(rb"(?m)^ATOMIC_POSITIONS \(angstrom\)\s*\n\s*Li\s+([-+0-9.]+)",initial))[-1]
+    change=lambda: old.write_bytes(initial[:m.start(1)]+("%.10f"%(float(m[1])+.001)).encode()+initial[m.end(1):])
+    fetch(t/"step3",jd,t2,change,drc=4)
+    os.environ["GB_RELAX_LEDGER"]=str(t/"race.json")
+    raced=t/"raced"
+    issue(t2,raced)
+    report["A7_coordinate_race"]={
+        "simulated_current_job_in_real_QE_format":True,
+        "original_postcheck_retained":sha(t2/(tag+".postcheck"))==sha(jd/(tag+".postcheck")),
+        "raw_sums_pass":p.raw_sums(t2)[1] is None,
+        "changed_last_coordinate_carried":sha(raced/(tag+"_r1.in"))!=sha(out/(tag+"_r1.in")),
+        "rerun_issued":True}
+
+with tempfile.TemporaryDirectory() as d:
+    light(Path(d))
+    if args.real: real(Path(d))
+print(json.dumps(report,indent=2))
+

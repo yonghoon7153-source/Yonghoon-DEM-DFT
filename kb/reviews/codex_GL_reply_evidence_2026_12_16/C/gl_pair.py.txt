@@ -1,0 +1,19 @@
+"""C. Switch mock seal and matching sidecar AFTER the first set of metadata checks, on scratch only."""
+from pathlib import Path
+import json
+lib=Path(__file__).with_name('gl_c.py').read_text().split('rep["C_exit_trap_no_op_mock"]=')[0]
+exec(compile(lib,"gl_c.py","exec"))
+M=M.replace('if [ "$MODE" = race ]; then echo CHANGED >> "$JD/01_s.out"; fi;',r'''if [ "$MODE" = pair_swap ] && [ ! -e "$BOX/changed" ]; then
+    touch "$BOX/changed"
+    (cd "$JD/out" && printf '{"replacement":true}\n' > v1_uma_energies.json && sha256sum v1_uma_energies.json > v1_uma_energies.json.sha256)
+    fi;''')
+func=lib[lib.index("def collect_c(mode)"):lib.index("def collect_a(mode)")]
+func=func.replace('logs={"normal"','logs={"pair_swap":"ok","normal"')
+func=func.replace('        return res','''        dr=dest.parent
+        file=dr/"v1_uma_energies.json"
+        res.update(staged=dr.is_dir(), changed_seal=file.exists() and json.loads(file.read_text()).get("replacement")==True,
+                   hash_matches_progress=file.exists() and sha(file) in (dr/"progress.txt").read_text(),
+                   matches_sidecar=file.exists() and sha(file) in (dr/"v1_uma_energies.json.sha256").read_text())
+        return res''')
+exec(compile(func,"mock","exec"))
+print(json.dumps({k:collect_c(k) for k in ["normal","pair_swap"]},indent=2))

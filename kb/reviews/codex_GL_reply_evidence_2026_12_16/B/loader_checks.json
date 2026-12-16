@@ -1,0 +1,563 @@
+{
+  "test_type": "CPU, synthetic checkpoint. fairchem genuine package. No production data.",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "fairchem-core": "2.21.0",
+    "omegaconf": "2.3.1",
+    "hydra-core": "1.3.8",
+    "e3nn": "0.6.0",
+    "torchtnt": "0.2.4",
+    "huggingface-hub": "2.7.0",
+    "ase": "3.29.0",
+    "numpy": "2.4.6"
+  },
+  "package_sha256": {
+    "models/uma/Jd.pt": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+    "models/uma/common/quaternion/wigner_d_coefficients.pt": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+    "units/mlip_unit/predict.py": "7fb9a790092e4c8172c765164e168fbcf93919eeab84e119f63d978b0c88ce52",
+    "units/mlip_unit/api/inference.py": "00a1f245e696eb08ccee49fa658a0c863b831c43d1a0a7e53ed9a6125d8cffb6",
+    "units/mlip_unit/utils.py": "a7bc84fe3edcb747c68143ae622071093e697b87653df12b00467b6014d22c72",
+    "models/uma/nn/execution_backends.py": "b8c5e035b4d5d4c62a543fe646eba86b614191c48ea6ce96e357694c26399136"
+  },
+  "cases": {
+    "a_jd_outside": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 3,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "aux_sha_mismatch": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "5d3627a591567fb87085fb959d874b7193453ed12d5c57f9455af4254dbbec2d",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "b_pkg_other": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 4,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "bound_positive_preseal": {
+      "made": null,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": true,
+      "exception": null,
+      "weights_match": true,
+      "pre_eval_weights_verified": true
+    },
+    "c_ckpt_in_pkg": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "d2_aux_swap_between": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": null,
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "d3_wigner_tamper": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": null,
+          "count": 1
+        }
+      ]
+    },
+    "d_aux_tamper": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": null,
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "e_second_ckpt": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 3,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "ema_model_ambiguity": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "f1_sym_out_to_pkg_other": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 4,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "f1b_sym_out_to_pkg_jd": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 4
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "f2_pkg_jd_to_out": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 3,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "g_raw_open_other_pt": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "jd3": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": false,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 98,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "jd_bind_jd32": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": true,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "jd_ulp_bind": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 2,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "jd_ulp_preseal": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": false,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "lookalike": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "nonjd64": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "nonjd_upcast_preseal": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": false,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "noquat": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 1
+        }
+      ]
+    },
+    "omegacfg_preseal": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": true,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "plain_dict_top": {
+      "made": false,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": null,
+      "exception": "AttributeError",
+      "reason": "AttributeError: '_TrackedCkptDict' object has no attribute 'model_config'",
+      "predict_py_134": true
+    },
+    "positive": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    },
+    "positive_preseal": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 0,
+      "preseal_ok": true,
+      "exception": null,
+      "weights_match": true,
+      "weight_param_count": 97,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ],
+      "bind_dtypes": {
+        "module.backbone.Jd_0": "torch.float64",
+        "module.backbone.Jd_1": "torch.float64",
+        "module.backbone.Jd_2": "torch.float64"
+      }
+    },
+    "version_other": {
+      "made": true,
+      "pkg_restored": true,
+      "conflict_count": 1,
+      "preseal_ok": null,
+      "exception": null,
+      "weights_match": false,
+      "weight_param_count": 0,
+      "aux_package_loads": [
+        {
+          "relpath": "models/uma/Jd.pt",
+          "sha256": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+          "count": 2
+        },
+        {
+          "relpath": "models/uma/common/quaternion/wigner_d_coefficients.pt",
+          "sha256": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

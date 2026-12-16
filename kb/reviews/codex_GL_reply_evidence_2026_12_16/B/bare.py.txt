@@ -1,0 +1,21 @@
+"""B6 no instrumentation. Use only the freshly made synthetic checkpoint."""
+import torch, sys, traceback, tempfile, json, dataclasses, inspect, hashlib
+from collections import OrderedDict
+from pathlib import Path
+import fairchem.core
+from fairchem.core.units.mlip_unit.predict import MLIPPredictUnit
+p=Path(inspect.getfile(MLIPPredictUnit))
+d=torch.load(sys.argv[1],map_location="cpu",weights_only=False)
+assert dataclasses.is_dataclass(d)
+result={"version":fairchem.core.__version__,"predict_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"source_type":type(d).__name__,"tracking_imported":"relax_uma_d3" in sys.modules}
+with tempfile.TemporaryDirectory() as wd:
+ for t in (dict,OrderedDict):
+  f=Path(wd)/'synth.pt'
+  torch.save(t((k.name,getattr(d,k.name)) for k in dataclasses.fields(d)), f)
+  try: MLIPPredictUnit(str(f),device="cpu")
+  except AttributeError as e:
+   end=traceback.extract_tb(e.__traceback__)[-1]
+   result[t.__name__]=[Path(end.filename).name,end.lineno,str(e)]
+   assert Path(end.filename).resolve()==p.resolve() and "model_config" in str(e)
+  else: raise AssertionError("unexpected success")
+print(json.dumps(result,indent=2))

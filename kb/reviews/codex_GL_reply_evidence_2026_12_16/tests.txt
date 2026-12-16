@@ -1,0 +1,27 @@
+GL / Linux on WSL / CPU / offline synthetic tests
+A / gb_relax_parent_proofs 112/112
+A / gb_rigid_separation 56/56 + relax 263/263 + relax5 255/255
+A / gbrlx010 e2e 60/60
+A / fetch v2 52/52
+B / relax_uma_d3 without torch and OmegaConf 253/253, with both 255/255
+B / gb_theta_uma 355/355
+B / 27 real-loader synthetic cases, all restored and checker passed. CPU only.
+B / uninstrumented dict plus OrderedDict, both refused by fairchem predict.py:134
+C / runner 54/54, pins 30/30 and --check rc=0 (code 6, input 19), watcher 159/159
+A B C / repeated JSON probes matched. The B text outputs matched after trailing whitespace normalization.
+
+Original shell tests with final input fixtures
+test_stage2_gbrlx010r1_block: s2-gbrlx010r1 블록 시험 86/88
+test_stage2_submit_blocks_v2: s2-v2 블록 시험 150/154
+test_theta_v1_kgy_block: θ V1 kgy 블록 시험 126/127 · 실패: e01
+test_theta_v1_block: θ V1 블록 시험 91/92
+
+Difference diagnosis and fixture-only reruns
+A: c26b and c26g assume system libmpi.so.40 and libcuda.so.1 are missing. WSL has both in the system cache. For the isolated tests only, a PATH wrapper changed just the two SYSTEM ldd resolutions to "not found", leaving fake job-local resolution unchanged.
+C: e01 (cloud v1-judge) in both suites used /usr/bin/python3 -I with no numpy; observed ModuleNotFoundError. Added the ASE/NumPy venv bin to the test environment's PATH. The embedded shell blocks, reviewed Python, pinned inputs and assertions were not changed.
+isolated_test_stage2_gbrlx010r1_block: s2-gbrlx010r1 블록 시험 88/88
+isolated_test_stage2_submit_blocks_v2: s2-v2 블록 시험 154/154
+isolated_test_theta_v1_block: θ V1 블록 시험 92/92
+isolated_test_theta_v1_kgy_block: θ V1 kgy 블록 시험 127/127
+
+The full historical mutant campaigns were not rerun. New targeted tests are supplied in A, B and C.

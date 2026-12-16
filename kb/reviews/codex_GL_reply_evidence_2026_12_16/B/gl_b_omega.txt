@@ -1,0 +1,32 @@
+{
+  "omegaconf": "2.3.1",
+  "resolver_calls": 0,
+  "unresolved_literal": true,
+  "stable_standard_config": true,
+  "array_refused": true,
+  "enum_collision": {
+    "input_keys": 2,
+    "output_keys": 1,
+    "passes": true
+  },
+  "enum_name_property_calls": 2,
+  "stable_dynamic_enum": false
+}
+fairchem-core 2.21.0
+models/uma/common/quaternion/quaternion_wigner_utils.py 937 Jd_list = torch.load(jd_path, map_location=device, weights_only=True)
+models/uma/common/quaternion/wigner_d_custom_kernels.py 62 raw = torch.load(_COEFFICIENTS_FILE, map_location="cpu", weights_only=True)
+models/uma/escn_md.py 378 Jd_list = torch.load(os.path.join(os.path.dirname(__file__), "Jd.pt"))
+units/mlip_unit/mlip_unit.py 123 inference_ckpt = torch.load(
+units/mlip_unit/mlip_unit.py 155 model.finetune_model_full_config = checkpoint.model_config
+units/mlip_unit/mlip_unit.py 158 checkpoint.model_config["heads"] = deepcopy(heads)
+units/mlip_unit/mlip_unit.py 159 model.finetune_model_full_config = checkpoint.model_config
+units/mlip_unit/predict.py 128 checkpoint = torch.load(
+units/mlip_unit/predict.py 134 self.inference_settings, checkpoint.model_config
+units/mlip_unit/utils.py 30 backbone_config = checkpoint.model_config.get("backbone", {})
+units/mlip_unit/utils.py 50 checkpoint = torch.load(
+units/mlip_unit/utils.py 55 checkpoint.model_config = update_configs(checkpoint.model_config, overrides)
+units/mlip_unit/utils.py 57 model = hydra.utils.instantiate(checkpoint.model_config)
+units/mlip_unit/utils.py 61 ema_state_dict = checkpoint.ema_state_dict
+units/mlip_unit/utils.py 73 load_state_dict(model, checkpoint.model_state_dict, strict=strict)
+units/mlip_unit/utils.py 88 checkpoint: MLIPInferenceCheckpoint = torch.load(
+

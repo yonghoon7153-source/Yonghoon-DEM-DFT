@@ -1,0 +1,126 @@
+{
+  "files": {
+    "kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md": "b7df818b1a2eca3009ca9aeeb941e878de5389d09dc7f302e768c017033cc98b",
+    "tools/wad/run_gb_theta_uma_kgy.sh": "b395fb3fe2ef152eb04ee34d12200137e41c229153ca67f847fc97fac71f7cc7",
+    "kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md": "f58b848c7a95d89d9931970b60175f84ebf27f4283abe739bd9392b9eb435a53",
+    "kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md": "5158e9dddf6208f809c505df3f8e20a6a332530f7ab264ee840f76a22d1f6d85",
+    "kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md": "f2b33e2af78b30aca271563451b224c024d3606cdbb282e58d1711a5b4566874"
+  },
+  "C_exit_trap_no_op_mock": {
+    "previous_handler_still_called": false,
+    "would_target_later_directory": true
+  },
+  "git_env_override": [
+    "AUTHOR",
+    "COMMITTER"
+  ],
+  "C_inputs": "19 pinned",
+  "C": {
+    "normal": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": false
+    },
+    "alias": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": true
+    },
+    "hostname": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": true
+    },
+    "ip": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": true
+    },
+    "account": {
+      "rc": 1,
+      "commit_mock": false,
+      "push_mock": false,
+      "marker_in_staged_log": false
+    },
+    "grep2": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": true
+    },
+    "rebase_fail": {
+      "rc": 2,
+      "commit_mock": true,
+      "push_mock": false,
+      "marker_in_staged_log": true
+    },
+    "git_exclude": {
+      "rc": 0,
+      "commit_mock": true,
+      "push_mock": true,
+      "marker_in_staged_log": true,
+      "sums_indexed": true,
+      "indexed_log_count": 0,
+      "sums_log_count": 3
+    }
+  },
+  "A": {
+    "normal": {
+      "rc": 0,
+      "push_mock": true,
+      "alias_in_commit": false,
+      "account_in_filename": false,
+      "modified_payload": false,
+      "proof_contains_initial_sha_and_final_sha": true
+    },
+    "alias": {
+      "rc": 0,
+      "push_mock": true,
+      "alias_in_commit": true,
+      "account_in_filename": false,
+      "modified_payload": false,
+      "proof_contains_initial_sha_and_final_sha": true
+    },
+    "filename": {
+      "rc": 0,
+      "push_mock": true,
+      "alias_in_commit": false,
+      "account_in_filename": true,
+      "modified_payload": false,
+      "proof_contains_initial_sha_and_final_sha": true
+    },
+    "account": {
+      "rc": 1,
+      "push_mock": false
+    },
+    "race": {
+      "rc": 0,
+      "push_mock": true,
+      "alias_in_commit": false,
+      "account_in_filename": false,
+      "modified_payload": true,
+      "proof_contains_initial_sha_and_final_sha": true
+    }
+  },
+  "mpi_display": {
+    "110": {
+      "rc": 0,
+      "intermediate_printed": true
+    },
+    "010r1": {
+      "rc": 0,
+      "intermediate_printed": true
+    }
+  },
+  "gpu_rc": {
+    "empty": 0,
+    "small": 0,
+    "big": 1,
+    "na": 1,
+    "malformed": 0
+  }
+}

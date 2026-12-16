@@ -1,0 +1,195 @@
+"""Offline GL probes for collection blocks and GPU gate. Run on Linux:
+python3 gl_c.py PATH_TO_SOURCE [report.json]
+No real submission, project write, push, tokens, cluster, science files, or GPU use.
+The shell bodies execute under an empty environment, temp HOME, and mock Git.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import sys
+import tempfile
+
+root=Path(sys.argv[1]).resolve()
+names={
+ "C":"kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md",
+ "R":"tools/wad/run_gb_theta_uma_kgy.sh",
+ "A":"kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md",
+ "110":"kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md",
+ "r1":"kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md"}
+src={k:(root/p).read_text(encoding="utf-8") for k,p in names.items()}
+def excerpt(k,a,b): return "\n".join(src[k].splitlines()[a-1:b])+"\n"
+def h(b): return hashlib.sha256(b).hexdigest()
+def sha(f): return h(f.read_bytes())
+rep={"files":{names[k]:sha(root/p) for k,p in names.items()}}
+def put(p,s):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(s,encoding="utf-8")
+M=r"""
+tmux() { return 1; }
+squeue() { return 0; }
+sacct() { echo fake; }
+sbatch() { exit 127; }
+git() {
+    case " $* " in
+    *" push "*) : > "$BOX/PUSH_CALLED";;
+    *" rebase "*) if [ "$MODE" = rebase_fail ]; then return 2; fi;;
+    *" fetch "*) if [ "$MODE" = race ]; then echo CHANGED >> "$JD/01_s.out"; fi;;
+    *" show "*) cat "$JD/SHA256SUMS";;
+    *" cat-file "*) return 1;;
+    *" diff --cached --name-only "*) find "$W/$DST" -type f -printf "%f\n";;
+    *" add "*) if [ "$MODE" = git_exclude ]; then
+        # Scratch-only standard index, no remote. Capture names that would be committed.
+        test "$2" = "$BOX/shell_alias/work/wt_gbth" || return 71
+        command git -C "$2" -c core.excludesFile="$BOX/excludes" add "$DST" || return 72
+        command git -C "$2" ls-files > "$BOX/list"
+    fi;;
+    *" commit "*) : > "$BOX/COMMIT_CALLED";;
+    *) :;;
+    esac
+}
+grep() {
+    if [ "$MODE" = grep2 ] && [ "$1" = -rqwF ]; then return 2; fi
+    command grep "$@"
+}
+"""
+def sh(path,mode,body):
+    env=dict(BOX=str(path),HOME=str(path/"shell_alias"),USER="synthetic_acct",
+             MODE=mode,PATH="/usr/bin:/bin",LANG="C.UTF-8",TMPDIR=str(path))
+    return sp.run(["/bin/bash","--noprofile","--norc","-c",M+body],cwd=path,env=env,
+                  text=True,capture_output=True,timeout=20)
+def dirs(p):
+    real=p/"scratch_real"
+    real.mkdir()
+    middle=p/"intermediate_alias"
+    middle.symlink_to(real)
+    (p/"shell_alias").symlink_to(middle)
+    return real,middle
+ID="20260101_000000"
+def collect_c(mode):
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        real,mid=dirs(p)
+        jd=real/"work/runs"/("gbthv1_"+ID)
+        wd=real/"work/wt_gbth"
+        wd.mkdir(parents=True)
+        if mode=="git_exclude":
+            put(p/"excludes","*.log\n")
+            sp.run(["git","init","-q"],cwd=wd,env=dict(PATH="/usr/bin:/bin",HOME=tmp,GIT_CONFIG_NOSYSTEM="1"),check=True)
+        body=excerpt("C",181,244)
+        dr,ru,ck=[re.search("^"+k+"=([a-f0-9]{64})",body,re.M)[1] for k in ["DRV_SHA","RUN_SHA","CK"]]
+        orig=root/"db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25"
+        # Only the unrelated input digests are substituted if these 19 files are unavailable.
+        ins=re.search("PIN_IN='([^']+)'",body)[1]
+        actual=all((orig / f).is_file() for _,f in (x.split() for x in ins.splitlines()))
+        rep["C_inputs"]="19 pinned" if actual else "19 synthetic, pins replaced in-memory"
+        for row in ins.splitlines():
+            pin,f=row.split()
+            target=jd/"in"/f
+            put(target,f+"\n")
+            if actual: target.write_bytes((orig/f).read_bytes())
+            else: body=body.replace(pin,sha(target))
+        out=jd/"out/v1_uma_energies.json"
+        put(out,json.dumps({"driver_sha256":dr,"calc":{"checkpoint_sha256":ck}})+"\n")
+        put(out.with_suffix(".json.sha256"),sha(out)+"  "+out.name+"\n")
+        put(jd/"out/progress.txt","sealed_sha256="+sha(out)+"\nverdict=봉인 끝\n")
+        put(jd/"done.txt","RC=0 synthetic\n")
+        put(jd/"node.txt",f"MODE=v1-run synthetic\ncommit fake · 드라이버 sha256 {dr}\n실행기 sha256 {ru}\n")
+        put(jd/"run.pid","99999999\n")
+        for f in ("gates.txt","chain.log","preflight.log"): put(jd/f,"ok\n")
+        logs={"normal":f"{real}/ok {p}/shell_alias/ok","alias":f"{mid}/log",
+              "account":"synthetic_acct","hostname":"synth-node.example.invalid","git_exclude":"ok",
+              "ip":"192.0.2.92","grep2":"synthetic_acct","rebase_fail":"ok"}
+        put(jd/"run.log",logs[mode]+"\n")
+        cp=sh(p,mode,body)
+        dest=wd/"db/raw"/("dem_req03_gb_theta_v1_kgy_"+ID)/"run.log"
+        res=dict(rc=cp.returncode,commit_mock=(p/"COMMIT_CALLED").exists(),push_mock=(p/"PUSH_CALLED").exists(),
+                 marker_in_staged_log=dest.exists() and logs[mode] in dest.read_text())
+        if mode=="normal": assert res["push_mock"] and not res["marker_in_staged_log"]
+        if mode=="git_exclude":
+            staged=(p/"list").read_text().splitlines()
+            res.update(sums_indexed=any(f.endswith("RAW_SHA256SUMS") for f in staged),
+                       indexed_log_count=sum(f.endswith(".log") for f in staged),
+                       sums_log_count=sum(f.endswith(".log") for f in (dest.parent/"RAW_SHA256SUMS").read_text().splitlines()))
+        return res
+
+def collect_a(mode):
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp); real,mid=dirs(p)
+        job="gbrlx010r1_12345"
+        jd=real/"work/ibb_jobs"/job
+        put(jd/"done.txt","RC=0 WALL_S=1\n")
+        inp=jd/"01_s.in"; out=jd/"01_s.out"; pp=jd/"PSEUDO_SHA256"
+        put(inp,"synthetic\n"); put(pp,"synthetic\n")
+        put(jd/"SHA256SUMS",sha(inp)+"  "+inp.name+"\n")
+        body=excerpt("A",119,194).replace("FILL_JOB_NAME","gbrlx010r1").replace("FILL_JOBID","12345").replace("FILL_AFTER_PREPARE_RERUN",sha(jd/"SHA256SUMS"))
+        rt=re.search("RT=([a-f0-9]{64})",body)[1]
+        put(out,f"{real}/file {p}/shell_alias/file\n")
+        if mode=="alias": put(jd/"example.log",f"{mid}/log\n")
+        if mode=="filename": put(jd/"synthetic_acct.txt","ok\n")
+        if mode=="account": put(jd/"example.log","synthetic_acct\n")
+        h0=sha(out)
+        put(jd/"01_s.receipt",f"STEP=01_s\nRC=0\nIN_SHA256={sha(inp)}\nPP_SHA256={sha(pp)}\nOUT_SHA256={h0}\nRUNTIME_SHA256={rt}\n")
+        cp=sh(p,mode,body)
+        d=real/"work/wt_fetch12345/db/raw/dem_req03_gb_relax_stage2_2026_12_15"/job
+        res=dict(rc=cp.returncode,push_mock=(p/"PUSH_CALLED").exists())
+        if d.exists():
+            bound=(d/"redaction_proof.txt").read_text()
+            res.update(alias_in_commit=any(str(mid) in f.read_text() for f in d.iterdir()),
+                       account_in_filename=(d/"synthetic_acct.txt").exists(),
+                       modified_payload="CHANGED" in (d/out.name).read_text(),
+                       proof_contains_initial_sha_and_final_sha=("raw="+h0+" red="+sha(d/out.name) in bound))
+        if mode=="normal": assert res["push_mock"]
+        return res
+
+def display(k,a,b):
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp); real,mid=dirs(p)
+        # The display after ldd, with libmpi resolved through an intermediate link.
+        lines=excerpt(k,a,b).replace(" && { ","{ ",1).strip().rstrip(chr(92))
+        cp=sh(p,"display",'LDO="libmpi.so => $BOX/intermediate_alias/libmpi.so (0x1)"\n'+lines)
+        return dict(rc=cp.returncode,intermediate_printed=str(mid) in cp.stdout)
+def gpu(line):
+    with tempfile.TemporaryDirectory() as tmp:
+        b=excerpt("R",34,34)+excerpt("R",62,62)+excerpt("R",113,131)
+        b+='nvidia-smi(){ case "$*" in *compute-apps*) echo "$MODE";; *) echo "0, RTX 3090, 1000, 24000";; esac; }; gpu_ok\n'
+        return sh(Path(tmp),line,b).returncode
+def trap_scope():
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        # No deletion command can act. Shadow rm with an argument recorder.
+        body="""
+rm() { test "$2" = "$BOX/unrelated" && echo deferred_target; return 0; }
+trap 'echo previous_owner' EXIT
+"""
+        body+=excerpt("C",207,207)
+        body+='( : ); TMP="$BOX/unrelated"; mkdir "$TMP"\n'
+        cp=sh(p,"trap",body)
+        assert cp.returncode==0
+        return dict(previous_handler_still_called="previous_owner" in cp.stdout,
+                    would_target_later_directory="deferred_target" in cp.stdout)
+
+def git_ident():
+    # Git's read-only identity resolver. No repository or commit is created.
+    with tempfile.TemporaryDirectory() as tmp:
+        names=[]
+        for key in ("AUTHOR","COMMITTER"):
+            config=dict(PATH="/usr/bin:/bin",HOME=tmp,LANG="C.UTF-8",GIT_CONFIG_NOSYSTEM="1",
+                        GIT_CEILING_DIRECTORIES=tmp,
+                        **{"GIT_"+key+"_NAME":"synthetic_acct","GIT_"+key+"_EMAIL":"mock@example.invalid"})
+            cp=sp.run(["git","-c","user.name=gbthv1","-c","user.email=gbthv1@localhost",
+                       "var","GIT_"+key+"_IDENT"],env=config,cwd=tmp,text=True,capture_output=True)
+            assert cp.returncode==0
+            if "synthetic_acct" in cp.stdout: names.append(key)
+        return names
+
+rep["C_exit_trap_no_op_mock"]=trap_scope()
+rep["git_env_override"]=git_ident()
+rep["C"]={m:collect_c(m) for m in ("normal","alias","hostname","ip","account","grep2","rebase_fail","git_exclude")}
+rep["A"]={m:collect_a(m) for m in ("normal","alias","filename","account","race")}
+rep["mpi_display"]={"110":display("110",117,118),"010r1":display("r1",143,144)}
+rep["gpu_rc"]={m:gpu(s) for m,s in {"empty":"","small":"234, 100","big":"234, 1024","na":"234, [N/A]","malformed":"[N/A]"}.items()}
+print(json.dumps(rep,indent=2))
+if len(sys.argv)>2: Path(sys.argv[2]).write_text(json.dumps(rep,indent=2)+"\n")
