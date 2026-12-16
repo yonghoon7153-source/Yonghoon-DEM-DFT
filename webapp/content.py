@@ -123,12 +123,41 @@ def load_snapshot() -> dict[str, Any]:
     )
 
 
-def load_stocks_index() -> dict[str, Any]:
-    return _load_json(active_release_dir() / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
+_REL_TAG_RE = re.compile(r"^run(\d+)(?:_([0-9A-Za-z]+))?$")
 
 
-def load_featured_details() -> dict[str, Any]:
-    return _load_json(active_release_dir() / "featured_details.json", {})
+def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
+    """Codex 6.3 R5 P0-C: ?r=run<N>_... 요청이 보관 중인 불변 릴리스 세대와 일치하면 해당 세대 디렉터리를 직접 반환."""
+    tag = str(release_tag or "").strip()
+    if tag:
+        m = _REL_TAG_RE.match(tag)
+        if m:
+            rid = int(m.group(1))
+            releases_root = (DATA_DIR / "releases").resolve()
+            if releases_root.is_dir():
+                prefix = f"run_{rid}_"
+                exact = f"run_{rid}"
+                candidates = [
+                    p for p in sorted(releases_root.iterdir(), key=lambda x: x.name, reverse=True)
+                    if p.is_dir() and (p.name == exact or p.name.startswith(prefix))
+                ]
+                for cand_raw in candidates:
+                    cand = cand_raw.resolve()
+                    if cand.parent != releases_root or not (cand / "snapshot.json").exists():
+                        continue
+                    snap = _load_json(cand / "snapshot.json", None)
+                    meta_tag = str(((snap or {}).get("meta") or {}).get("release_tag") or "").strip()
+                    if not meta_tag or meta_tag == tag or not m.group(2):
+                        return cand
+    return active_release_dir()
+
+
+def load_stocks_index(release_tag: str | None = None) -> dict[str, Any]:
+    return _load_json(resolve_release_dir_for_tag(release_tag) / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
+
+
+def load_featured_details(release_tag: str | None = None) -> dict[str, Any]:
+    return _load_json(resolve_release_dir_for_tag(release_tag) / "featured_details.json", {})
 
 
 def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
@@ -281,10 +310,10 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
     return briefing
 
 
-def load_detail_shard(bucket: str) -> dict[str, Any]:
+def load_detail_shard(bucket: str, release_tag: str | None = None) -> dict[str, Any]:
     if not bucket or len(bucket) != 2 or not bucket.isdigit():
         return {}
-    return _load_json(active_release_dir() / "details" / f"{bucket}.json", {})
+    return _load_json(resolve_release_dir_for_tag(release_tag) / "details" / f"{bucket}.json", {})
 
 
 def sparkline_svg_points(values: list[float], width: int = 120, height: int = 34, pad: int = 3) -> str:

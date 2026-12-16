@@ -286,7 +286,8 @@ def fetch_etf_codes() -> dict[str, dict[str, Any]]:
                 "market": "ETF",
                 "sector": simplify_sector("", name=name, is_etf=True),
                 "close": _parse_int(it.get("nowVal")),
-                "change_pct": _parse_num(it.get("changeRate")) or 0.0,
+                # Codex 6.3 R5 P1-A: Preserve None when changeRate is missing (never fabricate 0.00%!)
+                "change_pct": _parse_num(it.get("changeRate")),
                 "market_cap": _parse_int(it.get("marketSum")) * 100_000_000,  # 억원 -> 원
                 "volume": _parse_int(it.get("quant")),
                 "trading_value": _parse_int(it.get("amonut")) * 1_000_000,  # 백만원 -> 원
@@ -529,7 +530,7 @@ def collect_ohlcv_incremental(
                                 verify_pts[first_td] = first_new
                                 det_ratio = first_new / boundary_old
                                 ratio_before = prev_td_last
-                        # P1-3: Mixed response after long halt (e.g. 19 pre-halt bars + 1 post-halt bar with >=35% jump inside rows)
+                        # P1-3 & P0-A: Mixed response after long halt (e.g. 19 pre-halt bars + 1 post-halt bar with >=35% jump inside rows)
                         if not rebased and len(rows) >= 2:
                             for idx_m in range(1, len(rows)):
                                 c_prev_m = int(rows[idx_m - 1][5] or 0)
@@ -537,6 +538,8 @@ def collect_ohlcv_incremental(
                                 if c_prev_m > 0 and c_curr_m > 0 and abs(c_curr_m - c_prev_m) / c_prev_m >= 0.35:
                                     rebased = True
                                     verify_pts[rows[idx_m][1]] = c_curr_m
+                                    det_ratio = c_curr_m / c_prev_m
+                                    ratio_before = rows[idx_m - 1][1]
                                     break
                     if rebased:
                         req_latest = max(old_max_d or "", rows[-1][1])
@@ -1353,17 +1356,25 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
         sym_c = int(sym_info.get("close") or 0)
         sym_v = int(sym_info.get("volume") or 0)
         sym_chg_f = float(sym_info["change_pct"])
+        # Codex 6.3 R5 P1-B: Same weekday required (allow >0 days ONLY across weekend Sat/Sun),
+        # AND require exact close match on live local refresh so moved live price never reuses stale %!
         date_ok = False
         if sym_td and final_td:
             try:
-                dg = (datetime.strptime(sym_td, "%Y-%m-%d") - datetime.strptime(final_td, "%Y-%m-%d")).days
-                date_ok = (0 <= dg <= 4)
+                from datetime import timedelta as _td
+                d_sym = datetime.strptime(sym_td, "%Y-%m-%d").date()
+                d_bar = datetime.strptime(final_td, "%Y-%m-%d").date()
+                dg = (d_sym - d_bar).days
+                if dg == 0:
+                    date_ok = True
+                elif 1 <= dg <= 2:
+                    date_ok = all((d_bar + _td(days=k)).weekday() >= 5 for k in range(1, dg + 1))
             except ValueError:
                 date_ok = False
         if (
             final_c > 0
             and date_ok
-            and abs(sym_c - final_c) / max(1, final_c) <= 0.02
+            and sym_c == final_c
             and not (sym_v == 0 and sym_chg_f == 0.0 and sym_c != final_c)
         ):
             out_bars[-1]["chg"] = round(sym_chg_f, 2)

@@ -880,3 +880,158 @@ def test_codex63_r4_future_bar_isolation_composite_rebase_and_post60_rsi(tmp_pat
     }], db_path=fut_db)
     with db.get_conn(fut_db) as conn:
         assert conn.execute("SELECT change_pct FROM symbols WHERE code='888888'").fetchone()[0] is None
+
+
+def test_codex63_r5_partial_rebase_held_1d_etf_null_majority_asof_and_promote_guard(tmp_path, monkeypatch):
+    """gpt-6.3-astra R5 회귀: 부분 리베이스·장기정지 혼합 차단(P0-A), 급변동 1일 보류(P0-B),
+    법인 과반 기준일·승격 급감 차단(P0-D), ETF 누락 None 보존(P1-A), 평일 갭·가격변동 공식값 재사용 차단(P1-B)."""
+    import json
+    from datetime import date, datetime, timedelta
+    from krx_desk import collector, db, run_daily
+    from krx_desk.analyzer import _resolve_official_chg_1d, run_full_analysis
+
+    # 1) P0-A: 760 adjusted + 500 unadjusted middle bars AND 1,240 old + 20 new halt-mixed MUST both be REJECTED
+    re_db = tmp_path / "r5_rebase.db"
+    db.init_db(re_db)
+    end_d = date.today() - timedelta(days=2)
+    base_d = end_d - timedelta(days=1259)
+    hist_1260 = [
+        ("218410", (base_d + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(1260)
+    ]
+    db.upsert_ohlcv_batch(hist_1260, db_path=re_db)
+
+    # 1a) Middle 500 bars unadjusted (bars 0..259 & 760..1259 adjusted to 10,000, bars 260..759 still 50,000)
+    def _fake_mid500_old(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[-20:]]
+        mixed = []
+        for idx_r, r in enumerate(hist_1260):
+            if 260 <= idx_r < 760:
+                mixed.append(r)  # unadjusted 50,000!
+            else:
+                mixed.append((code, r[1], 10000, 10100, 9900, 10000, 500000))
+        return mixed
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_mid500_old)
+    r_mid500 = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_mid500["succeeded"] == 0 and r_mid500["failed"] == 1
+
+    # 1b) Long-halt mixed response: 1,240 old (50,000) + 20 new (10,000) -> internal -80% jump MUST be rejected!
+    halt_db = tmp_path / "r5_halt.db"
+    db.init_db(halt_db)
+    halt_end = date.today() - timedelta(days=95)
+    halt_base = halt_end - timedelta(days=1239)
+    pre_1240 = [
+        ("555555", (halt_base + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(1240)
+    ]
+    db.upsert_ohlcv_batch(pre_1240, db_path=halt_db)
+    post_20 = [
+        ("555555", (date.today() - timedelta(days=21 - i)).strftime("%Y-%m-%d"), 10000, 10100, 9900, 10000, 500000)
+        for i in range(20)
+    ]
+
+    def _fake_halt_unadjusted(code, count=1260):
+        if count < 500:
+            return pre_1240[-10:] + post_20[:10]
+        return pre_1240 + post_20  # unadjusted old 1,240 + new 20!
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_halt_unadjusted)
+    r_halt = collector.collect_ohlcv_incremental(["555555"], workers=1, full_count=1260, inc_count=20, db_path=halt_db)
+    assert r_halt["succeeded"] == 0 and r_halt["failed"] == 1
+    with db.get_conn(halt_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MIN(close) FROM daily_ohlcv WHERE code='555555'").fetchone()) == (1240, 50000)
+
+    # 2) P0-B: Unadjusted +683% daily jump without official_chg_1d MUST return change_1d=None, change_source="held"
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    c_jump = c.copy()
+    c_jump[-2] = 599.0
+    c_jump[-1] = 4695.0  # +683.81%
+    res_held = analyze_ohlcv_series(dates, c_jump, c_jump, c_jump, c_jump, v, official_chg_1d=None)
+    assert res_held is not None and res_held["change_1d"] is None and res_held["change_source"] == "held"
+    res_off_ok = analyze_ohlcv_series(dates, c_jump, c_jump, c_jump, c_jump, v, official_chg_1d=29.88)
+    assert res_off_ok is not None and res_off_ok["change_1d"] == 29.88 and res_off_ok["change_source"] == "official"
+
+    # 3) P0-D: 40 ETFs + 1 corporate stock on "next day" must NOT hijack as_of_date from 10 corporate stocks on "today"
+    maj_db = tmp_path / "r5_majority.db"
+    db.init_db(maj_db)
+    next_td = (datetime.strptime(dates[-1], "%Y-%m-%d").date() + timedelta(days=1)).strftime("%Y-%m-%d")
+    with db.get_conn(maj_db) as conn:
+        for i_c in range(10):
+            cd = f"2000{i_c:02d}"
+            conn.execute(
+                "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                (cd, f"법인{i_c}", "KOSPI", "반도체", int(c[-1]), 1.0, 500_000_000_000, 0, f"{dates[-1]}T15:40:00"),
+            )
+            conn.executemany(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                [(cd, dates[k], float(o[k]), float(h[k]), float(l[k]), float(c[k]), int(v[k])) for k in range(len(dates))],
+            )
+        # 1 corporate stock + 40 ETFs with next_td bar (ETFs outnumber corporates 40:10, yet corp majority is dates[-1]!)
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("299999", "선행법인1", "KOSPI", "반도체", int(c[-1]), 1.0, 500_000_000_000, 0, f"{next_td}T15:40:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("299999", dates[k], float(o[k]), float(h[k]), float(l[k]), float(c[k]), int(v[k])) for k in range(len(dates))]
+            + [("299999", next_td, float(o[-1]), float(h[-1]), float(l[-1]), float(c[-1]), int(v[-1]))],
+        )
+        for i_e in range(40):
+            ec = f"4000{i_e:02d}"
+            conn.execute(
+                "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                (ec, f"KODEX 테스트{i_e}", "ETF", "ETF·국내지수", int(c[-1]), 0.5, 300_000_000_000, 1, f"{next_td}T15:40:00"),
+            )
+            conn.executemany(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                [(ec, dates[k], float(o[k]), float(h[k]), float(l[k]), float(c[k]), int(v[k])) for k in range(len(dates))]
+                + [(ec, next_td, float(o[-1]), float(h[-1]), float(l[-1]), float(c[-1]), int(v[-1]))],
+            )
+    snap_maj = run_full_analysis(db_path=maj_db, write_outputs=False, commit_rankings=False, run_id=100)
+    assert snap_maj["meta"]["as_of_date"] == dates[-1]
+    assert snap_maj["meta"]["corp_liquid_count"] == 10
+    assert snap_maj["meta"]["release_tag"].startswith("run100_")
+
+    # 3b) P0-D: _promote_release() MUST block promotion when full run collapses to corp_liquid=1, top30=1, top100=1
+    st_dir = tmp_path / "stage_bad"
+    st_dir.mkdir()
+    bad_snap = {
+        "meta": {"as_of_date": "2026-12-17", "analyzed_count": 4418, "corp_liquid_count": 1},
+        "tabs": {"top30": [{"code": "005930"}], "top100": [{"code": "005930"}]},
+    }
+    (st_dir / "snapshot.json").write_text(json.dumps(bad_snap), encoding="utf-8")
+    (st_dir / "stocks_index.json").write_text(json.dumps({"items": []}), encoding="utf-8")
+    (st_dir / "featured_details.json").write_text('{"005930":{"code":"005930"}}', encoding="utf-8")
+    (st_dir / "briefing.json").write_text(json.dumps({"date": "2026-12-17"}), encoding="utf-8")
+    try:
+        run_daily._promote_release(st_dir, tmp_path / "latest_bad", run_id=101, as_of_date="2026-12-17", snapshot=bad_snap, db_path=maj_db)
+        assert False, "Expected RuntimeError on collapsed corporate population!"
+    except RuntimeError as exc:
+        assert "모집단/순위 급감" in str(exc)
+
+    # 4) P1-A: fetch_etf_codes preserves None when changeRate is missing (NEVER fabricates 0.0!)
+    class _FakeResp:
+        def raise_for_status(self):
+            return None
+        def json(self):
+            return {"result": {"etfItemList": [
+                {"itemcode": "069500", "itemname": "KODEX 200", "nowVal": 35000, "changeRate": None, "marketSum": 50000, "quant": 1000, "amonut": 35}
+            ]}}
+
+    class _FakeSess:
+        def get(self, *a, **kw):
+            return _FakeResp()
+
+    monkeypatch.setattr(collector, "_session", lambda: _FakeSess())
+    etf_map = collector.fetch_etf_codes()
+    assert "069500" in etf_map and etf_map["069500"]["change_pct"] is None
+
+    # 5) P1-B: _resolve_official_chg_1d rejects weekday 1-day gap (Tue->Wed) & moved close (8785->8700), allows weekend gap (Fri->Sat)
+    sym_wed = {"close": 8785, "change_pct": 0.75, "volume": 1000, "updated_at": "2026-12-16T09:27:00"}
+    assert _resolve_official_chg_1d(sym_wed, 8785.0, bar_date="2026-12-15") is None  # Tue bar + Wed quote rejected!
+    assert _resolve_official_chg_1d(sym_wed, 8700.0, bar_date="2026-12-16") is None  # Moved live price 8785->8700 rejected!
+    assert _resolve_official_chg_1d(sym_wed, 8785.0, bar_date="2026-12-16") == 0.75  # Exact date & close accepted!
+    sym_sat = {"close": 8785, "change_pct": 0.75, "volume": 1000, "updated_at": "2026-12-19T10:00:00"}
+    assert _resolve_official_chg_1d(sym_sat, 8785.0, bar_date="2026-12-18") == 0.75  # Fri bar + Sat weekend allowed!

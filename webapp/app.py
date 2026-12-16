@@ -519,19 +519,19 @@ def api_snapshot():
 
 @app.route("/api/stocks.json")
 def api_stocks():
-    return jsonify(C.load_stocks_index())
+    return jsonify(C.load_stocks_index(release_tag=request.args.get("r")))
 
 
 @app.route("/api/featured_details.json")
 def api_featured_details():
-    return jsonify(C.load_featured_details())
+    return jsonify(C.load_featured_details(release_tag=request.args.get("r")))
 
 
 @app.route("/api/details/<bucket>.json")
 def api_detail_shard(bucket: str):
     if not re.match(r"^\d{2}$", bucket):
         abort(404)
-    return jsonify(C.load_detail_shard(bucket))
+    return jsonify(C.load_detail_shard(bucket, release_tag=request.args.get("r")))
 
 
 @app.route("/api/briefing.json")

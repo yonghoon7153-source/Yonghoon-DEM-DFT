@@ -341,7 +341,9 @@ def replace_ohlcv_for_code(
                 raise ValueError(
                     f"Rebase drops {len(missing_dates)} existing trade dates for {code} (e.g. {missing_dates[:3]})"
                 )
-            # Verify entire prior history reflects the detected adjustment ratio (blocks 2-bar-only spoofed responses)
+            # Codex 6.3 R5 P0-A: Check EVERY overlapping pre-rebase bar against verify_ratio AND reject any
+            # internal >±35% price discontinuity left inside the replacement series (blocks middle-500 old-price
+            # pollution and long-halt 1,240 old + 20 new mixed responses!)
             if verify_ratio is not None and verify_ratio > 0:
                 cutoff_td = verify_ratio_before or existing_max_td
                 pre_pairs = [
@@ -350,20 +352,26 @@ def replace_ohlcv_for_code(
                     if str(td) <= cutoff_td and str(td) in dedup and int(old_c or 0) > 0
                 ]
                 if pre_pairs:
-                    # Sample across full span (earliest, quartiles, latest) + check median ratio
-                    ratios = [new_c / old_c for _, old_c, new_c in pre_pairs]
-                    ratios_sorted = sorted(ratios)
-                    med_ratio = ratios_sorted[len(ratios_sorted) // 2]
-                    if abs(med_ratio - verify_ratio) / max(1e-6, verify_ratio) > 0.15:
+                    bad_cnt = 0
+                    for td_p, old_c, new_c in pre_pairs:
+                        bar_r = new_c / old_c
+                        if abs(bar_r - verify_ratio) / max(1e-6, verify_ratio) > 0.15:
+                            bad_cnt += 1
+                        elif abs(verify_ratio - 1.0) >= 0.12 and abs(bar_r - 1.0) < 0.05:
+                            bad_cnt += 1
+                    # Allow at most 1% tiny Nextrade outliers, NEVER 500 unadjusted bars or even 1% of middle history
+                    max_outliers = max(0, int(len(pre_pairs) * 0.01))
+                    if bad_cnt > max_outliers:
                         raise ValueError(
-                            f"Rebase historical ratio mismatch for {code}: median={med_ratio:.4f} vs expected={verify_ratio:.4f}"
+                            f"Rebase per-bar ratio mismatch for {code}: {bad_cnt}/{len(pre_pairs)} bars deviate from expected ratio={verify_ratio:.4f}"
                         )
-                    # Also ensure earliest overlapping bar itself is adjusted (not left unadjusted at ~1.0)
-                    early_r = ratios[0]
-                    if abs(verify_ratio - 1.0) >= 0.12 and abs(early_r - 1.0) < 0.05:
-                        raise ValueError(
-                            f"Rebase earliest bar still unadjusted for {code}: ratio={early_r:.4f} vs expected={verify_ratio:.4f}"
-                        )
+            # Also verify the replacement series itself does not retain an unadjusted >±35% single-day jump
+            for k_c in range(1, len(clean)):
+                pc_c, cc_c = clean[k_c - 1][5], clean[k_c][5]
+                if pc_c > 0 and cc_c > 0 and abs(cc_c - pc_c) / pc_c > 0.35:
+                    raise ValueError(
+                        f"Rebase series still contains unadjusted jump on {clean[k_c][1]} for {code}: {pc_c} -> {cc_c}"
+                    )
         conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
         conn.executemany(
             """

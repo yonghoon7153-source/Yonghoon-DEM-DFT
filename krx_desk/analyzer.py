@@ -189,13 +189,21 @@ def _resolve_official_chg_1d(sym: dict[str, Any] | Any, close_now: float, bar_da
         return None
     if bar_date and sym_upd:
         try:
-            day_gap = (datetime.strptime(sym_upd, "%Y-%m-%d") - datetime.strptime(bar_date, "%Y-%m-%d")).days
-            # Allow 0..4 days (same day or weekend/holiday), reject prior-day symbol (<0) or stale >4d gap
-            if day_gap < 0 or day_gap > 4:
+            from datetime import timedelta as _td
+            d_sym = datetime.strptime(sym_upd, "%Y-%m-%d").date()
+            d_bar = datetime.strptime(bar_date, "%Y-%m-%d").date()
+            day_gap = (d_sym - d_bar).days
+            # Codex 6.3 R5 P1-B: Exact same weekday required; allow +1..+2 days ONLY when every intervening day is Sat/Sun!
+            if day_gap == 0:
+                pass
+            elif 1 <= day_gap <= 2 and all((d_bar + _td(days=k)).weekday() >= 5 for k in range(1, day_gap + 1)):
+                pass
+            else:
                 return None
         except ValueError:
             return None
-    if abs(sym_close - close_now) / max(1.0, close_now) > 0.02:
+    # Codex 6.3 R5 P1-B: Require exact close match so a moved live/intraday price never reuses a stale official %
+    if sym_close != int(round(close_now)):
         return None
     chg_f = float(sym_chg)
     # Guard 09:01 zero-volume stale 0.00% quote when daily OHLCV already traded at a different price
@@ -227,10 +235,18 @@ def analyze_ohlcv_series(
     if close_now <= 0:
         return None
 
-    # Daily change (prefer official KRX change_pct when provided & reconciled with close)
+    # Daily change (prefer official KRX change_pct; Codex 6.3 R5 P0-B: hold unadjusted >±35% raw daily jump when official % is absent!)
     prev_close = float(closes[-2])
     raw_chg_1d = round(((close_now - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0
-    chg_1d = round(float(official_chg_1d), 2) if official_chg_1d is not None else raw_chg_1d
+    if official_chg_1d is not None:
+        chg_1d: float | None = round(float(official_chg_1d), 2)
+        change_source = "official"
+    elif prev_close > 0 and abs(raw_chg_1d) > 35.0:
+        chg_1d = None
+        change_source = "held"
+    else:
+        chg_1d = raw_chg_1d
+        change_source = "ohlcv"
 
     # 1-week (5 trading days) return (keep raw float for strict threshold checks before rounding)
     idx_1w = max(0, n - 6)
@@ -321,7 +337,7 @@ def analyze_ohlcv_series(
     r3_detail = f"일봉 RSI(14) {rsi_now:.1f} (5일 전 {rsi_prev5:.1f})"
 
     # 4) 거래량 비율: 비교는 반올림 전 원값(>= 1.05)으로 엄격 수행 + 기준 등락률(KRX 공식 정합) 일관 반영
-    price_dir_ok = (ret_1w >= 0.0 or chg_1d > 0.0)
+    price_dir_ok = (ret_1w >= 0.0) or (chg_1d is not None and chg_1d > 0.0)
     r4 = (vol_ratio_raw >= 1.05) and price_dir_ok
     if 1.04 <= vol_ratio_raw < 1.05:
         vol_ratio_txt = f"{vol_ratio_raw:.4f}배 (기준 1.0500 미만)"
@@ -418,7 +434,7 @@ def analyze_ohlcv_series(
         "has_3m": n >= 63,
         "close": int(close_now),
         "change_1d": chg_1d,
-        "change_source": "official" if official_chg_1d is not None else "ohlcv",
+        "change_source": change_source,
         "ret_1w": out_ret_1w,
         "ret_1w_raw": out_ret_1w_raw,
         "ret_3d": out_ret_3d,
@@ -532,6 +548,7 @@ def run_full_analysis(
     write_outputs: bool = True,
     output_dir: Path | None = None,
     commit_rankings: bool = True,
+    run_id: int | None = None,
 ) -> dict[str, Any]:
     """SQLite 전체 종목을 일괄 분석해 스냅샷 JSON과 랭킹 히스토리 생성.
 
@@ -567,6 +584,7 @@ def run_full_analysis(
 
     analyzed_all: list[dict[str, Any]] = []
     as_of_date_counts: dict[str, int] = defaultdict(int)
+    corp_as_of_counts: dict[str, int] = defaultdict(int)
 
     for sym in sym_rows:
         code = sym["code"]
@@ -593,6 +611,9 @@ def run_full_analysis(
             continue
 
         as_of_date_counts[tech["as_of"]] += 1
+        sym_nm_check = str(sym["name"] or "").upper()
+        if not (bool(sym["is_etf"]) or sym["market"] in ("ETF", "ETN") or "ETN" in sym_nm_check):
+            corp_as_of_counts[tech["as_of"]] += 1
 
         # Codex 6.3 R3 P1-C: Separate ETN from ETF cleanly even on existing SQLite rows
         sym_name_u = str(sym["name"] or "").upper()
@@ -702,16 +723,18 @@ def run_full_analysis(
         }
         analyzed_all.append(item)
 
-    # Codex 6.3 R4 P0-4: Select market reference date robustly by observed distribution (latest date covering >= 10%
-    # of analyzed universe, fallback to modal date) so 1 corrupted/future-dated symbol can NEVER wipe out all rankings!
-    n_analyzed = len(analyzed_all)
-    if as_of_date_counts:
-        min_support = max(1, int(n_analyzed * 0.10))
-        supported_dates = [d for d, cnt in as_of_date_counts.items() if cnt >= min_support]
-        if supported_dates:
-            as_of_date = max(supported_dates)
+    # Codex 6.3 R5 P0-D: Determine market reference date by majority (>=50%) of corporate stocks (fallback modal),
+    # so a partial feed (e.g. 440 ETFs + 1 corporate stock on a rogue/next date) can NEVER hijack market as_of_date!
+    n_corp_analyzed = sum(corp_as_of_counts.values())
+    if corp_as_of_counts:
+        min_corp_support = max(1, (n_corp_analyzed + 1) // 2)
+        supported_corp = [d for d, cnt in corp_as_of_counts.items() if cnt >= min_corp_support]
+        if supported_corp:
+            as_of_date = max(supported_corp)
         else:
-            as_of_date = max(as_of_date_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+            as_of_date = max(corp_as_of_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+    elif as_of_date_counts:
+        as_of_date = max(as_of_date_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
     else:
         as_of_date = today_kst
 
@@ -878,8 +901,10 @@ def run_full_analysis(
     for sec_name, members in sec_buckets.items():
         if len(members) < 5 or sec_name == "기타":
             continue
-        avg_1d = round(float(np.mean([m["change_1d"] for m in members])), 2)
-        avg_1w = round(float(np.mean([m["ret_1w"] for m in members])), 2)
+        chg_vals = [m["change_1d"] for m in members if m.get("change_1d") is not None]
+        w_vals = [m["ret_1w"] for m in members if m.get("ret_1w") is not None]
+        avg_1d = round(float(np.mean(chg_vals)), 2) if chg_vals else 0.0
+        avg_1w = round(float(np.mean(w_vals)), 2) if w_vals else 0.0
         confirmed_cnt = sum(1 for m in members if m["is_confirmed"])
         top_rep = max(members, key=lambda m: (m["rebound_score"], m["fin_score"], m["market_cap"]))
         sectors.append({
@@ -1050,9 +1075,19 @@ def run_full_analysis(
         for mkt, cmap in mkt_sec_counts.items()
     }
 
+    now_dt = datetime.now()
+    generated_at_str = now_dt.strftime("%Y-%m-%d %H:%M")
+    stamp_sec = now_dt.strftime("%Y%m%d%H%M%S")
+    release_tag = f"run{int(run_id)}_{stamp_sec}" if run_id is not None else stamp_sec
+
+    for detail_obj in by_code_all.values():
+        detail_obj["release_tag"] = release_tag
+
     snapshot = {
         "meta": {
-            "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "generated_at": generated_at_str,
+            "release_tag": release_tag,
+            **({"run_id": int(run_id)} if run_id is not None else {}),
             "quotes_updated_at": quotes_updated_at,
             "is_intraday_snapshot": is_intraday_snapshot,
             "as_of_date": as_of_date,
@@ -1088,7 +1123,16 @@ def run_full_analysis(
         target_dir = output_dir or LATEST_DIR
         target_dir.mkdir(parents=True, exist_ok=True)
         _write_json(target_dir / "snapshot.json", snapshot)
-        _write_json(target_dir / "stocks_index.json", {"as_of_date": as_of_date, "count": len(all_compact), "items": all_compact})
+        _write_json(
+            target_dir / "stocks_index.json",
+            {
+                "as_of_date": as_of_date,
+                "release_tag": release_tag,
+                "generated_at": generated_at_str,
+                "count": len(all_compact),
+                "items": all_compact,
+            },
+        )
         _write_json(target_dir / "featured_details.json", featured_details)
         # P0-7: Sharded static detail buckets (always all 64 deterministic buckets 00..63)
         shards: dict[str, dict[str, Any]] = {f"{i:02d}": {} for i in range(64)}

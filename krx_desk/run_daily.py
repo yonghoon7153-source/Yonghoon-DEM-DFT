@@ -81,14 +81,30 @@ def _promote_release(
     analyzed_cnt = int(snap_meta.get("analyzed_count", 0))
     if analyzed_cnt <= 0:
         raise RuntimeError("릴리스 검증 실패: analyzed_count == 0")
-    # Codex 6.3 R4 P0-4: Block promotion if core corporate rankings collapse on a full market run
+    # Codex 6.3 R5 P0-D: Block promotion on partial-collection collapse (require healthy corporate coverage & ranking depth,
+    # and reject >=50% sudden drop vs previously promoted release!)
     if analyzed_cnt >= 500:
         corp_liq = int(snap_meta.get("corp_liquid_count", 0))
-        if corp_liq <= 0 or not snap_tabs.get("top30") or not snap_tabs.get("top100"):
+        top30_n = len(snap_tabs.get("top30") or [])
+        top100_n = len(snap_tabs.get("top100") or [])
+        if corp_liq < 500 or top30_n < 10 or top100_n < 30:
             raise RuntimeError(
-                f"릴리스 검증 실패: 핵심 법인주 모집단/순위 소실 (corp_liquid={corp_liq}, "
-                f"top30={len(snap_tabs.get('top30') or [])}, top100={len(snap_tabs.get('top100') or [])})"
+                f"릴리스 검증 실패: 핵심 법인주 모집단/순위 급감 (corp_liquid={corp_liq}, "
+                f"top30={top30_n}, top100={top100_n})"
             )
+        prev_snap_path = latest_dir / "snapshot.json"
+        if prev_snap_path.exists():
+            try:
+                prev_meta = (json.loads(prev_snap_path.read_text(encoding="utf-8")).get("meta") or {})
+                prev_corp_liq = int(prev_meta.get("corp_liquid_count", 0))
+                if prev_corp_liq >= 500 and corp_liq < int(prev_corp_liq * 0.5):
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 직전 릴리스 대비 적격 법인주 급감 ({corp_liq} < {prev_corp_liq}의 50%)"
+                    )
+            except RuntimeError:
+                raise
+            except Exception:
+                pass
 
     brief_check = parsed["briefing.json"]
     if not str(brief_check.get("date") or "").strip():
@@ -387,6 +403,7 @@ def run_pipeline(
             write_outputs=True,
             output_dir=stage_dir,
             commit_rankings=False,
+            run_id=run_id,
         )
 
         # 5. Morning News + YouTube Hot Briefing (preserve audited briefing ONLY if ALL hot topics are audited)

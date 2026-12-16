@@ -262,17 +262,28 @@
     return { k: slowK, d: slowD };
   }
 
-  function hasPriceDiscontinuity(series) {
+  function findLastDiscontinuityIdx(series) {
     var n = (series || []).length;
-    var startI = Math.max(1, n - 60);
-    for (var i = startI; i < n; i++) {
+    var lastIdx = -1;
+    for (var i = 1; i < n; i++) {
       var pc = Number(series[i - 1].c), cc = Number(series[i].c);
       if (pc > 0 && cc > 0) {
         var r = ((cc - pc) / pc) * 100;
-        if (r > 35 || r < -35) return true;
+        if (r > 35 || r < -35) lastIdx = i;
       }
     }
-    return false;
+    return lastIdx;
+  }
+
+  function hasPriceDiscontinuity(series) {
+    var n = (series || []).length;
+    var lastIdx = findLastDiscontinuityIdx(series);
+    return lastIdx >= Math.max(1, n - 60);
+  }
+
+  function padLeadingNulls(arr, pad) {
+    if (!pad || pad <= 0) return arr;
+    return new Array(pad).fill(null).concat(arr);
   }
 
   function computeAllIndicators(series, forceDiscontinuity) {
@@ -281,7 +292,8 @@
     var lows = series.map(function (b) { return Number(b.l); });
     var vols = series.map(function (b) { return Number(b.v || 0); });
     var n = series.length;
-    var disc = Boolean(forceDiscontinuity || hasPriceDiscontinuity(series));
+    var lastDiscIdx = findLastDiscontinuityIdx(series);
+    var disc = Boolean(forceDiscontinuity || lastDiscIdx >= Math.max(1, n - 60));
     if (disc) {
       var nulls = new Array(n).fill(null);
       return {
@@ -297,28 +309,49 @@
       };
     }
 
-    var sma5 = calcSMA(closes, 5);
-    var sma20 = calcSMA(closes, 20);
-    var sma60 = calcSMA(closes, 60);
-    var ma5 = series.map(function (b, i) { return (b.m5 !== undefined && b.m5 !== null) ? Number(b.m5) : sma5[i]; });
-    var ma20 = series.map(function (b, i) { return (b.m20 !== undefined && b.m20 !== null) ? Number(b.m20) : sma20[i]; });
-    var ma60 = series.map(function (b, i) { return (b.m60 !== undefined && b.m60 !== null) ? Number(b.m60) : sma60[i]; });
-    var rsiRaw = calcRSI(closes, 14);
+    // Codex 6.3 R5 P1-C: Re-seed MACD/RSI/BB/Stoch/SMA cleanly after any historical discontinuity > 60 bars ago
+    // so 75-bar local charts match Python analyzer's post-jump re-seeded MACD (0.0) and RSI (50.0) exactly.
+    var seedIdx = (lastDiscIdx > 0 && lastDiscIdx < n - 60) ? lastDiscIdx : 0;
+    var cClean = seedIdx > 0 ? closes.slice(seedIdx) : closes;
+    var hClean = seedIdx > 0 ? highs.slice(seedIdx) : highs;
+    var lClean = seedIdx > 0 ? lows.slice(seedIdx) : lows;
+
+    var sma5 = padLeadingNulls(calcSMA(cClean, 5), seedIdx);
+    var sma20 = padLeadingNulls(calcSMA(cClean, 20), seedIdx);
+    var sma60 = padLeadingNulls(calcSMA(cClean, 60), seedIdx);
+    var ma5 = series.map(function (b, i) { return (i >= seedIdx && b.m5 !== undefined && b.m5 !== null) ? Number(b.m5) : sma5[i]; });
+    var ma20 = series.map(function (b, i) { return (i >= seedIdx && b.m20 !== undefined && b.m20 !== null) ? Number(b.m20) : sma20[i]; });
+    var ma60 = series.map(function (b, i) { return (i >= seedIdx && b.m60 !== undefined && b.m60 !== null) ? Number(b.m60) : sma60[i]; });
+    var rsiRaw = padLeadingNulls(calcRSI(cClean, 14), seedIdx);
     // Codex 6.3 UI: Prefer full-history Wilder RSI(14) embedded on daily bars so chart RSI matches diagnosis tile exactly
     var rsi = series.map(function (b, i) {
-      return (b.r !== undefined && b.r !== null && isFinite(Number(b.r))) ? Number(b.r) : rsiRaw[i];
+      return (i >= seedIdx && b.r !== undefined && b.r !== null && isFinite(Number(b.r))) ? Number(b.r) : rsiRaw[i];
     });
+    var bbClean = calcBB(cClean, 20, 2);
+    var macdClean = calcMACD(cClean);
+    var stochClean = calcStoch(hClean, lClean, cClean, 14, 3, 3);
 
     return {
       discontinuity: false,
       ma5: ma5,
       ma20: ma20,
       ma60: ma60,
-      bb: calcBB(closes, 20, 2),
+      bb: {
+        mid: padLeadingNulls(bbClean.mid, seedIdx),
+        upper: padLeadingNulls(bbClean.upper, seedIdx),
+        lower: padLeadingNulls(bbClean.lower, seedIdx),
+      },
       volMa20: calcSMA(vols, 20),
       rsi: rsi,
-      macd: calcMACD(closes),
-      stoch: calcStoch(highs, lows, closes, 14, 3, 3),
+      macd: {
+        macd: padLeadingNulls(macdClean.macd, seedIdx),
+        signal: padLeadingNulls(macdClean.signal, seedIdx),
+        hist: padLeadingNulls(macdClean.hist, seedIdx),
+      },
+      stoch: {
+        k: padLeadingNulls(stochClean.k, seedIdx),
+        d: padLeadingNulls(stochClean.d, seedIdx),
+      },
     };
   }
 
@@ -422,6 +455,10 @@
     var ohlc =
       d.d + "  시 " + fmtInt(d.o) + " · 고 " + fmtInt(d.h) + " · 저 " + fmtInt(d.l) +
       " · 종 " + fmtInt(d.c) + " " + chgStr + " · 량 " + fmtVol(d.v);
+
+    if (ind && ind.discontinuity) {
+      return { ohlc: ohlc, ind: "기준가 급변동 감지 — 이평선·보조지표 보류" };
+    }
 
     var parts = [];
     if (opts.ma) {
@@ -1457,14 +1494,15 @@
       }
       var expBtn = ev.target.closest("[data-tv-expand]");
       if (expBtn && onExpand) {
-        onExpand(rawSeries, Object.assign({}, opts), tfLabel, stockTitle, function (syncedOpts, freshSeries) {
+        onExpand(rawSeries, Object.assign({}, opts), tfLabel, stockTitle, function (syncedOpts, freshSeries, freshDisc) {
           opts = Object.assign({}, syncedOpts);
           if (freshSeries && freshSeries.length >= 3) {
             rawSeries = freshSeries;
             norm = normalizeSeries(rawSeries);
             series = norm.series;
             isIntraday = norm.isIntraday;
-            ind = computeAllIndicators(series, Boolean(cfg.discontinuity || hasPriceDiscontinuity(series)));
+            var nextForceDisc = (typeof freshDisc === "boolean") ? freshDisc : hasPriceDiscontinuity(series);
+            ind = computeAllIndicators(series, nextForceDisc);
             isDiscontinuity = Boolean(ind.discontinuity);
             hasMa60 = countValid(ind.ma60) > 1;
             timeToIdx = {};
@@ -1472,7 +1510,7 @@
           }
           buildShell();
           drawLwc();
-        }, expBtn, onRefresh);
+        }, expBtn, onRefresh, isDiscontinuity);
       }
     };
   }
@@ -1633,7 +1671,7 @@
   }
 
   // ── 크게 보기 모달 (Escape 격리 · 포커스 트랩 · 옵션 역동기화 · 실시간 갱신) ──
-  function openExpandModal(rawSeries, opts, tfLabel, stockTitle, onSyncBack, triggerEl, onRefresh) {
+  function openExpandModal(rawSeries, opts, tfLabel, stockTitle, onSyncBack, triggerEl, onRefresh, initialDiscontinuity) {
     if (typeof _activeModalCleanup === "function") {
       _activeModalCleanup();
       _activeModalCleanup = null;
@@ -1667,6 +1705,7 @@
 
     var latestOpts = Object.assign({}, opts);
     var latestSeries = rawSeries;
+    var latestDiscontinuity = Boolean(initialDiscontinuity || hasPriceDiscontinuity(rawSeries));
     var mountEl = document.getElementById("tv-modal-mount");
 
     function getFocusables() {
@@ -1680,9 +1719,13 @@
       modal.remove();
       document.removeEventListener("keydown", onKeydown, true);
       _activeModalCleanup = null;
-      if (typeof onSyncBack === "function") onSyncBack(latestOpts, latestSeries);
-      if (prevFocus && typeof prevFocus.focus === "function" && document.body.contains(prevFocus)) {
-        try { prevFocus.focus(); } catch (e) {}
+      if (typeof onSyncBack === "function") onSyncBack(latestOpts, latestSeries, latestDiscontinuity);
+      // Codex 6.3 R5 P2-3: Recover focus to the re-rendered drawer expand button if parent drawer refreshed while modal was open
+      var targetFocus = (prevFocus && typeof prevFocus.focus === "function" && document.body.contains(prevFocus))
+        ? prevFocus
+        : (document.querySelector("#drawer-chart-svg [data-tv-expand]") || document.getElementById("drawer-close"));
+      if (targetFocus && typeof targetFocus.focus === "function") {
+        try { targetFocus.focus(); } catch (e) {}
       }
     }
 
@@ -1728,19 +1771,32 @@
         mRef.disabled = true;
         mRef.classList.add("is-spinning");
         if (mLbl) mLbl.textContent = "갱신 중";
-        Promise.resolve(onRefresh(function (freshBars) {
+        var updatedOk = false;
+        Promise.resolve(onRefresh(function (freshBars, freshMeta) {
           if (!document.body.contains(modal) || !freshBars || freshBars.length < 3) return;
+          updatedOk = true;
           latestSeries = freshBars;
+          latestDiscontinuity = (freshMeta && typeof freshMeta.discontinuity === "boolean")
+            ? freshMeta.discontinuity
+            : hasPriceDiscontinuity(freshBars);
           mount(mountEl, latestSeries, {
             opts: latestOpts,
             tfLabel: tfLabel,
             isWide: true,
+            discontinuity: latestDiscontinuity,
             onOptsChange: function (next) { latestOpts = next; },
           });
-        })).finally(function () {
+        })).then(function (retBars) {
+          if (!updatedOk && Array.isArray(retBars) && retBars.length >= 3) {
+            updatedOk = true;
+          }
+        }).catch(function () {
+          updatedOk = false;
+        }).finally(function () {
           if (!document.body.contains(modal)) return;
           mRef.classList.remove("is-spinning");
-          if (mLbl) mLbl.textContent = "✓ 갱신";
+          // Codex 6.3 R5 P1-D: Show honest failure status on 503/network error instead of fake "✓ 갱신"
+          if (mLbl) mLbl.textContent = updatedOk ? "✓ 갱신" : "실패";
           setTimeout(function () {
             if (!document.body.contains(modal)) return;
             mRef.disabled = false;
@@ -1755,6 +1811,7 @@
       opts: latestOpts,
       tfLabel: tfLabel,
       isWide: true,
+      discontinuity: latestDiscontinuity,
       onOptsChange: function (next) { latestOpts = next; },
     });
 

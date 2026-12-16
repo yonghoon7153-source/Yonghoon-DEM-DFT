@@ -410,3 +410,31 @@ def test_codex63_r2_macro_single_flight_and_non_overlapping_cache_headers(monkey
 
     assert statuses == [200] * 8
     assert len(calls) == 1  # Coalesced cleanly into a single upstream fetch!
+
+
+def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
+    """gpt-6.3-astra R5 P0-C: Flask /api/stocks.json?r=run<N>_... 가 해당 불변 릴리스 세대를 격리 반환하고 경로 탈출을 차단."""
+    import json
+    import content as C
+
+    rel_root = tmp_path / "releases"
+    r98 = rel_root / "run_98_20261216_141000"
+    r99 = rel_root / "run_99_20261216_143500"
+    for d, rid, tag, score in ((r98, 98, "run98_20261216141000", 0), (r99, 99, "run99_20261216143500", 1)):
+        (d / "details").mkdir(parents=True)
+        (d / "snapshot.json").write_text(json.dumps({"meta": {"release_tag": tag, "run_id": rid, "as_of_date": "2026-12-16"}}), encoding="utf-8")
+        (d / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "as_of_date": "2026-12-16", "count": 1, "items": [{"code": "009310", "rebound_score": score}]}), encoding="utf-8")
+        (d / "details" / "00.json").write_text(json.dumps({"009310": {"code": "009310", "release_tag": tag, "rebound_score": score}}), encoding="utf-8")
+
+    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "active_release_dir", lambda: r99)
+
+    client = web_app.app.test_client()
+    res_98 = client.get("/api/stocks.json?r=run98_20261216141000").get_json()
+    res_99 = client.get("/api/stocks.json?r=run99_20261216143500").get_json()
+    res_trav = client.get("/api/stocks.json?r=../../etc/passwd").get_json()
+    assert res_98["release_tag"] == "run98_20261216141000" and res_98["items"][0]["rebound_score"] == 0
+    assert res_99["release_tag"] == "run99_20261216143500" and res_99["items"][0]["rebound_score"] == 1
+    assert res_trav["release_tag"] == "run99_20261216143500"  # Unsafe tag falls back safely to active release
+    sh_98 = client.get("/api/details/00.json?r=run98_20261216141000").get_json()
+    assert sh_98["009310"]["rebound_score"] == 0

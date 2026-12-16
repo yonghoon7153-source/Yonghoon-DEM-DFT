@@ -159,23 +159,43 @@
     });
   }
 
-  function syncReleaseTag(snap) {
-    if (snap && snap.meta) {
-      var rawTag = String(snap.meta.generated_at || snap.meta.as_of_date || "").replace(/[^0-9A-Za-z]/g, "");
-      if (rawTag) state.releaseTag = rawTag;
-    }
+  var refreshEpoch = 0;
+  var allStocksReqSeq = 0;
+
+  function extractReleaseTag(snap) {
+    if (!snap || !snap.meta) return "";
+    if (snap.meta.release_tag) return String(snap.meta.release_tag).trim();
+    var rid = snap.meta.run_id;
+    var rawTag = String(snap.meta.generated_at || snap.meta.as_of_date || "").replace(/[^0-9A-Za-z]/g, "");
+    return rid ? ("run" + rid + "_" + rawTag) : rawTag;
   }
 
-  function releaseQuery(forceTs) {
+  function syncReleaseTag(snap) {
+    var tag = extractReleaseTag(snap);
+    if (tag) state.releaseTag = tag;
+  }
+
+  function releaseQueryFor(tag, forceTs) {
     var parts = [];
-    if (state.releaseTag) parts.push("r=" + encodeURIComponent(state.releaseTag));
+    if (tag) parts.push("r=" + encodeURIComponent(tag));
     if (forceTs) parts.push("t=" + encodeURIComponent(String(forceTs)));
     return parts.length ? ("?" + parts.join("&")) : "";
   }
 
+  function releaseQuery(forceTs) {
+    return releaseQueryFor(state.releaseTag, forceTs);
+  }
+
+  function isPayloadTagCompatible(payloadTag, expectedTag) {
+    if (!payloadTag || !expectedTag) return true;
+    return String(payloadTag).trim() === String(expectedTag).trim();
+  }
+
   function ensureSnapshot() {
     if (state.snapshot) return Promise.resolve(state.snapshot);
+    var myEpoch = refreshEpoch;
     return fetchJson("/api/snapshot.json").then(function (d) {
+      if (myEpoch !== refreshEpoch) return state.snapshot || d;
       state.snapshot = d;
       syncReleaseTag(d);
       return d;
@@ -186,12 +206,32 @@
     if (state.allStocks && !forceRefresh && state.allStocksTag === state.releaseTag) {
       return Promise.resolve(state.allStocks);
     }
+    // Codex 6.3 R5 P0-C: Bind request sequence + generation epoch + expected releaseTag so delayed responses from older runs are always discarded
+    var mySeq = ++allStocksReqSeq;
+    var myEpoch = refreshEpoch;
+    var reqTag = state.releaseTag;
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
-    var url = "/api/stocks.json" + releaseQuery(forceRefresh ? Date.now() : 0);
+    var url = "/api/stocks.json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
     return fetchJson(url, opts).then(function (d) {
+      if (mySeq !== allStocksReqSeq || myEpoch !== refreshEpoch) {
+        return state.allStocks || [];
+      }
+      if (reqTag && state.releaseTag && reqTag !== state.releaseTag) {
+        return state.allStocks || [];
+      }
+      if (d && !isPayloadTagCompatible(d.release_tag, state.releaseTag)) {
+        return state.allStocks || [];
+      }
+      if (
+        d && d.as_of_date && state.snapshot && state.snapshot.meta &&
+        state.snapshot.meta.as_of_date && state.snapshot.meta.as_of_date !== "-" &&
+        d.as_of_date !== state.snapshot.meta.as_of_date
+      ) {
+        return state.allStocks || [];
+      }
       if (d && Array.isArray(d.items)) {
         state.allStocks = d.items;
-        state.allStocksTag = state.releaseTag;
+        state.allStocksTag = d.release_tag || state.releaseTag;
       }
       return state.allStocks || [];
     }).catch(function () {
@@ -202,8 +242,16 @@
 
   function ensureFeaturedDetails() {
     if (state.featuredDetails) return Promise.resolve(state.featuredDetails);
-    return fetchJson("/api/featured_details.json" + releaseQuery(0))
-      .then(function (d) { state.featuredDetails = d || {}; return state.featuredDetails; })
+    var reqEpoch = refreshEpoch;
+    var reqTag = state.releaseTag;
+    return fetchJson("/api/featured_details.json" + releaseQueryFor(reqTag, 0))
+      .then(function (d) {
+        if (reqEpoch !== refreshEpoch || (reqTag && state.releaseTag && reqTag !== state.releaseTag)) {
+          return state.featuredDetails || {};
+        }
+        state.featuredDetails = d || {};
+        return state.featuredDetails;
+      })
       .catch(function () { state.featuredDetails = {}; return {}; });
   }
 
@@ -212,12 +260,21 @@
     if (state.detailShards[bucket] && !forceRefresh) {
       return Promise.resolve(state.detailShards[bucket][code] || null);
     }
+    var reqEpoch = refreshEpoch;
+    var reqTag = state.releaseTag;
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
-    var url = "/api/details/" + bucket + ".json" + releaseQuery(forceRefresh ? Date.now() : 0);
+    var url = "/api/details/" + bucket + ".json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
     return fetchJson(url, opts)
       .then(function (map) {
+        if (reqEpoch !== refreshEpoch || (reqTag && state.releaseTag && reqTag !== state.releaseTag)) {
+          return null;
+        }
+        var item = map && map[code];
+        if (item && !isPayloadTagCompatible(item.release_tag, state.releaseTag)) {
+          return null;
+        }
         state.detailShards[bucket] = map || {};
-        return state.detailShards[bucket][code] || null;
+        return item || null;
       })
       .catch(function () { return null; });
   }
@@ -403,14 +460,23 @@
     }).join("") + "</ul>";
   }
 
-  function openStockDrawer(code, triggerEl) {
+  function openStockDrawer(code, triggerEl, openOpts) {
     if (!drawerEl || !veilEl) return;
+    var forceNoStore = Boolean(openOpts && openOpts.forceNoStore);
+    var modalEl = document.getElementById("tv-modal");
     var candidateTrigger = triggerEl || (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
-    if (candidateTrigger && typeof candidateTrigger.focus === "function") {
+    // Codex 6.3 R5 P2-3: Never clobber lastDrawerTrigger with a transient button inside the drawer or expanded modal
+    if (
+      candidateTrigger &&
+      typeof candidateTrigger.focus === "function" &&
+      !drawerEl.contains(candidateTrigger) &&
+      (!modalEl || !modalEl.contains(candidateTrigger))
+    ) {
       lastDrawerTrigger = candidateTrigger;
     }
     drawerReqSeq += 1;
     var thisDrawerReq = drawerReqSeq;
+    var thisEpoch = refreshEpoch;
     chartReqSeq += 1;
     if (chartAbort) { try { chartAbort.abort(); } catch (e) {} chartAbort = null; }
     activeDrawerCode = code;
@@ -450,11 +516,11 @@
       setTimeout(focusClose, 60);
     }
 
-    // P0-7 & Codex 6.3 R2 P2-1: Fetch lightweight ~80KB shard directly in static mode instead of loading 2.74MB featured_details.json
+    // P0-7 & Codex 6.3 R2/R5: Fetch lightweight ~80KB shard directly in static mode (respecting forceNoStore after manual refresh)
     var detailPromise = IS_STATIC
-      ? ((state.featuredDetails && state.featuredDetails[code])
+      ? ((!forceNoStore && state.featuredDetails && state.featuredDetails[code])
           ? Promise.resolve(state.featuredDetails[code])
-          : loadShardedDetail(code).then(function (sh) {
+          : loadShardedDetail(code, forceNoStore).then(function (sh) {
               if (sh) return sh;
               return ensureFeaturedDetails().then(function (feat) {
                 if (feat[code]) return feat[code];
@@ -465,8 +531,11 @@
                 });
               });
             }))
-      : fetchJson("/api/stock/" + encodeURIComponent(code)).catch(function () {
-          return loadShardedDetail(code).then(function (sh) {
+      : fetchJson(
+          "/api/stock/" + encodeURIComponent(code) + (forceNoStore ? ("?t=" + Date.now()) : ""),
+          forceNoStore ? { cache: "no-store" } : undefined
+        ).catch(function () {
+          return loadShardedDetail(code, forceNoStore).then(function (sh) {
             if (sh) return sh;
             return ensureFeaturedDetails().then(function (feat) {
               if (feat[code]) return feat[code];
@@ -481,7 +550,7 @@
 
     detailPromise
       .then(function (d) {
-        if (thisDrawerReq !== drawerReqSeq) return; // stale drawer response guard
+        if (thisDrawerReq !== drawerReqSeq || thisEpoch !== refreshEpoch) return; // stale drawer response guard
         var watched = isWatched(d.code);
         titleEl.innerHTML = escapeHtml(d.name) + " " + badgesHtml(d);
         subEl.innerHTML =
@@ -498,19 +567,25 @@
           };
         }
 
-        var chg1dCls = d.change_1d > 0 ? "up" : (d.change_1d < 0 ? "down" : "muted");
+        // Codex 6.3 R5 P0-B: Consistently render held daily change when official % is absent on >±35% jumps
+        var isHeld1d = Boolean(d.change_source === "held" || d.change_1d === null || d.change_1d === undefined);
+        var chg1dCls = isHeld1d ? "muted" : (d.change_1d > 0 ? "up" : (d.change_1d < 0 ? "down" : "muted"));
         var ret1wCls = d.ret_1w > 0 ? "up" : (d.ret_1w < 0 ? "down" : "muted");
 
         var html = "";
         html += '<div class="drawer-price-row">';
         var isHeld1w = Boolean(d.has_price_discontinuity || d.ret_1w === null || d.ret_1w === undefined);
         html += '<span class="drawer-price" id="drawer-price-val">' + fmtInt(d.close) + "원</span>";
-        html += '<span class="mono ' + chg1dCls + '" id="drawer-chg1d-val" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
+        html += isHeld1d
+          ? '<span class="mono muted" id="drawer-chg1d-val" style="font-weight:650;" title="공식 등락률 누락·당일 급변동 감지로 보류">1일 보류</span>'
+          : '<span class="mono ' + chg1dCls + '" id="drawer-chg1d-val" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
         html += isHeld1w
           ? '<span class="mono muted" style="font-weight:650;" title="기준가 급변동으로 주간 수익률 산출 보류">1주 보류</span>'
           : '<span class="mono ' + ret1wCls + '" style="font-weight:650;">1주 ' + fmtPct(d.ret_1w, true, 1) + "</span>";
         html += "</div>";
-        var chgSrcTxt = d.change_source === "official" ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산";
+        var chgSrcTxt = isHeld1d
+          ? "당일 등락 보류(급변동)"
+          : (d.change_source === "official" ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산");
         var isIntraSnap = Boolean(state.snapshot && state.snapshot.meta && state.snapshot.meta.is_intraday_snapshot);
         var intraTxt = isIntraSnap ? "장중 잠정 일봉 · " : "";
         html += '<div class="muted mono" id="drawer-price-meta" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
@@ -569,17 +644,18 @@
           var volRatioTxt = (d.vol_ratio !== null && d.vol_ratio !== undefined && !isNaN(d.vol_ratio))
             ? ("거래량 " + Number(d.vol_ratio).toFixed(2) + "x")
             : "거래량 미집계";
-          var surgeHeadTxt = Number(d.ret_1w || 0) >= 15
-            ? "🔥 1주 급등 · 과열 진단"
-            : (d.is_etn
-                ? "🔥 ETN 1주 강세 · 과열 진단"
-                : (d.is_etf
-                    ? "🔥 ETF 1주 강세 · 과열 진단"
+          // Codex 6.3 R5 P2-1: Always use ETN/ETF specific surge header even when ret_1w >= 15%
+          var surgeHeadTxt = d.is_etn
+            ? "🔥 ETN 1주 강세 · 과열 진단"
+            : (d.is_etf
+                ? "🔥 ETF 1주 강세 · 과열 진단"
+                : (Number(d.ret_1w || 0) >= 15
+                    ? "🔥 1주 급등 · 과열 진단"
                     : ("🔥 단기 급변동(3일 " + fmtPct(d.ret_3d, true, 1) + ") · 과열 체크")));
           html += '<div class="surge-diag-box" id="drawer-surge-diag">';
           html += '<div class="surge-diag-head"><span>' + escapeHtml(surgeHeadTxt) + '</span><span class="mono muted" style="font-size:11px;font-weight:500;">이격·RSI·유동성 체크</span></div>';
           html += '<div class="surge-diag-grid">';
-          html += '<div class="surge-diag-tile"><span>1주 수익률</span><b class="' + ret1wCls + '">' + fmtPct(d.ret_1w, true, 1) + '</b><em class="' + chg1dCls + '">당일 ' + fmtPct(d.change_1d, true, 1) + "</em></div>";
+          html += '<div class="surge-diag-tile"><span>1주 수익률</span><b class="' + ret1wCls + '">' + fmtPct(d.ret_1w, true, 1) + '</b><em class="' + chg1dCls + '">' + (isHeld1d ? "당일 보류" : ("당일 " + fmtPct(d.change_1d, true, 1))) + "</em></div>";
           html += '<div class="surge-diag-tile"><span>20일선 이격</span><b class="' + (ma20Gap !== null && ma20Gap >= 15 ? "up" : "") + '">' + (ma20Gap !== null ? fmtPct(ma20Gap, true, 1) : "—") + '</b><em class="muted">' + (ma20Num > 0 ? ("MA20 " + fmtInt(ma20Num)) : "MA20 미집계") + "</em></div>";
           html += '<div class="surge-diag-tile surge-diag-tip" tabindex="0" role="button" aria-expanded="false" aria-describedby="drawer-rsi-tip">' +
             '<span>일봉 RSI(14) <i class="rsi-q-dot" aria-hidden="true">?</i></span>' +
@@ -1027,11 +1103,18 @@
                   }
                   if (mEl) {
                     var srcNow = isJumpHold ? "당일 등락 보류(급변동)" : (hasOff ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산");
-                    mEl.textContent = "실시간 일봉 " + escapeHtml(lb.d || d.as_of || "-") + " " + fmtNowHms() + " · " + srcNow + " · 기술 점수는 원장 기준(" + escapeHtml(d.as_of || "-") + ")";
+                    // Codex 6.3 R5 P1-B: Honestly label response time vs bar trade date instead of claiming live quote observation time
+                    mEl.textContent = "응답 확인 " + fmtNowHms() + " · 일봉 기준일 " + escapeHtml(lb.d || d.as_of || "-") + " · " + srcNow + " · 기술 점수는 원장 기준(" + escapeHtml(d.as_of || "-") + ")";
                   }
                 }
-                mountDrawerChart(bars, tf, "갱신 " + fmtNowHms());
-                if (typeof onBarsUpdated === "function") onBarsUpdated(bars);
+                // Codex 6.3 R5 P1-C: Re-evaluate 60-bar discontinuity dynamically on refreshed bars instead of freezing stale d.has_price_discontinuity
+                var freshDisc = (window.KrxTvChart && typeof window.KrxTvChart.hasPriceDiscontinuity === "function")
+                  ? (bars.length > 60
+                      ? window.KrxTvChart.hasPriceDiscontinuity(bars)
+                      : Boolean(window.KrxTvChart.hasPriceDiscontinuity(bars) || (tf === "day" && bars.length === (d.chart || []).length && d.has_price_discontinuity)))
+                  : Boolean(d.has_price_discontinuity);
+                mountDrawerChart(bars, tf, "갱신 " + fmtNowHms(), freshDisc);
+                if (typeof onBarsUpdated === "function") onBarsUpdated(bars, { discontinuity: freshDisc });
                 return bars;
               }
               return null;
@@ -1064,23 +1147,47 @@
               return res[0];
             });
           } else {
-            state.featuredDetails = null;
+            // Codex 6.3 R5 P0-C & P1-D: Stage snapshot + detail shard (+ stocks if loaded) atomically with no-store
+            // before mutating state so snapshot/releaseTag/list/drawer/modal NEVER split across generations or fake success on 503.
+            var myEpoch = ++refreshEpoch;
             var bkt = detailBucket(d.code);
-            delete state.detailShards[bkt];
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
-            var pFresh = fetchJson("/api/details/" + bkt + ".json" + releaseQuery(ts), { cache: "no-store" })
-              .then(function (map) {
-                state.detailShards[bkt] = map || {};
-                var fresh = map && map[d.code];
-                if (fresh && fresh.chart && fresh.chart.length && activeDrawerCode === d.code) {
-                  // Codex 6.3 R4 P0-3: Atomically re-render parent drawer from fresh release BOTH on drawer refresh AND expanded-modal refresh!
-                  if (typeof onBarsUpdated === "function") {
-                    onBarsUpdated(fresh.chart);
+            var pFresh = fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
+              .then(function (snap) {
+                var nextTag = extractReleaseTag(snap) || state.releaseTag;
+                var pShard = fetchJson("/api/details/" + bkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" });
+                var pIdx = state.allStocks
+                  ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
+                  : Promise.resolve(null);
+                return Promise.all([pShard, pIdx]).then(function (pair) {
+                  var map = pair[0];
+                  var idxRes = pair[1];
+                  if (myEpoch !== refreshEpoch || activeDrawerCode !== d.code) return null;
+                  var fresh = map && map[d.code];
+                  if (!fresh || !fresh.chart || !fresh.chart.length) return null;
+                  if (!isPayloadTagCompatible(fresh.release_tag, nextTag)) return null;
+                  if (idxRes) {
+                    if (!Array.isArray(idxRes.items) || !isPayloadTagCompatible(idxRes.release_tag, nextTag)) {
+                      return null;
+                    }
                   }
-                  openStockDrawer(d.code);
+                  state.snapshot = snap;
+                  if (nextTag) state.releaseTag = nextTag;
+                  if (idxRes && Array.isArray(idxRes.items)) {
+                    allStocksReqSeq += 1;
+                    state.allStocks = idxRes.items;
+                    state.allStocksTag = idxRes.release_tag || state.releaseTag;
+                  }
+                  state.detailShards = {};
+                  state.detailShards[bkt] = map || {};
+                  state.featuredDetails = null;
+                  if (document.getElementById("screener-root")) renderScreener();
+                  if (typeof onBarsUpdated === "function") {
+                    onBarsUpdated(fresh.chart, { discontinuity: Boolean(fresh.has_price_discontinuity) });
+                  }
+                  openStockDrawer(d.code, null, { forceNoStore: false });
                   return fresh.chart;
-                }
-                return null;
+                });
               })
               .catch(function () { return null; });
             return pFresh.then(function (bars) {
@@ -1090,7 +1197,7 @@
           }
         }
 
-        function mountDrawerChart(bars, tfKey, timeNote) {
+        function mountDrawerChart(bars, tfKey, timeNote, discOverride) {
           if (!svgHost) return;
           var pTag = document.getElementById("drawer-chart-period");
           if (pTag && bars && bars.length) {
@@ -1098,11 +1205,23 @@
             var noteSuffix = timeNote ? (" · " + timeNote) : "";
             pTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + bars.length + "봉" + staticSuffix + noteSuffix;
           }
+          var effDisc;
+          if (typeof discOverride === "boolean") {
+            effDisc = discOverride;
+          } else if (tfKey === "day" && bars === d.chart) {
+            effDisc = Boolean(d.has_price_discontinuity);
+          } else if (window.KrxTvChart && typeof window.KrxTvChart.hasPriceDiscontinuity === "function") {
+            effDisc = bars.length > 60
+              ? window.KrxTvChart.hasPriceDiscontinuity(bars)
+              : Boolean(window.KrxTvChart.hasPriceDiscontinuity(bars) || (tfKey === "day" && d.has_price_discontinuity));
+          } else {
+            effDisc = Boolean(d.has_price_discontinuity);
+          }
           if (window.KrxTvChart && typeof window.KrxTvChart.mount === "function") {
             window.KrxTvChart.mount(svgHost, bars, {
               tfLabel: TF_LABELS[tfKey] || tfKey,
               stockTitle: stockTitle,
-              discontinuity: Boolean(d.has_price_discontinuity),
+              discontinuity: effDisc,
               onExpand: window.KrxTvChart.openExpandModal,
               onRefresh: refreshDrawerLive,
             });
@@ -2230,7 +2349,7 @@
               '<li><button type="button" data-open-code="' + escapeHtml(st.code) + '">' +
                 '<span><b>' + escapeHtml(st.name) + "</b> " + badgesHtml(st) +
                 ' <span class="mono muted" style="font-size:12px;">' + escapeHtml(st.code) + " · " + escapeHtml(st.market) + "</span></span>" +
-                '<span class="mono" style="font-size:12.5px;">' + fmtInt(st.close) + "원 · 기술 " + st.rebound_score + "/5</span>" +
+                '<span class="mono" style="font-size:12.5px;">' + fmtInt(st.close) + "원 · " + (st.has_price_discontinuity ? "기술 보류" : ("기술 " + st.rebound_score + "/5")) + "</span>" +
               "</button></li>"
             );
           }).join("");
@@ -2591,35 +2710,61 @@
       })
       .catch(function () { return null; });
 
-    // 2) Reload latest published snapshot/stocks & bind releaseTag so snapshot, index & shards always match atomically!
+    // 2) Reload latest published snapshot/stocks/open-drawer atomically BEFORE committing so list & detail NEVER mix generations!
     var pSnap = manual
-      ? fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
-          .then(function (snap) {
-            state.snapshot = snap;
-            syncReleaseTag(snap);
-            state.detailShards = {};
-            state.featuredDetails = null;
-            var needAll = state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
-            var reopenDrawerIfOpen = function () {
-              if (drawerEl && drawerEl.classList.contains("open") && activeDrawerCode) {
-                openStockDrawer(activeDrawerCode);
-              }
-            };
-            if (document.getElementById("screener-root")) {
-              if (needAll) {
-                // Codex 6.3 R4 P1-6: Refresh stocks.json with no-store WITHOUT wiping existing allStocks on 503 failure!
-                return ensureAllStocks(true).then(function () {
-                  renderScreener();
-                  reopenDrawerIfOpen();
-                  return snap;
-                });
-              }
-              renderScreener();
-            }
-            reopenDrawerIfOpen();
-            return snap;
-          })
-          .catch(function () { return null; })
+      ? (function () {
+          var myEpoch = ++refreshEpoch;
+          return fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
+            .then(function (snap) {
+              var nextTag = extractReleaseTag(snap) || state.releaseTag;
+              var needAll = Boolean(state.allStocks) || state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
+              var drawerOpen = Boolean(drawerEl && drawerEl.classList.contains("open") && activeDrawerCode);
+              var openCode = drawerOpen ? activeDrawerCode : null;
+              var openBkt = (openCode && IS_STATIC) ? detailBucket(openCode) : null;
+
+              var pIdx = needAll
+                ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idxData) {
+                    if (!idxData || !Array.isArray(idxData.items) || !isPayloadTagCompatible(idxData.release_tag, nextTag)) {
+                      throw new Error("stocks generation mismatch");
+                    }
+                    return idxData;
+                  })
+                : Promise.resolve(null);
+
+              var pDrawerShard = openBkt
+                ? fetchJson("/api/details/" + openBkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (map) {
+                    var item = map && map[openCode];
+                    if (item && !isPayloadTagCompatible(item.release_tag, nextTag)) {
+                      throw new Error("detail generation mismatch");
+                    }
+                    return map || {};
+                  })
+                : Promise.resolve(null);
+
+              return Promise.all([pIdx, pDrawerShard]).then(function (pair) {
+                if (myEpoch !== refreshEpoch) return null;
+                var idxData = pair[0];
+                var shardMap = pair[1];
+                state.snapshot = snap;
+                if (nextTag) state.releaseTag = nextTag;
+                if (idxData) {
+                  allStocksReqSeq += 1;
+                  state.allStocks = idxData.items;
+                  state.allStocksTag = idxData.release_tag || state.releaseTag;
+                }
+                state.detailShards = {};
+                if (openBkt && shardMap) state.detailShards[openBkt] = shardMap;
+                state.featuredDetails = null;
+                if (document.getElementById("screener-root")) renderScreener();
+                if (drawerEl && drawerEl.classList.contains("open") && activeDrawerCode) {
+                  var hasStagedShard = Boolean(openBkt && activeDrawerCode === openCode && state.detailShards[openBkt]);
+                  openStockDrawer(activeDrawerCode, null, { forceNoStore: !hasStagedShard });
+                }
+                return snap;
+              });
+            })
+            .catch(function () { return null; });
+        })()
       : Promise.resolve(null);
 
     // 3) Traffic-driven visitor sensor: ping /api/refresh-signal (server enforces 30-min cooldown)
@@ -2630,9 +2775,11 @@
     Promise.all([pMacro, pSnap, pSignal]).then(function (res) {
       if (!manual || !btn) return;
       var mac = res[0];
+      var snapOk = Boolean(res[1]);
       var sig = res[2];
       if (lab) {
-        if (!mac) lab.textContent = "시세 일시 지연 · 직전 기준 유지";
+        if (!snapOk) lab.textContent = "데이터 일시 지연 · 직전 기준 유지";
+        else if (!mac) lab.textContent = "시세 일시 지연 · 직전 기준 유지";
         else if (sig && sig.queued) lab.textContent = "지수 반영 · 원장 갱신 접수";
         else lab.textContent = "최신 지수 반영됨";
       }
