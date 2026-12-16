@@ -1,0 +1,108 @@
+selftest_runner.py sha256 eb066f0b680cf1ea782806b7b4afa79569e90ef66195deeb147214e8cbd5e0a3
+sandbox_lib.py sha256 2f3f238a4f3a4b7ae2d8ce91086ec6da24e9914f741e5802feaba23be0ae9e44
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 ad2eb06f2c8b6eb0dedae9691ecf86077ae792481b5d98b788cff658c141ade9
+mutation_proof_runner.py sha256 4414687557c98c51a08e3459802a47bc568f9af0df5c6df03a1f5ff9ca2ef9fa
+runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e · jobs 3 · 변이 146 (이번 48) · 사례 ID 150
+PASS RM0 변이 없음 (대조군) — selftest_runner rc 0 · 150 / 150 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 177.6 s · PASS 아닌 사례 [] · 예외 [] · 181.8 s · 표지 (앞 [] · 뒤 [])
+PASS N26 V3-N3: prctl argtypes 를 밝히지 않음 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.6 s · 기대 ['R-N3b'] → 실행된 FAIL ['R-N3b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.7 s · 표지 (앞 [] · 뒤 [])
+PASS N25 V3-N3: 정리의 '이미 보냄' 키를 pid 로 되돌림 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.8 s · 기대 ['R-N3a'] → 실행된 FAIL ['R-N3a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 194.0 s · 표지 (앞 [] · 뒤 [])
+PASS N24 V3-N2 (같은 꼴): S10 의 보호 경로 git status rc 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 186.0 s · 기대 ['R-N2d'] → 실행된 FAIL ['R-N2d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 194.2 s · 표지 (앞 [] · 뒤 [])
+PASS N27 V3-N1: 10_porcelain_end 를 v3 처럼 일반 쓰기 (덮어씀) — 자리 옮김: run.write — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 183.8 s · 기대 ['R-N1'] → 실행된 FAIL ['R-N1'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.9 s · 표지 (앞 [] · 뒤 [])
+PASS N29 고정값: 요청서 경로를 v2 로 (이 세대 = v3 경로) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 183.6 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.9 s · 표지 (앞 [] · 뒤 [])
+PASS N28 W1: git 의 --no-optional-locks 를 뺌 (v3 처럼) — selftest_runner rc 1 · 140 / 150 PASS · FAIL 10 · UNREACHED 0 · 예외 0 · 184.8 s · 기대 ['R-W1', 'T45', 'R-IF1g'] → 실행된 FAIL ['R-IF1g', 'R-W1', 'T45'] · UNREACHED [] · 덤으로 잡힘 7 ['T76a', 'T76b', 'T77a', 'T77b', 'T77d', 'T77e', 'T79b'] · 192.8 s · 표지 (앞 [] · 뒤 [])
+PASS N32 고정값: 옵션 장치의 planned 를 0.1 로 (옵션 v2 값) — selftest_runner rc 1 · 104 / 150 PASS · FAIL 46 · UNREACHED 0 · 예외 0 · 180.3 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 45 ['R-B3i', 'R-B4a', 'R-B4b', 'R-B4c', 'R-B4d', 'R-B4e', 'R-B4f', 'R-B4g', 'R-B4h', 'R-B4i', 'R-B5c', 'R-B5d'] … · 188.3 s · 표지 (앞 [] · 뒤 [])
+PASS N30 고정값: 기록 폴더 E2 를 11 월 NE 로 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 181.4 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.4 s · 표지 (앞 [] · 뒤 [])
+PASS N31 고정값: 옛 봉인 NS 의 보호 tree 값 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 182.3 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.9 s · 표지 (앞 [] · 뒤 [])
+PASS N33 고정값: S7 emit 대상을 v3 처럼 봉인 폴더로 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 179.5 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.4 s · 표지 (앞 [] · 뒤 [])
+PASS N34 하네스 고정값: 출력 폴더를 11 월 이름 (c4env18_outer) 으로 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 179.5 s · 기대 ['T27b'] → 실행된 FAIL ['T27b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.6 s · 표지 (앞 [] · 뒤 [])
+PASS N35 S0 의 diff 바탕을 다른 (있는) 파일로 — 다시 겨눔: 앞 세대는 샌드박스에 없는 10 월 실행기 경로 (예외로 잡힘) · 이번은 있는 대조기 K — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 180.0 s · 기대 ['T27', 'T1g'] → 실행된 FAIL ['T1g', 'T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.7 s · 표지 (앞 [] · 뒤 [])
+PASS N36 비밀값 검사 대상에서 E2 를 뺌 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 180.1 s · 기대 ['T9', 'T23'] → 실행된 FAIL ['T23', 'T9'] · UNREACHED [] · 덤으로 잡힘 1 ['R-N2a'] · 188.7 s · 표지 (앞 [] · 뒤 [])
+PASS N37 고정값: 보호 파일에서 환경 게이트 G 를 뺌 (§3-5 의 3) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 180.3 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.1 s · 표지 (앞 [] · 뒤 [])
+PASS N38 고정값: guarded 에서 이 세대 근거 폴더 (_20261216) 를 뺌 — 자리 옮김: 새 끝 항목 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 180.5 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.0 s · 표지 (앞 [] · 뒤 [])
+PASS X01 CE-B1 own(): 이미 있는 폴더를 받아들임 (생성 충돌을 소유로) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 178.7 s · 기대 ['R-B1b'] → 실행된 FAIL ['R-B1b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.1 s · 표지 (앞 [] · 뒤 [])
+PASS X02 CE-B1 main: E2 를 소유하지 못해도 S10 으로 감 (rc 2 대신) — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 178.2 s · 기대 ['R-B1a', 'R-B1b'] → 실행된 FAIL ['R-B1a', 'R-B1b'] · UNREACHED [] · 덤으로 잡힘 1 ['T80b'] · 185.7 s · 표지 (앞 [] · 뒤 [])
+PASS X03 CE-B1 require_owned 가 정체를 보지 않음 — selftest_runner rc 1 · 145 / 150 PASS · FAIL 5 · UNREACHED 0 · 예외 0 · 178.8 s · 기대 ['R-B1c', 'R-B1d', 'R-B2j'] → 실행된 FAIL ['R-B1c', 'R-B1d', 'R-B2j'] · UNREACHED [] · 덤으로 잡힘 2 ['T77e', 'T78'] · 185.7 s · 표지 (앞 [] · 뒤 [])
+PASS X04 CE-B1 · B2 own(): R · E2 를 경로로 만듦 (확인한 부모 fd 아님 · 링크를 따라감) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 175.3 s · 기대 ['R-B2j'] → 실행된 FAIL ['R-B2j'] · UNREACHED [] · 덤으로 잡힘 0 [] · 183.0 s · 표지 (앞 [] · 뒤 [])
+PASS X05 CE-B2 하네스: 조상 확인 (ancestor_problem) 전체 끔 — selftest_runner rc 1 · 144 / 150 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 175.7 s · 기대 ['R-B2a', 'R-B2b', 'R-B2d', 'R-B2e', 'R-B2g', 'T40'] → 실행된 FAIL ['R-B2a', 'R-B2b', 'R-B2d', 'R-B2e', 'R-B2g', 'T40'] · UNREACHED [] · 덤으로 잡힘 0 [] · 183.5 s · 표지 (앞 [] · 뒤 [])
+PASS X06 CE-B2 하네스: 조상 링크 판정 (S_ISLNK) 만 끔 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 175.0 s · 기대 ['R-B2a', 'R-B2b', 'R-B2d'] → 실행된 FAIL ['R-B2a', 'R-B2b', 'R-B2d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.7 s · 표지 (앞 [] · 뒤 [])
+PASS X07 CE-B2 하네스: 부모 실제 경로 = 고정 문자열 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 172.9 s · 기대 ['R-B2g'] → 실행된 FAIL ['R-B2g'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.5 s · 표지 (앞 [] · 뒤 [])
+PASS X08 CE-B2 하네스: 부모가 저장소 밖인지 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 173.2 s · 기대 ['R-B2e'] → 실행된 FAIL ['R-B2e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.0 s · 표지 (앞 [] · 뒤 [])
+PASS X09 CE-B2 하네스: 출력 폴더 열기 · 만들기가 링크를 따라감 (DIR_FLAGS 에서 O_NOFOLLOW 뺌) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 173.4 s · 기대 ['R-B2i'] → 실행된 FAIL ['R-B2i'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.1 s · 표지 (앞 [] · 뒤 [])
+PASS X10 CE-B2 실행기: 조상 링크 판정만 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 182.7 s · 기대 ['R-B2c'] → 실행된 FAIL ['R-B2c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.8 s · 표지 (앞 [] · 뒤 [])
+PASS X11 CE-B2 실행기: 부모 실제 경로 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 182.8 s · 기대 ['R-B2h'] → 실행된 FAIL ['R-B2h'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.4 s · 표지 (앞 [] · 뒤 [])
+PASS X12 CE-B2 실행기: 부모가 저장소 밖인지 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 182.7 s · 기대 ['R-B2f'] → 실행된 FAIL ['R-B2f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.2 s · 표지 (앞 [] · 뒤 [])
+PASS X13 CE-B3 precheck 기록 폴더 = 정확히 셋 확인 끔 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 184.3 s · 기대 ['R-B3a', 'R-B3b'] → 실행된 FAIL ['R-B3a', 'R-B3b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.5 s · 표지 (앞 [] · 뒤 [])
+PASS X15 CE-B3 링크 수 1 확인만 끔 (하드링크 통과) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 183.6 s · 기대 ['R-B3g'] → 실행된 FAIL ['R-B3g'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.9 s · 표지 (앞 [] · 뒤 [])
+PASS X14 CE-B3 precheck 기록의 lstat (링크 아닌 일반 파일 · 링크 수 1) 확인 끔 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 184.7 s · 기대 ['R-B3c', 'R-B3g', 'R-B3j'] → 실행된 FAIL ['R-B3c', 'R-B3g', 'R-B3j'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.9 s · 표지 (앞 [] · 뒤 [])
+PASS X16 CE-B3 연 파일의 fstat = lstat 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 174.5 s · 기대 ['T72'] → 실행된 FAIL ['T72'] · UNREACHED [] · 덤으로 잡힘 0 [] · 178.9 s · 표지 (앞 [] · 뒤 [])
+PASS X17 CE-B3 바깥 반환의 stdout · stderr 크기 · sha 대조 끔 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 175.6 s · 기대 ['R-B3d', 'T73f'] → 실행된 FAIL ['R-B3d', 'T73f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.8 s · 표지 (앞 [] · 뒤 [])
+PASS X18 CE-B3 바깥 반환 kind 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 175.3 s · 기대 ['T73a'] → 실행된 FAIL ['T73a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.5 s · 표지 (앞 [] · 뒤 [])
+PASS X19 CE-B3 바깥 반환 mode 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.0 s · 기대 ['T73b'] → 실행된 FAIL ['T73b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.1 s · 표지 (앞 [] · 뒤 [])
+PASS X20 CE-B3 바깥 반환 칸 대조가 형을 보지 않음 (strict_same → ==) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 170.3 s · 기대 ['T73c'] → 실행된 FAIL ['T73c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.1 s · 표지 (앞 [] · 뒤 [])
+PASS X21 CE-B3 바깥 반환 cwd 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.0 s · 기대 ['T73d'] → 실행된 FAIL ['T73d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.8 s · 표지 (앞 [] · 뒤 [])
+PASS X22 CE-B3 바깥 반환의 시작 스크립트 sha 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.1 s · 기대 ['T73e'] → 실행된 FAIL ['T73e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.1 s · 표지 (앞 [] · 뒤 [])
+PASS X23 CE-B3 바깥 반환의 하네스 sha 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.4 s · 기대 ['R-B3e'] → 실행된 FAIL ['R-B3e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.2 s · 표지 (앞 [] · 뒤 [])
+PASS X24 CE-B3 바깥 반환 argv 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.7 s · 기대 ['R-B3h'] → 실행된 FAIL ['R-B3h'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.5 s · 표지 (앞 [] · 뒤 [])
+PASS X25 CE-B3 precheck 의 요청 · 승인 identity 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.3 s · 기대 ['R-B3f'] → 실행된 FAIL ['R-B3f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.9 s · 표지 (앞 [] · 뒤 [])
+PASS X26 CE-B3 사본이 대조한 바이트가 아니라 경로를 다시 읽음 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 169.8 s · 기대 ['R-B3i'] → 실행된 FAIL ['R-B3i'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.1 s · 표지 (앞 [] · 뒤 [])
+PASS X27 CE-B4 S9e 를 부르지 않음 — selftest_runner rc 1 · 140 / 150 PASS · FAIL 10 · UNREACHED 0 · 예외 0 · 170.3 s · 기대 ['T71', 'R-B4a', 'R-B4b', 'R-B4c', 'R-B4d', 'R-B4e', 'R-B4f', 'R-B4g', 'R-B4h', 'R-B4i'] → 실행된 FAIL ['R-B4a', 'R-B4b', 'R-B4c', 'R-B4d', 'R-B4e', 'R-B4f', 'R-B4g', 'R-B4h', 'R-B4i', 'T71'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.4 s · 표지 (앞 [] · 뒤 [])
+PASS X28 CE-B4 과학 영역 (site-packages) 을 건너뜀 — selftest_runner rc 1 · 141 / 150 PASS · FAIL 9 · UNREACHED 0 · 예외 0 · 171.4 s · 기대 ['T71', 'R-B4a', 'R-B4b', 'R-B4c', 'R-B4d', 'R-B4f', 'R-B4g', 'R-B4h', 'R-B4i'] → 실행된 FAIL ['R-B4a', 'R-B4b', 'R-B4c', 'R-B4d', 'R-B4f', 'R-B4g', 'R-B4h', 'R-B4i', 'T71'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.1 s · 표지 (앞 [] · 뒤 [])
+PASS X29 CE-B4 시험 도구 영역 (pytest_t) 을 건너뜀 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 171.2 s · 기대 ['T71', 'R-B4e'] → 실행된 FAIL ['R-B4e', 'T71'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.7 s · 표지 (앞 [] · 뒤 [])
+PASS X30 CE-B4 운영 고정값: install_areas 에서 시험 도구 영역을 뺌 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 171.7 s · 기대 ['T27', 'T71', 'R-B4e'] → 실행된 FAIL ['R-B4e', 'T27', 'T71'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.7 s · 표지 (앞 [] · 뒤 [])
+PASS X31 CE-B4 RECORD 자기 줄 (….dist-info/RECORD) 을 건너뜀 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 173.3 s · 기대 ['T71', 'R-B4i'] → 실행된 FAIL ['R-B4i', 'T71'] · UNREACHED [] · 덤으로 잡힘 0 [] · 177.1 s · 표지 (앞 [] · 뒤 [])
+PASS X32 CE-B4 링크 아닌 일반 파일 대신 '있기만 하면' (lexists) — selftest_runner rc 1 · 146 / 150 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 173.2 s · 기대 ['R-B4a', 'R-B4b', 'R-B4c', 'R-B4e'] → 실행된 FAIL ['R-B4a', 'R-B4b', 'R-B4c', 'R-B4e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 178.0 s · 표지 (앞 [] · 뒤 [])
+PASS X33 CE-B4 RECORD 를 링크 따라 읽음 (O_NOFOLLOW 뺌) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 172.0 s · 기대 ['R-B4f'] → 실행된 FAIL ['R-B4f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.8 s · 표지 (앞 [] · 뒤 [])
+── 정리 (변이 번호 순) ──
+✔ RM0 변이 없음 (대조군)
+✔ N24 V3-N2 (같은 꼴): S10 의 보호 경로 git status rc 확인 끔
+✔ N25 V3-N3: 정리의 '이미 보냄' 키를 pid 로 되돌림
+✔ N26 V3-N3: prctl argtypes 를 밝히지 않음
+✔ N27 V3-N1: 10_porcelain_end 를 v3 처럼 일반 쓰기 (덮어씀)
+✔ N28 W1: git 의 --no-optional-locks 를 뺌 (v3 처럼)
+✔ N29 고정값: 요청서 경로를 v2 로 (이 세대 = v3 경로)
+✔ N30 고정값: 기록 폴더 E2 를 11 월 NE 로
+✔ N31 고정값: 옛 봉인 NS 의 보호 tree 값
+✔ N32 고정값: 옵션 장치의 planned 를 0.1 로 (옵션 v2 값)
+✔ N33 고정값: S7 emit 대상을 v3 처럼 봉인 폴더로
+✔ N34 하네스 고정값: 출력 폴더를 11 월 이름 (c4env18_outer) 으로
+✔ N35 S0 의 diff 바탕을 다른 (있는) 파일로
+✔ N36 비밀값 검사 대상에서 E2 를 뺌
+✔ N37 고정값: 보호 파일에서 환경 게이트 G 를 뺌 (§3-5 의 3)
+✔ N38 고정값: guarded 에서 이 세대 근거 폴더 (_20261216) 를 뺌
+✔ X01 CE-B1 own(): 이미 있는 폴더를 받아들임 (생성 충돌을 소유로)
+✔ X02 CE-B1 main: E2 를 소유하지 못해도 S10 으로 감 (rc 2 대신)
+✔ X03 CE-B1 require_owned 가 정체를 보지 않음
+✔ X04 CE-B1 · B2 own(): R · E2 를 경로로 만듦 (확인한 부모 fd 아님 · 링크를 따라감)
+✔ X05 CE-B2 하네스: 조상 확인 (ancestor_problem) 전체 끔
+✔ X06 CE-B2 하네스: 조상 링크 판정 (S_ISLNK) 만 끔
+✔ X07 CE-B2 하네스: 부모 실제 경로 = 고정 문자열 확인 끔
+✔ X08 CE-B2 하네스: 부모가 저장소 밖인지 확인 끔
+✔ X09 CE-B2 하네스: 출력 폴더 열기 · 만들기가 링크를 따라감 (DIR_FLAGS 에서 O_NOFOLLOW 뺌)
+✔ X10 CE-B2 실행기: 조상 링크 판정만 끔
+✔ X11 CE-B2 실행기: 부모 실제 경로 확인 끔
+✔ X12 CE-B2 실행기: 부모가 저장소 밖인지 확인 끔
+✔ X13 CE-B3 precheck 기록 폴더 = 정확히 셋 확인 끔
+✔ X14 CE-B3 precheck 기록의 lstat (링크 아닌 일반 파일 · 링크 수 1) 확인 끔
+✔ X15 CE-B3 링크 수 1 확인만 끔 (하드링크 통과)
+✔ X16 CE-B3 연 파일의 fstat = lstat 대조 끔
+✔ X17 CE-B3 바깥 반환의 stdout · stderr 크기 · sha 대조 끔
+✔ X18 CE-B3 바깥 반환 kind 대조 끔
+✔ X19 CE-B3 바깥 반환 mode 대조 끔
+✔ X20 CE-B3 바깥 반환 칸 대조가 형을 보지 않음 (strict_same → ==)
+✔ X21 CE-B3 바깥 반환 cwd 대조 끔
+✔ X22 CE-B3 바깥 반환의 시작 스크립트 sha 대조 끔
+✔ X23 CE-B3 바깥 반환의 하네스 sha 대조 끔
+✔ X24 CE-B3 바깥 반환 argv 대조 끔
+✔ X25 CE-B3 precheck 의 요청 · 승인 identity 대조 끔
+✔ X26 CE-B3 사본이 대조한 바이트가 아니라 경로를 다시 읽음
+✔ X27 CE-B4 S9e 를 부르지 않음
+✔ X28 CE-B4 과학 영역 (site-packages) 을 건너뜀
+✔ X29 CE-B4 시험 도구 영역 (pytest_t) 을 건너뜀
+✔ X30 CE-B4 운영 고정값: install_areas 에서 시험 도구 영역을 뺌
+✔ X31 CE-B4 RECORD 자기 줄 (….dist-info/RECORD) 을 건너뜀
+✔ X32 CE-B4 링크 아닌 일반 파일 대신 '있기만 하면' (lexists)
+✔ X33 CE-B4 RECORD 를 링크 따라 읽음 (O_NOFOLLOW 뺌)
+기대 사례 (변이 × 사례) 90 — 실행된 FAIL 90 · UNREACHED 0 · 그 밖 (PASS · 없음) 0
+덤으로 잡힌 변이 (기대 밖 PASS 아닌 사례가 있는 변이) 5 / 48
+재구축 실행기 · 하네스 변이 증명: 대조군 PASS · 변이 잡힘 48 / 48 · 놓침 [] · 3126.3 s

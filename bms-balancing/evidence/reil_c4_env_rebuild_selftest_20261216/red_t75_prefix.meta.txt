@@ -1,0 +1,25 @@
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/selftest_runner.py --code-root _devtmp/rec3_pm_t75 --only T75a,T75b
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v3_selftest
+env: 이 세션의 env + TMPDIR=<시험 폴더>/_tmp/red_t75_prefix_<시각> (임시 파일만 · 끝나고 지움 · 값은 적지 않음)
+start_utc: 2026-12-16T09:23:26Z
+repo_head: 39c3ef9dcefe885cbbd467ac249d841fc0ff8b5c (읽기만 · 고친 실행기 · 하네스는 작업트리의 미커밋 파일 — 아래 sha 가 그 시점의 바이트 · v2 대상은 git show f66aa5dd 바이트 · 고치기 전 판 (--code-root 거울) 은 make_prefix_mirror.py 가 git show 로 만든 바이트 — 시험 출력 머리의 sha)
+in bms-balancing/scripts/reil_c4_env_rebuild_run.py: sha256 81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3
+in bms-balancing/scripts/reil_c4_env_rebuild_harness.py: sha256 55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e
+in bms-balancing/scripts/reil_c4_env_reseal_run.py: sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+in bms-balancing/scripts/reil_c4_env_reseal_harness.py: sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+in bms-balancing/scripts/reil_c4_env_reseal_check.py: sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+in bms-balancing/scripts/reil_c6_profile.py: sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+in bms-balancing/scripts/reil_c4a_env_gate.py: sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+in degradation-degeneracy/tools/env_profile.py: sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+in <시험 폴더>/sandbox_lib.py: sha256 2f3f238a4f3a4b7ae2d8ce91086ec6da24e9914f741e5802feaba23be0ae9e44
+in <시험 폴더>/repro_ce_findings.py: sha256 ad2eb06f2c8b6eb0dedae9691ecf86077ae792481b5d98b788cff658c141ade9
+in <시험 폴더>/repro_v3_findings.py: sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+in <시험 폴더>/selftest_runner.py: sha256 eb066f0b680cf1ea782806b7b4afa79569e90ef66195deeb147214e8cbd5e0a3
+in <시험 폴더>/mutation_proof_runner.py: sha256 4414687557c98c51a08e3459802a47bc568f9af0df5c6df03a1f5ff9ca2ef9fa
+in <시험 폴더>/make_prefix_mirror.py: sha256 0fa9d191c1588b4bf0466056b6fe0f70749970db1253048e3a20ad46f23e4244
+in <시험 폴더>/make_diffs.py: sha256 3752de8494a3406b9da7c5efc3b82d0fa567bdfdbd732d504ca22874980457c3
+in <시험 폴더>/run_logged.py: sha256 c7cf5ba17cdee52ba6c303591c0fe7adfe96bdcb8ecbf6f0a33ecf574a321074
+end_utc: 2026-12-16T09:23:41Z
+rc: 1
+stdout: 3766 B · sha256 6e4d318203c0a2ff27c7e52be43ff524055b6a886583ac97ae7908ee25f1bd94
+stderr: 0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

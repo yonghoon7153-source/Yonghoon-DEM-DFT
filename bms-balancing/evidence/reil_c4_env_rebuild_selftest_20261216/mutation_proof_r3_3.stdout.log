@@ -1,0 +1,108 @@
+selftest_runner.py sha256 eb066f0b680cf1ea782806b7b4afa79569e90ef66195deeb147214e8cbd5e0a3
+sandbox_lib.py sha256 2f3f238a4f3a4b7ae2d8ce91086ec6da24e9914f741e5802feaba23be0ae9e44
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 ad2eb06f2c8b6eb0dedae9691ecf86077ae792481b5d98b788cff658c141ade9
+mutation_proof_runner.py sha256 4414687557c98c51a08e3459802a47bc568f9af0df5c6df03a1f5ff9ca2ef9fa
+runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e · jobs 3 · 변이 146 (이번 48) · 사례 ID 150
+PASS RM0 변이 없음 (대조군) — selftest_runner rc 0 · 150 / 150 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 170.6 s · PASS 아닌 사례 [] · 예외 [] · 173.9 s · 표지 (앞 [] · 뒤 [])
+PASS X35 CE-B4 중간 경로를 링크 따라 엶 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 169.9 s · 기대 ['R-B4h'] → 실행된 FAIL ['R-B4h'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.7 s · 표지 (앞 [] · 뒤 [])
+PASS X34 CE-B4 '..' · 절대 경로 줄 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 170.0 s · 기대 ['R-B4g'] → 실행된 FAIL ['R-B4g'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.8 s · 표지 (앞 [] · 뒤 [])
+PASS X36 CE-B5 남은 시간을 commit_e2 시작에 한 번만 잼 (git 단계마다 다시 재지 않음) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 170.1 s · 기대 ['R-B5a', 'T75a'] → 실행된 FAIL ['R-B5a', 'T75a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.9 s · 표지 (앞 [] · 뒤 [])
+PASS X39 CE-B5 게시 뒤 HEAD = 새 커밋 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.7 s · 기대 ['R-B5d'] → 실행된 FAIL ['R-B5d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.3 s · 표지 (앞 [] · 뒤 [])
+PASS X38 CE-B5 update-ref 의 기대 HEAD 대조 (CAS) 뺌 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 172.0 s · 기대 ['R-B5c'] → 실행된 FAIL ['R-B5c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.6 s · 표지 (앞 [] · 뒤 [])
+PASS X37 CE-B5 격리 index 끔 (실제 index 에 read-tree · add · write-tree) — selftest_runner rc 1 · 142 / 150 PASS · FAIL 8 · UNREACHED 0 · 예외 0 · 172.3 s · 기대 ['R-B5b'] → 실행된 FAIL ['R-B5b'] · UNREACHED [] · 덤으로 잡힘 7 ['T26', 'T75a', 'T77c', 'T77d', 'T77e', 'T79a', 'T79b'] · 179.7 s · 표지 (앞 [] · 뒤 [])
+PASS X41 CE-B5 commit-tree 대신 git commit (훅이 돈다 · v2 꼴) — selftest_runner rc 1 · 131 / 150 PASS · FAIL 19 · UNREACHED 0 · 예외 0 · 170.4 s · 기대 ['T26c'] → 실행된 FAIL ['T26c'] · UNREACHED [] · 덤으로 잡힘 18 ['R-B3i', 'R-B5c', 'R-IF1g', 'T1b', 'T1d', 'T1e', 'T26', 'T7', 'T75a', 'T75b', 'T76a', 'T76b'] … · 175.7 s · 표지 (앞 [] · 뒤 [])
+PASS X42 CE-B5 게시 뒤 실제 index 의 E2 경로를 맞추지 않음 (reset 뺌 · 2 차: 자리 옮김 post=True) — selftest_runner rc 1 · 141 / 150 PASS · FAIL 9 · UNREACHED 0 · 예외 0 · 171.2 s · 기대 ['R-B5b', 'T75b', 'T76a', 'T76b', 'T77a', 'T77b', 'T78', 'T79a', 'T79b'] → 실행된 FAIL ['R-B5b', 'T75b', 'T76a', 'T76b', 'T77a', 'T77b', 'T78', 'T79a', 'T79b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.5 s · 표지 (앞 [] · 뒤 [])
+PASS X40 CE-B5 서명 설정 짝 끔 (commit.gpgsign true 여도 -S 없음) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 174.4 s · 기대 ['T9c'] → 실행된 FAIL ['T9c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.2 s · 표지 (앞 [] · 뒤 [])
+PASS X43 CE-IF1 보호 경로 git diff --name-only 의 rc 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.3 s · 기대 ['R-IF1a'] → 실행된 FAIL ['R-IF1a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.6 s · 표지 (앞 [] · 뒤 [])
+PASS X44 CE-IF1 전체 git status rc 확인 끔 (precheck · S0) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.0 s · 기대 ['R-IF1b'] → 실행된 FAIL ['R-IF1b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.5 s · 표지 (앞 [] · 뒤 [])
+PASS X45 CE-IF1 전체 git status rc 확인 끔 (S10) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 176.9 s · 기대 ['R-IF1c', 'R-N2d'] → 실행된 FAIL ['R-IF1c', 'R-N2d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.9 s · 표지 (앞 [] · 뒤 [])
+PASS X46 CE-IF1 dpkg-query rc 확인 끔 (출력만) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 177.9 s · 기대 ['R-IF1d'] → 실행된 FAIL ['R-IF1d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 183.7 s · 표지 (앞 [] · 뒤 [])
+PASS X47 CE-IF1 dpkg -V rc 확인 끔 (출력만) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 178.4 s · 기대 ['R-IF1e'] → 실행된 FAIL ['R-IF1e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 184.6 s · 표지 (앞 [] · 뒤 [])
+PASS X48 CE-IF1 du rc 확인 끔 (출력 꼴만) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 179.9 s · 기대 ['R-IF1f'] → 실행된 FAIL ['R-IF1f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 185.3 s · 표지 (앞 [] · 뒤 [])
+PASS X49 CE-IF1 승인 sha 대조의 git show 를 날 subprocess 로 (Run.git 밖 · --no-optional-locks 없음) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 172.2 s · 기대 ['R-IF1g'] → 실행된 FAIL ['R-IF1g'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.0 s · 표지 (앞 [] · 뒤 [])
+PASS X50 CE-IF2 하네스: 시각 원점을 실행기 시작 직전으로 다시 잡음 (준비 시간이 상한에서 안 빠짐) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.7 s · 기대 ['R-IF2a'] → 실행된 FAIL ['R-IF2a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.9 s · 표지 (앞 [] · 뒤 [])
+PASS X51 CE-IF2 하네스: 실행기 대기를 상한 전체로 (남은 몫을 다시 재지 않음) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.1 s · 기대 ['R-IF2a'] → 실행된 FAIL ['R-IF2a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.3 s · 표지 (앞 [] · 뒤 [])
+PASS X52 CE-IF2 하네스: 남은 자손을 첫 표본 (found) 으로만 판정 (모든 표본 모음 끔) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.4 s · 기대 ['R-IF2b'] → 실행된 FAIL ['R-IF2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.0 s · 표지 (앞 [] · 뒤 [])
+PASS X53 CE-IF2 실행기: 자식 대기 몫을 Popen 전에 잼 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 174.6 s · 기대 ['R-IF2c'] → 실행된 FAIL ['R-IF2c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.5 s · 표지 (앞 [] · 뒤 [])
+PASS X54 agy CE-N1 ② 하네스: 폴더 만들기 OSError 를 잡지 않음 (traceback) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 171.7 s · 기대 ['R-N1b', 'R-B2i'] → 실행된 FAIL ['R-B2i', 'R-N1b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.6 s · 표지 (앞 [] · 뒤 [])
+PASS X55 agy CE-N1 ③ RECORD 밖 수를 != 0 으로 (False · 0.0 통과) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.2 s · 기대 ['R-N1c'] → 실행된 FAIL ['R-N1c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.0 s · 표지 (앞 [] · 뒤 [])
+PASS X57 고정값: 보호 파일에서 재구축 요청서 v2 를 뺌 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 170.1 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.3 s · 표지 (앞 [] · 뒤 [])
+PASS X56 고정값: guarded 에서 앞 세대 근거 폴더 (_20261215) 를 뺌 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 170.6 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.8 s · 표지 (앞 [] · 뒤 [])
+PASS X58 고정값: 보호 파일에서 재구축 요청서 v1 을 뺌 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 171.6 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.5 s · 표지 (앞 [] · 뒤 [])
+PASS X60 자체 검토: 게시 뒤 실제 index 맞춤 (reset) 을 게시 전 단계처럼 (5 s 규칙 · 소유 대조 · timeout = Run.left()) — 2 차: 자리 옮김 post=True — selftest_runner rc 1 · 144 / 150 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 169.2 s · 기대 ['T75b', 'T76a', 'T76b', 'T77a', 'T77b', 'T78'] → 실행된 FAIL ['T75b', 'T76a', 'T76b', 'T77a', 'T77b', 'T78'] · UNREACHED [] · 덤으로 잡힘 0 [] · 172.8 s · 표지 (앞 [] · 뒤 [])
+PASS X59 자체 검토: 게시 (update-ref) 앞 몫을 10 s 에서 5 s 로 (게시 뒤 두 단계 몫 예약 끔) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 172.5 s · 기대 ['T75a'] → 실행된 FAIL ['T75a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 176.0 s · 표지 (앞 [] · 뒤 [])
+PASS X61 자체 검토: 게시 뒤 HEAD 확인을 게시 전 단계처럼 (5 s 규칙 · 소유 대조 · timeout = Run.left()) — 2 차: 자리 옮김 post=True — selftest_runner rc 1 · 145 / 150 PASS · FAIL 5 · UNREACHED 0 · 예외 0 · 173.9 s · 기대 ['T75b', 'T76a', 'T76b', 'T77a', 'T77b'] → 실행된 FAIL ['T75b', 'T76a', 'T76b', 'T77a', 'T77b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 177.7 s · 표지 (앞 [] · 뒤 [])
+PASS X62 S10-P2 게시 뒤 git (reset · rev-parse HEAD) 의 timeout 을 Run.left() 로 되돌림 (앞 판 · 최소 1 s) — selftest_runner rc 1 · 146 / 150 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 173.4 s · 기대 ['T76a', 'T76b', 'T77a', 'T77b'] → 실행된 FAIL ['T76a', 'T76b', 'T77a', 'T77b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 177.7 s · 표지 (앞 [] · 뒤 [])
+PASS X63 S10-P2 관측 diff --cached 의 timeout 을 Run.left() 로 (3 차: 관측은 길 A 에서만 — 기대 T76a) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 175.8 s · 기대 ['T76a'] → 실행된 FAIL ['T76a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 179.9 s · 표지 (앞 [] · 뒤 [])
+PASS X64 S10-P2 가지 읽기 (rev-parse --verify) 의 timeout 을 Run.left() 로 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 178.5 s · 기대 ['T77a', 'T77b', 'T77d'] → 실행된 FAIL ['T77a', 'T77b', 'T77d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 181.9 s · 표지 (앞 [] · 뒤 [])
+PASS X65 S10-P2 고정값: post_publish_timeout_s 15 → 30 (하네스 여유 60 s 의 3 × T + 10 · 2 × T + 10 을 넘음) — selftest_runner rc 1 · 145 / 150 PASS · FAIL 5 · UNREACHED 0 · 예외 0 · 179.5 s · 기대 ['T27c', 'T76a', 'T77a', 'T77b', 'T77d'] → 실행된 FAIL ['T27c', 'T76a', 'T77a', 'T77b', 'T77d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.9 s · 표지 (앞 [] · 뒤 [])
+PASS X66 S10-P2b 게시 여부를 가지 값으로 정하지 않음 (update-ref 가 성공을 알리지 않으면 늘 '게시 0' — 앞 판) — selftest_runner rc 1 · 145 / 150 PASS · FAIL 5 · UNREACHED 0 · 예외 0 · 178.1 s · 기대 ['T77a', 'T77b', 'T77c', 'T77d', 'T77e'] → 실행된 FAIL ['T77a', 'T77b', 'T77c', 'T77d', 'T77e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 181.6 s · 표지 (앞 [] · 뒤 [])
+PASS X67 S10-P2b 가지 값이 기대 HEAD 도 새 커밋도 아니어도 게시됨으로 (reset 함) — selftest_runner rc 1 · 146 / 150 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 171.8 s · 기대 ['R-B5c', 'T77c', 'T77d', 'T77e'] → 실행된 FAIL ['R-B5c', 'T77c', 'T77d', 'T77e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.4 s · 표지 (앞 [] · 뒤 [])
+PASS X68 S10-P2b 게시됐지만 update-ref 가 성공을 알리지 않은 길의 첫 원인 (맞춤 뒤 · fail-closed) 끔 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 171.3 s · 기대 ['T77a', 'T77b'] → 실행된 FAIL ['T77a', 'T77b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 174.9 s · 표지 (앞 [] · 뒤 [])
+PASS X69 S10-P2b 게시 판정 근거 (publish_check) 를 11_after_commit 에 남기지 않음 — selftest_runner rc 1 · 146 / 150 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 171.3 s · 기대 ['T77a', 'T77b', 'T77c', 'T77d'] → 실행된 FAIL ['T77a', 'T77b', 'T77c', 'T77d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 175.1 s · 표지 (앞 [] · 뒤 [])
+PASS X70 S10-P3 게시 뒤 git 앞에서도 소유 정체를 봄 (정체를 잃으면 실제 index 맞춤 0) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 169.4 s · 기대 ['T78'] → 실행된 FAIL ['T78'] · UNREACHED [] · 덤으로 잡힘 0 [] · 172.6 s · 표지 (앞 [] · 뒤 [])
+PASS X71 S10-P3 rc 3 의 stderr 를 앞 판 꼴로 (게시 여부 · sha · 맞춤 여부 없음 · '커밋 없이') — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 169.8 s · 기대 ['T78', 'T77e'] → 실행된 FAIL ['T77e', 'T78'] · UNREACHED [] · 덤으로 잡힘 0 [] · 173.1 s · 표지 (앞 [] · 뒤 [])
+PASS X72 S10-P3 게시한 sha 를 Run.published 에 두지 않음 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 170.0 s · 기대 ['T78'] → 실행된 FAIL ['T78'] · UNREACHED [] · 덤으로 잡힘 0 [] · 173.2 s · 표지 (앞 [] · 뒤 [])
+PASS X73 S10-P3 · P4 실제 index 맞춤 끝을 Run.index_aligned 에 두지 않음 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 178.3 s · 기대 ['T78'] → 실행된 FAIL ['T78'] · UNREACHED [] · 덤으로 잡힘 0 [] · 182.5 s · 표지 (앞 [] · 뒤 [])
+PASS X74 S10-P4 게시 뒤 맞춤 실패의 첫 원인에서 손 맞춤 안내를 뺌 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 179.9 s · 기대 ['T79a', 'T79b'] → 실행된 FAIL ['T79a', 'T79b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 185.6 s · 표지 (앞 [] · 뒤 [])
+PASS X75 S10-P4 게시 뒤 맞춤 실패를 stderr 에 적지 않음 (첫 원인에만) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 179.7 s · 기대 ['T79a', 'T79b'] → 실행된 FAIL ['T79a', 'T79b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 184.9 s · 표지 (앞 [] · 뒤 [])
+PASS X76 S10-P4 게시 뒤 맞춤의 끊김 (timeout) 을 안내 없이 올림 (CmdFailed 만 잡음) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.4 s · 기대 ['T79b'] → 실행된 FAIL ['T79b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 180.4 s · 표지 (앞 [] · 뒤 [])
+PASS X77 PC-1 precheck 의 대조 중 예외를 통제된 거부로 바꾸지 않음 (traceback · rc 1 — 앞 판) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 176.5 s · 기대 ['T80a'] → 실행된 FAIL ['T80a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 181.2 s · 표지 (앞 [] · 뒤 [])
+PASS X78 PC-1 run 의 rc 2 줄에서 원인을 뺌 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 177.0 s · 기대 ['T80b'] → 실행된 FAIL ['T80b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 181.8 s · 표지 (앞 [] · 뒤 [])
+PASS X79 3 차 D-a 길 B 의 관측 생략 끔 (게시 뒤 git 넷 · 표지 없음) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 183.2 s · 기대 ['T77a', 'T77b'] → 실행된 FAIL ['T77a', 'T77b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 187.0 s · 표지 (앞 [] · 뒤 [])
+PASS X80 3 차 D-c 가지 읽기의 OSError 를 잡지 않음 (예외로 올라감 · Run.published None) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 181.7 s · 기대 ['T77d', 'T77e'] → 실행된 FAIL ['T77d', 'T77e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 185.7 s · 표지 (앞 [] · 뒤 [])
+PASS X81 3 차 D-c '알 수 없음' 길에서 Run.published 를 두지 않음 (rc 3 의 stderr 가 '게시 전') — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 182.5 s · 기대 ['T77e'] → 실행된 FAIL ['T77e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.6 s · 표지 (앞 [] · 뒤 [])
+── 정리 (변이 번호 순) ──
+✔ RM0 변이 없음 (대조군)
+✔ X34 CE-B4 '..' · 절대 경로 줄 확인 끔
+✔ X35 CE-B4 중간 경로를 링크 따라 엶
+✔ X36 CE-B5 남은 시간을 commit_e2 시작에 한 번만 잼 (git 단계마다 다시 재지 않음)
+✔ X37 CE-B5 격리 index 끔 (실제 index 에 read-tree · add · write-tree)
+✔ X38 CE-B5 update-ref 의 기대 HEAD 대조 (CAS) 뺌
+✔ X39 CE-B5 게시 뒤 HEAD = 새 커밋 확인 끔
+✔ X40 CE-B5 서명 설정 짝 끔 (commit.gpgsign true 여도 -S 없음)
+✔ X41 CE-B5 commit-tree 대신 git commit (훅이 돈다 · v2 꼴)
+✔ X42 CE-B5 게시 뒤 실제 index 의 E2 경로를 맞추지 않음 (reset 뺌 · 2 차: 자리 옮김 post=True)
+✔ X43 CE-IF1 보호 경로 git diff --name-only 의 rc 확인 끔
+✔ X44 CE-IF1 전체 git status rc 확인 끔 (precheck · S0)
+✔ X45 CE-IF1 전체 git status rc 확인 끔 (S10)
+✔ X46 CE-IF1 dpkg-query rc 확인 끔 (출력만)
+✔ X47 CE-IF1 dpkg -V rc 확인 끔 (출력만)
+✔ X48 CE-IF1 du rc 확인 끔 (출력 꼴만)
+✔ X49 CE-IF1 승인 sha 대조의 git show 를 날 subprocess 로 (Run.git 밖 · --no-optional-locks 없음)
+✔ X50 CE-IF2 하네스: 시각 원점을 실행기 시작 직전으로 다시 잡음 (준비 시간이 상한에서 안 빠짐)
+✔ X51 CE-IF2 하네스: 실행기 대기를 상한 전체로 (남은 몫을 다시 재지 않음)
+✔ X52 CE-IF2 하네스: 남은 자손을 첫 표본 (found) 으로만 판정 (모든 표본 모음 끔)
+✔ X53 CE-IF2 실행기: 자식 대기 몫을 Popen 전에 잼
+✔ X54 agy CE-N1 ② 하네스: 폴더 만들기 OSError 를 잡지 않음 (traceback)
+✔ X55 agy CE-N1 ③ RECORD 밖 수를 != 0 으로 (False · 0.0 통과)
+✔ X56 고정값: guarded 에서 앞 세대 근거 폴더 (_20261215) 를 뺌
+✔ X57 고정값: 보호 파일에서 재구축 요청서 v2 를 뺌
+✔ X58 고정값: 보호 파일에서 재구축 요청서 v1 을 뺌
+✔ X59 자체 검토: 게시 (update-ref) 앞 몫을 10 s 에서 5 s 로 (게시 뒤 두 단계 몫 예약 끔)
+✔ X60 자체 검토: 게시 뒤 실제 index 맞춤 (reset) 을 게시 전 단계처럼 (5 s 규칙 · 소유 대조 · timeout = Run.left())
+✔ X61 자체 검토: 게시 뒤 HEAD 확인을 게시 전 단계처럼 (5 s 규칙 · 소유 대조 · timeout = Run.left())
+✔ X62 S10-P2 게시 뒤 git (reset · rev-parse HEAD) 의 timeout 을 Run.left() 로 되돌림 (앞 판 · 최소 1 s)
+✔ X63 S10-P2 관측 diff --cached 의 timeout 을 Run.left() 로 (3 차: 관측은 길 A 에서만
+✔ X64 S10-P2 가지 읽기 (rev-parse --verify) 의 timeout 을 Run.left() 로
+✔ X65 S10-P2 고정값: post_publish_timeout_s 15 → 30 (하네스 여유 60 s 의 3 × T + 10 · 2 × T + 10 을 넘음)
+✔ X66 S10-P2b 게시 여부를 가지 값으로 정하지 않음 (update-ref 가 성공을 알리지 않으면 늘 '게시 0'
+✔ X67 S10-P2b 가지 값이 기대 HEAD 도 새 커밋도 아니어도 게시됨으로 (reset 함)
+✔ X68 S10-P2b 게시됐지만 update-ref 가 성공을 알리지 않은 길의 첫 원인 (맞춤 뒤 · fail-closed) 끔
+✔ X69 S10-P2b 게시 판정 근거 (publish_check) 를 11_after_commit 에 남기지 않음
+✔ X70 S10-P3 게시 뒤 git 앞에서도 소유 정체를 봄 (정체를 잃으면 실제 index 맞춤 0)
+✔ X71 S10-P3 rc 3 의 stderr 를 앞 판 꼴로 (게시 여부 · sha · 맞춤 여부 없음 · '커밋 없이')
+✔ X72 S10-P3 게시한 sha 를 Run.published 에 두지 않음
+✔ X73 S10-P3 · P4 실제 index 맞춤 끝을 Run.index_aligned 에 두지 않음
+✔ X74 S10-P4 게시 뒤 맞춤 실패의 첫 원인에서 손 맞춤 안내를 뺌
+✔ X75 S10-P4 게시 뒤 맞춤 실패를 stderr 에 적지 않음 (첫 원인에만)
+✔ X76 S10-P4 게시 뒤 맞춤의 끊김 (timeout) 을 안내 없이 올림 (CmdFailed 만 잡음)
+✔ X77 PC-1 precheck 의 대조 중 예외를 통제된 거부로 바꾸지 않음 (traceback · rc 1
+✔ X78 PC-1 run 의 rc 2 줄에서 원인을 뺌
+✔ X79 3 차 D-a 길 B 의 관측 생략 끔 (게시 뒤 git 넷 · 표지 없음)
+✔ X80 3 차 D-c 가지 읽기의 OSError 를 잡지 않음 (예외로 올라감 · Run.published None)
+✔ X81 3 차 D-c '알 수 없음' 길에서 Run.published 를 두지 않음 (rc 3 의 stderr 가 '게시 전')
+기대 사례 (변이 × 사례) 93 — 실행된 FAIL 93 · UNREACHED 0 · 그 밖 (PASS · 없음) 0
+덤으로 잡힌 변이 (기대 밖 PASS 아닌 사례가 있는 변이) 2 / 48
+재구축 실행기 · 하네스 변이 증명: 대조군 PASS · 변이 잡힘 48 / 48 · 놓침 [] · 3048.4 s

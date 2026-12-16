@@ -354,3 +354,7 @@ evidence/reil_c4_env_rebuild_send_20261215/** -text
 reviews/review_reil_c4_env_rebuild_20261215/** -text
 # 2026-12-16: REIL-C4ENV-REBUILD v3 세대 (CE 정정) 의 합성 시험 근거 폴더 — 재현 시험 (RED · GREEN) · 자체 시험 · 변이 증명 · 주 세션 재실행 — 바이트보다 먼저 — bytes 그대로
 evidence/reil_c4_env_rebuild_selftest_20261216/** -text
+# 2026-12-16: REIL-C4ENV-REBUILD-v3 발송 자료 (두 창 공통 본문 · Codex 접근 보충 · 오프라인 검토 자료의 빌더 · 설정 · 목록 · 확인 기록) — 같은 커밋에서 같은 바이트로 다시 만든다 · 검토자는 실행하지 않음 · 바이트보다 먼저 — bytes 그대로
+evidence/reil_c4_env_rebuild_send_20261216/** -text
+# 2026-12-16: REIL-C4ENV-REBUILD-v3 검토 회신 (두 창) — <창>/ = ZIP 원본 + originals/ (안전 풀기) · 회신이 오기 전에 미리 둔다 — bytes 그대로
+reviews/review_reil_c4_env_rebuild_v3_20261216/** -text

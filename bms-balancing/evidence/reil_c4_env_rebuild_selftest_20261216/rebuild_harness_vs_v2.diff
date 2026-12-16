@@ -1,0 +1,335 @@
+--- f66aa5dd:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
++++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
+@@ -27,6 +27,18 @@
+   실행기가 한다). 실행기 argv = `/usr/bin/python3.11 -I -B <실행기> <precheck|run>` (-B — 저장소 안 pyc 쓰기 0).
+ - `outer_return.json` 은 실행기와 정리가 끝난 **뒤**에 쓴다. 이 파일 자신의 쓰기 · 하네스를 부른 쪽의 반환은 증명하지 않는다.
+ - 시험만 `main(argv, cfg=...)` 으로 경로를 바꾼다 — 명령줄 · 환경 변수로는 바꿀 수 없다 (v3 와 같은 장치 · 운영은 늘 `production()`).
++- (v3 판 · 검토 §188 CE-B2) 조상 링크: 첫 쓰기 전에 '/' 부터 `SP₀` 의 부모까지 있는 조상마다 lstat 으로 링크 아닌 디렉터리인지 보고, 부모의 실제 경로
++  (realpath) = 고정 문자열 · 부모가 저장소 밖 (실제 경로) 인지 본다 — 하나라도 어긋나면 쓰기 0 · rc 2. 출력 폴더는 '/' 부터 한 조각씩
++  `O_NOFOLLOW | O_DIRECTORY` 로 연 부모 fd 기준으로 만든다 (`mkdir(dir_fd=…)` 뒤 `stat(follow_symlinks=False)`) — 확인 뒤 조상이 링크로 바뀌어도
++  따라가지 않는다 (그때는 열기가 실패해 rc 2). run 도 같은 확인 · 같은 열기 뒤 `run/` 만 만든다.
++- (v3 판 · CE-B3) `outer_return.json` 은 실행기 S0 가 precheck 사본을 받아들이는 근거다: mode · rc · argv · cwd · 실행기 sha (시작 때) · 이 하네스 sha ·
++  stdout.log / stderr.log 의 크기 · sha (실행기가 끝나고 로그를 닫은 **뒤** 출력 폴더 fd 기준 `O_NOFOLLOW` 로 다시 읽어 잰다). 로그 · 이 파일은
++  출력 폴더 fd 기준 `O_EXCL | O_NOFOLLOW` 로 만든다.
++- (v3 판 · CE-IF2) 시각의 원점은 하네스 시작 한 번이다 (`t_start`) — 준비 (경로 확인 · 폴더 · sha) 에 쓴 시간은 상한에서 빠지고, 실행기 대기는
++  `Popen` 바로 뒤 다시 잰 남은 몫만 쓴다 (남은 몫이 없으면 실행기를 시작하지 않고 rc 2). `outer_return.json` 의 `t_rel` 에 준비 끝 · 실행기 시작 ·
++  종료 시도 · 실행기 스스로 끝남 · 정리 끝 · 반환 직전 시각 (원점 기준 s) 을 따로 적는다 (`elapsed_s` 도 원점 기준). 남은 자손은 정리의 **모든** 표본에서
++  본 것을 모은다 (`sweep.seen`) — 실행기가 스스로 끝난 뒤 어느 표본에서든 자손을 봤으면 rc 0 이 아니다 (126).
++- (v3 판 · agy CE-N1 ②) `SP₀` · 출력 폴더 · `run/` 을 만들다 OSError 가 나면 traceback 이 아니라 사유 한 줄 · rc 2 로 끝낸다.
+ """
+ from __future__ import annotations
+ 
+@@ -36,12 +48,15 @@
+ import json
+ import os
+ import signal
++import stat
+ import subprocess
+ import sys
+ import time
+ from pathlib import Path
+ 
+ PR_SET_CHILD_SUBREAPER = 36
++DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC          # CE-B2 — 조상을 따라가지 않고 연다
++NEW_FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC   # CE-B3 — 있으면 실패 · 링크 거부
+ 
+ 
+ def production() -> dict:
+@@ -69,13 +84,40 @@
+         return False
+ 
+ 
++def ancestor_problem(parent: Path, repo: Path) -> str | None:
++    """CE-B2 — '/' 부터 부모까지 있는 조상마다 lstat (링크 아닌 디렉터리) · realpath(부모) = 고정 문자열 · 부모가 저장소 밖 (실제 경로). 거부 사유 또는 None."""
++    if not parent.is_absolute():
++        return f"SP₀ 의 부모가 절대 경로가 아니다 — 설정 오류: {parent}"
++    cur = Path("/")
++    for part in parent.parts[1:]:
++        cur = cur / part
++        try:
++            st = os.lstat(cur)
++        except FileNotFoundError:
++            return f"SP₀ 의 부모가 없다 — 만들지 않는다 (다른 경로 fallback 없음): {parent}"
++        except OSError as exc:
++            return f"SP₀ 의 조상을 확인하지 못함 ({exc.strerror}) — 쓰지 않는다: {cur}"
++        if stat.S_ISLNK(st.st_mode):
++            return f"SP₀ 의 조상이 링크다 — 따라가지 않는다 (쓰기 0 · rc 2): {cur}"
++        if not stat.S_ISDIR(st.st_mode):
++            return f"SP₀ 의 조상이 디렉터리가 아니다 — 쓰지 않는다: {cur}"
++    real = os.path.realpath(parent)
++    if real != str(parent):
++        return f"SP₀ 의 부모의 실제 경로가 고정 문자열과 다르다 ({real}) — 쓰지 않는다: {parent}"
++    repo_real = os.path.realpath(repo)
++    if os.path.commonpath([repo_real, real]) == repo_real:
++        return f"SP₀ 의 부모가 저장소 안이다 ({repo_real}) — 쓰지 않는다: {parent}"
++    return None
++
++
+ def refusal(cfg: dict, mode: str) -> str | None:
+-    """첫 쓰기 전 경로 확인 (요청서 §3-2 · §4-3 16) — 거부 사유 (쓰기 0 · rc 2) 또는 None."""
++    """첫 쓰기 전 경로 확인 (요청서 §3-2 · §4-3 16 · CE-B2) — 거부 사유 (쓰기 0 · rc 2) 또는 None."""
+     sp, outer = cfg["sp"], cfg["outer"]
+     if outer.parent != sp:
+         return f"출력 폴더가 SP₀ 바로 아래가 아니다 — 설정 오류: {outer}"
+-    if not sp.parent.is_dir():
+-        return f"SP₀ 의 부모가 없다 — 만들지 않는다 (다른 경로 fallback 없음): {sp.parent}"
++    why = ancestor_problem(sp.parent, cfg["repo"])
++    if why:
++        return why
+     if mode == "precheck":
+         if os.path.lexists(sp):
+             return f"SP₀ 가 이미 있다 — 시작하지 않는다 (다시 만든 경로 문자열만 쓴다 · 있던 것을 쓰지 않는다): {sp}"
+@@ -85,6 +127,72 @@
+     if os.path.lexists(outer / mode):
+         return f"이미 있다 — 시작하지 않는다 (덮어쓰기 · 재시도 없음): {outer / mode}"
+     return None
++
++
++def open_dir(path: Path) -> int:
++    """'/' 부터 한 조각씩 O_NOFOLLOW · O_DIRECTORY 로 연다 (CE-B2 — 확인 뒤 링크로 바뀐 조상을 따라가지 않는다). 실패는 OSError."""
++    fd = os.open("/", DIR_FLAGS)
++    try:
++        for part in path.parts[1:]:
++            nfd = os.open(part, DIR_FLAGS, dir_fd=fd)
++            os.close(fd)
++            fd = nfd
++    except BaseException:
++        os.close(fd)
++        raise
++    return fd
++
++
++def make_out(cfg: dict, mode: str) -> int:
++    """출력 폴더를 확인한 부모의 fd 기준으로 만든다 (CE-B2): precheck = SP₀ · c4env18r_outer · precheck/ (있으면 실패) · run = SP₀ · 출력 폴더를
++    링크를 따라가지 않고 열고 run/ 만. 만든 · 연 것마다 stat(follow_symlinks=False) 로 링크 아닌 디렉터리 · 연 fd 와 같은 정체인지 본다.
++    돌려주는 것 = 출력 폴더의 fd. 실패는 OSError (부른 쪽이 rc 2)."""
++    fds = [open_dir(cfg["sp"].parent)]
++    try:
++        for name, make in ((cfg["sp"].name, mode == "precheck"), (cfg["outer"].name, mode == "precheck"), (mode, True)):
++            if make:
++                os.mkdir(name, 0o777, dir_fd=fds[-1])           # 한 단계만 — 부모는 만들지 않는다 (있으면 실패)
++            st = os.stat(name, dir_fd=fds[-1], follow_symlinks=False)
++            if not stat.S_ISDIR(st.st_mode):
++                raise NotADirectoryError(f"링크 아닌 디렉터리가 아니다: {name}")
++            fd = os.open(name, DIR_FLAGS, dir_fd=fds[-1])
++            fds.append(fd)
++            fst = os.fstat(fd)
++            if (fst.st_dev, fst.st_ino) != (st.st_dev, st.st_ino):
++                raise OSError(f"연 폴더의 정체가 stat 과 다르다: {name}")
++    except BaseException:
++        for fd in fds:
++            os.close(fd)
++        raise
++    for fd in fds[:-1]:
++        os.close(fd)
++    return fds[-1]
++
++
++def read_size_sha(dir_fd: int, name: str) -> dict:
++    """CE-B3 — 실행기가 끝나고 로그를 닫은 뒤, 출력 폴더 fd 기준 O_NOFOLLOW 로 다시 읽어 크기 · sha 를 잰다."""
++    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=dir_fd)
++    try:
++        h, n = hashlib.sha256(), 0
++        while True:
++            b = os.read(fd, 1 << 20)
++            if not b:
++                break
++            h.update(b)
++            n += len(b)
++        return {"bytes": n, "sha256": h.hexdigest()}
++    finally:
++        os.close(fd)
++
++
++def write_new(dir_fd: int, name: str, data: bytes) -> None:
++    fd = os.open(name, NEW_FILE_FLAGS, 0o644, dir_fd=dir_fd)
++    try:
++        view = memoryview(data)
++        while view:
++            view = view[os.write(fd, view):]
++    finally:
++        os.close(fd)
+ 
+ 
+ def proc_stat(pid: int) -> dict | None:
+@@ -149,9 +257,19 @@
+ 
+ 
+ def sweep(me: int, runner: subprocess.Popen, grace: float) -> dict:
+-    """하네스의 자손 전부를 TERM → grace → KILL → grace 로 끝내고 남은 것을 확인한다 (유한 대기)."""
++    """하네스의 자손 전부를 TERM → grace → KILL → grace 로 끝내고 남은 것을 확인한다 (유한 대기).
++    CE-IF2: 첫 표본 (`found`) 만이 아니라 정리의 **모든** 표본에서 본 자손을 (pid, 시작 시각) 으로 모은다 (`seen`) — 첫 표본 뒤에 나타난 자손도
++    '실행기가 끝난 뒤 남은 자손' 판정에 든다."""
+     t = time.monotonic()
+-    found = live_descendants(me)
++    seen: dict = {}
++
++    def look() -> dict:
++        cur = live_descendants(me)
++        for p, e in cur.items():
++            seen.setdefault((p, e["start"]), {"pid": p, "start": e["start"], **{k: e[k] for k in ("ppid", "pgrp", "sid", "state", "comm")}})
++        return cur
++
++    found = look()
+     rec = {"found": [{"pid": p, **{k: e[k] for k in ("ppid", "pgrp", "sid", "state", "comm")}} for p, e in sorted(found.items())],
+            "term_sent": [], "kill_sent": [], "remaining": [], "complete": None}
+     for sig, key in ((signal.SIGTERM, "term_sent"), (signal.SIGKILL, "kill_sent")):
+@@ -160,7 +278,7 @@
+         while True:
+             runner.poll()
+             reap_orphans(me, runner.pid)
+-            cur = live_descendants(me)
++            cur = look()
+             for p, e in cur.items():
+                 if (p, e["start"]) not in sent and signal_exact(p, e["start"], sig):
+                     sent.add((p, e["start"]))
+@@ -168,60 +286,104 @@
+             if not cur or time.monotonic() >= end:
+                 break
+             time.sleep(0.05)
+-        if not live_descendants(me):
++        if not look():
+             break
+     runner.poll()
+     reap_orphans(me, runner.pid)
+-    left = live_descendants(me)
++    left = look()
+     rec["remaining"] = [{"pid": p, "state": e["state"], "comm": e["comm"]} for p, e in sorted(left.items())]
+     rec["complete"] = not left
++    rec["seen"] = [v for _, v in sorted(seen.items())]
+     rec["elapsed_s"] = round(time.monotonic() - t, 3)
+     return rec
+ 
+ 
+ def main(argv=None, cfg=None) -> int:
++    t_start = time.monotonic()                                # CE-IF2 — 시각의 원점 (하네스 시작 한 번 · 준비 시간도 상한 안)
++    start_utc = utc()
+     argv = sys.argv[1:] if argv is None else argv
+     if argv not in (["precheck"], ["run"]):
+         print(__doc__, file=sys.stderr)
+         return 2
+     cfg = cfg or production()
+     mode = argv[0]
++    limit = cfg["limits"][mode]
+     out = cfg["outer"] / mode
+-    why = refusal(cfg, mode)                                  # 재구축 §3-2 · §4-3 16 — 쓰기 전에 (쓰기 0 · rc 2)
++
++    def rel() -> float:
++        return round(time.monotonic() - t_start, 3)
++
++    why = refusal(cfg, mode)                                  # 재구축 §3-2 · §4-3 16 · CE-B2 — 쓰기 전에 (쓰기 0 · rc 2)
+     if why:
+         print(why, file=sys.stderr)
+         return 2
+     if not set_subreaper(True):
+         print("child subreaper 를 둘 수 없다 — 자손 정리를 보장할 수 없어 시작하지 않는다 (Linux 필요)", file=sys.stderr)
+         return 2
+-    try:
+-        if mode == "precheck":
+-            cfg["sp"].mkdir()                                 # 한 단계만 — 부모는 만들지 않는다 (있으면 실패)
+-            cfg["outer"].mkdir()
+-        out.mkdir()
++    out_fd = None
++    try:
++        try:
++            out_fd = make_out(cfg, mode)                      # CE-B2 — 확인한 부모의 fd 기준 · 링크를 따라가지 않음
++        except OSError as exc:                                # agy CE-N1 ② — traceback 이 아니라 통제된 rc 2
++            print(f"출력 폴더를 만들지 못함 ({type(exc).__name__}: {exc}) — 시작하지 않는다 (rc 2 · 다른 경로 fallback 없음): {out}", file=sys.stderr)
++            return 2
+         runner = cfg["repo"] / cfg["runner_rel"]
+         cmd = [cfg["py"], "-I", "-B", str(runner), mode]     # -B: 저장소 안에 pyc 를 쓰지 않는다 (샌드박스 시험이 잡은 것)
+         me = os.getpid()
+-        rec = {"kind": "C4ENV_REBUILD_OUTER_RETURN", "mode": mode, "argv": cmd, "cwd": str(cfg["repo"]), "env_names": sorted(os.environ),
+-               "limit_s": cfg["limits"][mode], "limit_meaning": "종료 시도 시작 시각 (원점 = 하네스 시작) — 그 뒤 정리 예산 · 기록 쓰기",
+-               "grace_s": cfg["grace"], "cleanup_budget_s": 2 * cfg["grace"], "subreaper": True, "harness_sha256": sha(Path(__file__)),
+-               "runner_sha256_at_launch": sha(runner), "sp_made_by_this_call": mode == "precheck", "start_utc": utc()}
+-        t = time.monotonic()
+-        with open(out / "stdout.log", "xb") as fo, open(out / "stderr.log", "xb") as fe:
+-            p = subprocess.Popen(cmd, cwd=str(cfg["repo"]), stdout=fo, stderr=fe, start_new_session=True)
+-            killed = False
++        t_rel = {"prepare_end_rel": None, "runner_start_rel": None, "terminate_attempt_rel": None, "runner_exit_rel": None,
++                 "cleanup_end_rel": None, "return_rel": None}
++        try:
++            rec = {"kind": "C4ENV_REBUILD_OUTER_RETURN", "mode": mode, "argv": cmd, "cwd": str(cfg["repo"]), "env_names": sorted(os.environ),
++                   "limit_s": limit, "limit_meaning": "종료 시도 시작 시각 (원점 = 하네스 시작 · 준비 시간 포함) — 그 뒤 정리 예산 · 기록 쓰기",
++                   "grace_s": cfg["grace"], "cleanup_budget_s": 2 * cfg["grace"], "subreaper": True, "harness_sha256": sha(Path(__file__)),
++                   "runner_sha256_at_launch": sha(runner), "sp_made_by_this_call": mode == "precheck", "start_utc": start_utc,
++                   "t_rel": t_rel, "t_rel_note": "하네스 시작 (원점) 기준 s — return_rel 은 이 파일을 쓰기 바로 전 (이 파일 쓰기 · 반환은 담지 않는다)"}
++            fo = os.open("stdout.log", NEW_FILE_FLAGS, 0o644, dir_fd=out_fd)
++            fe = os.open("stderr.log", NEW_FILE_FLAGS, 0o644, dir_fd=out_fd)
++        except OSError as exc:
++            print(f"준비 실패 ({type(exc).__name__}: {exc}) — 실행기를 시작하지 않는다 (rc 2): {out}", file=sys.stderr)
++            return 2
++        t_rel["prepare_end_rel"] = rel()
++        p, start_error = None, None
++        share = limit - (time.monotonic() - t_start)          # CE-IF2 — 준비에 쓴 시간은 상한에서 빠진다
++        try:
++            if share <= 0:
++                start_error = f"준비가 상한 {limit} s 를 다 씀 ({rel()} s) — 실행기를 시작하지 않음"
++            else:
++                try:
++                    p = subprocess.Popen(cmd, cwd=str(cfg["repo"]), stdout=fo, stderr=fe, start_new_session=True)
++                except OSError as exc:
++                    start_error = f"실행기를 시작하지 못함 ({type(exc).__name__}: {exc})"
++        finally:
++            os.close(fo)
++            os.close(fe)
++        killed, exited_alone, sw = False, False, None
++        if p is not None:
++            t_rel["runner_start_rel"] = rel()
+             try:
+-                p.wait(timeout=cfg["limits"][mode])
++                p.wait(timeout=max(0.0, limit - (time.monotonic() - t_start)))   # CE-IF2 — Popen 바로 뒤 다시 잰 남은 몫만
+             except subprocess.TimeoutExpired:
+                 killed = True
++            else:
++                t_rel["runner_exit_rel"] = rel()
+             exited_alone = not killed
++            t_rel["terminate_attempt_rel"] = rel()            # 정리 (TERM → KILL) 시작 — 상한에서 끊든 스스로 끝났든
+             sw = sweep(me, p, cfg["grace"])
+-        leftover = exited_alone and bool(sw["found"])
+-        rec.update({"end_utc": utc(), "elapsed_s": round(time.monotonic() - t, 3), "rc_runner": p.returncode, "killed_at_limit": killed,
+-                    "runner_reaped": p.returncode is not None, "sweep": sw, "leftover_after_exit": leftover,
+-                    "stdout": {"bytes": (out / "stdout.log").stat().st_size, "sha256": sha(out / "stdout.log")},
+-                    "stderr": {"bytes": (out / "stderr.log").stat().st_size, "sha256": sha(out / "stderr.log")}})
+-        if not sw["complete"] or p.returncode is None:
++            t_rel["cleanup_end_rel"] = rel()
++        leftover = exited_alone and bool(sw and sw["seen"])   # CE-IF2 — 정리의 어느 표본에서든 본 자손
++        logs = {}
++        for name in ("stdout.log", "stderr.log"):
++            try:
++                logs[name] = read_size_sha(out_fd, name)      # CE-B3 — 실행기가 끝나고 로그를 닫은 뒤 다시 읽어 잰다
++            except OSError as exc:
++                logs[name] = {"bytes": None, "sha256": None, "error": f"{type(exc).__name__}: {exc}"}
++        rec.update({"end_utc": utc(), "rc_runner": None if p is None else p.returncode, "killed_at_limit": killed,
++                    "runner_started": p is not None, "runner_start_error": start_error,
++                    "runner_reaped": p is not None and p.returncode is not None, "sweep": sw, "leftover_after_exit": leftover,
++                    "stdout": logs["stdout.log"], "stderr": logs["stderr.log"]})
++        if p is None:
++            rc = 2
++        elif not sw["complete"] or p.returncode is None:
+             rc = 125
+         elif leftover:
+             rc = 126
+@@ -230,12 +392,17 @@
+         else:
+             rc = p.returncode
+         rec["rc"] = rc
+-        with open(out / "outer_return.json", "x", encoding="utf-8") as f:
+-            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+-        print(f"harness {mode}: rc={rc} runner_rc={p.returncode} killed_at_limit={killed} sweep_complete={sw['complete']} "
+-              f"found={len(sw['found'])} elapsed={rec['elapsed_s']}s → {out}", flush=True)
++        t_rel["return_rel"] = rel()
++        rec["elapsed_s"] = t_rel["return_rel"]
++        write_new(out_fd, "outer_return.json", (json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8"))
++        if start_error:
++            print(f"{start_error}: {out}", file=sys.stderr)
++        print(f"harness {mode}: rc={rc} runner_rc={rec['rc_runner']} killed_at_limit={killed} sweep_complete={sw and sw['complete']} "
++              f"found={len(sw['found']) if sw else 0} seen={len(sw['seen']) if sw else 0} elapsed={rec['elapsed_s']}s → {out}", flush=True)
+         return rc
+     finally:
++        if out_fd is not None:
++            os.close(out_fd)
+         set_subreaper(False)
+ 
+ 

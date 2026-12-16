@@ -1,0 +1,112 @@
+selftest_runner.py sha256 eb066f0b680cf1ea782806b7b4afa79569e90ef66195deeb147214e8cbd5e0a3
+sandbox_lib.py sha256 2f3f238a4f3a4b7ae2d8ce91086ec6da24e9914f741e5802feaba23be0ae9e44
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 ad2eb06f2c8b6eb0dedae9691ecf86077ae792481b5d98b788cff658c141ade9
+mutation_proof_runner.py sha256 4414687557c98c51a08e3459802a47bc568f9af0df5c6df03a1f5ff9ca2ef9fa
+runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e · jobs 3 · 변이 146 (이번 50) · 사례 ID 150
+PASS RM0 변이 없음 (대조군) — selftest_runner rc 0 · 150 / 150 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 186.7 s · PASS 아닌 사례 [] · 예외 [] · 192.1 s · 표지 (앞 [] · 뒤 [])
+PASS M01 -B 를 뺌 (하네스 argv · 실행기 확인) — v3 RM1 — selftest_runner rc 1 · 48 / 150 PASS · FAIL 102 · UNREACHED 0 · 예외 0 · 66.1 s · 기대 ['T1a'] → 실행된 FAIL ['T1a'] · UNREACHED [] · 덤으로 잡힘 101 ['R-B1a', 'R-B1b', 'R-B1c', 'R-B1d', 'R-B2c', 'R-B2d', 'R-B2j', 'R-B3a', 'R-B3b', 'R-B3c', 'R-B3d', 'R-B3e'] … · 69.8 s · 표지 (앞 [] · 뒤 [])
+PASS M03 그룹이 아니라 본 자식만 끊음 — RM3 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 161.0 s · 기대 ['T7'] → 실행된 FAIL ['T7'] · UNREACHED [] · 덤으로 잡힘 2 ['T28', 'T8'] · 167.8 s · 표지 (앞 [] · 뒤 [])
+PASS M02 자식 env 에서 CA 변수를 빼지 않음 — RM2 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 188.0 s · 기대 ['T1f'] → 실행된 FAIL ['T1f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.2 s · 표지 (앞 [] · 뒤 [])
+PASS M04 S10 의 뒤 오류가 첫 원인 자리를 차지함 — RM4 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 188.0 s · 기대 ['T9'] → 실행된 FAIL ['T9'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.2 s · 표지 (앞 [] · 뒤 [])
+PASS M05 S10 의 5 s 미만 보호 끔 — RM5 (자리 옮김: commit_e2 의 guard · 게시 몫 10 s 도 함께 꺼짐) — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 187.2 s · 기대 ['T12', 'R-B5a', 'T75a'] → 실행된 FAIL ['R-B5a', 'T12', 'T75a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.0 s · 표지 (앞 [] · 뒤 [])
+PASS M06 precheck 선행 확인 중 존재 검사만 뺌 — RM6 (자리 옮김: read_precheck 의 폴더 없음 가지) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 186.4 s · 기대 ['T2'] → 실행된 FAIL ['T2'] · UNREACHED [] · 덤으로 잡힘 0 [] · 192.2 s · 표지 (앞 [] · 뒤 [])
+PASS M07 승인 블록의 실행기 · 하네스 · 도구 sha 대조 끔 — RM7 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 184.1 s · 기대 ['T4', 'T34'] → 실행된 FAIL ['T34', 'T4'] · UNREACHED [] · 덤으로 잡힘 1 ['T51'] · 188.6 s · 표지 (앞 [] · 뒤 [])
+PASS M08 남은 자식 검사 끔 — RM8 (자리 옮김: 들여쓰기) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 177.1 s · 기대 ['T8'] → 실행된 FAIL ['T8'] · UNREACHED [] · 덤으로 잡힘 0 [] · 183.4 s · 표지 (앞 [] · 뒤 [])
+PASS M09 승인 블록의 요청서 경로 대조 끔 — RM9 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.5 s · 기대 ['T15'] → 실행된 FAIL ['T15'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.3 s · 표지 (앞 [] · 뒤 [])
+PASS M10 하네스 정리가 실행기 하나만 침 — RM10 (자리 옮김: sweep 의 look) — selftest_runner rc 1 · 144 / 150 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 184.8 s · 기대 ['T11', 'T11b', 'T11c'] → 실행된 FAIL ['T11', 'T11b', 'T11c'] · UNREACHED [] · 덤으로 잡힘 3 ['R-IF2b', 'R-N3a', 'T28'] · 189.9 s · 표지 (앞 [] · 뒤 [])
+PASS M11 child subreaper 를 두지 않음 — RM11 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 166.2 s · 기대 ['T11c'] → 실행된 FAIL ['T11c'] · UNREACHED [] · 덤으로 잡힘 1 ['T28'] · 171.3 s · 표지 (앞 [] · 뒤 [])
+PASS M12 실행기가 끝난 뒤 남은 자손을 실행기 rc 로 덮음 — RM12 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 186.0 s · 기대 ['T11c'] → 실행된 FAIL ['T11c'] · UNREACHED [] · 덤으로 잡힘 2 ['R-IF2b', 'T28'] · 191.7 s · 표지 (앞 [] · 뒤 [])
+PASS M13 도입 커밋 블록 ↔ HEAD 블록 본문 대조 끔 — RM13 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 187.6 s · 기대 ['T16'] → 실행된 FAIL ['T16'] · UNREACHED [] · 덤으로 잡힘 0 [] · 194.7 s · 표지 (앞 [] · 뒤 [])
+PASS M14 요청 커밋의 요청서 sha 대조 끔 — RM14 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 189.5 s · 기대 ['T19'] → 실행된 FAIL ['T19'] · UNREACHED [] · 덤으로 잡힘 0 [] · 195.1 s · 표지 (앞 [] · 뒤 [])
+PASS M15 request 가 객체인지 확인을 v2 로 되돌림 — RM15 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 189.0 s · 기대 ['T18'] → 실행된 FAIL ['T18'] · UNREACHED [] · 덤으로 잡힘 0 [] · 194.8 s · 표지 (앞 [] · 뒤 [])
+PASS M15b 블록 JSON 이 객체인지 확인 끔 — RM15b — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 188.5 s · 기대 ['T18b'] → 실행된 FAIL ['T18b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 194.2 s · 표지 (앞 [] · 뒤 [])
+PASS M16 S10 의 보호 경로 작업트리 재대조 끔 — RM16 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 187.8 s · 기대 ['T20'] → 실행된 FAIL ['T20'] · UNREACHED [] · 덤으로 잡힘 1 ['R-N2a'] · 192.9 s · 표지 (앞 [] · 뒤 [])
+PASS M17 커밋 제목 판정에서 run.stopped 를 뺌 — RM17 (자리 옮김: commit_e2) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 187.4 s · 기대 ['T21'] → 실행된 FAIL ['T21'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.0 s · 표지 (앞 [] · 뒤 [])
+PASS M18 11_after_commit 의 stopped · followups 갱신 끔 — RM18 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 186.5 s · 기대 ['T21'] → 실행된 FAIL ['T21'] · UNREACHED [] · 덤으로 잡힘 1 ['T9b'] · 191.1 s · 표지 (앞 [] · 뒤 [])
+PASS M19 커밋 게시 (update-ref) 실패 (가지 = 기대 HEAD) 를 첫 원인으로 올리지 않음 — RM19 (자리 옮김: commit_e2 의 가지 값 판정 · S10-P2b — R-B5c 는 이제 '알 수 없음' 길이라 X67 로) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.2 s · 기대 ['T9b'] → 실행된 FAIL ['T9b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.5 s · 표지 (앞 [] · 뒤 [])
+PASS M20 자식 env 에서 PYTHON* 을 빼지 않음 — RM20 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.9 s · 기대 ['T1f'] → 실행된 FAIL ['T1f'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.8 s · 표지 (앞 [] · 뒤 [])
+PASS M21 비밀값 검사에서 PIP_CERT · 프록시 값을 뺌 — RM21 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.1 s · 기대 ['T23'] → 실행된 FAIL ['T23'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.6 s · 표지 (앞 [] · 뒤 [])
+PASS M22 precheck 의 스테이지 검사 끔 — RM22 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 186.3 s · 기대 ['T25'] → 실행된 FAIL ['T25'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.5 s · 표지 (앞 [] · 뒤 [])
+PASS M23 S10 의 git add 전 스테이지 검사 끔 — RM23 (자리 옮김: commit_e2) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.7 s · 기대 ['T25b'] → 실행된 FAIL ['T25b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.4 s · 표지 (앞 [] · 뒤 [])
+PASS M24 깨진 precheck 기록을 통제된 거부로 바꾸지 않음 — RM24 (자리 옮김: precheck_record_problems) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.8 s · 기대 ['T24'] → 실행된 FAIL ['T24'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.5 s · 표지 (앞 [] · 뒤 [])
+PASS N01 승인 울타리를 11 월 것으로 되돌림 (§3-5 의 2) — selftest_runner rc 1 · 34 / 150 PASS · FAIL 116 · UNREACHED 0 · 예외 0 · 57.0 s · 기대 ['T30', 'T1a'] → 실행된 FAIL ['T1a', 'T30'] · UNREACHED [] · 덤으로 잡힘 114 ['R-B1a', 'R-B1b', 'R-B1c', 'R-B1d', 'R-B2c', 'R-B2d', 'R-B2j', 'R-B3a', 'R-B3b', 'R-B3c', 'R-B3d', 'R-B3e'] … · 60.0 s · 표지 (앞 [] · 뒤 [])
+PASS M25 새 커밋의 변경 집합 대조 끔 — RM25 (자리 옮김: commit_e2 · 게시 전) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.8 s · 기대 ['T26'] → 실행된 FAIL ['T26'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.6 s · 표지 (앞 [] · 뒤 [])
+PASS M27 자식 정리의 KILL 뒤 대기를 timeout 없이 되돌림 — RM27 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 194.5 s · 기대 ['T28'] → 실행된 FAIL ['T28'] · UNREACHED [] · 덤으로 잡힘 0 [] · 199.1 s · 표지 (앞 [] · 뒤 [])
+PASS N02 kind 대조 끔 (§3-5 의 2) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 181.8 s · 기대 ['T32'] → 실행된 FAIL ['T32'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.9 s · 표지 (앞 [] · 뒤 [])
+PASS N03 승인 블록의 고정 도구 칸을 필수에서 뺌 (§3-5 의 2) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 181.9 s · 기대 ['T33'] → 실행된 FAIL ['T33'] · UNREACHED [] · 덤으로 잡힘 1 ['T27'] · 186.5 s · 표지 (앞 [] · 뒤 [])
+PASS N04 승인 블록 ↔ 고정 도구 넷 sha 대조를 뺌 (실행기 · 하네스만 · §3-5 의 2) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 183.2 s · 기대 ['T34'] → 실행된 FAIL ['T34'] · UNREACHED [] · 덤으로 잡힘 1 ['T51'] · 188.2 s · 표지 (앞 [] · 뒤 [])
+PASS N05 하네스: SP₀ 부모 확인을 끄고 부모까지 만듦 (§4-3 16) — 자리 옮김: ancestor_problem 의 없음 가지 · make_out — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 180.5 s · 기대 ['T40'] → 실행된 FAIL ['T40'] · UNREACHED [] · 덤으로 잡힘 0 [] · 186.7 s · 표지 (앞 [] · 뒤 [])
+PASS N06 하네스: SP₀ 있음 확인을 끄고 있던 것을 씀 (§4-3 16) — 자리 옮김: refusal · make_out — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 180.0 s · 기대 ['T41', 'T42'] → 실행된 FAIL ['T41', 'T42'] · UNREACHED [] · 덤으로 잡힘 0 [] · 185.8 s · 표지 (앞 [] · 뒤 [])
+PASS N07 하네스: run 의 출력 폴더 확인을 v3 로 되돌림 (없으면 만듦) — 자리 옮김: refusal · make_out — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 184.7 s · 기대 ['T2a'] → 실행된 FAIL ['T2a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.8 s · 표지 (앞 [] · 뒤 [])
+PASS N08 실행기: SP₀ 안이 하네스 출력 하나뿐인지 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.3 s · 기대 ['T44'] → 실행된 FAIL ['T44'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.2 s · 표지 (앞 [] · 뒤 [])
+PASS N09 실행기: SP₀ 부모 확인 끔 — 자리 옮김: sp_parent_problem 전체 — selftest_runner rc 1 · 146 / 150 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 184.6 s · 기대 ['T45', 'R-B2c', 'R-B2f', 'R-B2h'] → 실행된 FAIL ['R-B2c', 'R-B2f', 'R-B2h', 'T45'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.1 s · 표지 (앞 [] · 뒤 [])
+PASS N10 옵션 장치: S7 · S8 시작 전 Pf sha 대조 끔 (§4-4) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 187.3 s · 기대 ['T50'] → 실행된 FAIL ['T50'] · UNREACHED [] · 덤으로 잡힘 0 [] · 193.5 s · 표지 (앞 [] · 뒤 [])
+PASS N11 옵션 장치: initial_tr_radius planned 대조 끔 (§4-4) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.9 s · 기대 ['T52'] → 실행된 FAIL ['T52'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.3 s · 표지 (앞 [] · 뒤 [])
+PASS N12 옵션 장치: 구현 파일 목록 대조 끔 (§4-4) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 186.4 s · 기대 ['T53'] → 실행된 FAIL ['T53'] · UNREACHED [] · 덤으로 잡힘 0 [] · 191.0 s · 표지 (앞 [] · 뒤 [])
+PASS N13 옵션 장치: 비교용 COBYQA_OPTIONS.json 바이트 sha 대조 끔 (§4-4) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 184.8 s · 기대 ['T54'] → 실행된 FAIL ['T54'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.5 s · 표지 (앞 [] · 뒤 [])
+PASS N14 S9c: 비교용 ↔ 옛 봉인 11 파일 대조 끔 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 184.5 s · 기대 ['T65', 'T66'] → 실행된 FAIL ['T65', 'T66'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.7 s · 표지 (앞 [] · 뒤 [])
+PASS N15 S9a: RECORD 34 ↔ 11 월 원문 바이트 대조 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 184.9 s · 기대 ['T62'] → 실행된 FAIL ['T62'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.2 s · 표지 (앞 [] · 뒤 [])
+PASS N16 D5: RECORD 밖 파일 0 · 0 확인 끔 (11 월처럼 표지만) — 자리 옮김: 정수 0 판정 줄 — selftest_runner rc 1 · 147 / 150 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 185.0 s · 기대 ['T63', 'T64', 'R-N1c'] → 실행된 FAIL ['R-N1c', 'T63', 'T64'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.7 s · 표지 (앞 [] · 뒤 [])
+PASS N17 S8 실패 때 07_probe_diff 를 쓰지 않음 (§4-3 17) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 182.9 s · 기대 ['T60', 'T61'] → 실행된 FAIL ['T60', 'T61'] · UNREACHED [] · 덤으로 잡힘 0 [] · 187.9 s · 표지 (앞 [] · 뒤 [])
+PASS N18 S9d: 게이트 보고 (ok · 대상 8) 대조 끔 (rc 만) — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 182.5 s · 기대 ['T68', 'T69'] → 실행된 FAIL ['T68', 'T69'] · UNREACHED [] · 덤으로 잡힘 0 [] · 187.0 s · 표지 (앞 [] · 뒤 [])
+PASS N19 S10 add 대상을 v3 처럼 넓힘 (E2 + 보호 tree · §3-5 의 4) — 자리 옮김: 격리 index 의 add — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 183.8 s · 기대 ['T20'] → 실행된 FAIL ['T20'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.6 s · 표지 (앞 [] · 뒤 [])
+PASS N20 V3-N2: protected_changed 를 v3 처럼 커밋 뒤에 대입 — 자리 옮김 — selftest_runner rc 1 · 148 / 150 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 185.0 s · 기대 ['R-N2a', 'R-N2d'] → 실행된 FAIL ['R-N2a', 'R-N2d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.0 s · 표지 (앞 [] · 뒤 [])
+PASS N21 V3-N2: precheck · S0 의 git diff --cached rc 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 184.0 s · 기대 ['R-N2b'] → 실행된 FAIL ['R-N2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 189.0 s · 표지 (앞 [] · 뒤 [])
+PASS N22 V3-N2 (같은 꼴): precheck · S0 의 보호 경로 git status rc 확인 끔 — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 185.6 s · 기대 ['R-N2b'] → 실행된 FAIL ['R-N2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 190.5 s · 표지 (앞 [] · 뒤 [])
+PASS N23 V3-N2: S10 의 git add 전 git diff --cached rc 확인 끔 — 자리 옮김: commit_e2 의 step (ok = 모든 rc) — selftest_runner rc 1 · 149 / 150 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 180.5 s · 기대 ['T74'] → 실행된 FAIL ['T74'] · UNREACHED [] · 덤으로 잡힘 0 [] · 184.6 s · 표지 (앞 [] · 뒤 [])
+── 정리 (변이 번호 순) ──
+✔ RM0 변이 없음 (대조군)
+✔ M01 -B 를 뺌 (하네스 argv · 실행기 확인)
+✔ M02 자식 env 에서 CA 변수를 빼지 않음
+✔ M03 그룹이 아니라 본 자식만 끊음
+✔ M04 S10 의 뒤 오류가 첫 원인 자리를 차지함
+✔ M05 S10 의 5 s 미만 보호 끔
+✔ M06 precheck 선행 확인 중 존재 검사만 뺌
+✔ M07 승인 블록의 실행기 · 하네스 · 도구 sha 대조 끔
+✔ M08 남은 자식 검사 끔
+✔ M09 승인 블록의 요청서 경로 대조 끔
+✔ M10 하네스 정리가 실행기 하나만 침
+✔ M11 child subreaper 를 두지 않음
+✔ M12 실행기가 끝난 뒤 남은 자손을 실행기 rc 로 덮음
+✔ M13 도입 커밋 블록 ↔ HEAD 블록 본문 대조 끔
+✔ M14 요청 커밋의 요청서 sha 대조 끔
+✔ M15 request 가 객체인지 확인을 v2 로 되돌림
+✔ M15b 블록 JSON 이 객체인지 확인 끔
+✔ M16 S10 의 보호 경로 작업트리 재대조 끔
+✔ M17 커밋 제목 판정에서 run.stopped 를 뺌
+✔ M18 11_after_commit 의 stopped · followups 갱신 끔
+✔ M19 커밋 게시 (update-ref) 실패 (가지 = 기대 HEAD) 를 첫 원인으로 올리지 않음
+✔ M20 자식 env 에서 PYTHON* 을 빼지 않음
+✔ M21 비밀값 검사에서 PIP_CERT · 프록시 값을 뺌
+✔ M22 precheck 의 스테이지 검사 끔
+✔ M23 S10 의 git add 전 스테이지 검사 끔
+✔ M24 깨진 precheck 기록을 통제된 거부로 바꾸지 않음
+✔ M25 새 커밋의 변경 집합 대조 끔
+✔ M27 자식 정리의 KILL 뒤 대기를 timeout 없이 되돌림
+✔ N01 승인 울타리를 11 월 것으로 되돌림 (§3-5 의 2)
+✔ N02 kind 대조 끔 (§3-5 의 2)
+✔ N03 승인 블록의 고정 도구 칸을 필수에서 뺌 (§3-5 의 2)
+✔ N04 승인 블록 ↔ 고정 도구 넷 sha 대조를 뺌 (실행기 · 하네스만 · §3-5 의 2)
+✔ N05 하네스: SP₀ 부모 확인을 끄고 부모까지 만듦 (§4-3 16)
+✔ N06 하네스: SP₀ 있음 확인을 끄고 있던 것을 씀 (§4-3 16)
+✔ N07 하네스: run 의 출력 폴더 확인을 v3 로 되돌림 (없으면 만듦)
+✔ N08 실행기: SP₀ 안이 하네스 출력 하나뿐인지 확인 끔
+✔ N09 실행기: SP₀ 부모 확인 끔
+✔ N10 옵션 장치: S7 · S8 시작 전 Pf sha 대조 끔 (§4-4)
+✔ N11 옵션 장치: initial_tr_radius planned 대조 끔 (§4-4)
+✔ N12 옵션 장치: 구현 파일 목록 대조 끔 (§4-4)
+✔ N13 옵션 장치: 비교용 COBYQA_OPTIONS.json 바이트 sha 대조 끔 (§4-4)
+✔ N14 S9c: 비교용 ↔ 옛 봉인 11 파일 대조 끔
+✔ N15 S9a: RECORD 34 ↔ 11 월 원문 바이트 대조 끔
+✔ N16 D5: RECORD 밖 파일 0 · 0 확인 끔 (11 월처럼 표지만)
+✔ N17 S8 실패 때 07_probe_diff 를 쓰지 않음 (§4-3 17)
+✔ N18 S9d: 게이트 보고 (ok · 대상 8) 대조 끔 (rc 만)
+✔ N19 S10 add 대상을 v3 처럼 넓힘 (E2 + 보호 tree · §3-5 의 4)
+✔ N20 V3-N2: protected_changed 를 v3 처럼 커밋 뒤에 대입
+✔ N21 V3-N2: precheck · S0 의 git diff --cached rc 확인 끔
+✔ N22 V3-N2 (같은 꼴): precheck · S0 의 보호 경로 git status rc 확인 끔
+✔ N23 V3-N2: S10 의 git add 전 git diff --cached rc 확인 끔
+기대 사례 (변이 × 사례) 66 — 실행된 FAIL 66 · UNREACHED 0 · 그 밖 (PASS · 없음) 0
+덤으로 잡힌 변이 (기대 밖 PASS 아닌 사례가 있는 변이) 11 / 50
+재구축 실행기 · 하네스 변이 증명: 대조군 PASS · 변이 잡힘 50 / 50 · 놓침 [] · 3364.0 s

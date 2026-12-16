@@ -1,0 +1,16 @@
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 eb066f0b680cf1ea782806b7b4afa79569e90ef66195deeb147214e8cbd5e0a3
+sandbox_lib.py sha256 2f3f238a4f3a4b7ae2d8ce91086ec6da24e9914f741e5802feaba23be0ae9e44
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 ad2eb06f2c8b6eb0dedae9691ecf86077ae792481b5d98b788cff658c141ade9
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 150 · --only 2
+FAIL T80a (PC-1) precheck 의 대조 중 예외 (source_sha 의 파일 없음) → 통제된 거부: stdout = JSON 하나 (mode precheck · 이름 붙은 문제 — 예외 이름 · 경로) · rc 2 · stderr 에 Traceback 0 · R · E2 없음 — rc=1 stdout='' stderr_tail="oundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v3_selftest/_tmp/red_pc1_v2_092325/rebuild_selftest_gwxt4q9h/sb/t80a_pc0o2lrb/no_such_source.py'\n"
+FAIL T80b (PC-1 · run) S0 대조 중 같은 예외 → E2 소유 전 rc 2 (STOP.json · S10 · 커밋 0 · R · E2 없음) · stderr 의 rc 2 줄에 원인 (예외 이름 · 경로) — rc=2 line=[] stderr_tail='_rebuild_run.py", line 208, in sha_file\n    with open(p, "rb") as f:\n         ^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \'/tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v3_selftest/_tmp/red_pc1_v2_092325/rebuild_selftest_gwxt4q9h/sb/t80b_cf2tnujp/no_such_source.py\'\n'
+0 / 2 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 0.8 s

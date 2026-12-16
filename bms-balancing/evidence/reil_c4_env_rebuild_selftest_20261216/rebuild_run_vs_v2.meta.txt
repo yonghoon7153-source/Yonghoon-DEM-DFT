@@ -1,0 +1,9 @@
+kind: 재구축 실행기 v2 (요청 커밋 f66aa5dd 의 git 객체 · 8f8262b7…) 대비 이 세대 (작업트리 · 미커밋 · 원장 §188 · §189) — 검토용
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "f66aa5dd:bms-balancing/scripts/reil_c4_env_rebuild_run.py", "작업트리:bms-balancing/scripts/reil_c4_env_rebuild_run.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/make_diffs.py /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v3_selftest
+utc: 2026-12-16T09:30:14Z
+in_a: git --no-optional-locks show f66aa5dd28cc65ffd2f33aa764bcca3f01771bf9:bms-balancing/scripts/reil_c4_env_rebuild_run.py · sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5 · 69412 B · 954 줄
+in_b: bms-balancing/scripts/reil_c4_env_rebuild_run.py (작업트리) · sha256 81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3 · 116307 B · 1583 줄
+out_sha256: e76e035e9315f7520c91726a2d1bde1ff553260439bbdff6b5310ad82be4ffb2
+out_bytes: 99880 · 1355 줄 (+ 로 시작 827 · - 로 시작 198 — 머리 두 줄 포함)

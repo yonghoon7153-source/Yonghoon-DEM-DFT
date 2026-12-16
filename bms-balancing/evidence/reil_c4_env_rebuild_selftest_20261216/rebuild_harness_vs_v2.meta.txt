@@ -1,0 +1,9 @@
+kind: 재구축 하네스 v2 (요청 커밋 f66aa5dd 의 git 객체 · 19c3e752…) 대비 이 세대 (작업트리 · 미커밋 · 원장 §188 · §189) — 검토용
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "f66aa5dd:bms-balancing/scripts/reil_c4_env_rebuild_harness.py", "작업트리:bms-balancing/scripts/reil_c4_env_rebuild_harness.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/make_diffs.py /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v3_selftest
+utc: 2026-12-16T09:30:14Z
+in_a: git --no-optional-locks show f66aa5dd28cc65ffd2f33aa764bcca3f01771bf9:bms-balancing/scripts/reil_c4_env_rebuild_harness.py · sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8 · 13951 B · 243 줄
+in_b: bms-balancing/scripts/reil_c4_env_rebuild_harness.py (작업트리) · sha256 55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e · 23819 B · 410 줄
+out_sha256: 47be128aee9fcd7aafb7c32c4ed58e3847914c9ea71051982709121bdac63acf
+out_bytes: 19396 · 335 줄 (+ 로 시작 201 · - 로 시작 34 — 머리 두 줄 포함)
