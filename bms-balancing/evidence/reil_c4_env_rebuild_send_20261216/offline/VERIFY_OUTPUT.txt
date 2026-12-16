@@ -1,0 +1,48 @@
+# 0) 해석기 (주 세션 · 2026-12-16 · 저장소 밖 새 빈 폴더에서 · 빌더는 git 객체를 읽기만)
+$ command -v python3 ; python3 --version
+/usr/local/bin/python3
+Python 3.13.18
+
+# 1) 다시 만들기 (같은 설정 · 같은 대상 커밋 → 같은 바이트여야 한다)
+$ python3 -I build_offline_generic.py CONFIG.json REIL-C4ENV-REBUILD-v3_offline_b447eb7.zip
+zip 1943049 f4341e64b5fd81bec82abb29c963edba9b0d4f78f9d58840c52b1d06def6a8e2 · files 318 · trees 23 · raw bytes 5265103
+$ python3 -I build_offline_generic.py CONFIG.json REBUILT.zip
+zip 1943049 f4341e64b5fd81bec82abb29c963edba9b0d4f78f9d58840c52b1d06def6a8e2 · files 318 · trees 23 · raw bytes 5265103
+rc=0
+REBUILT == 발송 ZIP: 같음
+
+# 2) 검토자 절차 (README 확인 1–4 · 새 빈 폴더 · 저장소 밖)
+$ python3 -I verify_offline.py REIL-C4ENV-REBUILD-v3_offline_b447eb7.zip WORKDIR
+1 commit ok b447eb7e9afb394f672f0fb4dc238a246459e83a
+2 trees ok 23
+3 files ok 318
+4 chains ok
+4' ls-tree root lines 43
+package 1943049 f4341e64b5fd81bec82abb29c963edba9b0d4f78f9d58840c52b1d06def6a8e2
+rc=0
+
+# 3) 보호 tree 해시 (실행기 plan 의 19 개) 를 자료의 트리 원본만으로 대조
+$ python3 -I check_protected_trees.py WORKDIR/unz files/bms-balancing/scripts/reil_c4_env_rebuild_run.py
+ok bms-balancing/reil_c6_rebuild_20261013 f4384bb265cc
+ok bms-balancing/evidence/reil_c4_env_20261013 df74b0e340c2
+ok bms-balancing/evidence/reil_c4_env_20261013_outer_return 3e6808af5c90
+ok bms-balancing/evidence/reil_c4_env_compare_selftest_20261013 e8dbb40efd11
+ok bms-balancing/reil_c6_20261005 3ec46373da36
+ok bms-balancing/reil_c6_rebuild_20261006 b55f3a439e23
+ok bms-balancing/evidence/reil_p0_20261006 82a74d69c3f3
+ok bms-balancing/evidence/reil_c6_n1_20261006 fdd12a5f30dc
+ok bms-balancing/evidence/reil_c5_impl_20261006 cfea813242c2
+ok bms-balancing/evidence/reil_c5_pilot_20261006 514e4dcd284f
+ok bms-balancing/evidence/reil_c5_pilot_20261006_wrapper 6238fff9ff7b
+ok bms-balancing/evidence/reil_c4_env_reseal_pre_20261124 1e759c6a5d0e
+ok bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124 6cedd7828d7a
+ok bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124 6b29febe0afa
+ok bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130 dfa1a21a6b1d
+ok bms-balancing/evidence/reil_c4a_20261208 a0e845ce6213
+ok bms-balancing/reil_c6_rebuild_20261124 26ddf79ad449
+ok bms-balancing/evidence/reil_c4_env_20261124 c3360890de50
+ok bms-balancing/evidence/reil_c4_env_20261124_after a549bace0d81
+보호 tree 19 / 19 대조됨 · NG 0
+rc=0
+
+# 4) 자료 안 (주 세션 · 읽기만): 이 세대 근거 폴더 75 / 75 · 요청서 v3 sha256 c4581723… · 제외 대상 (util · 실자료 · reviews/) 0 · ZIP 안의 MANIFEST.json · README_OFFLINE.md · TREES.txt = 이 폴더의 같은 이름 파일
