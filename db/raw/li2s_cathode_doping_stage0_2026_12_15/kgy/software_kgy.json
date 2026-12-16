@@ -1,0 +1,10 @@
+{
+ "fairchem": "2.21.0",
+ "ase": "3.29.0",
+ "pymatgen": "2026.5.4",
+ "qe": "7.4.1",
+ "uma_checkpoint": {
+  "file": ".cache/fairchem/models--facebook--UMA/snapshots/be2896459a03fcde05e20d2fcefd11f450601fce/checkpoints/uma-s-1p1.pt",
+  "sha256": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a"
+ }
+}

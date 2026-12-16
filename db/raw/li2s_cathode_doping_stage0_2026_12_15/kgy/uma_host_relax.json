@@ -1,0 +1,68 @@
+{
+ "what": "UMA Li2S host relax (block B) - 10-09 DFT cell, FrechetCellFilter + FIRE (li2s_screen.uma_relax)",
+ "date": "2026-12-16 14:11:38",
+ "device": "NVIDIA GeForce RTX 3090",
+ "start": {
+  "source": "db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out",
+  "V_prim_A3": 46.4243703879014
+ },
+ "relax": {
+  "energy": {
+   "status": "ok",
+   "value": -12.00134800464555,
+   "unit": "eV/cell"
+  },
+  "stress_GPa": [
+   [
+    0.149907501848169,
+    5.5680969077378944e-06,
+    3.437345075123338e-06
+   ],
+   [
+    5.5680969077378944e-06,
+    0.1498904335050874,
+    4.067802068318289e-06
+   ],
+   [
+    3.437345075123338e-06,
+    4.067802068318289e-06,
+    0.14992033454162704
+   ]
+  ],
+  "fmax_final": 0.014480212009656959,
+  "n_steps": 0,
+  "converged": true,
+  "volume_A3": 46.4243703879014,
+  "P_GPa": -0.14990608996496113
+ },
+ "cell_A": [
+  [
+   3.493689521,
+   5.39e-07,
+   2.01708335
+  ],
+  [
+   1.164563011,
+   3.293881765,
+   2.01708335
+  ],
+  [
+   -4e-09,
+   -2e-09,
+   4.034165701
+  ]
+ ],
+ "V_host_A3": 46.4243703879014,
+ "a_conv_A": 5.705171069662363,
+ "fcc_check": "ok",
+ "b0_preview": {
+  "status": "ok",
+  "B0_GPa": 40.74292782627734,
+  "V0_A3": 46.25280330859563
+ },
+ "checkpoint": {
+  "file": ".cache/fairchem/models--facebook--UMA/snapshots/be2896459a03fcde05e20d2fcefd11f450601fce/checkpoints/uma-s-1p1.pt",
+  "sha256": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+  "loaded_by": "fairchem get_predict_unit -> hf_hub_download (HF_HUB_OFFLINE=1)"
+ }
+}
