@@ -448,7 +448,15 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     r99 = rel_root / "run_99_20261216_143500"
     for d, rid, tag, score in ((r98, 98, "run98_20261216141000", 0), (r99, 99, "run99_20261216143500", 1)):
         (d / "details").mkdir(parents=True)
-        (d / "snapshot.json").write_text(json.dumps({"meta": {"release_tag": tag, "run_id": rid, "as_of_date": "2026-12-16", "analyzed_count": 1}}), encoding="utf-8")
+        (d / "snapshot.json").write_text(
+            json.dumps({
+                "meta": {"release_tag": tag, "run_id": rid, "as_of_date": "2026-12-16", "analyzed_count": 1, "market_counts": {}},
+                "macro": {"updated_at": "", "indices": [], "breadth": {}},
+                "sectors": [],
+                "tabs": {"top30": [], "top100": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+            }),
+            encoding="utf-8",
+        )
         (d / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "as_of_date": "2026-12-16", "count": 1, "items": [{"code": "009310", "rebound_score": score}]}), encoding="utf-8")
         (d / "details" / "00.json").write_text(json.dumps({"009310": {"code": "009310", "release_tag": tag, "rebound_score": score}}), encoding="utf-8")
         _write_rel_manifest(d, rid)
@@ -528,7 +536,12 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
 
     # Valid matched run_105 snapshot with valid manifest MUST return HTTP 200
     (r105 / "snapshot.json").write_text(
-        json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}),
+        json.dumps({
+            "meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000", "market_counts": {}},
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {"top30": [], "top100": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+        }),
         encoding="utf-8",
     )
     _write_rel_manifest(r105, 105)
@@ -2108,12 +2121,12 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
     except ValueError:
         pass
 
-    # (4b) R21 P1-02: Total staging wipe for run 115 while DB active is 114 MUST fail closed AND preserve .release_promoting & backup!
+    # (4b) R21/R22 P1-02: Failed DB commit already preserved .latest_backup_115 & .release_promoting;
+    # total staging wipe for run 115 while DB active is 114 MUST fail closed AND keep both intact!
+    assert (d4 / ".latest_backup_115").is_dir() and (d4 / ".release_promoting").exists()
     with db.get_conn(tdb4) as conn:
         conn.execute("DELETE FROM ranking_versions WHERE run_id = 115")
         conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = 115")
-    shutil.copytree(r4_114, d4 / ".latest_backup_115")
-    (d4 / ".release_promoting").write_text(json.dumps({"run_id": 115, "release_dir": r4_115.name}), encoding="utf-8")
     res_wipe = db.reconcile_runtime_state(db_path=tdb4, data_dir=d4, latest_dir=lat4, hold_lock=True)
     assert res_wipe == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
     assert (d4 / ".release_promoting").exists() and (d4 / ".latest_backup_115").is_dir()
@@ -2168,3 +2181,310 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
         assert json.loads((lat5 / "release.json").read_text(encoding="utf-8"))["run_id"] == 113
         _assert_all_77_ok(client, 113, "run113_20261216194700")
         assert F.build_dist().exists()
+
+
+def test_codex63_r22_hardening_all_p0_p1_p2(tmp_path, monkeypatch):
+    """gpt-6.3-astra R22 전 항목(P0-01~02, P1-01~05, P2-01~02) 회귀 검증:
+    1) P0-01: tabs 삭제 / top30 삭제 / macro=null 후 68해시 재계산 백업 거부 및 정상 예비 백업 복원.
+    2) P1-01: commit_release_rankings BEGIN IMMEDIATE 쓰기 트랜잭션 선점 + expected_tabs 필수화.
+    3) P1-02: DB OperationalError 지속 시 .release_promoting/.latest_backup/.uncommitted 보존.
+    4) P1-03: daily_rankings 소수점 종가(382000.5) 및 종목명 위조(현대모비스→삼성전자) 자동 탐지·복구.
+    5) P1-05: releases/ iterdir()·snapshot stat() PermissionError→503, 홈/팔레트/명시적 상세 snapshot 1회 읽기, 색인 TOCTOU 차단.
+    6) P2-01/P2-02: watch_refresh_sensor -DryRun 시 git fetch 차단, 클라이언트 isValidStocksPayload count 필수 검증."""
+    import hashlib
+    import json
+    import shutil
+    import sqlite3
+    import subprocess
+    from pathlib import Path
+
+    from krx_desk import analyzer, db, run_daily
+    import content as C
+    import freeze as F
+
+    bkt = analyzer.detail_bucket("012330")
+    bkt2 = analyzer.detail_bucket("000660")
+
+    def _mk_rel(rdir: Path, rid: int, tag: str, as_of: str, px: int):
+        rdir.mkdir(parents=True, exist_ok=True)
+        (rdir / "details").mkdir(exist_ok=True)
+        row1 = {
+            "code": "012330", "rank": 1, "name": "현대모비스", "market": "KOSPI", "sector": "자동차·모빌리티",
+            "close": px, "change_1d": 1.0, "ret_1w": 2.0, "dd_1y": -25.0, "dd_1m": -2.0, "dd_5y": -35.0,
+            "fin_score": 4, "rebound_score": 5, "is_confirmed": True, "is_surge": False,
+        }
+        row2 = {
+            "code": "000660", "rank": 2, "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체",
+            "close": px + 5000, "change_1d": 1.0, "ret_1w": 2.0, "dd_1y": -20.0, "dd_1m": -1.5, "dd_5y": -30.0,
+            "fin_score": 4, "rebound_score": 5, "is_confirmed": True, "is_surge": False,
+        }
+        sn = {
+            "meta": {
+                "run_id": rid, "as_of_date": as_of, "generated_at": f"{as_of} 20:00",
+                "quotes_updated_at": f"{as_of} 15:46", "release_tag": tag,
+                "analyzed_count": 2, "corp_liquid_count": 2, "is_intraday_snapshot": False,
+                "market_counts": {"KOSPI": 2},
+                "confirmed_5_5_count": 2, "fin_and_rebound_count": 2, "surge_warn_count": 0,
+                "weekly_surge_threshold": 15.0, "weekly_surge_count": 0,
+            },
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {
+                "top30": [row1, row2], "top100": [row1, row2],
+                "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": [],
+            },
+        }
+        (rdir / "snapshot.json").write_text(json.dumps(sn, ensure_ascii=False), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(
+            json.dumps({
+                "as_of_date": as_of, "release_tag": tag, "count": 2,
+                "items": [
+                    {"code": "012330", "name": "현대모비스", "market": "KOSPI", "sector": "자동차·모빌리티", "as_of": as_of, "close": px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5},
+                    {"code": "000660", "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체", "as_of": as_of, "close": px + 5000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5},
+                ],
+            }, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        d1 = {"code": "012330", "name": "현대모비스", "market": "KOSPI", "sector": "자동차·모빌리티", "release_tag": tag, "as_of": as_of, "close": px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5, "chart": []}
+        d2 = {"code": "000660", "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체", "release_tag": tag, "as_of": as_of, "close": px + 5000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5, "chart": []}
+        (rdir / "featured_details.json").write_text(json.dumps({"012330": d1, "000660": d2}, ensure_ascii=False), encoding="utf-8")
+        (rdir / "briefing.json").write_text(
+            json.dumps({"date": as_of, "generated_at": f"{as_of} 09:00", "market_line": "테스트", "hot_topics": [], "news": [], "youtube": []}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        for bi in range(64):
+            bk = f"{bi:02d}"
+            mp = {}
+            if bk == bkt:
+                mp["012330"] = d1
+            if bk == bkt2:
+                mp["000660"] = d2
+            (rdir / "details" / f"{bk}.json").write_text(json.dumps(mp, ensure_ascii=False), encoding="utf-8")
+        return sn
+
+    def _rehash_68(rdir: Path):
+        rel = json.loads((rdir / "release.json").read_text(encoding="utf-8"))
+        for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
+            rel["checksums"][fn] = hashlib.sha256((rdir / fn).read_bytes()).hexdigest()
+        for bi in range(64):
+            bn = f"{bi:02d}.json"
+            rel["shard_checksums"][bn] = hashlib.sha256((rdir / "details" / bn).read_bytes()).hexdigest()
+        (rdir / "release.json").write_text(json.dumps(rel, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    client = web_app.app.test_client()
+
+    # ── 1) P0-01: Priority backup with tabs deleted / top30 deleted / macro=null (even after 68-hash recompute!) MUST be rejected ──
+    for kind in ("del_tabs", "del_top30", "null_macro"):
+        d1 = tmp_path / f"p001_{kind}"
+        lat1 = d1 / "latest"
+        tdb1 = tmp_path / f"p001_{kind}.db"
+        db.init_db(tdb1)
+        r116 = d1 / "releases" / "run_116_20261216_210000"
+        sn116 = _mk_rel(r116, 116, "run116_20261216210000", "2026-12-16", 381000)
+        run_daily._promote_release(r116, lat1, run_id=116, as_of_date="2026-12-16", snapshot=sn116, db_path=tdb1)
+        r117 = d1 / "releases" / "run_117_20261216_213850"
+        sn117 = _mk_rel(r117, 117, "run117_20261216213850", "2026-12-16", 382000)
+        run_daily._promote_release(r117, lat1, run_id=117, as_of_date="2026-12-16", snapshot=sn117, db_path=tdb1)
+
+        (d1 / "current_release.json").unlink()
+        b_bad = d1 / ".latest_backup_118"
+        shutil.move(str(lat1), str(b_bad))
+        sobj = json.loads((b_bad / "snapshot.json").read_text(encoding="utf-8"))
+        if kind == "del_tabs":
+            del sobj["tabs"]
+        elif kind == "del_top30":
+            del sobj["tabs"]["top30"]
+        else:
+            sobj["macro"] = None
+        (b_bad / "snapshot.json").write_text(json.dumps(sobj, ensure_ascii=False), encoding="utf-8")
+        _rehash_68(b_bad)
+        shutil.copytree(r116, d1 / ".latest_backup_117")
+        shutil.rmtree(d1 / "releases")
+        (d1 / ".release_promoting").write_text(json.dumps({"run_id": 118, "release_dir": "run_118_x"}), encoding="utf-8")
+
+        monkeypatch.setattr(C, "DATA_DIR", d1)
+        monkeypatch.setattr(C, "LATEST_DIR", lat1)
+        monkeypatch.setattr(web_app, "DB_PATH", tdb1)
+        monkeypatch.setattr(F, "STAGING", d1 / "dist_st")
+        monkeypatch.setattr(F, "DIST", d1 / "dist_out")
+
+        res = db.reconcile_runtime_state(db_path=tdb1, data_dir=d1, latest_dir=lat1, hold_lock=True)
+        assert res["mirror_repaired"] is True and res["markers_cleaned"] is True
+        assert json.loads((lat1 / "release.json").read_text(encoding="utf-8"))["run_id"] == 116
+        assert client.get("/").status_code == 200
+        assert client.get("/screener").status_code == 200
+        assert F.build_dist().exists()
+
+    # ── 2) P1-01 + P1-02 + P1-03: BEGIN IMMEDIATE atomicity, persistent OperationalError preservation, float/name tamper self-heal ──
+    d2 = tmp_path / "p1_db"
+    lat2 = d2 / "latest"
+    tdb2 = tmp_path / "p1_db.db"
+    db.init_db(tdb2)
+    r2_116 = d2 / "releases" / "run_116_20261216_210000"
+    sn2_116 = _mk_rel(r2_116, 116, "run116_20261216210000", "2026-12-16", 381000)
+    run_daily._promote_release(r2_116, lat2, run_id=116, as_of_date="2026-12-16", snapshot=sn2_116, db_path=tdb2)
+
+    # P1-01(a): Direct commit without expected_tabs or matching release_dir MUST fail!
+    db.stage_release_rankings(117, "2026-12-16", {"top30": sn2_116["tabs"]["top30"], "top100": sn2_116["tabs"]["top100"]}, db_path=tdb2)
+    try:
+        db.commit_release_rankings(117, "2026-12-16", db_path=tdb2)
+        assert False, "Expected ValueError when expected_tabs and release_dir are both omitted!"
+    except ValueError:
+        pass
+
+    # P1-01(b): BEGIN IMMEDIATE locks out a second concurrent SQLite connection during commit_release_rankings!
+    orig_verify_rows = db._verify_ranking_rows_match_snapshot
+    concurrent_blocked = {"locked": False, "in_tx": False}
+
+    def _probe_concurrent(rows_by_tab, snap_tabs):
+        # Verify a second connection CANNOT write while commit_release_rankings holds BEGIN IMMEDIATE!
+        c2 = sqlite3.connect(tdb2, timeout=0.05)
+        try:
+            c2.execute("UPDATE ranking_versions SET close = close + 1 WHERE run_id = 117 AND tab = 'top30' AND rank_pos = 1")
+            c2.commit()
+        except sqlite3.OperationalError:
+            concurrent_blocked["locked"] = True
+        finally:
+            c2.close()
+        return orig_verify_rows(rows_by_tab, snap_tabs)
+
+    monkeypatch.setattr(db, "_verify_ranking_rows_match_snapshot", _probe_concurrent)
+    db.commit_release_rankings(117, "2026-12-16", release_dir="", db_path=tdb2, expected_tabs=sn2_116["tabs"])
+    monkeypatch.setattr(db, "_verify_ranking_rows_match_snapshot", orig_verify_rows)
+    assert concurrent_blocked["locked"] is True, "BEGIN IMMEDIATE did not lock out concurrent writer!"
+    with db.get_conn(tdb2) as conn:
+        assert conn.execute("SELECT close FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1").fetchone()[0] == 381000
+
+    # P1-02: Persistent SQLite OperationalError during Phase 3 & reconcile MUST preserve backup, .release_promoting, .uncommitted!
+    r2_118 = d2 / "releases" / "run_118_20261216_220000"
+    sn2_118 = _mk_rel(r2_118, 118, "run118_20261216220000", "2026-12-16", 382000)
+    orig_commit = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(sqlite3.OperationalError("database is locked")))
+    try:
+        run_daily._promote_release(r2_118, lat2, run_id=118, as_of_date="2026-12-16", snapshot=sn2_118, db_path=tdb2)
+        assert False
+    except sqlite3.OperationalError:
+        pass
+    assert (d2 / ".release_promoting").exists()
+    assert (d2 / ".latest_backup_118").is_dir()
+    assert (r2_118 / ".uncommitted").exists()
+    res_operr = db.reconcile_runtime_state(db_path=tdb2, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_operr == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
+    assert (d2 / ".release_promoting").exists()
+    assert (d2 / ".latest_backup_118").is_dir()
+    assert (r2_118 / ".uncommitted").exists()
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+
+    # Once DB recovers, reconcile converges cleanly to 118!
+    res_ok = db.reconcile_runtime_state(db_path=tdb2, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_ok["reconciled_run_id"] == 118 and res_ok["markers_cleaned"] is True
+    assert not (d2 / ".release_promoting").exists()
+
+    # P1-03: Float close 382000.5 and forged name '삼성전자' in daily_rankings MUST be detected & self-healed!
+    with db.get_conn(tdb2) as conn:
+        conn.execute("UPDATE daily_rankings SET close = 382000.5 WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1")
+    assert db.reconcile_active_release(db_path=tdb2, data_dir=d2) == 118
+    with db.get_conn(tdb2) as conn:
+        cl_healed = conn.execute("SELECT close FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1").fetchone()[0]
+        assert type(cl_healed) is int and cl_healed == 382000
+
+    with db.get_conn(tdb2) as conn:
+        conn.execute("UPDATE daily_rankings SET name = '삼성전자' WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1")
+    assert db.reconcile_active_release(db_path=tdb2, data_dir=d2) == 118
+    with db.get_conn(tdb2) as conn:
+        nm_healed = conn.execute("SELECT name FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1").fetchone()[0]
+        assert nm_healed == "현대모비스"
+
+    # ── 3) P1-05: Single-read per request (/ , /api/palette.json, /api/stock/<code>?r=) + PermissionError -> 503 + TOCTOU-proof index ──
+    monkeypatch.setattr(C, "DATA_DIR", d2)
+    monkeypatch.setattr(C, "LATEST_DIR", lat2)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb2)
+
+    orig_read_bytes = Path.read_bytes
+    snap_reads = {"n": 0}
+
+    def _counting_read_bytes(self: Path):
+        if self.name == "snapshot.json":
+            snap_reads["n"] += 1
+        return orig_read_bytes(self)
+
+    monkeypatch.setattr(Path, "read_bytes", _counting_read_bytes)
+    for url in ("/", "/api/palette.json", "/api/stock/012330?r=run118_20261216220000"):
+        snap_reads["n"] = 0
+        resp = client.get(url)
+        assert resp.status_code == 200, f"{url} -> {resp.status_code}"
+        assert snap_reads["n"] == 1, f"{url} read snapshot.json {snap_reads['n']} times (expected 1)!"
+
+    # Second-read failure injection on `/` cannot happen because snapshot.json is read only ONCE (and response shows 2 stocks, NEVER 0)!
+    snap_reads["n"] = 0
+    r_home = client.get("/")
+    assert r_home.status_code == 200 and "분석 2종목" in r_home.get_data(as_text=True)
+
+    # releases/ iterdir() PermissionError -> HTTP 503 (NOT 500)!
+    orig_iterdir = Path.iterdir
+
+    def _perm_iterdir(self: Path):
+        if self.name == "releases":
+            raise PermissionError("denied releases iterdir")
+        return orig_iterdir(self)
+
+    monkeypatch.setattr(Path, "iterdir", _perm_iterdir)
+    assert client.get("/api/stocks.json?r=run118_20261216220000").status_code == 503
+    monkeypatch.setattr(Path, "iterdir", orig_iterdir)
+
+    # snapshot.json / release.json stat() PermissionError -> NEVER HTTP 500 (503 when stat blocks, or 200 if bypassed via direct read_bytes)!
+    orig_stat = Path.stat
+
+    def _perm_stat(self: Path, *args, **kwargs):
+        if self.name in ("snapshot.json", "release.json"):
+            raise PermissionError("denied stat")
+        return orig_stat(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "stat", _perm_stat)
+    assert client.get("/api/snapshot.json").status_code == 503
+    assert client.get("/").status_code == 503
+    assert client.get("/api/stocks.json?r=run118_20261216220000").status_code == 503
+    monkeypatch.setattr(Path, "stat", orig_stat)
+
+    # TOCTOU proof on stocks_index.json: mutating file on disk AFTER read_bytes() returns CANNOT affect parsed JSON!
+    idx_path = r2_118 / "stocks_index.json"
+    orig_idx_bytes = idx_path.read_bytes()
+
+    def _toctou_read_bytes(self: Path):
+        data = orig_read_bytes(self)
+        if self.name == "stocks_index.json":
+            mut = json.loads(data.decode("utf-8"))
+            mut["items"][0]["close"] = 999999
+            self.write_text(json.dumps(mut, ensure_ascii=False), encoding="utf-8")
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", _toctou_read_bytes)
+    r_idx = client.get("/api/stocks.json")
+    monkeypatch.setattr(Path, "read_bytes", orig_read_bytes)
+    idx_path.write_bytes(orig_idx_bytes)
+    assert r_idx.status_code == 200
+    assert r_idx.get_json()["items"][0]["close"] == 382000
+
+    # ── 4) P2-01 & P2-02: watch_refresh_sensor -DryRun skips git fetch, app.js rejects missing count ──
+    watcher_src = (Path(__file__).resolve().parent.parent / "scripts" / "watch_refresh_sensor.ps1").read_text(encoding="utf-8")
+    assert "if ($DryRun) { return $false }" in watcher_src
+
+    node_bin = shutil.which("node")
+    if node_bin:
+        app_js_path = Path(__file__).resolve().parent.parent / "webapp" / "static" / "js" / "app.js"
+        js_probe = (
+            "const fs = require('fs');\n"
+            f"const src = fs.readFileSync({json.dumps(str(app_js_path))}, 'utf8');\n"
+            "const m1 = src.match(/function isStrictReleaseTag\\([\\s\\S]*?\\n  \\}/)[0];\n"
+            "const m2 = src.match(/function isPayloadTagCompatible\\([\\s\\S]*?\\n  \\}/)[0];\n"
+            "const m3 = src.match(/function isValidStocksPayload\\([\\s\\S]*?\\n  \\}/)[0];\n"
+            "const fn = new Function(m1 + '\\n' + m2 + '\\n' + m3 + '\\nreturn isValidStocksPayload;')();\n"
+            "const snap = { meta: { analyzed_count: 1, as_of_date: '2026-12-16', release_tag: 'run118_1' } };\n"
+            "const good = { release_tag: 'run118_1', as_of_date: '2026-12-16', count: 1, items: [{ code: '012330' }] };\n"
+            "const noCount = { release_tag: 'run118_1', as_of_date: '2026-12-16', items: [{ code: '012330' }] };\n"
+            "if (fn(good, snap, 'run118_1') !== true) process.exit(2);\n"
+            "if (fn(noCount, snap, 'run118_1') !== false) process.exit(3);\n"
+            "console.log('P2_02_OK');\n"
+        )
+        res_node = subprocess.run([node_bin, "-e", js_probe], capture_output=True, text=True, timeout=15, check=False)
+        assert res_node.returncode == 0 and "P2_02_OK" in res_node.stdout, res_node.stderr

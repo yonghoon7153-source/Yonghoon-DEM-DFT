@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from flask import Flask, Response, abort, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, abort, g, jsonify, render_template, request, send_from_directory
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -233,13 +233,16 @@ def _og_image_version() -> str:
 
 @app.context_processor
 def _inject():
-    snap = C.load_snapshot()
+    snap = getattr(g, "_page_snapshot", None)
+    if snap is None:
+        snap = C.load_snapshot()
     next_run = None
     if _scheduler is not None:
         job = _scheduler.get_job("daily_krx_0900")
         if job and job.next_run_time:
             next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
-    meta = snap.get("meta", {})
+    meta = snap.get("meta") if isinstance(snap.get("meta"), dict) else {}
+    macro_obj = snap.get("macro") if isinstance(snap.get("macro"), dict) else {}
     og_v = _og_image_version()
     req_path = request.path or "/"
     og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
@@ -248,7 +251,7 @@ def _inject():
     return {
         "asset_version": _asset_version(),
         "nav": C.NAV_ITEMS,
-        "macro_indices": snap.get("macro", {}).get("indices", []),
+        "macro_indices": macro_obj.get("indices", []),
         "meta": meta,
         "schedule_text": C.schedule_summary(),
         "next_run": next_run,
@@ -282,15 +285,23 @@ def _unavailable_json_503(err_code: str = "release-unavailable"):
 
 
 def _load_page_snapshot_or_503(*, verify_briefing: bool = False):
-    """Codex 6.3 R11/R12 P0-1 & P0-2: Apply identical strict generation/manifest/hash validation to SSR HTML routes."""
-    snap = C.load_snapshot_strict()
-    if snap is not None:
-        if verify_briefing and not C.verify_release_file_hash(C.active_release_dir(), "briefing.json"):
-            return None, _unavailable_html_503()
+    """Codex 6.3 R11/R12/R22 P0-1, P0-2 & P1-05: Request-cached single-read strict validation for SSR HTML routes.
+    Reuses the exact verified snapshot in _inject() (ZERO duplicate snapshot reads, ZERO 200-with-0-stocks fallback!)."""
+    ctx = C.load_snapshot_strict_with_context()
+    if ctx is not None:
+        snap = ctx[0]
+        if verify_briefing:
+            vb = C.load_verified_release_briefing_strict()
+            if vb is None:
+                return None, _unavailable_html_503()
+            g._verified_release_briefing = vb
+        g._page_snapshot = snap
         return snap, None
     if C.has_release_artifacts():
         return None, _unavailable_html_503()
-    return C._empty_snapshot(), None
+    empty = C._empty_snapshot()
+    g._page_snapshot = empty
+    return empty, None
 
 
 @app.route("/")
@@ -605,7 +616,7 @@ def api_detail_shard(bucket: str):
 @app.route("/api/briefing.json")
 def api_briefing():
     if C.has_release_artifacts():
-        if C.load_snapshot_strict() is None or not C.verify_release_file_hash(C.active_release_dir(), "briefing.json"):
+        if C.load_verified_release_briefing_strict() is None:
             return _unavailable_json_503("briefing-unavailable")
     return jsonify(_sanitize_public_briefing(C.load_briefing()))
 
@@ -622,7 +633,17 @@ def api_briefing_by_date(date_str: str):
 
 @app.route("/api/release.json")
 def api_release():
-    if C.load_snapshot_strict() is None and C.has_release_artifacts():
+    ctx = C.load_snapshot_strict_with_context()
+    if ctx is not None:
+        rel = ctx[3]
+        return jsonify({
+            "run_id": rel.get("run_id"),
+            "as_of_date": rel.get("as_of_date", ""),
+            "promoted_at": rel.get("promoted_at", ""),
+            "analyzed_count": rel.get("analyzed_count", 0),
+            "shard_count": rel.get("shard_count", 64),
+        })
+    if C.has_release_artifacts():
         return _unavailable_json_503("release-unavailable")
     return jsonify(C.load_release_meta())
 
@@ -861,9 +882,10 @@ def api_stock_detail(code: str):
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
     bkt = f"{acc:02d}"
 
-    # Codex 6.3 R12/R13 P0-2: Verify ALL 4 core release files + requested shard SHA-256 (68/68 coverage) before returning any stock detail!
-    rel_dir = C.resolve_verified_release_dir(r_tag)
-    if rel_dir is None:
+    # Codex 6.3 R12/R13/R22 P0-2 & P1-05: Resolve verified release ONCE (snapshot.json read ONCE total!),
+    # then verify briefing/stocks_index/featured/requested shard each via single byte-once read (ZERO TOCTOU, ZERO re-read!).
+    bundle = C._resolve_verified_release_bundle(r_tag)
+    if bundle is None:
         if C.has_release_artifacts() or r_tag is not None:
             return _unavailable_json_503("release-unavailable")
         if DB_PATH.exists():
@@ -873,27 +895,28 @@ def api_stock_detail(code: str):
                 return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
         abort(404)
 
-    for core_fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
-        if not C.verify_release_file_hash(rel_dir, core_fn):
-            return _unavailable_json_503("release-integrity-failed")
+    if C.load_verified_release_briefing_strict(release_tag=r_tag) is None:
+        return _unavailable_json_503("release-integrity-failed")
+
+    idx_payload = C.load_stocks_index_strict(release_tag=r_tag)
+    if idx_payload is None:
+        return _unavailable_json_503("release-integrity-failed")
+
+    featured = C.load_featured_details_strict(release_tag=r_tag)
+    if featured is None:
+        return _unavailable_json_503("release-integrity-failed")
 
     shard = C.load_detail_shard_strict(bkt, release_tag=r_tag)
     if shard is None:
         return _unavailable_json_503("release-shard-unavailable")
 
-    featured = C.load_featured_details_strict(release_tag=r_tag)
-    if featured is None and (rel_dir / "featured_details.json").exists():
-        return _unavailable_json_503("featured-unavailable")
-    if isinstance(featured, dict) and code in featured:
+    if code in featured:
         return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]) if is_loopback else featured[code])
 
     if code in shard:
         return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]) if is_loopback else shard[code])
 
     # Codex 6.3 R7/R12 P0-2: Never serve unpromoted live SQLite prices disguised under a promoted release!
-    idx_payload = C.load_stocks_index_strict(release_tag=r_tag)
-    if idx_payload is None:
-        return _unavailable_json_503("stocks-unavailable")
     idx_codes = {
         str(it.get("code", ""))
         for it in (idx_payload.get("items") or [])

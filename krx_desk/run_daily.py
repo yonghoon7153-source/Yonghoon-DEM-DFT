@@ -98,18 +98,15 @@ def _promote_release(
             raise RuntimeError("릴리스 검증 실패: 전달된 snapshot 인자와 스테이징 snapshot.json 불일치")
     snap_meta = snap_check.get("meta") or {}
     snap_tabs = snap_check.get("tabs") or {}
-    # Codex 6.3 R11 P1-1: Enforce identical strict positive-int typing at promotion as Flask & client!
-    raw_analyzed = snap_meta.get("analyzed_count")
-    if type(raw_analyzed) is not int or raw_analyzed <= 0:
-        raise RuntimeError(
-            f"릴리스 검증 실패: snapshot.meta.analyzed_count 엄격 양의 정수 오류 ({raw_analyzed!r})"
-        )
-    analyzed_cnt = raw_analyzed
-    snap_as_of = str(snap_meta.get("as_of_date") or "").strip()
-    if not snap_as_of or snap_as_of != as_of_date:
-        raise RuntimeError(
-            f"릴리스 검증 실패: snapshot.meta.as_of_date 불일치 (got={snap_as_of!r} expected={as_of_date!r})"
-        )
+    # Codex 6.3 R11/R22 P0-02 & P1-1: Enforce canonical snapshot structure (meta, macro, sectors, mandatory tabs)
+    ok_snap_struct, snap_struct_err = db.validate_snapshot_structure(
+        snap_check,
+        expected_run_id=run_id,
+        expected_as_of_date=as_of_date,
+    )
+    if not ok_snap_struct:
+        raise RuntimeError(f"릴리스 검증 실패: snapshot.json 구조 오류 ({snap_struct_err})")
+    analyzed_cnt = snap_meta["analyzed_count"]
 
     # Codex 6.3 R6 P0-3: Inspect previous active release UNCONDITIONALLY so a 4,418 -> 499 collapse CANNOT bypass promotion guards!
     prev_analyzed = 0
@@ -151,11 +148,10 @@ def _promote_release(
             )
 
     brief_check = parsed["briefing.json"]
-    if not str(brief_check.get("date") or "").strip():
-        raise RuntimeError("릴리스 검증 실패: briefing.json date 필드 누락")
-    for list_key in ("hot_topics", "news", "youtube"):
-        if list_key in brief_check and not isinstance(brief_check[list_key], list):
-            raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
+    # Codex 6.3 R22 P0-02: Enforce canonical briefing structure (rejects hot_topics=[null] / non-dict elements!)
+    ok_brief_struct, brief_struct_err = db.validate_briefing_structure(brief_check)
+    if not ok_brief_struct:
+        raise RuntimeError(f"릴리스 검증 실패: briefing.json 구조 오류 ({brief_struct_err})")
 
     # Codex 6.3 R6/R10/R11/R18 P0-2/P0-A/P1-1/P1-4: Strictly require raw non-padded release_tag (NO .strip() masking!)
     raw_snap_tag = snap_meta.get("release_tag")
@@ -237,13 +233,15 @@ def _promote_release(
         try:
             with db.get_conn(db_path) as _conn_sym:
                 for _r_sym in _conn_sym.execute(
-                    "SELECT code, name, market, is_etf, close, change_pct, volume, trading_value, updated_at FROM symbols"
+                    "SELECT code, name, market, sector, is_etf, market_cap, close, change_pct, volume, trading_value, updated_at FROM symbols"
                 ).fetchall():
                     db_sym_meta[str(_r_sym["code"])] = {
                         "code": str(_r_sym["code"]),
                         "name": str(_r_sym["name"] or ""),
                         "market": str(_r_sym["market"] or ""),
+                        "sector": str(_r_sym["sector"] or ""),
                         "is_etf": int(_r_sym["is_etf"] or 0),
+                        "market_cap": int(_r_sym["market_cap"] or 0),
                         "close": _r_sym["close"],
                         "change_pct": _r_sym["change_pct"],
                         "volume": _r_sym["volume"],
@@ -592,12 +590,25 @@ def _promote_release(
                     exp_etn = (sym_mkt == "ETN") or ("ETN" in sym_nm.upper())
                     exp_etf = (not exp_etn) and (bool(sym_etf) or sym_mkt == "ETF")
                     exp_spac = analyzer._is_spac_or_preferred(sym_nm, _cd_d)
+                    exp_norm_mkt = "ETN" if exp_etn else ("ETF" if exp_etf else sym_mkt)
+                    raw_sym_sec = sym_rec["sector"] or "기타"
+                    exp_norm_sec = (
+                        raw_sym_sec.replace("ETF·", "ETN·", 1)
+                        if exp_etn and raw_sym_sec.startswith("ETF·")
+                        else (raw_sym_sec if not exp_etn else (raw_sym_sec if raw_sym_sec.startswith("ETN·") else "ETN·기타"))
+                    )
                     if _d_obj["is_etf"] is not exp_etf:
                         raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(is_etf_mismatch exp={exp_etf} got={_d_obj['is_etf']!r})")
                     if _d_obj["is_etn"] is not exp_etn:
                         raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(is_etn_mismatch exp={exp_etn} got={_d_obj['is_etn']!r})")
                     if _d_obj["is_spac"] is not exp_spac:
                         raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(is_spac_mismatch exp={exp_spac} got={_d_obj['is_spac']!r})")
+                    if str(_d_obj.get("name") or "") != sym_nm:
+                        raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(name_ledger_mismatch exp={sym_nm!r} got={_d_obj.get('name')!r})")
+                    if str(_d_obj.get("market") or "") != exp_norm_mkt:
+                        raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(market_ledger_mismatch exp={exp_norm_mkt!r} got={_d_obj.get('market')!r})")
+                    if str(_d_obj.get("sector") or "") != exp_norm_sec:
+                        raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(sector_ledger_mismatch exp={exp_norm_sec!r} got={_d_obj.get('sector')!r})")
                     verified_cls_by_code[_cd_d] = (exp_etf, exp_etn, exp_spac)
 
                     _db_rows_desc = _ledger_conn.execute(
@@ -797,18 +808,20 @@ def _promote_release(
                     f"릴리스 검증 실패: 색인↔상세 change_source 불일치 code={cd_i} "
                     f"(idx={idx_it.get('change_source')!r} != detail={d_obj.get('change_source')!r})"
                 )
-        for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
+        for fld in ("name", "market", "sector", "close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
             if fld in idx_it:
                 v_i = idx_it.get(fld)
                 if fld in ("close", "last_vol", "change_1d", "ret_1w") and v_i is not None and not _is_finite_num(v_i):
                     raise RuntimeError(f"릴리스 검증 실패: 색인 {fld} 유한 숫자 타입 오류 code={cd_i} ({v_i!r})")
-                if fld in ("fin_score", "rebound_score") and v_i is not None and type(v_i) is not int:
+                if fld in ("close", "last_vol", "fin_score", "rebound_score") and v_i is not None and type(v_i) is not int:
                     raise RuntimeError(f"릴리스 검증 실패: 색인 {fld} 정수 타입 오류 code={cd_i} ({v_i!r})")
                 if fld not in d_obj or not _strict_json_equal(v_i, d_obj.get(fld)):
                     raise RuntimeError(
                         f"릴리스 검증 실패: 색인↔상세 {fld} 누락/불일치 code={cd_i} "
                         f"(idx={v_i!r} != detail={d_obj.get(fld)!r})"
                     )
+            elif is_full_market_context and fld in ("name", "market", "sector"):
+                raise RuntimeError(f"릴리스 검증 실패: 색인 필수 식별필드 누락 code={cd_i} field={fld}")
 
     featured_raw = parsed["featured_details.json"]
     if isinstance(featured_raw, dict):
@@ -1014,9 +1027,9 @@ def _promote_release(
                         )
                     prev_surge_ret = rv_f
 
-                for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "ret_1w", "change_1d"):
-                    must_match = is_full_market_context and fld in ("close", "fin_score", "rebound_score", "ret_1w", "change_1d") and (
-                        tname != "weekly_changes" or fld in ("close", "ret_1w", "change_1d")
+                for fld in ("name", "market", "sector", "close", "as_of", "last_vol", "fin_score", "rebound_score", "ret_1w", "change_1d"):
+                    must_match = is_full_market_context and fld in ("name", "market", "sector", "close", "fin_score", "rebound_score", "ret_1w", "change_1d") and (
+                        tname != "weekly_changes" or fld in ("name", "market", "sector", "close", "ret_1w", "change_1d")
                     )
                     if must_match:
                         if fld not in row or fld not in d_obj:
@@ -1031,7 +1044,7 @@ def _promote_release(
                                 raise RuntimeError(
                                     f"릴리스 검증 실패: 스냅샷({tname}) {fld} 유한 숫자 오류 code={r_cd} ({rv_c!r})"
                                 )
-                        if fld in ("fin_score", "rebound_score") and rv_c is not None and type(rv_c) is not int:
+                        if fld in ("close", "last_vol", "fin_score", "rebound_score") and rv_c is not None and type(rv_c) is not int:
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 스냅샷({tname}) {fld} 정수 타입 오류 code={r_cd} ({rv_c!r})"
                             )
@@ -1055,6 +1068,129 @@ def _promote_release(
                     f"(actual={len(actual_surge_codes)} expected={len(expected_surge_codes)} "
                     f"missing={missing_s} extra={extra_s})"
                 )
+
+        # Codex 6.3 R22 P1-04: Independently recompute candidate pools, sort keys, and EXACT expected row counts
+        # for top30, top100, watch_candidates, and etf_rebound from verified DB/chart details!
+        if is_full_market_context and expected_corp_eligible_codes is not None:
+            def _tab_avg20(cd_k: str) -> int:
+                return int(chart_liq_by_code[cd_k][0])
+
+            def _tab_mcap(cd_k: str) -> int:
+                return int((db_sym_meta.get(cd_k) or {}).get("market_cap") or 0)
+
+            def _verify_recomputed_tab(
+                t_label: str,
+                pool_codes: list[str],
+                key_fn,
+                limit_n: int,
+            ) -> None:
+                pool_set = set(pool_codes)
+                sorted_pool = sorted(pool_codes, key=key_fn, reverse=True)
+                exp_n = min(limit_n, len(sorted_pool))
+                actual_codes = [row["code"] for row in (snap_tabs.get(t_label) or [])]
+                if len(actual_codes) != exp_n:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: {t_label} 기대 행 수 불일치 "
+                        f"(actual={len(actual_codes)} expected={exp_n}, pool={len(sorted_pool)})"
+                    )
+                bad_members = [c for c in actual_codes if c not in pool_set]
+                if bad_members:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: {t_label} 탭 선정 기준 위반 종목 혼입 ({bad_members[:5]})"
+                    )
+                if [key_fn(c) for c in actual_codes] != [key_fn(c) for c in sorted_pool[:exp_n]]:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: {t_label} 독립 재계산 정렬/상위 선정 불일치"
+                    )
+
+            corp_sorted_pool = sorted(expected_corp_eligible_codes)
+            top30_pool_cds = [
+                c for c in corp_sorted_pool
+                if (
+                    type(details_by_code[c].get("rebound_score")) is int
+                    and details_by_code[c]["rebound_score"] >= 3
+                    and _is_finite_num(details_by_code[c].get("dd_1y"))
+                    and _is_finite_num(details_by_code[c].get("dd_5y"))
+                    and (float(details_by_code[c]["dd_1y"]) <= -10.0 or float(details_by_code[c]["dd_5y"]) <= -25.0)
+                )
+            ]
+            _verify_recomputed_tab(
+                "top30",
+                top30_pool_cds,
+                lambda c: (
+                    int(details_by_code[c]["fin_score"]),
+                    int(details_by_code[c]["rebound_score"]),
+                    0 if details_by_code[c].get("is_surge") else 1,
+                    _tab_mcap(c),
+                    _tab_avg20(c),
+                ),
+                30,
+            )
+
+            top100_pool_cds = [
+                c for c in corp_sorted_pool
+                if (
+                    type(details_by_code[c].get("rebound_score")) is int
+                    and details_by_code[c]["rebound_score"] >= 3
+                )
+            ]
+            _verify_recomputed_tab(
+                "top100",
+                top100_pool_cds,
+                lambda c: (
+                    int(details_by_code[c]["rebound_score"]),
+                    int(details_by_code[c]["fin_score"]),
+                    0 if details_by_code[c].get("is_surge") else 1,
+                    _tab_avg20(c),
+                ),
+                100,
+            )
+
+            watch_pool_cds = [
+                c for c in corp_sorted_pool
+                if (
+                    type(details_by_code[c].get("fin_score")) is int
+                    and details_by_code[c]["fin_score"] >= 3
+                    and type(details_by_code[c].get("rebound_score")) is int
+                    and details_by_code[c]["rebound_score"] in (1, 2)
+                    and _is_finite_num(details_by_code[c].get("dd_1y"))
+                    and _is_finite_num(details_by_code[c].get("dd_5y"))
+                    and (float(details_by_code[c]["dd_1y"]) <= -15.0 or float(details_by_code[c]["dd_5y"]) <= -30.0)
+                )
+            ]
+            _verify_recomputed_tab(
+                "watch_candidates",
+                watch_pool_cds,
+                lambda c: (
+                    int(details_by_code[c]["fin_score"]),
+                    -float(details_by_code[c]["dd_1y"]),
+                    _tab_mcap(c),
+                ),
+                60,
+            )
+
+            etf_pool_cds = [
+                c for c, d_e in details_by_code.items()
+                if (
+                    verified_cls_by_code.get(c, (False, False, False))[0]
+                    and not d_e.get("is_stale")
+                    and not d_e.get("has_price_discontinuity")
+                    and int(d_e.get("last_vol") or 0) > 0
+                    and type(d_e.get("rebound_score")) is int
+                    and d_e["rebound_score"] >= 4
+                    and c in chart_liq_by_code
+                    and _tab_avg20(c) >= 500_000_000
+                )
+            ]
+            _verify_recomputed_tab(
+                "etf_rebound",
+                etf_pool_cds,
+                lambda c: (
+                    int(details_by_code[c]["rebound_score"]),
+                    _tab_avg20(c),
+                ),
+                20,
+            )
 
     # Phase 4b: Closing price/date/volume cross-check against verified 15:35+ symbols observations!
     if is_full_market_context and raw_intraday is False:
@@ -1373,6 +1509,7 @@ def _promote_release(
                 promoted_at=manifest["promoted_at"],
                 db_path=db_path,
                 expected_tabs=tabs_bundle,
+                data_dir=latest_dir.parent,
             )
 
         # Committed! Now atomically finalize stage_dir & latest_dir metadata (write current.json & remove .uncommitted).
@@ -1407,7 +1544,7 @@ def _promote_release(
             shutil.rmtree(mirror_dir, ignore_errors=True)
         if rollback_tmp.exists():
             shutil.rmtree(rollback_tmp, ignore_errors=True)
-        if pointer_flipped and backup_dir.exists() and latest_dir.exists():
+        if pointer_flipped and post_commit_finalized and backup_dir.exists() and latest_dir.exists():
             shutil.rmtree(backup_dir, ignore_errors=True)
         # Clear promote_marker ONLY when pointer is committed & metadata finalized OR pre-commit rollback explicitly succeeded!
         if promote_marker.exists() and ((pointer_flipped and post_commit_finalized) or (not pointer_flipped and rollback_ok)):

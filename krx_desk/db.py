@@ -202,9 +202,23 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
 
 @contextmanager
-def get_conn(db_path: Path = DB_PATH):
+def get_conn(db_path: Path = DB_PATH, *, immediate: bool = False):
     conn = sqlite3.connect(db_path, timeout=30.0)
     conn.row_factory = sqlite3.Row
+    if immediate:
+        conn.isolation_level = None
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            yield conn
+            if conn.in_transaction:
+                conn.execute("COMMIT")
+        except Exception:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK")
+            raise
+        finally:
+            conn.close()
+        return
     try:
         yield conn
         conn.commit()
@@ -866,8 +880,8 @@ def stage_release_rankings(
                 cls_raw = item["close"]
                 if type(fin_raw) is not int or type(reb_raw) is not int:
                     raise ValueError(f"비정수 점수 ({tab}[{idx_r}] fin={fin_raw!r} reb={reb_raw!r})")
-                if type(cls_raw) is bool or not isinstance(cls_raw, (int, float)):
-                    raise ValueError(f"유효하지 않은 종가 ({tab}[{idx_r}] close={cls_raw!r})")
+                if type(cls_raw) is not int:
+                    raise ValueError(f"비정수 종가 ({tab}[{idx_r}] close={cls_raw!r})")
                 v_payload.append((
                     run_id,
                     as_of_date,
@@ -876,7 +890,7 @@ def stage_release_rankings(
                     rk_raw,
                     fin_raw,
                     reb_raw,
-                    int(cls_raw),
+                    cls_raw,
                     str(item.get("name", "")),
                     str(item.get("market", "")),
                     str(item.get("sector", "")),
@@ -902,14 +916,63 @@ def delete_staged_release_rankings(run_id: int, db_path: Path = DB_PATH) -> None
         pass
 
 
+def _verify_ranking_rows_match_snapshot(
+    rows_by_tab: dict[str, list[sqlite3.Row]],
+    snap_tabs: dict[str, Any],
+) -> bool:
+    """Codex 6.3 R22 P1-03: Strictly verify ranking rows match snapshot tabs row-for-row with exact int typing
+    (rejecting float close like 382000.5) AND full stock identification (code, name, market, sector)."""
+    if not isinstance(snap_tabs, dict):
+        return False
+    for tname in ("top30", "top100"):
+        exp_rows = snap_tabs.get(tname)
+        if not isinstance(exp_rows, list):
+            return False
+        db_rows = rows_by_tab.get(tname)
+        if db_rows is None or len(db_rows) != len(exp_rows):
+            return False
+        for expected_rank, (db_r, exp_r) in enumerate(zip(db_rows, exp_rows), start=1):
+            if not isinstance(exp_r, dict):
+                return False
+            db_rk = db_r["rank_pos"]
+            if type(db_rk) is not int or db_rk != expected_rank:
+                return False
+            exp_rk = exp_r.get("rank", expected_rank)
+            if type(exp_rk) is not int or exp_rk != expected_rank:
+                return False
+            db_cd = db_r["code"]
+            exp_cd = exp_r.get("code")
+            if not isinstance(db_cd, str) or not isinstance(exp_cd, str) or not db_cd or db_cd != exp_cd:
+                return False
+            db_fin = db_r["fin_score"]
+            exp_fin = exp_r.get("fin_score")
+            if type(db_fin) is not int or type(exp_fin) is not int or db_fin != exp_fin:
+                return False
+            db_reb = db_r["rebound_score"]
+            exp_reb = exp_r.get("rebound_score")
+            if type(db_reb) is not int or type(exp_reb) is not int or db_reb != exp_reb:
+                return False
+            db_cls = db_r["close"]
+            exp_cls = exp_r.get("close")
+            if type(db_cls) is not int or type(exp_cls) is not int or db_cls != exp_cls:
+                return False
+            if str(db_r["name"] or "") != str(exp_r.get("name") or ""):
+                return False
+            if str(db_r["market"] or "") != str(exp_r.get("market") or ""):
+                return False
+            if str(db_r["sector"] or "") != str(exp_r.get("sector") or ""):
+                return False
+    return True
+
+
 def _verify_staged_rankings_match_snapshot(
     conn: sqlite3.Connection,
     run_id: int,
     as_of_date: str,
     snap_tabs: dict[str, Any],
 ) -> bool:
-    """Codex 6.3 R20 P1-5: Verify staged ranking_version_tabs & ranking_versions match snapshot.json tabs
-    row-for-row (tab set, as_of_date, row_count, contiguous ranks 1..N, code/scores/close) BEFORE DB commit!"""
+    """Codex 6.3 R20/R22 P1-5 & P1-03: Verify staged ranking_version_tabs & ranking_versions match snapshot.json tabs
+    row-for-row (tab set, as_of_date, row_count, contiguous ranks 1..N, strict int types, code/scores/close/name/market/sector)."""
     if not isinstance(snap_tabs, dict):
         return False
     tab_meta_rows = conn.execute(
@@ -923,14 +986,17 @@ def _verify_staged_rankings_match_snapshot(
         if str(mr["as_of_date"]) != as_of_date:
             return False
         tname = str(mr["tab"])
-        meta_by_tab[tname] = int(mr["row_count"])
+        rc = mr["row_count"]
+        if type(rc) is not int or rc < 0:
+            return False
+        meta_by_tab[tname] = rc
     required_tabs = ("top30", "top100")
     if set(meta_by_tab.keys()) != set(required_tabs):
         return False
 
     all_rows = conn.execute(
         """
-        SELECT as_of_date, code, rank_pos, tab, fin_score, rebound_score, close
+        SELECT as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector
         FROM ranking_versions
         WHERE run_id = ?
         ORDER BY tab, rank_pos
@@ -950,26 +1016,9 @@ def _verify_staged_rankings_match_snapshot(
         exp_rows = snap_tabs.get(tname)
         if not isinstance(exp_rows, list):
             return False
-        db_rows = rows_by_tab[tname]
-        if meta_by_tab[tname] != len(exp_rows) or len(db_rows) != len(exp_rows):
+        if meta_by_tab[tname] != len(exp_rows):
             return False
-        for expected_rank, (db_r, exp_r) in enumerate(zip(db_rows, exp_rows), start=1):
-            if not isinstance(exp_r, dict):
-                return False
-            if int(db_r["rank_pos"]) != expected_rank:
-                return False
-            exp_rk = exp_r.get("rank", expected_rank)
-            if type(exp_rk) is not int or exp_rk != expected_rank:
-                return False
-            if str(db_r["code"]) != str(exp_r.get("code") or ""):
-                return False
-            if int(db_r["fin_score"]) != int(exp_r.get("fin_score") or 0):
-                return False
-            if int(db_r["rebound_score"]) != int(exp_r.get("rebound_score") or 0):
-                return False
-            if int(db_r["close"]) != int(round(float(exp_r.get("close") or 0))):
-                return False
-    return True
+    return _verify_ranking_rows_match_snapshot(rows_by_tab, snap_tabs)
 
 
 def commit_release_rankings(
@@ -979,17 +1028,60 @@ def commit_release_rankings(
     promoted_at: str = "",
     db_path: Path = DB_PATH,
     expected_tabs: dict[str, Any] | None = None,
+    data_dir: Path | None = None,
 ) -> None:
-    """P0-3 Phase 3 & Codex 6.3 R20 P1-5: 외부 활성 포인터 교체 직후, 스테이징된 ranking_version_tabs +
-    ranking_versions(run_id)의 무결성(기준일·행수·연속 순위 1..N·옵션 snapshot 대조)을 확인한 뒤
-    단일 SQLite 트랜잭션으로 daily_rankings 및 active_releases에 확정 반영합니다."""
-    with get_conn(db_path) as conn:
-        if expected_tabs is not None and not _verify_staged_rankings_match_snapshot(conn, run_id, as_of_date, expected_tabs):
-            raise ValueError(f"스테이징 랭킹 무결성 불일치 (run_id={run_id}, as_of={as_of_date})")
+    """P0-3 Phase 3 & Codex 6.3 R20/R22 P1-01 & P1-03:
+    1) expected_tabs를 필수화(미전달 시 release_dir/외부 포인터의 snapshot.json에서 로드, 없으면 거부)합니다.
+    2) 검증 전에 명시적 BEGIN IMMEDIATE 쓰기 트랜잭션을 열어 별도 SQLite 연결의 동시 변경을 차단합니다.
+    3) 스테이징 행을 단 1회 읽어 스냅샷과 행·정수타입·식별정보(name/market/sector) 단위 검증한 바로 그 행을
+       daily_rankings 및 active_releases에 확정 반영합니다."""
+    if expected_tabs is None:
+        ddir = data_dir if data_dir is not None else db_path.parent
+        rel_name = str(release_dir or "").strip()
+        if not rel_name:
+            ptr = _read_external_release_pointer(db_path, data_dir=ddir)
+            if ptr is not None and ptr["run_id"] == int(run_id) and ptr["as_of_date"] == as_of_date:
+                rel_name = ptr["release_dir"]
+        if rel_name and re.match(r"^[A-Za-z0-9_.-]+\Z", rel_name):
+            releases_root = (ddir / "releases").resolve()
+            cand_dir = (releases_root / rel_name).resolve()
+            if cand_dir.parent == releases_root and (cand_dir / "snapshot.json").is_file():
+                try:
+                    sobj = json.loads((cand_dir / "snapshot.json").read_text(encoding="utf-8"))
+                except Exception as exc:
+                    raise ValueError(f"commit_release_rankings snapshot 읽기 실패 ({rel_name}): {exc}") from exc
+                ok_s, msg_s = validate_snapshot_structure(
+                    sobj,
+                    expected_run_id=int(run_id),
+                    expected_as_of_date=as_of_date,
+                )
+                if not ok_s:
+                    raise ValueError(f"commit_release_rankings snapshot 구조 오류 ({msg_s})")
+                expected_tabs = sobj["tabs"]
+        if expected_tabs is None:
+            raise ValueError(
+                f"commit_release_rankings requires expected_tabs or verified release_dir snapshot (run_id={run_id})"
+            )
+
+    with get_conn(db_path, immediate=True) as conn:
         tab_meta_rows = conn.execute(
             "SELECT as_of_date, tab, row_count FROM ranking_version_tabs WHERE run_id = ?",
             (int(run_id),),
         ).fetchall()
+        if not tab_meta_rows:
+            raise ValueError(f"ranking_version_tabs 누락 (run_id={run_id}, as_of={as_of_date})")
+        meta_by_tab: dict[str, int] = {}
+        for mr in tab_meta_rows:
+            if str(mr["as_of_date"]) != as_of_date:
+                raise ValueError(f"ranking_version_tabs as_of_date mismatch ({mr['as_of_date']} != {as_of_date})")
+            rc = mr["row_count"]
+            if type(rc) is not int or rc < 0:
+                raise ValueError(f"ranking_version_tabs invalid row_count ({rc!r})")
+            meta_by_tab[str(mr["tab"])] = rc
+        required_tabs = ("top30", "top100")
+        if set(meta_by_tab.keys()) != set(required_tabs):
+            raise ValueError(f"ranking_version_tabs tab set mismatch ({sorted(meta_by_tab.keys())})")
+
         rows = conn.execute(
             """
             SELECT as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector
@@ -999,47 +1091,23 @@ def commit_release_rankings(
             """,
             (int(run_id),),
         ).fetchall()
-        # Codex 6.3 R20 P1-5: Always reject partial/gapped/cross-date staging rows BEFORE touching daily_rankings!
-        rows_by_tab: dict[str, list[sqlite3.Row]] = {}
+        rows_by_tab: dict[str, list[sqlite3.Row]] = {t: [] for t in required_tabs}
         for r in rows:
             if str(r["as_of_date"]) != as_of_date:
                 raise ValueError(f"ranking_versions as_of_date mismatch ({r['as_of_date']} != {as_of_date})")
-            rows_by_tab.setdefault(str(r["tab"]), []).append(r)
-        for tname, tlist in rows_by_tab.items():
-            if [int(x["rank_pos"]) for x in tlist] != list(range(1, len(tlist) + 1)):
-                raise ValueError(f"ranking_versions non-contiguous rank_pos in tab={tname}")
-        if tab_meta_rows:
-            for mr in tab_meta_rows:
-                if str(mr["as_of_date"]) != as_of_date:
-                    raise ValueError(f"ranking_version_tabs as_of_date mismatch ({mr['as_of_date']} != {as_of_date})")
-                tname = str(mr["tab"])
-                if int(mr["row_count"]) != len(rows_by_tab.get(tname, [])):
-                    raise ValueError(
-                        f"ranking_version_tabs row_count mismatch tab={tname} "
-                        f"(meta={mr['row_count']} actual={len(rows_by_tab.get(tname, []))})"
-                    )
-        tabs_to_replace = sorted(
-            {str(r["tab"]) for r in tab_meta_rows} | {str(r["tab"]) for r in rows}
-        )
-        # Ensure ranking_version_tabs always records every committed tab even on legacy callers
-        if not tab_meta_rows:
-            counts_by_tab: dict[str, int] = {}
-            for r in rows:
-                t = str(r["tab"])
-                counts_by_tab[t] = counts_by_tab.get(t, 0) + 1
-            for t in ("top30", "top100"):
-                if t not in counts_by_tab:
-                    counts_by_tab[t] = 0
-                if t not in tabs_to_replace:
-                    tabs_to_replace.append(t)
-            for t, cnt in counts_by_tab.items():
-                conn.execute(
-                    """
-                    INSERT OR REPLACE INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
-                    VALUES (?, ?, ?, ?)
-                    """,
-                    (int(run_id), as_of_date, t, cnt),
+            tname = str(r["tab"])
+            if tname not in rows_by_tab:
+                raise ValueError(f"ranking_versions unexpected tab={tname}")
+            rows_by_tab[tname].append(r)
+        for tname in required_tabs:
+            if meta_by_tab[tname] != len(rows_by_tab[tname]):
+                raise ValueError(
+                    f"ranking_version_tabs row_count mismatch tab={tname} "
+                    f"(meta={meta_by_tab[tname]} actual={len(rows_by_tab[tname])})"
                 )
+        if not _verify_ranking_rows_match_snapshot(rows_by_tab, expected_tabs):
+            raise ValueError(f"스테이징 랭킹 무결성 불일치 (run_id={run_id}, as_of={as_of_date})")
+        tabs_to_replace = list(required_tabs)
         for tab in tabs_to_replace:
             conn.execute(
                 "DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?",
@@ -1135,47 +1203,51 @@ def _read_external_release_pointer(db_path: Path | None = None, data_dir: Path |
 def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path | None = None) -> Path:
     """단일 활성 포인터(data/current_release.json)를 최우선으로 따라 불변 릴리스 디렉터리를 반환합니다.
     외부 포인터가 없을 때는 latest/current.json과 latest/release.json의 세대가 일치할 때만 불변 디렉터리로 이동하며,
-    불일치 시 구세대 선택을 차단하고 latest 디렉터리를 반환해 상위 매니페스트 검증이 즉시 실패 처리하도록 합니다."""
+    불일치 또는 파일시스템 접근 오류(OSError/PermissionError) 시 안전하게 latest 디렉터리를 반환해
+    상위 매니페스트 검증이 503으로 실패하도록 합니다."""
     lat = latest_dir if latest_dir is not None else (data_dir / "latest")
-    ext_ptr = data_dir / "current_release.json"
-    if ext_ptr.exists():
-        try:
-            ptr = json.loads(ext_ptr.read_text(encoding="utf-8"))
-        except Exception:
-            ptr = None
-        if isinstance(ptr, dict) and ptr.get("release_dir"):
-            rel_name = str(ptr["release_dir"]).strip()
+    try:
+        ext_ptr = data_dir / "current_release.json"
+        if ext_ptr.exists():
+            try:
+                ptr = json.loads(ext_ptr.read_text(encoding="utf-8"))
+            except Exception:
+                ptr = None
+            if isinstance(ptr, dict) and ptr.get("release_dir"):
+                rel_name = str(ptr["release_dir"]).strip()
+                if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+                    cand = data_dir / "releases" / rel_name
+                    if cand.is_dir() and (cand / "snapshot.json").exists():
+                        return cand
+            return lat
+
+        # Codex 6.3 R12 P0-1: Without external pointer, cross-check latest/current.json against latest/release.json
+        # BEFORE ever dereferencing latest/current.json into releases/<old_gen>!
+        lat_cur = lat / "current.json"
+        lat_rel = lat / "release.json"
+        if lat_cur.exists():
+            try:
+                cur = json.loads(lat_cur.read_text(encoding="utf-8"))
+            except Exception:
+                return lat
+            if not isinstance(cur, dict) or not cur.get("release_dir"):
+                return lat
+            if lat_rel.exists():
+                try:
+                    rel = json.loads(lat_rel.read_text(encoding="utf-8"))
+                except Exception:
+                    return lat
+                if not isinstance(rel, dict):
+                    return lat
+                if cur.get("run_id") != rel.get("run_id") or str(cur.get("release_dir") or "").strip() != str(rel.get("release_dir") or "").strip():
+                    return lat
+            rel_name = str(cur["release_dir"]).strip()
             if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
                 cand = data_dir / "releases" / rel_name
                 if cand.is_dir() and (cand / "snapshot.json").exists():
                     return cand
+    except OSError:
         return lat
-
-    # Codex 6.3 R12 P0-1: Without external pointer, cross-check latest/current.json against latest/release.json
-    # BEFORE ever dereferencing latest/current.json into releases/<old_gen>!
-    lat_cur = lat / "current.json"
-    lat_rel = lat / "release.json"
-    if lat_cur.exists():
-        try:
-            cur = json.loads(lat_cur.read_text(encoding="utf-8"))
-        except Exception:
-            return lat
-        if not isinstance(cur, dict) or not cur.get("release_dir"):
-            return lat
-        if lat_rel.exists():
-            try:
-                rel = json.loads(lat_rel.read_text(encoding="utf-8"))
-            except Exception:
-                return lat
-            if not isinstance(rel, dict):
-                return lat
-            if cur.get("run_id") != rel.get("run_id") or str(cur.get("release_dir") or "").strip() != str(rel.get("release_dir") or "").strip():
-                return lat
-        rel_name = str(cur["release_dir"]).strip()
-        if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
-            cand = data_dir / "releases" / rel_name
-            if cand.is_dir() and (cand / "snapshot.json").exists():
-                return cand
     return lat
 
 
@@ -1195,41 +1267,23 @@ def _verify_committed_rankings_match_snapshot(
     as_of_date: str,
     snap_tabs: dict[str, Any],
 ) -> bool:
-    """Codex 6.3 R21 P1-02: Verify committed daily_rankings rows match snapshot.json tabs row-for-row."""
+    """Codex 6.3 R21/R22 P1-02 & P1-03: Verify committed daily_rankings rows match snapshot.json tabs row-for-row
+    with strict int types (no float truncation) and full stock identification (code, name, market, sector)."""
     if not isinstance(snap_tabs, dict):
         return False
+    rows_by_tab: dict[str, list[sqlite3.Row]] = {}
     for tname in ("top30", "top100"):
-        exp_rows = snap_tabs.get(tname)
-        if not isinstance(exp_rows, list):
-            return False
         db_rows = conn.execute(
             """
-            SELECT code, rank_pos, fin_score, rebound_score, close
+            SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
             FROM daily_rankings
             WHERE as_of_date = ? AND tab = ?
             ORDER BY rank_pos ASC
             """,
             (as_of_date, tname),
         ).fetchall()
-        if len(db_rows) != len(exp_rows):
-            return False
-        for expected_rank, (db_r, exp_r) in enumerate(zip(db_rows, exp_rows), start=1):
-            if not isinstance(exp_r, dict):
-                return False
-            if int(db_r["rank_pos"]) != expected_rank:
-                return False
-            exp_rk = exp_r.get("rank", expected_rank)
-            if type(exp_rk) is not int or exp_rk != expected_rank:
-                return False
-            if str(db_r["code"]) != str(exp_r.get("code") or ""):
-                return False
-            if int(db_r["fin_score"]) != int(exp_r.get("fin_score") or 0):
-                return False
-            if int(db_r["rebound_score"]) != int(exp_r.get("rebound_score") or 0):
-                return False
-            if int(db_r["close"]) != int(round(float(exp_r.get("close") or 0))):
-                return False
-    return True
+        rows_by_tab[tname] = list(db_rows)
+    return _verify_ranking_rows_match_snapshot(rows_by_tab, snap_tabs)
 
 
 def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = None) -> int | None:
@@ -1283,6 +1337,7 @@ def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = No
             promoted_at=ptr["promoted_at"],
             db_path=db_path,
             expected_tabs=snap_tabs,
+            data_dir=ddir,
         )
         return rid
     except Exception:
@@ -1315,6 +1370,108 @@ def _unlink_retry_local(path: Path) -> None:
 
 
 _STRICT_REL_TAG_RE_LOCAL = re.compile(r"^run([1-9]\d*)(?:_([0-9A-Za-z]+))?\Z")
+REQUIRED_SNAPSHOT_TABS = ("top30", "top100", "weekly_changes", "watch_candidates", "etf_rebound")
+
+
+def validate_snapshot_structure(
+    sobj: Any,
+    *,
+    expected_run_id: int | None = None,
+    expected_as_of_date: str | None = None,
+    expected_analyzed_count: int | None = None,
+) -> tuple[bool, str]:
+    """Codex 6.3 R22 P0-01 & P0-02: Single canonical snapshot.json structure validator shared across
+    promotion (_promote_release), backup verification (_verify_release_dir_full_hashes), Flask SSR, and freeze.
+    Guarantees every SSR-referenced structure (meta, market_counts, macro/indices/breadth, sectors, mandatory tabs)
+    exists with strict types so NO corrupt release or backup can ever trigger HTTP 500 or delete a healthy spare!"""
+    if not isinstance(sobj, dict):
+        return False, "snapshot root is not dict"
+    smeta = sobj.get("meta")
+    if not isinstance(smeta, dict):
+        return False, "snapshot.meta missing or not dict"
+    acnt = smeta.get("analyzed_count")
+    if type(acnt) is not int or acnt <= 0:
+        return False, f"snapshot.meta.analyzed_count invalid ({acnt!r})"
+    if expected_analyzed_count is not None and acnt != expected_analyzed_count:
+        return False, f"snapshot.meta.analyzed_count mismatch ({acnt} != {expected_analyzed_count})"
+    s_as_of = smeta.get("as_of_date")
+    if not isinstance(s_as_of, str) or not s_as_of or s_as_of != s_as_of.strip() or s_as_of == "-":
+        return False, f"snapshot.meta.as_of_date invalid ({s_as_of!r})"
+    if expected_as_of_date is not None and s_as_of != expected_as_of_date:
+        return False, f"snapshot.meta.as_of_date mismatch ({s_as_of!r} != {expected_as_of_date!r})"
+    s_rid = smeta.get("run_id")
+    if type(s_rid) is not int or s_rid <= 0:
+        return False, f"snapshot.meta.run_id invalid ({s_rid!r})"
+    if expected_run_id is not None and s_rid != expected_run_id:
+        return False, f"snapshot.meta.run_id mismatch ({s_rid} != {expected_run_id})"
+    stag = smeta.get("release_tag")
+    if not isinstance(stag, str) or not stag or stag != stag.strip():
+        return False, f"snapshot.meta.release_tag 형식/공백 오류 ({stag!r})"
+    m_st = _STRICT_REL_TAG_RE_LOCAL.match(stag)
+    if not m_st or int(m_st.group(1)) != s_rid:
+        return False, f"snapshot.meta.release_tag run_id mismatch ({stag!r} vs {s_rid})"
+    if "market_counts" in smeta and not isinstance(smeta.get("market_counts"), dict):
+        return False, "snapshot.meta.market_counts not dict"
+    if "surge_sectors" in smeta:
+        ss = smeta.get("surge_sectors")
+        if not isinstance(ss, list) or any(not isinstance(el, dict) for el in ss):
+            return False, "snapshot.meta.surge_sectors invalid"
+
+    # Macro (MANDATORY dict — SSR base.html & home.html access S.macro.indices & S.macro.breadth!)
+    macro = sobj.get("macro")
+    if not isinstance(macro, dict):
+        return False, "snapshot.macro missing or not dict"
+    m_indices = macro.get("indices")
+    if not isinstance(m_indices, list) or any(not isinstance(el, dict) for el in m_indices):
+        return False, "snapshot.macro.indices missing or invalid"
+    m_breadth = macro.get("breadth")
+    if not isinstance(m_breadth, dict) or any(not isinstance(v, dict) for v in m_breadth.values()):
+        return False, "snapshot.macro.breadth missing or invalid"
+
+    # Sectors (MANDATORY list of dict — SSR home.html & screener.html iterate S.sectors!)
+    sectors = sobj.get("sectors")
+    if not isinstance(sectors, list) or any(not isinstance(el, dict) for el in sectors):
+        return False, "snapshot.sectors missing or invalid"
+
+    # Tabs (MANDATORY dict with all SSR-required tabs — screener.html accesses S.tabs.top30/top100/weekly_changes/watch_candidates/etf_rebound!)
+    stabs = sobj.get("tabs")
+    if not isinstance(stabs, dict):
+        return False, "snapshot.tabs missing or not dict"
+    for req_t in REQUIRED_SNAPSHOT_TABS:
+        if req_t not in stabs:
+            return False, f"snapshot.tabs.{req_t} missing"
+        t_rows = stabs[req_t]
+        if not isinstance(t_rows, list) or any(not isinstance(r, dict) for r in t_rows):
+            return False, f"snapshot.tabs.{req_t} invalid"
+    for t_k, t_rows in stabs.items():
+        if not isinstance(t_rows, list) or any(not isinstance(r, dict) for r in t_rows):
+            return False, f"snapshot.tabs.{t_k} invalid"
+    return True, "ok"
+
+
+def validate_briefing_structure(bobj: Any) -> tuple[bool, str]:
+    """Codex 6.3 R22 P0-01 & P0-02: Single canonical briefing.json structure validator shared across
+    promotion, backup verification, Flask SSR, API, and freeze (rejects hot_topics=[null] / null arrays / non-dict items!)."""
+    if not isinstance(bobj, dict):
+        return False, "briefing root is not dict"
+    b_date = bobj.get("date")
+    if not isinstance(b_date, str) or not b_date.strip():
+        return False, "briefing.date missing or empty"
+    for b_arr_key in ("hot_topics", "news", "youtube"):
+        if b_arr_key in bobj:
+            arr_val = bobj[b_arr_key]
+            if not isinstance(arr_val, list) or any(not isinstance(el, dict) for el in arr_val):
+                return False, f"briefing.{b_arr_key} must be list of dicts"
+    for tp in bobj.get("hot_topics") or []:
+        if "news_urls" in tp and tp["news_urls"] is not None:
+            if not isinstance(tp["news_urls"], list) or any(not isinstance(u, str) for u in tp["news_urls"]):
+                return False, "briefing.hot_topics[].news_urls invalid"
+        if "video_ids" in tp and tp["video_ids"] is not None:
+            if not isinstance(tp["video_ids"], list) or any(not isinstance(v, str) for v in tp["video_ids"]):
+                return False, "briefing.hot_topics[].video_ids invalid"
+    if "comic" in bobj and bobj["comic"] is not None and not isinstance(bobj["comic"], dict):
+        return False, "briefing.comic must be dict or null"
+    return True, "ok"
 
 
 def _verify_release_dir_full_hashes(
@@ -1417,23 +1574,15 @@ def _verify_release_dir_full_hashes(
         brief_obj = json.loads((rel_dir / "briefing.json").read_text(encoding="utf-8"))
     except Exception:
         return False
-    if not isinstance(sobj, dict) or not isinstance(sobj.get("meta"), dict):
+    ok_snap_s, _ = validate_snapshot_structure(
+        sobj,
+        expected_run_id=rid,
+        expected_as_of_date=rel_as_of,
+        expected_analyzed_count=acnt,
+    )
+    if not ok_snap_s:
         return False
-    smeta = sobj["meta"]
-    if type(smeta.get("analyzed_count")) is not int or smeta["analyzed_count"] != acnt:
-        return False
-    s_as_of = smeta.get("as_of_date")
-    if not isinstance(s_as_of, str) or s_as_of != rel_as_of:
-        return False
-    s_rid = smeta.get("run_id")
-    if type(s_rid) is not int or s_rid != rid:
-        return False
-    stag = smeta.get("release_tag")
-    if not isinstance(stag, str) or not stag or stag != stag.strip():
-        return False
-    m_st = _STRICT_REL_TAG_RE_LOCAL.match(stag)
-    if not m_st or int(m_st.group(1)) != rid:
-        return False
+    stag = sobj["meta"]["release_tag"]
 
     if not isinstance(idx_obj, dict) or idx_obj.get("release_tag") != stag:
         return False
@@ -1454,14 +1603,6 @@ def _verify_release_dir_full_hashes(
     if len(idx_codes) != acnt:
         return False
 
-    if "tabs" in sobj:
-        stabs_v = sobj.get("tabs")
-        if not isinstance(stabs_v, dict):
-            return False
-        for t_rows in stabs_v.values():
-            if not isinstance(t_rows, list) or any(not isinstance(r, dict) for r in t_rows):
-                return False
-
     if not isinstance(feat_obj, dict):
         return False
     for f_cd, f_val in feat_obj.items():
@@ -1470,19 +1611,10 @@ def _verify_release_dir_full_hashes(
         if not isinstance(f_val, dict) or f_val.get("release_tag") != stag:
             return False
 
-    # Codex 6.3 R21 P0-01: Validate briefing.json structure (rejects hot_topics=[null] / malformed news/youtube!)
-    if not isinstance(brief_obj, dict) or not str(brief_obj.get("date") or "").strip():
+    # Codex 6.3 R21/R22 P0-01 & P0-02: Canonical briefing.json structure validation
+    ok_brief_s, _ = validate_briefing_structure(brief_obj)
+    if not ok_brief_s:
         return False
-    for b_arr_key in ("hot_topics", "news", "youtube"):
-        if b_arr_key in brief_obj and brief_obj[b_arr_key] is not None:
-            arr_val = brief_obj[b_arr_key]
-            if not isinstance(arr_val, list) or any(not isinstance(el, dict) for el in arr_val):
-                return False
-    for tp in brief_obj.get("hot_topics") or []:
-        if "news_urls" in tp and tp["news_urls"] is not None and not isinstance(tp["news_urls"], list):
-            return False
-        if "video_ids" in tp and tp["video_ids"] is not None and not isinstance(tp["video_ids"], list):
-            return False
 
     # Codex 6.3 R21 P0-01: Verify ALL 64 shards code-set == idx_codes, exact bucket placement, and internal code match!
     shard_codes: set[str] = set()
@@ -1726,6 +1858,7 @@ def reconcile_runtime_state(
         ptr_rid: int | None = None
         ptr_rel_name = ""
         active_dir: Path | None = None
+        db_tracks_releases = False
 
         if ptr_exists:
             cand_ptr = _read_external_release_pointer(data_dir=ddir)
@@ -1747,7 +1880,7 @@ def reconcile_runtime_state(
                         expected_analyzed_count=cand_acnt,
                     )
                 ):
-                    # Codex 6.3 R19/R20/R21 P0-1, P1-5 & P1-02: Verify DB staging/committed rankings BEFORE cleaning markers/backups!
+                    # Codex 6.3 R19/R20/R21/R22 P0-1, P1-5 & P1-02: Verify DB staging/committed rankings BEFORE cleaning markers/backups!
                     # Never treat total staging loss (while DB active_releases is still on a prior run!) as healthy!
                     staged_ok = True
                     if db_path.exists():
@@ -1776,6 +1909,7 @@ def reconcile_runtime_state(
                                         """
                                     ).fetchone()
                                 )
+                                db_tracks_releases = has_staged or has_db_history
                                 if has_staged:
                                     if not _verify_staged_rankings_match_snapshot(
                                         _conn_sd, cand_rid, cand_as_of, snap_tabs_chk or {}
@@ -1811,8 +1945,15 @@ def reconcile_runtime_state(
         if ptr_exists and not ptr_valid:
             return {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
 
+        db_converged = True
         if ptr_valid:
             rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
+            db_converged = (not db_tracks_releases) or (rid == ptr_rid)
+            # Codex 6.3 R22 P1-02: If DB tracks releases and active_releases/daily_rankings FAILED to converge
+            # (e.g., persistent SQLite OperationalError), FAIL CLOSED completely — NEVER remove .uncommitted,
+            # .release_promoting, or .latest_backup_* until DB convergence succeeds!
+            if not db_converged:
+                return {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
             repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=False)
         else:
             rid = None
@@ -1916,7 +2057,7 @@ def reconcile_runtime_state(
                         require_current_json=True,
                     )
                 )
-                if active_clean and latest_clean:
+                if db_converged and active_clean and latest_clean:
                     try:
                         _unlink_retry_local(pm_path)
                         markers_cleaned = True

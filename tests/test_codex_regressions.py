@@ -103,20 +103,29 @@ def test_p0_3_atomic_promote_rejects_broken_json_misplaced_shard_and_preserves_d
     (latest / "marker.txt").write_text("OLD_GEN", encoding="utf-8")
     (latest / "snapshot.json").write_text(json.dumps({"meta": {"analyzed_count": 1}}), encoding="utf-8")
 
-    def _make_stage(name: str, code: str = "000660", bad_briefing: bool = False, wrong_bucket: bool = False, miss_63: bool = False):
+    def _make_stage(name: str, rid: int = 2, code: str = "000660", bad_briefing: bool = False, wrong_bucket: bool = False, miss_63: bool = False):
         st = tmp_path / "releases" / name
         st.mkdir(parents=True, exist_ok=True)
         (st / "details").mkdir(exist_ok=True)
+        tag = f"run{rid}_20261204090000"
         real_bkt = analyzer.detail_bucket(code)
         place_bkt = ("00" if real_bkt != "00" else "01") if wrong_bucket else real_bkt
         limit = 63 if miss_63 else 64
         for i in range(limit):
             bkey = f"{i:02d}"
-            body = {code: {"code": code}} if bkey == place_bkt else {}
+            body = {code: {"code": code, "release_tag": tag}} if bkey == place_bkt else {}
             (st / "details" / f"{bkey}.json").write_text(json.dumps(body), encoding="utf-8")
-        (st / "snapshot.json").write_text(json.dumps({"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}}), encoding="utf-8")
-        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
-        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "snapshot.json").write_text(
+            json.dumps({
+                "meta": {"run_id": rid, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04", "market_counts": {}},
+                "macro": {"updated_at": "", "indices": [], "breadth": {}},
+                "sectors": [],
+                "tabs": {"top30": [], "top100": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+            }),
+            encoding="utf-8",
+        )
+        (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
         if bad_briefing:
             (st / "briefing.json").write_text("{broken json payload longer than ten bytes", encoding="utf-8")
         else:
@@ -125,19 +134,24 @@ def test_p0_3_atomic_promote_rejects_broken_json_misplaced_shard_and_preserves_d
 
     # 1) Missing 63.json -> rejected
     with pytest.raises(RuntimeError, match="details/63.json"):
-        run_daily._promote_release(_make_stage("r_miss", miss_63=True), latest, run_id=2, as_of_date="2026-12-04", db_path=tdb)
+        run_daily._promote_release(_make_stage("r_miss", rid=2, miss_63=True), latest, run_id=2, as_of_date="2026-12-04", db_path=tdb)
 
     # 2) Broken briefing JSON (>10 bytes) -> rejected
     with pytest.raises(RuntimeError, match="JSON 문법 오류"):
-        run_daily._promote_release(_make_stage("r_badjson", bad_briefing=True), latest, run_id=3, as_of_date="2026-12-04", db_path=tdb)
+        run_daily._promote_release(_make_stage("r_badjson", rid=3, bad_briefing=True), latest, run_id=3, as_of_date="2026-12-04", db_path=tdb)
 
     # 3) Misplaced shard (code placed in wrong bucket while union set stays equal) -> rejected
     with pytest.raises(RuntimeError, match="샤드 버킷 불일치"):
-        run_daily._promote_release(_make_stage("r_wrongbkt", wrong_bucket=True), latest, run_id=4, as_of_date="2026-12-04", db_path=tdb)
+        run_daily._promote_release(_make_stage("r_wrongbkt", rid=4, wrong_bucket=True), latest, run_id=4, as_of_date="2026-12-04", db_path=tdb)
 
     # 4) Simulated 2nd rename failure -> BOTH files AND SQLite daily_rankings MUST stay on OLD_GEN (005930)!
-    st_ok = _make_stage("r_fail_rename")
-    snap_ok_tabs = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": new_top, "top100": new_top}}
+    st_ok = _make_stage("r_fail_rename", rid=5)
+    snap_ok_tabs = {
+        "meta": {"run_id": 5, "release_tag": "run5_20261204090000", "analyzed_count": 1, "as_of_date": "2026-12-04", "market_counts": {}},
+        "macro": {"updated_at": "", "indices": [], "breadth": {}},
+        "sectors": [],
+        "tabs": {"top30": new_top, "top100": new_top, "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+    }
     (st_ok / "snapshot.json").write_text(json.dumps(snap_ok_tabs), encoding="utf-8")
     orig_rename = run_daily._rename_retry
     calls = {"n": 0}
@@ -358,7 +372,13 @@ def test_p0_3_single_transaction_rankings_and_pointer_failure_zero_split_brain(t
                 json.dumps({code: {"code": code, "release_tag": tag}} if bkey == bkt else {}),
                 encoding="utf-8",
             )
-        snap = {"meta": {"run_id": rid, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": tabs}
+        full_tabs = {"weekly_changes": [], "watch_candidates": [], "etf_rebound": [], **tabs}
+        snap = {
+            "meta": {"run_id": rid, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04", "market_counts": {}},
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": full_tabs,
+        }
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
         (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
@@ -647,7 +667,13 @@ def test_p0_empty_rankings_committed_as_authoritative_zero_rows(tmp_path, monkey
                 json.dumps({code: {"code": code, "release_tag": tag}} if bkey == bkt else {}),
                 encoding="utf-8",
             )
-        snap = {"meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": as_of}, "tabs": tabs}
+        full_tabs = {"weekly_changes": [], "watch_candidates": [], "etf_rebound": [], **tabs}
+        snap = {
+            "meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": as_of, "market_counts": {}},
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": full_tabs,
+        }
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
         (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
@@ -712,7 +738,12 @@ def test_p0_mirror_recovery_between_renames_and_before_pointer_flip(tmp_path, mo
                 encoding="utf-8",
             )
         top = [{"code": code, "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
-        snap = {"meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
+        snap = {
+            "meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04", "market_counts": {}},
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {"top30": top, "top100": top, "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+        }
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
         (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
@@ -1090,16 +1121,22 @@ def test_p0_comic_registration_preserves_published_release_checksums_and_display
     st = tmp_path / "releases" / "run_26"
     st.mkdir(parents=True)
     (st / "details").mkdir()
+    tag26 = "run26_20261204100000"
     for i in range(64):
         (st / "details" / f"{i:02d}.json").write_text(
-            json.dumps({code: {"code": code}} if f"{i:02d}" == bkt else {}),
+            json.dumps({code: {"code": code, "release_tag": tag26}} if f"{i:02d}" == bkt else {}),
             encoding="utf-8",
         )
     top = [{"code": code, "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
-    snap = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
+    snap = {
+        "meta": {"run_id": 26, "release_tag": tag26, "analyzed_count": 1, "as_of_date": "2026-12-04", "market_counts": {}},
+        "macro": {"updated_at": "", "indices": [], "breadth": {}},
+        "sectors": [],
+        "tabs": {"top30": top, "top100": top, "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+    }
     (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-    (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
-    (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+    (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag26, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
+    (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag26}}), encoding="utf-8")
     (st / "briefing.json").write_text(
         json.dumps({"date": "2026-12-04", "market_line": "코스피 5,650", "hot_topics": [], "news": [], "youtube": [], "comic": None}),
         encoding="utf-8",

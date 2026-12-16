@@ -228,6 +228,7 @@ function Test-CommitIncluded([string]$PendingCommit, [string]$CandidateSha) {
   try {
     & git -C $Root merge-base --is-ancestor $anc $desc 2>$null
     if ($LASTEXITCODE -eq 0) { return $true }
+    if ($DryRun) { return $false }
     & git -C $Root fetch origin $Branch --quiet 2>$null
     & git -C $Root merge-base --is-ancestor $anc $desc 2>$null
     return ($LASTEXITCODE -eq 0)

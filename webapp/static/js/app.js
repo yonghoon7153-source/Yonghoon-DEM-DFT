@@ -267,9 +267,9 @@
     var n = items.length;
     if (n <= 0) return false;
     if (
-      idxData.count !== undefined &&
-      idxData.count !== null &&
-      (typeof idxData.count !== "number" || !Number.isInteger(idxData.count) || idxData.count !== n)
+      typeof idxData.count !== "number" ||
+      !Number.isInteger(idxData.count) ||
+      idxData.count !== n
     ) {
       return false;
     }
