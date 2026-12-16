@@ -40,8 +40,8 @@ export const DEFAULT_SETTINGS: Settings = {
   fastTyping: false,
   mascotSize: "m",
   mascotHidden: false,
-  researchTopic: "",
-  talkDate: "",
+  researchTopic: "전고체 건식 양극 DEM·DFT", // 설정에서 바꾸거나 비울 수 있다
+  talkDate: "2026-12-29", // {dday} 기준 발표일
   voiceOn: true,
   voiceVolume: 0.8,
   voiceBrowserFallback: true,

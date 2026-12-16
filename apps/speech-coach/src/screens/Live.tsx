@@ -80,7 +80,11 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       onTick: (x) => setSnap(x),
     });
     sensor.current = sn;
-    setWarnings(await sn.start());
+    try {
+      setWarnings(await sn.start());
+    } catch {
+      setWarnings(["측정을 시작하지 못했어요. 페이지를 새로 고친 뒤 다시 해 주세요."]); // 앱은 멈추지 않는다
+    }
     try {
       wake.current = await (navigator as any).wakeLock?.request("screen");
     } catch {

@@ -1,6 +1,7 @@
 // 용순이 무배경 컷아웃 오버레이 — 숨쉬기 · 흔들림 · 깜빡임 · 표정 크로스페이드 · 팝 · 말하기 · 목소리 반응.
 // 규칙 = docs/06_mascot_overlay.md. 그림은 public/mascot/<표정>.png (뮤즈가 준다) · 없으면 SVG 자리표시.
 
+import { assetKeys } from "../lib/mascotKeys.ts";
 import { useEffect, useRef, useState } from "react";
 import type { Emotion } from "../lib/types.ts";
 
@@ -30,8 +31,8 @@ export interface MascotProps {
 }
 
 export default function Mascot({ emotion, talking, level = 0, size = 132, reduced, dim, intensity = 1 }: MascotProps) {
-  const [shown, setShown] = useState<{ e: Emotion; png: boolean }>({ e: emotion, png: false });
-  const [prev, setPrev] = useState<{ e: Emotion; png: boolean } | null>(null);
+  const [shown, setShown] = useState<{ e: Emotion; png: boolean; file?: string }>({ e: emotion, png: false });
+  const [prev, setPrev] = useState<{ e: Emotion; png: boolean; file?: string } | null>(null);
   const [blink, setBlink] = useState(false);
   const [hasBlink, setHasBlink] = useState(false);
   const [pop, setPop] = useState(0);
@@ -40,11 +41,15 @@ export default function Mascot({ emotion, talking, level = 0, size = 132, reduce
 
   useEffect(() => {
     let live = true;
-    const src = `mascot/${emotion}.png`;
-    probe(src).then((ok) => {
+    // 그림 후보를 차례로 (v4 키 → 외부 별칭 → idle) · 다 없으면 SVG 자리표시
+    (async () => {
+      for (const k of assetKeys(emotion)) if (await probe(`mascot/${k}.png`)) return k;
+      return null;
+    })().then((file) => {
       if (!live) return;
+      const ok = file !== null;
       setPrev(shown);
-      setShown({ e: emotion, png: ok });
+      setShown({ e: emotion, png: ok, file: file ?? undefined });
       if (POP.includes(emotion) && !reduced) setPop((p) => p + 1);
       setTimeout(() => live && setPrev(null), 200);
     });
@@ -74,11 +79,11 @@ export default function Mascot({ emotion, talking, level = 0, size = 132, reduce
     if (!reduced) setNod(Math.round(lv.current * 4 * intensity * 10) / 10);
   }, [level, reduced, intensity]);
 
-  const layer = (s: { e: Emotion; png: boolean }, fading: boolean) => (
+  const layer = (s: { e: Emotion; png: boolean; file?: string }, fading: boolean) => (
     <div className={`mascot-layer${fading ? " fade-out" : " fade-in"}`} key={`${s.e}-${fading}`}>
       {s.png ? (
         <img
-          src={blink && hasBlink && !fading ? `mascot/${s.e}_blink.png` : `mascot/${s.e}.png`}
+          src={blink && hasBlink && !fading ? `mascot/${s.e}_blink.png` : `mascot/${s.file ?? s.e}.png`}
           alt=""
           draggable={false}
         />

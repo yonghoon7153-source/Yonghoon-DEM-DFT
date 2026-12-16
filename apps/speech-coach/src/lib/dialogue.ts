@@ -2,7 +2,7 @@
 // 규칙 = docs/04_relationship_design.md §3–§6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
-import { DIALOGUE, EMOTION_FALLBACK, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
+import { DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
 
@@ -168,6 +168,8 @@ export function contextVars(o: { topic?: string; talkDate?: string; today: strin
     const d = Math.round((new Date(o.talkDate + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
     if (d >= 1 && d <= 60) v.dday = d;
   }
+  const m = Math.round((new Date(MEETUP_DATE + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
+  if (m >= 1 && m <= 7) v.meetDays = m;
   return v;
 }
 

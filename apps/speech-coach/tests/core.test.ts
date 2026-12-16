@@ -7,6 +7,11 @@ import { itemScore } from "../src/lib/score.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
 import { say, vocative, gateEmotion, toneFor, endsWithHonorific, josa, applyJosa } from "../src/lib/dialogue.ts";
 import { CRITIQUES } from "../src/data/kb.ts";
+import { DEFAULT_SETTINGS } from "../src/lib/store.ts";
+import { contextVars } from "../src/lib/dialogue.ts";
+import { toEmotion, assetKeys, EXTERNAL_TO_V4 } from "../src/lib/mascotKeys.ts";
+import { mediaErrorMessage } from "../src/lib/sense.ts";
+import { EMOTIONS } from "../src/lib/types.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
 
@@ -162,10 +167,18 @@ test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 �
   for (let i = 0; i < 60; i++) if (say("greet_0", { stage: 4, name: "용훈", blendPrev: 0.7 })!.key.includes(":3:")) prev++;
   assert.ok(prev > 10 && prev < 60);
   for (let i = 0; i < 20; i++) assert.ok(!/:(4|5):/.test(say("greet_0", { stage: 5, name: "용훈", banmal: false })!.key));
-  const t = JSON.parse(readFileSync(new URL("../public/events/templates/evt_banmal_moment.json", import.meta.url), "utf8"));
+  // 숨은 장면: 형식 통과 · 등록됨 · 호감도 4단계 + 연습 연속 5일이 쌓였을 때 연습 끝(리포트)에서만 · 한 번만 · 홈 목록에 미리 안 뜬다
+  const t = JSON.parse(readFileSync(new URL("../public/events/evt_banmal_moment.json", import.meta.url), "utf8"));
   assert.deepEqual(validateEvent(t), []);
   const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
-  assert.ok(!idx.files.some((f: string) => f.includes("banmal")), "더미 장면이 실제로 뜨면 안 된다");
+  assert.ok(idx.files.includes("evt_banmal_moment.json"));
+  assert.ok(!JSON.stringify(t).includes("더미"));
+  const base: EventContext = { now: new Date("2026-12-16T23:30:00"), stage: 4, temperature: "warm" as any, unlocked: [], seen: {}, daysAway: 0, newStageReached: null, streak: 5, affinity: 300, milestones: {}, point: "report" };
+  assert.equal(pickEvents([t], base).show?.id, t.id);
+  assert.equal(pickEvents([t], { ...base, streak: 4 }).show, null);
+  assert.equal(pickEvents([t], { ...base, stage: 3 }).show, null);
+  assert.equal(pickEvents([t], { ...base, point: "home" }).show, null);
+  assert.equal(pickEvents([t], { ...base, seen: { [t.id]: "2026-12-10" } }).show, null);
 });
 
 test("조사: 슬롯 바로 뒤 조사는 {~조사} 로만 · 받침 따라 은/는 · 이/가 · 을/를 · 이면/면 · 이었/였 · 이야/야 · 으로/로", () => {
@@ -196,4 +209,55 @@ test("조사: 슬롯 바로 뒤 조사는 {~조사} 로만 · 받침 따라 은/
           const i = all.indexOf(c.title + (applyJosa(c.title + "{~은}").slice(c.title.length) === "은" ? "는" : "은"));
           assert.equal(i, -1, `조사 어긋남 ${c.title}: ${all}`);
         }
+});
+
+test("설정 기본값: {topic}·{dday} 가 채워져 맥락 줄이 켜지고 · 비우면 맥락 없는 줄로", () => {
+  assert.equal(DEFAULT_SETTINGS.researchTopic, "전고체 건식 양극 DEM·DFT");
+  assert.equal(DEFAULT_SETTINGS.talkDate, "2026-12-29");
+  const on = contextVars({ topic: DEFAULT_SETTINGS.researchTopic, talkDate: DEFAULT_SETTINGS.talkDate, today: "2026-12-16" });
+  assert.equal(on.topic, "전고체 건식 양극 DEM·DFT");
+  assert.equal(on.dday, 13);
+  assert.equal(on.meetDays, 4); // 12-20 모임은 따로 · dday 와 섞지 않는다
+  const off = contextVars({ topic: "", talkDate: "", today: "2026-12-25" }); // 모임도 지난 날
+  assert.ok(!("topic" in off) && !("dday" in off));
+  assert.ok(!("meetDays" in contextVars({ today: "2026-12-21" })) && !("meetDays" in contextVars({ today: "2026-12-10" })));
+  let ctxHit = 0;
+  for (let i = 0; i < 200; i++) {
+    const u = say("greet_0", { stage: 5, name: "용훈", banmal: true, vars: on })!;
+    if (u.bubbles.join(" ").includes("13일") || u.bubbles.join(" ").includes("4일")) ctxHit++;
+    const v = say("greet_0", { stage: 5, name: "용훈", banmal: true, vars: off })!;
+    assert.ok(!/\d+일 남/.test(v.bubbles.join(" ")) && !v.bubbles.join(" ").includes("{"), v.bubbles.join(" "));
+  }
+  assert.ok(ctxHit > 0, "값이 있으면 맥락 줄이 나온다");
+});
+
+test("오늘 소재: 목소리 메타는 1줄 이하 · 긴 숫자(잡 번호·수치) 없음 · 모임 줄은 {meetDays} 로만 · 보고서 말투 없음", () => {
+  const all = Object.values(DIALOGUE).flatMap((t) => Object.values(t).flatMap((x) => [...x!.lines]));
+  assert.ok(all.filter((l) => /목소리/.test(l) && /골랐|고른/.test(l)).length <= 1);
+  for (const l of all) assert.ok(!/\d{4,}|잡 ?번호|job/i.test(l), l);
+  for (const l of all) if (/데이너스|모임/.test(l)) assert.ok(l.includes("{meetDays}"), `모임 줄은 날짜 슬롯과 함께: ${l}`);
+  assert.ok(all.some((l) => l.includes("주간보고")) && all.some((l) => l.includes("검사기")) && all.some((l) => l.includes("REIL")));
+});
+
+test("마스코트 키: 외부 PNG 키 → v4 표정 · v4 키는 그대로 · 모르는 키는 idle · 그림 후보 첫째는 v4 키", () => {
+  for (const e of EMOTIONS) {
+    assert.equal(toEmotion(e), e);
+    assert.equal(assetKeys(e)[0], e);
+  }
+  for (const [k, e] of Object.entries(EXTERNAL_TO_V4)) assert.equal(toEmotion(k), e);
+  for (const k of ["waiting", "shy", "sulky", "affectionate", "cheering"]) assert.ok(k in EXTERNAL_TO_V4, k);
+  assert.equal(toEmotion("dancing"), "idle");
+  assert.equal(toEmotion(undefined), "idle");
+  assert.ok(assetKeys("cheer").includes("cheering") && assetKeys("worried").includes("sulky"));
+  assert.ok(assetKeys("thinking").includes("idle"), "별칭 그림도 없으면 idle 그림이라도");
+  assert.deepEqual(validateEvent({ id: "evt_x", formatVersion: 1, title: "t", trigger: { type: "manual" }, lines: [{ speaker: "yongsuni", emotion: "shy", text: "a" }] }), []);
+  assert.ok(validateEvent({ id: "evt_x", formatVersion: 1, title: "t", trigger: { type: "manual" }, lines: [{ speaker: "yongsuni", emotion: "dancing", text: "a" }] }).length > 0);
+});
+
+test("권한·장치: 거부 · 없음 · 사용 중 · 보안 연결 아님 → 앱이 안 멈추고 안내 문구", () => {
+  assert.match(mediaErrorMessage({ name: "NotAllowedError" }, "mic"), /권한/);
+  assert.match(mediaErrorMessage({ name: "NotFoundError" }, "camera"), /찾지 못했어요.*목소리만/);
+  assert.match(mediaErrorMessage({ name: "NotReadableError" }, "mic"), /다른 앱/);
+  assert.match(mediaErrorMessage(null, "mic"), /https/);
+  assert.match(mediaErrorMessage(new Error("x"), "mic"), /권한을 확인/);
 });

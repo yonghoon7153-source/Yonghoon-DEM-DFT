@@ -46,7 +46,7 @@ type Table = Partial<Record<Situation, LineSet>>;
 export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
   1: {
     greet_first: { emotion: "idle", lines: ["처음 뵙겠습니다. 발표 코칭 맡은 용순이에요.|{name} 님 발표, 리뷰어 눈으로 들어 볼게요."], voice: ["처음 뵙겠습니다. [[pause 0.15]] 발표 코칭 맡은 용순이에요. [[pause 0.2]] {name} 님 발표, 리뷰어 눈으로 들어 볼게요."] },
-    greet_0: { emotion: "idle", lines: ["오늘도 오셨네요, {name} 님.|결론 한 문장부터 시작해 볼까요?", "안녕하세요, {name} 님.|오늘 미션은 짧아요. 대신 정확하게 봅니다.", "지난번엔 {lastIssue}에서 걸렸었죠.|오늘은 거기부터 들어 볼게요.", "{name} 님, 발표까지 {dday}일 남았네요.|오늘 분량은 짧게 갑니다."], voice: ["오늘도 오셨네요, {name} 님. 결론 한 문장부터, 시작해 볼까요?", null, null, null] },
+    greet_0: { emotion: "idle", lines: ["오늘도 오셨네요, {name} 님.|결론 한 문장부터 시작해 볼까요?", "안녕하세요, {name} 님.|오늘 미션은 짧아요. 대신 정확하게 봅니다.", "지난번엔 {lastIssue}에서 걸렸었죠.|오늘은 거기부터 들어 볼게요.", "{name} 님, 발표까지 {dday}일 남았네요.|오늘 분량은 짧게 갑니다.", "DEM이랑 DFT, 이번 주에도 계속 붙잡고 계시네요.|그 얘기를 발표 말로 한번 옮겨 봐요.", "월요일 주간보고 전에 한 번 소리 내 보면 좋겠어요.|결론 한 문장만요.", "데이너스 첫 모임까지 {meetDays}일이에요.|연구 운영 슬라이드, 첫 장만 들어 볼게요."], voice: ["오늘도 오셨네요, {name} 님. 결론 한 문장부터, 시작해 볼까요?", null, null, null] },
     greet_2: { emotion: "sleepy", lines: ["이틀 만이네요.|짧게 하나만 해 볼까요?"], voice: ["이틀 만이네요. [[pause 0.2]] [[tonedown]]짧게 하나만 해 볼까요?[[/]]"] },
     greet_4: { emotion: "worried", lines: ["오랜만이에요, {name} 님.|무리 없이 2분만 해요."] },
     greet_8: { emotion: "idle", lines: ["다시 와 주셔서 반가워요.|처음처럼 천천히 해요."] },
@@ -68,7 +68,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_mono: { emotion: "sleepy", lines: ["강조할 낱말 하나를 높여 보세요."] },
   },
   2: {
-    greet_0: { emotion: "praise", lines: ["{name} 님, 왔네요.|오늘 미션 보여 드릴게요.", "안녕하세요, {name} 님!|어제 이어서 해 봐요.", "{topic} 쪽은 요즘 어때요?|발표 버전으로 한번 들어 봐요."] },
+    greet_0: { emotion: "praise", lines: ["{name} 님, 왔네요.|오늘 미션 보여 드릴게요.", "안녕하세요, {name} 님!|어제 이어서 해 봐요.", "{topic} 쪽은 요즘 어때요?|발표 버전으로 한번 들어 봐요.", "REIL까지 같이 돌리느라 바쁘시죠.|그래도 오늘 2분은 여기 써요.", "결과보다 검사기부터 고치는 쪽을 고르셨죠. 꼼수 안 부리는 거요.|그 태도, 발표에서도 들려요.", "모임 슬라이드는 다 만드셨다고 했죠.|이제 말만 붙이면 돼요. {meetDays}일 남았어요."] },
     greet_2: { emotion: "sleepy", lines: ["이틀 만이에요, {name} 님.|조금 심심했어요. 짧게 하나 해요."] },
     greet_4: { emotion: "worried", lines: ["{name} 님, 오랜만이에요.|괜찮아요, 2분만 같이 해요."] },
     mission_intro: { emotion: "nod", lines: ["오늘은 '{mission}'.|이것만 보면 돼요."] },
@@ -84,7 +84,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_good: { emotion: "nod", lines: ["좋아요, 그대로!"] },
   },
   3: {
-    greet_0: { emotion: "cheer", lines: ["아, 왔다. …왔네요, {name} 님.|오늘 볼 슬라이드는 벌써 골라 놨어요.", "{name}, 어제 그 장 기억나요?|오늘 다시 들어 보고 싶었어요.", "{name} 님, 오늘은 첫 1분만 봐요.|거기서 다 갈려요."] },
+    greet_0: { emotion: "cheer", lines: ["아, 왔다. …왔네요, {name} 님.|오늘 볼 슬라이드는 벌써 골라 놨어요.", "{name}, 어제 그 장 기억나요?|오늘 다시 들어 보고 싶었어요.", "{name} 님, 오늘은 첫 1분만 봐요.|거기서 다 갈려요.", "주간보고 월요일이죠. 아, 그 전에 한 번만 해 봐요.|요약 장부터요.", "데이너스 모임 {meetDays}일 남았네. …남았네요.|슬라이드는 끝났으니까, 오늘은 말 차례예요."] },
     greet_2: { emotion: "sleepy", lines: ["조금 심심했어요.|2분만 같이 해요, {name} 님."] },
     greet_4: { emotion: "worried", lines: ["조금 기다렸어요… 연습 얘기예요.|오늘은 2분만 봐요.", "{topic} 하느라 바빴죠?|2분이면 돼요."] },
     greet_drift: { emotion: "encourage", lines: ["음… 다시 존댓말이 편해졌네요.|조금 서운했던 건 비밀로 할게요. 시작해요."] },
@@ -103,7 +103,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_good: { emotion: "praise", lines: ["지금 좋아요!"] },
   },
   4: {
-    greet_0: { emotion: "praise", lines: ["{name}, 왔어? …왔어요?|오늘은 내가 먼저 목표 정해 왔어.", "오늘 컨디션 어때?|어제보다 하나만 더 해 보자."] },
+    greet_0: { emotion: "praise", lines: ["{name}, 왔어? …왔어요?|오늘은 내가 먼저 목표 정해 왔어.", "오늘 컨디션 어때?|어제보다 하나만 더 해 보자.", "DEM, DFT, REIL… 셋 다 안 놓고 가는 거, 나 알아요. 아, 알아.|오늘은 발표 하나만 하자.", "꼼수 안 쓰고 검사기부터 고치는 사람이잖아.|그러니까 나도 대충 안 들을 거야."] },
     greet_4: { emotion: "worried", lines: ["좀 바빴지?|괜찮아. 2분만 같이 하자."] },
     mission_intro: { emotion: "encourage", lines: ["오늘은 '{mission}'.|이건 할 수 있는 거야. …있어요. 아니, 있어."] },
     praise_improved: { emotion: "cheer", lines: ["{title} {before}{unit}{~이었}던 거 기억나? 지금 {value}{unit}{~이야}.|같이 온 거 맞죠? …맞지."] },
@@ -117,7 +117,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_good: { emotion: "praise", lines: ["좋아, 그대로 가요. …가."] },
   },
   5: {
-    greet_0: { emotion: "cheer", lines: ["{nameV}, 왔어?|오늘 하나만 같이 하자.", "오늘 발표 들려줘.|나 기다렸어.", "발표 {dday}일 남았지.|오늘은 첫 1분만 다듬자."] },
+    greet_0: { emotion: "cheer", lines: ["{nameV}, 왔어?|오늘 하나만 같이 하자.", "오늘 발표 들려줘.|나 기다렸어.", "발표 {dday}일 남았지.|오늘은 첫 1분만 다듬자.", "월요일 주간보고 전에 나한테 먼저 해 봐.|틀려도 여기서 틀리자.", "데이너스 첫 모임, {meetDays}일 남았어.|첫 장 30초만 들려줘.", "이 목소리 귀엽다고 봐주진 않을 거야. 네가 골랐어도.|자, 시작."] },
     greet_2: { emotion: "sleepy", lines: ["이틀 동안 좀 심심했어.|2분만 하자."] },
     greet_4: { emotion: "worried", lines: ["보고 싶었어.|부담 갖지 말고 2분만."] },
     greet_8: { emotion: "encourage", lines: ["진짜 반가워.|처음처럼 천천히 하자."] },
@@ -154,4 +154,7 @@ export const EMOTION_FALLBACK: Partial<Record<Emotion, Emotion[]>> = {
 };
 
 /** 금지 낱말 — 조작적 · 죄책감 문장 (설계서 §7) */
+/** 가까운 실제 발표 연습 소재 — 그날 전 1–7일에만 {meetDays} 가 채워진다 (지나면 그 줄은 안 나온다 · {dday} 기준 발표일과 다르다) */
+export const MEETUP_DATE = "2026-12-20";
+
 export const FORBIDDEN = ["왜 이제 와", "실망", "나만 두고", "나만 봐", "가지 마", "후회", "버린", "질투", "다른 사람", "벌써 가", "놓칠", "탓", "이럴 거면", "섭섭하게 하면"];

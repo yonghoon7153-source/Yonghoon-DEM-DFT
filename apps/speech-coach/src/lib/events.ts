@@ -4,6 +4,7 @@
 
 import { EMOTIONS, type Emotion } from "./types.ts";
 import { FORBIDDEN } from "../data/yongsuni.ts";
+import { EXTERNAL_TO_V4 } from "./mascotKeys.ts";
 import type { Temperature } from "./habit.ts";
 
 export const EVENT_FORMAT_VERSION = 1;
@@ -95,7 +96,7 @@ export function validateEvent(e: unknown): string[] {
     } else {
       if (typeof l.text !== "string") err.push(`lines[${i}] text 없음`);
       if (!["yongsuni", "narration", "user"].includes(l.speaker)) err.push(`lines[${i}] speaker 값`);
-      if (l.emotion && !EMOTIONS.includes(l.emotion)) err.push(`lines[${i}] emotion '${l.emotion}' 은 12종이 아님`);
+      if (l.emotion && !EMOTIONS.includes(l.emotion) && !(String(l.emotion) in EXTERNAL_TO_V4)) err.push(`lines[${i}] emotion '${l.emotion}' 은 12종도 외부 별칭도 아님`);
       if (l.goto && l.goto !== "end" && !labels.has(l.goto)) err.push(`lines[${i}] goto '${l.goto}' 없는 label`);
       for (const bad of FORBIDDEN) if (l.text?.includes(bad)) err.push(`lines[${i}] 금지 낱말 '${bad}'`);
     }

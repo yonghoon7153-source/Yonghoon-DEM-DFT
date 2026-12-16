@@ -112,17 +112,22 @@ export class Sensor {
 
   async start(): Promise<string[]> {
     const warnings: string[] = [];
+    if (!navigator.mediaDevices?.getUserMedia) {
+      warnings.push(mediaErrorMessage(null, "mic"));
+      this.t0 = performance.now();
+      return warnings;
+    }
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
         video: this.opts.useCamera ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false,
       });
-    } catch {
+    } catch (e1) {
       try {
         this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (this.opts.useCamera) warnings.push("카메라를 못 열었어요. 목소리만 잴게요.");
-      } catch {
-        warnings.push("마이크를 못 열었어요. 브라우저 권한을 확인해 주세요.");
+        if (this.opts.useCamera) warnings.push(mediaErrorMessage(e1, "camera"));
+      } catch (e2) {
+        warnings.push(mediaErrorMessage(e2, "mic"));
       }
     }
     this.t0 = performance.now();
@@ -391,4 +396,16 @@ export function pitchHz(buf: Float32Array, rate: number): number | null {
     }
   }
   return best / e0 > 0.5 && bestLag ? rate / bestLag : null;
+}
+
+/** 권한 거부 · 장치 없음 · 사용 중 · 보안 연결 아님 → 사람이 읽는 안내 (실기기에서는 아직 못 봤다) */
+export function mediaErrorMessage(err: unknown, kind: "mic" | "camera"): string {
+  const name = (err as { name?: string } | null)?.name ?? "";
+  const what = kind === "mic" ? "마이크" : "카메라";
+  const tail = kind === "camera" ? " 목소리만 잴게요." : " 기록 없이 화면만 열어 둘게요.";
+  if (!err) return `이 브라우저에서는 ${what}를 열 수 없어요. https 주소로 열었는지 확인해 주세요.${tail}`;
+  if (name === "NotAllowedError" || name === "SecurityError") return `${what} 권한이 꺼져 있어요. 브라우저 주소창 옆 설정에서 허용해 주세요.${tail}`;
+  if (name === "NotFoundError" || name === "OverconstrainedError") return `${what}를 찾지 못했어요. 연결된 장치를 확인해 주세요.${tail}`;
+  if (name === "NotReadableError" || name === "AbortError") return `${what}를 다른 앱이 쓰고 있는 것 같아요. 통화·녹음 앱을 닫고 다시 시작해 주세요.${tail}`;
+  return `${what}를 못 열었어요. 브라우저 권한을 확인해 주세요.${tail}`;
 }
