@@ -1,0 +1,207 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [131, 152],
+      "text": "선배! 엔비디아\n드디어 반토막!",
+      "font_size": 23,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [333, 160],
+      "text": "왜 신나? 간밤에\n52주 신저가래!",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [538, 161],
+      "text": "저 형님 칩 반값!\n오늘 커피 쏠게요!",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [734, 160],
+      "text": "세일인 줄 알고\n지하실 구경한다?",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [140, 495],
+      "text": "그럼 국장 반도체\n프리장 줍줍이죠!",
+      "font_size": 23,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [330, 504],
+      "text": "방금 산 거…\n취소 안 돼, 임마",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [545, 494],
+      "text": "선배는 고점이라\n배 아파서 그렇죠?",
+      "font_size": 22,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [735, 506],
+      "text": "두 달 전 내 평단\n2배 올라야 본전",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [139, 833],
+      "text": "어? 프리장 벌써\n삼전닉스 파래요?!",
+      "font_size": 22,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [326, 844],
+      "text": "5천선 시험대래…\n방금 1층 물렸네",
+      "font_size": 20,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4,
+      "dy": 1
+    },
+    {
+      "seed": [531, 827],
+      "text": "선배… 카페 커피\n반등 오면 쏠게요",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [737, 831],
+      "text": "나도 두 달째\n믹스만 마시는 중",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    }
+  ],
+  "screens": [
+    {
+      "seed": [235, 256],
+      "white_thresh": 230,
+      "rectangular_walls": true,
+      "pad_x": 4,
+      "pad_y": 3,
+      "gap": 2,
+      "badge": {
+        "text": "12/15 미국 마감",
+        "size": 7.0,
+        "px": 4,
+        "py": 1.5,
+        "bg": [44, 90, 142, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
+      },
+      "value": {
+        "text": "$119.22",
+        "size": 16,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      },
+      "subtitle": {
+        "text": "전일 대비 -3.56%",
+        "size": 8.4,
+        "weight": "bold",
+        "fill": [30, 36, 43, 255]
+      }
+    },
+    {
+      "seed": [230, 1000],
+      "white_thresh": 230,
+      "rectangular_walls": true,
+      "pad_x": 4,
+      "pad_y": 3,
+      "gap": 2.5,
+      "badge": {
+        "text": "12/16 08:55 프리장",
+        "size": 7.2,
+        "px": 3.5,
+        "py": 1.5,
+        "bg": [44, 90, 142, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
+      },
+      "title": {
+        "text": "삼전·닉스 1~2%↓",
+        "size": 9.4,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      },
+      "subtitle": {
+        "text": "전일 코스피 5,010.04",
+        "size": 7.8,
+        "weight": "bold",
+        "fill": [30, 36, 43, 255]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "rect": [537, 329, 725, 340],
+      "bg_rgba": [44, 90, 142, 255],
+      "feather_px": 0,
+      "texts": [
+        {
+          "text": "12/15 미국 마감 · 전일 대비",
+          "center": [631.0, 334.5],
+          "size": 8.5,
+          "weight": "bold",
+          "fill": [255, 255, 255, 255]
+        }
+      ]
+    },
+    {
+      "rect": [537, 340, 725, 352],
+      "bg_rgba": [252, 252, 250, 255],
+      "feather_px": 0,
+      "texts": [
+        {
+          "text": "S&P500 -1.30% · 나스닥 -0.87%",
+          "center": [631.0, 346.0],
+          "size": 9.2,
+          "weight": "bold",
+          "fill": [44, 90, 142, 255]
+        }
+      ]
+    }
+  ],
+  "footer": "2026-12-16 09:00 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13.5,
+  "footer_rgba": [92, 96, 104, 255]
+}
