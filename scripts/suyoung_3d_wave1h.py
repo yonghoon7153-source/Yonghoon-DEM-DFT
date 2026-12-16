@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suyoung 3D Wave 1H tooling (v0.5): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
+"""Suyoung 3D Wave 1H tooling (v0.6): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
 
 Registration draft: docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
 
@@ -94,6 +94,27 @@ TECH_ERROR or output form only):
     ends in the fixed-code record too (agy W1HV04-P2-03)
   - FIX-4 the detail record writes a Decimal as its own text (agy W1HV04-P3-01); a 12c recompute that carries a
     w1h_window record must name the registered rule (agy W1HV04-P3-02)
+
+v0.6 (after launch, before any 14c result; two-window narrow recheck W1H-V05-RECHECK-1216, registration section 8-A
+A-9): thresholds, the tau2_geom16 definition, the verdict table and the priority are still unchanged.  Added (all
+TECH_ERROR or output form only):
+  - FIX-1 a JSON integer takes the rule of the other spellings: its value must be the shortest float64 text of the
+    float it becomes (v0.5 compared it with the float's exact binary value, so 1000000000000000100 was refused as an
+    integer and passed as '1000000000000000100.0', 1000000000000000128 the other way round); integers below 2**53 are
+    unchanged, the integer format checks of identity / count fields are kept (Codex H5-P101)
+  - FIX-2 the value types of an evaluator record are named: dict / list / tuple, str, bool, None and the numbers
+    Decimal, int, float of exactly those types, and NumPy float64 when its text (str) is its value; any other value (an
+    extended-precision or other NumPy scalar, an array of any shape, Fraction, complex, bytes, a set, a subclass of
+    Decimal / int / float ...) is raw_number_type before any float is made of it - the stored-digit checks and the
+    frozen exact arithmetic (str of a row value) then read one number (Codex H5-P102)
+  - FIX-3 the output name is read from the command-line text before it becomes a path: a text that ends in a path
+    separator or whose last part is '', '.' or '..' ('marker/.', 'marker/') is output_path_without_name (Codex H5-P201)
+  - FIX-4 the argument parsers write their help, usage and error texts and flush at once; a write that fails is the
+    fixed-code record (step CLI, rc 2) instead of a swallowed error or the interpreter's exit-time flush failure
+    (Codex H5-P202, agy W1HV05-P3-01)
+  - FIX-5 the help formatter takes colour off itself where the running argparse formatter has the switch: Python 3.14
+    builds formatters as formatter_class(prog=...) and the formatter's own default (colour on) asks the console in its
+    __init__, which ArgumentParser(color=False) does not reach (agy W1HV05-P2-01)
 """
 from __future__ import annotations
 
@@ -132,8 +153,8 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 
 WAVE1H_LABEL = "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014"
-WAVE1H_TOOL_VERSION = "v0.5"
-WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_5"
+WAVE1H_TOOL_VERSION = "v0.6"
+WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_6"
 WAVE1H_PREREG_PATH = "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
 WAVE1G_TOOL_SHA256_PIN = "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a"
 WAVE1H_PRODUCER_SHA256: dict[str, str] = dict(w1g.WAVE1G_PRODUCER_SHA256)
@@ -743,43 +764,71 @@ def raw_rows_off_precision_w1h(twin: Any, *, kind: str) -> list[str]:
     return errs
 
 
+def _shortest_float64_code_w1h(x: Decimal | int) -> str | None:
+    """The registration's rule (section 8-A A-8) for an exact value x (a Decimal or an int): x must be the value of the
+    shortest float64 text of the float it becomes (any spelling: 4.5900 = 459e-2 = 4.59; -0.0 = 0)."""
+    try:
+        f = float(x)
+    except OverflowError:  # an int beyond float64
+        return "raw_number_out_of_range"
+    if not math.isfinite(f):  # a Decimal beyond float64
+        return "raw_number_out_of_range"
+    if f == 0.0 and x != 0:
+        return "raw_number_underflow"
+    if Decimal(repr(f)) != x:
+        return "raw_number_not_float64"
+    return None
+
+
+def _text_is_value_w1h(val: Any, value: Decimal) -> bool:
+    """v0.6 FIX-2: does the value's text (str) read as the same number?  The frozen transport arithmetic reads row
+    values through str(), the checks read float(); NumPy prints a float64 by its own rules (print options)."""
+    try:
+        return Decimal(str(val)) == value
+    except Exception:  # noqa: BLE001 - a text that is no number, or a str() that fails: not the same number
+        return False
+
+
 def raw_number_code_w1h(val: Any) -> str | None:
-    """v0.5 (Codex H4-P101, agy W1HV04-P2-01; ledger W1HHC-P101, W1HHA-P201): the general rule for one number, read
-    before any float conversion.  A Decimal (a JSON source token read with parse_float=Decimal, or a value given to the
-    API) and an integer must be exactly the value of the float64 they become - the shortest float64 text of that float,
-    any spelling (4.5900 = 459e-2 = 4.59; -0.0 = 0):
+    """v0.5 (Codex H4-P101, agy W1HV04-P2-01; ledger W1HHC-P101, W1HHA-P201): the general rule for one value of a JSON
+    input or an API record, read before any float conversion.  A Decimal (a JSON source token read with
+    parse_float=Decimal, or a value given to the API) and an integer must be exactly the value of the shortest float64
+    text of the float they become, any spelling (4.5900 = 459e-2 = 4.59; -0.0 = 0):
       raw_number_underflow     a non-zero value that becomes +-0.0
       raw_number_out_of_range  beyond the float64 range (the float reader refuses such a token as non-finite first)
       raw_number_not_float64   any other difference (more digits than the float keeps; an integer above 2**53 ...)
       raw_number_nonfinite     a Decimal NaN / Infinity (API; the JSON loader refuses those first)
-      raw_number_type          a number of another type (Fraction, complex: not a JSON value)
-    None = the number passes.  A binary float is its own value (non-finite floats are the existing checks' business);
-    bool, None and strings are not numbers here."""
-    if val is None or isinstance(val, (bool, np.bool_, str, bytes)):
+      raw_number_type          a value of a type a record does not hold (v0.6: see below)
+    None = the value passes.  A binary float is its own value (non-finite floats are the existing checks' business);
+    bool, None and strings are not numbers here; dict / list / tuple are walked by raw_number_errors_w1h.
+
+    v0.6 FIX-1 (Codex H5-P101; ledger proposal W1HIC-P101): an integer takes the same rule (v0.5 compared it with the
+    float's exact binary value: 1000000000000000100 refused, 1000000000000000128 passed - the decimal and exponent
+    spellings of the same values the other way round).  Below 2**53 every integer is its own shortest float64 text, so
+    nothing a producer writes changes; identity / count fields keep their own integer format checks.
+    v0.6 FIX-2 (Codex H5-P102; ledger proposal W1HIC-P102): the value types are named - None, bool, str and the numbers
+    Decimal, int and float of exactly those types, and NumPy float64 (a float subclass holding the same 64-bit value)
+    when its text is its value.  Any other value is raw_number_type: an extended-precision or other NumPy scalar
+    (np.longdouble('-1e-400') became -0.0 in the frozen checks), a NumPy bool or integer, an array of any shape (0-d
+    included), Fraction, complex, bytes, a set, a subclass of Decimal / int / float (its str() or float() may be another
+    number) or any other object - float(), str() or indexing would read it as a number this rule never saw."""
+    if isinstance(val, (dict, list, tuple)):
+        return None  # containers: raw_number_errors_w1h walks them
+    if val is None or isinstance(val, (bool, str)):
         return None
-    if isinstance(val, Decimal):
+    if type(val) is Decimal:
         if not val.is_finite():
             return "raw_number_nonfinite"
+        return _shortest_float64_code_w1h(val)
+    if type(val) is int:  # bool is not int by type; a NumPy integer is not an int
+        return _shortest_float64_code_w1h(val)
+    if type(val) is float:
+        return None
+    if type(val) is np.float64:  # the same 64-bit value; its text by NumPy's rules must be that value too
         f = float(val)
-        if not math.isfinite(f):
-            return "raw_number_out_of_range"
-        if f == 0.0 and val != 0:
-            return "raw_number_underflow"
-        if Decimal(repr(f)) != val:
-            return "raw_number_not_float64"
-        return None
-    if isinstance(val, (int, np.integer)):
-        i = int(val)
-        try:
-            f = float(i)
-        except OverflowError:
-            return "raw_number_out_of_range"
-        return None if f == i else "raw_number_not_float64"
-    if isinstance(val, (float, np.floating)):
-        return None
-    if isinstance(val, numbers.Number):
-        return "raw_number_type"
-    return None
+        if not math.isfinite(f) or _text_is_value_w1h(val, Decimal(repr(f))):
+            return None
+    return "raw_number_type"
 
 
 def _gate_digits_ok_w1h(val: Any, digits: int) -> bool:
@@ -800,7 +849,9 @@ def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
     general rule (raw_number_code_w1h); for a receipt (kind 'receipt'; the API's assembled record is one) also the
     stored digits of the registered gate fields at its top level (WAVE1H_GATE_STORAGE_DIGITS).  Raw entries
     '<code>:<path>' (published as the fixed code without the path) and 'raw_storage_off_precision:<field>'.  The
-    transport rows keep their own v0.4 rule as well (raw_rows_off_precision_w1h / check_rows_storage_w1h)."""
+    transport rows keep their own v0.4 rule as well (raw_rows_off_precision_w1h / check_rows_storage_w1h).
+    v0.6: every value that is not a dict / list / tuple goes through raw_number_code_w1h, so a value of a type a record
+    does not hold (FIX-2) is listed too (raw_number_type:<path>)."""
     errs: list[str] = []
     stack: list[tuple[str, Any]] = [("", obj)]
     while stack:
@@ -2207,8 +2258,24 @@ _NO_FILE_NAME_PARTS: frozenset[str] = frozenset({"", ".", ".."})
 def _require_output_name_w1h(path: Any) -> None:
     """v0.5 FIX-2: an output path must end in a file name - '.', '/', '' and '..' made the detail path or the refusal
     marker with Path.with_name outside the write guard (rc 1, traceback with the tool path).  Checked before any path
-    is made from it or anything is computed; else _OutputWriteFailed('output_path_without_name')."""
-    if path is not None and Path(path).name in _NO_FILE_NAME_PARTS:
+    is made from it or anything is computed; else _OutputWriteFailed('output_path_without_name').
+
+    v0.6 FIX-3 (Codex H5-P201; ledger proposal W1HIC-P201): the command line gives the output as text, and the text is
+    read before it becomes a path - pathlib drops a trailing separator and a last '.' ('marker/.' and 'marker/' both
+    read 'marker', whose file VERIFY_REUSE then overwrote and beside which RUN_TAU2_16 wrote two records).  The text's
+    last part after the last path separator must be a name: '', '.' or '..' (a text that ends in a separator has the
+    last part '') is no file name.  A Path given in code is read by its name as before."""
+    if path is None:
+        return
+    if isinstance(path, str):
+        last = path
+        for sep in (os.sep, os.altsep):
+            if sep:
+                last = last.rsplit(sep, 1)[-1]
+        if last in _NO_FILE_NAME_PARTS:
+            raise _OutputWriteFailed("output_path_without_name")
+        return
+    if Path(path).name in _NO_FILE_NAME_PARTS:
         raise _OutputWriteFailed("output_path_without_name")
 
 
@@ -2401,9 +2468,11 @@ def _eval_pair_w1h(
                 "d_phi_deformed_j_load": None, "d_f_am_top_hold_end": None, "rel_tau2_geom16": None,
                 "pair_pressure_parity": {}, "qc": {}, "window": {}, "npz_checked": {"12c": False, "14c": False}}
     # v0.5 FIX-1 (Codex H4-P101, agy W1HV04-P2-01): every number of both records under the general rule and the gate
-    # fields' stored digits before any frozen function sees them; a pair that fails goes no further (no frozen check,
-    # no comparison number, not even in the detail record) - the CLI refuses such a file at its entry already.  The
-    # transport rows' stored-digit codes are listed with it (their v0.4 rule, digits part only).
+    # fields' stored digits before any frozen check of this pair sees them; a pair that fails goes no further (no
+    # comparison number, not even in the detail record) - the CLI refuses such a file at its entry already.  The
+    # transport rows' stored-digit codes are listed with it (their v0.4 rule, digits part only).  v0.6 (Codex H5-P301,
+    # wording): that pair's scientific comparison and state-file checks are skipped; the completion class of the
+    # returned record (evaluate_w1h_refine_12c_14c) is still computed for every arm.
     raw = [f"{t12}:{e}" for e in raw_number_errors_w1h(a12, kind="receipt")]
     raw += [f"{t14}:{e}" for e in raw_number_errors_w1h(a14, kind="receipt")]
     if raw:
@@ -2897,21 +2966,62 @@ def _cli_eval(a: argparse.Namespace) -> int:
         return 2
 
 
+def _takes_color_w1h(fn: Any) -> bool:
+    """Does the running argparse callable have a 'color' parameter (Python 3.14 and later)?  No version test."""
+    try:
+        return "color" in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+class _HelpFormatterW1H(argparse.HelpFormatter):
+    """v0.6 FIX-5 (agy W1HV05-P2-01; ledger proposal W1HIA-P201): Python 3.14 argparse builds every help formatter as
+    formatter_class(prog=...) - without the parser's colour switch - and the formatter's own colour default (on) asks
+    the console (_colorize.can_colorize -> isatty) in __init__; ArgumentParser(color=False) did not reach it, so on a
+    closed console the v0.5 parser still failed while it was being built (step CLI).  This formatter takes colour off
+    itself wherever the running formatter has the switch (read when it is built)."""
+
+    def __init__(self, *args: Any, **kw: Any) -> None:
+        if _takes_color_w1h(argparse.HelpFormatter.__init__):
+            kw["color"] = False
+        super().__init__(*args, **kw)
+
+
+class _ArgumentParserW1H(argparse.ArgumentParser):
+    """v0.6 FIX-4 (Codex H5-P202, agy W1HV05-P3-01; ledger proposals W1HIC-P202, W1HIA-P301): argparse writes its help,
+    usage and error texts through _print_message and swallows a failed write (exit status 0 or 1, nothing reported),
+    and a help text left in a block-buffered stdout whose reader has gone was flushed only by the interpreter at exit,
+    after argparse's own SystemExit had passed main()'s last flush (exit status 120, 'Exception ignored').  This parser
+    writes and flushes at once; a failure leaves as _OutputWriteFailed, and main() prints the fixed-code record (step
+    CLI, rc 2).  The sub-command parsers are of this class too (add_subparsers takes the parent's class)."""
+
+    def _print_message(self, message: str, file: Any = None) -> None:
+        if not message:
+            return
+        stream = file or sys.stderr
+        try:
+            stream.write(message)
+            stream.flush()
+        except Exception as exc:  # noqa: BLE001 - a closed, broken or missing console
+            raise _OutputWriteFailed(type(exc).__name__) from None
+
+
 def _argparse_kw_w1h() -> dict[str, Any]:
     """v0.5 FIX-3 (agy W1HV04-P2-03): Python 3.14 argparse asks the console about colour (_colorize.can_colorize ->
     isatty) whenever it builds a help formatter, which add_argument does while the parser is being built; on a closed
     console that raised ValueError outside main()'s guard.  This tool never prints coloured help: colour off wherever
-    argparse has the switch - read from the running argparse when the parser is built (no version test)."""
-    try:
-        params = inspect.signature(argparse.ArgumentParser.__init__).parameters
-    except (TypeError, ValueError):
-        return {}
-    return {"color": False} if "color" in params else {}
+    argparse has the switch - read from the running argparse when the parser is built (no version test).
+    v0.6 FIX-5: and the help formatter of every parser is _HelpFormatterW1H (the parser's switch does not reach the
+    formatter's own default on 3.14)."""
+    kw: dict[str, Any] = {"formatter_class": _HelpFormatterW1H}
+    if _takes_color_w1h(argparse.ArgumentParser.__init__):
+        kw["color"] = False
+    return kw
 
 
 def _build_parser_w1h() -> argparse.ArgumentParser:
     kw = _argparse_kw_w1h()
-    ap = argparse.ArgumentParser(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.5", **kw)
+    ap = _ArgumentParserW1H(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.6", **kw)
     ap.add_argument("--check-w1h", action="store_true", help="registry + producer / frozen Wave 1G pins self-check")
     sub = ap.add_subparsers(dest="cmd")
 
@@ -2940,7 +3050,7 @@ def _build_parser_w1h() -> argparse.ArgumentParser:
                        help="adopted manifest; refuse before computing if the running code is not the adopted one")
     p_t16.add_argument("--run-id", default=None,
                        help="this run's id (one per CPU run, the same for every step); absent -> REFUSED_RUN_STAMP")
-    p_t16.add_argument("--out", type=Path, required=True)
+    p_t16.add_argument("--out", type=str, required=True)   # v0.6 FIX-3: the text is checked before it becomes a path
 
     p_ru = sub.add_parser("VERIFY_REUSE", help="12c reuse file pins (receipt raw or repo-masked, sealed t16, .npz)",
                           **kw)
@@ -2948,7 +3058,7 @@ def _build_parser_w1h() -> argparse.ArgumentParser:
     p_ru.add_argument("--receipt", type=Path, required=True)
     p_ru.add_argument("--t16", type=Path, required=True)
     p_ru.add_argument("--npz", type=Path, default=None)
-    p_ru.add_argument("--out", type=Path, default=None)
+    p_ru.add_argument("--out", type=str, default=None)     # v0.6 FIX-3 (text first, as above)
 
     p_ev = sub.add_parser("EVAL_W1H", help="EVAL_W1H_REFINE_12C_14C (two seeds, strict AND)", **kw)
     for s in ("101", "202"):
@@ -2964,7 +3074,7 @@ def _build_parser_w1h() -> argparse.ArgumentParser:
                       help="the single adopted manifest (absent -> TECH_ERROR manifest_not_given)")
     p_ev.add_argument("--run-id", default=None,
                       help="this run's id; every Wave 1H t16 input must carry it (absent -> TECH_ERROR)")
-    p_ev.add_argument("--out", type=Path, required=True)
+    p_ev.add_argument("--out", type=str, required=True)    # v0.6 FIX-3 (text first, as above)
 
     p_hyg = sub.add_parser("HYGIENE_CHECK", help="frozen Wave 1G scanner + .out / .err bodies + raw GPU UUIDs", **kw)
     p_hyg.add_argument("--root", type=Path, default=None)
@@ -3011,16 +3121,17 @@ def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
         # v0.3: the result file is the only place with numbers on success; a refusal writes the published record (codes)
         # to <out>.refused.json and the full one to <out>.refused.detail.json; the console is codes only either way
         _require_output_name_w1h(a.out)      # v0.5 FIX-2: before anything is computed or a path is made from it
+        out = Path(a.out)                    # v0.6 FIX-3: the command-line text was checked first
         sink: dict[str, Any] = {}
         res = run_tau2_geom16_from_npz_w1h(a.npz, arm_name=a.arm, run_c1r=True, expect_npz_sha256=a.expect_npz_sha256,
                                            manifest_path=a.manifest, run_id=a.run_id, require_run_id=True,
                                            detail_sink=sink)
         if res.get("rc") == 0:
-            _write_json_out_w1h(a.out, res)
+            _write_json_out_w1h(out, res)
             console = _public_t16_done_w1h(res, arm=a.arm)
         else:
             # v0.4: the refusal marker first (a failed retry stays visible beside the input), then its detail
-            refused = a.out.with_name(a.out.name + ".refused.json")
+            refused = out.with_name(out.name + ".refused.json")
             _write_json_out_w1h(refused, res)
             _write_detail_json(_detail_path(refused), sink)
             console = res
@@ -3052,7 +3163,10 @@ def main(argv: list[str] | None = None) -> int:
     v0.5 (agy W1HV04-P2-03, Codex H4-P201): building the parser and reading the arguments are inside the guard too (a
     failure there = the same fixed-code record, step CLI; argparse's own usage exit stays as it is), and stdout is
     flushed once more before the exit status is returned, so a failure the console left in the buffer is reported here
-    (rc 2) instead of by the interpreter at exit."""
+    (rc 2) instead of by the interpreter at exit.
+    v0.6 (Codex H5-P202, agy W1HV05-P3-01): the parser's own texts (help, usage, errors) are written and flushed at once
+    by _ArgumentParserW1H, so a help text that cannot be written ends here as the fixed-code record (step CLI, rc 2)
+    before argparse's SystemExit - buffered or not; a written help still exits 0 and a usage error 2 (argparse)."""
     try:
         ap = _build_parser_w1h()
         a = ap.parse_args(argv)

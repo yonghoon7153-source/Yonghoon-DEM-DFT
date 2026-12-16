@@ -66,6 +66,12 @@ usage text that cannot be written (fixed-code record, exit status 2, buffered or
 whose own colour default asks the console (imitated on any Python).  One earlier test is changed: test_58's imitation
 of the 3.14 ArgumentParser now hands the colour switch on to an argparse that takes it (on a real 3.14 it swallowed the
 switch, so the imitation failed there for its own reason - agy W1HV05-P2-01); its expectations are unchanged.
+Honest record: after the tool fix a mutation run (each new check switched off once, 18 mutations) left 1 without a test
+of its own; sub-cases marked "mutation-test addition" were added then (an int subclass whose text is another number,
+and a NumPy float64 NaN kept with the required-field check).  The API type rule was then narrowed from "a subclass
+whose text is the same number" to exact types (a subclass's float() can differ from its str() too) and test_62 got
+two sub-cases for it (a subclass with the float's own text, a NumPy float64 printed by NumPy's legacy mode as another
+number); the last run (21 mutations) caught all.
 """
 from __future__ import annotations
 
@@ -3097,6 +3103,15 @@ class _TextKe(float):
         return "-0.000249"
 
 
+class _TextInt(int):
+    def __str__(self) -> str:
+        return "1"
+
+
+class _PlainFloat(float):
+    """A float subclass with the float's own text (refused all the same: its str() / float() could be overridden)."""
+
+
 class TestV06NumberRule(unittest.TestCase):
     def test_60_cli_integer_decimal_and_exponent_spellings_read_one_rule(self):
         """Codex H5-P101 (P1, ledger proposal W1HIC-P101): v0.5 read a JSON integer by the float's exact binary value
@@ -3221,10 +3236,10 @@ class TestV06NumberRule(unittest.TestCase):
         '4.5900000000000001' was read as 4.59 by the stored-digit check and as ...0001 by the frozen exact product
         (str()): GO.  The same class: np.bool_(False) and bytearray(b'-1e-400') read as 0 / -0.0 by float(), a
         float or Decimal subclass whose text is another number.  v0.6: an API record holds dict / list / tuple, str,
-        bool, None and the numbers Decimal, int, float (NumPy float64 is a float); a subclass of these only when its
-        text is the same number; any other value is refused before any float is made of it (raw_number_type) and the
-        pair goes no further.  Its completion class for the returned record is still read (the request's wording,
-        Codex H5-P301)."""
+        bool, None and the numbers Decimal, int, float of exactly those types, and NumPy float64 when its text is its
+        value; any other value (a subclass of Decimal / int / float included) is refused before any float is made of
+        it (raw_number_type) and the pair goes no further.  Its completion class for the returned record is still read
+        (the request's wording, Codex H5-P301)."""
         w1h = _import_w1h()
         b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
 
@@ -3245,6 +3260,8 @@ class TestV06NumberRule(unittest.TestCase):
             refused += [np.longdouble("-1e-400"), np.longdouble("0.0099999999999999999")]
         else:
             refused += [np.longdouble("0.000249")]
+        # mutation-test addition (v0.6 mutation run): an int subclass whose text is another number
+        refused.append(_TextInt(0))
         for val in refused:
             sink: dict = {}
             res = ev(ke, val, sink)
@@ -3252,6 +3269,23 @@ class TestV06NumberRule(unittest.TestCase):
             _assert_tech(self, res, "s101_14c:raw_number_type")
             _no_number_from(self, sink, "s101", where)
             _scan_public(self, w1h, res, where=f"api:{where}")
+        # mutation-test addition (v0.6 mutation run): a NumPy float64 NaN is a float like float('nan') - the
+        # required-field check reads it (test_56 regression), not the type rule
+        res = ev(ke, np.float64("nan"))
+        _assert_tech(self, res, "required_field:ke_am_over_wext_target")
+        self.assertFalse(any("raw_" in t for t in res["tech_reasons"]), res["tech_reasons"])
+        # v0.6 narrowing (after the tests-first commit: exact types, not "subclass with the same text"): a subclass is
+        # refused even when its text is the float's; NumPy float64 is taken while its text is its value, and refused
+        # where NumPy prints it as another number (legacy print mode: 12 digits)
+        _assert_tech(self, ev(ke, _PlainFloat(0.000249)), "s101_14c:raw_number_type")
+        wb1 = _four_receipts(w1h, run_id=TEST_RUN_ID)[1]["tau2_geom16"]["window_box"][1]
+        self.assertNotEqual(Decimal(repr(wb1)), Decimal(f"{wb1:.12g}"))
+        res = ev(("tau2_geom16", "window_box", 1), np.float64(wb1))
+        self.assertEqual((res["tech_reasons"], res["both_go"]), ([], True))
+        with np.printoptions(legacy="1.13"):
+            self.assertNotEqual(str(np.float64(wb1)), repr(wb1))
+            res = ev(("tau2_geom16", "window_box", 1), np.float64(wb1))
+        _assert_tech(self, res, "s101_14c:raw_number_type")
         go, mech_hold, trans_hold = ("GO", "GO"), ("SCIENTIFIC_HOLD", "GO"), ("GO", "SCIENTIFIC_HOLD")
         for val, want in ((0.000249, go), (np.float64(0.000249), go), (Decimal("0.000249"), go),
                           (np.float64(0.01), mech_hold), (Decimal("-0"), go)):
