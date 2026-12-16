@@ -7,7 +7,7 @@ letter: GL
 track: wad
 channel: codex
 kind: prompt
-status: 발송 대기 — 사용자가 같은 글을 Codex 반박창 · agy 반박창 두 곳에 보낸다 (서로의 회신은 붙이지 않는다)
+status: 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy 반박창 두 곳 · 같은 글 · 서로의 회신은 붙이지 않음) — 회신 대기
 confidence: medium
 verificationStatus: unverified
 explored: false
