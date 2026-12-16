@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙�
 date: 2026-12-15
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, manifest, paste-blocks, gabia, kgy, uma, mp-snapshot]
-status: B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 92b440808) · A (gabia) 12-16 ⑤ 에서 SSH 끊김 (푸시 없음) → tmux 안에서 다시 → L1 (30 칸) 대기 (결과 전 · 봉인 전)
+status: B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 92b440808) · A (gabia) 12-16 tmux 재실행 == 끝 · 푸시만 다시 (자격 증명) · mp-fill 시험이 괄호 화학식에서 막힘 (도구 고침 필요) → L1 (30 칸) 대기 (결과 전 · 봉인 전)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -516,10 +516,10 @@ PY
 
 ### 푸시만 다시 (블록은 `== 끝` 까지 갔는데 푸시가 실패했을 때)
 
-gabia:
+gabia — 12-16 부터: 커밋에 gabia 원자료가 있는지 · 올릴 파일에 이 기계 이름 · 주소 (`hostname -I`) · 홈 경로 · MP 키가 없는지 먼저 보고 깨끗할 때만 푸시 (패턴은 `<(printf …)` 로 넘겨 키가 프로세스 인자에 안 나온다 · 여기서 깨끗 2 · 막음 6 시험 · 12-16 실측: 블록 A 재실행이 `== 끝` 까지 갔고 자격 증명 빈칸으로 푸시만 실패):
 
 ```bash
-cd /data/work/wt_li2s_s0 && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
+cd /data/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && git show --shortstat --format= HEAD && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/SHA256SUMS || { echo "⛔ 이 커밋에 gabia 원자료가 없다 — 푸시 안 함"; false; }; } && { git grep -qIF -f <(printf '%s\n' "$(hostname)" "$HOME" ${MP_API_KEY:+"$MP_API_KEY"} ${PMG_MAPI_KEY:+"$PMG_MAPI_KEY"} $(hostname -I 2>/dev/null)) HEAD -- db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia db/inputs/li2s_cathode_doping_stage0_2026_12_08/pseudo; [ $? -eq 1 ] || { echo "⛔ 올릴 파일에 기계 이름 · 주소 · 홈 경로 · 키가 있거나 검사가 실패했다 — 푸시 안 함"; false; }; } && echo "  기계 이름 · 주소 · 홈 경로 · 키 0 — 푸시" && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
 ```
 
 kgy:
