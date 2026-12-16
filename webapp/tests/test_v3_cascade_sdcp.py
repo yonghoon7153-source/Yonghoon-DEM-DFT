@@ -289,19 +289,33 @@ def test_deeplink_handler_is_guarded():
 
 
 def test_gate_notice_is_outside_tbody(client):
-    """게이트 안내 행이 데이터 행과 섞이면 딥링크 JS 가 그 행에서 죽는다."""
+    """게이트 안내 행이 데이터 행과 섞이면 딥링크 JS 가 그 행에서 죽는다.
+
+    ⚠ 2026-12-16 — 리더보드 패널은 이제 `?archive=1` 에서만 DOM 에 있다 (사용자 '그냥 47은 빼버려').
+      기본 화면은 표 자체가 없고 보관함으로 가는 길만 남긴다.
+    """
     h = client.get("/cascade").get_data(as_text=True)
-    body = _tbody(h, "board-tbl")
-    assert "colspan" not in body, "게이트 안내가 아직 tbody 안에 있다"
-    assert "보관함 열기" in h, "안내를 tbody 밖으로 빼면서 통째로 잃었다"
+    assert 'id="board-tbl"' not in h, "옛 06-29 판 리더보드가 기본 화면에 되살아났다"
+    assert "/cascade?archive=1" in h, "기본 화면에서 보관함으로 가는 길을 잃었다"
+    ha = client.get("/cascade?archive=1").get_data(as_text=True)
+    body = _tbody(ha, "board-tbl")
+    assert body.count("<tr"), "보관함 리더보드 표가 비었다 — 시험 전제가 사라졌다"
+    assert "colspan" not in body, "게이트 안내가 tbody 안에 섞였다"
 
 
 def test_theme_wiring_survives_default_view(client):
-    """THEMES/TDOP 할당이 딥링크 블록 **뒤**에 있고 실제로 렌더된다."""
+    """THEMES/TDOP 할당이 딥링크 블록 **뒤**에 있고 실제로 렌더된다.
+
+    ⚠ 2026-12-16 — 테마 탭은 `?archive=1` 에서만 그린다. 기본 화면은 빈 값을 내려도
+      할당 자체는 남아야 한다 (할당이 빠지면 같은 블록의 다른 배선이 죽는다).
+    """
     h = client.get("/cascade").get_data(as_text=True)
     assert re.search(r"var THEMES=", h) and re.search(r"var TDOP=", h)
+    assert "var THEMES={}" in h, "테마 정의가 기본 화면에 실렸다"
     # 빈 TDOP 가 '없다' 인지 '가려졌다' 인지 JS 가 구분할 수 있어야 한다
     assert "var THEME_GATED=true" in h, "게이트 플래그가 JS 에 안 내려간다"
+    ha = client.get("/cascade?archive=1").get_data(as_text=True)
+    assert 'id="tab-theme"' in ha and "var THEMES={}" not in ha, "보관함에서 테마 탭 배선이 끊겼다"
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -334,13 +348,18 @@ def test_archive_only_artifacts_absent_from_default_dom(client, key):
 
 
 def test_gated_slots_say_hidden_not_zero(client):
-    """⛔ 없는 것을 0 으로 표시하지 않는다 (CLAUDE.md)."""
+    """⛔ 없는 것을 0 으로 표시하지 않는다 (CLAUDE.md).
+
+    ⚠ 2026-12-16 — 기본 화면에서는 그 칸들이 든 탭이 통째로 빠졌다. 가려진 칸은 보관함
+      화면의 테마 조합(진단 게이트)에 남아 있어 거기서 '가려짐' 을 본다.
+    """
     h = client.get("/cascade").get_data(as_text=True)
-    assert "가려짐" in h
     assert "아래 0종 리더보드" not in h, "게이트 뒤의 0 을 사실처럼 찍는다"
     assert "전 0개 도펀트" not in h
     ha = client.get("/cascade?archive=1").get_data(as_text=True)
     assert "아래 47종 리더보드" in ha, "보관함에서는 실제 수를 찍어야 한다"
+    assert "가려짐" in ha, "보관함의 진단 게이트 칸이 '가려짐' 대신 다른 것을 찍는다"
+    assert "전 0개 도펀트" not in ha
 
 
 def test_fail_closed_gates_still_hold(client):
@@ -369,12 +388,19 @@ def test_no_literal_markdown_asterisks(client, url):
 
 
 def test_protected_markers_survive(client):
-    """FORBIDDEN 주석쌍 · data-claim-not 부인은 **이동은 되고 삭제는 안 된다**."""
+    """FORBIDDEN 주석쌍 · data-claim-not 부인은 **이동은 되고 삭제는 안 된다**.
+
+    ⚠ 2026-12-16 — 옛 06-29 판(47) 탭 넷은 기본 화면에서 보관함(`?archive=1`)으로 **옮겼다**
+      (사용자 '그냥 47은 빼버려'). 옮긴 것이지 지운 것이 아니라서 보관함에서 살아 있어야 한다.
+    """
     h = client.get("/cascade").get_data(as_text=True)
     assert h.count("<!--FORBIDDEN-->") == h.count("<!--/FORBIDDEN-->") >= 2
-    assert 'data-claim-not="MD_Ea_eV@b2o3"' in h, "codoping 표의 부인 래퍼가 사라졌다"
+    ha = client.get("/cascade?archive=1").get_data(as_text=True)
+    assert ha.count("<!--FORBIDDEN-->") == ha.count("<!--/FORBIDDEN-->") >= 2
+    assert 'data-claim-not="MD_Ea_eV@b2o3"' in ha, "codoping 표의 부인 래퍼가 사라졌다"
     for tab in ("tab-board", "tab-champ", "tab-syn", "tab-stab"):
-        assert f'id="{tab}"' in h, f"superseded/diagnostic 탭 {tab} 이 사라졌다 (삭제 금지)"
+        assert f'id="{tab}"' in ha, f"superseded/diagnostic 탭 {tab} 이 사라졌다 (삭제 금지)"
+        assert f'id="{tab}"' not in h, f"{tab} 이 기본 화면에 되살아났다"
 
 
 # ── /cascade 판정 밴드 (2026-09-19) ────────────────────────────────────────

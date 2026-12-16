@@ -67,12 +67,16 @@
 
 {# ══ 처음 보는 사람용 (2026-08-25) ══════════════════════════════════════
    이 페이지는 숫자가 네 개(3615/681/90/47) 돌아다니는데 그게 각각 뭔지 어디에도
-   안 적혀 있었다. 첫 화면에서 그것부터 준다. 심화 내용은 ⚙ 로 표시하고 접는다. #}
+   안 적혀 있었다. 첫 화면에서 그것부터 준다. 심화 내용은 ⚙ 로 표시하고 접는다.
+   ⚠ 2026-12-16 — 그 숫자 넷이 템플릿에 박힌 채 넉 달 낡았다. 이제 10-13 원장에서 읽고
+   (`D.cascade_pool_counts`), 옛 06-29 판 47 은 뺐다 (사용자 '그냥 47은 빼버려'). #}
 <style>
   .lv{display:inline-block;padding:1px 7px;border-radius:99px;font-size:.68rem;
       font-weight:700;vertical-align:middle;margin-left:6px}
   .lv-b{background:#d1fae5;color:#065f46}   /* 기초 */
   .lv-a{background:#fef3c7;color:#92400e}   /* 심화 */
+  /* 긴 파일 경로가 폰 폭(390px)에서 가로 넘침을 만들었다 (2026-12-16 실측 scrollWidth 494) */
+  .mono, code{overflow-wrap:anywhere}
   .fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
   .fn-c{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
   .fn-n{font-size:1.5rem;font-weight:800;line-height:1.1}
@@ -91,21 +95,27 @@
     조건이 붙는다</b>(아래 ⚠ 카드).
   </p>
 
-  <h4 style="margin:14px 0 4px;font-size:.9rem">숫자 네 개가 각각 무엇인가 <span class="lv lv-b">기초</span></h4>
+  {% set PC = pool or {} %}
+  {% macro pcn(v) %}{% if v is none %}—{% else %}{{ '{:,}'.format(v) }}{% endif %}{% endmacro %}
+  <h4 style="margin:14px 0 4px;font-size:.9rem">숫자 세 개가 각각 무엇인가 <span class="lv lv-b">기초</span></h4>
   <div class="fn">
-    <div class="fn-c"><div class="fn-n">3,615</div><div class="fn-t">계산한 구조</div>
-      <div class="fn-d">조성 × 도펀트 자리 × 시드. 한 화합물이 여러 자리·배열을 갖는다.</div></div>
-    <div class="fn-c"><div class="fn-n">681</div><div class="fn-t">하류까지 간 구조</div>
-      <div class="fn-d">BVSE·어닐링·탄성까지 받은 것. 상위 10개만 내려보내는 <b>설계</b>지
-        결손이 아니다.</div></div>
-    <div class="fn-c"><div class="fn-n">90</div><div class="fn-t">완주한 화합물</div>
-      <div class="fn-d">산화물 37 · 염화물 19 · 불화물 10 · 황화물 10 · 브롬 5 · 질화 5 · 요오드 4</div></div>
-    <div class="fn-c" style="border-color:#7c3aed"><div class="fn-n">47</div><div class="fn-t">순위표에 오른 것</div>
-      <div class="fn-d"><b>산화물 37 + 불화물 10.</b> 나머지 43종은 <b>전기화학 창(ESW)</b>이
-        아직 없어서 빠졌다 — 성적이 나빠서가 아니다.</div></div>
+    <div class="fn-c"><div class="fn-n">{{ pcn(PC.structures) }}</div><div class="fn-t">계산한 구조</div>
+      <div class="fn-d">구조 수지 설계 수가 아니다 — 같은 설계를 라벨 셋 × 시드로 돌렸고 라벨(x002·x005·x010)은
+        농도가 아니다 (셋 다 x = 0.25). 08-25 재실행분 포함.</div></div>
+    <div class="fn-c"><div class="fn-n">{{ pcn(PC.downstream) }}</div><div class="fn-t">하류까지 간 구조</div>
+      <div class="fn-d">BVSE·어닐링·탄성까지 받은 것. 자리 조합마다 에너지가 낮은 구조만 골라 내려보내는
+        <b>설계</b>지 결손이 아니다.</div></div>
+    <div class="fn-c"><div class="fn-n">{{ pcn(PC.compounds) }}</div><div class="fn-t">완주한 화합물</div>
+      <div class="fn-d">{% for f, n in (PC.families or []) %}<span style="white-space:nowrap">{{ f }} {{ n }}</span>{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}</div></div>
   </div>
   <p class="muted" style="font-size:.8rem;margin:2px 0 0">
-    ⇒ <b>47 vs 90 을 가른 축은 ESW 하나다.</b> 탄성·BVSE 는 90종 전부 있었다.</p>
+    ⇒ 계획한 {{ pcn(PC.compounds) }}종이 전부 이완까지 끝났고, ESW 는 {{ pcn(PC.esw_compounds) }}종 ·
+    계면은 {{ pcn(PC.interface_compounds) }}종에 다 있다{% if PC.side_axis_compounds is not none %} (전구체 상 축 · 문헌 문턱표만
+    {{ pcn(PC.side_axis_compounds) }}종{% if PC.side_axis_missing_display %} — {{ PC.side_axis_missing_display|join(' · ') }} 없음{% endif %}){% endif %}.
+    1 단계 결과는 09-19 부터 <b>탐색 자료</b>다 — 승인된 순위는 0종.
+    <span class="mono">{{ PC.source }}</span> ({{ PC.ledger_date }} 원장)</p>
+  {% if PC.problems %}<div class="callout cal-danger" style="margin:6px 0 0;font-size:.82rem">
+    <b>⛔ 원장을 다 못 읽어 빈 칸을 '—' 로 뒀다.</b> {{ PC.problems|join(' · ') }}</div>{% endif %}
 
   <h4 style="margin:16px 0 4px;font-size:.9rem">지금 말할 수 있는 것 / 없는 것 <span class="lv lv-b">기초</span></h4>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
@@ -221,7 +231,7 @@
 </div>
 {% else %}
 <div class="stat-tiles st-6">
-  {% for key, val, label, note in T.tiles %}
+  {% for key, val, label, note in T.tiles if archive or key != 'historical_snapshot_species' %}
   <div class="st{% if val == 0 %} st-zero{% endif %}" title="{{ note|plain }}">
     <div class="st-v">{{ val }}</div><div class="st-l">{{ label }}</div>
     <div class="st-l" style="opacity:.8">{{ note }}</div>
@@ -233,8 +243,9 @@
   <div class="muted" style="margin-top:6px;font-size:.94em">
     <b>호스트</b> {{ T.host.formula_hint }} — {{ T.host.evidence }} ({{ T.host.not }}).
     <b>실측 농도</b> x = {{ T.actual_x }} — {{ T.actual_x_note }}</div>
-  <div class="muted" style="margin-top:4px;font-size:.94em">아래 <b>🗄 47종 (superseded)</b> 와
-    <b>🔁 90종 회수분</b> 은 둘 다 <b>보관·진단용</b>으로만 열어둔다 — 원자료·ESW 는 90종 전수라 그대로 내려받을 수 있다.</div>
+  <div class="muted" style="margin-top:4px;font-size:.94em">위 타일은 <b>08-14 감사 manifest</b> 숫자다 (지금 원장은 맨 위 숫자 세 개).
+    <b>🔁 08-14 회수분</b> 은 <b>진단용</b>으로만 열어둔다 — 그 판의 원자료·ESW 는 그대로 내려받을 수 있다.
+    옛 06-29 판은 기본 화면에서 뺐다 — 지우지 않고 보관함에만 둔다 (<a href="/cascade?archive=1">보관함 열기</a>).</div>
 </div>
 {% endif %}
 
@@ -379,15 +390,19 @@
 <div class="tabs" id="tabs">
   {# 순서 = 신뢰도 순. 승인된 결과가 없으므로 **감사 화면이 기본**이다 (2026-08-14). #}
   <button class="active" data-tab="audit">📋 현황·감사</button>
-  <button data-tab="esw">🧪 Oxidation ESW <span class="tb-ok">90종</span></button>
-  {% if casc.v2 and casc.v2.present %}<button data-tab="v2">🔁 90종 회수분 <span class="tb-diag">diagnostic</span></button>{% endif %}
+  <button data-tab="esw">🧪 Oxidation ESW <span class="tb-ok">90종 · 08-14</span></button>
+  {% if casc.v2 and casc.v2.present %}<button data-tab="v2">🔁 08-14 회수분 <span class="tb-diag">diagnostic</span></button>{% endif %}
   <button data-tab="ion">🔎 G4 프록시 분해</button>
-  <button data-tab="champ">⚙️ Champions</button>
-  {% if casc.themes %}<button data-tab="theme">🎯 테마</button>{% endif %}
+  {# ⚠ 2026-12-16 — 옛 06-29 판(47) 위에서 만든 탭 여섯은 기본 화면에서 뺀다 (사용자 '그냥 47은 빼버려').
+     `?archive=1` 에서는 그대로 나간다 — 지우지 않는다. #}
+  {% if archive %}
+  <button data-tab="champ">⚙️ Champions <span class="tb-sup">superseded</span></button>
+  {% if casc.themes %}<button data-tab="theme">🎯 테마 <span class="tb-sup">superseded</span></button>{% endif %}
   {% if casc.stability %}<button data-tab="stab">🛡 안정성 3축</button>{% endif %}
   <button data-tab="syn">🤝 Co-doping</button>
   <button data-tab="board">🗄 47종 리더보드 <span class="tb-sup">superseded</span></button>
   {% if casc.funnel %}<button data-tab="funnel">🗄 47종 깔때기 <span class="tb-sup">superseded</span></button>{% endif %}
+  {% endif %}
 </div>
 
 <!-- Leaderboard -->
@@ -405,7 +420,7 @@
     <p style="font-size:.9rem;margin:6px 0">
       스크리닝은 <b>후보들 사이의 순위</b>를 매기는 일이다. 그런데 MLIP 의 강점은
       <b>평균 오차</b>이고, 평균이 감추는 것이 정확히 <b>근접 후보 간 순위</b>다.
-      서로 다른 네 곳에서 같은 결론이 나왔다:
+      서로 다른 세 곳에서 같은 결론이 나왔다:
     </p>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>출처</th><th>평균 지표</th><th>순위 지표</th></tr></thead><tbody>
@@ -418,9 +433,6 @@
       <tr><td><b>우리 Li₃PS₄ 힘 벤치</b></td>
           <td>MAE 30.0 meV/Å <span class="muted">(전용 모델보다 좋다)</span></td>
           <td><b style="color:#be123c">최악 0.477 eV/Å = 평균의 16배</b></td></tr>
-      <tr><td><b>우리 47종 챔피언 점수</b> <span class="muted">(옛 06-29 판)</span></td>
-          <td>—</td>
-          <td><b style="color:#be123c">후보 수 ↔ 챔피언 점수 r = +0.321</b> = best-of-N 인공물</td></tr>
     </tbody></table></div>
     <p style="font-size:.88rem;margin:8px 0 4px">
       ⛔ <b>저자의 면책을 우리 실패에 쓰면 안 된다.</b> Kalikadien 은
@@ -514,7 +526,8 @@
     {% endif %}{% endfor %}
     </tbody></table></div>
     <div class="muted" style="font-size:.75rem;margin-top:6px">
-      complete = 90종 전수 · partial/incomplete = 그 축은 90종 최종판이 <b>아니다</b>.</div>
+      08-14 회수분 기준 — complete = 그 판 90종 전수 · partial/incomplete = 그 축은 90종 최종판이 <b>아니다</b>.
+      지금 원장(10-13)은 91종이다.</div>
   </div>
 
   {# ── G3 네 층 + matched 2×2 + 사다리 (17d9a373 최종 핸드오프) ── #}
@@ -722,7 +735,7 @@
   {% set RF = ((casc.v2 or {}).meta or {}).recovered_facts %}
   {% if RF %}
   <div class="card">
-    <h3>회수로 <b>뒤집힌 서술</b> <span class="muted" style="font-weight:400;font-size:.8rem">47종 문안을 그대로 뒀으면 계속 틀린 채 남았을 것들</span></h3>
+    <h3>회수로 <b>뒤집힌 서술</b> <span class="muted" style="font-weight:400;font-size:.8rem">옛 06-29 문안을 그대로 뒀으면 계속 틀린 채 남았을 것들</span></h3>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>대상</th><th>정정</th></tr></thead><tbody>
     {% for what, txt in RF %}<tr><td><b>{{ what }}</b></td><td style="font-size:.86em">{{ txt|bold }}</td></tr>{% endfor %}
@@ -730,15 +743,19 @@
   </div>
   {% endif %}
 
-  {# ── 5개 audit 패널 — 계약상 기본 공개가 허용된 유일한 그림 ── #}
-  {% set AF = (casc.v2 or {}).audit_figures %}
+  {# ── 5개 audit 패널 — 계약상 기본 공개가 허용된 유일한 그림 ──
+     ⚠ 2026-12-16 — 그중 옛 06-29 판(47) 위에서 만든 패널(`audit_figures_archive_only`)은
+     기본 화면에서 뺀다 (사용자 '그냥 47은 빼버려'). 파일·CSV 는 그대로 있다. #}
+  {% set AF_ARCH = (casc.v2 or {}).audit_figures_archive_only or [] %}
+  {% set AF = [] %}{% for f in ((casc.v2 or {}).audit_figures or []) %}{% if archive or f[0] not in AF_ARCH %}{% set _ = AF.append(f) %}{% endif %}{% endfor %}
   {% if AF %}
   <div class="card">
     <h3>감사 패널 <span class="muted" style="font-weight:400;font-size:.8rem">
-      기본 공개가 허용된 유일한 그림 5종 · 고정 소스 <span class="mono">9abe5105</span></span></h3>
+      기본 공개가 허용된 그림 {{ AF|length }}종 · 고정 소스 <span class="mono">9abe5105</span></span></h3>
     <div class="muted" style="font-size:.78rem;margin-bottom:10px">
       리더보드·Pareto·수송 순위·pair 예측 그림은 <b>현재 릴리스에 포함하지 않는다</b>.
-      각 패널의 Origin-ready CSV 를 같이 내려받을 수 있다.</div>
+      각 패널의 Origin-ready CSV 를 같이 내려받을 수 있다.
+      {% if not archive and AF_ARCH %}옛 06-29 판 위에서 만든 패널 {{ AF_ARCH|length }}종은 <a href="/cascade?archive=1">보관함</a>에만 둔다.{% endif %}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px">
       {% for png, csvp, title in AF %}
       <figure style="margin:0">
@@ -756,9 +773,9 @@
   {% set SB = ((casc.v2 or {}).meta or {}).score_blockers %}
   {% if SB %}
   <div class="card">
-    <h3>90종 랭킹이 왜 확정이 아닌가 <span class="muted" style="font-weight:400;font-size:.8rem">막고 있는 건 결측이 아니다</span></h3>
+    <h3>회수분 랭킹이 왜 확정이 아닌가 <span class="muted" style="font-weight:400;font-size:.8rem">08-14 판 · 막고 있는 건 결측이 아니다</span></h3>
     <div class="callout cal-warning" style="margin:0 0 10px;font-size:.83rem">
-      <b>완결성은 사실상 해결됐다</b> — 완전 88 · 부분 1(MgI₂) · 전면결측 1(AlI₃).
+      <b>완결성은 사실상 해결됐다</b> (08-14 기준) — 완전 88 · 부분 1(MgI₂) · 전면결측 1(AlI₃).
       89종 랭킹은 <span class="mono">cascade_v23_ranked_v2.csv</span> 로 <b>지금 내려받을 수 있다</b>.
       확정을 막는 건 아래 <b>점수·게이트의 타당성</b>이다.
     </div>
@@ -786,13 +803,13 @@
     <h3>그래서 지금 인용할 수 있는 것 / 없는 것</h3>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>대상</th><th>지위</th><th>쓸 수 있나</th></tr></thead><tbody>
-      <tr><td>원자료 90종 · 270 champion</td><td><span class="badge ok">complete</span></td>
+      <tr><td>원자료 90종 · 270 champion <span class="muted">(08-14 판)</span></td><td><span class="badge ok">complete</span></td>
           <td>✅ 내려받아 그대로 쓸 수 있다 (UMA 상대값 단서는 유지)</td></tr>
-      <tr><td>grand-potential ESW 90종</td><td><span class="badge ok">complete</span></td>
+      <tr><td>grand-potential ESW 90종 <span class="muted">(08-14 판)</span></td><td><span class="badge ok">complete</span></td>
           <td>✅ 옛 141건과 ox_V 차이 0 — 드리프트 없음</td></tr>
-      <tr><td>47종 리더보드 · Pareto</td><td><span class="badge err">superseded</span></td>
+      <tr><td>옛 06-29 리더보드 · Pareto</td><td><span class="badge err">superseded</span></td>
           <td>⛔ 결과로 인용 금지. 계산이 덜 끝난 시점의 <b>취합 경계</b>였다</td></tr>
-      <tr><td>89종 재랭킹 · 깔때기</td><td><span class="badge warn">diagnostic</span></td>
+      <tr><td>89종 재랭킹 · 깔때기 <span class="muted">(08-14 판)</span></td><td><span class="badge warn">diagnostic</span></td>
           <td>⛔ 미검증 진단물. G3 효과 귀속 0/17 (phase-set 비교는 270/270 닫힘) · G4 순환 · G5 로스터 상대</td></tr>
       <tr><td>DFT 심층검증</td><td><span class="badge ok">{{ deep_map|length }}건</span></td>
           <td>✅ {{ deep_map.keys()|join(' · ') }} — 조성 페이지의 DFT 값만이 실제 신뢰선</td></tr>
@@ -800,6 +817,10 @@
   </div>
 </div>
 
+{# ⚠ 2026-12-16 — 여기서부터 Champions 탭 끝까지(리더보드 · 깔때기 · 안정성 3축 · 테마 · Champions)는
+   옛 06-29 판(47) 위에서 만든 것이라 기본 화면에서 뺀다 (사용자 '그냥 47은 빼버려').
+   `?archive=1` 에서는 그대로 나간다. #}
+{% if archive %}
 {# 🗄 superseded — 47종 시대 리더보드. 결과가 아니라 기록으로만 남긴다 #}
 <div class="tab-panel" id="tab-board">
   <div class="callout cal-danger" style="margin:0 0 12px;font-size:.84rem">
@@ -1281,6 +1302,8 @@
   </div>
 </div>
 
+{% endif %}{# /archive — board · funnel · stab · theme · champ #}
+
 <!-- Li transport -->
 {# ⛔ 이 탭의 옛 이름은 "Li transport" 였다. 전도도를 잰 것처럼 읽혀서 이름을 버리고
      G4 의 실제 입력 두 개를 분해해 보여준다 (2026-08-14). #}
@@ -1304,10 +1327,13 @@
   </div>
   <div class="card">
     <h3>원자료 <span class="muted" style="font-weight:400;font-size:.8rem">위 두 열이 G4 입력 · 나머지는 참고 열</span></h3>
-    {% if casc.litransport.archive_gated %}{{ archive_box('47종 litransport 원자료 — BVSE 프록시·이동 부피분율 표.', 'ion') }}
-    {% else %}{{ gtable(casc.litransport, ['_dir','bvs_li_proxy_score','migration_volume_fraction','tier2_dopant_blocking_fraction','tier2_li_li_disorder_std','cation_site','anion_site']) }}{% endif %}
-    <div class="muted" style="font-size:.74rem;margin-top:6px">⚠ 이 표는 47종판이다. 90종 전수는
-      <b>🔁 90종 회수분</b> 탭의 <span class="mono">cascade_v23_litransport_v2.csv</span> 로 내려받을 것.</div>
+    {% if archive and not casc.litransport.archive_gated %}
+    {{ gtable(casc.litransport, ['_dir','bvs_li_proxy_score','migration_volume_fraction','tier2_dopant_blocking_fraction','tier2_li_li_disorder_std','cation_site','anion_site']) }}
+    <div class="muted" style="font-size:.74rem;margin-top:6px">⚠ 이 표는 옛 06-29 판(47종)이다 — 보관함에서만 보인다.</div>
+    {% else %}
+    <div class="muted" style="font-size:.84rem">표는 화면에 싣지 않는다 — <b>🔁 08-14 회수분</b> 탭에서
+      <span class="mono">cascade_v23_litransport_v2.csv</span> (08-14 판 전수) 로 내려받을 것.</div>
+    {% endif %}
   </div>
 </div>
 
@@ -1331,6 +1357,8 @@
 </div>
 
 <!-- Synergy (v1 휴리스틱 + ML v2 교호작용) -->
+{# ⚠ 2026-12-16 — 47종 풀 위의 pair · stage1_single_dopant_ridge n 47 이라 보관함에서만 (사용자 '그냥 47은 빼버려'). #}
+{% if archive %}
 <div class="tab-panel" id="tab-syn">
   {{ tabstate("unvalidated", "cascade_v23_synergy_pairs.csv (v1 휴리스틱) + codoping_ml_v2", "⛔ **explicit pair 라벨이 0개다** — 실제로 두 도펀트를 함께 넣고 계산한 셀이 하나도 없다. 전부 단일 도펀트 프록시에서 만든 **가설**이고 교호작용은 모델 외삽이다. 그리고 47종 풀 위의 1,081 pair 다 — 90종이면 C(90,2)=4,005 로 바뀐다.") }}
   <div class="card">
@@ -1443,14 +1471,17 @@
   </div>
   {% endif %}
 </div>
+{% endif %}{# /archive — syn #}
 
 {% if casc.v2 and casc.v2.present %}
 {% set V = casc.v2 %}{% set VM = V.meta %}
 <div class="tab-panel" id="tab-v2">
   <div class="card">
-    <h3>회수분 — 완주한 전체 90종 · 270 champion
+    <h3>08-14 회수분 — 그때 완주한 90종 · 270 champion
       <span class="badge warn" style="vertical-align:middle;margin-left:6px">Recovered · unvalidated diagnostic</span>
       <span class="muted" style="font-weight:400;font-size:.8rem">회수 {{ VM.recovered_on }}</span></h3>
+    <div class="muted" style="font-size:.8rem;margin:-4px 0 10px">이 탭은 08-14 판 그대로다. 지금 원장({{ PC.ledger_date or '—' }})은
+      {{ pcn(PC.compounds) }}종이다 — As₂S₃ 3건은 08-25 재실행에서 이완했고 ESW 는 10-14 에 더했다.</div>
     <div class="callout cal-danger" style="margin:0 0 12px;font-size:.84rem">
       <b>이 탭의 랭킹·깔때기는 결과가 아니라 진단물이다.</b> 아직 검증 절차를 거치지 않았고
       게이트 정의가 안 닫혔다 — <b>원고·발표에 순위로 인용하지 말 것.</b>
@@ -1461,8 +1492,8 @@
         <b style="font-size:1.05em">{{ VM.headline }}</b><br>
         <b>범위</b> — {{ VM.scope }}<br>
         <b>왜</b> — {{ VM.why|bold }}<br>
-        <b>{{ VM.caveat|bold }}</b><br>
-        {{ VM.inherited_text_warning|bold }}
+        <b>{{ VM.caveat|bold }}</b>{% if archive %}<br>
+        {{ VM.inherited_text_warning|bold }}{% endif %}
       </div>
     </div>
 
@@ -1493,12 +1524,12 @@
     </tbody></table></div>
 
     {% if VM.funnel_v2 %}{% set F2 = VM.funnel_v2 %}
-    <h4 style="margin:16px 0 6px">깔때기 — 90종 vs 옛 정본 47종 (06-29 판)</h4>
+    <h4 style="margin:16px 0 6px">깔때기 — 08-14 회수분{% if archive %} vs 옛 정본 47종 (06-29 판){% endif %}</h4>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>풀</th><th>pool</th><th>G1 구조</th><th>G2 창</th><th>G3 산화</th>
       <th>G4 Li경로</th><th>G5 역학*</th></tr></thead><tbody>
-      <tr><td><b>90종 회수분</b></td>{% for n in F2.waterfall %}<td class="mono"><b>{{ n }}</b></td>{% endfor %}</tr>
-      <tr class="muted"><td>옛 47종판</td>{% for n in F2.canonical %}<td class="mono">{{ n }}</td>{% endfor %}</tr>
+      <tr><td><b>08-14 회수분</b></td>{% for n in F2.waterfall %}<td class="mono"><b>{{ n }}</b></td>{% endfor %}</tr>
+      {% if archive %}<tr class="muted"><td>옛 47종판</td>{% for n in F2.canonical %}<td class="mono">{{ n }}</td>{% endfor %}</tr>{% endif %}
     </tbody></table></div>
     <div class="muted" style="font-size:.78rem;margin-top:6px">
       * G5 는 roster 상대 순위라 물리 탈락 게이트가 아니다 — 최종 1종을 결론으로 인용하지 말 것.
@@ -1508,11 +1539,11 @@
     {# ⛔ 2026-08-14 (Codex 재감사) — 승인 랭킹이 0종인데 후보 **이름**을 기본 화면에
        늘어놓으면 그게 곧 shortlist 로 읽힌다. 수는 보이되 명단은 opt-in 으로 연다. #}
     <h4 style="margin:16px 0 6px">G4 endpoint — {{ F2.endpoint_n }}종
-      <span class="muted" style="font-weight:400;font-size:.8rem">(옛 정본 47종판은 11종)</span></h4>
+      {% if archive %}<span class="muted" style="font-weight:400;font-size:.8rem">(옛 정본 47종판은 11종)</span>{% endif %}</h4>
     <div class="callout cal-danger" style="margin:0 0 8px;font-size:.82rem">
       <b>이 {{ F2.endpoint_n }}종은 shortlist 가 아니다.</b> G4 는 blocking 이 BVS 를 덮어쓰는
       순환 합성값이고, min–max 정규화라 풀이 바뀌면 통과선이 같이 움직인다
-      (같은 6종의 blocking-free 점수가 47종 풀 대비 89종 풀에서 최대 +0.09 이동).
+      (같은 6종의 blocking-free 점수가 풀만 바꿔도 최대 +0.09 이동).
       후보명은 <b>다음 계산 대상 선정용</b>이지 결과가 아니다.
     </div>
     {# ⛔ 2026-08-14 (Codex Round-3 P1) — <details> 는 후보명을 초기 DOM 에 다 싣는다.
@@ -1530,7 +1561,8 @@
     <h4 style="margin:16px 0 6px">내려받기</h4>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>파일</th><th>내용</th></tr></thead><tbody>
-      {% for rel, label, optin in V.downloads %}
+      {# 옛 06-29 판(47) 파일 줄은 보관함에서만 (2026-12-16) #}
+      {% for rel, label, optin in V.downloads if archive or '47species' not in rel %}
       <tr>
         <td><a class="mono" href="/api/file/{{ rel }}?dl=1&amp;{{ optin }}">⬇ {{ rel.split('/')[-1] }}</a></td>
         <td style="font-size:.86em">{{ label }}
@@ -1608,6 +1640,9 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
 
 // scatter: E vs ox_V, color=score, pareto=ring
 (function(){
+  // ⚠ 2026-12-16 — 리더보드 패널은 `?archive=1` 에서만 DOM 에 있다. #scatter 가 없을 때
+  //   Plotly.newPlot 이 던지면 이 <script> 블록 전체가 멈춘다(아래 주석의 같은 실패 모드) — 먼저 나간다.
+  if(!document.getElementById('scatter'))return;
   var reg = RANKED.filter(function(r){return r.pareto!=='Y'&&r.pareto!=='y';});
   var par = RANKED.filter(function(r){return r.pareto==='Y'||r.pareto==='y';});
   function tr(rows, ring){return {
@@ -1675,8 +1710,9 @@ try{
 }catch(e){/* 딥링크 하이라이트 실패가 아래 테마 탭 배선을 죽이면 안 된다 */}
 
 // ── 🎯 테마 조합 — 선택 테마 norm 기하평균 랭킹 + (정확히 2개) 산점도 ──
-var THEMES={{ (casc.themes.themes if casc.themes else {})|tojson }};
-var TDOP={{ (casc.themes.dopants if casc.themes else [])|tojson }};
+// ⚠ 2026-12-16 — 테마 탭은 옛 06-29 판(47) 위의 것이라 `?archive=1` 에서만 그린다. 기본 화면엔 싣지 않는다.
+var THEMES={{ (casc.themes.themes if (archive and casc.themes) else {})|tojson }};
+var TDOP={{ (casc.themes.dopants if (archive and casc.themes) else [])|tojson }};
 //: 빈 TDOP 가 "없다" 인지 "가려졌다" 인지 JS 가 구분할 수 있게 플래그를 같이 내린다.
 var THEME_GATED={{ ((casc.themes.diagnostic_gated if casc.themes else false)|default(false, true))|tojson }};
 var selThemes=[], _tsDrawn=false;
@@ -1743,8 +1779,8 @@ function renderCombine(){
     // ⛔ 2026-09-09 — 게이트로 TDOP 가 비었을 때도 "데이터가 없다" 고 단정했다.
     //   데이터는 있고 **이 응답에서 뺀 것**이다 — 없는 것과 가려진 것을 같은 말로 쓰지 않는다.
     wrap.innerHTML='<p class="fig-note">'+(THEME_GATED
-      ? '🔒 90종 조합 랭킹은 이 화면에서 <b>가려져 있다</b>(diagnostic_only) — 데이터가 없는 것이 아니다. '
-        + '<a href="/cascade?view=diagnostic#theme">진단 화면 열기 →</a>'
+      ? '🔒 이 판의 조합 랭킹은 이 화면에서 <b>가려져 있다</b>(diagnostic_only) — 데이터가 없는 것이 아니다. '
+        + '<a href="/cascade?archive=1&view=diagnostic#theme">진단 화면 열기 →</a>'
       : '선택한 축 조합에 데이터가 모두 있는 도펀트가 없다.')+'</p>'+note;return;
   }
   wrap.innerHTML='<div class="tbl-scroll"><table class="data-table sortable" id="combine-tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+note;

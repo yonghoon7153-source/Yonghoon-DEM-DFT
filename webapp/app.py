@@ -666,7 +666,10 @@ def composition(cid):
         cohp_curves=D.cohp_curves_for(cid), elf_curves=D.elf_curves_for(cid),
         cascade_dopant=dop, cascade_meta=D.CASCADE_META,
         cascade_join=D.CASCADE_JOIN_STATUS.get(cid),
-        cascade_rows=D.cascade_rows_for(dop) if dop else None,
+        # ⚠ 2026-12-16 — 옛 06-29 판(47) 순위·점수는 `?archive=1` 에서만 낸다 (사용자 '그냥 47은 빼버려').
+        #   잇기 상태(cascade_join · '같은 조성의 검증이 아니다')는 기본 화면에 남긴다.
+        cascade_rows=(D.cascade_rows_for(dop) if (dop and request.args.get("archive") == "1") else None),
+        archive=(request.args.get("archive") == "1"),
         canonical=vals,
         canonical_status=D.canonical_status_for(cid), MM=D.metric_meta(),
         # 값 타일의 결속 이름 (원장 파생) — Codex BI P0 · 2026-09-08
@@ -767,7 +770,9 @@ def cascade_page():
             if casc.get(_k):
                 casc[_k] = {**casc[_k], "data": [], "archive_gated": True}
     if not diagnostic and casc.get("themes"):
-        # 90종 조합 랭킹은 diagnostic_only 다 (도펀트명 + norm 점수 + BVS 열까지 실린다).
+        # 조합 랭킹은 diagnostic_only 다 (도펀트명 + norm 점수 + BVS 열까지 실린다).
+        # ⚠ 2026-12-16 — 이 파일(cascade_v23_themes.json)은 옛 06-29 판 47종이다 (옛 주석은 '90종' 이라 적었다).
+        #   테마 탭 자체가 `?archive=1` 에서만 그려지므로 행은 `?archive=1&view=diagnostic` 에서만 나간다.
         casc["themes"] = {**casc["themes"], "dopants": [], "diagnostic_gated": True}
     ranked = casc.get("ranked", {}).get("data", [])
     ver = casc.get("verified") or {}
@@ -799,6 +804,8 @@ def cascade_page():
                            p4b=D.cascade_pilot_4b(),
                            # 묶음 2 (MP 다축 · 2026-11-11 닫힘) — 마감 결정 active · 판독 sha16 = 마감 기록일 때만 숫자
                            b2=D.cascade_bundle2(),
+                           # 맨 위 '숫자 세 개' — 10-13 원장에서 읽는다 (템플릿에 숫자를 박지 않는다 · 2026-12-16)
+                           pool=D.cascade_pool_counts(),
                            mo_db=D.load_molecular_orbitals())
 
 
@@ -821,10 +828,14 @@ def cascade_diagnostic():
 @app.route("/elements")
 def elements():
     e2c = D.element_to_comps()
+    # ⚠ 2026-12-16 — 옛 06-29 판(47) 도펀트 칸은 기본 화면에서 뺀다 (사용자 '그냥 47은 빼버려').
+    #   `?archive=1` 에서만 칠한다. `/api/element` 는 그대로다 (게이트 표지를 이미 단다).
+    archive = request.args.get("archive") == "1"
     return render_template("elements.html", active="elements",
                            periodic=D.PERIODIC, e2c=e2c,
                            campaign=sorted(D.campaign_elements()),
-                           casc_els=sorted(D._cascade_by_element().keys()),
+                           casc_els=(sorted(D._cascade_by_element().keys()) if archive else []),
+                           archive=archive,
                            comp_elements=D.COMP_ELEMENTS, mo_db=D.load_molecular_orbitals())
 
 

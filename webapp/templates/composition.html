@@ -301,10 +301,12 @@
 </div>
 {% endif %}
 
-{% if cascade_dopant and cascade_rows and cascade_rows.ranked %}
-{% set cr = cascade_rows.ranked[0] %}
+{# ⚠ 2026-12-16 — 옛 06-29 판(47) rank·score 는 `?archive=1` 에서만 (사용자 '그냥 47은 빼버려').
+   라벨 잇기 경고('같은 조성의 검증이 아니다')는 기본 화면에 남긴다 — 그건 47 판과 무관한 사실이다. #}
+{% set HAS_RANK = cascade_rows and cascade_rows.ranked %}
+{% if cascade_dopant and (cascade_join or HAS_RANK) %}
 <div class="card cascade-banner">
-  <div class="cb-tag">🗄 Cascade — historical 47종</div>
+  <div class="cb-tag">{% if HAS_RANK %}🗄 Cascade — historical 47종{% else %}🔗 Cascade — 도펀트 라벨 잇기{% endif %}</div>
   <div class="cb-body">
     {# ⛔ 2026-08-16 (Codex f9 P0-3) — 도펀트 라벨 join 을 validation 이라고 부르지 않는다. #}
     {% if cascade_join and cascade_join.validation_link_status == 'different_composition' %}
@@ -314,7 +316,7 @@
       <div style="font-size:.84rem;margin-top:4px">
         이 페이지의 DFT 셀 <span class="mono">{{ cascade_join.dft_deep_formula }}</span> 는 산화 onset
         <b>{{ cascade_join.dft_deep_ox_V }} V</b> 로 host({{ cascade_join.host_ox_V }} V) <b>아래</b>이고,
-        아래 캐스케이드 챔피언 <span class="mono">{{ cascade_join.cascade_formula }}</span>
+        캐스케이드 챔피언 <span class="mono">{{ cascade_join.cascade_formula }}</span>
         (<span class="mono">{{ cascade_join.cascade_generator_variant }}</span>,
         치환 자리 <span class="mono">{{ cascade_join.cascade_substitution_site }}</span>) 는
         <b>{{ cascade_join.cascade_ox_V }} V</b> 로 host <b>위</b>다.
@@ -333,6 +335,7 @@
     {% endif %}
     {# ⛔ 2026-08-14 — 아래 rank/score 는 2026-06-29 취합 경계의 47종판이다. 현재 승인된
        랭킹은 0종이므로 "현재 순위" 로 읽히면 안 된다 (Codex 재감사 legacy-rank 우회). #}
+    {% if HAS_RANK %}{% set cr = cascade_rows.ranked[0] %}
     <div class="cb-cav" style="color:var(--red);font-weight:600;font-size:.82rem">
       ⛔ 아래 rank·score 는 <b>superseded 47종 스냅샷</b>이다 — 현재 승인된 랭킹은 <b>0종</b>.
       완주분은 90종이고 재랭킹은 게이트 정의가 닫힌 뒤에 한다.</div>
@@ -346,6 +349,10 @@
       <span class="cb-s cb-warn" title="{{ (cascade_meta.caveat if cascade_meta else '')|plain }}">⚠ UMA 상대값 — 절대값 인용 금지</span>
     </div>
     <div class="cb-cav muted">{{ cascade_meta.caveat if cascade_meta else '' }}</div>
+    {% else %}
+    <div class="cb-cav muted" style="font-size:.8rem">스크리닝 결과는 09-19 부터 탐색 자료다 — 승인된 순위는 0종이고
+      UMA 값은 캐스케이드 내부 상대비교에만 쓴다.</div>
+    {% endif %}
   </div>
   <a class="btn primary" href="/cascade">캐스케이드 감사 화면 →</a>
 </div>

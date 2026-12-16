@@ -1922,9 +1922,13 @@ def test_default_cascade_does_not_ship_the_superseded_ranking():
     assert '"rank": 1.0' in ha and '"dopant": "Sc2O3"' in ha, "보관함에서도 안 나온다"
     assert ha.count("disorder_std") < 10, "archive 가 diagnostic 까지 열어 준다"
 
+    # ⚠ 2026-12-16 — 테마 행(cascade_v23_themes.json = 옛 06-29 판 47종)은 테마 탭과 함께 보관함으로
+    #   옮겼다 (사용자 '그냥 47은 빼버려'). 진단 행은 이제 보관함 + 진단 둘 다 줘야 나온다.
     hd = c.get("/cascade?view=diagnostic").get_data(as_text=True)
-    assert hd.count("disorder_std") > 10, "진단 화면에서 테마 행이 안 나온다"
+    assert hd.count("disorder_std") < 10, "보관함 밖 진단 화면에 옛 판 테마 행이 실렸다"
     assert '"rank": 1.0' not in hd, "diagnostic 이 archive 까지 열어 준다"
+    had = c.get("/cascade?archive=1&view=diagnostic").get_data(as_text=True)
+    assert had.count("disorder_std") > 10, "보관함 + 진단 화면에서 테마 행이 안 나온다"
 
     # diagnostic 라우트는 여전히 opt-in 403
     assert c.get("/cascade/diagnostic").status_code == 403
@@ -2149,19 +2153,71 @@ def test_manifest_satisfies_the_audit_generator_contract():
 
 
 def test_legacy_rank_is_labelled_wherever_it_leaks():
-    """composition·elements 가 47종 rank 를 상태 없이 현재 판정처럼 보여주면 안 된다."""
+    """composition·elements 가 47종 rank 를 상태 없이 현재 판정처럼 보여주면 안 된다.
+
+    ⚠ 2026-12-16 — 이제 기본 화면에는 아예 없다 (사용자 '그냥 47은 빼버려'). 보관함
+      (`?archive=1`)에서만 나가고, 거기서는 지위 표시가 같이 나가야 한다.
+    """
     c = A.app.test_client()
     comp = c.get("/composition/b2o3").get_data(as_text=True)
     assert "🤖 Cascade hit" not in comp, "'Cascade hit' 배지가 되살아났다"
-    assert "superseded 47종 스냅샷" in comp, "composition 에 지위 표시가 없다"
+    assert "47종" not in comp and "cb-stats" not in comp, "옛 47 판 순위가 기본 조성 화면에 되살아났다"
+    assert "같은 조성의 검증이 아니다" in comp, "라벨 잇기 경고까지 같이 사라졌다 — 그건 47 판과 무관하다"
+    compa = c.get("/composition/b2o3?archive=1").get_data(as_text=True)
+    assert "superseded 47종 스냅샷" in compa, "보관함 composition 에 지위 표시가 없다"
     el = c.get("/elements").get_data(as_text=True)
-    assert "historical 47종" in el, "elements 카드에 지위 표시가 없다"
+    assert "historical 47종" not in el and 'class="pt-cell pt-casc"' not in el, \
+        "옛 47 판 칸이 기본 원소 화면에 되살아났다"
+    ela = c.get("/elements?archive=1").get_data(as_text=True)
+    assert "historical 47종" in ela, "보관함 elements 카드에 지위 표시가 없다"
+
+
+#: 옛 06-29 판(47 = O37 + F10)을 가리키는 꼴. 맨 숫자 47(표 행 번호 · 'selftest 47/47' 같은 것)은 안 잡는다.
+_POOL47 = re.compile(r"47\s*(?:종|개|species|도펀트|pool|풀|단일)|/\s*47\b|O37\s*\+\s*F10")
+
+
+def _visible_text(h: str) -> str:
+    """사람 눈에 보이는 글만 — 스크립트·스타일·주석은 뺀다 (복사·인쇄에 나가는 것)."""
+    import html as _html
+    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", h)
+    t = re.sub(r"(?s)<!--.*?-->", " ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", _html.unescape(t))
+
+
+@pytest.mark.parametrize("url", ["/", "/cascade", "/cascade?view=diagnostic", "/elements",
+                                 "/composition/b2o3", "/composition/modelc_nd_doped"])
+def test_default_screens_carry_no_old_47_pool(url):
+    """⛔음성 — 기본 화면에 옛 06-29 판(47)이 남으면 실패한다 (사용자 2026-12-16 '그냥 47은 빼버려').
+
+    표지를 다는 것으로 끝내지 않았다 — 사용자가 '잔재' 라고 부른 것은 표지 달린 47 이었다.
+    데이터는 지우지 않고 `?archive=1` 에 둔다 (아래 양성 짝이 그걸 본다).
+    ⚠ 못 하는 것: 기록 화면(/benchmarks 교훈 · /ledger · /governance 원장 글 · /seminar 옛 덱 · /todo ·
+      /files 파일 이름)은 안 본다 — 날짜 박힌 기록이라 그대로 둔다. 스크립트 안 글자도 안 본다.
+    """
+    h = A.app.test_client().get(url).get_data(as_text=True)
+    t = _visible_text(h)
+    hits = [t[max(0, m.start() - 50):m.end() + 30] for m in _POOL47.finditer(t)]
+    assert not hits, f"{url} 기본 화면에 옛 47 판이 {len(hits)}곳 남았다: {hits[:3]}"
+
+
+def test_old_47_pool_still_lives_in_the_archive():
+    """양성 짝 — 위 음성시험이 헛것을 재지 않는다는 증거. 보관함에서는 옛 판이 **그대로** 보여야 한다."""
+    c = A.app.test_client()
+    for url in ("/cascade?archive=1", "/elements?archive=1", "/composition/b2o3?archive=1"):
+        t = _visible_text(c.get(url).get_data(as_text=True))
+        assert _POOL47.search(t), f"{url} 에서 옛 판이 사라졌다 — 지우지 말고 보관함에 둔다"
 
 
 def test_superseded_and_diagnostic_tabs_are_labelled():
-    """47종 판은 superseded, 90종 회수분은 미검증 diagnostic 으로 라벨링돼야 한다."""
+    """47종 판은 superseded, 90종 회수분은 미검증 diagnostic 으로 라벨링돼야 한다.
+
+    ⚠ 2026-12-16 — 47종 판 탭은 보관함(`?archive=1`)에만 있다. 거기서 경고를 본다.
+    """
     h = _cascade_html()
-    assert "superseded 보관함" in h, "47종 리더보드에 superseded 경고가 없다"
+    ha = A.app.test_client().get("/cascade?archive=1").get_data(as_text=True)
+    assert "superseded 보관함" in ha, "47종 리더보드에 superseded 경고가 없다"
+    assert "superseded 보관함" not in h, "47종 리더보드가 기본 화면에 되살아났다"
     assert "Recovered · unvalidated diagnostic" in h, "90종 탭에 diagnostic 배지가 없다"
     for f, want in [("cascade_screening_funnel.json", "superseded_47species"),
                     ("cascade_screening_funnel_v2.json", "recovered_unvalidated_diagnostic"),
@@ -2204,8 +2260,14 @@ def test_g4_circularity_is_stated():
 
 
 def test_remaining_tabs_declare_their_state():
-    """champions·themes·stability·co-doping 이 archive 표시 없이 current 처럼 뜨면 안 된다 (P0-4)."""
-    h = _cascade_html()
+    """champions·themes·stability·co-doping 이 archive 표시 없이 current 처럼 뜨면 안 된다 (P0-4).
+
+    ⚠ 2026-12-16 — 네 탭 다 옛 06-29 판(47) 위의 것이라 보관함에만 있다. 거기서 상태 배너를 본다.
+    """
+    h = A.app.test_client().get("/cascade?archive=1").get_data(as_text=True)
+    hd = _cascade_html()
+    for panel in ("tab-champ", "tab-theme", "tab-stab", "tab-syn"):
+        assert f'id="{panel}"' not in hd, f"{panel} 이 기본 화면에 되살아났다"
     for panel, probe in [("tab-champ", "cascade_v23_champions.csv (141행 · 47종)"),
                          ("tab-theme", "cascade_v23_themes.json (47종)"),
                          ("tab-stab", "47종 풀 위에서 돌린 후처리 축"),
@@ -3125,7 +3187,9 @@ _UNVERIFIED_SURFACES = {
 #:   이제 화면이 `data-claim-not-src="<키열>=<값>|<열>"` 을 같이 내고, 아래 `where` 가
 #:   그 좌표의 **집합**이다. 검사는 선언↔실측을 **양방향**으로 맞춘다.
 _DISCLAIMED = {
-    ("/cascade", "MD_Ea_eV@b2o3"): {
+    #: ⚠ 2026-12-16 — codoping 표(🤝 탭)는 옛 06-29 판(47) 위의 것이라 기본 화면에서 빠지고
+    #:   `?archive=1` 에만 남았다 (사용자 '그냥 47은 빼버려'). 부인도 같이 옮겼다 — 좌표는 그대로다.
+    ("/cascade?archive=1", "MD_Ea_eV@b2o3"): {
         "why": "codoping_ml_v2 스크리닝 표의 `window_gain 0.199`(V)다. b2o3 MD Ea 0.199(eV)와 "
                "글자만 같고 양·단위·출처가 전부 다르다 — 결속하면 거짓 선언이 된다.",
         "n": 1,
@@ -3141,6 +3205,14 @@ _DISCLAIMED = {
              "n 을 올리기 전에 **그 칸들이 정말 다른 양인지** 확인해라.",
     },
 }
+
+
+#: 쿼리로만 열리는 표면 — `_html_routes()` 는 쿼리를 모르니 **여기 적지 않으면 결속 검사가 영영 안 본다.**
+#:   ⚠ 2026-12-16 — 옛 06-29 판(47) 탭·카드를 기본 화면에서 빼고 `?archive=1` 로만 남겼다
+#:     (사용자 '그냥 47은 빼버려'). 옮긴 자리를 검사에서도 같이 옮긴다 — 안 하면 codoping 표의
+#:     부인(0.199)과 47 순위표가 결속 검사 밖으로 빠진다.
+_QUERY_SURFACES = ("/cascade?archive=1", "/elements?archive=1",
+                   "/composition/b2o3?archive=1", "/composition/modelc_nd_doped?archive=1")
 
 
 def _html_routes():
@@ -3195,7 +3267,11 @@ def test_retracted_claims_are_id_bound_on_every_surface():
         "전제: 스캔 가능한 **비수치** 금지주장이 실제로 있다 (citation_hazards forbidden_phrases)"
     c = A.app.test_client()
     urls = _html_routes() + [re.sub(r"<[^>]+>", v, r)
-                             for r, vs in DYNAMIC_FIXTURES.items() for v in vs]
+                             for r, vs in DYNAMIC_FIXTURES.items() for v in vs] + list(_QUERY_SURFACES)
+    # ⛔ 부인 원장이 가리키는 표면을 검사가 안 돌면 그 선언은 **한 번도 대조되지 않는다**
+    #   (아래 반대 방향 검사는 돈 표면에서만 일어난다). 표면을 옮겼으면 목록도 옮긴다 (2026-12-16).
+    unscanned = sorted({u for (u, _cid) in _DISCLAIMED} - set(urls))
+    assert not unscanned, f"_DISCLAIMED 가 검사 밖 표면을 가리킨다: {unscanned} — _QUERY_SURFACES 에 넣어라"
     fresh, grew, dangling, undeclared = [], [], [], []
     for url in urls:
         sc = _scan_surface(c, url)
@@ -3824,8 +3900,8 @@ def test_disclaim_cannot_hide_a_real_citation():
     import re as _re
     c, cl = A.app.test_client(), C.all_claims()
     tgt = next(x for x in cl if x["id"] == "MD_Ea_eV@b2o3")
-    h = c.get("/cascade").get_data(as_text=True)
-    dec = _DISCLAIMED[("/cascade", "MD_Ea_eV@b2o3")]
+    h = c.get("/cascade?archive=1").get_data(as_text=True)     # codoping 표는 보관함에만 (2026-12-16)
+    dec = _DISCLAIMED[("/cascade?archive=1", "MD_Ea_eV@b2o3")]
     base = C.scan_claim_bindings(h, cl)
     n0, want = len(base["disclaimed"]), dec["n"]
     assert n0 == want, f"기준선이 선언과 다르다: {n0} ≠ {want}"
@@ -3909,7 +3985,8 @@ def test_disclaim_is_not_a_blanket_over_a_whole_table():
       각 선언은 좁다 — 그게 좁힌 것이고, 총합으로 재면 그 개선이 벌점으로 보인다.
     """
     from html.parser import HTMLParser
-    h = A.app.test_client().get("/cascade").get_data(as_text=True)
+    # codoping 표(부인이 사는 곳)는 2026-12-16 부터 보관함에만 있다
+    h = A.app.test_client().get("/cascade?archive=1").get_data(as_text=True)
 
     class _Span(HTMLParser):
         """`data-claim-not` 요소 **하나하나**의 폭 (글자수 · 안에 든 tr/table 수)."""

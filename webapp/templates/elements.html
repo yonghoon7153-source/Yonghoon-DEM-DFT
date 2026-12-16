@@ -23,15 +23,18 @@
      주기율표의 3분의 1이 **살아있는 결과**처럼 보였다. 지위를 클릭 전에 말한다. #}
   <div class="pt-legend">
     <span><i class="lg-on"></i> 캠페인 원소 (숫자=조성 수)</span>
-    <span><i class="lg-casc"></i> historical 스크리닝 <b>(superseded)</b> — 승인된 랭킹 0종</span>
+    {% if archive %}<span><i class="lg-casc"></i> historical 스크리닝 <b>(superseded)</b> — 승인된 랭킹 0종</span>{% endif %}
     <span><i class="lg-off"></i> 기타 (기본정보)</span>
     <span class="muted">여러 개 = 조합 브리핑</span>
   </div>
+  {# ⚠ 2026-12-16 — 옛 06-29 판(47) 도펀트 칸·범례·카드는 `?archive=1` 에서만 (사용자 '그냥 47은 빼버려'). #}
+  {% if archive %}
   <div class="muted" style="font-size:.74rem;margin-top:4px;line-height:1.6">
     ⛔ 주황 칸은 <b>폐기된 47종 스냅샷</b>에 나온 도펀트다 — 살아 있는 결과가 아니다.
     순위·점수·산화전위는 <code>/cascade</code> 와 <b>같은 archive 게이트</b>를 타서 기본 응답에 실리지 않는다
     (<a href="/cascade?archive=1">보관함 열기</a>).
   </div>
+  {% endif %}
 </div>
 
 <div class="sel-bar" id="sel-bar" hidden>
@@ -149,12 +152,15 @@ function elCard(e){
     if(rk.length)facts+='<span><em>이온반경(Å)</em> '+rk.map(function(i){return i+' '+k.ionic_radius_A[i];}).join(', ')+'</span>';}
   if(facts)h+='<div class="el-facts">'+facts+'</div>';
   // 캐스케이드
+  {# ⚠ 2026-12-16 — 옛 06-29 판(47) 카드는 보관함(?archive=1)에서만 — 기본 응답에는 이 코드도 안 싣는다 (사용자 '그냥 47은 빼버려') #}
+  {% if archive %}
   if(e.cascade&&e.cascade.length){
     h+='<div class="el-casc"><div class="el-sec-t" style="color:var(--violet)">🗄 historical 47종 스크리닝 <b>(superseded)</b> — 폐기된 스냅샷 (UMA 상대값)</div>'+
-      '<div class="muted" style="font-size:.74rem;margin:-2px 0 6px;color:var(--red)">⛔ superseded 스냅샷 — 현재 승인된 랭킹은 0종. 완주분은 90종.</div>'+
+      '<div class="muted" style="font-size:.74rem;margin:-2px 0 6px;color:var(--red)">⛔ superseded 스냅샷 — 현재 승인된 랭킹은 0종. 지금 원장은 91종 (10-13).</div>'+
       e.cascade.map(cascHit).join('')+'</div>';
   }
-  if(!k)h+='<p class="muted" style="font-size:.84rem;margin:8px 0">이 원소는 아직 상세 KB가 없어요 — 위 기본정보/스크리닝과 아래 우리 앵커로 정리했어요.</p>';
+  {% endif %}
+  if(!k)h+='<p class="muted" style="font-size:.84rem;margin:8px 0">이 원소는 아직 상세 KB가 없어요 — 위 기본정보{% if archive %}/스크리닝과{% else %}와{% endif %} 아래 우리 앵커로 정리했어요.</p>';
   else{
     if(k.representative_compounds&&k.representative_compounds.length){
       h+='<div class="el-sec"><div class="el-sec-t">대표 화합물 <span class="muted" style="font-weight:400;text-transform:none">— ⚛ 배지 클릭 → 분자오비탈</span></div>'+k.representative_compounds.map(function(rc){

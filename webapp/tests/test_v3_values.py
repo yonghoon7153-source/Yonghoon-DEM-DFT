@@ -80,8 +80,15 @@ def test_gate_cascade_rows_negative_paths():
 
 
 def test_elements_legend_says_superseded_before_the_click(client):
-    """주기율표 33칸이 '살아 있는 결과' 처럼 보이면 안 된다."""
-    h = client.get("/elements").get_data(as_text=True)
+    """주기율표 33칸이 '살아 있는 결과' 처럼 보이면 안 된다.
+
+    ⚠ 2026-12-16 — 그 칸들은 이제 보관함(`?archive=1`)에서만 칠한다 (사용자 '그냥 47은 빼버려').
+      기본 화면에는 칸도 범례도 없어야 하고, 보관함에서는 범례가 지위를 먼저 말해야 한다.
+    """
+    hd = client.get("/elements").get_data(as_text=True)
+    assert 'class="pt-cell pt-casc"' not in hd and "historical 스크리닝" not in hd, \
+        "옛 47 판 칸·범례가 기본 원소 화면에 되살아났다"
+    h = client.get("/elements?archive=1").get_data(as_text=True)
     assert "historical 스크리닝 <b>(superseded)</b>" in h, "범례가 지위를 안 말한다"
     assert "승인된 랭킹 0종" in h or "승인 랭킹 0종" in h
     # 지위 없이 부르던 옛 범례 문구가 남아 있으면 실패

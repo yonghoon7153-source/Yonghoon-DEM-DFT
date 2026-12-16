@@ -16,7 +16,7 @@ status: roadmap
 > **ID 공간**: 여기 항목은 **S1–S9**. `kb/open_items.md` 의 **M1–M7**(TabPFN·CV·역설계·disorder 서러게이트·P2D·양극게이트·MD 프로토콜)은
 > 이 문서에서 **재서술하지 않고 참조만** 한다. 두 목록을 합쳐 세지 말 것.
 >
-> ⚠ **12-16 표시 — 이 로드맵의 '47 종' 은 옛 풀 크기예요.** cascade 큐레이션은 **계획 91 종** (O 37 · Cl 19 · S 11 · F 10 · Br 5 · N 5 · I 4 · `db/properties/cascade_pool_accounting.csv` · 08-25 에 91 종 다 이완 · 게이트 평가 89) 이고, 47 은 06-29 에 등록이 멈춘 O·F 부분집합 (ESW 까지 채운 것) 이에요.
+> ⚠ **12-16 표시 — 이 로드맵의 '47 종' 은 옛 풀 크기예요.** cascade 큐레이션은 **계획 91 종** (O 37 · Cl 19 · S 11 · F 10 · Br 5 · N 5 · I 4 · `db/properties/cascade_pool_accounting.csv` · 08-25 에 91 종 다 이완 · ESW · 계면 91 · 문턱표 · 전구체 상 축만 89 · 10-13 원장 `db/properties/seminar_2026_10_13_cascade/p07_stage1_coverage_by_ledger.csv`) 이고, 47 은 06-29 에 등록이 멈춘 O·F 부분집합 (ESW 까지 채운 것) 이에요.
 > 본문은 7 월 기록이라 그대로 두고 주요 줄에만 '(옛 06-29 판 · 지금 풀 91)' 을 달았어요 — 목록 `kb/projects/cascade_pool_47_marker_2026_12_16.md`.
 >
 > ❗ **전제(모든 절에 적용)**: 우리 도펀트 47종 (옛 06-29 판 · 지금 풀 91)은 **큐레이션된 후보군**이지 발견 깔때기의 잔존군이 아니다.

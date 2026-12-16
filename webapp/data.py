@@ -1837,8 +1837,8 @@ CASCADE_V2_META = {
         ("G4 라벨", "'Li 수송 유지' 라는 게이트 이름을 폐기했다. 입력은 legacy BVS(Adams-2003) + "
                   "4 Å foreign-center count 두 정적 프록시뿐이고 MD·NEB 는 하나도 안 들어갔다."),
     ],
-    "why": ("정본 47종은 물리 판정이 아니라 **취합 경계**였다. 등록이 2026-06-29 에 멈췄고 "
-            "계산은 7-11 에 끝났다. 빠져 있던 43종도 STAGE_12 까지 완주해 있었다."),
+    "why": ("옛 06-29 정본은 물리 판정이 아니라 **취합 경계**였다. 등록이 2026-06-29 에 멈췄고 "
+            "계산은 7-11 에 끝났다. 거기서 빠져 있던 종들도 STAGE_12 까지 완주해 있었다."),
     "recovered_on": "2026-08-13",
     "status": {
         # 축별 완성도를 다르게 표시한다 — 89종 파생을 90종 최종판처럼 보이게 하지 않는다.
@@ -1870,7 +1870,7 @@ CASCADE_V2_META = {
         ("G4 순환", "blocking 컷 탈락자는 transport_norm 이 0.05 로 강제돼 BVS 값이 버려진다. "
                   "두 독립 신호의 AND 가 아니라 한 신호가 다른 신호를 덮어쓴 합성값이다."),
         ("G5 로스터 의존", "기계 게이트가 median 컷이라 **풀이 바뀌면 문턱이 같이 움직인다.** "
-                       "47종 판과 89종 판의 G5 통과자를 같은 기준으로 비교할 수 없다."),
+                       "풀 크기가 다른 판끼리 G5 통과자를 같은 기준으로 비교할 수 없다."),
         ("가중치 수작업", "score = 0.30·ox + 0.25·stable + 0.20·soft + 0.15·ductile + 0.10·window 는 "
                      "물리에서 유도한 값이 아니라 손으로 정한 값이다. soft+ductile 0.35 는 "
                      "'연질일수록 좋다'는 단조 가정인데 bucci2017 이 반증한다."),
@@ -1894,13 +1894,13 @@ CASCADE_V2_META = {
                       "**동일 기준 비교가 깨진다.** 쓰려면 표에 그 사실을 병기할 것. "
                       "(같은 상황인 다른 종은 La₂O₃+Clrich 변형 하나뿐 — 종 수준에선 AlI₃ 단 1건.)"),
     "downloads": [
-        ("db/properties/cascade_v23_all.csv",                "전체 원자료 (90종 · 3615행 · 102열)"),
+        ("db/properties/cascade_v23_all.csv",                "전체 원자료 (08-14 판 · 90종 · 3615행 · 102열)"),
         ("db/properties/cascade_v23_champions_v2.csv",       "champion 270행"),
         ("db/properties/cascade_v23_litransport_v2.csv",     "G4 정적 프록시 270행 (BVS + 4 Å blocking) ⚠ 전도도 아님"),
-        ("db/properties/oxidation_stability_cascade_v2.csv", "grand-potential ESW 90종"),
+        ("db/properties/oxidation_stability_cascade_v2.csv", "grand-potential ESW 90종 (08-14 판)"),
         ("db/properties/oxidation_stability_cascade_v2.json","ESW 원본 (분해 반응식 포함, 270 champion)"),
         ("db/properties/cascade_v23_ranked_v2.csv",          "합성점수 랭킹 89종 ⚠ 점수 타당성 미해결 (score_blockers)"),
-        ("db/properties/cascade_v23_all_20260629_47species.csv", "옛 47종 판 (2026-06-29, 대조용)"),
+        ("db/properties/cascade_v23_all_20260629_47species.csv", "옛 06-29 판 (대조용 · 보관함에서만)"),
         ("db/properties/cascade_pool_audit_v2.json",          "완결성 감사 (전면/부분 결측 판정)"),
     ],
     "caveat": ("⚠ 89종 랭킹을 90종 최종판으로 인용하지 말 것. 다만 **막고 있는 것은 결측이 아니다** — "
@@ -1921,14 +1921,14 @@ _MANIFEST_USE_SCOPE = ("default_visible", "archive_only", "diagnostic_only", "bl
 
 CASCADE_TRUTH_LABELS = {
     "planned_slots":        ("계획 슬롯", "91종 PLANNED INPUT ROSTER × 3 라벨 — shortlist 아님"),
-    "completed_slots":      ("완주 슬롯 (enabled-workflow)", "As₂S₃ 3건만 stage-01 seed 생성 실패"),
-    "completed_species":    ("완주 종", "ESW 회수분에서 센다 — 91종 중 90종"),
+    "completed_slots":      ("완주 슬롯 (enabled-workflow)", "08-14 기준 · As₂S₃ 3건 seed 실패 → 08-25 재실행에서 이완"),
+    "completed_species":    ("완주 종", "08-14 ESW 회수분 기준 — As₂S₃ ESW 는 10-14 에 더해 지금 91종 (10-13 원장)"),
     "historical_snapshot_species": ("역사 스냅샷", "2026-06-29 취합 경계. 재현 가능하나 superseded"),
     "approved_current_leaderboard_species": ("승인된 ranking", "결측이 아니라 점수·게이트 타당성이 미해결"),
     "explicit_pair_property_labels": ("explicit pair 라벨", "두 도펀트를 함께 넣고 계산한 셀 = 0"),
 }
 CASCADE_TRUTH_WHY_ZERO = (
-    "승인 0 은 '실패' 가 아니라 **현재 상태의 정확한 이름**이다. 47종 리더보드는 "
+    "승인 0 은 '실패' 가 아니라 **현재 상태의 정확한 이름**이다. 옛 06-29 리더보드는 "
     "계산이 덜 끝난 시점의 취합 경계였고, 89종 재랭킹은 게이트 정의(G4 순환 · G5 로스터 "
     "상대 · G3 phase set 미기록)가 닫히기 전의 진단물이다. 어느 쪽도 '우리 스크리닝 결과' "
     "로 인용할 수 없다.")
@@ -1978,6 +1978,79 @@ def cascade_truth() -> dict:
         "host": m.get("host", {}),
         "artifacts": m.get("artifacts", []),
     }
+#: ── 첫 화면 '숫자 세 개' (2026-12-16) ───────────────────────────────────────
+#:  사용자 2026-12-16 *'그냥 47은 빼버려'* — 08-25 에 템플릿에 박아 둔 3,615 · 681 · 90 · 47 이
+#:  넉 달 낡은 채 첫 화면에 남아 있었다 (10-13 원장은 3,675 · 693 · 91). 숫자를 템플릿에
+#:  두지 않고 10-13 원장 CSV 둘에서 읽는다 (화면 규율: 숫자는 원장에서만).
+#:  ⛔ 못 하는 것: 원장을 다시 세지 않는다 — 그 CSV 를 만든 스크립트의 셈을 믿는다.
+#:    줄을 못 찾거나 계열 합이 화합물 수와 안 맞으면 그 값은 None 이고 화면은 '—' 로 그린다
+#:    (0 으로 그리지 않는다 · 사유는 problems 에 남긴다).
+CASCADE_POOL_LEDGER = "properties/seminar_2026_10_13_cascade/p07_stage1_coverage_by_ledger.csv"
+CASCADE_POOL_FAMILIES = "properties/seminar_2026_10_13_cascade/p06_candidate_set_by_anion_family.csv"
+_ANION_FAMILY_KO = {"oxides": "산화물", "chlorides": "염화물", "sulfides": "황화물",
+                    "fluorides": "불화물", "bromides": "브롬", "nitrides": "질화", "iodides": "요오드"}
+
+
+def cascade_pool_counts() -> dict:
+    """10-13 원장의 구조 · 하류 · 화합물 수와 음이온 계열별 수 (mtime-keyed)."""
+    return _cascade_pool_counts_c(_mtime_ns(DB / CASCADE_POOL_LEDGER),
+                                  _mtime_ns(DB / CASCADE_POOL_FAMILIES))
+
+
+_SUBSCRIPT_DIGITS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
+@lru_cache(maxsize=2)
+def _cascade_pool_counts_c(_m1, _m2) -> dict:
+    led, fam = read_csv(CASCADE_POOL_LEDGER), read_csv(CASCADE_POOL_FAMILIES)
+    problems = [f"{p}: {d['error']}" for p, d in ((CASCADE_POOL_LEDGER, led),
+                                                  (CASCADE_POOL_FAMILIES, fam)) if d.get("error")]
+
+    def _row(prefix):
+        hits = [r for r in led.get("data", []) if str(r.get("step_or_ledger", "")).startswith(prefix)]
+        if len(hits) != 1:
+            problems.append(f"원장 줄 '{prefix}…' 이 {len(hits)}개다 (1개여야 한다)")
+            return None
+        return hits[0]
+
+    def _int(r, k):
+        try:
+            return int(r[k]) if r and r.get(k) not in ("", None) else None
+        except (TypeError, ValueError):
+            return None
+
+    relax, anneal = _row("Site enumeration"), _row("Short anneal")
+    esw, iface = _row("Stability window"), _row("Interface: doped composition vs LiCoO2")
+    # 옆 축 둘은 91 이 아니다 (As2S3 · AlI3 없음) — '완주' 문장이 넘지 않게 같이 읽는다
+    side = [r for r in (_row("Precursor as a separate phase"), _row("Literature-style threshold table")) if r]
+    side_n = sorted({_int(r, "n_precursors") for r in side} - {None})
+    side_missing = sorted({nm for r in side for nm in ("As2S3", "AlI3")
+                           if str(r.get(f"{nm}_included", "")).strip().lower() == "no"})
+    n_comp = _int(relax, "n_precursors")
+    fams = [(_ANION_FAMILY_KO.get(r.get("anion_family"), r.get("anion_family")), _int(r, "n_relaxed"))
+            for r in fam.get("data", [])]
+    tot = sum(n for _f, n in fams if n is not None)
+    if fams and (n_comp is None or any(n is None for _f, n in fams) or tot != n_comp):
+        problems.append(f"계열 합 {tot} 이 이완한 화합물 {n_comp} 과 다르다")
+        fams = []
+    return {"structures": _int(relax, "n_rows"), "downstream": _int(anneal, "n_rows"),
+            "compounds": n_comp, "esw_compounds": _int(esw, "n_precursors"),
+            "interface_compounds": _int(iface, "n_precursors"), "families": fams,
+            "side_axis_compounds": (side_n[0] if len(side_n) == 1 else None),
+            "side_axis_missing": side_missing,
+            # 화면용 (아래 첨자) — 산세리프에서 'AlI3' 가 'All3' 로 읽혔다 (2026-12-16 캡처)
+            "side_axis_missing_display": [x.translate(_SUBSCRIPT_DIGITS) for x in side_missing],
+            "problems": problems, "source": "db/" + CASCADE_POOL_LEDGER, "ledger_date": "2026-10-13"}
+
+
+#: ── 옛 06-29 판 (O 37 + F 10) 에서 만든 감사 그림 — 기본 화면에 안 싣는다 (2026-12-16) ──
+#:  사용자 *'그냥 47은 빼버려'*. 그림 셋이 그 풀 위에서 만들어졌다 — 근거를 같이 적는다.
+#:  `?archive=1` 에서는 그대로 나간다 (지우지 않는다).
+CASCADE_POOL47_PANELS = {
+    "cascade_seminar_g4_anonymized_round3": "CSV pool_id cascade-v23-o37-f10-2026-06 · normalization_n 47",
+    "cascade_audit_interface_axes": "CSV pool_count 47 (T9 post-hoc)",
+    "cascade_audit_ml_validation": "codoping_ml_v2_meta.json stage1_single_dopant_ridge n 47",
+}
 #: 감사 5축 — 기본 화면으로 승격한다 (전에는 90종 탭 안에만 있었다).
 #:  라벨은 CASCADE_V2_META['status'] 의 (등급, 문장) 을 그대로 쓴다.
 CASCADE_AUDIT_AXES = ["raw", "oxidation", "ranked", "funnel", "figures"]
@@ -2244,7 +2317,7 @@ def _derive_funnel_v2_meta(meta: dict, f2, f1) -> dict:
                       "source": "db/properties/cascade_screening_funnel_v2.json"}
     m["status"]["funnel"] = (
         m["status"]["funnel"][0],
-        f"{n_pool}종 waterfall {'–'.join(map(str, wf))} (47종판 {'–'.join(map(str, can))}) · "
+        f"{n_pool}종 waterfall {'–'.join(map(str, wf))} · "
         f"G2 = 정정 창(ox − ocv) · 안정창 없음 {cnt.get('no_stable_window', '—')}종. "
         "⛔ 게이트 정의 자체가 미해결: G4 순환(blocking 이 BVS 를 덮어씀) · "
         "G5 median 컷이 로스터 의존 · G3 phase set 미기록")
@@ -2294,6 +2367,9 @@ def load_cascade() -> dict:
     v2["audit_figures"] = [(f["image"], f["csv"], f["title"])
                            for f in (_man.get("figures") or [])
                            if (ROOT / f["image"]).is_file()] if _man.get("ok") else []
+    #: 옛 06-29 판 (47) 위에서 만든 그림 — 기본 화면에서 뺀다 (`?archive=1` 에서만 · 2026-12-16)
+    v2["audit_figures_archive_only"] = [f["image"] for f in (_man.get("figures") or [])
+                                        if f.get("panel") in CASCADE_POOL47_PANELS]
     #: 공개 표 — Round-3 gate denominator 계약 (record_present ≠ method_valid)
     v2["gate_denominators"] = read_csv("properties/cascade_seminar_gate_denominators_round3.csv")
     out["v2"] = v2
@@ -2479,19 +2555,19 @@ METHOD_LINEAGE = {
             "steps": [
                 {"paper": "ong2013_lgps_family_substitution", "year": "2013", "who": "Ong",
                  "what": "LGPS 골격 M×X 치환 11 조성 — 조성족 스캔의 원형",
-                 "ours": "우리 큐레이션 로스터(계획 91종 · 옛 47종 = 06-29 O·F 판)가 정확히 이 체급·이 성격(발견 깔때기 아님)"},
+                 "ours": "우리 큐레이션 로스터(계획 91종)가 정확히 이 체급·이 성격(발견 깔때기 아님)"},
                 {"paper": "zhu2015_esw_grand_potential_origin", "year": "2015", "who": "Zhu",
                  "what": "μ_Li(φ) grand-potential 전기화학 창 — ESW 계산의 원전",
                  "ours": "우리 ESW(ox_V·red_V·window_V)의 직계 조상 — 방법 그대로, 좌표계만 host 상대"},
                 {"paper": "richards2016_interface_stability_pseudobinary", "year": "2016", "who": "Richards",
                  "what": "pseudo-binary ΔE_rxt 계면 반응성",
-                 "ours": "⛔ **우리 게이트에 없음** — 47종 전수 ΔE_rxt 미보유 (추가 1순위) · ⚠ 47종판 시절 문구 — 계면 축은 08-19 에 90종에 붙였다"},
+                 "ours": "계산은 있다 — 도핑 조성 vs LCO·LNO·LMO · Li 금속 · 탄소, **91종 전부** (10-13 원장). ⛔ 게이트로는 안 쓴다 — 1 단계 전체가 09-19 부터 탐색 자료"},
                 {"paper": "xiao2019_cathode_coating_screening", "year": "2019", "who": "Xiao",
                  "what": "104,082 → 3종 HT 코팅 깔때기 (F1 gap → F2 hull → F3 ESW → F4 반응성 → F6 NEB)",
                  "ours": "게이트 **순서**를 물려받아 우리 G1–G4 를 배치. 풀 크기·발견 성격은 물려받지 않음"},
             ],
             "end": {"title": "우리 cascade v23 (G1–G5)",
-                    "what": "큐레이션 로스터 (계획 91종 · 옛 47종 = 06-29 O·F 판) · UMA 상대 Δe/탄성 + MP grand-potential ESW + BVSE proxy"},
+                    "what": "큐레이션 로스터 (계획 91종) · UMA 상대 Δe/탄성 + MP grand-potential ESW + BVSE proxy"},
         },
         {
             "id": "ml",
@@ -2509,7 +2585,7 @@ METHOD_LINEAGE = {
                  "ours": "🔜 미적용 — 후보 방향으로만 등록 (co-doping 라벨 자체가 없어 아직 무의미)"},
             ],
             "end": {"title": "우리 co-doping ML v2",
-                    "what": "ridge(47 단일도펀트) 계수 이식 + 8개 물리 교호작용 항 — **HYPOTHESIS GENERATOR, 미검증**"},
+                    "what": "ridge(옛 06-29 판 단일도펀트) 계수 이식 + 8개 물리 교호작용 항 — **HYPOTHESIS GENERATOR, 미검증**"},
         },
         {
             "id": "md",
@@ -2537,11 +2613,11 @@ METHOD_LINEAGE = {
     ],
     "axes_missing": [
         {"axis": "양극 반응성 게이트 (ΔE_rxt)", "lit": "Richards 2016 · Xiao F4 (|ΔE_rxt| < 100 meV/atom)",
-         "status": "우리 interface_reactivity 는 vs LCO 만 — 47종 전수 없음. 추가 1순위. ⚠ 47종판 시절 문구 — 계면 축은 08-19 에 90종에 붙였다."},
+         "status": "계산은 91종 전부 있다 (도핑 조성 vs LCO·LNO·LMO · Li 금속 · 탄소 · 10-13 원장). 게이트로는 안 쓴다 — 1 단계 전체가 09-19 부터 탐색 자료다."},
         {"axis": "전자 절연 게이트 (band gap)", "lit": "Xiao F1 (>0.5 eV) · Sendek (≥1 eV)",
          "status": "canonical gap 은 fixed-occ nscf 로 host/챔피언 소수만. 진단으로만 표기, 게이트 미채택."},
         {"axis": "대규모 발견 풀", "lit": "Xiao 104,082 · Sendek 12,831 · Kahle 15,855",
-         "status": "우리는 큐레이션 계획 91종 (옛 47종 = 06-29 O·F 판). 체급이 다른 물건이며 앞으로도 이 repo 범위 밖."},
+         "status": "우리는 큐레이션 계획 91종. 체급이 다른 물건이며 앞으로도 이 repo 범위 밖."},
     ],
 }
 
@@ -5181,34 +5257,29 @@ def dashboard_highlights() -> list:
                     "형성전위(대분배 phase diagram)는 별도 축으로 완료, Li⁺ 확산장벽은 BVSE 가 "
                     "화학계를 넘나드는 비교에 못 쓰인다는 게 확인돼 **NEB 3종**(Li₂S·Li₃P·Li₃PO₄)으로 간다. "
                     "상세: kb/projects/sei_products_2026_08_06.md"})
-    # 파이프라인 체급 — 발표에서 제일 자주 받는 질문("문헌은 10만종인데 우리는 47종?")의 답.
+    # 파이프라인 체급 — 발표에서 제일 자주 받는 질문("문헌은 10만종인데 우리는 몇 종?")의 답.
+    # ⚠ 2026-12-16 — 옛 06-29 판 숫자(47)와 그 판의 발표 문장을 뺐다 (사용자 *'그냥 47은 빼버려'*).
+    #   91/91 은 10-13 원장의 이완 · ESW 줄이다. 'x=0.05' 는 농도가 아니라서(09-19 강등 기록) 뺐다.
     hi.append({"d": "2026-08-13", "t": "우리 체급 — **문헌의 10만 종은 계산이 아니라 조회다**",
-               "v": "비싼 계산이 돈 대상: Xiao **6/104,082** · 우리 **47/47** (옛 06-29 판 · 지금 풀 91)",
+               "v": "비싼 계산이 돈 대상: Xiao **6/104,082** · 우리 **91/91** (이완 · ESW · 10-13 원장)",
                "n": "Sendek(12,831→317→21)도 Xiao(104,082→…→66→3)도 출발 풀의 물성은 "
                     "**MP·ICSD 에서 소환**한 값이라 한 종을 더 보는 한계비용이 ≈0 이다. "
                     "깔때기는 비용 피라미드라 비싼 계산(CI-NEB)은 맨 끝 소수에만 돌았다 — "
                     "Xiao 6종, Sendek 자체 DFT-MD 1종·자체 실험 0종. "
-                    "우리는 조회할 DB 가 없어서(도핑 아지로다이트 x=0.05 의 E_hull·V_ox·탄성은 "
-                    "어느 DB 에도 없다) **47종 × 3축을 전부 직접 쟀다** — 피라미드가 아니라 직사각형이다. "
-                    "★ 발표 문장 (⚠ 옛 06-29 판 문장 · 지금 풀 91): '그들의 **훈련셋 40종**과 우리 47종이 같은 체급' + "
+                    "우리는 조회할 DB 가 없어서(도핑 아지로다이트의 E_hull·V_ox·탄성은 "
+                    "어느 DB 에도 없다) **계획한 후보를 전부 직접 계산했다** — 피라미드가 아니라 직사각형이다. "
                     "'Sendek 의 12,831 전수에 **argyrodite 가 하나도 없다**(2016 MP 스냅샷 밖) "
                     "— DB 스크리닝의 상한은 DB 커버리지다'. "
                     "상세: docs/cascade_pipeline_guide.md §3"})
-    ce = _cascade_by_element()
-    top = None
-    for rows in ce.values():
-        for r in rows:
-            if r.get("rank") == 1:
-                top = r
     # ⛔ 2026-08-14 (Codex Round-3 P0-4) — 여기 "UMA #1" 이 지위 없이 홈에 떠 있었다.
-    #   그 1위는 2026-06-29 취합 경계의 **역사 47종 스냅샷** 값이고, 승인된 current
-    #   ranking 은 0종이다. 이름을 지우지는 않되(다음 계산 대상 선정에 쓰인다) 지위를 박는다.
-    if top:
-        hi.append({"d": "2026-08-14", "t": "도핑 스크리닝 — 승인된 current ranking 0종",
-                   "v": f"역사 47종 스냅샷 1위: {top['dopant']} ⚠ superseded",
-                   "n": ("2026-06-29 취합 경계의 순위다 — 완주분은 90종이고 재랭킹은 게이트 정의"
-                         "(G3 효과 귀속 0/17 · G4 순환 · G5 로스터 상대)가 닫힌 뒤에 한다. "
-                         "DFT 심층검증은 Nd₂O₃·B₂O₃ 2건뿐 · UMA 절대값은 상대비교 전용")})
+    #   그 1위는 2026-06-29 취합 경계의 **역사 스냅샷** 값이고, 승인된 current ranking 은 0종이다.
+    # ⚠ 2026-12-16 — 그 스냅샷 1위 이름을 홈에서 뺐다 (사용자 *'그냥 47은 빼버려'* · 옛 판은
+    #   `/cascade?archive=1` 보관함에만). 숫자는 10-13 원장에서 읽는다.
+    pc = cascade_pool_counts()
+    hi.append({"d": "2026-09-19", "t": "도핑 스크리닝 — 승인된 current ranking 0종",
+               "v": f"승인된 순위 **0종** · 계획 {pc['compounds'] if pc['compounds'] is not None else '—'}종은 탐색 자료 (09-19 강등)",
+               "n": ("재랭킹은 게이트 정의(G3 효과 귀속 0/17 · G4 순환 · G5 로스터 상대)가 닫힌 뒤에 한다. "
+                     "DFT 심층검증은 Nd₂O₃·B₂O₃ 2건뿐 · UMA 절대값은 상대비교 전용")})
     # ⚠ hBN은 db가 수치 인용을 금지한 값 — 경로 전체 폭 7 meV < 이미지당 힘오차 46 meV/Å
     #   (vgcf_hbn_neb.json: "Report as '< 0.01 eV, effectively barrierless'"). 2L2L은 층수 미수렴 상한.
     hi.append({"d": "2026-07-30", "t": "VGCF/hBN Li 확산 (CI-NEB) — 기전 판정 완료",

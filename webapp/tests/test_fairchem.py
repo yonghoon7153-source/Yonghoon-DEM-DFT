@@ -224,16 +224,34 @@ def test_cascade_carries_ml_transfer_insight(client):
 
 
 def test_cascade_is_readable_for_first_timers(client):
-    """처음 보는 사람이 **숫자 네 개의 뜻**과 **말할 수 있는 것/없는 것**을 알 수 있어야.
+    """처음 보는 사람이 **숫자들의 뜻**과 **말할 수 있는 것/없는 것**을 알 수 있어야.
 
     ⚠ 이 페이지는 3615/681/90/47 이 돌아다니는데 그게 뭔지 어디에도 없었다.
       그리고 난이도 표시가 없어 어디부터 어려운지 구분이 안 됐다.
+    ⚠ 2026-12-16 — 그 네 숫자가 템플릿에 박힌 채 넉 달 낡았다 (10-13 원장은 3,675 · 693 · 91).
+      이제 원장에서 읽고 (`data.cascade_pool_counts`), 옛 06-29 판 47 은 기본 화면에서 뺐다
+      (사용자 '그냥 47은 빼버려'). '상위 10개만 내려보낸다' 도 틀린 설명이었다 — 자리 조합마다
+      가장 낮은 시드를 내려보낸다.
     """
+    import data as D
+    pc = D.cascade_pool_counts()
+    assert not pc["problems"], f"원장을 못 읽었다: {pc['problems']}"
+    assert (pc["structures"], pc["downstream"], pc["compounds"]) == (3675, 693, 91), \
+        "10-13 원장 숫자가 바뀌었다 — 원장이 고쳐졌으면 이 시험도 같이 본다"
     body = client.get("/cascade").data.decode()
     assert "이 페이지가 무엇인가" in body, "오리엔테이션이 없다"
-    for n in ("3,615", "681", "90", "47"):
+    assert "숫자 세 개가 각각 무엇인가" in body
+    for n in (f"{pc['structures']:,}", f"{pc['downstream']:,}", f"{pc['compounds']}종"):
         assert n in body, f"숫자 {n} 의 설명이 없다"
-    assert "ESW" in body and "가른 축은" in body, "47 vs 90 을 가른 축 설명이 없다"
+    assert pc["source"] in body, "숫자의 출처(원장 경로)가 화면에 없다"
+    # 옆 축 둘 (전구체 상 · 문헌 문턱표) 은 91 이 아니다 — '다 있다' 가 넘치지 않게 같이 싣는다
+    assert (pc["side_axis_compounds"], pc["side_axis_missing"]) == (89, ["AlI3", "As2S3"]), \
+        "10-13 원장의 옆 축 수가 바뀌었다 — 원장이 고쳐졌으면 이 시험도 같이 본다"
+    assert "문헌 문턱표만" in body and "AlI₃ · As₂S₃ 없음" in body, "옆 축 89 종 단서가 화면에 없다"
+    # ⛔음성 — 옛 판 문장이 되살아나면 안 된다
+    for gone in ("가른 축은", "47 vs 90", "상위 10개만",
+                 'fn-n">3,615<', 'fn-n">681<', 'fn-n">90<', 'fn-n">47<'):
+        assert gone not in body, f"옛 문장/타일 '{gone}' 이 기본 화면에 되살아났다"
     # 난이도 표시 — 기초/심화가 둘 다 있어야 구분이 된다
     assert 'lv-b' in body and 'lv-a' in body, "난이도 배지가 없다"
     # 심화 카드에는 '한 줄로' 요약이 붙어야 한다
