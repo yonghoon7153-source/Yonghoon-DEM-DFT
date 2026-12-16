@@ -280,11 +280,13 @@ def replace_ohlcv_for_code(
     rows: Iterable[tuple[str, str, int, int, int, int, int]],
     db_path: Path = DB_PATH,
     min_rows: int = 25,
+    required_latest_date: str = "",
+    verify_points: dict[str, int] | None = None,
 ) -> int:
     """수정주가·액면분할·병합 등으로 과거 종가 기준이 바뀐 종목의 일봉을 검증 후 원자 교체.
 
-    Codex 6.3 R2 P0-3: 부분 응답·타 종목 혼입·중복 일자로 기존 5년 이력이 삭제되지 않도록
-    DELETE 실행 전에 종목코드·유효 가격·중복 제거·최소 건수(min_rows)를 엄격 검증합니다.
+    Codex 6.3 R3 P0-A: 부분 응답·최신 거래일 후퇴·구가격(미조정) 응답·타 종목 혼입으로 기존 5년 이력이
+    손실되지 않도록 DELETE 실행 전에 건수·최신일·중첩 신가격 일치 여부를 엄격 검증합니다.
     """
     dedup: dict[str, tuple[str, str, int, int, int, int, int]] = {}
     for row in rows:
@@ -297,6 +299,21 @@ def replace_ohlcv_for_code(
     clean = [dedup[k] for k in sorted(dedup.keys())]
     if len(clean) < max(1, int(min_rows)):
         raise ValueError(f"Incomplete rebase OHLCV for {code}: got {len(clean)} < required {min_rows}")
+    if required_latest_date and clean[-1][1] < required_latest_date:
+        raise ValueError(
+            f"Stale rebase latest date for {code}: got {clean[-1][1]} < required {required_latest_date}"
+        )
+    if verify_points:
+        for v_td, v_close in verify_points.items():
+            if v_close <= 0:
+                continue
+            hit = dedup.get(v_td)
+            if hit is None:
+                raise ValueError(f"Missing rebase verify date {v_td} for {code}")
+            if abs(hit[5] - v_close) / max(1, v_close) > 0.02:
+                raise ValueError(
+                    f"Rebase price mismatch on {v_td} for {code}: got {hit[5]} vs expected {v_close}"
+                )
     with get_conn(db_path) as conn:
         conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
         conn.executemany(
@@ -308,6 +325,30 @@ def replace_ohlcv_for_code(
             clean,
         )
     return len(clean)
+
+
+def get_latest_ohlcv_closes(before_date: str, db_path: Path = DB_PATH) -> dict[str, tuple[str, int]]:
+    """Codex 6.3 R3 P0-B: 거래정지 공백 기간과 무관하게 종목별 마지막 유효 거래일·종가 반환."""
+    out: dict[str, tuple[str, int]] = {}
+    if not db_path.exists():
+        return out
+    with get_conn(db_path) as conn:
+        cur = conn.execute(
+            """
+            SELECT o.code, o.trade_date, o.close
+            FROM daily_ohlcv o
+            JOIN (
+                SELECT code, MAX(trade_date) AS mx
+                FROM daily_ohlcv
+                WHERE trade_date < ?
+                GROUP BY code
+            ) m ON o.code = m.code AND o.trade_date = m.mx
+            """,
+            (before_date,),
+        )
+        for code, td, cl in cur:
+            out[str(code)] = (str(td), int(cl or 0))
+    return out
 
 
 def get_recent_ohlcv_closes(before_date: str, lookback_days: int = 25, db_path: Path = DB_PATH) -> dict[str, dict[str, int]]:

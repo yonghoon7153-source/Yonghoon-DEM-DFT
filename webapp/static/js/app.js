@@ -13,6 +13,7 @@
     tab: "top30",
     viewMode: window.innerWidth <= 640 ? "card" : "table",
     onlyConfirmed: false,
+    onlyEligible: false,
     hideSurge: false,
     search: "",
     market: "ALL",
@@ -131,6 +132,7 @@
   }
 
   function finBadgeHtml(item) {
+    if (item.is_etn || item.fin_status === "na_etn") return '<span class="tag-pill tag-mkt">ETN</span>';
     if (item.is_etf) return '<span class="tag-pill tag-mkt">ETF</span>';
     if (item.fin_status === "uncollected") return '<span class="score-pill sc-low" title="재무 데이터 미수집 (0점 불합격과 구분)">미수집</span>';
     var f = Number(item.fin_score || 0);
@@ -473,13 +475,16 @@
         var html = "";
         html += '<div class="drawer-price-row">';
         var isHeld1w = Boolean(d.has_price_discontinuity || d.ret_1w === null || d.ret_1w === undefined);
-        html += '<span class="drawer-price">' + fmtInt(d.close) + "원</span>";
-        html += '<span class="mono ' + chg1dCls + '" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
+        html += '<span class="drawer-price" id="drawer-price-val">' + fmtInt(d.close) + "원</span>";
+        html += '<span class="mono ' + chg1dCls + '" id="drawer-chg1d-val" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
         html += isHeld1w
           ? '<span class="mono muted" style="font-weight:650;" title="기준가 급변동으로 주간 수익률 산출 보류">1주 보류</span>'
           : '<span class="mono ' + ret1wCls + '" style="font-weight:650;">1주 ' + fmtPct(d.ret_1w, true, 1) + "</span>";
         html += "</div>";
-        html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · 당일 등락 KRX 공식 · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
+        var chgSrcTxt = d.change_source === "official" ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산";
+        var isIntraSnap = Boolean(state.snapshot && state.snapshot.meta && state.snapshot.meta.is_intraday_snapshot);
+        var intraTxt = isIntraSnap ? "장중 잠정 일봉 · " : "";
+        html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
 
         // P2 보강 ①·②: 유동성·거래 위험 & 전제 체크 패널 (가격 바로 아래)
         var riskNotes = [];
@@ -487,7 +492,7 @@
           riskNotes.push("⚠ 최종 거래일(" + d.as_of + ")이 최신 거래일과 다릅니다. 거래정지·상장폐지 여부를 확인하세요.");
         }
         if (d.has_price_discontinuity) {
-          riskNotes.push("⚠ 최근 5거래일 내 기준가 급변동(감자·병합·권리락·거래재개 등)이 감지되어 주간 급등 순위에서 제외됐습니다.");
+          riskNotes.push("⚠ 최근 60거래일 내 기준가 급변동(감자·병합·권리락·거래재개 등)이 감지되어 주간 수익률·보조지표·기술 점수가 보류되고 순위에서 제외됐습니다.");
         }
         if (d.is_surge) {
           if (d.surge_reason === "3d" && Number(d.ret_1w || 0) < 15) {
@@ -603,7 +608,8 @@
         html += "</div>";
 
         // 🏢 기업 개요 (KRX KIND 주요제품·세부분야·상장일 + WiseReport 2~3줄 사업 요약)
-        var prof = (!d.is_etf && d.profile) ? d.profile : null;
+        var isEtp = Boolean(d.is_etf || d.is_etn);
+        var prof = (!isEtp && d.profile) ? d.profile : null;
         if (prof) {
           var metaChips = [];
           if (prof.raw_industry) metaChips.push('<span class="corp-chip corp-chip-ind">' + escapeHtml(prof.raw_industry) + "</span>");
@@ -631,7 +637,7 @@
         }
 
         // 📊 요약 재무제표 (현재 밸류 KPI + 항목별 설명 + 연간/분기 4기 실적 표)
-        if (!d.is_etf) {
+        if (!isEtp) {
           var finStmt = d.fin_statement || null;
           var hasAnn = Boolean(finStmt && finStmt.annual && finStmt.annual.cols && finStmt.annual.cols.length);
           var hasQtr = Boolean(finStmt && finStmt.quarter && finStmt.quarter.cols && finStmt.quarter.cols.length);
@@ -681,9 +687,11 @@
             if (kpiItems.length) {
               html += '<div class="fin-kpi-strip">' + kpiItems.map(function (kv) {
                 var isEmptyVal = kv[2] === "미산출";
+                var isNegVal = (kv[0] === "부채비율" || kv[0] === "ROE" || kv[0] === "EPS") && String(kv[2]).charAt(0) === "-";
+                var valCls = isEmptyVal ? " muted" : (isNegVal ? " down" : "");
                 return '<button type="button" class="fin-kpi-chip" data-fin-term="' + escapeHtml(kv[0]) + '">' +
                   '<span>' + escapeHtml(kv[1]) + '</span>' +
-                  '<b class="mono' + (isEmptyVal ? " muted" : "") + '">' + escapeHtml(kv[2]) + "</b>" +
+                  '<b class="mono' + valCls + '">' + escapeHtml(kv[2]) + "</b>" +
                 "</button>";
               }).join("") + "</div>";
             }
@@ -751,6 +759,11 @@
           drawerRsiTile.addEventListener("click", toggleDrawerRsi);
           drawerRsiTile.addEventListener("pointerenter", function () {
             drawerRsiTile.classList.remove("tip-closed");
+          });
+          drawerRsiTile.addEventListener("focus", function () {
+            if (!drawerRsiTile.classList.contains("tip-closed")) {
+              drawerRsiTile.setAttribute("aria-expanded", "true");
+            }
           });
           drawerRsiTile.addEventListener("blur", function () {
             drawerRsiTile.classList.remove("tip-closed");
@@ -960,6 +973,21 @@
               var bars = cr && cr.bars ? cr.bars : [];
               if (bars.length) {
                 chartCache[tf] = bars;
+                // Codex 6.3 R3 P0-D: Sync drawer header price & daily % with refreshed daily bar so header & chart stay consistent
+                if (tf === "day") {
+                  var lb = bars[bars.length - 1];
+                  var pb = bars.length >= 2 ? bars[bars.length - 2] : null;
+                  var freshChg = (lb.chg !== undefined && lb.chg !== null && isFinite(Number(lb.chg)))
+                    ? Number(lb.chg)
+                    : (pb && pb.c ? ((lb.c - pb.c) / pb.c) * 100 : null);
+                  var pEl = document.getElementById("drawer-price-val");
+                  var cEl = document.getElementById("drawer-chg1d-val");
+                  if (pEl && lb.c) pEl.textContent = fmtInt(lb.c) + "원";
+                  if (cEl && freshChg !== null) {
+                    cEl.textContent = "1일 " + fmtPct(freshChg, true, 2);
+                    cEl.className = "mono " + (freshChg > 0 ? "up" : (freshChg < 0 ? "down" : "muted"));
+                  }
+                }
                 mountDrawerChart(bars, tf, "갱신 " + fmtNowHms());
                 if (typeof onBarsUpdated === "function") onBarsUpdated(bars);
                 return bars;
@@ -1003,9 +1031,14 @@
                 state.detailShards[bkt] = map || {};
                 var fresh = map && map[d.code];
                 if (fresh && fresh.chart && fresh.chart.length && activeDrawerCode === d.code) {
-                  chartCache.day = fresh.chart;
-                  mountDrawerChart(fresh.chart, "day", "확인 " + fmtNowHms());
-                  if (typeof onBarsUpdated === "function") onBarsUpdated(fresh.chart);
+                  // Codex 6.3 R3 P0-D: Re-render full drawer atomically from fresh release so price, score, checks & chart all match
+                  if (typeof onBarsUpdated === "function") {
+                    chartCache.day = fresh.chart;
+                    mountDrawerChart(fresh.chart, "day", "확인 " + fmtNowHms());
+                    onBarsUpdated(fresh.chart);
+                  } else {
+                    openStockDrawer(d.code);
+                  }
                   return fresh.chart;
                 }
                 return null;
@@ -1030,6 +1063,7 @@
             window.KrxTvChart.mount(svgHost, bars, {
               tfLabel: TF_LABELS[tfKey] || tfKey,
               stockTitle: stockTitle,
+              discontinuity: Boolean(d.has_price_discontinuity),
               onExpand: window.KrxTvChart.openExpandModal,
               onRefresh: refreshDrawerLive,
             });
@@ -1413,7 +1447,11 @@
     else if (state.tab === "surge") {
       if (state.market === "ETF") {
         rows = (state.allStocks || []).filter(function (x) {
-          return x.is_etf && !x.is_low_liquidity && Number(x.ret_1w || 0) >= 8;
+          return x.is_etf && !x.is_etn && !x.is_stale && !x.has_price_discontinuity && !x.is_low_liquidity && x.ret_1w !== null && Number(x.ret_1w) >= 8;
+        });
+      } else if (state.market === "ETN") {
+        rows = (state.allStocks || []).filter(function (x) {
+          return x.is_etn && !x.is_stale && !x.has_price_discontinuity && !x.is_low_liquidity && x.ret_1w !== null && Number(x.ret_1w) >= 8;
         });
       } else {
         rows = tabs.weekly_surge || [];
@@ -1432,6 +1470,7 @@
 
     var q = state.search.trim().toLowerCase();
     return rows.filter(function (x) {
+      if (state.onlyEligible && state.tab === "all" && !x.is_corp_eligible) return false;
       if (state.onlyConfirmed && !x.is_confirmed) return false;
       if (state.hideSurge && state.tab !== "surge" && x.is_surge) return false;
       if (state.market !== "ALL" && x.market !== state.market) return false;
@@ -1502,6 +1541,11 @@
       hideSurgeChip.classList.toggle("on", state.hideSurge && state.tab !== "surge");
       hideSurgeChip.title = state.tab === "surge" ? "1주 급등 탭에서는 급등 제외 필터가 자동 해제됩니다" : "";
     }
+    var eligChip = document.getElementById("chip-eligible");
+    if (eligChip) {
+      eligChip.hidden = !state.onlyEligible && state.tab !== "all";
+      eligChip.classList.toggle("on", state.onlyEligible && state.tab === "all");
+    }
 
     // Honest weekly compare status note (P0-4)
     if (weeklyNoteEl && state.snapshot && state.snapshot.meta) {
@@ -1525,8 +1569,9 @@
           : surgeAllRows.filter(function (x) { return x.market === state.market; });
         var sCnt = fmtInt(surgeMktRows.length);
         var mktLbl = state.market === "ALL" ? "코스피·코스닥" : state.market;
-        var noteTxt = state.market === "ETF"
-          ? "🔥 추정 거래대금 5억↑ ETF·ETN 중 1주 +8%↑ 강세 종목 · 클릭 시 과열 진단·차트 확인"
+        var isEtpMkt = state.market === "ETF" || state.market === "ETN";
+        var noteTxt = isEtpMkt
+          ? ("🔥 추정 거래대금 5억↑ " + state.market + " 중 1주 +8%↑ 강세 종목 · 클릭 시 과열 진단·차트 확인")
           : ("🔥 추정 거래대금 5억↑ " + mktLbl + " 중 1주 +" + thr + "%↑ (전체 " + sCnt + "종목) · 급등 제외 자동 해제");
         var sortOpts = [
           ["ret_1w", "1주 수익률순"],
@@ -1561,7 +1606,7 @@
           sbHtml += '<div class="rsi-inline-hint">ℹ <b>RSI(14)</b>: 최근 14거래일 상승·하락 힘의 비율(0~100). <b class="up">70↑ 단기 과열</b>(추격 주의) · <b class="down">30↓ 과매도</b>(반등 관찰)</div>';
         }
         var sSecs = [];
-        if (state.market !== "ETF") {
+        if (!isEtpMkt) {
           var secAgg = {};
           surgeMktRows.forEach(function (r) {
             var sn = r.sector || "";
@@ -1577,7 +1622,7 @@
             return (b.count - a.count) || (b.avg_1w - a.avg_1w);
           }).slice(0, 6);
         }
-        if (sSecs.length && state.market !== "ETF") {
+        if (sSecs.length && !isEtpMkt) {
           sbHtml += '<div class="surge-sec-strip" style="margin:8px 0 0;">';
           sbHtml += '<span class="surge-sec-lbl">주도 업종</span>';
           sbHtml += '<button type="button" class="surge-sec-chip' + (state.sector === "ALL" ? " active" : "") + '" data-surge-sec="ALL">전체</button>';
@@ -1866,6 +1911,7 @@
     }
     if (params.get("tab")) state.tab = params.get("tab");
     if (params.get("confirmed") === "1") state.onlyConfirmed = true;
+    if (params.get("eligible") === "1") state.onlyEligible = true;
     var reqSort = params.get("sort");
     if (reqSort && /^(rank|name|fin_score|rebound_score|close|dd_1y|dd_6m|dd_3m|dd_1m|ret_1w|market_cap|median_tval20_eok|change_1d|rsi14)$/.test(reqSort)) {
       state.sortKey = reqSort;
@@ -1916,7 +1962,7 @@
         document.querySelectorAll("[data-tab]").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
-        if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && state.market === "ETF")) {
+        if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"))) {
           ensureAllStocks().then(renderScreener);
         } else {
           renderScreener();
@@ -1956,6 +2002,17 @@
       btnConf.addEventListener("click", function () {
         state.onlyConfirmed = !state.onlyConfirmed;
         btnConf.classList.toggle("on", state.onlyConfirmed);
+        state.page = 1;
+        renderScreener();
+      });
+    }
+    var btnElig = document.getElementById("chip-eligible");
+    if (btnElig) {
+      btnElig.hidden = !state.onlyEligible && state.tab !== "all";
+      btnElig.classList.toggle("on", state.onlyEligible);
+      btnElig.addEventListener("click", function () {
+        state.onlyEligible = !state.onlyEligible;
+        btnElig.classList.toggle("on", state.onlyEligible);
         state.page = 1;
         renderScreener();
       });
@@ -2014,7 +2071,7 @@
         state.sector = selSec.value || "ALL";
       }
       state.page = 1;
-      if (state.tab === "surge" && state.market === "ETF") {
+      if (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN")) {
         ensureAllStocks().then(renderScreener);
       } else {
         renderScreener();
@@ -2068,7 +2125,7 @@
       document.querySelectorAll("[data-tab]").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
       });
-      if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && state.market === "ETF")) {
+      if (state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"))) {
         ensureAllStocks().then(renderScreener);
       } else {
         renderScreener();
@@ -2480,18 +2537,31 @@
       })
       .catch(function () { return null; });
 
-    // 2) Reload latest published snapshot/stocks if user clicked refresh manually
+    // 2) Reload latest published snapshot/stocks & invalidate cached detail shards so drawer + table always match the same release!
     var pSnap = manual
       ? fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
           .then(function (snap) {
             state.snapshot = snap;
+            state.detailShards = {};
+            state.featuredDetails = null;
+            var needAll = state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
+            var reopenDrawerIfOpen = function () {
+              if (drawerEl && drawerEl.classList.contains("open") && activeDrawerCode) {
+                openStockDrawer(activeDrawerCode);
+              }
+            };
             if (document.getElementById("screener-root")) {
               state.allStocks = null;
-              if (state.tab === "all" || state.tab === "watchlist") {
-                return ensureAllStocks().then(function () { renderScreener(); return snap; });
+              if (needAll) {
+                return ensureAllStocks().then(function () {
+                  renderScreener();
+                  reopenDrawerIfOpen();
+                  return snap;
+                });
               }
               renderScreener();
             }
+            reopenDrawerIfOpen();
             return snap;
           })
           .catch(function () { return null; })

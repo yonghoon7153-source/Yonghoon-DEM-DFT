@@ -704,7 +704,7 @@ def _apply_fin_and_prof_to_detail(detail: dict[str, Any], fin_row: dict[str, Any
 
 def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[str, Any]:
     """로컬 호스트 서버 전용: DB 캐시를 우선 반영하고, 미수집 시 종목별 락으로 중복 없이 즉석 보강."""
-    if app.config.get("STATIC_FREEZE") or detail.get("is_etf") or not DB_PATH.exists():
+    if app.config.get("STATIC_FREEZE") or detail.get("is_etf") or detail.get("is_etn") or not DB_PATH.exists():
         return detail
     prof = detail.get("profile") or {}
     need_stmt = not detail.get("fin_statement")

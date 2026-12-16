@@ -262,11 +262,38 @@
     return { k: slowK, d: slowD };
   }
 
-  function computeAllIndicators(series) {
+  function hasPriceDiscontinuity(series) {
+    for (var i = 1; i < (series || []).length; i++) {
+      var pc = Number(series[i - 1].c), cc = Number(series[i].c);
+      if (pc > 0 && cc > 0) {
+        var r = ((cc - pc) / pc) * 100;
+        if (r > 35 || r < -35) return true;
+      }
+    }
+    return false;
+  }
+
+  function computeAllIndicators(series, forceDiscontinuity) {
     var closes = series.map(function (b) { return Number(b.c); });
     var highs = series.map(function (b) { return Number(b.h); });
     var lows = series.map(function (b) { return Number(b.l); });
     var vols = series.map(function (b) { return Number(b.v || 0); });
+    var n = series.length;
+    var disc = Boolean(forceDiscontinuity || hasPriceDiscontinuity(series));
+    if (disc) {
+      var nulls = new Array(n).fill(null);
+      return {
+        discontinuity: true,
+        ma5: nulls,
+        ma20: nulls,
+        ma60: nulls,
+        bb: { mid: nulls, upper: nulls, lower: nulls },
+        volMa20: calcSMA(vols, 20),
+        rsi: nulls,
+        macd: { macd: nulls, signal: nulls, hist: nulls },
+        stoch: { k: nulls, d: nulls },
+      };
+    }
 
     var sma5 = calcSMA(closes, 5);
     var sma20 = calcSMA(closes, 20);
@@ -281,6 +308,7 @@
     });
 
     return {
+      discontinuity: false,
       ma5: ma5,
       ma20: ma20,
       ma60: ma60,
@@ -728,6 +756,10 @@
 
   function describeIndicatorNow(key, series, ind, opts) {
     if (!series || !series.length) return "";
+    // Codex 6.3 R3 P0-C: Suppress distorted MA/BB/RSI/MACD/Stoch auto-interpretation on price-discontinuity stocks
+    if (key !== "vol" && key !== "sr" && ((ind && ind.discontinuity) || (opts && opts.discontinuity))) {
+      return "기준가 급변동(감자·병합·거래재개 등)으로 보조지표 해석이 보류되었습니다.";
+    }
     var i = series.length - 1;
     var b = series[i];
     if (key === "ma") {
@@ -823,7 +855,8 @@
       return;
     }
 
-    var ind = computeAllIndicators(series);
+    var isDiscontinuity = Boolean(cfg.discontinuity || hasPriceDiscontinuity(series));
+    var ind = computeAllIndicators(series, isDiscontinuity);
     var hasMa60 = countValid(ind.ma60) > 1;
     var timeToIdx = {};
     for (var ti = 0; ti < series.length; ti++) {
@@ -852,7 +885,7 @@
       var rows = chipDefs.map(function (c) {
         var g = INDICATOR_GUIDE[c.key];
         var on = Boolean(opts[c.key]);
-        var live = describeIndicatorNow(c.key, series, ind, opts);
+        var live = describeIndicatorNow(c.key, series, ind, Object.assign({ discontinuity: isDiscontinuity }, opts));
         return (
           '<button type="button" class="tv-guide-item' + (on ? " is-on" : "") + '" data-tv-guide-toggle="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' +
             '<div class="tv-guide-top">' +
@@ -1410,7 +1443,8 @@
             norm = normalizeSeries(rawSeries);
             series = norm.series;
             isIntraday = norm.isIntraday;
-            ind = computeAllIndicators(series);
+            ind = computeAllIndicators(series, Boolean(cfg.discontinuity || hasPriceDiscontinuity(series)));
+            isDiscontinuity = Boolean(ind.discontinuity);
             hasMa60 = countValid(ind.ma60) > 1;
             timeToIdx = {};
             for (var ti2 = 0; ti2 < series.length; ti2++) timeToIdx[timeKey(series[ti2].tvTime)] = ti2;
@@ -1715,5 +1749,7 @@
     openExpandModal: openExpandModal,
     loadPrefs: loadPrefs,
     computeAllIndicators: computeAllIndicators,
+    describeIndicatorNow: describeIndicatorNow,
+    hasPriceDiscontinuity: hasPriceDiscontinuity,
   };
 })(window);

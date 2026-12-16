@@ -327,14 +327,16 @@ def fetch_universe() -> list[dict[str, Any]]:
                 continue
             name = str(item.get("stockName", "")).strip()
             end_type = str(item.get("stockEndType", "stock")).lower()
-            is_etf = end_type in ("etf", "etn") or code in etf_map
-            mkt_label = "ETF" if is_etf else market
+            is_etn = (end_type == "etn") or ("ETN" in name.upper())
+            is_etf = (not is_etn) and (end_type == "etf" or code in etf_map)
+            mkt_label = "ETN" if is_etn else ("ETF" if is_etf else market)
             kind_info = kind_map.get(code, {})
-            sector = (
-                simplify_sector("", name=name, is_etf=True)
-                if is_etf
-                else kind_info.get("sector") or "기타"
-            )
+            if is_etn:
+                sector = simplify_sector("", name=name, is_etf=True).replace("ETF·", "ETN·", 1)
+            elif is_etf:
+                sector = simplify_sector("", name=name, is_etf=True)
+            else:
+                sector = kind_info.get("sector") or "기타"
             close = _parse_int(item.get("closePriceRaw") or item.get("closePrice"))
             # P0-1: Strict per-field KRW contract (never multiply marketValueRaw by 1억!)
             mcap_krw = parse_market_cap_krw(item)
@@ -472,11 +474,11 @@ def collect_ohlcv_incremental(
     failed = 0
     buf: list[tuple[str, str, int, int, int, int, int]] = []
 
-    # Codex 6.3 R2 P0-3: Snapshot prior stored closes so corporate-action / adjusted-price rebases (>=12% shift on
-    # an overlapping historical date before today, or >=12% jump across a non-overlapping halt gap) trigger a validated
-    # full 5-year history refresh. Never count rebase symbols as succeeded until full replacement passes verification!
+    # Codex 6.3 R3 P0-A & P0-B: Snapshot both recent overlapping closes AND unconditional per-code last stored close
+    # (so 51+ day trading halt gaps are still caught!) and require strict count + latest date + rebased price match.
     prior_closes = db.get_recent_ohlcv_closes(today_iso, lookback_days=inc_count + 5, db_path=db_path)
-    rebase_codes: list[tuple[str, int]] = []
+    latest_prior_closes = db.get_latest_ohlcv_closes(today_iso, db_path=db_path)
+    rebase_specs: list[tuple[str, int, str, dict[str, int]]] = []
     rebase_failed: list[str] = []
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -488,27 +490,31 @@ def collect_ohlcv_incremental(
                 rows = fut.result()
                 if rows:
                     rebased = False
-                    old_cnt, old_max_d = existing.get(code_k, (0, ""))
+                    verify_pts: dict[str, int] = {}
+                    old_cnt, _ = existing.get(code_k, (0, ""))
                     if req_cnt < full_count:
-                        prev_map = prior_closes.get(code_k)
-                        if prev_map:
-                            overlap_found = False
-                            for r_tup in rows:
-                                td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
-                                old_cl = prev_map.get(td_r, 0)
-                                if old_cl > 0 and cl_r > 0 and td_r < today_iso:
-                                    overlap_found = True
-                                    if abs(cl_r - old_cl) / old_cl >= 0.12:
-                                        rebased = True
-                                        break
-                            # Non-overlapping gap (e.g. prolonged halt/resumption exceeding inc_count) -> check boundary jump
-                            if not overlap_found and old_max_d and old_max_d in prev_map:
-                                boundary_old = prev_map[old_max_d]
-                                first_new = int(rows[0][5] or 0)
-                                if boundary_old > 0 and first_new > 0 and abs(first_new - boundary_old) / boundary_old >= 0.12:
+                        prev_map = prior_closes.get(code_k) or {}
+                        overlap_found = False
+                        for r_tup in rows:
+                            td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
+                            old_cl = prev_map.get(td_r, 0)
+                            if old_cl > 0 and cl_r > 0 and td_r < today_iso:
+                                overlap_found = True
+                                if abs(cl_r - old_cl) / old_cl >= 0.12:
                                     rebased = True
+                                    verify_pts[td_r] = cl_r
+                                    break
+                        # Unconditional gap check (handles 51+, 90+, 365+ day trading halts without 50-day window blindspot)
+                        if not overlap_found and code_k in latest_prior_closes:
+                            _, boundary_old = latest_prior_closes[code_k]
+                            first_td, first_new = rows[0][1], int(rows[0][5] or 0)
+                            if boundary_old > 0 and first_new > 0 and abs(first_new - boundary_old) / boundary_old >= 0.12:
+                                rebased = True
+                                verify_pts[first_td] = first_new
                     if rebased:
-                        rebase_codes.append((code_k, old_cnt))
+                        req_latest = rows[-1][1]
+                        verify_pts[req_latest] = int(rows[-1][5] or 0)
+                        rebase_specs.append((code_k, old_cnt, req_latest, verify_pts))
                     else:
                         buf.extend(rows)
                         succeeded += 1
@@ -528,12 +534,15 @@ def collect_ohlcv_incremental(
         total_rows += db.upsert_ohlcv_batch(buf, db_path)
         buf.clear()
 
-    if rebase_codes:
-        logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 검증 재수집", len(rebase_codes))
+    if rebase_specs:
+        logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 검증 재수집", len(rebase_specs))
         with ThreadPoolExecutor(max_workers=min(workers, 8)) as ex_r:
-            rfuts = {ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): (c_r, old_cnt) for c_r, old_cnt in rebase_codes}
+            rfuts = {
+                ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): (c_r, old_cnt, req_latest, v_pts)
+                for c_r, old_cnt, req_latest, v_pts in rebase_specs
+            }
             for rfut in as_completed(rfuts):
-                c_r, old_cnt = rfuts[rfut]
+                c_r, old_cnt, req_latest, v_pts = rfuts[rfut]
                 try:
                     full_rows = rfut.result()
                     if not full_rows:
@@ -541,9 +550,16 @@ def collect_ohlcv_incremental(
                         failed += 1
                         rebase_failed.append(c_r)
                         continue
-                    # Require at least 80% of previously stored bars (capped at full_count*0.8) & >=25 bars to prevent truncation
-                    min_req = max(25, int(min(old_cnt, full_count) * 0.8)) if old_cnt >= 25 else 25
-                    replaced = db.replace_ohlcv_for_code(c_r, full_rows, db_path=db_path, min_rows=min_req)
+                    # Strict count guard: preserve existing history depth (no silent 20% / 252-bar truncation!)
+                    min_req = max(25, min(old_cnt, full_count) - 5) if old_cnt >= 25 else 25
+                    replaced = db.replace_ohlcv_for_code(
+                        c_r,
+                        full_rows,
+                        db_path=db_path,
+                        min_rows=min_req,
+                        required_latest_date=req_latest,
+                        verify_points=v_pts,
+                    )
                     total_rows += replaced
                     succeeded += 1
                 except Exception as exc:
@@ -1256,10 +1272,13 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
                     (code,),
                 ).fetchall():
                     merged_map[str(td_db)] = (int(o_db), int(h_db), int(l_db), int(c_db), int(v_db))
-                sym_r = conn.execute("SELECT close, change_pct FROM symbols WHERE code = ?", (code,)).fetchone()
+                sym_r = conn.execute("SELECT close, change_pct, updated_at FROM symbols WHERE code = ?", (code,)).fetchone()
                 if sym_r and sym_r["close"] and sym_r["change_pct"] is not None:
+                    last_td = str(hist[-1][1] or "")
+                    sym_td = str(sym_r["updated_at"] or "").strip()[:10]
                     last_c = int(hist[-1][5] or 0)
-                    if last_c > 0 and abs(int(sym_r["close"]) - last_c) / max(1, last_c) <= 0.02:
+                    # Codex 6.3 R3 P0-D: Only apply cached symbols.change_pct when trading date matches (never reuse prior day's %)
+                    if last_c > 0 and sym_td == last_td and abs(int(sym_r["close"]) - last_c) / max(1, last_c) <= 0.02:
                         official_chg = round(float(sym_r["change_pct"]), 2)
     except Exception:
         pass

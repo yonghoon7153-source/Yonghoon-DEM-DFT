@@ -591,9 +591,17 @@ def test_codex63_r2_official_r4_zero_vol_stx_roe_and_first_rsi(tmp_path):
     )
     roe_chk = [c for c in chks_stx if c["key"] == "roe"][0]
     hlth_chk = [c for c in chks_stx if c["key"] == "health"][0]
-    assert roe_chk["passed"] is False and "착시" in roe_chk["detail"]
+    assert roe_chk["passed"] is False and "자본잠식" in roe_chk["detail"]
     assert hlth_chk["passed"] is False and "자본잠식" in hlth_chk["detail"]
     assert sc_stx == 0
+
+    # P1-B: Normal loss-making company (positive debt_ratio 178.5%, ROE -77.5%) must NOT trigger capital impairment warning!
+    _, chks_norm_loss = score_financials(
+        {"op_income": -40, "op_income_prev": -20, "net_income": -50, "revenue_yoy": -5.0, "roe": -77.5, "debt_ratio": 178.5, "per": None, "pbr": 2.1},
+        is_etf=False,
+    )
+    roe_norm = [c for c in chks_norm_loss if c["key"] == "roe"][0]
+    assert roe_norm["passed"] is False and "당기순손실" in roe_norm["detail"] and "자본잠식" not in roe_norm["detail"]
 
     # P0-1: Official KRX chg_1d (+0.45%) drives r4 even when raw fchart bar is -0.56% and ret_1w < 0
     dates, o, h, l, c, v = _synthetic_rebound_series()
@@ -633,3 +641,111 @@ def test_codex63_r2_official_r4_zero_vol_stx_roe_and_first_rsi(tmp_path):
     assert "054220" not in {x["code"] for x in snap["tabs"]["top100"]}
     assert "ETF·국내지수" in snap["meta"]["sectors_by_market"]["ETF"]
     assert snap["meta"]["quotes_updated_at"] == "2026-12-16 09:27"
+
+
+def test_codex63_r3_strict_rebase_60bar_hold_etn_and_boundary_precision(tmp_path, monkeypatch):
+    """gpt-6.3-astra R3 회귀: 1,008봉·구가격 리베이스 차단, 90일 공백 리베이스 감지, 60봉 불연속 격리, ETN 분리, r4 경계 4자리."""
+    from datetime import date, timedelta
+    from krx_desk import collector, db
+    from krx_desk.analyzer import run_full_analysis
+
+    # 1) P0-A: Rebase rejects 1,008-bar stale-latest response AND 1,260-bar stale-old-price response
+    re_db = tmp_path / "r3_rebase.db"
+    db.init_db(re_db)
+    end_d = date.today() - timedelta(days=2)
+    base_d = end_d - timedelta(days=1259)
+    hist_1260 = [
+        ("218410", (base_d + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(1260)
+    ]
+    db.upsert_ohlcv_batch(hist_1260, db_path=re_db)
+
+    # 1a) 1,008-bar truncated response (latest date lags by ~252 days) MUST be rejected
+    def _fake_1008_stale(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[-20:]]
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[:1008]]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_1008_stale)
+    r_1008 = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_1008["succeeded"] == 0 and r_1008["failed"] == 1 and "218410" in r_1008["rebase_failed"]
+    with db.get_conn(re_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MAX(trade_date) FROM daily_ohlcv WHERE code='218410'").fetchone()) == (1260, hist_1260[-1][1])
+
+    # 1b) 1,260-bar response with OLD unadjusted prices (50,000 instead of 10,000) MUST be rejected
+    def _fake_old_price_full(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[-20:]]
+        return hist_1260
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_old_price_full)
+    r_old = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_old["succeeded"] == 0 and r_old["failed"] == 1 and "218410" in r_old["rebase_failed"]
+
+    # 2) P0-B: 90-day trading halt gap (>50d window) MUST still trigger rebase detection & full refetch
+    gap_db = tmp_path / "r3_gap.db"
+    db.init_db(gap_db)
+    gap_end = date.today() - timedelta(days=95)
+    gap_start = gap_end - timedelta(days=219)
+    old_gap_rows = [
+        ("333333", (gap_start + timedelta(days=i)).strftime("%Y-%m-%d"), 10000, 10100, 9900, 10000, 50000)
+        for i in range(220)
+    ]
+    db.upsert_ohlcv_batch(old_gap_rows, db_path=gap_db)
+    new_tail = [
+        ("333333", (date.today() - timedelta(days=21 - i)).strftime("%Y-%m-%d"), 2000, 2050, 1950, 2000, 100000)
+        for i in range(20)
+    ]
+    new_full = [(r[0], r[1], 2000, 2050, 1950, 2000, 100000) for r in old_gap_rows] + new_tail
+    gap_calls = []
+
+    def _fake_gap(code, count=1260):
+        gap_calls.append(count)
+        return new_tail if count < 500 else new_full
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_gap)
+    r_gap = collector.collect_ohlcv_incremental(["333333"], workers=1, full_count=1260, inc_count=20, db_path=gap_db)
+    assert r_gap["succeeded"] == 1 and r_gap["failed"] == 0 and 1260 in gap_calls
+    with db.get_conn(gap_db) as conn:
+        assert tuple(conn.execute("SELECT MIN(close), MAX(close), COUNT(*) FROM daily_ohlcv WHERE code='333333'").fetchone()) == (2000, 2000, 240)
+
+    # 3) P0-C: 60-bar discontinuity window keeps hold even after 10 flat sessions & omits chart MA/RSI
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    c_flat10 = c.copy()
+    c_flat10[-11] = 600.0
+    c_flat10[-10:] = 4695.0  # +682.5% jump 10 bars ago, then 10 completely flat bars
+    res_hold = analyze_ohlcv_series(dates, c_flat10, c_flat10, c_flat10, c_flat10, v, official_chg_1d=0.0)
+    assert res_hold is not None and res_hold["has_price_discontinuity"] is True
+    assert res_hold["rebound_score"] == 0 and res_hold["rsi14"] is None and res_hold["ret_1w"] is None
+    assert "r" not in res_hold["chart"][-1] and "m20" not in res_hold["chart"][-1]
+    assert res_hold["chart"][-1]["chg"] == 0.0
+
+    # 4) P2-1: Boundary volume ratio 1.0499x displays 4 decimals + explicit fail note
+    v_bnd = v.copy()
+    v_bnd[-20:] = 98_360.0
+    v_bnd[-5:] = 104_990.0  # avg20 = (15*98360 + 5*104990)/20 = 100017.5 -> ratio = 1.049716
+    res_bnd = analyze_ohlcv_series(dates, o, h, l, c, v_bnd)
+    vol_chk = [x for x in res_bnd["rebound_checks"] if x["key"] == "vol"][0]
+    assert vol_chk["passed"] is False and "1.0500 미만" in vol_chk["detail"]
+
+    # 5) P1-C & P1-D & P1-F: ETN separated from ETF, Home confirmed_5_5_count matches is_corp_eligible, intraday flag set
+    etn_db = tmp_path / "r3_etn.db"
+    db.init_db(etn_db)
+    with db.get_conn(etn_db) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("580040", "KB 레버리지 은 선물 ETN(H)", "ETF", "ETF·국내테마", int(c[-1]), 2.5, 500_000_000_000, 1, f"{dates[-1]}T09:27:47"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("580040", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))],
+        )
+    out_d = tmp_path / "etn_out"
+    snap_etn = run_full_analysis(db_path=etn_db, write_outputs=True, output_dir=out_d, commit_rankings=False)
+    assert snap_etn["tabs"]["etf_rebound"] == []  # ETN excluded from ETF rebound tab!
+    assert "ETN" in snap_etn["meta"]["sectors_by_market"]
+    assert snap_etn["meta"]["is_intraday_snapshot"] is True
+    import json
+    idx_etn = json.loads((out_d / "stocks_index.json").read_text(encoding="utf-8"))["items"][0]
+    assert idx_etn["market"] == "ETN" and idx_etn["is_etn"] is True and idx_etn["is_etf"] is False
+    assert idx_etn["change_source"] == "official" and idx_etn["is_corp_eligible"] is False

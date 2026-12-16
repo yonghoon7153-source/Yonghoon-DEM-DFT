@@ -6,7 +6,7 @@
     <p class="page-sub">시장 체온·수급 → 업종 강약 → 재무·기술 상위 종목 → 오늘의 국장 만화까지 한 흐름으로 읽습니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
   </div>
   <div class="mono muted" style="font-size:var(--fs-2xs);">
-    거래일 기준 {{ S.meta.as_of_date }}{% if S.meta.quotes_updated_at %} · 종목 시세 {{ S.meta.quotes_updated_at }}{% endif %} · 분석 {{ S.meta.generated_at }}
+    거래일 기준 {{ S.meta.as_of_date }}{% if S.meta.get('is_intraday_snapshot') %} (장중 잠정){% endif %}{% if S.meta.quotes_updated_at %} · 종목 시세 {{ S.meta.quotes_updated_at }}{% endif %} · 분석 {{ S.meta.generated_at }}
   </div>
 </div>
 
@@ -234,13 +234,13 @@
       <div class="kpi-note">
         KOSPI {{ S.meta.market_counts.get('KOSPI', 0) | fmt_int }} ·
         KOSDAQ {{ S.meta.market_counts.get('KOSDAQ', 0) | fmt_int }} ·
-        ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}
+        ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}{% if S.meta.market_counts.get('ETN', 0) %} · ETN {{ S.meta.market_counts.get('ETN', 0) | fmt_int }}{% endif %}
       </div>
     </a>
-    <a href="/screener?tab=all&amp;confirmed=1" class="kpi-card kpi-link">
+    <a href="/screener?tab=all&amp;confirmed=1&amp;eligible=1" class="kpi-card kpi-link">
       <div class="kpi-label">⭐ 기술 조건 5/5 충족</div>
       <div class="kpi-val gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</div>
-      <div class="kpi-note">5개 기술 조건 통과 (수익률 보장 아님)</div>
+      <div class="kpi-note">유동·당일거래 법인주 중 5/5 통과 (수익률 보장 아님)</div>
     </a>
     <a href="/screener?tab=top30" class="kpi-card kpi-link">
       <div class="kpi-label">재무 3/4+ &amp; 기술 5/5</div>
@@ -272,7 +272,7 @@
           <tr>
             <th>#</th>
             <th>종목</th>
-            <th>종가</th>
+            <th>{{ '장중가' if S.meta.get('is_intraday_snapshot') else '종가' }}</th>
             <th>1Y</th>
             <th>1M</th>
             <th>1주</th>

@@ -4,7 +4,7 @@
   <div class="page-head">
     <div>
       <h1 class="page-title">국장 반등 신호 스크리너</h1>
-      <p class="page-sub">기준일 {{ S.meta.as_of_date }}{% if S.meta.quotes_updated_at %} (종목 시세 {{ S.meta.quotes_updated_at }}){% endif %} · 전종목 {{ S.meta.analyzed_count | fmt_int }}개의 고점 대비 낙폭, 재무 4/4, 기술 조건 5/5를 정리합니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
+      <p class="page-sub">기준일 {{ S.meta.as_of_date }}{% if S.meta.get('is_intraday_snapshot') %} 장중 잠정{% endif %}{% if S.meta.quotes_updated_at %} (종목 시세 {{ S.meta.quotes_updated_at }}){% endif %} · 전종목 {{ S.meta.analyzed_count | fmt_int }}개의 고점 대비 낙폭, 재무 4/4, 기술 조건 5/5를 정리합니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
     </div>
     <div id="sc-result-count" class="mono muted" style="font-size:var(--fs-xs);"></div>
   </div>
@@ -12,6 +12,7 @@
   {# ── 빠른 필터 칩 + IN/OUT 한 줄 정리 ── #}
   <div class="legend-bar" aria-label="신호 범례 및 빠른 필터">
     <button type="button" class="lbadge" id="chip-confirmed">⭐ 5/5만</button>
+    <button type="button" class="lbadge" id="chip-eligible" hidden>유동 법인주</button>
     <button type="button" class="lbadge" id="chip-hide-surge">🔥 급등 제외</button>
     <span class="lbadge lbadge-info" style="cursor:default;">📉 약세</span>
     <span class="lbadge-inout-pair" aria-label="주간 편입·이탈 범례">
@@ -55,6 +56,7 @@
         <option value="KOSPI">KOSPI</option>
         <option value="KOSDAQ">KOSDAQ</option>
         <option value="ETF">ETF</option>
+        <option value="ETN">ETN</option>
         <option value="KONEX">KONEX</option>
       </select>
       <select id="f-sector" aria-label="업종 선택">
@@ -99,7 +101,7 @@
           <th data-sort="name">종목</th>
           <th data-sort="fin_score" class="col-score">재무</th>
           <th data-sort="rebound_score" class="col-score">기술</th>
-          <th data-sort="close">종가</th>
+          <th data-sort="close">{{ '장중가' if S.meta.get('is_intraday_snapshot') else '종가' }}</th>
           <th data-sort="dd_5y">5Y</th>
           <th data-sort="dd_1y">1Y</th>
           <th data-sort="dd_6m">6M</th>
