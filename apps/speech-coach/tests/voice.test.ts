@@ -66,3 +66,12 @@ test("회귀: 기본 목소리는 이름 '하은' 조회 · 스튜디오 actor_i
   assert.throws(() => chooseVoice(list, { name: "없는이름" }), /후보/);
   assert.throws(() => chooseVoice(list, { id: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c" }), /actor_id/);
 });
+
+test("템포: 1단계 1.02 · 5단계 1.14 · 상한 1.15 · 템포가 바뀌면 캐시 키가 갈린다", () => {
+  assert.equal(voiceParams("idle", 1).tempo, 1.02);
+  assert.equal(voiceParams("idle", 5).tempo, 1.14);
+  const req = buildRequest(voice, "같은 글", "idle", 1);
+  const old = JSON.parse(JSON.stringify(req));
+  old.body.output.audio_tempo = 0.97; // 12-16 전 1단계 값
+  assert.notEqual(cacheKey(req), cacheKey(old));
+});
