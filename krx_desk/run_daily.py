@@ -249,6 +249,14 @@ def _promote_release(
                     )
             if isinstance(detail_obj, dict):
                 details_by_code[str(code)] = detail_obj
+                if is_full_market_context:
+                    for req_d_fld in ("code", "release_tag", "as_of", "close", "last_vol", "chart"):
+                        if req_d_fld not in detail_obj or detail_obj.get(req_d_fld) is None:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 상세 필수 필드 누락 code={code} field={req_d_fld}"
+                            )
+                    if not isinstance(detail_obj.get("chart"), list) or len(detail_obj["chart"]) == 0:
+                        raise RuntimeError(f"릴리스 검증 실패: 상세 차트 배열 누락 code={code}")
                 # Check detail <-> chart[-1] price/volume/date equality whenever chart exists (both intraday & closing!)
                 d_chart = detail_obj.get("chart")
                 if isinstance(d_chart, list) and len(d_chart) > 0 and isinstance(d_chart[-1], dict):
@@ -284,12 +292,24 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
-    # Codex 6.3 R12 P1-1: Cross-validate code-level price/volume/as_of/scores across snapshot tabs <-> stocks_index <-> featured_details <-> details!
+    # Codex 6.3 R12/R13 P1-1: Enforce required full-market schema (NO missing close / NO stripped featured_details!)
+    # AND cross-validate code-level price/volume/as_of/scores across snapshot tabs <-> stocks_index <-> featured_details <-> details!
     for idx_it in items_list:
         cd_i = str(idx_it["code"]).strip()
         d_obj = details_by_code.get(cd_i)
         if not isinstance(d_obj, dict):
             raise RuntimeError(f"릴리스 검증 실패: 색인 종목 상세 누락 code={cd_i}")
+        if is_full_market_context:
+            for req_idx_fld in ("close", "as_of", "fin_score", "rebound_score"):
+                if req_idx_fld not in idx_it or idx_it.get(req_idx_fld) is None:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 색인 필수 필드 누락 code={cd_i} field={req_idx_fld}"
+                    )
+                if idx_it.get(req_idx_fld) != d_obj.get(req_idx_fld):
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 색인↔상세 {req_idx_fld} 불일치 code={cd_i} "
+                        f"(idx={idx_it.get(req_idx_fld)!r} != detail={d_obj.get(req_idx_fld)!r})"
+                    )
         for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
             if fld in idx_it and fld in d_obj and idx_it.get(fld) != d_obj.get(fld):
                 raise RuntimeError(
@@ -302,10 +322,21 @@ def _promote_release(
             d_obj = details_by_code.get(str(f_code))
             if not isinstance(d_obj, dict):
                 raise RuntimeError(f"릴리스 검증 실패: featured_details 미등록 코드 ({f_code})")
-            if isinstance(f_obj, dict):
-                is_full_feat = len(f_obj) > 2
+            if not isinstance(f_obj, dict):
+                raise RuntimeError(f"릴리스 검증 실패: featured_details 항목 형식 오류 ({f_code})")
+            if is_full_market_context:
+                for req_f_fld in ("code", "release_tag", "as_of", "close", "last_vol", "fin_score", "rebound_score", "chart"):
+                    if req_f_fld not in f_obj or f_obj.get(req_f_fld) is None:
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: featured 필수 필드 누락 code={f_code} field={req_f_fld}"
+                        )
+                    if f_obj.get(req_f_fld) != d_obj.get(req_f_fld):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: featured↔상세 {req_f_fld} 불일치 code={f_code}"
+                        )
+            else:
                 for fld in ("close", "last_vol", "as_of", "fin_score", "rebound_score", "chart"):
-                    if (fld in f_obj or (is_full_feat and fld in d_obj)) and f_obj.get(fld) != d_obj.get(fld):
+                    if fld in f_obj and fld in d_obj and f_obj.get(fld) != d_obj.get(fld):
                         raise RuntimeError(
                             f"릴리스 검증 실패: featured↔상세 {fld} 불일치 code={f_code}"
                         )
@@ -325,6 +356,12 @@ def _promote_release(
                     if tname in ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound"):
                         raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 미등록 코드 ({r_cd})")
                     continue
+                if is_full_market_context and tname in ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound"):
+                    for req_t_fld in ("close", "fin_score", "rebound_score"):
+                        if req_t_fld not in row or row.get(req_t_fld) is None:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷({tname}) 필수 필드 누락 code={r_cd} field={req_t_fld}"
+                            )
                 for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score"):
                     if fld in row and fld in d_obj and row.get(fld) != d_obj.get(fld):
                         raise RuntimeError(
@@ -491,19 +528,72 @@ def _promote_release(
     parent.mkdir(parents=True, exist_ok=True)
     ext_pointer_path = parent / "current_release.json"
 
-    # If external pointer does not yet point to an immutable release dir while latest_dir exists,
-    # snapshot latest_dir into releases/_prev_live_guard and point external pointer there BEFORE renaming latest_dir.
+    # Codex 6.3 R13 P0-1: Guard external pointer initialization against stale/mismatched latest/current.json!
+    # Cross-check latest/current.json, latest/release.json, immutable release dir, AND SQLite active_releases BEFORE
+    # creating any guard pointer, and restore original absent pointer state on rollback!
+    created_guard_ptr = False
+    guard_is_legacy_snapshot = False
     if latest_dir.exists() and not ext_pointer_path.exists():
-        prev_rel_name = None
-        if (latest_dir / "current.json").exists():
+        db_active_rid: int | None = None
+        if db_path.exists():
             try:
-                cur_prev = json.loads((latest_dir / "current.json").read_text(encoding="utf-8"))
-                cand_name = str(cur_prev.get("release_dir") or "").strip()
-                if cand_name and (parent / "releases" / cand_name / "snapshot.json").exists():
-                    prev_rel_name = cand_name
+                with db.get_conn(db_path) as conn:
+                    row_act = conn.execute(
+                        "SELECT run_id FROM active_releases ORDER BY as_of_date DESC, run_id DESC LIMIT 1"
+                    ).fetchone()
+                    if row_act and row_act[0] is not None:
+                        db_active_rid = int(row_act[0])
             except Exception:
-                prev_rel_name = None
-        if not prev_rel_name and (latest_dir / "snapshot.json").exists():
+                db_active_rid = None
+
+        lat_cur_path = latest_dir / "current.json"
+        lat_rel_path = latest_dir / "release.json"
+        has_any_lat_meta = lat_cur_path.exists() or lat_rel_path.exists()
+        prev_rel_name = None
+
+        if has_any_lat_meta:
+            try:
+                cur_prev = json.loads(lat_cur_path.read_text(encoding="utf-8")) if lat_cur_path.exists() else None
+            except Exception:
+                cur_prev = None
+            try:
+                rel_prev = json.loads(lat_rel_path.read_text(encoding="utf-8")) if lat_rel_path.exists() else None
+            except Exception:
+                rel_prev = None
+            if isinstance(cur_prev, dict) and isinstance(rel_prev, dict):
+                c_rid = cur_prev.get("run_id")
+                r_rid = rel_prev.get("run_id")
+                c_dir = str(cur_prev.get("release_dir") or "").strip()
+                r_dir = str(rel_prev.get("release_dir") or "").strip()
+                meta_aligned = (
+                    type(c_rid) is int
+                    and type(r_rid) is int
+                    and c_rid == r_rid
+                    and bool(c_dir)
+                    and c_dir == r_dir
+                    and (db_active_rid is None or c_rid == db_active_rid)
+                )
+                if meta_aligned:
+                    cand_dir = (parent / "releases" / c_dir).resolve()
+                    if (
+                        cand_dir.parent == (parent / "releases").resolve()
+                        and (cand_dir / "snapshot.json").exists()
+                        and (cand_dir / "release.json").exists()
+                    ):
+                        try:
+                            cand_rel = json.loads((cand_dir / "release.json").read_text(encoding="utf-8"))
+                            exp_sha = str(((cand_rel or {}).get("checksums") or {}).get("snapshot.json") or "").strip().lower()
+                            if (
+                                isinstance(cand_rel, dict)
+                                and cand_rel.get("run_id") == c_rid
+                                and exp_sha
+                                and _sha256_file(cand_dir / "snapshot.json") == exp_sha
+                            ):
+                                prev_rel_name = c_dir
+                        except Exception:
+                            prev_rel_name = None
+        elif (latest_dir / "snapshot.json").exists() and db_active_rid is None:
+            # Legacy pre-pointer directory (no current.json / release.json / active_releases)
             guard_name = f"prev_guard_{run_id}"
             guard_dir = parent / "releases" / guard_name
             if guard_dir.exists():
@@ -511,6 +601,8 @@ def _promote_release(
             guard_dir.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(latest_dir, guard_dir)
             prev_rel_name = guard_name
+            guard_is_legacy_snapshot = True
+
         if prev_rel_name:
             guard_meta = {"release_dir": prev_rel_name}
             guard_rel_json = parent / "releases" / prev_rel_name / "release.json"
@@ -529,6 +621,7 @@ def _promote_release(
                 encoding="utf-8",
             )
             tmp_guard_ptr.replace(ext_pointer_path)
+            created_guard_ptr = True
 
     # Build a complete mirror directory next to latest_dir, then atomically swap with rollback guard
     mirror_dir = parent / f".{latest_dir.name}_staging_{run_id}"
@@ -583,6 +676,11 @@ def _promote_release(
         except Exception:
             if had_prev and backup_dir.exists() and not latest_dir.exists():
                 _rename_retry(backup_dir, latest_dir)
+            if created_guard_ptr and not guard_is_legacy_snapshot and ext_pointer_path.exists():
+                try:
+                    ext_pointer_path.unlink()
+                except OSError:
+                    pass
             if has_tabs:
                 db.delete_staged_release_rankings(run_id, db_path=db_path)
             raise
@@ -595,6 +693,11 @@ def _promote_release(
             pointer_flipped = True
         except Exception:
             _rollback_latest_dir()
+            if created_guard_ptr and not guard_is_legacy_snapshot and ext_pointer_path.exists():
+                try:
+                    ext_pointer_path.unlink()
+                except OSError:
+                    pass
             if has_tabs:
                 db.delete_staged_release_rankings(run_id, db_path=db_path)
             raise

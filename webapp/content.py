@@ -214,7 +214,8 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
             bname = f"{b_idx:02d}.json"
             if not re.match(r"^[0-9a-fA-F]{64}$", str(shard_checksums.get(bname) or "").strip()):
                 return False, None, f"release.json 샤드 체크섬 누락/형식 오류: details/{bname}"
-    elif check_hashes or cur_obj is not None:
+    else:
+        # Codex 6.3 R13 P0-2: Remove manifest-less bypass completely — release.json is ALWAYS mandatory!
         return False, None, "release.json 누락"
 
     if cur_obj is not None and rel_obj is not None:
@@ -252,14 +253,11 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
 
 
 def verify_release_file_hash(rel_dir: Path, rel_key: str, *, is_shard: bool = False) -> bool:
-    """Codex 6.3 R12 P0-2: Mandatory per-file SHA-256 check against release.json for ALL 68 artifacts (fail-closed on missing entry)."""
+    """Codex 6.3 R12/R13 P0-2: Mandatory per-file SHA-256 check against release.json for ALL 68 artifacts.
+    ZERO manifest-less exception: missing release.json or missing checksum entry ALWAYS fails closed!"""
     rel_json_path = rel_dir / "release.json"
     if not rel_json_path.exists():
-        # Minimal unit-test fixture without release.json (unless current.json exists, which mandates release.json)
-        if (rel_dir / "current.json").exists():
-            return False
-        fpath = (rel_dir / "details" / rel_key) if is_shard else (rel_dir / rel_key)
-        return fpath.exists()
+        return False
     ok_man, _, _ = verify_release_manifest(rel_dir, check_hashes=False)
     if not ok_man:
         return False
@@ -420,7 +418,9 @@ def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
 
 
 def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
-    """Codex 6.3 R12 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying manifest & snapshot hash."""
+    """Codex 6.3 R12/R13 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying manifest & snapshot hash.
+    If an explicit generation tag (?r=run<N>_...) cannot be resolved to that exact verified generation, return None (HTTP 503) —
+    NEVER fall back to a different active generation!"""
     tag = str(release_tag or "").strip()
     if tag:
         m = _REL_TAG_RE.match(tag)
@@ -442,9 +442,21 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
                         return None
                     snap = _load_json(cand / "snapshot.json", None)
                     meta = (snap or {}).get("meta") if isinstance(snap, dict) else None
-                    meta_tag = str((meta or {}).get("release_tag") or "").strip()
-                    if not meta_tag or meta_tag == tag or not m.group(2):
+                    if not isinstance(meta, dict):
+                        continue
+                    meta_rid = _strict_pos_int(meta.get("run_id"))
+                    meta_tag = str(meta.get("release_tag") or "").strip()
+                    if meta_rid == rid and (meta_tag == tag or (not m.group(2) and meta_tag.startswith(f"run{rid}"))):
                         return cand
+            # Fallback ONLY if active release ITSELF matches the requested exact generation (e.g., latest-only checkout without releases/)
+            snap_act = load_snapshot_strict()
+            if isinstance(snap_act, dict):
+                act_meta = snap_act.get("meta") or {}
+                act_rid = _strict_pos_int(act_meta.get("run_id"))
+                act_tag = str(act_meta.get("release_tag") or "").strip()
+                if act_rid == rid and (act_tag == tag or (not m.group(2) and act_tag.startswith(f"run{rid}"))):
+                    return active_release_dir()
+            return None
     if load_snapshot_strict() is None:
         return None
     return active_release_dir()

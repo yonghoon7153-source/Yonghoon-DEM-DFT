@@ -414,8 +414,34 @@ def test_codex63_r2_macro_single_flight_and_non_overlapping_cache_headers(monkey
 
 def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     """gpt-6.3-astra R5 P0-C: Flask /api/stocks.json?r=run<N>_... 가 해당 불변 릴리스 세대를 격리 반환하고 경로 탈출을 차단."""
+    import hashlib
     import json
     import content as C
+
+    def _write_rel_manifest(d, rid):
+        def _sha(p):
+            return hashlib.sha256(p.read_bytes()).hexdigest()
+        for fn, default_body in (
+            ("featured_details.json", "{}"),
+            ("briefing.json", json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []})),
+        ):
+            if not (d / fn).exists():
+                (d / fn).write_text(default_body, encoding="utf-8")
+        (d / "details").mkdir(exist_ok=True)
+        sh_hashes = {}
+        for bi in range(64):
+            bn = f"{bi:02d}.json"
+            sp = d / "details" / bn
+            if not sp.exists():
+                sp.write_text("{}", encoding="utf-8")
+            sh_hashes[bn] = _sha(sp)
+        rel_obj = {
+            "run_id": rid, "release_dir": d.name, "as_of_date": "2026-12-16",
+            "promoted_at": "2026-12-16 14:35:00", "analyzed_count": 1, "shard_count": 64,
+            "checksums": {fn: _sha(d / fn) for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")},
+            "shard_checksums": sh_hashes,
+        }
+        (d / "release.json").write_text(json.dumps(rel_obj), encoding="utf-8")
 
     rel_root = tmp_path / "releases"
     r98 = rel_root / "run_98_20261216_141000"
@@ -425,8 +451,11 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
         (d / "snapshot.json").write_text(json.dumps({"meta": {"release_tag": tag, "run_id": rid, "as_of_date": "2026-12-16", "analyzed_count": 1}}), encoding="utf-8")
         (d / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "as_of_date": "2026-12-16", "count": 1, "items": [{"code": "009310", "rebound_score": score}]}), encoding="utf-8")
         (d / "details" / "00.json").write_text(json.dumps({"009310": {"code": "009310", "release_tag": tag, "rebound_score": score}}), encoding="utf-8")
+        _write_rel_manifest(d, rid)
 
+    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 99, "release_dir": r99.name}), encoding="utf-8")
     monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "LATEST_DIR", tmp_path / "latest")
     monkeypatch.setattr(C, "active_release_dir", lambda: r99)
 
     client = web_app.app.test_client()
@@ -473,6 +502,7 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     # AND reject float/bool/1e999(inf) analyzed_count or run_id with HTTP 503 (ZERO HTTP 500!)
     r105 = rel_root / "run_105_20261216_163000"
     r105.mkdir(parents=True, exist_ok=True)
+    (r105 / "stocks_index.json").write_text(json.dumps({"release_tag": "run105_20261216163000", "as_of_date": "2026-12-16", "count": 4418, "items": []}), encoding="utf-8")
     (tmp_path / "current_release.json").write_text(
         json.dumps({"run_id": 105, "release_dir": "run_105_20261216_163000"}),
         encoding="utf-8",
@@ -490,15 +520,20 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     ]
     for bad_raw in bad_snap_payloads:
         (r105 / "snapshot.json").write_text(bad_raw, encoding="utf-8")
+        _write_rel_manifest(r105, 105)
         resp_bad = client.get("/api/snapshot.json")
         assert resp_bad.status_code == 503, f"Expected 503 for {bad_raw}, got {resp_bad.status_code}"
         assert "no-store" in (resp_bad.headers.get("Cache-Control") or "")
 
-    # Valid matched run_105 snapshot MUST return HTTP 200
+    # Valid matched run_105 snapshot with valid manifest MUST return HTTP 200
     (r105 / "snapshot.json").write_text(
         json.dumps({"meta": {"analyzed_count": 4418, "as_of_date": "2026-12-16", "run_id": 105, "release_tag": "run105_20261216163000"}}),
         encoding="utf-8",
     )
+    _write_rel_manifest(r105, 105)
+    rel_105 = json.loads((r105 / "release.json").read_text(encoding="utf-8"))
+    rel_105["analyzed_count"] = 4418
+    (r105 / "release.json").write_text(json.dumps(rel_105), encoding="utf-8")
     assert client.get("/api/snapshot.json").status_code == 200
     # Non-int / 1e999 pointer run_id MUST also return 503 (never 500)
     for bad_ptr in (
@@ -706,11 +741,13 @@ def test_codex63_r12_stale_internal_pointer_and_all_68_file_sha256_guards(monkey
     (tmp_path / "current_release.json").write_text((r107 / "current.json").read_text(encoding="utf-8"), encoding="utf-8")
     tag107 = "run107_20261216172000"
 
-    # (a) Tamper stocks_index.json
+    # (a) Tamper stocks_index.json -> stocks API AND /api/stock/<code> (both active & ?r=tag) MUST return 503 (R13 P0-2 68/68)!
     orig_idx = (r107 / "stocks_index.json").read_text(encoding="utf-8")
     (r107 / "stocks_index.json").write_text(orig_idx.replace("70000", "987654321"), encoding="utf-8")
     assert client.get("/api/stocks.json").status_code == 503
     assert client.get(f"/api/stocks.json?r={tag107}").status_code == 503
+    assert client.get("/api/stock/005930").status_code == 503
+    assert client.get(f"/api/stock/005930?r={tag107}").status_code == 503
     (r107 / "stocks_index.json").write_text(orig_idx, encoding="utf-8")
 
     # (b) Tamper featured_details.json
@@ -732,18 +769,38 @@ def test_codex63_r12_stale_internal_pointer_and_all_68_file_sha256_guards(monkey
     assert client.get(f"/api/stock/005930?r={tag107}").status_code == 503
     shard_p.write_text(orig_sh, encoding="utf-8")
 
-    # (d) Tamper briefing.json
+    # (d) Tamper briefing.json -> briefing API, /, AND /api/stock/<code> (both active & ?r=tag) MUST return 503 (R13 P0-2 68/68)!
     orig_br = (r107 / "briefing.json").read_text(encoding="utf-8")
     (r107 / "briefing.json").write_text(orig_br.replace("LINE_107", "TAMPERED_LINE"), encoding="utf-8")
     assert client.get("/api/briefing.json").status_code == 503
     assert client.get("/").status_code == 503
+    assert client.get("/api/stock/005930").status_code == 503
+    assert client.get(f"/api/stock/005930?r={tag107}").status_code == 503
     (r107 / "briefing.json").write_text(orig_br, encoding="utf-8")
 
     # (e) Remove snapshot.json entry from release.json checksums AND tamper snapshot price -> MUST fail closed (503, ZERO 987,654,321 leak!)
+    orig_snap = (r107 / "snapshot.json").read_text(encoding="utf-8")
     bad_rel = json.loads(json.dumps(rel107_manifest))
     del bad_rel["checksums"]["snapshot.json"]
     (r107 / "release.json").write_text(json.dumps(bad_rel), encoding="utf-8")
-    (r107 / "snapshot.json").write_text((r107 / "snapshot.json").read_text(encoding="utf-8").replace("70000", "987654321"), encoding="utf-8")
+    (r107 / "snapshot.json").write_text(orig_snap.replace("70000", "987654321"), encoding="utf-8")
     assert client.get("/api/snapshot.json").status_code == 503
     r_h = client.get("/")
     assert r_h.status_code == 503 and "987,654,321" not in r_h.get_data(as_text=True) and "987654321" not in r_h.get_data(as_text=True)
+
+    # (f) R13 P0-2: Delete BOTH current.json AND release.json inside active immutable dir -> MUST fail closed (503, ZERO bypass!)
+    (r107 / "release.json").unlink()
+    (r107 / "current.json").unlink()
+    assert client.get("/api/snapshot.json").status_code == 503
+    assert client.get("/").status_code == 503
+    assert client.get("/api/stocks.json").status_code == 503
+    assert client.get("/api/stock/005930").status_code == 503
+
+    # (g) R13 P0-2: Active release is r103, explicit ?r=run107_... requested while r107/snapshot.json is missing -> MUST return 503 (NEVER fall back to r103!)
+    (r107 / "snapshot.json").unlink()
+    (tmp_path / "current_release.json").write_text((r103 / "current.json").read_text(encoding="utf-8"), encoding="utf-8")
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert client.get(f"/api/stocks.json?r={tag107}").status_code == 503
+    assert client.get(f"/api/details/{bkt107}.json?r={tag107}").status_code == 503
+    assert client.get(f"/api/stock/005930?r={tag107}").status_code == 503
+    assert client.get(f"/api/stock/252670?r={tag107}").status_code == 503

@@ -1402,11 +1402,7 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c} for c in codes]}),
-            encoding="utf-8",
-        )
-        (sdir / "featured_details.json").write_text(
-            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": as_of_override if (i == 0 and as_of_override) else "2026-12-16", "close": 10000, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
@@ -1416,9 +1412,13 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
             lv = last_vol if idx_c == 0 else 1000
             cv = chart_v if idx_c == 0 else 1000
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "last_vol": lv,
+                "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": ao, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
             }
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
+            encoding="utf-8",
+        )
         for bk, mp in shards.items():
             (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
         return snap, codes
@@ -1508,11 +1508,7 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c} for c in codes]}),
-            encoding="utf-8",
-        )
-        (sdir / "featured_details.json").write_text(
-            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": "2026-12-16", "close": 10000, "fin_score": 4, "rebound_score": 5} for c in codes]}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
@@ -1522,9 +1518,13 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
             lv = last_vol_override if (idx_c == 0 and last_vol_override is not None) else 1500
             cv = chart_v_override if (idx_c == 0 and chart_v_override is not None) else 1500
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "last_vol": lv,
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": cd, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
             }
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
+            encoding="utf-8",
+        )
         for bk, mp in shards.items():
             (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
         return snap
@@ -1661,25 +1661,25 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        items = [{"code": c} for c in codes]
+        items = [{"code": c, "as_of": as_of, "close": 10000, "fin_score": 4, "rebound_score": 5} for c in codes]
         if add_dup_item:
-            items.append({"code": codes[0]})
+            items.append({"code": codes[0], "as_of": as_of, "close": 10000, "fin_score": 4, "rebound_score": 5})
         idx_cnt = len(items) if idx_count_override is None else idx_count_override
         (sdir / "stocks_index.json").write_text(
             json.dumps({"as_of_date": as_of, "release_tag": tag, "count": idx_cnt, "items": items}),
-            encoding="utf-8",
-        )
-        (sdir / "featured_details.json").write_text(
-            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": as_of}), encoding="utf-8")
         shards = {f"{bi:02d}": {} for bi in range(64)}
         for c in codes:
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "last_vol": 1500,
+                "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": as_of, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
             }
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
+            encoding="utf-8",
+        )
         for bk, mp in shards.items():
             (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
         return snap
@@ -1760,7 +1760,7 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
             [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
         )
 
-    def _mk_r12_stage(sdir, *, tab_close=10000, idx_close=10000, feat_close=10000, detail_close=10000):
+    def _mk_r12_stage(sdir, *, tab_close=10000, idx_close=10000, feat_close=10000, detail_close=10000, drop_idx_close=False, strip_feat=False):
         sdir.mkdir(parents=True, exist_ok=True)
         ddir = sdir / "details"
         ddir.mkdir(exist_ok=True)
@@ -1777,18 +1777,21 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        idx_items = [{"code": c, "as_of": "2026-12-16", "close": idx_close if i == 0 else 10000, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]
+        if drop_idx_close:
+            del idx_items[0]["close"]
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "close": idx_close if i == 0 else 10000} for i, c in enumerate(codes)]}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": idx_items}),
             encoding="utf-8",
         )
-        feat_d = {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "last_vol": 1500, "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}]}
+        feat_d = {"code": codes[0], "release_tag": tag} if strip_feat else {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "last_vol": 1500, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}]}
         (sdir / "featured_details.json").write_text(json.dumps({codes[0]: feat_d}), encoding="utf-8")
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
         shards = {f"{bi:02d}": {} for bi in range(64)}
         for i, c in enumerate(codes):
             dc = detail_close if i == 0 else 10000
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "last_vol": 1500,
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
             }
         for bk, mp in shards.items():
@@ -1831,8 +1834,73 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
     except RuntimeError as exc:
         assert "featured↔상세 close 불일치" in str(exc)
 
+    # 4b) R13 P1-1: Missing close in stocks_index -> BLOCKED!
+    s4b = tmp_path / "st_idx_drop_close"
+    sn4b = _mk_r12_stage(s4b, drop_idx_close=True)
+    try:
+        run_daily._promote_release(s4b, tmp_path / "l4b" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn4b, db_path=tdb)
+        assert False, "Expected RuntimeError when close is deleted from stocks_index!"
+    except RuntimeError as exc:
+        assert "색인 필수 필드 누락" in str(exc)
+
+    # 4c) R13 P1-1: Stripped featured_details (only code + release_tag) -> BLOCKED!
+    s4c = tmp_path / "st_feat_strip"
+    sn4c = _mk_r12_stage(s4c, strip_feat=True)
+    try:
+        run_daily._promote_release(s4c, tmp_path / "l4c" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn4c, db_path=tdb)
+        assert False, "Expected RuntimeError when featured_details is stripped!"
+    except RuntimeError as exc:
+        assert "featured 필수 필드 누락" in str(exc)
+
     # 5) Clean consistent stage -> PROMOTES CLEANLY!
     s5 = tmp_path / "st_clean"
     sn5 = _mk_r12_stage(s5)
     man = run_daily._promote_release(s5, tmp_path / "l5" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn5, db_path=tdb)
     assert man["run_id"] == 108
+
+    # 6) R13 P0-1: When external pointer is absent and latest/current.json is stale (run_103) while latest/release.json & DB are run_108,
+    # a 2nd-rename failure during promotion MUST NOT create current_release.json pointing to run_103!
+    import shutil
+    p01_root = tmp_path / "r13_p01"
+    p01_rel = p01_root / "releases"
+    r103_dir = p01_rel / "run_103_20261216_154800"
+    r108_dir = p01_rel / "run_108_20261216_174000"
+    shutil.copytree(s5, r108_dir)
+    shutil.copytree(s5, r103_dir)
+    (r103_dir / "current.json").write_text(json.dumps({"run_id": 103, "release_dir": r103_dir.name, "as_of_date": "2026-12-16", "analyzed_count": len(codes)}), encoding="utf-8")
+    p01_latest = p01_root / "latest"
+    shutil.copytree(tmp_path / "l5" / "latest", p01_latest)
+    # Tamper ONLY latest/current.json to stale run_103 while external current_release.json is absent and DB active_releases is 108!
+    (p01_latest / "current.json").write_text(json.dumps({"run_id": 103, "release_dir": r103_dir.name, "as_of_date": "2026-12-16", "analyzed_count": len(codes)}), encoding="utf-8")
+    assert not (p01_root / "current_release.json").exists()
+
+    s_109 = p01_rel / "run_109_20261216_180000"
+    sn_109 = _mk_r12_stage(s_109)
+    # Update tag/run_id to 109
+    sn_109["meta"]["run_id"] = 109
+    sn_109["meta"]["release_tag"] = "run109_20261216180000"
+    (s_109 / "snapshot.json").write_text(json.dumps(sn_109), encoding="utf-8")
+    for fn in ("stocks_index.json", "featured_details.json"):
+        (s_109 / fn).write_text((s_109 / fn).read_text(encoding="utf-8").replace("run108_20261216174000", "run109_20261216180000"), encoding="utf-8")
+    for bi in range(64):
+        sp = s_109 / "details" / f"{bi:02d}.json"
+        sp.write_text(sp.read_text(encoding="utf-8").replace("run108_20261216174000", "run109_20261216180000"), encoding="utf-8")
+
+    orig_rn = run_daily._rename_retry
+    rn_cnt = {"n": 0}
+    def _fail_2nd(src, dst):
+        rn_cnt["n"] += 1
+        if rn_cnt["n"] == 2:
+            raise PermissionError("Simulated 2nd rename fail")
+        return orig_rn(src, dst)
+    run_daily._rename_retry = _fail_2nd
+    try:
+        try:
+            run_daily._promote_release(s_109, p01_latest, run_id=109, as_of_date="2026-12-16", snapshot=sn_109, db_path=tdb)
+            assert False, "Expected PermissionError on 2nd rename!"
+        except PermissionError:
+            pass
+    finally:
+        run_daily._rename_retry = orig_rn
+    # External pointer MUST remain ABSENT (NEVER re-activated to stale run_103!)
+    assert not (p01_root / "current_release.json").exists()

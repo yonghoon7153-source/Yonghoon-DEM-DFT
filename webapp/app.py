@@ -861,7 +861,7 @@ def api_stock_detail(code: str):
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
     bkt = f"{acc:02d}"
 
-    # Codex 6.3 R12 P0-2: Always verify active or requested release integrity + shard/featured SHA-256 before returning any stock detail!
+    # Codex 6.3 R12/R13 P0-2: Verify ALL 4 core release files + requested shard SHA-256 (68/68 coverage) before returning any stock detail!
     rel_dir = C.resolve_verified_release_dir(r_tag)
     if rel_dir is None:
         if C.has_release_artifacts() or (r_tag and str(r_tag).strip()):
@@ -872,6 +872,10 @@ def api_stock_detail(code: str):
             if detail:
                 return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
         abort(404)
+
+    for core_fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
+        if not C.verify_release_file_hash(rel_dir, core_fn):
+            return _unavailable_json_503("release-integrity-failed")
 
     shard = C.load_detail_shard_strict(bkt, release_tag=r_tag)
     if shard is None:
