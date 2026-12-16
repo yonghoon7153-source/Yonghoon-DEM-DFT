@@ -48,6 +48,7 @@ export interface SenseOptions {
   useStt: boolean;
   keywords: string[];
   onTick: (s: Snapshot) => void;
+  record?: boolean; // 연습 영상 녹화 (기기 저장용 · 낮은 비트레이트)
 }
 
 type SR = {
@@ -70,6 +71,9 @@ export class Sensor {
   private opts: SenseOptions;
   private t0 = 0;
   private stream: MediaStream | null = null;
+  private recorder: MediaRecorder | null = null;
+  private chunks: Blob[] = [];
+  private videoDone: Promise<Blob | null> = Promise.resolve(null);
   private ctx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private buf = new Float32Array(2048);
@@ -112,20 +116,40 @@ export class Sensor {
 
   async start(): Promise<string[]> {
     const warnings: string[] = [];
+    if (!navigator.mediaDevices?.getUserMedia) {
+      warnings.push(mediaErrorMessage(null, "mic"));
+      this.t0 = performance.now();
+      return warnings;
+    }
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
         video: this.opts.useCamera ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false,
       });
-    } catch {
+    } catch (e1) {
       try {
         this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (this.opts.useCamera) warnings.push("카메라를 못 열었어요. 목소리만 잴게요.");
-      } catch {
-        warnings.push("마이크를 못 열었어요. 브라우저 권한을 확인해 주세요.");
+        if (this.opts.useCamera) warnings.push(mediaErrorMessage(e1, "camera"));
+      } catch (e2) {
+        warnings.push(mediaErrorMessage(e2, "mic"));
       }
     }
     this.t0 = performance.now();
+    if (this.opts.record && this.stream && typeof MediaRecorder !== "undefined") {
+      try {
+        const mime = ["video/webm;codecs=vp9,opus", "video/webm", "video/mp4"].find((m) => MediaRecorder.isTypeSupported?.(m));
+        const rec = new MediaRecorder(this.stream, { mimeType: mime, videoBitsPerSecond: 600_000, audioBitsPerSecond: 48_000 });
+        this.videoDone = new Promise((res) => {
+          rec.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
+          rec.onstop = () => res(this.chunks.length ? new Blob(this.chunks, { type: rec.mimeType || mime || "video/webm" }) : null);
+          rec.onerror = () => res(null);
+        });
+        rec.start(5000);
+        this.recorder = rec;
+      } catch {
+        warnings.push("이 브라우저에서는 영상을 저장할 수 없어요. 측정은 그대로 해요.");
+      }
+    }
     if (this.stream?.getAudioTracks().length) {
       this.micOk = true;
       this.ctx = new AudioContext();
@@ -320,8 +344,14 @@ export class Sensor {
 
   private result: MetricSummary | null = null;
 
+  /** 녹화한 영상 (녹화 안 했거나 실패면 null) — stop() 뒤에 부른다 */
+  video(): Promise<Blob | null> {
+    return this.videoDone;
+  }
+
   stop(excludeFrom?: { from: number; to: number }[]): MetricSummary {
     if (this.result) return this.result; // 두 번 불려도 한 번만 닫는다
+    if (this.recorder && this.recorder.state !== "inactive") this.recorder.stop();
     if (this.timer) clearInterval(this.timer);
     if (this.raf) cancelAnimationFrame(this.raf);
     this.srWanted = false;
@@ -391,4 +421,16 @@ export function pitchHz(buf: Float32Array, rate: number): number | null {
     }
   }
   return best / e0 > 0.5 && bestLag ? rate / bestLag : null;
+}
+
+/** 권한 거부 · 장치 없음 · 사용 중 · 보안 연결 아님 → 사람이 읽는 안내 (실기기에서는 아직 못 봤다) */
+export function mediaErrorMessage(err: unknown, kind: "mic" | "camera"): string {
+  const name = (err as { name?: string } | null)?.name ?? "";
+  const what = kind === "mic" ? "마이크" : "카메라";
+  const tail = kind === "camera" ? " 목소리만 잴게요." : " 기록 없이 화면만 열어 둘게요.";
+  if (!err) return `이 브라우저에서는 ${what}를 열 수 없어요. https 주소로 열었는지 확인해 주세요.${tail}`;
+  if (name === "NotAllowedError" || name === "SecurityError") return `${what} 권한이 꺼져 있어요. 브라우저 주소창 옆 설정에서 허용해 주세요.${tail}`;
+  if (name === "NotFoundError" || name === "OverconstrainedError") return `${what}를 찾지 못했어요. 연결된 장치를 확인해 주세요.${tail}`;
+  if (name === "NotReadableError" || name === "AbortError") return `${what}를 다른 앱이 쓰고 있는 것 같아요. 통화·녹음 앱을 닫고 다시 시작해 주세요.${tail}`;
+  return `${what}를 못 열었어요. 브라우저 권한을 확인해 주세요.${tail}`;
 }

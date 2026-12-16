@@ -10,6 +10,8 @@ import { COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, 
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { say, type Utterance } from "../lib/dialogue.ts";
 import { stopVoice } from "../lib/voice.ts";
+import { liveJudge } from "../lib/loop.ts";
+import { saveVideo } from "../lib/videoStore.ts";
 import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/types.ts";
 
 type Phase = "setup" | "live" | "saving";
@@ -76,11 +78,16 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       video: video.current,
       useCamera: cam,
       useStt: s.useStt,
+      record: s.saveVideo,
       keywords,
       onTick: (x) => setSnap(x),
     });
     sensor.current = sn;
-    setWarnings(await sn.start());
+    try {
+      setWarnings(await sn.start());
+    } catch {
+      setWarnings(["측정을 시작하지 못했어요. 페이지를 새로 고친 뒤 다시 해 주세요."]); // 앱은 멈추지 않는다
+    }
     try {
       wake.current = await (navigator as any).wakeLock?.request("screen");
     } catch {
@@ -195,6 +202,18 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         eventQueue: d.eventQueue,
       };
     });
+    // 영상: 기기(IndexedDB)에만 저장 · 서버로는 기록 화면에서 '보내기' 를 눌러야 간다
+    const sn = sensor.current;
+    void sn.video().then(async (blob) => {
+      if (!blob) return;
+      try {
+        const r = await saveVideo(id, blob);
+        if (r.saved)
+          update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === id ? { ...x, video: { key: id, bytes: blob.size, mime: blob.type } } : r.evicted.includes(x.id) ? { ...x, video: undefined } : x)) }));
+      } catch {
+        /* 저장 못 함 (IndexedDB 막힘) — 측정 기록은 그대로 */
+      }
+    });
     go({ name: "report", id, fresh: true });
   };
 
@@ -270,6 +289,15 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         </span>
         <span className="muted">{persona.name} 듣는 중</span>
       </div>
+      {(() => {
+        const j = liveJudge(snap, { min: s.paceMin, max: s.paceMax });
+        const L = (k: string, v: string) => (
+          <li className={v} key={k}>
+            {k} <b>{v === "ok" ? "좋아요" : v === "warn" ? "살펴요" : "—"}</b>
+          </li>
+        );
+        return <ul className="lamps" aria-label="가벼운 판단">{[L("태도", j.attitude), L("끊김", j.breaks), L("흐름", j.flow)]}</ul>;
+      })()}
       <ul className="chips" aria-label="실시간 지표">
         <li className={paceState}>
           속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b>

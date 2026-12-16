@@ -2,7 +2,7 @@
 // 규칙 = docs/04_relationship_design.md §3–§6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
-import { DIALOGUE, EMOTION_FALLBACK, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
+import { DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
 
@@ -29,6 +29,8 @@ export function toneFor(sit: Situation, stage: number, key = ""): Tone {
       case "greet_first": return { preset: "normal", intensity: 0.8 };
       case "greet_0": case "greet_2": case "mission_intro":
         return s <= 2 ? { preset: "normal", intensity: 0.8 + 0.15 * (s - 1) } : { preset: "happy", intensity: 0.7 + 0.15 * (s - 3) };
+      case "remind_0": return { preset: s <= 2 ? "normal" : "happy", intensity: 0.8 + 0.05 * s };
+      case "remind_2": case "remind_4": return { preset: "tonedown", intensity: 0.75 + 0.03 * s }; // 서운함은 약하게
       case "greet_4": case "greet_8": case "greet_drift": case "comeback_intro":
         return { preset: "tonedown", intensity: 0.7 + 0.05 * s }; // 서운함 — 세지 않게
       case "comeback_done": return { preset: "happy", intensity: 0.8 + 0.1 * s }; // 반가움
@@ -145,7 +147,9 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   }
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
-  const pickFrom = fresh.length ? fresh : options;
+  const lastKey = ctx.recent?.at(-1);
+  const notLast = options.filter((o) => o.key !== lastKey);
+  const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
   const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : "")));
   let text = fill(o.t);
@@ -168,6 +172,8 @@ export function contextVars(o: { topic?: string; talkDate?: string; today: strin
     const d = Math.round((new Date(o.talkDate + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
     if (d >= 1 && d <= 60) v.dday = d;
   }
+  const m = Math.round((new Date(MEETUP_DATE + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
+  if (m >= 1 && m <= 7) v.meetDays = m;
   return v;
 }
 

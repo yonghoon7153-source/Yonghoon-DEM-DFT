@@ -1,6 +1,7 @@
 // 용순이 무배경 컷아웃 오버레이 — 숨쉬기 · 흔들림 · 깜빡임 · 표정 크로스페이드 · 팝 · 말하기 · 목소리 반응.
 // 규칙 = docs/06_mascot_overlay.md. 그림은 public/mascot/<표정>.png (뮤즈가 준다) · 없으면 SVG 자리표시.
 
+import { assetKeys } from "../lib/mascotKeys.ts";
 import { useEffect, useRef, useState } from "react";
 import type { Emotion } from "../lib/types.ts";
 
@@ -30,8 +31,8 @@ export interface MascotProps {
 }
 
 export default function Mascot({ emotion, talking, level = 0, size = 132, reduced, dim, intensity = 1 }: MascotProps) {
-  const [shown, setShown] = useState<{ e: Emotion; png: boolean }>({ e: emotion, png: false });
-  const [prev, setPrev] = useState<{ e: Emotion; png: boolean } | null>(null);
+  const [shown, setShown] = useState<{ e: Emotion; png: boolean; file?: string }>({ e: emotion, png: false });
+  const [prev, setPrev] = useState<{ e: Emotion; png: boolean; file?: string } | null>(null);
   const [blink, setBlink] = useState(false);
   const [hasBlink, setHasBlink] = useState(false);
   const [pop, setPop] = useState(0);
@@ -40,11 +41,15 @@ export default function Mascot({ emotion, talking, level = 0, size = 132, reduce
 
   useEffect(() => {
     let live = true;
-    const src = `mascot/${emotion}.png`;
-    probe(src).then((ok) => {
+    // 그림 후보를 차례로 (v4 키 → 외부 별칭 → idle) · 다 없으면 SVG 자리표시
+    (async () => {
+      for (const k of assetKeys(emotion)) if (await probe(`mascot/${k}.png`)) return k;
+      return null;
+    })().then((file) => {
       if (!live) return;
+      const ok = file !== null;
       setPrev(shown);
-      setShown({ e: emotion, png: ok });
+      setShown({ e: emotion, png: ok, file: file ?? undefined });
       if (POP.includes(emotion) && !reduced) setPop((p) => p + 1);
       setTimeout(() => live && setPrev(null), 200);
     });
@@ -74,11 +79,11 @@ export default function Mascot({ emotion, talking, level = 0, size = 132, reduce
     if (!reduced) setNod(Math.round(lv.current * 4 * intensity * 10) / 10);
   }, [level, reduced, intensity]);
 
-  const layer = (s: { e: Emotion; png: boolean }, fading: boolean) => (
+  const layer = (s: { e: Emotion; png: boolean; file?: string }, fading: boolean) => (
     <div className={`mascot-layer${fading ? " fade-out" : " fade-in"}`} key={`${s.e}-${fading}`}>
       {s.png ? (
         <img
-          src={blink && hasBlink && !fading ? `mascot/${s.e}_blink.png` : `mascot/${s.e}.png`}
+          src={blink && hasBlink && !fading ? `mascot/${s.e}_blink.png` : `mascot/${s.file ?? s.e}.png`}
           alt=""
           draggable={false}
         />
@@ -120,64 +125,109 @@ export const LABEL: Record<Emotion, string> = {
   sleepy: "졸림",
 };
 
-/** 그림이 오기 전 자리표시 — 흰 가운 · 포니테일 · 표정만 바뀐다 */
+/** 그림이 오기 전 자리표시 — 흰 가운 · 포니테일 · 표정만 바뀐다 (그라데이션·하이라이트로 일러스트처럼 · PNG 가 오면 그게 주인공) */
 function Placeholder({ emotion, blink, talking }: { emotion: Emotion; blink: boolean; talking: boolean }) {
+  const INK = "#2a2340";
+  const happy = emotion === "praise" || emotion === "cheer" || emotion === "encourage";
   const eyes = (() => {
-    if (blink || emotion === "sleepy") return <path d="M44 58 q6 4 12 0 M64 58 q6 4 12 0" stroke="#1f2937" strokeWidth="2.6" fill="none" strokeLinecap="round" />;
-    if (emotion === "praise" || emotion === "cheer") return <path d="M44 60 q6 -7 12 0 M64 60 q6 -7 12 0" stroke="#1f2937" strokeWidth="2.6" fill="none" strokeLinecap="round" />;
-    const r = emotion === "surprised" ? 4.6 : 3.6;
+    if (blink || emotion === "sleepy") return <path d="M42 63 q7 5 14 0 M64 63 q7 5 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
+    if (happy) return <path d="M42 65 q7 -8 14 0 M64 65 q7 -8 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
+    const ry = emotion === "surprised" ? 7 : 6;
     return (
-      <g fill="#1f2937">
-        <circle cx="50" cy="58" r={r} />
-        <circle cx="70" cy="58" r={r} />
+      <g>
+        {[49, 71].map((cx) => (
+          <g key={cx}>
+            <ellipse cx={cx} cy="63" rx="5" ry={ry} fill="url(#ys-iris)" />
+            <circle cx={cx - 1.6} cy={63 - ry / 2.4} r="1.8" fill="#fff" />
+            <circle cx={cx + 1.8} cy={63 + ry / 3} r="0.9" fill="#fff" opacity="0.8" />
+          </g>
+        ))}
       </g>
     );
   })();
   const mouth = (() => {
-    if (talking) return <ellipse cx="60" cy="75" rx="4.5" ry="3.4" fill="#9f1239" />;
+    if (talking) return <ellipse cx="60" cy="80" rx="4.2" ry="3.6" fill="#b4234f" />;
     switch (emotion) {
       case "praise":
       case "cheer":
       case "encourage":
-        return <path d="M51 72 q9 9 18 0" stroke="#9f1239" strokeWidth="2.6" fill="#fda4af" strokeLinecap="round" />;
+        return <path d="M52 77 q8 9 16 0 z" fill="#d6456f" stroke="#b4234f" strokeWidth="1.2" strokeLinejoin="round" />;
       case "worried":
-        return <path d="M53 77 q7 -5 14 0" stroke="#1f2937" strokeWidth="2.4" fill="none" strokeLinecap="round" />;
+        return <path d="M54 81 q6 -4 12 0" stroke={INK} strokeWidth="2.3" fill="none" strokeLinecap="round" />;
       case "surprised":
-        return <ellipse cx="60" cy="76" rx="3.6" ry="4.4" fill="#9f1239" />;
+        return <ellipse cx="60" cy="81" rx="3.4" ry="4.2" fill="#b4234f" />;
       case "professor":
       case "question":
-        return <path d="M54 75 h12" stroke="#1f2937" strokeWidth="2.4" strokeLinecap="round" />;
+        return <path d="M55 80 h10" stroke={INK} strokeWidth="2.3" strokeLinecap="round" />;
       case "sleepy":
-        return <path d="M55 75 q5 3 10 0" stroke="#1f2937" strokeWidth="2.2" fill="none" />;
+        return <path d="M56 80 q4 3 8 0" stroke={INK} strokeWidth="2" fill="none" />;
       default:
-        return <path d="M53 73 q7 5 14 0" stroke="#1f2937" strokeWidth="2.4" fill="none" strokeLinecap="round" />;
+        return <path d="M54 78 q6 5 12 0" stroke={INK} strokeWidth="2.3" fill="none" strokeLinecap="round" />;
     }
   })();
   const brows =
     emotion === "worried" ? (
-      <path d="M43 49 l11 -3 M77 49 l-11 -3" stroke="#3f2a1d" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M41 52 l12 -3 M79 52 l-12 -3" stroke="#4a3426" strokeWidth="2.2" strokeLinecap="round" />
     ) : emotion === "professor" ? (
-      <path d="M43 47 l11 3 M77 47 l-11 3" stroke="#3f2a1d" strokeWidth="2.2" strokeLinecap="round" />
-    ) : null;
+      <path d="M41 50 l12 3 M79 50 l-12 3" stroke="#4a3426" strokeWidth="2.2" strokeLinecap="round" />
+    ) : (
+      <path d="M42 51 q6 -3 12 0 M66 51 q6 -3 12 0" stroke="#4a3426" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.8" />
+    );
   return (
     <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
-      <path d="M86 34 q22 10 14 46 q-6 -18 -16 -22 z" fill="#3f2a1d" />
-      <path d="M22 120 q4 -26 38 -28 q34 2 38 28 z" fill="#f8fafc" stroke="#cbd5e1" />
-      <path d="M52 94 l8 12 l8 -12" fill="#0d9488" />
-      <circle cx="60" cy="60" r="28" fill="#fde7d6" />
-      <path d="M31 58 q0 -32 29 -32 q30 0 29 32 q-6 -18 -29 -18 q-22 0 -29 18 z" fill="#3f2a1d" />
+      <defs>
+        <linearGradient id="ys-hair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5b4030" />
+          <stop offset="1" stopColor="#36241a" />
+        </linearGradient>
+        <linearGradient id="ys-coat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#dcebf5" />
+        </linearGradient>
+        <radialGradient id="ys-skin" cx="0.45" cy="0.4" r="0.7">
+          <stop offset="0" stopColor="#fff1e6" />
+          <stop offset="1" stopColor="#f6d5c0" />
+        </radialGradient>
+        <linearGradient id="ys-iris" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2f4a8a" />
+          <stop offset="1" stopColor="#1a2550" />
+        </linearGradient>
+      </defs>
+      {/* 포니테일 */}
+      <path d="M84 30 q26 6 22 40 q-2 14 -10 22 q2 -22 -8 -34 q-6 -10 -4 -28 z" fill="url(#ys-hair)" />
+      {/* 가운 */}
+      <path d="M18 120 q2 -24 42 -27 q40 3 42 27 z" fill="url(#ys-coat)" stroke="#b9cde0" strokeWidth="1" />
+      <path d="M48 94 l12 16 l12 -16" fill="#2f4a8a" />
+      <path d="M48 94 l-7 26 M72 94 l7 26" stroke="#b9cde0" strokeWidth="1.4" />
+      <rect x="76" y="104" width="12" height="9" rx="2" fill="#ff7aa2" opacity="0.9" />
+      {/* 목 · 얼굴 */}
+      <rect x="54" y="84" width="12" height="10" rx="4" fill="#f0c7ae" />
+      <ellipse cx="60" cy="62" rx="29" ry="28" fill="url(#ys-skin)" />
+      {/* 앞머리 */}
+      <path d="M30 62 q-2 -36 30 -37 q32 1 30 37 q-4 -12 -12 -17 q-2 6 -10 9 q2 -6 0 -11 q-8 10 -22 12 q6 -5 6 -11 q-10 6 -16 18 z" fill="url(#ys-hair)" />
+      <path d="M44 32 q10 -6 22 -3" stroke="#8a6a55" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.6" />
       {brows}
       {eyes}
-      {(emotion === "praise" || emotion === "cheer" || emotion === "encourage") && (
-        <g fill="#fda4af" opacity="0.7">
-          <ellipse cx="42" cy="68" rx="5" ry="3" />
-          <ellipse cx="78" cy="68" rx="5" ry="3" />
+      <g fill="#ff9fb8" opacity={happy ? 0.75 : 0.4}>
+        <ellipse cx="40" cy="73" rx="5.5" ry="3" />
+        <ellipse cx="80" cy="73" rx="5.5" ry="3" />
+      </g>
+      {mouth}
+      {emotion === "question" && <text x="94" y="30" fontSize="20" fill="#ff7aa2" fontWeight="800">?</text>}
+      {emotion === "thinking" && (
+        <g fill="#dcebf5">
+          <circle cx="96" cy="30" r="5" />
+          <circle cx="104" cy="20" r="3" />
         </g>
       )}
-      {mouth}
-      {emotion === "question" && <text x="92" y="30" fontSize="20" fill="#7c3aed" fontWeight="700">?</text>}
-      {emotion === "thinking" && <circle cx="96" cy="26" r="5" fill="#cbd5e1" />}
-      {emotion === "sleepy" && <text x="88" y="32" fontSize="14" fill="#64748b">z</text>}
+      {emotion === "sleepy" && <text x="90" y="32" fontSize="14" fill="#dcebf5">z</text>}
+      {emotion === "professor" && (
+        <g fill="none" stroke={INK} strokeWidth="1.6">
+          <rect x="40" y="56" width="17" height="13" rx="4" />
+          <rect x="63" y="56" width="17" height="13" rx="4" />
+          <path d="M57 61 h6" />
+        </g>
+      )}
     </svg>
   );
 }

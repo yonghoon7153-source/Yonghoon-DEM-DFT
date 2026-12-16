@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
 import { clampChoiceAffinity } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
+import { toEmotion } from "../lib/mascotKeys.ts";
 import { typingMs, applyJosa } from "../lib/dialogue.ts";
 import { useVoiceLine } from "./useVoiceLine.ts";
 import type { Settings } from "../lib/store.ts";
@@ -57,7 +58,7 @@ export default function EventPlayer({
   useEffect(() => {
     if (!line || (line as any).type === "choice") return;
     const say = line as EventLineSay;
-    if (say.speaker === "yongsuni") void v.play(fill(say.voice ?? say.text), say.emotion ?? "idle", stage);
+    if (say.speaker === "yongsuni") void v.play(fill(say.voice ?? say.text), toEmotion(say.emotion), stage);
     const ms = typingMs(say.text, say.typing ?? "normal");
     if (!ms || reduced) return setTyping(false);
     setTyping(true);
@@ -84,7 +85,7 @@ export default function EventPlayer({
       )}
       {!hasScene && (
         <div className="event-cutout">
-          <Mascot emotion={lastSay?.emotion ?? "idle"} size={220} talking={typing || v.speaking} level={v.level} reduced={reduced} />
+          <Mascot emotion={toEmotion(lastSay?.emotion)} size={220} talking={typing || v.speaking} level={v.level} reduced={reduced} />
         </div>
       )}
       {ev.stage?.fx && ev.stage.fx !== "none" && !reduced && <div className={`fx fx-${ev.stage.fx}`} aria-hidden="true" />}

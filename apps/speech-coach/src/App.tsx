@@ -1,3 +1,6 @@
+import { fetchFeedback, fetchPrep } from "./lib/loopSync.ts";
+import { notify, reminderDue } from "./lib/reminder.ts";
+import { say, contextVars } from "./lib/dialogue.ts";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { load, save, type AppData } from "./lib/store.ts";
 import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, daysSinceLast } from "./lib/habit.ts";
@@ -64,6 +67,35 @@ export default function App() {
       setEvents(events);
       setData((d) => ({ ...d, eventErrors: errors }));
     });
+  }, []);
+
+  // 매일 루프: 밤 준비 · 어제 피드백을 다리 서버에서 받아 온다 (없으면 그대로 — 기기 준비로 간다)
+  useEffect(() => {
+    const url = data.settings.bridgeUrl;
+    void Promise.all([fetchPrep(url), fetchFeedback(url)]).then(([prep, fbs]) => {
+      setData((d) => ({
+        ...d,
+        prep: prep ?? d.prep ?? null,
+        sessions: fbs.length ? d.sessions.map((x) => (fbs.find((f) => f.sessionId === x.id) && !x.deep ? { ...x, deep: fbs.find((f) => f.sessionId === x.id) } : x)) : d.sessions,
+      }));
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 리마인더: 탭이 살아 있고 화면 밖일 때만 시스템 알림 (10분마다 확인 · 하루 1회). 앱이 꺼져 있으면 못 보낸다 — 다음에 열면 무대 말풍선으로.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (!document.hidden) return;
+      setData((d) => {
+        const t = ymd(new Date());
+        const r = reminderDue({ now: new Date(), today: t, on: d.settings.remindOn, hour: d.settings.remindHour, practicedToday: practiceDays(d.sessions).has(t), lastPracticeDate: d.habit.lastPracticeDate, lastRemindDate: d.lastRemindDate ?? null });
+        if (!r.due || !d.sessions.length) return d;
+        const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, banmal: d.settings.banmal, recent: d.recentLines, vars: { ...contextVars({ topic: d.prep?.topic ?? d.settings.researchTopic, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
+        if (!u) return d;
+        void notify(u.bubbles.join(" "));
+        return { ...d, lastRemindDate: t };
+      });
+    }, 600_000);
+    return () => clearInterval(id);
   }, []);
 
   const update = useCallback((fn: (d: AppData) => AppData) => setData((d) => fn(d)), []);

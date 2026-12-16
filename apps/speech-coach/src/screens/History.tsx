@@ -2,9 +2,13 @@ import { useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
+import { sendForFeedback } from "../lib/loopSync.ts";
+import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
   const { data, go, today, update, events, playEvent } = app;
+  const [sendMsg, setSendMsg] = useState<string | null>(null);
+  const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
   const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
   const [month, setMonth] = useState(today.slice(0, 7));
   const first = new Date(month + "-01T00:00:00");
@@ -58,6 +62,56 @@ export default function History({ app }: { app: AppApi }) {
           <Trend label="카메라 쪽 (%)" values={recent.map((r) => r.summary.cameraFacingPct)} band={[60, 100]} />
         </section>
       )}
+
+      <section className="card">
+        <h2>다음날 피드백</h2>
+        <p className="muted small">영상은 이 기기에만 있어요. '피드백 받기' 를 누르면 받아쓰기·지표·질문답과 영상이 이 PC 의 다리 서버로만 가고, 밤에 Codex 가 보고 다음날 여기 들어와요. 지금 Codex 는 영상 화면을 보지 않고 받아쓰기·지표로 판단해요.</p>
+        {sendMsg && <p className="small" role="status">{sendMsg}</p>}
+        <ul className="list">
+          {withMedia.map((r) => (
+            <li key={r.id} className="fb">
+              <div>
+                <b>{r.date}</b> <span className="muted small">{r.video ? `영상 ${(r.video.bytes / 1048576).toFixed(1)} MB` : "영상 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
+                {r.deep ? (
+                  <div className="deep">
+                    {r.deep.content.length > 0 && <p><span className="tag">내용</span> {r.deep.content[0]}</p>}
+                    {r.deep.script.length > 0 && <p><span className="tag">대본</span> {r.deep.script[0]}</p>}
+                    {r.deep.attitude.length > 0 && <p><span className="tag">태도</span> {r.deep.attitude[0]}</p>}
+                    <p className="muted small">{r.deep.engine} · {r.deep.scope}</p>
+                  </div>
+                ) : (
+                  !r.videoSentAt && <p className="muted small">아직 피드백 없음</p>
+                )}
+              </div>
+              <div className="row">
+                {!r.videoSentAt && (
+                  <button
+                    className="btn small"
+                    onClick={() =>
+                      void sendForFeedback(data.settings.bridgeUrl, r, true)
+                        .then((at) => {
+                          update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, videoSentAt: at } : x)) }));
+                          setSendMsg("보냈어요. 오늘 밤 준비 때 피드백이 만들어져요.");
+                        })
+                        .catch(() => setSendMsg("다리 서버에 못 닿았어요. PC 에서 npm run bridge 가 켜져 있는지 확인해 주세요."))
+                    }
+                  >
+                    피드백 받기
+                  </button>
+                )}
+                {r.video && (
+                  <button
+                    className="btn ghost small"
+                    onClick={() => void deleteVideo(r.video!.key).then(() => update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, video: undefined } : x)) })))}
+                  >
+                    영상 지우기
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="plain">
         <h2>연습 목록</h2>
@@ -117,10 +171,10 @@ function Trend({ label, values, band }: { label: string; values: (number | null)
         {label} · 마지막 {fmt(xs[xs.length - 1][1])}
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={label}>
-        <rect x="0" y={y(band[1])} width={W} height={Math.max(2, y(band[0]) - y(band[1]))} fill="#ccfbf1" />
-        <polyline points={xs.map(([i, v]) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="#0f766e" strokeWidth="2" />
+        <rect x="0" y={y(band[1])} width={W} height={Math.max(2, y(band[0]) - y(band[1]))} className="trend-band" />
+        <polyline points={xs.map(([i, v]) => `${x(i)},${y(v)}`).join(" ")} className="trend-line" fill="none" strokeWidth="2.4" />
         {xs.map(([i, v]) => (
-          <circle key={i} cx={x(i)} cy={y(v)} r="3" fill="#0f766e" />
+          <circle key={i} cx={x(i)} cy={y(v)} r="3.4" className="trend-dot" />
         ))}
       </svg>
     </figure>

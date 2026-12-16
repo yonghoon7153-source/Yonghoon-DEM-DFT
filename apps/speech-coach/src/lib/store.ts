@@ -20,6 +20,9 @@ export interface Settings {
   mascotHidden: boolean;
   researchTopic: string; // 맥락 슬롯 {topic} — 비우면 그 대사는 안 나온다
   talkDate: string; // YYYY-MM-DD · {dday}
+  remindOn: boolean; // 용순이 리마인더 (하루 1회 이하)
+  remindHour: number; // 이 시각 이후 (0–23)
+  saveVideo: boolean; // 연습 영상을 기기에 저장 (기본 켬 · 기기 밖으로는 '보내기' 를 눌러야)
   voiceOn: boolean; // 용순이 목소리 (Typecast 기본 '하은' · 다리 서버)
   voiceVolume: number; // 0–1
   voiceBrowserFallback: boolean; // 다리 서버가 안 되면 브라우저 기본 음성
@@ -40,8 +43,11 @@ export const DEFAULT_SETTINGS: Settings = {
   fastTyping: false,
   mascotSize: "m",
   mascotHidden: false,
-  researchTopic: "",
-  talkDate: "",
+  researchTopic: "전고체 건식 양극 DEM·DFT", // 설정에서 바꾸거나 비울 수 있다
+  talkDate: "2026-12-29", // {dday} 기준 발표일
+  saveVideo: true,
+  remindOn: true,
+  remindHour: 20,
   voiceOn: true,
   voiceVolume: 0.8,
   voiceBrowserFallback: true,
@@ -58,9 +64,18 @@ export interface AppData {
   lastGreetDate: string | null;
   flags: Record<string, boolean>;
   eventErrors: string[];
+  prep?: import("./loop.ts").DailyPrep | null;
+  lastRemindDate?: string | null; // 밤 준비 (다리 서버에서 받아 둔 것)
 }
 
 const KEY = "rehearsal-lab/v1";
+
+/** 저장된 설정 + 기본값 · {topic}·{dday} 는 비어 있으면 기본값으로 (예전에 빈 값으로 저장된 기기 마이그레이션) · 비어 있지 않은 값은 그대로 */
+export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
+  const m: Settings = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
+  for (const k of ["researchTopic", "talkDate"] as const) if (typeof m[k] !== "string" || !m[k].trim()) m[k] = DEFAULT_SETTINGS[k];
+  return m;
+}
 
 export function load(): AppData {
   const base: AppData = {
@@ -79,7 +94,7 @@ export function load(): AppData {
     const raw = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (!raw) return base;
     const d = JSON.parse(raw);
-    return { ...base, ...d, settings: { ...DEFAULT_SETTINGS, ...(d.settings ?? {}) }, habit: { ...initialHabit(), ...(d.habit ?? {}) } };
+    return { ...base, ...d, settings: mergeSettings(d.settings), habit: { ...initialHabit(), ...(d.habit ?? {}) } };
   } catch {
     return base;
   }

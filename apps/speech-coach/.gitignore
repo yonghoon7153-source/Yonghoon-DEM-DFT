@@ -5,3 +5,4 @@ public/models/
 bridge/.tmp/
 *.local
 bridge/.cache/
+bridge/.loop/

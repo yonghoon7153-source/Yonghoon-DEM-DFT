@@ -5,7 +5,7 @@
 
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile, mkdir, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,7 @@ const PORT = +(process.env.PORT ?? 8787);
 const TOKEN = process.env.BRIDGE_TOKEN ?? "";
 const SCHEMA = JSON.parse(await readFile(join(here, "review.schema.json"), "utf8"));
 const TIMEOUT = 120_000;
+export const LOOP = process.env.LOOP_DIR ?? join(here, ".loop"); // 밤 준비 · 받은 영상 · 피드백 (gitignore)
 
 export function buildPrompt(b) {
   const p = b.persona ?? {};
@@ -64,7 +65,7 @@ function run(cmd, args, input, cwd) {
   });
 }
 
-async function codexReview(b) {
+export async function codexReview(b) {
   const dir = await mkdtemp(join(tmpdir(), "rehearsal-"));
   try {
     const args = ["exec", "--skip-git-repo-check", "--ephemeral", "-s", "read-only"];
@@ -87,7 +88,7 @@ async function codexReview(b) {
   }
 }
 
-async function claudeReview(b) {
+export async function claudeReview(b) {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic(); // ant auth login 또는 ANTHROPIC_API_KEY
   const model = process.env.CLAUDE_MODEL ?? "claude-opus-5-5";
@@ -141,6 +142,45 @@ const server = http.createServer(async (req, res) => {
       console.error("[bridge] 음성 실패:", e.message);
       return send(res, e.code === "NO_KEY" ? 503 : 502, { error: e.message });
     }
+  }
+  // 매일 루프 — 밤 준비 · 영상 받기 · 다음날 피드백 (만드는 쪽 = tools/nightly.mjs)
+  if (req.url === "/api/prep" && req.method === "GET") {
+    try {
+      return send(res, 200, JSON.parse(await readFile(join(LOOP, "prep.json"), "utf8")));
+    } catch {
+      return send(res, 404, { error: "밤 준비 없음 (nightly 가 아직 안 돌았어요)" });
+    }
+  }
+  if (req.url === "/api/feedback" && req.method === "GET") {
+    const dir = join(LOOP, "feedback");
+    const out = [];
+    for (const f of await readdir(dir).catch(() => [])) if (f.endsWith(".json")) out.push(JSON.parse(await readFile(join(dir, f), "utf8")));
+    return send(res, 200, out);
+  }
+  if (req.url?.startsWith("/api/video?") && req.method === "POST") {
+    // 본문 = 영상 파일 그대로 (없어도 됨) · 메타(받아쓰기·지표·지적·질문답)는 /api/session 으로 따로 · 이 PC 의 bridge/.loop/ 에만 둔다
+    const id = new URL(req.url, "http://x").searchParams.get("id") ?? "";
+    if (!/^s[a-z0-9]+$/.test(id)) return send(res, 400, { error: "id" });
+    const chunks = [];
+    let n = 0;
+    for await (const c of req) {
+      n += c.length;
+      if (n > 700 * 1024 * 1024) return send(res, 413, { error: "너무 큼" });
+      chunks.push(c);
+    }
+    await mkdir(join(LOOP, "videos"), { recursive: true });
+    const ext = String(req.headers["content-type"] ?? "").includes("mp4") ? "mp4" : "webm";
+    if (n) await writeFile(join(LOOP, "videos", `${id}.${ext}`), Buffer.concat(chunks));
+    return send(res, 200, { status: "stored", id, bytes: n });
+  }
+  if (req.url?.startsWith("/api/session?") && req.method === "POST") {
+    const id = new URL(req.url, "http://x").searchParams.get("id") ?? "";
+    if (!/^s[a-z0-9]+$/.test(id)) return send(res, 400, { error: "id" });
+    let raw = "";
+    for await (const c of req) if ((raw += c).length > 4_000_000) return send(res, 413, { error: "너무 큼" });
+    await mkdir(join(LOOP, "videos"), { recursive: true });
+    await writeFile(join(LOOP, "videos", `${id}.json`), JSON.stringify({ id, receivedAt: new Date().toISOString(), ...JSON.parse(raw) }));
+    return send(res, 200, { status: "queued", id });
   }
   if (req.url !== "/api/review" || req.method !== "POST") return send(res, 404, { error: "없음" });
   let raw = "";
