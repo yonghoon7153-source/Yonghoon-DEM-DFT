@@ -18,6 +18,11 @@
 4. 커밋마다 빠른 점검 넷 (check_fingerprint_pins · check_doc_refs --quiet · check_review_findings · --ban-sweep) → pqwtv8 에 바로 push (작업 가지 = 백업 역할) · 게이트 = 212 단계 세 조각 (CHECK_ALL_RANGE=1-148 · 149-162 · 163-212 · 먼저 CHECK_ALL_LIST=1 로 212 확인 · run_in_background + timeout 7200000) · 첫날 한 번 · 복귀 전 마지막 커밋에서 세 조각 실패 0
 5. docs/handoff_to_subsession_20261217.md 를 끝까지 읽는다 — §3 진행 중인 일 (ep04 등록 · W1H v0.7 · 코팅 r3 도구 v2 · 반박 대기) · §4 규칙 · §5 1저자 대기 · §6 마지막 상태
 6. 규칙 = CLAUDE.md (★ 12-16 반박 = Codex 한 창 · agy 토큰 소진) · relay 스킬 · 이 문서 §4. 새 SELF 번호 = 247 부터 (246 = 12-16 본 세션이 씀)
+7. 1저자가 이 메시지와 함께 올리는 W1H v0.7 파일 일곱 (Codex 프롬프트 W1H-V07-RECHECK-1216_prompt.md 하나 + CPU 블록 README_w1h_v07_block.txt · w1h_v07_block_1_prepare.txt … w1h_v07_block_5_collect.txt 여섯) 을 이 가지에 넣는다 (1저자 12-16 "인계할때 이거 저쪽 브랜치에 먹여달라고"):
+   → 리포 밖 새 폴더에 받고 sha256 을 이 문서 §6 의 값과 대조 (하나라도 다르면 넣지 말고 보고)
+   → 공개 리포이므로 주소 · 포트 · 계정 · 노드 이름 · 홈 경로 글자 (리터럴) 가 없는지 grep 으로 한 번 더 확인 ($HOME 변수는 괜찮다)
+   → docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/ 에 바이트 그대로 넣고 그 폴더 README.md 에 한 줄 (무엇 · sha256 · 붙이는 순서 1 → 2 → 3 · 4 = Codex GO 뒤 · 5 = 평가 뒤 · 블록 3 은 잡 상태를 다시 확인) → 빠른 점검 → 커밋 → pqwtv8 push
+   → 블록을 계산 서버에 붙이는 것은 1저자 (서브 세션은 붙인 결과 · Codex 판정 ZIP 을 받아 이어감)
 ```
 
 ## 1. 가지 지도
@@ -76,4 +81,5 @@
 | 코팅 r3 도구 v2 | 반입 끝 · 다음 = 독립 사전 공격 (diff 만 · 보장마다 작은 반례 · 서브 세션이 조수로) → Codex 한 창 요청서 + 프롬프트 → 발사 = r2 HOLD 봉인 뒤 |
 | ep04 | 1저자 등록 대기 (꾸러미 내려받는 중) |
 | W1H CPU 블록 (리포 밖 · 1저자 보관 · 본 세션 컨테이너에만 원본) | README_w1h_v07_block.txt `29762017710a6c77…` · w1h_v07_block_1_prepare.txt `dc55f2dcec22db9a…` · w1h_v07_block_2_check.txt `b7593795366c8385…` · w1h_v07_block_3_submit_cpu.txt `079114cfd986b8f2…` · w1h_v07_block_4_eval_after_go.txt `64c6d1aeb6c9c3c9…` · w1h_v07_block_5_collect.txt `709dcaf149224333…` · 붙이는 순서 1 → 2 → 3 (블록 3 이 잡 상태를 다시 확인 · 412124 끝남 · 보류 잡 취소됨 = 허용 차이) · 4 = Codex GO 뒤 · 5 = 평가 뒤 · 파일을 잃으면 v07 증거 README 와 이 sha256 으로 다시 만든 것을 대조 |
+| W1H Codex 프롬프트 파일 (리포 밖 · 1저자 보관) | W1H-V07-RECHECK-1216_prompt.md `8cd76da571563fa8…` (리뷰 핀 5b0a0ba95) |
 | 원장 | SELF 최댓값 246 (다음 247) |
