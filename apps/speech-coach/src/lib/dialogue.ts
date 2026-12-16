@@ -41,15 +41,24 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
   if (lv === 5 && ctx.banmal === false) lv = 4; // 반말 끄면 4단계 말투
-  let set = null;
-  for (let l = lv; l >= 1 && !set; l--) set = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit] ?? null;
-  if (!set) return null;
   const recent = new Set(ctx.recent ?? []);
-  const options = set.lines.map((t, i) => ({ t, v: set!.voice?.[i] ?? null, key: `${sit}:${lv}:${i}` }));
+  const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
+  const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";
+  // 맥락 슬롯이 비어 있는 줄은 후보에서 뺀다 (없는 기억을 지어내지 않는다) · 다 빠지면 아래 단계 줄로
+  let set: (typeof DIALOGUE)[1][Situation] | null = null;
+  let options: { t: string; v: string | null; key: string }[] = [];
+  for (let l = lv; l >= 1 && !options.length; l--) {
+    const cand = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
+    if (!cand) continue;
+    options = cand.lines
+      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
+      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1])));
+    if (options.length) set = cand;
+  }
+  if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
   const pickFrom = fresh.length ? fresh : options;
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
   const fill = (x: string) => x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ""));
   let text = fill(o.t);
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
@@ -57,6 +66,18 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
   const voice = o.v ? fill(o.v) : bubbles.join(" [[pause 0.35]] ");
   return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice };
+}
+
+/** 맥락 슬롯 값 — 기록·설정에 있는 것만. 없으면 키를 넣지 않는다 (그 줄은 후보에서 빠진다). */
+export function contextVars(o: { topic?: string; talkDate?: string; today: string; lastIssue?: string | null }): Record<string, string | number> {
+  const v: Record<string, string | number> = {};
+  if (o.topic?.trim()) v.topic = o.topic.trim();
+  if (o.lastIssue) v.lastIssue = o.lastIssue;
+  if (o.talkDate) {
+    const d = Math.round((new Date(o.talkDate + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
+    if (d >= 1 && d <= 60) v.dday = d;
+  }
+  return v;
 }
 
 /** 타이핑 표시 시간 (ms) — 글자 수 × 35 · 최소 450 · 최대 1600 */

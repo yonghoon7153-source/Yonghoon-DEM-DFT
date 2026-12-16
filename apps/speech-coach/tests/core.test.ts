@@ -87,3 +87,20 @@ test("이벤트: 더미 형식 통과 · 수동 이벤트는 자동으로 안 �
   const comeback = { ...dummy, id: "evt_test_comeback", trigger: { type: "comeback" as const, params: { minDays: 8 } } };
   assert.equal(pickEvents([comeback], c).show?.id, "evt_test_comeback");
 });
+
+test("맥락 슬롯: 값이 없으면 그 줄은 안 나오고 맥락 없는 줄로 · 있으면 섞여 나온다", () => {
+  for (let i = 0; i < 40; i++) {
+    const u = say("greet_0", { stage: 1, name: "용훈", recent: [] })!;
+    assert.ok(!/\{|undefined|일 남았|지난번엔/.test(u.bubbles.join("")), u.bubbles.join("|"));
+  }
+  const seen = new Set<string>();
+  for (let i = 0; i < 80; i++) seen.add(say("greet_0", { stage: 1, name: "용훈", vars: { lastIssue: "말 속도", dday: 5 } })!.bubbles[0]);
+  assert.ok([...seen].some((b) => b.includes("말 속도")) && [...seen].some((b) => b.includes("5일")));
+  const c = say("critique", { stage: 3, name: "용훈", vars: { title: "말 속도", value: 380, unit: "음절/분", fix: "숨 한 번" } })!;
+  assert.ok(!c.bubbles.join("").includes("{"));
+});
+
+test("보고서 말투 금지", () => {
+  const BAN = ["되었습니다", "달성하셨", "개선되었", "지표가", "기록해 둘게요"];
+  for (const t of Object.values(DIALOGUE)) for (const set of Object.values(t)) for (const l of set!.lines) for (const w of BAN) assert.ok(!l.includes(w), `${w}: ${l}`);
+});

@@ -5,7 +5,7 @@ import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { say, type Utterance } from "../lib/dialogue.ts";
+import { say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, stageFor, temperature, practiceDays } from "../lib/habit.ts";
@@ -32,11 +32,11 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
     const last = [...prev].reverse().find((p) => itemValues(p.summary, p.qa)[id] != null);
     const lv = last ? itemValues(last.summary, last.qa)[id] : null;
     if (v != null && lv != null && (itemScore(id, v) ?? 0) > (itemScore(id, lv) ?? 0)) {
-      const u = say("praise_improved", { ...ctx, vars: { title: title(id), value: fmt(v), before: fmt(lv), unit: unit(id) } });
+      const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), before: fmt(lv), unit: unit(id) } });
       if (u) parts.push(u);
       praised = true;
     } else if (rec.missionMet && v != null) {
-      const u = say("praise_met", { ...ctx, vars: { title: title(id), value: fmt(v), unit: unit(id) } });
+      const u = say("praise_met", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), unit: unit(id) } });
       if (u) parts.push(u);
       praised = true;
     }
@@ -48,7 +48,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   const top = rec.findings.find((f) => f.value !== null && critiqueById(f.id)?.threshold);
   if (top) {
     const c = critiqueById(top.id)!;
-    const u = say("critique", { ...ctx, vars: { title: c.title, value: fmt(top.value), unit: unit(top.id), fix: c.fix[0] } });
+    const u = say("critique", { ...ctx, vars: { ...ctx.vars, title: c.title, value: fmt(top.value), unit: unit(top.id), fix: c.fix[0] } });
     if (u) parts.push(u);
   }
   if (leveled) {
@@ -74,7 +74,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );

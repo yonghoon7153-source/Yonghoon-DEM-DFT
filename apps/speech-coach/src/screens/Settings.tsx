@@ -28,6 +28,14 @@ export default function Settings({ app }: { app: AppApi }) {
           <span>부를 이름</span>
           <input value={s.name} onChange={(e) => set("name", e.target.value.slice(0, 10))} />
         </label>
+        <label className="field">
+          <span>요즘 연구 주제 (용순이가 대화에 섞어요 · 비우면 안 꺼내요)</span>
+          <input value={s.researchTopic} onChange={(e) => set("researchTopic", e.target.value.slice(0, 30))} placeholder="예: Nd 계면 산화" />
+        </label>
+        <label className="field">
+          <span>다음 발표일</span>
+          <input type="date" value={s.talkDate} onChange={(e) => set("talkDate", e.target.value)} />
+        </label>
         <div className="row">
           <label className="field">
             <span>속도 아래 (음절/분)</span>

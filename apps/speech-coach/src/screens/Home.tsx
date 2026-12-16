@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
-import { say, greetSituation, type Utterance } from "../lib/dialogue.ts";
+import { say, greetSituation, contextVars, type Utterance } from "../lib/dialogue.ts";
+import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
 import { addDays, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, STAGES, temperature } from "../lib/habit.ts";
@@ -25,7 +26,7 @@ export default function Home({ app }: { app: AppApi }) {
     const away = daysSinceLast(data.habit, today);
     const firstToday = data.lastGreetDate !== today;
     const sit = data.habit.pendingComeback ? "comeback_intro" : firstToday ? greetSituation(data.sessions.length ? away : null) : "mission_intro";
-    const ctx = { stage: stage.level, temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const ctx = { stage: stage.level, temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
     const a = say(sit, ctx);
     if (firstToday && sit !== "comeback_intro") {
       const b = say("mission_intro", ctx);

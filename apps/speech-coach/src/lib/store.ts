@@ -18,6 +18,8 @@ export interface Settings {
   fastTyping: boolean;
   mascotSize: "s" | "m" | "l";
   mascotHidden: boolean;
+  researchTopic: string; // 맥락 슬롯 {topic} — 비우면 그 대사는 안 나온다
+  talkDate: string; // YYYY-MM-DD · {dday}
   voiceOn: boolean; // 용순이 목소리 (Typecast 기본 '하은' · 다리 서버)
   voiceVolume: number; // 0–1
   voiceBrowserFallback: boolean; // 다리 서버가 안 되면 브라우저 기본 음성
@@ -38,6 +40,8 @@ export const DEFAULT_SETTINGS: Settings = {
   fastTyping: false,
   mascotSize: "m",
   mascotHidden: false,
+  researchTopic: "",
+  talkDate: "",
   voiceOn: true,
   voiceVolume: 0.8,
   voiceBrowserFallback: true,
