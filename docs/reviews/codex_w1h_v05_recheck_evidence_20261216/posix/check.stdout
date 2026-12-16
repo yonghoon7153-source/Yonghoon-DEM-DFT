@@ -1,0 +1,25 @@
+{
+  "status": "CHECK_W1H_OK",
+  "reasons": [],
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "tool_version": "v0.5",
+  "producer_pins_ok": true,
+  "wave1g_tool_sha256": "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a",
+  "producer_sha256": {
+    "suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a"
+  },
+  "wave1h_tool_sha256": "d073bc51acdb5b17e464c8174a4211434d8b2f3a858af58fe60caa8533dc3af5",
+  "plan_sha256": "54b21c27bc3f1f915ea921da15674ae3632e6b987353eaf476380c0dfb52aebc",
+  "n_new_arms": 2,
+  "n_reuse_arms": 2,
+  "window_rule": "own_window_each_arm",
+  "auto_extend_16c": false
+}

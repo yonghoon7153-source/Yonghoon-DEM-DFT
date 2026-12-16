@@ -1,0 +1,28 @@
+v0.5
+seed 101
+absent OK 124 []
+own_window_each_arm OK 124 []
+intersect TECH_ERROR 124 ['recomputed_w1h_window_rule_not_own']
+None TECH_ERROR 124 ['recomputed_w1h_window_rule_not_own']
+top TECH_ERROR 124 ['field_differs:window_box']
+offset15 TECH_ERROR 124 ['offset_differs:ox_dx:offset_15']
+underflow-0 TECH_ERROR 0 ['sealed:raw_number_underflow:c1r_roll.rel_tau2_raw']
+underflow-1 TECH_ERROR 0 ['recomputed:raw_number_underflow:c1r_roll.rel_tau2_raw']
+equal-decimal-vs-float TECH_ERROR 124 ['offset_differs:tau2_bulk_fv:offset_0']
+seed 202
+absent OK 124 []
+own_window_each_arm OK 124 []
+intersect TECH_ERROR 124 ['recomputed_w1h_window_rule_not_own']
+None TECH_ERROR 124 ['recomputed_w1h_window_rule_not_own']
+top TECH_ERROR 124 ['field_differs:window_box']
+offset15 TECH_ERROR 124 ['offset_differs:ox_dx:offset_15']
+underflow-0 TECH_ERROR 0 ['sealed:raw_number_underflow:c1r_roll.rel_tau2_raw']
+underflow-1 TECH_ERROR 0 ['recomputed:raw_number_underflow:c1r_roll.rel_tau2_raw']
+equal-decimal-vs-float TECH_ERROR 124 ['offset_differs:tau2_bulk_fv:offset_0']
+raw 0 None
+raw 0e-400 None
+raw -0.0 None
+raw 1e-400 raw_number_underflow
+raw 0.30 None
+raw 4.5900000000000001 raw_number_not_float64
+numpy 2.5.5 python 3.12.3

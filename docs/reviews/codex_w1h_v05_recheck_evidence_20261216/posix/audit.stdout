@@ -1,0 +1,41 @@
+name-status only outside reviewed code e61f54f08 516f5b264
+M	docs/data/coating_stage3b0_c0_diag_20261215/README.md
+M	scripts/delarrard_3d.py
+M	scripts/nested_cv_sat.py
+M	scripts/porosity_physics_regression.py
+name-status only outside reviewed code 516f5b264 c969bc0b7a827cd9e7a1365291a8457fb2020ead
+ scripts/suyoung_3d_wave1h.py      | 304 ++++++++++++++++++++++++---
+ scripts/test_suyoung_3d_wave1h.py | 420 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 699 insertions(+), 25 deletions(-)
+516f5b264 504dbf178183d1aa0e3d62106455cd817dcf6f9b
+393	0	scripts/test_suyoung_3d_wave1h.py
+504dbf178183d1aa0e3d62106455cd817dcf6f9b 591295b48ed28c002dd1f1b6dededb933f25a119
+279	25	scripts/suyoung_3d_wave1h.py
+33	6	scripts/test_suyoung_3d_wave1h.py
+591295b48ed28c002dd1f1b6dededb933f25a119 c969bc0b7a827cd9e7a1365291a8457fb2020ead
+2	0	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+registration 2	0	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+516f5b264 7979f812668d450f91f5f2a7f501f5d9f11db04851f6d65adda868bf40fdd474 2916b45752b3dc9f3db89ee916a6c7921d249b5aa3aee64ce666e1dfdf209e5f
+504dbf178183d1aa0e3d62106455cd817dcf6f9b 7979f812668d450f91f5f2a7f501f5d9f11db04851f6d65adda868bf40fdd474 c0a63a6be8c12778537087a662352275dbbad4712c68ef7a73e7f92987c65dee
+tests added ['test_55_cli_reads_every_number_from_the_json_source_text', 'test_56_api_reads_every_number_by_its_own_value', 'test_57_output_path_without_a_name_and_a_closed_pipe', 'test_58_argument_parser_does_not_touch_a_closed_console', 'test_59_detail_decimal_text_and_recompute_window_rule'] changed [] removed []
+591295b48ed28c002dd1f1b6dededb933f25a119 d073bc51acdb5b17e464c8174a4211434d8b2f3a858af58fe60caa8533dc3af5 05d3417981dfb21ffb2d72dccf2e413558e45a241ce6cddb36b8ecb05dd55850
+tests added [] changed ['test_56_api_reads_every_number_by_its_own_value', 'test_57_output_path_without_a_name_and_a_closed_pipe'] removed []
+c969bc0b7a827cd9e7a1365291a8457fb2020ead d073bc51acdb5b17e464c8174a4211434d8b2f3a858af58fe60caa8533dc3af5 05d3417981dfb21ffb2d72dccf2e413558e45a241ce6cddb36b8ecb05dd55850
+tests added [] changed [] removed []
+pinned scripts/suyoung_3d_wave1h.py d073bc51acdb5b17e464c8174a4211434d8b2f3a858af58fe60caa8533dc3af5
+pinned scripts/test_suyoung_3d_wave1h.py 05d3417981dfb21ffb2d72dccf2e413558e45a241ce6cddb36b8ecb05dd55850
+pinned scripts/suyoung_3d_wave1g.py 2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a
+pinned scripts/suyoung_3d_am_benchmark.py 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de
+pinned scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+pinned scripts/additives.py e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+identical count.stdout 1727b99dee7ee8f1a31c47461f950f9e99f331c0904937994defb5b13c9a8663
+identical trace.stdout bc7fe78d68437685a33d6e80207f3c86121b074cd89d149a42a19725159e04b6
+identical legacy.stdout 643546713f0bf9380f1f42af19f9c9557ce757e5142de5ee66dbe37cae85ff02
+boundary 51 differing lines [13, 46]
+probe 113 Counter({'mechanical': 70, 'source_row': 30, 'api': 6, 'path': 6, 'pipe': 1})
+mechanical flip,rc Counter({(False, 0): 34, (True, 2): 20, (False, 2): 16})
+source_row rc,scope,identity_calls,detail_rel_present Counter({(2, 'PARTIAL_NPZ_NOT_CHECKED', 2, False): 24, (2, 'FULL', 4, True): 6})
+red ['FAIL: test_57_output_path_without_a_name_and_a_closed_pipe (__main__.TestV05OutputsParserRecords.test_57_output_path_without_a_name_and_a_closed_pipe)', 'FAIL: test_58_argument_parser_does_not_touch_a_closed_console (__main__.TestV05OutputsParserRecords.test_58_argument_parser_does_not_touch_a_closed_console)', 'FAIL: test_59_detail_decimal_text_and_recompute_window_rule (__main__.TestV05OutputsParserRecords.test_59_detail_decimal_text_and_recompute_window_rule)', 'FAIL: test_55_cli_reads_every_number_from_the_json_source_text (__main__.TestV05RawNumbers.test_55_cli_reads_every_number_from_the_json_source_text)', 'FAIL: test_56_api_reads_every_number_by_its_own_value (__main__.TestV05RawNumbers.test_56_api_reads_every_number_by_its_own_value)', 'Ran 64 tests in 23.763s', 'FAILED (failures=5, skipped=2)'] warnings 0
+quick ['Ran 64 tests in 34.040s', 'OK (skipped=2)'] warnings 0
+heavy ['Ran 64 tests in 167.786s', 'OK'] warnings 0
+frozen ['Ran 20 tests in 3.155s', 'OK'] warnings 0

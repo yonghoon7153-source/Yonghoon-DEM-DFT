@@ -1,0 +1,21 @@
+v0.4
+seed 101
+absent OK 124 []
+own_window_each_arm OK 124 []
+intersect OK 124 []
+None OK 124 []
+top TECH_ERROR 124 ['field_differs:window_box']
+offset15 TECH_ERROR 124 ['offset_differs:ox_dx:offset_15']
+underflow-0 OK 124 []
+underflow-1 OK 124 []
+equal-decimal-vs-float TECH_ERROR 124 ['offset_differs:tau2_bulk_fv:offset_0']
+seed 202
+absent OK 124 []
+own_window_each_arm OK 124 []
+intersect OK 124 []
+None OK 124 []
+top TECH_ERROR 124 ['field_differs:window_box']
+offset15 TECH_ERROR 124 ['offset_differs:ox_dx:offset_15']
+underflow-0 OK 124 []
+underflow-1 OK 124 []
+equal-decimal-vs-float TECH_ERROR 124 ['offset_differs:tau2_bulk_fv:offset_0']
