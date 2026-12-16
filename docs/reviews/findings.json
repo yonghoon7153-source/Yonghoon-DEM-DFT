@@ -26066,7 +26066,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "Python 3.14 에서 공식 시험 test_52 실패 — argparse.ArgumentParser() 의 색 검사가 main() try 전에 닫힌 StringIO.isatty() 를 불러 ValueError 탈출 (실제 POSIX 1>&- = rc 2 정상)",
-   "note": "판정문 §W1HV04-P2-03 · 우리 3.11 재현 = 발동 안 함 (py314 False · rc 2) · 서버 Python 3.10 [미확인] · v0.5 FIX-3 · 12-16 고침 = 도구 v0.5 FIX-3 (argparse 색 끔 · 해석기를 main() 보호 안으로 · 3.14 는 흉내 시험으로만 [미확인]) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md) · 12-16 W1H-V05 재확인 = agy 부분 (실제 3.14 HelpFormatter = W1HIA-P201) → v0.6 에서 이어 고침 (claimed_fixed 유지)",
+   "note": "판정문 §W1HV04-P2-03 · 우리 3.11 재현 = 발동 안 함 (py314 False · rc 2) · 서버 Python 3.10 [미확인] · v0.5 FIX-3 · 12-16 고침 = 도구 v0.5 FIX-3 (argparse 색 끔 · 해석기를 main() 보호 안으로 · 3.14 는 흉내 시험으로만 [미확인]) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md) · 12-16 W1H-V05 재확인 = agy 부분 (실제 3.14 HelpFormatter = W1HIA-P201) → v0.6 에서 이어 고침 (claimed_fixed 유지) · 12-16 agy 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/agy_review_w1h_v06_recheck_20261216.md) = 잔여 닫힘 (실제 Python 3.14.10 test_52 통과) → claimed_fixed 유지 (agy 닫힘 · Codex verified 아님) · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md",
    "claimed_fixed_sha": "591295b48",
    "evidence_tests": [
     "scripts/test_suyoung_3d_wave1h.py",
@@ -26501,7 +26501,7 @@
     "scripts/test_suyoung_3d_wave1h.py",
     "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v06_fix_evidence_20261216/README.md"
    ],
-   "note": "대조표 docs/reviews/rebuttal_compare_w1hv05_20261216.md · 12-16 고침 = 도구 v0.6 (시험 먼저 a748e9e70 · 도구 cefa148dd · sha256 074ed2ce… · 등록 A-9 9c0b7bf48) · 닫힘 확인 = 두 창 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/rebuttal_w1h_v06_recheck_request_20261216.md) · 12-16 agy 토큰 소진 (agy 좁은 재확인 없음) · Codex W1H-V06 Q3 = test_52 · 58 · 65 빠른 · 전체 시험 통과 · 실제 Python 3.14 + NumPy 조합 [미확인] → claimed_fixed 유지 · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md"
+   "note": "대조표 docs/reviews/rebuttal_compare_w1hv05_20261216.md · 12-16 고침 = 도구 v0.6 (시험 먼저 a748e9e70 · 도구 cefa148dd · sha256 074ed2ce… · 등록 A-9 9c0b7bf48) · 닫힘 확인 = 두 창 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/rebuttal_w1h_v06_recheck_request_20261216.md) · 12-16 agy 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/agy_review_w1h_v06_recheck_20261216.md · Antigravity · Codex verified 아님) = 닫힘 · 실제 Python 3.14.10 · NumPy 2.5.4 빠른 시험 70 OK (2 skip) · 무거운 70 OK · 1G 20/20 · Codex 같은 회차 Q3 = test_52 · 58 · 65 통과 · 실제 3.14 [미확인] → claimed_fixed 유지 (agy 닫힘) · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md"
   },
   {
    "id": "W1HIA-P301",
@@ -26517,7 +26517,7 @@
     "scripts/test_suyoung_3d_wave1h.py",
     "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v06_fix_evidence_20261216/README.md"
    ],
-   "note": "대조표 docs/reviews/rebuttal_compare_w1hv05_20261216.md · 12-16 고침 = 도구 v0.6 (시험 먼저 a748e9e70 · 도구 cefa148dd · sha256 074ed2ce… · 등록 A-9 9c0b7bf48) · 닫힘 확인 = 두 창 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/rebuttal_w1h_v06_recheck_request_20261216.md) · 12-16 agy 토큰 소진 (agy 좁은 재확인 없음) · Codex W1H-V06 Q3 = test_52 · 58 · 65 빠른 · 전체 시험 통과 · 실제 Python 3.14 + NumPy 조합 [미확인] → claimed_fixed 유지 · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md"
+   "note": "대조표 docs/reviews/rebuttal_compare_w1hv05_20261216.md · 12-16 고침 = 도구 v0.6 (시험 먼저 a748e9e70 · 도구 cefa148dd · sha256 074ed2ce… · 등록 A-9 9c0b7bf48) · 닫힘 확인 = 두 창 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/rebuttal_w1h_v06_recheck_request_20261216.md) · 12-16 agy 좁은 재확인 W1H-V06-RECHECK-1216 (docs/reviews/agy_review_w1h_v06_recheck_20261216.md · Antigravity · Codex verified 아님) = 닫힘 · 깨진 stdout 12/12 rc 2 · 실제 Python 3.14.10 · NumPy 2.5.4 빠른 시험 70 OK (2 skip) · 무거운 70 OK · 1G 20/20 · Codex 같은 회차 Q3 = test_52 · 58 · 65 통과 · 실제 3.14 [미확인] → claimed_fixed 유지 (agy 닫힘) · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md"
   },
   {
    "id": "W1HJC-P101",
@@ -26562,6 +26562,39 @@
    "opened_in": "docs/reviews/codex_review_w1h_v06_recheck_20261216.md",
    "title": "요청서 §3 \"scripts/ 변경 = 도구 · 시험뿐\" 문장이 넓음 (같은 범위에 코팅 파일 추가 셋)",
    "note": "판정문 §H6-P301 · 증거 audit.py (audit.stdout · 우리 재현 바이트 같음) · 고칠 문장 = \"Wave 1H 관련 변경은 도구와 시험뿐이며 잠긴 생산자와 동결 1G 는 동일하다\" · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md"
+  },
+  {
+   "id": "W1HJA-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1HV06-P2-01 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · W1H-V06-RECHECK-1216 · 리뷰 핀 3dcd5d45f · ZIP dcbb42e2 · stable patch-id 131660477bd5 · 반입 2da18d927 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_w1h_v06_recheck_20261216.md",
+   "title": "사용법 오류 (EVAL_W1H --no-such-option · --no-such-option · RUN_TAU2_16) 에서 stderr 파이프만 깨지면 stdout 에 rc 2 고정 JSON 을 쓰고도 rc 120 (버퍼 · 비버퍼 6/6)",
+   "note": "판정문 §W1HV06-P2-01 · 증거 verify_w1h_v06_recheck.py [S3] (우리 재현 바이트 같음) · 같은 뿌리 = W1HJC-P202 (Codex H6-P202 · Codex 는 비버퍼 rc 2) · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md FIX-3"
+  },
+  {
+   "id": "W1HJA-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1HV06-P2-02 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · W1H-V06-RECHECK-1216 · 리뷰 핀 3dcd5d45f · ZIP dcbb42e2 · stable patch-id 131660477bd5 · 반입 2da18d927 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_w1h_v06_recheck_20261216.md",
+   "title": "표준 스트림이 닫힌 경우 — 1>&- (sys.stdout is None) 에서 --help · -h · EVAL_W1H -h · 무인자가 stderr 로 도움말을 쓰고 rc 0 (무인자 1) · 2>&- (sys.stderr is None) 사용법 오류는 stdout 에 usage 와 JSON 이 섞여 json.loads 불가",
+   "note": "판정문 §W1HV06-P2-02 · 증거 verify_w1h_v06_recheck.py [S3] (우리 재현 바이트 같음) · 자리 = 도구 3001 행 stream = file or sys.stderr · Codex 는 보지 않음 · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md FIX-5"
+  },
+  {
+   "id": "W1HJA-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1HV06-P3-01 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · W1H-V06-RECHECK-1216 · 리뷰 핀 3dcd5d45f · ZIP dcbb42e2 · stable patch-id 131660477bd5 · 반입 2da18d927 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_w1h_v06_recheck_20261216.md",
+   "title": "API 로 h1 status = np.array([1, 2]) 를 주면 classify_w1g_arm_completion (도구 2774 행) 에서 잡히지 않은 ValueError (CLI JSON 불가 · 거짓 GO/HOLD 없음)",
+   "note": "판정문 §W1HV06-P3-01 · 같은 뿌리 = W1HJC-P201 (Codex H6-P201 · P2) · 처분 docs/reviews/rebuttal_w1h_v06_disposition_20261216.md FIX-2"
   }
  ]
 }
