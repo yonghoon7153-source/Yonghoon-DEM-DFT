@@ -1,0 +1,38 @@
+(1) R7 phases [('PINCH', 1, 54962), ('DWELL', 54963, 61640), ('RELEASE', 61641, 91964), ('HOLD_FREE', 91965, 105319)]
+    s_last 105318 per-phase [54962, 6678, 30324, 13354] total 105318
+    s_last 105319 per-phase [54962, 6678, 30324, 13355] total 105319
+    s_last 91964 per-phase [54962, 6678, 30324, 0] total 91964
+    s_last 500 per-phase [500, 0, 0, 0] total 500
+(2) sanitize {'nan': None, '+inf': None, '-inf': None, 'none': None}
+    base pass True
+    sum_pos_subproj missing ['NONFINITE_OR_MISSING_sum_pos_subproj']
+    sum_pos_subproj None ['NONFINITE_OR_MISSING_sum_pos_subproj']
+    sum_pos_subproj NaN ['NONFINITE_OR_MISSING_sum_pos_subproj']
+    d_pl_sign_ok False ['INVALID_BOOL_d_pl_sign_ok']
+    d_pl_sign_ok 0 ['INVALID_BOOL_d_pl_sign_ok']
+    d_pl_sign_ok str ['INVALID_BOOL_d_pl_sign_ok']
+    max(nan, 0.0) nan | rel_pair(NaN, 0.0) ZERO_DENOMINATOR
+    gc1(0.5,0.45,0.45) R None ord_ok False | gc1(0,0,0) ZERO_OR_NONFINITE_SCALE
+(3) R9 boundary 531.98723 ms ratio 1.17204 | at 532.0 ms: 1.5x = 35.750858 h
+(3) R6 boundary 356.57989 ms ratio 1.41748 | at 356.6 ms: 1.5x = 35.752016 h
+(3) R3 boundary 643.99065 ms ratio 2.56001 | at 644.0 ms: 1.5x = 35.750519 h
+(4) S9 min P_bar_W 6.5954 %
+(4) S9 min P_dwell 18.2300 %
+(5) R(0.5) 6:4:3 = 1.677518557547885
+(6) 24 dt_CFL/2 0x1.d718e92f96f13p-13 | dt36 x 0.75 0x1.d718e92f96f12p-13
+(6) 48 dt_CFL/2 0x1.d718e92f96f13p-14 | dt36 x 0.375 0x1.d718e92f96f12p-14
+(7) K 3.814697265625e-06 ['3.166717376604927e-17', '3.166717376604927e-17'] limit 3.166725394818511e-17
+(7) K 0.0 ['3.166725397985237e-17', '3.1667253916517857e-17'] limit 3.166725394818511e-17
+(8) s101 y_top0 0.5739483047 depth 0.1339483047
+(8) s202 y_top0 0.5756334926 depth 0.1356334926
+(8) s404 y_top0 0.5735647495 depth 0.1335647495
+(9) S10 s202 d2 1.7657 % ga3.33 True
+     A pairs % ['4.40', '1.34', '0.58'] ladder R 1.879 d2 3.19 % f2 True
+     B pairs % ['4.11', '1.94', '1.13'] ladder R 1.606 d2 2.58 % f2 False
+(10) R2_REF cells 77 non-meta 63 mismatch 0
+     env_host cpus 48 | arm cpus [152]
+     probes observer_consistent True True
+     second event D3 n 2 sum-max 1.591e-23
+     second event D4 n 2 sum-max 1.528e-23
+(11) r2 tightest (a) margin 141377 S3B0R2_C24_MU50_DT24_S202
+(11) C-0 tightest (a) margin 109936 C0D_D4_C48_DT48H_S202

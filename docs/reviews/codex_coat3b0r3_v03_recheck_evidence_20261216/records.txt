@@ -1,0 +1,35 @@
+Python 3.12.3 NumPy 2.5.5
+summary pins 16 D0 primary match True
+r2 receipt digests 7/7, direct fields 77/77, without cells + seed 63/63, ms_per_step included
+probe 36 observer_consistent True errors []
+probe 36 observer_consistent False errors []
+probe 48 observer_consistent True errors []
+probe 48 observer_consistent False errors []
+decision OK_D4_IN pred_d4_h 14.777112424121894
+machine/CPU keys in bench []
+bundle cpu count 48 arms [152, 152, 152, 152, 152, 152, 152, 152]
+D4 seconds 42844.91956209997 hours 11.901366545027768
+D2 PINCH 1 max=ULP-W 4.337933931914785e-22 sum-max 0.0
+D3 PINCH 2 max=ULP-W 4.1108380635486328e-22 sum-max 1.5911003744270335e-23
+D4 PINCH 2 max=ULP-W 5.918003695564006e-22 sum-max 1.5281624687585357e-23
+D6 PINCH 1 max=ULP-W 2.8990270923514706e-22 sum-max 0.0
+verified identities / events 4 6
+R1 steps 52660 0x1.3a109b750f4b7p-12 ULP 0.0 h 1.81437155 ratio 13.1358615007 max_probe_ms 3304.4347549868
+R2 steps 70213 0x1.d718e92f96f13p-13 ULP 1.0 h 4.05105744 ratio 5.8832375690 max_probe_ms 1479.9771369210
+R3 steps 105319 0x1.3a109b750f4b7p-13 ULP 0.0 h 9.30987487 ratio 2.5600057649 max_probe_ms 643.9906527777
+R4 steps 105319 0x1.3a109b750f4b7p-13 ULP 0.0 h 4.04761897 ratio 5.8882354045 max_probe_ms 1481.2343838403
+R5 steps 140425 0x1.d718e92f96f13p-14 ULP 1.0 h 6.90148674 ratio 3.4533621870 max_probe_ms 868.7218597547
+R6 steps 210635 0x1.3a109b750f4b7p-14 ULP 0.0 h 16.81382654 ratio 1.4174841927 max_probe_ms 356.5798886275
+R7 steps 105319 0x1.3a109b750f4b7p-13 ULP 0.0 h 9.30987487 ratio 2.5600057649 max_probe_ms 643.9906527777
+R8 steps 105319 0x1.3a109b750f4b7p-13 ULP 0.0 h 9.30987487 ratio 2.5600057649 max_probe_ms 643.9906527777
+R9 steps 140425 0x1.d718e92f96f13p-14 ULP 1.0 h 20.33496456 ratio 1.1720371219 max_probe_ms 531.9872303686
+first limits if slower together / only 36c 9 6
+s404 summary 4/4. 8e-13 perturbation strict/old False True
+zero vs first positive False
+ID reversal ordered/unordered False True
+S9 P_bar_W best shared positive denominator 0.45977111454757236 worst 0.06595436022466894 exceeds 5% True
+S9 P_dwell best shared positive denominator 0.4160412683577127 worst 0.18230013272393683 exceeds 5% True
+reference prefixes R7 R8 fffdd0ad 8024d054
+R7 reference sum, limit 1.6905358295497317e-22 7.987139943335245e-17
+env included R7 False R8 cpu_model, architecture present [False, False]
+one ULP difference, equal bytes? False energies 0.5 0.5

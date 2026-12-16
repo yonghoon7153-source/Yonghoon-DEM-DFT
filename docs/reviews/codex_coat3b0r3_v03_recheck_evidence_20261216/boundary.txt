@@ -1,0 +1,41 @@
+Q1 synthetic final clocks. Validator = frozen r2.
+exit 105318 clock 105319 steps [54962, 6678, 30324, 13354] errors [] inflate by 1 ['blade_projection_diag_HOLD_FREE_steps_mismatch']
+exit 105319 clock 105319 steps [54962, 6678, 30324, 13355] errors [] inflate by 1 ['blade_projection_diag_HOLD_FREE_steps_mismatch']
+exit 91964 clock 105319 steps [54962, 6678, 30324, 0] errors [] inflate by 1 ['blade_projection_diag_HOLD_FREE_steps_mismatch']
+exit 61641 clock 105319 steps [54962, 6678, 1, 0] errors [] inflate by 1 ['blade_projection_diag_HOLD_FREE_steps_mismatch']
+pre500 clock 499 calls 499 [499, 0, 0, 0]
+post500 clock 500 calls 500 [500, 0, 0, 0]
+preDWELL clock 54962 calls 54962 [54962, 0, 0, 0]
+endDWELL clock 61640 calls 61640 [54962, 6678, 0, 0]
+preRELEASE clock 61640 calls 61640 [54962, 6678, 0, 0]
+six exit then timeout clock 91970 calls 91970 [54962, 6678, 30324, 6]
+all exit then timeout clock 91970 calls 91964 [54962, 6678, 30324, 0]
+Q2-4 static-rule witnesses only, no r3 evaluation
+TIME_LIMIT completion checks excluded ['pinch_dwell_not_completed', 'steps_done:99!=105319', 'sim_time_mismatch:0.014825809424867692', 'tail_window_steps_mismatch:0!=1390']
+DOMAIN_EXIT_PINCH completion checks excluded ['pinch_dwell_not_completed', 'steps_done:99!=105319', 'sim_time_mismatch:0.014825809424867692', 'tail_window_steps_mismatch:0!=1390']
+P_bar_W returned {"P_bar_W": null} kinds before conversion ['nan', 'nan', 'inf', '-inf']
+P_dwell returned {"P_dwell": null} kinds before conversion ['nan', 'nan', 'inf', '-inf']
+sum_pos_blade returned {"sum_pos_blade": null} kinds before conversion ['nan', 'nan', 'inf', '-inf']
+missing vs empty {} {'q': None}
+intermediate min lost before sanitizer 0.0
+derived KE comparison with NaN False
+exception resource covered by except Exception True
+C0 observer synthetic MemoryError errors 1 returned normally
+C0 observer synthetic ArithmeticError errors 1 returned normally
+same-pin options: R1 and R9 starts before environment change [2, 1] if all repeated [3, 2] max allowed 2
+Q5 same-phase swaps. Tuple = (whole,local,Jn,Jt,Kbefore,Kafter,W,w,nodes)
+unit 0x1.0000000000000p-74 Jn 0x1.c61df1bae5643p-69 W 0x1.0000000000000p-74 count/sum/(max,step)/violations (3, '0x1.c000000000000p-72', ('0x1.0000000000000p-72', 3), 0)
+control [1.0, 2.0, 4.0] identity/order/aggregate (True, True, True)
+w only [2.0, 1.0, 4.0] identity/order/aggregate (False, True, True)
+whole rows [2.0, 1.0, 4.0] identity/order/aggregate (True, False, True)
+Kafter+w [2.0, 1.0, 4.0] identity/order/aggregate (True, True, True)
+C0 synthetic positive records: all observer attributes equal
+min vs raw 0.0 0.0 []
+min vs raw 0.0 5e-324 ['min_am_jn_node_invalid']
+min vs raw 1.0 1.0000000000005 []
+min vs raw 1.0 1.000000000002 ['min_am_jn_node_invalid']
+GC (1.01, 1.0, 1.0) R None ord False sat True ga True d2rel 0.0 S10 widths exact/printed True True
+GC (1.03, 1.0, 1.0) R None ord False sat False ga True d2rel 0.0 S10 widths exact/printed True True
+GC (1.10332, 1.03332, 1.0) R 2.1008403361344548 ord True sat False ga True d2rel 0.033320000000000016 S10 widths exact/printed True False
+GC (1.0803253, 1.03, 1.0) R 1.6775099999999954 ord True sat False ga True d2rel 0.030000000000000027 S10 widths exact/printed True True
+S9 pair 1 vs 1.052 0.052 0.0494296577946768 zero ZERO_DENOMINATOR
