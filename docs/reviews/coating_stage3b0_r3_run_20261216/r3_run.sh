@@ -4,7 +4,11 @@
 # Launch = first author only, after the r2 HOLD seal (Q13).  Reads ONLY S3R3_* variables: generic RUN_DIR / OUT_DIR /
 # CODE_ROOT / PY_VENV and other stages' C0D_* left in the shell are ignored (C3R2A-P202).  Every command except check
 # refuses a folder without the exact stage marker; status prints the active paths (C3R2C-P203) and never a gate value.
-# status separates 'left the queue' from a squeue error through the error text and accounting (SELF-241).
+# status separates 'left the queue' from a squeue error through the error text and accounting (SELF-241); an
+# accounting query is recorded only when it succeeds with exactly one known state (tool v2, R3T-P109).
+# Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
+# s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
+# only the job number of a multi-cluster sbatch answer is kept.
 # Never embeds host aliases, host names, addresses, accounts or private home paths.
 # Usage (after the block installed this file and the code bundle was unpacked into the code folder):
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh check
@@ -12,6 +16,7 @@
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed
 #   bash ~/coating_r3_20261216/r3_run.sh status
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <ARM_ID> --confirm-first-author-go --confirm-dft-notified
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun-env --reason <WORD> --confirm-first-author-go --confirm-dft-notified --confirm-env-change
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh bundle            (or bundle-partial)
 
 set -u
@@ -46,7 +51,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab  scripts/coating_mpm_stage3b0_r3.py
+839367a18b3ea136cb7c440ad3766c38511a29b0074d883672712b05546c8268  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -64,6 +69,8 @@ d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/s
 8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08  docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py
 d3bd6cedc796262d6ee365cca4f9ed2395be06b94a62eb4ff159510a667a83df  scripts/coating_mpm_stage3b0_c0_diag.py
 ec23b080cfdfc30c67b8e1953dc7e6e6c5c59df31918ae4d9064befac0aaa6a2  docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json
+fffdd0ad139c762dbd53df94c43cbbc3194ad072bbfdaabfe62b4445bb76a699  docs/data/coating_stage3b0_r2_20261214/return_406840/S3B0R2_C36_MU50_DT36H_S202/arm_receipt.json
+8024d0543fee122924762ed5b93b59bf23c3d5c68fa50ed81e1576f590362ca8  docs/data/coating_stage3b0_c0_diag_20261215/return_412184/C0D_D7_C36_DT36H_S101/diag_receipt.json
 "
 
 is_safe_uint() {
@@ -157,6 +164,24 @@ SHA_LIST
     return 1
 }
 
+clean_job_id() {
+    local jid="${1%%;*}"
+    if printf '%s\n' "$jid" | awk 'NR == 1 { ok = ($0 ~ /^[0-9]+$/ && length($0) <= 12) } NR > 1 { ok = 0 } END { exit (ok ? 0 : 1) }'; then
+        printf '%s' "$jid"
+        return 0
+    fi
+    return 1
+}
+
+known_state() {
+    case "$1" in
+        COMPLETED|FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE|RUNNING|PENDING|REQUEUED|RESIZING|SUSPENDED|COMPLETING|REVOKED|SPECIAL_EXIT)
+            return 0
+            ;;
+    esac
+    return 1
+}
+
 in_arms() {
     local a
     for a in $ARMS; do
@@ -168,6 +193,7 @@ in_arms() {
 }
 
 slurm_checks() {
+    local cpus="$1" workers="$2"
     local fail=0
     if command -v sinfo >/dev/null 2>&1 && command -v squeue >/dev/null 2>&1 && command -v sbatch >/dev/null 2>&1; then
         :
@@ -213,25 +239,38 @@ slurm_checks() {
             { bad = 1; exit }
             END { if (bad || s > 1000000) print "INVALID"; else print s + 0 }
         ')"
-        if is_safe_uint "$used" 1000000 && is_safe_uint "$CPUS" 1000 && is_safe_uint "$SLURM_CPU_CAP" 1000 && is_safe_uint "$SLURM_RESERVE" 1000 && [ "$CPUS" -gt 0 ]; then
-            if [ "$CPUS" -lt "$WORKERS" ]; then
-                echo "  FAIL cpus=${CPUS} < workers=${WORKERS}"
+        if is_safe_uint "$used" 1000000 && is_safe_uint "$cpus" 1000 && is_safe_uint "$workers" 1000 && is_safe_uint "$SLURM_CPU_CAP" 1000 && is_safe_uint "$SLURM_RESERVE" 1000 && [ "$cpus" -gt 0 ]; then
+            if [ "$cpus" -lt "$workers" ]; then
+                echo "  FAIL cpus=${cpus} < workers=${workers}"
                 fail=$((fail + 1))
-            elif [ $((10#$used + 10#$CPUS)) -gt "$SLURM_CPU_CAP" ]; then
-                echo "  FAIL qos ${SLURM_QOS}: used=${used} + req=${CPUS} > cap=${SLURM_CPU_CAP}"
+            elif [ $((10#$used + 10#$cpus)) -gt "$SLURM_CPU_CAP" ]; then
+                echo "  FAIL qos ${SLURM_QOS}: used=${used} + req=${cpus} > cap=${SLURM_CPU_CAP}"
                 fail=$((fail + 1))
-            elif [ $((10#$CPUS + 10#$SLURM_RESERVE)) -gt "$SLURM_CPU_CAP" ]; then
-                echo "  FAIL qos ${SLURM_QOS}: req=${CPUS} + reserved share of the other wave=${SLURM_RESERVE} > cap=${SLURM_CPU_CAP}"
+            elif [ $((10#$cpus + 10#$SLURM_RESERVE)) -gt "$SLURM_CPU_CAP" ]; then
+                echo "  FAIL qos ${SLURM_QOS}: req=${cpus} + reserved share of the other wave=${SLURM_RESERVE} > cap=${SLURM_CPU_CAP}"
                 fail=$((fail + 1))
             else
-                echo "  OK qos ${SLURM_QOS}: used=${used} + req=${CPUS} <= cap=${SLURM_CPU_CAP} (req + reserve ${SLURM_RESERVE} <= cap)"
+                echo "  OK qos ${SLURM_QOS}: used=${used} + req=${cpus} <= cap=${SLURM_CPU_CAP} (req + reserve ${SLURM_RESERVE} <= cap)"
             fi
         else
-            echo "  FAIL invalid numeric cpu values: used=${used} req=${CPUS} cap=${SLURM_CPU_CAP} reserve=${SLURM_RESERVE}"
+            echo "  FAIL invalid numeric cpu values: used=${used} req=${cpus} cap=${SLURM_CPU_CAP} reserve=${SLURM_RESERVE}"
             fail=$((fail + 1))
         fi
     fi
     return "$fail"
+}
+
+driver_check() {
+    local chk_out chk_rc chk_ok
+    chk_out="$("$PY" -I "$DRIVER" --check 2>&1)"
+    chk_rc=$?
+    chk_ok="$("$PY" -I -c 'import json, sys; d=json.loads(sys.stdin.read()); g=d.get("geometry_s404") or {}; print("OK" if d.get("status")=="CHECK_R3_OK" and d.get("physics_result") is False and d.get("n_arms")==9 and g.get("pass") is True else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
+    if [ "$chk_rc" -eq 0 ] && [ "$chk_ok" = "OK" ]; then
+        echo "  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)"
+        return 0
+    fi
+    echo "  FAIL driver --check (rc=${chk_rc})"
+    return 1
 }
 
 do_check() {
@@ -309,20 +348,15 @@ do_check() {
     else
         fail=$((fail + 1))
     fi
-    if slurm_checks; then
+    if slurm_checks "$CPUS" "$WORKERS"; then
         :
     else
         fail=$((fail + 1))
     fi
     if [ "$fail" -eq 0 ]; then
-        local chk_out chk_rc chk_ok
-        chk_out="$("$PY" "$DRIVER" --check 2>&1)"
-        chk_rc=$?
-        chk_ok="$("$PY" -c 'import json, sys; d=json.loads(sys.stdin.read()); g=d.get("geometry_s404") or {}; print("OK" if d.get("status")=="CHECK_R3_OK" and d.get("physics_result") is False and d.get("n_arms")==9 and g.get("pass") is True else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
-        if [ "$chk_rc" -eq 0 ] && [ "$chk_ok" = "OK" ]; then
-            echo "  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)"
+        if driver_check; then
+            :
         else
-            echo "  FAIL driver --check (rc=${chk_rc})"
             fail=$((fail + 1))
         fi
     fi
@@ -344,9 +378,9 @@ do_probe() {
     fi
     echo "=== probe: 36c and 48c contact-active probes (${PROBE_STEPS} steps each, s202, observer included), then the fixed rule ==="
     local db_rc dec
-    "$PY" "$DRIVER" --dry-bench --dry-bench-steps "$PROBE_STEPS" --workers "$WORKERS" --slurm-mem-gb "$SLURM_MEM_GB" --out "$RUN/r3_probe.json"
+    "$PY" -I "$DRIVER" --dry-bench --dry-bench-steps "$PROBE_STEPS" --workers "$WORKERS" --slurm-mem-gb "$SLURM_MEM_GB" --out "$RUN/r3_probe.json"
     db_rc=$?
-    dec="$("$PY" "$DRIVER" --read-probe "$RUN/r3_probe.json" 2>/dev/null | head -n 1)"
+    dec="$("$PY" -I "$DRIVER" --read-probe "$RUN/r3_probe.json" --workers "$WORKERS" --slurm-mem-gb "$SLURM_MEM_GB" --dry-bench-steps "$PROBE_STEPS" 2>/dev/null | head -n 1)"
     case "$dec" in
         LAUNCH_OK|LAUNCH_BLOCKED)
             printf '%s\n' "$dec" > "$RUN/.s3r3_probe_status"
@@ -362,7 +396,11 @@ do_probe() {
 }
 
 write_sbatch() {
-    local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6"
+    local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6" env_reason="${7:-}"
+    local env_arg=""
+    if [ -n "$env_reason" ]; then
+        env_arg=" --env-change-reason ${env_reason}"
+    fi
     printf '#\041/bin/bash\n' > "$sb"
     cat >> "$sb" <<SBATCH_EOF
 #SBATCH --job-name=${jname}
@@ -384,7 +422,7 @@ export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export BLIS_NUM_THREADS=1
 
-"${PY}" "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}
+"${PY}" -I "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}
 SBATCH_EOF
 }
 
@@ -420,7 +458,7 @@ do_start() {
         echo "STOP probe result missing - run probe first (pre-launch rule, section 4-3)"
         return 2
     fi
-    dec="$("$PY" "$DRIVER" --read-probe "$RUN/r3_probe.json" 2>/dev/null | head -n 1)"
+    dec="$("$PY" -I "$DRIVER" --read-probe "$RUN/r3_probe.json" --workers "$WORKERS" --slurm-mem-gb "$SLURM_MEM_GB" --for-launch 2>/dev/null | head -n 1)"
     if [ "$mk" = "$dec" ]; then
         :
     else
@@ -437,9 +475,10 @@ do_start() {
     mkdir -p "$OUT"
     local sb="$RUN/r3_slurm.sbatch"
     write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$JOB_NAME"
-    local jid sb_rc
-    jid="$(sbatch --parsable "$sb")"
+    local jid jid_raw sb_rc
+    jid_raw="$(sbatch --parsable "$sb")"
     sb_rc=$?
+    jid="$(clean_job_id "$jid_raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
         printf '%s\n' "$jid" > "$RUN/jobid.txt"
         printf 'all\n' > "$RUN/launched.txt"
@@ -487,12 +526,11 @@ do_rerun() {
         echo "STOP nothing was launched from this folder"
         return 2
     fi
-    if [ -f "$RUN/rerun_${arm}.jobid" ]; then
-        echo "STOP this arm was already rerun once (attempt limit per pin = 2)"
-        return 2
-    fi
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
+    driver_check || { echo "STOP driver check"; return 2; }
     local chk chk_rc att
-    chk="$("$PY" "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
+    chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
     chk_rc=$?
     case "$chk" in
         RERUN_ALLOWED*) att="$(printf '%s\n' "$chk" | sed 's/.*attempt=//' | tr -cd '0-9')" ;;
@@ -501,21 +539,98 @@ do_rerun() {
             return 2
             ;;
     esac
-    if [ "$att" = "2" ]; then
+    if is_safe_uint "$att" 9 && [ "$att" -ge 2 ]; then
         :
     else
         echo "STOP unexpected attempt number from the evaluator"
         return 2
     fi
-    verify_code_pins || { echo "STOP code pins"; return 2; }
-    local sb="$RUN/r3_rerun_${arm}.sbatch"
+    if [ -f "$RUN/rerun_${arm}_attempt_${att}.jobid" ]; then
+        echo "STOP attempt ${att} of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)"
+        return 2
+    fi
+    local sb="$RUN/r3_rerun_${arm}_attempt_${att}.sbatch"
     write_sbatch "$sb" 1 1 "$arm" "$att" "${JOB_NAME}r"
-    local jid sb_rc
-    jid="$(sbatch --parsable "$sb")"
+    local jid jid_raw sb_rc
+    jid_raw="$(sbatch --parsable "$sb")"
     sb_rc=$?
+    jid="$(clean_job_id "$jid_raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        printf '%s\n' "$jid" > "$RUN/rerun_${arm}.jobid"
-        echo "SUBMITTED_RERUN job_id=${jid} arm=${arm} attempt=${att} (same input, same environment, this arm only)"
+        printf '%s\n' "$jid" > "$RUN/rerun_${arm}_attempt_${att}.jobid"
+        echo "SUBMITTED_RERUN job_id=${jid} arm=${arm} attempt=${att} (this arm only; the evaluator allowed it)"
+        return 0
+    fi
+    echo "STOP sbatch submission failed (rc=${sb_rc})"
+    return 2
+}
+
+do_rerun_env() {
+    local go_flag=0 dft_flag=0 env_flag=0 reason="" clean=""
+    shift || true
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --confirm-first-author-go) go_flag=1 ;;
+            --confirm-dft-notified) dft_flag=1 ;;
+            --confirm-env-change) env_flag=1 ;;
+            --reason)
+                shift
+                reason="${1:-}"
+                ;;
+            *)
+                echo "STOP unknown rerun-env option: $1"
+                return 2
+                ;;
+        esac
+        shift
+    done
+    require_marker || return 2
+    if [ "$go_flag" -ne 1 ] || [ "$dft_flag" -ne 1 ] || [ "$env_flag" -ne 1 ]; then
+        echo "STOP environment-change rerun refused: requires --confirm-first-author-go AND --confirm-dft-notified AND --confirm-env-change"
+        return 2
+    fi
+    require_py || return 2
+    clean="$(printf '%s' "$reason" | tr -cd 'A-Za-z0-9_.-' | cut -c1-80)"
+    if [ -z "$clean" ] || [ "$clean" = "$reason" ]; then
+        :
+    else
+        echo "STOP --reason must be one word of A-Z a-z 0-9 _ . - (at most 80 characters)"
+        return 2
+    fi
+    if [ -z "$clean" ]; then
+        echo "STOP --reason is required (written before any value is opened)"
+        return 2
+    fi
+    if [ -f "$RUN/jobid.txt" ]; then
+        :
+    else
+        echo "STOP nothing was launched from this folder"
+        return 2
+    fi
+    if [ -f "$RUN/rerun_env.jobid" ]; then
+        echo "STOP the nine-arm environment change was already submitted (once)"
+        return 2
+    fi
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
+    driver_check || { echo "STOP driver check"; return 2; }
+    local chk
+    chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" 2>/dev/null | head -n 1)"
+    case "$chk" in
+        ENV_CHANGE_ALLOWED*) : ;;
+        *)
+            echo "STOP evaluator refused the environment change: ${chk}"
+            return 2
+            ;;
+    esac
+    local sb="$RUN/r3_rerun_env.sbatch"
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "${JOB_NAME}e" "$clean"
+    local jid jid_raw sb_rc
+    jid_raw="$(sbatch --parsable "$sb")"
+    sb_rc=$?
+    jid="$(clean_job_id "$jid_raw" || true)"
+    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
+        printf '%s\n' "$jid" > "$RUN/rerun_env.jobid"
+        echo "SUBMITTED_ENV_CHANGE job_id=${jid} arms=9 attempt=2 reason=${clean} (judged by the new runs; first-run receipts kept)"
         return 0
     fi
     echo "STOP sbatch submission failed (rc=${sb_rc})"
@@ -523,7 +638,7 @@ do_rerun() {
 }
 
 job_state() {
-    local jid="$1" q_out q_rc q err acc
+    local jid="$1" q_out q_rc q err acc acc_rc acc_n
     q_out="$(squeue -h -j "$jid" -o '%T' 2>"$RUN/.s3r3_squeue_err")"
     q_rc=$?
     q="$(printf '%s\n' "$q_out" | head -n 1 | tr -cd 'A-Z_')"
@@ -533,10 +648,23 @@ job_state() {
     fi
     err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
     acc=""
+    acc_rc=0
+    acc_n=0
     if command -v sacct >/dev/null 2>&1; then
-        acc="$(sacct -n -X -P -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
+        sacct -n -X -P -j "$jid" -o State > "$RUN/.s3r3_sacct_out" 2>/dev/null
+        acc_rc=$?
+        acc_n="$(awk 'NF' "$RUN/.s3r3_sacct_out" 2>/dev/null | wc -l | tr -d '[:space:]')"
+        acc="$(awk 'NF {print $1; exit}' "$RUN/.s3r3_sacct_out" 2>/dev/null | tr -cd 'A-Z_')"
     fi
-    if [ -n "$acc" ]; then
+    if [ "$acc_rc" -ne 0 ]; then
+        echo "state=ACCOUNTING_QUERY_FAILED_RC_${acc_rc} squeue_error=${err}"
+        return 0
+    fi
+    if [ "${acc_n:-0}" -gt 1 ]; then
+        echo "state=ACCOUNTING_AMBIGUOUS_LINES_${acc_n} squeue_error=${err}"
+        return 0
+    fi
+    if [ -n "$acc" ] && known_state "$acc"; then
         mkdir -p "$OUT"
         printf '%s %s\n' "$jid" "$acc" >> "$OUT/job_accounting.txt.new"
         if [ "$q_rc" -ne 0 ]; then
@@ -544,6 +672,10 @@ job_state() {
         else
             echo "state=LEFT_QUEUE_ACCOUNTING_${acc}"
         fi
+        return 0
+    fi
+    if [ -n "$acc" ]; then
+        echo "state=ACCOUNTING_UNKNOWN_STATE squeue_error=${err}"
         return 0
     fi
     if [ "$q_rc" -ne 0 ]; then
@@ -621,10 +753,10 @@ do_bundle() {
         extra="--partial"
     fi
     if [ -n "$DENYLIST" ]; then
-        "$PY" "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE" --denylist "$DENYLIST"
+        "$PY" -I "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE" --denylist "$DENYLIST"
         return $?
     fi
-    "$PY" "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE"
+    "$PY" -I "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE"
     return $?
 }
 
@@ -634,11 +766,12 @@ case "$cmd" in
     probe) do_probe ;;
     start) do_start "$@" ;;
     rerun) do_rerun "$@" ;;
+    rerun-env) do_rerun_env "$@" ;;
     status) do_status ;;
     bundle) do_bundle "full" ;;
     bundle-partial) do_bundle "partial" ;;
     *)
-        echo "Usage: r3_run.sh <check|probe|start|rerun|status|bundle|bundle-partial>"
+        echo "Usage: r3_run.sh <check|probe|start|rerun|rerun-env|status|bundle|bundle-partial>"
         exit 2
         ;;
 esac

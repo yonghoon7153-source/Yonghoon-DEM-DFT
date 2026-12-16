@@ -19,6 +19,15 @@ What it does
     metadata and a fixed gzip header time.
 Labels on every output: DEVELOPMENT_DATA_ONLY, physics_result False, stage3_go False, three_dimensional_go False,
 posthoc_amendment True - "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정)".  Launch = first author only.
+
+Tool v2 (12-16, two-window recheck COAT3B0R3-TOOL-RECHECK-1216, ledger R3T-P101 ... R3T-P302, plan
+docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md, first author Q1-Q6 as recommended): derived-gap exemptions
+scoped to the cause's window / phase / sub-path, counters and row bookkeeping range-checked, observer frame / extra
+call errors counted, post-loop exceptions attributed by the failing place, run records checked with or without a
+receipt, a repeat FAIL only on complete evidence, attempts / pins / environments checked over the suite (nine-arm
+environment change judged by the new runs), the probe bound to the launch's own values, failed accounting never
+recorded, bundles verified after packing, confirmed-cause cells reported as 'not computable'.  Registration text,
+thresholds, definitions, arms, seeds, dt, steps and the priority order are unchanged.
 """
 from __future__ import annotations
 
@@ -92,9 +101,9 @@ C0_DRIVER_REL = "scripts/coating_mpm_stage3b0_c0_diag.py"
 CORE_FILE_REL = "scripts/coating_mpm_stage3b.py"
 R2_FILE_REL = "scripts/coating_mpm_stage3b_r2.py"
 GEOM_S404_REL = "docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json"
-RECEIPT_SCHEMA = "coating_stage3b0_r3_arm_receipt_v1"
+RECEIPT_SCHEMA = "coating_stage3b0_r3_arm_receipt_v2"
 RUN_RECORD_SCHEMA = "coating_stage3b0_r3_run_record_v1"
-SUMMARY_SCHEMA = "coating_stage3b0_r3_summary_v1"
+SUMMARY_SCHEMA = "coating_stage3b0_r3_summary_v2"
 PROBE_SCHEMA = "coating_stage3b0_r3_probe_v1"
 ARM_PREFIX = "S3B0R3_"
 RECEIPT_NAME = "arm_receipt.json"
@@ -157,6 +166,23 @@ RUN_CAUSES = ("STARTED", "NORMAL", "TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CA
 RESOURCE_CAUSES = ("TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL")
 ACCOUNTING_RESOURCE_STATES = ("TIMEOUT", "CANCELLED", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL", "DEADLINE")
 NEUTRAL_MTIME = calendar.timegm((2026, 12, 16, 0, 0, 0))
+# v2 constants (R3T-P1xx): attempt folder range for --run, the probe steps the launch rule is fixed at, record forms.
+ATTEMPT_MAX = 9
+PROBE_STEPS_REG = 200
+NONFINITE_KINDS = ("nan", "+inf", "-inf")
+NONFINITE_REASONS = ("NONFINITE_AT_RETURN", "NONFINITE_STEP_VALUE", "NONFINITE_OBSERVER")
+EXTRA_FAIL_CAP = 1000
+COUNTER_CAP = 10 ** 12
+ENV_KEY_FIELDS = ("python_version", "numpy_version", "blas_name", "blas_version", "blas_core", "cpu_model")
+SOFTWARE_KEY_FIELDS = ("python_version", "numpy_version", "blas_name", "blas_version")
+RUN_RECORD_KEYS = ("schema", "label", "physics_result", "arm_id", "attempt", "input_pin", "cause", "exception", "env_key",
+                   "job_id", "env_change_reason")
+PINCH_DERIVED_LOADS = ("P_bar_W", "P_bar_W_half", "P_bar_W_double", "I_pinch")
+DWELL_DERIVED_FIELDS = ("P_dwell", "dwell_second_half_diag")
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+_JOB_ID_RE = re.compile(r"^[0-9]{1,12}$")
+_REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")
+_SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\w{1,80})$")
 
 # Registration section 4-1 (dt = dt_CFL(c) x nu; nu is a power of two, so the product is exact).
 ARMS: tuple[dict[str, Any], ...] = (
@@ -181,7 +207,26 @@ FROZEN_PINS: dict[str, str] = {
     C0_DRIVER_REL: "d3bd6cedc796262d6ee365cca4f9ed2395be06b94a62eb4ff159510a667a83df",
     GEOM_S404_REL: "ec23b080cfdfc30c67b8e1953dc7e6e6c5c59df31918ae4d9064befac0aaa6a2",
 }
-LOCKED_CORE_FILES = frozenset(rel for rel in c0d.FROZEN_PINS if rel.endswith(".py"))
+# 'Locked core' (registration section 6-4 exception attribution, first author Q4 12-16 = the 15 frozen runtime modules:
+# the registration's four 3A / 3B / pilot / r2 + the frozen modules they import), written out (R3T-P203); cmd_check
+# confirms it equals the Python files of C-0's frozen pins.
+LOCKED_CORE_FILES = frozenset({
+    "scripts/coating_mpm_stage3a.py",
+    "scripts/coating_mpm_stage3b.py",
+    "scripts/coating_mpm_impact_pilot.py",
+    "scripts/coating_mpm_stage3b_r2.py",
+    "scripts/coating_mpm_cluster_pilot.py",
+    "scripts/coating_mpm_cluster_stage2b.py",
+    "scripts/coating_mpm_cluster_stage2c.py",
+    "scripts/suyoung_u6_first_dev.py",
+    "scripts/dem_suyoung_sf2d_dev.py",
+    "scripts/suyoung_multicontact_dev.py",
+    "scripts/suyoung_u6b_dev.py",
+    "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py",
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py",
+})
 R2_POSTLOOP_FIELD_LINES = {593: "u_el_release_start_per_disk", 594: "L_c_theta_total", 611: "L_c_jn_per_disk", 612: "L_c_jn_total"}
 
 # Replay references (section 6-4): read by sha256 pin only, never a gate input.
@@ -269,12 +314,15 @@ _FAIL_L_IF_FINITE = "FAIL_L_IF_FINITE"
 _C_NONZERO = "C_NONZERO"
 _KE_FLAG = "KE_FLAG"
 # Frozen r2 receipt-verifier codes -> (fields read, class).  Anything else = TECH-tool ("표에 없는 사유").
+# v2 (R3T-P101, agy P1-04c / d): fields are SUB-PATHS (adhesion.enabled, blade_projection_diag.<phase>, ...), so a
+# non-finite value at one sub-path never excuses a code that reads a different sub-path of the same top-level key.
+# '{g}' in a field is replaced by the code's first group.
 R2_CODE_TABLE: tuple[tuple[re.Pattern[str], tuple[str, ...] | None, str], ...] = tuple(
     (re.compile(p), f, c) for p, f, c in (
         (r"^(I_pinch|P_bar_W|P_bar_W_half|P_bar_W_double|P_dwell)_missing_or_invalid$", None, _C_NONZERO),
         (r"^min_j_bn_invalid$", ("min_j_bn",), _FAIL_L_IF_FINITE),
         (r"^min_am_jn_node_invalid$", ("min_am_jn_node", "min_am_jn_node_raw"), _FAIL_L_IF_FINITE),
-        (r"^cum_D_coh_nonzero_on_wad0$", ("adhesion", "ledger_summary"), _FAIL_L),
+        (r"^cum_D_coh_nonzero_on_wad0$", ("adhesion.cum_D_coh", "ledger_summary.cum_D_coh"), _FAIL_L),
         (r"^ke_release_start_sum_consistent_not_true$", ("ke_release_start_sum_consistent",), _KE_FLAG),
         (r"^arm_id:", ("arm_id",), _TOOL),
         (r"^registration:", ("registration",), _TOOL),
@@ -301,32 +349,41 @@ R2_CODE_TABLE: tuple[tuple[re.Pattern[str], tuple[str, ...] | None, str], ...] =
         (r"^contact_mode_invalid$", ("contact_mode",), _TOOL),
         (r"^dt_nominal_mismatch_or_nonfinite$", ("dt_nominal",), _TOOL),
         (r"^dt_eff_mismatch_or_nonfinite$", ("dt_eff",), _TOOL),
-        (r"^adhesion_enabled_mismatch:", ("adhesion",), _TOOL),
-        (r"^n_sub:", ("adhesion",), _TOOL),
-        (r"^T_coh_over_dt_eff_lt_20$", ("adhesion",), _TOOL),
-        (r"^adhesion_cum_D_coh_missing_or_invalid$", ("adhesion",), _TOOL),
-        (r"^cum_D_coh_adhesion_ledger_mismatch$", ("adhesion", "ledger_summary"), _TOOL),
-        (r"^adhesion_\w+$", ("adhesion",), _TOOL),
+        (r"^adhesion_enabled_mismatch:", ("adhesion.enabled",), _TOOL),
+        (r"^n_sub:", ("adhesion.n_sub",), _TOOL),
+        (r"^T_coh_over_dt_eff_lt_20$", ("adhesion.T_coh_over_dt_eff",), _TOOL),
+        (r"^adhesion_cum_D_coh_missing_or_invalid$", ("adhesion.cum_D_coh",), _TOOL),
+        (r"^cum_D_coh_adhesion_ledger_mismatch$", ("adhesion.cum_D_coh", "ledger_summary.cum_D_coh"), _TOOL),
+        (r"^adhesion_(w_ad|w_star)_mismatch$", ("adhesion.{g}",), _TOOL),
+        (r"^adhesion_(cum_D_coh_per_disk)_(invalid|nonzero_on_wad0)$", ("adhesion.{g}",), _TOOL),
+        (r"^adhesion_(active_coh_particles_max|ruptured_particles_end|max_E_coh|cum_e_coh_exit)_invalid$", ("adhesion.{g}",), _TOOL),
+        (r"^adhesion_\w+$", (), _TOOL),   # fallback: an unlisted adhesion code is never excused (agy P1-04d)
         (r"^bar_theta_react_total_deg_missing$", ("bar_theta_react_total_deg",), _TOOL),
-        (r"^bar_theta_\w+_out_of_range$", ("bar_theta_react_total_deg",), _TOOL),
+        (r"^bar_theta_(\w+)_out_of_range$", ("bar_theta_react_total_deg.{g}",), _TOOL),
         (r"^3cat_count_or_labels_invalid$", ("n_attached", "n_separated", "n_domain_exit", "per_disk_categories"), _TOOL),
         (r"^status_all_exited_mismatch$", ("status", "n_domain_exit"), _TOOL),
         (r"^exited_disks_keys_mismatch$", ("exited_disks", "per_disk_categories"), _TOOL),
-        (r"^exited_disk_\d+_", ("exited_disks",), _TOOL),
-        (r"^cum_E_exit_sum_mismatch$", ("ledger_summary", "exited_disks"), _TOOL),
-        (r"^per_disk_separation_", ("per_disk_separation", "exited_disks"), _TOOL),
+        (r"^exited_disk_(\w+?)_(not_dict|id_mismatch|com_v_invalid|phase_invalid|step_out_of_phase_bounds|time_mismatch_for_step"
+         r"|nonfinite_energy|negative_energy|apic_sum_mismatch|delta_e_mismatch)$", ("exited_disks.{g}",), _TOOL),
+        (r"^exited_disk_\d+_", (), _TOOL),
+        (r"^cum_E_exit_sum_mismatch$", ("ledger_summary.cum_E_exit", "exited_disks"), _TOOL),
+        (r"^per_disk_separation_(\d+)_", ("per_disk_separation[{g}]", "exited_disks"), _TOOL),
+        (r"^per_disk_separation_", (), _TOOL),
         (r"^n_unobserved_missing_or_nonzero$", ("n_unobserved",), _TOOL),
         (r"^tail_active_coh_nonzero_on_wad0$", ("per_disk_tail_active_coh_max",), _TOOL),
-        (r"^tail_classifier_mismatch_disk_", ("per_disk_tail_am_jn_max", "per_disk_tail_active_coh_max", "per_disk_categories"), _TOOL),
+        (r"^tail_classifier_mismatch_disk_(\d+)", ("per_disk_tail_am_jn_max[{g}]", "per_disk_tail_active_coh_max[{g}]",
+                                                    "per_disk_categories[{g}]"), _TOOL),
         (r"^L_c_theta_total_invalid$", ("L_c_theta_total",), _TOOL),
         (r"^theta_react_dwell_end_deg_(missing|eps_invalid)$", ("theta_react_dwell_end_deg",), _TOOL),
         (r"^L_c_theta_total_mismatch_theta_dwell_end$", ("L_c_theta_total", "theta_react_dwell_end_deg"), _TOOL),
         (r"^ke_release_start_cluster_invalid$", ("ke_release_start_cluster",), _TOOL),
         (r"^e_tot_release_start_cluster_invalid$", ("e_tot_release_start_cluster",), _TOOL),
         (r"^ke_per_disk_sum_mismatch_cluster_ke$", KE_FLAG_OPERANDS, _TOOL),
-        (r"^L_c_jn_per_disk_raw_mismatch_disk_", ("L_c_jn_per_disk", "L_c_jn_per_disk_raw"), _TOOL),
-        (r"^(n_dir_gt_n_pos|n_pos_n_dir_zero_contradiction|raw_nonzero_with_zero_nodes|corrected_nonzero_with_lt2_dirs|corrected_nonpos_with_ge2_dirs)_disk_",
-         ("n_pos_am_nodes_dwell_end_per_disk", "n_distinct_am_dir_dwell_end_per_disk", "L_c_jn_per_disk_raw", "L_c_jn_corrected_per_disk"), _TOOL),
+        (r"^L_c_jn_per_disk_raw_mismatch_disk_(\d+)$", ("L_c_jn_per_disk[{g}]", "L_c_jn_per_disk_raw[{g}]"), _TOOL),
+        (r"^(?:n_dir_gt_n_pos|n_pos_n_dir_zero_contradiction|raw_nonzero_with_zero_nodes|corrected_nonzero_with_lt2_dirs"
+         r"|corrected_nonpos_with_ge2_dirs)_disk_(\d+)",
+         ("n_pos_am_nodes_dwell_end_per_disk[{g}]", "n_distinct_am_dir_dwell_end_per_disk[{g}]", "L_c_jn_per_disk_raw[{g}]",
+          "L_c_jn_corrected_per_disk[{g}]"), _TOOL),
         (r"^L_c_jn_total_(raw_)?mismatch$", ("L_c_jn_total", "L_c_jn_total_raw", "L_c_jn_per_disk_raw", "L_c_jn_per_disk"), _TOOL),
         (r"^L_c_jn_corrected_total_mismatch$", ("L_c_jn_corrected_total", "L_c_jn_corrected_per_disk"), _TOOL),
         (r"^pinched_subset_recompute_failed$", _PINCH_FIELDS, _TOOL),
@@ -341,12 +398,19 @@ R2_CODE_TABLE: tuple[tuple[re.Pattern[str], tuple[str, ...] | None, str], ...] =
         (r"^(\w+)_sum_(nonfinite|overflow)$", None, _TOOL),
         (r"^(\w+)_invalid_len$", None, _TOOL),
         (r"^(\w+)_invalid_entry$", None, _TOOL),
-        (r"^blade_projection_diag", ("blade_projection_diag",), _TOOL),
-        (r"^dwell_second_half_diag_", ("dwell_second_half_diag", "blade_projection_diag", "P_dwell"), _TOOL),
-        (r"^P_dwell_", ("P_dwell", "blade_projection_diag", "dwell_second_half_diag"), _TOOL),
-        (r"^I_pinch_", ("I_pinch", "blade_projection_diag"), _TOOL),
+        (r"^blade_projection_diag_missing$", ("blade_projection_diag",), _TOOL),
+        (r"^blade_projection_diag_(PINCH|DWELL|RELEASE|HOLD_FREE)_", ("blade_projection_diag.{g}",), _TOOL),
+        (r"^blade_projection_diag_hold_free_", ("blade_projection_diag.HOLD_FREE", "blade_projection_diag.n_hold_free_jbn_pos",
+                                                "blade_projection_diag.max_hold_free_jbn"), _TOOL),
+        (r"^blade_projection_diag", (), _TOOL),
+        (r"^dwell_second_half_diag_", ("dwell_second_half_diag", "blade_projection_diag.DWELL", "P_dwell"), _TOOL),
+        (r"^P_dwell_mismatch_dwell_second_half_jbn_sum$", ("P_dwell", "dwell_second_half_diag", "blade_projection_diag.DWELL"), _TOOL),
+        (r"^P_dwell_", ("P_dwell", "blade_projection_diag.DWELL"), _TOOL),
+        (r"^I_pinch_", ("I_pinch", "blade_projection_diag.PINCH"), _TOOL),
         (r"^P_bar_W_inconsistent_with_", ("P_bar_W", "P_bar_W_half", "P_bar_W_double"), _TOOL),
-        (r"^(P_bar_W|P_bar_W_half|P_bar_W_double)_", ("P_bar_W", "P_bar_W_half", "P_bar_W_double", "blade_projection_diag"), _TOOL),
+        (r"^(P_bar_W_half|P_bar_W_double|P_bar_W)_(?:nonzero_with_zero_pinch_blade_impulse|exceeds_blade_impulse_upper_bound"
+         r"|mismatch_single_pinch_impulse)$", ("{g}", "blade_projection_diag.PINCH"), _TOOL),
+        (r"^(P_bar_W|P_bar_W_half|P_bar_W_double)_", ("P_bar_W", "P_bar_W_half", "P_bar_W_double", "blade_projection_diag.PINCH"), _TOOL),
     )
 )
 
@@ -375,6 +439,54 @@ def _int(v: Any) -> int | None:
 
 def _is_num(v: Any) -> bool:
     return isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, bool)
+
+
+def _is_hex64(v: Any) -> bool:
+    return isinstance(v, str) and bool(_HEX64_RE.match(v))
+
+
+def _counter(v: Any, hi: int | None = None) -> int | None:
+    """A recorded counter: a native int (not bool), 0 <= v <= hi (R3T-P102).  None = invalid."""
+    if type(v) is not int or v < 0 or v > COUNTER_CAP:
+        return None
+    if hi is not None and v > hi:
+        return None
+    return v
+
+
+def _path_hits(field: str, paths: Any) -> bool:
+    """True when a recorded path is `field` itself or below it (field.x, field[i])."""
+    f = str(field)
+    return any(p == f or p.startswith(f + ".") or p.startswith(f + "[") for p in paths)
+
+
+def _jdump(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False, default=str)
+
+
+def env_key_wellformed(k: Any) -> bool:
+    """The six key fields present (values may be null: an incomplete key is a record state, not a defect)."""
+    return isinstance(k, dict) and set(k) == set(ENV_KEY_FIELDS)
+
+
+def software_key(k: Any) -> tuple[Any, ...] | None:
+    """Software part of the environment key (Python · NumPy · BLAS name · version) - the environment-change axis."""
+    if not isinstance(k, dict):
+        return None
+    out = []
+    for f in SOFTWARE_KEY_FIELDS:
+        v = k.get(f)
+        out.append(tuple(v) if isinstance(v, list) else v)
+    return tuple(out)
+
+
+def software_key_complete(sk: Any) -> bool:
+    return isinstance(sk, tuple) and all(v not in (None, "", ()) for v in sk)
+
+
+def dwell_window_first_step(n_dwell: int) -> int:
+    """First DWELL phase step inside the second-half mean (observer dwell_ps[n // 2:] = frozen r2 second half)."""
+    return int(n_dwell) // 2 + 1
 
 
 def _bit_eq(a: Any, b: Any) -> bool:
@@ -754,6 +866,19 @@ def la_b_ratio(w_blade: Any, w_b: Any, e_scale: Any) -> float:
     return (max(w, 0.0) / max(abs(float(w_b)), float(e_scale))) / LA_B_REL
 
 
+def la_b_status(obs: Any) -> tuple[str, int | None]:
+    """L-A (b) from the recorded counter (R3T-P102): ('OK' | 'FAIL' | 'INVALID', n_viol_b).
+
+    n_viol_b must be a native int, 0 <= n <= the real projection calls (an impossible count is a record defect).
+    The classifier and judge_la use this one function, so the judgment and the report-only (b) never differ."""
+    o = obs if isinstance(obs, dict) else {}
+    calls = _counter(o.get("real_projection_calls"))
+    n = _counter(o.get("n_viol_b"), calls)
+    if n is None:
+        return "INVALID", None
+    return ("FAIL" if n > 0 else "OK"), n
+
+
 _LA_A_KEYS = ("sum_pos_se_se", "sum_pos_st1", "sum_pos_blade", "sum_pos_st2")
 
 
@@ -834,6 +959,8 @@ class R3Observer:
         self.ke_status = "NOT_REACHED"
         self.test_hook = test_hook
         self.injection_log: dict[str, Any] = {}
+        self.extra_failures: list[dict[str, Any]] = []
+        self.extra_failures_dropped = 0
 
     def locate(self, k: int) -> tuple[int | None, int | None]:
         start = 0
@@ -843,15 +970,28 @@ class R3Observer:
             start += n
         return None, None
 
-    def _extra(self, fn: Any) -> Any:
+    def _extra_failed(self, which: str, step: int, kind: str) -> None:
+        try:
+            idx, s_ph = self.locate(step)
+            if len(self.extra_failures) < EXTRA_FAIL_CAP:
+                self.extra_failures.append({"step": int(step), "phase": self.phases[idx][0] if idx is not None else None,
+                                            "phase_step": s_ph, "which": which, "type": kind})
+            else:
+                self.extra_failures_dropped += 1
+        except Exception:  # noqa: BLE001 - a record helper never breaks the core (the counters already counted it)
+            return
+
+    def _extra(self, fn: Any, which: str = "other", step: int = 0) -> Any:
         self.extra_calls += 1
         try:
             return fn()
         except MemoryError:
             self.memory_errors += 1
+            self._extra_failed(which, step, "MemoryError")
             return None
-        except Exception:  # noqa: BLE001 - the observer must never break the core
+        except Exception as exc:  # noqa: BLE001 - the observer must never break the core
             self.internal_errors += 1
+            self._extra_failed(which, step, type(exc).__name__)
             return None
 
     def wrap(self, real: Any) -> Any:
@@ -859,14 +999,14 @@ class R3Observer:
 
         def _r3_blade_observer(xy: Any, mass: Any, gv: Any, y_b: Any, vxb: Any, vyb: Any, dt_ph: Any, g_in: Any,
                                *args: Any, **kwargs: Any) -> Any:
-            k_before = obs._extra(lambda: cm.grid_ke(mass, gv))
+            k_before = obs._extra(lambda: cm.grid_ke(mass, gv), "before", obs.real_calls + 1)
             ret = real(xy, mass, gv, y_b, vxb, vyb, dt_ph, g_in, *args, **kwargs)
             obs.real_calls += 1
             if obs.test_hook is not None:
                 idx, s_ph = obs.locate(obs.real_calls)
                 obs.test_hook(obs, call=obs.real_calls, mass=mass, gv=gv, k_before=k_before, ret=ret, vxb=vxb, vyb=vyb,
                               dt_ph=dt_ph, phase=obs.phases[idx][0] if idx is not None else None, phase_step=s_ph)
-            k_after = obs._extra(lambda: cm.grid_ke(mass, gv))
+            k_after = obs._extra(lambda: cm.grid_ke(mass, gv), "after", obs.real_calls)
             try:
                 obs.on_step(ret, k_before, k_after, mass, vxb, vyb, dt_ph)
             except MemoryError:
@@ -1006,7 +1146,13 @@ class R3Observer:
             den = kp + el
             self.ke_ratio = (kp / den) if den > 0.0 else None
             self.ke_status = "OK"
+        except MemoryError:
+            # v2 (R3T-P103): a frame-read failure is an observation failure with its own class (MemoryError =
+            # TECH-resource, anything else = observer internal error = TECH-tool), not a silent status string.
+            self.memory_errors += 1
+            self.ke_status = "READ_ERROR:MemoryError"
         except Exception as exc:  # noqa: BLE001
+            self.internal_errors += 1
             self.ke_status = f"READ_ERROR:{type(exc).__name__}"
         finally:
             del core
@@ -1026,7 +1172,7 @@ class R3Observer:
         else:
             w_full, w_half, w_dbl, i_pinch = {}, {}, {}, 0.0
         n_dw, dt_dw = self._phase_n("DWELL")
-        sub = self.dwell_ps[n_dw // 2:] if n_dw is not None else []
+        sub = self.dwell_ps[dwell_window_first_step(n_dw) - 1:] if n_dw is not None else []
         p_dwell = float(np.mean(sub)) if sub else None
         n_pi, dt_pi = self._phase_n("PINCH")
         calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}
@@ -1066,6 +1212,8 @@ class R3Observer:
             "ke_over_e_tot_dwell_last_step_start": self.ke_ratio,
             "ke_status": self.ke_status,
             "injection_log": dict(self.injection_log),
+            "extra_call_failures": list(self.extra_failures),
+            "extra_call_failures_dropped": self.extra_failures_dropped,
             "notes": {
                 "b": "(b) = 같은 날 투영 호출 안 직접 비교 max(w, 0) > 1e-12 · max(|W_b|, E_scale) 의 횟수 n_viol_b · ratio_max_b 는 기록 보조",
                 "rows": "w_blade > 0 걸음마다 한 줄 (같은 호출 값) · 줄 수 상한 POS_ROW_CAP · 넘치면 positive_rows_dropped",
@@ -1215,6 +1363,54 @@ class CoreTracker:
         return _r3_core_tracker
 
 
+_PINCH_PER_DISK_ARGS = ("n_dir_per_disk", "lc_corr_per_disk", "u_el_per_disk", "ke_per_disk")
+_PER_DISK_MSG = re.compile(r"^invalid per-disk input at disk ([0-6])$")
+_LATTICE_MSG = (re.compile(r"^non-finite (xy|jn)$"), re.compile(r"^(xy|jn) contains non-real or non-finite entry"))
+
+
+def postloop_derived(first_module: Any, first_line: Any, first_function: Any, message: Any, timing: Any,
+                     postloop: Any, core_records: Any) -> bool:
+    """Is a post-loop exception derived from a non-finite value at the FAILING place? (R3T-P104, Codex T104)
+
+    Two frozen r2 forms only (table; anything else = not derived = TECH-tool):
+      * r2 L593 / L594 / L611 / L612 float(...) of a field the core returned as non-finite (pre-sanitize record).
+      * the recorded helper call that raised, at the raise site the frozen message names: r2 L347 'invalid per-disk
+        input at disk d' -> one of that call's four per-disk inputs is non-finite AT disk d; r2 L215 / L187 / L204
+        'non-finite <xy|jn>' -> that input is non-finite; 'invalid lc_theta_total or w_ad' -> one of the two is.
+    Co-existing non-finite values elsewhere (another disk, another input) are not a cause."""
+    if timing != "POST_LOOP":
+        return False
+    line = _int(first_line)
+    if first_module == R2_FILE_REL and line in R2_POSTLOOP_FIELD_LINES:
+        field = R2_POSTLOOP_FIELD_LINES[int(line)]
+        return any(isinstance(r, dict) and _top(r.get("path", "")) == field and r.get("site") in ("core_return", "r2_return")
+                   for r in core_records or [])
+    if first_module != R2_FILE_REL:
+        return False
+    raised = [e for e in (postloop or []) if isinstance(e, dict) and e.get("raised") is not None]
+    if not raised:
+        return False
+    ent = raised[-1]
+    nfl = [x for x in (ent.get("nonfinite") or []) if isinstance(x, dict)]
+    msg = str(message or "")
+    if ent.get("fn") == "compute_pinched_subset_and_lambdas" and first_function == "compute_pinched_subset_and_lambdas":
+        m = _PER_DISK_MSG.match(msg)
+        if m:
+            d = int(m.group(1))
+            return any(x.get("field") in _PINCH_PER_DISK_ARGS and _int(x.get("index")) == d for x in nfl)
+        if msg == "invalid lc_theta_total or w_ad":
+            return any(x.get("field") in ("lc_theta_total", "w_ad") for x in nfl)
+        return False
+    if ent.get("fn") == "compute_lc_jn_corrected_lattice" and first_function in ("_validate_strict_real_array",
+                                                                               "compute_lc_jn_corrected_lattice"):
+        for rx in _LATTICE_MSG:
+            m = rx.match(msg)
+            if m:
+                return any(x.get("field") == m.group(1) for x in nfl)
+        return False
+    return False
+
+
 def attribute_exception(exc: BaseException, *, core_returned: bool, lock_cause: dict[str, Any] | None = None,
                         postloop: list[dict[str, Any]] | None = None,
                         core_records: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -1256,16 +1452,9 @@ def attribute_exception(exc: BaseException, *, core_returned: bool, lock_cause: 
         "python_cause_type": type(cause).__name__ if cause is not None else None,
         "wrapped_cause": lock_cause,
     }
-    derived = False
-    if timing == "POST_LOOP":
-        for ent in postloop or []:
-            if ent.get("raised") is not None and ent.get("nonfinite"):
-                derived = True
-        if first["first_repo_module"] == R2_FILE_REL and first["first_repo_line"] in R2_POSTLOOP_FIELD_LINES:
-            field = R2_POSTLOOP_FIELD_LINES[int(first["first_repo_line"])]
-            if any(_top(r.get("path", "")) == field and r.get("site") in ("core_return", "r2_return") for r in core_records or []):
-                derived = True
-    rec["derived_from_nonfinite"] = derived
+    rec["derived_from_nonfinite"] = postloop_derived(first["first_repo_module"], first["first_repo_line"],
+                                                     first["first_repo_function"], rec["message"], timing, postloop,
+                                                     core_records)
     return rec
 
 
@@ -1521,9 +1710,25 @@ def _blade_diag_match(per_phase: Any, bd: Any) -> bool:
     return True
 
 
+def step_record_scope(receipt: Any) -> dict[str, Any]:
+    """Steps and phases a step-site non-finite record touches (R3T-P101: the scope of the row exemptions).
+
+    A NaN step never enters the per-phase positive sums (w > 0 is false for NaN), so only a +-inf step makes its
+    phase's per-phase totals derived; the global observer total (max(w, 0) over every step) is derived by any."""
+    rec = receipt if isinstance(receipt, dict) else {}
+    recs = [r for r in (rec.get("nonfinite_records") or []) if isinstance(r, dict) and r.get("site") == "step"]
+    steps = {int(s) for s in (_int(r.get("step")) for r in recs) if s is not None}
+    inf_phases = {str(r.get("phase")) for r in recs if r.get("kind") in ("+inf", "-inf")}
+    return {"steps": steps, "inf_phases": inf_phases, "any": bool(recs)}
+
+
 def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int] | None = None,
-                 skip_totals: bool = False) -> list[str]:
-    """Positive-step rows: arithmetic re-done inside each row, order, phase bounds, counts and sums (R3P-201)."""
+                 skip_phases: set[str] | None = None, skip_total: bool = False) -> list[str]:
+    """Positive-step rows: arithmetic re-done inside each row, order, phase bounds, counts and sums (R3P-201).
+
+    v2 (R3T-P101 / P102): a non-finite step exempts only its own row, its own phase's totals (+-inf) and the global
+    total; the other phases' counts and sums are compared.  The drop counter is range-checked: rows are dropped only
+    at the cap, and kept + dropped = the per-phase positive counts."""
     probs: list[str] = []
     rows = obs.get("positive_rows")
     if not isinstance(rows, list):
@@ -1532,7 +1737,10 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
     bounds = {}
     for (name, lo, hi), p in zip(phase_bounds(phases), phases):
         bounds[name] = (lo, hi, int(p[1]), float(p[3]), float(p[4]))
-    skip = skip_steps or set()
+    skip = set(skip_steps or ())
+    skp = set(skip_phases or ())
+    if len(rows) > POS_ROW_CAP:
+        probs.append("ROW_CAP_EXCEEDED")
     prev = 0
     sums: dict[str, float] = {}
     counts: dict[str, int] = {}
@@ -1569,32 +1777,56 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
         sums[r["phase"]] = sums.get(r["phase"], 0.0) + wv
         counts[r["phase"]] = counts.get(r["phase"], 0) + 1
         total += wv
-    dropped = _int(obs.get("positive_rows_dropped"))
+    per_counts: dict[str, int] = {}
+    for name, st in per.items():
+        if not isinstance(st, dict):
+            probs.append("ROW_PER_PHASE")
+            continue
+        k = _counter(st.get("n_w_blade_positive"))
+        if k is None:
+            probs.append("ROW_PER_PHASE_COUNT_INVALID")
+            continue
+        per_counts[name] = k
+    dropped = _counter(obs.get("positive_rows_dropped"))
     if dropped is None:
         probs.append("ROW_DROPPED_INVALID")
-    elif dropped == 0 and not skip and not skip_totals:
+    elif dropped > 0:
+        if len(rows) != POS_ROW_CAP or len(per_counts) != len(per) or len(rows) + dropped != sum(per_counts.values()):
+            probs.append("ROW_DROPPED_IMPOSSIBLE")
+    else:
         for name, st in per.items():
-            if not isinstance(st, dict):
-                probs.append("ROW_PER_PHASE")
+            if not isinstance(st, dict) or name in skp or name not in per_counts:
                 continue
-            if counts.get(name, 0) != _int(st.get("n_w_blade_positive")):
+            if counts.get(name, 0) != per_counts[name]:
                 probs.append("ROW_COUNT")
             if not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):
                 probs.append("ROW_SUM")
-        if not _bit_eq(total, obs.get("sum_pos_blade_observed")):
+        if not skip_total and not _bit_eq(total, obs.get("sum_pos_blade_observed")):
             probs.append("ROW_TOTAL")
     for name, st in per.items():
-        if not isinstance(st, dict) or name not in bounds:
+        if not isinstance(st, dict) or name not in bounds or name not in per_counts:
             continue
         n = bounds[name][2]
-        k = _int(st.get("n_w_blade_positive"))
+        k = per_counts[name]
         at = st.get("max_at_phase_step")
         if k == 0:
             if at is not None or not _bit_eq(st.get("max_w_blade_positive"), 0.0):
                 probs.append("ROW_MAX_ZERO_CONTRADICTION")
-        elif at is not None and (_int(at) is None or not 1 <= int(at) <= n):
+        elif at is None:
+            probs.append("ROW_MAX_POSITION_MISSING")
+        elif _int(at) is None or not 1 <= int(at) <= n:
             probs.append("ROW_MAX_POSITION_RANGE")
     return sorted(set(probs), key=probs.index)
+
+
+def receipt_row_problems(receipt: dict[str, Any], derived: Any = frozenset()) -> list[str]:
+    """row_problems with the exemptions this receipt's own step records give (one place for crosscheck and the classifier)."""
+    obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else {}
+    arm = receipt.get("arm") if isinstance(receipt.get("arm"), dict) else {}
+    phases = arm.get("phases") if isinstance(arm.get("phases"), list) else []
+    scope = step_record_scope(receipt)
+    return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=scope["inf_phases"],
+                        skip_total=bool(scope["any"] or "positive_rows_totals" in set(derived or ())))
 
 
 def crosscheck(receipt: dict[str, Any], derived: Any = frozenset()) -> dict[str, bool | None]:
@@ -1625,10 +1857,7 @@ def crosscheck(receipt: dict[str, Any], derived: Any = frozenset()) -> dict[str,
                                                                                          ls.get("sum_pos_blade"))
     cc["e_scale_matches_ledger"] = None if "e_scale_matches_ledger" in der else bool(
         obs.get("e_scale_status") == "OK" and _bit_eq(obs.get("e_scale_observed"), ls.get("e_scale")))
-    step_nf = {int(r["step"]) for r in (receipt.get("nonfinite_records") or [])
-               if isinstance(r, dict) and r.get("site") == "step" and _int(r.get("step")) is not None}
-    probs = row_problems(obs, phases, skip_steps=step_nf, skip_totals=("positive_rows_totals" in der))
-    cc["positive_rows_consistent"] = not probs
+    cc["positive_rows_consistent"] = not receipt_row_problems(receipt, der)
     return cc
 
 
@@ -1655,13 +1884,13 @@ def judge_la(receipt: dict[str, Any]) -> dict[str, Any]:
     nfp = {f"ledger_summary.{p.split('ledger_summary.', 1)[1]}" for p in _nf_paths(receipt) if p.startswith("ledger_summary.")}
     a = la_a_check(core.get("ledger_summary"), nonfinite_paths=nfp)
     obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else {}
-    nvb = _int(obs.get("n_viol_b"))
+    b_status, nvb = la_b_status(obs)
     inj = obs.get("injection_log") if isinstance(obs.get("injection_log"), dict) else {}
     rows = obs.get("positive_rows") if isinstance(obs.get("positive_rows"), list) else []
     measured = [{"step": r.get("step"), "measured": r.get("w_blade"), "target": inj.get(str(r.get("step")))} for r in rows
                 if isinstance(r, dict)]
-    return {"a": a, "b": {"pass": bool(nvb == 0 and obs.get("e_scale_status") == "OK"), "n_viol_b": nvb,
-                          "ratio_max_b_record_only": obs.get("ratio_max_b"), "measured_rows": measured}}
+    return {"a": a, "b": {"pass": bool(b_status == "OK" and obs.get("e_scale_status") == "OK"), "n_viol_b": nvb,
+                          "status": b_status, "ratio_max_b_record_only": obs.get("ratio_max_b"), "measured_rows": measured}}
 
 
 def ke_flag_operands_nonfinite(receipt: dict[str, Any]) -> bool:
@@ -1680,12 +1909,14 @@ def _r2spec(spec: dict[str, Any]) -> dict[str, Any]:
 
 
 def _map_r2_code(code: str) -> tuple[tuple[str, ...], str]:
+    """Code -> (sub-paths read, class); '{g}' in a sub-path = the code's first group (R3T-P101)."""
     for rx, fields, cls in R2_CODE_TABLE:
         m = rx.match(code)
         if m:
+            g1 = m.group(1) if (m.groups() and m.group(1) is not None) else ""
             if fields is None:
-                return ((m.group(1),) if m.groups() else ()), cls
-            return fields, cls
+                return ((g1,) if g1 else ()), cls
+            return tuple(f.replace("{g}", g1) for f in fields), cls
     return (), _TOOL
 
 
@@ -1702,12 +1933,59 @@ def compute_identity(receipt: dict[str, Any]) -> dict[str, Any] | None:
         ident["nonfinite_first"] = {k: f.get(k) for k in ("reason", "site", "path", "phase", "phase_step", "step", "kind")}
     ex = receipt.get("exception")
     if isinstance(ex, dict):
-        ident["exception"] = {k: ex.get(k) for k in ("type", "first_repo_module", "first_repo_line", "timing", "phase",
-                                                      "phase_step", "steps_done", "message")}
+        ident["exception"] = {k: ex.get(k) for k in _IDENTITY_EXCEPTION_KEYS}
         pl = [p for p in (receipt.get("postloop_inputs") or []) if isinstance(p, dict) and p.get("nonfinite")]
         if pl:
             ident["exception"]["postloop_nonfinite"] = [{"fn": p.get("fn"), "nonfinite": p.get("nonfinite")} for p in pl]
     return ident or None
+
+
+_IDENTITY_EXCEPTION_KEYS = ("type", "first_repo_module", "first_repo_line", "timing", "phase", "phase_step", "steps_done",
+                            "message")
+
+
+def run_record_identity(rr: Any) -> dict[str, Any] | None:
+    """Identity of an attempt without a receipt (R3T-P106): the run record's exception, the same keys as a receipt."""
+    ex = rr.get("exception") if isinstance(rr, dict) else None
+    if not isinstance(ex, dict):
+        return None
+    return {"exception": {k: ex.get(k) for k in _IDENTITY_EXCEPTION_KEYS}}
+
+
+def identity_complete(ident: Any) -> bool:
+    """A repeat can be a deterministic FAIL only on complete evidence (R3T-P106): every identity key present, not null.
+
+    Non-finite record: reason · site · path · kind (and phase · phase step · step for a step value; 'AT_RETURN' for a
+    returned value).  Exception: type · first repo module · line · timing (and phase · phase step · steps done in a step)."""
+    if not isinstance(ident, dict) or not ident or set(ident) - {"nonfinite_first", "exception"}:
+        return False
+    nf = ident.get("nonfinite_first")
+    if nf is not None:
+        if not isinstance(nf, dict):
+            return False
+        if not all(isinstance(nf.get(k), str) and nf.get(k) for k in ("reason", "site", "path", "kind")):
+            return False
+        if nf.get("kind") not in NONFINITE_KINDS:
+            return False
+        if nf.get("site") == "step":
+            if not (isinstance(nf.get("phase"), str) and nf.get("phase") and _int(nf.get("phase_step")) is not None
+                    and _int(nf.get("step")) is not None):
+                return False
+        elif nf.get("phase") != "AT_RETURN":
+            return False
+    ex = ident.get("exception")
+    if ex is not None:
+        if not isinstance(ex, dict):
+            return False
+        if not all(isinstance(ex.get(k), str) and ex.get(k) for k in ("type", "first_repo_module", "timing")):
+            return False
+        if _int(ex.get("first_repo_line")) is None:
+            return False
+        if ex.get("timing") == "IN_STEP" and not (isinstance(ex.get("phase"), str) and ex.get("phase")
+                                                  and _int(ex.get("phase_step")) is not None
+                                                  and _int(ex.get("steps_done")) is not None):
+            return False
+    return nf is not None or ex is not None
 
 
 def identity_gate(ident: Any) -> str:
@@ -1729,6 +2007,30 @@ def identity_gate(ident: Any) -> str:
     return "L"
 
 
+def nonfinite_record_ok(r: Any) -> bool:
+    """Pre-sanitize record form (R3T-P106: a record without its kind / place is not repeat evidence)."""
+    if not isinstance(r, dict) or set(r) != {"reason", "site", "path", "phase", "phase_step", "step", "kind"}:
+        return False
+    site = r.get("site")
+    if not (isinstance(site, str) and _SITE_RE.match(site)) or r.get("kind") not in NONFINITE_KINDS:
+        return False
+    if not (isinstance(r.get("path"), str) and r.get("path")):
+        return False
+    if site == "step":
+        return bool(r.get("reason") == "NONFINITE_STEP_VALUE" and isinstance(r.get("phase"), str) and r.get("phase")
+                    and _counter(r.get("phase_step")) not in (None, 0) and _counter(r.get("step")) not in (None, 0))
+    return bool(r.get("reason") in ("NONFINITE_AT_RETURN", "NONFINITE_OBSERVER") and r.get("phase") == "AT_RETURN"
+                and r.get("phase_step") is None and r.get("step") is None)
+
+
+def pin_of_files(files: Any) -> str | None:
+    """The code pin expression (code_pin) applied to a receipt's own file hashes; None if the file list is not the runtime list."""
+    if not isinstance(files, dict) or sorted(files) != runtime_files() or not all(_is_hex64(files.get(r)) for r in files):
+        return None
+    lines = "\n".join(f"{rel} {files[rel]}" for rel in runtime_files())
+    return hashlib.sha256(lines.encode("utf-8")).hexdigest()
+
+
 def _check_identity(receipt: dict[str, Any], spec: dict[str, Any], tool: list[str]) -> None:
     if receipt.get("schema") != RECEIPT_SCHEMA:
         tool.append("RECEIPT_SCHEMA")
@@ -1747,6 +2049,8 @@ def _check_identity(receipt: dict[str, Any], spec: dict[str, Any], tool: list[st
         tool.append("SMOKE_RECEIPT")
     if receipt.get("arm_id") != spec["arm_id"]:
         tool.append("ARM_ID")
+    if type(receipt.get("attempt")) is not int or receipt.get("attempt") < 1:
+        tool.append("ATTEMPT")
     arm = receipt.get("arm") if isinstance(receipt.get("arm"), dict) else {}
     want = _receipt_arm_block(spec)
     for k in ("tag", "arm_id", "cells", "grid", "seed", "nu_exact", "dt_hex", "planned_steps", "contact_mode"):
@@ -1767,8 +2071,93 @@ def _check_identity(receipt: dict[str, Any], spec: dict[str, Any], tool: list[st
     code = receipt.get("code_sha256") if isinstance(receipt.get("code_sha256"), dict) else {}
     if code.get("frozen_pins_ok") is not True:
         tool.append("CODE_PINS")
-    if not isinstance(receipt.get("input_pin"), str):
+    # v2 (R3T-P105): the input pin is the pin of the receipt's own file hashes, and the frozen files are the pinned ones
+    files = code.get("files")
+    pin = pin_of_files(files)
+    if pin is None:
+        tool.append("CODE_FILES")
+    else:
+        if any(files.get(rel) != want_sha for rel, want_sha in FROZEN_PINS.items()):
+            tool.append("CODE_PINS")
+        if receipt.get("input_pin") != pin:
+            tool.append("INPUT_PIN_NOT_THE_FILES_PIN")
+    if not _is_hex64(receipt.get("input_pin")):
         tool.append("INPUT_PIN")
+    ek = receipt.get("env_key")
+    if not env_key_wellformed(ek) or _jdump(ek) != _jdump(env_key(receipt.get("env"))):
+        tool.append("ENV_KEY")
+
+
+def _cause_exception_ok(cause: Any, ex: Any) -> bool:
+    """Termination cause <-> exception record (R3T-P105): NORMAL / STARTED / TIME_LIMIT / NODE / CANCEL carry none."""
+    if cause == "EXCEPTION":
+        return isinstance(ex, dict) and isinstance(ex.get("type"), str) and bool(ex.get("type")) \
+            and ex.get("type") not in ("MemoryError", "TerminationSignal", "KeyboardInterrupt")
+    if cause == "MEMORY":
+        return ex is None or (isinstance(ex, dict) and ex.get("type") == "MemoryError")
+    if cause == "SIGNAL":
+        return ex is None or (isinstance(ex, dict) and ex.get("type") in ("TerminationSignal", "KeyboardInterrupt"))
+    return ex is None
+
+
+def run_record_problems(rr: Any, *, arm_id: Any = None, folder_attempt: Any = None) -> list[str]:
+    """Run record on its own (R3T-P105): form, labels, arm, attempt, pin, cause, environment key, exception, job id."""
+    if not isinstance(rr, dict):
+        return ["RUN_RECORD_NOT_A_DICT"]
+    p: list[str] = []
+    if set(rr) != set(RUN_RECORD_KEYS):
+        p.append("RUN_RECORD_KEYS")
+    if rr.get("schema") != RUN_RECORD_SCHEMA:
+        p.append("RUN_RECORD_SCHEMA")
+    if rr.get("label") != cm.LABEL or rr.get("physics_result") is not False:
+        p.append("RUN_RECORD_LABEL")
+    if arm_id is not None and rr.get("arm_id") != arm_id:
+        p.append("RUN_RECORD_ARM_ID")
+    att = rr.get("attempt")
+    if type(att) is not int or att < 1 or (folder_attempt is not None and att != folder_attempt):
+        p.append("RUN_RECORD_ATTEMPT")
+    if not _is_hex64(rr.get("input_pin")):
+        p.append("RUN_RECORD_INPUT_PIN")
+    if rr.get("cause") not in RUN_CAUSES:
+        p.append("RUN_RECORD_CAUSE")
+    if not env_key_wellformed(rr.get("env_key")):
+        p.append("RUN_RECORD_ENV_KEY")
+    if not _cause_exception_ok(rr.get("cause"), rr.get("exception")):
+        p.append("RUN_RECORD_CAUSE_EXCEPTION")
+    jid = rr.get("job_id")
+    if jid is not None and not (isinstance(jid, str) and _JOB_ID_RE.match(jid)):
+        p.append("RUN_RECORD_JOB_ID")
+    rsn = rr.get("env_change_reason")
+    if rsn is not None and not (isinstance(rsn, str) and _REASON_RE.match(rsn)):
+        p.append("RUN_RECORD_ENV_CHANGE_REASON")
+    return p
+
+
+def run_record_receipt_problems(rr: dict[str, Any], rec: dict[str, Any]) -> list[str]:
+    """The fields the run record and the receipt share must agree (R3T-P105 · agy P3-02)."""
+    p: list[str] = []
+    if rr.get("arm_id") != rec.get("arm_id") or _int(rr.get("attempt")) != _int(rec.get("attempt")) \
+            or rr.get("input_pin") != rec.get("input_pin"):
+        p.append("RUN_RECORD_RECEIPT_CONTRADICTION")
+    exp_cause = cause_from_status(rec.get("status"))
+    if exp_cause is not None and rr.get("cause") != exp_cause:
+        p.append("RUN_RECORD_RECEIPT_CONTRADICTION")
+    if _jdump(rr.get("env_key")) != _jdump(rec.get("env_key")):
+        p.append("RUN_RECORD_RECEIPT_ENV_KEY")
+    if _jdump(rr.get("exception")) != _jdump(rec.get("exception")):
+        p.append("RUN_RECORD_RECEIPT_EXCEPTION")
+    return sorted(set(p), key=p.index)
+
+
+def receipt_pin_verified(receipt: Any) -> bool:
+    """The receipt's input pin is the pin of its own runtime file hashes and the frozen files are the pinned ones."""
+    if not isinstance(receipt, dict):
+        return False
+    code = receipt.get("code_sha256") if isinstance(receipt.get("code_sha256"), dict) else {}
+    files = code.get("files")
+    pin = pin_of_files(files)
+    return bool(pin is not None and receipt.get("input_pin") == pin
+                and all(files.get(rel) == want for rel, want in FROZEN_PINS.items()))
 
 
 def _new_result(receipt: Any, run_record: Any) -> dict[str, Any]:
@@ -1777,6 +2166,8 @@ def _new_result(receipt: Any, run_record: Any) -> dict[str, Any]:
     return {"attempt": _int(rec.get("attempt")) if rec else _int(rr.get("attempt")),
             "input_pin": rec.get("input_pin") if rec else rr.get("input_pin"),
             "env_key": rec.get("env_key") if rec else rr.get("env_key"),
+            # an older pin counts as 'another tool version' only when its receipt proves the pin (R3T-P105 / P107)
+            "pin_verified": receipt_pin_verified(receipt),
             "receipt_sha256": None}
 
 
@@ -1810,9 +2201,81 @@ def _add_class(cls: str, code: str, tool: list[str], resource: list[str], arm: l
     {CLASS_TECH_TOOL: tool, CLASS_TECH_RESOURCE: resource, CLASS_TECH_ARM: arm}.get(cls, tool).append(code)
 
 
+def _phase_len(phases: Any, name: str) -> int | None:
+    for p in phases or []:
+        if isinstance(p, (list, tuple)) and len(p) >= 2 and p[0] == name:
+            return _int(p[1])
+    return None
+
+
+def extra_failures_check(obs: dict[str, Any], phases: Any) -> tuple[bool, list[dict[str, Any]]]:
+    """Observer extra-call failures (R3T-P103): each names its step / phase / side / type; counts fit the counters."""
+    xf = obs.get("extra_call_failures", [])
+    xd = _counter(obs.get("extra_call_failures_dropped", 0))
+    if not isinstance(xf, list) or xd is None:
+        return False, []
+    calls = _counter(obs.get("real_projection_calls"))
+    me = _counter(obs.get("memory_errors"))
+    ie = _counter(obs.get("internal_errors"))
+    if me is None or ie is None:
+        return False, []
+    ph = [(str(p[0]), int(p[1])) for p in (phases or []) if isinstance(p, (list, tuple)) and len(p) >= 2 and _int(p[1]) is not None]
+    n_mem = n_other = 0
+    for e in xf:
+        if not isinstance(e, dict) or set(e) != {"step", "phase", "phase_step", "which", "type"}:
+            return False, []
+        step = _counter(e.get("step"))
+        which = e.get("which")
+        if step is None or step < 1 or which not in ("before", "after") or not (isinstance(e.get("type"), str) and e.get("type")):
+            return False, []
+        if calls is not None and step > calls + (1 if which == "before" else 0):
+            return False, []
+        start, name, s_ph = 0, None, None
+        for pname, n in ph:
+            if step <= start + n:
+                name, s_ph = pname, step - start
+                break
+            start += n
+        if e.get("phase") != name or e.get("phase_step") != s_ph:
+            return False, []
+        if e.get("type") == "MemoryError":
+            n_mem += 1
+        else:
+            n_other += 1
+    if xd > 0 and len(xf) != EXTRA_FAIL_CAP:
+        return False, []
+    if n_mem > me or n_other > ie or len(xf) + xd > me + ie:
+        return False, []
+    return True, list(xf)
+
+
+def _load_value_ok(core: dict[str, Any], lo: dict[str, Any], q: str, nf_top: set[str], obs_nf: set[str], early: Any) -> bool:
+    """A load cell may be excused as derived only when it is present and a number, or null with its cause on record
+    (pre-sanitize record or a confirmed early stop) - a missing key, a string or a bool is a record defect (R3T-P101)."""
+    early_null = early is not None and q in EARLY_STOP_DERIVED_NULL
+    if q not in core:
+        return False
+    v = core.get(q)
+    if v is None:
+        if not (q in nf_top or early_null):
+            return False
+    elif not _is_num(v):
+        return False
+    if q not in lo:
+        return False
+    ov = lo.get(q)
+    if ov is None:
+        return bool(f"loads_observed.{q}" in obs_nf or early_null or v is None)
+    return _is_num(ov)
+
+
 def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: Any = None, check_identity: bool = True,
-                     run_record_required: bool = True) -> dict[str, Any]:
-    """One attempt -> class.  First separation (section 6-4): cause first, its derived gaps are not compared."""
+                     run_record_required: bool = True, folder_attempt: Any = None) -> dict[str, Any]:
+    """One attempt -> class.  First separation (section 6-4): cause first, its derived gaps are not compared.
+
+    v2: the derived gaps are only those of the cause's own window / phase / sub-path (R3T-P101); counters and rows are
+    range-checked (R3T-P102); observer failures keep their class (R3T-P103); the post-loop derivation must be
+    re-derivable from the stored records (R3T-P104); the run record is checked with or without a receipt (R3T-P105)."""
     res = _new_result(receipt, run_record)
     tool: list[str] = []
     resource: list[str] = []
@@ -1821,6 +2284,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     fail_gates: list[str] = []
     gates: dict[str, Any] = {"L": None, "NEG": None, "C_nonzero": None}
     rr = run_record if isinstance(run_record, dict) else None
+    spec_arm_id = spec.get("arm_id") if isinstance(spec, dict) else None
 
     # 1. no receipt: the run record (and job accounting) decide
     if not isinstance(receipt, dict):
@@ -1828,28 +2292,40 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
             tool.append("RECEIPT_NOT_A_DICT")
         if rr is None:
             tool.append("NO_RECEIPT_NO_RUN_RECORD")
-        else:
-            cause = rr.get("cause")
-            if cause in RESOURCE_CAUSES:
-                resource.append(f"RUN_RECORD:{cause}")
-            elif cause == "STARTED":
-                jid = rr.get("job_id")
-                st = (accounting or {}).get(str(jid)) if jid else None
-                if st in ACCOUNTING_RESOURCE_STATES:
-                    resource.append(f"ACCOUNTING:{st}")
-                else:
-                    tool.append("NO_RECEIPT_STARTED_UNRESOLVED")
-            elif cause == "EXCEPTION":
-                _add_class(classify_exception(rr.get("exception")), "RUN_RECORD_EXCEPTION", tool, resource, arm)
+            return _finish(res, tool, resource, arm, fail, fail_gates, gates, None)
+        if check_identity:
+            tool.extend(run_record_problems(rr, arm_id=spec_arm_id, folder_attempt=folder_attempt))
+        ident = None
+        cause = rr.get("cause")
+        if cause in RESOURCE_CAUSES:
+            resource.append(f"RUN_RECORD:{cause}")
+        elif cause == "STARTED":
+            jid = rr.get("job_id")
+            st = (accounting or {}).get(str(jid)) if jid else None
+            if st in ACCOUNTING_RESOURCE_STATES:
+                resource.append(f"ACCOUNTING:{st}")
             else:
-                tool.append("NO_RECEIPT_CAUSE_NOT_IN_TABLE")
-        return _finish(res, tool, resource, arm, fail, fail_gates, gates, None)
+                tool.append("NO_RECEIPT_STARTED_UNRESOLVED")
+        elif cause == "EXCEPTION":
+            ex = rr.get("exception")
+            if isinstance(ex, dict) and ex.get("derived_from_nonfinite") is True:
+                # a post-loop derivation is re-derived from the receipt's own records; without them it is unsupported
+                tool.append("EXCEPTION_DERIVATION_UNSUPPORTED")
+            _add_class(classify_exception(ex), "RUN_RECORD_EXCEPTION", tool, resource, arm)
+            ident = run_record_identity(rr)
+        else:
+            tool.append("NO_RECEIPT_CAUSE_NOT_IN_TABLE")
+        return _finish(res, tool, resource, arm, fail, fail_gates, gates, ident)
 
     rec = receipt
     core = rec.get("core_result_raw") if isinstance(rec.get("core_result_raw"), dict) else None
     status = rec.get("status")
     ex = rec.get("exception") if isinstance(rec.get("exception"), dict) else None
     tag = spec.get("tag") if isinstance(spec, dict) else None
+    arm_blk = rec.get("arm") if isinstance(rec.get("arm"), dict) else {}
+    phases = spec.get("phases") if isinstance(spec, dict) else arm_blk.get("phases")
+    if not isinstance(phases, (list, tuple)):
+        phases = []
 
     # identity, labels, registration (TECH-tool = registration outside)
     if check_identity:
@@ -1861,6 +2337,9 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     if rr is None:
         if run_record_required:
             tool.append("RUN_RECORD_MISSING")
+    elif check_identity:
+        tool.extend(run_record_problems(rr, arm_id=spec_arm_id, folder_attempt=folder_attempt))
+        tool.extend(run_record_receipt_problems(rr, rec))
     else:
         if rr.get("schema") != RUN_RECORD_SCHEMA or rr.get("cause") not in RUN_CAUSES:
             tool.append("RUN_RECORD_INVALID")
@@ -1871,8 +2350,13 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         if exp_cause is not None and rr.get("cause") != exp_cause:
             tool.append("RUN_RECORD_RECEIPT_CONTRADICTION")
 
-    # 2. pre-sanitize non-finite records -> TECH-arm (the identity of a repeat)
-    recs = [r for r in (rec.get("nonfinite_records") or []) if isinstance(r, dict)]
+    # 2. pre-sanitize non-finite records -> TECH-arm (the identity of a repeat); the record form is checked (R3T-P106)
+    raw_recs = rec.get("nonfinite_records")
+    recs = [r for r in raw_recs if isinstance(r, dict)] if isinstance(raw_recs, list) else []
+    if not isinstance(raw_recs, list) or len(recs) != len(raw_recs) or not all(nonfinite_record_ok(r) for r in recs):
+        tool.append("NONFINITE_RECORD_INVALID")
+    if _counter(rec.get("nonfinite_dropped", 0)) is None:
+        tool.append("NONFINITE_DROPPED_INVALID")
     if recs:
         first = sorted(recs, key=lambda r: (r.get("step") is None, _int(r.get("step")) or 0))[0]
         arm.append(f"NONFINITE:{first.get('site')}:{first.get('path')}")
@@ -1880,22 +2364,38 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     nf_top = {_top(p) for p in nfp}
     step_nf = [r for r in recs if r.get("site") == "step"]
     obs_nf = {str(r.get("path")) for r in recs if r.get("site") == "observer"}
+    n_dw = _phase_len(phases, "DWELL")
+    w_start = dwell_window_first_step(n_dw) if n_dw is not None else None
     pinch_load_nf = any(r.get("path") == "j_bn" and r.get("phase") == "PINCH" for r in step_nf)
-    dwell_load_nf = any(r.get("path") == "j_bn" and r.get("phase") == "DWELL" for r in step_nf)
+    # v2 (R3T-P101): a DWELL impulse value derives P_dwell only inside the second-half mean window
+    dwell_load_nf = any(r.get("path") == "j_bn" and r.get("phase") == "DWELL" and w_start is not None
+                        and (_int(r.get("phase_step")) or 0) >= w_start for r in step_nf)
     w_nf = any(r.get("path") in ("K_before", "K_after", "W_b", "w_blade", "j_bn", "j_bt") for r in step_nf)
 
-    # 3. exception (attribution recorded with the receipt)
+    # 3. exception (attribution recorded with the receipt; the derivation flag must be re-derivable, R3T-P104)
     if ex is not None:
         _add_class(classify_exception(ex), f"EXCEPTION:{ex.get('type')}:{ex.get('timing')}", tool, resource, arm)
+        want_derived = postloop_derived(ex.get("first_repo_module"), ex.get("first_repo_line"), ex.get("first_repo_function"),
+                                        ex.get("message"), ex.get("timing"), rec.get("postloop_inputs"),
+                                        [r for r in recs if r.get("site") in ("core_return", "r2_return")])
+        if (ex.get("derived_from_nonfinite") is True) != want_derived:
+            tool.append("EXCEPTION_DERIVED_FLAG_NOT_REPRODUCED")
     elif isinstance(status, str) and status.startswith("EXCEPTION:"):
         tool.append("EXCEPTION_RECORD_MISSING")
 
-    # 4. observer counters (always: they are not derived from a cause)
+    # 4. observer counters (always: they are not derived from a cause; range-checked, R3T-P102)
     obs = rec.get("observer") if isinstance(rec.get("observer"), dict) else None
+    b_status = "INVALID"
+    xf_ok, xf = True, []
     if obs is None:
         tool.append("OBSERVER_MISSING")
     else:
-        me, ie, um = _int(obs.get("memory_errors")), _int(obs.get("internal_errors")), _int(obs.get("unmapped_calls"))
+        calls = _counter(obs.get("real_projection_calls"))
+        extra_calls = _counter(obs.get("extra_observation_calls"))
+        err_cap = (extra_calls + calls + 2) if (calls is not None and extra_calls is not None) else None
+        me = _counter(obs.get("memory_errors"), err_cap)
+        ie = _counter(obs.get("internal_errors"), err_cap)
+        um = _counter(obs.get("unmapped_calls"), calls)
         if me is None or ie is None or um is None:
             tool.append("OBSERVER_COUNTERS_INVALID")
         if me:
@@ -1904,6 +2404,12 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
             tool.append("CROSSCHECK:observer_internal_errors")
         if um:
             tool.append("OBSERVER_unmapped_calls")
+        b_status, _nvb = la_b_status(obs)
+        if b_status == "INVALID":
+            tool.append("LA_B_COUNTER_INVALID")
+        xf_ok, xf = extra_failures_check(obs, phases)
+        if not xf_ok:
+            tool.append("EXTRA_CALL_FAILURES_INVALID")
 
     if core is None:
         if ex is None and not (isinstance(status, str) and status.startswith("EXCEPTION:")):
@@ -1911,6 +2417,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         return _finish(res, tool, resource, arm, fail, fail_gates, gates, compute_identity(rec))
 
     # 5. confirmed cause first
+    l_ok = True
     if rec.get("status") != core.get("status"):
         tool.append("STATUS_RECEIPT_CORE_MISMATCH")
     early = None
@@ -1929,6 +2436,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         if valid:
             fail.append(status)
             fail_gates.append("L")
+            l_ok = False   # v2 (R3T-P113): the arm's L gate is false, not only its class
             early = status
         else:
             tool.append("DOMAIN_EXIT_INFO_INVALID")
@@ -1937,28 +2445,44 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         tool.append(f"STATUS_NOT_IN_TABLE:{status}")
         early = "UNKNOWN"
 
-    # derived (not compared): loads from non-finite load inputs, sums from non-finite step values
+    # load cells: every load key present, a number or null (null = explained below or by the null scan)
+    lo = obs.get("loads_observed") if (obs is not None and isinstance(obs.get("loads_observed"), dict)) else {}
+    for q in LOADS:
+        if q not in core:
+            tool.append(f"CORE_KEY_MISSING:{q}")
+        elif core.get(q) is not None and not _is_num(core.get(q)):
+            tool.append(f"LOAD_FIELD_TYPE:{q}")
+        if obs is not None and (q not in lo or (lo.get(q) is not None and not _is_num(lo.get(q)))):
+            tool.append(f"LOAD_OBSERVED_TYPE:{q}")
+
+    # derived (not compared): only the cells the confirmed cause itself produces
     derived: set[str] = set()
     for q in LOADS:
         if q in nf_top or f"loads_observed.{q}" in obs_nf:
             derived.add(f"{q}_bit_equal")
     if pinch_load_nf:
-        derived.update({"P_bar_W_bit_equal", "P_bar_W_half_bit_equal", "P_bar_W_double_bit_equal", "I_pinch_bit_equal"})
+        for q in PINCH_DERIVED_LOADS:
+            if not _load_value_ok(core, lo, q, nf_top, obs_nf, early):
+                tool.append(f"LOAD_FIELD_INVALID:{q}")
+            derived.add(f"{q}_bit_equal")
     if dwell_load_nf:
+        if not _load_value_ok(core, lo, "P_dwell", nf_top, obs_nf, early):
+            tool.append("LOAD_FIELD_INVALID:P_dwell")
         derived.add("P_dwell_bit_equal")
-    if w_nf or "ledger_summary.sum_pos_blade" in nfp or "sum_pos_blade_observed" in obs_nf:
-        derived.update({"sum_pos_blade_bit_equal", "positive_rows_totals"})
+    if w_nf or "ledger_summary.sum_pos_blade" in nfp or "sum_pos_blade_observed" in obs_nf or (xf_ok and xf):
+        derived.add("sum_pos_blade_bit_equal")
+    if "sum_pos_blade_observed" in obs_nf:
+        derived.add("positive_rows_totals")
     if "ledger_summary.e_scale" in nfp or "e_scale_observed" in obs_nf:
         derived.add("e_scale_matches_ledger")
+    if early is not None and _int(core.get("steps_done")) == 0 and obs is not None and obs.get("e_scale_status") == "NOT_READ":
+        derived.add("e_scale_matches_ledger")   # v2 (R3T-P205): a 0-step stop never reaches the e_scale read
     if obs is not None:
         cc = crosscheck(rec, derived)
         for k, v in cc.items():
             if v is False:
                 if k == "positive_rows_consistent":
-                    probs = row_problems(obs, (rec.get("arm") or {}).get("phases") or [],
-                                         skip_steps={int(r["step"]) for r in step_nf if _int(r.get("step")) is not None},
-                                         skip_totals=("positive_rows_totals" in derived))
-                    for p in probs:
+                    for p in receipt_row_problems(rec, derived):
                         tool.append(f"CROSSCHECK:positive_rows_consistent:{p}")
                 else:
                     tool.append(f"CROSSCHECK:{k}")
@@ -1969,7 +2493,6 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     la = la_a_check(ls, nonfinite_paths=nfp_ledger)
     for c in la["tech_reasons"]:
         tool.append(c)
-    l_ok = True
     if la["class"] == CLASS_FAIL:
         fail.append("LA_A_SUM_LIMIT")
         fail_gates.append("L")
@@ -2000,14 +2523,10 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
                 l_ok = False
             else:
                 tool.append(f"GL:{e}")
-    if obs is not None:
-        nvb = _int(obs.get("n_viol_b"))
-        if nvb is None:
-            tool.append("LA_B_COUNTER_INVALID")
-        elif nvb > 0:
-            fail.append("LA_B_STEP_LIMIT")
-            fail_gates.append("L")
-            l_ok = False
+    if obs is not None and b_status == "FAIL":
+        fail.append("LA_B_STEP_LIMIT")
+        fail_gates.append("L")
+        l_ok = False
     if not check_identity:
         # smoke / stand-in receipts: registration-dependent checks are not run
         return _finish(res, tool, resource, arm, fail, fail_gates, gates, compute_identity(rec))
@@ -2019,19 +2538,21 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
             if e == "gate_GL_failed":
                 continue
             fields, cls = _map_r2_code(e)
-            tops = set(fields)
-            if tops & nf_top:
+            # v2 (R3T-P101): only a non-finite value AT a sub-path the code reads, or the confirmed step cause's own
+            # load cells, excuse the code (a top-level neighbour never does)
+            if any(_path_hits(f, nfp) for f in fields):
                 continue
-            if pinch_load_nf and tops & {"P_bar_W", "P_bar_W_half", "P_bar_W_double", "I_pinch"}:
+            if pinch_load_nf and set(fields) & set(PINCH_DERIVED_LOADS):
                 continue
-            if dwell_load_nf and tops & {"P_dwell", "dwell_second_half_diag"}:
+            if dwell_load_nf and set(fields) & set(DWELL_DERIVED_FIELDS):
                 continue
             if cls == _C_NONZERO:
-                if _is_num(core.get(fields[0])):
+                if fields and _is_num(core.get(fields[0])):
                     continue
                 tool.append(f"R2:{_norm_code(e)}")
             elif cls == _FAIL_L_IF_FINITE:
-                if all(_fin(core.get(f)) is not None for f in fields if f in core):
+                # v2 (R3T-P112): a missing key is a record defect, never an L FAIL by an empty all()
+                if fields and all(f in core and _fin(core.get(f)) is not None for f in fields):
                     fail.append(f"R2:{_norm_code(e)}")
                     fail_gates.append("L")
                     l_ok = False
@@ -2133,51 +2654,110 @@ def _null_scan(core: dict[str, Any], nfp: set[str], early: Any, tool: list[str])
 # 8. Attempts (same pin: at most two), environment change, rerun permission
 # ---------------------------------------------------------------------------
 
+def _with(src: dict[str, Any], **kw: Any) -> dict[str, Any]:
+    d = dict(src)
+    d.update(kw)
+    d.setdefault("final_attempt", src.get("attempt"))
+    d.setdefault("deterministic_fail", False)
+    return d
+
+
+def _as_tool(src: dict[str, Any], reason: str, next_action: str = "CLOSED_TECH_HOLD", **kw: Any) -> dict[str, Any]:
+    return _with(src, **{"class": CLASS_TECH_TOOL, "tech_reasons": [reason, *(src.get("tech_reasons") or [])],
+                         "tech_reasons_tool": [reason, *(src.get("tech_reasons_tool") or [])], "next_action": next_action,
+                         "fail_gate": None, "deterministic_fail": False, **kw})
+
+
+def _resolve_pin_block(group: list[dict[str, Any]]) -> dict[str, Any]:
+    """One pin: at most two runs; same TECH-arm bits twice in the same complete environment = deterministic FAIL."""
+    if len(group) > 2:
+        return _as_tool(group[-1], "ATTEMPT_LIMIT_EXCEEDED")
+    a1 = group[0]
+    if len(group) == 1:
+        nxt = {CLASS_TECH_ARM: "RERUN_ONCE", CLASS_TECH_RESOURCE: "RERUN_ONCE", CLASS_TECH_TOOL: "FIX_TOOL_NEW_PIN"}.get(a1.get("class"))
+        return _with(a1, next_action=nxt)
+    a2 = group[1]
+    first = {"first_attempt_receipt_sha256": a1.get("receipt_sha256")}
+    if a1.get("class") == CLASS_TECH_TOOL:
+        return _as_tool(a2, "TECH_TOOL_RERUN_IN_SAME_PIN", "FIX_TOOL_NEW_PIN")
+    if a1.get("class") not in (CLASS_TECH_ARM, CLASS_TECH_RESOURCE):
+        return _as_tool(a2, "RERUN_WITHOUT_TECH")
+    if a2.get("class") in (CLASS_OK, CLASS_FAIL):
+        return _with(a2, next_action=None, **first)
+    same_bits = (a1.get("class") == CLASS_TECH_ARM and a2.get("class") == CLASS_TECH_ARM and a1.get("identity") is not None
+                 and _jdump(a1.get("identity")) == _jdump(a2.get("identity")))
+    if same_bits:
+        k1, k2 = a1.get("env_key"), a2.get("env_key")
+        if identity_complete(a1.get("identity")) and _key_complete(k1) and _key_complete(k2):
+            if _jdump(k1) == _jdump(k2):
+                gate = a1.get("fail_gate") or identity_gate(a1.get("identity"))
+                return _with(a2, **{"class": CLASS_FAIL, "fail_gate": gate, "deterministic_fail": True,
+                                    "fail_reasons": ["DETERMINISTIC_TECH_ARM_REPEAT"], "next_action": None, **first})
+        else:
+            # R3T-P106: a missing kind / place / environment key is not 'the same bits twice'
+            return _as_tool(a2, "REPEAT_EVIDENCE_INCOMPLETE", **first)
+    return _with(a2, **{"tech_reasons": [*(a2.get("tech_reasons") or []), "SECOND_ATTEMPT_TECH"],
+                        "next_action": "CLOSED_TECH_HOLD", **first})
+
+
 def resolve_arm(attempt_results: list[dict[str, Any]]) -> dict[str, Any]:
-    """Attempt limit (section 6-4): per pin at most two runs; same TECH-arm bits twice (same environment) = FAIL."""
+    """Attempt limit (section 6-4) over the arm's whole history (v2, R3T-P107).
+
+    Attempt numbers 1 ... N without gaps; every attempt in a known pin; pins in contiguous blocks; per pin at most two
+    runs; a new pin only after its older block resolved TECH-tool ('새 핀 = TECH-도구 고침 뒤에만'); an older block's
+    FAIL stands (a new pin never overwrites a result); same TECH-arm bits twice in the same complete environment = FAIL."""
     atts = sorted([a for a in attempt_results if isinstance(a, dict)], key=lambda a: _int(a.get("attempt")) or 0)
     if not atts:
         return {"class": CLASS_TECH_TOOL, "tech_reasons": ["ARM_ABSENT"], "next_action": "CLOSED_TECH_HOLD",
                 "final_attempt": None, "n_attempts": 0, "deterministic_fail": False, "fail_gate": None,
                 "fail_reasons": [], "receipt_sha256": None}
-    pin = atts[-1].get("input_pin")
-    group = [a for a in atts if a.get("input_pin") == pin]
-    older = [a for a in atts if a.get("input_pin") != pin]
-    base = {"n_attempts": len(atts), "older_pin_receipts": [a.get("receipt_sha256") for a in older],
-            "deterministic_fail": False}
+    base = {"n_attempts": len(atts)}
+    if [_int(a.get("attempt")) for a in atts] != list(range(1, len(atts) + 1)):
+        return _as_tool(atts[-1], "ATTEMPT_SEQUENCE_INVALID", **base)
+    if any(not (isinstance(a.get("input_pin"), str) and a.get("input_pin")) for a in atts):
+        return _as_tool(atts[-1], "ATTEMPT_PIN_UNKNOWN", **base)
+    blocks: list[tuple[str, list[dict[str, Any]]]] = []
+    for a in atts:
+        if blocks and blocks[-1][0] == a["input_pin"]:
+            blocks[-1][1].append(a)
+        else:
+            blocks.append((a["input_pin"], [a]))
+    if len({p for p, _g in blocks}) != len(blocks):
+        return _as_tool(atts[-1], "PIN_SEQUENCE_INTERLEAVED", **base)
+    older: list[Any] = []
+    for i, (_pin, grp) in enumerate(blocks[:-1]):
+        if any(a.get("pin_verified", True) is not True for a in grp):
+            return _as_tool(atts[-1], "OLDER_PIN_NOT_VERIFIED", **base)
+        r = _resolve_pin_block(grp)
+        if r.get("class") == CLASS_FAIL:
+            newer = [a.get("receipt_sha256") for _p, g in blocks[i + 1:] for a in g]
+            return _with(r, **base, older_pin_receipts=older, newer_pin_receipts_ignored=newer,
+                         pin_note="FAIL_STANDS_A_NEW_PIN_DOES_NOT_OVERWRITE_A_RESULT")
+        if r.get("class") != CLASS_TECH_TOOL:
+            return _as_tool(atts[-1], "NEW_PIN_WITHOUT_TECH_TOOL", **base)
+        older.extend(a.get("receipt_sha256") for a in grp)
+    fin = _resolve_pin_block(blocks[-1][1])
+    fin.update(base)
+    fin["older_pin_receipts"] = older
+    return fin
 
-    def out(src: dict[str, Any], **kw: Any) -> dict[str, Any]:
-        d = dict(src)
-        d.update(base)
-        d.update(kw)
-        d.setdefault("final_attempt", src.get("attempt"))
-        return d
 
-    if len(group) > 2:
-        return out(group[-1], **{"class": CLASS_TECH_TOOL, "tech_reasons": ["ATTEMPT_LIMIT_EXCEEDED"],
-                                 "next_action": "CLOSED_TECH_HOLD"})
-    a1 = group[0]
-    if len(group) == 1:
-        nxt = {CLASS_TECH_ARM: "RERUN_ONCE", CLASS_TECH_RESOURCE: "RERUN_ONCE", CLASS_TECH_TOOL: "FIX_TOOL_NEW_PIN"}.get(a1.get("class"))
-        return out(a1, next_action=nxt)
-    a2 = group[1]
-    if a1.get("class") == CLASS_TECH_TOOL:
-        return out(a2, **{"class": CLASS_TECH_TOOL, "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN"],
-                          "next_action": "FIX_TOOL_NEW_PIN"})
-    if a1.get("class") not in (CLASS_TECH_ARM, CLASS_TECH_RESOURCE):
-        return out(a2, **{"class": CLASS_TECH_TOOL, "tech_reasons": ["RERUN_WITHOUT_TECH"], "next_action": "CLOSED_TECH_HOLD"})
-    if a2.get("class") in (CLASS_OK, CLASS_FAIL):
-        return out(a2, next_action=None, first_attempt_receipt_sha256=a1.get("receipt_sha256"))
-    same = (a1.get("class") == CLASS_TECH_ARM and a2.get("class") == CLASS_TECH_ARM and a1.get("identity") is not None
-            and json.dumps(a1.get("identity"), sort_keys=True) == json.dumps(a2.get("identity"), sort_keys=True)
-            and json.dumps(a1.get("env_key"), sort_keys=True) == json.dumps(a2.get("env_key"), sort_keys=True))
-    if same:
-        gate = a1.get("fail_gate") or identity_gate(a1.get("identity"))
-        return out(a2, **{"class": CLASS_FAIL, "fail_gate": gate, "deterministic_fail": True,
-                          "fail_reasons": ["DETERMINISTIC_TECH_ARM_REPEAT"], "next_action": None,
-                          "first_attempt_receipt_sha256": a1.get("receipt_sha256")})
-    return out(a2, **{"tech_reasons": [*(a2.get("tech_reasons") or []), "SECOND_ATTEMPT_TECH"], "next_action": "CLOSED_TECH_HOLD",
-                      "first_attempt_receipt_sha256": a1.get("receipt_sha256")})
+def _att_rr(a: Any) -> dict[str, Any]:
+    return a.get("run_record") if (isinstance(a, dict) and isinstance(a.get("run_record"), dict)) else {}
+
+
+def _att_receipt(a: Any) -> dict[str, Any] | None:
+    return a.get("receipt") if (isinstance(a, dict) and isinstance(a.get("receipt"), dict)) else None
+
+
+def _att_pin(a: Any) -> Any:
+    rec = _att_receipt(a)
+    return rec.get("input_pin") if rec is not None else _att_rr(a).get("input_pin")
+
+
+def _att_key(a: Any) -> Any:
+    rec = _att_receipt(a)
+    return rec.get("env_key") if rec is not None else _att_rr(a).get("env_key")
 
 
 def _attempts_in_pin(atts: list[dict[str, Any]], pin: str) -> int:
@@ -2193,20 +2773,81 @@ def _attempts_in_pin(atts: list[dict[str, Any]], pin: str) -> int:
 def plan_env_change_rerun(arms_input: dict[str, Any], *, pin: str | None = None) -> dict[str, Any]:
     """Environment change (section 6-4, R3VC-P201): all nine arms once more, counted in the same pin."""
     p = pin or code_pin()
-    counts = {aid: _attempts_in_pin(atts or [], p) for aid, atts in (arms_input or {}).items()}
+    inp = arms_input or {}
+    counts = {aid: _attempts_in_pin(atts or [], p) for aid, atts in inp.items()}
     worst = max(counts.values()) if counts else 0
-    allowed = bool(counts and worst <= 1)
-    return {"allowed": allowed, "max_attempts_in_pin": worst,
-            "reason": None if allowed else "AN_ARM_ALREADY_RAN_TWICE_IN_THIS_PIN (아홉 팔 환경 교체 불가 · 남은 TECH = 3B0_R3_TECH_HOLD)"}
+    missing = [sp["arm_id"] for sp in arm_specs() if not inp.get(sp["arm_id"])]
+    allowed = bool(counts and worst <= 1 and not missing)
+    reason = None
+    if missing:
+        reason = "AN_ARM_HAS_NO_FIRST_ATTEMPT (아홉 팔 모두 첫 판이 있어야 환경 교체)"
+    elif not allowed:
+        reason = "AN_ARM_ALREADY_RAN_TWICE_IN_THIS_PIN (아홉 팔 환경 교체 불가 · 남은 TECH = 3B0_R3_TECH_HOLD)"
+    return {"allowed": allowed, "max_attempts_in_pin": worst, "reason": reason}
+
+
+def env_change_plan(arms_input: dict[str, Any]) -> dict[str, Any] | None:
+    """Q5 minimal (R3T-P107): None = no run record carries an environment-change reason.  Valid = all nine arms have
+    exactly attempts 1 and 2, all in one pin, the same reason on every attempt 2 (none on attempt 1), one software key
+    on the first runs and one different, complete software key on the second runs.  The approval itself is the runner's
+    confirmation flags (the code cannot see it)."""
+    inp = arms_input or {}
+    if not any(_att_rr(a).get("env_change_reason") not in (None, "") for atts in inp.values() for a in (atts or [])):
+        return None
+    errs: list[str] = []
+    reasons: set[Any] = set()
+    pins: set[Any] = set()
+    keys1: set[Any] = set()
+    keys2: set[Any] = set()
+    for sp in arm_specs():
+        atts = sorted(inp.get(sp["arm_id"]) or [], key=lambda a: _int(a.get("attempt")) or 0)
+        if [_int(a.get("attempt")) for a in atts] != [1, 2]:
+            errs.append(f"ATTEMPTS_NOT_ONE_AND_TWO:{sp['tag']}")
+            continue
+        a1, a2 = atts
+        if _att_rr(a1).get("env_change_reason") is not None:
+            errs.append(f"REASON_ON_FIRST_RUN:{sp['tag']}")
+        rsn = _att_rr(a2).get("env_change_reason")
+        if not (isinstance(rsn, str) and _REASON_RE.match(rsn)):
+            errs.append(f"REASON_MISSING:{sp['tag']}")
+        reasons.add(rsn)
+        pins.update({_att_pin(a1), _att_pin(a2)})
+        keys1.add(software_key(_att_key(a1)))
+        keys2.add(software_key(_att_key(a2)))
+    if len(reasons) != 1:
+        errs.append("REASONS_DIFFER")
+    if len(pins) != 1 or not all(_is_hex64(p) for p in pins):
+        errs.append("PINS_DIFFER")
+    if len(keys1) != 1 or len(keys2) != 1:
+        errs.append("SOFTWARE_KEYS_NOT_ONE")
+    else:
+        k1, k2 = next(iter(keys1)), next(iter(keys2))
+        if not software_key_complete(k2) or k1 == k2:
+            errs.append("NEW_SOFTWARE_KEY_NOT_COMPLETE_OR_UNCHANGED")
+    return {"valid": not errs, "errors": errs[:12], "reason": next(iter(reasons)) if len(reasons) == 1 else None}
+
+
+def _resolve_env_change(results: list[dict[str, Any]]) -> dict[str, Any]:
+    """A valid nine-arm environment change: each arm is judged by its attempt 2 (first-run receipt sha256 kept).
+    A first-run FAIL stands (a result is never overwritten; conservative reading, [추론] - README v2)."""
+    rs = sorted(results, key=lambda r: _int(r.get("attempt")) or 0)
+    a1, a2 = rs[0], rs[1]
+    info = {"n_attempts": 2, "env_change": True, "first_attempt_receipt_sha256": a1.get("receipt_sha256"),
+            "first_attempt_class": a1.get("class")}
+    if a1.get("class") == CLASS_FAIL:
+        return _with(a1, next_action=None, env_change_note="FIRST_RUN_FAIL_STANDS", **info)
+    return _with(a2, next_action=None if a2.get("class") in (CLASS_OK, CLASS_FAIL) else "CLOSED_TECH_HOLD", **info)
 
 
 def _arm_results(atts: list[dict[str, Any]], spec: dict[str, Any], accounting: Any) -> list[dict[str, Any]]:
     out = []
     for a in atts:
-        r = classify_attempt(a.get("receipt"), a.get("run_record"), spec, accounting=accounting)
-        r["receipt_sha256"] = a.get("receipt_sha256")
         dir_att = _int(a.get("attempt"))
-        if dir_att is not None and r.get("attempt") is not None and dir_att != r["attempt"]:
+        r = classify_attempt(a.get("receipt"), a.get("run_record"), spec, accounting=accounting, folder_attempt=dir_att)
+        r["receipt_sha256"] = a.get("receipt_sha256")
+        rec = _att_receipt(a)
+        if dir_att is not None and ((r.get("attempt") is not None and dir_att != r["attempt"])
+                                    or (rec is not None and _int(rec.get("attempt")) != dir_att)):
             r = dict(r)
             r["tech_reasons"] = [*r["tech_reasons"], "ATTEMPT_FOLDER_MISMATCH"]
             r["tech_reasons_tool"] = [*r["tech_reasons_tool"], "ATTEMPT_FOLDER_MISMATCH"]
@@ -2217,17 +2858,136 @@ def _arm_results(atts: list[dict[str, Any]], spec: dict[str, Any], accounting: A
     return out
 
 
-def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = None) -> dict[str, Any]:
+def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
+    """Per-arm resolution over the suite (R3T-P107): the environment-change plan, then one software environment over
+    the judged attempts (a lone arm in another Python / NumPy / BLAS = TECH-tool; a FAIL stands)."""
+    specs = arm_specs()
+    inp = arms_input if isinstance(arms_input, dict) else {}
+    plan = env_change_plan(inp)
+    per_arm: dict[str, dict[str, Any]] = {}
+    finals: dict[str, dict[str, Any]] = {}
+    results: dict[str, list[dict[str, Any]]] = {}
+    for sp in specs:
+        aid = sp["arm_id"]
+        atts = inp.get(aid) or []
+        if not atts:
+            fin = resolve_arm([])
+        else:
+            res = _arm_results(atts, sp, accounting)
+            results[aid] = res
+            if plan is not None and plan["valid"]:
+                fin = _resolve_env_change(res)
+            elif plan is not None and len(atts) > 1:
+                fin = _as_tool(resolve_arm(res), "ENV_CHANGE_INVALID", env_change_errors=plan["errors"])
+            else:
+                fin = resolve_arm(res)
+        fin["tag"] = sp["tag"]
+        per_arm[aid] = fin
+        if atts:
+            by_att = {(_int(a.get("attempt"))): a for a in atts}
+            finals[aid] = by_att.get(fin.get("final_attempt")) or atts[-1]
+    keys = {aid: software_key(_att_key(a)) for aid, a in finals.items()}
+    if len(set(keys.values())) > 1:
+        ranked: dict[Any, int] = {}
+        for k in keys.values():
+            ranked[k] = ranked.get(k, 0) + 1
+        order = sorted(ranked.values(), reverse=True)
+        major = max(ranked, key=lambda k: ranked[k]) if (len(order) == 1 or order[0] > order[1]) else None
+        for aid, k in keys.items():
+            if major is not None and k == major:
+                continue
+            if per_arm[aid].get("class") == CLASS_FAIL:
+                per_arm[aid]["env_note"] = "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"
+                continue
+            per_arm[aid] = _as_tool(per_arm[aid], "SOFTWARE_KEY_DIFFERS_FROM_SUITE", tag=per_arm[aid].get("tag"))
+    unexpected = sorted(k for k in inp if k not in {sp["arm_id"] for sp in specs})
+    return {"per_arm": per_arm, "finals": finals, "extra": ["UNEXPECTED_ARM_FOLDER"] if unexpected else [], "plan": plan,
+            "results": results}
+
+
+def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = None, pin: str | None = None) -> dict[str, Any]:
+    """Single-arm rerun permission from the same suite resolution the verdict uses (R3T-P107 · agy ④).
+
+    next attempt = the arm's largest folder number + 1.  In the current pin: only RERUN_ONCE.  An arm whose attempts
+    are all in an older pin that resolved TECH-tool may make its first run in the current (fixed) pin."""
     specs = spec_by_id()
     if arm_id not in specs:
         return {"allowed": False, "reason": "NOT_A_REGISTERED_ARM"}
     atts = (arms_input or {}).get(arm_id) or []
     if not atts:
         return {"allowed": False, "reason": "NO_FIRST_ATTEMPT"}
-    fin = resolve_arm(_arm_results(atts, specs[arm_id], accounting))
-    if fin.get("next_action") == "RERUN_ONCE":
-        return {"allowed": True, "next_attempt": len(atts) + 1, "class": fin.get("class")}
+    suite = resolve_suite(arms_input, accounting=accounting)
+    fin = suite["per_arm"][arm_id]
+    nums = [n for n in (_int(a.get("attempt")) for a in atts) if n is not None]
+    nxt = (max(nums) + 1) if nums else None
+    if nxt is None or nxt > ATTEMPT_MAX:
+        return {"allowed": False, "reason": "ATTEMPT_NUMBER_LIMIT", "class": fin.get("class")}
+    if suite["plan"] is not None:
+        return {"allowed": False, "reason": "ENVIRONMENT_CHANGE_RECORDED", "class": fin.get("class")}
+    cur = pin or code_pin()
+    last = sorted(atts, key=lambda a: _int(a.get("attempt")) or 0)[-1]
+    last_res = sorted(suite["results"].get(arm_id) or [], key=lambda r: _int(r.get("attempt")) or 0)
+    if _att_pin(last) == cur:
+        ok = fin.get("next_action") == "RERUN_ONCE"
+    else:
+        # the first run in the current (fixed) pin: only after a TECH-tool in an older pin that its receipt proves
+        ok = (fin.get("class") == CLASS_TECH_TOOL and fin.get("next_action") == "FIX_TOOL_NEW_PIN"
+              and bool(last_res) and last_res[-1].get("pin_verified") is True)
+    if ok:
+        return {"allowed": True, "next_attempt": nxt, "class": fin.get("class")}
     return {"allowed": False, "reason": f"NEXT_ACTION_{fin.get('next_action')}", "class": fin.get("class")}
+
+
+def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None, current_key: Any = None,
+                           pin: str | None = None) -> dict[str, Any]:
+    """Runner rerun-env precondition: plan_env_change_rerun + every arm has only its first run (current pin) + the
+    current software key is complete and differs from the first runs' one key + the suite is in TECH (an environment
+    change only re-runs a TECH state; never after a PASS / HOLD verdict)."""
+    base = plan_env_change_rerun(arms_input, pin=pin)
+    errs = [] if base["allowed"] else [str(base["reason"])]
+    inp = arms_input or {}
+    for sp in arm_specs():
+        if [_int(a.get("attempt")) for a in (inp.get(sp["arm_id"]) or [])] != [1]:
+            errs.append(f"NOT_ONLY_FIRST_RUN:{sp['tag']}")
+    k1 = {software_key(_att_key(a)) for atts in inp.values() for a in (atts or [])}
+    cur = software_key(current_key if current_key is not None else env_key(env_record()))
+    if len(k1) != 1 or not software_key_complete(cur) or cur in k1:
+        errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
+    try:
+        ev = evaluate_r3(inp, accounting=accounting)
+        if ev.get("verdict") != VERDICT_TECH:
+            errs.append("SUITE_NOT_TECH")
+    except Exception as exc:  # noqa: BLE001
+        errs.append(f"EVALUATION_ERROR:{type(exc).__name__}")
+    return {"allowed": not errs, "errors": errs[:12], "max_attempts_in_pin": base["max_attempts_in_pin"]}
+
+
+def run_attempt_problems(arms_input: dict[str, Any], specs: list[dict[str, Any]], attempt: int, env_reason: Any, *,
+                         accounting: Any = None) -> list[str]:
+    """--run guard (R3T-P107): the attempt number = the arm's next folder number, and a rerun is one the evaluator
+    allows (the same function the runner asks), before any folder is created."""
+    errs: list[str] = []
+    inp = arms_input or {}
+    if env_reason is not None:
+        if not (isinstance(env_reason, str) and _REASON_RE.match(env_reason)):
+            errs.append("ENV_CHANGE_REASON_FORM")
+        if int(attempt) != 2 or sorted(sp["arm_id"] for sp in specs) != sorted(sp["arm_id"] for sp in arm_specs()):
+            errs.append("ENV_CHANGE_NEEDS_ALL_ARMS_ATTEMPT_2")
+        chk = env_change_allowed_now(inp, accounting=accounting)
+        if not chk["allowed"]:
+            errs.extend(chk["errors"][:4])
+        return errs
+    for sp in specs:
+        atts = inp.get(sp["arm_id"]) or []
+        nums = sorted(n for n in (_int(a.get("attempt")) for a in atts) if n is not None)
+        want = (nums[-1] + 1) if nums else 1
+        if int(attempt) != want:
+            errs.append(f"{sp['arm_id']}:ATTEMPT_NOT_NEXT")
+        elif int(attempt) > 1:
+            ra = rerun_allowed(inp, sp["arm_id"], accounting=accounting)
+            if not ra.get("allowed") or ra.get("next_attempt") != int(attempt):
+                errs.append(f"{sp['arm_id']}:RERUN_NOT_ALLOWED")
+    return errs
 
 
 # ---------------------------------------------------------------------------
@@ -2250,7 +3010,35 @@ def gc1_overlay(g: dict[str, Any], r_min: float, *, r_max: float | None = None, 
             "R_infinite": bool(r_used is not None and not math.isfinite(r_used)), "ga": ga, "sat": sat, "ord": ordk}
 
 
+class NotComputable:
+    """A value emptied by a confirmed cause (early exit, deterministic FAIL) of a FAIL arm (R3T-P113 · registration
+    먼저 가르기 3): its cells read 'not computable · cause', never a MISSING (TECH-tool) cell nor a gate FAIL."""
+
+    __slots__ = ("cause",)
+
+    def __init__(self, cause: str) -> None:
+        self.cause = str(cause)
+
+    def __repr__(self) -> str:
+        return f"NotComputable({self.cause})"
+
+
+def _nc_of(*vals: Any) -> NotComputable | None:
+    return next((v for v in vals if isinstance(v, NotComputable)), None)
+
+
+def _plain(v: Any) -> Any:
+    return None if isinstance(v, NotComputable) else v
+
+
+def _not_computable(nc: NotComputable) -> dict[str, Any]:
+    return {"computable": False, "pass": None, "reason": "NOT_COMPUTABLE", "cause": nc.cause, "tech_class": None}
+
+
 def eval_ladder(x1: Any, x2: Any, x3: Any, *, r_min: float, r_max: float | None = None, ga_frac: float | None = None) -> dict[str, Any]:
+    nc = _nc_of(x1, x2, x3)
+    if nc is not None:
+        return _not_computable(nc)
     vals = [x1, x2, x3]
     if not all(_is_num(v) for v in vals):
         return {"computable": False, "pass": None, "reason": "MISSING", "tech_class": CLASS_TECH_TOOL}
@@ -2267,6 +3055,9 @@ def eval_ladder(x1: Any, x2: Any, x3: Any, *, r_min: float, r_max: float | None 
 
 
 def eval_time_pair(base: Any, fine: Any) -> dict[str, Any]:
+    nc = _nc_of(base, fine)
+    if nc is not None:
+        return _not_computable(nc)
     if not (_is_num(base) and _is_num(fine)):
         return {"computable": False, "pass": None, "reason": "MISSING", "tech_class": CLASS_TECH_TOOL}
     if not (math.isfinite(float(base)) and math.isfinite(float(fine))):
@@ -2305,32 +3096,49 @@ def _seed_contrast(vals: dict[str, dict[str, Any]]) -> dict[str, Any]:
 
 
 def c_rules_eval(vals: dict[str, dict[str, Any]], rules: dict[str, Any]) -> dict[str, Any]:
+    """C items; pass = False if a computable item fails, None if an item is not computable (a confirmed cause emptied
+    it, R3T-P113) and none fails, else True."""
     tps: dict[str, Any] = {}
-    ok = True
+    fail = False
+    nc = False
     computable = True
+
+    def take(p: dict[str, Any]) -> None:
+        nonlocal fail, nc
+        if p.get("reason") == "NOT_COMPUTABLE":
+            nc = True
+        elif not p.get("pass"):
+            fail = True
+
     for q, b, f in rules["time_pairs"]:
         p = eval_time_pair(vals[b].get(q), vals[f].get(q))
         tps[f"{q}:{b}->{f}"] = p
         if not p.get("computable"):
             computable = computable and p.get("reason") == "ZERO_DENOMINATOR"
-        ok = ok and bool(p.get("pass"))
+        take(p)
     lads: dict[str, Any] = {}
     for lad in rules["ladders"]:
         x = [vals[a].get(lad["q"]) for a in lad["arms"]]
         e = eval_ladder(*x, r_min=lad["r_min"], r_max=lad["r_max"], ga_frac=lad["ga_frac"])
         lads[f"{lad['q']}:{'-'.join(lad['arms'])}"] = e
-        ok = ok and bool(e.get("pass"))
+        take(e)
     sc = None
     if rules.get("seed_contrast"):
         sc = _seed_contrast(vals)
         if not sc["computable"]:
             computable = False
-        ok = ok and bool(sc.get("pass"))
-    return {"pass": bool(ok), "computable": computable, "time_pairs": tps, "ladders": lads, "seed_contrast": sc}
+            if sc.get("reason") == "NOT_COMPUTABLE":
+                nc = True
+            else:
+                fail = True
+        elif not sc.get("pass"):
+            fail = True
+    passed: bool | None = False if fail else (None if nc else True)
+    return {"pass": passed, "computable": computable, "time_pairs": tps, "ladders": lads, "seed_contrast": sc}
 
 
-def _verdict_from(l_ok: bool, neg_ok: bool, nonzero_ok: bool, c_ok: bool) -> str:
-    return VERDICT_PASS if (l_ok and neg_ok and nonzero_ok and c_ok) else VERDICT_HOLD
+def _verdict_from(l_ok: Any, neg_ok: Any, nonzero_ok: Any, c_ok: Any) -> str:
+    return VERDICT_PASS if (l_ok is True and neg_ok is True and nonzero_ok is True and c_ok is True) else VERDICT_HOLD
 
 
 def _rules_with(**changes: Any) -> dict[str, Any]:
@@ -2396,9 +3204,13 @@ def hypothetical_table(ctx: dict[str, Any]) -> list[dict[str, Any]]:
     add("S6", "(f3) GC-1 upper cap restored", loc, {"P_bar_W": c1, "P_dwell": c2},
         full(_rules_with(ladders=[lad("P_bar_W", ("R2", "R3", "R9"), 1.677, R_MAX_F3["P_bar_W"]),
                                   lad("P_dwell", ("R1", "R2", "R3"), 0.843, R_MAX_F3["P_dwell"])])), why)
-    # S7: L-C (partial positive sum == 0) on the nine arms
-    add("S7", "(e4) L-C sum_pos_subproj == 0", bool(l_c_ok["all"]), {"per_arm": l_c_ok["per_arm"]},
-        _verdict_from(bool(l_c_ok["all"]) and l_ok, neg_ok, nz_ok, c_rules_eval(vals, reg)["pass"]))
+    # S7: L-C (partial positive sum == 0) on the nine arms (an arm emptied by a confirmed cause = not computable)
+    if l_c_ok["all"] is None:
+        add("S7", "(e4) L-C sum_pos_subproj == 0", "NOT_COMPUTABLE", {"per_arm": l_c_ok["per_arm"]}, "NOT_COMPUTABLE",
+            "NOT_COMPUTABLE")
+    else:
+        add("S7", "(e4) L-C sum_pos_subproj == 0", bool(l_c_ok["all"]), {"per_arm": l_c_ok["per_arm"]},
+            _verdict_from(bool(l_c_ok["all"]) and l_ok, neg_ok, nz_ok, c_rules_eval(vals, reg)["pass"]))
     # S8: P_bar_W 18 -> 24 -> 36c (C-1 ladder) as a gate
     l8 = eval_ladder(*[vals[a].get("P_bar_W") for a in ("R1", "R2", "R3")], r_min=0.843)
     loc, why = local_of([l8])
@@ -2443,7 +3255,7 @@ def report_only_cells(ctx: dict[str, Any]) -> dict[str, Any]:
         "I_pinch_diag": {"ladder_18_24_36": eval_ladder(*[vals[a].get("I_pinch") for a in ("R1", "R2", "R3")], r_min=0.843),
                          "pairs": {c: eval_time_pair(vals[b].get("I_pinch"), vals[f].get("I_pinch"))
                                    for c, b, f in (("18", "R1", "R4"), ("24", "R2", "R5"), ("36", "R3", "R6"))}},
-        "seed_contrast_36c": {"values": {s: {q: vals[t].get(q) for q in ("P_bar_W", "P_dwell")}
+        "seed_contrast_36c": {"values": {s: {q: _plain(vals[t].get(q)) for q in ("P_bar_W", "P_dwell")}
                                          for s, t in (("s404", "R3"), ("s202", "R7"), ("s101", "R8"))}},
         "per_arm": ctx.get("per_arm_report", {}),
     }
@@ -2560,23 +3372,10 @@ def _norm_reason(r: str) -> str:
 def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
     specs = arm_specs()
     inp = arms_input if isinstance(arms_input, dict) else {}
-    per_arm: dict[str, dict[str, Any]] = {}
-    finals: dict[str, dict[str, Any]] = {}
-    extra: list[str] = []
-    for sp in specs:
-        atts = inp.get(sp["arm_id"]) or []
-        if not atts:
-            fin = resolve_arm([])
-        else:
-            fin = resolve_arm(_arm_results(atts, sp, accounting))
-        fin["tag"] = sp["tag"]
-        per_arm[sp["arm_id"]] = fin
-        if atts:
-            by_att = {(_int(a.get("attempt"))): a for a in atts}
-            finals[sp["arm_id"]] = by_att.get(fin.get("final_attempt")) or atts[-1]
-    unexpected = sorted(k for k in inp if k not in {sp["arm_id"] for sp in specs})
-    if unexpected:
-        extra.append("UNEXPECTED_ARM_FOLDER")
+    suite = resolve_suite(inp, accounting=accounting)
+    per_arm: dict[str, dict[str, Any]] = suite["per_arm"]
+    finals: dict[str, dict[str, Any]] = suite["finals"]
+    extra: list[str] = list(suite["extra"])
     # replay (record only unless both keys are complete and equal)
     replay: dict[str, Any] = {}
     for tag in ("R7", "R8"):
@@ -2594,66 +3393,99 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
     if extra or any(is_tech(f.get("class")) for f in per_arm.values()):
         return s3b._sanitize_json(_tech_summary(per_arm, extra))
 
-    # values for C (final attempts, all OK or FAIL here)
+    # values for C (final attempts, all OK or FAIL here).  v2 (R3T-P113): an arm whose values were emptied by its own
+    # confirmed cause (early exit, deterministic FAIL) carries 'not computable · cause' cells; gates are True / False /
+    # None (not computable) and the reasons list only the gates that are false.
     by_tag = {sp["tag"]: sp for sp in specs}
     vals: dict[str, dict[str, Any]] = {}
     l_c: dict[str, Any] = {}
-    neg_ok = True
-    nonzero_ok = True
-    l_ok = True
+    not_computable: dict[str, str] = {}
+    arm_l: dict[str, bool] = {}
+    neg_vals: dict[str, Any] = {}
+    nz_vals: dict[str, Any] = {}
     per_arm_report: dict[str, Any] = {}
     reasons: list[str] = []
     for tag, sp in by_tag.items():
         fin = per_arm[sp["arm_id"]]
         rec = (finals.get(sp["arm_id"]) or {}).get("receipt") or {}
         core = rec.get("core_result_raw") if isinstance(rec.get("core_result_raw"), dict) else {}
-        vals[tag] = {q: core.get(q) for q in LOADS}
         ls = core.get("ledger_summary") if isinstance(core.get("ledger_summary"), dict) else {}
-        l_c[tag] = bool(_fin(ls.get("sum_pos_subproj")) == 0.0)
+        cls = fin.get("class")
         gates = fin.get("gates") or {}
-        if fin.get("class") == CLASS_FAIL:
+        cause = None
+        if cls == CLASS_FAIL:
+            if rec.get("status") in EARLY_EXIT_STATUSES:
+                cause = f"EARLY_EXIT:{rec.get('status')}"
+            elif fin.get("deterministic_fail"):
+                cause = f"DETERMINISTIC_FAIL:{fin.get('fail_gate')}"
+        if cause is not None:
+            not_computable[tag] = cause
+            vals[tag] = {q: NotComputable(cause) for q in LOADS}
+            l_c[tag] = None
+        else:
+            vals[tag] = {q: core.get(q) for q in LOADS}
+            l_c[tag] = bool(_fin(ls.get("sum_pos_subproj")) == 0.0)
+        a_l, a_neg, a_nz = True, None, None
+        if cls == CLASS_FAIL:
             g = fin.get("fail_gate")
             if fin.get("deterministic_fail"):
                 if g == "NEG":
-                    neg_ok = False
+                    a_neg = False
                 elif g == "C":
-                    nonzero_ok = False
+                    a_nz = False
                 else:
-                    l_ok = False
+                    a_l = False
             for fr in fin.get("fail_reasons") or []:
                 if fr.startswith("NONZERO_PINCH"):
-                    nonzero_ok = False
+                    a_nz = False
                 elif fr.startswith("NEG_"):
-                    neg_ok = False
+                    a_neg = False
                 elif not fr.startswith("DETERMINISTIC"):
-                    l_ok = False
+                    a_l = False
         if gates.get("L") is False:
-            l_ok = False
-        if tag in NEG_TAGS and gates.get("NEG") is not True and not fin.get("deterministic_fail"):
-            neg_ok = False
-        if gates.get("C_nonzero") is False:
-            nonzero_ok = False
+            a_l = False
+        arm_l[tag] = a_l
+        if tag in NEG_TAGS:
+            if a_neg is None:
+                a_neg = None if cause is not None else (gates.get("NEG") if isinstance(gates.get("NEG"), bool) else None)
+            neg_vals[tag] = a_neg
+        if a_nz is None:
+            a_nz = None if cause is not None else (gates.get("C_nonzero") if isinstance(gates.get("C_nonzero"), bool) else None)
+        nz_vals[tag] = a_nz
         obs = rec.get("observer") if isinstance(rec.get("observer"), dict) else {}
-        per_arm_report[tag] = {
-            "pinched_disk_ids_dwell_end": core.get("pinched_disk_ids_dwell_end"),
-            "ke_over_e_tot_dwell_last_step_start": obs.get("ke_over_e_tot_dwell_last_step_start"),
-            "ke_over_e_tot_release_start": core.get("ke_over_e_tot_release_start"),
-            "dwell_series": obs.get("dwell_series"),
-            "blade_positive_work_by_phase": obs.get("per_phase"),
-            "la": judge_la(rec) if rec else None,
-        }
+        if cause is not None and not core:
+            per_arm_report[tag] = {"not_computable": cause}
+        else:
+            per_arm_report[tag] = {
+                "pinched_disk_ids_dwell_end": core.get("pinched_disk_ids_dwell_end"),
+                "ke_over_e_tot_dwell_last_step_start": obs.get("ke_over_e_tot_dwell_last_step_start"),
+                "ke_over_e_tot_release_start": core.get("ke_over_e_tot_release_start"),
+                "dwell_series": obs.get("dwell_series"),
+                "blade_positive_work_by_phase": obs.get("per_phase"),
+                "la": judge_la(rec) if rec else None,
+                "not_computable": cause,
+            }
+
+    def tri(xs: Any) -> bool | None:
+        xs = list(xs)
+        return False if any(x is False for x in xs) else (None if any(x is None for x in xs) else True)
+
+    l_ok = all(arm_l.values())
+    neg_ok = tri(neg_vals.values())
+    nonzero_ok = tri(nz_vals.values())
     c_eval = c_rules_eval(vals, RULES_REGISTERED)
-    c_ok = bool(nonzero_ok and c_eval["pass"])
-    gates_out = {"G3B0-R3-L": bool(l_ok), "G3B0-R3-NEG": bool(neg_ok), "G3B0-R3-C": c_ok}
-    verdict = VERDICT_PASS if all(gates_out.values()) else VERDICT_HOLD
-    if not l_ok:
+    c_ok = tri([nonzero_ok, c_eval["pass"]])
+    gates_out = {"G3B0-R3-L": l_ok, "G3B0-R3-NEG": neg_ok, "G3B0-R3-C": c_ok}
+    verdict = VERDICT_PASS if all(v is True for v in gates_out.values()) else VERDICT_HOLD
+    if l_ok is False:
         reasons.append("GATE_FAIL_L")
-    if not neg_ok:
+    if neg_ok is False:
         reasons.append("GATE_FAIL_NEG")
-    if not c_ok:
+    if c_ok is False:
         reasons.append("GATE_FAIL_C")
+    l_c_all = None if any(v is None for v in l_c.values()) else all(l_c.values())
     ctx = {"values": vals, "l_ok": l_ok, "neg_ok": neg_ok, "nonzero_ok": nonzero_ok,
-           "l_c_ok": {"all": all(l_c.values()), "per_arm": l_c}, "per_arm_report": per_arm_report}
+           "l_c_ok": {"all": l_c_all, "per_arm": l_c}, "per_arm_report": per_arm_report}
     out: dict[str, Any] = {
         **LABELS,
         "schema": SUMMARY_SCHEMA,
@@ -2665,16 +3497,18 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
         "arms": {aid: {"tag": f.get("tag"), "class": f.get("class"), "fail_reasons": f.get("fail_reasons"),
                        "fail_gate": f.get("fail_gate"), "deterministic_fail": f.get("deterministic_fail"),
                        "receipt_sha256": f.get("receipt_sha256"), "first_attempt_receipt_sha256": f.get("first_attempt_receipt_sha256"),
-                       "attempts": f.get("n_attempts")} for aid, f in per_arm.items()},
+                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change"))} for aid, f in per_arm.items()},
         "details": {
-            "L": {tag: {"class": per_arm[by_tag[tag]["arm_id"]].get("class"), "gate_L": (per_arm[by_tag[tag]["arm_id"]].get("gates") or {}).get("L")}
-                  for tag in by_tag},
-            "NEG": {tag: (per_arm[by_tag[tag]["arm_id"]].get("gates") or {}).get("NEG") for tag in NEG_TAGS},
+            "L": {tag: {"class": per_arm[by_tag[tag]["arm_id"]].get("class"), "gate_L": arm_l[tag]} for tag in by_tag},
+            "NEG": {tag: neg_vals.get(tag) for tag in NEG_TAGS},
             "C": {"nonzero_ok": nonzero_ok, "time_pairs": c_eval["time_pairs"],
                   "ladders": {"P_bar_W": c_eval["ladders"]["P_bar_W:R2-R3-R9"], "P_dwell": c_eval["ladders"]["P_dwell:R1-R2-R3"]}},
+            "not_computable": not_computable,
         },
         "replay": replay,
     }
+    if suite["plan"] is not None:
+        out["environment_change"] = {"valid": suite["plan"]["valid"], "reason": suite["plan"]["reason"]}
     try:
         out["hypothetical_table"] = hypothetical_table(ctx)
     except Exception as exc:  # noqa: BLE001 - report only: never changes the verdict
@@ -2689,13 +3523,16 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
 
 
 def load_accounting(out_dir: Path) -> dict[str, str]:
+    """Job accounting lines '<job id> <STATE>'.  v2 (R3T-P109): two different states for one job = 'CONFLICT'
+    (unresolved: never a resource state, so never a rerun permission)."""
     p = Path(out_dir) / ACCOUNTING_NAME
     acc: dict[str, str] = {}
     if p.is_file():
         for ln in p.read_text(encoding="utf-8", errors="replace").splitlines():
             parts = ln.split()
             if len(parts) == 2 and parts[0].isdigit() and re.fullmatch(r"[A-Z_]+", parts[1]):
-                acc[parts[0]] = parts[1]
+                prev = acc.get(parts[0])
+                acc[parts[0]] = parts[1] if prev in (None, parts[1]) else "CONFLICT"
     return acc
 
 
@@ -2742,12 +3579,18 @@ def make_summary(out_dir: Path, *, wall_s: float) -> dict[str, Any]:
     return summ
 
 
+SUMMARY_RUN_FIELDS = ("wall_s", "env", "code_sha256")
+
+
 def verify_summary(summary: Any, arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
+    """Stored summary == re-evaluation, field by field, and NO other field (R3T-P110: a TECH summary with gates,
+    details, a hypothetical table or comparison values added is not verified)."""
     if not isinstance(summary, dict):
         return {"pass": False, "errors": ["summary_not_a_dict"]}
     ev = json.loads(json.dumps(evaluate_r3(arms_input, accounting=accounting), ensure_ascii=False, allow_nan=False))
     errs = [f"summary_field:{k}" for k, v in ev.items()
             if json.loads(json.dumps(s3b._sanitize_json(summary.get(k)), ensure_ascii=False, allow_nan=False)) != v]
+    errs.extend(f"summary_extra_field:{k}" for k in sorted(set(summary) - set(ev) - set(SUMMARY_RUN_FIELDS)))
     return {"pass": not errs, "errors": errs}
 
 
@@ -2925,21 +3768,46 @@ def run_dry_bench(steps: int, *, workers: int, slurm_mem_gb: float) -> dict[str,
     return prelaunch_rule(probes[36], probes[48], workers=workers, slurm_mem_gb=slurm_mem_gb, steps=steps)
 
 
-def read_probe(path: Path) -> str:
-    """The decision only if the stored probes reproduce it under the fixed rule; else FAIL."""
+def read_probe(path: Path, *, workers: Any = None, slurm_mem_gb: Any = None, steps: Any = None,
+               for_launch: bool = False) -> str:
+    """The decision only if the stored probes reproduce it under the fixed rule; else FAIL.
+
+    v2 (R3T-P108 · agy P2-01): the record must be this registration's s202 probe; values passed here must equal the
+    stored ones (the probe marker binds to the run folder's own settings); for_launch = the registered launch: 200
+    probe steps, nine workers, and the rule re-applied with the launch's job memory (the answer is that decision)."""
     try:
         d = _load_json_strict(Path(path))
     except Exception:  # noqa: BLE001
         return "FAIL"
-    if not isinstance(d, dict) or d.get("schema") != PROBE_SCHEMA:
+    if not isinstance(d, dict) or d.get("schema") != PROBE_SCHEMA or d.get("registration") != REGISTRATION:
+        return "FAIL"
+    if type(d.get("probe_seed")) is not int or d.get("probe_seed") != PROBE_SEED:
+        return "FAIL"
+    st_w, st_s, st_m = d.get("workers"), d.get("steps"), d.get("slurm_mem_gb")
+    if type(st_w) is not int or type(st_s) is not int or not _is_num(st_m) or st_w < 1 or st_s < 1:
         return "FAIL"
     try:
-        again = prelaunch_rule(d.get("probe36"), d.get("probe48"), workers=int(d.get("workers")),
-                               slurm_mem_gb=float(d.get("slurm_mem_gb")), steps=int(d.get("steps")))
+        again = prelaunch_rule(d.get("probe36"), d.get("probe48"), workers=st_w, slurm_mem_gb=float(st_m), steps=st_s)
     except Exception:  # noqa: BLE001
         return "FAIL"
     dec = again.get("decision")
     if dec != d.get("decision") or dec not in ("LAUNCH_OK", "LAUNCH_BLOCKED"):
+        return "FAIL"
+    try:
+        if workers is not None and int(workers) != st_w:
+            return "FAIL"
+        if steps is not None and int(steps) != st_s:
+            return "FAIL"
+        if for_launch:
+            if st_s != PROBE_STEPS_REG or st_w != R3_WORKERS:
+                return "FAIL"
+            mem = float(slurm_mem_gb) if slurm_mem_gb is not None else float(st_m)
+            now = prelaunch_rule(d.get("probe36"), d.get("probe48"), workers=R3_WORKERS, slurm_mem_gb=mem, steps=st_s)
+            dec = now.get("decision")
+            return str(dec) if dec in ("LAUNCH_OK", "LAUNCH_BLOCKED") else "FAIL"
+        if slurm_mem_gb is not None and float(slurm_mem_gb) != float(st_m):
+            return "FAIL"
+    except (TypeError, ValueError):
         return "FAIL"
     return str(dec)
 
@@ -3009,7 +3877,10 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
         errs: list[str] = []
         for sp in specs:
             atts = inp.get(sp["arm_id"]) or []
-            if not atts or not all(isinstance(a.get("receipt"), dict) and isinstance(a.get("run_record"), dict) for a in atts):
+            # v2 (R3T-P204): the final attempt has its receipt and run record; earlier attempts their run record
+            # (a TECH stop without a receipt, e.g. an OOM kill, is confirmed by the run record and the accounting)
+            if not atts or not isinstance(atts[-1].get("receipt"), dict) \
+                    or not all(isinstance(a.get("run_record"), dict) for a in atts):
                 errs.append(f"incomplete:{sp['arm_id']}")
         if not summary_p.is_file():
             errs.append("summary_missing")
@@ -3054,6 +3925,12 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
         if not hy["pass"]:
             cats = ",".join(f"{k}={v}" for k, v in sorted(hy["hits"].items()))
             return 2, f"STOP HYGIENE scan found identity or address text ({cats}) in {len(hy['files_with_hits'])} file(s)"
+        if not partial:
+            # v2 (R3T-P110): the staged copy (what the archive restores) re-evaluates to the stored summary, field by
+            # field and with no extra field - else the archive would restore to another verdict or exposure
+            back = verify_summary(_load_json_strict(stage / SUMMARY_NAME), load_out(stage), accounting=load_accounting(stage))
+            if not back["pass"]:
+                return 2, "STOP bundle restore check failed (" + "; ".join(back["errors"][:6]) + ") - use bundle-partial for recovery"
         sums = "".join(f"{hashlib.sha256((stage / f).read_bytes()).hexdigest()}  {f}\n" for f in sorted(rels))
         (stage / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
         all_files = sorted([*rels, "SHA256SUMS.txt"])
@@ -3161,6 +4038,8 @@ def cmd_check() -> tuple[int, dict[str, Any]]:
         geom = {"pass": False, "rule_pass_count": 0, "mismatches": [f"ERROR:{type(exc).__name__}"]}
     if not geom.get("pass"):
         errs.append("geometry_s404")
+    if set(LOCKED_CORE_FILES) != {rel for rel in c0d.FROZEN_PINS if rel.endswith(".py")}:
+        errs.append("locked_core_list")
     env = env_record()
     ok = not errs
     return (0 if ok else 2), s3b._sanitize_json({
@@ -3177,6 +4056,8 @@ def cmd_check() -> tuple[int, dict[str, Any]]:
         "python_version": env["python_version"],
         "numpy_version": env["numpy_version"],
         "env_key": env_key(env),
+        "env_key_complete": _key_complete(env_key(env)),
+        "locked_core_files": len(LOCKED_CORE_FILES),
         "errors": errs,
     })
 
@@ -3194,11 +4075,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--probe", type=int, default=None, help="internal: one contact-active probe at these cells")
     ap.add_argument("--probe-steps", type=int, default=PROBE_STEPS_DEFAULT, help="steps for --probe")
     ap.add_argument("--dry-bench", action="store_true", help="36c and 48c probes, then the fixed pre-launch rule")
-    ap.add_argument("--dry-bench-steps", type=int, default=PROBE_STEPS_DEFAULT, help="steps per probe")
+    ap.add_argument("--dry-bench-steps", type=int, default=None, help="steps per probe (default 200; with --read-probe: must equal the record)")
     ap.add_argument("--read-probe", type=Path, default=None, help="print the probe decision if it reproduces")
+    ap.add_argument("--for-launch", action="store_true", help="with --read-probe: the registered launch (200 steps, nine workers, this job memory)")
     ap.add_argument("--run", action="store_true", help="run registered arms (first-author launch approval required)")
     ap.add_argument("--arms", type=str, default="all", help="'all' or comma-separated arm ids")
-    ap.add_argument("--attempt", type=int, default=1, help="attempt number (1 = first run, 2 = the single rerun)")
+    ap.add_argument("--attempt", type=int, default=1, help="attempt number = the arm's next folder number (the evaluator decides reruns)")
     ap.add_argument("--env-change-reason", type=str, default=None, help="written before opening values (environment change)")
     ap.add_argument("--evaluate-only", action="store_true", help="print the evaluation of --out")
     ap.add_argument("--verify-out", action="store_true", help="verify receipts and summary in --out")
@@ -3211,12 +4093,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None, help="output folder (receipts) or output file (reports)")
     ap.add_argument("--run-dir", type=Path, default=None, help="stage folder (bundle)")
     ap.add_argument("--dest", type=Path, default=None, help="archive path (bundle)")
-    ap.add_argument("--workers", type=int, default=R3_WORKERS, help="worker processes (one arm each)")
+    ap.add_argument("--workers", type=int, default=None, help="worker processes (one arm each; default 9)")
     ap.add_argument("--limit-s", type=float, default=DEFAULT_LIMIT_S, help="per-arm wall limit in seconds")
-    ap.add_argument("--slurm-mem-gb", type=float, default=32.0, help="job memory for the probe memory rule")
+    ap.add_argument("--slurm-mem-gb", type=float, default=None, help="job memory for the probe memory rule (default 32)")
     ap.add_argument("--extra-path", action="append", default=[], help="extra path text that must not appear (bundle)")
     ap.add_argument("--denylist", type=str, default=None, help="external deny-list file (outside the repository)")
     a = ap.parse_args(argv)
+    n_workers = R3_WORKERS if a.workers is None else int(a.workers)
+    mem_gb = 32.0 if a.slurm_mem_gb is None else float(a.slurm_mem_gb)
+    bench_steps = PROBE_STEPS_DEFAULT if a.dry_bench_steps is None else int(a.dry_bench_steps)
 
     if a.plan:
         rows = [{k: sp[k] for k in ("tag", "arm_id", "role", "cells", "seed", "nu_exact", "dt_hex", "planned_steps")} for sp in arm_specs()]
@@ -3239,12 +4124,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.dry_bench:
         if a.out is None:
             raise SystemExit("ERROR: --dry-bench needs --out FILE")
-        res = run_dry_bench(a.dry_bench_steps, workers=a.workers, slurm_mem_gb=a.slurm_mem_gb)
+        res = run_dry_bench(bench_steps, workers=n_workers, slurm_mem_gb=mem_gb)
         _atomic_write_json(a.out, res)
         print(f"PROBE decision={res['decision']} errors={len(res.get('errors') or [])}", flush=True)
         return 0 if res["decision"] in ("LAUNCH_OK", "LAUNCH_BLOCKED") else 2
     if a.read_probe is not None:
-        dec = read_probe(a.read_probe)
+        dec = read_probe(a.read_probe, workers=a.workers, slurm_mem_gb=a.slurm_mem_gb, steps=a.dry_bench_steps,
+                         for_launch=bool(a.for_launch))
         print(dec)
         return 0 if dec in ("LAUNCH_OK", "LAUNCH_BLOCKED") else 2
     if a.hygiene_scan is not None:
@@ -3261,13 +4147,21 @@ def main(argv: list[str] | None = None) -> int:
         inp = load_out(a.out)
         errs: list[str] = []
         for sp in arm_specs():
-            for ent in inp.get(sp["arm_id"], []) or [None]:
-                if ent is None:
-                    errs.append(f"{sp['arm_id']}:absent")
+            ents = sorted(inp.get(sp["arm_id"], []) or [], key=lambda e: e.get("attempt") or 0)
+            if not ents:
+                errs.append(f"{sp['arm_id']}:absent")
+                continue
+            # the attempts of the arm's last pin block (an older pin that resolved TECH-tool is history, R3T-P107)
+            last_pin = _att_pin(ents[-1])
+            for ent in ents:
+                if _att_pin(ent) not in (last_pin, None):
                     continue
-                r = classify_attempt(ent.get("receipt"), ent.get("run_record"), sp, accounting=load_accounting(a.out))
+                r = classify_attempt(ent.get("receipt"), ent.get("run_record"), sp, accounting=load_accounting(a.out),
+                                     folder_attempt=ent.get("attempt"))
                 if r["tech_reasons_tool"]:
                     errs.append(f"{sp['arm_id']}:attempt_{ent.get('attempt')}:{','.join(r['tech_reasons_tool'][:3])}")
+        for name in sorted(set(inp) - {sp["arm_id"] for sp in arm_specs()}):
+            errs.append(f"unexpected_folder:{name}")
         sp_p = Path(a.out) / SUMMARY_NAME
         if sp_p.is_file():
             errs.extend(verify_summary(_load_json_strict(sp_p), inp, accounting=load_accounting(a.out))["errors"])
@@ -3283,8 +4177,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"RERUN_REFUSED reason={res.get('reason')}")
         return 2
     if a.env_change_check:
-        res = plan_env_change_rerun(load_out(a.out))
-        print(f"ENV_CHANGE_{'ALLOWED' if res['allowed'] else 'REFUSED'} max_attempts_in_pin={res['max_attempts_in_pin']}")
+        res = env_change_allowed_now(load_out(a.out), accounting=load_accounting(a.out))
+        print(f"ENV_CHANGE_{'ALLOWED' if res['allowed'] else 'REFUSED'} max_attempts_in_pin={res['max_attempts_in_pin']}"
+              + ("" if res["allowed"] else f" reasons={','.join(_norm_reason(e) for e in res['errors'][:4])}"))
         return 0 if res["allowed"] else 2
     if a.make_bundle:
         if a.run_dir is None or a.dest is None:
@@ -3305,8 +4200,8 @@ def main(argv: list[str] | None = None) -> int:
     if not ok:
         print(f"STOP TECH_HOLD frozen pins: {len(errs)} error(s)", file=sys.stderr)
         return 2
-    if int(a.attempt) not in (1, 2):
-        print("STOP attempt must be 1 or 2 (attempt limit per pin)", file=sys.stderr)
+    if not 1 <= int(a.attempt) <= ATTEMPT_MAX:
+        print(f"STOP attempt must be 1 ... {ATTEMPT_MAX}", file=sys.stderr)
         return 2
     all_specs = arm_specs(limit_s=a.limit_s)
     if a.arms == "all":
@@ -3319,10 +4214,17 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         specs = [by_id[w] for w in want]
     specs = sorted(specs, key=_arm_order_cost, reverse=True)
+    # v2 (R3T-P107): the attempt number is each arm's next folder number and a rerun is one the evaluator allows
+    # (the same rule as rerun_allowed / the runner), checked before any folder is created
+    probs = run_attempt_problems(load_out(a.out), specs, int(a.attempt), a.env_change_reason,
+                                 accounting=load_accounting(a.out))
+    if probs:
+        print(f"STOP attempt refused before any work: {'; '.join(_norm_reason(p) for p in probs[:4])}", file=sys.stderr)
+        return 2
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     tasks = [(sp, str(a.out), int(a.attempt), a.env_change_reason) for sp in specs]
-    w = max(1, min(int(a.workers), len(tasks)))
+    w = max(1, min(n_workers, len(tasks)))
     if w == 1:
         statuses = [_run_one_worker(t) for t in tasks]
     else:

@@ -7,7 +7,8 @@
     python3 scripts/make_coating_stage3b0_r3_block.py --make-code-tgz P  # pack the pinned runtime files
 
 The runner pins = the r3 driver (sha256 of the repo file at generation time) + its frozen runtime files (C-0's 15,
-the C-0 driver, the s404 geometry record).  Tests are not shipped.  Neutral archive metadata (uid 0, gid 0, empty
+the C-0 driver, the s404 geometry record) + the two replay references (r2 R7 / C-0 R8 receipts, tool v2 R3T-P201: the
+deployed copy and the repository give the same replay record).  Tests are not shipped.  Neutral archive metadata (uid 0, gid 0, empty
 owner names, fixed mtime) and a fixed gzip header time, so the same files give the same bytes (SELF-239).
 Never launches jobs or connects anywhere.  Hygiene: generic patterns only here; real names stay outside the repository.
 """
@@ -38,6 +39,7 @@ BANG = chr(33)
 SHEBANG = "#" + BANG + "/bin/bash"
 NEUTRAL_MTIME = drv.NEUTRAL_MTIME
 _GENERIC_ENV_READ = re.compile(r"\$\{?(?:RUN_DIR|OUT_DIR|CODE_ROOT|PY_VENV|C0D_[A-Z_]+)\b")
+_DRIVER_NOT_ISOLATED = re.compile(r'"\$\{?PY\}?" +"\$\{?DRIVER\}?"')
 _PIN_BLOCK = re.compile(r'(PINNED_SHA256="\n)(.*?)(\n")', re.S)
 
 
@@ -48,6 +50,7 @@ def _sha(p: Path) -> str:
 def _code_pins() -> dict[str, str]:
     pins = {drv.DRIVER_REL: _sha(ROOT / drv.DRIVER_REL)}
     pins.update(drv.FROZEN_PINS)
+    pins.update({rel: sha for rel, sha in drv.REPLAY_REFS.values()})
     return pins
 
 
@@ -99,6 +102,8 @@ def lint(text: str) -> list[str]:
         errs.append(f"runner: contains the heredoc delimiter {DELIM}")
     if _GENERIC_ENV_READ.search(text):
         errs.append("runner: reads a generic or another stage's variable (RUN_DIR / OUT_DIR / CODE_ROOT / PY_VENV / C0D_*)")
+    if _DRIVER_NOT_ISOLATED.search(text):
+        errs.append("runner: the driver must run in isolated mode (\"$PY\" -I \"$DRIVER\")")
     for rel, want in CODE_PINS.items():
         if f"{want}  {rel}" not in text:
             errs.append(f"runner: missing or stale sha256 pin for {rel}")
