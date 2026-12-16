@@ -1,0 +1,63 @@
+
+=== S0_BASELINE_AND_FINGERPRINTS ===
+SHA_OK scripts/suyoung_3d_wave1h.py 7979f812668d bytes=149890
+SHA_OK scripts/test_suyoung_3d_wave1h.py 2916b45752b3 bytes=157603
+SHA_OK scripts/suyoung_3d_wave1g.py 2ed364ecbaee bytes=172201
+SHA_OK scripts/suyoung_3d_am_benchmark.py 76d0cf3a7947 bytes=275790
+SHA_OK scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc bytes=90037
+SHA_OK scripts/additives.py e22782501ddb bytes=104659
+CHECK_W1H status=CHECK_W1H_OK version=v0.4 plan=1e015cefaa08
+ALLOWLIST scopes=17 codes=702
+DIFF_SCRIPTS_DATA: M	scripts/suyoung_3d_wave1h.py | M	scripts/test_suyoung_3d_wave1h.py
+DIFF_PREREG_NUMSTAT: 2	0	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+TEST_1G rc=0 ok=True tests=20
+CODEX_LEGACY rc=0 lines=27 exact_match=True
+
+=== S1_G1_G4_CLOSURE_VERIFICATION ===
+G1_CLI_VALID token=4.59 rc=0 M=GO T=GO
+G1_CLI_VALID token=4.5900 rc=0 M=GO T=GO
+G1_CLI_VALID token=459e-2 rc=0 M=GO T=GO
+G1_CLI_VALID token=4.59000000 rc=0 M=GO T=GO
+G1_CLI_VALID token=4.5899 rc=0 M=GO T=SCIENTIFIC_HOLD
+G1_CLI_REFUSED token=4.5899999999999998 rc=2 M=TECH_ERROR det_rel=None
+G1_CLI_REFUSED token=4.5899999999999990 rc=2 M=TECH_ERROR det_rel=None
+G1_CLI_REFUSED token=4.589999999999999999999999999999998 rc=2 M=TECH_ERROR det_rel=None
+G1_CLI_VL_REFUSED rc=2 code_present=True det_rel=None
+G1_CLI_OOR_REFUSED rc=2 code_present=True det_rel=None
+G1_CLI_RECOMP_REFUSED rc=2 binding_not_ok=True
+G1_CLI_EXTREME z5000_go=True big4dp_tech=TECH_ERROR
+G1_DECIMAL_PLACES_EXACT dp33=True exp1e18=True
+G1_API_VALID offset0_Dec M=GO T=SCIENTIFIC_HOLD
+G1_API_VALID offset1_Dec M=GO T=SCIENTIFIC_HOLD
+G1_API_VALID voxel_load_Dec M=GO T=SCIENTIFIC_HOLD
+G1_API_INVALID_ALL_REFUSED count=7 det_rel_none=True
+G1_SEALED_RAW_TWIN w1f_rows=128 w1f_bad=0 w1g_rows=54 w1g_bad=0
+G3_API_ADOPTED_TOOLS_CLOSED live_ok=True zero64_refused=True rotated_refused=True upper_refused=True
+G4_14C_WINDOW_RULE_CLOSED bad_rules_refused=5
+G2_CORE_PATHS_CLOSED parent_file_3cmds=OK posix_closed_fd1=OK
+
+=== S2_NEW_FINDINGS_COUNTEREXAMPLES ===
+W1HV04_P2_01_STRICT_44 bounds=44 hold_to_go=0 go_to_hold=44
+W1HV04_P2_01_KE_AM ctrl_-1e-300=(0, 'SCIENTIFIC_HOLD', 'GO', False) attack_-1e-400=(0, 'GO', 'GO', True)
+W1HV04_P2_01_KE_SE attack_-1e-400=(0, 'GO', 'GO', True)
+W1HV04_P2_01_RGB attack_1e-400=(0, 'GO', 'GO', True)
+W1HV04_P2_01_C1R_EXACT attack_1e-400=(0, 'GO', 'GO', True)
+W1HV04_P2_01_C1R_WITHIN_TOL attack_1e-6+5e-23=(0, 'GO', 'GO', True)
+W1HV04_P2_01_REV_PHI exact_GO_token_0.75860999999999999=(0, 'SCIENTIFIC_HOLD', 'GO', False)
+W1HV04_P2_01_API_KE_AM Decimal(-1e-400)_both_go=True
+W1HV04_P2_02_EVAL_dot rc=1 stdout_len=0 traceback=True err=ValueError: PosixPath('.') has an empty name
+W1HV04_P2_02_EVAL_root rc=1 stdout_len=0 traceback=True err=ValueError: PosixPath('/') has an empty name
+W1HV04_P2_02_T16_refusal_dot rc=1 stdout_len=0 traceback=True err=ValueError: PosixPath('.') has an empty name
+W1HV04_P2_02_T16_refusal_root rc=1 stdout_len=0 traceback=True err=ValueError: PosixPath('/') has an empty name
+W1HV04_P2_02_VERIFY_REUSE_dot_ctrl rc=2 status=OUTPUT_WRITE_FAILED stderr_len=0
+W1HV04_P2_03_CLOSED_STRINGIO py314=True rc=None escaped=ValueError
+W1HV04_P3_01_JSON_SAFE_DECIMAL got='Decimal'
+W1HV04_P3_02_RECOMP_WINDOW_RULE status=OK reasons=[]
+
+=== S3_TARGET_FILES_HYGIENE ===
+HYGIENE_OK scripts/suyoung_3d_wave1h.py cr=0 bom=0 bytes=149890
+HYGIENE_OK scripts/test_suyoung_3d_wave1h.py cr=0 bom=0 bytes=157603
+HYGIENE_OK docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md cr=0 bom=0 bytes=60051
+HYGIENE_OK docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v04_fix_evidence_20261216/README.md cr=0 bom=0 bytes=16940
+
+VERIFY_W1H_V04_RECHECK_ALL_OK
