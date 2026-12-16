@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suyoung 3D Wave 1H tooling (v0.3): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
+"""Suyoung 3D Wave 1H tooling (v0.4): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
 
 Registration draft: docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
 
@@ -55,6 +55,22 @@ or output form only):
     provenance bytes_after are required (agy W1HFX-P3-01)
   - F7 this-run binding: RUN_TAU2_16 stamps its result with --run-id and the tool sha; EVAL_W1H --run-id accepts only
     inputs with that stamp and refuses a refusal record lying beside an input (Codex H-P201 residual)
+
+v0.4 (after launch, before any 14c result; two-window narrow recheck W1H-FIX2-RECHECK-1216, registration section 8-A
+A-7): thresholds, the tau2_geom16 definition, the verdict table and the priority are still unchanged.  Added (all
+TECH_ERROR or output form only):
+  - G1 stored digits read before any float: EVAL_W1H reads every JSON input once and parses the same text twice - the
+    float object every check uses and a decimal twin (parse_float=Decimal) - and applies the 4 / 5 / 6 digit rule to the
+    twin's percolating converged rows (t16 offsets, receipt voxel_load), so a source token such as 4.5899999999999998
+    that the float reader turns into 4.59 is refused and that file goes no further; a token the decimal reader cannot
+    hold is refused; the Python API reads Decimal values by their own digits (a str or Fraction is not a stored
+    number) and only rows that pass reach the transport arithmetic (Codex H2F-P101)
+  - G2 an output write failure (published record, detail record, console) ends at the outermost level with one fixed
+    code record (status OUTPUT_WRITE_FAILED, rc 2), nothing on stderr; EVAL_W1H writes its detail record before the
+    published one (Codex H2F-P201)
+  - G3 an adopted tool set given to the API must name the running tool file's sha256, as the manifest check does for
+    the CLI (agy W1HFX2-P2-01)
+  - G4 the 14c t16 w1h_window record must name the registered window rule (agy W1HFX2-P3-01)
 """
 from __future__ import annotations
 
@@ -91,8 +107,8 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 
 WAVE1H_LABEL = "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014"
-WAVE1H_TOOL_VERSION = "v0.3"
-WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_3"
+WAVE1H_TOOL_VERSION = "v0.4"
+WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_4"
 WAVE1H_PREREG_PATH = "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
 WAVE1G_TOOL_SHA256_PIN = "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a"
 WAVE1H_PRODUCER_SHA256: dict[str, str] = dict(w1g.WAVE1G_PRODUCER_SHA256)
@@ -344,11 +360,23 @@ def _json_reject_constant(token: str) -> Any:
     raise _NonFiniteJson("json_nonfinite_value")
 
 
-def load_json_strict_w1h(path: Path) -> tuple[Any, str | None]:
-    """Strict JSON entry (Codex H-P102): duplicate keys at any depth, NaN / Infinity, undecodable text -> a code.
+class _JsonDecimalOutOfRange(ValueError):
+    pass
 
-    Returns (object, None) or (None, code).  The frozen Wave 1G loader keeps the last duplicate silently, so the order
-    of two equal keys could pick the verdict; every Wave 1H input goes through this loader instead."""
+
+def _json_decimal_token(token: str) -> Decimal:
+    """v0.4 decimal twin of a JSON float token: the source text's own digits (Decimal(str) is exact, no context
+    rounding).  A token whose exponent lies beyond the Decimal range (the float reader made 0.0 of it) is refused."""
+    try:
+        d = Decimal(token)
+    except ArithmeticError:  # decimal.InvalidOperation
+        raise _JsonDecimalOutOfRange("json_decimal_out_of_range") from None
+    if not d.is_finite():
+        raise _NonFiniteJson("json_nonfinite_value")
+    return d
+
+
+def _read_json_text_w1h(path: Path) -> tuple[str | None, str | None]:
     p = Path(path)
     try:
         if not p.is_file():
@@ -357,21 +385,54 @@ def load_json_strict_w1h(path: Path) -> tuple[Any, str | None]:
     except OSError:
         return None, "file_unreadable"
     try:
-        text = raw.decode("utf-8")
+        return raw.decode("utf-8"), None
     except UnicodeDecodeError:
         return None, "json_not_utf8"
+
+
+def _parse_json_strict_w1h(text: str, *, parse_float: Any) -> tuple[Any, str | None]:
     try:
         obj = json.loads(text, object_pairs_hook=_json_pairs_no_duplicates,
-                         parse_float=_json_finite_float, parse_constant=_json_reject_constant)
+                         parse_float=parse_float, parse_constant=_json_reject_constant)
     except _DuplicateJsonKey:
         return None, "json_duplicate_key"
     except _NonFiniteJson:
         return None, "json_nonfinite_value"
+    except _JsonDecimalOutOfRange:
+        return None, "json_decimal_out_of_range"
     except RecursionError:
         return None, "json_too_deep"
     except ValueError:
         return None, "json_decode_error"
     return obj, None
+
+
+def load_json_strict_w1h(path: Path) -> tuple[Any, str | None]:
+    """Strict JSON entry (Codex H-P102): duplicate keys at any depth, NaN / Infinity, undecodable text -> a code.
+
+    Returns (object, None) or (None, code).  The frozen Wave 1G loader keeps the last duplicate silently, so the order
+    of two equal keys could pick the verdict; every Wave 1H input goes through this loader instead."""
+    text, err = _read_json_text_w1h(path)
+    if err is not None:
+        return None, err
+    return _parse_json_strict_w1h(text, parse_float=_json_finite_float)
+
+
+def load_json_strict_twin_w1h(path: Path) -> tuple[Any, Any, str | None]:
+    """v0.4 (Codex H2F-P101): one read of the bytes, two parses of the same text - the float object every check uses
+    (exactly what load_json_strict_w1h returns) and its decimal twin (parse_float -> Decimal: each number with the
+    digits of its JSON source text) for the stored-digit rule.  Returns (object, twin, None) or (None, None, code);
+    json_decimal_out_of_range = a token the float reader accepted that the decimal reader cannot hold."""
+    text, err = _read_json_text_w1h(path)
+    if err is not None:
+        return None, None, err
+    obj, err = _parse_json_strict_w1h(text, parse_float=_json_finite_float)
+    if err is not None:
+        return None, None, err
+    twin, err = _parse_json_strict_w1h(text, parse_float=_json_decimal_token)
+    if err is not None:
+        return None, None, err
+    return obj, twin, None
 
 
 def _sha_or_empty(path: Path) -> str:
@@ -563,18 +624,79 @@ def _frac(val: Any) -> Fraction | None:
     return Fraction(str(float(val)))
 
 
+def _decimal_places_w1h(d: Decimal) -> int | None:
+    """Digits after the point of a finite Decimal, trailing zeros not counted (4.5900 and 459e-2 read 2); None for NaN /
+    Infinity.  Read from the coefficient tuple: no context rounding and no 10^exponent arithmetic (a huge exponent stays
+    cheap)."""
+    if not d.is_finite():
+        return None
+    _sign, digits, exp = d.as_tuple()
+    n_zero = 0
+    for dig in reversed(digits):
+        if dig != 0:
+            break
+        n_zero += 1
+    if n_zero == len(digits):
+        return 0
+    return max(0, -(int(exp) + n_zero))
+
+
+def _stored_digits_ok_w1h(val: Any, digits: int) -> bool:
+    """v0.4 (Codex H2F-P101): is the value, as given, written with at most `digits` digits after the point?  A Decimal
+    (a JSON source token read with parse_float=Decimal, or a value given to the API) is read by its own digits, before
+    any float conversion; a binary float is read by its shortest repr (the v0.3 reading, Fraction(str(v))).  A str,
+    Fraction, bool or None is not a stored number (JSON never yields a Fraction, and the frozen transport arithmetic
+    reads row values through str(), which a Fraction does not survive)."""
+    if isinstance(val, Decimal):
+        places = _decimal_places_w1h(val)
+        return places is not None and places <= digits
+    if isinstance(val, Fraction):
+        return False
+    f = _frac(val)
+    return f is not None and (f * (10 ** digits)).denominator == 1
+
+
 def row_storage_off_precision_w1h(row: Any) -> list[str] | None:
     """Codex HF-P101 (v0.3): the fields of a percolating converged row that are not written exactly at the producer's
     stored digits (Fraction(str(v)) * 10^d integral for tau2 d=4, phi d=5, sigma d=6).  None = rule not applicable;
-    [] = all three exact.  Trailing zeros and exponent spellings parse to the same number; nothing is rounded here."""
+    [] = all three exact.  Trailing zeros and exponent spellings parse to the same number; nothing is rounded here.
+    v0.4 (Codex H2F-P101): a Decimal value is read by its own digits before any float conversion, a str or Fraction is
+    not a stored number (_stored_digits_ok_w1h); the CLI applies this to the decimal twin of each JSON input
+    (raw_rows_off_precision_w1h)."""
     if not isinstance(row, dict) or not (row.get("se_percolating") is True and row.get("fv_converged") is True):
         return None
     bad: list[str] = []
     for key, digits in _STORAGE_DIGITS.items():
-        f = _frac(row.get(key))
-        if f is None or (f * (10 ** digits)).denominator != 1:
+        if not _stored_digits_ok_w1h(row.get(key), digits):
             bad.append(key)
     return bad
+
+
+#: v0.4: which rows of each JSON input the twin check reads (the rows check_rows_storage_w1h reads in the assembled
+#: record: the t16 offsets, the receipt's GPU origin row voxel_load).
+_TWIN_ROW_KINDS: dict[str, str] = {"t16": "offsets", "recomputed_t16": "offsets", "receipt": "voxel_load"}
+
+
+def raw_rows_off_precision_w1h(twin: Any, *, kind: str) -> list[str]:
+    """v0.4 (Codex H2F-P101, ledger W1HGC-P101): the stored-digit rule on the decimal twin of one JSON input, i.e. on
+    the digits of the JSON source text, before the float reader could round them away (4.5899999999999998 -> 4.59).
+    kind 't16' / 'recomputed_t16' = the 16 offset rows, 'receipt' = the voxel_load row.  Raw entries
+    'row_storage_raw_off_precision:<row>:<fields>' (published as the fixed code without row index and field names)."""
+    if not isinstance(twin, dict) or kind not in _TWIN_ROW_KINDS:
+        return []
+    rows: list[tuple[str, Any]] = []
+    if _TWIN_ROW_KINDS[kind] == "offsets":
+        offs = twin.get("offsets")
+        if isinstance(offs, list):
+            rows += [(f"t16_offset:offset_{i}", row) for i, row in enumerate(offs)]
+    else:
+        rows.append(("voxel_load", twin.get("voxel_load")))
+    errs: list[str] = []
+    for where, row in rows:
+        off = row_storage_off_precision_w1h(row)
+        if off:
+            errs.append(f"row_storage_raw_off_precision:{where}:" + ",".join(off))
+    return errs
 
 
 def row_storage_consistent_w1h(row: Any) -> bool | None:
@@ -650,7 +772,14 @@ def build_wave1h_plan() -> dict[str, Any]:
             "console": "completion_or_failure_marker_and_fixed_codes",
             "refusal_record": "<out>.refused.json",
             "detail_record": "<record>.detail.json (inside registration section 8-A A-1 viewing boundary)",
+            "write_failure": "OUTPUT_WRITE_FAILED fixed-code record, rc 2 (EVAL writes the detail record first)",
         },
+        "storage_digit_source": {
+            "cli": "json_source_text_decimal_twin",
+            "api": "decimal_own_digits_float_shortest_repr_str_and_fraction_refused",
+            "rows": "t16_offsets_and_receipt_voxel_load",
+        },
+        "adopted_wave1h_tool": "running_tool_file_sha256",
     }
 
 
@@ -1179,7 +1308,9 @@ def adopted_tools_errors_w1h(adopted: Any) -> list[str]:
     """agy W1HFX-P2-01 (v0.3): the adopted tool set, whether given to the API or taken from the manifest by the CLI,
     names exactly the five manifest code files: hex sha256 of this tool, the registered Wave 1G tool pin and the
     registered producer pins (the two sealed t16 lines of the 7-line manifest are pinned in the registry).  An empty or
-    partial set would otherwise compare None == None against an empty t16 tool record."""
+    partial set would otherwise compare None == None against an empty t16 tool record.
+    v0.4 (agy W1HFX2-P2-01): the Wave 1H tool sha must be the sha256 of the running tool file - the comparison
+    verify_manifest_w1h makes for the CLI (manifest_tool_mismatch) - so an API caller cannot adopt another tool version."""
     if not isinstance(adopted, dict):
         return ["adopted_tools_invalid"]
     errs: list[str] = []
@@ -1187,6 +1318,8 @@ def adopted_tools_errors_w1h(adopted: Any) -> list[str]:
         errs.append("adopted_tools_keys_not_manifest")
     if not w1g._is_hex64(adopted.get("wave1h_tool_sha256")):
         errs.append("adopted_tools_not_hex:wave1h_tool_sha256")
+    elif adopted.get("wave1h_tool_sha256") != live_tool_fingerprints_w1h()["wave1h_tool_sha256"]:
+        errs.append("adopted_tools_not_running_tool:wave1h_tool_sha256")
     if adopted.get("wave1g_tool_sha256") != WAVE1G_TOOL_SHA256_PIN:
         errs.append("adopted_tools_not_registered:wave1g_tool_sha256")
     prod = adopted.get("producer_sha256")
@@ -1386,7 +1519,8 @@ def check_window_chain_w1h(rec: Any, *, npz_meta: dict[str, Any] | None, tag: st
     """Codex HF-P102 (v0.3, 14c arms): one window, not three that give the same layer count.  RUN_TAU2_16 copies the
     state file's full-precision [z_floor_box, z_after_load] into the t16 window_box and into its w1h_window record, so
     the three float pairs must be identical (exact); the w1h_window grid = the t16 grid.  The receipt keeps 6 decimals
-    and is compared with its own tolerance elsewhere (check_own_window_w1h); the layer counts stay checked too."""
+    and is compared with its own tolerance elsewhere (check_own_window_w1h); the layer counts stay checked too.
+    v0.4 (agy W1HFX2-P3-01): the record names the registered rule (own_window_each_arm) exactly."""
     tb = rec.get("tau2_geom16") if isinstance(rec, dict) else None
     wb = tb.get("window_box") if isinstance(tb, dict) else None
     if not (isinstance(wb, list) and len(wb) == 2 and all(w1g._is_finite_num(v) for v in wb)):
@@ -1397,6 +1531,8 @@ def check_window_chain_w1h(rec: Any, *, npz_meta: dict[str, Any] | None, tag: st
     if not isinstance(ww, dict):
         errs.append(f"{tag}:window_chain:w1h_window_missing")
     else:
+        if ww.get("rule") != WAVE1H_WINDOW_RULE:
+            errs.append(f"{tag}:window_chain:w1h_window_rule_not_own")
         wwb = ww.get("window_box")
         if not (isinstance(wwb, list) and len(wwb) == 2 and all(w1g._is_finite_num(v) for v in wwb)):
             errs.append(f"{tag}:window_chain:w1h_window_invalid")
@@ -1666,7 +1802,8 @@ _LOADER_CODES: tuple[str, ...] = ("file_missing", "file_unreadable", "json_not_u
 #: Exception class names that may follow a code (a fixed list, so the plan sha256 does not depend on the Python version;
 #: any other type publishes the code without the name).
 _EXC_NAMES: frozenset[str] = frozenset({
-    "OSError", "PermissionError", "FileNotFoundError", "IsADirectoryError", "NotADirectoryError", "TimeoutError",
+    "OSError", "PermissionError", "FileNotFoundError", "FileExistsError", "IsADirectoryError", "NotADirectoryError",
+    "TimeoutError",
     "BlockingIOError", "InterruptedError", "ConnectionError", "ValueError", "TypeError", "KeyError", "IndexError",
     "AttributeError", "RuntimeError", "RecursionError", "MemoryError", "OverflowError", "ZeroDivisionError",
     "FloatingPointError", "ArithmeticError", "AssertionError", "EOFError", "UnicodeDecodeError", "UnicodeError",
@@ -1700,6 +1837,10 @@ def _build_reason_codes() -> frozenset[str]:
         "adopted_tools_not_registered:wave1g_tool_sha256", "adopted_tools_not_registered:producer_sha256",
         "run_id_not_given", "run_id_invalid", "run_stamp_missing", "run_stamp_run_id_differs", "run_stamp_tool_differs",
         "refusal_record_beside_input", "reuse_binding_run_stamp_not_checked",
+        # v0.4: JSON source digits (G1), the running tool (G3), the window rule name (G4), output writes (G2)
+        "json_decimal_out_of_range", "row_storage_raw_off_precision:t16_offset",
+        "row_storage_raw_off_precision:voxel_load", "adopted_tools_not_running_tool:wave1h_tool_sha256",
+        "window_chain:w1h_window_rule_not_own", "output_write_failed",
         # state file identity
         "npz_missing", "npz_unreadable", "npz_unknown_arm", "registered_grid:npz_nx_ny",
         "npz_grid_not_integer:nx", "npz_grid_not_integer:ny",
@@ -1818,7 +1959,7 @@ def _build_reason_codes() -> frozenset[str]:
         c.add(f"recomputed_origin_parity_TECH_ERROR:{r}")
     for e in _EXC_NAMES:
         c.update((f"npz_unreadable:{e}", f"npz_load_error:{e}", f"frozen_estimator_exception:{e}",
-                  f"unhandled_eval_exception:{e}"))
+                  f"unhandled_eval_exception:{e}", f"output_write_failed:{e}"))
     return frozenset(c)
 
 
@@ -1894,8 +2035,36 @@ def _json_safe(x: Any) -> Any:
     return type(x).__name__
 
 
+class _OutputWriteFailed(Exception):
+    """v0.4 (Codex H2F-P201): an output (record file or console) could not be written.  Carries the exception type
+    name only - an OS error message names the path; main() turns it into one fixed-code record and rc 2."""
+
+    def __init__(self, exc_name: str) -> None:
+        super().__init__(exc_name)
+        self.exc_name = exc_name
+
+
+def _write_json_out_w1h(path: Path, obj: Any) -> None:
+    """Atomic JSON record write (frozen Wave 1G writer); any failure -> _OutputWriteFailed (no path, no traceback)."""
+    try:
+        w1g.write_json_atomic(Path(path), obj)
+    except Exception as exc:  # parent path an ordinary file, a directory at the path, no permission, no space ...
+        raise _OutputWriteFailed(type(exc).__name__) from None
+
+
+def _print_console_w1h(obj: Any, **dumps_kw: Any) -> None:
+    """One console line (the same text print(json.dumps(obj, **dumps_kw)) wrote); a closed or broken stdout ->
+    _OutputWriteFailed."""
+    text = json.dumps(obj, **dumps_kw)
+    try:
+        sys.stdout.write(text + "\n")
+        sys.stdout.flush()
+    except Exception as exc:  # closed / broken standard output
+        raise _OutputWriteFailed(type(exc).__name__) from None
+
+
 def _write_detail_json(path: Path, obj: Any) -> None:
-    w1g.write_json_atomic(Path(path), _json_safe(obj))
+    _write_json_out_w1h(Path(path), _json_safe(obj))
 
 
 # ---------------------------------------------------------------------------
@@ -2116,10 +2285,13 @@ def _eval_pair_w1h(
     if a12.get("pack_sha256") != a14.get("pack_sha256"):
         tech.append(f"{seed_tag}:pack_sha256_mismatch")
     # v0.2 technical gates on both arms (thresholds / tau2_geom16 definition untouched)
+    rows_pass = True
     for rec, cells, tag, side in ((a12, 12, t12, "12c"), (a14, 14, t14, "14c")):
         tech += check_registered_grid_w1h(rec, cells=cells, tag=tag, npz_meta=metas[side])
         tech += check_layers_w1h(rec, npz_meta=metas[side], tag=tag)
-        tech += check_rows_storage_w1h(rec, tag=tag)
+        row_errs = check_rows_storage_w1h(rec, tag=tag)
+        tech += row_errs
+        rows_pass = rows_pass and not row_errs
         tech += check_registered_constants_w1h(rec, tag=tag)
         tech += check_required_gate_fields_w1h(rec, tag=tag)
     tech += check_pair_common_w1h(a12, a14, tag=seed_tag)
@@ -2145,9 +2317,14 @@ def _eval_pair_w1h(
             mech.append(f"{seed_tag}:d_f_am={d_fam:.6f}>=0.05")
     else:
         tech.append(f"{seed_tag}:missing_{fk}")
-    t_tech, t_hold, rel_t2 = w1g._tau2_pair_rel_w1g(
-        a12, a14, name_a=name_12c, name_b=name_14c, tol=w1g.WAVE1G_THRESHOLDS["ref_rel_tau2"], prefix=f"{seed_tag}:"
-    )
+    if rows_pass:
+        t_tech, t_hold, rel_t2 = w1g._tau2_pair_rel_w1g(
+            a12, a14, name_a=name_12c, name_b=name_14c, tol=w1g.WAVE1G_THRESHOLDS["ref_rel_tau2"], prefix=f"{seed_tag}:"
+        )
+    else:
+        # v0.4 (Codex H2F-P101, plan G1): only rows that pass the stored-precision rules reach the frozen transport
+        # arithmetic; the pair is TECH_ERROR through the row reasons above and no transport number is made from them
+        t_tech, t_hold, rel_t2 = [], [], None
     tech += t_tech
     trans += t_hold
     mech_v = "TECH_ERROR" if tech else ("GO" if not mech else "SCIENTIFIC_HOLD")
@@ -2364,8 +2541,34 @@ def evaluate_w1h_refine_12c_14c(
 
 def _write_and_print(out: Path | None, obj: dict[str, Any]) -> None:
     if out is not None:
-        w1g.write_json_atomic(Path(out), obj)
-    print(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False))
+        _write_json_out_w1h(Path(out), obj)
+    _print_console_w1h(obj, indent=2, ensure_ascii=False, allow_nan=False)
+
+
+def _output_write_failure_record_w1h(step: str, exc_name: str) -> dict[str, Any]:
+    """v0.4 (Codex H2F-P201): the one record printed when an output could not be written - fixed words and an
+    allowlisted code (output_write_failed[:<exception type>]); no path, no number."""
+    return {
+        "step": step,
+        "rc": 2,
+        "status": "OUTPUT_WRITE_FAILED",
+        "reason_codes": [reason_code_w1h(f"output_write_failed:{exc_name}")],
+        "tool_version": WAVE1H_TOOL_VERSION,
+        **_flags(),
+    }
+
+
+def _report_output_write_failure_w1h(step: str, exc_name: str) -> int:
+    """Print the failure record on stdout (stderr only when stdout itself is what failed); never raise; rc 2."""
+    text = json.dumps(_output_write_failure_record_w1h(step, exc_name), indent=2, ensure_ascii=False, allow_nan=False)
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.write(text + "\n")
+            stream.flush()
+            break
+        except Exception:  # noqa: BLE001 - nothing else can be reported
+            continue
+    return 2
 
 
 def _eval_console_w1h(pub: dict[str, Any]) -> dict[str, Any]:
@@ -2392,7 +2595,13 @@ def _cli_eval(a: argparse.Namespace) -> int:
     v0.3: --run-id (absent -> TECH run_stamp:run_id_not_given) binds every Wave 1H t16 input (14c t16, 12c recompute)
     to this run; a refusal record <input>.refused.json beside such an input is TECH (an old success file next to a new
     refusal, Codex H-P201 residual).  --out = the published record, <out>.detail.json = the raw record (numbers and
-    texts; inside the section 8-A A-1 viewing boundary), console = _eval_console_w1h."""
+    texts; inside the section 8-A A-1 viewing boundary), console = _eval_console_w1h.
+
+    v0.4: each JSON input is read once and parsed twice (load_json_strict_twin_w1h); the stored-digit rule runs on the
+    decimal twin's rows (raw_rows_off_precision_w1h).  A file that fails it is an entry error for its role (TECH_ERROR
+    on both gates) and goes no further, like a file that fails to parse; a file that passes goes on as the unchanged
+    float object (Codex H2F-P101, plan G1).  The detail record is written before the published record; a write failure
+    leaves this function as _OutputWriteFailed (main prints the fixed code; Codex H2F-P201)."""
     out = Path(a.out)
     try:
         input_errors: dict[str, list[str]] = {}
@@ -2408,9 +2617,14 @@ def _cli_eval(a: argparse.Namespace) -> int:
             input_errors.setdefault("run_stamp", []).append("run_id_not_given")
 
         def _load(role: str, kind: str, path: Path) -> Any:
-            obj, err = load_json_strict_w1h(path)
+            obj, twin, err = load_json_strict_twin_w1h(path)
             if err is not None:
                 input_errors.setdefault(role, []).append(f"{kind}:{err}")
+                return obj
+            raw_errs = raw_rows_off_precision_w1h(twin, kind=kind)
+            if raw_errs:
+                input_errors.setdefault(role, []).extend(f"{kind}:{e}" for e in raw_errs)
+                return None         # only inputs whose source digits pass go on (no number is made from this file)
             return obj
 
         def _no_refusal_beside(role: str, path: Path) -> None:
@@ -2446,25 +2660,27 @@ def _cli_eval(a: argparse.Namespace) -> int:
             npz_r101=a.r101_npz, npz_h1=a.h1_npz, npz_r202=a.r202_npz, npz_h2=a.h2_npz,
             adopted_tools=adopted, input_errors=input_errors, run_id=run_id, detail_sink=sink,
         )
-        w1g.write_json_atomic(out, res)
-        _write_detail_json(_detail_path(out), sink)
+        _write_detail_json(_detail_path(out), sink)     # v0.4: detail first - no published verdict without its detail
+        _write_json_out_w1h(out, res)
         console = _eval_console_w1h(res)
-        print(json.dumps(console, indent=2, ensure_ascii=False, allow_nan=False))
+        _print_console_w1h(console, indent=2, ensure_ascii=False, allow_nan=False)
         return int(console["rc"])
+    except _OutputWriteFailed:
+        raise
     except Exception as exc:
         code = f"unhandled_eval_exception:{type(exc).__name__}"
         err = {"gate": "EVAL_W1H_REFINE_12C_14C", **_flags(), "tool_version": WAVE1H_TOOL_VERSION,
                "mechanical_verdict": "TECH_ERROR", "transport_verdict": "TECH_ERROR", "both_go": False,
                "tech_reasons": [reason_code_w1h(code)], "mech_reasons": [], "transport_reasons": [],
                "numbers_withheld": True}
-        w1g.write_json_atomic(out, err)
         _write_detail_json(_detail_path(out), {"exception_type": type(exc).__name__})
-        print(json.dumps(_eval_console_w1h(err), indent=2, ensure_ascii=False, allow_nan=False))
+        _write_json_out_w1h(out, err)
+        _print_console_w1h(_eval_console_w1h(err), indent=2, ensure_ascii=False, allow_nan=False)
         return 2
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.3")
+def _build_parser_w1h() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.4")
     ap.add_argument("--check-w1h", action="store_true", help="registry + producer / frozen Wave 1G pins self-check")
     sub = ap.add_subparsers(dest="cmd")
 
@@ -2518,19 +2734,22 @@ def main(argv: list[str] | None = None) -> int:
     p_hyg = sub.add_parser("HYGIENE_CHECK", help="frozen Wave 1G scanner + .out / .err bodies + raw GPU UUIDs")
     p_hyg.add_argument("--root", type=Path, default=None)
     p_hyg.add_argument("--tgz", type=Path, default=None)
+    return ap
 
-    a = ap.parse_args(argv)
+
+def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
     if a.check_w1h:
         chk = run_self_check_w1h()
-        print(json.dumps(chk, indent=2, ensure_ascii=False))
+        _print_console_w1h(chk, indent=2, ensure_ascii=False)
         return 0 if chk["status"] == "CHECK_W1H_OK" else 2
     if a.cmd == "PRINT_ARM_ARGS":
         try:
-            print(json.dumps(build_arm_cli_args_w1h(a.arm, out_dir=Path(a.out_dir))))
+            args = build_arm_cli_args_w1h(a.arm, out_dir=Path(a.out_dir))
         except (KeyError, ValueError) as exc:
             code = exc.args[0] if exc.args and isinstance(exc.args[0], str) else type(exc).__name__
-            print(json.dumps({"rc": 2, "status": "REFUSED", "reason": _reason_code(code)}))
+            _print_console_w1h({"rc": 2, "status": "REFUSED", "reason": _reason_code(code)})
             return 2
+        _print_console_w1h(args)
         return 0
     if a.cmd == "PREFLIGHT_RAM":
         res = evaluate_cpu_ram_preflight_w1h(a.workload, **w1g.probe_live_ram_budget())
@@ -2561,14 +2780,15 @@ def main(argv: list[str] | None = None) -> int:
                                            manifest_path=a.manifest, run_id=a.run_id, require_run_id=True,
                                            detail_sink=sink)
         if res.get("rc") == 0:
-            w1g.write_json_atomic(a.out, res)
+            _write_json_out_w1h(a.out, res)
             console = _public_t16_done_w1h(res, arm=a.arm)
         else:
+            # v0.4: the refusal marker first (a failed retry stays visible beside the input), then its detail
             refused = a.out.with_name(a.out.name + ".refused.json")
-            w1g.write_json_atomic(refused, res)
+            _write_json_out_w1h(refused, res)
             _write_detail_json(_detail_path(refused), sink)
             console = res
-        print(json.dumps(console, indent=2, ensure_ascii=False, allow_nan=False))
+        _print_console_w1h(console, indent=2, ensure_ascii=False, allow_nan=False)
         return 0 if res.get("rc") == 0 else 2
     if a.cmd == "VERIFY_REUSE":
         errs = verify_reuse_12c_inputs(a.arm, receipt_path=a.receipt, t16_path=a.t16, npz_path=a.npz)
@@ -2582,10 +2802,21 @@ def main(argv: list[str] | None = None) -> int:
         return _cli_eval(a)
     if a.cmd == "HYGIENE_CHECK":
         res = scan_hygiene_w1h(a.root, tgz_path=a.tgz)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
+        _print_console_w1h(res, indent=2, ensure_ascii=False)
         return int(res["rc"])
     ap.print_help()
     return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry.  v0.4 (Codex H2F-P201): an output write failure in any command (record file, detail record, console)
+    ends here with one fixed-code record (status OUTPUT_WRITE_FAILED, rc 2): no traceback, no path, nothing on stderr."""
+    ap = _build_parser_w1h()
+    a = ap.parse_args(argv)
+    try:
+        return _run_command_w1h(ap, a)
+    except _OutputWriteFailed as exc:
+        return _report_output_write_failure_w1h("CHECK_W1H" if a.check_w1h else str(a.cmd), exc.exc_name)
 
 
 if __name__ == "__main__":

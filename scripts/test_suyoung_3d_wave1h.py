@@ -38,6 +38,9 @@ H2F-P101 / H2F-P201 and agy W1HFX2-P2-01 / P3-01 (ledger W1HGC-P101, W1HGC-P201,
 tests: the stored digits read from the JSON source text and from Decimal / Fraction values given to the API (no float
 in between), a fixed code for an output write failure, the API adopted tool = the running tool, and the w1h_window rule
 name.  No earlier test or fixture is changed.
+Honest record: after the tool fix a mutation run (each new gate switched off once, 17 mutations) left 4 without a test
+of their own; sub-cases marked "mutation-test addition" were added then (no number made from a refused file - detail
+record and 12c binding -, trailing zeros beyond the stored digits, a closed console after the records were written).
 """
 from __future__ import annotations
 
@@ -2382,13 +2385,20 @@ class TestV04RawDigits(unittest.TestCase):
                 self.assertEqual(rc, 2)
                 _scan_public(self, w1h, ev, where=f"eval:{token}:{kw}")
                 _scan_public(self, w1h, json.loads(text), where=f"console:{token}:{kw}", text=text)
+                return ev, json.loads((tdp / "eval.detail.json").read_text(encoding="utf-8"))
+
+            def no_number_from_14c(ev, detail):
+                # mutation-test addition (v0.4 mutation run): a refused file goes no further - no transport number is
+                # made from it, not even in the detail record
+                self.assertIsNone(detail["seeds"]["s101"]["rel_tau2_geom16"], ev["tech_reasons"])
 
             raw_t16 = "s101_14c:t16:row_storage_raw_off_precision:t16_offset"
             with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
                     mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
-                # same number in other spellings (trailing zeros, exponent) and the clean 4-digit HOLD control
+                # same number in other spellings (trailing zeros, exponent) and the clean 4-digit HOLD control;
+                # 4.59000000 = more trailing zeros than stored digits (mutation-test addition)
                 for token, want in (("4.59", ("GO", "GO")), ("4.5900", ("GO", "GO")), ("459e-2", ("GO", "GO")),
-                                    ("4.5899", ("GO", "SCIENTIFIC_HOLD"))):
+                                    ("4.59000000", ("GO", "GO")), ("4.5899", ("GO", "SCIENTIFIC_HOLD"))):
                     rc, _text, ev = run(token)
                     self.assertEqual((ev["mechanical_verdict"], ev["transport_verdict"], ev["tech_reasons"], rc),
                                      (*want, [], 0), token)
@@ -2396,9 +2406,10 @@ class TestV04RawDigits(unittest.TestCase):
                 # Codex rows: 4.5899999999999998 (float 4.59: v0.3 GO / GO) and 4.5899999999999990 (already TECH in
                 # v0.3 through the float) differ in one byte of the source text; both are refused
                 for token in ("4.5899999999999998", "4.5899999999999990"):
-                    tech(token, raw_t16)
+                    no_number_from_14c(*tech(token, raw_t16))
                 # the receipt's GPU origin row (float 4.59, source text 17 digits after the point)
-                tech("4.59", "s101_14c:receipt:row_storage_raw_off_precision:voxel_load", vl_token="4.5900000000000001")
+                no_number_from_14c(*tech("4.59", "s101_14c:receipt:row_storage_raw_off_precision:voxel_load",
+                                         vl_token="4.5900000000000001"))
                 # the 12c recompute: the same float as the sealed t16 (binding OK in v0.3), longer source text
                 rcd = json.loads(rc_bytes)
                 v = rcd["offsets"][1]["tau2_bulk_fv"]
@@ -2406,10 +2417,12 @@ class TestV04RawDigits(unittest.TestCase):
                 self.assertEqual(float(tok), v)
                 rcd["offsets"][1]["tau2_bulk_fv"] = "TOKEN_RC"
                 rc_p.write_text(json.dumps(rcd).replace('"TOKEN_RC"', tok), encoding="utf-8")
-                tech("4.59", "s101_12c:recomputed_t16:row_storage_raw_off_precision:t16_offset")
+                ev, _detail = tech("4.59", "s101_12c:recomputed_t16:row_storage_raw_off_precision:t16_offset")
+                self.assertIn("s101_12c:reuse_binding_not_ok", ev["tech_reasons"])   # mutation-test addition
                 rc_p.write_bytes(rc_bytes)
                 # a token the float reader turns into 0.0 and the decimal reader cannot hold: refused, no exception
-                tech("4.59", "s101_14c:t16:json_decimal_out_of_range", c1r_token="0e-99999999999999999999")
+                no_number_from_14c(*tech("4.59", "s101_14c:t16:json_decimal_out_of_range",
+                                         c1r_token="0e-99999999999999999999"))
                 rc, _text, ev = run("4.59")                       # controls restored: GO / GO again
                 self.assertEqual((rc, ev["both_go"]), (0, True), ev["tech_reasons"])
 
@@ -2435,13 +2448,16 @@ class TestV04RawDigits(unittest.TestCase):
             sink: dict = {}
             _assert_tech(self, ev(value, sink), "row_storage_off_precision")
             self.assertIsNone(sink["seeds"]["s101"]["rel_tau2_geom16"], repr(value))   # no number from a refused row
-        for value in (Decimal("4.59"), Decimal("4.5900"), Decimal("459e-2"), Decimal("0.459E1")):
+        for value in (Decimal("4.59"), Decimal("4.5900"), Decimal("459e-2"), Decimal("0.459E1"),
+                      Decimal("4.59000000")):                       # last: mutation-test addition (trailing zeros > d)
             res = ev(value)
             self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]), hold, repr(value))
         row = {"se_percolating": True, "fv_converged": True, "phi_se_voxel": Decimal("0.31250"),
                "sigma_se_rel_fv": Decimal("0.068083"), "tau2_bulk_fv": Decimal("459e-2")}
         self.assertEqual(w1h.row_storage_off_precision_w1h(row), [])
         self.assertIs(w1h.row_storage_consistent_w1h(row), True)
+        self.assertEqual(w1h.row_storage_off_precision_w1h({**row, "phi_se_voxel": Decimal("0.3125000000"),
+                                                            "sigma_se_rel_fv": Decimal("0.06808300")}), [])
         for key, bad in (("phi_se_voxel", Decimal("0.312500001")), ("sigma_se_rel_fv", Decimal("0.0680830000001")),
                          ("tau2_bulk_fv", Decimal("4.5899999999999998")),
                          ("phi_se_voxel", Decimal("1E-999999999999999999")),   # float() reads 0.0; ~1e18 digits
@@ -2527,6 +2543,29 @@ class TestV04OutputsAndTools(unittest.TestCase):
             self.assertIsNone(escaped)
             check_failure("RUN_TAU2_16:success_write", rc, out, err, "RUN_TAU2_16", root)
             self.assertNotIn("4.321", out)
+            # mutation-test addition (v0.4 mutation run): the console itself cannot be written (closed stdout) after the
+            # records were - rc 2, the fixed code on stderr, the records stay as computed (no second write over them)
+            full = root / "full"
+            full.mkdir()
+            argv, patched, _paths = _cli_full_setup(w1h, full)
+            closed, err_buf = io.StringIO(), io.StringIO()
+            closed.close()
+            escaped = None
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM), \
+                    contextlib.redirect_stdout(closed), contextlib.redirect_stderr(err_buf):
+                try:
+                    rc = w1h.main([str(x) for x in argv])
+                except Exception as exc:  # noqa: BLE001 - the finding would be that it escaped
+                    rc, escaped = None, type(exc).__name__
+            self.assertIsNone(escaped)
+            self.assertEqual(rc, 2)
+            obj = json.loads(err_buf.getvalue())
+            self.assertEqual((obj["step"], obj["status"], obj["reason_codes"]),
+                             ("EVAL_W1H", "OUTPUT_WRITE_FAILED", ["output_write_failed:ValueError"]))
+            ev = json.loads((full / "eval.json").read_text(encoding="utf-8"))
+            self.assertTrue(ev["both_go"], ev["tech_reasons"])
+            self.assertIn("seeds", json.loads((full / "eval.detail.json").read_text(encoding="utf-8")))
 
     def test_53_api_adopted_tool_is_the_running_tool(self):
         """agy W1HFX2-P2-01 (ledger W1HGA-P201, P2): the Python API accepted an adopted tool set whose Wave 1H tool sha
