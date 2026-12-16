@@ -186,3 +186,18 @@ python3 -I scripts/coating_mpm_stage3b0_c0_diag.py --evaluate-only --out docs/da
 python3 -I scripts/coating_mpm_stage3b0_c0_diag.py --verify-out --out docs/data/coating_stage3b0_c0_diag_20261215/return_412184 --arm-set with_d4
 python3 -I scripts/coating_mpm_stage3b0_c0_diag.py --read-dry-bench docs/data/coating_stage3b0_c0_diag_20261215/return_412184/c0d_dry_bench.json
 ```
+
+## 보충 12-16 (COAT3B0R3-PREREG-1216 · R3A-302)
+
+> 1저자 12-16 *"ㅇㅇ 권고대로 해"* (대조표 `docs/reviews/rebuttal_compare_coat3b0r3_20261216.md` §5 Q3) — 위 원 문장은 고치지 않고 끝에 덧붙인다.  두 창이 리뷰 핀 커밋 `a360abd40` 에서 본 README 는 이 절 앞까지와 같다.  근거 = agy 판정문 `docs/reviews/agy_review_coat3b0r3_prereg_20261216.md` §2-3 `COAT3B0R3-P3-02` (Antigravity 표지 · Codex verified 아님) · Codex 판정문 `docs/reviews/codex_review_coat3b0r3_prereg_20261216.md` Q12 (아래 3) · 원장 `R3A-302`.  표지 그대로 (`DEVELOPMENT_DATA_ONLY` · `diagnostic_only: true` · `verdict: null` · 판정 아님).  r3 등록 v0.3 = `docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md`.
+
+1. **§2-1 의 '63 칸' 이 무엇인가** [우리 확인 · 12-16 · 이 컨테이너 Python 3.11.18 · NumPy 2.4.6]: 평가기의 r2 참조 상수 `R2_REF` (`scripts/coating_mpm_stage3b0_c0_diag.py` L184–L227) 는 r2 팔 7 개 × 칸 12 다 (불러올 때 파생 `dt_hex` 를 더한다).  문자열 `nu_exact` 를 빼고 리포 r2 영수증과 바로 대조하는 칸 = 팔마다 11 · 7 × 11 = **77 칸**이고, 그 가운데 메타 둘 (`cells` · `seed`) 을 뺀 아홉 — `dt_eff` · `P_bar_W` · `P_bar_W_half` · `P_bar_W_double` · `P_dwell` · `I_pinch` · `pinched_disk_ids_dwell_end` · `ms_per_step` · `ke_over_e_tot_release_start` — × 7 = **63 칸**이다.  다시 대조 = 77/77 · 63/63 같음 (실수 = `float.hex` · 정수 · 목록 = 정확 일치) · r2 영수증 sha256 7/7 = 평가기 핀 (`R2_RECEIPT_SHA256`).  §2-1 의 '63 칸' 은 이 셈과 수가 같다 — 63 칸에는 계산값이 아닌 걸음당 시간 `ms_per_step` (7 칸) 이 들어 있다.
+
+2. **§5 에 빠진 한계 셋** [우리 확인 · 코드 · 원자료]:
+   - (가) 사전 측정의 probe 검사 `_probe_ok` (`scripts/coating_mpm_stage3b0_c0_diag.py` L1252–L1277) 는 probe 가 내는 `observer_consistent` (L1366) 를 보지 않는다 — 상태 · 걸음 수 · 시간 일관 · 접촉 · RSS 만 본다.  이번 두 probe (36c · 48c) 는 둘 다 `observer_consistent: true` 였다 (`return_412184/c0d_dry_bench.json`) → `OK_D4_IN` 판정은 바뀌지 않는다.  r3 사전 측정은 이 조건을 더한다 (r3 등록 §4-3).
+   - (나) 기계 칸이 서로 다르다: `env_host.json` 의 `os_cpu_count` = 48 (묶음을 만든 쪽 기계 — 드라이버 `--make-bundle` 이 그 자리에서 쓴다 · L1569–L1585) · 팔 영수증 8 개의 `env.os_cpu_count` = 152 (계산 노드).  사전 측정 기록 (`c0d_dry_bench.json`) 에는 기계 칸이 없고, 실행기의 `dry-bench` 는 잡을 내지 않고 드라이버를 바로 부른다 (`docs/reviews/coating_stage3b0_c0_diag_20261215/c0_diag_run.sh` `do_dry_bench`) → 사전 측정 (probe) 과 팔 계산은 다른 기계 꼴에서 돌았을 수 있다 [추론 · 기록 없음].  §2 의 D4 예측 14.78 h ↔ 실측 11.90 h (42,844.9 s) 의 차와, r3 사전 측정식의 probe 비 (새 probe ÷ C-0 probe) 에 이 차이가 섞여 있을 수 있다 [추론].  r3 는 probe 기록에 기계 열쇠를 남긴다 (r3 등록 §4-3).
+   - (다) §3-6 의 '가장 큰 건 = 그 걸음 K_before 의 한 ULP − W_b (4/4)' 는 팔마다 가장 큰 한 건만이다.  양수 건은 모두 여섯 (D2 1 · D3 2 · D4 2 · D6 1) 이고, D3 · D4 의 둘째 건은 영수증에 단계별 합 · 최대만 있어 (합 − 최대 = D3 1.59e-23 · D4 1.53e-23) 걸음 · K_before · W_b 가 없다 → 둘째 건의 ULP 등식은 [미확인] (확인한 네 건 = 여섯 건 가운데 넷).
+
+3. **같이 적는 두 줄** (Codex 판정문 Q12 의 권고 · 원장 번호 없음):
+   - D0 한 칸의 비트 재생 (§2-1) 은 다른 격자 · 다른 시드의 재현을 보증하지 않는다.
+   - §5-5 의 'r3 관문 시드 s303' 은 이 기록을 쓸 때 (12-16 회수 반입 · 커밋 `c519ab7f0`) 의 계획 이력이다 — r3 관문 시드는 그 뒤 1저자 12-16 결정으로 s404 가 됐다 (r3 등록 §4-0).
