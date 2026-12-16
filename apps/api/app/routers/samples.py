@@ -39,10 +39,12 @@ from ..schemas import (
 )
 from ..services import (
     apply_composition,
+    leading_records,
+    phases_out,
     resolve_cell,
     sample_composition,
     sample_formation,
-    sample_reference_cycle,
+    sample_phase_plan,
 )
 from .eis import _best_fit, _fits_by_spectrum, _FitStub, _in_use, _ParameterStub
 
@@ -112,8 +114,12 @@ def _lowest_total(in_use) -> float | None:
 
 
 def _out(session: Session, sample: Sample, *,
-         impedance: tuple[int, float | None] | None = None) -> SampleOut:
-    """``impedance`` 를 주면 그 셀의 스펙트럼을 다시 묻지 않는다 (목록이 한꺼번에 센 것)."""
+         impedance: tuple[int, float | None] | None = None,
+         leading: list | None = None) -> SampleOut:
+    """``impedance`` 를 주면 그 셀의 스펙트럼을 다시 묻지 않는다 (목록이 한꺼번에 센 것).
+
+    ``leading`` 도 같다 -- 메인 1번 판정에 쓰는 앞쪽 사이클 (ADR 0049 §4).
+    """
     runs = session.exec(select(Run).where(Run.sample_id == sample.id)).all()
     cycles = sum(run.complete_cycle_count for run in runs)
     group_name = None
@@ -126,10 +132,13 @@ def _out(session: Session, sample: Sample, *,
             parent_name = parent.name if parent else ""
     composition = sample_composition(sample)
     # 저장된 기준 사이클과 **실제로 쓰이는** 기준 사이클은 다를 수 있다:
-    # formation 이 없는 스케줄은 1번에 앵커한다 (ADR 0018).  둘 다 낸다 --
-    # 입력란은 저장값을 보여 줘야 하고, 화면 문구는 쓰이는 값을 말해야 한다.
+    # formation 이 없는 스케줄은 1번에 앵커하고 (ADR 0018), 휴지로 시작하는
+    # 셀은 한 칸 밀린다 (ADR 0049).  둘 다 낸다 -- 입력란은 저장값을 보여 줘야
+    # 하고, 화면 문구는 쓰이는 값을 말해야 한다.
     formation = sample_formation(sample)
-    anchor, anchor_reason = sample_reference_cycle(sample)
+    if leading is None:
+        leading = leading_records(session, [sample]).get(sample.id or 0, [])
+    plan = sample_phase_plan(sample, leading)
     spectrum_count, impedance_ohm = (impedance if impedance is not None
                                      else _impedance(session, sample.id))
     return SampleOut(
@@ -143,8 +152,9 @@ def _out(session: Session, sample: Sample, *,
         composition=[ComponentOut(**c) for c in composition.to_json()],
         composition_label=composition.label(),
         resolved_cell=resolved_cell_out(resolve_cell(sample)),
-        reference_cycle_effective=anchor,
-        reference_cycle_reason=anchor_reason,
+        reference_cycle_effective=plan.main_start,
+        reference_cycle_reason=plan.reason,
+        phases=phases_out(plan),
         formation=formation,
     )
 
@@ -203,7 +213,9 @@ def list_samples(
         recency=lambda s: newest.get(s.id or 0, datetime.min),
     )
     impedances = _impedances(session, (sample.id for sample in samples))
-    return [_out(session, sample, impedance=impedances.get(sample.id or 0, (0, None)))
+    leading = leading_records(session, samples)
+    return [_out(session, sample, impedance=impedances.get(sample.id or 0, (0, None)),
+                 leading=leading.get(sample.id or 0, []))
             for sample in samples]
 
 

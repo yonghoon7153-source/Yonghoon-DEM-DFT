@@ -287,6 +287,22 @@ class ResolvedCellOut(BaseModel):
     notes: dict[str, str] = Field(default_factory=dict)
 
 
+class CyclePhasesOut(BaseModel):
+    """메인 1번(= 기준 사이클)과 그 앞 (ADR 0049).
+
+    화면이 번호를 다시 매기는 데 필요한 것 전부다 -- knee 처럼 행이 아닌 자리에
+    나오는 사이클 번호도 이것으로 F1 · 1 · 2 로 바꾼다 (``lib/cycleplan.ts``).
+    """
+
+    #: 메인 1번의 파일 번호.
+    main_start: int
+    #: ``user`` | ``formationless`` | ``currents`` | ``default``.
+    reason: str = "default"
+    #: 메인 앞의 충방전 사이클 (F1, F2 …) 과 휴지뿐인 사이클의 파일 번호.
+    formation: list[int] = []
+    rest: list[int] = []
+
+
 class SampleOut(BaseModel):
     id: int
     name: str
@@ -326,10 +342,12 @@ class SampleOut(BaseModel):
     c_rate_formation: float | None
     reference_cycle: int
     #: 저장된 값이 아니라 **실제로 쓰이는** 기준 사이클과 그 이유 (ADR 0018).
-    #: ``user`` | ``formationless`` | ``default``.  formation 이 없는 스케줄은
+    #: ``user`` | ``formationless`` | ``currents`` | ``default``.  formation 이 없는 스케줄은
     #: 1번에 앵커하고, 사람이 입력한 값은 언제나 그대로다.
     reference_cycle_effective: int = 3
     reference_cycle_reason: str = "default"
+    #: 그 판정의 전부 -- 화성·휴지 사이클까지 (ADR 0049).
+    phases: CyclePhasesOut | None = None
     #: 스케줄이 말하는 formation 유무 -- ``yes`` | ``no`` | ``unclear``.
     formation: str = "unclear"
     declared_state: str
@@ -412,9 +430,16 @@ class RunUpdate(BaseModel):
 
 
 class CycleOut(BaseModel):
+    #: 파일 번호 (offset 적용).  API 에 사이클을 말할 때는 언제나 이것이다.
     cycle: int
     cycle_index: int
     run_id: int
+    #: 화면 번호 (ADR 0049): 메인은 ``"1"`` ``"2"`` …, 그 앞은 ``"F1"`` … 과 ``"휴지"``.
+    label: str = ""
+    #: ``main`` | ``formation`` | ``rest``.
+    phase: str = "main"
+    #: 메인 몇 번째인가 -- 메인 앞이면 None.
+    main_cycle: int | None = None
     charge_capacity: float | None
     discharge_capacity: float | None
     charge_capacity_mah: float | None
@@ -474,6 +499,9 @@ class PartialCycleOut(BaseModel):
     reason: str
     has_charge: bool
     has_discharge: bool
+    #: 화면 번호 (ADR 0049) -- 숫자 없는 사이클도 고르개에서 같은 이름으로 부른다.
+    label: str = ""
+    phase: str = "main"
 
 
 class CycleTableOut(BaseModel):
@@ -490,6 +518,8 @@ class CycleTableOut(BaseModel):
     reference_cycle_used: int | None = None
     reference_available: bool = True
     retention_note: str = ""
+    #: 메인 1번과 그 앞 (ADR 0049).  파일 하나만 볼 때도 셀 전체로 판정한다.
+    phases: CyclePhasesOut | None = None
     resolved_cell: ResolvedCellOut
     cycles: list[CycleOut]
     #: Cycles left out of ``cycles`` because they carry no numbers.  Always
@@ -660,6 +690,8 @@ class ReportOut(BaseModel):
     reference_cycle_requested: int
     #: 그 기준을 누가 정했나 (ADR 0018): ``user`` | ``formationless`` | ``default``.
     reference_cycle_reason: str = "default"
+    #: 메인 1번과 그 앞 (ADR 0049) -- knee 의 사이클 번호를 화면 번호로 바꾸는 데.
+    phases: CyclePhasesOut | None = None
     reference_available: bool
     retention_pct: float | None
     retention_note: str

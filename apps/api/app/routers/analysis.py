@@ -21,6 +21,7 @@ from wrdkit.ica import (
     DEFAULT_VOLTAGE_STEP,
     SMOOTHERS,
 )
+from wrdkit.phases import PhasePlan
 
 from ..db import get_session
 from ..deps import (
@@ -46,16 +47,19 @@ from ..schemas import (
 )
 from ..services import (
     build_cell_report,
+    cycle_label,
     cycle_records,
     dqdv_series,
     dvdq_series,
     effective_basis,
     knee_payload,
+    leading_records,
     normalized,
+    phases_out,
     profile_series,
     resolve_cell,
     sample_cycle_records,
-    sample_reference_cycle,
+    sample_phase_plan,
 )
 from ..settings import settings
 
@@ -229,6 +233,14 @@ def _parse_branches(branches: str) -> list[str]:
     return parsed
 
 
+def _numbering(plan: PhasePlan | None, cycle: int) -> dict:
+    """한 사이클의 화면 번호 세 칸 (ADR 0049)."""
+    if plan is None:
+        return {"label": str(cycle), "phase": "main", "main_cycle": None}
+    return {"label": cycle_label(plan, cycle), "phase": plan.phase(cycle),
+            "main_cycle": plan.main_number(cycle)}
+
+
 def _reference_note(requested: int | None, used_cycle: int | None) -> str:
     """Why retention is not anchored where the caller asked (ADR 0004)."""
     if used_cycle is None:
@@ -241,8 +253,14 @@ def _reference_note(requested: int | None, used_cycle: int | None) -> str:
 
 
 def _cycle_rows(records: list[CycleRecord], cell, basis: str,
-                reference_cycle: int | None) -> tuple[list[CycleOut], dict]:
-    """The rows, plus what the retention column was actually anchored to."""
+                reference_cycle: int | None,
+                plan: PhasePlan | None = None) -> tuple[list[CycleOut], dict]:
+    """The rows, plus what the retention column was actually anchored to.
+
+    ``plan`` numbers the rows the way the screen reads them (ADR 0049) -- F1,
+    F2, then 1, 2, 3.  Without one (a file attached to no cell) every row is
+    main and keeps its file number.
+    """
     used = effective_basis(cell, basis)
     reference = None
     if reference_cycle is not None:
@@ -321,6 +339,7 @@ def _cycle_rows(records: list[CycleRecord], cell, basis: str,
             cycle=record.cycle_number,
             cycle_index=record.cycle_index,
             run_id=record.run_id,
+            **_numbering(plan, record.cycle_number),
             charge_capacity=kept(normalized(record.charge_capacity_mah, cell, used)),
             discharge_capacity=kept(normalized(record.discharge_capacity_mah, cell, used)),
             charge_capacity_mah=kept(record.charge_capacity_mah),
@@ -357,7 +376,8 @@ def _cycle_rows(records: list[CycleRecord], cell, basis: str,
     return rows, reference_info
 
 
-def _partial_cycles(records: list[CycleRecord]) -> list[PartialCycleOut]:
+def _partial_cycles(records: list[CycleRecord],
+                    plan: PhasePlan | None = None) -> list[PartialCycleOut]:
     """The cycles that carry no numbers, and why.
 
     ``incomplete_reason`` is stored at parse time.  Rows written before that
@@ -371,6 +391,7 @@ def _partial_cycles(records: list[CycleRecord]) -> list[PartialCycleOut]:
     for record in records:
         if record.complete:
             continue
+        numbering = _numbering(plan, record.cycle_number)
         out.append(PartialCycleOut(
             cycle=record.cycle_number,
             run_id=record.run_id,
@@ -383,6 +404,8 @@ def _partial_cycles(records: list[CycleRecord]) -> list[PartialCycleOut]:
                         else record.max_charge_current_a is not None),
             has_discharge=(record.has_discharge_step if record.has_discharge_step is not None
                            else record.max_discharge_current_a is not None),
+            label=numbering["label"],
+            phase=numbering["phase"],
         ))
     return out
 
@@ -409,18 +432,20 @@ def sample_cycles(
         active_wt_percent, nominal_specific_capacity_mah_g, thickness_um))
 
     records = sample_cycle_records(session, sample)
+    # 저장된 값이 아니라 **푼** 값이다 (ADR 0018 · 0049).  누가 정했는지도
+    # 함께 낸다 -- 기준선이 조용히 움직이면 이 표의 유지율이 전부 달라진다.
+    # 걸러내기 **전에** 푼다: 휴지뿐인 사이클은 미완료 행이라, 빼고 나면
+    # 2번이 1번처럼 보인다.
+    plan = sample_phase_plan(sample, records)
+    anchor, anchor_reason = plan.main_start, plan.reason
     # 걸러내기 **전에** 센다.  complete_only 는 표에서 그 행을 빼라는 뜻이지,
     # 그런 사이클이 없다고 말하라는 뜻이 아니다.
-    partial = _partial_cycles(records)
+    partial = _partial_cycles(records, plan)
     if complete_only:
         records = [r for r in records if r.complete]
 
     used = effective_basis(cell, basis)
-    # 저장된 값이 아니라 **푼** 값이다: formation 이 없는 스케줄은 1번에
-    # 앵커한다 (ADR 0018).  누가 정했는지도 함께 낸다 -- 기준선이 조용히
-    # 움직이면 이 표의 유지율이 전부 달라진다.
-    anchor, anchor_reason = sample_reference_cycle(sample)
-    rows, reference_info = _cycle_rows(records, cell, basis, anchor)
+    rows, reference_info = _cycle_rows(records, cell, basis, anchor, plan)
     return CycleTableOut(
         basis=used,
         basis_label=basis_label(used),
@@ -428,6 +453,7 @@ def sample_cycles(
         basis_fallback_reason=cell.missing_for(basis) if used != basis else None,
         reference_cycle=anchor,
         reference_cycle_reason=anchor_reason,
+        phases=phases_out(plan),
         resolved_cell=resolved_cell_out(cell),
         cycles=rows,
         partial_cycles=partial,
@@ -448,13 +474,17 @@ def run_cycles(
     sample = session.get(Sample, run.sample_id) if run.sample_id else None
     cell = resolve_cell(sample)
     records = cycle_records(session, [run.id])
-    partial = _partial_cycles(records)
+    # 파일 하나를 봐도 판정은 **셀 전체**로 한다 -- 이어 붙인 파일만 보면 앞이
+    # 없어서 화성을 셀 수 없다 (ADR 0049).
+    plan = (sample_phase_plan(sample, leading_records(session, [sample])[sample.id])
+            if sample else None)
+    partial = _partial_cycles(records, plan)
     if complete_only:
         records = [r for r in records if r.complete]
     used = effective_basis(cell, basis)
-    reference, reference_reason = (sample_reference_cycle(sample) if sample
+    reference, reference_reason = ((plan.main_start, plan.reason) if plan
                                    else (None, "default"))
-    rows, reference_info = _cycle_rows(records, cell, basis, reference)
+    rows, reference_info = _cycle_rows(records, cell, basis, reference, plan)
     return CycleTableOut(
         basis=used,
         basis_label=basis_label(used),
@@ -462,6 +492,7 @@ def run_cycles(
         basis_fallback_reason=cell.missing_for(basis) if used != basis else None,
         reference_cycle=reference,
         reference_cycle_reason=reference_reason,
+        phases=phases_out(plan) if plan else None,
         resolved_cell=resolved_cell_out(cell),
         cycles=rows,
         partial_cycles=partial,
@@ -745,7 +776,9 @@ def sample_report(
         active_mass_mg, area_cm2, diameter_mm, total_mass_mg,
         active_wt_percent, nominal_specific_capacity_mah_g, thickness_um))
 
-    report = build_cell_report(session, sample, knee_options={
+    records = sample_cycle_records(session, sample)
+    plan = sample_phase_plan(sample, records)
+    report = build_cell_report(session, sample, records=records, plan=plan, knee_options={
         "threshold_pct": threshold_pct, "slope_factor": slope_factor})
     used = effective_basis(cell, basis)
 
@@ -785,7 +818,8 @@ def sample_report(
         # 앵커를 누가 정했는지 (ADR 0018).  빼먹으면 스키마 기본값 "default" 가
         # 나가서, 사용자가 고정했거나 formation 이 없어 1 로 앵커된 카드도
         # 기본값이라고 말한다.
-        reference_cycle_reason=sample_reference_cycle(sample)[1],
+        reference_cycle_reason=plan.reason,
+        phases=phases_out(plan),
         reference_available=report.reference_available,
         retention_pct=report.retention_pct,
         retention_note=report.retention_note,
@@ -836,14 +870,16 @@ def compare_cycles(
             continue
         cell = resolve_cell(sample)
         records = sample_cycle_records(session, sample)
+        plan = sample_phase_plan(sample, records)   # 거르기 전에 (휴지 사이클)
         if complete_only:
             records = [r for r in records if r.complete]
-        rows, reference_info = _cycle_rows(records, cell, basis,
-                                           sample_reference_cycle(sample)[0])
+        rows, reference_info = _cycle_rows(records, cell, basis, plan.main_start, plan)
 
         key = {"retention": "retention_pct"}.get(metric, metric)
         points = [
-            {"cycle": row.cycle, "value": getattr(row, key)}
+            # 파일 번호와 화면 번호를 함께 -- 셀마다 화성 길이가 달라도 메인
+            # 번호로 줄을 세울 수 있게 (ADR 0049).
+            {"cycle": row.cycle, "label": row.label, "value": getattr(row, key)}
             for row in rows if getattr(row, key) is not None
         ]
         used = effective_basis(cell, basis)
@@ -862,6 +898,7 @@ def compare_cycles(
             "basis_fallback_reason": (cell.missing_for(basis)
                                       if is_capacity and used != basis else None),
             **reference_info,
+            "phases": phases_out(plan),
             "points": points,
         })
 
@@ -1158,7 +1195,8 @@ def dashboard(session: Session = Depends(get_session),
         # 사이클 행은 한 번만 읽는다.  리포트도 추세선도 같은 행을 쓰는데,
         # 따로 물으면 셀 수만큼 조회가 두 배가 된다.
         records = sample_cycle_records(session, sample)
-        report = build_cell_report(session, sample, records=records)
+        plan = sample_phase_plan(sample, records)
+        report = build_cell_report(session, sample, records=records, plan=plan)
         used = effective_basis(cell, basis)
         knee = report.knee.primary if report.knee else None
 
@@ -1214,6 +1252,8 @@ def dashboard(session: Session = Depends(get_session),
             "retention_pct": report.retention_pct,
             "reference_cycle": report.reference.cycle if report.reference else None,
             "reference_available": report.reference_available,
+            # 메인 1번과 그 앞 (ADR 0049) -- 화면이 knee·사이클 번호를 메인 번호로.
+            "phases": phases_out(plan),
             "initial_coulombic_efficiency": report.initial_coulombic_efficiency,
             # `null` for anything but a confirmed knee collapsed the four
             # states the core works to keep apart back into two, on the one

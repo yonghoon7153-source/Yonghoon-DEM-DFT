@@ -17,7 +17,7 @@ from wrdkit.phases import (
     plan_phases,
 )
 
-from synthetic import Sample, build_wrd, make_cycles
+from synthetic import build_wrd, make_cycles, opening_rest
 
 MA = 1e-3
 
@@ -235,28 +235,8 @@ def test_a_formation_cycle_the_plan_was_not_shown_has_no_number():
 
 # --- the whole path, from bytes ---------------------------------------------
 
-def _opening_rest(samples: list[Sample], points: int = 6) -> list[Sample]:
-    """Put a rest-only cycle in front: the shape of a plan that logs its OCV rest
-    as cycle 1 (랩 제안, 2026-12-16)."""
-    step_ticks = samples[1].date_ticks - samples[0].date_ticks
-    rest = []
-    for point in range(points):
-        rest.append(dataclasses.replace(
-            samples[0], date_ticks=samples[0].date_ticks + point * step_ticks,
-            test_ticks=point * step_ticks, step_ticks=point * step_ticks,
-            cycle_ticks=point * step_ticks, step_index=1, total_step=1,
-            cycle_index=0, cell_status=1, voltage=2.9, current=0.0,
-            charge_q=0.0, discharge_q=0.0, charge_e=0.0, discharge_e=0.0))
-    shift = points * step_ticks
-    moved = [dataclasses.replace(
-        s, date_ticks=s.date_ticks + shift, test_ticks=s.test_ticks + shift,
-        total_step=s.total_step + 1, cycle_index=s.cycle_index + 1,
-        step_index=s.step_index + 1) for s in samples]
-    return rest + moved
-
-
 def test_a_file_whose_first_cycle_only_rests_anchors_at_four():
-    wrd = read_wrd_bytes(build_wrd(_opening_rest(make_cycles(n_cycles=8))))
+    wrd = read_wrd_bytes(build_wrd(opening_rest(make_cycles(n_cycles=8))))
     summaries = summarize_cycles(wrd)
     facts = facts_from_summaries(summaries)
     assert [f.has_branch for f in facts[:3]] == [False, True, True]

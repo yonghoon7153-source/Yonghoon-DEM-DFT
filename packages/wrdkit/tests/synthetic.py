@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 import struct
 import zlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 # --- NRBF record ids -------------------------------------------------------
 HEADER = 0
@@ -611,6 +611,31 @@ class SchedStep:
 
 #: formation 이 없는 계획: 임피던스 재기 전의 안정화 휴지 하나, 그리고 바로
 #: 사이클링 루프.  기준 사이클이 3이 아니라 1이어야 하는 모양이다 (ADR 0018).
+def opening_rest(samples: list[Sample], points: int = 6) -> list[Sample]:
+    """Put a rest-only cycle in front of ``samples``.
+
+    The shape of a plan that logs its OCV rest as cycle 1: no charge step, no
+    discharge step, then formation on cycles 2-3 and the first main cycle on 4
+    (랩 제안, 2026-12-16; ADR 0049).  Every later row moves one cycle, one
+    global step and ``points`` sampling intervals on.
+    """
+    step_ticks = samples[1].date_ticks - samples[0].date_ticks
+    rest = []
+    for point in range(points):
+        rest.append(replace(
+            samples[0], date_ticks=samples[0].date_ticks + point * step_ticks,
+            test_ticks=point * step_ticks, step_ticks=point * step_ticks,
+            cycle_ticks=point * step_ticks, step_index=1, total_step=1,
+            cycle_index=0, cell_status=1, voltage=2.9, current=0.0,
+            charge_q=0.0, discharge_q=0.0, charge_e=0.0, discharge_e=0.0))
+    shift = points * step_ticks
+    moved = [replace(
+        s, date_ticks=s.date_ticks + shift, test_ticks=s.test_ticks + shift,
+        total_step=s.total_step + 1, cycle_index=s.cycle_index + 1,
+        step_index=s.step_index + 1) for s in samples]
+    return rest + moved
+
+
 FORMATIONLESS_SCHEDULE: tuple[SchedStep, ...] = (
     SchedStep("eis-rest", control=7, value=0.0,
               cutoff1=(0, 1, 0.0, 1800.0), sampling_s=30.0),

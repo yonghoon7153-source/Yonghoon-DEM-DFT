@@ -123,6 +123,19 @@ def formationless_wrd_bytes() -> bytes:
 
 
 @pytest.fixture
+def rest_first_wrd_bytes() -> bytes:
+    """1번 사이클이 휴지뿐인 파일 -- 화성은 2·3번, 메인 1번은 4번 (ADR 0049).
+
+    OCV 휴지를 1번 사이클로 기록하는 계획의 모양이다 (랩 제안, 2026-12-16).
+    """
+    start = synthetic.ticks_ago(12 * _CYCLE_SECONDS)
+    return synthetic.build_wrd(
+        synthetic.opening_rest(synthetic.make_cycles(n_cycles=8, points_per_branch=30,
+                                                     start_ticks=start)),
+        start_ticks=start)
+
+
+@pytest.fixture
 def sample_id(client):
     response = client.post("/api/samples", json={
         "name": "TEST-01",

@@ -30,7 +30,7 @@ from wrdkit import (
 )
 from wrdkit.cycles import Profile, extract_profile
 from wrdkit.dva import DifferentialVoltage, differential_voltage
-from wrdkit.health import CellReport, build_report, resolve_reference_cycle
+from wrdkit.health import CellReport, build_report
 from wrdkit.ica import DifferentialCapacity, differential_capacity
 from wrdkit.knee import (
     MIN_FIT_GAIN_F,
@@ -38,6 +38,7 @@ from wrdkit.knee import (
     MIN_SLOPE_RATIO,
     KneeAnalysis,
 )
+from wrdkit.phases import LEADING_CYCLES, CycleFacts, PhasePlan, plan_phases
 
 from . import memo, storage
 from .models import CycleRecord, Run, Sample
@@ -420,18 +421,120 @@ def sample_formation(sample: Sample) -> str:
     return "unclear"
 
 
-def sample_reference_cycle(sample: Sample) -> tuple[int, str]:
-    """이 셀의 기준 사이클과 누가 정했는지 (ADR 0018).
+def cycle_facts(record) -> CycleFacts:
+    """한 사이클이 충전·방전 스텝을 가졌는가 -- 판정의 재료 (ADR 0049).
 
-    저장된 값을 고쳐 쓰지 않고 **읽을 때마다** 푼다.  스케줄 해석이 좋아지거나
-    파일이 하나 더 붙으면 답이 따라 움직여야 하고, 업로드 시점에 박아 두면 그
-    셀만 옛 규칙에 남는다.
+    스텝이 정한다 (``has_*_step``).  그 열이 생기기 전 행(NULL)만 예전처럼
+    전류로 읽는다 -- ``_partial_cycles`` 와 같은 규칙이라야 표의 "충전 없음" 과
+    판정의 "휴지" 가 같은 사이클을 두고 다른 말을 하지 않는다.
     """
-    return resolve_reference_cycle(
-        sample.reference_cycle,
+    has_charge = (record.has_charge_step if record.has_charge_step is not None
+                  else record.max_charge_current_a is not None)
+    has_discharge = (record.has_discharge_step if record.has_discharge_step is not None
+                     else record.max_discharge_current_a is not None)
+    return CycleFacts(record.cycle_number, bool(has_charge), bool(has_discharge),
+                      record.max_charge_current_a)
+
+
+def _schedule_currents(sample: Sample) -> tuple[float | None, float | None]:
+    """루프 앞과 루프의 충전 전류 -- 1번 사이클을 담은 파일의 스케줄에서.
+
+    이어 붙인 파일의 스케줄은 루프 도중부터라 루프 앞 구간이 없을 수 있다.
+    그래서 offset 이 가장 작은 파일부터 본다.
+    """
+    runs = sorted((run for run in sample.runs if run.superseded_by is None),
+                  key=lambda run: (run.cycle_offset or 0, run.id or 0))
+    for run in runs:
+        if not run.schedule_json:
+            continue
+        payload = json.loads(run.schedule_json)
+        formation_a = payload.get("formation_current_a")
+        cycling_a = payload.get("cycling_current_a")
+        if formation_a or cycling_a:
+            return formation_a, cycling_a
+    return None, None
+
+
+def sample_phase_plan(sample: Sample, records) -> PhasePlan:
+    """이 셀의 메인 1번(= 기준 사이클)과 그 앞 (ADR 0049).
+
+    ``records`` 는 셀의 사이클 행 -- 전부여도 되고 앞쪽 ``LEADING_CYCLES`` 개만
+    이어도 된다.  **완료 여부로 거르기 전의 것**이어야 한다: 휴지뿐인 사이클은
+    미완료 행이고, 그것을 빼고 넘기면 2번이 1번처럼 보인다.
+
+    저장된 값을 고쳐 쓰지 않고 **읽을 때마다** 푼다 (ADR 0018).  스케줄 해석이
+    좋아지거나 파일이 하나 더 붙으면 답이 따라 움직여야 하고, 업로드 시점에
+    박아 두면 그 셀만 옛 규칙에 남는다.
+    """
+    formation_a, cycling_a = _schedule_currents(sample)
+    return plan_phases(
+        (cycle_facts(record) for record in records),
         formation=sample_formation(sample),
+        formation_current_a=formation_a,
+        cycling_current_a=cycling_a,
+        stored=sample.reference_cycle,
         by_user=True if sample.reference_cycle_source == "user" else None,
     )
+
+
+def leading_records(session: Session, samples) -> dict[int, list]:
+    """셀마다 앞쪽 ``LEADING_CYCLES`` 사이클 -- 여러 셀을 한 번에 (ADR 0049 §4).
+
+    목록 화면은 셀마다 메인 1번을 말해야 하는데, 그 판정에 필요한 것은 앞쪽
+    몇 사이클뿐이다.  셀마다 사이클 전부를 읽으면 셀 목록이 사이클 수에 비례해
+    느려진다 (ADR 0048 보완 2 가 막 걷어 낸 바로 그 모양).
+
+    판정이 읽는 열만 가져온다 -- 행은 ``cycle_facts`` 가 이름으로 읽는 가벼운
+    튜플이지 ``CycleRecord`` 가 아니다.  셀 백 개면 천육백 행이고, 그것을 전부
+    ORM 객체로 만들면 목록이 그만큼 느려진다.
+
+    사람이 메인 1번을 그보다 뒤(예: 50번)에 적어 둔 셀은 거기까지 읽는다 --
+    아니면 그 앞의 F 번호가 16번에서 끊긴다.  그런 셀은 드물어서 따로 묻는다.
+    """
+    run_owner: dict[int, int] = {}
+    reach: dict[int, int] = {}
+    for sample in samples:
+        if sample.id is None:
+            continue
+        reach[sample.id] = max(LEADING_CYCLES, sample.reference_cycle or 0)
+        for run in sample.runs:
+            if run.id and run.superseded_by is None:
+                run_owner[run.id] = sample.id
+    by_reach: dict[int, list[int]] = {}
+    for run_id, sample_id in run_owner.items():
+        by_reach.setdefault(reach[sample_id], []).append(run_id)
+    out: dict[int, list] = {sample_id: [] for sample_id in reach}
+    for limit, ids in by_reach.items():
+        for start in range(0, len(ids), 500):
+            statement = (select(CycleRecord.run_id, CycleRecord.cycle_number,
+                                CycleRecord.has_charge_step, CycleRecord.has_discharge_step,
+                                CycleRecord.max_charge_current_a,
+                                CycleRecord.max_discharge_current_a)
+                         .where(CycleRecord.run_id.in_(ids[start:start + 500]))
+                         .where(CycleRecord.cycle_number <= limit)
+                         .order_by(CycleRecord.cycle_number))
+            for row in session.exec(statement).all():
+                out[run_owner[row.run_id]].append(row)
+    for rows in out.values():
+        rows.sort(key=lambda row: row.cycle_number)
+    return out
+
+
+def cycle_label(plan: PhasePlan, cycle: int) -> str:
+    """화면 번호: 메인은 1, 2, 3 …, 그 앞은 F1, F2 … 와 '휴지' (ADR 0049 §3)."""
+    phase = plan.phase(cycle)
+    if phase == "main":
+        return str(plan.main_number(cycle))
+    if phase == "rest":
+        return "휴지"
+    number = plan.formation_number(cycle)
+    return f"F{number}" if number else "F"
+
+
+def phases_out(plan: PhasePlan) -> dict:
+    """화면이 번호를 다시 매기는 데 필요한 것 전부 (``lib/cycleplan.ts``)."""
+    return {"main_start": plan.main_start, "reason": plan.reason,
+            "formation": list(plan.formation), "rest": list(plan.rest)}
 
 
 def apply_schedule_defaults(sample: Sample, payload: dict) -> bool:
@@ -531,14 +634,18 @@ def _usable_last_sample_time(last_sample_time: datetime | None,
 
 def build_cell_report(session: Session, sample: Sample, *,
                       knee_options: dict | None = None,
-                      records: list[CycleRecord] | None = None) -> CellReport:
+                      records: list[CycleRecord] | None = None,
+                      plan: PhasePlan | None = None) -> CellReport:
     """The running/finished readout for a sample, across all its files.
 
     ``records`` lets a caller that already has the sample's cycles hand them
-    over instead of asking for them a second time.
+    over instead of asking for them a second time; ``plan`` likewise for the
+    main-cycle verdict (ADR 0049), which must come from those same records.
     """
     if records is None:
         records = sample_cycle_records(session, sample)
+    if plan is None:
+        plan = sample_phase_plan(sample, records)
     summaries = records_to_summaries(records)
 
     planned = None
@@ -563,7 +670,7 @@ def build_cell_report(session: Session, sample: Sample, *,
     last_sample_time = _usable_last_sample_time(last_sample_time, now)
     return build_report(
         summaries,
-        reference_cycle=sample_reference_cycle(sample)[0],
+        reference_cycle=plan.main_start,
         planned_cycles=planned,
         last_sample_time=last_sample_time,
         now=now,
