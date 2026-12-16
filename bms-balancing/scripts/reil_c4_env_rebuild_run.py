@@ -43,7 +43,8 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
 - (v3 판 · 검토 §188 · §189 — 요청서 v3) 고친 것:
   - CE-B1 소유: `R` · `E2` 는 이 호출의 배타적 mkdir 로만 만들고, 만든 직후 lstat 정체 (st_dev, st_ino) · 링크 아닌 디렉터리를 적는다. 그 뒤 R · E2 안 쓰기 ·
     `STOP.json` · 자식 시작 · S10 진입 · 커밋 단계마다 경로의 정체가 그대로인지 본다. 소유 전 (E2 생성 충돌 · 앞선 예외 포함) 에는 R · E2 · 저장소 쓰기 0 ·
-    add · 커밋 0 · stderr 만 · **rc 2**. 소유한 뒤 정체를 잃으면 더 쓰지 않고 S10 없이 **rc 3** (stderr 만). 소유한 뒤의 실패는 전처럼 `STOP.json` + S10.
+    add · 커밋 0 · stderr 만 · **rc 2**. 소유한 뒤 정체를 잃으면 더 쓰지 않고 **rc 3** (stderr 만 — 게시 전이면 가지에 커밋 0 · 게시 뒤면 아래 S10-P3).
+    소유한 뒤의 실패는 전처럼 `STOP.json` + S10.
     자동 삭제 없음.
   - CE-B2 조상: precheck · S0 에서 '/' 부터 `SP₀` 의 부모까지 있는 조상마다 lstat (링크 아닌 디렉터리) · realpath(부모) = 고정 문자열 · 부모가 저장소 밖
     (실제 경로). `R` 은 '/' 부터 `O_NOFOLLOW` 로 연 `SP₀` 의 fd 기준으로 만든다 (그 뒤 경로 정체 대조 — 다르면 rc 3).
@@ -58,12 +59,27 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
     (`R/tmp/s10_index` · `read-tree <기대 HEAD>`) 에 `add -f -- E2` → 스테이지 집합 = E2 · blob = 디스크 → `write-tree` → `commit-tree -p <기대 HEAD>` →
     게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → `update-ref <가지> <새> <기대 HEAD>` (CAS) → 실제 index 는 E2 경로만 `reset -q <새> -- E2` → 게시 뒤
     HEAD = 새 커밋. 남의 스테이지는 커밋에 들지 않고 그대로 남는다. plumbing 이라 git 훅은 돌지 않는다. 서명은 `commit.gpgsign` 이 true 일 때
-    `commit-tree -S` 로 `git commit` 과 맞춘다. (자체 검토) 게시는 게시 뒤 두 단계 (실제 index 맞춤 · HEAD 확인) 몫까지 10 s 가 남았을 때만 하고,
-    게시한 뒤의 두 단계는 남은 시간으로 건너뛰지 않는다 — 건너뛰면 실제 index 에 'E2 삭제' 가 스테이지된 채 남는다.
+    `commit-tree -S` 로 `git commit` 과 맞춘다. (자체 검토) 게시는 10 s 가 남았을 때만 하고, 게시한 뒤의 단계 (실제 index 맞춤 · HEAD 확인 · 관측)
+    는 남은 시간으로 건너뛰지 않는다 — 건너뛰면 실제 index 에 'E2 삭제' 가 스테이지된 채 남는다 (그 timeout · 소유 정체 · 게시 판정은 아래 S10-P2 묶음).
   - CE-IF1: 필수 명령 (git 전부 · dpkg-query · dpkg -V · du) 은 rc 0 과 기대 출력 둘 다 본다 — 실패 · 일부 출력을 '변경 0' · '한도 안' 으로 보지 않는다
     (precheck · S0 는 문제로 · 그 뒤는 첫 원인으로 · 명령 · rc · stderr 앞부분). git 은 모두 `Run.git` 경유 (`--no-optional-locks`).
   - CE-IF2: 자식의 대기 = `Popen` 바로 뒤 다시 잰 남은 몫 (meta 의 시작 시각은 준비 전에 잡는다).
   - agy CE-N1 ③: K records 보고의 RECORD 밖 수는 `type(k) is int and k == 0` 일 때만 0 으로 본다 (False · 0.0 은 멈춤).
+- (v3 판 2 차 · 2026-12-16 · 본 세션 검토 S10-P2 · P2b · P3 · P4 · PC-1) 고친 것:
+  - S10-P2: 게시 뒤의 git (실제 index 맞춤 `reset` · `rev-parse HEAD` · 관측 `diff --cached` · 아래 가지 읽기) 은 timeout 을 `Run.left()` (최소 1 s) 가
+    아니라 정해진 `post_publish_timeout_s` (15 s) 로 부르고, 시간으로 건너뛰지 않는다. 고정 관계 (시험 T27c): 하네스 run 상한 − `total_s` (1,860 − 1,800 =
+    60 s) ≥ 2 × 15 + 10 (정상 게시 뒤 git 셋은 3 × 15 + 10 = 55 ≤ 60 · update-ref 가 성공을 알리지 않은 길은 가지 읽기까지 넷 = 4 × 15 — 그 최악은 시험
+    증거 README §10). 전체 배정을 넘기면 전처럼 `total.within` 거짓 → ok 아님 → rc 1 (`11_after_commit.json` 에 남는다).
+  - S10-P2b: 게시 여부는 update-ref 의 rc 만이 아니라 **가지 값**으로 정한다 — update-ref 가 timeout 이거나 rc ≠ 0 이면 `rev-parse --verify -q <가지>`
+    (같은 정해진 timeout) 를 읽어 = 새 커밋 → 게시됨 (`new_commit` 참 · `publish_check` 에 근거) → 실제 index 를 맞춘 뒤 첫 원인으로 멈춘다 (rc 1 · 검토) ·
+    = 기대 HEAD → 게시 0 (전처럼 멈춤) · 그 밖 · 못 읽음 → '가지가 움직였거나 알 수 없음' 으로 멈춤 (실제 index 맞춤 0).
+  - S10-P3: 게시 뒤 단계 (가지 읽기 · 실제 index 맞춤 · HEAD 확인 · 관측) 는 R · E2 에 쓰지 않으므로 소유 정체로 막지 않는다 — 정체를 잃었어도 실제
+    index 를 게시한 커밋에 맞춘다. 쓰기 (`STOP.json` · `11_after_commit.json`) 는 전처럼 소유 대조 뒤에만 (잃으면 IdentityLost → rc 3). 게시한 sha 를
+    `Run.published` 에 두고, rc 3 의 stderr 는 게시 여부 · sha · 실제 index 맞춤 여부를 적는다 (앞 판은 게시한 뒤에도 '커밋 없이' 라고 적었다).
+  - S10-P4: 게시 뒤 실제 index 맞춤 (`reset`) 이 실패하거나 끊기거나 그 밖 예외로 끝나면 첫 원인과 stderr 에 '커밋은 게시됐다' (sha) 와 손 맞춤
+    `git reset -q HEAD -- <E2>` 를 적는다.
+  - PC-1: precheck 의 대조 중 예외 (예: `source_sha` 의 파일 · interpreter 경로가 없거나 못 읽음) 는 traceback (rc 1) 이 아니라 통제된 거부 — stdout
+    에 JSON 하나 (mode precheck · 이름 붙은 문제) · rc 2 · 쓰기 0. run 의 같은 예외는 전처럼 E2 소유 전 rc 2 이고, 그 stderr 줄에 원인을 적는다.
 """
 from __future__ import annotations
 
@@ -213,6 +229,7 @@ def production_plan() -> dict:
         ],
         "disk_after": ["S2", "S3", "S5", "S6", "S8", "S9"],
         "s10_allot": 90.0,
+        "post_publish_timeout_s": 15.0,   # S10-P2 — 게시 뒤 git (가지 읽기 · reset · HEAD 확인 · 관측) 의 timeout (Run.left() 아님) · 하네스 run 상한 − total_s (60 s) ≥ 2 × 이것 + 10 (T27c)
         "check_ok_step": "08_check",
         "records_step": "09a_records",
         "seal_step": "09b_seal",
@@ -288,12 +305,17 @@ class CmdFailed(Exception):
         super().__init__(f"{cmd} 실패 (rc {rc}) — {str(err).strip()[:200]}")
 
 
+class GitTimeout(RuntimeError):
+    """S10 의 git 한 번이 timeout 으로 끊겼다. S10-P2b: update-ref 의 이것은 게시 여부를 가지 값으로 정하게 하고, 다른 단계의 이것은 전처럼 첫 원인이다."""
+
+
 class NotOwned(Exception):
     """CE-B1 — 이 호출의 배타적 mkdir 로 만들지 못했다 (생성 충돌 · 만든 직후 정체가 다름) — 소유 전 실패 (쓰기 0 · rc 2)."""
 
 
 class IdentityLost(BaseException):
-    """CE-B1 — 소유한 R · E2 의 경로가 더는 이 호출이 만든 폴더가 아니다 (바꿔치기) — 더 쓰지 않고 S10 없이 rc 3.
+    """CE-B1 — 소유한 R · E2 의 경로가 더는 이 호출이 만든 폴더가 아니다 (바꿔치기) — 더 쓰지 않고 rc 3 (게시 전이면 S10 · 커밋 없이 · 게시 뒤 단계는
+    쓰기가 아니라 이것으로 막지 않는다 — S10-P3).
     BaseException 인 까닭: 기록 · 정리의 일반 `except Exception` 이 삼켜 쓰기를 이어 가지 않게."""
 
 
@@ -313,6 +335,8 @@ class Run:
         self.adoption_hold = None
         self.group = None                 # (이름, 배정, 시작 monotonic)
         self.owned, self.paths, self.fds = {}, {}, {}     # CE-B1 — "R" · "E" → (st_dev, st_ino) · 경로 · 연 fd
+        self.published = None             # S10-P3 — 게시 판정 {"state": "게시됨" | "알 수 없음", "sha", "branch", …} (None = 가지에 게시 0 · rc 3 안내)
+        self.index_aligned = None         # S10-P3 · P4 — 게시 뒤 실제 index 의 E2 맞춤: None (안 함) · True (끝남) · False (실패 · 손 맞춤 안내)
 
     def rel(self) -> float:
         return round(time.monotonic() - self.t0, 3)
@@ -1227,11 +1251,16 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     """CE-B5 — E2 만 커밋한다. 격리 index (`R/tmp/s10_index` · `read-tree <기대 HEAD>`) 에 `add -f -- E2` → ls-files blob = 디스크 (`hash-object
     --no-filters`) · 스테이지 집합 (`diff --cached --name-only --no-renames <기대 HEAD>`) = E2 파일 → `write-tree` → `commit-tree -p <기대 HEAD>` →
     게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → `update-ref <가지> <새> <기대 HEAD>` (CAS — 그 사이 HEAD 가 움직였으면 거부) → 실제 index 는
-    E2 경로만 `reset -q <새> -- E2` (남의 스테이지는 그대로) → 게시 뒤 HEAD = 새 커밋. git 을 부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유 정체를
-    다시 본다 — 게시 (update-ref) 는 게시 뒤 두 단계 몫까지 10 s · 게시한 뒤의 두 단계 (reset · HEAD 확인) 는 시간으로 건너뛰지 않는다 (정체는 본다).
-    plumbing 이라 git 훅은 돌지 않는다. 서명: `commit.gpgsign` 이 true 면 `commit-tree -S` (`git commit` 과 같은 설정 · 같은 서명 도구)."""
+    E2 경로만 `reset -q <새> -- E2` (남의 스테이지는 그대로) → 게시 뒤 HEAD = 새 커밋. 게시 전의 git 은 부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유
+    정체를 다시 본다 — 게시 (update-ref) 는 10 s 가 남았을 때만. plumbing 이라 git 훅은 돌지 않는다. 서명: `commit.gpgsign` 이 true 면 `commit-tree -S`
+    (`git commit` 과 같은 설정 · 같은 서명 도구).
+    (S10-P2 · P3) 게시 뒤의 git (실제 index 맞춤 · HEAD 확인 · 관측 · 아래 가지 읽기) 은 timeout = `post_publish_timeout_s` (Run.left() 아님) · 시간으로
+    건너뛰지 않음 · 소유 정체로 막지 않음 (R · E2 에 쓰지 않는다 — 실제 index · ref 만). (S10-P2b) update-ref 가 timeout 이거나 rc ≠ 0 이면 게시 여부를
+    가지 값 (`rev-parse --verify -q <가지>`) 으로 정한다: = 새 커밋 → 게시됨 → 실제 index 를 맞춘 뒤 첫 원인 (검토) · = 기대 HEAD → 게시 0 · 그 밖 ·
+    못 읽음 → '알 수 없음' (reset 0). (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>`."""
     plan, c = run.plan, after["commit"]
     E_rel = plan["E_rel"]
+    t_post = plan["post_publish_timeout_s"]
 
     def guard(name: str, need: float | None) -> None:
         left = min(run.group_left(), run.total_left())               # CE-B5 — 그 단계 바로 앞에서 다시 잰다
@@ -1241,20 +1270,36 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
             raise RuntimeError(c["skipped_reason"])
         run.require_owned(f"S10 git {name} 앞")                       # CE-B1
 
-    def step(name: str, *args, ok=(0,), need: float | None = 5.0, **kw):
-        """need = 시작에 필요한 남은 몫 (s). None = 시간으로 건너뛰지 않음 (게시 뒤 두 단계 — 아래 update-ref 의 주석)."""
-        guard(name, need)
+    def step(name: str, *args, ok=(0,), need: float | None = 5.0, post: bool = False, **kw):
+        """게시 전: need = 시작에 필요한 남은 몫 (s) · 소유 정체 대조 · timeout = Run.left(). post=True (게시 뒤 · S10-P2 · P3): 남은 시간 · 소유 정체를
+        보지 않고 timeout = post_publish_timeout_s."""
+        if not post:
+            guard(name, need)
+        else:
+            kw["timeout"] = t_post
         try:
             g = run.git(*args, **kw)
         except subprocess.TimeoutExpired:
             c["steps"].append([name, None])
             c["timed_out"] = True
-            raise RuntimeError(f"git {name} timeout — 끊음")
+            raise GitTimeout(f"git {name} timeout ({kw['timeout']:g} s 고정) — 끊음" if post else f"git {name} timeout — 끊음")
         c["steps"].append([name, g.returncode])
         if g.returncode not in ok:
             c["rc"], c["stderr_tail"] = g.returncode, g.stderr[-400:]
             raise CmdFailed(f"git {name}", g.returncode, g.stderr)
         return g
+
+    def branch_value(branch: str) -> tuple[str | None, str]:
+        """(S10-P2b) 가지 값 — `rev-parse --verify -q <가지>` (timeout = post_publish_timeout_s · 소유 정체로 막지 않음 · c["steps"] 밖 — publish_check
+        에 적는다). 돌려줌 = (40 자 sha 또는 None, 읽은 꼴)."""
+        try:
+            g = run.git("rev-parse", "--verify", "-q", branch, timeout=t_post)
+        except subprocess.TimeoutExpired:
+            return None, f"timeout ({t_post:g} s 고정)"
+        v = g.stdout.strip()
+        if g.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", v):
+            return None, f"rc {g.returncode} · {g.stderr.strip()[:120]!r}"
+        return v, "rc 0"
 
     pre_staged = [x for x in step("diff --cached", "diff", "--cached", "--name-only", "-z").stdout.split("\0") if x]
     if pre_staged:                                                     # v3 · 실행 중 범위 밖 스테이지 — 사용자 스테이지는 건드리지 않는다
@@ -1319,28 +1364,62 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
             in_tree[path] = meta.split()[2]
     if in_tree != staged:
         raise RuntimeError("새 커밋의 blob 이 스테이지 (= 디스크) 와 다르다 — 게시하지 않는다")
-    # 자체 검토 (v3 판 · 2026-12-16): 게시는 게시 뒤 두 단계 (실제 index 맞춤 reset · HEAD 확인) 몫까지 (5 s × 2 = 10 s) 남았을 때만 한다. 게시한 뒤의
-    # 두 단계는 남은 시간으로 건너뛰지 않는다 — 건너뛰면 가지에는 E2 가 있는데 실제 index 에는 없어 'E2 삭제' 가 스테이지된 채 남는다 (다음 `git commit`
-    # 이 E2 를 지운다). 소유 정체 확인 (CE-B1) 은 그대로 한다.
+    # 자체 검토 (v3 판 · 2026-12-16): 게시는 10 s 가 남았을 때만 한다 (게시 뒤 단계가 보통 배정 안에서 끝나게). 게시한 뒤의 단계는 남은 시간으로
+    # 건너뛰지 않는다 — 건너뛰면 가지에는 E2 가 있는데 실제 index 에는 없어 'E2 삭제' 가 스테이지된 채 남는다 (다음 `git commit` 이 E2 를 지운다).
+    # S10-P2 · P3 (본 세션 검토): 게시 뒤 git 의 timeout 은 정해진 값 (Run.left() 의 최소 1 s 가 아님) · 소유 정체로 막지 않는다 (쓰기가 아니다).
+    # 배정을 넘기면 within 거짓 → ok 아님 → rc 1 (11_after_commit.json) · 넘는 몫의 상한은 하네스 여유 (T27c).
+    ur_fail = None
     try:
         step("update-ref", "update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, head_before, need=10.0)
     except CmdFailed as exc:
-        raise RuntimeError(f"git commit 게시 실패 (update-ref rc {exc.rc} · 가지가 기대 HEAD {head_before[:12]} 가 아니거나 잠김) — 새 커밋은 가지에 "
-                           f"없다: {str(exc)[:200]}") from exc
+        ur_fail, ur_detail = f"rc {exc.rc}", str(exc)[:160]
+    except GitTimeout as exc:
+        ur_fail, ur_detail = "timeout", str(exc)[:160]
+    if ur_fail is not None:                       # S10-P2b — 게시 여부는 update-ref 의 rc 만이 아니라 가지 값으로 정한다
+        val, read = branch_value(branch)
+        pc = c["publish_check"] = {"update_ref": ur_fail, "branch_value": val, "read": read, "published": None}
+        if val == head_before:
+            pc["published"] = False
+            raise RuntimeError(f"git commit 게시 실패 (update-ref {ur_fail} · 가지 = 기대 HEAD {head_before[:12]} · 잠김 또는 기대 HEAD 대조 거부) — 새 커밋은 "
+                               f"가지에 없다: {ur_detail}")
+        if val != new:
+            run.published = {"state": "알 수 없음", "sha": new, "branch": branch, "branch_value": val}
+            raise RuntimeError(f"게시 여부를 알 수 없다 — update-ref {ur_fail} 뒤 가지 {branch} 가 기대 HEAD 도 새 커밋 {new[:12]} 도 아니다 "
+                               f"({val or '읽지 못함 · ' + read}) · 가지가 움직였거나 읽지 못함 — 실제 index 를 맞추지 않는다 (reset 0)")
+        pc["published"] = True
     c["new_commit"] = True
-    step("reset", "reset", "-q", new, "--", E_rel, need=None)          # 실제 index 의 E2 경로만 새 커밋에 맞춘다 (남의 스테이지는 그대로)
-    head_after = step("rev-parse HEAD", "rev-parse", "HEAD", need=None).stdout.strip()
+    run.published = {"state": "게시됨", "sha": new, "branch": branch}
+    try:                                                               # 실제 index 의 E2 경로만 새 커밋에 맞춘다 (남의 스테이지는 그대로)
+        step("reset", "reset", "-q", new, "--", E_rel, post=True)
+    except Exception as exc:                                           # S10-P4 — 실패 · 끊김 · 그 밖 예외 모두: 게시됐다 · 손 맞춤 안내 (첫 원인 · stderr 둘 다 · 안내를 앞에)
+        run.index_aligned = False
+        msg = (f"게시 뒤 실제 index 맞춤 실패 — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로: git reset -q HEAD -- {E_rel} "
+               f"(실제 index 에 E2 가 'D ' 로 스테이지된 채 남았을 수 있다) · 원인: {exc}")
+        print(msg, file=sys.stderr, flush=True)
+        raise RuntimeError(msg) from exc
+    run.index_aligned = True
+    try:
+        head_after = step("rev-parse HEAD", "rev-parse", "HEAD", post=True).stdout.strip()
+    except Exception as exc:
+        raise RuntimeError(f"게시 뒤 HEAD 를 확인하지 못함 — 커밋 {new} 은 가지에 게시됐고 실제 index 맞춤은 끝났다 · 원인: {exc}") from exc
     c["head_after"] = head_after or None
     if head_after != new:
         raise RuntimeError(f"게시 뒤 HEAD 가 새 커밋이 아니다 ({head_after[:12]} ≠ {new[:12]}) — 다른 쓰기가 끼어듦 (새 커밋은 남긴다)")
-    rest = run.git("diff", "--cached", "--name-only", "-z")            # 관측만 — 실제 index 에 남은 스테이지 (남의 것 · 실패 아님)
-    c["real_index_staged_after"] = sorted(x for x in rest.stdout.split("\0") if x) if rest.returncode == 0 else f"rc {rest.returncode}"
+    try:                                                               # 관측만 — 실제 index 에 남은 스테이지 (남의 것 · 실패 아님)
+        rest = run.git("diff", "--cached", "--name-only", "-z", timeout=t_post)
+        c["real_index_staged_after"] = sorted(x for x in rest.stdout.split("\0") if x) if rest.returncode == 0 else f"rc {rest.returncode}"
+    except subprocess.TimeoutExpired:
+        c["real_index_staged_after"] = f"timeout ({t_post:g} s 고정)"
+    if ur_fail is not None:                       # S10-P2b — 게시됨 · 맞춤 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토 · fail-closed)
+        raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_fail}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
+                           "(게시됨 · 맞춤 끝 · 검토)")
     c.update({"rc": 0, "timed_out": False})
 
 
 def s10(run: Run, stopped: bool) -> int:
     """커밋 전 기록 → 비밀값 검사 → E2 만 커밋 (`commit_e2` · CE-B5) → (커밋 밖) 11_after_commit.json. 커밋 전 기록은 S10 결과를 담지 않는다.
-    소유한 R · E2 의 정체를 잃으면 IdentityLost 가 그대로 올라간다 (더 쓰지 않는다 · rc 3 · CE-B1)."""
+    소유한 R · E2 의 정체를 잃으면 IdentityLost 가 그대로 올라간다 (더 쓰지 않는다 · rc 3 · CE-B1). 게시 뒤 단계 (가지 읽기 · 실제 index 맞춤 · HEAD
+    확인 · 관측) 는 쓰기가 아니라 정체로 막지 않고, 그 뒤의 쓰기 (STOP.json · 11_after_commit.json) 에서 막는다 (S10-P3)."""
     plan = run.plan
     run.require_owned("S10 시작")                                       # CE-B1
     run.group = ("S10", plan["s10_allot"], time.monotonic())
@@ -1348,7 +1427,8 @@ def s10(run: Run, stopped: bool) -> int:
     after = {"kind": "C4ENV_REBUILD_AFTER_COMMIT", "stopped": run.stopped, "followups": run.followups,
              "commit": {"attempted": False, "method": "격리 index · commit-tree · update-ref 기대 HEAD 대조 (CE-B5)", "steps": [], "rc": None,
                         "timed_out": None, "stderr_tail": None, "branch": None, "expected_head": None, "new_sha": None, "head_after": None,
-                        "new_commit": None, "changed_files_match": None},
+                        "new_commit": None, "changed_files_match": None,
+                        "post_publish_timeout_s": plan["post_publish_timeout_s"], "publish_check": None},     # S10-P2 · P2b
              "s10": {"start_rel": s10_start, "end_rel": None, "elapsed_s": None, "allot_s": plan["s10_allot"], "within": None},
              "total": {"end_rel": None, "limit_s": plan["total_s"], "within": None},
              "disk": {"after_commit": None, "limit": plan["disk_limit"], "within": None},
@@ -1415,9 +1495,24 @@ def s10(run: Run, stopped: bool) -> int:
     return 0 if after["ok"] else 1
 
 
+def rc3_message(run: Run, exc) -> str:
+    """S10-P3 — rc 3 의 stderr 한 줄: 소유 정체를 잃어 더 쓰지 않았다 + 게시 여부 · 게시한 sha · 실제 index 맞춤 여부 (게시 뒤 단계는 정체와 무관하게 한다)."""
+    pub, E_rel = run.published, run.plan["E_rel"]
+    head = "소유한 폴더의 정체가 바뀌었다 — 더 쓰지 않고 멈춘다 (rc 3 · STOP.json · 11_after_commit.json 을 쓰지 않음)"
+    if pub is None:
+        return f"{head} · 가지에 게시한 커밋 0 (게시 전): {exc}"
+    if pub["state"] != "게시됨":
+        return (f"{head} · 게시 여부를 알 수 없다 (새 커밋 {pub['sha']} · 가지 {pub['branch']} = {pub.get('branch_value')}) · 실제 index 는 맞추지 않았다: "
+                f"{exc}")
+    aligned = {True: "끝남", False: f"실패 — 손으로: git reset -q HEAD -- {E_rel}", None: "하지 않음"}[run.index_aligned]
+    return f"{head} · 커밋 {pub['sha']} 은 가지 {pub['branch']} 에 게시됐다 · 실제 index 의 E2 맞춤 {aligned}: {exc}"
+
+
 def main(argv=None, plan=None) -> int:
-    """rc: 0 = 정상 · 1 = 멈춤 (STOP.json + S10 기록) · 2 = 시작 거부 · E2 소유 전 실패 (생성 충돌 포함 · 쓰기 · 커밋 0) · 3 = 소유한 R · E2 의 정체를
-    잃음 (그 뒤 쓰기 · S10 · 커밋 0 · stderr 만 · CE-B1)."""
+    """rc: 0 = 정상 · 1 = 멈춤 (STOP.json + S10 기록 — 게시한 뒤의 멈춤도 여기: 커밋은 가지에 남고 첫 원인에 sha · 필요하면 손 맞춤 안내) · 2 = 시작
+    거부 · E2 소유 전 실패 (생성 충돌 · 대조 중 예외 포함 · 쓰기 · 커밋 0 · stderr 한 줄에 원인 — PC-1: precheck 의 예외는 stdout JSON 하나 · rc 2) ·
+    3 = 소유한 R · E2 의 정체를 잃음 (그 뒤 쓰기 0 · stderr 만 · CE-B1). 게시 전이면 가지에 커밋 0, 게시한 뒤면 (S10-P3) 커밋은 가지에 있고 게시 뒤
+    단계 (실제 index 맞춤 등) 는 정체와 무관하게 했다 — stderr 가 게시 여부 · sha · 맞춤 여부를 적는다."""
     argv = sys.argv[1:] if argv is None else argv
     if argv not in (["precheck"], ["run"]):
         print(__doc__, file=sys.stderr)
@@ -1426,12 +1521,21 @@ def main(argv=None, plan=None) -> int:
     run = Run(plan, argv[0])
     if argv[0] == "precheck":
         run.group = ("precheck", plan["precheck_s"], run.t0)            # v3: 호출마다 남은 몫 (precheck 한도)
-        info, P, _ = checks(run)
+        try:
+            info, P, _ = checks(run)
+        except Exception as exc:                     # PC-1 — 대조 중 예외는 traceback (rc 1) 이 아니라 통제된 거부 (JSON 하나 · 이름 붙은 문제 · rc 2 · 쓰기 0)
+            try:
+                me = sha_file(__file__)
+            except OSError:
+                me = None
+            print(json.dumps({"mode": "precheck", "problems": [f"사전 대조 중 예외 — {type(exc).__name__}: {str(exc)[:300]} (통제된 거부 · 쓰기 0)"],
+                              "info": None, "runner_sha256": me, "identity": None, "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
+            return 2
         print(json.dumps({"mode": "precheck", "problems": P, "info": info, "runner_sha256": info["runner"]["sha256"],
                           "identity": info["identity"], "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
         return 0 if not P else 2
     try:
-        stopped = False
+        stopped, cause = False, None
         try:
             s0(run)
             groups(run)
@@ -1443,19 +1547,21 @@ def main(argv=None, plan=None) -> int:
             stopped = True
             traceback.print_exc()
             rec = {"step": "runner", "reason": f"예외 {type(exc).__name__}: {str(exc)[:300]}", "utc": utc(), "t_rel": run.rel()}
+            cause = rec["reason"]
             if "E" in run.owned:
                 if run.stopped is None:
                     run.stopped = rec
                     run.write_stop(rec)
                 else:
                     run.followups.append(rec)
-        if "E" not in run.owned:                     # CE-B1 — E2 를 이 호출이 만들지 못함: STOP.json · S10 · add · 커밋 0 (stderr 만)
-            print(f"기록 폴더 E2 를 이 호출이 소유하지 못했다 — STOP.json · S10 · 커밋 없이 멈춘다 (rc 2 · R 소유 {'R' in run.owned})",
+        if "E" not in run.owned:                     # CE-B1 — E2 를 이 호출이 만들지 못함: STOP.json · S10 · add · 커밋 0 (stderr 만 · PC-1: 원인을 그 줄에)
+            why = cause or (run.stopped or {}).get("reason") or "원인 기록 없음"
+            print(f"기록 폴더 E2 를 이 호출이 소유하지 못했다 — STOP.json · S10 · 커밋 없이 멈춘다 (rc 2 · R 소유 {'R' in run.owned}) · 원인: {why}",
                   file=sys.stderr)
             return 2
         return s10(run, stopped)
-    except IdentityLost as exc:                      # CE-B1 — 소유한 뒤 정체를 잃음: 더 쓰지 않고 S10 없이
-        print(f"소유한 폴더의 정체가 바뀌었다 — 더 쓰지 않고 S10 · 커밋 없이 멈춘다 (rc 3): {exc}", file=sys.stderr)
+    except IdentityLost as exc:                      # CE-B1 — 소유한 뒤 정체를 잃음: 더 쓰지 않는다 (S10-P3 — 게시 여부 · sha · 맞춤 여부를 함께)
+        print(rc3_message(run, exc), file=sys.stderr)
         return 3
     finally:
         run.close()
