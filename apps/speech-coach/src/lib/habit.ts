@@ -70,6 +70,13 @@ export function stageFor(affinity: number): Stage {
 }
 
 /** 하한 = 최고 단계 바로 아래 단계의 바닥 */
+/** 말 풀림 전환: 새 단계에 들어선 뒤 25점 동안 이전 단계 말투가 섞일 확률 (1 → 0 으로 줄어든다) */
+export function speechBlend(affinity: number): number {
+  const st = stageFor(affinity);
+  if (st.level === 1) return 0;
+  return Math.max(0, 1 - (affinity - st.min) / 25) * 0.7;
+}
+
 export function floorFor(peakLevel: number): number {
   const idx = Math.max(0, peakLevel - 2);
   return STAGES[idx].min;

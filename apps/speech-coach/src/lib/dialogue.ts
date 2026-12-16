@@ -10,7 +10,50 @@ export interface Utterance {
   emotion: Emotion;
   bubbles: string[];
   key: string; // 반복 피하기용
-  voice: string; // 음성용 글 (표기 포함)
+  voice: string; // 음성용 글 (표기 포함 · 맨 바깥에 [[tone preset 세기]]…[[/]])
+  tone: Tone;
+}
+
+/** Typecast 가 받는 감정만 (bridge/voice.mjs PRESETS) — 목소리가 지원 안 하면 다리 서버가 NEAREST 로 가까운 것을 쓴다 */
+export type Preset = "normal" | "happy" | "sad" | "angry" | "whisper" | "toneup" | "tonedown";
+export interface Tone { preset: Preset; intensity: number }
+export const INTENSITY = { min: 0.5, max: 1.5 };
+
+/** 상황 × 단계 → 감정·세기 (12-16 지시)
+ *  인사 = 1단계 차분한 존댓말 → 단계가 오를수록 happy 로 따뜻하게 · 지적 = tonedown (단호, 화내지 않음) ·
+ *  칭찬 = happy (밝게) · 돌아옴 = 서운함(tonedown 약하게) → 끝나면 반가움(happy) · 줄마다 key 해시로 ±0.08 흔들어 기계적 반복을 피한다 (같은 줄은 늘 같은 값 → 캐시 유지) */
+export function toneFor(sit: Situation, stage: number, key = ""): Tone {
+  const s = Math.max(1, Math.min(5, stage));
+  const base = ((): Tone => {
+    switch (sit) {
+      case "greet_first": return { preset: "normal", intensity: 0.8 };
+      case "greet_0": case "greet_2": case "mission_intro":
+        return s <= 2 ? { preset: "normal", intensity: 0.8 + 0.15 * (s - 1) } : { preset: "happy", intensity: 0.7 + 0.15 * (s - 3) };
+      case "greet_4": case "greet_8": case "greet_drift": case "comeback_intro":
+        return { preset: "tonedown", intensity: 0.7 + 0.05 * s }; // 서운함 — 세지 않게
+      case "comeback_done": return { preset: "happy", intensity: 0.8 + 0.1 * s }; // 반가움
+      case "praise_improved": case "praise_met": case "levelup": case "live_good":
+        return { preset: "happy", intensity: 0.9 + 0.1 * (s - 1) };
+      case "praise_effort": return { preset: "happy", intensity: 0.7 + 0.1 * (s - 1) };
+      case "critique": return { preset: "tonedown", intensity: 1.0 + 0.05 * (s - 1) };
+      case "before_question": return { preset: s >= 4 ? "tonedown" : "normal", intensity: 1.0 };
+      case "farewell": return s === 1 ? { preset: "normal", intensity: 0.8 } : { preset: "happy", intensity: 0.6 + 0.1 * s };
+      default: return { preset: "normal", intensity: 1.0 }; // live_* 는 녹음 중이라 소리를 안 낸다
+    }
+  })();
+  let h = 0;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const jitter = key ? ((h % 17) - 8) / 100 : 0; // −0.08 … +0.08
+  const intensity = +Math.min(INTENSITY.max, Math.max(INTENSITY.min, base.intensity + jitter)).toFixed(2);
+  return { preset: base.preset, intensity };
+}
+
+/** 호칭(이름·님·씨·이름+아/야)으로 끝나는 말풍선 — 뒤에 쉼을 넣지 않고 이어 읽는다 (12-16 청취: '용훈 님' 뒤 끊김) */
+export function endsWithHonorific(bubble: string, name: string): boolean {
+  if (!name.trim()) return / (님|씨)[.,!?…~]*$/.test(bubble);
+  const n = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const v = vocative(name.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(${n}( ?(님|씨))?|${v}|님|씨)[.,!?…~]*$`).test(bubble.trim());
 }
 
 export interface DialogueCtx {
@@ -20,6 +63,47 @@ export interface DialogueCtx {
   banmal?: boolean; // 5단계 반말 허용 (설정)
   vars?: Record<string, string | number>;
   recent?: string[]; // 최근에 쓴 key (최근 5개 제외)
+  blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
+}
+
+/** 끝 글자 받침 — 한글은 글자로, 숫자·기호·로마자는 읽는 소리로 · 끝의 괄호 설명은 건너뛴다 ('군말 (음·어)' → 말).
+ *  못 하는 것: 영어 단어 전체 발음 (끝 글자만 본다) · 'ㄹ 받침' 은 으로/로 에서만 따로 본다. */
+export function finalConsonant(text: string): "none" | "rieul" | "other" {
+  const t = text.replace(/\s*\([^()]*\)\s*$/, "").replace(/[\s.,!?…~'"]+$/, "");
+  const c = t.slice(-1);
+  if (!c) return "none";
+  const code = c.charCodeAt(0) - 0xac00;
+  if (code >= 0 && code <= 11171) { const f = code % 28; return f === 0 ? "none" : f === 8 ? "rieul" : "other"; }
+  const DIGIT: Record<string, "none" | "rieul" | "other"> = { "0": "other", "1": "rieul", "2": "none", "3": "other", "4": "none", "5": "none", "6": "other", "7": "rieul", "8": "rieul", "9": "none" };
+  if (c in DIGIT) return DIGIT[c];
+  if (/[lr]/i.test(c)) return "rieul"; // 엘 · 알
+  if (/[mn]/i.test(c)) return "other"; // 엠 · 엔
+  return "none"; // % (퍼센트) · 그 밖의 로마자 · 기호
+}
+
+/** 받침 따라 조사 고르기 — key 는 받침 있을 때 꼴 (은 · 이 · 을 · 과 · 으로 · 이면 · 이었 · 이야 · 이에요 · 이라) */
+export const JOSA: Record<string, [string, string]> = {
+  은: ["은", "는"], 이: ["이", "가"], 을: ["을", "를"], 과: ["과", "와"], 으로: ["으로", "로"],
+  이면: ["이면", "면"], 이었: ["이었", "였"], 이야: ["이야", "야"], 이에요: ["이에요", "예요"], 이라: ["이라", "라"],
+};
+export function josa(before: string, j: string): string {
+  const pair = JOSA[j];
+  if (!pair) throw new Error(`모르는 조사 표기: {~${j}}`);
+  const f = finalConsonant(before);
+  if (j === "으로") return f === "other" ? "으로" : "로";
+  return f === "none" ? pair[1] : pair[0];
+}
+
+/** 채워진 글의 {~조사} 를 바로 앞 글자에 맞춘다 */
+export function applyJosa(text: string): string {
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(/\{~([^}]+)\}/g)) {
+    out += text.slice(last, m.index);
+    out += josa(out, m[1]);
+    last = m.index! + m[0].length;
+  }
+  return out + text.slice(last);
 }
 
 /** 받침 있으면 '아', 없으면 '야' */
@@ -38,25 +122,53 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
   return "idle";
 }
 
+/** 쉼 기준 (12-16 청취 뒤): 문장 사이 0.2 · 말풍선 묶음 사이 0.3 · 문장 안 = 표기 없이 쉼표만 (쉼표가 이미 짧게 쉰다) · 상한 0.3 */
+export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
+
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
-  if (lv === 5 && ctx.banmal === false) lv = 4; // 반말 끄면 4단계 말투
-  let set = null;
-  for (let l = lv; l >= 1 && !set; l--) set = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit] ?? null;
-  if (!set) return null;
+  if (lv >= 4 && ctx.banmal === false) lv = 3; // 반말 끄면 3단계(존댓말 끝)에서 멈춘다
+  if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
   const recent = new Set(ctx.recent ?? []);
-  const options = set.lines.map((t, i) => ({ t, v: set!.voice?.[i] ?? null, key: `${sit}:${lv}:${i}` }));
+  const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
+  const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";
+  // 맥락 슬롯이 비어 있는 줄은 후보에서 뺀다 (없는 기억을 지어내지 않는다) · 다 빠지면 아래 단계 줄로
+  let set: (typeof DIALOGUE)[1][Situation] | null = null;
+  let options: { t: string; v: string | null; key: string }[] = [];
+  for (let l = lv; l >= 1 && !options.length; l--) {
+    const cand = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
+    if (!cand) continue;
+    options = cand.lines
+      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
+      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1]))); // {~조사} 는 \w 가 아니라 안 걸린다
+    if (options.length) set = cand;
+  }
+  if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
   const pickFrom = fresh.length ? fresh : options;
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
-  const fill = (x: string) => x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ""));
+  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : "")));
   let text = fill(o.t);
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
-  const voice = o.v ? fill(o.v) : bubbles.join(" [[pause 0.35]] ");
-  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice };
+  const body = o.v
+    ? fill(o.v)
+    : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
+  const tone = toneFor(sit, lv, o.key);
+  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice: `[[tone ${tone.preset} ${tone.intensity}]]${body}[[/]]`, tone };
+}
+
+/** 맥락 슬롯 값 — 기록·설정에 있는 것만. 없으면 키를 넣지 않는다 (그 줄은 후보에서 빠진다). */
+export function contextVars(o: { topic?: string; talkDate?: string; today: string; lastIssue?: string | null }): Record<string, string | number> {
+  const v: Record<string, string | number> = {};
+  if (o.topic?.trim()) v.topic = o.topic.trim();
+  if (o.lastIssue) v.lastIssue = o.lastIssue;
+  if (o.talkDate) {
+    const d = Math.round((new Date(o.talkDate + "T00:00:00").getTime() - new Date(o.today + "T00:00:00").getTime()) / 86400000);
+    if (d >= 1 && d <= 60) v.dday = d;
+  }
+  return v;
 }
 
 /** 타이핑 표시 시간 (ms) — 글자 수 × 35 · 최소 450 · 최대 1600 */

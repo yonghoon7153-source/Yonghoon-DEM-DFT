@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { applyDecay, applySession, initialHabit, stageFor, floorFor, type HabitState } from "../src/lib/habit.ts";
 import { itemScore } from "../src/lib/score.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
-import { say, vocative, gateEmotion } from "../src/lib/dialogue.ts";
+import { say, vocative, gateEmotion, toneFor, endsWithHonorific, josa, applyJosa } from "../src/lib/dialogue.ts";
+import { CRITIQUES } from "../src/data/kb.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
 
@@ -86,4 +87,113 @@ test("이벤트: 더미 형식 통과 · 수동 이벤트는 자동으로 안 �
   assert.ok(validateEvent({ ...dummy, lines: [{ speaker: "yongsuni", text: "왜 이제 와" }] }).length > 0);
   const comeback = { ...dummy, id: "evt_test_comeback", trigger: { type: "comeback" as const, params: { minDays: 8 } } };
   assert.equal(pickEvents([comeback], c).show?.id, "evt_test_comeback");
+});
+
+test("맥락 슬롯: 값이 없으면 그 줄은 안 나오고 맥락 없는 줄로 · 있으면 섞여 나온다", () => {
+  for (let i = 0; i < 40; i++) {
+    const u = say("greet_0", { stage: 1, name: "용훈", recent: [] })!;
+    assert.ok(!/\{|undefined|일 남았|지난번엔/.test(u.bubbles.join("")), u.bubbles.join("|"));
+  }
+  const seen = new Set<string>();
+  for (let i = 0; i < 80; i++) seen.add(say("greet_0", { stage: 1, name: "용훈", vars: { lastIssue: "말 속도", dday: 5 } })!.bubbles[0]);
+  assert.ok([...seen].some((b) => b.includes("말 속도")) && [...seen].some((b) => b.includes("5일")));
+  const c = say("critique", { stage: 3, name: "용훈", vars: { title: "말 속도", value: 380, unit: "음절/분", fix: "숨 한 번" } })!;
+  assert.ok(!c.bubbles.join("").includes("{"));
+});
+
+test("보고서 말투 금지", () => {
+  const BAN = ["되었습니다", "달성하셨", "개선되었", "지표가", "기록해 둘게요"];
+  for (const t of Object.values(DIALOGUE)) for (const set of Object.values(t)) for (const l of set!.lines) for (const w of BAN) assert.ok(!l.includes(w), `${w}: ${l}`);
+});
+
+test("쉼: 대사 풀의 [[pause]] 는 0.3초 이하 · 쉼표 바로 뒤엔 쉼 표기 없음", () => {
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t))
+      for (const v of set!.voice ?? []) {
+        if (!v) continue;
+        for (const m of v.matchAll(/\[\[pause ([\d.]+)\]\]/g)) assert.ok(+m[1] <= 0.3, v);
+        assert.ok(!/,\s*\[\[pause/.test(v), `쉼표+쉼 중복: ${v}`);
+      }
+});
+
+const ALL_VARS = { title: "말 속도", value: 300, before: 340, unit: "음절/분", fix: "한 박자 쉬기", topic: "황화물 전해질", lastIssue: "말 속도", dday: 5, mission: "결론 먼저" };
+const SITS = [...new Set(Object.values(DIALOGUE).flatMap((t) => Object.keys(t)))] as any[];
+
+test("호칭 뒤 쉼 금지: 대사 풀 표기 · 실제 나오는 음성 글 모두 '님/씨/이름' 바로 뒤에 [[pause]] 없음", () => {
+  const AFTER = /(님|씨|\{name\}|\{nameV\}|용훈|용훈아)[.,!?…~]*\s*\[\[pause/;
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t)) for (const v of set!.voice ?? []) if (v) assert.ok(!AFTER.test(v), `호칭 뒤 쉼: ${v}`);
+  for (let stage = 1; stage <= 5; stage++)
+    for (const sit of SITS)
+      for (let k = 0; k < 12; k++) {
+        const u = say(sit, { stage, name: "용훈", vars: ALL_VARS, banmal: true });
+        if (u) assert.ok(!AFTER.test(u.voice), `호칭 뒤 쉼 (${sit} ${stage}): ${u.voice}`);
+      }
+  assert.ok(endsWithHonorific("오늘도 오셨네요, 용훈 님.", "용훈") && endsWithHonorific("왔네, 용훈아!", "용훈"));
+  assert.ok(!endsWithHonorific("결론 한 문장부터 해요.", "용훈"));
+});
+
+test("줄 감정: 지원 감정만 · 세기 0.5–1.5 · 인사는 1단계가 5단계보다 차분 · 지적 tonedown · 칭찬 happy · 같은 줄 = 같은 값", () => {
+  const OK = ["normal", "happy", "sad", "angry", "whisper", "toneup", "tonedown"];
+  for (let stage = 1; stage <= 5; stage++)
+    for (const sit of SITS)
+      for (const key of ["", "a:1:0", "b:3:2", "greet_0:5:1"]) {
+        const t = toneFor(sit, stage, key);
+        assert.ok(OK.includes(t.preset) && t.intensity >= 0.5 && t.intensity <= 1.5, `${sit} ${stage} ${JSON.stringify(t)}`);
+      }
+  assert.equal(toneFor("greet_0", 1).preset, "normal");
+  assert.equal(toneFor("greet_0", 5).preset, "happy");
+  assert.ok(toneFor("greet_0", 5).intensity > toneFor("greet_0", 1).intensity);
+  assert.equal(toneFor("critique", 3).preset, "tonedown");
+  assert.equal(toneFor("praise_met", 3).preset, "happy");
+  assert.equal(toneFor("comeback_intro", 3).preset, "tonedown");
+  assert.equal(toneFor("comeback_done", 3).preset, "happy");
+  assert.deepEqual(toneFor("praise_met", 3, "x:1:0"), toneFor("praise_met", 3, "x:1:0"));
+  const spread = new Set(["p:3:0", "p:3:1", "p:3:2", "p:3:3"].map((k) => toneFor("praise_met", 3, k).intensity));
+  assert.ok(spread.size > 1, "줄마다 세기가 조금씩 다르다");
+  const u = say("critique", { stage: 2, name: "용훈", vars: ALL_VARS })!;
+  assert.ok(u.voice.startsWith(`[[tone ${u.tone.preset} ${u.tone.intensity}]]`) && u.voice.endsWith("[[/]]"));
+});
+
+test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 끄면 3단계에서 멈춘다 · 말 놓기 장면 템플릿 형식", async () => {
+  const { speechBlend } = await import("../src/lib/habit.ts");
+  assert.ok(speechBlend(260) > 0.6 && speechBlend(300) === 0 && speechBlend(10) === 0);
+  let prev = 0;
+  for (let i = 0; i < 60; i++) if (say("greet_0", { stage: 4, name: "용훈", blendPrev: 0.7 })!.key.includes(":3:")) prev++;
+  assert.ok(prev > 10 && prev < 60);
+  for (let i = 0; i < 20; i++) assert.ok(!/:(4|5):/.test(say("greet_0", { stage: 5, name: "용훈", banmal: false })!.key));
+  const t = JSON.parse(readFileSync(new URL("../public/events/templates/evt_banmal_moment.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateEvent(t), []);
+  const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
+  assert.ok(!idx.files.some((f: string) => f.includes("banmal")), "더미 장면이 실제로 뜨면 안 된다");
+});
+
+test("조사: 슬롯 바로 뒤 조사는 {~조사} 로만 · 받침 따라 은/는 · 이/가 · 을/를 · 이면/면 · 이었/였 · 이야/야 · 으로/로", () => {
+  const RAW = /\{\w+\}(은|는|이|가|을|를|과|와|으로|로|였|이었|이에요|예요|이야|야|이면|면|이라|라)/;
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t)) for (const x of [...set!.lines, ...(set!.voice ?? [])]) if (x) assert.ok(!RAW.test(x), `슬롯 뒤 맨 조사: ${x}`);
+  assert.equal(applyJosa("말 속도{~은}"), "말 속도는");
+  assert.equal(applyJosa("긴 멈춤{~은}"), "긴 멈춤은");
+  assert.equal(applyJosa("군말 (음·어·그){~은}"), "군말 (음·어·그)은");
+  assert.equal(applyJosa("300{~이면}"), "300이면");
+  assert.equal(applyJosa("2{~이면}"), "2면");
+  assert.equal(applyJosa("60%{~이야}"), "60%야");
+  assert.equal(applyJosa("300음절/분{~이었}어요"), "300음절/분이었어요");
+  assert.equal(applyJosa("−40dBFS{~이야}"), "−40dBFS야");
+  assert.equal(josa("서울", "으로"), "로");
+  assert.equal(josa("집", "으로"), "으로");
+  assert.equal(josa("나", "을"), "를");
+  assert.throws(() => josa("나", "께서"));
+  // 실제 항목 이름 · 단위 전부로 돌려도 {~ 가 남지 않고 '받침 없는 말 + 은' 같은 어긋남이 없다
+  for (const c of CRITIQUES)
+    for (let stage = 1; stage <= 5; stage++)
+      for (const sit of ["critique", "praise_met", "praise_improved"] as any[])
+        for (let k = 0; k < 8; k++) {
+          const u = say(sit, { stage, name: "용훈", banmal: true, vars: { ...ALL_VARS, title: c.title, unit: c.threshold?.unit ?? "" } });
+          if (!u) continue;
+          const all = u.bubbles.join(" ") + " " + u.voice;
+          assert.ok(!all.includes("{~"), all);
+          const i = all.indexOf(c.title + (applyJosa(c.title + "{~은}").slice(c.title.length) === "은" ? "는" : "은"));
+          assert.equal(i, -1, `조사 어긋남 ${c.title}: ${all}`);
+        }
 });
