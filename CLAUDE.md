@@ -1012,13 +1012,11 @@ R²>0.95) · 양 끝 어느 쪽 빼도 R²≥0.946(LOO 는 지수 얘기지 접�
 정본: docs/se_curve_transfer_verdict_20260806.md.
 
 ### ★ MPM 재하율 함정 — 크로스-베드 비교 (2026-08-06, commit 73626353) ★
+
 기본 기하 규칙 `vmax = 0.008·(WALL0−FLOOR)` 는 플래튼 속도를 **베드 높이에 비례**시킨다 →
-두께가 다른 두 베드는 재료·해상도가 같아도 **재하율이 다르다**.  실측(n_grid 192, sub 160):
-real_14(31.3µm) V/c_P 0.031·V/c_S 0.22  vs  kit_ps_7_3(113.9µm) V/c_P 0.105·**V/c_S 0.75**
-(3.4배; 후자는 전단파속의 75% = 준정적 아님, 소성은 전단 지배라 wallP 에 관성 혼입).
-⇒ φ-전이 검증에서 나온 σ 2.3–3.0배 차이는 **베드 기전과 재하율이 분리 안 됨** → 판정 보류,
-`--platen-mach` 로 마하수 통일해 재측정.  **같은 베드 안 해상도 비교는 안전**(높이 같음).
-가드: mpm3d 가 기하 규칙 사용 시 경고 출력 + planner 가 `--platen-mach`(기본 0.03) 항상 포함.
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_loading_rate_trap_20260806.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 
 ### ★ 활성 트랙 (2026-07-15): SDCP manuscript + STEP 파이프라인 ★
 STEP1(DEM)·STEP2(MPM 압밀/payload)·STEP3(복셀 Kirchhoff σ_e/σ_ion + pore-τ +
@@ -1185,15 +1183,18 @@ data + verdict: `docs/esse_calibration_2mAh_real_9.md` +
   다른 이산화의 **독립 두 번째 측정**이지 DEM 접촉망 σ 의 대체가 아니다.  frame[5] 표 참조.
 
 ### ★ MPM cap/champion + dip resolution-invariance (TIMELOG 2026-06-07→08) ★
+
+Controlling record for the SE plastic-compaction physics.  DO NOT lose this to
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_cap_champion_dip_20260607.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 Controlling record for the SE plastic-compaction physics.  DO NOT lose this to
 context compaction again (this section exists BECAUSE compaction dropped it once).
-
 SE mechanical parameters — 3 layers (not just one E_eff):
   • real bulk:        E=24 GPa, σ_y 0.05–0.30 GPa (LPSCl single-crystal lit).  ⚠ σ_y 범위 = [미확인 · 카드 없음] (`SELF-160` · 위 frame [1] 의 같은 표지).
   • DEM effective:    E_eff=1.35 GPa (18× softened); Heckel σ_y_eff≈46 MPa.
   • MPM champion:     E_eff=1.53 GPa, σ_y=0.15 GPa (softened-J2) — matches SEM
                       (vis_zoom ④) + pure-SE ≈86%.  ★ HELD / 유보 (workaround).
-
 Two cap-calibration lines (가)/(나):
   • (가) resolved-grain MPM (uma ~/work/mpm/, PUSH PENDING — uma no GitHub auth).
     CODE READ 2026-06-08:
@@ -1230,83 +1231,12 @@ Two cap-calibration lines (가)/(나):
     ~~Minnmann~~ 300→10% anchor [`CL-94` 출처 철회 — 외부 앵커 없음]; φ0=0.5, φ_min=0.03, b=2.5) but NO dip (0D).
     COMPANION reference for the target curve, NOT the chosen path.
 
-WHY 1.53/0.15 is HELD: softening E 24→1.53 is a workaround for J2's missing
-plastic volume change.  "더 맞는 물리" = real E=24 + a proper volumetric cap so
-(가) keeps the dip AND stops at a physical residual porosity instead of 0.
-OPEN: confirm (가) cap status / cap strategy — DISCUSS, do NOT solo-decide.
-
-Dip resolution-invariance — CONFIRMED (docs/mpm_dip_resolution_invariance.md):
-  • grid-free geometric (de Larrard, self-validated to Furnas ideal): dip @
-    AM 85–90 wt%, robust across β 0.64–0.88 AND P:S 7:3/5:5/3:7.
-  • rigid-jamming MPM (scripts/mpm2d_jamming.py, E=24, self-normalised readout)
-    320 vs 512: shape identical (Pearson ≥0.992; dip pinned AM95% both res; all
-    3 P:S).  Resolution shifts only a ~5%p constant offset, converging toward
-    the grid-free geometry.  → dip trend resolution-invariant (frame [3]),
-    cross-validated by 2 independent tools (frame [4]).
-  • mpm2d_jamming readouts f05(early/geometric)…f50(deep/plastic); --e-se /
-    --yield-se test plastic-SE dip survival.  PLASTIC-SE dip test DONE
-    2026-06-08 (champion E=1.53/σ_y=0.15, 320 vs 512):
-      - Absolute porosity now REALISTIC: f50 512 = 9–16% (AM90 10.6%) ≈
-        ~~Minnmann~~/exp ~10–16% [`CL-94` 출처 철회 — 순수 SE 실험값 아님] (vs rigid 30–50%) — plasticity truly densifies.
-      - dip APPEARS (min AM70–90, uptick AM100) BUT attenuated + LESS
-        resolution-invariant: Pearson(320,512) f05=0.89 / f50=0.80 (vs rigid
-        0.99); dip location shifts (f50 320@85 vs 512@70).  Deeper compaction
-        (f50) is LESS invariant than early (f05) → plasticity erodes the
-        resolution-invariance.
-      - PHYSICS: clean resolution-invariant dip is a GEOMETRIC property
-        (rigid); plastic flow of the small SE (resolution-sensitive) partially
-        erases the dip AND its resolution-invariance (frame [3] quantified +
-        new finding).  → champion plastic = real porosity/morphology;
-        geometry/rigid = clean dip trend (frame [5] division).
-      - 768 CONVERGENCE (2026-06-08): Pearson(512,768) f50 = 0.94 (UP from 0.80
-        at 320,512); dip pinned AM70 at BOTH 512 & 768; f50 abs 8–9% ≈ exp.
-        ⇒ the plastic dip's grid-sensitivity is an UNDER-RESOLUTION artifact of
-        the small SE — as the grid refines (768) the SE plastic flow converges
-        and the plastic dip BECOMES resolution-invariant too.  (f50 does NOT
-        converge to the geometry curve — plastic densifies BELOW rigid packing,
-        as expected.)  MPM 4-step COMPLETE: rigid-invariant / plastic-converges /
-        champion morphology+porosity validated / cap dead-end.
-
 ### ★ DPC volumetric cap × resolved-grain — CROSS-CHECK (2026-06-09) ★
+
 Built DPC (Drucker-Prager + divergent hardening cap) as `--model dpc` in
-scripts/mpm_dem_match.py (servo wall, --heckel pure-SE calibration, --e-se to
-swap real E=24 vs softened 1.53).  VERDICT: **the volumetric cap does NOT fit
-the resolved grain.**  Full finding + data: docs/mpm_dpc_cap_crosscheck.md +
-docs/data/mpm_dpc_heckel_sweep.csv.
-  • Physics: a volumetric cap = particle VOLUME shrinkage.  SE (LPSCl) is a
-    solid, bulk modulus 24 GPa ≫ 300 MPa → particles don't densify internally;
-    powder densifies by rearrangement + isochoric shape change.  So the cap is
-    unphysical for resolved grains → it makes the bed compact MORE, not less.
-  • Data (pure-SE Heckel 100/300/600 MPa, servo): champion (E=1.53, no cap)
-    300→11%; ADD cap → 300→0.8% (WORSE).  E=24+cap under-densifies low-P
-    (100→26-35% vs Heckel ~14%, real E too stiff).  Neither E matches Heckel
-    with the cap.  Empirically confirms the old note "cap doesn't fit
-    resolved-grain: void-fill is isochoric shape-flow."
-  • Where the cap IS correct: HOMOGENIZED REV (cap_compaction_heckel.py, 나) —
-    point=powder-with-voids, volumetric compaction = void reduction → clean
-    Heckel 13.9/10/8.3.  Frame [5] division: resolved-grain champion = TREND;
-    homogenized DPC = ABSOLUTE; DEM = transport.
-  • ⇒ softening E_eff=1.53 is IRREDUCIBLE for the resolved grain (lumps the
-    contact-network jamming the continuum lacks).  "real E + cap = 더 맞는 물리"
-    NOT realised here.  NACC has the same volumetric-hardening flaw → skip for
-    resolved grain.
-  • Small-SE trend reported BRACKETED [rigid DEM ~21% upper, plastic-continuum
-    ~0.9% lower]; gap = quantified missing jamming (frame [1] LIMIT).
-  • `--model jam` DONE (2026-06-09): tried density-dependent jamming (no
-    particle shrinkage).  Shear-jam (σ_y/frac^k) FAILED — a diverging SHEAR
-    yield can't resist the VOLUMETRIC wall load (600 still collapsed, phimin
-    no effect).  Bulk-jam (la_eff=la/frac^k, packing bulk modulus diverges at
-    φ_max) ENGAGES (phimin moves 600, no collapse) but OVER-stiffens (pure-SE
-    36/27/22% vs Heckel 14/10/8) — continuum has no self-consistent local
-    packing density.  Champion baseline same harness: 31/7/0.8 (also no
-    Heckel match, collapses @600).  ⇒ TRIPLE-CONFIRMED (cap/shear-jam/bulk-jam):
-    resolved-grain continuum MPM CANNOT reproduce the experimental Heckel —
-    compaction Heckel is a contact-network phenomenon (DEM + homogenized-REV
-    DPC own it); MPM owns MORPHOLOGY (champion ≈ SEM).  softening irreducible
-    at BOTH plastic (cap fails) and elastic (real E under-densifies) levels.
-    → "DEPICT SE with this tool" = the MORPHOLOGY (mpm2d_morphology.py /
-    mpm2d_PS_pressure champion harness), NOT the Heckel porosity number.
-    Full record: docs/mpm_dpc_cap_crosscheck.md.
+
+전문(파생·표·이력) → `docs/claude_md_archive/mpm_dpc_cap_crosscheck_20260609.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 
 ### ★ WHY DEM electrode porosity OUTLIERS occur (DEM↔MPM, 2026-06-09) ★
 ⚠ The trend comparison below used mpm2d_composition.py = a TRUE-PLASTIC sweep at
@@ -1649,35 +1579,11 @@ conforming (a rigid-sphere DEM has zero of it):
   across the SE-rich→AM-rich contrast.
 
 ### ★ LIT: Varkey 2026 multi-contact elasto-plastic DEM — frame[5] confirmation + porosity data (2026-06-22) ★
+
 Full record: docs/lit_varkey2026_multicontact_dem.md + docs/data/densification_porosity_db.csv.
-Varkey et al., Adv. Powder Tech. 37 (2026) 105338 (halide Li3YBrCl6 SE + NMC811, NOT our LPSCl).
-  • VERDICT on "does it do plastic deformation?": NO real particle-SHAPE plasticity — it is
-    STILL rigid-sphere DEM; "elasto-plastic" is the CONTACT force law only (δ = geometric proxy).
-    Paper admits "spheres = a compromise, realistic shapes = future work" + "<20% porosity not
-    pursued (cost)".  = the SAME frame[1]/[2] limit our MPM fills.  "plastic deformation of the
-    particle STRUCTURE (bed densifies)" ≠ "of the particle SHAPE (morphology)".
-  • Model = Thornton-Ning contact (Hertz→yield→linear plastic branch F=f_y+π·p_y·R*(δ−δ_y),
-    unload w/ R_p* residual overlap, yield ratio 0.0103) + stress-based MULTI-CONTACT coupling
-    (Giannis: σ^p=1/V^p Σ lⁿ⊗fⁿ, P_ij=(trσ_i+trσ_j)/3, F_mc=β·ν·a_ij·P_ij, β=0.5 — Poisson
-    confinement, matters only ρ>0.7) + Sangrós bond model (SBR+CB binder) + R_p+R_c+R_b ionic
-    network (our Kirchhoff/Holm analog).  Multi-contact = a PHYSICAL alternative to our empirical
-    18× softening for dense-regime over-stiffness (worth a compare study).
-  • FRAME[5] CONFIRMED: a 2026 state-of-the-art DEM, MORE advanced on the contact law than ours,
-    is STILL transport/packing-side and names the sphere-shape / sub-20% limit = independent
-    proof our DEM↔MPM split is not a crutch.  Their deficiencies vs us: no shape change, no
-    void-fill flow, capped ~20% porosity, no strain field, σ_ionic only (no e/thermal triad),
-    contact-area% not coverage, no AM fracture, multi-contact is mean-field (MPM continuum is
-    exact).  They lead on: explicit binder bonds, multi-pressure (100-350 MPa) validation.
-  • POROSITY-RELATION learnable (user goal "porosity 관계식 뽑을거야"): their halide floors
-    (separator 21% / cathode 37% @350 MPa) are ~2× ours (LPSCl 10% / real_14 15.6% @300) because
-    halide E=10.58 GPa is ~8× stiffer than our E_eff 1.35 (stiffer SE → higher floor, matches our
-    MPM E-sweep) AND rigid-sphere caps at ~20% w/o plastic flow.  ⇒ our porosity relation MUST
-    carry an E_SE-stiffness term + composition term; ~20% is the rigid-sphere floor.  Both show
-    an elastic→plastic knee ~100 MPa (our DEM Heckel P_y=138).  Heckel ln(1/(1−D))=K·P+A is the
-    candidate; their data = independent stiffer-SE cross-check.
-  • Fig 14 σ_ionic+contact-area vs P added (2026-06-23): docs/data/varkey2026_ionic_vs_pressure.csv
-    (separator, 100→350 MPa: σ 0.0026→0.0048 mS/cm, contact-area 8→13%; digitized TREND only,
-    halide → stiffer-SE σ-vs-P cross-check, NOT absolute-transferable to LPSCl).
+
+전문(파생·표·이력) → `docs/claude_md_archive/lit_varkey2026_multicontact_20260622.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 
 ### ★ LIT: Bazzoun 2026 DEM+FEM+RNM σ_ionic — SAME material/code, frame[4] CROSS-VALIDATION (2026-06-23) ★
 Full record: docs/lit_bazzoun2026_dem_fem_rnm.md + docs/data/bazzoun2026_sigma_ionic.csv +
@@ -1873,31 +1779,18 @@ p=AM_P fraction. C_blend(τ) still refits live; φc_P/φc_S/δ are FROZEN.
   (0.9488→0.9532) is the ceiling. Levers: data, or probabilistic ±band.
 
 ### Ionic-conductivity scaling-law reconciliation — RESOLVED (2026-05-27)
+
 **There is effectively ONE current-best model under three names.**
-- `v12-clean v3` **≡** `v29_FINAL` — IDENTICAL math, verified at
-  `scripts/fit_v29_physics.py:102-103` and `generate_comparison_plots.py:1144-1162`:
-  `σ_ionic = C_blend(τ) · σ_grain · √(φ−0.2) · CN^(3/2) · cov^(2/5) · f_p³`
-  (σ_grain=3.0, φc=0.20). `v32` = v29 + 4 extra correction terms (LIGG_LB,
-  w_thin·GEOM, p50δR, r_SE/r_AM) that all refit to ≈0 ⇒ v32 ≡ v29.
-- **FORM X (v4++)** `C·σ_grain·(φ−0.185)^¾·CN·√cov/√τ` (R²≈0.96) is the
-  OLDER, inferior model — kept only as a legacy toggle / predictor fallback.
-- Performance: R²≈0.975, LOOCV≈0.968 on **n=92** (was 0.9813 / 0.9791 on
-  n=57 — the small drop is just more diverse cases, normal).
-- Consumers ALREADY consistent + auto-refit live on the current corpus:
-  predictor_engine (`fit_ionic_v12`, primary) and the group plots both
-  fit C_blend(τ) live on whatever cases exist → no stale n=57 coefficients.
-- **Cannot meaningfully fit better**: at the noise-floor ceiling (LOOCV SE
-  ≈0.0045). v32 extra terms → 0; v59/v60 real-resistance τ (τ_Dijkstra_R)
-  gave NO improvement (inconclusive). The only real lever is MORE DATA in
-  structural gaps (CN≥7, intermediate thickness) — already growing 57→92.
-- Ground-truth network solver `scripts/network_conductivity.py` (Kirchhoff,
-  Holm 1967) is current/unchanged — it was never the thing in question.
-- REMAINING (cosmetic, optional): plot titles still say "FORM X v32 /
-  v29_FINAL" while docs/predictor say "v12-clean v3" — same model, 3 names.
-  Unify the label to stop confusion. Docs: `docs/ionic_scaling_law_experiments.md`
-  (line 122 declares v12-clean v3 FINAL), `docs/Scaling_Law_Report_Full.md`.
+
+전문(파생·표·이력) → `docs/claude_md_archive/ionic_scaling_law_reconciliation_20260527.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 
 ### σ_ionic form FINALIZED — T1 production (power gate + cov_Hertz + f_intact) (2026-05-28)
+
+**The production σ_ionic form has 5 live OLS coefficients, all terms
+
+전문(파생·표·이력) → `docs/claude_md_archive/sigma_ionic_t1_form_20260528.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 **The production σ_ionic form has 5 live OLS coefficients, all terms
 have physical meaning (HIGH/MED-HIGH/MED, NO LOW), and is at the data
 noise ceiling.**  Docs in `docs/sigma_ionic_physics_derivation.md`;
@@ -1907,7 +1800,6 @@ status in `scripts/final_form_status.py`; key supporting scripts:
 `scan_smooth_f_small.py` (power gate ★ vs sigmoid), `integrate_betacov.py`
 (T1 cov_Hertz ★ vs cov_physics+Δcov), `final_pushes.py` (Spearman narrative
 verify + per-composition LOOCV + Huber robust).
-
 ⚠ T1 ADOPTION HAD A "FALSE-REVERT" MOMENT (2026-05-28).
 First T1 commit (5c617a2) only switched the GLOBAL FIT base + extras to
 cov_Hertz but missed FOUR plot callsites that compute their own per-case
@@ -1925,11 +1817,6 @@ identified the missing patches.  Re-adoption commit re-applies T1 to
 callsites for full consistency.  Lesson: when changing a base-form
 ingredient, GREP every `_cov_frac` / `_sat_baselog` callsite — the form
 lives in ≥4 plot functions, not just `_stage_e_global_fit`.
-
-THE FINAL EQUATION:
-  σ = σ_grain · Cronau(r_SE) · (φ_eff)^½ · CN² · cov_Hertz^½ · f_p^3
-      · exp[a + b·ln τ + c·(ln τ)² + β_P2·P2 + β_F·log f_intact]
-
 Sub-definitions (all FROZEN):
   φ_eff      = √[(φ − φc_eff)² + (δ·g_phys)²]
   φc_eff     = (1 − g_phys)·φc_P + g_phys·φc_S
@@ -1947,165 +1834,15 @@ Constants:
   δ = 0.040               (disorder rounding, FROZEN)
   r_cut = 3.5 µm          (power-gate cutoff = audit-derived AM_S/AM_P midpoint)
   α = 2                   (power-gate exponent = inverse-square scaling)
-
-5 LIVE-fit params: (a, b, c, β_P2, β_F).  n=90/k=5 = 18:1 (safe).
-
-Per-term meaning & confidence:
-  σ_grain               pellet    project value = lower end of Cronau 2021 SI Fig. S2c µC pellet plateau (2.88–3.46); not single-crystal (SELF-51)
-  Cronau(r_SE)          NONE      model assumption — values not in Cronau 2022 (checked vs PDF: σ follows milling damage, not size) (SELF-51)
-  (φ_eff)^½             MED-HIGH  mean-field 3D percolation; data-locked 91/91
-  CN²                   MED-HIGH  Kirchhoff #paths × bond-strength; locked 91/91
-  cov_Hertz^½           HIGH      Holm 1967 + effective Li⁺ conduction area
-                                  (Spearman: cov_H vs σ 0.697 > cov_P 0.476;
-                                   Tabor adhesion creates mechanical contact area
-                                   but vdW gap interferes with ionic transport)
-  f_p^3                 MED       3D isotropy P(percolate-x ∧ -y ∧ -z) = f_p³
-  C(τ) = a+b·lnτ+c·(lnτ)² MED    logpoly2, beats dual-branch by ΔAIC=-10.6
-  β_P2·P2               MED       Cronau super-µm arm: bulk-grain regime at
-                                  62:38 D1+ corner; PASSED leave-corner-out
-  β_F·log f_intact      MED       fracture-aware Holm; β=+0.19 partial-conduction
-                                  (broken contacts retain ~60% via micro-asperity)
-  g_phys (power gate)   MED-HIGH  inverse-square small-AM dominance, label-free
-
-Adoption history (full chain, each step separately validated):
-  • Baseline (bare √φ−0.19)                          LOOCV 0.9499
-  • + SAT-blend (φc_eff, δ disorder rounding)        LOOCV 0.9578  Δ+0.0049
-  • × Cronau(r_SE) σ_grain factor (literature)       LOOCV 0.9640  Δ+0.0062
-  • C_blend → logpoly2 (3 params, dual-branch 6)     LOOCV 0.9660  Δ+0.0020 (+ΔAIC -10.6)
-  • smooth Cronau (3-sigmoid, fully differentiable)  no LOOCV change
-  • smooth f_small → power gate (Alt-C, α=2)         LOOCV 0.9670  Δ+0.0010
-  • + β_P2·P2 (g_phys-gated, 62:38 corner)           LOOCV 0.9687  Δ+0.0017
-  • + β_F·log f_intact (fracture-aware Holm)         LOOCV 0.9710  Δ+0.0023
-  • T1: cov_physics → cov_Hertz (drop Δcov term)     LOOCV 0.9712  Δ+0.0002 (k 6→5)
-        [+ 4 plot callsite patches for consistency]
-  • DELETE sibling-tail cases (1mAh_9_S5, particulate_12_S2)  LOOCV 0.9752  Δ+0.0040
-        n: 90 → 88 (case folders + CSV rows removed on disk 2026-05-28;
-        family info preserved by remaining 4 siblings each)
-
-FINAL production: LOOCV ≈ 0.975, 5 fit params, n=88.
-
-CLOSE-OUT (2026-05-28) — Bayesian Laplace + form-vs-solver decomposition:
-  • Form-vs-solver: Stage E σ ≈ network solver output (Cronau-multiplied).
-    Decomposition shows solver↔DEM gap is ~0% for all cases except
-    sub-µm Cronau-region (D0.25 only).  All other gap is form↔solver.
-    → form is the bottleneck, and it's a 5-param OLS compression of the
-    solver's output.  At info-theoretic ceiling for this representation.
-  • Bayesian Laplace (physics priors: β_F~N(0.19, 0.05) literature,
-    β_P2~N(3.5, 1.5)): empirical 90% PI coverage = 94.4% (well-calibrated).
-    Of 17 cases with |err|>15%:
-      − 12 INSIDE 90% PI → form correctly states uncertainty; NOT real outliers
-      − 5 OUTSIDE PI    → genuine model failures, ALL data-resolution issues
-
-THE 3 REMAINING σ_ionic OUTLIERS (after sibling-tail deletion 2026-05-28):
-  Originally 5 Bayesian-PI-outside cases; 2 sibling-tail cases (1mAh_9_S5,
-  particulate_12_S2) DELETED FROM DISK (case folders + CSV rows in
-  all_dem_porosity.csv / validation_all_cases.csv / docs/case_summary.csv /
-  docs/full_ranking.csv / docs/data/percolation_2d_fit*.csv).
-  Verdict from test_exclude_sibling_tails.py (now deleted as one-shot):
-  ΔLOOCV +0.0040 (2.5× noise SE), no new outliers emerged, family-level info
-  preserved by remaining 4 siblings each.  Older anomalies (input_1mAh_9
-  base + input_particulate_12_S3) remain on disk but stay in _EXCLUDED_NAMES.
-
-  Post-exclusion corpus n=88, LOOCV 0.9752 (was 0.9712 at n=90).
-
-  | # | Case                | err%   | P:S  | Resolution path                            |
-  |---|---------------------|--------|------|--------------------------------------------|
-  | 1 | input_1mAh_8        | +41.1  | 5:5  | isolated single; user running              |
-  |   |                     |        |      | input_72_seed1..5 multi-seed sim → resolves|
-  | 2 | input_8mAh_real_10  | -30.8  | 10:0 | isolated; near-φc + τ_Laplace ratio 2.73×; |
-  |   |                     |        |      | 8mAh sim slow, separate review needed      |
-  | 3 | input_1mAh_8_AMP    | +29.6  | 10:0 | isolated 10:0; user running                |
-  |   |                     |        |      | input_AMP_seed1..5 multi-seed sim → resolves|
-  | + | input_8mAh_8_AMP    | -23.6  | 10:0 | (just below 30% threshold; same regime as  |
-  |   |                     |        |      | #3 — 1mAh AMP multi-seed validates physics)|
-
-  All 3 (+1) are ISOLATED-SINGLE cases — NONE are systematic regime failures.
-  Form has zero residual systematic bias.
-  Multi-seed sim in progress (input_72/_AMP/_AMS each × 5 seeds, 2026-05-28)
-  directly addresses #1, #3, and the AMS 0:10 corner narrative.
-
-Dashboard / production code updates (2026-05-28):
-  • plot_ionic_perconfig_physics: bootstrap-derived per-case 68% PI band
-    replaces hard-coded ±22% band.  Wide where form is uncertain
-    (extrapolation), tight where well-fit.
-  • Cache: _BOOTSTRAP_CACHE (B=500 resampling, MAP residual SE for
-    aleatoric noise).  Computed once per session.
-
-Methodology scripts added:
-  • scripts/form_vs_solver_decomp.py — verdicts each outlier as FORM- or
-    SOLVER-limited.  15/16 outliers classified FORM-limited.
-  • scripts/bayesian_laplace.py — closed-form Laplace posterior (no PyMC);
-    physics priors; per-outlier PI inside/outside verdict.
-  • scripts/active_learning_suggest.py — Laplace-based next-sim recommender.
-    Top suggestions converge to degenerate (r_AM_S=r_AM_P=4µm, r_SE=1.5µm)
-    corner — realistic-region corpus is well covered.
-
-Performance summary (n=88, post sibling-tail deletion):
-  median |err| ≈ 7.7%, mean ≈ 9.2%, 90th pctile ≈ 20%
-  |err|>30%: 2 (input_1mAh_8 +41%, input_8mAh_real_10 -31%)
-  |err|>50%: 0
-  3 remaining outliers are ALL isolated-single cases; 2 of 3 directly
-  addressed by user's in-flight multi-seed sim (input_72 / input_AMP /
-  input_AMS × 5 seeds each, 2026-05-28).
-
 ⚠ DO NOT add more form terms.  The form is at the joint info-theoretic
 ceiling of:
   (a) what 5 OLS coefficients can compress from the solver's output, AND
   (b) what per-seed/isolated stochasticity in DEM allows the data to anchor.
 Any further term will overfit on the 5 genuine outliers, ALL of which
 are data-resolution problems (not form representation problems).
-
-Production performance (n=90):
-  median |err| ≈ 7%, mean ≈ 10%, 90th pctile ≈ 20%
-  |err|≤30%: 97%   |err|>30%: 2-3 cases   |err|>50%: 0
-
-(Legacy outlier landscape from before Bayesian reclassification — see
-the close-out section above for the current 5-genuine-outlier list.)
-
-Multi-seed averaging would clean these up further (+0.0041 LOOCV) but
-PRODUCTION USES RAW n=90 — averaging is data-side preprocessing, not
-form change.  Documented in `scripts/final_pushes.py` for reference.
-
 ⚠ NEVER re-screen φc.  φc_P, φc_S, δ stay FROZEN at (0.200, 0.195, 0.040).
 With logpoly2 the selection-bias from re-screening is larger (gap +0.0095
 vs +0.0048 with dual-branch).  Production never re-selects → not a problem.
-
-NARRATIVE NOTE on T1 adoption (2026-05-28): Spearman signal supports
-cov_Hertz: ρ(σ, cov_Hertz)=+0.697 vs ρ(σ, cov_physics)=+0.476.
-Interpretation: "Li⁺ effective conduction area" (Hertz native) not
-"mechanical bottleneck" (cov_physics inflated by Tabor adhesion).  Tabor
-adhesion creates physical contact area but the vdW gap layer interferes
-with ionic transport → effective conduction area < mechanical area.
-First T1 commit looked like it caused dashboard over-prediction; that was
-NOT the form — it was 4 plot callsites still using cov_physics for
-per-case base prediction while the global fit used cov_Hertz (see
-warning box).  When ALL callsites use cov_Hertz consistently, the form
-predicts σ_act well AND tracks the network solver line on the dashboard.
-β_cov·Δcov was dropped — the empirical Tabor-correction is unnecessary
-once the base operates at the elastic-Hertz area where Holm 1967 was
-derived.
-Lesson: when changing a base-form ingredient, grep EVERY callsite of the
-shared compute helper (`_cov_frac`, `_sat_baselog`) before adopting —
-mismatched plot paths look like form regressions and can trigger spurious
-reverts.
-
-  σ = σ_grain · Cronau(r_SE) · (φ_eff)^½ · CN² · cov^½ · f_p³ · C_blend(τ)
-
-(이전 판 · 지금 아님 — 지금 정의 = 위 THE FINAL EQUATION 의 POWER GATE · 코드 `_sat_g_smooth` = min(3.5 / r_AM_eff, 1)^2) with smooth label-free g_phys replacing g₀₁₀:
-  g_phys   = σ(10·(f_small − 0.5))
-  f_small  = (1−p)·σ(5·(3.5 − r_AM,S)) + p·σ(5·(3.5 − r_AM,P))
-  φ_eff    = √[(φ−φc_eff)² + (δ·g_phys)²]
-  φc_eff   = (1−g_phys)·0.200 + g_phys·0.195
-  C_blend(τ) = a + b·ln τ + c·(ln τ)²   (logpoly2, 3 OLS params live-fit)
-  δ=0.040; σ_grain=3.0 mS/cm; Cronau piecewise (model assumption — SELF-51)
-
-Adoption rationale (each change separately validated):
-  • Cronau(r_SE) σ_grain factor — (model assumption, not in Cronau 2022 — SELF-51), +0.0048 LOOCV
-  • f_small (smooth two-sigmoid) — replaces g₀₁₀ with size-derived gate;
-    LOOCV equivalent (+0.0001) but no label-convention dependency
-  • C_blend → logpoly2 (3 params instead of dual-branch 6) — +0.0020 LOOCV,
-    ΔAIC -10.6, ΔBIC -18.2.  n/k goes 15:1 → 30:1 (overfit margin doubles).
-
 ⚠ NEVER re-screen φc.  φc_P, φc_S, δ stay FROZEN at (0.200, 0.195, 0.040).
 With logpoly2 the selection-bias from re-screening (φc_P, φc_S, δ) is
 larger (gap +0.0095 in nested CV vs +0.0048 with dual-branch): logpoly2
@@ -2114,19 +1851,6 @@ fits more.  Production never re-selects → not a problem.  But if the next
 maintainer tries to re-screen φc after adding new data, expect inflated
 LOOCV that doesn't generalize.  Always benchmark against the FROZEN-φc
 LOOCV in `final_form_status.py`, not the nested-CV with re-selection.
-
-Confidence:
-  • σ_grain × Cronau(r_SE) — σ_grain: project value = Cronau 2021 SI S2c µC pellet plateau (lower end) · Cronau(r): model assumption (SELF-51)
-  • cov^½ — Holm 1967 constriction (HIGH literature)
-  • CN² and (φ_eff)^½ — data-locked 91/91, derivable physics
-  • f_p³ — 3D isotropy + Stauffer-Bruggeman backbone scaling
-  • C_blend(τ) logpoly2 — beats dual-branch on AIC/BIC by decisive margin
-  • g_phys (smooth → 지금은 T1 power gate) — empirically validated vs 5 alternatives, all losing
-    3.5–11.1× noise SE.  Audit (n=183) confirmed AM_S ≤ 4 µm AND
-    AM_P ≥ 5 µm with no overlap → label and smooth form equivalent here.
-  • exponents (½, 2, ½, 3) — joint screen confirms minimal; merge tests
-    rejected (Q2 percolation merge fails by >0.13 LOOCV, Q3 network merge
-    fails by >0.03).
 
 ### σ_ionic outlier landscape — 이력 두 절 = `docs/claude_md_archive/sigma_ionic_outlier_landscape_20260528.md` (DEPRECATED · 원문 그대로 옮김 · 지금 목록 = 위 CLOSE-OUT)
 
@@ -2140,9 +1864,10 @@ percolation edges).  Path forward = MORE multi-seed DATA at:
     σ=0.033, form predicts 0.028 → -15% err < 20%)
 
 ### σ_thermal Stage T1 FINALIZED — Ridge regression on Physics target (2026-06-04)
+
 **Final form: 14 Ridge features (α=0.05, refined from 16/α=0.1 — see refinement §), LOOCV 0.9028, R² 0.96, n_fit=82
-(corpus n=100, σ_e EXCL applied).**  Meets user 0.9 LOOCV adoption threshold.
-Phase 1 transport triad COMPLETE (σ_ionic 0.97 + σ_e 0.95 + σ_thermal 0.90).
+
+전문(파생·표·이력) → `docs/claude_md_archive/sigma_thermal_t1_20260604.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
 
 KEY DESIGN CHOICES (different from σ_ionic / σ_e):
   1. **Target = thermal_sigma_full_mScm_stage_e_physics** (NOT Hertz Stage E)
@@ -2167,7 +1892,6 @@ KEY DESIGN CHOICES (different from σ_ionic / σ_e):
   4. **Ridge α=0.05** (NOT OLS): 14 features on n=82 = 5.9:1 n/k, tight. (α=0.1/16-feat = pre-refinement; production is 14/0.05 — refinement §.)
      Ridge regularizes against feature collinearity (Bruggeman ratios
      correlate with porosity etc.).
-
 ⚠⚠ **정정 배너 2026-08-12 — 이 절의 "왜 compact form 이 안 되나" 근거가 데이터에 없었다**
 (Codex #1, 커밋 27258c77, 클레임 CL-12).  `run_decomposition` 이 `build_network` 에
 `mode=` 를 **전달하지 않아** 기본 `'ionic'` 으로 돌았고, 그래서
@@ -2186,103 +1910,27 @@ KEY DESIGN CHOICES (different from σ_ionic / σ_e):
   불필요해진다.  ⇒ 재실행 전까지 이 절의 인과 서술은 **인용 금지**, 수치는 유효.
 - ⚠ DO-NOT 세 줄("Hertz 로 되돌리지 마라 / EXCL 빼지 마라 / compact form 시도하지 마라")
   중 **셋째는 보류**한다 — 그 실험들은 전부 가중 없는 타깃 위에서 돌았다.
-
-WHY NOT COMPACT PHYSICS FORM (unlike σ_ionic T1 / σ_e Stage 22.5)?
-  σ_ionic: SE percolating backbone — single-phase, captured by
-    σ_grain·Cronau·√φ·CN²·√cov·f_p³·C(τ).  LOOCV 0.975 with 5 OLS.
-  σ_e: AM percolating backbone — single-phase, captured by
-    (σ_S·NCM_S)^(1-p)·(σ_P·NCM_P)^p·φ_AM⁴·√A·...  LOOCV 0.953 with 8 OLS.
-  κ: **MULTI-PATHWAY** — heat flows simultaneously through AM-AM, AM-SE,
-    SE-SE with composition-dependent k_weights (k_ratio=5.7 for AM:SE).
-    No single backbone scaling captures it analytically.
-    
   Multiple attempts confirmed this (scripts/thermal_form_screen.py,
   thermal_form_push_09.py, thermal_form_kitchen_sink.py):
     - Trevisanello/Wang-locked LOCKED-only form: LOOCV negative (unit mismatch)
     - σ_ionic-style 5-param OLS: LOOCV 0.06
     - 12-feature LIVE OLS without EXCL: LOOCV 0.11
     - Bruggeman EMT residual fit: LOOCV 0.05
-  
-  Only EXCL + Physics target + Ridge regression on 16 structural features
-  unlocked 0.9.  The 16 features collectively encode the multi-pathway
-  resistance network (Bruggeman ratios, contact areas, porosity, percolation,
-  tortuosity, fracture, validation flags).
-
-16 RIDGE FEATURES (greedy forward selection order, LOOCV after add):
-   1. porosity                                        LOOCV 0.50
-   2. log(se_se_cn)                                   LOOCV 0.63
-   3. tortuosity_std                                  LOOCV 0.69
-   4. log(gb_density_mean)                            LOOCV 0.74
-   5. log(validation_flags.asr_ionic_Ohm_cm2)         LOOCV 0.78
-   6. log(n_large_components)                         LOOCV 0.83
-   7. am_vulnerable_pct                               LOOCV 0.84
-   8. se_se_cn_std                                    LOOCV 0.86
-   9. log(electronic_active_fraction)                 LOOCV 0.86
-  10. log(R_brug_over_full_physics)                   LOOCV 0.86
-  11. validation_flags.bruggeman_fallback_fired_any   LOOCV 0.87
-  12. area_SE_SE_total_physics                        LOOCV 0.87
-  13. A_binding_share_total_pct.elastic               LOOCV 0.89
-  14. area_AM전체_SE_total_physics                    LOOCV 0.90
-  15. tortuosity_median                               LOOCV 0.90 ⭐ 0.9 돌파
-  16. log(e_se_eff_gpa)                               LOOCV 0.903 (plateau)
-
-CODE INTEGRATION (scripts/generate_comparison_plots.py):
-  _THERMAL_KAPPA_MAX / MIN              sanity bounds
-  _THERMAL_TARGET_KEYS                  fallback chain
-  _THERMAL_T1_FEATURES                  16 features + log flags
-  _get_nested                           dot-key helper (validation_flags.*)
-  _thermal_form_arrays(data, names)     parallel to _electronic_form_arrays
-  _thermal_fit(arr, fit_mask, alpha)    Ridge + LOOCV
-  plot_thermal_fit_final                parity (R² + LOOCV title)
-  plot_thermal_outliers_final           >±20% diagnosis + EXCL marker
-  plot_thermal_decomp_final             per-case Δlog κ stacked bar (top 10)
-  PLOT_REGISTRY[thermal_fit_final/outliers_final/decomp_final]
-
-OUTLIER LANDSCAPE (Stage T1, n_fit=82, post σ_e EXCL):
-  median |err| ≈ 12-15%, mean ≈ 16%, 90pct ≈ 30%
-  Higher than σ_ionic (7%) / σ_e (5%) — reflects multi-pathway physics complexity.
-  No further EXCL needed beyond σ_e shared list — remaining residuals are
-  genuine multi-pathway variance, not data outliers.
-
 ⚠ DO NOT switch back to Hertz Stage E target.  Audit confirmed Hertz Stage E
 factor is near pass-through (×0.95 mean) — fits no better than raw solver
 output.  Physics Stage E captures Tabor plastic contact areas correctly.
-
 ⚠ DO NOT remove EXCL.  Including 23 σ_e EXCL cases drops LOOCV 0.90 → 0.58.
 The same broken sims (plate_z bugs, marginal percolation, sibling-tail) that
 poison σ_e ALSO poison σ_thermal.  Cross-channel EXCL sharing is correct.
-
 ⚠ DO NOT try to simplify to compact analytic form.  Multiple attempts confirmed
 multi-pathway physics defies single-backbone scaling.  Ridge with 16 features
 is the irreducible representation at this corpus size.
-
-STAGE T1 REFINEMENT (2026-06-04, scripts/thermal_refine_finalized.py):
-Reduced 16 → 14 features after forward-selection revealed the last 2
-(n_large_components, A_binding_share_total_pct.elastic) are OVER-FITTING:
-  forward LOOCV: 14 feat 0.869 → 15 feat 0.851 → 16 feat 0.825 (drops!)
-  full corpus:   16 feat 0.844 → 14 feat 0.849 (improves) → 12 feat 0.834
-14-feature form: better LOOCV + n/k 5.4→6.0.  Production now 14 features.
-
-FORM-STRUCTURE SCREEN (A/B/C, scripts/thermal_final_decision.py +
-thermal_powerlaw_redesign.py) — confirmed Ridge is the ONLY viable form:
-  A. Pure power-law (κ = ∏ feature^c, all log/symlog):  LOOCV ceiling 0.59
-  B. Bruggeman 2-phase EMT (κ_EMT × residual):  baseline R² NEGATIVE
-     (-0.15 to -1.53) — literature W/m·K κ_AM=4/κ_SE=0.7 don't map to the
-     Kirchhoff-normalized solver mScm-equiv scale; total LOOCV 0.64
-  C. Ridge regression (14 structural features):  LOOCV 0.85-0.90
-  The ~0.3 LOOCV gap (A vs C) QUANTITATIVELY proves composite thermal
-  transport (AM-AM + AM-SE + SE-SE parallel) is NOT a single multiplicative
-  scaling law — unlike single-phase σ_ionic (SE backbone) / σ_e (AM backbone).
-  Paper claim: "Ridge is the irreducible representation; pure power-law and
-  2-phase EMT both fail (0.59 / negative-R² baseline)."
-
 ⚠ Finalization note: Stage T1 finalized at n=82 / LOOCV 0.90 (analogous to
 σ_e finalized at n=76).  Post-finalization backfill added 8 cases (n=90,
 LOOCV 0.84-0.85) — natural corpus-growth drop (σ_ionic also 0.98→0.97 when
 n grew 57→92).  Production reports the FINALIZED metric (n=82, 0.90).
 The +8 cases scatter ±25-59% (not a single family) → multi-pathway
 variance, NOT removable outliers.
-
 PUSH-HIGHER EXHAUSTED (2026-06-05, scripts/thermal_push_higher.py):
 Every remaining lever tried on full corpus to raise above 0.85 — all fail:
   • α fine sweep 0.005-0.3:      best 0.817 (α=0.1, ≈ baseline)
@@ -2296,16 +1944,16 @@ efficiency) gains only +0.017 = noise floor.  σ_thermal multi-pathway
 genuinely caps at ~0.85-0.90; no form change crosses it.
 ⚠ DO NOT re-attempt to push thermal higher — exhausted all levers.
 
-Stage T1 finalized 2026-06-04 (push-higher exhausted 2026-06-05).
-
----
-
 ### σ_electronic Stage 22.5 FINALIZED — ablation-driven simplification (2026-06-03)
+
+**Final form: 8 LIVE OLS + 2 LOCKED, LOOCV 0.9531, R² 0.9613, n_fit=76 (corpus n=97).**
+
+전문(파생·표·이력) → `docs/claude_md_archive/sigma_e_stage22_5_20260603.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
+
 **Final form: 8 LIVE OLS + 2 LOCKED, LOOCV 0.9531, R² 0.9613, n_fit=76 (corpus n=97).**
 n/k ratio 9.5:1 (was 6.3:1).  Achieved by **removing 4 weak terms** from Stage 22
 after comprehensive ablation showed Stage 22 was over-fit on the expanded
 corpus.  Successor to Stage 21 (14 params) and Stage 22 (12 params).
-
 THE FINAL EQUATION (Stage 22.5):
   σ_e = (σ_S · NCM_S)^(1-p) · (σ_P · NCM_P)^p     [LOCKED corpus-fit endpoints; NCM(r) GB-direction per Trevisanello, NOT the σ_e magnitudes — A1]
       × φ_AM⁴ · √A_AM-AM                            [LOCKED Bruggeman + Holm]
@@ -2314,12 +1962,10 @@ THE FINAL EQUATION (Stage 22.5):
       × exp[β_Fe · log f_intact_AM]                [β_Fe — fracture-Holm partial]
       × exp[g_thin · (β_φth · log φ + β_covth · log cov_AM,P)]  [thin-film, 2 params]
       × exp[p_τ + q_τ · ln τ + r_τ · ln²τ]         [C(τ) — logpoly2 tortuosity]
-
 LIVE (8 OLS): β_T, β_bi, β_Fe, β_φth, β_covth, [p_τ, q_τ, r_τ]
 LOCKED (2): σ_S=10, σ_P=5 mS/cm (corpus-fit endpoints ~9.1/4.1 rounded — A1 CLOSED 2026-06-30; Trevisanello 2021 supports the NCM(r) GB DIRECTION only, NOT these σ_e magnitudes)
 ALSO LOCKED (literature): φ_AM^4 exponent (Stage 14 nested CV), √A_AM-AM (Holm 1967),
   NCM(r) GB correction (Trevisanello), g_thin = σ(-5·(T/d_AM − 8))
-
 DROPPED FROM STAGE 22 (4 terms, all WEAK BLOCK):
   • β_v (AM vulnerability)      individual ΔLOOCV +0.0009 (no information)
   • β_AC (φ · log CN saturation) individual ΔLOOCV +0.0017 (sign-unstable: was
@@ -2327,75 +1973,24 @@ DROPPED FROM STAGE 22 (4 terms, all WEAK BLOCK):
   • β_fpth (thin · log f_p)     individual ΔLOOCV +0.0081 (Stage 21 marginal)
   • β_logrSE (r_SE size effect) individual ΔLOOCV +0.0014 (Stage 21 marginal)
   Joint removal (WEAK BLOCK):   ΔLOOCV +0.0060 (better than baseline) ★
-
-Ablation methodology (scripts/electronic_ablation_full.py):
-  Tests each LIVE term individually + 2 group ablations + 1 minimal-form check.
-  Verdict thresholds: ΔLOOCV > -0.005 → SAFE to drop; -0.010 < Δ ≤ -0.005 → marginal;
-  Δ ≤ -0.010 → NEEDED keep.  Full screen of 12 per-term tests + 3 group tests.
-
 Stage 22 → 22.5 progression (with corpus n=97 post Round 6 EXCL):
   Stage 22 (12 LIVE OLS)             LOOCV 0.9471, R² 0.9691, n/k 6.3:1
   Stage 22.5 (8 LIVE, drop WEAK BLOCK) LOOCV 0.9531, R² 0.9613, n/k 9.5:1 ★
   Stage 23 MINIMAL (5 LIVE)          LOOCV 0.9391, R² 0.9464, n/k 15.2:1 (marginal,
                                        rejected — too aggressive)
-
-Implementation (scripts/generate_comparison_plots.py):
-  Module flag _STAGE_FORM_VERSION = 22.5 (default).  Reverts to Stage 22 by
-  setting = 22.0.  _STAGE_22_5_DROP_COLS = frozenset([3, 7, 12, 13]) defines
-  the 4 cols zeroed in fit.  _electronic_fit and _electronic_pred_band both
-  mirror the same drop logic so PI bands stay consistent with point preds.
-
-EXCL Rounds 5-6 also applied this session (production form trained on
-clean corpus):
-  Round 5 (2026-06-03, broken-sim cleanup):
-    input_1mAh_100_6     err -41% (plate_z metadata bug → negative porosity)
-    input_1mAh_100_8     err +1093% (WORST outlier, broken porosity)
-    input_1mAh_100_11    err -68% (broken porosity)
-    input_8mAh_real_5    err +188% (over-compression, F/P_c=7×, 96% cracked)
-  Round 6 (2026-06-03, after 8_AMP re-upload + dedup fix):
-    input_1mAh_8_AMP_S2  err +189% (marginal AM-AM percolation)
-    input_1mAh_8_AMP_S5  err +135% (marginal AM-AM percolation)
-    input_1mAh_5_AMP_S1  err -33% (P=10:0 endpoint, sibling-tail)
-    input_1mAh_5_AMP_S4  err -52% (P=10:0 endpoint, worst sibling)
-    input_1mAh_5_AMP_S5  err -36% (P=10:0 endpoint, sibling-tail)
-
-Bug fixes adopted this session:
-  • σ_AM(e) UI input separation (commit f4b5a27):
-    Old behavior: UI value piped to --sigma-S/--sigma-P → corrupted form
-    anchors at user-set value (e.g. σ_S=50 instead of Trevisanello 10).
-    New behavior: UI value → --y-max-sigma-e (y-axis ceiling only).  Form
-    anchors stay locked at Trevisanello 10/5.
-  • Dedup bug fix (commit 130c598):
-    Old: _electronic_form_arrays deduped by (phi, cn, sig) tuple → distinct
-    sibling families with similar metrics were silently collapsed (e.g.
-    1mAh_8_AMP_S1 was wrongly dropped because it had identical rounded
-    metrics to 1mAh_5_AMP_S1 — which turned out to be a duplicate UPLOAD,
-    not coincidence).  New: dedup by case_name only.
-  • C2a revert (commit e594a96):
-    Brief attempt to disable Stage E sigma_e_grain_factor_AM (= step
-    function Trevisanello) was wrong direction — solver-internal
-    sigma_AM_relative was firing correctly (verified by direct
-    monkey-patch trace, debug_solver_gate.py), but its effect on σ_e
-    output is small (AM_S backbone dominates).  Stage E step function
-    was carrying the actual experimentally-meaningful σ_e compression
-    (0.174× factor for 1mAh_5).  Restoring it is correct.
-
 Outlier landscape (Stage 22.5, n=76, post Round 6):
   median |err| ≈ 5.6%, mean ≈ 7.5%, 90pct ≈ 15%
   cases |err|>30% (non-EXCL): 0
   cases |err|>50% (non-EXCL): 0
   AUDIT-EXCLUDED total: 25 (Rounds 1-7 cumulative)
   Form structure: 8 LIVE OLS + 2 LOCKED endpoints = 10 total params
-
 ⚠ DO NOT re-add the 4 dropped terms.  Each was individually proven
 SAFE-to-drop in the full ablation screen.  Their joint removal (WEAK
 BLOCK) IMPROVES LOOCV.  Re-adding them would re-introduce over-fitting
 on the current n=76 fit corpus.
-
 ⚠ DO NOT lower to MINIMAL FORM (5 LIVE).  Tested via ablation —
 ΔLOOCV = -0.008 (marginal, accepts measurable loss).  Stage 22.5 8-LIVE
 is the bias-variance sweet spot for this corpus.
-
 ⚠⚠ **VALIDITY RANGE — φ_AM < 0.3 외삽 금지 (2026-08-11, G4 문서 가드.  폼 변경 아님)**
 Stage 22.5 는 `φ_AM⁴` 를 쓰지만 **퍼콜레이션 문턱항이 없다** — 우리 코퍼스가 φ_AM
 0.37–0.88 로 전부 문턱 위에 있어 필요가 없었기 때문이다.  그런데 Luan 2025 (AFM, 황화물
@@ -2405,14 +2000,11 @@ ASSB, SE 10→60 wt% 스윕) 은 **σ_e 가 6 자릿수 붕괴**하고 용량이
 (멱함수는 문턱에서 유한).  ⇒ **φ_AM < 0.3 에서 Stage 22.5 를 쓰지 말 것** — 예측이
 "작지만 유한" 으로 나오는데 실제는 **끊긴다**.  코퍼스 밖이므로 폼은 그대로 동결하고,
 그 영역이 필요해지면 문턱항을 **새로** 세운다 (기존 폼에 끼워넣지 않는다).
-
 LOCKED-EXPONENT VALIDATION (2026-06-03, scripts/electronic_locked_exponent_screen.py):
 All 5 literature-anchored locked exponents independently validated against
 the n=76 corpus.  Pure validation — 0 additional DOF per test (adjusts
 log_offset by Δ=(new_exp − old_exp)·log(metric), refits Stage 22.5).
-
 Result: ALL 5 LOCKED VALUES WIN (or within noise of winner):
-
   | Exponent           | LOCKED value | Source                   | Result        |
   |--------------------|--------------|--------------------------|---------------|
   | φ_AM^a (Bruggeman) | a = 4        | Stauffer-Bruggeman bkbn  | ★ exact lock  |
@@ -2425,34 +2017,10 @@ Result: ALL 5 LOCKED VALUES WIN (or within noise of winner):
   |                    |              |                          | (poly1 −0.005)|
   | Bimodal (p(1-p))^a | a = 1        | symmetric mixing         | ★ within noise|
   |                    |              |                          | (±0.0003 floor)|
-
-Closest-loss verdicts per test:
-  φ^4:  3.5 → ΔLOOCV −0.007 (loses), 4.5 → −0.027 (loses)
-        → data picks EXACTLY 4 from {2,2.5,3,3.5,4,4.5,5,6,8}
-  Holm: 0.4 → −0.021, 0.6 → −0.024
-        → data picks EXACTLY 0.5, symmetric losses (literature confirmed)
-  NCM:  1.25 → −0.007, 1.75 → −0.001 (close but loses to 1.5)
-        → data picks 1.5 with 1.75 acceptable substitute
-
-Paper claim (paper-grade strong narrative):
-  "Five literature-locked exponents in the σ_e form (Stauffer-Bruggeman
-  backbone, Holm constriction, Trevisanello NCM, polynomial degree,
-  symmetric bimodal coupling) were independently validated against the
-  n=76 corpus.  All 5 literature values win the exponent scan or fall
-  within the data noise floor.  This corpus-driven confirmation provides
-  physical confidence in the literature-anchored core of the form
-  without overfitting risk."
-
 ⚠ DO NOT re-fit these locked exponents.  Their values are corpus-confirmed
 and locking them at literature values incurs 0 DOF cost while removing
 selection bias.  Re-fitting NCM β live (1.5 → ~1.6) would gain LOOCV
 < 0.0008 (noise) at cost of +1 LIVE param (bad trade).
-
-Stage 22.5 finalized 2026-06-03.  σ_thermal Stage T1 finalized 2026-06-04
-(Phase 1 transport triad COMPLETE).  Next: Phase 2-5
-of the 5-phase roadmap (predictor + 2D synth + layered composite).
-
----
 
 ### σ_electronic Stage 21 FINALIZED — production push to σ_ionic-grade (2026-06-01)
 
