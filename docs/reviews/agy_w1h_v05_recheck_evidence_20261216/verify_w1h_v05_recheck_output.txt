@@ -1,0 +1,30 @@
+
+=== S0_SCOPE_PINS_AND_PRODUCER_DIGITS ===
+PIN_OK scripts/suyoung_3d_wave1h.py d073bc51acdb bytes=166423
+PIN_OK scripts/test_suyoung_3d_wave1h.py 05d3417981df bytes=187174
+PIN_OK scripts/suyoung_3d_wave1g.py 2ed364ecbaee bytes=172201
+PIN_OK scripts/suyoung_3d_am_benchmark.py 76d0cf3a7947 bytes=275790
+PIN_OK scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc bytes=90037
+PIN_OK scripts/additives.py e22782501ddb bytes=104659
+DIFF_SCOPE_OK scripts_files=2 docs_data=0 prereg_a8=+2/-0
+CHECK_W1H_OK version=v0.5 plan=54b21c27bc3f scopes=17 codes=723
+PRODUCER_GATE_DIGITS_MATCH count=9/9 exact=True
+TARGET_HYGIENE_OK files=4 cr=0 bom=0
+CHECK_DOC_REFS rc=0
+
+=== S1_REAL_JSON_SCAN_AND_REGRESSIONS ===
+REAL_WAVE1_JSONS_OK scanned=133 refused=0
+V05_EVIDENCE_MATCH count_boundaries.py bytes=1179 byte_exact=True
+V05_EVIDENCE_MATCH trace_gate_reads.py bytes=20796 byte_exact=True
+FROZEN_1G_TESTS_OK passed=20/20
+LEGACY_CODEX_VERIFY_OK rows=27 byte_exact=True bytes=5470
+
+=== S2_PRIOR_CLOSURE_AND_NEW_FINDINGS ===
+P2_01_CLOSED_TYPES_AND_CANARY types=15 canary_leak=False
+P2_01_CLOSED_CLI_SCOPES recompute_only=FULL h1_refused=PARTIAL_NPZ_NOT_CHECKED numbers_none=True
+P2_02_CLOSED nameless_6=rc2 posix_closed_fd1=rc2
+P3_01_AND_P3_02_CLOSED decimal_text=True recomp_window_rule_enforced=True
+W1HV05_P2_01_PY314_HELPFORMATTER rc=2 step=CLI expected_if_fixed=CHECK_W1H fix_verified=True
+W1HV05_P3_01_HELP_BROKEN_PIPE rc=120 has_broken_pipe=True
+
+VERIFY_W1H_V05_RECHECK_ALL_OK
