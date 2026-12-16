@@ -498,7 +498,17 @@
           html += '<div class="surge-diag-grid">';
           html += '<div class="surge-diag-tile"><span>1주 수익률</span><b class="' + ret1wCls + '">' + fmtPct(d.ret_1w, true, 1) + '</b><em class="' + chg1dCls + '">당일 ' + fmtPct(d.change_1d, true, 1) + "</em></div>";
           html += '<div class="surge-diag-tile"><span>20일선 이격</span><b class="' + (ma20Gap !== null && ma20Gap >= 15 ? "up" : "") + '">' + (ma20Gap !== null ? fmtPct(ma20Gap, true, 1) : "—") + '</b><em class="muted">' + (ma20Num > 0 ? ("MA20 " + fmtInt(ma20Num)) : "MA20 미집계") + "</em></div>";
-          html += '<div class="surge-diag-tile"><span>일봉 RSI(14)</span><b class="' + rsiCls + '">' + (rsiNum !== null ? rsiNum.toFixed(1) : "—") + '</b><em class="' + rsiCls + '">' + rsiState + "</em></div>";
+          html += '<div class="surge-diag-tile surge-diag-tip" tabindex="0" aria-describedby="drawer-rsi-tip">' +
+            '<span>일봉 RSI(14) <i class="rsi-q-dot" aria-hidden="true">?</i></span>' +
+            '<b class="' + rsiCls + '">' + (rsiNum !== null ? rsiNum.toFixed(1) : "—") + "</b>" +
+            '<em class="' + rsiCls + '">' + rsiState + "</em>" +
+            '<span class="rsi-tip-pop rsi-tip-drawer" id="drawer-rsi-tip" role="tooltip">' +
+              "<b>RSI (상대강도지수 · 14일)</b>" +
+              "최근 14거래일간 상승폭과 하락폭의 힘 비율을 0~100 점수로 나타낸 과열·침체 지표입니다.<br>" +
+              '· <b class="up">70 이상</b>: 단기 과열(추격 매수 주의)<br>' +
+              '· <b class="down">30 이하</b>: 과매도 침체(반등 관찰)' +
+            "</span>" +
+          "</div>";
           html += '<div class="surge-diag-tile"><span>20일 거래대금</span><b>' + (tvEokVal !== null ? (fmtInt(Math.round(tvEokVal)) + "억") : "—") + '</b><em class="muted">' + volRatioTxt + "</em></div>";
           html += "</div></div>";
         }
@@ -1317,9 +1327,27 @@
         sbHtml += '<div class="surge-sort-grp" role="group" aria-label="급등 정렬">';
         sortOpts.forEach(function (pair) {
           var act = state.sortKey === pair[0] ? " active" : "";
-          sbHtml += '<button type="button" class="surge-sort-btn' + act + '" data-surge-sort="' + pair[0] + '">' + pair[1] + "</button>";
+          if (pair[0] === "rsi14") {
+            sbHtml +=
+              '<span class="rsi-tip-wrap">' +
+                '<button type="button" class="surge-sort-btn' + act + '" data-surge-sort="rsi14" aria-describedby="sc-rsi-tip">' +
+                  pair[1] + ' <span class="rsi-q-dot" aria-hidden="true">?</span>' +
+                "</button>" +
+                '<span class="rsi-tip-pop" id="sc-rsi-tip" role="tooltip">' +
+                  "<b>RSI (상대강도지수 · 14일)</b>" +
+                  "최근 14거래일간 상승폭과 하락폭의 힘 비율을 0~100으로 나타낸 과열·침체 지표입니다.<br>" +
+                  '· <b class="up">70 이상</b>: 단기 매수 쏠림 과열 — 추격 매수 주의<br>' +
+                  '· <b class="down">30 이하</b>: 단기 과매도 침체 — 반등 관찰 구간' +
+                "</span>" +
+              "</span>";
+          } else {
+            sbHtml += '<button type="button" class="surge-sort-btn' + act + '" data-surge-sort="' + pair[0] + '">' + pair[1] + "</button>";
+          }
         });
         sbHtml += "</div></div>";
+        if (state.sortKey === "rsi14") {
+          sbHtml += '<div class="rsi-inline-hint">ℹ <b>RSI(14)</b>: 최근 14거래일 상승·하락 힘의 비율(0~100). <b class="up">70↑ 단기 과열</b>(추격 주의) · <b class="down">30↓ 과매도</b>(반등 관찰)</div>';
+        }
         var sSecs = sMeta.surge_sectors || [];
         if (sSecs.length && state.market !== "ETF") {
           sbHtml += '<div class="surge-sec-strip" style="margin:8px 0 0;">';

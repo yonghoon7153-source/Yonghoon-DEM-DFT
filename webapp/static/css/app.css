@@ -3049,20 +3049,20 @@ table.stbl tbody td {
   text-align: center;
   min-width: 0;
 }
-.surge-diag-tile span {
+.surge-diag-tile > span:first-child {
   display: block;
   font-size: 11px;
   color: var(--ink-3);
   white-space: nowrap;
 }
-.surge-diag-tile b {
+.surge-diag-tile > b {
   display: block;
   margin-top: 2px;
   font-family: var(--mono);
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
-.surge-diag-tile em {
+.surge-diag-tile > em {
   display: block;
   margin-top: 1px;
   font-style: normal;
@@ -3141,9 +3141,9 @@ table.stbl tbody td {
 :root[data-font="large"] .surge-sub-num { font-size: 13px; }
 :root[data-font="large"] .surge-hot-tag { font-size: 12px; padding: 1px 6px; }
 :root[data-font="large"] .surge-diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-:root[data-font="large"] .surge-diag-tile span { font-size: 13px; }
-:root[data-font="large"] .surge-diag-tile b { font-size: 16px; }
-:root[data-font="large"] .surge-diag-tile em { font-size: 12.5px; }
+:root[data-font="large"] .surge-diag-tile > span:first-child { font-size: 13px; }
+:root[data-font="large"] .surge-diag-tile > b { font-size: 16px; }
+:root[data-font="large"] .surge-diag-tile > em { font-size: 12.5px; }
 :root[data-font="large"] .surge-bar-note { font-size: 13.5px; }
 
 /* ── 스크리너 주요 사업 1줄 태그 & 드로어 기업 개요 · 요약 재무제표 ── */
@@ -3359,3 +3359,107 @@ table.fin-stmt-tbl tbody td.fin-strong {
 :root[data-font="large"] table.fin-stmt-tbl th,
 :root[data-font="large"] table.fin-stmt-tbl td { padding: 8px 9px; }
 :root[data-font="large"] .fin-stmt-foot { font-size: 12.5px; }
+
+/* ── RSI 설명 호버/포커스 툴팁 & 인라인 안내 ── */
+.rsi-tip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.rsi-tip-wrap > .surge-sort-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.rsi-q-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 750;
+  line-height: 1;
+  opacity: .72;
+  flex: none;
+}
+.surge-diag-tip {
+  position: relative;
+  cursor: help;
+}
+.surge-diag-tip > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.rsi-tip-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 45;
+  width: min(290px, calc(100vw - 36px));
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-2);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.55;
+  text-align: left;
+  white-space: normal;
+  word-break: keep-all;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+}
+.rsi-tip-pop > b:first-child {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.rsi-tip-pop b.up,
+.rsi-tip-pop b.down {
+  display: inline;
+  font-size: inherit;
+  font-family: inherit;
+}
+.rsi-tip-drawer {
+  right: -14px;
+  width: min(260px, calc(100vw - 48px));
+}
+@media (max-width: 520px) {
+  .rsi-tip-drawer { left: 0; right: auto; }
+}
+:root[data-font="large"] .rsi-tip-drawer { left: 0; right: auto; }
+.rsi-tip-wrap:hover .rsi-tip-pop,
+.rsi-tip-wrap:focus-within .rsi-tip-pop,
+.surge-diag-tip:hover .rsi-tip-pop,
+.surge-diag-tip:focus .rsi-tip-pop,
+.surge-diag-tip:focus-within .rsi-tip-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.rsi-inline-hint {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-size: var(--fs-3xs);
+  color: var(--ink-2);
+  line-height: 1.48;
+  word-break: keep-all;
+}
+:root[data-font="large"] .rsi-tip-pop { font-size: 13.5px; width: min(310px, calc(100vw - 32px)); }
+:root[data-font="large"] .rsi-tip-pop > b:first-child { font-size: 14px; }
+:root[data-font="large"] .rsi-inline-hint { font-size: 13px; }
