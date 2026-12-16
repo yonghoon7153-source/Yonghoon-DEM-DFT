@@ -58,7 +58,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   if (!parts.length) return null;
   const emotion = leveled ? parts[parts.length - 1].emotion : parts[0].emotion;
   const bubbles = parts.flatMap((p) => p.bubbles).slice(0, 5);
-  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(` [[pause ${PAUSE.block}]] `) };
+  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(` [[pause ${PAUSE.block}]] `), tone: parts[0].tone }; // 음성은 조각마다 제 감정 ([[tone]] 이 안에 있다)
 }
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {

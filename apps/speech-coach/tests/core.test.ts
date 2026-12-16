@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { applyDecay, applySession, initialHabit, stageFor, floorFor, type HabitState } from "../src/lib/habit.ts";
 import { itemScore } from "../src/lib/score.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
-import { say, vocative, gateEmotion } from "../src/lib/dialogue.ts";
+import { say, vocative, gateEmotion, toneFor, endsWithHonorific } from "../src/lib/dialogue.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
 
@@ -113,7 +113,45 @@ test("쉼: 대사 풀의 [[pause]] 는 0.3초 이하 · 쉼표 바로 뒤엔 쉼
         for (const m of v.matchAll(/\[\[pause ([\d.]+)\]\]/g)) assert.ok(+m[1] <= 0.3, v);
         assert.ok(!/,\s*\[\[pause/.test(v), `쉼표+쉼 중복: ${v}`);
       }
-  assert.ok(say("greet_0", { stage: 2, name: "용훈" })!.voice.includes("[[pause 0.2]]") || true);
+});
+
+const ALL_VARS = { title: "말 속도", value: 300, before: 340, unit: "음절/분", fix: "한 박자 쉬기", topic: "황화물 전해질", lastIssue: "말 속도", dday: 5, mission: "결론 먼저" };
+const SITS = [...new Set(Object.values(DIALOGUE).flatMap((t) => Object.keys(t)))] as any[];
+
+test("호칭 뒤 쉼 금지: 대사 풀 표기 · 실제 나오는 음성 글 모두 '님/씨/이름' 바로 뒤에 [[pause]] 없음", () => {
+  const AFTER = /(님|씨|\{name\}|\{nameV\}|용훈|용훈아)[.,!?…~]*\s*\[\[pause/;
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t)) for (const v of set!.voice ?? []) if (v) assert.ok(!AFTER.test(v), `호칭 뒤 쉼: ${v}`);
+  for (let stage = 1; stage <= 5; stage++)
+    for (const sit of SITS)
+      for (let k = 0; k < 12; k++) {
+        const u = say(sit, { stage, name: "용훈", vars: ALL_VARS, banmal: true });
+        if (u) assert.ok(!AFTER.test(u.voice), `호칭 뒤 쉼 (${sit} ${stage}): ${u.voice}`);
+      }
+  assert.ok(endsWithHonorific("오늘도 오셨네요, 용훈 님.", "용훈") && endsWithHonorific("왔네, 용훈아!", "용훈"));
+  assert.ok(!endsWithHonorific("결론 한 문장부터 해요.", "용훈"));
+});
+
+test("줄 감정: 지원 감정만 · 세기 0.5–1.5 · 인사는 1단계가 5단계보다 차분 · 지적 tonedown · 칭찬 happy · 같은 줄 = 같은 값", () => {
+  const OK = ["normal", "happy", "sad", "angry", "whisper", "toneup", "tonedown"];
+  for (let stage = 1; stage <= 5; stage++)
+    for (const sit of SITS)
+      for (const key of ["", "a:1:0", "b:3:2", "greet_0:5:1"]) {
+        const t = toneFor(sit, stage, key);
+        assert.ok(OK.includes(t.preset) && t.intensity >= 0.5 && t.intensity <= 1.5, `${sit} ${stage} ${JSON.stringify(t)}`);
+      }
+  assert.equal(toneFor("greet_0", 1).preset, "normal");
+  assert.equal(toneFor("greet_0", 5).preset, "happy");
+  assert.ok(toneFor("greet_0", 5).intensity > toneFor("greet_0", 1).intensity);
+  assert.equal(toneFor("critique", 3).preset, "tonedown");
+  assert.equal(toneFor("praise_met", 3).preset, "happy");
+  assert.equal(toneFor("comeback_intro", 3).preset, "tonedown");
+  assert.equal(toneFor("comeback_done", 3).preset, "happy");
+  assert.deepEqual(toneFor("praise_met", 3, "x:1:0"), toneFor("praise_met", 3, "x:1:0"));
+  const spread = new Set(["p:3:0", "p:3:1", "p:3:2", "p:3:3"].map((k) => toneFor("praise_met", 3, k).intensity));
+  assert.ok(spread.size > 1, "줄마다 세기가 조금씩 다르다");
+  const u = say("critique", { stage: 2, name: "용훈", vars: ALL_VARS })!;
+  assert.ok(u.voice.startsWith(`[[tone ${u.tone.preset} ${u.tone.intensity}]]`) && u.voice.endsWith("[[/]]"));
 });
 
 test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 끄면 3단계에서 멈춘다 · 말 놓기 장면 템플릿 형식", async () => {

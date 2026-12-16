@@ -29,7 +29,7 @@ const KEY = () => env("TYPECAST_API_KEY") ?? "";
 /** 기본 목소리 = 이름 '하은' 조회 (사용자 결정 2026-12-16). 스튜디오 actor_id 는 API voice_id 가 아니라서 박아 두지 않는다. */
 export const DEFAULT_VOICE_NAME = "하은";
 export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
-const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
+export const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
 // ── 감정 키 · 단계 → 파라미터 (docs/04 · 06 의 12 표정과 같은 이름) ──
 const EMO = {
@@ -47,6 +47,7 @@ const EMO = {
   sleepy: ["whisper", 0.8],
 };
 /** 단계가 오를수록 감정 폭이 조금 커지고 말이 조금 빨라진다 (1단계 = 조심스러운 존댓말) */
+export const INTENSITY_MAX = 1.5; // 귀여운 목소리 과장 방지
 export const TEMPO_BASE = 1.05; // 12-16: 0.94 → 0.99 → 1.05 (청취 두 번)
 export const TEMPO_STEP = 0.025; // 상한 1.15 를 지키려 0.03 → 0.025
 export const TEMPO_MAX = 1.15;
@@ -61,28 +62,34 @@ export function voiceParams(emotion = "idle", stage = 1) {
   };
 }
 
-/** 표기 → 조각. 모르는 [[…]] 는 오류 (조용히 읽어 버리지 않는다) */
+/** 표기 → 조각. 모르는 [[…]] 는 오류 (조용히 읽어 버리지 않는다). 톤은 겹칠 수 있다 (스택).
+ *  [[tone <preset> <세기>]]…[[/]] = 줄 단위 감정 (dialogue.ts 가 붙인다) · [[whisper|tonedown|toneup]]…[[/]] = 구간 감정 (세기는 바깥 줄 것) */
 export function parseMarkup(text) {
   const out = [];
-  let tone = null;
+  const stack = [];
+  const top = () => stack[stack.length - 1] ?? null;
   const re = /\[\[([^\]]*)\]\]/g;
   let last = 0;
   let m;
   const push = (t) => {
     const s = t.replace(/\s+/g, " ").trim();
-    if (s) out.push({ type: "tts", text: s, tone });
+    if (s) out.push({ type: "tts", text: s, tone: top()?.preset ?? null, intensity: [...stack].reverse().find((x) => x.intensity !== undefined)?.intensity });
   };
   while ((m = re.exec(text))) {
     push(text.slice(last, m.index));
     last = re.lastIndex;
     const tag = m[1].trim();
     const p = /^pause\s+(\d+(?:\.\d+)?)$/.exec(tag);
+    const t = /^tone\s+(\w+)\s+(\d+(?:\.\d+)?)$/.exec(tag);
     if (p) {
       const d = +p[1];
       if (!(d > 0 && d <= 10)) throw new Error(`쉼은 0초 초과 10초 이하: ${tag}`);
       out.push({ type: "pause", duration_seconds: d });
-    } else if (["whisper", "tonedown", "toneup"].includes(tag)) tone = tag;
-    else if (tag === "/") tone = null;
+    } else if (t) {
+      if (!PRESETS.includes(t[1])) throw new Error(`지원 안 하는 감정: ${t[1]}`);
+      stack.push({ preset: t[1], intensity: Math.min(INTENSITY_MAX, +t[2]) });
+    } else if (["whisper", "tonedown", "toneup"].includes(tag)) stack.push({ preset: tag });
+    else if (tag === "/") stack.pop();
     else throw new Error(`모르는 표기: [[${tag}]]`);
   }
   push(text.slice(last));
@@ -90,6 +97,21 @@ export function parseMarkup(text) {
   const total = out.reduce((a, s) => a + (s.text?.length ?? 0), 0);
   if (total > 2000) throw new Error("글자 합 2000 초과");
   return out;
+}
+
+/** 목소리가 지원하지 않는 감정 → 가장 가까운 것 (차례로 시도 · 끝은 normal) */
+export const NEAREST = {
+  whisper: ["tonedown", "normal"],
+  toneup: ["happy", "normal"],
+  happy: ["toneup", "normal"],
+  tonedown: ["normal"],
+  sad: ["tonedown", "normal"],
+  angry: ["tonedown", "normal"],
+  normal: [],
+};
+export function supportedPreset(want, emotions) {
+  for (const e of [want, ...(NEAREST[want] ?? []), "normal"]) if (emotions.includes(e)) return e;
+  return "normal";
 }
 
 export function stripMarkup(text) {
@@ -148,7 +170,7 @@ export async function resolveVoice() {
 
 export function buildRequest(voice, text, emotion, stage, volume = 100) {
   const p = voiceParams(emotion, stage);
-  const ok = (e) => (voice.emotions.includes(e) ? e : "normal"); // 목소리가 지원 안 하면 normal
+  const ok = (e) => supportedPreset(e, voice.emotions); // 지원 안 하면 가까운 것 (NEAREST)
   const segs = parseMarkup(text).map((s) =>
     s.type === "pause"
       ? s
@@ -158,7 +180,7 @@ export function buildRequest(voice, text, emotion, stage, volume = 100) {
           text: s.text,
           model: voice.model,
           language: "kor",
-          prompt: { emotion_type: "preset", emotion_preset: ok(s.tone ?? p.preset), emotion_intensity: s.tone === "whisper" ? 1 : p.intensity },
+          prompt: { emotion_type: "preset", emotion_preset: ok(s.tone ?? p.preset), emotion_intensity: Math.min(INTENSITY_MAX, s.intensity ?? p.intensity) },
           output: { audio_format: "mp3", audio_tempo: p.tempo, audio_pitch: p.pitch, volume },
         },
   );

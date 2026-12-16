@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-ignore
-import { parseMarkup, buildRequest, voiceParams, cacheKey } from "../bridge/voice.mjs";
+import { parseMarkup, buildRequest, voiceParams, cacheKey, supportedPreset, PRESETS } from "../bridge/voice.mjs";
 
 const voice = { voiceId: "tc_test", model: "ssfm-v30", emotions: ["normal", "happy", "sad", "tonedown", "whisper"] };
 
@@ -15,14 +15,14 @@ test("표기: 쉼 → pause 조각 · 톤 구간 · 모르는 표기와 범위 �
   assert.throws(() => parseMarkup("[[pause 1]]"));
 });
 
-test("요청: 한 조각이면 /v1/text-to-speech · 여럿이면 compose · 지원 안 하는 감정은 normal", () => {
+test("요청: 한 조각이면 /v1/text-to-speech · 여럿이면 compose · 지원 안 하는 감정은 가까운 것", () => {
   const one = buildRequest(voice, "안녕하세요", "cheer", 3);
   assert.equal(one.path, "/v1/text-to-speech");
   assert.equal(one.body.prompt.emotion_preset, "happy");
   assert.ok(one.body.prompt.emotion_intensity <= 2 && one.body.output.audio_tempo >= 0.5 && one.body.output.audio_tempo <= 2);
   const multi = buildRequest(voice, "네. [[pause 0.3]] 좋아요", "surprised", 1);
   assert.equal(multi.path, "/v1/text-to-speech/compose");
-  assert.equal(multi.body.segments[0].prompt.emotion_preset, "normal"); // toneup 미지원 → normal
+  assert.equal(multi.body.segments[0].prompt.emotion_preset, "happy"); // toneup 미지원 → 가장 가까운 happy
   assert.equal(multi.body.segments[1].type, "pause");
 });
 
@@ -74,4 +74,19 @@ test("템포: 1단계 1.05 · 5단계 1.15(상한) · 템포가 바뀌면 캐시
   const old = JSON.parse(JSON.stringify(req));
   old.body.output.audio_tempo = 0.97; // 12-16 전 1단계 값
   assert.notEqual(cacheKey(req), cacheKey(old));
+});
+
+test("줄 감정 [[tone p x]]: 세기 상한 1.5 · 구간 톤은 줄 세기를 물려받음 · 가까운 감정 대체 · 모르는 감정은 오류", () => {
+  const r = buildRequest(voice, "[[tone happy 1.9]]좋아요. [[pause 0.2]] [[tonedown]]근데요[[/]][[/]]", "idle", 1);
+  const segs = r.body.segments.filter((x: any) => x.type === "tts");
+  assert.equal(segs[0].prompt.emotion_preset, "happy");
+  assert.equal(segs[0].prompt.emotion_intensity, 1.5);
+  assert.equal(segs[1].prompt.emotion_preset, "tonedown");
+  assert.equal(segs[1].prompt.emotion_intensity, 1.5);
+  assert.equal(supportedPreset("toneup", ["normal", "happy"]), "happy");
+  assert.equal(supportedPreset("whisper", ["normal", "tonedown"]), "tonedown");
+  assert.equal(supportedPreset("angry", ["normal"]), "normal");
+  for (const p of PRESETS) assert.ok(["normal", "happy", "sad", "angry", "whisper", "toneup", "tonedown"].includes(p));
+  assert.throws(() => parseMarkup("[[tone excited 1]]안녕[[/]]"));
+  assert.notEqual(cacheKey(buildRequest(voice, "[[tone happy 1]]a[[/]]", "idle", 1)), cacheKey(buildRequest(voice, "[[tone happy 1.1]]a[[/]]", "idle", 1)));
 });

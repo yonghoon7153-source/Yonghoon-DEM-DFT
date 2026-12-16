@@ -10,7 +10,50 @@ export interface Utterance {
   emotion: Emotion;
   bubbles: string[];
   key: string; // 반복 피하기용
-  voice: string; // 음성용 글 (표기 포함)
+  voice: string; // 음성용 글 (표기 포함 · 맨 바깥에 [[tone preset 세기]]…[[/]])
+  tone: Tone;
+}
+
+/** Typecast 가 받는 감정만 (bridge/voice.mjs PRESETS) — 목소리가 지원 안 하면 다리 서버가 NEAREST 로 가까운 것을 쓴다 */
+export type Preset = "normal" | "happy" | "sad" | "angry" | "whisper" | "toneup" | "tonedown";
+export interface Tone { preset: Preset; intensity: number }
+export const INTENSITY = { min: 0.5, max: 1.5 };
+
+/** 상황 × 단계 → 감정·세기 (12-16 지시)
+ *  인사 = 1단계 차분한 존댓말 → 단계가 오를수록 happy 로 따뜻하게 · 지적 = tonedown (단호, 화내지 않음) ·
+ *  칭찬 = happy (밝게) · 돌아옴 = 서운함(tonedown 약하게) → 끝나면 반가움(happy) · 줄마다 key 해시로 ±0.08 흔들어 기계적 반복을 피한다 (같은 줄은 늘 같은 값 → 캐시 유지) */
+export function toneFor(sit: Situation, stage: number, key = ""): Tone {
+  const s = Math.max(1, Math.min(5, stage));
+  const base = ((): Tone => {
+    switch (sit) {
+      case "greet_first": return { preset: "normal", intensity: 0.8 };
+      case "greet_0": case "greet_2": case "mission_intro":
+        return s <= 2 ? { preset: "normal", intensity: 0.8 + 0.15 * (s - 1) } : { preset: "happy", intensity: 0.7 + 0.15 * (s - 3) };
+      case "greet_4": case "greet_8": case "greet_drift": case "comeback_intro":
+        return { preset: "tonedown", intensity: 0.7 + 0.05 * s }; // 서운함 — 세지 않게
+      case "comeback_done": return { preset: "happy", intensity: 0.8 + 0.1 * s }; // 반가움
+      case "praise_improved": case "praise_met": case "levelup": case "live_good":
+        return { preset: "happy", intensity: 0.9 + 0.1 * (s - 1) };
+      case "praise_effort": return { preset: "happy", intensity: 0.7 + 0.1 * (s - 1) };
+      case "critique": return { preset: "tonedown", intensity: 1.0 + 0.05 * (s - 1) };
+      case "before_question": return { preset: s >= 4 ? "tonedown" : "normal", intensity: 1.0 };
+      case "farewell": return s === 1 ? { preset: "normal", intensity: 0.8 } : { preset: "happy", intensity: 0.6 + 0.1 * s };
+      default: return { preset: "normal", intensity: 1.0 }; // live_* 는 녹음 중이라 소리를 안 낸다
+    }
+  })();
+  let h = 0;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const jitter = key ? ((h % 17) - 8) / 100 : 0; // −0.08 … +0.08
+  const intensity = +Math.min(INTENSITY.max, Math.max(INTENSITY.min, base.intensity + jitter)).toFixed(2);
+  return { preset: base.preset, intensity };
+}
+
+/** 호칭(이름·님·씨·이름+아/야)으로 끝나는 말풍선 — 뒤에 쉼을 넣지 않고 이어 읽는다 (12-16 청취: '용훈 님' 뒤 끊김) */
+export function endsWithHonorific(bubble: string, name: string): boolean {
+  if (!name.trim()) return / (님|씨)[.,!?…~]*$/.test(bubble);
+  const n = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const v = vocative(name.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(${n}( ?(님|씨))?|${v}|님|씨)[.,!?…~]*$`).test(bubble.trim());
 }
 
 export interface DialogueCtx {
@@ -69,8 +112,11 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
-  const voice = o.v ? fill(o.v) : bubbles.join(` [[pause ${PAUSE.between}]] `);
-  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice };
+  const body = o.v
+    ? fill(o.v)
+    : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
+  const tone = toneFor(sit, lv, o.key);
+  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice: `[[tone ${tone.preset} ${tone.intensity}]]${body}[[/]]`, tone };
 }
 
 /** 맥락 슬롯 값 — 기록·설정에 있는 것만. 없으면 키를 넣지 않는다 (그 줄은 후보에서 빠진다). */
