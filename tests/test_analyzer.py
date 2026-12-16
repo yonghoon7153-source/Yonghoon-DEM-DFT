@@ -1904,3 +1904,21 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
         run_daily._rename_retry = orig_rn
     # External pointer MUST remain ABSENT (NEVER re-activated to stale run_103!)
     assert not (p01_root / "current_release.json").exists()
+
+    # 7) R14 P1-1: Empty code, missing code, empty dict {}, non-dict row, and duplicate code in snapshot tabs MUST ALL be blocked!
+    for label, mutate_fn in (
+        ("top30_empty_code", lambda sn: sn["tabs"]["top30"][0].__setitem__("code", "")),
+        ("top30_dup_code", lambda sn: sn["tabs"]["top30"][1].__setitem__("code", sn["tabs"]["top30"][0]["code"])),
+        ("surge_missing_code", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{"name": "테스트", "market": "KOSPI", "close": 10000, "ret_1w": 20.0, "fin_score": 4, "rebound_score": 5}])),
+        ("surge_empty_dict", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{}])),
+        ("top30_non_dict", lambda sn: sn["tabs"]["top30"].__setitem__(0, "not_a_dict")),
+    ):
+        s_bad_tab = tmp_path / f"st_r14_{label}"
+        sn_bt = _mk_r12_stage(s_bad_tab)
+        mutate_fn(sn_bt)
+        (s_bad_tab / "snapshot.json").write_text(json.dumps(sn_bt), encoding="utf-8")
+        try:
+            run_daily._promote_release(s_bad_tab, tmp_path / f"l_r14_{label}" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn_bt, db_path=tdb)
+            assert False, f"Expected RuntimeError for R14 P1-1 case {label}!"
+        except RuntimeError:
+            pass

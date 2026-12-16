@@ -341,26 +341,55 @@ def _promote_release(
                             f"릴리스 검증 실패: featured↔상세 {fld} 불일치 code={f_code}"
                         )
 
+    # Codex 6.3 R14 P1-1: Never silently `continue` past malformed/empty-code rows in snapshot tabs!
+    if "tabs" in snap_check and not isinstance(snap_check.get("tabs"), dict):
+        raise RuntimeError("릴리스 검증 실패: snapshot.tabs 형식 오류")
     if isinstance(snap_tabs, dict):
+        active_member_tabs = ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound")
         for tname, trows in snap_tabs.items():
             if not isinstance(trows, list):
-                continue
-            for row in trows:
+                raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 배열 형식 오류")
+            seen_tab_codes: set[str] = set()
+            for r_idx, row in enumerate(trows):
                 if not isinstance(row, dict):
-                    continue
-                r_cd = str(row.get("code") or "").strip()
+                    raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 항목 형식 오류 (idx={r_idx})")
+                raw_code = row.get("code")
+                r_cd = str(raw_code).strip() if isinstance(raw_code, str) else ""
                 if not r_cd:
-                    continue
+                    raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 종목코드 누락/공백 (idx={r_idx})")
+                if tname in active_member_tabs:
+                    if r_cd in seen_tab_codes:
+                        raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 중복 종목코드 ({r_cd})")
+                    seen_tab_codes.add(r_cd)
                 d_obj = details_by_code.get(r_cd)
                 if d_obj is None:
-                    if tname in ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound"):
+                    if tname in active_member_tabs:
                         raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 미등록 코드 ({r_cd})")
+                    if is_full_market_context:
+                        for req_out_fld in ("name", "close"):
+                            if req_out_fld not in row or row.get(req_out_fld) in (None, ""):
+                                raise RuntimeError(
+                                    f"릴리스 검증 실패: 스냅샷({tname}) 필수 필드 누락 code={r_cd} field={req_out_fld}"
+                                )
                     continue
-                if is_full_market_context and tname in ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound"):
-                    for req_t_fld in ("close", "fin_score", "rebound_score"):
-                        if req_t_fld not in row or row.get(req_t_fld) is None:
+                if is_full_market_context:
+                    req_fields: tuple[str, ...] = ("name", "market", "close", "fin_score", "rebound_score")
+                    if tname in ("top30", "top100"):
+                        req_fields = ("rank", "name", "market", "close", "fin_score", "rebound_score")
+                    elif tname == "weekly_surge":
+                        req_fields = ("name", "market", "close", "ret_1w", "fin_score", "rebound_score")
+                    elif tname == "weekly_changes":
+                        req_fields = ("name", "close")
+                    for req_t_fld in req_fields:
+                        val_t = row.get(req_t_fld)
+                        if req_t_fld not in row or val_t is None or (isinstance(val_t, str) and not val_t.strip()):
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 스냅샷({tname}) 필수 필드 누락 code={r_cd} field={req_t_fld}"
+                            )
+                    if tname in ("top30", "top100"):
+                        if type(row.get("rank")) is not int or row["rank"] <= 0:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷({tname}) rank 정수 오류 code={r_cd} rank={row.get('rank')!r}"
                             )
                 for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score"):
                     if fld in row and fld in d_obj and row.get(fld) != d_obj.get(fld):
@@ -651,6 +680,7 @@ def _promote_release(
 
     tmp_ptr = parent / f".current_release_{run_id}.tmp"
     rollback_tmp = parent / f".{latest_dir.name}_rollback_{run_id}"
+    promote_marker = parent / ".release_promoting"
     pointer_flipped = False
 
     def _rollback_latest_dir() -> None:
@@ -668,6 +698,12 @@ def _promote_release(
     had_prev = latest_dir.exists()
     try:
         shutil.copytree(stage_dir, mirror_dir)
+        # Codex 6.3 R14 P0-1: Explicitly mark swap window so concurrent Flask requests NEVER misclassify
+        # temporary latest/ absence as a fresh empty checkout or fall back to unpromoted SQLite!
+        promote_marker.write_text(
+            json.dumps({"run_id": run_id, "as_of_date": as_of_date, "release_dir": stage_dir.name}, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
 
         if had_prev:
             _rename_retry(latest_dir, backup_dir)
@@ -725,6 +761,12 @@ def _promote_release(
             shutil.rmtree(rollback_tmp, ignore_errors=True)
         if pointer_flipped and backup_dir.exists() and latest_dir.exists():
             shutil.rmtree(backup_dir, ignore_errors=True)
+        # Clear promote_marker ONLY once filesystem is cleanly committed or cleanly rolled back
+        if promote_marker.exists() and (pointer_flipped or latest_dir.exists() or ext_pointer_path.exists()):
+            try:
+                promote_marker.unlink()
+            except OSError:
+                pass
 
     return manifest
 

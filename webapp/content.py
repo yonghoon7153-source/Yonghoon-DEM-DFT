@@ -141,17 +141,44 @@ def _effective_latest_dir() -> Path:
 
 
 def has_release_artifacts() -> bool:
-    """True when any release pointer/snapshot/manifest file exists on disk (as opposed to an uninitialized checkout)."""
+    """True whenever any release pointer, active/in-progress promotion marker, backup/staging swap dir,
+    immutable release dir, or latest artifact exists on disk (as opposed to an uninitialized fresh checkout)."""
     eff_lat = _effective_latest_dir()
-    return any(
+    if any(
         p.exists()
         for p in (
             DATA_DIR / "current_release.json",
+            DATA_DIR / ".release_promoting",
             eff_lat / "snapshot.json",
             eff_lat / "release.json",
             eff_lat / "current.json",
         )
-    )
+    ):
+        return True
+    # Codex 6.3 R14 P0-1: Detect active/interrupted rename swap dirs & existing immutable releases
+    # so the window between 1st and 2nd rename NEVER falls back to empty-200 or direct unpromoted SQLite!
+    lat_parent = eff_lat.parent
+    if lat_parent.is_dir():
+        swap_prefixes = (
+            f".{eff_lat.name}_backup_",
+            f".{eff_lat.name}_staging_",
+            f".{eff_lat.name}_rollback_",
+        )
+        try:
+            for entry in lat_parent.iterdir():
+                if entry.name.startswith(swap_prefixes) or entry.name == ".release_promoting":
+                    return True
+        except OSError:
+            return True
+    releases_root = DATA_DIR / "releases"
+    if releases_root.is_dir():
+        try:
+            for entry in releases_root.iterdir():
+                if entry.is_dir() and _REL_DIR_RE.match(entry.name):
+                    return True
+        except OSError:
+            return True
+    return False
 
 
 _REQUIRED_CORE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")

@@ -804,3 +804,119 @@ def test_codex63_r12_stale_internal_pointer_and_all_68_file_sha256_guards(monkey
     assert client.get(f"/api/details/{bkt107}.json?r={tag107}").status_code == 503
     assert client.get(f"/api/stock/005930?r={tag107}").status_code == 503
     assert client.get(f"/api/stock/252670?r={tag107}").status_code == 503
+
+
+def test_codex63_r14_swap_window_http_503_across_all_routes_and_retries(monkeypatch, tmp_path):
+    """gpt-6.3-astra R14 P0-1: 외부 포인터 부재 승격 교체 구간(1차·2차 rename 사이 및 재시도 중)에
+    77개 전체 Flask 경로가 빈 200이나 미승격 SQLite 조회 대신 100% HTTP 503(no-store)을 유지하는지 검증."""
+    import hashlib
+    import json
+    import shutil
+    import content as C
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    tdb = tmp_path / "swap_test.db"
+    db.init_db(tdb)
+    with db.get_conn(tdb) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("005930", "삼성전자", "KOSPI", "반도체", 70000, 1.0, 400_000_000_000_000, 987654321, 1_000_000_000, 0, "2026-12-16T15:46:00"),
+        )
+        for day_i in range(30):
+            conn.execute(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                ("005930", f"2026-11-{day_i+1:02d}" if day_i < 30 else "2026-12-16", 70000, 70500, 69500, 70000, 987654321),
+            )
+        conn.execute(
+            "INSERT INTO active_releases(as_of_date, run_id, release_dir, promoted_at) VALUES (?,?,?,?)",
+            ("2026-12-16", 109, "run_109_20261216_180235", "2026-12-16 18:02:53"),
+        )
+
+    def _sha(p):
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    def _mk_rel(rdir, rid, tag, close_px):
+        (rdir / "details").mkdir(parents=True, exist_ok=True)
+        bkt = detail_bucket("005930")
+        snap = {
+            "meta": {"run_id": rid, "release_tag": tag, "as_of_date": "2026-12-16", "analyzed_count": 1, "corp_liquid_count": 1, "confirmed_5_5_count": 1, "fin_and_rebound_count": 1, "market_counts": {"KOSPI": 1}},
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {"top30": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}], "top100": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "fin_score": 4, "rebound_score": 5}], "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
+        }
+        det = {"code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16", "close": close_px, "last_vol": 1000, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}]}
+        (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": 1, "items": [{"code": "005930", "as_of": "2026-12-16", "close": close_px, "fin_score": 4, "rebound_score": 5}]}), encoding="utf-8")
+        (rdir / "featured_details.json").write_text(json.dumps({"005930": det}), encoding="utf-8")
+        (rdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        sh_hashes = {}
+        for bi in range(64):
+            bn = f"{bi:02d}.json"
+            sp = rdir / "details" / bn
+            sp.write_text(json.dumps({"005930": det} if f"{bi:02d}" == bkt else {}), encoding="utf-8")
+            sh_hashes[bn] = _sha(sp)
+        rel_obj = {"run_id": rid, "release_dir": rdir.name, "as_of_date": "2026-12-16", "promoted_at": "2026-12-16 18:02:53", "analyzed_count": 1, "shard_count": 64, "checksums": {fn: _sha(rdir / fn) for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")}, "shard_checksums": sh_hashes}
+        (rdir / "release.json").write_text(json.dumps(rel_obj), encoding="utf-8")
+        (rdir / "current.json").write_text(json.dumps({"run_id": rid, "release_dir": rdir.name, "as_of_date": "2026-12-16", "analyzed_count": 1}), encoding="utf-8")
+        return snap
+
+    rel_root = tmp_path / "releases"
+    r103 = rel_root / "run_103_20261216_154800"
+    r109 = rel_root / "run_109_20261216_180235"
+    r110 = rel_root / "run_110_20261216_182000"
+    _mk_rel(r103, 103, "run103_20261216154800", 60000)
+    _mk_rel(r109, 109, "run109_20261216180250", 70000)
+    sn110 = _mk_rel(r110, 110, "run110_20261216182000", 71000)
+
+    latest = tmp_path / "latest"
+    shutil.copytree(r109, latest)
+    # Tamper ONLY latest/current.json to stale 103 while external current_release.json is ABSENT
+    (latest / "current.json").write_text((r103 / "current.json").read_text(encoding="utf-8"), encoding="utf-8")
+
+    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "LATEST_DIR", latest)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb)
+    client = web_app.app.test_client()
+
+    all_77_routes = [
+        "/", "/screener", "/comic", "/guide", "/faq",
+        "/api/snapshot.json", "/api/release.json", "/api/stocks.json",
+        "/api/featured_details.json", "/api/briefing.json", "/api/palette.json",
+        "/api/stock/005930", "/api/stock/252670",
+    ] + [f"/api/details/{bi:02d}.json" for bi in range(64)]
+
+    def _assert_all_77_503(phase: str):
+        for p in all_77_routes:
+            resp = client.get(p)
+            assert resp.status_code == 503, f"[{phase}] expected 503 on {p}, got {resp.status_code}"
+            assert "no-store" in (resp.headers.get("Cache-Control") or ""), f"[{phase}] missing no-store on {p}"
+            assert "987654321" not in resp.get_data(as_text=True), f"[{phase}] leaked unpromoted DB value on {p}"
+
+    _assert_all_77_503("pre_promote")
+
+    orig_rn = run_daily._rename_retry
+    calls = {"n": 0}
+    checked_mid_swap = {"ok": False}
+
+    def _inspect_mid_swap_and_fail(src, dst):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            # Right between 1st rename (latest -> backup) and 2nd rename (mirror -> latest): latest/ does NOT exist!
+            assert not latest.exists()
+            assert not (tmp_path / "current_release.json").exists()
+            _assert_all_77_503("mid_swap_between_renames")
+            checked_mid_swap["ok"] = True
+            raise PermissionError("Simulated lock on 2nd rename")
+        return orig_rn(src, dst)
+
+    monkeypatch.setattr(run_daily, "_rename_retry", _inspect_mid_swap_and_fail)
+    try:
+        run_daily._promote_release(r110, latest, run_id=110, as_of_date="2026-12-16", snapshot=sn110, db_path=tdb)
+        assert False, "Expected PermissionError on 2nd rename!"
+    except PermissionError:
+        pass
+    assert checked_mid_swap["ok"] is True
+    assert not (tmp_path / "current_release.json").exists()
+    assert not (tmp_path / ".release_promoting").exists()
+    _assert_all_77_503("post_rollback")
