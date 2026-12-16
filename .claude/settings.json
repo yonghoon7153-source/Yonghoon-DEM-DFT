@@ -24,6 +24,17 @@
     ]
   },
   "skillOverrides": {
-    "local-gpu": "off"
+    "local-gpu": "off",
+    "algorithmic-art": "off",
+    "slack-gif-creator": "off",
+    "canvas-design": "off",
+    "theme-factory": "off",
+    "web-artifacts-builder": "off",
+    "brand-guidelines": "off",
+    "internal-comms": "off",
+    "mcp-builder": "off",
+    "keybindings-help": "off",
+    "session-start-hook": "off",
+    "morning": "off"
   }
 }
