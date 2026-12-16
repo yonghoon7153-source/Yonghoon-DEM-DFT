@@ -14,8 +14,8 @@ from pathlib import Path
 from . import __version__
 from .cycles import extract_profile, summarize_cycles
 from .export import write_cycles_csv, write_profiles_csv, write_raw_csv
-from .health import DEFAULT_REFERENCE_CYCLE
 from .normalize import BASES, Basis, CellSpec
+from .phases import facts_from_summaries, plan_phases
 from .wrd import WrdError, read_wrd
 
 
@@ -84,19 +84,26 @@ def _print_info(path: Path) -> int:
         for cycle in (first, last):
             print(f"  cycle {cycle.cycle_number}: {cycle.discharge_capacity_mah:.4f} mAh "
                   f"discharge, CE {_ce(cycle.coulombic_efficiency)}")
-        # ADR 0004: retention is anchored at cycle 3, because cycles 1-2 are
-        # formation and lose several percent by design.  Anchoring at the first
-        # complete cycle would report that formation loss as degradation and
-        # disagree with what the web app shows for the same file.
+        # ADR 0004 / 0049: retention is anchored at main cycle 1 -- cycle 3
+        # unless a rest-only cycle or the recorded currents move it.  Anchoring
+        # at the first complete cycle would report formation loss as
+        # degradation and disagree with what the web app shows for the file.
+        schedule = wrd.metadata.schedule
+        plan = plan_phases(
+            facts_from_summaries(cycles),
+            formation=schedule.formation if schedule else "unclear",
+            formation_current_a=schedule.formation_current_a if schedule else None,
+            cycling_current_a=schedule.cycling_current_a if schedule else None)
         reference = next((c for c in complete
-                          if c.cycle_number >= DEFAULT_REFERENCE_CYCLE), None)
+                          if c.cycle_number >= plan.main_start), None)
         if reference is not None and reference.discharge_capacity_mah:
             keep = 100 * last.discharge_capacity_mah / reference.discharge_capacity_mah
             print(f"  retention {keep:.1f}% vs cycle {reference.cycle_number}"
                   f" ({len(complete)} complete cycles)")
         else:
-            print(f"  retention n/a: no complete cycle {DEFAULT_REFERENCE_CYCLE}"
+            print(f"  retention n/a: no complete cycle {plan.main_start}"
                   " or later in this file")
+        print(f"  main cycle 1 = cycle {plan.main_start} ({plan.reason}: {plan.note})")
     return 0
 
 
