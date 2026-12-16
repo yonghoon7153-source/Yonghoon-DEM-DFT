@@ -1012,6 +1012,12 @@ R²>0.95) · 양 끝 어느 쪽 빼도 R²≥0.946(LOO 는 지수 얘기지 접�
 
 전문(파생·표·이력) → `docs/claude_md_archive/mpm_loading_rate_trap_20260806.md`.  아래는 **구속력 있는 문단만** 원문 그대로:
 
+두께가 다른 두 베드는 재료·해상도가 같아도 **재하율이 다르다**.  실측(n_grid 192, sub 160):
+real_14(31.3µm) V/c_P 0.031·V/c_S 0.22  vs  kit_ps_7_3(113.9µm) V/c_P 0.105·**V/c_S 0.75**
+(3.4배; 후자는 전단파속의 75% = 준정적 아님, 소성은 전단 지배라 wallP 에 관성 혼입).
+⇒ φ-전이 검증에서 나온 σ 2.3–3.0배 차이는 **베드 기전과 재하율이 분리 안 됨** → 판정 보류,
+`--platen-mach` 로 마하수 통일해 재측정.  **같은 베드 안 해상도 비교는 안전**(높이 같음).
+가드: mpm3d 가 기하 규칙 사용 시 경고 출력 + planner 가 `--platen-mach`(기본 0.03) 항상 포함.
 
 ### ★ 활성 트랙 (2026-07-15): SDCP manuscript + STEP 파이프라인 ★
 STEP1(DEM)·STEP2(MPM 압밀/payload)·STEP3(복셀 Kirchhoff σ_e/σ_ion + pore-τ +
@@ -1591,8 +1597,8 @@ our MPM fills; Bazzoun=frame[4] CROSS-VALIDATION of our TRANSPORT side (DEM→Ki
     E_CAM=161.5.  Network descriptors θ_SE(util)/Z_SE-SE(coord)/R̄_SE-SE = our percolation/CN/cov.
   • EXPERIMENTAL ANCHORS we lacked (EIS, full-blocking cell, 400 MPa) — the "missing direct
     validation" CLAUDE.md flagged: σ_eff,ion = 0.137 / 0.101 / 0.065 mS/cm @ f_CAM=70/75/80 wt%
-    (vol% CAM:SE 45:53 / 52:46 / 60:38); bulk LPSCl pellet σ=1.02 mS/cm (GB-incl < Cronau
-    single-crystal 3.0 — consistent).  Multi-pressure σ-vs-P (RNM, 100→400 MPa, SATURATES @400):
+    (vol% CAM:SE 45:53 / 52:46 / 60:38); bulk LPSCl pellet σ=1.02 mS/cm (GB-incl < Cronau single-crystal 3.0 — consistent)
+    [⛔ 철회 표지 CL-91 — "단결정" 라벨 거짓 · 3.0 = µC-Li6PS5Cl 펠릿값 (Cronau 2021 SI 그림 S2c)].  Multi-pressure σ-vs-P (RNM, 100→400 MPa, SATURATES @400):
     70% .068→.135 (+98%), 75% .035→.079 (+126%), 80% .008→.031 (+291%, sparsest net gains most).
   • TREND agreement with us (independent): small SE → σ↑ (more contacts/θ/Z; size=packing); CAM↑
     → σ↓; pressure↑ → θ↑ Z↑ R̄↓ → σ↑, saturating ~400 MPa (≈ our Heckel knee P_y=138).
@@ -1812,6 +1818,11 @@ identified the missing patches.  Re-adoption commit re-applies T1 to
 callsites for full consistency.  Lesson: when changing a base-form
 ingredient, GREP every `_cov_frac` / `_sat_baselog` callsite — the form
 lives in ≥4 plot functions, not just `_stage_e_global_fit`.
+
+THE FINAL EQUATION:
+  σ = σ_grain · Cronau(r_SE) · (φ_eff)^½ · CN² · cov_Hertz^½ · f_p^3
+      · exp[a + b·ln τ + c·(ln τ)² + β_P2·P2 + β_F·log f_intact]
+
 Sub-definitions (all FROZEN):
   φ_eff      = √[(φ − φc_eff)² + (δ·g_phys)²]
   φc_eff     = (1 − g_phys)·φc_P + g_phys·φc_S
@@ -1829,6 +1840,9 @@ Constants:
   δ = 0.040               (disorder rounding, FROZEN)
   r_cut = 3.5 µm          (power-gate cutoff = audit-derived AM_S/AM_P midpoint)
   α = 2                   (power-gate exponent = inverse-square scaling)
+
+5 LIVE-fit params: (a, b, c, β_P2, β_F).  n=90/k=5 = 18:1 (safe).
+
 ⚠ DO NOT add more form terms.  The form is at the joint info-theoretic
 ceiling of:
   (a) what 5 OLS coefficients can compress from the solver's output, AND
@@ -1847,7 +1861,7 @@ maintainer tries to re-screen φc after adding new data, expect inflated
 LOOCV that doesn't generalize.  Always benchmark against the FROZEN-φc
 LOOCV in `final_form_status.py`, not the nested-CV with re-selection.
 
-### σ_ionic outlier landscape — 이력 두 절 = `docs/claude_md_archive/sigma_ionic_outlier_landscape_20260528.md` (DEPRECATED · 원문 그대로 옮김 · 지금 목록 = 위 CLOSE-OUT)
+### σ_ionic outlier landscape — 이력 두 절 = `docs/claude_md_archive/sigma_ionic_outlier_landscape_20260528.md` (DEPRECATED · 원문 그대로 옮김 · 지금 목록 = `docs/claude_md_archive/sigma_ionic_t1_form_20260528.md` 의 CLOSE-OUT)
 
 ⊗ DO NOT try to add more form terms.  The remaining outliers are data-
 limited (per-seed simulation noise, isolated single cases, marginal-
@@ -2016,6 +2030,13 @@ Result: ALL 5 LOCKED VALUES WIN (or within noise of winner):
 and locking them at literature values incurs 0 DOF cost while removing
 selection bias.  Re-fitting NCM β live (1.5 → ~1.6) would gain LOOCV
 < 0.0008 (noise) at cost of +1 LIVE param (bad trade).
+Bug fixes adopted this session (발췌 — 나머지 = 보관 파일):
+  • Dedup bug fix (commit 130c598):
+    Old: _electronic_form_arrays deduped by (phi, cn, sig) tuple → distinct
+    sibling families with similar metrics were silently collapsed (e.g.
+    1mAh_8_AMP_S1 was wrongly dropped because it had identical rounded
+    metrics to 1mAh_5_AMP_S1 — which turned out to be a duplicate UPLOAD,
+    not coincidence).  New: dedup by case_name only.
 
 ### σ_electronic Stage 21 FINALIZED — production push to σ_ionic-grade (2026-06-01)
 
