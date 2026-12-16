@@ -1,0 +1,60 @@
+// 고정 대사 음성 미리 만들기 — 다리 서버와 같은 해시 캐시(bridge/.cache/voice)에 넣는다. 같은 대사는 다시 만들지 않는다.
+//   npm run voice:prebuild                       # 무엇을 만들지 목록만 (돈 안 씀)
+//   npm run voice:prebuild -- --go --limit 2     # 실제 생성 (이번 단계 시험은 1–2줄만)
+//   옵션: --name 용훈 (대사 속 {name})
+// 고정 대사 = 값 틀 변수({value} 등)가 없는 줄: 인사 · 칭찬(완주) · 격려 · 복귀 · 단계 오름 · 작별 + public/events 의 용순이 줄.
+// 못 하는 것: 동적 피드백(값이 들어간 칭찬·지적)은 여기서 안 만든다 — 앱이 필요할 때 다리 서버로 만든다.
+import { readFileSync } from "node:fs";
+import { DIALOGUE } from "../src/data/yongsuni.ts";
+import { say } from "../src/lib/dialogue.ts";
+// @ts-ignore — .mjs
+import { synthesize, voiceConfigured } from "../bridge/voice.mjs";
+
+const arg = (k: string, d?: string) => {
+  const i = process.argv.indexOf(k);
+  return i > 0 ? process.argv[i + 1] : d;
+};
+const go = process.argv.includes("--go");
+const limit = +(arg("--limit", "2") ?? 2);
+const name = arg("--name", "용훈")!;
+const FIXED = ["greet_first", "greet_0", "greet_2", "greet_4", "greet_8", "comeback_intro", "comeback_done", "praise_effort", "levelup", "farewell"];
+
+const jobs: { text: string; emotion: string; stage: number; why: string }[] = [];
+for (const [lv, table] of Object.entries(DIALOGUE)) {
+  for (const sit of FIXED) {
+    const set = (table as any)[sit];
+    if (!set) continue;
+    set.lines.forEach((_: string, i: number) => {
+      const u = say(sit as any, { stage: +lv, name, recent: set.lines.map((__: string, k: number) => `${sit}:${lv}:${k}`).filter((_k: string, k: number) => k !== i) });
+      if (u && !/\{\w+\}/.test(u.voice)) jobs.push({ text: u.voice, emotion: u.emotion, stage: +lv, why: `${lv}/${sit}/${i}` });
+    });
+  }
+}
+try {
+  const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
+  for (const f of idx.files ?? []) {
+    const ev = JSON.parse(readFileSync(new URL(`../public/events/${f}`, import.meta.url), "utf8"));
+    if (/dummy/.test(ev.id)) continue; // 더미는 만들지 않는다
+    for (const l of ev.lines) if (l.speaker === "yongsuni") jobs.push({ text: (l.voice ?? l.text).replace(/\{name\}/g, name), emotion: l.emotion ?? "idle", stage: ev.conditions?.minStage ?? 1, why: ev.id });
+  }
+} catch {
+  /* 이벤트 없음 */
+}
+const uniq = [...new Map(jobs.map((j) => [`${j.emotion}|${j.stage}|${j.text}`, j])).values()];
+console.log(`고정 대사 ${uniq.length}줄 (글자 ${uniq.reduce((a, j) => a + j.text.length, 0)})`);
+if (!go) {
+  uniq.slice(0, 8).forEach((j) => console.log(`  ${j.why} [${j.emotion}] ${j.text}`));
+  console.log("목록만 봤어요. 만들려면 --go (기본 --limit 2).");
+  process.exit(0);
+}
+if (!voiceConfigured()) {
+  console.error("TYPECAST_API_KEY 가 없어요 — bridge/.env.local 또는 셸 환경변수에 넣어 주세요.");
+  process.exit(2);
+}
+let made = 0;
+for (const j of uniq.slice(0, limit)) {
+  const r = await synthesize(j.text, j.emotion, j.stage);
+  made += r.cached ? 0 : 1;
+  console.log(`${r.cached ? "캐시" : "생성"} ${r.key} ${j.why} (${r.audio.length} B)`);
+}
+console.log(`새로 만든 것 ${made}줄`);

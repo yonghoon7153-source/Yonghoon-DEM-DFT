@@ -1,0 +1,125 @@
+import type { AppApi } from "../App.tsx";
+import { exportJson, wipe, type Settings as S } from "../lib/store.ts";
+
+export default function Settings({ app }: { app: AppApi }) {
+  const { data, update, go } = app;
+  const s = data.settings;
+  const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => ({ ...d, settings: { ...d.settings, [k]: v } }));
+  const sw = (k: keyof S, label: string, note?: string) => (
+    <>
+      <label className="switch">
+        <input type="checkbox" checked={!!s[k]} onChange={(e) => set(k, e.target.checked as never)} />
+        <span>{label}</span>
+      </label>
+      {note && <p className="muted small">{note}</p>}
+    </>
+  );
+  return (
+    <>
+      <header className="top">
+        <button className="btn ghost" onClick={() => go({ name: "home" })}>
+          홈
+        </button>
+        <h1>설정</h1>
+        <span />
+      </header>
+      <section className="plain">
+        <label className="field">
+          <span>부를 이름</span>
+          <input value={s.name} onChange={(e) => set("name", e.target.value.slice(0, 10))} />
+        </label>
+        <div className="row">
+          <label className="field">
+            <span>속도 아래 (음절/분)</span>
+            <input type="number" inputMode="numeric" value={s.paceMin} onChange={(e) => set("paceMin", +e.target.value)} />
+          </label>
+          <label className="field">
+            <span>속도 위</span>
+            <input type="number" inputMode="numeric" value={s.paceMax} onChange={(e) => set("paceMax", +e.target.value)} />
+          </label>
+        </div>
+        <p className="muted small">260–340은 시작값이에요. 내 녹음에 맞춰 바꿔도 돼요.</p>
+      </section>
+      <section className="plain">
+        <h2>개인정보</h2>
+        {sw("useCamera", "카메라로 얼굴 방향 재기", "얼굴 인식은 기기 안에서만 돌아요.")}
+        {sw("useStt", "받아쓰기 쓰기", "브라우저 음성 인식은 Google·Apple 서버로 보낼 수 있어요. 끄면 속도·군말은 '못 잼'.")}
+        {sw("sendFrames", "심층 리뷰에 사진 몇 장 보내기", "질문 순간과 끝의 작은 사진(최대 4장)만. 기본은 꺼짐.")}
+      </section>
+      <section className="plain">
+        <h2>심층 리뷰 엔진</h2>
+        <div className="seg">
+          {(
+            [
+              ["off", "끔"],
+              ["mock", "모의"],
+              ["codex", "Codex"],
+              ["claude", "Claude"],
+            ] as const
+          ).map(([k, l]) => (
+            <button key={k} className={s.engine === k ? "on" : ""} aria-pressed={s.engine === k} onClick={() => set("engine", k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <label className="field">
+          <span>다리 서버 주소 (비우면 같은 주소)</span>
+          <input value={s.bridgeUrl} onChange={(e) => set("bridgeUrl", e.target.value.trim())} placeholder="https://내-PC:8787" />
+        </label>
+        <p className="muted small">PC에서 npm run bridge 를 켜 두면 Codex CLI 또는 Claude API로 리뷰를 받아요. 꺼져 있어도 앱은 그대로 돌아요.</p>
+      </section>
+      <section className="plain">
+        <h2>용순이</h2>
+        {sw("voiceOn", "용순이 목소리", "그날 첫 인사와 연습 결과에서만 말해요. 연습(녹음) 중에는 말하지 않아요.")}
+        <label className="field">
+          <span>목소리 크기 {Math.round(s.voiceVolume * 100)}</span>
+          <input type="range" min={0} max={1} step={0.05} value={s.voiceVolume} onChange={(e) => set("voiceVolume", +e.target.value)} />
+        </label>
+        {sw("voiceBrowserFallback", "목소리 서버가 안 되면 기기 기본 음성으로", "끄면 글만 보여요.")}
+        {sw("banmal", "가까워지면 반말 허용", "'특별한 사이' 단계에서만. 끄면 계속 존댓말.")}
+        {sw("fastTyping", "말풍선 빠르게")}
+        {sw("mascotHidden", "연습 중 용순이 숨기기")}
+        <div className="seg">
+          {(
+            [
+              ["system", "기기 설정 따름"],
+              ["on", "움직임 줄이기"],
+              ["off", "움직임 켜기"],
+            ] as const
+          ).map(([k, l]) => (
+            <button key={k} className={s.reduceMotion === k ? "on" : ""} aria-pressed={s.reduceMotion === k} onClick={() => set("reduceMotion", k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="plain">
+        <h2>내 데이터</h2>
+        <div className="row">
+          <button
+            className="btn"
+            onClick={() => {
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(new Blob([exportJson(data)], { type: "application/json" }));
+              a.download = "rehearsal-lab-backup.json";
+              a.click();
+            }}
+          >
+            내보내기
+          </button>
+          <button
+            className="btn danger"
+            onClick={() => {
+              if (confirm("기록·호감도·설정을 이 기기에서 모두 지울까요? 되돌릴 수 없어요.")) {
+                wipe();
+                location.reload();
+              }
+            }}
+          >
+            모두 지우기
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}

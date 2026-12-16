@@ -63,8 +63,9 @@ db/*.tmp*
 #   ⛔ `data/` 를 통째로 무시하면 안 된다 — **우리 브랜치가 그 밑을 추적한다**
 #     (data/lpscl_bulk.cif · data/doping_screening/…). 파일 하나만 집는다.
 .bml/
+# apps/ 는 무시하되 발표 교정 앱(apps/speech-coach, 2026-12-16)만 이 브랜치가 추적한다
 apps/*
-!apps/speech-coach/   # 발표 교정 앱 (2026-12-16 · 이 브랜치가 추적)
+!apps/speech-coach/
 packages/
 data/workbench.db
 

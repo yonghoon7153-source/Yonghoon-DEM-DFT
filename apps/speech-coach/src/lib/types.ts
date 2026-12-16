@@ -1,0 +1,100 @@
+// 공용 타입 — 앱 전체가 같이 쓴다.
+
+/** 용순이 표정 12종 (뮤즈 요청서 파일 이름과 같다) */
+export const EMOTIONS = [
+  "idle",
+  "listening",
+  "nod",
+  "praise",
+  "cheer",
+  "thinking",
+  "worried",
+  "surprised",
+  "question",
+  "professor",
+  "encourage",
+  "sleepy",
+] as const;
+export type Emotion = (typeof EMOTIONS)[number];
+
+/** 측정값 하나 — 못 잰 값은 null (0 으로 그리지 않는다) */
+export type Measured = number | null;
+
+export interface MetricSummary {
+  durationSec: number;
+  speakingSec: number;
+  sttAvailable: boolean;
+  micAvailable: boolean;
+  camAvailable: boolean;
+  syllablesPerMin: Measured;
+  fillersPerMin: Measured;
+  fillerCounts: Record<string, number>;
+  longPausesPer3Min: Measured;
+  meanVolumeDb: Measured;
+  pitchStdSemitones: Measured;
+  cameraFacingPct: Measured;
+  facePresentPct: Measured;
+  smileMean: Measured;
+  keywordHitPct: Measured;
+  hookInFirstMinute: Measured; // 1 | 0 | null
+  missedKeywords: string[];
+}
+
+export interface TimelineEvent {
+  t: number; // 초
+  kind: "nudge" | "question" | "pause" | "filler";
+  text: string;
+  ref?: string; // critique id
+}
+
+export interface Finding {
+  id: string; // critique id
+  severity: "P1" | "P2" | "P3";
+  value: Measured;
+  note: string;
+  atSec?: number;
+}
+
+export interface QAAnswer {
+  questionId: string;
+  question: string;
+  durationSec: number;
+  transcript: string;
+  fillersFirst5s: number;
+}
+
+export interface AxisScore {
+  axis: "delivery" | "nonverbal" | "content" | "qa";
+  score: Measured;
+  items: { id: string; score: Measured; value: Measured }[];
+}
+
+export interface ExpertReview {
+  engine: string;
+  summary: string;
+  strengths: string[];
+  issues: { severity: "P1" | "P2" | "P3"; title: string; evidence: string; fix: string; critique_id?: string }[];
+  expected_questions: string[];
+  next_goal: string;
+  could_not_check: string[];
+}
+
+export interface SessionRecord {
+  id: string;
+  startedAt: string; // ISO
+  date: string; // YYYY-MM-DD (로컬)
+  talkId: string;
+  personaId: string;
+  missionId?: string;
+  missionMet?: boolean;
+  isComebackMission?: boolean;
+  summary: MetricSummary;
+  findings: Finding[];
+  axes: AxisScore[];
+  timeline: TimelineEvent[];
+  transcript: string;
+  qa: QAAnswer[];
+  review?: ExpertReview;
+  selfRating?: number; // "질문이 그 분야 사람이 할 법했다" 0-10
+  affinityGained?: number;
+}

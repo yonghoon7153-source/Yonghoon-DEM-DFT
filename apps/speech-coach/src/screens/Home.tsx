@@ -1,0 +1,121 @@
+import { useEffect, useMemo, useState } from "react";
+import type { AppApi } from "../App.tsx";
+import Mascot from "../components/Mascot.tsx";
+import Bubbles from "../components/Bubbles.tsx";
+import { say, greetSituation, type Utterance } from "../lib/dialogue.ts";
+import { useVoiceLine } from "../components/useVoiceLine.ts";
+import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
+import { addDays, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, STAGES, temperature } from "../lib/habit.ts";
+
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+export default function Home({ app }: { app: AppApi }) {
+  const { data, today, update, go, reduced } = app;
+  const s = data.settings;
+  const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
+  const streak = currentStreak(days, today);
+  const stage = stageFor(data.habit.affinity);
+  const next = STAGES.find((x) => x.min > data.habit.affinity);
+  const temp = temperature(days, today);
+  const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
+  const doneToday = days.has(today);
+  const [talking, setTalking] = useState(false);
+
+  const [utt] = useState<Utterance | null>(() => {
+    const away = daysSinceLast(data.habit, today);
+    const firstToday = data.lastGreetDate !== today;
+    const sit = data.habit.pendingComeback ? "comeback_intro" : firstToday ? greetSituation(data.sessions.length ? away : null) : "mission_intro";
+    const ctx = { stage: stage.level, temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const a = say(sit, ctx);
+    if (firstToday && sit !== "comeback_intro") {
+      const b = say("mission_intro", ctx);
+      if (a && b) return { ...a, bubbles: [...a.bubbles, ...b.bubbles].slice(0, 3) };
+    }
+    return a;
+  });
+
+  const firstGreet = useState(() => data.lastGreetDate !== today)[0];
+  const v = useVoiceLine(s);
+  useEffect(() => {
+    if (utt && firstGreet) void v.play(utt.voice, utt.emotion, stage.level); // 음성은 그날 첫 인사에만
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!utt) return;
+    update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5) }));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
+  const pct = next ? Math.round(((data.habit.affinity - stage.min) / (next.min - stage.min)) * 100) : 100;
+
+  return (
+    <>
+      <header className="top">
+        <h1>오늘의 연습</h1>
+        <button className="icon-btn" aria-label="설정" onClick={() => go({ name: "settings" })}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm8 3-2 1 .5 2.3-2 2-2.3-.5L13 20h-2l-1.2-2.2-2.3.5-2-2L6 14l-2-2 2-1-.5-2.3 2-2 2.3.5L11 4h2l1.2 2.2 2.3-.5 2 2L18 10z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </button>
+      </header>
+
+      <section className="hero">
+        <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={148} reduced={reduced} />
+        <div className="hero-talk">
+          {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} />}
+          {utt && s.voiceOn && !v.speaking && (
+            <button
+              className="btn ghost small"
+              onClick={() => {
+                unlockAudio();
+                void v.play(utt.voice, utt.emotion, stage.level);
+              }}
+            >
+              {audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section className="card mission">
+        <h2>{mission.title}</h2>
+        <p className="meta">{data.habit.pendingComeback ? "복귀 미션 · 2분" : `오늘의 미션 · ${mission.minutes}분`}</p>
+        <p>{mission.how}</p>
+        <button className="btn primary big" onClick={() => go({ name: "live", missionId: mission.id })}>
+          {doneToday ? "한 번 더 하기" : "미션 시작"}
+        </button>
+        <button className="btn ghost" onClick={() => go({ name: "live" })}>
+          자유 연습
+        </button>
+      </section>
+
+      <section className="plain">
+        <div className="row between">
+          <h2>이번 주</h2>
+          <p className="muted">
+            연속 {streak}일 · 최고 {data.habit.bestStreak}일
+          </p>
+        </div>
+        <ol className="week">
+          {week.map((d) => (
+            <li key={d} className={`${days.has(d) ? "done" : ""}${d === today ? " today" : ""}`}>
+              <span>{WD[new Date(d + "T00:00:00").getDay()]}</span>
+              <i aria-label={days.has(d) ? "연습함" : "안 함"} />
+            </li>
+          ))}
+        </ol>
+        <p className="muted small">하루 빠져도 괜찮아요. 이틀까지는 아무것도 줄지 않아요.</p>
+      </section>
+
+      <section className="plain">
+        <div className="row between">
+          <h2>용순이와의 사이</h2>
+          <p className="muted">{stage.name}</p>
+        </div>
+        <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <p className="muted small">{next ? `다음 단계 '${next.name}'까지 ${next.min - data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
+      </section>
+    </>
+  );
+}

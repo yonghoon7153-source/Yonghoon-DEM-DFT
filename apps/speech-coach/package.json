@@ -1,0 +1,36 @@
+{
+  "name": "rehearsal-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "개인용 발표 리허설 앱 — 전문가 청중 모드 + 기기 안 실시간 지표 + Codex/Claude 심층 리뷰 다리",
+  "scripts": {
+    "dev": "vite --host",
+    "dev:https": "vite --host --mode https",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "bridge": "node --env-file-if-exists=bridge/.env.local bridge/server.mjs",
+    "voice:prebuild": "node --experimental-strip-types --env-file-if-exists=bridge/.env.local tools/voice_prebuild.ts",
+    "kb:doc": "node --experimental-strip-types tools/build_kb_doc.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check:mascot": "node tools/check_mascot.mjs public/mascot",
+    "postinstall": "node tools/fetch_assets.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}

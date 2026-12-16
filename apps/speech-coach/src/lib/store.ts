@@ -1,0 +1,98 @@
+// 기기 저장 (localStorage) — 서버로 보내지 않는다. 지우기 = 기록 화면 · 설정.
+
+import type { SessionRecord } from "./types.ts";
+import { initialHabit, type HabitState } from "./habit.ts";
+
+export interface Settings {
+  name: string;
+  paceMin: number;
+  paceMax: number;
+  useStt: boolean;
+  useCamera: boolean;
+  sendFrames: boolean; // 심층 리뷰에 대표 프레임 보내기 (기본 꺼짐)
+  engine: "codex" | "claude" | "mock" | "off";
+  bridgeUrl: string; // 기본 = 같은 출처 /api (Vite 프록시)
+  aiInterject: boolean; // 라이브 중 AI 끼어들기 (토큰)
+  banmal: boolean; // 5단계 반말
+  reduceMotion: "system" | "on" | "off";
+  fastTyping: boolean;
+  mascotSize: "s" | "m" | "l";
+  mascotHidden: boolean;
+  voiceOn: boolean; // 용순이 목소리 (Typecast '하율' · 다리 서버)
+  voiceVolume: number; // 0–1
+  voiceBrowserFallback: boolean; // 다리 서버가 안 되면 브라우저 기본 음성
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  name: "용훈",
+  paceMin: 260,
+  paceMax: 340,
+  useStt: true,
+  useCamera: true,
+  sendFrames: false,
+  engine: "off",
+  bridgeUrl: "",
+  aiInterject: false,
+  banmal: true,
+  reduceMotion: "system",
+  fastTyping: false,
+  mascotSize: "m",
+  mascotHidden: false,
+  voiceOn: true,
+  voiceVolume: 0.8,
+  voiceBrowserFallback: true,
+};
+
+export interface AppData {
+  settings: Settings;
+  sessions: SessionRecord[];
+  habit: HabitState;
+  seenEvents: Record<string, string>;
+  eventQueue: { id: string; queuedAt: string }[];
+  memoryFacts: { text: string; uses: number; at: string }[];
+  recentLines: string[];
+  lastGreetDate: string | null;
+  flags: Record<string, boolean>;
+  eventErrors: string[];
+}
+
+const KEY = "rehearsal-lab/v1";
+
+export function load(): AppData {
+  const base: AppData = {
+    settings: { ...DEFAULT_SETTINGS },
+    sessions: [],
+    habit: initialHabit(),
+    seenEvents: {},
+    eventQueue: [],
+    memoryFacts: [],
+    recentLines: [],
+    lastGreetDate: null,
+    flags: {},
+    eventErrors: [],
+  };
+  try {
+    const raw = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
+    if (!raw) return base;
+    const d = JSON.parse(raw);
+    return { ...base, ...d, settings: { ...DEFAULT_SETTINGS, ...(d.settings ?? {}) }, habit: { ...initialHabit(), ...(d.habit ?? {}) } };
+  } catch {
+    return base;
+  }
+}
+
+export function save(d: AppData): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(d));
+  } catch {
+    /* 저장 공간 부족 — 화면은 계속 */
+  }
+}
+
+export function wipe(): void {
+  localStorage.removeItem(KEY);
+}
+
+export function exportJson(d: AppData): string {
+  return JSON.stringify(d, null, 2);
+}
