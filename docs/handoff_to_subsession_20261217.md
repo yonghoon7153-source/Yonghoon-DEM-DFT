@@ -75,4 +75,5 @@
 | W1H v0.7 | 반입 끝 · 다음 = 1저자가 Codex 에 W1H-V07-RECHECK-1216 을 보냄 · CPU 블록 1–3 을 계산 서버에 붙임 (블록 4 평가 = Codex GO 뒤) → Codex ZIP 반입 (서브 세션) |
 | 코팅 r3 도구 v2 | 반입 끝 · 다음 = 독립 사전 공격 (diff 만 · 보장마다 작은 반례 · 서브 세션이 조수로) → Codex 한 창 요청서 + 프롬프트 → 발사 = r2 HOLD 봉인 뒤 |
 | ep04 | 1저자 등록 대기 (꾸러미 내려받는 중) |
+| W1H CPU 블록 (리포 밖 · 1저자 보관 · 본 세션 컨테이너에만 원본) | README_w1h_v07_block.txt `29762017710a6c77…` · w1h_v07_block_1_prepare.txt `dc55f2dcec22db9a…` · w1h_v07_block_2_check.txt `b7593795366c8385…` · w1h_v07_block_3_submit_cpu.txt `079114cfd986b8f2…` · w1h_v07_block_4_eval_after_go.txt `64c6d1aeb6c9c3c9…` · w1h_v07_block_5_collect.txt `709dcaf149224333…` · 붙이는 순서 1 → 2 → 3 (블록 3 이 잡 상태를 다시 확인 · 412124 끝남 · 보류 잡 취소됨 = 허용 차이) · 4 = Codex GO 뒤 · 5 = 평가 뒤 · 파일을 잃으면 v07 증거 README 와 이 sha256 으로 다시 만든 것을 대조 |
 | 원장 | SELF 최댓값 246 (다음 247) |
