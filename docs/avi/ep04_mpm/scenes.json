@@ -937,6 +937,60 @@
      "pre": 0.4,
      "elements": [
       {
+       "id": "s01_pbot",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_ptop",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am0",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am1",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am2",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am3",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am4",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_am5",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
+       "id": "s01_se",
+       "keep": true,
+       "state": "dim",
+       "out": "s01_l04~일 점"
+      },
+      {
        "id": "s01_head2",
        "type": "text",
        "x": 960,
@@ -12718,7 +12772,7 @@
       {
        "id": "s14_dec",
        "type": "text",
-       "x": 960,
+       "x": 838,
        "y": 790,
        "text": "결정: 아래판 · 윗판 처리부터 고침",
        "at": "s14_l11b~아래판과",
@@ -12735,6 +12789,19 @@
         "radius": 4,
         "sw": 2
        }
+      },
+      {
+       "id": "s14_why",
+       "type": "text",
+       "x": 1079,
+       "y": 790,
+       "text": "규칙으로 못 정해 저희가 고름",
+       "at": "s14_l11b~아래판과+0.4",
+       "size": 20,
+       "weight": "semibold",
+       "color": "grey",
+       "align": "left",
+       "anim": "fade"
       },
       {
        "id": "s14_src2",
