@@ -43,3 +43,9 @@ test("회귀: 빈 model·빈 환경변수는 보내기 전에 잡는다 (2026-12
   assert.deepEqual(validateSegment(buildRequest(voice, "안녕", "idle", 1).body && { type: "tts", ...buildRequest(voice, "안녕", "idle", 1).body }), []);
   assert.ok(validateSegment({ type: "tts", voice_id: "tc_x", model: "ssfm-v30", text: "a", output: { audio_tempo: 3 } }).length > 0);
 });
+
+test("목소리가 다르면 캐시 키가 다르다 (하율 ↔ 하은 비교)", () => {
+  const a = buildRequest({ ...voice, voiceId: "tc_65fbe54e2668bc4ddbd8b2a6" }, "같은 글", "idle", 1);
+  const b = buildRequest({ ...voice, voiceId: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c" }, "같은 글", "idle", 1);
+  assert.notEqual(cacheKey(a), cacheKey(b));
+});

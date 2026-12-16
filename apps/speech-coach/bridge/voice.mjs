@@ -180,9 +180,9 @@ export async function synthesize(text, emotion, stage) {
   const voice = await resolveVoice();
   const req = buildRequest(voice, text, emotion, stage);
   const key = cacheKey(req);
-  const file = join(CACHE_DIR, `${key}.mp3`);
+  const file = join(CACHE_DIR, `${voice.voiceId}-${key}.mp3`); // 키(해시)에 voice_id·모델·감정·속도가 다 들어가고, 파일 이름 앞에도 목소리를 둔다
   try {
-    return { audio: await readFile(file), cached: true, key };
+    return { audio: await readFile(file), cached: true, key, file, voice };
   } catch {
     /* 없으면 만든다 */
   }
@@ -202,7 +202,7 @@ export async function synthesize(text, emotion, stage) {
   const audio = Buffer.from(await r.arrayBuffer());
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file, audio);
-  return { audio, cached: false, key };
+  return { audio, cached: false, key, file, voice };
 }
 
 export function voiceConfigured() {

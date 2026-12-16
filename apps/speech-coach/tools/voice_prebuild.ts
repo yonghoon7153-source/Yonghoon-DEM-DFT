@@ -15,6 +15,10 @@ const arg = (k: string, d?: string) => {
   return i > 0 ? process.argv[i + 1] : d;
 };
 const go = process.argv.includes("--go");
+// 비교 시험: --voice 하은|하율|tc_… (환경변수 TYPECAST_VOICE_ID 보다 앞선다 · 기본 = 하은)
+const NAMED: Record<string, string> = { 하은: "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c", 하율: "tc_65fbe54e2668bc4ddbd8b2a6" };
+const pickVoice = arg("--voice");
+if (pickVoice) process.env.TYPECAST_VOICE_ID = NAMED[pickVoice] ?? pickVoice;
 const limit = +(arg("--limit", "2") ?? 2);
 const name = arg("--name", "용훈")!;
 const FIXED = ["greet_first", "greet_0", "greet_2", "greet_4", "greet_8", "comeback_intro", "comeback_done", "praise_effort", "levelup", "farewell"];
@@ -68,6 +72,6 @@ for (const j of uniq.slice(0, limit)) {
   const r = await synthesize(j.text, j.emotion, j.stage);
   made += r.cached ? 0 : 1;
   const sec = (r.audio.length * 8) / 320000; // mp3 320 kbps (문서) 로 어림
-  console.log(`${r.cached ? "캐시" : "생성"} ${r.key}.mp3 · ${j.why} · [${j.emotion}] · ${r.audio.length} B · 약 ${sec.toFixed(1)}초 · 글자 ${j.text.length}\n    ${j.text}`);
+  console.log(`${r.cached ? "캐시" : "생성"} [${r.voice.name}] ${r.file} · ${j.why} · [${j.emotion}] · ${r.audio.length} B · 약 ${sec.toFixed(1)}초 · 글자 ${j.text.length}\n    ${j.text}`);
 }
 console.log(`새로 만든 것 ${made}줄`);
