@@ -326,7 +326,7 @@ def _promote_release(
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 상세 필수 필드 누락 code={code} field={req_d_fld}"
                             )
-                    if not _is_finite_num(detail_obj.get("close")) or not _is_finite_num(detail_obj.get("last_vol")):
+                    if not _is_finite_num(detail_obj.get("close")) or type(detail_obj.get("last_vol")) is not int or detail_obj["last_vol"] < 0:
                         raise RuntimeError(
                             f"릴리스 검증 실패: 상세 close/last_vol 타입 오류 code={code}"
                         )
@@ -395,7 +395,7 @@ def _promote_release(
                                 raise RuntimeError(
                                     f"릴리스 검증 실패: {code}(chart_ohlc_range idx={b_pos} o={bo} h={bh} l={bl} c={bc})"
                                 )
-                            if not _is_finite_num(bar_o.get("v")) or float(bar_o["v"]) < 0:
+                            if type(bar_o.get("v")) is not int or bar_o["v"] < 0:
                                 raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_v idx={b_pos} val={bar_o.get('v')!r})")
                     ch_last = d_chart[-1]
                     if "last_vol" in detail_obj and ch_last.get("v") is not None:
@@ -638,9 +638,9 @@ def _promote_release(
                             tval_ok = (sym_tv_i <= 0) or (sym_v64 * lo_f <= sym_tv_i * 1.15 and sym_v64 * hi_f >= sym_tv_i * 0.85)
                             if sym_v64 > INT32_MAX and sym_u_td == str(r_db["trade_date"]) and sym_c_i == int(round(float(r_db["close"]))) and tval_ok:
                                 exp_v = sym_v64
-                        if int(b_ch["v"]) != exp_v:
+                        if type(b_ch.get("v")) is not int or b_ch["v"] != exp_v:
                             raise RuntimeError(
-                                f"릴리스 검증 실패: {_cd_d}(chart_vol_ledger_mismatch idx={k_b} got={b_ch['v']} expected={exp_v})"
+                                f"릴리스 검증 실패: {_cd_d}(chart_vol_ledger_mismatch idx={k_b} got={b_ch['v']!r} expected={exp_v})"
                             )
 
                     # Compute discontinuity & daily change directly from verified SQLite ledger closes!
@@ -928,6 +928,19 @@ def _promote_release(
                                 )
                     continue
                 if is_full_market_context:
+                    # Codex 6.3 R21 P1-03: Enforce DB-verified corp eligibility on top30/top100/watch_candidates
+                    # and DB-verified ETF status on etf_rebound!
+                    if tname in ("top30", "top100", "watch_candidates") and expected_corp_eligible_codes is not None:
+                        if r_cd not in expected_corp_eligible_codes:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷({tname}) 부적격 종목 편입 code={r_cd}"
+                            )
+                    elif tname == "etf_rebound":
+                        v_etf_r, _, _ = verified_cls_by_code.get(r_cd, (False, False, False))
+                        if not v_etf_r or d_obj.get("is_stale") or d_obj.get("has_price_discontinuity"):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷(etf_rebound) 비ETF/부적격 종목 편입 code={r_cd}"
+                            )
                     req_fields: tuple[str, ...] = ("name", "market", "close", "change_1d", "fin_score", "rebound_score")
                     if tname in ("top30", "top100", "watch_candidates"):
                         req_fields = ("rank", "name", "market", "close", "change_1d", "fin_score", "rebound_score")
@@ -1309,8 +1322,12 @@ def _promote_release(
 
     try:
         # Phase 1 (DB Staging — ZERO live mutation): ALWAYS read verified snap_tabs from staged snapshot.json
+        # Codex 6.3 R21 P1-01: Verify staged ranking rows match snapshot.json BEFORE flipping external pointer!
         if has_tabs:
             db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
+            with db.get_conn(db_path) as _conn_pre:
+                if not db._verify_staged_rankings_match_snapshot(_conn_pre, run_id, as_of_date, tabs_bundle):
+                    raise RuntimeError(f"릴리스 검증 실패: 스테이징 랭킹↔스냅샷 130행 사전 대조 불일치 (run_id={run_id})")
 
         # Build mirror WITH .uncommitted intact and WITHOUT current.json so uncommitted mirror can NEVER verify before Phase 2!
         shutil.copytree(stage_dir, mirror_dir)
@@ -1347,6 +1364,7 @@ def _promote_release(
         raise
     else:
         # Phase 3 (Materialize committed run_id rankings into daily_rankings & active_releases in ONE transaction).
+        # Codex 6.3 R21 P1-01: Pass expected_tabs=tabs_bundle so commit re-verifies all 130 rows inside the same transaction!
         if has_tabs:
             db.commit_release_rankings(
                 run_id,
@@ -1354,6 +1372,7 @@ def _promote_release(
                 release_dir=stage_dir.name,
                 promoted_at=manifest["promoted_at"],
                 db_path=db_path,
+                expected_tabs=tabs_bundle,
             )
 
         # Committed! Now atomically finalize stage_dir & latest_dir metadata (write current.json & remove .uncommitted).

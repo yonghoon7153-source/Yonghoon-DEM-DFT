@@ -2027,21 +2027,22 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
     _rehash_all_68(r115)
 
     orig_load_json = C._load_json
+    orig_read_bytes = Path.read_bytes
     for endpoint in (
         "/api/featured_details.json", f"/api/featured_details.json?r={tag115}",
         f"/api/details/{bkt}.json", f"/api/details/{bkt}.json?r={tag115}",
         "/api/stocks.json", f"/api/stocks.json?r={tag115}",
     ):
         snap_reads = {"n": 0}
-        def _fail_2nd_snap(p, default=None):
-            if Path(p).name == "snapshot.json":
+        def _fail_2nd_snap(self):
+            if self.name == "snapshot.json":
                 snap_reads["n"] += 1
                 if snap_reads["n"] >= 2:
                     raise PermissionError("simulated 2nd snapshot read fail")
-            return orig_load_json(p, default)
-        monkeypatch.setattr(C, "_load_json", _fail_2nd_snap)
+            return orig_read_bytes(self)
+        monkeypatch.setattr(Path, "read_bytes", _fail_2nd_snap)
         resp = client.get(endpoint)
-        monkeypatch.setattr(C, "_load_json", orig_load_json)
+        monkeypatch.setattr(Path, "read_bytes", orig_read_bytes)
         assert resp.status_code == 503, f"Expected 503 on {endpoint}, got {resp.status_code}"
         assert snap_reads["n"] == 1, f"Expected single snapshot.json read on {endpoint}, got {snap_reads['n']}"
 
@@ -2052,7 +2053,26 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
     _rehash_all_68(r115)
     _assert_all_77_ok(client, 115, tag115)
 
-    # ── 4) R20 P1-5: Partial DB ranking_versions (rank #1 deleted from TOP30) MUST NEVER commit! ──
+    # R21 P1-04: PermissionError on 1st snapshot.json read (hash+parse) MUST return HTTP 503 (NEVER 500 or 200 fallback!)
+    for endpoint in (
+        "/api/featured_details.json", f"/api/featured_details.json?r={tag115}",
+        f"/api/details/{bkt}.json", f"/api/details/{bkt}.json?r={tag115}",
+        "/api/stocks.json", f"/api/stocks.json?r={tag115}",
+    ):
+        first_fail = {"n": 0}
+        def _fail_1st_snap(self):
+            if self.name == "snapshot.json":
+                first_fail["n"] += 1
+                if first_fail["n"] == 1:
+                    raise PermissionError("simulated 1st snapshot PermissionError")
+            return orig_read_bytes(self)
+        monkeypatch.setattr(Path, "read_bytes", _fail_1st_snap)
+        resp = client.get(endpoint)
+        monkeypatch.setattr(Path, "read_bytes", orig_read_bytes)
+        assert resp.status_code == 503, f"Expected 503 (not 500/200) on 1st snapshot read fail for {endpoint}, got {resp.status_code}"
+        assert first_fail["n"] == 1, f"Must NOT re-read snapshot.json on {endpoint}, got {first_fail['n']} reads"
+
+    # ── 4) R20 P1-5 & R21 P1-02: Partial OR totally wiped DB staging MUST fail closed & committed mismatch MUST self-heal! ──
     d4 = tmp_path / "r20_p15"
     lat4 = d4 / "latest"
     tdb4 = tmp_path / "r20_p15.db"
@@ -2072,7 +2092,7 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
         pass
     monkeypatch.setattr(db, "commit_release_rankings", orig_commit_fn)
 
-    # Delete TOP30 rank #1 from ranking_versions (leaving only rank #2!)
+    # (4a) Delete TOP30 rank #1 from ranking_versions (leaving only rank #2!)
     with db.get_conn(tdb4) as conn:
         conn.execute("DELETE FROM ranking_versions WHERE run_id = 115 AND tab = 'top30' AND rank_pos = 1")
 
@@ -2087,3 +2107,64 @@ def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_
         assert False, "Expected ValueError on partial ranking_versions!"
     except ValueError:
         pass
+
+    # (4b) R21 P1-02: Total staging wipe for run 115 while DB active is 114 MUST fail closed AND preserve .release_promoting & backup!
+    with db.get_conn(tdb4) as conn:
+        conn.execute("DELETE FROM ranking_versions WHERE run_id = 115")
+        conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = 115")
+    shutil.copytree(r4_114, d4 / ".latest_backup_115")
+    (d4 / ".release_promoting").write_text(json.dumps({"run_id": 115, "release_dir": r4_115.name}), encoding="utf-8")
+    res_wipe = db.reconcile_runtime_state(db_path=tdb4, data_dir=d4, latest_dir=lat4, hold_lock=True)
+    assert res_wipe == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
+    assert (d4 / ".release_promoting").exists() and (d4 / ".latest_backup_115").is_dir()
+
+    # (4c) R21 P1-02: Committed daily_rankings tampered close when active_releases already says 115 -> reconcile self-heals!
+    db.stage_release_rankings(115, "2026-12-16", {"top30": sn4_115["tabs"]["top30"], "top100": sn4_115["tabs"]["top100"]}, db_path=tdb4)
+    assert db.reconcile_active_release(db_path=tdb4, data_dir=d4) == 115
+    with db.get_conn(tdb4) as conn:
+        conn.execute("UPDATE daily_rankings SET close = 999999 WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1")
+    assert db.reconcile_active_release(db_path=tdb4, data_dir=d4) == 115
+    with db.get_conn(tdb4) as conn:
+        assert conn.execute("SELECT close FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND rank_pos=1").fetchone()[0] == 75000
+
+    # ── 5) R21 P0-01: Corrupt priority backups (missing count, emptied shard, briefing hot_topics=[null]) MUST be rejected! ──
+    for corrupt_kind in ("del_count", "empty_shard", "null_topic"):
+        d5 = tmp_path / f"r21_p001_{corrupt_kind}"
+        lat5 = d5 / "latest"
+        tdb5 = tmp_path / f"r21_p001_{corrupt_kind}.db"
+        db.init_db(tdb5)
+        r5_113 = d5 / "releases" / "run_113_20261216_194700"
+        sn5_113 = _mk_rel(r5_113, 113, "run113_20261216194700", "2026-12-16", 73000)
+        run_daily._promote_release(r5_113, lat5, run_id=113, as_of_date="2026-12-16", snapshot=sn5_113, db_path=tdb5)
+        r5_114 = d5 / "releases" / "run_114_20261216_201115"
+        sn5_114 = _mk_rel(r5_114, 114, "run114_20261216201143", "2026-12-16", 74000)
+        run_daily._promote_release(r5_114, lat5, run_id=114, as_of_date="2026-12-16", snapshot=sn5_114, db_path=tdb5)
+        (d5 / "current_release.json").unlink()
+        b_bad = d5 / ".latest_backup_115"
+        shutil.move(str(lat5), str(b_bad))
+        if corrupt_kind == "del_count":
+            ix = json.loads((b_bad / "stocks_index.json").read_text(encoding="utf-8"))
+            del ix["count"]
+            (b_bad / "stocks_index.json").write_text(json.dumps(ix), encoding="utf-8")
+        elif corrupt_kind == "empty_shard":
+            (b_bad / "details" / f"{bkt}.json").write_text("{}", encoding="utf-8")
+        else:
+            br = json.loads((b_bad / "briefing.json").read_text(encoding="utf-8"))
+            br["hot_topics"] = [None]
+            (b_bad / "briefing.json").write_text(json.dumps(br), encoding="utf-8")
+        _rehash_all_68(b_bad)
+        shutil.copytree(r5_113, d5 / ".latest_backup_114")
+        shutil.rmtree(d5 / "releases")
+        (d5 / ".release_promoting").write_text(json.dumps({"run_id": 115, "release_dir": "run_115_x"}), encoding="utf-8")
+
+        monkeypatch.setattr(C, "DATA_DIR", d5)
+        monkeypatch.setattr(C, "LATEST_DIR", lat5)
+        monkeypatch.setattr(web_app, "DB_PATH", tdb5)
+        monkeypatch.setattr(F, "STAGING", d5 / "dist_st")
+        monkeypatch.setattr(F, "DIST", d5 / "dist_out")
+
+        res_p001 = db.reconcile_runtime_state(db_path=tdb5, data_dir=d5, latest_dir=lat5, hold_lock=True)
+        assert res_p001["mirror_repaired"] is True and res_p001["markers_cleaned"] is True
+        assert json.loads((lat5 / "release.json").read_text(encoding="utf-8"))["run_id"] == 113
+        _assert_all_77_ok(client, 113, "run113_20261216194700")
+        assert F.build_dist().exists()

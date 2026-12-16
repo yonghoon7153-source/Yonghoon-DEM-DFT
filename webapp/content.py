@@ -343,7 +343,10 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
             fpath = rel_dir / fname
             if not fpath.exists():
                 return False, None, f"핵심 파일 누락: {fname}"
-            act_sha, _ = _file_hashes(fpath)
+            try:
+                act_sha, _ = _file_hashes(fpath)
+            except OSError:
+                return False, None, f"핵심 파일 읽기 오류: {fname}"
             if act_sha != exp_sha:
                 return False, None, f"SHA-256 불일치: {fname}"
         details_dir = rel_dir / "details"
@@ -353,7 +356,10 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
             fpath = details_dir / bname
             if not fpath.exists():
                 return False, None, f"샤드 파일 누락: details/{bname}"
-            act_sha, _ = _file_hashes(fpath)
+            try:
+                act_sha, _ = _file_hashes(fpath)
+            except OSError:
+                return False, None, f"샤드 파일 읽기 오류: details/{bname}"
             if act_sha != exp_sha:
                 return False, None, f"SHA-256 불일치: details/{bname}"
 
@@ -362,8 +368,8 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
 
 
 def verify_release_file_hash(rel_dir: Path, rel_key: str, *, is_shard: bool = False) -> bool:
-    """Codex 6.3 R12/R13 P0-2: Mandatory per-file SHA-256 check against release.json for ALL 68 artifacts.
-    ZERO manifest-less exception: missing release.json or missing checksum entry ALWAYS fails closed!"""
+    """Codex 6.3 R12/R13/R21 P0-2 & P1-04: Mandatory per-file SHA-256 check against release.json for ALL 68 artifacts.
+    Catches OSError/PermissionError cleanly so callers always return HTTP 503 instead of HTTP 500!"""
     rel_json_path = rel_dir / "release.json"
     if not rel_json_path.exists():
         return False
@@ -382,8 +388,45 @@ def verify_release_file_hash(rel_dir: Path, rel_key: str, *, is_shard: bool = Fa
     fpath = (rel_dir / "details" / rel_key) if is_shard else (rel_dir / rel_key)
     if not fpath.exists():
         return False
-    act_sha, _ = _file_hashes(fpath)
+    try:
+        act_sha, _ = _file_hashes(fpath)
+    except OSError:
+        return False
     return act_sha == exp_sha
+
+
+def _read_verified_snapshot_once(rel_dir: Path) -> dict[str, Any] | None:
+    """Codex 6.3 R21 P1-04: Read snapshot.json bytes ONCE and reuse them for BOTH SHA-256 verification and JSON parsing!
+    Any OSError/PermissionError/hash-mismatch/parse-error returns None cleanly (HTTP 503, NEVER HTTP 500 or double-read!)."""
+    rel_json_path = rel_dir / "release.json"
+    if not rel_json_path.exists():
+        return None
+    ok_man, _, _ = verify_release_manifest(rel_dir, check_hashes=False)
+    if not ok_man:
+        return None
+    rel_obj = _load_json(rel_json_path, None)
+    if not isinstance(rel_obj, dict):
+        return None
+    checksums = rel_obj.get("checksums")
+    if not isinstance(checksums, dict):
+        return None
+    exp_sha = str(checksums.get("snapshot.json") or "").strip().lower()
+    if not re.match(r"^[0-9a-f]{64}$", exp_sha):
+        return None
+    snap_path = rel_dir / "snapshot.json"
+    if not snap_path.exists():
+        return None
+    try:
+        raw_bytes = snap_path.read_bytes()
+    except OSError:
+        return None
+    if hashlib.sha256(raw_bytes).hexdigest() != exp_sha:
+        return None
+    try:
+        parsed = json.loads(raw_bytes.decode("utf-8"))
+    except Exception:
+        return None
+    return parsed if isinstance(parsed, dict) else None
 
 
 def load_snapshot_strict() -> dict[str, Any] | None:
@@ -441,10 +484,7 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         else (manifest_rid if manifest_rid is not None else active_dir_rid)
     )
 
-    snap_path = rel_dir / "snapshot.json"
-    if not verify_release_file_hash(rel_dir, "snapshot.json"):
-        return None
-    raw = _load_json(snap_path, None)
+    raw = _read_verified_snapshot_once(rel_dir)
     if not isinstance(raw, dict):
         return None
     meta = raw.get("meta")
@@ -552,6 +592,7 @@ def _resolve_verified_release_context(release_tag: str | None = None) -> tuple[P
                     if not already_committed:
                         return None
         releases_root = (DATA_DIR / "releases").resolve()
+        saw_matching_release_dir = False
         if releases_root.is_dir():
             prefix = f"run_{rid}_"
             exact = f"run_{rid}"
@@ -563,23 +604,28 @@ def _resolve_verified_release_context(release_tag: str | None = None) -> tuple[P
                 cand = cand_raw.resolve()
                 if cand.parent != releases_root or not (cand / "snapshot.json").exists():
                     continue
+                saw_matching_release_dir = True
                 if (cand / ".uncommitted").exists() and not _is_committed_by_external_pointer(cand):
                     return None
-                if not verify_release_file_hash(cand, "snapshot.json"):
+                snap = _read_verified_snapshot_once(cand)
+                if snap is None:
                     return None
-                snap = _load_json(cand / "snapshot.json", None)
-                meta = (snap or {}).get("meta") if isinstance(snap, dict) else None
+                meta = snap.get("meta")
                 if not isinstance(meta, dict):
-                    continue
+                    return None
                 meta_rid = _strict_pos_int(meta.get("run_id"))
                 raw_meta_tag = meta.get("release_tag")
                 if not isinstance(raw_meta_tag, str) or not raw_meta_tag or raw_meta_tag != raw_meta_tag.strip() or not _REL_TAG_RE.match(raw_meta_tag):
-                    continue
+                    return None
                 meta_tag = raw_meta_tag
                 short_ok = (not m.group(2)) and (meta_tag == f"run{rid}" or meta_tag.startswith(f"run{rid}_"))
                 if meta_rid == rid and (meta_tag == tag or short_ok):
                     return cand, meta_tag
-        # Fallback ONLY if active release ITSELF matches the requested exact generation (e.g., latest-only checkout without releases/)
+        # Codex 6.3 R21 P1-04: If a matching releases/run_<rid>_* directory existed but failed verification/reading,
+        # NEVER fall back to load_snapshot_strict() (which would re-read the exact same file!).
+        if saw_matching_release_dir:
+            return None
+        # Fallback ONLY when no matching releases/ directory exists (e.g., latest-only checkout without releases/)
         snap_act = load_snapshot_strict()
         if isinstance(snap_act, dict):
             act_meta = snap_act.get("meta") or {}

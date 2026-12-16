@@ -1426,13 +1426,13 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": as_of_override if (i == 0 and as_of_override) else "2026-12-16", "close": 10000, "change_1d": 1.0, "change_source": "official", "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5, "is_corp_eligible": not (i == 0 and bool(as_of_override)), "is_low_liquidity": False, "is_stale": (i == 0 and bool(as_of_override)), "has_price_discontinuity": False, "is_etf": False, "is_etn": False} for i, c in enumerate(codes)]}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": as_of_override if (i == 200 and as_of_override) else "2026-12-16", "close": 10000, "change_1d": 2.0 if (i == 200 and as_of_override) else 1.0, "change_source": "ohlcv" if (i == 200 and as_of_override) else "official", "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5, "is_corp_eligible": not (i == 200 and bool(as_of_override)), "is_low_liquidity": False, "is_stale": (i == 200 and bool(as_of_override)), "has_price_discontinuity": False, "is_etf": False, "is_etn": False} for i, c in enumerate(codes)]}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
         shards = {f"{bi:02d}": {} for bi in range(64)}
         for idx_c, c in enumerate(codes):
-            ao = as_of_override if (idx_c == 0 and as_of_override) else "2026-12-16"
+            ao = as_of_override if (idx_c == 200 and as_of_override) else "2026-12-16"
             lv = last_vol if idx_c == 0 else 150_000
             cv = chart_v if idx_c == 0 else 150_000
             prev_c = round(10000 / 1.02, 4)
@@ -1448,15 +1448,6 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
                 "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": is_stale_c, "is_low_liquidity": False, "has_price_discontinuity": False,
                 "chart": ch25,
             }
-        if as_of_override:
-            # Keep stocks_index & snapshot tabs aligned with stale codes[0] OHLCV change_1d
-            snap["tabs"]["top30"][0]["change_1d"] = 2.0
-            snap["tabs"]["top100"][0]["change_1d"] = 2.0
-            (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-            idx_fix = json.loads((sdir / "stocks_index.json").read_text(encoding="utf-8"))
-            idx_fix["items"][0]["change_1d"] = 2.0
-            idx_fix["items"][0]["change_source"] = "ohlcv"
-            (sdir / "stocks_index.json").write_text(json.dumps(idx_fix), encoding="utf-8")
         (sdir / "featured_details.json").write_text(
             json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
             encoding="utf-8",
@@ -1500,7 +1491,7 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
     stale_db = tmp_path / "stale_syms.db"
     _sh_r9.copy2(full_db, stale_db)
     with db.get_conn(stale_db) as conn:
-        conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (codes[0],))
+        conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (codes[200],))
     _seed_ohlcv_from_stage(stale_db, s3)
     try:
         run_daily._promote_release(s3, tmp_path / "l3" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn3, db_path=stale_db)
@@ -2593,3 +2584,59 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
         conn.execute("UPDATE daily_ohlcv SET open=6200, high=6200, low=6200, close=6200 WHERE code = ? AND trade_date = ?", (c_held, dh["chart"][-2]["d"]))
     man_held = run_daily._promote_release(s_held, tmp_path / "l_r20_held" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn_held, db_path=held_db)
     assert man_held["run_id"] == 112 and man_held["analyzed_count"] == len(codes)
+
+    # R21 P2-01: Fractional volume (150000.5) MUST be rejected strictly (NO int() truncation)!
+    def _m_r21_fractional_vol(sd, sn):
+        sp = sd / "details" / f"{detail_bucket(codes[11])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        mp[codes[11]]["chart"][0]["v"] = 150000.5
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+
+    _corrupt_and_assert_blocked("r21_fractional_vol", _m_r21_fractional_vol, "chart_bar_v", use_db=tdb)
+
+    # R21 P1-03: Ineligible ETF (is_etf=True, is_corp_eligible=False) inserted into TOP30 MUST be blocked!
+    def _m_r21_etf_in_top30(sd, sn):
+        sp = sd / "details" / f"{detail_bucket(codes[15])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        mp[codes[15]]["is_etf"] = True
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+        idx = json.loads((sd / "stocks_index.json").read_text(encoding="utf-8"))
+        idx["items"][15]["is_etf"] = True
+        idx["items"][15]["is_corp_eligible"] = False
+        (sd / "stocks_index.json").write_text(json.dumps(idx), encoding="utf-8")
+        sn["meta"]["corp_liquid_count"] = len(codes) - 1
+        # Replace top30[0] with the ETF codes[15]!
+        sn["tabs"]["top30"][0] = {
+            "code": codes[15], "rank": 1, "name": "TIGER 200", "market": "ETF", "sector": "반도체",
+            "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5,
+        }
+        # Ensure codes[15] isn't duplicated later in top30
+        for j in range(1, len(sn["tabs"]["top30"])):
+            if sn["tabs"]["top30"][j]["code"] == codes[15]:
+                sn["tabs"]["top30"][j]["code"] = codes[40]
+                sn["tabs"]["top30"][j]["name"] = "종목40"
+
+    _corrupt_and_assert_blocked("r21_etf_in_top30", _m_r21_etf_in_top30, "부적격 종목 편입", use_db=etf_db)
+
+    # R21 P1-01: Normal promotion path MUST reject tampered staging row (+1 won close) BEFORE pointer flip & inside commit!
+    s_p101 = tmp_path / "st_r21_p101"
+    sn_p101 = _mk_r16_stage(s_p101)
+    p101_db = tmp_path / "r21_p101.db"
+    shutil.copy2(tdb, p101_db)
+    orig_stage_fn = db.stage_release_rankings
+
+    def _tampering_stage(rid, aod, bundle, db_path=p101_db):
+        orig_stage_fn(rid, aod, bundle, db_path=db_path)
+        with db.get_conn(db_path) as c_t:
+            c_t.execute("UPDATE ranking_versions SET close = close + 1 WHERE run_id = ? AND tab = 'top30' AND rank_pos = 1", (rid,))
+
+    db.stage_release_rankings = _tampering_stage
+    try:
+        try:
+            run_daily._promote_release(s_p101, tmp_path / "l_r21_p101" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn_p101, db_path=p101_db)
+            assert False, "Expected RuntimeError when staged ranking row close is tampered by +1!"
+        except RuntimeError as exc:
+            assert "사전 대조 불일치" in str(exc)
+    finally:
+        db.stage_release_rankings = orig_stage_fn
+    assert not (tmp_path / "l_r21_p101" / "current_release.json").exists()

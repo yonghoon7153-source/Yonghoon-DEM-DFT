@@ -27,7 +27,8 @@ param(
   [string]$Branch = "todaykospi",
   [string]$MutexName = "Global\KRXReboundDesk_RefreshWatcher",
   [switch]$AllowOffHours,
-  [switch]$Once
+  [switch]$Once,
+  [switch]$DryRun
 )
 
 $ErrorActionPreference = "Continue"
@@ -123,6 +124,10 @@ function Get-SensorState {
 }
 
 function Save-SensorState($obj) {
+  if ($DryRun) {
+    Write-Host "$(Get-Date -Format 'HH:mm:ss') [DryRun] 상태 파일 저장 생략 ($StatePath)"
+    return
+  }
   $dir = Split-Path -Parent $StatePath
   if (!(Test-Path $dir)) {
     New-Item -ItemType Directory -Force -Path $dir -ErrorAction Stop | Out-Null
@@ -425,6 +430,8 @@ try {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') [예산 초과] 일일 자동 배포 상한($MaxDailyPublishes회) 도달"
           } elseif ($elapsedMin -lt $MinCooldownMinutes -and [int]$st.last_publish_epoch -gt 0) {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') [대기] 새 방문자 신호 감지되었으나 쿨다운 중 (${elapsedMin}/${MinCooldownMinutes}분)"
+          } elseif ($DryRun) {
+            Write-Host "$(Get-Date -Format 'HH:mm:ss') [DryRun] 방문자 갱신 신호 감지(req=$reqTs · 예산 일 $($st.day_publishes)/$MaxDailyPublishes · 월 $($st.month_publishes)/$MaxMonthlyPublishes) — run_daily/publish/상태저장 모두 생략"
           } else {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') [트리거] 장중 방문자 갱신 신호 감지 (예산 일 $($st.day_publishes)/$MaxDailyPublishes · 월 $($st.month_publishes)/$MaxMonthlyPublishes)"
             & (Join-Path $PSScriptRoot "run_daily.ps1") -Fast

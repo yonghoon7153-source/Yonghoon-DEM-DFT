@@ -1237,3 +1237,65 @@ exit 0
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_r21_p1_05_watcher_dryrun_truly_no_side_effects(tmp_path):
+    """Codex 6.3 R21 P1-05: watch_refresh_sensor.ps1 -Once -DryRun은 유효한 갱신 신호가 도착해도
+    sensor_state.json 저장 0회, run_daily.ps1 호출 0회, publish_todaykospi.ps1 호출 0회를 보장해야 합니다."""
+    if os.name != "nt":
+        pytest.skip("Windows PowerShell watcher test")
+
+    repo = tmp_path / "repo_dryrun"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "data" / "latest").mkdir(parents=True)
+    shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
+
+    run_flag = repo / "run_daily_called.txt"
+    pub_flag = repo / "publish_called.txt"
+    (repo / "scripts" / "run_daily.ps1").write_text(
+        f"Set-Content '{run_flag}' 'called' -Encoding UTF8\nexit 0\n",
+        encoding="utf-8",
+    )
+    (repo / "scripts" / "publish_todaykospi.ps1").write_text(
+        f"Set-Content '{pub_flag}' 'called' -Encoding UTF8\nexit 0\n",
+        encoding="utf-8",
+    )
+    state_file = repo / "data" / "sensor_state.json"
+
+    class _DryHandler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+
+        def do_GET(self):
+            payload = {"enabled": True, "requested_at": 999999} if self.path.startswith("/api/refresh-signal") else {"run_id": 116}
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.TCPServer(("127.0.0.1", 0), _DryHandler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    mutex_name = f"Local\\KRXWatcherDryRun_{uuid.uuid4().hex}"
+    try:
+        r = subprocess.run(
+            [
+                "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", str(repo / "scripts" / "watch_refresh_sensor.ps1"),
+                "-SignalUrl", f"http://127.0.0.1:{port}/api/refresh-signal",
+                "-ReleaseUrl", f"http://127.0.0.1:{port}/api/release.json",
+                "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
+                "-MutexName", mutex_name, "-AllowOffHours", "-Once", "-DryRun",
+            ],
+            capture_output=True, text=True, timeout=20, check=False,
+        )
+        assert r.returncode == 0, f"stdout={r.stdout}\nstderr={r.stderr}"
+        assert "[DryRun]" in r.stdout
+        assert not state_file.exists(), "DryRun MUST NOT write sensor_state.json!"
+        assert not run_flag.exists(), "DryRun MUST NOT invoke run_daily.ps1!"
+        assert not pub_flag.exists(), "DryRun MUST NOT invoke publish_todaykospi.ps1!"
+    finally:
+        srv.shutdown()
+        srv.server_close()

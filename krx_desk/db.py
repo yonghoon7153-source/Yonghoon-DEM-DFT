@@ -1190,9 +1190,51 @@ def _rename_retry_local(src: Path, dst: Path) -> None:
             time.sleep(0.2 * (i + 1))
 
 
+def _verify_committed_rankings_match_snapshot(
+    conn: sqlite3.Connection,
+    as_of_date: str,
+    snap_tabs: dict[str, Any],
+) -> bool:
+    """Codex 6.3 R21 P1-02: Verify committed daily_rankings rows match snapshot.json tabs row-for-row."""
+    if not isinstance(snap_tabs, dict):
+        return False
+    for tname in ("top30", "top100"):
+        exp_rows = snap_tabs.get(tname)
+        if not isinstance(exp_rows, list):
+            return False
+        db_rows = conn.execute(
+            """
+            SELECT code, rank_pos, fin_score, rebound_score, close
+            FROM daily_rankings
+            WHERE as_of_date = ? AND tab = ?
+            ORDER BY rank_pos ASC
+            """,
+            (as_of_date, tname),
+        ).fetchall()
+        if len(db_rows) != len(exp_rows):
+            return False
+        for expected_rank, (db_r, exp_r) in enumerate(zip(db_rows, exp_rows), start=1):
+            if not isinstance(exp_r, dict):
+                return False
+            if int(db_r["rank_pos"]) != expected_rank:
+                return False
+            exp_rk = exp_r.get("rank", expected_rank)
+            if type(exp_rk) is not int or exp_rk != expected_rank:
+                return False
+            if str(db_r["code"]) != str(exp_r.get("code") or ""):
+                return False
+            if int(db_r["fin_score"]) != int(exp_r.get("fin_score") or 0):
+                return False
+            if int(db_r["rebound_score"]) != int(exp_r.get("rebound_score") or 0):
+                return False
+            if int(db_r["close"]) != int(round(float(exp_r.get("close") or 0))):
+                return False
+    return True
+
+
 def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = None) -> int | None:
     """재시작·장애 복구 시 외부 활성 포인터(current_release.json) 4개 필수 필드,
-    불변 릴리스 68/68 SHA-256 + Flask 동등 메타, 그리고 DB 스테이징 랭킹 ↔ snapshot.json 행·순위 단위
+    불변 릴리스 68/68 SHA-256 + Flask/freeze 동등 구조, 그리고 DB 스테이징 랭킹 ↔ snapshot.json 행·순위 단위
     일치를 모두 검증한 뒤에만 SQLite active_releases 및 daily_rankings를 단일 트랜잭션으로 수렴시킵니다."""
     ptr = _read_external_release_pointer(db_path, data_dir=data_dir)
     if not ptr:
@@ -1221,14 +1263,18 @@ def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = No
         if not isinstance(snap_tabs, dict):
             return None
         with get_conn(db_path) as conn:
-            # Codex 6.3 R19/R20 P0-1 & P1-5: Verify staged ranking_version_tabs + ranking_versions match snapshot.json row-for-row!
+            # Codex 6.3 R19/R20/R21 P0-1, P1-5 & P1-02: Verify staged ranking_version_tabs + ranking_versions match snapshot.json row-for-row!
             if not _verify_staged_rankings_match_snapshot(conn, rid, as_of, snap_tabs):
                 return None
             cur_act = conn.execute(
                 "SELECT run_id FROM active_releases WHERE as_of_date = ?",
                 (as_of,),
             ).fetchone()
-            if cur_act and int(cur_act["run_id"]) == rid:
+            if (
+                cur_act
+                and int(cur_act["run_id"]) == rid
+                and _verify_committed_rankings_match_snapshot(conn, as_of, snap_tabs)
+            ):
                 return rid
         commit_release_rankings(
             rid,
@@ -1394,28 +1440,73 @@ def _verify_release_dir_full_hashes(
     idx_items = idx_obj.get("items")
     if not isinstance(idx_items, list) or len(idx_items) != acnt:
         return False
-    if "count" in idx_obj and (type(idx_obj.get("count")) is not int or idx_obj["count"] != acnt):
+    # Codex 6.3 R21 P0-01: stocks_index.count is MANDATORY (full parity with freeze.py!)
+    if type(idx_obj.get("count")) is not int or idx_obj["count"] != acnt:
         return False
+    idx_codes: set[str] = set()
+    for it in idx_items:
+        if not isinstance(it, dict):
+            return False
+        cd_it = it.get("code")
+        if not isinstance(cd_it, str) or not cd_it or cd_it != cd_it.strip() or cd_it in idx_codes:
+            return False
+        idx_codes.add(cd_it)
+    if len(idx_codes) != acnt:
+        return False
+
+    if "tabs" in sobj:
+        stabs_v = sobj.get("tabs")
+        if not isinstance(stabs_v, dict):
+            return False
+        for t_rows in stabs_v.values():
+            if not isinstance(t_rows, list) or any(not isinstance(r, dict) for r in t_rows):
+                return False
 
     if not isinstance(feat_obj, dict):
         return False
-    for f_val in feat_obj.values():
+    for f_cd, f_val in feat_obj.items():
+        if not isinstance(f_cd, str) or not f_cd or f_cd != f_cd.strip() or f_cd not in idx_codes:
+            return False
         if not isinstance(f_val, dict) or f_val.get("release_tag") != stag:
             return False
 
+    # Codex 6.3 R21 P0-01: Validate briefing.json structure (rejects hot_topics=[null] / malformed news/youtube!)
     if not isinstance(brief_obj, dict) or not str(brief_obj.get("date") or "").strip():
         return False
+    for b_arr_key in ("hot_topics", "news", "youtube"):
+        if b_arr_key in brief_obj and brief_obj[b_arr_key] is not None:
+            arr_val = brief_obj[b_arr_key]
+            if not isinstance(arr_val, list) or any(not isinstance(el, dict) for el in arr_val):
+                return False
+    for tp in brief_obj.get("hot_topics") or []:
+        if "news_urls" in tp and tp["news_urls"] is not None and not isinstance(tp["news_urls"], list):
+            return False
+        if "video_ids" in tp and tp["video_ids"] is not None and not isinstance(tp["video_ids"], list):
+            return False
 
+    # Codex 6.3 R21 P0-01: Verify ALL 64 shards code-set == idx_codes, exact bucket placement, and internal code match!
+    shard_codes: set[str] = set()
     for b_idx in range(64):
+        bkey = f"{b_idx:02d}"
         try:
-            sh_obj = json.loads((details_dir / f"{b_idx:02d}.json").read_text(encoding="utf-8"))
+            sh_obj = json.loads((details_dir / f"{bkey}.json").read_text(encoding="utf-8"))
         except Exception:
             return False
         if not isinstance(sh_obj, dict):
             return False
-        for d_val in sh_obj.values():
+        for d_cd, d_val in sh_obj.items():
+            if not isinstance(d_cd, str) or not d_cd or d_cd != d_cd.strip():
+                return False
+            exp_bkt = f"{sum((i + 1) * ord(ch) for i, ch in enumerate(d_cd)) % 64:02d}"
+            if exp_bkt != bkey or d_cd in shard_codes:
+                return False
             if not isinstance(d_val, dict) or d_val.get("release_tag") != stag:
                 return False
+            if d_val.get("code") is not None and d_val.get("code") != d_cd:
+                return False
+            shard_codes.add(d_cd)
+    if shard_codes != idx_codes:
+        return False
     return True
 
 
@@ -1656,7 +1747,8 @@ def reconcile_runtime_state(
                         expected_analyzed_count=cand_acnt,
                     )
                 ):
-                    # Codex 6.3 R19/R20 P0-1 & P1-5: If DB staging rows exist for cand_rid, verify exact row-for-row match with snapshot.json!
+                    # Codex 6.3 R19/R20/R21 P0-1, P1-5 & P1-02: Verify DB staging/committed rankings BEFORE cleaning markers/backups!
+                    # Never treat total staging loss (while DB active_releases is still on a prior run!) as healthy!
                     staged_ok = True
                     if db_path.exists():
                         try:
@@ -1674,10 +1766,35 @@ def reconcile_runtime_state(
                                         (cand_rid, cand_rid),
                                     ).fetchone()
                                 )
-                                if has_staged and not _verify_staged_rankings_match_snapshot(
-                                    _conn_sd, cand_rid, cand_as_of, snap_tabs_chk or {}
-                                ):
-                                    staged_ok = False
+                                has_db_history = bool(
+                                    _conn_sd.execute(
+                                        """
+                                        SELECT 1 FROM active_releases
+                                        UNION
+                                        SELECT 1 FROM ranking_version_tabs
+                                        LIMIT 1
+                                        """
+                                    ).fetchone()
+                                )
+                                if has_staged:
+                                    if not _verify_staged_rankings_match_snapshot(
+                                        _conn_sd, cand_rid, cand_as_of, snap_tabs_chk or {}
+                                    ):
+                                        staged_ok = False
+                                elif has_db_history:
+                                    # Total staging loss for cand_rid when DB tracks releases -> ONLY valid if ALREADY committed with intact rows!
+                                    cur_act_sd = _conn_sd.execute(
+                                        "SELECT run_id FROM active_releases WHERE as_of_date = ?",
+                                        (cand_as_of,),
+                                    ).fetchone()
+                                    if not (
+                                        cur_act_sd
+                                        and int(cur_act_sd["run_id"]) == cand_rid
+                                        and _verify_committed_rankings_match_snapshot(
+                                            _conn_sd, cand_as_of, snap_tabs_chk or {}
+                                        )
+                                    ):
+                                        staged_ok = False
                         except Exception:
                             staged_ok = False
                     if staged_ok:
