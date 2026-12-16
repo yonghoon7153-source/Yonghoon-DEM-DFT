@@ -1905,20 +1905,40 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
     # External pointer MUST remain ABSENT (NEVER re-activated to stale run_103!)
     assert not (p01_root / "current_release.json").exists()
 
-    # 7) R14 P1-1: Empty code, missing code, empty dict {}, non-dict row, and duplicate code in snapshot tabs MUST ALL be blocked!
+    # 7) R14/R15 P1-1 & P1-2: Empty/padded/duplicate codes (incl. weekly_changes), non-contiguous TOP ranks,
+    # and weekly_surge ret_1w mismatch / below-threshold / unsorted MUST ALL be blocked!
     for label, mutate_fn in (
         ("top30_empty_code", lambda sn: sn["tabs"]["top30"][0].__setitem__("code", "")),
+        ("top30_padded_code", lambda sn: sn["tabs"]["top30"][0].__setitem__("code", f" {codes[0]} ")),
         ("top30_dup_code", lambda sn: sn["tabs"]["top30"][1].__setitem__("code", sn["tabs"]["top30"][0]["code"])),
+        ("top30_dup_rank", lambda sn: sn["tabs"]["top30"][1].__setitem__("rank", 1)),
+        ("weekly_changes_dup", lambda sn: sn["tabs"].__setitem__("weekly_changes", [
+            {"code": codes[0], "name": "종목0", "close": 10000},
+            {"code": codes[0], "name": "종목0", "close": 10000},
+        ])),
         ("surge_missing_code", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{"name": "테스트", "market": "KOSPI", "close": 10000, "ret_1w": 20.0, "fin_score": 4, "rebound_score": 5}])),
         ("surge_empty_dict", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{}])),
+        ("surge_ret_neg99", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{"code": codes[0], "name": "종목0", "market": "KOSPI", "close": 10000, "ret_1w": -99.9, "fin_score": 4, "rebound_score": 5}])),
+        ("surge_ret_mismatch", lambda sn: sn["tabs"].__setitem__("weekly_surge", [{"code": codes[0], "name": "종목0", "market": "KOSPI", "close": 10000, "ret_1w": 30.0, "fin_score": 4, "rebound_score": 5}])),
+        ("surge_unsorted", lambda sn: sn["tabs"].__setitem__("weekly_surge", [
+            {"code": codes[0], "name": "종목0", "market": "KOSPI", "close": 10000, "ret_1w": 20.0, "fin_score": 4, "rebound_score": 5},
+            {"code": codes[1], "name": "종목1", "market": "KOSPI", "close": 10000, "ret_1w": 25.0, "fin_score": 4, "rebound_score": 5},
+        ])),
         ("top30_non_dict", lambda sn: sn["tabs"]["top30"].__setitem__(0, "not_a_dict")),
     ):
         s_bad_tab = tmp_path / f"st_r14_{label}"
         sn_bt = _mk_r12_stage(s_bad_tab)
+        if label in ("surge_ret_neg99", "surge_ret_mismatch", "surge_unsorted"):
+            # Populate detail ret_1w=20.0 for codes[0] and 25.0 for codes[1] so mismatch & ordering are tested independently
+            for ci, rv_d in ((0, 20.0), (1, 25.0)):
+                bp = s_bad_tab / "details" / f"{detail_bucket(codes[ci])}.json"
+                mp = json.loads(bp.read_text(encoding="utf-8"))
+                mp[codes[ci]]["ret_1w"] = rv_d
+                bp.write_text(json.dumps(mp), encoding="utf-8")
         mutate_fn(sn_bt)
         (s_bad_tab / "snapshot.json").write_text(json.dumps(sn_bt), encoding="utf-8")
         try:
             run_daily._promote_release(s_bad_tab, tmp_path / f"l_r14_{label}" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn_bt, db_path=tdb)
-            assert False, f"Expected RuntimeError for R14 P1-1 case {label}!"
+            assert False, f"Expected RuntimeError for R14/R15 case {label}!"
         except RuntimeError:
             pass

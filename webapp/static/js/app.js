@@ -1693,7 +1693,7 @@
   }
 
   function closeStockDrawer() {
-    if (!drawerEl || !veilEl) return;
+    if (!drawerEl || !veilEl || !drawerEl.classList.contains("open")) return;
     chartReqSeq += 1;
     if (chartAbort) { try { chartAbort.abort(); } catch (e) {} chartAbort = null; }
     activeDrawerCode = null;
@@ -2705,7 +2705,10 @@
     var listEl = document.getElementById("cmdk-list");
     if (!box || !qInput || !listEl) return;
 
-    function openCmdk() {
+    var lastCmdkTrigger = null;
+
+    function openCmdk(triggerEl) {
+      lastCmdkTrigger = (triggerEl && triggerEl.nodeType === 1) ? triggerEl : document.activeElement;
       box.hidden = false;
       qInput.value = "";
       qInput.focus();
@@ -2724,7 +2727,15 @@
       });
     }
 
-    function closeCmdk() { box.hidden = true; }
+    function closeCmdk(restoreFocus) {
+      var wasOpen = !box.hidden;
+      var prevTrig = lastCmdkTrigger;
+      box.hidden = true;
+      lastCmdkTrigger = null;
+      if (wasOpen && restoreFocus && prevTrig && typeof prevTrig.focus === "function" && isVisibleDom(prevTrig)) {
+        try { prevTrig.focus(); } catch (e) {}
+      }
+    }
 
     rerenderOpenCmdk = function () {
       if (!box.hidden) renderCmdk(qInput.value);
@@ -2769,29 +2780,36 @@
       if (!btn) return;
       var code = btn.getAttribute("data-open-code");
       var href = btn.getAttribute("data-href");
-      closeCmdk();
-      if (code) openStockDrawer(code);
+      var trigBefore = lastCmdkTrigger;
+      closeCmdk(false);
+      if (code) openStockDrawer(code, trigBefore);
       else if (href) window.location.href = href;
     });
 
     document.querySelectorAll("[data-open-cmdk]").forEach(function (b) {
-      b.addEventListener("click", openCmdk);
+      b.addEventListener("click", function () { openCmdk(b); });
     });
     document.querySelectorAll("[data-cmdk-close]").forEach(function (b) {
-      b.addEventListener("click", closeCmdk);
+      b.addEventListener("click", function () { closeCmdk(true); });
     });
     document.addEventListener("keydown", function (e) {
       trapDrawerFocus(e);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (box.hidden) openCmdk();
-        else closeCmdk();
+        if (box.hidden) openCmdk(document.activeElement);
+        else closeCmdk(true);
       } else if (e.key === "Escape") {
         if (document.getElementById("tv-modal")) return;
-        closeCmdk();
-        closeStockDrawer();
+        if (!box.hidden) {
+          closeCmdk(true);
+          return;
+        }
+        if (drawerEl && drawerEl.classList.contains("open")) {
+          closeStockDrawer();
+          return;
+        }
         var lb = document.getElementById("lightbox");
-        if (lb) lb.hidden = true;
+        if (lb && !lb.hidden) lb.hidden = true;
       }
     });
   }

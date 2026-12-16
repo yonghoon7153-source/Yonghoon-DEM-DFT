@@ -847,22 +847,31 @@ def stage_release_rankings(
                 """,
                 (int(run_id), as_of_date, tab, len(items)),
             )
-            v_payload = [
-                (
+            v_payload = []
+            seen_codes_db: set[str] = set()
+            for idx_r, item in enumerate(items):
+                cd_raw = item["code"]
+                if not isinstance(cd_raw, str) or not cd_raw or cd_raw != cd_raw.strip():
+                    raise ValueError(f"유효하지 않은 랭킹 종목코드 ({tab}[{idx_r}]={cd_raw!r})")
+                if cd_raw in seen_codes_db:
+                    raise ValueError(f"중복 랭킹 종목코드 ({tab}: {cd_raw})")
+                seen_codes_db.add(cd_raw)
+                rk_val = int(item["rank"])
+                if rk_val != idx_r + 1:
+                    raise ValueError(f"불연속/중복 랭킹 순위 ({tab}[{idx_r}] rank={rk_val} != {idx_r + 1})")
+                v_payload.append((
                     int(run_id),
                     as_of_date,
                     tab,
-                    item["code"],
-                    int(item["rank"]),
+                    cd_raw,
+                    rk_val,
                     int(item["fin_score"]),
                     int(item["rebound_score"]),
                     int(item["close"]),
                     str(item.get("name", "")),
                     str(item.get("market", "")),
                     str(item.get("sector", "")),
-                )
-                for item in items
-            ]
+                ))
             if v_payload:
                 conn.executemany(
                     """

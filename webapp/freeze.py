@@ -111,9 +111,11 @@ def _git_head_sha() -> str:
 def build_dist() -> Path:
     A.app.config["STATIC_FREEZE"] = True
     try:
-        # Codex 6.3 R11/R12 P0-1: When external pointer is absent, validate LATEST_DIR manifest & hashes FIRST
-        # so an outdated latest/current.json can NEVER dereference an older immutable release dir!
+        # Codex 6.3 R11/R12/R15 P0-1: When external pointer is absent, block build during active promotion
+        # (.release_promoting) AND validate LATEST_DIR manifest & hashes FIRST!
         if not (C.DATA_DIR / "current_release.json").exists():
+            if (C.DATA_DIR / ".release_promoting").exists() or (C.LATEST_DIR.parent / ".release_promoting").exists():
+                raise SystemExit("정적 빌드 실패: 릴리스 승격 진행 중(.release_promoting)으로 빌드 중단")
             ok_lat, lat_rid, lat_msg = C.verify_release_manifest(C.LATEST_DIR, check_hashes=True)
             if not ok_lat:
                 raise SystemExit(f"정적 빌드 실패: latest 매니페스트/SHA-256 무결성 검증 실패 ({lat_msg})")

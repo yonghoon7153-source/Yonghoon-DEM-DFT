@@ -21,7 +21,7 @@ BEGINNER_GLOSSARY = [
     {
         "term": "고점 대비 낙폭 (5Y · 1Y · 6M · 3M · 1M)",
         "badge": "가격 위치",
-        "desc": "해당 기간 중 가장 비쌌던 고점 대비 현재 주가가 몇 % 내려와 있는지 보여줍니다. 상장 기간이 5년(1,000봉) 또는 1년(200봉) 미만인 종목은 상세 화면에 실제 관측 봉 수(상장 N봉)를 함께 표시합니다.",
+        "desc": "해당 기간 중 가장 비쌌던 고점 대비 현재 주가가 몇 % 내려와 있는지 보여줍니다. 상장 기간이 5년(1,250봉) 또는 1년(250봉) 미만인 종목은 상세 화면에 실제 관측 봉 수(상장 N봉)를 함께 표시합니다.",
     },
     {
         "term": "재무 점수 (0/4 ~ 4/4 · 미수집 구분)",
@@ -185,8 +185,10 @@ _REQUIRED_CORE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.
 
 
 def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tuple[bool, int | None, str]:
-    """Codex 6.3 R11/R12 P0-1 & P0-2: Validate current.json, release.json, mandatory checksum map completeness,
-    and (optionally) all 68 SHA-256 checksums."""
+    """Codex 6.3 R11/R12/R15 P0-1 & P0-2: Validate committed release (never .uncommitted), current.json, release.json,
+    mandatory checksum map completeness, and (optionally) all 68 SHA-256 checksums."""
+    if (rel_dir / ".uncommitted").exists():
+        return False, None, "미승격(.uncommitted) 릴리스"
     cur_path = rel_dir / "current.json"
     rel_path = rel_dir / "release.json"
     cur_obj: dict[str, Any] | None = None
@@ -335,9 +337,11 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         if rel_dir.parent != releases_root or not (rel_dir / "snapshot.json").exists():
             return None
     else:
-        # Codex 6.3 R12 P0-1: Without external pointer, verify latest dir's current.json & release.json FIRST
-        # before ever selecting an immutable release dir!
+        # Codex 6.3 R12/R15 P0-1: Without external pointer, if promotion is in flight (.release_promoting exists),
+        # NEVER accept a freshly-renamed latest/ before external pointer commit!
         eff_lat = _effective_latest_dir()
+        if (DATA_DIR / ".release_promoting").exists() or (eff_lat.parent / ".release_promoting").exists():
+            return None
         ok_lat, lat_rid, _ = verify_release_manifest(eff_lat, check_hashes=False)
         if not ok_lat:
             return None
@@ -445,14 +449,21 @@ def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
 
 
 def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
-    """Codex 6.3 R12/R13 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying manifest & snapshot hash.
-    If an explicit generation tag (?r=run<N>_...) cannot be resolved to that exact verified generation, return None (HTTP 503) —
-    NEVER fall back to a different active generation!"""
+    """Codex 6.3 R12/R13/R15 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying
+    committed status (no .uncommitted / not in-flight .release_promoting), manifest, & snapshot hash.
+    If an explicit generation tag (?r=run<N>_...) cannot be resolved to that exact verified committed generation,
+    return None (HTTP 503) — NEVER fall back to a different active generation!"""
     tag = str(release_tag or "").strip()
     if tag:
         m = _REL_TAG_RE.match(tag)
         if m:
             rid = int(m.group(1))
+            # Block explicit tagged reads for any release currently being promoted (uncommitted!)
+            for pm_path in (DATA_DIR / ".release_promoting", _effective_latest_dir().parent / ".release_promoting"):
+                if pm_path.exists():
+                    pm_obj = _load_json(pm_path, None)
+                    if isinstance(pm_obj, dict) and pm_obj.get("run_id") == rid:
+                        return None
             releases_root = (DATA_DIR / "releases").resolve()
             if releases_root.is_dir():
                 prefix = f"run_{rid}_"
@@ -465,6 +476,8 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
                     cand = cand_raw.resolve()
                     if cand.parent != releases_root or not (cand / "snapshot.json").exists():
                         continue
+                    if (cand / ".uncommitted").exists():
+                        return None
                     if not verify_release_file_hash(cand, "snapshot.json"):
                         return None
                     snap = _load_json(cand / "snapshot.json", None)

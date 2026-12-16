@@ -920,3 +920,58 @@ def test_codex63_r14_swap_window_http_503_across_all_routes_and_retries(monkeypa
     assert not (tmp_path / "current_release.json").exists()
     assert not (tmp_path / ".release_promoting").exists()
     _assert_all_77_503("post_rollback")
+    # R15 P0-1 Repro B: Rolled-back run_110 MUST NOT be queryable via full OR short ?r= tag!
+    assert client.get("/api/stocks.json?r=run110_20261216182000").status_code == 503
+    assert client.get("/api/stocks.json?r=run110").status_code == 503
+    assert client.get("/api/stock/005930?r=run110_20261216182000").status_code == 503
+    assert client.get("/api/stock/005930?r=run110").status_code == 503
+    # Already-committed r109 remains queryable via explicit tag
+    assert client.get("/api/stocks.json?r=run109_20261216180250").status_code == 200
+
+    # R15 P0-1 Repro A: 2nd rename SUCCEEDS (latest=run_111), pointer replace FAILS -> MUST block ALL 77 routes,
+    # ?r=run111 tags, AND freeze.build_dist() BEFORE pointer flip, then isolate run_111 after rollback!
+    import freeze as F
+    monkeypatch.setattr(run_daily, "_rename_retry", orig_rn)
+    monkeypatch.setattr(F, "STAGING", tmp_path / "dist_st_r15")
+    monkeypatch.setattr(F, "DIST", tmp_path / "dist_out_r15")
+    r111 = rel_root / "run_111_20261216_183500"
+    sn111 = _mk_rel(r111, 111, "run111_20261216183500", 72000)
+
+    orig_path_replace = Path.replace
+    checked_pre_ptr = {"ok": False}
+
+    def _fail_ext_ptr_replace(self: Path, target: Path):
+        if Path(target).name == "current_release.json":
+            # At this exact instant: 2nd rename SUCCEEDED (latest has run_111), .release_promoting exists, ext pointer NOT flipped yet!
+            assert latest.exists() and (tmp_path / ".release_promoting").exists()
+            _assert_all_77_503("post_rename2_pre_pointer")
+            assert client.get("/api/stocks.json?r=run111_20261216183500").status_code == 503
+            assert client.get("/api/stocks.json?r=run111").status_code == 503
+            assert client.get("/api/stock/005930?r=run111_20261216183500").status_code == 503
+            try:
+                F.build_dist()
+                assert False, "Expected freeze.build_dist() to abort during .release_promoting before pointer flip!"
+            except SystemExit:
+                pass
+            checked_pre_ptr["ok"] = True
+            raise PermissionError("Simulated pointer replace failure")
+        return orig_path_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", _fail_ext_ptr_replace)
+    try:
+        run_daily._promote_release(r111, latest, run_id=111, as_of_date="2026-12-16", snapshot=sn111, db_path=tdb)
+        assert False, "Expected PermissionError on pointer replace!"
+    except PermissionError:
+        pass
+    monkeypatch.setattr(Path, "replace", orig_path_replace)
+    assert checked_pre_ptr["ok"] is True
+    assert not (tmp_path / "current_release.json").exists()
+    assert not (tmp_path / ".release_promoting").exists()
+    _assert_all_77_503("post_ptr_rollback")
+    assert client.get("/api/stocks.json?r=run111_20261216183500").status_code == 503
+    assert client.get("/api/stocks.json?r=run111").status_code == 503
+    assert client.get("/api/stock/005930?r=run111_20261216183500").status_code == 503
+
+    # R15 P2-1: Glossary observed-bar counts MUST match analyzer/app.js (1,250봉 / 250봉)
+    g_txt = " ".join(item["desc"] for item in C.BEGINNER_GLOSSARY)
+    assert "1,250봉" in g_txt and "250봉" in g_txt and "1,000봉" not in g_txt and "200봉" not in g_txt

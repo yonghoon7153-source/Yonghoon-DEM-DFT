@@ -341,26 +341,30 @@ def _promote_release(
                             f"릴리스 검증 실패: featured↔상세 {fld} 불일치 code={f_code}"
                         )
 
-    # Codex 6.3 R14 P1-1: Never silently `continue` past malformed/empty-code rows in snapshot tabs!
+    # Codex 6.3 R14/R15 P1-1 & P1-2: Strict code whitespace, all-tab uniqueness (incl. weekly_changes),
+    # contiguous 1..N TOP ranks, finite numeric ret_1w/change_1d detail equality, AND weekly_surge threshold + descending order!
+    import math as _math_chk
     if "tabs" in snap_check and not isinstance(snap_check.get("tabs"), dict):
         raise RuntimeError("릴리스 검증 실패: snapshot.tabs 형식 오류")
     if isinstance(snap_tabs, dict):
         active_member_tabs = ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound")
+        surge_thr_raw = snap_meta.get("weekly_surge_threshold")
+        surge_thr = float(surge_thr_raw) if isinstance(surge_thr_raw, (int, float)) and type(surge_thr_raw) is not bool and _math_chk.isfinite(surge_thr_raw) else 15.0
         for tname, trows in snap_tabs.items():
             if not isinstance(trows, list):
                 raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 배열 형식 오류")
             seen_tab_codes: set[str] = set()
+            prev_surge_ret: float | None = None
             for r_idx, row in enumerate(trows):
                 if not isinstance(row, dict):
                     raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 항목 형식 오류 (idx={r_idx})")
                 raw_code = row.get("code")
-                r_cd = str(raw_code).strip() if isinstance(raw_code, str) else ""
-                if not r_cd:
-                    raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 종목코드 누락/공백 (idx={r_idx})")
-                if tname in active_member_tabs:
-                    if r_cd in seen_tab_codes:
-                        raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 중복 종목코드 ({r_cd})")
-                    seen_tab_codes.add(r_cd)
+                if not isinstance(raw_code, str) or not raw_code or raw_code != raw_code.strip():
+                    raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 종목코드 형식/공백 오류 (idx={r_idx}, code={raw_code!r})")
+                r_cd = raw_code
+                if r_cd in seen_tab_codes:
+                    raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 중복 종목코드 ({r_cd})")
+                seen_tab_codes.add(r_cd)
                 d_obj = details_by_code.get(r_cd)
                 if d_obj is None:
                     if tname in active_member_tabs:
@@ -387,16 +391,42 @@ def _promote_release(
                                 f"릴리스 검증 실패: 스냅샷({tname}) 필수 필드 누락 code={r_cd} field={req_t_fld}"
                             )
                     if tname in ("top30", "top100"):
-                        if type(row.get("rank")) is not int or row["rank"] <= 0:
+                        expected_rank = r_idx + 1
+                        if type(row.get("rank")) is not int or row["rank"] != expected_rank:
                             raise RuntimeError(
-                                f"릴리스 검증 실패: 스냅샷({tname}) rank 정수 오류 code={r_cd} rank={row.get('rank')!r}"
+                                f"릴리스 검증 실패: 스냅샷({tname}) rank 연속성/유일성 오류 code={r_cd} "
+                                f"rank={row.get('rank')!r} expected={expected_rank}"
                             )
-                for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score"):
-                    if fld in row and fld in d_obj and row.get(fld) != d_obj.get(fld):
-                        raise RuntimeError(
-                            f"릴리스 검증 실패: 스냅샷({tname})↔상세 {fld} 불일치 code={r_cd} "
-                            f"(tab={row.get(fld)!r} != detail={d_obj.get(fld)!r})"
-                        )
+                    if tname == "weekly_surge":
+                        rv = row.get("ret_1w")
+                        if type(rv) is bool or not isinstance(rv, (int, float)) or not _math_chk.isfinite(rv):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) ret_1w 유한 숫자 오류 code={r_cd} ({rv!r})"
+                            )
+                        rv_f = float(rv)
+                        if rv_f < surge_thr:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) 편입 기준 미달 code={r_cd} ({rv_f} < {surge_thr})"
+                            )
+                        if prev_surge_ret is not None and rv_f > prev_surge_ret + 1e-9:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) 수익률 내림차순 위반 code={r_cd} ({rv_f} > {prev_surge_ret})"
+                            )
+                        prev_surge_ret = rv_f
+                for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "ret_1w", "change_1d"):
+                    if fld in row and fld in d_obj:
+                        rv_c = row.get(fld)
+                        dv_c = d_obj.get(fld)
+                        if fld in ("close", "last_vol", "ret_1w", "change_1d") and rv_c is not None:
+                            if type(rv_c) is bool or not isinstance(rv_c, (int, float)) or not _math_chk.isfinite(rv_c):
+                                raise RuntimeError(
+                                    f"릴리스 검증 실패: 스냅샷({tname}) {fld} 유한 숫자 오류 code={r_cd} ({rv_c!r})"
+                                )
+                        if rv_c != dv_c:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷({tname})↔상세 {fld} 불일치 code={r_cd} "
+                                f"(tab={rv_c!r} != detail={dv_c!r})"
+                            )
 
     # Codex 6.3 R8/R9/R10/R11 P0-B, P1-B & P1-2: Fail-closed closing & intraday-consistency verification!
     # Strictly require exact bool for is_intraday_snapshot, reject contradictions with quotes_updated_at OR post-15:35 DB observations,
@@ -550,6 +580,9 @@ def _promote_release(
         "checksums": checksums,
         "shard_checksums": shard_checksums,
     }
+    # Codex 6.3 R15 P0-1: Mark stage_dir as .uncommitted BEFORE writing release.json so ?r=run<N>_... CANNOT serve it until Phase 2 commits!
+    uncommitted_marker = stage_dir / ".uncommitted"
+    uncommitted_marker.write_text(f"{run_id}\n", encoding="utf-8")
     (stage_dir / "release.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # External active pointer lives OUTSIDE latest_dir so concurrent GETs never see latest_dir missing during rename!
@@ -667,7 +700,27 @@ def _promote_release(
         "promoted_at": manifest["promoted_at"],
         "analyzed_count": analyzed_cnt,
     }
-    (stage_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def _quarantine_failed_stage() -> None:
+        """Codex 6.3 R15 P0-1: Strip release.json/current.json and move rolled-back stage_dir out of releases/."""
+        for mfn in ("release.json", "current.json"):
+            mp = stage_dir / mfn
+            if mp.exists():
+                try:
+                    mp.unlink()
+                except OSError:
+                    pass
+        try:
+            releases_root = (parent / "releases").resolve()
+            if stage_dir.exists() and stage_dir.resolve().parent == releases_root:
+                failed_root = parent / ".failed_releases"
+                failed_root.mkdir(parents=True, exist_ok=True)
+                q_dst = failed_root / f"{stage_dir.name}_{int(time.time() * 1000)}"
+                if q_dst.exists():
+                    shutil.rmtree(q_dst, ignore_errors=True)
+                _rename_retry(stage_dir, q_dst)
+        except Exception:
+            pass
 
     # Phase 1 (DB Staging — ZERO live mutation): ALWAYS read verified snap_tabs from staged snapshot.json (P1-3 single source of truth!)
     has_tabs = bool(isinstance(snap_tabs, dict) and ("top30" in snap_tabs or "top100" in snap_tabs))
@@ -676,7 +729,11 @@ def _promote_release(
             "top30": list(snap_tabs.get("top30", [])),
             "top100": list(snap_tabs.get("top100", [])),
         }
-        db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
+        try:
+            db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
+        except Exception:
+            _quarantine_failed_stage()
+            raise
 
     tmp_ptr = parent / f".current_release_{run_id}.tmp"
     rollback_tmp = parent / f".{latest_dir.name}_rollback_{run_id}"
@@ -698,8 +755,14 @@ def _promote_release(
     had_prev = latest_dir.exists()
     try:
         shutil.copytree(stage_dir, mirror_dir)
-        # Codex 6.3 R14 P0-1: Explicitly mark swap window so concurrent Flask requests NEVER misclassify
-        # temporary latest/ absence as a fresh empty checkout or fall back to unpromoted SQLite!
+        # Mirror gets clean current.json without .uncommitted; stage_dir keeps .uncommitted until Phase 2 pointer commit!
+        mir_uncomm = mirror_dir / ".uncommitted"
+        if mir_uncomm.exists():
+            mir_uncomm.unlink()
+        (mirror_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        # Codex 6.3 R14/R15 P0-1: Explicitly mark swap window BEFORE 1st rename so BOTH latest-absent AND
+        # post-2nd-rename-pre-pointer states block uncommitted reads/freezes!
         promote_marker.write_text(
             json.dumps({"run_id": run_id, "as_of_date": as_of_date, "release_dir": stage_dir.name}, ensure_ascii=False) + "\n",
             encoding="utf-8",
@@ -719,10 +782,11 @@ def _promote_release(
                     pass
             if has_tabs:
                 db.delete_staged_release_rankings(run_id, db_path=db_path)
+            _quarantine_failed_stage()
             raise
 
         # Phase 2 (SINGLE ATOMIC COMMIT POINT): flip external active pointer first!
-        # If this replace fails, rollback BOTH latest_dir AND staged ranking_versions — live daily_rankings is untouched!
+        # If this replace fails, rollback BOTH latest_dir, staged ranking_versions, AND quarantine stage_dir!
         try:
             tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             tmp_ptr.replace(ext_pointer_path)
@@ -736,7 +800,16 @@ def _promote_release(
                     pass
             if has_tabs:
                 db.delete_staged_release_rankings(run_id, db_path=db_path)
+            _quarantine_failed_stage()
             raise
+
+        # Committed! Now finalize stage_dir metadata (write current.json and clear .uncommitted marker)
+        (stage_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if uncommitted_marker.exists():
+            try:
+                uncommitted_marker.unlink()
+            except OSError:
+                pass
 
         # Phase 3 (Materialize committed run_id rankings into daily_rankings & active_releases in ONE transaction).
         # Even if a crash happened between Phase 2 and Phase 3, db.reconcile_active_release() converges
