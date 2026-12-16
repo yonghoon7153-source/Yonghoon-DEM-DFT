@@ -2926,6 +2926,13 @@ class TestR3V2Launch(unittest.TestCase):
                 envc = dict(env, S3R3_CODE_DIR=str(code))
                 self.assertEqual(_rsh(envc, "rerun", "--arm", r9, *rgo).returncode, 2)
                 self.assertEqual(fake.calls(), 0)
+                # a shipped file only the runner's pins cover (the driver's --check and code pin do not read the replay
+                # references) - mutation round 4: the geometry tamper above is also caught by the driver --check
+                g.write_bytes(g.read_bytes()[:-1])
+                ref = code / drv.REPLAY_REFS["R7"][0]
+                ref.write_bytes(ref.read_bytes() + b" ")
+                self.assertEqual(_rsh(envc, "rerun", "--arm", r9, *rgo).returncode, 2)
+                self.assertEqual(fake.calls(), 0)
             with self.subTest("rerun allowed after the checks pass"):
                 p = _rsh(env, "rerun", "--arm", r9, *rgo)
                 self.assertEqual(p.returncode, 0, p.stdout[-600:])
@@ -3396,6 +3403,9 @@ class TestR3V2Forms(unittest.TestCase):
 
         with self.subTest("pins in interleaved blocks"):
             fin = drv.resolve_arm([res(drv.CLASS_TECH_RESOURCE, 1, "P"), res(T, 2, "Q"), res(drv.CLASS_OK, 3, "P")])
+            self.assertEqual(fin["class"], T)
+            # mutation round 4: back to a pin whose block closed TECH-tool (only the interleave rule sees this one)
+            fin = drv.resolve_arm([res(T, 1, "P"), res(T, 2, "Q"), res(drv.CLASS_OK, 3, "P")])
             self.assertEqual(fin["class"], T)
         with self.subTest("an older pin its receipt does not prove"):
             a1 = _v2_att(drv, "R1", 1)

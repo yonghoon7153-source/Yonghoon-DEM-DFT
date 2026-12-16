@@ -8,9 +8,11 @@ that are meant to catch it.  killed = those tests fail; survived = they still pa
     python3 docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py --dest <folder> --only M01,M02
 
 The repository itself is never modified: the scratch copy is made first, every mutation is applied to the copy and
-restored byte for byte afterwards (the runner and block too, since the block maker refreshes them).  After a driver or
-runner mutation the copy's block maker is re-run so the runner pins match the mutated driver - then the runner tests
-fail only for the mutated logic, not for a stale pin.  Results are printed as JSON with repository-relative paths only.
+restored byte for byte afterwards (the runner and block too, since the block maker refreshes them).  After a driver,
+runner or block-maker mutation the copy's block maker is re-run so the runner pins match the mutated driver - then the
+runner tests fail only for the mutated logic, not for a stale pin.  Results are printed as JSON with repository-relative
+paths only.  Round 4 (tool v2): a mutation may hold several replacements in one file (old / new = tuples), and the
+block maker itself can be mutated (restored like the driver).
 """
 from __future__ import annotations
 
@@ -176,6 +178,181 @@ MUTATIONS: list[tuple[str, str, str, str, tuple[str, ...], str]] = [
      ("test_44_status_self_241_and_no_gate_values",), "runner status: accounting state read from the cut (non-parsable) column"),
 ]
 
+# ---------------------------------------------------------------------------
+# Round 4 (tool v2, COAT3B0R3-TOOL-RECHECK-1216): the old 49 above adapted to the v2 text where the code moved
+# (M09 · M19 · M21 · M23 · R01 · R04 · R09 replaced below), Codex's S9 mutant, agy N01-N07, and one or more
+# mutations per R3T item (V..) and per v2 surface check (W..).  A tuple old / new = several replacements in one file.
+# No listed test integrates the s404 seed; the --run guards are seen through stand-in-core tests only.
+# ---------------------------------------------------------------------------
+_V2_REPLACED = {
+    "M09": (DRV, "        except MemoryError:\n            self.memory_errors += 1\n            self._extra_failed(which, step, \"MemoryError\")\n            return None",
+            "        except MemoryError:\n            self.internal_errors += 1\n            self._extra_failed(which, step, \"MemoryError\")\n            return None"),
+    "M19": (DRV, '    rec["derived_from_nonfinite"] = postloop_derived(', '    rec["derived_from_nonfinite"] = False and postloop_derived('),
+    "M21": (DRV, "            if _jdump(k1) == _jdump(k2):\n                gate = a1.get(\"fail_gate\") or identity_gate(a1.get(\"identity\"))",
+            "            if False:\n                gate = a1.get(\"fail_gate\") or identity_gate(a1.get(\"identity\"))"),
+    "M23": (DRV, "    allowed = bool(counts and worst <= 1 and not missing)", "    allowed = bool(counts and worst <= 2 and not missing)"),
+    "R01": (RUN, '    if [ -n "$acc" ] && known_state "$acc"; then', "    if false; then"),
+    "R04": (RUN, '    if [ -f "$RUN/rerun_${arm}_attempt_${att}.jobid" ]; then', "    if false; then"),
+    "R09": (RUN, '        sacct -n -X -P -j "$jid" -o State > "$RUN/.s3r3_sacct_out" 2>/dev/null',
+            '        sacct -n -X -j "$jid" -o State > "$RUN/.s3r3_sacct_out" 2>/dev/null'),
+}
+MUTATIONS = [(mid, *_V2_REPLACED[mid], tests, what) if mid in _V2_REPLACED else (mid, rel, old, new, tests, what)
+             for mid, rel, old, new, tests, what in MUTATIONS]
+
+T53, T54, T55, T56 = ("test_53_derived_exemption_scoped_to_window_phase_and_path",), ("test_54_counters_and_row_cap_range_checked",), \
+    ("test_55_observer_frame_and_extra_call_errors",), ("test_56_postloop_cause_matches_failing_disk",)
+T57, T58, T59 = ("test_57_run_record_checked_with_and_without_receipt",), ("test_58_repeat_fail_needs_complete_evidence",), \
+    ("test_59_attempt_pin_env_sequence_suite_level",)
+T60, T61, T62 = ("test_60_start_binds_probe_to_current_launch",), ("test_61_accounting_failure_not_recorded",), \
+    ("test_62_bundle_roundtrip_keeps_class_and_exposure",)
+T64, T65, T66, T67, T68 = ("test_64_missing_required_keys_are_tech_tool",), ("test_65_early_exit_and_det_fail_gate_report",), \
+    ("test_66_locked_core_list_independent",), ("test_67_deploy_return_repo_roundtrip",), ("test_68_gate_fail_paths_and_s9_pairs",)
+T69, T70 = ("test_69_environment_change_runner_and_plan",), ("test_70_record_forms_pins_and_cli_guards",)
+
+MUTATIONS += [
+    # Codex (T202) S9 mutant and agy P2-06 N01-N07, on the v2 text
+    ("S9", DRV, 'elif not p["pass"]:\n                ok = False', 'elif not p["pass"] and seed != 202:\n                ok = False', T68,
+     "S9: the s202 pair dropped from the seed-contrast AND (Codex mutant.py)"),
+    ("N01", DRV, "S10_GA_FRAC = 0.05 / 1.5", "S10_GA_FRAC = 0.0333", T68, "S10 ga 0.05/1.5 truncated to 0.0333"),
+    ("N02", DRV, '            if rp.get("tech_class") == CLASS_TECH_TOOL:\n                per_arm[aid]["class"] = CLASS_TECH_TOOL',
+     '            if False and rp.get("tech_class") == CLASS_TECH_TOOL:\n                per_arm[aid]["class"] = CLASS_TECH_TOOL', T68,
+     "replay TECH_CHECK mismatch no longer promotes the arm inside the suite"),
+    ("N03", DRV, '            neg_ok = bool(na == 0 and ns + ne == 7 and _fin(bth.get("eps")) == 0.0\n                          and all(_fin(x) == 0.0 for x in tail))',
+     "            neg_ok = True", T68, "NEG condition fixed to true"),
+    ("N04", DRV, '            elif npin < 1:\n                fail.append("NONZERO_PINCH:n_pinched_dwell_end")',
+     '            elif False and npin < 1:\n                fail.append("NONZERO_PINCH:n_pinched_dwell_end")', T68, "n_pinched_dwell_end < 1 FAIL off"),
+    ("N05", DRV, '            if _is_num(ip) and float(ip) < 0.0:\n                fail.append("NONZERO_PINCH:I_pinch_negative")',
+     '            if False and _is_num(ip) and float(ip) < 0.0:\n                fail.append("NONZERO_PINCH:I_pinch_negative")', T68, "negative I_pinch FAIL off"),
+    ("N06", DRV, '                    fail.append(f"R2:{_norm_code(e)}")\n                    fail_gates.append("L")\n                    l_ok = False\n                else:\n                    tool.append(f"R2:{_norm_code(e)}")\n            elif cls == _FAIL_L:',
+     '                    pass\n                else:\n                    tool.append(f"R2:{_norm_code(e)}")\n            elif cls == _FAIL_L:', T64,
+     "finite min_j_bn / min_am_jn_node L FAIL off"),
+    ("N07", RUN, '    verify_code_pins || { echo "STOP code pins"; return 2; }\n    slurm_checks 1 1 ||',
+     '    true || { echo "STOP code pins"; return 2; }\n    slurm_checks 1 1 ||', T60, "rerun: code pins not verified"),
+    # R3T items
+    ("V01", DRV, 'and (_int(r.get("phase_step")) or 0) >= w_start for r in step_nf)', "and True for r in step_nf)", T53,
+     "P101: DWELL impulse NaN derives P_dwell outside the second-half window"),
+    ("V02", DRV, "            if any(_path_hits(f, nfp) for f in fields):", "            if any(_path_hits(_top(f), nfp) for f in fields):", T53,
+     "P101: r2 codes excused by any non-finite value under the same top-level key"),
+    ("V03", DRV, 'return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=scope["inf_phases"],',
+     'return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=({str(p[0]) for p in phases} if scope["any"] else set()),',
+     T53, "P101: a step NaN in one phase switches off every phase's row totals"),
+    ("V04", DRV, ('            if not _load_value_ok(core, lo, q, nf_top, obs_nf, early):\n                tool.append(f"LOAD_FIELD_INVALID:{q}")',
+                  '        if q not in core:\n            tool.append(f"CORE_KEY_MISSING:{q}")\n        elif core.get(q) is not None and not _is_num(core.get(q)):\n            tool.append(f"LOAD_FIELD_TYPE:{q}")'),
+     ('            if False:\n                tool.append(f"LOAD_FIELD_INVALID:{q}")',
+      '        if False:\n            tool.append(f"CORE_KEY_MISSING:{q}")\n        elif False:\n            tool.append(f"LOAD_FIELD_TYPE:{q}")'),
+     T53, "P101: a PINCH NaN excuses a missing / string / bool load cell (both load-cell checks off)"),
+    ("V05", DRV, '    n = _counter(o.get("n_viol_b"), calls)', '    n = _counter(o.get("n_viol_b"))', T54, "P102: n_viol_b above the call count accepted"),
+    ("V06", DRV, ('        me = _counter(obs.get("memory_errors"), err_cap)', "    if me is None or ie is None:\n        return False, []"),
+     ('        me = _int(obs.get("memory_errors"))', "    if me is None or ie is None:\n        me, ie = 0, 0"), T54,
+     "P102: negative memory_errors read as a TECH-resource count (both layers: the counter check and the extra-failure "
+     "check's counter guard - round 4 showed the second layer alone still caught it)"),
+    ("V07", DRV, '            probs.append("ROW_DROPPED_IMPOSSIBLE")', "            pass", T54, "P102: impossible row drop accepted"),
+    ("V08", DRV, '            probs.append("ROW_MAX_POSITION_MISSING")', "            pass", T54, "P102: positive phase without its maximum position accepted"),
+    ("V09", DRV, '            self.memory_errors += 1\n            self.ke_status = "READ_ERROR:MemoryError"', '            self.ke_status = "READ_ERROR:MemoryError"', T55,
+     "P103: frame-read MemoryError not counted"),
+    ("V10", DRV, 'or "sum_pos_blade_observed" in obs_nf or (xf_ok and xf):', 'or "sum_pos_blade_observed" in obs_nf or False:', T55,
+     "P103: an extra-call failure does not derive the observer total"),
+    ("V11", DRV, '            return any(x.get("field") in _PINCH_PER_DISK_ARGS and _int(x.get("index")) == d for x in nfl)',
+     '            return any(x.get("field") in _PINCH_PER_DISK_ARGS for x in nfl)', T56, "P104: a non-finite value at another disk read as the cause"),
+    ("V12", DRV, "        if check_identity:\n            tool.extend(run_record_problems(rr, arm_id=spec_arm_id, folder_attempt=folder_attempt))\n        ident = None",
+     "        ident = None", T57, "P105: run record without a receipt not checked"),
+    ("V13", DRV, '        if receipt.get("input_pin") != pin:\n            tool.append("INPUT_PIN_NOT_THE_FILES_PIN")',
+     '        if False:\n            tool.append("INPUT_PIN_NOT_THE_FILES_PIN")', T57, "P105: input pin not tied to the receipt's file hashes"),
+    ("V14", DRV, '        p.append("RUN_RECORD_RECEIPT_ENV_KEY")', "        pass", T57, "P105: run record key may differ from the receipt key"),
+    ("V15", DRV, '        if identity_complete(a1.get("identity")) and _key_complete(k1) and _key_complete(k2):', "        if True:", T58,
+     "P106: a repeat FAIL without complete evidence"),
+    ("V16", DRV, "            ident = run_record_identity(rr)", "            ident = None", T58,
+     "P106: identical complete core exceptions without receipts never FAIL"),
+    ("V17", DRV, '            tool.append("EXCEPTION_DERIVED_FLAG_NOT_REPRODUCED")', "            pass", T58,
+     "P106: the stored post-loop derivation flag is trusted without its records"),
+    ("V18", DRV, '        return _as_tool(atts[-1], "ATTEMPT_SEQUENCE_INVALID", **base)', "        pass", T59, "P107: attempt numbers with a gap accepted"),
+    ("V19", DRV, '        if r.get("class") == CLASS_FAIL:\n            newer = ', '        if False:\n            newer = ', T59,
+     "P107: an older pin's FAIL no longer stands over a new pin"),
+    ("V20", DRV, "                fin = _resolve_env_change(res)", "                fin = resolve_arm(res)", T59,
+     "P107: the approved nine-arm environment change is not judged by the new runs"),
+    ("V21", DRV, '            per_arm[aid] = _as_tool(per_arm[aid], "SOFTWARE_KEY_DIFFERS_FROM_SUITE", tag=per_arm[aid].get("tag"))',
+     "            pass", T59, "P107: a lone arm in another software environment accepted"),
+    ("V22", DRV, '    if probs:\n        print(f"STOP attempt refused before any work', '    if False:\n        print(f"STOP attempt refused before any work', T70,
+     "P107: --run attempt number not checked (seen through the stand-in-core test only)"),
+    ("V23", DRV, "    nxt = (max(nums) + 1) if nums else None", "    nxt = 2 if nums else None", T59, "P107: next attempt number not the folder max + 1"),
+    ("V24", DRV, '    if type(d.get("probe_seed")) is not int or d.get("probe_seed") != PROBE_SEED:\n        return "FAIL"', "    pass", T60,
+     "P108: a probe record of another seed accepted"),
+    ("V25", DRV, "            mem = float(slurm_mem_gb) if slurm_mem_gb is not None else float(st_m)", "            mem = float(st_m)", T60,
+     "P108: the launch's job memory not used"),
+    ("V26", RUN, '    slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }',
+     '    true || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }', T60, "P108: rerun skips the queue checks"),
+    ("V27", RUN, '    if [ "$acc_rc" -ne 0 ]; then', "    if false; then", T61, "P109: a failed accounting query is recorded"),
+    ("V28", RUN, '    if [ "${acc_n:-0}" -gt 1 ]; then', "    if false; then", T61, "P109: an ambiguous accounting answer is recorded"),
+    ("V29", DRV, '                acc[parts[0]] = parts[1] if prev in (None, parts[1]) else "CONFLICT"', "                acc[parts[0]] = parts[1]", T61,
+     "P109: conflicting accounting lines resolved by the last one"),
+    ("V30", DRV, '    errs.extend(f"summary_extra_field:{k}" for k in sorted(set(summary) - set(ev) - set(SUMMARY_RUN_FIELDS)))',
+     "    errs.extend([])", T62, "P110: extra summary fields accepted"),
+    ("V31", DRV, '            if not back["pass"]:\n                return 2, "STOP bundle restore check failed',
+     '            if False:\n                return 2, "STOP bundle restore check failed', T62, "P110: bundle not re-evaluated after packing"),
+    ("V32", DRV, "                if fields and all(f in core and _fin(core.get(f)) is not None for f in fields):",
+     "                if all(_fin(core.get(f)) is not None for f in fields if f in core):", T64, "P112: missing key read as an L FAIL"),
+    ("V33", DRV, "        if cause is not None:\n            not_computable[tag] = cause", "        if False:\n            not_computable[tag] = cause", T65,
+     "P113: confirmed-cause cells reported as MISSING / TECH-tool"),
+    ("V34", DRV, "                a_neg = None if cause is not None else", "                a_neg = False if cause is not None else", T65,
+     "P113: an early-exit NEG arm counted as a NEG FAIL"),
+    ("V35", DRV, '    if l_c_ok["all"] is None:', "    if False:", T65, "P113: S7 of an emptied arm read as a computable false"),
+    ("V36", MK, "    pins.update({rel: sha for rel, sha in drv.REPLAY_REFS.values()})", "    pass", T67,
+     "P201: replay references not shipped with the code"),
+    ("V37", DRV, '    "scripts/suyoung_u6b_dev.py",\n', "", T66, "P203: the locked-core list loses one frozen module"),
+    ("V38", DRV, '            if not atts or not isinstance(atts[-1].get("receipt"), dict) \\',
+     '            if not atts or not all(isinstance(a.get("receipt"), dict) for a in atts) \\', T62,
+     "P204: an earlier TECH stop without a receipt blocks the complete bundle"),
+    ("V39", DRV, '        derived.add("e_scale_matches_ledger")   # v2 (R3T-P205)', "        pass   # v2 (R3T-P205)", T55,
+     "P205: a 0-step stop's unread e_scale is a TECH-tool"),
+    ("V40", RUN, '"$PY" -I "$DRIVER" --rerun-check', '"$PY" "$DRIVER" --rerun-check', T60, "P302: the runner calls the driver without -I"),
+    ("V41", RUN, '    local jid="${1%%;*}"', '    local jid="$1"', T60, "P302: the multi-cluster job id kept whole"),
+    ("V42", MK, "    if _DRIVER_NOT_ISOLATED.search(text):", "    if False:", T70, "P302: generator lint misses a driver call without -I"),
+    # v2 surface checks
+    ("W01", DRV, '        if ev.get("verdict") != VERDICT_TECH:\n            errs.append("SUITE_NOT_TECH")', "        pass", T69,
+     "environment change allowed after a PASS / HOLD verdict"),
+    ("W02", DRV, "    if len(k1) != 1 or not software_key_complete(cur) or cur in k1:", "    if False:", T69,
+     "environment change allowed without a software key change"),
+    ("W03", RUN, '    if [ "$go_flag" -ne 1 ] || [ "$dft_flag" -ne 1 ] || [ "$env_flag" -ne 1 ]; then',
+     '    if [ "$go_flag" -ne 1 ] || [ "$dft_flag" -ne 1 ]; then', T69, "rerun-env without --confirm-env-change"),
+    ("W04", RUN, '    if [ -f "$RUN/rerun_env.jobid" ]; then', "    if false; then", T69, "rerun-env more than once"),
+    ("W05", DRV, "    if a1.get(\"class\") == CLASS_FAIL:\n        return _with(a1, next_action=None, env_change_note=",
+     "    if False:\n        return _with(a1, next_action=None, env_change_note=", T69, "a first-run FAIL overwritten by the environment change"),
+    ("W06", DRV, '    if len(pins) != 1 or not all(_is_hex64(p) for p in pins):\n        errs.append("PINS_DIFFER")', "    pass", T69,
+     "environment change across pins accepted"),
+    ("W07", DRV, '        if not software_key_complete(k2) or k1 == k2:\n            errs.append("NEW_SOFTWARE_KEY_NOT_COMPLETE_OR_UNCHANGED")',
+     "        pass", T69, "environment change with the same software key accepted"),
+    ("W08", DRV, '        tool.append("CODE_FILES")', "        pass", T70, "receipt file list not checked"),
+    ("W09", DRV, '        tool.append("ENV_KEY")', "        pass", T70, "receipt key not tied to its own environment record"),
+    ("W10", DRV, '        tool.append("NONFINITE_DROPPED_INVALID")', "        pass", T70, "negative dropped-record counter accepted"),
+    ("W11", DRV, '        tool.append("NONFINITE_RECORD_INVALID")', "        pass", T70, "non-finite record form not checked"),
+    ("W12", DRV, '            tool.append("EXTRA_CALL_FAILURES_INVALID")', "            pass", T70, "extra-call failure records not checked"),
+    ("W13", DRV, "        err_cap = (extra_calls + calls + 2) if (calls is not None and extra_calls is not None) else None",
+     "        err_cap = None", T70, "observer error counters without the call bound"),
+    ("W14", DRV, '            tool.append(f"LOAD_OBSERVED_TYPE:{q}")', "            pass", T70, "observed load type not checked"),
+    ("W15", DRV, '        p.append("RUN_RECORD_KEYS")', "        pass", T70, "run record key set not checked"),
+    ("W16", DRV, '        p.append("RUN_RECORD_JOB_ID")', "        pass", T70, "run record job id form not checked"),
+    ("W17", DRV, '        p.append("RUN_RECORD_ENV_CHANGE_REASON")', "        pass", T70, "run record reason form not checked"),
+    ("W18", DRV, '                tool.append("EXCEPTION_DERIVATION_UNSUPPORTED")', "                pass", T70,
+     "a post-loop derivation claim trusted without a receipt"),
+    ("W19", DRV, '        return _as_tool(atts[-1], "PIN_SEQUENCE_INTERLEAVED", **base)', "        pass", T70, "interleaved pin blocks accepted"),
+    ("W20", DRV, '            return _as_tool(atts[-1], "OLDER_PIN_NOT_VERIFIED", **base)', "            pass", T70,
+     "an older pin its receipt does not prove opens a new pin"),
+    ("W21", DRV, '            return _as_tool(atts[-1], "NEW_PIN_WITHOUT_TECH_TOOL", **base)', "            pass", T70,
+     "a new pin after a non-TECH-tool block accepted"),
+    ("W22", DRV, '              and bool(last_res) and last_res[-1].get("pin_verified") is True)', "              and True)", T57,
+     "the first run in a new pin allowed after an unproven older pin"),
+    ("W23", DRV, '            if per_arm[aid].get("class") == CLASS_FAIL:\n                per_arm[aid]["env_note"]',
+     '            if False:\n                per_arm[aid]["env_note"]', T70, "a lone FAIL in another software environment turned into TECH"),
+    ("W24", DRV, "                if _att_pin(ent) not in (last_pin, None):\n                    continue",
+     "                if False:\n                    continue", T70, "--verify-out checks an older pin's history"),
+    ("W25", DRV, '            errs.append(f"unexpected_folder:{name}")', "            pass", T70, "--verify-out accepts an unregistered folder"),
+    ("W26", DRV, '        if workers is not None and int(workers) != st_w:\n            return "FAIL"', "        pass", T70,
+     "probe record not bound to the caller's workers"),
+    ("W27", DRV, '        errs.append("locked_core_list")', "        pass", T70, "--check accepts a changed locked-core list"),
+    ("W28", RUN, '    if [ -n "$acc" ] && known_state "$acc"; then', '    if [ -n "$acc" ]; then', T70, "an unknown accounting state recorded"),
+    ("W29", RUN, "{ ok = ($0 ~ /^[0-9]+$/ && length($0) <= 12) }", "{ ok = 1 }", T70, "a non-numeric sbatch answer kept as the job id"),
+]
+
 
 def _copy_tree(dest: Path) -> None:
     for rel in COPY_TREES:
@@ -253,19 +430,22 @@ def main(argv: list[str] | None = None) -> int:
     if rc0 != 0:
         print("STOP baseline tests fail in the scratch copy")
         return 2
-    saved = {rel: (dest / rel).read_bytes() for rel in (DRV, RUN, BLK)}
+    saved = {rel: (dest / rel).read_bytes() for rel in (DRV, RUN, BLK, MK)}
     results = []
     for mid, rel, old, new, tests, what in muts:
         p = dest / rel
         src = p.read_text(encoding="utf-8")
-        n = src.count(old)
-        if n != 1:
-            results.append({"id": mid, "file": rel, "what": what, "result": f"NOT_APPLIED_COUNT_{n}"})
+        pairs = list(zip(old, new)) if isinstance(old, tuple) else [(old, new)]
+        counts = [src.count(o) for o, _n in pairs]
+        if any(n != 1 for n in counts):
+            results.append({"id": mid, "file": rel, "what": what, "result": "NOT_APPLIED_COUNT_" + "_".join(map(str, counts))})
             print(json.dumps(results[-1], ensure_ascii=False), flush=True)
             continue
-        p.write_text(src.replace(old, new), encoding="utf-8")
+        for o, n_ in pairs:
+            src = src.replace(o, n_)
+        p.write_text(src, encoding="utf-8")
         _clear_pyc(dest)
-        mk_rc = _maker(dest) if rel in (DRV, RUN) else None
+        mk_rc = _maker(dest) if rel in (DRV, RUN, MK) else None
         rc, secs, tail = _run_tests(dest, tests, a.timeout)
         for r, raw in saved.items():
             (dest / r).write_bytes(raw)
