@@ -49,6 +49,12 @@ text (not only the transport rows), the same rule for Decimal / int / Fraction v
 binding, an output path without a file name, a stdout pipe closed by its reader (block-buffered stdout), a Python 3.14
 argparse that asks a closed console about colour (imitated on any Python), the detail-record text of a Decimal and the
 12c recompute's window rule name.  No earlier test or fixture is changed.
+Honest record: after the tool fix a mutation run (each new check switched off once, 25 mutations) left 2 without a test
+of their own; sub-cases marked "mutation-test addition" were added then (a Decimal beyond the float64 range given to the
+API, argparse help text left in the stdout buffer of a pipe whose reader has gone).  One same-class sub-case was added
+after the tests-first commit too (test_57: stdout and stderr on one pipe whose reader has gone, exit status 2), and one
+regression sub-case (test_56: a gate field holding a list or dict kept its required_field code - re-running Codex's
+W1H-FIX-RECHECK-1215 verify.py on the first v0.5 draft found the stored-digit rule reading non-numbers).
 """
 from __future__ import annotations
 
@@ -2806,6 +2812,8 @@ class TestV05RawNumbers(unittest.TestCase):
              ("raw_number_not_float64",), _within_tol),
             (("tau2_geom16", "c1r_roll", "tol"), Decimal("NaN"), ("raw_number_nonfinite",), None),
             (("trace", 2, "z_lid_um"), Decimal("10.5714285714285710000001"), ("raw_number_not_float64",), None),
+            # mutation-test addition (v0.5 mutation run): a Decimal beyond the float64 range (float() reads inf)
+            (("ke_am_over_wext_target",), Decimal("1E+400"), ("raw_number_out_of_range",), None),
         ):
             sink: dict = {}
             res = ev(path, val, edit, sink)
@@ -2814,6 +2822,13 @@ class TestV05RawNumbers(unittest.TestCase):
                 self.assertIn("s101_14c:" + c, res["tech_reasons"], (path, val))
             _no_number_from(self, sink, "s101", (path, val))
             _scan_public(self, w1h, res, where=f"api:{path}")
+        # regression addition (v0.5, found by re-running Codex's W1H-FIX-RECHECK-1215 verify.py on the first v0.5 draft):
+        # a gate-field value that is not a number at all stays with the required-field check (code required_field:<k>),
+        # the stored-digit rule reads numbers only
+        for val in (None, True, "0.1", float("nan"), float("inf"), [], {}):
+            res = ev(("ke_am_over_wext_target",), val)
+            _assert_tech(self, res, "required_field:ke_am_over_wext_target")
+            self.assertFalse(any("raw_" in t for t in res["tech_reasons"]), (val, res["tech_reasons"]))
         go, mech_hold = ("GO", "GO"), ("SCIENTIFIC_HOLD", "GO")
         for path, val, want, edit in (
             (("ke_am_over_wext_target",), Decimal("0.000249"), go, None),
@@ -2888,10 +2903,13 @@ class TestV05OutputsParserRecords(unittest.TestCase):
                     self.assertEqual(sorted(p.name for p in root.iterdir()), before, where)   # nothing written
             # the reader of stdout has gone before the console line (block-buffered stdout, and unbuffered as control)
             env = {k: v for k, v in os.environ.items() if k != "PYTHONUNBUFFERED"}
-            for label, argv2, extra in (
-                ("check", ["--check-w1h"], {}),
-                ("check_unbuffered", ["--check-w1h"], {"PYTHONUNBUFFERED": "1"}),
-                ("eval", ["EVAL_W1H", *eval_args, "--run-id", TEST_RUN_ID, "--out", "pipe_eval.json"], {}),
+            for label, argv2, extra, step in (
+                ("check", ["--check-w1h"], {}, "CHECK_W1H"),
+                ("check_unbuffered", ["--check-w1h"], {"PYTHONUNBUFFERED": "1"}, "CHECK_W1H"),
+                ("eval", ["EVAL_W1H", *eval_args, "--run-id", TEST_RUN_ID, "--out", "pipe_eval.json"], {}, "EVAL_W1H"),
+                # mutation-test addition (v0.5 mutation run): no command - argparse's help text stays in the buffer
+                # (argparse swallows the write error), so only main()'s last flush can report it
+                ("help", [], {}, "CLI"),
             ):
                 rd, wr = os.pipe()
                 os.close(rd)
@@ -2906,10 +2924,19 @@ class TestV05OutputsParserRecords(unittest.TestCase):
                 self.assertNotIn("Traceback", err, label)
                 obj = json.loads(err)
                 self.assertEqual((obj["step"], obj["status"], obj["reason_codes"]),
-                                 ("EVAL_W1H" if label == "eval" else "CHECK_W1H", "OUTPUT_WRITE_FAILED",
-                                  ["output_write_failed:BrokenPipeError"]), label)
+                                 (step, "OUTPUT_WRITE_FAILED", ["output_write_failed:BrokenPipeError"]), label)
             ev = json.loads((root / "pipe_eval.json").read_text(encoding="utf-8"))   # records first, then the console
             self.assertEqual(ev["mechanical_verdict"], "TECH_ERROR")
+            # same-class addition (v0.5, after the tests-first commit): stdout and stderr on one pipe whose reader has
+            # gone (2>&1) - nothing can be reported, and the exit status stays 2 (v0.4 and the first v0.5 draft: 120)
+            rd, wr = os.pipe()
+            os.close(rd)
+            try:
+                r = subprocess.run([sys.executable, "-B", str(tool), "--check-w1h"], cwd=root, stdout=wr, stderr=wr,
+                                   env=env, check=False)
+            finally:
+                os.close(wr)
+            self.assertEqual(r.returncode, 2)
             # an input path without a name: a missing input (the refusal-beside check made a path from its name)
             argv = ["EVAL_W1H", *eval_args, "--run-id", TEST_RUN_ID, "--out", str(root / "noname_eval.json")]
             argv[argv.index("--h1-t16") + 1] = "."

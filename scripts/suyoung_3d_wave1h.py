@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suyoung 3D Wave 1H tooling (v0.4): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
+"""Suyoung 3D Wave 1H tooling (v0.5): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
 
 Registration draft: docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
 
@@ -71,6 +71,29 @@ TECH_ERROR or output form only):
   - G3 an adopted tool set given to the API must name the running tool file's sha256, as the manifest check does for
     the CLI (agy W1HFX2-P2-01)
   - G4 the 14c t16 w1h_window record must name the registered window rule (agy W1HFX2-P3-01)
+
+v0.5 (after launch, before any 14c result; two-window narrow recheck W1H-V04-RECHECK-1216, registration section 8-A
+A-8): thresholds, the tau2_geom16 definition, the verdict table and the priority are still unchanged.  Added (all
+TECH_ERROR or output form only):
+  - FIX-1 every number of every JSON input is read from its source text before any float: it must be the shortest
+    float64 text of the float it becomes (trailing zeros and exponent spellings are the same value) - a non-zero token
+    that becomes +-0.0 = raw_number_underflow, a value beyond float64 = raw_number_out_of_range, any other difference
+    (an integer float64 cannot hold included) = raw_number_not_float64 - and the nine registered gate fields the locked
+    producer rounds (WAVE1H_GATE_STORAGE_DIGITS: Phi and pressures 5, f_AM 4, KE 6, W_ext 8) carry at most those digits
+    (raw_storage_off_precision:<field>); the transport rows keep the v0.4 rule.  CLI: a failing file is refused (no
+    number made from it).  API: Decimal / int values take the same rule, a Fraction is raw_number_type, a float is read
+    by its shortest repr for the stored digits; a failing record pair goes no further, and the 12c binding reads its two
+    t16 the same way (Codex H4-P101, agy W1HV04-P2-01)
+  - FIX-2 an output path without a file name ('.', '/', '', '..') is refused before any path is made from it
+    (output_write_failed:output_path_without_name, rc 2, nothing written); after a failed console write every stream
+    that failed (stdout; stderr too when it shares a broken pipe) is pointed at the null device, so the interpreter's
+    final flush cannot fail again (rc 2, not 120); an input path without a name is a missing input (Codex H4-P201, agy
+    W1HV04-P2-02)
+  - FIX-3 the argument parsers are built with colour off where argparse has the switch (Python 3.14 asks the console
+    about colour whenever it builds a help formatter), and a failure while the parser is built or reads the arguments
+    ends in the fixed-code record too (agy W1HV04-P2-03)
+  - FIX-4 the detail record writes a Decimal as its own text (agy W1HV04-P3-01); a 12c recompute that carries a
+    w1h_window record must name the registered rule (agy W1HV04-P3-02)
 """
 from __future__ import annotations
 
@@ -79,8 +102,10 @@ import copy
 from decimal import Decimal
 from fractions import Fraction
 import hashlib
+import inspect
 import json
 import math
+import numbers
 import os
 from pathlib import Path, PurePosixPath
 import platform
@@ -107,8 +132,8 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 
 WAVE1H_LABEL = "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014"
-WAVE1H_TOOL_VERSION = "v0.4"
-WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_4"
+WAVE1H_TOOL_VERSION = "v0.5"
+WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_5"
 WAVE1H_PREREG_PATH = "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
 WAVE1G_TOOL_SHA256_PIN = "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a"
 WAVE1H_PRODUCER_SHA256: dict[str, str] = dict(w1g.WAVE1G_PRODUCER_SHA256)
@@ -264,6 +289,23 @@ _STORAGE_DIGITS: dict[str, int] = {"phi_se_voxel": 5, "sigma_se_rel_fv": 6, "tau
 _STORAGE_HALF_UNIT: dict[str, Fraction] = {k: Fraction(5, 10 ** (d + 1)) for k, d in _STORAGE_DIGITS.items()}
 #: tau2 = round(fl(phi / sigma), 4): the float division adds at most 2^-53 relative; 1e-12 relative covers it.
 _STORAGE_DIV_SLACK = Fraction(1, 10 ** 12)
+
+#: v0.5 (Codex H4-P101, agy W1HV04-P2-01; ledger W1HHC-P101, W1HHA-P201): stored digits of the registered gate fields
+#: outside the transport rows (WAVE1H_REQUIRED_GATE_FIELDS) that the locked producer rounds when it writes the receipt
+#: (scripts/suyoung_3d_am_benchmark.py: phi_deformed_j_load / p_*_at_target_gpa round 5 and f_am_top_hold_end round 4 at
+#: lines 5266-5274, w_ext_load round 8 and ke_*_over_wext_target round 6 at 5294-5296, p_*_hold_last25_gpa round 5 at
+#: 5349-5350).  target_gpa is written as given (float(target_gpa)) and takes the general rule only.
+WAVE1H_GATE_STORAGE_DIGITS: dict[str, int] = {
+    "phi_deformed_j_load": 5,
+    "f_am_top_hold_end": 4,
+    "p_top_at_target_gpa": 5,
+    "p_bot_at_target_gpa": 5,
+    "p_top_hold_last25_gpa": 5,
+    "p_bot_hold_last25_gpa": 5,
+    "ke_am_over_wext_target": 6,
+    "ke_se_over_wext_target": 6,
+    "w_ext_load": 8,
+}
 
 #: v0.3 (Codex H-P201 residual): one run id per CPU run, given to every RUN_TAU2_16 and to EVAL_W1H (no path, no space,
 #: no colon; 3-64 characters).
@@ -652,6 +694,8 @@ def _stored_digits_ok_w1h(val: Any, digits: int) -> bool:
         return places is not None and places <= digits
     if isinstance(val, Fraction):
         return False
+    if isinstance(val, (int, np.integer)) and not isinstance(val, bool):
+        return True          # v0.5: an integer has no digit after the point (its float64 range is the general rule)
     f = _frac(val)
     return f is not None and (f * (10 ** digits)).denominator == 1
 
@@ -696,6 +740,83 @@ def raw_rows_off_precision_w1h(twin: Any, *, kind: str) -> list[str]:
         off = row_storage_off_precision_w1h(row)
         if off:
             errs.append(f"row_storage_raw_off_precision:{where}:" + ",".join(off))
+    return errs
+
+
+def raw_number_code_w1h(val: Any) -> str | None:
+    """v0.5 (Codex H4-P101, agy W1HV04-P2-01; ledger W1HHC-P101, W1HHA-P201): the general rule for one number, read
+    before any float conversion.  A Decimal (a JSON source token read with parse_float=Decimal, or a value given to the
+    API) and an integer must be exactly the value of the float64 they become - the shortest float64 text of that float,
+    any spelling (4.5900 = 459e-2 = 4.59; -0.0 = 0):
+      raw_number_underflow     a non-zero value that becomes +-0.0
+      raw_number_out_of_range  beyond the float64 range (the float reader refuses such a token as non-finite first)
+      raw_number_not_float64   any other difference (more digits than the float keeps; an integer above 2**53 ...)
+      raw_number_nonfinite     a Decimal NaN / Infinity (API; the JSON loader refuses those first)
+      raw_number_type          a number of another type (Fraction, complex: not a JSON value)
+    None = the number passes.  A binary float is its own value (non-finite floats are the existing checks' business);
+    bool, None and strings are not numbers here."""
+    if val is None or isinstance(val, (bool, np.bool_, str, bytes)):
+        return None
+    if isinstance(val, Decimal):
+        if not val.is_finite():
+            return "raw_number_nonfinite"
+        f = float(val)
+        if not math.isfinite(f):
+            return "raw_number_out_of_range"
+        if f == 0.0 and val != 0:
+            return "raw_number_underflow"
+        if Decimal(repr(f)) != val:
+            return "raw_number_not_float64"
+        return None
+    if isinstance(val, (int, np.integer)):
+        i = int(val)
+        try:
+            f = float(i)
+        except OverflowError:
+            return "raw_number_out_of_range"
+        return None if f == i else "raw_number_not_float64"
+    if isinstance(val, (float, np.floating)):
+        return None
+    if isinstance(val, numbers.Number):
+        return "raw_number_type"
+    return None
+
+
+def _gate_digits_ok_w1h(val: Any, digits: int) -> bool:
+    """Stored digits of a registered gate field: a Decimal by its own digits, a float by its shortest repr, an integer
+    has none.  A value that is not a finite number (None, bool, text, a list or dict, NaN / Infinity) is left to the
+    existing checks (required gate field = TECH, code required_field:<field>)."""
+    if isinstance(val, (bool, np.bool_)) or not isinstance(val, numbers.Number):
+        return True
+    if isinstance(val, Decimal):
+        return (not val.is_finite()) or _stored_digits_ok_w1h(val, digits)
+    if isinstance(val, (float, np.floating)) and not math.isfinite(float(val)):
+        return True
+    return _stored_digits_ok_w1h(val, digits)
+
+
+def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
+    """v0.5 FIX-1: every number of one JSON input (CLI: its decimal twin) or one API record, in document order, under the
+    general rule (raw_number_code_w1h); for a receipt (kind 'receipt'; the API's assembled record is one) also the
+    stored digits of the registered gate fields at its top level (WAVE1H_GATE_STORAGE_DIGITS).  Raw entries
+    '<code>:<path>' (published as the fixed code without the path) and 'raw_storage_off_precision:<field>'.  The
+    transport rows keep their own v0.4 rule as well (raw_rows_off_precision_w1h / check_rows_storage_w1h)."""
+    errs: list[str] = []
+    stack: list[tuple[str, Any]] = [("", obj)]
+    while stack:
+        path, x = stack.pop()
+        if isinstance(x, dict):
+            stack.extend(reversed([(f"{path}.{k}" if path else str(k), v) for k, v in x.items()]))
+        elif isinstance(x, (list, tuple)):
+            stack.extend(reversed([(f"{path}.{i}" if path else str(i), v) for i, v in enumerate(x)]))
+        else:
+            code = raw_number_code_w1h(x)
+            if code is not None:
+                errs.append(f"{code}:{path}")
+    if kind == "receipt" and isinstance(obj, dict):
+        for key, digits in WAVE1H_GATE_STORAGE_DIGITS.items():
+            if key in obj and not _gate_digits_ok_w1h(obj[key], digits):
+                errs.append(f"raw_storage_off_precision:{key}")
     return errs
 
 
@@ -780,6 +901,18 @@ def build_wave1h_plan() -> dict[str, Any]:
             "rows": "t16_offsets_and_receipt_voxel_load",
         },
         "adopted_wave1h_tool": "running_tool_file_sha256",
+        "raw_number_rule": {
+            "scope": "every_number_of_every_json_input_and_api_record",
+            "general": "value_equals_the_shortest_float64_text_of_its_float_any_spelling",
+            "codes": ["raw_number_underflow", "raw_number_out_of_range", "raw_number_not_float64",
+                      "raw_number_nonfinite", "raw_number_type"],
+            "gate_storage_digits": dict(WAVE1H_GATE_STORAGE_DIGITS),
+            "on_failure": "cli_file_refused_api_pair_goes_no_further",
+        },
+        "output_path_rule": "file_name_required_before_any_path_is_made",
+        "console_failure": "each_failed_stream_to_null_device_after_the_failure_record",
+        "argparse_color": "off_where_argparse_has_the_switch",
+        "recompute_window_rule": "registered_rule_when_the_record_is_present",
     }
 
 
@@ -1411,7 +1544,12 @@ def check_reuse_binding_w1h(
     (default = the live files); C1R records must each be valid and in the same registered class (EXACT and
     WITHIN_TOL both pass; agy P2-02) instead of having the same status string.
     v0.3: an adopted set given here must cover the manifest (agy W1HFX-P2-01: {} no longer passes); with a run id the
-    recompute must carry this run's stamp, and the result names the run id it was checked against (Codex H-P201)."""
+    recompute must carry this run's stamp, and the result names the run id it was checked against (Codex H-P201).
+    v0.5: every number of both t16 under the general rule first (raw_number_errors_w1h; Codex H4-P101 - a Decimal 1E-400
+    C1R rel_tau2_raw read 0.0 through float() in the class check); a failing record is compared no further.  A
+    recompute that carries a w1h_window record (RUN_TAU2_16 writes one) must name the registered rule (agy
+    W1HV04-P3-02); a recompute without it reads as before (the sealed Stage 1 t16 has none; its window ends and 16
+    offsets are compared field by field)."""
     reasons: list[str] = []
     pin = WAVE1H_REUSE_12C.get(arm_name)
     if pin is None:
@@ -1425,6 +1563,14 @@ def check_reuse_binding_w1h(
     in_sha = None
     n_cmp = 0
     if not reasons:
+        raw = [f"sealed:{e}" for e in raw_number_errors_w1h(sealed_t16, kind="t16")]
+        raw += [f"recomputed:{e}" for e in raw_number_errors_w1h(recomputed_t16, kind="t16")]
+        reasons += raw
+    if not reasons:
+        if "w1h_window" in recomputed_t16:
+            ww = recomputed_t16.get("w1h_window")
+            if not (isinstance(ww, dict) and ww.get("rule") == WAVE1H_WINDOW_RULE):
+                reasons.append("recomputed_w1h_window_rule_not_own")
         adopted = live_tool_fingerprints_w1h() if adopted_tools is None else adopted_tools
         reasons += adopted_tools_errors_w1h(adopted)
         if not isinstance(adopted, dict):
@@ -1638,10 +1784,11 @@ def check_layers_w1h(rec: Any, *, npz_meta: dict[str, Any] | None, tag: str) -> 
     return errs
 
 
-def check_rows_storage_w1h(rec: Any, *, tag: str) -> list[str]:
+def check_rows_storage_w1h(rec: Any, *, tag: str, interval: bool = True) -> list[str]:
     """Codex H-P101 on every percolating converged row: t16 offsets and the receipt's GPU origin row (voxel_load).
     v0.3 (Codex HF-P101): the stored-digit exactness comes first (code row_storage_off_precision); the interval rule
-    runs only on exact rows (code row_storage_inconsistent).  Offset index and field names stay in the detail record."""
+    runs only on exact rows (code row_storage_inconsistent).  Offset index and field names stay in the detail record.
+    v0.5: interval=False = the stored-digit part only (no float conversion; used when the record is refused anyway)."""
     if not isinstance(rec, dict):
         return []
     errs: list[str] = []
@@ -1655,7 +1802,7 @@ def check_rows_storage_w1h(rec: Any, *, tag: str) -> list[str]:
         off = row_storage_off_precision_w1h(row)
         if off:
             errs.append(f"{tag}:row_storage_off_precision:{where}:" + ",".join(off))
-        elif row_storage_consistent_w1h(row) is False:
+        elif interval and row_storage_consistent_w1h(row) is False:
             errs.append(f"{tag}:row_storage_inconsistent:{where}")
     return errs
 
@@ -1803,7 +1950,7 @@ _LOADER_CODES: tuple[str, ...] = ("file_missing", "file_unreadable", "json_not_u
 #: any other type publishes the code without the name).
 _EXC_NAMES: frozenset[str] = frozenset({
     "OSError", "PermissionError", "FileNotFoundError", "FileExistsError", "IsADirectoryError", "NotADirectoryError",
-    "TimeoutError",
+    "TimeoutError", "BrokenPipeError",
     "BlockingIOError", "InterruptedError", "ConnectionError", "ValueError", "TypeError", "KeyError", "IndexError",
     "AttributeError", "RuntimeError", "RecursionError", "MemoryError", "OverflowError", "ZeroDivisionError",
     "FloatingPointError", "ArithmeticError", "AssertionError", "EOFError", "UnicodeDecodeError", "UnicodeError",
@@ -1841,6 +1988,10 @@ def _build_reason_codes() -> frozenset[str]:
         "json_decimal_out_of_range", "row_storage_raw_off_precision:t16_offset",
         "row_storage_raw_off_precision:voxel_load", "adopted_tools_not_running_tool:wave1h_tool_sha256",
         "window_chain:w1h_window_rule_not_own", "output_write_failed",
+        # v0.5: every number from its source text (FIX-1), an output path without a name (FIX-2), the 12c recompute's
+        # window rule name (FIX-4)
+        "raw_number_underflow", "raw_number_out_of_range", "raw_number_not_float64", "raw_number_nonfinite",
+        "raw_number_type", "output_write_failed:output_path_without_name", "recomputed_w1h_window_rule_not_own",
         # state file identity
         "npz_missing", "npz_unreadable", "npz_unknown_arm", "registered_grid:npz_nx_ny",
         "npz_grid_not_integer:nx", "npz_grid_not_integer:ny",
@@ -1948,6 +2099,8 @@ def _build_reason_codes() -> frozenset[str]:
         c.update((f"pair_common_field_missing:{k}", f"pair_common_field_differs:{k}"))
     for k in WAVE1H_REQUIRED_GATE_FIELDS:
         c.add(f"required_field:{k}")
+    for k in WAVE1H_GATE_STORAGE_DIGITS:
+        c.add(f"raw_storage_off_precision:{k}")
     for k in w1g.WAVE1G_PINNED_SERVO:
         c.add(f"pin_mismatch:{k}")
     for k in ("phi_deformed_j_load", "f_am_top_hold_end"):
@@ -2017,7 +2170,8 @@ def _detail_path(record_path: Path) -> Path:
 
 
 def _json_safe(x: Any) -> Any:
-    """Detail records are written whatever they hold: non-finite floats as text, unknown types as their type name."""
+    """Detail records are written whatever they hold: non-finite floats as text, unknown types as their type name.
+    v0.5 (agy W1HV04-P3-01): a Decimal (an API value) as its own text, digits kept ('4.5900', 'NaN')."""
     if isinstance(x, dict):
         return {str(k): _json_safe(v) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
@@ -2030,6 +2184,8 @@ def _json_safe(x: Any) -> Any:
         return int(x)
     if isinstance(x, (float, np.floating)):
         return float(x) if math.isfinite(float(x)) else str(float(x))
+    if isinstance(x, Decimal):
+        return str(x)
     if isinstance(x, Path):
         return x.name
     return type(x).__name__
@@ -2042,6 +2198,18 @@ class _OutputWriteFailed(Exception):
     def __init__(self, exc_name: str) -> None:
         super().__init__(exc_name)
         self.exc_name = exc_name
+
+
+#: v0.5 (Codex H4-P201, agy W1HV04-P2-02): last path parts that are no file name ('.' and '' both read '' in pathlib).
+_NO_FILE_NAME_PARTS: frozenset[str] = frozenset({"", ".", ".."})
+
+
+def _require_output_name_w1h(path: Any) -> None:
+    """v0.5 FIX-2: an output path must end in a file name - '.', '/', '' and '..' made the detail path or the refusal
+    marker with Path.with_name outside the write guard (rc 1, traceback with the tool path).  Checked before any path
+    is made from it or anything is computed; else _OutputWriteFailed('output_path_without_name')."""
+    if path is not None and Path(path).name in _NO_FILE_NAME_PARTS:
+        raise _OutputWriteFailed("output_path_without_name")
 
 
 def _write_json_out_w1h(path: Path, obj: Any) -> None:
@@ -2232,6 +2400,21 @@ def _eval_pair_w1h(
                 "tech_reasons": [f"{seed_tag}:invalid_receipt_type"], "mech_reasons": [], "transport_reasons": [],
                 "d_phi_deformed_j_load": None, "d_f_am_top_hold_end": None, "rel_tau2_geom16": None,
                 "pair_pressure_parity": {}, "qc": {}, "window": {}, "npz_checked": {"12c": False, "14c": False}}
+    # v0.5 FIX-1 (Codex H4-P101, agy W1HV04-P2-01): every number of both records under the general rule and the gate
+    # fields' stored digits before any frozen function sees them; a pair that fails goes no further (no frozen check,
+    # no comparison number, not even in the detail record) - the CLI refuses such a file at its entry already.  The
+    # transport rows' stored-digit codes are listed with it (their v0.4 rule, digits part only).
+    raw = [f"{t12}:{e}" for e in raw_number_errors_w1h(a12, kind="receipt")]
+    raw += [f"{t14}:{e}" for e in raw_number_errors_w1h(a14, kind="receipt")]
+    if raw:
+        raw += check_rows_storage_w1h(a12, tag=t12, interval=False) + check_rows_storage_w1h(a14, tag=t14, interval=False)
+        return {"seed_tag": seed_tag, "arm_12c": name_12c, "arm_14c": name_14c,
+                "mechanical_verdict": "TECH_ERROR", "transport_verdict": "TECH_ERROR",
+                "tech_reasons": raw, "mech_reasons": [], "transport_reasons": [],
+                "d_phi_deformed_j_load": None, "d_f_am_top_hold_end": None, "rel_tau2_geom16": None,
+                "tau2_geom16_12c": None, "tau2_geom16_14c": None, "pair_pressure_parity": {},
+                "reuse_binding_status": binding.get("status") if isinstance(binding, dict) else None,
+                "qc": {}, "window": {}, "npz_checked": {"12c": False, "14c": False}}
     # v0.2: state-file identity from its small metadata members, before the frozen floor reader loads point arrays
     metas: dict[str, dict[str, Any] | None] = {"12c": None, "14c": None}
     npz_bytes14: int | None = None
@@ -2558,16 +2741,41 @@ def _output_write_failure_record_w1h(step: str, exc_name: str) -> dict[str, Any]
     }
 
 
+def _silence_stream_w1h(stream: Any) -> None:
+    """v0.5 FIX-2 (Codex H4-P201): after a failed write the buffered text stays in the stream, and the interpreter's
+    final flush would fail again ('Exception ignored', exit status 120 instead of 2) - stdout whenever it is
+    block-buffered (a pipe whose reader has gone, without PYTHONUNBUFFERED), stderr when it shares that pipe (2>&1).
+    Point the stream's file descriptor at the null device so that flush succeeds (the documented Python remedy for
+    SIGPIPE / BrokenPipeError).  A stream without a descriptor (None after 1>&-, an in-process buffer) is left alone."""
+    try:
+        fd = stream.fileno()
+    except Exception:  # noqa: BLE001 - no descriptor: nothing will be flushed to one
+        return
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        try:
+            os.dup2(devnull, fd)
+        finally:
+            os.close(devnull)
+    except OSError:
+        pass
+
+
 def _report_output_write_failure_w1h(step: str, exc_name: str) -> int:
-    """Print the failure record on stdout (stderr only when stdout itself is what failed); never raise; rc 2."""
+    """Print the failure record on stdout (stderr only when stdout itself is what failed); never raise; rc 2.
+    v0.5: every stream whose write failed is silenced afterwards (_silence_stream_w1h) so the exit status stays 2."""
     text = json.dumps(_output_write_failure_record_w1h(step, exc_name), indent=2, ensure_ascii=False, allow_nan=False)
+    failed: list[Any] = []
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.write(text + "\n")
             stream.flush()
             break
         except Exception:  # noqa: BLE001 - nothing else can be reported
+            failed.append(stream)
             continue
+    for stream in failed:
+        _silence_stream_w1h(stream)
     return 2
 
 
@@ -2601,7 +2809,14 @@ def _cli_eval(a: argparse.Namespace) -> int:
     decimal twin's rows (raw_rows_off_precision_w1h).  A file that fails it is an entry error for its role (TECH_ERROR
     on both gates) and goes no further, like a file that fails to parse; a file that passes goes on as the unchanged
     float object (Codex H2F-P101, plan G1).  The detail record is written before the published record; a write failure
-    leaves this function as _OutputWriteFailed (main prints the fixed code; Codex H2F-P201)."""
+    leaves this function as _OutputWriteFailed (main prints the fixed code; Codex H2F-P201).
+
+    v0.5 FIX-1: the twin check covers every number of each file (raw_number_errors_w1h: the general rule, and for a
+    receipt the gate fields' stored digits), not only the rows; a failing file is refused the same way.  Where a refused
+    file leaves a seed without its state-file check, check_scope reads PARTIAL_NPZ_NOT_CHECKED: if an input the
+    evaluation itself uses is refused, that pair's state-file checks are skipped; if only the 12c recompute is refused,
+    the pair is checked with the sealed t16 and is TECH_ERROR on both gates through the failed binding (check_scope
+    FULL).  The output name is checked in _run_command_w1h before this function runs (FIX-2)."""
     out = Path(a.out)
     try:
         input_errors: dict[str, list[str]] = {}
@@ -2621,7 +2836,8 @@ def _cli_eval(a: argparse.Namespace) -> int:
             if err is not None:
                 input_errors.setdefault(role, []).append(f"{kind}:{err}")
                 return obj
-            raw_errs = raw_rows_off_precision_w1h(twin, kind=kind)
+            # v0.4 rows rule + v0.5 FIX-1 every number of the file (general rule, gate fields' stored digits)
+            raw_errs = raw_rows_off_precision_w1h(twin, kind=kind) + raw_number_errors_w1h(twin, kind=kind)
             if raw_errs:
                 input_errors.setdefault(role, []).extend(f"{kind}:{e}" for e in raw_errs)
                 return None         # only inputs whose source digits pass go on (no number is made from this file)
@@ -2629,6 +2845,8 @@ def _cli_eval(a: argparse.Namespace) -> int:
 
         def _no_refusal_beside(role: str, path: Path) -> None:
             pth = Path(path)
+            if pth.name in ("", ".", ".."):     # v0.5 FIX-2: no file name = a missing input (its loader code says so)
+                return
             if pth.with_name(pth.name + ".refused.json").exists():
                 input_errors.setdefault(role, []).append("refusal_record_beside_input")
 
@@ -2679,25 +2897,41 @@ def _cli_eval(a: argparse.Namespace) -> int:
         return 2
 
 
+def _argparse_kw_w1h() -> dict[str, Any]:
+    """v0.5 FIX-3 (agy W1HV04-P2-03): Python 3.14 argparse asks the console about colour (_colorize.can_colorize ->
+    isatty) whenever it builds a help formatter, which add_argument does while the parser is being built; on a closed
+    console that raised ValueError outside main()'s guard.  This tool never prints coloured help: colour off wherever
+    argparse has the switch - read from the running argparse when the parser is built (no version test)."""
+    try:
+        params = inspect.signature(argparse.ArgumentParser.__init__).parameters
+    except (TypeError, ValueError):
+        return {}
+    return {"color": False} if "color" in params else {}
+
+
 def _build_parser_w1h() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.4")
+    kw = _argparse_kw_w1h()
+    ap = argparse.ArgumentParser(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.5", **kw)
     ap.add_argument("--check-w1h", action="store_true", help="registry + producer / frozen Wave 1G pins self-check")
     sub = ap.add_subparsers(dest="cmd")
 
-    p_args = sub.add_parser("PRINT_ARM_ARGS", help="print the exact producer RUN_3WAY argv (JSON list) for a 14c arm")
+    p_args = sub.add_parser("PRINT_ARM_ARGS", help="print the exact producer RUN_3WAY argv (JSON list) for a 14c arm",
+                            **kw)
     p_args.add_argument("--arm", required=True, choices=sorted(WAVE1H_NEW_ARMS))
     p_args.add_argument("--out-dir", required=True)
 
-    p_ram = sub.add_parser("PREFLIGHT_RAM", help="fail-closed CPU RAM gate (12c_compacted 32 GiB / 14c_compacted 56 GiB)")
+    p_ram = sub.add_parser("PREFLIGHT_RAM", help="fail-closed CPU RAM gate (12c_compacted 32 GiB / 14c_compacted 56 GiB)",
+                           **kw)
     p_ram.add_argument("--workload", required=True, choices=sorted(WAVE1H_RAM_MIN_GIB))
 
-    p_vram = sub.add_parser("PREFLIGHT_VRAM", help="assigned-device + producer row-0 cap VRAM gate for 14c")
+    p_vram = sub.add_parser("PREFLIGHT_VRAM", help="assigned-device + producer row-0 cap VRAM gate for 14c", **kw)
     p_vram.add_argument("--cells", type=int, required=True, choices=sorted(WAVE1H_VRAM_MIN_MIB))
     p_vram.add_argument("--device-id", required=True)
     p_vram.add_argument("--nvidia-smi-csv", default=None)
     p_vram.add_argument("--gpu-mem-gb", type=float, default=18.0)
 
-    p_t16 = sub.add_parser("RUN_TAU2_16", help="fingerprinted own-window 16-offset tau2_geom16 + full-f64 C1R (load state)")
+    p_t16 = sub.add_parser("RUN_TAU2_16", help="fingerprinted own-window 16-offset tau2_geom16 + full-f64 C1R (load state)",
+                           **kw)
     p_t16.add_argument("--npz", type=Path, required=True)
     p_t16.add_argument("--arm", required=True, choices=sorted(list(WAVE1H_NEW_ARMS) + list(WAVE1H_REUSE_12C)))
     p_t16.add_argument("--expect-npz-sha256", default=None,
@@ -2708,14 +2942,15 @@ def _build_parser_w1h() -> argparse.ArgumentParser:
                        help="this run's id (one per CPU run, the same for every step); absent -> REFUSED_RUN_STAMP")
     p_t16.add_argument("--out", type=Path, required=True)
 
-    p_ru = sub.add_parser("VERIFY_REUSE", help="12c reuse file pins (receipt raw or repo-masked, sealed t16, .npz)")
+    p_ru = sub.add_parser("VERIFY_REUSE", help="12c reuse file pins (receipt raw or repo-masked, sealed t16, .npz)",
+                          **kw)
     p_ru.add_argument("--arm", required=True, choices=sorted(WAVE1H_REUSE_12C))
     p_ru.add_argument("--receipt", type=Path, required=True)
     p_ru.add_argument("--t16", type=Path, required=True)
     p_ru.add_argument("--npz", type=Path, default=None)
     p_ru.add_argument("--out", type=Path, default=None)
 
-    p_ev = sub.add_parser("EVAL_W1H", help="EVAL_W1H_REFINE_12C_14C (two seeds, strict AND)")
+    p_ev = sub.add_parser("EVAL_W1H", help="EVAL_W1H_REFINE_12C_14C (two seeds, strict AND)", **kw)
     for s in ("101", "202"):
         p_ev.add_argument(f"--r{s}-receipt", type=Path, required=True)
         p_ev.add_argument(f"--r{s}-t16", type=Path, required=True)
@@ -2731,7 +2966,7 @@ def _build_parser_w1h() -> argparse.ArgumentParser:
                       help="this run's id; every Wave 1H t16 input must carry it (absent -> TECH_ERROR)")
     p_ev.add_argument("--out", type=Path, required=True)
 
-    p_hyg = sub.add_parser("HYGIENE_CHECK", help="frozen Wave 1G scanner + .out / .err bodies + raw GPU UUIDs")
+    p_hyg = sub.add_parser("HYGIENE_CHECK", help="frozen Wave 1G scanner + .out / .err bodies + raw GPU UUIDs", **kw)
     p_hyg.add_argument("--root", type=Path, default=None)
     p_hyg.add_argument("--tgz", type=Path, default=None)
     return ap
@@ -2775,6 +3010,7 @@ def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
     if a.cmd == "RUN_TAU2_16":
         # v0.3: the result file is the only place with numbers on success; a refusal writes the published record (codes)
         # to <out>.refused.json and the full one to <out>.refused.detail.json; the console is codes only either way
+        _require_output_name_w1h(a.out)      # v0.5 FIX-2: before anything is computed or a path is made from it
         sink: dict[str, Any] = {}
         res = run_tau2_geom16_from_npz_w1h(a.npz, arm_name=a.arm, run_c1r=True, expect_npz_sha256=a.expect_npz_sha256,
                                            manifest_path=a.manifest, run_id=a.run_id, require_run_id=True,
@@ -2791,6 +3027,7 @@ def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
         _print_console_w1h(console, indent=2, ensure_ascii=False, allow_nan=False)
         return 0 if res.get("rc") == 0 else 2
     if a.cmd == "VERIFY_REUSE":
+        _require_output_name_w1h(a.out)      # v0.5 FIX-2 (the record path is optional here)
         errs = verify_reuse_12c_inputs(a.arm, receipt_path=a.receipt, t16_path=a.t16, npz_path=a.npz)
         npz_checked = a.npz is not None
         status = "TECH_ERROR" if errs else ("OK" if npz_checked else "PARTIAL_OK_NPZ_NOT_CHECKED")
@@ -2799,6 +3036,7 @@ def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
         _write_and_print(a.out, res)
         return 0 if not errs else 2
     if a.cmd == "EVAL_W1H":
+        _require_output_name_w1h(a.out)      # v0.5 FIX-2: before the evaluation and before the detail path is made
         return _cli_eval(a)
     if a.cmd == "HYGIENE_CHECK":
         res = scan_hygiene_w1h(a.root, tgz_path=a.tgz)
@@ -2810,13 +3048,29 @@ def _run_command_w1h(ap: argparse.ArgumentParser, a: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entry.  v0.4 (Codex H2F-P201): an output write failure in any command (record file, detail record, console)
-    ends here with one fixed-code record (status OUTPUT_WRITE_FAILED, rc 2): no traceback, no path, nothing on stderr."""
-    ap = _build_parser_w1h()
-    a = ap.parse_args(argv)
+    ends here with one fixed-code record (status OUTPUT_WRITE_FAILED, rc 2): no traceback, no path, nothing on stderr.
+    v0.5 (agy W1HV04-P2-03, Codex H4-P201): building the parser and reading the arguments are inside the guard too (a
+    failure there = the same fixed-code record, step CLI; argparse's own usage exit stays as it is), and stdout is
+    flushed once more before the exit status is returned, so a failure the console left in the buffer is reported here
+    (rc 2) instead of by the interpreter at exit."""
     try:
-        return _run_command_w1h(ap, a)
+        ap = _build_parser_w1h()
+        a = ap.parse_args(argv)
     except _OutputWriteFailed as exc:
-        return _report_output_write_failure_w1h("CHECK_W1H" if a.check_w1h else str(a.cmd), exc.exc_name)
+        return _report_output_write_failure_w1h("CLI", exc.exc_name)
+    except Exception as exc:  # noqa: BLE001 - e.g. Python 3.14 argparse asking a closed console about colour
+        return _report_output_write_failure_w1h("CLI", type(exc).__name__)
+    step = "CHECK_W1H" if a.check_w1h else (str(a.cmd) if a.cmd else "CLI")
+    try:
+        rc = _run_command_w1h(ap, a)
+    except _OutputWriteFailed as exc:
+        return _report_output_write_failure_w1h(step, exc.exc_name)
+    if sys.stdout is not None:
+        try:
+            sys.stdout.flush()
+        except Exception as exc:  # noqa: BLE001 - a console failure still in the buffer (print_help on a broken pipe)
+            return _report_output_write_failure_w1h(step, type(exc).__name__)
+    return rc
 
 
 if __name__ == "__main__":
