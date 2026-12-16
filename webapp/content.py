@@ -365,6 +365,8 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     """
     ext_ptr_path = DATA_DIR / "current_release.json"
     ptr_run_id: int | None = None
+    ext_ptr_as_of = ""
+    ext_ptr_acnt: int | None = None
     if ext_ptr_path.exists():
         ptr = _load_json(ext_ptr_path, None)
         if not isinstance(ptr, dict):
@@ -372,6 +374,14 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         rel_name = str(ptr.get("release_dir") or "").strip()
         if not rel_name:
             return None
+        if ptr.get("as_of_date") is not None:
+            ext_ptr_as_of = str(ptr.get("as_of_date") or "").strip()
+            if not ext_ptr_as_of:
+                return None
+        if ptr.get("analyzed_count") is not None:
+            ext_ptr_acnt = _strict_pos_int(ptr.get("analyzed_count"))
+            if ext_ptr_acnt is None:
+                return None
         if ptr.get("run_id") is not None:
             ptr_run_id = _strict_pos_int(ptr.get("run_id"))
             if ptr_run_id is None:
@@ -458,10 +468,14 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         rel_obj = _load_json(rel_json_path, None)
         if not isinstance(rel_obj, dict):
             return None
-        if rel_obj.get("analyzed_count") != analyzed_cnt:
+        if _strict_pos_int(rel_obj.get("analyzed_count")) != analyzed_cnt:
             return None
         if str(rel_obj.get("as_of_date") or "").strip() != as_of:
             return None
+    if ext_ptr_as_of and ext_ptr_as_of != as_of:
+        return None
+    if ext_ptr_acnt is not None and ext_ptr_acnt != analyzed_cnt:
+        return None
 
     return raw
 
@@ -572,6 +586,18 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
     return active_release_dir()
 
 
+def _expected_release_tag_for_dir(rel_dir: Path) -> str | None:
+    """Codex 6.3 R19 P1-1: Extract strict raw release_tag from verified snapshot.json for cross-artifact parity."""
+    snap = _load_json(rel_dir / "snapshot.json", None)
+    meta = snap.get("meta") if isinstance(snap, dict) else None
+    if not isinstance(meta, dict):
+        return None
+    raw_tag = meta.get("release_tag")
+    if not isinstance(raw_tag, str) or not raw_tag or raw_tag != raw_tag.strip() or not _REL_TAG_RE.match(raw_tag):
+        return None
+    return raw_tag
+
+
 def load_stocks_index_strict(release_tag: str | None = None) -> dict[str, Any] | None:
     rel_dir = resolve_verified_release_dir(release_tag)
     if rel_dir is None:
@@ -581,7 +607,12 @@ def load_stocks_index_strict(release_tag: str | None = None) -> dict[str, Any] |
     raw = _load_json(rel_dir / "stocks_index.json", None)
     if not isinstance(raw, dict):
         return None
-    if "release_tag" in raw and raw["release_tag"] is not None:
+    exp_tag = _expected_release_tag_for_dir(rel_dir)
+    if exp_tag is not None:
+        idx_tag = raw.get("release_tag")
+        if not isinstance(idx_tag, str) or idx_tag != exp_tag:
+            return None
+    elif "release_tag" in raw and raw["release_tag"] is not None:
         idx_tag = raw["release_tag"]
         if not isinstance(idx_tag, str) or not idx_tag or idx_tag != idx_tag.strip() or not _REL_TAG_RE.match(idx_tag):
             return None
@@ -595,7 +626,17 @@ def load_featured_details_strict(release_tag: str | None = None) -> dict[str, An
     if not verify_release_file_hash(rel_dir, "featured_details.json"):
         return None
     raw = _load_json(rel_dir / "featured_details.json", None)
-    return raw if isinstance(raw, dict) else None
+    if not isinstance(raw, dict):
+        return None
+    exp_tag = _expected_release_tag_for_dir(rel_dir)
+    if exp_tag is not None:
+        for f_obj in raw.values():
+            if not isinstance(f_obj, dict):
+                return None
+            f_tag = f_obj.get("release_tag")
+            if not isinstance(f_tag, str) or f_tag != exp_tag:
+                return None
+    return raw
 
 
 def load_detail_shard_strict(bucket: str, release_tag: str | None = None) -> dict[str, Any] | None:
@@ -607,7 +648,17 @@ def load_detail_shard_strict(bucket: str, release_tag: str | None = None) -> dic
     if not verify_release_file_hash(rel_dir, f"{bucket}.json", is_shard=True):
         return None
     raw = _load_json(rel_dir / "details" / f"{bucket}.json", None)
-    return raw if isinstance(raw, dict) else None
+    if not isinstance(raw, dict):
+        return None
+    exp_tag = _expected_release_tag_for_dir(rel_dir)
+    if exp_tag is not None:
+        for d_obj in raw.values():
+            if not isinstance(d_obj, dict):
+                return None
+            d_tag = d_obj.get("release_tag")
+            if not isinstance(d_tag, str) or d_tag != exp_tag:
+                return None
+    return raw
 
 
 def load_stocks_index(release_tag: str | None = None) -> dict[str, Any]:
