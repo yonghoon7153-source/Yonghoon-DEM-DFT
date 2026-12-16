@@ -25970,101 +25970,146 @@
   {
    "id": "W1HHC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H4-P101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6e4b8cc4 · stable patch-id 80c87b474a30 · 반입 7f4e90fda)",
    "opened_in": "docs/reviews/codex_review_w1h_v04_recheck_20261216.md",
    "title": "수송 행 밖의 기계 관문 8 칸 (Φ · 압력 넷 · f_AM · KE 둘) 원문이 동결 함수 전에 float 로 바뀌어, 원문 -1e-324 (음수 = 실패) 이 -0.0 으로 두 시드 GO/GO · 다음 단계 지시까지 바뀜",
-   "note": "판정문 §1 · 증거 probe.py mechanical 70 행 · sweep.py (KE 포괄 하한 32 건 중 실패 → 통과 12) · 자리 = H 352–356 · 421–434 · 679–700 · 2619–2628 · 1699–1704 · 2299–2319 · 1G 312–313 · 1770–1794 · 1810–1844 · 최소 종결안 = 8 칸 원문을 생산자 저장 자릿수 (Φ · 압력 5 · f_AM 4 · KE 6) 로 검사 · 어긋나면 고정 코드 + 양쪽 TECH · API Decimal 같은 규칙 · 같은 뿌리 = agy W1HHA-P201 · 대조표 docs/reviews/rebuttal_compare_w1hv04_20261216.md §2 A · 처분 = v0.5 FIX-1 (1저자 결정 전)"
+   "note": "판정문 §1 · 증거 probe.py mechanical 70 행 · sweep.py (KE 포괄 하한 32 건 중 실패 → 통과 12) · 자리 = H 352–356 · 421–434 · 679–700 · 2619–2628 · 1699–1704 · 2299–2319 · 1G 312–313 · 1770–1794 · 1810–1844 · 최소 종결안 = 8 칸 원문을 생산자 저장 자릿수 (Φ · 압력 5 · f_AM 4 · KE 6) 로 검사 · 어긋나면 고정 코드 + 양쪽 TECH · API Decimal 같은 규칙 · 같은 뿌리 = agy W1HHA-P201 · 대조표 docs/reviews/rebuttal_compare_w1hv04_20261216.md §2 A · 처분 = v0.5 FIX-1 (1저자 결정 전) · 12-16 고침 = 도구 v0.5 FIX-1 (모든 수 = float64 최단 표기와 같은 값 · 관문 칸 아홉 = 생산자 저장 자릿수 · 판정 입력 전수 목록 = trace_gate_reads.py) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H4-P201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6e4b8cc4 · stable patch-id 80c87b474a30 · 반입 7f4e90fda)",
    "opened_in": "docs/reviews/codex_review_w1h_v04_recheck_20261216.md",
    "title": "이름 없는 출력 경로 (--out . · 빈 인자) 에서 EVAL_W1H · RUN_TAU2_16 이 rc 1 · stderr traceback · 도구 경로 노출 (with_name 이 쓰기 보호 밖) · --check-w1h stdout 파이프가 먼저 닫히면 종료 단계 예외 · rc 120",
-   "note": "판정문 Q3 · 증거 probe.py path · pipe · 자리 = H 2012–2016 · 2663 · 2676 · 2787 · 2816–2819 · 파이프 rc 120 = Python 3.12 (우리 3.11 재현 = rc 2 · 종료 단계 예외 없음) · 같음 = agy W1HHA-P202 · 처분 = v0.5 FIX-2"
+   "note": "판정문 Q3 · 증거 probe.py path · pipe · 자리 = H 2012–2016 · 2663 · 2676 · 2787 · 2816–2819 · 파이프 rc 120 = Python 3.12 (우리 3.11 재현 = rc 2 · 종료 단계 예외 없음) · 같음 = agy W1HHA-P202 · 처분 = v0.5 FIX-2 · 12-16 고침 = 도구 v0.5 FIX-2 (이름 없는 --out = 계산 전 rc 2 고정 코드 · 파이프 닫힘 = rc 2 · stdout/stderr 같은 깨진 파이프도) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md) · ⛔ 정정 — 파이프 rc 120 의 원인 = PYTHONUNBUFFERED (판 아님 · SELF-245)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H4-P301 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6e4b8cc4 · stable patch-id 80c87b474a30 · 반입 7f4e90fda)",
    "opened_in": "docs/reviews/codex_review_w1h_v04_recheck_20261216.md",
    "title": "요청서 §2 의 PARTIAL_NPZ_NOT_CHECKED 일괄 설명에 예외 — 12c 재계산 t16 만 불량이면 FULL · 결속 TECH · 상세 rel 있음",
-   "note": "판정문 Q1 표 · 처분은 수용 · 고칠 문장 = Codex 문안 (평가 원본이 빠지면 그 짝의 상태 검사를 건너뛰고, 재계산본만 거부하면 봉인본으로 검사를 계속하되 결속 실패로 두 관문 모두 TECH) · v0.5 FIX-4"
+   "note": "판정문 Q1 표 · 처분은 수용 · 고칠 문장 = Codex 문안 (평가 원본이 빠지면 그 짝의 상태 검사를 건너뛰고, 재계산본만 거부하면 봉인본으로 검사를 계속하되 결속 실패로 두 관문 모두 TECH) · v0.5 FIX-4 · 12-16 고침 = 도구 v0.5 FIX-4 (PARTIAL_NPZ 설명 = Codex Q1 문안 그대로 · 등록 A-8) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HV04-P2-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "비행 포괄 경계 (0 <= KE · r_gb == 0 · C1R <= 1e-6) 에서 원문 → float 변환으로 SCIENTIFIC_HOLD · TECH_ERROR 가 GO/GO — KE -1e-400 (CLI · API Decimal) · r_gb 1e-400 · c1r_roll rel_tau2_raw 1e-400 · 0.00000100000000000000005 · 증거 README §5 의 44 곳 · 0 건 주장 반증",
-   "note": "판정문 §W1HV04-P2-01 · 증거 verify_w1h_v04_recheck.py (우리 재현 같음) · agy 등급 P2 (정상 생산 float64 출력에서 발동 안 함) · 우리 처분 = Codex W1HHC-P101 과 같은 뿌리로 P1 쪽에 묶음 (대조표 §2 A) · v0.5 FIX-1 범위에 포함"
+   "note": "판정문 §W1HV04-P2-01 · 증거 verify_w1h_v04_recheck.py (우리 재현 같음) · agy 등급 P2 (정상 생산 float64 출력에서 발동 안 함) · 우리 처분 = Codex W1HHC-P101 과 같은 뿌리로 P1 쪽에 묶음 (대조표 §2 A) · v0.5 FIX-1 범위에 포함 · 12-16 고침 = 도구 v0.5 FIX-1 (같은 규칙 · 포괄 경계 포함 · 경계 48 + 포괄 기술 7 · 받아들인 토큰의 원문 ≠ float 판정 0) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HV04-P2-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "--out . / --out / 에서 EVAL_W1H · RUN_TAU2_16 거부 경로가 rc 1 · stdout 0 B · 절대 경로 든 ValueError traceback (대조 VERIFY_REUSE --out . = rc 2 고정 코드)",
-   "note": "판정문 §W1HV04-P2-02 · 같음 = Codex W1HHC-P201 · v0.5 FIX-2"
+   "note": "판정문 §W1HV04-P2-02 · 같음 = Codex W1HHC-P201 · v0.5 FIX-2 · 12-16 고침 = 도구 v0.5 FIX-2 (같음) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HV04-P2-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "Python 3.14 에서 공식 시험 test_52 실패 — argparse.ArgumentParser() 의 색 검사가 main() try 전에 닫힌 StringIO.isatty() 를 불러 ValueError 탈출 (실제 POSIX 1>&- = rc 2 정상)",
-   "note": "판정문 §W1HV04-P2-03 · 우리 3.11 재현 = 발동 안 함 (py314 False · rc 2) · 서버 Python 3.10 [미확인] · v0.5 FIX-3"
+   "note": "판정문 §W1HV04-P2-03 · 우리 3.11 재현 = 발동 안 함 (py314 False · rc 2) · 서버 Python 3.10 [미확인] · v0.5 FIX-3 · 12-16 고침 = 도구 v0.5 FIX-3 (argparse 색 끔 · 해석기를 main() 보호 안으로 · 3.14 는 흉내 시험으로만 [미확인]) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HV04-P3-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "_json_safe(Decimal(\"4.59\")) 이 문자열 \"Decimal\" 로 바뀜",
-   "note": "판정문 §W1HV04-P3-01 · v0.5 FIX-4"
+   "note": "판정문 §W1HV04-P3-01 · v0.5 FIX-4 · 12-16 고침 = 도구 v0.5 FIX-4 (Decimal 을 원문 글로 기록) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "W1HHA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HV04-P3-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · W1H-V04-RECHECK-1216 · 리뷰 핀 e61f54f08 · ZIP 6064f8ff · stable patch-id 8a9d275337fd · 반입 d28c7a06e)",
    "opened_in": "docs/reviews/agy_review_w1h_v04_recheck_20261216.md",
    "title": "check_reuse_binding_w1h 가 12c recomputed_t16 의 w1h_window.rule 을 검사하지 않음 (\"intersect\" 통과 · 봉인 t16 핀 대조로 수치 영향 없음)",
-   "note": "판정문 §W1HV04-P3-02 · 14c 쪽 = W1HGA-P301 · v0.5 FIX-4"
+   "note": "판정문 §W1HV04-P3-02 · 14c 쪽 = W1HGA-P301 · v0.5 FIX-4 · 12-16 고침 = 도구 v0.5 FIX-4 (12c 재계산 창 규칙 = 기록이 있을 때만 검사) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "SELF-244",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "SELF-244",
    "owner": "claude",
    "found_by": "본 세션 (agy W1HV04-P2-01 · Codex H4-P101 반례로 드러남)",
    "opened_in": "docs/reviews/rebuttal_compare_w1hv04_20261216.md",
    "title": "v0.4 증거 README §5 와 요청서 §3 의 \"기계 관문 경계 44 곳 · float GO ↔ 원문 HOLD 0\" 이 엄격 < 경계만 셌다 (포괄 하한 0 ≤ KE/W_ext 4 곳 누락) — 그 0 을 Q2 (기계 칸 원문 검사 불필요) 의 근거로 씀",
-   "note": "셈 스크립트 = 리포 밖 (조수 스크래치) · 규율 ⑤ (후보를 고르는 코드 = 사각지대) 와 같은 부류 · 두 파일 해당 줄에 정정 표지 (이 반입 커밋) · v0.5 FIX-5 = 셈을 포괄 경계까지 · 셈 스크립트를 리포 도구로"
+   "note": "셈 스크립트 = 리포 밖 (조수 스크래치) · 규율 ⑤ (후보를 고르는 코드 = 사각지대) 와 같은 부류 · 두 파일 해당 줄에 정정 표지 (이 반입 커밋) · v0.5 FIX-5 = 셈을 포괄 경계까지 · 셈 스크립트를 리포 도구로 · 12-16 고침 = 도구 v0.5 FIX-5 (경계 셈을 포괄 경계까지 · 48 + 7 · 셈 스크립트 리포 안) (시험 먼저 504dbf178 · 도구 591295b48 · sha256 d073bc51… · 등록 A-8 ffa5f713c · 증거 README) · 본 가지 재실행 = 빠른 시험 64 OK (2 skip) · CHECK_W1H_OK · 닫힘 확인 = 두 창 좁은 재확인 W1H-V05-RECHECK-1216 (docs/reviews/rebuttal_w1h_v05_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "591295b48",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v05_fix_evidence_20261216/README.md"
+   ]
   },
   {
    "id": "R3VA-P101",
@@ -26194,6 +26239,17 @@
     "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
     "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
    ]
+  },
+  {
+   "id": "SELF-245",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "SELF-245",
+   "owner": "claude",
+   "found_by": "본 세션 (W1H v0.5 조수가 원인을 다시 잼)",
+   "opened_in": "docs/reviews/rebuttal_compare_w1hv04_20261216.md",
+   "title": "W1H-V04 대조표 §0 에 Codex 파이프 rc 120 ↔ 우리 rc 2 차이를 \"판 의존 [우리 확인]\" 이라 적었는데, 원인은 이 컨테이너의 PYTHONUNBUFFERED 였다 (빼면 v0.4 가 3.11 · 3.13 에서도 rc 120) · v0.4 README 의 \"서버 판 없음\" 도 틀림 (오프라인 uv 캐시에 있었음)",
+   "note": "두 파일에 정정 표지 (이 커밋) · 환경 변수를 재현 조건에 적지 않고 원인을 단정한 것 · 다음부터 환경 차이 원인을 적을 때 env 를 함께 적는다"
   }
  ]
 }

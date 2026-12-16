@@ -13,7 +13,7 @@
 
 우리 트리 재현 (이 컨테이너 Python 3.11.18 · NumPy 2.4.6 · `python3 -I`):
 - agy `verify_w1h_v04_recheck.py` = rc 0 · 출력 63 줄 가운데 62 줄 같음.  다른 1 줄 = `W1HV04_P2_03_CLOSED_STRINGIO` — Python 3.14 전용 지적이라 여기서는 `py314=False rc=2 escaped=None` (기대대로).
-- Codex `boundary` · `integer_check` · `probe` · `sweep` · `audit` = 모두 rc 0 · 넷은 출력 바이트 같음 · `probe` 113 줄 가운데 1 줄 다름 = `pipe` (Codex Python 3.12.3 = 종료 단계 예외 · rc 120 / 여기 3.11 = rc 2 · 종료 단계 예외 없음) → 파이프 rc 120 은 판 의존 [우리 확인].
+- Codex `boundary` · `integer_check` · `probe` · `sweep` · `audit` = 모두 rc 0 · 넷은 출력 바이트 같음 · `probe` 113 줄 가운데 1 줄 다름 = `pipe` (Codex Python 3.12.3 = 종료 단계 예외 · rc 120 / 여기 3.11 = rc 2 · 종료 단계 예외 없음) → 파이프 rc 120 은 판 의존 [우리 확인].  ⛔ 정정 12-16 (v0.5 조수 · `SELF-245`) — 원인은 Python 판이 아니라 `PYTHONUNBUFFERED` 다 (이 컨테이너가 켜 둠 · 빼면 v0.4 가 3.11 · 3.13 에서도 rc 120).  위 "판 의존" 은 틀렸다.
 
 ## 1. 지난 회차 항목 (v0.4 가 닫았다고 적은 6)
 
