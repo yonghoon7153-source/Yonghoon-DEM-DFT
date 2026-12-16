@@ -1,0 +1,77 @@
+exit 105319 frozen contract True [] counts 0 0 7 actual calls 105319 clock 105319 draft L259 equality True
+exit 105318 frozen contract True [] counts 0 0 7 actual calls 105318 clock 105319 draft L259 equality False
+claim full calls ['blade_projection_diag_HOLD_FREE_steps_mismatch']
+exit 91964 frozen contract True [] counts 0 0 7 actual calls 91964 clock 105319 draft L259 equality False
+stop-prefix TIME_LIMIT derived only ['pinch_dwell_not_completed', 'steps_done:99!=105319', 'sim_time_mismatch:0.014825809424867692', 'tail_window_steps_mismatch:0!=1390'] n_unobserved 7
+stop-prefix DOMAIN_EXIT_PINCH derived only ['pinch_dwell_not_completed', 'steps_done:99!=105319', 'sim_time_mismatch:0.014825809424867692', 'tail_window_steps_mismatch:0!=1390'] n_unobserved 7
+R9 99-step prefix vs plan 99 140425
+P_bar_W NaN/NaN ['{"P_bar_W": null}', '{"P_bar_W": null}'] NaN/+inf ['{"P_bar_W": null}', '{"P_bar_W": null}'] distinguishable? False
+P_dwell NaN/NaN ['{"P_dwell": null}', '{"P_dwell": null}'] NaN/+inf ['{"P_dwell": null}', '{"P_dwell": null}'] distinguishable? False
+sum_pos_blade NaN/NaN ['{"sum_pos_blade": null}', '{"sum_pos_blade": null}'] NaN/+inf ['{"sum_pos_blade": null}', '{"sum_pos_blade": null}'] distinguishable? False
+one blade NaN nan False sum == recomputed sum? False
+sign False ['INVALID_BOOL_d_pl_sign_ok']
+sign 0 ['INVALID_BOOL_d_pl_sign_ok']
+sign None ['INVALID_BOOL_d_pl_sign_ok']
+sign 'false' ['INVALID_BOOL_d_pl_sign_ok']
+sign True []
+inclusive max_Pi 1.0000000000000002e-06 True next outside ['max_Pi_exceeds_1pct_max_w_b']
+inclusive max_identity_rel_residual 1e-12 True next outside ['max_identity_rel_residual_gt_1e-12']
+inclusive cum_D_pl -1.0000000000000002e-14 True next outside ['cum_D_pl_negative']
+inclusive cum_D_xfer -1.0000000000000002e-14 True next outside ['cum_D_xfer_negative']
+inclusive cum_D_coh -1e-16 True next outside ['cum_D_coh_negative']
+inclusive cum_D_coh 1e-15 True next outside ['cum_D_coh_nonzero_at_wad0']
+inclusive cum_E_exit 0.0 True next outside ['cum_E_exit_negative']
+limits 1e-16 3.166725394818511e-17
+zero a,b True True
+split4 a,b False True
+net a,b True True
+off blade a,b True True
+off over a,b False True
+at b a,b True True
+at a a,b True True
+boundary a,b True False
+last a,b True False
+permuted [5.293955920339377e-23, 1.0587911840678754e-22, 2.117582368135751e-22] calls 3 sum 0x1.c000000000000p-72 max 0x1.0000000000000p-72 argmax 3
+permuted [1.0587911840678754e-22, 5.293955920339377e-23, 2.117582368135751e-22] calls 3 sum 0x1.c000000000000p-72 max 0x1.0000000000000p-72 argmax 3
+order sensitivity 0x1.0000000000000p+0 0x1.0000000000001p+0
+K0 0.0 delta 3.1667253916517857e-17 measured 3.1667253916517857e-17 exceeds b? False
+K0 0.0 delta 3.166725397985237e-17 measured 3.166725397985237e-17 exceeds b? True
+K0 3.814697265625e-06 delta 3.1667253916517857e-17 measured 3.166717376604927e-17 exceeds b? False
+K0 3.814697265625e-06 delta 3.166725397985237e-17 measured 3.166717376604927e-17 exceeds b? False
+one ulp 0x1.0000000000000p-30 0x1.0000000000001p-30 KE 0.5 0.5 same bytes False
+geometry comparison 0.5735647494682893 0.5735647494690893 strict relative False test07 True
+ID reversal identical ordered centers? False same set? True
+R (4, 3, 2) [(0, 0.7095112913514545), (0.5, 0.8430389971007675), (1, 1.0), (3, 1.9473684210526316)] inverse [(0.843, 0.49986520369218035), (1.677, 2.5446974828718467), (6.974749717625045, 7.037448448810753)]
+R (6, 4, 3) [(0, 1.4094208396532095), (0.5, 1.6775185575478853), (1, 2.0), (3, 4.108108108108108)] inverse [(0.843, -1.5051283747371476), (1.677, 0.49911657958993294), (6.974749717625045, 4.428892261111763)]
+fixed d2 remaining error ratio [(0.5, 1.4527736861562977), (1.0, 1.5000000000000004)]
+equal drops (0.5, 0.49, 0.48) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 1.0, 'd1_rel': 0.020833333333333353, 'd2_rel': 0.020833333333333353, 'reason': None} f2 False
+diverges at h->0 (1.3, 1.25, 1.2400000000000002) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 5.000000000000111, 'd1_rel': 0.04032258064516132, 'd2_rel': 0.008064516129032084, 'reason': None} f2 True
+honest slow (1.6260338320293148, 1.5656854249492382, 1.5264296051809971) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 1.5373110900845306, 'd1_rel': 0.039535663403829725, 'd2_rel': 0.025717412473525977, 'reason': None} f2 False
+sat oscillation (100.0, 102.0, 100.0) {'ga_ok': True, 'sat_ok': True, 'ord_ok': False, 'R': 1.0, 'd1_rel': 0.02, 'd2_rel': 0.02, 'reason': None} f2 True
+exact ga (17.0, 19.0, 20.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 2.0, 'd1_rel': 0.1, 'd2_rel': 0.05, 'reason': None} f2 True
+beyond ga (17.0, 18.999999999999996, 20.0) {'ga_ok': False, 'sat_ok': False, 'ord_ok': True, 'R': 1.9999999999999893, 'd1_rel': 0.09999999999999983, 'd2_rel': 0.050000000000000176, 'reason': None} f2 False
+exact first jump (16.0, 19.0, 20.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 3.0, 'd1_rel': 0.15, 'd2_rel': 0.05, 'reason': None} f2 True
+beyond first jump (15.999999999999998, 19.0, 20.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': False, 'R': 3.0000000000000018, 'd1_rel': 0.15000000000000008, 'd2_rel': 0.05, 'reason': None} f2 False
+between floor and theoretical (1.0803253, 1.03, 1.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 1.6775099999999954, 'd1_rel': 0.050325299999999906, 'd2_rel': 0.030000000000000027, 'reason': None} f2 True
+ldexp (17.0, 19.0, 20.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 2.0, 'd1_rel': 0.1, 'd2_rel': 0.05, 'reason': None} f2 True
+ldexp (1.057912597236394e-59, 1.182372902793617e-59, 1.2446030555722283e-59) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 2.0, 'd1_rel': 0.1, 'd2_rel': 0.05, 'reason': None} f2 True
+ldexp (2.7317946752402835e+61, 3.0531822840920815e+61, 3.2138760885179806e+61) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 2.0, 'd1_rel': 0.1, 'd2_rel': 0.05, 'reason': None} f2 True
+degenerate (1.0, 1.0, 1.0) {'ga_ok': True, 'sat_ok': True, 'ord_ok': False, 'R': 0.0, 'd1_rel': 0.0, 'd2_rel': 0.0, 'reason': None} f2 True
+degenerate (1.01, 1.0, 1.0) {'ga_ok': True, 'sat_ok': True, 'ord_ok': False, 'R': None, 'd1_rel': 0.010000000000000009, 'd2_rel': 0.0, 'reason': None} f2 True
+degenerate (1.03, 1.0, 1.0) {'ga_ok': True, 'sat_ok': False, 'ord_ok': False, 'R': None, 'd1_rel': 0.030000000000000027, 'd2_rel': 0.0, 'reason': None} f2 False
+degenerate (0.0, 0.0, 0.0) {'ga_ok': None, 'sat_ok': None, 'ord_ok': None, 'R': None, 'd1_rel': None, 'd2_rel': None, 'reason': 'ZERO_OR_NONFINITE_SCALE'} no fields None
+degenerate (1.0, nan, 1.0) {'ga_ok': None, 'sat_ok': None, 'ord_ok': None, 'R': None, 'd1_rel': None, 'd2_rel': None, 'reason': 'NONFINITE'} no fields None
+3A raw tiny d2 R inf
+time pair 1.05 1.0 {'pass': True, 'base': 1.05, 'fine': 1.0, 'rel_diff': 0.050000000000000044}
+time pair 1.0500000000009 1.0 {'pass': True, 'base': 1.0500000000009, 'fine': 1.0, 'rel_diff': 0.05000000000089999}
+time pair 1.0500000000011 1.0 {'pass': False, 'base': 1.0500000000011, 'fine': 1.0, 'rel_diff': 0.05000000000110005}
+time pair 0.0 0.0 {'pass': False, 'base': 0.0, 'fine': 0.0, 'rel_diff': None, 'reason': 'ZERO_DENOMINATOR'}
+time pair -1.0 -1.0 {'pass': True, 'base': -1.0, 'fine': -1.0, 'rel_diff': 0.0}
+time pair inf 1.0 {'pass': False, 'base': None, 'fine': 1.0, 'rel_diff': None, 'reason': 'MISSING_OR_NONFINITE'}
+time-grid coupling (1.145, 1.06, 1.01125) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 1.7435897435897403, 'd1_rel': 0.08405438813349811, 'd2_rel': 0.048207663782447535, 'reason': None} f2 True
+time-grid coupling (1.11125, 1.045, 1.0028125) {'ga_ok': True, 'sat_ok': False, 'ord_ok': True, 'R': 1.5703703703703804, 'd1_rel': 0.06606419445310079, 'd2_rel': 0.04206918043004033, 'reason': None} f2 False
+time diffs, hypothetical 48q included [{'pass': True, 'base': 1.145, 'fine': 1.11125, 'rel_diff': 0.030371203599550006}, {'pass': True, 'base': 1.06, 'fine': 1.045, 'rel_diff': 0.014354066985646053}, {'pass': True, 'base': 1.01125, 'fine': 1.0028125, 'rel_diff': 0.008413836086007978}]
+proxy gap {'pass': True, 'base': 1.0, 'fine': 1.0, 'rel_diff': 0.0} {'pass': False, 'base': 1.0, 'fine': 0.93, 'rel_diff': 0.07526881720430102}
+time bias 10pct {'pass': True, 'base': 1.1, 'fine': 1.0707106781186548, 'rel_diff': 0.027355029215557564}
+S9 denominator test 0.052 0.0494296577946768
+S9 minimax lower bounds are in source.txt

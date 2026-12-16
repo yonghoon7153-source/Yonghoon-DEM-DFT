@@ -1,0 +1,48 @@
+review a360abd40d009f1641c008b53633dc2d60e81ecd
+v0.1 to pin 306	158	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+registration diff sha256 dd7dfbdb9dd09e22f0e7eab6e978c2782c89605d3fc5fddcb5be76fc4d64b358
+s404 lines removed/added 0 55
+35.75 lines removed/added 2 8
+TECH_HOLD lines removed/added 3 10
+1.677 lines removed/added 8 12
+BLAS lines removed/added 3 6
+S9 lines removed/added 0 3
+L-A lines removed/added 13 17
+pin vs parent 10	0	docs/reviews/findings.json
+1	0	docs/session_20260923_progress.md
+changed scripts and data paths a360abd40d009f1641c008b53633dc2d60e81ecd^ 0
+changed scripts and data paths f3c89cc97 0
+3fde4e5127bf8473144b377e0cf157e3513c629c 2026-12-09T16:34:11+09:00
++    """Post-hoc amendment GC-1: sat=2.0% floor and grid R upper cap removed (R >= 0.843); C3-13 counterexamples stay FAIL."""
++        ord_ok = (d1 * d2 > 0.0) and (r_val >= GC_R_GRID[0])
++        ord_ok = (d1 * d2 > 0.0) and (lo <= r_val <= hi)
+ddaec68f0f640c0eaa47825336c2983bf741d1b7 2026-12-09T17:52:26+09:00
+-        ord_ok = (d1 * d2 > 0.0) and (r_val >= GC_R_GRID[0])
++        ord_ok = (d1 * d2 > 0.0) and (r_val >= GC_R_GRID[0]) and (d1_rel <= 0.15)
+-        ord_ok = (d1 * d2 > 0.0) and (lo <= r_val <= hi)
++        ord_ok = (d1 * d2 > 0.0) and (lo <= r_val <= hi) and (d1_rel <= 0.15)
+658818e7475ac52c54bee614cf9094a741010c55 2026-12-15T08:41:16Z
+A	docs/reviews/coating_3b0r2_hold_disposition_plan_20261215.md
+4d88d1f3bfe750a28e221ec531670638c8d70dd5 2026-12-15T10:57:02Z
+M	docs/reviews/coating_3b0r2_hold_disposition_plan_20261215.md
+bbb1e2723e860acb7e3c3ca65b8e018def755aff 2026-12-15T12:13:19Z
+M	docs/reviews/coating_stage3b0_c0_diag_20261215/README.md
+c519ab7f05026927c55d1922d06e96deffd9ac6c 2026-12-16T00:41:17Z
+A	docs/data/coating_stage3b0_c0_diag_20261215/README.md
+f3c89cc97b53daeaadd174c5e92f0542e4573ab6 2026-12-16T01:26:28Z
+A	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+A	docs/reviews/rebuttal_coat3b0r3_prereg_request_20261216.md
+6fc4be09c2af276460698becd2c49cfa7ef7c401 2026-12-16T02:56:31Z
+A	docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json
+M	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+M	docs/reviews/rebuttal_coat3b0r3_prereg_request_20261216.md
+a360abd40d009f1641c008b53633dc2d60e81ecd 2026-12-16T03:00:21Z
+
+658818e74 격자마다 시간쌍 [44, 175]
+658818e74 시간 검사는 36c 쌍으로 [176]
+658818e74 P_dwell 은 C-1 그대로 [180]
+a360abd40 격자마다 시간쌍 [45, 176]
+a360abd40 시간 검사는 36c 쌍으로 [177]
+a360abd40 P_dwell 은 C-1 그대로 [181]
+s404 scoped paths 218 matches ['docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json', 'docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md', 'docs/reviews/rebuttal_coat3b0r3_prereg_request_20261216.md']
+matches outside v0.2 trio 0
