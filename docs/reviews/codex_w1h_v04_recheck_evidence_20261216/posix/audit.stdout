@@ -1,0 +1,9 @@
+{"base": "5c14c273d606ed040047ab451c7d3336bd6ee376", "changes": ["285\t0\tscripts/test_suyoung_3d_wave1h.py"], "check": "diff", "end": "0013569cbb4a0c22caf7dd4465ec3470000301b6"}
+{"base": "0013569cbb4a0c22caf7dd4465ec3470000301b6", "changes": ["271\t40\tscripts/suyoung_3d_wave1h.py", "46\t7\tscripts/test_suyoung_3d_wave1h.py"], "check": "diff", "end": "4511291f2a88b85fcb3723a827105260a241b941"}
+{"base": "4511291f2a88b85fcb3723a827105260a241b941", "changes": ["2\t0\tdocs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"], "check": "diff", "end": "e61f54f08163829ade7f54cc5fb549c69eee6746"}
+{"check": "functions", "edited_after_red": ["TestV04OutputsAndTools.test_52_output_write_failure_is_a_fixed_code", "TestV04RawDigits.test_50_cli_reads_stored_digits_from_the_json_source_text", "TestV04RawDigits.test_51_api_reads_decimal_values_by_their_own_digits"], "new": 5, "original_preserved": 54}
+{"changed_sealed_files": 0, "check": "pins", "matched": 6, "reg_appended_lines": 2}
+{"changed_lines": [2, 13, 45, 46, 49, 51], "check": "delta", "legacy_equal": true}
+{"check": "mechanical", "count": 70, "prior_identical": true, "source_fail_to_go": 4, "source_pass_to_hold": 16}
+{"all_full_are_recompute": true, "check": "rows", "detail_rel_present": 6, "scopes": {"FULL": 6, "PARTIAL_NPZ_NOT_CHECKED": 24}}
+{"check": "files", "pipe_rc": [120], "tracebacks": 4}

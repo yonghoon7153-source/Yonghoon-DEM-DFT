@@ -1,0 +1,5 @@
+{"around": {"fail_to_fail": 122684, "pass_to_fail": 43228, "pass_to_pass": 14004}, "edges": 44, "ke_lower": {"fail_to_fail": 8, "fail_to_pass": 12, "pass_to_pass": 12}, "ordinary": {"fail_to_fail": 644, "pass_to_pass": 280}}
+{"edge": "0.01", "inner_parsed": "0.01", "inner_raw": "0.0099999999999999999", "next_down": "0.009999999999999998"}
+{"edge": "0.75861", "inner_parsed": "0.75861", "inner_raw": "0.7586099999999999999", "next_down": "0.7586099999999999"}
+{"edge": "0.8598", "inner_parsed": "0.8598", "inner_raw": "0.8597999999999999999", "next_down": "0.8597999999999999"}
+{"edge": "0.33018", "inner_parsed": "0.33018", "inner_raw": "0.3301799999999999999", "next_down": "0.3301799999999999"}
