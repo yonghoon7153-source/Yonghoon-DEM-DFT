@@ -1,0 +1,133 @@
+{
+  "NS_payloads": 10,
+  "G_pins": {
+    "evidence/reil_c4_env_20261124/00_s0_precheck.json": "c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c",
+    "evidence/reil_c4_env_20261124/09a_records.json": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0",
+    "scripts/reil_c4_env_reseal_check.py": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "reil_c6_rebuild_20261124/MANIFEST.json": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+  },
+  "November_RECORD": {
+    "science": 30,
+    "rows": 13398,
+    "hashed": 7657,
+    "blank_self": 34,
+    "blank_pyc": 5707,
+    "test_tools": 4
+  },
+  "lock_science_normalized_hashes": 30,
+  "old_options_sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14",
+  "planned": "1.0",
+  "implementation_names": [
+    "scipy/_lib/cobyqa/framework.py",
+    "scipy/_lib/cobyqa/main.py",
+    "scipy/_lib/cobyqa/problem.py",
+    "scipy/_lib/cobyqa/settings.py"
+  ],
+  "bundled": {
+    "pip-24.0-py3-none-any.whl": {
+      "equals_october_sha256": false,
+      "members_differing_from_october_install": [
+        {
+          "declared": true,
+          "new": [
+            "sha256=EtCzPV1HGcSG65jK42uCJO7zOhjjTOo_q8vcC6Q8Btk",
+            "273525"
+          ],
+          "old": [
+            "sha256=eU0Dn_3yd8BH4m8sfVj4Glhl2KDrcCSg-sEWT-pNJ88",
+            "281617"
+          ],
+          "path": "pip/_vendor/certifi/cacert.pem"
+        }
+      ],
+      "sha256": "9c51d6ade96c424e64356a9337fe15be2cce412b3ddb962f3efb61f63001d118",
+      "size": 2106360
+    },
+    "setuptools-79.0.1-py3-none-any.whl": {
+      "equals_october_sha256": true,
+      "members_differing_from_october_install": [],
+      "sha256": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+      "size": 1256281
+    }
+  },
+  "October_pip_sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+  "verified_tree_ids": {
+    "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+    "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+    "bms-balancing/evidence/reil_c4_env_20261013_outer_return": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+    "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+    "bms-balancing/reil_c6_20261005": "3ec46373da366265242e92df9c6e112e5ff100e0",
+    "bms-balancing/reil_c6_rebuild_20261006": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+    "bms-balancing/evidence/reil_p0_20261006": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+    "bms-balancing/evidence/reil_c6_n1_20261006": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+    "bms-balancing/evidence/reil_c5_impl_20261006": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+    "bms-balancing/evidence/reil_c5_pilot_20261006": "514e4dcd284f831a92e158ad4542136cc455f018",
+    "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+    "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+    "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+    "bms-balancing/reil_c6_rebuild_20261124": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+    "bms-balancing/evidence/reil_c4_env_20261124": "c3360890de50ab257e081bbc31256e87fef33b18",
+    "bms-balancing/evidence/reil_c4_env_20261124_after": "a549bace0d813492b44518aecd20962fa6ffa193",
+    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+    "bms-balancing/evidence/reil_c4a_20261208": "a0e845ce621397e4a1073fa90a7c117325673942"
+  },
+  "verified_file_hashes": {
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+    "bms-balancing/scripts/reil_c6_profile.py": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+    "degradation-degeneracy/tools/env_profile.py": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+    "bms-balancing/scripts/reil_c4_env_compare.py": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0",
+    "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt": "db63333bdaf1835444a86187215ed7faf06897eb8a247c667ed167a5ee1dc772",
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e",
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "bms-balancing/scripts/reil_c4a_env_gate.py": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+    "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md": "ecd18aeddb108f38aac22246bc7361f0c245a947e2640c54b28ebc12b8661f99",
+    "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+  },
+  "unverified": {
+    "bms-balancing/scripts/reil_c5_pilot.py": {
+      "only_git_oid_available": "0e5a9f3a83ca419d311f27e0a63d9f0f7ade0d6b",
+      "unverified_sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+    }
+  },
+  "approval_template_fields": 11,
+  "approval_template_pins": {
+    "runner_sha256": "81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3",
+    "harness_sha256": "55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e",
+    "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "profile_sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+    "gate_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+    "env_profile_sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+  },
+  "ledger_current_opening_literal_count": 0,
+  "selftest_tree": "73072dd8bdab643ec4267b27ea151e3a9ec799f4",
+  "v2_archive_sha256": "4c89f0670844574b8739549bd7d578d4213d3e3b04d53aa911d2502f6e464208",
+  "comparisons": {
+    "run": {
+      "v2_sha256": "8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5",
+      "v3_sha256": "81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3",
+      "diff_sha256": "e76e035e9315f7520c91726a2d1bde1ff553260439bbdff6b5310ad82be4ffb2",
+      "diff_bytes": 99880,
+      "added_incl_header": 827,
+      "removed_incl_header": 198
+    },
+    "harness": {
+      "v2_sha256": "19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8",
+      "v3_sha256": "55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e",
+      "diff_sha256": "47be128aee9fcd7aafb7c32c4ed58e3847914c9ea71051982709121bdac63acf",
+      "diff_bytes": 19396,
+      "added_incl_header": 201,
+      "removed_incl_header": 34
+    }
+  },
+  "wheel_files_identical_Oct_Nov": {
+    "science": 28,
+    "test": 4
+  },
+  "method": "Recorded evidence, not remeasurement of installed files. 11월 자료의 RECORD 원문과 개행 정규화 후 해시를 각각 검토했다. 10·11월 다운로드 목록의 이름·크기·해시를 대조했다."
+}

@@ -1,0 +1,758 @@
+{
+  "readme_inventory_entries": 74,
+  "meta_invariants": [
+    "7689ffb3f0386e240f57396c1d793fc6206eabd8",
+    ".git/index sha256 fe136f281b00bfd1a403c8eafc68b14f221873e1666cffea0ba8291ba77692d9 · status 줄 0",
+    17
+  ],
+  "main_logs": {
+    "main_green_repro_new": {
+      "rc": 0,
+      "stdout": "7802 B · sha256 ca145abda2c2bbaa22bc436d58050e2bdc550312e1fe56332c17c84799fefacc",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 49,
+      "status": "PASS",
+      "same_case_labels_and_results_as": "green_repro_new"
+    },
+    "main_red_pc1_v2": {
+      "rc": 1,
+      "stdout": "2471 B · sha256 87a59048b75176a8cee0804bbb0a90f2b980c3666c99fb82bccffbe7073b08e1",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 2,
+      "status": "FAIL",
+      "same_case_labels_and_results_as": "red_pc1_v2"
+    },
+    "main_red_repro_v2": {
+      "rc": 1,
+      "stdout": "15174 B · sha256 6aff33adc7aa69baebf203ea59954a93c9f9c8662ab95e49537ec872c0d705fe",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 49,
+      "status": "FAIL",
+      "same_case_labels_and_results_as": "red_repro_v2_final"
+    },
+    "main_red_s10p2_prefix": {
+      "rc": 1,
+      "stdout": "9741 B · sha256 783dbf85d427243347063891e93756a40ed91ff73f0f3a2e22695355d3fd2595",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 11,
+      "status": "FAIL",
+      "same_case_labels_and_results_as": "red_s10p2_prefix"
+    },
+    "main_red_s10p2c_prefix": {
+      "rc": 1,
+      "stdout": "6251 B · sha256 e4a4711d76bb52b07437e43dfc642eca6b6315946caacd93a364e4d9d9082f15",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 4,
+      "status": "FAIL",
+      "same_case_labels_and_results_as": "red_s10p2c_prefix"
+    },
+    "main_red_t75_prefix": {
+      "rc": 1,
+      "stdout": "3777 B · sha256 3836156983a16a6d5c1cc5dcc087a0ee462d36aaceee9e621ef8bdd5eb30fcce",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 2,
+      "status": "FAIL",
+      "same_case_labels_and_results_as": "red_t75_prefix"
+    },
+    "main_selftest_runner": {
+      "rc": 0,
+      "stdout": "27296 B · sha256 e032cc88135739aa9a651e8866ef34a0fe25924f4564aa8f805191b511687783",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_count": 150,
+      "status": "PASS",
+      "same_case_labels_and_results_as": "selftest_runner"
+    },
+    "mutation_proof_r3_1": {
+      "rc": 0,
+      "stdout": "20175 B · sha256 64b85a417c52592529ff8ee001143759f59fcacf938a612900ad48fdef0e002d",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutation_proof_r3_2": {
+      "rc": 0,
+      "stdout": "19465 B · sha256 dab4bccd47e16111019bc9ebc5e8f81df6114c5a641c2187f66754d33a4f745d",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutation_proof_r3_3": {
+      "rc": 0,
+      "stdout": "21441 B · sha256 3c33f6fd9a9726c74e0c6af619d7f7054ed223ef90451bbbdbed77c3660423f5",
+      "stderr": "0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "repro_red_green_IDs": [
+    "R-B1a",
+    "R-B1b",
+    "R-B1c",
+    "R-B1d",
+    "R-B2a",
+    "R-B2b",
+    "R-B2c",
+    "R-B2d",
+    "R-B2e",
+    "R-B2f",
+    "R-B2g",
+    "R-B2h",
+    "R-B2i",
+    "R-B2j",
+    "R-B3a",
+    "R-B3b",
+    "R-B3c",
+    "R-B3d",
+    "R-B3e",
+    "R-B3f",
+    "R-B3g",
+    "R-B3h",
+    "R-B3i",
+    "R-B3j",
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4e",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i",
+    "R-B5a",
+    "R-B5b",
+    "R-B5c",
+    "R-B5d",
+    "R-IF1a",
+    "R-IF1b",
+    "R-IF1c",
+    "R-IF1d",
+    "R-IF1e",
+    "R-IF1f",
+    "R-IF1g",
+    "R-IF2a",
+    "R-IF2b",
+    "R-IF2c",
+    "R-N1b",
+    "R-N1c"
+  ],
+  "other_RED_ids": {
+    "main_red_pc1_v2": [
+      "T80a",
+      "T80b"
+    ],
+    "main_red_s10p2_prefix": [
+      "T27c",
+      "T76a",
+      "T76b",
+      "T77a",
+      "T77b",
+      "T77c",
+      "T78",
+      "T79a",
+      "T79b",
+      "T80a",
+      "T80b"
+    ],
+    "main_red_s10p2c_prefix": [
+      "T77a",
+      "T77b",
+      "T77d",
+      "T77e"
+    ],
+    "main_red_t75_prefix": [
+      "T75a",
+      "T75b"
+    ]
+  },
+  "mutations": [
+    {
+      "shard": 1,
+      "mutants": 50,
+      "pairs_executed_FAIL": 66,
+      "extra_cases": 228,
+      "extra_mutants": 11,
+      "summary_sha256": "5e0f543c2e633e45db80adfc6231c7224892cda0ac61b0d2200eb40014dcffcf",
+      "RM0_PASS": 150,
+      "UNREACHED": 0
+    },
+    {
+      "shard": 2,
+      "mutants": 48,
+      "pairs_executed_FAIL": 90,
+      "extra_cases": 56,
+      "extra_mutants": 5,
+      "summary_sha256": "33290004510b5220fd36e5feebcfb456afbeeb3d22e1dadbd823871cbcbe0b96",
+      "RM0_PASS": 150,
+      "UNREACHED": 0
+    },
+    {
+      "shard": 3,
+      "mutants": 48,
+      "pairs_executed_FAIL": 93,
+      "extra_cases": 25,
+      "extra_mutants": 2,
+      "summary_sha256": "9fb9d06984ffb7cff2b502404ef5391e974a217f74621a9d212e02d6cccb5fe7",
+      "RM0_PASS": 150,
+      "UNREACHED": 0
+    }
+  ],
+  "mutant_ID_to_expected_executed_failure": {
+    "M01": [
+      "T1a"
+    ],
+    "M02": [
+      "T1f"
+    ],
+    "M03": [
+      "T7"
+    ],
+    "M04": [
+      "T9"
+    ],
+    "M05": [
+      "R-B5a",
+      "T12",
+      "T75a"
+    ],
+    "M06": [
+      "T2"
+    ],
+    "M07": [
+      "T34",
+      "T4"
+    ],
+    "M08": [
+      "T8"
+    ],
+    "M09": [
+      "T15"
+    ],
+    "M10": [
+      "T11",
+      "T11b",
+      "T11c"
+    ],
+    "M11": [
+      "T11c"
+    ],
+    "M12": [
+      "T11c"
+    ],
+    "M13": [
+      "T16"
+    ],
+    "M14": [
+      "T19"
+    ],
+    "M15": [
+      "T18"
+    ],
+    "M15b": [
+      "T18b"
+    ],
+    "M16": [
+      "T20"
+    ],
+    "M17": [
+      "T21"
+    ],
+    "M18": [
+      "T21"
+    ],
+    "M19": [
+      "T9b"
+    ],
+    "M20": [
+      "T1f"
+    ],
+    "M21": [
+      "T23"
+    ],
+    "M22": [
+      "T25"
+    ],
+    "M23": [
+      "T25b"
+    ],
+    "M24": [
+      "T24"
+    ],
+    "M25": [
+      "T26"
+    ],
+    "M27": [
+      "T28"
+    ],
+    "N01": [
+      "T1a",
+      "T30"
+    ],
+    "N02": [
+      "T32"
+    ],
+    "N03": [
+      "T33"
+    ],
+    "N04": [
+      "T34"
+    ],
+    "N05": [
+      "T40"
+    ],
+    "N06": [
+      "T41",
+      "T42"
+    ],
+    "N07": [
+      "T2a"
+    ],
+    "N08": [
+      "T44"
+    ],
+    "N09": [
+      "R-B2c",
+      "R-B2f",
+      "R-B2h",
+      "T45"
+    ],
+    "N10": [
+      "T50"
+    ],
+    "N11": [
+      "T52"
+    ],
+    "N12": [
+      "T53"
+    ],
+    "N13": [
+      "T54"
+    ],
+    "N14": [
+      "T65",
+      "T66"
+    ],
+    "N15": [
+      "T62"
+    ],
+    "N16": [
+      "R-N1c",
+      "T63",
+      "T64"
+    ],
+    "N17": [
+      "T60",
+      "T61"
+    ],
+    "N18": [
+      "T68",
+      "T69"
+    ],
+    "N19": [
+      "T20"
+    ],
+    "N20": [
+      "R-N2a",
+      "R-N2d"
+    ],
+    "N21": [
+      "R-N2b"
+    ],
+    "N22": [
+      "R-N2b"
+    ],
+    "N23": [
+      "T74"
+    ],
+    "N24": [
+      "R-N2d"
+    ],
+    "N25": [
+      "R-N3a"
+    ],
+    "N26": [
+      "R-N3b"
+    ],
+    "N27": [
+      "R-N1"
+    ],
+    "N28": [
+      "R-IF1g",
+      "R-W1",
+      "T45"
+    ],
+    "N29": [
+      "T27"
+    ],
+    "N30": [
+      "T27"
+    ],
+    "N31": [
+      "T27"
+    ],
+    "N32": [
+      "T27"
+    ],
+    "N33": [
+      "T27"
+    ],
+    "N34": [
+      "T27b"
+    ],
+    "N35": [
+      "T1g",
+      "T27"
+    ],
+    "N36": [
+      "T23",
+      "T9"
+    ],
+    "N37": [
+      "T27"
+    ],
+    "N38": [
+      "T27"
+    ],
+    "X01": [
+      "R-B1b"
+    ],
+    "X02": [
+      "R-B1a",
+      "R-B1b"
+    ],
+    "X03": [
+      "R-B1c",
+      "R-B1d",
+      "R-B2j"
+    ],
+    "X04": [
+      "R-B2j"
+    ],
+    "X05": [
+      "R-B2a",
+      "R-B2b",
+      "R-B2d",
+      "R-B2e",
+      "R-B2g",
+      "T40"
+    ],
+    "X06": [
+      "R-B2a",
+      "R-B2b",
+      "R-B2d"
+    ],
+    "X07": [
+      "R-B2g"
+    ],
+    "X08": [
+      "R-B2e"
+    ],
+    "X09": [
+      "R-B2i"
+    ],
+    "X10": [
+      "R-B2c"
+    ],
+    "X11": [
+      "R-B2h"
+    ],
+    "X12": [
+      "R-B2f"
+    ],
+    "X13": [
+      "R-B3a",
+      "R-B3b"
+    ],
+    "X14": [
+      "R-B3c",
+      "R-B3g",
+      "R-B3j"
+    ],
+    "X15": [
+      "R-B3g"
+    ],
+    "X16": [
+      "T72"
+    ],
+    "X17": [
+      "R-B3d",
+      "T73f"
+    ],
+    "X18": [
+      "T73a"
+    ],
+    "X19": [
+      "T73b"
+    ],
+    "X20": [
+      "T73c"
+    ],
+    "X21": [
+      "T73d"
+    ],
+    "X22": [
+      "T73e"
+    ],
+    "X23": [
+      "R-B3e"
+    ],
+    "X24": [
+      "R-B3h"
+    ],
+    "X25": [
+      "R-B3f"
+    ],
+    "X26": [
+      "R-B3i"
+    ],
+    "X27": [
+      "R-B4a",
+      "R-B4b",
+      "R-B4c",
+      "R-B4d",
+      "R-B4e",
+      "R-B4f",
+      "R-B4g",
+      "R-B4h",
+      "R-B4i",
+      "T71"
+    ],
+    "X28": [
+      "R-B4a",
+      "R-B4b",
+      "R-B4c",
+      "R-B4d",
+      "R-B4f",
+      "R-B4g",
+      "R-B4h",
+      "R-B4i",
+      "T71"
+    ],
+    "X29": [
+      "R-B4e",
+      "T71"
+    ],
+    "X30": [
+      "R-B4e",
+      "T27",
+      "T71"
+    ],
+    "X31": [
+      "R-B4i",
+      "T71"
+    ],
+    "X32": [
+      "R-B4a",
+      "R-B4b",
+      "R-B4c",
+      "R-B4e"
+    ],
+    "X33": [
+      "R-B4f"
+    ],
+    "X34": [
+      "R-B4g"
+    ],
+    "X35": [
+      "R-B4h"
+    ],
+    "X36": [
+      "R-B5a",
+      "T75a"
+    ],
+    "X37": [
+      "R-B5b"
+    ],
+    "X38": [
+      "R-B5c"
+    ],
+    "X39": [
+      "R-B5d"
+    ],
+    "X40": [
+      "T9c"
+    ],
+    "X41": [
+      "T26c"
+    ],
+    "X42": [
+      "R-B5b",
+      "T75b",
+      "T76a",
+      "T76b",
+      "T77a",
+      "T77b",
+      "T78",
+      "T79a",
+      "T79b"
+    ],
+    "X43": [
+      "R-IF1a"
+    ],
+    "X44": [
+      "R-IF1b"
+    ],
+    "X45": [
+      "R-IF1c",
+      "R-N2d"
+    ],
+    "X46": [
+      "R-IF1d"
+    ],
+    "X47": [
+      "R-IF1e"
+    ],
+    "X48": [
+      "R-IF1f"
+    ],
+    "X49": [
+      "R-IF1g"
+    ],
+    "X50": [
+      "R-IF2a"
+    ],
+    "X51": [
+      "R-IF2a"
+    ],
+    "X52": [
+      "R-IF2b"
+    ],
+    "X53": [
+      "R-IF2c"
+    ],
+    "X54": [
+      "R-B2i",
+      "R-N1b"
+    ],
+    "X55": [
+      "R-N1c"
+    ],
+    "X56": [
+      "T27"
+    ],
+    "X57": [
+      "T27"
+    ],
+    "X58": [
+      "T27"
+    ],
+    "X59": [
+      "T75a"
+    ],
+    "X60": [
+      "T75b",
+      "T76a",
+      "T76b",
+      "T77a",
+      "T77b",
+      "T78"
+    ],
+    "X61": [
+      "T75b",
+      "T76a",
+      "T76b",
+      "T77a",
+      "T77b"
+    ],
+    "X62": [
+      "T76a",
+      "T76b",
+      "T77a",
+      "T77b"
+    ],
+    "X63": [
+      "T76a"
+    ],
+    "X64": [
+      "T77a",
+      "T77b",
+      "T77d"
+    ],
+    "X65": [
+      "T27c",
+      "T76a",
+      "T77a",
+      "T77b",
+      "T77d"
+    ],
+    "X66": [
+      "T77a",
+      "T77b",
+      "T77c",
+      "T77d",
+      "T77e"
+    ],
+    "X67": [
+      "R-B5c",
+      "T77c",
+      "T77d",
+      "T77e"
+    ],
+    "X68": [
+      "T77a",
+      "T77b"
+    ],
+    "X69": [
+      "T77a",
+      "T77b",
+      "T77c",
+      "T77d"
+    ],
+    "X70": [
+      "T78"
+    ],
+    "X71": [
+      "T77e",
+      "T78"
+    ],
+    "X72": [
+      "T78"
+    ],
+    "X73": [
+      "T78"
+    ],
+    "X74": [
+      "T79a",
+      "T79b"
+    ],
+    "X75": [
+      "T79a",
+      "T79b"
+    ],
+    "X76": [
+      "T79b"
+    ],
+    "X77": [
+      "T80a"
+    ],
+    "X78": [
+      "T80b"
+    ],
+    "X79": [
+      "T77a",
+      "T77b"
+    ],
+    "X80": [
+      "T77d",
+      "T77e"
+    ],
+    "X81": [
+      "T77e"
+    ]
+  },
+  "distinct_expected_case_ids": 133,
+  "not_in_expected_pairs": [
+    "R-N2c",
+    "T10",
+    "T14",
+    "T17",
+    "T1b",
+    "T1c",
+    "T1d",
+    "T1e",
+    "T1h",
+    "T1i",
+    "T29",
+    "T3",
+    "T31",
+    "T5",
+    "T51",
+    "T6",
+    "T67"
+  ],
+  "method": "기존 로그·요약 JSON의 재계수. 시험 재실행 0회. 주 세션 meta 공통값은 시작·종료 HEAD, index SHA-256와 status 줄 수, 대조한 입력 이름 수다. 입력 해시는 각 파일 기록과 비교했다.",
+  "previous_74_ids_included": true
+}

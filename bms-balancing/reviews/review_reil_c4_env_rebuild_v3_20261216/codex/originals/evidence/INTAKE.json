@@ -1,0 +1,26 @@
+{
+  "result": "README 1-4 MATCH",
+  "target": "b447eb7e9afb394f672f0fb4dc238a246459e83a",
+  "root": "ad7cab13a0bf12db16fd05bfdd9bbb0254cb8fd8",
+  "trees": 23,
+  "blobs": 318,
+  "archive_names": 345,
+  "git_hash_object_no_filters": true,
+  "raw_git_object_hash_check": true,
+  "zip_crc32_and_payload_sha256": true,
+  "archive_bytes": 1943049,
+  "archive_sha256": "f4341e64b5fd81bec82abb29c963edba9b0d4f78f9d58840c52b1d06def6a8e2",
+  "prompt_sha256": "219fc88a1a2a873699ebfe07234696fd250cd5128f7d0e6386d6c45316b713fb",
+  "supplement_sha256": "2708bb3d02759439979a429d6e0396c57e580c4882ff1ce59928c0de8edb4faa",
+  "fixed_files": {
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2",
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640",
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",
+    "scripts/reil_c4_env_rebuild_run.py": "81b8c4147fd9f49d3fa0aa63614db4226c3f4709497e318f4b10f648009aa1d3",
+    "scripts/reil_c4_env_rebuild_harness.py": "55e48f5ca147ee3e3f083c6567bbc1bf71a72fa881a8c0c4f1c15c6c9c1f0c2e",
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": "566fbce0e3cc25c09387afc0f5d66fa0abb3b8b5e3c98fdbc5bb26d95a6c9fe9"
+  },
+  "prompt_bytes": 5374,
+  "supplement_bytes": 2996,
+  "method": "Archive bytes and Git objects checked offline, Git hash-object --no-filters only. Source and evidence inspected as data. No submitted program was run or imported."
+}
