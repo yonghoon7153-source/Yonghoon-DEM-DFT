@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 
 date: 2026-12-16
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, paste-blocks, kgy, uma, qe-gpu, g0]
-status: 블록 준비 (아직 안 돌림) · 사용자 '권고대로 kgy로 0단계 블록 만들어줘' (12-16) · 메인 세션 검토 12-16 (li2s_screen 지문 → d0292a02 · 시험만 더한 판) · 봉인 0ddb3b2d… 위에서만 돈다 · ⏭ 사용자가 S0-1 블록을 kgy 에 붙인다
+status: 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용자 '권고대로 kgy로 0단계 블록 만들어줘' (12-16) · 메인 세션 검토 12-16 (li2s_screen 지문 → d0292a02 · 시험만 더한 판) · 봉인 0ddb3b2d… 위에서만 돈다 · ⏭ 사용자가 S0-1 블록을 kgy 에 붙인다
 confidence: medium
 verificationStatus: unverified
 explored: false
