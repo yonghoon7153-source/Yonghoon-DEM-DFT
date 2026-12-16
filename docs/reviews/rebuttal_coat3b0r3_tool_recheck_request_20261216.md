@@ -2,7 +2,7 @@
 
 - 리뷰 핀 = 이 요청서를 담은 커밋 — sha 는 프롬프트에 적음 (가지 `claude/stoic-knuth-NObVQ-backup`).  프롬프트의 `<PIN>` · `<리포 주소>` 는 Claude 가 채워 드린다 (리포 주소 · 사람 이름은 이 파일에 쓰지 않는다).
 - **요청 ID** = COAT3B0R3-TOOL-RECHECK-1216 · **지난 회차** = COAT3B0R3-V04-RECHECK-1216 (리뷰 핀 `b0cc396bd` · 두 창 GO · 새 P1 0 · 대조표 `docs/reviews/rebuttal_compare_coat3b0r3_v04_20261216.md`) → 1저자 12-16 비준 (등록 v0.4 §10 Q1–Q14 권고대로 · 기록 커밋 `471b20c22`).
-- **만든 것**: 시험 먼저 커밋 `cf7dbae30` (시험 52 · 도구 없이 52 모두 실패) → 도구 커밋 `cd5ed03da` (도구 · 생성기 · 실행기 · 블록 · README · 변이 시험 · 시험 고침 7 · 변이 보강 5) → 이 요청서 커밋 (요청서 · 실행기 한 줄 고침 `sacct -P` · 블록 다시 생성 · `test_44` 보강 · 변이 R09 · README 정정 · 도구 파일은 그대로).  등록 문면 · 동결 자산 · 원자료 0 줄.
+- **만든 것**: 시험 먼저 커밋 `7f5d20522` (시험 52 · 도구 없이 52 모두 실패) → 도구 커밋 `ce10d3286` (도구 · 생성기 · 실행기 · 블록 · README · 변이 시험 · 시험 고침 7 · 변이 보강 5) → 이 요청서 커밋 (요청서 · 실행기 한 줄 고침 `sacct -P` · 블록 다시 생성 · `test_44` 보강 · 변이 R09 · README 정정 · 도구 파일은 그대로).  등록 문면 · 동결 자산 · 원자료 0 줄.
 - **지금 상황**: 등록 런 0 건 · 계산 서버 접속 0 · 잡 0 · 관문 시드 s404 MPM 걸음 0.  이 재확인 (두 창 새 P1 0) 뒤 → r2 HOLD 봉인 확인 (등록 Q13) → 발사 전 점검 (서버 s404 기하 재현 · 사전 측정) → 1저자 발사 승인 (등록 §4-4).
 - **반박 창** = Codex · agy 두 창에 같은 요청서.  이번 회차의 다른 창 판정문은 열지 않는다 (지난 회차 판정은 배경으로 읽어도 됨) · agy = Antigravity 표지 (Codex verified 아님).
 - **표지 (그대로)**: `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `posthoc_amendment: true` · `amendment_id: G3B0-R3-LA-C2` · 등록 `coating_stage3b0_r3_7disk_baseline_20261216_v1` · study scope `STAGE3B0_R3_7DISK_BASELINE_NU_FIXED_C2` · "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정" · "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정)".
@@ -53,7 +53,7 @@
 
 ## 3. 요청자가 돌린 것 (요청자 보고 · 이 컨테이너 · 새 등록 런 0)
 
-- **시험 먼저**: `cf7dbae30` 에서 52 개 모두 실패 — 오류 51 (도구 모듈 없음 48 · 생성기 모듈 없음 2 · README 없음 1) · 실패 1 (실행기 없음 · bash 127).  지금 시험 파일 (`cd5ed03da`) 을 도구 파일 없는 사본에 돌려도 같은 52 개가 같은 이유로 실패.
+- **시험 먼저**: `7f5d20522` 에서 52 개 모두 실패 — 오류 51 (도구 모듈 없음 48 · 생성기 모듈 없음 2 · README 없음 1) · 실패 1 (실행기 없음 · bash 127).  지금 시험 파일 (`ce10d3286`) 을 도구 파일 없는 사본에 돌려도 같은 52 개가 같은 이유로 실패.
 - **도구 뒤**: 52 / 52 통과 — 가벼운 51 (`S3R3_SKIP_HEAVY=1` · 84 s) · 무거운 `test_39` (18 · 24 · 36 · 48c × 200 걸음 감싸개 있음 ↔ 없음 비트 같음 · 594.8 s).
 - **시험 고침 7** (도구 뒤 · 기대값 · 합성 입력이 틀렸던 곳 · README §7 에 하나씩 이유): `test_14` (`judge_la` 비교 범위) · `test_07` (결합 순서 예가 같은 비트였음) · `test_11` (NaN 이 재료 갱신에서 먼저 멈춤) · `test_23` (시도 번호 어긋난 합성) · `test_29` (대역 함수가 리포 파일 안에서 예외) · `test_33` (자기 일관 아닌 압착 0 영수증) · `test_38` (명목 dt 입력이 두 쪽에서 달랐음 → `run_smoke` 에 `dt_nominal` 인자).
 - **변이**: 1 회차 48 개 중 42 잡힘 · 6 살아남음 (M03 · M04 · M31 · M39 · M40 · R02 = 시험 구멍) → 시험 보강 5 곳 (`test_07` · `test_40` · `test_36` · `test_24` · `test_43` · 도구 무변경) → 2 회차 48 / 48 잡힘 → (실행기 `sacct -P` 고침 + 변이 R09) 3 회차 49 / 49 잡힘.  결과 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round{1,2,3}_20261216.jsonl`.
@@ -61,7 +61,7 @@
 - **기존 코팅 시험** (바뀐 기존 파일 0): `USER=root` 로 104 개 = 102 통과 · 2 실패 (동결 3B `test_IM01_…` · `test_T_3B3_…` = 해석 각 오차 8.54e-07 ° > 문턱 1e-9 ° · 도구 파일 없는 사본에서도 같음).  `USER` 없는 셸에서는 동결 r2 실행기 시험 5 개가 `USER: unbound variable` 로 더 실패한다 (같은 다섯을 `USER=root` 로 = 5 / 5 통과).
 - **도구 출력 (MPM 걸음 0)**: `--check` = `CHECK_R3_OK` (팔 9 · 잠금 3A · 3B · 동결 핀 · 엔진 소스 · s404 기하 규칙 4 / 4 · 기록과 칸마다 엄격 대조 불일치 0) · `--plan` = 9 팔 · 걸음 합 1,035,634 · 생성기 `--check` = `CHECK_OK` (핀 18).
 - **지문** (리뷰 핀 기준): 도구 sha256 `561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab` (도구 커밋과 같음) · 실행기 md5 `512f04d59e1923e3da0bd9e083f71df2` (블록 게이트 · 도구 커밋 판 `5497b8f4…` 에서 `sacct -P` 한 줄 바뀜).
-- **범위**: `git diff --stat 471b20c22 cd5ed03da` = 9 파일 (모두 새 파일 · 시험 파일 포함 · 7,554 줄 더함 · 지운 줄 0).  동결 3A · 3B · pilot · r2 · C-0 드라이버 · `docs/data` · 등록 초안 · C-0 · r2 실행 폴더 = 빈 출력.  `git diff --stat cf7dbae30 cd5ed03da -- scripts/test_coating_mpm_stage3b0_r3.py` = +69 · −16 (고침 7 · 보강 5).  이 요청서 커밋의 변경 = 요청서 · 실행기 (`sacct -P` 한 줄) · 블록 (다시 생성) · 시험 파일 (`test_44` 와 가짜 `sacct`) · 변이 하네스 (R09) · 3 회차 결과 · README.
+- **범위**: `git diff --stat 471b20c22 ce10d3286` = 9 파일 (모두 새 파일 · 시험 파일 포함 · 7,554 줄 더함 · 지운 줄 0).  동결 3A · 3B · pilot · r2 · C-0 드라이버 · `docs/data` · 등록 초안 · C-0 · r2 실행 폴더 = 빈 출력.  `git diff --stat 7f5d20522 ce10d3286 -- scripts/test_coating_mpm_stage3b0_r3.py` = +69 · −16 (고침 7 · 보강 5).  이 요청서 커밋의 변경 = 요청서 · 실행기 (`sacct -P` 한 줄) · 블록 (다시 생성) · 시험 파일 (`test_44` 와 가짜 `sacct`) · 변이 하네스 (R09) · 3 회차 결과 · README.
 
 ## 4. 돌릴 명령 (읽기 · 짧은 연기 시험만 · 서버 없이 · 리포 루트에서)
 
@@ -72,7 +72,7 @@ git diff --stat 471b20c22 <PIN> -- scripts/coating_mpm_stage3a.py scripts/coatin
 sha256sum scripts/coating_mpm_stage3a.py scripts/coating_mpm_stage3b.py scripts/coating_mpm_impact_pilot.py scripts/coating_mpm_stage3b_r2.py scripts/coating_mpm_stage3b0_c0_diag.py scripts/coating_mpm_stage3b0_r3.py
 
 # 시험 먼저 커밋 뒤 시험 파일에 생긴 변화 (고침 7 + 보강 5 · README §7 과 대조)
-git diff cf7dbae30 <PIN> -- scripts/test_coating_mpm_stage3b0_r3.py
+git diff 7f5d20522 <PIN> -- scripts/test_coating_mpm_stage3b0_r3.py
 
 # 도구 · 블록 (MPM 걸음 0)
 python3 -I scripts/coating_mpm_stage3b0_r3.py --plan

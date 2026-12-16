@@ -26140,35 +26140,50 @@
   {
    "id": "R3VA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V03-P2-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "PINCH 중 NaN 이면 동결 _exact_pinch_window_stats 가 P_bar_W = -1.0 (유한 음수) 를 내고 blade_projection_diag 집계가 빠짐",
-   "note": "판정문 §2 · 도구 단계 요구 (감싸개가 파생 결측으로 읽기) · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지)"
+   "note": "판정문 §2 · 도구 단계 요구 (감싸개가 파생 결측으로 읽기) · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지) · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3VA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V03-P3-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "동결 s3b._sanitize_json 자기 재귀 (L156 · L158 · L160) 를 단순히 감싸면 NaN 하나가 세 번 기록됨",
-   "note": "판정문 §2 · 재귀 깊이 0 에서만 기록 · 도구 단계 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지)"
+   "note": "판정문 §2 · 재귀 깊이 0 에서만 기록 · 도구 단계 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지) · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3VA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V03-P3-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "ldexp 정규화 뒤 ord_ok == True ∧ R is None 은 float64 에서 도달 불가 (방어 규칙은 무해)",
-   "note": "판정문 §2 · 단위 시험 = 합성 출력 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지)"
+   "note": "판정문 §2 · 단위 시험 = 합성 출력 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지) · 12-16 agy V04 재확인 = §11 문장 뜻 일치 (닫힘 = r3 도구 구현 재확인 몫 · open 유지) · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3VC-P201",
@@ -26221,7 +26236,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "양수 건 기록에서 걸음 번호를 보존한 채 K_after 와 w 를 함께 맞바꾸면 줄 산술 · 순서 · 집계 대조가 모두 통과 (주판정의 합 · 위반 수는 그대로)",
-   "note": "판정문 R3P-201 반례 (B26–32) · Codex 가 R3P-201 아래 한 번만 셈 · 고칠 문장 = 한정 (\"번호를 보존한 채 서로 일관된 값 묶음을 교환한 경우의 검출은 보장하지 않는다\") 또는 호출 시점 순서 해시 대조 · v0.4 FIX-3 (1저자 Q2) · 12-16 고침 = 등록 초안 v0.4 §6-1 이 교차 검사가 잡는 것 (Codex 한정 두 문장 · 순서 해시 넣지 않음 · 1저자 Q2) · §8-10 한 줄 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "note": "판정문 R3P-201 반례 (B26–32) · Codex 가 R3P-201 아래 한 번만 셈 · 고칠 문장 = 한정 (\"번호를 보존한 채 서로 일관된 값 묶음을 교환한 경우의 검출은 보장하지 않는다\") 또는 호출 시점 순서 해시 대조 · v0.4 FIX-3 (1저자 Q2) · 12-16 고침 = 등록 초안 v0.4 §6-1 이 교차 검사가 잡는 것 (Codex 한정 두 문장 · 순서 해시 넣지 않음 · 1저자 Q2) · §8-10 한 줄 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md) · 12-16 r3 도구 시험이 이 한계를 보여 줌 (닫는 것 아님 · 알려진 한계)",
    "claimed_fixed_sha": "1e7a1a86c",
    "evidence_tests": [
     "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
@@ -26289,13 +26304,18 @@
   {
    "id": "R3WC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V04-201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V04-RECHECK-1216 · 리뷰 핀 b0cc396bd · ZIP f0f0a329 · stable patch-id 918b6527daeb · 반입 d4cd3c869)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v04_recheck_20261216.md",
    "title": "§11 의 'PINCH 비유한' 을 단계 전체로 읽으면 하중과 무관한 독립 훼손 (예: K_after NaN · 저장값 1 ULP) 까지 비교에서 빠질 수 있음",
-   "note": "제안 문장 = 하중 입력의 비유한에서 직접 파생된 창 · 집계만 뺀다 · 걸음 수와 유한한 독립 하중은 계속 대조 · NaN 법선 충격량은 양수 횟수 · 최댓값을 갱신하지 않는다 · 처분 = 알려진 한계 → r3 도구 단계 시험 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v04_20261216.md"
+   "note": "제안 문장 = 하중 입력의 비유한에서 직접 파생된 창 · 집계만 뺀다 · 걸음 수와 유한한 독립 하중은 계속 대조 · NaN 법선 충격량은 양수 횟수 · 최댓값을 갱신하지 않는다 · 처분 = 알려진 한계 → r3 도구 단계 시험 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v04_20261216.md · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3WC-P301",
@@ -26306,7 +26326,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-V04-RECHECK-1216 · 리뷰 핀 b0cc396bd · ZIP f0f0a329 · stable patch-id 918b6527daeb · 반입 d4cd3c869)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v04_recheck_20261216.md",
    "title": "r2 L517 KE 부울은 (1, ±∞) 에서 True — 부울 하나로 유한성 보증 불가 (§6-4 L353 괄호 설명)",
-   "note": "제안 문장 = \"KE 합이 NaN 인 예에서 비교는 False 다 · 부울이 True 여도 두 피연산자의 정제 전 기록을 확인한다\" · 처분 같음 · 알려진 한계"
+   "note": "제안 문장 = \"KE 합이 NaN 인 예에서 비교는 False 다 · 부울이 True 여도 두 피연산자의 정제 전 기록을 확인한다\" · 처분 같음 · 알려진 한계 · 12-16 r3 도구 시험이 이 한계를 보여 줌 (닫는 것 아님 · 알려진 한계)"
   },
   {
    "id": "R3WC-P302",
@@ -26322,24 +26342,34 @@
   {
    "id": "R3WA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V04-P3-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V04-RECHECK-1216 · 리뷰 핀 b0cc396bd · ZIP 15f2e5b7 · stable patch-id 36e4283e11e2 · 반입 be025becf)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v04_recheck_20261216.md",
    "title": "동결 r2 L398–403 잠금 검사 RuntimeError 가 except 밖에서 raise 되어 __cause__ · __context__ 가 None",
-   "note": "r3 는 r2._verify_locked_upstream_hashes 를 읽기 전용으로 감싸 원 예외 (MemoryError 포함) 와 자리를 보존 · 도구 단계"
+   "note": "r3 는 r2._verify_locked_upstream_hashes 를 읽기 전용으로 감싸 원 예외 (MemoryError 포함) 와 자리를 보존 · 도구 단계 · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3WA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V04-P3-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V04-RECHECK-1216 · 리뷰 핀 b0cc396bd · ZIP 15f2e5b7 · stable patch-id 36e4283e11e2 · 반입 be025becf)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v04_recheck_20261216.md",
    "title": "동결 r2 L319 · L626 math.fsum 이 극대 유한값 (> 1e308) 합에서 OverflowError 가능 · ord_ok 거짓 GC-1 출력 (1.01,1,1) · (1.03,1,1) 단위 시험 필요",
-   "note": "도구 단계 (§11 GC-1 단위 시험)"
+   "note": "도구 단계 (§11 GC-1 단위 시험) · 12-16 고침 = r3 도구 (시험 먼저 7f5d20522 · 도구 ce10d3286 · sha256 561f5b62… · 시험 52/52 · 변이 49/49 · README §8 대응표) · 닫힘 확인 = 두 창 구현 재확인 COAT3B0R3-TOOL-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "ce10d3286",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3WA-P303",
