@@ -62,6 +62,13 @@ export interface AppData {
 
 const KEY = "rehearsal-lab/v1";
 
+/** 저장된 설정 + 기본값 · {topic}·{dday} 는 비어 있으면 기본값으로 (예전에 빈 값으로 저장된 기기 마이그레이션) · 비어 있지 않은 값은 그대로 */
+export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
+  const m: Settings = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
+  for (const k of ["researchTopic", "talkDate"] as const) if (typeof m[k] !== "string" || !m[k].trim()) m[k] = DEFAULT_SETTINGS[k];
+  return m;
+}
+
 export function load(): AppData {
   const base: AppData = {
     settings: { ...DEFAULT_SETTINGS },
@@ -79,7 +86,7 @@ export function load(): AppData {
     const raw = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (!raw) return base;
     const d = JSON.parse(raw);
-    return { ...base, ...d, settings: { ...DEFAULT_SETTINGS, ...(d.settings ?? {}) }, habit: { ...initialHabit(), ...(d.habit ?? {}) } };
+    return { ...base, ...d, settings: mergeSettings(d.settings), habit: { ...initialHabit(), ...(d.habit ?? {}) } };
   } catch {
     return base;
   }

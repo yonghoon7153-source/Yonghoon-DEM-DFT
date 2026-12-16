@@ -7,7 +7,7 @@ import { itemScore } from "../src/lib/score.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
 import { say, vocative, gateEmotion, toneFor, endsWithHonorific, josa, applyJosa } from "../src/lib/dialogue.ts";
 import { CRITIQUES } from "../src/data/kb.ts";
-import { DEFAULT_SETTINGS } from "../src/lib/store.ts";
+import { DEFAULT_SETTINGS, mergeSettings } from "../src/lib/store.ts";
 import { contextVars } from "../src/lib/dialogue.ts";
 import { toEmotion, assetKeys, EXTERNAL_TO_V4 } from "../src/lib/mascotKeys.ts";
 import { mediaErrorMessage } from "../src/lib/sense.ts";
@@ -260,4 +260,17 @@ test("권한·장치: 거부 · 없음 · 사용 중 · 보안 연결 아님 →
   assert.match(mediaErrorMessage({ name: "NotReadableError" }, "mic"), /다른 앱/);
   assert.match(mediaErrorMessage(null, "mic"), /https/);
   assert.match(mediaErrorMessage(new Error("x"), "mic"), /권한을 확인/);
+});
+
+test("설정 마이그레이션: 빈 값으로 저장된 topic·발표일은 기본값 · 직접 넣은 값은 그대로 · 다른 설정은 보존", () => {
+  const old = mergeSettings({ researchTopic: "", talkDate: "  ", name: "용훈", voiceVolume: 0.5 });
+  assert.equal(old.researchTopic, "전고체 건식 양극 DEM·DFT");
+  assert.equal(old.talkDate, "2026-12-29");
+  assert.equal(old.name, "용훈");
+  assert.equal(old.voiceVolume, 0.5);
+  const mine = mergeSettings({ researchTopic: "Nd 계면 산화", talkDate: "2027-01-15" });
+  assert.equal(mine.researchTopic, "Nd 계면 산화");
+  assert.equal(mine.talkDate, "2027-01-15");
+  assert.equal(mergeSettings(null).researchTopic, DEFAULT_SETTINGS.researchTopic);
+  for (const e of Object.values(EXTERNAL_TO_V4)) assert.ok((EMOTIONS as readonly string[]).includes(e), `별칭 대상이 v4 키가 아님: ${e}`);
 });
