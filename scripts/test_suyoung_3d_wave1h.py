@@ -72,6 +72,17 @@ and a NumPy float64 NaN kept with the required-field check).  The API type rule 
 whose text is the same number" to exact types (a subclass's float() can differ from its str() too) and test_62 got
 two sub-cases for it (a subclass with the float's own text, a NumPy float64 printed by NumPy's legacy mode as another
 number); the last run (21 mutations) caught all.
+
+v0.7 (narrow recheck W1H-V06-RECHECK-1216: Codex HOLD, agy GO; tests written before the tool fix): classes TestV07*
+turn Codex H6-P101 / H6-P201 / H6-P202 and agy W1HV06-P2-01 / P2-02 / P3-01 (ledger W1HJC-P101, W1HJC-P201,
+W1HJC-P202, W1HJA-P201, W1HJA-P202, W1HJA-P301) into failing tests: a value of an API record is a number, text or
+container of exactly a named type before any container is walked (a tuple subclass that gives float() a number -
+Codex's Reading / Printed - was walked as a container and then read as a number: GO / GO on a negative KE, the exact
+transport tie turned to GO); a refused value is read no further (no float(), str(), comparison or hash on it; an object
+array whose value overflows a float, a status or packing hash given as an array made the evaluator raise instead of
+returning a record); a usage error whose stderr pipe has lost its reader (exit status 120 when stderr was buffered); a
+standard stream closed before the start (1>&-: the help text went to stderr with status 0 or 1; 2>&-: argparse's usage
+line went to stdout in front of the fixed-code record).  No earlier test or fixture is changed.
 """
 from __future__ import annotations
 
@@ -90,6 +101,7 @@ import sys
 import tarfile
 import tempfile
 import types
+from typing import NamedTuple
 import unittest
 from unittest import mock
 
@@ -3509,6 +3521,439 @@ class TestV06OutputsAndParser(unittest.TestCase):
                              ("EVAL_W1H", "OUTPUT_WRITE_FAILED", ["output_write_failed:ValueError"]))
             ev = json.loads((full / "eval.json").read_text(encoding="utf-8"))
             self.assertTrue(ev["both_go"], ev["tech_reasons"])
+
+
+class _Reading(NamedTuple):
+    """Codex H6-P101 (W1H-V06-RECHECK-1216 api.py): a tuple subclass that holds one text and gives float() its number."""
+    text: str
+
+    def __float__(self) -> float:
+        return float(self.text)
+
+
+class _Printed(NamedTuple):
+    """The same, and str() is the text (the frozen transport arithmetic reads a row value through str())."""
+    text: str
+
+    def __float__(self) -> float:
+        return float(self.text)
+
+    def __str__(self) -> str:
+        return self.text
+
+
+class _ClassTuple:
+    """No tuple at all, but its own __class__ tells isinstance() it is one, and float() gives -1e-400 (= -0.0).  Only
+    type() cannot be told otherwise."""
+    __class__ = property(lambda self: tuple)  # type: ignore[assignment]
+
+    def __iter__(self):
+        return iter(())
+
+    def __len__(self) -> int:
+        return 0
+
+    def __float__(self) -> float:
+        return float("-1e-400")
+
+
+class _ClassText:
+    """Tells isinstance() it is a str through its own __class__; comparing it fails."""
+    __class__ = property(lambda self: str)  # type: ignore[assignment]
+    __hash__ = object.__hash__
+
+    def __eq__(self, other):
+        raise RuntimeError("compare")
+
+    def __ne__(self, other):
+        raise RuntimeError("compare")
+
+
+class _NumberList(list):
+    """A list subclass that gives float() a number."""
+
+    def __float__(self) -> float:
+        return float("-1e-400")
+
+
+class _NumberDict(dict):
+    """A dict subclass that gives float() a number."""
+
+    def __float__(self) -> float:
+        return float("-1e-400")
+
+
+class _GetRaises(dict):
+    """A dict subclass whose lookups run code of its own (here they fail); walking its items works."""
+
+    def get(self, *args, **kw):
+        raise RuntimeError("lookup")
+
+    def __getitem__(self, key):
+        raise RuntimeError("lookup")
+
+    def __contains__(self, key):
+        raise RuntimeError("lookup")
+
+
+class _BadKey:
+    """A dict key that is not text; its str(), repr() and format() fail."""
+
+    def __str__(self) -> str:
+        raise RuntimeError("key text")
+
+    __repr__ = __str__
+
+    def __format__(self, spec: str) -> str:
+        raise RuntimeError("key text")
+
+
+class _Touched(float):
+    """A float subclass that records each special method the tool calls on it (float(), str(), comparisons ...)."""
+    calls: list = []
+
+
+def _touched_method(name: str):
+    base = getattr(float, name)
+
+    def method(self, *args):
+        _Touched.calls.append(name)
+        return base(self, *args)
+
+    method.__name__ = name
+    return method
+
+
+for _name in ("__float__", "__int__", "__str__", "__repr__", "__format__", "__eq__", "__ne__", "__lt__", "__le__",
+              "__gt__", "__ge__", "__hash__", "__bool__", "__round__", "__trunc__", "__abs__", "__neg__", "__pos__",
+              "__add__", "__sub__", "__mul__", "__truediv__"):
+    setattr(_Touched, _name, _touched_method(_name))
+
+
+def _within_seconds(seconds: float, fn) -> tuple:
+    """fn() under a POSIX interval timer: (True, result), or (False, None) when it runs longer (an endless walk)."""
+    import signal  # noqa: PLC0415
+
+    class _Late(Exception):
+        pass
+
+    def _alarm(signum, frame):
+        raise _Late()
+
+    old = signal.signal(signal.SIGALRM, _alarm)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return True, fn()
+    except _Late:
+        return False, None
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def _closed_stream_run(tool: Path, argv2: list, close: str, cwd: str, env: dict):
+    """Run the tool with standard output ('1'), standard error ('2') or both ('12') closed by the shell before exec,
+    so the interpreter starts with sys.stdout / sys.stderr = None (agy W1HV06-P2-02 used a preexec close)."""
+    import subprocess  # noqa: PLC0415
+    redir = {"1": "1>&-", "2": "2>&-", "12": "1>&- 2>&-"}[close]
+    cmd = ["/bin/sh", "-c", f'exec "$@" {redir}', "sh", sys.executable, "-B", str(tool), *argv2]
+    return subprocess.run(cmd, cwd=cwd, env=env, check=False,
+                          stdout=None if "1" in close else subprocess.PIPE,
+                          stderr=None if "2" in close else subprocess.PIPE)
+
+
+class TestV07NumbersAndRecords(unittest.TestCase):
+    def test_66_api_values_are_of_a_named_type_before_any_walk(self):
+        """Codex H6-P101 (P1, ledger W1HJC-P101; reopens W1HIC-P102, W1HHC-P101): the v0.6 type rule looked at a value
+        only when it was no dict / list / tuple, and those three were taken by isinstance() and walked.  A tuple
+        subclass that gives float() a number (Codex's Reading / Printed, one text each) was walked as a container (its
+        text passed as text) and then read as a number by the frozen checks: H1 KE Reading('-1e-400') = -0.0 gave GO /
+        GO with all four state files checked (FULL / THIS_RUN); KE Reading('0.0000001') passed the six-digit rule; a row
+        Printed('4.5900000000000001') on the exact transport tie 5.10 : 4.59 was read as 4.59 by the digit rule and as
+        ...0001 by the frozen exact product (str()): GO / GO instead of the tie's SCIENTIFIC_HOLD.  The same class: a
+        list or dict subclass with __float__, and an object whose own __class__ tells isinstance() it is a tuple.
+        v0.7: only dict / list / tuple of exactly those types are walked, every other value is read by type() before any
+        conversion - a value of another type is raw_number_type and the pair goes no further (A-9: no scientific
+        comparison, no state-file check).  A plain tuple keeps its required-field code; 0, the exact tie and the 12c
+        binding controls keep their verdicts."""
+        w1h = _import_w1h()
+        ke = ("ke_am_over_wext_target",)
+        refused_ke = [_Reading("-1e-400"), _Reading("0.0000001"), _Printed("-1e-400"), _ClassTuple(), _NumberList(),
+                      _NumberDict()]
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            argv, patched, _paths = _cli_full_setup(w1h, tdp)
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
+                with mock.patch.object(w1h, "evaluate_w1h_refine_12c_14c",
+                                       wraps=w1h.evaluate_w1h_refine_12c_14c) as call:
+                    rc, _out = _run_main(w1h, argv)
+                self.assertEqual(rc, 0)
+                args, kw = call.call_args
+                self.assertEqual(kw["input_errors"], {})
+
+                def replay(path, val):
+                    """The evaluator's arguments as the CLI passed them, with one H1 field changed (Codex api.py)."""
+                    a = copy.deepcopy(args)
+                    cur = a[1]
+                    for k in path[:-1]:
+                        cur = cur[k]
+                    cur[path[-1]] = val
+                    sink: dict = {}
+                    with mock.patch.object(w1g, "_check_arm_mechanical", wraps=w1g._check_arm_mechanical) as mech, \
+                            mock.patch.object(w1h, "read_npz_identity_w1h", wraps=w1h.read_npz_identity_w1h) as npz:
+                        res = w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink))
+                    mech_h1 = any(c.args and c.args[0] is a[1] for c in mech.call_args_list)
+                    return res, sink, mech_h1, npz.call_count
+
+                res, _sink, mech_h1, n_npz = replay(ke, 0)
+                self.assertEqual((res["both_go"], res["check_scope"], res["run_stamp_scope"], mech_h1, n_npz),
+                                 (True, "FULL", "THIS_RUN", True, 4), res["tech_reasons"])
+                res, _sink, _mech, _n = replay(ke, Decimal("-1e-400"))
+                _assert_tech(self, res, "s101_14c:raw_number_underflow")
+                res, _sink, _mech, n_npz = replay(ke, ("-1e-400",))         # a plain tuple: its required-field code
+                _assert_tech(self, res, "s101_14c:required_field:ke_am_over_wext_target")
+                self.assertFalse(any("raw_" in t for t in res["tech_reasons"]), res["tech_reasons"])
+                self.assertEqual((res["check_scope"], n_npz), ("FULL", 4))
+                for val in refused_ke:
+                    where = type(val).__name__
+                    res, sink, mech_h1, n_npz = replay(ke, val)
+                    _assert_tech(self, res, "s101_14c:raw_number_type")
+                    self.assertEqual((res["check_scope"], res["next_step"], mech_h1, n_npz),
+                                     ("PARTIAL_NPZ_NOT_CHECKED", "stop_report_to_first_author", False, 2), where)
+                    _no_number_from(self, sink, "s101", where)
+                    _scan_public(self, w1h, res, where=f"api:{where}")
+        # the exact transport tie (s101 5.10 : 4.59 = 10 %, SCIENTIFIC_HOLD) with one 14c row value of another type
+        b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+
+        def ev(path, val, sink=None, **over):
+            r101, h1, r202, h2 = _four_receipts(w1h, run_id=TEST_RUN_ID, **over)
+            cur = h1
+            for k in path[:-1]:
+                cur = cur[k]
+            cur[path[-1]] = val
+            return w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                   run_id=TEST_RUN_ID, detail_sink=sink)
+
+        row = ("tau2_geom16", "offsets", 1, "tau2_bulk_fv")
+        hold = ([], "GO", "SCIENTIFIC_HOLD")
+        for val in (4.59, np.float64(4.59), Decimal("4.5900"), Decimal("459e-2")):
+            res = ev(row, val, t_h1=4.59)
+            self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]), hold,
+                             repr(val))
+        tie_refused = [_Printed("4.5900000000000001"), _Printed("4.59"), _Reading("4.5900000000000001"), _ClassTuple(),
+                       _NumberList(), _NumberDict()]
+        for val in tie_refused:
+            where = ("tie", type(val).__name__)
+            sink: dict = {}
+            res = ev(row, val, sink, t_h1=4.59)
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            _no_number_from(self, sink, "s101", where)
+            _scan_public(self, w1h, res, where=f"api:{where}")
+        # the refused types of the last round stay refused at both places (regression)
+        last_round = [np.array(Decimal("-1e-400")), np.float32(0.0), _TextKe(0.000249)]
+        if np.finfo(np.longdouble).nmant > 52:
+            last_round.append(np.longdouble("-1e-400"))
+        for path, over in ((ke, {}), (row, {"t_h1": 4.59})):
+            for val in last_round:
+                _assert_tech(self, ev(path, val, **over), "s101_14c:raw_number_type")
+        # the 12c binding reads the recompute by the same types (a C1R value given as a tuple subclass)
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+
+        def bind(val):
+            y = copy.deepcopy(sealed)
+            y["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+            y["w1h_test_only"] = False
+            y["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=val, abs_phi_raw=0.0)
+            return w1h.check_reuse_binding_w1h(sealed, y, arm_name=G1)
+
+        self.assertEqual(bind(Decimal("0"))["status"], "OK")
+        for val in (_Reading("1E-400"), _ClassTuple(), _NumberList()):
+            r = bind(val)
+            self.assertEqual(r["status"], "TECH_ERROR", (type(val).__name__, r["reasons"]))
+            self.assertTrue(any(x.startswith("recomputed:raw_number_type") for x in r["reasons"]), r["reasons"])
+
+    def test_67_a_refused_value_is_read_no_further(self):
+        """Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a
+        value and then read it again - the stored-digit checks made a float of it (a float subclass counting float()
+        saw 3 calls on KE and 2 on a row although the pair was refused; an object array holding 10**400 raised
+        OverflowError there), the completion class compared a status given as an array (ValueError) and the seed
+        cross-check compared packing hashes given as arrays (ValueError): the API returned no record.  v0.7: a refused
+        value is read no further (no float(), str(), comparison or hash on it); the completion class and the seed
+        cross-checks read only values of the named types - an arm whose status (or another field the completion class
+        reads) is refused is TECH_ERROR there without the classifier - and a classifier that fails anyway is
+        TECH_ERROR too.  Where the fields it reads are of the named types the completion class is still read (A-9).
+        Same class, refused without being read: a value that tells isinstance() it is text, a dict subclass whose
+        lookups fail, a key that is not text, a record that holds itself."""
+        w1h = _import_w1h()
+        b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+
+        def ev(arm, path, val, sink=None, **over):
+            recs = dict(zip(("r101", "h1", "r202", "h2"), _four_receipts(w1h, run_id=TEST_RUN_ID, **over)))
+            cur = recs[arm]
+            for k in path[:-1]:
+                cur = cur[k]
+            cur[path[-1]] = val(cur[path[-1]]) if isinstance(val, types.FunctionType) else val
+            with mock.patch.object(w1g, "classify_w1g_arm_completion", wraps=w1g.classify_w1g_arm_completion) as comp:
+                res = w1h.evaluate_w1h_refine_12c_14c(recs["r101"], recs["h1"], recs["r202"], recs["h2"],
+                                                       reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                       run_id=TEST_RUN_ID, detail_sink=sink)
+            classified = {k for k, rec in recs.items() if any(len(c.args) > 1 and c.args[1] is rec
+                                                               for c in comp.call_args_list)}
+            return res, classified
+
+        ke = ("ke_am_over_wext_target",)
+        row = ("tau2_geom16", "offsets", 1, "tau2_bulk_fv")
+        for path, start, over in ((ke, 0.0, {}), (row, 4.59, {"t_h1": 4.59})):
+            val = _Touched(start)
+            _Touched.calls = []
+            sink: dict = {}
+            res, _classified = ev("h1", path, val, sink, **over)
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            self.assertEqual(_Touched.calls, [], path)
+            _no_number_from(self, sink, "s101", path)
+        sink = {}
+        res, _classified = ev("h1", row, np.array(10 ** 400, dtype=object), sink, t_h1=4.59)
+        _assert_tech(self, res, "s101_14c:raw_number_type")
+        _no_number_from(self, sink, "s101", "object array")
+        for arm, path, val, needle in (("h1", ("status",), np.array(["PASS", "PASS"]), "s101_14c:raw_number_type"),
+                                       ("h1", ("status",), np.array([1, 2]), "s101_14c:raw_number_type"),
+                                       ("h1", ("status",), _ClassText(), "s101_14c:raw_number_type"),
+                                       ("r101", ("pack_sha256",), np.array(["a", "b"]), "s101_12c:raw_number_type"),
+                                       ("r202", ("pack_sha256",), np.array(["a", "b"]), "s202_12c:raw_number_type"),
+                                       ("h2", ("state_npz_sha256",), np.array(["a", "b"]), "s202_14c:raw_number_type")):
+            where = (arm, path, type(val).__name__)
+            res, classified = ev(arm, path, val)
+            _assert_tech(self, res, needle)
+            _scan_public(self, w1h, res, where=f"api:{where}")
+            if path == ("status",):
+                self.assertEqual(res["completion_class"][arm], w1g.COMPLETION_TECH, where)
+                self.assertNotIn(arm, classified, where)
+            else:
+                self.assertEqual(res["completion_class"][arm], w1g.COMPLETION_PASS, where)
+        # the completion class is still read where the fields it reads are of the named types (A-9): a refused value
+        # elsewhere in the record, and a value refused by its digits
+        for val in (np.array(0.000249), Decimal("-1e-400")):
+            res, classified = ev("h1", ke, val)
+            _assert_tech(self, res)
+            self.assertIn("h1", classified, type(val).__name__)
+            self.assertEqual(res["completion_class"]["h1"], w1g.COMPLETION_PASS, type(val).__name__)
+        # same class: refused without being read, and a record is returned
+        for arm, path, val in (("h1", ("tau2_geom16",), lambda old: _GetRaises(old)),
+                               ("h1", ("CANARY_extra",), {_BadKey(): 1}), ("h1", (_BadKey(),), 1)):
+            where = (arm, type(path[-1]).__name__, type(val).__name__)
+            res, classified = ev(arm, path, val)
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            _scan_public(self, w1h, res, where=f"api:{where}")
+            self.assertEqual(res["completion_class"][arm],
+                             w1g.COMPLETION_TECH if isinstance(path[-1], _BadKey) else w1g.COMPLETION_PASS, where)
+        import signal  # noqa: PLC0415
+        if hasattr(signal, "setitimer"):
+            loop: list = []
+            loop.append(loop)
+            done, out = _within_seconds(20.0, lambda: ev("h1", ("CANARY_extra",), loop))
+            self.assertTrue(done, "a record that holds itself: the walk did not end")
+            _assert_tech(self, out[0], "s101_14c:raw_number_type")
+
+
+class TestV07Streams(unittest.TestCase):
+    def test_68_usage_error_with_a_broken_stderr_pipe(self):
+        """Codex H6-P202 (P2, ledger W1HJC-P202) / agy W1HV06-P2-01 (P2, ledger W1HJA-P201; reopens W1HIC-P202,
+        W1HHC-P201): a usage error whose stderr pipe has lost its reader (stdout fine) printed the fixed-code record on
+        stdout (step CLI, rc 2) but the process ended with exit status 120 when stderr was buffered - the failed usage
+        text stayed in stderr's buffer, the record went to stdout and only the streams that failed while the record was
+        written were silenced, so the interpreter's exit-time flush of stderr failed again.  (Codex saw status 2
+        unbuffered, agy 120 for both.)  v0.7: the stream whose write failed first is remembered with the failure and
+        silenced as well; exit status 2 buffered or not, for the main parser and the sub-command parsers."""
+        import subprocess  # noqa: PLC0415
+        _import_w1h()
+        tool = SCRIPTS / "suyoung_3d_wave1h.py"
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONUNBUFFERED"}
+        want = ("CLI", "OUTPUT_WRITE_FAILED", ["output_write_failed:BrokenPipeError"], 2)
+        usage_errors = (["--bad"], ["--no-such-option"], ["EVAL_W1H", "--bad"], ["EVAL_W1H", "--no-such-option"],
+                        ["VERIFY_REUSE"], ["RUN_TAU2_16"])
+        with tempfile.TemporaryDirectory() as td:
+            for argv2 in usage_errors:
+                for label, extra in (("buffered", {}), ("unbuffered", {"PYTHONUNBUFFERED": "1"})):
+                    rd, wr = os.pipe()
+                    os.close(rd)
+                    try:
+                        r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, stdout=subprocess.PIPE,
+                                           stderr=wr, env={**env, **extra}, check=False)
+                    finally:
+                        os.close(wr)
+                    where = (argv2, label)
+                    self.assertEqual(r.returncode, 2, where)
+                    obj = json.loads(r.stdout.decode("utf-8"))
+                    self.assertEqual((obj["step"], obj["status"], obj["reason_codes"], obj["rc"]), want, where)
+            # both streams on two pipes whose readers have gone: nothing can be reported, the status stays 2
+            for argv2 in (["--bad"], ["VERIFY_REUSE"]):
+                ends = [os.pipe(), os.pipe()]
+                for rd, _wr in ends:
+                    os.close(rd)
+                try:
+                    r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, stdout=ends[0][1],
+                                       stderr=ends[1][1], env=env, check=False)
+                finally:
+                    for _rd, wr in ends:
+                        os.close(wr)
+                self.assertEqual(r.returncode, 2, argv2)
+            # controls: the same usage errors on working pipes - argparse's own text on stderr, status 2, stdout empty
+            for argv2 in (["--bad"], ["EVAL_W1H", "--bad"], ["VERIFY_REUSE"]):
+                r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, capture_output=True, text=True,
+                                   env=env, check=False)
+                self.assertEqual((r.returncode, r.stdout), (2, ""), argv2)
+                self.assertIn("usage:", r.stderr)
+                self.assertIn("error:", r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+
+    def test_69_closed_standard_streams(self):
+        """agy W1HV06-P2-02 (P2, ledger W1HJA-P202): a standard stream closed before the start (sys.stdout / sys.stderr
+        = None).  With 1>&- '--help', '-h', 'EVAL_W1H -h' wrote the help text to stderr and ended with status 0 (no
+        command: status 1) - v0.6's parser took stderr when its stream was missing; with 2>&- a usage error wrote
+        argparse's usage line to stdout (print_usage reads a missing file as stdout) in front of the fixed-code record,
+        so stdout was no JSON.  v0.7: a help, usage or error text goes to its own stream only; when that stream is
+        closed nothing of it is written anywhere and the result is the fixed-code record (step CLI, rc 2) on the other
+        stream, alone (stdout stays one JSON record); with both closed the status is 2.  A usage error with stdout
+        closed is argparse's own (usage on stderr, status 2); help with stderr closed exits 0."""
+        _import_w1h()
+        tool = SCRIPTS / "suyoung_3d_wave1h.py"
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONUNBUFFERED"}
+        want = ("CLI", "OUTPUT_WRITE_FAILED", ["output_write_failed:AttributeError"], 2)
+        with tempfile.TemporaryDirectory() as td:
+            for argv2 in (["--help"], ["-h"], ["EVAL_W1H", "-h"], ["RUN_TAU2_16", "--help"], []):
+                r = _closed_stream_run(tool, argv2, "1", td, env)
+                err = r.stderr.decode("utf-8")
+                where = ("1>&-", argv2)
+                self.assertEqual(r.returncode, 2, (where, err))
+                self.assertNotIn("usage:", err, where)
+                obj = json.loads(err)
+                self.assertEqual((obj["step"], obj["status"], obj["reason_codes"], obj["rc"]), want, where)
+            for argv2 in (["--bad"], ["EVAL_W1H", "--no-such-option"], ["VERIFY_REUSE"], ["RUN_TAU2_16"]):
+                r = _closed_stream_run(tool, argv2, "2", td, env)
+                out = r.stdout.decode("utf-8")
+                where = ("2>&-", argv2)
+                self.assertEqual(r.returncode, 2, (where, out))
+                self.assertNotIn("usage:", out, where)
+                obj = json.loads(out)
+                self.assertEqual((obj["step"], obj["status"], obj["reason_codes"], obj["rc"]), want, where)
+            for argv2 in (["--help"], ["--bad"], [], ["--check-w1h"]):
+                r = _closed_stream_run(tool, argv2, "12", td, env)
+                self.assertEqual(r.returncode, 2, ("1>&- 2>&-", argv2))
+            # controls
+            r = _closed_stream_run(tool, ["--bad"], "1", td, env)
+            err = r.stderr.decode("utf-8")
+            self.assertEqual(r.returncode, 2, err)
+            self.assertIn("usage:", err)
+            self.assertIn("error:", err)
+            r = _closed_stream_run(tool, ["--help"], "2", td, env)
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("usage:", r.stdout.decode("utf-8"))
+            r = _closed_stream_run(tool, ["--check-w1h"], "1", td, env)
+            obj = json.loads(r.stderr.decode("utf-8"))
+            self.assertEqual((r.returncode, obj["step"], obj["reason_codes"]),
+                             (2, "CHECK_W1H", ["output_write_failed:AttributeError"]))
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
