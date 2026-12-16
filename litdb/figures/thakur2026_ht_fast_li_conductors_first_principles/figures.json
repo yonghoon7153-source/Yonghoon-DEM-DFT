@@ -1,0 +1,1541 @@
+{
+ "slug": "thakur2026_ht_fast_li_conductors_first_principles",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-16",
+ "sources": [
+  "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 A segment of the AiiDA database spanning this screening is de- picted, showcasing a small subset pertaining to single-point calculations performed on approximately 1500 structures at the level of DFT. Purple nodes represent either data instances (i.e., inputs and outputs of calcu- lations) or the calculations themselves, while green links illustrate the logical provenance connecting these nodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    285.4
+   ],
+   "w": 1111,
+   "h": 1005,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.85
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 The provenance graph for one material, Li7NbO6, illustrates AiiDA’s meticulously tracking of each instance of input and output, along with all intermediate data and steps, as a directed acyclic graph. Nodes in the graph are colour-coded to denote different elements: workflows are highlighted in yellow, calculations in blue, and data instances in grey. Data instances, which can represent either inputs or outputs of calculations, are connected by black lines. Red lines signify logical provenance, i.e. a workflow outputting a data instance, while green lines denote operational provenance, illustrating the invocation of one workflow or calculation by another. The highlighted sub-graph provides a detailed view of the structure ingestion shown in a red box, the band gap calculation and variable-cell relaxation are given within the blue box, and the remaining graph corresponds to the sel",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    575.6,
+    271.1
+   ],
+   "w": 2247,
+   "h": 945,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.848
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Flowchart illustrating the pre-screening workflow, beginning with all Li-containing structures sourced from COD, ICSD and MPDS, and culminating with ab initio calculations. Each node represents a filter that eliminates undesirable structures (indicated by lighter shaded links), while potentially suitable structures advance to the next filter (indicated by darker shaded links). The link thickness corresponds to the number of structures passing through each filter. Beginning with over 30,000 experimental structures, the pre-screening narrows the selection down to 1,499 structures for subsequent electronic structure calculations.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    575.6,
+    281.4
+   ],
+   "w": 2247,
+   "h": 988,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.617
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 A schematic representation of the self-consistent workflow of aiida-flipper 150, the python package employed to run MD simulations using the pinball model 120 and compute ionic conductivity of lithium. The nomenclature depicted corresponds exactly to the Python classes within the plugin. The ConvergeDiffusion workchain initiates the process by launching the PreProcess workchain, which runs a single point calculation and stores the charge densities of the host lattice to be used in all subsequent pinball MD simulations. Next, the Fitting workchain is launched, generating sufficient snapshots with random displacement of Li-ions in the supercell to fit 10,000 force components through calculations at both the pinball and DFT levels. This initial estimate of pinball coefficients is then used to initiate the LinDiffusion workchain, which runs a long MD simulation at the pinball level to",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.9,
+    575.6,
+    363.1
+   ],
+   "w": 2247,
+   "h": 1326,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.726
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Flowchart of the remaining workflow that only shows electronic structure calculations. Beginning with 1,499 pre-screened structures, 9 most promising candidates are identified. Each node represents a filter based on ab initio methods that eliminates undesirable structures (indicated by lighter shaded links), while potentially suitable structures advance to the next filter (indicated by darker shaded links). The link thickness corresponds to the number of structures passing through each filter.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    575.6,
+    276.2
+   ],
+   "w": 2247,
+   "h": 966,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.664
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Comparison of band gaps at optimised geometry (Vrel) and ex- perimental geometry (Vexp). For the majority of the structures, the clas- sification as insulators remains unchanged upon relaxation.",
+   "rotated_deg": 0,
+   "bbox": [
+    321.9,
+    360.2,
+    552.7,
+    529.9
+   ],
+   "w": 963,
+   "h": 709,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.921
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Histogram of relative volume expansion between optimised and experimental geometry at the level of DFT-PBEsol. The left panel dis- plays the complete histogram while right panel provides a zoomed in view of the range from 0.9 to 1.1.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.2,
+    217.8,
+    304.2,
+    406.0
+   ],
+   "w": 1064,
+   "h": 785,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.885
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 MSD plot of two materials comparing Li-diffusion with and without non-local interactions within the pinball model at 1000 K. Using only local projectors typically leads to an underestimation of Li-ion diffusion. Based on first-principles simulations Li3Y(PS4)2 and Li2CsI3 show ionic conductivity of 2.16 mS/cm at 300 K 160 and 0.22 mS/cm at 500 K 118 respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    56.2,
+    550.1,
+    213.9
+   ],
+   "w": 1004,
+   "h": 658,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.944
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 Self-consistent iterations for the MSD plots of Li, along with the convergence of pinball coefficients for several fast Li-ion conductors. The zeroth pinball coefficients are derived by fitting DFT and pinball forces on randomly rattled structures, which are then used to perform the first MD iteration. Force fitting is subsequently performed on configurations obtained from the first MD iteration to obtain the first pinball coefficients, which are then used in the second MD iteration. For most structures pinball coefficients converge after two of these self-consistent iterations, with the estimate of Li-diffusion remaining largely unchanged. For a select few structures, additional iterations are performed after the convergence of the pinball parameters to verify that no divergence occurred in subsequent steps, ensuring the robustness of the workflow. We attribute the slight change ",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    575.6,
+    268.5
+   ],
+   "w": 2247,
+   "h": 934,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 11,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 MSD plot of Li along with host-lattice species of Li10Si2PbO10 and Li2B3PO8 at 500 K from FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    407.7,
+    302.8,
+    682.7
+   ],
+   "w": 1110,
+   "h": 1147,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 Diffusion coefficients derived from our FPMD simulations for the most promising oxides and nitrides. The dashed line represents the best- fit line, with the slope corresponding to the activation barriers, indicated in brackets (eV). We additionally show LGPS for comparison, with data taken from the work of Kahle et al. 118.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    226.9,
+    302.8,
+    420.5
+   ],
+   "w": 1110,
+   "h": 808,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 12,
+   "file": "fig_12.png",
+   "caption": "Fig. 12 Diffusion coefficients derived from our FPMD simulations for the most promising halides. The dashed line represents the best-fit line, with the slope corresponding to the activation barriers, indicated in brackets (eV). We additionally show LGPS for comparison, with data taken from the work of Kahle et al. 118.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    226.9,
+    575.5,
+    420.5
+   ],
+   "w": 1111,
+   "h": 808,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.934
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 13,
+   "file": "fig_13.png",
+   "caption": "Fig. 13 MSD plot of Li along with host-lattice species of the oxides Li7NbO6, Li4Mo3O8 and Li4CO4, and the nitride Li5NaN2 at 600 K from FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 14,
+   "file": "fig_14.png",
+   "caption": "Fig. 14 MSD plot of Li along with host-lattice species in Cs-doped bromides at 600 K from FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    715.7
+   ],
+   "w": 1110,
+   "h": 2797,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 14,
+   "file": "fig_15.png",
+   "caption": "Fig. 15 Comparison of diffusion coefficients at 1000 K, obtained with the pinball model and FPMD, categorised by the predominant anion. The bold-grey line represents the threshold below which MSD convergence cannot be achieved with FPMD, serving as the lower bound for diffusion. The dashed-grey line denotes the identity line, with all of the structures lie on or above it, suggesting that the pinball model typically overestimates the actual ionic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    238.2
+   ],
+   "w": 1111,
+   "h": 808,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 22,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 MSD(t) plot of Li along with host-lattice species of Li4CO4 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    281.6,
+    302.8,
+    556.6
+   ],
+   "w": 1110,
+   "h": 1147,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 22,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 MSD(t) plot of Li along with host-lattice species of Li4CO4 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    150.3,
+    575.5,
+    425.3
+   ],
+   "w": 1110,
+   "h": 1147,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.95
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 23,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 MSD(t) plot of Li along with host-lattice species of LiCsI2 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 23,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 MSD(t) plot of Li along with host-lattice species of Li3CsBr4 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 24,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 MSD(t) plot of Li along with host-lattice species of Li3Cs2Br5 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 24,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 MSD plot of Li along with host-lattice species of Li7NbO6 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.95
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 25,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 MSD plot of Li along with host-lattice species of Li3Cs2I5 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 25,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 MSD plot of Li along with host-lattice species of LiCs3Cl4 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 26,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 MSD plot of Li along with host-lattice species of Li4Mo3O8 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 26,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10 MSD plot of Li along with host-lattice species of Li5NaN2 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 27,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11 Li-ion density of Li7NbO6 at 600 K from FPMD. The pink and yellow clouds depict Li-ion diffusion in a dispersed manner, establishing this materials as a robust 3-dimensional ionic conductor at lower temper- atures.",
+   "rotated_deg": 0,
+   "bbox": [
+    341.0,
+    44.6,
+    543.7,
+    243.4
+   ],
+   "w": 846,
+   "h": 830,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.483
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 27,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12 Li-ion density of Li5NaN2 at 600 K from FPMD. The pink and yellow clouds illustrate Li-ion diffusion in a dispersed fashion, establish- ing this materials as a promising 3-dimensional ionic conductor at lower temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    341.0,
+    289.9,
+    543.7,
+    508.1
+   ],
+   "w": 846,
+   "h": 910,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.387
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 27,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13 Li-ion density of Li4CO4 at 600 K from FPMD. The pink and yellow channels clearly illustrate Li-ion diffusion in this material, establishing this materials as a 3-dimensional Li-ion conductor even at lower temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    245.6
+   ],
+   "w": 1110,
+   "h": 839,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.528
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 27,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14 Li-ion density of Li4Mo3O8 at 600 K from FPMD. The pink clouds illustrate Li-ion diffusion in this material in a layered fashion, es- tablishing this materials as a 3-dimensional Li-ion conductor even at lower temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    295.9,
+    302.8,
+    476.0
+   ],
+   "w": 1110,
+   "h": 752,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.486
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 28,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15 MSD plot of Li along with host-lattice species of Li2P2PdO7 at 600 K. This structure was too expensive to simulate with full-first principles so we studied it at only 600 K with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    121.7,
+    302.8,
+    264.8
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 28,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16 MSD(t) plot of Li along with host-lattice species of Li8SeN2 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    317.9,
+    302.8,
+    460.9
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.955
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 28,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17 MSD(t) plot of Li along with host-lattice species of Li8SeN2 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    451.6
+   ],
+   "w": 1110,
+   "h": 1697,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 29,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18 MSD plot of Li along with host-lattice species of Li10Si2PbO10 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 29,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19 MSD(t) plot of Li along with host-lattice species of Li8TeN2 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    43.8,
+    575.5,
+    590.9
+   ],
+   "w": 1110,
+   "h": 2281,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 30,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20 MSD(t) plot of Li along with host-lattice species of LiY(MoO4)2 at all temperatures studied with FPMD.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 30,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21 MSD plot of Li along with host-lattice species of LiCs2I3 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 31,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22 MSD plot of Li along with host-lattice species of Li2B3PO8 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.944
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 31,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23 MSD plot of Li along with host-lattice species of Li2BeF4 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    582.0
+   ],
+   "w": 1110,
+   "h": 2241,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 32,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24 MSD plot of Li along with host-lattice species of Li2Cs3Br5 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.945
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 32,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25 MSD plot of Li along with host-lattice species of Li2B2Se5 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    580.4
+   ],
+   "w": 1110,
+   "h": 2234,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 33,
+   "file": "fig_S26.png",
+   "caption": "Fig. S26 MSD plot of Li along with host-lattice species of Li2Ti4O9 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 33,
+   "file": "fig_S27.png",
+   "caption": "Fig. S27 MSD plot of Li along with host-lattice species of Li2ZnBr4 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 34,
+   "file": "fig_S28.png",
+   "caption": "Fig. S28 MSD plot of Li along with host-lattice species of Li2ZnGeSe4 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 34,
+   "file": "fig_S29.png",
+   "caption": "Fig. S29 MSD plot of Li along with host-lattice species of Li3AuS2 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 35,
+   "file": "fig_S30.png",
+   "caption": "Fig. S30 MSD plot of Li along with host-lattice species of Li5Br2N at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.938
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 35,
+   "file": "fig_S31.png",
+   "caption": "Fig. S31 MSD plot of Li along with host-lattice species of Li8Bi2(MoO4)7 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 36,
+   "file": "fig_S32.png",
+   "caption": "Fig. S32 MSD plot of Li along with host-lattice species of Li10B14Cl2O25 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.898
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 36,
+   "file": "fig_S33.png",
+   "caption": "Fig. S33 MSD plot of Li along with host-lattice species of Li10BrN3 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    582.0
+   ],
+   "w": 1110,
+   "h": 2241,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 37,
+   "file": "fig_S34.png",
+   "caption": "Fig. S34 MSD plot of Li along with host-lattice species of LiBeP at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "fS35",
+   "kind": "figure",
+   "label": "S35",
+   "page": 37,
+   "file": "fig_S35.png",
+   "caption": "Fig. S35 MSD plot of Li along with host-lattice species of LiCS(OF)3 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS36",
+   "kind": "figure",
+   "label": "S36",
+   "page": 38,
+   "file": "fig_S36.png",
+   "caption": "Fig. S36 MSD plot of Li along with host-lattice species of LiGaSe2 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS37",
+   "kind": "figure",
+   "label": "S37",
+   "page": 38,
+   "file": "fig_S37.png",
+   "caption": "Fig. S37 MSD plot of Li along with host-lattice species of LiMoPO6 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "fS38",
+   "kind": "figure",
+   "label": "S38",
+   "page": 39,
+   "file": "fig_S38.png",
+   "caption": "Fig. S38 MSD plot of Li along with host-lattice species of LiP7 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "fS39",
+   "kind": "figure",
+   "label": "S39",
+   "page": 39,
+   "file": "fig_S39.png",
+   "caption": "Fig. S39 MSD plot of Li along with host-lattice species of LiY2Ti2S2O5 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "fS40",
+   "kind": "figure",
+   "label": "S40",
+   "page": 40,
+   "file": "fig_S40.png",
+   "caption": "Fig. S40 MSD plot of Li along with host-lattice species of LiSr2Br5 at all temperatures studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    583.7
+   ],
+   "w": 1110,
+   "h": 2247,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "fS41",
+   "kind": "figure",
+   "label": "S41",
+   "page": 40,
+   "file": "fig_S41.png",
+   "caption": "Fig. S41 MSD plot of Li along with host-lattice species of LiBa4Ga5Se12 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    78.8,
+    575.5,
+    221.8
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.898
+  },
+  {
+   "key": "fS42",
+   "kind": "figure",
+   "label": "S42",
+   "page": 40,
+   "file": "fig_S42.png",
+   "caption": "Fig. S42 MSD plot of Li along with host-lattice species of Li2CsCl3 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    264.8,
+    575.5,
+    407.9
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.945
+  },
+  {
+   "key": "fS43",
+   "kind": "figure",
+   "label": "S43",
+   "page": 40,
+   "file": "fig_S43.png",
+   "caption": "Fig. S43 MSD plot of Li along with host-lattice species of LiKSe at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    450.9,
+    575.5,
+    593.9
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "fS44",
+   "kind": "figure",
+   "label": "S44",
+   "page": 41,
+   "file": "fig_S44.png",
+   "caption": "Fig. S44 MSD plot of Li along with host-lattice species of Li2Ca2Ta3O10 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "fS45",
+   "kind": "figure",
+   "label": "S45",
+   "page": 41,
+   "file": "fig_S45.png",
+   "caption": "Fig. S45 MSD plot of Li along with host-lattice species of Li2CdSnSe4 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    230.7,
+    302.8,
+    373.7
+   ],
+   "w": 1110,
+   "h": 596,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "fS46",
+   "kind": "figure",
+   "label": "S46",
+   "page": 41,
+   "file": "fig_S46.png",
+   "caption": "Fig. S46 MSD plot of Li along with host-lattice species of Li2HgO2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    416.7,
+    302.8,
+    559.7
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "fS47",
+   "kind": "figure",
+   "label": "S47",
+   "page": 41,
+   "file": "fig_S47.png",
+   "caption": "Fig. S47 MSD plot of Li along with host-lattice species of Li2Te2O5 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.887
+  },
+  {
+   "key": "fS48",
+   "kind": "figure",
+   "label": "S48",
+   "page": 41,
+   "file": "fig_S48.png",
+   "caption": "Fig. S48 MSD plot of Li along with host-lattice species of Li5SiP3 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    230.7,
+    575.5,
+    373.7
+   ],
+   "w": 1110,
+   "h": 596,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS49",
+   "kind": "figure",
+   "label": "S49",
+   "page": 41,
+   "file": "fig_S49.png",
+   "caption": "Fig. S49 MSD plot of Li along with host-lattice species of Li7Te3O9F at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    416.7,
+    575.5,
+    559.7
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS50",
+   "kind": "figure",
+   "label": "S50",
+   "page": 42,
+   "file": "fig_S50.png",
+   "caption": "Fig. S50 MSD plot of Li along with host-lattice species of LiAlS2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS51",
+   "kind": "figure",
+   "label": "S51",
+   "page": 42,
+   "file": "fig_S51.png",
+   "caption": "Fig. S51 MSD plot of Li along with host-lattice species of LiAuF6 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    230.7,
+    302.8,
+    373.7
+   ],
+   "w": 1110,
+   "h": 596,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.926
+  },
+  {
+   "key": "fS52",
+   "kind": "figure",
+   "label": "S52",
+   "page": 42,
+   "file": "fig_S52.png",
+   "caption": "Fig. S52 MSD plot of Li along with host-lattice species of LiInSe2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    416.7,
+    302.8,
+    559.7
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "fS53",
+   "kind": "figure",
+   "label": "S53",
+   "page": 42,
+   "file": "fig_S53.png",
+   "caption": "Fig. S53 MSD plot of Li along with host-lattice species of LiYS2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "fS54",
+   "kind": "figure",
+   "label": "S54",
+   "page": 42,
+   "file": "fig_S54.png",
+   "caption": "Fig. S54 MSD plot of Li along with host-lattice species of LiLuS2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    230.7,
+    575.5,
+    373.7
+   ],
+   "w": 1110,
+   "h": 596,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "fS55",
+   "kind": "figure",
+   "label": "S55",
+   "page": 42,
+   "file": "fig_S55.png",
+   "caption": "Fig. S55 MSD plot of Li along with host-lattice species of LiZrS2 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    416.7,
+    575.5,
+    559.7
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.921
+  },
+  {
+   "key": "fS56",
+   "kind": "figure",
+   "label": "S56",
+   "page": 43,
+   "file": "fig_S56.png",
+   "caption": "Fig. S56 MSD plot of Li along with host-lattice species of Li3Na3Ga2F12 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    302.8,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.882
+  },
+  {
+   "key": "fS57",
+   "kind": "figure",
+   "label": "S57",
+   "page": 43,
+   "file": "fig_S57.png",
+   "caption": "Fig. S57 MSD plot of Li along with host-lattice species of Li3Na3Rh2F12 at 1000 K studied with FPMD",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    227.0,
+    302.8,
+    370.1
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.891
+  },
+  {
+   "key": "fS58",
+   "kind": "figure",
+   "label": "S58",
+   "page": 43,
+   "file": "fig_S58.png",
+   "caption": "Fig. S58 MSD plot of Li along with host-lattice species of Li6RbBiO6 at 1000 K studied with FPMD Fig. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    309.2,
+    44.6,
+    575.5,
+    187.6
+   ],
+   "w": 1110,
+   "h": 597,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.898
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 10,
+   "file": "tab_1.png",
+   "caption": "Table 1 The structures that were found to be conducting at the level of pinball, but show insignificant diffusion with FPMD at 1000 K. Conse- quently, these were not studied at lower temperatures. We report their stoichiometry, the repository and identifier from where they originated along with the corresponding experimental reference Structure Database Database-id Li2Te2O5 ICSD 26451, 26452 233 Li2CsCl3 MPDS S1022277 234 LiKSe ICSD 67277 235",
+   "rotated_deg": 0,
+   "bbox": [
+    37.5,
+    226.0,
+    301.9,
+    479.5
+   ],
+   "w": 1102,
+   "h": 1057,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 11,
+   "file": "tab_2.png",
+   "caption": "Table 2 The structures that show significant diffusion at 1000 K but not at lower temperatures with FPMD. We report their stoichiometry, the repository and identifier from where they originated along with the experimental reference, band gap at the level of DFT-PBEsol, and ionic conductivity at 1000 K with pinball MD and FPMD. Structure Database Database-id Bandgap (eV) Ionic conductivity Ionic conductivity DFT-PBEsol pinball (mS/cm) FPMD (mS/cm) Li2BeF4 MPDS S1935520 258,262 7.49 10 1822 Li2Ti4O9 MPDS S559372 263 3.2 1042 1348 LiY2Ti2S2O5 COD 4124533 264 1.25 74 1251 Li10BrN3 MPDS S1614518 265 1.79 4247 886 Li2Cs3Br5 ICSD 245978 229 3.79 106 594 Li8SeN2 MPDS S1931016 260 1.88 467 588 Li8TeN2 MPDS S1931019 260 2.28 214 446 LiCF3SO3 ICSD 110018 266 6.78 40 384 Li2ZnBr4 COD 1517836 267 3.75 8 357 LiBeP ICSD 670551 268, 42037 269 2.75 18 356 Li5Br2N ICSD 78836 265 2.29 1351 344 Li10Si2PbO10",
+   "rotated_deg": 0,
+   "bbox": [
+    37.5,
+    46.4,
+    574.6,
+    359.4
+   ],
+   "w": 2239,
+   "h": 1305,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.934
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 12,
+   "file": "tab_3.png",
+   "caption": "Table 3 The most promising structures that were found to be conducting with FPMD at lower temperatures. We report their stoichiometry, the repository and identifier from where they originated along with the experimental reference, band gap at the level of DFT-PBEsol, ionic conductivity at 500K, 750K and 1000 K, estimated activation energy using Arrhenius plot. As a comparison LGPS and LLZO have an ionic conductivity of 1101 mS/cm 118 and 295 mS/cm 281 respectively at 1000 K. Structure Database Database-id Bandgap (eV) Ionic conductivity Ionic conductivity Ionic conductivity Activation DFT-PBEsol at 500 K (mS/cm) at 750 K (mS/cm) at 1000 K (mS/cm) energy (eV) Li4CO4 ICSD 245389 282 5.26 235 551 726 0.15 LiCsI2 ICSD 245986 283,284 3.32 203 340 698 0.16 Li3CsBr4 ICSD 245982 229 3.73 456 1035 1616 0.17 Li3Cs2Br5 ICSD 245980 229 3.90 181 358 844 0.18 Li7NbO6 MPDS S1818764 285 3.58 77 288 418 ",
+   "rotated_deg": 0,
+   "bbox": [
+    37.5,
+    46.4,
+    574.6,
+    213.1
+   ],
+   "w": 2239,
+   "h": 695,
+   "dpi": 300,
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "blank": 0.898
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}
