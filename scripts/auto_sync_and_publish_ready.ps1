@@ -148,7 +148,25 @@ function Test-StaleOpeningSnapshot {
       return $true
     }
     $tot = ([int]$kp.upper) + ([int]$kp.rise) + ([int]$kp.steady) + ([int]$kp.fall) + ([int]$kp.lower)
-    return ($tot -le 0)
+    if ($tot -le 0) {
+      return $true
+    }
+    # 09:03 이후에도 KOSPI 개인·외국인·기관 수급이 전부 0억이면 개장 직후 미집계 스냅샷으로 간주
+    if ($hhmm -ge 903 -and [int]$kp.personal_eok -eq 0 -and [int]$kp.foreign_eok -eq 0 -and [int]$kp.institution_eok -eq 0) {
+      return $true
+    }
+    # KOSPI 지수가 전일 종가와 같고 당일 일봉 고저 범위를 벗어난 스테일 보합 감지
+    $kpIdx = @($snap.macro.indices | Where-Object { $_.id -eq "KOSPI" }) | Select-Object -First 1
+    if ($null -ne $kpIdx -and $null -ne $kpIdx.chart -and $kpIdx.chart.Count -ge 2) {
+      $tBar = $kpIdx.chart[$kpIdx.chart.Count - 1]
+      $pBar = $kpIdx.chart[$kpIdx.chart.Count - 2]
+      if ([string]$tBar.d -eq $todayStr -and [math]::Abs([double]$kpIdx.close - [double]$pBar.c) -lt 0.01) {
+        if ([double]$kpIdx.close -lt ([double]$tBar.l - 0.01) -or [double]$kpIdx.close -gt ([double]$tBar.h + 0.01)) {
+          return $true
+        }
+      }
+    }
+    return $false
   } catch {
     return $false
   }

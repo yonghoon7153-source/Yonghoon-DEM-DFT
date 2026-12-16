@@ -582,6 +582,38 @@ def collect_financials_smart(
     }
 
 
+def _reconcile_kr_index_quote(entry: dict[str, Any], idx_bars: list[dict[str, Any]]) -> bool:
+    """개장 직후(09:00~09:01) 네이버 /basic이 전일 종가를 보합(0.00%)으로 돌려주는 현상을 일봉과 대조해 보정한다.
+
+    실제 보합(0.00%)은 전일 종가가 당일 고저 범위([l, h]) 안에 포함되므로 그대로 보존하고,
+    기본 시세가 전일 종가와 같으면서 당일 고저 범위를 벗어난 명백한 스테일 응답일 때만 당일 봉으로 교정한다.
+    """
+    if len(idx_bars) < 2:
+        return False
+    today_bar = idx_bars[-1]
+    prev_bar = idx_bars[-2]
+    c_now = entry.get("close")
+    if c_now is None or not today_bar.get("d") or today_bar.get("d") != entry.get("trade_date"):
+        return False
+    prev_c = prev_bar.get("c")
+    t_low = today_bar.get("l")
+    t_high = today_bar.get("h")
+    t_close = today_bar.get("c")
+    if not prev_c or t_low is None or t_high is None or t_close is None:
+        return False
+    same_as_prev = abs(float(c_now) - float(prev_c)) < 0.01
+    outside_today_range = not (float(t_low) - 0.01 <= float(c_now) <= float(t_high) + 0.01)
+    if same_as_prev and outside_today_range:
+        new_close = round(float(t_close), 2)
+        new_chg = round(new_close - float(prev_c), 2)
+        new_pct = round((new_chg / float(prev_c)) * 100.0, 2)
+        entry["close"] = new_close
+        entry["change"] = new_chg
+        entry["change_pct"] = new_pct
+        return True
+    return False
+
+
 def fetch_macro_and_breadth() -> dict[str, Any]:
     """국내(KOSPI·KOSDAQ 수급/등락종목수) + 글로벌(나스닥·S&P500·SOX·원달러 환율) 수집.
 
@@ -671,6 +703,35 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                         if idx_bars:
                             entry["chart"] = idx_bars
                             entry["sparkline"] = [b["c"] for b in idx_bars[-30:]]
+                            # 개장 직후 /basic이 전일 종가(보합)를 반환하고 당일 고저 범위를 벗어난 경우 1회 재조회 후 교정
+                            if len(idx_bars) >= 2 and idx_bars[-1]["d"] == entry.get("trade_date"):
+                                prev_c = idx_bars[-2]["c"]
+                                t_lo, t_hi = idx_bars[-1]["l"], idx_bars[-1]["h"]
+                                if (
+                                    entry["close"] is not None
+                                    and abs(float(entry["close"]) - float(prev_c)) < 0.01
+                                    and not (t_lo - 0.01 <= float(entry["close"]) <= t_hi + 0.01)
+                                ):
+                                    try:
+                                        time.sleep(1.2)
+                                        r2 = _session().get(f"https://m.stock.naver.com/api/index/{sym}/basic", timeout=10).json()
+                                        c2 = _parse_num(r2.get("closePrice"))
+                                        if c2 is not None and (t_lo - 0.01 <= c2 <= t_hi + 0.01):
+                                            entry["close"] = c2
+                                            entry["change"] = _parse_num(r2.get("compareToPreviousClosePrice"))
+                                            entry["change_pct"] = _parse_num(r2.get("fluctuationsRatio"))
+                                            td2, obs2 = _fmt_kst_observed(r2.get("localTradedAt"))
+                                            if td2:
+                                                entry["trade_date"] = td2
+                                                entry["observed_at"] = obs2
+                                                breadth[sym]["observed_at"] = obs2
+                                    except Exception:
+                                        pass
+                                if _reconcile_kr_index_quote(entry, idx_bars):
+                                    logger.warning(
+                                        "%s 개장 직후 스테일 시세 감지 → 당일 봉 기준 보정: %.2f (%+.2f%%)",
+                                        sym, entry["close"], entry["change_pct"],
+                                    )
                 except Exception:
                     pass
             elif kind == "world_index":

@@ -6,7 +6,7 @@
 
 ## 1. 전종목 분석 & 뉴스·유튜브 브리핑 수집
 0. **호스트 수집 완료 확인 및 대기 규칙 (샌드박스 403 즉시 중단 금지)**:
-   - 호스트에는 **3중 수집 장치**가 상시 가동 중입니다: ① Flask APScheduler (`09:00`, `misfire_grace_time=300`), ② Windows 작업 스케줄러 `KRXReboundDesk_Daily0900` (`09:01`, 서버 종료·재부팅 시에도 독립 실행), ③ 5분 주기 워커 `KRXReboundDesk_AutoSyncPublish` (`09:05+` 전일/0억 스냅샷 자동 재수집).
+   - 호스트에는 **3중 수집 장치**가 상시 가동 중입니다: ① Flask APScheduler (`09:03`, `misfire_grace_time=300`), ② Windows 작업 스케줄러 `KRXReboundDesk_Daily0900` (`09:03`, 서버 종료·재부팅 시에도 독립 실행), ③ 5분 주기 워커 `KRXReboundDesk_AutoSyncPublish` (`09:03+` 0억 수급·스테일 전일종가 보합 자동 재수집) + `krx_desk/collector.py` 일봉 교차 검증.
    - 09:00 자동화 실행 시점에 `data/latest/briefing.json`의 `date`가 아직 전일이고 샌드박스 네트워크 제한(`403`)으로 직접 `run_daily` 실행이 불가능하더라도 **즉시 중단하지 말고 2~3분 간격으로 최대 3회(약 09:09까지) 대기**해 호스트가 승격한 당일 `data/latest/briefing.json`을 확인한 뒤 2~4단계를 정상 진행합니다.
 1. 배치 실행 (직접 실행 가능 환경일 때):
    ```powershell
@@ -51,6 +51,9 @@
    - 기본 검수 관점: 팩트·한글·꼬리 체크뿐 아니라 반드시 **인간 독자 관점 평가(재미/웃음·공감 포인트, 정보 과밀 감점, 직장인/주말 일상 고증, 전일 대비 신선함, 화면 글자·후처리 자연스러움)**를 함께 확인합니다.
    - **Codex 미가용 / 토큰 소진 폴백 — 내부 반박 리뷰 (필수)**: Codex CLI 토큰이 소진되었거나 할당량 초과·인증 오류·미응답 상태일 때는 **Codex 리뷰를 기다리거나 중단하지 않고, 즉시 Codex 단계를 생략한 뒤 자체 독립 `research` 서브에이전트에 '내부 반박 리뷰(Adversarial Rebuttal Review)'를 요청**해 끝까지 완주합니다.
      - 반박 리뷰어에게는 칭찬·요식 통과를 금지하고, ① **AI 브리핑 5건**의 원문 대조 반박(단일 보도 과장·수치 오기·관측 시각 혼동·출처 미일치·내부 모순 적발)과 ② **6컷 웹툰**의 적대적 시각·독자 반박(**컷별 인물 손·팔 개수 전수 카운트, 제3의 유령 손 금지, 화면 방향·시선 일치(뒷면 보고 놀라기 금지), 소품 연속성**, 억지 개그·정보 과밀·일상 고증·자모 깨짐·덧칠 티·읽기 순서 역전 적발)을 강하게 요구해 `P0/P1` 지적을 전량 수정한 뒤 재검증 `PASS`를 받고 배포합니다. (어느 검수 경로든 공개 HTML·JSON에는 내부 검수 메타를 절대 노출하지 않습니다.)
+3. **Codex `REVISE` 자동 재수정 루프 (`KRX Codex REVISE Auto-Fixer` + `scripts/check_codex_revise.py`)**:
+   - 평일 09:25·09:40·09:55 KST 자동 감시가 `.\.venv\Scripts\python.exe scripts\check_codex_revise.py`를 실행해 당일 `codex_review_YYYY-MM-DD.json`이 `REVISE`이고 아직 `ready_for_codex.json.revision <= reviewed_revision`인 경우(최대 `rev 3` 상한) 자동으로 `rev N+1` 수정을 수행합니다.
+   - `cut_issues`는 원화 재사용 + `scripts/letter_comic.py` 벡터 재식자(19~24px 대형 말풍선 유지), `briefing_fixes`는 최신 장중 스냅샷·원문 대조로 전량 반영한 뒤 `ready_for_codex.json`의 `revision`과 SHA-256을 갱신하면 호스트 5분 자동 워커(`KRXReboundDesk_AutoSyncPublish`)가 새 불변 릴리스 승격 → Drive 동기화 → `todaykospi.bmlwork.kr` 라이브 재배포까지 자동 인계합니다. (`PASS`이거나 이미 수정 대기 중이면 즉시 종료)
 
 ---
 

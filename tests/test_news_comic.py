@@ -179,3 +179,62 @@ def test_register_comic_images_isolated(tmp_path, monkeypatch):
     assert manifest["panel_count"] == 4
     assert manifest["panels"][0]["image"] == "/comics/2026-12-03/panel_01.png"
     assert (tmp_path / "comics" / "2026-12-03" / "panel_04.png").exists()
+
+
+def test_reconcile_kr_index_quote_fixes_stale_open_but_keeps_genuine_flat():
+    from krx_desk.collector import _reconcile_kr_index_quote
+
+    # Case 1: Stale 09:00 /basic returning prev close 5010.04 outside today's [4883.31, 4883.31]
+    stale_entry = {"close": 5010.04, "change": 0.0, "change_pct": 0.0, "trade_date": "2026-12-16"}
+    bars_gap_down = [
+        {"d": "2026-12-15", "o": 5105.12, "h": 5105.4, "l": 4899.99, "c": 5010.04},
+        {"d": "2026-12-16", "o": 4883.31, "h": 4883.31, "l": 4883.31, "c": 4883.31},
+    ]
+    assert _reconcile_kr_index_quote(stale_entry, bars_gap_down) is True
+    assert stale_entry["close"] == 4883.31
+    assert stale_entry["change"] == -126.73
+    assert stale_entry["change_pct"] == -2.53
+
+    # Case 2: Genuine 0.00% flat return where prev close IS inside today's [l, h]
+    flat_entry = {"close": 5010.04, "change": 0.0, "change_pct": 0.0, "trade_date": "2026-12-16"}
+    bars_flat = [
+        {"d": "2026-12-15", "o": 5105.12, "h": 5105.4, "l": 4899.99, "c": 5010.04},
+        {"d": "2026-12-16", "o": 5005.0, "h": 5020.0, "l": 4995.0, "c": 5010.04},
+    ]
+    assert _reconcile_kr_index_quote(flat_entry, bars_flat) is False
+    assert flat_entry["close"] == 5010.04
+    assert flat_entry["change_pct"] == 0.0
+
+
+def test_check_codex_revise_idempotent_and_capped(tmp_path, monkeypatch):
+    import json
+    import scripts.check_codex_revise as ccr
+
+    monkeypatch.setattr(ccr, "COMICS_DIR", tmp_path)
+    day = tmp_path / "2026-12-16"
+    day.mkdir()
+
+    # No review yet -> OK
+    assert ccr.inspect_date("2026-12-16")["status"] == "OK"
+
+    # REVISE on rev 1 with ready rev 1 -> NEEDS_REVISE (next=2)
+    (day / "ready_for_codex.json").write_text(json.dumps({"date": "2026-12-16", "revision": 1}), encoding="utf-8")
+    (day / "codex_review_2026-12-16.json").write_text(
+        json.dumps({"date": "2026-12-16", "reviewed_revision": 1, "verdict": "REVISE", "score": 74}),
+        encoding="utf-8",
+    )
+    res = ccr.inspect_date("2026-12-16")
+    assert res["status"] == "NEEDS_REVISE"
+    assert res["next_revision"] == 2
+
+    # Once ready_for_codex is bumped to rev 2 -> OK (waiting for Codex recheck, zero duplicate fix)
+    (day / "ready_for_codex.json").write_text(json.dumps({"date": "2026-12-16", "revision": 2}), encoding="utf-8")
+    assert ccr.inspect_date("2026-12-16")["status"] == "OK"
+
+    # Cap at MAX_AUTO_REVISION (3) -> rev 3 REVISE does NOT trigger rev 4 infinite loop
+    (day / "ready_for_codex.json").write_text(json.dumps({"date": "2026-12-16", "revision": 3}), encoding="utf-8")
+    (day / "codex_review_2026-12-16.json").write_text(
+        json.dumps({"date": "2026-12-16", "reviewed_revision": 3, "verdict": "REVISE", "score": 80}),
+        encoding="utf-8",
+    )
+    assert ccr.inspect_date("2026-12-16")["status"] == "OK"

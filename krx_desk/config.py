@@ -28,7 +28,7 @@ for _d in (DATA_DIR, LATEST_DIR, COMICS_DIR):
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "5380"))
 SCHEDULE_HOUR = int(os.environ.get("SCHEDULE_HOUR", "9"))
-SCHEDULE_MINUTE = int(os.environ.get("SCHEDULE_MINUTE", "0"))
+SCHEDULE_MINUTE = int(os.environ.get("SCHEDULE_MINUTE", "3"))
 ENABLE_SCHEDULER = os.environ.get("ENABLE_SCHEDULER", "1") == "1"
 TIMEZONE = "Asia/Seoul"
 
