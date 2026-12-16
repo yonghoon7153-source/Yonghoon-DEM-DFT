@@ -1864,6 +1864,390 @@
     "① 문장 끝 기계음"
    ],
    "result": "막음 0 · 다듬기 0 · 렌더 1 회 (새 표지 = s13 점선 상자가 클립에 가려 4.1 s 늦음 · 시각은 바꾸지 않음)"
+  },
+  {
+   "stage": "S8-r4c2",
+   "date": "2026-12-16",
+   "change": "s13 점선 상자 (s13_tagbox) 를 말하는 동안 보이게 — clip_s20 을 두 조각으로 얹어 칩 자리 (x 1400–1724 · y 90–160 · 데이터 없음) 만 비움 · 본 세션 12-16 결정 · 글 · 시각 · 음성 · 다른 개체 그대로 · 렌더러 출력 그대로 쓰고 클립만 다시 얹음",
+   "video": "ep04_final_r4c2.mp4 (작업 폴더)",
+   "video_sha256": "1bdabccd6604ddff885a2cd0ad2e4270fbf621c72bd9cac5ea5b8a35f26fc575",
+   "duration_s": 597.2,
+   "frames_total": 17916,
+   "boxes": {
+    "s13_tagbox": {
+     "anchor_s": 461.215,
+     "before_visible_s": 465.267,
+     "after_half_s": 461.3,
+     "after_nearly_full_s": 461.4,
+     "spoken": [
+      460.25,
+      462.66
+     ],
+     "covers_data": false
+    },
+    "s09_hl0": {
+     "anchor_s": 309.151,
+     "out_s": 314.826,
+     "visible_s": 310.5,
+     "changed": false,
+     "why_not": "큰 상자 (520 × 516 · 판 둘레) — 클립을 다섯 조각으로 얹어야 해서 한 줄짜리 같은 꼴이 아님 (테두리 띠의 클립 화소는 흐림 뒤 움직임 0)"
+    }
+   },
+   "compare_to_r4c": {
+    "frames_differ": 324,
+    "range_s": [
+     455.867,
+     466.633
+    ],
+    "outside_window": "부호화 차뿐 (평균 ≤ 0.45 · 99.99 % ≤ 32 · 455.8–458.8 s)",
+    "side_effect": "클립 첫 0.6 s 흐림 동안 칩 자리가 둘레보다 약 0.3–0.4 s 먼저 또렷해짐"
+   },
+   "auto": {
+    "counts": {
+     "표지": 48
+    },
+    "frames": 1194,
+    "items": [
+     {
+      "weight": "표지",
+      "t": 0.14,
+      "shot": "s01a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s01) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 8.98,
+      "shot": "s01b",
+      "code": "static",
+      "what": "같은 그림 6.3 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 9.25,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 6.0 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 25.25,
+      "shot": "s01c",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s01) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 39.08,
+      "shot": "s02a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s02) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 42.89,
+      "shot": "s02b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s02) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 55.71,
+      "shot": "s02c",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s02) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 59.56,
+      "shot": "s03a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s03) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 81.88,
+      "shot": "s03b",
+      "code": "static",
+      "what": "같은 그림 8.5 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 83.75,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 6.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 124.59,
+      "shot": "s04b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s04) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 126.21,
+      "shot": "s04b",
+      "code": "static",
+      "what": "같은 그림 5.6 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 126.25,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 146.61,
+      "shot": "s05a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s05) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 160.31,
+      "shot": "s05b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s05) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 194.1,
+      "shot": "s06a",
+      "code": "static",
+      "what": "같은 그림 5.8 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 194.25,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 207.32,
+      "shot": "s06b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s06) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 212.7,
+      "shot": "s07a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s07) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 229.02,
+      "shot": "s07a",
+      "code": "brief",
+      "what": "샷 끝 0.93 s 전에 나옴 (< 1 s)"
+     },
+     {
+      "weight": "표지",
+      "t": 244.59,
+      "shot": "s07c",
+      "code": "static",
+      "what": "같은 그림 5.2 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 264.97,
+      "shot": "s08a",
+      "code": "static",
+      "what": "같은 그림 8.3 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 287.78,
+      "shot": "s08c",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s08) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 298.35,
+      "shot": "s09a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (s09_head, nav_s09) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 303.21,
+      "shot": "s09b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s09) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 303.71,
+      "shot": "s09b",
+      "code": "static",
+      "what": "같은 그림 5.4 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 309.45,
+      "shot": "s09b",
+      "code": "static",
+      "what": "같은 그림 5.4 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 325.13,
+      "shot": "s10a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (s10_head, nav_s10) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 340.94,
+      "shot": "s10b",
+      "code": "static",
+      "what": "같은 그림 5.6 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 341.75,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 353.82,
+      "shot": "s11a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (s11_head, s11_m2, nav_s11) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 402.4,
+      "shot": "s12a",
+      "code": "static",
+      "what": "같은 그림 18.6 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 455.54,
+      "shot": "s13b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s13) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 456.09,
+      "shot": "s13b",
+      "code": "static",
+      "what": "같은 그림 5.1 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 461.51,
+      "shot": "s13b",
+      "code": "static",
+      "what": "같은 그림 10.8 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 466.75,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 478.79,
+      "shot": "s14a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (s14_head, nav_s14) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 540.62,
+      "shot": "s15b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (s15_t1, s15_t2, nav_s15) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 542.69,
+      "shot": "s15b",
+      "code": "static",
+      "what": "같은 그림 6.6 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 542.75,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 6.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 554.24,
+      "shot": "s15b",
+      "code": "static",
+      "what": "같은 그림 8.1 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 565.06,
+      "shot": "s16a",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (nav_s16) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 566.24,
+      "shot": "s16a",
+      "code": "static",
+      "what": "같은 그림 5.1 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 574.7,
+      "shot": "s16a",
+      "code": "static",
+      "what": "같은 그림 6.1 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 575.25,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     },
+     {
+      "weight": "표지",
+      "t": 584.16,
+      "shot": "s16b",
+      "code": "number_text",
+      "what": "숫자가 든 화면 글 (end_sub) — 출처 줄이 필요한 숫자인지"
+     },
+     {
+      "weight": "표지",
+      "t": 585.46,
+      "shot": "s16b",
+      "code": "static",
+      "what": "같은 그림 6.1 s (움직임 0 · 말하는 동안 · 지루함 = 1저자 판단)"
+     },
+     {
+      "weight": "표지",
+      "t": 585.75,
+      "shot": null,
+      "code": "f_static",
+      "what": "같은 그림 5.5 s (프레임)"
+     }
+    ],
+    "same_items_as": "S8-r4c"
+   },
+   "result": "막음 0 · 다듬기 0 · 표지 48 (S8-r4c 와 항목 같음) · s13 점선 상자 닻 뒤 0.09 s (반) · 0.19 s (거의 다) 에 보임"
   }
  ],
  "r2": {
@@ -1876,6 +2260,7 @@
   "script_md_sha256": "8233286332705b6c7cee818948436142ef976de42283a6a1d08dc588b37949f0",
   "scenes_json_sha256": "734d4cf3265e1d85a56d8ebdc9216913d5be3abfbdfa386059da1233c95a884a",
   "tts_typecast_sha256": "54f5eb92c40e30f7a2509e991a27487b5572d0748bba54f4c5760d901b8970f5",
-  "change": "S4 r4 (S9b 대안 A · 133 → 120 문장) · r4b (s14 표지 · s01b 흐린 펠릿) · r4c (독립 S4 재리뷰 · 1저자 12-16 결정) — 기록 s4_fix_r4_20261216.md"
+  "change": "S4 r4 (S9b 대안 A · 133 → 120 문장) · r4b (s14 표지 · s01b 흐린 펠릿) · r4c (독립 S4 재리뷰 · 1저자 12-16 결정) — 기록 s4_fix_r4_20261216.md",
+  "scenes_json_sha256_after_box_fix": "92d26e1ca155bd1e1c27da50174a15059f90d4563ba8ce307e63625a9ed9c6a5"
  }
 }

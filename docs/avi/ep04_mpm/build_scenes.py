@@ -1100,7 +1100,13 @@ SHOT("s13a", m1, [
          size=24, color="grey"),
     src("s13_src", "저희 계산 · 3D 물질점법 상자 · 2026-12 · 그림은 개념 · 알갱이 수는 줄여 그림", m2 + "+0.1"),
 ], pre=0.4)
-clip("clip_s20", "assets/s20_3d_section.mp4", m4 + "+0.0", dest=CROP[:2], shot="s13b", crop=CROP)
+# (S8 r4c · 본 세션 12-16 결정) 점선 상자 s13_tagbox (닻 m4b '판정에') 가 클립 아래에 그려져 클립이 끝난 뒤에야 보였다 (4.1 s 늦음)
+# → 클립을 두 조각으로 얹어 오른쪽 위 표지 칩 자리 (x ≥ 1400 · y < 160 = 클립에 구운 '개발 자료 · 판정에 쓰지 않음' 칩 · 데이터 없음) 만
+#   비운다 — 그 자리는 렌더러가 깐 끝 그림 (같은 칩) 위에 점선 상자가 제때 보인다.  글 · 시각 · 음성 · 다른 개체 = 그대로
+clip("clip_s20", "assets/s20_3d_section.mp4", m4 + "+0.0", dest=[CROP[0], 160], shot="s13b",
+     crop=[CROP[0], 160, CROP[2], CROP[1] + CROP[3] - 160])
+clip("clip_s20_top", "assets/s20_3d_section.mp4", m4 + "+0.0", dest=CROP[:2], shot="s13b",
+     crop=[CROP[0], CROP[1], 1400 - CROP[0], 160 - CROP[1]])
 SHOT("s13b", m4, [
     image("s13_base", "assets/s20_end_crop.png", CROP_CX, CROP_CY, m4 + "+0.0", dur=0.2),
     circle("s13_r1", 540, 410, 44, m6 + "~동그라미", fill=None, stroke="ink", sw=4, dash=[8, 6]),
