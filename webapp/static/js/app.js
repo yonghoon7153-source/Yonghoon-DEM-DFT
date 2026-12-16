@@ -545,6 +545,78 @@
         });
         html += "</div>";
 
+        // 🏢 기업 개요 (KRX KIND 주요제품·세부분야·상장일 + WiseReport 2~3줄 사업 요약)
+        var prof = (!d.is_etf && d.profile) ? d.profile : null;
+        if (prof) {
+          var metaChips = [];
+          if (prof.raw_industry) metaChips.push('<span class="corp-chip corp-chip-ind">' + escapeHtml(prof.raw_industry) + "</span>");
+          if (prof.listing_date) metaChips.push('<span class="corp-chip mono">상장 ' + escapeHtml(prof.listing_date) + "</span>");
+          if (prof.ceo) metaChips.push('<span class="corp-chip">대표 ' + escapeHtml(prof.ceo) + "</span>");
+          if (prof.region) metaChips.push('<span class="corp-chip">' + escapeHtml(prof.region) + "</span>");
+          html += '<div class="check-sec corp-sec" id="drawer-company-sec">';
+          html += '<h3><span>🏢 기업 개요</span>' +
+            (prof.homepage && /^https?:\/\//i.test(prof.homepage)
+              ? '<a class="drawer-news-more" href="' + escapeHtml(safeHttpUrl(prof.homepage)) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>'
+              : "") +
+            "</h3>";
+          html += '<div class="corp-card">';
+          if (metaChips.length) html += '<div class="corp-meta-row">' + metaChips.join("") + "</div>";
+          if (prof.products) {
+            html += '<div class="corp-prod-row"><b>주요 제품·사업</b><span>' + escapeHtml(prof.products) + "</span></div>";
+          }
+          if (Array.isArray(prof.overview) && prof.overview.length) {
+            html += '<ul class="corp-ov-list">' + prof.overview.map(function (line) {
+              return "<li>" + escapeHtml(line) + "</li>";
+            }).join("") + "</ul>";
+          }
+          html += "</div></div>";
+        }
+
+        // 📊 요약 재무제표 (현재 밸류 KPI + 연간/분기 4기 실적 표)
+        if (!d.is_etf) {
+          var finStmt = d.fin_statement || null;
+          var hasAnn = Boolean(finStmt && finStmt.annual && finStmt.annual.cols && finStmt.annual.cols.length);
+          var hasQtr = Boolean(finStmt && finStmt.quarter && finStmt.quarter.cols && finStmt.quarter.cols.length);
+          var lv = (prof && prof.live_val) ? prof.live_val : {};
+          var fm = d.fin_metrics || {};
+          var kpiItems = [];
+          var perTxt = lv.per || (fm.per && fm.per > 0 ? (Number(fm.per).toFixed(1) + "배") : "");
+          var pbrTxt = lv.pbr || (fm.pbr && fm.pbr > 0 ? (Number(fm.pbr).toFixed(2) + "배") : "");
+          if (perTxt) kpiItems.push(["PER", perTxt]);
+          if (pbrTxt) kpiItems.push(["PBR", pbrTxt]);
+          if (fm.roe !== null && fm.roe !== undefined) kpiItems.push(["ROE", Number(fm.roe).toFixed(1) + "%"]);
+          if (fm.debt_ratio !== null && fm.debt_ratio !== undefined) kpiItems.push(["부채비율", Math.round(Number(fm.debt_ratio)) + "%"]);
+          if (lv.eps) kpiItems.push(["EPS", lv.eps]);
+          if (lv.bps) kpiItems.push(["BPS", lv.bps]);
+          var divTxt = lv.div_yield || (fm.div_yield && fm.div_yield > 0 ? (Number(fm.div_yield).toFixed(2) + "%") : "");
+          if (divTxt) kpiItems.push(["배당률", divTxt]);
+          if (lv.foreign_rate) kpiItems.push(["외인비율", lv.foreign_rate]);
+
+          if (hasAnn || hasQtr || kpiItems.length) {
+            html += '<div class="check-sec fin-stmt-sec" id="drawer-fin-stmt-sec">';
+            html += '<h3><span>📊 요약 재무제표</span>';
+            if (hasAnn && hasQtr) {
+              html += '<span class="fin-tab-grp" role="group" aria-label="재무제표 주기">' +
+                '<button type="button" class="fin-tab-btn active" data-fin-period="annual">연간</button>' +
+                '<button type="button" class="fin-tab-btn" data-fin-period="quarter">분기</button>' +
+                "</span>";
+            } else if (hasAnn || hasQtr) {
+              html += '<span class="mono muted" style="font-size:11px;font-weight:500;">' + (hasAnn ? "연간" : "분기") + " · 단위: 억원/%</span>";
+            }
+            html += "</h3>";
+            if (kpiItems.length) {
+              html += '<div class="fin-kpi-strip">' + kpiItems.map(function (kv) {
+                return '<div class="fin-kpi-chip"><span>' + escapeHtml(kv[0]) + '</span><b class="mono">' + escapeHtml(kv[1]) + "</b></div>";
+              }).join("") + "</div>";
+            }
+            if (hasAnn || hasQtr) {
+              html += '<div class="fin-stmt-wrap" id="drawer-fin-stmt-body"></div>';
+              html += '<div class="fin-stmt-foot">단위: 매출·영업이익·순이익(억원), 이익률·ROE·부채비율(%), PER·PBR(배) · (E)는 컨센서스 추정</div>';
+            }
+            html += "</div>";
+          }
+        }
+
         if (d.rebound_checks) {
           html += '<div class="check-sec"><h3><span>기술 조건 근거 (일봉 기준)</span>' + rebBadgeHtml(d) + "</h3>" + renderChecklist(d.rebound_checks) + "</div>";
         }
@@ -579,6 +651,66 @@
         html += '<p class="muted" style="margin-top:16px;font-size:var(--fs-3xs);">기준일: ' + escapeHtml(d.as_of || "-") + " · 관측 봉 수: " + fmtInt(d.bars_count) + "봉 · 본 화면은 교육·참고 정보이며 <b>투자 권유가 아닙니다.</b></p>";
 
         body.innerHTML = html;
+
+        // Bind interactive annual/quarter financial statement table inside drawer
+        (function initDrawerFinStatement() {
+          var host = document.getElementById("drawer-fin-stmt-body");
+          var stmt = d.fin_statement;
+          if (!host || !stmt) return;
+          var ROW_META = [
+            ["매출액", "매출액", "int", false],
+            ["영업이익", "영업이익", "int", true],
+            ["당기순이익", "당기순이익", "int", true],
+            ["영업이익률", "영업이익률", "pct", true],
+            ["ROE", "ROE", "pct", true],
+            ["부채비율", "부채비율", "pct", false],
+            ["PER", "PER", "mul", false],
+            ["PBR", "PBR", "mul", false],
+          ];
+          function fmtFinCell(val, kind) {
+            if (val === null || val === undefined || isNaN(val)) return '<span class="muted">—</span>';
+            var n = Number(val);
+            if (kind === "int") return fmtInt(n);
+            if (kind === "pct") return n.toFixed(1) + "%";
+            if (kind === "mul") return (n <= 0 ? "—" : (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + "x");
+            return String(val);
+          }
+          function renderFinPeriod(kind) {
+            var block = stmt[kind];
+            if (!block || !block.cols || !block.cols.length) return;
+            var cols = block.cols;
+            var rows = block.rows || {};
+            var ths = '<th>항목</th>' + cols.map(function (c) {
+              var estTag = c.est ? '<span class="fin-est-tag">(E)</span>' : "";
+              return '<th class="num">' + escapeHtml(c.title) + estTag + "</th>";
+            }).join("");
+            var trs = [];
+            ROW_META.forEach(function (rm) {
+              var arr = rows[rm[0]];
+              if (!Array.isArray(arr)) return;
+              var tds = arr.map(function (v) {
+                var negCls = (rm[3] && v !== null && v !== undefined && Number(v) < 0) ? " down" : "";
+                var strongCls = (rm[0] === "매출액" || rm[0] === "영업이익") ? " fin-strong" : "";
+                return '<td class="num mono' + negCls + strongCls + '">' + fmtFinCell(v, rm[2]) + "</td>";
+              }).join("");
+              trs.push('<tr><th scope="row">' + escapeHtml(rm[1]) + "</th>" + tds + "</tr>");
+            });
+            host.innerHTML = '<table class="fin-stmt-tbl"><thead><tr>' + ths + "</tr></thead><tbody>" + trs.join("") + "</tbody></table>";
+          }
+          var initialPeriod = (stmt.annual && stmt.annual.cols && stmt.annual.cols.length) ? "annual" : "quarter";
+          renderFinPeriod(initialPeriod);
+          var sec = document.getElementById("drawer-fin-stmt-sec");
+          if (sec) {
+            var tabs = sec.querySelectorAll("[data-fin-period]");
+            tabs.forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var p = btn.getAttribute("data-fin-period");
+                tabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
+                renderFinPeriod(p);
+              });
+            });
+          }
+        })();
 
         // Bind interactive TradingView-style multi-pane indicator chart & race-safe timeframe switcher
         var svgHost = document.getElementById("drawer-chart-svg");
@@ -789,19 +921,30 @@
               return tok && tok.length >= 2 && !stopWords[tok];
             });
 
-            function collectMatches(needles) {
+            function matchNeedle(hay, needle) {
+              if (!needle) return false;
+              if (/^[a-z0-9]+$/i.test(needle)) {
+                return new RegExp("(^|[^a-z0-9])" + needle + "([^a-z0-9]|$)", "i").test(hay);
+              }
+              return hay.indexOf(needle) >= 0;
+            }
+
+            function collectMatches(needles, headlineOnly) {
               if (!needles.length) return { topics: [], news: [] };
               var topics = [];
               (br.hot_topics || []).forEach(function (tp, idx) {
-                var hay = [tp.topic, tp.headline, tp.overview].concat(tp.facts || []).join(" ").toLowerCase();
-                var hit = needles.some(function (k) { return hay.indexOf(k) >= 0; });
+                var parts = headlineOnly
+                  ? [tp.topic, tp.headline]
+                  : [tp.topic, tp.headline, tp.overview].concat(tp.facts || []);
+                var hay = parts.join(" ").toLowerCase();
+                var hit = needles.some(function (k) { return matchNeedle(hay, k); });
                 if (hit) topics.push({ idx: idx, tp: tp });
               });
               var news = [];
               var seenUrl = {};
               (br.news || []).forEach(function (n) {
                 var hay = ((n.title || "") + " " + (n.topic || "")).toLowerCase();
-                if (needles.some(function (k) { return hay.indexOf(k) >= 0; })) {
+                if (needles.some(function (k) { return matchNeedle(hay, k); })) {
                   var u = String(n.url || n.title || "");
                   if (!seenUrl[u]) {
                     seenUrl[u] = 1;
@@ -812,12 +955,12 @@
               return { topics: topics.slice(0, 2), news: news.slice(0, 4) };
             }
 
-            var direct = nmLow.length >= 2 ? collectMatches([nmLow]) : { topics: [], news: [] };
+            var direct = nmLow.length >= 2 ? collectMatches([nmLow], false) : { topics: [], news: [] };
             var isSectorFallback = false;
             var matched = direct;
             if (!direct.topics.length && !direct.news.length && secTokens.length) {
               var secNeedles = secTokens.map(function (t) { return t.toLowerCase(); });
-              var secHit = collectMatches(secNeedles);
+              var secHit = collectMatches(secNeedles, true);
               if (secHit.topics.length || secHit.news.length) {
                 matched = { topics: secHit.topics.slice(0, 2), news: secHit.news.slice(0, 3) };
                 isSectorFallback = true;
@@ -1089,7 +1232,7 @@
       if (state.minRebound > 0 && Number(x.rebound_score || 0) < state.minRebound) return false;
       if (state.minFin > 0 && Number(x.fin_score || 0) < state.minFin) return false;
       if (q) {
-        var hay = (x.name + " " + x.code + " " + (x.sector || "")).toLowerCase();
+        var hay = (x.name + " " + x.code + " " + (x.sector || "") + " " + (x.products || "")).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -1252,6 +1395,7 @@
             }
           }
           var dispRank = (state.tab === "weekly" || state.sortKey === "rank") ? (x.rank || (start + i + 1)) : (start + i + 1);
+          var prodHtml = x.products ? '<div class="st-prod" title="' + escapeHtml(x.products) + '">' + escapeHtml(x.products) + "</div>" : "";
           return (
             '<tr data-code="' + escapeHtml(x.code) + '">' +
               '<td class="td-rank">' + dispRank + "</td>" +
@@ -1261,6 +1405,7 @@
                   '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) +
                 "</div>" +
                 '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + surgeExtra + "</div>" +
+                prodHtml +
               "</td>" +
               '<td class="num col-score">' + finBadgeHtml(x) + "</td>" +
               '<td class="num col-score">' + rebBadgeHtml(x) + "</td>" +
@@ -1291,16 +1436,18 @@
             }
           }
           var cardDispRank = (state.tab === "weekly" || state.sortKey === "rank") ? (x.rank || (start + i + 1)) : (start + i + 1);
+          var cardProdHtml = x.products ? '<div class="st-prod st-prod-card">' + escapeHtml(x.products) + "</div>" : "";
           return (
             '<article class="stock-card" data-code="' + escapeHtml(x.code) + '">' +
               '<div class="sc-top">' +
-                '<div>' +
+                '<div style="min-width:0;flex:1;">' +
                   '<div class="st-main">' +
                     '<button type="button" class="star-btn' + wCls + '" data-watch="' + escapeHtml(x.code) + '" aria-label="관심종목">' + wChar + "</button>" +
                     '<span class="mono muted" style="font-size:12px;">#' + cardDispRank + "</span>" +
                     '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) +
                   "</div>" +
                   '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + cardSurgeExtra + "</div>" +
+                  cardProdHtml +
                 "</div>" +
                 '<div class="sc-price-box">' +
                   '<div class="sc-close">' + fmtInt(x.close) + "원</div>" +
@@ -1619,7 +1766,7 @@
         var hits = [];
         (state.allStocks || []).forEach(function (st) {
           if (hits.length >= 16) return;
-          if (st.name.toLowerCase().indexOf(q) >= 0 || st.code.toLowerCase().indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0) {
+          if (st.name.toLowerCase().indexOf(q) >= 0 || st.code.toLowerCase().indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0 || (st.products || "").toLowerCase().indexOf(q) >= 0) {
             hits.push(st);
           }
         });

@@ -117,10 +117,12 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     c3_detail = f"ROE {roe:.1f}% (기준 ≥ 5%){period_tag}" if roe is not None else "ROE 정보 부족"
 
     # 4. 재무 건전성 & 적정 밸류 (부채비율 <= 200% AND (PBR <= 3.5 OR 0 < PER <= 25))
+    per_valid = per if (per is not None and per > 0) else None
+    pbr_valid = pbr if (pbr is not None and pbr > 0) else None
     debt_ok = (debt is not None and debt <= 200.0)
-    val_ok = (pbr is not None and 0 < pbr <= 3.5) or (per is not None and 0 < per <= 25.0)
+    val_ok = (pbr_valid is not None and pbr_valid <= 3.5) or (per_valid is not None and per_valid <= 25.0)
     if debt is None:
-        c4 = (pbr is not None and 0 < pbr <= 2.5) and (per is not None and 0 < per <= 20.0)
+        c4 = (pbr_valid is not None and pbr_valid <= 2.5) and (per_valid is not None and per_valid <= 20.0)
     else:
         c4 = bool(debt_ok and val_ok)
     parts4 = []
@@ -128,10 +130,12 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
         parts4.append(f"부채비율 {debt:.0f}%")
     else:
         parts4.append("부채비율 N/A")
-    if pbr is not None:
-        parts4.append(f"PBR {pbr:.2f}x")
-    if per is not None:
-        parts4.append(f"PER {per:.1f}x")
+    if pbr_valid is not None:
+        parts4.append(f"PBR {pbr_valid:.2f}x")
+    if per_valid is not None:
+        parts4.append(f"PER {per_valid:.1f}x")
+    if pbr_valid is None and per_valid is None:
+        parts4.append("연간 PER·PBR 미산출")
     c4_detail = " · ".join(parts4) if parts4 else "부채·밸류 정보 부족"
 
     checks = [
@@ -316,6 +320,73 @@ def analyze_ohlcv_series(
     }
 
 
+_DETAIL_ONLY_KEYS = frozenset({"chart", "profile", "fin_statement"})
+
+
+def _compact_tab_row(item: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in item.items() if k not in _DETAIL_ONLY_KEYS}
+
+
+def _parse_profile_row(prof: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not prof:
+        return None
+    overview: list[str] = []
+    raw_ov = str(prof.get("overview_json") or "").strip()
+    if raw_ov:
+        try:
+            parsed_ov = json.loads(raw_ov)
+            if isinstance(parsed_ov, list):
+                overview = [str(s).strip() for s in parsed_ov if str(s).strip()][:3]
+        except Exception:
+            overview = []
+    live_val: dict[str, str] = {}
+    raw_lv = str(prof.get("live_val_json") or "").strip()
+    if raw_lv:
+        try:
+            parsed_lv = json.loads(raw_lv)
+            if isinstance(parsed_lv, dict):
+                live_val = {str(k): str(v) for k, v in parsed_lv.items() if v}
+        except Exception:
+            live_val = {}
+    out = {
+        "raw_industry": str(prof.get("raw_industry") or "").strip(),
+        "products": str(prof.get("products") or "").strip(),
+        "listing_date": str(prof.get("listing_date") or "").strip(),
+        "ceo": str(prof.get("ceo") or "").strip(),
+        "homepage": str(prof.get("homepage") or "").strip(),
+        "region": str(prof.get("region") or "").strip(),
+        "overview": overview,
+        "live_val": live_val,
+    }
+    if not any(out.values()):
+        return None
+    return out
+
+
+def _parse_statement_row(fin: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not fin:
+        return None
+    raw = str(fin.get("statement_json") or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict) and (parsed.get("annual") or parsed.get("quarter")):
+            return parsed
+    except Exception:
+        pass
+    return None
+
+
+def _short_products(prof_parsed: dict[str, Any] | None) -> str:
+    if not prof_parsed:
+        return ""
+    txt = prof_parsed.get("products") or prof_parsed.get("raw_industry") or ""
+    if len(txt) > 54:
+        return txt[:53].rstrip() + "…"
+    return txt
+
+
 def _is_spac_or_preferred(name: str, code: str) -> bool:
     if "스팩" in name or "SPAC" in name.upper():
         return True
@@ -338,6 +409,10 @@ def run_full_analysis(
     with db.get_conn(db_path) as conn:
         sym_rows = [dict(r) for r in conn.execute("SELECT * FROM symbols").fetchall()]
         fin_rows = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM financials").fetchall()}
+        try:
+            prof_rows = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM company_profiles").fetchall()}
+        except Exception:
+            prof_rows = {}
         cur = conn.execute(
             "SELECT code, trade_date, open, high, low, close, volume FROM daily_ohlcv ORDER BY code, trade_date"
         )
@@ -372,6 +447,8 @@ def run_full_analysis(
 
         is_etf = bool(sym["is_etf"]) or sym["market"] == "ETF"
         fin = fin_rows.get(code)
+        prof_parsed = None if is_etf else _parse_profile_row(prof_rows.get(code))
+        fin_statement = None if is_etf else _parse_statement_row(fin)
         fin_score, fin_checks = score_financials(fin, is_etf=is_etf)
         fin_status = "na_etf" if is_etf else ("collected" if fin else "uncollected")
         fin_period = str(fin.get("fin_period") or "").strip() if fin else ""
@@ -394,6 +471,7 @@ def run_full_analysis(
             "name": sym["name"],
             "market": sym["market"],
             "sector": sym["sector"] or "기타",
+            "products": _short_products(prof_parsed),
             "is_etf": is_etf,
             "is_spac": _is_spac_or_preferred(sym["name"], code),
             "market_cap": int(sym["market_cap"] or 0),
@@ -418,9 +496,11 @@ def run_full_analysis(
             "op_profit_declined": op_declined,
             "rev_up_op_down": rev_up_op_down,
             "fin_checks": fin_checks,
+            "fin_statement": fin_statement,
+            "profile": prof_parsed,
             "fin_metrics": {
-                "per": fin.get("per") if fin else None,
-                "pbr": fin.get("pbr") if fin else None,
+                "per": (fin.get("per") if fin and fin.get("per") and fin.get("per") > 0 else None),
+                "pbr": (fin.get("pbr") if fin and fin.get("pbr") and fin.get("pbr") > 0 else None),
                 "roe": fin.get("roe") if fin else None,
                 "debt_ratio": fin.get("debt_ratio") if fin else None,
                 "revenue_yoy": fin.get("revenue_yoy") if fin else None,
@@ -477,7 +557,7 @@ def run_full_analysis(
     )
     top30 = []
     for idx, x in enumerate(rebound_pool[:30], start=1):
-        row = {k: v for k, v in x.items() if k != "chart"}
+        row = _compact_tab_row(x)
         row["rank"] = idx
         top30.append(row)
 
@@ -494,7 +574,7 @@ def run_full_analysis(
     )
     top100 = []
     for idx, x in enumerate(top100_pool[:100], start=1):
-        row = {k: v for k, v in x.items() if k != "chart"}
+        row = _compact_tab_row(x)
         row["rank"] = idx
         top100.append(row)
 
@@ -509,7 +589,7 @@ def run_full_analysis(
     )
     watch_candidates = []
     for idx, x in enumerate(watch_pool[:60], start=1):
-        row = {k: v for k, v in x.items() if k != "chart"}
+        row = _compact_tab_row(x)
         row["rank"] = idx
         watch_candidates.append(row)
 
@@ -536,7 +616,7 @@ def run_full_analysis(
         for code, prev_info in sorted(prev_top30.items(), key=lambda kv: kv[1]["rank"]):
             if code not in curr_codes:
                 if code in by_code_all:
-                    base = {k: v for k, v in by_code_all[code].items() if k != "chart"}
+                    base = _compact_tab_row(by_code_all[code])
                 else:
                     base = {
                         "code": code,
@@ -648,7 +728,7 @@ def run_full_analysis(
     )
     weekly_surge: list[dict[str, Any]] = []
     for idx, x in enumerate(surge_pool[:60], start=1):
-        row = {k: v for k, v in x.items() if k != "chart"}
+        row = _compact_tab_row(x)
         row["rank"] = idx
         row["median_tval20_eok"] = round(x["median_tval20"] / 100_000_000, 1)
         row["ma20_gap_pct"] = round(((x["close"] / x["ma20"]) - 1.0) * 100.0, 1) if x.get("ma20") else 0.0
@@ -694,6 +774,7 @@ def run_full_analysis(
             "name": x["name"],
             "market": x["market"],
             "sector": x["sector"],
+            "products": x.get("products", ""),
             "is_etf": x["is_etf"],
             "close": x["close"],
             "change_1d": x["change_1d"],
@@ -759,7 +840,7 @@ def run_full_analysis(
             "weekly_changes": weekly_changes,
             "top100": top100,
             "watch_candidates": watch_candidates,
-            "etf_rebound": [{k: v for k, v in x.items() if k != "chart"} for x in etf_rebound],
+            "etf_rebound": [_compact_tab_row(x) for x in etf_rebound],
         },
     }
 
@@ -803,6 +884,10 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         if not sym:
             return None
         fin = conn.execute("SELECT * FROM financials WHERE code = ?", (code,)).fetchone()
+        try:
+            prof = conn.execute("SELECT * FROM company_profiles WHERE code = ?", (code,)).fetchone()
+        except Exception:
+            prof = None
         bars = conn.execute(
             "SELECT trade_date, open, high, low, close, volume FROM daily_ohlcv WHERE code = ? ORDER BY trade_date",
             (code,),
@@ -823,6 +908,8 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
 
     is_etf = bool(sym["is_etf"]) or sym["market"] == "ETF"
     fin_dict = dict(fin) if fin else None
+    prof_parsed = None if is_etf else _parse_profile_row(dict(prof) if prof else None)
+    fin_statement = None if is_etf else _parse_statement_row(fin_dict)
     fin_score, fin_checks = score_financials(fin_dict, is_etf=is_etf)
     fin_status = "na_etf" if is_etf else ("collected" if fin_dict else "uncollected")
     fin_period = str(fin_dict.get("fin_period") or "").strip() if fin_dict else ""
@@ -844,6 +931,7 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         "name": sym["name"],
         "market": sym["market"],
         "sector": sym["sector"] or "기타",
+        "products": _short_products(prof_parsed),
         "is_etf": is_etf,
         "market_cap": int(sym["market_cap"] or 0),
         "close": tech["close"],
@@ -867,9 +955,11 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         "op_profit_declined": op_declined,
         "rev_up_op_down": rev_up_op_down,
         "fin_checks": fin_checks,
+        "fin_statement": fin_statement,
+        "profile": prof_parsed,
         "fin_metrics": {
-            "per": fin_dict.get("per") if fin_dict else None,
-            "pbr": fin_dict.get("pbr") if fin_dict else None,
+            "per": (fin_dict.get("per") if fin_dict and fin_dict.get("per") and fin_dict.get("per") > 0 else None),
+            "pbr": (fin_dict.get("pbr") if fin_dict and fin_dict.get("pbr") and fin_dict.get("pbr") > 0 else None),
             "roe": fin_dict.get("roe") if fin_dict else None,
             "debt_ratio": fin_dict.get("debt_ratio") if fin_dict else None,
             "revenue_yoy": fin_dict.get("revenue_yoy") if fin_dict else None,

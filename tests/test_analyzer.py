@@ -209,3 +209,74 @@ def test_weekly_surge_tab_and_sectors(tmp_path):
     assert snap["meta"]["surge_sectors"][0]["sector"] == "소프트웨어·AI"
     assert snap["meta"]["surge_sectors"][0]["count"] == 2
     assert snap["meta"]["surge_sectors"][0]["leader_code"] == "053800"
+
+
+def test_company_profile_and_financial_statement_wired(tmp_path):
+    """기업개요(KRX 주요제품·WiseReport)와 연간/분기 요약재무제표가 상세 샤드에 탑재되고 PBR 0.00 오표기를 차단한다."""
+    import json
+    from krx_desk import db
+    from krx_desk.analyzer import get_stock_detail_from_db, run_full_analysis
+
+    db_file = tmp_path / "prof.db"
+    db.init_db(db_file)
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    with db.get_conn(db_file) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?)",
+            ("420610", "인텔리빅스", "KOSDAQ", "소프트웨어·AI", 150_000_000_000, 0, "2026-12-16T09:00:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("420610", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))],
+        )
+
+    stmt = {
+        "annual": {
+            "cols": [{"key": "202412", "title": "2024.12", "est": False}, {"key": "202512", "title": "2025.12", "est": False}],
+            "rows": {"매출액": [340, 466], "영업이익": [23, 49], "당기순이익": [28, 54], "ROE": [24.67, 28.8]},
+        },
+        "quarter": {
+            "cols": [{"key": "202609", "title": "2026.09", "est": False}],
+            "rows": {"매출액": [130], "영업이익": [15]},
+        },
+    }
+    db.upsert_financials([{
+        "code": "420610",
+        "per": None,
+        "pbr": 0.0,  # pre-IPO 0.00 must NOT render as "PBR 0.00x"
+        "roe": 28.8,
+        "debt_ratio": 59.4,
+        "revenue_yoy": 37.1,
+        "op_income": 49,
+        "op_income_prev": 23,
+        "net_income": 54,
+        "fin_period": "2025.12",
+        "fin_basis": "확정",
+        "statement_json": json.dumps(stmt, ensure_ascii=False),
+    }], db_path=db_file)
+    db.upsert_company_profiles([{
+        "code": "420610",
+        "raw_industry": "소프트웨어 개발 및 공급업",
+        "products": "AI 관제 인프라, AI 관제 플랫폼 등",
+        "listing_date": "2026-10-30",
+        "ceo": "장정훈",
+        "homepage": "http://www.intellivix.ai",
+        "region": "서울특별시",
+        "overview": ["안전 AI 딥테크 기업으로 AI 안전관제 인프라를 제공함."],
+        "live_val": {"per": "19.39배", "pbr": "3.85배"},
+    }], db_path=db_file)
+
+    det = get_stock_detail_from_db("420610", db_path=db_file)
+    assert det is not None
+    assert det["products"] == "AI 관제 인프라, AI 관제 플랫폼 등"
+    assert det["profile"]["ceo"] == "장정훈"
+    assert det["profile"]["live_val"]["pbr"] == "3.85배"
+    assert det["fin_statement"]["annual"]["rows"]["매출액"] == [340, 466]
+    assert det["fin_statement"]["quarter"]["rows"]["영업이익"] == [15]
+    assert det["fin_metrics"]["pbr"] is None
+    health_chk = [chk for chk in det["fin_checks"] if chk["key"] == "health"][0]
+    assert "0.00x" not in health_chk["detail"]
+
+    snap = run_full_analysis(db_path=db_file, write_outputs=False, commit_rankings=False)
+    assert snap["tabs"]["top100"][0]["products"] == "AI 관제 인프라, AI 관제 플랫폼 등"
+    assert "fin_statement" not in snap["tabs"]["top100"][0]  # keep snapshot.json lean

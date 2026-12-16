@@ -316,6 +316,8 @@ def run_pipeline(
             logger.info("[1/5] KRX 전종목 유니버스(KOSPI·KOSDAQ·KONEX·ETF) 수집 중...")
             universe = collector.fetch_universe()
             db.upsert_symbols(universe, db_path)
+            kind_prof_cnt = collector.collect_kind_profiles(db_path=db_path)
+            logger.info("  KRX KIND 기업 기본 프로필 %d개 저장", kind_prof_cnt)
             codes = [u["code"] for u in universe]
             corp_codes_by_mcap = [
                 u["code"]
@@ -336,12 +338,12 @@ def run_pipeline(
             )
             logger.info("  OHLCV 통계: %s", ohlcv_stats)
 
-            # 3. Smart Financials — P0-3: pre_snap runs PURELY IN MEMORY (write_outputs=False)
-            logger.info("[3/5] 주요 기업 재무제표(4/4 기준) 캐시 기반 수집 중...")
+            # 3. Smart Financials + Company Profiles — P0-3: pre_snap runs PURELY IN MEMORY (write_outputs=False)
+            logger.info("[3/5] 주요 기업 재무제표(연간/분기)·기업개요 캐시 기반 수집 중...")
             pre_snap = analyzer.run_full_analysis(macro_data=None, db_path=db_path, write_outputs=False)
             priority_codes: list[str] = []
             seen: set[str] = set()
-            for tab_key in ("top100", "top30", "watch_candidates"):
+            for tab_key in ("top30", "weekly_surge", "top100", "watch_candidates"):
                 for item in pre_snap["tabs"].get(tab_key, []):
                     if item["code"] not in seen:
                         priority_codes.append(item["code"])
@@ -353,9 +355,13 @@ def run_pipeline(
                 if len(priority_codes) >= fin_max_candidates:
                     break
             fin_stats = collector.collect_financials_smart(
-                priority_codes, max_age_days=14, workers=fin_workers, db_path=db_path
+                priority_codes, max_age_days=14, workers=fin_workers, db_path=db_path, require_statement=True
             )
             logger.info("  재무 수집 통계: %s", fin_stats)
+            prof_stats = collector.collect_company_profiles_smart(
+                priority_codes[:450], max_age_days=30, workers=fin_workers, db_path=db_path
+            )
+            logger.info("  기업개요 수집 통계: %s", prof_stats)
         else:
             logger.info("[Fast 모드] 기존 SQLite 시세·재무 데이터로 빠른 재분석 진행")
 

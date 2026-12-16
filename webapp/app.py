@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import logging
 import re
 import sys
 import threading
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlparse
 
 from flask import Flask, abort, jsonify, render_template, request, send_from_directory
@@ -571,25 +573,62 @@ def api_live_macro():
     return jsonify(data)
 
 
+def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[str, Any]:
+    """로컬 호스트 서버 전용: 미수집 롱테일 종목 클릭 시 기업개요·요약재무제표를 즉석 보강하고 SQLite에 캐시."""
+    if app.config.get("STATIC_FREEZE") or detail.get("is_etf") or not DB_PATH.exists():
+        return detail
+    prof = detail.get("profile") or {}
+    need_stmt = not detail.get("fin_statement")
+    need_ov = not prof.get("overview")
+    if not need_stmt and not need_ov:
+        return detail
+    try:
+        from krx_desk import collector, db  # Lazy import
+
+        out = dict(detail)
+        if need_stmt:
+            fin_res = collector.fetch_stock_financials_naver(code)
+            if fin_res:
+                db.upsert_financials([fin_res], db_path=DB_PATH)
+                if fin_res.get("statement_json"):
+                    try:
+                        out["fin_statement"] = json.loads(fin_res["statement_json"])
+                    except Exception:
+                        pass
+        if need_ov:
+            ov_res = collector.fetch_company_overview_and_valuation(code)
+            if ov_res:
+                db.upsert_company_profiles([ov_res], db_path=DB_PATH)
+                merged_prof = dict(prof)
+                if ov_res.get("overview"):
+                    merged_prof["overview"] = ov_res["overview"]
+                if ov_res.get("live_val"):
+                    merged_prof["live_val"] = ov_res["live_val"]
+                out["profile"] = merged_prof
+        return out
+    except Exception:
+        return detail
+
+
 @app.route("/api/stock/<code>")
 def api_stock_detail(code: str):
-    """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트 반환."""
+    """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트·기업개요·요약재무제표 반환."""
     code = code.strip()
     if not code or len(code) > 12:
         abort(400)
     featured = C.load_featured_details()
     if code in featured:
-        return jsonify(featured[code])
+        return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]))
     # Fast sharded lookup before SQLite
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
     shard = C.load_detail_shard(f"{acc:02d}")
     if code in shard:
-        return jsonify(shard[code])
+        return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]))
     if DB_PATH.exists():
         from krx_desk import analyzer  # Lazy import
         detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
         if detail:
-            return jsonify(detail)
+            return jsonify(_maybe_enrich_stock_detail_live(code, detail))
     abort(404)
 
 
@@ -620,7 +659,17 @@ def api_stock_news(code: str):
     if app.config.get("STATIC_FREEZE"):
         return jsonify({"items": []})
     from krx_desk import collector  # Lazy import
-    return jsonify({"items": collector.fetch_stock_recent_news(code.strip(), limit=5)})
+    c = code.strip()
+    stock_name = ""
+    featured = C.load_featured_details()
+    if c in featured:
+        stock_name = str(featured[c].get("name") or "")
+    if not stock_name:
+        for it in C.load_stocks_index():
+            if it.get("code") == c:
+                stock_name = str(it.get("name") or "")
+                break
+    return jsonify({"items": collector.fetch_stock_recent_news(c, limit=5, name=stock_name)})
 
 
 @app.route("/api/status")

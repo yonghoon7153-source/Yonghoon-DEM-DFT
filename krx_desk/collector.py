@@ -6,6 +6,7 @@ KOSPI + KOSDAQ + KONEX + 국내 ETF 3,800~4,300개 종목을 로컬 SQLite에 �
 from __future__ import annotations
 
 import html
+import json
 import logging
 import math
 import re
@@ -174,26 +175,57 @@ def fetch_kind_sectors() -> dict[str, dict[str, str]]:
             if not raw_code or raw_code == "nan":
                 continue
             code = raw_code.zfill(6)
-            industry = str(row.get("업종", "") or "").strip()
-            if industry == "nan":
-                industry = ""
-            products = str(row.get("주요제품", "") or "").strip()
-            if products == "nan":
-                products = ""
-            mkt = str(row.get("시장구분", "") or "").strip()
-            name = str(row.get("회사명", "") or "").strip()
+            def _clean_cell(val: Any) -> str:
+                s = str(val or "").strip()
+                return "" if s.lower() == "nan" else s
+
+            industry = _clean_cell(row.get("업종"))
+            products = _clean_cell(row.get("주요제품"))
+            mkt = _clean_cell(row.get("시장구분"))
+            name = _clean_cell(row.get("회사명"))
+            listing_date = _clean_cell(row.get("상장일"))[:10]
+            ceo = _clean_cell(row.get("대표자명"))
+            hp = _clean_cell(row.get("홈페이지"))
+            if hp and not re.match(r"^https?://", hp, re.I):
+                hp = f"https://{hp}" if "." in hp and " " not in hp else ""
+            region = _clean_cell(row.get("지역"))
             mapping[code] = {
+                "code": code,
                 "name": name,
                 "raw_industry": industry,
                 "sector": simplify_sector(industry, name=name, is_etf=False),
                 "products": products,
+                "listing_date": listing_date,
+                "ceo": ceo,
+                "homepage": hp,
+                "region": region,
                 "kind_market": mkt,
             }
-        logger.info("KRX KIND 상장법인 %d개 업종 정보 수집 완료", len(mapping))
+        logger.info("KRX KIND 상장법인 %d개 업종·프로필 정보 수집 완료", len(mapping))
         return mapping
     except Exception as exc:
         logger.warning("KRX KIND 업종 목록 수집 실패 (무시하고 진행): %s", exc)
         return {}
+
+
+def collect_kind_profiles(db_path=DB_PATH) -> int:
+    """KRX KIND 1회 요청으로 전 상장법인(2,700+)의 주요제품·세부분야·상장일·대표자·홈페이지를 DB에 적재."""
+    mapping = fetch_kind_sectors()
+    if not mapping:
+        return 0
+    rows = [
+        {
+            "code": info["code"],
+            "raw_industry": info.get("raw_industry", ""),
+            "products": info.get("products", ""),
+            "listing_date": info.get("listing_date", ""),
+            "ceo": info.get("ceo", ""),
+            "homepage": info.get("homepage", ""),
+            "region": info.get("region", ""),
+        }
+        for info in mapping.values()
+    ]
+    return db.upsert_company_profiles(rows, db_path=db_path)
 
 
 def _fetch_naver_market_page(market: str, page: int, page_size: int = 100) -> dict[str, Any]:
@@ -451,8 +483,67 @@ def collect_ohlcv_incremental(
     }
 
 
+def _extract_finance_table(
+    fi: dict[str, Any],
+    row_titles: tuple[str, ...],
+    max_cols: int = 4,
+) -> dict[str, Any] | None:
+    """네이버 financeInfo JSON에서 최근 max_cols 결산기 요약 재무제표 테이블을 추출."""
+    cols = [c for c in (fi.get("trTitleList") or []) if c.get("key")]
+    row_list = fi.get("rowList") or []
+    if not cols or not row_list:
+        return None
+    by_title: dict[str, dict[str, Any]] = {}
+    for row in row_list:
+        t = str(row.get("title", "")).strip()
+        by_title[t] = row.get("columns") or {}
+
+    def _cell_val(title: str, key: str) -> float | None:
+        cell = by_title.get(title, {}).get(key)
+        raw = cell.get("value") if isinstance(cell, dict) else cell
+        v = _parse_num(raw)
+        if title in ("PER", "PBR") and v is not None and v <= 0:
+            return None
+        return v
+
+    # Keep only columns that have at least one actual core income value
+    populated_cols = []
+    for c in cols:
+        k = c["key"]
+        if any(_cell_val(t, k) is not None for t in ("매출액", "영업이익", "당기순이익")):
+            populated_cols.append(c)
+    if not populated_cols:
+        return None
+    picked = populated_cols[-max_cols:]
+    out_cols = [
+        {
+            "key": str(c["key"]),
+            "title": str(c.get("title") or c["key"]).strip().rstrip("."),
+            "est": c.get("isConsensus") == "Y",
+        }
+        for c in picked
+    ]
+    out_rows: dict[str, list[float | int | None]] = {}
+    int_rows = {"매출액", "영업이익", "당기순이익"}
+    for t in row_titles:
+        vals: list[float | int | None] = []
+        for c in picked:
+            v = _cell_val(t, c["key"])
+            if v is None:
+                vals.append(None)
+            elif t in int_rows:
+                vals.append(int(round(v)))
+            else:
+                vals.append(round(v, 2))
+        if any(v is not None for v in vals):
+            out_rows[t] = vals
+    if not out_rows:
+        return None
+    return {"cols": out_cols, "rows": out_rows}
+
+
 def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
-    """네이버 금융 연간 재무제표 API에서 최근 확정 실적(매출·영업이익·순이익·ROE·부채비율·PER·PBR) 추출."""
+    """네이버 금융 연간·분기 재무제표 API에서 최근 확정 실적 + 4개년/4분기 요약 재무제표 추출."""
     url = f"https://m.stock.naver.com/api/stock/{code}/finance/annual"
     for attempt in range(2):
         try:
@@ -512,6 +603,35 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
             debt = get_val("부채비율", latest_key)
             per = get_val("PER", latest_key)
             pbr = get_val("PBR", latest_key)
+            # Pre-IPO fiscal years report PBR/PER as 0.00 — treat non-positive as missing (None), never fake 0.00x
+            if per is not None and per <= 0:
+                per = None
+            if pbr is not None and pbr <= 0:
+                pbr = None
+
+            stmt: dict[str, Any] = {}
+            ann_tbl = _extract_finance_table(
+                fi,
+                ("매출액", "영업이익", "당기순이익", "영업이익률", "ROE", "부채비율", "PER", "PBR"),
+                max_cols=4,
+            )
+            if ann_tbl:
+                stmt["annual"] = ann_tbl
+
+            # Fetch quarterly summary statement (best-effort; never fail annual if quarter unavailable)
+            try:
+                rq = _session().get(f"https://m.stock.naver.com/api/stock/{code}/finance/quarter", timeout=8)
+                if rq.ok:
+                    fiq = rq.json().get("financeInfo") or {}
+                    q_tbl = _extract_finance_table(
+                        fiq,
+                        ("매출액", "영업이익", "당기순이익", "영업이익률", "ROE", "부채비율"),
+                        max_cols=4,
+                    )
+                    if q_tbl:
+                        stmt["quarter"] = q_tbl
+            except Exception:
+                pass
 
             return {
                 "code": code,
@@ -526,6 +646,7 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
                 "div_yield": get_val("시가배당률", latest_key) or get_val("배당수익률", latest_key),
                 "fin_period": fin_period,
                 "fin_basis": fin_basis,
+                "statement_json": json.dumps(stmt, ensure_ascii=False) if stmt else "",
                 "source": "naver_annual" if fin_basis == "확정" else "naver_annual_est",
             }
         except Exception:
@@ -535,14 +656,108 @@ def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
     return None
 
 
+def fetch_company_overview_and_valuation(code: str) -> dict[str, Any] | None:
+    """WiseReport 기업개요(2~3줄) + 네이버 integration 현재 밸류(PER/PBR/EPS/BPS/외인비율/52주고저) 수집."""
+    overview: list[str] = []
+    live_val: dict[str, str] = {}
+
+    try:
+        rw = _session().get(
+            f"https://navercomp.wisereport.co.kr/v2/company/c1010001.aspx?cmp_cd={code}",
+            timeout=10,
+        )
+        if rw.ok and rw.text:
+            for raw_li in re.findall(r'<li[^>]*class="dot_cmp"[^>]*>(.*?)</li>', rw.text, re.S):
+                txt = html.unescape(re.sub(r"<[^>]+>", " ", raw_li))
+                txt = re.sub(r"\s+", " ", txt).strip()
+                if txt and len(txt) >= 12:
+                    overview.append(txt)
+                if len(overview) >= 3:
+                    break
+    except Exception:
+        pass
+
+    try:
+        ri = _session().get(f"https://m.stock.naver.com/api/stock/{code}/integration", timeout=8)
+        if ri.ok:
+            j = ri.json()
+            keep_keys = {
+                "per": "per",
+                "pbr": "pbr",
+                "eps": "eps",
+                "bps": "bps",
+                "dividendYieldRatio": "div_yield",
+                "foreignRate": "foreign_rate",
+                "highPriceOf52Weeks": "high_52w",
+                "lowPriceOf52Weeks": "low_52w",
+            }
+            for ti in j.get("totalInfos") or []:
+                k = keep_keys.get(str(ti.get("code") or ""))
+                val = str(ti.get("value") or "").strip()
+                if k and val and val not in ("-", "N/A", "0.00배", "0.00%"):
+                    live_val[k] = val
+    except Exception:
+        pass
+
+    if not overview and not live_val:
+        return None
+    return {"code": code, "overview": overview, "live_val": live_val}
+
+
+def collect_company_profiles_smart(
+    target_codes: list[str],
+    max_age_days: int = 30,
+    workers: int = 16,
+    db_path=DB_PATH,
+) -> dict[str, int]:
+    """우선순위 종목의 WiseReport 기업개요 + 현재 밸류에이션을 30일 캐시 기반으로 증분 수집."""
+    fresh = db.get_fresh_profile_codes(max_age_days=max_age_days, db_path=db_path)
+    todo = [c for c in target_codes if c not in fresh]
+    logger.info("기업개요 수집 대상: %d개 (캐시 스킵 %d개)", len(todo), len(target_codes) - len(todo))
+    if not todo:
+        return {"attempted": 0, "succeeded": 0, "failed": 0, "skipped": len(target_codes)}
+
+    buf: list[dict[str, Any]] = []
+    succeeded = 0
+    failed = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(fetch_company_overview_and_valuation, c): c for c in todo}
+        for fut in as_completed(futs):
+            try:
+                res = fut.result()
+            except Exception:
+                res = None
+            if res is not None:
+                buf.append(res)
+                succeeded += 1
+            else:
+                failed += 1
+            if len(buf) >= 100:
+                db.upsert_company_profiles(buf, db_path=db_path)
+                buf.clear()
+    if buf:
+        db.upsert_company_profiles(buf, db_path=db_path)
+    return {
+        "attempted": len(todo),
+        "succeeded": succeeded,
+        "failed": failed,
+        "skipped": len(target_codes) - len(todo),
+    }
+
+
 def collect_financials_smart(
     target_codes: list[str],
     max_age_days: int = 14,
     workers: int = 16,
     db_path=DB_PATH,
+    require_statement: bool = False,
 ) -> dict[str, int]:
     """캐시 유효기간(14일)이 지난 종목만 선택적으로 재무 데이터 갱신."""
-    fresh = db.get_fresh_financial_codes(max_age_days=max_age_days, db_path=db_path)
+    fresh = db.get_fresh_financial_codes(
+        max_age_days=max_age_days,
+        db_path=db_path,
+        require_statement=require_statement,
+    )
     todo = [c for c in target_codes if c not in fresh]
     logger.info("재무 수집 대상: %d개 (캐시 스킵 %d개)", len(todo), len(target_codes) - len(todo))
     if not todo:
@@ -931,30 +1146,64 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
     return _with_ma(bars)
 
 
-def fetch_stock_recent_news(code: str, limit: int = 5) -> list[dict[str, str]]:
-    """종목 상세 드로어에서 실시간으로 해당 종목 최신 뉴스 5건을 조회 (로컬 호스트 서버 전용)."""
+def fetch_stock_recent_news(code: str, limit: int = 5, name: str = "") -> list[dict[str, str]]:
+    """종목 상세 드로어에서 실시간으로 해당 종목 최신 뉴스 5건을 조회 (로컬 호스트 서버 전용).
+
+    네이버 종목코드 뉴스가 비어 있는 신규상장·중소형주는 Google News 한국어 RSS로 종목명 기반 보강.
+    """
+    items: list[dict[str, str]] = []
     url = f"https://m.stock.naver.com/api/news/stock/{code}?pageSize={limit}&page=1"
     try:
         r = _session().get(url, timeout=8)
-        if r.status_code != 200:
-            return []
-        data = r.json()
-        items: list[dict[str, str]] = []
-        for group in data:
-            for it in group.get("items", []):
-                oid = it.get("officeId", "")
-                aid = it.get("articleId", "")
-                link = f"https://n.news.naver.com/mnews/article/{oid}/{aid}" if oid and aid else ""
-                dt_raw = str(it.get("datetime", ""))
-                dt_fmt = f"{dt_raw[:4]}-{dt_raw[4:6]}-{dt_raw[6:8]} {dt_raw[8:10]}:{dt_raw[10:12]}" if len(dt_raw) >= 12 else dt_raw
-                items.append({
-                    "title": html.unescape(re.sub(r"<[^>]+>", "", str(it.get("title", "")))).strip(),
-                    "press": str(it.get("officeName", "")),
-                    "published": dt_fmt,
-                    "url": link,
-                })
-                if len(items) >= limit:
-                    return items
+        if r.status_code == 200:
+            data = r.json()
+            for group in data:
+                for it in group.get("items", []):
+                    oid = it.get("officeId", "")
+                    aid = it.get("articleId", "")
+                    link = f"https://n.news.naver.com/mnews/article/{oid}/{aid}" if oid and aid else ""
+                    dt_raw = str(it.get("datetime", ""))
+                    dt_fmt = f"{dt_raw[:4]}-{dt_raw[4:6]}-{dt_raw[6:8]} {dt_raw[8:10]}:{dt_raw[10:12]}" if len(dt_raw) >= 12 else dt_raw
+                    items.append({
+                        "title": html.unescape(re.sub(r"<[^>]+>", "", str(it.get("title", "")))).strip(),
+                        "press": str(it.get("officeName", "")),
+                        "published": dt_fmt,
+                        "url": link,
+                    })
+                    if len(items) >= limit:
+                        return items
+    except Exception:
+        pass
+
+    if items or not name or len(name.strip()) < 2:
         return items
+
+    # Fallback: Google News KR RSS for newly listed or thinly tagged stocks
+    try:
+        from email.utils import parsedate_to_datetime
+        from urllib.parse import quote
+
+        q = quote(f'"{name.strip()}" (주가 OR 주식 OR 실적 OR 상장)')
+        rss_url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
+        rr = _session().get(rss_url, timeout=8)
+        if rr.status_code != 200:
+            return []
+        root = ET.fromstring(rr.text)
+        for el in root.findall(".//item")[:limit]:
+            raw_t = html.unescape((el.findtext("title") or "").strip())
+            press = html.unescape((el.findtext("source") or "Google 뉴스").strip())
+            if press and raw_t.endswith(f" - {press}"):
+                raw_t = raw_t[: -(len(press) + 3)].strip()
+            link = (el.findtext("link") or "").strip()
+            pub_raw = (el.findtext("pubDate") or "").strip()
+            pub_fmt = pub_raw
+            try:
+                dt = parsedate_to_datetime(pub_raw)
+                pub_fmt = dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                pass
+            if raw_t and link.startswith(("http://", "https://")):
+                items.append({"title": raw_t, "press": press, "published": pub_fmt, "url": link})
+        return items[:limit]
     except Exception:
         return []

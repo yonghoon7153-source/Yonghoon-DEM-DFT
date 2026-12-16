@@ -62,7 +62,21 @@ CREATE TABLE IF NOT EXISTS financials (
     div_yield REAL,                  -- %
     fin_period TEXT DEFAULT '',      -- 예: 2025.12
     fin_basis TEXT DEFAULT '확정',    -- 확정 / 추정
+    statement_json TEXT DEFAULT '',  -- 연간/분기 요약 재무제표 JSON
     source TEXT DEFAULT 'naver',
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS company_profiles (
+    code TEXT PRIMARY KEY,
+    raw_industry TEXT DEFAULT '',    -- KRX KIND 세부분야 (예: 소프트웨어 개발 및 공급업)
+    products TEXT DEFAULT '',        -- KRX KIND 주요제품 (예: AI 관제 인프라, AI 관제 플랫폼 등)
+    listing_date TEXT DEFAULT '',    -- 상장일 (YYYY-MM-DD)
+    ceo TEXT DEFAULT '',             -- 대표자명
+    homepage TEXT DEFAULT '',        -- 공식 홈페이지
+    region TEXT DEFAULT '',          -- 본사 지역
+    overview_json TEXT DEFAULT '[]', -- 기업 개요 요약 문장 리스트 JSON
+    live_val_json TEXT DEFAULT '{}', -- 현재 밸류에이션(PER/PBR/EPS/BPS/외인비율/52주고저) JSON
     updated_at TEXT NOT NULL
 );
 
@@ -162,6 +176,8 @@ def init_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE financials ADD COLUMN fin_period TEXT DEFAULT ''")
         if "fin_basis" not in fin_cols:
             conn.execute("ALTER TABLE financials ADD COLUMN fin_basis TEXT DEFAULT '기간 미확인'")
+        if "statement_json" not in fin_cols:
+            conn.execute("ALTER TABLE financials ADD COLUMN statement_json TEXT DEFAULT ''")
         # P1-7: Never claim '확정' on legacy rows whose fin_period is blank
         conn.execute(
             "UPDATE financials SET fin_basis = '기간 미확인' WHERE TRIM(COALESCE(fin_period, '')) = '' AND fin_basis = '확정'"
@@ -268,6 +284,7 @@ def upsert_financials(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -
             r.get("div_yield"),
             r.get("fin_period", ""),
             r.get("fin_basis", "확정"),
+            r.get("statement_json", "") or "",
             r.get("source", "naver"),
             now,
         )
@@ -278,11 +295,27 @@ def upsert_financials(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -
     with get_conn(db_path) as conn:
         conn.executemany(
             """
-            INSERT OR REPLACE INTO financials (
+            INSERT INTO financials (
                 code, sector, per, pbr, roe, debt_ratio, revenue_yoy,
                 op_income, op_income_prev, net_income, div_yield,
-                fin_period, fin_basis, source, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                fin_period, fin_basis, statement_json, source, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(code) DO UPDATE SET
+                sector = CASE WHEN excluded.sector != '' THEN excluded.sector ELSE financials.sector END,
+                per = excluded.per,
+                pbr = excluded.pbr,
+                roe = excluded.roe,
+                debt_ratio = excluded.debt_ratio,
+                revenue_yoy = excluded.revenue_yoy,
+                op_income = excluded.op_income,
+                op_income_prev = excluded.op_income_prev,
+                net_income = excluded.net_income,
+                div_yield = excluded.div_yield,
+                fin_period = excluded.fin_period,
+                fin_basis = excluded.fin_basis,
+                statement_json = CASE WHEN excluded.statement_json != '' THEN excluded.statement_json ELSE financials.statement_json END,
+                source = excluded.source,
+                updated_at = excluded.updated_at
             """,
             payload,
         )
@@ -296,6 +329,73 @@ def upsert_financials(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -
     return len(payload)
 
 
+def upsert_company_profiles(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> int:
+    """KRX KIND 기본정보(주요제품·세부분야·상장일)와 기업개요·현재 밸류를 병합 저장한다."""
+    now = datetime.now().isoformat(timespec="seconds")
+    payload = []
+    for r in rows:
+        code = str(r.get("code") or "").strip()
+        if not code:
+            continue
+        ov = r.get("overview_json")
+        if ov is None and "overview" in r:
+            ov_list = r.get("overview") or []
+            ov = json.dumps(ov_list, ensure_ascii=False) if ov_list else ""
+        lv = r.get("live_val_json")
+        if lv is None and "live_val" in r:
+            lv_dict = r.get("live_val") or {}
+            lv = json.dumps(lv_dict, ensure_ascii=False) if lv_dict else ""
+        payload.append((
+            code,
+            str(r.get("raw_industry") or "").strip(),
+            str(r.get("products") or "").strip(),
+            str(r.get("listing_date") or "").strip(),
+            str(r.get("ceo") or "").strip(),
+            str(r.get("homepage") or "").strip(),
+            str(r.get("region") or "").strip(),
+            str(ov or ""),
+            str(lv or ""),
+            now,
+        ))
+    if not payload:
+        return 0
+    with get_conn(db_path) as conn:
+        conn.executemany(
+            """
+            INSERT INTO company_profiles (
+                code, raw_industry, products, listing_date, ceo, homepage, region,
+                overview_json, live_val_json, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(code) DO UPDATE SET
+                raw_industry = CASE WHEN excluded.raw_industry != '' THEN excluded.raw_industry ELSE company_profiles.raw_industry END,
+                products = CASE WHEN excluded.products != '' THEN excluded.products ELSE company_profiles.products END,
+                listing_date = CASE WHEN excluded.listing_date != '' THEN excluded.listing_date ELSE company_profiles.listing_date END,
+                ceo = CASE WHEN excluded.ceo != '' THEN excluded.ceo ELSE company_profiles.ceo END,
+                homepage = CASE WHEN excluded.homepage != '' THEN excluded.homepage ELSE company_profiles.homepage END,
+                region = CASE WHEN excluded.region != '' THEN excluded.region ELSE company_profiles.region END,
+                overview_json = CASE WHEN excluded.overview_json NOT IN ('', '[]') THEN excluded.overview_json ELSE company_profiles.overview_json END,
+                live_val_json = CASE WHEN excluded.live_val_json NOT IN ('', '{}') THEN excluded.live_val_json ELSE company_profiles.live_val_json END,
+                updated_at = excluded.updated_at
+            """,
+            payload,
+        )
+    return len(payload)
+
+
+def get_fresh_profile_codes(max_age_days: int = 30, db_path: Path = DB_PATH) -> set[str]:
+    """기업 개요(overview_json)가 채워진 최신 캐시 종목 코드 집합을 반환한다."""
+    with get_conn(db_path) as conn:
+        cur = conn.execute(
+            """
+            SELECT code FROM company_profiles
+            WHERE julianday('now') - julianday(updated_at) <= ?
+              AND TRIM(COALESCE(overview_json, '')) NOT IN ('', '[]')
+            """,
+            (max_age_days,),
+        )
+        return {row["code"] for row in cur.fetchall()}
+
+
 def get_ohlcv_counts(db_path: Path = DB_PATH) -> dict[str, tuple[int, str]]:
     """Return {code: (row_count, max_trade_date)} for incremental fetching."""
     with get_conn(db_path) as conn:
@@ -305,14 +405,19 @@ def get_ohlcv_counts(db_path: Path = DB_PATH) -> dict[str, tuple[int, str]]:
         return {row["code"]: (int(row["cnt"]), str(row["max_d"] or "")) for row in cur.fetchall()}
 
 
-def get_fresh_financial_codes(max_age_days: int = 14, db_path: Path = DB_PATH) -> set[str]:
+def get_fresh_financial_codes(
+    max_age_days: int = 14,
+    db_path: Path = DB_PATH,
+    require_statement: bool = False,
+) -> set[str]:
     """결산기(fin_period)가 정상 기록된 최신 재무 캐시 종목만 스킵 대상으로 반환."""
+    extra = " AND TRIM(COALESCE(statement_json, '')) != ''" if require_statement else ""
     with get_conn(db_path) as conn:
         cur = conn.execute(
-            """
+            f"""
             SELECT code FROM financials
             WHERE julianday('now') - julianday(updated_at) <= ?
-              AND TRIM(COALESCE(fin_period, '')) != ''
+              AND TRIM(COALESCE(fin_period, '')) != ''{extra}
             """,
             (max_age_days,),
         )
