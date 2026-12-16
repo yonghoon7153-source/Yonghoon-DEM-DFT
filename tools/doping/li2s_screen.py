@@ -5758,6 +5758,18 @@ def _selftest():
     nr = copy.deepcopy(gi0)
     nr['rel_energy_groups']['CuI'][0]['role'] = 'second'
     chk(gate_g0(nr, DEC)['criteria']['1']['passed'] is None, 'G0 ① 음성: 묶음에 C* 가 없으면 판정 불가')
+    # ① 문턱 단독 (12-16 · 변이 'G0 ① 문턱' 이 초록이었다 — 위 bad3 은 ④ E2 요약 불일치로 먼저 막혀서 ① 을 따로 보지 않았다):
+    #   CuI second 의 DFT 만 바꾼다 (E2 = released − C* 라 ④ 와 무관) → ① 만 갈린다
+    m1 = copy.deepcopy(gi0)
+    m1['rel_energy_groups']['CuI'][1]['dft'] = ok(0.30, 'eV/cell')       # 오차 0.20 + released 0.04 → CuI MAE 0.12
+    m1b = copy.deepcopy(gi0)
+    m1b['rel_energy_groups']['CuI'][1]['dft'] = ok(0.26, 'eV/cell')      # 오차 0.16 + 0.04 → MAE 정확히 0.10 (문턱 포함)
+    g_m1, g_m1b = gate_g0(m1, DEC), gate_g0(m1b, DEC)
+    g_m1p = gate_g0(m1, dict(DEC, D06='group=pooled;ref=exclude'))
+    chk(g_m1['criteria']['1']['passed'] is False and abs(g_m1['criteria']['1']['mae_per_group']['CuI'] - 0.12) < 1e-12
+        and all(g_m1['criteria'][k]['passed'] for k in ('2', '3', '4', '5', '6')) and not g_m1['pass']
+        and g_m1b['criteria']['1']['passed'] is True and g_m1b['pass'] and g_m1p['criteria']['1']['passed'] is True,
+        'G0 ① 음성: CuI MAE 0.12 > 0.10 → ① 만 불통과 (② – ⑥ 통과) · 경계 MAE 0.10 은 통과 (≤) · 같은 입력 D06 pooled (0.06) 는 통과')
     c2 = gate_g0(gi0, DEC)['criteria']['2']
     chk(c2['passed'] and c2['n_structures'] == 19 and c2['n_local'] == 18 and c2['n_roles'] == 19
         and c2['n_forward_roles'] == 11 and c2['n_reverse_roles'] == 8,
@@ -5823,6 +5835,19 @@ def _selftest():
         and not gate_g0(g0_badu, DEC)['pass'] and not gate_g0(g0_badsym, DEC)['pass']
         and not gate_g0(g0_nodop, DEC)['pass'] and not gate_g0(g0_badpos, DEC)['pass'],
         'G0 FH P0-2 음성: 80→79 공통 행 누락 · 힘 단위 누락 · DFT 단위 불일치 · 원소 순서 불일치 · 도펀트 local_idx 누락 · 좌표 불일치 → 전부 불통과')
+    # FH P0-2 좌표 단독 (12-16 · 변이 'FH P0-2 G0 힘 좌표' 가 초록이었다 — forces[0] 은 CuI_cstar 라 ④ · ⑥ 끝점 검사가 같은 좌표를
+    #   한 번 더 봐서 ② 의 좌표 지킴이 빠져도 전체 불통과가 났다): 끝점이 아닌 CuI_second 의 DFT 좌표 한 원자만 옮긴다
+    def _g0_shift_dft_pos(role_, dx_):
+        x_ = copy.deepcopy(gi0)
+        row_ = next(r_ for r_ in x_['forces'] if r_['role'] == role_)
+        row_['positions_uma'] = np.asarray(row_['positions'], float).copy()
+        row_['positions_dft'] = np.asarray(row_['positions'], float).copy()
+        row_['positions_dft'][28, 0] += dx_
+        return gate_g0(x_, DEC)
+    g_pmov, g_pin = _g0_shift_dft_pos('CuI_second', 1e-3), _g0_shift_dft_pos('CuI_second', 5e-5)
+    chk(g_pmov['criteria']['2']['passed'] is None and '좌표 또는 순서 불일치' in g_pmov['criteria']['2'].get('why', '')
+        and all(g_pmov['criteria'][k]['passed'] for k in ('1', '3', '4', '5', '6')) and not g_pmov['pass'] and g_pin['pass'],
+        'G0 FH P0-2 음성: 끝점이 아닌 CuI_second 의 DFT 좌표 1e-3 Å 어긋남 → ② 만 판정 불가 (다른 문 통과) · 5e-5 Å (허용 1e-4 안) 은 통과')
     chk(raises(lambda: force_rmse(np.zeros((4, 3)), np.zeros((4, 3)), []), ValueError)
         and raises(lambda: force_rmse(np.zeros((4, 3)), np.zeros((5, 3))), ValueError), 'G0 ② 음성: 빈 국소 집합 · 모양이 다른 힘은 거부')
     na = O.Family(cell, '8c', 0)
