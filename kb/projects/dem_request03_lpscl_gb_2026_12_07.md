@@ -689,3 +689,13 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   (b) 정확히 세 키만 둘 중 낮은 정밀도로 맞춰 값 비교 (두 dtype 기록) · 나머지 가중치는 지금처럼 바이트 그대로 · 보조 파일 둘은 2.21.0 sha256 으로 고정.
 - 실물로 못 본 것: 진짜 uma-s-1p1 (게이트) 의 최상위 형 (코드에서 추론) · Jd dtype · 키 · CUDA 전용 길 · 보조 바이트 고정값 → kgy 에서 읽기만 하는 확인 (검사용) 으로 본다.
 - 이미 있던 것 (이번 변경과 무관): gb_theta_uma `--mutants` 182/190 — 초록 8 (m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — 모두 V3b · sweep · relax_job 검사) 은 HEAD 도구로도 초록 (m67 = `gb_rigid_separation.r1_check` 가 먼저 잡아 gb_theta_uma 자체 검사를 가림) · `make_calc_bound` 의 '파일이 없다' 거부가 절대 경로를 찍는다 (불러온 파일이 사라졌을 때만).
+
+### 28-1. 사용자 결정 · kgy 실물 확인 (12-16)
+
+- 사용자 12-16 *'a,b 권고대로 하세요'* → `D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule` (active · 비준): (a) 최상위 `MLIPInferenceCheckpoint` 한 종류만 · 가중치 칸 둘 (model · ema) 만 대조 표 · 두 칸에 읽기 추적 · 설정 칸은 sha256 만 /
+  (b) `backbone.Jd_0..2` (ema 는 `module.` 접두) 세 키만 둘 중 낮은 정밀도로 맞춰 값이 정확히 같은지 · 두 dtype 기록 · 나머지는 바이트 그대로 / 보조 파일 둘은 2.21.0 sha256 고정 / 결박 · 봉인 전 검사 둘 다.
+- kgy 읽기 확인 (검사용 · CPU · 불러오기만): 체크포인트 1 개 (`~/.cache/fairchem/…/snapshots/be2896459a03…/checkpoints/uma-s-1p1.pt` · 일반 파일 · 1,173,759,575 B · sha256 `07068e9c76702ca1…` = gabia · kgy · V100 원장 기준) ·
+  최상위 `fairchem.core.units.mlip_unit.api.inference.MLIPInferenceCheckpoint` (dataclass · 칸 넷) · model_state_dict 152 키 (float32 149 · float64 3 = Jd_0 (1,1) · Jd_1 (3,3) · Jd_2 (5,5)) ·
+  ema_state_dict 153 키 (+ n_averaged int64 · `module.` 뗀 같은 키 152) · 패키지 Jd.pt `b4059c45…` (list 12 · float64) · wigner `f431b4f9…` (하네스 venv 와 같음) · 판 python 3.11.15 · torch 2.8.0 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6.
+  ⇒ 체크포인트 Jd 가 float64 → (b) 없이는 '결박 통과 · 봉인 전 거부' 꼴 (§28 ⓒ) · 합성 체크포인트 구조와 같다.
+- 다음: 고침 구현 (H 패치 위) → 진짜 로더 하네스 (실물과 같은 꼴의 합성 체크포인트) · selftest · 변이 → kgy V1 블록 (tmux · GPU 문턱 · 판 · 체크포인트 해시 고정 · 가짜 홈 시험) → GL 요청서 (Codex · agy 같은 프롬프트 · F 고침 + 이 고침 + kgy 블록).

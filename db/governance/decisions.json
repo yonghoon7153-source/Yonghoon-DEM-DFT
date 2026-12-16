@@ -18308,6 +18308,79 @@
         "근거_발화": "사용자 2026-12-15 KST 'a로 해' — 질문: (A) 111 을 지금 v2 제출 블록으로 먼저 내고 리뷰 뒤 010r1 → 110 (권고) / (B) 비준 차례 그대로 — F 고침 · 리뷰 (하루 이상) 동안 카드를 놀리고 010r1 → 111 → 110",
         "decision_digest": "sha256:1d188d7d5a8c21b4927e810867d9ebbb4bf5bf568d2877930ccef0aa044489e8"
       }
+    },
+    {
+      "id": "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_gb_theta_uma_weight_proof_rule",
+      "applies_to": {
+        "systems": [
+          "θ UMA 단일점 전부 (V1 단독 · V3 · V3b) — tools/wad/relax_uma_d3.py 결박 (make_calc_bound) · 봉인 전 검사 (verify_calc_active_weights)"
+        ],
+        "tasks": [
+          "uma_dft_validation_gate",
+          "gb_separation_work_by_misorientation"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (fairchem-core 2.21.0) + D3 — 실제 로드된 체크포인트 하나의 가중치 지문 대조"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ — UMA 결박 가중치 증명 규칙 (결과 전): 패키지 보조 파일 둘 · 체크포인트 겉포장 MLIPInferenceCheckpoint · 회전 상수 버퍼 Jd_0..2",
+      "statement": "① 패키지 보조 파일 — fairchem-core 2.21.0 패키지 안 `models/uma/Jd.pt` · `models/uma/common/quaternion/wigner_d_coefficients.pt` 두 경로만 (실제 경로 · 패키지 뿌리 기준) 체크포인트와 따로 보조 로드로 세고, sha256 을 2.21.0 값 (Jd.pt b4059c45be246dcb… · wigner f431b4f95162bdc6…) 으로 고정한다 — 다르면 거부. 그 밖의 torch.load 는 지금처럼 거부. ② (a) 체크포인트 최상위는 `fairchem.core.units.mlip_unit.api.inference.MLIPInferenceCheckpoint` (dataclass) 한 종류만 받는다 — 가중치 대조 표는 그 안의 `model_state_dict` · `ema_state_dict` 두 칸뿐이고, 두 칸에 지금 dict 와 같은 읽기 추적을 건다 (살아 있는 모델과 맞는 칸이 실제로 읽힌 칸이어야 · 모호하면 지금처럼 거부). 설정 칸 (model_config · tasks_config) 은 지문 (sha256) 만 기록한다. 다른 형 · 이름만 같은 다른 클래스는 거부. ③ (b) 회전 상수 버퍼 정확히 `backbone.Jd_0` · `backbone.Jd_1` · `backbone.Jd_2` (EMA 칸은 `module.` 접두) 세 키만 — 둘 중 낮은 정밀도로 맞춘 뒤 값 비교 · 정확히 같아야 통과 · 두 dtype 을 기록한다. 나머지 가중치는 지금처럼 바이트 그대로 비교한다. ④ 이 규칙은 결박과 봉인 전 검사 둘 다에 같이 건다. ⑤ 실물 기준 (kgy 2026-12-16 읽기 확인 · 검사용 · 계산 아님): 체크포인트 sha256 07068e9c76702ca1… (gabia · kgy · V100 원장 기준과 같음 · 1,173,759,575 B) · 최상위 MLIPInferenceCheckpoint · model_state_dict 152 키 (float32 149 · float64 3 = Jd_0..2) · ema_state_dict 153 키 (+ n_averaged int64 · `module.` 접두 · 같은 키 152) · 보조 파일 두 sha256 이 ① 값과 같음 · fairchem-core 2.21.0 · torch 2.8.0 · python 3.11.15 · ase 3.29.0 · numpy 2.4.6.",
+      "rationale": "412113 (ibb · θ V1) 이 3 분 만에 결박 거부로 멈췄다 — 원인은 도구 쪽이다 (진짜 fairchem 2.21.0 로더 재현 · 허브 §24 · §28): fairchem 이 체크포인트 말고 패키지 보조 파일 둘을 더 읽고, 체크포인트 겉포장이 dict 가 아니며, Jd 세 버퍼가 결속 때 float64 → 첫 계산 뒤 float32 로 바뀐다. 모델은 제대로 실린다 (합성 체크포인트에서 살아 있는 EMA 평균 모델 = EMA 칸 97/97). Jd 는 학습된 가중치가 아니라 고정 회전 상수라 dtype 만 바뀌고 값은 그대로다 — 같은 정밀도 값 비교로 충분하고, 나머지를 바이트로 두니 결박 강도는 그대로다. 더 약한 대안 (세 키를 지문에서 빼기 · 첫 계산 뒤 값을 기준으로 삼기) 은 택하지 않았다.",
+      "decision_state": "active",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "θ UMA V1 · V3 · V3b 0 건 (412113 은 결박 거부 · 값 없음) · kgy 확인은 체크포인트 구조 · 해시 · 판만 읽음",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "kb/projects/handoff_2026_12_15_theta_uma_aux_fix_wip.patch",
+        "tools/wad/relax_uma_d3.py",
+        "tools/wad/gb_theta_uma.py"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-15",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-15",
+          "state": "proposed",
+          "by": "claude",
+          "note": "허브 §28 — (a) MLIPInferenceCheckpoint 한 종류 · 가중치 칸 둘 · 읽기 추적 / (b) Jd 세 키만 낮은 정밀도 값 비교 · 보조 파일 2.21.0 고정 (권고) · 약한 대안 둘"
+        },
+        {
+          "at": "2026-12-16",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-16 KST 'a,b 권고대로 하세요' — 질문: (a) 체크포인트 겉포장 MLIPInferenceCheckpoint 를 받을지 — 권고: 이 한 종류만 받고 가중치 칸 둘 (모델 · EMA) 만 대조 · 두 칸에 읽기 추적 · 설정 칸은 지문만 / (b) Jd 세 버퍼 규칙 — 권고: 이 세 키만 둘 중 낮은 정밀도로 맞춰 값이 똑같은지 · 두 dtype 기록 · 나머지 가중치는 바이트 그대로 · 보조 파일 둘은 2.21.0 sha256 고정"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-16T00:24:17Z",
+        "commit": "af4064418a7db970f49c1254722df64ee712c783",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-16 KST 'a,b 권고대로 하세요' — 질문: (a) 체크포인트 겉포장 MLIPInferenceCheckpoint 를 받을지 — 권고: 이 한 종류만 받고 가중치 칸 둘 (모델 · EMA) 만 대조 · 두 칸에 읽기 추적 · 설정 칸은 지문만 / (b) Jd 세 버퍼 규칙 — 권고: 이 세 키만 둘 중 낮은 정밀도로 맞춰 값이 똑같은지 · 두 dtype 기록 · 나머지 가중치는 바이트 그대로 · 보조 파일 둘은 2.21.0 sha256 고정",
+        "decision_digest": "sha256:23ba017281d66159f7dda9804aafaa02d10784628b2e1f8942ed00faf0dd894c"
+      }
     }
   ]
 }
