@@ -26785,14 +26785,14 @@
   },
   {
    "id": "R3T-P205",
-   "severity": "P2",
+   "severity": "P1",
    "status": "open",
    "external_id": "COAT3B0R3-TOOL-P2-04 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-RECHECK-1216 · 리뷰 핀 ce67ef778 · ZIP f67bd722 · stable patch-id df49e13ed4cc · 반입 110465cf7 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_recheck_20261216.md",
    "title": "0 걸음 조기 중단의 e_scale NOT_READ → TECH_TOOL (기대 TECH_RESOURCE)",
-   "note": "두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3_tool_20261216.md §2 · §3 · 고칠 계획 docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md (v2 초안 · 1저자 비준 전) · 본 세션 권고 = P1 로 올림 (계획 Q2 · 1저자 결정 전)"
+   "note": "두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3_tool_20261216.md §2 · §3 · 고칠 계획 docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md (v2 초안 · 1저자 비준 전) · 12-16 1저자 Q2 권고대로 = P1 로 올림 (부류가 바뀌는 꼴 · 0 걸음 조기 중단 = TECH_RESOURCE 기대)"
   },
   {
    "id": "R3T-P301",
