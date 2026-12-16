@@ -18,7 +18,7 @@ export interface Settings {
   fastTyping: boolean;
   mascotSize: "s" | "m" | "l";
   mascotHidden: boolean;
-  voiceOn: boolean; // 용순이 목소리 (Typecast '하율' · 다리 서버)
+  voiceOn: boolean; // 용순이 목소리 (Typecast 기본 '하은' · 다리 서버)
   voiceVolume: number; // 0–1
   voiceBrowserFallback: boolean; // 다리 서버가 안 되면 브라우저 기본 음성
 }

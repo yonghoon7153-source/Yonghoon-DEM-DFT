@@ -1,4 +1,4 @@
-// 용순이 음성 — Typecast API (목소리 '하율'). 키는 다리 서버 환경변수로만 받는다 (브라우저 번들에 안 들어간다).
+// 용순이 음성 — Typecast API (목소리 기본 '하은'). 키는 다리 서버 환경변수로만 받는다 (브라우저 번들에 안 들어간다).
 // Typecast 문서로 확인한 것만 쓴다 (2026-12-16 확인 · https://typecast.ai/docs/api-reference/text-to-speech):
 //   POST /v1/text-to-speech            {voice_id, text, model, language, prompt{emotion_type:"preset", emotion_preset, emotion_intensity 0–2}, output{volume, audio_pitch −12…12, audio_tempo 0.5–2, audio_format mp3}}
 //   POST /v1/text-to-speech/compose    {segments:[{type:"tts",…} | {type:"pause", duration_seconds 0<…≤10}]} · 쉼은 크레딧 없음 · tts 글자 합 ≤ 2000
@@ -26,6 +26,8 @@ export const env = (k) => {
   return v === "" ? undefined : v;
 };
 const KEY = () => env("TYPECAST_API_KEY") ?? "";
+/** 기본 목소리 = 하은 (사용자 결정 2026-12-16 · 게임/애니 카테고리). TYPECAST_VOICE_ID 가 있으면 그것이 이긴다. */
+export const DEFAULT_VOICE_ID = "tc_63143fa1a6f64e6dbc3f6d8a6bdc5b4c";
 export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
 const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
@@ -50,7 +52,7 @@ export function voiceParams(emotion = "idle", stage = 1) {
   const [preset, base] = EMO[emotion] ?? EMO.idle;
   return {
     preset,
-    intensity: +Math.min(2, base * (0.8 + 0.1 * lv)).toFixed(2), // 1단계 ×0.9 … 5단계 ×1.3
+    intensity: +Math.min(1.5, base * (0.8 + 0.1 * lv)).toFixed(2), // 1단계 ×0.9 … 5단계 ×1.3 · 귀여운 목소리라 상한 1.5 (과장 방지)
     tempo: +(0.94 + 0.03 * lv).toFixed(2), // 0.97 … 1.09
     pitch: emotion === "sleepy" ? -1 : 0,
   };
@@ -92,14 +94,14 @@ export function stripMarkup(text) {
 }
 
 let voiceCache = null;
-/** TYPECAST_VOICE_ID 가 없으면 이름(기본 '하율')으로 찾는다 · 쓸 모델과 그 목소리가 지원하는 감정을 같이 */
+/** 목소리 = TYPECAST_VOICE_ID → (TYPECAST_VOICE_NAME 을 줬으면 이름 조회) → 기본 하은 · 쓸 모델과 그 목소리가 지원하는 감정을 같이 */
 export async function resolveVoice() {
   if (voiceCache) return voiceCache;
-  const want = env("TYPECAST_VOICE_NAME") ?? "하율";
+  const want = env("TYPECAST_VOICE_NAME"); // 이름 조회는 이 값을 줬을 때만 (기본 경로 아님)
   const r = await fetch(`${API}/v3/voices`, { headers: { "X-API-KEY": KEY() } });
   if (!r.ok) throw new Error(`목소리 목록 ${r.status}`);
   const list = await r.json();
-  const id = env("TYPECAST_VOICE_ID");
+  const id = env("TYPECAST_VOICE_ID") ?? (want ? undefined : DEFAULT_VOICE_ID);
   const matches = list.filter((x) => (id ? x.voice_id === id : x.voice_name?.kor === want || x.voice_name?.eng === want));
   // 동명이 여럿이면: 최신 모델(ssfm-v31)을 지원하는 것 → 그다음 목록 순서. 고른 근거를 같이 돌려준다.
   matches.sort((a, b) => +!!b.models?.some((m) => m.version === "ssfm-v31") - +!!a.models?.some((m) => m.version === "ssfm-v31"));
