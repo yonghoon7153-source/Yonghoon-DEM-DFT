@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15"
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [dem, w_ad, grain-boundary, ibb, block, fetch]
-status: 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 전 (판독 쪽 고침 = gb_relax_parent_proofs.py 와 같은 묶음 · 반박 두 곳 요청 대상) · 아직 안 냄
+status: 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · agy) 반영 판 (12-16 · 스냅숏 한 번 · 별칭 가림 · 누출 검사 · worktree 있으면 멈춤) · 아직 안 냄
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -38,26 +38,34 @@ evidenceScope: multi-source-primary
 - **어디로:** `db/raw/dem_req03_gb_relax_stage2_2026_12_15/<이름>_<잡 번호>/` · 브랜치 `claude/friendly-meitner-lldvar`.
 - **읽기만:** 잡 폴더 `~/work/ibb_jobs/<이름>_<잡 번호>` · `~/work/wt_gbsep` (실행기 worktree) · 메인 저장소의 작업 폴더.
 - **새 worktree 는 파일을 안 풀어요:** `~/work/wt_fetch<잡 번호>` 를 `--no-checkout` 으로 만들고 색인만 읽은 뒤 회수 폴더 하나만 더해 커밋해요 (402147 블록과 같은 꼴).
-  push 가 되면 그 worktree 를 지워요.
+  push 가 되면 그 worktree 를 지워요. 그 자리에 이미 무엇이 있으면 (앞 회 push 실패로 남은 worktree 포함) 지우지 않고 ④ 에서 멈춰요.
 
 ## 블록이 하는 일
 
-1. **① 끝남 · 이름 · 봉인** — 이름이 셋 중 하나 · 잡 번호가 숫자 · 봉인 sha256 이 64 자 (자리표시면 멈춤) · `squeue` 에 그 잡 없음 (조회 실패도 멈춤) ·
+1. **① 끝남 · 이름 · 스냅숏 · 가림 · 봉인** — 이름이 셋 중 하나 · 잡 번호가 숫자 · 봉인 sha256 이 64 자 (자리표시면 멈춤) · 계정 · 호스트 이름 · `python3` 있음 · `squeue` 에 그 잡 없음 (조회 실패도 멈춤) ·
+   **잡 폴더 맨 위의 보통 파일을 한 번만 임시 폴더 (`mktemp -d` · 나만 읽음) 로 복사한다 (스냅숏)** — `pseudo_local` · `tmp_*` · `exit_stop.lock` 같은 폴더 · 링크 · `*.EXIT` 는 안 가져가고 이름만 기록에 적는다.
+   **아래의 봉인 · 영수증 결속 · PP · 가림 · 증명 · `RAW_SHA256SUMS` 는 다 이 사본에서 한다** (12-16 리뷰 GL P0 — 전 판은 ③ 과 ⑤ 에서 잡 폴더를 두 번 열어서, 그 사이 `.out` 이 바뀌면 옛 raw 와 새 red 를 한 줄로 묶었다).
+   한 파일 50 MiB 넘으면 멈춤 · 회수가 쓰는 이름 (`redaction_proof.txt` · `RAW_SHA256SUMS` · `collect_*.txt` · `sacct_*.txt` · 부모 증명 · 장부) 이 잡 폴더에 있으면 멈춤 ·
+   **가림 = 홈 경로 별칭을 긴 것부터 글자 그대로 (`python3 -I` · 정규식 특수 문자 걱정 없음) · 경로 경계에서만** 바꾼다 —
+   별칭 = `$HOME` (끝 `/` 뺌) · `getent passwd` 의 홈 · 그 둘의 실제 경로 · **링크를 앞에서부터 한 단씩 푼 중간 경로 전부** → `~` ·
+   같은 꼴로 `~/work` (`$HOME/work` 가 링크여도) · 잡 폴더 (`~/work/ibb_jobs/<이름>_<번호>` · 실행기 PP 줄은 잡 폴더 실제 경로) 를 따로 둔다 ·
+   경로 경계 = 앞뒤가 `[A-Za-z0-9._-]` 가 아님 (`/tmp/u` 는 `/tmp/u_other` 를 안 건드린다 — 그런 글이 남으면 ⑤ 누출 검사가 멈춘다) ·
+   **가림이 `.in` · 영수증 · 사후 검사 · `SHA256SUMS` · `PSEUDO_SHA256` · `manifest.json` · `R0.txt` 를 바꿨으면 멈춤** ·
    `done.txt` = `RC=N WALL_S=S` 한 줄 · N = 0 이면 `STOPPED.txt` 가 없어야 하고, N > 0 이면 `STOP …` 한 줄 (현행 실행기의 STOP 줄은 꼴이 여럿이라 머리만 본다) ·
-   잡 폴더 `SHA256SUMS` 가 `sha256sum -c` 통과 · 그 파일의 sha256 = 이름의 봉인 · `PSEUDO_SHA256` 있음.
+   스냅숏 `SHA256SUMS` 가 `sha256sum -c` 통과 · 그 파일의 sha256 = 이름의 봉인 · `PSEUDO_SHA256` 있음. 화면에 찍는 잡 폴더 글 (STOPPED · 재개 거부 끝 줄) 은 가린 사본에서 읽는다.
 2. **② 요약 (멈추는 것은 하나)** — 영수증 · 사후 검사 수 · 오염 표지 (`*.tainted`) · 남은 `*.EXIT` · `resume_refused.log` 끝 줄을 찍는다 (경고만 · 그래도 회수).
-   **`.out` 의 PP 줄이 하나라도 `…/pseudo_local/<파일>` 이 아니면 멈춘다** — 현행 실행기 잡이 아니다 (옛 실행기 폴더에 이 판을 쓰면 여기서 선다).
-3. **③ 가리기 전 결속** — 영수증 · 사후 검사마다 실행기와 같은 꼴의 바이트를 지금 파일로 다시 만들어 (`STEP` · `RC` (영수증 0 · 사후 검사 = done RC) · `IN_SHA256` = `<단계>.in` ·
+   **가린 `.out` 의 PP 줄이 하나라도 `~/work/ibb_jobs/<이름>_<번호>/pseudo_local/<파일>` 이 아니면 멈춘다** (다른 잡의 `pseudo_local` · `~/work/pseudo` · `..` · 빈칸이 더 든 `PseudoPot.  #` · PP 줄 수와 읽은 PP 수가 다름 다 멈춤) — 현행 실행기 잡이 아니다 (옛 실행기 폴더에 이 판을 쓰면 여기서 선다).
+3. **③ 가리기 전 결속** — 영수증 · 사후 검사마다 실행기와 같은 꼴의 바이트를 스냅숏 파일로 다시 만들어 (`STEP` · `RC` (영수증 0 · 사후 검사 = done RC) · `IN_SHA256` = `<단계>.in` ·
    `PP_SHA256` = `PSEUDO_SHA256` · `OUT_SHA256` = `<단계>.out` · `RUNTIME_SHA256` = 런타임 정본 `de3a046e…`) `cmp` 로 대조한다. 하나라도 다르면 **회수 안 하고 멈춘다** (다른 줄 이름만 찍는다).
    같으면 `(영수증, 출력, 가리기 전 sha256)` 을 적어 둔다.
-4. **④ 새 worktree** — 메인 저장소에서 `fetch` → `~/work/wt_fetch<잡 번호>` (전 회 실패로 남은 것은 지우고 새로 · 이 저장소 worktree 가 아닌 폴더면 멈춤) ·
-   origin 의 입력 폴더 `SHA256SUMS` = 잡 폴더 것 (`cmp`) · 목적 폴더가 origin 에 이미 있으면 멈춤.
-5. **⑤ 복사 · 가림 · 증명 · 검사** — 잡 폴더 맨 위의 보통 파일만 (`pseudo_local` · `tmp_*` · `exit_stop.lock` 같은 폴더는 안 가져가고 `*.EXIT` 는 뺀다 · 뺀 것은 이름을 찍고 기록에 적는다) ·
-   한 파일 50 MiB 넘으면 멈춤 · `$HOME` 과 실제 경로 (`cd ~ && pwd -P` — ibb 의 HOME 은 링크라 실행기 PP 줄엔 실제 경로 · 잡 폴더 · EXIT 도우미 기록엔 논리 경로가 남는다 · 12-15 확인 · 시험 c04 · c06) 를 긴 것부터 → `~` · **가림이 `.in` · 영수증 · 사후 검사 · `SHA256SUMS` · `PSEUDO_SHA256` · `manifest.json` · `R0.txt` 를 바꿨으면 멈춤** ·
-   덧붙임 셋: `redaction_proof.txt` (③ 에서 묶인 것이 하나라도 있을 때 · 아래 꼴) · `sacct_<잡 번호>.txt` (못 읽으면 빼고 계속) · `collect_<잡 번호>.txt` (기록) ·
-   홈 경로 · 계정 이름 (`$USER` 낱말) · IPv4 꼴이 남으면 멈춤 · `RAW_SHA256SUMS` 만들고 `sha256sum -c`.
-6. **⑥ 커밋 → push (마지막 줄)** — 색인이 회수 폴더 밖을 건드리지 않는지 · 더한 파일 수 = 회수 파일 수 확인 뒤 커밋 · push 가 되면 같은 줄에서 임시 worktree 를 지우고 `✅ 회수 push 끝` 을 찍는다.
-   인증을 물으면 입력 (그 줄 뒤에 다른 줄 없음).
+4. **④ 새 worktree** — **`~/work/wt_fetch<잡 번호>` 가 이미 있으면 (폴더 · 링크 · 이 저장소 worktree 다) 지우지 않고 멈춘다** (12-16 리뷰 GL — 전 판은 이 저장소 worktree 면 `--force` 로 지웠다 ·
+   앞 회 push 가 실패해 남은 worktree 에는 커밋이 있다 · 이 세션에 붙이면 같이 본다) · 메인 저장소에서 `fetch` → 새 worktree · origin 의 입력 폴더 `SHA256SUMS` = 스냅숏 것 (`cmp`) · 목적 폴더가 origin 에 이미 있으면 멈춤.
+5. **⑤ 증명 · 기록 · 누출 검사 · 대조** — 덧붙임 셋: `redaction_proof.txt` (③ 에서 묶인 것이 하나라도 있을 때 · 아래 꼴 · red = 가린 사본) · `sacct_<잡 번호>.txt` (못 읽으면 빼고 계속) · `collect_<잡 번호>.txt` (기록) ·
+   **누출 검사 (`python3 -I` · 끝 코드 0 만 '없음' — 검사가 깨지면 멈춤)**: 내용과 파일 이름에서 홈 경로 별칭 (글자 그대로 · 어디든) · 계정 이름 · 호스트 이름 (`hostname` 과 첫 마디 · 앞뒤가 영문자 · 숫자가 아니면 — `_` 도 경계라 `<계정>_work` 도 잡는다) · IPv4 꼴 → 하나라도 있으면 멈춤 (파일:줄 찍음) ·
+   `RAW_SHA256SUMS` 만들고 `sha256sum -c` · **마지막에 잡 폴더 (맨 위 보통 파일 · `*.EXIT` 빼고) 가 스냅숏과 이름 · 바이트까지 같은지 다시 본다** (회수 중에 바뀌었으면 멈춤 — 회수본은 스냅숏이라 섞이지는 않지만, 아직 쓰는 것이 있다는 뜻이다).
+6. **⑥ 커밋 → push (마지막 줄)** — 색인이 회수 폴더 밖을 건드리지 않는지 · 더한 파일 수 = 회수 파일 수 확인 뒤 커밋 ·
+   커밋은 `env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL` + `-c user.* / author.* / committer.*` = `ibb <ibb@localhost>` 로 하고, 커밋의 작성자 · 커미터가 그 값인지 다시 본다 (셸 환경 · git 설정의 이름이 이기면 멈춤) ·
+   push 가 되면 같은 줄에서 이 블록이 만든 임시 worktree 를 지우고 `✅ 회수 push 끝` 을 찍는다. 인증을 물으면 입력 (그 줄 뒤에 다른 줄 없음).
 
 `redaction_proof.txt` 꼴 (판독이 읽는 꼴 · `tools/wad/gb_relax_parent_proofs.py` 의 `read_redaction`):
 
@@ -75,19 +83,19 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 ## 성공하면 화면
 
 ```text
-== ① 잡 gbrlx111 <번호> 끝남 · …
-  ✓ 큐에 없음 · done RC=0 · STOPPED 없음 · 봉인 42f4aa1e… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음
+== ① 잡 gbrlx111 <번호> 끝남 · … → 잡 폴더를 한 번만 복사 (스냅숏 · 아래는 다 이 사본) · …
+  ✓ 큐에 없음 · 스냅숏 파일 N 개 (홈 경로 가린 파일 K 개) · done RC=0 · STOPPED 없음 · 봉인 42f4aa1e… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음
 == ② 요약 — …
   영수증 4 · 사후 검사 0 · 오염 표지 없음
-  ✓ 출력 PP 줄 16 개 다 pseudo_local (현행 실행기 꼴)
+  ✓ 출력 PP 줄 16 개 다 이 잡의 pseudo_local (현행 실행기 꼴)
 == ③ 가리기 전 결속 — …
-  ✓ 결속 4 개 (영수증 4 · 사후 검사 0) — 다 지금 파일과 같다
-== ④ 새 worktree …
+  ✓ 결속 4 개 (영수증 4 · 사후 검사 0) — 다 스냅숏 파일과 같다
+== ④ 새 worktree ~/work/wt_fetch<번호> (있으면 멈춤 · …)
   판 <hash> <메시지>
-== ⑤ 복사 …
+== ⑤ 가린 회수 증명 · …
   뺀 것 (d = 폴더): pseudo_local(d)
-  ✓ 파일 N 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 X MB · 홈 경로 가린 파일 K 개 · 가린 회수 증명 4 줄 · 누출 0 · RAW_SHA256SUMS 통과 · pseudo_local ok
-== ⑥ 커밋 … — 아래 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)
+  ✓ 파일 N 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 X MB · 홈 경로 가린 파일 K 개 · 가린 회수 증명 4 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok
+== ⑥ 커밋 (… · 작성자 = ibb) — 아래 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)
   커밋 <hash> DEM 03 stage 2: <번호> gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 4)
 ✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 <번호>' 라고 알려 주세요
 ```
@@ -103,93 +111,210 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 
 - 실행기가 정말 영수증을 썼는지 (사람이 ibb 에서 영수증을 다시 만든 경우) 는 못 가려요 — ③ 은 '영수증 = 지금 파일' 만 봐요. 실행 중 무결성은 실행기 몫이에요.
 - 가림이 홈 경로 바꾸기뿐이었는지는 회수 폴더에서 다시 못 봐요 (원본은 ibb 에만 있어요). 블록은 가림 전후로 `.in` · 영수증 · 봉인 파일이 안 바뀐 것만 확인해요.
+- 별칭은 `$HOME` · passwd 의 홈 · `~/work` · 잡 폴더 경로에서 나온 것 (그대로 · 링크를 한 단씩 푼 중간 경로 · 실제 경로) 뿐이에요. 다른 마운트 이름 (같은 폴더를 가리키는 별도 경로) 은 몰라요 —
+  그런 경로에 계정 이름이 들어 있으면 누출 검사가 멈추고, 계정 이름도 홈 경로 글자도 없는 경로는 그대로 올라가요.
+- 호스트 이름은 블록을 돌린 기계 (로그인 노드) 의 이름만 봐요. 계산 노드 이름 (`node.txt` 의 첫 줄) 은 그대로 올라가요 (옛 회수와 같아요).
+- 회수 중에 잡 폴더가 바뀌면 멈추지만, 마지막 대조 (⑤) 와 push 사이의 변화는 못 봐요 — 회수본은 그래도 스냅숏 한 벌이라 영수증 · 증명 짝은 맞아요.
 - 증명은 서명이 아니에요 — 회수 폴더를 저장소에서 고치고 `RAW_SHA256SUMS` 까지 다시 만들면 못 막아요 (커밋 이력 검토 몫).
 - 진짜 ibb 의 Slurm (`squeue` · `sacct` 출력 꼴) · 인증 · git 판 차이는 가짜 HOME 시험이 못 봐요.
+- 내장 python (`rd.py`) 은 python 3.6 문법으로 읽히는지만 시험해요 — ibb 의 `python3` (7 월 conda) 판에서 돌려 보지는 못 했어요. 화면 줄은 UTF-8 바이트로 써서 C 로캘이어도 안 깨져요.
 
 ## 시험
 
 - 가짜 HOME 시험 `tools/wad/test_stage2_fetch_block_v2.sh` — 블록은 이 문서의 첫 `bash` 울타리에서 그대로 읽어요. 잡 폴더는 **실제 현행 실행기** (가짜 pw.x · 가짜 UPF ·
   PP 줄을 `$ESPRESSO_PSEUDO` 로 찍는다) 로 만들어요 (실행기의 영수증 꼴이 바뀌면 시험이 빨개져요). `--mutate` = 검사를 하나씩 끄면 빨개지는지.
+  12-16 (리뷰 GL) 에 더한 칸: 회수 도중 바꿔치기 (fetch 때 `.out` 을 바꾸고 그대로 → 멈춤 · 바꿨다 되돌림 → 스냅숏대로 회수 · 가림 직후 `.in` · `.out` · `done.txt` 를 바꿨다 되돌림 → 스냅숏대로 회수) ·
+  `#` 든 HOME · 끝 `/` HOME · 링크 세 단 HOME (중간 경로가 기록에 있음) · `$HOME/work` 가 `<계정>_work` 로 가는 링크 · passwd 홈이 다른 경우 · 상속된 `GIT_AUTHOR_*` · git 설정 `author.name` ·
+  남은 `wt_fetch` worktree (멈춤 · 안 지움) · 홈 경로로 시작하는 다른 경로 · `<계정>_…` 경로 · 파일 이름의 계정 · 호스트 이름 · 누출 검사 깨짐 · 회수 이름이 잡 폴더에 있음 · 다른 잡의 `pseudo_local` · 빈칸 더 든 `PseudoPot.  #` ·
+  링크 대상에 `..` 가 든 HOME (realpath 만 맞음) · 잡 폴더가 링크 (실행기 `RUN_DIR` 꼴) · 끝 `/` HOME 은 링크 집 + passwd 홈 모름 + `~/work` 밖 경로로 · 호스트 이름을 못 얻음 (멈춤) ·
+  FQDN 호스트에 짧은 이름 누출 · 한 별칭이 두 자리로 풀림 (멈춤). 구조 시험: 내장 python 이 3.6 문법 · `python3 -I` 로만 부름 · 잡 폴더를 읽는 곳 목록 · 커밋 신원 · push 전에 안 지움.
+  지금 수: 구조 17 + 양성 16 + 음성 49 (시험 95) · 변이 84 (다 빨강). `S2_FETCH_DOC=<옛 판 문서>` 로 12-15 판 블록에 돌리면 95 개 중 45 개가 빨개요 (빨강 전 확인 · 문구가 바뀐 옛 칸 포함).
 - 끝-끝: `tools/wad/test_gbrlx010_rerun_e2e.sh` — 402147 꼴 부모 → 구 러너 부모 증명 → `prepare --rerun` → 현행 실행기 r1 잡 → **이 블록** → `read --relax` 가 받는지,
-  현행 실행기 부모 (실패) → 이 블록 → `prepare --rerun` 이 받는지 · 증명을 빼거나 틀리면 거부하는지.
+  현행 실행기 부모 (실패) → 이 블록 → `prepare --rerun` 이 받는지 · 증명을 빼거나 틀리면 거부하는지. 이 블록은 로그인 노드 꼴 호스트 이름으로 돌려요 (계산 노드 `gpu03` 와 다르게 — ibb 와 같은 꼴).
 
 ## 블록
 
 ```bash
 set +H
-# 검사용 · run 아님 — 현행 실행기 2 단계 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) 이 끝난 뒤 잡 폴더 회수 → 가리기 전 영수증 결속 확인 → 홈 경로 가림 + 가린 회수 증명 → 새 worktree (파일은 안 풂) 에서 claude/friendly-meitner-lldvar 커밋 · push · 잡 폴더 · ~/work/wt_gbsep 는 읽기만
+# 검사용 · run 아님 — 현행 실행기 2 단계 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) 이 끝난 뒤 잡 폴더를 한 번만 복사 (임시 스냅숏) → 그 사본으로 봉인 · 영수증 결속 · PP · 홈 경로 가림 + 가린 회수 증명 → 새 worktree (파일은 안 풂) 에서 claude/friendly-meitner-lldvar 커밋 · push · 잡 폴더 · ~/work/wt_gbsep 는 읽기만
 N=FILL_JOB_NAME; J=FILL_JOBID
 B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; JD=$HOME/work/ibb_jobs/${N}_$J; W=$HOME/work/wt_fetch$J; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/${N}_$J; RT=de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; CAP=52428800
 case $N in gbrlx111) I=db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45; EXP=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2;; gbrlx110) I=db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47; EXP=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5;; gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=FILL_AFTER_PREPARE_RERUN;; *) I=; EXP=;; esac
-{ ( TMP=$(mktemp -d) && trap 'rm -rf "$TMP"' EXIT && G=$TMP/g && mkdir "$G" && HP=$(cd "$HOME" && pwd -P) && U=${USER:-$(id -un)} \
- && if [ ${#HP} -gt ${#HOME} ]; then A1=$HP; A2=$HOME; else A1=$HOME; A2=$HP; fi \
- && E1=$(printf '%s\n' "$A1" | sed -e 's/[]\/$*.^[]/\\&/g') && E2=$(printf '%s\n' "$A2" | sed -e 's/[]\/$*.^[]/\\&/g') \
- && echo "== ① 잡 $N $J 끝남 · 이름 · 번호 · 봉인 자리 · done.txt 한 줄 · STOPPED.txt (RC>0 이면 STOP 한 줄 · RC=0 이면 없음) · 잡 폴더 봉인 · PSEUDO_SHA256" \
+{ ( TMP=$(mktemp -d) && trap 'rm -rf "$TMP"' EXIT && S=$TMP/s && G=$TMP/g && mkdir "$S" "$G" && U=${USER:-$(id -un)} && HN=$(hostname 2>/dev/null || uname -n 2>/dev/null || true) && PH=$(getent passwd "$U" 2>/dev/null | cut -d: -f6) \
+ && cat > "$TMP/rd.py" <<'PY' &&
+import os, re, sys
+NC = rb"A-Za-z0-9._-"
+IPRE = rb"(?<![0-9.])(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(?![0-9.])"
+def say(m):  # 화면 줄은 UTF-8 바이트로 (C 로캘의 옛 python 에서도 안 깨짐)
+    sys.stdout.flush()
+    sys.stdout.buffer.write((m + "\n").encode("utf-8", "replace"))
+    sys.stdout.buffer.flush()
+def die(m):
+    say("⛔ " + m)
+    sys.exit(3)
+def variants(p):  # 경로 하나의 별칭: 그대로 · 링크를 앞에서부터 한 단씩 푼 중간 경로 전부 · 실제 경로 (realpath)
+    v = {p, os.path.realpath(p)}
+    q = p
+    for _ in range(40):
+        a = q.split("/")
+        for i in range(2, len(a) + 1):
+            pre = "/".join(a[:i])
+            if os.path.islink(pre):
+                q = os.path.normpath(os.path.join(os.path.dirname(pre), os.readlink(pre))) + "".join("/" + x for x in a[i:])
+                v.add(q)
+                break
+        else:
+            break
+    return [x for x in v if x.startswith("/") and x.strip("/")]
+def table(nj, ph):  # 별칭 → 바꿀 글 (홈 → ~ · 홈/work → ~/work · 잡 폴더 → ~/work/ibb_jobs/<이름>_<번호>) · 홈 = $HOME (끝 / 뺌) 과 passwd 의 홈
+    h = os.environ.get("HOME", "").rstrip("/")
+    if not h.startswith("/"):
+        die("HOME 이 절대 경로가 아니다 — 가림을 못 정한다 (회수 안 함)")
+    t = {}
+    for home in [h] + ([ph.rstrip("/")] if ph.rstrip("/").startswith("/") else []):
+        for sub, rep in (("", "~"), ("/work", "~/work"), ("/work/ibb_jobs/" + nj, "~/work/ibb_jobs/" + nj)):
+            for x in variants(home + sub):
+                if t.setdefault(x, rep) != rep:
+                    die("홈 경로 별칭 하나가 두 자리로 풀린다 — 가림을 못 정한다 (회수 안 함)")
+    return t
+def keys(t):
+    return sorted(t, key=lambda k: (-len(k), k))
+md, a = sys.argv[1], sys.argv[2:]
+if md == "same":  # 잡 폴더 (맨 위 보통 파일 · *.EXIT 빼고) = 스냅숏 (이름 · 바이트)
+    jd, s = a
+    x = sorted(e.name for e in os.scandir(jd) if e.is_file(follow_symlinks=False) and not e.name.endswith(".EXIT"))
+    y = sorted(os.listdir(s))
+    d = sorted(set(x) ^ set(y)) + [n for n in x if n in y and open(os.path.join(jd, n), "rb").read() != open(os.path.join(s, n), "rb").read()]
+    if d:
+        say("⛔ 잡 폴더가 회수 중에 바뀌었다 (스냅숏과 다름: %s) — 회수 안 함 · 잡 폴더에 쓰는 것이 없는지 본 뒤 다시" % " ".join(d[:8]))
+        sys.exit(1)
+elif md == "redact":  # 스냅숏 → 가린 사본 (별칭을 긴 것부터 · 글자 그대로 · 경로 경계에서만)
+    nj, s, g, ph = a
+    t = table(nj, ph)
+    rx = re.compile(rb"(?<![" + NC + rb"])(" + b"|".join(re.escape(os.fsencode(k)) for k in keys(t)) + rb")(?![" + NC + rb"])")
+    tb = dict((os.fsencode(k), os.fsencode(v)) for k, v in t.items())
+    names = sorted(os.listdir(s))
+    r = [n for n in names if re.fullmatch(r"redaction_proof\.txt|RAW_SHA256SUMS|(collect|sacct)_[0-9]+\.txt|legacy_parent_proof\.json|(rerun|stress)_ledger\.json", n)]
+    if r:
+        die("잡 폴더에 회수가 쓰는 이름이 이미 있다: %s — 덮지 않는다 (회수 안 함)" % " ".join(r))
+    ch = []
+    for n in names:
+        b = open(os.path.join(s, n), "rb").read()
+        o = rx.sub(lambda m: tb[m.group(1)], b)
+        with open(os.path.join(g, n), "xb") as f:
+            f.write(o)
+        if o != b:
+            ch.append(n)
+    bad = [n for n in ch if re.search(r"\.(in|receipt|postcheck)$|^(SHA256SUMS|PSEUDO_SHA256|manifest\.json|R0\.txt)$", n)]
+    if bad:
+        die("가림이 봉인 · 영수증 파일을 바꿨다: %s — 그 파일은 그대로여야 한다 (회수 안 함)" % " ".join(bad))
+    open(os.path.join(os.path.dirname(g), "nk"), "w").write("%d %d\n" % (len(names), len(ch)))
+elif md == "pp":  # 가린 .out 의 PP 줄 = 이 잡의 pseudo_local (~/work/ibb_jobs/<이름>_<번호>/pseudo_local/<파일>) · 'PseudoPot. #' 수 = 읽은 PP 수
+    nj, g = a
+    w = "~/work/ibb_jobs/%s/pseudo_local/" % nj
+    bad, npp = [], 0
+    for n in sorted(os.listdir(g)):
+        if not n.endswith(".out"):
+            continue
+        b = open(os.path.join(g, n), "rb").read()
+        ps = re.findall(rb"PseudoPot\.[ \t]*#[ \t]*[0-9]+[ \t]+for[ \t]+\S+[ \t]+read from file:[ \t]*\r?\n[ \t]*(\S+)[ \t]*\r?\n", b)
+        ok = len(re.findall(rb"PseudoPot\.\s*#", b)) == len(ps)
+        for p in ps:
+            p = p.decode("utf-8", "replace")
+            ok = ok and p.startswith(w) and "/" not in p[len(w):] and p[len(w):] not in ("", ".", "..")
+        npp += len(ps)
+        if not ok:
+            bad.append(n)
+    if bad:
+        die("PP 를 이 잡의 pseudo_local 밖에서 읽은 출력: %s — 현행 실행기 잡이 아니거나 PP 줄이 깨졌다 (회수 안 함 · 이 세션에 붙여 주세요)" % " ".join(bad))
+    open(os.path.join(os.path.dirname(g), "npp"), "w").write("%d\n" % npp)
+elif md == "check":  # 누출: 홈 경로 별칭 (글자 그대로 · 어디든) · 계정 · 호스트 이름 (앞뒤가 영문자 · 숫자가 아님 — _ 도 경계) · IPv4 꼴 · 내용과 파일 이름
+    nj, g, u, ph, hn = a
+    t = table(nj, ph)
+    def wd(x):
+        return re.compile(rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])")
+    pats = [("홈 경로가 남았다", re.compile(b"|".join(re.escape(os.fsencode(k)) for k in keys(t)))), ("계정 이름이 남았다", wd(u))]
+    pats += [("호스트 이름이 남았다", wd(h)) for h in sorted(set([hn, hn.split(".")[0]]) - set(["", "localhost", "localhost.localdomain"]))]
+    pats.append(("IP 주소 꼴이 있다", re.compile(IPRE)))
+    hit = []
+    for n in sorted(os.listdir(g)):
+        b = open(os.path.join(g, n), "rb").read()
+        for lab, x in pats:
+            if x.search(os.fsencode(n)):
+                hit.append((lab, n + "(파일 이름)"))
+            for k, m in enumerate(x.finditer(b)):
+                if k == 3:
+                    break
+                hit.append((lab, "%s:%d" % (n, b.count(b"\n", 0, m.start()) + 1)))
+    for lab in sorted(set(l for l, _ in hit), key=[l for l, _ in pats].index):
+        say("⛔ %s (파일:줄 %s)" % (lab, " ".join([w for l, w in hit if l == lab][:5])))
+    sys.exit(1 if hit else 0)
+else:
+    die("rd.py 모드 '%s' 를 모른다" % md)
+PY
+ echo "== ① 잡 $N $J 끝남 · 이름 · 번호 · 봉인 자리 · 큐 → 잡 폴더를 한 번만 복사 (스냅숏 · 아래는 다 이 사본) · 한 파일 ≤ 50 MiB · 홈 경로 가림 · done.txt · STOPPED.txt · 봉인 · PSEUDO_SHA256" \
  && { [ -n "$I" ] || { echo "⛔ 잡 이름 '$N' 은 이 블록 대상이 아니다 (gbrlx111 · gbrlx110 · gbrlx010r1 만 · 402147 은 옛 블록)"; false; }; } \
  && { printf '%s\n' "$J" | grep -qxE '[0-9]+' || { echo "⛔ 잡 번호 '$J' 가 숫자가 아니다 (셋째 줄 J= 를 채운다)"; false; }; } \
  && { printf '%s\n' "$EXP" | grep -qxE '[0-9a-f]{64}' || { echo "⛔ $N 의 봉인 sha256 이 아직 자리표시다 ($EXP) — 채운 판으로 다시"; false; }; } \
+ && { [ -n "$U" ] && [ -n "$HN" ] && command -v python3 >/dev/null || { echo "⛔ 계정 이름 · 호스트 이름 · python3 중 없는 것이 있다 (가림 · 누출 검사에 쓴다)"; false; }; } \
  && { SQ=$(squeue -u "$U" -h -o "%i") || { echo "⛔ squeue 조회 실패 — 잡이 끝났는지 모른다 (잠시 뒤 다시)"; false; }; } \
- && { ! printf '%s\n' "$SQ" | grep -qx "$J" || { echo "⛔ 잡 $J 이 아직 큐에 있다 — 큐에서 빠진 뒤 다시"; false; }; } \
+ && { case $'\n'"$SQ"$'\n' in *$'\n'"$J"$'\n'*) echo "⛔ 잡 $J 이 아직 큐에 있다 — 큐에서 빠진 뒤 다시"; false;; esac; } \
  && { [ -d "$JD" ] || { echo "⛔ 잡 폴더 없음: ~/work/ibb_jobs/${N}_$J"; false; }; } \
- && { [ -s "$JD/done.txt" ] || { echo "⛔ done.txt 없음 — 실행기가 끝을 안 적었다"; false; }; } \
- && { DRC=$(sed -nE 's/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p' "$JD/done.txt") || true; } \
- && { [ "$(grep -c . "$JD/done.txt")" = 1 ] && [ -n "$DRC" ] || { echo "⛔ done.txt 가 'RC=N WALL_S=S' 한 줄이 아니다: $(head -c 80 "$JD/done.txt")"; false; }; } \
- && { STL=$(head -1 "$JD/STOPPED.txt" 2>/dev/null | sed -e "s#$E1#~#g" -e "s#$E2#~#g") || true; } \
- && if [ "$DRC" = 0 ]; then { [ ! -e "$JD/STOPPED.txt" ] || { echo "⛔ done RC=0 인데 STOPPED.txt 가 있다 ($STL)"; false; }; }; else { [ "$(grep -c . "$JD/STOPPED.txt" 2>/dev/null)" = 1 ] && grep -q '^STOP' "$JD/STOPPED.txt" || { echo "⛔ done RC=$DRC 인데 STOPPED.txt 가 'STOP …' 한 줄이 아니다 (${STL:-없음})"; false; }; }; fi \
- && { ( cd "$JD" && sha256sum -c --quiet SHA256SUMS ) || { echo "⛔ 잡 폴더 입력이 봉인 (SHA256SUMS) 과 다르다"; false; }; } \
- && { [ "$(sha256sum < "$JD/SHA256SUMS" | cut -c1-64)" = "$EXP" ] || { echo "⛔ 잡 폴더 SHA256SUMS ≠ $N 봉인 ${EXP:0:8}…"; false; }; } \
- && { [ -s "$JD/PSEUDO_SHA256" ] || { echo "⛔ PSEUDO_SHA256 없음 — 현행 실행기는 단계 전에 옮긴다 (잡 폴더 꼴이 아니다)"; false; }; } \
- && echo "  ✓ 큐에 없음 · done RC=$DRC · STOPPED ${STL:-없음} · 봉인 ${EXP:0:8}… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음" \
- && echo "== ② 요약 — 영수증 · 사후 검사 · 오염 표지 · 남은 EXIT · 재개 거부 · 출력의 PP 가 pseudo_local 에서 읽혔나 (아니면 멈춤)" \
- && NR=$(find "$JD/" -maxdepth 1 -type f -name '*.receipt' | wc -l) && NPC=$(find "$JD/" -maxdepth 1 -type f -name '*.postcheck' | wc -l) \
- && TN=$(cd "$JD" && find . -maxdepth 1 -name '*.tainted' -printf '%f ') && X=$(cd "$JD" && find . -maxdepth 2 -name '*.EXIT' -printf '%P ') \
+ && X=$(cd "$JD" && find . -maxdepth 2 -name '*.EXIT' -printf '%P ') && SK=$(cd "$JD" && find . -mindepth 1 -maxdepth 1 \( ! -type f -o -name '*.EXIT' \) -printf '%f(%y)\n' | LC_ALL=C sort | tr '\n' ' ') \
+ && { ( cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -exec cp -P -t "$S" -- {} + ) && [ -z "$(find "$S" -mindepth 1 ! -type f)" ] || { echo "⛔ 잡 폴더를 스냅숏으로 복사하지 못했다 (회수 안 함)"; false; }; } \
+ && { BIG=$(cd "$S" && find . -maxdepth 1 -type f -size +"$CAP"c -printf '%f(%s B) '); [ -z "$BIG" ] || { echo "⛔ $CAP B 를 넘는 파일 — 저장소에 안 올린다: $BIG"; false; }; } \
+ && python3 -I "$TMP/rd.py" redact "${N}_$J" "$S" "$G" "$PH" && read -r NF K < "$TMP/nk" \
+ && { [ -s "$S/done.txt" ] || { echo "⛔ done.txt 없음 — 실행기가 끝을 안 적었다"; false; }; } \
+ && { DRC=$(sed -nE 's/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p' "$S/done.txt") || true; } \
+ && { [ "$(grep -c . "$S/done.txt")" = 1 ] && [ -n "$DRC" ] || { echo "⛔ done.txt 가 'RC=N WALL_S=S' 한 줄이 아니다: $(head -c 80 "$G/done.txt")"; false; }; } \
+ && { STL=$(head -1 "$G/STOPPED.txt" 2>/dev/null) || true; } \
+ && if [ "$DRC" = 0 ]; then { [ ! -e "$S/STOPPED.txt" ] || { echo "⛔ done RC=0 인데 STOPPED.txt 가 있다 ($STL)"; false; }; }; else { [ "$(grep -c . "$S/STOPPED.txt" 2>/dev/null)" = 1 ] && grep -q '^STOP' "$S/STOPPED.txt" || { echo "⛔ done RC=$DRC 인데 STOPPED.txt 가 'STOP …' 한 줄이 아니다 (${STL:-없음})"; false; }; }; fi \
+ && { ( cd "$S" && sha256sum -c --quiet SHA256SUMS ) || { echo "⛔ 잡 폴더 입력이 봉인 (SHA256SUMS) 과 다르다"; false; }; } \
+ && { [ "$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)" = "$EXP" ] || { echo "⛔ 잡 폴더 SHA256SUMS ≠ $N 봉인 ${EXP:0:8}…"; false; }; } \
+ && { [ -s "$S/PSEUDO_SHA256" ] || { echo "⛔ PSEUDO_SHA256 없음 — 현행 실행기는 단계 전에 옮긴다 (잡 폴더 꼴이 아니다)"; false; }; } \
+ && echo "  ✓ 큐에 없음 · 스냅숏 파일 $NF 개 (홈 경로 가린 파일 $K 개) · done RC=$DRC · STOPPED ${STL:-없음} · 봉인 ${EXP:0:8}… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음" \
+ && echo "== ② 요약 — 영수증 · 사후 검사 · 오염 표지 · 남은 EXIT · 재개 거부 · 출력의 PP 를 이 잡의 pseudo_local 에서 읽었나 (아니면 멈춤)" \
+ && NR=$(find "$S/" -maxdepth 1 -type f -name '*.receipt' | wc -l) && NPC=$(find "$S/" -maxdepth 1 -type f -name '*.postcheck' | wc -l) \
+ && TN=$(cd "$S" && find . -maxdepth 1 -name '*.tainted' -printf '%f ') \
  && echo "  영수증 $NR · 사후 검사 $NPC · 오염 표지 ${TN:-없음}" \
  && { [ -z "$TN" ] || echo "  ⚠ 오염 표지 — 실행기 사후 대조가 어긋난 단계다 (판독이 거부한다 · 그래도 회수)"; } \
  && { [ -z "$X" ] || echo "  ⚠ 남은 EXIT 파일: $X(QE 가 안 먹었다 · 회수에서 빼고 지우지 않는다)"; } \
- && { [ ! -s "$JD/resume_refused.log" ] || echo "  ⚠ 재개 거부 기록 (resume_refused.log) — 끝 줄: $(tail -1 "$JD/resume_refused.log" | sed -e "s#$E1#~#g" -e "s#$E2#~#g")"; } \
- && { PB=$(cd "$JD" && awk 'p { if ($1 !~ /\/pseudo_local\/[^\/]+$/) print FILENAME; p = 0 } /PseudoPot\. #.*read from file:/ { p = 1 }' *.out 2>/dev/null | LC_ALL=C sort -u | tr '\n' ' ') || true; } \
- && { [ -z "$PB" ] || { echo "⛔ PP 를 pseudo_local 밖에서 읽은 출력: $PB— 현행 실행기 잡이 아니다 (회수 안 함 · 이 세션에 붙여 주세요)"; false; }; } \
- && { NPP=$(cd "$JD" && cat ./*.out 2>/dev/null | grep -ac 'PseudoPot\. #') || true; } \
- && echo "  ✓ 출력 PP 줄 ${NPP:-0} 개 다 pseudo_local (현행 실행기 꼴)" \
- && echo "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 지금 잡 폴더 파일과 같은가 (아니면 멈춤 · 회수 안 함)" \
- && HPP=$(sha256sum < "$JD/PSEUDO_SHA256" | cut -c1-64) && : > "$TMP/bound" \
- && for r in $(cd "$JD" && find . -maxdepth 1 -type f \( -name '*.receipt' -o -name '*.postcheck' \) -printf '%f\n' | LC_ALL=C sort); do
-      n=${r%.*}; [ -f "$JD/$n.in" ] && [ -f "$JD/$n.out" ] || { echo "⛔ $r — $n.in 또는 $n.out 이 없다 (결속을 못 세운다 · 회수 안 함)"; exit 1; }
-      HI=$(sha256sum < "$JD/$n.in" | cut -c1-64); HO=$(sha256sum < "$JD/$n.out" | cut -c1-64)
+ && { [ ! -s "$G/resume_refused.log" ] || echo "  ⚠ 재개 거부 기록 (resume_refused.log) — 끝 줄: $(tail -1 "$G/resume_refused.log")"; } \
+ && python3 -I "$TMP/rd.py" pp "${N}_$J" "$G" && read -r NPP < "$TMP/npp" \
+ && echo "  ✓ 출력 PP 줄 $NPP 개 다 이 잡의 pseudo_local (현행 실행기 꼴)" \
+ && echo "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 (아니면 멈춤 · 회수 안 함)" \
+ && HPP=$(sha256sum < "$S/PSEUDO_SHA256" | cut -c1-64) && : > "$TMP/bound" \
+ && for r in $(cd "$S" && find . -maxdepth 1 -type f \( -name '*.receipt' -o -name '*.postcheck' \) -printf '%f\n' | LC_ALL=C sort); do
+      n=${r%.*}; [ -f "$S/$n.in" ] && [ -f "$S/$n.out" ] || { echo "⛔ $r — $n.in 또는 $n.out 이 없다 (결속을 못 세운다 · 회수 안 함)"; exit 1; }
+      HI=$(sha256sum < "$S/$n.in" | cut -c1-64); HO=$(sha256sum < "$S/$n.out" | cut -c1-64)
       if [ "${r##*.}" = receipt ]; then printf 'STEP=%s\nRC=0\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$HI" "$HPP" "$HO" "$RT"
       else printf 'STEP=%s\nRC=%s\nPOSTCHECK=ok\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$DRC" "$HI" "$HPP" "$HO" "$RT"; fi > "$TMP/want"
-      cmp -s "$TMP/want" "$JD/$r" || { echo "⛔ $r 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른 줄: $(diff "$TMP/want" "$JD/$r" | sed -nE 's/^> ([A-Z_0-9]+)=.*/\1/p' | tr '\n' ' ')) — 회수 안 함 · 이 세션에 붙여 주세요"; exit 1; }
+      cmp -s "$TMP/want" "$S/$r" || { echo "⛔ $r 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른 줄: $(diff "$TMP/want" "$S/$r" | sed -nE 's/^> ([A-Z_0-9]+)=.*/\1/p' | tr '\n' ' ')) — 회수 안 함 · 이 세션에 붙여 주세요"; exit 1; }
       printf '%s %s %s\n' "$r" "$n.out" "$HO" >> "$TMP/bound"
     done \
- && NB=$(wc -l < "$TMP/bound") && echo "  ✓ 결속 $NB 개 (영수증 $NR · 사후 검사 $NPC) — 다 지금 파일과 같다" \
- && echo "== ④ 새 worktree ~/work/wt_fetch$J (파일은 안 풂 · 색인만) ← $B 끝 · origin 봉인 대조 · 목적 폴더 없음" \
+ && NB=$(wc -l < "$TMP/bound") && echo "  ✓ 결속 $NB 개 (영수증 $NR · 사후 검사 $NPC) — 다 스냅숏 파일과 같다" \
+ && echo "== ④ 새 worktree ~/work/wt_fetch$J (있으면 멈춤 · 파일은 안 풂 · 색인만) ← $B 끝 · origin 봉인 대조 · 목적 폴더 없음" \
+ && { [ ! -e "$W" ] && [ ! -L "$W" ] || { echo "⛔ ~/work/wt_fetch$J 가 이미 있다 — 지우지 않는다 (앞 회 push 가 실패해 남은 worktree 면 그 안에 커밋이 있다 · 이 세션에 붙여 주세요)"; false; }; } \
  && git -C "$MAIN" fetch -q origin "$B" \
- && { [ ! -e "$W" ] || git -C "$MAIN" worktree remove --force "$W" || { echo "⛔ ~/work/wt_fetch$J 가 있는데 이 저장소의 worktree 가 아니다 — 안 건드린다"; false; }; } \
  && git -C "$MAIN" worktree prune && git -C "$MAIN" worktree add -q --no-checkout --detach "$W" FETCH_HEAD && git -C "$W" read-tree HEAD \
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-90 \
- && { git -C "$W" show "HEAD:$I/SHA256SUMS" | cmp -s - "$JD/SHA256SUMS" || { echo "⛔ origin 의 $I/SHA256SUMS 가 잡 폴더 것과 다르다"; false; }; } \
+ && { git -C "$W" show "HEAD:$I/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" || { echo "⛔ origin 의 $I/SHA256SUMS 가 잡 폴더 것과 다르다"; false; }; } \
  && { ! git -C "$W" cat-file -e "HEAD:$DST" 2>/dev/null || { echo "⛔ $DST 가 origin 에 이미 있다 — 덮지 않는다"; false; }; } \
- && echo "== ⑤ 복사 (맨 위 보통 파일만 · *.EXIT 는 뺌) · 한 파일 ≤ 50 MiB · 홈 경로 가림 (봉인 · 영수증 파일은 안 바뀌어야) · 가린 회수 증명 · 누출 검사 · RAW_SHA256SUMS" \
- && { BIG=$(cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -size +"$CAP"c -printf '%f(%s B) '); [ -z "$BIG" ] || { echo "⛔ $CAP B 를 넘는 파일 — 저장소에 안 올린다: $BIG"; false; }; } \
- && SK=$(cd "$JD" && find . -mindepth 1 -maxdepth 1 \( ! -type f -o -name '*.EXIT' \) -printf '%f(%y)\n' | LC_ALL=C sort | tr '\n' ' ') && echo "  뺀 것 (d = 폴더): ${SK:-없음}" \
- && NF=0 && K=0 && : > "$TMP/changed" && for f in $(cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -printf '%f\n' | LC_ALL=C sort); do
-      sed -e "s#$E1#~#g" -e "s#$E2#~#g" "$JD/$f" > "$G/$f" || exit 1; NF=$((NF+1)); cmp -s "$JD/$f" "$G/$f" || { K=$((K+1)); echo "$f" >> "$TMP/changed"; }
-    done \
- && { BADCH=$(grep -E '\.(in|receipt|postcheck)$|^(SHA256SUMS|PSEUDO_SHA256|manifest\.json|R0\.txt)$' "$TMP/changed" | tr '\n' ' '); [ -z "$BADCH" ] || { echo "⛔ 가림이 봉인 · 영수증 파일을 바꿨다: $BADCH— 그 파일은 그대로여야 한다 (회수 안 함)"; false; }; } \
+ && echo "== ⑤ 가린 회수 증명 · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 · IPv4) · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)" \
+ && echo "  뺀 것 (d = 폴더): ${SK:-없음}" \
  && if [ "$NB" -gt 0 ]; then { printf 'SCHEMA=gb_relax redaction-proof v1\nJOB=%s %s\n' "$J" "$N"; while read -r r o h; do printf 'BOUND %s OUT_SHA256 %s raw=%s red=%s\n' "$r" "$o" "$h" "$(sha256sum < "$G/$o" | cut -c1-64)"; done < "$TMP/bound"; } > "$G/redaction_proof.txt"; fi \
  && { sacct -j "$J" -P -o JobID,JobName,State,ExitCode,Elapsed,Start,End > "$G/sacct_$J.txt" 2>/dev/null && [ -s "$G/sacct_$J.txt" ] || { rm -f "$G/sacct_$J.txt"; echo "  ⚠ sacct 못 읽음 — 빼고 회수"; }; } \
- && { if [ -d "$JD/pseudo_local" ] && ( cd "$JD/pseudo_local" && sha256sum -c --quiet "$JD/PSEUDO_SHA256" ) >/dev/null 2>&1; then PPL=ok; elif [ -d "$JD/pseudo_local" ]; then PPL=bad; else PPL=없음; fi; } \
- && printf '%s\n' "JOB=$J $N · 회수 $(date -u +%FT%TZ)" "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)" "DONE=$(head -1 "$JD/done.txt")" "STOPPED=${STL:-없음}" "SEAL=SHA256SUMS sha256 $EXP · sha256sum -c 통과" "PP_LOCAL=$PPL (잡 폴더 pseudo_local · PSEUDO_SHA256 · 회수 시각)" "BOUND=$NB (영수증 $NR · 사후 검사 $NPC · 가리기 전 결속 확인 · redaction_proof.txt)" "TAINTED=${TN:-없음}" "EXIT_LEFT=${X:-없음}" "SKIPPED=${SK:-없음}" > "$G/collect_$J.txt" \
- && IPRE='(^|[^0-9.])((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])($|[^0-9.])' \
- && { ! grep -rlF -e "$HOME" -e "$HP" "$G" >/dev/null || { echo "⛔ 홈 경로가 남았다: $(cd "$G" && grep -rlF -e "$HOME" -e "$HP" . | tr '\n' ' ')"; false; }; } \
- && { ! grep -rlwF -- "$U" "$G" >/dev/null || { echo "⛔ 계정 이름 (낱말) 이 남았다 (파일:줄 $(cd "$G" && grep -rnwF -- "$U" . | cut -d: -f1,2 | head -5 | tr '\n' ' '))"; false; }; } \
- && { ! grep -rlE "$IPRE" "$G" >/dev/null || { echo "⛔ IP 주소 꼴이 있다 (파일:줄 $(cd "$G" && grep -rnE "$IPRE" . | cut -d: -f1,2 | head -5 | tr '\n' ' '))"; false; }; } \
+ && { if [ -d "$JD/pseudo_local" ] && ( cd "$JD/pseudo_local" && sha256sum -c --quiet "$S/PSEUDO_SHA256" ) >/dev/null 2>&1; then PPL=ok; elif [ -d "$JD/pseudo_local" ]; then PPL=bad; else PPL=없음; fi; } \
+ && printf '%s\n' "JOB=$J $N · 회수 $(date -u +%FT%TZ)" "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)" "DONE=$(head -1 "$S/done.txt")" "STOPPED=${STL:-없음}" "SEAL=SHA256SUMS sha256 $EXP · sha256sum -c 통과" "PP_LOCAL=$PPL (잡 폴더 pseudo_local · PSEUDO_SHA256 · 회수 시각)" "BOUND=$NB (영수증 $NR · 사후 검사 $NPC · 가리기 전 결속 확인 · redaction_proof.txt)" "TAINTED=${TN:-없음}" "EXIT_LEFT=${X:-없음}" "SKIPPED=${SK:-없음}" > "$G/collect_$J.txt" \
+ && python3 -I "$TMP/rd.py" check "${N}_$J" "$G" "$U" "$PH" "$HN" \
  && ( cd "$G" && find . -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort | xargs -d '\n' sha256sum > "$TMP/RAW" && mv "$TMP/RAW" RAW_SHA256SUMS && sha256sum -c --quiet RAW_SHA256SUMS ) \
- && echo "  ✓ 파일 $NF 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 $(du -sk "$G" | awk '{printf "%.1f", $1/1024}') MB · 홈 경로 가린 파일 $K 개 · 가린 회수 증명 $NB 줄 · 누출 0 · RAW_SHA256SUMS 통과 · pseudo_local $PPL" \
- && echo "== ⑥ 커밋 ($B · 회수 폴더 하나만 더함) — 아래 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
+ && python3 -I "$TMP/rd.py" same "$JD" "$S" \
+ && echo "  ✓ 파일 $NF 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 $(du -sk "$G" | awk '{printf "%.1f", $1/1024}') MB · 홈 경로 가린 파일 $K 개 · 가린 회수 증명 $NB 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local $PPL" \
+ && echo "== ⑥ 커밋 ($B · 회수 폴더 하나만 더함 · 작성자 = ibb) — 아래 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
  && mkdir -p "$W/$DST" && cp -r "$G/." "$W/$DST/" && git -C "$W" add -f -- "$DST" \
- && { [ -z "$(git -C "$W" diff --cached --name-status HEAD | awk -v d="$DST/" '!($1 == "A" && index($2, d) == 1)')" ] && [ "$(git -C "$W" diff --cached --name-only HEAD | grep -c .)" = "$(find "$G" -type f | grep -c .)" ] || { echo "⛔ 커밋이 회수 폴더 밖을 건드리거나 파일 수가 다르다 (색인 이상) — 멈춘다"; false; }; } \
- && git -C "$W" -c user.name=ibb -c user.email=ibb@localhost commit -q -m "DEM 03 stage 2: $J $N job folder raw (RC=$DRC, home path redacted, redaction proof $NB)" \
+ && { [ -z "$(git -C "$W" diff --cached --name-status HEAD | awk -v d="$DST/" '!($1 == "A" && index($2, d) == 1)')" ] && [ "$(git -C "$W" diff --cached --name-only HEAD | wc -l)" = "$(find "$G" -type f | wc -l)" ] || { echo "⛔ 커밋이 회수 폴더 밖을 건드리거나 파일 수가 다르다 (색인 이상) — 멈춘다"; false; }; } \
+ && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" -c user.name=ibb -c user.email=ibb@localhost -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit -q -m "DEM 03 stage 2: $J $N job folder raw (RC=$DRC, home path redacted, redaction proof $NB)" \
+ && { [ "$(git -C "$W" log -1 --format='%an <%ae> %cn <%ce>')" = "ibb <ibb@localhost> ibb <ibb@localhost>" ] || { echo "⛔ 커밋 작성자 · 커미터가 ibb 가 아니다 (git 설정 · 환경이 이겼다) — push 안 함"; false; }; } \
  && git --no-pager -C "$W" log -1 --format='  커밋 %h %s' | cut -c1-110
 ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"; false; }; } && git -C "$W" push origin HEAD:refs/heads/$B && git -C "$MAIN" worktree remove --force "$W" && echo "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 $N $J' 라고 알려 주세요"
 ```

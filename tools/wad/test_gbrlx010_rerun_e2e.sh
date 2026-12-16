@@ -211,6 +211,7 @@ case $j in
 esac
 EOF
 printf '#!/bin/bash\necho gpu03\n' > "$T/bin/hostname"
+mkdir -p "$T/binlogin" && printf '#!/bin/bash\necho ibbtestlogin\n' > "$T/binlogin/hostname" && chmod +x "$T/binlogin/hostname"   # 회수 블록 v2 는 로그인 노드에서 (계산 노드 gpu03 ≠ — v2 는 로그인 노드 호스트 이름 누출을 본다)
 chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
 
 # ── 5. 402147 의 실행기를 그대로 (NGPU 3 · CPU 12 · 입력 = 실제 봉인 폴더 사본) ──
@@ -293,7 +294,7 @@ run_cur() {  # $1 잡 이름 · $2 잡 번호 · $3 입력 폴더 (절대) — �
 }
 run_v2() {  # $1 잡 이름 · $2 잡 번호 · $3 블록 (칸 바꿔 끼운 것) — 회수 블록 v2 → $T/v2_$2.log · push 되면 C 를 당긴다
   local b=${3/"$NJ0"/"N=$1; J=$2"}
-  ( cd "$H" && env -i HOME="$H" USER=$TUSER PATH="$T/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+  ( cd "$H" && env -i HOME="$H" USER=$TUSER PATH="$T/binlogin:$T/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
       bash --norc --noprofile -c "$b" ) > "$T/v2_$2.log" 2>&1
   grep -q "✅ 회수 push 끝" "$T/v2_$2.log" && git -C "$C" pull -q --ff-only origin "$BR"
 }
