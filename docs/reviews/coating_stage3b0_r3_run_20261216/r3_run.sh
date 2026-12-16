@@ -534,7 +534,7 @@ job_state() {
     err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
     acc=""
     if command -v sacct >/dev/null 2>&1; then
-        acc="$(sacct -n -X -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
+        acc="$(sacct -n -X -P -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
     fi
     if [ -n "$acc" ]; then
         mkdir -p "$OUT"

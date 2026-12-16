@@ -540,7 +540,7 @@ job_state() {
     err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
     acc=""
     if command -v sacct >/dev/null 2>&1; then
-        acc="$(sacct -n -X -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
+        acc="$(sacct -n -X -P -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
     fi
     if [ -n "$acc" ]; then
         mkdir -p "$OUT"
@@ -649,4 +649,4 @@ case "$cmd" in
         ;;
 esac
 S3R3_RUN_EOF
-if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 5497b8f44f5660cc3df7046cb8ab0b0f ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 512f04d59e1923e3da0bd9e083f71df2 ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi

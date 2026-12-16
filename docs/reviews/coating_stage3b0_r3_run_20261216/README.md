@@ -76,7 +76,7 @@
 
 | 원장 | 바뀐 것 |
 |---|---|
-| `SELF-241` | `status` 가 `squeue -j` 종료 코드 ≠ 0 이면 오류 문구 (`error: ` 뒤를 글자만 남겨) 와 회계 (`sacct` State) 로 가른다: 회계가 있으면 `state=LEFT_QUEUE_ACCOUNTING_<STATE>` + `out/job_accounting.txt` (`<잡 번호> <STATE>`) · 없으면 `state=SQUEUE_ERROR_RC_<rc>` · 종료 코드 0 인데 빈 줄이면 `FINISHED_OR_LEFT_QUEUE_NO_ACCOUNTING` |
+| `SELF-241` | `status` 가 `squeue -j` 종료 코드 ≠ 0 이면 오류 문구 (`error: ` 뒤를 글자만 남겨) 와 회계 (`sacct -P` State · 파싱용 출력이라 `OUT_OF_MEMORY` 처럼 긴 상태가 10 칸에서 잘리지 않는다) 로 가른다: 회계가 있으면 `state=LEFT_QUEUE_ACCOUNTING_<STATE>` + 출력 폴더의 `job_accounting.txt` (`<잡 번호> <STATE>`) · 없으면 `state=SQUEUE_ERROR_RC_<rc>` · 종료 코드 0 인데 빈 줄이면 `FINISHED_OR_LEFT_QUEUE_NO_ACCOUNTING` |
 | C3R2A-P202 꼴 | `S3R3_*` 변수만 읽는다 · 범용 `RUN_DIR` · `OUT_DIR` · `CODE_ROOT` · `PY_VENV` 와 C-0 의 `C0D_*` 가 셸에 있으면 '무시' 한 줄 · 생성기 lint 가 그런 변수 읽기를 막는다 |
 | C3R2C-P203 꼴 | `check` · `status` 첫 줄 = `ACTIVE run_dir=… code_dir=… out_dir=…` · 단계 표지 `.s3r3_stage_marker` (등록 이름 한 줄) 가 정확히 맞아야 `check` 밖의 명령이 움직인다 · 표지 없는 비어 있지 않은 폴더 = 거부 |
 | 새로 | `start` 세 확인 인자 (1저자 GO · DFT 쪽 알림 · r2 HOLD 봉인) · probe 결정 재현 대조 · `rerun --arm` (평가기 `--rerun-check` 가 허락할 때만 · 팔마다 한 번 · `--attempt 2`) |
@@ -86,7 +86,7 @@
 ## 7. 시험 (`scripts/test_coating_mpm_stage3b0_r3.py` · unittest · 52 개)
 
 - **고치기 전 (시험 먼저 커밋 `cf7dbae30`)**: 52 개 모두 실패 — 오류 51 (도구 모듈 없음 48 · 생성기 모듈 없음 2 · README 없음 1) · 실패 1 (실행기 없음 · bash 종료 코드 127).  모두 '그 파일이 아직 없다' 는 옳은 이유.
-- **도구 뒤 (이 컨테이너 · Python 3.11.18 · NumPy 2.4.6)**: **52 / 52 통과** — 가벼운 51 (`S3R3_SKIP_HEAVY=1` · 약 75 s) + 무거운 `test_39` (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음 · 594.8 s).  지금 시험 파일을 도구 파일 (드라이버 · 생성기 · 실행기 · README) 없는 사본에 다시 돌려도 52 / 52 가 같은 이유로 실패한다 (오류 51 · 실패 1).
+- **도구 뒤 (이 컨테이너 · Python 3.11.18 · NumPy 2.4.6)**: **52 / 52 통과** — 가벼운 51 (`S3R3_SKIP_HEAVY=1` · 약 75–85 s) + 무거운 `test_39` (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음 · 594.8 s).  지금 시험 파일을 도구 파일 (드라이버 · 생성기 · 실행기 · README) 없는 사본에 다시 돌려도 52 / 52 가 같은 이유로 실패한다 (오류 51 · 실패 1).
 - **도구 뒤에 고친 시험 7 곳** (도구가 맞고 시험의 기대 · 합성 입력이 틀린 경우 · 시험 커밋 뒤에 고침 · 도구를 시험에 맞춰 바꾸지 않음):
   1. `test_14` 마지막 줄 — 일관된 맞바꿈 뒤 `judge_la` 출력 전체를 비교했는데, 그 안의 `measured_rows` 는 걸음별 기록이라 맞바꾼 w 를 그대로 싣는다 → L-A 판정 부분 (a · b.pass · n_viol_b) 만 비교.
   2. `test_07` 결합 순서 예 — `1e-16 + (1e-32 + 1e-32)` 와 `(1e-16 + 1e-32) + 1e-32` 는 같은 비트였다 (둘 다 2 ULP 올림) → 각 항이 반 ULP 아래이고 둘의 합이 반 ULP 위인 `2⁻⁷⁰ · (1, 1e-16, 1e-16)` 로 바꿈 (`0x1.0000000000001p-70` ↔ `0x1.0000000000000p-70`).
@@ -98,7 +98,9 @@
 - **변이 시험** (`mutation/run_mutations.py` · 필요한 파일만 담은 임시 사본에서 새 검사 하나씩을 빼거나 무르게 하고 그 검사를 맡은 시험만 돌림 · 리포 파일은 안 건드림 · 드라이버 · 실행기 변이 뒤에는 사본의 생성기를 다시 돌려 핀을 맞춘다 — 실행기 시험이 낡은 핀이 아니라 그 변이 때문에 실패하게):
   - 1 회차 = 48 개 중 **잡힘 42 · 살아남음 6** (`mutation/mutation_results_round1_20261216.jsonl`).  살아남은 여섯 = 시험 구멍 (도구 결함 아님): M03 7 · U_REF 하한 (리포 r2 칸의 max_w_b 가 7 · U_REF 보다 커서 하한이 드러나지 않음) · M04 음수 부분 합 (같은 입력을 비트 대조가 먼저 잡음) · M31 R1 의 C-0 두 팔 가운데 큰 쪽 (예측값을 보지 않았음) · M39 등록 이름 (다른 층이 같이 잡음) · M40 KE 짝 플래그 부류 (등록 꼴 영수증으로 분류하지 않았음) · R02 r2 봉인 인자 (다른 가드가 먼저 막음).
   - 시험 보강 5 곳 (도구는 그대로): `test_07` (부분 합을 맞춘 음수 · max_w_b = 0 에서 하한 0.5 · 2 배) · `test_40` (R1 = D5) · `test_36` (등록 이름만 다른 영수증) · `test_24` (`False` + 유한 피연산자 = TECH-도구 · 비유한 피연산자 = TECH-팔) · `test_43` (다른 조건이 다 갖춰진 상태에서 세 확인 인자 하나씩 빼기 = 거부 · 제출 0).
-  - 2 회차 = **48 / 48 잡힘** (`mutation/mutation_results_round2_20261216.jsonl`).  다시 돌리기: `python3 docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py --dest <비어 있는 임시 폴더>` (약 3 분).
+  - 2 회차 = **48 / 48 잡힘** (`mutation/mutation_results_round2_20261216.jsonl`).
+  - 3 회차 (아래 실행기 고침 뒤 · 변이 R09 를 더함) = **49 / 49 잡힘** (`mutation/mutation_results_round3_20261216.jsonl` · 최종).  다시 돌리기: `python3 docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py --dest <리포 밖 빈 임시 폴더>` (약 2–3 분 · 복사 목록에 제한 자료 폴더는 없다).
+- **도구 커밋 (`cd5ed03da`) 뒤 실행기 고침 1** (요청서 커밋): `status` 의 회계 읽기를 `sacct -P` (파싱용 출력) 로 — 기본 출력은 State 칸을 10 글자에서 잘라 `OUT_OF_MEMORY` 가 `OUT_OF_ME+` 가 되고, 그러면 평가기의 TECH-자원 회계 목록에 걸리지 않는다 [추론 · sacct 기본 칸 넓이 · 서버에서 확인 안 함].  `test_44` 의 가짜 `sacct` 를 실제처럼 (`-P` 가 없으면 10 글자에서 자름) 바꾸고 긴 상태 시험을 더했다 · 변이 R09 가 이 고침을 지킨다.  도구 (`scripts/coating_mpm_stage3b0_r3.py`) 는 바뀌지 않았다 (sha256 같음).
 - **기존 코팅 회귀**: 바뀐 기존 파일 0 (새 파일만).  C-0 · r2 시험 43 개 = 38 통과 + 5 실패 — 다섯은 동결 r2 실행기 (`set -u` 아래 `$USER`) 가 `USER` 없는 이 컨테이너 셸에서 멈춘 것이고 (`USER: unbound variable`), 같은 다섯을 `USER=root` 로 다시 돌리면 5 / 5 통과.  r3 실행기는 `USER` 가 없으면 `id -un` 으로 읽는다.  코팅 시험 전체 (3A · 3B · pilot 둘 · 2B · 2C · r2 · C-0 · 104 개) 를 `USER=root` 로 = **102 통과 · 2 실패** — 둘 다 동결 3B 시험 (`test_IM01_…` · `test_T_3B3_…`) 의 해석 각 오차 문턱 1e-9 ° 를 이 컨테이너 (NumPy 2.4.6) 의 8.54e-07 ° 가 넘은 것이다 · 도구 파일을 뺀 사본에서도 같은 둘이 실패한다 · 3B 모듈 · 시험은 0 바이트 무변경 → r3 와 무관 (환경 차 [추정] · 원래 판 NumPy 1.26.4 에서는 확인 안 함 [미확인]).
 
 ## 8. 등록 §11 요구 ↔ 시험
@@ -147,9 +149,9 @@
 
 ## 11. 파일
 
-- 지문 (이 판): 도구 sha256 `561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab` · 생성기 `298fa65ab30b25e0…` · 실행기 sha256 `ed10ff92e651d4fa…` · md5 `5497b8f44f5660cc3df7046cb8ab0b0f` (블록의 md5 게이트) · 블록 sha256 `71acd634794254b3…` · 코드 핀 18 (`python3 scripts/make_coating_stage3b0_r3_block.py --check` = `CHECK_OK`).
+- 지문 (이 판): 도구 sha256 `561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab` · 생성기 `298fa65ab30b25e0…` · 실행기 sha256 `7153523f35591fa3…` · md5 `512f04d59e1923e3da0bd9e083f71df2` (블록의 md5 게이트) · 블록 sha256 `e1194d917aacef60…` · 코드 핀 18 (`python3 scripts/make_coating_stage3b0_r3_block.py --check` = `CHECK_OK`).
 - 도구 `scripts/coating_mpm_stage3b0_r3.py` (`--plan` · `--check` · `--geom-check` · `--dry-bench` · `--read-probe` · `--run` · `--evaluate-only` · `--verify-out` · `--rerun-check` · `--env-change-check` · `--make-bundle` · `--hygiene-scan` · 자기검사 플래그 없음)
 - 생성기 `scripts/make_coating_stage3b0_r3_block.py` (`--check` · `--make-code-tgz`)
 - 실행기 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh` · 블록 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt`
 - 시험 `scripts/test_coating_mpm_stage3b0_r3.py` — `python3 -m unittest scripts.test_coating_mpm_stage3b0_r3` (무거운 `test_39` 를 빼려면 `S3R3_SKIP_HEAVY=1`)
-- 변이 시험 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` · 결과 `mutation/mutation_results_round1_20261216.jsonl` · `mutation/mutation_results_round2_20261216.jsonl` (§7)
+- 변이 시험 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` · 결과 `mutation/mutation_results_round1_20261216.jsonl` · `mutation/mutation_results_round2_20261216.jsonl` · `mutation/mutation_results_round3_20261216.jsonl` (§7 · 최종 = 3 회차)

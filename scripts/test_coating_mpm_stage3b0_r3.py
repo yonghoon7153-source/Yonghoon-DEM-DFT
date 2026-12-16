@@ -1794,7 +1794,12 @@ class _FakeSlurm:
             '  *) exit 0 ;;\n'
             'esac\n',
         )
-        _mkexe(self.bin / "sacct", f'cat "{self.ctl}/sacct"\n')
+        # like the real sacct: without -P (parsable) a state longer than the 10-character column is cut to 9 + '+'
+        _mkexe(self.bin / "sacct",
+               'case "$*" in\n'
+               f'  *"-P"*) cat "{self.ctl}/sacct" ;;\n'
+               f'  *) awk \'{{s = $1; if (length(s) > 10) s = substr(s, 1, 9) "+"; $1 = s; print}}\' "{self.ctl}/sacct" ;;\n'
+               'esac\n')
         n = 999123
         _mkexe(self.bin / "sbatch", f'echo "$*" >> "{self.sbatch_log}"\nfor a in "$@"; do last="$a"; done\n'
                                     f'cat "$last" >> "{self.sbatch_copy}"\necho "{n}"\n')
@@ -1961,7 +1966,11 @@ class TestR3Runner(unittest.TestCase):
             fake.set("sacct", "")
             st3 = self._sh(env, "status")
             self.assertIn("state=SQUEUE_ERROR_RC_1", st3.stdout)
-            for txt in (st.stdout, st2.stdout, st3.stdout):
+            fake.set("sacct", "OUT_OF_MEMORY 0:125")
+            st4 = self._sh(env, "status")
+            self.assertIn("state=LEFT_QUEUE_ACCOUNTING_OUT_OF_MEMORY", st4.stdout, "a long state must not be cut (parsable sacct)")
+            self.assertEqual((out / "job_accounting.txt").read_text(encoding="utf-8").split(), ["999123", "OUT_OF_MEMORY"])
+            for txt in (st.stdout, st2.stdout, st3.stdout, st4.stdout):
                 self.assertIsNone(re.search(r"\d\.\d{4,}", txt), "status prints no gate values")
                 for v in vals["R1"].values():
                     self.assertNotIn(repr(v)[:6], txt)

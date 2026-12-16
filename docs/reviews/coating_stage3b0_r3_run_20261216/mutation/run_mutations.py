@@ -172,6 +172,8 @@ MUTATIONS: list[tuple[str, str, str, str, tuple[str, ...], str]] = [
     ("R08", RUN, '    if [ -f "$RUN/jobid.txt" ]; then\n        echo "STOP a job id is already recorded',
      '    if false; then\n        echo "STOP a job id is already recorded',
      ("test_43_runner_marker_generic_env_and_start_guards",), "runner start: one launch per folder off"),
+    ("R09", RUN, 'acc="$(sacct -n -X -P -j "$jid" -o State', 'acc="$(sacct -n -X -j "$jid" -o State',
+     ("test_44_status_self_241_and_no_gate_values",), "runner status: accounting state read from the cut (non-parsable) column"),
 ]
 
 
