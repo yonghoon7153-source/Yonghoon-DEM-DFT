@@ -590,3 +590,4 @@ mixer_contact_reader_refs_20261005/README.md	external	리포 안 docs/data/mixer
 return_406783/SHA256SUMS.txt	external	리포 안 docs/data/suyoung_3d_wave1g_stage1_20261214/return_406783/SHA256SUMS.txt (같은 파일)	agy 문서 원문 그대로 (Antigravity · 12-14 반박 반입 · 줄인 상대 표기 · 우리가 고치지 않는 파일)
 return_406783/post_stage1/assemble_w1g_stage1.py	external	리포 안 docs/data/suyoung_3d_wave1g_stage1_20261214/return_406783/post_stage1/assemble_w1g_stage1.py (같은 파일)	agy 문서 원문 그대로 (Antigravity · 12-14 반박 반입 · 줄인 상대 표기 · 우리가 고치지 않는 파일)
 post/eval_w1h.json	absent	-	Wave 1H 평가 결과 파일 (계산 서버 실행 폴더 · 잡 412129 · 아직 없음 · 등록 §8 = 고친 도구 판으로 다시 낸 평가만 채택 · 회수 묶음으로 반입 예정) — agy 판정문 W1H-PREREG-1215 가 서버 경로로 적음
+D/audit.json	external	리포 안 docs/reviews/codex_w1h_fix_recheck_evidence_20261215/audit.json (같은 파일)	Codex 판정문 원문 그대로 (12-16 W1H-FIX-RECHECK-1215 반입 · 줄인 상대 표기 D = 증거 폴더 · 우리가 고치지 않는 파일)
