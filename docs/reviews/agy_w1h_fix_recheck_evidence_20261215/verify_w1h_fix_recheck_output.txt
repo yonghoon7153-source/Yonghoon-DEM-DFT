@@ -1,0 +1,41 @@
+=== [S0] FINGERPRINTS, SELF-CHECK & OFFICIAL TEST SUITES ===
+  sha256 OK: scripts/suyoung_3d_wave1h.py (6da7bd138141117c...)
+  sha256 OK: scripts/suyoung_3d_wave1g.py (2ed364ecbaee3732...)
+  sha256 OK: scripts/suyoung_3d_am_benchmark.py (76d0cf3a794732de...)
+  sha256 OK: scripts/suyoung_3d_stage4_dev.py (3556aa8f3ecc807a...)
+  sha256 OK: scripts/additives.py (e22782501ddb0d2b...)
+  sha256 OK: scripts/test_suyoung_3d_wave1h.py (8d6c7839cf99ba73...)
+  --check-w1h: CHECK_W1H_OK tool_version=v0.2 plan_sha256=f3d6912131e5ab4f...
+  test_suyoung_3d_wave1h_fast: rc=0 | Ran 41 tests ; OK (skipped=1)
+  test_suyoung_3d_wave1g: rc=0 | Ran 20 tests ; OK
+
+=== [S1] REAL LOCKED-PRODUCER COMPATIBILITY (ZERO FALSE REFUSALS) ===
+  43 WAVE1H_PAIR_COMMON_KEYS on real G2(10c) vs G3(12c): errs=[]
+  14c locked-producer clock (v_wall, dt_clock_ref) + 7 bc_fix_meta keys == real G1: EXACT_MATCH
+  Real G1 & G3 pass all 5 v0.2 record checks (grid/layers/rows/constants/required): 0 errors
+
+=== [S2] PRIOR AGY COUNTEREXAMPLES (CE-1..CE-14) CLOSURE CHECK ===
+  Baseline clean 14c + real NPZ: GO/GO scope=PARTIAL_NPZ_NOT_CHECKED
+  CE-1 (W1HPR-P1-01 12c grid on 14c arm): CLOSED -> TECH_ERROR (7 reasons)
+  CE-2 (W1HPR-P1-02 14c provenance 9x + pins in EVAL & RUN_TAU2_16): CLOSED -> ALL BLOCKED
+  CE-3 (W1HPR-P1-02 12c recompute provenance 5x): CLOSED -> ALL TECH_ERROR
+  CE-4 (W1HPR-P2-02 C1R class): CLOSED -> EXACT<->WITHIN_TOL=OK, invalid_EXACT=TECH_ERROR
+  CE-5/6/7 (W1HPR-P2-04 constants/dup_sha/r_gb=False/float_nx): CORE CLOSED -> ALL TECH_ERROR
+  CE-8/9 (W1HPR-P2-01 VRAM kept per §8-A A-3): KEPT_AS_KNOWN_LIMIT (cap=13.4/20.4)
+  CE-10/11/13 (W1HPR-P2-03 path/delete/hygiene .out+UUID): CORE CLOSED
+  CE-14 (W1HPR-P2-05 partial label & 14c expect-sha): CLOSED
+
+=== [S3] NEW v0.2 PROBES (NON-BLOCKING P2/P3 OBSERVATIONS) ===
+  W1HFX-P2-01 (Python API adopted_tools={} bypass): REPRODUCED (EVAL=GO/GO, binding=OK; CLI safe)
+  W1HFX-P2-02 (SELF-240 + RUN_TAU2_16 tech_after value retention): REPRODUCED (TECH_ERROR retains d_phi=0.02 & tau2=4.321)
+  W1HFX-P2-03 (floor_plane_box=0.10 != 7/280=0.025): REPRODUCED (GO/GO; blocked in real producer L4087)
+  W1HFX-P2-04 (hygiene .out CR/BOM & corrupt tgz): REPRODUCED (.out CR/BOM=OK, corrupt tgz=ReadError)
+  W1HFX-P3-01 (grid[2]=1 & optional layer/tau_grid fields): REPRODUCED (non-blocking)
+
+=== [S4] CLI EVAL_W1H FULL GO / FAIL + WAVE 1G INVARIANTS + §8-A DIFF ===
+  Wave 1G invariants (strict <, non-perc HOLD, neg-KE HOLD, TECH>HOLD>GO): ALL PASS
+  CLI EVAL_W1H E2E (FULL GO rc=0, no-manifest rc=2, dup-key rc=2): ALL PASS
+  preregistration_draft.md diff: deleted_lines=0, section 8-A A-1..A-5 verified
+  Target 3 files LF/BOM/Hygiene/Raw-UUID: 0 violations
+
+VERIFY_W1H_FIX_RECHECK_ALL_OK
