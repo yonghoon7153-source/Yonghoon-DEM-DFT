@@ -12,6 +12,9 @@
 # 대역 (가짜): mp_api (요청이 진짜 requests 세션을 지나가고 브라우저 UA 가 아니면 403 · Cloudflare 꼴) · pymatgen ·
 #   fairchem (조화 E(V) 계산기 · hf_hub_download 로 체크포인트를 연다) · huggingface_hub · torch · nvidia-smi · ldd ·
 #   mpirun · pw.x · curl (가짜 GBRV 묶음).
+#   ⚠ 12-16 kgy 실측 (블록 B ⑤ 에서 mpirun 자체가 코어 덤프): 가짜 ldd 에 이름순으로 진짜 MPI 폴더보다 앞서는 hpcx 미끼 폴더
+#   (자기 libmpi · libopen-rte · scalapack) 를 넣고, 가짜 mpirun 은 libopen-rte 를 LD_LIBRARY_PATH 순서로 찾아 자기 빌드 폴더가 아니면 죽는다.
+#   가짜 ldd 는 LD_LIBRARY_PATH 가 있으면 그 순서로 푼다 (진짜 RUNPATH 꼴 — 없으면 기본 폴더).
 # 진짜: li2s_screen.py · dissolution_energy.py · ASE · numpy · scipy · requests · git (가짜 원격 · 슬림 트리 · 실제 commit / push).
 # 바꾸는 것: gabia 경로 (/data/work → 임시 폴더) · gabia uma python 경로 · 블록 B 의 CK (가짜 체크포인트 해시 ·
 #   시험 원격의 원장도 같은 값으로 바꾼다). 나머지 글자는 노트 그대로 돈다.
@@ -322,8 +325,11 @@ mkpy "$T/py/nofc" "$T/stub/common" "$T/stub/mp"
 ln -s "$PY_BIN" "$T/bin/python3"
 
 # ---------------------------------------------------------------- 가짜 명령 (nvidia-smi · ldd · mpirun · curl)
-mkdir -p "$T/fakempi/bin" "$T/fakempi/lib" "$T/fakenv/lib"
+mkdir -p "$T/fakempi/bin" "$T/fakempi/lib" "$T/fakenv/lib" "$T/fakehpcx/ompi/lib"
 : > "$T/fakempi/lib/libmpi.so.40"; : > "$T/fakenv/lib/libnvomp.so"
+# kgy 꼴: pw.x 는 자기 MPI (fakempi) 로 빌드 · scalapack 만 hpcx 폴더에서 — 그 폴더에도 libmpi · libopen-rte 가 있고 이름순으로 앞 (fakehpcx < fakempi)
+for f in libopen-rte.so.40 libopen-pal.so.40; do : > "$T/fakempi/lib/$f"; done
+for f in libmpi.so.40 libopen-rte.so.40 libopen-pal.so.40 libscalapack.so; do : > "$T/fakehpcx/ompi/lib/$f"; done
 cat > "$T/bin/nvidia-smi" <<'EOF'
 #!/usr/bin/env bash
 case "$*" in
@@ -342,8 +348,11 @@ cat > "$T/bin/ldd" <<EOF
 #!/usr/bin/env bash
 f=\${@: -1}
 [ -e "\$f" ] || { echo "ldd: \$f: No such file or directory" >&2; exit 1; }
+res() { local d; IFS=: read -ra P <<< "\${LD_LIBRARY_PATH:-}"; for d in "\${P[@]}"; do [ -n "\$d" ] && [ -e "\$d/\$1" ] && { echo "\$d/\$1"; return; }; done; echo "\$2/\$1"; }
 printf '\tlinux-vdso.so.1 (0x00007ffc00000000)\n'
-[ "\${FAKE_LDD_NOMPI:-0}" = 1 ] || printf '\tlibmpi.so.40 => $T/fakempi/lib/libmpi.so.40 (0x00007f0000000001)\n'
+[ "\${FAKE_LDD_NOMPI:-0}" = 1 ] || printf '\tlibmpi.so.40 => %s (0x00007f0000000001)\n' "\$(res libmpi.so.40 $T/fakempi/lib)"
+printf '\tlibscalapack.so => %s (0x00007f0000000006)\n' "\$(res libscalapack.so $T/fakehpcx/ompi/lib)"
+printf '\tlibopen-rte.so.40 => %s (0x00007f0000000007)\n' "\$(res libopen-rte.so.40 $T/fakempi/lib)"
 printf '\tlibnvomp.so => $T/fakenv/lib/libnvomp.so (0x00007f0000000002)\n'
 printf '\tlibgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f0000000003)\n'
 printf '\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0000000004)\n'
@@ -352,6 +361,15 @@ EOF
 cat > "$T/fakempi/bin/mpirun" <<'EOF'
 #!/usr/bin/env bash
 [ -n "${OPAL_PREFIX:-}" ] || { echo "fake mpirun: OPAL_PREFIX 없음" >&2; exit 3; }
+# 동적 링커 흉내 — libopen-rte.so.40 을 LD_LIBRARY_PATH 순서로 찾는다 (없으면 자기 RUNPATH = ../lib). 자기 빌드 폴더가 아니면
+# kgy 12-16 처럼 mpirun 자체가 죽는다 (다른 빌드의 libopen-rte · libopen-pal → NULL 함수 포인터)
+own=$(cd "$(dirname "$0")/../lib" && pwd); got=""
+IFS=: read -ra P <<< "${LD_LIBRARY_PATH:-}"
+for d in "${P[@]}"; do [ -n "$d" ] && [ -e "$d/libopen-rte.so.40" ] && { got=$(cd "$d" && pwd); break; }; done
+if [ -n "$got" ] && [ "$got" != "$own" ]; then
+  printf '[fake:%s] *** Process received signal ***\n[fake:%s] Signal: Segmentation fault (11)\n[fake:%s] Signal code: Address not mapped (1)\n[fake:%s] Failing at address: (nil)\n[fake:%s] *** End of error message ***\n' $$ $$ $$ $$ $$
+  exit 139
+fi
 a=("$@"); i=0
 while [ $i -lt ${#a[@]} ]; do case "${a[$i]}" in --oversubscribe) i=$((i + 1));; -np) i=$((i + 2));; *) break;; esac; done
 exec "${a[@]:$i}"
@@ -465,7 +483,7 @@ mk_base() {  # mk_base <bare 경로> [카드 바꿈 0|1]
   git init -q --bare "$O" || return 1
   echo "$GCD/objects" > "$O/objects/info/alternates"
   GIT_INDEX_FILE=$idx git --git-dir="$O" read-tree --empty || return 1
-  git -C "$REPO" ls-tree -r "$HEAD_SHA" -- tools/doping tools/cascade tools/sei "$CARD" "$LEDGER" db/governance/decisions.json \
+  git -C "$REPO" ls-tree -r "$HEAD_SHA" -- tools/doping tools/cascade tools/sei tools/lib/qe_gpu_runtime.sh "$CARD" "$LEDGER" db/governance/decisions.json \
       db/inputs/li2s_cathode_doping_stage0_2026_12_08 db/inputs/li2s_neb_cellconv_2026_10_09 kb/reviews/claude_FE_evidence_2026_12_08 \
     | GIT_INDEX_FILE=$idx git --git-dir="$O" update-index --index-info || return 1
   git -C "$REPO" show "$HEAD_SHA:$LEDGER" | "$PY_BIN" -c 'import json,sys; d=json.load(sys.stdin); d["기준_체크포인트"]["sha256"]=sys.argv[1]; print(json.dumps(d, ensure_ascii=False, indent=2))' "$FAKE_CK" > "$T/ledger_fake.json" || return 1
@@ -691,7 +709,8 @@ run_suite() {  # run_suite <A> <B> <L1> <L2>
     done
     for s in 9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095 \
              7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05 \
-             "$CARD_SHA" "$MAN_SHA" 0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e; do
+             "$CARD_SHA" "$MAN_SHA" 0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e \
+             de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; do
       grep -q "$s  " <<< "$BB" || okp=1
     done
     for s in "$MAN_SHA" "$CARD_SHA" 9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f; do grep -q "$s  " <<< "$BL1" || okp=1; done
@@ -700,7 +719,7 @@ run_suite() {  # run_suite <A> <B> <L1> <L2>
     [ "$(git -C "$REPO" show "HEAD:$CARD" | sha256sum | cut -c1-64)" = "$CARD_SHA" ] || okp=1
     [ "$(git -C "$REPO" show "HEAD:$MAN" | sha256sum | cut -c1-64)" = "$MAN_SHA" ] || okp=1
     [ "$okp" = 0 ]
-    say "[구조 s04] 지문 A 열 · B 일곱 · L1 셋 · CK = 원장 기준 해시 · 저장소 HEAD 의 카드 · 매니페스트 = 지문" $?
+    say "[구조 s04] 지문 A 열 · B 여덟 (QE 런타임 함수 포함) · L1 셋 · CK = 원장 기준 해시 · 저장소 HEAD 의 카드 · 매니페스트 = 지문" $?
   fi
   if want s05; then
     grep -q -- '--window 0.10' <<< "$BA" && ! grep -qE 'nvidia-smi|pw\.x|s0_kgy' <<< "$BA" \
@@ -709,6 +728,12 @@ run_suite() {  # run_suite <A> <B> <L1> <L2>
       && grep -q 'git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD; else git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --detach $W FETCH_HEAD' <<< "$BA" \
       && grep -q 'git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD; else git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --detach $W FETCH_HEAD' <<< "$BB"
     say "[구조 s05] A = 창 0.10 · GPU · pw.x 없음 / B = UMA 직전 GPU 다시 · HF 끔 · OMP 1 / worktree 받기 꼴 (FETCH_HEAD 를 받은 곳에서 쓴다)" $?
+  fi
+  if want s06; then  # 12-16 kgy ⑤ 멈춤 — QE 런타임은 공용 함수 하나로만 (블록이 LD_LIBRARY_PATH 를 직접 짓지 않는다)
+    grep -q "^ && ( cd \$R && \. \$W/tools/lib/qe_gpu_runtime.sh '' && { qe_gpu_setup \$PWX > qe_runtime.log 2>&1" <<< "$BB" \
+      && grep -q 'timeout 60 $QE_GPU_MPIRUN --oversubscribe -np 1 $PWX -nk 1 -in empty.in' <<< "$BB" \
+      && ! grep -qE 'LD_LIBRARY_PATH=|OPAL_PREFIX=|sort -u \| tr' <<< "$BB"
+    say "[구조 s06] B ⑤ = 공용 함수 qe_gpu_setup (libmpi 폴더 먼저) · 블록이 LD_LIBRARY_PATH · OPAL_PREFIX 를 직접 짓지 않음" $?
   fi
 
   if want pA1; then
@@ -801,7 +826,7 @@ PY
   negB nB06 "B — pw.x 없음 → ⑤" "== ⑤" "pw\.x 가 없다" "$T/base.git" full prep_nopwx
   negB nB07 "B — 원격의 카드가 바뀜 → ③ 지문" "== ③" "FAILED" "$T/base_card.git" full prep_none
   negB nB08 "B — fairchem 이 다른 스냅숏의 체크포인트를 엶 → ⑥" "== ⑥" "fairchem 이 연 체크포인트 해시가 원장과 다르다" "$T/base.git" full prep_altsnap FAKE_HF_ALT=1
-  negB nB10 "B — ldd 에 libmpi 없음 → ⑤" "== ⑤" "libmpi 를 ldd 에서 못 읽었다" "$T/base.git" full prep_none FAKE_LDD_NOMPI=1
+  negB nB10 "B — ldd 에 libmpi 없음 → ⑤ (공용 함수가 거부)" "== ⑤" "링크된 libmpi 가 없다" "$T/base.git" full prep_none FAKE_LDD_NOMPI=1
   negB nB11 "B — ① 뒤 UMA 직전에 GPU 가 바빠짐 → ⑥" "== ⑥" "다른 잡이 이 GPU 를 쓰고 있다" "$T/base.git" full prep_gpustate FAKE_GPU_STATE="$T/c_nB11/gpu_state"
   if want nB09; then
     rm -rf "$T/c_nB09"; b0=$(tip "$T/base.git")
@@ -861,11 +886,13 @@ if [ "$MODE" = "--mutate" ]; then
   mut mB06_ckpt_cache  B '    if not ok:' '    if False:' nB05
   mut mB07_ckpt_loaded B "if sha(pts[0]) != CK:" 'if False:' nB08
   mut mB08_hf_offline  B 'HF_HUB_OFFLINE=1 timeout 900' 'timeout 900' pB1
-  mut mB09_omp         B 'OMP_NUM_THREADS=1 timeout 60' 'timeout 60' pB1
+  # mB09 (명시 OMP_NUM_THREADS=1 지움) 는 12-16 에 뺐다 — ⑤ 가 공용 함수 qe_gpu_setup 을 쓰고, 그 함수가 libnvomp + libgomp 동시 링크면
+  #   OMP=1 을 건다 (자체 selftest ⓑ). 블록의 명시 OMP=1 은 덧댐이라 지워도 이 가짜 링크 목록에선 빨강이 안 된다 (자리는 s05 가 본다).
   mut mB10_pwx         B '[ -x $PWX ]' 'true' nB06
   mut mB11_out_guard   B '[ ! -e $W/$O ]' 'true' nB09
-  mut mB12_libmpi      B '[ -f "$LM" ]' 'true' nB10
-  mut mB13_pins        B 'sha256sum -c --quiet - ) && echo "  ✓ 일곱"' 'cat > /dev/null ) && echo "  ✓ 일곱"' nB07
+  mut mB12_rt_setup    B '{ qe_gpu_setup $PWX > qe_runtime.log 2>&1 || { cat qe_runtime.log; false; }; }' 'true' nB10
+  mut mB13_pins        B 'sha256sum -c --quiet - ) && echo "  ✓ 여덟"' 'cat > /dev/null ) && echo "  ✓ 여덟"' nB07
+  mut mB15_ld_sorted   B 'qe_gpu_setup $PWX > qe_runtime.log 2>&1 ||' 'qe_gpu_setup $PWX > qe_runtime.log 2>&1 && export LD_LIBRARY_PATH=$(printf %s "$LD_LIBRARY_PATH" | tr : "\n" | sort -u | tr "\n" :) ||' pB1
   mut mB14_rebase      B 'git fetch -q origin $B && git rebase -q FETCH_HEAD && git push origin HEAD:$B' 'git push origin HEAD:$B' pC
   mut mL01_kgy_sums    L1 '( cd $S/kgy && sha256sum -c --quiet SHA256SUMS )' 'true' nL02
   mut mL02_card_pin    L1 '  "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777  db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json" \

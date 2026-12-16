@@ -1,9 +1,9 @@
 ---
 title: Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2)
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, manifest, paste-blocks, gabia, kgy, uma, mp-snapshot]
-status: 블록 준비 · 가짜 HOME 시험 통과 · 아직 안 돌림 (계산 0 건 · 결과 전)
+status: 블록 준비 · 가짜 HOME 시험 통과 · kgy B 첫 실행이 ⑤ 에서 멈춤 (12-16 · 아무것도 안 올림) → ⑤ 고침 · 다시 돌릴 차례 (계산 0 건 · 결과 전)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -309,12 +309,12 @@ PY
 **kgy — UMA 이완 1 번 · 7 점 E(V) 는 GPU (모형 올리기 포함 수 분) · 나머지는 검사용 (판 읽기 · 해시 · pw.x 머리 읽기 · run 아님 · CPU 계산 없음 · 길어야 1,500 초 뒤 자동 종료)**.
 
 - ① GPU — 합계 8,000 MiB 초과 또는 1,024 MiB 넘는 계산 프로세스가 있으면 멈춰요 (kgy 는 공유 · 다른 사람 화면 앱 몫 ≈ 3.8 GB 는 지나가요). ⑥ 바로 앞에서 한 번 더 봐요.
-- ② worktree `~/work/wt_li2s_s0` · ③ 지문 일곱 · ④ uma env (fairchem · CUDA 보임) · `~/.cache/fairchem` 에서 원장 해시와 같은 `uma-s-1p1.pt` 확인 · 올릴 폴더가 비었나 ·
-  ⑤ QE 판 — GPU 빌드 pw.x 를 **빈 입력**으로 불러 머리 줄 `Program PWSCF v…` 만 읽어요 (런타임은 `ldd` 에서 · `OMP_NUM_THREADS=1` · 60 초) ·
+- ② worktree `~/work/wt_li2s_s0` · ③ 지문 여덟 (12-16 부터 QE 런타임 함수 `tools/lib/qe_gpu_runtime.sh` 포함) · ④ uma env (fairchem · CUDA 보임) · `~/.cache/fairchem` 에서 원장 해시와 같은 `uma-s-1p1.pt` 확인 · 올릴 폴더가 비었나 ·
+  ⑤ QE 판 — GPU 빌드 pw.x 를 **빈 입력**으로 불러 머리 줄 `Program PWSCF v…` 만 읽어요 (런타임은 공용 함수 `qe_gpu_setup` 이 `ldd` 에서 맞춰요 — 링크된 libmpi 폴더를 맨 앞에 · `OMP_NUM_THREADS=1` · 60 초) ·
   ⑥ UMA — 10-09 DFT 셀 (`db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out`) 을 `li2s_screen.uma_relax` (FrechetCellFilter · FIRE · fmax 0.05 · 1500) 로 이완 →
   그 셀을 등방으로 D11 비율 (0.94 … 1.06) 에 맞춰 7 점 단일점 → B₀ 맞춤을 미리 봐요. `HF_HUB_OFFLINE=1` 이고, fairchem 이 실제로 연 체크포인트 파일을 가로채 해시를 다시 봐요 (원장과 다르면 멈춰요) ·
   ⑦ `probe-software` (체크포인트 경로는 HOME 기준 상대 · 홈 경로를 안 남겨요) · ⑧ 저장소로 옮기고 SHA256SUMS · 커밋 → 받기 → 얹기 → 푸시.
-- 화면: ① GPU 사용량 · ④ `체크포인트 후보 N 개 · 원장 해시와 같은 것 K 개` · ⑤ `Program PWSCF v.…` 한 줄 · ⑥ `이완 수렴 · 걸음 · fmax · P · V (10-09 → UMA) · a_conv` 와 `B₀ 미리 보기` · ⑦ 판 넷.
+- 화면: ① GPU 사용량 · ④ `체크포인트 후보 N 개 · 원장 해시와 같은 것 K 개` · ⑤ `런타임 = pw.x 링크에서 … · mpirun ~/…` 와 `Program PWSCF v.…` 한 줄 · ⑥ `이완 수렴 · 걸음 · fmax · P · V (10-09 → UMA) · a_conv` 와 `B₀ 미리 보기` · ⑦ 판 넷.
 
 ```bash
 set +H; echo "kgy — UMA 이완 1 번 · 7 점 E(V) 는 GPU · 나머지는 검사용 (판 읽기 · 해시 · pw.x 머리 읽기 · run 아님 · CPU 계산 없음 · 길어야 1500 초 뒤 자동 종료)"
@@ -459,26 +459,27 @@ PY
  && echo "== ② 판 받기 — worktree $W (있으면 그 worktree 에서 받고 바꾼다)" \
  && if [ -e $W ]; then git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD; else git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --detach $W FETCH_HEAD; fi \
  && git -C $W log --oneline -1 | cut -c1-90 \
- && echo "== ③ 지문 — 도구 넷 · 카드 · 매니페스트 · 10-09 호스트 출력" \
+ && echo "== ③ 지문 — 도구 다섯 (QE 런타임 함수 포함) · 카드 · 매니페스트 · 10-09 호스트 출력" \
  && ( cd $W && printf '%s\n' \
    "9fd9ca0da6f011a03c45ade471b8fbaccab50aff11fb6a789aef73ca8010c41f  tools/doping/li2s_screen.py" \
    "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py" \
    "7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a  tools/doping/run_uma_screening.py" \
    "f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py" \
+   "de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53  tools/lib/qe_gpu_runtime.sh" \
    "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777  db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json" \
    "814bde23006bb5dd56df81a7e0a108d30bb3fffd753ef012369b1f441cf0a39b  $M" \
    "0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e  db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out" \
-   | sha256sum -c --quiet - ) && echo "  ✓ 일곱" \
+   | sha256sum -c --quiet - ) && echo "  ✓ 여덟" \
  && echo "== ④ uma env (fairchem · CUDA) · 체크포인트 = 원장 해시 · 올릴 폴더가 비었나" \
  && timeout 180 $PY -c "import torch, fairchem.core; from importlib.metadata import version as v; assert torch.cuda.is_available(), 'CUDA 가 안 보인다'; print('  fairchem-core', v('fairchem-core'), '· ase', v('ase'), '· torch', torch.__version__)" \
  && timeout 300 $PY $R/s0_kgy.py ckpt $W $CK \
  && { [ ! -e $W/$O ] || { echo "⛔ $O 가 이미 있다 — 덮어쓰지 않는다"; false; }; } \
  && echo "== ⑤ QE 판 — 검사용 (GPU 빌드 pw.x 머리만 · 빈 입력이라 계산 없음 · 60 초 뒤 자동 종료)" \
  && { [ -x $PWX ] || { echo "⛔ $PWX 가 없다"; false; }; } \
- && { L=$(ldd $PWX) || { echo "⛔ ldd 실패"; false; }; } && LM=$(echo "$L" | awk '/libmpi\.so/ {print $3; exit}') \
- && { [ -f "$LM" ] || { echo "⛔ pw.x 에 링크된 libmpi 를 ldd 에서 못 읽었다"; false; }; } \
- && MPP=$(dirname $(dirname $LM)) && LX=$(echo "$L" | awk '$3 ~ /^\// {print $3}' | xargs -r -n1 dirname | sort -u | tr '\n' ':') \
- && ( cd $R && : > empty.in && OPAL_PREFIX=$MPP PATH=$MPP/bin:$PATH LD_LIBRARY_PATH=$LX OMP_NUM_THREADS=1 timeout 60 $MPP/bin/mpirun --oversubscribe -np 1 $PWX -nk 1 -in empty.in > qe_probe.out 2>&1; grep -a -m1 "Program PWSCF v" qe_probe.out || { echo "⛔ pw.x 머리에 판 줄이 없다:"; tail -n 5 qe_probe.out; false; } ) \
+ && ( cd $R && . $W/tools/lib/qe_gpu_runtime.sh '' && { qe_gpu_setup $PWX > qe_runtime.log 2>&1 || { cat qe_runtime.log; false; }; } \
+   && echo "  런타임 = pw.x 링크에서 (qe_gpu_runtime.sh · libmpi 폴더 맨 앞) · mpirun ${QE_GPU_MPIRUN/#$HOME/\~}" \
+   && : > empty.in && { OMP_NUM_THREADS=1 timeout 60 $QE_GPU_MPIRUN --oversubscribe -np 1 $PWX -nk 1 -in empty.in > qe_probe.out 2>&1; grep -a -m1 "Program PWSCF v" qe_probe.out \
+   || { echo "⛔ pw.x 머리에 판 줄이 없다:"; tail -n 6 qe_probe.out; echo "  이 환경에서 잡히는 것 — pw.x 의 libmpi $(ldd $PWX | awk '/libmpi\.so/ {print $3}' | sed "s|^$HOME|~|") · mpirun 의 libopen-rte $(ldd $QE_GPU_MPIRUN | awk '/libopen-rte/ {print $3}' | sed "s|^$HOME|~|")"; false; }; } ) \
  && echo "== ⑥ UMA (GPU) — 10-09 DFT 셀 → 셀 + 이온 이완 → 7 점 E(V) (D11 = pm6 · 등방) · 직전에 GPU 다시" \
  && gpu_free && ( cd $HOME && HF_HUB_OFFLINE=1 timeout 900 $PY $R/s0_kgy.py uma $W $R $CK ) \
  && echo "== ⑦ 판 — probe-software (체크포인트 경로는 HOME 기준 상대)" \
@@ -493,6 +494,12 @@ PY
 - ⑥ 의 이완 판정 (fmax) 은 FrechetCellFilter 의 일반화된 힘이라 셀 쪽은 '응력 × 부피 ÷ 원자 수' 예요. 3 원자 셀이면 fmax 0.05 가 잔류 압력 ≈ 0.5 GPa 까지 지나가요 —
   카드 설정 그대로 두고, 화면 `P` 와 `uma_host_relax.json` 에 잔류 압력을 남겨요 (판단은 사용자 몫).
 - ⑥ 은 kgy 에서 UMA 를 한 프로세스로 한 번만 올려요 (≈ 1.2 GB VRAM). gabia 에서는 돌리지 않아요.
+- ⑤ 고친 이력 (12-16) — kgy 첫 실행이 ⑤ 에서 멈췄어요 (머리 줄 없음 · `timeout: the monitored command dumped core` = pw.x 가 아니라 **mpirun 자체**가 죽음 · ①–④ 통과 · 아무것도 안 올림).
+  옛 ⑤ 는 `ldd` 에 나온 폴더를 **이름순**으로만 `LD_LIBRARY_PATH` 에 넣었어요. kgy pw.x 는 `~/apps/openmpi-4.1.6` 로 빌드됐고 scalapack 만 nvhpc 의 hpcx 폴더에서 와요 (CLAUDE.md 계산 자원) —
+  그 폴더에도 자기 libmpi · libopen-rte 가 있는데 이름순으로 `~/apps/openmpi-4.1.6/lib` 보다 앞이라, 4.1.6 mpirun 이 다른 빌드의 MPI 라이브러리를 잡아 죽은 것으로 봐요
+  (추정 — kgy 의 `ldd` 전체 출력은 아직 안 봤어요 · 다시 멈추면 화면 마지막 줄이 어느 libmpi · libopen-rte 가 잡혔는지 보여 줘요).
+  고친 ⑤ 는 공용 함수 `tools/lib/qe_gpu_runtime.sh` 의 `qe_gpu_setup` 을 써요 (libmpi 폴더 맨 앞 · 원래 `LD_LIBRARY_PATH` 는 뒤에 · 빈 항목 없음 — `run_force_check_scf.sh` · DEM 03 ibb 러너와 같은 처방).
+  함수는 고치지 않았어요 (DEM 03 가 이 파일을 해시로 묶어 둬요) · 블록이 ③ 에서 그 해시를 확인해요. 같은 꼴을 다시 쓰지 않게 시험의 가짜 `ldd` 에 이름순으로 앞서는 hpcx 미끼 폴더를 넣었어요.
 
 ### 푸시만 다시 (블록은 `== 끝` 까지 갔는데 푸시가 실패했을 때)
 
@@ -603,7 +610,8 @@ echo "== L2 끝 — 커밋: 매니페스트 · (원자료는 A · B 가 이미 �
 
 - 양성: A (gabia 폴더에 넷 다 있음) · A (Cu · I 없음 → GBRV 묶음) · B · 그 뒤 L1 → L2 가 '봉인 가능' → 봉인 → 봉인 검증 통과 · 카드 해시 그대로.
 - 음성: A — 키 없음 · uma env 에 mp_api 없음 · pseudo 폴더 없음 · Zr 후보 둘 · GBRV 묶음 Li 해시 다름 · 묶음 받기 실패 · 카드 바뀜 · 올릴 폴더 있음 · MP 조회 실패 (빠진 부분계) · MP DB 판 없음 /
-  B — GPU 사용 중 · GPU 메모리 높음 · fairchem 없음 · CUDA 안 보임 · 체크포인트 해시 다름 · pw.x 없음 · ldd 에 libmpi 없음 · 카드 바뀜 · fairchem 이 다른 체크포인트를 엶 · 올릴 폴더 있음 /
+  B — GPU 사용 중 · GPU 메모리 높음 · fairchem 없음 · CUDA 안 보임 · 체크포인트 해시 다름 · pw.x 없음 · ldd 에 libmpi 없음 · 카드 바뀜 · fairchem 이 다른 체크포인트를 엶 · 올릴 폴더 있음 ·
+  양성 B 의 가짜 `ldd` 에는 이름순으로 앞서는 hpcx 미끼 폴더 (자기 libmpi · libopen-rte) 가 있고, 가짜 mpirun 은 `LD_LIBRARY_PATH` 순서로 잡힌 libopen-rte 가 자기 빌드 폴더가 아니면 kgy 처럼 죽어요 (옛 이름순 꼴은 변이로 빨강) /
   L1 — 카드 바뀜 · 원자료 지문 다름 · 이완 미수렴 · PP 하나 빠짐 (원본 매니페스트가 그대로인지도 봐요).
 - 변이 (`--mutate`): 블록의 지킴 줄을 하나씩 지우면 짝 음성 (또는 양성) 이 빨강이 되는지.
 - 숫자 (통과 · 빨강 수) 는 시험 출력이 정본이에요 — 이 노트에 박지 않아요.
@@ -612,5 +620,5 @@ echo "== L2 끝 — 커밋: 매니페스트 · (원자료는 A · B 가 이미 �
 
 - 진짜 MP 응답 (DB 판 문자열 · 문서 수 · id 옮김) · mp_api 가 실제로 `requests.Session.request` 를 지나가는지 (시험은 대역 — 0 건이면 블록이 멈추게만 해 뒀어요).
 - GBRV 묶음 주소와 묶음 안 파일 이름 (이 세션에서는 그 사이트에 못 나가요) · gabia `/data/work/pseudo` 에 Zr · Cu · I · Se 의 GBRV 꼴 파일이 있는지 (Zr 은 11-16 [혁주] 에서 쓴 `Zr_pbe_v1.uspp.F.UPF` 가 있었어요).
-- kgy 의 pw.x 경로 · `ldd` 출력 (블록은 `run_force_check_scf.sh` 와 같은 방식으로 런타임을 읽어요) · kgy fairchem 이 체크포인트를 `hf_hub_download` 로 여는지 (아니면 ⑥ 이 멈춰요 — 조용히 넘어가지 않게).
+- kgy pw.x 의 `ldd` 전체 출력 (12-16 첫 실행에서 pw.x 경로 · ①–④ 는 확인 · ⑤ 멈춘 원인은 추정 — 위 '⑤ 고친 이력') · kgy fairchem 이 체크포인트를 `hf_hub_download` 로 여는지 (아니면 ⑥ 이 멈춰요 — 조용히 넘어가지 않게).
 - 진짜 UMA 의 이완 · E(V) · B₀ — 시험의 계산기는 가짜예요.
