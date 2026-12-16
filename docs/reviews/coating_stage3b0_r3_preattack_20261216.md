@@ -131,7 +131,7 @@
 | PA-P309 | L285 | 변이 시험의 고리 자리 미정 — 관측 기록만 바꾸면 교차 검사가 TECH 를 내 FAIL 시험이 되지 않는다 · 한 걸음 NaN 시험 없음 (걸음 검사 'NaN > 한계' 는 거짓이라 `n_viol_b` 가 세지 않는다 · 합 · 교차 검사가 잡아야 한다) | "고리는 커널 합과 관측 기록에 같은 δ 가 들어가게 (투영 뒤 격자 속도에 δ 만큼) · 한 걸음 NaN → TECH 시험" |
 | PA-P310 | §8 L256–L265 | A 꼴 한정 셋이 없다: GC-1 통과 ≠ 점근 차수 증명 (s202 P_bar_W R 6.97 = 겉보기 p ≈ 4.4 · 24 → 36c 계단 뒤 평평 · d₁ 12.32 % 로 15 % 상한까지 2.7 %p) · ν 1/2 통과 ≠ ν 1/4 (s202 P_dwell) · ν 고정 사다리 칸끼리 물리 dt 다름 · 교차 검사는 커널과 같은 함수를 써 그 함수 결함을 못 잡음 | A L246 · L248 · L250 꼴로 세 줄 |
 | PA-P311 | 요청 L42 · §2 | `cd … && cd -` 는 실패하면 셸이 데이터 폴더에 남는다 · '계획 문면 = C-0 전' 주장의 시각 근거 명령 없음 · 동결 경로 확인 명령 없음 · 제한 목록에 트랙 B 경로 이름 없음 | `( cd docs/data/coating_stage3b0_c0_diag_20261215/return_412184 && sha256sum -c SHA256SUMS.txt )` · `git log --format='%h %ad %s' --date=iso -- <계획> <C-0 도구 README> <C-0 회수 README>` (A 요청 L62) · r2 `_eval_gc1_scale_invariant` + R ≥ 1.677 덧씌움 한 줄 · 열지 말 것에 `docs/data/req03_trackb_pellet_20261207/` |
-| PA-P312 | 커밋 · 요청 L3 | B 커밋의 부모 `dfb5e86e7` 은 백업 가지에 없는 쌍둥이 (트리 = `c519ab7f0` · 가지는 `c519ab7f0` → `7190a50b4` → …) — 요청 L3 '가지 …-backup 의 핀' 과 안 맞음 | 가지 끝 위로 cherry-pick 해 핀을 새로 잡고, 그 위에서 L308 (원장 · 진행 기록 대조) 을 다시 — 가지에는 12-16 09:49 KST 진행 줄 · `SELF-241` 이 있다 |
+| PA-P312 | 커밋 · 요청 L3 | B 커밋의 부모 `c519ab7f0` (메인의 같은 C-0 반입 · 작업 트리 쌍둥이 dfb5e86e) 은 백업 가지에 없는 쌍둥이 (트리 = `c519ab7f0` · 가지는 `c519ab7f0` → `7190a50b4` → …) — 요청 L3 '가지 …-backup 의 핀' 과 안 맞음 | 가지 끝 위로 cherry-pick 해 핀을 새로 잡고, 그 위에서 L308 (원장 · 진행 기록 대조) 을 다시 — 가지에는 12-16 09:49 KST 진행 줄 · `SELF-241` 이 있다 |
 | PA-P313 | Q9 L279 | C-0 는 1저자 결정으로 r2 봉인을 기다리지 않고 발사됐다 (C-0 도구 README §10 L118) — 그 선례가 안 적힘 | Q9 에 "C-0 는 봉인 면제로 발사 · r3 는 등록 런이라 봉인 뒤 (권고 그대로)" 한 줄 |
 | PA-P314 | (없음) | 위험 절이 없다 — A §9 (L257–L263) 꼴의 위험이 §5-0 · §11 에 흩어져 일부만 있음 | 한 절: P_bar_W 사다리는 s202 에서 차수 경로로만 통과 · 압착 원판 집합 전환 (s101 24c · s202 18c ν 변화) · L-A 거짓 실패 (R6 걸음마다 한 칸이면 1.8e-16 > 합계 한계) · R9 · R6 시간 |
 
@@ -195,7 +195,7 @@
 | 29 | 요청서 보장 꼴 | G1–G9 보장표 | Q1–Q10 | **B 유지** + A 의 G3 (두 걸음 값 맞바꿈 · 합 같음) · G6 (ν 고정 사다리의 물리 dt) · G7 (코드 ↔ 문면) 반례 꼴을 B 질문에 덧붙임 |
 | 30 | 요청서 재현 | 동결 `_eval_gc1_scale_invariant` 호출 | 다시 짠 gc1 heredoc | **둘 다** — B 에 동결 경로 한 줄 (PA-P311) |
 | 31 | 요청서 `cd` | 서브셸 `( … )` | `cd … && cd -` | **A 채택** (PA-P311) |
-| 32 | 바탕 커밋 | 백업 가지 위 (`7190a50b4`) | 가지 밖 쌍둥이 `dfb5e86e7` | **A 쪽 바탕 채택** (PA-P312) |
+| 32 | 바탕 커밋 | 백업 가지 위 (`7190a50b4`) | 가지 밖 쌍둥이 `c519ab7f0` | **A 쪽 바탕 채택** (PA-P312) |
 | 33 | r2 봉인 전제 | '정하지 않는 것' 에만 | Q9 발사 전제 | **B 유지** (+ PA-P313) |
 | 34 | 결과 뒤 시드 금지 | 없음 | 규칙 ① | **B 유지** (+ PA-P209) |
 
@@ -221,7 +221,7 @@ python3 -I scripts/coating_mpm_stage3b0_c0_diag.py --evaluate-only --out docs/da
 # 사전 측정 식: 1.8043518115214503 × 358.7343918286321 ms × 140,425 / 3.6e6 = 25.249 h (× 1.5 = 37.873 h)
 sha256sum scripts/coating_mpm_stage3a.py scripts/coating_mpm_stage3b.py scripts/coating_mpm_impact_pilot.py scripts/coating_mpm_stage3b_r2.py scripts/coating_mpm_stage3b0_c0_diag.py
 git log --format='%h %ad %s' --date=iso -- docs/reviews/coating_3b0r2_hold_disposition_plan_20261215.md docs/reviews/coating_stage3b0_c0_diag_20261215/README.md docs/data/coating_stage3b0_c0_diag_20261215/README.md
-git rev-parse dfb5e86e7^{tree} c519ab7f0^{tree} ; git merge-base --is-ancestor c519ab7f0 origin/claude/stoic-knuth-NObVQ-backup
+git rev-parse dfb5e86e^{tree} c519ab7f0^{tree} ; git merge-base --is-ancestor c519ab7f0 origin/claude/stoic-knuth-NObVQ-backup
 ```
 
 ## 9. 이 리뷰의 마지막 점검 (놓쳤을 수 있는 것)
