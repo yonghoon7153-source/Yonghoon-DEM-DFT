@@ -3,7 +3,7 @@ title: "대피 인계 — 2026-12-16 (friendly 세션 토큰 소진 · 서브 �
 date: 2026-12-16
 updated: 2026-12-16
 tags: [handoff, session, evacuation, branch, merge, dem, gb, theta, ibb, kgy, review, li2s, mutation]
-status: 진행
+status: 준비 끝 — 에이전트 A · B 패치 · 보고 반입 (검토 전) · 서브 세션 프롬프트 §0
 kind: project
 confidence: medium
 verificationStatus: unverified
@@ -20,11 +20,14 @@ evidenceScope: multi-source-primary
 > (사용자 2026-12-16 *"에이전트 끝나고 잘 push 한다음에 그 작업은 지금 토큰이 다 떨어져서 서브 브랜치에서 진행될 수 있게 평소처럼 프롬프트 잘해서 넘어가자"*).
 > 선례: `handoff_2026_12_09_evacuation.md` → `handoff_2026_12_15_return_to_origin.md`.
 >
-> **충돌 0 의 조건은 하나다 — 대피하는 동안 friendly 에 아무도 쓰지 않는다.** 이 카드의 커밋 ("대피 인계 카드 2026-12-16 — …") 이 friendly 세션의 마지막 커밋이다.
-> 원격 (ibb · kgy · gabia) 블록도 friendly 로 push 하지 않는다. 그러면 복귀는 `git merge --ff-only` 한 줄이다 (사용자 로컬 웹앱 메모 커밋이 끼면 ■6 의 --no-ff 갈래).
+> **충돌 0 의 조건 — 대피하는 동안 우리 (계산 쪽) 는 friendly 에 쓰지 않는다.** 이 카드의 커밋 ("대피 인계 카드 2026-12-16 — …") 이 friendly 세션의 마지막 커밋이다.
+> 원격 (ibb · kgy · gabia) 블록도 friendly 로 push 하지 않는다. friendly 가 안 움직이면 복귀는 `git merge --ff-only` 한 줄이다.
+> ⚠ **friendly 에 직접 쓰는 다른 쪽이 있다** — 발표 교정 앱 세션 (`apps/speech-coach/` 만 · 12-16 에 커밋 4 개를 올려 이 세션 push 가 한 번 거절됐다 → `06f4403f6` 로 병합) · 사용자 로컬 웹앱 메모.
+> 둘 다 우리 파일과 안 겹쳐서 ■6 의 --no-ff 갈래로 충돌 없이 합쳐진다.
 >
 > ⚠ 고친 묶음 두 갈래 (에이전트 A · B) 는 **검토 전**이다. 이 세션은 에이전트 커밋을 friendly 에 합치지 않고 **패치 파일**로만 넘긴다 (`kb/projects/handoff_2026_12_16/`) —
 > 검토 · 합침 · 시험 · 핀 다시는 서브 세션 몫이다.
+> 이 세션이 확인한 것은 두 패치가 A → B 순서로 깨끗이 붙는 것과 핀 다시 쓰기 결과뿐이다 (§1-1 ✔) — 시험 · 변이 수는 에이전트 실측이다.
 >
 > ⚠ 원격 상태 마지막 실측 = **ibb watch 12-16 22:16:15 KST** (사용자 붙여 넣음) · **kgy S0-1 12-16 19:17 KST** (148/2201 배치). 그 뒤는 사용자가 붙여 주는 출력으로만 쓴다.
 
@@ -40,9 +43,10 @@ evidenceScope: multi-source-primary
 ■ 1. 브랜치 (제일 먼저)
 - 이 세션 브랜치 = 너의 시스템 지시에 적힌 개발 브랜치 (아래 <이 세션 브랜치>).
 - git fetch origin claude/friendly-meitner-lldvar
-- git log --oneline -5 origin/claude/friendly-meitner-lldvar → 맨 위가 "대피 인계 카드 2026-12-16 — …" 커밋이어야 한다
-  (그 아래 abd866651 'kb lint: catch unmarked cascade 47 …' · dc3f2bc77 'cascade 47 memo …' · ab750911f 'DEM 03: record GL answers …' · e5128252f).
-  카드 커밋 위에 커밋이 더 있으면 누가 올렸는지 (git log --format='%h %an %ad %s') 본다 — 사용자 로컬 웹앱 메모 (`notes: …`) ·
+- git log --oneline -12 origin/claude/friendly-meitner-lldvar → "대피 인계 카드 2026-12-16 — …" 커밋이 맨 위여야 한다. 그 아래에 이 세션 커밋
+  06f4403f6 (발표 교정 앱 커밋 병합) · b0cd0479b '인계 폴더 2026-12-16: 에이전트 B 패치 …' · 31d0f364e '대피 인계 카드 2026-12-16 (초안) …' · abd866651 'kb lint: catch unmarked cascade 47 …' ·
+  dc3f2bc77 'cascade 47 memo …' · ab750911f 'DEM 03: record GL answers …' · e5128252f 와 발표 교정 앱 커밋 4 개 (849b14e74 … 2f0aaa05e) 가 날짜 순으로 섞여 보인다.
+  카드 커밋 위에 커밋이 더 있으면 누가 올렸는지 (git log --format='%h %an %ad %s') 본다 — 발표 교정 앱 ('발표 교정 앱: …' · apps/speech-coach/ 만) · 사용자 로컬 웹앱 메모 (`notes: …`) ·
   litdb 정리 세션 ('litdb: …') · 사용자 회수 커밋은 정상이다 (알리기만). 그 밖의 것이면 사용자에게 묻는다. 카드 커밋이 없으면 멈추고 말한다.
 - 이 세션 브랜치에 아직 내 커밋이 없으면 friendly 끝에서 시작한다:
     git checkout -B <이 세션 브랜치> origin/claude/friendly-meitner-lldvar
@@ -56,7 +60,7 @@ evidenceScope: multi-source-primary
 
 ■ 2. 먼저 읽을 것 (큰 파일은 grep · 부분 읽기)
 - kb/projects/handoff_2026_12_16_evacuation.md ← 이 인계 카드 (§1–§5 통째로)
-- kb/projects/handoff_2026_12_16/ 의 agentA_report.md · agentB_report.md (에이전트 최종 보고 원문)
+- kb/projects/handoff_2026_12_16/ 의 agentA_report.txt · agentB_report.txt (에이전트 최종 보고 원문 · 그 안의 로그 · worktree 경로는 대피 전 컨테이너에만 있었다 — 여기엔 없다)
 - 대조표 kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md (R1–R23 · §5 사용자 답 · §6 다음 순서)
 - DEM 03 허브 kb/projects/dem_request03_lpscl_gb_2026_12_07.md §27–§28-4
 - 결정 D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent (db/governance/decisions.json · active)
@@ -73,8 +77,9 @@ evidenceScope: multi-source-primary
   ① 에이전트 패치 둘을 이 브랜치에 얹는다 (카드 §1 ①) — 충돌 · 실패가 나면 거기서 멈추고 말한다.
   ② 검토 (카드 §1 ②) — 대조표 R 항목마다 고쳐졌는지 코드로 보고 · 에이전트 시험 · 전수 변이를 다시 돌려 보고 수와 맞춘다 (P0 · P1 이라 전수).
   ③ θ V1 핀 다시 · 블록 지문 · 402147 실물 바이트 대조 (카드 §1 ③ ④ — ④ 가 다르면 r1 을 내지 않고 묻는다).
-  ④ 커밋 · push (이 세션 브랜치) → 사용자에게 한 번에: 고친 것 · 시험 수 · 남은 것 + kgy V1 블록 (kgy GPU 가 비었을 때) + 질문 하나:
-     다시 리뷰 (GM — Codex · agy 같은 요청서 · 반박 두 곳 규칙) 를 받을지 (권고 한 줄 · 111 이 끝나기 전에 회수 블록 v2 가 준비돼야 한다는 시간 제약을 같이).
+  ④ 커밋 · push (이 세션 브랜치) → 사용자에게 한 번에: 고친 것 · 시험 수 · 남은 것 + kgy V1 블록 (kgy GPU 가 비었을 때) + 질문 (카드 §1-2 ⑦):
+     다시 리뷰 (GM — Codex · agy 같은 요청서 · 반박 두 곳 규칙) 를 받을지 (권고 한 줄 · 111 이 끝나기 전에 회수 블록 v2 가 준비돼야 한다는 시간 제약을 같이) +
+     작은 것 하나 — kgy 블록 시험의 `TUSER=kgy` 고정값 (= kgy 실제 계정 이름) 을 둘지 (권고 한 줄).
   ⑤ 사용자가 111 첫 화면을 붙여 주면 카드 §2 대로 본다.
 
 ■ 5. 머지 충돌을 안 만드는 규칙
@@ -92,7 +97,7 @@ evidenceScope: multi-source-primary
     git fetch origin claude/friendly-meitner-lldvar <이 세션 브랜치>
     git merge-tree --write-tree origin/claude/friendly-meitner-lldvar origin/<이 세션 브랜치> | tail -5   # 충돌 줄이 없어야 한다
 - friendly 가 이 카드 커밋에서 안 움직였으면: friendly 쪽에서 git merge --ff-only origin/<이 세션 브랜치> 한 줄 (충돌 0).
-- friendly 가 움직였으면 (메모 커밋 등): 이 세션 브랜치에서 먼저 git merge --no-ff origin/claude/friendly-meitner-lldvar →
+- friendly 가 움직였으면 (발표 교정 앱 커밋 · 메모 커밋 등): 이 세션 브랜치에서 먼저 git merge --no-ff origin/claude/friendly-meitner-lldvar →
   생성 파일 충돌은 도구로 다시 만들고 · litdb 표 · open_items 는 양쪽 행을 다 남기고 → lint 0 · validate ✅ · convention 0 → push →
   그 다음 friendly 쪽은 git merge --ff-only origin/<이 세션 브랜치> (friendly 에서 rebase · force 금지).
 - 로컬 웹앱 안내: 로컬 체크아웃을 대피 브랜치로 옮겼으면 git switch claude/friendly-meitner-lldvar && git pull --ff-only.
@@ -109,23 +114,66 @@ evidenceScope: multi-source-primary
 
 R21 (요청서 지문 오타 `f792222a0867ff5f`) 은 허브 §28-3 · 대조표에 정오로 적었다 · R22 는 그대로.
 
-### 1-1. 패치 · 보고 (이 세션이 에이전트 끝에 채움)
+### 1-1. 패치 · 보고 (12-16 에이전트 끝 · ✔ = 이 세션이 확인한 것)
 
-<!-- AGENT_RESULTS -->
+| 갈래 | 패치 (이 폴더) | 에이전트 커밋 (기준 `e5128252f` · 에이전트 가지는 대피 전 컨테이너에만 있었다) | 바뀐 파일 | 보고 원문 |
+|---|---|---|---|---|
+| A — 2 단계 | `gl_fix_A_stage2.patch` · 2870 줄 · sha256 `8b99ee9e3323ce60…` | `a146628c7` 회수 v2 (R1 R3 R5) · `35e8978e2` 읽기 도구 (R7 R8 R9 R10 · 변이 하네스 기준선 · 임시 폴더 격리) · `497db057b` 제출 블록 · testkit (R15 R20) · `6420eff45` 같은 값 변이 둘 바꿈 | 11 · +1355/−305 | `agentA_report.txt` |
+| B — θ V1 kgy | `gl_fix_B_theta_kgy.patch` · 2142 줄 · sha256 `1bc15efc29206f4a…` | `b6fc89dfd` (R2–R4 · R6 · R11–R14 · R16–R20 · 싼 R23) | 8 · +1041/−187 | `agentB_report.txt` |
+
+✔ 이 세션 확인 (12-16): 두 패치 주소 · 계정 grep 0 · 작성자 `Claude <noreply@anthropic.com>` · 트레일러 있음 ·
+friendly `06f4403f6` 위 임시 worktree 에서 **A → B 순서 `git am --3way` 둘 다 깨끗이 붙음** · 그 위에서 `theta_v1_kgy_pins.py --check` rc 1 (`⚠ 핀 낡음: submit, table`) →
+`--write` → `--check` rc 0 (`✓ 핀 신선 (코드 6 · 입력 19 · 체크포인트 07068e9c76702ca1…)`) · 바뀐 줄은 kgy 블록 문서의 `gb_rigid_separation.py` 두 줄뿐 (`472621e6…` → `5ca91168…`).
+시험 · 변이는 이 세션이 다시 돌리지 않았다 (§1-2 ② — 서브 세션 몫).
+
+**A 보고 요약** (수는 에이전트 실측 — 서브 세션이 다시 돌려 맞춘다)
+- 고침: R1 (P0 · 잡 폴더를 임시 스냅숏 하나로 읽고 · push 전 실물과 바이트 대조) · R3 회수 쪽 (`python3 -I` 별칭 가림 · 누출 검사 · 신원 고정) · R3 제출 쪽 = R15 (libmpi 는 파일 이름만) ·
+  R5 (남은 `wt_fetch<J>` 이면 멈춤 · push 전에는 안 지움) · R7 (PP 머리 수 = 읽은 수 = 원소 수 · 경로 = `…/<이 잡 폴더>/pseudo_local/<파일>` 만) · R8 (옛 실행기 폴더의 `.receipt` · `.postcheck` 거부) ·
+  R9 (현행 폴더의 `legacy_parent_proof.json` 거부 + 010r1 문서에 발급 절차) · R10 (LG-21/22 · LG-40..47 · RD-10..14) · R20 A-P2-4 (testkit 가짜 soname `.9999` · `ldd --inhibit-cache`). R22 판 올림 없음 · R23 은 전부 θ 파일이라 A 몫 없음.
+- 시험: 회수 v2 95/95 (12-15 블록에 45 빨강) · 제출 v2 160/160 · r1 91/91 · testkit 20/20 · parent_proofs selftest 164/164 (전 114/164) · 끝-끝 75/75 (전 도구로 72/75) ·
+  grs selftest 52/52 · 261/261 · 278/278 · 변이 하네스 selftest 44/44.
+- 변이: py 전수 2237 (손 248 · 자동 1989) → 빨강 1829 · 초록 408 · 빠짐 0 — 새 · 바뀐 코드의 변이는 전부 빨강 · 초록 408 은 전부 안 바뀐 코드
+  (그중 225 개를 고치기 전 트리에 다시 → 0/225 빨강 ⇒ 이번 묶음 전부터 있던 것) · 블록 변이: 회수 v2 84/84 · 제출 v2 111/111 · r1 61/61 · 끝-끝 M1 65/65 · M2 35/35.
+- 디스크가 찬 창 (16:54–17:25) 에 끝난 것은 다 다시 돌렸고 그 창의 결과는 안 셌다.
+- 402147: 0be078d00 실물에서 고친 도구로 다시 → **바이트 같음** (증명 `1b51c8cdcfefe4ff…` · r1 SHA256SUMS `035ad11242b22c89…` · `02_open_relax_r1.in` `0c00d1635f7e9f2e…`) · 커밋 안 함 (R9 절차: 메인 세션만 발급 · 커밋).
+- 안 한 것: 010r1 문서 47–48 줄 TODO (결정 ID — 원장에 이미 있다) · θ 핀 다시 · r1 발급 · 커밋 · 옛 초록 408.
+- 범위 밖 관찰: ① root 컨테이너에서 실행기 기반 시험은 `setpriv` 밑에서 (§1-2 ②) ② 공용 장부 `.gb_relax_ledger.json` 이 추적도 무시도 안 된다 — 재발급 한도는 R9 '한 커밋' 절차가 지킨다 ·
+  ③ R7 남은 구멍 (PP 머리 · summary 줄이 다 없는 출력은 수를 못 본다 · 도구 '못 하는 것' 에 적음) ④ 블록 오류 길은 아직 절대 경로를 찍을 수 있다 ⑤ testkit 은 진짜 `libcuda.so.1` 이 있는 호스트에서 로그인 노드를 흉내 못 낸다.
+
+**B 보고 요약**
+- 고침: R2 (V1 §4 = 실행 폴더를 임시 스냅숏 하나로 · S1 · 진행도도 스냅숏에서 · 커밋 트리와 다시 대조) · R3 V1 쪽 · R4 (`TD` · `trap … EXIT` 가 서브셸 첫 줄) ·
+  R6 (`aux_by_rel` 을 `io_read_paths` 앞에 · raw-open 제외는 `torch.load` 로 핀한 보조 파일만) · R11 (추적 창 안 보조 파일 쓰기 · 반환 때 재해시 불일치 거부 + 실행기 `--check` 에 CPU 결박 탐침 · 600 초 한도 · `v1_bind_probe_report` 판정) ·
+  R12 · R13 · R14 · R16 · R17 (GPU 조회 정수 둘 · `timeout` · `CUDA_VISIBLE_DEVICES` 지움) · R18 · R19 · R20 C-P2-3 · 싼 R23 (B-P3-1 · B-P3-2 · C-P3-2 · C-P3-3 · C-P3-4 일부).
+- 시험: kgy 블록 170/170 (고치기 전 판에 131/170) · 실행기 83/83 (옛 54/79) · relax 264/264 (fcenv 266/266) · 실제 로더 27/27 · 드라이버 380/380 · ibb 93/93 · 핀 생성기 31/31 · venv 가 PATH 앞일 때 kgy 18/18 · ibb 16/16.
+- 변이: 블록 112/112 · 실행기 75/75 · 생성기 18/18 · relax 68/68 (같은 값이라 뺀 G07 · G13) · 드라이버 196/204 (초록 8 = m67 m68 m107 m113 m114 m116–m118 · HEAD 에서도 초록 · 허브 :691 기록과 같음) · watch 39/39 · 은퇴 ibb 61/61.
+- 핀 (앞 16 자리): relax `f7b53dc6…` → `cad92356…` · 드라이버 `b7230a7b…` → `7f412246…` · 실행기 `b395fb3f…` → `5d9118a4…` · 그 밖 그대로 (checkpoint `07068e9c…`) — A 를 얹으면 grs 두 줄이 더 바뀐다 (위 ✔).
+- kgy 블록 문서: §2 둘째 줄 '검사용 · run 아님 · 600 초 뒤 자동 종료' (실행기 `BIND_T` 와 구조 검사로 묶음) · §3 R18 줄 · §4 회수 블록 새로 · §6 핀 · §7 시험 · §8 미검증 · 거짓 멈춤 · KST 흔들림 · 기록만.
+- 기록만: B-P3-3 (relax 가장자리 셋 — 다 거부로 끝남) · C-P3-4 (pins `--check` 는 표지 밖 편집을 못 잡음 · §4/§5 checkpoint 를 글자로 대조 — 실행기는 봉인 JSON 을 파싱해 rc 4).
+- 사용자 판단으로 넘긴 것: ① `TUSER=kgy` 시험 고정값 = kgy 실제 계정 이름 (허용 사례 시험에 필요 · 질문 §1-2 ⑦) ② KST 자정 흔들림 (j01 j05 j07 · 시험이 15:00 UTC 를 넘기면 빨강 · 옛 결함 · 다시 돌리면 통과) ·
+  ③ 루프백 IPv4 거짓 멈춤 (안전 쪽) ④ kgy 결박 탐침 시간 모름 (클라우드 CPU 41 초 · 한도 600 초 — 첫 kgy 실행에서 잰다).
+- 은퇴 ibb θ 문서에 옛 드라이버 핀 3 곳 · 옛 grs 핀 2 곳 — 낡음 (§1-2 ③) · `kb/index.md` 는 에이전트가 다시 만들지 않았다.
 
 ### 1-2. 서브 세션이 할 일
 
-① **얹기** — `git am --3way kb/projects/handoff_2026_12_16/gl_fix_A_stage2.patch` → `git am --3way kb/projects/handoff_2026_12_16/gl_fix_B_theta_kgy.patch`.
-  기준 `e5128252f` 뒤 friendly 가 바꾼 파일: `db/governance/decisions.json` · `kb/open_items.md` · DEM 03 허브 (§28-4 덧붙임) · 대조표 §5 · 47 메모 · `tools/kb_wiki.py` · `kb/index.md` — 패치가 이것들을 건드리면 충돌이 날 수 있다 (생성 파일은 도구로 다시).
-  `git am` 이 멈추면 `git am --abort` 하고 사용자에게 말한다 (손으로 섞지 않는다).
+① **얹기** — `git am --3way kb/projects/handoff_2026_12_16/gl_fix_A_stage2.patch` → `git am --3way kb/projects/handoff_2026_12_16/gl_fix_B_theta_kgy.patch` (A 4 커밋 → B 1 커밋).
+  ✔ 이 세션이 `06f4403f6` 위에서 같은 순서로 해 봤다 — 둘 다 깨끗이 붙었다 (두 패치는 서로 겹치는 파일이 없고 · 기준 `e5128252f` 뒤 friendly 가 바꾼 파일도 안 건드린다).
+  `git am` 이 멈추면 `git am --abort` 하고 사용자에게 말한다 (손으로 섞지 않는다). 작성자 · 트레일러는 패치 그대로 둔다.
 ② **검토** — 대조표 R 항목마다: 고친 줄 · 음성 시험 · 변이 하나 이상이 그 고침에 닿는지. 에이전트 보고의 시험 수 · 변이 수를 **직접 다시 돌려** 맞춘다 (P0 · P1 이라 전수 — CLAUDE.md 코드 규율).
   두 리뷰어 원문 (Codex · agy ⚑보조) 의 재현 명령이 고친 코드에서 이제 빨강이 아니라 통과로 바뀌는지도 본다 (`kb/reviews/codex_GL_reply_evidence_2026_12_16/`).
-③ **핀 · 지문** — A 가 `gb_rigid_separation.py` 를 바꾸므로 둘을 다 얹은 뒤 `python3 tools/wad/theta_v1_kgy_pins.py --write` → `--check` rc 0 · kgy V1 블록 문서 (`kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md`) 지문 · 시험 다시.
-  은퇴한 ibb θ 문서 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 에 옛 핀이 박혀 있으면 머리에 '은퇴 · 핀 낡음' 한 줄만 (본문 그대로).
-  2 단계 회수 v2 · 제출 v2 · 010r1 제출 문서의 블록 지문도 새 판으로.
+  ⚠ 컨테이너가 root 면 실행기 기반 시험 · 변이는 `setpriv --bounding-set -dac_override,-dac_read_search,-fowner -- …` 밑에서 돌린다 (안 그러면 root 가 읽기 전용 파일을 무시해
+  실행기 하네스가 107/312 · 변이가 다 거짓 빨강 — A 의 하네스는 이제 기준선이 초록이 아니면 rc 2 로 거부한다).
+  드라이버 변이 초록 8 (m67 m68 m107 m113 m114 m116–m118) · grs 초록 408 은 이번 묶음 전부터 있던 것이다 (보고 원문) — 새로 생긴 초록만 문제로 센다.
+③ **핀 · 지문** — A 가 `gb_rigid_separation.py` 를 바꾸므로 (`472621e6…` → `5ca91168…`) 둘을 다 얹은 뒤 `python3 tools/wad/theta_v1_kgy_pins.py --write` → `--check` rc 0
+  (✔ 이 세션 확인: 얹은 직후 `--check` rc 1 `⚠ 핀 낡음: submit, table` → `--write` → rc 0 · 바뀐 줄은 kgy V1 블록 문서 `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` 의 grs 두 줄뿐).
+  그다음 θ 시험을 다시 잰다 — B 의 수 (kgy 블록 170/170 · 실행기 83/83 …) 는 A 를 얹기 전이고 A 의 확인 (126/127 · 남은 하나 = 진짜 저장소 핀) 은 B 전이다.
+  은퇴한 ibb θ 문서 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 에 옛 핀 (드라이버 3 곳 · grs 79 · 102 줄) 이 박혀 있다 → 머리에 '은퇴 · 핀 낡음' 한 줄만 (본문 그대로).
+  010r1 제출 문서 47–48 줄 TODO — 블록 둘째 줄 주석에 결정 ID `D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent` (원장 active) 를 더하고 TODO 줄을 지운다 (하네스 검사가 `grep -qF` 라 초록 그대로일 것 — 다시 돌려 본다).
+  2 단계 회수 v2 · 제출 v2 · 010r1 제출 문서의 블록 지문도 새 판으로 (A: 블록에 박힌 도구 sha 가 없어 지문은 안 바꿨다 · 실행기 핀 a2c302fd 그대로).
 ④ **402147 실물 바이트 대조** (결정 amend2 ③ · 결과 전 규칙) — 고친 도구로 실물 회수본 (`db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147`) 의 **임시 사본**에서
   `legacy --dir` → `prepare --rerun --from <사본> --tag 02_open_relax --out <임시>/010_0.25_r1` (F 메모 §5 와 같은 길) → 증명 `legacy_parent_proof.json` sha256 `1b51c8cd…` ·
   r1 `SHA256SUMS` `035ad112…` · `02_open_relax_r1.in` `0c00d163…` 와 바이트 대조 (끝-끝 시험 ⑧ 이 같은 값을 고정한다). **다르면 r1 을 저장소에 내지 않고** 어디가 왜 다른지 적고 사용자에게 묻는다.
+  에이전트 A 가 0be078d00 실물에서 고친 도구로 이미 다시 냈다 → 바이트 같음 (보고 원문) — 이 컨테이너에서 한 번 더 한다.
+  발급 (`prepare --rerun`) 은 이 세션 한 곳에서만 · `GB_RELAX_LEDGER` 없이 (R9 절차 · 010r1 문서) · 공용 장부 `.gb_relax_ledger.json` 은 지금 추적도 무시도 안 되는 파일이라 (A 관찰) 같은 커밋에 넣을 때 `git add` 를 빠뜨리지 않는다.
   같으면 실제 r1 폴더 (`db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1`) · 증명 · `rerun_ledger.json` 을 **같은 커밋**으로 (amend2 ④) — 단 010r1 **제출**은 111 이 큐를 떠난 뒤 (amend1-order).
   01_gb_relax 는 기존 증거 수준 (MD5 대조만 · RUNTIME_SHA256 · 실행 뒤 입력/PP 대조 없음) 을 증명 · 원장 · 허브에 적는다 (amend2 ②).
 ⑤ **기록** — 허브 §28-5 · 대조표 처분 칸 · open_items ⏭ · lint 0 · validate ✅ · convention 0 → 커밋 · push.
@@ -161,7 +209,9 @@ R21 (요청서 지문 오타 `f792222a0867ff5f`) 은 허브 §28-3 · 대조표�
 - `ab750911f` GL 질문 넷 권고대로 기록 · 결정 `D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent` (active · 사용자 비준 · digest 검증 · validate ✅) · 허브 §28-4 · 대조표 §5 · open_items.
 - `dc3f2bc77` 47 메모: 문서의 옛 47 그대로 (사용자 '권고대로').
 - `abd866651` `kb_wiki.py lint` pool47 검사 (selftest 양성 · 음성 · 변이 8/8 빨강 · 일부러 깨기 셋 잡힘) · open_items T10 · T14 표지 (첫 표시가 놓친 두 줄).
-- (이 카드 커밋) 에이전트 A · B 패치 · 보고 → `kb/projects/handoff_2026_12_16/`.
+- `b0cd0479b` 인계 폴더: 에이전트 B 패치 · 보고 원문 — 첫 push 가 non-fast-forward 로 거절됐다 (발표 교정 앱 세션 커밋 4 개 · `apps/speech-coach/` 만) → 규칙대로 fetch + 병합 `06f4403f6` (rebase · force 없음).
+- 디스크가 99 % (남은 0.9 GB) 로 차서 끝난 에이전트 worktree 셋을 지웠다 (그 커밋은 friendly 에 같은 내용이 있거나 패치로 떴다 · 가지는 이 컨테이너에만) → 27 GB · 에이전트 A 는 그 창 (16:54–17:25) 에 끝난 시험 · 변이를 다 다시 돌렸다.
+- (이 카드 커밋) 에이전트 A 패치 · 보고 → `kb/projects/handoff_2026_12_16/` · §1-1 채움 · §0 ■1 · ■2 · ■4 · ■6 고침 · open_items ⏭ 대피 표시.
 
 ## 5. 서브 세션 기록 (복귀 때 이 절이 인계 목록)
 

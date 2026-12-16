@@ -1,0 +1,197 @@
+에이전트 A 최종 보고 원문 (2 단계 ibb 회수 · 제출 쪽 · 커밋 a146628c7 · 35e8978e2 · 497db057b · 6420eff45 · 2026-12-16 반입 · 고치지 않음)
+⚠ 아래 로그 경로 (/tmp/claude-0/s/…/) 와 worktree 경로는 대피 전 컨테이너에만 있었다 — 서브 세션에는 없다 (저장소에 안 넣음). 시험 · 변이 · 402147 재생성은 서브 세션이 다시 돌린다 (카드 §1-2).
+
+## DEM 03 GL fix bundle, stage-2 half: report
+
+All assigned items are fixed and committed in 4 commits on branch `worktree-agent-ae6d7fa79a3906368` (base e5128252f). Nothing is pushed and the working tree is clean.
+
+Worktree: `/home/user/Yonghoon-DEM-DFT/.claude/worktrees/agent-ae6d7fa79a3906368`
+
+| Commit | What it covers |
+|---|---|
+| a146628c7 | fetch block v2: R1, R3 fetch side, R5 |
+| 35e8978e2 | read tools: R7, R8, R9, R10, plus the mutation-harness baseline guard and temp-dir isolation |
+| 497db057b | submit blocks and testkit: R15 (= R3 submit side), R20 (A-P2-4 only) |
+| 6420eff45 | mutation harness: two equivalent GL R7 hand mutants replaced in place |
+
+Only these 11 files changed: three tools under `tools/wad/`, the testkit, four test harnesses and three docs.
+- Not changed: runner sbatch, watch script, v1 fetch doc `kb/projects/dem_req03_gbrlx010_fetch_block_2026_12_15.md`, every θ file, `li2s_screen.py`, `decisions.json`, `open_items.md`, the hub doc, the 12-15 build log and all reviews. Each was checked against the base.
+- Privacy: added lines contain no real host, IP (only the RFC 5737 192.0.2.10), account or home path, and no model identifiers.
+
+### Per R-item
+
+**R1 (P0) — fixed (a146628c7).**
+- What changed: the fetch v2 block copies the job folder once into a private temp snapshot. Sealing, receipts, PP check, redaction, BOUND and RAW all read that snapshot or its redacted copy. A final byte comparison against the live folder stops the block before push if anything changed.
+- Tests in `test_stage2_fetch_block_v2.sh`:
+  - n29: .out/.in/done.txt swapped during fetch → stops at ⑤ with "잡 폴더가 회수 중에 바뀌었다"
+  - n39, n39b: snapshot copy fails
+  - n36: a proof file planted in the job folder
+- Red before: 45 of 95 harness checks fail against the 12-15 block. Green after: 95/95, `--mutate` 84/84 red.
+
+**R3, fetch side — fixed (a146628c7).**
+- Redaction is done by a `python3 -I` helper. It replaces every home alias, longest first at path boundaries:
+  - logical HOME and the passwd home
+  - `~/work` and the job folder
+  - each link hop and the realpath
+- The leak check covers:
+  - home aliases
+  - the account name, with `_` treated as a boundary
+  - the login hostname, full and short
+  - IPv4 addresses
+  - file names as well as file contents
+  - and only exit code 0 counts as clean
+- The commit runs under `env -u GIT_AUTHOR_* -u GIT_COMMITTER_*` with an explicit identity, which is verified before push.
+- Tests: n26, n27, n31–n35, n40, n45–n48 (negatives); c13–c16 (positives).
+
+**R3, submit side = R15 — fixed (497db057b).**
+- The libmpi check line now prints only the file name (`LM=${LM##*/}`) in the 111/110 v2 blocks and the 010r1 block.
+- New tests: c28d/c28e (v2) and c27d/c27e (r1) cover a HOME ending in `/` and an intermediate link. A `disp_ok` exact-line check is added.
+- Red before, using the HEAD doc:
+  - submit v2: 38/49 on the subset (structure, c01, c28, c28b, c28c, c28d and c28e fail)
+  - r1: 28/35
+- Green after: submit v2 160/160 (was 154), `--mutate` 111/111; r1 91/91 (was 88), `--mutate` 61/61.
+
+**R5 — fixed (a146628c7).**
+- An existing `~/work/wt_fetch<J>` (a worktree, a folder or a dangling link) now stops the block at ④. Nothing is removed before a successful push.
+- Tests: n22; n30 (a leftover registered worktree containing a junk file stays intact); n44 (a dangling link).
+
+**R7 — fixed (35e8978e2).** Changes in `_pp_source_reasons` plus a new `_pp_path_label`:
+- `PseudoPot.\s*#` is read with flexible spacing.
+- The number of PP heads must equal the number of paths read.
+- For a QE output (PP heads or summary lines present), the PP count must equal the element count:
+  - The element count comes from the output's "number of atomic types" and the input's ntyp.
+  - If the two disagree, the output is rejected.
+  - If neither exists, at least one PP block is required.
+- Each path must be absolute or start with `~/`, have no empty, `.` or `..` parts, and be exactly `…/<this job folder name>/pseudo_local/<file>`. Rejected: another job's pseudo_local, `~/work/pseudo_local`, relative paths.
+- Call sites now pass the input path.
+- Tests: about 20 "GL R7" checks in `selftest_relax5`; e2e cases; fetch v2 n37, n38, n41–n43.
+- Red before: the new selftest run against the HEAD functions gives 261/278 (17 red, R7 and R8 together). Green after: 52/52, 261/261, 278/278.
+
+**R8 — fixed (35e8978e2).** A `.receipt` or `.postcheck` in a legacy-runner folder is rejected as `legacy_hand_receipt` before any `--legacy_proof` handling. This applies both in `_legacy_parent_carried` (carried parents) and in `_check_runner_status` (the folder itself). Tests: "GL R8" checks in `selftest_relax5`, including `--legacy_proof /dev/null`.
+
+**R9 — fixed (code and procedure).**
+- Code: `read_redaction` uses `CURRENT_LATER_WRITTEN` (only the rerun and stress ledgers). A `legacy_parent_proof.json` inside a current-runner folder is now rejected. Tests: RS-05, and e2e a11 (rc 2).
+- Procedure note added to the 010r1 doc:
+  - only the main session issues `prepare --rerun`, with no `GB_RELAX_LEDGER` override
+  - `010_0.25_r1`, the parent's `rerun_ledger.json` and the shared ledger go into one commit
+
+**R10 — fixed (35e8978e2).**
+- LG-21/22 reject `.batch` names and a duplicate `.extern`.
+- LG-40..47 added, including LG-42 (duplicate JobIDs) and LG-47 (done RC must be 4).
+- RD-10: `JOB=` must equal the folder name.
+- RD-11: raw == red is rejected.
+- RD-12: STEP must match the file stem.
+- RD-13: a realpath escape is rejected.
+- RD-14: zero targets returns its own rc 3. Fetch v2 accepts rc 3 only for a folder with no receipts.
+- Tests: parent_proofs selftest 164/164 (red before 114/164: all 50 new negatives fail); e2e a10 (JOB line) and a12 (rc 3). e2e is 75/75; with the HEAD parent_proofs it is 72/75.
+
+**R20 (A-P2-4 only) — fixed (497db057b).**
+- The testkit's fake libraries use sonames no host carries (`libmpi.so.9999`, `libcudart.so.9999`), and the ldd wrapper runs with `--inhibit-cache`.
+- New selftest cases s18/s19 run under a simulated host loader cache (`unshare -m` plus a bind-mounted ld.so.cache).
+- Red before under that simulation:
+  - old kit: 14/17
+  - HEAD block harnesses: false reds, submit v2 144/154 and r1 83/88
+- Green after: testkit 20/20, harnesses 160/160 and 91/91.
+- C-P2-3 (e01 venv PATH) is not touched; it was outside my assignment.
+
+**R22:** no version bump. The proof bytes are unchanged.
+
+**R23:** nothing to do. Every R23 item is in θ files (`relax_uma_d3.py`, `run_gb_theta_uma_kgy.sh`, the θ kgy doc and pins tool).
+
+### Mutation results
+
+**Full py run.** `gb_relax_mutations.py`, run under `setpriv` with `-j 3` in 4 shards. Every shard passed the unmutated baseline and no shard was cut.
+- 2237 mutants (248 hand, 1989 auto) → 1829 red (747 normal failures, 1082 crashes), 408 green, 0 missing.
+- Every mutant in new or changed code is red:
+  - auto #617–#653 (`_pp_path_label`, `_pp_source_reasons`, `_legacy_parent_carried`)
+  - the 30 GL hand mutants #218–#247
+  - the changed lines #1385 and #1391
+
+**Two equivalent mutants.** #219 and #232 came out green and are equivalent:
+- #219: outputs are read in text mode, so the `\r?` it removed is dead code.
+- #232: the rewrite `[] or findall("") or …` still evaluates to the original.
+
+Commit 6420eff45 replaces both in place, so the list length and numbering are unchanged. Both new versions are red (2/2).
+
+**Survivors.** All 408 are in unchanged code. I re-ran 225 of them against the pre-change grs tree; that tree's unmutated baseline was green (52/52, 261/261, 255/255; runner 312/312). The re-run covered:
+- all survivors of the changed function `_check_runner_status` (27)
+- all survivors of every caller of changed code: `prepare_rerun` 9, `read_relax` 104, `_read_stress` 24, `_read_cscan` 21
+- all of `_verify_legacy_proof` (7)
+- at least one survivor of every other function
+
+Result: 0/225 red on the old tree, so the survivors predate this bundle. They are neither regressions nor masked by the new checks.
+
+Known equivalents and gaps:
+- #663: equivalent by design (the O_EXCL create raises the same error).
+- #700: ledger rollback after a failed write is an untested pre-existing gap.
+- Tolerance ×10 mutants #253, #256, #380 cannot be told apart.
+- The FF P0-2/3/4 hand mutants and the `_check_runner_status` survivors were already listed as pre-existing in the 12-15 log.
+
+**Block-harness mutants:** fetch v2 84/84, submit v2 111/111, r1 61/61, e2e M1 65/65 (parent_proofs LG/RD/RS guards) and M2 35/35 (grs read-tool mutants, including R7/R8).
+
+**Disk-full window.** Everything that ended between 16:54 and 17:25 was re-run and nothing from that window is counted:
+- fetch v2 `--mutate`
+- both block harnesses and the testkit
+- e2e `--mutate`
+- the 219 shard-2 verdicts (all red again)
+
+**Baseline guard.** The harness now refuses with rc 2 if the unmutated tree is not green. As root without `setpriv`, the runner harness scores 107/312 (root ignores read-only files), which made every mutant falsely red. Harness selftest is 44/44.
+
+### sha256, old → new
+
+| File | Old | New |
+|---|---|---|
+| `tools/wad/gb_rigid_separation.py` | `472621e6d43b3abb40c98b2b527ebc08d2da93dbc2dfdcf13b692b08865015f9` | `5ca9116871a2d1241cb254e38efe697a39cfd4ac3966b269ca6d84f169accfa8` |
+| `gb_relax_parent_proofs.py` | f792222a0867ff5f | 46d9eb58d1e2a730 |
+| `gb_relax_mutations.py` | 168b20ffcd33da7b | 4f1959d3aee63a90 |
+| `stage2_submit_testkit.sh` | 4f03ec37707d580f | aab823f638d21103 |
+| e2e harness | 511306bad247c7aa | 845618e77b233ade |
+| fetch v2 harness | 282fd264ab5da60b | 79203b3f4faa552a |
+| submit v2 harness | ab41a918080b787d | f10275afd6b5e760 |
+| r1 harness | 8cab9357048e6b5b | 09af47f6e187389d |
+| fetch v2 doc | f58b848c7a95d89d | 2ab10d90a5d03f37 |
+| submit v2 doc | 5158e9dddf6208f8 | 8a1779698e198654 |
+| r1 doc | f2b33e2af78b30ac | 379184a8e94ca0ea |
+
+**Block fingerprints:** none updated. None of my blocks embeds a sha of a changed tool, and the runner pin a2c302fd is still valid.
+
+**θ docs that pin grs (θ-owned; I did not re-pin):**
+- `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` lines 108 (PIN_CODE) and 298 (table)
+- `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` lines 79 and 102 (retired blocks)
+
+Checked effect of my change on the θ tests:
+- `test_theta_v1_kgy_block.sh` fails on my branch with 42 ✗, because `theta_v1_kgy_pins.py --check` reports the submit and table pins as stale.
+- Running `--write` on an exported copy changes exactly those two grs lines. The harness against that copy passes 126/127; the one failure is the "pins fresh in the real repo" check, which the real re-pin fixes.
+- `test_theta_v1_block.sh` (ibb) still passes 92/92, because it replays the pinned grs blob.
+
+The parent_proofs old sha appears only as a typo erratum in the hub doc (line 734) and in sealed reviews.
+
+### 402147
+
+Regenerated from the real data (0be078d00) with the final tools in a standalone scratch copy. The output is byte-identical to the Codex values:
+- proof 1b51c8cdcfefe4ff…
+- r1 SHA256SUMS 035ad11242b22c89…
+- r1 input 0c00d1635f7e9f2e…
+
+It is not committed: per the R9 note, the main session issues and commits r1.
+
+### Not done
+- **Decision ID for Q4:** I did not invent one. The 010r1 doc has a TODO at lines 47–48 asking the main session to add the amendment-① decision ID to the block's line-2 comment. The block is otherwise unchanged apart from the display line, and its harness check uses `grep -qF`, so adding an ID keeps it green.
+- **θ re-pin** is left to the main session.
+- **r1 issuance and commit** are left to the main session.
+- **The 408 pre-existing mutation survivors** are not addressed.
+
+### Out-of-scope observations
+- **Root needs setpriv.** Runner-based tests must run under `setpriv --bounding-set -dac_override,-dac_read_search,-fowner` in this root container. This predates 12-15.
+- **Shared ledger untracked.** `.gb_relax_ledger.json` is neither tracked nor ignored, so the R9 one-commit procedure is what keeps the rerun limit.
+- **R7 residual hole.** An output with neither PP heads nor summary lines is not count-checked. This is documented in the tool's "못 하는 것" section.
+- **Temp leak.** Running the grs selftest directly leaks temp dirs into /tmp; the harness now isolates TMPDIR. Three `/tmp/gbrlx_mut_*` trees from 12-15 are not mine and were left in place.
+- **Block error paths** can still print absolute paths.
+- **Testkit limit.** The testkit cannot emulate a login node on a host that has a native `libcuda.so.1`.
+
+### Logs
+All logs are in `/tmp/claude-0/s/614597831876/scratchpad/`:
+- full mutation run: `mut_full_s1.log` … `mut_full_s4.log`, tally in `mut_final_tally.txt`
+- old-tree re-runs: `old_triage_a.log`, `old_triage_b.log`, `old_triage_c.log`, `old_triage_d1.log`, `old_triage_d2.log`
+- θ checks: `theta_kgy_check.log`, `theta_kgy_repinned.log`, `theta_ibb_check.log`
+- 402147 regeneration: `regen402147/`
