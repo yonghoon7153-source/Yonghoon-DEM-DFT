@@ -435,9 +435,10 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     as_of = str(meta.get("as_of_date") or "").strip()
     if not as_of or as_of == "-":
         return None
-    rel_tag = str(meta.get("release_tag") or "").strip()
-    if not rel_tag:
+    raw_rel_tag = meta.get("release_tag")
+    if not isinstance(raw_rel_tag, str) or not raw_rel_tag or raw_rel_tag != raw_rel_tag.strip():
         return None
+    rel_tag = raw_rel_tag
 
     m_tag = _REL_TAG_RE.match(rel_tag)
     if not m_tag:
@@ -547,7 +548,10 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
                 if not isinstance(meta, dict):
                     continue
                 meta_rid = _strict_pos_int(meta.get("run_id"))
-                meta_tag = str(meta.get("release_tag") or "").strip()
+                raw_meta_tag = meta.get("release_tag")
+                if not isinstance(raw_meta_tag, str) or not raw_meta_tag or raw_meta_tag != raw_meta_tag.strip():
+                    continue
+                meta_tag = raw_meta_tag
                 short_ok = (not m.group(2)) and (meta_tag == f"run{rid}" or meta_tag.startswith(f"run{rid}_"))
                 if meta_rid == rid and (meta_tag == tag or short_ok):
                     return cand
@@ -556,10 +560,12 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
         if isinstance(snap_act, dict):
             act_meta = snap_act.get("meta") or {}
             act_rid = _strict_pos_int(act_meta.get("run_id"))
-            act_tag = str(act_meta.get("release_tag") or "").strip()
-            short_ok = (not m.group(2)) and (act_tag == f"run{rid}" or act_tag.startswith(f"run{rid}_"))
-            if act_rid == rid and (act_tag == tag or short_ok):
-                return active_release_dir()
+            raw_act_tag = act_meta.get("release_tag")
+            if isinstance(raw_act_tag, str) and raw_act_tag and raw_act_tag == raw_act_tag.strip():
+                act_tag = raw_act_tag
+                short_ok = (not m.group(2)) and (act_tag == f"run{rid}" or act_tag.startswith(f"run{rid}_"))
+                if act_rid == rid and (act_tag == tag or short_ok):
+                    return active_release_dir()
         return None
     if load_snapshot_strict() is None:
         return None
@@ -573,7 +579,13 @@ def load_stocks_index_strict(release_tag: str | None = None) -> dict[str, Any] |
     if not verify_release_file_hash(rel_dir, "stocks_index.json"):
         return None
     raw = _load_json(rel_dir / "stocks_index.json", None)
-    return raw if isinstance(raw, dict) else None
+    if not isinstance(raw, dict):
+        return None
+    if "release_tag" in raw and raw["release_tag"] is not None:
+        idx_tag = raw["release_tag"]
+        if not isinstance(idx_tag, str) or not idx_tag or idx_tag != idx_tag.strip() or not _REL_TAG_RE.match(idx_tag):
+            return None
+    return raw
 
 
 def load_featured_details_strict(release_tag: str | None = None) -> dict[str, Any] | None:

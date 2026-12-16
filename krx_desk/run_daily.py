@@ -157,8 +157,13 @@ def _promote_release(
         if list_key in brief_check and not isinstance(brief_check[list_key], list):
             raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
 
-    # Codex 6.3 R6/R10/R11 P0-2/P0-A/P1-1: Strictly require meta.run_id == run_id & run<N>_... release_tag across all artifacts!
-    expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
+    # Codex 6.3 R6/R10/R11/R18 P0-2/P0-A/P1-1/P1-4: Strictly require raw non-padded release_tag (NO .strip() masking!)
+    raw_snap_tag = snap_meta.get("release_tag")
+    expected_rel_tag = ""
+    if raw_snap_tag is not None:
+        if not isinstance(raw_snap_tag, str) or not raw_snap_tag or raw_snap_tag != raw_snap_tag.strip():
+            raise RuntimeError(f"릴리스 검증 실패: snapshot.meta.release_tag 형식/공백 오류 ({raw_snap_tag!r})")
+        expected_rel_tag = raw_snap_tag
     if is_full_market_context:
         if "run_id" not in snap_meta or type(snap_meta.get("run_id")) is not int or snap_meta.get("run_id") != run_id:
             raise RuntimeError(
@@ -173,7 +178,7 @@ def _promote_release(
             )
     if expected_rel_tag:
         import re as _re_tag
-        _m_rel = _re_tag.match(r"^run([1-9]\d*)(?:_[0-9A-Za-z]+)?$", expected_rel_tag)
+        _m_rel = _re_tag.match(r"^run([1-9]\d*)(?:_[0-9A-Za-z]+)?\Z", expected_rel_tag)
         if _m_rel:
             if int(_m_rel.group(1)) != run_id:
                 raise RuntimeError(
@@ -187,10 +192,10 @@ def _promote_release(
     if not isinstance(items_list, list):
         raise RuntimeError("릴리스 검증 실패: stocks_index.json items 누락")
     if expected_rel_tag:
-        idx_rel_tag = str(stocks_check.get("release_tag") or "").strip()
-        if idx_rel_tag != expected_rel_tag:
+        raw_idx_tag = stocks_check.get("release_tag")
+        if not isinstance(raw_idx_tag, str) or raw_idx_tag != expected_rel_tag:
             raise RuntimeError(
-                f"릴리스 검증 실패: stocks_index 세대 태그 불일치/누락 (got={idx_rel_tag!r} expected={expected_rel_tag!r})"
+                f"릴리스 검증 실패: stocks_index 세대 태그 불일치/누락/공백 (got={raw_idx_tag!r} expected={expected_rel_tag!r})"
             )
     if is_full_market_context or ("count" in stocks_check):
         raw_idx_cnt = stocks_check.get("count")
@@ -225,19 +230,21 @@ def _promote_release(
             return all(_strict_json_equal(x, y) for x, y in zip(a, b))
         return a == b
 
-    # Load DB symbols metadata once when available for independent is_etf/is_etn & 61st-bar discontinuity checks
-    db_sym_meta: dict[str, tuple[str, str, int]] = {}
+    # Load DB symbols metadata once when available for independent is_etf/is_etn, official change_pct, & 61st-bar checks
+    db_sym_meta: dict[str, tuple[str, str, int, float | None]] = {}
     if is_full_market_context and db_path.exists():
         try:
             with db.get_conn(db_path) as _conn_sym:
-                for _r_sym in _conn_sym.execute("SELECT code, name, market, is_etf FROM symbols").fetchall():
+                for _r_sym in _conn_sym.execute("SELECT code, name, market, is_etf, change_pct FROM symbols").fetchall():
+                    _raw_cp = _r_sym["change_pct"]
                     db_sym_meta[str(_r_sym["code"])] = (
                         str(_r_sym["name"] or ""),
                         str(_r_sym["market"] or ""),
                         int(_r_sym["is_etf"] or 0),
+                        float(_raw_cp) if _raw_cp is not None else None,
                     )
-        except Exception:
-            db_sym_meta = {}
+        except Exception as exc:
+            raise RuntimeError(f"릴리스 검증 실패: 심볼 메타 원장 조회 오류: {exc}") from exc
 
     index_codes: set[str] = set()
     for it in items_list:
@@ -260,10 +267,10 @@ def _promote_release(
         if isinstance(f_obj, dict) and f_obj.get("code") is not None and f_obj.get("code") != f_code:
             raise RuntimeError(f"릴리스 검증 실패: featured_details 내부 코드 불일치 key={f_code!r} body={f_obj.get('code')!r}")
         if expected_rel_tag:
-            f_tag = str(f_obj.get("release_tag") or "").strip() if isinstance(f_obj, dict) else ""
-            if f_tag != expected_rel_tag:
+            raw_f_tag = f_obj.get("release_tag") if isinstance(f_obj, dict) else None
+            if not isinstance(raw_f_tag, str) or raw_f_tag != expected_rel_tag:
                 raise RuntimeError(
-                    f"릴리스 검증 실패: featured_details({f_code}) 세대 태그 불일치/누락 (got={f_tag!r} expected={expected_rel_tag!r})"
+                    f"릴리스 검증 실패: featured_details({f_code}) 세대 태그 불일치/누락/공백 (got={raw_f_tag!r} expected={expected_rel_tag!r})"
                 )
 
     # Verify ALL 64 deterministic detail shards (00..63), code-set equality, bucket placement, release_tag,
@@ -298,10 +305,10 @@ def _promote_release(
             if isinstance(detail_obj, dict) and detail_obj.get("code") is not None and detail_obj.get("code") != code:
                 raise RuntimeError(f"릴리스 검증 실패: 샤드 내부 코드 불일치 key={code!r} body={detail_obj.get('code')!r}")
             if expected_rel_tag:
-                d_tag = str(detail_obj.get("release_tag") or "").strip() if isinstance(detail_obj, dict) else ""
-                if d_tag != expected_rel_tag:
+                raw_d_tag = detail_obj.get("release_tag") if isinstance(detail_obj, dict) else None
+                if not isinstance(raw_d_tag, str) or raw_d_tag != expected_rel_tag:
                     raise RuntimeError(
-                        f"릴리스 검증 실패: 상세 샤드({bname}/{code}) 세대 태그 불일치/누락 (got={d_tag!r} expected={expected_rel_tag!r})"
+                        f"릴리스 검증 실패: 상세 샤드({bname}/{code}) 세대 태그 불일치/누락/공백 (got={raw_d_tag!r} expected={expected_rel_tag!r})"
                     )
             if isinstance(detail_obj, dict):
                 details_by_code[code] = detail_obj
@@ -350,15 +357,26 @@ def _promote_release(
                 d_chart = detail_obj.get("chart")
                 if isinstance(d_chart, list) and len(d_chart) > 0 and isinstance(d_chart[-1], dict):
                     if is_full_market_context:
-                        # Codex 6.3 R17 P1-2/P1-3: Require valid OHLCV on EVERY chart bar (blocks deleting chart[-6].c!)
+                        # Codex 6.3 R17/R18 P1-2 & P1-3: Require valid OHLCV, strict OHLC bounds (l <= o,c <= h),
+                        # and strictly ascending bar dates on EVERY chart bar!
+                        prev_bar_d = ""
                         for b_pos, bar_o in enumerate(d_chart):
                             if not isinstance(bar_o, dict):
                                 raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_type idx={b_pos})")
-                            if not isinstance(bar_o.get("d"), str) or not bar_o["d"].strip():
+                            bar_d = bar_o.get("d")
+                            if not isinstance(bar_d, str) or not bar_d or bar_d != bar_d.strip():
                                 raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_date idx={b_pos})")
+                            if prev_bar_d and bar_d <= prev_bar_d:
+                                raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_date_order idx={b_pos} {prev_bar_d}>={bar_d})")
+                            prev_bar_d = bar_d
                             for pf in ("o", "h", "l", "c"):
                                 if not _is_finite_num(bar_o.get(pf)) or float(bar_o[pf]) <= 0:
                                     raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_{pf} idx={b_pos} val={bar_o.get(pf)!r})")
+                            bo, bh, bl, bc = float(bar_o["o"]), float(bar_o["h"]), float(bar_o["l"]), float(bar_o["c"])
+                            if not (bl <= bh and bl <= bo <= bh and bl <= bc <= bh):
+                                raise RuntimeError(
+                                    f"릴리스 검증 실패: {code}(chart_ohlc_range idx={b_pos} o={bo} h={bh} l={bl} c={bc})"
+                                )
                             if not _is_finite_num(bar_o.get("v")) or float(bar_o["v"]) < 0:
                                 raise RuntimeError(f"릴리스 검증 실패: {code}(chart_bar_v idx={b_pos} val={bar_o.get('v')!r})")
                     ch_last = d_chart[-1]
@@ -383,14 +401,28 @@ def _promote_release(
                             raise RuntimeError(
                                 f"릴리스 검증 실패: {code}(chart_close_mismatch {ch_last['c']}!={detail_obj['close']})"
                             )
-                    # Codex 6.3 R17 P1-2: Verify chart[-1].chg matches detail.change_1d whenever chg exists or change_source=='official'!
+                    # Codex 6.3 R17/R18 P1-2 & P1-3: Verify chart[-1].chg AND cross-check change_1d against DB symbols.change_pct / OHLCV!
                     if is_full_market_context and (("chg" in ch_last) or detail_obj.get("change_source") == "official"):
                         if not _is_finite_num(ch_last.get("chg")) or not _strict_json_equal(ch_last.get("chg"), detail_obj.get("change_1d")):
                             raise RuntimeError(
                                 f"릴리스 검증 실패: {code}(chart_chg_mismatch ch={ch_last.get('chg')!r} d={detail_obj.get('change_1d')!r})"
                             )
-                    # Codex 6.3 R17 P1-2 & P1-3: Independently recompute ret_1w_raw (strict 1e-4 precision),
-                    # price discontinuity, 20-bar liquidity metrics, & corporate eligibility flags from chart + DB!
+                    if is_full_market_context:
+                        d_chg_src = detail_obj.get("change_source")
+                        if d_chg_src == "official" and code in db_sym_meta and db_sym_meta[code][3] is not None:
+                            exp_off_chg = round(float(db_sym_meta[code][3]), 2)
+                            if abs(exp_off_chg - float(detail_obj["change_1d"])) > 1e-6:
+                                raise RuntimeError(
+                                    f"릴리스 검증 실패: {code}(official_change_1d_mismatch db={exp_off_chg} got={detail_obj['change_1d']!r})"
+                                )
+                        elif d_chg_src == "ohlcv" and len(d_chart) >= 2 and float(d_chart[-2]["c"]) > 0:
+                            exp_ohlcv_chg = round(((float(ch_last["c"]) - float(d_chart[-2]["c"])) / float(d_chart[-2]["c"])) * 100.0, 2)
+                            if abs(exp_ohlcv_chg - float(detail_obj["change_1d"])) > 1e-6:
+                                raise RuntimeError(
+                                    f"릴리스 검증 실패: {code}(ohlcv_change_1d_mismatch exp={exp_ohlcv_chg} got={detail_obj['change_1d']!r})"
+                                )
+                    # Codex 6.3 R17/R18 P1-1, P1-2 & P1-3: Independently recompute ret_1w_raw (strict 1e-4 precision),
+                    # bidirectional price discontinuity (using trade_date!), 20-bar liquidity, & corporate eligibility!
                     if is_full_market_context:
                         if len(d_chart) < 20:
                             raise RuntimeError(f"릴리스 검증 실패: {code}(chart_len_lt_20 len={len(d_chart)})")
@@ -403,29 +435,6 @@ def _promote_release(
                                     f"릴리스 검증 실패: {code}(chart_ret_1w_mismatch exp={exp_ret_raw:.6f} got={detail_obj['ret_1w_raw']!r})"
                                 )
                             chart_ret_raw_by_code[code] = exp_ret_raw
-
-                        # Independently verify discontinuity within 60-bar chart (and 61st-bar DB boundary if claimed True)
-                        in_ch_jump = any(
-                            abs((float(d_chart[k]["c"]) - float(d_chart[k - 1]["c"])) / float(d_chart[k - 1]["c"]) * 100.0) > 35.0
-                            for k in range(1, len(d_chart))
-                        )
-                        if in_ch_jump and not detail_obj.get("has_price_discontinuity"):
-                            raise RuntimeError(f"릴리스 검증 실패: {code}(price_discontinuity_flag_false)")
-                        if detail_obj.get("has_price_discontinuity") and not in_ch_jump and db_path.exists():
-                            try:
-                                with db.get_conn(db_path) as _conn_dc:
-                                    _prev_row = _conn_dc.execute(
-                                        "SELECT close FROM daily_ohlcv WHERE code = ? AND date < ? ORDER BY date DESC LIMIT 1",
-                                        (code, str(d_chart[0]["d"])),
-                                    ).fetchone()
-                                prev_c = float(_prev_row["close"]) if (_prev_row and _prev_row["close"]) else 0.0
-                                edge_jump = prev_c > 0 and abs((float(d_chart[0]["c"]) - prev_c) / prev_c * 100.0) > 35.0
-                                if not edge_jump:
-                                    raise RuntimeError(f"릴리스 검증 실패: {code}(false_price_discontinuity_flag)")
-                            except RuntimeError:
-                                raise
-                            except Exception:
-                                pass
 
                         # Independently verify 20-bar avg_tval20, median_tval20, zero_vol_days_20d, and is_low_liquidity!
                         last20_bars = d_chart[-20:]
@@ -454,7 +463,7 @@ def _promote_release(
                         if "is_spac" in detail_obj and detail_obj["is_spac"] is not analyzer._is_spac_or_preferred(str(detail_obj.get("name") or ""), code):
                             raise RuntimeError(f"릴리스 검증 실패: {code}(is_spac_mismatch)")
                         if code in db_sym_meta:
-                            sym_nm, sym_mkt, sym_etf = db_sym_meta[code]
+                            sym_nm, sym_mkt, sym_etf, _ = db_sym_meta[code]
                             exp_etf = bool(sym_etf) or sym_mkt == "ETF"
                             exp_etn = (sym_mkt == "ETN") or ("ETN" in sym_nm.upper())
                             if "is_etf" in detail_obj and detail_obj["is_etf"] is not exp_etf:
@@ -471,8 +480,64 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
-    # Codex 6.3 R12/R13/R16/R17 P1-1/P1-2: Enforce full-market schema, strict non-bool numeric types,
-    # and deep strict equality across snapshot tabs <-> stocks_index <-> featured_details <-> details shards!
+    # Codex 6.3 R18 P1-1: Bidirectional price-discontinuity verification across ALL stocks (using single SQLite connection
+    # & exact trade_date column, ZERO silent exception swallowing!) — catches BOTH false True AND false False on 61st-bar jumps!
+    if is_full_market_context:
+        from contextlib import nullcontext as _nullctx
+        try:
+            with (db.get_conn(db_path) if db_path.exists() else _nullctx(None)) as _disc_conn:
+                for _cd_d, _d_obj in details_by_code.items():
+                    _ch = _d_obj["chart"]
+                    _in_ch_jump = any(
+                        abs((float(_ch[k]["c"]) - float(_ch[k - 1]["c"])) / float(_ch[k - 1]["c"]) * 100.0) > 35.0
+                        for k in range(1, len(_ch))
+                    )
+                    _edge_jump = False
+                    if len(_ch) == 60 and _disc_conn is not None:
+                        _prev_r = _disc_conn.execute(
+                            "SELECT close FROM daily_ohlcv WHERE code = ? AND trade_date < ? ORDER BY trade_date DESC LIMIT 1",
+                            (_cd_d, str(_ch[0]["d"])),
+                        ).fetchone()
+                        if _prev_r and _prev_r["close"] and float(_prev_r["close"]) > 0:
+                            _edge_jump = abs((float(_ch[0]["c"]) - float(_prev_r["close"])) / float(_prev_r["close"]) * 100.0) > 35.0
+                    _exp_disc = _in_ch_jump or _edge_jump
+                    if bool(_d_obj.get("has_price_discontinuity")) is not _exp_disc:
+                        if _exp_disc:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {_cd_d}(price_discontinuity_flag_false in_chart={_in_ch_jump} edge61={_edge_jump})"
+                            )
+                        raise RuntimeError(f"릴리스 검증 실패: {_cd_d}(false_price_discontinuity_flag)")
+        except RuntimeError:
+            raise
+        except Exception as exc:
+            raise RuntimeError(f"릴리스 검증 실패: 가격 단절 원장(daily_ohlcv.trade_date) 조회 오류: {exc}") from exc
+
+    # Codex 6.3 R18 P1-2: Independently recompute eligible corporate population & cross-check corp_liquid_count
+    # AND per-stock stocks_index.is_corp_eligible!
+    expected_corp_eligible_codes: set[str] | None = None
+    if is_full_market_context:
+        expected_corp_eligible_codes = set()
+        for _cd_e, _d_e in details_by_code.items():
+            if (
+                _d_e.get("is_etf")
+                or _d_e.get("is_etn")
+                or _d_e.get("is_spac")
+                or (str(_d_e.get("as_of") or "").strip() != as_of_date)
+                or _d_e.get("has_price_discontinuity")
+                or int(_d_e.get("last_vol") or 0) <= 0
+            ):
+                continue
+            _liq_e = chart_liq_by_code.get(_cd_e)
+            if _liq_e is not None and _liq_e[0] >= analyzer.MIN_AVG_TRADING_VALUE_KRW:
+                expected_corp_eligible_codes.add(_cd_e)
+        if snap_meta.get("corp_liquid_count") != len(expected_corp_eligible_codes):
+            raise RuntimeError(
+                f"릴리스 검증 실패: corp_liquid_count 독립 재계산 불일치 "
+                f"(meta={snap_meta.get('corp_liquid_count')!r} expected={len(expected_corp_eligible_codes)})"
+            )
+
+    # Codex 6.3 R12/R13/R16/R17/R18 P1-1/P1-2: Enforce full-market schema, strict non-bool numeric types,
+    # per-stock is_corp_eligible parity, and deep strict equality across snapshot tabs <-> stocks_index <-> featured <-> shards!
     for idx_it in items_list:
         cd_i = idx_it["code"]
         d_obj = details_by_code.get(cd_i)
@@ -508,6 +573,14 @@ def _promote_release(
                     f"릴리스 검증 실패: 색인↔상세 ret_1w 불일치 code={cd_i} "
                     f"(idx={idx_ret1w!r} != detail={d_obj.get('ret_1w')!r})"
                 )
+            if expected_corp_eligible_codes is not None:
+                raw_corp_elig = idx_it.get("is_corp_eligible")
+                exp_corp_elig = cd_i in expected_corp_eligible_codes
+                if type(raw_corp_elig) is not bool or raw_corp_elig is not exp_corp_elig:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 색인 is_corp_eligible 불일치/누락 code={cd_i} "
+                        f"(idx={raw_corp_elig!r} expected={exp_corp_elig!r})"
+                    )
             for flg in ("is_low_liquidity", "is_stale", "has_price_discontinuity", "is_etf", "is_etn"):
                 if flg in idx_it and flg in d_obj and not _strict_json_equal(idx_it.get(flg), d_obj.get(flg)):
                     raise RuntimeError(

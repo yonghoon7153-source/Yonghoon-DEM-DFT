@@ -133,7 +133,10 @@ def build_dist() -> Path:
             raise SystemExit("정적 빌드 실패: 활성 스냅샷 엄격 세대·메타 검증 실패")
         snap_meta = snap_strict.get("meta") or {}
         expected_run_id = snap_meta.get("run_id")
-        expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
+        raw_exp_tag = snap_meta.get("release_tag")
+        if not isinstance(raw_exp_tag, str) or not raw_exp_tag or raw_exp_tag != raw_exp_tag.strip() or not C._REL_TAG_RE.match(raw_exp_tag):
+            raise SystemExit(f"정적 빌드 실패: snapshot.meta.release_tag 형식/공백 오류 ({raw_exp_tag!r})")
+        expected_rel_tag = raw_exp_tag
         expected_analyzed = int(snap_meta.get("analyzed_count") or 0)
         if man_rid is not None and expected_run_id != man_rid:
             raise SystemExit(
@@ -188,9 +191,10 @@ def build_dist() -> Path:
         dst_details = api_dir / "details"
         dst_details.mkdir()
         stocks_payload = json.loads((api_dir / "stocks.json").read_text(encoding="utf-8"))
-        if str(stocks_payload.get("release_tag") or "").strip() != expected_rel_tag:
+        raw_st_tag = stocks_payload.get("release_tag")
+        if not isinstance(raw_st_tag, str) or raw_st_tag != expected_rel_tag:
             raise SystemExit(
-                f"정적 빌드 실패: stocks.json 세대 태그 불일치 ({stocks_payload.get('release_tag')!r} != {expected_rel_tag!r})"
+                f"정적 빌드 실패: stocks.json 세대 태그 불일치/공백 ({raw_st_tag!r} != {expected_rel_tag!r})"
             )
         stocks_items = stocks_payload.get("items")
         if not isinstance(stocks_items, list) or len(stocks_items) != expected_analyzed:
@@ -203,18 +207,18 @@ def build_dist() -> Path:
             )
         expected_codes: set[str] = set()
         for it in stocks_items:
-            cd_it = str(it.get("code", "")).strip() if isinstance(it, dict) else ""
-            if not cd_it or cd_it in expected_codes:
-                raise SystemExit(f"정적 빌드 실패: stocks.json 코드 누락/중복 ({cd_it!r})")
-            expected_codes.add(cd_it)
+            raw_cd_it = it.get("code") if isinstance(it, dict) else None
+            if not isinstance(raw_cd_it, str) or not raw_cd_it or raw_cd_it != raw_cd_it.strip() or raw_cd_it in expected_codes:
+                raise SystemExit(f"정적 빌드 실패: stocks.json 코드 누락/공백/중복 ({raw_cd_it!r})")
+            expected_codes.add(raw_cd_it)
 
         featured_payload = json.loads((api_dir / "featured_details.json").read_text(encoding="utf-8"))
         if isinstance(featured_payload, dict):
             for f_code, f_obj in featured_payload.items():
-                f_tag = str(f_obj.get("release_tag") or "").strip() if isinstance(f_obj, dict) else ""
-                if f_tag != expected_rel_tag:
+                raw_f_tag = f_obj.get("release_tag") if isinstance(f_obj, dict) else None
+                if not isinstance(raw_f_tag, str) or raw_f_tag != expected_rel_tag:
                     raise SystemExit(
-                        f"정적 빌드 실패: featured_details({f_code}) 세대 태그 불일치 ({f_tag!r} != {expected_rel_tag!r})"
+                        f"정적 빌드 실패: featured_details({f_code}) 세대 태그 불일치/공백 ({raw_f_tag!r} != {expected_rel_tag!r})"
                     )
 
         shard_codes: set[str] = set()
@@ -239,10 +243,10 @@ def build_dist() -> Path:
                     raise SystemExit(f"정적 빌드 실패: 샤드 버킷 위치 불일치 code={code_k} actual={bkey} expected={exp_bkt}")
                 if isinstance(detail_v, dict) and detail_v.get("code") and str(detail_v["code"]) != str(code_k):
                     raise SystemExit(f"정적 빌드 실패: 샤드 내부 코드 불일치 key={code_k} body={detail_v.get('code')}")
-                d_tag = str(detail_v.get("release_tag") or "").strip() if isinstance(detail_v, dict) else ""
-                if d_tag != expected_rel_tag:
+                raw_d_tag = detail_v.get("release_tag") if isinstance(detail_v, dict) else None
+                if not isinstance(raw_d_tag, str) or raw_d_tag != expected_rel_tag:
                     raise SystemExit(
-                        f"정적 빌드 실패: 상세 샤드({bname}/{code_k}) 세대 태그 불일치 ({d_tag!r} != {expected_rel_tag!r})"
+                        f"정적 빌드 실패: 상세 샤드({bname}/{code_k}) 세대 태그 불일치/공백 ({raw_d_tag!r} != {expected_rel_tag!r})"
                     )
             dup = shard_codes.intersection(sdata.keys())
             if dup:

@@ -1421,3 +1421,204 @@ def test_codex63_r17_p0_1_p0_2_p1_4_corrupt_active_backup_restore_and_lock_relea
     lk_next = db.acquire_batch_lock(lock_path=lp4)
     assert lk_next is not None
     db.release_batch_lock(lk_next)
+
+
+def test_codex63_r18_p0_1_p0_2_p0_3_p1_4_ptr_read_err_missing_reldir_multi_backup_and_padded_tags(tmp_path, monkeypatch):
+    """gpt-6.3-astra R18 P0-1, P0-2, P0-3, P1-4 종합 회귀 검증:
+    1) P0-1: current_release.json 읽기 1회 PermissionError 시 활성 릴리스 격리·스테이징 삭제 금지, 다음 복구 시 정상 수렴.
+    2) P0-2: current_release.json에서 release_dir 누락 + 67/68 손상 시 DB 활성화·격리·스테이징 삭제 전면 차단.
+    3) P0-3: 정상 백업 2개(.latest_backup_113[112], .latest_backup_112[111]) 동시 잔존 시 112 복원, 구백업·마커 정리, 77/77 HTTP 200 & freeze 성공.
+    4) P1-4: 공백 포함 release_tag 저장 산출물을 Flask 및 freeze가 엄격 차단."""
+    import hashlib
+    import json
+    import shutil
+    from pathlib import Path
+    import freeze as F
+    import content as C
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    tdb = tmp_path / "r18.db"
+    db.init_db(tdb)
+
+    def _mk_rel(rdir: Path, rid: int, tag: str, close_px: int):
+        (rdir / "details").mkdir(parents=True, exist_ok=True)
+        bkt = detail_bucket("005930")
+        snap = {
+            "meta": {
+                "run_id": rid, "release_tag": tag, "as_of_date": "2026-12-16",
+                "analyzed_count": 1, "corp_liquid_count": 1,
+                "confirmed_5_5_count": 1, "fin_and_rebound_count": 1,
+                "market_counts": {"KOSPI": 1},
+            },
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {
+                "top30": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "fin_score": 4, "rebound_score": 5}],
+                "top100": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}],
+                "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": [],
+            },
+        }
+        det = {
+            "code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16",
+            "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "last_vol": 1000,
+            "fin_score": 4, "rebound_score": 5,
+            "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}],
+        }
+        (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": 1, "items": [{"code": "005930", "as_of": "2026-12-16", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}]}),
+            encoding="utf-8",
+        )
+        (rdir / "featured_details.json").write_text(json.dumps({"005930": det}), encoding="utf-8")
+        (rdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        for bi in range(64):
+            (rdir / "details" / f"{bi:02d}.json").write_text(
+                json.dumps({"005930": det} if f"{bi:02d}" == bkt else {}),
+                encoding="utf-8",
+            )
+        return snap
+
+    # ── 1) R18 P0-1: Transient PermissionError reading current_release.json MUST NOT quarantine active release! ──
+    d1 = tmp_path / "r18_p01"
+    lat1 = d1 / "latest"
+    r112 = d1 / "releases" / "run_112_20261216_190000"
+    sn112 = _mk_rel(r112, 112, "run112_20261216190000", 72000)
+    run_daily._promote_release(r112, lat1, run_id=112, as_of_date="2026-12-16", snapshot=sn112, db_path=tdb)
+
+    r113 = d1 / "releases" / "run_113_20261216_194700"
+    sn113 = _mk_rel(r113, 113, "run113_20261216194700", 73000)
+    orig_commit = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash after ptr")))
+    try:
+        run_daily._promote_release(r113, lat1, run_id=113, as_of_date="2026-12-16", snapshot=sn113, db_path=tdb)
+        assert False
+    except RuntimeError:
+        pass
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+
+    orig_read_text = Path.read_text
+    monkeypatch.setattr(
+        Path,
+        "read_text",
+        lambda self, *a, **kw: (_ for _ in ()).throw(PermissionError("transient ptr lock")) if self.name == "current_release.json" else orig_read_text(self, *a, **kw),
+    )
+    res_err = db.reconcile_runtime_state(db_path=tdb, data_dir=d1, latest_dir=lat1, hold_lock=True)
+    monkeypatch.setattr(Path, "read_text", orig_read_text)
+    assert res_err == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
+    assert r113.is_dir(), "Active committed release MUST NOT be quarantined on transient pointer read error!"
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT run_id FROM active_releases WHERE as_of_date='2026-12-16'").fetchone()[0] == 112
+        assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 113").fetchone()[0] == 2
+        assert conn.execute("SELECT COUNT(*) FROM ranking_version_tabs WHERE run_id = 113").fetchone()[0] == 2
+
+    # Next reconcile once lock clears MUST converge cleanly to 113!
+    monkeypatch.setattr(C, "DATA_DIR", d1)
+    monkeypatch.setattr(C, "LATEST_DIR", lat1)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb)
+    monkeypatch.setattr(F, "STAGING", d1 / "dist_st")
+    monkeypatch.setattr(F, "DIST", d1 / "dist_out")
+    client = web_app.app.test_client()
+    res_ok = db.reconcile_runtime_state(db_path=tdb, data_dir=d1, latest_dir=lat1, hold_lock=True)
+    assert res_ok["reconciled_run_id"] == 113 and res_ok["markers_cleaned"] is True
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert F.build_dist().exists()
+
+    # ── 2) R18 P0-2: Missing release_dir in external pointer + 67/68 tampered shard MUST NOT activate DB! ──
+    d2 = tmp_path / "r18_p02"
+    lat2 = d2 / "latest"
+    tdb2 = tmp_path / "r18_p02.db"
+    db.init_db(tdb2)
+    r2_112 = d2 / "releases" / "run_112_20261216_190000"
+    sn2_112 = _mk_rel(r2_112, 112, "run112_20261216190000", 72000)
+    run_daily._promote_release(r2_112, lat2, run_id=112, as_of_date="2026-12-16", snapshot=sn2_112, db_path=tdb2)
+    r2_113 = d2 / "releases" / "run_113_20261216_194700"
+    sn2_113 = _mk_rel(r2_113, 113, "run113_20261216194700", 73000)
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash")))
+    try:
+        run_daily._promote_release(r2_113, lat2, run_id=113, as_of_date="2026-12-16", snapshot=sn2_113, db_path=tdb2)
+        assert False
+    except RuntimeError:
+        pass
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+    # Tamper shard 63 AND strip release_dir from current_release.json
+    (r2_113 / "details" / "63.json").write_bytes((r2_113 / "details" / "63.json").read_bytes() + b" ")
+    ptr2 = json.loads((d2 / "current_release.json").read_text(encoding="utf-8"))
+    del ptr2["release_dir"]
+    (d2 / "current_release.json").write_text(json.dumps(ptr2), encoding="utf-8")
+
+    assert db.reconcile_active_release(db_path=tdb2, data_dir=d2) is None
+    db.get_active_rankings("2026-12-16", "top30", db_path=tdb2, data_dir=d2)
+    res_p02 = db.reconcile_runtime_state(db_path=tdb2, data_dir=d2, latest_dir=lat2, hold_lock=True)
+    assert res_p02 == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
+    assert r2_113.is_dir()
+    with db.get_conn(tdb2) as conn:
+        assert conn.execute("SELECT run_id FROM active_releases WHERE as_of_date='2026-12-16'").fetchone()[0] == 112
+        assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 113").fetchone()[0] == 2
+
+    # ── 3) R18 P0-3: Multiple valid backups (.latest_backup_113[112] & .latest_backup_112[111]) MUST recover cleanly! ──
+    d3 = tmp_path / "r18_p03"
+    lat3 = d3 / "latest"
+    tdb3 = tmp_path / "r18_p03.db"
+    db.init_db(tdb3)
+    r3_111 = d3 / "releases" / "run_111_20261216_183800"
+    sn3_111 = _mk_rel(r3_111, 111, "run111_20261216183800", 71000)
+    run_daily._promote_release(r3_111, lat3, run_id=111, as_of_date="2026-12-16", snapshot=sn3_111, db_path=tdb3)
+    shutil.copytree(lat3, d3 / ".latest_backup_112")
+    r3_112 = d3 / "releases" / "run_112_20261216_190000"
+    sn3_112 = _mk_rel(r3_112, 112, "run112_20261216190000", 72000)
+    run_daily._promote_release(r3_112, lat3, run_id=112, as_of_date="2026-12-16", snapshot=sn3_112, db_path=tdb3)
+    (d3 / "current_release.json").unlink()
+    shutil.move(str(lat3), str(d3 / ".latest_backup_113"))
+    (d3 / ".release_promoting").write_text(json.dumps({"run_id": 113, "release_dir": "run_113_x"}), encoding="utf-8")
+
+    monkeypatch.setattr(C, "DATA_DIR", d3)
+    monkeypatch.setattr(C, "LATEST_DIR", lat3)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb3)
+    monkeypatch.setattr(F, "STAGING", d3 / "dist_st")
+    monkeypatch.setattr(F, "DIST", d3 / "dist_out")
+
+    res_p03 = db.reconcile_runtime_state(db_path=tdb3, data_dir=d3, latest_dir=lat3, hold_lock=True)
+    assert res_p03["mirror_repaired"] is True and res_p03["markers_cleaned"] is True
+    assert lat3.is_dir() and not (d3 / ".release_promoting").exists()
+    assert not (d3 / ".latest_backup_112").exists() and not (d3 / ".latest_backup_113").exists()
+    snap_p03 = client.get("/api/snapshot.json")
+    assert snap_p03.status_code == 200 and snap_p03.get_json()["meta"]["run_id"] == 112
+    assert F.build_dist().exists()
+
+    # ── 4) R18 P1-4: Padded release_tag in persisted snapshot.json or stocks_index.json MUST fail closed in Flask & freeze! ──
+    def _rehash_rel(rdir: Path):
+        rel = json.loads((rdir / "release.json").read_text(encoding="utf-8"))
+        for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
+            rel["checksums"][fn] = hashlib.sha256((rdir / fn).read_bytes()).hexdigest()
+        (rdir / "release.json").write_text(json.dumps(rel), encoding="utf-8")
+
+    # (a) Padded stocks_index.json release_tag -> /api/stocks.json 503 & freeze SystemExit
+    idx_p = r3_112 / "stocks_index.json"
+    orig_idx = idx_p.read_text(encoding="utf-8")
+    idx_obj = json.loads(orig_idx)
+    idx_obj["release_tag"] = " run112_20261216190000 "
+    idx_p.write_text(json.dumps(idx_obj), encoding="utf-8")
+    _rehash_rel(r3_112)
+    (d3 / "current_release.json").write_text(json.dumps({"run_id": 112, "release_dir": r3_112.name, "as_of_date": "2026-12-16", "analyzed_count": 1}), encoding="utf-8")
+    assert client.get("/api/stocks.json").status_code == 503
+    try:
+        F.build_dist()
+        assert False, "Expected SystemExit on padded stocks_index release_tag"
+    except SystemExit:
+        pass
+    idx_p.write_text(orig_idx, encoding="utf-8")
+    _rehash_rel(r3_112)
+
+    # (b) Padded snapshot.json release_tag -> /api/snapshot.json 503 & freeze SystemExit
+    sn_p = r3_112 / "snapshot.json"
+    sn_obj = json.loads(sn_p.read_text(encoding="utf-8"))
+    sn_obj["meta"]["release_tag"] = " run112_20261216190000 "
+    sn_p.write_text(json.dumps(sn_obj), encoding="utf-8")
+    _rehash_rel(r3_112)
+    assert client.get("/api/snapshot.json").status_code == 503
+    try:
+        F.build_dist()
+        assert False, "Expected SystemExit on padded snapshot release_tag"
+    except SystemExit:
+        pass
