@@ -10,9 +10,9 @@ export default function Tips({ focus }: { focus?: string }) {
       <header className="top">
         <h1>팁북</h1>
       </header>
-      <section className="card">
+      <section className="plain">
         <h2>발표 팁</h2>
-        <ul className="tips">
+        <ul className="tips grid">
           {TIPS.map((t) => (
             <li key={t.title}>
               <b>{t.title}</b>

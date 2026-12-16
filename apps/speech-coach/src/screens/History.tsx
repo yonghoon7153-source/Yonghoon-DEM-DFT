@@ -117,10 +117,10 @@ function Trend({ label, values, band }: { label: string; values: (number | null)
         {label} · 마지막 {fmt(xs[xs.length - 1][1])}
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={label}>
-        <rect x="0" y={y(band[1])} width={W} height={Math.max(2, y(band[0]) - y(band[1]))} fill="#ccfbf1" />
-        <polyline points={xs.map(([i, v]) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="#0f766e" strokeWidth="2" />
+        <rect x="0" y={y(band[1])} width={W} height={Math.max(2, y(band[0]) - y(band[1]))} className="trend-band" />
+        <polyline points={xs.map(([i, v]) => `${x(i)},${y(v)}`).join(" ")} className="trend-line" fill="none" strokeWidth="2.4" />
         {xs.map(([i, v]) => (
-          <circle key={i} cx={x(i)} cy={y(v)} r="3" fill="#0f766e" />
+          <circle key={i} cx={x(i)} cy={y(v)} r="3.4" className="trend-dot" />
         ))}
       </svg>
     </figure>

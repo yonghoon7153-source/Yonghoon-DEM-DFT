@@ -127,11 +127,21 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         <h1>연습 결과</h1>
         <span />
       </header>
-      <section className="hero">
-        <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
-        <div className="hero-talk">
-          {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={fresh ? v.audioMs : null} />}
+      <section className="stage compact" aria-label="용순이 반응">
+        <div className="stage-cast">
+          <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
+          <div className="stage-talk">
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={fresh ? v.audioMs : null} />}
+          </div>
         </div>
+        <ul className="rings" aria-label="영역별 점수">
+          {rec.axes.map((a) => (
+            <li key={a.axis}>
+              <Ring value={a.score} />
+              <span>{AXIS_LABEL[a.axis]}</span>
+            </li>
+          ))}
+        </ul>
       </section>
       {fresh && (rec.affinityGained ?? 0) > 0 && (
         <p className="gain">
@@ -308,5 +318,20 @@ function ReviewView({ r }: { r: ExpertReview }) {
       {r.could_not_check.length > 0 && <p className="muted small">확인 못 한 것: {r.could_not_check.join(" · ")}</p>}
       <p className="muted small">엔진: {r.engine}</p>
     </div>
+  );
+}
+
+/** 영역 점수 링 (총점은 내지 않는다 — 영역마다 하나) */
+function Ring({ value }: { value: number | null }) {
+  const r = 22;
+  const c = 2 * Math.PI * r;
+  const v = value ?? 0;
+  const tone = value == null ? "na" : v >= 100 ? "ok" : v >= 60 ? "mid" : "bad";
+  return (
+    <svg className={`ring ${tone}`} viewBox="0 0 56 56" width="56" height="56" role="img" aria-label={value == null ? "못 잼" : `${value}점`}>
+      <circle cx="28" cy="28" r={r} className="ring-track" />
+      <circle cx="28" cy="28" r={r} className="ring-fill" strokeDasharray={`${(c * v) / 100} ${c}`} transform="rotate(-90 28 28)" />
+      <text x="28" y="33" textAnchor="middle">{value ?? "—"}</text>
+    </svg>
   );
 }

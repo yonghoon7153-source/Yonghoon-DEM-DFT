@@ -60,27 +60,51 @@ export default function Home({ app }: { app: AppApi }) {
         </button>
       </header>
 
-      <section className="hero">
-        <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={148} reduced={reduced} />
-        <div className="hero-talk">
-          {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} />}
-          {utt && s.voiceOn && !v.speaking && (
-            <button
-              className="btn ghost small"
-              onClick={() => {
-                unlockAudio();
-                void v.play(utt.voice, utt.emotion, stage.level);
-              }}
-            >
-              {audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
-            </button>
-          )}
+      <section className="stage" aria-label="용순이">
+        <div className="stage-stats">
+          <div className="stat">
+            <span className="stat-k">사이</span>
+            <b>{stage.name}</b>
+            <div className="bar" role="progressbar" aria-label="호감도" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+              <span style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+          <div className="stat">
+            <span className="stat-k">연속</span>
+            <b>
+              {streak}
+              <small>일</small>
+            </b>
+            <span className="stat-sub">최고 {data.habit.bestStreak}일</span>
+          </div>
+          <div className="stat">
+            <span className="stat-k">오늘</span>
+            <b>{doneToday ? "완료" : `${mission.minutes}분`}</b>
+            <span className="stat-sub">{data.habit.pendingComeback ? "복귀 미션" : "미션"}</span>
+          </div>
         </div>
+        <div className="stage-cast">
+          <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={176} reduced={reduced} />
+          <div className="stage-talk">
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} />}
+            {utt && s.voiceOn && !v.speaking && (
+              <button
+                className="btn chip-btn"
+                onClick={() => {
+                  unlockAudio();
+                  void v.play(utt.voice, utt.emotion, stage.level);
+                }}
+              >
+                {audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="stage-next">{next ? `다음 단계 '${next.name}'까지 ${next.min - data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
       </section>
 
       <section className="card mission">
         <h2>{mission.title}</h2>
-        <p className="meta">{data.habit.pendingComeback ? "복귀 미션 · 2분" : `오늘의 미션 · ${mission.minutes}분`}</p>
         <p>{mission.how}</p>
         <button className="btn primary big" onClick={() => go({ name: "live", missionId: mission.id })}>
           {doneToday ? "한 번 더 하기" : "미션 시작"}
@@ -91,12 +115,7 @@ export default function Home({ app }: { app: AppApi }) {
       </section>
 
       <section className="plain">
-        <div className="row between">
-          <h2>이번 주</h2>
-          <p className="muted">
-            연속 {streak}일 · 최고 {data.habit.bestStreak}일
-          </p>
-        </div>
+        <h2>이번 주</h2>
         <ol className="week">
           {week.map((d) => (
             <li key={d} className={`${days.has(d) ? "done" : ""}${d === today ? " today" : ""}`}>
@@ -106,17 +125,6 @@ export default function Home({ app }: { app: AppApi }) {
           ))}
         </ol>
         <p className="muted small">하루 빠져도 괜찮아요. 이틀까지는 아무것도 줄지 않아요.</p>
-      </section>
-
-      <section className="plain">
-        <div className="row between">
-          <h2>용순이와의 사이</h2>
-          <p className="muted">{stage.name}</p>
-        </div>
-        <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <span style={{ width: `${pct}%` }} />
-        </div>
-        <p className="muted small">{next ? `다음 단계 '${next.name}'까지 ${next.min - data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
       </section>
     </>
   );
