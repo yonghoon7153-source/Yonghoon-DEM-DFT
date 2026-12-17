@@ -163,15 +163,16 @@ async function check(browser, mode) {
       "rehearsal-lab/v1",
       JSON.stringify({
         settings: {
-          voiceOn: true,
+          voiceOn: mode !== "silent-report",
           voiceBrowserFallback: true,
           reduceMotion: "on",
           remindOn: false,
           name: "지민",
         },
+        habit: mode === "silent-report" ? { affinity: 325, peakLevel: 4 } : undefined,
         seenEvents: mode === "event" ? { evt_pi_day: "2026-03-14" } : {},
         sessions:
-          mode === "report"
+          mode === "report" || mode === "silent-report"
             ? [
                 {
                   id: "flow",
@@ -199,6 +200,20 @@ async function check(browser, mode) {
   }, mode);
   try {
     await p.goto(site + "/");
+    if (mode === "silent-report") {
+      // 음성이 꺼진 저장 리포트는 세 줄이 한꺼번에 보인다. 첫 줄(다정함)로 돌아가면 안 된다.
+      await btn(p, "기록").tap();
+      await p.getByRole("button", { name: /속도 386/ }).tap();
+      const stage = p.locator(".stage.compact");
+      await stage.locator(".bubble").nth(2).waitFor();
+      assert.equal(await stage.locator(".bubble").count(), 3);
+      await stage.locator('.mascot-poster img[src$="_encourage.webp"]').waitFor();
+      assert.equal(await stage.locator(".mascot").getAttribute("aria-label"), "용순이, 격려");
+      assert.equal(posts.length, 0);
+      assert.deepEqual(errors, []);
+      console.log("PASS", browser.browserType().name(), "muted history keeps final expression");
+      return;
+    }
     await btn(p, "목소리 듣기").waitFor();
     assert.equal(posts.length, 0);
     const text = p.locator(".stage-talk .bubble:not(.typing)");
@@ -334,6 +349,7 @@ async function check(browser, mode) {
         "abort",
         "fallback",
         "report",
+        "silent-report",
         "event",
         "native",
       ])
