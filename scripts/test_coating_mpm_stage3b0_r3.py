@@ -3784,6 +3784,65 @@ class TestR3V21ObserverOnStep(unittest.TestCase):
                 rec = make_receipt(drv, "R7", rows=[], obs_mut=lambda o, m=mut: (lost(o), m(o)))
                 self.assertEqual(classify(drv, "R7", rec)["class"], drv.CLASS_TECH_TOOL)
 
+        # Added after the round-6 mutation check (README section 13-5): the internal-error place and the lost-row bounds.
+        # One on_step failure loses at most the row of its own step (the phase count and sum went up first), so its
+        # record explains at most one missing row in its own phase, and a phase with a kept row has a maximum position.
+        with self.subTest("an on_step internal error is recorded with its place too (TECH-tool, not resource)"):
+            obs = drv.R3Observer(spec["phases"], sigma_y=cm.SIGMA_Y)
+            obs.e_scale, obs.e_scale_status = 7.0 * cm.U_REF, "OK"
+            obs.real_calls = 6
+            wrapped = obs.wrap(lambda *a, **k: (0.0, 0.0))
+            with mock.patch.object(cm, "grid_ke", side_effect=[0.0, sp]), \
+                    mock.patch.object(drv.np, "count_nonzero", side_effect=ValueError("synthetic")):
+                wrapped(np.zeros((1, 2)), np.ones(100), np.zeros((1, 2)), 0.0, pinch[3], pinch[4], pinch[2], 600)
+            self.assertEqual((obs.memory_errors, obs.internal_errors), (0, 1))
+            self.assertEqual(obs.extra_failures, [{**entry, "type": "ValueError"}])
+
+            def internal(o):
+                lost(o, {**entry, "type": "ValueError"})
+                o["memory_errors"], o["internal_errors"] = 0, 1
+
+            self.assertEqual(classify(drv, "R7", make_receipt(drv, "R7", rows=[], obs_mut=internal))["class"], drv.CLASS_TECH_TOOL)
+
+        w = 2.0 ** -80
+
+        def lost_at(n_pos, kept_steps, lost_step, *, dropped=0, no_max=False):
+            """PINCH: n_pos positive steps counted, rows kept at kept_steps (+ `dropped` dropped at the cap), one on_step
+            MemoryError at lost_step; the phase sum and the totals count all n_pos steps."""
+            total = n_pos * w
+
+            def core_mut(c):
+                set_ledger_positive(c, blade=total)
+
+            def obs_mut(o):
+                o["positive_rows_dropped"] = dropped
+                st = o["per_phase"]["PINCH"]
+                st["n_w_blade_positive"], st["sum_w_blade_positive"] = n_pos, total
+                if no_max:
+                    st.update(max_w_blade_positive=0.0, max_at_phase_step=None, max_at_step=None)
+                o["sum_pos_blade_observed"] = total
+                o["memory_errors"] = 1
+                o["extra_call_failures"] = [{**entry, "step": lost_step, "phase_step": lost_step}]
+                o["extra_call_failures_dropped"] = 0
+
+            return make_receipt(drv, "R7", core_mut=core_mut, obs_mut=obs_mut, rows=[row("PINCH", k, k, w) for k in kept_steps])
+
+        cap = drv.POS_ROW_CAP
+        for label, kw, want in (
+                ("count 3, rows 2, one lost-row record = TECH-resource", dict(n_pos=3, kept_steps=(3, 7), lost_step=5),
+                 drv.CLASS_TECH_RESOURCE),
+                ("count 3, rows 1 (two missing), one lost-row record = TECH-tool", dict(n_pos=3, kept_steps=(3,), lost_step=5),
+                 drv.CLASS_TECH_TOOL),
+                ("count 2, rows 1, one lost-row record, no maximum position although a row was kept = TECH-tool",
+                 dict(n_pos=2, kept_steps=(3,), lost_step=5, no_max=True), drv.CLASS_TECH_TOOL),
+                ("row cap reached: kept + dropped = count - 1 with one lost-row record = TECH-resource",
+                 dict(n_pos=cap + 2, kept_steps=range(1, cap + 1), lost_step=cap + 2, dropped=1), drv.CLASS_TECH_RESOURCE),
+                ("row cap reached: kept + dropped = count - 2 with one lost-row record = TECH-tool",
+                 dict(n_pos=cap + 3, kept_steps=range(1, cap + 1), lost_step=cap + 2, dropped=1), drv.CLASS_TECH_TOOL)):
+            with self.subTest(label):
+                res = classify(drv, "R7", lost_at(**kw))
+                self.assertEqual(res["class"], want, res["tech_reasons"][:6])
+
 
 class TestR3V21RerunEnv(unittest.TestCase):
     def test_75_rerun_in_another_software_environment(self) -> None:

@@ -39,3 +39,26 @@ S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3
 - test_53 하위 "DWELL NaN inside the window + the same edit": 창 안 DWELL 기록 옆에 **유한한** 관측 `P_dwell` 을 둔 영수증은 관측기가 만들 수 없는 짝이다 (창 평균이 NaN 이 된다 — 같은 시험 위쪽 `dwell_p(3340)` 이 그것을 본다).  v2.1 은 그 짝을 기록 ↔ 영수증 모순 (TECH_TOOL) 으로 가르므로, 하위는 정직한 꼴 (코어 · 관측 `P_dwell` 이 함께 NaN · 기대 TECH_ARM 그대로) 로 바꾸고 옛 꼴은 test_72 의 TOOL 사례로 옮겼다.
 - `_v2_suite`: 재시도 허락을 묶음 첫 판의 환경 (기본 = 옛 합성 환경) 에서 묻도록 `env_record` 를 그 계산 동안만 바꿈 (v2 는 재시도 허락에서 환경을 안 봐 결과 그대로).
 - test_59 하위 "old-pin TECH_TOOL, new-pin TIME_LIMIT": 실행기 하위 프로세스가 이 인터프리터의 환경에서 재시도를 묻으므로, 디스크의 시도들을 그 환경으로 적음 (기대값 그대로 · 시도 3 허용).
+
+## 4. 보강 — 변이 6 회차가 드러낸 것 (test_74 하위 6 개 추가 · 시험 파일만 바꾼 커밋)
+
+변이 6 회차 첫 실행 (v2.1 가드마다 변이 34 개 · README §13-5) 에서 살아남은 둘 = 시험이 그 줄을 못 봄: `on_step` 의 내부 오류 (MemoryError 아닌 예외) 자리 기록 · 줄 상한에 닿은 뒤 잃은 줄의 범위 (kept + dropped ∈ [count − 잃은 수, count]).  변이를 짜다 하나 더 찾음 — 구현 커밋의 `on_step` 면제가 **그 단계의 줄 수 · 최대 위치 대조를 통째로 뺐다** (상한 아래).  등록 먼저 가르기 3 은 "원인이 낸 기록이 아닌 대조는 그대로 댄다" 이고, `on_step` 실패 한 번이 잃는 줄은 많아야 그 걸음 하나다 (단계 수 · 합이 먼저 오르고 줄 쓰기 · 최대 갱신이 뒤).  그래서 잃은 줄 기록 하나가 설명하는 것은 그 단계의 빠진 줄 하나 · 그 단계에 남은 줄이 있으면 최대 위치는 있어야 한다.
+
+명령 (리포 루트 · 구현 커밋의 도구 그대로):
+
+```bash
+S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3.TestR3V21ObserverOnStep
+```
+
+결과 (구현 커밋 도구): 1 개 돌림 · **하위 실패 2** · 0.3 s.
+
+| 하위 (test_74) | 구현 커밋 도구 | 기대 |
+|---|---|---|
+| `on_step` 내부 오류 (`ValueError`) 도 자리 기록 · 그 영수증 = TECH_TOOL | 통과 | 같음 (변이 Y16 을 잡는 하위) |
+| 단계 수 3 · 줄 2 · 잃은 줄 기록 1 = TECH_RESOURCE | 통과 | 같음 |
+| 단계 수 3 · 줄 1 (둘 빠짐) · 기록 1 | **TECH_RESOURCE (실패)** | TECH_TOOL (`ROW_COUNT`) |
+| 단계 수 2 · 줄 1 · 기록 1 · 최대 위치 없음 (남은 줄이 있는데) | **TECH_RESOURCE (실패)** | TECH_TOOL (`ROW_MAX_POSITION_MISSING`) |
+| 줄 상한 · kept + dropped = count − 1 · 기록 1 = TECH_RESOURCE | 통과 | 같음 (변이 Y20 을 잡는 하위) |
+| 줄 상한 · kept + dropped = count − 2 · 기록 1 = TECH_TOOL | 통과 | 같음 |
+
+옛 하위 넷 (자리 기록 · 그 영수증 = TECH_RESOURCE · 호출 수 하나 많음 · 기록이 DWELL 걸음을 가리킴) 은 그대로 통과.
