@@ -112,7 +112,7 @@ aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
 PIN_CODE='7a13ec5531b3e68a9b7aa4df1376764d4248169cb422d41aeb8e7a4c7177e34a  tools/wad/run_gb_theta_uma_kgy.sh
-cf8b6c302484fb631a8d8045be812a92feea44f421f46d4fcd1e912e78ff52be  tools/wad/gb_theta_uma.py
+09934787b35f50b73fcdca97db81cd2e7f0b788e8622d206e61303655a5d04f4  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
 5ca9116871a2d1241cb254e38efe697a39cfd4ac3966b269ca6d84f169accfa8  tools/wad/gb_rigid_separation.py
 93e14c8bd9a4d5c46609ff2395e218b96933cf8ee4f003f7d0ed81a7ddaa00ae  tools/wad/relax_uma_d3.py
@@ -225,9 +225,9 @@ a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2  12_d05p00.in
 aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
-DRV_SHA=cf8b6c302484fb631a8d8045be812a92feea44f421f46d4fcd1e912e78ff52be
+DRV_SHA=09934787b35f50b73fcdca97db81cd2e7f0b788e8622d206e61303655a5d04f4
 RUN_SHA=7a13ec5531b3e68a9b7aa4df1376764d4248169cb422d41aeb8e7a4c7177e34a
-CODE_SHA=05181ec89b0c700527b6193e2d15d0076a9df140c8917e68c82b6bcbce7c7078
+CODE_SHA=3f3c0051aad5e3e85ab9a37fd9344ca19937997d42a17fe3bc6bd6d4dcbd5812
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a
 # ⟪핀 끝⟫
 RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 (0 없음 · 1 남음 · 2 오류)
@@ -502,7 +502,7 @@ if bad:
 | 핀 | sha256 (앞 16) | 분류 |
 |---|---|---|
 | `tools/wad/run_gb_theta_uma_kgy.sh` | `7a13ec5531b3e68a…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
-| `tools/wad/gb_theta_uma.py` | `cf8b6c302484fb63…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
+| `tools/wad/gb_theta_uma.py` | `09934787b35f50b7…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
 | `tools/wad/gb_rigid_separation.py` | `5ca9116871a2d124…` | GK 목록 밖 (지금 저장소 값) |
 | `tools/wad/relax_uma_d3.py` | `93e14c8bd9a4d5c4…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
@@ -528,7 +528,7 @@ if bad:
 | 실행기 변이 | 103/103 빨강 (하네스 고친 뒤 전수 · m91 은 글을 고쳐 혼자 다시 — r35) | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` (제한 갈래 · 코드 사본 · 봉인 칸 · timeout -k 새 변이 포함) |
 | 생성기 변이 | 21/21 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류 · CODE_FILES · CODE_SHA 를 한 자리씩 → `--selftest` |
 | 자체 시험 | 실행기 110/110 · 생성기 35/35 · 감시 182/182 (변이 43/43 빨강) | 셋 다 음성 포함 |
-| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 이번엔 문서 한 줄만 고침) · `gb_theta_uma.py` 399/399 · 변이 m1–m143 135/143 빨강 (초록 8 = 옛 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관) · 새 m205–m213 9/9 빨강 · m144–m204 (고친 v1_run · v1_judge · 결박 길에 닿는 옛 변이) 는 도는 중 | GM P2-c · P2-d · P3 |
+| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 이번엔 문서 한 줄만 고침) · `gb_theta_uma.py` 399/399 · 변이 전수 205/213 빨강 (초록 8 = 고치기 전부터 있던 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관 · 새 m205–m213 9/9 · 옛 m188 은 고친 봉인 읽기 줄을 겨누게 글을 고쳐 다시 빨강 · 기계가 바빠 m1–m143 · m144–m204 · m205–m213 세 번에 나눠 돌림) | GM P2-c · P2-d · P3 |
 | 은퇴 ibb 시험 | `test_theta_v1_block.sh` 93/93 (핀 blob 재생 — 드라이버 · relax · gb_rigid_separation) · `test_run_gb_theta_uma_ibb.sh` 158/158 | 아래 |
 
 - 짚은 음성: 판 fairchem 2.21.1 (k15) · torch 2.8.1 (k16) · python · numpy · ase (k17–k19) · 체크포인트 sha256 (k23) · 둘 (k24) · 없음 · 크기 · 홈 밖 · 깨진 링크 (k25–k28) ·

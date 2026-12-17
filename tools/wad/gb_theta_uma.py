@@ -5795,7 +5795,7 @@ MUTANTS = (
     ('m185 FY P1-1 _paths_alias 디렉터리 심볼릭+.. 렉시컬 abspath 동일시 회귀', '    s1, s2 = os.fspath(p1), os.fspath(p2)', '    s1, s2 = os.fspath(p1), os.fspath(p2)\n    if os.path.normpath(os.path.abspath(s1)) == os.path.normpath(os.path.abspath(s2)):\n        return True'),
     ('m186 FY P1-1 _v1_judge_impl 옆 파일 inode 중복 제거를 렉시컬 경로로 회귀', '        try:\n            st_sc = os.stat(sc_)\n            sc_id = (st_sc.st_dev, st_sc.st_ino)\n        except OSError:\n            sc_id = None', '        sc_id = os.path.normpath(os.path.abspath(sc_))'),
     ('m187 FY P1-1 _expand_path_chain 상대 디렉터리 심볼릭 홉 추적 끔', '            step = _posix_entry_path(walk)', '            step = os.path.normpath(os.path.abspath(walk))'),
-    ('m188 FY P1-2 _v1_judge_impl sealed 단일 읽기 대신 재오픈 TOCTOU 회귀', '    S = json.loads(sealed_bytes.decode("utf-8"))', '    S = json.load(open(sealed, encoding="utf-8"))'),
+    ('m188 FY P1-2 _v1_judge_impl sealed 단일 읽기 대신 재오픈 TOCTOU 회귀', '        S = json.loads(sealed_bytes.decode("utf-8"), object_pairs_hook=_json_nodup)', '        S = json.load(open(sealed, encoding="utf-8"), object_pairs_hook=_json_nodup)'),
     ('m189 FY P1-2 _v1_judge_impl dft_result 단일 읽기 대신 재오픈 회귀', '    res = json.loads(dft_result_bytes.decode("utf-8"))', '    res = json.load(open(dft_result, encoding="utf-8"))'),
     ('m190 FY P1-2 _v1_judge_impl dft_csv 단일 읽기 대신 재오픈 회귀', '    rows = list(csv.DictReader(io.StringIO(dft_csv_bytes.decode("utf-8"), newline="")))', '    rows = list(csv.DictReader(open(dft_csv, encoding="utf-8")))'),
     ('m191 GL R14 v1_judge 봉인 fairchem 판 대조 끔', '        if calc_rec.get("fairchem.core") != U._UMA_PROVEN_FAIRCHEM_VERSION:', '        if False:'),
