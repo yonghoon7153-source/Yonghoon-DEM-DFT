@@ -1,6 +1,6 @@
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
@@ -80,14 +80,20 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   );
 
   const v = useVoiceLine(s);
+  const shownFor = useRef<string | null>(null);
   useEffect(() => {
     if (fresh && utt) void v.play(utt.voice, utt.emotion, stage.level); // 연습이 끝난 뒤에만 말한다
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fresh || !rec) return;
+    if (!fresh || !rec || shownFor.current === id || !events.length) return;
     const { show } = pickEvents(events, eventContext("report", { newStageReached: leveled ? stage.level : null }));
-    if (show) setTimeout(() => playEvent(show), 1200);
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!show) return;
+    const timer = window.setTimeout(() => {
+      shownFor.current = id;
+      playEvent(show, false, id);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent]);
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
   const persona = personaById(rec.personaId);

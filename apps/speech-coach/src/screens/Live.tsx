@@ -14,7 +14,7 @@ import { liveJudge } from "../lib/loop.ts";
 import { saveVideo } from "../lib/videoStore.ts";
 import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/types.ts";
 
-type Phase = "setup" | "live" | "saving";
+type Phase = "setup" | "starting" | "failed" | "live" | "saving";
 
 export default function Live({ app, missionId }: { app: AppApi; missionId?: string }) {
   const { data, update, go, today, reduced } = app;
@@ -40,7 +40,20 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const qaRanges = useRef<{ from: number; to: number }[]>([]);
   const timeline = useRef<TimelineEvent[]>([]);
   const frames = useRef<string[]>([]);
-  const wake = useRef<any>(null);
+  const wake = useRef<WakeLockSentinel | null>(null);
+
+  const releaseWake = () => {
+    const lock = wake.current;
+    wake.current = null;
+    void lock?.release().catch(() => undefined);
+  };
+
+  const discard = () => {
+    const sn = sensor.current;
+    sensor.current = null;
+    sn?.stop();
+    releaseWake();
+  };
 
   const talk = BUILTIN_TALKS.find((t) => t.id === talkId) ?? BUILTIN_TALKS[0];
   const keywords = [...talk.keywords, ...ownKw.split(/[,\n]/).map((x) => x.trim()).filter(Boolean)];
@@ -53,6 +66,11 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   useEffect(() => {
     const f = () => {
       if (document.hidden && sensor.current) {
+        if (!sensor.current.micOk) {
+          discard();
+          setPhase("setup");
+          return;
+        }
         sensor.current.pause(true);
         setPaused(true);
       }
@@ -61,39 +79,50 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
     return () => document.removeEventListener("visibilitychange", f);
   }, []);
 
-  useEffect(
-    () => () => {
-      sensor.current?.stop();
-      wake.current?.release?.();
-    },
-    [],
-  );
+  useEffect(() => discard, []);
 
-  const start = async () => {
+  const start = () => {
     stopVoice(); // 녹음 중엔 용순이 목소리 없음 (마이크 오염 방지 · 넛지는 글로만)
     localStorage.setItem("rehearsal-lab/own-kw", ownKw);
-    setPhase("live");
-    await new Promise((r) => setTimeout(r, 60)); // 비디오 요소가 그려질 때까지
+    setWarnings([]);
+    setPhase("starting");
+  };
+
+  // 비디오가 마운트된 뒤 시작한다. 한 요청의 수명은 해당 Sensor 인스턴스와 같다.
+  useEffect(() => {
+    if (phase !== "starting") return;
     const sn = new Sensor({
       video: video.current,
       useCamera: cam,
       useStt: s.useStt,
       record: s.saveVideo,
       keywords,
-      onTick: (x) => setSnap(x),
+      onTick: setSnap,
+      onWarning: (w) => setWarnings((prev) => [...prev, w]),
     });
     sensor.current = sn;
-    try {
-      setWarnings(await sn.start());
-    } catch {
-      setWarnings(["측정을 시작하지 못했어요. 페이지를 새로 고친 뒤 다시 해 주세요."]); // 앱은 멈추지 않는다
-    }
-    try {
-      wake.current = await (navigator as any).wakeLock?.request("screen");
-    } catch {
-      /* 지원 안 함 */
-    }
-  };
+    void sn.start().then(async ({ status, warnings }) => {
+      if (sensor.current !== sn || status === "cancelled") return;
+      setWarnings(warnings);
+      if (status === "failed") {
+        discard();
+        setPhase("failed");
+        return;
+      }
+      setPhase("live");
+      try {
+        const lock = await navigator.wakeLock?.request("screen");
+        if (!lock) return;
+        if (sensor.current === sn) wake.current = lock;
+        else await lock.release();
+      } catch { /* 화면 잠금은 선택 기능 */ }
+    }).catch(() => {
+      if (sensor.current !== sn) return;
+      discard();
+      setWarnings(["측정을 시작하지 못했어요. 기록은 남지 않아요."]);
+      setPhase("failed");
+    });
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 실시간 규칙 — 1초마다
   useEffect(() => {
@@ -161,16 +190,22 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   };
 
   const finish = () => {
-    if (!sensor.current) return go({ name: "home" });
+    if (phase !== "live" || !sensor.current?.micOk) {
+      discard();
+      return go({ name: "home" });
+    }
     if (question) endAnswer();
     setPhase("saving");
     if (s.sendFrames && frames.current.length < 4) {
       const f = sensor.current.grabFrame();
       if (f) frames.current.push(f);
     }
-    const summary = sensor.current.stop(qaRanges.current);
-    wake.current?.release?.();
-    const transcript = sensor.current.transcript();
+    const sn = sensor.current;
+    const summary = sn.stop(qaRanges.current);
+    sensor.current = null;
+    releaseWake();
+    if (!summary.micAvailable) return go({ name: "home" });
+    const transcript = sn.transcript();
     const id = `s${Date.now().toString(36)}`;
     const rec: SessionRecord = {
       id,
@@ -183,7 +218,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       summary,
       findings: ruleFindings(summary, qa.current),
       axes: axisScores(summary, qa.current),
-      timeline: [...timeline.current, ...sensor.current.timeline].sort((a, b) => a.t - b.t),
+      timeline: [...timeline.current, ...sn.timeline].sort((a, b) => a.t - b.t),
       transcript,
       qa: qa.current,
     };
@@ -203,7 +238,6 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       };
     });
     // 영상: 기기(IndexedDB)에만 저장 · 서버로는 기록 화면에서 '보내기' 를 눌러야 간다
-    const sn = sensor.current;
     void sn.video().then(async (blob) => {
       if (!blob) return;
       try {
@@ -275,14 +309,35 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       </>
     );
 
+  if (phase === "failed")
+    return (
+      <section className="card">
+        <h1>측정을 시작할 수 없어요</h1>
+        <p role="alert" className="warn-box">{warnings.join(" ")}</p>
+        <button className="btn primary big" onClick={start}>다시 시도</button>
+        <button className="btn ghost" onClick={finish}>기록 없이 나가기</button>
+      </section>
+    );
+
+  const hasCamera = sensor.current?.camOk ?? cam;
+  const preview = <video ref={video} className={`preview${hasCamera ? "" : " off"}`} hidden={phase === "starting"} playsInline muted aria-hidden="true" />;
+  if (phase === "starting")
+    return (
+      <div className="card">
+        {preview}
+        <p role="status">마이크를 확인하고 있어요. 아직 기록을 시작하지 않았어요.</p>
+        <button className="btn ghost" onClick={finish}>기록 없이 나가기</button>
+      </div>
+    );
+
   const t = snap?.t ?? 0;
   const mm = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const paceState = snap?.pace20s == null ? "na" : snap.pace20s > s.paceMax ? "warn" : snap.pace20s < s.paceMin ? "warn" : "ok";
 
   return (
     <div className="live">
-      <video ref={video} className={`preview${cam ? "" : " off"}`} playsInline muted aria-hidden="true" />
-      {!cam && <div className="preview off-note">카메라 꺼짐 · 목소리만 재는 중</div>}
+      {preview}
+      {!hasCamera && <div className="preview off-note">카메라 꺼짐 · 목소리만 재는 중</div>}
       <div className="live-top">
         <span className="rec" aria-label="녹음 중">
           ● {mm}

@@ -8,9 +8,12 @@ export function useVoiceLine(settings: Settings) {
   const [audioMs, setAudioMs] = useState<number | null | undefined>(null); // undefined = 받는 중 · null = 소리 없음(글만)
   const [speaking, setSpeaking] = useState(false);
   const alive = useRef(true);
-  useEffect(() => () => {
-    alive.current = false;
-    stopVoice();
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      stopVoice();
+    };
   }, []);
   const play = useCallback(
     async (text: string, emotion: string, stage: number) => {

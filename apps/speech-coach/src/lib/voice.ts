@@ -13,6 +13,7 @@ export interface VoiceOpts {
 let ctx: AudioContext | null = null;
 let unlocked = false;
 let current: { stop: () => void } | null = null;
+let pending: AbortController | null = null;
 const urlCache = new Map<string, string>(); // 같은 대사 = 같은 소리 (세션 동안) · 다리 서버는 디스크 해시 캐시
 let blockedReason: string | null = null; // 다리 서버 음성이 안 되는 이유 (한 번 실패하면 이번 세션은 대체로)
 
@@ -40,6 +41,8 @@ export function stripMarkup(t: string): string {
 }
 
 export function stopVoice(): void {
+  pending?.abort();
+  pending = null;
   current?.stop();
   current = null;
 }
@@ -55,20 +58,25 @@ export async function speak(text: string, emotion: string, stage: number, o: Voi
   if (!o.on || !unlocked) return null;
   stopVoice();
   if (!blockedReason) {
+    const request = (pending = new AbortController());
     try {
-      return await playBridge(text, emotion, stage, o, onLevel);
+      return await playBridge(text, emotion, stage, o, onLevel, request.signal);
     } catch (e) {
+      if (request.signal.aborted) return null; // 화면 이탈 후 브라우저 대체 음성도 금지
       blockedReason = (e as Error).message;
+    } finally {
+      if (pending === request) pending = null;
     }
   }
   return o.browserFallback ? playBrowser(stripMarkup(text), stage, o, onLevel) : null;
 }
 
-async function playBridge(text: string, emotion: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void): Promise<Playback> {
+async function playBridge(text: string, emotion: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void, signal: AbortSignal): Promise<Playback> {
   const key = `${emotion}|${stage}|${text}`;
   let url = urlCache.get(key);
   if (!url) {
     const r = await fetch(`${o.bridgeUrl || ""}/api/voice`, {
+      signal,
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text, emotion, stage }),
@@ -77,6 +85,7 @@ async function playBridge(text: string, emotion: string, stage: number, o: Voice
     url = URL.createObjectURL(await r.blob());
     urlCache.set(key, url);
   }
+  signal.throwIfAborted();
   const a = new Audio(url);
   a.volume = Math.max(0, Math.min(1, o.volume));
   let raf = 0;
@@ -93,9 +102,11 @@ async function playBridge(text: string, emotion: string, stage: number, o: Voice
     analyser = null;
   }
   await new Promise<void>((res, rej) => {
+    signal.addEventListener("abort", () => rej(signal.reason), { once: true });
     a.onloadedmetadata = () => res();
     a.onerror = () => rej(new Error("재생 실패"));
   });
+  signal.throwIfAborted();
   const buf = new Float32Array(512);
   const tick = () => {
     if (analyser) {
@@ -121,6 +132,7 @@ async function playBridge(text: string, emotion: string, stage: number, o: Voice
     };
   });
   await a.play();
+  signal.throwIfAborted();
   tick();
   return { durationMs: (a.duration || 2) * 1000, source: "typecast", done };
 }

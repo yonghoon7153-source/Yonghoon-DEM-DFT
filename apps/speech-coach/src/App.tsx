@@ -1,7 +1,7 @@
 import { fetchFeedback, fetchPrep } from "./lib/loopSync.ts";
 import { notify, reminderDue } from "./lib/reminder.ts";
 import { say, contextVars } from "./lib/dialogue.ts";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { load, save, type AppData } from "./lib/store.ts";
 import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, daysSinceLast } from "./lib/habit.ts";
 import { loadEvents, pickEvents, type EventScript, type EventContext } from "./lib/events.ts";
@@ -29,7 +29,7 @@ export interface AppApi {
   today: string;
   reduced: boolean;
   events: EventScript[];
-  playEvent: (e: EventScript, replay?: boolean) => void;
+  playEvent: (e: EventScript, replay?: boolean, reportId?: string) => void;
   eventContext: (point: "home" | "report", extra?: Partial<EventContext>) => EventContext;
 }
 
@@ -51,6 +51,7 @@ export default function App() {
     return { ...d, habit: applyDecay(d.habit, today) };
   });
   const [route, setRoute] = useState<Route>({ name: "home" });
+  const currentRoute = useRef(route);
   const [events, setEvents] = useState<EventScript[]>([]);
   const [playing, setPlaying] = useState<{ ev: EventScript; replay: boolean } | null>(null);
   const reduced = useReducedMotion(data.settings.reduceMotion);
@@ -100,6 +101,8 @@ export default function App() {
 
   const update = useCallback((fn: (d: AppData) => AppData) => setData((d) => fn(d)), []);
   const go = useCallback((r: Route) => {
+    currentRoute.current = r;
+    setPlaying(null);
     setRoute(r);
     window.scrollTo(0, 0);
   }, []);
@@ -125,7 +128,12 @@ export default function App() {
     [data, today],
   );
 
-  const playEvent = useCallback((ev: EventScript, replay = false) => setPlaying({ ev, replay }), []);
+  const playEvent = useCallback((ev: EventScript, replay = false, reportId?: string) => {
+    const r = currentRoute.current;
+    if (r.name === "live") return;
+    if (reportId && (r.name !== "report" || r.id !== reportId || !r.fresh)) return;
+    setPlaying((active) => active ?? { ev, replay });
+  }, []);
 
   // 홈 진입 이벤트 — 하루 한 번 · 라이브 중 절대 없음
   useEffect(() => {
@@ -133,7 +141,7 @@ export default function App() {
     const { show } = pickEvents(events, eventContext("home"));
     if (show) {
       setData((d) => ({ ...d, flags: { ...d.flags, [`homeEvent:${today}`]: true } }));
-      setPlaying({ ev: show, replay: false });
+      playEvent(show);
     }
   }, [route.name, events]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -193,7 +201,7 @@ export default function App() {
           ))}
         </nav>
       )}
-      {playing && <EventPlayer ev={playing.ev} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
+      {route.name !== "live" && playing && <EventPlayer ev={playing.ev} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
     </div>
   );
 }

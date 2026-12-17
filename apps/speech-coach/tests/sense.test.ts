@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { Sensor } from "../src/lib/sense.ts";
+
+// 합성 장치만 사용한다. 파일마다 독립된 node:test 프로세스.
+const env = globalThis as any;
+const tickers = new Set<() => void>();
+let calls = 0, stops = 0, recognitions = 0, closed = 0, recordings = 0;
+let audio: "ok" | "bad" | "suspended" = "ok";
+let resume: () => void;
+const track = { readyState: "live", enabled: true, stop() { stops++; } };
+const stream = { getTracks: () => [track], getAudioTracks: () => [track], getVideoTracks: () => [] };
+const deny = () => { throw new DOMException("denied", "NotAllowedError"); };
+
+function sensor(get?: (constraints: any) => unknown, camera = false) {
+  calls = stops = recognitions = closed = recordings = 0;
+  audio = "ok";
+  tickers.clear();
+  Object.defineProperty(navigator, "mediaDevices", {
+    configurable: true, value: get ? { getUserMedia: (c: any) => { calls++; return get(c); } } : undefined,
+  });
+  env.window = {
+    setInterval(fn: () => void) { tickers.add(fn); return fn; },
+    SpeechRecognition: class { start() { recognitions++; } stop() {} },
+  };
+  env.clearInterval = (fn: () => void) => tickers.delete(fn);
+  env.AudioContext = class {
+    state = audio === "suspended" ? "suspended" : "running";
+    resume() { return new Promise<void>((resolve) => { resume = resolve; }); }
+    createAnalyser() { return {}; }
+    createMediaStreamSource() { return { connect() { if (audio === "bad") throw Error("connect"); } }; }
+    async close() { closed++; }
+  };
+  env.MediaRecorder = class {
+    start() { recordings++; }
+    stop() { throw Error("recorder already stopped"); }
+  };
+  return new Sensor({ useCamera: camera, useStt: true, record: true, keywords: [], onTick() {} });
+}
+
+test("측정할 수 없으면 받아쓰기·녹화·타이머를 열지 않는다", async () => {
+  for (const [get, camera, requests, resources] of [
+    [undefined, false, 0, 0], [deny, false, 1, 0], [deny, true, 2, 0], [() => stream, false, 1, 1],
+    [() => ({ ...stream, getAudioTracks: () => [] }), true, 1, 1],
+  ] as const) {
+    const sn = sensor(get, camera);
+    audio = "bad";
+    assert.equal((await sn.start()).status, "failed");
+    assert.deepEqual([calls, stops, recognitions, recordings, tickers.size], [requests, resources, 0, 0, 0]);
+    assert.equal(sn.stop().micAvailable, false);
+    assert.equal(sn.stop().durationSec, 0);
+    assert.equal(await sn.video(), null);
+  }
+});
+
+test("카메라 실패 후 오디오 성공과 중복 종료, 녹화 정지 오류", async () => {
+  const sn = sensor((c) => c.video ? deny() : stream, true);
+  assert.equal((await sn.start()).status, "audioOnly");
+  assert.deepEqual([calls, recognitions, recordings, tickers.size], [2, 1, 1, 1]);
+  const summary = sn.stop();
+  assert.equal(summary.micAvailable, true);
+  assert.equal(sn.stop(), summary);
+  assert.equal(await sn.video(), null);
+  assert.deepEqual([stops, closed, tickers.size], [1, 1, 0]);
+});
+
+test("종료 뒤 도착한 미디어는 즉시 닫고 실패해도 재요청하지 않는다", async () => {
+  for (const where of ["first", "fallback", "reject"]) {
+    const deferred = Promise.withResolvers<typeof stream>();
+    const sn = sensor((c) => where === "fallback" && c.video ? deny() : deferred.promise, true);
+    const job = sn.start();
+    sn.stop();
+    if (where === "reject") deferred.reject(new Error("late"));
+    else deferred.resolve(stream);
+    assert.equal((await job).status, "cancelled");
+    assert.deepEqual([calls, stops, recognitions, recordings, tickers.size], [where === "fallback" ? 2 : 1, where === "reject" ? 0 : 1, 0, 0, 0]);
+  }
+});
+
+test("AudioContext 재개 대기 중 취소한 세션에서 측정이 부활하지 않는다", async () => {
+  const sn = sensor(() => stream);
+  audio = "suspended";
+  const job = sn.start();
+  await Promise.resolve();
+  sn.stop();
+  resume();
+  assert.equal((await job).status, "cancelled");
+  assert.deepEqual([closed, stops, recognitions, recordings, tickers.size], [1, 1, 0, 0, 0]);
+});
