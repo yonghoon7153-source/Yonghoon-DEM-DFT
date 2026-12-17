@@ -1462,6 +1462,7 @@ if [ "$MODE" = --mutate ]; then
     mut f69 FET 'git -C "$W" merge-base --is-ancestor "$SC" "$C0" ||' 'true ||'
     mut f70 FET '[ "$(git -C "$W" ls-tree -r "$1" -- "$DST" | awk '"'"'{print $1}'"'"' | LC_ALL=C sort -u)" = 100644 ] ||' 'true ||'
     mut f67 FET 'push --no-follow-tags origin' 'push origin'
+    mut f05 FET '처음부터 다시)"; false; }; }' '처음부터 다시)"; true; }; }'   # GP-B: push 가 괄호 안 ⑥ 으로 — 바깥 멈춤 처리가 종료 0 이면 멈춘 회수가 끝난 것처럼 보인다
     mut j25 JUD 'CK=$(git cat-file blob "$SC:$LEDGER" | python3 -I -c "$LG" /dev/stdin)' 'CK=$(python3 -I -c "$LG" "$LEDGER")'
     mut j11 JUD '{ [ "$CK" = "$CKH" ] ||' '{ true ||'
     mut j27b JUD 'grep -qxF "commit $SC · 드라이버 sha256 $DRS" "$D/node.txt" && ' ''
