@@ -745,3 +745,22 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - 고친 묶음은 둘로 나눠 돌린다: ㉮ 2 단계 쪽 (대조표 R1 · R3 · R5 · R7–R10 · R15 · R20 A-P2-4 · 싼 R23) · ㉯ θ V1 kgy 쪽 (R2 · R3 · R4 · R6 · R11–R14 · R16–R19 · R20 C-P2-3 · 싼 R23) —
   P0 · P1 이 들어 있어 전수 변이 시험까지 돌린다 (코드 규율). 끝나면 블록 지문 · θ V1 핀 다시 (`theta_v1_kgy_pins.py --write`) → kgy V1 블록 → 다시 리뷰 (GM) 받을지 묻는다.
 - 111 (`412183`) 은 이 고침과 무관하게 돈다 (QE pw.x · 고치는 코드를 안 씀) — 회수만 **고친 회수 블록 v2** 로 한다.
+
+### 28-5. GL 고친 묶음 반입 · 검토 · θ V1 핀 · r1 발급 (12-17 · 서브 `claude/evac-2026-12-16`)
+
+- 얹기: 에이전트 A 패치 (4 커밋 → `378d76630` · `946eb9b5f` · `7c9e5d8ca` · `3e3b46927`) → B (1 커밋 → `73932da3d`) — `git am --3way` 깨끗 · 패치 sha256 `8b99ee9e…` · `1bc15efc…` = 인계 카드.
+- 대조표 R 항목: R1–R20 다 고친 묶음에 들었다 (R5 는 블록 글 — 남은 `wt_fetch<J>` 면 멈춤 · push 성공 뒤에만 지움 · 나머지는 코드 · 시험에 GL 표지) · R21 정오 · R22 그대로 · R23 싼 것만 (θ 쪽).
+- 시험 (이 컨테이너 · 실행기 기반은 `setpriv --bounding-set -dac_override,-dac_read_search,-fowner`) — 에이전트 수와 같다:
+  grs selftest 56/56 · 263/263 · 278/278 (venv · 시스템 python 은 52 · 261 · 278 = 에이전트) · parent_proofs 164/164 · 변이 하네스 selftest 44/44 · testkit 20/20 · 회수 v2 95/95 · 제출 v2 160/160 · r1 91/91 ·
+  끝-끝 75/75 · 실행기 312/312 · 감시 229/229 · relax_uma_d3 264/264 · θ 드라이버 380/380 · kgy 실행기 83/83 · 핀 생성기 31/31 · θ 감시 173/173 · **kgy V1 블록 170/170** · 은퇴 ibb 93/93 · ibb θ 실행기 158/158.
+- 환경 차이 셋 (회귀 아님): ① grs 사례 수는 numpy · ase 가 있으면 늘어난다 ② testkit s14 는 root 의 DAC 우회를 보여 주는 음성이라 setpriv 밑에서는 빨강 (19/20) — 그냥 root 로 20/20 ·
+  ③ 끝-끝 ⑧ 의 판독 기록 (`gbrlx010_402147_read_2026_12_15`) 바이트 대조는 python ≥ 3.12 에서만 같다 — 3.12 부터 float `sum()` 이 보정 합이라 3.11 에서는 `rmsd_A` 끝자리가 1 ulp 다르다 (74/75 · 3.12 로 75/75).
+  ⇒ `read --relax` JSON 의 끝자리는 python 판에 따라 갈린다 (기록만 — `math.fsum` 으로 판 무관하게 할지는 다음 리뷰 때).
+- 핀: `theta_v1_kgy_pins.py --check` rc 1 (`submit, table`) → `--write` → rc 0 · grs `472621e6…` → `5ca91168…` (kgy 블록 문서 두 줄) · 은퇴 ibb θ 문서 머리에 '은퇴 · 핀 낡음' 한 줄.
+- 대피 동안 원격 블록의 가지 = `claude/evac-2026-12-16` (회수 v2 · 제출 v2 · 010r1 · θ V1 kgy · Li₂S S0 · 시험 같이) — 복귀 뒤 friendly 로 되돌린다.
+- **402147 바이트 대조 (amend2 ③) — 같음** → 임시 사본에서 `legacy --dir` → `prepare --rerun` 이 증명 `1b51c8cd…` · r1 `SHA256SUMS` `035ad112…` · `02_open_relax_r1.in` `0c00d163…` · `manifest.json` `fa1ce5d2…` · `R0.txt` `eefd53e5…` (12-15 미리 낸 값 · Codex 재현값) →
+  저장소에서 실제 발급 (`GB_RELAX_LEDGER` 없이 · 이 세션 한 곳) · 임시와 바이트 같음 → **한 커밋 `951ee1440`** (r1 폴더 · 증명 · 부모 `rerun_ledger.json` · 공용 장부 `.gb_relax_ledger.json` — R9 · amend2 ④).
+- 01_gb_relax 증거 수준 (amend2 ②): 옛 실행기 — 입력 · PP 를 MD5 로만 대조 · RUNTIME_SHA256 · 실행 뒤 입력/PP 대조 없음 (지금 실행기 사후 검사보다 약함 · 증명 `cannot_prove` 다섯 줄이 같은 뜻).
+- 010r1 블록: `EXP_SUMS` 채움 (`035ad112…`) · 둘째 줄 주석에 amend2 결정 ID · TODO 지움 — **제출은 111 이 큐를 떠난 뒤** (amend1-order) · 그다음 110.
+- 다시 못 돈 것: relax_uma_d3 변이 68 (에이전트 B 의 임시 하네스 · 저장소 밖) · fcenv 266 · 실제 로더 27 (fairchem 2.21.0 CPU env 가 여기 없음).
+- 전수 변이 (P0 · P1 · 코드 규율) — 도는 중 · 결과는 이 절에 덧붙인다.
