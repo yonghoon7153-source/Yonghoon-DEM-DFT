@@ -1,0 +1,64 @@
+step 55fb4ba53 09c033b4b
+478	6	scripts/test_suyoung_3d_wave1h.py
+tests ['test_67_a_refused_value_is_read_no_further', 'test_70_api_records_are_read_through_one_plain_copy', 'test_71_unload_status_and_top_level_type_run_no_record_code', 'test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk']
+tool/test hashes fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654 c70c3559485be0f6c1c867aa7cc9f44c3529efbfb31b906a6be37d53d27bf6d6
+step 09c033b4b 39a1518eb
+172	17	scripts/suyoung_3d_wave1h.py
+68	3	scripts/test_suyoung_3d_wave1h.py
+tests ['test_67_a_refused_value_is_read_no_further', 'test_70_api_records_are_read_through_one_plain_copy', 'test_71_unload_status_and_top_level_type_run_no_record_code', 'test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk', 'test_73_v08_keeps_the_adopted_plan']
+tool/test hashes 62ed52e15562b1df7e56f00b5d0989cd799e8d1bcc6f183132c85d17ddb52a86 24a2c0872299ecc2f24f7410050a6f4c1b08d9705d5d76ab2629d09394dd4096
+step 39a1518eb 7672602ca
+2	0	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+tests []
+tool/test hashes 62ed52e15562b1df7e56f00b5d0989cd799e8d1bcc6f183132c85d17ddb52a86 24a2c0872299ecc2f24f7410050a6f4c1b08d9705d5d76ab2629d09394dd4096
+step 7672602ca d9191cc18
+1	1	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+tests []
+tool/test hashes 62ed52e15562b1df7e56f00b5d0989cd799e8d1bcc6f183132c85d17ddb52a86 24a2c0872299ecc2f24f7410050a6f4c1b08d9705d5d76ab2629d09394dd4096
+tool methods changed ['_eval_pair_w1h', '_normalized_record_w1h', '_unload_fv_status_w1h', 'build_wave1h_plan', 'check_reuse_binding_w1h', 'enter', 'evaluate_w1h_refine_12c_14c', 'record_types_ok_w1h']
+pin ok scripts/suyoung_3d_wave1h.py 62ed52e15562b1df7e56f00b5d0989cd799e8d1bcc6f183132c85d17ddb52a86
+pin ok scripts/test_suyoung_3d_wave1h.py 24a2c0872299ecc2f24f7410050a6f4c1b08d9705d5d76ab2629d09394dd4096
+pin ok scripts/suyoung_3d_wave1g.py 2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a
+pin ok scripts/suyoung_3d_am_benchmark.py 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de
+pin ok scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+pin ok scripts/additives.py e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+data tree 55fb4ba53 f2f47e3c0cb1807650570b8fa16fdfec8f19bd86
+data tree d9191cc18 f2f47e3c0cb1807650570b8fa16fdfec8f19bd86
+M	scripts/suyoung_3d_wave1h.py
+M	scripts/test_suyoung_3d_wave1h.py
+server tree 7c8b278dff783f1f1a34bc707a26d6221d5f7faa
+w1h_v07_block_1_prepare_fix1.txt 5e5f5fd1bc9b7642884342a00c2b49460a25ab392d75cba6b707ddc3a9e73ae3
+w1h_v07_block_4_eval_after_go.txt 64c6d1aeb6c9c3c945fa4efae2d0cf25b5657cf4f487afec3febcd395a99c9b6
+A-11 append 2
+scripts/suyoung_3d_wave1h.py 3.10 grammar OK
+scripts/test_suyoung_3d_wave1h.py 3.10 grammar OK
+red Ran 77 tests in 57.029s FAILED (failures=2, errors=2, skipped=2) warnings 0
+hybrid Ran 78 tests in 56.939s FAILED (failures=3, errors=2, skipped=2) warnings 0
+reverse Ran 74 tests in 57.257s FAILED (failures=1, skipped=2) warnings 0
+quick Ran 78 tests in 63.753s OK (skipped=2) warnings 0
+heavy Ran 78 tests in 174.836s OK warnings 0
+frozen Ran 20 tests in 2.228s OK warnings 0
+v07 16/16
+pipes both closed rc2 empty 10
+v08 16/16
+pipes both closed rc2 empty 10
+api.stdout 23 23 different common lines [1, 13]
+binding.stdout 28 28 different common lines [1]
+boundary.stdout 51 51 different common lines []
+check.stdout 25 25 different common lines [11, 19]
+cli.stdout 28 28 different common lines []
+compare.stdout 13 13 different common lines [1]
+count.stdout 15 15 different common lines [1]
+fields.stdout 27 27 different common lines [1, 7, 8, 9, 10, 12, 17, 18]
+nested.stdout 12 5 different common lines [1, 5]
+nested_walk.stdout 12 12 different common lines [1, 5]
+numbers.stdout 42 42 different common lines []
+pipes.stdout 46 46 different common lines []
+probe.stdout 113 113 different common lines []
+streams.stdout 24 24 different common lines []
+trace.stdout 231 231 different common lines [1]
+verify.stdout 27 27 different common lines []
+paired plan/vocabulary match; matched tool cases 21/21, subprocess 6/6; old manifest 0 -> 2
+v07 probe cases 31
+v08 probe cases 31
+OK

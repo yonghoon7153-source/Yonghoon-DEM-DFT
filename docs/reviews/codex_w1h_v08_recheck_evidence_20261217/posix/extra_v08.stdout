@@ -1,0 +1,35 @@
+v0.8
+base GO GO withheld False [] []
+alt-name GO GO withheld False [] []
+alt-pack_sha256 GO GO withheld False [] []
+mask-1-0.00000000000000000001 TECH_ERROR TECH_ERROR withheld True ['s101_14c:invalid_type'] []
+mask-1--1e-400 TECH_ERROR TECH_ERROR withheld True ['s101_14c:invalid_type'] []
+mask-1-0.9 TECH_ERROR TECH_ERROR withheld True ['s101_14c:invalid_type'] []
+mask-1-0 TECH_ERROR TECH_ERROR withheld True ['s101_14c:invalid_type'] []
+unload-1 GO GO withheld False [] []
+status UNLOAD_FV_MISSING_REPORT_ONLY
+mask-3-0.00000000000000000001 TECH_ERROR TECH_ERROR withheld True ['s202_14c:invalid_type'] []
+mask-3--1e-400 TECH_ERROR TECH_ERROR withheld True ['s202_14c:invalid_type'] []
+mask-3-0.9 TECH_ERROR TECH_ERROR withheld True ['s202_14c:invalid_type'] []
+mask-3-0 TECH_ERROR TECH_ERROR withheld True ['s202_14c:invalid_type'] []
+unload-3 GO GO withheld False [] []
+status UNLOAD_FV_MISSING_REPORT_ONLY
+trap-0 GO GO withheld False [] []
+trap-1 GO GO withheld False [] []
+trap-2 GO GO withheld False [] []
+trap-3 GO GO withheld False [] []
+unload-throw-h2 TECH_ERROR TECH_ERROR withheld True ['s202:unhandled_eval_exception:ArithmeticError'] []
+eval entry MemoryError escaped
+bind entry MemoryError escaped
+shared 6 False 7 7
+shared 6 True 7 127
+shared 10 False 11 11
+shared 10 True 11 2047
+shared 13 False 14 14
+shared 13 True 14 16383
+paths 32 leading-empty 0 links 32 path-chars 54
+paths 32 leading-empty 32 links 1056 path-chars 54
+paths 128 leading-empty 0 links 128 path-chars 274
+paths 128 leading-empty 128 links 16512 path-chars 274
+paths 256 leading-empty 0 links 256 path-chars 658
+paths 256 leading-empty 256 links 65792 path-chars 658

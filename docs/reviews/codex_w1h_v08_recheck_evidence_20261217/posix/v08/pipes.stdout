@@ -1,0 +1,46 @@
+['-h'] normal out buf 0 usage
+['-h'] closed out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['-h'] broken out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['-h'] closed both buf 2 empty
+['-h'] normal out -u 0 usage
+['-h'] closed out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['-h'] broken out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['-h'] closed both -u 2 empty
+[] normal out buf 1 usage
+[] closed out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+[] broken out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+[] closed both buf 2 empty
+[] normal out -u 1 usage
+[] closed out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+[] broken out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+[] closed both -u 2 empty
+['VERIFY_REUSE', '-h'] normal out buf 0 usage
+['VERIFY_REUSE', '-h'] closed out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['VERIFY_REUSE', '-h'] broken out buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['VERIFY_REUSE', '-h'] closed both buf 2 empty
+['VERIFY_REUSE', '-h'] normal out -u 0 usage
+['VERIFY_REUSE', '-h'] closed out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['VERIFY_REUSE', '-h'] broken out -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['VERIFY_REUSE', '-h'] closed both -u 2 empty
+['--CANARY'] normal err buf 2 usage
+['--CANARY'] closed err buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['--CANARY'] broken err buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['--CANARY'] closed both buf 2 empty
+['--CANARY'] normal err -u 2 usage
+['--CANARY'] closed err -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['--CANARY'] broken err -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['--CANARY'] closed both -u 2 empty
+['RUN_TAU2_16'] normal err buf 2 usage
+['RUN_TAU2_16'] closed err buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['RUN_TAU2_16'] broken err buf 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['RUN_TAU2_16'] closed both buf 2 empty
+['RUN_TAU2_16'] normal err -u 2 usage
+['RUN_TAU2_16'] closed err -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:AttributeError'])
+['RUN_TAU2_16'] broken err -u 2 ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BrokenPipeError'])
+['RUN_TAU2_16'] closed both -u 2 empty
+['--help'] nonblocking-full out buf (2, ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--help'] nonblocking-full out -u (0, 'empty', 0)
+['--bad'] nonblocking-full err buf (2, ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--bad'] nonblocking-full err -u (2, 'empty', 0)
+['--check-w1h'] nonblocking-full out buf (2, ('CHECK_W1H', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--check-w1h'] nonblocking-full out -u (0, 'empty', 0)

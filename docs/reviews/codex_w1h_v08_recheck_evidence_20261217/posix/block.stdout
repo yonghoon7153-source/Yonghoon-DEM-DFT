@@ -1,0 +1,43 @@
+launcher 77a6f8a9043e64187f5fe98a31edf06f41408642dd493510cc497dd005f59e8d
+env f0705471bc326d4b58025692231105f7ed0dd02c0eb69b0a3b91c5b198609441
+entry 64c6d1aeb6c9c3c945fa4efae2d0cf25b5657cf4f487afec3febcd395a99c9b6
+normal 0 rc 0 calls 1 afterok none
+normal 1 rc 0 calls 1 afterok 101
+normal 2 rc 0 calls 1 afterok 102
+normal 3 rc 0 calls 1 afterok 101:102
+normal 4 rc 0 calls 1 afterok 103
+normal 5 rc 0 calls 1 afterok 101:103
+normal 6 rc 0 calls 1 afterok 102:103
+normal 7 rc 0 calls 1 afterok 101:102:103
+normal 8 rc 0 calls 1 afterok 104
+normal 9 rc 0 calls 1 afterok 101:104
+normal 10 rc 0 calls 1 afterok 102:104
+normal 11 rc 0 calls 1 afterok 101:102:104
+normal 12 rc 0 calls 1 afterok 103:104
+normal 13 rc 0 calls 1 afterok 101:103:104
+normal 14 rc 0 calls 1 afterok 102:103:104
+normal 15 rc 0 calls 1 afterok 101:102:103:104
+no1 12 rc 2 calls 0 afterok none
+no2 12 rc 2 calls 0 afterok none
+swap 12 rc 2 calls 0 afterok none
+none 12 rc 2 calls 0 afterok none
+nojobs 12 rc 2 calls 0 afterok none
+badid 12 rc 2 calls 0 afterok none
+missing 12 rc 2 calls 0 afterok none
+noend 12 rc 2 calls 0 afterok none
+rc2 12 rc 2 calls 0 afterok none
+wrongname 12 rc 2 calls 0 afterok none
+eval 12 rc 2 calls 0 afterok none
+started 12 rc 2 calls 0 afterok none
+existing 12 rc 2 calls 0 afterok none
+collision 12 rc 2 calls 0 afterok none
+queue1 12 rc 2 calls 0 afterok none
+queue2 12 rc 2 calls 0 afterok none
+env 12 rc 2 calls 0 afterok none
+hash 12 rc 2 calls 0 afterok none
+edge cases below: intended conservative action = stop, observed accepted
+conflict 12 rc 0 calls 1 afterok 103:104
+emptytime 12 rc 0 calls 1 afterok 103:104
+cut 12 rc 0 calls 1 afterok 103:104
+extraid 12 rc 0 calls 1 afterok 103:104
+dupid 12 rc 0 calls 1 afterok 104

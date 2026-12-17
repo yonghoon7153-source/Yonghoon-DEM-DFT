@@ -1,0 +1,27 @@
+v0.7
+{"codes": 723, "scopes": 17, "test": "vocabulary"}
+{"both": true, "calls": [], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "ok", "withheld": false}
+{"both": false, "calls": [], "code": ["s101_14c:arm_inconsistent_record"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "count-one", "withheld": true}
+{"both": false, "calls": [], "code": ["s101_14c:invalid_type"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "count-string", "withheld": true}
+{"both": false, "calls": [], "code": ["s101_14c:invalid_type"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "count-np-str", "withheld": true}
+{"both": true, "calls": [], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "text-as-int", "withheld": false}
+{"both": true, "calls": ["int", "int", "int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "count-fraction", "withheld": false}
+{"both": true, "calls": ["int", "int", "int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "count-tiny", "withheld": false}
+{"both": true, "calls": ["int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "ratio", "withheld": false}
+{"both": true, "calls": [], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "unload-text", "withheld": false}
+{"calls": [], "exception": "AttributeError", "frames": [["suyoung_3d_wave1h.py", 2985], ["suyoung_3d_wave1h.py", 2774], ["suyoung_3d_wave1g.py", 1080]], "test": "unload-map"}
+{"both": false, "calls": [], "code": ["s101_14c:raw_number_type"], "completion": "PASS", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "unload-np", "withheld": true}
+{"both": false, "calls": [], "code": ["s101_14c:raw_number_underflow", "s101_14c:raw_storage_off_precision:ke_am_over_wext_target"], "completion": "PASS", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "negative", "withheld": true}
+{"both": false, "calls": [], "code": ["s101_14c:raw_number_type"], "completion": "PASS", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "tuple", "withheld": true}
+{"both": false, "calls": [], "code": ["s101_14c:raw_number_type"], "completion": "PASS", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "tuple-extra", "withheld": true}
+{"both": false, "calls": ["class"], "code": ["s101_14c:raw_number_type"], "completion": "TECH_ERROR", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "bad-root", "withheld": true}
+{"both": true, "calls": [], "code": [], "completion": "TECH_ERROR", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "record-tiny", "withheld": false}
+{"both": false, "code": ["s101_14c:invalid_type"], "err": false, "rc": 2, "test": "cli-count-text"}
+{"both": false, "code": ["s101_14c:invalid_type"], "err": false, "rc": 2, "test": "cli-count-frac"}
+{"both": false, "code": ["s101_14c:invalid_type"], "err": false, "rc": 2, "test": "cli-count-real"}
+{"both": false, "code": ["s101_14c:arm_inconsistent_record"], "err": false, "rc": 2, "test": "cli-count-int"}
+{"both": true, "code": [], "err": false, "rc": 0, "test": "cli-map"}
+{"both": false, "code": ["s101_14c:voxel_downsample_not_1"], "err": false, "rc": 2, "test": "cli-ratio"}
+{"both": true, "code": [], "err": false, "rc": 0, "test": "cli-ok"}
+{"code": ["s101_14c:receipt:raw_number_underflow", "s101_14c:receipt:raw_storage_off_precision:ke_am_over_wext_target", "s101:invalid_receipt_type"], "rc": 2, "test": "source---h1-receipt", "token": "-1e-400", "withheld": true}
+{"code": ["s101_12c:recomputed_t16:raw_number_underflow", "s101_12c:reuse_binding_not_ok"], "rc": 2, "test": "source---r101-recomputed-t16", "token": "1e-400", "withheld": true}

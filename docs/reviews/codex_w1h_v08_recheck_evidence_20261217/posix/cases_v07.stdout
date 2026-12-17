@@ -1,0 +1,32 @@
+tool v0.7
+control {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+record-tiny-h1 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "TECH_ERROR", "unload_h1": "UNLOAD_FV_MISSING_REPORT_ONLY"}
+carrier-h1 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101:invalid_receipt_type"], "scope": "PARTIAL_NPZ_NOT_CHECKED", "withheld": true, "npz": 2, "comp_h1": "TECH_ERROR", "unload_h1": null}
+record-tiny-r101 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+carrier-r101 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101:invalid_receipt_type"], "scope": "PARTIAL_NPZ_NOT_CHECKED", "withheld": true, "npz": 2, "comp_h1": "PASS", "unload_h1": null}
+t16-record-h1 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+t16-carrier-h1 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101_14c:window_rule:missing_tau2_geom16", "s101_14c:t16_not_a_registered_w1h_run", "s101_14c:t16_invalid"], "scope": "FULL", "withheld": true, "npz": 4, "comp_h1": "PASS", "unload_h1": null}
+t16-record-r101 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+t16-carrier-r101 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101_12c:window_rule:missing_tau2_geom16", "s101_12c:registered_grid:t16_missing", "s101_12c:layers:missing_layer_record"], "scope": "FULL", "withheld": true, "npz": 4, "comp_h1": "PASS", "unload_h1": null}
+t16-record-r202 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+t16-carrier-r202 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s202_12c:window_rule:missing_tau2_geom16", "s202_12c:registered_grid:t16_missing", "s202_12c:layers:missing_layer_record"], "scope": "FULL", "withheld": true, "npz": 4, "comp_h1": "PASS", "unload_h1": null}
+t16-record-h2 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+t16-carrier-h2 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s202_14c:window_rule:missing_tau2_geom16", "s202_14c:t16_not_a_registered_w1h_run", "s202_14c:t16_invalid"], "scope": "FULL", "withheld": true, "npz": 4, "comp_h1": "PASS", "unload_h1": null}
+nf-TextCount0 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY", "int_calls": 0}
+nf-ReadCount0.9 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY", "int_calls": 4}
+nf-ReadCount-1e-400 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY", "int_calls": 4}
+ds-ReadCount1.9 {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY", "int_calls": 2}
+status-np-str {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_OK_REPORT_ONLY"}
+unload-map EXC AttributeError '_TextMap' object has no attribute 'get'
+unload-text {"m": "GO", "t": "GO", "code": [], "scope": "FULL", "withheld": false, "npz": 4, "comp_h1": "PASS", "unload_h1": "UNLOAD_FV_MISSING_REPORT_ONLY"}
+unload-raises EXC RuntimeError frozen check
+bad-root-h1 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101_14c:raw_number_type"], "scope": "PARTIAL_NPZ_NOT_CHECKED", "withheld": true, "npz": 2, "comp_h1": "TECH_ERROR", "unload_h1": null, "lookups": ["class"]}
+bad-root-r101 {"m": "TECH_ERROR", "t": "TECH_ERROR", "code": ["s101_12c:raw_number_type"], "scope": "PARTIAL_NPZ_NOT_CHECKED", "withheld": true, "npz": 2, "comp_h1": "PASS", "unload_h1": null, "lookups": ["class"]}
+bind-control {"status": "OK", "reasons": []}
+bind-recomputed-c1r-textmap {"status": "OK", "reasons": []}
+bind-sealed-c1r-textmap {"status": "OK", "reasons": []}
+bind-recomputed-whole-record {"status": "OK", "reasons": []}
+bind-sealed-whole-record {"status": "OK", "reasons": []}
+bind-bytes_after-TextCount {"status": "OK", "reasons": []}
+bind-badroot-recomputed {"status": "TECH_ERROR", "reasons": ["recomputed:raw_number_type:"], "lookups": ["class"]}
+bind-badroot-sealed {"status": "TECH_ERROR", "reasons": ["sealed:raw_number_type:"], "lookups": ["class"]}
