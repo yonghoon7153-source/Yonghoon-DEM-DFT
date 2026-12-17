@@ -27183,7 +27183,7 @@
    "found_by": "Codex 반박 창 (W1H-V07-RECHECK-1216 · 리뷰 핀 5b0a0ba95 · fix1 cfbe44e6c · ZIP a5822755 · stable patch-id 619b9eeacf72 · 반입 514c35f60)",
    "opened_in": "docs/reviews/codex_review_w1h_v07_recheck_20261216.md",
    "title": "직접 API 에서 str 하위 형이 __class__ 로 dict · int 를 흉내 내면 형 검사 (실제 형 순회 = 글로 보고 숫자 검사를 건너뜀) 와 소비 (isinstance · .get · .items · int()) 가 갈림 — h1 영수증 KE Decimal(\"-1e-400\") 을 Record 로 감싸면 TECH → GO/GO · FULL (비교값 공개 · 12c 자격 등록 지시) · 12c c1r_roll 의 rel_tau2_raw 1e-400 (EXACT_FULL_F64) 을 TextMap 으로 넘기면 OK · 정수 칸의 \"0.9\" · \"1.9\" (int 흉내) = GO/GO (기존 잔여) · CLI (JSON) = 둘 다 rc 2",
-   "note": "판정문 Q1 · 증거 fields.py · nested.py (fields.stdout · nested.stdout) · 자리 = H 746–750 · 945–980 (실제 형 순회 · str 하위 형 = 글) ↔ H 1771–1780 · 2597 (isinstance dict) · G 308–309 · 1353–1360 (정수 검사) · H 2753 · 2961–2986 (반환용 완료 분류) · 우리 트리 재현 (Python 3.13.18 · NumPy 2.5.3) = fields · nested 출력이 Codex 와 바이트 같음 · CLI (main(argv) · JSON) = rc 2 · 숫자 비공개 · A-10 불채택 조건 (CLI 새 P1) 은 발동 안 함 (Codex) · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · 닫은 시험 = test_70 · test_72 · test_67 (바뀐 하위 사례)",
+   "note": "판정문 Q1 · 증거 fields.py · nested.py (fields.stdout · nested.stdout) · 자리 = H 746–750 · 945–980 (실제 형 순회 · str 하위 형 = 글) ↔ H 1771–1780 · 2597 (isinstance dict) · G 308–309 · 1353–1360 (정수 검사) · H 2753 · 2961–2986 (반환용 완료 분류) · 우리 트리 재현 (Python 3.13.18 · NumPy 2.5.3) = fields · nested 출력이 Codex 와 바이트 같음 · CLI (main(argv) · JSON) = rc 2 · 숫자 비공개 · A-10 불채택 조건 (CLI 새 P1) 은 발동 안 함 (Codex) · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · 닫은 시험 = test_70 · test_72 · test_67 (바뀐 하위 사례) · 12-17 독립 사전 공격 (docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md · 대상 def215969) = CLI 경로 새 P1 0 · 직접 API 새 P1 0 · 새 P2 0 · P3 8 (W1HLP-P301–P308)",
    "claimed_fixed_sha": "39a1518eb",
    "evidence_tests": [
     "scripts/test_suyoung_3d_wave1h.py",
@@ -27199,7 +27199,7 @@
    "found_by": "Codex 반박 창 (W1H-V07-RECHECK-1216 · 리뷰 핀 5b0a0ba95 · fix1 cfbe44e6c · ZIP a5822755 · stable patch-id 619b9eeacf72 · 반입 514c35f60)",
    "opened_in": "docs/reviews/codex_review_w1h_v07_recheck_20261216.md",
    "title": "voxel_unload=TextMap(\"u\") 하나로 H 2985 → 2774 → G 1080 에서 AttributeError 가 밖으로 나가 반환 기록이 없음 (v0.6 · v0.7 같음) · 거부할 최상위 객체의 __class__ 조회 1 회 (기대 0) · 잘못된 GO 사례는 없음",
-   "note": "판정문 Q2 · 증거 fields.py unload-map · bad-root · 권고 = 최상위도 실제 형 먼저 · 탈압 상태 함수에는 검증한 dict 또는 명시적 결측만 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · 닫은 시험 = test_71 · unload-map = TECH 아님 · GO (같은 JSON 의 CLI 와 같음 · 탈압 상태 = 보고 전용 · 동결 분류기 예외일 때만 그 짝 TECH + 기록) = 증거 §8 · 요청서 질문",
+   "note": "판정문 Q2 · 증거 fields.py unload-map · bad-root · 권고 = 최상위도 실제 형 먼저 · 탈압 상태 함수에는 검증한 dict 또는 명시적 결측만 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · 닫은 시험 = test_71 · unload-map = TECH 아님 · GO (같은 JSON 의 CLI 와 같음 · 탈압 상태 = 보고 전용 · 동결 분류기 예외일 때만 그 짝 TECH + 기록) = 증거 §8 · 요청서 질문 · 12-17 독립 사전 공격 (docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md · 대상 def215969) = CLI 경로 새 P1 0 · 직접 API 새 P1 0 · 새 P2 0 · P3 8 (W1HLP-P301–P308)",
    "claimed_fixed_sha": "39a1518eb",
    "evidence_tests": [
     "scripts/test_suyoung_3d_wave1h.py",
@@ -27346,6 +27346,112 @@
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "코어 반환 뒤 r2 예외 (core_result_raw 저장 없음) 면 core_return 기록 경로를 대조할 곳이 없음 (no_such_key 덧붙임 받음 · TECH_ARM 그대로) — 구조 한계",
    "note": "보고서 §4 B5 · 1저자 12-17 \"코팅 권고대로\" Q2 = 알려진 한계 · Codex 요청서에 한정으로 적는다"
+  },
+  {
+   "id": "W1HLP-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "PA8-01 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "탈압 단어 보존 주장 과장 — 증거 README §2 FIX-2 · 도구 _unload_fv_status_w1h 설명의 \"v0.7 이 단어를 준 값에서는 단어 같음\" 이 틀린 경우: v0.7 이 흉내 값 (Record 꼴) 자신의 get 으로 OK · NONCONVERGED 를 준 값이 v0.8 에서 UNLOAD_FV_MISSING_REPORT_ONLY (판정은 두 판 GO/GO · 보고 전용)",
+   "note": "보고 §1 PA8-01 · 재현 attack_api.py B D (B22-voxel_unload-record-text-get · D-unload-record-ok · D-unload-record-nonconv) · 고침 = 증거 README §2 FIX-2 행 ⛔ (87ba2815f) · A-11 에는 그 주장이 없음 · 도구 안 설명 문장은 그대로 (도구 sha 를 지키려고) = 알려진 한계 · W1H-V08-RECHECK-1217 요청서 §2"
+  },
+  {
+   "id": "W1HLP-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "PA8-02 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "문서 · 코드 이름 틀림 — A-11 · 증거 README §7 이 \"v0.8 CLI 는 v0.7 manifest 를 adopted_tools_not_running_tool:wave1h_tool_sha256 로 거부\" [코드 읽기] 라 적음 · 실제 CLI = rc 2 · manifest:manifest_tool_mismatch (그 코드는 직접 API 가 다른 집합을 줄 때만)",
+   "note": "보고 §1 PA8-02 · 재현 attack_cli.py v07-manifest-only · v07-manifest (cwd = v08 트리) · 거부 자체는 맞음 + 서버 블록 1 의 sha256sum -c · tool_version 확인이 따로 막음 (두 겹) · 고침 = A-11 · 증거 README §7 ⛔ (87ba2815f) · 요청서 Q3 문장도 고침 · 닫힘 확인 = Codex 한 창 W1H-V08-RECHECK-1217",
+   "claimed_fixed_sha": "87ba2815f",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
+  },
+  {
+   "id": "W1HLP-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "PA8-03 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "바뀌는 사례 목록 누락 — name · pack_sha256 가 str 하위 형 · 글자는 맞는데 자기 __str__ · __format__ · __repr__ 가 다른 글: v0.7 = TECH s101_14c:arm_role_name_mismatch (그 형의 __str__ 호출 1) → v0.8 = GO/GO · 숫자 공개 (호출 0) · 같은 글자의 보통 기록 · CLI 와 같은 판정 (규칙 안) 이지만 A-11 · 증거 §3 표에 없음 · 직접 API TECH → GO",
+   "note": "보고 §1 PA8-03 · 재현 attack_api.py B → B13-name-pack-own-str-format-repr · 고침 = A-11 바뀌는 사례 · 증거 README §3 표 한 행 (87ba2815f) · 닫힘 확인 = Codex 한 창 W1H-V08-RECHECK-1217",
+   "claimed_fixed_sha": "87ba2815f",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
+  },
+  {
+   "id": "W1HLP-P304",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "PA8-04 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "입구 사본이 짝 그물 밖 — 고리가 든 공유 (DAG) 기록 + 메모리 제한: 300 MB 에서 v0.7 = 기록 반환 (s101 TECH unhandled_eval_exception:MemoryError) · v0.8 = MemoryError 가 평가기 밖으로 (기록 없음) · 450 MB 에서 v0.8 은 600 s 안 반환 없음 (원인 [미확인]) · 제한 없으면 판정 · 오류 수 같음 · 최고 RSS 1.5–1.7 배 (n=18 284/188 MB · n=20 960/575 MB)",
+   "note": "보고 §1 PA8-04 · 재현 dag_probe.py 18 300 · dag_probe_rss.py · 직접 API 만 (CLI = JSON = 공유 없음) · v0.8 은 대기 평가에 쓰지 않음 (A-11) · 문서 = 증거 README §6 ⛔ · A-11 한정 (87ba2815f) · 알려진 한계 · 고칠지 = W1H-V08-RECHECK-1217 판정 뒤 (요청서 §5 Q5)"
+  },
+  {
+   "id": "W1HLP-P305",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "PA8-05 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "입구 사본은 스냅숏이 아님 — 바뀌지 않은 부분은 원본 그 객체라서 호출자 문맥 인자의 코드 (npz 경로의 __fspath__ · adopted_tools dict 하위 형의 .get) 가 걸음 뒤 기록을 바꾸면 검사 값 ≠ 소비 값 → GO/GO · 결속 OK (같은 값을 처음부터 주면 TECH) · v0.7 과 같음",
+   "note": "보고 §1 PA8-05 · 재현 attack_api.py E F (E15 · F1–F4) · 호출자 인자 = 기록 아님 (A-10 · A-11 범위 밖) · 다른 스레드도 같은 부류 [추론] · 문서 = A-11 한정 · 증거 README §8-1 (87ba2815f) · 알려진 한계"
+  },
+  {
+   "id": "W1HLP-P306",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "PA8-06 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "겉모습 — v0.8 도구의 --help 머리글이 \"Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.7\" (도구 판은 v0.8)",
+   "note": "보고 §1 PA8-06 · 재현 --help | sed -n 3p · 도움말 바이트를 v0.7 과 같게 둔 것으로 보임 [추정] · 도구 안 바꿈 (도구 sha 를 지키려고) · 문서 = 증거 README §8-1 (87ba2815f) · 알려진 한계"
+  },
+  {
+   "id": "W1HLP-P307",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "PA8-07 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "시험 빈틈 — 새 지킴 변이 가운데 단위 시험이 못 잡는 둘: M31 (탈압 그물의 짝 실패 기록에서 결속 대신 None → reuse_binding_status · 패치 없이는 닿지 않는 길) · M32 (그물 뒤 tech_all 합치기를 시드 역순으로 · 두 시드 다 TECH 일 때 사유 순서 · CLI 바이트 대조로는 잡힘)",
+   "note": "보고 §1 PA8-07 · §3 (독립 변이 37 중 35 잡힘) · 재현 mutate2.py (M31 · M32) · 문서 = 증거 README §8-1 (87ba2815f) · 알려진 한계 (시험 보탬 = 다음 판에서)"
+  },
+  {
+   "id": "W1HLP-P308",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "PA8-08 (사전 공격)",
+   "owner": "claude",
+   "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+   "title": "문서 누락 (작음) — A-11 DOC-1 ① \"닫힌 표준 스트림 … 쓰기 실패 = 고정 기록 · rc 2\" 에 \"두 스트림이 다 닫히면 기록 없이 rc 2\" 가 빠짐 (증거 README §6 에는 있음)",
+   "note": "보고 §1 PA8-08 · 원자료 = evid_v08/pipes.stdout 의 closed both 행 (8 행 모두 2 empty · v0.7 과 바이트 같음) · 고침 = A-11 DOC-1 ① (87ba2815f) · 닫힘 확인 = Codex 한 창 W1H-V08-RECHECK-1217",
+   "claimed_fixed_sha": "87ba2815f",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   }
  ]
 }
