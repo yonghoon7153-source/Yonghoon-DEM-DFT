@@ -1,0 +1,78 @@
+{
+ "cannot_prove": [
+  "어느 실행기가 돌았는지 — 폴더에 실행기 sha256 이 없다 (제출 블록 고정값 f39bac4b… 는 기록 · PP 경로 ~/work/pseudo 와 영수증 없음이 옛 실행기 꼴과 맞을 뿐)",
+  "실행 중 PP 가 그대로였는지 — 사후 검사가 없다 · 실행 때 QE MD5 (두 .out) = 정본 MD5 표 · 회수 시각 PSEUDO_NOW=ok · 제출 블록 사전 대조로 둘레만 친다",
+  "실행 중 .in 이 그대로였는지 — 지금 .in = 봉인까지만 · 런타임 라이브러리 sha256 은 옛 실행기가 안 적었다",
+  "가림 전 원본 sha256 — 402147 회수 블록이 안 남겼다 (홈 경로만 가렸다고 믿는다)",
+  "회수 폴더 = ibb 에서 push 된 커밋인지 — git 검토 몫 (이 증명은 폴더 바이트 · RAW_SHA256SUMS 만 본다)"
+ ],
+ "carried_tags": [
+  "01_gb_relax"
+ ],
+ "chain": [
+  "[2026-12-09 19:55:23] 시작 01_gb_relax (gpumem 줄 0)",
+  "[2026-12-13 07:55:18] 끝 01_gb_relax (relax · gpumem 줄 181401)",
+  "[2026-12-13 07:55:18] 시작 02_open_relax (gpumem 줄 181401)",
+  "[2026-12-15 19:15:33] 멈춤 02_open_relax rc=4"
+ ],
+ "collect": {
+  "collected_utc": "2026-12-15T10:49:33Z",
+  "exit_left": "없음",
+  "pseudo_now": "ok",
+  "skipped": "tmp_02_open_relax(d) ",
+  "verdict": "EXIT_STOP"
+ },
+ "dir": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+ "done": {
+  "line": "RC=4 WALL_S=516010",
+  "rc": 4
+ },
+ "failed_tag": "02_open_relax",
+ "files_sha256": {
+  "01_gb_relax.err": "439be5c034a056b52a9ad42d96561f11b5802f4b9df45d22d5210ceb4d74adf3",
+  "01_gb_relax.in": "c556bae224c797bf06c0db0999005ebc44523c67cc70934dc6eea9bd07beb395",
+  "01_gb_relax.out": "9994b1de2a00bf7051f0583810ddc3a3de49d2d726a222309393d8d8ba33a3fb",
+  "02_open_relax.err": "a8c06d61839525f7c50770a3ec75781b626e917c6d84a9166b4f7f1bb9da705f",
+  "02_open_relax.in": "9381a2185f664f95e5efaba7543b7aaa0e80ac9a1c0a0f0f21e65d007dd43a3a",
+  "02_open_relax.out": "975168e88b4e58e2f3b7a24589a9227a7e70064a77060d4de1f9183a4f8d4727",
+  "PSEUDO_SHA256": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+  "R0.txt": "5505f34822a14fb4d0eb182c26cec3a9e495ff550edc5cc93d93d5d8368b715b",
+  "SHA256SUMS": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+  "STOPPED.txt": "7ccbeb4ab8b8e659346c4f43088155f5983528bb3e314fb056dfee68ce1546f8",
+  "chain.log": "f9be82d45d1b747304ebae26fb740cf86792ed068314120f669b5babf0a67b5d",
+  "collect_402147.txt": "5946a8102152284638c5c406383ccc4f93f9ea89d0019f865965f9ef35e78bef",
+  "done.txt": "478986b08a7b2a0065e3568c2b275a0dc3b26d1cf888e10dd3a343eda44cbf07",
+  "exit_stop.log": "9d00091dc12faa892ffca4c55c54b2d5ca69a235c1b527f123df86ff764fab5f",
+  "gpumem.csv": "42504815e515b58f777e41f10306f3de37ec8c7d8f37a5ff7bf1e5ec90c9af6b",
+  "manifest.json": "31dc736362ce604977917ff70bd00d8bce3653815f4e88f7fe35f65361400ae0",
+  "node.txt": "cd8caef5b0469546478f9c64ad43fd4e0fcba8527fd23541a925a64fd6c9b0bb",
+  "r0_gate.txt": "2e1c10947a80146f050b73b3174325d7ea52176743994f6050a46d72f2b59208",
+  "sacct_402147.txt": "fa83daeeb09fc198c3c5dc49a6a7f529ff5f86347abc502a7690ed2c57eb381e"
+ },
+ "job": {
+  "face": "010_0.25",
+  "id": "402147",
+  "name": "gbrlx010"
+ },
+ "pp": {
+  "dir": "~/work/pseudo",
+  "md5": {
+   "P.pbe-n-rrkjus_psl.1.0.0.UPF": "8b930f418f0a4573dca56cd030ffe088",
+   "cl_pbe_v1.4.uspp.F.UPF": "fc6f6913ecf08c9257cb748ef0700058",
+   "li_pbe_v1.4.uspp.F.UPF": "e912e257baa3777c20ea3d68f190483c",
+   "s_pbe_v1.4.uspp.F.UPF": "88d86576ff6df21479756cfb9bdac1df"
+  }
+ },
+ "pseudo_sha256": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+ "raw_sha256sums_sha256": "4eaf9e2bd574464f373fc6452fdd98cbf454579cfcc8488330a6c2d7a6417614",
+ "rule": "구 러너 (영수증 · 사후 검사 없음) 부모 402147 전용 — gb_rigid_separation.py 가 사후 검사 (02_open_relax.postcheck) 대신 받는다 · 받을 때마다 이 폴더에서 다시 내서 바이트로 같아야 한다 · 손으로 만든 .postcheck · .receipt 는 이 폴더에서 거부",
+ "runner_recorded_not_verified": "f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79",
+ "sacct": {
+  "batch": "402147.batch|batch|FAILED|4:0",
+  "job": "402147|gbrlx010|FAILED|4:0",
+  "other_steps": []
+ },
+ "schema": "gb_relax legacy-parent proof v1",
+ "seal_sha256": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+ "stopped_line": "STOP 02_open_relax rc=4 (bfgs converged 없음 — 카드 R1 · 뒤 단계는 안 돌린다)"
+}

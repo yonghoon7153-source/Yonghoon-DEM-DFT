@@ -1,0 +1,10 @@
+{
+ "count": 1,
+ "max": 1,
+ "parent": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+ "parent_manifest_sha256": "31dc736362ce604977917ff70bd00d8bce3653815f4e88f7fe35f65361400ae0",
+ "tag": "02_open_relax",
+ "new_tag": "02_open_relax_r1",
+ "out": "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1",
+ "rule": "θ 개정 1 B R1 — 부모 사슬당 다시 돌리기 1 회 원자적 예약"
+}

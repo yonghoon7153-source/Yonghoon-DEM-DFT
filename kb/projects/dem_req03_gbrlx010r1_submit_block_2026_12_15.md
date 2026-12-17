@@ -26,7 +26,7 @@ evidenceScope: multi-source-primary
    `멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (실패 단계 사후 입력/PP 검증 증명(02_open_relax.postcheck) 없음) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)`.
    옛 실행기 부모를 받는 길이 정해지고 (허브 §21 발견 ①) 폴더가 커밋 · push 된 뒤에야 이 블록이 쓸모가 있어요.
    (12-15 고침 후보 = 옛 실행기 부모 증명 `legacy_parent_proof.json` · `kb/projects/dem_req03_gb_relax_legacy_redaction_fix_2026_12_15.md` — 메인 세션 검토 · 반박 전 · 결과 전 개정 자리는 그 문서 §9.)
-2. **`EXP_SUMS` 가 자리표시 (`FILL_AFTER_PREPARE_RERUN`) 예요.** 그대로 붙이면 블록이 ① 에서 멈추고 아무것도 안 바꿔요.
+2. **`EXP_SUMS` 가 자리표시 (`FILL_AFTER_PREPARE_RERUN`) 였어요** — ⏩ 12-17 서브: 실제 발급한 `010_0.25_r1/SHA256SUMS` 의 sha256 `035ad11242b22c89…` 로 채움 (임시 사본 · 12-15 미리 낸 값 · Codex GL 재현값과 바이트 같음). 그대로 붙이면 블록이 ① 에서 멈추고 아무것도 안 바꿔요.
 3. **(고침 12-15) 이제 `--export` 목록에 `HOME` · `PATH` · `LD_LIBRARY_PATH` 를 넘겨요** (`ALL` 은 여전히 안 써요). 전 판은 HOME 이 없어서, ALL 없이 내면 잡에 HOME 이 안 넘어와 실행기 48 줄 (`PW=${PW:-$HOME/…}` · `set -u`) 에서 바로 멈췄어요 (메인 세션 12-15 확인).
    내기 전에 ① 에서 셋에 쉼표가 없는지, 잡이 받을 셋만으로 (`env -i HOME PATH LD_LIBRARY_PATH ldd ~/apps/qe-7.4.1-gpu/bin/pw.x`) 라이브러리가 다 풀리고 libmpi 가 절대 경로로 나오는지 봐요 — 아니면 그 이름을 찍고 멈춰요 (`libcuda.so.1` 하나는 빼고 봐요 · 아래 '사용자가 보는 것').
    111 · 110 블록 v2 (`kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md`) 와 같은 줄이에요. 402147 · R0 탐침은 `ALL` 로 내서 이 목록 꼴은 ibb 에서 아직 돈 적이 없어요 (그 절의 '못 본 것').
@@ -38,21 +38,20 @@ evidenceScope: multi-source-primary
 
 - 저장소 뿌리에서 `sha256sum db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/SHA256SUMS | cut -c1-64` 를 내고,
   블록 넷째 줄 `EXP_SUMS=FILL_AFTER_PREPARE_RERUN;` 의 자리표시를 그 64 자로 바꿔요. 다른 줄은 안 바꿔요.
-- `010_0.25_r1` (입력 · manifest · R0.txt · PSEUDO_SHA256 · SHA256SUMS) 과 회수 폴더가 `claude/friendly-meitner-lldvar` 에 push 된 뒤에 사용자에게 줘요 (블록이 그 브랜치 끝을 받아요).
+- `010_0.25_r1` (입력 · manifest · R0.txt · PSEUDO_SHA256 · SHA256SUMS) 과 회수 폴더가 `claude/evac-2026-12-16` 에 push 된 뒤에 사용자에게 줘요 (블록이 그 브랜치 끝을 받아요 · 대피 12-16 동안의 가지 — 복귀 뒤에는 friendly 로 되돌려요).
 - 채운 뒤 시험을 다시 돌려요 — 구조 검사가 '채운 값 = 저장소 `010_0.25_r1` SHA256SUMS 의 sha256' 인지, 그 폴더의 PSEUDO_SHA256 이 `EXP_PP` 인지 봐요.
 - (12-16 · 리뷰 GL R9) 다시 돌리기 발급 한도는 장부 둘이 지켜요 — 부모 폴더의 `rerun_ledger.json` (발급할 때 새로 만들어요 · 이미 있으면 거부) 과 저장소 뿌리의 공용 장부 `.gb_relax_ledger.json` (같은 부모 지문이면 거부).
   둘 다 지워지면 도구로는 두 번째 발급을 못 막아요. 그래서 `prepare --rerun` 은 **한 세션 (메인 세션) 만** 내고, `GB_RELAX_LEDGER` 를 주지 않아 공용 장부 하나만 쓰고,
   새 `010_0.25_r1` 과 부모 폴더 (`gbrlx010_402147`) 의 `rerun_ledger.json` · 공용 장부를 **같은 커밋**에 넣어요.
   (12-16 다시 낸 값 — 고친 도구로 0be078d00 의 402147 실물에서: 부모 증명 `1b51c8cd…` · `010_0.25_r1/SHA256SUMS` `035ad112…` · `02_open_relax_r1.in` `0c00d163…` · 12-15 값과 바이트 같아요.)
-- TODO (메인 세션 · 결정 ID 를 여기서 짓지 않았어요): 결과 전 개정 ① (예외는 402147 의 02 좌표만 · 01 은 지금 증거 수준으로 표시 · 사용자 12-16 '권고대로') 을 원장에 적은 뒤,
-  그 결정 ID 를 블록 둘째 줄 주석 (`결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1 …`) 에 더해요. 블록이 그 개정을 글로 가리켜야 할 곳은 거기 하나예요 (블록의 검사 · 제출 줄은 안 바뀌어요).
+- (12-17 서브) 결과 전 개정 ① 의 결정 ID `D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent` (원장 active · 사용자 12-16 '권고대로') 를 블록 둘째 줄 주석에 더했어요 — 블록의 검사 · 제출 줄은 그대로예요.
 
 ## 블록이 하는 일
 
 - **① 손대기 전 확인 (worktree 는 아직 안 건드림)** — `EXP_SUMS` 가 64 자 sha256 인지 · 큐에 이름이 `gbrlx` 나 `r0p` 로 시작하는 잡이 없는지 (402147 `gbrlx010` 이 아직 남아 있어도 · R0 탐침 `r0p*` 가 있어도 멈춰요 · θ V1 `gbthv1` 은 다른 worktree 라 상관없어요) ·
   `sinfo -h -p rtx3090 -o %l` 이 7-00:00:00 이상인지 (`infinite` 통과 · 못 읽거나 짧으면 멈춤) · 잡에 넘길 `HOME` · `PATH` · `LD_LIBRARY_PATH` 에 쉼표가 없는지 ·
   그 셋만으로 `ldd ~/apps/qe-7.4.1-gpu/bin/pw.x` (실행기 기본 PW · 블록은 `PW` 를 안 넘겨요) 에 `not found` 가 없고 (`libcuda.so.1` 하나는 예외 — GPU 드라이버라 로그인 노드엔 없을 수 있어요) libmpi 가 절대 경로로 풀리는지.
-- **② 판 받기** — `~/work/wt_gbsep` 이 깨끗한지 보고 `claude/friendly-meitner-lldvar` 끝으로 (FETCH_HEAD 는 그 worktree 안에서). 없으면 새로 만들어요 — 저장소 전체를 풀어서 크지만, 402147 을 낸 worktree 라 보통은 있어요.
+- **② 판 받기** — `~/work/wt_gbsep` 이 깨끗한지 보고 `claude/evac-2026-12-16` 끝으로 (FETCH_HEAD 는 그 worktree 안에서). 없으면 새로 만들어요 — 저장소 전체를 풀어서 크지만, 402147 을 낸 worktree 라 보통은 있어요.
 - **③ 봉인** — `010_0.25_r1/SHA256SUMS` 의 sha256 = `EXP_SUMS` · 거기 적힌 파일 일치 · 봉인 단계가 `02_open_relax_r1.in` 하나 (01 은 manifest 에서 옮겨 온 상태라 이 잡에서 안 돌아요) ·
   `R0.txt` 의 `NGPU=3 PER_CARD_GB=16.94 … R0_SOURCE=parent_estimate` 와 `LIMIT_GB=23` (부모 어림 · 실행기 R0 게이트가 16.94 ≤ 23 으로 통과시켜요) · 정본 PP 목록 · `~/work/pseudo` · 실행기 sha256 `a2c302fd…`.
 - **④ 제출** — `-J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00` (실행기 머리 6 일을 제출 줄로 덮어요 · 코드는 그대로) · `--export` 는 장 수 · 입력 · worktree · 두 핀 + `HOME` · `PATH` · `LD_LIBRARY_PATH` (`ALL` 안 씀 · `RUN_DIR` 없음).
@@ -134,9 +133,9 @@ R0 게이트는 `NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=… ·
 
 ```bash
 set +H
-# DEM 03 2단계 — 010 카드 R1 다시 돌리기 gbrlx010r1 (3 장 · -t 7-00:00:00 · 사슬당 한 번) 제출 · 결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1 (1저자 = 사용자 · 12-15 비준)
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
-EXP_SUMS=FILL_AFTER_PREPARE_RERUN; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
+# DEM 03 2단계 — 010 카드 R1 다시 돌리기 gbrlx010r1 (3 장 · -t 7-00:00:00 · 사슬당 한 번) 제출 · 결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1 (1저자 = 사용자 · 12-15 비준) · 결과 전 개정 D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent (예외 = 402147 02 좌표만 · 01 = 기존 증거 수준)
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+EXP_SUMS=035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
 ( echo "== ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 봉인 핀 채움 · 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)" \
  && { printf '%s\n' "$EXP_SUMS" | grep -qxE '[0-9a-f]{64}' || { echo "⛔ EXP_SUMS 가 아직 자리표시다 — prepare --rerun 뒤 010_0.25_r1/SHA256SUMS 의 sha256 을 채운 판을 받아 붙인다"; false; }; } \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } \
