@@ -7,6 +7,7 @@
   여는 계산에서 뺌 · V3b 셋 = 끝면마다 최저 · H_TIE 0.01 Å) — 아래 '개정 2'.
     python3 tools/wad/gb_theta_uma.py v1-run   --src <1 단계 원자료 폴더> --out <폴더> [--device cuda] [--preflight] [--ckpt_sha256 <64 자>]
     python3 tools/wad/gb_theta_uma.py v1-judge --sealed <폴더>/v1_uma_energies.json --sha256 <64 자> [--dft_csv …] [--dft_result …] [--json <출력>]
+                                               [--driver_sha256 <64 자>] [--ckpt_sha256 <64 자>]   # GN P2-6 실행 당시 핀 (kgy 판정 블록이 넘긴다)
     python3 tools/wad/gb_theta_uma.py sweep    --candidates <candidates_<면>.json> --out <폴더> [--candidates_sha256 <64 자>] [--bulk_sha256 <64 자>]
                                                [--device cuda] [--preflight]      # --bulk_sha256 기본 = 카드 벌크 comp1 V0 (다른 값은 종료 8)
     python3 tools/wad/gb_theta_uma.py v3b-prepare --sweep <폴더>/sweep_111.json --sha256 <64 자> --out <새 폴더> [--r0_from <R0 탐침 잡 폴더>]
@@ -33,7 +34,8 @@ v1-run (카드 §5 V1 · §9): 1 단계 입력 17 → 탐침 둘이 δ 0 · 10 �
         weights_match · 보조 두 파일 핀) 를 못 넘음 (단일점 0 번 · 봉인 없음) · 원장을 못 읽음.
 v1-judge: 봉인 sha256 = --sha256 (+ .sha256 옆 파일) 일 때만 · 봉인 JSON 에 같은 키가 두 번이면 거부 · 최상위 driver_sha256 (64 자) · calc 의 체크포인트 칸 셋
   (checkpoint_sha256 · checkpoint.sha256 · loaded_checkpoint_sha256) = 원장 기준_체크포인트 (CKPT_LEDGER · 같은 키 두 번 · 못 읽음이면 거부 · GM P2-c — annotation 같은
-  사본 칸은 안 본다) · ΔE(δ)/A = (E − E(δ0 주)) / A × 16.0217663 (gb_rigid_separation read 와 같은 넓이 · 식) ·
+  사본 칸은 안 본다) · (GN P2-6) --driver_sha256 을 주면 최상위 driver_sha256 = 그 값 (꼴만이 아니라 실행 당시 드라이버 핀) · --ckpt_sha256 을 주면
+  작업 파일 원장 기준_체크포인트 = 그 값 (실행 판의 원장 blob — 미커밋 원장 거부) · ΔE(δ)/A = (E − E(δ0 주)) / A × 16.0217663 (gb_rigid_separation read 와 같은 넓이 · 식) ·
   ① |W_UMA^rigid(δ 10) − W_DFT^rigid(δ 10)| ≤ 0.05 J/m² (DFT 주 k) ② 15 점 ΔE(δ)/A RMSE ≤ 0.05 J/m² ·
   1 단계 G3 '통과' · CSV sha256 = 1 단계 결과 기록 · 넓이 = 1 단계 결과 기록 · δ0 의 DFT 값 = 0 일 때만 판정 (아니면 거부 · G3 면 '판정 못 함') ·
   화면 = 통과 / 못 넘음만 · --json = 게이트 표 (|Δ| · RMSE · 문턱 · 입력 sha256) — W 값은 어디에도 안 쓴다 (봉인 파일에만 있다) · 가짜 계산기 봉인은 판정 안 함.
@@ -79,8 +81,9 @@ v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 �
 
 ⛔ 못 하는 것:
   · V2 (2 단계 쌍정 UMA) · 판독 · 보고 CSV (카드 §2 보고_꼴) 는 없다 — 판독은 1저자가 부를 때 (V1 은 v1-judge 만).
-  · (GM P2-c · P2-d) 원장 (CKPT_LEDGER) 이 옳은지는 안 본다 — 원장 기록을 믿고 봉인 · 결박을 그 값과 맞댄다. v1-judge 는 봉인의 driver_sha256 이
-    64 자리인지만 보고 어느 드라이버인지는 모른다 (핀 대조는 kgy 회수 블록 · 클라우드 판정 블록 몫). 첫 평가 전 결박 잣대는 결박 기록 (info) 을 볼 뿐이다 —
+  · (GM P2-c · P2-d) 원장 (CKPT_LEDGER) 이 옳은지는 안 본다 — 원장 기록을 믿고 봉인 · 결박을 그 값과 맞댄다. v1-judge 는 --driver_sha256 · --ckpt_sha256 을
+    안 주면 봉인의 driver_sha256 이 64 자리인지만 보고 어느 드라이버인지는 모른다 (GN P2-6 — 실행 판의 PIN_CODE · 원장 blob 에서 그 둘을 읽어 넘기는 것은
+    클라우드 판정 블록 몫 · 이 도구는 받은 값과 맞댈 뿐 그 값이 맞는 판에서 왔는지는 못 본다). 첫 평가 전 결박 잣대는 결박 기록 (info) 을 볼 뿐이다 —
     평가 중의 지연 로드는 봉인 직전 활성 가중치 재검증이 본다.
   · 후보를 만들지 않는다 (gb_csl_bicrystal.py) · ①–⑤ 를 다시 보지 않는다 (④ 는 ⑦ 의 최저 δ 에서 다시 재어 기록만 · ③ 은 안 본다).
   · 개정 2 해석 (질문 · 카드에 없음): 열 수 있음 = 끝면 (만든 그대로 δ 0) 과 상태 (이완 끝) 가 둘 다 갈림 (둘 중 하나만 보면 결과가 다를 수 있다) ·
@@ -1089,14 +1092,18 @@ def _cleanup_v1_judge_on_cli_error(raw_argv, ap):
     return True
 
 
-def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None):
-    """V1 게이트 표 — ① |Δ|(δ 10) ② RMSE (15 점). 1 단계 정본 17 개 입력 sha256 · 단일 체크포인트 결박까지 대조. 반환 표 (dict). 화면 = 통과 / 못 넘음만."""
+def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None,
+             want_driver_sha=None, want_ckpt_sha=None):
+    """V1 게이트 표 — ① |Δ|(δ 10) ② RMSE (15 점). 1 단계 정본 17 개 입력 sha256 · 단일 체크포인트 결박까지 대조. 반환 표 (dict). 화면 = 통과 / 못 넘음만.
+    GN P2-6: want_driver_sha (--driver_sha256) 를 주면 봉인 최상위 driver_sha256 = 그 값 (꼴만이 아니라 실행 당시 핀 — 판정 블록이 실행 판의 PIN_CODE 에서 넘긴다) ·
+    want_ckpt_sha (--ckpt_sha256) 를 주면 작업 파일 원장 기준_체크포인트 = 그 값 (판정 블록이 실행 판의 원장 blob 에서 넘긴다 — 미커밋 원장 꼴 거부)."""
     protected = _v1_judge_protected(sealed=sealed, dft_csv=dft_csv, dft_result=dft_result, v1_src=v1_src)
     coll = _out_json_collision(out_json, protected)
     if coll:
         raise Refuse(f"출력 경로 (--json) 가 원본 {coll} 과 같은 파일을 가리킨다 — 원본 보호를 위해 삭제·덮어쓰기 없이 거부")
     try:
-        return _v1_judge_impl(sealed, sha, dft_csv=dft_csv, dft_result=dft_result, out_json=out_json, allow_mock=allow_mock, quiet=quiet, v1_src=v1_src)
+        return _v1_judge_impl(sealed, sha, dft_csv=dft_csv, dft_result=dft_result, out_json=out_json, allow_mock=allow_mock, quiet=quiet, v1_src=v1_src,
+                              want_driver_sha=want_driver_sha, want_ckpt_sha=want_ckpt_sha)
     except (Refuse, CannotJudge, SlabError):
         _clear_stale_out(out_json)
         raise
@@ -1107,7 +1114,11 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
         raise
 
 
-def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None):
+def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None,
+                   want_driver_sha=None, want_ckpt_sha=None):
+    for nm_, w_ in (("--driver_sha256", want_driver_sha), ("--ckpt_sha256", want_ckpt_sha)):   # GN P2-6: 판정 블록이 넘긴 실행 당시 핀 — 꼴이 틀리면 읽기 전에 거부
+        if w_ is not None and not _is_sha256(w_):
+            raise Refuse(f"v1-judge {nm_} 값이 64 자리 16 진수가 아니다 — 판정하지 않는다")
     with open(sealed, "rb") as _fh_sealed:
         sealed_bytes = _fh_sealed.read()
     got = hashlib.sha256(sealed_bytes).hexdigest()
@@ -1146,6 +1157,9 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
         raise Refuse(f"봉인 꼴 {S.get('schema')} ≠ {V1_SCHEMA}")
     if not _is_sha256(S.get("driver_sha256")):   # GM P2-c: 드라이버 sha256 은 최상위 칸 (annotation 같은 안쪽 사본이 아니다)
         raise Refuse("V1 봉인 최상위 driver_sha256 이 없거나 64 자리 16 진수가 아니다 — 드라이버 결박 없는 봉인 거부")
+    if want_driver_sha is not None and S["driver_sha256"] != want_driver_sha:   # GN P2-6: 꼴만이 아니라 실행 당시 드라이버 핀과 같아야
+        raise Refuse(f"V1 봉인 최상위 driver_sha256 ({S['driver_sha256'][:16]}) ≠ 실행 당시 드라이버 핀 --driver_sha256 ({want_driver_sha[:16]}) — "
+                     f"실행 판 (node.txt 의 commit) 의 PIN_CODE 와 다른 드라이버로 돈 봉인은 판정하지 않는다")
     calc_rec = S.get("calc") or {}
     if not isinstance(calc_rec, dict):
         raise Refuse("V1 봉인 calc 기록이 dict 가 아니다")
@@ -1167,6 +1181,9 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
             raise Refuse("V1 봉인 calc.loaded_checkpoint_sha256 누락 또는 calc.checkpoint.sha256 과 다르다")
         # GM P2-c: calc 의 체크포인트 칸 셋을 원장 기준_체크포인트와 직접 대조 — 셋이 서로만 같은 봉인 · 원장 값이 annotation 같은 사본 칸에만 있는 봉인을 거부
         led_ck = ledger_ckpt_sha()
+        if want_ckpt_sha is not None and led_ck != want_ckpt_sha:   # GN P2-6: 작업 파일 원장 = 판정 블록이 실행 판의 원장 blob 에서 읽은 값
+            raise Refuse(f"작업 파일 원장 기준_체크포인트 ({led_ck[:16]}) ≠ --ckpt_sha256 ({want_ckpt_sha[:16]}) — 실행 판의 원장 blob 과 다른 원장 "
+                         f"(미커밋 · 바뀐 원장) 으로는 판정하지 않는다")
         for nm_, v_ in (("calc.checkpoint_sha256", calc_rec.get("checkpoint_sha256")), ("calc.checkpoint.sha256", ck_ok.get("sha256")),
                         ("calc.loaded_checkpoint_sha256", calc_rec.get("loaded_checkpoint_sha256"))):
             if v_ != led_ck:
@@ -3811,6 +3828,18 @@ def _selftest():
         h_nodrv = _seal(sp_nodrv, {**{k_: v_ for k_, v_ in sv.items() if k_ != "driver_sha256"}, "annotation": {"driver_sha256": "d" * 64}})
         ck("N5 GM P2-c v1-judge: 최상위 driver_sha256 없음 (annotation 에만) → 거부",
            raises(lambda: v1_judge(sp_nodrv, h_nodrv, cp_gm, rp_gm, quiet=True), match="최상위 driver_sha256"))
+        # ── GP-B (Codex GN P2-6 · B/judge.json driver_mismatch · uncommitted_ledger): 판정 블록이 넘기는 실행 당시 핀 — --driver_sha256 (실행 판 PIN_CODE 의 드라이버) ·
+        #   --ckpt_sha256 (실행 판의 원장 blob) · 꼴만 보던 드라이버 · 작업 파일 원장만 보던 체크포인트를 그 값과 맞댄다
+        ck("P5 GP-B v1-judge --driver_sha256 = 봉인 최상위 driver_sha256 · --ckpt_sha256 = 작업 파일 원장 = 봉인 칸 셋 → 통과",
+           v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True, want_driver_sha="d" * 64, want_ckpt_sha="a" * 64)["V1_pass"])
+        ck("N5 GP-B v1-judge --driver_sha256 ≠ 봉인 최상위 driver_sha256 (꼴은 맞음 — 드라이버 · node.txt 를 같이 바꾼 회수본 꼴) → 거부",
+           raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True, want_driver_sha="1" * 64), match="실행 당시 드라이버 핀"))
+        ck("N5 GP-B v1-judge --driver_sha256 꼴 아님 (대문자) → 거부 (읽기 전)",
+           raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True, want_driver_sha="D" * 64), match="--driver_sha256 값이 64 자리"))
+        ck("N5 GP-B v1-judge --ckpt_sha256 ≠ 작업 파일 원장 (봉인 칸 셋 = 작업 파일 원장 — 미커밋 원장 + 맞춘 봉인 꼴) → 거부",
+           raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True, want_ckpt_sha="9" * 64), match="작업 파일 원장 기준_체크포인트"))
+        ck("N5 GP-B v1-judge --ckpt_sha256 꼴 아님 (63 자) → 거부 (읽기 전)",
+           raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True, want_ckpt_sha="a" * 63), match="--ckpt_sha256 값이 64 자리"))
         # FP P1-5 v1-judge: 빈 .sha256 · DFT 기록 누락 · 손상 JSON · 비UTF-8 등 모든 예외에서 기존 통과 --json 무효화
         g_stale = os.path.join(T, "v1_stale_gate.json")
         sp_st = os.path.join(T, "sealed_stale_test.json")
@@ -3916,6 +3945,14 @@ def _selftest():
             rc_dupj = _run_cli_rc(["v1-judge", "--sealed", sp_al, "--json", g_fv, "--json", g_fv2, "--sha256", h_al, "--dft_csv", cp, "--dft_result", rp_])
             ck("N5 FV P1-2 중복 --json → 종료 2 · 모호한 출력 둘 다 미삭제",
                rc_dupj == 2 and os.path.isfile(g_fv) and _sha(g_fv) == g_fv_sha and os.path.isfile(g_fv2), rc_dupj)
+            # GP-B (GN P2-6) CLI: --driver_sha256 · --ckpt_sha256 이 v1_judge 로 간다 (다르면 종료 2 · 같으면 판정 · 두 번이면 종료 2)
+            cli_base = ["v1-judge", "--sealed", sp_al, "--sha256", h_al, "--dft_csv", cp, "--dft_result", rp_]
+            rc_gpd = _run_cli_rc(cli_base + ["--driver_sha256", "1" * 64])
+            rc_gpc = _run_cli_rc(cli_base + ["--ckpt_sha256", "9" * 64])
+            rc_gpok = _run_cli_rc(cli_base + ["--driver_sha256", "d" * 64, "--ckpt_sha256", "a" * 64])
+            rc_gpdd = _run_cli_rc(cli_base + ["--driver_sha256", "1" * 64, "--driver_sha256", "d" * 64])   # 뒤 값 = 맞는 핀 — 두 번 받으면 뒤가 이겨 통과할 꼴
+            ck("N5 GP-B CLI --driver_sha256 ≠ 봉인 → 종료 2 · --ckpt_sha256 ≠ 원장 → 종료 2 · 같은 둘 → 판정 (0 · 1) · --driver_sha256 두 번 → 종료 2",
+               (rc_gpd, rc_gpc, rc_gpdd) == (2, 2, 2) and rc_gpok in (0, 1), (rc_gpd, rc_gpc, rc_gpok, rc_gpdd))
         finally:
             sys.argv = old_argv_fs
         # FV P0-1 & P2: 구형 부분집합 변환 · 미등록 변환 · single_param 개수 2 · pre_eval/pre_seal 누락 거부
@@ -5532,7 +5569,10 @@ def main():
     ap.add_argument("--calc", default="uma", choices=("uma", "lj", "emt"), help="lj · emt = 시험용 (봉인에 적힌다 · v1-judge 는 uma 봉인만 판정)")
     ap.add_argument("--preflight", action="store_true", help="입력 점검만 (계산기 안 부름 · 파일 안 씀)")
     ap.add_argument("--ckpt_sha256", action=_OnceAction,
-                    help="v1-run (uma): 기대 체크포인트 sha256 (없으면 원장 기준_체크포인트) — 실제 계산기 결박 · 첫 평가 전 결박 잣대 (GM P2-d · kgy 실행기가 넘긴다)")
+                    help="v1-run (uma): 기대 체크포인트 sha256 (없으면 원장 기준_체크포인트) — 실제 계산기 결박 · 첫 평가 전 결박 잣대 (GM P2-d · kgy 실행기가 넘긴다) · "
+                         "v1-judge: 실행 판의 원장 blob 값 — 작업 파일 원장 = 이 값 (GN P2-6 · 판정 블록이 넘긴다)")
+    ap.add_argument("--driver_sha256", action=_OnceAction,
+                    help="v1-judge: 실행 당시 드라이버 핀 (실행 판 PIN_CODE 의 gb_theta_uma.py sha256) — 봉인 최상위 driver_sha256 = 이 값 (GN P2-6 · 판정 블록이 넘긴다)")
     ap.add_argument("--sealed", action=_OnceAction)
     ap.add_argument("--sha256", action=_OnceAction)
     ap.add_argument("--dft_csv", action=_OnceAction, default=os.path.join(REPO, DFT_CSV_DEFAULT))
@@ -5570,7 +5610,8 @@ def main():
             if not (a.sealed and a.sha256):
                 _cleanup_v1_judge_on_cli_error(raw_argv, ap)
                 ap.error("v1-judge 에는 --sealed · --sha256 이 필요하다 (sha256 을 open_items · 카드에 먼저 적은 뒤)")
-            t = v1_judge(a.sealed, a.sha256, a.dft_csv, a.dft_result, out_json=a.json, v1_src=a.v1_src)
+            t = v1_judge(a.sealed, a.sha256, a.dft_csv, a.dft_result, out_json=a.json, v1_src=a.v1_src,
+                         want_driver_sha=a.driver_sha256, want_ckpt_sha=a.ckpt_sha256)
             return 0 if t["V1_pass"] else 1
         if a.cmd == "sweep":
             if not (a.candidates and (a.out or a.preflight)):
@@ -5821,6 +5862,13 @@ MUTANTS = (
     ('m211 GM P2-d v1_run 원장 기대값 안 넘김 (--ckpt_sha256 없으면 None)', '    want_ck = (want_ckpt_sha or ledger_ckpt_sha()) if calc_kind == "uma" else None', '    want_ck = want_ckpt_sha'),
     ('m212 GM P2-d --ckpt_sha256 꼴 검사 끔', '    if want_ckpt_sha is not None and not _is_sha256(want_ckpt_sha):', '    if False:'),
     ('m213 GM P2-c 같은 키 거부 끔 (hook 이 덮어씀)', '        if k in d:\n            raise ValueError(f"JSON 에 같은 키가 두 번', '        if False:\n            raise ValueError(f"JSON 에 같은 키가 두 번'),
+    ('m214 GP-B v1-judge 실행 당시 드라이버 핀 대조 끔 (GN P2-6)', '    if want_driver_sha is not None and S["driver_sha256"] != want_driver_sha:', '    if False:'),
+    ('m215 GP-B v1-judge 작업 파일 원장 = --ckpt_sha256 대조 끔 (GN P2-6)', '        if want_ckpt_sha is not None and led_ck != want_ckpt_sha:', '        if False:'),
+    ('m216 GP-B v1-judge 핀 꼴 검사 끔', '        if w_ is not None and not _is_sha256(w_):', '        if False:'),
+    ('m217 GP-B CLI 가 --driver_sha256 을 안 넘김', 'want_driver_sha=a.driver_sha256, want_ckpt_sha=a.ckpt_sha256)', 'want_driver_sha=None, want_ckpt_sha=a.ckpt_sha256)'),
+    ('m218 GP-B CLI 가 v1-judge 에 --ckpt_sha256 을 안 넘김', 'want_driver_sha=a.driver_sha256, want_ckpt_sha=a.ckpt_sha256)', 'want_driver_sha=a.driver_sha256, want_ckpt_sha=None)'),
+    ('m219 GP-B v1_judge 가 판독에 핀을 안 넘김', '                              want_driver_sha=want_driver_sha, want_ckpt_sha=want_ckpt_sha)', '                              want_driver_sha=None, want_ckpt_sha=None)'),
+    ('m220 GP-B --driver_sha256 두 번 허용 (뒤 값이 이김)', '    ap.add_argument("--driver_sha256", action=_OnceAction,', '    ap.add_argument("--driver_sha256",'),
 )
 
 if __name__ == "__main__":
