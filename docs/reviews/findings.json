@@ -27281,17 +27281,19 @@
   {
    "id": "W1HKC-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H7-P302 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-V07-RECHECK-1216 · 리뷰 핀 5b0a0ba95 · fix1 cfbe44e6c · ZIP a5822755 · stable patch-id 619b9eeacf72 · 반입 514c35f60)",
    "opened_in": "docs/reviews/codex_review_w1h_v07_recheck_20261216.md",
    "title": "순회 비용 문장 — 공유 리스트를 16 번 겹치면 고유 리스트 16 개에 잎 검사 65,536 회 = '고유 객체 수에 선형' 은 성립하지 않음",
-   "note": "판정문 Q4 · 증거 nested.py · 자리 = H 943–979 (현재 경로의 객체만 기억) · 권고 = '공유를 펼친 입력 크기 · 생성한 오류 경로 문자열 총길이에 비례' 로 범위를 적음 · JSON 의 독립 노드엔 공유 없음 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · DOC-1 = 비용 문장 정정 (등록 A-11 · 증거 §6 · v0.7 증거 README FIX-2 행 ⛔ 표지) · 시간 상한 = test_72 · Codex W1H-V08-RECHECK-1217 (docs/reviews/codex_review_w1h_v08_recheck_20261217.md 표 H7-P302) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 선행 빈 열쇠의 경로 비용이 문장 밖 (extra.py paths · 빈 키 깊이 0/256 · 경로 글 658 자 같은데 연결 방문 256 → 65,792) · 정정안 = \"공유를 펼친 입력과 각 오류 경로에서 선행 빈 키를 지우기 전까지 거친 구성 요소 및 문자열 길이를 합산한다\" · 처분 = docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 (1저자 결정 전) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 문구만 고침 (v0.8 증거 README §6 · 등록 A-11 에 ⛔ 정정 · 원문 그대로 · 도구 v0.8 설명 문장은 핀 유지로 그대로 = 다음 판)",
-   "claimed_fixed_sha": "7672602ca",
+   "note": "판정문 Q4 · 증거 nested.py · 자리 = H 943–979 (현재 경로의 객체만 기억) · 권고 = '공유를 펼친 입력 크기 · 생성한 오류 경로 문자열 총길이에 비례' 로 범위를 적음 · JSON 의 독립 노드엔 공유 없음 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · DOC-1 = 비용 문장 정정 (등록 A-11 · 증거 §6 · v0.7 증거 README FIX-2 행 ⛔ 표지) · 시간 상한 = test_72 · Codex W1H-V08-RECHECK-1217 (docs/reviews/codex_review_w1h_v08_recheck_20261217.md 표 H7-P302) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 선행 빈 열쇠의 경로 비용이 문장 밖 (extra.py paths · 빈 키 깊이 0/256 · 경로 글 658 자 같은데 연결 방문 256 → 65,792) · 정정안 = \"공유를 펼친 입력과 각 오류 경로에서 선행 빈 키를 지우기 전까지 거친 구성 요소 및 문자열 길이를 합산한다\" · 처분 = docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 (1저자 결정 전) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 문구만 고침 (v0.8 증거 README §6 · 등록 A-11 에 ⛔ 정정 · 원문 그대로 · 도구 v0.8 설명 문장은 핀 유지로 그대로 = 다음 판) · 문구 정정 = 14f072c85 (claimed_fixed · Codex 재확인 전 · 시험 없음 = 문서만)",
+   "claimed_fixed_sha": "14f072c85",
    "evidence_tests": [
     "scripts/test_suyoung_3d_wave1h.py",
-    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md"
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
+    "docs/reviews/codex_review_w1h_v08_recheck_20261217.md"
    ]
   },
   {
