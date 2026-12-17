@@ -26,9 +26,13 @@
 #     하나라도 있으면 멈춤 (GL R17) · nvidia-smi 는 SMI_T 초 한도 (+ SMI_K 초 뒤 KILL · GM P3) · CUDA_VISIBLE_DEVICES 는 지운다 (nvidia-smi 가 본 그 장을 torch 가 쓰게) —
 #     화면 앱은 계산 프로세스가 아니라 지나간다 (li2s 12-15 kgy 블록과 같은 값 · V1 은 156 원자 단일점이라 ≈ 2–3 GB — kgy 398 원자 UMA 탐침 최대 2,666 MiB 예약 · 남는 몫 ≥ 16 GB).
 #     제한 갈래 (사용자 결정 2026-12-17 '합계와 사용률' · kgy 는 계산 프로세스 조회가 종료 1 · 'Process-level GPU information is restricted.' 한 줄): 계산 프로세스 조회가
-#     꼭 그 종료 · 그 한 줄 (stdout · stderr 어느 쪽이든) 일 때만 — 카드 합계 ≤ 8,000 MiB 이고 사용률 표본 UTIL_N 개 (UTIL_EVERY 초 간격 · 표본마다 한도) 가 다 정수 한 줄 ·
-#     ≤ UTIL_MAX % (30 — 사용자 12-17 '30 % 로 올림': kgy 는 우리 잡이 없어도 사용률 13–20 % · 카드 3,803 MiB 라 10 % 면 늘 멈춘다) 면 '남의 계산 없음' 으로 보고 그 사실을 화면 · gates.txt · node.txt · chain.log 에 적는다 (감시 화면에도) · 그 밖 (다른 문구 · 다른 종료 · 한도 넘김 ·
-#     사용률 조회 실패 · 정수 아님 · 문턱 넘음) 은 지금처럼 멈춤 · 실행 중 프로세스 표본이 막히면 그 표본 대신 카드 사용률을 gpu_util.csv 에 적는다.
+#     종료 꼭 1 이고 출력 (stdout · stderr 합쳐 · 끝 줄바꿈을 표지로 보존 — GN P2-3) 이 바이트 그대로 그 문구 (끝 줄바꿈 0–1 개) 일 때만 — 카드 합계 ≤ 8,000 MiB 이고
+#     표본 UTIL_N 개 (산술 반복 `for ((i=1; i<=UTIL_N; i++))` · UTIL_EVERY 초 간격 · 간격 sleep 실패 = 멈춤 · GN P1-2) 를 표본마다 한 조회
+#     (--query-gpu=memory.used,utilization.gpu · timeout -k) 로 읽어 — 꼭 한 줄 · 칸 꼭 둘 · 칸마다 양끝 빈칸만 떼고 ^[0-9]{1,6}$ · 메모리 ≤ GPU_TOTAL_MAX · 사용률 ≤ UTIL_MAX %
+#     (30 — 사용자 12-17 '30 % 로 올림': kgy 는 우리 잡이 없어도 사용률 13–20 % · 카드 3,803 MiB 라 10 % 면 늘 멈춘다) — 유효 표본 3 개가 다 모일 때만 '남의 계산 없음' 으로 보고
+#     그 사실을 화면 · gates.txt · node.txt · chain.log 에 적는다 (감시 화면에도) · 그 밖 (다른 문구 · 다른 종료 · 빈 줄 더 · 조회 실패 · 꼴 다름 · 문턱 넘음 · 표본 모자람) 은 멈춤 ·
+#     검사 (--check) · 시작 때 · 드라이버 직전 세 곳이 같은 함수 (gpu_ok) · 실행 중 프로세스 표본이 막히면 그 표본 대신 카드 사용률을 gpu_util.csv 에 적는다 ·
+#     실행 중 표본 (카드 메모리 · 사용률 · 계산 프로세스) 이 실패하거나 꼴이 다르면 시각 · 실패 상태를 chain.log 에 한 줄 (멈추지 않는다 · GN P2-4).
 #   코드 (GM P2-d) = 블록이 넘긴 PC (PIN_CODE 여섯 줄 '<sha256>  <경로>' 의 sha256) — --run 은 핀 여섯 (CODE_FILES · 핀 생성기가 드라이버 닫힘과 맞대 본다) 을
 #     계산 폴더 code/ 로 복사한 직후와 드라이버 바로 앞 (GPU 문턱 다음) 에 그 사본 목록의 sha256 = PC 를 본다 · 드라이버 · preflight 는 그 사본에서 돈다 ·
 #     드라이버에 --ckpt_sha256 = 원장 (CK) 을 넘긴다 (드라이버가 첫 평가 전에 결박 탐침과 같은 잣대를 본다).
@@ -43,8 +47,9 @@
 #   다른 사용자 프로세스의 이름은 모른다 (nvidia-smi 의 PID · 메모리만) · 홈이 링크면 멈춘다 · 진짜 UMA 로드 · GPU 는 selftest 가 못 본다 (가짜 python · LJ · CPU) ·
 #   결박 탐침은 CPU 에서 모델을 세우는 데까지다 — GPU 로 옮긴 뒤 · 첫 평가 (지연 초기화) 중의 추가 로드는 못 본다 (그건 --run 의 드라이버 결박이 · 가중치 증명 추적 구간은 relax_uma_d3 머리) ·
 #   --run 은 결박 탐침을 다시 돌리지 않는다 (드라이버가 GPU 에서 실물 결박을 하고 첫 평가 전에 같은 잣대 v1_bind_probe_report 를 본다).
-#   제한 갈래의 '남의 계산 없음' 은 카드 합계 · 사용률 표본 (몇 초) 으로 미루어 본 것이다 — 표본 사이에 잠깐 도는 계산 · 메모리가 적고 사용률이 낮은 남의 프로세스는 못 가린다
-#   (사용자 결정 12-17 이 받은 한계 · 시작 뒤 경합은 지금처럼 막지 않고 표본만). 실행기 자신은 worktree 에서 돈다 (bash 는 스크립트를 읽어 가며 돈다) — 코드 사본 대조는
+#   제한 갈래의 '남의 계산 없음' 은 카드 합계 · 표본 (메모리 · 사용률 · 몇 초) 으로 미루어 본 것이다 — 표본 사이에 잠깐 도는 계산 · 메모리가 적고 사용률이 낮은 남의 프로세스는 못 가린다
+#   (사용자 결정 12-17 이 받은 한계 · 시작 뒤 경합은 지금처럼 막지 않고 표본만 · 실패한 표본은 chain.log 에 남길 뿐 멈추지 않는다) · GPU 독점 증명이 아니다 ·
+#   제한 문구 대조는 bash 변수로 한다 — 출력의 NUL 바이트는 bash 가 버린다 (그 꼴은 nvidia-smi 출력이 아니라 안 본다). 실행기 자신은 worktree 에서 돈다 (bash 는 스크립트를 읽어 가며 돈다) — 코드 사본 대조는
 #   복사한 순간의 바이트가 핀과 같음을 보일 뿐 · 실행 중에 worktree 의 실행기를 고치면 막지 못한다.
 set -u
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a   # 원장 기준_체크포인트 sha256
@@ -119,6 +124,14 @@ VERS_LINE=""; GPU_LINE=""; GPU_MODE=""; CK_REL=""; PC=""
 
 say() { printf '%s\n' "$*"; }
 tilde() { case $1 in "$HOME"/*) printf '~%s' "${1#"$HOME"}";; "$HOME") printf '~';; *) printf '%s' "$1";; esac; }
+trim_sp() { local x=$2; x=${x#"${x%%[! ]*}"}; printf -v "$1" '%s' "${x%"${x##*[! ]}"}"; }   # trim_sp <변수> <글> — 양끝 빈칸 (스페이스) 만 뗀다 · 안쪽 빈칸 · 탭 · 줄바꿈은 그대로 (그러면 정수 꼴에서 떨어진다 · GN P2-3) · 명령 치환을 안 써서 끝 줄바꿈도 안 지운다
+int6() { [[ $1 =~ ^[0-9]{1,6}$ ]]; }   # 정수 꼴: 숫자 1–6 자리만 — 부호 · 소수점 · 안쪽 빈칸 ('2 1') · 과대 정수 · 빈 칸 거부 (GN P2-3 · 그 뒤 [ -le ] 비교는 오류가 날 수 없다)
+apps_q() {  # 계산 프로세스 조회 한 번 → APPS (stdout · stderr 합친 출력 · 끝 줄바꿈 보존 — 표지 x 로 잡고 뗀다 · GN P2-3) · APPS_RC (그 조회의 종료)
+  APPS=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>&1; r=$?; printf x; exit "$r"); APPS_RC=$?; APPS=${APPS%x}
+}
+restricted() {  # 제한 갈래: 종료 꼭 1 · 출력 = RESTRICTED_MSG 그대로 (끝 줄바꿈 0 개 또는 1 개만 — 빈 줄 더 · 빈칸 더 · 다른 줄은 아니다 · 사용자 결정 12-17 · GN P2-3)
+  [ "$APPS_RC" = 1 ] && { [ "$APPS" = "$RESTRICTED_MSG" ] || [ "$APPS" = "$RESTRICTED_MSG"$'\n' ]; }
+}
 
 home_ok() {  # 홈 · ~/work/runs 의 실제 경로 = $HOME 글자 — 실제 경로는 화면에 안 찍는다
   local hp
@@ -171,53 +184,60 @@ ckpt_ok() {  # uma-s-1p1.pt 꼭 하나 · 실제 경로 홈 안 일반 파일 ·
 }
 
 gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프로세스마다 < 문턱 · 계산 프로세스 줄은 다 '정수, 정수' (그 밖 = 메모리 모름 · GL R17) · nvidia-smi 마다 한도 SMI_T 초 (+ SMI_K 초 뒤 KILL)
-  #   제한 갈래 (사용자 결정 12-17 '합계와 사용률'): 계산 프로세스 조회가 종료 1 이고 출력 (stdout · stderr 합쳐) 이 꼭 RESTRICTED_MSG 한 줄일 때만 →
-  #   카드 합계 ≤ GPU_TOTAL_MAX · 사용률 표본 UTIL_N 개 (UTIL_EVERY 초 간격 · 표본마다 한도) 다 정수 한 줄 ≤ UTIL_MAX % → 통과 (GPU_MODE=restricted · 화면 '제한 갈래 ✓')
-  local q n idx name used total apps arc np big unk u umax=0 us="" i
+  #   제한 갈래 (사용자 결정 12-17 '합계와 사용률' · GN P1-2 · P2-3): 계산 프로세스 조회가 종료 꼭 1 · 출력이 바이트 그대로 RESTRICTED_MSG (끝 줄바꿈 0–1 개) 일 때만 →
+  #   카드 합계 ≤ GPU_TOTAL_MAX · 표본 UTIL_N 개 (산술 반복 · UTIL_EVERY 초 간격 · sleep 실패 = 멈춤) 를 표본마다 한 조회 (memory.used,utilization.gpu) 로 —
+  #   꼭 한 줄 · 칸 꼭 둘 · 칸마다 양끝 빈칸만 떼고 ^[0-9]{1,6}$ · 메모리 ≤ GPU_TOTAL_MAX · 사용률 ≤ UTIL_MAX · 유효 표본 3 개 → 통과 (GPU_MODE=restricted · 화면 '제한 갈래 ✓')
+  #   비교는 다 '넘어야 통과' 꼴 ([ … -le … ] && … || 멈춤) — 비교 오류 (종료 2) 가 통과로 새지 않는다 (GN P2-3)
+  local q n idx name used total np big unk s m u i nv=0 us=""
   GPU_MODE=""
   q=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null) || { say "⛔ nvidia-smi 실패 (오류 또는 ${SMI_T} 초 넘김) — GPU 를 못 본다"; return 1; }
   n=$(printf '%s\n' "$q" | grep -c .)
   [ "$n" = 1 ] || { say "⛔ 보이는 GPU $n 장 ≠ 1"; return 1; }
   IFS=, read -r idx name used total <<< "$q"
-  name=$(printf '%s' "$name" | sed 's/^ *//; s/ *$//'); used=$(printf '%s' "$used" | tr -d ' '); total=$(printf '%s' "$total" | tr -d ' ')
+  trim_sp name "$name"; trim_sp used "$used"; trim_sp total "$total"
   case $name in *"$GPU_NAME"*) ;; *) say "⛔ GPU 가 RTX 3090 이 아니다 ($name)"; return 1;; esac
   # 계산 프로세스 조회는 stdout · stderr 를 같이 받는다 — 제한 문구가 어느 쪽으로 오는지 모른다 (정상 길에 다른 줄이 섞여도 '정수, 정수' 가 아니면 멈춤 · 안전한 쪽)
-  apps=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>&1); arc=$?
-  if [ "$arc" = 1 ] && [ "$apps" = "$RESTRICTED_MSG" ]; then
+  apps_q
+  if restricted; then   # 제한 갈래 (검사 · 시작 때 · 드라이버 직전 같은 잣대)
     GPU_LINE="$name · 합계 $used / $total MiB · 계산 프로세스 조회 막힘"
-    if ! [[ $used =~ ^[0-9]+$ ]] || [ "$used" -gt "$GPU_TOTAL_MAX" ]; then
-      say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 제한 갈래 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB) — 빌 때 다시"; return 1
-    fi
-    for i in $(seq "$UTIL_N"); do
-      [ "$i" = 1 ] || sleep "$UTIL_EVERY"
-      u=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null) ||
-        { say "⛔ GPU 사용률 조회 실패 (제한 갈래 · 오류 또는 ${SMI_T} 초 넘김) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
-      u=$(printf '%s' "$u" | tr -d ' ')
-      [[ $u =~ ^[0-9]+$ ]] || { say "⛔ GPU 사용률 표본이 정수 한 줄이 아니다 (제한 갈래 · [N/A] · 여러 줄 · 빈 줄) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
-      us="$us${us:+ · }$u"; [ "$u" -gt "$umax" ] && umax=$u
+    { int6 "$used" && [ "$used" -le "$GPU_TOTAL_MAX" ]; } ||
+      { say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 제한 갈래 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB · 합계는 정수 1–6 자리) — 빌 때 다시"; return 1; }
+    for ((i = 1; i <= UTIL_N; i++)); do
+      if [ "$i" -gt 1 ]; then
+        sleep "$UTIL_EVERY" || { say "⛔ 표본 간격 대기 (sleep $UTIL_EVERY) 실패 — 제한 갈래 표본을 못 모은다 · 계속이면 이 화면을 보내 주세요"; return 1; }
+      fi
+      s=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null; r=$?; printf x; exit "$r") ||
+        { say "⛔ GPU 표본 조회 실패 (표본 $i · 제한 갈래 · 메모리 + 사용률 · 오류 또는 ${SMI_T} 초 넘김) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
+      s=${s%x}; s=${s%$'\n'}; m=""; u=""   # 꼭 한 줄 · 칸 꼭 둘 = 쉼표가 있고 두 칸이 다 정수 꼴 (줄바꿈 · 쉼표 · 빈칸이 칸에 더 들면 정수 꼴에서 떨어진다)
+      case $s in *,*) trim_sp m "${s%%,*}"; trim_sp u "${s#*,}";; esac
+      { int6 "$m" && int6 "$u"; } ||
+        { say "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 $i · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
+      us="$us${us:+ · }$m/$u"
+      { [ "$m" -le "$GPU_TOTAL_MAX" ] && [ "$u" -le "$UTIL_MAX" ]; } ||
+        { say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE → 표본 (메모리 MiB / 사용률 %) $us · 제한 갈래 문턱: 표본마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX %) — 빌 때 다시"; return 1; }
+      nv=$((nv + 1))
     done
-    GPU_LINE="$GPU_LINE → 사용률 표본 $UTIL_N 개 ($us %)"
-    if [ "$umax" -gt "$UTIL_MAX" ]; then
-      say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 제한 갈래 문턱: 사용률 표본마다 ≤ $UTIL_MAX %) — 빌 때 다시"; return 1
-    fi
+    [ "$nv" -ge 3 ] ||
+      { say "⛔ 제한 갈래 유효 표본 $nv 개 (UTIL_N $UTIL_N · 3 개 이상이어야) — 남의 계산을 못 가린다"; return 1; }
+    GPU_LINE="$GPU_LINE → 표본 $nv 개 (메모리 MiB / 사용률 %: $us)"
     GPU_MODE=restricted
-    say "  GPU    제한 갈래 ✓ — $GPU_LINE (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 문턱 합계 ≤ $GPU_TOTAL_MAX MiB · 사용률 표본마다 ≤ $UTIL_MAX %)"
+    say "  GPU    제한 갈래 ✓ — $GPU_LINE (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 문턱 합계 · 표본마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX %)"
     return 0
   fi
-  [ "$arc" = 0 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (종료 $arc · 오류 또는 ${SMI_T} 초 넘김 — 제한 갈래는 종료 1 + 꼭 그 한 줄일 때만)"; return 1; }
+  [ "$APPS_RC" = 0 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (종료 $APPS_RC · 오류 또는 ${SMI_T} 초 넘김 — 제한 갈래는 종료 1 + 꼭 그 한 줄일 때만)"; return 1; }
   # GL R17 (agy C-P3-1): 빈 줄이 아닌 줄은 다 '정수, 정수' 여야 한다 — 쉼표 없는 [N/A] · 'Insufficient Permissions' 같은 줄을 빈 목록으로 읽지 않는다
-  np=$(printf '%s\n' "$apps" | awk 'NF > 0 {c++} END {print c + 0}')
-  big=$(printf '%s\n' "$apps" | awk -v m="$GPU_PROC_MAX" '/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ { split($0, f, ","); if (f[2] + 0 >= m) c++ } END {print c + 0}')
-  unk=$(printf '%s\n' "$apps" | awk 'NF > 0 && !/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ {c++} END {print c + 0}')
+  np=$(printf '%s\n' "$APPS" | awk 'NF > 0 {c++} END {print c + 0}')
+  big=$(printf '%s\n' "$APPS" | awk -v m="$GPU_PROC_MAX" '/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ { split($0, f, ","); if (f[2] + 0 >= m) c++ } END {print c + 0}')
+  unk=$(printf '%s\n' "$APPS" | awk 'NF > 0 && !/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ {c++} END {print c + 0}')
   GPU_LINE="$name · 합계 $used / $total MiB · 계산 프로세스 $np 개"
   if [ "$unk" != 0 ]; then
     say "⛔ GPU 계산 프로세스 줄 $unk 개가 '정수, 정수' 가 아니다 (메모리 모름 $unk — [N/A] · 권한 · 오류 줄이면 남의 계산을 못 가린다) — 빌 때 다시 · 계속이면 이 화면을 보내 주세요"
     return 1
   fi
-  if ! [[ $used =~ ^[0-9]+$ ]] || [ "$used" -gt "$GPU_TOTAL_MAX" ] || [ "$big" != 0 ]; then
-    say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 넘는 프로세스 $big) — 빌 때 다시"
+  { int6 "$used" && [ "$used" -le "$GPU_TOTAL_MAX" ] && [ "$big" = 0 ]; } || {
+    say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB (정수 1–6 자리) · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 넘는 프로세스 $big) — 빌 때 다시"
     return 1
-  fi
+  }
   GPU_MODE=procs
   say "  GPU    $GPU_LINE ✓ (문턱 합계 ≤ $GPU_TOTAL_MAX · 프로세스마다 < $GPU_PROC_MAX MiB)"
 }
@@ -321,7 +341,16 @@ run() {
   stop() { echo "STOP: $2" > STOPPED.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; fin "$1"; exit "$1"; }
   gpu_note() {  # 제한 갈래로 넘었으면 chain.log 에 한 줄 (사용자 결정 12-17 · 화면 · gates.txt 에는 gpu_ok 가 '제한 갈래 ✓' 줄을 이미 남겼다)
     [ "$GPU_MODE" = restricted ] || return 0
-    echo "[$(date '+%F %T')] GPU 제한 갈래 — 계산 프로세스 조회 막힘 · 카드 합계 · 사용률 표본으로 남의 계산 없음 (사용자 결정 12-17 '합계와 사용률' · $GPU_LINE)" >> chain.log
+    echo "[$(date '+%F %T')] GPU 제한 갈래 — 계산 프로세스 조회 막힘 · 카드 합계 · 표본 (메모리 · 사용률) 으로 남의 계산 없음 (사용자 결정 12-17 '합계와 사용률' · $GPU_LINE)" >> chain.log
+  }
+  gpu_node_last() {  # GN P2-4: 드라이버 직전 문턱이 넘은 갈래를 node.txt 에 따로 한 줄 (첫 검사는 프로세스 표 · 직전은 제한 갈래로 바뀐 꼴도 node.txt 에 남게)
+    case $GPU_MODE in
+      restricted) echo "GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · '$RESTRICTED_MSG') · $GPU_LINE";;
+      *) echo "GPU 프로세스 표 (드라이버 직전) — $GPU_LINE";;
+    esac >> node.txt
+  }
+  smp_fail() {  # GN P2-4: 실행 중 표본 실패 — 시각 · 무엇 · 실패 상태를 chain.log 에 한 줄 (멈추지 않는다 · 사용자 결정 12-17: 시작 뒤 경합은 표본만)
+    echo "[$(date '+%F %T')] GPU 표본 실패 — $1 (실행 중 · 멈추지 않는다)" >> chain.log
   }
   drv_alive() {  # $1 PID — 이 런의 드라이버 (인자에 $R/out) 가 아직 살아 있나 (좀비 · PID 재사용 · 남의 프로세스는 아니라고 본다)
     local st; st=$(sed -E 's/^[0-9]+ \(.*\) ([A-Z]).*/\1/' "/proc/$1/stat" 2>/dev/null) && [ -n "$st" ] && [ "$st" != Z ] &&
@@ -363,27 +392,33 @@ run() {
     echo "체크포인트 $CK_REL · $CK_BYTES B · sha256 $CK (원장 기준_체크포인트)"
     echo "GPU 문턱 합계 ≤ $GPU_TOTAL_MAX MiB · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 시작 때 $GPU_LINE"
     if [ "$GPU_MODE" = restricted ]; then
-      echo "GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · '$RESTRICTED_MSG') · 카드 합계 ≤ $GPU_TOTAL_MAX MiB · 사용률 표본 $UTIL_N 개 (${UTIL_EVERY} 초 간격) 마다 ≤ $UTIL_MAX % (사용자 결정 12-17 '합계와 사용률')"
+      echo "GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · '$RESTRICTED_MSG') · 카드 합계 ≤ $GPU_TOTAL_MAX MiB · 표본 $UTIL_N 개 (${UTIL_EVERY} 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX % (사용자 결정 12-17 '합계와 사용률')"
     fi
     echo "시작 $START"; } > node.txt 2>&1
   "$PY" -I -u "$CDRV" v1-run --src "$R/in" --out "$R/out" --preflight > preflight.log 2>&1; prc=$?
   [ "$prc" = 0 ] || stop 2 "드라이버 preflight 거부 (preflight.log)"
   { echo "— 시작 직전 GPU 다시"; gpu_ok; } >> gates.txt 2>&1 || stop 2 "GPU 문턱 — 시작 직전 다른 계산이 GPU 를 쓰고 있다 (gates.txt)"
   gpu_note
+  gpu_node_last   # GN P2-4: 드라이버 직전 갈래를 node.txt 에
   { echo "— 시작 직전 코드 사본 다시 (code/ · 핀 여섯 = 블록 핀)"; code_ok; } >> gates.txt 2>&1 || stop 2 "시작 직전 코드 사본 sha256 목록 ≠ 블록 핀 — 사본이 바뀌었다 (gates.txt)"
   echo "[$(date '+%F %T')] 시작 v1-run (GPU · 한도 $((LIMIT_S / 3600)) 시간 · 코드 사본 code/)" >> chain.log
   "$PY" -I -u "$CDRV" v1-run --src "$R/in" --out "$R/out" --device cuda --ckpt_sha256 "$CK" >> run.log 2>&1 < /dev/null & DPID=$!
   echo "$DPID" > driver.pid
   # 표본 · 한도 감시 — sleep 을 자식으로 두고 wait (TERM 이 오면 바로 깨어 그 sleep 을 지우고 끝 · 남는 sleep 없음 · agy C-P3-2)
-  #   프로세스 표본이 제한 문구 (종료 1 · 꼭 그 한 줄) 면 그 표본 대신 카드 사용률 (gpu_util.csv) — 사용자 결정 12-17 · 멈추지 않는다 (시작 뒤 경합은 표본만)
+  #   프로세스 표본이 제한 문구 (종료 1 · 바이트 그대로 그 한 줄) 면 그 표본 대신 카드 사용률 (gpu_util.csv) — 사용자 결정 12-17 · 멈추지 않는다 (시작 뒤 경합은 표본만)
+  #   GN P2-4: 표본 조회가 실패하거나 꼴 ('정수, 정수' 한 줄) 이 다르면 그 표본은 csv 에 안 넣고 시각 · 무엇 · 종료를 chain.log 에 (smp_fail · 조용히 0 개로 끝나지 않게)
   ( sp=""; trap '[ -n "$sp" ] && kill "$sp" 2>/dev/null; exit 0' TERM
     while :; do
-      timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null
-      ap=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>&1); ac=$?
-      if [ "$ac" = 1 ] && [ "$ap" = "$RESTRICTED_MSG" ]; then
-        timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader,nounits >> gpu_util.csv 2>/dev/null
+      g=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits 2>/dev/null); gc=$?
+      if [ "$gc" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpumem.csv; else smp_fail "카드 메모리 (종료 $gc$([ "$gc" = 0 ] && echo ' · 꼴 다름'))"; fi
+      apps_q
+      if restricted; then
+        g=$(timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader,nounits 2>/dev/null); gc=$?
+        if [ "$gc" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpu_util.csv; else smp_fail "카드 사용률 (제한 갈래 · 종료 $gc$([ "$gc" = 0 ] && echo ' · 꼴 다름'))"; fi
+      elif [ "$APPS_RC" = 0 ]; then
+        printf '%s\n' "$APPS" | awk -F', *' -v p="$DPID" '$1 == p { print "ours, " $2 }' >> gpu_ours.csv
       else
-        printf '%s\n' "$ap" | awk -F', *' -v p="$DPID" '$1 == p { print "ours, " $2 }' >> gpu_ours.csv
+        smp_fail "계산 프로세스 (종료 $APPS_RC)"
       fi
       sleep "$SMI_EVERY" & sp=$!; wait "$sp"; sp=""
     done ) & SMI=$!
@@ -435,8 +470,11 @@ selftest() {  # 가짜 HOME · python · nvidia-smi · tmux · sha256sum + 이 �
   cat > "$T/bin/nvidia-smi" <<EOF
 #!/bin/bash
 # 가짜 nvidia-smi — smi_termign = 카드 조회가 TERM 을 무시하고 30 초 잠 (timeout -k 시험 · 끝나면 smi_after) · code_drift_at = 카드 조회 n 번째에 계산 폴더 code/ 의 relax_uma_d3.py 를 바꿈 ·
-#   apps_restricted = 계산 프로세스 조회가 이 파일 글자 (종료 apps_restricted_rc · 기본 1 · apps_restricted_err 면 stderr 로) · util = 사용률 표본 (부를 때마다 다음 줄 · 끝나면 마지막 줄) ·
-#   util_fail · util_multi (두 줄) · util_hang (TERM 무시 30 초 · 끝나면 util_after)
+#   apps_restricted = 계산 프로세스 조회가 이 파일 바이트 그대로 (종료 apps_restricted_rc · 기본 1 · apps_restricted_err 면 stderr 로 · apps_restricted_after=n 이면 n 번째 조회 뒤부터만) ·
+#   util = 사용률 표본 값 (부를 때마다 다음 줄 · 끝나면 마지막 줄) · smem = 표본 메모리 값 (같은 꼴 · 없으면 gpu 셋째 칸) · sraw_<n> = n 번째 표본 출력 바이트 그대로 ·
+#   util_fail · util_multi (두 줄) · util_hang (TERM 무시 30 초 · 끝나면 util_after) — 표본 조회 (memory.used,utilization.gpu) · 옛 사용률 단독 조회 (utilization.gpu) 둘 다
+#   (옛 단독 조회는 고치기 전 실행기에 같은 시험을 돌려 빨간불을 보려고 남긴다 · GN P1-2) · run_mem_fail · run_util_fail · run_apps_fail = 실행 중 (driver.pid 뒤) 표본 조회 실패 ·
+#   run_mem_garbage · run_util_garbage = 실행 중 표본이 종료 0 인데 꼴이 다름 (GN P2-4)
 case "\$*" in
   *--query-gpu=index,name,memory.used,memory.total*)
     [ -e "$M/smi_fail" ] && exit 9
@@ -446,16 +484,22 @@ case "\$*" in
     if [ -s "$M/code_drift_at" ] && [ "\$n" = "\$(cat "$M/code_drift_at")" ]; then for f in "$H"/work/runs/gbthv1_*/code/tools/wad/relax_uma_d3.py; do echo '# drift' >> "\$f"; done; fi
     if [ -s "$M/busy_after" ] && [ "\$n" -gt "\$(cat "$M/busy_after")" ]; then echo "0, NVIDIA GeForce RTX 3090, 9000, 24576"; else cat "$M/gpu"; fi;;
   *--query-gpu=index,name,driver_version,memory.total*) [ -s "$M/node_hang" ] && sleep "\$(cat "$M/node_hang")"; awk -F', ' '{print \$1 ", " \$2 ", 550.00, " \$4 " MiB"}' "$M/gpu";;
-  *--query-gpu=index,memory.used*) [ -s "$M/samp_hang" ] && sleep "\$(cat "$M/samp_hang")"; awk -F', ' '{print \$1 ", " \$3}' "$M/gpu";;
-  *--query-gpu=utilization.gpu*) [ -e "$M/util_fail" ] && exit 9
+  *--query-gpu=index,memory.used*) [ -e "$M/run_mem_fail" ] && exit 9; [ -e "$M/run_mem_garbage" ] && { echo "[N/A]"; exit 0; }; [ -s "$M/samp_hang" ] && sleep "\$(cat "$M/samp_hang")"; awk -F', ' '{print \$1 ", " \$3}' "$M/gpu";;
+  *--query-gpu=memory.used,utilization.gpu*|*--query-gpu=utilization.gpu*) [ -e "$M/util_fail" ] && exit 9
     [ -e "$M/util_hang" ] && { trap '' TERM; sleep 30; touch "$M/util_after"; }
-    [ -e "$M/util_multi" ] && { printf '0\n0\n'; exit 0; }
     n=\$(( \$(cat "$M/ucount" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "$M/ucount"
-    sed -n "\${n}p" "$M/util" | grep . || tail -1 "$M/util";;
-  *--query-gpu=index,utilization.gpu*) echo "0, \$(tail -1 "$M/util" | tr -d ' ')";;
+    u=\$(sed -n "\${n}p" "$M/util" | grep . || tail -1 "$M/util")
+    case "\$*" in *memory.used,*) ;; *) [ -e "$M/util_multi" ] && { printf '0\n0\n'; exit 0; }; echo "\$u"; exit 0;; esac
+    [ -e "$M/util_multi" ] && { printf '%s, 0\n%s, 0\n' 3812 3812; exit 0; }
+    [ -e "$M/sraw_\$n" ] && { cat "$M/sraw_\$n"; exit 0; }
+    m=\$( { sed -n "\${n}p" "$M/smem" 2>/dev/null | grep .; } || { [ -s "$M/smem" ] && tail -1 "$M/smem"; } || awk -F', ' '{print \$3}' "$M/gpu")
+    echo "\$m, \$u";;
+  *--query-gpu=index,utilization.gpu*) [ -e "$M/run_util_fail" ] && exit 9; [ -e "$M/run_util_garbage" ] && { echo "0, [N/A]"; exit 0; }; echo "0, \$(tail -1 "$M/util" | tr -d ' ')";;
   *--query-compute-apps*) [ -e "$M/apps_fail" ] && exit 9; [ -e "$M/apps_hang" ] && sleep 30
     [ -s "$M/samp_hang" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && sleep "\$(cat "$M/samp_hang")"   # 표본 줄만 (driver.pid 뒤)
-    if [ -s "$M/apps_restricted" ]; then
+    [ -e "$M/run_apps_fail" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && exit 9
+    a=\$(( \$(cat "$M/acount" 2>/dev/null || echo 0) + 1 )); echo "\$a" > "$M/acount"
+    if [ -s "$M/apps_restricted" ] && [ "\$a" -gt "\$(cat "$M/apps_restricted_after" 2>/dev/null || echo 0)" ]; then
       if [ -e "$M/apps_restricted_err" ]; then cat "$M/apps_restricted" >&2; else cat "$M/apps_restricted"; fi; exit "\$(cat "$M/apps_restricted_rc" 2>/dev/null || echo 1)"
     fi
     cat "$M/apps"; for f in "$H"/work/runs/gbthv1_*/driver.pid; do [ -s "\$f" ] && kill -0 "\$(cat "\$f")" 2>/dev/null && echo "\$(cat "\$f"), 1530"; done; true;;
@@ -536,7 +580,8 @@ EOF
     printf 'bind_ckpt=%s\nbind_fairchem=2.21.0\nbind_weights_match=True\nbind_aux=Jd.pt ×2 b4059c45… · wigner_d_coefficients.pt ×1 f431b4f9…\nbind_secs=41\n' "$CK" > "$M/bind"
     rm -f "$M/tmux_on" "$M/smi_fail" "$M/apps_fail" "$M/busy_after" "$M/qcount" "$M/smi_hang" "$M/apps_hang" "$M/bind_calls" "$M/node_hang" "$M/samp_hang" \
       "$M/smi_termign" "$M/smi_after" "$M/code_drift_at" "$M/apps_restricted" "$M/apps_restricted_rc" "$M/apps_restricted_err" "$M/ucount" \
-      "$M/util_fail" "$M/util_multi" "$M/util_hang" "$M/util_after" "$M/bind_after" "$M/drv_args"
+      "$M/util_fail" "$M/util_multi" "$M/util_hang" "$M/util_after" "$M/bind_after" "$M/drv_args" \
+      "$M/smem" "$M"/sraw_* "$M/acount" "$M/apps_restricted_after" "$M/run_mem_fail" "$M/run_util_fail" "$M/run_apps_fail" "$M/run_mem_garbage" "$M/run_util_garbage" "$M/sleep_fail" "$T/bin/seq" "$T/bin/sleep"
     echo 0 > "$M/util"
   }
   dummy() { "$@" > /dev/null 2>&1 & echo $! >> "$M/dummies"; }   # 두 번째 사본 흉내 (EXIT 에서 PID 로 정리)
@@ -595,27 +640,27 @@ EOF
   ck c48 '[ $rc = 1 ] && grep -q "nvidia-smi 실패 (오류 또는 2 초 넘김)" "$T/out" && [ "$t1" -lt 15 ] && [ ! -e "$M/smi_after" ]'; reset
   t0=$SECONDS; sx env MOCK_BIND_TERMIGN=30 bash "$RT/tools/wad/run_gb_theta_uma_kgy_k.sh" --check; t1=$((SECONDS - t0))
   ck c49 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침이 2 초 안에 안 끝났다 (CPU 실물 make_calc_bound · 종료 137 — 137 = TERM 뒤 1 초에 KILL)" "$T/out" && [ "$t1" -lt 15 ] && [ ! -e "$M/bind_after" ]'; reset
-  #   정적 대조 (c57): 코드의 nvidia-smi 일곱 곳이 다 timeout -k "$SMI_K" "$SMI_T" 로 · '-k' 없는 timeout 0 — 매달림 시험이 없는 줄 (실행 중 사용률 표본) 도 잡는다
+  #   정적 대조 (c57): 코드의 nvidia-smi 여섯 곳 (카드 · 계산 프로세스 · 제한 갈래 표본 · node.txt · 실행 중 카드 메모리 · 사용률) 이 다 timeout -k "$SMI_K" "$SMI_T" 로 · '-k' 없는 timeout 0 — 매달림 시험이 없는 줄 (실행 중 사용률 표본) 도 잡는다
   local ctxt n1 n2 n3
   ctxt=$(sed '/^selftest() {/,$d' "$RN")
   n1=$(grep -o 'nvidia-smi --' <<< "$ctxt" | wc -l); n2=$(grep -oF 'timeout -k "$SMI_K" "$SMI_T" nvidia-smi --' <<< "$ctxt" | wc -l)
   n3=$(grep -v '^[[:space:]]*#' <<< "$ctxt" | grep -oE '(^|[^A-Za-z_-])timeout [^-]' | wc -l)
-  ck c57 '[ "$n1" = 7 ] && [ "$n2" = 7 ] && [ "$n3" = 0 ]'
+  ck c57 '[ "$n1" = 6 ] && [ "$n2" = 6 ] && [ "$n3" = 0 ]'
   # 사용자 결정 12-17 '합계와 사용률' — 제한 갈래: 계산 프로세스 조회가 종료 1 + 꼭 그 한 줄일 때만 · 합계 ≤ 8,000 · 사용률 표본 3 개 (5 초 간격) 다 ≤ 30 % (사용자 12-17 '30 % 로 올림') → 통과 · 그 밖은 멈춤
   #   c50 = 이 파일 그대로 (간격 5 초 · 표본 셋 = 10 초 남짓) · 나머지는 간격 0.2 초 사본 (_u)
   sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_u.sh"
   sed -e 's/^SMI_T=20; SMI_K=5; /SMI_T=2; SMI_K=1; /' -e 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_uk.sh"
   RU=$RT/tools/wad/run_gb_theta_uma_kgy_u.sh
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '18\n20\n13\n' > "$M/util"; t0=$SECONDS; sx bash "$RN" --check; t1=$((SECONDS - t0))   # kgy 12-17 바탕 (우리 잡 없음)
-  ck c50 '[ $rc = 0 ] && grep -q "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 사용률 표본 3 개 (18 · 20 · 13 %) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17" "$T/out" &&
+  ck c50 '[ $rc = 0 ] && grep -q "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3812/18 · 3812/20 · 3812/13) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17" "$T/out" &&
     grep -q "검사 다 통과" "$T/out" && [ "$(cat "$M/ucount")" = 3 ] && [ "$t1" -ge 9 ] && [ -s "$M/bind_calls" ]'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; touch "$M/apps_restricted_err"; sx bash "$RU" --check
   ck c50b '[ $rc = 0 ] && grep -q "제한 갈래 ✓" "$T/out" && grep -q "검사 다 통과" "$T/out"'; reset   # 제한 문구가 stderr 로 와도
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '30\n30\n30\n' > "$M/util"; sx bash "$RU" --check
-  ck c50c '[ $rc = 0 ] && grep -q "사용률 표본 3 개 (30 · 30 · 30 %)" "$T/out"'; reset   # 경계 = 30 % 는 통과
+  ck c50c '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 3812/30 · 3812/30 · 3812/30)" "$T/out"'; reset   # 경계 = 30 % 는 통과
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n31\n0\n' > "$M/util"; sx bash "$RU" --check
-  ck c51 '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 사용률 표본 3 개 (0 · 31 · 0 %) · 제한 갈래 문턱: 사용률 표본마다 ≤ 30 %)" "$T/out" &&
-    grep -q "결박   건너뜀" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
+  ck c51 '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3812/0 · 3812/31 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 30 %)" "$T/out" &&
+    grep -q "결박   건너뜀" "$T/out" && [ ! -s "$M/bind_calls" ] && [ "$(cat "$M/ucount")" = 2 ]'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; echo "0, NVIDIA GeForce RTX 3090, 8001, 24576" > "$M/gpu"; sx bash "$RU" --check
   ck c52 '[ $rc = 1 ] && grep -q "제한 갈래 문턱: 합계 ≤ 8000 MiB" "$T/out" && [ ! -e "$M/ucount" ]'; reset
   echo "Some other NVML error." > "$M/apps_restricted"; sx bash "$RU" --check; ck c53 '[ $rc = 1 ] && grep -q "계산 프로세스 조회 실패 (종료 1 " "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
@@ -624,13 +669,13 @@ EOF
   printf '%s \n' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check; ck c55 '[ $rc = 1 ] && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # 끝 빈칸 하나 = 그 한 줄이 아니다
   printf '%s\nextra\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check; ck c55b '[ $rc = 1 ] && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # 한 줄 더
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; touch "$M/util_fail"; sx bash "$RU" --check
-  ck c56 '[ $rc = 1 ] && grep -q "⛔ GPU 사용률 조회 실패 (제한 갈래" "$T/out"'; reset
+  ck c56 '[ $rc = 1 ] && grep -q "⛔ GPU 표본 조회 실패 (표본 1 · 제한 갈래" "$T/out"'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; echo "[N/A]" > "$M/util"; sx bash "$RU" --check
-  ck c56b '[ $rc = 1 ] && grep -q "⛔ GPU 사용률 표본이 정수 한 줄이 아니다" "$T/out"'; reset
+  ck c56b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · 제한 갈래 · 빈 줄 더" "$T/out"'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; touch "$M/util_multi"; sx bash "$RU" --check
-  ck c56c '[ $rc = 1 ] && grep -q "⛔ GPU 사용률 표본이 정수 한 줄이 아니다" "$T/out"'; reset
+  ck c56c '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · 제한 갈래 · 빈 줄 더" "$T/out"'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; touch "$M/util_hang"; t0=$SECONDS; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_uk.sh" --check; t1=$((SECONDS - t0))
-  ck c56d '[ $rc = 1 ] && grep -q "⛔ GPU 사용률 조회 실패 (제한 갈래 · 오류 또는 2 초 넘김)" "$T/out" && [ "$t1" -lt 15 ] && [ ! -e "$M/util_after" ]'; reset
+  ck c56d '[ $rc = 1 ] && grep -q "⛔ GPU 표본 조회 실패 (표본 1 · 제한 갈래 · 메모리 + 사용률 · 오류 또는 2 초 넘김)" "$T/out" && [ "$t1" -lt 15 ] && [ ! -e "$M/util_after" ]'; reset
   # GL R11 (Codex B7): 결박 탐침 — 거부 까닭 (c37) · 줄이 원장 · 판 · weights_match 와 다름 (c38–c40 · c45) · 문제 줄 (c41 · c46) · 빈 출력 (c42) ·
   #   한도 넘김 (c43 · BIND_T=2 사본) · 앞 검사가 못 넘으면 탐침 안 돎 (c44 · c44b)
   printf 'bind_why=Refuse: UMA 체크포인트 실제 로드 검증 충돌 — 보조 파일\n' > "$M/bind"; sx env MOCK_BIND_RC=3 bash "$RN" --check
@@ -777,11 +822,93 @@ EOF
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n2\n0\n' > "$M/util"; id=20261216_000030; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
   ck r38 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && [ "$(grep -c "^  GPU    제한 갈래 ✓ — " "$r/gates.txt")" = 2 ] &&
     grep -q "^GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · " "$r/node.txt" && grep -qF "$RESTRICTED_MSG" "$r/node.txt" &&
-    grep -q " · 카드 합계 ≤ 8000 MiB · 사용률 표본 3 개 (0.2 초 간격) 마다 ≤ 30 % (사용자 결정 12-17 " "$r/node.txt" &&
+    grep -q " · 카드 합계 ≤ 8000 MiB · 표본 3 개 (0.2 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ 8000 MiB · 사용률 ≤ 30 % (사용자 결정 12-17 " "$r/node.txt" &&
+    grep -q "^GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · " "$r/node.txt" &&
     [ "$(grep -c "GPU 제한 갈래 — 계산 프로세스 조회 막힘" "$r/chain.log")" = 2 ] && grep -q "^0, 0$" "$r/gpu_util.csv" && [ ! -s "$r/gpu_ours.csv" ]'; reset; rm -rf "$H/work/runs"
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n0\n0\n31\n' > "$M/util"; id=20261216_000031; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
   ck r39 '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=0 DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
-    grep -q "사용률 표본 3 개 (31 · 31 · 31 %) · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+    grep -q "표본 (메모리 MiB / 사용률 %) 3812/31 · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+  # ── GP-B (Codex GN P1-2 · P2-3 · P2-4 — 사용자 결정 12-17 상한 그대로 · Li₂S S0-4 · S0-5 문과 같은 규칙): 표본 수 고정 (산술 반복 · seq 안 씀) · 간격 sleep 실패 = 멈춤 ·
+  #   표본마다 메모리 + 사용률 한 조회 (둘째 · 셋째 표본에서 메모리가 넘어도 멈춤 · 드라이버 0 번) · 정수 꼴 (안쪽 빈칸 '2 1' · 7 자리 · 과대 정수 · 소수 · 부호 · 탭) ·
+  #   한 줄 (빈 줄 더 · 앞 빈 줄) · 제한 문구 바이트 그대로 (빈 줄 더 · CR · 종료 0) · 드라이버 직전 갈래 node.txt (P2-4) · 실행 중 표본 실패 chain.log (P2-4)
+  #   (옛 실행기에 이 시험을 붙이면 c58–c64 · c65 · r40–r43 이 빨개진다 — 옛 사용률 단독 조회는 가짜 nvidia-smi 가 아직 받는다)
+  local sleep_real; sleep_real=$(command -v sleep)
+  RQ() { printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; }
+  RQ; printf '#!/bin/bash\nexit 1\n' > "$T/bin/seq"; chmod +x "$T/bin/seq"; sx bash "$RU" --check
+  ck c58 '[ $rc = 0 ] && grep -q "제한 갈래 ✓ — .* → 표본 3 개 (메모리 MiB / 사용률 %: 3812/0 · 3812/0 · 3812/0)" "$T/out" && [ "$(cat "$M/ucount" 2>/dev/null)" = 3 ]'; reset   # seq 가 빈 목록 (옛 꼴 = 0 개로 통과)
+  RQ; printf '#!/bin/bash\necho 1\nexit 1\n' > "$T/bin/seq"; chmod +x "$T/bin/seq"; sx bash "$RU" --check
+  ck c58b '[ $rc = 0 ] && [ "$(cat "$M/ucount" 2>/dev/null)" = 3 ]'; reset   # seq 가 한 줄 뒤 실패 (옛 꼴 = 1 개로 통과)
+  sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=0; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n0.sh"
+  sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=1; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n1.sh"
+  RQ; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_n0.sh" --check; ck c59 '[ $rc = 1 ] && grep -q "⛔ 제한 갈래 유효 표본 0 개 (UTIL_N 0 · 3 개 이상이어야)" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
+  RQ; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_n1.sh" --check; ck c59b '[ $rc = 1 ] && grep -q "⛔ 제한 갈래 유효 표본 1 개 (UTIL_N 1 · 3 개 이상이어야)" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
+  RQ; printf '#!/bin/bash\n[ "$1" = 0.2 ] && exit 1\nexec %s "$@"\n' "$sleep_real" > "$T/bin/sleep"; chmod +x "$T/bin/sleep"; sx bash "$RU" --check
+  ck c60 '[ $rc = 1 ] && grep -q "⛔ 표본 간격 대기 (sleep 0.2) 실패" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out" && [ "$(cat "$M/ucount")" = 1 ]'; reset
+  RQ; printf '3812\n16000\n3812\n' > "$M/smem"; sx bash "$RU" --check
+  ck c61 '[ $rc = 1 ] && grep -q "→ 표본 (메모리 MiB / 사용률 %) 3812/0 · 16000/0 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB" "$T/out" && [ "$(cat "$M/ucount")" = 2 ] && [ ! -s "$M/bind_calls" ]'; reset
+  RQ; printf '3812\n3812\n8001\n' > "$M/smem"; sx bash "$RU" --check
+  ck c61b '[ $rc = 1 ] && grep -q "→ 표본 (메모리 MiB / 사용률 %) 3812/0 · 3812/0 · 8001/0 · 제한 갈래 문턱" "$T/out" && [ "$(cat "$M/ucount")" = 3 ]'; reset   # 셋째 표본 · 경계 + 1
+  RQ; printf '8000\n' > "$M/smem"; sx bash "$RU" --check; ck c61c '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 8000/0 · 8000/0 · 8000/0)" "$T/out" && grep -q "검사 다 통과" "$T/out"'; reset   # 경계 8,000 은 통과
+  RQ; printf '0\n2 1\n0\n' > "$M/util"; sx bash "$RU" --check; ck c62 '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 2 · " "$T/out"'; reset   # 사용률 '2 1' (옛 꼴 = 21)
+  RQ; printf '3812\n38 12\n' > "$M/smem"; sx bash "$RU" --check; ck c62b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 2 · " "$T/out"'; reset   # 표본 메모리 '38 12'
+  echo "0, NVIDIA GeForce RTX 3090, 38 12, 24576" > "$M/gpu"; sx bash "$RU" --check
+  ck c62c '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 38 12 / 24576 MiB · 계산 프로세스 0 개 · 문턱" "$T/out"'; reset   # 카드 합계 '38 12' (프로세스 표 · 옛 꼴 = 3812)
+  RQ; echo "0, NVIDIA GeForce RTX 3090, 38 12, 24576" > "$M/gpu"; sx bash "$RU" --check
+  ck c62d '[ $rc = 1 ] && grep -q "제한 갈래 문턱: 합계 ≤ 8000 MiB · 합계는 정수 1–6 자리" "$T/out" && [ ! -e "$M/ucount" ]'; reset   # 카드 합계 '38 12' (제한 갈래)
+  RQ; printf '0\n99999999999999999999999999\n' > "$M/util"; sx bash "$RU" --check; ck c63 '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 2 · " "$T/out"'; reset   # 과대 정수 (옛 꼴 = 비교 오류 뒤 통과)
+  echo "0, NVIDIA GeForce RTX 3090, 99999999999999999999999999, 24576" > "$M/gpu"; sx bash "$RU" --check
+  ck c63b '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다" "$T/out" && ! grep -q "검사 다 통과" "$T/out"'; reset   # 카드 합계 과대 정수 (프로세스 표)
+  RQ; printf '0000018\n' > "$M/util"; sx bash "$RU" --check; ck c63c '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 7 자리 (값은 18)
+  echo "0, NVIDIA GeForce RTX 3090, 0003812, 24576" > "$M/gpu"; sx bash "$RU" --check
+  ck c62e '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 0003812 / 24576 MiB · 계산 프로세스 0 개 · 문턱" "$T/out"'; reset   # 카드 합계 7 자리 (값은 3812 · 프로세스 표)
+  RQ; echo "0, NVIDIA GeForce RTX 3090, 0003812, 24576" > "$M/gpu"; sx bash "$RU" --check
+  ck c62f '[ $rc = 1 ] && grep -q "제한 갈래 문턱: 합계 ≤ 8000 MiB · 합계는 정수 1–6 자리" "$T/out"'; reset   # 카드 합계 7 자리 (제한 갈래)
+  RQ; printf '0003812\n' > "$M/smem"; sx bash "$RU" --check; ck c62g '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 표본 메모리 7 자리 (값은 3812)
+  RQ; printf '12\n' > "$M/sraw_1"; sx bash "$RU" --check; ck c63i '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 칸 하나 (쉼표 없음)
+  local w miss=""
+  for w in "[N/A]" "3812.5" "-1" "+3812" "0x10" ""; do   # 메모리 칸 정수 아님 (옛 꼴은 표본 메모리를 안 봐서 통과)
+    RQ; printf '%s\n' "$w" > "$M/smem"; [ -n "$w" ] || printf '3812,\n' > "$M/sraw_1"; sx bash "$RU" --check   # 빈 칸은 사용률 칸 ('3812,')
+    { [ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"; } || miss="$miss [$w]"; reset
+  done
+  ck c63d '[ -z "$miss" ]'
+  RQ; printf '18.5\n' > "$M/util"; sx bash "$RU" --check; ck c63e '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이" "$T/out"'; reset   # 사용률 소수 (옛 꼴도 멈춤 — 회귀)
+  RQ; printf '3812, 18, 0\n' > "$M/sraw_1"; sx bash "$RU" --check; ck c63f '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 칸 셋
+  RQ; printf '3812,\t18\n' > "$M/sraw_1"; sx bash "$RU" --check; ck c63g '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 탭 (양끝 빈칸만 뗀다)
+  RQ; printf '  3812 ,   18  \n' > "$M/sraw_1"; sx bash "$RU" --check; ck c63h '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 3812/18 · 3812/0 · 3812/0)" "$T/out"'; reset   # 양끝 빈칸은 뗀다 (양성)
+  RQ; printf '3812, 18\n\n' > "$M/sraw_1"; sx bash "$RU" --check; ck c64 '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 표본 뒤 빈 줄
+  RQ; printf '\n3812, 18\n' > "$M/sraw_1"; sx bash "$RU" --check; ck c64b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 꼴이 .* (표본 1 · " "$T/out"'; reset   # 앞 빈 줄
+  RQ; printf '3812, 18' > "$M/sraw_1"; sx bash "$RU" --check; ck c64c '[ $rc = 0 ] && grep -q "3812/18 · 3812/0 · 3812/0" "$T/out"'; reset   # 끝 줄바꿈 없음 (양성)
+  printf '%s\n\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check
+  ck c65 '[ $rc = 1 ] && grep -q "계산 프로세스 조회 실패 (종료 1 " "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # 문구 + 빈 줄 (옛 꼴 = 명령 치환이 지워 통과)
+  printf '%s' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check; ck c65b '[ $rc = 0 ] && grep -q "제한 갈래 ✓" "$T/out"'; reset   # 끝 줄바꿈 없는 그 문구 (양성)
+  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; echo 0 > "$M/apps_restricted_rc"; sx bash "$RU" --check
+  ck c65c '[ $rc = 1 ] && grep -q "메모리 모름 1" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # 그 문구 · 종료 0 (회귀)
+  printf '\n%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check; ck c65d '[ $rc = 1 ] && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # 앞 빈 줄 (회귀)
+  printf '%s\r\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; sx bash "$RU" --check; ck c65e '[ $rc = 1 ] && ! grep -q "제한 갈래 ✓" "$T/out"'; reset   # CR (회귀)
+  # 실행 — 시작 때 · 드라이버 직전 표본에서 메모리가 넘으면 드라이버 0 번 (r40 · r41 · r41b) · 드라이버 직전에만 제한 갈래 (r42) · 프로세스 표 (r42b) · 실행 중 표본 실패 (r43–r43c)
+  RQ; printf '3812\n16000\n3812\n' > "$M/smem"; id=20261216_000040; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r40 '[ $rc = 2 ] && grep -q "검사 거부 — ⛔ 다른 계산이 이 GPU" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=- DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
+    ! grep -q -- "--device cuda" "$M/drv_args" 2>/dev/null && [ ! -e "$r/preflight.log" ]'; reset; rm -rf "$H/work/runs"
+  RQ; printf '3812\n3812\n3812\n3812\n3812\n16000\n' > "$M/smem"; id=20261216_000041; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r41 '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=0 DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
+    [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] && grep -q "표본 (메모리 MiB / 사용률 %) 3812/0 · 3812/0 · 16000/0 · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+  RQ; printf '3812\n3812\n3812\n3812\n16000\n3812\n' > "$M/smem"; id=20261216_000042; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r41b '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] && grep -q "3812/0 · 16000/0 · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+  RQ; echo 1 > "$M/apps_restricted_after"; id=20261216_000043; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r42 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && grep -q "^GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · " "$r/node.txt" && ! grep -q "^GPU 제한 갈래 — " "$r/node.txt" &&
+    [ "$(grep -c "^  GPU    제한 갈래 ✓ — " "$r/gates.txt")" = 1 ] && [ "$(grep -c "GPU 제한 갈래 — 계산 프로세스 조회 막힘" "$r/chain.log")" = 1 ]'; reset; rm -rf "$H/work/runs"
+  id=20261216_000044; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r42b '[ $rc = 0 ] && grep -q "^GPU 프로세스 표 (드라이버 직전) — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 0 개$" "$r/node.txt" && ! grep -q "^GPU 제한 갈래" "$r/node.txt"'; reset; rm -rf "$H/work/runs"
+  RQ; touch "$M/run_util_fail"; id=20261216_000045; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r43 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && grep -qE "^\[[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\] GPU 표본 실패 — 카드 사용률 \(제한 갈래 · 종료 9\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_util.csv" ]'; reset; rm -rf "$H/work/runs"
+  touch "$M/run_mem_fail"; id=20261216_000046; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r43b '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 메모리 \(종료 9\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpumem.csv" ]'; reset; rm -rf "$H/work/runs"
+  touch "$M/run_apps_fail"; id=20261216_000047; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r43c '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 계산 프로세스 \(종료 9\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_ours.csv" ]'; reset; rm -rf "$H/work/runs"
+  touch "$M/run_mem_garbage"; id=20261216_000048; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r43d '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 메모리 \(종료 0 · 꼴 다름\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpumem.csv" ]'; reset; rm -rf "$H/work/runs"
+  RQ; touch "$M/run_util_garbage"; id=20261216_000049; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r43e '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 사용률 \(제한 갈래 · 종료 0 · 꼴 다름\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_util.csv" ]'; reset; rm -rf "$H/work/runs"
   echo "selftest ${ok}/$((ok+bad))"; [ "$bad" = 0 ]
 }
 
