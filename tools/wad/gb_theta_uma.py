@@ -5,7 +5,7 @@
   개정 1 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · ① 벌크 comp1 V0 · ⑤–⑧ · B DFT 쪽 게이트 R0–R4 · V3b 만드는 길) ·
   개정 2 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend2 · (나)-ⓐ 두 입계 평균 σ̄ · ④ 기록만 · ref 꼴만 · V3 두 입계 다 엶 · 섞이는 끝면은
   여는 계산에서 뺌 · V3b 셋 = 끝면마다 최저 · H_TIE 0.01 Å) — 아래 '개정 2'.
-    python3 tools/wad/gb_theta_uma.py v1-run   --src <1 단계 원자료 폴더> --out <폴더> [--device cuda] [--preflight]
+    python3 tools/wad/gb_theta_uma.py v1-run   --src <1 단계 원자료 폴더> --out <폴더> [--device cuda] [--preflight] [--ckpt_sha256 <64 자>]
     python3 tools/wad/gb_theta_uma.py v1-judge --sealed <폴더>/v1_uma_energies.json --sha256 <64 자> [--dft_csv …] [--dft_result …] [--json <출력>]
     python3 tools/wad/gb_theta_uma.py sweep    --candidates <candidates_<면>.json> --out <폴더> [--candidates_sha256 <64 자>] [--bulk_sha256 <64 자>]
                                                [--device cuda] [--preflight]      # --bulk_sha256 기본 = 카드 벌크 comp1 V0 (다른 값은 종료 8)
@@ -28,8 +28,12 @@ UMA = relax_uma_d3.make_calc("uma", device, "none") — uma-s-1p1 · omat · def
 
 v1-run (카드 §5 V1 · §9): 1 단계 입력 17 → 탐침 둘이 δ 0 · 10 주 점과 같은 기하인지 좌표로 (1e-6 Å) → 기하 15 단일점 → 봉인 JSON + .sha256.
   거부: SHA256SUMS 불일치 · manifest 점 (주 15 = DELTAS · 탐침 2 = KPROBE_DELTAS · δ0 주 점이 첫째) · 넓이 (|a × b| ≠ manifest) · c ≠ c0 + δ ·
-        주 점 데카르트 좌표가 δ 마다 다름 · 탐침 기하가 주 점과 다름 · 체크포인트 sha256 을 못 잼 (UMA) · 이미 봉인 파일이 있음 · 유한하지 않은 에너지.
-v1-judge: 봉인 sha256 = --sha256 (+ .sha256 옆 파일) 일 때만 · ΔE(δ)/A = (E − E(δ0 주)) / A × 16.0217663 (gb_rigid_separation read 와 같은 넓이 · 식) ·
+        주 점 데카르트 좌표가 δ 마다 다름 · 탐침 기하가 주 점과 다름 · 체크포인트 sha256 을 못 잼 (UMA) · 이미 봉인 파일이 있음 · 유한하지 않은 에너지 ·
+        (GM P2-d) UMA 결박이 첫 평가 전 잣대 (v1_bind_probe_report — 체크포인트 = 기대값 (--ckpt_sha256 · 없으면 원장 기준_체크포인트) · fairchem 판 ·
+        weights_match · 보조 두 파일 핀) 를 못 넘음 (단일점 0 번 · 봉인 없음) · 원장을 못 읽음.
+v1-judge: 봉인 sha256 = --sha256 (+ .sha256 옆 파일) 일 때만 · 봉인 JSON 에 같은 키가 두 번이면 거부 · 최상위 driver_sha256 (64 자) · calc 의 체크포인트 칸 셋
+  (checkpoint_sha256 · checkpoint.sha256 · loaded_checkpoint_sha256) = 원장 기준_체크포인트 (CKPT_LEDGER · 같은 키 두 번 · 못 읽음이면 거부 · GM P2-c — annotation 같은
+  사본 칸은 안 본다) · ΔE(δ)/A = (E − E(δ0 주)) / A × 16.0217663 (gb_rigid_separation read 와 같은 넓이 · 식) ·
   ① |W_UMA^rigid(δ 10) − W_DFT^rigid(δ 10)| ≤ 0.05 J/m² (DFT 주 k) ② 15 점 ΔE(δ)/A RMSE ≤ 0.05 J/m² ·
   1 단계 G3 '통과' · CSV sha256 = 1 단계 결과 기록 · 넓이 = 1 단계 결과 기록 · δ0 의 DFT 값 = 0 일 때만 판정 (아니면 거부 · G3 면 '판정 못 함') ·
   화면 = 통과 / 못 넘음만 · --json = 게이트 표 (|Δ| · RMSE · 문턱 · 입력 sha256) — W 값은 어디에도 안 쓴다 (봉인 파일에만 있다) · 가짜 계산기 봉인은 판정 안 함.
@@ -75,6 +79,9 @@ v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 �
 
 ⛔ 못 하는 것:
   · V2 (2 단계 쌍정 UMA) · 판독 · 보고 CSV (카드 §2 보고_꼴) 는 없다 — 판독은 1저자가 부를 때 (V1 은 v1-judge 만).
+  · (GM P2-c · P2-d) 원장 (CKPT_LEDGER) 이 옳은지는 안 본다 — 원장 기록을 믿고 봉인 · 결박을 그 값과 맞댄다. v1-judge 는 봉인의 driver_sha256 이
+    64 자리인지만 보고 어느 드라이버인지는 모른다 (핀 대조는 kgy 회수 블록 · 클라우드 판정 블록 몫). 첫 평가 전 결박 잣대는 결박 기록 (info) 을 볼 뿐이다 —
+    평가 중의 지연 로드는 봉인 직전 활성 가중치 재검증이 본다.
   · 후보를 만들지 않는다 (gb_csl_bicrystal.py) · ①–⑤ 를 다시 보지 않는다 (④ 는 ⑦ 의 최저 δ 에서 다시 재어 기록만 · ③ 은 안 본다).
   · 개정 2 해석 (질문 · 카드에 없음): 열 수 있음 = 끝면 (만든 그대로 δ 0) 과 상태 (이완 끝) 가 둘 다 갈림 (둘 중 하나만 보면 결과가 다를 수 있다) ·
     근접 (⑨) = 입계마다 대표에서 σ̄ 0.01 J/m² 안 (열 수 있는 상태만) · ⑫ 두께 = 대표 상태마다 · 그 상태가 맡은 입계마다 판정 (주 셀도 입계마다) ·
@@ -217,6 +224,9 @@ V3B_PSEUDO_SHA256 = {
     "s_pbe_v1.4.uspp.F.UPF": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
 }
 V3B_RUNTIME_SHA256 = "de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53"
+# GM P2-c · P2-d: 체크포인트 원장 (기준_체크포인트.sha256) — v1-judge 는 봉인의 calc 칸 셋을 이 값과 직접 대조 · v1-run (uma) 은 --ckpt_sha256 이 없으면 이 값을 기대값으로
+CKPT_LEDGER = os.path.join(REPO, "db", "properties", "uma_checkpoint_provenance_2026_09_13.json")   # 시험이 갈아 끼운다 (selftest 는 시험용 원장)
+CKPT_LEDGER_DEFAULT = CKPT_LEDGER
 
 
 class Refuse(Exception):
@@ -385,6 +395,34 @@ class Progress:
 
 def _is_sha256(x):
     return isinstance(x, str) and len(x) == 64 and all(c in "0123456789abcdef" for c in x)
+
+
+def _json_nodup(pairs):
+    """json object_pairs_hook — 같은 키가 두 번이면 ValueError (GM P2-c: json 은 뒤 값을 조용히 읽어 앞 값을 본 검사 · grep 과 갈린다)."""
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise ValueError(f"JSON 에 같은 키가 두 번 ({str(k)[:40]!r})")
+        d[k] = v
+    return d
+
+
+def ledger_ckpt_sha(path=None):
+    """체크포인트 원장 (CKPT_LEDGER · db/properties/uma_checkpoint_provenance_2026_09_13.json) 의 기준_체크포인트.sha256 — GM P2-c · P2-d.
+    못 읽음 · 깨진 JSON · 같은 키 두 번 · 64 자리 16 진수가 아님 → Refuse (원장과 대조 못 하면 판정 · 결박하지 않는다).
+    못 하는 것: 원장 자체가 옳은지 (실물 체크포인트를 다시 재는 일) 는 안 본다 — 원장 기록을 믿는다."""
+    p = path or CKPT_LEDGER
+    try:
+        with open(p, encoding="utf-8") as fh:
+            d = json.load(fh, object_pairs_hook=_json_nodup)
+    except (OSError, ValueError) as e:
+        raise Refuse(f"체크포인트 원장을 못 읽었다 ({type(e).__name__} · {os.path.basename(p)} · {str(e)[:80] if isinstance(e, ValueError) else '파일'}) "
+                     f"— 원장과 대조 못 함") from e
+    rec = d.get("기준_체크포인트") if isinstance(d, dict) else None
+    sha = rec.get("sha256") if isinstance(rec, dict) else None
+    if not _is_sha256(sha):
+        raise Refuse("체크포인트 원장 기준_체크포인트.sha256 이 64 자리 16 진수가 아니다 — 원장과 대조 못 함")
+    return sha
 
 
 def _loaded_ckpt_paths(calc):
@@ -737,9 +775,14 @@ def v1_load(src, ref_src=None):
     return man, main, kp, geoms, dedupe, got_shas
 
 
-def v1_run(src, out, calc_kind="uma", device="cuda", preflight=False, quiet=False, ref_src=None):
-    """V1 단일점 15 → 봉인. 반환 sha256 (preflight 면 None)."""
+def v1_run(src, out, calc_kind="uma", device="cuda", preflight=False, quiet=False, ref_src=None, want_ckpt_sha=None):
+    """V1 단일점 15 → 봉인. 반환 sha256 (preflight 면 None).
+    GM P2-d: UMA 면 기대 체크포인트 sha256 (want_ckpt_sha — kgy 실행기가 --ckpt_sha256 으로 원장 값을 넘긴다 · 없으면 원장 기준_체크포인트) 을 실제 계산기 결박
+    (make_calc_bound) 에 넘기고, 첫 평가 전에 kgy 결박 탐침과 같은 잣대 (v1_bind_probe_report — 체크포인트 = 기대값 · fairchem 판 · weights_match · 보조 두 파일 핀)
+    를 본다 — 못 넘으면 단일점 없이 Refuse (v1-judge 가 나중에 거부할 봉인을 만들지 않는다)."""
     from ase import Atoms
+    if want_ckpt_sha is not None and not _is_sha256(want_ckpt_sha):
+        raise Refuse("v1-run 기대 체크포인트 sha256 (--ckpt_sha256) 이 64 자리 16 진수가 아니다")
     man, main, kp, geoms, dedupe, shas = v1_load(src, ref_src=ref_src)
     if preflight:
         print(f"preflight ✓ · 주 점 {len(main)} · 탐침 {len(kp)} = 주 점 기하 ({', '.join(d['probe'] + '→' + d['same_as'] for d in dedupe)}) · "
@@ -748,11 +791,19 @@ def v1_run(src, out, calc_kind="uma", device="cuda", preflight=False, quiet=Fals
     sealed = os.path.join(out, SEALED_V1)
     if os.path.exists(sealed):
         raise Refuse(f"이미 봉인 파일이 있다 ({sealed}) — 봉인을 덮어쓰지 않는다")
+    want_ck = (want_ckpt_sha or ledger_ckpt_sha()) if calc_kind == "uma" else None   # 원장을 못 읽으면 폴더를 만들기 전에 Refuse
     os.makedirs(out, exist_ok=True)
     prog = Progress(out, "v1-run", stages=V1_STAGES, total=len(main), done=0, probes=f"{len(dedupe)}/{len(kp)}", current="V1 단일점", current_dir=".")
     prog.stage("s6", "진행")
-    calc, info = make_calc_bound(calc_kind, device)
-    structs = [Atoms(geoms[p["tag"]][0], positions=geoms[p["tag"]][1], cell=geoms[p["tag"]][2], pbc=True) for p in main]
+    calc, info = make_calc_bound(calc_kind, device, want_ckpt_sha=want_ck)
+    if calc_kind == "uma":
+        bind_ok, bind_lines = v1_bind_probe_report(info, want_ck)
+        if not bind_ok:
+            prog.stage("s6", "멈춤")
+            probs = [ln.split("=", 1)[1] for ln in bind_lines if ln.startswith("bind_problem=")]
+            raise Refuse("UMA 결박이 첫 평가 전 잣대 (v1_bind_probe_report · kgy 결박 탐침과 같다) 를 못 넘었다 — " + " ; ".join(probs or ["까닭 줄 없음"])
+                         + " — 단일점 없이 멈춤")
+    structs =[Atoms(geoms[p["tag"]][0], positions=geoms[p["tag"]][1], cell=geoms[p["tag"]][2], pbc=True) for p in main]
     rows = U.single_points(structs, calc, out, job_id="v1", quiet=quiet)
     if not all(_is_finite_num(r.get("E_eV")) and _forces_finite(r.get("forces_eV_A")) for r in rows):
         prog.stage("s6", "멈춤")
@@ -1085,11 +1136,16 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
             side_toks = _fh_side.read().split()
         if not side_toks or side_toks[0] != got:
             raise Refuse("봉인 옆 파일 (.sha256) 이 비어 있거나 봉인 sha256 과 다르다")
-    S = json.loads(sealed_bytes.decode("utf-8"))
+    try:   # GM P2-c: 같은 키가 두 번이면 json 은 뒤 값을 읽는다 — 앞 값을 본 grep · 검사와 갈리니 판정하지 않는다
+        S = json.loads(sealed_bytes.decode("utf-8"), object_pairs_hook=_json_nodup)
+    except ValueError as e:
+        raise Refuse(f"V1 봉인 JSON 을 못 읽었다 ({str(e)[:80]}) — 같은 키 두 번 · 깨진 JSON 은 판정 거부") from e
     if not isinstance(S, dict):
         raise Refuse("V1 봉인 JSON 루트가 객체 (dict) 가 아니다")
     if S.get("schema") != V1_SCHEMA:
         raise Refuse(f"봉인 꼴 {S.get('schema')} ≠ {V1_SCHEMA}")
+    if not _is_sha256(S.get("driver_sha256")):   # GM P2-c: 드라이버 sha256 은 최상위 칸 (annotation 같은 안쪽 사본이 아니다)
+        raise Refuse("V1 봉인 최상위 driver_sha256 이 없거나 64 자리 16 진수가 아니다 — 드라이버 결박 없는 봉인 거부")
     calc_rec = S.get("calc") or {}
     if not isinstance(calc_rec, dict):
         raise Refuse("V1 봉인 calc 기록이 dict 가 아니다")
@@ -1109,6 +1165,13 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
             raise Refuse("V1 봉인 calc.checkpoint_sha256 이 calc.checkpoint.sha256 과 다르다")
         if not _is_sha256(calc_rec.get("loaded_checkpoint_sha256")) or calc_rec.get("loaded_checkpoint_sha256") != ck_ok["sha256"]:
             raise Refuse("V1 봉인 calc.loaded_checkpoint_sha256 누락 또는 calc.checkpoint.sha256 과 다르다")
+        # GM P2-c: calc 의 체크포인트 칸 셋을 원장 기준_체크포인트와 직접 대조 — 셋이 서로만 같은 봉인 · 원장 값이 annotation 같은 사본 칸에만 있는 봉인을 거부
+        led_ck = ledger_ckpt_sha()
+        for nm_, v_ in (("calc.checkpoint_sha256", calc_rec.get("checkpoint_sha256")), ("calc.checkpoint.sha256", ck_ok.get("sha256")),
+                        ("calc.loaded_checkpoint_sha256", calc_rec.get("loaded_checkpoint_sha256"))):
+            if v_ != led_ck:
+                raise Refuse(f"V1 봉인 {nm_} ({str(v_)[:16]}) ≠ 원장 기준_체크포인트 ({led_ck[:16]}) — 원장 체크포인트로 돈 봉인만 판정한다 "
+                             f"(annotation 같은 사본 칸은 안 본다)")
         ev_rec = calc_rec.get("loaded_checkpoint_evidence")
         if not isinstance(ev_rec, dict):
             raise Refuse("V1 봉인 calc.loaded_checkpoint_evidence 누락 — 실제 가중치 로드 증명 없는 봉인 거부")
@@ -3195,7 +3258,7 @@ def _selftest():
     import io
     import tempfile
     from ase import Atoms
-    global D3_IMPL, ATM_IMPL, EQ4_IMPL
+    global D3_IMPL, ATM_IMPL, EQ4_IMPL, CKPT_LEDGER
     ok = bad = 0
     npn = {"P": 0, "N": 0}         # 양성 (P…) · 음성 (N…) 시험 수 — 이름 첫 글자
     t0 = time.time()
@@ -3611,7 +3674,11 @@ def _selftest():
         uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default", "fairchem.core": U._UMA_PROVEN_FAIRCHEM_VERSION,
                        "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"},
                        "checkpoint_sha256": "a" * 64, "loaded_checkpoint_sha256": "a" * 64, "loaded_checkpoint_evidence": uma_ev_ok}
-        sv = {"schema": V1_SCHEMA, "area_A2": A1, "inputs_sha256": dict(ref_v1_shas), "calc": uma_calc_ok,
+        # GM P2-c · P2-d: 시험용 원장 (기준_체크포인트.sha256 = 합성 체크포인트 'a'×64) — v1-judge · v1-run (uma) 이 이 값과 대조한다 (끝의 finally 가 되돌린다)
+        led_ok = os.path.join(T, "ledger_ok.json")
+        json.dump({"기준_체크포인트": {"sha256": "a" * 64, "bytes": 1}}, open(led_ok, "w", encoding="utf-8"), ensure_ascii=False)
+        CKPT_LEDGER = led_ok
+        sv = {"schema": V1_SCHEMA, "driver_sha256": "d" * 64, "area_A2": A1, "inputs_sha256": dict(ref_v1_shas), "calc": uma_calc_ok,
               "points": [{"tag": tg_, "delta_A": dl, "in_sha256": ref_v1_shas[tg_ + ".in"], "E_eV": -100.0 + y[dl] * A1 / JM2} for tg_, dl in zip(ref_main_tags, G.DELTAS)]}
         sp_ = os.path.join(T, "sealed_syn.json")
         hs = _seal(sp_, sv)
@@ -3708,6 +3775,42 @@ def _selftest():
         sp_bvsha = os.path.join(T, "sealed_bvsha.json")
         h_bvsha = _seal(sp_bvsha, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "verified_read_sha256": "b" * 64}}})
         ck("N5 FP P0-1 v1-judge: verified_read_sha256 불일치 봉인 → 거부", raises(lambda: v1_judge(sp_bvsha, h_bvsha, cp, rp_, quiet=True)))
+        # ── GM P2-c (Codex B/judge.json): calc 의 체크포인트 칸 셋을 원장과 직접 · 같은 키 두 번 거부 · 최상위 driver_sha256 · 원장 자체 (못 읽음 · 중복 키 · 꼴)
+        cp_gm, rp_gm = mk_dft(0.03, tag="gm")
+        ck_9 = "9" * 64
+        calc_9 = {**uma_calc_ok, "checkpoint": {**uma_calc_ok["checkpoint"], "sha256": ck_9}, "checkpoint_sha256": ck_9, "loaded_checkpoint_sha256": ck_9,
+                  "loaded_checkpoint_evidence": {**uma_ev_ok, "verified_read_sha256": ck_9}}
+        sp_gm = os.path.join(T, "sealed_gm_ann.json")
+        h_gm = _seal(sp_gm, {**sv, "calc": calc_9, "annotation": {"checkpoint_sha256": "a" * 64}})
+        ck("N5 GM P2-c v1-judge: calc 칸 셋은 서로 같지만 원장과 다르고 원장 값은 annotation 에만 → 거부",
+           raises(lambda: v1_judge(sp_gm, h_gm, cp_gm, rp_gm, quiet=True), match="≠ 원장 기준_체크포인트"))
+        led_9 = os.path.join(T, "ledger_9.json")
+        json.dump({"기준_체크포인트": {"sha256": ck_9}}, open(led_9, "w", encoding="utf-8"))
+        CKPT_LEDGER = led_9
+        ck("N5 GM P2-c v1-judge: 원장이 다른 체크포인트 (봉인 칸 셋 = 'a'×64) → 거부", raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True), match="≠ 원장"))
+        for led_tag_, led_txt_, led_m_ in (("중복 키", '{"기준_체크포인트": {"sha256": "%s"}, "기준_체크포인트": {"sha256": "%s"}}' % (ck_9, "a" * 64), "원장을 못 읽었다"),
+                                           ("깨진 JSON", '{"기준_체크포인트": ', "원장을 못 읽었다"),
+                                           ("sha256 꼴 아님 (대문자 — 까닭이 '꼴' 로 찍힌다)", '{"기준_체크포인트": {"sha256": "A%s"}}' % ("a" * 63), "64 자리 16 진수가 아니다")):
+            open(led_9, "w", encoding="utf-8").write(led_txt_)
+            ck(f"N5 GM P2-c 원장 {led_tag_} → v1-judge 거부", raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True), match=led_m_))
+        CKPT_LEDGER = os.path.join(T, "ledger_없음.json")
+        ck("N5 GM P2-c 원장 파일 없음 → v1-judge 거부", raises(lambda: v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True), match="원장을 못 읽었다"))
+        CKPT_LEDGER = led_ok
+        ck("P5 GM P2-c 원장 = 봉인 칸 셋 → 통과 (시험용 원장)", v1_judge(sp_, hs, cp_gm, rp_gm, quiet=True)["V1_pass"])
+        sp_dup = os.path.join(T, "sealed_gm_dup.json")
+        txt_dup = json.dumps({**sv, "calc": uma_calc_ok}, ensure_ascii=False).replace('"calc": {', '"calc": {"checkpoint_sha256": "%s", ' % ck_9, 1)
+        open(sp_dup, "w", encoding="utf-8").write(txt_dup)
+        h_dup = _sha(sp_dup)
+        open(sp_dup + ".sha256", "w").write(f"{h_dup}  {os.path.basename(sp_dup)}\n")
+        ck("N5 GM P2-c v1-judge: calc 에 checkpoint_sha256 키 둘 (앞 = 딴 값 · 뒤 = 원장 — json 은 뒤를 읽는다) → 거부",
+           json.loads(txt_dup)["calc"]["checkpoint_sha256"] == "a" * 64 and raises(lambda: v1_judge(sp_dup, h_dup, cp_gm, rp_gm, quiet=True), match="같은 키"))
+        sp_nock = os.path.join(T, "sealed_gm_nock.json")
+        h_nock = _seal(sp_nock, {**sv, "calc": {k_: v_ for k_, v_ in uma_calc_ok.items() if k_ != "checkpoint_sha256"}})
+        ck("N5 GM P2-c v1-judge: calc.checkpoint_sha256 없음 → 거부 (원장 대조 칸)", raises(lambda: v1_judge(sp_nock, h_nock, cp_gm, rp_gm, quiet=True), match="원장"))
+        sp_nodrv = os.path.join(T, "sealed_gm_nodrv.json")
+        h_nodrv = _seal(sp_nodrv, {**{k_: v_ for k_, v_ in sv.items() if k_ != "driver_sha256"}, "annotation": {"driver_sha256": "d" * 64}})
+        ck("N5 GM P2-c v1-judge: 최상위 driver_sha256 없음 (annotation 에만) → 거부",
+           raises(lambda: v1_judge(sp_nodrv, h_nodrv, cp_gm, rp_gm, quiet=True), match="최상위 driver_sha256"))
         # FP P1-5 v1-judge: 빈 .sha256 · DFT 기록 누락 · 손상 JSON · 비UTF-8 등 모든 예외에서 기존 통과 --json 무효화
         g_stale = os.path.join(T, "v1_stale_gate.json")
         sp_st = os.path.join(T, "sealed_stale_test.json")
@@ -3933,17 +4036,94 @@ def _selftest():
             fv_info["loaded_checkpoint_evidence"].pop("pre_seal_weights_verified", None)
             fv_info["loaded_checkpoint_evidence"].pop("pre_seal_active_model_weights_sha256", None)
             globals()["make_calc_bound"] = lambda kind_, dev_, want_ckpt_sha=None: (fv_calc, fv_info)
+            fv_sp_calls = []
             def _sp_mutate(structs_, calc_, out_, job_id="", quiet=False):
+                fv_sp_calls.append(1)
                 calc_.predictor.model.b[:] = calc_.predictor.model.a
                 return [{"E_eV": -10.0, "forces_eV_A": [[0.0, 0.0, 0.0]] * len(s_)} for s_ in structs_]
             U.single_points = _sp_mutate
             o_fv_late = os.path.join(T, "fv_v1_late_mut")
-            ck("N4 FV P0-1 v1_run 평가 중 파라미터 변조 → 봉인 직전 재검증 거부 (Refuse · 봉인 없음)",
+            ck("N4 FV P0-1 v1_run 평가 중 파라미터 변조 → 봉인 직전 재검증 거부 (Refuse · 봉인 없음 · 평가까지 갔다 = GM P2-d 첫 평가 전 잣대는 넘음)",
                raises(lambda: v1_run(src0, o_fv_late, calc_kind="uma", device="cpu", quiet=True), Refuse)
-               and not os.path.exists(os.path.join(o_fv_late, SEALED_V1)))
+               and not os.path.exists(os.path.join(o_fv_late, SEALED_V1)) and bool(fv_sp_calls))
         finally:
             globals()["make_calc_bound"] = orig_mcb_fv
             U.single_points = orig_sp_fv
+        # ── GM P2-d: v1_run (uma) 은 기대 체크포인트 sha256 (--ckpt_sha256 · 없으면 원장) 을 실제 계산기 결박에 넘기고 첫 평가 전에 결박 탐침 잣대
+        #    (v1_bind_probe_report) 를 본다 — 못 넘으면 단일점 0 번 · 봉인 없음 · 진행 s6 멈춤
+        orig_mcb_gm = make_calc_bound
+        orig_sp_gm = U.single_points
+        try:
+            import types as _gm_types
+            class _GmMod:
+                def __init__(self):
+                    self.a = np.asarray([0.0], dtype=np.float32)
+                    self.b = np.asarray([3.0], dtype=np.float32)
+                def state_dict(self):
+                    return {"head_a.weight": self.a, "head_b.weight": self.b}
+                def named_parameters(self, remove_duplicate=True):
+                    yield "head_a.weight", self.a
+                    yield "head_b.weight", self.b
+            gm_mod = _GmMod()
+            gm_calc = _gm_types.SimpleNamespace(predictor=_gm_types.SimpleNamespace(model=gm_mod))
+            gm_dig = U._canonical_weights_digest({"head_a.weight": U._tensor_spec(gm_mod.a), "head_b.weight": U._tensor_spec(gm_mod.b)})
+            gm_ev = {**uma_ev_ok, "checkpoint_weights_sha256": gm_dig, "active_model_weights_sha256": gm_dig,
+                     "pre_eval_weights_verified": True, "pre_eval_active_model_weights_sha256": gm_dig,
+                     "weight_param_count": 2, "checkpoint_weight_key_count": 2, "extra_live_buffer_keys": [],
+                     "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)"}
+            gm_ev.pop("pre_seal_weights_verified", None)
+            gm_ev.pop("pre_seal_active_model_weights_sha256", None)
+            gm_info_ok = {**uma_calc_ok, "loaded_checkpoint_evidence": gm_ev}
+            gm_seen = {"want": [], "sp": 0}
+
+            def _gm_mcb(info_):
+                def f_(kind_, dev_, want_ckpt_sha=None):
+                    gm_seen["want"].append(want_ckpt_sha)
+                    return gm_calc, json.loads(json.dumps(info_))
+                return f_
+
+            def _gm_sp(structs_, calc_, out_, job_id="", quiet=False):
+                gm_seen["sp"] += 1
+                return [{"E_eV": -10.0 - 0.01 * i_, "forces_eV_A": [[0.0, 0.0, 0.0]] * len(s_)} for i_, s_ in enumerate(structs_)]
+            U.single_points = _gm_sp
+            globals()["make_calc_bound"] = _gm_mcb(gm_info_ok)
+            o_gm = os.path.join(T, "gm_v1_ok")
+            h_gm1 = v1_run(src0, o_gm, calc_kind="uma", device="cpu", quiet=True, want_ckpt_sha="a" * 64)
+            ck("P4 GM P2-d v1_run (uma · --ckpt_sha256 = 결박 기록) → 결박에 그 값을 넘기고 단일점 · 봉인",
+               _is_sha256(h_gm1) and gm_seen["want"][-1] == "a" * 64 and gm_seen["sp"] == 1 and os.path.isfile(os.path.join(o_gm, SEALED_V1)))
+            h_gm2 = v1_run(src0, os.path.join(T, "gm_v1_ledger"), calc_kind="uma", device="cpu", quiet=True)
+            ck("P4 GM P2-d v1_run (uma · --ckpt_sha256 없음) → 기대값 = 원장 기준_체크포인트 (시험용 원장 'a'×64)",
+               _is_sha256(h_gm2) and gm_seen["want"][-1] == "a" * 64 and gm_seen["sp"] == 2)
+
+            def gm_refused(tag_, info_=None, want_=None, match_="첫 평가 전"):
+                globals()["make_calc_bound"] = _gm_mcb(info_ if info_ is not None else gm_info_ok)
+                sp0_ = gm_seen["sp"]
+                o_ = os.path.join(T, f"gm_v1_{tag_}")
+                r_ = raises(lambda: v1_run(src0, o_, calc_kind="uma", device="cpu", quiet=True, want_ckpt_sha=want_), Refuse, match=match_)
+                pg_ = os.path.join(o_, "progress.txt")
+                stage_ok_ = (not os.path.exists(o_)) or ("stage.s6=멈춤" in open(pg_, encoding="utf-8").read().splitlines())
+                return r_ and gm_seen["sp"] == sp0_ and not os.path.exists(os.path.join(o_, SEALED_V1)) and stage_ok_
+            ck("N4 GM P2-d 기대값 ≠ 결박 기록 체크포인트 → 첫 평가 전 거부 (단일점 0 · 봉인 없음 · s6 멈춤)", gm_refused("want", want_="b" * 64))
+            gm_aux = json.loads(json.dumps(gm_info_ok))
+            gm_aux["loaded_checkpoint_evidence"]["aux_package_loads"].pop()
+            ck("N4 GM P2-d 보조 파일 하나 빠진 결박 → 첫 평가 전 거부 (Codex B/loader_checks noquat)", gm_refused("aux", info_=gm_aux))
+            ck("N4 GM P2-d fairchem 판 2.20.0 결박 → 첫 평가 전 거부", gm_refused("fc", info_={**gm_info_ok, "fairchem.core": "2.20.0"}))
+            gm_wm = json.loads(json.dumps(gm_info_ok))
+            gm_wm["loaded_checkpoint_evidence"]["weights_match"] = "True"
+            ck("N4 GM P2-d weights_match 가 True (진리값) 가 아님 → 첫 평가 전 거부", gm_refused("wm", info_=gm_wm))
+            json.dump({"기준_체크포인트": {"sha256": "9" * 64}}, open(led_9, "w", encoding="utf-8"))
+            CKPT_LEDGER = led_9
+            ck("N4 GM P2-d --ckpt_sha256 없음 · 원장 = 다른 체크포인트 → 첫 평가 전 거부", gm_refused("led9"))
+            CKPT_LEDGER = os.path.join(T, "ledger_없음.json")
+            ck("N4 GM P2-d --ckpt_sha256 없음 · 원장 못 읽음 → 폴더를 만들기 전에 거부", gm_refused("noled", match_="원장을 못 읽었다")
+               and not os.path.exists(os.path.join(T, "gm_v1_noled")))
+            CKPT_LEDGER = led_ok
+            ck("N4 GM P2-d --ckpt_sha256 꼴이 아님 (대문자) → 거부 (폴더 안 만듦)", gm_refused("badfmt", want_="A" * 64, match_="16 진수")
+               and not os.path.exists(os.path.join(T, "gm_v1_badfmt")))
+        finally:
+            globals()["make_calc_bound"] = orig_mcb_gm
+            U.single_points = orig_sp_gm
+            CKPT_LEDGER = led_ok
         open(sp_ + ".sha256", "w").write("f" * 64 + "  sealed_syn.json\n")
         ck("N5 옆 파일 .sha256 이 다름 → 거부", raises(lambda: v1_judge(sp_, hs, cp, rp_, quiet=True)))
 
@@ -4106,7 +4286,9 @@ def _selftest():
             fy_info2 = {**uma_calc_ok, "loaded_checkpoint_evidence": fy_ev2}
             ok_pre_fy2, _ = U.verify_calc_active_weights(fy_calc2, fy_ev2)
             globals()["make_calc_bound"] = lambda kind_, dev_, want_ckpt_sha=None: (fy_calc2, fy_info2)
+            fy_sp_calls = []
             def _sp_break_fy2(structs_, calc_, out_, job_id="", quiet=False):
+                fy_sp_calls.append(1)
                 calc_.predictor.model.b[:] = calc_.predictor.model.a
                 calc_.predictor.model.broken = True
                 return [{"E_eV": -10.0, "forces_eV_A": [[0.0, 0.0, 0.0]] * len(s_)} for s_ in structs_]
@@ -4114,7 +4296,7 @@ def _selftest():
             o_fy_int = os.path.join(T, "fy_v1_intermittent")
             ck("N4 FY P0-2 v1_run 평가 후 model.state_dict() 예외 + 백업 콜러블 → 봉인 거부 (Refuse · 봉인 없음)",
                ok_pre_fy2 and raises(lambda: v1_run(src0, o_fy_int, calc_kind="uma", device="cpu", quiet=True), Refuse)
-               and not os.path.exists(os.path.join(o_fy_int, SEALED_V1)))
+               and not os.path.exists(os.path.join(o_fy_int, SEALED_V1)) and bool(fy_sp_calls))
         finally:
             globals()["make_calc_bound"] = orig_mcb_fy2
             U.single_points = orig_sp_fy2
@@ -5296,6 +5478,7 @@ def _selftest():
            else isinstance(e3, dict), note)
     finally:
         D3_IMPL = ATM_IMPL = EQ4_IMPL = None
+        CKPT_LEDGER = CKPT_LEDGER_DEFAULT
         shutil.rmtree(T, ignore_errors=True)
     print(f"selftest {ok}/{ok + bad} · 양성 {npn['P']} · 음성 {npn['N']} · {time.time() - t0:.0f} s")
     return 0 if bad == 0 else 1
@@ -5348,6 +5531,8 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--calc", default="uma", choices=("uma", "lj", "emt"), help="lj · emt = 시험용 (봉인에 적힌다 · v1-judge 는 uma 봉인만 판정)")
     ap.add_argument("--preflight", action="store_true", help="입력 점검만 (계산기 안 부름 · 파일 안 씀)")
+    ap.add_argument("--ckpt_sha256", action=_OnceAction,
+                    help="v1-run (uma): 기대 체크포인트 sha256 (없으면 원장 기준_체크포인트) — 실제 계산기 결박 · 첫 평가 전 결박 잣대 (GM P2-d · kgy 실행기가 넘긴다)")
     ap.add_argument("--sealed", action=_OnceAction)
     ap.add_argument("--sha256", action=_OnceAction)
     ap.add_argument("--dft_csv", action=_OnceAction, default=os.path.join(REPO, DFT_CSV_DEFAULT))
@@ -5379,7 +5564,7 @@ def main():
         if a.cmd == "v1-run":
             if not (a.src and (a.out or a.preflight)):
                 ap.error("v1-run 에는 --src · --out 이 필요하다")
-            v1_run(a.src, a.out, calc_kind=a.calc, device=a.device, preflight=a.preflight)
+            v1_run(a.src, a.out, calc_kind=a.calc, device=a.device, preflight=a.preflight, want_ckpt_sha=a.ckpt_sha256)
             return 0
         if a.cmd == "v1-judge":
             if not (a.sealed and a.sha256):
@@ -5627,6 +5812,15 @@ MUTANTS = (
     ('m202 GL R11 결박 탐침 보고 보조 핀 대조 끔', '    if aux_why:\n        probs.append("aux_package_loads " + aux_why)', '    if False:\n        probs.append("aux_package_loads " + aux_why)'),
     ('m203 GL R11 결박 탐침 줄 한 줄 만들기 끔 (줄바꿈 · 제어 문자 통과)', '    return "".join(c if c.isprintable() else " " for c in str(x))[:n]', '    return str(x)[:n]'),
     ('m204 GL R11 결박 탐침 보고 늘 통과', '    return (not probs), lines', '    return True, lines'),
+    ('m205 GM P2-c v1-judge calc 체크포인트 칸 = 원장 대조 끔', '            if v_ != led_ck:', '            if False:'),
+    ('m206 GM P2-c 봉인 JSON 같은 키 허용', '        S = json.loads(sealed_bytes.decode("utf-8"), object_pairs_hook=_json_nodup)', '        S = json.loads(sealed_bytes.decode("utf-8"))'),
+    ('m207 GM P2-c 최상위 driver_sha256 검사 끔', '    if not _is_sha256(S.get("driver_sha256")):', '    if False:'),
+    ('m208 GM P2-c 원장 같은 키 허용', '            d = json.load(fh, object_pairs_hook=_json_nodup)', '            d = json.load(fh)'),
+    ('m209 GM P2-c 원장 sha256 꼴 검사 끔', '    if not _is_sha256(sha):\n        raise Refuse("체크포인트 원장', '    if False:\n        raise Refuse("체크포인트 원장'),
+    ('m210 GM P2-d v1_run 첫 평가 전 결박 잣대 끔', '        if not bind_ok:', '        if False:'),
+    ('m211 GM P2-d v1_run 원장 기대값 안 넘김 (--ckpt_sha256 없으면 None)', '    want_ck = (want_ckpt_sha or ledger_ckpt_sha()) if calc_kind == "uma" else None', '    want_ck = want_ckpt_sha'),
+    ('m212 GM P2-d --ckpt_sha256 꼴 검사 끔', '    if want_ckpt_sha is not None and not _is_sha256(want_ckpt_sha):', '    if False:'),
+    ('m213 GM P2-c 같은 키 거부 끔 (hook 이 덮어씀)', '        if k in d:\n            raise ValueError(f"JSON 에 같은 키가 두 번', '        if False:\n            raise ValueError(f"JSON 에 같은 키가 두 번'),
 )
 
 if __name__ == "__main__":

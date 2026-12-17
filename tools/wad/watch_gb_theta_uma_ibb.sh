@@ -3,7 +3,9 @@
 #   watch -n 30 'bash $HOME/<worktree>/tools/wad/watch_gb_theta_uma_ibb.sh <JOBID>'
 #   계산 폴더 = RUN (주면 그것) · 아니면 ~/work/ibb_jobs/*_<JOBID>. 머리 = '══ θ UMA <V1 단일점 | 훑기 면> · 잡 <JOBID> · <시각> ══'
 #   --kgy <ID> = 공유 기계 kgy 의 V1 단독 (run_gb_theta_uma_kgy.sh · tmux gbthv1 · Slurm 없음 · θ 개정 4) — 폴더 ~/work/runs/gbthv1_<ID> ·
-#   머리 '══ θ V1 (kgy) · <시각> ══' · Slurm 줄 대신 tmux 줄 (세션 · run.pid 의 실행기가 살아 있나 — /proc 인자로) · GPU 줄에 우리 프로세스 몫 · 판정 줄에 V1 문턱 (드라이버 상수).
+#   머리 '══ θ V1 (kgy) · <시각> ══' · Slurm 줄 대신 tmux 줄 (세션 · run.pid 의 실행기가 살아 있나 — /proc 인자로) · GPU 줄에 우리 프로세스 몫 · 판정 줄에 V1 문턱 (드라이버 상수) ·
+#   제한 갈래 (사용자 결정 12-17 '합계와 사용률' — 계산 프로세스 조회가 막힌 기계): gates.txt 의 '제한 갈래 ✓' 줄 수를 'GPU    제한 갈래 ✓ n 번 — …' 한 줄로 ·
+#   실행 중 표본이 카드 사용률 (gpu_util.csv) 이면 GPU 줄에 '사용률 지금 · 최대 %'.
 # 보는 것: Slurm · 폴더 · 단계 표 [대기|진행|끝|멈춤] (드라이버 progress.txt 의 stage_order 대로) · 진행 (단계 · 개수 지금/전체 · 지금 잡 ·
 #   FIRE 스텝 또는 단일점 수 (그 잡 폴더의 progress.json) · 벽시계) · 개수 (겹침 건너뜀 · ④ 기록 (게이트 아님 · θ 개정 2) · 미수렴 · 섞임 표지 · 표지) ·
 #   GPU 메모리 지금/최대 (24 GB) ·
@@ -22,6 +24,8 @@ cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|
 hms() { awk -v s="${1:-0}" 'BEGIN { s = int(s); printf "%d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60 }'; }
 gpu_max() { awk -F, '{ v = $2 + 0; if (v > m) m = v } END { printf "%.1f", m / 1024 }' "$1"; }   # GB · csv 둘째 칸 MiB
 gpu_last() { tail -1 "$1" | awk -F, '{ printf "%.1f", ($2 + 0) / 1024 }'; }
+util_max() { awk -F, '{ v = $2 + 0; if (v > m) m = v } END { printf "%d", m }' "$1"; }   # % · csv 둘째 칸 (제한 갈래의 카드 사용률 표본)
+util_last() { tail -1 "$1" | awk -F, '{ printf "%d", $2 + 0 }'; }
 runner_alive() {  # kgy: $1 = run.pid 의 PID · $2 = ID — 그 PID 가 이 런의 실행기 (bash …/run_gb_theta_uma_kgy.sh --run <ID>) 일 때만 0 (PID 재사용 · 남의 프로세스 거름)
   local a
   [[ ${1:-} =~ ^[0-9]+$ ]] && kill -0 "$1" 2>/dev/null || return 1
@@ -214,7 +218,14 @@ main() {
     if [ -s gpu_ours.csv ]; then   # kgy 실행기만 쓴다 — 카드 합계에는 남의 몫 (화면 앱 등) 도 들어 있다
       lab="카드 "; ours=" · 우리 $([ -s done.txt ] || echo "지금 $(gpu_last gpu_ours.csv) GB · ")최대 $(gpu_max gpu_ours.csv) GB"
     fi
+    if [ -s gpu_util.csv ]; then   # kgy 제한 갈래 (사용자 결정 12-17) — 우리 프로세스 표본 대신 카드 사용률 (우리 몫 · 남의 몫이 같이 든다)
+      lab="카드 "; ours="$ours · 사용률 $([ -s done.txt ] || echo "지금 $(util_last gpu_util.csv) % · ")최대 $(util_max gpu_util.csv) %"
+    fi
     echo "GPU    ${lab}${now}최대 $mx GB / 24$ours"
+  fi
+  if [ "$HOSTMODE" = kgy ] && [ -s gates.txt ]; then   # 제한 갈래로 넘은 GPU 문턱 (실행기 gpu_ok 의 '제한 갈래 ✓' 줄 · 검사 · 시작 직전) — 거부 줄은 세지 않는다
+    local nr; nr=$(grep -ac '^  GPU    제한 갈래 ✓ — ' gates.txt)
+    [ "$nr" -gt 0 ] && echo "GPU    제한 갈래 ✓ $nr 번 — 계산 프로세스 조회가 막힌 기계라 카드 합계 · 사용률 표본으로 남의 계산이 없다고 봤다 (사용자 결정 12-17 '합계와 사용률')"
   fi
   log_status_codes run.log
   [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cutu 160)"
@@ -506,6 +517,19 @@ selftest() {
   out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
   chk KJ3 "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 (RC=0 · STOPPED.txt"; nchk KJ3 "V1 봉인 ✓"
   rm -f "$KR/STOPPED.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); chk KJ4 "판정   V1 봉인 ✓ · 단일점 15/15"; nchk KJ4 "실행기가 멈췄다"
+  # KG 사용자 결정 12-17 제한 갈래 — gates.txt 의 '제한 갈래 ✓' 줄 수 · 카드 사용률 표본 (지금 · 최대) · 거부 줄은 안 셈 · 끝나면 지금 없음 / KG2 ✓ 줄 없이 거부 줄만 → 제한 갈래 줄 없음
+  printf '  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3817 / 24576 MiB · 계산 프로세스 조회 막힘 → 사용률 표본 3 개 (0 · 0 · 0 %%) (…)\n— 시작 직전 GPU 다시\n  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3820 / 24576 MiB · 계산 프로세스 조회 막힘 → 사용률 표본 3 개 (1 · 0 · 0 %%) (…)\n' > "$KR/gates.txt"
+  printf '0, 5\n0, 37\n0, 21\n' > "$KR/gpu_util.csv"; mv "$KR/gpu_ours.csv" "$KR/gpu_ours.keep"; mv "$KR/done.txt" "$KR/done.keep"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KG "GPU    카드 지금 5.8 GB · 최대 6.0 GB / 24 · 사용률 지금 21 % · 최대 37 %"; chk KG "GPU    제한 갈래 ✓ 2 번 — 계산 프로세스 조회가 막힌 기계라 카드 합계 · 사용률 표본으로"
+  nchk KG "우리 지금"; nchk KG "[0-9]\.[0-9][0-9][0-9]"
+  mv "$KR/done.keep" "$KR/done.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KG1 "GPU    카드 최대 6.0 GB / 24 · 사용률 최대 37 %"; nchk KG1 "사용률 지금"; chk KG1 "GPU    제한 갈래 ✓ 2 번"
+  printf '  GPU    제한 갈래 ✓ — x\n⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3817 / 24576 MiB · 계산 프로세스 조회 막힘 → 사용률 표본 3 개 (0 · 55 · 0 %%) · 제한 갈래 문턱: 사용률 표본마다 ≤ 30 %%) — 빌 때 다시\n' > "$KR/gates.txt"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); chk KG3 "GPU    제한 갈래 ✓ 1 번"
+  printf '⛔ 다른 계산이 이 GPU 를 쓰고 있다 (… 계산 프로세스 조회 막힘 → … · 제한 갈래 문턱: 사용률 표본마다 ≤ 30 %%) — 빌 때 다시\n' > "$KR/gates.txt"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); nchk KG2 "제한 갈래 ✓"
+  rm -f "$KR/gates.txt" "$KR/gpu_util.csv"; mv "$KR/gpu_ours.keep" "$KR/gpu_ours.csv"
   # KC 실행기 없음 · done.txt 없음 → 끊김 경고 (큐 문구 아님)
   rm -f "$KR/done.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
   chk KC "⚠ 경고 실행기가 없는데 done.txt 없음 (끊겼을 수 있다 — 다시 내지 않는다"; nchk KC "큐에 없는데"; nchk KC "판정"
@@ -542,7 +566,7 @@ w01 봉인 sha256 대조 끔	[ "$(cut -d' ' -f1 "$1.sha256")" = "$(sha256sum "$1
 w02 단계 멈춤 경고 끔	[ "$st" = 멈춤 ] && stall="$stall $lab"	:
 w03 미수렴 경고 끔	[ "$nu" != 0 ] && echo	[ "$nu" = x ] && echo
 w04 진행 파일 10 분 → 1000 분	-gt 600 ]; then	-gt 60000 ]; then
-w05 GPU 최대 = 마지막 줄	if (v > m) m = v	m = v
+w05 GPU 최대 = 마지막 줄	if (v > m) m = v } END { printf "%.1f"	m = v } END { printf "%.1f"
 w06 두께 걸림을 통과로	if [ "$mc" = thick ]; then th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)"	if [ "$mc" = thick ]; then th="두께 통과"
 w21 FJ P1-8 봉인 JSON 보류 상태 무시	if [ "$held" = 1 ] || [ "$st" = 보류 ] || [ "$mc" = "—" ] || [ -z "$mc" ]; then	if false; then
 w22 FJ P1-8 봉인 JSON v3_ready=false 판독 끔	w_ready_ok = isinstance(w_obj, dict) and w_obj.get("v3_ready") is True and w_obj.get("thick_promotion_blocked") is not True	w_ready_ok = True
@@ -577,6 +601,10 @@ w36 kgy 실행기 살아 있어도 없음	runner_alive "$rp" "$J" && alive=1	run
 w37 GL R18 STOPPED.txt 가 있어도 V1 봉인 ✓	if [ ! -e STOPPED.txt ] && grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then	if grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then
 w38 GL R18 done.txt RC ≠ 0 이어도 V1 봉인 ✓	if [ ! -e STOPPED.txt ] && grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then	if [ ! -e STOPPED.txt ] && sealed_ok "$sj"; then
 w39 GL R18 거부된 봉인 줄 대신 봉인 ✗ 줄	elif [ -s "$sj" ] && { [ -e STOPPED.txt ] || ! grep -q '^RC=0 ' done.txt; }; then	elif false; then
+w40 결정 12-17 제한 갈래 줄 끔	[ "$nr" -gt 0 ] && echo "GPU    제한 갈래 ✓	[ "$nr" -gt 999 ] && echo "GPU    제한 갈래 ✓
+w41 결정 12-17 제한 갈래 거부 줄도 셈	grep -ac '^  GPU    제한 갈래 ✓ — ' gates.txt	grep -ac '제한 갈래' gates.txt
+w42 결정 12-17 카드 사용률 표본 안 찍음	if [ -s gpu_util.csv ]; then	if false; then
+w43 결정 12-17 사용률 최대 = 마지막	'{ v = $2 + 0; if (v > m) m = v } END { printf "%d", m }'	'{ m = $2 + 0 } END { printf "%d", m }'
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]
 }
