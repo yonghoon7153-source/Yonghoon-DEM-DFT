@@ -1,0 +1,54 @@
+{
+  "stale": {
+    "runner_rc": 0,
+    "sampled": 6,
+    "ram_checks": 2,
+    "gate_restricted": 2,
+    "node_restricted": 1,
+    "chain_restricted": 2,
+    "driver_invoked": 1,
+    "usage_lines": 1,
+    "sampled_memory": 16000,
+    "final_fixture_memory": 16000,
+    "actual_runner_sha_ok": 1
+  },
+  "transit": {
+    "runner_rc": 0,
+    "sampled": 3,
+    "ram_checks": 2,
+    "gate_restricted": 1,
+    "node_restricted": 0,
+    "chain_restricted": 1,
+    "driver_invoked": 1,
+    "usage_lines": 1,
+    "sampled_memory": 3812,
+    "final_fixture_memory": 3812,
+    "actual_runner_sha_ok": 1
+  },
+  "samp_fail": {
+    "runner_rc": 0,
+    "sampled": 6,
+    "ram_checks": 2,
+    "gate_restricted": 2,
+    "node_restricted": 1,
+    "chain_restricted": 2,
+    "driver_invoked": 1,
+    "usage_lines": 0,
+    "sampled_memory": 3812,
+    "final_fixture_memory": 3812,
+    "actual_runner_sha_ok": 1
+  },
+  "seq_failure": {
+    "runner_rc": 0,
+    "sampled": 0,
+    "ram_checks": 2,
+    "gate_restricted": 2,
+    "node_restricted": 1,
+    "chain_restricted": 2,
+    "driver_invoked": 1,
+    "usage_lines": 1,
+    "sampled_memory": 3812,
+    "final_fixture_memory": 3812,
+    "actual_runner_sha_ok": 1
+  }
+}

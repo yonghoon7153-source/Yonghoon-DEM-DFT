@@ -1,0 +1,192 @@
+{
+  "limit": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": true,
+    "elapsed_s": 10.02,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "stale": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 16000,
+    "real_5s": true,
+    "elapsed_s": 10.03,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "mem_high": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8001,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "rc2": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "rc0": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "extra": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "extended": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "blank_line": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "stderr": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "noproc": {
+    "rc": 0,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "procbusy": {
+    "rc": 1,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "high": {
+    "rc": 1,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "bad": {
+    "rc": 1,
+    "util_count": 2,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "failed": {
+    "rc": 1,
+    "util_count": 2,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "overflow": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": true,
+    "shell_warn": true
+  },
+  "split": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "missing_seq": {
+    "rc": 0,
+    "util_count": 0,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "short_seq": {
+    "rc": 0,
+    "util_count": 1,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.01,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "broken_sleep": {
+    "rc": 0,
+    "util_count": 3,
+    "memory_count": 1,
+    "memory_at_return": 8000,
+    "real_5s": false,
+    "elapsed_s": 0.02,
+    "restricted_recorded": true,
+    "shell_warn": false
+  }
+}

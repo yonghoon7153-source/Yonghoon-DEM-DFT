@@ -1,0 +1,63 @@
+{
+  "dem_req03_stage2_fetch_block_v2_2026_12_15.md#0": {
+    "sha256": "2c38bdfd6c5eb366ce94212b7dd2fcd06340ba793fea5d5ac4092683c5eb6aa0",
+    "mentions_FETCH_HEAD_including_echo": true,
+    "uses_TEST_ONLY": false
+  },
+  "dem_req03_stage2_submit_blocks_v2_2026_12_15.md#0": {
+    "sha256": "cfc1197b98d7784b6966a5d5799c78cd9baf862e5749991128763516ab0f5640",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false,
+    "queue_continues_with_grep_error": {
+      "none": true,
+      "running": false,
+      "r1": false,
+      "probe": false,
+      "other": true
+    }
+  },
+  "dem_req03_stage2_submit_blocks_v2_2026_12_15.md#1": {
+    "sha256": "6a5695e56e9ca49c6fc24adc0ca3b14cd1b58c651f3fef1adfdb768f06d814bb",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false,
+    "queue_continues_with_grep_error": {
+      "none": true,
+      "running": false,
+      "r1": false,
+      "probe": false,
+      "other": true
+    }
+  },
+  "dem_req03_gbrlx010r1_submit_block_2026_12_15.md#0": {
+    "sha256": "48255005215b2b79159f891f5450b9d043b56001b11624c8c281dc699900ba9a",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false,
+    "queue_continues_with_grep_error": {
+      "none": true,
+      "running": false,
+      "r1": false,
+      "probe": false,
+      "other": true
+    }
+  },
+  "dem_req03_gbrlx111_preserve_block_2026_12_17.md#0": {
+    "sha256": "845c7f4960b92b879239eafd3e8b355cd8074b7ee19fcf588b2d4c8af052ac42",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false
+  },
+  "dem_req03_theta_v1_kgy_blocks_2026_12_16.md#0": {
+    "sha256": "7191f90e5431a2f926e12dc80fd89def32e1731f6c3d3dc100e900f2d4c494a1",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false
+  },
+  "dem_req03_theta_v1_kgy_blocks_2026_12_16.md#1": {
+    "sha256": "719519bdf4cca0cecf6ed91ba3b16023fc0a14830d94b0aab07ff172a4b8ffa1",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false
+  },
+  "dem_req03_theta_v1_kgy_blocks_2026_12_16.md#2": {
+    "sha256": "68ef0a4fad33b5defbae85f7a2d88380fa2dd90956eaf1f6b5bcb7e3cc4816ea",
+    "mentions_FETCH_HEAD_including_echo": false,
+    "uses_TEST_ONLY": false
+  }
+}

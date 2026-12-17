@@ -1,0 +1,330 @@
+{
+  "source": "95a8042ff",
+  "sha256": {
+    "doc": "888ef102ebabaad4275c30912f1c90f15fa05fe2ecf7d2ffd35a0212825aa613",
+    "runner": "7a13ec5531b3e68a9b7aa4df1376764d4248169cb422d41aeb8e7a4c7177e34a",
+    "submit": "7191f90e5431a2f926e12dc80fd89def32e1731f6c3d3dc100e900f2d4c494a1",
+    "collect": "719519bdf4cca0cecf6ed91ba3b16023fc0a14830d94b0aab07ff172a4b8ffa1",
+    "judge": "68ef0a4fad33b5defbae85f7a2d88380fa2dd90956eaf1f6b5bcb7e3cc4816ea"
+  },
+  "collection": {
+    "swap": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": true
+    },
+    "account": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "ipv4": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "ipv6": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "upper_ipv6": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "long_ipv6": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "ip_query_failure": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "short_hostname_failure": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "ipv6zone": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "unlisted": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "labelled": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "own_labelled": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "zone_labelled": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "filename_style": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "styled": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "inline": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "embedded4": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "account_exception": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "crlf": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "disambiguated": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "node_extra": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "concurrent": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "trailer": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "mode_flip": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100755",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "fetch_stops_after_ref": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 1
+    }
+  },
+  "cloud_shell_only": {
+    "ok": {
+      "mock_judge_called": true,
+      "refs_left": 0
+    },
+    "unpublished": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "other_branch": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "extra": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "changed_working": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "changed_commit": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "annotation": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "duplicate": {
+      "mock_judge_called": false,
+      "refs_left": 0
+    },
+    "ledger_drift": {
+      "mock_judge_called": true,
+      "refs_left": 0
+    },
+    "other_driver": {
+      "mock_judge_called": true,
+      "refs_left": 0
+    }
+  },
+  "tag": "The cloud check replaces v1-judge with a stub that records the invocation and rejects. Git fetch/push are local stubs."
+}

@@ -1,0 +1,330 @@
+{
+  "block_sha256": "2c38bdfd6c5eb366ce94212b7dd2fcd06340ba793fea5d5ac4092683c5eb6aa0",
+  "harness_sha256": "c437d67cf13c45c7d2145d8cb46a15a6e82ebc46e66cfd90d27927d9d94e0b7b",
+  "cases": {
+    "normal": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "tag": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": true,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "ordinarytag": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "forced_notags": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "ipv6addr": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "zone": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "mapped": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "filename_good": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "address_version_extra": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "punctuation": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "upperhost": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "version_plain": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "version_qe": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ipv4ansi": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ipv4html": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ipv6file": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ipv6suffix": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ip6prefix": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ip6prefix110": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "ip6prefixr1": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": true
+    },
+    "symlink_pp": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "symlink_job": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "symlink_upf": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "missing_in": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "missing_in_early": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "tilde_pp": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "relative_pp": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "ppfake": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "ppalias": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "wrongupf": {
+      "rc": 1,
+      "phase": "②",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "changed_autocrlf": {
+      "rc": 1,
+      "phase": "⑥",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "changed_snapshot": {
+      "rc": 1,
+      "phase": "⑤",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "swap": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "headmove": {
+      "rc": 0,
+      "phase": "⑥",
+      "local_origin_changed": true,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": true,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "hookedcommit": {
+      "rc": 1,
+      "phase": "⑥",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 0,
+      "marker_in_name_or_content": false
+    },
+    "orphan": {
+      "rc": 1,
+      "phase": "④",
+      "local_origin_changed": false,
+      "tag_at_local_origin": false,
+      "harness_pushed_ok": false,
+      "refs_left": 1,
+      "marker_in_name_or_content": false
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "python": "3.12.3",
+  "report.json_stdout_matches_committed_blob": true,
+  "read_rc": 0,
+  "read_sha": "ab79cb4e33a4704a3b96b6511a3450aae667c7672cc6db1ed34370cdf7cae834",
+  "read_after_omitting_rmsd_A": "c75fcabfeaaccbea7abc8b93978dfa8d20aebabaa378f24d977f090b6d0158b6",
+  "read_matches_committed_blob": true,
+  "proof_rc": 0,
+  "issue_rc": 0,
+  "issued": {
+    "legacy_parent_proof.json": {
+      "same": true,
+      "sha": "1b51c8cdcfefe4ff423790ff49dbde398dbbf28f9a0e75421d6cb7b41bb4873c"
+    },
+    "rerun_ledger.json": {
+      "same": true,
+      "sha": "d826b6520d8d2d516fc6f85dea49c5e02a0687ac05de15a1d4522b1977f16fca"
+    },
+    ".gb_relax_ledger.json": {
+      "same": true,
+      "sha": "15cd14c1eb94e4d3c4356583b0fdb8576de7b06d08ca65c28995422e46d353fc"
+    },
+    "02_open_relax_r1.in": {
+      "same": true,
+      "sha": "0c00d1635f7e9f2e2190d2b1c8ec176d4b3de3a9af6620b562d4ac968177e3f0"
+    },
+    "PSEUDO_SHA256": {
+      "same": true,
+      "sha": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d"
+    },
+    "R0.txt": {
+      "same": true,
+      "sha": "eefd53e55f3b4ac972349d0bb600172f215d626d0417248d7ca9761e9426f79f"
+    },
+    "SHA256SUMS": {
+      "same": true,
+      "sha": "035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835"
+    },
+    "manifest.json": {
+      "same": true,
+      "sha": "fa1ce5d23142ba9c8924535572cabb74e05810e92594df35ac0ed7e9b5097683"
+    }
+  },
+  "same_names": true,
+  "second_rc": 2,
+  "missing_rerun_ledger.json": 2,
+  "missing_.gb_relax_ledger.json": 2,
+  "missing_manifest.json": 2,
+  "missing_legacy_parent_proof.json": 2,
+  "new_env_ledger_AND_missing_local_rc": 2,
+  "override_left_outputs": [
+    false,
+    false,
+    false
+  ],
+  "wrong_TEST_ONLY_rc": 2,
+  "explicit_test_switch_rc": 0
+}

@@ -1,0 +1,34 @@
+GN / 95a8042ff / isolated Linux CPU, non-root / Bash + Python 3.12.3 unless stated
+Exit status and selected summaries from the test logs. No production outputs.
+
+test_gbrlx111_preserve_block.sh   rc=0   16/16
+gb_relax_parent_proofs.py --selftest  rc=0   164/164
+gb_rigid_separation.py --selftest  rc=0   56/56 263/263 286/286
+gb_theta_uma.py --selftest  rc=0   399/399
+test_stage2_fetch_block_v2.sh   rc=0   145/145
+theta_v1_kgy_pins.py --selftest  rc=0   35/35
+relax_uma_d3.py --selftest  rc=0   264/264
+theta_v1_kgy_pins.py --check  rc=0   6 code, 19 input
+test_gbrlx010_rerun_e2e.sh   rc=0   79/79
+test_theta_v1_kgy_block: initial concurrent rc=1. Overlap with the other mock runner test. Re-tested serially below.
+test_theta_v1_kgy_block.sh   rc=0   219/219
+test_stage2_gbrlx010r1_block.sh   rc=0   95/95
+test_theta_v1_block.sh   rc=0   93/93
+test_stage2_submit_blocks_v2.sh   rc=0   168/168
+run_gb_theta_uma_kgy: initial concurrent rc=1. Overlap with the other mock runner test. Re-tested serially below.
+run_gb_theta_uma_kgy.sh --selftest  rc=0   110/110
+watch_gb_theta_uma_ibb.sh --selftest  rc=0   182/182
+stage2_submit_testkit.sh --selftest  rc=0   16/16
+gb_relax_mutations.py --selftest  rc=0   44/44
+relax_uma_d3.py --selftest with CPU torch and OmegaConf  266/266
+test_gbrlx010_rerun_e2e.sh with Python 3.11.14  79/79
+GL synthetic CPU loader cases  27/27  fairchem-core 2.21.0
+No full mutation campaign. Testkit 16 non-root cases. Separate GN probes include expected negative findings.
+
+A/collection: 36 cases
+B/gpu_gate: 19 cases
+B/gpu_run: 4 cases
+B/judge: 10 cases
+C/gn_c: 25 collection cases + 10 shell judge cases
+P/m5_311: 6 cases
+P/m5_312: 6 cases
