@@ -27265,7 +27265,7 @@
    "status": "open",
    "external_id": "재확인 N1",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "정제 전 기록의 원인 · 결과 사슬을 영수증과 대조하지 않음 — w_blade nan/+inf 기록인데 관측 · 커널 합 유한 (B1a · B1b) · K_before · j_bn · j_bt 기록 단독 (B1c · B2a · B2b) · 정상 null 잎을 가리키는 관측 기록 (B4) · domain_exit_info 를 가리키는 float 기록 (B3) 이 TECH-팔 증거로 받아져 두 판 결정론 FAIL L → 3B0_R3_HOLD · --verify-out rc 0 (기대 3B0_R3_TECH_HOLD rc 2)",
    "note": "보고서 §4 N1 · 세션 직접 재현 12-17 (cx_suite_v21.py 다시 돌림 = 출력 바이트 같음 · B1a → 3B0_R3_HOLD rc 0) · 정직 관측기가 이런 기록을 낼 수 없다 = [추정 · 코드 읽기] · R3PA-P101 의 남은 부분 · 고침 = v2.2 (1저자 12-17 \"코팅 권고대로\" Q2 · 시험 먼저) · adhesion.T_coh 는 정직 NaN 과 겉이 같아 못 가름 = 알려진 한계 (README §13-6 5)"
@@ -27276,7 +27276,7 @@
    "status": "open",
    "external_id": "재확인 N2",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "(e) 막다른 길 (환경 교체와 도구 수정이 둘 다 필요한 팔) 을 --env-change-check 가 허락으로 안내 — 아홉 팔 교체 뒤 모두 TECH_TOOL (OK 였던 8 팔 포함) → TECH_HOLD · \"r3 안에서 한 번\" 소진 (판정은 어차피 TECH_HOLD · 지킴 빠짐은 v2 부터 · v2.1 힌트가 그리로 보냄)",
    "note": "보고서 §4 N2 · §5 (e) = 등록에도 길 없음 · 1저자 12-17 \"코팅 권고대로\" Q3 = 알려진 한계 (생기면 r3 = TECH_HOLD → r4 등록) + 도구가 일 전에 거부하고 1저자에게 넘김 (첫 판 핀 ≠ 지금 핀 · 옛 환경이 남아 있으면 고친 핀 시도 2 길 안내) · 고침 = v2.2 (Q2)"
@@ -27287,7 +27287,7 @@
    "status": "open",
    "external_id": "재확인 N3",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "on_step 첫머리 (_stats · 호출 수 +1 전) MemoryError = TECH_TOOL — 등록 L343 \"MemoryError 포함 — 어디서 났든\" 과 어긋남",
    "note": "보고서 §4 N3 · README §13-6 4 가 이미 적음 · 작은 할당이라 드묾 [추정] · 1저자 12-17 \"코팅 권고대로\" Q2 = 알려진 한계 (v2.2 에서 안 고침) · Codex 요청서에 한정으로 적는다"
@@ -27298,7 +27298,7 @@
    "status": "open",
    "external_id": "재확인 N4",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "정규식 끝 $ 남은 셋 — _NORMAL_NULL_RE (판정 영향 없음: 코어 키 집합을 안 봄) · _PER_DISK_MSG / _LATTICE_MSG (끝 줄바꿈 붙은 메시지가 일치 → 고친 메시지가 파생 (TECH_ARM) 으로 읽힐 길 · 끝-끝 [미확인])",
    "note": "보고서 §4 N4 · R3PA-P301 의 남은 자리 · 고침 = v2.2 (1저자 12-17 \"코팅 권고대로\" Q2)"
@@ -27309,7 +27309,7 @@
    "status": "open",
    "external_id": "재확인 N5",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "형제 칸 per_phase.*.max_at_phase_step = 7.0 (정수 값 float) 통과 — _int 가 정수 값 float 를 받음 (True 는 TECH_TOOL)",
    "note": "보고서 §4 N5 · R3PA-P303 의 남은 칸 · 고침 = v2.2 (1저자 12-17 \"코팅 권고대로\" Q2 · _int 호출 자리 전수 확인)"
@@ -27320,7 +27320,7 @@
    "status": "open",
    "external_id": "재확인 N6",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "다른 소프트웨어 열쇠의 다시 돌리기 — FAIL 은 서고 OK 는 TECH_TOOL (비대칭) · 표지가 resolve_suite 팔 결과에만 있고 요약 JSON 에 없음 (rc 0)",
    "note": "보고서 §4 N6 · §5 (c) · 고침 = v2.2 (요약 JSON 에 표지 · 1저자 12-17 \"코팅 권고대로\" Q2) · (c) 읽기 (다른 환경 다시의 FAIL = FAIL) 는 유지 + Codex 해석 질문"
@@ -27331,7 +27331,7 @@
    "status": "open",
    "external_id": "재확인 N7",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "허락 열쇠 (4 칸) ↔ 결정론 FAIL 열쇠 (6 칸) 가 다름 — CPU 만 다른 다시 돌리기 = 허락 · OS · 모듈은 열쇠에도 기록에도 없음 (system 만)",
    "note": "보고서 §4 N7 · §5 (a) · 1저자 12-17 \"코팅 권고대로\" Q2 = 알려진 한계 · (a) 읽기 (소프트웨어 열쇠만 · CPU 허용) 유지 + Codex 해석 질문"
@@ -27342,7 +27342,7 @@
    "status": "open",
    "external_id": "재확인 B5",
    "owner": "claude",
-   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69..423c3add0) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "코어 반환 뒤 r2 예외 (core_result_raw 저장 없음) 면 core_return 기록 경로를 대조할 곳이 없음 (no_such_key 덧붙임 받음 · TECH_ARM 그대로) — 구조 한계",
    "note": "보고서 §4 B5 · 1저자 12-17 \"코팅 권고대로\" Q2 = 알려진 한계 · Codex 요청서에 한정으로 적는다"
