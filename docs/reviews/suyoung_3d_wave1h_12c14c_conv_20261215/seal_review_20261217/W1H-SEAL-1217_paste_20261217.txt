@@ -1,0 +1,35 @@
+너는 1저자의 GitHub 리포 yonghoon7153-source/Yonghoon-DEM-DFT 에서 일한다.
+1. 처음 한 번, 새 폴더에 clone 한다 (줄끝을 바꾸지 않게 · 다음부터는 git fetch 로 받기만):
+   git clone --config core.autocrlf=false https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT <폴더>
+   git fetch origin claude/sdcp-dem-manuscript-si-pqwtv8
+   그리고 claude/sdcp-dem-manuscript-si-pqwtv8 의 285a12971 에서 네 가지 codex/review-w1h-seal-1217 을 만든다.
+2. 시작 전에 CLAUDE.md 와 .claude/skills/relay/SKILL.md 를 읽는다. CLAUDE.md 가 앞선다.
+3. 가지: Claude 작업 가지 = claude/sdcp-dem-manuscript-si-pqwtv8 (리뷰 핀 285a12971) · 동결 가지 = claude/stoic-knuth-NObVQ (= d4c18ecea) · 최신 인계 = docs/handoff_to_subsession_20261217.md.
+   이 가지들과 claude/stoic-knuth-NObVQ-backup · claude/rint2-seal-20261118 에는 쓰지 않는다. 네 가지에만 로컬 커밋하고, GitHub 에 push 하지 않는다.
+   넘긴 커밋은 rebase · amend 로 고치지 않는다 (고칠 것은 새 커밋). 결과는 Claude 인계 ZIP 으로 만들고, 1저자가 Claude 세션에 올려 반입시킨다.
+4. 리포는 공개다: 서버 주소 · 포트 · 계정 · 홈 경로 · 동료 이름 · 메일을 리포에 쓰지 않는다.
+5. 계산 서버 (CPU 큐 · GPU) 에 접속하지 않고, 잡을 발사 · 취소하지 않는다. Rint σ (verdict_results.json) 를 열어 보지 않는다.
+6. 답은 한국어로 짧게. 확인 안 된 것은 [미확인], 추정은 [추정] 으로 적는다.
+
+할 일 = 봉인 반박 (반박 리뷰 · Codex 한 창). 요청서 docs/reviews/rebuttal_w1h_seal_request_20261217.md
+(요청 ID W1H-SEAL-1217 · 리뷰 핀 = claude/sdcp-dem-manuscript-si-pqwtv8 의 285a12971) 를 읽고,
+요청자의 설명이 아니라 봉인 파일 · 등록 · 네가 직접 돌린 재계산으로 판정한다.
+범위 = 요청서 §0 — ① 등록 평가 출력 (기계 SCIENTIFIC_HOLD · 수송 GO · 사유 s202:d_f_am) 을 봉인 파일로 다시 얻는가
+② README 숫자 · 손 검산 · 봉인 방식 (67/67 · 위생 · claims.json allowed_in 한 줄) 이 맞는가
+③ README §2 관찰 · §4 1저자 처분 문구가 판정 · 등록 §3-3 을 넘는가.
+대상 = docs/data/suyoung_3d_wave1h_12c14c_20261217/ · 등록 = docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md ·
+12c 재사용 짝 = docs/data/suyoung_3d_wave1g_stage1_20261214/return_406783/ · 평가 도구 v0.7 = git show 55fb4ba53:scripts/suyoung_3d_wave1h.py.
+지난 회차 판정문 docs/reviews/codex_review_w1h_v08_recheck_20261217.md 는 배경으로 읽어도 된다.
+판정문 하나 = docs/reviews/codex_review_w1h_seal_20261217.md
+  - 맨 위: 결론 (GO / 조건부 GO / HOLD) 과 그 범위
+  - 요청서 S1–S6 답
+  - 새 P1 · P2 · P3 (번호 · 근거 · 재현 명령 · 기대값과 실제값 · 고칠 문장 제안)
+  - 닫힌 항목 · 닫지 않은 것 · 네가 돌린 명령
+증거는 docs/reviews/codex_w1h_seal_evidence_20261217/ 에 바이트 그대로 둔다.
+열지 말 것 = 요청서 §5 의 제한 자료 — 검색 명령 안에서 경로를 뺀다.
+ZIP 이름 = CODEX_W1H-SEAL-1217_review.zip · 그 안 REVIEW.md 첫 줄 = [CODEX 독립 리뷰] W1H-SEAL-1217 — <판정> · 둘째 줄 = 요청: docs/reviews/rebuttal_w1h_seal_request_20261217.md.
+근거마다 표지: 직접 재현 · 원자료 대조 · 요청자 보고 · 추론 · 미확인.
+시작 전에 1저자에게 추론 강도를 묻는다. 요청서가 정한 범위만 본다.
+HOLD = 보고 숫자나 판정이 바뀌는 새 P1 만 (P2 · P3 = 알려진 한계로 적는다).
+끝나면 네 가지에 커밋하고 Claude 인계 ZIP 을 만든다 — 반입할 커밋의 패치 (git format-patch 285a12971..codex/review-w1h-seal-1217) · stable patch-id · 바꾼 파일 사본 · sha256 목록 · 쪽지 (바탕 커밋 · 가지 · 반입할 커밋).
+그리고 1저자에게 ZIP 이름 · 판정 한 줄을 알린다.
