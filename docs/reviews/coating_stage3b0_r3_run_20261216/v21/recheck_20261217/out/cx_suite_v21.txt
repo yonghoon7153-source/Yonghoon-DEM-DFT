@@ -1,0 +1,6 @@
+control_nine_clean: {"verdict": "3B0_R3_PASS", "verify_rc": 0}
+honest_repeat_R7_K_after_w_blade_NaN_null_totals: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+caught_C04f_R7 (v2.1 TECH_HOLD): {"verdict": "3B0_R3_TECH_HOLD", "arm_class": "TECH_TOOL", "deterministic_fail": false, "fail_gate": null, "verified": true, "verify_rc": 2, "summary_reasons": ["TECH_TOOL"]}
+B1a_R7_w_blade_NaN_record_finite_totals: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+B3_R8_core_record_domain_exit_info: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+B4_R3_observer_record_HOLD_FREE_max_at_phase_step: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}

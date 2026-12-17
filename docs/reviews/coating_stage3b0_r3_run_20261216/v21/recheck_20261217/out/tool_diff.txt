@@ -1,0 +1,294 @@
+diff --git a/scripts/coating_mpm_stage3b0_r3.py b/scripts/coating_mpm_stage3b0_r3.py
+index af09b13c3..cfcba64f0 100644
+--- a/scripts/coating_mpm_stage3b0_r3.py
++++ b/scripts/coating_mpm_stage3b0_r3.py
+@@ -111,7 +111,7 @@ RUN_RECORD_NAME = "run_record.json"
+ SUMMARY_NAME = "r3_summary.json"
+ PROBE_NAME = "r3_probe.json"
+ ACCOUNTING_NAME = "job_accounting.txt"
+-ATTEMPT_DIR_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})$")
++ATTEMPT_DIR_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\Z")   # v2.1 (R3PA-P301): \Z, not $ (no final line break)
+ 
+ POSTHOC_NOTE = (
+     "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정) · v2.3 → r2 → r3 · "
+@@ -179,10 +179,11 @@ RUN_RECORD_KEYS = ("schema", "label", "physics_result", "arm_id", "attempt", "in
+                    "job_id", "env_change_reason")
+ PINCH_DERIVED_LOADS = ("P_bar_W", "P_bar_W_half", "P_bar_W_double", "I_pinch")
+ DWELL_DERIVED_FIELDS = ("P_dwell", "dwell_second_half_diag")
+-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+-_JOB_ID_RE = re.compile(r"^[0-9]{1,12}$")
+-_REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")
+-_SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\w{1,80})$")
++# v2.1 (R3PA-P301): the four patterns end at \Z - "$" also matched before a final line break ("123\n")
++_HEX64_RE = re.compile(r"^[0-9a-f]{64}\Z")
++_JOB_ID_RE = re.compile(r"^[0-9]{1,12}\Z")
++_REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}\Z")
++_SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\w{1,80})\Z")
+ 
+ # Registration section 4-1 (dt = dt_CFL(c) x nu; nu is a power of two, so the product is exact).
+ ARMS: tuple[dict[str, Any], ...] = (
+@@ -1010,9 +1011,13 @@ class R3Observer:
+             try:
+                 obs.on_step(ret, k_before, k_after, mass, vxb, vyb, dt_ph)
+             except MemoryError:
++                # v2.1 (R3PA-P201): recorded with its step and place (which = "on_step"), so the rows it left
++                # unfinished are derived from that cause (MemoryError = TECH-resource wherever it occurs)
+                 obs.memory_errors += 1
+-            except Exception:  # noqa: BLE001
++                obs._extra_failed("on_step", obs.real_calls, "MemoryError")
++            except Exception as exc:  # noqa: BLE001
+                 obs.internal_errors += 1
++                obs._extra_failed("on_step", obs.real_calls, type(exc).__name__)
+             return ret
+ 
+         return _r3_blade_observer
+@@ -1723,12 +1728,17 @@ def step_record_scope(receipt: Any) -> dict[str, Any]:
+ 
+ 
+ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int] | None = None,
+-                 skip_phases: set[str] | None = None, skip_total: bool = False) -> list[str]:
++                 skip_phases: set[str] | None = None, skip_total: bool = False,
++                 lost_by_phase: dict[str, int] | None = None) -> list[str]:
+     """Positive-step rows: arithmetic re-done inside each row, order, phase bounds, counts and sums (R3P-201).
+ 
+     v2 (R3T-P101 / P102): a non-finite step exempts only its own row, its own phase's totals (+-inf) and the global
+     total; the other phases' counts and sums are compared.  The drop counter is range-checked: rows are dropped only
+-    at the cap, and kept + dropped = the per-phase positive counts."""
++    at the cap, and kept + dropped = the per-phase positive counts.
++    v2.1: a row's step, phase step and node count are native ints (R3PA-P303).  An on_step failure recorded with its
++    place (R3PA-P201) came after its phase's count and sum went up, so it loses at most the row of its own step:
++    `lost_by_phase[p]` records explain at most that many missing rows of phase p (that phase's row sum is not
++    compared), and a phase with a kept row - or a dropped one - still has its maximum position."""
+     probs: list[str] = []
+     rows = obs.get("positive_rows")
+     if not isinstance(rows, list):
+@@ -1739,6 +1749,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
+         bounds[name] = (lo, hi, int(p[1]), float(p[3]), float(p[4]))
+     skip = set(skip_steps or ())
+     skp = set(skip_phases or ())
++    lost_ph = {k: v for k, v in (lost_by_phase or {}).items() if isinstance(v, int) and v > 0}
++    lost_rows = sum(lost_ph.values())
+     if len(rows) > POS_ROW_CAP:
+         probs.append("ROW_CAP_EXCEEDED")
+     prev = 0
+@@ -1750,6 +1762,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
+             probs.append("ROW_PHASE")
+             continue
+         lo, hi, n, vx, vy = bounds[r["phase"]]
++        if any(_counter(r.get(k)) is None for k in ("step", "phase_step", "n_mass_nodes")):
++            probs.append("ROW_INT_TYPE")   # v2.1 (R3PA-P303): not a bool, not an integral float
+         s = _int(r.get("step"))
+         sp = _int(r.get("phase_step"))
+         if s is None or s <= prev:
+@@ -1791,15 +1805,17 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
+     if dropped is None:
+         probs.append("ROW_DROPPED_INVALID")
+     elif dropped > 0:
+-        if len(rows) != POS_ROW_CAP or len(per_counts) != len(per) or len(rows) + dropped != sum(per_counts.values()):
++        tot = sum(per_counts.values())
++        if len(rows) != POS_ROW_CAP or len(per_counts) != len(per) or not tot - lost_rows <= len(rows) + dropped <= tot:
+             probs.append("ROW_DROPPED_IMPOSSIBLE")
+     else:
+         for name, st in per.items():
+             if not isinstance(st, dict) or name in skp or name not in per_counts:
+                 continue
+-            if counts.get(name, 0) != per_counts[name]:
++            k_lost = lost_ph.get(name, 0)
++            if not per_counts[name] - k_lost <= counts.get(name, 0) <= per_counts[name]:
+                 probs.append("ROW_COUNT")
+-            if not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):
++            if not k_lost and not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):
+                 probs.append("ROW_SUM")
+         if not skip_total and not _bit_eq(total, obs.get("sum_pos_blade_observed")):
+             probs.append("ROW_TOTAL")
+@@ -1813,7 +1829,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
+             if at is not None or not _bit_eq(st.get("max_w_blade_positive"), 0.0):
+                 probs.append("ROW_MAX_ZERO_CONTRADICTION")
+         elif at is None:
+-            probs.append("ROW_MAX_POSITION_MISSING")
++            if k > lost_ph.get(name, 0):   # unset only when every positive step of the phase was lost (v2.1)
++                probs.append("ROW_MAX_POSITION_MISSING")
+         elif _int(at) is None or not 1 <= int(at) <= n:
+             probs.append("ROW_MAX_POSITION_RANGE")
+     return sorted(set(probs), key=probs.index)
+@@ -1825,8 +1842,18 @@ def receipt_row_problems(receipt: dict[str, Any], derived: Any = frozenset()) ->
+     arm = receipt.get("arm") if isinstance(receipt.get("arm"), dict) else {}
+     phases = arm.get("phases") if isinstance(arm.get("phases"), list) else []
+     scope = step_record_scope(receipt)
++    # v2.1 (R3PA-P201): an on_step failure recorded with its place may leave the row of its own step unwritten (its
++    # phase's count and sum already went up): that phase's row sum and the global total are derived from that cause,
++    # its row count is bounded by the records (sort-first 3: the comparisons the cause did not produce still stand)
++    xf_ok, xf = extra_failures_check(obs, phases)
++    lost = [e for e in xf if e.get("which") == "on_step"] if xf_ok else []
++    lost_by_phase: dict[str, int] = {}
++    for e in lost:
++        if isinstance(e.get("phase"), str):
++            lost_by_phase[e["phase"]] = lost_by_phase.get(e["phase"], 0) + 1
+     return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=scope["inf_phases"],
+-                        skip_total=bool(scope["any"] or "positive_rows_totals" in set(derived or ())))
++                        skip_total=bool(scope["any"] or lost or "positive_rows_totals" in set(derived or ())),
++                        lost_by_phase=lost_by_phase)
+ 
+ 
+ def crosscheck(receipt: dict[str, Any], derived: Any = frozenset()) -> dict[str, bool | None]:
+@@ -2023,6 +2050,84 @@ def nonfinite_record_ok(r: Any) -> bool:
+                 and r.get("phase_step") is None and r.get("step") is None)
+ 
+ 
++# v2.1 (R3PA-P101): the six places the observer reads in one projection call (registration section 6-4 '읽는 자리')
++STEP_RECORD_FIELDS = ("K_before", "K_after", "j_bn", "j_bt", "W_b", "w_blade")
++
++
++def _null_leaves(obj: Any) -> set[str]:
++    """Paths of a stored object's null leaves, in nonfinite_walk's path form (where the frozen sanitizer put null)."""
++    out: set[str] = set()
++
++    def walk(o: Any, p: str) -> None:
++        if o is None:
++            out.add(p)
++        elif isinstance(o, dict):
++            for k, v in o.items():
++                walk(v, f"{p}.{k}" if p else str(k))
++        elif isinstance(o, (list, tuple)):
++            for i, v in enumerate(o):
++                walk(v, f"{p}[{i}]")
++
++    walk(obj, "")
++    return out
++
++
++def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]], phases: Any) -> list[str]:
++    """v2.1 (R3PA-P101): a well-formed pre-sanitize record must agree with the receipt it came with (section 6-4: a
++    record defect is TECH-tool - never TECH-arm evidence, never turned into a repeat FAIL).
++
++    step: one of the six read places, a phase of the table, a place inside it (step = phase start + phase step - 1)
++    and a step the observer reached (<= real projection calls); the observer's own impulse series then cannot give a
++    finite I_pinch (a PINCH j_bn) or a finite P_dwell (a DWELL j_bn inside the second-half window, observer with no
++    counted error).  core_return / r2_return: a null leaf of the stored arm result ('반환값은 동결 정제기가 이미 null 로
++    바꿔 있다'; r2 copies the core's keys and adds disjoint keys of its own).  observer: a null leaf of the stored
++    observer report.  Any other sanitizer site is a source outside the arm's two return points."""
++    probs: list[str] = []
++    try:
++        bounds = {name: (lo, hi) for name, lo, hi in phase_bounds(list(phases or []))}
++    except Exception:  # noqa: BLE001 - a malformed phase table is reported by the identity checks
++        bounds = {}
++    obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else None
++    core = receipt.get("core_result_raw") if isinstance(receipt.get("core_result_raw"), dict) else None
++    lo_obs = obs.get("loads_observed") if (obs is not None and isinstance(obs.get("loads_observed"), dict)) else {}
++    calls = _counter(obs.get("real_projection_calls")) if obs is not None else None
++    clean = obs is not None and _counter(obs.get("memory_errors")) == 0 and _counter(obs.get("internal_errors")) == 0
++    n_dw = _phase_len(phases, "DWELL")
++    w_start = dwell_window_first_step(n_dw) if n_dw is not None else None
++    has = {r.get("site") for r in recs}
++    core_nulls = _null_leaves(core) if (core is not None and has & {"core_return", "r2_return"}) else None
++    obs_nulls = _null_leaves(obs) if (obs is not None and "observer" in has) else set()
++    for r in recs:
++        site, path, phase = r.get("site"), r.get("path"), r.get("phase")
++        if site == "step":
++            if path not in STEP_RECORD_FIELDS:
++                probs.append("STEP_FIELD")
++            if phase not in bounds:
++                probs.append("STEP_PHASE")
++                continue
++            lo, hi = bounds[phase]
++            ps, st = _counter(r.get("phase_step")), _counter(r.get("step"))
++            if ps is None or st is None or not 1 <= ps <= hi - lo + 1 or st != lo + ps - 1:
++                probs.append("STEP_PLACE")
++                continue
++            if calls is not None and st > calls:
++                probs.append("STEP_AFTER_LAST_CALL")
++            if path == "j_bn" and phase == "PINCH" and lo_obs.get("I_pinch") is not None:
++                probs.append("PINCH_IMPULSE_BUT_I_PINCH_FINITE")
++            if (path == "j_bn" and phase == "DWELL" and clean and w_start is not None and ps >= w_start
++                    and lo_obs.get("P_dwell") is not None):
++                probs.append("DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE")
++        elif site in ("core_return", "r2_return"):
++            if core_nulls is not None and path not in core_nulls:
++                probs.append("CORE_RETURN_VALUE_NOT_NULL" if site == "core_return" else "R2_RETURN_VALUE_NOT_NULL")
++        elif site == "observer":
++            if path not in obs_nulls:
++                probs.append("OBSERVER_VALUE_NOT_NULL")
++        else:
++            probs.append("SITE_NOT_AN_ARM_SANITIZER")
++    return sorted(set(probs), key=probs.index)
++
++
+ def pin_of_files(files: Any) -> str | None:
+     """The code pin expression (code_pin) applied to a receipt's own file hashes; None if the file list is not the runtime list."""
+     if not isinstance(files, dict) or sorted(files) != runtime_files() or not all(_is_hex64(files.get(r)) for r in files):
+@@ -2209,7 +2314,8 @@ def _phase_len(phases: Any, name: str) -> int | None:
+ 
+ 
+ def extra_failures_check(obs: dict[str, Any], phases: Any) -> tuple[bool, list[dict[str, Any]]]:
+-    """Observer extra-call failures (R3T-P103): each names its step / phase / side / type; counts fit the counters."""
++    """Observer extra-call failures (R3T-P103): each names its step / phase / side / type; counts fit the counters.
++    v2.1 (R3PA-P201): side "on_step" = a failure inside the observer's own step bookkeeping (step <= real calls)."""
+     xf = obs.get("extra_call_failures", [])
+     xd = _counter(obs.get("extra_call_failures_dropped", 0))
+     if not isinstance(xf, list) or xd is None:
+@@ -2226,7 +2332,8 @@ def extra_failures_check(obs: dict[str, Any], phases: Any) -> tuple[bool, list[d
+             return False, []
+         step = _counter(e.get("step"))
+         which = e.get("which")
+-        if step is None or step < 1 or which not in ("before", "after") or not (isinstance(e.get("type"), str) and e.get("type")):
++        if step is None or step < 1 or which not in ("before", "after", "on_step") \
++                or not (isinstance(e.get("type"), str) and e.get("type")):
+             return False, []
+         if calls is not None and step > calls + (1 if which == "before" else 0):
+             return False, []
+@@ -2355,6 +2462,9 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
+     recs = [r for r in raw_recs if isinstance(r, dict)] if isinstance(raw_recs, list) else []
+     if not isinstance(raw_recs, list) or len(recs) != len(raw_recs) or not all(nonfinite_record_ok(r) for r in recs):
+         tool.append("NONFINITE_RECORD_INVALID")
++    # v2.1 (R3PA-P101): a well-formed record must also agree with this receipt (step place · stored null · site)
++    for code in record_receipt_problems(rec, [r for r in recs if nonfinite_record_ok(r)], phases):
++        tool.append(f"NONFINITE_RECORD_CONTRADICTS_RECEIPT:{code}")
+     if _counter(rec.get("nonfinite_dropped", 0)) is None:
+         tool.append("NONFINITE_DROPPED_INVALID")
+     if recs:
+@@ -2682,6 +2792,13 @@ def _resolve_pin_block(group: list[dict[str, Any]]) -> dict[str, Any]:
+         return _as_tool(a2, "TECH_TOOL_RERUN_IN_SAME_PIN", "FIX_TOOL_NEW_PIN")
+     if a1.get("class") not in (CLASS_TECH_ARM, CLASS_TECH_RESOURCE):
+         return _as_tool(a2, "RERUN_WITHOUT_TECH")
++    if software_key(a1.get("env_key")) != software_key(a2.get("env_key")):
++        # v2.1 (R3PA-P202): a rerun is '같은 입력 · 같은 환경으로 한 번 다시'; another software environment is the
++        # nine-arm change of the viewing boundary (reason before values · first author · once), not this rerun.
++        # A FAIL there is never turned into TECH (it stands, with a note).
++        if a2.get("class") == CLASS_FAIL:
++            return _with(a2, next_action=None, rerun_env_note="RERUN_ENV_DIFFERS_FAIL_STANDS", **first)
++        return _as_tool(a2, "RERUN_ENV_DIFFERS", **first)
+     if a2.get("class") in (CLASS_OK, CLASS_FAIL):
+         return _with(a2, next_action=None, **first)
+     same_bits = (a1.get("class") == CLASS_TECH_ARM and a2.get("class") == CLASS_TECH_ARM and a1.get("identity") is not None
+@@ -2934,6 +3051,10 @@ def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any =
+         ok = (fin.get("class") == CLASS_TECH_TOOL and fin.get("next_action") == "FIX_TOOL_NEW_PIN"
+               and bool(last_res) and last_res[-1].get("pin_verified") is True)
+     if ok:
++        # v2.1 (R3PA-P202): the rerun runs in the software environment the arm last ran in; another one is the
++        # nine-arm environment change (--env-change-check), never a single-arm rerun
++        if software_key(env_key(env_record())) != software_key(_att_key(last)):
++            return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"), "hint": "--env-change-check"}
+         return {"allowed": True, "next_attempt": nxt, "class": fin.get("class")}
+     return {"allowed": False, "reason": f"NEXT_ACTION_{fin.get('next_action')}", "class": fin.get("class")}
+ 
+@@ -4174,7 +4295,8 @@ def main(argv: list[str] | None = None) -> int:
+         if res.get("allowed"):
+             print(f"RERUN_ALLOWED attempt={res['next_attempt']}")
+             return 0
+-        print(f"RERUN_REFUSED reason={res.get('reason')}")
++        hint = f" hint={res['hint']}" if res.get("hint") else ""   # v2.1 (R3PA-P202): one line (the runner reads line 1)
++        print(f"RERUN_REFUSED reason={res.get('reason')}{hint}")
+         return 2
+     if a.env_change_check:
+         res = env_change_allowed_now(load_out(a.out), accounting=load_accounting(a.out))
+@@ -4208,6 +4330,10 @@ def main(argv: list[str] | None = None) -> int:
+         specs = all_specs
+     else:
+         want = [s.strip() for s in a.arms.split(",") if s.strip()]
++        if len(set(want)) != len(want):
++            # v2.1 (R3PA-P306): two tasks for one arm would race for the same attempt folder
++            print("STOP --arms lists an arm id more than once", file=sys.stderr)
++            return 2
+         by_id = {sp["arm_id"]: sp for sp in all_specs}
+         if not want or any(w not in by_id for w in want):
+             print("STOP --arms lists an id outside the registration", file=sys.stderr)
