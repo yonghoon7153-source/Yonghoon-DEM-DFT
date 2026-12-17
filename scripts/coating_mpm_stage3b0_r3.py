@@ -264,12 +264,13 @@ PRELAUNCH_RULE = (
     "(상태 · 걸음 수 · 시간 일관 · 접촉 · RSS · 관측기 교차 검사 · 기계 열쇠). probe 는 한 번만 · 못 넘으면 1저자."
 )
 
+# v2.2 (N4): \Z, not $ - '$' also matches before a final line break ('domain_exit_info\n' is not the normal null)
 _NORMAL_NULL_RE = (
-    re.compile(r"^domain_exit_info$"),
-    re.compile(r"^adhesion\.(T_coh|T_coh_over_dt_eff)$"),
-    re.compile(r"^per_disk_separation\[\*\]\.(separation_step|separation_phase|separation_time|separation_com_v|separation_ke|exit_step|exit_phase)$"),
-    re.compile(r"^(L_c_theta_over_L_c_jn|ke_over_e_tot_release_start|Lambda_jn|Lambda_theta)$"),
-    re.compile(r"^(ke_over_e_tot_pinched_release_start|Lambda_jn_pinched_el|Lambda_theta_pinched_el)$"),
+    re.compile(r"^domain_exit_info\Z"),
+    re.compile(r"^adhesion\.(T_coh|T_coh_over_dt_eff)\Z"),
+    re.compile(r"^per_disk_separation\[\*\]\.(separation_step|separation_phase|separation_time|separation_com_v|separation_ke|exit_step|exit_phase)\Z"),
+    re.compile(r"^(L_c_theta_over_L_c_jn|ke_over_e_tot_release_start|Lambda_jn|Lambda_theta)\Z"),
+    re.compile(r"^(ke_over_e_tot_pinched_release_start|Lambda_jn_pinched_el|Lambda_theta_pinched_el)\Z"),
 )
 EARLY_STOP_DERIVED_NULL = frozenset({
     "P_bar_W", "P_bar_W_half", "P_bar_W_double", "P_dwell", "ke_release_start_sum_consistent",
@@ -1369,8 +1370,9 @@ class CoreTracker:
 
 
 _PINCH_PER_DISK_ARGS = ("n_dir_per_disk", "lc_corr_per_disk", "u_el_per_disk", "ke_per_disk")
-_PER_DISK_MSG = re.compile(r"^invalid per-disk input at disk ([0-6])$")
-_LATTICE_MSG = (re.compile(r"^non-finite (xy|jn)$"), re.compile(r"^(xy|jn) contains non-real or non-finite entry"))
+# v2.2 (N4): the frozen messages end at the end of the string (\Z); the second lattice message is a prefix match
+_PER_DISK_MSG = re.compile(r"^invalid per-disk input at disk ([0-6])\Z")
+_LATTICE_MSG = (re.compile(r"^non-finite (xy|jn)\Z"), re.compile(r"^(xy|jn) contains non-real or non-finite entry"))
 
 
 def postloop_derived(first_module: Any, first_line: Any, first_function: Any, message: Any, timing: Any,
@@ -2497,6 +2499,43 @@ def extra_failures_check(obs: dict[str, Any], phases: Any) -> tuple[bool, list[d
     return True, list(xf)
 
 
+# v2.2 (N5, recheck P3): observer fields written as native ints (a maximum position may be None)
+_OBS_INT_TOP = ("real_projection_calls", "extra_observation_calls")
+_OBS_INT_PHASE = ("calls", "n_jbn_positive")
+_OBS_INT_PHASE_NULLABLE = ("max_at_phase_step", "max_at_step", "n_mass_nodes_at_max")
+
+
+def observer_int_problems(obs: dict[str, Any]) -> list[str]:
+    """v2.2 (N5, recheck P3): the observer writes its call counts, per-phase counts and maximum positions as native
+    ints (positions None until a maximum); an integral float (7.0) or a bool is not its value.  The cross checks read
+    these with _int, which takes 7.0, so the type is checked here (present keys; a missing key fails elsewhere)."""
+    out: list[str] = []
+
+    def bad(v: Any, nullable: bool = False) -> bool:
+        return not ((nullable and v is None) or type(v) is int)
+
+    for k in _OBS_INT_TOP:
+        if k in obs and bad(obs.get(k)):
+            out.append(f"OBSERVER_INT_TYPE:{k}")
+    cbp = obs.get("calls_by_phase")
+    if isinstance(cbp, dict):
+        for name, v in cbp.items():
+            if bad(v):
+                out.append(f"OBSERVER_INT_TYPE:calls_by_phase.{name}")
+    per = obs.get("per_phase")
+    if isinstance(per, dict):
+        for name, st in per.items():
+            if not isinstance(st, dict):
+                continue
+            for k in _OBS_INT_PHASE:
+                if k in st and bad(st.get(k)):
+                    out.append(f"OBSERVER_INT_TYPE:per_phase.{name}.{k}")
+            for k in _OBS_INT_PHASE_NULLABLE:
+                if k in st and bad(st.get(k), nullable=True):
+                    out.append(f"OBSERVER_INT_TYPE:per_phase.{name}.{k}")
+    return out
+
+
 def _load_value_ok(core: dict[str, Any], lo: dict[str, Any], q: str, nf_top: set[str], obs_nf: set[str], early: Any) -> bool:
     """A load cell may be excused as derived only when it is present and a number, or null with its cause on record
     (pre-sanitize record or a confirmed early stop) - a missing key, a string or a bool is a record defect (R3T-P101)."""
@@ -2661,6 +2700,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         xf_ok, xf = extra_failures_check(obs, phases)
         if not xf_ok:
             tool.append("EXTRA_CALL_FAILURES_INVALID")
+        tool.extend(observer_int_problems(obs))   # v2.2 (N5)
 
     if core is None:
         if ex is None and not (isinstance(status, str) and status.startswith("EXCEPTION:")):
@@ -3617,6 +3657,17 @@ def replay_compare(tag: str, receipt: dict[str, Any]) -> dict[str, Any]:
 # 10. Suite evaluation (TECH first, no numbers while TECH), summary I/O
 # ---------------------------------------------------------------------------
 
+# v2.2 (N6, recheck (c)): the resolution's notes on a FAIL that stands next to another software environment, carried
+# into the summary's arm entry as env_notes as recorded - the arm's own resolution note first (a rerun in another key,
+# a first-run FAIL under a valid nine-arm change), then the suite key note.  pin_note (a new pin) is not one.
+_ENV_NOTE_KEYS = ("rerun_env_note", "env_change_note", "env_note")
+
+
+def _env_notes(fin: dict[str, Any]) -> dict[str, Any]:
+    notes = [str(fin[k]) for k in _ENV_NOTE_KEYS if fin.get(k)]
+    return {"env_notes": notes} if notes else {}
+
+
 def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str]) -> dict[str, Any]:
     reasons: set[str] = set()
     arms: dict[str, Any] = {}
@@ -3635,6 +3686,7 @@ def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str]) -> dict[str
             "receipt_sha256": fin.get("receipt_sha256"),
             "attempts": fin.get("n_attempts"),
             "next_action": fin.get("next_action"),
+            **_env_notes(fin),   # v2.2 (N6)
         }
     if extra_reasons:
         reasons.add("TECH_TOOL")
@@ -3783,7 +3835,8 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
         "arms": {aid: {"tag": f.get("tag"), "class": f.get("class"), "fail_reasons": f.get("fail_reasons"),
                        "fail_gate": f.get("fail_gate"), "deterministic_fail": f.get("deterministic_fail"),
                        "receipt_sha256": f.get("receipt_sha256"), "first_attempt_receipt_sha256": f.get("first_attempt_receipt_sha256"),
-                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change"))} for aid, f in per_arm.items()},
+                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change")),
+                       **_env_notes(f)} for aid, f in per_arm.items()},   # v2.2 (N6)
         "details": {
             "L": {tag: {"class": per_arm[by_tag[tag]["arm_id"]].get("class"), "gate_L": arm_l[tag]} for tag in by_tag},
             "NEG": {tag: neg_vals.get(tag) for tag in NEG_TAGS},

@@ -4532,9 +4532,11 @@ class TestR3V22EnvNotes(unittest.TestCase):
     def test_86_fail_stands_notes_reach_the_summary(self) -> None:
         """N6 (recheck P3, reading (c)): a FAIL that stands next to another software environment (a single-arm rerun in
         another key, an arm whose key differs from the suite's, a first-run FAIL under a valid nine-arm change) carries
-        its notes in the summary JSON as well (the arm entry's env_notes, in that order), not only in the in-memory arm
-        result; an arm entry without such a note is unchanged (no env_notes key).  pin_note (a FAIL standing over a new
-        pin) is not an environment note (README section 14-5)."""
+        its notes in the summary JSON as well (the arm entry's env_notes, as the resolution recorded them: the arm's own
+        note first, then the suite key note), not only in the in-memory arm result; an arm entry without such a note is
+        unchanged (no env_notes key).  pin_note (a FAIL standing over a new pin) is not an environment note (README
+        section 14-5).  v2.2 implementation: the first-run FAIL under a valid change also differs from the suite's
+        software key (its final run is the old-key first run) - both notes (expectation corrected, README 14-3)."""
         drv = _drv()
         vals = s202_values()
 
@@ -4563,7 +4565,8 @@ class TestR3V22EnvNotes(unittest.TestCase):
             r = _v21_suite(drv, over)
             aid3 = drv.spec_by_tag()["R3"]["arm_id"]
             self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_FAIL, drv.VERDICT_HOLD))
-            self.assertEqual(r["summary"]["arms"][aid3].get("env_notes"), ["FIRST_RUN_FAIL_STANDS"], r["summary"]["arms"][aid3])
+            self.assertEqual(r["summary"]["arms"][aid3].get("env_notes"),
+                             ["FIRST_RUN_FAIL_STANDS", "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"], r["summary"]["arms"][aid3])
             self.assertEqual((r["verified"], r["verify_rc"]), (True, 0))
         with self.subTest("control: nine clean arms = PASS, no env_notes key in any arm entry"):
             r = _v21_suite(drv, base)
