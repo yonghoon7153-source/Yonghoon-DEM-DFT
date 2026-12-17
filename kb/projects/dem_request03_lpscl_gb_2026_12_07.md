@@ -765,3 +765,4 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - 다시 못 돈 것: relax_uma_d3 변이 68 (에이전트 B 의 임시 하네스 · 저장소 밖) · fcenv 266 · 실제 로더 27 (fairchem 2.21.0 CPU env 가 여기 없음).
 - 전수 변이 (P0 · P1 · 코드 규율) — 도는 중 · 결과는 이 절에 덧붙인다.
 - 사용자 12-17: 다시 리뷰 **GM = Codex 한 곳** (agy 토큰 없음 · 반박 두 곳 규칙의 예외) · 요청서 `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` · `TUSER=kgy` 그대로 (권고대로) · 111 이 GM 회신 전에 끝나면 고친 회수 v2 로 원자료 커밋까지만 · 판독 · DEM 전달은 GM 뒤 · V1 은 실행 · 회수 (§4) 까지 · `v1-judge` 는 GM 뒤.
+- 사용자 12-17 *'ㅇㅇ'* (질문: *'GN-A 를 고친 뒤 Codex 재확인을 받고 나서 111 을 회수할까요?'*) ⇒ **111 회수는 GN-A 고침 → Codex 재확인 (GN) 뒤** · 그 전에는 현장 원본 보존 블록만 (`kb/projects/dem_req03_gbrlx111_preserve_block_2026_12_17.md` · 412183 이 큐를 떠난 뒤 · 전송 없음) · 010r1 제출은 111 이 큐를 떠나고 큐 판별 고침 (GM P2-f) 이 들어간 뒤 따로 (재확인과 무관 · GM M6 (iii) 조건부 GO).
