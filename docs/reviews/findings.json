@@ -26993,42 +26993,66 @@
   {
    "id": "R3PA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "비유한 기록의 내용이 단계표 · 영수증 저장값과 대조되지 않음 — 모순 기록 (단계표에 없는 단계 · 모르는 칸 · 걸음 불일치 · 범위 밖 걸음 · 반환 기록인데 저장값 유한) 이 TECH-팔 증거로 받아지고 두 판에 같으면 결정론적 FAIL (L · C · NEG) → 3B0_R3_HOLD (등록 §6-4 = 기록 결함은 TECH-도구 · FAIL 로 바꾸지 않음 · 기대 3B0_R3_TECH_HOLD)",
-   "note": "보고서 REPORT.md §2 PA-P1-01 (C04a–f · C10 · C10s) · 세션 직접 재현 12-17 (scripts/cx_records3.py · R3 P_bar_W 저장값 0.4900950242573405 → GATE C · R8 n_attached 저장값 0 → GATE NEG · 둘 다 --verify-out rc 0) · 정직한 흐름 = 기록기의 결정론적 결함 · 손 편집에서만 [추론] · 최소 고침 = 기록 꼴 검사 뒤 기록 ↔ 영수증 대조 하나 (걸음 자리 = 단계표 결속 · r2_return · observer 자리 = 그 경로 저장값 null · core_return = r2 가 옮긴 키만) → 어긋나면 TECH-도구 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P1-01 (C04a–f · C10 · C10s) · 세션 직접 재현 12-17 (scripts/cx_records3.py · R3 P_bar_W 저장값 0.4900950242573405 → GATE C · R8 n_attached 저장값 0 → GATE NEG · 둘 다 --verify-out rc 0) · 정직한 흐름 = 기록기의 결정론적 결함 · 손 편집에서만 [추론] · 최소 고침 = 기록 꼴 검사 뒤 기록 ↔ 영수증 대조 하나 (걸음 자리 = 단계표 결속 · r2_return · observer 자리 = 그 경로 저장값 null · core_return = r2 가 옮긴 키만) → 어긋나면 TECH-도구 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 정제 전 기록 ↔ 단계표 · 영수증 대조 · 어긋나면 NONFINITE_RECORD_CONTRADICTS_RECEIPT = TECH-도구 (두 판이어도 FAIL 아님) · 시험 test_71+ (v2 빨강 → v2.1 통과) · README §13-1 · 사전 공격 반례 C04a–f · C10 · C10s 다시 돌림 = §13-2 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "1a4ef53de",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3PA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "관측기 on_step 안 MemoryError (양수 줄 쓰는 중) 가 줄 대조 어긋남을 남겨 TECH-도구로 분류 (다시 돌리기 거부 · 새 핀 요구) — 등록 §6-4 = MemoryError 는 어디서 났든 TECH-자원",
-   "note": "보고서 REPORT.md §2 PA-P2-01 (out/cx_observer.txt A1) · 판정은 둘 다 3B0_R3_TECH_HOLD (다음 행동만 다름) · 최소 고침 = 할당을 카운터 올리기 앞으로 옮기거나 wrap 의 MemoryError 를 걸음 · 자리와 함께 남겨 그 걸음의 줄 대조를 파생으로 뺌 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P2-01 (out/cx_observer.txt A1) · 판정은 둘 다 3B0_R3_TECH_HOLD (다음 행동만 다름) · 최소 고침 = 할당을 카운터 올리기 앞으로 옮기거나 wrap 의 MemoryError 를 걸음 · 자리와 함께 남겨 그 걸음의 줄 대조를 파생으로 뺌 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = on_step 실패 자리 기록 · MemoryError = TECH-자원 · 잃은 줄 면제 = 단계마다 잃은 수 · 최대 자리까지 (경계 = 이 커밋) · README §13-1 · §13-4 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "3d6520172",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3PA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "팔별 다시 돌리기의 환경이 첫 판 환경과 같은지 아무 데서도 보지 않음 (조건부) — 아홉 팔 모두 TECH 뒤 팔마다 새 환경에서 다시 돌면 사유 · 1저자 승인 · 아홉 팔 환경 바꿈 절차 없이 3B0_R3_PASS (등록 §6-4 · 열람 경계)",
-   "note": "보고서 REPORT.md §2 PA-P2-02 (out/cx_env.txt E1 · E2 · E4 · out/cx_env2.txt E5) · 빠진 것 = 절차 기록과 '값 열기 전 사유' 순서 [추론] · 최소 고침 = 둘째 판 열쇠 ≠ 첫 판 열쇠이고 유효한 환경 바꿈 계획이 없으면 TECH-도구 (RERUN_ENV_DIFFERS) · 발사 가드 · --rerun-check 가 현재 열쇠를 첫 판과 대조 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P2-02 (out/cx_env.txt E1 · E2 · E4 · out/cx_env2.txt E5) · 빠진 것 = 절차 기록과 '값 열기 전 사유' 순서 [추론] · 최소 고침 = 둘째 판 열쇠 ≠ 첫 판 열쇠이고 유효한 환경 바꿈 계획이 없으면 TECH-도구 (RERUN_ENV_DIFFERS) · 발사 가드 · --rerun-check 가 현재 열쇠를 첫 판과 대조 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 다시 돌린 판의 소프트웨어 열쇠 (OS · 모듈 · Python · NumPy · BLAS) ≠ 첫 판 → TECH-도구 RERUN_ENV_DIFFERS · 다시 돌리기 지킴이 일 전에 거부 · 그 판이 FAIL 이면 FAIL 유지 + 표지 · README §13-1 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "1a4ef53de",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3PA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "정규식 끝 $ 가 끝 줄바꿈을 받음 (job_id '123\\n' 분류 OK · site 'core_return\\n' 기록이 꼴 검사 통과 뒤 C FAIL 까지 감)",
-   "note": "보고서 REPORT.md §2 PA-P3-01 (C07 · C10) · 권고 = \\Z 또는 fullmatch · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-01 (C07 · C10) · 권고 = \\Z 또는 fullmatch · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 정규식 다섯 $ → \\Z · README §13-1 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "1a4ef53de",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3PA-P302",
@@ -27038,17 +27062,23 @@
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "반복 동일성 = 첫 비유한 기록 하나만 비교 (뒤 기록이 달라도 결정론적 FAIL)",
-   "note": "보고서 REPORT.md §2 PA-P3-02 (C09) · 등록 문면 해석 (기록 하나 / 전체) 을 README 에 적거나 전체 대조로 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-02 (C09) · 등록 문면 해석 (기록 하나 / 전체) 을 README 에 적거나 전체 대조로 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 고치지 않음 · 알려진 한계 (README §13-6) · Codex 요청서에 한정으로 적는다"
   },
   {
    "id": "R3PA-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "양수 줄의 정수 칸에 bool · 정수 값 float 통과 (기록 전용 칸 · 판정 불변)",
-   "note": "보고서 REPORT.md §2 PA-P3-03 (C08) · 권고 = type(v) is int · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-03 (C08) · 권고 = type(v) is int · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 양수 줄 정수 칸 형 검사 ROW_INT_TYPE (bool · 정수 값 float 거부) · README §13-1 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "1a4ef53de",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "R3PA-P304",
@@ -27058,7 +27088,7 @@
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "nonfinite_dropped 가 관측기 · 정제 기록기의 버린 수를 더하지 않음 · 합친 목록 자르기에서 코어 반환 기록이 먼저 밀려남 (보수 쪽 = TECH-도구)",
-   "note": "보고서 REPORT.md §2 PA-P3-04 (코드 읽기) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-04 (코드 읽기) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 고치지 않음 · 알려진 한계 (README §13-6) · Codex 요청서에 한정으로 적는다"
   },
   {
    "id": "R3PA-P305",
@@ -27068,17 +27098,23 @@
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "시험 공백 — 살아남은 변이 X03 · X17 · X18 (도구 동작은 맞음 · 지키는 시험 없음)",
-   "note": "보고서 REPORT.md §2 PA-P3-05 · §4 (out/cx_survivors.txt) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-05 · §4 (out/cx_survivors.txt) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 고치지 않음 · 알려진 한계 (README §13-6) · Codex 요청서에 한정으로 적는다"
   },
   {
    "id": "R3PA-P306",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "--arms 같은 ID 중복을 일 전에 거부하지 않음 (일꾼 > 1 이면 FileExistsError 로 요약이 안 써질 수 있음 [추론])",
-   "note": "보고서 REPORT.md §2 PA-P3-06 (코드 읽기 · 실행 안 함) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+   "note": "보고서 REPORT.md §2 PA-P3-06 (코드 읽기 · 실행 안 함) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = --arms 중복 ID 를 일 전에 rc 2 로 거부 (근거 = 등록 §6-4 시도 한도) · README §13-1 · 독립 재확인 · Codex 한 창 재확인 전",
+   "claimed_fixed_sha": "1a4ef53de",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v21/tests_first_red_20261217.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/README.md"
+   ]
   },
   {
    "id": "SELF-247",
