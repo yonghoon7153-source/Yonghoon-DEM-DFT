@@ -2,6 +2,7 @@
 # watch_li2s_stage0.sh — Li₂S 양극 도핑 0 단계 kgy 런 감시 ('서버매니저' ⑤ 화면 꼴 · 러너 run_li2s_stage0_kgy.sh 의 실행 폴더를 읽기만 한다).
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s0_kgy_run1'
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s03_kgy_run1'   (S0-3 — 폴더를 보고 알아서 S0-3 화면)
+#   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s04_kgy_run1'   (S0-4 · S0-5 도 폴더를 보고 알아서)
 #   bash tools/doping/watch_li2s_stage0.sh --selftest        (가짜 실행 폴더 · 음성 포함)
 #   환경: TMUX_SESSION (기본 S0-1 li2s_s0 · S0-3 li2s_s03) · COLS (줄 자르기 · 기본 150)
 # 보는 것: tmux · 러너 PID (kill -0 — pgrep 로 세지 않는다) · 단계 표 [대기|진행|끝|멈춤] (UMA 묶음 다섯 · 고르기 · 풀어낸 · QE 1–11 · 회수) ·
@@ -12,9 +13,13 @@
 #          failed 는 적고 넘어가서 그 묶음도 [끝] 이 되고, 멈춤은 회수 C 에서 · N 에서 멈춘 런만 덜 끝난 묶음이 [멈춤]) · 경로 기록 / 계획 · 실패 ·
 #          표지 (안장점 하나 아님 · site_reconstructed) · 최근 경로 중간값 · 남은 시간 어림 · 조각마다 지금 경로 (단계 · NEB 걸음 · fmax · CI 켬/끔) ·
 #          GPU 문 (프로세스별 조회가 막혀 합계 + 사용률로 판단했으면 러너가 쓴 gpu_gate.txt 의 마지막 줄) · nvidia-smi 는 10 초 안에 안 끝나면 끊는다.
+#          S0-4 · S0-5 (run.mode = S04 · S05 · dft_meta.json): 단계 표 CHECK · 잡 · 회수 + 잡마다 [대기|진행|끝|멈춤] (ok 아니면 상태를 붙인다) ·
+#          지금 잡 (이완: BFGS 걸음/50 · SCF 반복 · 마지막 '!' 에너지 · 힘 합 · 압력 · k · 메모리 어림 · 경과 / NEB: 반복/100 · 마지막 표의 최대 힘 ·
+#          문턱 · 지금 상 · CI 켬/끔) · 비용 (끝난 조각 합 + 지금 잡 경과 / CAP_GPUH) · GPU 표본 실패 셈 · 잠깐 멈춤 (PAUSED.txt) 은 멈춤과 따로.
 # ⛔ 이 도구가 못 하는 것: 판정하지 않는다 (판정 줄은 구동기가 쓴 verdict.txt 를 옮길 뿐) · 아무것도 고치거나 끄지 않는다 ·
 #    남은 시간은 최근 배치 (경로) 중간값 × 남은 수 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다 ·
-#    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다.
+#    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다 ·
+#    S0-4 · S0-5 의 지금 잡 줄 · 비용은 출력 · segments.tsv 를 읽은 어림이다 (비용 상한 판단은 러너 + 구동기 dft-cost · 끊긴 조각은 여기서 안 센다).
 set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }
@@ -121,8 +126,121 @@ show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
   fi
 }
 
+show_s045() {   # $1 = S0-4 · S0-5 실행 폴더 (run.mode = S04 · S05 · dft_meta.json)
+  local R="$1" mode now phase since msg stop_phase pause_phase S name
+  mode=$(cat "$R/run.mode" 2>/dev/null); case "$mode" in S04|S05) ;; *) mode=$(sed -n 's/.*"stage": "\(S0[45]\)".*/\1/p' "$R/dft_meta.json" 2>/dev/null | head -1);; esac
+  S="${TMUX_SESSION:-li2s_$(printf '%s' "${mode:-S04}" | tr 'S' 's')}"; name="S0-${mode#S0}"
+  now=$(date '+%F %T')
+  if [ "$mode" = S05 ]; then echo "══ Li₂S 0 단계 S0-5 · DFT NEB 두 경로 · kgy · $now ══"; else echo "══ Li₂S 0 단계 S0-4 · DFT 이온 이완 (E4) · kgy · $now ══"; fi
+  phase=$(sed -n 's/^PHASE=//p' "$R/state.txt" 2>/dev/null); since=$(sed -n 's/^SINCE=//p' "$R/state.txt" 2>/dev/null)
+  msg=$(sed -n 's/^MSG=//p' "$R/state.txt" 2>/dev/null)
+  stop_phase=""; [ -e "$R/STOPPED.txt" ] && stop_phase=$(sed -n 's/^PHASE=//p' "$R/STOPPED.txt" | head -1)
+  pause_phase=""; [ -e "$R/PAUSED.txt" ] && pause_phase=$(sed -n 's/^PHASE=//p' "$R/PAUSED.txt" | head -1)
+  local tm="없음" rp rl="PID 파일 없음"
+  command -v tmux >/dev/null 2>&1 && tmux has-session -t "$S" 2>/dev/null && tm="$S 살아 있음"
+  rp=$(cat "$R/runner.pid" 2>/dev/null)
+  if [ -n "$rp" ]; then if kill -0 "$rp" 2>/dev/null; then rl="러너 PID $rp 살아 있음"; else rl="러너 PID $rp 없음"; fi; fi
+  echo "tmux    $tm · $rl"
+  echo "폴더    $R" | short
+  echo "단계    지금 ${phase:-—} (${since:-—}) · ${msg:-—}"
+
+  # 잡 기록 (jobs.jsonl — 줄마다 잡 하나의 끝난 상태 · 판정은 구동기가 한다)
+  local jobs total nrec=0 nfail=0 nflag=0 nskip=0 j st cur
+  jobs=$(sed -n 's/^JOB_LIST=//p' "$R/plan.txt" 2>/dev/null); total=$(sed -n 's/^JOBS=//p' "$R/plan.txt" 2>/dev/null)
+  local -A JS
+  if [ -s "$R/jobs.jsonl" ]; then
+    while read -r j st; do [ -n "$j" ] && JS[$j]=$st; done < <(awk '
+      { if (match($0, /"job": "[A-Za-z0-9_]+"/)) jb = substr($0, RSTART + 8, RLENGTH - 9); else next
+        if (match($0, /"state": "[a-z]+"/)) print jb, substr($0, RSTART + 10, RLENGTH - 11) }' "$R/jobs.jsonl")
+  fi
+  for j in "${!JS[@]}"; do nrec=$((nrec + 1)); case "${JS[$j]}" in failed) nfail=$((nfail + 1));; flagged) nflag=$((nflag + 1));; skipped) nskip=$((nskip + 1));; esac; done
+  cur=$(sed -n 's/^JOB=//p' "$R/cur.txt" 2>/dev/null)
+  local ck=0 cp=0 cs=0 je=0 jp=0 js=0 ce=0 cc=0 cx=0
+  [ -e "$R/dft_meta.json" ] && ck=1; [ "$phase" = CHECK ] && cp=1; [ "$stop_phase" = CHECK ] && cs=1
+  [ -n "$total" ] && [ "$nrec" -ge "$total" ] && je=1; [ "$phase" = J ] && jp=1; { [ "$stop_phase" = J ] || [ "$pause_phase" = J ]; } && js=1
+  [ -d "$R/dft_collect" ] && [ "$stop_phase" != C ] && ce=1; [ "$phase" = C ] && cc=1; [ "$stop_phase" = C ] && cx=1
+  echo "단계표  CHECK $(cell $ck $cp $cs) · 잡 $(cell $je $jp $js) · 회수 $(cell $ce $cc $cx)"
+  local line="" e p s
+  for j in $jobs; do
+    e=0; p=0; s=0
+    [ -n "${JS[$j]:-}" ] && e=1
+    [ "$phase" = J ] && [ "$j" = "$cur" ] && p=1
+    { [ "$stop_phase" = J ] || [ "$pause_phase" = J ]; } && [ "$j" = "$cur" ] && s=1
+    line="$line $j $(cell $e $p $s)$([ -n "${JS[$j]:-}" ] && [ "${JS[$j]}" != ok ] && printf ' %s' "${JS[$j]}") ·"
+  done
+  echo "        잡${line% ·}"
+  echo "잡      기록 $nrec/${total:-?} · 실패 $nfail · 표지 $nflag$([ "$mode" = S05 ] && printf ' · 안 돌림 %s' "$nskip")"
+
+  # 지금 잡 — 이완 (BFGS · SCF · 에너지 · 힘 · 압력 · k · 메모리 어림) · NEB (반복 · 경로 최대 힘 · 지금 상 · CI)
+  if [ -n "$cur" ] && [ -s "$R/cur.txt" ]; then
+    local kind dir out seg jm t0 f el
+    kind=$(sed -n 's/^KIND=//p' "$R/cur.txt"); dir=$(sed -n 's/^DIR=//p' "$R/cur.txt"); out=$(sed -n 's/^OUT=//p' "$R/cur.txt")
+    seg=$(sed -n 's/^SEG=//p' "$R/cur.txt"); jm=$(sed -n 's/^MODE=//p' "$R/cur.txt"); t0=$(sed -n 's/^START=//p' "$R/cur.txt")
+    f="$R/$dir/$out"; el="—"; [[ $t0 =~ ^[0-9]+$ ]] && el=$(awk -v s=$(( $(date +%s) - t0 )) 'BEGIN {printf "%dh %02dm", s / 3600, (s % 3600) / 60}')
+    if [ "$kind" = relax ]; then
+      awk -v nm="$cur ($kind · 조각 ${seg:-?} · ${jm:-?})" -v el="$el" '
+        /number of bfgs steps/ {b = $NF} /iteration #/ {it = $3} /^!/ {e = $5} /Total force =/ {tf = $4} /P= *-?[0-9]/ {sub(/.*P= */, ""); pr = $1}
+        /number of k points=/ {k = $5} /Estimated max dynamical RAM/ {ram = $(NF - 1) " " $NF}
+        END { printf "지금    %s · 경과 %s\n        이완 BFGS %s/50 · SCF 반복 %s · !E %s Ry · 힘 합 %s Ry/bohr · P %s kbar · k %s · RAM %s\n",
+                     nm, el, (b == "" ? 0 : b), (it == "" ? "—" : it), (e == "" ? "—" : e), (tf == "" ? "—" : tf), (pr == "" ? "—" : pr),
+                     (k == "" ? "—" : k), (ram == "" ? "—" : ram) }' "$f" 2>/dev/null
+    else
+      awk -v nm="$cur ($kind · 조각 ${seg:-?} · ${jm:-?})" -v el="$el" -v ci="$([ "$kind" = neb_ci ] && echo 켬 || echo 끔)" '
+        /iteration +[0-9]+ +-----/ {for (i = 1; i <= NF; i++) if ($i == "iteration") it = $(i + 1)}
+        /self-consistency for image/ {im = $NF} /path_thr/ {thr = $3}
+        /image +energy \(eV\) +error/ {tb = 1; mx = ""; next} tb && NF == 4 && $4 ~ /^[TF]$/ {if (mx == "" || $3 + 0 > mx + 0) mx = $3; next} tb && NF > 0 {tb = 0}
+        END { printf "지금    %s · 경과 %s\n        NEB 반복 %s/100 · 경로 최대 힘 %s eV/Å (문턱 %s) · 지금 상 %s · CI %s\n",
+                     nm, el, (it == "" ? "—" : it), (mx == "" ? "—" : mx), (thr == "" ? "0.05" : thr), (im == "" ? "—" : im), ci }' "$f" 2>/dev/null
+    fi
+  fi
+
+  # 비용 (segments.tsv — 끝난 조각 합 + 지금 잡 경과 · 러너의 판단은 구동기 dft-cost) · CAP_GPUH
+  local cap used0 usedn
+  cap=$(sed -n 's/^CAP_GPUH=//p' "$R/cap.txt" 2>/dev/null)
+  used0=$(awk -F'\t' 'NF == 6 && $5 ~ /^[0-9]+$/ && $4 ~ /^[0-9]+$/ {s += $5 - $4} END {print s + 0}' "$R/segments.tsv" 2>/dev/null)
+  usedn=${used0:-0}
+  if [ -n "$cur" ] && [ -n "$rp" ] && kill -0 "$rp" 2>/dev/null; then t0=$(sed -n 's/^START=//p' "$R/cur.txt" 2>/dev/null); [[ $t0 =~ ^[0-9]+$ ]] && usedn=$(( usedn + $(date +%s) - t0 )); fi
+  echo "비용    쓴 GPU ≈ $(awk -v s="$usedn" 'BEGIN {printf "%.2f", s / 3600}') h / 상한 ${cap:-—} h (CAP_GPUH · 넘으면 멈춤 — 사용자 결정)"
+
+  local gnow gmax gbad
+  gnow=$(timeout -k 2 10 nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
+  gmax=$(awk -F', *' '$2 ~ /^[0-9]+$/ && $2 + 0 > m {m = $2 + 0} END {if (m) print m}' "$R/gpumem.csv" 2>/dev/null)
+  gbad=$(awk -F', *' 'NF >= 4 && $4 != "ok" {n++} END {print n + 0}' "$R/gpumem.csv" 2>/dev/null)
+  echo "GPU     지금 ${gnow:-—} MiB · 최대 ${gmax:-—} MiB (이 런 동안) · 표본 실패 ${gbad:-0}"
+  if [ -s "$R/gpu_gate.txt" ]; then
+    local gl; gl=$(tail -n 1 "$R/gpu_gate.txt")
+    echo "        GPU 문   $(printf '%s' "$gl" | cut -f2) 단계 $(printf '%s' "$gl" | cut -f1) — 러너가 막힌 갈래로 판단 (gpu_gate.txt 마지막 줄 · 표본 셋)"
+    echo "        $(printf '%s' "$gl" | cut -f3)"
+  fi
+
+  local -a W=()   # 경고는 줄마다 (줄 자르기에 안 잘리게)
+  [ $((nfail + nflag)) -gt 0 ] && W+=("ok 아닌 잡 $((nfail + nflag)) (실패 $nfail · 표지 $nflag — 적고 넘어감 · 회수 C 에서 멈춘다 — 사용자 결정)")
+  [ "${gbad:-0}" -gt 0 ] && W+=("도는 동안 GPU 표본 실패 ${gbad} (gpumem.csv 에 시각 · 상태)")
+  local x
+  x=$(cat "$R/logs/driver.log" "$R/logs/check.log" "$R/logs/dft_plan.log" "$R/logs/collect.log" "$R"/logs/check_*.log "$R"/logs/early_*.log 2>/dev/null \
+      | grep -a -m2 -E '⛔|Traceback' | tr '\n' ' ' | cut -c1-200); [ -n "$x" ] && W+=("$x")
+  if [ -n "$cur" ]; then
+    x=$(grep -a -m1 -E 'Error in routine|convergence NOT achieved|CUDA_ERROR_OUT_OF_MEMORY|out of memory' \
+        "$R/$(sed -n 's/^DIR=//p' "$R/cur.txt" 2>/dev/null)/$(sed -n 's/^OUT=//p' "$R/cur.txt" 2>/dev/null)" 2>/dev/null | cut -c1-120); [ -n "$x" ] && W+=("QE: $x")
+  fi
+  case "$msg" in *"GPU 대기"*) W+=("$msg");; esac
+  if [ -n "$rp" ] && ! kill -0 "$rp" 2>/dev/null && [ ! -e "$R/END.txt" ] && [ ! -e "$R/STOPPED.txt" ] && [ ! -e "$R/PAUSED.txt" ]; then
+    W+=("러너가 끝 · 멈춤 표시 없이 사라졌다 (S0-4 · S0-5 노트 '다시 붙는 법')")
+  fi
+  for x in "${!W[@]}"; do if [ "$x" = 0 ]; then echo "⚠ 경고  ${W[0]}"; else echo "        ${W[$x]}"; fi; done
+  if [ -e "$R/END.txt" ]; then echo "끝      $(cat "$R/END.txt") — 회수 블록을 붙인다"
+  elif [ -e "$R/STOPPED.txt" ]; then echo "끝      멈춤 ($stop_phase) — $(tail -n +2 "$R/STOPPED.txt" | tr '\n' ' ' | cut -c1-200)"
+  elif [ -e "$R/PAUSED.txt" ]; then echo "끝      잠깐 멈춤 ($pause_phase) — $(tail -n +2 "$R/PAUSED.txt" | tr '\n' ' ' | sed 's/ *$//' | cut -c1-200)"
+  fi
+  if [ -e "$R/verdict.txt" ]; then
+    sed -e 's/^판정 /판정    /' -e 's/ — G0 /\n        G0 /' -e 's/ · 멈춘 자리: /\n        멈춘 자리: /' -e 's/ · 잠깐 멈춘 자리: /\n        잠깐 멈춘 자리: /' \
+        -e 's/ · ok 아닌 잡 (/\n        ok 아닌 잡 (/' "$R/verdict.txt"
+  fi
+}
+
 show() {   # $1 = 실행 폴더
   local R="$1" S="${TMUX_SESSION:-li2s_s0}" now phase since msg sp stop_phase
+  if [ -d "$R" ] && { [ -e "$R/dft_meta.json" ] || case "$(cat "$R/run.mode" 2>/dev/null)" in S04|S05) true;; *) false;; esac; }; then show_s045 "$R"; return 0; fi
   if [ -d "$R" ] && { [ -e "$R/neb_meta.json" ] || [ "$(cat "$R/run.mode" 2>/dev/null)" = S03 ]; }; then show_s03 "$R"; return 0; fi
   now=$(date '+%F %T')
   echo "══ Li₂S 0 단계 · kgy · $now ══"
@@ -385,6 +503,58 @@ EOF
   t = "판정    S0-3 기준 채움 (경로 5/5" "판정 — S0-3 기준 채움"
   t = "        G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5)" "판정 — G0 ⑥ 고르기는 다음 줄 (줄 자르기에 안 잘린다)"
   t = "남은 ≈ 0 (조각 2)" "다 끝나면 남은 0"
+  # S0-4 — 도는 중 (E4 둘 기록 · 하나 failed · 지금 E4_Zr8c 이완 · 표본 실패 하나)
+  jrec() { printf '{"schema": "li2s_s045_job/v1", "job": "%s", "kind": "relax", "state": "%s", "flags": [], "reason": null}\n' "$1" "$2"; }
+  R6="$T/run6"; mkdir -p "$R6/logs" "$R6/jobs/E4_Zr8c"; echo S04 > "$R6/run.mode"; : > "$R6/dft_meta.json"
+  printf 'MODE=S04\nJOBS=4\nJOB_LIST=E4_Se E4_CuI E4_Zr8c E4_Zr4b\n' > "$R6/plan.txt"
+  printf 'PHASE=J\nSINCE=2026-12-17 11:00:00\nMSG=E4_Zr8c (relax · 조각 1 · fresh) — 도는 중\n' > "$R6/state.txt"
+  { jrec E4_Se ok; jrec E4_CuI failed; } > "$R6/jobs.jsonl"
+  printf 'JOB=E4_Zr8c\nKIND=relax\nDIR=jobs/E4_Zr8c\nOUT=relax.out\nSEG=1\nMODE=fresh\nSTART=%s\nUSED_S=3600\nCAP_S=144000\n' "$(( $(date +%s) - 1800 ))" > "$R6/cur.txt"
+  printf '     number of k points=    10  gaussian smearing\n     Estimated max dynamical RAM per process >      11.20 GB\n     iteration #  1\n!    total energy              =   -2500.12345678 Ry\n     Total force =     0.012000     Total SCF correction =     0.000010\n          total   stress  (Ry/bohr**3)                   (kbar)     P=       -1.23\n     number of bfgs steps    =   7\n     iteration # 12\n' > "$R6/jobs/E4_Zr8c/relax.out"
+  printf 'E4_Se\tE4_Se\t1\t1000\t\tstart\nE4_Se\tE4_Se\t1\t1000\t4600\trc=0 끝\nE4_CuI\tE4_CuI\t1\t5000\t\tstart\nE4_CuI\tE4_CuI\t1\t5000\t8600\trc=0 끝\n' > "$R6/segments.tsv"
+  echo CAP_GPUH=40 > "$R6/cap.txt"; echo $$ > "$R6/runner.pid"
+  printf '1700000000, 3800, 18, ok\n1700000030, 17900, 97, ok\n1700000060, -, -, 조회 실패 (종료 124)\n' > "$R6/gpumem.csv"
+  printf "2026-12-17 11:00:05\tJ\tGPU 프로세스별 조회 막힘 → 표본 3 개 (메모리 MiB/사용률 %%) 3803/18 · 3803/20 · 3803/13 로 판단 (사용자 12-17 '합계와 사용률' · '30 %% 로 올림' · GN 조임)\n" > "$R6/gpu_gate.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R6")
+  t = "══ Li₂S 0 단계 S0-4 · DFT 이온 이완 (E4) · kgy ·" "S0-4 폴더면 S0-4 화면 (run.mode)"
+  t = "단계표  CHECK [끝] · 잡 [진행] · 회수 [대기]" "S0-4 단계표 — CHECK 끝 · 잡 진행 · 회수 대기"
+  t = "잡 E4_Se [끝] · E4_CuI [끝] failed · E4_Zr8c [진행] · E4_Zr4b [대기]" "잡마다 — 끝 (ok 아니면 상태) · 지금 잡 진행 · 남은 잡 대기"
+  t = "잡      기록 2/4 · 실패 1 · 표지 0" "잡 기록 셈"
+  t = "지금    E4_Zr8c (relax · 조각 1 · fresh) · 경과 0h 30m" "지금 잡 — 이름 · 종류 · 조각 · 경과"
+  t = "        이완 BFGS 7/50 · SCF 반복 12 · !E -2500.12345678 Ry · 힘 합 0.012000 Ry/bohr · P -1.23 kbar · k 10 · RAM 11.20 GB" "지금 잡 — BFGS · SCF 반복 · 에너지 · 힘 · 압력 · k · 메모리 어림"
+  t = "비용    쓴 GPU ≈ 2.50 h / 상한 40 h" "비용 — 끝난 조각 합 (2 h) + 지금 잡 경과 (0.5 h) / CAP_GPUH"
+  t = "GPU     지금 5000 / 24576 MiB · 최대 17900 MiB (이 런 동안) · 표본 실패 1" "GPU — 지금 · 최대 (ok 표본만) · 실패 표본 셈"
+  t = "        GPU 프로세스별 조회 막힘 → 표본 3 개 (메모리 MiB/사용률 %) 3803/18 · 3803/20 · 3803/13 로 판단" "GPU 문 — 판단 한 줄 (표본 셋) 그대로"
+  t = "⚠ 경고  ok 아닌 잡 1 (실패 1 · 표지 0 — 적고 넘어감 · 회수 C 에서 멈춘다 — 사용자 결정)" "⚠ ok 아닌 잡 — 적고 넘어감 · C 에서 멈춘다"
+  t = "        도는 동안 GPU 표본 실패 1 (gpumem.csv 에 시각 · 상태)" "⚠ 실패 표본은 경고로 (버리지 않는다 · 경고는 줄마다)"
+  # 잠깐 멈춤 (PAUSED) — 멈춤과 다른 말
+  rm -f "$R6/runner.pid"; printf 'PHASE=J\nE4_Zr8c — 지금 멈춤 (EXIT 로 깨끗이 멈춤 · 다시 붙이면 이어 돈다)\n' > "$R6/PAUSED.txt"
+  printf 'PHASE=PAUSED\nSINCE=x\nMSG=잠깐\n' > "$R6/state.txt"
+  echo "판정 S0-4 잠깐 멈춤 (사용자 요청 · 다시 붙이면 이어 돈다) (이온 이완 2/4 기록 · ok 1 · 실패 1 · 표지 0) · ok 아닌 잡 (E4_CuI failed · BFGS) — G0 숫자 판정은 아직 (S0-5 · S0-6 · S0-7 뒤) · E4 nscf 는 G0 판정 뒤 · 잠깐 멈춘 자리: E4_Zr8c — 지금 멈춤" > "$R6/verdict.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R6")
+  t = "끝      잠깐 멈춤 (J) — E4_Zr8c — 지금 멈춤 (EXIT 로 깨끗이 멈춤 · 다시 붙이면 이어 돈다)" "끝 줄 — 잠깐 멈춤 (PAUSED.txt)"
+  t = "E4_Zr8c [멈춤]" "잠깐 멈춘 잡은 [멈춤]"
+  t = "판정    S0-4 잠깐 멈춤 (사용자 요청" "판정 — 잠깐 멈춤"
+  t = "        잠깐 멈춘 자리: E4_Zr8c — 지금 멈춤" "판정 — 잠깐 멈춘 자리는 다음 줄"
+  t ! "러너가 끝 · 멈춤 표시 없이 사라졌다" "음성: 잠깐 멈춤은 '사라짐' 경고가 아니다"
+  rm -f "$R6/PAUSED.txt" "$R6/verdict.txt"; echo 999999 > "$R6/runner.pid"
+  OUT=$(HOME="$T" bash "$SELF" "$R6")
+  t = "러너가 끝 · 멈춤 표시 없이 사라졌다 (S0-4 · S0-5 노트 '다시 붙는 법')" "음성: 러너가 표시 없이 사라지면 경고"
+  # S0-5 — NEB CI 도는 중
+  R7="$T/run7"; mkdir -p "$R7/logs" "$R7/jobs/NEB_Zr"; echo S05 > "$R7/run.mode"; : > "$R7/dft_meta.json"
+  printf 'MODE=S05\nJOBS=6\nJOB_LIST=EP_Zr_final EP_CuI_final NEB_Zr_noCI NEB_Zr_CI NEB_CuI_noCI NEB_CuI_CI\n' > "$R7/plan.txt"
+  printf 'PHASE=J\nSINCE=2026-12-18 09:00:00\nMSG=NEB_Zr_CI (neb_ci · 조각 1 · restart) — 도는 중\n' > "$R7/state.txt"
+  { jrec EP_Zr_final ok; jrec EP_CuI_final ok; jrec NEB_Zr_noCI ok; } > "$R7/jobs.jsonl"
+  printf 'JOB=NEB_Zr_CI\nKIND=neb_ci\nDIR=jobs/NEB_Zr\nOUT=neb_ci.out\nSEG=1\nMODE=restart\nSTART=%s\nUSED_S=0\nCAP_S=540000\n' "$(date +%s)" > "$R7/cur.txt"
+  printf '     path_thr                      =    0.0500 eV / A\n     ------------------------------ iteration  19 ------------------------------\n     tcpu =   10.0    self-consistency for image   3\n     image        energy (eV)        error (eV/A)        frozen\n\n         1      -5603.6913059            0.014196            T\n         2      -5603.5831911            0.134216            F\n         3      -5603.4102974            0.041980            F\n\n     ------------------------------ iteration  20 ------------------------------\n     tcpu =   20.0    self-consistency for image   4\n' > "$R7/jobs/NEB_Zr/neb_ci.out"
+  echo CAP_GPUH=150 > "$R7/cap.txt"; echo $$ > "$R7/runner.pid"
+  OUT=$(HOME="$T" bash "$SELF" "$R7")
+  t = "══ Li₂S 0 단계 S0-5 · DFT NEB 두 경로 · kgy ·" "S0-5 폴더면 S0-5 화면"
+  t = "잡 EP_Zr_final [끝] · EP_CuI_final [끝] · NEB_Zr_noCI [끝] · NEB_Zr_CI [진행] · NEB_CuI_noCI [대기] · NEB_CuI_CI [대기]" "S0-5 잡마다"
+  t = "잡      기록 3/6 · 실패 0 · 표지 0 · 안 돌림 0" "S0-5 잡 기록 셈 (안 돌림 포함)"
+  t = "        NEB 반복 20/100 · 경로 최대 힘 0.134216 eV/Å (문턱 0.0500) · 지금 상 4 · CI 켬" "NEB — 반복 · 마지막 표의 최대 힘 · 문턱 · 지금 상 · CI"
+  t = "비용    쓴 GPU ≈ 0.00 h / 상한 150 h" "S0-5 비용 줄"
+  t ! "⚠ 경고" "음성: 다 ok 로 도는 중이면 경고 없음"
   PG="pg""rep"; n=$((n + 1)); if grep -v '^\s*#' "$SELF" | grep -q "$PG"; then echo "  ✗ 음성: 감시가 프로세스 이름 검색으로 센다 (자기 자신을 센다)"; else ok=$((ok + 1)); echo "  ✓ 프로세스 이름 검색을 안 쓴다 (PID 파일 · kill -0)"; fi
   echo "selftest: $ok/$n"; [ "$ok" = "$n" ]; exit $?
 fi

@@ -17,7 +17,9 @@
 # 진짜: li2s_stage0_run.py · run_li2s_stage0_kgy.sh · watch_li2s_stage0.sh · li2s_screen.py · li2s_orbits.py · ASE (NEB · FIRE · IDPP) ·
 #   numpy · tmux · flock · git (가짜 원격 · 실제 commit / push).
 # 바꾸는 것: 블록 · 줄의 봉인 해시 · 매니페스트 지문 · 원자료 지문 (KS) — 가짜 체크포인트 해시로 다시 봉인한 매니페스트 · 장난감 원자료라서.
-#   나머지 지문 열하나는 노트 그대로 작업 폴더 파일과 대조한다 (노트 지문이 낡으면 양성이 빨강).
+#   나머지 지문 열하나는 노트 그대로 핀 판 파일과 대조한다 (노트 지문이 낡으면 양성이 빨강).
+# 핀 (12-17): 도구 · 매니페스트 · 카드 · 결정 원장 · MP 껍질 · S0 원자료는 작업 폴더가 아니라 S0-3 블록 지문이 박은 커밋 (S03_PIN · 기본 0db541dc2) 에서
+#   git archive 로 꺼낸다 — S0-4 · S0-5 가 같은 구동기 · 러너 · 감시를 넓혀 지문이 바뀌었다 (S0-3 은 회수 끝 · 블록은 그 판에서만 돈다 · S0-1 시험과 같은 꼴).
 #
 # ⛔ 이 도구가 못 하는 것
 #   · 진짜 UMA 의 NEB (수렴 걸음 · 곡선 · 시간 · GPU 메모리) · kgy 의 ASE 3.29.0 로그 꼴 · fairchem 의 실제 체크포인트 여는 길을 확인하지 못한다 (전부 대역).
@@ -26,6 +28,8 @@
 # =============================================================================
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+PIN=${S03_PIN:-0db541dc2}   # S0-3 블록 지문이 박은 도구 판 (노트 ## 블록 S0-3 · 12-17)
+PIN_FULL=$(git -C "$REPO" rev-parse -q --verify "$PIN^{commit}" 2>/dev/null) || { echo "⛔ 핀 판 $PIN 이 저장소 히스토리에 없다 (얕은 복제?) — S03_PIN"; exit 2; }
 DOC=$REPO/kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md
 BR=claude/evac-2026-12-16
 M=db/inputs/li2s_cathode_doping_stage0_2026_12_08
@@ -221,9 +225,12 @@ chmod +x "$T/bin/nvidia-smi" "$T/bin/hostname"
 # ---------------------------------------------------------------- 시험 원격 (작업 폴더 파일 · 매니페스트 다시 봉인 · 장난감 원자료)
 SEED=$T/seed_good
 mkdir -p "$SEED"
-( cd "$REPO" && { git ls-files -co --exclude-standard -- tools/doping tools/sei tools/cascade tools/lib "$M"
-                  printf '%s\n' "$CARD" db/governance/decisions.json "$SHELLM"; } | grep -v '/_mut[0-9]*_' | sort -u | tar -cf - -T - ) \
-  | tar -xf - -C "$SEED" || { echo "⛔ 시험 씨앗 만들기 실패"; exit 2; }
+PINDIR=$T/pin   # 핀 판 (git archive — 작업 폴더의 S0-4 · S0-5 변경과 섞지 않는다) · 지문 대조 (s03) 는 여기서
+mkdir -p "$PINDIR"
+git -C "$REPO" archive "$PIN_FULL" -- tools/doping tools/sei tools/cascade tools/lib "$M" "$CARD" db/governance/decisions.json "$SHELLM" "$KREL/SHA256SUMS" \
+  | tar -xf - -C "$PINDIR" || { echo "⛔ 핀 판 $PIN 꺼내기 실패"; exit 2; }
+( cd "$PINDIR" && tar -cf - . ) | tar -xf - -C "$SEED" || { echo "⛔ 시험 씨앗 만들기 실패"; exit 2; }
+rm -rf "${SEED:?}/$KREL"   # S0 원자료는 장난감으로 따로 만든다 (아래)
 cp "$REPO/.gitignore" "$SEED/.gitignore"   # 진짜 저장소처럼 __pycache__ 를 안 올린다 (씨앗에서 파이썬을 돌린다)
 "$PY_BIN" -B - "$SEED" "$M" "$FAKE_CK" <<'PY' || { echo "⛔ 시험 매니페스트 다시 봉인 실패"; exit 2; }
 import json, sys
@@ -365,8 +372,8 @@ echo "== 구조 — 노트에서 꺼낸 블록"
 B3_FIRST=$(printf '%s\n' "$B3_0" | head -1); BC_FIRST=$(printf '%s\n' "$BC_0" | head -1)
 case "$B3_FIRST" in 'set +H; echo "kgy — GPU run'*'CPU 는 검사만'*'run 아님'*) say "s01 S0-3 첫 줄이 GPU run · CPU 검사 범위 (run 아님) 를 먼저 말한다" 0;; *) say "s01 S0-3 첫 줄" 1;; esac
 case "$BC_FIRST" in 'set +H; echo "kgy — 회수: 검사용'*'run 아님'*) say "s02 회수 첫 줄이 '검사용 … run 아님' 을 먼저 말한다" 0;; *) say "s02 회수 첫 줄" 1;; esac
-( cd "$REPO" && printf '%s\n' "$B3_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
-say "s03 S0-3 지문 열셋 = 작업 폴더 파일 (노트 지문이 낡지 않았다)" $?
+( cd "$PINDIR" && printf '%s\n' "$B3_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
+say "s03 S0-3 지문 열셋 = 핀 판 ${PIN:0:9} 의 파일 (노트 지문이 낡지 않았다)" $?
 { [ "$(printf '%s\n' "$B3_0" | grep -acE '"[0-9a-f]{64}  [^"]+"')" = 13 ] && [ "$(printf '%s\n' "$B3_0" | grep -acF '"$KS  $K/SHA256SUMS"')" = 1 ] \
   && ! printf '%s\n' "$B3_0" | grep -aq '@@SHA'; }
 say "s04 지문 줄 열넷 (파일 열셋 + 원자료 SHA256SUMS 의 KS) · 자리표시 없음" $?
