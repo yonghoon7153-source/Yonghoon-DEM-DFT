@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16"
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
-status: GL 리뷰 고침 반영 (대조표 `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` §5 '권고대로') — 회수 블록 새로 (사본 한 번 · 별칭 가림 · 누출 검사 · 올린 목록 · 커밋 이름) · 제출 ④ 에 CPU 결박 탐침 · 핀 새로 (§6) · 시험 §7 · 사용자에게 줄 수 있어요
+status: GM 리뷰 고침 반영 (GN-B · 대조표 `kb/reviews/claude_GM_reconcile_dem03_gl_fix_bundle_2026_12_17.md`) + 사용자 결정 12-17 '합계와 사용률' (GPU 제한 갈래) — 누출 검사 (ipaddress · 조회 실패면 멈춤) · 받기는 세션 전용 ref · 올릴 커밋 다시 대조 · 검증한 SHA 만 push · 봉인 칸을 JSON 으로 · 전용 코드 사본 · timeout -k · 핀 새로 (§6) · 시험 §7 · Codex 재검 뒤 사용자에게 줘요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -35,8 +35,14 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 �
 - **쓰는 곳**: θ 전용 worktree `~/work/wt_gbth` — 메인 `~/lldvar` 에서 받기 · `worktree add` 만 하고 `~/lldvar` 의 체크아웃 · 파일은 안 건드려요 (li2s 12-15 kgy 블록과 같은 꼴 · `~/lldvar` 는 다른 kgy 잡이 쓰는 판이라서).
   계산 폴더 `~/work/runs/gbthv1_<ID>` 는 실행기가 만들어요 (ID = 시작 시각 `YYYYmmdd_HHMMSS` · 블록 ⑤ 가 찍어요).
 - **GPU 문턱** (개정 4 *"다른 계산 프로세스 · 합계 메모리"*): 보이는 장 1 · 이름에 3090 · 카드 합계 ≤ 8,000 MiB · 계산 프로세스마다 < 1,024 MiB · 메모리를 모르는 계산 프로세스가 있으면 멈춤 · **시작 직전에 한 번 더** 봐요.
+  `nvidia-smi` 는 부를 때마다 20 초 한도 · 그래도 안 끝나면 5 초 뒤 KILL (`timeout -k` · GM P3).
   값은 li2s 12-15 kgy 블록과 같아요 — 화면 앱 몫 (≈ 3.8 GB · 계산 프로세스 아님) 은 지나가고, 남의 계산이 하나라도 1 GB 를 넘으면 기다려요. V1 은 156 원자 단일점이라 ≈ 2–3 GB 로 봐요 (kgy 398 원자 UMA 탐침 최대 예약 2,666 MiB · UMA 로드 ≈ 1.2 GB) → 문턱에서 시작해도 남는 몫이 16 GB 넘어요.
-  시작한 뒤 남이 GPU 를 쓰기 시작하면 막지 않고 5 초 표본 (`gpumem.csv` 카드 합계 · `gpu_ours.csv` 우리 프로세스) 만 남겨요.
+  시작한 뒤 남이 GPU 를 쓰기 시작하면 막지 않고 5 초 표본 (`gpumem.csv` 카드 합계 · `gpu_ours.csv` 우리 프로세스 — 프로세스 표가 막혀 있으면 대신 `gpu_util.csv` 카드 사용률) 만 남겨요.
+- **제한 갈래** (사용자 결정 12-17 *'합계와 사용률'*): kgy 는 계산 프로세스 조회가 막혀 있어요 — `--query-compute-apps` 가 종료 1 · 꼭 *`Process-level GPU information is restricted.`* 한 줄 (12-17 실측 · 카드 조회는 돼요).
+  **그 꼴일 때만** 남의 계산이 없는지를 카드 합계 ≤ 8,000 MiB 와 사용률 표본 3 개 (`--query-gpu=utilization.gpu` · 5 초 간격 · 표본마다 한도) 가 **다 ≤ 30 %** 인지로 봐요. 다른 오류 · 다른 문구 · 정수 한 줄이 아닌 표본 · 30 % 넘는 표본이면 멈춰요.
+  문턱 30 % 는 사용자 12-17 *'30 % 로 올림'* 이에요 — kgy 는 우리 잡이 없어도 사용률 13–20 % · 카드 3,803 MiB 로 잡혀요 (12-17 검사용 읽기 · `utilization.gpu` rc 0 · 12-09 에도 카드 3,953 MiB). 처음 정한 10 % 면 늘 시작을 못 해요. 값은 실행기 `UTIL_MAX` 한 곳이에요.
+  검사 · 시작 직전 · 드라이버 직전 어디서든 같은 잣대예요 — 넘으면 ④ 화면 · `gates.txt` 에 `GPU    제한 갈래 ✓ — …`, `node.txt` · `chain.log` 에 그 갈래를 썼다는 줄, 감시 화면에 `GPU    제한 갈래 ✓ n 번` 이 나와요.
+  ⚠ 이 갈래는 합계 문턱 안에서 사용률 30 % 아래로 도는 남의 계산 (바탕 13–20 % 와 안 갈려요) · 쉬고 있는 남의 작은 프로세스를 못 가려요 — 프로세스 표가 막힌 기계라 그 이상은 못 봐요.
 - **판 · 체크포인트** (결정 ⑤ · 원장 `db/properties/uma_checkpoint_provenance_2026_09_13.json` 기준_체크포인트): python 3.11.15 · torch 2.8.0 (`+cu128` 같은 꼬리는 받고 그대로 기록) · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6 ·
   `uma-s-1p1.pt` 가 `~/.cache/fairchem` · `~/.cache/huggingface` 에 꼭 하나 · 실제 경로가 홈 안 일반 파일 · 1,173,759,575 B · sha256 `07068e9c76702ca1…`. 하나라도 다르면 시작하지 않아요.
 - **판정은 kgy 에서 안 해요** — 실행기는 V1 을 판정하지 않고, 카드 §9 ③ 이 sha256 을 먼저 적으라고 해서 판정은 회수 · 기록 뒤 클라우드에서 해요 (§5 · ibb 블록과 같은 차례).
@@ -69,11 +75,13 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 �
 
 - 하는 일:
   - ① **사본 먼저** — tmux 세션 `gbthv1` 이 없어야 해요 (이름 정확히 · `=gbthv1`). 봉인된 `gbthv1_*` 폴더도 (봉인은 한 번), `done.txt` 가 없거나 빈 `gbthv1_*` 폴더도 (도는 중이거나 끊김) 없어야 해요. ② 가 판을 옮기기 전에 봐요 — 도는 런이 쓰는 worktree 를 옮기지 않게.
-  - ② `~/lldvar` 가 git worktree 인지 (`.git` 이 파일인 linked worktree 도 됨 · `[ -d .git ]` 로 안 봐요) · `~/work/wt_gbth` 가 있으면 진짜 worktree 이고 깨끗한지 → 받기와 체크아웃을 같은 worktree 안에서 (FETCH_HEAD 는 worktree 마다 따로) · 받은 커밋으로 옮겨졌는지 대조.
+  - ② `~/lldvar` 가 git worktree 인지 (`.git` 이 파일인 linked worktree 도 됨 · `[ -d .git ]` 로 안 봐요) · `~/work/wt_gbth` 가 있으면 진짜 worktree 이고 깨끗한지 → **이 세션 전용 ref** (`refs/gbthv1/fetch-sub-…`) 로 받아 그 SHA 로만 옮기고 그 ref 는 지워요 (GM P2-b — `FETCH_HEAD` 를 안 읽어요 · 같은 worktree 의 `FETCH_HEAD` 를 다른 세션이 바꿔도 안 걸려요) · 받은 커밋으로 옮겨졌는지 대조.
   - ③ **봉인 대조** — 1 단계 정본 입력 (manifest.json · SHA256SUMS · `.in` 17) 과 코드 (실행기 · 드라이버 · 드라이버가 모듈 머리에서 읽는 모듈 넷) 의 sha256 = 핀 (§6 생성기가 쓴 자리).
-  - ④ `run_gb_theta_uma_kgy.sh --check` (검사용 · run 아님 · ≈ 1 분 — uma env 가져오기 · 체크포인트 해시 1.17 GB · CPU 결박 탐침) — 판 다섯 (결정 ⑤ 정확히) · CUDA 보임 · 체크포인트 꼭 하나 · 크기 · sha256 = 원장 · 홈 · `~/work/runs` 실제 경로 = `$HOME` 글자 · GPU 문턱 (`nvidia-smi` 마다 20 초 한도 · 계산 프로세스 줄은 다 '정수, 정수') · 도는 θ V1 드라이버 · 실행기 없음 →
-    앞이 다 넘으면 **CPU 결박 탐침** (GL R11 · Codex B7) — 같은 uma env 의 CPU 에서 실물 `make_calc_bound` 1 회 (모델만 세워요 · 에너지 평가 없음 · GPU 안 씀 · 600 초 뒤 자동 종료) 로 실제 로드된 체크포인트 = 원장 · fairchem 판 · 보조 두 파일 (`Jd.pt` · `wigner_d_coefficients.pt`) = 고정값 · `weights_match` 를 봐요 (v1-judge 와 같은 잣대).
-  - ⑤ `tmux new-session -d -s gbthv1` 안에서 실행기 `--run <ID>` → 30 초 안에 계산 폴더의 `run.pid` 가 생기면 ✅ 와 감시 줄을 찍어요. 실행기가 검사를 한 번 더 하고 (GPU 는 드라이버 직전에도) 기록을 남겨요.
+  - ④ `run_gb_theta_uma_kgy.sh --check` (검사용 · run 아님 · ≈ 1 분 — uma env 가져오기 · 체크포인트 해시 1.17 GB · CPU 결박 탐침) — 판 다섯 (결정 ⑤ 정확히) · CUDA 보임 · 체크포인트 꼭 하나 · 크기 · sha256 = 원장 · 홈 · `~/work/runs` 실제 경로 = `$HOME` 글자 · GPU 문턱 (`nvidia-smi` 마다 20 초 한도 + 5 초 뒤 KILL · 계산 프로세스 줄은 다 '정수, 정수' · 조회가 막힌 기계면 제한 갈래 §0) · 도는 θ V1 드라이버 · 실행기 없음 →
+    앞이 다 넘으면 **CPU 결박 탐침** (GL R11 · Codex B7) — 같은 uma env 의 CPU 에서 실물 `make_calc_bound` 1 회 (모델만 세워요 · 에너지 평가 없음 · GPU 안 씀 · 600 초 뒤 자동 종료 · 안 끝나면 15 초 뒤 KILL) 로 실제 로드된 체크포인트 = 원장 · fairchem 판 · 보조 두 파일 (`Jd.pt` · `wigner_d_coefficients.pt`) = 고정값 · `weights_match` 를 봐요 (v1-judge 와 같은 잣대).
+  - ⑤ `tmux new-session -d -s gbthv1` 안에서 실행기 `--run <ID> <PC>` (PC = 위 `PIN_CODE` 여섯 줄의 sha256) → 30 초 안에 계산 폴더의 `run.pid` 가 생기면 ✅ 와 감시 줄을 찍어요. 실행기가 검사를 한 번 더 하고 (GPU 는 드라이버 직전에도) 기록을 남겨요.
+    **전용 코드 사본** (GM P2-d): 실행기가 핀 여섯 + 1 단계 정본 대조 폴더를 계산 폴더 `code/` 로 복사하고, 그 목록 sha256 = PC 를 복사 직후와 드라이버 바로 앞에서 두 번 대조해요 — ③ 검사 뒤 worktree 가 바뀌어도 블록이 핀한 코드로만 돌아요 (다르면 드라이버를 안 띄우고 멈춤 2).
+    preflight · 드라이버는 그 사본에서 돌고, 드라이버에는 원장 체크포인트 sha256 (`--ckpt_sha256`) 을 넘겨요 — 드라이버가 실물 계산기를 세운 뒤 **첫 평가 전에** ④ 결박 탐침과 같은 잣대 (`v1_bind_probe_report`) 로 다시 보고, 못 넘으면 단일점 없이 멈춰요.
 - tmux 서버가 이미 떠 있으면 새 세션은 서버의 환경을 받아요 — 그래서 `HOME` · `PATH` 를 명령에 박아 넘겨요 (§2-1 의 실제 경로 셸 `HOME` 도 그대로 가요).
 - 화면: `== ①` … `== ⑤` 줄이 차례로 나오고, 끝에 `✅ 시작했다 (tmux gbthv1 · 런 <ID>) — 감시: watch -n 30 '…'` 한 줄이 나와요. 멈추면 마지막 `==` 줄이 멈춘 단계예요.
   ⑤ 에서 tmux 가 실패하거나 30 초 안에 폴더가 안 생기면 (종료 11) **시작 여부를 모르는 거라** 감시 줄로 먼저 보고, 다시 내지 않아요.
@@ -82,7 +90,7 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 �
 ```bash
 set +H
 # GPU run (CPU 계산 아님) — DEM 03 θ 카드 V1 단독: v1-run (UMA uma-s-1p1 · omat 단일점 15 · 탐침 2 는 좌표 대조만) · kgy RTX 3090 한 장 · tmux gbthv1 · ≈ 5 분 (한도 2 시간) · ④ 의 CPU 결박 탐침은 검사용 · run 아님 · 600 초 뒤 자동 종료 (모델만 세움 · 에너지 평가 없음) · 아무 데도 제출하지 않음 (Slurm 없음) · 판정은 회수 뒤 클라우드 v1-judge
-B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_gbth; S=$W/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25; RN=$W/tools/wad/run_gb_theta_uma_kgy.sh
+B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_gbth; S=$W/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25; RN=$W/tools/wad/run_gb_theta_uma_kgy.sh; FR=refs/gbthv1/fetch-sub-$(date +%s)-$$
 # ⟪핀 · 제출⟫ theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다 (입력 19 · 코드 6)
 PIN_IN='adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4  manifest.json
 f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873  SHA256SUMS
@@ -103,22 +111,23 @@ a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2  12_d05p00.in
 aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
-PIN_CODE='5d9118a4e0a85b2cb8301ff66f5e1fd50b4e442dc02cfbd7d2dcd2dc7514a06e  tools/wad/run_gb_theta_uma_kgy.sh
-7f41224640d61210b42386f1eb996c398637207ee85476baa444f766ef8ae5fa  tools/wad/gb_theta_uma.py
+PIN_CODE='7a13ec5531b3e68a9b7aa4df1376764d4248169cb422d41aeb8e7a4c7177e34a  tools/wad/run_gb_theta_uma_kgy.sh
+09934787b35f50b73fcdca97db81cd2e7f0b788e8622d206e61303655a5d04f4  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
 5ca9116871a2d1241cb254e38efe697a39cfd4ac3966b269ca6d84f169accfa8  tools/wad/gb_rigid_separation.py
-cad9235689432372aebd8d389ed24b94bd31798b4b9800ec23eb216fbdf01a47  tools/wad/relax_uma_d3.py
+93e14c8bd9a4d5c46609ff2395e218b96933cf8ee4f003f7d0ed81a7ddaa00ae  tools/wad/relax_uma_d3.py
 bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py'
 # ⟪핀 끝⟫
 ( echo "== ① 사본 — tmux gbthv1 없음 · 봉인된 · 끝나지 않은 gbthv1 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)" \
  && { ! tmux has-session -t =gbthv1 2>/dev/null || { echo "⛔ tmux 세션 gbthv1 이 이미 있다 — 다시 내지 않는다 (감시 화면을 보내 주세요)"; false; }; } \
  && { [ -z "$(ls -d "$HOME"/work/runs/gbthv1_*/out/v1_uma_energies.json 2>/dev/null)" ] || { echo "⛔ 봉인된 gbthv1 폴더가 이미 있다 — 다시 내지 않는다 (봉인은 한 번)"; false; }; } \
  && { for d in "$HOME"/work/runs/gbthv1_*/; do [ ! -d "$d" ] || [ -s "$d/done.txt" ] || { echo "⛔ 끝나지 않은 gbthv1 폴더가 있다 (~/work/runs/$(basename "$d")) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)"; exit 1; }; done; } && echo "  ✓ 사본 없음" \
- && echo "== ② 판 받기 — ~/lldvar 에서 받기 · ~/work/wt_gbth 깨끗함 · $B 끝으로 (~/lldvar 의 체크아웃 · 파일은 안 바꾼다)" \
+ && echo "== ② 판 받기 — ~/lldvar 에서 받기 · ~/work/wt_gbth 깨끗함 · $B 끝으로 (이 세션 전용 ref · 받은 SHA 로만 · ~/lldvar 의 체크아웃 · 파일은 안 바꾼다)" \
  && { { TL=$(git -C "$MAIN" rev-parse --show-toplevel 2>/dev/null) && [ "$TL" = "$(cd "$MAIN" && pwd -P)" ]; } || { echo "⛔ ~/lldvar 가 git worktree 가 아니다 (없거나 · 그냥 폴더)"; false; }; } \
  && { [ ! -e "$W" ] || { TW=$(git -C "$W" rev-parse --show-toplevel 2>/dev/null) && [ "$TW" = "$(cd "$W" && pwd -P)" ]; } || { echo "⛔ ~/work/wt_gbth 가 있는데 git worktree 가 아니다 — 지우지 않는다 (이 화면을 보내 주세요)"; false; }; } \
  && { [ ! -e "$W" ] || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbth 에 커밋 안 된 변경이 있다"; false; }; } \
- && { if [ -e "$W" ]; then git -C "$W" fetch -q origin "$B" && C=$(git -C "$W" rev-parse FETCH_HEAD) && git -C "$W" checkout -q --detach "$C"; else git -C "$MAIN" fetch -q origin "$B" && C=$(git -C "$MAIN" rev-parse FETCH_HEAD) && mkdir -p "$HOME/work" && git -C "$MAIN" worktree add -q --detach "$W" "$C"; fi; } \
+ && { if [ -e "$W" ]; then GD=$W; else GD=$MAIN; fi; git -C "$GD" fetch -q origin "+refs/heads/$B:$FR" && C=$(git -C "$GD" rev-parse -q --verify "$FR^{commit}") && git -C "$GD" update-ref -d "$FR" || { echo "⛔ origin $B 를 못 받았다 (이 세션 전용 ref)"; false; }; } \
+ && { if [ -e "$W" ]; then git -C "$W" checkout -q --detach "$C"; else mkdir -p "$HOME/work" && git -C "$MAIN" worktree add -q --detach "$W" "$C"; fi; } \
  && { [ "$(git -C "$W" rev-parse HEAD)" = "$C" ] || { echo "⛔ ~/work/wt_gbth 가 받은 판이 아니다"; false; }; } \
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
  && echo "== ③ 봉인 대조 — 1 단계 정본 입력 (manifest · SHA256SUMS · .in 17) · 실행기 · 드라이버 · 드라이버가 읽는 모듈 넷 = 핀" \
@@ -126,10 +135,10 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
  && { ( cd "$W" && printf '%s\n' "$PIN_CODE" | sha256sum -c --quiet - ) || { echo "⛔ 실행기 · 드라이버 · 모듈 sha256 ≠ 핀 — 시작하지 않는다 (판이 이 블록과 다르다)"; false; }; } && echo "  ✓ 입력 · 코드 = 핀" \
  && echo "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)" \
  && bash "$RN" --check \
- && echo "== ⑤ 시작 — tmux gbthv1 안에서 실행기 (--run · 검사를 한 번 더 · GPU 는 드라이버 직전에도)" \
- && ID=$(date +%Y%m%d_%H%M%S) && R=$HOME/work/runs/gbthv1_$ID \
+ && echo "== ⑤ 시작 — tmux gbthv1 안에서 실행기 (--run <ID> <코드 핀 목록 sha256> · 검사를 한 번 더 · 전용 코드 사본 = 핀 · GPU · 코드 사본은 드라이버 직전에도)" \
+ && ID=$(date +%Y%m%d_%H%M%S) && R=$HOME/work/runs/gbthv1_$ID && PC=$(printf '%s\n' "$PIN_CODE" | sha256sum | cut -c1-64) \
  && { [ ! -e "$R" ] || { echo "⛔ ~/work/runs/gbthv1_$ID 가 이미 있다 — 잠깐 뒤 다시"; false; }; } \
- && { tmux new-session -d -s gbthv1 "env HOME='$HOME' PATH='$PATH' bash '$RN' --run $ID" || { echo "⛔ tmux 세션을 못 띄웠다 — 시작 여부 미확인 · 감시 줄로 먼저 본다 (다시 내지 않는다)"; exit 11; }; } \
+ && { tmux new-session -d -s gbthv1 "env HOME='$HOME' PATH='$PATH' bash '$RN' --run $ID $PC" || { echo "⛔ tmux 세션을 못 띄웠다 — 시작 여부 미확인 · 감시 줄로 먼저 본다 (다시 내지 않는다)"; exit 11; }; } \
  && { for i in $(seq 30); do [ -s "$R/run.pid" ] && break; sleep 1; done; [ -s "$R/run.pid" ] || { echo "⛔ 30 초 안에 실행기가 계산 폴더를 못 만들었다 — 시작 여부 미확인 · 감시 줄로 먼저 본다 (다시 내지 않는다)"; exit 11; }; } \
  && echo "✅ 시작했다 (tmux gbthv1 · 런 $ID) — 감시: watch -n 30 'bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb.sh --kgy $ID'" \
 ) || { RC=$?; if [ "$RC" = 11 ]; then echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 여부 미확인 · 감시 화면을 먼저 · 다시 내지 않는다)"; else echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"; fi; false; }
@@ -155,6 +164,8 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
 - `단계   V1 단일점[대기|진행|끝|멈춤] 봉인[…]` — 드라이버 전 (검사 · 입력 대조 · preflight) 에는 `단계   드라이버 시작 전 (…)`.
 - `진행   V1 단일점 · n/15 · 지금 … · 단일점 n (이 잡 h:mm:ss) · 벽시계 h:mm:ss` (끝나기 전만) · `개수   탐침 2/2 = 주 점 기하 (좌표 대조 · 단일점 안 함)`.
 - `GPU    카드 지금 x GB · 최대 y GB / 24 · 우리 지금 a GB · 최대 b GB` — 카드 = 남의 몫 (화면 앱 등) 까지 든 합계 · 우리 = 드라이버 프로세스 (끝나면 최대만).
+  프로세스 표가 막힌 기계 (제한 갈래 · §0) 에서는 우리 몫 대신 `· 사용률 지금 a % · 최대 b %` (카드 사용률 표본 · 우리 몫과 남의 몫이 같이 들어요).
+- `GPU    제한 갈래 ✓ n 번 — 계산 프로세스 조회가 막힌 기계라 카드 합계 · 사용률 표본으로 남의 계산이 없다고 봤다 (사용자 결정 12-17 '합계와 사용률')` — 실행기가 그 갈래로 GPU 문턱을 넘은 횟수 (검사 · 시작 직전 · 보통 2) · 거부 줄은 안 세요.
 - `⚠ …` — 멈춤 (`STOPPED.txt` 첫 줄) · 진행 파일이 10 분 넘게 그대로 · **실행기가 없는데 `done.txt` 없음** (끊겼을 수 있다 — 다시 내지 않고 화면을 보내 주세요) · 로그의 고정 상태 코드.
 - `끝     RC=0 WALL_S=… START=… END=… PREFLIGHT_RC=0 DRIVER_RC=0`.
 - `판정   V1 봉인 ✓ · 단일점 15/15 · sha256 <앞 16 자>… · 게이트 (V1 ① |ΔW(δ 10)| ≤ 0.05 · ② RMSE 15 점 ≤ 0.05 J/m²) 는 v1-judge 로 (회수 뒤 클라우드 · …)` — 문턱은 드라이버 상수를 읽어요 · 이 줄이 나오면 §4 회수예요.
@@ -168,28 +179,32 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
 - 하는 일:
   - ① 봉인된 `gbthv1_*` 폴더가 꼭 하나 (ID 는 폴더 이름에서 읽어요) · tmux `gbthv1` 없음 · `run.pid` 의 실행기가 안 돎 · `STOPPED.txt` 없음 →
     **기록 사본 한 번** (GL R2) — 봉인 · 옆 `.sha256` · 실행 기록을 괄호 안 임시 폴더로 (링크인 기록 · 없는 필수 기록이면 멈춤). 이 뒤 검사 · 가림 · 커밋은 다 이 사본만 봐요 — 그새 원본이 바뀌어도 검사한 바이트 = 올린 바이트예요.
-    사본에서: `done.txt` `RC=0` · 봉인 sha256 (S1) = 옆 `.sha256` = `progress.txt` 의 `sealed_sha256` · 런 `in/` 의 입력 19 = 핀 · `node.txt` 의 드라이버 · 실행기 sha256 = 핀 · 봉인의 드라이버 sha256 = 핀 ·
-    **봉인의 체크포인트 sha256 = 원장** · 봉인 안에 홈 경로 · 계정 · 호스트 · IP 없음 (봉인은 가리지 않아요 — 가리면 sha256 이 바뀌어요).
-  - ② `~/work/wt_gbth` 가 진짜 worktree (뿌리 = 그 폴더) 이고 깨끗함 → 그 안에서 받기 → 목적 폴더 `db/raw/dem_req03_gb_theta_v1_kgy_<ID>/` 가 없어야 해요.
-  - ③ **가림** (GL R3) — 봉인 · 옆 `.sha256` 은 바이트 그대로 (사본 sha256 = S1 을 다시 봐요). 실행 기록 (`done.txt` · `node.txt` · `gates.txt` · `chain.log` · `run.log` · `preflight.log` · `progress.txt` + 있으면 `gpumem.csv` · `gpu_ours.csv` · `progress.json`) 은
+    사본에서: `done.txt` `RC=0` · 봉인 sha256 (S1) = 옆 `.sha256` = `progress.txt` 의 `sealed_sha256` · 런 `in/` 의 입력 19 = 핀 · `node.txt` 의 드라이버 · 실행기 · **코드 사본 목록** sha256 = 핀 (GM P2-d — 실행기가 전용 코드 사본에 대조한 값) ·
+    **봉인 칸** (GM P2-c — JSON 을 펴서 · 같은 키가 두 번이면 멈춤): 최상위 `driver_sha256` = 핀 · `calc` 의 `checkpoint_sha256` · `checkpoint` (sha256 · source `loaded_calc`) · `loaded_checkpoint_sha256` = 원장 — `annotation` 같은 안쪽 사본 칸은 안 봐요 ·
+    **이름 조회** (GM P1-1 — 하나라도 못 읽거나 비면 멈춤): 계정 (`id -un`) · 호스트 (`hostname` · 안 되면 `uname -n`) · 짧은 이름 (`hostname -s`) · 주소 (`hostname -I` — `ipaddress` 로 읽혀야) ·
+    봉인 안에 홈 경로 · 계정 · 호스트 · IP 없음 (봉인은 가리지 않아요 — 가리면 sha256 이 바뀌어요).
+  - ② `~/work/wt_gbth` 가 진짜 worktree (뿌리 = 그 폴더) 이고 깨끗함 → 그 안에서 **이 세션 전용 ref** (`refs/gbthv1/fetch-col-…`) 로 받기 · 받은 SHA (C0) 로 옮기기 · 그 ref 는 지워요 (GM P2-b — 같은 worktree 의 `FETCH_HEAD` 를 다른 세션이 바꿔도 안 걸려요) → 목적 폴더 `db/raw/dem_req03_gb_theta_v1_kgy_<ID>/` 가 없어야 해요.
+  - ③ **가림** (GL R3) — 봉인 · 옆 `.sha256` 은 바이트 그대로 (사본 sha256 = S1 을 다시 봐요). 실행 기록 (`done.txt` · `node.txt` · `gates.txt` · `chain.log` · `run.log` · `preflight.log` · `progress.txt` + 있으면 `gpumem.csv` · `gpu_ours.csv` · `gpu_util.csv` · `progress.json`) 은
     홈 별칭을 **긴 것부터 글자 그대로** `~` 로 바꿔요 (`python3 -I` · 정규식 꼴 아님) — 별칭 = 논리 `$HOME` · `pwd -P` · 링크 단계마다 (3 단 링크도) · `getent passwd` 의 홈. 논리 셸 · 실제 경로 셸 어느 쪽에서 돌려도 같은 별칭을 가려요.
     옆에 글자가 이어지는 꼴 (`<홈>2` · `<홈>.bak`) 은 가리지 않아요 — 그건 누출 검사가 잡아 멈춰요.
-    **누출 검사**: 홈 별칭 · 계정 이름 (`$USER` · `id -un` · 대소문자 무시 · 밑줄 `_` 도 경계라 `torchinductor_<계정>` 도 · 파일 이름도) · 호스트 이름 (`hostname` · `hostname -s`) · IP (`hostname -I` 의 주소 · IPv4 꼴 전부) 가 하나라도 있으면 멈춰요 (종류 · 파일 이름만 찍고 값은 안 찍어요).
-    실행기 파일 이름 `run_gb_theta_uma_kgy.sh` 만 허용 목록이라 지워 놓고 봐요. 검사 도구 자체가 오류 (종료 2) 면 '없음' 으로 안 읽고 멈춰요 → `RAW_SHA256SUMS`.
+    **누출 검사** (GM P1-1): 홈 별칭 · 계정 이름 (`$USER` · `id -un` · 대소문자 무시 · 밑줄 `_` 도 경계라 `torchinductor_<계정>` 도 · 파일 이름도) · 호스트 이름 (`hostname` · `hostname -s` · FQDN 의 앞 마디 · 대소문자 무시) ·
+    IP — 점 넷 IPv4 꼴 전부 · 글을 구두점 · 대괄호에서 떼어 `ipaddress` 로 읽히는 IPv4 · **IPv6 전부** (확장형 · 대문자 · `[…]:포트` · 문장 끝 마침표도) · 조회한 주소의 글자 꼴 (그대로 · 줄인 꼴 · 확장형 · 대소문자 무시) — 가 하나라도 있으면 멈춰요 (종류 · 파일 이름만 찍고 값은 안 찍어요).
+    실행기 파일 이름 `run_gb_theta_uma_kgy.sh` 만 허용 목록인데 **그 이름 그대로일 때만** (앞뒤에 글자 · `.` · `_` · `-` 가 붙은 `….sh.bak` · `x…` 는 허용 아님 · GM P3) 지워 놓고 봐요. 검사 도구 자체가 오류 (종료 2) 면 '없음' 으로 안 읽고 멈춰요 → `RAW_SHA256SUMS`.
   - ④ 사본을 목적 폴더로 → `git add -f` (전역 gitignore 의 `*.log` 같은 규칙이 기록을 조용히 빼지 않게 · GL R16) → **올린 목록 = 사본 목록** · 올린 봉인 = S1 · 올린 `progress.txt` 가 S1 →
-    커밋 (이름 `gbthv1` — 작성자 · 커미터 둘 다) → 커밋의 파일 목록 · 바이트 = 사본 · 이름 · 메시지 대조 →
-    마지막 줄 = 받기 · 그 위로 올리기 (`rebase` — 그새 메인 세션이 push 했을 때 · 같은 이름) · 커밋 이름 다시 대조 · `git push` (인증 줄 뒤에 다른 줄 없음).
+    커밋 (이름 `gbthv1` — 작성자 · 커미터 둘 다) → **커밋 대조** (`vc` — GM P2-a): 부모 = 받은 판 (C0) · 그 위 커밋 하나 · 바뀐 파일 = 목적 폴더 파일 = 사본 목록 · 바이트 = 사본 (`hash-object --no-filters`) · 이름 · **메시지 전체** (세 단락 글자 그대로 — 훅이 줄 수를 지키며 마지막 줄을 바꿔도 걸려요).
+  - ⑤ **올리기 준비** (GM P2-a · P2-b): 이 세션 전용 ref 로 다시 받기 (U) → 그새 앞섰으면 (U ≠ C0) U 에 목적 폴더가 없을 때만 그 위로 (`rebase` · 같은 이름) → 올릴 커밋 (N) 을 같은 `vc` 로 다시 대조 (부모 = U · 커밋 하나 · 목적 폴더 = 사본 — 그새 남이 같은 폴더에 파일을 더했으면 멈춰요) →
+    N 을 이 세션 전용 ref (`refs/gbthv1/verified-…`) 에 적어요. 괄호 밖 마지막 줄은 그 ref 의 **SHA 만** push 해요 (`git push origin <SHA>:refs/heads/…` · 인증 줄 뒤에 다른 줄 없음 — HEAD 를 올리지 않아요).
   - 임시 폴더 (`mktemp -d`) 와 지우기 덫은 괄호 (서브셸) 안 첫 줄이에요 (GL R4) — 붙여 넣은 셸의 `TMP` 변수 · `EXIT` 덫을 건드리지 않고, 성공 · 멈춤 어느 쪽이든 임시 폴더가 안 남아요.
 - 감시 화면이 `끝     RC=0 …` · `판정   V1 봉인 ✓` 인데 `tmux   gbthv1 있음 · … · 실행기 없음` 이면 (tmux 설정 remain-on-exit 로 빈 창이 남은 꼴) 정확한 이름으로만 닫고 회수해요: `tmux kill-session -t =gbthv1`.
 - 커밋 이름은 `gbthv1` 표지예요 (`-c user.name · author.name · committer.name=gbthv1` + `env -u GIT_AUTHOR_NAME …`) — 공유 기계의 git 이름이 비어 있거나 남의 것이어도, 셸이 물려받은 `GIT_AUTHOR_*` · `GIT_COMMITTER_*` 가 있어도 막히거나 잘못 붙지 않게 (ibb 회수와 같은 꼴) · 본문에 공동 작성 줄 둘 (li2s kgy 블록과 같은 꼴).
 - **계정 이름이 기계 별명과 같아서** 기록 어디에든 그 낱말이 남으면 ③ 이 멈춰요 — 실행기는 기계 · 계정 이름을 안 써요 (`node.txt` 첫 줄은 *"공유 RTX 3090 한 장"*). 멈추면 화면 (종류 · 파일 이름만) 을 보내 주세요.
-- push 만 실패했으면 (인증 · 그새 원격이 움직임) 이 한 줄만 다시:
-  `W=$HOME/work/wt_gbth; git -C "$W" fetch -q origin claude/evac-2026-12-16 && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" -c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost rebase -q FETCH_HEAD && [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce')" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] && git -C "$W" push origin HEAD:refs/heads/claude/evac-2026-12-16`
+- **push 만 실패했으면** (인증 · 그새 원격이 움직임) **같은 블록을 처음부터 다시** 붙여요 (GM P2-a — 옛 '한 줄만 다시' 는 없앴어요: 재시도 앞에 다른 커밋이 붙어도 그대로 올렸어요).
+  다시 붙이면 사본 · 검사 · 가림 · 커밋 · 대조를 새로 하고 origin 끝 위에 커밋 하나만 올려요 (worktree 에 남은 옛 커밋 · 다른 커밋은 안 올라가요). push 가 실은 됐는데 화면이 실패로 보였으면 ② 가 *"… 가 이미 있다 — 덮지 않는다"* 로 멈춰요 (두 번 안 올라가요).
 
 ```bash
 set +H
 # 검사용 · run 아님 (θ V1 kgy 런이 끝난 뒤 — 봉인 · 실행 기록을 저장소로 · 홈 경로 가림 · claude/evac-2026-12-16 커밋 · push)
-B=claude/evac-2026-12-16; W=$HOME/work/wt_gbth; GI=(-c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost)
+B=claude/evac-2026-12-16; W=$HOME/work/wt_gbth; GI=(-c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost); VR=refs/gbthv1/verified-$(date +%s)-$$
 # ⟪핀 · 회수⟫ theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다
 PIN_IN='adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4  manifest.json
 f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873  SHA256SUMS
@@ -210,12 +225,13 @@ a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2  12_d05p00.in
 aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
-DRV_SHA=7f41224640d61210b42386f1eb996c398637207ee85476baa444f766ef8ae5fa
-RUN_SHA=5d9118a4e0a85b2cb8301ff66f5e1fd50b4e442dc02cfbd7d2dcd2dc7514a06e
+DRV_SHA=09934787b35f50b73fcdca97db81cd2e7f0b788e8622d206e61303655a5d04f4
+RUN_SHA=7a13ec5531b3e68a9b7aa4df1376764d4248169cb422d41aeb8e7a4c7177e34a
+CODE_SHA=3f3c0051aad5e3e85ab9a37fd9344ca19937997d42a17fe3bc6bd6d4dcbd5812
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a
 # ⟪핀 끝⟫
-RX='# θV1-가림 (회수 블록 · GL R3) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 (0 없음 · 1 남음 · 2 오류)
-import os, re, sys
+RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 (0 없음 · 1 남음 · 2 오류)
+import ipaddress, os, re, sys
 def hops(p):
     out = []
     p = os.path.normpath(p)
@@ -233,6 +249,18 @@ def hops(p):
 def rd(f):
     with open(f, "rb") as fh:
         return fh.read().decode("utf-8", "surrogateescape")
+def addr(w):
+    try:
+        return ipaddress.ip_address(w)
+    except ValueError:
+        return None
+CAND = re.compile(r"(?<![0-9A-Za-z_:.])[0-9A-Fa-f:.]*[:.][0-9A-Fa-f:.]*(?![0-9A-Za-z_:.])")
+def ips_in(t):
+    out = set()
+    for m in CAND.finditer(t):
+        w = m.group(0)
+        out.update(a for a in map(addr, {w, w.strip("."), w.strip(":"), w.strip(".:")}) if a is not None)
+    return out
 def main(mode, home, hp, gh, names, hosts, ips, path, dst=None):
     al = set()
     for x in (home, hp, gh):
@@ -240,8 +268,9 @@ def main(mode, home, hp, gh, names, hosts, ips, path, dst=None):
             print("⛔ 홈 경로를 못 읽었다 (HOME · pwd -P · getent passwd)"); return 2
         al.update(hops(x))
     al = sorted(al, key=len, reverse=True)
-    if not names.split() or not hosts.split():
-        print("⛔ 계정 · 호스트 이름을 못 읽었다"); return 2
+    mine = [addr(w) for w in ips.split()]
+    if not names.split() or not hosts.split() or not mine or None in mine:
+        print("⛔ 계정 · 호스트 이름 · 주소를 못 읽었다 (주소는 ipaddress 로 읽혀야)"); return 2
     if mode == "red":
         rx = re.compile("|".join("(?<![A-Za-z0-9._/-])" + re.escape(a) + "(?![A-Za-z0-9._-])" for a in al))
         for f in sorted(os.listdir(path)):
@@ -253,16 +282,18 @@ def main(mode, home, hp, gh, names, hosts, ips, path, dst=None):
     wd = lambda w: re.compile("(?<![A-Za-z0-9])" + re.escape(w) + "(?![A-Za-z0-9])", re.I)
     nm = [wd(w) for w in set(names.split())]
     hs = [wd(w) for w in set(hosts.split())]
-    ip = [re.compile("(?<![0-9A-Fa-f:.])" + re.escape(w) + "(?![0-9A-Fa-f:])") for w in set(ips.split())]
+    lit = set(ips.split()) | {str(a) for a in mine} | {a.exploded for a in mine}
+    ip = [re.compile("(?<![0-9A-Fa-f:.])" + re.escape(w) + "(?![0-9A-Fa-f:])", re.I) for w in lit]
     v4 = re.compile(r"(?<![0-9])(?<![0-9]\.)(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])(?![0-9])(?!\.[0-9])")
+    ok_name = re.compile(r"(?<![A-Za-z0-9_.-])run_gb_theta_uma_kgy\.sh(?![A-Za-z0-9_.-])")
     fs = [path] if os.path.isfile(path) else [os.path.join(path, f) for f in sorted(os.listdir(path))]
     hit = {}
     for f in fs:
         b = os.path.basename(f)
         for s in (rd(f), b):
-            t = s.replace("run_gb_theta_uma_kgy.sh", " ")
+            t = ok_name.sub(" ", s)
             for k, bad in (("홈 경로", any(a in s for a in al)), ("계정 이름", any(r.search(t) for r in nm)),
-                           ("호스트 이름", any(r.search(t) for r in hs)), ("IP 주소", any(r.search(t) for r in ip) or v4.search(t))):
+                           ("호스트 이름", any(r.search(t) for r in hs)), ("IP 주소", any(r.search(t) for r in ip) or v4.search(t) or ips_in(t))):
                 if bad:
                     hit.setdefault(k, set()).add(b)
     for k in ("홈 경로", "계정 이름", "호스트 이름", "IP 주소"):
@@ -273,19 +304,44 @@ try:
     sys.exit(main(*sys.argv[1:]))
 except Exception as e:
     print("⛔ 가림 · 누출 검사 오류 (%s)" % type(e).__name__); sys.exit(2)'
+SJ='# θV1-봉인 칸 (회수 블록 · GM P2-c) — <봉인> <드라이버 sha256> <체크포인트 sha256> : 같은 키 두 번 없음 · 최상위 driver_sha256 · calc 의 checkpoint_sha256 · checkpoint (sha256 · source loaded_calc) · loaded_checkpoint_sha256 (0 같음 · 1 다름 · 2 오류 — annotation 같은 사본 칸은 안 본다)
+import json, re, sys
+def nodup(pairs):
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise ValueError("같은 키 두 번")
+        d[k] = v
+    return d
+try:
+    s, drv, ck = sys.argv[1:4]
+    if not all(re.fullmatch("[0-9a-f]{64}", x) for x in (drv, ck)):
+        raise ValueError("핀 꼴")
+    with open(s, encoding="utf-8") as fh:
+        d = json.load(fh, object_pairs_hook=nodup)
+except Exception as e:
+    print("⛔ 봉인 JSON 을 못 읽었다 (%s — 같은 키 두 번 · 깨진 JSON · 핀 꼴)" % type(e).__name__); sys.exit(2)
+c = d.get("calc") if isinstance(d, dict) else None
+k = c.get("checkpoint") if isinstance(c, dict) else None
+bad = [n for n, ok in (("최상위 driver_sha256", isinstance(d, dict) and d.get("driver_sha256") == drv),
+                       ("calc.checkpoint_sha256", isinstance(c, dict) and c.get("checkpoint_sha256") == ck),
+                       ("calc.checkpoint", isinstance(k, dict) and k.get("sha256") == ck and k.get("source") == "loaded_calc"),
+                       ("calc.loaded_checkpoint_sha256", isinstance(c, dict) and c.get("loaded_checkpoint_sha256") == ck)) if not ok]
+if bad:
+    print("⛔ 봉인 칸이 핀 · 원장과 다르다 (%s)" % " · ".join(bad)); sys.exit(1)'
 { ( TD=$(mktemp -d) && readonly TD && trap 'rm -rf -- "$TD"' EXIT && mkdir "$TD/raw" "$TD/raw/seal" "$TD/raw/log" "$TD/out" \
- && echo "== ① V1 런 끝 확인 — 봉인된 gbthv1 폴더 하나 · tmux · 실행기 없음 · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · RC=0 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 체크포인트 = 핀 · 봉인 안 경로" \
+ && echo "== ① V1 런 끝 확인 — 봉인된 gbthv1 폴더 하나 · tmux · 실행기 없음 · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · RC=0 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 코드 사본 = 핀 · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로" \
  && { ls -d "$HOME"/work/runs/gbthv1_*/out/v1_uma_energies.json 2>/dev/null | grep -c . | grep -qx 1 || { echo "⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)"; false; }; } \
  && JD=$(dirname "$(dirname "$(ls -d "$HOME"/work/runs/gbthv1_*/out/v1_uma_energies.json)")") && ID=${JD##*/gbthv1_} \
  && { [[ "$ID" =~ ^[0-9]{8}_[0-9]{6}$ ]] || { echo "⛔ 런 ID 를 못 읽었다"; false; }; } && echo "  런 $ID · ~/work/runs/gbthv1_$ID" \
  && { ! tmux has-session -t =gbthv1 2>/dev/null || { echo "⛔ tmux gbthv1 이 아직 있다 — 끝난 뒤 다시"; false; }; } \
  && { P=$(head -1 "$JD/run.pid" 2>/dev/null); A=$(tr '\0' '\n' 2>/dev/null < "/proc/${P:-0}/cmdline"); ! { [ -n "$P" ] && kill -0 "$P" 2>/dev/null && grep -qx -- --run <<< "$A" && grep -qxF "$ID" <<< "$A"; } || { echo "⛔ 실행기 (PID $P) 가 아직 돈다 — 끝난 뒤 다시"; false; }; } \
  && { [ ! -e "$JD/STOPPED.txt" ] || { echo "⛔ STOPPED.txt 가 있다 — 회수하지 않는다 (감시 화면을 보내 주세요)"; false; }; } \
- && for f in out/v1_uma_energies.json out/v1_uma_energies.json.sha256 done.txt node.txt gates.txt chain.log run.log preflight.log out/progress.txt gpumem.csv gpu_ours.csv out/progress.json; do
+ && for f in out/v1_uma_energies.json out/v1_uma_energies.json.sha256 done.txt node.txt gates.txt chain.log run.log preflight.log out/progress.txt gpumem.csv gpu_ours.csv gpu_util.csv out/progress.json; do
       case $f in out/v1_uma_energies.json*) d=seal;; *) d=log;; esac
       if [ -L "$JD/$f" ]; then echo "⛔ 기록이 링크다: $f — 회수하지 않는다"; exit 1
       elif [ -f "$JD/$f" ]; then cp -- "$JD/$f" "$TD/raw/$d/${f#out/}" || exit 1
-      else case $f in gpumem.csv|gpu_ours.csv|out/progress.json) ;; *) echo "⛔ 파일 없음: $f"; exit 1;; esac; fi
+      else case $f in gpumem.csv|gpu_ours.csv|gpu_util.csv|out/progress.json) ;; *) echo "⛔ 파일 없음: $f"; exit 1;; esac; fi
     done \
  && echo "  사본 $(find "$TD/raw" -type f | wc -l) 파일 — 이 뒤 검사 · 가림 · 커밋은 이 사본만" \
  && { grep -q '^RC=0 ' "$TD/raw/log/done.txt" || { echo "⛔ done.txt 가 RC=0 이 아니다"; false; }; } \
@@ -293,18 +349,23 @@ except Exception as e:
  && { [ "$(cat "$TD/raw/seal/v1_uma_energies.json.sha256")" = "$S1  v1_uma_energies.json" ] || { echo "⛔ 봉인 sha256 ≠ 옆 .sha256"; false; }; } \
  && { grep -qx "sealed_sha256=$S1" "$TD/raw/log/progress.txt" && grep -qx 'verdict=봉인 끝' "$TD/raw/log/progress.txt" || { echo "⛔ progress.txt 가 이 봉인을 가리키지 않는다"; false; }; } \
  && { ( cd "$JD/in" && printf '%s\n' "$PIN_IN" | sha256sum -c --quiet - ) || { echo "⛔ 런의 입력 사본 ≠ 핀"; false; }; } \
- && { grep -qF " · 드라이버 sha256 $DRV_SHA" "$TD/raw/log/node.txt" && grep -qx "실행기 sha256 $RUN_SHA" "$TD/raw/log/node.txt" && grep -q '^MODE=v1-run ' "$TD/raw/log/node.txt" && grep -qF "\"driver_sha256\": \"$DRV_SHA\"" "$TD/raw/seal/v1_uma_energies.json" || { echo "⛔ node.txt · 봉인의 드라이버 · 실행기 sha256 (또는 MODE) 이 핀과 다르다"; false; }; } \
- && { grep -qF "\"checkpoint_sha256\": \"$CK\"" "$TD/raw/seal/v1_uma_energies.json" || { echo "⛔ 봉인의 체크포인트 sha256 ≠ 원장 ${CK:0:16}… — 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
- && HP=$(cd "$HOME" && pwd -P) && GH=$(getent passwd "$(id -un)" | cut -d: -f6) && HN=$(hostname 2>/dev/null || uname -n) && HS=$(hostname -s 2>/dev/null || true) && IPS=$(hostname -I 2>/dev/null || true) \
- && PV=("$HOME" "$HP" "$GH" "$USER $(id -un)" "$HN $HS" "$IPS") \
+ && { grep -qF " · 드라이버 sha256 $DRV_SHA" "$TD/raw/log/node.txt" && grep -qx "실행기 sha256 $RUN_SHA" "$TD/raw/log/node.txt" && grep -qx "코드 사본 sha256 목록 $CODE_SHA (블록 핀 · 시작 직전 다시 대조)" "$TD/raw/log/node.txt" && grep -q '^MODE=v1-run ' "$TD/raw/log/node.txt" || { echo "⛔ node.txt 의 드라이버 · 실행기 · 코드 사본 sha256 (또는 MODE) 이 핀과 다르다"; false; }; } \
+ && { python3 -I -c "$SJ" "$TD/raw/seal/v1_uma_energies.json" "$DRV_SHA" "$CK" || { [ $? = 1 ] && echo "⛔ 봉인의 최상위 드라이버 · calc 체크포인트 칸 ≠ 핀 · 원장 ${CK:0:16}… — 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
+ && { AC=$(id -un 2>/dev/null) && [ -n "$AC" ] || { echo "⛔ 계정 이름 조회 (id -un) 실패 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
+ && { HN=$(hostname 2>/dev/null || uname -n 2>/dev/null) && [ -n "$HN" ] || { echo "⛔ 호스트 이름 조회 (hostname · uname -n) 실패 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
+ && { HS=$(hostname -s 2>/dev/null) && [ -n "$HS" ] || { echo "⛔ 짧은 호스트 이름 조회 (hostname -s) 실패 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
+ && { IPS=$(hostname -I 2>/dev/null) && [ -n "${IPS//[[:space:]]/}" ] || { echo "⛔ 주소 조회 (hostname -I) 실패 또는 빈 결과 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
+ && HP=$(cd "$HOME" && pwd -P) && GH=$(getent passwd "$AC" | cut -d: -f6) \
+ && PV=("$HOME" "$HP" "$GH" "$USER $AC" "$HN $HS ${HN%%.*}" "$IPS") \
  && { python3 -I -c "$RX" scan "${PV[@]}" "$TD/raw/seal/v1_uma_energies.json" || { [ $? = 1 ] && echo "⛔ 봉인 안에 홈 경로 · 계정 · 호스트 · IP 가 있다 — 봉인은 고치지 않는다 (sha256 이 바뀐다) · 커밋 안 함 · 이 화면을 보내 주세요"; false; }; } \
- && echo "  ✓ 봉인 sha256 ${S1:0:16}… · RC=0 · 입력 · 드라이버 · 실행기 · 체크포인트 = 핀 · 봉인 안 홈 경로 · 계정 · 호스트 · IP 없음" \
- && echo "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · $B 끝으로 · 목적 폴더 없음" \
- && DST=db/raw/dem_req03_gb_theta_v1_kgy_$ID \
+ && echo "  ✓ 봉인 sha256 ${S1:0:16}… · RC=0 · 입력 · 드라이버 · 실행기 · 코드 사본 · 체크포인트 = 핀 · 봉인 칸 · 이름 조회 · 봉인 안 홈 경로 · 계정 · 호스트 · IP 없음" \
+ && echo "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · $B 끝으로 (이 세션 전용 ref · 받은 SHA 로만) · 목적 폴더 없음" \
+ && DST=db/raw/dem_req03_gb_theta_v1_kgy_$ID && FR=refs/gbthv1/fetch-col-$(date +%s)-$$ \
  && { { TW=$(git -C "$W" rev-parse --show-toplevel 2>/dev/null) && [ "$TW" = "$(cd "$W" && pwd -P)" ] && ST=$(git -C "$W" status --porcelain 2>/dev/null) && [ -z "$ST" ]; } || { echo "⛔ ~/work/wt_gbth 가 없거나 (git worktree 아님) 커밋 안 된 변경이 있다"; false; }; } \
- && git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD \
+ && { git -C "$W" fetch -q origin "+refs/heads/$B:$FR" && C0=$(git -C "$W" rev-parse -q --verify "$FR^{commit}") && git -C "$W" update-ref -d "$FR" || { echo "⛔ origin $B 를 못 받았다 (이 세션 전용 ref)"; false; }; } \
+ && git -C "$W" checkout -q --detach "$C0" \
  && { [ ! -e "$W/$DST" ] || { echo "⛔ $DST 가 이미 있다 — 덮지 않는다"; false; }; } \
- && echo "== ③ 가림 — 봉인 · 옆 .sha256 은 바이트 그대로 (사본 = S1) · 실행 기록은 홈 별칭 (HOME · pwd -P · 링크 단계 · getent 홈) 을 ~ 로 · 누출 검사 (홈 경로 · 계정 · 호스트 · IP) · RAW_SHA256SUMS" \
+ && echo "== ③ 가림 — 봉인 · 옆 .sha256 은 바이트 그대로 (사본 = S1) · 실행 기록은 홈 별칭 (HOME · pwd -P · 링크 단계 · getent 홈) 을 ~ 로 · 누출 검사 (홈 경로 · 계정 · 호스트 · IP — IPv4 · IPv6 · 확장형 · 대소문자) · RAW_SHA256SUMS" \
  && cp -- "$TD/raw/seal/v1_uma_energies.json" "$TD/raw/seal/v1_uma_energies.json.sha256" "$TD/out/" \
  && { [ "$(sha256sum < "$TD/out/v1_uma_energies.json" | cut -c1-64)" = "$S1" ] && [ "$(cat "$TD/out/v1_uma_energies.json.sha256")" = "$S1  v1_uma_energies.json" ] || { echo "⛔ 봉인 사본 sha256 ≠ S1"; false; }; } \
  && python3 -I -c "$RX" red "${PV[@]}" "$TD/raw/log" "$TD/out" \
@@ -312,43 +373,107 @@ except Exception as e:
  && { python3 -I -c "$RX" scan "${PV[@]}" "$TD/out" || { [ $? = 1 ] && echo "⛔ 가린 뒤에도 남았다 — 커밋 안 함 (이 화면을 보내 주세요)"; false; }; } \
  && ( cd "$TD/out" && find . -maxdepth 1 -type f ! -name RAW_SHA256SUMS -printf '%f\n' | LC_ALL=C sort | xargs sha256sum > RAW_SHA256SUMS && sha256sum -c --quiet RAW_SHA256SUMS ) \
  && echo "  ✓ $(ls "$TD/out" | wc -l) 파일 · 가림 · 누출 0 · RAW_SHA256SUMS" \
- && echo "== ④ 커밋 ($B) — 올린 목록 = 사본 · 올린 봉인 · progress = S1 · 커밋 바이트 = 사본 · 이름 gbthv1 — 그 뒤 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
+ && echo "== ④ 커밋 ($B) — 올린 목록 = 사본 · 올린 봉인 · progress = S1 · 커밋 대조 (부모 = 받은 판 · 커밋 하나 · 목록 · 바이트 = 사본 · 이름 gbthv1 · 메시지 전체)" \
  && mkdir -p "$W/$DST" && cp -- "$TD"/out/* "$W/$DST/" \
  && git -C "$W" add -f -- "$DST" \
  && L=$(ls "$TD/out" | LC_ALL=C sort | sed "s|^|$DST/|") \
  && { [ "$(git -C "$W" diff --cached --name-only | LC_ALL=C sort)" = "$L" ] || { echo "⛔ 올린 목록 ≠ 사본 목록 (gitignore 등) — 커밋 안 함"; false; }; } \
  && { [ "$(git -C "$W" cat-file blob ":$DST/v1_uma_energies.json" | sha256sum | cut -c1-64)" = "$S1" ] && git -C "$W" cat-file blob ":$DST/progress.txt" | grep -qx "sealed_sha256=$S1" || { echo "⛔ 올린 봉인 · progress 가 S1 이 아니다 — 커밋 안 함"; false; }; } \
- && M1="DEM 03 theta V1 (kgy RTX 3090): UMA single-point seal and run records (run $ID, home path redacted)" \
- && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" "${GI[@]}" commit -q -m "$M1" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs" \
- && { [ "$(git -C "$W" diff-tree --no-commit-id --name-only -r HEAD | LC_ALL=C sort)" = "$L" ] && ( for f in "$TD"/out/*; do [ "$(git -C "$W" rev-parse "HEAD:$DST/${f##*/}")" = "$(git -C "$W" hash-object --no-filters -- "$f")" ] || exit 1; done ) || { echo "⛔ 커밋의 파일 · 바이트가 사본과 다르다 — push 안 함 (커밋은 worktree 에 남음 · 이 화면을 보내 주세요)"; false; }; } \
- && { [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce')" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] && [ "$(git -C "$W" log -1 --format=%B | head -1)" = "$M1" ] && [ "$(git -C "$W" log -1 --format=%B | grep -c .)" = 3 ] || { echo "⛔ 커밋 이름 · 메시지가 gbthv1 · 정한 글이 아니다 — push 안 함 (커밋은 worktree 에 남음 · 이 화면을 보내 주세요)"; false; }; } \
- && git --no-pager -C "$W" log -1 --stat --oneline
-) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함)"; false; }; } && git -C "$W" fetch -q origin "$B" && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" "${GI[@]}" rebase -q FETCH_HEAD && { [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce')" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] || { echo "⛔ rebase 뒤 커밋 이름이 gbthv1 이 아니다 — push 안 함"; false; }; } && git -C "$W" push origin HEAD:refs/heads/$B
+ && M1="DEM 03 theta V1 (kgy RTX 3090): UMA single-point seal and run records (run $ID, home path redacted)" && M2="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && M3="Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs" \
+ && MSG=$(printf '%s\n\n%s\n\n%s' "$M1" "$M2" "$M3") \
+ && vc() { [ "$(git -C "$W" rev-list --parents -n 1 "$1" | wc -w)" = 2 ] && [ "$(git -C "$W" rev-parse -q --verify "$1^")" = "$2" ] && [ "$(git -C "$W" rev-list --count "$2..$1")" = 1 ] || { echo "⛔ ${3}커밋이 받은 판 바로 위 커밋 하나가 아니다 — push 안 함 (이 화면을 보내 주세요)"; return 1; }
+      [ "$(git -C "$W" diff-tree --no-commit-id --name-only -r "$1" | LC_ALL=C sort)" = "$L" ] && [ "$(git -C "$W" ls-tree -r --name-only "$1" -- "$DST" | LC_ALL=C sort)" = "$L" ] && ( for f in "$TD"/out/*; do [ "$(git -C "$W" rev-parse "$1:$DST/${f##*/}")" = "$(git -C "$W" hash-object --no-filters -- "$f")" ] || exit 1; done ) || { echo "⛔ ${3}커밋의 파일 · 바이트가 사본과 다르다 — push 안 함 (커밋은 worktree 에 남음 · 이 화면을 보내 주세요)"; return 1; }
+      [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce' "$1")" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] && [ "$(git -C "$W" log -1 --format=%B "$1")" = "$MSG" ] || { echo "⛔ ${3}커밋 이름 · 메시지가 gbthv1 · 정한 글이 아니다 — push 안 함 (커밋은 worktree 에 남음 · 이 화면을 보내 주세요)"; return 1; }; } \
+ && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" "${GI[@]}" commit -q -m "$M1" -m "$M2" -m "$M3" \
+ && V=$(git -C "$W" rev-parse -q --verify HEAD) && vc "$V" "$C0" "" \
+ && echo "== ⑤ 올리기 준비 — 다시 받기 (이 세션 전용 ref) · 그새 앞섰으면 그 위로 (rebase · 이름 gbthv1 · 목적 폴더가 거기 없을 때만) · 올릴 커밋 다시 대조 (부모 = 받은 판 · 커밋 하나 · 목적 폴더 = 사본 · 바이트 · 이름 · 메시지 전체) → 그 SHA 만 push" \
+ && { git -C "$W" fetch -q origin "+refs/heads/$B:$FR" && U=$(git -C "$W" rev-parse -q --verify "$FR^{commit}") && git -C "$W" update-ref -d "$FR" || { echo "⛔ origin $B 를 못 받았다 (이 세션 전용 ref)"; false; }; } \
+ && { [ "$U" = "$C0" ] || { { ! git -C "$W" cat-file -e "$U:$DST" 2>/dev/null || { echo "⛔ 그새 origin 에 $DST 가 생겼다 — 덮지 않는다 (push 안 함 · 이 화면을 보내 주세요)"; false; }; } && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" "${GI[@]}" rebase -q "$U"; }; } \
+ && N=$(git -C "$W" rev-parse -q --verify HEAD) && vc "$N" "$U" "rebase 뒤 " \
+ && git --no-pager -C "$W" log -1 --stat --oneline "$N" \
+ && git -C "$W" update-ref "$VR" "$N" ""
+) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함)"; false; }; } && P=$(git -C "$W" rev-parse -q --verify "$VR^{commit}") && git -C "$W" update-ref -d "$VR" "$P" && git -C "$W" push origin "$P:refs/heads/$B"
 ```
 
 ## 5. 판정 블록 (클라우드 · 메인 세션 · 사용자 붙여넣기 아님)
 
 순서 (카드 §9 ③ · ibb 블록과 같아요):
 
-1. 메인 세션이 회수 커밋을 받아요 (`git pull`).
+1. 메인 세션이 회수 커밋을 **가지를 적어** 받아요 — 가지 `claude/evac-2026-12-16` 위에서 `git pull --ff-only origin claude/evac-2026-12-16` (GM P2-b — 가지 없는 `git pull` 은 그 셸의 upstream 설정을 따라가요).
 2. 봉인 sha256 (`db/raw/dem_req03_gb_theta_v1_kgy_<ID>/v1_uma_energies.json.sha256` 첫 칸) 을 `kb/open_items.md` 와 카드에 **먼저** 적고 커밋해요. 이 문서를 쓴 에이전트는 두 파일을 고칠 수 없어서 (지시 범위) 메인 세션 몫이에요.
-3. 아래 블록을 저장소 뿌리에서 돌려요 — 앞에 `ID=<런 ID>; SHA=<적은 64 자>;`. ① 이 봉인의 체크포인트 sha256 을 원장과 다시 맞대고, ② 가 HEAD 의 open_items · 카드에서 그 sha256 을 못 찾으면 판정하지 않아요.
+3. 아래 블록을 저장소 뿌리 (가지 `claude/evac-2026-12-16` 위) 에서 돌려요 — 앞에 `ID=<런 ID>; SHA=<적은 64 자>;`.
+   ① 이 **회수 커밋** (그 봉인 파일을 더한 커밋 꼭 하나 · 이름 gbthv1 · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 이 세션 전용 ref 로 받은 origin 가지의 조상인지 ·
+   HEAD 의 회수 폴더 = 그 커밋의 폴더 (뒤 커밋이 안 바꿈) · **작업 트리의 회수 폴더 파일 = 그 커밋의 blob** (목록 · 바이트 — 커밋 안 된 · 바꾼 · 더한 파일이면 멈춤) 인지 보고 (GM P2-b),
+   봉인 칸 (같은 키 두 번 없음 · 최상위 `driver_sha256` = `node.txt` 의 드라이버 · `calc` 의 체크포인트 칸 셋 = 원장 기준_체크포인트 — `annotation` 같은 사본 칸은 안 봐요 · GM P2-c) 을 다시 맞대요.
+   ② 가 HEAD 의 open_items · 카드에서 그 sha256 을 못 찾으면 판정하지 않아요.
 4. 판정 한 줄 (통과 / 못 넘음) 을 open_items · 카드에 적어요. 못 넘음이면 카드 §6 (θ 길 닫기) · 값 (|Δ| · RMSE) 은 게이트 표 JSON 에만 둬요.
 
-**클라우드에서 돌아요.** `v1-judge` 는 numpy · ase 만 써요 — torch · fairchem · GPU 가 필요 없고, 체크포인트 파일도 열지 않고 봉인에 적힌 sha256 · 결박 기록만 대조해요.
-기준 파일은 저장소에 있어요 — 1 단계 정본 `db/raw/dem_req03_gb_sep_010_398866` · DFT 결과 기록 `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` · 점 CSV.
+**클라우드에서 돌아요.** `v1-judge` 는 numpy · ase 만 써요 — torch · fairchem · GPU 가 필요 없고, 체크포인트 파일도 열지 않고 봉인에 적힌 sha256 · 결박 기록만 대조해요
+(GM P2-c 뒤로는 `v1-judge` 도 봉인 JSON 의 같은 키 두 번을 거부하고 calc 의 체크포인트 칸 셋을 원장과 직접 맞대요 — 블록 ① 은 그 앞에서 같은 것을 먼저 봐요).
+기준 파일은 저장소에 있어요 — 1 단계 정본 `db/raw/dem_req03_gb_sep_010_398866` · DFT 결과 기록 `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` · 점 CSV · 원장 `db/properties/uma_checkpoint_provenance_2026_09_13.json`.
 게이트 표는 `db/raw/dem_req03_gb_theta_v1_kgy_<ID>_judge_<날짜>/` (`v1_gates.json` · `v1_judge.log` · `SHA256SUMS`) 에 써요. 거부 (2) · 판정 못 함 (3) 이면 까닭을 찍고 그 폴더를 지워요.
 
 ```bash
 set +H
-# 클라우드 (메인 세션) · 사용자 붙여넣기 아님 — kgy 회수 커밋을 받고, 봉인 sha256 을 kb/open_items.md · 카드에 먼저 적어 커밋한 뒤 (카드 §9 ③) · 저장소 뿌리에서 ID · SHA 를 주고
-ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 봉인 sha256 64 자}; D=db/raw/dem_req03_gb_theta_v1_kgy_$ID; CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json; LEDGER=db/properties/uma_checkpoint_provenance_2026_09_13.json; O=${D}_judge_$(TZ=Asia/Seoul date +%Y_%m_%d)
-( echo "== ① 회수물 대조 — RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 봉인의 체크포인트 sha256 = 원장" \
+# 클라우드 (메인 세션) · 사용자 붙여넣기 아님 — kgy 회수 커밋을 가지를 적어 받고 (git pull --ff-only origin claude/evac-2026-12-16), 봉인 sha256 을 kb/open_items.md · 카드에 먼저 적어 커밋한 뒤 (카드 §9 ③) · 저장소 뿌리 (그 가지 위) 에서 ID · SHA 를 주고
+B=claude/evac-2026-12-16; ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 봉인 sha256 64 자}; D=db/raw/dem_req03_gb_theta_v1_kgy_$ID; CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json; LEDGER=db/properties/uma_checkpoint_provenance_2026_09_13.json; O=${D}_judge_$(TZ=Asia/Seoul date +%Y_%m_%d); FR=refs/gbthv1/fetch-jud-$(date +%s)-$$
+LG='# θV1-원장 (판정 블록 · GM P2-c) — 원장 기준_체크포인트.sha256 를 한 줄로 (같은 키 두 번 · 꼴 다름 · 못 읽음이면 종료 2)
+import json, re, sys
+def nodup(pairs):
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise ValueError("같은 키 두 번")
+        d[k] = v
+    return d
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        v = json.load(fh, object_pairs_hook=nodup)["기준_체크포인트"]["sha256"]
+    if not (isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v)):
+        raise ValueError("꼴")
+except Exception as e:
+    print("⛔ 원장 기준_체크포인트.sha256 을 못 읽었다 (%s)" % type(e).__name__, file=sys.stderr); sys.exit(2)
+print(v)'
+SJ='# θV1-봉인 칸 (판정 블록 · GM P2-c · 회수 블록과 같은 글) — <봉인> <드라이버 sha256> <체크포인트 sha256> : 같은 키 두 번 없음 · 최상위 driver_sha256 · calc 의 checkpoint_sha256 · checkpoint (sha256 · source loaded_calc) · loaded_checkpoint_sha256 (0 같음 · 1 다름 · 2 오류 — annotation 같은 사본 칸은 안 본다)
+import json, re, sys
+def nodup(pairs):
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise ValueError("같은 키 두 번")
+        d[k] = v
+    return d
+try:
+    s, drv, ck = sys.argv[1:4]
+    if not all(re.fullmatch("[0-9a-f]{64}", x) for x in (drv, ck)):
+        raise ValueError("핀 꼴")
+    with open(s, encoding="utf-8") as fh:
+        d = json.load(fh, object_pairs_hook=nodup)
+except Exception as e:
+    print("⛔ 봉인 JSON 을 못 읽었다 (%s — 같은 키 두 번 · 깨진 JSON · 핀 꼴)" % type(e).__name__); sys.exit(2)
+c = d.get("calc") if isinstance(d, dict) else None
+k = c.get("checkpoint") if isinstance(c, dict) else None
+bad = [n for n, ok in (("최상위 driver_sha256", isinstance(d, dict) and d.get("driver_sha256") == drv),
+                       ("calc.checkpoint_sha256", isinstance(c, dict) and c.get("checkpoint_sha256") == ck),
+                       ("calc.checkpoint", isinstance(k, dict) and k.get("sha256") == ck and k.get("source") == "loaded_calc"),
+                       ("calc.loaded_checkpoint_sha256", isinstance(c, dict) and c.get("loaded_checkpoint_sha256") == ck)) if not ok]
+if bad:
+    print("⛔ 봉인 칸이 핀 · 원장과 다르다 (%s)" % " · ".join(bad)); sys.exit(1)'
+( echo "== ① 회수 커밋 · 회수물 대조 — 가지 $B 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin $B (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = node.txt · calc 체크포인트 셋 = 원장)" \
  && { [[ "$ID" =~ ^[0-9]{8}_[0-9]{6}$ ]] && [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 SHA 가 64 자 sha256 이 아니다"; false; }; } \
+ && { [ "$(git symbolic-ref -q HEAD)" = "refs/heads/$B" ] || { echo "⛔ 가지 $B 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시"; false; }; } \
+ && { git fetch -q origin "+refs/heads/$B:$FR" && OT=$(git rev-parse -q --verify "$FR^{commit}") && git update-ref -d "$FR" || { echo "⛔ origin $B 를 못 받았다 (이 세션 전용 ref)"; false; }; } \
+ && CC=$(git log --format=%H --diff-filter=A HEAD -- "$D/v1_uma_energies.json") \
+ && { [[ "$CC" =~ ^[0-9a-f]{40}$ ]] || { echo "⛔ 회수 커밋 (봉인 파일을 더한 커밋) 이 HEAD 에 꼭 하나가 아니다 — 커밋 안 된 회수물 · 두 번 더한 봉인은 판정하지 않는다"; false; }; } \
+ && { git merge-base --is-ancestor "$CC" "$OT" || { echo "⛔ 회수 커밋이 origin $B 에 없다 (이 클론에서만 만든 커밋)"; false; }; } \
+ && { [ "$(git log -1 --format='%an|%cn' "$CC")" = "gbthv1|gbthv1" ] && [ "$(git rev-list --parents -n 1 "$CC" | wc -w)" = 2 ] && [ "$(git diff-tree --no-commit-id --name-only -r "$CC" | LC_ALL=C sort)" = "$(git ls-tree -r --name-only "$CC" -- "$D" | LC_ALL=C sort)" ] || { echo "⛔ 회수 커밋 꼴 (이름 gbthv1 · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 아니다"; false; }; } \
+ && { [ "$(git rev-parse -q --verify "HEAD:$D")" = "$(git rev-parse -q --verify "$CC:$D")" ] || { echo "⛔ HEAD 의 회수 폴더가 회수 커밋의 폴더와 다르다 (뒤 커밋이 바꿨다)"; false; }; } \
+ && { [ -d "$D" ] && [ "$(ls -A "$D" | LC_ALL=C sort)" = "$(git ls-tree --name-only "$CC" "$D/" | sed 's|.*/||' | LC_ALL=C sort)" ] && ( for f in $(git ls-tree -r --name-only "$CC" -- "$D"); do [ "$(git hash-object --no-filters -- "$f")" = "$(git rev-parse "$CC:$f")" ] || exit 1; done ) || { echo "⛔ 작업 트리의 회수 폴더가 회수 커밋 blob 과 다르다 (바뀐 · 더한 · 빠진 파일)"; false; }; } \
  && ( cd "$D" && sha256sum -c --quiet RAW_SHA256SUMS ) \
  && { [ "$(sha256sum < "$D/v1_uma_energies.json" | cut -c1-64)" = "$SHA" ] && [ "$(cat "$D/v1_uma_energies.json.sha256")" = "$SHA  v1_uma_energies.json" ] || { echo "⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다"; false; }; } \
- && CK=$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["기준_체크포인트"]["sha256"])' "$LEDGER") \
- && { [[ "$CK" =~ ^[0-9a-f]{64}$ ]] && grep -qF "\"checkpoint_sha256\": \"$CK\"" "$D/v1_uma_energies.json" || { echo "⛔ 봉인의 체크포인트 sha256 ≠ 원장 기준_체크포인트"; false; }; } \
+ && CK=$(python3 -I -c "$LG" "$LEDGER") \
+ && DV=$(sed -n 's/^commit .* · 드라이버 sha256 \([0-9a-f]\{64\}\)$/\1/p' "$D/node.txt") \
+ && { python3 -I -c "$SJ" "$D/v1_uma_energies.json" "$DV" "$CK" || { [ $? = 1 ] && echo "⛔ 봉인의 최상위 드라이버 (node.txt) · calc 체크포인트 칸 (원장 기준_체크포인트 ${CK:0:16}…) 이 다르다"; false; }; } \
  && echo "== ② 기록 먼저 (카드 §9 ③) — 이 sha256 이 HEAD 의 kb/open_items.md 와 카드에 있다 · 게이트 표 폴더 없음" \
  && { git grep -qF "$SHA" HEAD -- kb/open_items.md && git grep -qF "$SHA" HEAD -- "$CARD" || { echo "⛔ sha256 이 커밋된 open_items · 카드에 없다 — 먼저 적고 커밋한 뒤 판정한다"; false; }; } \
  && { [ ! -e "$O" ] || { echo "⛔ $O 가 이미 있다 — 덮지 않는다"; false; }; } \
@@ -364,21 +489,23 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 
 ## 6. 핀 — 생성기 한 곳에서
 
-핀 (블록의 `PIN_IN` · `PIN_CODE` · `DRV_SHA` · `RUN_SHA` · `CK` 와 아래 표) 은 손으로 안 써요. `tools/wad/theta_v1_kgy_pins.py` 가 지금 저장소 파일에서 다시 내요:
+핀 (블록의 `PIN_IN` · `PIN_CODE` · `DRV_SHA` · `RUN_SHA` · `CODE_SHA` · `CK` 와 아래 표) 은 손으로 안 써요. `tools/wad/theta_v1_kgy_pins.py` 가 지금 저장소 파일에서 다시 내요:
 
 - `python3 tools/wad/theta_v1_kgy_pins.py --check` — 0 신선 · 1 낡음 · 2 거부. `--write` — 세 자리 (`# ⟪핀 · 제출⟫` · `# ⟪핀 · 회수⟫` · 핀표) 를 다시 써요. `--selftest` — 음성 포함.
-- 다시 내기 전에 맞대는 것 (어긋나면 안 써요): 드라이버 `STAGE1_MANIFEST_SHA256` · `STAGE1_SUMS_SHA256` = 지금 입력 · SHA256SUMS 줄 = `.in` 17 · 실행기 `CK` · `CK_BYTES` = 원장 · 실행기 판 다섯 = 결정 ⑤ 문장 · 그 결정 active.
+- 다시 내기 전에 맞대는 것 (어긋나면 안 써요): 드라이버 `STAGE1_MANIFEST_SHA256` · `STAGE1_SUMS_SHA256` = 지금 입력 · SHA256SUMS 줄 = `.in` 17 · 실행기 `CK` · `CK_BYTES` = 원장 · 실행기 판 다섯 = 결정 ⑤ 문장 · 그 결정 active ·
+  실행기 `CODE_FILES` (코드 사본에 복사 · 대조할 여섯 · 차례) = 아래 코드 핀 목록 (GM P2-d — 다르면 블록 PC 와 실행기 대조가 갈라져요).
+- `CODE_SHA` = 제출 `PIN_CODE` 여섯 줄 (줄마다 줄 끝) 의 sha256 = 블록 ⑤ 가 실행기에 넘기는 PC = 실행기가 `node.txt` 에 적는 *'코드 사본 sha256 목록'* — 회수 ① 이 대조해요.
 - 코드 핀 = 실행기 + 드라이버 + 드라이버가 **모듈 머리에서** 가져오는 tools/wad 모듈의 닫힘 (AST). 함수 안 가져오기는 이름만 표에 적어요 (V1 길에서 안 불려요 — 사람이 본 것).
 - **결박 고침 (relax_uma_d3.py) 이 들어오면** `--write` 로 다시 내고 문서와 같이 커밋해요 — 그 줄이 *'새 핀 (GK 뒤 바뀜 · GK …)'* 으로 바뀌어요. 안 다시 내면 블록 ③ 이 멈춰요 (안전한 쪽).
 
 <!-- 핀표 시작 (theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다) -->
 | 핀 | sha256 (앞 16) | 분류 |
 |---|---|---|
-| `tools/wad/run_gb_theta_uma_kgy.sh` | `5d9118a4e0a85b2c…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
-| `tools/wad/gb_theta_uma.py` | `7f41224640d61210…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
+| `tools/wad/run_gb_theta_uma_kgy.sh` | `7a13ec5531b3e68a…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
+| `tools/wad/gb_theta_uma.py` | `09934787b35f50b7…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
 | `tools/wad/gb_rigid_separation.py` | `5ca9116871a2d124…` | GK 목록 밖 (지금 저장소 값) |
-| `tools/wad/relax_uma_d3.py` | `cad9235689432372…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
+| `tools/wad/relax_uma_d3.py` | `93e14c8bd9a4d5c4…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
 | `tools/wad/se_sym_slab.py` | `bff4e0d423950593…` | GK 목록 밖 (지금 저장소 값) |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/manifest.json` | `adbcd1dd95dcb63e…` | 드라이버 상수 STAGE1_MANIFEST_SHA256 = 지금 |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/SHA256SUMS` | `f67ae6e23c71dd9f…` | GK 그대로 · 드라이버 상수 STAGE1_SUMS_SHA256 = 지금 |
@@ -393,16 +520,16 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 시험이 블록 글을 이 문서 §2 · §4 · §5 의 첫 `bash` 울타리에서 그대로 읽어요 (고치지 않아요). `bash tools/wad/test_theta_v1_kgy_block.sh` · `--mutate` (`MUT_ONLY="block runner gen"` 으로 나눠 돌려요).
 다른 θ V1 시험 (실행기 `--selftest` 등) 과 동시에 돌리지 않아요 — 사본 검사가 기계의 프로세스 표를 같이 봐요.
 
-| 묶음 | 결과 (12-16 · GL 고침 판) | 무엇 |
+| 묶음 | 결과 (12-17 · GM 고침 판 · GN-B) | 무엇 |
 |---|---|---|
-| 블록 시험 | 170/170 | 구조 18 · 제출 k01–k42 · 끝-끝 e01–e04 (제출 → 가짜 tmux 안 실제 실행기 (LJ · CPU) → 감시 두 장 → 회수 → 진짜 `v1-judge` 의 거부까지) · 회수 f01–f45b · 판정 j01–j12 · 회수 가림 도구 x01 |
-| 고치기 전 빨간불 | 131/170 | 같은 시험을 고치기 전 §2 · §4 (핀만 새 값) 에 — 실패 39 = 새 음성 사례 · 구조 둘 (회수 꼴 · 제출 둘째 줄) |
-| 블록 변이 | 112/112 빨강 | 제출 26 · 회수 71 · 판정 15 — 검사를 한 자리씩 끄거나 넓혀 그 사례가 빨개지는지 |
-| 실행기 변이 | 75/75 빨강 | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` |
-| 생성기 변이 | 18/18 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류를 한 자리씩 → `--selftest` |
-| 자체 시험 | 실행기 83/83 · 생성기 31/31 · 감시 173/173 (변이 39/39 빨강) | 셋 다 음성 포함 |
-| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch 없는 python) · 266/266 (fairchem 2.21.0 CPU env) · 변이 68/68 빨강 (그중 27 은 실제 로더 사례도 빨강) · 실제 로더 사례 27/27 · `gb_theta_uma.py` 380/380 · 변이 전수 196/204 빨강 (새 m191–m204 14/14 · 초록 8 = 고치기 전부터 있던 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관) | GL R6 · R11–R14 · agy B-P3-1/2 |
-| 은퇴 ibb 시험 | 93/93 · 변이 61/61 빨강 | 아래 |
+| 블록 시험 | 219/219 | 구조 20 · 제출 k01–k46 · 끝-끝 e01–e04 (제출 → 가짜 tmux 안 실제 실행기 (LJ · CPU) → 감시 두 장 → 회수 → 진짜 `v1-judge` 의 거부까지) · 회수 f01–f65 · 판정 j01–j24 · 회수 가림 도구 x01 |
+| 고치기 전 빨간불 | 57/78 빨강 (사례 50 중 48) | 새 시험 파일을 고치기 전 저장소 (`deb60c7ea` · 문서 · 실행기 · 드라이버 · 감시 다 옛 판) 에 — 빨강 = 구조 5 · 동작으로 41 사례 · 문구만 다른 7 사례 (f10–f14 · j11 · k44b — 옛 블록 · 실행기도 멈췄고 문구만 달라요) · 초록 2 (f41f — 옛 `diff-tree` 대조가 이미 막아요 · f56 — 블록을 처음부터 다시 붙이는 길은 옛 블록도 됐어요 · 옛 위험은 '한 줄만 다시' 였고 문서에서 빼고 구조 검사가 지켜요) · 템플릿 잡만 옛 실행기 인자 (`--run <ID>`) 로 만들었어요 |
+| 블록 변이 | 166/166 빨강 (전수 164/166 → 초록 둘 (x01 · j09) 의 시험을 고친 뒤 그 둘을 겨눈 변이 16/16) | 제출 30 · 회수 105 · 판정 31 — 검사를 한 자리씩 끄거나 넓혀 그 사례가 빨개지는지 |
+| 실행기 변이 | 103/103 빨강 (하네스 고친 뒤 전수 · m91 은 글을 고쳐 혼자 다시 — r35) | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` (제한 갈래 · 코드 사본 · 봉인 칸 · timeout -k 새 변이 포함) |
+| 생성기 변이 | 21/21 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류 · CODE_FILES · CODE_SHA 를 한 자리씩 → `--selftest` |
+| 자체 시험 | 실행기 110/110 · 생성기 35/35 · 감시 182/182 (변이 43/43 빨강) | 셋 다 음성 포함 |
+| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 이번엔 문서 한 줄만 고침) · `gb_theta_uma.py` 399/399 · 변이 전수 205/213 빨강 (초록 8 = 고치기 전부터 있던 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관 · 새 m205–m213 9/9 · 옛 m188 은 고친 봉인 읽기 줄을 겨누게 글을 고쳐 다시 빨강 · 기계가 바빠 m1–m143 · m144–m204 · m205–m213 세 번에 나눠 돌림) | GM P2-c · P2-d · P3 |
+| 은퇴 ibb 시험 | `test_theta_v1_block.sh` 93/93 (핀 blob 재생 — 드라이버 · relax · gb_rigid_separation) · `test_run_gb_theta_uma_ibb.sh` 158/158 | 아래 |
 
 - 짚은 음성: 판 fairchem 2.21.1 (k15) · torch 2.8.1 (k16) · python · numpy · ase (k17–k19) · 체크포인트 sha256 (k23) · 둘 (k24) · 없음 · 크기 · 홈 밖 · 깨진 링크 (k25–k28) ·
   GPU 바쁨 (합계 k29 · 프로세스 k30 · 메모리 모름 k31 · 두 장 k32 · 실행기 검사 때 e03 · 드라이버 직전 e04) · 핀 다름 (입력 k05 · k06 · 실행기 k07 · 모듈 k08) ·
@@ -413,6 +540,18 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
   ④ 커밋: 물려받은 `GIT_AUTHOR_*` · `GIT_COMMITTER_*` + rebase f38 · 이름 · 메시지가 다시 들어옴 f38b–f38f · 전역 gitignore 의 `*.log` · `*.txt` f40 · `git add` · commit 사이에 바뀐 파일 f41–f41e ·
   덫 · 임시 폴더 (셸의 EXIT 덫 · `TD` · `TMP` 를 안 건드림) f31 · f31b · 홈이 git 저장소일 때 f21b · 가림 도구 자체 (가림 · 누출 · 오류 종료 2) x01.
 - 실행기 자체 시험의 새 음성: 결박 탐침 (거부 c37 · 줄 다름 c38 · 보조 파일 c41 · 종료 1 c46 · 홈에서 부름 c47 · 다른 검사가 막으면 안 부름 c44) · `~/work` 가 링크 c35 · nvidia-smi 가 멈춤 (한도 `SMI_T` · 고아 `sleep` 없음 r25 · r26) · 끊김 뒤 KILL (r23 · r24) · 고아 `sleep` (r22).
+- **GN-B 새 음성 (Codex GM · 사용자 결정 12-17)** — 제출: 받기 뒤 다른 세션이 `FETCH_HEAD` 를 같은 핀의 다른 후손으로 바꿈 k46 · 검사 뒤 worktree 코드가 바뀜 (Codex dispatch drift) k45 ·
+  제한 갈래 (kgy 바탕 18 · 30 · 13 % 통과 + 실행 · 감시 · 회수까지 k43 · 31 % 멈춤 k44 · 종료 1 다른 문구 k44b) ·
+  회수 ① 이름 조회 실패 (주소 f49 · 빈 주소 f49b · 짧은 이름 f50 · 계정 f51 · 호스트 · `uname -n` 둘 다 f53) · 봉인 칸 (calc 칸 셋 ≠ 원장 · 원장 값은 annotation 에만 f58 · 최상위 드라이버 f59 · 같은 키 둘 f60 ·
+  `loaded_checkpoint_sha256` f61 · `checkpoint.sha256` f62 · `source` f65 · `node.txt` 코드 사본 목록 f64) · ③ 누출 (조회한 IPv6 대문자 f46 · 확장형 f47 · 남의 IPv6 + 영역 꼬리 f48 · 실행기 이름 경계 f52) ·
+  ④⑤ 전송물 (commit-msg 훅이 마지막 서명 줄만 바꿈 f54 · 그새 origin 에 같은 목적 폴더 파일 f55 · push 실패 뒤 관계없는 커밋 둘 + 블록 다시 f56 · 받기 뒤 `FETCH_HEAD` 바뀜 f57 · push 바로 앞 HEAD 위 커밋 f63 ·
+  목적 폴더 밖 파일 f41f · 끼어든 빈 커밋 f41g) · 판정 (다른 가지 j13 · 커밋 안 된 회수물 j14 · 이 클론에만 있는 회수 커밋 j15 · 작업 트리 파일 바꿈 + RAW 맞춤 j16 · 더한 파일 j17 · 뒤 커밋이 바꿈 j18 ·
+  calc 칸 j19–j19c · 같은 키 j20 · 최상위 드라이버 j21 · 커밋 이름 j22 · 폴더 밖 파일 j23 · 원장 같은 키 j11c · 받기 뒤 `FETCH_HEAD` 바뀜 j24) · 세션 전용 ref 가 안 남음 (멈춘 사례 전부 · k01 · k02 · f01 · j01) · 가림 도구 x01 (끝 마침표 · 쌍점 붙은 IPv6 · C++ 이름 `std::1` · 조회 꼴 거부 문구).
+  실행기 자체 시험: `timeout -k` (카드 조회 c48 · 결박 c49 · 정적 c57 — nvidia-smi 일곱 곳) · 제한 갈래 (실측 바탕 18 · 20 · 13 % 를 5 초 간격으로 c50 · stderr 쪽 문구 c50b · 경계 30 통과 c50c · 31 멈춤 c51 · 합계 8,001 c52 · 다른 문구 c53 · 종료 2 c54 · 끝 빈칸 c55 · 한 줄 더 c55b ·
+  사용률 조회 실패 c56 · `[N/A]` c56b · 두 줄 c56c · 매달림 c56d · 실행 기록 r38 · 시작 직전 31 % r39) · 코드 사본 (r29–r34) · 봉인 칸 (r35–r37). 드라이버: 봉인 · 원장 같은 키 · annotation · 최상위 드라이버 · 첫 평가 전 결박 잣대 (m205–m213).
+  ⚠ 변이 시험 하네스 고침 — 실행기 selftest 가 끝에 가짜 드라이버 (30 초 잠 · 인자에 그 임시 폴더) 를 KILL 해요. 안 그러면 한도 · 신호 길을 깬 변이 (m48 · m49) 가 남긴 드라이버가 다음 selftest 의 사본 검사에 걸려
+  그 뒤 변이가 전부 c01 에서 빨개져요 (GN-B 첫 실행기 변이에서 m50 뒤 52 개가 그랬어요 — 거짓 빨강 · 고친 뒤 전수를 다시 돌린 값이 위 표예요). 판정 x01 ([홈 /]) · j09 (RAW_SHA256SUMS) 는 새 검사가 앞에서 막아 변이가 초록이 돼서,
+  x01 은 주소를 읽히게 주고 거부 문구까지 보게 · j09 는 '회수 커밋 안에서 RAW 와 다른 파일' 꼴로 바꿨어요.
 - 가짜 tmux 는 명령을 서버 환경 (다른 HOME · 짧은 PATH) 에서 돌려요 — 블록이 tmux 명령에 `HOME` · `PATH` 를 안 박으면 빨개져요 (변이 둘).
 - 시험의 `PATH` (GL R20 · agy C-P2-3) — 블록 · 클라우드 · 감시를 부를 때 시험을 돌린 python 의 폴더를 `PATH` 에 넣어요 (venv 의 python3 가 떨어지지 않게). 구조 사례가 세 길에서 `command -v python3` 를 봐요 —
   고치기 전 꼴은 venv 를 앞에 둔 `PATH` 에서 빨개졌어요 (`/usr/local/bin/python3` ≠ venv) · 은퇴 ibb 시험도 같은 고침 · 같은 사례.
@@ -427,18 +566,28 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 
 - 진짜 kgy — tmux 서버가 이미 떠 있을 때 넘긴 `HOME` · `PATH` 로 실행기가 도는지 (시험은 서버 환경이 다른 가짜 tmux) · 진짜 UMA · GPU · 체크포인트 로드 · 걸리는 시간 (시험은 LJ · CPU) · 진짜 nvidia-smi 의 계산 프로세스 메모리 칸이 `[N/A]` 로 나오는지 (나오면 문턱이 멈춰요 — 안전한 쪽).
 - 제출 ④ 의 CPU 결박 탐침 (실물 `make_calc_bound` 1 회) 이 kgy CPU 에서 몇 초 걸리는지 — 한도 600 초 · 시험은 가짜 python 이에요. 한도를 넘기면 멈추고 시작하지 않아요 (안전한 쪽).
-- 회수 블록이 읽는 이름 셋이 kgy 에서 다 나오는지 — `getent passwd` 의 홈 (안 나오면 ① 에서 '홈 경로를 못 읽었다' 로 멈춰요) · `hostname -s` · `hostname -I` (안 되면 비워 두고 IPv4 꼴 검사만 남아요 — 그 기계의 IPv6 는 못 잡아요).
+- 회수 블록이 읽는 이름이 kgy 에서 다 나오는지 — `getent passwd` 의 홈 · `id -un` · `hostname` (또는 `uname -n`) · `hostname -s` · `hostname -I` — 하나라도 못 읽거나 비면 ① 에서 멈춰요 (GM P1-1 · 안전한 쪽 · 옛 판은 비워 두고 지나갔어요).
+- 제한 갈래 (사용자 결정 12-17) 의 진짜 kgy 값 — 계산 프로세스 조회의 종료 1 · 그 한 줄과 카드 조회는 12-17 에 봤지만, `utilization.gpu` 는 12-17 검사용 읽기에서 우리 잡 없이 18 · 20 · 13 % 였어요 (그래서 문턱 30 % · 사용자 12-17) — 실행기 안에서 5 초 간격 표본 셋을 실제로 낸 적은 아직 없어요 (바탕이 30 % 를 넘게 튀면 ④ 가 멈춰요 · 안전한 쪽) · 시험은 가짜 nvidia-smi 예요.
+  쉬고 있는 남의 작은 계산 (합계 문턱 안 · 표본 순간 사용률 0) 은 이 갈래로 못 가려요 (§0).
 - kgy 의 git 판 · 전역 설정 — `author.name` · `committer.name` 설정 키는 git 2.22 부터예요 (옛 판이면 무시되고 `user.name=gbthv1` 로 가요 · 커밋 뒤 이름 대조가 봐요) · 전역 훅 (`core.hooksPath`) · 전역 gitignore 는 시험의 꼴 (commit-msg 훅 · `*.log` `*.txt` 무시) 만 봤어요.
-- 거짓 멈춤 (안전한 쪽) — 기록에 홈 경로 바로 뒤 `.` · `-` 가 붙으면 (문장 끝 마침표 등) 옆 이름으로 보고 가리지 않아 누출 검사가 멈춰요 · 네 마디 판 번호 (숫자 넷을 점 셋으로 이은 꼴) · 루프백처럼 아무것도 드러내지 않는 주소 꼴 (예: 분산 초기화 로그) 도 IPv4 꼴로 잡혀 멈춰요. 멈추면 화면 (종류 · 파일 이름) 을 보고 정해요.
+- 거짓 멈춤 (안전한 쪽) — 기록에 홈 경로 바로 뒤 `.` · `-` 가 붙으면 (문장 끝 마침표 등) 옆 이름으로 보고 가리지 않아 누출 검사가 멈춰요 · 네 마디 판 번호 (숫자 넷을 점 셋으로 이은 꼴) · 루프백처럼 아무것도 드러내지 않는 주소 꼴 (예: 분산 초기화 로그) 도 IPv4 꼴로 잡혀 멈춰요 ·
+  IPv6 도 꼴이면 다 잡아요 (GM P1-1) — 홀로 선 `::` · `[::1]` · `[::2]` 나 쌍점 일곱 개로 이은 16 진 여덟 마디가 기록에 있으면 멈춰요 (C++ 이름 `std::vector` · `c10::Error` · 시각 `10:15:00` · MAC 꼴은 안 잡아요 — x01). 멈추면 화면 (종류 · 파일 이름) 을 보고 정해요.
 - 진짜 UMA 봉인 안 체크포인트 경로가 `~` 로 줄어드는지 (LJ 라 안 읽음) — 회수 블록 ① 의 '봉인 안 홈 경로 · 계정 · 호스트 · IP' 검사가 봐요.
 - 진짜 UMA 봉인의 `v1-judge` 종료 0 / 1 — 가짜 LJ 봉인은 거부 (2) 까지만 봤어요.
 - push 자격 증명 · kgy 의 홈이 링크인지 (실행기 ④ 가 봐요).
 - 은퇴 ibb 시험의 재생은 핀 판 blob 이 그 클론에 있어야 돼요 — 없으면 시험이 `exit 2` 로 멈춰요 (초록으로 속이지 않아요).
 - 판정 블록 시험 (j*) 은 게이트 표 폴더 이름을 KST 날짜로 정해요 — 시험이 KST 자정 (UTC 15:00) 을 넘어 돌면 j01 · j05 · j07 이 빨개져요 (12-16 한 번 봤어요 · 다시 돌리면 초록 · 블록 탓 아님).
+- GN-B 에서 못 본 것 — 진짜 kgy 에서 블록 ⑤ 가 낸 PC 와 실행기 코드 사본 목록이 같은지 · 사본 드라이버가 진짜 UMA (GPU) 로 도는지 (시험은 가짜 HOME 의 같은 저장소 · LJ · CPU 끝-끝 e01 까지) ·
+  드라이버가 첫 평가 전에 보는 결박 잣대의 실물 값 (CPU 결박 탐침과 같은 함수 · 시험은 가짜 계산기) · Codex 증거 스크립트 (`kb/reviews/codex_GM_reply_evidence_2026_12_17/`) 는 돌리지 않았어요 — 반례 입력만 우리 시험에 옮겼어요
+  (대문자 · 확장형 IPv6 · 주소 · 짧은 이름 조회 실패 · 마지막 서명 줄 · 그새 같은 폴더 · 관계없는 커밋 둘 · annotation 칸 · 다른 가지 · 커밋 안 된 회수물 · 검사 뒤 코드 바뀜).
 - 변이로 빨간불을 못 낸 검사 — 앞 검사와 겹치는 뒷받침이라 남겨 뒀어요 (끄면 앞 검사가 먼저 막아요):
   제출 ③ `sha256sum -c SHA256SUMS` (`PIN_IN` 이 manifest · SHA256SUMS · `.in` 17 을 먼저 봐요) · 제출 ② `HEAD = $C` (바로 앞 `checkout --detach "$C"` 가 `&&` 로 걸려 있어요) ·
   제출 ⑤ `[ ! -e "$R" ]` (실행기 `--run` 이 같은 검사를 다시 해요) · 실행기 잠금 `.run.lock` (exit 5 — 동시에 두 번 띄우는 경합에서만 닿아요) ·
-  회수 ③ 봉인 사본 sha256 재검사 (사본 폴더에서 바로 복사 · 그 폴더는 `mktemp` 개인 폴더) · `readonly TD` · 별칭 `pwd -P` (링크 단계 끝의 실제 경로와 같아요) · `hostname` FQDN (짧은 이름이 FQDN 앞자리로 잡아요) · 파일 이름 훑기 (기록 이름이 고정) · 별칭 긴 순서 (앞뒤 경계가 있어 순서가 결과를 안 바꿔요).
+  회수 ③ 봉인 사본 sha256 재검사 (사본 폴더에서 바로 복사 · 그 폴더는 `mktemp` 개인 폴더) · `readonly TD` · 별칭 `pwd -P` (링크 단계 끝의 실제 경로와 같아요) · `hostname` FQDN (짧은 이름이 FQDN 앞자리로 잡아요) · 파일 이름 훑기 (기록 이름이 고정) · 별칭 긴 순서 (앞뒤 경계가 있어 순서가 결과를 안 바꿔요) ·
+  GN-B 에서 더한 뒷받침 — 회수 `vc` 의 `ls-tree` 목적 폴더 = 목록 (`diff-tree` 와 ⑤ 의 `cat-file` 이 먼저 막아요) · 부모 수 (`rev-list --parents`) · 부모 = 받은 판과 커밋 수 하나는 서로 뒷받침 (둘을 같이 끈 변이만 빨개요 · f41g) ·
+  호스트 짧은 이름 `${HN%%.*}` (`hostname -s` 가 같은 값을 줘요) · 조회한 주소의 줄인 꼴 `str(a)` · 쌍점 · 마침표를 둘 다 뗀 후보 (다른 후보가 먼저 잡아요) ·
+  괄호 밖 멈춤 처리 (`… || { echo; false; }`) — 끄더라도 검증 ref (`refs/gbthv1/verified-…`) 가 서브셸 끝에서만 생겨 push 가 안 돼요 · push SHA 를 ref 대신 HEAD 로 읽는 꼴 (성공 길에서는 둘이 같아요 — push 자리 HEAD 변이 f63 이 빨개요) ·
+  실행기 `--run` 인자 수 (case 줄은 변이 도구가 못 고치는 자리 · 실행기 r33 이 봐요).
 
 어긋남 (보고만):
 
@@ -451,5 +600,5 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 기록만 (GL 대조표 R23 · 고치지 않음 — 다 멈추는 쪽이거나 앞 검사가 막아요):
 
 - `theta_v1_kgy_pins.py --check` 는 표지 안 핀만 대조해요 — 표지 밖 블록 줄을 손으로 바꾸면 못 잡아요 (agy C-P3-4). 블록 시험의 구조 사례 · 변이가 그 줄들을 봐요.
-- §4 ① · §5 의 체크포인트 대조는 봉인 JSON 을 글자 (`"checkpoint_sha256": "<원장 값>"`) 로 찾아요 — JSON 을 펴서 칸을 짚지 않아요 (agy C-P3-4). 시작 전에는 실행기 ④ (캐시의 체크포인트 꼭 하나 · sha256 = 원장 · 결박 탐침) 가, 봉인 뒤에는 실행기가 JSON 을 펴서 (`calc.checkpoint_sha256` · `calc.checkpoint` = 원장 · 아니면 멈춤 4 · ① 이 `RC=0` 을 봐요) 보고, `v1-judge` 가 봉인 안 체크포인트 칸 셋이 서로 같은지 봐요.
+- ~~§4 ① · §5 의 체크포인트 대조는 봉인 JSON 을 글자로 찾아요 (agy C-P3-4)~~ → **GN-B 에서 고침** (Codex GM P2-c): §4 ① · §5 ① · 실행기 봉인 대조 · `v1-judge` 가 다 JSON 을 펴서 (같은 키 두 번 거부) 최상위 `driver_sha256` 과 `calc` 의 체크포인트 칸 셋 (`checkpoint_sha256` · `checkpoint` (sha256 · source) · `loaded_checkpoint_sha256`) 을 원장과 직접 맞대요 — `annotation` 같은 안쪽 사본 칸은 안 봐요.
 - `relax_uma_d3.py` 의 멈추는 쪽 가장자리 셋 (`dataclasses.asdict` 가 추적 사전에서 TypeError · 섞인 꼴 이중 `torch.load` · `.pyc` 만 깔린 패키지 — agy B-P3-3) — 셋 다 거부로 끝나요 (거짓 통과 없음).

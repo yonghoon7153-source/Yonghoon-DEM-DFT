@@ -40,7 +40,9 @@ W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg
   (dcp_to_torch_save) 이 남기는 OmegaConf DictConfig · ListConfig 노드는 OmegaConf.to_container(resolve=False · 보간 · '???' 글자 그대로 ·
   enum 값은 이름) 로 일반 dict · list 로 편 뒤 지문을 낸다 (편 노드 수만 기록) · Enum 키는 펴기 전에 거부한다 (이름 글자로 펴면 같은 이름
   문자열 키와 합쳐져 값 하나가 조용히 사라진다 · GL R12) · 편 뒤에도 순수 메타데이터 (None · bool · int · float · str (utf-8 로 부호화되는 것만) ·
-  bytes · 일반 dict · list · tuple) 가 아니면 거부한다. 실제 uma-s-1p1 의 설정 칸은 형만 쟀다 (kgy 2026-12-16 검사용 프로브 ·
+  bytes · 일반 dict · list · tuple) 가 아니면 거부한다. Enum 값은 이름 글자로 펴므로 사용자 정의 Enum 의 이름이 부를 때마다 바뀌면
+  (동적 Enum) 같은 설정이 지문 둘이 된다 — 막지 않는다 (Codex GM P3 · 공식 패키지 체크포인트에서는 못 봤다 · 다른 설정을 받게 되면 동적 Enum 을
+  거부하거나 정적 이름만 받는다). 실제 uma-s-1p1 의 설정 칸은 형만 쟀다 (kgy 2026-12-16 검사용 프로브 ·
   model_config = 일반 dict 안 OmegaConf 노드 2 · tasks_config = ListConfig 노드 1 · 편 뒤 모두 순수) — 지금 코드로 실물 체크포인트를
   결박한 적은 아직 없다 (펴기 · 지문 · 결박은 그 변환 경로를 그대로 밟은 합성 체크포인트로만 확인했다 · 다른 객체가 들어 있으면 결박이 멈춘다).
   Jd 값 규칙은 backbone.Jd_0 · Jd_1 · Jd_2 세 키 · float64↔float32 · 같은 모양에만 적용한다 (Jd_3 이상 · float16 · bfloat16 은 바이트 일치 ·

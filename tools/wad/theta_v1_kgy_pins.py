@@ -8,11 +8,13 @@
 문서 = kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md (§2 제출 블록 · §4 회수 블록 · §6 핀표).
 핀 — 제출 블록: 1 단계 정본 입력 (manifest.json · SHA256SUMS · [0-9][0-9]_*.in 17 개 = 실행기가 복사하는 그 파일들) ·
   코드 (kgy 실행기 · 드라이버 · 드라이버가 모듈 머리에서 가져오는 tools/wad 모듈의 닫힘 — AST 로 센다).
-  회수 블록: 같은 입력 핀 · 드라이버 sha256 (node.txt · 봉인 driver_sha256 대조) · 실행기 sha256 · 체크포인트 sha256 (원장).
+  회수 블록: 같은 입력 핀 · 드라이버 sha256 (node.txt · 봉인 driver_sha256 대조) · 실행기 sha256 · 코드 핀 목록 sha256 (CODE_SHA = 제출 PIN_CODE 여섯 줄의
+  sha256 — 실행기가 계산 폴더 code/ 사본에 대조하고 node.txt 에 적는 값 · GM P2-d) · 체크포인트 sha256 (원장).
 대조 (하나라도 어긋나면 쓰지 않고 2): 드라이버 STAGE1_MANIFEST_SHA256 · STAGE1_SUMS_SHA256 = 지금 manifest · SHA256SUMS ·
   SHA256SUMS 의 줄 = 입력 17 개 (이름 · sha256) · 실행기 CK · CK_BYTES = 원장 기준_체크포인트 ·
   실행기 WANT_* (판 다섯) = 결정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ⑤ 문장의 판 · 그 결정 active ·
-  그 문장에 CK 앞 16 자리와 원장 bytes (쉼표 꼴) 가 있다.
+  그 문장에 CK 앞 16 자리와 원장 bytes (쉼표 꼴) 가 있다 · 실행기 CODE_FILES (코드 사본에 복사 · 대조할 핀 여섯 · 차례) = 이 도구가 센 코드 핀 목록 (GM P2-d —
+  어긋나면 블록 ⑤ 가 넘기는 PC 와 실행기 대조가 갈린다).
 분류 (핀표): GK 그대로 (codex GK 핀 = 지금) · 새 핀 (GK 뒤 바뀜 — GK 값을 같이 적는다) · GK 목록 밖 (지금 저장소 값) · 새 파일 (GK 뒤 생김).
 못 하는 것: 파일 내용이 옳은지 보지 않는다 (해시만) · 함수 안 (지연) 가져오기는 핀에 넣지 않는다 (핀표에 '핀 밖' 으로 이름만 적는다 —
   V1 길에서 안 불린다는 것은 사람이 본 것이다) · sys.path 를 바꿔 tools/wad 밖에서 가져오는 모듈은 못 센다 · 감시 스크립트는 핀하지 않는다
@@ -154,6 +156,10 @@ def build(repo):
         raise Refuse("결정 ⑤ 문장에 체크포인트 sha256 앞 16 자리 · bytes 가 없다")
     code, lazy = closure(repo)
     code = [RUNNER_REL] + code
+    run_code = _const(run_text, "CODE_FILES", r'"[^"\n]*"').split()
+    if run_code != code:
+        raise Refuse(f"실행기 CODE_FILES ({' '.join(os.path.basename(x) for x in run_code)}) ≠ 코드 핀 목록 ({' '.join(os.path.basename(x) for x in code)}) "
+                     f"— 차례까지 같아야 블록 PC 와 실행기 코드 사본 대조가 맞는다")
     code_sha = {rel: sha(p(rel)) for rel in code}
     try:
         gk = json.load(open(p(GK_PINS_REL), encoding="utf-8")).get("sha256")
@@ -172,6 +178,11 @@ def classify(rel, h, gk):
     return "GK 그대로" if gk[rel] == h else f"새 핀 (GK 뒤 바뀜 · GK `{gk[rel][:16]}…`)"
 
 
+def code_list_sha(b):
+    """제출 블록 PIN_CODE 여섯 줄 (줄마다 '\\n') 의 sha256 = 블록 ⑤ 가 실행기에 넘기는 PC = 실행기가 node.txt 에 적는 '코드 사본 sha256 목록' (GM P2-d)."""
+    return hashlib.sha256("".join(f"{b['code_sha'][r]}  {r}\n" for r in b["code"]).encode()).hexdigest()
+
+
 def regions(b):
     pin_in = "\n".join([f"{b['man']}  manifest.json", f"{b['sums']}  SHA256SUMS"] + [f"{b['in_sha'][f]}  {f}" for f in b["ins"]])
     pin_code = "\n".join(f"{b['code_sha'][r]}  {r}" for r in b["code"])
@@ -179,7 +190,7 @@ def regions(b):
     sub = (f"{MARKS['submit'][0]} {head} (입력 {len(b['ins']) + 2} · 코드 {len(b['code'])})\n"
            f"PIN_IN='{pin_in}'\nPIN_CODE='{pin_code}'\n{MARKS['submit'][1]}")
     col = (f"{MARKS['collect'][0]} {head}\nPIN_IN='{pin_in}'\nDRV_SHA={b['code_sha'][DRIVER_REL]}\n"
-           f"RUN_SHA={b['code_sha'][RUNNER_REL]}\nCK={b['ck']}\n{MARKS['collect'][1]}")
+           f"RUN_SHA={b['code_sha'][RUNNER_REL]}\nCODE_SHA={code_list_sha(b)}\nCK={b['ck']}\n{MARKS['collect'][1]}")
     rows = ["| 핀 | sha256 (앞 16) | 분류 |", "|---|---|---|"]
     for r in b["code"]:
         rows.append(f"| `{r}` | `{b['code_sha'][r][:16]}…` | {classify(r, b['code_sha'][r], b['gk'])} |")
@@ -282,6 +293,10 @@ def selftest():
         ck("P6 PIN_IN 19 줄 (manifest · SUMS · .in 17)", doc.count("  manifest.json\n") == 2 and doc.count(".in\n") + doc.count(".in'") == 34)
         ck("P7 회수 핀에 DRV_SHA · RUN_SHA · CK", f"DRV_SHA={sha(os.path.join(R, DRIVER_REL))}" in doc and f"CK={b['ck']}" in doc
            and f"RUN_SHA={sha(os.path.join(R, RUNNER_REL))}" in doc)
+        # P7b GM P2-d: CODE_SHA = 제출 PIN_CODE 여섯 줄 ('\n' 끝) 의 sha256 — 기대값은 문서의 PIN_CODE 글에서 따로 낸다 (code_list_sha 를 안 빌린다)
+        pcode = doc.split("PIN_CODE='", 1)[1].split("'", 1)[0]
+        ck("P7b 회수 핀 CODE_SHA = 제출 PIN_CODE (블록 ⑤ 의 printf '%s\\n' 꼴) 의 sha256 · 줄 여섯",
+           f"CODE_SHA={hashlib.sha256((pcode + chr(10)).encode()).hexdigest()}\n" in doc and len(pcode.split(chr(10))) == 6)
         # P8 · P8b: 드라이버 줄은 GK 핀과 대조한 그대로 — 기대값은 GK 파일에서 따로 낸다 (classify 를 안 빌린다 · 드라이버가 GK 뒤 바뀌어도 이 시험이 맞다)
         gk_drv = json.load(open(os.path.join(R, GK_PINS_REL), encoding="utf-8"))["sha256"][DRIVER_REL]
         want_drv = "GK 그대로" if gk_drv == b["code_sha"][DRIVER_REL] else f"새 핀 (GK 뒤 바뀜 · GK `{gk_drv[:16]}…`)"
@@ -304,7 +319,10 @@ def selftest():
         # N 드라이버 모듈 머리 가져오기 하나 더 → 닫힘이 는다
         shutil.copy2(os.path.join(REPO_DEFAULT, WAD_REL, "gb_relax_parent_proofs.py"), os.path.join(R, WAD_REL, "gb_relax_parent_proofs.py"))
         edit(R, DRIVER_REL, "\nimport gb_rigid_separation as G", "\nimport gb_relax_parent_proofs  # noqa\nimport gb_rigid_separation as G")
-        ck("N2 모듈 머리 가져오기 추가 → 닫힘 7", f"{WAD_REL}/gb_relax_parent_proofs.py" in build(R)["code"] and check(R, quiet=True) == 1)
+        ck("N2b 모듈 머리 가져오기 추가 · 실행기 CODE_FILES 그대로 (여섯) → 2 (GM P2-d — 실행기가 일곱째를 사본 · 대조 안 한다)", check(R, quiet=True) == 2)
+        run_cf = _const(open(os.path.join(R, RUNNER_REL), encoding="utf-8").read(), "CODE_FILES", r'"[^"\n]*"')
+        edit(R, RUNNER_REL, f'CODE_FILES="{run_cf}"', 'CODE_FILES="' + " ".join([RUNNER_REL] + closure(R)[0]) + '"')
+        ck("N2 모듈 머리 가져오기 추가 (실행기 CODE_FILES 도 맞춤) → 닫힘 7 · 낡음", f"{WAD_REL}/gb_relax_parent_proofs.py" in build(R)["code"] and check(R, quiet=True) == 1)
         # 음성 (거부 2)
         for name, rel, a, b_ in (
                 ("N3 실행기 CK 가 원장과 다름", RUNNER_REL, "CK=07068e9c", "CK=17068e9c"),
@@ -377,6 +395,12 @@ def selftest():
             d["기준_체크포인트"][key] = val
             json.dump(d, open(lj, "w", encoding="utf-8"), ensure_ascii=False)
             ck(name + " → 2", check(R, quiet=True) == 2)
+        # N21 · N22 GM P2-d: 실행기 CODE_FILES 가 코드 핀 목록과 차례 · 개수가 다름 → 2 (블록 PC 와 실행기 코드 사본 대조가 갈린다)
+        for name, a, b_ in (("N21 실행기 CODE_FILES 차례 다름", "tools/wad/gb_csl_bicrystal.py tools/wad/gb_rigid_separation.py", "tools/wad/gb_rigid_separation.py tools/wad/gb_csl_bicrystal.py"),
+                            ("N22 실행기 CODE_FILES 하나 빠짐", " tools/wad/se_sym_slab.py\"", "\"")):
+            R = fresh()
+            edit(R, RUNNER_REL, a, b_)
+            ck(name + " → 2", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
         R = fresh()
         f = os.path.join(R, DOC_REL)
         s_ = open(f, encoding="utf-8").read()
