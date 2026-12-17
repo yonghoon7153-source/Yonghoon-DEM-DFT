@@ -1,7 +1,8 @@
 // 음성은 항상 같은 출처의 /api/tts. 재생기는 하나, 화면이 바뀌면 예약·합성·재생을 함께 취소한다.
 import { createAudioContext } from "./media.ts";
 import { lipTrack } from "./lipTrack.ts";
-import { pauseMs, planClip, speechWindow, stripMarkup, type VoiceLine } from "./voicePacing.ts";
+import { pauseMs, planClip, speechWindow, spokenText, stripMarkup, type VoiceLine } from "./voicePacing.ts";
+import { voiceWithAddress } from "./voiceAddress.ts";
 export { stripMarkup } from "./voicePacing.ts";
 
 const errors: Record<string, string> = {
@@ -204,17 +205,18 @@ export function forgetVoice() {
 
 function decodedPlay(
   ac: AudioContext,
-  buf: AudioBuffer,
+  raw: AudioBuffer,
   o: Options,
   index: number,
   prevEnd: number | undefined,
   gap: number,
-  text: string,
+  line: VoiceLine,
 ): Clip {
+  const buf = voiceWithAddress(ac, raw, line);
   const source = ac.createBufferSource(),
     gain = ac.createGain();
   const waveform = speechWindow(buf.getChannelData(0), buf.sampleRate);
-  const lips = lipTrack(text, waveform);
+  const lips = lipTrack(spokenText(line), waveform);
   const { when, offset, duration, audibleAt, endAt } = planClip(waveform, ac.currentTime, prevEnd, gap);
   source.buffer = buf;
   const volume = Math.max(0, Math.min(1, o.volume));
@@ -231,6 +233,7 @@ function decodedPlay(
   source.connect(gain);
   gain.connect(ac.destination);
   let frame = 0,
+    wake = 0,
     started = false,
     ended = false,
     finish!: () => void;
@@ -241,6 +244,7 @@ function decodedPlay(
     if (ended) return;
     ended = true;
     cancelAnimationFrame(frame);
+    clearTimeout(wake);
     source.disconnect();
     gain.disconnect();
     if (started) o.onLevel(0);
@@ -259,14 +263,17 @@ function decodedPlay(
   const tick = () => {
     if (ended) return;
     const now = ac.currentTime;
-    if (now >= audibleAt) {
-      if (!started) {
-        started = true;
-        o.onStart(index, "typecast");
-      }
-      const i = Math.floor((now - when + offset) * 100);
-      o.onLevel(Math.min(1, (waveform.rms[i] || 0) * 7), lips.round[i], lips.aperture[i]);
+    // 대기 줄은 매 프레임 돌리지 않는다. 오디오 시계가 멈추면 화면도 기다린다.
+    if (now < audibleAt) {
+      wake = window.setTimeout(tick, Math.max(4, (audibleAt - now) * 1000));
+      return;
     }
+    if (!started) {
+      started = true;
+      o.onStart(index, "typecast");
+    }
+    const i = Math.floor((now - when + offset) * 100);
+    o.onLevel(Math.min(1, (waveform.rms[i] || 0) * 7), lips.round[i], lips.aperture[i]);
     frame = requestAnimationFrame(tick);
   };
   source.onended = end;
@@ -332,7 +339,7 @@ function nativePlay(bytes: ArrayBuffer, o: Options, index: number): Clip & { rea
 }
 
 function browserPlay(line: VoiceLine, o: Options, stage: number, index: number): Clip {
-  const plain = stripMarkup(line.text);
+  const plain = stripMarkup(spokenText(line));
   const u = new SpeechSynthesisUtterance(plain);
   u.lang = "ko-KR";
   u.voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("ko")) || null;
@@ -444,7 +451,7 @@ export function playVoiceLines(
       wake = done;
     });
   const ac = ctx;
-  const bodyOf = (line: VoiceLine) => JSON.stringify({ text: line.text, emotion: line.emotion, stage });
+  const bodyOf = (line: VoiceLine) => JSON.stringify({ text: spokenText(line), emotion: line.emotion, stage });
   // 첫 응답이 오자마자 다음 줄을 준비한다. 합성 요청은 동시에 하나만 보내 쿼터가 막혀도 연쇄 요청하지 않는다.
   async function prepare(line: VoiceLine): Promise<AudioData> {
     const key = bodyOf(line);
@@ -518,7 +525,7 @@ export function playVoiceLines(
           const prepared = await prepare(line);
           if (!live()) return false;
           if (ac && prepared.buffer && ac.state === "running" && (!last || last.endAt != null)) {
-            track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap, line.text));
+            track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap, line));
             continue;
           }
           bytes = prepared.bytes;

@@ -5,7 +5,7 @@
 import { CLOSE_POLITE, DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, MISSION_CUES, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
-import type { VoiceLine } from "./voicePacing.ts";
+import { addressIn, pauseMarkup, spokenText, type VoiceLine } from "./voicePacing.ts";
 
 export interface Utterance {
   emotion: Emotion;
@@ -58,7 +58,7 @@ export function endsWithHonorific(bubble: string, name: string): boolean {
   if (!name.trim()) return / (님|씨)[.,!?…~]*$/.test(bubble);
   const n = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const v = vocative(name.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(${n}( ?(님|씨))?|${v}|님|씨)[.,!?…~]*$`).test(bubble.trim());
+  return new RegExp(`(?:^|\\s)(?:${n}(?: ?(?:님|씨))?|${v})[.,!?…~]*$`).test(bubble.trim());
 }
 
 export interface DialogueCtx {
@@ -134,9 +134,6 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
   return "idle";
 }
 
-/** 쉼 기준 (12-16 청취 뒤): 문장 사이 0.2 · 말풍선 묶음 사이 0.3 · 문장 안 = 표기 없이 쉼표만 (쉼표가 이미 짧게 쉰다) · 상한 0.3 */
-export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
-
 export function joinLines(parts: Utterance[]): Utterance {
   const first = parts[0];
   return {
@@ -145,12 +142,22 @@ export function joinLines(parts: Utterance[]): Utterance {
     lines: parts.flatMap((p, i) => p.lines.map((line, j) =>
       i > 0 && j === 0 ? { ...line, newTopic: true } : line)),
     faces: parts.flatMap(p=>p.faces ?? p.bubbles.map(()=>p.emotion)),
-    voice: parts.map(p=>p.voice).join(` [[pause ${PAUSE.block}]] `),
+    voice: parts.map((p, i) => {
+      if (!i) return p.voice;
+      const previous = parts[i - 1].lines;
+      return pauseMarkup(previous[previous.length - 1], { ...p.lines[0], newTopic: true }) + p.voice;
+    }).join(""),
   };
 }
 
 // 슬롯에 입력한 기호는 연기 지시·말풍선 경계로 해석하지 않는다.
 export const plainSlot = (s: string) => s.replace(/[\[\]{}|\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
+
+// 설정에 '용훈님'으로 적어 둔 경우도 자막과 발화에서 '님'을 한 번만 붙인다.
+export function nameForLine(template: string, name: string) {
+  const clean = plainSlot(name);
+  return template.includes("{name} 님") ? clean.replace(/^([가-힣]{2,4}) ?님$/, "$1") : clean;
+}
 
 /** 한 대화 안에서 칭찬과 조언이 서로 다른 높임말을 쓰지 않도록 한 번만 뽑는다. */
 export function dialogueTurn(ctx: DialogueCtx): DialogueCtx {
@@ -184,7 +191,10 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   const notLast = options.filter((o) => !lastKeys.includes(o.key));
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? plainSlot(String(vars[k])) : "")));
+  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => {
+    if (k === "name") return nameForLine(x, ctx.name);
+    return vars[k] !== undefined ? plainSlot(String(vars[k])) : "";
+  }));
   let text = fill(o.t);
   if (sit === "praise_effort" && ctx.hasAdvice) text = text.split("|")[0];
   if (sit === "critique" && has("observation")) text = fill("{observation}|{fix}");
@@ -202,9 +212,6 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
-  const body = o.v
-    ? fill(o.v)
-    : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
   const tone: Tone = onlyTip ? { preset: "normal", intensity: 0.85 } : toneFor(sit, ctx.stage, o.key);
   if (set.emotion === "shy" || set.emotion === "affectionate") tone.intensity=Math.min(tone.intensity,.85);
   const emotion = gateEmotion(onlyTip ? "encourage" : set.emotion, ctx.stage);
@@ -212,15 +219,22 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   // 별도 낭독문을 쓰려면 말풍선과 같은 개수의 | 경계를 둔다. 문장 안의 쉼 표기는 보존한다.
   const custom = o.v && !ctx.after ? fill(o.v).split("|") : [];
   // 측정값을 짚을 때와 다시 시도할 방법을 건넬 때의 표정·어조를 나눈다.
-  const lines = bubbles.map((bubble, i) => {
+  const phrases = bubbles.map((bubble, i) => (custom.length === bubbles.length && custom[i].trim()) || bubble);
+  const templates = (o.v && custom.length === bubbles.length ? o.v : o.t).split("|");
+  const lines = phrases.map((phrase, i) => {
     const advice = sit === "critique" && i === 1;
-    const phrase = (custom.length === bubbles.length && custom[i].trim()) || bubble;
+    const template = templates[i] ?? "";
     return {
       text: advice ? `[[tone normal 0.85]]${phrase}[[/]]` : wrap(phrase),
       emotion: advice ? gateEmotion("encourage", ctx.stage) : emotion,
       linked: i > 0 && endsWithHonorific(bubbles[i - 1], ctx.name),
+      address: addressIn(template, phrase, nameForLine(template, ctx.name)),
     };
   });
+  const body = lines.map((line, i) => {
+    const phrase = spokenText({ ...line, text: phrases[i] });
+    return (i ? pauseMarkup(lines[i - 1], line) : "") + phrase;
+  }).join("");
   return { emotion, bubbles, lines, faces: lines.map(line => line.emotion), key: o.key, voice: wrap(body), tone };
 }
 

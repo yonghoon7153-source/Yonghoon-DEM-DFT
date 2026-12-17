@@ -306,7 +306,7 @@ async function check(browser, mode) {
       assert.equal(t.fallback.length, 0);
       assert.ok(t.posts[1] < t.clips[0].to && t.posts[2] < t.clips[1].to);
       assert.deepEqual(
-        await text.allTextContents(),
+        (await text.allTextContents()).map((s) => s.replace("지민 님, ", "지민님 ")),
         posts.map((b) => b.text.replace(/\[\[[^\]]*\]\]/g, "").trim()),
       );
       const transcript = await text.allTextContents();
@@ -317,7 +317,7 @@ async function check(browser, mode) {
         const shown = t.ui.find((u) => u.count === i + 1 && u.at > 0);
         return Math.round((shown.at - t.clips[i].from) * 1000);
       });
-      assert.ok(Math.abs(gaps[0] - 200) <= 20 && Math.abs(gaps[1] - 240) <= 20, JSON.stringify(t));
+      assert.ok(Math.abs(gaps[0] - 300) <= 20 && Math.abs(gaps[1] - 360) <= 20, JSON.stringify(t));
       assert.ok(
         sync.every((ms) => ms >= -20 && ms < 110),
         JSON.stringify(t),
@@ -353,7 +353,7 @@ async function check(browser, mode) {
       await btn(p, "다시 듣기").waitFor();
       const t = await p.evaluate(() => window.flow);
       assert.deepEqual([t.posts.length, t.clips.length, t.fallback.length], [2, 1, 2]);
-      assert.deepEqual((await text.allTextContents()).slice(1), t.fallback);
+      assert.deepEqual((await text.allTextContents()).slice(1).map((s) => s.replace("지민 님, ", "지민님 ")), t.fallback);
       console.log("PASS", browser.browserType().name(), "quota mid-queue, only remaining lines use browser");
     }
     assert.deepEqual(errors, []);

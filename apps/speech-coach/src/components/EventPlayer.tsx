@@ -6,7 +6,7 @@ import type { EventScript, EventLineSay } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
 import { eventLines } from "../lib/eventSpeech.ts";
 import { toEmotion } from "../lib/mascotKeys.ts";
-import { typingMs, applyJosa, plainSlot } from "../lib/dialogue.ts";
+import { typingMs, applyJosa, nameForLine } from "../lib/dialogue.ts";
 import { useVoiceLine } from "./useVoiceLine.ts";
 import type { Settings } from "../lib/store.ts";
 
@@ -75,7 +75,7 @@ export default function EventPlayer({
     }
   }, [ev.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, () => plainSlot(name)));
+  const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, () => nameForLine(t, name)));
   const showingTyping = v.visible === null ? typing : v.visible === 0 && typing;
   useLayoutEffect(() => {
     const say = ev.lines[start];

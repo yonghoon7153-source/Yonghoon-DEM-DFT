@@ -4,6 +4,8 @@ export interface VoiceLine {
   emotion: string;
   newTopic?: boolean;
   linked?: boolean;
+  /** 실제로 이름 슬롯을 채운 호칭만. 자막은 원문 그대로 두고 발음에만 사용한다. */
+  address?: string;
 }
 
 export function stripMarkup(t: string) {
@@ -13,13 +15,37 @@ export function stripMarkup(t: string) {
     .trim();
 }
 
+/** 주제·인용 속 '교수님'은 건드리지 않고, 명시적인 이름 슬롯만 한 호흡으로 읽는다. */
+export function addressIn(template: string, phrase: string, name: string) {
+  if (!/^[가-힣]{1,4}$/.test(name) || !template.includes("{name} 님")) return undefined;
+  const address = name + " 님";
+  return phrase.includes(address) ? address : undefined;
+}
+
+export function spokenText({ text, address }: VoiceLine) {
+  if (!address) return text;
+  const at = text.indexOf(address);
+  if (at < 0) return text;
+  const after = text.slice(at + address.length).replace(/^[,，]\s*(?=[가-힣])/, " ");
+  return text.slice(0, at) + address.replace(" ", "") + after;
+}
+
 /** 합성 파일 간 간격이 아니라 실제 끝소리와 다음 첫소리 사이의 시간. */
 export function pauseMs(prev: VoiceLine, next: VoiceLine): number {
   if (next.linked) return 0;
-  const reply = /^(?:네|응|맞아(?:요)?|좋아(?:요)?|그렇죠|그래|잘했(?:어|어요))[.!?…~]*$/;
-  if (reply.test(stripMarkup(prev.text)) || reply.test(stripMarkup(next.text))) return 135;
-  if (next.newTopic || prev.emotion !== next.emotion) return 240;
-  return 200;
+  const end = stripMarkup(prev.text).replace(/[”’"')」』]+$/, "");
+  if (next.newTopic || /(?:…|\.{3})[.!?]*$/.test(end) || /^…/.test(stripMarkup(next.text))) return 360;
+  // 맞장구를 친 뒤에만 가볍게 잇는다. 뒷줄이 짧아도 앞 질문의 여운을 빼앗지 않는다.
+  if (/^(?:네|응|맞아(?:요)?|좋아(?:요)?|그렇죠|그래|잘했(?:어|어요))[.!~]*$/.test(end)) return 160;
+  const shift = prev.emotion !== next.emotion;
+  if (/[.!?。！？]$/.test(end)) return shift ? 340 : /[?？]$/.test(end) ? 330 : 300;
+  return shift ? 240 : 200;
+}
+
+/** 한 문맥 안에서 표기와 실제 재생이 서로 다른 쉼을 쓰지 않도록 한다. */
+export function pauseMarkup(prev: VoiceLine, next: VoiceLine) {
+  const gap = pauseMs(prev, next);
+  return gap ? ` [[pause ${gap / 1000}]] ` : " ";
 }
 
 export interface SpeechWindow {

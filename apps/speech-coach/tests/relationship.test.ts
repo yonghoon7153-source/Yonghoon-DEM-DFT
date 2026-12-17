@@ -94,7 +94,7 @@ test("친밀해진 존댓말도 단계별로 다르며 합성 표기와 표정 �
   const combo=joinLines(parts);
   assert.equal(combo.bubbles.length,combo.faces!.length);
   assert.deepEqual(combo.faces,parts.flatMap(p=>p.bubbles.map(()=>p.emotion)));
-  assert.equal(combo.voice,parts.map(p=>p.voice).join(" [[pause 0.3]] "));
+  assert.equal(combo.voice,parts.map(p=>p.voice).join(" [[pause 0.36]] "));
   assert.equal(plainSlot("민지|[[pause 5]]{name}"),"민지 pause 5 name");
 });
 

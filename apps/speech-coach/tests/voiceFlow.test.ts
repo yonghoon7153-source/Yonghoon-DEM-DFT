@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pauseMs, planClip, speechWindow, stripMarkup } from "../src/lib/voicePacing.ts";
+import { pauseMs, planClip, speechWindow, spokenText, stripMarkup } from "../src/lib/voicePacing.ts";
 import { dialogueTurn, joinLines, say } from "../src/lib/dialogue.ts";
 import { eventLines } from "../src/lib/eventSpeech.ts";
 import { spokenMetric } from "../src/lib/spokenFeedback.ts";
@@ -11,14 +11,18 @@ import { readFileSync } from "node:fs";
 // @ts-ignore shared Pages request builder
 import { buildRequest } from "../server/speech.mjs";
 
-test("같은 호흡 200ms, 짧은 맞장구 135ms, 새 주제와 감정 전환 240ms, 호칭은 이어 읽기", () => {
+test("문장 끝과 화제 전환은 쉬고, 맞장구·이어지는 구절·호칭은 가볍게 잇는다", () => {
   const a = { emotion: "nod", text: "목소리가 잘 들렸어요." },
     b = { ...a, text: "딱 한 군데만 볼까요?" };
-  assert.equal(pauseMs(a, b), 200);
-  assert.equal(pauseMs({ ...a, text: "[[tone happy 0.9]]맞아요![[/]]" }, b), 135);
-  assert.equal(pauseMs(a, { ...b, text: "응." }), 135);
-  assert.equal(pauseMs(a, { ...b, newTopic: true }), 240);
-  assert.equal(pauseMs(a, { ...b, emotion: "shy" }), 240);
+  assert.equal(pauseMs(a, b), 300);
+  assert.equal(pauseMs({ ...a, text: "이 부분은" }, b), 200);
+  assert.equal(pauseMs({ ...a, text: "3.5" }, { ...b, emotion: "shy" }), 240);
+  assert.equal(pauseMs({ ...a, text: "[[tone happy 0.9]]맞아요![[/]]" }, b), 160);
+  assert.equal(pauseMs(b, { ...a, text: "응." }), 330);
+  assert.equal(pauseMs({ ...a, text: "“괜찮아요?”" }, b), 330);
+  assert.equal(pauseMs(a, { ...b, newTopic: true }), 360);
+  assert.equal(pauseMs(a, { ...b, text: "…발표가요." }), 360);
+  assert.equal(pauseMs(a, { ...b, emotion: "shy" }), 340);
   assert.equal(pauseMs(a, { ...b, linked: true }), 0);
 });
 
@@ -34,7 +38,7 @@ test("합성 앞뒤 여백이 달라도 첫소리 간격은 일정하고 중간 
     const clip = planClip(w, 1);
     assert.ok(clip.offset < w.start && clip.offset + clip.duration > 1.47);
     assert.ok(Math.abs(clip.endAt - clip.audibleAt - 1.2) < 1e-6);
-    for (const gap of [135, 200, 240]) {
+    for (const gap of [160, 200, 240, 300, 330, 340, 360]) {
       const next = planClip(w, 1.2, clip.endAt, gap);
       assert.ok(Math.abs((next.audibleAt - clip.endAt) * 1000 - gap) < 0.001);
       assert.ok(next.when >= clip.when + clip.duration);
@@ -65,17 +69,17 @@ test("처음 인사에서 오늘 연습까지 세 말풍선, 표정과 합성문
   );
   assert.deepEqual(
     joined.lines.slice(1).map((l, i) => pauseMs(joined.lines[i], l)),
-    [200, 240],
+    [300, 360],
   );
   for (const line of joined.lines) {
     const r = buildRequest(
       { voiceId: "tc_fixture", model: "ssfm-v31", emotions: ["normal", "happy"] },
-      line.text,
+      spokenText(line),
       line.emotion,
       1,
     );
     assert.equal(r.path, "/v1/text-to-speech");
-    assert.equal(r.body.text, stripMarkup(line.text));
+    assert.equal(r.body.text, stripMarkup(line.text).replace("지민 님, ", "지민님 "));
     assert.ok(!r.body.text.includes("[["));
   }
 });
