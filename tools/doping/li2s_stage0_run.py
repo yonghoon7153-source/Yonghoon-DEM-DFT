@@ -35,9 +35,11 @@ S0-3 UMA NEB — 탈출 · 첫 껍질 · 먼 경로 · E3 줄 · G0 ⑥ 고르�
     (가) 첫 껍질 first_shell_hops (8c 만 있는 묶음은 정의 안 됨 · 기록만) / (다) 먼 far_hop (풀어낸 상태에서 옮긴 공공) ·
     경로마다 끝점 이완 (매니페스트 uma_relax · 이미 이완된 시작 구조는 FIRE 0 걸음) → 자리 검사 → li2s_screen.uma_neb
     (매니페스트 uma_neb · D01–D03 · D02 띠 fmax 는 봉인된 D02 글에서) → neb_profile → JSONL 한 줄 (바로 flush · fsync) ·
-    다시 돌면 같은 봉인 · 원자료 · 계획의 기록은 건너뛴다 · 실패 기록이 있으면 그 자리에서 다시 멈춘다 ·
-    neb-collect = 기록으로 곡선 판독을 다시 셈 → e3_summary (묶음마다) · G0 ⑥ 고르기 (Zr 상태 = 원자료 qe_collect 의 DFT 단일점 ·
-    pick_lower_state · 홉 = lowest_escape — 그 상태 · Cu/I 의 탈출 홉이 다 ok 일 때만).
+    다시 돌면 같은 봉인 · 원자료 · 계획의 기록은 건너뛴다 (failed 기록도 기록이다 — 다시 안 돈다) ·
+    실패 경로 (끝점 이완 미수렴 · NEB 미수렴 · 판독 실패) 는 failed 로 적고 다음 경로로 간다 (S0-1 U 단계와 같은 꼴 · 12-17) ·
+    neb-collect = 기록으로 곡선 판독을 다시 셈 → e3_summary (묶음마다 · failed 는 그대로 번진다) · G0 ⑥ 고르기 (Zr 상태 = 원자료
+    qe_collect 의 DFT 단일점 · pick_lower_state · 홉 = lowest_escape — 그 상태 · Cu/I 의 탈출 홉이 다 ok 일 때만) → neb_collect/ 를 쓰고,
+    실패 경로가 있거나 고르기가 안 되면 그 뒤에 멈춘다 (멈춤 자리 C — 사용자 결정 · 다시 붙여도 같은 자리).
 
 ⛔ 이 도구가 못 하는 것
   · G0 판정을 내지 않는다 — 역방향 8 (E4 이온 이완 4 · NEB 끝점 4) 은 S0-4 · S0-5 뒤다. qe-collect 는 gate_g0 에 앞방향 행만 넣어
@@ -1664,7 +1666,7 @@ def _endpoint_rec(rr, sc, pos, cell, syms, extra=None):
 def run_path(ctx, st, src, meta, path, calc, R, shard, cache, cur=None):
     """경로 하나 — 시작 끝점 (원자료 좌표 · UMA 단일점 = 원자료 단일점 0.01 eV 안 · 매니페스트 uma_relax — 이미 이완됐으면 0 걸음) →
     끝 끝점 (hop_endpoint 로 Li 하나만 옮김 · 이완) → 자리 검사 둘 → 끝점이 멀쩡하면 li2s_screen.uma_neb → 곡선 판독 → 기록 한 줄.
-    끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패 = failed (값 없음 · 멈춤 자리) · 끝점 자리 바뀜 = flagged site_reconstructed (NEB 안 돌림) ·
+    끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패 = failed (값 없음 · 기록하고 다음 경로 · 멈춤은 회수 C) · 끝점 자리 바뀜 = flagged site_reconstructed (NEB 안 돌림) ·
     봉우리 둘 이상 · 구경꾼 > 0.8 Å = flagged '안장점 하나 아님'."""
     f = path['family']
     fam = family_obj(f)
@@ -1844,32 +1846,28 @@ def neb_load(ctx, R, meta, plan, own=None):
     return recs
 
 
-def _first_failed(recs):
-    bad = sorted((r for r in recs if r['state'] == 'failed'), key=lambda r: r['idx'])
-    return bad[0] if bad else None
+def failed_brief(failed, n_reason=90):
+    """실패 경로 목록 → 'idx · path_id · 이유; …' (계획 순 · 이유는 n_reason 글자까지 — 판정 줄 · 멈춤 줄용 · 전체는 e3.json)."""
+    return '; '.join(f"{r['idx']} · {r['path_id']} · {str(r.get('reason') or '')[:n_reason]}" for r in sorted(failed, key=lambda r: r['idx']))
 
 
 def neb_todo(ctx, R, meta, plan, i, n):
-    """조각 i/n 이 맡은 경로 (계획 순 i 번째부터 n 개마다) 중 기록이 없는 것. 실패 기록이 하나라도 있으면 Stop (멈춘 자리 — 사용자 결정)."""
+    """조각 i/n 이 맡은 경로 (계획 순 i 번째부터 n 개마다) 중 기록이 없는 것 — failed 기록도 기록이다 (다시 붙여도 다시 안 돈다 ·
+    설정이 봉인이라 같은 설정으로 다시 돌려도 같은 곡선 · 멈춤은 회수 C 에서 — 사용자 결정)."""
     mine = plan['paths'][i::n]
     own = os.path.join(R, 'neb', f'paths.s{i}of{n}.jsonl')
     recs = neb_load(ctx, R, meta, plan, own=own)
-    bad = _first_failed(recs)
-    if bad is not None:
-        raise Stop(f"앞에서 멈춘 경로가 있다 — {bad['idx']} {bad['path_id']}: {bad['reason']} (사용자 결정 · 다시 붙여도 같은 자리에서 멈춘다)")
     done = {r['path_id'] for r in recs}
     return mine, [p for p in mine if p['path_id'] not in done], own
 
 
 def run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur=None, log=print):
-    """맡은 경로를 차례로 — 경로마다 기록 한 줄 (바로 flush · fsync). 다른 조각이 실패를 적었으면 다음 경로 전에 멈추고 ·
-    이 조각의 경로가 failed 면 적은 뒤 멈춘다 (멈춤 자리 — 사용자 결정)."""
-    cache = {}
+    """맡은 경로를 차례로 — 경로마다 기록 한 줄 (바로 flush · fsync). failed (끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패) 도
+    적고 다음 경로로 간다 (S0-1 U 단계와 같은 꼴 · 사용자 12-17 — 멈춤은 회수 C 에서). 예외 · 단일점 대조 실패 (Stop) 는 기록 없이
+    그 자리에서 멈춘다. → 이 조각이 이번에 적은 failed 수."""
+    cache, nfail = {}, 0
     for k, p in enumerate(todo, 1):
         recs = neb_load(ctx, R, meta, plan, own=own)
-        bad = _first_failed(recs)
-        if bad is not None:
-            raise Stop(f"다른 조각이 멈춘 경로 — {bad['idx']} {bad['path_id']}: {bad['reason']}")
         if p['path_id'] in {r['path_id'] for r in recs}:
             continue
         rec = run_path(ctx, st, src, meta, p, calc, R, f'{i}/{n}', cache, cur)
@@ -1878,9 +1876,8 @@ def run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur=None, log=pr
         log(f"[{i}/{n}] {k}/{len(todo)} 경로 {p['idx']}/{plan['n_paths']} {p['path_id']} {rec['state']}"
             f"{(' ' + ','.join(rec['flags'])) if rec['flags'] else ''} · NEB 걸음 {nb.get('n_steps', '—')} · CI {nb.get('ci_ran', '—')} · "
             f"{rec['wall_s']:.1f} s")
-        if rec['state'] == 'failed':
-            raise Stop(f"경로 {p['idx']}/{plan['n_paths']} {p['path_id']} — {rec['reason']} (멈춤 · 사용자 결정)")
-    return len(todo)
+        nfail += rec['state'] == 'failed'
+    return nfail
 
 
 def _records_digest(recs):
@@ -1935,15 +1932,14 @@ def g0_6_pick(src, plan, by, prof):
 
 def neb_collect(ctx, st, src, plan, meta, R, log=print):
     """기록 → 곡선 판독 다시 셈 (기록 값으로 · 기록된 판독과 같아야) → 묶음마다 li2s_screen.e3_summary → G0 ⑥ 고르기 → neb_collect/.
-    기록 없는 경로 · 실패 경로가 있으면 쓰지 않고 Stop · 고르기가 안 되면 쓰고 (E3 줄은 남긴다) Stop."""
+    기록 없는 경로가 있으면 쓰지 않고 Stop · 실패 경로가 있거나 고르기가 안 되면 neb_collect/ 를 쓴 뒤 (E3 줄 · 고르기 시도 ·
+    실패 목록은 남긴다 — failed 는 e3_summary 대로 번진다) Stop (멈춤 자리 C · 다시 불러도 같은 Stop)."""
     recs = neb_load(ctx, R, meta, plan)
     by = {r['path_id']: r for r in recs}
     miss = [p['path_id'] for p in plan['paths'] if p['path_id'] not in by]
     if miss:
         raise Stop(f"기록 없는 경로 {len(miss)}/{plan['n_paths']} (예 {miss[:2]}) — 기록 수 ≠ 계획 (블록을 다시 붙이면 남은 경로만 돈다)")
-    bad = _first_failed(recs)
-    if bad is not None:
-        raise Stop(f"실패 경로 {bad['idx']} {bad['path_id']} — {bad['reason']} (사용자 결정)")
+    failed = sorted((r for r in recs if r['state'] == 'failed'), key=lambda r: r['idx'])
     prof = {}
     for p in plan['paths']:
         r = by[p['path_id']]
@@ -1980,6 +1976,7 @@ def neb_collect(ctx, st, src, plan, meta, R, log=print):
     e3 = {'schema': SCHEMA_S03_E3, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
           'tool': TOOL_SHA16, 'records_sha256': _records_digest(recs), 'n_paths': plan['n_paths'], 'flags': nflag, 'far_asymmetric': n_asym,
           'families': rows, 'g0_6_pick': pick,
+          'failed_paths': [{'idx': r['idx'], 'path_id': r['path_id'], 'reason': r['reason']} for r in failed],
           'note': 'E3 줄 (UMA) — 순위 · G1 · G4 판정은 여기서 안 한다 · G0 ⑥ 숫자 판정은 S0-5 DFT NEB 뒤 (gate_g0) · 값은 절대값으로 인용하지 않는다'}
     cdir = os.path.join(R, 'neb_collect')
     tmp = cdir + '.tmp'
@@ -2001,8 +1998,11 @@ def neb_collect(ctx, st, src, plan, meta, R, log=print):
         log(f'  회수 — 앞 회수 {_rel(cdir)} 와 같다 (그대로 둔다)')
     else:
         os.rename(tmp, cdir)
-        log(f"  회수 끝 — 경로 {len(recs)}/{plan['n_paths']} · 표지 {sum(nflag.values())} · E3 줄 3 묶음 · G0 ⑥ "
+        log(f"  회수 끝 — 경로 {len(recs)}/{plan['n_paths']} · 실패 {len(failed)} · 표지 {sum(nflag.values())} · E3 줄 3 묶음 · G0 ⑥ "
             f"{'고르기 됨 (Zr · CuI 홉 하나씩)' if pick['status'] == 'ok' else '고르기 불가'} ({_rel(cdir)})")
+    if failed:
+        raise Stop(f"실패 경로 {len(failed)} ({failed_brief(failed)}) · G0 ⑥ {'고르기 됨' if pick['status'] == 'ok' else '고르기 불가'} "
+                   f"(사용자 결정 · E3 줄 · 실패 목록은 neb_collect/e3.json 에 남았다)")
     if pick['status'] != 'ok':
         raise Stop(f"G0 ⑥ 고르기 불가 — {pick['reason']} (사용자 결정 · E3 줄은 neb_collect/e3.json 에 남았다)")
     return e3
@@ -2010,7 +2010,7 @@ def neb_collect(ctx, st, src, plan, meta, R, log=print):
 
 def _neb_counts(R):
     """판정 줄 · watch 용 셈 — 줄마다 느슨히 읽는다 (잘린 줄 · 다른 형식은 건너뜀 · 판정은 neb-collect 가 한다)."""
-    n = {'total': 0, 'failed': 0, 'flagged': 0, 'site_reconstructed': 0, '안장점 하나 아님': 0}
+    n = {'total': 0, 'failed': 0, 'flagged': 0, 'site_reconstructed': 0, '안장점 하나 아님': 0, 'failed_list': []}
     for p in neb_rec_paths(R):
         for raw in open(p, 'rb').read().split(b'\n'):
             try:
@@ -2021,6 +2021,8 @@ def _neb_counts(R):
                 continue
             n['total'] += 1
             n['failed'] += rec.get('state') == 'failed'
+            if rec.get('state') == 'failed':
+                n['failed_list'].append({'idx': rec.get('idx', 0), 'path_id': rec.get('path_id', '?'), 'reason': rec.get('reason')})
             n['flagged'] += rec.get('state') == 'flagged'
             for x in ('site_reconstructed', '안장점 하나 아님'):
                 n[x] += x in (rec.get('flags') or [])
@@ -2047,12 +2049,14 @@ def verdict_s03(R):
     core = (f"경로 {c['total']}/{N} · 실패 {c['failed']} · 표지 {c['flagged']} (안장점 하나 아님 {c['안장점 하나 아님']} · "
             f"site_reconstructed {c['site_reconstructed']})")
     picked = e3 is not None and (e3.get('g0_6_pick') or {}).get('status') == 'ok'
-    if picked and not stop:
+    fl = f" · 실패 경로 {c['failed']} ({failed_brief(c['failed_list'], 60)})" if c['failed'] else ''
+    gp = '' if e3 is None else (' · G0 ⑥ 고르기 됨' if picked else ' · G0 ⑥ 고르기 불가')
+    if picked and not stop and not c['failed']:
         s = f"S0-3 기준 채움 ({core} · 먼 경로 비대칭 {e3.get('far_asymmetric')} — 기록만) · G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5)"
-    elif stop:
-        s = f"S0-3 멈춤 (사용자 결정) ({core}){' · G0 ⑥ 고르기 불가' if e3 is not None and not picked else ''}"
+    elif stop or e3 is not None:   # 회수 (C) 가 실패 경로 · 고르기 불가로 끝났으면 멈춤 줄이 아직 없어도 멈춤 자리다
+        s = f"S0-3 멈춤 (사용자 결정) ({core}){fl}{gp}"
     else:
-        s = f'S0-3 진행 중 ({core})'
+        s = f'S0-3 진행 중 ({core}){fl}'
     tail = f' · 멈춘 자리: {stop}' if stop else ''
     return f'판정 {s} — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤){tail}'
 
@@ -2073,7 +2077,7 @@ def export_s03(ctx, R, out, log=print):
     if os.path.exists(tmp):
         shutil.rmtree(tmp)
     os.makedirs(os.path.join(tmp, 'neb', 'logs'))
-    for fn in ('neb_meta.json', 'neb_plan.json', 'plan.txt', 'software.json', 'STOPPED.txt', 'run.mode'):
+    for fn in ('neb_meta.json', 'neb_plan.json', 'plan.txt', 'software.json', 'STOPPED.txt', 'run.mode', 'gpu_gate.txt'):
         if os.path.exists(os.path.join(R, fn)):
             shutil.copyfile(os.path.join(R, fn), os.path.join(tmp, fn))
     body = ''.join(json.dumps(r, ensure_ascii=False, allow_nan=False) + '\n' for r in recs).encode('utf-8')
@@ -2395,15 +2399,16 @@ def main(argv=None):
             mine, todo, own = neb_todo(ctx, R, meta, plan, i, n)
             print(f'[{i}/{n}] 맡은 경로 {len(mine)} · 이미 기록 {len(mine) - len(todo)} · 남은 {len(todo)}', flush=True)
             cur = _Cur(R, i, n)
+            nf = 0
             if todo:
                 calc, info = load_calc_checked(ctx, a.device)
                 try:
-                    run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur, log=lambda s: print(s, flush=True))
+                    nf = run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur, log=lambda s: print(s, flush=True))
                 except Stop:
                     cur.set(stage='멈춤')
                     raise
             cur.set(path='—', stage='끝', step='', fmax='')
-            print(f'[{i}/{n}] 끝', flush=True)
+            print(f'[{i}/{n}] 끝' + (f' — 이번에 failed {nf} (적고 넘어감 · 회수 C 에서 멈춘다)' if nf else ''), flush=True)
             return 0
         if a.cmd in ('picks', 'qe-check', 'qe-collect'):
             require_run(ctx, R)
@@ -3287,38 +3292,75 @@ def _selftest_s03(ctx, seal, tmp, chk, stops):
     rm_ = rp_try(ctx, st, src, meta, pz, _ToyHop(mid=0.5), R2, '0/1', {}) or {}
     chk(rm_.get('state') == 'flagged' and rm_['flags'] == ['안장점 하나 아님'] and rm_['profile']['n_peaks'] == 2 and rm_['neb']['converged']
         and rm_['profile']['escape']['status'] == 'flagged', "⑱ 곡선 봉우리 둘 (장난감 mid) → '안장점 하나 아님' 표지 (값은 기록 · ok 아님)")
-    R3 = os.path.join(T, 'run3')
-    shutil.copytree(R, R3, ignore=shutil.ignore_patterns('neb_collect*'))
-    bad_line = json.dumps(rn, ensure_ascii=False)
-    p3 = os.path.join(R3, 'neb', 'paths.s0of1.jsonl')
-    L3 = open(p3, encoding='utf-8').read().splitlines()
-    L3 = [bad_line if json.loads(x)['path_id'] == pz['path_id'] else x for x in L3]
-    open(p3, 'w', encoding='utf-8').write('\n'.join(L3) + '\n')
-    chk(stops(lambda: neb_todo(ctx, R3, meta, plan, 0, 1), '앞에서 멈춘 경로') and stops(lambda: neb_collect(ctx, st, src, plan, meta, R3, log=lambda s: None), '실패 경로')
-        and not os.path.exists(os.path.join(R3, 'neb_collect')),
-        '⑱ 음성: 실패 기록이 있으면 다시 붙여도 그 자리에서 멈춤 · 회수도 멈춤 (neb_collect 없음)')
+    # 실패 경로 — 적고 다음 경로로 (S0-1 U 단계와 같은 꼴 · 사용자 12-17) → 회수 C 가 E3 줄 · 고르기를 쓴 뒤 멈춘다
     R4 = os.path.join(T, 'run4')
     os.makedirs(os.path.join(R4, 'neb'))
     shutil.copyfile(os.path.join(R, 'neb_meta.json'), os.path.join(R4, 'neb_meta.json'))
     shutil.copyfile(os.path.join(R, 'neb_plan.json'), os.path.join(R4, 'neb_plan.json'))
     keep_rp = globals()['run_path']
-    globals()['run_path'] = lambda *a, **k: dict(keep_rp(*a, **k), state='failed', flags=[], reason='시험 실패')
+    todo4 = [p for p in plan['paths'] if p['family'] == 'CuI']
+
+    def rp_first_fails(ctx_, st_, src_, meta_, path_, calc_, *a, **k):   # 첫 경로만 NEB 미수렴 (장난감 noise · 40 걸음) · 나머지는 그대로
+        if path_['idx'] == todo4[0]['idx']:
+            return keep_rp(ctx_, st_short, src_, meta_, path_, _ToyHop(noise=0.3), *a, **k)
+        return keep_rp(ctx_, st_, src_, meta_, path_, calc_, *a, **k)
+    globals()['run_path'] = rp_first_fails
     try:
-        todo4 = [p for p in plan['paths'] if p['family'] == 'CuI']
-        chk(stops(lambda: run_neb(ctx, st, src, meta, plan, R4, toy, 0, 1, todo4, os.path.join(R4, 'neb', 'paths.s0of1.jsonl'), log=lambda s: None),
-                  '멈춤 · 사용자 결정') and len(open(os.path.join(R4, 'neb', 'paths.s0of1.jsonl')).read().splitlines()) == 1,
-            '⑱ 음성: 경로가 failed 면 그 한 줄을 적고 그 자리에서 멈춤 (다음 경로 안 돎)')
+        try:
+            nf4 = run_neb(ctx, st, src, meta, plan, R4, toy, 0, 1, todo4, os.path.join(R4, 'neb', 'paths.s0of1.jsonl'), log=lambda s: None)
+        except Stop:
+            nf4 = None
     finally:
         globals()['run_path'] = keep_rp
+    L4 = [json.loads(x) for x in open(os.path.join(R4, 'neb', 'paths.s0of1.jsonl'), encoding='utf-8').read().splitlines()]
+    chk(nf4 == 1 and [x['idx'] for x in L4] == [p['idx'] for p in todo4] and L4[0]['state'] == 'failed' and 'NEB 미수렴' in L4[0]['reason']
+        and all(x['state'] == 'ok' for x in L4[1:]),
+        '⑱ 경로가 failed (NEB 미수렴) 여도 그 줄을 적고 다음 경로로 간다 — 4 경로 다 기록 (failed 1 · ok 3)')
     R7 = os.path.join(T, 'run7')
     os.makedirs(os.path.join(R7, 'neb'))
     for fn in ('neb_meta.json', 'neb_plan.json'):
         shutil.copyfile(os.path.join(R, fn), os.path.join(R7, fn))
     open(os.path.join(R7, 'neb', 'paths.s1of2.jsonl'), 'w', encoding='utf-8').write(json.dumps(rn, ensure_ascii=False) + '\n')
     todo7 = [p for p in plan['paths'] if p['path_id'] != pz['path_id']][:2]
-    chk(stops(lambda: run_neb(ctx, st, src, meta, plan, R7, toy, 0, 2, todo7, os.path.join(R7, 'neb', 'paths.s0of2.jsonl'), log=lambda s: None),
-              '다른 조각이 멈춘 경로') and not os.path.exists(os.path.join(R7, 'neb', 'paths.s0of2.jsonl')),
-        '⑱ 음성: 다른 조각이 실패를 적었으면 다음 경로 전에 멈춤 (새 경로 안 돎)')
+    try:
+        nf7 = run_neb(ctx, st, src, meta, plan, R7, toy, 0, 2, todo7, os.path.join(R7, 'neb', 'paths.s0of2.jsonl'), log=lambda s: None)
+    except Stop:
+        nf7 = None
+    chk(nf7 == 0 and len(open(os.path.join(R7, 'neb', 'paths.s0of2.jsonl'), encoding='utf-8').read().splitlines()) == 2,
+        '⑱ 다른 조각의 failed 기록이 있어도 이 조각은 맡은 경로를 다 돈다 (멈추지 않는다)')
+    R3 = os.path.join(T, 'run3')
+    shutil.copytree(R, R3, ignore=shutil.ignore_patterns('neb_collect*'))
+    p3 = os.path.join(R3, 'neb', 'paths.s0of1.jsonl')
+    L3 = open(p3, encoding='utf-8').read().splitlines()
+    L3 = [json.dumps(rn, ensure_ascii=False) if json.loads(x)['path_id'] == pz['path_id'] else x for x in L3]
+    open(p3, 'w', encoding='utf-8').write('\n'.join(L3) + '\n')
+    msg3 = []
+
+    def col3():
+        try:
+            neb_collect(ctx, st, src, plan, meta, R3, log=lambda s: None)
+        except Stop as e:
+            msg3.append(str(e))
+            raise
+    e3p = os.path.join(R3, 'neb_collect', 'e3.json')
+    chk(neb_todo(ctx, R3, meta, plan, 0, 1)[1] == [] and stops(col3, '실패 경로 1 (') and os.path.exists(e3p)
+        and f"{pz['idx']} · {pz['path_id']} · NEB 미수렴" in msg3[0] and 'G0 ⑥ 고르기 됨' in msg3[0]
+        and json.load(open(e3p))['failed_paths'] == [{'idx': pz['idx'], 'path_id': pz['path_id'], 'reason': rn['reason']}]
+        and json.load(open(e3p))['families']['Zr8c']['E3_escape_min']['status'] == 'failed'
+        and json.load(open(e3p))['g0_6_pick']['status'] == 'ok',
+        '⑱ failed 기록은 다시 안 돈다 · 회수 C 는 E3 줄 (그 묶음 탈출 최소 = failed) · 고르기 (Zr = 4b · 됨) · 실패 목록을 쓴 뒤 멈춤 (경로 · 이유 · 고르기 됨)')
+    tb3 = _tree_bytes(os.path.join(R3, 'neb_collect'))
+    v3a = verdict(R3)
+    chk(stops(col3, '실패 경로 1 (') and msg3[1] == msg3[0] and _tree_bytes(os.path.join(R3, 'neb_collect')) == tb3
+        and v3a.startswith('판정 S0-3 멈춤 (사용자 결정) (경로 15/15 · 실패 1 ') and f"실패 경로 1 ({pz['idx']} · {pz['path_id']} · NEB 미수렴" in v3a
+        and ' · G0 ⑥ 고르기 됨' in v3a and '기준 채움' not in v3a,
+        '⑱ 다시 붙여도 같은 C 멈춤 (회수 그대로) · 판정 줄 = 멈춤 · 실패 경로 목록 · G0 ⑥ 고르기 됨 (멈춤 줄이 아직 없어도 기준 채움이 아니다)')
+    open(os.path.join(R3, 'STOPPED.txt'), 'w').write(f'PHASE=C\n회수 — ⛔ {msg3[0]}\n')
+    out3 = os.path.join(T, 'export3')
+    st3 = export_s03(ctx, R3, out3, log=lambda s: None)
+    chk(verdict(R3).startswith('판정 S0-3 멈춤 (사용자 결정) (경로 15/15 · 실패 1 ') and st3['collect'] and st3['g0_6_pick'] == 'ok'
+        and os.path.exists(os.path.join(out3, 'STOPPED.txt')) and os.path.exists(os.path.join(out3, 'neb_collect', 'e3.json')),
+        '⑱ C 에서 멈춘 런도 회수 묶음이 된다 (STOPPED · e3.json · 실패 기록이 같이 간다)')
     # ⑲ 회수
     e3 = neb_collect(ctx, st, src, plan, meta, R, log=lambda s: None)
     fam_esc = lambda f: [r for r in recs if r['family'] == f and r['kind'] == 'escape']
@@ -3364,6 +3406,21 @@ def _selftest_s03(ctx, seal, tmp, chk, stops):
     open(os.path.join(R5, 'STOPPED.txt'), 'w').write('PHASE=C\n회수 — G0 ⑥ 고르기 불가 (시험)\n')
     chk('S0-3 멈춤 (사용자 결정)' in verdict(R5) and 'G0 ⑥ 고르기 불가' in verdict(R5) and '안장점 하나 아님 1' in verdict(R5),
         '⑲ 판정 줄 — 고르기 불가로 멈추면 S0-3 멈춤 · 표지 셈 · 멈춘 자리')
+    R9 = os.path.join(T, 'run9')
+    shutil.copytree(R, R9, ignore=shutil.ignore_patterns('neb_collect*'))
+    rz = rp_try(ctx, st_short, src, meta, next(p for p in plan['paths'] if p['path_id'] == zmin['path_id']), _ToyHop(noise=0.3), R2, '0/1', {}) or {}
+    p9 = os.path.join(R9, 'neb', 'paths.s0of1.jsonl')
+    L9 = [json.dumps(rz, ensure_ascii=False) if json.loads(x)['path_id'] == zmin['path_id'] else x for x in open(p9, encoding='utf-8').read().splitlines()]
+    open(p9, 'w', encoding='utf-8').write('\n'.join(L9) + '\n')
+    msg9 = []
+    try:
+        neb_collect(ctx, st, src, plan, meta, R9, log=lambda s: None)
+    except Stop as e:
+        msg9.append(str(e))
+    e39 = os.path.join(R9, 'neb_collect', 'e3.json')
+    chk(rz.get('state') == 'failed' and msg9 and msg9[0].startswith('실패 경로 1 (') and 'G0 ⑥ 고르기 불가' in msg9[0] and os.path.exists(e39)
+        and json.load(open(e39))['g0_6_pick']['status'] == 'impossible' and ' · G0 ⑥ 고르기 불가' in verdict(R9),
+        '⑲ 고른 Zr 상태 (4b) 의 탈출 홉이 failed → 회수는 쓰고 멈춤 · 멈춤 줄 · 판정 줄에 G0 ⑥ 고르기 불가')
     R6 = os.path.join(T, 'run6')
     shutil.copytree(R, R6, ignore=shutil.ignore_patterns('neb_collect*'))
     p6 = os.path.join(R6, 'neb', 'paths.s0of1.jsonl')
@@ -3386,6 +3443,8 @@ def _selftest_s03(ctx, seal, tmp, chk, stops):
         '⑲ 판정 줄 — 앞 런의 회수 (고르기 됨) 가 있어도 이번 런이 멈췄으면 S0-3 멈춤 (멈춤이 이긴다)')
     # ⑳ 내보내기 · 잘린 줄
     out = os.path.join(T, 'export')
+    gate_line = "2026-12-17 10:00:00\tCHECK\tGPU 프로세스별 조회 막힘 → 합계 3817 MiB · 사용률 18/20/13 % 로 판단 (사용자 12-17 '합계와 사용률')\n"
+    open(os.path.join(R, 'gpu_gate.txt'), 'w', encoding='utf-8').write(gate_line)
     stx = export_s03(ctx, R, out, log=lambda s: None)
     allf = [os.path.join(dp, fn) for dp, _, fns in os.walk(out) for fn in fns]
     leak = [p for p in allf if not p.endswith('.gz') and (tmp in open(p, encoding='utf-8', errors='replace').read()
@@ -3395,8 +3454,9 @@ def _selftest_s03(ctx, seal, tmp, chk, stops):
     chk(stx['collect'] and stx['g0_6_pick'] == 'ok' and n_gz == 15 and not leak
         and all(S._sha256_file(os.path.join(out, ln.split('  ', 1)[1])) == ln.split('  ', 1)[0] for ln in open(os.path.join(out, 'SHA256SUMS')).read().splitlines())
         and os.path.exists(os.path.join(out, 'neb', 'images.extxyz.gz')) and os.path.exists(os.path.join(out, 'neb_collect', 'e3.json'))
-        and len(glob.glob(os.path.join(out, 'neb', 'logs', 'p*.log'))) == 15,
-        '⑳ 내보내기 — 경로 기록 15 (gz) · 상 구조 · FIRE 로그 15 · neb_collect · SHA256SUMS 맞음 · 홈 · tmp 경로 없음')
+        and len(glob.glob(os.path.join(out, 'neb', 'logs', 'p*.log'))) == 15
+        and open(os.path.join(out, 'gpu_gate.txt'), encoding='utf-8').read() == gate_line,
+        '⑳ 내보내기 — 경로 기록 15 (gz) · 상 구조 · FIRE 로그 15 · neb_collect · GPU 문 기록 (막힌 갈래 한 줄) · SHA256SUMS 맞음 · 홈 · tmp 경로 없음')
     chk(stops(lambda: export_s03(ctx, R, out, log=lambda s: None), '덮어쓰지 않는다'), '⑳ 음성: 내보낼 폴더가 있으면 덮어쓰지 않는다')
     pr = os.path.join(R, 'neb', 'paths.s0of1.jsonl')
     pr0 = open(pr, encoding='utf-8').read()

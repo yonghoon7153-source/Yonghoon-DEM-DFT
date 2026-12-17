@@ -6,10 +6,13 @@
 #          '## 다시 붙는 법' 의 두 줄 (fix-tail · 누출 정리) — 노트에서 그대로 꺼낸다 (고쳐 쓰지 않는다)
 #   bash tools/doping/test_stage0_s03_kgy_blocks.sh       # 구조 + 양성 + 음성 (몇 분 — 장난감 NEB 15 경로 × 여러 번 · tmux)
 #   ONLY="n1 np" (일부만)  VERBOSE=1 (블록 출력)  KEEP=1 (임시 폴더 남김)  PY_TEST=<numpy·scipy·ase python>
-#   ONLY 이름 (화면 이름표와 다를 수 있다): n1 n2 n2b n3 nk1 nk2 np · p1 (p1a–g · n7) · n10 (n8a · n8b · n10 · n9 · n9b · n10b) · nnoise (nn · nn2 · nn3) · npush (np2) · nmid (nm) · nbump (nb)
+#   ONLY 이름 (화면 이름표와 다를 수 있다): n1 n2 n2b n3 nk1 nk2 np · gq (gr2–gr8 · gm1–gm9 — GPU 문 ① 만) · gr1 (막힌 계정 끝까지) ·
+#     p1 (p1a–g · n7) · n10 (n8a · n8b · n10 · n9 · n9b · n10b) · nnoise (nn · nn2 · nn3) · npush (np2) · nmid (nm) · nbump (nb)
 #
 # 대역 (가짜): fairchem (구동기의 매끈한 장난감 _ToyHop · 진짜처럼 hf_hub_download 로 체크포인트를 연다 · 선택지는 환경변수
-#   FAKE_UMA_MID · NOISE · BUMP · PUSH · SLOW) · huggingface_hub · torch · 판 메타데이터 (fairchem-core 2.21.0 · ase 3.29.0) · nvidia-smi · hostname ·
+#   FAKE_UMA_MID · NOISE · BUMP · PUSH · SLOW · GATE) · huggingface_hub · torch · 판 메타데이터 (fairchem-core 2.21.0 · ase 3.29.0) · hostname ·
+#   nvidia-smi (FAKE_GPU_USED · FAKE_GPU_APPS · FAKE_GPU_APPS_MODE = restricted | restricted_err | other | empty1 | badline | hang ·
+#   FAKE_GPU_UTIL = 부를 때마다 다음 사용률 · FAKE_GPU_UTIL_CTR = 그 셈 파일) ·
 #   S0 원자료 (구동기 _fake_s0_src — 커밋된 것과 같은 C* 이름 · 장난감 이완 · DFT 단일점 = 장난감 − 1000 eV · Zr 4b 가 낮게).
 # 진짜: li2s_stage0_run.py · run_li2s_stage0_kgy.sh · watch_li2s_stage0.sh · li2s_screen.py · li2s_orbits.py · ASE (NEB · FIRE · IDPP) ·
 #   numpy · tmux · flock · git (가짜 원격 · 실제 commit / push).
@@ -111,7 +114,7 @@ ln -s ../fc/fairchem "$T/stub/fc219/fairchem"
 cat > "$T/stub/fc/fairchem/core/__init__.py" <<'EOF'
 """가짜 fairchem (S0-3) — 진짜처럼 hf_hub_download 로 체크포인트 · 기준 yaml 을 열고 · 구동기의 매끈한 장난감 (__main__._ToyHop) 을 준다.
 FAKE_UMA_MID=깊이 · FAKE_UMA_NOISE=크기 · FAKE_UMA_BUMP=x,y,z · FAKE_UMA_PUSH=x,y,z · FAKE_UMA_SLOW=초 (구동기 _ToyHop 선택지) ·
-FAKE_UMA_GATE=원소,x,y,z,r — bump · push 를 그 원소가 그 점 r 안에 있는 구조에만 (한 묶음만 건드린다 · 다른 묶음의 시작 끝점은 그대로)."""
+FAKE_UMA_GATE=원소,x,y,z,r — bump · push · noise 를 그 원소가 그 점 r 안에 있는 구조에만 (한 묶음 · 한 홉만 건드린다 · 다른 묶음의 시작 끝점은 그대로)."""
 import os, sys
 import numpy as np
 from ase.calculators.calculator import all_changes
@@ -175,6 +178,7 @@ def FAIRChemCalculator(predictor, task_name=None, **kw):
                         on = on or float(np.linalg.norm((f - np.round(f)) @ c)) < gr
             self.bump = opt.get("bump") if on else None
             self.push = opt.get("push") if on else None
+            self.noise = opt.get("noise", 0.0) if on else 0.0
             super().calculate(atoms, properties, system_changes)
 
     return _Gated(**opt)
@@ -192,7 +196,19 @@ u=${FAKE_GPU_USED:-500}
 case "$*" in
   *query-gpu=memory.used,memory.total*) echo "$u, 24576" ;;
   *query-gpu=memory.used*) echo "$u" ;;
-  *query-compute-apps*) [ -n "${FAKE_GPU_APPS:-}" ] && printf '%s\n' "$FAKE_GPU_APPS" | tr ';' '\n'; true ;;
+  *query-gpu=utilization.gpu*)   # 부를 때마다 다음 값 (끝나면 마지막 값) — 셈은 FAKE_GPU_UTIL_CTR 파일
+    f=${FAKE_GPU_UTIL_CTR:-}; n=0; [ -n "$f" ] && n=$(cat "$f" 2>/dev/null); n=${n:-0}; [ -n "$f" ] && echo $((n + 1)) > "$f"
+    read -r -a v <<< "${FAKE_GPU_UTIL:-0}"; i=$(( n < ${#v[@]} ? n : ${#v[@]} - 1 )); echo "${v[$i]}" ;;
+  *query-compute-apps*)
+    case "${FAKE_GPU_APPS_MODE:-ok}" in
+      restricted) echo "Process-level GPU information is restricted."; exit 1 ;;
+      restricted_err) echo "Process-level GPU information is restricted." >&2; exit 1 ;;
+      other) echo "Failed to initialize NVML: Unknown Error"; exit 1 ;;
+      empty1) exit 1 ;;
+      badline) echo "4242, [N/A]" ;;
+      hang) sleep 30 ;;
+      *) [ -n "${FAKE_GPU_APPS:-}" ] && printf '%s\n' "$FAKE_GPU_APPS" | tr ';' '\n'; true ;;
+    esac ;;
   *) echo "fake nvidia-smi" ;;
 esac
 EOF
@@ -243,10 +259,13 @@ n_into = sum(q['from'] == p['from'] for q in plan['paths'] if q['family'] == 'Zr
 r8 = src['rows']['Zr8c_cstar']
 zr = np.asarray(r8['positions_A'], float)[r8['symbols'].index('Zr')]
 gate = 'Zr,' + ','.join(f'{x:.6f}' for x in zr) + ',0.5'
-print(seal, ks, plan['spec'], ','.join(f'{x:.6f}' for x in bump), ','.join(f'{x:.6f}' for x in a), n_into, gate)
+pn = next(q for q in plan['paths'] if q['family'] == 'Zr8c' and q['kind'] == 'escape' and (q['from'], q['to']) == (30, 18))
+mid = cl.Li[30].astype(float) @ to_cart + 0.5 * (cl.mic_vec(cl.Li[18] - cl.Li[30])[0][0].astype(float) @ to_cart)
+ngate = 'Li,' + ','.join(f'{x:.6f}' for x in mid) + ',0.5'   # 그 홉 가운데를 Li 가 지날 때만 (다른 경로 · 끝점은 그대로)
+print(seal, ks, plan['spec'], ','.join(f'{x:.6f}' for x in bump), ','.join(f'{x:.6f}' for x in a), n_into, gate, ngate, pn['idx'], pn['path_id'])
 PY
 ) || { echo "⛔ 장난감 원자료 만들기 실패"; exit 2; }
-read -r FAKE_SEAL FAKE_KS FAKE_SPEC BUMP_AT PUSH_AT N_INTO GATE <<<"$GEN"
+read -r FAKE_SEAL FAKE_KS FAKE_SPEC BUMP_AT PUSH_AT N_INTO GATE NGATE NIDX NPID <<<"$GEN"
 FAKE_MAN=$(sha256sum < "$SEED/$M/manifest.json" | cut -c1-64)
 [ "$FAKE_SPEC" = "$EP_0" ] || { echo "⛔ 장난감 원자료의 경로 계획 ($FAKE_SPEC) ≠ 노트 EP ($EP_0)"; exit 2; }
 
@@ -394,6 +413,68 @@ if want np; then
   neg "== ⑤" "경로 수가 달라 돌리지 않는다" && nosession np; say "np 블록 경로 수 (EP) ≠ 계획 → ⑤ neb-plan 에서 멈춤 (러너 안 띄움)" $?
 fi
 
+# ---------------------------------------------------------------- GPU 문 (kgy 프로세스별 조회 막힘 · 사용자 12-17 '합계와 사용률' · 문턱 30 %)
+gq_case() {  # gq_case <case> <블록> [ENV...] — 새 홈에서 블록 (사용률 셈 파일은 그 case 안)
+  local cid=$1 b=$2; shift 2
+  mk_home "$cid" "$T/base_good.git" fc || return 9
+  run "$cid" "$b" FAKE_GPU_UTIL_CTR="$T/$cid/util.ctr" "$@"
+}
+if want gq; then
+  gq_case gr2 "$B3_EP" FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='30 30 30'
+  grep -aqF "  GPU 프로세스별 조회 막힘 → 합계 500 MiB · 사용률 30/30/30 % 로 판단 (사용자 12-17 '합계와 사용률')" "$LAST_OUT" && neg "== ⑤" "경로 수가 달라"
+  say "gr2 막힘 + 사용률 30/30/30 (문턱 = 30) → ① 지남 · 판단 한 줄 (이 블록은 ⑤ 경로 수로 멈추게 바꾼 것 · 러너 안 띄움)" $?
+  gq_case gr3 "$B3" FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='0 0 31'
+  neg "== ① GPU" "프로세스별 조회 막힘 · 사용률 0/0/31 % \(30 % 넘음" && nosession gr3
+  say "gr3 막힘 + 셋째 사용률 31 % → ① 에서 멈춤 (세 번 다 본다 · 문턱 바로 위)" $?
+  gq_case gr4 "$B3" FAKE_GPU_APPS_MODE=other
+  neg "== ① GPU" "프로세스별 조회 실패 \(rc 1 · Failed to initialize NVML" && nosession gr4
+  say "gr4 다른 오류 글 (rc 1) → ① 에서 멈춤 (모르면 안 쓴다)" $?
+  gq_case gr5 "$B3" FAKE_GPU_APPS_MODE=empty1
+  neg "== ① GPU" "프로세스별 조회 실패 \(rc 1 · 빈 출력\)" && nosession gr5
+  say "gr5 rc 1 · 빈 출력 → ① 에서 멈춤" $?
+  gq_case gr6 "$B3" FAKE_GPU_APPS_MODE=badline
+  neg "== ① GPU" "프로세스 줄을 못 읽었다 \(4242, \[N/A\]\)" && nosession gr6
+  say "gr6 rc 0 인데 정수 아닌 프로세스 줄 → ① 에서 멈춤" $?
+  gq_case gr7 "$B3" FAKE_GPU_USED='[N/A]'
+  neg "== ① GPU" "GPU 합계를 못 읽었다" && nosession gr7
+  say "gr7 합계를 못 읽음 → ① 에서 멈춤" $?
+  t0=$SECONDS; gq_case gr8 "$B3" FAKE_GPU_APPS_MODE=hang; dt=$((SECONDS - t0))
+  neg "== ① GPU" "프로세스별 조회 실패 \(rc 124" && [ "$dt" -lt 25 ] && nosession gr8
+  say "gr8 안 끝나는 프로세스 조회 → 10 초에 끊고 ① 에서 멈춤 (${dt} 초)" $?
+  # 블록 ① 지킴 줄을 하나씩 깬 블록 — 위 시험이 빨개져야 한다 (⑤ 경로 수로 멈추게 바꾼 블록이라 ① 을 지나도 러너는 안 뜬다)
+  gm() {  # gm <이름> <옛 글> <새 글> <원래 시험: ① 멈춤 무늬 | pass5> <case> [ENV...]
+    local name=$1 old=$2 new=$3 want=$4 cid=$5; shift 5
+    local rest=${B3_EP/"$old"/}
+    if [ "$rest" = "$B3_EP" ] || [[ $rest == *"$old"* ]]; then say "$name — 깰 글이 블록에 꼭 한 번 있어야 한다" 1; return; fi
+    gq_case "$cid" "${B3_EP/"$old"/"$new"}" "$@"
+    if [ "$want" = pass5 ]; then neg "== ⑤" "경로 수가 달라"; else neg "== ① GPU" "$want"; fi
+    [ $? -ne 0 ]; say "$name" $?
+  }
+  gm "gm1 막힘 글 정확히 — 지우면 다른 오류 글 (gr4) 이 ① 을 지난다" '[ "$t" = "Process-level GPU information is restricted." ] ||' 'true ||' "프로세스별 조회 실패" gm1 FAKE_GPU_APPS_MODE=other
+  gm "gm2 같은 줄 — 지우면 rc 1 빈 출력 (gr5) 도 ① 을 지난다" '[ "$t" = "Process-level GPU information is restricted." ] ||' 'true ||' "프로세스별 조회 실패" gm2 FAKE_GPU_APPS_MODE=empty1
+  gm "gm3 사용률 문턱 — 지우면 31 % (gr3) 가 ① 을 지난다" '[[ $v =~ ^[0-9]+$ ]] && [ "$v" -le $GPU_UTIL_MAX ] ||' 'true ||' "사용률 0/0/31" gm3 FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='0 0 31'
+  gm "gm4 사용률 세 번 — 한 번만 보면 셋째 31 % (gr3) 가 ① 을 지난다" 'for i in 1 2 3; do' 'for i in 1; do' "사용률 0/0/31" gm4 FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='0 0 31'
+  gm "gm5 문턱 30 → 31 이면 31 % (gr3) 가 ① 을 지난다" 'GPU_UTIL_MAX=30;' 'GPU_UTIL_MAX=31;' "사용률 0/0/31" gm5 FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='0 0 31'
+  gm "gm6 문턱 30 → 29 이면 30/30/30 (gr2) 이 ① 에서 멈춘다" 'GPU_UTIL_MAX=30;' 'GPU_UTIL_MAX=29;' pass5 gm6 FAKE_GPU_APPS_MODE=restricted FAKE_GPU_UTIL='30 30 30'
+  gm "gm7 프로세스 줄 꼴 — 지우면 정수 아닌 줄 (gr6) 의 멈춤 이유가 바뀐다" '[[ $v =~ ^[[:space:]]*[0-9]+,[[:space:]]*([0-9]+)[[:space:]]*$ ]] ||' 'true ||' "프로세스 줄을 못 읽었다" gm7 FAKE_GPU_APPS_MODE=badline
+  gm "gm8 합계 정수 — 지우면 합계 못 읽음 (gr7) 의 멈춤 이유가 바뀐다" '[[ $u =~ ^[0-9]+$ ]] ||' 'true ||' "GPU 합계를 못 읽었다" gm8 FAKE_GPU_USED='[N/A]'
+  gm "gm9 timeout — 빼면 안 끝나는 조회 (gr8) 가 30 초 뒤 '프로세스 0 개' 로 ① 을 지난다" 'NV(){ timeout -k 2 10 nvidia-smi "$@"; }' 'NV(){ nvidia-smi "$@"; }' "프로세스별 조회 실패 \(rc 124" gm9 FAKE_GPU_APPS_MODE=hang
+fi
+if want gr1; then
+  mk_home gr1 "$T/base_good.git" fc; R=$(Rof gr1); H=$T/gr1/home
+  run gr1 "$B3" FAKE_GPU_APPS_MODE=restricted_err FAKE_GPU_USED=3803 FAKE_GPU_UTIL='18 20 13' FAKE_GPU_UTIL_CTR="$T/gr1/util.ctr"
+  grep -aqF "  GPU 프로세스별 조회 막힘 → 합계 3803 MiB · 사용률 18/20/13 % 로 판단 (사용자 12-17 '합계와 사용률')" "$LAST_OUT" && grep -aq '^== 끝' "$LAST_OUT"
+  say "gr1a 막힘 (stderr 로 온 그 한 줄) + kgy 바탕 18/20/13 % · 3803 MiB → ① 지남 · 판단 한 줄 (사용자 12-17 '30 % 로 올림')" $?
+  wait_done "$R" 900; wait_nosession gr1
+  gl="GPU 프로세스별 조회 막힘 → 합계 3803 MiB · 사용률 13/13/13 % 로 판단 (사용자 12-17 '합계와 사용률')"
+  [ -e "$R/END.txt" ] && [ "$(grep -acxF "[러너] $gl" "$R/runner.log")" = 2 ] && [ "$(cut -f2 "$R/gpu_gate.txt" | tr '\n' ' ')" = "CHECK N " ] \
+    && [ "$(cut -f3 "$R/gpu_gate.txt" | sort -u)" = "$gl" ] && grep -aq '판정 S0-3 기준 채움 (경로 15/15' "$R/verdict.txt" && all_dead "$R"
+  say "gr1b 러너도 CHECK · N 에서 같은 갈래 — runner.log 에 판단 한 줄 둘 · gpu_gate.txt (CHECK · N) · END" $?
+  ( cd "$H" && env -i HOME="$H" PATH="$T/bin:/usr/bin:/bin" LANG=C.UTF-8 LC_ALL=C.UTF-8 TMUX_TMPDIR="$T/gr1/tm" FAKE_GPU_USED=3803 sh -c "$WATCH_CMD" ) > "$T/gr1/watch.txt" 2>&1
+  grep -aq '^        GPU 문   N 단계 ' "$T/gr1/watch.txt" && grep -aqxF "        $gl" "$T/gr1/watch.txt"
+  say "gr1c watch — GPU 문 (마지막 판단의 단계 · 시각 · 판단 한 줄 그대로)" $?
+fi
+
 # ---------------------------------------------------------------- p1 양성 (S0-3 → END → watch → 다시 붙이기 → 누출 음성 → 회수 · 푸시)
 P1_OK=1
 p1() {
@@ -510,26 +591,33 @@ if want n10; then
 fi
 if want nnoise; then
   mk_home nnoise "$T/base_good.git" fc; R=$(Rof nnoise); W=$(Wof nnoise); H=$T/nnoise/home
-  run nnoise "$B3" FAKE_UMA_NOISE=0.3; wait_done "$R" 900; wait_nosession nnoise
-  grep -aq '^PHASE=N' "$R/STOPPED.txt" && grep -aqE '경로 [0-9]+/15 [A-Za-z0-9]+:escape:[^ ]* — NEB 미수렴' "$R/STOPPED.txt" \
-    && [ "$(cat "$R"/neb/paths.s*of2.jsonl | grep -c '"state": "failed"')" -ge 1 ] && grep -aq 'S0-3 멈춤 (사용자 결정)' "$R/verdict.txt" \
-    && [ ! -e "$R/neb_collect" ] && all_dead "$R"
-  say "nn NEB 미수렴 (장난감 noise) → 그 경로를 failed 로 적고 N 에서 멈춤 (경로 이름 · 판정 S0-3 멈춤 · 회수 없음)" $?
-  nb=$(nrec "$R")
+  run nnoise "$B3" FAKE_UMA_NOISE=0.3 FAKE_UMA_GATE="$NGATE"; wait_done "$R" 1200; wait_nosession nnoise
+  grep -aq '^PHASE=C' "$R/STOPPED.txt" && grep -aqF "실패 경로 1 ($NIDX · $NPID · NEB 미수렴" "$R/STOPPED.txt" && grep -aq 'G0 ⑥ 고르기 됨' "$R/STOPPED.txt" \
+    && [ "$(nrec "$R")" = 15 ] && [ "$(cat "$R"/neb/paths.s*of2.jsonl | grep -c '"state": "failed"')" = 1 ] \
+    && "$PY_BIN" -c 'import json,sys; e=json.load(open(sys.argv[1])); f=e["failed_paths"]; sys.exit(0 if len(f)==1 and f[0]["path_id"]==sys.argv[2] and e["g0_6_pick"]["status"]=="ok" and e["families"]["Zr8c"]["E3_escape_min"]["status"]=="failed" else 1)' "$R/neb_collect/e3.json" "$NPID" \
+    && grep -aq '^판정 S0-3 멈춤 (사용자 결정) (경로 15/15 · 실패 1 ' "$R/verdict.txt" && grep -aqF " · 실패 경로 1 ($NIDX · $NPID · NEB 미수렴" "$R/verdict.txt" \
+    && grep -aq ' · G0 ⑥ 고르기 됨 — G0 숫자' "$R/verdict.txt" && all_dead "$R"
+  say "nn NEB 미수렴 (장난감 noise · 한 경로) → failed 로 적고 나머지 14 경로도 다 돎 → C 가 E3 줄 · 고르기 · 실패 목록을 쓰고 멈춤 (판정 줄 = 멈춤 · 실패 경로 · 고르기 됨)" $?
+  ( cd "$H" && env -i HOME="$H" PATH="$T/bin:/usr/bin:/bin" LANG=C.UTF-8 LC_ALL=C.UTF-8 TMUX_TMPDIR="$T/nnoise/tm" sh -c "$WATCH_CMD" ) > "$T/nnoise/watch.txt" 2>&1
+  grep -aq '^단계표  CHECK \[끝\] · NEB \[끝\] · 회수 \[멈춤\]' "$T/nnoise/watch.txt" && grep -aq 'Zr8c 7/7 \[끝\] 실패 1' "$T/nnoise/watch.txt" \
+    && grep -aq '실패 경로 1 (적고 넘어감 · 회수 C 에서 멈춘다' "$T/nnoise/watch.txt"
+  say "nn1 watch — NEB [끝] (failed 도 기록) · 회수 [멈춤] · Zr8c 7/7 [끝] 실패 1 · 경고" $?
+  sha_r=$(cat "$R"/neb/paths.s*of2.jsonl | sha256sum); sha_c=$(cat "$R/neb_collect/e3.json" | sha256sum); m1=$(tail -n 1 "$R/STOPPED.txt")
   run nnoise "$B3"; wait_done "$R" 300; wait_nosession nnoise
-  grep -aq '^PHASE=N' "$R/STOPPED.txt" && grep -aq '앞에서 멈춘 경로가 있다' "$R/STOPPED.txt" && [ "$(nrec "$R")" = "$nb" ]
-  say "nn2 다시 붙여도 같은 자리에서 멈춤 (기록된 실패 경로 · 새 경로 안 돎)" $?
+  grep -aq '^PHASE=C' "$R/STOPPED.txt" && [ "$(tail -n 1 "$R/STOPPED.txt")" = "$m1" ] && [ "$(cat "$R"/neb/paths.s*of2.jsonl | sha256sum)" = "$sha_r" ] \
+    && [ "$(cat "$R/neb_collect/e3.json" | sha256sum)" = "$sha_c" ] && grep -aqx '\[0/2\] 맡은 경로 8 · 이미 기록 8 · 남은 0' "$R/logs/neb_s0.log"
+  say "nn2 다시 붙이면 경로는 다 기록돼 바로 C → 같은 멈춤 (기록 · 회수 그대로)" $?
   run nnoise "$BC"
   grep -aq '^== 끝' "$LAST_OUT" && git -C "$W" cat-file -e "HEAD:$O_REL/STOPPED.txt" && git -C "$W" cat-file -e "HEAD:$O_REL/neb/records.jsonl.gz" \
-    && [ "$(tip "$T/nnoise/origin.git")" = "$(git -C "$W" rev-parse HEAD)" ]
-  say "nn3 멈춘 런도 회수 · 푸시 (STOPPED · 실패 경로 기록이 같이 간다)" $?
+    && git -C "$W" cat-file -e "HEAD:$O_REL/neb_collect/e3.json" && [ "$(tip "$T/nnoise/origin.git")" = "$(git -C "$W" rev-parse HEAD)" ]
+  say "nn3 C 에서 멈춘 런도 회수 · 푸시 (STOPPED · 실패 경로 기록 · E3 줄이 같이 간다)" $?
 fi
 if want npush; then
   mk_home npush "$T/base_good.git" fc; R=$(Rof npush)
   run npush "$B3" FAKE_UMA_PUSH="$PUSH_AT" FAKE_UMA_GATE="$GATE"; wait_done "$R" 600; wait_nosession npush
-  grep -aq '^PHASE=N' "$R/STOPPED.txt" && grep -aq 'Zr8c:escape:[^ ]* — 끝점 이완 미수렴 (끝' "$R/STOPPED.txt" && all_dead "$R" \
-    && [ "$(cat "$R"/neb/paths.s*of2.jsonl | grep -c '"state": "failed"')" -ge 1 ] && [ ! -e "$R/neb_collect" ]
-  say "np2 끝점 이완 미수렴 (장난감 push — Zr8c 의 뛰어든 자리에 일정한 힘) → 그 경로 failed · N 에서 멈춤" $?
+  grep -aq '^PHASE=C' "$R/STOPPED.txt" && grep -aq "실패 경로 $N_INTO (" "$R/STOPPED.txt" && grep -aq 'Zr8c:escape:[^ ]* · 끝점 이완 미수렴 (끝' "$R/STOPPED.txt" \
+    && [ "$(nrec "$R")" = 15 ] && [ "$(cat "$R"/neb/paths.s*of2.jsonl | grep -c '"state": "failed"')" = "$N_INTO" ] && [ -s "$R/neb_collect/e3.json" ] && all_dead "$R"
+  say "np2 끝점 이완 미수렴 (장난감 push — Zr8c 의 뛰어든 자리 · 경로 $N_INTO 개) → failed 로 적고 다 돎 → C 에서 멈춤 (실패 목록)" $?
 fi
 if want nmid; then
   mk_home nmid "$T/base_good.git" fc; R=$(Rof nmid)

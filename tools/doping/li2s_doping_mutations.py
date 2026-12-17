@@ -7,16 +7,18 @@
                                                                    #   문법이 깨지는 변이 · 판독기가 초록 · 빨강을 가르는지)
   python3 tools/doping/li2s_doping_mutations.py                    # 변이 전부 (run 빼고 약 4 분 · run 67 개는 1 코어 약 22 분 —
                                                                    #   selftest 한 번 ≈ 20 s · 2026-12-16 3 조각 약 8 분) → '깨기 N/N 빨강'
-  python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb · run)
+  python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb · run · runner)
   python3 tools/doping/li2s_doping_mutations.py --only screen --match 'MP|화학식'   # 이름이 정규식에 맞는 변이만
   python3 tools/doping/li2s_doping_mutations.py --only screen --shard 0/4           # 넷으로 나눠 동시에 (조각 i 는 i 번째부터 넷마다 ·
                                                                    #   사본 이름 _mut<i>_ 라 조각끼리 안 겹친다 · 넷을 다 돌리면 전수)
 
-대상 다섯 — 바꾼 것 (2026-12-08 · run 은 2026-12-16) 의 검사만 끈다:
+대상 여섯 — 바꾼 것 (2026-12-08 · run 은 2026-12-16 · runner 는 2026-12-17) 의 검사만 끈다:
   orbits       tools/doping/li2s_orbits.py           (궤도 정규형 · Burnside · 문법 · 홉 · 먼 자리 · 심기)
   screen       tools/doping/li2s_screen.py           (값 형식 · 매니페스트 봉인 · 자리 검사 · E1–E4 · G0–G4 · 순위 · UMA 구동기)
   dissolution  tools/cascade/dissolution_energy.py   (껍질 LP · 껍질 후보 · shell-fetch 갈래만 — 옛 fetch · combine 은 안 건드린다)
   neb          tools/sei/build_neb_inputs.py         (중성 셀 갈래 neutral_cell_inputs · relaxed_rows 만)
+  runner       tools/doping/run_li2s_stage0_kgy.sh   (러너 bash — GPU 문 (프로세스별 조회 막힘 갈래 · 사용률 30 % · timeout · 판단 한 줄) · S0-3 환경 ·
+                                                      'bash <사본> --selftest' · 2026-12-17)
   run          tools/doping/li2s_stage0_run.py       (0 단계 kgy 구동기 — 봉인 · 판 · 체크포인트 · 기록 · 이어 돌기 · 고르기 ·
                                                       풀어낸 상태 · E2 멈춤 · picks 지문 · QE 출력 판정 · 회수 · 내보내기 · fix-tail ·
                                                       S0-3 (2026-12-17) NEB 설정 · 원자료 지문 · 경로 계획 · 경로 · 기록 · 회수 · G0 ⑥ 고르기 ·
@@ -1255,16 +1257,20 @@ M_RUN = [
  ("S0-3 기록: 벽시계", "    if w_s is None or w_s < 0:", "    if False:"),
  ("S0-3 조각: 같은 경로 두 줄", "            if r['path_id'] in seen:", "            if False:"),
  ("S0-3 조각: 남의 꼬리만 건너뜀", "        torn_ok = own is not None and os.path.abspath(own) != os.path.abspath(p)", "        torn_ok = own is not None"),
- ("S0-3 이어 돌기: 실패 기록 → 멈춤", "    if bad is not None:\n        raise Stop(f\"앞에서 멈춘 경로가 있다",
-  "    if False:\n        raise Stop(f\"앞에서 멈춘 경로가 있다"),
  ("S0-3 이어 돌기: 기록된 경로 건너뜀", "    return mine, [p for p in mine if p['path_id'] not in done], own", "    return mine, list(mine), own"),
+ ("S0-3 이어 돌기: failed 기록도 기록 (다시 안 돈다)", "    done = {r['path_id'] for r in recs}\n    return mine,",
+  "    done = {r['path_id'] for r in recs if r['state'] != 'failed'}\n    return mine,"),
  ("S0-3 조각 나눔 i::n", "    mine = plan['paths'][i::n]", "    mine = plan['paths']"),
- ("S0-3 failed 경로 → 적고 멈춤", "        if rec['state'] == 'failed':\n            raise Stop(f\"경로 {p['idx']}",
-  "        if False:\n            raise Stop(f\"경로 {p['idx']}"),
- ("S0-3 다른 조각 실패 → 다음 경로 전 멈춤", "        if bad is not None:\n            raise Stop(f\"다른 조각이 멈춘 경로",
-  "        if False:\n            raise Stop(f\"다른 조각이 멈춘 경로"),
+ ("S0-3 failed 경로 → 적고 다음 경로 (멈추지 않는다)", "        nfail += rec['state'] == 'failed'\n",
+  "        nfail += rec['state'] == 'failed'\n        if rec['state'] == 'failed':\n            raise Stop('failed 에서 멈춤 (옛 규칙)')\n"),
+ ("S0-3 조각의 failed 수", "        nfail += rec['state'] == 'failed'\n", "        nfail += 0\n"),
  ("S0-3 회수: 기록 없는 경로 → 멈춤", "    if miss:\n        raise Stop(f\"기록 없는 경로", "    if False:\n        raise Stop(f\"기록 없는 경로"),
- ("S0-3 회수: 실패 경로 → 멈춤", "    if bad is not None:\n        raise Stop(f\"실패 경로", "    if False:\n        raise Stop(f\"실패 경로"),
+ ("S0-3 회수: 실패 경로 → 쓴 뒤 멈춤", "    if failed:\n        raise Stop(f\"실패 경로", "    if False:\n        raise Stop(f\"실패 경로"),
+ ("S0-3 회수: 실패 목록을 e3 에", "          'failed_paths': [{'idx': r['idx'], 'path_id': r['path_id'], 'reason': r['reason']} for r in failed],",
+  "          'failed_paths': [],"),
+ ("S0-3 회수: 실패 멈춤 줄의 고르기 됨 · 불가", "{'고르기 됨' if pick['status'] == 'ok' else '고르기 불가'} \"", "{'고르기 됨'} \""),
+ ("S0-3 회수: 실패 멈춤 줄의 경로 목록", "        raise Stop(f\"실패 경로 {len(failed)} ({failed_brief(failed)}) · G0 ⑥",
+  "        raise Stop(f\"실패 경로 {len(failed)} () · G0 ⑥"),
  ("S0-3 회수: 판독 다시 셈 = 기록", "        if S._canon_json(pr) != S._canon_json(r['profile']):", "        if False:"),
  ("S0-3 G0 ⑥: 탈출 홉 다 ok 여야", "        if bad:\n            why.append(f'{key} ({f}): 탈출 홉", "        if False:\n            why.append(f'{key} ({f}): 탈출 홉"),
  ("S0-3 G0 ⑥: Zr 상태 = DFT 낮은 쪽", "    zf = 'Zr8c' if state == '8c' else 'Zr4b'", "    zf = 'Zr4b'"),
@@ -1276,14 +1282,47 @@ M_RUN = [
   "        if e3.get('records_sha256') != _records_digest(recs) or e3.get('plan_sha256') != meta['plan_sha256']:", "        if False:"),
  ("S0-3 내보내기: neb_meta 없으면 거부", "    if not os.path.exists(mp):\n        raise Stop(f'{_rel(mp)} 이 없다 — CHECK 에서",
   "    if False:\n        raise Stop(f'{_rel(mp)} 이 없다 — CHECK 에서"),
- ("S0-3 판정 줄: 멈춤 표시", "        s = f\"S0-3 멈춤 (사용자 결정) ({core}){' · G0 ⑥ 고르기 불가' if e3 is not None and not picked else ''}\"",
-  "        s = f'S0-3 진행 중 ({core})'"),
- ("S0-3 판정 줄: 기준 채움 = 고르기 됨 · 멈춤 없음", "    if picked and not stop:", "    if True:"),
- ("S0-3 판정 줄: 멈춤이 고르기를 이긴다 (앞 런의 회수 + 이번 런 멈춤)", "    if picked and not stop:", "    if picked:"),
+ ("S0-3 판정 줄: 멈춤 표시", "        s = f\"S0-3 멈춤 (사용자 결정) ({core}){fl}{gp}\"", "        s = f'S0-3 진행 중 ({core})'"),
+ ("S0-3 판정 줄: 기준 채움 = 고르기 됨 · 멈춤 없음 · 실패 없음", "    if picked and not stop and not c['failed']:", "    if True:"),
+ ("S0-3 판정 줄: 멈춤이 고르기를 이긴다 (앞 런의 회수 + 이번 런 멈춤)", "    if picked and not stop and not c['failed']:",
+  "    if picked and not c['failed']:"),
+ ("S0-3 판정 줄: 실패 경로가 있으면 기준 채움 아님", "    if picked and not stop and not c['failed']:", "    if picked and not stop:"),
+ ("S0-3 판정 줄: 회수가 끝났으면 멈춤 줄 없이도 멈춤", "    elif stop or e3 is not None:", "    elif stop:"),
+ ("S0-3 판정 줄: 실패 경로 목록", "    fl = f\" · 실패 경로 {c['failed']} ({failed_brief(c['failed_list'], 60)})\" if c['failed'] else ''", "    fl = ''"),
+ ("S0-3 판정 줄: G0 ⑥ 고르기 됨 · 불가", "    gp = '' if e3 is None else (' · G0 ⑥ 고르기 됨' if picked else ' · G0 ⑥ 고르기 불가')", "    gp = ''"),
+ ("S0-3 판정 줄: 실패 경로 셈", "                n['failed_list'].append(", "                (lambda *a: None)("),
+ ("S0-3 내보내기: GPU 문 기록", "'STOPPED.txt', 'run.mode', 'gpu_gate.txt'):", "'STOPPED.txt', 'run.mode'):"),
  ("S0-3 폴더 알아보기", "    if os.path.exists(os.path.join(R, 'neb_meta.json')):\n        return True", "    if False:\n        return True"),
  ("S0-3 fix-tail 경로 파일", "    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')] + neb_rec_paths(R):",
   "    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')]:"),
  ("S0-3 FIRE 로그 CI 판단", "        return len(self.segments) >= 2 if self.staged else bool(self.segments)", "        return bool(self.segments)"),
+]
+
+# 러너 (bash · 2026-12-17) — GPU 문 (kgy 프로세스별 조회 막힘 · 사용자 12-17 '합계와 사용률' · 문턱 30 %) · S0-3 환경. 'bash <사본> --selftest'
+M_RUNNER = [
+ ("러너 GPU: 합계 정수", '  [[ $used =~ ^[0-9]+$ ]] || { GPU_WHY="GPU 합계를 못 읽음"; return 1; }', '  true || { GPU_WHY="GPU 합계를 못 읽음"; return 1; }'),
+ ("러너 GPU: 합계 ≤ 8000", '  [ "$used" -le 8000 ] || {', '  true || {'),
+ ("러너 GPU: rc 0 갈래 (프로세스 목록)", '  if [ "$rc" -eq 0 ]; then   # 줄마다', '  if false; then   # 줄마다'),
+ ("러너 GPU: 프로세스 줄 꼴", '      [[ $line =~ ^[[:space:]]*[0-9]+,[[:space:]]*([0-9]+)[[:space:]]*$ ]] ||', '      true ||'),
+ ("러너 GPU: 1024 MiB 문턱", '      [ "${BASH_REMATCH[1]}" -lt 1024 ] ||', '      true ||'),
+ ("러너 GPU: 막힘 글 정확히 (그 한 줄 · 그 밖은 바쁨)", '  [ "$(_trim "$apps")" = "$GPU_RESTRICTED_MSG" ] ||', '  true ||'),
+ ("러너 GPU: 앞뒤 공백 떼기", """_trim() { local t=$1; t=${t#"${t%%[![:space:]]*}"}; printf '%s' "${t%"${t##*[![:space:]]}"}"; }""",
+  """_trim() { printf '%s' "$1"; }"""),
+ ("러너 GPU: 사용률 문턱", '    [[ $u =~ ^[0-9]+$ ]] && [ "$u" -le "$GPU_UTIL_MAX" ] ||', '    true ||'),
+ ("러너 GPU: 문턱 30 → 31", 'GPU_UTIL_MAX=30   #', 'GPU_UTIL_MAX=31   #'),
+ ("러너 GPU: 문턱 30 → 29", 'GPU_UTIL_MAX=30   #', 'GPU_UTIL_MAX=29   #'),
+ ("러너 GPU: 사용률 세 번", '  for i in 1 2 3; do   # 막힌 계정', '  for i in 1; do   # 막힌 계정'),
+ ("러너 GPU: 사용률 간격 5 초", '    [ "$i" -gt 1 ] && sleep "${GPU_UTIL_GAP:-5}"', '    [ "$i" -gt 1 ] && sleep "${GPU_UTIL_GAP:-0}"'),
+ ("러너 GPU: nvidia-smi timeout", '_nvq() { timeout -k 2 "${NV_TIMEOUT:-10}" nvidia-smi "$@"; }', '_nvq() { nvidia-smi "$@"; }'),
+ ("러너 GPU: 판단 한 줄은 부를 때마다 지운다", '  GPU_NOTE=; GPU_WHY=', '  GPU_WHY='),
+ ("러너 GPU: 막힌 갈래일 때만 한 줄", '  [ -n "${GPU_NOTE:-}" ] || return 0', '  true || return 0'),
+ ("러너 GPU: 한 줄을 runner.log 에", '  echo "[러너] $GPU_NOTE"\n', '  :\n'),
+ ("러너 GPU: 한 줄을 gpu_gate.txt 에", "  printf '%s\\t%s\\t%s\\n' \"$(date '+%F %T')\" \"${PHASE:-?}\" \"$GPU_NOTE\" >> \"$1/gpu_gate.txt\"", '  :'),
+ ("러너 GPU: 대기 끝에 한 줄 남김", '  _gpu_gate_note "$R"\n}', '  :\n}'),
+ ("러너 GPU: 대기 시간 넘기면 멈춤", '    [ $(( $(date +%s) - t0 )) -ge "$GPU_WAIT_MAX" ] && stop', '    [ $(( $(date +%s) - t0 )) -ge 999999 ] && stop'),
+ ("러너 S0-3 환경: SRC 상대 경로", """  case "${SRC:-}" in ''|/*|*..*)""", """  case "${SRC:-}" in '')"""),
+ ("러너 S0-3 환경: SRC_SUMS 64 자리", """  printf '%s' "${SRC_SUMS:-}" | grep -qxE '[0-9a-f]{64}' ||""", '  true ||'),
+ ("러너 S0-3 환경: EXPECT_PLAN 있어야", '  [ -n "${EXPECT_PLAN:-}" ] || { echo', '  true || { echo'),
 ]
 
 # 두 겹 지킴 · 다른 줄이 같은 오류를 먼저 잡는 곳 — 목록에서 뺀 이유 (조용히 빼지 않는다)
@@ -1337,7 +1376,13 @@ TARGETS = {
     "dissolution": (ROOT / "tools" / "cascade" / "dissolution_energy.py", M_DIS, "nm"),
     "neb": (ROOT / "tools" / "sei" / "build_neb_inputs.py", M_NEB, "neb"),
     "run": (HERE / "li2s_stage0_run.py", M_RUN, "nm"),
+    "runner": (HERE / "run_li2s_stage0_kgy.sh", M_RUNNER, "nm"),
 }
+
+
+def lang_of(tool: Path) -> str:
+    """py (python 사본 · ast 문법 검사) · sh (bash 사본 · bash -n 문법 검사 · 'bash <사본> --selftest')."""
+    return "sh" if tool.suffix == ".sh" else "py"
 
 
 def mut_path(tool: Path, slot: str = "") -> Path:
@@ -1401,7 +1446,7 @@ def _selftest() -> int:
 
     srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in TARGETS.items()}
     for k, (p, muts, _) in TARGETS.items():
-        bad = problems(srcs[k], muts)
+        bad = problems(srcs[k], muts, lang_of(p))
         chk(bad == [], f"[양성] {k} 변이 {len(muts)} 개 — 대상이 정확히 한 번씩 · 바꾼 소스 문법 맞음" + (f" {bad}" if bad else ""))
         chk(len({n for n, _, _ in muts}) == len(muts), f"[양성] {k} 변이 이름이 안 겹친다")
         chk(mut_path(p) != p and mut_path(p).parent == p.parent and mut_path(p).name.startswith("_mut_"),
@@ -1480,7 +1525,7 @@ def main() -> int:
         print(f"⛔ 선택된 변이가 없다 (only={only!r}, prefix={prefix!r}, match={match!r}, shard={shard!r})")
         return 2
     srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in todo.items()}
-    bad = [(k,) + b for k, (p, muts, _) in todo.items() for b in problems(srcs[k], muts)]
+    bad = [(k,) + b for k, (p, muts, _) in todo.items() for b in problems(srcs[k], muts, lang_of(p))]
     if bad:
         print("⛔ 변이 목록이 도구와 맞지 않는다 — 돌리지 않는다:", bad)
         return 2
@@ -1495,8 +1540,8 @@ def main() -> int:
         try:
             for name, old, new in muts:
                 mp.write_text(srcs[k].replace(old, new), encoding="utf-8")
-                r = subprocess.run([sys.executable, str(mp), "--selftest"], capture_output=True, text=True, timeout=900,
-                                   cwd=str(ROOT))
+                r = subprocess.run(([sys.executable] if lang_of(tool) == "py" else ["bash"]) + [str(mp), "--selftest"],
+                                   capture_output=True, text=True, timeout=900, cwd=str(ROOT))
                 hit, cat, summ = classify_red(kind, r.stdout, r.stderr, r.returncode)
                 red += hit
                 exp_fail += (cat == "expected_fail")

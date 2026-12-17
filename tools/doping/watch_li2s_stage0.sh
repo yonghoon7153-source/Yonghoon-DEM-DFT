@@ -8,8 +8,10 @@
 #          UMA 기록 수 / 계획 · 실패 · 자리바뀜 · 최근 배치 중간값 · 남은 시간 어림 · QE 지금 역할 (반복 · 정확도 · 에너지 · k · 메모리 어림 · 경과) ·
 #          GPU 지금 / 최대 (gpumem.csv) · ⚠ 경고 (⛔ 줄 · Traceback · QE 오류 · 미수렴 · 메모리 · 러너가 끝 표시 없이 사라짐) · 끝 · 판정 (verdict.txt).
 #          U 단계에서 기록이 아직 0 인 묶음은 [대기] (조각이 그 묶음에 아직 안 왔다 · 12-17 고침 — 전에는 [진행] 으로 찍혔다).
-#          S0-3 (run.mode = S03 · neb_meta.json): 단계 표 CHECK · NEB · 회수 + 묶음마다 경로 수 [대기|진행|끝|멈춤] · 경로 기록 / 계획 · 실패 ·
-#          표지 (안장점 하나 아님 · site_reconstructed) · 최근 경로 중간값 · 남은 시간 어림 · 조각마다 지금 경로 (단계 · NEB 걸음 · fmax · CI 켬/끔).
+#          S0-3 (run.mode = S03 · neb_meta.json): 단계 표 CHECK · NEB · 회수 + 묶음마다 경로 수 [대기|진행|끝|멈춤] (실패 경로는 '실패 n' 을 붙인다 —
+#          failed 는 적고 넘어가서 그 묶음도 [끝] 이 되고, 멈춤은 회수 C 에서 · N 에서 멈춘 런만 덜 끝난 묶음이 [멈춤]) · 경로 기록 / 계획 · 실패 ·
+#          표지 (안장점 하나 아님 · site_reconstructed) · 최근 경로 중간값 · 남은 시간 어림 · 조각마다 지금 경로 (단계 · NEB 걸음 · fmax · CI 켬/끔) ·
+#          GPU 문 (프로세스별 조회가 막혀 합계 + 사용률로 판단했으면 러너가 쓴 gpu_gate.txt 의 마지막 줄) · nvidia-smi 는 10 초 안에 안 끝나면 끊는다.
 # ⛔ 이 도구가 못 하는 것: 판정하지 않는다 (판정 줄은 구동기가 쓴 verdict.txt 를 옮길 뿐) · 아무것도 고치거나 끄지 않는다 ·
 #    남은 시간은 최근 배치 (경로) 중간값 × 남은 수 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다 ·
 #    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다.
@@ -57,16 +59,16 @@ show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
   local cf; for cf in "$R"/neb/cur.s*of*.txt; do [ -e "$cf" ] && curfam="$curfam $(sed -n 's/^PATH=[0-9]* \([A-Za-z0-9]*\):.*/\1/p' "$cf")"; done
   local ck=0 cp=0 cs=0 ne=0 np=0 ns=0 ce=0 cc=0 cx=0
   [ -e "$R/neb_meta.json" ] && ck=1; [ "$phase" = CHECK ] && cp=1; [ "$stop_phase" = CHECK ] && cs=1
-  [ -n "$total" ] && [ "$tot" -ge "$total" ] && [ "$failed" = 0 ] && ne=1; [ "$phase" = N ] && np=1; [ "$stop_phase" = N ] && ns=1
+  [ -n "$total" ] && [ "$tot" -ge "$total" ] && ne=1; [ "$phase" = N ] && np=1; [ "$stop_phase" = N ] && ns=1   # failed 도 기록 — 다 적었으면 NEB 끝
   [ -d "$R/neb_collect" ] && [ "$stop_phase" != C ] && ce=1; [ "$phase" = C ] && cc=1; [ "$stop_phase" = C ] && cx=1
   echo "단계표  CHECK $(cell $ck $cp $cs) · NEB $(cell $ne $np $ns) · 회수 $(cell $ce $cc $cx)"
   local line="" e p s
   for fam in CuI Zr8c Zr4b; do
     e=0; p=0; s=0
-    [ -n "${N[$fam]}" ] && [ "${C[$fam]:-0}" -ge "${N[$fam]}" ] && [ "${F[$fam]:-0}" = 0 ] && e=1
+    [ -n "${N[$fam]}" ] && [ "${C[$fam]:-0}" -ge "${N[$fam]}" ] && e=1
     [ "$phase" = N ] && { [ "${C[$fam]:-0}" -gt 0 ] || case " $curfam " in *" $fam "*) true;; *) false;; esac; } && p=1
-    [ "${F[$fam]:-0}" -gt 0 ] && s=1
-    line="$line $fam ${C[$fam]:-0}/${N[$fam]:-?} $(cell $e $p $s) ·"
+    [ "$stop_phase" = N ] && [ "${C[$fam]:-0}" -gt 0 ] && s=1   # N 에서 멈춘 런 — 기록이 있는데 덜 끝난 묶음 (끝난 묶음은 [끝])
+    line="$line $fam ${C[$fam]:-0}/${N[$fam]:-?} $(cell $e $p $s)$([ "${F[$fam]:-0}" -gt 0 ] && printf ' 실패 %s' "${F[$fam]}") ·"
   done
   echo "        경로${line% ·}"
   if [ -n "$files" ]; then
@@ -92,12 +94,17 @@ show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
   done
 
   local gnow gmax
-  gnow=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
+  gnow=$(timeout -k 2 10 nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
   gmax=$(awk -F', *' '$2 ~ /^[0-9]+$/ && $2 + 0 > m {m = $2 + 0} END {if (m) print m}' "$R/gpumem.csv" 2>/dev/null)
   echo "GPU     지금 ${gnow:-—} MiB · 최대 ${gmax:-—} MiB (이 런 동안)"
+  if [ -s "$R/gpu_gate.txt" ]; then   # 러너가 프로세스별 조회가 막힌 계정에서 합계 + 사용률로 판단했을 때만 있다 (사용자 12-17)
+    local gl; gl=$(tail -n 1 "$R/gpu_gate.txt")
+    echo "        GPU 문   $(printf '%s' "$gl" | cut -f2) 단계 $(printf '%s' "$gl" | cut -f1) — 러너가 막힌 갈래로 판단 (gpu_gate.txt 마지막 줄)"
+    echo "        $(printf '%s' "$gl" | cut -f3)"   # 판단 한 줄 그대로 (줄 자르기에 안 잘리게 따로)
+  fi
 
   local w=""
-  [ "$failed" -gt 0 ] && w="$w 실패 경로 $failed (멈춤 자리 — 사용자 결정) ·"
+  [ "$failed" -gt 0 ] && w="$w 실패 경로 $failed (적고 넘어감 · 회수 C 에서 멈춘다 — 사용자 결정) ·"
   w="$w$(cat "$R"/logs/neb_s*.log "$R/logs/check.log" "$R/logs/neb_plan.log" "$R/logs/driver.log" "$R/logs/neb_collect.log" 2>/dev/null \
          | grep -a -m2 -E '⛔|Traceback' | tr '\n' ' ' | cut -c1-200)"
   case "$msg" in *"GPU 대기"*) w="$w $msg ·";; esac
@@ -218,7 +225,7 @@ show() {   # $1 = 실행 폴더
 
   # GPU
   local gnow gmax
-  gnow=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
+  gnow=$(timeout -k 2 10 nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
   gmax=$(awk -F', *' '$2 ~ /^[0-9]+$/ && $2 + 0 > m {m = $2 + 0} END {if (m) print m}' "$R/gpumem.csv" 2>/dev/null)
   echo "GPU     지금 ${gnow:-—} MiB · 최대 ${gmax:-—} MiB (이 런 동안)"
 
@@ -330,6 +337,8 @@ EOF
   printf 'PATH=4 Zr8c:escape:28->7|o\nSTAGE=NEB CI 켬\nSTEP=312\nFMAX=0.0410\nTIME=10:20:00\n' > "$R4/neb/cur.s0of2.txt"
   printf 'PATH=5 Zr8c:far:12->42|o\nSTAGE=끝점 이완\nSTEP=\nFMAX=\nTIME=10:21:00\n' > "$R4/neb/cur.s1of2.txt"
   : > "$R4/neb_s0.pid"; : > "$R4/neb_s1.pid"; echo $$ > "$R4/runner.pid"; : > "$R4/neb_meta.json"
+  printf "2026-12-17 10:00:05\tCHECK\tGPU 프로세스별 조회 막힘 → 합계 3803 MiB · 사용률 18/20/13 %% 로 판단 (사용자 12-17 '합계와 사용률')\n" > "$R4/gpu_gate.txt"
+  printf "2026-12-17 10:00:40\tN\tGPU 프로세스별 조회 막힘 → 합계 3803 MiB · 사용률 13/15/14 %% 로 판단 (사용자 12-17 '합계와 사용률')\n" >> "$R4/gpu_gate.txt"
   OUT=$(HOME="$T" bash "$SELF" "$R4")
   t = "══ Li₂S 0 단계 S0-3 · UMA NEB · kgy ·" "S0-3 폴더면 S0-3 화면 (run.mode · neb_meta)"
   t = "단계표  CHECK [끝] · NEB [진행] · 회수 [대기]" "S0-3 단계표 — CHECK 끝 · NEB 진행 · 회수 대기"
@@ -338,20 +347,37 @@ EOF
   t = "지금    조각 0/2 — 4 Zr8c:escape:28->7|o · NEB CI 켬 · 걸음 312 · fmax 0.0410 (10:20:00)" "조각 지금 경로 — NEB 걸음 · fmax · CI 켬"
   t = "지금    조각 1/2 — 5 Zr8c:far:12->42|o · 끝점 이완 (10:21:00)" "조각 지금 경로 — 끝점 이완 (걸음 · fmax 없음)"
   t ! "⚠ 경고" "음성: 표지 (기록만) 는 경고가 아니다"
-  { nrec 'Zr4b:escape:0->28|o' 5 Zr4b failed '' 50.0; } >> "$R4/neb/paths.s1of2.jsonl"
-  printf 'PHASE=N\nUMA NEB: 조각 1 rc=2 (⛔ 경로 5/5 Zr4b:escape:0->28|o — NEB 미수렴 (멈춤 · 사용자 결정))\n' > "$R4/STOPPED.txt"
+  t = "        GPU 문   N 단계 2026-12-17 10:00:40 — 러너가 막힌 갈래로 판단" "GPU 문 — 러너가 막힌 갈래로 판단한 마지막 줄의 단계 · 시각"
+  t = "        GPU 프로세스별 조회 막힘 → 합계 3803 MiB · 사용률 13/15/14 % 로 판단 (사용자 12-17 '합계와 사용률')" "GPU 문 — 판단 한 줄 그대로 (줄 자르기에 안 잘린다)"
+  # N 에서 멈춘 런 (HUP 같은 예외) — 기록이 있는데 덜 끝난 묶음은 [멈춤] · 기록 0 은 [대기]
+  printf 'PHASE=N\n러너가 신호로 끝났다 (HUP) — 다시 붙이면 이어 돈다\n' > "$R4/STOPPED.txt"
   printf 'PHASE=STOP\nSINCE=x\nMSG=멈춤\n' > "$R4/state.txt"
-  echo "판정 S0-3 멈춤 (사용자 결정) (경로 4/5 · 실패 1 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0)) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤) · 멈춘 자리: UMA NEB: 조각 1 rc=2" > "$R4/verdict.txt"
+  echo "판정 S0-3 멈춤 (사용자 결정) (경로 3/5 · 실패 0 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0)) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤) · 멈춘 자리: 러너가 신호로 끝났다 (HUP)" > "$R4/verdict.txt"
   OUT=$(HOME="$T" bash "$SELF" "$R4")
-  t = "Zr4b 1/1 [멈춤]" "실패 경로가 있는 묶음은 [멈춤]"
+  t = "경로 CuI 2/2 [끝] · Zr8c 1/2 [멈춤] · Zr4b 0/1 [대기]" "N 에서 멈추면 덜 끝난 묶음은 [멈춤] · 끝난 묶음은 [끝] · 기록 0 은 [대기]"
   t = "NEB [멈춤]" "N 에서 멈추면 NEB [멈춤]"
-  t = "실패 경로 1 (멈춤 자리 — 사용자 결정)" "⚠ 실패 경로 경고"
-  t = "판정    S0-3 멈춤 (사용자 결정) (경로 4/5" "판정 — verdict.txt 의 S0-3 부분"
-  t = "        G0 숫자 판정은 아직" "판정 — G0 는 다음 줄"
-  t = "        멈춘 자리: UMA NEB: 조각 1 rc=2" "판정 — 멈춘 자리는 그다음 줄"
-  t = "끝      멈춤 (N) — UMA NEB" "끝 줄 — 멈춘 자리"
-  rm -f "$R4/STOPPED.txt" "$R4/verdict.txt"; sed -i '$d' "$R4/neb/paths.s1of2.jsonl"
-  { nrec 'Zr8c:far:12->42|o' 4 Zr8c ok '' 30.0; nrec 'Zr4b:escape:0->28|o' 5 Zr4b ok '' 40.0; } >> "$R4/neb/paths.s1of2.jsonl"
+  t = "끝      멈춤 (N) — 러너가 신호로 끝났다" "끝 줄 — 멈춘 자리"
+  t = "        멈춘 자리: 러너가 신호로 끝났다 (HUP)" "판정 — 멈춘 자리는 그다음 줄"
+  # 도는 중 failed 하나 — 적고 넘어간다 (묶음은 끝까지 · '실패 1' · 경고) · 멈춤은 아직 없다
+  rm -f "$R4/STOPPED.txt" "$R4/verdict.txt"; printf 'PHASE=N\nSINCE=2026-12-17 10:00:00\nMSG=UMA NEB — 조각 2 도는 중\n' > "$R4/state.txt"
+  { nrec 'Zr4b:escape:0->28|o' 5 Zr4b failed '' 50.0; } >> "$R4/neb/paths.s1of2.jsonl"
+  OUT=$(HOME="$T" bash "$SELF" "$R4")
+  t = "Zr4b 1/1 [끝] 실패 1" "failed 도 기록 — 그 묶음은 [끝] + '실패 1' (멈춤 아님)"
+  t = "NEB [진행]" "도는 중이면 NEB [진행] (failed 로 멈추지 않는다)"
+  t = "실패 경로 1 (적고 넘어감 · 회수 C 에서 멈춘다 — 사용자 결정)" "⚠ 실패 경로 경고 — 적고 넘어감 · C 에서 멈춘다"
+  t ! "Zr4b 1/1 [멈춤]" "음성: 실패 경로가 있는 묶음을 [멈춤] 으로 찍지 않는다 (옛 규칙)"
+  # 다 적은 뒤 회수 C 가 실패 경로로 멈춤 (E3 줄 · 고르기는 썼다)
+  { nrec 'Zr8c:far:12->42|o' 4 Zr8c ok '' 30.0; } >> "$R4/neb/paths.s1of2.jsonl"
+  mkdir -p "$R4/neb_collect"; printf 'PHASE=STOP\nSINCE=x\nMSG=멈춤\n' > "$R4/state.txt"
+  printf 'PHASE=C\n회수 — ⛔ 실패 경로 1 (5 · Zr4b:escape:0->28|o · NEB 미수렴) · G0 ⑥ 고르기 됨 (사용자 결정)\n' > "$R4/STOPPED.txt"
+  echo "판정 S0-3 멈춤 (사용자 결정) (경로 5/5 · 실패 1 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0)) · 실패 경로 1 (5 · Zr4b:escape:0->28|o · NEB 미수렴) · G0 ⑥ 고르기 됨 — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤) · 멈춘 자리: 회수 — ⛔ 실패 경로 1" > "$R4/verdict.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R4")
+  t = "단계표  CHECK [끝] · NEB [끝] · 회수 [멈춤]" "C 에서 멈춘 런 — NEB 끝 (failed 도 기록) · 회수 멈춤"
+  t = "판정    S0-3 멈춤 (사용자 결정) (경로 5/5 · 실패 1" "판정 — 멈춤 · 실패 셈"
+  t = "        G0 ⑥ 고르기 됨" "판정 — G0 ⑥ 고르기 됨은 다음 줄"
+  t = "끝      멈춤 (C) — 회수 — ⛔ 실패 경로 1" "끝 줄 — C 에서 멈춘 자리"
+  rm -f "$R4/STOPPED.txt" "$R4/verdict.txt"; sed -i '/Zr4b:escape:0->28/d' "$R4/neb/paths.s1of2.jsonl"
+  { nrec 'Zr4b:escape:0->28|o' 5 Zr4b ok '' 40.0; } >> "$R4/neb/paths.s1of2.jsonl"
   mkdir -p "$R4/neb_collect"; date > "$R4/END.txt"; printf 'PHASE=END\nSINCE=x\nMSG=끝\n' > "$R4/state.txt"
   echo "판정 S0-3 기준 채움 (경로 5/5 · 실패 0 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0) · 먼 경로 비대칭 0 — 기록만) · G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤)" > "$R4/verdict.txt"
   OUT=$(HOME="$T" bash "$SELF" "$R4")
