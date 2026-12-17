@@ -1,0 +1,241 @@
+{
+ "schema": "li2s_s0_qe_collect/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "tool": "c3e417ca1b73ecfe",
+ "roles": {
+  "CuI_cstar": {
+   "role": "CuI_cstar",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 14,
+    "nat": 80,
+    "ram": "12.61 GB",
+    "n_iter": 18,
+    "n_iter_conv": 18,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 1520.48,
+    "P_kbar": 5.2,
+    "total_force_Ry_bohr": 0.004829
+   },
+   "energy_Ry": -1856.27845804,
+   "energy_eV": -25255.955050916735,
+   "geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+   "scf_out_sha256": "a4cd2af730810d098c6af03a69cda16ad0d14a9eac2888ae4c7f3f4d1428432a"
+  },
+  "CuI_second": {
+   "role": "CuI_second",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 14,
+    "nat": 80,
+    "ram": "12.61 GB",
+    "n_iter": 18,
+    "n_iter_conv": 18,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 1497.04,
+    "P_kbar": 5.38,
+    "total_force_Ry_bohr": 0.0047
+   },
+   "energy_Ry": -1856.27829987,
+   "energy_eV": -25255.952898904252,
+   "geometry_hash": "b1fbcb17923014336cc15cb5784f0b5464f82902fa49610c2ffefa6a213b8c52",
+   "scf_out_sha256": "bdede9db071c603ef8d1da685da13ef2b9c335c014c81f7a050f2fcc6c4b510f"
+  },
+  "CuI_released": {
+   "role": "CuI_released",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 6,
+    "nat": 80,
+    "ram": "11.01 GB",
+    "n_iter": 19,
+    "n_iter_conv": 19,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 699.87,
+    "P_kbar": 6.65,
+    "total_force_Ry_bohr": 0.007384
+   },
+   "energy_Ry": -1856.25887585,
+   "energy_eV": -25255.68862164892,
+   "geometry_hash": "5ae8e9a23e55d304170dcfc216067d578040f1de85f87d0de2fd59665309afc8",
+   "scf_out_sha256": "9a8009e9ba04705cd56e45b004e2435a820a6b59ac7379cc65b932659865e23f"
+  },
+  "Zr8c_cstar": {
+   "role": "Zr8c_cstar",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 10,
+    "nat": 78,
+    "ram": "11.52 GB",
+    "n_iter": 17,
+    "n_iter_conv": 17,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 1003.39,
+    "P_kbar": 3.34,
+    "total_force_Ry_bohr": 0.005474
+   },
+   "energy_Ry": -1481.112975,
+   "energy_eV": -20151.568618334684,
+   "geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+   "scf_out_sha256": "202254f182fb84d11e2becd4cfcb8cd5f176608e6cb5636d41c01018a6dc61f0"
+  },
+  "Zr8c_second": {
+   "role": "Zr8c_second",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 6,
+    "nat": 78,
+    "ram": "10.75 GB",
+    "n_iter": 16,
+    "n_iter_conv": 16,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 594.26,
+    "P_kbar": 3.03,
+    "total_force_Ry_bohr": 0.00764
+   },
+   "energy_Ry": -1481.11154282,
+   "energy_eV": -20151.549132533106,
+   "geometry_hash": "c69933327be006d72198084d9a9c6be9adbc7b2b4a42f5d462ad0356987db75d",
+   "scf_out_sha256": "8d75bc1c2c71a5e318d8716fe211928ea64705f9a8d1859d70eb6340d5724bc2"
+  },
+  "Zr8c_released": {
+   "role": "Zr8c_released",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 14,
+    "nat": 78,
+    "ram": "12.28 GB",
+    "n_iter": 17,
+    "n_iter_conv": 17,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 1362.34,
+    "P_kbar": 5.48,
+    "total_force_Ry_bohr": 0.008347
+   },
+   "energy_Ry": -1481.08728547,
+   "energy_eV": -20151.219094473032,
+   "geometry_hash": "9303163348133c1f4689632650bb653fb135ec32e45077db14bf790b4b58152f",
+   "scf_out_sha256": "d53b34944ffcb578f2659f9ba8ec24794e8c3ae1a3ad6c64863e8c40d4cdeef7"
+  },
+  "Zr4b_cstar": {
+   "role": "Zr4b_cstar",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 6,
+    "nat": 78,
+    "ram": "10.76 GB",
+    "n_iter": 18,
+    "n_iter_conv": 18,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 643.74,
+    "P_kbar": -2.46,
+    "total_force_Ry_bohr": 0.004639
+   },
+   "energy_Ry": -1481.09985999,
+   "energy_eV": -20151.39017953332,
+   "geometry_hash": "fb24a35c392bb26c20cbe75916dd8641ee1275373b3c3ceb4f2b3c019331b472",
+   "scf_out_sha256": "13418947d5335dcdaf3089cc20d6d2fa653e7f164f16ed3a8ba133dafcbdd76e"
+  },
+  "Zr4b_second": {
+   "role": "Zr4b_second",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 6,
+    "nat": 78,
+    "ram": "10.75 GB",
+    "n_iter": 17,
+    "n_iter_conv": 17,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 613.71,
+    "P_kbar": -2.47,
+    "total_force_Ry_bohr": 0.00707
+   },
+   "energy_Ry": -1481.07976167,
+   "energy_eV": -20151.11672795911,
+   "geometry_hash": "72da97b20982acbf20df0736424789f562f776452731df90b391bdfdd4af7037",
+   "scf_out_sha256": "17d43c56f17a1efc10556b0add0c5e0748d02e217aac8f24d64351dff101d4ab"
+  },
+  "Zr4b_released": {
+   "role": "Zr4b_released",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 14,
+    "nat": 78,
+    "ram": "12.28 GB",
+    "n_iter": 15,
+    "n_iter_conv": 15,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 1190.89,
+    "P_kbar": 1.2,
+    "total_force_Ry_bohr": 0.007456
+   },
+   "energy_Ry": -1481.04969949,
+   "energy_eV": -20150.70771116342,
+   "geometry_hash": "58adcde5b18b2206783bb7cd4682069e1f426a82f54335c31dd19bf88463c0e6",
+   "scf_out_sha256": "ca349983b87f8c4df1f519908bf2aaa5086c4f82e4ad78e7f615fd4cba43493f"
+  },
+  "Se_cstar": {
+   "role": "Se_cstar",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 4,
+    "nat": 81,
+    "ram": "10.65 GB",
+    "n_iter": 14,
+    "n_iter_conv": 14,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 375.0,
+    "P_kbar": 2.46,
+    "total_force_Ry_bohr": 0.008029
+   },
+   "energy_Ry": -1459.69140108,
+   "energy_eV": -19860.113257367633,
+   "geometry_hash": "6abd84f89a63c9ee0dc372cdd8a5cba2713f02f019e6116d17de48904dfad9fe",
+   "scf_out_sha256": "8940cd8133ad5fd52817af358840ad4b6d30afb76ea91827405ad2050a75f8c6"
+  },
+  "undoped": {
+   "role": "undoped",
+   "parsed": {
+    "version": "7.4.1",
+    "gpu": true,
+    "n_k": 4,
+    "nat": 81,
+    "ram": "10.60 GB",
+    "n_iter": 14,
+    "n_iter_conv": 14,
+    "converged": true,
+    "n_bang": 1,
+    "wall_s": 344.2,
+    "P_kbar": -0.0,
+    "total_force_Ry_bohr": 5e-06
+   },
+   "energy_Ry": -1440.21237481,
+   "energy_eV": -19595.087603603275,
+   "geometry_hash": "794ff73e81e0166d49dac939c92a5931b84a3709223a94a2780db3c867fb537d",
+   "scf_out_sha256": "1d890aaead8d6c4cfc6863e1f81e4d5e50587ffdf2981e108415fb7e14b90044"
+  }
+ },
+ "first_sp_role": "CuI_cstar",
+ "first_sp_wall_s": 1520.48,
+ "sum_wall_s": 9844.92
+}

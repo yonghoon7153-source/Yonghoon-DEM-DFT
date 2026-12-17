@@ -1,0 +1,11 @@
+CuI_cstar	수렴 18 반복	k 14	12.61 GB	벽시계 1520.48 s
+CuI_second	수렴 18 반복	k 14	12.61 GB	벽시계 1497.04 s
+CuI_released	수렴 19 반복	k 6	11.01 GB	벽시계 699.87 s
+Zr8c_cstar	수렴 17 반복	k 10	11.52 GB	벽시계 1003.39 s
+Zr8c_second	수렴 16 반복	k 6	10.75 GB	벽시계 594.26 s
+Zr8c_released	수렴 17 반복	k 14	12.28 GB	벽시계 1362.34 s
+Zr4b_cstar	수렴 18 반복	k 6	10.76 GB	벽시계 643.74 s
+Zr4b_second	수렴 17 반복	k 6	10.75 GB	벽시계 613.71 s
+Zr4b_released	수렴 15 반복	k 14	12.28 GB	벽시계 1190.89 s
+Se_cstar	수렴 14 반복	k 4	10.65 GB	벽시계 375.0 s
+undoped	수렴 14 반복	k 4	10.60 GB	벽시계 344.2 s

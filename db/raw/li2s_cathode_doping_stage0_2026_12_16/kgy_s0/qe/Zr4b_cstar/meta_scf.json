@@ -1,0 +1,52 @@
+{
+ "stage": "scf",
+ "prefix": "Zr4b_cstar",
+ "nat": 78,
+ "nelec": 324,
+ "tot_charge": 0.0,
+ "jellium": false,
+ "charged_vacancy": false,
+ "formula": "Li50S27Zr",
+ "composition": {
+  "Li": 50,
+  "S": 27,
+  "Zr": 1
+ },
+ "target_composition": {
+  "Li": 50,
+  "Zr": 1,
+  "S": 27
+ },
+ "orbit_id": "4b+4V|n3|X-|V00.01.31.37",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "ecut_Ry": [
+  60.0,
+  480.0
+ ],
+ "kpts": [
+  3,
+  3,
+  3
+ ],
+ "kpts_shift": [
+  0,
+  0,
+  0
+ ],
+ "pps": {
+  "Li": "li_pbe_v1.4.uspp.F.UPF",
+  "S": "s_pbe_v1.4.uspp.F.UPF",
+  "Zr": "Zr_pbe_v1.uspp.F.UPF"
+ },
+ "z_valence": {
+  "Li": 3.0,
+  "S": 6.0,
+  "Zr": 12.0
+ },
+ "pp_name_pattern": "_pbe_v[\\d.]+\\.uspp\\.",
+ "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json §11 QE_숫자 · §2 E4",
+ "convention": "SEI NEB 절연체 갈래 (build_neb_inputs.build) + 중성 셀",
+ "occupations": "smearing",
+ "smearing": "gaussian",
+ "degauss_Ry": 0.005
+}

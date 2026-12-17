@@ -1,0 +1,34 @@
+{
+ "schema": "li2s_s0_run/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan": {
+  "undoped": 1,
+  "Se": 1,
+  "CuI": 105,
+  "Zr8c": 1248,
+  "Zr4b": 846
+ },
+ "released_total": 8,
+ "uma_relax": {
+  "fmax_eV_A": 0.05,
+  "steps": 1500,
+  "optimizer": "FIRE",
+  "cell": "fixed"
+ },
+ "local_mode": "union",
+ "a_conv_A": 5.705171069662363,
+ "forward_roles": [
+  "CuI_cstar",
+  "CuI_second",
+  "CuI_released",
+  "Zr8c_cstar",
+  "Zr8c_second",
+  "Zr8c_released",
+  "Zr4b_cstar",
+  "Zr4b_second",
+  "Zr4b_released",
+  "Se_cstar",
+  "undoped"
+ ],
+ "created": "2026-12-16T19:11:51"
+}

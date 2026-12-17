@@ -1,0 +1,10 @@
+{
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "tool": "c3e417ca1b73ecfe",
+ "fairchem": "2.21.0",
+ "ase": "3.29.0",
+ "qe": "7.4.1",
+ "checkpoint_sha256": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+ "checkpoint_rel_home": ".cache/fairchem/models--facebook--UMA/snapshots/be2896459a03fcde05e20d2fcefd11f450601fce/checkpoints/uma-s-1p1.pt",
+ "checkpoint_matches_sealed_path": true
+}

@@ -1,0 +1,97 @@
+{
+ "uma_relax_wall_by_family": {
+  "undoped": {
+   "n": 1,
+   "median_s": 0.636,
+   "sum_s": 0.6
+  },
+  "Se": {
+   "n": 1,
+   "median_s": 1.247,
+   "sum_s": 1.2
+  },
+  "CuI": {
+   "n": 105,
+   "median_s": 4.131,
+   "sum_s": 430.4
+  },
+  "Zr8c": {
+   "n": 1248,
+   "median_s": 4.194,
+   "sum_s": 5437.0
+  },
+  "Zr4b": {
+   "n": 846,
+   "median_s": 6.049,
+   "sum_s": 6270.2
+  }
+ },
+ "released_wall_s": [
+  2.813,
+  1.958,
+  2.3,
+  2.445,
+  2.415,
+  2.413,
+  2.497,
+  2.345
+ ],
+ "qe_wall_tsv": [
+  [
+   "CuI_cstar",
+   "1540",
+   "0"
+  ],
+  [
+   "CuI_second",
+   "1500",
+   "0"
+  ],
+  [
+   "CuI_released",
+   "720",
+   "0"
+  ],
+  [
+   "Zr8c_cstar",
+   "1020",
+   "0"
+  ],
+  [
+   "Zr8c_second",
+   "600",
+   "0"
+  ],
+  [
+   "Zr8c_released",
+   "1381",
+   "0"
+  ],
+  [
+   "Zr4b_cstar",
+   "660",
+   "0"
+  ],
+  [
+   "Zr4b_second",
+   "620",
+   "0"
+  ],
+  [
+   "Zr4b_released",
+   "1200",
+   "0"
+  ],
+  [
+   "Se_cstar",
+   "380",
+   "0"
+  ],
+  [
+   "undoped",
+   "360",
+   "0"
+  ]
+ ],
+ "gpu_mem_used_MiB_max": 17974
+}

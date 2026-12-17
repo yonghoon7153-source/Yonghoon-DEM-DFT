@@ -1,0 +1,209 @@
+{
+ "schema": "li2s_s0_e2/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "families": {
+  "CuI": {
+   "E2": {
+    "status": "ok",
+    "value": -0.27106825175297,
+    "unit": "eV"
+   },
+   "released_winner": {
+    "w": 28,
+    "orbit_id": "8c+4a+1V|n3|X00|V53"
+   },
+   "n_excluded": 0,
+   "excluded": [],
+   "search_incomplete": false,
+   "cstar_orbit": "8c+4a+1V|n3|X00|V28",
+   "released": [
+    {
+     "w": 28,
+     "orbit_id": "8c+4a+1V|n3|X00|V53",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -316.6413833733102,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 53,
+      "is_self": false,
+      "d_min_A": 7.4112346188954685,
+      "d_sum_A": 15.968991223389013,
+      "n_tied_maxmin": 1,
+      "n_tied_after_sum": 1
+     }
+    }
+   ]
+  },
+  "Zr8c": {
+   "E2": {
+    "status": "ok",
+    "value": -0.36197741585297,
+    "unit": "eV"
+   },
+   "released_winner": {
+    "w": 28,
+    "orbit_id": "8c+3V|n3|X-|V28.32.39"
+   },
+   "n_excluded": 0,
+   "excluded": [],
+   "search_incomplete": false,
+   "cstar_orbit": "8c+3V|n3|X-|V28.30.37",
+   "released": [
+    {
+     "w": 28,
+     "orbit_id": "8c+3V|n3|X-|V28.32.39",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.5660993600001,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 34,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 20.353333183476405,
+      "n_tied_maxmin": 4,
+      "n_tied_after_sum": 4
+     }
+    },
+    {
+     "w": 30,
+     "orbit_id": "8c+3V|n3|X-|V04.36.37",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.5037293029614,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 12,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 19.74452934301088,
+      "n_tied_maxmin": 2,
+      "n_tied_after_sum": 2
+     }
+    },
+    {
+     "w": 37,
+     "orbit_id": "8c+3V|n3|X-|V04.36.37",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.5037272673436,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 13,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 19.74452934301088,
+      "n_tied_maxmin": 2,
+      "n_tied_after_sum": 2
+     }
+    }
+   ]
+  },
+  "Zr4b": {
+   "E2": {
+    "status": "ok",
+    "value": -0.70322935874083,
+    "unit": "eV"
+   },
+   "released_winner": {
+    "w": 1,
+    "orbit_id": "4b+4V|n3|X-|V00.01.31.35"
+   },
+   "n_excluded": 0,
+   "excluded": [],
+   "search_incomplete": false,
+   "cstar_orbit": "4b+4V|n3|X-|V00.01.31.37",
+   "released": [
+    {
+     "w": 0,
+     "orbit_id": "4b+4V|n3|X-|V00.01.31.35",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.0064745247309,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 25,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 27.15576396190635,
+      "n_tied_maxmin": 1,
+      "n_tied_after_sum": 1
+     }
+    },
+    {
+     "w": 1,
+     "orbit_id": "4b+4V|n3|X-|V00.01.31.35",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.0064780446533,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 26,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 27.15576396190635,
+      "n_tied_maxmin": 1,
+      "n_tied_after_sum": 1
+     }
+    },
+    {
+     "w": 31,
+     "orbit_id": "4b+4V|n3|X-|V00.01.31.35",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.0064711744433,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 47,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 27.15576396190635,
+      "n_tied_maxmin": 1,
+      "n_tied_after_sum": 1
+     }
+    },
+    {
+     "w": 37,
+     "orbit_id": "4b+4V|n3|X-|V00.01.31.35",
+     "state": "ok",
+     "energy": {
+      "status": "ok",
+      "value": -319.0064673152512,
+      "unit": "eV/cell"
+     },
+     "reused_cstar": false,
+     "far_site": {
+      "site": 35,
+      "is_self": false,
+      "d_min_A": 6.378575167515116,
+      "d_sum_A": 27.15576396190635,
+      "n_tied_maxmin": 1,
+      "n_tied_after_sum": 1
+     }
+    }
+   ]
+  }
+ }
+}
