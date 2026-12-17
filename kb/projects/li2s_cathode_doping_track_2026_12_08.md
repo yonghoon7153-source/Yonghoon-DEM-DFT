@@ -211,3 +211,5 @@ evidenceScope: single-source
     시험 (메인): 구동기 294/294 · 러너 78/78 · 감시 79/79 · 변이 도구 28/28 · S0-4/S0-5 블록 84/84 · S0-3 블록 56/56 (`0db541dc2` 핀) · S0-1 34/34 · canonical ✅ · convention 0 ·
     **사용자 12-17 셋 다 권고대로** (결정 `D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh` · active): S0-5 시작 끝점 = S0-4 E4 이완 공유 (gate_g0 의 같은 geometry_hash 역할 공유) · CAP_GPUH S0-4 40 · S0-5 150 ·
     kgy 순서 S0-4 지금 → S0-5 (θ V1 은 GO 뒤 잠깐 멈춤으로) · 어림 (실측 아님): S0-4 보통 ≈ 9 GPU-h · S0-5 보통 ≈ 87 GPU-h (kgy ≈ 3.6 일) · 블록 지문 S0-4 `b539fefe93585062` · S0-5 `f70078e5d6c0692f`.
+  · ▶ **12-17 S0-4 시작** (사용자 · kgy · 블록 `b539fefe93585062` · evac `f65931c61`): CHECK 통과 → J 23:11:16 (KST) · 첫 잡 E4_Se (relax · fresh · k 4 · RAM 어림 10.65 GB) ·
+    GPU 문 = 막힘 갈래 (GN 조임 판) 표본 셋 3,761 MiB / 12 % (세 번 같음) · 카드 합계 15,888 MiB (바탕 ≈ 3.7 GB + pw.x) · ⏭ END · 멈춤 뒤 회수 블록 (S0-4 · 지문 `df4e02ac6f70977a`) → S0-5.
