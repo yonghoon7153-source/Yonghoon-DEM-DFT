@@ -27079,6 +27079,21 @@
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "--arms 같은 ID 중복을 일 전에 거부하지 않음 (일꾼 > 1 이면 FileExistsError 로 요약이 안 써질 수 있음 [추론])",
    "note": "보고서 REPORT.md §2 PA-P3-06 (코드 읽기 · 실행 안 함) · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인"
+  },
+  {
+   "id": "SELF-247",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "1저자 서버 블록 2 출력 (12-17 · W1H_V07_CHECK_FAIL 1)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/README.md",
+   "title": "W1H v0.7 서버 블록의 잡 상태 검사 (w1h_expect_check) 가 일곱 잡을 sacct 시간 창 조회로만 찾아 보류 잡 셋이 빠짐 → 블록 2 거짓 STOP (블록 3 도 같은 검사로 멈춤) · 같은 부류 = '다른 Wave 1H 잡' 검사가 큐에만 있는 보류 · 의존 대기 잡을 못 봄",
+   "note": "원인 [추정] = Slurm 이 실행 자격을 얻은 적 없는 보류 잡을 시간 창 조회 (-S) 에서 뺌 · 12-16 건식 시험의 가짜 Slurm 이 시간 창 조회가 보류 잡을 돌려준다고 흉내 내 못 잡음 (가짜가 실제 동작을 확인 없이 가정) · 실패 방향 = 멈춤 (fail-closed · 틀린 취소 · 제출 없음) · fix1 = 번호 조회 (sacct -j) + HELD 기대에만 squeue 대체 + 다른 잡 검사에 squeue 의 Wave 1H 이름 줄 · 판정 규칙 그대로 · 시험 fix1_tests/test_fix1.sh 17/17 · 변이 6/6 · 실제 서버 확인 = 1저자 블록 2 재실행 (미확인)",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/fix1_tests/test_fix1.sh",
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/README.md"
+   ],
+   "claimed_fixed_sha": "cfbe44e6c"
   }
  ]
 }
