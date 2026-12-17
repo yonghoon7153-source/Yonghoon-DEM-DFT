@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 830
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 831
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 621건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 622건)
 - 2026-12-17 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-17 · `kb/reviews/claude_GM_reconcile_dem03_gl_fix_bundle_2026_12_17.md` — GM 처분표 — DEM 요청문 03 GL 고친 묶음 재확인 (Codex 한 곳 · 951ee1440) — 회수 자동 전송 NO-GO · P1 셋 (누출 · 가림 전 PP 신원 · c-scan 합) · 111 은 현장 원본 먼저 보존 · 처분 초안 (서브 12-17) — 고친 묶음 GN 으로 · 사용자 결…
 - 2026-12-17 · `kb/reviews/claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` — GN 처분표 — DEM 요청문 03 GM 고친 묶음 재확인 (Codex 한 곳 · 95a8042ff): M6 (i) 회수 자동 push NO-GO (111 현장 보존만) · (ii) 자동 판독 GO · (iii) 010r1 · 110 순차 제출 GO · (iv) θ V1 NO-GO (--check 진단만) · P1 셋 재현 · 처분 — 다음 고친 묶음 (P1 셋 + P2 여섯 + P3) 은 사용…
@@ -14,6 +14,7 @@
 - 2026-12-17 · `kb/reviews/codex_GM_reply_dem03_gl_fix_bundle_2026_12_17.md` — Codex GM 회신 — DEM 요청문 03 GL 고친 묶음 재확인 (951ee1440) — M6 (i) 회수 자동 전송 NO-GO · (ii) 자동 판독 조건부 GO · (iii) 010r1 · 110 제출 조건부 GO · (iv) θ V1 --check GO · --run 조건부 · §4 회수 NO-GO · 판정 조건부 · P0 0 · P1 3 · M3 r1 발급 GO · 수령 2026-12-17 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-17 · `kb/reviews/codex_GN_prompt_dem03_gm_fix_bundle_2026_12_17.md` — GN 프롬프트 — DEM 요청문 03 GM 고친 묶음 재확인: GN-A (2 단계 회수 v2 · 제출 블록 · 판독 도구) · GN-B (θ V1 kgy · kgy 제한 GPU 갈래 30 %) — Codex 한 곳 (사용자 12-17) · 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'ㅇ…
 - 2026-12-17 · `kb/reviews/codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` — Codex GN 회신 — DEM 요청문 03 GM 고친 묶음 재확인 (95a8042ff) — M6 (i) 회수 자동 push NO-GO (111 현장 보존만 GO) · (ii) 자동 판독 GO · (iii) 010r1 · 110 순차 제출 GO · (iv) θ V1 전체 NO-GO (--check 진단 GO · §5 조건부 GO) · 수령 2026-12-17 (사용자 붙여 넣음 · 전체 회신서 + 증거…
+- 2026-12-17 · `kb/reviews/codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` — GP 프롬프트 — DEM 요청문 03 GN 고친 묶음 재확인: GP-A (회수 v2 주소 · _dot fsum · 태그 · 세션 ref) · GP-B (θ V1 §4 주소 · 제한 GPU 문 · done/node 줄 · §5 원장 blob + 독립 핀 · 트리 모드) — Codex 한 곳 (사용자 12-17) · 초안 — §2 시험 · 변이 숫자 (SUITE_* · MUTANT_L…
 - 2026-12-17 · `kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md` — DEM 03 2 단계 gbrlx010r1 제출 블록 — 010 카드 R1 다시 돌리기 (3 장 · 7 일) · 2026-12-15 · ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · EX…
 - 2026-12-17 · `kb/projects/dem_req03_gbrlx111_preserve_block_2026_12_17.md` — DEM 03 2 단계 — 111 (412183) 현장 원본 보존 블록 (ibb · 전송 없음 · GM 판정 (i) 앞 단계) · 블록 · 가짜 HOME 시험 통과 — 111 이 큐를 떠난 뒤 사용자…
 - 2026-12-17 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · …
@@ -26,7 +27,6 @@
 - 2026-12-16 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
 - 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
-- 2026-12-16 · `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글) · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -216,7 +216,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (440)
+## reviews/ (441)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-17 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -557,6 +557,7 @@
 - `kb/reviews/codex_GM_reply_dem03_gl_fix_bundle_2026_12_17.md` — Codex GM 회신 — DEM 요청문 03 GL 고친 묶음 재확인 (951ee1440) — M6 (i) 회수 자동 전송 NO-GO · (ii) 자동 판독 조건부 GO · (iii) 010r1 · 110 제출 조건부 GO · (iv) θ V1 --check GO · --run 조건부 · §4 회수 NO-GO · 판정 조건부 · P0 0 · P1 3 · M3 r1 발급 GO  (2026-12-17 · 수령 2026-12-17 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
 - `kb/reviews/codex_GN_prompt_dem03_gm_fix_bundle_2026_12_17.md` — GN 프롬프트 — DEM 요청문 03 GM 고친 묶음 재확인: GN-A (2 단계 회수 v2 · 제출 블록 · 판독 도구) · GN-B (θ V1 kgy · kgy 제한 GPU 갈래 30 %) — Codex 한 곳 (사용자 12-17)  (2026-12-17 · 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'ㅇ…)
 - `kb/reviews/codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` — Codex GN 회신 — DEM 요청문 03 GM 고친 묶음 재확인 (95a8042ff) — M6 (i) 회수 자동 push NO-GO (111 현장 보존만 GO) · (ii) 자동 판독 GO · (iii) 010r1 · 110 순차 제출 GO · (iv) θ V1 전체 NO-GO (--check 진단 GO · §5 조건부 GO)  (2026-12-17 · 수령 2026-12-17 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
+- `kb/reviews/codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` — GP 프롬프트 — DEM 요청문 03 GN 고친 묶음 재확인: GP-A (회수 v2 주소 · _dot fsum · 태그 · 세션 ref) · GP-B (θ V1 §4 주소 · 제한 GPU 문 · done/node 줄 · §5 원장 blob + 독립 핀 · 트리 모드) — Codex 한 곳 (사용자 12-17)  (2026-12-17 · 초안 — §2 시험 · 변이 숫자 (SUITE_* · MUTANT_L…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)

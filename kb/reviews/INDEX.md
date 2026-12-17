@@ -222,6 +222,7 @@ evidenceScope: multi-source-primary
 | GL | 2026-12-16 | `codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` | ⚑보조 (확인됨 아님) `agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` · `codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` · 대조표 `claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` | 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy 반박창 두 곳 · 같은 글 · 서로의 회신은 붙이지 않음) — 회신 둘 수령 12-16 (Codex · agy ⚑보조) · 처분표 kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 | GM | 2026-12-17 | `codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` | `codex_GM_reply_dem03_gl_fix_bundle_2026_12_17.md` · 대조표 `claude_GM_reconcile_dem03_gl_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 이번엔 안 보냄 · 사용자 12-17 *'Agy는 지금 토큰이없어서 codex 리뷰만'*) | 회신 본문의 `요청:` 역링크 |
 | GN | 2026-12-17 | `codex_GN_prompt_dem03_gm_fix_bundle_2026_12_17.md` | `codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` · 대조표 `claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'ㅇㅇ'* = 111 회수는 GN-A 고침 → Codex 재확인 뒤 · agy 는 토큰이 없어 GM 과 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
+| GP | 2026-12-17 | `codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` | — | 초안 — §2 시험 · 변이 숫자 (SUITE_* · MUTANT_LINE) 를 채운 뒤 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
