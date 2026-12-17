@@ -1,0 +1,42 @@
+locked diff 0
+scripts/coating_mpm_stage3a.py
+scripts/coating_mpm_stage3b.py
+scripts/coating_mpm_impact_pilot.py
+scripts/coating_mpm_stage3b_r2.py
+scripts/coating_mpm_stage3b0_c0_diag.py
+docs/data/coating_stage3b0_r2_20261214
+docs/data/coating_stage3b0_c0_diag_20261215
+docs/reviews/coating_stage3b0_c0_diag_20261215
+docs/reviews/coating_stage3b0_r2_run_20261213
+docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+scripts/coating_mpm_stage3b0_r3.py 376d6dc41c1770914a0709ea052033e43dd47ab347fd55fd91f0c019f3c726a3
+scripts/test_coating_mpm_stage3b0_r3.py 87742af0965843c3e5732260cc4de3abfd7164e27d6f46026b888942728e4423
+scripts/make_coating_stage3b0_r3_block.py 0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh aba6c31d573b1024ab0284649511c75b65154cf912edeca1233b30ae71c8f179
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt cd3b9881d2ab7fb7095af750010ef7b8988c53b75cdeb5dad577fe5edec60f73
+docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+178	45	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+177	44	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+1564	251	scripts/coating_mpm_stage3b0_r3.py
+6	1	scripts/make_coating_stage3b0_r3_block.py
+2936	20	scripts/test_coating_mpm_stage3b0_r3.py
+
+8c52c88a8 5e49b91a4 dc7c6889d count 71 added ['51b', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70'] lost [] old changed ['11', '22', '42', '51'] since first ['60', '70']
+69ab47d69 1a4ef53de a51bc0884 count 79 added ['71', '72', '73', '74', '75', '76', '77', '78'] lost [] old changed ['53', '59'] since first ['53', '59', '74']
+d1e7727d8 baaaf1084 aa6842c98 count 89 added ['79', '80', '81', '82', '83', '84', '85', '86', '87', '88'] lost [] old changed ['26', '30', '53', '65', '71', '72'] since first ['80', '83', '85', '86']
+--- d1e7727d8
++++ aa6842c98
+@@ -4,3 +4,5 @@
+-        its notes in the summary JSON as well (the arm entry's env_notes, in that order), not only in the in-memory arm
+-        result; an arm entry without such a note is unchanged (no env_notes key).  pin_note (a FAIL standing over a new
+-        pin) is not an environment note (README section 14-5)."""
++        its notes in the summary JSON as well (the arm entry's env_notes, as the resolution recorded them: the arm's own
++        note first, then the suite key note), not only in the in-memory arm result; an arm entry without such a note is
++        unchanged (no env_notes key).  pin_note (a FAIL standing over a new pin) is not an environment note (README
++        section 14-5).  v2.2 implementation: the first-run FAIL under a valid change also differs from the suite's
++        software key (its final run is the old-key first run) - both notes (expectation corrected, README 14-3)."""
+@@ -35 +37,2 @@
+-            self.assertEqual(r["summary"]["arms"][aid3].get("env_notes"), ["FIRST_RUN_FAIL_STANDS"], r["summary"]["arms"][aid3])
++            self.assertEqual(r["summary"]["arms"][aid3].get("env_notes"),
++                             ["FIRST_RUN_FAIL_STANDS", "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"], r["summary"]["arms"][aid3])
+b610834ef c473c8820 117be3532 count 95 added ['89', '90', '91', '92', '93', '94'] lost [] old changed [] since first ['89', '92']

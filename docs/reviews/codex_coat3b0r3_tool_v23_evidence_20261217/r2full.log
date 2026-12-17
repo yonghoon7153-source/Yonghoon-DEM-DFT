@@ -1,0 +1,34 @@
+test_01_T3B0R2_1_locked_hashes_geometry_nodes_and_5_schedules (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_01_T3B0R2_1_locked_hashes_geometry_nodes_and_5_schedules) ... ok
+test_02_T3B0R2_2_b01_lattice_ray_key_counterexamples_and_mixed_denominator (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_02_T3B0R2_2_b01_lattice_ray_key_counterexamples_and_mixed_denominator) ... ok
+test_03_T3B0R2_2_gate_G3B0_R2_C_boundaries_zero_load_I_pinch_and_tamper (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_03_T3B0R2_2_gate_G3B0_R2_C_boundaries_zero_load_I_pinch_and_tamper) ... ok
+test_04_T3B0R2_3_nonmutating_observer_12c_live_run (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_04_T3B0R2_3_nonmutating_observer_12c_live_run) ... ok
+test_05_T3B0R2_4_b02_gl_bidirectional_r2_schedule_im02_im03_im06 (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_05_T3B0R2_4_b02_gl_bidirectional_r2_schedule_im02_im03_im06) ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['sha256_mismatch:scripts/coating_mpm_stage3b.py:b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31!=0000000000000000000000000000000000000000000000000000000000000000']
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_HOLD published=3B0_R2_HOLD
+ok
+test_06_T3B0R2_5_deidentified_runner_block_sync_hygiene_and_bundle_tamper (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_06_T3B0R2_5_deidentified_runner_block_sync_hygiene_and_bundle_tamper) ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+ok
+test_07_RI01_RI02_RI03_RI04_RI07_RI08_RI09_wrapper_and_evaluator_hardening (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_07_RI01_RI02_RI03_RI04_RI07_RI08_RI09_wrapper_and_evaluator_hardening) ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['read_error:scripts/coating_mpm_stage3b.py:PermissionError']
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_PASS published=3B0_R2_HOLD
+ok
+test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening) ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+ok
+test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure)
+Codex COAT3B0-R2IMPL2-1213 residual 6 closures: RI-01, RI-02, RI-04, RI-05, RI-06, RI-09. ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+ok
+test_10_R2IMPL3_RI01_RI02_RI09_final_closure (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_10_R2IMPL3_RI01_RI02_RI09_final_closure)
+Codex COAT3B0-R2IMPL3-1213 final 3 closures (RI-01, RI-02, RI-09) + window tolerance & partial payload check. ... STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+ok
+test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker)
+Codex COAT3B0-R2IMPL4-1213 final P1 RI-02 (PINCH 3-window consistency + k=1 exact) & P2 I4-N01 (exact OK marker). ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 73.251s
+
+OK

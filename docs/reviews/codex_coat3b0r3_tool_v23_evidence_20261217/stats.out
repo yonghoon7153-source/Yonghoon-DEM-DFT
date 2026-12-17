@@ -1,0 +1,17 @@
+check CHECK_R3_OK 3.12.3 2.5.5 False 15 {'pass': True, 'rule_pass_count': 4, 'mismatches': [], 'rule': 'registered grid rule 4/4 + record equality (floats strict relative 1e-12 · zero exact · ints / strings / lists exact)'}
+check2 CHECK_R3_OK 3.12.3 2.5.5 True 15 {'pass': True, 'rule_pass_count': 4, 'mismatches': [], 'rule': 'registered grid rule 4/4 + record equality (floats strict relative 1e-12 · zero exact · ints / strings / lists exact)'}
+light ['Ran 95 tests in 53.608s', 'FAILED (failures=5, skipped=1)'] ['test_11', 'test_17', 'test_23', 'test_65', 'test_58'] file_missing 0 warning 0
+light2 ['Ran 95 tests in 51.946s', 'OK (skipped=1)'] [] file_missing 0 warning 0
+heavy ['Ran 1 test in 160.378s', 'OK'] [] file_missing 0 warning 0
+r2 ['Ran 11 tests in 43.039s', 'FAILED (errors=6)'] ['test_01', 'test_06', 'test_08', 'test_09', 'test_10', 'test_11'] file_missing 6 warning 0
+r2full ['Ran 11 tests in 73.251s', 'OK'] [] file_missing 0 warning 0
+threadpoolctl 3.6.0 present in scratch True
+plan bytes SHA256 3067 de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a
+CHECK_OK r3_block.txt md5=e44ec1fefeee7e0d5472b6cbc3f0733a pins=20
+{'baseline': {'tests': 76, 'rc': 0, 'seconds': 41.1, 'tail': 'Ran 76 tests in 40.799s | OK'}} {'summary': {'mutations': 243, 'killed': 242, 'survived': ['Z13'], 'not_applied': []}}
+nonzero maker ['R05', 'V40']
+error seen in tail ['M20']
+mutants.out cases 61 first pass survivors [2223, 2727, 1407, 3054, 4188, 4208, 2306, 3338] errors [2294]
+extra_mutants.out cases 25 first pass survivors [2460, 3055, 3095, 3297, 4287, 168, 2543, 2546, 2228, 2166] errors [2284]
+full suite (first mutant per line) 18 survived [168, 1407, 2166, 2223, 2228, 2306, 2543, 2546, 2727, 3054, 3055, 3297, 3338, 4188, 4208, 4287]
+total 86 still survived 16

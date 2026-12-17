@@ -1,0 +1,25 @@
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2395, "tests": "57", "build": 0, "rc": 1, "result": "FAIL: test_57_run_record_checked_with_and_without_receipt"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2458, "tests": "57", "build": 0, "rc": 1, "result": "FAIL: test_57_run_record_checked_with_and_without_receipt"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2460, "tests": "57", "build": 0, "rc": 0, "result": "Ran 1 test in 1.160s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2828, "tests": "55,74", "build": 0, "rc": 1, "result": "FAIL: test_55_observer_frame_and_extra_call_errors"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2835, "tests": "55,70", "build": 0, "rc": 1, "result": "FAIL: test_55_observer_frame_and_extra_call_errors"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 3055, "tests": "58,75", "build": 0, "rc": 0, "result": "Ran 2 tests in 1.292s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 3095, "tests": "59", "build": 0, "rc": 0, "result": "Ran 1 test in 2.041s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 3297, "tests": "59", "build": 0, "rc": 0, "result": "Ran 1 test in 2.104s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 4206, "tests": "60", "build": 0, "rc": 1, "result": "FAIL: test_60_start_binds_probe_to_current_launch"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 4287, "tests": "62", "build": 0, "rc": 0, "result": "Ran 1 test in 0.477s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 4632, "tests": "70", "build": 0, "rc": 1, "result": "FAIL: test_70_record_forms_pins_and_cli_guards"}
+{"file": "docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh", "line": 168, "tests": "60,70", "build": 0, "rc": 0, "result": "Ran 2 tests in 4.425s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2300, "tests": "71", "build": 0, "rc": 1, "result": "FAIL: test_71_step_record_bound_to_phase_table_and_calls"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2308, "tests": "72,79", "build": 0, "rc": 1, "result": "FAIL: test_72_return_and_observer_records_point_at_stored_nulls"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2543, "tests": "74", "build": 0, "rc": 0, "result": "Ran 1 test in 0.247s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2546, "tests": "74", "build": 0, "rc": 0, "result": "Ran 1 test in 0.268s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2580, "tests": "85", "build": 0, "rc": 1, "result": "FAIL: test_85_observer_integer_fields_are_native_ints"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 3754, "tests": "86", "build": 0, "rc": 1, "result": "FAIL: test_86_fail_stands_notes_reach_the_summary"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2284, "tests": "89,90,91", "build": 0, "rc": 1, "result": "ERROR: test_89_signal_cut_last_call_is_tech_resource"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2086, "tests": "94", "build": 0, "rc": 1, "result": "FAIL: test_94_observer_leaf_rule_gaps"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2228, "tests": "89,90,91", "build": 0, "rc": 0, "result": "Ran 3 tests in 0.268s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2102, "tests": "92", "build": 0, "rc": 1, "result": "FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2223, "tests": "89", "build": 0, "rc": 1, "result": "FAIL: test_89_signal_cut_last_call_is_tech_resource"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 2166, "tests": "80", "build": 0, "rc": 0, "result": "Ran 1 test in 0.143s | OK"}
+{"file": "scripts/coating_mpm_stage3b0_r3.py", "line": 269, "tests": "84", "build": 0, "rc": 1, "result": "FAIL: test_84_normal_null_and_message_patterns_end_at_the_string_end"}
