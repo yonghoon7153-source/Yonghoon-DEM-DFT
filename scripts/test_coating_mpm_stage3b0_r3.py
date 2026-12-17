@@ -4654,6 +4654,436 @@ class TestR3V22SuiteRecords(unittest.TestCase):
         self.assertEqual(r["verify_rc"], 2)
 
 
+# ---------------------------------------------------------------------------
+# v2.3 (2026-12-17): independent recheck of v2.2 (README section 15) - R3R2-P201 (recheck RC2-01, P2, a v2.2
+# regression: a scheduler signal / Ctrl-C inside the last projection call's bookkeeping cuts its record chain),
+# R3R2-P202 (RC2-02, P2: per-disk return leaves that are null or finite by construction), R3R2-P301 (RC2-04, P3: three
+# leaf-rule test gaps).  R3R2-P203 (RC2-03, sums non-finite with no cause record) stays a known limit.  Tests first.
+
+_R7_R5 = 61645   # R7 RELEASE phase step 5 (RELEASE = global steps 61641 ... 91964)
+_V23_PHASES = [("PINCH", 3, 0.1, 0.0, -cm.V_B), ("DWELL", 2, 0.1, 0.0, 0.0), ("RELEASE", 3, 0.1, 0.0, cm.V_B),
+               ("HOLD_FREE", 2, 0.1, 0.0, 0.0)]
+
+
+def _v23_signal_ex(drv, kind: str = "TerminationSignal") -> dict:
+    """The exception record of a run ended by the worker's SIGTERM handler (TerminationSignal) or by Ctrl-C."""
+    exc_type = drv.TerminationSignal if kind == "TerminationSignal" else KeyboardInterrupt
+    try:
+        raise exc_type("SIGTERM")
+    except BaseException as exc:  # noqa: BLE001 - attributed as the arm runner does
+        return drv.attribute_exception(exc, core_returned=False)
+
+
+def _v23_kernel_ex(kind: str = "ArithmeticError") -> dict:
+    """A locked-core exception record in RELEASE (not a signal): ArithmeticError = TECH-arm, MemoryError = TECH-resource."""
+    return {"type": kind, "message": "synthetic", "first_repo_module": "scripts/coating_mpm_stage3b.py",
+            "first_repo_line": 1400, "first_repo_function": "_run_multifield_7disk_core", "timing": "IN_STEP",
+            "phase": "RELEASE", "phase_step": 5, "steps_done": _R7_R5, "locked_core": True, "python_cause_type": None,
+            "wrapped_cause": None, "derived_from_nonfinite": False}
+
+
+def _v23_exc_receipt(drv, tag: str, recs: list, *, calls="last", ex=None, obs_extra=None, attempt: int = 1,
+                     env=None) -> tuple[dict, dict]:
+    """An exception receipt (no core result) with a minimal observer and its run record (cause from the status).
+    calls = the observer's real projection calls ('last' = the last step with a record, None = not reported)."""
+    spec = drv.spec_by_tag()[tag]
+    ex = ex if ex is not None else _v23_signal_ex(drv)
+    e = env if env is not None else _V2_OLD_ENV
+    obs = {"memory_errors": 0, "internal_errors": 0, "unmapped_calls": 0, "n_viol_b": 0}
+    if calls == "last":
+        calls = max(r["step"] for r in recs if r.get("site") == "step")
+    if calls is not None:
+        obs["real_projection_calls"] = calls
+    obs.update(obs_extra or {})
+    rec = drv.build_receipt(spec, None, obs, attempt=attempt, env=e, code=drv.code_sha256_record(),
+                            nonfinite_records=recs, exception=ex, smoke=False)
+    rr = run_record(drv, tag, attempt=attempt, cause=drv.cause_from_status(rec["status"]), exception=ex, env=e)
+    return rec, rr
+
+
+def _v23_phase_max(phase: str, at_step: int, *, k_before=0.0, phase_step=None) -> dict:
+    """obs_extra: one phase entry whose maximum is at `at_step` (k_before_at_max given, ULP ratio null = its record's place)."""
+    return {"per_phase": {phase: {"calls": 3, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 2,
+                                  "sum_w_blade_positive": 3e-15, "max_w_blade_positive": 2e-15,
+                                  "max_at_phase_step": phase_step, "max_at_step": at_step, "k_before_at_max": k_before,
+                                  "w_b_at_max": 0.0, "n_mass_nodes_at_max": 100, "ulp_ratio_at_max": None}}}
+
+
+def _v23_obs_rec(path: str) -> dict:
+    return nf(path, site="observer", reason="NONFINITE_OBSERVER")
+
+
+class _SigFloat(float):
+    """A float whose float() conversion raises the worker's TerminationSignal (as the handler running at that call)."""
+
+    def __float__(self):
+        raise _drv().TerminationSignal("SIGTERM")
+
+
+def _v23_real_obs(drv, *, signal_after=None, max_update=False, e_scale=7.0 * cm.U_REF, ke=None):
+    """The real observer over the small phase table (fake projection, no engine).  signal_after = a record field: call
+    2 returns j_bn = NaN and a TerminationSignal is raised right after that field's record (the handler runs at the next
+    check after the record call).  max_update: call 1 = a positive w over K_before = 5e-324 (its ULP ratio overflows to
+    +inf), call 2 = a larger w over K_before = 0.0 whose W_b float() raises inside the maximum update (after
+    k_before_at_max is replaced).  Returns (report, own records, exception record or None)."""
+    obs = drv.R3Observer(_V23_PHASES, sigma_y=cm.SIGMA_Y)
+    obs.e_scale = e_scale
+    obs.e_scale_status = "OK" if e_scale is not None else "E_SCALE_INVALID"
+
+    def hook(o, **kw):
+        if signal_after is None or kw["call"] != 2:
+            return
+        real_nf = o._nf
+
+        def nf_then_signal(field, *a, **k):
+            real_nf(field, *a, **k)
+            if field == signal_after:
+                del o._nf
+                raise drv.TerminationSignal("SIGTERM")
+        o._nf = nf_then_signal
+
+    obs.test_hook = hook
+    rets = iter(([(0.5, 0.0), (float("nan"), 0.0)] + [(0.0, 0.0)] * 8) if signal_after else [(0.0, 0.0)] * 10)
+    if ke is None:
+        ke = [5e-324, 1e-15, 0.0, 2e-15] + [0.0] * 16 if max_update else [1.0, 1.5, 1.0, 1.5] + [1.0] * 16
+    real_bws = cm.blade_work_step
+
+    def bws(*a, **k):
+        v = real_bws(*a, **k)
+        return _SigFloat(v) if (max_update and obs.real_calls == 2) else v
+
+    wrapped = obs.wrap(lambda *a, **k: next(rets))
+    ex = None
+    with mock.patch.object(cm, "grid_ke", side_effect=ke), mock.patch.object(cm, "blade_work_step", bws):
+        try:
+            for _name, n, dt, vx, vy in _V23_PHASES:
+                for _ in range(n):
+                    wrapped(np.zeros((1, 2)), np.ones(100), np.zeros((1, 2)), 0.0, vx, vy, dt, 600)
+        except drv.TerminationSignal as exc:
+            ex = drv.attribute_exception(exc, core_returned=False)
+    rep = obs.report()
+    recs = obs.nonfinite_records + drv.nonfinite_walk(rep, site="observer", reason="NONFINITE_OBSERVER")
+    return rep, recs, ex
+
+
+class TestR3V23SignalCut(unittest.TestCase):
+    def test_89_signal_cut_last_call_is_tech_resource(self) -> None:
+        """R3R2-P201 (recheck RC2-01, P2; a v2.2 regression): the worker's SIGTERM handler (TerminationSignal) and
+        Ctrl-C (KeyboardInterrupt) raise inside whatever Python code runs - also inside the observer's bookkeeping of
+        its last projection call: between that call's records (j -> W_b -> w_blade), before max(w, 0) joins the
+        observed sum, inside a maximum update.  Such a receipt (that exception, no core result) is TECH-resource = that
+        arm alone once more with the same input (registration section 6-4 TECH-resource row), as v2.1 had it.  Only the
+        cut call is waived: its step = the observer's real projection calls (a report without them: the last step with
+        a record), its records must be a prefix of the chain (a j record with w_blade and no W_b never is), and only
+        the ULP ratio of a maximum the cut call itself was writing (max_at_step = that step) may sit next to the
+        K_before it already replaced.  Everything else keeps the v2.2 rules: an earlier step, another phase's maximum,
+        the KE ratio (set with its status, no call between), the DWELL-window impulse (the observer appends it before
+        any record), non-float return leaves.  Not a signal (a kernel exception, a MemoryError outside the observer) or
+        a core result present: the v2.2 class (TECH-tool)."""
+        drv = _drv()
+        spec7 = drv.spec_by_tag()["R7"]
+        r5 = _R7_R5
+        fin0 = {"sum_pos_blade_observed": 0.0}
+        cut = (
+            ("RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)",
+             [nf_step("j_bn", "RELEASE", 5, r5)], {}),
+            ("RC2-01 S4: j_bn and W_b at the last call (signal before the w_blade record)",
+             [nf_step("j_bn", "RELEASE", 5, r5), nf_step("W_b", "RELEASE", 5, r5)], {}),
+            ("RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)",
+             chain_step("j_bn", "RELEASE", 5, r5), {"obs_extra": fin0}),
+            ("lone K_before +inf at the last call (signal before the K_after record / W_b)",
+             [nf_step("K_before", "RELEASE", 5, r5, "+inf")], {}),
+            ("lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))",
+             [nf_step("w_blade", "RELEASE", 5, r5, "+inf")], {"obs_extra": fin0}),
+            ("a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain "
+             "stays read)", chain_step("K_after", "RELEASE", 3, r5 - 2) + [nf_step("j_bn", "RELEASE", 5, r5)],
+             {"calls": None}),
+            ("KeyboardInterrupt (the same raise path as the signal)", [nf_step("j_bn", "RELEASE", 5, r5)],
+             {"ex": _v23_signal_ex(drv, "KeyboardInterrupt")}),
+            ("ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)",
+             [_v23_obs_rec("per_phase.PINCH.ulp_ratio_at_max")],
+             {"calls": 54962, "obs_extra": _v23_phase_max("PINCH", 54962, phase_step=54962)}),
+        )
+        for label, recs, kw in cut:
+            with self.subTest(label):
+                rec, rr = _v23_exc_receipt(drv, "R7", recs, **kw)
+                res = drv.classify_attempt(rec, rr, spec7)
+                self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+                self.assertEqual(_v21_contra(res), [])
+                self.assertEqual(drv.resolve_arm([res]).get("next_action"), "RERUN_ONCE")
+        nb, nw = "STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"
+        leaf = "OBSERVER_RECORD_AT_NON_VALUE_LEAF"
+        stay = (
+            ("lone j_bn one step before the last call", [nf_step("j_bn", "RELEASE", 5, r5)], {"calls": r5 + 1}, {nb, nw}),
+            ("j_bn and w_blade without W_b at the last call (not a prefix of one call's chain)",
+             [nf_step("j_bn", "RELEASE", 5, r5), nf_step("w_blade", "RELEASE", 5, r5)], {}, {nb}),
+            ("a w_blade NaN chain at an earlier step with a finite observed sum",
+             chain_step("K_after", "RELEASE", 3, r5 - 2), {"calls": r5, "obs_extra": fin0},
+             {"W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE"}),
+            ("a locked-core ArithmeticError (not a signal) with a lone j_bn at the last call",
+             [nf_step("j_bn", "RELEASE", 5, r5)], {"ex": _v23_kernel_ex()}, {nb, nw}),
+            ("a MemoryError outside the observer (not a signal: the last on_step had finished) with a lone j_bn",
+             [nf_step("j_bn", "RELEASE", 5, r5)], {"ex": _v23_kernel_ex("MemoryError")}, {nb, nw}),
+            ("ULP ratio next to K_before = 0 of a maximum written at an earlier step (max_at_step 2, cut at 54962)",
+             [_v23_obs_rec("per_phase.PINCH.ulp_ratio_at_max")],
+             {"calls": 54962, "obs_extra": _v23_phase_max("PINCH", 2, phase_step=2)}, {leaf}),
+            ("ULP ratio next to K_before = 0 with max_at_step = the cut step but no max_at_phase_step",
+             [_v23_obs_rec("per_phase.PINCH.ulp_ratio_at_max")],
+             {"calls": 54962, "obs_extra": _v23_phase_max("PINCH", 54962, phase_step=None)}, {leaf}),
+            ("KE ratio record with status NOT_REACHED, cut at the last DWELL step (ratio and status set together)",
+             [_v23_obs_rec("ke_over_e_tot_dwell_last_step_start")],
+             {"calls": 61640, "obs_extra": {"ke_over_e_tot_dwell_last_step_start": None, "ke_status": "NOT_REACHED"}},
+             {leaf}),
+            ("B4 HOLD_FREE max_at_phase_step record (an integer position)",
+             [_v23_obs_rec("per_phase.HOLD_FREE.max_at_phase_step")],
+             {"calls": r5, "obs_extra": _v23_phase_max("HOLD_FREE", None, k_before=None)}, {leaf}),
+            ("B3 domain_exit_info return record", [nf("domain_exit_info")], {"calls": r5},
+             {"RETURN_RECORD_AT_NON_FLOAT_LEAF"}),
+            ("DWELL-window j_bn chain at the last call with a finite observed P_dwell (the impulse joins dwell_ps first)",
+             _r7_dwell_chain(3340), {"obs_extra": {"loads_observed": {"P_dwell": 0.5}}},
+             {"DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE"}),
+        )
+        for label, recs, kw, codes in stay:
+            with self.subTest(f"stays TECH-tool: {label}"):
+                rec, rr = _v23_exc_receipt(drv, "R7", recs, **kw)
+                res = drv.classify_attempt(rec, rr, spec7)
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, (res["class"], res["tech_reasons"][:4]))
+                self.assertEqual(sorted(_v21_contra(res)), _v22_codes(codes), res["tech_reasons_tool"][:6])
+                self.assertEqual(drv.resolve_arm([res]).get("next_action"), "FIX_TOOL_NEW_PIN")
+        with self.subTest("stays TECH-tool: a signal exception record next to a core result (every step finished)"):
+            core = make_core(dict(spec7))
+            obs = make_obs(drv, dict(spec7), core)
+            last = obs["real_projection_calls"]
+            self.assertEqual(last, _R7_PLANNED)
+            recs = (drv.nonfinite_walk(core, site="core_return") + drv.nonfinite_walk(obs, site="observer")
+                    + [nf_step("j_bt", "HOLD_FREE", 13355, last)])
+            ex = _v23_signal_ex(drv)
+            rec = drv.build_receipt(spec7, core, obs, attempt=1, env=_V2_OLD_ENV, code=drv.code_sha256_record(),
+                                    nonfinite_records=recs, exception=ex, smoke=False)
+            rr = run_record(drv, "R7", cause=drv.cause_from_status(rec["status"]), exception=ex, env=_V2_OLD_ENV)
+            res = drv.classify_attempt(rec, rr, spec7)
+            self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res["tech_reasons"][:4])
+            self.assertEqual(sorted(_v21_contra(res)), _v22_codes({nb, nw}), res["tech_reasons_tool"][:6])
+
+    def test_90_signal_cut_real_observer_records_agree(self) -> None:
+        """R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of
+        call 2 right after its j_bn / W_b / w_blade record (recheck S3 · S4 · S5), and one raised by float(W_b) inside
+        call 2's maximum update (after K_before_at_max = 0.0 replaced call 1's 5e-324, whose ULP ratio +inf stays -
+        recheck's 'max-update' variant).  With the signal's exception record and no core result, its own records agree
+        with its own report; the same records with no exception or a kernel exception keep the v2.2 codes."""
+        drv = _drv()
+        nb, nw = "STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"
+        cases = (
+            ("S3 signal after the j_bn record", {"signal_after": "j_bn"}, [(2, "j_bn", "nan")], [nb, nw]),
+            ("S4 signal after the W_b record", {"signal_after": "W_b"}, [(2, "j_bn", "nan"), (2, "W_b", "nan")], [nw]),
+            ("S5 signal after the w_blade record (before max(w, 0) joins the sum)", {"signal_after": "w_blade"},
+             [(2, "j_bn", "nan"), (2, "W_b", "nan"), (2, "w_blade", "nan")], ["W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE"]),
+            ("signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)",
+             {"max_update": True, "e_scale": None}, [], ["OBSERVER_RECORD_AT_NON_VALUE_LEAF"]),
+        )
+        for label, kw, steps, codes in cases:
+            with self.subTest(label):
+                rep, recs, ex = _v23_real_obs(drv, **kw)
+                self.assertIsNotNone(ex)
+                self.assertEqual((ex["type"], rep["real_projection_calls"]), ("TerminationSignal", 2))
+                self.assertEqual([(r["step"], r["path"], r["kind"]) for r in recs if r["site"] == "step"], steps)
+                if kw.get("max_update"):
+                    pinch = rep["per_phase"]["PINCH"]
+                    self.assertEqual((pinch["max_at_step"], pinch["k_before_at_max"], pinch["ulp_ratio_at_max"]),
+                                     (2, 0.0, math.inf))
+                    self.assertEqual([r["path"] for r in recs], ["per_phase.PINCH.ulp_ratio_at_max"])
+                stored = s3b._sanitize_json(rep)
+                self.assertEqual(drv.record_receipt_problems(
+                    {"observer": stored, "core_result_raw": None, "exception": ex}, recs, _V23_PHASES), [])
+                for other in (None, _v23_kernel_ex()):
+                    self.assertEqual(drv.record_receipt_problems(
+                        {"observer": stored, "core_result_raw": None, "exception": other}, recs, _V23_PHASES), codes)
+
+    def test_91_signal_cut_suite_reruns_that_arm_once(self) -> None:
+        """R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside
+        the last call's chain (lone j_bn; the whole chain with a finite observed sum), run record cause SIGNAL, the other
+        eight arms clean -> 3B0_R3_TECH_HOLD with R7 TECH-resource, next action RERUN_ONCE, --verify-out rc 0 and the
+        rerun allowed in the same environment (attempt 2).  v2.2: TECH-tool, FIX_TOOL_NEW_PIN, rc 2, rerun refused."""
+        drv = _drv()
+        vals = s202_values()
+        aid = drv.spec_by_tag()["R7"]["arm_id"]
+        forms = (
+            ("lone j_bn at the last call", [nf_step("j_bn", "RELEASE", 5, _R7_R5)], {}),
+            ("the whole chain at the last call, observed sum finite", chain_step("j_bn", "RELEASE", 5, _R7_R5),
+             {"obs_extra": {"sum_pos_blade_observed": 0.0}}),
+        )
+        for label, recs, kw in forms:
+            with self.subTest(label):
+                rec, rr = _v23_exc_receipt(drv, "R7", recs, **kw)
+                self.assertEqual(rr["cause"], "SIGNAL")
+                suite = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}
+                suite["R7"] = [{"attempt": 1, "receipt": rec, "run_record": rr}]
+                r = _v21_suite(drv, suite)
+                pa = r["per_arm"]["R7"]
+                self.assertEqual(r["verdict"], drv.VERDICT_TECH, r["summary"].get("reasons"))
+                self.assertEqual((pa.get("class"), pa.get("next_action")), (drv.CLASS_TECH_RESOURCE, "RERUN_ONCE"),
+                                 (pa.get("tech_reasons") or [])[:4])
+                self.assertEqual({t: c for t, c in r["cls"].items() if t != "R7"}, {t: drv.CLASS_OK for t in TAGS if t != "R7"})
+                self.assertIs(r["verified"], True)
+                self.assertEqual(r["verify_rc"], 0)
+                with tempfile.TemporaryDirectory() as td:
+                    _v2_write(drv, Path(td), suite)
+                    with mock.patch.object(drv, "env_record", lambda: dict(_V2_OLD_ENV)):
+                        ra = drv.rerun_allowed(drv.load_out(Path(td)), aid)
+                self.assertEqual((ra.get("allowed"), ra.get("next_attempt")), (True, 2), ra)
+
+
+def _v23_attached(c: dict, d: int = 0) -> None:
+    """Disk d becomes ATTACHED (the frozen tail classifier agrees): its separation / exit fields are None (kernel)."""
+    cats = c.get("per_disk_categories")
+    if isinstance(cats, list) and cats[d] == "SEPARATED":
+        cats[d] = "ATTACHED"
+        c["n_attached"] = int(c["n_attached"]) + 1
+        c["n_separated"] = int(c["n_separated"]) - 1
+    c["per_disk_tail_am_jn_max"][d] = 1.0e-6
+    c["per_disk_separation"][d].update(outcome_category="ATTACHED", separation_step=None, separation_phase=None,
+                                       separation_time=None, separation_com_v=None, separation_ke=None, exit_step=None,
+                                       exit_phase=None)
+
+
+class TestR3V23PerDiskLeaves(unittest.TestCase):
+    def test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction(self) -> None:
+        """R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+        from that disk's separation event (SEPARATED); for an ATTACHED / DOMAIN_EXIT / UNOBSERVED disk they are None by
+        construction (never a sanitized NaN), and separation_time = float(sim_time) is a sum of the phase table's fixed
+        dt (never non-finite) for any disk.  A core / r2 return record at such a leaf is a record defect = TECH-tool
+        (v2.2: TECH-arm, twice = a deterministic FAIL); separation_time also in a receipt without a core result (the path
+        alone).  A SEPARATED disk's separation_ke and separation_com_v components stay honest NaN places."""
+        drv = _drv()
+        unsep, fin_only = "RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF", "RETURN_RECORD_AT_FINITE_ONLY_LEAF"
+        nan = float("nan")
+
+        def sep_nan(key, d=2, comp=None):
+            def mut(c):
+                if comp is None:
+                    c["per_disk_separation"][d][key] = nan
+                else:
+                    c["per_disk_separation"][d][key][comp] = nan
+            return mut
+
+        bad = (
+            ("core record at an ATTACHED disk's separation_ke (None by construction)",
+             {"core_mut": _v23_attached, "extra_records": [nf("per_disk_separation[0].separation_ke")]}, unsep),
+            ("core record at an ATTACHED disk's separation_time",
+             {"core_mut": _v23_attached, "extra_records": [nf("per_disk_separation[0].separation_time")]}, fin_only),
+            ("r2 record at an ATTACHED disk's separation_ke",
+             {"core_mut": _v23_attached, "extra_records": [nf("per_disk_separation[0].separation_ke", site="r2_return")]},
+             unsep),
+            ("r2 record at an ATTACHED disk's separation_time",
+             {"core_mut": _v23_attached, "extra_records": [nf("per_disk_separation[0].separation_time", site="r2_return")]},
+             fin_only),
+            ("a SEPARATED disk's separation_time NaN with its own record (a sum of fixed dt)",
+             {"core_mut": sep_nan("separation_time")}, fin_only),
+        )
+        for label, kw, code in bad:
+            with self.subTest(label):
+                r1, fin = _v21_twice(drv, "R7", **kw)
+                self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+                self.assertEqual(_v21_contra(r1), [f"{_CONTRA}:{code}"], r1["tech_reasons_tool"][:6])
+                self.assertNotEqual(fin["class"], drv.CLASS_FAIL, (fin["class"], fin.get("fail_reasons")))
+        phases7 = drv.spec_by_tag()["R7"]["phases"]
+        for cat, d in (("DOMAIN_EXIT", 3), ("UNOBSERVED", 4)):
+            with self.subTest(f"unit: a {cat} disk's separation_ke / separation_com_v[1] record"):
+                def mut(c, cat=cat, d=d):
+                    c["per_disk_separation"][d].update(outcome_category=cat, separation_step=None, separation_phase=None,
+                                                       separation_time=None, separation_com_v=None, separation_ke=None)
+                rec = make_receipt(drv, "R7", core_mut=mut)
+                self.assertEqual(drv.record_receipt_problems(rec, [nf(f"per_disk_separation[{d}].separation_ke")], phases7),
+                                 [unsep])
+                self.assertEqual(drv.record_receipt_problems(
+                    rec, [nf(f"per_disk_separation[{d}].separation_time", site="r2_return")], phases7), [fin_only])
+        with self.subTest("unit control: a SEPARATED disk's stored-null separation_ke (its NaN) is accepted"):
+            rec = make_receipt(drv, "R7", core_mut=sep_nan("separation_ke"))
+            self.assertEqual(drv.record_receipt_problems(rec, rec["nonfinite_records"], phases7), [])
+        case = TestR3V04PostLoop()
+        d2, rec = case._run(_fake_core_factory(nan_field="L_c_theta_total"))
+        self.assertIsNone(rec["core_result_raw"])
+        with self.subTest("exception receipt (no core result) + a core record at separation_time = TECH-tool"):
+            r2c = copy.deepcopy(rec)
+            r2c["nonfinite_records"].append(nf("per_disk_separation[0].separation_time"))
+            res = case._classify(d2, r2c)
+            self.assertEqual(res["class"], d2.CLASS_TECH_TOOL, res["tech_reasons"][:4])
+            self.assertIn(f"{_CONTRA}:{fin_only}", res["tech_reasons_tool"])
+        with self.subTest("boundary: no core result -> the disk's category is unknown; a separation_ke record stays "
+                          "TECH-arm (known limit, README section 15-5)"):
+            r2c = copy.deepcopy(rec)
+            r2c["nonfinite_records"].append(nf("per_disk_separation[0].separation_ke"))
+            res = case._classify(d2, r2c)
+            self.assertEqual(res["class"], d2.CLASS_TECH_ARM, res["tech_reasons"][:4])
+        controls = (
+            ("a SEPARATED disk's separation_com_v[0] NaN (a mean of its node velocities)",
+             {"core_mut": sep_nan("separation_com_v", comp=0)}),
+            ("a SEPARATED disk's separation_ke NaN (its APIC kinetic energy)", {"core_mut": sep_nan("separation_ke")}),
+        )
+        for label, kw in controls:
+            with self.subTest(f"control: {label}"):
+                r1, fin = _v21_twice(drv, "R7", **kw)
+                self.assertEqual(r1["class"], drv.CLASS_TECH_ARM, r1["tech_reasons"][:6])
+                self.assertEqual(_v21_contra(r1), [])
+                self.assertEqual((fin["class"], fin["deterministic_fail"]), (drv.CLASS_FAIL, True))
+
+    def test_93_per_disk_record_defects_twice_are_tech_hold(self) -> None:
+        """RC2-02 suite form (recheck cx_v22_chain C2): R7 (core record at an ATTACHED disk's separation_ke) and R3 (r2
+        record at an ATTACHED disk's separation_time) on attempts 1 and 2 = 3B0_R3_TECH_HOLD with both arms TECH-tool
+        and --verify-out rc 2 (v2.2: 3B0_R3_HOLD with a deterministic L FAIL each, rc 0)."""
+        drv = _drv()
+        vals = s202_values()
+        bad = {"R7": [nf("per_disk_separation[0].separation_ke")],
+               "R3": [nf("per_disk_separation[0].separation_time", site="r2_return")]}
+        suite = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}
+        for t, recs in bad.items():
+            suite[t] = [_v2_att(drv, t, i, vals=vals, core_mut=_v23_attached, extra_records=recs) for i in (1, 2)]
+        r = _v21_suite(drv, suite)
+        self.assertEqual(r["verdict"], drv.VERDICT_TECH, (r["verdict"], r["summary"].get("reasons")))
+        for t in bad:
+            self.assertEqual(r["cls"][t], drv.CLASS_TECH_TOOL, (t, (r["per_arm"][t].get("tech_reasons") or [])[:4]))
+        self.assertIs(r["verified"], True)
+        self.assertEqual(r["verify_rc"], 2)
+
+
+class TestR3V23LeafGaps(unittest.TestCase):
+    def test_94_observer_leaf_rule_gaps(self) -> None:
+        """R3R2-P301 (recheck RC2-04, P3: three mutants the v2.2 tests let live): (M14) the L-B ratio is a leaf the
+        observer's arithmetic can make non-finite - an honest +inf (la_b_ratio overflows over a tiny energy scale) and its
+        own record agree; (M15) a phase's max_jbn record with no positive j_bn in that phase is a defect (the maximum
+        starts at 0.0 and only a positive j_bn moves it); (M17) a P_dwell record before the DWELL calls reach the second-
+        half window's first step is a defect (the observer writes P_dwell = None there, not a non-finite mean)."""
+        drv = _drv()
+        leaf = "OBSERVER_RECORD_AT_NON_VALUE_LEAF"
+        with self.subTest("M14 control: the real observer's ratio_max_b +inf (w 1e-15 over E_scale 5e-324) and its record"):
+            rep, recs, ex = _v23_real_obs(drv, e_scale=5e-324, ke=[0.0, 1e-15] + [0.0] * 18)
+            self.assertIsNone(ex)
+            self.assertEqual((rep["ratio_max_b"], rep["n_viol_b"]), (math.inf, 1))
+            self.assertEqual([(r["site"], r["path"], r["kind"]) for r in recs], [("observer", "ratio_max_b", "+inf")])
+            stored = s3b._sanitize_json(rep)
+            self.assertIs(drv.observer_leaf_can_be_nonfinite(stored, "ratio_max_b", _V23_PHASES, True), True)
+            self.assertEqual(drv.record_receipt_problems({"observer": stored, "core_result_raw": None}, recs, _V23_PHASES),
+                             [])
+        phases7 = drv.spec_by_tag()["R7"]["phases"]
+        nan = float("nan")
+        for phase, want in (("HOLD_FREE", [leaf]), ("PINCH", [])):
+            with self.subTest(f"M15: a {phase} max_jbn NaN with its record (positive j_bn in that phase: "
+                              f"{'none' if want else 'some'})"):
+                rec = make_receipt(drv, "R7", obs_mut=lambda o, p=phase: o["per_phase"][p].__setitem__("max_jbn", nan))
+                self.assertIn(f"per_phase.{phase}.max_jbn", [r["path"] for r in rec["nonfinite_records"]])
+                self.assertEqual(drv.record_receipt_problems(rec, rec["nonfinite_records"], phases7), want)
+        w_start = drv.dwell_window_first_step(6678)
+        self.assertEqual(w_start, 3340)
+        for calls, want in ((w_start - 1, [leaf]), (w_start, [])):
+            with self.subTest(f"M17: a P_dwell record with {calls} DWELL calls (window first step {w_start})"):
+                rec = make_receipt(drv, "R7")
+                rec["observer"]["per_phase"]["DWELL"]["calls"] = calls
+                rec["observer"]["loads_observed"]["P_dwell"] = None
+                self.assertIs(drv.observer_leaf_can_be_nonfinite(rec["observer"], "loads_observed.P_dwell", phases7, True),
+                              not want)
+                self.assertEqual(drv.record_receipt_problems(rec, [_v23_obs_rec("loads_observed.P_dwell")], phases7), want)
+
+
 class TestR3Readme(unittest.TestCase):
     def test_52_readme_states_rules_labels_and_scope(self) -> None:
         txt = README.read_text(encoding="utf-8")
