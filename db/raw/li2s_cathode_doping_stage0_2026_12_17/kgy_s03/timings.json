@@ -1,0 +1,185 @@
+{
+ "paths": [
+  {
+   "idx": 1,
+   "path_id": "CuI:escape:28->7|8c+4a+1V|n3|X00|V05",
+   "wall_s": 119.779,
+   "endpoint_wall_s": 4.116,
+   "endpoint_steps": [
+    0,
+    31
+   ],
+   "neb_steps": 37,
+   "neb_wall_s": 115.658
+  },
+  {
+   "idx": 2,
+   "path_id": "CuI:escape:28->25|8c+4a+1V|n3|X00|V17",
+   "wall_s": 110.597,
+   "endpoint_wall_s": 4.08,
+   "endpoint_steps": [
+    0,
+    31
+   ],
+   "neb_steps": 34,
+   "neb_wall_s": 106.512
+  },
+  {
+   "idx": 3,
+   "path_id": "CuI:first_shell:28->6|8c+4a+1V|n3|X00|V02",
+   "wall_s": 191.098,
+   "endpoint_wall_s": 3.802,
+   "endpoint_steps": [
+    0,
+    33
+   ],
+   "neb_steps": 61,
+   "neb_wall_s": 187.292
+  },
+  {
+   "idx": 4,
+   "path_id": "CuI:far:53->14|8c+4a+1V|n3|X00|V14",
+   "wall_s": 81.254,
+   "endpoint_wall_s": 3.498,
+   "endpoint_steps": [
+    0,
+    29
+   ],
+   "neb_steps": 24,
+   "neb_wall_s": 77.751
+  },
+  {
+   "idx": 5,
+   "path_id": "Zr8c:escape:28->6|8c+3V|n3|X-|V01.28.39",
+   "wall_s": 161.943,
+   "endpoint_wall_s": 4.256,
+   "endpoint_steps": [
+    0,
+    37
+   ],
+   "neb_steps": 52,
+   "neb_wall_s": 157.682
+  },
+  {
+   "idx": 6,
+   "path_id": "Zr8c:escape:28->7|8c+3V|n3|X-|V01.30.37",
+   "wall_s": 174.497,
+   "endpoint_wall_s": 3.696,
+   "endpoint_steps": [
+    0,
+    31
+   ],
+   "neb_steps": 56,
+   "neb_wall_s": 170.795
+  },
+  {
+   "idx": 7,
+   "path_id": "Zr8c:escape:30->2|8c+3V|n3|X-|V01.28.30",
+   "wall_s": 173.693,
+   "endpoint_wall_s": 4.127,
+   "endpoint_steps": [
+    0,
+    37
+   ],
+   "neb_steps": 56,
+   "neb_wall_s": 169.561
+  },
+  {
+   "idx": 8,
+   "path_id": "Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36",
+   "wall_s": 170.722,
+   "endpoint_wall_s": 4.227,
+   "endpoint_steps": [
+    0,
+    37
+   ],
+   "neb_steps": 55,
+   "neb_wall_s": 166.491
+  },
+  {
+   "idx": 9,
+   "path_id": "Zr8c:escape:30->18|8c+3V|n3|X-|V01.30.31",
+   "wall_s": 167.991,
+   "endpoint_wall_s": 4.217,
+   "endpoint_steps": [
+    0,
+    38
+   ],
+   "neb_steps": 54,
+   "neb_wall_s": 163.77
+  },
+  {
+   "idx": 10,
+   "path_id": "Zr8c:escape:30->21|8c+3V|n3|X-|V01.30.39",
+   "wall_s": 151.968,
+   "endpoint_wall_s": 3.628,
+   "endpoint_steps": [
+    0,
+    32
+   ],
+   "neb_steps": 49,
+   "neb_wall_s": 148.335
+  },
+  {
+   "idx": 11,
+   "path_id": "Zr8c:far:34->22|8c+3V|n3|X-|V14.30.37",
+   "wall_s": 134.644,
+   "endpoint_wall_s": 3.401,
+   "endpoint_steps": [
+    0,
+    29
+   ],
+   "neb_steps": 44,
+   "neb_wall_s": 131.239
+  },
+  {
+   "idx": 12,
+   "path_id": "Zr4b:escape:0->28|4b+4V|n3|X-|V00.01.07.31",
+   "wall_s": 131.126,
+   "endpoint_wall_s": 5.361,
+   "endpoint_steps": [
+    0,
+    47
+   ],
+   "neb_steps": 41,
+   "neb_wall_s": 125.761
+  },
+  {
+   "idx": 13,
+   "path_id": "Zr4b:escape:0->30|4b+4V|n3|X-|V00.01.15.31",
+   "wall_s": 104.22,
+   "endpoint_wall_s": 3.223,
+   "endpoint_steps": [
+    0,
+    49
+   ],
+   "neb_steps": 59,
+   "neb_wall_s": 100.993
+  },
+  {
+   "idx": 14,
+   "path_id": "Zr4b:first_shell:0->39|4b+4V|n3|X-|V00.01.03.37",
+   "wall_s": 124.364,
+   "endpoint_wall_s": 4.206,
+   "endpoint_steps": [
+    0,
+    38
+   ],
+   "neb_steps": 39,
+   "neb_wall_s": 120.153
+  },
+  {
+   "idx": 15,
+   "path_id": "Zr4b:far:26->35|4b+4V|n3|X-|V00.01.25.31",
+   "wall_s": 59.636,
+   "endpoint_wall_s": 1.997,
+   "endpoint_steps": [
+    0,
+    30
+   ],
+   "neb_steps": 33,
+   "neb_wall_s": 57.636
+  }
+ ],
+ "gpu_mem_used_MiB_max": 6596
+}

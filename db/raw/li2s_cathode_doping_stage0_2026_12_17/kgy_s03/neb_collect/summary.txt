@@ -1,0 +1,15 @@
+1	CuI:escape:28->7|8c+4a+1V|n3|X00|V05	ok	—	끝점 걸음 0/31	NEB 걸음 37	CI True	벽시계 119.779 s
+2	CuI:escape:28->25|8c+4a+1V|n3|X00|V17	ok	—	끝점 걸음 0/31	NEB 걸음 34	CI True	벽시계 110.597 s
+3	CuI:first_shell:28->6|8c+4a+1V|n3|X00|V02	ok	—	끝점 걸음 0/33	NEB 걸음 61	CI True	벽시계 191.098 s
+4	CuI:far:53->14|8c+4a+1V|n3|X00|V14	ok	—	끝점 걸음 0/29	NEB 걸음 24	CI True	벽시계 81.254 s
+5	Zr8c:escape:28->6|8c+3V|n3|X-|V01.28.39	ok	—	끝점 걸음 0/37	NEB 걸음 52	CI True	벽시계 161.943 s
+6	Zr8c:escape:28->7|8c+3V|n3|X-|V01.30.37	ok	—	끝점 걸음 0/31	NEB 걸음 56	CI True	벽시계 174.497 s
+7	Zr8c:escape:30->2|8c+3V|n3|X-|V01.28.30	ok	—	끝점 걸음 0/37	NEB 걸음 56	CI True	벽시계 173.693 s
+8	Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36	ok	—	끝점 걸음 0/37	NEB 걸음 55	CI True	벽시계 170.722 s
+9	Zr8c:escape:30->18|8c+3V|n3|X-|V01.30.31	ok	—	끝점 걸음 0/38	NEB 걸음 54	CI True	벽시계 167.991 s
+10	Zr8c:escape:30->21|8c+3V|n3|X-|V01.30.39	ok	—	끝점 걸음 0/32	NEB 걸음 49	CI True	벽시계 151.968 s
+11	Zr8c:far:34->22|8c+3V|n3|X-|V14.30.37	ok	—	끝점 걸음 0/29	NEB 걸음 44	CI True	벽시계 134.644 s
+12	Zr4b:escape:0->28|4b+4V|n3|X-|V00.01.07.31	ok	—	끝점 걸음 0/47	NEB 걸음 41	CI True	벽시계 131.126 s
+13	Zr4b:escape:0->30|4b+4V|n3|X-|V00.01.15.31	ok	—	끝점 걸음 0/49	NEB 걸음 59	CI True	벽시계 104.22 s
+14	Zr4b:first_shell:0->39|4b+4V|n3|X-|V00.01.03.37	ok	—	끝점 걸음 0/38	NEB 걸음 39	CI True	벽시계 124.364 s
+15	Zr4b:far:26->35|4b+4V|n3|X-|V00.01.25.31	ok	—	끝점 걸음 0/30	NEB 걸음 33	CI True	벽시계 59.636 s

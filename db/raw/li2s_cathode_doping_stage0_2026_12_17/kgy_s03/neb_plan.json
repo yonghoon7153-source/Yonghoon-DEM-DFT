@@ -1,0 +1,362 @@
+{
+ "schema": "li2s_s03_plan/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "src_rel": "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0",
+ "src_sums": "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa",
+ "decisions": {
+  "D01": "interior",
+  "D02": "staged",
+  "D03": "improvedtangent",
+  "D04": "union"
+ },
+ "families": {
+  "CuI": {
+   "cstar_orbit": "8c+4a+1V|n3|X00|V28",
+   "cstar_geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+   "X": [
+    0
+   ],
+   "V": [
+    28
+   ],
+   "released_orbit": "8c+4a+1V|n3|X00|V53",
+   "released_geometry_hash": "5ae8e9a23e55d304170dcfc216067d578040f1de85f87d0de2fd59665309afc8",
+   "released_V": [
+    53
+   ],
+   "w": 28,
+   "far_site": 53,
+   "has_first_shell_vacancy": true,
+   "escape_hop_ids": [
+    "28->7|8c+4a+1V|n3|X00|V05",
+    "28->25|8c+4a+1V|n3|X00|V17"
+   ],
+   "first_shell_note": null,
+   "near_sets": [
+    {
+     "site": 28,
+     "shell_wrt_dopant": 1,
+     "in_N1_Cu": true,
+     "in_N1_I": true
+    }
+   ],
+   "far_hop": {
+    "from": 53,
+    "to": 14,
+    "d_from_A": 7.4112346188954685,
+    "d_to_A": 5.705171069662363,
+    "n_tied": 3,
+    "n_tied_after_sum": 3,
+    "final_orbit": "8c+4a+1V|n3|X00|V14"
+   },
+   "far_near": "final"
+  },
+  "Zr8c": {
+   "cstar_orbit": "8c+3V|n3|X-|V28.30.37",
+   "cstar_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+   "X": [],
+   "V": [
+    28,
+    30,
+    37
+   ],
+   "released_orbit": "8c+3V|n3|X-|V28.32.39",
+   "released_geometry_hash": "9303163348133c1f4689632650bb653fb135ec32e45077db14bf790b4b58152f",
+   "released_V": [
+    30,
+    34,
+    37
+   ],
+   "w": 28,
+   "far_site": 34,
+   "has_first_shell_vacancy": true,
+   "escape_hop_ids": [
+    "28->6|8c+3V|n3|X-|V01.28.39",
+    "28->7|8c+3V|n3|X-|V01.30.37",
+    "30->2|8c+3V|n3|X-|V01.28.30",
+    "30->5|8c+3V|n3|X-|V01.30.36",
+    "30->18|8c+3V|n3|X-|V01.30.31",
+    "30->21|8c+3V|n3|X-|V01.30.39"
+   ],
+   "first_shell_note": "8c 도펀트의 첫 껍질 안 경로는 정의 안 됨 — 첫 껍질 6 자리 사이에 <100> 변이 없다 (이분 격자 · 카드 §2 E3 (가))",
+   "near_sets": [
+    {
+     "site": 28,
+     "shell_wrt_dopant": 1
+    },
+    {
+     "site": 30,
+     "shell_wrt_dopant": 1
+    },
+    {
+     "site": 37,
+     "shell_wrt_dopant": 1
+    }
+   ],
+   "far_hop": {
+    "from": 34,
+    "to": 22,
+    "d_from_A": 6.378575167515116,
+    "d_to_A": 5.705171069662363,
+    "n_tied": 2,
+    "n_tied_after_sum": 2,
+    "final_orbit": "8c+3V|n3|X-|V14.30.37"
+   },
+   "far_near": "final"
+  },
+  "Zr4b": {
+   "cstar_orbit": "4b+4V|n3|X-|V00.01.31.37",
+   "cstar_geometry_hash": "fb24a35c392bb26c20cbe75916dd8641ee1275373b3c3ceb4f2b3c019331b472",
+   "X": [],
+   "V": [
+    0,
+    1,
+    31,
+    37
+   ],
+   "released_orbit": "4b+4V|n3|X-|V00.01.31.35",
+   "released_geometry_hash": "58adcde5b18b2206783bb7cd4682069e1f426a82f54335c31dd19bf88463c0e6",
+   "released_V": [
+    0,
+    26,
+    31,
+    37
+   ],
+   "w": 1,
+   "far_site": 26,
+   "has_first_shell_vacancy": true,
+   "escape_hop_ids": [
+    "0->28|4b+4V|n3|X-|V00.01.07.31",
+    "0->30|4b+4V|n3|X-|V00.01.15.31"
+   ],
+   "first_shell_note": null,
+   "near_sets": [
+    {
+     "site": 0,
+     "shell_wrt_dopant": 1
+    },
+    {
+     "site": 1,
+     "shell_wrt_dopant": 1
+    },
+    {
+     "site": 31,
+     "shell_wrt_dopant": 1
+    },
+    {
+     "site": 37,
+     "shell_wrt_dopant": 1
+    }
+   ],
+   "far_hop": {
+    "from": 26,
+    "to": 35,
+    "d_from_A": 6.378575167515116,
+    "d_to_A": 5.705171069662363,
+    "n_tied": 3,
+    "n_tied_after_sum": 2,
+    "final_orbit": "4b+4V|n3|X-|V00.01.25.31"
+   },
+   "far_near": "final"
+  }
+ },
+ "paths": [
+  {
+   "idx": 1,
+   "path_id": "CuI:escape:28->7|8c+4a+1V|n3|X00|V05",
+   "family": "CuI",
+   "kind": "escape",
+   "source_role": "CuI_cstar",
+   "from": 28,
+   "to": 7,
+   "multiplicity": 2,
+   "final_orbit": "8c+4a+1V|n3|X00|V05",
+   "hop_id": "28->7|8c+4a+1V|n3|X00|V05",
+   "near": "initial"
+  },
+  {
+   "idx": 2,
+   "path_id": "CuI:escape:28->25|8c+4a+1V|n3|X00|V17",
+   "family": "CuI",
+   "kind": "escape",
+   "source_role": "CuI_cstar",
+   "from": 28,
+   "to": 25,
+   "multiplicity": 1,
+   "final_orbit": "8c+4a+1V|n3|X00|V17",
+   "hop_id": "28->25|8c+4a+1V|n3|X00|V17",
+   "near": "initial"
+  },
+  {
+   "idx": 3,
+   "path_id": "CuI:first_shell:28->6|8c+4a+1V|n3|X00|V02",
+   "family": "CuI",
+   "kind": "first_shell",
+   "source_role": "CuI_cstar",
+   "from": 28,
+   "to": 6,
+   "multiplicity": 2,
+   "final_orbit": "8c+4a+1V|n3|X00|V02",
+   "hop_id": "28->6|8c+4a+1V|n3|X00|V02",
+   "near": "initial"
+  },
+  {
+   "idx": 4,
+   "path_id": "CuI:far:53->14|8c+4a+1V|n3|X00|V14",
+   "family": "CuI",
+   "kind": "far",
+   "source_role": "CuI_released",
+   "from": 53,
+   "to": 14,
+   "multiplicity": 1,
+   "final_orbit": "8c+4a+1V|n3|X00|V14",
+   "hop_id": "53->14|8c+4a+1V|n3|X00|V14",
+   "near": "final"
+  },
+  {
+   "idx": 5,
+   "path_id": "Zr8c:escape:28->6|8c+3V|n3|X-|V01.28.39",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 28,
+   "to": 6,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.28.39",
+   "hop_id": "28->6|8c+3V|n3|X-|V01.28.39",
+   "near": "initial"
+  },
+  {
+   "idx": 6,
+   "path_id": "Zr8c:escape:28->7|8c+3V|n3|X-|V01.30.37",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 28,
+   "to": 7,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.30.37",
+   "hop_id": "28->7|8c+3V|n3|X-|V01.30.37",
+   "near": "initial"
+  },
+  {
+   "idx": 7,
+   "path_id": "Zr8c:escape:30->2|8c+3V|n3|X-|V01.28.30",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 30,
+   "to": 2,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.28.30",
+   "hop_id": "30->2|8c+3V|n3|X-|V01.28.30",
+   "near": "initial"
+  },
+  {
+   "idx": 8,
+   "path_id": "Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 30,
+   "to": 5,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.30.36",
+   "hop_id": "30->5|8c+3V|n3|X-|V01.30.36",
+   "near": "initial"
+  },
+  {
+   "idx": 9,
+   "path_id": "Zr8c:escape:30->18|8c+3V|n3|X-|V01.30.31",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 30,
+   "to": 18,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.30.31",
+   "hop_id": "30->18|8c+3V|n3|X-|V01.30.31",
+   "near": "initial"
+  },
+  {
+   "idx": 10,
+   "path_id": "Zr8c:escape:30->21|8c+3V|n3|X-|V01.30.39",
+   "family": "Zr8c",
+   "kind": "escape",
+   "source_role": "Zr8c_cstar",
+   "from": 30,
+   "to": 21,
+   "multiplicity": 2,
+   "final_orbit": "8c+3V|n3|X-|V01.30.39",
+   "hop_id": "30->21|8c+3V|n3|X-|V01.30.39",
+   "near": "initial"
+  },
+  {
+   "idx": 11,
+   "path_id": "Zr8c:far:34->22|8c+3V|n3|X-|V14.30.37",
+   "family": "Zr8c",
+   "kind": "far",
+   "source_role": "Zr8c_released",
+   "from": 34,
+   "to": 22,
+   "multiplicity": 1,
+   "final_orbit": "8c+3V|n3|X-|V14.30.37",
+   "hop_id": "34->22|8c+3V|n3|X-|V14.30.37",
+   "near": "final"
+  },
+  {
+   "idx": 12,
+   "path_id": "Zr4b:escape:0->28|4b+4V|n3|X-|V00.01.07.31",
+   "family": "Zr4b",
+   "kind": "escape",
+   "source_role": "Zr4b_cstar",
+   "from": 0,
+   "to": 28,
+   "multiplicity": 4,
+   "final_orbit": "4b+4V|n3|X-|V00.01.07.31",
+   "hop_id": "0->28|4b+4V|n3|X-|V00.01.07.31",
+   "near": "initial"
+  },
+  {
+   "idx": 13,
+   "path_id": "Zr4b:escape:0->30|4b+4V|n3|X-|V00.01.15.31",
+   "family": "Zr4b",
+   "kind": "escape",
+   "source_role": "Zr4b_cstar",
+   "from": 0,
+   "to": 30,
+   "multiplicity": 8,
+   "final_orbit": "4b+4V|n3|X-|V00.01.15.31",
+   "hop_id": "0->30|4b+4V|n3|X-|V00.01.15.31",
+   "near": "initial"
+  },
+  {
+   "idx": 14,
+   "path_id": "Zr4b:first_shell:0->39|4b+4V|n3|X-|V00.01.03.37",
+   "family": "Zr4b",
+   "kind": "first_shell",
+   "source_role": "Zr4b_cstar",
+   "from": 0,
+   "to": 39,
+   "multiplicity": 4,
+   "final_orbit": "4b+4V|n3|X-|V00.01.03.37",
+   "hop_id": "0->39|4b+4V|n3|X-|V00.01.03.37",
+   "near": "initial"
+  },
+  {
+   "idx": 15,
+   "path_id": "Zr4b:far:26->35|4b+4V|n3|X-|V00.01.25.31",
+   "family": "Zr4b",
+   "kind": "far",
+   "source_role": "Zr4b_released",
+   "from": 26,
+   "to": 35,
+   "multiplicity": 1,
+   "final_orbit": "4b+4V|n3|X-|V00.01.25.31",
+   "hop_id": "26->35|4b+4V|n3|X-|V00.01.25.31",
+   "near": "final"
+  }
+ ],
+ "spec": "CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1",
+ "n_paths": 15
+}

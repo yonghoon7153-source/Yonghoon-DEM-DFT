@@ -1,0 +1,9 @@
+MODE=S03
+PATHS=15
+N_CuI=4
+N_Zr8c=7
+N_Zr4b=4
+ESC=10
+FIRST=2
+FAR=3
+SPEC=CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1

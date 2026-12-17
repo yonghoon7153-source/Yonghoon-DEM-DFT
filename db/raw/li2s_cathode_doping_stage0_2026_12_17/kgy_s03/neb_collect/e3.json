@@ -1,0 +1,659 @@
+{
+ "schema": "li2s_s03_e3/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "065cb89e06b671a6047b604e9e4b7d71180351f01e1338b825649cbf7f46415c",
+ "src_sums": "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa",
+ "tool": "7d1ff9887e4830ab",
+ "records_sha256": "d56a3957e222aea93e52765e50f519cb65fdd15d451764f272842c71ad9665e4",
+ "n_paths": 15,
+ "flags": {
+  "site_reconstructed": 0,
+  "안장점 하나 아님": 0
+ },
+ "far_asymmetric": 2,
+ "families": {
+  "CuI": {
+   "cstar_orbit": "8c+4a+1V|n3|X00|V28",
+   "released_orbit": "8c+4a+1V|n3|X00|V53",
+   "E3_escape_min": {
+    "status": "ok",
+    "value": 0.30411343205588537,
+    "unit": "eV"
+   },
+   "E3_far_KRA": {
+    "status": "ok",
+    "value": 0.31352489889678736,
+    "unit": "eV"
+   },
+   "missing_escape_hops": [],
+   "far_asymmetric": false,
+   "hop_check_line": {
+    "E3_escape_min": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 7.78e+07 s⁻¹ · 평균 대기 ≈ 1.28e-08 s",
+    "E3_far_KRA": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 5.41e+07 s⁻¹ · 평균 대기 ≈ 1.85e-08 s"
+   },
+   "hop_check_T_K": 300.0,
+   "first_shell": "기록만 (덫 안 맴돌기 · 순위에 안 쓴다)",
+   "paths": [
+    {
+     "idx": 1,
+     "path_id": "CuI:escape:28->7|8c+4a+1V|n3|X00|V05",
+     "kind": "escape",
+     "hop_id": "28->7|8c+4a+1V|n3|X00|V05",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.214695739670276,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.30411343205588537,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.12527804728460978,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.25076831680856443,
+     "asym_eV": 0.17883538477127559
+    },
+    {
+     "idx": 2,
+     "path_id": "CuI:escape:28->25|8c+4a+1V|n3|X00|V17",
+     "kind": "escape",
+     "hop_id": "28->25|8c+4a+1V|n3|X00|V17",
+     "multiplicity": 1,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.2127230881966966,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.3162385258506788,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.10920765054277126,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.247653763011992,
+     "asym_eV": 0.20703087530790754
+    },
+    {
+     "idx": 3,
+     "path_id": "CuI:first_shell:28->6|8c+4a+1V|n3|X00|V02",
+     "kind": "first_shell",
+     "hop_id": "28->6|8c+4a+1V|n3|X00|V02",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.5719699984317117,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.5769773955668143,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.566962601296666,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.3969689995402667,
+     "asym_eV": 0.010014794270148286
+    },
+    {
+     "idx": 4,
+     "path_id": "CuI:far:53->14|8c+4a+1V|n3|X00|V14",
+     "kind": "far",
+     "hop_id": "53->14|8c+4a+1V|n3|X00|V14",
+     "multiplicity": 1,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.31352489889678736,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.3172392228370313,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.3098105749565434,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.20140550995690282,
+     "asym_eV": 0.007428647880487915
+    }
+   ]
+  },
+  "Zr8c": {
+   "cstar_orbit": "8c+3V|n3|X-|V28.30.37",
+   "released_orbit": "8c+3V|n3|X-|V28.32.39",
+   "E3_escape_min": {
+    "status": "ok",
+    "value": 0.41684685744058925,
+    "unit": "eV"
+   },
+   "E3_far_KRA": {
+    "status": "ok",
+    "value": 0.24230944639958807,
+    "unit": "eV",
+    "notes": [
+     "비대칭"
+    ]
+   },
+   "missing_escape_hops": [],
+   "far_asymmetric": true,
+   "hop_check_line": {
+    "E3_escape_min": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 9.94e+05 s⁻¹ · 평균 대기 ≈ 1.01e-06 s",
+    "E3_far_KRA": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 8.50e+08 s⁻¹ · 평균 대기 ≈ 1.18e-09 s"
+   },
+   "hop_check_T_K": 300.0,
+   "first_shell": "정의 안 됨 — 8c 도펀트의 첫 껍질 안 경로는 정의 안 됨 — 첫 껍질 6 자리 사이에 <100> 변이 없다 (이분 격자 · 카드 §2 E3 (가))",
+   "paths": [
+    {
+     "idx": 5,
+     "path_id": "Zr8c:escape:28->6|8c+3V|n3|X-|V01.28.39",
+     "kind": "escape",
+     "hop_id": "28->6|8c+3V|n3|X-|V01.28.39",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.36981976064208766,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.5067601803508524,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.23287934093332296,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.28167745659530463,
+     "asym_eV": 0.2738808394175294
+    },
+    {
+     "idx": 6,
+     "path_id": "Zr8c:escape:28->7|8c+3V|n3|X-|V01.30.37",
+     "kind": "escape",
+     "hop_id": "28->7|8c+3V|n3|X-|V01.30.37",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.40626628864924896,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.5925710548613097,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.2199615224371314,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.2915389357084227,
+     "asym_eV": 0.37260953242417827
+    },
+    {
+     "idx": 7,
+     "path_id": "Zr8c:escape:30->2|8c+3V|n3|X-|V01.28.30",
+     "kind": "escape",
+     "hop_id": "30->2|8c+3V|n3|X-|V01.28.30",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.35498697711199156,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.4759154816819091,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.23405847254207401,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.26517870242347846,
+     "asym_eV": 0.2418570091398351
+    },
+    {
+     "idx": 8,
+     "path_id": "Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36",
+     "kind": "escape",
+     "hop_id": "30->5|8c+3V|n3|X-|V01.30.36",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.35126720365354913,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.41684685744058925,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.285687549866509,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.26087731142627185,
+     "asym_eV": 0.13115930757408023
+    },
+    {
+     "idx": 9,
+     "path_id": "Zr8c:escape:30->18|8c+3V|n3|X-|V01.30.31",
+     "kind": "escape",
+     "hop_id": "30->18|8c+3V|n3|X-|V01.30.31",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.42010713259026033,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.6153804491375467,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.22483381604303077,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.26963936367859975,
+     "asym_eV": 0.390546633094516
+    },
+    {
+     "idx": 10,
+     "path_id": "Zr8c:escape:30->21|8c+3V|n3|X-|V01.30.39",
+     "kind": "escape",
+     "hop_id": "30->21|8c+3V|n3|X-|V01.30.39",
+     "multiplicity": 2,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.3787784509536323,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.47251629682199336,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.2850406050852712,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.2658949170198622,
+     "asym_eV": 0.18747569173672218
+    },
+    {
+     "idx": 11,
+     "path_id": "Zr8c:far:34->22|8c+3V|n3|X-|V14.30.37",
+     "kind": "far",
+     "hop_id": "34->22|8c+3V|n3|X-|V14.30.37",
+     "multiplicity": 1,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.24230944639958807,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.26183023651174153,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.22278865628749145,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.27074326951006566,
+     "asym_eV": 0.03904158022425008
+    }
+   ]
+  },
+  "Zr4b": {
+   "cstar_orbit": "4b+4V|n3|X-|V00.01.31.37",
+   "released_orbit": "4b+4V|n3|X-|V00.01.31.35",
+   "E3_escape_min": {
+    "status": "ok",
+    "value": 0.3841326558685978,
+    "unit": "eV"
+   },
+   "E3_far_KRA": {
+    "status": "ok",
+    "value": 0.276693723943481,
+    "unit": "eV",
+    "notes": [
+     "비대칭"
+    ]
+   },
+   "missing_escape_hops": [],
+   "far_asymmetric": true,
+   "hop_check_line": {
+    "E3_escape_min": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 3.52e+06 s⁻¹ · 평균 대기 ≈ 2.84e-07 s",
+    "E3_far_KRA": "홉 수 검산 (ν₀ 1e+13 s⁻¹ 가정 · 300 K): Γ ≈ 2.25e+08 s⁻¹ · 평균 대기 ≈ 4.45e-09 s"
+   },
+   "hop_check_T_K": 300.0,
+   "first_shell": "기록만 (덫 안 맴돌기 · 순위에 안 쓴다)",
+   "paths": [
+    {
+     "idx": 12,
+     "path_id": "Zr4b:escape:0->28|4b+4V|n3|X-|V00.01.07.31",
+     "kind": "escape",
+     "hop_id": "0->28|4b+4V|n3|X-|V00.01.07.31",
+     "multiplicity": 4,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.28947570736045236,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.5403077977759381,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.03864361694490981,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.2756170554265466,
+     "asym_eV": 0.5016641808310283
+    },
+    {
+     "idx": 13,
+     "path_id": "Zr4b:escape:0->30|4b+4V|n3|X-|V00.01.15.31",
+     "kind": "escape",
+     "hop_id": "0->30|4b+4V|n3|X-|V00.01.15.31",
+     "multiplicity": 8,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.1920663279342989,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.3841326558685978,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.0,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.2956739868791302,
+     "asym_eV": 0.3841326558685978
+    },
+    {
+     "idx": 14,
+     "path_id": "Zr4b:first_shell:0->39|4b+4V|n3|X-|V00.01.03.37",
+     "kind": "first_shell",
+     "hop_id": "0->39|4b+4V|n3|X-|V00.01.03.37",
+     "multiplicity": 4,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.3050629205321229,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.5894029550299251,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.02072288603432071,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.3199897359697651,
+     "asym_eV": 0.5686800689956044
+    },
+    {
+     "idx": 15,
+     "path_id": "Zr4b:far:26->35|4b+4V|n3|X-|V00.01.25.31",
+     "kind": "far",
+     "hop_id": "26->35|4b+4V|n3|X-|V00.01.25.31",
+     "multiplicity": 1,
+     "state": "ok",
+     "flags": [],
+     "KRA": {
+      "status": "ok",
+      "value": 0.276693723943481,
+      "unit": "eV"
+     },
+     "escape": {
+      "status": "ok",
+      "value": 0.24895525080665948,
+      "unit": "eV"
+     },
+     "capture": {
+      "status": "ok",
+      "value": 0.30443219708030256,
+      "unit": "eV"
+     },
+     "n_peaks": 1,
+     "spectator_max_A": 0.2205454333737154,
+     "asym_eV": 0.05547694627364308
+    }
+   ]
+  }
+ },
+ "g0_6_pick": {
+  "status": "ok",
+  "rule": "카드 §4 G0 ⑥ · Zr = 0 단계 DFT 단일점에서 낮은 상태 (D08) 의 C* · 홉 = UMA 탈출 장벽이 가장 낮은 것 · Cu/I 같은 규칙",
+  "zr_state": "8c",
+  "zr_family": "Zr8c",
+  "zr_dft_delta_8c_minus_4b_eV_per_cell": -0.17843880136570078,
+  "zr_state_source": "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0/collect/qe_collect.json (Zr8c_cstar · Zr4b_cstar · li2s_screen.pick_lower_state)",
+  "hops": {
+   "Zr": {
+    "family": "Zr8c",
+    "path_id": "Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36",
+    "idx": 8,
+    "from": 30,
+    "to": 5,
+    "multiplicity": 2,
+    "final_orbit": "8c+3V|n3|X-|V01.30.36",
+    "hop_id": "30->5|8c+3V|n3|X-|V01.30.36",
+    "n_escape_hops": 6,
+    "escape": {
+     "status": "ok",
+     "value": 0.41684685744058925,
+     "unit": "eV"
+    },
+    "cstar_orbit": "8c+3V|n3|X-|V28.30.37",
+    "cstar_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+    "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+    "final_geometry_hash": "bf04b771cd2ece59339fa2737499f8e514af1c172872d100d8826b6a66449bbe",
+    "uma_escape_hops": [
+     {
+      "path_id": "Zr8c:escape:28->6|8c+3V|n3|X-|V01.28.39",
+      "from": 28,
+      "to": 6,
+      "hop_id": "28->6|8c+3V|n3|X-|V01.28.39",
+      "uma": {
+       "status": "ok",
+       "value": 0.5067601803508524,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "98c0a62b082be32884b8df76d63786593f5e34276e4e0235d33515de200be485"
+     },
+     {
+      "path_id": "Zr8c:escape:28->7|8c+3V|n3|X-|V01.30.37",
+      "from": 28,
+      "to": 7,
+      "hop_id": "28->7|8c+3V|n3|X-|V01.30.37",
+      "uma": {
+       "status": "ok",
+       "value": 0.5925710548613097,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "48f69ea0b014ee99e6c0fcfa0cb44e878fa6db991362b25af87ce925822921c6"
+     },
+     {
+      "path_id": "Zr8c:escape:30->2|8c+3V|n3|X-|V01.28.30",
+      "from": 30,
+      "to": 2,
+      "hop_id": "30->2|8c+3V|n3|X-|V01.28.30",
+      "uma": {
+       "status": "ok",
+       "value": 0.4759154816819091,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "0601761c7239c76457db1331d28e453f4b2d43b86a944e00ef6380b7642cb74b"
+     },
+     {
+      "path_id": "Zr8c:escape:30->5|8c+3V|n3|X-|V01.30.36",
+      "from": 30,
+      "to": 5,
+      "hop_id": "30->5|8c+3V|n3|X-|V01.30.36",
+      "uma": {
+       "status": "ok",
+       "value": 0.41684685744058925,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "bf04b771cd2ece59339fa2737499f8e514af1c172872d100d8826b6a66449bbe"
+     },
+     {
+      "path_id": "Zr8c:escape:30->18|8c+3V|n3|X-|V01.30.31",
+      "from": 30,
+      "to": 18,
+      "hop_id": "30->18|8c+3V|n3|X-|V01.30.31",
+      "uma": {
+       "status": "ok",
+       "value": 0.6153804491375467,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "d38dc0369e690533218e45fa06895cf9a085d424dac6abba3c1be1f79e9a6ea3"
+     },
+     {
+      "path_id": "Zr8c:escape:30->21|8c+3V|n3|X-|V01.30.39",
+      "from": 30,
+      "to": 21,
+      "hop_id": "30->21|8c+3V|n3|X-|V01.30.39",
+      "uma": {
+       "status": "ok",
+       "value": 0.47251629682199336,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "f59be7e12a9eb31af8a2a4ec298ba30ca608a8425bf70e116acecb725b018372",
+      "final_geometry_hash": "c760c1818495ec031632e769e3ed97d9ab5bab153a3823664499f3198ddf7413"
+     }
+    ]
+   },
+   "CuI": {
+    "family": "CuI",
+    "path_id": "CuI:escape:28->7|8c+4a+1V|n3|X00|V05",
+    "idx": 1,
+    "from": 28,
+    "to": 7,
+    "multiplicity": 2,
+    "final_orbit": "8c+4a+1V|n3|X00|V05",
+    "hop_id": "28->7|8c+4a+1V|n3|X00|V05",
+    "n_escape_hops": 2,
+    "escape": {
+     "status": "ok",
+     "value": 0.30411343205588537,
+     "unit": "eV"
+    },
+    "cstar_orbit": "8c+4a+1V|n3|X00|V28",
+    "cstar_geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+    "initial_geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+    "final_geometry_hash": "6ac431c42ba2705266e1a8f1f28b4f76e7202507e948aaee3518a22710f8e247",
+    "uma_escape_hops": [
+     {
+      "path_id": "CuI:escape:28->7|8c+4a+1V|n3|X00|V05",
+      "from": 28,
+      "to": 7,
+      "hop_id": "28->7|8c+4a+1V|n3|X00|V05",
+      "uma": {
+       "status": "ok",
+       "value": 0.30411343205588537,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+      "final_geometry_hash": "6ac431c42ba2705266e1a8f1f28b4f76e7202507e948aaee3518a22710f8e247"
+     },
+     {
+      "path_id": "CuI:escape:28->25|8c+4a+1V|n3|X00|V17",
+      "from": 28,
+      "to": 25,
+      "hop_id": "28->25|8c+4a+1V|n3|X00|V17",
+      "uma": {
+       "status": "ok",
+       "value": 0.3162385258506788,
+       "unit": "eV"
+      },
+      "initial_geometry_hash": "9d2bb04d93b3b60e7e0499ab251d54e56742ca9579bd30a69bbff85433942bbe",
+      "final_geometry_hash": "851f9fa7b648c398ca93b0bedd5fb72bdfbc35ce992bc88b5caab484475ae7c3"
+     }
+    ]
+   }
+  }
+ },
+ "failed_paths": [],
+ "note": "E3 줄 (UMA) — 순위 · G1 · G4 판정은 여기서 안 한다 · G0 ⑥ 숫자 판정은 S0-5 DFT NEB 뒤 (gate_g0) · 값은 절대값으로 인용하지 않는다"
+}

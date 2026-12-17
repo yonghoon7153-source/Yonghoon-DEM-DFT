@@ -1,0 +1,29 @@
+{
+ "schema": "li2s_s03_run/v1",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "src_rel": "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0",
+ "src_sums": "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa",
+ "plan_sha256": "065cb89e06b671a6047b604e9e4b7d71180351f01e1338b825649cbf7f46415c",
+ "spec": "CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1",
+ "n_paths": 15,
+ "settings": {
+  "spring_eV_A2": 0.1,
+  "fmax_eV_A": 0.03,
+  "steps": 1500,
+  "band_fmax_eV_A": 0.05,
+  "images": 7,
+  "n_images_total": 9,
+  "D01": "interior",
+  "D02": "staged",
+  "D03": "improvedtangent",
+  "D04": "union",
+  "relax": {
+   "fmax_eV_A": 0.05,
+   "steps": 1500,
+   "optimizer": "FIRE",
+   "cell": "fixed"
+  }
+ },
+ "a_conv_A": 5.705171069662363,
+ "created": "2026-12-17T17:19:18"
+}

@@ -1,0 +1,8 @@
+{
+ "mode": "S03",
+ "records": 15,
+ "plan": 15,
+ "collect": true,
+ "g0_6_pick": "ok",
+ "verdict": "판정 S0-3 기준 채움 (경로 15/15 · 실패 0 · 표지 0 (안장점 하나 아님 0 · site_reconstructed 0) · 먼 경로 비대칭 2 — 기록만) · G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤)"
+}
