@@ -120,7 +120,7 @@ fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.i
 PIN_CODE='2075a071cfeb45354565dca3a57115bf357a9c4723a81a3d0b14fedac6e8f083  tools/wad/run_gb_theta_uma_kgy.sh
 453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
-7b066c15f6a5f8deb740c5f5fa3e43c9d59a1b1b72514b686784b904a93b7857  tools/wad/gb_rigid_separation.py
+03c1f8d5ef7ef90704a574eb0fac01e058a9ea29f14c5183e92e032b3dd3e4c0  tools/wad/gb_rigid_separation.py
 93e14c8bd9a4d5c46609ff2395e218b96933cf8ee4f003f7d0ed81a7ddaa00ae  tools/wad/relax_uma_d3.py
 bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py'
 # ⟪핀 끝⟫
@@ -238,7 +238,7 @@ aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
 DRV_SHA=453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56
 RUN_SHA=2075a071cfeb45354565dca3a57115bf357a9c4723a81a3d0b14fedac6e8f083
-CODE_SHA=4cdc23942c0e7c84ec92604e6e29eed651680b6cc615b41901a2f19741a9ccf0
+CODE_SHA=76abab4de794a8e5d294bd8a8dde1d1c06c207fab0e1c4a550726f4ab6a37b31
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a
 # ⟪핀 끝⟫
 RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1 · GN P1-1) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 — 원문 · 서식을 벗긴 사본 (ANSI · 제어 글자 · HTML 태그 · * ` ~~) · 파일 이름 둘 다 (0 없음 · 1 남음 · 2 오류)
@@ -543,7 +543,7 @@ if bad:
 | `tools/wad/run_gb_theta_uma_kgy.sh` | `2075a071cfeb4535…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
 | `tools/wad/gb_theta_uma.py` | `453321564222ef76…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
-| `tools/wad/gb_rigid_separation.py` | `7b066c15f6a5f8de…` | GK 목록 밖 (지금 저장소 값) |
+| `tools/wad/gb_rigid_separation.py` | `03c1f8d5ef7ef907…` | GK 목록 밖 (지금 저장소 값) |
 | `tools/wad/relax_uma_d3.py` | `93e14c8bd9a4d5c4…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
 | `tools/wad/se_sym_slab.py` | `bff4e0d423950593…` | GK 목록 밖 (지금 저장소 값) |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/manifest.json` | `adbcd1dd95dcb63e…` | 드라이버 상수 STAGE1_MANIFEST_SHA256 = 지금 |
