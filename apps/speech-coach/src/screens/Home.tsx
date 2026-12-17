@@ -8,6 +8,7 @@ import Bubbles from "../components/Bubbles.tsx";
 import { say, greetSituation, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
+import LabIcon from "../components/LabIcon.tsx";
 import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
 import { addDays, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, STAGES, temperature } from "../lib/habit.ts";
 
@@ -59,7 +60,7 @@ export default function Home({ app }: { app: AppApi }) {
   return (
     <>
       <header className="top">
-        <h1>오늘의 연습</h1>
+        <h1><img className="lab-mark" src="icons/icon.svg" width="40" height="40" alt="" />오늘의 연습</h1>
         <button className="icon-btn" aria-label="설정" onClick={() => go({ name: "settings" })}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm8 3-2 1 .5 2.3-2 2-2.3-.5L13 20h-2l-1.2-2.2-2.3.5-2-2L6 14l-2-2 2-1-.5-2.3 2-2 2.3.5L11 4h2l1.2 2.2 2.3-.5 2 2L18 10z" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -70,14 +71,14 @@ export default function Home({ app }: { app: AppApi }) {
       <section className="stage" aria-label="용순이">
         <div className="stage-stats">
           <div className="stat">
-            <span className="stat-k">사이</span>
+            <span className="stat-k"><LabIcon name="heart" size={20} />사이</span>
             <b>{stage.name}</b>
             <div className="bar" role="progressbar" aria-label="호감도" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
               <span style={{ width: `${pct}%` }} />
             </div>
           </div>
           <div className="stat">
-            <span className="stat-k">연속</span>
+            <span className="stat-k"><LabIcon name="streak" size={20} />연속</span>
             <b>
               {streak}
               <small>일</small>
@@ -85,7 +86,7 @@ export default function Home({ app }: { app: AppApi }) {
             <span className="stat-sub">최고 {data.habit.bestStreak}일</span>
           </div>
           <div className="stat">
-            <span className="stat-k">오늘</span>
+            <span className="stat-k"><LabIcon name="clock" size={20} />오늘</span>
             <b>{doneToday ? "완료" : `${mission.minutes}분`}</b>
             <span className="stat-sub">{data.habit.pendingComeback ? "복귀 미션" : "미션"}</span>
           </div>
@@ -102,7 +103,7 @@ export default function Home({ app }: { app: AppApi }) {
                   void v.play(utt.voice, utt.emotion, stage.level);
                 }}
               >
-                {audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
+                <LabIcon name="sound" size={19} />{audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
               </button>
             )}
           </div>
@@ -111,10 +112,10 @@ export default function Home({ app }: { app: AppApi }) {
       </section>
 
       <section className="card mission">
-        <h2>{mission.title}</h2>
+        <h2><LabIcon name="mission" size={31} /><span>{mission.title}</span></h2>
         <p>{mission.how}</p>
         <button className="btn primary big" onClick={() => go({ name: "live", missionId: mission.id })}>
-          {doneToday ? "한 번 더 하기" : "미션 시작"}
+          <LabIcon name="play" size={19} /><span>{doneToday ? "한 번 더 하기" : "미션 시작"}</span>
         </button>
         <button className="btn ghost" onClick={() => go({ name: "live" })}>
           자유 연습
@@ -122,7 +123,7 @@ export default function Home({ app }: { app: AppApi }) {
       </section>
 
       <section className="card prep" aria-label="오늘 준비">
-        <h2>{prep.topic ? `오늘은 ${prep.topic} 설명 어때요` : "오늘 준비"}</h2>
+        <h2><LabIcon name="prep" size={28} /><span>{prep.topic ? `오늘은 ${prep.topic} 설명 어때요` : "오늘 준비"}</span></h2>
         {prep.why && <p className="muted small">{prep.why}</p>}
         <p>{prep.summaryMission}</p>
         <ol className="prep-q">
@@ -135,7 +136,7 @@ export default function Home({ app }: { app: AppApi }) {
       </section>
 
       <section className="plain">
-        <h2>이번 주</h2>
+        <h2><LabIcon name="star" size={27} />이번 주</h2>
         <ol className="week">
           {week.map((d) => (
             <li key={d} className={`${days.has(d) ? "done" : ""}${d === today ? " today" : ""}`}>

@@ -448,7 +448,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   return (
     <div className="live">
       <div className="live-top">
-        <span className="rec">{sensor.current?.recording ? "● " : ""}{mm}</span>
+        <span className={sensor.current?.recording ? "rec recording" : "rec"}>{sensor.current?.recording ? "● " : ""}{mm}</span>
         <span className="muted">{mode} · {sensor.current?.recording ? hasCamera ? "녹화 중" : "녹음 중" : "연습 중"}</span>
         {hasCamera && mascot}
       </div>

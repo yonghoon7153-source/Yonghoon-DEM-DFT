@@ -16,10 +16,11 @@ const stopped = p => p.evaluate(() => window.streams.every(s => s.getTracks().ev
 async function open(browser, mode) {
   const p = await browser.newPage({ locale:"ko-KR", timezoneId:"Asia/Seoul", viewport:{ width:320, height:568 }, isMobile:true, hasTouch:true });
   p.setDefaultTimeout(7500);
+  if (mode === "noFonts") await p.emulateMedia({ reducedMotion:"reduce" });
   p.on("pageerror", e => errors.push([mode,String(e)]));
   await p.route("**/*", r => {
     const {origin:host, pathname} = new URL(r.request().url());
-    if (host !== origin) return r.abort();
+    if (host !== origin || (mode === "noFonts" && pathname.endsWith(".woff2"))) return r.abort();
     if (pathname.includes("/vision_bundle-")) return r.fulfill({ contentType:"text/javascript", body:
       "export const FilesetResolver={forVisionTasks:async()=>({})},FaceLandmarker={createFromOptions:async()=>({detectForVideo:()=>({}),close(){}})}" });
     const f = path.resolve(dist, pathname === "/" ? "index.html" : pathname.slice(1));
@@ -29,7 +30,8 @@ async function open(browser, mode) {
   await p.clock.setFixedTime(new Date("2026-12-17T12:00:00+09:00"));
   await p.addInitScript(({key,mode}) => {
     localStorage.setItem(key, JSON.stringify({ settings:{
-      useCamera:true, useStt:true, reduceMotion:"on", remindOn:false, voiceOn:false, saveVideo:true,
+      useCamera:true, useStt:true, reduceMotion:mode === "noFonts" ? "system" : "on",
+      remindOn:false, voiceOn:mode === "noFonts", saveVideo:true,
     }}));
     const prop = (o,k,v) => Object.defineProperty(o,k,{ configurable:true, value:v });
     window.calls = [];
@@ -146,9 +148,50 @@ async function layout(p, screen, pairs=sizes) {
     for (const k of ["font-size","--safe-t","--safe-b","--safe-l","--safe-r"]) document.documentElement.style.removeProperty(k);
   });
 }
+async function fonts(p, blocked = false) {
+  const result = await p.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      loaded: Array.from(document.fonts).filter(f => f.status === "loaded").map(f => f.family.replace(/["']/g,"")).sort(),
+      title: getComputedStyle(document.querySelector("h1")).fontFamily,
+      body: getComputedStyle(document.body).fontFamily,
+    };
+  });
+  assert.match(result.title, /Jua.*SUIT/);
+  assert.match(result.body, /SUIT.*sans-serif/);
+  assert.deepEqual(result.loaded,blocked ? [] : ["Jua","SUIT"]);
+}
+
+async function fallbackFonts(browser, engine) {
+  const p = await open(browser, "noFonts");
+  try {
+    await fonts(p, true);
+    await p.locator(".app.reduce-motion").waitFor();
+    const mission = p.locator(".mission button.primary");
+    assert.equal(await mission.evaluate(el=>getComputedStyle(el).transitionDuration), "0s");
+    assert.equal(await p.locator(".bubble").first().evaluate(el=>getComputedStyle(el).animationName), "none");
+    await layout(p,engine+"-system-home",sizes.slice(0,5));
+    // 확대 시 첫 화면 밖으로 내려가도 하단 탭에 가려지지 않도록 스크롤할 수 있어야 한다.
+    await p.setViewportSize({ width:320, height:568 });
+    await p.evaluate(()=>{ document.documentElement.style.fontSize="200%"; });
+    await mission.evaluate(el=>el.scrollIntoView({block:"center"}));
+    await mission.tap();
+    await p.locator("button.sticky").waitFor();
+    assert.equal(await calls(p),0);
+    await p.locator("button.sticky").tap();
+    await p.locator(".preview").waitFor();
+    await layout(p,engine+"-system-live",sizes.slice(0,5));
+    await button(p,"끝내기").tap();
+    await p.locator(".screen-report").waitFor();
+    assert.ok(await stopped(p));
+    console.log("PASS",engine,"Jua + SUIT, blocked font fallback, reduced motion, mission");
+  } finally { await p.close(); }
+}
+
 async function rotation(browser,engine) {
   const p = await open(browser,"legacy");
   try {
+    await fonts(p);
     for (const screen of ["home","settings","history","tips"]) {
       if (screen === "settings") await button(p,"설정").tap();
       if (screen === "history") await button(p,"기록").tap();
@@ -253,6 +296,7 @@ async function record(b) {
       await p.waitForFunction(()=>document.querySelector(".preview")?.videoWidth>0);
       await p.waitForFunction(()=>document.querySelector(".preview")?.currentTime>0.8);
       assert.match(await p.locator(".live-top").innerText(),/녹화 중/);
+      assert.match(await p.locator(".rec.recording").innerText(),/●/);
       assert.equal(await p.evaluate(()=>window.streams.slice(-1)[0].getTracks().length),2);
       await button(p, part===1 ? "멈춤" : "끝내기").tap();
       if (part === 1) {
@@ -293,6 +337,7 @@ async function run(kind) {
   } : {});
   try {
     await rotation(b,engine);
+    await fallbackFonts(b,engine);
     await permissions(b,engine);
     if (kind === chromium) await record(b);
   } finally { await b.close(); }

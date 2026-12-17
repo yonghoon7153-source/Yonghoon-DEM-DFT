@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#86d9ec"/><stop offset=".65" stop-color="#c2f6ef"/><stop offset="1" stop-color="#fff7d5"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#88dacd"/><stop offset="1" stop-color="#d4f7d6"/>
+    </linearGradient>
+    <path id="glint" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z"/>
+    <g id="leaf" stroke="#3a9981" stroke-width="3">
+      <path d="M0 0C-30-8-42-34-30-37C-16-42-6-26 0 0Z" fill="#72cf9d"/>
+      <path d="M0 0C-9-24-3-55 9-55C21-53 17-22 0 0Z" fill="#aadf8c"/>
+      <path d="M0 0C5-26 34-38 36-26C39-12 16-2 0 0Z" fill="#6ec997"/>
+    </g>
+    <g id="flask" stroke="#5b9ca3" stroke-width="3" stroke-linejoin="round">
+      <path d="M-8-56H8V-38L27-9Q31 0 20 0H-20Q-31 0-27-9L-8-38Z" fill="#fbffff"/>
+      <path d="M-14-23Q-6-28 4-23Q10-20 14-23L24-7Q25-4 18-4H-18Q-25-4-23-8Z" fill="#70ddca" stroke="none"/>
+      <path d="M-12-54H12" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-12-55H12" stroke="#fff" stroke-linecap="round"/>
+      <circle cx="-9" cy="-15" r="4" fill="white" stroke="none"/>
+    </g>
+  </defs>
+  <path fill="url(#wall)" d="M0 0H720V388H0z"/>
+  <!-- 큰 창, 구름, 먼 도시 -->
+  <path fill="url(#sky)" d="M0 0H525V337H0z"/>
+  <g fill="#fffef6">
+    <path d="M0 96C24 50 89 67 97 100C132 82 159 101 162 122H0Z"/>
+    <path d="M260 107C270 76 299 81 312 86C325 34 403 25 430 78C464 70 486 88 490 107Z"/>
+    <path opacity=".8" d="M0 185Q31 144 69 182Q104 161 136 203H0ZM296 206Q325 164 366 189Q394 124 455 165Q515 127 539 205Z"/>
+  </g>
+  <path fill="#a3dedc" d="M0 214H56V253H149V230H189V197H232V267H255V227H297V208H345V258H387V187H434V218H453V250H475V214H522V337H0Z"/>
+  <path stroke="#d9f8ed" stroke-width="10" stroke-dasharray="8 10" d="M17 232H45M17 251H47M268 243H335M315 226H337M397 205H428M397 227H428"/>
+  <path fill="#8dd3aa" d="M0 259Q56 232 79 273Q137 246 159 285Q216 238 263 275Q292 243 347 270Q363 239 410 265Q480 226 524 276V330H0Z"/>
+  <path fill="#b9eaae" d="M0 304Q26 265 75 295Q120 266 167 293Q222 255 248 302Q277 268 313 281Q351 251 409 301Q494 248 521 296V335H0Z"/>
+  <path fill="#fff" opacity=".21" d="M65 0H119L0 194V108ZM151 0H269L74 321H0V243ZM341 0H376L182 321H148Z"/>
+  <g stroke="#75bdc2" stroke-width="21">
+    <path d="M32 0V333M359 0V333M0 147H519M519 0V333"/>
+  </g>
+  <path stroke="#fffef1" stroke-width="14" d="M34 0V330M361 0V330M0 144H515M516 0V330"/>
+  <path d="M0 14H527" stroke="#75bfbe" stroke-width="9"/>
+  <path d="M0 2H525" stroke="#fffde5" stroke-width="20"/>
+  <!-- 오른쪽 연구대 -->
+  <g stroke="#619e9f" stroke-width="4" stroke-linejoin="round">
+    <path d="M540 0H720V388H540Z" fill="#98d9cc"/>
+    <path d="M557 0H722V384H557Z" fill="#87c8bc"/>
+    <path fill="#fff0c1" d="M547 137H725V155H547zM547 256H725V274H547z"/>
+    <path fill="#fff9dc" d="M574 54H597V136H574ZM604 41H624V136H604Z"/>
+    <path fill="#ffb6a1" d="M624 65H646V136H624Z"/>
+    <g transform="translate(681 114)">
+      <use href="#leaf" y="-9"/>
+      <path fill="#fff8dc" d="M-20-10H20L16 22H-15Z"/>
+    </g>
+    <use href="#flask" x="676" y="254"/>
+    <path d="M562 193H634V253H562Z" fill="#fff3cf"/>
+    <path d="M562 193H634V208H562Z" fill="#f8b5a0"/>
+  </g>
+  <!-- 창틀과 책상 -->
+  <path fill="#92c8c1" d="M0 323H720V388H0Z"/>
+  <path fill="#fdf0c9" d="M0 327H720V357H0Z"/>
+  <path fill="#f2caa5" d="M0 357H720V388H0Z"/>
+  <path d="M0 363H720" stroke="#ffedc6" stroke-width="6"/>
+  <g transform="translate(25 300) scale(1.4)">
+    <use href="#leaf" y="-6"/>
+    <path stroke="#609e92" stroke-width="3" fill="#ffbe9f" d="M-22-6H22L18 23H-18Z"/>
+    <path d="M-22-2H22" stroke="#fff0cc" stroke-width="5"/>
+  </g>
+  <g stroke="#669ba4" stroke-width="4" stroke-linejoin="round">
+    <rect x="581" y="310" width="157" height="26" rx="7" fill="#ffb8a9"/>
+    <rect x="599" y="285" width="137" height="24" rx="7" fill="#fbdd80"/>
+    <path stroke="#fffbe9" stroke-width="12" d="M599 323H738M617 297H740"/>
+  </g>
+  <g fill="#fffbe2">
+    <use href="#glint" x="59" y="42"/><use href="#glint" x="293" y="68"/>
+    <use href="#glint" x="43" y="213"/><use href="#glint" x="320" y="260"/>
+    <circle cx="274" cy="45" r="5"/><circle cx="47" cy="62" r="4"/>
+  </g>
+</svg>

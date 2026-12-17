@@ -7,6 +7,7 @@ import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, da
 import { loadEvents, pickEvents, type EventScript, type EventContext } from "./lib/events.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, speechOptions } from "./lib/relationship.ts";
 import EventPlayer, { type EventResult } from "./components/EventPlayer.tsx";
+import LabIcon from "./components/LabIcon.tsx";
 import Home from "./screens/Home.tsx";
 import Live from "./screens/Live.tsx";
 import Report from "./screens/Report.tsx";
@@ -207,7 +208,7 @@ export default function App() {
             ] as const
           ).map(([k, label]) => (
             <button key={k} className={tab === k ? "on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => go({ name: k } as Route)}>
-              <Icon name={k} />
+              <LabIcon name={k} size={26} />
               <span>{label}</span>
             </button>
           ))}
@@ -215,19 +216,5 @@ export default function App() {
       )}
       {route.name !== "live" && playing && <EventPlayer ev={playing.ev} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
     </div>
-  );
-}
-
-function Icon({ name }: { name: string }) {
-  const d: Record<string, string> = {
-    home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
-    live: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12z",
-    history: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",
-    tips: "M6 4h9l3 3v13H6zM9 10h6M9 14h6",
-  };
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d={d[name]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
   );
 }
