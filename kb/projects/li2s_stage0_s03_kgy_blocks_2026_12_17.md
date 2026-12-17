@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy S0-3 블록 (UMA NEB 15 경로 · E
 date: 2026-12-17
 updated: 2026-12-17
 tags: [li2s-cathode, li2s-doping, stage0, s0-3, paste-blocks, kgy, uma, neb, e3, g0]
-status: 블록 준비 (12-17 · 결과 전) · 봉인 0ddb3b2d… · S0 원자료 지문 c0017f8d… 위에서만 돈다 · ⏭ 메인 세션 검토 → 사용자가 S0-3 블록을 kgy 에 붙인다
+status: 블록 준비 (12-17 · 결과 전) · 메인 검토 반영 12-17 (GPU 문 — 프로세스별 조회 막힘 갈래 · 사용률 30 % · 실패 경로는 적고 넘어가 C 에서 멈춤) · 봉인 0ddb3b2d… · S0 원자료 지문 c0017f8d… 위에서만 돈다 · ⏭ 메인 세션 재검토 → 사용자가 S0-3 블록을 kgy 에 붙인다
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -36,7 +36,8 @@ kgy 실행 폴더가 아니라 이 커밋된 묶음의 C* · 풀어낸 상태 ·
 | 4 | 여기 | 판독 | 판정 줄 · E3 줄 · G0 ⑥ 고르기 → S0-5 (DFT NEB 두 경로) 블록 | 메인 세션이 open_items 에 |
 
 러너 단계 (`MODE=S03`): **CHECK** (봉인 · fairchem/ase 판 · UMA 체크포인트 해시 · 단일점 1 · S0 원자료 지문 · 경로 계획 = 블록이 박은 수) →
-**N** (NEB 15 경로 · 조각 2 개 동시 · 경로마다 끝점 이완 → 자리 검사 → NEB → 기록 한 줄) → **C** (회수 정리 — 곡선 판독 다시 셈 · E3 줄 · G0 ⑥ 고르기) → **END**.
+**N** (NEB 15 경로 · 조각 2 개 동시 · 경로마다 끝점 이완 → 자리 검사 → NEB → 기록 한 줄 · 실패 경로도 `failed` 로 적고 다음 경로로) →
+**C** (회수 정리 — 곡선 판독 다시 셈 · E3 줄 · G0 ⑥ 고르기 · 실패 경로가 있거나 고르기가 안 되면 쓰고 나서 멈춤) → **END**.
 멈추면 `STOPPED.txt` 와 판정 줄이 남아요 (러너는 고치거나 다시 돌리지 않아요 — 사용자 결정).
 
 걸리는 시간 (어림 · 실측 아님): S0-1 의 UMA 이완이 힘 한 번에 ≈ 0.1 s 였어요 (배치 중간값 4.1 s · 30–40 걸음). NEB 한 걸음은 안쪽 상 7 개라 ≈ 0.7 s ·
@@ -60,12 +61,13 @@ GPU 메모리는 UMA 둘 (조각마다 하나) 이라 S0-1 U 단계 (≈ 6.5 GB)
 **멈춤 (사용자 결정)**:
 - 원자료 지문 · 파일 sha256 · 봉인 · 행 대조 (picks ↔ C* 행 · e2 승자 ↔ 풀어낸 행 · far_site · qe_collect ↔ 행 · 자리 검사) 가 다름 — ④ · ⑤ · CHECK 에서 시작 안 함.
 - 경로 계획 ≠ 블록의 경로 수 · 탈출 홉 ≠ `expected_escape_hops_for_orbit` — ⑤ · CHECK 에서 시작 안 함.
-- 시작 끝점의 UMA 단일점 ≠ 원자료 단일점 (0.01 eV 넘게 — 같은 구조 · 같은 계산기가 아님) — 그 조각이 기록 없이 멈춤.
-- **끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패** = 그 경로는 `failed` (값 없음 · 0 아님 · 곡선은 기록) — 그 한 줄을 적고 그 조각이 멈추고, 다른 조각은 다음 경로 전에 멈춰요.
-  다시 붙여도 같은 자리에서 멈춰요 (기록된 실패 경로).
-- 회수: 기록 수 ≠ 계획 · 실패 경로 · 기록된 곡선 판독 ≠ 기록 값으로 다시 센 것.
-- **G0 ⑥ 고르기 불가** — 고른 Zr 상태 또는 Cu/I 의 탈출 홉이 하나라도 ok 가 아님 ('안장점 하나 아님' · site_reconstructed · 값 없음) 이거나 탈출 홉이 없음.
-  판독기 `gate_g0` ⑥ 이 탈출 홉 전부의 ok UMA 값을 요구해서 가장 낮은 홉을 정할 수 없어요. 이때도 E3 줄은 `neb_collect/e3.json` 에 남겨요.
+- 시작 끝점의 UMA 단일점 ≠ 원자료 단일점 (0.01 eV 넘게 — 같은 구조 · 같은 계산기가 아님) · 예외 (크래시) — 그 조각이 기록 없이 바로 멈추고 러너는 N 에서 멈춰요.
+- **실패 경로 (회수 C 에서 멈춤)** — 끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패 = 그 경로는 `failed` (값 없음 · 0 아님 · 곡선은 기록) 로 적고 **그 조각은 다음 경로로 가요**
+  (S0-1 U 단계와 같은 꼴 · 12-17). N 이 15 경로를 다 적은 뒤 C 가 `neb_collect/` (E3 줄 — failed 는 `e3_summary` 대로 번져요 · G0 ⑥ 고르기 시도 · 실패 목록) 를 쓰고
+  멈춰요 — 판정 줄 `멈춤 … · 실패 경로 n (번호 · 경로 · 이유 …) · G0 ⑥ 고르기 됨|불가`. 다시 붙이면 경로는 다 기록돼 있어 바로 C 로 가서 같은 자리에서 멈춰요.
+- 회수: 기록 수 ≠ 계획 · 기록된 곡선 판독 ≠ 기록 값으로 다시 센 것 (이때는 `neb_collect/` 를 안 써요).
+- **G0 ⑥ 고르기 불가** — 고른 Zr 상태 또는 Cu/I 의 탈출 홉이 하나라도 ok 가 아님 ('안장점 하나 아님' · site_reconstructed · 값 없음 · failed) 이거나 탈출 홉이 없음.
+  판독기 `gate_g0` ⑥ 이 탈출 홉 전부의 ok UMA 값을 요구해서 가장 낮은 홉을 정할 수 없어요. 이때도 E3 줄은 `neb_collect/e3.json` 에 남겨요 (C 에서 멈춤).
 
 **기록만 (멈춤 아님)**:
 - '안장점 하나 아님' (극대 둘 이상 · 구경꾼 원자 변위 > 0.8 Å) · `site_reconstructed` (끝점 자리 바뀜 — NEB 안 돌림 · 끝점 에너지는 표지 달고 기록) — G0 ⑥ 에 쓰는 두 묶음의 탈출 홉이 아니면.
@@ -97,17 +99,30 @@ GPU 메모리는 UMA 둘 (조각마다 하나) 이라 S0-1 U 단계 (≈ 6.5 GB)
 **kgy — GPU run (UMA NEB 15 경로 · 끝점 이완 · 조각 2 · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 · 경로 계획 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓아요)**.
 
 - ① GPU — 합계 8,000 MiB 초과 또는 1,024 MiB 넘는 계산 프로세스가 있으면 멈춰요 (S0-1 과 같은 문턱 · θ V1 같은 다른 잡이 돌면 여기서 멈춰요). 러너도 CHECK · N 전에 다시 봐요.
+  kgy 의 이 계정은 프로세스별 조회가 막혀 있어요 (`--query-compute-apps` 가 `Process-level GPU information is restricted.` 한 줄 · rc 1 — 사용자 진단 12-17) —
+  S0-1 · S0-2 블록은 이걸 '프로세스 0 개' 로 읽고 지나갔어요. 이제는 **그 한 줄일 때만** 합계 ≤ 8,000 MiB 와 5 초 간격 사용률 3 번 (`utilization.gpu`) 이
+  다 정수 ≤ `GPU_UTIL_MAX` = 30 % 일 때 비었다고 보고 판단 한 줄을 찍어요 (`GPU 프로세스별 조회 막힘 → 합계 … MiB · 사용률 …/…/… % 로 판단 (사용자 12-17 '합계와 사용률')`).
+  30 % 인 까닭 — kgy 는 우리 잡이 없을 때도 사용률 13–20 % · 메모리 ≈ 3.8 GB 가 늘 잡혀요 (12-17 읽기 확인 · 12-09 에도 3,953 MiB) · 10 % 면 늘 못 시작해서 사용자가 12-17 '30 % 로 올림' 으로 정했어요.
+  다른 오류 글 · 빈 출력 · 정수 아닌 줄 · 사용률 > 30 % · 시간 초과는 다 '바쁨' 이에요 (모르면 안 써요) · `nvidia-smi` 는 부를 때마다 10 초 안에 안 끝나면 끊어요 (블록 · 러너 · watch).
 - ② 두 번 띄우지 않기 — tmux `li2s_s03` 가 있거나 러너 PID 가 살아 있으면 멈춰요 (러너 안에도 실행 폴더 잠금이 있어요).
 - ③ worktree `~/work/wt_li2s_s0` (S0-1 이 쓴 것) 에서 받고 바꿔요 · ④ 지문 열넷 — 도구 · 카드 · 매니페스트 · PP 목록 · MP 껍질 · S0 원자료 `SHA256SUMS` (그리고 원자료 71 파일을 다시 셈) ·
 - ⑤ 검사용 — `check` (봉인 · fairchem-core · ase 판) 와 `neb-plan` (원자료 대조 · 경로 계획 = `EP`) · CPU 수 초 ·
 - ⑥ tmux `li2s_s03` 에서 러너 (`MODE=S03` · `NSHARD=2`) · 실행 폴더 `~/work/runs/li2s_s03_kgy_run1` · 러너는 시작할 때 도구와 S0 원자료를 실행 폴더 `snap/` 으로 떠서 거기서 돌아요 ·
 - ⑦ CHECK (UMA 올림 · 체크포인트 = 봉인 해시 · 단일점 1 · 원자료 · 계획) 를 길어야 600 초 기다려 상태를 보여 줘요.
-- 화면: ① GPU 사용량 · ③ 커밋 한 줄 · ④ `✓ 열넷 · 원자료 71 파일` · ⑤ `봉인 0ddb3b2d0826… 통과 …` 와 `경로 계획 — CuI 탈출 2 · … = 15 경로 …` · ⑦ `PHASE=N` (또는 멈춘 자리) 와 `[check]` · `[plan]` 줄 · 끝에 watch 한 줄.
+- 화면: ① GPU 사용량 (막힌 계정이면 판단 한 줄 · 사용률 3 번에 10 초) · ③ 커밋 한 줄 · ④ `✓ 열넷 · 원자료 71 파일` · ⑤ `봉인 0ddb3b2d0826… 통과 …` 와 `경로 계획 — CuI 탈출 2 · … = 15 경로 …` · ⑦ `PHASE=N` (또는 멈춘 자리) 와 `[check]` · `[plan]` 줄 · 끝에 watch 한 줄.
 
 ```bash
 set +H; echo "kgy — GPU run (UMA NEB 15 경로 · 끝점 이완 · 조각 2 · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 · 경로 계획 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
 B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s03_kgy_run1; T=li2s_s03; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; EP='CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1'
-gpu_free(){ GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | head -1); GU=${GQ%%,*}; GA=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | grep '[0-9]'); echo "  GPU ${GU} / ${GQ#*, } MiB · 계산 프로세스 $(printf '%s' "$GA" | grep -c .) 개"; if [ "$GU" -le 8000 ] 2>/dev/null && ! printf '%s\n' "$GA" | awk -F', *' '$2+0 >= 1024 {f=1} END {exit !f}'; then return 0; fi; echo "⛔ 다른 잡이 이 GPU 를 쓰고 있다 (합계 8000 MiB 초과 또는 1024 MiB 넘는 계산 프로세스) — 빌 때 다시"; printf '%s\n' "$GA"; return 1; }
+GPU_UTIL_MAX=30; NV(){ timeout -k 2 10 nvidia-smi "$@"; }
+gpu_free(){ local q u a rc t v i us=; q=$(NV --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1); u=${q%%,*}; u=${u// /}
+  [[ $u =~ ^[0-9]+$ ]] || { echo "⛔ GPU 합계를 못 읽었다 (${q:-빈 출력}) — 모르면 안 쓴다"; return 1; }
+  echo "  GPU ${u} / ${q#*, } MiB"; [ "$u" -le 8000 ] || { echo "⛔ 다른 잡이 이 GPU 를 쓰고 있다 (합계 8000 MiB 초과) — 빌 때 다시"; return 1; }
+  a=$(NV --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>&1); rc=$?
+  if [ $rc -eq 0 ]; then while IFS= read -r v; do [ -z "${v//[[:space:]]/}" ] && continue; [[ $v =~ ^[[:space:]]*[0-9]+,[[:space:]]*([0-9]+)[[:space:]]*$ ]] || { echo "⛔ 프로세스 줄을 못 읽었다 ($v) — 모르면 안 쓴다"; return 1; }; [ "${BASH_REMATCH[1]}" -lt 1024 ] || { echo "⛔ 다른 잡이 이 GPU 를 쓰고 있다 (1024 MiB 넘는 계산 프로세스 — $v) — 빌 때 다시"; return 1; }; done <<< "$a"; echo "  계산 프로세스 $(printf '%s' "$a" | grep -c '[0-9]') 개 (1024 MiB 넘는 것 없음)"; return 0; fi
+  t=${a#"${a%%[![:space:]]*}"}; t=${t%"${t##*[![:space:]]}"}; [ "$t" = "Process-level GPU information is restricted." ] || { echo "⛔ 프로세스별 조회 실패 (rc $rc · ${t:-빈 출력}) — 모르면 안 쓴다"; return 1; }
+  for i in 1 2 3; do [ $i -gt 1 ] && sleep 5; v=$(NV --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1); v=${v// /}; us=${us:+$us/}$v; [[ $v =~ ^[0-9]+$ ]] && [ "$v" -le $GPU_UTIL_MAX ] || { echo "⛔ 프로세스별 조회 막힘 · 사용률 ${us} % (${GPU_UTIL_MAX} % 넘음 또는 못 읽음) — 다른 잡이 도는 것으로 본다"; return 1; }; done
+  echo "  GPU 프로세스별 조회 막힘 → 합계 ${u} MiB · 사용률 ${us} % 로 판단 (사용자 12-17 '합계와 사용률')"; }
 ( echo "== ① GPU — 다른 잡이 이 카드를 쓰면 멈춘다" && gpu_free \
  && echo "== ② 두 번 띄우지 않는다 — tmux $T · 러너 PID" \
  && { ! tmux has-session -t $T 2>/dev/null || { echo "⛔ tmux $T 가 이미 있다 — 도는 중이면 watch 로 보고, 끝났으면 tmux kill-session -t $T 뒤에"; false; }; } \
@@ -117,9 +132,9 @@ gpu_free(){ GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,no
  && git -C $W log --oneline -1 | cut -c1-90 \
  && echo "== ④ 지문 — 도구 · 카드 · 매니페스트 · PP 목록 · MP 껍질 · S0 원자료 (SHA256SUMS 지문 + 파일 다시 셈)" \
  && ( cd $W && printf '%s\n' \
-   "9388c072b8fe39e38a4819da8c67ca500667c95c187064ad22988ad851e9f802  tools/doping/li2s_stage0_run.py" \
-   "d35cd1f75c54044b7d0af56e9bd3a9a3f5c60e700a8cc363e956ddbab1cc9b69  tools/doping/run_li2s_stage0_kgy.sh" \
-   "ece16adecfe38acf591097b80fa1217999df6c3b4ebc5264aa9e63f091012d78  tools/doping/watch_li2s_stage0.sh" \
+   "7d1ff9887e4830ab5a103629eac8869557da9315f6e500308c6f60b501a3b7fa  tools/doping/li2s_stage0_run.py" \
+   "c56909b5fa91c6bd3be520efe60a91cb08d2d3fbc0dcf5a9ce177b869530055c  tools/doping/run_li2s_stage0_kgy.sh" \
+   "516c0644bda94675a2b7f94699581fe5e8f0ef826e0938b2883282c3c979898f  tools/doping/watch_li2s_stage0.sh" \
    "d0292a02ea38ba14ea4f1dbf600af3b336a53145790babbbc572dcc098d1522a  tools/doping/li2s_screen.py" \
    "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py" \
    "7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a  tools/doping/run_uma_screening.py" \
@@ -157,9 +172,11 @@ watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/
 ```
 
 화면 (줄마다 이름표): 머리 `══ Li₂S 0 단계 S0-3 · UMA NEB · kgy · <시각> ══` · `tmux` (세션 `li2s_s03` · 러너 PID 살았나 — `kill -0`) · `폴더` (`~` 로 줄임) · `단계` (지금 단계 · 언제부터 · 한 줄 설명) ·
-`단계표` (CHECK · NEB · 회수 — `[대기|진행|끝|멈춤]`) 와 그 아래 묶음마다 경로 수 (`CuI 2/4 [진행] · Zr8c 0/7 [대기] · …` — 기록 0 이면 `[대기]` · 실패 경로가 있는 묶음은 `[멈춤]`) ·
+`단계표` (CHECK · NEB · 회수 — `[대기|진행|끝|멈춤]`) 와 그 아래 묶음마다 경로 수 (`CuI 2/4 [진행] · Zr8c 0/7 [대기] · …` — 기록 0 이면 `[대기]` ·
+실패 경로는 `실패 n` 을 붙여요 · failed 도 기록이라 다 적으면 그 묶음 · NEB 는 `[끝]` 이고 멈춤은 회수 `[멈춤]` 으로 보여요 · N 에서 멈춘 런만 덜 끝난 묶음이 `[멈춤]`) ·
 `NEB` (경로 기록 / 계획 · 실패 · 표지 (안장점 하나 아님 · site) · 최근 경로 중간값 · 남은 시간 어림) · `지금` (조각마다 지금 경로 · 끝점 이완 또는 NEB 띠 (CI 끔) / NEB CI 켬 · 걸음 · fmax · 시각) ·
-`GPU` (지금 / 이 런 최대) · `⚠ 경고` (실패 경로 · ⛔ 줄 · Traceback · GPU 대기 · 러너가 표시 없이 사라짐 — 표지는 기록만이라 경고가 아니에요) · `끝` ·
+`GPU` (지금 / 이 런 최대 · 막힌 계정이면 그 아래 `GPU 문` 두 줄 — 러너가 합계 + 사용률로 판단한 마지막 단계 · 시각과 판단 한 줄) ·
+`⚠ 경고` (실패 경로 — 적고 넘어감 · 회수 C 에서 멈춘다 · ⛔ 줄 · Traceback · GPU 대기 (이유) · 러너가 표시 없이 사라짐 — 표지는 기록만이라 경고가 아니에요) · `끝` ·
 `판정` (구동기가 쓴 `verdict.txt` 글자 그대로 · S0-3 · G0 ⑥ · G0 · 멈춘 자리로 줄만 나눠요). 창이 좁으면 `COLS=200` 을 앞에 붙여요.
 
 ## 회수 블록 — kgy (끝 · 멈춤 뒤 · 검사용 CPU 수십 초 → 커밋 → 푸시)
@@ -208,9 +225,12 @@ cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file 
 - **러너가 끝 표시 없이 사라짐** (tmux 가 닫힘 · 재부팅 · watch 의 `⚠ 러너가 끝 · 멈춤 표시 없이 사라졌다`) → S0-3 블록을 **그대로 다시** 붙여요.
   기록된 경로는 건너뛰고 (같은 봉인 · 원자료 · 계획 기록만), 끊긴 경로는 끝점 이완부터 처음부터 다시 돌아요. 회수 정리가 끝났으면 같은지만 보고 그대로 둬요.
 - **멈춤 CHECK** (GPU 대기 6 시간 · 판 · 체크포인트 · 원자료 · 계획) → `STOPPED.txt` 를 보고 원인이 사라졌으면 블록을 다시 붙여요 (지문 · 계획이 다르면 블록 · 노트를 고쳐야 해요 — 사용자 결정).
-- **멈춤 N** (실패 경로 — 끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패) → **사용자 결정** 자리예요. 다시 붙이면 같은 자리에서 또 멈춰요 (`앞에서 멈춘 경로가 있다`).
-  회수 블록으로 올려 여기서 같이 봐요 (설정은 봉인이라 같은 설정으로 다시 돌려도 같은 곡선이에요).
-- **멈춤 C** (`G0 ⑥ 고르기 불가` · 기록 수 · 판독 대조) → **사용자 결정** 자리예요. E3 줄은 `neb_collect/e3.json` 에 남아 있어요 — 회수 블록으로 올려요.
+- **멈춤 N** (예외 · 단일점 대조 실패 · 잘린 줄 · 신호) → `STOPPED.txt` 와 그 조각 로그 (`logs/neb_s*.log` 의 ⛔ · Traceback) 를 보고 원인이 사라졌으면 블록을 다시 붙여요
+  (적힌 경로는 건너뛰어요) · 원인을 모르면 회수 블록으로 올려 여기서 같이 봐요.
+- **멈춤 C · 실패 경로** (끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패 — 적고 넘어가서 N 은 다 돌았어요) → **사용자 결정** 자리예요. `neb_collect/e3.json` 에 E3 줄 ·
+  G0 ⑥ 고르기 (됨 · 불가) · 실패 목록이 있어요 — 회수 블록으로 올려 여기서 같이 봐요. 다시 붙이면 바로 C 로 가서 같은 자리에서 또 멈춰요
+  (설정은 봉인이라 같은 설정으로 다시 돌려도 같은 곡선이에요 · 실패 경로를 다시 돌리려면 사용자 결정 · 새 블록).
+- **멈춤 C · 고르기 불가** (`G0 ⑥ 고르기 불가` · 실패 경로 없음) · 기록 수 · 판독 대조 → **사용자 결정** 자리예요. E3 줄은 `neb_collect/e3.json` 에 남아 있어요 — 회수 블록으로 올려요.
 - **잘린 마지막 줄** (`⛔ … 마지막 줄이 잘렸다`) → 러너가 죽은 뒤에 한 번:
   `$HOME/apps/miniforge3/envs/uma/bin/python $HOME/work/wt_li2s_s0/tools/doping/li2s_stage0_run.py fix-tail --expect-seal 0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe --run $HOME/work/runs/li2s_s03_kgy_run1`
   (꼬리를 `<파일>.torn` 으로 옮겨요 · 그 경로는 다시 돌아요) → S0-3 블록.
@@ -233,16 +253,23 @@ cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file 
 (봉인 · 매니페스트 지문 · 원자료 지문만 시험용으로 바꿔요 — 가짜 체크포인트 해시로 다시 봉인한 매니페스트 · 장난감 계산기로 만든 S0 원자료라서요).
 대역: `fairchem` (매끈한 장난감 `_ToyHop` — Li 는 8c · S 는 4a · 도펀트는 모든 자리의 가우스 우물 + 도펀트–Li 밀어냄 · <100> 홉에 안장점 하나 · `hf_hub_download` 로 체크포인트를 열어요) ·
 `huggingface_hub` · `torch` · 판 메타데이터 · `nvidia-smi` · `hostname` · S0 원자료 (`_fake_s0_src` — 커밋된 것과 같은 C* 이름 · 장난감 이완 · DFT 단일점 = 장난감 − 1000 eV · Zr 4b 를 낮게).
-장난감 선택지 (noise · mid · push · bump · slow) 는 가짜 fairchem 이 환경변수로 켜요 — push · bump 는 Zr8c 구조 (Zr 이 8c 자리) 에만 걸어요 (다른 묶음의 시작 끝점은 그대로라 원자료 단일점 대조가 안 깨져요).
+장난감 선택지 (noise · mid · push · bump · slow) 는 가짜 fairchem 이 환경변수로 켜요 — push · bump 는 Zr8c 구조 (Zr 이 8c 자리) 에만, noise 는 한 홉 (Zr8c 30→18) 의
+가운데를 Li 가 지날 때만 걸어요 (다른 묶음의 시작 끝점은 그대로라 원자료 단일점 대조가 안 깨지고, 실패 경로가 하나뿐이라 15 경로가 금방 끝나요).
+가짜 `nvidia-smi` 는 프로세스별 조회 꼴을 고를 수 있어요 — 보통 · 막힘 (stdout · stderr) · 다른 오류 글 · rc 1 빈 출력 · 정수 아닌 줄 · 안 끝남 (10 초 끊기) · 사용률은 부를 때마다 다음 값.
 구동기 · `li2s_screen.py` · `li2s_orbits.py` · ASE (NEB · FIRE · IDPP) · tmux · flock · git (가짜 원격 · 실제 푸시) 는 진짜예요.
 
 - 양성: S0-3 → CHECK → N (15 경로 · 조각 2) → C → END · 판정 '기준 채움' · watch 줄 · 다시 붙이면 다 건너뜀 → 회수 → 가짜 원격에 커밋 · 푸시 · 남의 푸시 뒤 '푸시만 다시'.
+- GPU 문: 막힘 + 사용률 18/20/13 (kgy 바탕) → ① 지나 판단 한 줄 · 러너 CHECK · N 도 같은 갈래 (runner.log · `gpu_gate.txt` · watch `GPU 문`) → END ·
+  막힘 + 30/30/30 → ① 지남 (문턱) · 음성 ① 멈춤: 막힘 + 셋째 사용률 31 · 다른 오류 글 · rc 1 빈 출력 · 정수 아닌 프로세스 줄 · 합계를 못 읽음 · 안 끝나는 조회 (10 초 끊기) ·
+  블록 ① 지킴 줄을 하나씩 깬 블록 (막힘 글 정확히 · 사용률 문턱 · 사용률 세 번 · 문턱 30 → 31 · 29 · 프로세스 줄 꼴 · 합계 정수 · timeout) 은 그 음성이 빨개져요.
 - 음성: GPU 사용 중 · 매니페스트 바뀜 (④) · 봉인 (⑤) · fairchem 판 (⑤) · 원자료 파일 바뀜 (④ `sha256sum -c`) · 원자료 지문 바뀜 (④ `KS` 줄) · 경로 수 다름 (⑤ `neb-plan`) ·
   tmux 두 번 · 러너 두 번 (잠금) · 도는 중 tmux 닫음 (HUP → 멈춤 기록 · 남는 프로세스 없음 → 다시 붙이면 남은 경로만 · 앞 기록 그대로) ·
-  NEB 미수렴 (장난감 noise) → N 에서 그 경로로 멈춤 → 다시 붙여도 같은 자리 → 멈춘 런 회수 · 푸시 · 끝점 이완 미수렴 (장난감 push) → N 멈춤 ·
+  NEB 미수렴 (장난감 noise · 한 경로) → 다른 경로는 다 돌고 → C 가 E3 줄 · 고르기 · 실패 목록을 쓰고 멈춤 → 다시 붙여도 같은 C 멈춤 → 멈춘 런 회수 · 푸시 ·
+  끝점 이완 미수렴 (장난감 push · Zr8c 두 경로) → 다 돌고 C 멈춤 ·
   곡선 봉우리 둘 (장난감 mid) → '안장점 하나 아님' 기록 · ok 아님 → C 에서 G0 ⑥ 고르기 불가 멈춤 · 뛰어든 Li 되밀림 (장난감 bump · 고르지 않는 Zr8c) → site_reconstructed 기록 · END ·
   잘린 마지막 줄 → 멈춤 → fix-tail 줄 → 다시 붙이면 END · 회수 누출 → 푸시 안 함.
-- 구동기 `--selftest` (⑬–⑳ 이 S0-3 · 음성 포함) · 러너 · 감시 `--selftest` · 변이 (`tools/doping/li2s_doping_mutations.py --only run --match '^S0-3'`) 는 지킴 줄을 하나씩 깨서 selftest 가 빨강이 되는지 봐요.
+- 구동기 `--selftest` (⑬–⑳ 이 S0-3 · 음성 포함) · 러너 · 감시 `--selftest` · 변이 (`tools/doping/li2s_doping_mutations.py --only run` · `--only runner` — 러너의 GPU 문 · S0-3 환경)
+  는 지킴 줄을 하나씩 깨서 selftest 가 빨강이 되는지 봐요.
 - S0-1 블록 시험 `tools/doping/test_stage0_kgy_run_blocks.sh` 는 이제 S0-1 블록이 핀한 도구 판 (커밋 `fdabc0e8d`) 을 꺼내 돌아요 — 이 노트의 도구 변경이 S0-1 블록 지문을 바꿨어요 (S0-1 은 회수 끝).
 - 숫자 (통과 · 빨강 수) 는 시험 출력이 정본이에요 — 이 노트에 박지 않아요.
 
