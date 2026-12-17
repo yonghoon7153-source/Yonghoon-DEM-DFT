@@ -1,6 +1,6 @@
 # 스크리닝 · 기술자 · 머신러닝
 
-전해질 · 계면 · 장 `se-ml` · 논문 16편 · 읽기 카드 12편
+전해질 · 계면 · 장 `se-ml` · 논문 17편 · 읽기 카드 13편
 
 > 고속 계산 스크리닝, 기술자 설계, 능동학습과 대리모형.
 
@@ -72,7 +72,7 @@
 4. Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`) — 아지로다이트 구조 기술자를 AIMD로 검증하면서 조성 층위와 배열 층위의 차이를 드러낸다.
 5. Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`) — 능동학습 대리모형의 불확실도 논쟁과 랜덤 팔이 빠진 비교 설계의 한계를 한 번에 보여 준다.
 
-## 이 장의 논문 (16편)
+## 이 장의 논문 (17편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -91,4 +91,5 @@
 | `liu2026_ab_site_substitution_high_entropy_perovskite_al` | Liu 2026 | Substitutional Effects at A- and B-Sites in High-Entropy ABO₃ Perovskites: Insights from Machine Learning-Accelerated Simulations and Active Learning | LaCoO₃의 A자리와 B자리를 따로 5원 고엔트로피화해 MLIP 라벨과 BNN 능동학습으로 조성-물성 지도를 만들었지만, 상 존재 판정은 없다. |
 | `park2026_mattergen_fluoride_ion_electrolyte` | Park et al. 2026 | Generative Inverse Design of Solid-State Fluoride-Ion Electrolyte Candidates in Data-Sparse Chemical Space | Ehull만 조건으로 건 MatterGen과 다단 선별로 F⁻ 전해질 후보 Ni 불화물 다섯 종을 얻었으나 이온 수송은 확인하지 않았다. |
 | `sun2026_ml_sulfur_additive_lnmo_graphite_bdtt` | Sun et al. 2026 | Screening “Cathode-Stable and Anode-Reactive” Sulfur-Based Additives for LiNi0.5Mn1.5O4\|\|Graphite Pouch Cells via a Machine Learning Approach | ML로 S=O가 HOMO를 낮춘다는 원리를 얻고 DFT로 BDTT를 골라 45 °C 파우치 유지율을 크게 올렸다고 보고하지만, 산화 쪽 검증은 없다. |
+| `thakur2026_ht_fast_li_conductors_first_principles` | Thakur et al. 2026 | Novel fast Li-ion conductors for solid-state electrolytes from first-principles | Li 함유 실험 DB 항목을 구조 규칙, 밴드갭, pinball MD, FPMD 순으로 걸러 아홉 종을 냈지만 대리모형 검증과 저온 점은 약하다. |
 | `tu2026_diffusion_descriptor_ml_li_sse_interface` | Tu et al. 2027 | A diffusion descriptor integrated machine learning approach toward the discovery of solid-state electrolytes for lithium metal batteries | (카드 없음) |
