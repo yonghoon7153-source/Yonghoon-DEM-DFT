@@ -1,0 +1,2 @@
+{"arm": [], "case": "B1v21_on_step_memoryerror_partial_state_with_entry", "class": "TECH_RESOURCE", "expected": "TECH_RESOURCE", "fail": [], "gate": null, "res": ["OBSERVER_EXTRA_CALL_MEMORY_ERROR"], "tool": []}
+{"case": "B2v21_rerun_permission_after_partial_state_with_entry", "rerun": {"allowed": true, "class": "TECH_RESOURCE", "next_attempt": 2}}

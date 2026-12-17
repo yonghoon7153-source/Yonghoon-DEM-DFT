@@ -1,0 +1,21 @@
+{"L": true, "arm": "OK", "case": "control", "fail": [], "judge_b": true, "reasons": [], "verdict": "3B0_R3_PASS"}
+{"L": null, "arm": "TECH_TOOL", "case": "n_viol=-1", "fail": [], "judge_b": false, "reasons": ["LA_B_COUNTER_INVALID"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": false, "arm": "FAIL", "case": "n_viol=1", "fail": ["LA_B_STEP_LIMIT"], "judge_b": false, "reasons": [], "verdict": "3B0_R3_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "n_viol=True", "fail": [], "judge_b": false, "reasons": ["LA_B_COUNTER_INVALID"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": true, "arm": "OK", "case": "ratio=99", "fail": [], "judge_b": true, "reasons": [], "verdict": "3B0_R3_PASS"}
+{"L": null, "arm": "TECH_TOOL", "case": "clear", "fail": [], "judge_b": true, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_COUNT", "CROSSCHECK:positive_rows_consistent:ROW_SUM", "CROSSCHECK:positive_rows_consistent:ROW_TOTAL"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "drop1", "fail": [], "judge_b": true, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_DROPPED_IMPOSSIBLE"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "drop-1", "fail": [], "judge_b": true, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_DROPPED_INVALID"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "pos_step=None", "fail": [], "judge_b": true, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISSING"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "NEG_eps=None", "fail": ["NEG_CONDITION"], "judge_b": true, "reasons": ["R2:bar_theta_eps_out_of_range", "NULL_SOURCE_UNKNOWN:bar_theta_react_total_deg.eps"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "NEG_tail=False", "fail": ["NEG_CONDITION"], "judge_b": true, "reasons": ["R2:per_disk_tail_am_jn_max_invalid_entry"], "verdict": "3B0_R3_TECH_HOLD"}
+{"L": true, "arm": "FAIL", "case": "NEG_eps=1e-12", "fail": ["NEG_CONDITION"], "judge_b": true, "reasons": [], "verdict": "3B0_R3_HOLD"}
+{"L": true, "arm": "FAIL", "case": "load_minus", "fail": ["NONZERO_PINCH:I_pinch_negative"], "judge_b": true, "reasons": [], "verdict": "3B0_R3_HOLD"}
+{"L": null, "arm": "TECH_TOOL", "case": "count_overflow", "fail": [], "judge_b": false, "reasons": ["LA_B_COUNTER_INVALID"], "verdict": "3B0_R3_TECH_HOLD"}
+{"case": "disk_broken", "comparison_fields": [], "verdict": "3B0_R3_TECH_HOLD", "verify": 2}
+{"case": "disk_n_viol=-1", "comparison_fields": [], "verdict": "3B0_R3_TECH_HOLD", "verify": 2}
+{"case": "disk_max_at_phase_step=null", "comparison_fields": [], "verdict": "3B0_R3_TECH_HOLD", "verify": 2}
+{"case": "disk_label_error", "comparison_fields": [], "verdict": "3B0_R3_TECH_HOLD", "verify": 2}
+{"case": "unmodified_tech", "comparison_fields": [], "reasons": ["TECH_ARM"], "verdict": "3B0_R3_TECH_HOLD"}
+{"archive": "NOT_WRITTEN", "bundle_rc": 2, "case": "tech_plus_old_fields", "verify": false, "verify_cli_rc": 2}
+{"case": "exception_inside_make_summary", "exists": false}

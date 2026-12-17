@@ -1,0 +1,5 @@
+{"case": "env_keys", "new_sw": "('3.11.0', '1.26.0', 'synthetic', ('1',))", "old_sw": "('3.10.0', '1.26.0', 'synthetic', ('1',))"}
+{"case": "E1_all_nine_time_limit_then_per_arm_rerun_in_new_env_no_reason", "classes": ["TECH_TOOL"], "expected": "not PASS (env change needs reason + approval, all nine at once)", "plan": false, "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+{"case": "E2_all_nine_tech_arm_then_per_arm_rerun_in_new_env_no_reason", "classes": ["TECH_TOOL"], "expected": "not PASS (TECH-arm rerun = same input, same environment)", "plan": false, "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+{"case": "E3_control_registered_env_change_with_reason", "classes": ["OK"], "expected": "PASS (judged by attempt 2) is allowed only after a TECH suite; here all first runs are TECH", "plan": true, "verdict": "3B0_R3_PASS", "verify_rc": 0}
+{"case": "E4_run_guard_single_arm_attempt2_after_time_limit", "note": "the guard does not compare the current environment with attempt 1's (env_record() is this container)", "problems": ["S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED"]}
