@@ -5,10 +5,10 @@
   "trigger": { "type": "manual" },
   "conditions": { "minStage": 1, "maxStage": 5 },
   "repeat": { "mode": "once" },
-  "stage": { "mode": "scene", "scenes": ["evt_dummy_template_0.webp"], "fx": "none", "zoom": 1.2, "dim": 0.35 },
+  "stage": { "mode": "overlay", "fx": "none", "dim": 0.35 },
   "lines": [
     { "speaker": "narration", "text": "(더미 서술 줄)", "typing": "none" },
-    { "speaker": "yongsuni", "emotion": "idle", "text": "(더미 대사 줄 — {name})", "typing": "normal", "scene": 0 },
+    { "speaker": "yongsuni", "emotion": "idle", "text": "(더미 대사 줄 — {name})", "typing": "normal" },
     { "type": "choice", "prompt": "(더미 선택지)", "options": [
       { "label": "(선택 A)", "affinity": 0, "goto": "after_a" },
       { "label": "(선택 B)", "affinity": 0, "goto": "after_b" }

@@ -1,0 +1,16 @@
+import type { OUTFITS } from "../../lib/mascotKeys.ts";
+import type atlas from "./atlas.json";
+import type presets from "./presets.json";
+
+export type Parameters = Record<keyof typeof presets.ranges, number>;
+type Dynamics = Record<"mid" | "tip" | "lock" | "fringe" | "pin" | "wind", number>;
+
+export class Physics {
+  update(p: Parameters, time: number, dt: number): Dynamics;
+}
+export function wardrobeMix(time: number, before: number[], target: number, start: number): number[];
+export function engine(canvas: HTMLCanvasElement, sheet: HTMLImageElement, data: typeof atlas, outfits: typeof OUTFITS): {
+  mode: "WebGL 2" | "Canvas 2D";
+  render(p: Parameters, d: Dynamics, weights: number[]): void;
+  dispose(): void;
+};

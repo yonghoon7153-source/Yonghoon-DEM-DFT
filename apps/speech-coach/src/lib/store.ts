@@ -1,5 +1,6 @@
 // 기기 저장 (localStorage) — 서버로 보내지 않는다. 지우기 = 기록 화면 · 설정.
 
+import { LIVE_SIZES, toOutfit, type Outfit } from "./mascotKeys.ts";
 import type { SessionRecord } from "./types.ts";
 import { initialHabit, type HabitState } from "./habit.ts";
 
@@ -18,7 +19,8 @@ export interface Settings {
   clearedContext?: Partial<Record<"researchTopic" | "talkDate", boolean>>;
   reduceMotion: "system" | "on" | "off";
   fastTyping: boolean;
-  mascotSize: "s" | "m" | "l";
+  mascotSize: keyof typeof LIVE_SIZES;
+  mascotOutfit: Outfit;
   mascotHidden: boolean;
   researchTopic: string; // 맥락 슬롯 {topic} — 비우면 그 대사는 안 나온다
   talkDate: string; // YYYY-MM-DD · {dday}
@@ -44,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   reduceMotion: "system",
   fastTyping: false,
   mascotSize: "m",
+  mascotOutfit: "labcoat",
   mascotHidden: false,
   researchTopic: "전고체 건식 양극 DEM·DFT", // 설정에서 바꾸거나 비울 수 있다
   talkDate: "2026-12-29", // {dday} 기준 발표일
@@ -79,6 +82,8 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
   for (const k of ["researchTopic", "talkDate"] as const) {
     if (typeof m[k] !== "string" || !m[k].trim()) m[k] = m.clearedContext?.[k] ? "" : DEFAULT_SETTINGS[k];
   }
+  m.mascotOutfit = toOutfit(m.mascotOutfit);
+  if (!Object.hasOwn(LIVE_SIZES, m.mascotSize)) m.mascotSize = DEFAULT_SETTINGS.mascotSize;
   return m;
 }
 

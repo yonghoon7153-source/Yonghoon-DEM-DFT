@@ -136,7 +136,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </header>
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
+          <Mascot outfit={s.mascotOutfit} emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={fresh ? v.audioMs : null} />}
           </div>

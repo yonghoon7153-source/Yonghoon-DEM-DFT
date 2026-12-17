@@ -486,6 +486,9 @@ input[type="range"] {
   padding: 10px 14px;
   margin: 0;
   max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   line-height: 1.5;
   box-shadow: 0 6px 18px rgb(3 8 26 / 0.28);
   animation: bubble-in 220ms ease-out;
@@ -567,102 +570,49 @@ input[type="range"] {
 /* 마스코트 */
 .mascot {
   position: relative;
+  aspect-ratio: 1;
   flex: none;
   transition: opacity 200ms;
 }
 .mascot.dim {
   opacity: 0.35;
 }
-.mascot-body {
-  width: 100%;
-  height: 100%;
-  transition: transform 120ms linear;
-  animation: breathe 3.6s ease-in-out infinite, sway 6.2s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-.mascot-pop {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  animation: pop 220ms ease-out;
-}
-.mascot-layer {
+.mascot-rig, .mascot-poster, .mascot > svg {
   position: absolute;
   inset: 0;
 }
-.mascot-layer img,
-.mascot-layer svg {
+.mascot-poster img, .mascot > svg, .mascot-rig canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   user-select: none;
-  filter: drop-shadow(0 10px 18px rgb(3 8 26 / 0.35));
 }
-.fade-in {
-  animation: fade-in 200ms ease-out;
+.outfit-preview {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
 }
-.fade-out {
-  animation: fade-out 200ms ease-in forwards;
+.outfit-controls {
+  min-width: 0;
+  flex: 1;
 }
-.mascot.talking .mascot-pop {
-  animation: talk 260ms ease-in-out infinite alternate;
+@media (max-width: 520px) {
+  .stage-cast .mascot { max-width: 35vw; }
+  .outfit-preview .mascot { max-width: 28vw; }
 }
-.mascot.reduced .mascot-body,
-.mascot.reduced .mascot-pop,
+.reduce-motion .mascot,
 .reduce-motion .bubble,
 .reduce-motion .bubble.typing span {
   animation: none !important;
-}
-@keyframes breathe {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 calc(-2px * var(--int, 1));
-  }
-}
-@keyframes sway {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  50% {
-    rotate: calc(0.8deg * var(--int, 1));
-  }
-}
-@keyframes pop {
-  0% {
-    scale: 0.94;
-  }
-  60% {
-    scale: 1.04;
-  }
-  100% {
-    scale: 1;
-  }
-}
-@keyframes talk {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -2px;
-  }
+  transition: none !important;
 }
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .mascot-body,
-  .mascot-pop,
+  .mascot,
   .bubble,
   .fx,
   .btn,
@@ -822,9 +772,6 @@ input[type="range"] {
   border: 2px solid rgb(220 235 245 / 0.35);
   box-shadow: var(--sh-pop);
   overflow: hidden;
-}
-.live-mascot.hidden {
-  display: none;
 }
 .live-mascot .nudge {
   max-width: 220px;
@@ -1073,7 +1020,19 @@ summary {
 }
 
 /* 이벤트 */
+.event:not([open]) { display: none; }
+.event.reduced { animation: none; }
+.app:has(.event[open]) main .mascot-rig { display: none; }
 .event {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -1099,8 +1058,14 @@ summary {
 .event-cutout {
   position: absolute;
   left: 50%;
-  top: 18%;
+  top: 16%;
   translate: -50% 0;
+}
+.event-cutout .mascot { max-width: min(64vw, 46vh); }
+@media (max-height: 440px) {
+  .event-cutout { top: 4%; }
+  .event-cutout .mascot { max-width: 39vh; }
+  .event-box { max-height: 52vh; overflow-y: auto; }
 }
 .event-skip {
   position: absolute;
@@ -1131,12 +1096,22 @@ summary {
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
 }
+.event-next {
+  display: block;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
 .event-speaker {
+  display: block;
   font-weight: 800;
   color: var(--point);
   margin: 0;
 }
 .event-text {
+  display: block;
+  margin-block: var(--sp-1);
   font-size: 1.06rem;
 }
 .event-narr {

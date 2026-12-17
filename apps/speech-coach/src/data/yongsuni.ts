@@ -148,8 +148,8 @@ export const OPEN_EMOTIONS: Record<number, Emotion[]> = {
   1: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised"],
   2: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried"],
   3: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer"],
-  4: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy"],
-  5: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy"],
+  4: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy", "affectionate"],
+  5: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy", "affectionate", "shy", "sulky"],
 };
 
 export const EMOTION_FALLBACK: Partial<Record<Emotion, Emotion[]>> = {
@@ -158,6 +158,9 @@ export const EMOTION_FALLBACK: Partial<Record<Emotion, Emotion[]>> = {
   encourage: ["nod"],
   sleepy: ["idle"],
   worried: ["thinking"],
+  affectionate: ["encourage", "praise", "nod"],
+  shy: ["affectionate", "praise", "nod"],
+  sulky: ["thinking"],
 };
 
 /** 금지 낱말 — 조작적 · 죄책감 문장 (설계서 §7) */

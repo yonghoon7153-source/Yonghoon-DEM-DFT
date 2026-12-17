@@ -91,7 +91,7 @@ export default function Home({ app }: { app: AppApi }) {
           </div>
         </div>
         <div className="stage-cast">
-          <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={176} reduced={reduced} />
+          <Mascot outfit={s.mascotOutfit} emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={176} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} />}
             {utt && s.voiceOn && !v.speaking && (

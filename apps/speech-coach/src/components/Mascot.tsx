@@ -1,111 +1,116 @@
-// 용순이 무배경 컷아웃 오버레이 — 숨쉬기 · 흔들림 · 깜빡임 · 표정 크로스페이드 · 팝 · 말하기 · 목소리 반응.
-// 규칙 = docs/06_mascot_overlay.md. 그림은 public/mascot/<표정>.png (뮤즈가 준다) · 없으면 SVG 자리표시.
-
-import { assetKeys } from "../lib/mascotKeys.ts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { posterPaths, type Outfit } from "../lib/mascotKeys.ts";
 import type { Emotion } from "../lib/types.ts";
-
-const POP: Emotion[] = ["praise", "cheer", "surprised", "question"];
-const missing = new Set<string>();
-const present = new Set<string>();
-
-function probe(src: string): Promise<boolean> {
-  if (missing.has(src)) return Promise.resolve(false);
-  if (present.has(src)) return Promise.resolve(true);
-  return new Promise((res) => {
-    const img = new Image();
-    img.onload = () => (present.add(src), res(true));
-    img.onerror = () => (missing.add(src), res(false));
-    img.src = src;
-  });
-}
 
 export interface MascotProps {
   emotion: Emotion;
+  outfit: Outfit;
   talking?: boolean;
-  level?: number; // 0–1 목소리 크기 (듣는 중 끄덕임)
-  size?: number; // px
+  /** 코치 재생 음량. 발표자의 마이크는 listenLevel에만 전달한다. */
+  level?: number;
+  listenLevel?: number;
+  size?: number;
   reduced?: boolean;
-  dim?: boolean; // 겹칠 때 0.35
-  intensity?: number; // 라이브 0.5
+  dim?: boolean;
+  intensity?: number;
 }
 
-export default function Mascot({ emotion, talking, level = 0, size = 132, reduced, dim, intensity = 1 }: MascotProps) {
-  const [shown, setShown] = useState<{ e: Emotion; png: boolean; file?: string }>({ e: emotion, png: false });
-  const [prev, setPrev] = useState<{ e: Emotion; png: boolean; file?: string } | null>(null);
-  const [blink, setBlink] = useState(false);
-  const [hasBlink, setHasBlink] = useState(false);
-  const [pop, setPop] = useState(0);
-  const lv = useRef(0);
-  const [nod, setNod] = useState(0);
+function Poster({ outfit, emotion, freeze }: Pick<MascotProps, "outfit" | "emotion"> & {
+  freeze: { current: HTMLDivElement | null };
+}) {
+  const slot = useRef<HTMLSpanElement>(null);
+  const [missing, setMissing] = useState(false);
+  useLayoutEffect(() => {
+    // 움직임을 끄는 순간 마지막 프레임을 멈춰 둔다. 새 컷을 받는 중에도 얼굴이 사라지지 않는다.
+    const canvas = freeze.current?.querySelector("canvas");
+    if (!canvas || !slot.current) return;
+    const still = new Image();
+    still.alt = "";
+    still.src = canvas.toDataURL();
+    slot.current.replaceChildren(still);
+  }, [freeze]);
+  useEffect(() => {
+    let stale = false;
+    // 화면을 먼저 비우지 않는다. 다 읽은 새 그림만 한 번에 교체하고, 늦은 이전 응답은 버린다.
+    void (async () => {
+      for (const path of posterPaths(outfit, emotion)) {
+        if (stale) return;
+        const img = new Image();
+        img.alt = "";
+        img.draggable = false;
+        img.src = path;
+        try {
+          await img.decode();
+        } catch {
+          continue;
+        }
+        if (!stale) {
+          slot.current?.replaceChildren(img);
+          setMissing(false);
+        }
+        return;
+      }
+      if (!stale) {
+        slot.current?.replaceChildren();
+        setMissing(true);
+      }
+    })();
+    return () => { stale = true; };
+  }, [outfit, emotion]);
+  return <>
+    <span ref={slot} className="mascot-poster" aria-hidden="true" />
+    {missing && <Placeholder emotion={emotion} />}
+  </>;
+}
+
+export default function Mascot({
+  emotion, outfit, talking = false, level = 0, listenLevel = 0, size = 132, reduced, dim, intensity = 1,
+}: MascotProps) {
+  const host = useRef<HTMLDivElement>(null);
+  const state = useRef({ emotion, outfit, talking, level, listenLevel, intensity });
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    state.current = { emotion, outfit, talking, level, listenLevel, intensity };
+  }, [emotion, outfit, talking, level, listenLevel, intensity]);
 
   useEffect(() => {
-    let live = true;
-    // 그림 후보를 차례로 (v4 키 → 외부 별칭 → idle) · 다 없으면 SVG 자리표시
-    (async () => {
-      for (const k of assetKeys(emotion)) if (await probe(`mascot/${k}.png`)) return k;
-      return null;
-    })().then((file) => {
-      if (!live) return;
-      const ok = file !== null;
-      setPrev(shown);
-      setShown({ e: emotion, png: ok, file: file ?? undefined });
-      if (POP.includes(emotion) && !reduced) setPop((p) => p + 1);
-      setTimeout(() => live && setPrev(null), 200);
+    const slot = host.current;
+    if (reduced || !slot) {
+      setReady(false);
+      return;
+    }
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const abort = () => controller.abort();
+    const start = () => {
+      if (signal.aborted) return;
+      void import("../mascot/animate.ts")
+        .then(({ mount }) => signal.aborted ? undefined : mount(slot, () => state.current, signal, setReady))
+        .catch(() => { if (!signal.aborted) setReady(false); });
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      start();
+      return abort;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        start();
+      }
     });
-    probe(`mascot/${emotion}_blink.png`).then((ok) => live && setHasBlink(ok));
+    observer.observe(slot);
     return () => {
-      live = false;
+      observer.disconnect();
+      abort();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [emotion]);
-
-  useEffect(() => {
-    if (reduced) return;
-    let t: number;
-    const loop = () => {
-      t = window.setTimeout(() => {
-        setBlink(true);
-        setTimeout(() => setBlink(false), 110);
-        loop();
-      }, 2500 + Math.random() * 3500);
-    };
-    loop();
-    return () => clearTimeout(t);
   }, [reduced]);
 
-  useEffect(() => {
-    lv.current = lv.current * 0.8 + level * 0.2;
-    if (!reduced) setNod(Math.round(lv.current * 4 * intensity * 10) / 10);
-  }, [level, reduced, intensity]);
-
-  const layer = (s: { e: Emotion; png: boolean; file?: string }, fading: boolean) => (
-    <div className={`mascot-layer${fading ? " fade-out" : " fade-in"}`} key={`${s.e}-${fading}`}>
-      {s.png ? (
-        <img
-          src={blink && hasBlink && !fading ? `mascot/${s.e}_blink.png` : `mascot/${s.file ?? s.e}.png`}
-          alt=""
-          draggable={false}
-        />
-      ) : (
-        <Placeholder emotion={s.e} blink={blink && !fading} talking={!!talking} />
-      )}
-    </div>
-  );
-
   return (
-    <div
-      className={`mascot${reduced ? " reduced" : ""}${talking && !reduced ? " talking" : ""}${dim ? " dim" : ""}`}
-      style={{ width: size, height: size, ["--int" as string]: String(intensity) }}
-      role="img"
-      aria-label={`용순이 표정: ${LABEL[emotion]}`}
-    >
-      <div className="mascot-body" style={{ transform: `translateY(${nod}px)` }}>
-        <div className="mascot-pop" key={pop}>
-          {prev && layer(prev, true)}
-          {layer(shown, false)}
-        </div>
-      </div>
+    <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size }}
+      role="img" aria-label={"용순이, " + LABEL[emotion]}>
+      {(reduced || !ready) && <Poster outfit={outfit} emotion={emotion} freeze={host} />}
+      <div className="mascot-rig" ref={host} aria-hidden="true" />
     </div>
   );
 }
@@ -128,19 +133,20 @@ export const LABEL: Record<Emotion, string> = {
   sulky: "장난스러운 표정",
 };
 
-/** 그림이 오기 전 자리표시 — 흰 가운 · 포니테일 · 표정만 바뀐다 (그라데이션·하이라이트로 일러스트처럼 · PNG 가 오면 그게 주인공) */
-function Placeholder({ emotion, blink, talking }: { emotion: Emotion; blink: boolean; talking: boolean }) {
+/** 정적 파일도 불러오지 못했을 때만 쓰는 내장 대체 그림 */
+function Placeholder({ emotion }: { emotion: Emotion }) {
+  const id = useId();
   const INK = "#2a2340";
   const happy = emotion === "praise" || emotion === "cheer" || emotion === "encourage";
   const eyes = (() => {
-    if (blink || emotion === "sleepy") return <path d="M42 63 q7 5 14 0 M64 63 q7 5 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
+    if (emotion === "sleepy") return <path d="M42 63 q7 5 14 0 M64 63 q7 5 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
     if (happy) return <path d="M42 65 q7 -8 14 0 M64 65 q7 -8 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
     const ry = emotion === "surprised" ? 7 : 6;
     return (
       <g>
         {[49, 71].map((cx) => (
           <g key={cx}>
-            <ellipse cx={cx} cy="63" rx="5" ry={ry} fill="url(#ys-iris)" />
+            <ellipse cx={cx} cy="63" rx="5" ry={ry} fill={"url(#" + id + "-iris)"} />
             <circle cx={cx - 1.6} cy={63 - ry / 2.4} r="1.8" fill="#fff" />
             <circle cx={cx + 1.8} cy={63 + ry / 3} r="0.9" fill="#fff" opacity="0.8" />
           </g>
@@ -149,7 +155,6 @@ function Placeholder({ emotion, blink, talking }: { emotion: Emotion; blink: boo
     );
   })();
   const mouth = (() => {
-    if (talking) return <ellipse cx="60" cy="80" rx="4.2" ry="3.6" fill="#b4234f" />;
     switch (emotion) {
       case "praise":
       case "cheer":
@@ -179,36 +184,36 @@ function Placeholder({ emotion, blink, talking }: { emotion: Emotion; blink: boo
   return (
     <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
       <defs>
-        <linearGradient id="ys-hair" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5b4030" />
-          <stop offset="1" stopColor="#36241a" />
+        <linearGradient id={id + "-hair"} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#363446" />
+          <stop offset="1" stopColor="#1f1c2c" />
         </linearGradient>
-        <linearGradient id="ys-coat" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id + "-coat"} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="1" stopColor="#dcebf5" />
         </linearGradient>
-        <radialGradient id="ys-skin" cx="0.45" cy="0.4" r="0.7">
+        <radialGradient id={id + "-skin"} cx="0.45" cy="0.4" r="0.7">
           <stop offset="0" stopColor="#fff1e6" />
           <stop offset="1" stopColor="#f6d5c0" />
         </radialGradient>
-        <linearGradient id="ys-iris" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2f4a8a" />
-          <stop offset="1" stopColor="#1a2550" />
+        <linearGradient id={id + "-iris"} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a56537" />
+          <stop offset="1" stopColor="#301c20" />
         </linearGradient>
       </defs>
       {/* 포니테일 */}
-      <path d="M84 30 q26 6 22 40 q-2 14 -10 22 q2 -22 -8 -34 q-6 -10 -4 -28 z" fill="url(#ys-hair)" />
+      <path d="M84 30 q26 6 22 40 q-2 14 -10 22 q2 -22 -8 -34 q-6 -10 -4 -28 z" fill={"url(#" + id + "-hair)"} />
       {/* 가운 */}
-      <path d="M18 120 q2 -24 42 -27 q40 3 42 27 z" fill="url(#ys-coat)" stroke="#b9cde0" strokeWidth="1" />
+      <path d="M18 120 q2 -24 42 -27 q40 3 42 27 z" fill={"url(#" + id + "-coat)"} stroke="#b9cde0" strokeWidth="1" />
       <path d="M48 94 l12 16 l12 -16" fill="#2f4a8a" />
       <path d="M48 94 l-7 26 M72 94 l7 26" stroke="#b9cde0" strokeWidth="1.4" />
       <rect x="76" y="104" width="12" height="9" rx="2" fill="#ff7aa2" opacity="0.9" />
       {/* 목 · 얼굴 */}
       <rect x="54" y="84" width="12" height="10" rx="4" fill="#f0c7ae" />
-      <ellipse cx="60" cy="62" rx="29" ry="28" fill="url(#ys-skin)" />
+      <ellipse cx="60" cy="62" rx="29" ry="28" fill={"url(#" + id + "-skin)"} />
       {/* 앞머리 */}
-      <path d="M30 62 q-2 -36 30 -37 q32 1 30 37 q-4 -12 -12 -17 q-2 6 -10 9 q2 -6 0 -11 q-8 10 -22 12 q6 -5 6 -11 q-10 6 -16 18 z" fill="url(#ys-hair)" />
-      <path d="M44 32 q10 -6 22 -3" stroke="#8a6a55" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.6" />
+      <path d="M30 62 q-2 -36 30 -37 q32 1 30 37 q-4 -12 -12 -17 q-2 6 -10 9 q2 -6 0 -11 q-8 10 -22 12 q6 -5 6 -11 q-10 6 -16 18 z" fill={"url(#" + id + "-hair)"} />
+      <path d="M44 32 q10 -6 22 -3" stroke="#6a607c" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.6" />
       {brows}
       {eyes}
       <g fill="#ff9fb8" opacity={happy ? 0.75 : 0.4}>

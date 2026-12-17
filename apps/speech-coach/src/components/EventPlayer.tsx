@@ -1,7 +1,7 @@
 // 이벤트 재생 — 배경 모드(장면 그림) / 무배경 모드(컷아웃 + 어둡게 + 효과). 규칙 = docs/05_event_system.md §3·§5.
 // 장면 그림이 없으면: 장면 → 컷아웃+어둡게 → SVG 자리표시+그라데이션 (조용히 멈추지 않는다).
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
 import { clampChoiceAffinity } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
@@ -41,8 +41,19 @@ export default function EventPlayer({
   const labels = useMemo(() => Object.fromEntries(ev.lines.map((l, k) => [l.label, k]).filter(([l]) => l)), [ev]);
   const line = ev.lines[i];
   const scenes = ev.stage?.scenes ?? [];
-  const lastSay = [...ev.lines.slice(0, i + 1)].reverse().find((l) => (l as EventLineSay).speaker) as EventLineSay | undefined;
+  const lastSay = [...ev.lines.slice(0, i + 1)].reverse().find((l): l is EventLineSay => l.type !== "choice");
+  const dialog = useRef<HTMLDialogElement>(null);
   const sceneFile = ev.stage?.mode === "scene" && scenes.length ? scenes[Math.min(lastSay?.scene ?? 0, scenes.length - 1)] : null;
+
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  useLayoutEffect(() => {
+    // 선택지 직전에는 묶음에만 초점을 둔다. 연속 Enter로 동의가 선택되지 않는다.
+    dialog.current?.querySelector<HTMLElement>(".event-box")?.focus({ preventScroll: true });
+  }, [i]);
 
   useEffect(() => {
     for (const f of scenes) {
@@ -56,8 +67,8 @@ export default function EventPlayer({
   const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, name));
   const v = useVoiceLine(settings);
   useEffect(() => {
-    if (!line || (line as any).type === "choice") return;
-    const say = line as EventLineSay;
+    if (!line || line.type === "choice") return setTyping(false);
+    const say = line;
     if (say.speaker === "yongsuni") void v.play(fill(say.voice ?? say.text), toEmotion(say.emotion), stage);
     const ms = typingMs(say.text, say.typing ?? "normal");
     if (!ms || reduced) return setTyping(false);
@@ -77,7 +88,7 @@ export default function EventPlayer({
   const hasScene = sceneFile && sceneOk[sceneFile];
 
   return (
-    <div className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}`} role="dialog" aria-label={ev.title}>
+    <dialog ref={dialog} onCancel={e => { e.preventDefault(); finish(true); }} className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}`} aria-label={ev.title}>
       {hasScene ? (
         <img className="event-bg" src={`scenes/${sceneFile}`} alt="" style={{ transform: reduced ? undefined : `scale(${Math.min(ev.stage?.zoom ?? 1.05, 1.1)})` }} />
       ) : (
@@ -85,48 +96,45 @@ export default function EventPlayer({
       )}
       {!hasScene && (
         <div className="event-cutout">
-          <Mascot emotion={toEmotion(lastSay?.emotion)} size={220} talking={typing || v.speaking} level={v.level} reduced={reduced} />
+          <Mascot outfit={settings.mascotOutfit} emotion={toEmotion(lastSay?.emotion)} size={220}
+            talking={v.speaking || (typing && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
         </div>
       )}
       {ev.stage?.fx && ev.stage.fx !== "none" && !reduced && <div className={`fx fx-${ev.stage.fx}`} aria-hidden="true" />}
       <button className="event-skip" onClick={() => finish(true)}>
         {replay ? "닫기" : "건너뛰기"}
       </button>
-      <div className="event-box" onClick={() => line && (line as any).type !== "choice" && (typing ? setTyping(false) : go((line as EventLineSay).goto))}>
-        {line && (line as any).type === "choice" ? (
-          <div className="choices">
-            {(line as any).prompt && <p className="event-prompt">{fill((line as any).prompt)}</p>}
-            {(line as any).options.map((o: any, k: number) => (
-              <button
-                key={k}
-                className="btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setAff((a) => a + clampChoiceAffinity(o.affinity));
-                  if (o.setFlag) setFlags((f) => [...f, o.setFlag]);
-                  go(o.goto);
-                }}
-              >
-                {fill(o.label)}
-              </button>
-            ))}
-          </div>
-        ) : line ? (
-          <>
-            {(line as EventLineSay).speaker === "yongsuni" && <p className="event-speaker">용순이</p>}
-            {typing ? (
-              <p className="bubble typing" aria-label="입력 중">
-                <span />
-                <span />
-                <span />
-              </p>
-            ) : (
-              <p className={(line as EventLineSay).speaker === "narration" ? "event-narr" : "event-text"}>{fill((line as EventLineSay).text)}</p>
-            )}
-            <p className="event-hint">탭해서 넘기기</p>
-          </>
-        ) : null}
-      </div>
-    </div>
+      {line?.type === "choice" ? (
+        <div className="event-box choices" role="group" tabIndex={-1} aria-label={line.prompt ? fill(line.prompt) : "답 고르기"}>
+          {line.prompt && <p className="event-prompt">{fill(line.prompt)}</p>}
+          {line.options.map((o, k) => (
+            <button
+              key={k}
+              className="btn"
+              onClick={() => {
+                setAff((a) => a + clampChoiceAffinity(o.affinity));
+                if (o.setFlag) setFlags((f) => [...f, o.setFlag!]);
+                go(o.goto);
+              }}
+            >
+              {fill(o.label)}
+            </button>
+          ))}
+        </div>
+      ) : line ? (
+        <button type="button" className="event-box event-next" aria-live="polite"
+          onClick={() => typing ? setTyping(false) : go(line.goto)}>
+          {line.speaker === "yongsuni" && <span className="event-speaker">용순이</span>}
+          {typing ? (
+            <span className="bubble typing" aria-label="입력 중">
+              <span /><span /><span />
+            </span>
+          ) : (
+            <span className={line.speaker === "narration" ? "event-narr" : "event-text"}>{fill(line.text)}</span>
+          )}
+          <span className="event-hint">{typing ? "문장 보기" : "다음"}</span>
+        </button>
+      ) : null}
+    </dialog>
   );
 }

@@ -3,6 +3,7 @@ import { openingCue, speechOptions, type Opening } from "../lib/relationship.ts"
 
 import { useEffect, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
+import { LIVE_SIZES } from "../lib/mascotKeys.ts";
 import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
@@ -307,7 +308,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
             <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 계면, 산화, 4.25 V" />
           </label>
           <div className="opening-cue">
-            {!s.mascotHidden && <Mascot emotion={cue.emotion} size={80} reduced={reduced} />}
+            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} size={80} reduced={reduced} />}
             <p aria-live="polite">{cue.text}</p>
           </div>
           <div className="seg" role="group" aria-label="첫 문장 방식">
@@ -415,10 +416,15 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         </section>
       )}
 
-      <div className={`live-mascot${question ? " dim" : ""}${s.mascotHidden ? " hidden" : ""}`}>
-        {nudge && !question && <p className="bubble nudge">{nudge.bubbles.join(" ")}</p>}
-        <Mascot emotion={question ? persona.emotion : nudge?.emotion ?? emotion} level={snap?.level ?? 0} size={96} reduced={reduced} intensity={0.5} dim={!!question} />
-      </div>
+      {!paused && (!s.mascotHidden || (nudge && !question)) && (
+        <div className="live-mascot">
+          {nudge && !question && <p className="bubble nudge">{nudge.bubbles.join(" ")}</p>}
+          {!s.mascotHidden && (
+            <Mascot outfit={s.mascotOutfit} emotion={question ? persona.emotion : nudge?.emotion ?? emotion}
+              listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
+          )}
+        </div>
+      )}
 
       {paused && (
         <div className="pause-veil">

@@ -1,9 +1,15 @@
+import { useState } from "react";
+import Mascot, { LABEL } from "../components/Mascot.tsx";
+import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
+import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
 import { exportJson, wipe, type Settings as S } from "../lib/store.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, type SpeechMode } from "../lib/relationship.ts";
 
 export default function Settings({ app }: { app: AppApi }) {
   const { data, update, go } = app;
+  // 미리보기만 바꾼다. 저장하거나 연습 중 감정을 덮어쓰지 않는다.
+  const [preview, setPreview] = useState<Emotion>("idle");
   const s = data.settings;
   const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => {
     const settings = { ...d.settings, [k]: v };
@@ -130,7 +136,32 @@ export default function Settings({ app }: { app: AppApi }) {
         {speechMode(data) === "casual" && sw("allowVocative", "5단계부터 이름에 ‘아·야’ 붙이기")}
         {data.openingMemory && <button className="btn" onClick={() => update((d) => ({ ...d, openingMemory: undefined }))}>지난 도입 방식 잊기</button>}
         {sw("fastTyping", "말풍선 빠르게")}
+        <div className="outfit-preview">
+          <Mascot outfit={s.mascotOutfit} emotion={preview} size={144} reduced={app.reduced} />
+          <div className="outfit-controls">
+            <label className="field">
+              <span>용순이 옷</span>
+              <select value={s.mascotOutfit} onChange={e => set("mascotOutfit", toOutfit(e.target.value))}>
+                {OUTFITS.map(k => <option key={k} value={k}>{OUTFIT_LABELS[k]}</option>)}
+              </select>
+            </label>
+            <label className="field">
+              <span>표정 미리보기</span>
+              <select value={preview} onChange={e => setPreview(e.target.value as Emotion)}>
+                {EMOTIONS.map(k => <option key={k} value={k}>{LABEL[k]}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
         {sw("mascotHidden", "연습 중 용순이 숨기기")}
+        {!s.mascotHidden && (
+          <div className="seg" role="group" aria-label="연습 중 용순이 크기">
+            {([["s", "작게"], ["m", "보통"], ["l", "크게"]] as const).map(([k, label]) => (
+              <button key={k} className={s.mascotSize === k ? "on" : ""} aria-pressed={s.mascotSize === k}
+                onClick={() => set("mascotSize", k)}>{label}</button>
+            ))}
+          </div>
+        )}
         <div className="seg">
           {(
             [

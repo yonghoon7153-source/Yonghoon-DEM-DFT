@@ -31,7 +31,7 @@ export const DEFAULT_VOICE_NAME = "하은";
 export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
 export const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
-// ── 감정 키 · 단계 → 파라미터 (docs/04 · 06 의 12 표정과 같은 이름) ──
+// ── 감정 키 · 단계 → 파라미터 (docs/06의 내부 신호 15종) ──
 const EMO = {
   idle: ["normal", 1.0],
   listening: ["normal", 0.9],
@@ -45,6 +45,9 @@ const EMO = {
   professor: ["tonedown", 1.0],
   encourage: ["happy", 0.7],
   sleepy: ["whisper", 0.8],
+  shy: ["tonedown", 0.65],
+  affectionate: ["happy", 0.55],
+  sulky: ["normal", 0.75],
 };
 /** 단계가 오를수록 감정 폭이 조금 커지고 말이 조금 빨라진다 (1단계 = 조심스러운 존댓말) */
 export const INTENSITY_MAX = 1.5; // 귀여운 목소리 과장 방지

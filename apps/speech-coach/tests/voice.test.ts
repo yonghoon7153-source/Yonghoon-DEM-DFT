@@ -90,3 +90,13 @@ test("줄 감정 [[tone p x]]: 세기 상한 1.5 · 구간 톤은 줄 세기를 
   assert.throws(() => parseMarkup("[[tone excited 1]]안녕[[/]]"));
   assert.notEqual(cacheKey(buildRequest(voice, "[[tone happy 1]]a[[/]]", "idle", 1)), cacheKey(buildRequest(voice, "[[tone happy 1.1]]a[[/]]", "idle", 1)));
 });
+
+test("수줍음·다정함·삐짐은 부드럽게, 지원 감정이 없으면 normal", () => {
+  for (const [emotion, expected] of [["shy","tonedown"], ["affectionate","happy"], ["sulky","normal"]]) {
+    const req = buildRequest(voice, "지금처럼 할게요.", emotion, 5);
+    assert.equal(req.body.prompt.emotion_preset, expected);
+    assert.ok(req.body.prompt.emotion_intensity < 1);
+    const basic = buildRequest({ ...voice, emotions:["normal"] }, "처음부터요.", emotion, 5);
+    assert.equal(basic.body.prompt.emotion_preset, "normal");
+  }
+});

@@ -6,10 +6,10 @@
   "conditions": { "minStage": 4 },
   "repeat": { "mode": "once" },
   "priority": 95,
-  "stage": { "mode": "scene", "scenes": ["evt_banmal_moment_0.webp", "evt_banmal_moment_1.webp"], "fx": "nightglow", "dim": 0.35 },
+  "stage": { "mode": "overlay", "fx": "nightglow", "dim": 0.35 },
   "lines": [
-    { "speaker": "yongsuni", "emotion": "affectionate", "text": "여기까지 같이 연습하니까, 저도 조금 편해졌어요.", "scene": 0 },
-    { "speaker": "yongsuni", "emotion": "shy", "text": "저… 이제 말 좀 편하게 해도 될까요?", "typing": "slow", "scene": 1 },
+    { "speaker": "yongsuni", "emotion": "affectionate", "text": "여기까지 같이 연습하니까, 저도 조금 편해졌어요." },
+    { "speaker": "yongsuni", "emotion": "shy", "text": "저… 이제 말 좀 편하게 해도 될까요?", "typing": "slow" },
     { "type": "choice", "prompt": "말투는 설정에서 언제든 바꿀 수 있어요.", "options": [
       { "label": "편하게 해도 돼", "setFlag": "banmal_ok", "goto": "ok" },
       { "label": "지금처럼 존댓말로", "setFlag": "banmal_later", "goto": "later" }
