@@ -2747,3 +2747,68 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
     finally:
         db.stage_release_rankings = orig_stage_fn
     assert not (tmp_path / "l_r21_p101" / "current_release.json").exists()
+
+
+def test_real_world_nxt_single_bar_delayed_rebase_and_opposing_split_heal(tmp_path, monkeypatch):
+    """2026-12-17 실운영 장애 회귀:
+    1) 002710형: NXT 애프터마켓으로 직전 최신 1일(old_max_d)만 +14.3% 정산 변동하고 과거봉 전부 무변동 -> 리베이스 오탐 없이 정상 증분 갱신.
+    2) 038060형: 어제 거래재개일(599->4695)이 이미 DB에 기록된 뒤 오늘 과거봉(<=12-15)이 6.035x 뒤늦게 조정 -> 12-15 경계까지 검증해 정상 리베이스.
+    3) 021045형: 과거 DB에 2024년 1:2 분할 미조정 단절(7580->3785)이 있던 종목이 2026년 2:1 병합(2.0x)으로 단절 해소(7580->7570) -> 정상 리베이스.
+    4) 보안 불변식: 기존 DB에 단절이 없는 평탄한 종목의 중간 미조정(부분 리베이스)은 여전히 100% 차단!"""
+    from datetime import date, timedelta
+    from krx_desk import collector, db
+
+    tdb = tmp_path / "nxt_rebase.db"
+    db.init_db(tdb)
+    today_d = date.today()
+    yest_d = today_d - timedelta(days=1)
+    # Build 260 consecutive calendar days ending yesterday (old_max_d = yest_d)
+    hist_dates = [(yest_d - timedelta(days=259 - i)).isoformat() for i in range(260)]
+    today_s = today_d.isoformat()
+
+    # 1) 002710: All 260 bars at 10,000, yesterday stored as 10,280; live fchart updates ONLY yesterday to 11,750 (+14.3%) + adds today 10,780
+    rows_nxt = [("002710", d, 10000, 10100, 9900, 10280 if d == hist_dates[-1] else 10000, 100000) for d in hist_dates]
+    # 2) 038060: 259 bars at 599, yesterday resumption day already 4695 (+683% jump in DB!)
+    rows_del = [("038060", d, 599, 599, 599, 4695 if d == hist_dates[-1] else 599, 100000) for d in hist_dates]
+    # 3) 021045: First 130 bars at 7580, next 130 bars at 3785 (-50% historical split jump in DB!)
+    rows_opp = [
+        ("021045", d, 7580 if i < 130 else 3785, 7580 if i < 130 else 3785, 7580 if i < 130 else 3785, 7580 if i < 130 else 3785, 1000)
+        for i, d in enumerate(hist_dates)
+    ]
+    # 4) 999999: Flat 50,000 DB (NO pre-existing jump) -> partial unadjusted feed MUST STILL BE REJECTED!
+    rows_flat = [("999999", d, 50000, 50000, 50000, 50000, 1000) for d in hist_dates]
+    db.upsert_ohlcv_batch(rows_nxt + rows_del + rows_opp + rows_flat, db_path=tdb)
+
+    def _fake_fc(code, count=1260):
+        if code == "002710":
+            full = [("002710", d, 10000, 11870 if d == hist_dates[-1] else 10100, 9900, 11750 if d == hist_dates[-1] else 10000, 979695 if d == hist_dates[-1] else 100000) for d in hist_dates]
+            full.append(("002710", today_s, 10650, 10780, 10280, 10780, 322691))
+            return full[-count:]
+        if code == "038060":
+            full = [("038060", d, 3615 if d != hist_dates[-1] else 4695, 3615 if d != hist_dates[-1] else 4695, 3615 if d != hist_dates[-1] else 4695, 4695 if d == hist_dates[-1] else 3615, 100000) for d in hist_dates]
+            full.append(("038060", today_s, 4500, 4500, 3800, 3880, 543157))
+            return full[-count:]
+        if code == "021045":
+            full = [("021045", d, 7580 if i < 130 else 7570, 7580 if i < 130 else 7570, 7580 if i < 130 else 7570, 7580 if i < 130 else 7570, 1000) for i, d in enumerate(hist_dates)]
+            full.append(("021045", today_s, 7570, 9840, 7570, 9840, 10521))
+            return full[-count:]
+        if code == "999999":
+            # Malicious partial-adjust feed: recent 130 bars scaled to 10,000 (0.2x) while older 130 stay unadjusted 50,000!
+            full = [("999999", d, 50000 if i < 130 else 10000, 50000 if i < 130 else 10000, 50000 if i < 130 else 10000, 50000 if i < 130 else 10000, 1000) for i, d in enumerate(hist_dates)]
+            full.append(("999999", today_s, 10000, 10000, 10000, 10000, 1000))
+            return full[-count:]
+        return []
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_fc)
+    res = collector.collect_ohlcv_incremental(["002710", "038060", "021045", "999999"], workers=1, full_count=1260, inc_count=20, db_path=tdb)
+    assert res["succeeded"] == 3 and res["failed"] == 1
+    assert res["rebase_failed"] == ["999999"]
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='002710' AND trade_date=?", (today_s,)).fetchone()[0] == 10780
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='002710' AND trade_date=?", (hist_dates[-1],)).fetchone()[0] == 11750
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='038060' AND trade_date=?", (today_s,)).fetchone()[0] == 3880
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='038060' AND trade_date=?", (hist_dates[0],)).fetchone()[0] == 3615
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='021045' AND trade_date=?", (today_s,)).fetchone()[0] == 9840
+        assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='021045' AND trade_date=?", (hist_dates[130],)).fetchone()[0] == 7570
+        # 999999 MUST retain original uncorrupted 50,000 history and NOT accept partial adjust!
+        assert conn.execute("SELECT MAX(trade_date), MIN(close) FROM daily_ohlcv WHERE code='999999'").fetchone()[:2] == (hist_dates[-1], 50000)

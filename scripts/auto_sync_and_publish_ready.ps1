@@ -294,7 +294,7 @@ try {
     Write-AutoLog "INFO" "$reason — scripts\run_daily.ps1 시작 (검수 완료 AI 카드·만화 보존)"
     $runExit = 1
     try {
-      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1")
+      & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1")
       $runExit = $LASTEXITCODE
     } catch {
       Write-AutoLog "ERROR" "run_daily.ps1 예외: $($_.Exception.Message)"
@@ -331,7 +331,7 @@ try {
     Write-AutoLog "INFO" "검수 완료 AI 브리핑을 활성 불변 릴리스로 원자 승격 — scripts\run_daily.ps1 -Fast"
     $runExit = 1
     try {
-      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1") -Fast
+      & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1") -Fast
       $runExit = $LASTEXITCODE
     } catch {
       Write-AutoLog "ERROR" "run_daily.ps1 -Fast 예외: $($_.Exception.Message)"
@@ -389,7 +389,7 @@ try {
     Write-AutoLog "INFO" "정적 빌드·테스트·Git 배포 시작: scripts\publish_todaykospi.ps1"
     $pubExit = 1
     try {
-      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "publish_todaykospi.ps1") -Message $msg
+      & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "publish_todaykospi.ps1") -Message $msg
       $pubExit = $LASTEXITCODE
     } catch {
       Write-AutoLog "ERROR" "publish_todaykospi.ps1 예외: $($_.Exception.Message)"

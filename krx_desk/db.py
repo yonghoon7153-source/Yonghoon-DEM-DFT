@@ -370,17 +370,38 @@ def replace_ohlcv_for_code(
                     import math as _math
                     unadjusted_cnt = 0
                     bad_cnt = 0
-                    rel_tol = min(0.03, max(0.015, abs(verify_ratio - 1.0) * 0.35))
-                    for td_p, old_c, new_c in pre_pairs:
-                        expected_c = old_c * verify_ratio
-                        # Codex 6.3 R8 P2-1: Allow exact integer rounding of old_c * verify_ratio first
+                    # Walk backward from cutoff_td toward older bars so we detect a genuine historical
+                    # split-cancellation boundary (e.g., 021045: old DB had a >=35% jump on 2024-09-24->25
+                    # that a subsequent opposing reverse-split HEALED to <35% in the new series).
+                    # NEVER switches segment ratio unless old DB ALREADY had a >=35% jump that new series healed!
+                    active_ratio = float(verify_ratio)
+                    next_old_c: int | None = None
+                    next_new_c: int | None = None
+                    for td_p, old_c, new_c in reversed(pre_pairs):
+                        if (
+                            next_old_c is not None
+                            and next_new_c is not None
+                            and old_c > 0
+                            and new_c > 0
+                            and abs(next_old_c - old_c) / old_c >= 0.35
+                            and abs(next_new_c - new_c) / new_c < 0.35
+                        ):
+                            cand_seg_ratio = new_c / old_c
+                            if abs(cand_seg_ratio - active_ratio) / max(1e-6, active_ratio) >= 0.05:
+                                active_ratio = cand_seg_ratio
+                        next_old_c = old_c
+                        next_new_c = new_c
+
+                        rel_tol = min(0.03, max(0.015, abs(active_ratio - 1.0) * 0.35))
+                        expected_c = old_c * active_ratio
+                        # Codex 6.3 R8 P2-1: Allow exact integer rounding of old_c * active_ratio first
                         # so ultra-cheap stocks (e.g. 5~8원 -> 4~7원 under 0.9x) are never false-rejected.
                         lo_r = max(1, _math.floor(expected_c))
                         hi_r = max(1, _math.ceil(expected_c))
                         if lo_r <= new_c <= hi_r:
                             continue
                         # Codex 6.3 R8 P0-1: ZERO tolerance for even 1 unadjusted old-price bar!
-                        if abs(verify_ratio - 1.0) >= 0.02 and abs(new_c - old_c) <= max(1.0, old_c * 0.01):
+                        if abs(active_ratio - 1.0) >= 0.02 and abs(new_c - old_c) <= max(1.0, old_c * 0.01):
                             unadjusted_cnt += 1
                             continue
                         tick_slack = max(2.0, expected_c * rel_tol)

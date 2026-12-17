@@ -529,6 +529,7 @@ def collect_ohlcv_incremental(
                         prev_map = short_prior_closes.get(code_k) or prior_closes.get(code_k) or {}
                         overlap_found = False
                         last_overlap_td = ""
+                        overlap_new_by_td: dict[str, int] = {}
                         shifted_entries: list[tuple[str, int, float, float]] = []
                         unchanged_prior_cnt = 0
                         for r_tup in rows:
@@ -536,6 +537,7 @@ def collect_ohlcv_incremental(
                             old_cl = prev_map.get(td_r, 0)
                             if old_cl > 0 and cl_r > 0 and td_r < today_iso:
                                 overlap_found = True
+                                overlap_new_by_td[td_r] = cl_r
                                 if td_r > last_overlap_td:
                                     last_overlap_td = td_r
                                 rel_diff = abs(cl_r - old_cl) / old_cl
@@ -559,13 +561,38 @@ def collect_ohlcv_incremental(
                         if shifted_entries and not is_single_latest_bar_settlement:
                             rebased = True
                             shifted_ratios = []
+                            last_shifted_td = ""
                             for td_s, cl_s, ratio_s, _ in shifted_entries:
                                 verify_pts[td_s] = cl_s
                                 shifted_ratios.append(ratio_s)
+                                if td_s > last_shifted_td:
+                                    last_shifted_td = td_s
                             shifted_ratios.sort()
                             det_ratio = shifted_ratios[len(shifted_ratios) // 2]
-                            # Verify EVERY overlapping historical bar (< today_iso), not just bars before the last shifted bar!
+                            # Verify EVERY overlapping historical bar (< today_iso), EXCEPT when DB ALREADY had a
+                            # >=35% corporate-action jump right after last_shifted_td that the new feed healed
+                            # (e.g., 038060: resumption day 12-16 was already post-split in DB while <=12-15 adjusted a day later).
                             ratio_before = last_overlap_td
+                            if last_shifted_td and last_shifted_td < last_overlap_td:
+                                after_tds = sorted(t for t in overlap_new_by_td if t > last_shifted_td)
+                                if after_tds:
+                                    next_td = after_tds[0]
+                                    old_p = prev_map.get(last_shifted_td, 0)
+                                    old_n = prev_map.get(next_td, 0)
+                                    new_p = overlap_new_by_td.get(last_shifted_td, 0)
+                                    new_n = overlap_new_by_td.get(next_td, 0)
+                                    all_after_unchanged = all(
+                                        prev_map.get(t, 0) > 0
+                                        and abs(overlap_new_by_td[t] - prev_map[t]) / prev_map[t] < 0.02
+                                        for t in after_tds
+                                    )
+                                    if (
+                                        old_p > 0 and old_n > 0 and new_p > 0 and new_n > 0
+                                        and abs(old_n - old_p) / old_p >= 0.35
+                                        and abs(new_n - new_p) / new_p < 0.35
+                                        and all_after_unchanged
+                                    ):
+                                        ratio_before = last_shifted_td
                         # Unconditional gap check (handles 51+, 90+, 365+ day trading halts without 50-day window blindspot)
                         if not rebased and not overlap_found and code_k in latest_prior_closes:
                             prev_td_last, boundary_old = latest_prior_closes[code_k]
