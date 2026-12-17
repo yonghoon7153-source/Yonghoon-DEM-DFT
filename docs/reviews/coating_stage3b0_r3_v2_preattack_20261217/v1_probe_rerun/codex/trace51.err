@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/wt_coat_pa/docs/reviews/codex_coat3b0r3_tool_recheck_evidence_20261216/trace51.py", line 30, in <module>
+    assert len(before)==9
+           ^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,8 @@
+{"arm": [], "case": "S0_control_time_limit", "class": "TECH_RESOURCE", "fail": [], "gate": null, "res": ["TIME_LIMIT"], "tool": []}
+{"arm": [], "case": "S1_time_limit_plus_observer_sum_tamper", "class": "TECH_TOOL", "expected": "TECH_TOOL", "fail": [], "gate": null, "res": ["TIME_LIMIT"], "tool": ["CROSSCHECK:sum_pos_blade_bit_equal", "CROSSCHECK:positive_rows_consistent:ROW_TOTAL"]}
+{"arm": [], "case": "S2_time_limit_plus_calls_after_stop", "class": "TECH_TOOL", "expected": "TECH_TOOL", "fail": [], "gate": null, "res": ["TIME_LIMIT"], "tool": ["CROSSCHECK:calls_by_phase_match_expected"]}
+{"arm": [], "case": "S3_complete_run_e_scale_not_read", "class": "TECH_TOOL", "expected": "TECH_TOOL", "fail": [], "gate": null, "res": [], "tool": ["CROSSCHECK:e_scale_matches_ledger"]}
+{"arm": [], "case": "S4c_control_zero_step", "class": "TECH_RESOURCE", "fail": [], "gate": null, "res": ["TIME_LIMIT"], "tool": []}
+{"arm": [], "case": "S4_zero_step_time_limit_but_calls_5", "class": "TECH_TOOL", "expected": "TECH_TOOL", "fail": [], "gate": null, "res": ["TIME_LIMIT"], "tool": ["CROSSCHECK:calls_match_expected"]}
+{"arm": [], "case": "S5_memoryerror_entry_plus_sum_mismatch", "class": "TECH_TOOL", "fail": [], "gate": null, "note": "registration: a MemoryError at an extra KE read loses that step's w; sum compare derived", "res": ["OBSERVER_EXTRA_CALL_MEMORY_ERROR"], "tool": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL"]}
+{"arm": [], "case": "S6_memoryerror_entry_at_row_step_plus_sum_mismatch", "class": "TECH_TOOL", "expected": "TECH_TOOL (the row proves step 7's w was observed)", "fail": [], "gate": null, "res": ["OBSERVER_EXTRA_CALL_MEMORY_ERROR"], "tool": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL"]}

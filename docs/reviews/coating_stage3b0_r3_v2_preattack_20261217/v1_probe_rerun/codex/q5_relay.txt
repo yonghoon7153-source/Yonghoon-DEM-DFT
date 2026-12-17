@@ -1,0 +1,7 @@
+files 20 replay_refs {'R7': True, 'R8': True}
+bundle_rc 0 verified_complete
+package_verify (0, {'pass': True, 'errors': []})
+repo_verify (0, {'pass': True, 'errors': []})
+R7 RECORD_ONLY None => RECORD_ONLY n_compared 350
+R8 RECORD_ONLY None => RECORD_ONLY n_compared 20
+verdict 3B0_R3_PASS => 3B0_R3_PASS

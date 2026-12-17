@@ -1,0 +1,15 @@
+{
+  "pass": false,
+  "errors": [
+    "S3B0R3_C18_MU50_DT36_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C18_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S202:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S101:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C48_MU50_DT48H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "summary_field:arms"
+  ]
+}

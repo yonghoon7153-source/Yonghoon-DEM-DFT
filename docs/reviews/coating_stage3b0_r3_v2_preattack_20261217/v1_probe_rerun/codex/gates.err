@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/wt_coat_pa/docs/reviews/codex_coat3b0r3_tool_recheck_evidence_20261216/gates.py", line 89, in <module>
+    with tarfile.open(dest) as tf:
+         ~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/tarfile.py", line 1950, in open
+    return func(name, "r", fileobj, **kwargs)
+  File "/usr/local/lib/python3.13/tarfile.py", line 2018, in gzopen
+    fileobj = GzipFile(name, mode + "b", compresslevel, fileobj)
+  File "/usr/local/lib/python3.13/gzip.py", line 205, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp9qgv2h88/test.tgz'

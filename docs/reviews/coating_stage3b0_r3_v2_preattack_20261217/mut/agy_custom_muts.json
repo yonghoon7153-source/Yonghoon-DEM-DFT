@@ -1,0 +1,74 @@
+[
+ {
+  "id": "N01",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "S10_GA_FRAC = 0.05 / 1.5",
+  "new": "S10_GA_FRAC = 0.0333",
+  "tests": [
+   "test_32_gc1_overlay_null_and_reason_outputs",
+   "test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table"
+  ]
+ },
+ {
+  "id": "N02",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "            if rp.get(\"tech_class\") == CLASS_TECH_TOOL:\n                per_arm[aid][\"class\"] = CLASS_TECH_TOOL",
+  "new": "            if False and rp.get(\"tech_class\") == CLASS_TECH_TOOL:\n                per_arm[aid][\"class\"] = CLASS_TECH_TOOL",
+  "tests": [
+   "test_37_replay_keys_and_record_only",
+   "test_34_priority_tech_output_and_no_leak"
+  ]
+ },
+ {
+  "id": "N03",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "            neg_ok = bool(na == 0 and ns + ne == 7 and _fin(bth.get(\"eps\")) == 0.0\n                          and all(_fin(x) == 0.0 for x in tail))",
+  "new": "            neg_ok = True",
+  "tests": [
+   "test_19_all_exited_expected_calls_and_neg",
+   "test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table",
+   "test_34_priority_tech_output_and_no_leak"
+  ]
+ },
+ {
+  "id": "N04",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "            elif npin < 1:\n                fail.append(\"NONZERO_PINCH:n_pinched_dwell_end\")",
+  "new": "            elif False and npin < 1:\n                fail.append(\"NONZERO_PINCH:n_pinched_dwell_end\")",
+  "tests": [
+   "test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table",
+   "test_34_priority_tech_output_and_no_leak"
+  ]
+ },
+ {
+  "id": "N05",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "            if _is_num(ip) and float(ip) < 0.0:\n                fail.append(\"NONZERO_PINCH:I_pinch_negative\")",
+  "new": "            if False and _is_num(ip) and float(ip) < 0.0:\n                fail.append(\"NONZERO_PINCH:I_pinch_negative\")",
+  "tests": [
+   "test_30_pinch_nan_loads_are_derived_not_fail_or_tool",
+   "test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table"
+  ]
+ },
+ {
+  "id": "N06",
+  "file": "scripts/coating_mpm_stage3b0_r3.py",
+  "old": "            elif cls == _FAIL_L_IF_FINITE:\n                if all(_fin(core.get(f)) is not None for f in fields if f in core):\n                    fail.append(f\"R2:{_norm_code(e)}\")\n                    fail_gates.append(\"L\")\n                    l_ok = False",
+  "new": "            elif cls == _FAIL_L_IF_FINITE:\n                if all(_fin(core.get(f)) is not None for f in fields if f in core):\n                    pass",
+  "tests": [
+   "test_15_bool_flags_false_versus_type_errors",
+   "test_16_nan_inf_neginf_normal_null_and_missing_are_separated",
+   "test_34_priority_tech_output_and_no_leak"
+  ]
+ },
+ {
+  "id": "N07",
+  "file": "docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh",
+  "old": "    verify_code_pins || { echo \"STOP code pins\"; return 2; }\n    local sb=\"$RUN/r3_rerun_${arm}.sbatch\"",
+  "new": "    true || { echo \"STOP code pins\"; return 2; }\n    local sb=\"$RUN/r3_rerun_${arm}.sbatch\"",
+  "tests": [
+   "test_41_block_sync_md5_and_pins",
+   "test_47_rerun_single_arm_guarded_by_evaluator"
+  ]
+ }
+]

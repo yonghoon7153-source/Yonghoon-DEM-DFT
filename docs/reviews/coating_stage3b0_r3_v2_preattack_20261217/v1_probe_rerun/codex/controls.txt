@@ -1,0 +1,4 @@
+DWELL 55000 55000 FAIL L []
+DWELL 55000 55001 FAIL L []
+outside match False rc 0 hygiene False calls 0
+outside match True rc 2 hygiene True calls 0
