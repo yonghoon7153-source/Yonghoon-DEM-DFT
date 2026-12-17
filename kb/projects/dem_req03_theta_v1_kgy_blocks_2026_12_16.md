@@ -82,7 +82,7 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 �
 ```bash
 set +H
 # GPU run (CPU 계산 아님) — DEM 03 θ 카드 V1 단독: v1-run (UMA uma-s-1p1 · omat 단일점 15 · 탐침 2 는 좌표 대조만) · kgy RTX 3090 한 장 · tmux gbthv1 · ≈ 5 분 (한도 2 시간) · ④ 의 CPU 결박 탐침은 검사용 · run 아님 · 600 초 뒤 자동 종료 (모델만 세움 · 에너지 평가 없음) · 아무 데도 제출하지 않음 (Slurm 없음) · 판정은 회수 뒤 클라우드 v1-judge
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/work/wt_gbth; S=$W/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25; RN=$W/tools/wad/run_gb_theta_uma_kgy.sh
+B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_gbth; S=$W/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25; RN=$W/tools/wad/run_gb_theta_uma_kgy.sh
 # ⟪핀 · 제출⟫ theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다 (입력 19 · 코드 6)
 PIN_IN='adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4  manifest.json
 f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873  SHA256SUMS
@@ -106,7 +106,7 @@ fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.i
 PIN_CODE='5d9118a4e0a85b2cb8301ff66f5e1fd50b4e442dc02cfbd7d2dcd2dc7514a06e  tools/wad/run_gb_theta_uma_kgy.sh
 7f41224640d61210b42386f1eb996c398637207ee85476baa444f766ef8ae5fa  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
-472621e6d43b3abb40c98b2b527ebc08d2da93dbc2dfdcf13b692b08865015f9  tools/wad/gb_rigid_separation.py
+5ca9116871a2d1241cb254e38efe697a39cfd4ac3966b269ca6d84f169accfa8  tools/wad/gb_rigid_separation.py
 cad9235689432372aebd8d389ed24b94bd31798b4b9800ec23eb216fbdf01a47  tools/wad/relax_uma_d3.py
 bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py'
 # ⟪핀 끝⟫
@@ -184,12 +184,12 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
 - 커밋 이름은 `gbthv1` 표지예요 (`-c user.name · author.name · committer.name=gbthv1` + `env -u GIT_AUTHOR_NAME …`) — 공유 기계의 git 이름이 비어 있거나 남의 것이어도, 셸이 물려받은 `GIT_AUTHOR_*` · `GIT_COMMITTER_*` 가 있어도 막히거나 잘못 붙지 않게 (ibb 회수와 같은 꼴) · 본문에 공동 작성 줄 둘 (li2s kgy 블록과 같은 꼴).
 - **계정 이름이 기계 별명과 같아서** 기록 어디에든 그 낱말이 남으면 ③ 이 멈춰요 — 실행기는 기계 · 계정 이름을 안 써요 (`node.txt` 첫 줄은 *"공유 RTX 3090 한 장"*). 멈추면 화면 (종류 · 파일 이름만) 을 보내 주세요.
 - push 만 실패했으면 (인증 · 그새 원격이 움직임) 이 한 줄만 다시:
-  `W=$HOME/work/wt_gbth; git -C "$W" fetch -q origin claude/friendly-meitner-lldvar && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" -c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost rebase -q FETCH_HEAD && [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce')" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] && git -C "$W" push origin HEAD:refs/heads/claude/friendly-meitner-lldvar`
+  `W=$HOME/work/wt_gbth; git -C "$W" fetch -q origin claude/evac-2026-12-16 && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" -c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost rebase -q FETCH_HEAD && [ "$(git -C "$W" log -1 --format='%an|%ae|%cn|%ce')" = "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost" ] && git -C "$W" push origin HEAD:refs/heads/claude/evac-2026-12-16`
 
 ```bash
 set +H
-# 검사용 · run 아님 (θ V1 kgy 런이 끝난 뒤 — 봉인 · 실행 기록을 저장소로 · 홈 경로 가림 · claude/friendly-meitner-lldvar 커밋 · push)
-B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_gbth; GI=(-c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost)
+# 검사용 · run 아님 (θ V1 kgy 런이 끝난 뒤 — 봉인 · 실행 기록을 저장소로 · 홈 경로 가림 · claude/evac-2026-12-16 커밋 · push)
+B=claude/evac-2026-12-16; W=$HOME/work/wt_gbth; GI=(-c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost)
 # ⟪핀 · 회수⟫ theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다
 PIN_IN='adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4  manifest.json
 f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873  SHA256SUMS
@@ -377,7 +377,7 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 | `tools/wad/run_gb_theta_uma_kgy.sh` | `5d9118a4e0a85b2c…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
 | `tools/wad/gb_theta_uma.py` | `7f41224640d61210…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
-| `tools/wad/gb_rigid_separation.py` | `472621e6d43b3abb…` | GK 목록 밖 (지금 저장소 값) |
+| `tools/wad/gb_rigid_separation.py` | `5ca9116871a2d124…` | GK 목록 밖 (지금 저장소 값) |
 | `tools/wad/relax_uma_d3.py` | `cad9235689432372…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
 | `tools/wad/se_sym_slab.py` | `bff4e0d423950593…` | GK 목록 밖 (지금 저장소 값) |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/manifest.json` | `adbcd1dd95dcb63e…` | 드라이버 상수 STAGE1_MANIFEST_SHA256 = 지금 |

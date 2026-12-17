@@ -14,7 +14,7 @@
 #   → 실제 `gb_rigid_separation.py prepare --rerun --tag 02_open_relax`.
 # 블록의 EXP_SUMS (자리표시든 채운 값이든) 는 시험 폴더 값으로, 정본 PP 목록 sha256 은 가짜 P/Cl 목록 값으로 바꿔 끼운다.
 #
-# 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 → r1 판 두 커밋) · squeue · sinfo · sbatch · sacct ·
+# 가짜: HOME · bare origin (claude/evac-2026-12-16 · 옛 판 → r1 판 두 커밋) · squeue · sinfo · sbatch · sacct ·
 #       pw.x (블록 경우 = 진짜 ELF · \$TK_MPI_SO · \$TK_CUDART_SO (호스트에 없을 soname — 리뷰 GL R20) · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) ·
 #       시험 폴더의 부모 잡 = bash 가짜 + 가짜 ldd) · mpirun · nvidia-smi · hostname · P/Cl UPF (li/s 는 진짜 UPF) ·
 #       링크 HOME (c27 · c27b · c27c — HOME 은 실제 폴더를 가리키는 링크 · ibb 12-15 꼴 · c27d = 그 링크 HOME 끝에 / · c27e = ~/apps 가 다른 곳을 가리키는 중간 링크 — 리뷰 GL R15) ·
@@ -38,7 +38,7 @@ INP=db/inputs/dem_req03_gb_relax_2026_12_08
 RAWD=db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147
 R1=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1
 PPSRC=$REPO/db/inputs/li2s_neb_cellconv_2026_10_09/pseudo
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16
 PH=FILL_AFTER_PREPARE_RERUN
 RUNNER_PIN=a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3
 MODE=${1:-test}
@@ -565,7 +565,7 @@ IFS= read -r WATCH_LINE <<'EOF'
  && echo "✅ 냈다 (gbrlx010r1 $J) — 감시: watch -n 30 'KIND=\"입계 이완 R1\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 EOF
 IFS= read -r LINE3 <<'EOF'
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EOF
 IFS= read -r QUEUE_LINE <<'EOF'
  && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \

@@ -65,7 +65,7 @@ DST=$RAWP/gbrlx010_402147
 OUTR1=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1
 R1B=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1b
 CA=$RAWP/gbrlx010r1_510001; PB=$RAWP/gbrlx010_510002; CB=$RAWP/gbrlx010r1_510003
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16
 OLD_COMMIT=74c1bb9c2; OLD_SHA=f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79
 OLD_TOOL_COMMIT=8d571669c; OLD_TOOL_SHA=d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13   # 회수 커밋 0be078d00 때 판독 도구 (고치기 전)
 REAL_PROOF_SHA=1b51c8cdcfefe4ff423790ff49dbde398dbbf28f9a0e75421d6cb7b41bb4873c   # ⑧ 실물 부모 증명 — 2026-12-15 미리 낸 값 (회귀 고정)
@@ -94,6 +94,9 @@ fi
 git -C "$REPO" show "$OLD_COMMIT:tools/wad/run_gb_relax_ibb.sbatch" > "$T/old_runner.sbatch" 2>/dev/null || die "git 이력에서 $OLD_COMMIT 실행기를 못 꺼낸다 (얕은 clone?)"
 [ "$(sha "$T/old_runner.sbatch")" = "$OLD_SHA" ] || die "꺼낸 실행기 sha256 ≠ f39bac4b… (402147 제출 판)"
 BLOCK=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC"); [ -n "$BLOCK" ] || die "회수 블록을 못 찾았다: $DOC"
+# (12-17 대피) 402147 회수 블록 (12-15 · 이미 씀) 은 friendly 로 올렸다 — 이 시험은 그 블록을 상태 만들기 (고정물) 로만 다시 돌리고 가짜 origin 은 가지 하나 ($BR) 라 가지 이름만 맞춘다
+#   (블록 글 자체의 시험은 test_gbrlx010_fetch_block.sh 몫 · 회수 v2 (DOC2) 는 글 그대로 $BR 을 쓴다)
+BLOCK=${BLOCK//claude\/friendly-meitner-lldvar/$BR}; grep -q "^B=$BR;" <<< "$BLOCK" || die "402147 회수 블록의 가지를 $BR 로 못 맞췄다"
 BLOCK2=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC2"); [ -n "$BLOCK2" ] || die "회수 블록 v2 를 못 찾았다: $DOC2"
 grep -qxF "$NJ0" <<< "$BLOCK2" && grep -qF "gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$PH;;" <<< "$BLOCK2" \
   && grep -qF '*) I=; EXP=;;' <<< "$BLOCK2" || die "회수 블록 v2 의 칸 (N/J 줄 · gbrlx010r1 자리표시 · 나머지 칸) 이 예상 꼴이 아니다"

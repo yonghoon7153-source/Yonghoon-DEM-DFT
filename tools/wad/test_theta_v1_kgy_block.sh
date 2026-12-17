@@ -26,7 +26,7 @@
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DOC=${DOC:-$REPO/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md}
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16
 INP=db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25
 RAW=db/raw/dem_req03_gb_sep_010_398866
 CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json
@@ -1112,7 +1112,7 @@ WSUB='watch -n 30 '"'"'bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb
 chk "구조: 세 블록 첫 줄 set +H" eval '[ "$(head -1 <<< "$SUB0")" = "set +H" ] && [ "$(head -1 <<< "$FET0")" = "set +H" ] && [ "$(head -1 <<< "$JUD0")" = "set +H" ]'
 chk "구조: 세 블록 bash -n" eval 'bash -n <(printf "%s\n" "$SUB0") && bash -n <(printf "%s\n" "$FET0") && bash -n <(printf "%s\n" "$JUD0")'
 chk "구조: 둘째 줄 — 제출 'GPU run (CPU 계산 아님)' · 회수 '검사용 · run 아님' · 판정 '클라우드'" eval 'sed -n 2p <<< "$SUB0" | grep -q "^# GPU run (CPU 계산 아님)" && sed -n 2p <<< "$FET0" | grep -q "^# 검사용 · run 아님" && sed -n 2p <<< "$JUD0" | grep -q "^# 클라우드"'
-chk "구조: 판 = claude/friendly-meitner-lldvar" eval 'grep -q "^B=claude/friendly-meitner-lldvar;" <<< "$SUB0" && grep -q "^B=claude/friendly-meitner-lldvar;" <<< "$FET0"'
+chk "구조: 판 = claude/evac-2026-12-16" eval 'grep -q "^B=claude/evac-2026-12-16;" <<< "$SUB0" && grep -q "^B=claude/evac-2026-12-16;" <<< "$FET0"'
 chk "구조: 핀 = 생성기가 지금 저장소에서 낸 값 (theta_v1_kgy_pins.py --check 0 — 손으로 쓴 핀 없음)" eval '"$PY3" -I "$REPO/$GEN" --check > /dev/null'
 chk "구조: push 는 회수 블록 마지막 줄 끝에만 (인증 줄 뒤 없음) · 제출 · 판정 블록엔 push 없음" eval '[ "$(grep -cF "git -C \"\$W\" push" <<< "$FET0")" = 1 ] && tail -1 <<< "$FET0" | grep -qE "&& git -C \"\\\$W\" push origin HEAD:refs/heads/\\\$B$" && ! grep -qE "git[^|;&]* push" <<< "$SUB0$JUD0"'
 chk "구조: Slurm 명령 (sbatch · squeue · sacct · scancel) · --loop 없음 · CPU run 없음 (pw.x · mpirun)" eval '! grep -qE "(^|[^a-z])(sbatch|squeue|sacct|scancel|pw\.x|mpirun)([^a-z]|$)" <<< "$SUB0$FET0$JUD0" && ! grep -q -- "--loop" <<< "$SUB0$FET0$JUD0"'

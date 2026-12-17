@@ -10,7 +10,7 @@
 # 블록 원문 = kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md 의 '## gbrlx111 블록' · '## gbrlx110 블록' 아래 첫 ```bash 울타리.
 # 공용 부품 = tools/wad/stage2_submit_testkit.sh (진짜 ELF 가짜 pw.x · Slurm --export 흉내 · root 면 setpriv 로 DAC 우회 권한 뺌).
 #
-# 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 (2단계 입력 없음) → 입력 판) · squeue · sinfo · sbatch · sacct ·
+# 가짜: HOME · bare origin (claude/evac-2026-12-16 · 옛 판 (2단계 입력 없음) → 입력 판) · squeue · sinfo · sbatch · sacct ·
 #       pw.x (진짜 ELF · 짧은 QE 출력 · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF) ·
 #       링크 HOME (c28 · c28b · c28c — HOME 은 실제 폴더 (data/zz_acct_…) 를 가리키는 링크 · ibb 12-15 꼴 · c28 의 ldd = 시험 ldd 출력의 논리 HOME 을 실제 경로로 바꾸는 가짜 ·
 #       c28d = 그 링크 HOME 끝에 / · c28e = HOME 은 보통 폴더이고 ~/apps 가 다른 곳 (data/zz_acct_…) 을 가리키는 중간 링크 — 리뷰 GL R15) ·
@@ -30,7 +30,7 @@ DOC=${S2V2_DOC:-$REPO/kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.m
 HUB=$REPO/kb/projects/dem_request03_lpscl_gb_2026_12_07.md
 INP=db/inputs/dem_req03_gb_relax_2026_12_08
 PPSRC=$REPO/db/inputs/li2s_neb_cellconv_2026_10_09/pseudo
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16
 RUNNER_PIN=a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3
 S010=efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a
 S111=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2
@@ -458,7 +458,7 @@ IFS= read -r LDD_HEAD <<'EOF'
  && { LDO=$(env -i HOME="$HOME" PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ldd "$PWX" 2>&1) ||
 EOF
 IFS= read -r LINE3 <<'EOF'
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EOF
 DISP_HEAD=' && { LM=${LM##*/}; echo "  ✓ '
 DISP_TAIL='· libmpi $LM"; } \'

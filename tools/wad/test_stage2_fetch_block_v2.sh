@@ -22,7 +22,7 @@
 #   누출 (홈 경로로 시작하는 다른 경로 · <계정>_… · 파일 이름의 계정 · 호스트 이름 · 짧은 호스트 이름) · 누출 검사 깨짐 · 호스트 이름 없음 ·
 #   홈 별칭이 두 자리로 풀림 (passwd 홈 = ~/work 링크 대상) · 남은 wt_fetch worktree · 다른 잡의 pseudo_local.
 #
-# 가짜: HOME · bare origin (claude/friendly-meitner-lldvar) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
+# 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
 #   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
 # 진짜: bash · coreutils · git · sha256sum · awk · sed · find · python3 · 실행기 · 런타임 lib · gb_relax_parent_proofs.py (push 된 폴더 판독)
 #
@@ -37,7 +37,7 @@ DOC=${S2_FETCH_DOC:-$REPO/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15
 INP=db/inputs/dem_req03_gb_relax_2026_12_08
 RAWP=db/raw/dem_req03_gb_relax_stage2_2026_12_15
 R1P=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16
 TUSER=ibbtestuser
 MODE=${1:-test}
 NJ0='N=FILL_JOB_NAME; J=FILL_JOBID'
@@ -610,7 +610,7 @@ chk "구조: 첫 줄 set +H" test "$(head -1 <<< "$BLOCK0")" = "set +H"
 chk "구조: 둘째 줄 '검사용 · run 아님'" bash -c 'sed -n 2p <<< "$1" | grep -q "^# 검사용 · run 아님"' _ "$BLOCK0"
 chk "구조: 셋째 줄 = '$NJ0' (잡마다 채우는 자리)" test "$(sed -n 3p <<< "$BLOCK0")" = "$NJ0"
 chk "구조: bash -n 통과" bash -n <(printf '%s\n' "$BLOCK0")
-chk "구조: 대상 브랜치 · 목적 폴더 · 잡 폴더 · worktree 꼴" bash -c 'grep -q "^B=claude/friendly-meitner-lldvar;" <<< "$1" && grep -qF "DST=$2/\${N}_\$J;" <<< "$1" &&
+chk "구조: 대상 브랜치 · 목적 폴더 · 잡 폴더 · worktree 꼴" bash -c 'grep -q "^B=claude/evac-2026-12-16;" <<< "$1" && grep -qF "DST=$2/\${N}_\$J;" <<< "$1" &&
   grep -qF "JD=\$HOME/work/ibb_jobs/\${N}_\$J;" <<< "$1" && grep -qF "W=\$HOME/work/wt_fetch\$J;" <<< "$1"' _ "$BLOCK0" "$RAWP"
 chk "구조: git push 는 마지막 줄에만 (인증 줄 뒤 없음 · 정리는 push 성공에 &&)" bash -c '
   [ "$(grep -c "git -C \"\$W\" push" <<< "$1")" = 1 ] &&

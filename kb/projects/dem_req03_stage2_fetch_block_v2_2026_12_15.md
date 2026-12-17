@@ -35,7 +35,7 @@ evidenceScope: multi-source-primary
   · `gbrlx110` → 입력 `db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47` · 봉인 `8a90c717…`
   · `gbrlx010r1` → 입력 `db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1` · 봉인 = **자리표시** (`FILL_AFTER_PREPARE_RERUN` · prepare --rerun 뒤 커밋된 그 폴더의 `SHA256SUMS` sha256 으로 채운 판을 낸다 — r1 제출 블록과 같은 값)
   · 그 밖의 이름은 ① 에서 멈춰요.
-- **어디로:** `db/raw/dem_req03_gb_relax_stage2_2026_12_15/<이름>_<잡 번호>/` · 브랜치 `claude/friendly-meitner-lldvar`.
+- **어디로:** `db/raw/dem_req03_gb_relax_stage2_2026_12_15/<이름>_<잡 번호>/` · 브랜치 `claude/evac-2026-12-16` (대피 12-16 동안 · 복귀 뒤 friendly 로 되돌려요).
 - **읽기만:** 잡 폴더 `~/work/ibb_jobs/<이름>_<잡 번호>` · `~/work/wt_gbsep` (실행기 worktree) · 메인 저장소의 작업 폴더.
 - **새 worktree 는 파일을 안 풀어요:** `~/work/wt_fetch<잡 번호>` 를 `--no-checkout` 으로 만들고 색인만 읽은 뒤 회수 폴더 하나만 더해 커밋해요 (402147 블록과 같은 꼴).
   push 가 되면 그 worktree 를 지워요. 그 자리에 이미 무엇이 있으면 (앞 회 push 실패로 남은 worktree 포함) 지우지 않고 ④ 에서 멈춰요.
@@ -136,9 +136,9 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 
 ```bash
 set +H
-# 검사용 · run 아님 — 현행 실행기 2 단계 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) 이 끝난 뒤 잡 폴더를 한 번만 복사 (임시 스냅숏) → 그 사본으로 봉인 · 영수증 결속 · PP · 홈 경로 가림 + 가린 회수 증명 → 새 worktree (파일은 안 풂) 에서 claude/friendly-meitner-lldvar 커밋 · push · 잡 폴더 · ~/work/wt_gbsep 는 읽기만
+# 검사용 · run 아님 — 현행 실행기 2 단계 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) 이 끝난 뒤 잡 폴더를 한 번만 복사 (임시 스냅숏) → 그 사본으로 봉인 · 영수증 결속 · PP · 홈 경로 가림 + 가린 회수 증명 → 새 worktree (파일은 안 풂) 에서 claude/evac-2026-12-16 커밋 · push · 잡 폴더 · ~/work/wt_gbsep 는 읽기만
 N=FILL_JOB_NAME; J=FILL_JOBID
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; JD=$HOME/work/ibb_jobs/${N}_$J; W=$HOME/work/wt_fetch$J; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/${N}_$J; RT=de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; CAP=52428800
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; JD=$HOME/work/ibb_jobs/${N}_$J; W=$HOME/work/wt_fetch$J; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/${N}_$J; RT=de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; CAP=52428800
 case $N in gbrlx111) I=db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45; EXP=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2;; gbrlx110) I=db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47; EXP=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5;; gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=FILL_AFTER_PREPARE_RERUN;; *) I=; EXP=;; esac
 { ( TMP=$(mktemp -d) && trap 'rm -rf "$TMP"' EXIT && S=$TMP/s && G=$TMP/g && mkdir "$S" "$G" && U=${USER:-$(id -un)} && HN=$(hostname 2>/dev/null || uname -n 2>/dev/null || true) && PH=$(getent passwd "$U" 2>/dev/null | cut -d: -f6) \
  && cat > "$TMP/rd.py" <<'PY' &&

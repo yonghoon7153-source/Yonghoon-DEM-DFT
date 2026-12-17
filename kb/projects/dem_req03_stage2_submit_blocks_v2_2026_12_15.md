@@ -29,6 +29,7 @@ evidenceScope: multi-source-primary
 4. **브랜치를 `claude/friendly-meitner-lldvar` 로 바꿨어요** — `agy/evac-2026-12-09` 는 12-15 에 friendly 로 합쳐졌고, 입력 세 폴더의 `SHA256SUMS` sha256 은 friendly 에서도 같아요 (`efee2118…` · `42f4aa1e…` · `8a90c717…`).
 5. **110 은 메모리 위험 줄을 찍고 `OK110=1` 이 있어야 내요** — 아래 110 절.
 6. 감시 줄에 `KIND="입계 이완"` 을 붙였어요 (화면 머리가 'QE 사슬' 대신 '입계 이완').
+   (12-17 대피) 두 블록의 `B=` 를 `claude/evac-2026-12-16` 으로 — 대피 동안 원격 블록은 friendly 로 받지 않아요 (새 커밋이 안 보여요) · 복귀 뒤에는 friendly 로 되돌려요 (4. 는 12-15 기록 그대로).
 7. **(12-16 · 리뷰 GL R15) ① ✓ 줄의 libmpi 는 파일 이름만 찍어요** (`libmpi libmpi.so.40` 꼴). 12-15 밤 판은 `$HOME` 과 실제 경로 (`cd ~ && pwd -P`) 를 `~` 로 줄였는데,
    HOME 끝에 `/` 가 붙거나 (`HOME=/…/acct/`) 중간 폴더가 링크 (`~/apps` → 다른 곳) 면 계정 이름이 든 경로를 그대로 찍었어요 (시험 c28d · c28e 가 옛 판에서 빨개요).
 
@@ -62,7 +63,7 @@ evidenceScope: multi-source-primary
 ```bash
 set +H
 # DEM 03 2단계 — 111 카드 gbrlx111 (3 장 · -t 7-00:00:00) 제출 v2 · DEM 12-08 조건 = 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions) · 7 일 줄 = D-2026-12-15-dem-req03-gbrlx010-rerun-r1
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
 ( echo "== ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } \
@@ -103,7 +104,7 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
 ```bash
 set +H
 # DEM 03 2단계 — 110 카드 gbrlx110 (4 장 · -t 7-00:00:00) 제출 v2 · DEM 12-08 조건 = 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions) · 7 일 줄 = D-2026-12-15-dem-req03-gbrlx010-rerun-r1 · 메모리 위험 확인 = 셸의 OK110=1 (붙이면 지워짐)
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d; OKV=${OK110:-}; unset OK110
 ( echo "== ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 110 메모리 위험 확인 (OK110=1) · 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)" \
  && echo "  ⚠ 메모리 위험 — 110 R0 어림 19.76 GB/장 (4 장) · 010 (402147) 은 실측 21.5 GB/장으로 R0 어림 16.94 보다 +4.6 GB 컸다 · 같은 차이면 110 은 ≈ 24.3 GB/장 = RTX 3090 24 GB 를 넘을 수 있다 (카드 · 장 수는 안 바꿨다)" \

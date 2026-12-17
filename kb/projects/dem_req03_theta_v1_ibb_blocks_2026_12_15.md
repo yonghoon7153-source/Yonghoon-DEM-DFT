@@ -15,6 +15,8 @@ evidenceScope: multi-source-primary
 
 # DEM 03 θ 카드 V1 단독 — ibb 블록과 클라우드 판정
 
+> ⛔ **은퇴 · 핀 낡음 (12-17)** — GL 고친 묶음 (12-16 · 에이전트 A · B) 뒤 드라이버 · relax · grs 지문이 바뀌어 본문에 박힌 핀 (드라이버 세 곳 · grs 두 곳) 은 옛 값이에요. 블록으로 쓰지 않아요 — V1 은 kgy 블록 `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` (본문은 기록으로 그대로 둬요).
+
 트랙 = W_ad (DEM-DFT) · DEM 요청 03 갈래 A (θ UMA 길) · 1저자 = 사용자.
 Codex GK (12-15) 가 **GO** 를 줬어요 — *"ibb GPU 1장의 θ V1 단독 v1-run → v1-judge 실행을 승인합니다"*
 (`kb/reviews/codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` · 마지막 코드 커밋 `a01e4a64d` · 핀 `kb/reviews/codex_GK_evidence_2026_12_15/pins.json`).
