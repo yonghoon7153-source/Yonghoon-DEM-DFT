@@ -71,6 +71,11 @@ assert.deepEqual(publishedNews([alert], '2026-12-13'), [alert]);
 assert.deepEqual(publishedNews([alert], '2026-12-14'), []);
 assert.deepEqual(publishedNews([{ ...alert, sources: [] }], '2026-12-13'), []);
 assert.deepEqual(publishedNews([{ ...alert, sources: [{ checked: '2026-12-13' }] }], '2026-12-12'), []);
+const report = { ...alert, kind: 'report' };
+assert.deepEqual(publishedNews([report], '2026-12-13'), [report]);
+assert.deepEqual(publishedNews([report], '2026-12-14'), []);
+assert.deepEqual(publishedNews([{ ...report, sources: [] }], '2026-12-13'), []);
+assert.deepEqual(publishedNews([{ ...report, reviewBy: null }], '2026-12-13'), []);
 const newsHits = searchAll('지역 소식');
 assert.deepEqual(newsHits[0]?.target, { kind: 'news' });
 assert.deepEqual(newsHits.filter(h => h.target.kind === 'news' && h.target.id).map(h => h.target.id),

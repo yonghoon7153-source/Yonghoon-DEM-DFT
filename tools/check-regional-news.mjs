@@ -114,6 +114,12 @@ async function checkFilters(root) {
     [n.dataset.news, [...n.querySelectorAll('a.news__source')].map(a => a.href).sort()])));
   for (const row of published) {
     assert.deepEqual(links[row.id], row.sources.map(s => new URL(s.url).href).sort(), row.id);
+    if (row.kind !== 'phrase') {
+      const article = item(root, row);
+      assert.equal(await article.locator('.news__kind').textContent(), row.kind === 'report' ? '매체 소식' : '지역 안내');
+      assert.deepEqual(await article.locator('.news__sources time').evaluateAll(nodes => nodes.map(n => n.dateTime)),
+        row.sources.map(s => s.checked));
+    }
   }
 }
 

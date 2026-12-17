@@ -294,7 +294,7 @@ for (const n of mountainsDb.notes ?? []) {
   if (n.arrow && !(n.arrow.length >= 2 && n.arrow.every(inJapan))) err(`mountains.notes "${n.id}": arrow must be ≥2 points`);
 }
 
-// Regional phrases are authored examples. Only notices carry checked official sources.
+// Keep official notices, attributed reporting and authored examples separate.
 const regionalNews = read('regional-news.json');
 const newsIds = new Set();
 const newsKeys = ['id', 'date', 'pref', 'place', 'category', 'kind', 'title', 'summary', 'ja', 'kana', 'ko', 'keywords', 'sources', 'reviewBy'];
@@ -305,8 +305,25 @@ const isoDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
   && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
 // Check the publisher before adding an official site outside Japan's government domains.
 const officialSites = new Set(['www.city.sapporo.jp', 'oki-park.jp', 'www.town.shirahama.wakayama.jp']);
-function officialSource(value) {
+// Hosted releases are approved per article, never by the distribution platform's domain.
+const releases = new Map([
+  ['higashiyama-winter-2026', 'https://www.city.nagoya.jp/houdou/3003942/3003951/3006562.html'],
+  ['jinbocho-chameleon-battle', 'https://prtimes.jp/main/html/rd/p/000009377.000016756.html'],
+  ['hirosaki-xmas-market-2026', 'https://prtimes.jp/main/html/rd/p/000000022.000183298.html'],
+]);
+const reports = new Map([
+  ['asakusa-hagoita-2026', 'https://taito-media.tokyo.jp/archives/4533'],
+  ['osaka-atc-bazaar-53', 'https://www.keihan.co.jp/visiting/event/detail/eventinformation-202612-makingbazaar.html'],
+  ['ropponmatsu-pingu-2026', 'https://www.47news.jp/15393017.html'],
+  ['kanazawa-pooh-100', 'https://news.yahoo.co.jp/articles/9818691a455883991016c94e93ae6f0f7ebdf56f'],
+  ['asamushi-dolphins-2026', 'https://topics.smt.docomo.ne.jp/article/eventbank/region/eventbank-10657547'],
+  ['utazu-otter-homecoming', 'https://news.ksb.co.jp/article/17140583'],
+  ['tokyo-yaesu-play-2026', 'https://tetsudo-ch.com/13047729.html'],
+]);
+function reviewedSource(item, value) {
   if (typeof value !== 'string' || !/^https:\/\/[^\s\\]+$/.test(value)) return false;
+  if (item.kind === 'report') return reports.get(item.id) === value;
+  if (releases.get(item.id) === value) return true;
   try {
     const url = new URL(value);
     return !url.username && !url.password && (/\.(go|lg)\.jp$/.test(url.hostname) || officialSites.has(url.hostname));
@@ -328,13 +345,13 @@ for (const n of Array.isArray(regionalNews) ? regionalNews : []) {
   if (!Array.isArray(n.sources)) { err(`${where}: sources must be an array`); continue; }
   if (n.kind === 'phrase') {
     if (n.sources.length || n.reviewBy !== null) err(`${where}: phrases require empty sources and null reviewBy`);
-  } else if (n.kind === 'notice') {
-    if (!n.sources.length || !isoDay(n.reviewBy) || n.reviewBy < n.date) err(`${where}: notices require sources and reviewBy`);
+  } else if (n.kind === 'notice' || n.kind === 'report') {
+    if (!n.sources.length || !isoDay(n.reviewBy) || n.reviewBy < n.date) err(`${where}: dated entries require sources and reviewBy`);
     for (const s of n.sources) {
-      if (!onlyKeys(s, ['title', 'url', 'checked']) || !shortText(s.title, 180) || !officialSource(s.url)
-          || !isoDay(s.checked) || s.checked > n.date) err(`${where}: invalid official source or check date`);
+      if (!onlyKeys(s, ['title', 'url', 'checked']) || !shortText(s.title, 180) || !reviewedSource(n, s.url)
+          || !isoDay(s.checked) || s.checked > n.date) err(`${where}: invalid source or check date`);
     }
-  } else err(`${where}: kind must be phrase or notice`);
+  } else err(`${where}: kind must be phrase, notice or report`);
 }
 
 // Only the curated, public learning decks belong in the shipped JSON database.

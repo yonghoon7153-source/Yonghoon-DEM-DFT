@@ -7,7 +7,7 @@ export interface RegionalNews {
   pref: string;
   place: string;
   category: string;
-  kind: 'notice' | 'phrase';
+  kind: 'notice' | 'report' | 'phrase';
   title: string;
   summary: string;
   ja: string;
@@ -20,13 +20,13 @@ export interface RegionalNews {
 
 export function publishedNews(items: RegionalNews[], day: string): RegionalNews[] {
   return items.filter(item => item.date <= day && (item.kind === 'phrase' ||
-    (item.kind === 'notice' && !!item.reviewBy && item.reviewBy >= day &&
+    ((item.kind === 'notice' || item.kind === 'report') && !!item.reviewBy && item.reviewBy >= day &&
       item.sources.length > 0 && item.sources.every(s => s.checked <= day))))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // Korea and Japan both use UTC+9. Search and the archive must expose the same entries.
-export const kindLabel = { phrase: '여행 회화', notice: '지역 안내' };
+export const kindLabel = { phrase: '여행 회화', notice: '지역 안내', report: '매체 소식' };
 const offset = 9 * 3600_000;
 const dayMs = 24 * 3600_000;
 let cachedDay = '';

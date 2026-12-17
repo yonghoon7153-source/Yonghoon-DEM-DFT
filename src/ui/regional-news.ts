@@ -40,7 +40,7 @@ function article(item: RegionalNews, onPick: NewsOptions['onPick']) {
       el('p', { class: 'news__kana', lang: 'ja' }, item.kana),
       el('p', { class: 'news__ko' }, item.ko)),
   );
-  if (item.kind === 'notice') {
+  if (item.kind !== 'phrase') {
     const sources = el('ul', { class: 'news__sources' });
     for (const source of item.sources) {
       sources.append(el('li', {},
