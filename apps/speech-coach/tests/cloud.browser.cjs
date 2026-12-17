@@ -1,12 +1,32 @@
 // node tests/cloud.browser.cjs   ·   실행 중인 Wrangler HTTPS를 사용한다.
 // Google과 Typecast 요청은 전부 브라우저 안에서 가로챈다. 기기 밖으로 대사·녹음을 보내지 않는다.
-const { chromium, webkit } = require("playwright");
+const { chromium, webkit, request } = require("playwright");
 const assert = require("node:assert/strict");
 const { createHash, randomUUID } = require("node:crypto");
 const site = process.env.SITE || "https://127.0.0.1:8797";
 const key = "rehearsal-lab/v1";
 const btn = (page, name) => page.getByRole("button", { name, exact: true });
 const scope = "https://www.googleapis.com/auth/drive.file";
+
+// 임의의 파일명 검사는 로컬 Pages에서만 한다. 배포 전 조회가 CDN에 남으면 안 된다.
+async function testAssetCache() {
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(site).hostname)) return;
+  const http = await request.newContext({ baseURL: site, ignoreHTTPSErrors: true });
+  try {
+    const missing = await http.get("/assets/index-not-in-this-release.js");
+    assert.doesNotMatch(missing.headers()["cache-control"] ?? "", /immutable|(?:s-)?max-age=[1-9]/i);
+    const entry = await http.get("/practice/check");
+    const file = (await entry.text()).match(/src="(\/assets\/index-[\w-]+\.js)"/)?.[1];
+    assert.ok(file, "Pages SPA 직접 진입 시 앱 모듈이 있어야 한다");
+    const js = await http.get(file);
+    assert.equal(js.status(), 200);
+    assert.match(js.headers()["content-type"], /javascript/);
+    assert.match(js.headers()["cache-control"], /immutable/);
+    console.log("PASS Pages caches only emitted assets, not SPA fallback HTML");
+  } finally {
+    await http.dispose();
+  }
+}
 
 async function testDrive(browser) {
   const page = await browser.newPage({
@@ -433,6 +453,7 @@ async function testVoice(browser) {
   await page.close();
 }
 (async () => {
+  await testAssetCache();
   for (const engine of process.env.ENGINE === "chromium"
     ? [chromium]
     : process.env.ENGINE === "webkit"
