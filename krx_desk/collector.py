@@ -529,7 +529,8 @@ def collect_ohlcv_incremental(
                         prev_map = short_prior_closes.get(code_k) or prior_closes.get(code_k) or {}
                         overlap_found = False
                         last_overlap_td = ""
-                        shifted_ratios: list[float] = []
+                        shifted_entries: list[tuple[str, int, float, float]] = []
+                        unchanged_prior_cnt = 0
                         for r_tup in rows:
                             td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
                             old_cl = prev_map.get(td_r, 0)
@@ -537,13 +538,30 @@ def collect_ohlcv_incremental(
                                 overlap_found = True
                                 if td_r > last_overlap_td:
                                     last_overlap_td = td_r
+                                rel_diff = abs(cl_r - old_cl) / old_cl
                                 # Codex 6.3 R7 P0-1: Past completed trading days NEVER shift by >=2% unless adjusted
                                 # (catches 0.9x, 0.95x, 0.8x, 0.2x partial or full adjustments on ALL history lengths!)
-                                if abs(cl_r - old_cl) / old_cl >= 0.02:
-                                    rebased = True
-                                    verify_pts[td_r] = cl_r
-                                    shifted_ratios.append(cl_r / old_cl)
-                        if shifted_ratios:
+                                if rel_diff >= 0.02:
+                                    shifted_entries.append((td_r, cl_r, cl_r / old_cl, rel_diff))
+                                elif old_max_d and td_r < old_max_d:
+                                    unchanged_prior_cnt += 1
+                        # Nextrade(NXT) 애프터마켓(15:46~20:00)·장중 잠정→확정 정산 시에는 직전 최신 1거래일(old_max_d)만
+                        # ±35% 미만으로 변동하고 그 이전 과거봉(< old_max_d)은 100% 동일(비율 1.0)하게 유지됩니다.
+                        # 실제 액면분할·권리락·수정주가 리베이스는 old_max_d 이전 과거봉도 함께 변동하므로,
+                        # 직전 1일만 <35% 변동하고 이전 과거봉이 1개 이상 모두 무변동이면 리베이스로 오인하지 않고 정상 갱신합니다.
+                        is_single_latest_bar_settlement = (
+                            len(shifted_entries) == 1
+                            and bool(old_max_d)
+                            and shifted_entries[0][0] == old_max_d
+                            and shifted_entries[0][3] < 0.35
+                            and unchanged_prior_cnt >= 1
+                        )
+                        if shifted_entries and not is_single_latest_bar_settlement:
+                            rebased = True
+                            shifted_ratios = []
+                            for td_s, cl_s, ratio_s, _ in shifted_entries:
+                                verify_pts[td_s] = cl_s
+                                shifted_ratios.append(ratio_s)
                             shifted_ratios.sort()
                             det_ratio = shifted_ratios[len(shifted_ratios) // 2]
                             # Verify EVERY overlapping historical bar (< today_iso), not just bars before the last shifted bar!

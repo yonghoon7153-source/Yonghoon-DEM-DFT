@@ -271,7 +271,8 @@ try {
   $needUnpushedPush = ($unpushedCount -gt 0)
 
   $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
-  $needPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needStaleMacroRefresh -or $needCloseRefresh -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush
+  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush
+  $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh
 
   if (-not $needSync -and -not $needPublish) {
     exit 0
@@ -286,6 +287,7 @@ try {
 
   $hadError = $false
 
+  $refreshSucceeded = $false
   # Full incremental run_daily for opening-second zero snapshot OR after-close official closing snapshot
   if ($needStaleMacroRefresh -or $needCloseRefresh) {
     $reason = if ($needCloseRefresh) { "평일 장 마감(15:45+) 공식 종가·수급 확정 재수집" } else { "09:00 개장 직후 미집계(0억/등락 0) 스냅샷 자동 재수집" }
@@ -302,6 +304,7 @@ try {
       Write-AutoLog "WAIT" "다른 run_daily 배치 실행 중(exit 2) — 시도 횟수 차감 없이 다음 5분 주기에 재시도"
       exit 0
     } elseif ($runExit -eq 0) {
+      $refreshSucceeded = $true
       if ($needStaleMacroRefresh) {
         $st.stale_macro_date = $todayStr
         $st.stale_macro_attempts = $attemptsToday + 1
@@ -343,6 +346,7 @@ try {
       Save-State $st
       Write-AutoLog "ERROR" "run_daily.ps1 -Fast 실패 (exit $runExit)"
     } else {
+      $refreshSucceeded = $true
       Write-AutoLog "OK" "검수 완료 AI 브리핑 활성 릴리스 승격 완료"
     }
   }
@@ -372,10 +376,12 @@ try {
     }
   }
 
-  if ($needPublish) {
-    $msg = if ($needCloseRefresh) {
+  # run_daily가 실패했을 때는 기존 구버전을 마감 확정본으로 오배포하지 않도록 중단 (별도 미전송/만화 배포 조건만 있으면 유지)
+  $shouldPublishNow = $refreshSucceeded -or ($needContentPublish -and (-not $needPromoteBriefing))
+  if ($shouldPublishNow) {
+    $msg = if ($needCloseRefresh -and $refreshSucceeded) {
       "deploy(todaykospi): market close snapshot ($todayStr)"
-    } elseif ($needStaleMacroRefresh) {
+    } elseif ($needStaleMacroRefresh -and $refreshSucceeded) {
       "deploy(todaykospi): intraday market refresh & daily comic ($dateStr rev $rev)"
     } else {
       "deploy(todaykospi): daily comic & briefing ($dateStr rev $rev)"
@@ -394,7 +400,7 @@ try {
         $st.published_fingerprint = $fp
         $st.published_date = $dateStr
       }
-      if ($needCloseRefresh -or $needClosePublish) {
+      if (($st.close_refresh_date -eq $todayStr) -and ($needCloseRefresh -or $needClosePublish)) {
         $st.close_published_date = $todayStr
       }
       $st.published_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
