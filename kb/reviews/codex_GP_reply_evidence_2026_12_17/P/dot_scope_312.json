@@ -1,0 +1,36 @@
+{
+  "python": "3.12.3",
+  "records": {
+    "111": {
+      "input_count": 4,
+      "geometry_sha": "2e77dcb8cbe7ea95575384efaf64a8defcf9596add3410fa1cc9c54817069103"
+    },
+    "110": {
+      "input_count": 4,
+      "geometry_sha": "e7ccd25b93347567431d065b2a392d35d0a7f6a000f5f25cac281391be5a90d9"
+    },
+    "010r1": {
+      "input_count": 1,
+      "geometry_sha": "13fd89c0e7844484cec47d89ca36ff4d1d89468ca9fc9c7fc19600e6b246a698"
+    },
+    "rigid010": {
+      "read_byte_equal": true,
+      "sha": "2606e4bfd348ada8e17ca22537c6ab7257513afe2b6ccc47ea7f44823b069889",
+      "baseline_sha": "2606e4bfd348ada8e17ca22537c6ab7257513afe2b6ccc47ea7f44823b069889",
+      "different_sections": {},
+      "different_gates": [],
+      "gate_decisions_equal": true,
+      "verdict_equal": true
+    }
+  },
+  "unchanged_from_builtin": true,
+  "fsum_fit_control": {
+    "read_byte_equal": true,
+    "sha": "2606e4bfd348ada8e17ca22537c6ab7257513afe2b6ccc47ea7f44823b069889",
+    "baseline_sha": "2606e4bfd348ada8e17ca22537c6ab7257513afe2b6ccc47ea7f44823b069889",
+    "different_sections": {},
+    "different_gates": [],
+    "gate_decisions_equal": true,
+    "verdict_equal": true
+  }
+}

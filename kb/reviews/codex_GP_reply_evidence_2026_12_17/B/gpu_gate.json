@@ -1,0 +1,329 @@
+{
+  "limit": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": true,
+    "interval_s": [
+      5.004,
+      5.651
+    ],
+    "elapsed_s": 10.023,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "stale": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": true,
+    "interval_s": [
+      5.005
+    ],
+    "elapsed_s": 5.016,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "last": {
+    "rc": 1,
+    "combined_samples": 3,
+    "real_5s": true,
+    "interval_s": [
+      5.006,
+      5.005
+    ],
+    "elapsed_s": 10.022,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "mem_high": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.007,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "mem_overflow": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.013,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "mem_split": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.013,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "rc2": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.007,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "rc0": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.012,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "extra": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.008,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "no_nl": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "elapsed_s": 0.023,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "extended": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.007,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "blank_line": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.007,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "stderr": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.005
+    ],
+    "elapsed_s": 0.023,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "noproc": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "procbusy": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.013,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "high": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.017,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "bad": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "failed": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.016,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "overflow": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "split": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.016,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "missing_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.004
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "short_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.005
+    ],
+    "elapsed_s": 0.024,
+    "restricted_recorded": true,
+    "shell_warn": false
+  },
+  "broken_sleep": {
+    "rc": 1,
+    "combined_samples": 1,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.013,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "under": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.016,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "blank_util": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "tab": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "two": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.004
+    ],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "comma": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "zeropad": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false
+  },
+  "app_nul": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.004
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": true,
+    "shell_warn": true
+  },
+  "util_nul": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.006
+    ],
+    "elapsed_s": 0.023,
+    "restricted_recorded": true,
+    "shell_warn": true
+  }
+}

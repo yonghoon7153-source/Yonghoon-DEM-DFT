@@ -1,0 +1,129 @@
+{
+  "python": "3.11.14",
+  "valid": true,
+  "diag_rc": 0,
+  "diag_no_receipt_rc": 3,
+  "allowed_later": true,
+  "stale_legacy_rejected": true,
+  "double_space_wrong_job_accepted": false,
+  "another_job_accepted": false,
+  "dotdot_accepted": false,
+  "relative_accepted": false,
+  "missing_headers_accepted": false,
+  "ntyp_mismatch_accepted": false,
+  "wrong_file_accepted": false,
+  "duplicate_element_accepted": false,
+  "cross_file_accepted": false,
+  "wrong_md5_accepted": true,
+  "wrong_job_rejected": true,
+  "raw_equal_red_rejected": true,
+  "step_rejected": true,
+  "outside_symlink_rejected": true,
+  "edited_rejected": true,
+  ".receipt_legacy_here": [
+    "legacy_hand_receipt",
+    "legacy_hand_receipt"
+  ],
+  ".postcheck_legacy_here": [
+    "legacy_hand_receipt",
+    "legacy_hand_receipt"
+  ],
+  "gbrlx111": {
+    "receipts": {
+      "01_rigid_d08p00": "ok",
+      "02_rigid_d10p00": "ok",
+      "03_gb_relax": "ok",
+      "04_open_relax": "ok"
+    },
+    "pass": true,
+    "proof_diag": 0
+  },
+  "gbrlx110": {
+    "receipts": {
+      "01_rigid_d08p00": "ok",
+      "02_rigid_d10p00": "ok",
+      "03_gb_relax": "ok",
+      "04_open_relax": "ok"
+    },
+    "pass": true,
+    "proof_diag": 0
+  },
+  "gbrlx010r1": {
+    "receipts": {
+      "02_open_relax_r1": "ok",
+      "carried:01_gb_relax": "legacy_parent_proof"
+    },
+    "pass": true,
+    "proof_diag": 0
+  },
+  "legacy_carry_clean": {
+    "automatic": [
+      true,
+      "legacy_parent_proof"
+    ],
+    "explicit": [
+      true,
+      "legacy_ok"
+    ]
+  },
+  "legacy_carry_.postcheck": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  },
+  "legacy_carry_.receipt": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  },
+  "legacy_carry__other.postcheck": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  },
+  "legacy_carry__other.receipt": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  },
+  "legacy_carry__broken.postcheck": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  },
+  "legacy_carry__broken.receipt": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  }
+}

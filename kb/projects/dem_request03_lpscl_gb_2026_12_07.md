@@ -780,6 +780,9 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - **GN 회신 (Codex · 12-17)** `kb/reviews/codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` · 증거 37 파일 · 처분표 `kb/reviews/claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 은 현장 보존까지만 GO) · (ii) 자동 판독 **GO** (c-scan 추가 판정 보류) · (iii) 010r1 · 110 순차 제출 **GO** (111 이탈 + 보존 확인 + 대기열 빔 · 한 잡씩 · 110 `OK110=1`) · (iv) θ V1 **NO-GO** (`--check` 진단만 · §5 조건부) ·
   P1 셋 재현: 주소 누출 (`peer=2001:db8::7.conf` · 서식 · θ `peer:…`) · θ 제한 GPU 분기 (`seq` 실패 0 표본 · 메모리 한 번만) · c-scan 다축 경계 (`_dot` 의 `sum`) · P2 여섯 · P3 하나 · ⏭ 다음 고친 묶음 = GP (사용자 결정).
+- **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
+  M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
+  P1 둘 = 자동 전송 두 곳 (2 단계 주석 안 서식 · QE 판 예외 / θ 꺾쇠 + 서식 자기 주소 · JSON 이스케이프) · P2 넷 · P3 하나 · Codex '계산을 더 미룰 이유 없음' · ⏭ GQ 고친 묶음 (사용자).
 - **GP 합침** — GP-A `a12a0a2a2` (회수 v2 주소 · `_dot` fsum · `--no-follow-tags` · 세션 ref · grs `03c1f8d5…` · 회수 v2 지문 `e7d7f7a869a1f6e5`) · GP-B `6dc518745` (θ §4 주소 · 제한 GPU 문 · done/node 줄 · §5 원장 blob + 독립 핀 · 트리 모드) ·
   θ 핀 다시 `5c183ed80` (CODE_SHA `76abab4d…` · `--check` rc 0) · V1 지문 제출 `97e68948bf6a7746` · 회수 `472f1b851c5a700b` · 판정 `bcb5f5def5a3e63c` ·
   합친 판 시험: grs 56/263/287 (3.11) · 52/261/287 (3.12) · 회수 v2 175 · 제출 v2 168 · r1 95 · 끝-끝 79/79 (3.11 · 3.12) · 보존 16 · 실행기 312 · 감시 229 · θ 핀 35 · kgy 실행기 152 · 감시 182 · 드라이버 405 (알갱이 다시 만들기 18/18) · kgy 블록 266 · 은퇴 93 · ibb θ 158 ·

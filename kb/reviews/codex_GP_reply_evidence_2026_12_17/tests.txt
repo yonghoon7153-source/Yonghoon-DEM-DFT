@@ -1,0 +1,30 @@
+GP fixture test summary | 5c183ed80ace3a1a7f8f43c7e586050e6c7bd378
+Linux CPU, non-root, local mock Git, no production jobs. Commands relative to tools/wad.
+command | rc | checks
+bash test_gbrlx111_preserve_block.sh | 0 | 16/16
+python gb_relax_parent_proofs.py --selftest | 0 | 164/164
+python gb_rigid_separation.py --selftest | 0 | 56/56 263/263 287/287
+python gb_theta_uma.py --selftest | 0 | 405/405
+python theta_v1_kgy_pins.py --selftest | 0 | 35/35
+bash test_stage2_fetch_block_v2.sh | 0 | 175/175
+python relax_uma_d3.py --selftest | 0 | 264/264 (no torch/OmegaConf)
+python theta_v1_kgy_pins.py --check | 0 | 6 code / 19 inputs
+bash watch_gb_theta_uma_ibb.sh --selftest | 0 | 182/182
+bash stage2_submit_testkit.sh --selftest | 0 | 16/16
+bash run_gb_theta_uma_kgy.sh --selftest | 0 | 152/152
+bash test_gbrlx010_rerun_e2e.sh (3.11.14) | 0 | 79/79
+bash test_gbrlx010_rerun_e2e.sh (3.12.3) | 0 | 79/79
+bash test_stage2_gbrlx010r1_block.sh | 0 | 95/95
+bash test_stage2_submit_blocks_v2.sh | 0 | 168/168
+bash test_theta_v1_kgy_block.sh | 1 | 265/266 (j28: commit-tree without Git identity)
+bash test_theta_v1_block.sh | 0 | 93/93
+python gb_relax_mutations.py --selftest | 0 | 44/44 (harness only)
+theta V1 block subset with temporary Git identity | 0 | 35/35
+bash test_theta_v1_kgy_block.sh (temporary Git identity) | 0 | 266/266
+python relax_uma_d3.py --selftest (CPU torch/OmegaConf) | 0 | 266/266
+bash fc.sh (fresh CPU, synthetic) | 0 | 27/27
+
+A/ and C/ JSON: a zero exit alone does not mean the test was successful. Inspect local_origin_changed / marker_in_name_or_content or mock_push / extra_in_blob to detect an unexpected transfer.
+B/ live_fresh: positive rc 0, negative rc 3. No real GPU or model predictions.
+P/ reports record only hashes, booleans, and synthetic boundary checks.
+No assertion of a full mutation pass.

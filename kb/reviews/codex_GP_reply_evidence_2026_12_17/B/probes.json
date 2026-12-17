@@ -1,0 +1,120 @@
+{
+ "ok": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "raw_only": {
+  "bind": false,
+  "aux_loaded": 0
+ },
+ "raw_link": {
+  "bind": false,
+  "aux_loaded": 0
+ },
+ "raw_and_torch": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "read_both": {
+  "bind": false,
+  "aux_loaded": 2
+ },
+ "view_only": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "no_aux": {
+  "bind": true,
+  "aux_loaded": 0,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "extra_during": {
+  "bind": false,
+  "aux_loaded": 2
+ },
+ "extra_in_constructor": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "extra_after": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": true
+ },
+ "subclass": {
+  "bind": false,
+  "aux_loaded": 2
+ },
+ "raw_bind": {
+  "bind": false,
+  "aux_loaded": 2
+ },
+ "raw_seal": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "shape_bind": {
+  "bind": false,
+  "aux_loaded": 2
+ },
+ "shape_seal": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "jd16": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "nonjd_cast": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "same_dtype_ulp": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "jd32_ulp": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "negzero": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "nan_f32_payload_changed": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ },
+ "nan_low_payload_lost": {
+  "bind": true,
+  "aux_loaded": 2,
+  "pre_eval": true,
+  "pre_seal": false
+ }
+}
