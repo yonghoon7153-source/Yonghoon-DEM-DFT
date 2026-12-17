@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 825
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 826
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 616건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 617건)
 - 2026-12-17 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-17 · `kb/reviews/claude_GM_reconcile_dem03_gl_fix_bundle_2026_12_17.md` — GM 처분표 — DEM 요청문 03 GL 고친 묶음 재확인 (Codex 한 곳 · 951ee1440) — 회수 자동 전송 NO-GO · P1 셋 (누출 · 가림 전 PP 신원 · c-scan 합) · 111 은 현장 원본 먼저 보존 · 처분 초안 (서브 12-17) — 고친 묶음 GN 으로 · 사용자 결…
 - 2026-12-17 · `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` — GM 프롬프트 — DEM 요청문 03 GL 고친 묶음 재확인: 2 단계 회수 v2 · 제출 블록 · 402147 → r1 발급 · θ V1 kgy (회수 §4 · 결박 · 판정) — Codex 한 곳 (agy 토큰 없음 · 사용자 12-17) · 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 …
@@ -15,6 +15,9 @@
 - 2026-12-17 · `kb/projects/dem_req03_gbrlx111_preserve_block_2026_12_17.md` — DEM 03 2 단계 — 111 (412183) 현장 원본 보존 블록 (ibb · 전송 없음 · GM 판정 (i) 앞 단계) · 블록 · 가짜 HOME 시험 통과 — 111 이 큐를 떠난 뒤 사용자…
 - 2026-12-17 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · …
 - 2026-12-17 · `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` — DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · 잡 환경 셋 · 큐 먼저 · 2026-12-15 · 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 168/16…
+- 2026-12-17 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
+- 2026-12-17 · `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수) · 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용…
+- 2026-12-17 · `kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-3 블록 (UMA NEB 15 경로 · E3 줄 · G0 ⑥ 고르기 · watch · 회수) · 블록 준비 (12-17 · 결과 전) · 메인 검토 반영 12-17 …
 - 2026-12-16 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
 - 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
@@ -23,10 +26,7 @@
 - 2026-12-16 · `kb/projects/cascade_pool_47_marker_2026_12_16.md` — cascade 풀 '47 종' 표시 — 지금 풀은 계획 91 종 (2026-12-16) · 확정 — 표시 끝 (12-16) · 웹앱 기본 화면은 47 뺌 (12…
 - 2026-12-16 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · GL 리뷰 고침 반영 (대조표 `kb/reviews/claude_GL…
 - 2026-12-16 · `kb/projects/handoff_2026_12_16_evacuation.md` — 대피 인계 — 2026-12-16 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · GL 고친 묶음 둘 검토 · 합침 · θ V1 핀 다시 · 402147 바이트 대조 · kgy V1 블록 · 111 감시) · 준비 끝 — 에이전트 A · B 패치 · 보고 반입 (검토 전) · …
-- 2026-12-16 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
-- 2026-12-16 · `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수) · 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용…
 - 2026-12-16 · `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2) · B (kgy) 끝 12-16 (92b440808) · A (gabia…
-- 2026-12-16 · `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` — S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HTCS 하위 가지) · gabia 받기 끝 (12-16 · 016c90db5) · 판독은 결…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -668,7 +668,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (103)
+## projects/ (104)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -732,7 +732,7 @@
 - `kb/projects/handoff_cei_2026_09_30.md` — CEI (Nd 계면) 인계 카드 — 실험 쪽 1저자에게 작업 양도 (2026-09-30)  (2026-09-30 · 발송 대기 — 외부 리뷰 회신 CM(NO-GO) 이행판 · 사용자가 …)
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
-- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-16 · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …)
+- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-17 · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …)
 - `kb/projects/li2s_glass_bmeas_650k_letter_DA_send_2026_10_19.md` — li2s_glass_bmeas_650k_letter_DA_send_2026_10_19
 - `kb/projects/li2s_glass_control_cost_letter_CS_send_2026_10_05.md` — li2s_glass_control_cost_letter_CS_send_2026_10_05
 - `kb/projects/li2s_glass_control_readout_letter_CX_send_2026_10_14.md` — li2s_glass_control_readout_letter_CX_send_2026_10_14
@@ -740,8 +740,9 @@
 - `kb/projects/li2s_glass_external_first_author_letter_2026_09_25.md` — li2s 소셀 유리 MD — 외부 1저자에게 보내는 보고 · 질문 (파일럿 결과 · 갈래0 멈춤 · 게이트 A 두 판 · Q1–Q8)  (2026-09-25 · 초안 — 사용자(실행자) 검토 뒤 외부 1저자에게 발송 · 판정은 외…)
 - `kb/projects/li2s_glass_external_first_author_report_2026_09_26.md` — li2s 소셀 유리 MD — 회신 CC 이행 보고 (외부 1저자에게) · B 실측 3 건 · 카드 개정 초안 확인 요청 · 400 K prod 800 ps 채택 제안  (2026-09-26 · 초안 — 사용자(실행자 · 카드 저자) 검토 뒤 외부 1저자에게 발송…)
 - `kb/projects/li2s_glass_external_first_author_report_send_2026_09_26.md` — li2s_glass_external_first_author_report_send_2026_09_26
-- `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수)  (2026-12-16 · 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용…)
+- `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수)  (2026-12-17 · 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용…)
 - `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2)  (2026-12-16 · B (kgy) 끝 12-16 (92b440808) · A (gabia…)
+- `kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md` — Li₂S 양극 도핑 0 단계 — kgy S0-3 블록 (UMA NEB 15 경로 · E3 줄 · G0 ⑥ 고르기 · watch · 회수)  (2026-12-17 · 블록 준비 (12-17 · 결과 전) · 메인 검토 반영 12-17 …)
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
 - `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)

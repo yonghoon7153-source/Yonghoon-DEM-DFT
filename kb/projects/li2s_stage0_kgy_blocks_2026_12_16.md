@@ -1,7 +1,7 @@
 ---
 title: Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수)
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [li2s-cathode, li2s-doping, stage0, paste-blocks, kgy, uma, qe-gpu, g0]
 status: 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용자 '권고대로 kgy로 0단계 블록 만들어줘' (12-16) · 메인 세션 검토 12-16 (li2s_screen 지문 → d0292a02 · 시험만 더한 판) · 봉인 0ddb3b2d… 위에서만 돈다 · ⏭ 사용자가 S0-1 블록을 kgy 에 붙인다
 confidence: medium
@@ -187,9 +187,13 @@ cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file 
 
 이번 묶음은 S0-1 · S0-2 까지예요. 뒤 블록은 S0-1 · S0-2 의 원자료가 들어온 뒤 (C* · 풀어낸 상태 · 첫 scf 벽시계를 보고) 만들고, 블록마다 결과 전 기준을 먼저 적어요.
 
+⏩ 12-17 — S0-3 블록은 `kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md` 에 있어요 (회수된 원자료 `db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0` 에서 시작).
+S0-3 이 구동기 · 러너 · 감시를 넓혀서 위 S0-1 블록의 지문 셋 (그 세 파일) 은 이제 지금 파일과 달라요 — S0-1 은 회수가 끝나 이 블록을 다시 붙일 일이 없어요 (붙이면 ④ 에서 멈춰요).
+블록 시험 `tools/doping/test_stage0_kgy_run_blocks.sh` 는 S0-1 블록이 박은 판 (커밋 `fdabc0e8d`) 을 꺼내 돌아요.
+
 | 블록 | 어디 | 하는 일 | S0-1 · S0-2 에서 받는 것 |
 |---|---|---|---|
-| S0-3 | kgy GPU · UMA | C* 의 UMA NEB — 탈출 홉 · 먼 홉 (카드 G1 입력) | `picks/forward/*_cstar.json` · `picks/picks.json` |
+| S0-3 | kgy GPU · UMA | C* 의 UMA NEB — 탈출 홉 · 먼 홉 (카드 G1 입력) · ⏩ 12-17 블록 노트 `li2s_stage0_s03_kgy_blocks_2026_12_17.md` | `picks/forward/*_cstar.json` · `picks/picks.json` |
 | S0-4 | kgy GPU · QE | DFT E4 — 이온 이완 4 + 고정 점유 nscf 5 (띠틈 규율 = fixed nscf) · 역방향 4 의 구조 | 앞방향 구조 · scf 전하밀도 (파동함수는 지웠어요) |
 | S0-5 | kgy GPU · QE | DFT NEB 2 경로 · 역방향 끝점 4 | S0-3 의 경로 · 앞방향 구조 |
 | S0-6 | kgy GPU · UMA | 역방향 — DFT 구조 8 에서 UMA 단일점 | S0-4 · S0-5 의 DFT 구조 |

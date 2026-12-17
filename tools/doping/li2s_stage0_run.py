@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Li₂S 양극 도핑 0 단계 — kgy 첫 계산 구동기 (S0-1 UMA 이완 · 고르기 · E2 · 앞방향 11 구조 + QE scf 입력 / S0-2 QE scf 회수).
+"""Li₂S 양극 도핑 0 단계 — kgy 계산 구동기 (S0-1 UMA 이완 · 고르기 · E2 · 앞방향 11 구조 + QE scf 입력 / S0-2 QE scf 회수 /
+S0-3 UMA NEB — 탈출 · 첫 껍질 · 먼 경로 · E3 줄 · G0 ⑥ 고르기).
 (트랙 Li₂S 양극 도핑 · 1저자 = 재민 · 계산 쪽 결정 = 사용자 · 카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json ·
- 봉인 매니페스트 db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json · 블록 노트 kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md)
+ 봉인 매니페스트 db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json · 블록 노트 kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md ·
+ S0-3 블록 노트 kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md)
 
   python3 tools/doping/li2s_stage0_run.py --selftest
   python3 tools/doping/li2s_stage0_run.py plan  --expect-seal <봉인>
@@ -11,8 +13,13 @@
   python3 tools/doping/li2s_stage0_run.py picks --expect-seal <봉인> --run R                  [GPU · UMA 조금]
   python3 tools/doping/li2s_stage0_run.py qe-check   --expect-seal <봉인> --run R --role ROLE  (0 끝 · 2 끝났는데 나쁨 · 3 없음/덜 끝남)
   python3 tools/doping/li2s_stage0_run.py qe-collect --expect-seal <봉인> --run R
-  python3 tools/doping/li2s_stage0_run.py status     --expect-seal <봉인> --run R [--write-verdict]
-  python3 tools/doping/li2s_stage0_run.py export     --expect-seal <봉인> --run R --out DIR
+  python3 tools/doping/li2s_stage0_run.py status     --expect-seal <봉인> --run R [--write-verdict]   (S0-3 폴더면 S0-3 판정 줄)
+  python3 tools/doping/li2s_stage0_run.py export     --expect-seal <봉인> --run R --out DIR           (S0-3 폴더면 S0-3 묶음)
+  S0-3 (원자료 K = 회수된 S0 묶음 · H = 그 SHA256SUMS 의 sha256 — 블록이 박는다):
+  python3 tools/doping/li2s_stage0_run.py neb-plan    --expect-seal <봉인> --src K --src-sums H [--expect-plan SPEC]   (검사 · CPU)
+  python3 tools/doping/li2s_stage0_run.py neb-init    --expect-seal <봉인> --src K --src-sums H --run R [--expect-plan SPEC]
+  python3 tools/doping/li2s_stage0_run.py neb         --expect-seal <봉인> --src K --src-sums H --run R --shard i/n   [GPU · UMA]
+  python3 tools/doping/li2s_stage0_run.py neb-collect --expect-seal <봉인> --src K --src-sums H --run R
 
 하는 일 (결정은 카드 · 봉인 매니페스트 · 블록 노트의 '결과 전 기준' 에 있다 — 여기서 새로 정하지 않는다):
   · 묶음 다섯 (봉인 3×3×3 셀 · host.uma 격자) — CuI = Cu 8c + I 4a + 공공 1 (전수 105) · Zr8c = Zr 8c + 공공 3 (전수 1,248) ·
@@ -23,6 +30,16 @@
     풀어낸 상태 이완 → e2_record → 앞방향 11 구조 (UMA 단일점 힘 · local = D07 · geometry_hash) → PP 해시 확인 → QE scf 입력 11.
   · qe-check · qe-collect: pw.x 출력 (마지막 PWSCF 실행) 을 판정 — 판 = 봉인 · GPU 줄 · 원자 수 · 좌표 = 입력 · 수렴 · '!' 하나 ·
     힘 nat 줄 (Ry/au → eV/Å) · JOB DONE → G0 앞방향 행 (gate_g0 형식) · 벽시계.
+  · S0-3 (카드 §2 E3 · §4 G0 ⑥ · §11 UMA_NEB): 회수된 S0 묶음 (지문 = 블록) 의 C* · 풀어낸 상태를 출발점으로 —
+    경로 계획 = (나) 탈출 li2s_orbits.escape_hops (D04) · li2s_screen.expected_escape_hops_for_orbit 와 대조 /
+    (가) 첫 껍질 first_shell_hops (8c 만 있는 묶음은 정의 안 됨 · 기록만) / (다) 먼 far_hop (풀어낸 상태에서 옮긴 공공) ·
+    경로마다 끝점 이완 (매니페스트 uma_relax · 이미 이완된 시작 구조는 FIRE 0 걸음) → 자리 검사 → li2s_screen.uma_neb
+    (매니페스트 uma_neb · D01–D03 · D02 띠 fmax 는 봉인된 D02 글에서) → neb_profile → JSONL 한 줄 (바로 flush · fsync) ·
+    다시 돌면 같은 봉인 · 원자료 · 계획의 기록은 건너뛴다 (failed 기록도 기록이다 — 다시 안 돈다) ·
+    실패 경로 (끝점 이완 미수렴 · NEB 미수렴 · 판독 실패) 는 failed 로 적고 다음 경로로 간다 (S0-1 U 단계와 같은 꼴 · 12-17) ·
+    neb-collect = 기록으로 곡선 판독을 다시 셈 → e3_summary (묶음마다 · failed 는 그대로 번진다) · G0 ⑥ 고르기 (Zr 상태 = 원자료
+    qe_collect 의 DFT 단일점 · pick_lower_state · 홉 = lowest_escape — 그 상태 · Cu/I 의 탈출 홉이 다 ok 일 때만) → neb_collect/ 를 쓰고,
+    실패 경로가 있거나 고르기가 안 되면 그 뒤에 멈춘다 (멈춤 자리 C — 사용자 결정 · 다시 붙여도 같은 자리).
 
 ⛔ 이 도구가 못 하는 것
   · G0 판정을 내지 않는다 — 역방향 8 (E4 이온 이완 4 · NEB 끝점 4) 은 S0-4 · S0-5 뒤다. qe-collect 는 gate_g0 에 앞방향 행만 넣어
@@ -32,6 +49,10 @@
   · 실제 UMA · QE 수치는 selftest 가 못 본다 — selftest 는 장난감 격자 계산기 (_ToyLattice) · 가짜 fairchem 모듈 · 가짜 QE 출력 위에서 돈다.
   · fairchem 이 체크포인트를 hf_hub_download 밖의 길로 열면 '연 파일을 하나로 못 잡았다' 로 멈춘다 (조용히 넘어가지 않는다 — 그 길은 모른다).
   · QE 출력 형식이 7.4.1 과 다르면 (줄 모양이 바뀌면) '덜 끝남/나쁨' 으로 읽고 멈춘다 — 다른 판을 해석하려 하지 않는다.
+  · S0-3: NEB 가 수렴한 곡선이 진짜 최소 에너지 경로인지 · 끝점 이완이 가장 깊은 분지에 들었는지 보증하지 않는다 (안장점 하나 ·
+    구경꾼 0.8 Å 검사와 자리 검사만) · 장벽의 크기를 판정하지 않는다 (G0 ⑥ 숫자 판정은 S0-5 DFT NEB 뒤 · 문턱은 판독기 gate_g0) ·
+    협동 이동 (Li 여럿이 같이 뛰는 길) 을 찾지 않는다 · 상 수 · CI 차례 · 접선은 li2s_screen.uma_neb 가 정하므로 매니페스트가
+    그와 다르면 멈출 뿐 다른 꼴을 돌리지 않는다 · watch 의 걸음 · fmax · CI 표시는 FIRE 로그 줄을 읽은 것이다 (기록 값은 uma_neb 가 준다).
 """
 from __future__ import annotations
 
@@ -434,8 +455,9 @@ def _expected_set(name):
     return _EXP_SETS[name]
 
 
-def read_jsonl(ctx, path, tolerate_tail=False):
-    """JSONL 기록 → 목록. 잘린 마지막 줄은 멈춤 (tolerate_tail=True 면 그 줄만 건너뜀 — 다른 조각이 쓰는 중일 때)."""
+def read_jsonl(ctx, path, tolerate_tail=False, validate=None):
+    """JSONL 기록 → 목록. 잘린 마지막 줄은 멈춤 (tolerate_tail=True 면 그 줄만 건너뜀 — 다른 조각이 쓰는 중일 때).
+    validate = 줄마다 검사 (기본 validate_record — S0-3 경로 기록은 validate_neb_record 를 묶어 준다)."""
     if not os.path.exists(path):
         return []
     with open(path, 'rb') as fh:
@@ -454,7 +476,7 @@ def read_jsonl(ctx, path, tolerate_tail=False):
             rec = json.loads(raw.decode('utf-8'), object_pairs_hook=S._no_duplicate_keys)
         except ValueError as e:
             raise Stop(f'{where}: JSON 오류 ({e})')
-        validate_record(ctx, rec, where)
+        (validate or validate_record)(ctx, rec, where)
         out.append(rec)
     return out
 
@@ -1037,7 +1059,9 @@ def _count_states(R):
 
 
 def verdict(R):
-    """결과 전 기준 (노트 '결과 전 기준') 과 대조한 한 줄 — 멈춤은 실패가 아니라 미리 정한 멈춤 자리다."""
+    """결과 전 기준 (노트 '결과 전 기준') 과 대조한 한 줄 — 멈춤은 실패가 아니라 미리 정한 멈춤 자리다. S0-3 폴더면 verdict_s03."""
+    if is_s03_run(R):
+        return verdict_s03(R)
     n, _ = _count_states(R)
     total = sum(sum(v.values()) for v in n.values())
     plan = sum(EXPECTED_N.values())
@@ -1121,7 +1145,7 @@ def fix_tail(R, log=print):
         except PermissionError:
             raise Stop('러너 PID 를 확인하지 못했다 — 끝난 뒤에')
     moved = []
-    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')]:
+    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')] + neb_rec_paths(R):
         if not os.path.exists(p):
             continue
         data = open(p, 'rb').read()
@@ -1133,7 +1157,7 @@ def fix_tail(R, log=print):
         with open(p, 'r+b') as fh:
             fh.truncate(cut)
         moved.append((os.path.basename(p), len(data) - cut))
-        log(f'  {os.path.basename(p)}: 잘린 꼬리 {len(data) - cut} 바이트 → {os.path.basename(p)}.torn (그 배치는 다시 돈다)')
+        log(f'  {os.path.basename(p)}: 잘린 꼬리 {len(data) - cut} 바이트 → {os.path.basename(p)}.torn (그 배치 · 경로는 다시 돈다)')
     if not moved:
         log('  잘린 줄 없음')
     return moved
@@ -1237,6 +1261,874 @@ def export_run(ctx, R, out, log=print):
     return state
 
 
+# ---------------------------------------------------------------- S0-3 (UMA NEB · 카드 §2 E3 · §4 G0 ⑥ · §11 UMA_NEB)
+SCHEMA_S03_RUN = 'li2s_s03_run/v1'
+SCHEMA_S03_PLAN = 'li2s_s03_plan/v1'
+SCHEMA_S03_REC = 'li2s_s03_neb/v1'
+SCHEMA_S03_E3 = 'li2s_s03_e3/v1'
+NEB_KINDS = ('escape', 'first_shell', 'far')
+NEB_KIND_KO = {'escape': '탈출', 'first_shell': '첫 껍질', 'far': '먼'}
+NEB_FLAGS = ('site_reconstructed', '안장점 하나 아님')
+HOP_KEYS = ('from', 'to', 'multiplicity', 'final_orbit', 'hop_id')
+SRC_ROLES = tuple(f'{f}_{k}' for f in VAC_FAMILIES for k in ('cstar', 'released'))
+SRC_FILES = (('run_meta.json', 'software.json', 'export_state.json', 'picks/picks.json', 'picks/e2.json', 'picks/index.json',
+              'collect/qe_collect.json') + tuple(f'picks/forward/{r}.json' for r in SRC_ROLES))
+SRC_QE_ROLES = ('CuI_cstar', 'Zr8c_cstar', 'Zr4b_cstar')
+D02_STAGED_RE = re.compile(r'CI 없는 띠 \(fmax ([0-9]+(?:\.[0-9]+)?)\) → CI \(fmax ([0-9]+(?:\.[0-9]+)?)\) · 합계 ([0-9]+) 걸음')
+HOP_T_K = 300.0          # 홉 수 검산 한 줄의 온도 (D-2026-09-27 · 기록용 — 문장에 쓸 때는 T 를 그 자리에서 다시 적는다)
+
+
+def is_s03_run(R):
+    """S0-3 실행 폴더인가 — neb_meta.json (neb-init 뒤) 또는 러너가 처음에 쓰는 run.mode = S03 (CHECK 에서 멈춰도 S0-3 판정 줄)."""
+    if os.path.exists(os.path.join(R, 'neb_meta.json')):
+        return True
+    try:
+        return open(os.path.join(R, 'run.mode'), encoding='utf-8').read().strip() == 'S03'
+    except OSError:
+        return False
+
+
+def neb_settings(ctx):
+    """봉인 매니페스트 uma_neb · uma_relax · D01–D04 → NEB 설정 (여기 두 번째 사본을 두지 않는다 — 매니페스트에서 읽는다).
+    상 수 · CI · IDPP · FIRE 는 li2s_screen.uma_neb 가 쓰는 꼴과 같아야 한다 (다르면 Stop — 다른 꼴을 돌리지 않는다).
+    D02 staged 의 띠 fmax 는 봉인된 D02 선택지 글 ('CI 없는 띠 (fmax …) → CI (fmax …) · 합계 … 걸음') 에서 읽고
+    그 글의 CI fmax · 걸음이 uma_neb 와 같은지 본다."""
+    m = ctx['m']
+    un = m.get('uma_neb')
+    if not isinstance(un, dict):
+        raise Stop('매니페스트에 uma_neb 가 없다')
+    bad = []
+    if un.get('images') != S.UMA_NEB['images']:
+        bad.append(f"상 {un.get('images')!r} ≠ li2s_screen.uma_neb 가 세는 {S.UMA_NEB['images']}")
+    if un.get('climb') is not True:
+        bad.append(f"climb {un.get('climb')!r} (카드 §11 CI)")
+    if un.get('initial_path') != 'idpp':
+        bad.append(f"첫 경로 {un.get('initial_path')!r} (idpp 만)")
+    if un.get('optimizer') != 'FIRE':
+        bad.append(f"최적화기 {un.get('optimizer')!r} (FIRE 만)")
+    spring, fmax, steps = _fin(un.get('spring_eV_A2')), _fin(un.get('fmax_eV_A')), un.get('steps')
+    if spring is None or spring <= 0 or fmax is None or fmax <= 0:
+        bad.append(f'스프링 · fmax {spring!r} · {fmax!r}')
+    if not isinstance(steps, int) or isinstance(steps, bool) or steps < 1:
+        bad.append(f'걸음 {steps!r}')
+    if bad:
+        raise Stop('매니페스트 uma_neb — ' + ' · '.join(bad) + ' — 이 구동기는 그 꼴을 돌리지 않는다')
+    try:
+        d01, d02, d03, d04 = (S.need(ctx['dec'], k) for k in ('D01', 'D02', 'D03', 'D04'))
+    except ValueError as e:
+        raise Stop(f'D01–D04 결정 — {e}')
+    band = None
+    if d02 == 'staged':
+        txt = next((((d.get('options') or {}).get('staged')) for d in m.get('open_decisions') or [] if d.get('id') == 'D02'), None)
+        mm = D02_STAGED_RE.search(txt or '')
+        if not mm:
+            raise Stop('D02 staged 글에서 띠 fmax · CI fmax · 걸음을 못 읽었다 (봉인 글의 꼴이 다르다)')
+        band, ci_f, tot = float(mm.group(1)), float(mm.group(2)), int(mm.group(3))
+        if ci_f != fmax or tot != steps or not band > fmax:
+            raise Stop(f'D02 글 (띠 {band} → CI {ci_f} · 합계 {tot} 걸음) 이 uma_neb (fmax {fmax} · {steps} 걸음) 와 맞지 않는다')
+    return {'spring_eV_A2': spring, 'fmax_eV_A': fmax, 'steps': steps, 'band_fmax_eV_A': band, 'images': un['images'],
+            'n_images_total': un['images'] + 2 if d01 == 'interior' else un['images'], 'D01': d01, 'D02': d02, 'D03': d03, 'D04': d04,
+            'relax': {'fmax_eV_A': ctx['fmax'], 'steps': ctx['steps'], 'optimizer': 'FIRE', 'cell': 'fixed'}}
+
+
+def _src_row(ctx, rel, role, f, kind, row, fsha, ixe):
+    """원자료 앞방향 행 하나 — 형식 · index 지문 · 좌표 · geometry_hash · 셀 · 배치 이름 · 원자 순서 · 조성 · UMA 값 · 자리."""
+    where = f'{rel}: {role}'
+    if row.get('schema') != SCHEMA_FWD or row.get('role') != role or row.get('family') != f or row.get('kind') != kind:
+        raise Stop(f'{where} — 앞방향 행 형식 · 역할이 아니다')
+    if not isinstance(ixe, dict) or ixe.get('forward_json_sha256') != fsha or ixe.get('geometry_hash') != row.get('geometry_hash'):
+        raise Stop(f'{where} — picks/index.json 의 지문 · geometry_hash 와 다르다')
+    syms, pos = row.get('symbols'), row.get('positions_A')
+    try:
+        P = np.asarray(pos, float)
+    except (TypeError, ValueError):
+        P = np.zeros((0, 3))
+    if not isinstance(syms, list) or P.shape != (len(syms), 3) or not np.isfinite(P).all():
+        raise Stop(f'{where} — 좌표가 (nat, 3) 유한 배열이 아니다')
+    gh = geometry_hash(row.get('cell_A'), syms, pos)
+    if gh != row.get('geometry_hash'):
+        raise Stop(f'{where} — geometry_hash 가 좌표 · 원소 · 셀과 맞지 않는다 (행이 바뀌었다)')
+    if not np.allclose(np.asarray(row['cell_A'], float), ctx['cell_A'], atol=1e-9, rtol=0) or _fin(row.get('a_conv_A')) != ctx['a_uma']:
+        raise Stop(f'{where} — 셀 · 격자상수가 봉인 host.uma 3×3×3 과 다르다')
+    try:
+        x, v = tuple(int(i) for i in row['X']), tuple(int(i) for i in row['V'])
+        oid_ok = family_obj(f).orbit_id(x, v) == row.get('orbit_id')
+    except (KeyError, TypeError, ValueError):
+        oid_ok = False
+    if not oid_ok:
+        raise Stop(f'{where} — X · V 의 정규 궤도가 orbit_id 와 다르다')
+    at, smap = build(ctx, f, x, v)
+    if at.get_chemical_symbols() != syms or [list(s) for s in smap] != row.get('smap'):
+        raise Stop(f'{where} — 원자 순서 · 자리표가 배치로 다시 만든 것과 다르다')
+    if composition(syms) != S.G0_ROLE_COMPOSITION[role]:
+        raise Stop(f'{where} — 조성 {composition(syms)} ≠ {S.G0_ROLE_COMPOSITION[role]}')
+    u = row.get('uma') or {}
+    try:
+        u_ok = S.check(u.get('energy'))['status'] == 'ok' and _fin(u.get('energy_sp_eV')) is not None
+    except S.TypedError:
+        u_ok = False
+    if not u_ok:
+        raise Stop(f'{where} — UMA 이완 에너지 (ok) · 단일점이 없다')
+    if site_check_pos(ctx, pos, [tuple(s) for s in smap], syms)['reconstructed']:
+        raise Stop(f'{where} — 원자료 좌표가 자리 검사에서 바뀜 (S0-1 은 ok 로 골랐다)')
+    return row
+
+
+def load_src(ctx, src, src_sums):
+    """S0 원자료 (회수 묶음 db/raw/…/kgy_s0) → S0-3 가 쓰는 것. 블록 지문 (그 폴더 SHA256SUMS 의 sha256) → SHA256SUMS →
+    쓰는 파일 열셋의 sha256 → 봉인 · S0-1 계획 · 판 · 서로 맞물림 (picks ↔ 행 · e2 승자 ↔ 풀어낸 행 · far_site · qe_collect ↔ 행) 차례로 본다.
+    하나라도 다르면 Stop (다른 원자료로 돌리지 않는다)."""
+    if not isinstance(src_sums, str) or not re.fullmatch(r'[0-9a-f]{64}', src_sums):
+        raise Stop(f'--src-sums 는 64 자리 소문자 16진 (원자료 SHA256SUMS 의 sha256) ({src_sums!r})')
+    d = os.path.abspath(src)
+    rel = os.path.relpath(d, ROOT)
+    if rel == '.' or rel.startswith('..') or os.path.isabs(rel):   # 저장소 밖 (시험 대역) — 기록에 절대 경로 (홈) 를 남기지 않는다
+        rel = 'outside-root/' + os.path.basename(d)
+    sp = os.path.join(d, 'SHA256SUMS')
+    if not os.path.isfile(sp):
+        raise Stop(f'{rel}/SHA256SUMS 가 없다')
+    if S._sha256_file(sp) != src_sums:
+        raise Stop(f'{rel}/SHA256SUMS 지문 ≠ 블록 지문 {src_sums[:12]}… — 다른 원자료라 쓰지 않는다')
+    sums = {}
+    for n, ln in enumerate(open(sp, encoding='utf-8').read().splitlines(), 1):
+        mm = re.fullmatch(r'([0-9a-f]{64})  (\S.*)', ln)
+        if not mm or mm.group(2) in sums:
+            raise Stop(f'{rel}/SHA256SUMS {n} 번째 줄 형식 · 중복')
+        sums[mm.group(2)] = mm.group(1)
+    for fn in SRC_FILES:
+        p = os.path.join(d, fn)
+        if fn not in sums:
+            raise Stop(f'{rel}: {fn} 가 SHA256SUMS 에 없다')
+        if not os.path.isfile(p) or S._sha256_file(p) != sums[fn]:
+            raise Stop(f'{rel}: {fn} 의 sha256 ≠ SHA256SUMS (원자료가 바뀌었다)')
+    J = {fn: _read_json(os.path.join(d, fn)) for fn in SRC_FILES}
+    other = [fn for fn in SRC_FILES if fn != 'export_state.json' and J[fn].get('manifest_sha256') != ctx['seal']]
+    if other:
+        raise Stop(f'{rel}: {other[0]} 이 다른 봉인으로 만들어졌다 — 섞지 않는다 (사용자 결정)')
+    if {k: v for k, v in J['run_meta.json'].items() if k != 'created'} != _run_meta(ctx)[1]:
+        raise Stop(f'{rel}: run_meta 가 이번 봉인의 S0-1 계획 · 설정과 다르다')
+    es = J['export_state.json']
+    vd = str(es.get('verdict') or '')
+    if not (es.get('picks') is True and es.get('collect') is True and vd.startswith('판정 S0-1 기준 채움') and 'S0-2 기준 채움' in vd):
+        raise Stop(f'{rel}: S0-1 · S0-2 기준을 채운 회수 묶음이 아니다 (export_state 판정 줄)')
+    sw = J['software.json']
+    if sw.get('fairchem') != ctx['sw']['fairchem'] or sw.get('ase') != ctx['sw']['ase'] or sw.get('checkpoint_sha256') != ctx['ck_sha']:
+        raise Stop(f'{rel}: S0 의 fairchem · ase 판 · 체크포인트가 봉인과 다르다 (software.json)')
+    pk, e2, ix, qc = J['picks/picks.json'], J['picks/e2.json'], J['picks/index.json'], J['collect/qe_collect.json']
+    if (pk.get('schema'), e2.get('schema'), ix.get('schema'), qc.get('schema')) != (
+            'li2s_s0_picks/v1', 'li2s_s0_e2/v1', 'li2s_s0_index/v1', 'li2s_s0_qe_collect/v1'):
+        raise Stop(f'{rel}: picks · e2 · index · qe_collect 형식이 아니다')
+    ixr = {r.get('role'): r for r in ix.get('roles') or [] if isinstance(r, dict)}
+    rows, far, ws = {}, {}, {}
+    for f in VAC_FAMILIES:
+        for kind in ('cstar', 'released'):
+            role = f'{f}_{kind}'
+            fn = f'picks/forward/{role}.json'
+            rows[role] = _src_row(ctx, rel, role, f, kind, J[fn], sums[fn], ixr.get(role))
+        c, r = rows[f + '_cstar'], rows[f + '_released']
+        if (pk.get('cstar') or {}).get(f) != c['orbit_id']:
+            raise Stop(f'{rel}: picks.json 의 C* ({f}) ≠ {f}_cstar 행')
+        fe = (e2.get('families') or {}).get(f) or {}
+        win = fe.get('released_winner') or {}
+        w = win.get('w')
+        if (fe.get('cstar_orbit') != c['orbit_id'] or win.get('orbit_id') != r['orbit_id'] or (r.get('source') or {}).get('w') != w
+                or isinstance(w, bool) or not isinstance(w, int) or w not in c['V'] or list(r['X']) != list(c['X'])):
+            raise Stop(f'{rel}: e2.json 승자 ({f}) ≠ {f}_released 행 (C* · w · 배치)')
+        fs = O.far_site(family_obj(f), tuple(c['X']), tuple(c['V']), int(w), a_conv=ctx['a_uma'])
+        if fs['released_orbit'] != r['orbit_id'] or sorted(fs['released']['V']) != sorted(int(i) for i in r['V']):
+            raise Stop(f'{rel}: {f}_released 가 far_site (w={w}) 가 고른 자리와 다르다')
+        far[f], ws[f] = fs, int(w)
+    qe = {}
+    for role in SRC_QE_ROLES:
+        q = (qc.get('roles') or {}).get(role) or {}
+        e = _fin(q.get('energy_eV'))
+        if e is None or q.get('geometry_hash') != rows[role]['geometry_hash']:
+            raise Stop(f'{rel}: qe_collect {role} — DFT 단일점 에너지가 없거나 geometry_hash ≠ 앞방향 행')
+        qe[role] = e
+    return {'dir': d, 'rel': rel, 'sums': src_sums, 'rows': rows, 'far': far, 'w': ws, 'qe': qe}
+
+
+def _hop_id(h):
+    """li2s_screen.expected_escape_hops_for_orbit 의 hop_id 꼴 그대로 ('<from>-><to>|<끝 궤도>')."""
+    return f"{int(h['from'])}->{int(h['to'])}|{h['final_orbit']}"
+
+
+def neb_plan(ctx, st, src):
+    """C* · 풀어낸 상태 → 경로 계획 (카드 §2 E3). (나) 탈출 = li2s_orbits.escape_hops (Cu/I 는 D04) — li2s_screen.expected_escape_hops_for_orbit
+    가 C* 이름에서 따로 낸 hop_id 목록과 같아야 한다 (다르면 Stop) · (가) 첫 껍질 = first_shell_hops (8c 만 있는 묶음은 정의 안 됨 —
+    경로 없음 · 이유 기록 · 순위에 안 쓴다) · (다) 먼 = far_hop (풀어낸 상태에서 옮긴 공공 · near = 남은 결함에 가까운 끝)."""
+    fams, paths = {}, []
+    for f in VAC_FAMILIES:
+        fs, fam = FAMILIES[f], family_obj(f)
+        c, r = src['rows'][f + '_cstar'], src['rows'][f + '_released']
+        x, v = tuple(int(i) for i in c['X']), tuple(int(i) for i in c['V'])
+        esc = O.escape_hops(fam, x, v, cu_i_escape=(st['D04'] if fam.k_x else None))
+        try:
+            exp = S.expected_escape_hops_for_orbit(c['orbit_id'], fs['site'], fs['k_v'], ctx['dec'])
+        except ValueError as e:
+            raise Stop(f'{f}: expected_escape_hops_for_orbit 거부 — {e}')
+        ids = [_hop_id(h) for h in esc]
+        if ids != exp['hop_ids'] or bool(esc) is not exp['has_first_shell_vacancy']:
+            raise Stop(f"{f}: 계획한 탈출 홉 {len(ids)} 개 ≠ expected_escape_hops_for_orbit {len(exp['hop_ids'])} 개 "
+                       f"(C* {c['orbit_id']}) — 수가 달라 돌리지 않는다")
+        try:
+            first, first_note = O.first_shell_hops(fam, x, v), None
+        except O.Undefined as e:
+            first, first_note = [], str(e)
+        xr, vr = tuple(int(i) for i in r['X']), tuple(int(i) for i in r['V'])
+        fh = O.far_hop(fam, xr, vr, int(src['far'][f]['site']), a_conv=ctx['a_uma'])
+        near_far = 'final' if fh['d_to_A'] < fh['d_from_A'] - 1e-9 else 'initial'
+        fams[f] = {'cstar_orbit': c['orbit_id'], 'cstar_geometry_hash': c['geometry_hash'], 'X': list(x), 'V': list(v),
+                   'released_orbit': r['orbit_id'], 'released_geometry_hash': r['geometry_hash'], 'released_V': list(vr),
+                   'w': int(src['w'][f]), 'far_site': int(src['far'][f]['site']), 'has_first_shell_vacancy': bool(esc),
+                   'escape_hop_ids': ids, 'first_shell_note': first_note, 'near_sets': O.vacancy_near_sets(fam, x, v),
+                   'far_hop': {k: fh[k] for k in ('from', 'to', 'd_from_A', 'd_to_A', 'n_tied', 'n_tied_after_sum', 'final_orbit')},
+                   'far_near': near_far}
+        for kind, hops, role, near in (('escape', esc, f + '_cstar', 'initial'), ('first_shell', first, f + '_cstar', 'initial'),
+                                       ('far', [fh], f + '_released', near_far)):
+            for h in hops:
+                hid = _hop_id(h)
+                paths.append({'idx': len(paths) + 1, 'path_id': f'{f}:{kind}:{hid}', 'family': f, 'kind': kind, 'source_role': role,
+                              'from': int(h['from']), 'to': int(h['to']), 'multiplicity': int(h.get('multiplicity', 1)),
+                              'final_orbit': h['final_orbit'], 'hop_id': hid, 'near': near})
+    cnt = {(f, k): sum(p['family'] == f and p['kind'] == k for p in paths) for f in VAC_FAMILIES for k in NEB_KINDS}
+    spec = ';'.join(f"{f}={cnt[f, 'escape']},{'-' if fams[f]['first_shell_note'] else cnt[f, 'first_shell']},{cnt[f, 'far']}"
+                    for f in VAC_FAMILIES)
+    return {'schema': SCHEMA_S03_PLAN, 'manifest_sha256': ctx['seal'], 'src_rel': src['rel'], 'src_sums': src['sums'],
+            'decisions': {k: st[k] for k in ('D01', 'D02', 'D03', 'D04')}, 'families': fams, 'paths': paths, 'spec': spec,
+            'n_paths': len(paths)}
+
+
+def plan_line(plan, st):
+    parts = []
+    for f in VAC_FAMILIES:
+        n = {k: sum(p['family'] == f and p['kind'] == k for p in plan['paths']) for k in NEB_KINDS}
+        fst = '— (정의 안 됨 · 8c 만)' if plan['families'][f]['first_shell_note'] else str(n['first_shell'])
+        parts.append(f"{f} 탈출 {n['escape']} · 첫 껍질 {fst} · 먼 {n['far']}")
+    return (f"경로 계획 — {' | '.join(parts)} = {plan['n_paths']} 경로 ({plan['spec']}) · 상 {st['n_images_total']} · "
+            f"{'CI 단계 (띠 → CI)' if st['D02'] == 'staged' else 'CI 처음부터'} · {st['D03']} · Cu/I {st['D04']} · "
+            f"원자료 {plan['src_sums'][:12]}… · 봉인 {plan['manifest_sha256'][:12]}…")
+
+
+def check_expect_plan(plan, spec):
+    """블록이 박은 경로 수 (예 'CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1' — 묶음마다 탈출 · 첫 껍질 · 먼) 와 계획이 같아야 한다."""
+    if spec is None:
+        return
+    if str(spec).strip() != plan['spec']:
+        raise Stop(f"경로 계획 {plan['spec']} ≠ 블록이 기대한 {spec!r} — 경로 수가 달라 돌리지 않는다 (사용자 결정)")
+
+
+def _plan_sha(plan):
+    return hashlib.sha256(S._canon_json(plan)).hexdigest()
+
+
+def _neb_meta(ctx, st, plan):
+    return {'schema': SCHEMA_S03_RUN, 'manifest_sha256': ctx['seal'], 'src_rel': plan['src_rel'], 'src_sums': plan['src_sums'],
+            'plan_sha256': _plan_sha(plan), 'spec': plan['spec'], 'n_paths': plan['n_paths'], 'settings': st, 'a_conv_A': ctx['a_uma']}
+
+
+def _same_neb_meta(R, meta, plan):
+    mp = os.path.join(R, 'neb_meta.json')
+    if not os.path.exists(mp):
+        raise Stop(f'{_rel(mp)} 이 없다 — neb-init 먼저 (러너가 한다)')
+    old = _read_json(mp)
+    if meta != {k: v for k, v in old.items() if k != 'created'}:
+        raise Stop(f'{_rel(mp)} 이 이번 봉인 · 원자료 · 계획 · 설정과 다르다 — 섞지 않는다 (다른 폴더를 쓰거나 사용자 결정)')
+    if _read_json(os.path.join(R, 'neb_plan.json')) != plan:
+        raise Stop(f'{_rel(R)}/neb_plan.json 이 이번 계획과 다르다 — 섞지 않는다')
+
+
+def neb_init(ctx, st, plan, R):
+    """S0-3 실행 폴더 — neb_meta.json (봉인 · 원자료 지문 · 계획 해시 · 설정) · neb_plan.json · plan.txt (watch 용). 있으면 같아야 이어 돈다."""
+    if os.path.exists(os.path.join(R, 'run_meta.json')):
+        raise Stop(f'{_rel(R)} 는 S0-1 실행 폴더다 (run_meta.json) — S0-3 은 다른 폴더에서 (섞지 않는다)')
+    meta = _neb_meta(ctx, st, plan)
+    mp, pp = os.path.join(R, 'neb_meta.json'), os.path.join(R, 'neb_plan.json')
+    os.makedirs(os.path.join(R, 'neb', 'log'), exist_ok=True)
+    if os.path.exists(mp):
+        _same_neb_meta(R, meta, plan)
+        return 'exists'
+    _write_json(pp + '.tmp', plan)
+    os.replace(pp + '.tmp', pp)
+    cnt = {k: sum(p['kind'] == k for p in plan['paths']) for k in NEB_KINDS}
+    with open(os.path.join(R, 'plan.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(f"MODE=S03\nPATHS={plan['n_paths']}\n" + ''.join(f"N_{f}={sum(p['family'] == f for p in plan['paths'])}\n" for f in VAC_FAMILIES)
+                 + f"ESC={cnt['escape']}\nFIRST={cnt['first_shell']}\nFAR={cnt['far']}\nSPEC={plan['spec']}\n")
+    fd, tmp = tempfile.mkstemp(dir=R, prefix='.neb_meta.')
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        json.dump(dict(meta, created=datetime.now().isoformat(timespec='seconds')), fh, ensure_ascii=False, indent=1)
+    try:
+        os.link(tmp, mp)
+    except FileExistsError:
+        raise Stop(f'{_rel(mp)} 을 다른 쪽이 먼저 만들었다')
+    finally:
+        os.unlink(tmp)
+    return 'new'
+
+
+def require_neb_run(ctx, st, plan, R):
+    meta = _neb_meta(ctx, st, plan)
+    _same_neb_meta(R, meta, plan)
+    return meta
+
+
+class _Cur:
+    """조각의 지금 상태 — neb/cur.s<i>of<n>.txt 를 통째로 바꿔 쓴다 (PATH · STAGE · STEP · FMAX · TIME · watch 가 읽는다 · 판정에 안 쓴다)."""
+
+    def __init__(self, R, i, n):
+        self.p = os.path.join(R, 'neb', f'cur.s{i}of{n}.txt')
+        self.d = {'path': '—', 'stage': '시작', 'step': '', 'fmax': '', 'time': ''}
+
+    def set(self, **kw):
+        self.d.update(kw)
+        self.d['time'] = datetime.now().strftime('%H:%M:%S')
+        os.makedirs(os.path.dirname(self.p), exist_ok=True)
+        with open(self.p + '.tmp', 'w', encoding='utf-8') as fh:
+            fh.write(''.join(f'{k.upper()}={v}\n' for k, v in self.d.items()))
+        os.replace(self.p + '.tmp', self.p)
+
+
+class _NebLog:
+    """ASE 최적화기 로그 줄 (머리 'Step Time Energy fmax' + 'FIRE: 걸음 시각 에너지 fmax') → 파일 + 지금 상태 (_Cur).
+    머리는 최적화기마다 한 번 — D02 staged 면 둘째 머리부터 CI. 줄을 못 읽으면 상태만 안 바꾼다 (NEB 를 멈추지 않는다 ·
+    기록 값 (수렴 · 걸음 · fmax · climb) 은 li2s_screen.uma_neb 가 준다 · 이것은 watch 표시와 'ci_ran' 기록용)."""
+
+    def __init__(self, path, cur, staged):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        self.fh = open(path, 'w', encoding='utf-8')
+        self.cur, self.staged, self.segments = cur, staged, []
+
+    def write(self, s):
+        self.fh.write(s)
+        self.fh.flush()
+        for ln in str(s).splitlines():
+            t = ln.split()
+            if t[:1] == ['Step']:
+                self.segments.append(0)
+            elif len(t) >= 5 and t[0].endswith(':') and self.segments:
+                try:
+                    step, fm = int(t[1]), float(t[-1])
+                except ValueError:
+                    continue
+                self.segments[-1] = step
+                if self.cur is not None:
+                    self.cur.set(stage='NEB CI 켬' if self.ci_ran() else 'NEB 띠 (CI 끔)', step=sum(self.segments), fmax=f'{fm:.4f}')
+        return len(s)
+
+    def flush(self):
+        self.fh.flush()
+
+    def close(self):
+        if not self.fh.closed:
+            self.fh.close()
+
+    def ci_ran(self):
+        return len(self.segments) >= 2 if self.staged else bool(self.segments)
+
+
+def path_profile(neb, moving, cell, near, symbols, pos_i, pos_f, why=None):
+    """경로 곡선 판독 (li2s_screen.neb_profile — 봉우리 수 · 구경꾼 0.8 Å · 끝점 · 뛰는 원자). NEB 를 안 돌린 경로 (끝점 이완 미수렴 ·
+    끝점 자리 바뀜) 는 KRA · 탈출 · 포획 = undefined (값 없음 · 0 아님 — e3_summary 가 그 묶음 탈출 최소를 failed 로 둔다)."""
+    if neb is None:
+        u = S.undefined(f'NEB 안 돌림 — {why}', 'eV')
+        return {'KRA': u, 'escape': u, 'capture': u, 'flags': [], 'reasons': [str(why)]}
+    return S.neb_profile(neb['energies_eV'], bool(neb['converged']), neb['positions_A'], moving=moving, cellA=cell, near=near,
+                         symbols=symbols, moving_symbol='Li', expected_endpoints=(pos_i, pos_f))
+
+
+def _clean_typed(tv):
+    S.check(tv)
+    return {k: ([_fin(x) for x in v] if k == 'curve_eV' else (_fin(v) if isinstance(v, float) else v)) for k, v in tv.items()}
+
+
+def _clean_profile(pr):
+    out = {k: _clean_typed(pr[k]) for k in ('KRA', 'escape', 'capture')}
+    for k in ('E_saddle_eV', 'spectator_max_A', 'moving_disp_A', 'asym_eV'):
+        out[k] = _fin(pr.get(k))
+    out['n_peaks'] = None if pr.get('n_peaks') is None else int(pr['n_peaks'])
+    out['flags'] = sorted(str(x) for x in pr.get('flags') or [])
+    out['reasons'] = [str(x)[:300] for x in pr.get('reasons') or []]
+    return out
+
+
+def _endpoint_rec(rr, sc, pos, cell, syms, extra=None):
+    out = {'converged': bool(rr['converged']), 'n_steps': int(rr['n_steps']), 'fmax_final': _fin(rr.get('fmax_final')),
+           'energy': _clean_tv(S.apply_site_check(rr['energy'], sc)),
+           'site': {'reconstructed': bool(sc['reconstructed']), 'reasons': [str(x)[:300] for x in sc.get('reasons', [])][:10],
+                    'max_disp_A': _fin(sc.get('max_disp_A')), 'empty_8c_expected': [int(i) for i in sc.get('empty_8c_before') or []],
+                    'empty_8c_after': [int(i) for i in sc.get('empty_8c_after') or []]},
+           'geometry_hash': geometry_hash(cell, syms, pos), 'positions_A': pos}
+    if extra:
+        out.update(extra)
+    return out
+
+
+def run_path(ctx, st, src, meta, path, calc, R, shard, cache, cur=None):
+    """경로 하나 — 시작 끝점 (원자료 좌표 · UMA 단일점 = 원자료 단일점 0.01 eV 안 · 매니페스트 uma_relax — 이미 이완됐으면 0 걸음) →
+    끝 끝점 (hop_endpoint 로 Li 하나만 옮김 · 이완) → 자리 검사 둘 → 끝점이 멀쩡하면 li2s_screen.uma_neb → 곡선 판독 → 기록 한 줄.
+    끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패 = failed (값 없음 · 기록하고 다음 경로 · 멈춤은 회수 C) · 끝점 자리 바뀜 = flagged site_reconstructed (NEB 안 돌림) ·
+    봉우리 둘 이상 · 구경꾼 > 0.8 Å = flagged '안장점 하나 아님'."""
+    f = path['family']
+    fam = family_obj(f)
+    row = src['rows'][path['source_role']]
+    syms = [str(s) for s in row['symbols']]
+    smap = [tuple(s) for s in row['smap']]
+    cell = np.asarray(ctx['cell_A'], float)
+    X, V = tuple(row['X']), tuple(row['V'])
+    t0 = time.monotonic()
+    if cur is not None:
+        cur.set(path=f"{path['idx']} {path['path_id']}", stage='끝점 이완', step='', fmax='')
+    key = path['source_role']
+    if key not in cache:
+        at, _ = build(ctx, f, X, V)
+        at.positions = np.asarray(row['positions_A'], float)
+        at.calc = calc
+        e_sp = float(at.get_potential_energy())
+        ref = float(row['uma']['energy_sp_eV'])
+        if not math.isfinite(e_sp) or abs(e_sp - ref) > SP_RELAX_TOL_EV:
+            raise Stop(f'{key}: UMA 단일점 {e_sp:.6f} ≠ 원자료 단일점 {ref:.6f} eV (> {SP_RELAX_TOL_EV}) — 같은 구조 · 같은 계산기가 아니다')
+        ri = S.uma_relax(at, calc, fmax=ctx['fmax'], steps=ctx['steps'], cell_filter=False)
+        pi = _round_pos(at.positions)
+        cache[key] = (pi, ri, site_check_pos(ctx, pi, smap, syms), e_sp, ref)
+    pi, ri, sci, e_sp, ref = cache[key]
+    ini, _ = build(ctx, f, X, V)
+    ini.positions = np.asarray(pi, float)
+    fin, smap_f, k = O.hop_endpoint(ini, smap, fam, path['from'], path['to'], ctx['a_uma'])
+    rf = S.uma_relax(fin, calc, fmax=ctx['fmax'], steps=ctx['steps'], cell_filter=False)
+    pf = _round_pos(fin.positions)
+    scf = site_check_pos(ctx, pf, smap_f, syms)
+    eps = {'initial': _endpoint_rec(ri, sci, pi, cell, syms, {'e_sp_eV': e_sp, 'src_energy_sp_eV': ref}),
+           'final': _endpoint_rec(rf, scf, pf, cell, syms)}
+    t_end = time.monotonic() - t0
+    nb, flags, why = None, [], None
+    if not (ri['converged'] and rf['converged']):
+        bad = [s for s, r in (('시작', ri), ('끝', rf)) if not r['converged']]
+        why = f"끝점 이완 미수렴 ({' · '.join(bad)} · FIRE fmax {ctx['fmax']} · {ctx['steps']} 걸음)"
+    elif sci['reconstructed'] or scf['reconstructed']:
+        bad = [s for s, c in (('시작', sci), ('끝', scf)) if c['reconstructed']]
+        why = f"site_reconstructed — 끝점 자리 바뀜 ({' · '.join(bad)}) · NEB 안 돌림 · 에너지는 기록 (카드 §2 E2 · E3 끝점에서 뺀다)"
+        flags = ['site_reconstructed']
+    else:
+        fin.positions = np.asarray(pf, float)
+        if cur is not None:
+            cur.set(stage='NEB 띠 (CI 끔)' if st['D02'] == 'staged' else 'NEB CI 켬')
+        nl = _NebLog(os.path.join(R, 'neb', 'log', f"p{path['idx']:02d}.log"), cur, st['D02'] == 'staged')
+        kw = {'band_fmax': st['band_fmax_eV_A']} if st['D02'] == 'staged' else {}
+        t1 = time.monotonic()
+        try:
+            rn = S.uma_neb(ini, fin, calc, ctx['dec'], spring=st['spring_eV_A2'], fmax=st['fmax_eV_A'], steps=st['steps'], logfile=nl, **kw)
+        finally:
+            nl.close()
+        if rn['n_images_total'] != st['n_images_total']:
+            raise Stop(f"uma_neb 상 {rn['n_images_total']} ≠ 설정 {st['n_images_total']} (D01) — 구동기와 판독기가 어긋났다")
+        nb = {'converged': bool(rn['converged']), 'fmax_final': _fin(rn['fmax_final']), 'n_steps': int(rn['n_steps']),
+              'n_images_total': int(rn['n_images_total']), 'tangent': str(rn['tangent']), 'ci': str(rn['ci']), 'climb': bool(rn['climb']),
+              'ci_ran': nl.ci_ran(), 'segments': list(nl.segments), 'wall_s': round(time.monotonic() - t1, 3),
+              'energies_eV': [_fin(e) for e in rn['energies_eV']], 'positions_A': [_round_pos(p) for p in rn['positions']]}
+    prof = _clean_profile(path_profile(nb, k, cell, path['near'], syms, pi, pf, why))
+    if nb is None:
+        state = 'flagged' if flags else 'failed'
+    else:
+        state = prof['KRA']['status']
+        if state == 'failed':
+            why = (f"NEB 미수렴 (fmax {_f3(nb['fmax_final'])} > {st['fmax_eV_A']} · {nb['n_steps']} 걸음)" if not nb['converged']
+                   else 'NEB 곡선 판독 실패 — ' + '; '.join(prof['reasons']))
+        elif state == 'flagged':
+            flags, why = list(prof['flags']), '; '.join(prof['reasons'])
+    rec = {'schema': SCHEMA_S03_REC, 'path_id': path['path_id'], 'idx': path['idx'], 'family': f, 'kind': path['kind'], 'state': state,
+           'flags': flags, 'reason': why, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
+           'hop': {kk: path[kk] for kk in HOP_KEYS}, 'source_role': path['source_role'], 'near': path['near'],
+           'moving_atom': int(k), 'moving_symbol': syms[k], 'wall_s': round(time.monotonic() - t0, 3), 'endpoint_wall_s': round(t_end, 3),
+           'shard': shard, 'tool': TOOL_SHA16, 'finished': datetime.now().isoformat(timespec='seconds'), 'profile': prof,
+           'endpoints': eps, 'neb': nb, 'symbols': syms, 'cell_A': cell.tolist()}
+    validate_neb_record(ctx, meta, {path['path_id']: path}, rec, 'new')
+    return rec
+
+
+def _pos_ok(pos, nat):
+    try:
+        P = np.asarray(pos, float)
+    except (TypeError, ValueError):
+        return False
+    return P.shape == (nat, 3) and bool(np.isfinite(P).all())
+
+
+def validate_neb_record(ctx, meta, idx, rec, where):
+    """경로 기록 한 줄 — 형식 · 봉인 · 원자료 · 계획 · 이름표 · 상태 ↔ 표지 · 끝점 (수렴 · 자리) ↔ NEB 유무 · 곡선 · 판독 · 좌표."""
+    if not isinstance(rec, dict) or rec.get('schema') != SCHEMA_S03_REC:
+        raise Stop(f'{where}: 경로 기록 형식이 아니다')
+    if ctx['seal'] != rec.get('manifest_sha256'):
+        raise Stop(f"{where}: 다른 봉인의 경로 기록 ({str(rec.get('manifest_sha256'))[:12]}…) — 섞지 않는다 (사용자 결정)")
+    if rec.get('plan_sha256') != meta['plan_sha256'] or rec.get('src_sums') != meta['src_sums']:
+        raise Stop(f'{where}: 다른 계획 · 원자료의 경로 기록 — 섞지 않는다 (사용자 결정)')
+    p = idx.get(rec.get('path_id'))
+    if p is None:
+        raise Stop(f"{where}: 계획에 없는 경로 {rec.get('path_id')!r}")
+    if any(rec.get(kk) != p[kk] for kk in ('idx', 'family', 'kind', 'source_role', 'near')) or rec.get('hop') != {kk: p[kk] for kk in HOP_KEYS}:
+        raise Stop(f"{where}: {p['path_id']} 의 이름표 (번호 · 묶음 · 종류 · 출발 · 홉) 가 계획과 다르다")
+    state, flags, why = rec.get('state'), rec.get('flags'), rec.get('reason')
+    if state not in ('ok', 'flagged', 'failed') or not isinstance(flags, list) or any(x not in NEB_FLAGS for x in flags):
+        raise Stop(f'{where}: 상태 · 표지 {state!r} · {flags!r}')
+    if (state == 'ok' and flags) or (state == 'flagged' and not flags) or (state == 'failed' and (flags or not why)):
+        raise Stop(f'{where}: 상태 {state} 와 표지 {flags} · 이유가 맞지 않는다')
+    syms = rec.get('symbols')
+    if not isinstance(syms, list) or composition(syms) != S.G0_ROLE_COMPOSITION[p['source_role']]:
+        raise Stop(f"{where}: 원소 목록 · 조성이 출발 구조 ({p['source_role']}) 와 다르다")
+    nat = len(syms)
+    if not _pos_ok(rec.get('cell_A'), 3) or not np.allclose(np.asarray(rec['cell_A'], float), ctx['cell_A'], atol=1e-9, rtol=0):
+        raise Stop(f'{where}: 셀 ≠ 봉인 host.uma 3×3×3')
+    k = rec.get('moving_atom')
+    if isinstance(k, bool) or not isinstance(k, int) or not 0 <= k < nat or syms[k] != 'Li' or rec.get('moving_symbol') != 'Li':
+        raise Stop(f'{where}: 뛰는 원자 {k!r} 가 Li 가 아니다')
+    eps = rec.get('endpoints') or {}
+    for side in ('initial', 'final'):
+        e = eps.get(side) if isinstance(eps.get(side), dict) else {}
+        try:
+            S.check(e.get('energy'))
+        except S.TypedError as x:
+            raise Stop(f'{where}: {side} 끝점 에너지 형식 — {x}')
+        if (not _pos_ok(e.get('positions_A'), nat) or not isinstance(e.get('converged'), bool)
+                or not isinstance((e.get('site') or {}).get('reconstructed'), bool)):
+            raise Stop(f'{where}: {side} 끝점 (좌표 · 수렴 · 자리 검사) 이 없다')
+        if e.get('geometry_hash') != geometry_hash(rec['cell_A'], syms, e['positions_A']):
+            raise Stop(f'{where}: {side} 끝점 geometry_hash 가 좌표와 맞지 않는다')
+    conv = eps['initial']['converged'] and eps['final']['converged']
+    moved = eps['initial']['site']['reconstructed'] or eps['final']['site']['reconstructed']
+    nb = rec.get('neb')
+    if not conv:
+        if state != 'failed' or nb is not None:
+            raise Stop(f'{where}: 끝점 이완이 미수렴인데 failed 가 아니거나 NEB 기록이 있다')
+    elif moved:
+        if state != 'flagged' or flags != ['site_reconstructed'] or nb is not None:
+            raise Stop(f'{where}: 끝점 자리가 바뀌었는데 site_reconstructed 표지 · NEB 없음이 아니다')
+    elif not isinstance(nb, dict) or 'site_reconstructed' in flags:
+        raise Stop(f'{where}: 끝점이 멀쩡한데 NEB 기록이 없다 (또는 site 표지가 있다)')
+    prof = rec.get('profile') if isinstance(rec.get('profile'), dict) else {}
+    try:
+        kra = S.check(prof.get('KRA'))['status']
+        for kk in ('escape', 'capture'):
+            S.check(prof.get(kk))
+    except S.TypedError as x:
+        raise Stop(f'{where}: 곡선 판독 값 형식 — {x}')
+    if nb is None:
+        if kra != 'undefined':
+            raise Stop(f'{where}: NEB 를 안 돌렸는데 장벽 값이 있다')
+    else:
+        E, P = nb.get('energies_eV'), nb.get('positions_A')
+        n_img = meta['settings']['n_images_total']
+        if (not isinstance(E, list) or len(E) != n_img or not isinstance(P, list) or len(P) != n_img
+                or not all(_pos_ok(q, nat) for q in P) or not isinstance(nb.get('converged'), bool)):
+            raise Stop(f'{where}: NEB 상 {n_img} 개의 에너지 · 좌표가 아니다')
+        if kra != state or sorted(prof.get('flags') or []) != sorted(flags):
+            raise Stop(f'{where}: 곡선 판독 ({kra} {prof.get("flags")}) 과 기록 상태 ({state} {flags}) 가 다르다')
+        if state != 'failed' and (not nb['converged'] or any(_fin(x) is None for x in E)):
+            raise Stop(f'{where}: NEB 미수렴 · 값 없는 상인데 상태가 {state}')
+    w_s = _fin(rec.get('wall_s'))
+    if w_s is None or w_s < 0:
+        raise Stop(f'{where}: 벽시계 wall_s')
+
+
+def neb_rec_paths(R):
+    return sorted(glob.glob(os.path.join(R, 'neb', 'paths.s*of*.jsonl')))
+
+
+def neb_load(ctx, R, meta, plan, own=None):
+    """조각 파일 전부의 경로 기록 (검사 · 같은 경로 두 줄이면 Stop). own (지금 쓰는 조각 파일) 밖의 잘린 꼬리만 건너뛴다."""
+    idx = {p['path_id']: p for p in plan['paths']}
+    recs, seen = [], {}
+    for p in neb_rec_paths(R):
+        torn_ok = own is not None and os.path.abspath(own) != os.path.abspath(p)
+        for r in read_jsonl(ctx, p, tolerate_tail=torn_ok, validate=lambda c, rec, w: validate_neb_record(c, meta, idx, rec, w)):
+            if r['path_id'] in seen:
+                raise Stop(f"경로 {r['path_id']} 기록이 두 줄 ({seen[r['path_id']]} · {os.path.basename(p)}) — 섞지 않는다")
+            seen[r['path_id']] = os.path.basename(p)
+            recs.append(r)
+    return recs
+
+
+def failed_brief(failed, n_reason=90):
+    """실패 경로 목록 → 'idx · path_id · 이유; …' (계획 순 · 이유는 n_reason 글자까지 — 판정 줄 · 멈춤 줄용 · 전체는 e3.json)."""
+    return '; '.join(f"{r['idx']} · {r['path_id']} · {str(r.get('reason') or '')[:n_reason]}" for r in sorted(failed, key=lambda r: r['idx']))
+
+
+def neb_todo(ctx, R, meta, plan, i, n):
+    """조각 i/n 이 맡은 경로 (계획 순 i 번째부터 n 개마다) 중 기록이 없는 것 — failed 기록도 기록이다 (다시 붙여도 다시 안 돈다 ·
+    설정이 봉인이라 같은 설정으로 다시 돌려도 같은 곡선 · 멈춤은 회수 C 에서 — 사용자 결정)."""
+    mine = plan['paths'][i::n]
+    own = os.path.join(R, 'neb', f'paths.s{i}of{n}.jsonl')
+    recs = neb_load(ctx, R, meta, plan, own=own)
+    done = {r['path_id'] for r in recs}
+    return mine, [p for p in mine if p['path_id'] not in done], own
+
+
+def run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur=None, log=print):
+    """맡은 경로를 차례로 — 경로마다 기록 한 줄 (바로 flush · fsync). failed (끝점 이완 미수렴 · NEB 미수렴 · 곡선 판독 실패) 도
+    적고 다음 경로로 간다 (S0-1 U 단계와 같은 꼴 · 사용자 12-17 — 멈춤은 회수 C 에서). 예외 · 단일점 대조 실패 (Stop) 는 기록 없이
+    그 자리에서 멈춘다. → 이 조각이 이번에 적은 failed 수."""
+    cache, nfail = {}, 0
+    for k, p in enumerate(todo, 1):
+        recs = neb_load(ctx, R, meta, plan, own=own)
+        if p['path_id'] in {r['path_id'] for r in recs}:
+            continue
+        rec = run_path(ctx, st, src, meta, p, calc, R, f'{i}/{n}', cache, cur)
+        append_jsonl(own, rec)
+        nb = rec['neb'] or {}
+        log(f"[{i}/{n}] {k}/{len(todo)} 경로 {p['idx']}/{plan['n_paths']} {p['path_id']} {rec['state']}"
+            f"{(' ' + ','.join(rec['flags'])) if rec['flags'] else ''} · NEB 걸음 {nb.get('n_steps', '—')} · CI {nb.get('ci_ran', '—')} · "
+            f"{rec['wall_s']:.1f} s")
+        nfail += rec['state'] == 'failed'
+    return nfail
+
+
+def _records_digest(recs):
+    return hashlib.sha256(b''.join(S._canon_json(r) + b'\n' for r in sorted(recs, key=lambda r: r['idx']))).hexdigest()
+
+
+def _tree_bytes(d):
+    return {os.path.relpath(os.path.join(dp, fn), d): open(os.path.join(dp, fn), 'rb').read() for dp, _, fns in os.walk(d) for fn in fns}
+
+
+def g0_6_pick(src, plan, by, prof):
+    """카드 §4 G0 ⑥ — S0-5 DFT NEB 두 경로: Zr 탈출 (0 단계 DFT 단일점에서 낮은 Zr 상태의 C* · UMA 탈출 장벽이 가장 낮은 홉) +
+    Cu/I 탈출 (같은 규칙). 낮은 상태 = li2s_screen.pick_lower_state (원자료 qe_collect 의 Zr8c_cstar · Zr4b_cstar · D08) ·
+    홉 = li2s_screen.lowest_escape. 그 묶음의 탈출 홉이 하나라도 ok 가 아니면 (표지 · 값 없음) 가장 낮은 홉을 못 정한다 →
+    'impossible' (판독기 gate_g0 ⑥ 도 탈출 홉 전부의 ok 값을 요구한다)."""
+    try:
+        state, delta = S.pick_lower_state(S.ok(src['qe']['Zr8c_cstar'], 'eV/cell'), S.ok(src['qe']['Zr4b_cstar'], 'eV/cell'))
+    except (ValueError, S.TypedError) as e:
+        return {'status': 'impossible', 'reason': f'Zr 두 상태의 DFT 단일점으로 낮은 상태를 못 고른다 — {e}'}
+    zf = 'Zr8c' if state == '8c' else 'Zr4b'
+    out = {'status': 'ok', 'rule': '카드 §4 G0 ⑥ · Zr = 0 단계 DFT 단일점에서 낮은 상태 (D08) 의 C* · 홉 = UMA 탈출 장벽이 가장 낮은 것 · Cu/I 같은 규칙',
+           'zr_state': state, 'zr_family': zf, 'zr_dft_delta_8c_minus_4b_eV_per_cell': delta,
+           'zr_state_source': f"{plan['src_rel']}/collect/qe_collect.json (Zr8c_cstar · Zr4b_cstar · li2s_screen.pick_lower_state)", 'hops': {}}
+    why = []
+    for key, f in (('Zr', zf), ('CuI', 'CuI')):
+        esc = [p for p in plan['paths'] if p['family'] == f and p['kind'] == 'escape']
+        if not esc:
+            why.append(f'{key} ({f}): C* 에 첫 껍질 공공이 없어 탈출 홉이 없다')
+            continue
+        bad = [f"{p['idx']} {prof[p['path_id']]['escape']['status']} {','.join(by[p['path_id']]['flags'])}".strip()
+               for p in esc if prof[p['path_id']]['escape']['status'] != 'ok']
+        if bad:
+            why.append(f'{key} ({f}): 탈출 홉 {len(bad)}/{len(esc)} 이 ok 가 아니다 ({"; ".join(bad)}) — 가장 낮은 홉을 못 정한다')
+            continue
+        j = S.lowest_escape([prof[p['path_id']] for p in esc])
+        p = esc[j]
+        r = by[p['path_id']]
+        out['hops'][key] = {'family': f, 'path_id': p['path_id'], 'idx': p['idx'], **{kk: p[kk] for kk in HOP_KEYS},
+                            'n_escape_hops': len(esc), 'escape': prof[p['path_id']]['escape'], 'cstar_orbit': plan['families'][f]['cstar_orbit'],
+                            'cstar_geometry_hash': plan['families'][f]['cstar_geometry_hash'],
+                            'initial_geometry_hash': r['endpoints']['initial']['geometry_hash'],
+                            'final_geometry_hash': r['endpoints']['final']['geometry_hash'],
+                            'uma_escape_hops': [{'path_id': q['path_id'], 'from': q['from'], 'to': q['to'], 'hop_id': q['hop_id'],
+                                                 'uma': prof[q['path_id']]['escape'],
+                                                 'initial_geometry_hash': by[q['path_id']]['endpoints']['initial']['geometry_hash'],
+                                                 'final_geometry_hash': by[q['path_id']]['endpoints']['final']['geometry_hash']} for q in esc]}
+    if why:
+        return {'status': 'impossible', 'reason': ' / '.join(why), 'zr_state': state, 'zr_family': zf,
+                'zr_dft_delta_8c_minus_4b_eV_per_cell': delta, 'hops': out['hops']}
+    return out
+
+
+def neb_collect(ctx, st, src, plan, meta, R, log=print):
+    """기록 → 곡선 판독 다시 셈 (기록 값으로 · 기록된 판독과 같아야) → 묶음마다 li2s_screen.e3_summary → G0 ⑥ 고르기 → neb_collect/.
+    기록 없는 경로가 있으면 쓰지 않고 Stop · 실패 경로가 있거나 고르기가 안 되면 neb_collect/ 를 쓴 뒤 (E3 줄 · 고르기 시도 ·
+    실패 목록은 남긴다 — failed 는 e3_summary 대로 번진다) Stop (멈춤 자리 C · 다시 불러도 같은 Stop)."""
+    recs = neb_load(ctx, R, meta, plan)
+    by = {r['path_id']: r for r in recs}
+    miss = [p['path_id'] for p in plan['paths'] if p['path_id'] not in by]
+    if miss:
+        raise Stop(f"기록 없는 경로 {len(miss)}/{plan['n_paths']} (예 {miss[:2]}) — 기록 수 ≠ 계획 (블록을 다시 붙이면 남은 경로만 돈다)")
+    failed = sorted((r for r in recs if r['state'] == 'failed'), key=lambda r: r['idx'])
+    prof = {}
+    for p in plan['paths']:
+        r = by[p['path_id']]
+        pr = _clean_profile(path_profile(r['neb'], r['moving_atom'], r['cell_A'], r['near'], r['symbols'],
+                                         r['endpoints']['initial']['positions_A'], r['endpoints']['final']['positions_A'], r['reason']))
+        if S._canon_json(pr) != S._canon_json(r['profile']):
+            raise Stop(f"{p['path_id']}: 기록된 곡선 판독 ≠ 기록 값으로 다시 셈 — 기록이 바뀌었다 (섞지 않는다)")
+        prof[p['path_id']] = pr
+    rows, n_asym = {}, 0
+    for f in VAC_FAMILIES:
+        pf, fs = plan['families'][f], FAMILIES[f]
+        ps = [p for p in plan['paths'] if p['family'] == f]
+        esc = [{'hop_id': p['hop_id'], 'escape': prof[p['path_id']]['escape']} for p in ps if p['kind'] == 'escape']
+        farp = next(p for p in ps if p['kind'] == 'far')
+        try:
+            summ = S.e3_summary(esc, prof[farp['path_id']], bool(pf['has_first_shell_vacancy']), ctx['dec'],
+                                cstar_orbit=pf['cstar_orbit'], site=fs['site'], k_v=fs['k_v'])
+        except (ValueError, KeyError, S.TypedError) as e:
+            raise Stop(f'{f}: e3_summary 거부 — {e}')
+        asym = '비대칭' in ' '.join(summ['E3_far_KRA'].get('notes') or []) or '비대칭' in (summ['E3_far_KRA'].get('flags') or [])
+        n_asym += asym
+        hop = {kk: (S.hop_line(summ[kk]['value'], HOP_T_K) if summ[kk].get('value') is not None else None)
+               for kk in ('E3_escape_min', 'E3_far_KRA')}
+        rows[f] = {'cstar_orbit': pf['cstar_orbit'], 'released_orbit': pf['released_orbit'], 'E3_escape_min': summ['E3_escape_min'],
+                   'E3_far_KRA': summ['E3_far_KRA'], 'missing_escape_hops': summ['missing_escape_hops'], 'far_asymmetric': asym,
+                   'hop_check_line': hop, 'hop_check_T_K': HOP_T_K,
+                   'first_shell': ('정의 안 됨 — ' + pf['first_shell_note']) if pf['first_shell_note'] else '기록만 (덫 안 맴돌기 · 순위에 안 쓴다)',
+                   'paths': [{'idx': p['idx'], 'path_id': p['path_id'], 'kind': p['kind'], 'hop_id': p['hop_id'], 'multiplicity': p['multiplicity'],
+                              'state': by[p['path_id']]['state'], 'flags': by[p['path_id']]['flags'],
+                              **{kk: prof[p['path_id']][kk] for kk in ('KRA', 'escape', 'capture', 'n_peaks', 'spectator_max_A', 'asym_eV')}}
+                             for p in ps]}
+    pick = g0_6_pick(src, plan, by, prof)
+    nflag = {x: sum(x in r['flags'] for r in recs) for x in NEB_FLAGS}
+    e3 = {'schema': SCHEMA_S03_E3, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
+          'tool': TOOL_SHA16, 'records_sha256': _records_digest(recs), 'n_paths': plan['n_paths'], 'flags': nflag, 'far_asymmetric': n_asym,
+          'families': rows, 'g0_6_pick': pick,
+          'failed_paths': [{'idx': r['idx'], 'path_id': r['path_id'], 'reason': r['reason']} for r in failed],
+          'note': 'E3 줄 (UMA) — 순위 · G1 · G4 판정은 여기서 안 한다 · G0 ⑥ 숫자 판정은 S0-5 DFT NEB 뒤 (gate_g0) · 값은 절대값으로 인용하지 않는다'}
+    cdir = os.path.join(R, 'neb_collect')
+    tmp = cdir + '.tmp'
+    if os.path.exists(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    _write_json(os.path.join(tmp, 'e3.json'), e3)
+    with open(os.path.join(tmp, 'summary.txt'), 'w', encoding='utf-8') as fh:
+        for p in plan['paths']:
+            r = by[p['path_id']]
+            nb = r['neb'] or {}
+            fh.write(f"{p['idx']}\t{p['path_id']}\t{r['state']}\t{','.join(r['flags']) or '—'}\t끝점 걸음 "
+                     f"{r['endpoints']['initial']['n_steps']}/{r['endpoints']['final']['n_steps']}\tNEB 걸음 {nb.get('n_steps', '—')}"
+                     f"\tCI {nb.get('ci_ran', '—')}\t벽시계 {r['wall_s']} s\n")
+    if os.path.isdir(cdir):   # 앞 회수가 있으면 — 다시 만든 것과 바이트까지 같을 때만 그대로 둔다
+        if _tree_bytes(cdir) != _tree_bytes(tmp):
+            raise Stop(f'{_rel(cdir)} 가 이미 있고 다시 만든 것과 다르다 — 섞지 않는다 (사용자 결정 · 다시 만든 것은 neb_collect.tmp)')
+        shutil.rmtree(tmp)
+        log(f'  회수 — 앞 회수 {_rel(cdir)} 와 같다 (그대로 둔다)')
+    else:
+        os.rename(tmp, cdir)
+        log(f"  회수 끝 — 경로 {len(recs)}/{plan['n_paths']} · 실패 {len(failed)} · 표지 {sum(nflag.values())} · E3 줄 3 묶음 · G0 ⑥ "
+            f"{'고르기 됨 (Zr · CuI 홉 하나씩)' if pick['status'] == 'ok' else '고르기 불가'} ({_rel(cdir)})")
+    if failed:
+        raise Stop(f"실패 경로 {len(failed)} ({failed_brief(failed)}) · G0 ⑥ {'고르기 됨' if pick['status'] == 'ok' else '고르기 불가'} "
+                   f"(사용자 결정 · E3 줄 · 실패 목록은 neb_collect/e3.json 에 남았다)")
+    if pick['status'] != 'ok':
+        raise Stop(f"G0 ⑥ 고르기 불가 — {pick['reason']} (사용자 결정 · E3 줄은 neb_collect/e3.json 에 남았다)")
+    return e3
+
+
+def _neb_counts(R):
+    """판정 줄 · watch 용 셈 — 줄마다 느슨히 읽는다 (잘린 줄 · 다른 형식은 건너뜀 · 판정은 neb-collect 가 한다)."""
+    n = {'total': 0, 'failed': 0, 'flagged': 0, 'site_reconstructed': 0, '안장점 하나 아님': 0, 'failed_list': []}
+    for p in neb_rec_paths(R):
+        for raw in open(p, 'rb').read().split(b'\n'):
+            try:
+                rec = json.loads(raw)
+            except ValueError:
+                continue
+            if not isinstance(rec, dict) or rec.get('schema') != SCHEMA_S03_REC:
+                continue
+            n['total'] += 1
+            n['failed'] += rec.get('state') == 'failed'
+            if rec.get('state') == 'failed':
+                n['failed_list'].append({'idx': rec.get('idx', 0), 'path_id': rec.get('path_id', '?'), 'reason': rec.get('reason')})
+            n['flagged'] += rec.get('state') == 'flagged'
+            for x in ('site_reconstructed', '안장점 하나 아님'):
+                n[x] += x in (rec.get('flags') or [])
+    return n
+
+
+def verdict_s03(R):
+    """S0-3 결과 전 기준 (S0-3 블록 노트) 과 대조한 한 줄 — 멈춤은 실패가 아니라 미리 정한 멈춤 자리다."""
+    c = _neb_counts(R)
+    N = '?'
+    try:
+        N = re.search(r'^PATHS=(\d+)$', open(os.path.join(R, 'plan.txt'), encoding='utf-8').read(), re.M).group(1)
+    except (OSError, AttributeError):
+        pass
+    stop = ''
+    sp = os.path.join(R, 'STOPPED.txt')
+    if os.path.exists(sp):
+        stop = open(sp, encoding='utf-8', errors='replace').read().strip().splitlines()[-1][:300]
+    e3 = None
+    try:
+        e3 = json.load(open(os.path.join(R, 'neb_collect', 'e3.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        pass
+    core = (f"경로 {c['total']}/{N} · 실패 {c['failed']} · 표지 {c['flagged']} (안장점 하나 아님 {c['안장점 하나 아님']} · "
+            f"site_reconstructed {c['site_reconstructed']})")
+    picked = e3 is not None and (e3.get('g0_6_pick') or {}).get('status') == 'ok'
+    fl = f" · 실패 경로 {c['failed']} ({failed_brief(c['failed_list'], 60)})" if c['failed'] else ''
+    gp = '' if e3 is None else (' · G0 ⑥ 고르기 됨' if picked else ' · G0 ⑥ 고르기 불가')
+    if picked and not stop and not c['failed']:
+        s = f"S0-3 기준 채움 ({core} · 먼 경로 비대칭 {e3.get('far_asymmetric')} — 기록만) · G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5)"
+    elif stop or e3 is not None:   # 회수 (C) 가 실패 경로 · 고르기 불가로 끝났으면 멈춤 줄이 아직 없어도 멈춤 자리다
+        s = f"S0-3 멈춤 (사용자 결정) ({core}){fl}{gp}"
+    else:
+        s = f'S0-3 진행 중 ({core}){fl}'
+    tail = f' · 멈춘 자리: {stop}' if stop else ''
+    return f'판정 {s} — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤){tail}'
+
+
+def export_s03(ctx, R, out, log=print):
+    """S0-3 회수 묶음 — neb_meta · 계획 · 경로 기록 (gz) · 상 구조 (extxyz gz) · FIRE 로그 · neb_collect · 판 · 벽시계 · 멈춤 · SHA256SUMS.
+    이미 있으면 Stop · 회수 판정 (neb_collect) 뒤에 기록이 바뀌었으면 Stop (판정한 기록만 올린다)."""
+    if os.path.lexists(out):
+        raise Stop(f'{_rel(out)} 이 이미 있다 — 덮어쓰지 않는다')
+    mp = os.path.join(R, 'neb_meta.json')
+    if not os.path.exists(mp):
+        raise Stop(f'{_rel(mp)} 이 없다 — CHECK 에서 멈춘 S0-3 런은 올릴 기록이 없다 (STOPPED.txt 를 보고 블록을 다시)')
+    meta, plan = _read_json(mp), _read_json(os.path.join(R, 'neb_plan.json'))
+    if ctx['seal'] != meta.get('manifest_sha256') or meta.get('plan_sha256') != _plan_sha(plan):
+        raise Stop('neb_meta · neb_plan 이 이번 봉인 · 계획 해시와 맞지 않는다')
+    recs = sorted(neb_load(ctx, R, meta, plan), key=lambda r: r['idx'])
+    tmp = out + '.tmp'
+    if os.path.exists(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(os.path.join(tmp, 'neb', 'logs'))
+    for fn in ('neb_meta.json', 'neb_plan.json', 'plan.txt', 'software.json', 'STOPPED.txt', 'run.mode', 'gpu_gate.txt'):
+        if os.path.exists(os.path.join(R, fn)):
+            shutil.copyfile(os.path.join(R, fn), os.path.join(tmp, fn))
+    body = ''.join(json.dumps(r, ensure_ascii=False, allow_nan=False) + '\n' for r in recs).encode('utf-8')
+    open(os.path.join(tmp, 'neb', 'records.jsonl.gz'), 'wb').write(_gz_bytes(body))
+    from ase import Atoms
+    from ase.io import write as ase_write
+    sio = io.StringIO()
+    for r in recs:
+        imgs = r['neb']['positions_A'] if r['neb'] else [r['endpoints']['initial']['positions_A'], r['endpoints']['final']['positions_A']]
+        ens = r['neb']['energies_eV'] if r['neb'] else [r['endpoints'][s]['energy'].get('value') for s in ('initial', 'final')]
+        for j, (pos, e) in enumerate(zip(imgs, ens)):
+            at = Atoms(symbols=r['symbols'], positions=pos, cell=r['cell_A'], pbc=True)
+            at.info.update({'path_id': r['path_id'], 'idx': r['idx'], 'image': j, 'state': r['state'],
+                            'uma_energy_eV': e if e is not None else 'none'})
+            ase_write(sio, at, format='extxyz')
+    open(os.path.join(tmp, 'neb', 'images.extxyz.gz'), 'wb').write(_gz_bytes(sio.getvalue().encode('utf-8')))
+    for p in plan['paths']:
+        lg = os.path.join(R, 'neb', 'log', f"p{p['idx']:02d}.log")
+        if os.path.exists(lg):
+            shutil.copyfile(lg, os.path.join(tmp, 'neb', 'logs', os.path.basename(lg)))
+    state = {'mode': 'S03', 'records': len(recs), 'plan': plan['n_paths'], 'collect': False, 'g0_6_pick': None}
+    cdir = os.path.join(R, 'neb_collect')
+    if os.path.isdir(cdir):
+        e3 = _read_json(os.path.join(cdir, 'e3.json'))
+        if e3.get('records_sha256') != _records_digest(recs) or e3.get('plan_sha256') != meta['plan_sha256']:
+            raise Stop('neb_collect 판정 뒤에 경로 기록이 바뀌었다 — 판정한 기록만 올린다 (사용자 결정)')
+        shutil.copytree(cdir, os.path.join(tmp, 'neb_collect'))
+        state.update(collect=True, g0_6_pick=(e3.get('g0_6_pick') or {}).get('status'))
+    tim = {'paths': [{'idx': r['idx'], 'path_id': r['path_id'], 'wall_s': r['wall_s'], 'endpoint_wall_s': r.get('endpoint_wall_s'),
+                      'endpoint_steps': [r['endpoints']['initial']['n_steps'], r['endpoints']['final']['n_steps']],
+                      'neb_steps': (r['neb'] or {}).get('n_steps'), 'neb_wall_s': (r['neb'] or {}).get('wall_s')} for r in recs]}
+    gm = os.path.join(R, 'gpumem.csv')
+    if os.path.exists(gm):
+        vals = [int(x) for x in re.findall(r',\s*(\d+)\s*$', open(gm, encoding='utf-8').read(), re.M)]
+        tim['gpu_mem_used_MiB_max'] = max(vals) if vals else None
+    _write_json(os.path.join(tmp, 'timings.json'), tim)
+    snaps = sorted(glob.glob(os.path.join(R, 'logs', 'snap_*.sha256')))
+    if snaps:
+        os.makedirs(os.path.join(tmp, 'tool_snapshots'))
+        for sp in snaps:
+            shutil.copyfile(sp, os.path.join(tmp, 'tool_snapshots', os.path.basename(sp)))
+    state['verdict'] = verdict_s03(R)
+    _write_json(os.path.join(tmp, 'export_state.json'), state)
+    files = sorted(os.path.relpath(os.path.join(dp, fn), tmp) for dp, _, fns in os.walk(tmp) for fn in fns)
+    with open(os.path.join(tmp, 'SHA256SUMS'), 'w', encoding='utf-8') as fh:
+        fh.write(''.join(f'{S._sha256_file(os.path.join(tmp, p))}  {p}\n' for p in files))
+    os.rename(tmp, out)
+    log(f"  내보냄 {len(files) + 1} 파일 · 경로 기록 {len(recs)}/{plan['n_paths']} · 회수 {state['collect']} · G0 ⑥ {state['g0_6_pick']}")
+    return state
+
+
 # ---------------------------------------------------------------- 장난감 계산기 (selftest · 시험 대역)
 class _ToyLattice(Calculator):
     """장난감: 원자마다 가장 가까운 이상 자리 (8c · 4a · 4b = a/4 단위 짝수 · 홀수 격자점) 로 조화 (k) +
@@ -1294,6 +2186,103 @@ class _ToyLattice(Calculator):
         self.results = {'energy': E, 'free_energy': E, 'forces': F, 'stress': np.zeros(6)}
 
 
+class _ToyHop(Calculator):
+    """장난감 (S0-3 NEB 시험 대역 · 매끈): 가우스 우물 −A·Σ exp(−d²/2σ²) — Li 는 8c 자리 · S 는 4a 자리 · 도펀트는 이상 자리 전부
+    (8c · 4a · 4b) + 도펀트 ↔ Li 밀어냄 (_ToyLattice 와 같은 꼴 · B 2). Li 의 <100> 홉에 안장점이 하나다 — _ToyLattice 의
+    '가장 가까운 자리' 조화는 자리 경계에서 힘이 끊겨 CI 가 못 선다 (그래서 NEB 시험은 이것을 쓴다 · Li 에게 빈 4b 우물을 주면
+    8c → 4b → 8c 샛길이 더 낮아 봉우리 둘이 된다 — 그래서 Li 는 8c 우물만 본다).
+    시험 대역 선택지 (selftest · 블록 시험의 가짜 fairchem 이 켠다 — 진짜 계산과 무관):
+      mid=깊이     <100> 8c–8c 변 가운데에 우물 (σ 0.3 Å) → 곡선 가운데 골 · 봉우리 둘 ('안장점 하나 아님')
+      noise=크기   가장 가까운 자리에서 ~0.5 Å 넘게 떨어진 원자에 부를 때마다 바뀌는 힘 (보존력 아님) → 끝점 이완은 되고 NEB 는 수렴 못 함
+      push=(점, 힘) 그 점 1 Å 안 Li 에 일정한 힘 → 그 자리로 뛰어든 Li 의 끝점 이완이 수렴 못 함
+      bump=점      Li 를 그 점에서 밀어내는 혹 (높이 3 eV · σ 1 Å · 2 Å 에서 매끈히 끊김) → 그 자리로 뛰어든 Li 가 밀려나 자리 바뀜
+      slow=초      부를 때마다 쉰다 (도는 중에 끊는 시험)."""
+    implemented_properties = ['energy', 'free_energy', 'forces', 'stress']
+
+    def __init__(self, A=1.0, sig=0.6, B=2.0, lam=1.0, rc=5.0, mid=0.0, noise=0.0, push=None, bump=None, slow=0.0, **kw):
+        super().__init__(**kw)
+        self.A, self.sig, self.B, self.lam, self.rc = A, sig, B, lam, rc
+        self.mid, self.noise, self.push, self.bump, self.slow = mid, noise, push, bump, slow
+        self._key, self._rng = None, np.random.default_rng(11)
+
+    def _setup(self, cell):
+        key = np.round(cell, 9).tobytes()
+        if key == self._key:
+            return
+        cl = S._cell(3)
+        to_cart = np.linalg.inv(cl.L.astype(float)) @ cell
+        self._s8c, self._s4a = cl.Li.astype(float) @ to_cart, cl.S.astype(float) @ to_cart
+        self._sites = np.vstack([cl.Li, cl.S, cl.B4]).astype(float) @ to_cart
+        mids = []
+        if self.mid:
+            for i in range(cl.n_li):
+                for j in O._li_nbrs(cl, i):
+                    if j > i:
+                        mids.append(cl.Li[i] + cl.mic_vec(cl.Li[j] - cl.Li[i])[0][0] / 2.0)
+        self._mids = np.asarray(mids, float).reshape(-1, 3) @ to_cart
+        self._inv, self._key = np.linalg.inv(cell), key
+
+    def _mic(self, d, cell):
+        f = d @ self._inv
+        return (f - np.round(f)) @ cell
+
+    def calculate(self, atoms=None, properties=('energy',), system_changes=all_changes):
+        super().calculate(atoms, properties, system_changes)
+        if self.slow:
+            time.sleep(self.slow)
+        a = self.atoms
+        cell = a.cell.array
+        self._setup(cell)
+        P = a.get_positions()
+        syms = a.get_chemical_symbols()
+        E, F = 0.0, np.zeros_like(P)
+        li = np.array([i for i, x in enumerate(syms) if x == 'Li'], int)
+        su = np.array([i for i, x in enumerate(syms) if x == 'S'], int)
+        dop = np.array([i for i, x in enumerate(syms) if x not in ('Li', 'S')], int)
+        for idx, pts, depth, sg in ((li, self._s8c, self.A, self.sig), (su, self._s4a, self.A, self.sig),
+                                    (dop, self._sites, self.A, self.sig), (li, self._mids, self.mid, 0.3)):
+            if depth and len(pts) and len(idx):
+                d = self._mic(P[idx][:, None, :] - pts[None, :, :], cell)
+                g = np.exp(-(d * d).sum(-1) / (2.0 * sg * sg))
+                E -= depth * float(g.sum())
+                F[idx] -= depth * (g[:, :, None] * d).sum(1) / (sg * sg)
+        shifts = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)], float) @ cell
+        for i in [i for i, x in enumerate(syms) if x not in ('Li', 'S')]:
+            fr = (P[li] - P[i]) @ self._inv
+            cand = ((fr - np.round(fr)) @ cell)[:, None, :] + shifts[None, :, :]
+            rr = np.linalg.norm(cand, axis=2)
+            pick = rr.argmin(axis=1)
+            vec, r = cand[np.arange(len(li)), pick], rr[np.arange(len(li)), pick]
+            w = r < self.rc
+            vec, r = vec[w], r[w]
+            g = (1.0 - (r / self.rc) ** 2) ** 2
+            dg = -4.0 * r / self.rc ** 2 * (1.0 - (r / self.rc) ** 2)
+            ex = self.B * np.exp(-r / self.lam)
+            E += float((ex * g).sum())
+            fv = (-(ex * (dg - g / self.lam)) / r)[:, None] * vec
+            F[li[w]] += fv
+            F[i] -= fv.sum(0)
+        if self.noise:
+            d = self._mic(P[:, None, :] - self._sites[None, :, :], cell)
+            dmin = np.sqrt((d * d).sum(-1).min(1))
+            F += self.noise * (1.0 - np.exp(-(dmin / 0.5) ** 4))[:, None] * self._rng.normal(size=F.shape)
+        if self.push is not None:
+            pt, fv = np.asarray(self.push[0], float), np.asarray(self.push[1], float)
+            for i in li:
+                if float(np.linalg.norm(self._mic(P[i] - pt, cell))) < 1.0:
+                    F[i] += fv
+        if self.bump is not None:
+            pt, H, sb, rcb = np.asarray(self.bump, float), 3.0, 1.0, 2.0
+            for i in li:
+                d = self._mic(P[i] - pt, cell)
+                r = float(np.linalg.norm(d))
+                if 1e-12 < r < rcb:
+                    g, c = math.exp(-r * r / (2.0 * sb * sb)), (1.0 - (r / rcb) ** 2) ** 2
+                    E += H * g * c
+                    F[i] -= H * g * (-r / (sb * sb) * c - 4.0 * r / rcb ** 2 * (1.0 - (r / rcb) ** 2)) * d / r
+        self.results = {'energy': E, 'free_energy': E, 'forces': F, 'stress': np.zeros(6)}
+
+
 # ---------------------------------------------------------------- CLI
 def _shard(text):
     mm = re.fullmatch(r'(\d+)/(\d+)', text or '')
@@ -1303,18 +2292,24 @@ def _shard(text):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Li₂S 양극 도핑 0 단계 — kgy S0-1 · S0-2 구동기')
+    ap = argparse.ArgumentParser(description='Li₂S 양극 도핑 0 단계 — kgy S0-1 · S0-2 · S0-3 구동기')
     ap.add_argument('--selftest', action='store_true')
     sub = ap.add_subparsers(dest='cmd')
-    for name in ('plan', 'check', 'init', 'uma', 'picks', 'qe-check', 'qe-collect', 'status', 'export', 'fix-tail'):
+    for name in ('plan', 'check', 'init', 'uma', 'picks', 'qe-check', 'qe-collect', 'status', 'export', 'fix-tail',
+                 'neb-plan', 'neb-init', 'neb', 'neb-collect'):
         p = sub.add_parser(name)
         p.add_argument('--expect-seal', required=True)
-        if name not in ('plan', 'check'):
+        if name not in ('plan', 'check', 'neb-plan'):
             p.add_argument('--run', required=True)
-        if name == 'uma':
+        if name in ('uma', 'neb'):
             p.add_argument('--shard', required=True)
-        if name in ('uma', 'picks', 'check'):
+        if name in ('uma', 'picks', 'check', 'neb'):
             p.add_argument('--device', default='cuda', choices=['cuda'])
+        if name.startswith('neb'):
+            p.add_argument('--src', required=True)
+            p.add_argument('--src-sums', required=True)
+        if name in ('neb-plan', 'neb-init'):
+            p.add_argument('--expect-plan')
         if name == 'check':
             p.add_argument('--qe-out')
             p.add_argument('--uma-load', action='store_true')
@@ -1382,6 +2377,39 @@ def main(argv=None):
         if a.cmd == 'fix-tail':
             fix_tail(R)
             return 0
+        if a.cmd in ('neb-plan', 'neb-init', 'neb', 'neb-collect'):
+            st = neb_settings(ctx)
+            src = load_src(ctx, a.src, a.src_sums)
+            plan = neb_plan(ctx, st, src)
+            if a.cmd in ('neb-plan', 'neb-init'):
+                check_expect_plan(plan, a.expect_plan)
+            if a.cmd == 'neb-plan':
+                print('  ' + plan_line(plan, st))
+                return 0
+            if a.cmd == 'neb-init':
+                os.makedirs(R, exist_ok=True)
+                s0 = neb_init(ctx, st, plan, R)
+                print(f"  실행 폴더 {_rel(R)} — {'처음' if s0 == 'new' else '이어서 (같은 봉인 · 원자료 · 계획)'} · 경로 {plan['n_paths']}")
+                return 0
+            meta = require_neb_run(ctx, st, plan, R)
+            if a.cmd == 'neb-collect':
+                neb_collect(ctx, st, src, plan, meta, R)
+                return 0
+            i, n = _shard(a.shard)
+            mine, todo, own = neb_todo(ctx, R, meta, plan, i, n)
+            print(f'[{i}/{n}] 맡은 경로 {len(mine)} · 이미 기록 {len(mine) - len(todo)} · 남은 {len(todo)}', flush=True)
+            cur = _Cur(R, i, n)
+            nf = 0
+            if todo:
+                calc, info = load_calc_checked(ctx, a.device)
+                try:
+                    nf = run_neb(ctx, st, src, meta, plan, R, calc, i, n, todo, own, cur, log=lambda s: print(s, flush=True))
+                except Stop:
+                    cur.set(stage='멈춤')
+                    raise
+            cur.set(path='—', stage='끝', step='', fmax='')
+            print(f'[{i}/{n}] 끝' + (f' — 이번에 failed {nf} (적고 넘어감 · 회수 C 에서 멈춘다)' if nf else ''), flush=True)
+            return 0
         if a.cmd in ('picks', 'qe-check', 'qe-collect'):
             require_run(ctx, R)
         if a.cmd == 'picks':
@@ -1403,7 +2431,10 @@ def main(argv=None):
                     fh.write(line + '\n')
             return 0
         if a.cmd == 'export':
-            export_run(ctx, R, os.path.abspath(a.out))
+            if is_s03_run(R):
+                export_s03(ctx, R, os.path.abspath(a.out))
+            else:
+                export_run(ctx, R, os.path.abspath(a.out))
             return 0
     except Stop as e:
         print(f'⛔ {e}', flush=True)
@@ -1503,6 +2534,73 @@ def _fake_modules(pt_files, calc_factory, record):
     core.FAIRChemCalculator = lambda predictor, task_name=None: calc_factory(task_name)
     fc.core = core
     return {'huggingface_hub': hh, 'huggingface_hub.file_download': fd, 'fairchem': fc, 'fairchem.core': core}
+
+
+FAKE_CSTAR = {'CuI': '8c+4a+1V|n3|X00|V28', 'Zr8c': '8c+3V|n3|X-|V28.30.37', 'Zr4b': '4b+4V|n3|X-|V00.01.31.37'}
+
+
+def resum(d):
+    """시험 대역 — 폴더의 SHA256SUMS 를 다시 쓰고 그 sha256 (블록 지문 꼴) 을 돌려준다."""
+    files = sorted(os.path.relpath(os.path.join(dp, fn), d) for dp, _, fns in os.walk(d) for fn in fns if fn != 'SHA256SUMS')
+    with open(os.path.join(d, 'SHA256SUMS'), 'w', encoding='utf-8') as fh:
+        fh.write(''.join(f'{S._sha256_file(os.path.join(d, p))}  {p}\n' for p in files))
+    return S._sha256_file(os.path.join(d, 'SHA256SUMS'))
+
+
+def _fake_s0_src(ctx, out, calc, *, zr_lower='4b', cstar=None):
+    """시험 대역 — S0 원자료 (회수 묶음 꼴 · load_src 가 읽는 파일만) 를 장난감 계산기로 만든다 → SHA256SUMS 의 sha256.
+    C* = 12-16 kgy 와 같은 배치 이름 (기하만 — 값은 장난감) · 풀어낸 상태 = far_site 로 이완 · 승자 = e2_record ·
+    앞방향 행 6 = forward_row (장난감 단일점) · qe_collect = 장난감 단일점 − 1000 eV (Zr 두 상태 중 zr_lower 를 0.5 eV 낮게)."""
+    if zr_lower not in ('8c', '4b'):
+        raise ValueError('zr_lower 는 8c · 4b')
+    cstar = dict(FAKE_CSTAR, **(cstar or {}))
+    os.makedirs(os.path.join(out, 'picks', 'forward'))
+    os.makedirs(os.path.join(out, 'collect'))
+    rows, e2f, fams = {}, {}, {}
+    for f in VAC_FAMILIES:
+        x, v = orbit_xv(f, cstar[f])
+        c = relax_one(ctx, calc, f, cstar[f], x, v, 'enum', 'fake')
+        rel = []
+        for w in v:
+            fs = O.far_site(family_obj(f), x, v, w, a_conv=ctx['a_uma'])
+            info = {k: fs[k] for k in ('site', 'is_self', 'd_min_A', 'd_sum_A', 'n_tied_maxmin', 'n_tied_after_sum')}
+            if fs['is_self']:
+                rel.append(reuse_record(ctx, c, f, fs, info))
+            else:
+                rel.append(relax_one(ctx, calc, f, fs['released_orbit'], x, tuple(sorted(fs['released']['V'])), 'released', 'fake',
+                                     extra={'w': int(w), 'cstar_orbit': c['orbit_id'], 'far_site': info, 'reused_cstar': False}))
+        e = S.e2_record(c['energy'], [{'w': r['w'], 'orbit_id': r['orbit_id'], 'energy': r['energy']} for r in rel], FAMILIES[f]['k_v'])
+        win = e['released_winner']
+        rows[f + '_cstar'] = forward_row(ctx, calc, f + '_cstar', f, 'cstar', c)
+        rows[f + '_released'] = forward_row(ctx, calc, f + '_released', f, 'released', next(r for r in rel if r['w'] == win['w']))
+        e2f[f] = {'E2': e['E2'], 'released_winner': win, 'n_excluded': e.get('n_excluded', 0), 'excluded': e.get('excluded', []),
+                  'search_incomplete': '검색 불완전' in (e['E2'].get('flags') or []), 'cstar_orbit': c['orbit_id'],
+                  'released': [{'w': r['w'], 'orbit_id': r['orbit_id'], 'state': r['state'], 'energy': r['energy']} for r in rel]}
+        fams[f] = {'n_configs': EXPECTED_N[f], 'complete': True, 'fake': True}
+    ix = []
+    for role, row in rows.items():
+        fj = os.path.join(out, 'picks', 'forward', role + '.json')
+        _write_json(fj, row)
+        ix.append({'role': role, 'geometry_hash': row['geometry_hash'], 'forward_json_sha256': S._sha256_file(fj)})
+    _write_json(os.path.join(out, 'picks', 'picks.json'), {
+        'schema': 'li2s_s0_picks/v1', 'manifest_sha256': ctx['seal'], 'tool': TOOL_SHA16, 'families': fams,
+        'cstar': {f: cstar[f] for f in VAC_FAMILIES}, 'second': {}, 'uma_checkpoint': {'checkpoint_sha256': ctx['ck_sha']}})
+    _write_json(os.path.join(out, 'picks', 'e2.json'), {'schema': 'li2s_s0_e2/v1', 'manifest_sha256': ctx['seal'], 'families': e2f})
+    _write_json(os.path.join(out, 'picks', 'index.json'), {'schema': 'li2s_s0_index/v1', 'manifest_sha256': ctx['seal'], 'roles': ix})
+    u = {r: rows[r]['uma']['energy_sp_eV'] - 1000.0 for r in SRC_QE_ROLES}
+    lo, hi = min(u['Zr8c_cstar'], u['Zr4b_cstar']) - 0.5, max(u['Zr8c_cstar'], u['Zr4b_cstar'])
+    u['Zr8c_cstar'], u['Zr4b_cstar'] = (lo, hi) if zr_lower == '8c' else (hi, lo)
+    _write_json(os.path.join(out, 'collect', 'qe_collect.json'), {
+        'schema': 'li2s_s0_qe_collect/v1', 'manifest_sha256': ctx['seal'], 'tool': TOOL_SHA16,
+        'roles': {r: {'role': r, 'energy_Ry': u[r] / RY_EV, 'energy_eV': u[r], 'geometry_hash': rows[r]['geometry_hash'],
+                      'scf_out_sha256': '0' * 64} for r in SRC_QE_ROLES}})
+    _write_json(os.path.join(out, 'run_meta.json'), dict(_run_meta(ctx)[1], created='2026-12-16T00:00:00'))
+    _write_json(os.path.join(out, 'software.json'), {'manifest_sha256': ctx['seal'], 'tool': TOOL_SHA16, 'fairchem': ctx['sw']['fairchem'],
+                                                    'ase': ctx['sw']['ase'], 'qe': ctx['sw']['qe'], 'checkpoint_sha256': ctx['ck_sha']})
+    _write_json(os.path.join(out, 'export_state.json'), {
+        'records_enum': sum(EXPECTED_N.values()), 'records_released': REL_TOTAL, 'picks': True, 'qe_outputs': 11, 'collect': True,
+        'verdict': '판정 S0-1 기준 채움 (시험 대역) · S0-2 기준 채움 (시험 대역) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤)'})
+    return resum(out)
 
 
 def _selftest():
@@ -1911,6 +3009,7 @@ def _selftest():
         # ⑫ 판정 줄 — 멈춤
         open(os.path.join(R3, 'STOPPED.txt'), 'w').write('PHASE=P\n고르기 멈춤 (시험)\n')
         chk('S0-1 멈춤 (사용자 결정)' in verdict(R3) and '고르기 멈춤 (시험)' in verdict(R3), '⑫ 판정 줄 — 고르기에서 멈추면 S0-1 멈춤 · 멈춘 자리')
+        _selftest_s03(ctx, seal, tmp, chk, stops)
     finally:
         for k, v in keep_mods.items():
             if v is None:
@@ -1925,6 +3024,461 @@ def _selftest():
     print(f'  ({time.time() - t_start:.1f} s)')
     print(f'selftest: {res[1]}/{res[0]}')
     return 0 if res[0] == res[1] else 1
+
+
+def _selftest_s03(ctx, seal, tmp, chk, stops):
+    """S0-3 (UMA NEB) — 장난감 _ToyHop · 장난감 원자료 (_fake_s0_src) 위에서 설정 · 원자료 · 계획 · 이어 돌기 · 경로 · 회수 · 내보내기 (음성 포함)."""
+    T = os.path.join(tmp, 's03')
+    os.makedirs(T)
+    # ⑬ NEB 설정 = 매니페스트
+    st = neb_settings(ctx)
+    chk(st['spring_eV_A2'] == 0.1 and st['fmax_eV_A'] == 0.03 and st['steps'] == 1500 and st['band_fmax_eV_A'] == 0.05
+        and st['n_images_total'] == 9 and (st['D01'], st['D02'], st['D03'], st['D04']) == ('interior', 'staged', 'improvedtangent', 'union'),
+        '⑬ NEB 설정 = 매니페스트 uma_neb (스프링 0.1 · fmax 0.03 · 1500 걸음) · D02 글의 띠 fmax 0.05 · 상 9 (D01 안쪽 7) · D03 · D04')
+    m1 = copy.deepcopy(ctx['m'])
+    m1['uma_neb']['images'] = 5
+    chk(stops(lambda: neb_settings(dict(ctx, m=m1)), '상 5'), '⑬ 음성: 매니페스트 상 수가 li2s_screen.uma_neb 가 세는 수와 다르면 멈춤')
+    d02 = lambda mm: next(d for d in mm['open_decisions'] if d['id'] == 'D02')['options']
+    m2 = copy.deepcopy(ctx['m'])
+    d02(m2)['staged'] = 'CI 없는 띠 → CI · 합계 1500 걸음'
+    chk(stops(lambda: neb_settings(dict(ctx, m=m2)), 'D02 staged 글'), '⑬ 음성: D02 글에서 띠 fmax 를 못 읽으면 멈춤 (기본값으로 돌지 않는다)')
+    m3 = copy.deepcopy(ctx['m'])
+    d02(m3)['staged'] = d02(m3)['staged'].replace('CI (fmax 0.03)', 'CI (fmax 0.04)')
+    chk(stops(lambda: neb_settings(dict(ctx, m=m3)), '맞지 않는다'), '⑬ 음성: D02 글의 CI fmax 가 uma_neb fmax 와 다르면 멈춤')
+    m4 = copy.deepcopy(ctx['m'])
+    m4['uma_neb']['initial_path'] = 'linear'
+    chk(stops(lambda: neb_settings(dict(ctx, m=m4)), 'idpp'), '⑬ 음성: 첫 경로가 idpp 가 아니면 멈춤 (uma_neb 는 idpp 만)')
+    # ⑭ 원자료
+    toy = _ToyHop()
+    K = os.path.join(T, 'k0', 'kgy_s0')
+    ks = _fake_s0_src(ctx, K, toy)
+    src = load_src(ctx, K, ks)
+    chk(sorted(src['rows']) == sorted(SRC_ROLES) and set(src['qe']) == set(SRC_QE_ROLES) and src['rel'] == 'outside-root/kgy_s0'
+        and all(src['w'][f] in src['rows'][f + '_cstar']['V'] for f in VAC_FAMILIES),
+        '⑭ 원자료 — 지문 · SHA256SUMS · 행 6 · qe 3 · 승자 w = C* 공공 · 저장소 밖이면 절대 경로를 안 남긴다')
+    chk(stops(lambda: load_src(ctx, K, '0' * 64), '지문'), '⑭ 음성: 블록 지문 ≠ 원자료 SHA256SUMS → 멈춤')
+    chk(stops(lambda: load_src(ctx, K, 'abc'), '64 자리'), '⑭ 음성: 지문 형식 (64 자리 16진) 거부')
+
+    def kc(name, edit=None, sums=True):
+        d = os.path.join(T, name, 'kgy_s0')
+        shutil.copytree(K, d)
+        if edit:
+            edit(d)
+        return d, (resum(d) if sums else ks)
+
+    def jedit(d, fn, fun):
+        p = os.path.join(d, fn)
+        j = json.load(open(p, encoding='utf-8'))
+        fun(j)
+        _write_json(p, j)
+
+    k1, _ = kc('k1', lambda d: open(os.path.join(d, 'picks/forward/Zr8c_cstar.json'), 'a').write(' '), sums=False)
+    chk(stops(lambda: load_src(ctx, k1, ks), 'sha256 ≠ SHA256SUMS'), '⑭ 음성: 원자료 파일이 SHA256SUMS 와 다르면 멈춤')
+
+    def geo(d):
+        jedit(d, 'picks/forward/Zr4b_released.json', lambda j: j['positions_A'][5].__setitem__(0, j['positions_A'][5][0] + 0.01))
+        jedit(d, 'picks/index.json', lambda j: [r.update(forward_json_sha256=S._sha256_file(os.path.join(d, 'picks/forward/Zr4b_released.json')))
+                                                for r in j['roles'] if r['role'] == 'Zr4b_released'])
+    k2, s2 = kc('k2', geo)
+    chk(stops(lambda: load_src(ctx, k2, s2), 'geometry_hash'), '⑭ 음성: 앞방향 행 좌표가 바뀌면 (지문 · index 다시 맞춰도) geometry_hash 로 멈춤')
+    k3, s3 = kc('k3', lambda d: jedit(d, 'picks/picks.json', lambda j: j.update(manifest_sha256='f' * 64)))
+    chk(stops(lambda: load_src(ctx, k3, s3), '다른 봉인'), '⑭ 음성: 원자료 picks 가 다른 봉인이면 멈춤')
+    wz = src['w']['Zr8c']
+    w_other = next(i for i in src['rows']['Zr8c_cstar']['V'] if i != wz)
+    k4, s4 = kc('k4', lambda d: jedit(d, 'picks/e2.json', lambda j: j['families']['Zr8c']['released_winner'].update(w=w_other)))
+    chk(stops(lambda: load_src(ctx, k4, s4), 'e2.json 승자'), '⑭ 음성: e2 승자 w ≠ 풀어낸 행의 w 면 멈춤')
+    k5, s5 = kc('k5', lambda d: jedit(d, 'collect/qe_collect.json', lambda j: j['roles']['Zr4b_cstar'].update(energy_eV=None)))
+    chk(stops(lambda: load_src(ctx, k5, s5), 'qe_collect Zr4b_cstar'), '⑭ 음성: qe_collect 의 Zr DFT 단일점이 없으면 멈춤 (0 으로 두지 않는다)')
+    k6, s6 = kc('k6', lambda d: jedit(d, 'export_state.json', lambda j: j.update(verdict='판정 S0-1 멈춤 (사용자 결정) · S0-2 안 감')))
+    chk(stops(lambda: load_src(ctx, k6, s6), 'S0-1 · S0-2 기준'), '⑭ 음성: S0-1 · S0-2 기준을 못 채운 회수 묶음이면 멈춤')
+    k7, s7 = kc('k7', lambda d: jedit(d, 'software.json', lambda j: j.update(checkpoint_sha256='0' * 64)))
+    chk(stops(lambda: load_src(ctx, k7, s7), 'software.json'), '⑭ 음성: S0 의 체크포인트 해시가 봉인과 다르면 멈춤')
+
+    def moved_far(d):   # 풀어낸 행을 far_site 가 안 고른 (형식은 맞는) 배치로 — 좌표 · 해시 · index · e2 승자까지 맞춘다
+        c = src['rows']['Zr8c_cstar']
+        rv = sorted(i for i in c['V'] if i != wz)
+        alt = next(i for i in range(1, 54) if i not in c['V'] and i != src['far']['Zr8c']['site'])
+        vv = tuple(sorted(rv + [alt]))
+        at, smap = build(ctx, 'Zr8c', (), vv)
+        pos = _round_pos(at.positions)
+
+        def fix(j):
+            j.update(V=list(vv), orbit_id=family_obj('Zr8c').orbit_id((), vv), positions_A=pos, smap=[list(s) for s in smap],
+                     symbols=at.get_chemical_symbols(), geometry_hash=geometry_hash(ctx['cell_A'], at.get_chemical_symbols(), pos))
+        jedit(d, 'picks/forward/Zr8c_released.json', fix)
+        nr = json.load(open(os.path.join(d, 'picks/forward/Zr8c_released.json'), encoding='utf-8'))
+        jedit(d, 'picks/index.json', lambda j: [r.update(forward_json_sha256=S._sha256_file(os.path.join(d, 'picks/forward/Zr8c_released.json')),
+                                                         geometry_hash=nr['geometry_hash']) for r in j['roles'] if r['role'] == 'Zr8c_released'])
+        jedit(d, 'picks/e2.json', lambda j: j['families']['Zr8c']['released_winner'].update(orbit_id=nr['orbit_id']))
+    k8, s8 = kc('k8', moved_far)
+    chk(stops(lambda: load_src(ctx, k8, s8), 'far_site'), '⑭ 음성: 풀어낸 행이 far_site 가 고른 자리가 아니면 (형식 · 지문은 맞아도) 멈춤')
+    k9, s9 = kc('k9', lambda d: jedit(d, 'run_meta.json', lambda j: j['plan'].update(Zr4b=845)))
+    chk(stops(lambda: load_src(ctx, k9, s9), 'run_meta'), '⑭ 음성: 원자료 run_meta 가 이번 봉인의 S0-1 계획과 다르면 멈춤')
+    k10, s10 = kc('k10', lambda d: jedit(d, 'picks/index.json', lambda j: j['roles'][0].update(forward_json_sha256='0' * 64)))
+    chk(stops(lambda: load_src(ctx, k10, s10), 'picks/index.json'), '⑭ 음성: picks/index.json 의 행 지문이 다르면 멈춤')
+
+    def row_edit(name, role, fun, rehash=True):   # 앞방향 행을 고치고 geometry_hash (고를 때) · index 지문을 다시 맞춘다
+        def ed(d):
+            def f2(j):
+                fun(j)
+                if rehash:
+                    j['geometry_hash'] = geometry_hash(j['cell_A'], j['symbols'], j['positions_A'])
+            jedit(d, f'picks/forward/{role}.json', f2)
+            nr = json.load(open(os.path.join(d, f'picks/forward/{role}.json'), encoding='utf-8'))
+            jedit(d, 'picks/index.json', lambda j: [r.update(forward_json_sha256=S._sha256_file(os.path.join(d, f'picks/forward/{role}.json')),
+                                                             geometry_hash=nr['geometry_hash']) for r in j['roles'] if r['role'] == role])
+            if role in SRC_QE_ROLES:
+                jedit(d, 'collect/qe_collect.json', lambda j: j['roles'][role].update(geometry_hash=nr['geometry_hash']))
+        return kc(name, ed)
+    k11, s11 = row_edit('k11', 'CuI_released', lambda j: j['cell_A'][0].__setitem__(0, j['cell_A'][0][0] + 0.01))
+    chk(stops(lambda: load_src(ctx, k11, s11), '셀 · 격자상수'), '⑭ 음성: 앞방향 행의 셀이 봉인 host.uma 와 다르면 멈춤')
+    k12, s12 = row_edit('k12', 'Zr4b_released', lambda j: j['smap'].__setitem__(slice(0, 2), [j['smap'][1], j['smap'][0]]))
+    chk(stops(lambda: load_src(ctx, k12, s12), '자리표'), '⑭ 음성: 앞방향 행의 자리표가 배치로 다시 만든 것과 다르면 멈춤')
+    k13, s13 = row_edit('k13', 'Zr8c_released', lambda j: j['uma'].update(energy_sp_eV=None))
+    chk(stops(lambda: load_src(ctx, k13, s13), 'UMA 이완 에너지'), '⑭ 음성: 앞방향 행에 UMA 단일점이 없으면 멈춤 (0 으로 두지 않는다)')
+    k14, s14 = row_edit('k14', 'CuI_cstar', lambda j: j['positions_A'][40].__setitem__(0, j['positions_A'][40][0] + 1.6))
+    chk(stops(lambda: load_src(ctx, k14, s14), '자리 검사'), '⑭ 음성: 원자료 좌표가 자리 검사에서 바뀌면 멈춤')
+    k15, s15 = kc('k15', lambda d: jedit(d, 'picks/picks.json', lambda j: j['cstar'].update(Zr8c='8c+3V|n3|X-|V28.30.31')))
+    chk(stops(lambda: load_src(ctx, k15, s15), 'picks.json 의 C*'), '⑭ 음성: picks.json 의 C* 이름 ≠ C* 행이면 멈춤')
+    # ⑮ 계획
+    plan = neb_plan(ctx, st, src)
+    exp_ids = {f: S.expected_escape_hops_for_orbit(src['rows'][f + '_cstar']['orbit_id'], FAMILIES[f]['site'], FAMILIES[f]['k_v'], ctx['dec'])['hop_ids']
+               for f in VAC_FAMILIES}
+    chk(plan['spec'] == 'CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,1' and plan['n_paths'] == 15
+        and all([p['hop_id'] for p in plan['paths'] if p['family'] == f and p['kind'] == 'escape'] == exp_ids[f] for f in VAC_FAMILIES)
+        and '정의 안 됨' in (plan['families']['Zr8c']['first_shell_note'] or '') and all(plan['families'][f]['far_near'] == 'final' for f in VAC_FAMILIES)
+        and [p['idx'] for p in plan['paths']] == list(range(1, 16)) and _plan_sha(neb_plan(ctx, st, src)) == _plan_sha(plan),
+        '⑮ 경로 계획 — CuI 2·1·1 · Zr8c 6·—·1 · Zr4b 2·1·1 = 15 · 탈출 hop_id = expected_escape_hops_for_orbit · 8c 첫 껍질 정의 안 됨 · 먼 경로 near = 끝 · 같은 입력 → 같은 해시')
+    chk(stops(lambda: check_expect_plan(plan, 'CuI=2,1,1;Zr8c=6,-,1;Zr4b=2,1,2'), '경로 수가 달라'), '⑮ 음성: 블록이 기대한 경로 수와 다르면 멈춤')
+    # Cu/I 탈출 = D04 (union) — 실제 C* (V28 이 N₁(Cu) ∩ N₁(I)) 에서는 union = per_defect 라 못 가른다 → 둘이 갈리는 C* (X17|V28 · 3 대 2) 로 계획
+    alt = '8c+4a+1V|n3|X17|V28'
+    src_alt = dict(src, rows=dict(src['rows'], CuI_cstar=dict(src['rows']['CuI_cstar'], orbit_id=alt, X=[17], V=[28])))
+    fam_cu, x_alt, v_alt = S.parse_and_verify_orbit_id(alt, '8c+4a', 1)
+    by = {o: [_hop_id(h) for h in O.escape_hops(fam_cu, x_alt, v_alt, cu_i_escape=o)] for o in ('union', 'per_defect')}
+    try:
+        alt_ids = neb_plan(ctx, st, src_alt)['families']['CuI']['escape_hop_ids']
+    except Stop:
+        alt_ids = None
+    chk(by['union'] != by['per_defect'] and alt_ids == by['union'] and len(by['union']) == 3,
+        '⑮ Cu/I 탈출 홉 = D04 union (union 3 · per_defect 2 로 갈리는 C* 에서 union 을 따른다)')
+    keep_exp = S.expected_escape_hops_for_orbit
+    S.expected_escape_hops_for_orbit = lambda *a, **k: dict(keep_exp(*a, **k), hop_ids=keep_exp(*a, **k)['hop_ids'][:-1])
+    try:
+        chk(stops(lambda: neb_plan(ctx, st, src), 'expected_escape_hops_for_orbit'), '⑮ 음성: 계획한 탈출 홉 ≠ expected_escape_hops_for_orbit 면 멈춤')
+    finally:
+        S.expected_escape_hops_for_orbit = keep_exp
+    chk(main(['neb-plan', '--expect-seal', seal, '--src', K, '--src-sums', ks, '--expect-plan', plan['spec']]) == 0
+        and main(['neb-plan', '--expect-seal', seal, '--src', K, '--src-sums', ks, '--expect-plan', 'CuI=1,1,1']) == 2,
+        '⑮ CLI neb-plan — 맞는 계획 0 · 다른 경로 수 2 (멈춤)')
+    # ⑯ 실행 폴더
+    R = os.path.join(T, 'run')
+    os.makedirs(R)
+    chk(neb_init(ctx, st, plan, R) == 'new' and neb_init(ctx, st, plan, R) == 'exists'
+        and 'MODE=S03' in open(os.path.join(R, 'plan.txt')).read() and is_s03_run(R), '⑯ neb-init — 처음 · 같으면 이어서 · plan.txt MODE=S03')
+    chk(stops(lambda: neb_init(ctx, st, dict(plan, spec='x'), R), '섞지 않는다'), '⑯ 음성: 계획이 다르면 이어 돌지 않는다')
+    chk(stops(lambda: require_neb_run(ctx, dict(st, steps=10), plan, R), '섞지 않는다'), '⑯ 음성: 설정이 다르면 돌지 않는다 (require_neb_run)')
+    Rx = os.path.join(T, 'run_s01')
+    os.makedirs(Rx)
+    open(os.path.join(Rx, 'run_meta.json'), 'w').write('{}')
+    chk(stops(lambda: neb_init(ctx, st, plan, Rx), 'S0-1 실행 폴더'), '⑯ 음성: S0-1 실행 폴더에 S0-3 을 섞지 않는다')
+    chk(stops(lambda: require_neb_run(ctx, st, plan, os.path.join(T, 'none')), 'neb-init 먼저'), '⑯ 음성: neb-init 안 된 폴더에서 안 돈다')
+    Rp = os.path.join(T, 'run_plan')
+    shutil.copytree(R, Rp)
+    jp = json.load(open(os.path.join(Rp, 'neb_plan.json'), encoding='utf-8'))
+    jp['paths'][0]['near'] = 'final'
+    _write_json(os.path.join(Rp, 'neb_plan.json'), jp)
+    chk(stops(lambda: require_neb_run(ctx, st, plan, Rp), '이번 계획과 다르다'), '⑯ 음성: 실행 폴더의 neb_plan.json 만 바뀌어도 (meta 는 같아도) 멈춤')
+    meta = require_neb_run(ctx, st, plan, R)
+    curt = os.path.join(T, 'cur_t')
+    nlt = _NebLog(os.path.join(curt, 'p.log'), _Cur(curt, 0, 1), True)
+    nlt.write('      Step     Time          Energy          fmax\n')
+    nlt.write('FIRE:    0 10:00:00     -100.000000        0.300000\n')
+    band_cur = open(os.path.join(curt, 'neb', 'cur.s0of1.txt'), encoding='utf-8').read()
+    nlt.write('      Step     Time          Energy          fmax\n')
+    nlt.write('FIRE:    0 10:00:01      -99.900000        0.040000\nFIRE:    1 10:00:01      -99.910000        0.020000\n')
+    nlt.write('FIRE: 이상한 줄 x y z\n')
+    nlt.close()
+    ci_cur = open(os.path.join(curt, 'neb', 'cur.s0of1.txt'), encoding='utf-8').read()
+    chk('STAGE=NEB 띠 (CI 끔)' in band_cur and 'STAGE=NEB CI 켬' in ci_cur and 'STEP=1' in ci_cur and 'FMAX=0.0200' in ci_cur
+        and nlt.ci_ran() and nlt.segments == [0, 1], '⑰ FIRE 로그 읽기 — 첫 머리 = 띠 (CI 끔) · 둘째 머리부터 CI 켬 · 걸음 · fmax · 못 읽는 줄은 건너뜀')
+    # ⑰ 경로 (장난감 · 조각 0/1)
+    h0, h1 = neb_todo(ctx, R, meta, plan, 0, 2)[0], neb_todo(ctx, R, meta, plan, 1, 2)[0]
+    chk(len(h0) == 8 and len(h1) == 7 and not {p['path_id'] for p in h0} & {p['path_id'] for p in h1}
+        and len({p['path_id'] for p in h0 + h1}) == 15, '⑰ 조각 0/2 · 1/2 — 겹치지 않고 합치면 15')
+    mine, todo, own = neb_todo(ctx, R, meta, plan, 0, 1)
+    cur = _Cur(R, 0, 1)
+    run_neb(ctx, st, src, meta, plan, R, toy, 0, 1, todo, own, cur, log=lambda s: None)
+    recs = neb_load(ctx, R, meta, plan)
+    nbs = [r['neb'] for r in recs]
+    chk(len(recs) == 15 and all(r['state'] == 'ok' for r in recs) and all(nb and nb['converged'] and nb['climb'] and nb['ci_ran']
+                                                                          and nb['n_images_total'] == 9 and len(nb['segments']) == 2
+                                                                          and nb['fmax_final'] <= st['fmax_eV_A'] for nb in nbs)
+        and all(r['endpoints']['initial']['n_steps'] == 0 for r in recs) and all(r['profile']['n_peaks'] == 1 for r in recs),
+        '⑰ 장난감 NEB 15 — 다 ok · 수렴 (fmax ≤ 0.03) · CI 단계 (로그 머리 둘) · 상 9 · 봉우리 하나 · 시작 끝점은 이미 이완 (0 걸음)')
+    lg = open(os.path.join(R, 'neb', 'log', 'p01.log'), encoding='utf-8').read()
+    cu = open(os.path.join(R, 'neb', 'cur.s0of1.txt'), encoding='utf-8').read()
+    chk(sum(ln.split()[:1] == ['Step'] for ln in lg.splitlines()) == 2 and 'STAGE=NEB CI 켬' in cu and 'PATH=15 ' in cu,
+        '⑰ FIRE 로그 (띠 · CI 머리 둘) · 조각 상태 파일 (지금 경로 · CI 켬)')
+    chk(neb_todo(ctx, R, meta, plan, 0, 1)[1] == [], '⑰ 이어 돌기 — 같은 봉인 · 원자료 · 계획의 기록은 건너뜀 (남은 0)')
+    po = os.path.join(R, 'neb', 'paths.s1of2.jsonl')
+    open(po, 'w').write(json.dumps(dict(recs[0], manifest_sha256='f' * 64), ensure_ascii=False) + '\n')
+    chk(stops(lambda: neb_load(ctx, R, meta, plan), '다른 봉인'), '⑰ 음성: 다른 봉인 경로 기록이 섞이면 멈춤')
+    open(po, 'w').write(json.dumps(dict(recs[0], src_sums='0' * 64), ensure_ascii=False) + '\n')
+    chk(stops(lambda: neb_load(ctx, R, meta, plan), '다른 계획 · 원자료'), '⑰ 음성: 다른 원자료의 경로 기록이 섞이면 멈춤')
+    open(po, 'w').write(json.dumps(recs[0], ensure_ascii=False) + '\n')
+    chk(stops(lambda: neb_load(ctx, R, meta, plan), '두 줄'), '⑰ 음성: 같은 경로 기록이 두 조각에 있으면 멈춤')
+    open(po, 'w').write(json.dumps(recs[1], ensure_ascii=False)[:300])
+    chk(len(neb_load(ctx, R, meta, plan, own=own)) == 15 and stops(lambda: neb_load(ctx, R, meta, plan), '잘렸다'),
+        '⑰ 다른 조각의 잘린 마지막 줄은 그 파일에서만 건너뜀 · 음성: 회수 (own 없음) 는 멈춤')
+    os.unlink(po)
+    r0 = recs[0]
+    for needle, bad, what in (
+            ('상태 ok 와 표지', dict(r0, flags=['안장점 하나 아님']), 'ok 인데 표지가 있는'),
+            ('이름표', dict(r0, hop=dict(r0['hop'], to=r0['hop']['to'] + 1)), '홉이 계획과 다른'),
+            ('NEB 상 9', dict(r0, neb=dict(r0['neb'], energies_eV=r0['neb']['energies_eV'][:8])), '상 에너지가 8 개인'),
+            ('곡선 판독', dict(r0, state='flagged', flags=['안장점 하나 아님'], reason='x'), '곡선 판독과 상태가 다른'),
+            ('Li 가 아니다', dict(r0, moving_atom=0), '뛰는 원자가 Li 가 아닌'),
+            ('geometry_hash', dict(r0, endpoints=dict(r0['endpoints'], final=dict(r0['endpoints']['final'], geometry_hash='0' * 64))),
+             '끝점 해시가 좌표와 다른'),
+            ('NEB 기록이 없다', dict(r0, neb=None), '끝점이 멀쩡한데 NEB 가 없는'),
+            ('계획에 없는 경로', dict(r0, path_id='CuI:escape:0->1|x'), '계획에 없는 경로의'),
+            ('셀 ≠ 봉인', dict(r0, cell_A=[[c + 0.01 for c in row] for row in r0['cell_A']]), '셀이 봉인과 다른'),
+            ('끝점 이완이 미수렴인데', dict(r0, endpoints=dict(r0['endpoints'], final=dict(r0['endpoints']['final'], converged=False))),
+             '끝점 이완 미수렴인데 ok 인'),
+            ('site_reconstructed 표지', dict(r0, endpoints=dict(r0['endpoints'], final=dict(r0['endpoints']['final'],
+                                                                                             site=dict(r0['endpoints']['final']['site'], reconstructed=True)))),
+             '끝점 자리가 바뀌었는데 NEB 를 돌린'),
+            ('NEB 미수렴 · 값 없는 상인데', dict(r0, neb=dict(r0['neb'], converged=False)), 'NEB 미수렴인데 ok 인'),
+            ('벽시계', dict(r0, wall_s=None), '벽시계가 없는')):
+        chk(stops(lambda: validate_neb_record(ctx, meta, {p['path_id']: p for p in plan['paths']}, bad, 't'), needle), f'⑰ 음성: {what} 기록 거부')
+    # ⑱ 경로 하나 — 음성 (장난감 선택지)
+    pz = next(p for p in plan['paths'] if p['family'] == 'Zr8c' and p['kind'] == 'escape'
+              and p['from'] not in [src['w']['Zr8c']])
+    ideal = lambda site: S._cell(3).Li[site].astype(float) @ np.linalg.inv(S._cell(3).L.astype(float)) @ ctx['cell_A']
+    R2 = os.path.join(T, 'run2')
+    os.makedirs(R2)
+    chk(stops(lambda: run_path(ctx, st, src, meta, pz, _ToyHop(A=1.1), R2, '0/1', {}), '원자료 단일점'),
+        '⑱ 음성: UMA 단일점 ≠ 원자료 단일점 (다른 계산기 · 구조) → 멈춤 (기록 없음)')
+    st_short = dict(st, steps=40)
+
+    def rp_try(*a):   # 경로 하나 — 기록 자체 검사 (Stop) 가 막으면 None (단언으로 빨강 · 예외 종료로 끝나지 않게)
+        try:
+            return run_path(*a)
+        except Stop:
+            return None
+    rn = rp_try(ctx, st_short, src, meta, pz, _ToyHop(noise=0.3), R2, '0/1', {}) or {}
+    chk(rn.get('state') == 'failed' and 'NEB 미수렴' in rn['reason'] and rn['neb'] and not rn['neb']['converged'] and rn['neb']['n_steps'] == 40
+        and rn['profile']['KRA']['status'] == 'failed' and rn['profile']['KRA']['value'] is None,
+        '⑱ NEB 미수렴 (장난감 noise · 걸음 40 = 설정이 준 걸음) → failed · 장벽 값 None (0 아님) · 곡선은 기록')
+    rwide = run_path(ctx, dict(st, band_fmax_eV_A=0.5), src, meta, pz, toy, R2, '0/1', {})
+    rnorm = next(r for r in recs if r['path_id'] == pz['path_id'])
+    chk(rwide['state'] == 'ok' and rwide['neb']['segments'][0] < rnorm['neb']['segments'][0],
+        '⑱ 띠 fmax 는 설정 (매니페스트 D02 글) 에서 넘긴다 — 0.5 로 주면 띠 단계가 짧아진다 (uma_neb 기본값에 기대지 않는다)')
+    to_a = ideal(pz['from'])
+    rp = rp_try(dict(ctx, steps=60), st, src, meta, pz, _ToyHop(push=(to_a, [2.0, 0.0, 0.0])), R2, '0/1', {}) or {}
+    chk(rp.get('state') == 'failed' and '끝점 이완 미수렴 (끝' in rp['reason'] and rp['neb'] is None and not rp['endpoints']['final']['converged'],
+        '⑱ 끝점 이완 미수렴 (장난감 push — 뛰어든 자리에 일정한 힘 · 이완 걸음 60) → failed · NEB 안 돌림')
+    b = pz['to']
+    vec = S._cell(3).mic_vec(S._cell(3).Li[pz['from']] - S._cell(3).Li[b])[0][0].astype(float)
+    u = vec @ np.linalg.inv(S._cell(3).L.astype(float)) @ ctx['cell_A']
+    rb = rp_try(ctx, st, src, meta, pz, _ToyHop(bump=to_a + 0.3 * u / np.linalg.norm(u)), R2, '0/1', {}) or {}
+    chk(rb.get('state') == 'flagged' and rb['flags'] == ['site_reconstructed'] and rb['neb'] is None
+        and rb['endpoints']['final']['site']['reconstructed'] and rb['endpoints']['final']['energy']['status'] == 'flagged'
+        and rb['profile']['KRA']['status'] == 'undefined',
+        '⑱ 뛰어든 Li 가 되밀림 (장난감 bump) → site_reconstructed 표지 · NEB 안 돌림 · 끝점 에너지는 기록 (표지) · 장벽 undefined')
+    rb_bad = dict(rb, profile=dict(rb.get('profile') or {}, KRA=S.ok(1.0, 'eV')))
+    chk(stops(lambda: validate_neb_record(ctx, meta, {pz['path_id']: pz}, rb_bad, 't'), 'NEB 를 안 돌렸는데'),
+        '⑱ 음성: NEB 를 안 돌린 (자리 바뀜) 기록에 장벽 값이 있으면 거부')
+    rm_ = rp_try(ctx, st, src, meta, pz, _ToyHop(mid=0.5), R2, '0/1', {}) or {}
+    chk(rm_.get('state') == 'flagged' and rm_['flags'] == ['안장점 하나 아님'] and rm_['profile']['n_peaks'] == 2 and rm_['neb']['converged']
+        and rm_['profile']['escape']['status'] == 'flagged', "⑱ 곡선 봉우리 둘 (장난감 mid) → '안장점 하나 아님' 표지 (값은 기록 · ok 아님)")
+    # 실패 경로 — 적고 다음 경로로 (S0-1 U 단계와 같은 꼴 · 사용자 12-17) → 회수 C 가 E3 줄 · 고르기를 쓴 뒤 멈춘다
+    R4 = os.path.join(T, 'run4')
+    os.makedirs(os.path.join(R4, 'neb'))
+    shutil.copyfile(os.path.join(R, 'neb_meta.json'), os.path.join(R4, 'neb_meta.json'))
+    shutil.copyfile(os.path.join(R, 'neb_plan.json'), os.path.join(R4, 'neb_plan.json'))
+    keep_rp = globals()['run_path']
+    todo4 = [p for p in plan['paths'] if p['family'] == 'CuI']
+
+    def rp_first_fails(ctx_, st_, src_, meta_, path_, calc_, *a, **k):   # 첫 경로만 NEB 미수렴 (장난감 noise · 40 걸음) · 나머지는 그대로
+        if path_['idx'] == todo4[0]['idx']:
+            return keep_rp(ctx_, st_short, src_, meta_, path_, _ToyHop(noise=0.3), *a, **k)
+        return keep_rp(ctx_, st_, src_, meta_, path_, calc_, *a, **k)
+    globals()['run_path'] = rp_first_fails
+    try:
+        try:
+            nf4 = run_neb(ctx, st, src, meta, plan, R4, toy, 0, 1, todo4, os.path.join(R4, 'neb', 'paths.s0of1.jsonl'), log=lambda s: None)
+        except Stop:
+            nf4 = None
+    finally:
+        globals()['run_path'] = keep_rp
+    L4 = [json.loads(x) for x in open(os.path.join(R4, 'neb', 'paths.s0of1.jsonl'), encoding='utf-8').read().splitlines()]
+    chk(nf4 == 1 and [x['idx'] for x in L4] == [p['idx'] for p in todo4] and L4[0]['state'] == 'failed' and 'NEB 미수렴' in L4[0]['reason']
+        and all(x['state'] == 'ok' for x in L4[1:]),
+        '⑱ 경로가 failed (NEB 미수렴) 여도 그 줄을 적고 다음 경로로 간다 — 4 경로 다 기록 (failed 1 · ok 3)')
+    R7 = os.path.join(T, 'run7')
+    os.makedirs(os.path.join(R7, 'neb'))
+    for fn in ('neb_meta.json', 'neb_plan.json'):
+        shutil.copyfile(os.path.join(R, fn), os.path.join(R7, fn))
+    open(os.path.join(R7, 'neb', 'paths.s1of2.jsonl'), 'w', encoding='utf-8').write(json.dumps(rn, ensure_ascii=False) + '\n')
+    todo7 = [p for p in plan['paths'] if p['path_id'] != pz['path_id']][:2]
+    try:
+        nf7 = run_neb(ctx, st, src, meta, plan, R7, toy, 0, 2, todo7, os.path.join(R7, 'neb', 'paths.s0of2.jsonl'), log=lambda s: None)
+    except Stop:
+        nf7 = None
+    chk(nf7 == 0 and len(open(os.path.join(R7, 'neb', 'paths.s0of2.jsonl'), encoding='utf-8').read().splitlines()) == 2,
+        '⑱ 다른 조각의 failed 기록이 있어도 이 조각은 맡은 경로를 다 돈다 (멈추지 않는다)')
+    R3 = os.path.join(T, 'run3')
+    shutil.copytree(R, R3, ignore=shutil.ignore_patterns('neb_collect*'))
+    p3 = os.path.join(R3, 'neb', 'paths.s0of1.jsonl')
+    L3 = open(p3, encoding='utf-8').read().splitlines()
+    L3 = [json.dumps(rn, ensure_ascii=False) if json.loads(x)['path_id'] == pz['path_id'] else x for x in L3]
+    open(p3, 'w', encoding='utf-8').write('\n'.join(L3) + '\n')
+    msg3 = []
+
+    def col3():
+        try:
+            neb_collect(ctx, st, src, plan, meta, R3, log=lambda s: None)
+        except Stop as e:
+            msg3.append(str(e))
+            raise
+    e3p = os.path.join(R3, 'neb_collect', 'e3.json')
+    chk(neb_todo(ctx, R3, meta, plan, 0, 1)[1] == [] and stops(col3, '실패 경로 1 (') and os.path.exists(e3p)
+        and f"{pz['idx']} · {pz['path_id']} · NEB 미수렴" in msg3[0] and 'G0 ⑥ 고르기 됨' in msg3[0]
+        and json.load(open(e3p))['failed_paths'] == [{'idx': pz['idx'], 'path_id': pz['path_id'], 'reason': rn['reason']}]
+        and json.load(open(e3p))['families']['Zr8c']['E3_escape_min']['status'] == 'failed'
+        and json.load(open(e3p))['g0_6_pick']['status'] == 'ok',
+        '⑱ failed 기록은 다시 안 돈다 · 회수 C 는 E3 줄 (그 묶음 탈출 최소 = failed) · 고르기 (Zr = 4b · 됨) · 실패 목록을 쓴 뒤 멈춤 (경로 · 이유 · 고르기 됨)')
+    tb3 = _tree_bytes(os.path.join(R3, 'neb_collect'))
+    v3a = verdict(R3)
+    chk(stops(col3, '실패 경로 1 (') and msg3[1] == msg3[0] and _tree_bytes(os.path.join(R3, 'neb_collect')) == tb3
+        and v3a.startswith('판정 S0-3 멈춤 (사용자 결정) (경로 15/15 · 실패 1 ') and f"실패 경로 1 ({pz['idx']} · {pz['path_id']} · NEB 미수렴" in v3a
+        and ' · G0 ⑥ 고르기 됨' in v3a and '기준 채움' not in v3a,
+        '⑱ 다시 붙여도 같은 C 멈춤 (회수 그대로) · 판정 줄 = 멈춤 · 실패 경로 목록 · G0 ⑥ 고르기 됨 (멈춤 줄이 아직 없어도 기준 채움이 아니다)')
+    open(os.path.join(R3, 'STOPPED.txt'), 'w').write(f'PHASE=C\n회수 — ⛔ {msg3[0]}\n')
+    out3 = os.path.join(T, 'export3')
+    st3 = export_s03(ctx, R3, out3, log=lambda s: None)
+    chk(verdict(R3).startswith('판정 S0-3 멈춤 (사용자 결정) (경로 15/15 · 실패 1 ') and st3['collect'] and st3['g0_6_pick'] == 'ok'
+        and os.path.exists(os.path.join(out3, 'STOPPED.txt')) and os.path.exists(os.path.join(out3, 'neb_collect', 'e3.json')),
+        '⑱ C 에서 멈춘 런도 회수 묶음이 된다 (STOPPED · e3.json · 실패 기록이 같이 간다)')
+    # ⑲ 회수
+    e3 = neb_collect(ctx, st, src, plan, meta, R, log=lambda s: None)
+    fam_esc = lambda f: [r for r in recs if r['family'] == f and r['kind'] == 'escape']
+    zmin = min(fam_esc('Zr4b'), key=lambda r: (r['profile']['escape']['value'], r['idx']))
+    cmin = min(fam_esc('CuI'), key=lambda r: (r['profile']['escape']['value'], r['idx']))
+    pk = e3['g0_6_pick']
+    chk(all(e3['families'][f]['E3_escape_min']['status'] == 'ok' and e3['families'][f]['E3_far_KRA']['status'] == 'ok' for f in VAC_FAMILIES)
+        and pk['status'] == 'ok' and pk['zr_state'] == '4b' and pk['hops']['Zr']['path_id'] == zmin['path_id']
+        and pk['hops']['CuI']['path_id'] == cmin['path_id'] and len(pk['hops']['Zr']['uma_escape_hops']) == 2
+        and str(e3['families']['CuI']['hop_check_line']['E3_escape_min']).startswith('홉 수 검산'),
+        '⑲ 회수 — E3 줄 3 묶음 ok · G0 ⑥ Zr = DFT 에서 낮은 상태 (장난감 4b) 의 가장 낮은 탈출 홉 · Cu/I 도 · 홉 수 검산 줄')
+    by = {r['path_id']: r for r in recs}
+    prof = {r['path_id']: r['profile'] for r in recs}
+    p8 = g0_6_pick(dict(src, qe=dict(src['qe'], Zr8c_cstar=src['qe']['Zr4b_cstar'] - 1.0)), plan, by, prof)
+    z8 = min(fam_esc('Zr8c'), key=lambda r: (r['profile']['escape']['value'], r['idx']))
+    chk(p8['status'] == 'ok' and p8['zr_state'] == '8c' and p8['hops']['Zr']['path_id'] == z8['path_id'],
+        '⑲ G0 ⑥ — DFT 에서 8c 가 낮으면 Zr8c 의 가장 낮은 탈출 홉 (상태를 DFT 단일점이 고른다)')
+    said = []
+    neb_collect(ctx, st, src, plan, meta, R, log=said.append)
+    sm = os.path.join(R, 'neb_collect', 'summary.txt')
+    sm0 = open(sm).read()
+    open(sm, 'a').write('x\n')
+    chk(any('같다' in x for x in said) and stops(lambda: neb_collect(ctx, st, src, plan, meta, R, log=lambda s: None), '다시 만든 것과 다르다'),
+        '⑲ 회수 다시 — 같으면 그대로 · 음성: 다르면 멈춤 (섞지 않는다)')
+    open(sm, 'w').write(sm0)
+    shutil.rmtree(os.path.join(R, 'neb_collect.tmp'), ignore_errors=True)
+    R5 = os.path.join(T, 'run5')
+    shutil.copytree(R, R5, ignore=shutil.ignore_patterns('neb_collect*'))
+    p5 = os.path.join(R5, 'neb', 'paths.s0of1.jsonl')
+    L5 = [json.loads(x) for x in open(p5, encoding='utf-8').read().splitlines()]
+    t5 = next(x for x in L5 if x['path_id'] == zmin['path_id'])
+    E5 = list(t5['neb']['energies_eV'])
+    E5[4] = E5[0] + 0.05                       # 가운데 골 → 봉우리 둘 (기록과 판독을 같이 맞춘다)
+    t5['neb']['energies_eV'] = E5
+    t5['profile'] = _clean_profile(path_profile(t5['neb'], t5['moving_atom'], t5['cell_A'], t5['near'], t5['symbols'],
+                                                t5['endpoints']['initial']['positions_A'], t5['endpoints']['final']['positions_A']))
+    t5.update(state='flagged', flags=['안장점 하나 아님'], reason='; '.join(t5['profile']['reasons']))
+    open(p5, 'w', encoding='utf-8').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L5))
+    chk(stops(lambda: neb_collect(ctx, st, src, plan, meta, R5, log=lambda s: None), 'G0 ⑥ 고르기 불가')
+        and json.load(open(os.path.join(R5, 'neb_collect', 'e3.json')))['g0_6_pick']['status'] == 'impossible'
+        and json.load(open(os.path.join(R5, 'neb_collect', 'e3.json')))['families']['Zr4b']['E3_escape_min']['status'] == 'flagged',
+        "⑲ 음성: 고른 Zr 상태의 탈출 홉에 '안장점 하나 아님' → G0 ⑥ 고르기 불가 · 멈춤 (E3 줄은 남김 · 탈출 최소 = 표지)")
+    open(os.path.join(R5, 'STOPPED.txt'), 'w').write('PHASE=C\n회수 — G0 ⑥ 고르기 불가 (시험)\n')
+    chk('S0-3 멈춤 (사용자 결정)' in verdict(R5) and 'G0 ⑥ 고르기 불가' in verdict(R5) and '안장점 하나 아님 1' in verdict(R5),
+        '⑲ 판정 줄 — 고르기 불가로 멈추면 S0-3 멈춤 · 표지 셈 · 멈춘 자리')
+    R9 = os.path.join(T, 'run9')
+    shutil.copytree(R, R9, ignore=shutil.ignore_patterns('neb_collect*'))
+    rz = rp_try(ctx, st_short, src, meta, next(p for p in plan['paths'] if p['path_id'] == zmin['path_id']), _ToyHop(noise=0.3), R2, '0/1', {}) or {}
+    p9 = os.path.join(R9, 'neb', 'paths.s0of1.jsonl')
+    L9 = [json.dumps(rz, ensure_ascii=False) if json.loads(x)['path_id'] == zmin['path_id'] else x for x in open(p9, encoding='utf-8').read().splitlines()]
+    open(p9, 'w', encoding='utf-8').write('\n'.join(L9) + '\n')
+    msg9 = []
+    try:
+        neb_collect(ctx, st, src, plan, meta, R9, log=lambda s: None)
+    except Stop as e:
+        msg9.append(str(e))
+    e39 = os.path.join(R9, 'neb_collect', 'e3.json')
+    chk(rz.get('state') == 'failed' and msg9 and msg9[0].startswith('실패 경로 1 (') and 'G0 ⑥ 고르기 불가' in msg9[0] and os.path.exists(e39)
+        and json.load(open(e39))['g0_6_pick']['status'] == 'impossible' and ' · G0 ⑥ 고르기 불가' in verdict(R9),
+        '⑲ 고른 Zr 상태 (4b) 의 탈출 홉이 failed → 회수는 쓰고 멈춤 · 멈춤 줄 · 판정 줄에 G0 ⑥ 고르기 불가')
+    R6 = os.path.join(T, 'run6')
+    shutil.copytree(R, R6, ignore=shutil.ignore_patterns('neb_collect*'))
+    p6 = os.path.join(R6, 'neb', 'paths.s0of1.jsonl')
+    L6 = open(p6, encoding='utf-8').read().splitlines()
+    open(p6, 'w', encoding='utf-8').write('\n'.join(L6[:-1]) + '\n')
+    chk(stops(lambda: neb_collect(ctx, st, src, plan, meta, R6, log=lambda s: None), '기록 없는 경로 1/15'),
+        '⑲ 음성: 기록 수 ≠ 계획 (14/15) → 회수 멈춤')
+    L6b = [json.loads(x) for x in L6]
+    L6b[2]['profile']['KRA']['value'] += 0.01
+    open(p6, 'w', encoding='utf-8').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L6b))
+    chk(stops(lambda: neb_collect(ctx, st, src, plan, meta, R6, log=lambda s: None), '다시 셈'),
+        '⑲ 음성: 기록된 곡선 판독이 기록 값으로 다시 센 것과 다르면 멈춤')
+    chk(verdict(R).startswith('판정 S0-3 기준 채움 (경로 15/15 · 실패 0 · 표지 0') and 'G0 ⑥ 고르기 됨' in verdict(R),
+        '⑲ 판정 줄 — S0-3 기준 채움 · G0 ⑥ 고르기 됨 · G0 숫자 판정은 아직')
+    R8 = os.path.join(T, 'run8')
+    shutil.copytree(R, R8)
+    open(os.path.join(R8, 'STOPPED.txt'), 'w').write('PHASE=CHECK\nGPU 가 비지 않았다 (시험 — 앞 런의 회수는 그대로)\n')
+    v7 = verdict(R8)
+    chk(v7.startswith('판정 S0-3 멈춤 (사용자 결정) (경로 15/15') and '기준 채움' not in v7 and '고르기 불가' not in v7 and v7.endswith('(시험 — 앞 런의 회수는 그대로)'),
+        '⑲ 판정 줄 — 앞 런의 회수 (고르기 됨) 가 있어도 이번 런이 멈췄으면 S0-3 멈춤 (멈춤이 이긴다)')
+    # ⑳ 내보내기 · 잘린 줄
+    out = os.path.join(T, 'export')
+    gate_line = "2026-12-17 10:00:00\tCHECK\tGPU 프로세스별 조회 막힘 → 합계 3817 MiB · 사용률 18/20/13 % 로 판단 (사용자 12-17 '합계와 사용률')\n"
+    open(os.path.join(R, 'gpu_gate.txt'), 'w', encoding='utf-8').write(gate_line)
+    stx = export_s03(ctx, R, out, log=lambda s: None)
+    allf = [os.path.join(dp, fn) for dp, _, fns in os.walk(out) for fn in fns]
+    leak = [p for p in allf if not p.endswith('.gz') and (tmp in open(p, encoding='utf-8', errors='replace').read()
+                                                       or os.path.expanduser('~') + os.sep in open(p, encoding='utf-8', errors='replace').read())]
+    with gzip.open(os.path.join(out, 'neb', 'records.jsonl.gz'), 'rt', encoding='utf-8') as fh:
+        n_gz = len(fh.read().splitlines())
+    chk(stx['collect'] and stx['g0_6_pick'] == 'ok' and n_gz == 15 and not leak
+        and all(S._sha256_file(os.path.join(out, ln.split('  ', 1)[1])) == ln.split('  ', 1)[0] for ln in open(os.path.join(out, 'SHA256SUMS')).read().splitlines())
+        and os.path.exists(os.path.join(out, 'neb', 'images.extxyz.gz')) and os.path.exists(os.path.join(out, 'neb_collect', 'e3.json'))
+        and len(glob.glob(os.path.join(out, 'neb', 'logs', 'p*.log'))) == 15
+        and open(os.path.join(out, 'gpu_gate.txt'), encoding='utf-8').read() == gate_line,
+        '⑳ 내보내기 — 경로 기록 15 (gz) · 상 구조 · FIRE 로그 15 · neb_collect · GPU 문 기록 (막힌 갈래 한 줄) · SHA256SUMS 맞음 · 홈 · tmp 경로 없음')
+    chk(stops(lambda: export_s03(ctx, R, out, log=lambda s: None), '덮어쓰지 않는다'), '⑳ 음성: 내보낼 폴더가 있으면 덮어쓰지 않는다')
+    pr = os.path.join(R, 'neb', 'paths.s0of1.jsonl')
+    pr0 = open(pr, encoding='utf-8').read()
+    Lr = [json.loads(x) for x in pr0.splitlines()]
+    Lr[0]['wall_s'] += 1.0
+    open(pr, 'w', encoding='utf-8').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in Lr))
+    chk(stops(lambda: export_s03(ctx, R, os.path.join(T, 'export_bad'), log=lambda s: None), '판정 뒤에')
+        and not os.path.exists(os.path.join(T, 'export_bad')), '⑳ 음성: 회수 판정 뒤에 경로 기록이 바뀌면 내보내지 않는다')
+    open(pr, 'w', encoding='utf-8').write(pr0)
+    with open(pr, 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(recs[3], ensure_ascii=False)[:250])
+    chk(stops(lambda: neb_todo(ctx, R, meta, plan, 0, 1), '잘렸다'), '⑳ 음성: 자기 조각 파일의 잘린 줄 → 멈춤 (그 뒤에 덧붙이지 않는다)')
+    mv = fix_tail(R, log=lambda s: None)
+    chk(mv == [('paths.s0of1.jsonl', 250)] and len(neb_load(ctx, R, meta, plan)) == 15, '⑳ fix-tail — 경로 기록의 잘린 꼬리도 .torn 으로 (15 줄은 그대로)')
+    chk(stops(lambda: export_s03(ctx, os.path.join(T, 'none2'), os.path.join(T, 'export_none'), log=lambda s: None), 'CHECK 에서 멈춘'),
+        '⑳ 음성: neb_meta 없는 (CHECK 에서 멈춘) 폴더는 내보내지 않는다')
+    Rm = os.path.join(T, 'run_mode')
+    os.makedirs(Rm)
+    open(os.path.join(Rm, 'run.mode'), 'w').write('S03\n')
+    open(os.path.join(Rm, 'STOPPED.txt'), 'w').write('PHASE=CHECK\n구동기 check — 시험\n')
+    chk(is_s03_run(Rm) and verdict(Rm).startswith('판정 S0-3 멈춤 (사용자 결정) (경로 0/?') and not is_s03_run(T),
+        '⑳ 판정 줄 — CHECK 에서 멈춘 S0-3 폴더 (run.mode 만) 도 S0-3 판정 줄 · 다른 폴더는 S0-3 아님')
 
 
 if __name__ == '__main__':
