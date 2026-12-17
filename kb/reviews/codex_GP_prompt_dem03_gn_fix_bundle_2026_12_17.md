@@ -7,7 +7,7 @@ letter: GP
 track: wad
 channel: codex
 kind: prompt
-status: 초안 — §2 시험 · 변이 숫자 (SUITE_* · MUTANT_LINE) 를 채운 뒤 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀)
+status: 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -62,9 +62,9 @@ Again only one reviewer (you) receives this letter. (The letter after "GN" would
 ## 2. What we ran (cloud container, root, 2026-12-17, at `5c183ed80`)
 
 - Runner-based tests and mutants under `setpriv --bounding-set -dac_override,-dac_read_search,-fowner`; the testkit as plain root.
-- Stage 2: SUITE_S2_LINE
-- θ: SUITE_TH_LINE
-- Mutants: MUTANT_LINE
+- Stage 2: read tool selftest 56/56 · relax 263/263 · relax5 287/287 (python 3.11 venv; 52 · 261 · 287 on 3.12 without numpy / ase) · proofs 164/164 · mutation-harness selftest 44/44 · testkit 20/20 · **collection v2 175/175** · 111/110 submit v2 168/168 · 010r1 95/95 · e2e 79/79 on 3.11 and on 3.12 · preservation block 16/16 · relax runner 312/312 · watch 229/229.
+- θ: pins selftest 35/35 (`--check` rc 0) · **kgy runner 152/152** · watch 182/182 · driver 405/405 (incl. grain regeneration 18/18 after the `_dot` change) · `relax_uma_d3.py` 264/264 (no torch) · **kgy block test 266/266** · retired cluster block test 93/93 · cluster θ runner test 158/158.
+- Mutants (P1 in the bundle, so full sets) — the agents' runs on their own branches, all red except known: collection v2 154/154 · e2e M1 65/65 · M2 38/38 · θ block 213/213 · runner 124/124 · generator 21/21 · watch 43/43 · driver 212/220 (the 8 known greens m67, m68, m107, m113, m114, m116–m118; new m214–m220 7/7 red); read tool mutants touching `_dot` / `_norm` / `_rmsd` / `_cscan_branch_check` + hand mutants: the 18 survivors (13 in `_cscan_branch_check`, 5 in a volume `abs(_dot(…))`) were also survivors on `95a8042ff` (0/18 red there). Our reruns on the merged tree at the time of sending: the full read-tool set (2,283 = 268 hand + 2,015 auto) shard #0–#459 done (437 red / 23 green, same per-function survivors as before; `_dot` mutants red), the rest and the θ / collection reruns still running. If any mutant in changed code survives, we will send a short follow-up note.
 - Red before the fix (agents' runs on `95a8042ff`): collection v2 30/175 checks red; θ block test 205/266 red (44 of 46 new cases), θ runner 104/152 red (38 of 42 new cases).
 - Not run: any cluster or workstation command for this bundle beyond the field evidence in §0, any real UMA prediction, a fairchem-core 2.21.0 environment, your GN evidence scripts except `A/gn_collection.py` (copied, run with `python3 -I`).
 
