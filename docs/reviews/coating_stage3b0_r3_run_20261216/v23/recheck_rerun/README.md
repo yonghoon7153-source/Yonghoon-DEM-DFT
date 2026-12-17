@@ -3,7 +3,7 @@
 - **무엇**: v2.2 독립 재확인 (`../../v22/recheck_20261217/` · 보고 `REPORT.md`) 의 반례 하네스 13 개를 v2.2 · v2.3 두 판 사본에서 돌린 출력 · 재확인의 변이 목록 34 개 (M01–M34 · 글 그대로) 를 v2.3 에서 · 핀치 목록 탐침 둘 (p5 · p6).  실행 README §15-2 · §15-4 · §15-5 가 이 폴더를 가리킨다.
 - **사본** (리포 밖 · `<scratch>/coat_v23_out/copies/`): `git archive` 로 `paths.txt` 의 12 경로만 풀었다.
   - `v22` = `2c36dde3c` (v2.2 도구 · 기준).
-  - `v23` = `59b2e2be2` (커밋 ② · 도구 v2.3 + 커밋 ① 의 시험 파일).
+  - `v23` = `c473c8820` (본 가지 · 커밋 ② · 도구 v2.3 + 커밋 ① 의 시험 파일 · 고친 조수는 임시 가지의 같은 커밋에서 풀었다 · `paths.txt` 의 12 경로 트리가 두 sha 에서 같음 = 본 세션 12-17 대조).
   - `v23f` = `v23` + 최종 시험 파일 (커밋 ③ · sha256 `87742af0…` · 바뀐 것 = test_89 · test_92 의 입력 하나씩 · 설명 줄).
 - **하네스 스크립트** = 재확인 `../../v22/recheck_20261217/scripts/` 의 13 개 (`cx_records` · `cx_suite` · `cx_env` · `cx_misc` · `cx_extra` · `cx_observer` · `cx_observer_loops` · `cx_v22_chain` · `cx_v22_smoke` · `cx_v22_rc01_suite` · `cx_v22_env2` · `cx_v22_comv` · `cx_v22_m20probe`) 를 바이트 그대로 썼다 (`cmp` 13/13 같음 · 리포에 다시 넣지 않음).
   - 다른 것은 공용 `_common.py` 하나다 (이 폴더): 사본 자리 `BASE` · 판 이름에 `v23` 허용.  두 줄 말고는 재확인의 것과 같다.
@@ -29,7 +29,7 @@
 
 ```bash
 D=docs/reviews/coating_stage3b0_r3_run_20261216; R=$D/v23/recheck_rerun; O=<scratch>/coat_v23_out
-for c in v22:2c36dde3c v23:59b2e2be2; do v=${c%%:*}; mkdir -p $O/copies/$v
+for c in v22:2c36dde3c v23:c473c8820; do v=${c%%:*}; mkdir -p $O/copies/$v
   git archive ${c#*:} $(cat $R/paths.txt) | tar -x -C $O/copies/$v; done
 cp -a $O/copies/v23 $O/copies/v23f && git show <커밋 ③>:scripts/test_coating_mpm_stage3b0_r3.py > $O/copies/v23f/scripts/test_coating_mpm_stage3b0_r3.py
 mkdir -p $O/harness $O/out_v22 $O/out_v23
