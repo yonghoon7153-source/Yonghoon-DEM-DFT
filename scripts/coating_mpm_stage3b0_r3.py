@@ -2072,6 +2072,130 @@ def _null_leaves(obj: Any) -> set[str]:
     return out
 
 
+# v2.2 (N1 iv, recheck B3): return leaves that never hold a float - domain_exit_info (a phase name, integer steps /
+# disk ids, a reason string) and a per-disk entry's id / category / steps / phases / the com_v list itself.  The frozen
+# sanitizer cannot have nulled a non-finite value there, so a core / r2 return record at such a leaf is a record defect.
+_NON_FLOAT_RETURN_LEAF_RE = (
+    re.compile(r"domain_exit_info(?:[.\[].*)?", re.S),
+    re.compile(r"per_disk_separation\[[0-9]+\]\.(?:disk_id|outcome_category|separation_step|separation_phase"
+               r"|separation_com_v|exit_step|exit_phase)"),
+)
+# v2.2 (N1 iii, recheck B4): observer report leaves its own arithmetic can make non-finite (fullmatch)
+_OBS_ANY_LEAF_RE = re.compile(r"sum_pos_blade_observed|ratio_max_b"
+                              r"|positive_rows\[[0-9]+\]\.(?:j_bn|j_bt|k_before|k_after|w_b|w_blade)")
+_OBS_PINCH_LEAF_RE = re.compile(r"loads_observed\.(?:P_bar_W|P_bar_W_half|P_bar_W_double|I_pinch)"
+                                r"|pinch_window\.(?:W|W_half|W_double)\.max_mean")
+_OBS_SERIES_LEAF_RE = re.compile(r"(pinch_series|dwell_series)\.(?:mean|min|max)\[([0-9]+)\]")
+_OBS_PHASE_LEAF_RE = re.compile(r"per_phase\.([A-Z_]+)\.(max_jbn|sum_w_blade_positive|max_w_blade_positive|k_before_at_max"
+                                r"|w_b_at_max|ulp_ratio_at_max)")
+# v2.2 (N1 i-ii): one projection call's chain of reads (registration section 6-4 '읽는 자리')
+_STEP_J_FIELDS = frozenset({"j_bn", "j_bt"})
+_STEP_W_UPSTREAM = frozenset({"j_bn", "j_bt", "K_before", "K_after", "W_b"})
+KERNEL_BLADE_SUMS = ("sum_pos_blade", "sum_pos_subproj", "cum_D_c")
+
+
+def _obs_count(st: Any, key: str) -> int:
+    v = _counter(st.get(key)) if isinstance(st, dict) else None
+    return v if v is not None else 0
+
+
+def observer_leaf_can_be_nonfinite(obs: dict[str, Any], path: Any, phases: Any, clean: bool) -> bool:
+    """v2.2 (N1 iii, recheck B4): can the observer's own arithmetic have put a non-finite value at this report leaf?
+
+    Sums, maxima, ratios and positive-row values: yes.  A load, window or series cell: only once its phase fed it
+    (series: its own bin count).  A phase's maximum fields: only once that phase has a maximum; the ULP ratio only over
+    a K_before > 0 (the observer writes None otherwise) unless a counted observer error may have stopped a maximum
+    update half-way.  The KE ratio: only when the observer computed it (status OK - the read sets both together).
+    Integers, positions, statuses, the energy scale (finite > 0 or null), the violation rows (finite w only): never."""
+    if not isinstance(path, str):
+        return False
+    if _OBS_ANY_LEAF_RE.fullmatch(path):
+        return True
+    per = obs.get("per_phase") if isinstance(obs.get("per_phase"), dict) else {}
+    if _OBS_PINCH_LEAF_RE.fullmatch(path):
+        return _obs_count(per.get("PINCH"), "calls") >= 1
+    if path == "loads_observed.P_dwell":
+        n_dw = _phase_len(phases, "DWELL")
+        return n_dw is not None and _obs_count(per.get("DWELL"), "calls") >= dwell_window_first_step(n_dw)
+    m = _OBS_SERIES_LEAF_RE.fullmatch(path)
+    if m:
+        ser = obs.get(m.group(1))
+        cnt = ser.get("n") if isinstance(ser, dict) else None
+        b = int(m.group(2))
+        return isinstance(cnt, list) and b < len(cnt) and (_counter(cnt[b]) or 0) >= 1
+    m = _OBS_PHASE_LEAF_RE.fullmatch(path)
+    if m:
+        st = per.get(m.group(1))
+        key = m.group(2)
+        if not isinstance(st, dict):
+            return False
+        if key == "max_jbn":
+            return _obs_count(st, "n_jbn_positive") >= 1
+        if key in ("sum_w_blade_positive", "max_w_blade_positive"):
+            return _obs_count(st, "n_w_blade_positive") >= 1
+        if st.get("max_at_phase_step") is None:
+            return False
+        if key != "ulp_ratio_at_max":
+            return True
+        kb = _fin(st.get("k_before_at_max"))
+        return (not clean) or (kb is not None and kb > 0.0)
+    if path == "ke_over_e_tot_dwell_last_step_start":
+        return obs.get("ke_status") == "OK"
+    return False
+
+
+def observer_steps_located(obs: Any, phases: Any) -> tuple[bool, set[int]]:
+    """v2.2 (N1): (True, steps) when every counted observer error has its place - an extra-call / on_step entry, or the
+    one DWELL-end KE frame read that counts without one - so the steps whose bookkeeping may have stopped are known."""
+    if not isinstance(obs, dict):
+        return False, set()
+    ok, xf = extra_failures_check(obs, phases)
+    me, ie = _counter(obs.get("memory_errors")), _counter(obs.get("internal_errors"))
+    if not ok or me is None or ie is None or _counter(obs.get("extra_call_failures_dropped", 0)) != 0:
+        return False, set()
+    ke_read = 1 if str(obs.get("ke_status") or "").startswith("READ_ERROR:") else 0
+    if me + ie != len(xf) + ke_read:
+        return False, set()
+    return True, {int(e["step"]) for e in xf}
+
+
+def step_chain_problems(placed: list[tuple[int, str, Any]], cut: int | None, obs: dict[str, Any] | None,
+                        core: dict[str, Any] | None, phases: Any) -> list[str]:
+    """v2.2 (N1 i-ii, recheck B1 · B2): the observer writes one projection call's records in one pass - a non-finite
+    j makes W_b = j_bt vx - j_bn vy non-finite (0 x inf = NaN too), a non-finite j / K / W_b makes w_blade =
+    (K_after - K_before) - W_b non-finite, and a w_blade NaN / +inf makes max(w, 0) and so the observed positive sum
+    non-finite (max(-inf, 0) = 0).  The locked kernel adds the same w_blade at the same step before any later control
+    flow (sum_pos_blade · sum_pos_subproj · cum_D_c -= w_proj).  A missing link is a record defect (TECH-tool).
+
+    Not read: a step whose bookkeeping stopped on a located observer failure (a K read that failed ends the call
+    before W_b; an on_step failure stops it anywhere) and the record list's last step when the list is at its cap
+    (observer side only); any observer side when an observer error is counted without a place; the kernel side
+    without a core result (exception receipt)."""
+    probs: list[str] = []
+    located, waived = observer_steps_located(obs, phases)
+    by_step: dict[int, set[str]] = {}
+    hits: list[int] = []
+    for st, path, kind in placed:
+        by_step.setdefault(st, set()).add(path)
+        if path == "w_blade" and kind in ("nan", "+inf"):
+            hits.append(st)
+    if located:
+        for st in sorted(by_step):
+            if st in waived or st == cut:
+                continue
+            fields = by_step[st]
+            if fields & _STEP_J_FIELDS and "W_b" not in fields:
+                probs.append("STEP_CHAIN_NO_W_B")
+            if fields & _STEP_W_UPSTREAM and "w_blade" not in fields:
+                probs.append("STEP_CHAIN_NO_W_BLADE")
+        if obs is not None and any(st not in waived for st in hits) and obs.get("sum_pos_blade_observed") is not None:
+            probs.append("W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE")
+    ls = core.get("ledger_summary") if (core is not None and isinstance(core.get("ledger_summary"), dict)) else None
+    if hits and ls is not None and any(ls.get(k) is not None for k in KERNEL_BLADE_SUMS):
+        probs.append("W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE")
+    return probs
+
+
 def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]], phases: Any) -> list[str]:
     """v2.1 (R3PA-P101): a well-formed pre-sanitize record must agree with the receipt it came with (section 6-4: a
     record defect is TECH-tool - never TECH-arm evidence, never turned into a repeat FAIL).
@@ -2081,7 +2205,12 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
     finite I_pinch (a PINCH j_bn) or a finite P_dwell (a DWELL j_bn inside the second-half window, observer with no
     counted error).  core_return / r2_return: a null leaf of the stored arm result ('반환값은 동결 정제기가 이미 null 로
     바꿔 있다'; r2 copies the core's keys and adds disjoint keys of its own).  observer: a null leaf of the stored
-    observer report.  Any other sanitizer site is a source outside the arm's two return points."""
+    observer report.  Any other sanitizer site is a source outside the arm's two return points.
+
+    v2.2 (N1): the cause -> effect chain of one projection call and the stored sums it makes non-finite
+    (step_chain_problems); an observer record only at a leaf the observer's arithmetic can make non-finite
+    (observer_leaf_can_be_nonfinite); a return record never at a leaf that holds no float (_NON_FLOAT_RETURN_LEAF_RE,
+    also without a core result)."""
     probs: list[str] = []
     try:
         bounds = {name: (lo, hi) for name, lo, hi in phase_bounds(list(phases or []))}
@@ -2097,9 +2226,13 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
     has = {r.get("site") for r in recs}
     core_nulls = _null_leaves(core) if (core is not None and has & {"core_return", "r2_return"}) else None
     obs_nulls = _null_leaves(obs) if (obs is not None and "observer" in has) else set()
+    placed: list[tuple[int, str, Any]] = []
+    n_step, last_step = 0, None
     for r in recs:
         site, path, phase = r.get("site"), r.get("path"), r.get("phase")
         if site == "step":
+            n_step += 1
+            last_step = _counter(r.get("step"))
             if path not in STEP_RECORD_FIELDS:
                 probs.append("STEP_FIELD")
             if phase not in bounds:
@@ -2112,19 +2245,27 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
                 continue
             if calls is not None and st > calls:
                 probs.append("STEP_AFTER_LAST_CALL")
+            elif path in STEP_RECORD_FIELDS:
+                placed.append((st, path, r.get("kind")))
             if path == "j_bn" and phase == "PINCH" and lo_obs.get("I_pinch") is not None:
                 probs.append("PINCH_IMPULSE_BUT_I_PINCH_FINITE")
             if (path == "j_bn" and phase == "DWELL" and clean and w_start is not None and ps >= w_start
                     and lo_obs.get("P_dwell") is not None):
                 probs.append("DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE")
         elif site in ("core_return", "r2_return"):
-            if core_nulls is not None and path not in core_nulls:
+            if isinstance(path, str) and any(rx.fullmatch(path) for rx in _NON_FLOAT_RETURN_LEAF_RE):
+                probs.append("RETURN_RECORD_AT_NON_FLOAT_LEAF")   # v2.2 (N1 iv)
+            elif core_nulls is not None and path not in core_nulls:
                 probs.append("CORE_RETURN_VALUE_NOT_NULL" if site == "core_return" else "R2_RETURN_VALUE_NOT_NULL")
         elif site == "observer":
             if path not in obs_nulls:
                 probs.append("OBSERVER_VALUE_NOT_NULL")
+            elif not observer_leaf_can_be_nonfinite(obs, path, phases, clean):   # v2.2 (N1 iii)
+                probs.append("OBSERVER_RECORD_AT_NON_VALUE_LEAF")
         else:
             probs.append("SITE_NOT_AN_ARM_SANITIZER")
+    # v2.2 (N1 i-ii): the chain of one projection call; the last step of a list at its cap may be cut mid-chain
+    probs.extend(step_chain_problems(placed, last_step if n_step >= NONFINITE_CAP else None, obs, core, phases))
     return sorted(set(probs), key=probs.index)
 
 
