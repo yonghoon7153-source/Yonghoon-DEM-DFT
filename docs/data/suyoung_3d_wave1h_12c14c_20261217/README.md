@@ -3,6 +3,7 @@
 > **표지**: `DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `contact_area_role: diagnostic_only` · `window_rule: own_window_each_arm`.
 > **판정 (등록 평가기 그대로)**: 기계 **`SCIENTIFIC_HOLD`** · 수송 **`GO`** · `both_go = false` · `next_step = stop_report_to_first_author`.  등록 §3-1 의 '수송 `GO` · `GO` 이고 기계 `SCIENTIFIC_HOLD`' 줄 = **멈춤** (기계 · 수송 둘 다 `GO` 필수).  원인은 시드 `s202` 의 기계 관문 하나 (`Δf_AM`) 다.  기술 결함 0.
 > **등록**: `docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md` (§3 판정 · §8-A A-10 = v0.7 평가) · 도구 `scripts/suyoung_3d_wave1h.py` v0.7 (sha256 `fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654`) · 평가 블록 4 = Codex W1H-V08-RECHECK-1217 GO (`docs/reviews/codex_review_w1h_v08_recheck_20261217.md`) + 1저자 GO (12-17 · 처분 `docs/reviews/rebuttal_w1h_v08_disposition_20261217.md` §4).
+> **Codex 봉인 반박 (W1H-SEAL-1217 · 12-17 · 리뷰 핀 `285a12971` · 반입 `415475cc8`)**: 봉인 판독 · 리포 사본 = **GO** — 기계 `SCIENTIFIC_HOLD` · 수송 `GO` · 사유 `s202:d_f_am` 재현 · §2 숫자 · 손 검산 같음 · 내부 해시 67/67.  원본 TGZ 그대로의 공개 반출 = **HOLD** (`HSEAL-P101` · 헤더의 소유자 · 그룹 칸 · §3).  판정문 `docs/reviews/codex_review_w1h_seal_20261217.md` · 증거 `docs/reviews/codex_w1h_seal_evidence_20261217/` (세션 다시 돌리기 12-17 = 스크립트 다섯 출력 바이트 같음 · `provenance.py` · `replay.py` 는 핀의 README 바이트를 요구해 핀 작업 트리에서 돌림 — 이 README 는 핀 뒤에 바뀜).
 
 ## 1. 출처
 
@@ -36,6 +37,7 @@
 - 서버 위생 = `HYGIENE_OK` (위반 0 · `return_420783/post_v07/hygiene_w1h_v07.json`).  리포 반입 전 우리 재검사 = 홈 경로 · 계정 · 계산 서버 별칭 · 주소 · GPU UUID · 노드 이름 칸 0.
 - 리포 사본 = 받은 파일 67 개 그대로 (가림 없음) · `return_420783/SHA256SUMS.txt` = 서버가 만든 해시 그대로 (리포 사본에서 67/67 같음).
 - 금지 문구 검사: 팔 영수증 `return_420783/out_w1h/w1h_m3_mu25_v0025_14c_s202.json` 의 한 칸 (`trace[133].max_vam_over_vw` = 1.1232 · 추적 진단 칸) 이 철회값 문자열 (`CL-33`) 과 우연히 같다 → 파일은 고치지 않고 `docs/reviews/claims.json` 의 그 금지 항목 `allowed_in` 에 정확한 경로 하나를 더했다 (Wave 1F 영수증과 같은 처리).
+- **원본 TGZ 헤더 (Codex `HSEAL-P101` · P1 · 반출 위생)**: 압축 전 트리와 리포 사본은 위생 위반 0 건이다.  원본 TGZ 는 tar 헤더의 소유자 · 그룹 칸 156 건 (멤버 78 × 2 · 계정 이름) 으로 v0.7 위생 검사 (`--tgz`) 에서 거부되므로 반출을 보류한다.  원본 TGZ 는 리포에 넣지 않았다 (이 폴더 = 푼 파일 67 + 목록) · 비공개로 보존한다 · 공유가 필요하면 중립 소유권 사본을 새로 만들어 필수 목록 · 내부 해시 · 완성본 위생을 확인하고 별도 지문을 붙인다.  과학 판정 · 봉인 파일 영향 없음.  원인 = 회수 스크립트 `return_420783/w1h_collect_v07.sh` L32 (압축 전 트리만 검사) · L46 (소유권 칸 지정 없는 tar) · L47 (완성본 위생 안 봄) → 다음 회수 스크립트에서 고친다 (원장 `HSEAL-P101` · 성공 줄 한계 `HSEAL-P201`).
 - 결과 열람: 이 묶음을 받은 뒤 공개 평가 기록 (`eval_w1h.json`) 을 먼저 열었다 (등록 §8-A A-1 · A-6).  그 전에 14c 비교 수치를 본 일 = 0 건.
 
 ## 4. 다음 (등록 §3-3 · 결과 전 고정)
@@ -46,3 +48,4 @@
   - **Q1 문구**: *"3D `12c ↔ 14c` 정련 = 등록 종합 `SCIENTIFIC_HOLD` (기계 · s202 `Δf_AM` 0.058).  수송 관문은 두 시드 모두 통과 (3.0 · 2.5 %) 했으나, 등록은 둘 다 `GO` 를 요구한다."*  3D 결과 (수송 `τ²` 포함) = 개발 자료로만.  "수송 수렴 확인" · "3D 격자 수렴 확인" 은 쓰지 않는다.  등록 예시 문장 (`τ²` … 미확인) 은 이번 결과와 맞지 않아 쓰지 않는다.
   - **Q2 다음**: 여기서 멈춤 — GPU 0 · `16c` · 새 시드 · 문턱 완화 · 자동 분해 없음.  s202 `f_AM` 원인 진단은 지금 열지 않는다 (등록상 1저자 GO 로만 · 3D 기계 값이 수영 인계 · 논문에 필요해질 때 새 등록 · 결과 본 뒤 설계 표지).  계산 서버의 `12c` · `14c` 상태 파일 (`.npz`) 은 지우지 않고 둔다 (나중 진단을 CPU 만으로 열 수 있게 · [추정]).
   - **Q3**: 이 봉인 결과를 Codex 한 창 반박에 보낸다 (요청 `W1H-SEAL-1217` · 코팅 요청과 따로).
+  - ⬜ **Q1 문장 주어 (Codex `HSEAL-P301` · P3)**: '둘 다' 가 앞의 '두 시드' 로도 읽힌다.  Codex 제안문 = *"12c ↔ 14c 에서 수송은 두 시드 모두 통과했다.  등록은 각 시드의 기계와 수송이 모두 GO 일 것을 요구한다.  s202 의 Δf_AM 이 0.0581 로 0.05 미만을 충족하지 못해 종합 SCIENTIFIC_HOLD 다.  개발 자료로만 쓴다."*  Q1 은 1저자 비준 문구라 바꿀지 = 1저자 (권고 = 제안문으로 · 뜻 같음).
