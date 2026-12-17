@@ -1,0 +1,114 @@
+{
+  "110": {
+    "normal": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "fetch": "claude/evac-2026-12-16",
+      "push": "HEAD:refs/heads/claude/evac-2026-12-16"
+    },
+    "live_change": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "ip6": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "transient": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false
+    }
+  },
+  "010r1_empty": {
+    "normal": {
+      "rc": 1,
+      "mock_push": false,
+      "placeholder_diagnostic": true,
+      "last_phase": [
+        "\u2460"
+      ]
+    },
+    "live_change": {
+      "rc": 1,
+      "mock_push": false,
+      "placeholder_diagnostic": true,
+      "last_phase": [
+        "\u2460"
+      ]
+    },
+    "ip6": {
+      "rc": 1,
+      "mock_push": false,
+      "placeholder_diagnostic": true,
+      "last_phase": [
+        "\u2460"
+      ]
+    },
+    "transient": {
+      "rc": 1,
+      "mock_push": false,
+      "placeholder_diagnostic": true,
+      "last_phase": [
+        "\u2460"
+      ]
+    }
+  },
+  "010r1_filled": {
+    "normal": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "fetch": "claude/evac-2026-12-16",
+      "push": "HEAD:refs/heads/claude/evac-2026-12-16"
+    },
+    "live_change": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "ip6": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "transient": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "valid": true,
+  "diag_rc": 0,
+  "diag_no_receipt_rc": 3,
+  "allowed_later": true,
+  "stale_legacy_rejected": true,
+  "double_space_wrong_job_accepted": false,
+  "another_job_accepted": false,
+  "dotdot_accepted": false,
+  "relative_accepted": false,
+  "missing_headers_accepted": false,
+  "ntyp_mismatch_accepted": false,
+  "wrong_file_accepted": true,
+  "wrong_md5_accepted": true,
+  "wrong_job_rejected": true,
+  "raw_equal_red_rejected": true,
+  "step_rejected": true,
+  "outside_symlink_rejected": true,
+  "edited_rejected": true,
+  ".receipt_legacy_here": [
+    "legacy_hand_receipt",
+    "legacy_hand_receipt"
+  ],
+  ".postcheck_legacy_here": [
+    "legacy_hand_receipt",
+    "legacy_hand_receipt"
+  ],
+  "legacy_carry_clean": {
+    "automatic": [
+      true,
+      "legacy_parent_proof"
+    ],
+    "explicit": [
+      true,
+      "legacy_ok"
+    ]
+  },
+  "legacy_carry_.postcheck": {
+    "automatic": [
+      false,
+      "legacy_parent_proof_failed"
+    ],
+    "explicit": [
+      true,
+      "legacy_ok"
+    ]
+  },
+  "legacy_carry_.receipt": {
+    "automatic": [
+      false,
+      "legacy_hand_receipt"
+    ],
+    "explicit": [
+      false,
+      "legacy_hand_receipt"
+    ]
+  }
+}

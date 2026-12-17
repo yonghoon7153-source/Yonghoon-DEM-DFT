@@ -1,0 +1,10 @@
+{
+  "omegaconf": "2.3.1",
+  "resolver_calls": 0,
+  "unresolved_literal": true,
+  "stable_standard_config": true,
+  "array_refused": true,
+  "enum_collision": "_ConfigFlattenError",
+  "enum_name_property_calls": 2,
+  "stable_dynamic_enum": false
+}

@@ -1,0 +1,17 @@
+{
+  "repo": "yonghoon7153-source/Yonghoon-DEM-DFT",
+  "ref": "951ee144005755a378337f14b36a9f40279c918f",
+  "parent": "44f098a89",
+  "commits": 1,
+  "files": [
+    ".gb_relax_ledger.json",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/02_open_relax_r1.in",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/PSEUDO_SHA256",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/R0.txt",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/SHA256SUMS",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/manifest.json",
+    "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/legacy_parent_proof.json",
+    "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/rerun_ledger.json",
+    "kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md"
+  ]
+}

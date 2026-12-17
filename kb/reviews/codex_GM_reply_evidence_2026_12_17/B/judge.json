@@ -1,0 +1,34 @@
+{
+  "normal": {
+    "bind_report": true,
+    "runner_SEALCHK": true,
+    "cloud_ck_line": true,
+    "offline_admits": true
+  },
+  "wrong_ledger": {
+    "bind_report": false,
+    "runner_SEALCHK": false,
+    "cloud_ck_line": false,
+    "offline_admits": true
+  },
+  "conflicting_annotation": {
+    "bind_report": false,
+    "runner_SEALCHK": false,
+    "cloud_ck_line": true,
+    "offline_admits": true
+  },
+  "missing_aux": {
+    "bind_report": false,
+    "runner_SEALCHK": true,
+    "cloud_ck_line": true,
+    "offline_admits": false,
+    "why": "V1 봉인 loaded_checkpoint_evidence.aux_package_loads 에 보조 파일 1 개가 없다 (2.21.0 로더는 둘 다 읽는다) — "
+  },
+  "wrong_version": {
+    "bind_report": false,
+    "runner_SEALCHK": true,
+    "cloud_ck_line": true,
+    "offline_admits": false,
+    "why": "V1 봉인 calc['fairchem.core'] = '2.20.0' ≠ 2.21.0 — 가중치 증명이 입증된 판의 봉인만 판정한다"
+  }
+}

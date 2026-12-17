@@ -1,0 +1,224 @@
+{
+  "doc_sha256": "11e954e5028d260838258ad9cb2f3537b16b707f0a97143641db1cd71b5e87d7",
+  "sealed_input": "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2",
+  "modes": {
+    "normal": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "fetch": "claude/evac-2026-12-16",
+      "push": "HEAD:refs/heads/claude/evac-2026-12-16"
+    },
+    "transient": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false
+    },
+    "live_change": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "live_pp": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": true
+    },
+    "alias": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": false
+    },
+    "ip4": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "ip6": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "ipv6raw": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "ip6file": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "dot_ip": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "hostname": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "upper": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "compute": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "alias_badprefix": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "adjacent": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": false
+    },
+    "acct": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "filename": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "email": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "failed_checker": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "leftover": {
+      "rc": 1,
+      "mock_push": false,
+      "saved": true,
+      "removed": false,
+      "last_phase": [
+        "\u2463"
+      ]
+    },
+    "otherjob": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2461"
+      ]
+    },
+    "four_part": {
+      "rc": 1,
+      "mock_push": false,
+      "last_phase": [
+        "\u2464"
+      ]
+    },
+    "cuda_version": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "driver": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    },
+    "qe": {
+      "rc": 0,
+      "mock_push": true,
+      "matches_first_snapshot": true,
+      "bound_proved": true,
+      "git_env_cleared": true,
+      "raw_ok": true,
+      "pp_live_bad": false,
+      "marker_present": true
+    }
+  }
+}

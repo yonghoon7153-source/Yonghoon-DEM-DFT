@@ -1,0 +1,28 @@
+{
+  "python": "3.11.14",
+  "fixture_sha256": "18b5d9bcdb2b2b39cae55f5d09a2f6b197b109ebb8af0cfa64bb83e58b29bfb4",
+  "n": 26,
+  "actual": {
+    "init_sites_ok": true,
+    "parent_input_ok": true,
+    "final_coords_ok": true,
+    "ps4_ok": true,
+    "dip_region_ok": true,
+    "ps_graph_preserved": true,
+    "rmsd_A": 0.4,
+    "max_disp_A": 0.4,
+    "pass": false
+  },
+  "actual_rmsd_hex": "0x1.999999999999cp-2",
+  "fsum_control": {
+    "init_sites_ok": true,
+    "parent_input_ok": true,
+    "final_coords_ok": true,
+    "ps4_ok": true,
+    "dip_region_ok": true,
+    "ps_graph_preserved": true,
+    "rmsd_A": 0.4,
+    "max_disp_A": 0.4,
+    "pass": true
+  }
+}

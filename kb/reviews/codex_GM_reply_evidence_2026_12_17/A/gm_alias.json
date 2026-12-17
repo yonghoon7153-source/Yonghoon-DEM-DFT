@@ -1,0 +1,62 @@
+{
+  "normal": {
+    "rc": 0,
+    "mock_push": true,
+    "new_job_tag_in_path": true,
+    "other_job_home_distinct": false,
+    "consumer_pp_accept": true,
+    "consumer_proof_accept": true,
+    "matches_first_snapshot": true,
+    "bound_proved": true,
+    "git_env_cleared": true,
+    "raw_ok": true,
+    "pp_live_bad": false,
+    "fetch": "claude/evac-2026-12-16",
+    "push": "HEAD:refs/heads/claude/evac-2026-12-16"
+  },
+  "fakealias": {
+    "rc": 0,
+    "mock_push": true,
+    "new_job_tag_in_path": true,
+    "other_job_home_distinct": true,
+    "consumer_pp_accept": true,
+    "consumer_proof_accept": true,
+    "matches_first_snapshot": false,
+    "bound_proved": true,
+    "git_env_cleared": true,
+    "raw_ok": true,
+    "pp_live_bad": false
+  },
+  "passwd_other": {
+    "rc": 0,
+    "mock_push": true,
+    "new_job_tag_in_path": true,
+    "other_job_home_distinct": true,
+    "consumer_pp_accept": true,
+    "consumer_proof_accept": true,
+    "matches_first_snapshot": false,
+    "bound_proved": true,
+    "git_env_cleared": true,
+    "raw_ok": true,
+    "pp_live_bad": false
+  },
+  "git_norm": {
+    "rc": 0,
+    "mock_push": true,
+    "new_job_tag_in_path": true,
+    "other_job_home_distinct": false,
+    "consumer_pp_accept": true,
+    "consumer_proof_accept": true,
+    "index_equal": false,
+    "matches_first_snapshot": false,
+    "bound_proved": true,
+    "git_env_cleared": true,
+    "raw_ok": true,
+    "pp_live_bad": false
+  },
+  "shared_fetch_head_simulation": {
+    "FETCH_HEAD_is_different": true,
+    "same_sealed_files": true,
+    "other_is_descendant": true
+  }
+}

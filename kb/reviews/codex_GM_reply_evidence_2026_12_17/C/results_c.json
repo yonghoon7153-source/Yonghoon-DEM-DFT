@@ -1,0 +1,187 @@
+{
+  "source": "951ee1440",
+  "sha256": {
+    "doc": "af4c6d2da253c5f7e8a953395fe7fb4bf982699bf341b591908787561317684b",
+    "runner": "5d9118a4e0a85b2cb8301ff66f5e1fd50b4e442dc02cfbd7d2dcd2dc7514a06e",
+    "submit": "75c4150feef77ee99f0e10b2185652ba8ac592c2ea54d6080539500659656527",
+    "collect": "88dc318975be9baeb5ec9470467ffe9d7b0c38bd575aabcc8ab87edb804bd011"
+  },
+  "collection": {
+    "swap": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": true,
+      "retry_with_unrelated_head": {
+        "rc": 0,
+        "commits": 3,
+        "mock_push": true
+      }
+    },
+    "account": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true
+    },
+    "ipv4": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true
+    },
+    "ipv6": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true
+    },
+    "upper_ipv6": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "long_ipv6": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "ip_query_failure": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "short_hostname_failure": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "concurrent": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": true,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    },
+    "trailer": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "alias_redacted": true,
+      "extra_in_blob": false,
+      "inherited_name_absent": true,
+      "synthetic_trailer": true,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false
+    }
+  },
+  "dispatch": {
+    "normal": {
+      "bind": true,
+      "tmux": true,
+      "preflight": true,
+      "would_run": true,
+      "block_rc": 0,
+      "helper_changed": false,
+      "branch_ok": true
+    },
+    "drift": {
+      "bind": true,
+      "tmux": true,
+      "preflight": true,
+      "would_run": true,
+      "block_rc": 0,
+      "helper_changed": true,
+      "branch_ok": true
+    },
+    "na": {
+      "bind": false,
+      "tmux": false,
+      "preflight": false,
+      "would_run": false,
+      "block_rc": 1,
+      "helper_changed": false,
+      "branch_ok": true
+    }
+  },
+  "cloud_shell_only": {
+    "mock_judge_invoked": true,
+    "mock_judge_refused": true,
+    "committed_run_files": false,
+    "other_branch": true
+  },
+  "controls": {
+    "R19_missing_runs_and_work_symlink_rejected": true,
+    "R17_noapps_admitted": true,
+    "R17_small_admitted": true,
+    "R17_busy_admitted": false,
+    "R17_no_comma_admitted": false,
+    "R17_denied_admitted": false,
+    "smi_mock_ran_beyond_deadline": true,
+    "bind_mock_ran_beyond_deadline": true,
+    "both_rejected": true,
+    "R18_stopped_warning_without_green": true,
+    "R18_positive_control": true
+  }
+}
