@@ -1729,14 +1729,16 @@ def step_record_scope(receipt: Any) -> dict[str, Any]:
 
 def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int] | None = None,
                  skip_phases: set[str] | None = None, skip_total: bool = False,
-                 skip_max_phases: set[str] | None = None, lost_rows: int = 0) -> list[str]:
+                 lost_by_phase: dict[str, int] | None = None) -> list[str]:
     """Positive-step rows: arithmetic re-done inside each row, order, phase bounds, counts and sums (R3P-201).
 
     v2 (R3T-P101 / P102): a non-finite step exempts only its own row, its own phase's totals (+-inf) and the global
     total; the other phases' counts and sums are compared.  The drop counter is range-checked: rows are dropped only
     at the cap, and kept + dropped = the per-phase positive counts.
-    v2.1: a row's step, phase step and node count are native ints (R3PA-P303); an on_step failure recorded with its
-    place may leave its phase's maximum position unset and up to `lost_rows` rows unwritten (R3PA-P201)."""
+    v2.1: a row's step, phase step and node count are native ints (R3PA-P303).  An on_step failure recorded with its
+    place (R3PA-P201) came after its phase's count and sum went up, so it loses at most the row of its own step:
+    `lost_by_phase[p]` records explain at most that many missing rows of phase p (that phase's row sum is not
+    compared), and a phase with a kept row - or a dropped one - still has its maximum position."""
     probs: list[str] = []
     rows = obs.get("positive_rows")
     if not isinstance(rows, list):
@@ -1747,7 +1749,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
         bounds[name] = (lo, hi, int(p[1]), float(p[3]), float(p[4]))
     skip = set(skip_steps or ())
     skp = set(skip_phases or ())
-    skip_max = set(skip_max_phases or ())
+    lost_ph = {k: v for k, v in (lost_by_phase or {}).items() if isinstance(v, int) and v > 0}
+    lost_rows = sum(lost_ph.values())
     if len(rows) > POS_ROW_CAP:
         probs.append("ROW_CAP_EXCEEDED")
     prev = 0
@@ -1809,9 +1812,10 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
         for name, st in per.items():
             if not isinstance(st, dict) or name in skp or name not in per_counts:
                 continue
-            if counts.get(name, 0) != per_counts[name]:
+            k_lost = lost_ph.get(name, 0)
+            if not per_counts[name] - k_lost <= counts.get(name, 0) <= per_counts[name]:
                 probs.append("ROW_COUNT")
-            if not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):
+            if not k_lost and not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):
                 probs.append("ROW_SUM")
         if not skip_total and not _bit_eq(total, obs.get("sum_pos_blade_observed")):
             probs.append("ROW_TOTAL")
@@ -1825,7 +1829,7 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
             if at is not None or not _bit_eq(st.get("max_w_blade_positive"), 0.0):
                 probs.append("ROW_MAX_ZERO_CONTRADICTION")
         elif at is None:
-            if name not in skip_max:
+            if k > lost_ph.get(name, 0):   # unset only when every positive step of the phase was lost (v2.1)
                 probs.append("ROW_MAX_POSITION_MISSING")
         elif _int(at) is None or not 1 <= int(at) <= n:
             probs.append("ROW_MAX_POSITION_RANGE")
@@ -1838,14 +1842,18 @@ def receipt_row_problems(receipt: dict[str, Any], derived: Any = frozenset()) ->
     arm = receipt.get("arm") if isinstance(receipt.get("arm"), dict) else {}
     phases = arm.get("phases") if isinstance(arm.get("phases"), list) else []
     scope = step_record_scope(receipt)
-    # v2.1 (R3PA-P201): an on_step failure recorded with its place leaves its own phase's row count, sum and maximum
-    # position and the global total unfinished (derived from that cause); call counts are still compared
+    # v2.1 (R3PA-P201): an on_step failure recorded with its place may leave the row of its own step unwritten (its
+    # phase's count and sum already went up): that phase's row sum and the global total are derived from that cause,
+    # its row count is bounded by the records (sort-first 3: the comparisons the cause did not produce still stand)
     xf_ok, xf = extra_failures_check(obs, phases)
     lost = [e for e in xf if e.get("which") == "on_step"] if xf_ok else []
-    lost_phases = {e["phase"] for e in lost if isinstance(e.get("phase"), str)}
-    return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=scope["inf_phases"] | lost_phases,
+    lost_by_phase: dict[str, int] = {}
+    for e in lost:
+        if isinstance(e.get("phase"), str):
+            lost_by_phase[e["phase"]] = lost_by_phase.get(e["phase"], 0) + 1
+    return row_problems(obs, phases, skip_steps=scope["steps"], skip_phases=scope["inf_phases"],
                         skip_total=bool(scope["any"] or lost or "positive_rows_totals" in set(derived or ())),
-                        skip_max_phases=lost_phases, lost_rows=len(lost))
+                        lost_by_phase=lost_by_phase)
 
 
 def crosscheck(receipt: dict[str, Any], derived: Any = frozenset()) -> dict[str, bool | None]:
