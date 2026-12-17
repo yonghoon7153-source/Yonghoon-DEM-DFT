@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy S0-4 · S0-5 블록 (DFT E4 이온 
 date: 2026-12-17
 updated: 2026-12-17
 tags: [li2s-cathode, li2s-doping, stage0, s0-4, s0-5, paste-blocks, kgy, qe, gpu, neb, e4, g0]
-status: 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판 (사용자 12-17 '합계와 사용률' · '30 % 로 올림') · 봉인 0ddb3b2d… · S0 원자료 c0017f8d… · S0-3 원자료 dea09f57… 위에서만 돈다 · 비용 상한 두 값은 사용자 결정 대기 · ⏭ 메인 세션 검토 → 사용자가 S0-4 블록을 kgy 에 붙인다
+status: 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판 (사용자 12-17 '합계와 사용률' · '30 % 로 올림') · 봉인 0ddb3b2d… · S0 원자료 c0017f8d… · S0-3 원자료 dea09f57… 위에서만 돈다 · 비용 상한 S0-4 40 · S0-5 150 GPU-h · 끝점 공유 = 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 메인 검토 · 합침 257614d30 → ⏭ 사용자가 S0-4 블록을 kgy 에 붙인다
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -66,7 +66,7 @@ GPU 줄 없으면 끊음 · E4 첫 SCF ≠ S0-2 단일점이면 끊음 · 끝나
 
 - **시작 끝점 = S0-4 의 E4 이완 (다시 안 돌림 · 공유)** — 탈출 홉은 C\* 에서 시작하고, 그 DFT 이온 이완은 E4 이완과 같은 계산이에요 (같은 시작 구조 · 같은 입력 · 같은 기계).
   판독기 `gate_g0` 이 이 경우를 '정당한 역할 공유' 로 받아요 (E4 행과 NEB 시작 끝점 행이 같은 geometry_hash). S0-5 는 시작할 때 S0-4 실행 폴더의 그 두 기록을
-  검사해 (ok · 출력 지문 = 기록 · 마지막 좌표 해시 = 기록 · S0-4 러너가 안 돎) `shared/` 에 사본을 묶어요 (지문은 `dft_meta.json`). → 사용자 결정 ① (아래).
+  검사해 (ok · 출력 지문 = 기록 · 마지막 좌표 해시 = 기록 · S0-4 러너가 안 돎) `shared/` 에 사본을 묶어요 (지문은 `dft_meta.json`). → 사용자 12-17 결정 ① = 공유 (아래).
 - 계획 해시 `45eb0affae80364e33000d93e0bc6e89d231080e762f953fa0c1d419fa78d2a3` · S0-4 계획 해시 `d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615` (공유 끝점이 그 계획의 E4 잡이에요).
 - 끝점 기하 확인 (바로 멈춤): S0-3 기록의 시작 끝점 해시 = `g0_6_pick` = S0 원자료 C\* 행 · 끝 끝점 해시 = `g0_6_pick` final_geometry_hash · 경로 기록 ok · 홉 = 고른 홉 ·
   끝 끝점 공공 배치 궤도 = final_orbit · DFT 셀로 옮긴 끝 끝점의 자리 검사 · NEB 입력 때 끝점 연속성 (뛰는 Li 가 a/2 의 0.5–1.5 배 · 그 밖 원자는 1.0 Å 안).
@@ -104,7 +104,7 @@ NEB 끝점이 안 이어짐 · S0-4 공유 E4 가 ok 아님 · S0-4 러너가 �
 기어오른 상 · 홉 수 검산 한 줄 · 도는 동안 GPU 표본 (실패 표본도 시각 · 상태로) · 잡마다 조각 수 (이어 돈 횟수).
 - 이 단계에도 **G0 판정이 없어요** — G0 숫자 판정 (|UMA − DFT| · ⑤ · ⑥) 은 S0-6 · S0-7 뒤 판독기 `gate_g0` 이 해요. '기준 채움' 은 G0 통과가 아니에요 · '멈춤' 은 실패가 아니라 미리 정한 멈춤 자리예요.
 
-## 비용 상한 — 잡 수 → GPU-h (S0-2 kgy 실측으로 · 사용자 결정 대기)
+## 비용 상한 — 잡 수 → GPU-h (S0-2 kgy 실측으로 · 사용자 12-17 결정 = S0-4 40 · S0-5 150)
 
 카드는 0 단계 비용을 잡 수로 적고 *"첫 DFT 단일점 실측 뒤 GPU-h 로 바꿔 적는다 · 넘으면 멈추고 사용자 결정"* 이라고 해요. 블록마다 한 변수 `CAP_GPUH` 로 박았어요 —
 러너가 그 실행 폴더의 QE 조각 벽시계 합 (`segments.tsv` · GPU 한 장 = 벽시계) 으로 세고, 잡 시작 전에 넘었으면 시작하지 않고 · 도는 중에 넘으면 `<prefix>.EXIT` 로 깨끗이 세운 뒤 멈춰요
@@ -135,7 +135,7 @@ S0-2 실측 (kgy · 같은 시작 구조의 scf — `db/raw/…/kgy_s0/qe/*/scf.
 | S0-4 | `CAP_GPUH` | **40** | 카드의 '이온 이완 4' 를 걸음 상한 (50) 까지 그대로 바꾼 값 (≈ 38.8) — 이 상한에 걸리면 잡이 아니라 비용 가정이 틀린 것 | 20 (보통 × 2) |
 | S0-5 | `CAP_GPUH` | **150** | 보통 (≈ 87) × 1.7 — 경로마다 NEB 반복 ≈ 40 까지 · 넘으면 깨끗이 세우고 사용자 결정 (이어 돌 수 있어요) | 240 (60 반복) |
 
-⚠ 두 값은 **사용자 결정 대기** 예요 (블록에 제안값이 들어 있어요 — 바꾸면 블록 지문이 바뀌어요 · 그 줄만 바꿔요). kgy 는 공유 기계라 S0-5 를 붙이기 전에 θ V1 같은 잡과 순서를 정하는 게 좋아요.
+✅ 두 값은 **사용자 12-17 결정** 이에요 (권고대로 · 결정 `D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh` · 올릴 때는 블록의 그 줄만 바꿔요 — 블록 지문이 바뀌어요). kgy 는 공유 기계라 S0-5 를 붙이기 전에 θ V1 같은 잡과 순서를 정하는 게 좋아요.
 
 ## GPU 문 — GN 조임 판 (사용자 12-17 '합계와 사용률' · '30 % 로 올림' · 리뷰 GN 이 θ 러너에서 재현한 구멍을 막음)
 
@@ -166,7 +166,7 @@ S0-2 실측 (kgy · 같은 시작 구조의 scf — `db/raw/…/kgy_s0/qe/*/scf.
 ```bash
 set +H; echo "kgy — GPU run (DFT E4 이온 이완 4 · pw.x · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 · 입력 계획 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
 B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s04; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615
-CAP_GPUH=40   # 비용 상한 (GPU-h) — 사용자 결정 대기 (노트 '비용 상한' · 제안 40 = 걸음 상한 50 까지)
+CAP_GPUH=40   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 40 = 걸음 상한 50 까지
 GPU_UTIL_MAX=30; GPU_MEM_MAX=8000; MSG='Process-level GPU information is restricted.'; NV(){ timeout -k 2 10 nvidia-smi "$@"; }
 gs(){ local o rc m u; o=$(NV --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null; printf 'x%d' $?); rc=${o##*x}; o=${o%x*}; o=${o%$'\n'}
   [ "$rc" = 0 ] || { GW="조회 실패 (종료 $rc)"; return 1; }; case $o in *$'\n'*) GW="한 줄이 아니다"; return 1;; *,*,*|'') GW="두 칸이 아니다"; return 1;; *,*) ;; *) GW="두 칸이 아니다"; return 1;; esac
@@ -314,7 +314,7 @@ S0-4 의 E4 둘 (`E4_Zr8c` · `E4_CuI` — 지금 원자료의 고르기) 이 ok
 ```bash
 set +H; echo "kgy — GPU run (DFT 끝점 이완 2 + NEB 두 경로 · pw.x · neb.x · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 둘 · 입력 계획 · S0-4 공유 끝점 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
 B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; NEBX=$HOME/apps/qe-7.4.1-gpu/bin/neb.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s05_kgy_run1; R4=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s05; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; K3=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03; KS3=dea09f578c2b0362de7c2ab61afc040f690ccc383322983b9ee532a3a59a2778; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615; P5=45eb0affae80364e33000d93e0bc6e89d231080e762f953fa0c1d419fa78d2a3
-CAP_GPUH=150   # 비용 상한 (GPU-h) — 사용자 결정 대기 (노트 '비용 상한' · 제안 150 = 보통 ≈ 87 × 1.7)
+CAP_GPUH=150   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 150 = 보통 ≈ 87 × 1.7
 GPU_UTIL_MAX=30; GPU_MEM_MAX=8000; MSG='Process-level GPU information is restricted.'; NV(){ timeout -k 2 10 nvidia-smi "$@"; }
 gs(){ local o rc m u; o=$(NV --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null; printf 'x%d' $?); rc=${o##*x}; o=${o%x*}; o=${o%$'\n'}
   [ "$rc" = 0 ] || { GW="조회 실패 (종료 $rc)"; return 1; }; case $o in *$'\n'*) GW="한 줄이 아니다"; return 1;; *,*,*|'') GW="두 칸이 아니다"; return 1;; *,*) ;; *) GW="두 칸이 아니다"; return 1;; esac
@@ -430,7 +430,7 @@ cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file 
   (S0-5 면 폴더를 `li2s_s05_kgy_run1` 로 · 꼬리를 `<파일>.torn` 으로 옮겨요 · 그 잡은 다시 판정돼요) → 그 단계 시작 블록.
 - **회수 블록이 ④ 누출에서 멈춤** → 올리지 않은 채로 여기 알려 주세요. 다시 돌리기 전에 `git -C $HOME/work/wt_li2s_s0 reset -q && rm -rf $HOME/work/wt_li2s_s0/db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04` (S0-5 면 `kgy_s05` · 만든 묶음만 지워요).
 
-## 사용자가 정할 것 (권고)
+## 사용자가 정할 것 (권고) — ✅ 사용자 12-17 셋 다 권고대로 (결정 `D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh` · 순서 = S0-4 지금 → S0-5 · θ V1 은 GO 뒤 잠깐 멈춤으로)
 
 1. **S0-5 시작 끝점 = S0-4 E4 이완 공유** — 권고: 공유 (같은 시작 구조 · 같은 입력 · 판독기의 '정당한 역할 공유' · 다시 돌리면 ≈ 이완 둘 만큼 GPU 를 더 써요). 따로 돌리려면 S0-5 계획에 잡 둘을 더해야 해요 (새 블록).
 2. **비용 상한** — 권고: S0-4 `CAP_GPUH=40` · S0-5 `CAP_GPUH=150` (위 셈) · 다른 선택 20 · 240.
