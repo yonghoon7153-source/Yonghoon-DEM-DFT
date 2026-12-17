@@ -553,7 +553,7 @@ M_PY = [
      'if _legacy_mode(dirpath) else []',
      'if True else []'),
     # ── GM (2026-12-17) — P1-3 합 · P1-2 PP 파일 이름 · P2-e 손 증명 길 · P2-g 장부 경로 ──
-    # (P1-3 셋은 python 3.11 에서만 빨개진다 — 3.12 내장 sum 은 보정 합이라 이 시험 값에서 fsum 과 같다 · 변이 하네스를 3.11 로 돌린다)
+    # (P1-3 셋과 GN P1-3 _dot 하나는 python 3.11 에서만 빨개진다 — 3.12 내장 sum 은 보정 합이라 이 시험 값에서 fsum 과 같다 · 변이 하네스를 3.11 로 돌린다)
     ("GM P1-3 _rmsd: 제곱합 math.fsum → sum",
      'return math.sqrt(math.fsum(d * d for d in ds) / len(ds)), max(ds)',
      'return math.sqrt(sum(d * d for d in ds) / len(ds)), max(ds)'),
@@ -563,6 +563,9 @@ M_PY = [
     ("GM P1-3 c-scan: 제곱합 math.fsum → sum",
      'rmsd_d = math.sqrt(math.fsum(d * d for d in ds) / n_at)',
      'rmsd_d = math.sqrt(sum(d * d for d in ds) / n_at)'),
+    ("GN P1-3 _dot: 3 성분 합 math.fsum → sum (3 축 c-scan 경계 '같음' 이 3.11 에서 탈락)",
+     '    return math.fsum(x * y for x, y in zip(a, b))',
+     '    return sum(x * y for x, y in zip(a, b))'),
     ("GM P1-2 _pp_source_reasons: PP 파일 이름 대조 통째로 끔",
      '    if blocks:   # 2026-12-17 리뷰 GM P1-2',
      '    if False:   # 2026-12-17 리뷰 GM P1-2'),
