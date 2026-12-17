@@ -3163,11 +3163,22 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
             "results": results}
 
 
+# v2.2 (N2, recheck (e)): what is left when neither a single-arm rerun here nor a nine-arm environment change is a
+# registered path (section 6-4: the environment change is counted in one pin with the first runs, the rerun runs in the
+# software environment the arm last ran in).  One line (the runner reads line 1); no decimals (_norm_reason).
+RERUN_ENV_GUIDE = ("(가) 마지막으로 돈 소프트웨어 환경 (Python · NumPy · BLAS 판) 이 남아 있으면 그 환경에서 --rerun-check 가 "
+                   "허락한 팔만 다시 (도구를 고친 새 핀이면 그 핀으로) · (나) 남아 있지 않으면 등록에 정한 길이 없다 = "
+                   "1저자 판단 (예: r3 를 3B0_R3_TECH_HOLD 로 닫고 r4 등록에서 다룸)")
+
+
 def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = None, pin: str | None = None) -> dict[str, Any]:
     """Single-arm rerun permission from the same suite resolution the verdict uses (R3T-P107 · agy ④).
 
     next attempt = the arm's largest folder number + 1.  In the current pin: only RERUN_ONCE.  An arm whose attempts
-    are all in an older pin that resolved TECH-tool may make its first run in the current (fixed) pin."""
+    are all in an older pin that resolved TECH-tool may make its first run in the current (fixed) pin.
+
+    v2.2 (N2): another software key points to the nine-arm environment change only when that change is allowed now;
+    otherwise to the arm's last software environment with RERUN_ENV_GUIDE."""
     specs = spec_by_id()
     if arm_id not in specs:
         return {"allowed": False, "reason": "NOT_A_REGISTERED_ARM"}
@@ -3195,7 +3206,10 @@ def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = 
         # v2.1 (R3PA-P202): the rerun runs in the software environment the arm last ran in; another one is the
         # nine-arm environment change (--env-change-check), never a single-arm rerun
         if software_key(env_key(env_record())) != software_key(_att_key(last)):
-            return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"), "hint": "--env-change-check"}
+            if env_change_allowed_now(arms_input, accounting=accounting, pin=cur).get("allowed"):
+                return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"), "hint": "--env-change-check"}
+            return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"),
+                    "hint": "RERUN_IN_LAST_SOFTWARE_ENV", "guide": RERUN_ENV_GUIDE}   # v2.2 (N2)
         return {"allowed": True, "next_attempt": nxt, "class": fin.get("class")}
     return {"allowed": False, "reason": f"NEXT_ACTION_{fin.get('next_action')}", "class": fin.get("class")}
 
@@ -3204,13 +3218,20 @@ def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None
                            pin: str | None = None) -> dict[str, Any]:
     """Runner rerun-env precondition: plan_env_change_rerun + every arm has only its first run (current pin) + the
     current software key is complete and differs from the first runs' one key + the suite is in TECH (an environment
-    change only re-runs a TECH state; never after a PASS / HOLD verdict)."""
+    change only re-runs a TECH state; never after a PASS / HOLD verdict).
+
+    v2.2 (N2, recheck (e)): the first runs must be in the current pin - '환경 교체도 같은 핀의 횟수에 넣는다' (section
+    6-4); after a tool fix (new pin) the change would be read ENV_CHANGE_INVALID by the evaluation, so it is refused
+    here before any work, with RERUN_ENV_GUIDE."""
     base = plan_env_change_rerun(arms_input, pin=pin)
     errs = [] if base["allowed"] else [str(base["reason"])]
     inp = arms_input or {}
     for sp in arm_specs():
         if [_int(a.get("attempt")) for a in (inp.get(sp["arm_id"]) or [])] != [1]:
             errs.append(f"NOT_ONLY_FIRST_RUN:{sp['tag']}")
+    cur_pin = pin or code_pin()
+    if any(_att_pin(a) != cur_pin for sp in arm_specs() for a in (inp.get(sp["arm_id"]) or [])):
+        errs.append("FIRST_RUN_PIN_NOT_CURRENT")
     k1 = {software_key(_att_key(a)) for atts in inp.values() for a in (atts or [])}
     cur = software_key(current_key if current_key is not None else env_key(env_record()))
     if len(k1) != 1 or not software_key_complete(cur) or cur in k1:
@@ -3221,7 +3242,10 @@ def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None
             errs.append("SUITE_NOT_TECH")
     except Exception as exc:  # noqa: BLE001
         errs.append(f"EVALUATION_ERROR:{type(exc).__name__}")
-    return {"allowed": not errs, "errors": errs[:12], "max_attempts_in_pin": base["max_attempts_in_pin"]}
+    res = {"allowed": not errs, "errors": errs[:12], "max_attempts_in_pin": base["max_attempts_in_pin"]}
+    if "FIRST_RUN_PIN_NOT_CURRENT" in errs:
+        res["guide"] = RERUN_ENV_GUIDE
+    return res
 
 
 def run_attempt_problems(arms_input: dict[str, Any], specs: list[dict[str, Any]], attempt: int, env_reason: Any, *,
@@ -4437,12 +4461,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"RERUN_ALLOWED attempt={res['next_attempt']}")
             return 0
         hint = f" hint={res['hint']}" if res.get("hint") else ""   # v2.1 (R3PA-P202): one line (the runner reads line 1)
-        print(f"RERUN_REFUSED reason={res.get('reason')}{hint}")
+        guide = f" guide={res['guide']}" if res.get("guide") else ""   # v2.2 (N2): still one line
+        print(f"RERUN_REFUSED reason={res.get('reason')}{hint}{guide}")
         return 2
     if a.env_change_check:
         res = env_change_allowed_now(load_out(a.out), accounting=load_accounting(a.out))
         print(f"ENV_CHANGE_{'ALLOWED' if res['allowed'] else 'REFUSED'} max_attempts_in_pin={res['max_attempts_in_pin']}"
-              + ("" if res["allowed"] else f" reasons={','.join(_norm_reason(e) for e in res['errors'][:4])}"))
+              + ("" if res["allowed"] else f" reasons={','.join(_norm_reason(e) for e in res['errors'][:4])}")
+              + (f" guide={res['guide']}" if res.get("guide") else ""))
         return 0 if res["allowed"] else 2
     if a.make_bundle:
         if a.run_dir is None or a.dest is None:
