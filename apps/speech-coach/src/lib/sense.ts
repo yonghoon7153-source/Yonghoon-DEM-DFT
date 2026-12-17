@@ -103,7 +103,7 @@ export class Sensor {
   private volSum = 0;
   private volN = 0;
   private speakingSec = 0;
-  private noiseFloor = -60;
+  private recentLevels: number[] = [];
   private silenceStart: number | null = null;
   private longPauses = 0;
   private pitches: number[] = [];
@@ -212,6 +212,7 @@ export class Sensor {
       }
     }
     this.everStarted = true;
+    this.recentLevels.length = 0; // 재연결하면 다른 마이크일 수 있다.
     this.activeSince = performance.now();
     this.interim = "";
     this.sttOk = false;
@@ -406,8 +407,13 @@ export class Sensor {
       for (const x of this.buf) s += x * x;
       const rms = Math.sqrt(s / this.buf.length);
       rmsDb = 20 * Math.log10(rms + 1e-9);
-      if (t < 2) this.noiseFloor = Math.max(this.noiseFloor, rmsDb); // 처음 2초 = 배경 소음
-      const th = Math.max(this.noiseFloor + 10, -50);
+      // 첫마디나 탭 소리가 커도 나머지 세션이 무음이 되지 않도록
+      // 최근 약 4초에서 가장 조용한 10% 지점을 배경으로 추정한다.
+      this.recentLevels.push(rmsDb);
+      if (this.recentLevels.length > 40) this.recentLevels.shift();
+      const sorted = this.recentLevels.slice().sort((a, b) => a - b);
+      const background = sorted[Math.floor((sorted.length - 1) / 10)];
+      const th = Math.max(-50, Math.min(-32, background + 10));
       speaking = rmsDb > th;
       level = Math.max(0, Math.min(1, (rmsDb - th) / 25));
       if (speaking) {
@@ -496,6 +502,7 @@ export class Sensor {
     const mean = semis.reduce((a, b) => a + b, 0) / (semis.length || 1);
     const std = Math.sqrt(semis.reduce((a, b) => a + (b - mean) ** 2, 0) / (semis.length || 1));
     const stt = text.length > 0;
+    const timedSpeech = stt && this.speakingSec >= 1;
     return (this.result = {
       durationSec: Math.round(dur),
       speakingSec: Math.round(this.speakingSec),
@@ -503,10 +510,10 @@ export class Sensor {
       micAvailable: this.hadAudio,
       volumeAvailable: this.analyserWorked,
       camAvailable: visual.samples > 0,
-      syllablesPerMin: stt && this.analyserWorked ? Math.round(countSyllables(text) / speakMin) : null,
-      fillersPerMin: stt && this.analyserWorked ? +(fillers / speakMin).toFixed(1) : null,
+      syllablesPerMin: timedSpeech ? Math.round(countSyllables(text) / speakMin) : null,
+      fillersPerMin: timedSpeech ? +(fillers / speakMin).toFixed(1) : null,
       fillerCounts,
-      longPausesPer3Min: this.micElapsed > 20 ? +((this.longPauses / this.micElapsed) * 180).toFixed(1) : null,
+      longPausesPer3Min: this.micElapsed > 20 && this.speakingSec > 3 ? +((this.longPauses / this.micElapsed) * 180).toFixed(1) : null,
       meanVolumeDb: this.volN ? +(this.volSum / this.volN).toFixed(1) : null,
       pitchStdSemitones: semis.length >= 20 ? +std.toFixed(2) : null,
       // N-GAZE는 눈을 관찰한 표본만 채점한다. 얼굴 각도만 있으면 별도 관찰치로 보여 준다.

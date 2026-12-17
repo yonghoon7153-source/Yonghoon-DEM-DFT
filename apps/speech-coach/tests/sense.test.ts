@@ -130,3 +130,39 @@ test("시선 점수에 얼굴 정면 비율을 대신 쓰지 않는다", () => {
     assert.equal(s.stop().cameraFacingPct, gaze);
   }
 });
+
+// 장치나 실제 파일 없이 100ms 간격의 Web Audio 입력을 전달한다.
+async function measureLevels(t: import("node:test").TestContext, levels: number[]) {
+  const sn = sensor(() => stream);
+  let ms = 0, db = -90;
+  t.mock.method(performance, "now", () => ms);
+  env.AudioContext.prototype.createAnalyser = () => ({
+    getFloatTimeDomainData(buf: Float32Array) { buf.fill(10 ** (db / 20)); },
+  });
+  assert.equal((await sn.start()).status, "audioOnly");
+  for (const sample of levels) {
+    db = sample;
+    ms += 100;
+    for (const tick of tickers) tick();
+  }
+  return sn.stop();
+}
+
+test("시작 직후 첫마디가 커도 나머지 말과 중간의 긴 멈춤을 잰다", async (t) => {
+  const levels = Array.from({ length: 240 }, (_, i) => {
+    if (i === 8) return -9;
+    if (i < 8 || (i >= 100 && i < 134) || i % 5 === 0) return -61;
+    return -34;
+  });
+  const rec = await measureLevels(t, levels);
+  assert.ok(rec.speakingSec >= 14 && rec.speakingSec <= 17);
+  assert.ok(rec.meanVolumeDb !== null && rec.meanVolumeDb < -30);
+  assert.equal(rec.longPausesPer3Min, 7.5);
+});
+
+test("20초 넘게 배경 소리만 있으면 긴 멈춤을 0회로 채점하지 않는다", async (t) => {
+  const rec = await measureLevels(t, Array(240).fill(-43));
+  assert.equal(rec.speakingSec, 0);
+  assert.equal(rec.longPausesPer3Min, null);
+  assert.equal(rec.meanVolumeDb, null);
+});
