@@ -73,7 +73,7 @@ pw.x 가 읽은 원자 · 좌표 · 셀 = 입력 (1e-4 Å) · `JOB DONE` — 그
 
 ```bash
 set +H; echo "kgy — GPU run (UMA 이완 2201 배치 + 풀어낸 8 → QE scf 11 · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s0_kgy_run1; T=li2s_s0; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08
+B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s0_kgy_run1; T=li2s_s0; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08
 gpu_free(){ GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | head -1); GU=${GQ%%,*}; GA=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | grep '[0-9]'); echo "  GPU ${GU} / ${GQ#*, } MiB · 계산 프로세스 $(printf '%s' "$GA" | grep -c .) 개"; if [ "$GU" -le 8000 ] 2>/dev/null && ! printf '%s\n' "$GA" | awk -F', *' '$2+0 >= 1024 {f=1} END {exit !f}'; then return 0; fi; echo "⛔ 다른 잡이 이 GPU 를 쓰고 있다 (합계 8000 MiB 초과 또는 1024 MiB 넘는 계산 프로세스) — 빌 때 다시"; printf '%s\n' "$GA"; return 1; }
 ( echo "== ① GPU — 다른 잡이 이 카드를 쓰면 멈춘다" && gpu_free \
  && echo "== ② 두 번 띄우지 않는다 — tmux $T · 러너 PID" \
@@ -140,7 +140,7 @@ watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/
 
 ```bash
 set +H; echo "kgy — 회수: 검사용 (파일 모으기 · 지문 · 누출 검사 · run 아님 · CPU 수십 초 · 길어야 600 초) → 커밋 → 푸시"
-B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s0_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0
+B=claude/evac-2026-12-16; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s0_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0
 ( echo "== ① 러너가 끝났나 — END 또는 STOPPED (도는 중이면 안 모은다)" \
  && { [ -e $R/END.txt ] || [ -e $R/STOPPED.txt ] || { echo "⛔ 아직 돈다 (END · STOPPED 없음) — watch 로 보고 끝난 뒤에"; false; }; } \
  && { ! { [ -s $R/runner.pid ] && kill -0 "$(cat $R/runner.pid)" 2>/dev/null; } || { echo "⛔ 러너 PID 가 아직 산다"; false; }; } \
@@ -166,7 +166,7 @@ B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/minifor
 ### 푸시만 다시 (회수 블록이 `== 끝` 까지 갔는데 푸시만 실패했을 때)
 
 ```bash
-cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0/SHA256SUMS || { echo "⛔ 이 커밋에 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
+cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0/SHA256SUMS || { echo "⛔ 이 커밋에 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/evac-2026-12-16 && git rebase -q FETCH_HEAD && git push origin HEAD:claude/evac-2026-12-16
 ```
 
 ## 다시 붙는 법 (끊김 · 멈춤 · 재부팅)

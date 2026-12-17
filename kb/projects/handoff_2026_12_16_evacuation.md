@@ -216,3 +216,6 @@ friendly `06f4403f6` 위 임시 worktree 에서 **A → B 순서 `git am --3way`
 ## 5. 서브 세션 기록 (복귀 때 이 절이 인계 목록)
 
 - (서브 세션이 덧붙임)
+- **12-17 09시대 KST · 브랜치** — 이 세션 브랜치 = **`claude/evac-2026-12-16`** (사용자 *'main 말고 예전처럼 evac으로 해야지'*) · friendly 끝 `de2f1138e` 에서 시작 · 처음에 시스템 지시의 `main` 으로 friendly 끝까지 fast-forward push 했다가 (`bf0dd1a32..de2f1138e`) 바로 되돌림 (`--force-with-lease=main:de2f1138e` → `bf0dd1a32` · 3 월 Initial commit 하나뿐이던 원래 상태 · 잃은 것 없음).
+- 시작 점검 = 기대값: lint 0 · `--selftest` PASS 4 · 결정 255 · 판정 8 · 그래프 ✅ · 배선 일치 · 규약 0.
+- **Li₂S S0 끝 (kgy · 사용자 watch 12-17 09:19:11)** — END 2026-12-16 23:40:48 · S0-1 · S0-2 기준 채움 (U 2201/2201 · 실패 0 · 자리바뀜 표지 423 · 풀어낸 8/8 · scf 11/11 · 첫 단일점 0.42 h · 합 2.73 h) · G0 숫자 판정은 S0-4 · S0-5 뒤 · 블록 노트 `li2s_stage0_kgy_blocks_2026_12_16.md` 의 S0-1 · 회수 · 푸시만 다시 세 블록이 friendly 로 받고 올리던 것을 **evac 가지로** 바꿈 (대피 규칙 · 시험 `test_stage0_kgy_run_blocks.sh` `BR` 같이 · 34/34 · setpriv) · 회수 블록 지문 `86d06366fa77b6f4`.

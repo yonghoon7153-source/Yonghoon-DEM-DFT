@@ -23,7 +23,7 @@
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DOC=$REPO/kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md
-BR=claude/friendly-meitner-lldvar
+BR=claude/evac-2026-12-16   # 대피 12-16 · 블록이 받고 올리는 가지 (복귀 뒤에는 friendly)
 M=db/inputs/li2s_cathode_doping_stage0_2026_12_08
 CARD=db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json
 SHELLM=db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/mp/manifest_shell.json
@@ -349,7 +349,7 @@ say "s03 S0-1 지문 열셋 = 작업 폴더 파일 (노트 지문이 낡지 않�
   && [[ $FIXT_0 == *"--expect-seal $SEAL_REAL "* ]]; }; say "s05 S0-1 · 회수 · fix-tail 이 봉인 매니페스트의 봉인 해시를 쓴다" $?
 P_LAST=$(printf '%s\n' "$BC_0" | tail -n 1)
 [[ $P_LAST == *"git push origin HEAD:\$B || echo"* ]] && [ "$(printf '%s\n' "$BC_0" | grep -c 'git push')" = 1 ] \
-  && [ "$(printf '%s\n' "$BP_0" | wc -l)" = 1 ] && [[ $BP_0 == *"git push origin HEAD:claude/friendly-meitner-lldvar" ]]
+  && [ "$(printf '%s\n' "$BP_0" | wc -l)" = 1 ] && [[ $BP_0 == *"git push origin HEAD:$BR" ]]
 say "s06 푸시 (자격 증명) 는 마지막 줄 끝 — 뒤에 다른 줄이 없다 (회수 · 푸시만 다시)" $?
 ! grep -aqE '([0-9]{1,3}\.){3}[0-9]{1,3}|kgy@|root@|ssh [a-z]' "$DOC"; say "s07 노트에 주소 · 계정 · ssh 줄이 없다" $?
 [ -n "$WATCH_CMD" ] && [ "$(printf '%s\n' "$BW_0" | wc -l)" = 1 ]; say "s08 'watch 한 줄' 이 한 줄 · watch -n 30 '…' 꼴" $?
