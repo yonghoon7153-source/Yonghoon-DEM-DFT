@@ -1,4 +1,4 @@
-// Pages는 정적 호스팅이다. 개발용 Vite 프록시가 없으므로 빈 주소로 녹화나 대본을 보내지 않는다.
+// Pages의 /api/tts와 /api/config 외에 개인 PC용 심층 리뷰 등은 명시된 주소에서만 동작한다.
 export const onPages = import.meta.env?.MODE === "pages";
 
 export const hasBridge = (address: string) => !onPages || !!address;

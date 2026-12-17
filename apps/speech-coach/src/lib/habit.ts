@@ -13,11 +13,11 @@ export interface Stage {
 }
 
 export const STAGES: Stage[] = [
-  { level: 1, name: "처음 만남", min: 0 },
+  { level: 1, name: "낯가림", min: 0 },
   { level: 2, name: "익숙해짐", min: 40 },
-  { level: 3, name: "썸", min: 120 },
-  { level: 4, name: "가까워짐", min: 260 },
-  { level: 5, name: "특별한 사이", min: 450 },
+  { level: 3, name: "신뢰", min: 120 },
+  { level: 4, name: "깊은 신뢰", min: 260 },
+  { level: 5, name: "애정", min: 450 },
 ];
 
 export const RULES = {

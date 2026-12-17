@@ -121,3 +121,12 @@ test("접두사 받아쓰기가 거부되면 자동 재시작 없이 연습을 �
   assert.deepEqual([recognitions, recordings, tickers.size], [1, 1, 1]);
   assert.equal(sn.stop().sttAvailable, false);
 });
+
+test("시선 점수에 얼굴 정면 비율을 대신 쓰지 않는다", () => {
+  for (const gaze of [null, 0, 65]) {
+    const s = sensor();
+    const base = s.visualSummary();
+    s.visualSummary = () => ({ ...base, samples: 10, facing: 100, gaze });
+    assert.equal(s.stop().cameraFacingPct, gaze);
+  }
+});

@@ -11,10 +11,13 @@ import { BUILTIN_TALKS } from "../data/talks.ts";
 import { COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionMet } from "../lib/habit.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { say, type Utterance } from "../lib/dialogue.ts";
-import { stopVoice } from "../lib/voice.ts";
+import { useVoiceLine } from "../components/useVoiceLine.ts";
+import { unlockAudio } from "../lib/voice.ts";
 import { liveJudge } from "../lib/loop.ts";
 import { requestScreenLock, releaseScreenLock } from "../lib/media.ts";
 import { RECORD_FAILED, RECORD_UNSUPPORTED, STORAGE_FAILED } from "../lib/recording.ts";
+import { ScriptPad } from "../components/DrivePanel.tsx";
+import { cancelSources } from "../lib/drive.ts";
 import { saveVideo } from "../lib/videoStore.ts";
 import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/types.ts";
 
@@ -74,6 +77,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const plannedSec = (mission?.minutes ?? talk.minutes) * 60;
   const stage = stageFor(data.habit.affinity).level;
   const cue = openingCue(data, stage, opening);
+  const preparation = useVoiceLine(s);
   const ctx = { stage, name: s.name, ...speechOptions(data), recent: data.recentLines };
 
   const interrupt = (reason: string) => {
@@ -127,7 +131,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const start = (withoutDevices = false) => {
     if (phase === "starting" || sensor.current?.running || document.hidden) return;
     setPauseReason("");
-    stopVoice();
+    preparation.stop();
     try { localStorage.setItem("rehearsal-lab/own-kw", ownKw); } catch { /* 사설 모드 */ }
     setWarnings([]);
     setPhase("starting");
@@ -184,7 +188,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       setEmotion("listening");
       return;
     }
-    setEmotion(snap.speaking ? (snap.level > 0.5 ? "nod" : "listening") : snap.silenceSec > 4 ? "thinking" : "idle");
+    setEmotion(snap.speaking && snap.level > 0.5 ? "nod" : "listening");
     // 질문: 계획 시간의 20% 뒤 · 45초 간격 · 낱말에 걸리면 그 질문
     if (t > plannedSec * 0.2 && t - lastQ.current >= 45 && !snap.speaking && snap.silenceSec > 0.8) {
       const text = sensor.current!.transcript().toLowerCase();
@@ -272,6 +276,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       missionId: mission?.id,
       isComebackMission: mission?.id === COMEBACK_MISSION.id,
       summary,
+      visual: cam ? sn.visualSummary() : undefined,
       findings: ruleFindings(summary, qa.current),
       axes: axisScores(summary, qa.current),
       timeline: [...timeline.current, ...sn.timeline].sort((a, b) => a.t - b.t),
@@ -291,7 +296,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         ...d,
         habit: g.state,
         sessions: [...d.sessions, rec],
-        openingMemory: opening ? { kind: opening, sessionId: id } : undefined,
+        openingMemory: s.rememberPractice !== false && opening ? { kind: opening, sessionId: id } : undefined,
         flags: { ...d.flags, [`levelup:${id}`]: g.leveledUp, [`unlocks:${id}`]: g.newUnlocks.length > 0, "talk:last-free": talkId === "free" },
         eventQueue: d.eventQueue,
       };
@@ -309,6 +314,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
           if (result.saved) {
             media = { key: id, bytes: clips.reduce((sum, file) => sum + file.size, 0), mime: clips[0].type, parts: clips.length };
             evicted = result.evicted;
+            await cancelSources(evicted).catch(() => { notice = "Drive 대기 목록은 다음 전송 때 다시 확인해요."; });
             if (results.length !== clips.length) notice = "일부 구간은 저장하지 못했어요. 저장된 구간만 재생할 수 있어요.";
           } else notice = "녹화가 보관 한도인 600 MB를 넘었어요. 다음에는 연습을 짧게 나눠 주세요.";
         } catch { notice = STORAGE_FAILED; }
@@ -364,19 +370,25 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
             <span>내 핵심어 (쉼표로)</span>
             <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 계면, 산화, 4.25 V" />
           </label>
+          <ScriptPad app={app} />
           <div className="opening-cue">
-            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} size={80} reduced={reduced} />}
+            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} talking={preparation.talking} level={preparation.level} size={80} reduced={reduced} />}
             <p aria-live="polite">{cue.text}</p>
           </div>
+          {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
+            if(preparation.pending || preparation.speaking)return preparation.stop();
+            unlockAudio();
+            void preparation.play(cue.text.replace(" …"," [[pause 0.25]] "),cue.emotion,stage);
+          }}>{preparation.speaking || preparation.pending ? "읽기 멈추기" : "코칭 한마디 듣기"}</button>}
           <div className="seg" role="group" aria-label="첫 문장 방식">
             {(["question", "conclusion"] as const).map((kind) => (
               <button key={kind} className={opening === kind ? "on" : ""} aria-pressed={opening === kind}
-                onClick={() => setOpening(opening === kind ? undefined : kind)}>
+                onClick={() => { preparation.stop(); setOpening(opening === kind ? undefined : kind); }}>
                 {kind === "question" ? "질문부터" : "결론부터"}
               </button>
             ))}
           </div>
-          <p className="muted small">선택은 자유예요. 연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요.</p>
+          <p className="muted small">선택은 자유예요. {s.rememberPractice === false ? "지금은 다음 연습에 기억하지 않아요." : "연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요."}</p>
         </section>
         <section className="card">
           <label className="switch">
@@ -384,7 +396,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
             <span>카메라로 얼굴 방향 재기</span>
           </label>
           <p className="muted small" id="camera-use">
-            카메라를 켜면 얼굴 방향은 기기에서 분석하고, MediaPipe가 사용량과 성능 통계를 Google에 보내요.
+            카메라를 켜면 얼굴 방향·시선·미소·자세·손동작은 기기에서 분석하고, MediaPipe가 사용량과 성능 통계를 Google에 보내요.
           </p>
           <p className="muted small">
             시작할 때 {cam ? "카메라와 마이크를 요청해요. 하나만 허용해도 연습할 수 있어요." : "마이크만 요청해요."}
@@ -440,7 +452,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
 
   const mascot = !s.mascotHidden && (
     <div className="live-mascot">
-      <Mascot outfit={s.mascotOutfit} emotion={question ? persona.emotion : nudge?.emotion ?? emotion}
+      <Mascot outfit={s.mascotOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
         listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
     </div>
   );

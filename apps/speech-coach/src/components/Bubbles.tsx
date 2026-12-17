@@ -8,11 +8,22 @@ export interface BubblesProps {
   speed?: "none" | "fast" | "normal";
   onTalking?: (on: boolean) => void;
   onDone?: () => void;
-  /** 음성 싱크: undefined = 소리 받는 중(타이핑 표시만) · 숫자 = 소리 길이(ms)에 글자 수 비례로 연다 · null/생략 = 평소 타이핑 */
+  pending?: boolean;
+  offsets?: number[];
+  onIndex?: (index: number) => void;
   audioMs?: number | null;
 }
 
-export default function Bubbles({ bubbles, speed = "normal", onTalking, onDone, audioMs = null }: BubblesProps) {
+export default function Bubbles({
+  bubbles,
+  speed = "normal",
+  onTalking,
+  onDone,
+  audioMs = null,
+  pending = false,
+  offsets,
+  onIndex,
+}: BubblesProps) {
   const [n, setN] = useState(speed === "none" ? bubbles.length : 0);
   const [typing, setTyping] = useState(false);
   const key = bubbles.join("|");
@@ -20,9 +31,10 @@ export default function Bubbles({ bubbles, speed = "normal", onTalking, onDone, 
   useEffect(() => {
     setN(speed === "none" ? bubbles.length : 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, pending, speed]);
 
   useEffect(() => {
+    if (audioMs === null && !pending && n > 0) onIndex?.(n - 1);
     if (n >= bubbles.length) {
       setTyping(false);
       onTalking?.(false);
@@ -30,17 +42,39 @@ export default function Bubbles({ bubbles, speed = "normal", onTalking, onDone, 
       return;
     }
     setTyping(true);
-    if (audioMs === undefined) return; // 소리를 받는 중 — 타이핑 표시로 기다린다
+    if (pending) {
+      onTalking?.(false);
+      return;
+    }
     onTalking?.(audioMs === null);
     const total = bubbles.reduce((a, b) => a + b.length, 0) || 1;
-    const wait = audioMs === null ? typingMs(bubbles[n], speed) : n === 0 ? 150 : (audioMs * bubbles[n - 1].length) / total;
+    const wait =
+      audioMs === null
+        ? typingMs(bubbles[n], speed)
+        : n === 0
+          ? 0
+          : offsets?.[n] != null
+            ? Math.max(0, offsets[n] - offsets[n - 1])
+            : (audioMs * bubbles[n - 1].length) / total;
     const t = setTimeout(() => setN(n + 1), wait);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, key, audioMs]);
+  }, [n, key, audioMs, pending, offsets, speed]);
 
   return (
-    <div className="bubbles" aria-live="polite" onClick={() => setN(bubbles.length)}>
+    <div
+      className="bubbles"
+      aria-live="polite"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setN(bubbles.length);
+        }
+      }}
+      onClick={() => setN(bubbles.length)}
+    >
       {bubbles.slice(0, n).map((b, i) => (
         <p className="bubble" key={i}>
           {b}

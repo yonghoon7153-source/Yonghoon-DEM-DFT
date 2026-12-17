@@ -1,175 +1,369 @@
-// 용순이 목소리 재생 — 다리 서버(/api/voice · Typecast 기본 '하은') → 실패하면 브라우저 기본 음성 → 그것도 없으면 글만.
-// 모바일 자동재생 정책: 첫 터치(unlockAudio)에서 오디오를 연다. 그 전엔 소리를 내지 않는다.
-// 녹음 중 규칙: 연습(라이브) 중에는 말하지 않는다 — 마이크에 섞여 속도·군말 측정이 오염된다. 넛지는 글로만.
-// 못 하는 것: 음성 길이에 맞춘 낱말 단위 싱크 (말풍선 단위로 글자 수 비례 배분만).
-
+// 음성은 항상 같은 출처의 /api/tts. 재생기는 하나, 화면이 바뀌면 예약·합성·재생을 함께 취소한다.
 import { createAudioContext } from "./media.ts";
-import { bridgeBase, hasBridge } from "./deployment.ts";
 
-export interface VoiceOpts {
-  on: boolean;
-  volume: number; // 0–1
-  browserFallback: boolean;
-  bridgeUrl: string;
+const errors: Record<string, string> = {
+  unconfigured: "서버에 음성 키가 등록되지 않았어요.",
+  origin: "같은 사이트에서 다시 열어 주세요.",
+  auth: "음성 서비스 인증 또는 권한을 확인해 주세요.",
+  voice: "하은 음성을 찾지 못했어요.",
+  ambiguous: "하은 음성 ID를 지정해야 해요.",
+  model: "하은 음성 모델을 확인해 주세요.",
+  quota: "합성 이용 한도를 확인해 주세요.",
+  rate: "요청이 많아요. 잠시 후 다시 시도해 주세요.",
+  audio: "오디오를 재생할 수 없어요.",
+  invalid: "대사 형식을 확인해 주세요.",
+  too_long: "대사가 너무 길어요.",
+  timeout: "음성 응답이 늦어졌어요.",
+  format: "음성 서비스 형식을 확인해 주세요.",
+  upstream: "음성 서비스가 응답하지 않아요.",
+  offline: "네트워크 또는 서버 경로를 확인해 주세요.",
+  gesture: "화면을 눌러 오디오 재생을 허용해 주세요.",
+};
+export function voiceReason(code: string): string {
+  return Object.prototype.hasOwnProperty.call(errors, code) ? errors[code] : errors.offline;
 }
-
-let ctx: AudioContext | null = null;
-let unlocked = false;
-let current: { stop: () => void } | null = null;
-let pending: AbortController | null = null;
-const urlCache = new Map<string, string>(); // 같은 대사 = 같은 소리 (세션 동안) · 다리 서버는 디스크 해시 캐시
-let blockedReason: string | null = null; // 다리 서버 음성이 안 되는 이유 (한 번 실패하면 이번 세션은 대체로)
-
-export function unlockAudio(): void {
-  if (unlocked) return;
+type Status = { phase: "checking" | "ready" | "failed"; message: string };
+let status: Status = { phase: "checking", message: "서버 음성 확인 중" };
+const watchers = new Set<() => void>();
+export const voiceStatus = () => status;
+export function observeVoice(fn: () => void) {
+  watchers.add(fn);
+  return () => {
+    watchers.delete(fn);
+  };
+}
+function publish(code: string) {
+  status =
+    code === "ready"
+      ? { phase: "ready", message: "서버 음성 연결됨 · Typecast 하은" }
+      : code === "checking"
+        ? { phase: "checking", message: "서버 음성 확인 중" }
+        : { phase: "failed", message: "서버 음성 연결 실패 · " + voiceReason(code) };
+  watchers.forEach((f) => f());
+}
+let probeId = 0;
+const controller = () => (typeof AbortController === "function" ? new AbortController() : undefined);
+async function timed<T>(task: Promise<T>, ms: number, abort?: AbortController): Promise<T> {
+  let timer = 0;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = window.setTimeout(() => {
+      reject(new Error("timeout"));
+      abort?.abort();
+    }, ms);
+  });
   try {
-    ctx = ctx ?? createAudioContext();
-    if (!ctx) {
-      unlocked = typeof SpeechSynthesisUtterance === "function";
-      return;
-    }
-    void ctx.resume().catch(() => {});
-    const b = ctx.createBuffer(1, 1, 22050);
-    const s = ctx.createBufferSource();
-    s.buffer = b;
-    s.connect(ctx.destination);
-    s.start(0);
-    if ("speechSynthesis" in window) speechSynthesis.getVoices();
-    unlocked = true;
-  } catch {
-    /* 오디오 없음 */
+    return await Promise.race([task, timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }
+export async function checkVoice() {
+  const id = ++probeId,
+    c = controller();
+  publish("checking");
+  try {
+    const result = await timed(
+      (async () => {
+        const r = await fetch("/api/tts", { signal: c?.signal, cache: "no-store", redirect: "error" });
+        const b = await r.json();
+        return r.ok && b.ok && b.voice === "하은" ? "ready" : b.code === "ready" ? "format" : b.code;
+      })(),
+      8500,
+      c,
+    );
+    if (id === probeId) publish(result || "offline");
+  } catch (e) {
+    if (id === probeId) publish((e as Error).message);
+  }
+}
+let ctx: AudioContext | null = null;
+let unlocked = false;
+let serial = 0;
+let current: { stop: () => void } | null = null;
+let pending: AbortController | undefined;
+const cache = new Map<string, ArrayBuffer>(); // 현재 탭에만, 12개 / 6 MiB 제한
 export const audioUnlocked = () => unlocked;
-export const voiceBlockedReason = () => blockedReason;
 
-export function stripMarkup(t: string): string {
-  return t.replace(/\[\[[^\]]*\]\]/g, " ").replace(/\s+/g, " ").trim();
+export function unlockAudio(): void {
+  try {
+    if (!ctx || ctx.state === "closed") ctx = createAudioContext();
+    if (ctx && (!unlocked || ctx.state !== "running")) {
+      void ctx.resume().catch(() => {});
+      const source = ctx.createBufferSource();
+      source.buffer = ctx.createBuffer(1, 1, 22050);
+      source.connect(ctx.destination);
+      source.onended = () => source.disconnect();
+      source.start();
+    }
+    unlocked = true;
+  } catch {
+    unlocked = typeof Audio === "function" || typeof SpeechSynthesisUtterance === "function";
+  }
 }
-
-export function stopVoice(): void {
+export function stopVoice() {
+  serial++;
   pending?.abort();
-  pending = null;
-  current?.stop();
+  pending = undefined;
+  const before = current;
   current = null;
+  before?.stop();
 }
-
+export function forgetVoice() {
+  stopVoice();
+  cache.clear();
+}
+export function stripMarkup(t: string) {
+  return t
+    .replace(/\[\[[^\]]*\]\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 export interface Playback {
   durationMs: number;
   source: "typecast" | "browser";
   done: Promise<void>;
+  offsets: number[];
 }
+type VoiceOpts = { on: boolean; volume: number; browserFallback: boolean; bubbles?: string[] };
 
-/** 말하기. 소리를 못 내면 null (글만). onLevel 은 0–1 (말하는 동안 입·끄덕임) */
-export async function speak(text: string, emotion: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void): Promise<Playback | null> {
-  if (!o.on || !unlocked) return null;
-  stopVoice();
-  if (!blockedReason && hasBridge(o.bridgeUrl) && typeof AbortController === "function") {
-    const request = (pending = new AbortController());
-    try {
-      return await playBridge(text, emotion, stage, o, onLevel, request.signal);
-    } catch (e) {
-      if (request.signal.aborted) return null; // 화면 이탈 후 브라우저 대체 음성도 금지
-      blockedReason = (e as Error).message;
-    } finally {
-      if (pending === request) pending = null;
+// 말풍선 경계를 예상 글자 위치 근처의 실제 무음 끝에 맞춘다. 프레임은 10ms 단위.
+export function bubbleStarts(bubbles: string[], ms: number, rms: number[] = []): number[] {
+  const sizes = bubbles.map((x) => Math.max(1, x.replace(/\s/g, "").length));
+  const count = sizes.reduce((a, b) => a + b, 0);
+  let chars = 0;
+  const result: number[] = [];
+  const ends: number[] = [];
+  for (let i = 0; i < rms.length;) {
+    if (rms[i] > 0.009) {
+      i++;
+      continue;
     }
+    const first = i;
+    while (i < rms.length && rms[i] <= 0.009) i++;
+    if (i - first >= 11 && i < rms.length && first > 0) ends.push(i * 10);
   }
-  if (!o.browserFallback || typeof SpeechSynthesisUtterance !== "function") return null;
-  try { return playBrowser(stripMarkup(text), stage, o, onLevel); } catch { return null; }
+  for (let i = 0; i < sizes.length; i++) {
+    const ideal = (chars * ms) / count;
+    const prev = result[i - 1] || 0;
+    const next = ((chars + sizes[i]) * ms) / count;
+    const near = ends
+      .filter((t) => t > prev + 80 && t < (ideal + next) / 2 && Math.abs(t - ideal) < Math.min(680, ms * 0.16))
+      .sort((a, b) => Math.abs(a - ideal) - Math.abs(b - ideal))[0];
+    result.push(i === 0 ? 0 : Math.max(prev + 1, near ?? ideal));
+    chars += sizes[i];
+  }
+  return result;
 }
-
-async function playBridge(text: string, emotion: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void, signal: AbortSignal): Promise<Playback> {
-  const key = `${emotion}|${stage}|${text}`;
-  let url = urlCache.get(key);
-  if (!url) {
-    const r = await fetch(`${bridgeBase(o.bridgeUrl)}/api/voice`, {
-      signal,
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text, emotion, stage }),
-    });
-    if (!r.ok || !(r.headers.get("content-type") ?? "").startsWith("audio/")) throw new Error(`음성 서버 ${r.status}`);
-    url = URL.createObjectURL(await r.blob());
-    urlCache.set(key, url);
-  }
-  if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
-  const a = new Audio(url);
-  a.volume = Math.max(0, Math.min(1, o.volume));
-  let raf = 0;
-  let analyser: AnalyserNode | null = null;
-  try {
-    if (ctx) {
-      const src = ctx.createMediaElementSource(a);
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      src.connect(analyser);
-      analyser.connect(ctx.destination);
-    }
-  } catch {
-    analyser = null;
-  }
-  await new Promise<void>((res, rej) => {
-    signal.addEventListener("abort", () => rej(signal.reason), { once: true });
-    a.onloadedmetadata = () => res();
-    a.onerror = () => rej(new Error("재생 실패"));
+async function getAudio(body: string, c?: AbortController) {
+  const r = await fetch("/api/tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    cache: "no-store",
+    body,
+    signal: c?.signal,
+    redirect: "error",
   });
-  if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
-  const buf = new Float32Array(512);
-  const tick = () => {
-    if (analyser) {
-      analyser.getFloatTimeDomainData(buf);
-      let s = 0;
-      for (const x of buf) s += x * x;
-      onLevel(Math.min(1, Math.sqrt(s / buf.length) * 6));
-    } else onLevel(0.5);
-    raf = requestAnimationFrame(tick);
+  if (!r.ok) {
+    const json = await r.json().catch(() => null);
+    throw new Error(json?.code || "upstream");
+  }
+  if (!r.headers.get("content-type")?.startsWith("audio/")) throw new Error("format");
+  const bytes = await r.arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > 8000000) throw new Error("audio");
+  return bytes;
+}
+
+function remember(key: string, bytes: ArrayBuffer) {
+  cache.set(key, bytes);
+  let n = 0;
+  cache.forEach((b) => {
+    n += b.byteLength;
+  });
+  for (const [id, b] of cache) {
+    if (n <= 6 * 1024 * 1024 && cache.size <= 12) break;
+    cache.delete(id);
+    n -= b.byteLength;
+  }
+}
+function decodedPlay(ac: AudioContext, buf: AudioBuffer, o: VoiceOpts, level: (v: number) => void): Playback {
+  const source = ac.createBufferSource(),
+    gain = ac.createGain();
+  const data = buf.getChannelData(0),
+    step = Math.max(1, Math.round(buf.sampleRate / 100));
+  const rms: number[] = [];
+  for (let i = 0; i < data.length; i += step) {
+    let s = 0;
+    const end = Math.min(data.length, i + step);
+    for (let j = i; j < end; j++) s += data[j] ** 2;
+    rms.push(Math.sqrt(s / (end - i)));
+  }
+  const durationMs = buf.duration * 1000;
+  const offsets = bubbleStarts(o.bubbles || [], durationMs, rms);
+  source.buffer = buf;
+  gain.gain.value = Math.max(0, Math.min(1, o.volume));
+  source.connect(gain);
+  gain.connect(ac.destination);
+  let frame = 0,
+    ended = false,
+    finish!: () => void;
+  const done = new Promise<void>((r) => {
+    finish = r;
+  });
+  const end = () => {
+    if (ended) return;
+    ended = true;
+    cancelAnimationFrame(frame);
+    source.disconnect();
+    gain.disconnect();
+    level(0);
+    finish();
+    if (current?.stop === stop) current = null;
   };
-  const done = new Promise<void>((res) => {
-    const end = () => {
-      cancelAnimationFrame(raf);
-      onLevel(0);
-      res();
-    };
-    a.onended = end;
-    current = {
-      stop: () => {
-        a.pause();
-        end();
-      },
-    };
-  });
-  await a.play();
-  if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
+  const stop = () => {
+    try {
+      source.stop();
+    } catch {
+      /* 이미 종료 */
+    }
+    end();
+  };
+  const t = ac.currentTime;
+  const tick = () => {
+    if (ended) return;
+    const i = Math.floor((ac.currentTime - t) * 100);
+    level(Math.min(1, (rms[i] || 0) * 7));
+    frame = requestAnimationFrame(tick);
+  };
+  source.onended = end;
+  source.start();
+  current = { stop };
   tick();
-  return { durationMs: (a.duration || 2) * 1000, source: "typecast", done };
+  return { source: "typecast", durationMs, offsets, done };
 }
 
-function playBrowser(text: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void): Playback | null {
-  if (!("speechSynthesis" in window) || !text) return null;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ko-KR";
-  const v = speechSynthesis.getVoices().find((x) => x.lang.startsWith("ko"));
-  if (v) u.voice = v;
-  u.rate = 0.97 + 0.03 * stage;
-  u.volume = o.volume;
-  let iv = 0;
-  const done = new Promise<void>((res) => {
-    const end = () => {
-      clearInterval(iv);
-      onLevel(0);
-      res();
-    };
-    u.onend = end;
-    u.onerror = end;
-    current = {
-      stop: () => {
-        speechSynthesis.cancel();
-        end();
-      },
-    };
+async function nativePlay(
+  bytes: ArrayBuffer,
+  o: VoiceOpts,
+  level: (v: number) => void,
+  ticket: number,
+): Promise<Playback> {
+  const url = URL.createObjectURL(
+    new Blob([bytes], { type: new Uint8Array(bytes)[0] === 82 ? "audio/wav" : "audio/mpeg" }),
+  );
+  const audio = new Audio(url);
+  audio.volume = o.volume;
+  let finished = false,
+    resolve!: () => void;
+  const done = new Promise<void>((r) => {
+    resolve = r;
   });
-  speechSynthesis.speak(u);
-  iv = window.setInterval(() => onLevel(0.3 + Math.random() * 0.5), 120); // 기본 음성은 소리 크기를 못 읽는다 → 흉내
-  return { durationMs: Math.max(1200, text.length * 140), source: "browser", done };
+  const stop = () => {
+    if (finished) return;
+    finished = true;
+    audio.pause();
+    URL.revokeObjectURL(url);
+    if (current?.stop === stop) current = null;
+    level(0);
+    resolve();
+  };
+  current = { stop };
+  audio.onended = stop;
+  audio.onerror = stop;
+  try {
+    await timed(Promise.resolve(audio.play()), 5000);
+    if (ticket !== serial || finished) throw new Error("audio");
+    level(0.35);
+    const durationMs = (Number.isFinite(audio.duration) ? audio.duration : 2) * 1000;
+    return { source: "typecast", durationMs, offsets: bubbleStarts(o.bubbles || [], durationMs), done };
+  } catch (e) {
+    stop();
+    throw e;
+  }
+}
+
+export async function speak(
+  text: string,
+  emotion: string,
+  stage: number,
+  o: VoiceOpts,
+  onLevel: (v: number) => void,
+): Promise<Playback | null> {
+  if (!o.on || !unlocked || document.hidden || o.volume <= 0) return null;
+  stopVoice();
+  ++probeId;
+  const ticket = serial,
+    c = controller();
+  pending = c;
+  try {
+    // StrictMode의 첫 효과가 즉시 정리되는 경우 유료 요청을 전송하지 않는다.
+    await Promise.resolve();
+    if (ticket !== serial) return null;
+    const body = JSON.stringify({ text, emotion, stage });
+    const hit = cache.get(body);
+    const bytes = hit || (await timed(getAudio(body, c), 24500, c));
+    if (ticket !== serial || document.hidden) return null;
+    let result: Playback;
+    const ac = ctx;
+    if (ac && ac.state === "running" && ac.decodeAudioData) {
+      const buf = await timed(
+        new Promise<AudioBuffer>((res, rej) => ac.decodeAudioData(bytes.slice(0), res, rej)),
+        5500,
+      );
+      if (ticket !== serial || document.hidden) return null;
+      result = decodedPlay(ac, buf, o, onLevel);
+    } else result = await nativePlay(bytes, o, onLevel, ticket);
+    if (!hit) {
+      remember(body, bytes);
+      publish("ready");
+    }
+    return result;
+  } catch (e) {
+    if (ticket !== serial || document.hidden) return null;
+    const err = e as Error;
+    publish(err.name === "NotAllowedError" ? "gesture" : err.name === "EncodingError" ? "audio" : err.message);
+  } finally {
+    if (ticket === serial) pending = undefined;
+  }
+  if (!o.browserFallback || typeof SpeechSynthesisUtterance !== "function" || !("speechSynthesis" in window))
+    return null;
+  try {
+    const plain = stripMarkup(text);
+    const u = new SpeechSynthesisUtterance(plain);
+    u.lang = "ko-KR";
+    u.voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("ko")) || null;
+    u.volume = o.volume;
+    u.rate = 0.97 + 0.03 * stage;
+    const durationMs = Math.max(1200, plain.length * 150);
+    let settled = false,
+      resolve!: () => void;
+    const done = new Promise<void>((r) => {
+      resolve = r;
+    });
+    const end = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      onLevel(0);
+      resolve();
+      if (current?.stop === stop) current = null;
+    };
+    const stop = () => {
+      end();
+      speechSynthesis.cancel();
+    };
+    const timer = window.setTimeout(stop, durationMs * 2 + 3000);
+    current = { stop };
+    u.onstart = () => {
+      if (!settled) onLevel(0.35);
+    };
+    u.onboundary = () => {
+      if (!settled) onLevel(0.5);
+    };
+    u.onend = u.onerror = end;
+    speechSynthesis.speak(u);
+    return { source: "browser", durationMs, offsets: bubbleStarts(o.bubbles || [], durationMs), done };
+  } catch {
+    stopVoice();
+    return null;
+  }
 }

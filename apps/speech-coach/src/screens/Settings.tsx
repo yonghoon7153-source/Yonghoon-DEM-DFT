@@ -4,7 +4,12 @@ import Mascot, { LABEL } from "../components/Mascot.tsx";
 import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
 import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
-import { exportJson, wipe, type Settings as S } from "../lib/store.ts";
+import { exportJson, load, wipe, type Settings as S } from "../lib/store.ts";
+import DrivePanel from "../components/DrivePanel.tsx";
+import { resetDrive } from "../lib/drive.ts";
+import { clearVideos } from "../lib/videoStore.ts";
+import ServerVoice from "../components/ServerVoice.tsx";
+import { forgetVoice } from "../lib/voice.ts";
 import { onPages } from "../lib/deployment.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, type SpeechMode } from "../lib/relationship.ts";
 
@@ -12,6 +17,7 @@ export default function Settings({ app }: { app: AppApi }) {
   const { data, update, go } = app;
   // 미리보기만 바꾼다. 저장하거나 연습 중 감정을 덮어쓰지 않는다.
   const [preview, setPreview] = useState<Emotion>("idle");
+  const [eraseError, setEraseError] = useState("");
   const s = data.settings;
   const [notification, setNotification] = useState(notificationPermission);
   const allowNotifications = async () => {
@@ -71,7 +77,7 @@ export default function Settings({ app }: { app: AppApi }) {
       </section>
       <section className="plain">
         <h2>개인정보</h2>
-        {sw("useCamera", "카메라로 얼굴 방향 재기", "얼굴 방향은 기기에서 분석해요. 카메라를 켜면 MediaPipe가 사용량과 성능 통계를 Google에 보내요.")}
+        {sw("useCamera", "카메라로 얼굴 방향 재기", "얼굴 방향·시선·미소·자세·손동작은 기기에서 분석해요. 카메라를 켜면 MediaPipe가 사용량과 성능 통계를 Google에 보내요.")}
         {sw("useStt", "받아쓰기 쓰기", "브라우저 음성 인식은 Google·Apple 서버로 보낼 수 있어요. 끄면 속도·군말은 '못 잼'.")}
         {sw("sendFrames", "심층 리뷰에 사진 몇 장 보내기", "질문 순간과 끝의 작은 사진(최대 4장)만. 기본은 꺼짐.")}
       </section>
@@ -91,21 +97,25 @@ export default function Settings({ app }: { app: AppApi }) {
             </button>
           ))}
         </div>
+        <details>
+          <summary>고급 · PC 심층 리뷰 연결</summary>
         <label className="field">
           <span>다리 서버 주소 {onPages ? "(선택, HTTPS)" : "(비우면 같은 주소)"}</span>
           <input value={s.bridgeUrl} onChange={(e) => set("bridgeUrl", e.target.value.trim())} placeholder="https://내-PC:8787" />
         </label>
         <p className="muted small">{onPages
-          ? "비워 두면 기기에서 연습할 수 있어요. 음성·심층 리뷰에 쓸 서버는 본인이 관리하는 주소만 입력해 주세요."
+          ? "비워 두면 기기에서 연습할 수 있어요. 심층 리뷰에 쓸 서버는 본인이 관리하는 주소만 입력해 주세요."
           : "PC에서 npm run bridge 를 켜 두면 Codex CLI 또는 Claude API로 리뷰를 받아요. 꺼져 있어도 앱은 그대로 돌아요."}</p>
+        </details>
       </section>
       <section className="plain">
         <h2>용순이</h2>
-        {sw("voiceOn", "용순이 목소리", "그날 첫 인사와 연습 결과에서만 말해요. 연습(녹음) 중에는 말하지 않아요.")}
+        {sw("voiceOn", "용순이 목소리", "인사·리포트·이벤트에서 들려요. 발표 중에는 조용히 들어요.")}
         <label className="field">
           <span>목소리 크기 {Math.round(s.voiceVolume * 100)}</span>
           <input type="range" min={0} max={1} step={0.05} value={s.voiceVolume} onChange={(e) => set("voiceVolume", +e.target.value)} />
         </label>
+        <ServerVoice settings={s} />
         {sw("voiceBrowserFallback", "목소리 서버가 안 되면 기기 기본 음성으로", "끄면 글만 보여요.")}
         {sw("remindOn", "용순이가 불러 주기", "하루 한 번 이하 · 오늘 연습하면 안 불러요.")}
         <label className="field">
@@ -144,6 +154,14 @@ export default function Settings({ app }: { app: AppApi }) {
         </label>
         <p className="muted small">‘한 번 물어보기’를 고르면 가까워졌을 때 말투를 물어봐요. 허용할 때까지 존댓말을 써요. 어떤 선택을 해도 점수는 같아요.</p>
         {speechMode(data) === "casual" && sw("allowVocative", "5단계부터 이름에 ‘아·야’ 붙이기")}
+        <label className="switch">
+          <input type="checkbox" checked={s.rememberPractice!==false} onChange={e=>{
+            const remember=e.target.checked;
+            update(d=>({...d,settings:{...d.settings,rememberPractice:remember},
+              openingMemory: remember ? d.openingMemory : undefined}));
+          }}/>
+          <span>첫 문장 방식과 직전 연습 항목을 대사에서 떠올리기</span>
+        </label>
         {data.openingMemory && <button className="btn" onClick={() => update((d) => ({ ...d, openingMemory: undefined }))}>지난 도입 방식 잊기</button>}
         {sw("fastTyping", "말풍선 빠르게")}
         <div className="outfit-preview">
@@ -186,8 +204,10 @@ export default function Settings({ app }: { app: AppApi }) {
           ))}
         </div>
       </section>
+      <DrivePanel app={app} />
       <section className="plain">
         <h2>내 데이터</h2>
+        {eraseError && <p role="alert">{eraseError}</p>}
         <div className="row">
           <button
             className="btn"
@@ -196,17 +216,27 @@ export default function Settings({ app }: { app: AppApi }) {
               a.href = URL.createObjectURL(new Blob([exportJson(data)], { type: "application/json" }));
               a.download = "rehearsal-lab-backup.json";
               a.click();
+              setTimeout(() => URL.revokeObjectURL(a.href), 30000);
             }}
           >
             내보내기
           </button>
           <button
             className="btn danger"
-            onClick={() => {
-              if (confirm("기록·호감도·설정을 이 기기에서 모두 지울까요? 되돌릴 수 없어요.")) {
+            onClick={async () => {
+              if (!confirm("이 기기의 기록·녹음·대본·설정·대기 작업을 지울까요? Drive 사본은 남고, 기기 삭제는 되돌릴 수 없어요.")) return;
+              forgetVoice();
+              const results = await Promise.all([resetDrive(), clearVideos()].map(task => task.then(() => true, () => false)));
+              let failed = results.includes(false);
+              try {
+                for (const rec of data.sessions) sessionStorage.removeItem("frames:" + rec.id);
+              } catch { failed = true; }
+              try {
                 wipe();
-                location.reload();
-              }
+                if (failed) update(() => load());
+              } catch { failed = true; }
+              if (failed) setEraseError("일부 데이터를 지우지 못했어요. 브라우저 설정에서 이 사이트의 데이터를 삭제해 주세요.");
+              else location.reload();
             }}
           >
             모두 지우기

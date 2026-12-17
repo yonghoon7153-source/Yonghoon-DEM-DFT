@@ -1,3 +1,4 @@
+import { stopVoice } from "../lib/voice.ts";
 import { useEffect, useState } from "react";
 import type { SessionRecord } from "../lib/types.ts";
 import { getClips } from "../lib/videoStore.ts";
@@ -52,8 +53,8 @@ export default function RecordingPlayer({ media }: { media: NonNullable<SessionR
         )}
         {file && src && <>
           {file.type.startsWith("audio/")
-            ? <audio key={src} controls preload="metadata" src={src} onError={() => setError(PLAYBACK_FAILED)} />
-            : <video key={src} controls playsInline preload="metadata" src={src} onError={() => setError(PLAYBACK_FAILED)} />}
+            ? <audio key={src} controls onPlay={stopVoice} preload="metadata" src={src} onError={() => setError(PLAYBACK_FAILED)} />
+            : <video key={src} controls onPlay={stopVoice} playsInline preload="metadata" src={src} onError={() => setError(PLAYBACK_FAILED)} />}
           <a className="link" href={src} target="_blank" rel="noopener noreferrer"
             download={`practice-${media.key}-${index + 1}.${fileExtension(file.type)}`}>
             파일 내려받기 · {(file.size / 1048576).toFixed(1)} MB

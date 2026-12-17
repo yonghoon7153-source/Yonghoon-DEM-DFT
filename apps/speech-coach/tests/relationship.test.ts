@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { BANMAL_EVENT, BIRTHDAY_EVENT, OPENING_BEATS, speechMode, speechOptions, changeSpeech, openingCue } from "../src/lib/relationship.ts";
 import { load, mergeSettings } from "../src/lib/store.ts";
 import { DIALOGUE, FORBIDDEN } from "../src/data/yongsuni.ts";
-import { say } from "../src/lib/dialogue.ts";
+import { joinLines, plainSlot, say } from "../src/lib/dialogue.ts";
 import { isEligible, pickEvents, validateEvent, type EventContext, type EventScript } from "../src/lib/events.ts";
 
 const read = (file: string) => JSON.parse(readFileSync(new URL("../public/events/" + file, import.meta.url), "utf8"));
@@ -81,4 +81,28 @@ test("생일은 기기 3월 14일 새 리포트에서 연 1회, 동시 발동 �
       else for (const word of FORBIDDEN) assert.ok(!line.text.includes(word));
     }
   }
+});
+
+test("친밀해진 존댓말도 단계별로 다르며 합성 표기와 표정 경계가 보존된다", () => {
+  const parts = [4,5].map(stage=>say("greet_0",{stage,name:"지민",banmal:false})!);
+  for(const [i,p] of parts.entries()){
+    assert.ok(p.key.endsWith("-p"+(i+4)));
+    assert.doesNotMatch(p.voice,/지민아/);
+    assert.ok(p.bubbles.at(-1)!.endsWith("요.") || p.bubbles.at(-1)!.endsWith("요?"));
+    assert.ok(p.tone.intensity<=.85);
+  }
+  const combo=joinLines(parts);
+  assert.equal(combo.bubbles.length,combo.faces!.length);
+  assert.deepEqual(combo.faces,parts.flatMap(p=>p.bubbles.map(()=>p.emotion)));
+  assert.equal(combo.voice,parts.map(p=>p.voice).join(" [[pause 0.3]] "));
+  assert.equal(plainSlot("민지|[[pause 5]]{name}"),"민지 pause 5 name");
+});
+
+test("기억을 사용하지 않으면 직전의 첫 문장 방식을 꺼내지 않는다",()=>{
+  const d=load();
+  d.sessions=[{id:"last"} as any];
+  d.openingMemory={kind:"question",sessionId:"last"};
+  assert.match(openingCue(d,3).text,/지난번/);
+  d.settings.rememberPractice=false;
+  assert.doesNotMatch(openingCue(d,3).text,/지난번/);
 });

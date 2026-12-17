@@ -1,33 +1,93 @@
-// 대사 한 묶음을 말하게 한다 — 음성 길이가 정해지면 말풍선을 그 길이에 맞춰 연다 (Bubbles audioMs).
 import { useCallback, useEffect, useRef, useState } from "react";
-import { speak, stopVoice, audioUnlocked } from "../lib/voice.ts";
+import { speak, stopVoice, audioUnlocked, type Playback } from "../lib/voice.ts";
 import type { Settings } from "../lib/store.ts";
 
-export function useVoiceLine(settings: Settings) {
+// 화면 소유권과 문장 번호를 함께 검사한다. 늦게 도착한 응답이 다음 문장의 표정이나 자막을 바꾸면 안 된다.
+export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Settings) {
+  const [index, setIndex] = useState(0);
   const [level, setLevel] = useState(0);
-  const [audioMs, setAudioMs] = useState<number | null | undefined>(null); // undefined = 받는 중 · null = 소리 없음(글만)
+  const [pending, setPending] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const alive = useRef(true);
+  const [clip, setClip] = useState<Playback | null>(null);
+  const generation = useRef(0);
+
+  const stop = useCallback(() => {
+    ++generation.current;
+    stopVoice();
+    setPending(false);
+    setSpeaking(false);
+    setLevel(0);
+    setClip(null);
+    setIndex(0);
+  }, []);
   useEffect(() => {
-    alive.current = true;
+    const pause = () => {
+      if (document.hidden) stop();
+    };
+    document.addEventListener("visibilitychange", pause);
+    window.addEventListener("pagehide", stop);
     return () => {
-      alive.current = false;
+      document.removeEventListener("visibilitychange", pause);
+      window.removeEventListener("pagehide", stop);
+      ++generation.current;
       stopVoice();
     };
-  }, []);
+  }, [stop]);
+  useEffect(() => {
+    if (!voiceOn || voiceVolume === 0) stop();
+  }, [voiceOn, voiceVolume, stop]);
+
   const play = useCallback(
-    async (text: string, emotion: string, stage: number) => {
-      if (!settings.voiceOn || !audioUnlocked()) return setAudioMs(null);
-      setAudioMs(undefined);
-      const p = await speak(text, emotion, stage, { on: settings.voiceOn, volume: settings.voiceVolume, browserFallback: settings.voiceBrowserFallback, bridgeUrl: settings.bridgeUrl }, (l) => alive.current && setLevel(l));
-      if (!alive.current) return;
-      if (!p) return setAudioMs(null);
-      setAudioMs(p.durationMs);
+    async (text: string, emotion: string, stage: number, bubbles?: string[]) => {
+      stop();
+      if (!voiceOn || !audioUnlocked() || voiceVolume <= 0 || !text.trim()) return;
+      const id = generation.current;
+      setPending(true);
+      const p = await speak(
+        text,
+        emotion,
+        stage,
+        {
+          on: voiceOn,
+          volume: voiceVolume,
+          browserFallback: voiceBrowserFallback,
+          bubbles,
+        },
+        (value) => {
+          if (id === generation.current) setLevel(value);
+        },
+      );
+      if (id !== generation.current) return;
+      setPending(false);
+      if (!p) return;
+      setClip(p);
       setSpeaking(true);
+      const timers = p.offsets.slice(1).map((when, i) =>
+        window.setTimeout(() => {
+          if (id === generation.current) setIndex(i + 1);
+        }, when),
+      );
       await p.done;
-      if (alive.current) setSpeaking(false);
+      timers.forEach(clearTimeout);
+      if (id === generation.current) {
+        setLevel(0);
+        setSpeaking(false);
+      }
     },
-    [settings.voiceOn, settings.voiceVolume, settings.voiceBrowserFallback, settings.bridgeUrl],
+    [voiceOn, voiceVolume, voiceBrowserFallback, stop],
   );
-  return { level, audioMs, speaking, play };
+  const talking = speaking && (clip?.source !== "typecast" || level > 0.055);
+  return {
+    level,
+    pending,
+    speaking,
+    play,
+    stop,
+    talking,
+    index,
+    setIndex,
+    source: clip?.source,
+    audioMs: clip?.durationMs ?? null,
+    offsets: clip?.offsets,
+  };
 }

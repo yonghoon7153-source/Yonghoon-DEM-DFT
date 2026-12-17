@@ -1,7 +1,9 @@
 // 기기 안 측정 — 마이크(Web Audio) · 받아쓰기(Web Speech) · 얼굴(MediaPipe). 녹화는 설정에 따라 기기에만 저장.
-// 못 하는 것: 시선을 '눈 맞춤'으로 재지 않는다 — 얼굴이 카메라 쪽을 향한 비율(대리 지표)만 잰다.
+// 시선은 얼굴 방향과 눈 움직임으로 추정한다. 실제 눈 맞춤·감정은 판정하지 않는다.
 //             받아쓰기는 브라우저가 Google/Apple 서버로 보낼 수 있다 (설정에서 끌 수 있음 · docs/02_prd.md `6.1).
 
+import { LocalVision } from "./videoAnalysis.ts";
+import { VisionStats } from "./visual.ts";
 import type { MetricSummary, TimelineEvent } from "./types.ts";
 
 import { acquireMedia, createAudioContext, live, stopTracks } from "./media.ts";
@@ -95,12 +97,9 @@ export class Sensor {
   private stopped = false; // 한 시도에 한 Sensor. 권한 대기 중 취소도 포함한다.
   private segs: Seg[] = [];
   private interim = "";
-  private face: any = null;
-  private faceFrames = 0;
-  private faceSeen = 0;
-  private faceFacing = 0;
-  private smileSum = 0;
-  private lastFace: { present: boolean; facing: boolean } | null = null;
+  private vision: LocalVision | null = null;
+  private visuals = new VisionStats();
+  private lastFace: { present: boolean; gaze: boolean | null } | null = null;
   private volSum = 0;
   private volN = 0;
   private speakingSec = 0;
@@ -275,52 +274,28 @@ export class Sensor {
   }
 
   private async loadFace(id: number) {
-    const vision = await import("@mediapipe/tasks-vision");
-    if (id !== this.epoch) return;
-    const fileset = await vision.FilesetResolver.forVisionTasks(new URL("mediapipe/wasm", document.baseURI).href);
-    if (id !== this.epoch) return;
-    const face = await vision.FaceLandmarker.createFromOptions(fileset, {
-      baseOptions: { modelAssetPath: new URL("models/face_landmarker.task", document.baseURI).href, delegate: "GPU" },
-      runningMode: "VIDEO",
-      numFaces: 1,
-      outputFaceBlendshapes: true,
-      outputFacialTransformationMatrixes: true,
-    });
-    if (id !== this.epoch) return face.close();
-    this.face = face;
+    const vision = new LocalVision(message => { if (id === this.epoch) this.opts.onWarning?.(message); });
+    this.vision = vision;
+    await vision.open();
+    if (id !== this.epoch) return vision.close();
+    let lastVideoTime = -1;
+    let interval = 175;
     const loop = () => {
       if (id !== this.epoch) return;
       this.raf = requestAnimationFrame(loop);
       const v = this.opts.video;
       const t = performance.now();
-      if (!v || v.readyState < 2 || t - this.lastFaceAt < 80) return; // ≈12 fps
+      if (!v || v.readyState < 2 || t - this.lastFaceAt < interval || v.currentTime === lastVideoTime) return;
+      lastVideoTime = v.currentTime;
       this.lastFaceAt = t;
-      try {
-        const r = this.face.detectForVideo(v, t);
-        this.faceFrames++;
-        const present = r.faceLandmarks?.length > 0;
-        let facing = false;
-        if (present) {
-          this.faceSeen++;
-          const m = r.facialTransformationMatrixes?.[0]?.data as number[] | undefined;
-          const bs: Record<string, number> = {};
-          for (const c of r.faceBlendshapes?.[0]?.categories ?? []) bs[c.categoryName] = c.score;
-          if (m) {
-            const yaw = (Math.asin(Math.max(-1, Math.min(1, -m[2]))) * 180) / Math.PI;
-            const pitch = (Math.atan2(m[6], m[10]) * 180) / Math.PI;
-            const lookAway = Math.max(bs.eyeLookOutLeft ?? 0, bs.eyeLookOutRight ?? 0, bs.eyeLookDownLeft ?? 0);
-            facing = Math.abs(yaw) < 15 && Math.abs(pitch) < 15 && lookAway < 0.5;
-          }
-          if (facing) this.faceFacing++;
-          this.smileSum += ((bs.mouthSmileLeft ?? 0) + (bs.mouthSmileRight ?? 0)) / 2;
-        }
-        this.lastFace = { present, facing };
-      } catch {
-        /* 한 프레임 실패는 넘긴다 */
-      }
+      this.lastFace = vision.sample(v, Math.round(t), this.visuals);
+      // 느린 기기는 분석 주기를 늘려 녹음·미리보기와 기본 조작에 시간을 남긴다.
+      interval = Math.min(750, Math.max(175, (performance.now()-t)*4));
     };
     loop();
   }
+
+  visualSummary() { return this.visuals.finish("live"); }
 
   private startStt() {
     const C = recognitionAPI();
@@ -400,8 +375,9 @@ export class Sensor {
     stopTracks(this.stream);
     this.stream = null;
     this.closeAudio();
-    try { this.face?.close(); } catch { /* 이미 닫힌 모델 */ }
-    this.face = this.lastFace = null;
+    this.vision?.close();
+    this.vision = this.lastFace = null;
+    this.visuals.resetMovement();
     this.silenceStart = null;
     this.micOk = this.camOk = false;
   }
@@ -460,7 +436,7 @@ export class Sensor {
       level,
       pace20s,
       fillersLastMin,
-      facing: this.lastFace ? this.lastFace.facing : null,
+      facing: this.lastFace?.gaze ?? null,
       facePresent: this.lastFace ? this.lastFace.present : null,
       silenceSec: this.silenceStart === null ? 0 : t - this.silenceStart,
       interim: this.interim,
@@ -506,6 +482,7 @@ export class Sensor {
     this.stopped = true;
     this.disconnect();
     const dur = this.elapsed;
+    const visual = this.visualSummary();
     const talkSegs = this.segs.filter((s) => !(excludeFrom ?? []).some((r) => s.t >= r.from && s.t <= r.to));
     const text = talkSegs.map((s) => s.text).join(" ");
     const speakMin = Math.max(this.speakingSec, 1) / 60;
@@ -525,16 +502,17 @@ export class Sensor {
       sttAvailable: stt,
       micAvailable: this.hadAudio,
       volumeAvailable: this.analyserWorked,
-      camAvailable: this.faceFrames > 0,
+      camAvailable: visual.samples > 0,
       syllablesPerMin: stt && this.analyserWorked ? Math.round(countSyllables(text) / speakMin) : null,
       fillersPerMin: stt && this.analyserWorked ? +(fillers / speakMin).toFixed(1) : null,
       fillerCounts,
       longPausesPer3Min: this.micElapsed > 20 ? +((this.longPauses / this.micElapsed) * 180).toFixed(1) : null,
       meanVolumeDb: this.volN ? +(this.volSum / this.volN).toFixed(1) : null,
       pitchStdSemitones: semis.length >= 20 ? +std.toFixed(2) : null,
-      cameraFacingPct: this.faceSeen ? Math.round((this.faceFacing / this.faceSeen) * 100) : null,
-      facePresentPct: this.faceFrames ? Math.round((this.faceSeen / this.faceFrames) * 100) : null,
-      smileMean: this.faceSeen ? +(this.smileSum / this.faceSeen).toFixed(2) : null,
+      // N-GAZE는 눈을 관찰한 표본만 채점한다. 얼굴 각도만 있으면 별도 관찰치로 보여 준다.
+      cameraFacingPct: visual.gaze,
+      facePresentPct: visual.facePresence,
+      smileMean: visual.smile,
       keywordHitPct: stt && kws.length ? Math.round((hits.length / kws.length) * 100) : null,
       hookInFirstMinute: stt ? (HOOK_WORDS.some((w) => first.includes(w)) ? 1 : 0) : null,
       missedKeywords: stt ? kws.filter((k) => !hits.includes(k)) : [],

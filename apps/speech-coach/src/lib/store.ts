@@ -14,7 +14,7 @@ export interface Settings {
   sendFrames: boolean; // 심층 리뷰에 대표 프레임 보내기 (기본 꺼짐)
   engine: "codex" | "claude" | "mock" | "off";
   bridgeUrl: string; // 기본 = 같은 출처 /api (Vite 프록시)
-  aiInterject: boolean; // 라이브 중 AI 끼어들기 (토큰)
+  rememberPractice?: boolean; // 첫 문장 방식과 직전 지표를 대사에서 회상
   banmal: boolean; // 제안 허용 여부. 실제 동의는 flags.banmal_ok
   allowVocative?: boolean;
   clearedContext?: Partial<Record<"researchTopic" | "talkDate", boolean>>;
@@ -28,9 +28,9 @@ export interface Settings {
   remindOn: boolean; // 용순이 리마인더 (하루 1회 이하)
   remindHour: number; // 이 시각 이후 (0–23)
   saveVideo: boolean; // 연습 영상을 기기에 저장 (기본 켬 · 기기 밖으로는 '보내기' 를 눌러야)
-  voiceOn: boolean; // 용순이 목소리 (Typecast 기본 '하은' · 다리 서버)
+  voiceOn: boolean; // 용순이 목소리 (Typecast 하은 · 같은 출처)
   voiceVolume: number; // 0–1
-  voiceBrowserFallback: boolean; // 다리 서버가 안 되면 브라우저 기본 음성
+  voiceBrowserFallback: boolean; // 서버 음성 실패 시 브라우저 기본 음성
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sendFrames: false,
   engine: "off",
   bridgeUrl: "",
-  aiInterject: false,
+  rememberPractice: true,
   banmal: true,
   reduceMotion: "system",
   fastTyping: false,
@@ -60,6 +60,8 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export interface AppData {
+  visualReports?: { id: string; date: string; visual: import("./types.ts").VisualSummary }[];
+  draft?: string; // 발표 대본은 기기에 보관하고 명시적으로 저장할 때만 Drive로 보낸다.
   openingMemory?: { kind: import("./relationship.ts").Opening; sessionId: string };
   settings: Settings;
   sessions: SessionRecord[];
@@ -111,16 +113,18 @@ export function load(): AppData {
   }
 }
 
-export function save(d: AppData): void {
+export function save(d: AppData): boolean {
   try {
     localStorage.setItem(KEY, JSON.stringify(d));
+    return true;
   } catch {
-    /* 저장 공간 부족 — 화면은 계속 */
+    return false;
   }
 }
 
 export function wipe(): void {
   localStorage.removeItem(KEY);
+  localStorage.removeItem("rehearsal-lab/own-kw");
 }
 
 export function exportJson(d: AppData): string {

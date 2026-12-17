@@ -2,19 +2,20 @@
 // 규칙 = docs/04_relationship_design.md `3–`6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
-import { DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
+import { CLOSE_POLITE, DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
 
 export interface Utterance {
   emotion: Emotion;
   bubbles: string[];
+  faces?: Emotion[]; // 말풍선 경계별 표정
   key: string; // 반복 피하기용
   voice: string; // 음성용 글 (표기 포함 · 맨 바깥에 [[tone preset 세기]]…[[/]])
   tone: Tone;
 }
 
-/** Typecast 가 받는 감정만 (bridge/voice.mjs PRESETS) — 목소리가 지원 안 하면 다리 서버가 NEAREST 로 가까운 것을 쓴다 */
+/** Typecast 가 받는 감정만 (server/speech.mjs PRESETS) — 목소리가 지원 안 하면 서버가 NEAREST 로 가까운 것을 쓴다 */
 export type Preset = "normal" | "happy" | "sad" | "angry" | "whisper" | "toneup" | "tonedown";
 export interface Tone { preset: Preset; intensity: number }
 export const INTENSITY = { min: 0.5, max: 1.5 };
@@ -130,11 +131,25 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
 /** 쉼 기준 (12-16 청취 뒤): 문장 사이 0.2 · 말풍선 묶음 사이 0.3 · 문장 안 = 표기 없이 쉼표만 (쉼표가 이미 짧게 쉰다) · 상한 0.3 */
 export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
 
+export function joinLines(parts: Utterance[]): Utterance {
+  const first = parts[0];
+  return {
+    ...first, key: parts.map(p=>p.key).join("+"),
+    bubbles: parts.flatMap(p=>p.bubbles),
+    faces: parts.flatMap(p=>p.faces ?? p.bubbles.map(()=>p.emotion)),
+    voice: parts.map(p=>p.voice).join(` [[pause ${PAUSE.block}]] `),
+  };
+}
+
+// 슬롯에 입력한 기호는 연기 지시·말풍선 경계로 해석하지 않는다.
+export const plainSlot = (s: string) => s.replace(/[\[\]{}|\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
+
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
-  if (lv >= 4 && ctx.banmal !== true) lv = 3;
   if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
-  const recent = new Set(ctx.recent ?? []);
+  const polite = lv >= 4 && ctx.banmal !== true ? lv as 4|5 : null;
+  if (polite) lv=3;
+  const recent = new Set((ctx.recent ?? []).flatMap(k=>k.split("+")));
   const vars: Record<string, string | number> = { ...ctx.vars, name: ctx.name,
     nameV: lv === 5 && ctx.banmal && ctx.allowVocative ? vocative(ctx.name) : "" };
   const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";
@@ -142,10 +157,11 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let set: (typeof DIALOGUE)[1][Situation] | null = null;
   let options: { t: string; v: string | null; key: string }[] = [];
   for (let l = lv; l >= 1 && !options.length; l--) {
-    const cand = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
+    const variant = polite && l===3 ? CLOSE_POLITE[polite][sit] : undefined;
+    const cand = variant ?? DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
     if (!cand) continue;
     options = cand.lines
-      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
+      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}${variant ? "-p"+polite : ""}` }))
       .filter((o) => (o.t.match(/\{\w+\}/g) ?? []).every((m) => has(m.slice(1, -1)))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
@@ -155,7 +171,7 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   const notLast = options.filter((o) => o.key !== lastKey);
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : "")));
+  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? plainSlot(String(vars[k])) : "")));
   let text = fill(o.t);
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
@@ -164,6 +180,7 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
     ? fill(o.v)
     : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
   const tone = toneFor(sit, ctx.stage, o.key);
+  if (set.emotion === "shy" || set.emotion === "affectionate") tone.intensity=Math.min(tone.intensity,.85);
   return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice: `[[tone ${tone.preset} ${tone.intensity}]]${body}[[/]]`, tone };
 }
 

@@ -3,15 +3,13 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
-import { clampChoiceAffinity } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
 import { toEmotion } from "../lib/mascotKeys.ts";
-import { typingMs, applyJosa } from "../lib/dialogue.ts";
+import { typingMs, applyJosa, plainSlot } from "../lib/dialogue.ts";
 import { useVoiceLine } from "./useVoiceLine.ts";
 import type { Settings } from "../lib/store.ts";
 
 export interface EventResult {
-  choiceAffinity: number;
   flags: string[];
   skipped: boolean;
 }
@@ -35,7 +33,6 @@ export default function EventPlayer({
 }) {
   const [i, setI] = useState(0);
   const [typing, setTyping] = useState(false);
-  const [aff, setAff] = useState(0);
   const [flags, setFlags] = useState<string[]>([]);
   const [sceneOk, setSceneOk] = useState<Record<string, boolean>>({});
   const labels = useMemo(() => {
@@ -74,9 +71,12 @@ export default function EventPlayer({
     }
   }, [ev.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, name));
+  const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, () => plainSlot(name)));
   const v = useVoiceLine(settings);
+  // 재생이 시작된 문장을 타이핑 표시가 가리지 않게 한다.
+  const showingTyping = typing && !v.speaking && v.audioMs === null;
   useEffect(() => {
+    v.stop();
     if (!line || line.type === "choice") return setTyping(false);
     const say = line;
     if (say.speaker === "yongsuni") void v.play(fill(say.voice ?? say.text), toEmotion(say.emotion), stage);
@@ -87,11 +87,17 @@ export default function EventPlayer({
     return () => clearTimeout(t);
   }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const finish = (skipped: boolean) => onClose({ choiceAffinity: replay ? 0 : aff, flags: replay ? [] : flags, skipped });
-  const go = (target?: string) => {
-    if (target === "end") return finish(false);
+  useEffect(() => { if (v.speaking) setTyping(false); }, [v.speaking]);
+
+  const finish = (skipped: boolean, chosen = flags) => {
+    v.stop();
+    onClose({ flags: replay || skipped ? [] : chosen, skipped });
+  };
+  const go = (target?: string, chosen = flags) => {
+    v.stop();
+    if (target === "end") return finish(false, chosen);
     const n = target ? labels.get(target) ?? i + 1 : i + 1;
-    if (n >= ev.lines.length) finish(false);
+    if (n >= ev.lines.length) finish(false, chosen);
     else setI(n);
   };
 
@@ -107,7 +113,7 @@ export default function EventPlayer({
       {!hasScene && (
         <div className="event-cutout">
           <Mascot outfit={settings.mascotOutfit} emotion={toEmotion(lastSay?.emotion)} size={220}
-            talking={v.speaking || (typing && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
+            talking={v.talking || (typing && !v.pending && !v.audioMs && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
         </div>
       )}
       {ev.stage?.fx && ev.stage.fx !== "none" && !reduced && <div className={`fx fx-${ev.stage.fx}`} aria-hidden="true" />}
@@ -122,9 +128,9 @@ export default function EventPlayer({
               key={k}
               className="btn"
               onClick={() => {
-                setAff((a) => a + clampChoiceAffinity(o.affinity));
-                if (o.setFlag) setFlags((f) => [...f, o.setFlag!]);
-                go(o.goto);
+                const chosen = o.setFlag ? [...flags,o.setFlag] : flags;
+                setFlags(chosen);
+                go(o.goto,chosen);
               }}
             >
               {fill(o.label)}
@@ -133,16 +139,16 @@ export default function EventPlayer({
         </div>
       ) : line ? (
         <button type="button" className="event-box event-next" aria-live="polite"
-          onClick={() => typing ? setTyping(false) : go(line.goto)}>
+          onClick={() => { if (showingTyping) setTyping(false); else go(line.goto); }}>
           {line.speaker === "yongsuni" && <span className="event-speaker">용순이</span>}
-          {typing ? (
+          {showingTyping ? (
             <span className="bubble typing" aria-label="입력 중">
               <span /><span /><span />
             </span>
           ) : (
             <span className={line.speaker === "narration" ? "event-narr" : "event-text"}>{fill(line.text)}</span>
           )}
-          <span className="event-hint">{typing ? "문장 보기" : "다음"}</span>
+          <span className="event-hint">{showingTyping ? "문장 보기" : "다음"}</span>
         </button>
       ) : null}
     </dialog>

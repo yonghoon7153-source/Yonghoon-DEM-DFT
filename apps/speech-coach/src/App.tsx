@@ -58,13 +58,14 @@ export default function App() {
   const [playing, setPlaying] = useState<{ ev: EventScript; replay: boolean } | null>(null);
   const reduced = useReducedMotion(data.settings.reduceMotion);
 
-  useEffect(() => save(data), [data]);
+  const [saveFailed, setSaveFailed] = useState(false);
+  useEffect(() => { setSaveFailed(!save(data)); }, [data]);
   useEffect(() => {
     // 모바일 자동재생 정책 — 첫 터치에서 오디오를 연다
     const f = () => unlockAudio();
     const gesture = "PointerEvent" in window ? "pointerdown" : "touchend";
-    window.addEventListener(gesture, f, { once: true });
-    window.addEventListener("click", f, { once: true });
+    window.addEventListener(gesture, f);
+    window.addEventListener("click", f);
     return () => {
       window.removeEventListener(gesture, f);
       window.removeEventListener("click", f);
@@ -163,7 +164,8 @@ export default function App() {
         const mode = !r.skipped && r.flags.includes("banmal_ok") ? "casual" : "polite";
         return { ...changeSpeech(d, mode), seenEvents: { ...d.seenEvents, [p.ev.id]: today } };
       }
-      const gain = Math.max(0, (p.ev.rewards?.affinity ?? 0) + r.choiceAffinity);
+      // 응답·거절·건너뛰기의 점수와 해금은 동일하다.
+      const gain = Math.max(0, p.ev.rewards?.affinity ?? 0);
       const unlock = (p.ev.rewards?.unlock ?? []).filter((u) => !d.habit.unlocked.includes(u));
       return {
         ...d,
@@ -190,6 +192,7 @@ export default function App() {
   return (
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
       <main className={`screen screen-${route.name}`}>
+        {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
         {route.name === "live" && <Live app={api} missionId={route.missionId} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}

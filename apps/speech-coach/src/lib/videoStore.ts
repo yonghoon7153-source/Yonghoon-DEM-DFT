@@ -10,7 +10,9 @@ export interface VideoMeta {
   at: string;
   mime: string;
 }
-type Row = { meta: VideoMeta; blob: Blob; more?: Blob[] };
+type StoredClip = Blob | { bytes: ArrayBuffer; mime: string };
+type Row = { meta: VideoMeta; blob: StoredClip; more?: StoredClip[] };
+const clip = (value: StoredClip) => value instanceof Blob ? value : new Blob([value.bytes], { type: value.mime });
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -53,13 +55,18 @@ export function getClips(key: string): Promise<Blob[]> {
     const request = store.get(key);
     request.onsuccess = () => {
       const row = request.result as Row | undefined;
-      done(row ? [row.blob, ...(row.more ?? [])] : []);
+      done(row ? [row.blob, ...(row.more ?? [])].map(clip) : []);
     };
   });
 }
 export async function getVideo(key: string): Promise<Blob | null> {
   return (await getClips(key))[0] ?? null;
 }
+export function clearVideos(): Promise<void> {
+  if (typeof indexedDB === "undefined") return Promise.resolve();
+  return tx("readwrite", (store, done) => { store.clear(); done(); });
+}
+
 export function deleteVideo(key: string): Promise<void> {
   return tx("readwrite", (store, done) => {
     store.delete(key);
@@ -71,15 +78,26 @@ export async function saveVideo(key: string, blob: Blob, more: Blob[] = []): Pro
   const bytes = more.reduce((total, file) => total + file.size, blob.size);
   if (bytes > VIDEO_CAP_BYTES) return { saved: false, evicted: [] };
   const meta: VideoMeta = { key, bytes, at: new Date().toISOString(), mime: blob.type };
-  return tx("readwrite", (store, done) => {
+  const write = (row: Row) => tx<{ saved: boolean; evicted: string[] }>("readwrite", (store, done) => {
     inspect(store, (list) => {
       const evicted = videosToEvict(list.filter((entry) => entry.key !== key), bytes);
       try {
         // 데이터 복제 실패 시 기존 파일이 지워지지 않도록 put부터 예약한다.
-        store.put({ meta, blob, more }, key);
+        store.put(row, key);
         for (const id of evicted) store.delete(id);
         done({ saved: true, evicted });
       } catch { store.transaction.abort(); }
     });
   });
+  try {
+    return await write({ meta, blob, more });
+  } catch (error) {
+    // 일부 WebKit 비공개 세션은 Blob 복제에 실패한다. 짧은 파일만 메모리 상한 안에서 재시도한다.
+    if (bytes > 32 * 1024 * 1024 || !(error instanceof DOMException)
+      || !["UnknownError","DataCloneError","AbortError"].includes(error.name)) throw error;
+    const buffers = await Promise.all([blob, ...more].map(async file => ({
+      bytes: await file.arrayBuffer(), mime: file.type,
+    })));
+    return write({ meta, blob: buffers[0], more: buffers.slice(1) });
+  }
 }

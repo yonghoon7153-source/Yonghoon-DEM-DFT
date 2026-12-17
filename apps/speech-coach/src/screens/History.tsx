@@ -1,3 +1,4 @@
+import { VideoLibrary } from "../components/VisualReport.tsx";
 import { BANMAL_EVENT } from "../lib/relationship.ts";
 import { useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
@@ -6,6 +7,7 @@ import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
 import { hasBridge } from "../lib/deployment.ts";
 import RecordingPlayer from "../components/RecordingPlayer.tsx";
+import { cancelSources } from "../lib/drive.ts";
 import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
@@ -31,6 +33,7 @@ export default function History({ app }: { app: AppApi }) {
       <header className="top">
         <h1>기록</h1>
       </header>
+      <VideoLibrary app={app} />
       <section className="card">
         <div className="row between">
           <button className="btn ghost" aria-label="이전 달" onClick={() => shift(-1)}>
@@ -112,6 +115,7 @@ export default function History({ app }: { app: AppApi }) {
                     onClick={async () => {
                       if (!r.video) return;
                       try {
+                        await cancelSources([r.video.key]);
                         await deleteVideo(r.video.key);
                         update((d) => ({
                           ...d,
@@ -141,8 +145,16 @@ export default function History({ app }: { app: AppApi }) {
               <button
                 className="btn ghost small"
                 aria-label={`${r.date} 기록 지우기`}
-                onClick={() => update((d) => ({ ...d, sessions: d.sessions.filter((x) => x.id !== r.id),
-                  openingMemory: d.openingMemory?.sessionId === r.id ? undefined : d.openingMemory }))}
+                onClick={async () => {
+                  if (!confirm("기기에서 이 기록과 녹화·녹음, 대기 중인 전송을 지울까요? Drive 파일은 유지돼요.")) return;
+                  try {
+                    await cancelSources([r.id], true);
+                    if (typeof indexedDB !== "undefined") await deleteVideo(r.video?.key || r.id);
+                    try { sessionStorage.removeItem("frames:" + r.id); } catch { /* 세션 저장소가 막힌 경우 */ }
+                    update(d => ({ ...d, sessions: d.sessions.filter(x=>x.id!==r.id),
+                      openingMemory: d.openingMemory?.sessionId===r.id ? undefined : d.openingMemory }));
+                  } catch { setSendMsg("기기 저장소를 확인한 뒤 다시 시도해 주세요."); }
+                }}
               >
                 지우기
               </button>

@@ -45,7 +45,7 @@ export function openingCue(d: AppData, level: number, choice?: Opening): { text:
   const casual = level >= 4 && speechOptions(d).banmal;
   if (choice === "question") return { emotion: "listening", text: casual ? "좋아. 질문 뒤에 한 박자 쉬어 보자." : "좋아요. 질문 뒤에 한 박자 쉬어 볼까요?" };
   if (choice === "conclusion") return { emotion: "nod", text: casual ? "좋아. 결론이 먼저 들리는지 볼게." : "좋아요. 결론이 먼저 들리는지 볼게요." };
-  const memory = d.openingMemory;
+  const memory = d.settings.rememberPractice === false ? undefined : d.openingMemory;
   if (level >= 2 && memory && memory.sessionId === d.sessions[d.sessions.length - 1]?.id &&
       (memory.kind === "question" || memory.kind === "conclusion")) {
     const how = memory.kind === "question" ? "질문으로" : "결론부터";

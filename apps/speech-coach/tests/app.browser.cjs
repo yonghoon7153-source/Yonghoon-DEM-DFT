@@ -98,7 +98,7 @@ async function open(mode, seed = {}) {
     }}});
     const fetch = window.fetch.bind(window);
     window.fetch = async (input, init) => {
-      if (String(input).endsWith("/api/voice")) {
+      if (String(input).endsWith("/api/tts")) {
         m.voice++;
         await new Promise(r => window.voiceReady = r);
         return new Response("", { status: 503 });

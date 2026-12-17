@@ -1,4 +1,4 @@
-// 설계 경계만 제공한다. 이 모듈에는 OAuth·HTTP·저장소 접근·자동 실행이 없다.
+// 전송·보존 정책. Google 어댑터와 영속 큐는 이 계약만 공유한다.
 import type { VideoMeta } from "./videoStore.ts";
 
 export const DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file";
@@ -48,7 +48,7 @@ export interface DriveVideoPort {
   probe(jobId: string, total: number, signal: AbortSignal): Promise<ProbeResult>;
   put(jobId: string, start: number, total: number, chunk: Blob, signal: AbortSignal): Promise<ProbeResult>;
   forgetSession(jobId: string): Promise<void>; // 로컬 세션 정보만 폐기
-  trash(fileId: string, signal: AbortSignal): Promise<void>; // 별도 삭제 확인 후
+  trash(fileId: string, signal: AbortSignal, expectedUploadId: string): Promise<void>; // 별도 삭제 확인 후
 }
 
 export type VideoDestination = { kind: "local" } | { kind: "drive"; port: DriveVideoPort };

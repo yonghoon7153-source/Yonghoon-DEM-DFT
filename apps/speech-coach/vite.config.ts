@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
   build: { target: ["es2019", "safari12", "ios12", "chrome70"] },
   plugins: [react(), ...(mode === "https" ? [basicSsl()] : [])],
   server: {
-    proxy: { "/api": { target: process.env.BRIDGE_URL ?? "http://127.0.0.1:8787", changeOrigin: true } },
+    proxy: { "/api": { target: process.env.BRIDGE_URL ?? "http://127.0.0.1:8787", changeOrigin: false } },
   },
   optimizeDeps: { exclude: ["@mediapipe/tasks-vision"] },
 }));

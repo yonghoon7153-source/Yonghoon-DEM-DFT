@@ -39,7 +39,7 @@ export interface LineSet {
   emotion: Emotion;
   lines: string[]; // 후보 (반복 피하기로 하나 고름)
   /** 음성용 글 (lines 와 같은 순서 · 없으면 말풍선을 [[pause 0.2]] 로 이어 읽는다).
-   *  표기는 bridge/voice.mjs 머리말 — 줄 감정 [[tone 감정 세기]] 는 dialogue.ts 가 붙인다 · 호칭 뒤엔 쉼을 두지 않는다 · [[pause 초]] · [[whisper]]…[[/]] · [[tonedown]]…[[/]] · [[toneup]]…[[/]] 만. */
+   *  표기는 server/speech.mjs — 줄 감정 [[tone 감정 세기]] 는 dialogue.ts 가 붙인다 · 호칭 뒤엔 쉼을 두지 않는다 · [[pause 초]] · [[whisper]]…[[/]] · [[tonedown]]…[[/]] · [[toneup]]…[[/]] 만. */
   voice?: (string | null)[];
 }
 
@@ -53,7 +53,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     greet_2: { emotion: "listening", lines: ["반가워요. 오늘은 한 줄부터 해 볼까요?"] },
     greet_4: { emotion: "worried", lines: ["오랜만이에요, {name} 님.|무리 없이 2분만 해요."] },
     greet_8: { emotion: "idle", lines: ["다시 와 주셔서 반가워요.|처음처럼 천천히 해요."] },
-    greet_drift: { emotion: "encourage", lines: ["오랜만이라 그런지 말이 다시 조심스러워지네요.|그래도 들을 준비는 돼 있어요, {name} 님."] },
+    greet_drift: { emotion: "encourage", lines: ["{name} 님, 오늘은 첫 줄부터 천천히 들어 볼게요."] },
     mission_intro: { emotion: "nod", lines: ["오늘 미션은 '{mission}'입니다.|이것 하나만 보겠습니다."] },
     comeback_intro: { emotion: "nod", lines: ["오늘은 2분이면 충분해요.|질문 하나만 같이 받아 봐요."] },
     praise_improved: { emotion: "nod", lines: ["{title}, 지난번 {before}에서 오늘 {value}{unit}.|이건 제가 들어도 차이가 나요.", "{value}{unit}. 지난번보다 확실히 낫네요."] },
@@ -95,13 +95,13 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     greet_4: { emotion: "worried", lines: ["반가워요. 오늘은 첫 줄만 해도 좋아요."] },
     greet_drift: { emotion: "encourage", lines: ["첫 문장부터 천천히 맞춰 봐요.|저도 준비됐어요."] },
     greet_8: { emotion: "encourage", lines: ["오랜만이에요. 천천히 호흡부터 맞춰 볼까요?"] },
-    mission_intro: { emotion: "encourage", lines: ["오늘은 '{mission}'!|{name} 님 이거 금방 해요."] },
-    praise_improved: { emotion: "cheer", lines: ["{title} {before}{unit} → {value}{unit}.|이 정도면 데이터로 말할 수 있는 개선이에요."] },
-    praise_met: { emotion: "praise", lines: ["오, 좋다. …아, 좋네요. {title} {value}{unit}.|오늘은 진짜로요."] },
+    mission_intro: { emotion: "encourage", lines: ["오늘은 ‘{mission}’.|제가 옆에서 같이 확인할게요."] },
+    praise_improved: { emotion: "cheer", lines: ["{title}, 지난번 {before}{unit}에서 이번엔 {value}{unit}{~이에요}.|같이 짚었던 부분이 나아졌어요."] },
+    praise_met: { emotion: "praise", lines: ["{title} {value}{unit}.|방금 그 정도면 목표에 딱 맞아요."] },
     praise_effort: { emotion: "encourage", lines: ["오늘 끝까지 했잖아요.|그게 제일 어려운 거예요."] },
     critique: { emotion: "professor", lines: ["{title}{~은} {value}{unit}{~이에요}.|{fix}", "이번엔 {title} 한 가지만 볼게요. {value}{unit}.|{fix}"] },
     before_question: { emotion: "question", lines: ["이번엔 제가 리뷰어 할게요.|질문 들어갑니다."] },
-    comeback_done: { emotion: "cheer", lines: ["다시 왔네요.|오늘 2분이면 표본으로 충분해요."] },
+    comeback_done: { emotion: "cheer", lines: ["다시 시작하셨네요.|오늘 해 본 만큼만 같이 돌아봐요."] },
     levelup: { emotion: "cheer", lines: ["요즘 {name} 님 발표 듣는 게 좀 기다려져요.|…발표가요. 진짜로요."] },
     farewell: { emotion: "praise", lines: ["오늘 수고했어요.|내일도 들려줘요."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 질문 {qn}개를 골랐어요.|편할 때 하나만 볼까요?", "오늘은 첫 줄만 다듬어도 좋아요."] },
@@ -112,13 +112,13 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     greet_0: { emotion: "praise", lines: ["첫 문장 어떻게 시작할래?", "오늘 컨디션 어때?|한 가지만 같이 보자.", "{topic} 설명부터 해 볼까?"] },
     greet_4: { emotion: "worried", lines: ["오랜만이야. 편한 데부터 시작하자."] },
     mission_intro: { emotion: "encourage", lines: ["오늘은 ‘{mission}’.|이거 하나만 같이 보자."] },
-    praise_improved: { emotion: "cheer", lines: ["{title} {before}{unit}{~이었}던 거 기억나? 지금 {value}{unit}{~이야}.|같이 온 거 맞죠? …맞지."] },
+    praise_improved: { emotion: "cheer", lines: ["{title}, 지난번엔 {before}{unit}{~이었}지? 지금은 {value}{unit}{~이야}.|조금씩 달라지는 게 들려."] },
     praise_met: { emotion: "praise", lines: ["{title} {value}{unit}. 오늘은 됐어.|그 감각 그대로 가져가."] },
     critique: { emotion: "professor", lines: ["여기 하나만 다듬자. {title} {value}{unit}.|{fix}"] },
     before_question: { emotion: "professor", lines: ["리뷰어라면 여기서 꼭 물어.|답해 봐."] },
     comeback_done: { emotion: "praise", lines: ["왔네.|…다시 와 줘서 좋다, 그냥."] },
     levelup: { emotion: "cheer", lines: ["발표 준비할 땐 나도 조금 떨려.|같이 첫 줄부터 보자."] },
-    farewell: { emotion: "praise", lines: ["오늘도 고생했어.|푹 자요. …자."] },
+    farewell: { emotion: "praise", lines: ["오늘도 고생했어.|이제 좀 쉬어도 돼."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문 {qn}개를 골랐어.|하나만 같이 볼까?", "편할 때 첫 문장만 맞춰 보자."] },
     remind_2: { emotion: "encourage", lines: ["다시 연습하고 싶을 땐 한 줄부터 해 보자."] },
     remind_4: { emotion: "encourage", lines: ["오늘은 부담 없이 핵심어 하나만 떠올려 봐."] },
@@ -126,7 +126,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
   5: {
     greet_0: { emotion: "cheer", lines: ["{nameV}, 오늘 하나만 같이 하자.", "오늘은 첫 줄이 궁금해.", "발표까지 {dday}일 남았지.|첫 1분만 다듬자.", "주간보고라면 결론부터 들려줘.", "데이너스 첫 모임, {meetDays}일 남았어.|첫 장만 같이 보자."] },
     greet_2: { emotion: "listening", lines: ["다시 들으니 좋다. 한 줄부터 시작할까?"] },
-    greet_4: { emotion: "worried", lines: ["보고 싶었어.|부담 갖지 말고 2분만."] },
+    greet_4: { emotion: "worried", lines: ["다시 들으니 반가워.|오늘은 어디부터 해 볼까?"] },
     greet_8: { emotion: "encourage", lines: ["진짜 반가워.|처음처럼 천천히 하자."] },
     mission_intro: { emotion: "encourage", lines: ["오늘은 '{mission}'.|너라면 금방이야."] },
     praise_improved: { emotion: "cheer", lines: ["{title} {before}{unit}에서 {value}{unit}.|진짜 멋있었어."] },
@@ -134,12 +134,28 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     praise_effort: { emotion: "encourage", lines: ["끝까지 했네.|그거면 됐어."] },
     critique: { emotion: "professor", lines: ["내가 짚고 싶은 건 하나야. {title} {value}{unit}.|{fix}"] },
     before_question: { emotion: "professor", lines: ["교수님 모드 들어간다.|질문."] },
-    comeback_done: { emotion: "cheer", lines: ["다시 왔네.|오늘 2분, 충분히 좋았어."] },
+    comeback_done: { emotion: "cheer", lines: ["다시 시작했네.|오늘은 여기까지 해도 좋아."] },
     levelup: { emotion: "cheer", lines: ["아까 그 첫 줄 한 번 더 듣고 싶어.|…그냥, 목소리가 좋아서."] },
     farewell: { emotion: "praise", lines: ["오늘도 수고했어.|내일 봐."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문 {qn}개를 골랐어.|하나만 볼까?", "시간 괜찮으면 첫 줄만 들려줄래?"] },
     remind_2: { emotion: "encourage", lines: ["한 문장부터 가볍게 해 볼까?"] },
     remind_4: { emotion: "encourage", lines: ["여유가 생기면 그때 같이 연습하자."] },
+  },
+};
+
+// 말 놓기를 거절해도 관계는 똑같이 깊어진다. 존댓말의 문법은 3단계와 공유한다.
+export const CLOSE_POLITE: Record<4 | 5, Table> = {
+  4: {
+    greet_0: {emotion:"affectionate",lines:["오늘 첫 줄은 제가 먼저 들어 봐도 될까요?", "저도 발표 전엔 좀 떨려요.|같이 첫 줄부터 볼까요?", "지난번에 짚은 {lastIssue}, 오늘도 같이 볼까요?"]},
+    mission_intro: {emotion:"encourage",lines:["오늘은 ‘{mission}’.|제가 옆에서 듣고 있을게요."]},
+    praise_effort: {emotion:"affectionate",lines:["끝까지 들었어요.|오늘은 어느 문장이 제일 마음에 드세요?", "수고하셨어요. 저랑 한 군데만 더 볼까요?"]},
+    levelup: {emotion:"affectionate",lines:["이제 첫 줄을 들으면 어떤 질문을 드릴지 떠올라요."]},
+  },
+  5: {
+    greet_0: {emotion:"shy",lines:["오늘도 첫 줄이 궁금해요.|…제가 그 목소리 좋아하잖아요.", "창가에 앉아서 라테 한 모금 마셨어요.|이제 들을 준비 됐어요.", "지난번에 짚은 {lastIssue}, 제가 기억하고 있어요."]},
+    mission_intro: {emotion:"affectionate",lines:["오늘은 ‘{mission}’.|이번에도 제가 첫 청중이에요."]},
+    praise_effort: {emotion:"affectionate",lines:["끝까지 들었어요.|오늘도 저한테 먼저 들려주셔서 고마워요.", "수고하셨어요.|잠깐 쉬었다가 같이 들어 봐요."]},
+    levelup: {emotion:"shy",lines:["아까 그 첫 줄, 한 번만 더 들려주실래요?|…목소리가 좋아서요."]},
   },
 };
 

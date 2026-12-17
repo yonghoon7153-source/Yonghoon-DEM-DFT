@@ -44,6 +44,24 @@ export interface MetricSummary {
   missedKeywords: string[];
 }
 
+/** 기기 내 표본의 비율과 관찰치. 보이지 않은 신체 부위에는 수치를 매기지 않는다. */
+export interface VisualSummary {
+  source: "live" | "file";
+  durationSec?: number;
+  samples: number;
+  faceSamples: number;
+  bodySamples: number;
+  eyeSamples: number;
+  wristSamples: number;
+  facePresence: Measured;
+  facing: Measured;
+  gaze: Measured;
+  smile: Measured;
+  shoulderTilt: Measured;
+  torsoLean: Measured;
+  gestures: Measured;
+}
+
 export interface TimelineEvent {
   t: number; // 초
   kind: "nudge" | "question" | "pause" | "filler";
@@ -104,5 +122,6 @@ export interface SessionRecord {
   recordingNotice?: string;
   video?: { key: string; bytes: number; mime: string; parts?: number }; // 기기(IndexedDB)에만 · 다리 서버로 보내면 sentAt
   videoSentAt?: string;
+  visual?: VisualSummary;
   deep?: import("./loop.ts").DeepFeedback; // 다음날 Codex 피드백
 }

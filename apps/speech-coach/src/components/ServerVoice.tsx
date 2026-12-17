@@ -1,0 +1,58 @@
+import { useEffect, useSyncExternalStore } from "react";
+import { checkVoice, observeVoice, unlockAudio, voiceStatus } from "../lib/voice.ts";
+import { useVoiceLine } from "./useVoiceLine.ts";
+import type { Settings } from "../lib/store.ts";
+
+export default function ServerVoice({ settings }: { settings: Settings }) {
+  const status = useSyncExternalStore(observeVoice, voiceStatus);
+  const voice = useVoiceLine(settings);
+  useEffect(() => {
+    // 목록 조회 성공이 앞서 발생한 합성 오류(예: 잔여량 부족)를 덮지 않게 한다.
+    if (voiceStatus().phase === "failed") return;
+    const id = setTimeout(() => void checkVoice(), 0);
+    return () => clearTimeout(id);
+  }, []);
+  const busy = voice.pending || voice.speaking;
+  return (
+    <div className="server-voice">
+      <strong>Typecast 하은</strong>
+      <p role="status" className="small" data-voice={status.phase}>
+        {status.message}
+        {voice.pending
+          ? " · 준비 중"
+          : voice.speaking
+            ? voice.source === "browser"
+              ? " · 기기 음성 재생 중"
+              : " · 하은 재생 중"
+            : ""}
+      </p>
+      <div className="row">
+        <button
+          type="button"
+          className="btn small"
+          disabled={busy || status.phase === "checking"}
+          onClick={() => void checkVoice()}
+        >
+          연결 다시 확인
+        </button>
+        {settings.voiceOn && settings.voiceVolume > 0 && (
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => {
+              if (busy) return voice.stop();
+              unlockAudio();
+              void voice.play("안녕하세요. [[pause 0.25]] 용순이예요. 같이 연습해 볼까요?", "encourage", 1);
+            }}
+          >
+            {busy ? "멈추기" : "하은 목소리 듣기"}
+          </button>
+        )}
+      </div>
+      <p className="muted small">
+        목소리를 켜면 이름·연습 수치 등이 포함될 수 있는 용순이의 대사가 음성 합성을 위해 Typecast로 전송돼요. 발표
+        녹음은 보내지 않아요.
+      </p>
+    </div>
+  );
+}

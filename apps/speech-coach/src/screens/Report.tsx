@@ -1,3 +1,4 @@
+import { LiveVisual } from "../components/VisualReport.tsx";
 import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { speechOptions } from "../lib/relationship.ts";
 import { bridgeBase, hasBridge } from "../lib/deployment.ts";
@@ -7,8 +8,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
+import { unlockAudio } from "../lib/voice.ts";
+import { ReportFiles } from "../components/DrivePanel.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { say, contextVars, PAUSE, type Utterance } from "../lib/dialogue.ts";
+import { joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
@@ -59,9 +62,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
     if (u) parts.push(u);
   }
   if (!parts.length) return null;
-  const emotion = leveled ? parts[parts.length - 1].emotion : parts[0].emotion;
-  const bubbles = parts.flatMap((p) => p.bubbles).slice(0, 5);
-  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(` [[pause ${PAUSE.block}]] `), tone: parts[0].tone }; // 음성은 조각마다 제 감정 ([[tone]] 이 안에 있다)
+  return joinLines(parts);
 }
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
@@ -77,7 +78,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -85,10 +86,12 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const v = useVoiceLine(s);
   const shownFor = useRef<string | null>(null);
   useEffect(() => {
-    if (fresh && utt) void v.play(utt.voice, utt.emotion, stage.level); // 연습이 끝난 뒤에만 말한다
+    if (!fresh || !utt) return;
+    void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles);
+    update(d=>d.recentLines[d.recentLines.length-1]===utt.key ? d : {...d,recentLines:[...d.recentLines,utt.key].slice(-5)});
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fresh || !rec || v.speaking || shownFor.current === id || !events.length) return;
+    if (!fresh || !rec || v.pending || v.speaking || shownFor.current === id || !events.length) return;
     const { show } = pickEvents(events, eventContext("report", { newStageReached: leveled ? stage.level : null }));
     if (!show) return;
     const timer = window.setTimeout(() => {
@@ -96,7 +99,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       playEvent(show, false, id);
     }, 1200);
     return () => clearTimeout(timer);
-  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent, v.speaking]);
+  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent, v.speaking, v.pending]);
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
   const persona = personaById(rec.personaId);
@@ -139,9 +142,13 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </header>
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot outfit={s.mascotOutfit} emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
+          <Mascot outfit={s.mascotOutfit} emotion={utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"} talking={v.talking || (!v.pending && v.audioMs === null && talking)} level={v.level} size={140} reduced={reduced} />
           <div className="stage-talk">
-            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={fresh ? v.audioMs : null} />}
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} pending={v.pending} offsets={v.offsets} onIndex={v.setIndex} />}
+            {utt && s.voiceOn && <button type="button" className="btn small" onClick={() => {
+              if (v.pending || v.speaking) v.stop();
+              else { unlockAudio(); void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles); }
+            }}>{v.pending || v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
           </div>
         </div>
         <ul className="rings" aria-label="영역별 점수">
@@ -156,12 +163,13 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       {fresh && (rec.affinityGained ?? 0) > 0 && (
         <p className="gain">
           사이 +{rec.affinityGained}
-          {leveled && ` · '${stage.name}'이 되었어요`}
+          {leveled && ` · ‘${stage.name}’ 단계에 왔어요`}
         </p>
       )}
 
       <section className="card">
         <h2>무엇을 쟀나</h2>
+        <ReportFiles rec={rec} />
         {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
         {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
         <p className="muted small">
@@ -176,8 +184,9 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
             </div>
             <table>
               <tbody>
-                {a.items.map((it) => {
-                  const c = critiqueById(it.id)!;
+                {(a.items ?? []).map((it) => {
+                  const c = critiqueById(it.id);
+                  if (!c) return <tr key={it.id}><th scope="row">이전 측정 항목</th><td>{fmt(it.value)}</td><td>{it.score ?? "—"}</td></tr>;
                   return (
                     <tr key={it.id}>
                       <th scope="row">
@@ -218,6 +227,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         </section>
       )}
 
+      <LiveVisual app={app} rec={rec} key={rec.id} />
       {rec.qa.length > 0 && (
         <section className="plain">
           <h2>질문과 답</h2>
