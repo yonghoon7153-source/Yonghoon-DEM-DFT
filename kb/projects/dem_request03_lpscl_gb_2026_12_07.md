@@ -779,6 +779,7 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - **GN 회신 (Codex · 12-17)** `kb/reviews/codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` · 증거 37 파일 · 처분표 `kb/reviews/claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 은 현장 보존까지만 GO) · (ii) 자동 판독 **GO** (c-scan 추가 판정 보류) · (iii) 010r1 · 110 순차 제출 **GO** (111 이탈 + 보존 확인 + 대기열 빔 · 한 잡씩 · 110 `OK110=1`) · (iv) θ V1 **NO-GO** (`--check` 진단만 · §5 조건부) ·
   P1 셋 재현: 주소 누출 (`peer=2001:db8::7.conf` · 서식 · θ `peer:…`) · θ 제한 GPU 분기 (`seq` 실패 0 표본 · 메모리 한 번만) · c-scan 다축 경계 (`_dot` 의 `sum`) · P2 여섯 · P3 하나 · ⏭ 다음 고친 묶음 = GP (사용자 결정).
+- 사용자 12-17 *'GP 만들고 재확인'* — 고친 묶음 GP (GP-A 2 단계: 회수 v2 주소 · `_dot` fsum · `--no-follow-tags` · 임시 ref / GP-B θ: §4 주소 · 제한 GPU 문 · 정수 꼴 · node.txt · done.txt · §5 원장 blob + 독립 핀 · 트리 모드) 에이전트 → 합침 · θ 핀 다시 · 전수 변이 → Codex 재확인 (GP).
 - 사용자 12-17 *'다 권고대로'* — GN 요청서 §3 의 여섯: ① 2 단계 주소 꼴은 조회 없이 꼴만 · QE 머리 줄 판 번호 말고는 멈춤 (실제로 걸리면 그 칸만 더함) ② PP 줄이 논리 경로면 ② 에서 멈춤 (그대로) ③ 노드 이름 (`node.txt`) 가리기는 다음 회수 묶음에서 ·
   ④ `_dot` 등 다른 합의 fsum 은 판 차이가 실제로 보일 때만 ⑤ θ 회수는 IPv6 꼴 (`c10::…` 포함) 이면 멈춤 (그대로) ⑥ 제한 갈래가 30 % 아래 · 8,000 MiB 안의 다른 잡을 못 보는 것은 12-17 결정의 한계로 받아들임.
 - **GN 요청서** `kb/reviews/codex_GN_prompt_dem03_gm_fix_bundle_2026_12_17.md` (Codex 한 곳 · 코드 고정 `95a8042ff` · 보낼 때 grs 전수 변이 5 조각 중 2 조각 끝 — 바뀐 함수 초록 0) → 사용자가 Codex 에 보냄.
