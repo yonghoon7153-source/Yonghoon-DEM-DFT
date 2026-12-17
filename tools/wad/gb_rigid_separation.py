@@ -109,8 +109,9 @@ D-2026-12-09-dem-req03-gb-theta-uma-amend1 · 강체 경로 · 출력은 그대�
     가리기 전 원래 폴더 (잡 폴더 실제 경로) 는 회수 폴더에서 다시 못 본다 (회수 블록 v2 ② 의 ppid 몫) · UPF 내용 (MD5 줄) 은 안 본다.
     부모에 어느 단계든 .receipt · .postcheck 가 있으면 --legacy_proof (손 증명) 길로 안 받는다 · 다시 돌리기 장부: 공식 발급은 공용 장부 하나 —
     GB_RELAX_LEDGER 는 GB_RELAX_LEDGER_TEST_ONLY=1 (시험 전용) 과 같이만 받는다 (두 장부를 다 지우면 못 막는 것은 그대로) ·
-    rmsd · c 두 점 가지 점검의 평균 · 제곱합은 math.fsum (python 판에 안 묶임) — 다른 내적 (_dot · 3 항) 은 내장 sum 그대로라 판마다 끝자리가 갈릴 수 있다
-    (근거는 한 폴더뿐 — 402147 실물 read --relax JSON 이 3.11 · 3.12 둘 다 12-15 판독 기록과 바이트 같음 · 다른 폴더에서 갈리면 그 칸도 fsum 으로).
+    rmsd · c 두 점 가지 점검의 평균 · 제곱합과 내적 _dot (_norm · 최소 영상 거리 · 넓이) 은 math.fsum (python 판에 안 묶임 · _dot 은 2026-12-17 리뷰 GN P1-3 —
+    3 축 합성 변위에서 c-scan 가지 '같음' 칸이 3.11 · 3.12 로 갈린 것을 봤다) — 그 밖의 합 (UBER 맞춤 · 힘 크기 · 대칭 행렬) 은 내장 sum 그대로라 판마다 끝자리가
+    갈릴 수 있다 (근거: 402147 실물 read --relax JSON 이 _dot fsum 뒤에도 3.11 · 3.12 둘 다 12-15 판독 기록과 바이트 같음 · 다른 폴더에서 갈리면 그 칸도 fsum 으로).
 """
 import argparse
 import csv
@@ -200,7 +201,9 @@ def _cross(a, b):
 
 
 def _dot(a, b):
-    return sum(x * y for x, y in zip(a, b))
+    # 합 = math.fsum (2026-12-17 리뷰 GN P1-3 — 내장 sum 이면 3 성분 내적 끝자리가 python 판마다 갈려 (3.12 부터 보정 합) c-scan 가지
+    # 문턱 '같음' 칸이 3.11 탈락 · 3.12 통과로 갈렸다 (26 원자 합성 셀 ±(0.00960, 0.38912, 0.09216) Å) · fsum 은 정확히 반올림한 합이라 판에 안 묶인다)
+    return math.fsum(x * y for x, y in zip(a, b))
 
 
 def _norm(a):
@@ -9509,6 +9512,16 @@ def selftest_relax5():
                    "max_equal_t": (True, 0.22188, 0.8, []), "max_above_t": (False, 0.22188, 0.8, why_m9)}
             chk("GM P1-3 c-scan 가지 문턱 (RMSD 0.4 · 최대 0.8 그대로) — 바로 아래 · 같음 통과 · 바로 위 탈락 · 면내 강체 이동 0.24 Å 를 뺀 같음 통과 (변위 평균 fsum) · "
                 "기록 rmsd_A · max_disp_A 는 6 자리라 경계 위도 0.4 · 0.8 로 적힌다 (판정은 반올림 전 값) " + str({k: v for k, v in b9.items() if v != wb9[k]}), b9 == wb9)
+            # ── 2026-12-17 리뷰 GN P1-3 — 3 축 변위 경계 (Codex GN P/m5.py 입력 지문 b164107162e5… · 26 원자 · 반쪽마다 ±v) — 노름 안 _dot 의 3 성분 합도 fsum ──
+            xyz9 = lambda v: [[t + w * (1.0 if i < 13 else -1.0) for t, w in zip(p, v)] for i, (_, p) in enumerate(r9c)]   # noqa: E731
+            b9x = {"xyz_below": cs9(xyz9((0.0096, 0.38911999, 0.09216))), "xyz_equal": cs9(xyz9((0.0096, 0.38912, 0.09216))),
+                   "xyz_above": cs9(xyz9((0.0096, 0.38912001, 0.09216)))}
+            wb9x = {"xyz_below": (True, 0.4, 0.4, []), "xyz_equal": (True, 0.4, 0.4, []), "xyz_above": (False, 0.4, 0.4, why_r9)}
+            d9x = (_dot([1e16, 1.0, -1e16], [1.0, 1.0, 1.0]), _norm([0.0096, 0.38912, 0.09216]).hex())
+            chk("GN P1-3 c-scan 가지 문턱 3 축 (반쪽마다 ±(0.00960, 0.38912 ∓ 1e-8, 0.09216) Å · 문턱 그대로) — 바로 아래 · 같음 통과 · 바로 위 탈락 · "
+                "_dot = math.fsum (판 무관 — 내장 sum 이면 3.11 에서 '같음' 이 탈락하고 [1e16, 1, -1e16] 합이 0) "
+                + str(({k: v for k, v in b9x.items() if v != wb9x[k]}, d9x)),
+                b9x == wb9x and d9x == (1.0, "0x1.999999999999ap-2"))
         finally:
             shutil.rmtree(T7, ignore_errors=True)
     finally:

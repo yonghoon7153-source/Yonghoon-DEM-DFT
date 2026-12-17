@@ -2,7 +2,7 @@
 # =============================================================================
 # test_stage2_fetch_block_v2.sh — DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡 · 가린 회수 증명) 가짜 HOME 시험 (2026-12-15)
 #
-#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 18 + 양성 23 칸 + 음성 87 칸 (시험 145)
+#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 19 + 양성 24 칸 + 음성 111 칸 (시험 175)
 #   bash tools/wad/test_stage2_fetch_block_v2.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 n17" · VERBOSE=1 · S2_FETCH_DOC=<옛 판 문서> (새 칸이 옛 판에서 빨간지)
 #
@@ -24,6 +24,10 @@
 #   12-17 리뷰 GM 칸 (Codex 반례 입력을 이 시험 잡 폴더로 옮긴 것): 주소 꼴 (IPv6 축약 · 대괄호 · 확장 대문자 · 홑 콜론 앞뒤 · 'addr:' · 문장 끝 점 IPv4 · 파일 이름) ·
 #   대소문자 호스트 · 계정 · 버전 칸 (QE 머리 줄만) · 오탐 막기 · 가리기 전 PP 신원 (집 꼴 fakealias = base/b/c/../home · c → base/z/sub · passwd 홈 ≠ 실제 홈 ·
 #   원소별 파일 · 목록 · pseudo_local 없음/링크) · 보낼 커밋 (가짜 git 이 push 직전 HEAD 를 움직임 · commit 훅 · autocrlf) · 남의 FETCH_HEAD (가짜 git 이 fetch 뒤 덮음) · 010r1 잡 (510113).
+#   12-17 리뷰 GN 칸 (Codex 반례 입력 그대로 + 같은 갈래): 주소 — 라벨 + 확장자 'peer=<IPv6>.conf' (111 · 110 · 010r1) · '<IPv6>.conf' · 파일 이름 '<IPv6>.csv' ·
+#   ANSI · OSC · ESC ( B · <b> 태그 · HTML 주석 · NUL 로 갈린 IPv4 · 파일 이름의 태그 · 서식으로 갈린 호스트 이름 · 홈 경로 · .out 끝 · 가운데의 머리 줄 꼴 'v.<IPv4>' ·
+#   밑줄 라벨 'peer_fe80::7' (+ %eth0) · '<IPv6>.<포트>' · 'peer.fe80::7' — 음성은 다 원격 바이트 그대로 (remote_same) · 이 세션 ref 0 (no_sref) / 태그 — push.followTags + 주석 태그 (c24 ·
+#   양성마다 원격 ref 변화 = 대상 가지 하나) / 이 세션 ref — 지우기 한 번 · 늘 실패 · 다른 프로세스가 옮김 (가짜 git 이 ^{commit} 읽은 뒤) · fetch 가 ref 를 쓴 뒤 실패 · 붙여 넣는 셸의 FR · FS · 구조 s01.
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
 #   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
@@ -278,6 +282,12 @@ case " \$* " in *" fetch "*) if [ -e "$CUR/mock/foreign_sha" ]; then "$REAL_GIT"
   printf '%s\t\tbranch foreign\n' "\$(cat "$CUR/mock/foreign_sha")" > "\$("$REAL_GIT" -C "\$2" rev-parse --absolute-git-dir)/FETCH_HEAD"; exit 0; fi;; esac
 # 12-17 GM P2-a — push 직전 worktree HEAD 가 움직인 꼴 (다른 커밋이 붙음)
 case " \$* " in *" push "*) [ -e "$CUR/mock/move_head" ] && "$REAL_GIT" -C "\$2" -c user.name=t -c user.email=t@t commit -q --allow-empty -m sneaky;; esac
+# 12-17 GN P2-2 — 이 세션 ref 지우기 실패 (늘 · 한 번) · ^{commit} 을 읽은 바로 뒤 다른 프로세스가 그 ref 를 옮김 · fetch 가 ref 를 쓴 뒤 실패 끝 코드
+case " \$* " in *" update-ref -d refs/gbfetch/"*) [ -e "$CUR/mock/urd_fail" ] && exit 1
+  [ -e "$CUR/mock/urd_fail_once" ] && [ ! -e "$CUR/mock/urd_failed" ] && { : > "$CUR/mock/urd_failed"; exit 1; };; esac
+case " \$* " in *" rev-parse --verify -q refs/gbfetch/"*"^{commit} "*) if [ -e "$CUR/mock/ref_move" ]; then "$REAL_GIT" "\$@"; rc=\$?
+  "$REAL_GIT" -C "\$2" update-ref "\${6%"^{commit}"}" "\$(cat "$CUR/mock/ref_move")"; exit \$rc; fi;; esac
+case " \$* " in *" fetch "*) [ -e "$CUR/mock/fetch_fail_after" ] && { "$REAL_GIT" "\$@"; exit 1; };; esac
 exec "$REAL_GIT" "\$@"
 EOF
   cat > "$CUR/bin/python3" <<EOF
@@ -303,7 +313,8 @@ JDOF() { echo "$CH/work/ibb_jobs/${CN}_$CJ"; }
 fp_tree() { ( cd "$1" 2>/dev/null && find . -printf '%P %y %s %m\n' | LC_ALL=C sort && find . -type f -exec sha256sum {} + 2>/dev/null | LC_ALL=C sort ) | sha256sum | cut -c1-64; }
 wt_fp() { echo "$(git -C "$CH/work/wt_gbsep" rev-parse HEAD) $(git -C "$CH/work/wt_gbsep" status --porcelain | sha256sum | cut -c1-16) $(cat "$CH/work/wt_gbsep/kb/README_fake.md" | sha256sum | cut -c1-16)"; }
 main_fp() { echo "$(git -C "$CH/work/Yonghoon-DEM-DFT" rev-parse HEAD) $(git -C "$CH/work/Yonghoon-DEM-DFT" status --porcelain | sha256sum | cut -c1-16)"; }
-snap() { JD_FP=$(fp_tree "$(JDOF)"); WT_FP=$(wt_fp); MAIN_FP=$(main_fp); }
+origin_refs() { git --git-dir="$CUR/origin.git" for-each-ref --format='%(refname) %(objectname)' | LC_ALL=C sort; }
+snap() { JD_FP=$(fp_tree "$(JDOF)"); WT_FP=$(wt_fp); MAIN_FP=$(main_fp); ORG_FP=$(fp_tree "$CUR/origin.git"); ORG_REFS=$(origin_refs); }
 untouched() {
   [ "$(fp_tree "$(JDOF)")" = "$JD_FP" ] || { echo "      잡 폴더가 바뀌었다"; return 1; }
   [ "$(wt_fp)" = "$WT_FP" ] || { echo "      wt_gbsep 이 바뀌었다"; return 1; }
@@ -320,11 +331,16 @@ has() { grep -aqF -- "$1" "$CUR/out.txt"; }
 last_stage() { [ "$(grep -a '^== ' "$CUR/out.txt" | tail -1 | cut -c1-6)" = "== $1" ]; }
 origin_sha() { git --git-dir="$CUR/origin.git" rev-parse "refs/heads/$BR"; }
 origin_unchanged() { [ "$(origin_sha)" = "${CASE_BASE:-$BASE_SHA}" ]; }
-stopped_at() { has "⛔ 멈췄다" && has "$2" && origin_unchanged && last_stage "$1" && ! has "✅ 회수 push 끝" && untouched; }
+remote_same() { [ "$(fp_tree "$CUR/origin.git")" = "$ORG_FP" ] || { echo "      원격 (origin.git) 바이트가 바뀌었다"; return 1; }; }   # 12-17 GN P1-1 — 멈춤은 원격을 바꾸기 전
+sref_list() { git -C "$CH/work/Yonghoon-DEM-DFT" for-each-ref --format='%(refname) %(objectname)' refs/gbfetch/; }
+no_sref() { [ -n "${REF_LEFT:-}" ] || [ -z "$(sref_list)" ] || { echo "      이 세션 ref 가 남았다: $(sref_list | tr '\n' ' ')"; return 1; }; }   # 12-17 GN P2-2 (REF_LEFT=1 = 남는 것이 맞는 칸)
+stopped_at() { has "⛔ 멈췄다" && has "$2" && origin_unchanged && remote_same && no_sref && last_stage "$1" && ! has "✅ 회수 push 끝" && untouched; }
 pushed_ok() {  # $1 = 결속 수 (영수증 + 사후 검사) — 양성 공통
   local V=$CUR/verify DST=$RAWP/${CN}_$CJ JD want_files nb=$1 x rec out raw red   # rec · out · raw · red 는 아래 while read 가 쓴다 (전역이면 변이 셈 red 를 덮는다)
   JD=$(JDOF)
   [ "$(origin_sha)" != "$BASE_SHA" ] || { echo "      push 안 됨"; return 1; }
+  [ "$(origin_refs | grep -v "^refs/heads/$BR ")" = "$(grep -v "^refs/heads/$BR " <<< "$ORG_REFS")" ] \
+    || { echo "      원격 ref 가 대상 가지 말고도 바뀌었다 (12-17 GN P2-1): $(origin_refs | grep -v "^refs/heads/$BR " | tr '\n' ' ')"; return 1; }
   rm -rf "$V"; git clone -q -b "$BR" "$CUR/origin.git" "$V" || return 1
   [ -z "$(git -C "$V" diff --name-status "$BASE_SHA" HEAD | awk -v d="$DST/" '!($1 == "A" && index($2, d) == 1)')" ] || { echo "      회수 폴더 밖 변경"; return 1; }
   [ -f "$V/kb/README_fake.md" ] && [ -f "$V/litdb/figures/x/fig.png" ] && [ -f "$V/$INP/111_0.45/SHA256SUMS" ] || { echo "      다른 파일이 지워졌다"; return 1; }
@@ -618,7 +634,62 @@ n70d() { mk_case n70d gbrlx111 510111; hook pre-commit "h=\$(git rev-parse :$RAW
 n70e() { mk_case n70e gbrlx111 510111; hook pre-commit "h=\$(git rev-parse :$RAWP/gbrlx111_510111/03_gb_relax.err) && git update-index --cacheinfo 120000,\$h,$RAWP/gbrlx111_510111/03_gb_relax.err"
   run_block "${1:-}"; chk "n70e 음성 (GM P2-a — commit 훅이 같은 blob 을 링크 (120000) 로 바꿈) — ⑥ 'blob ≠ 가린 사본 (03_gb_relax.err)' 로 멈춤 · push 안 함" stopped_at "⑥" "blob ≠ 가린 사본 (03_gb_relax.err)"; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72"
+# ── 12-17 리뷰 GN (Codex) — P1-1 주소 (라벨 · 확장자 · 서식 · 머리 줄 칸 · 밑줄) · P2-1 태그 · P2-2 이 세션 ref — 음성은 다 원격 바이트 그대로 (remote_same) · 이 세션 ref 0 (no_sref) ──
+sref_struct() {  # $1 = 블록 — 이 세션 ref (12-17 GN P2-2): 이름 = 임시 폴더 이름 ($$ · $RANDOM · 시각 아님) · 서브셸 처음에 FR · FS 비움 · 끝 정리 (EXIT) 는 받은 SHA 일 때만 · 실패 알림 · update-ref -d 둘 다 받은 SHA 조건
+  local b=$1
+  grep -qF "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" <<< "$b" && ! grep -E 'FR=refs/gbfetch/[^ ]*(\$\$|\$RANDOM|date)' <<< "$b" > /dev/null \
+    && grep -qF '{ ( FR= && FS= && TMP=$(mktemp -d) && trap '"'"'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FS" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' <<< "$b" \
+    && grep -qF 'else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다' <<< "$b" && [ "$(grep -o 'update-ref -d "$FR" "$FS"' <<< "$b" | wc -l)" = 2 ] && [ "$(grep -o 'update-ref -d' <<< "$b" | wc -l)" = 2 ]
+}
+s01() { chk "s01 구조 (GN P2-2): 이 세션 ref 이름 = 임시 폴더 이름 (\$\$ · \$RANDOM · 시각 아님) · 서브셸 처음 FR · FS 비움 · 끝 정리 (EXIT) 는 받은 SHA 일 때만 지우고 실패를 알림 · update-ref -d 둘 다 받은 SHA 조건" sref_struct "${1:-$BLOCK}"; }
+n73() { MB=${1:-} neg n73 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 라벨 + 확장자 'peer=2001:db8::7.conf' (Codex ip6prefix)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/03_gb_relax.err"'; }
+n73b() { MB=${1:-} neg n73b gbrlx110 510110 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 110 잡에도 'peer=2001:db8::7.conf' (Codex ip6prefix110)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/03_gb_relax.err"'; }
+n73c() { MB=${1:-} neg n73c gbrlx010r1 510113 "⑤" "IP 주소 꼴이 있다 (파일:줄 02_open_relax_r1.err:" "GN P1-1 · 010r1 잡에도 'peer=2001:db8::7.conf' (Codex ip6prefixr1)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/02_open_relax_r1.err"'; }
+n74() { MB=${1:-} neg n74 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 확장자가 붙은 IPv6 'see 2001:db8::7.conf' (Codex ipv6suffix)" eval 'echo "see 2001:db8::7.conf" >> "$(JDOF)/03_gb_relax.err"'; }
+n75() { MB=${1:-} neg n75 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 2001:db8::7.csv(파일 이름))" "GN P1-1 · 파일 이름 '2001:db8::7.csv' (Codex ipv6file — 전 판은 전송 뒤에야 판독이 막았다)" eval 'echo peer > "$(JDOF)/2001:db8::7.csv"'; }
+n76() { MB=${1:-} neg n76 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · ANSI 색으로 갈린 IPv4 (Codex ipv4ansi)" eval 'printf "peer 192.0.\033[1m2.8\033[0m\n" >> "$(JDOF)/03_gb_relax.err"'
+  chk "n76 화면 — 서식 벗긴 검사본에서 나온 자리 '(서식 벗김)'" has "(서식 벗김)"; }
+n76b() { MB=${1:-} neg n76b gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · OSC 제목 줄 + 글자판 이스케이프 (ESC ( B · tput sgr0 꼴) 로 갈린 IPv4" eval 'printf "peer 192.0.\033]0;t\a\033(B2.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n77() { MB=${1:-} neg n77 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · HTML 태그로 갈린 IPv4 'peer 192.0.<b>2.8</b>' (Codex ipv4html)" eval 'echo "peer 192.0.<b>2.8</b>" >> "$(JDOF)/03_gb_relax.err"'; }
+n77b() { MB=${1:-} neg n77b gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · HTML 주석으로 갈린 IPv4" eval 'echo "peer 192.0.<!-- x -->2.8" >> "$(JDOF)/03_gb_relax.err"'; }
+n77c() { MB=${1:-} neg n77c gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · NUL 로 갈린 IPv4 (제어 글자)" eval 'printf "peer 192.0.\0002.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n78() { MB=${1:-} neg n78 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.out:" "GN P1-1 · 머리 줄 꼴을 .out 끝에 덧붙임 'Program PWSCF v.<IPv4> starts on' (Codex version_qe — 버전 칸은 파일 맨 앞 머리 줄 하나만 · 영수증 맞춤)" \
+  eval 'J0=$(JDOF); printf "     Program PWSCF v.%s starts on 17\n" "192.0.2.8" >> "$J0/03_gb_relax.out"; fixrc "$J0/03_gb_relax.receipt"'; }
+n78b() { MB=${1:-} neg n78b gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 01_rigid_d08p00.out:" "GN P1-1 · 맨 앞 머리 줄이 없고 가운데에 머리 줄 꼴 'Program PWSCF v.<IPv4> starts on' (영수증 맞춤)" \
+  eval 'J0=$(JDOF); sed -i -e "s/^     Program PWSCF v\.7\.4\.1 starts on .*/     (no header)/" -e "6a\\     Program PWSCF v.192.0.2.8 starts on 17" "$J0/01_rigid_d08p00.out"; fixrc "$J0/01_rigid_d08p00.receipt"'; }
+n79() { MB=${1:-} neg n79 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 밑줄 라벨에 붙은 콜론 둘 IPv6 'peer_fe80::7' ('_' 는 라벨 구분자 — 전 판은 C++ 이름으로 뺐다)" eval 'echo "peer_fe80::7 up" >> "$(JDOF)/03_gb_relax.err"'; }
+n79b() { MB=${1:-} neg n79b gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 밑줄 라벨 + 영역 이름 'peer_fe80::7%eth0'" eval 'echo "peer_fe80::7%eth0 up" >> "$(JDOF)/03_gb_relax.err"'; }
+n79c() { MB=${1:-} neg n79c gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · '<주소>.<포트>' (BSD netstat 꼴 '2001:db8::7.22')" eval 'echo "tcp6 2001:db8::7.22 ESTABLISHED" >> "$(JDOF)/03_gb_relax.err"'; }
+n79d() { MB=${1:-} neg n79d gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 라벨 뒤 점 'peer.fe80::7' (점이 오면 앞 글자에 안 붙은 것)" eval 'echo "peer.fe80::7 up" >> "$(JDOF)/03_gb_relax.err"'; }
+n80() { MB=${1:-} neg n80 gbrlx111 510111 "⑤" "호스트 이름이 남았다 (파일:줄 03_gb_relax.err:" "GN P1-1 · ANSI 로 갈린 로그인 호스트 이름 (서식 벗긴 검사본은 주소 말고도 다 본다)" eval 'printf "connected to ibbtest\033[0mlogin port 22\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n80b() { MB=${1:-} neg n80b gbrlx111 510111 "⑤" "홈 경로가 남았다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 태그로 갈린 홈 경로 ('<윗 폴더>/<b>home</b>/…')" eval 'echo "cp ${CH%/*}/<b>${CH##*/}</b>/notes.txt" >> "$(JDOF)/03_gb_relax.err"'; }
+n80c() { MB=${1:-} neg n80c gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 192.0.<b>2.8.txt(파일 이름)(서식 벗김))" "GN P1-1 · 파일 이름의 태그로 갈린 IPv4" eval 'echo x > "$(JDOF)/192.0.<b>2.8.txt"'; }
+c24() { mk_case c24 gbrlx111 510111; local M=$CH/work/Yonghoon-DEM-DFT
+  git -C "$M" config push.followTags true && git -C "$M" -c user.name=t -c user.email=t@t tag -a local-audit -m "private test tag" HEAD && git -C "$M" tag light-audit HEAD \
+    || { echo "      태그 준비 실패"; return 1; }
+  run_block "${1:-}"
+  chk "c24 양성 (GN P2-1 · Codex tag — push.followTags=true + 받은 판에 주석 태그 · 가벼운 태그) — 회수 · 원격 ref 변화 = 대상 가지 하나 (태그 안 감)" pushed_ok 4
+  chk "c24 원격에 태그 없음" test -z "$(git --git-dir="$CUR/origin.git" tag)"; }
+n81() { mk_case n81 gbrlx111 510111; touch "$CUR/mock/urd_fail_once"; run_block "${1:-}"
+  chk "n81 음성 (GN P2-2 · ④ 에서 이 세션 ref 지우기가 한 번 실패) — ④ 에서 멈춤 · 끝날 때 받은 SHA 그대로인 그 ref 를 지움 (남은 ref 0) · push 안 함 · 원격 바이트 그대로" \
+    stopped_at "④" "✓ 이 세션 ref 지움 (refs/gbfetch/w510111-"; }
+n81b() { mk_case n81b gbrlx111 510111; touch "$CUR/mock/urd_fail"; run_block "${1:-}"
+  REF_LEFT=1 chk "n81b 음성 (GN P2-2 · 지우기가 늘 실패 — Codex orphan) — ④ 에서 멈춤 · '이 세션 ref 정리 실패' 를 ref 이름과 알림 · push 안 함" \
+    stopped_at "④" "⛔ 이 세션 ref 정리 실패 — refs/gbfetch/w510111-"
+  chk "n81b 남은 ref 하나 = 받은 SHA (origin 끝)" test "$(sref_list | awk '{print $2}')" = "$BASE_SHA"; }
+n81c() { mk_case n81c gbrlx111 510111; local M=$CH/work/Yonghoon-DEM-DFT
+  git -C "$M" checkout -q -b other && echo other > "$M/kb/other.txt" && git -C "$M" add kb/other.txt && git -C "$M" -c user.name=t -c user.email=t@t commit -qm other \
+    && git -C "$M" rev-parse HEAD > "$CUR/mock/ref_move" && git -C "$M" checkout -q "$BR" || { echo "      다른 커밋 준비 실패"; return 1; }
+  run_block "${1:-}"
+  REF_LEFT=1 chk "n81c 음성 (GN P2-2 · 받은 SHA 를 읽은 바로 뒤 다른 프로세스가 이 세션 ref 를 옮김) — ④ 에서 멈춤 (받은 SHA 와 다르면 안 지운다) · 정리 실패를 알림 · push 안 함" \
+    stopped_at "④" "⛔ 이 세션 ref 정리 실패 — refs/gbfetch/w510111-"
+  chk "n81c 남은 ref = 옮긴 SHA 그대로 (안 지웠다)" test "$(sref_list | awk '{print $2}')" = "$(cat "$CUR/mock/ref_move")"; }
+n81d() { MB=${1:-} neg n81d gbrlx111 510111 "④" "이 세션 ref 로 못 받았다 (fetch 끝 코드 1)" "GN P2-2 · fetch 가 이 세션 ref 를 쓴 뒤 실패 끝 코드 (끝날 때 받은 SHA 그대로인 ref 를 지움 · 남은 ref 0)" eval 'touch "$CUR/mock/fetch_fail_after"'; }
+n82() { mk_case n82 gbrlx111 510111; XENV=(FR="refs/heads/$BR" FS="$BASE_SHA"); printf '510111\n' > "$CUR/mock/queue"; run_block "${1:-}"
+  chk "n82 음성 (GN P2-2 새 길 · 붙여 넣는 셸에 앞 블록의 FR · FS 가 남아 있어도 끝 정리가 그 ref (메인 가지) 를 안 건드림) — ① 에서 멈춤 · 메인 저장소 그대로" \
+    stopped_at "①" "이 아직 큐에 있다"; }
+
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); MO2=(); MN2=()
@@ -704,7 +775,7 @@ if [ "$MODE" = --mutate ]; then
   mut n26 ', ("계정 이름이 남았다", wd(u))]' ']'
   mut n32 'rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])"' 'rb"(?<![A-Za-z0-9_])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9_])"'   # '_' 를 글자로 (전 판 grep -w)
   mut n33 'rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])"' 'rb"(?<![A-Za-z0-9_])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9_])"'
-  mut n33 'if x.search(os.fsencode(n)):' 'if False:'                                                              # 파일 이름을 안 봄
+  mut n33 'if x.search(nb):' 'if False:'                                                                          # 파일 이름을 안 봄
   mut n34 'for h in sorted(set([hn, hn.split(".")[0]])' 'for h in sorted(set([])'                                  # 호스트 이름을 안 봄
   mut n48 'set([hn, hn.split(".")[0]])' 'set([hn])'                                                                 # 짧은 호스트 이름을 안 봄
   mut n27 'for at in ip_hits(b, ver_spans(n, b))[:3]:' 'for at in []:'                                      # 내용의 주소 꼴을 안 봄
@@ -715,13 +786,13 @@ if [ "$MODE" = --mutate ]; then
   mut n29 'd = sorted(set(x) ^ set(y)) + [n for n in x if n in y and open(os.path.join(jd, n), "rb").read() != open(os.path.join(s, n), "rb").read()]' 'd = sorted(set(x) ^ set(y))'   # 이름만 보고 바이트를 안 보면
   mut c03 'and not e.name.endswith(".EXIT")' ''                                                                    # 잡 폴더 쪽 EXIT 를 빼지 않으면 남은 EXIT 가 '바뀜' 으로 보인다
   # ── 12-17 리뷰 GM — P1-1 주소 · 대소문자 · 버전 칸 / P1-2 가리기 전 PP 신원 · 별칭 / P2-a 보낼 커밋 / P2-b 세션 전용 ref / P3 010r1 봉인 ──
-  mut n53 'if ip_hits(os.fsencode(n), []):' 'if False:'                                                          # 파일 이름의 주소를 안 봄
+  mut n53 'if ip_hits(nb, []):' 'if False:'                                                                      # 파일 이름의 주소를 안 봄
   mut n49 'ipaddress.IPv6Address(c.decode("ascii"))' 'ipaddress.IPv4Address(c.decode("ascii"))'                  # IPv6 를 안 봄
-  mut n58 '[t] + [t[k + 1:] for k in range(len(t)) if t[k:k + 1] == b":"] + ' '[t] + '                            # 앞 홑 콜론을 떼지 않음
-  mut n58b ' + [t[:k] for k in range(len(t)) if t[k:k + 1] == b":"]' ''                                           # 뒤 홑 콜론 + 글을 떼지 않음
+  mut n58 'for i in [0] + [k + 1 for k in cut]:' 'for i in [0]:'                                                 # 앞 홑 콜론 · 라벨 뒤를 떼지 않음 (조각 시작 = 토막 처음뿐)
+  mut n58b 'en = cut + [len(t)]' 'en = [len(t)]'                                                                   # 뒤 홑 콜론 + 글 · 확장자 앞을 떼지 않음 (조각 끝 = 토막 끝뿐)
   mut n58c '(t.count(b":") == 2 and WCH.match(' '(WCH.match('                                                      # 영문자 뒤면 콜론 수와 상관없이 뺌
-  mut c18 ' or (t.count(b":") == 2 and WCH.match(b[m.start() - 1:m.start()]))' ''                                 # 'std::bad' 를 주소로 (오탐)
-  mut c18 'if c.count(b":") >= 2 and c != b"::":' 'if c.count(b":") >= 2:'                                        # ' :: ' 를 주소로 (오탐)
+  mut c18 ' or (t.count(b":") == 2 and WCH.match(b[s - 1:s]))' ''                                                 # 'std::bad' 를 주소로 (오탐)
+  mut c18 'if c.count(b":") >= 2 and c != b"::" and v6(c):' 'if c.count(b":") >= 2 and v6(c):'                    # ' :: ' 를 주소로 (오탐)
   mut c18 'int(x) <= 255 for x in q' 'int(x) <= 999 for x in q'                                                   # 256 이상 토막을 주소로 (오탐)
   mut n60b 'for m in re.finditer(rb"[0-9.]+", b):' 'for m in re.finditer(rb"(?<![0-9.])[0-9]+(?:\.[0-9]+)*(?![0-9.])", b):'
   mut n61b 'for m in re.finditer(rb"[0-9.]+", b):' 'for m in re.finditer(rb"(?<![0-9.])[0-9]+(?:\.[0-9]+)*(?![0-9.])", b):'
@@ -729,7 +800,7 @@ if [ "$MODE" = --mutate ]; then
   mut n54 'rb"(?![A-Za-z0-9])", re.I)' 'rb"(?![A-Za-z0-9])")'                                                    # 대소문자를 가림
   mut c17 'for at in ip_hits(b, ver_spans(n, b))[:3]:' 'for at in ip_hits(b, [])[:3]:'                            # 검증한 버전 칸도 주소로 (오탐)
   mut n59 're.compile(r"[0-9][0-9]_[A-Za-z0-9_.-]+\.out\Z")' 're.compile(r".*")'                                  # 버전 칸을 아무 파일에서나 뺌
-  mut n59b 'rb"(?m)^[ \t]*Program PWSCF v\.(?P<v>[0-9]+(?:\.[0-9]+){1,4}) starts on "' 'rb"(?m)^.*?(?P<v>[0-9]+(?:\.[0-9]+){1,4})"'   # 버전 칸 = 줄의 첫 점 수
+  mut n59b 'for m in [lr.match(b)] if m]' 'for m in re.finditer(rb"(?m)^.*?(?P<v>[0-9]+(?:\.[0-9]+){1,4})", b)]'   # 버전 칸 = 줄마다 첫 점 수
   mut c19 'and os.path.realpath(x) == rp]' ']'                                                                    # '..' 을 글자로 줄인 다른 폴더를 별칭으로 (전 판)
   mut n63 '&& python3 -I "$TMP/rd.py" ppid "$JD" "$S" && read -r NPI < "$TMP/nppid"' '&& NPI=0'                     # 가리기 전 PP 신원을 안 봄
   mut n65 'if not os.path.isdir(pl) or os.path.realpath(pl) != pl:' 'if False:'
@@ -743,9 +814,9 @@ if [ "$MODE" = --mutate ]; then
   mut n68b 'if len(ix) != 1:' 'if not ix:'                                                                         # 카드 둘이면 첫 카드
   mut n68c 'if m.group(1) in sp:' 'if False:'                                                                      # 같은 원소 줄 둘
   mut c22 'EXP=035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835;;' 'EXP=FILL_AFTER_PREPARE_RERUN;;'   # 010r1 봉인 칸을 비우면
-  mut c21 'FR=refs/gbfetch/w$J-$$-$RANDOM && git -C "$MAIN" fetch -q origin "+refs/heads/$B:$FR" && BASE=$(git -C "$MAIN" rev-parse --verify -q "$FR^{commit}") && git -C "$MAIN" update-ref -d "$FR"' \
-    'git -C "$MAIN" fetch -q origin "$B" && BASE=$(git -C "$MAIN" rev-parse --verify -q "FETCH_HEAD^{commit}")'      # 공용 FETCH_HEAD (전 판)
-  mut c23 'push origin "$NC:refs/heads/$B"' 'push origin "HEAD:refs/heads/$B"'                                     # 움직이는 HEAD 를 push (전 판)
+  mut c21 '"+refs/heads/$B:$FR"; FRC=$?; FS=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null)' '"$B"; FRC=$?; FS=$(git -C "$MAIN" rev-parse --verify -q FETCH_HEAD 2>/dev/null)' \
+    'BASE=$(git -C "$MAIN" rev-parse --verify -q "$FR^{commit}") && { git -C "$MAIN" update-ref -d "$FR" "$FS" ||' 'BASE=$(git -C "$MAIN" rev-parse --verify -q "FETCH_HEAD^{commit}") && { true ||'   # 공용 FETCH_HEAD (전 판)
+  mut c23 'push --no-follow-tags origin "$NC:refs/heads/$B"' 'push --no-follow-tags origin "HEAD:refs/heads/$B"'   # 움직이는 HEAD 를 push (전 판)
   mut n69 '&& python3 -I "$TMP/rd.py" final "$W" "$BASE" "$NC" "$DST" "$G" "$MSG"' ''                               # 보낼 커밋 대조를 빼면
   mut n72 'if git("rev-list", "--parents", "-n", "1", nc).split() != [nc.encode(), base.encode()]:' 'if False:'
   mut n71 'if git("cat-file", "commit", nc).partition(b"\n\n")[2] != msg.encode("utf-8") + b"\n":' 'if False:'
@@ -753,6 +824,39 @@ if [ "$MODE" = --mutate ]; then
   mut n70c ' or sorted(x[len(pre):] for x in d) != want:' ':'                                                       # 더한 파일 목록을 안 봄
   mut n69 '"hash-object", "--no-filters", "--stdin-paths"' '"hash-object", "--stdin-paths"'                        # 거르개 (autocrlf) 를 거친 해시와 비교
   mut n70e 'if tr.get(n) != (b"100644", b"blob", h)]' 'if tr.get(n, (0, 0, 0))[2] != h]'                           # 파일 꼴 (링크) 을 안 봄
+  # ── 12-17 리뷰 GN — P1-1 주소 (조각 경계 · 밑줄 · 라벨 뒤 점 · 서식 벗김 · 머리 줄 칸) / P2-1 태그 / P2-2 이 세션 ref ──
+  mut n79 'WCH = re.compile(rb"[A-Za-z0-9]")' 'WCH = re.compile(rb"[A-Za-z0-9_]")'                                  # '_' 도 붙은 글자로 (전 판 — 'peer_fe80::7' 을 C++ 이름으로 뺌)
+  mut n79b 'WCH = re.compile(rb"[A-Za-z0-9]")' 'WCH = re.compile(rb"[A-Za-z0-9_]")'
+  mut n79d 'WCH.match(b[s - 1:s])' 'WCH.match(b[m.start() - 1:m.start()])'                                         # 토막 처음 (앞 점 포함) 의 앞 글자로 (전 판 — 'peer.fe80::7' 의 'r' 에 붙은 것으로 봄)
+  mut n73 'cut = [k for k in range(len(t)) if t[k:k + 1] in (b":", b".")]' 'cut = [k for k in range(len(t)) if t[k:k + 1] == b":"]'   # '.' 에서 안 자름 (확장자 · 포트 앞)
+  mut n74 'cut = [k for k in range(len(t)) if t[k:k + 1] in (b":", b".")]' 'cut = [k for k in range(len(t)) if t[k:k + 1] == b":"]'
+  mut n75 'cut = [k for k in range(len(t)) if t[k:k + 1] in (b":", b".")]' 'cut = [k for k in range(len(t)) if t[k:k + 1] == b":"]'
+  mut n79c 'cut = [k for k in range(len(t)) if t[k:k + 1] in (b":", b".")]' 'cut = [k for k in range(len(t)) if t[k:k + 1] == b":"]'
+  mut n73b 'if v6_in(t):' 'if v6(t):'                                                                              # 토막 통째로만 (전 판보다 더 무름 — 110 잡 칸)
+  mut n73c 'if v6_in(t):' 'if v6(t):'                                                                              # (010r1 잡 칸)
+  mut n51 'if j - i > 45 or b":::" in c:' 'if j - i > 38 or b":::" in c:'                                          # 조각 길이 상한을 줄이면 확장형 (39 자) 을 놓친다
+  mut n76 'return FMT.sub(b"", b)' 'return b'                                                                      # 서식을 안 벗김
+  mut n76 '("(서식 벗김)", plain(b0), plain(os.fsencode(n)))' '("(서식 벗김)", b0, plain(os.fsencode(n)))'          # 내용은 서식 벗긴 검사본을 안 봄
+  mut n76 'rb"\x1b\[[0-?]*[ -/]*[@-~]|' 'rb"'                                                                       # CSI (색) 를 안 벗김
+  mut n76b '|\x1b\][^\x07\x1b\n]*(?:\x07|\x1b\\)?' ''                                                             # OSC (제목 줄) 를 안 벗김
+  mut n76b '|\x1b[ -/]*[0-~]' ''                                                                                   # ESC 두세 글자 (ESC ( B) 를 안 벗김
+  mut n77 '|</?[A-Za-z][A-Za-z0-9:-]*(?:[ \t/][^<>\n]*)?>' ''                                                       # 꺾쇠 태그를 안 벗김
+  mut n77b '|<!--[^\n]*?-->' ''                                                                                    # 주석을 안 벗김
+  mut n77c '|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]' ''                                                                  # 제어 글자를 안 벗김
+  mut n80 '("(서식 벗김)", plain(b0), plain(os.fsencode(n)))' '("(서식 벗김)", b0, plain(os.fsencode(n)))'          # 호스트 이름도 서식 벗긴 글에서 (주소만이 아니다)
+  mut n80b '("(서식 벗김)", plain(b0), plain(os.fsencode(n)))' '("(서식 벗김)", b0, plain(os.fsencode(n)))'         # 홈 경로도 서식 벗긴 글에서
+  mut n80c '("(서식 벗김)", plain(b0), plain(os.fsencode(n)))' '("(서식 벗김)", plain(b0), os.fsencode(n))'         # 파일 이름은 서식 벗긴 검사본을 안 봄
+  mut n78 'for m in [lr.match(b)] if m]' 'for m in re.compile(rb"(?m)^[ \t]*Program PWSCF v\.(?P<v>[0-9]+(?:\.[0-9]+){1,4}) starts on ").finditer(b)]'   # 머리 줄 꼴이면 파일 어디든 뺌 (전 판)
+  mut n78b 'rb"(?:[ \t]*\r?\n)*[ \t]*Program PWSCF v\.' 'rb"(?s).*?Program PWSCF v\.'                               # 맨 앞 머리 줄이 아니어도 처음 나온 머리 줄 꼴을 뺌
+  mut c24 'push --no-follow-tags origin' 'push origin'                                                             # push.followTags 가 켜져 있으면 태그도 감 (전 판)
+  mut n81 'rm -rf "$TMP"; [ -n "$FR" ] && Y=' 'rm -rf "$TMP"; false && Y='                                          # 끝 정리 (EXIT) 를 안 함 (전 판 — ref 가 남는다)
+  mut n81d 'rm -rf "$TMP"; [ -n "$FR" ] && Y=' 'rm -rf "$TMP"; false && Y='
+  mut n81b 'else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다' 'else : "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다'   # 정리 실패를 안 알림
+  mut n81c 'git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' 'git -C "$MAIN" update-ref -d "$FR" 2>/dev/null; then'   # 끝 정리가 받은 SHA 를 안 보고 지움
+  mut n81c '{ git -C "$MAIN" update-ref -d "$FR" "$FS" ||' '{ git -C "$MAIN" update-ref -d "$FR" ||'               # ④ 가 받은 SHA 를 안 보고 지움 (옮겨진 ref 를 지우고 계속)
+  mut n81d '[ "$FRC" = 0 ] && [ -n "$FS" ] ||' '[ -n "$FS" ] ||'                                                  # fetch 실패 끝 코드를 안 봄
+  mut n82 '{ ( FR= && FS= && TMP=' '{ ( TMP='                                                                      # 붙여 넣는 셸의 FR · FS 를 물려받음
+  mut s01 "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" 'FR=refs/gbfetch/w$J-$$-$RANDOM'   # 셸 번호 + 난수 (전 판 · 같은 셸의 동시 서브셸이 같을 수 있다)
   # ⑥ 커밋 신원 (R3) · push 뒤 정리
   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
   mut c14 ' -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit' ' commit'
@@ -784,9 +888,9 @@ chk "구조: 셋째 줄 = '$NJ0' (잡마다 채우는 자리)" test "$(sed -n 3p
 chk "구조: bash -n 통과" bash -n <(printf '%s\n' "$BLOCK0")
 chk "구조: 대상 브랜치 · 목적 폴더 · 잡 폴더 · worktree 꼴" bash -c 'grep -q "^B=claude/evac-2026-12-16;" <<< "$1" && grep -qF "DST=$2/\${N}_\$J;" <<< "$1" &&
   grep -qF "JD=\$HOME/work/ibb_jobs/\${N}_\$J;" <<< "$1" && grep -qF "W=\$HOME/work/wt_fetch\$J;" <<< "$1"' _ "$BLOCK0" "$RAWP"
-chk "구조: git push 는 마지막 줄에만 · 대조한 SHA (\$NC) 를 push (움직이는 HEAD 아님 · 리뷰 GM P2-a) · 정리는 push 성공에 && · 그 줄 뒤 없음" bash -c '
+chk "구조: git push 는 마지막 줄에만 · 대조한 SHA (\$NC) 만 push (움직이는 HEAD 아님 · 리뷰 GM P2-a · 태그 안 보냄 --no-follow-tags · GN P2-1) · 정리는 push 성공에 && · 그 줄 뒤 없음" bash -c '
   [ "$(grep -c "git -C \"\$W\" push" <<< "$1")" = 1 ] && ! grep -qF "push origin HEAD:" <<< "$1" &&
-  tail -1 <<< "$1" | grep -qE "^ && git -C \"\\\$W\" push origin \"\\\$NC:refs/heads/\\\$B\" && git -C \"\\\$MAIN\" worktree remove --force \"\\\$W\" && echo \"✅ 회수 push 끝.*\) \|\| \{ echo \"⛔ 멈췄다 — [^\"]*\"; false; \}; \}$"' _ "$BLOCK0"
+  tail -1 <<< "$1" | grep -qE "^ && git -C \"\\\$W\" push --no-follow-tags origin \"\\\$NC:refs/heads/\\\$B\" && git -C \"\\\$MAIN\" worktree remove --force \"\\\$W\" && echo \"✅ 회수 push 끝.*\) \|\| \{ echo \"⛔ 멈췄다 — [^\"]*\"; false; \}; \}$"' _ "$BLOCK0"
 chk "구조: 봉인 — gbrlx111 · gbrlx110 · gbrlx010r1 = 저장소 SHA256SUMS sha256 (r1 = 발급 035ad112… · 리뷰 GM P3) + 입력 경로" bash -c '
   h1=$(sha256sum < "$2/111_0.45/SHA256SUMS" | cut -c1-64); h2=$(sha256sum < "$2/110_0.47/SHA256SUMS" | cut -c1-64); h3=$(sha256sum < "$5/$4/SHA256SUMS" | cut -c1-64)
   [ "$h3" = 035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835 ] &&
@@ -831,7 +935,8 @@ chk "구조 (R3): python3 은 'python3 -I \"\$TMP/rd.py\" <redact · pp · ppid 
 chk "구조 (R1): 잡 폴더 (\$JD) 를 읽는 곳 = 있나 · 목록 둘 · 스냅숏 복사 · pseudo_local 신원 (ppid · 가리기 전) · pseudo_local (정보) · 끝 대조 — 나머지는 다 스냅숏 · 가린 사본" jd_reads_ok
 chk "구조 (R3): 커밋 한 번 = env -u GIT_AUTHOR_* · GIT_COMMITTER_* + -c user · author · committer = ibb · 그 뒤 작성자 · 커미터 확인" commit_id_ok
 chk "구조 (R5): ~/work/wt_fetch 를 push 전에 지우지 않는다 (worktree remove · rm 은 마지막 줄 push 성공 뒤에만) · 있으면 멈춤" no_rm_w_ok
-pin_ok() { ! grep -v '^ && echo "== ' <<< "$BLOCK0" | grep -q FETCH_HEAD && grep -qF 'FR=refs/gbfetch/w$J-$$-$RANDOM && git -C "$MAIN" fetch -q origin "+refs/heads/$B:$FR" && BASE=$(git -C "$MAIN" rev-parse --verify -q "$FR^{commit}") && git -C "$MAIN" update-ref -d "$FR"' <<< "$BLOCK0" \
+pin_ok() { ! grep -v '^ && echo "== ' <<< "$BLOCK0" | grep -q FETCH_HEAD && grep -qF '{ git -C "$MAIN" fetch -q origin "+refs/heads/$B:$FR"; FRC=$?; FS=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null); [ "$FRC" = 0 ] && [ -n "$FS" ] ||' <<< "$BLOCK0" \
+  && grep -qF 'BASE=$(git -C "$MAIN" rev-parse --verify -q "$FR^{commit}") && { git -C "$MAIN" update-ref -d "$FR" "$FS" ||' <<< "$BLOCK0" \
   && grep -qF 'worktree add -q --no-checkout --detach "$W" "$BASE" && git -C "$W" read-tree "$BASE"' <<< "$BLOCK0" && grep -qF 'python3 -I "$TMP/rd.py" final "$W" "$BASE" "$NC" "$DST" "$G" "$MSG"' <<< "$BLOCK0"; }
 chk "구조 (GM P2-a · P2-b): FETCH_HEAD 를 안 쓴다 · 이 세션 전용 ref 로 받아 SHA (BASE) 고정 · worktree = BASE · push 전 final 대조 (BASE · NC · 메시지)" pin_ok
 
