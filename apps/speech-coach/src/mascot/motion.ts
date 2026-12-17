@@ -15,6 +15,7 @@ export type Signal = {
   aperture?: number;
   listenLevel?: number;
   presenting?: boolean; // 발표 중에는 마이크 연결이나 코치 음성 설정과 관계없이 시선을 유지한다.
+  afterLine?: boolean; // 홈·리포트의 마지막 줄을 다 읽었을 때만 고개를 편하게 돌린다.
   intensity: number;
 };
 
@@ -92,8 +93,31 @@ function settle(e: Emotion, pose: Parameters, age: number) {
   return relaxed;
 }
 
+// 마지막 표정은 남겨 두고, 가끔 원화 방향으로 몸을 풀었다가 다시 눈을 맞춘다.
+// 다시 듣기를 누르거나 다른 표정이 오면 진행 중이던 회전만 서서히 거둔다.
+function afterLineTurn(random: () => number) {
+  let next = 0, start = -10, back = -5, amount = 0;
+  return (enabled: boolean, now: number, dt: number) => {
+    if (!enabled) next = 0;
+    else if (!next) {
+      next = now + 3.8 + 2.5 * random();
+      start = next;
+    } else if (now >= next) {
+      start = now;
+      back = now + 2.6 + 1.4 * random();
+      next = back + 10 + 9 * random();
+    }
+    const turn = enabled ? ease(now, start, start + 1.45) * (1 - ease(now, back, back + 1.25)) : 0;
+    const previous = amount;
+    amount = follow(amount, turn, enabled ? 0.205 : 0.26, dt);
+    // 시선이 고개보다 반 박자 먼저 향하고, 고개가 도착하면 제자리로 돌아온다.
+    return { amount, lead: turn - amount, moving: Math.abs(amount - previous) > dt * 0.1 };
+  };
+}
+
 // 작은 숨, 눈맞춤, 웃음기가 서로 같은 박자로 반복되지 않게 한다.
 function presence(random: () => number) {
+  const restTurn = afterLineTurn(random);
   let due = 1.65 + 0.73 * random(),
     blink = -1,
     speed = 1,
@@ -137,7 +161,9 @@ function presence(random: () => number) {
     }
     const lt = now - look;
     const glance = side * ease(lt, 0, 0.14) * (1 - ease(lt, hold, hold + 0.21));
-    gaze = follow(gaze, resting ? glance : 0, 0.048, dt);
+    const turn = restTurn(!!input.afterLine && resting && emotion !== "idle", now, dt);
+    const aim = glance * (1 - turn.amount) + 0.85 * turn.lead;
+    gaze = follow(gaze, resting ? aim : 0, 0.048, dt);
     focus = follow(focus, attending || emotion === "nod" ? 1 : 0, 0.083, dt);
     p.eyeX *= 1 - 0.8 * focus;
     p.eyeY *= 1 - 0.74 * focus;
@@ -149,6 +175,8 @@ function presence(random: () => number) {
     const previous = meet;
     meet = follow(meet, emotion === "idle" ? faceOn * amp : 0, 0.36, dt);
     p.x *= 1 - 0.99 * meet;
+    p.x += amp * turn.amount * (10 - p.x);
+    p.body += amp * turn.amount * 0.55;
     p.x += amp * gaze * 2;
     p.x += headDrift * (1 - 0.8 * focus);
     warmth = follow(
@@ -181,7 +209,7 @@ function presence(random: () => number) {
     const open = 1 - ease(t, 0, 0.078) + ease(t, 0.135, 0.265);
     p.eyeL *= open;
     p.eyeR *= open;
-    return t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.82;
+    return turn.moving || t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.82;
   };
 }
 

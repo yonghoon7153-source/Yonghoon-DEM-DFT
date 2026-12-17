@@ -11,6 +11,7 @@ export interface MascotProps {
   voiceLevel?: { readonly current: number; readonly round?: number; readonly aperture?: number };
   listenLevel?: number;
   presenting?: boolean;
+  afterLine?: boolean;
   size?: number;
   reduced?: boolean;
   dim?: boolean;
@@ -86,15 +87,15 @@ function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "out
 }
 
 export default function Mascot({
-  emotion, nextEmotion, outfit, talking = false, voiceLevel, listenLevel, presenting, size = 132, reduced, dim, intensity = 1,
+  emotion, nextEmotion, outfit, talking = false, voiceLevel, listenLevel, presenting, afterLine, size = 132, reduced, dim, intensity = 1,
 }: MascotProps) {
   const host = useRef<HTMLDivElement>(null);
-  const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity });
+  const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity });
   const [ready, setReady] = useState(false);
 
   useLayoutEffect(() => {
-    state.current = { emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity };
-  }, [emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity]);
+    state.current = { emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity };
+  }, [emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity]);
 
   useEffect(() => {
     const slot = host.current;

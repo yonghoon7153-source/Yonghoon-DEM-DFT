@@ -124,6 +124,34 @@ test("홈에서 마지막 끄덕임이 끝나면 목소리 설정과 관계없�
   }
 });
 
+test("홈 마지막 줄이 끝난 뒤 정면에서 승인 방향까지 서서히 돌고, 다시 듣기와 발표에는 개입하지 않는다", () => {
+  for (const emotion of ["nod", "encourage", "affectionate", "praise"] as const) {
+    const start = { ...idle, emotion, afterLine: true };
+    const rows = sample(start, 60);
+    const away = rows.findIndex(r => r.p.x >= 9);
+    assert.ok(away > 0 && rows[away].t > 4, emotion);
+    assert.ok(rows.filter(({ t, p }) => t > 20 && p.x >= 9).length > 3);
+    assert.ok(rows.slice(away).some(({ p }) => p.x < 3), emotion);
+    assert.ok(rows.every(({ p }, i) => !i || Math.abs(p.x - rows[i-1].p.x) < 0.95));
+    for (const block of [{ afterLine: false }, { talking: true }, { presenting: true }]) {
+      assert.ok(sample({ ...start, ...block }, 20).every(({ p }) => p.x < 5));
+    }
+  }
+  const input: Signal = { ...idle, emotion: "nod", afterLine: true };
+  const step = motion(input, seeded());
+  let x = 0;
+  for (let i = 0; i < 360 && x < 9; i++) x = step(input, 1 / 30).pose.x;
+  assert.ok(x >= 9);
+  const replay = { ...input, afterLine: false, talking: true, voiceDriven: true };
+  assert.equal(step(replay, 0).pose.x, x);
+  for (let i = 0; i < 45; i++) {
+    const next = step(replay, 1 / 30).pose.x;
+    assert.ok(Math.abs(next - x) < 1.6);
+    x = next;
+  }
+  assert.ok(Math.abs(x) < 1.2);
+});
+
 test("발표 중 1분 동안 시선을 고정하고 발표자 마이크로는 입을 움직이지 않는다", () => {
   for (const emotion of ["listening", "nod"] as const) {
     const signal = { ...idle, emotion, presenting: true, listenLevel: 0.8, intensity: 0.5 };
