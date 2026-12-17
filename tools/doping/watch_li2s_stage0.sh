@@ -1,23 +1,125 @@
 #!/usr/bin/env bash
 # watch_li2s_stage0.sh — Li₂S 양극 도핑 0 단계 kgy 런 감시 ('서버매니저' ⑤ 화면 꼴 · 러너 run_li2s_stage0_kgy.sh 의 실행 폴더를 읽기만 한다).
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s0_kgy_run1'
+#   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s03_kgy_run1'   (S0-3 — 폴더를 보고 알아서 S0-3 화면)
 #   bash tools/doping/watch_li2s_stage0.sh --selftest        (가짜 실행 폴더 · 음성 포함)
-#   환경: TMUX_SESSION (기본 li2s_s0) · COLS (줄 자르기 · 기본 150)
+#   환경: TMUX_SESSION (기본 S0-1 li2s_s0 · S0-3 li2s_s03) · COLS (줄 자르기 · 기본 150)
 # 보는 것: tmux · 러너 PID (kill -0 — pgrep 로 세지 않는다) · 단계 표 [대기|진행|끝|멈춤] (UMA 묶음 다섯 · 고르기 · 풀어낸 · QE 1–11 · 회수) ·
 #          UMA 기록 수 / 계획 · 실패 · 자리바뀜 · 최근 배치 중간값 · 남은 시간 어림 · QE 지금 역할 (반복 · 정확도 · 에너지 · k · 메모리 어림 · 경과) ·
 #          GPU 지금 / 최대 (gpumem.csv) · ⚠ 경고 (⛔ 줄 · Traceback · QE 오류 · 미수렴 · 메모리 · 러너가 끝 표시 없이 사라짐) · 끝 · 판정 (verdict.txt).
+#          U 단계에서 기록이 아직 0 인 묶음은 [대기] (조각이 그 묶음에 아직 안 왔다 · 12-17 고침 — 전에는 [진행] 으로 찍혔다).
+#          S0-3 (run.mode = S03 · neb_meta.json): 단계 표 CHECK · NEB · 회수 + 묶음마다 경로 수 [대기|진행|끝|멈춤] · 경로 기록 / 계획 · 실패 ·
+#          표지 (안장점 하나 아님 · site_reconstructed) · 최근 경로 중간값 · 남은 시간 어림 · 조각마다 지금 경로 (단계 · NEB 걸음 · fmax · CI 켬/끔).
 # ⛔ 이 도구가 못 하는 것: 판정하지 않는다 (판정 줄은 구동기가 쓴 verdict.txt 를 옮길 뿐) · 아무것도 고치거나 끄지 않는다 ·
-#    남은 시간은 최근 배치 중간값 × 남은 배치 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다.
+#    남은 시간은 최근 배치 (경로) 중간값 × 남은 수 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다 ·
+#    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다.
 set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }
 short() { local h="${HOME%/}"; if [ -n "$h" ]; then sed "s#${h}/#~/#g; s#${h}\$#~#g"; else cat; fi; }
 
+cell() {   # $1 끝 조건 (0/1) · $2 진행 조건 · $3 멈춤 조건
+  if [ "$1" = 1 ]; then echo "[끝]"; elif [ "$3" = 1 ]; then echo "[멈춤]"; elif [ "$2" = 1 ]; then echo "[진행]"; else echo "[대기]"; fi; }
+
+show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
+  local R="$1" S="${TMUX_SESSION:-li2s_s03}" now phase since msg stop_phase
+  now=$(date '+%F %T')
+  echo "══ Li₂S 0 단계 S0-3 · UMA NEB · kgy · $now ══"
+  phase=$(sed -n 's/^PHASE=//p' "$R/state.txt" 2>/dev/null); since=$(sed -n 's/^SINCE=//p' "$R/state.txt" 2>/dev/null)
+  msg=$(sed -n 's/^MSG=//p' "$R/state.txt" 2>/dev/null)
+  stop_phase=""; [ -e "$R/STOPPED.txt" ] && stop_phase=$(sed -n 's/^PHASE=//p' "$R/STOPPED.txt" | head -1)
+  local tm="없음" rp rl="PID 파일 없음"
+  command -v tmux >/dev/null 2>&1 && tmux has-session -t "$S" 2>/dev/null && tm="$S 살아 있음"
+  rp=$(cat "$R/runner.pid" 2>/dev/null)
+  if [ -n "$rp" ]; then if kill -0 "$rp" 2>/dev/null; then rl="러너 PID $rp 살아 있음"; else rl="러너 PID $rp 없음"; fi; fi
+  echo "tmux    $tm · $rl"
+  echo "폴더    $R" | short
+  echo "단계    지금 ${phase:-—} (${since:-—}) · ${msg:-—}"
+
+  # 경로 기록 (줄마다 한 경로 — 판정은 구동기가 한다)
+  local -A N C F G
+  local fam total tot=0 failed=0 flg=0 saddle=0 site=0 files curfam=""
+  for fam in CuI Zr8c Zr4b; do N[$fam]=$(sed -n "s/^N_${fam}=//p" "$R/plan.txt" 2>/dev/null); C[$fam]=0; F[$fam]=0; G[$fam]=0; done
+  total=$(sed -n 's/^PATHS=//p' "$R/plan.txt" 2>/dev/null)
+  files=$(ls "$R"/neb/paths.s*of*.jsonl 2>/dev/null)
+  if [ -n "$files" ]; then
+    while IFS=' ' read -r fam c f g sd sr; do C[$fam]=$c; F[$fam]=$f; G[$fam]=$g; saddle=$((saddle + sd)); site=$((site + sr)); done < <(
+      cat $files | awk '
+        { if (match($0, /"family": "[A-Za-z0-9]+"/)) { fm = substr($0, RSTART + 11, RLENGTH - 12) } else next
+          c[fm]++
+          if ($0 ~ /"state": "failed"/) f[fm]++
+          if ($0 ~ /"state": "flagged"/) g[fm]++
+          if ($0 ~ /"flags": \[[^]]*안장점 하나 아님/) sd[fm]++
+          if ($0 ~ /"flags": \[[^]]*site_reconstructed/) sr[fm]++ }
+        END { for (k in c) print k, c[k], f[k] + 0, g[k] + 0, sd[k] + 0, sr[k] + 0 }')
+  fi
+  for fam in CuI Zr8c Zr4b; do tot=$((tot + ${C[$fam]:-0})); failed=$((failed + ${F[$fam]:-0})); flg=$((flg + ${G[$fam]:-0})); done
+  local cf; for cf in "$R"/neb/cur.s*of*.txt; do [ -e "$cf" ] && curfam="$curfam $(sed -n 's/^PATH=[0-9]* \([A-Za-z0-9]*\):.*/\1/p' "$cf")"; done
+  local ck=0 cp=0 cs=0 ne=0 np=0 ns=0 ce=0 cc=0 cx=0
+  [ -e "$R/neb_meta.json" ] && ck=1; [ "$phase" = CHECK ] && cp=1; [ "$stop_phase" = CHECK ] && cs=1
+  [ -n "$total" ] && [ "$tot" -ge "$total" ] && [ "$failed" = 0 ] && ne=1; [ "$phase" = N ] && np=1; [ "$stop_phase" = N ] && ns=1
+  [ -d "$R/neb_collect" ] && [ "$stop_phase" != C ] && ce=1; [ "$phase" = C ] && cc=1; [ "$stop_phase" = C ] && cx=1
+  echo "단계표  CHECK $(cell $ck $cp $cs) · NEB $(cell $ne $np $ns) · 회수 $(cell $ce $cc $cx)"
+  local line="" e p s
+  for fam in CuI Zr8c Zr4b; do
+    e=0; p=0; s=0
+    [ -n "${N[$fam]}" ] && [ "${C[$fam]:-0}" -ge "${N[$fam]}" ] && [ "${F[$fam]:-0}" = 0 ] && e=1
+    [ "$phase" = N ] && { [ "${C[$fam]:-0}" -gt 0 ] || case " $curfam " in *" $fam "*) true;; *) false;; esac; } && p=1
+    [ "${F[$fam]:-0}" -gt 0 ] && s=1
+    line="$line $fam ${C[$fam]:-0}/${N[$fam]:-?} $(cell $e $p $s) ·"
+  done
+  echo "        경로${line% ·}"
+  if [ -n "$files" ]; then
+    local med rem eta nsh
+    med=$(cat $files | tail -n 100 | awk '{ if (match($0, /"wall_s": [0-9.]+/)) print substr($0, RSTART + 10, RLENGTH - 10) }' | sort -n \
+          | awk '{a[NR]=$1} END {if (NR) printf "%.1f", a[int((NR+1)/2)]}')
+    nsh=$(ls "$R"/neb_s*.pid 2>/dev/null | wc -l); [ "$nsh" -ge 1 ] || nsh=1
+    rem=$(( ${total:-0} - tot )); [ "$rem" -lt 0 ] && rem=0
+    eta="—"; [ -n "$med" ] && [ "$rem" -gt 0 ] && eta=$(awk -v m="$med" -v r="$rem" -v n="$nsh" 'BEGIN {printf "%.1f h", m * r / n / 3600}')
+    [ "$rem" -eq 0 ] && eta="0"
+    echo "NEB     경로 $tot/${total:-?} · 실패 $failed · 표지 $flg (안장점 하나 아님 $saddle · site $site) · 최근 중간값 ${med:-—} s/경로 · 남은 ≈ $eta (조각 $nsh)"
+  else
+    echo "NEB     경로 0/${total:-?} (아직)"
+  fi
+  local sh pth stg stp fm tt info
+  for cf in "$R"/neb/cur.s*of*.txt; do
+    [ -e "$cf" ] || continue
+    sh=$(basename "$cf" .txt | sed 's/^cur\.s\([0-9]*\)of\([0-9]*\)$/\1\/\2/')
+    pth=$(sed -n 's/^PATH=//p' "$cf"); stg=$(sed -n 's/^STAGE=//p' "$cf"); stp=$(sed -n 's/^STEP=//p' "$cf")
+    fm=$(sed -n 's/^FMAX=//p' "$cf"); tt=$(sed -n 's/^TIME=//p' "$cf")
+    info="${stg:-—}"; [ -n "$stp" ] && info="$info · 걸음 $stp"; [ -n "$fm" ] && info="$info · fmax $fm"
+    echo "지금    조각 $sh — ${pth:-—} · $info (${tt:-—})"
+  done
+
+  local gnow gmax
+  gnow=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1 | sed 's/, */ \/ /')
+  gmax=$(awk -F', *' '$2 ~ /^[0-9]+$/ && $2 + 0 > m {m = $2 + 0} END {if (m) print m}' "$R/gpumem.csv" 2>/dev/null)
+  echo "GPU     지금 ${gnow:-—} MiB · 최대 ${gmax:-—} MiB (이 런 동안)"
+
+  local w=""
+  [ "$failed" -gt 0 ] && w="$w 실패 경로 $failed (멈춤 자리 — 사용자 결정) ·"
+  w="$w$(cat "$R"/logs/neb_s*.log "$R/logs/check.log" "$R/logs/neb_plan.log" "$R/logs/driver.log" "$R/logs/neb_collect.log" 2>/dev/null \
+         | grep -a -m2 -E '⛔|Traceback' | tr '\n' ' ' | cut -c1-200)"
+  case "$msg" in *"GPU 대기"*) w="$w $msg ·";; esac
+  if [ -n "$rp" ] && ! kill -0 "$rp" 2>/dev/null && [ ! -e "$R/END.txt" ] && [ ! -e "$R/STOPPED.txt" ]; then
+    w="$w 러너가 끝 · 멈춤 표시 없이 사라졌다 (S0-3 노트 '다시 붙는 법') ·"
+  fi
+  [ -n "$w" ] && echo "⚠ 경고  ${w% ·}"
+  if [ -e "$R/END.txt" ]; then echo "끝      $(cat "$R/END.txt") — 회수 블록을 붙인다"
+  elif [ -e "$R/STOPPED.txt" ]; then echo "끝      멈춤 ($stop_phase) — $(tail -n +2 "$R/STOPPED.txt" | tr '\n' ' ' | cut -c1-200)"
+  fi
+  if [ -e "$R/verdict.txt" ]; then   # 구동기가 쓴 판정 줄을 나눠서 (S0-3 · G0 ⑥ · G0 · 멈춘 자리 — 줄 자르기에 안 잘리게) · 글자는 그대로
+    sed -e 's/^판정 /판정    /' -e 's/) · G0 ⑥ /)\n        G0 ⑥ /' -e 's/ — G0 숫자/\n        G0 숫자/' \
+        -e 's/ · 멈춘 자리: /\n        멈춘 자리: /' "$R/verdict.txt"
+  fi
+}
+
 show() {   # $1 = 실행 폴더
   local R="$1" S="${TMUX_SESSION:-li2s_s0}" now phase since msg sp stop_phase
+  if [ -d "$R" ] && { [ -e "$R/neb_meta.json" ] || [ "$(cat "$R/run.mode" 2>/dev/null)" = S03 ]; }; then show_s03 "$R"; return 0; fi
   now=$(date '+%F %T')
   echo "══ Li₂S 0 단계 · kgy · $now ══"
-  if [ ! -d "$R" ]; then echo "폴더    $R — 없다 (블록 S0-1 이 아직 안 돌았다)" | short; return 0; fi
+  if [ ! -d "$R" ]; then echo "폴더    $R — 없다 (블록이 아직 안 돌았다)" | short; return 0; fi
   phase=$(sed -n 's/^PHASE=//p' "$R/state.txt" 2>/dev/null); since=$(sed -n 's/^SINCE=//p' "$R/state.txt" 2>/dev/null)
   msg=$(sed -n 's/^MSG=//p' "$R/state.txt" 2>/dev/null)
   stop_phase=""; [ -e "$R/STOPPED.txt" ] && stop_phase=$(sed -n 's/^PHASE=//p' "$R/STOPPED.txt" | head -1)
@@ -48,13 +150,11 @@ show() {   # $1 = 실행 폴더
   fi
   for fam in undoped Se CuI Zr8c Zr4b; do done_all=$((done_all + ${C[$fam]:-0})); failed=$((failed + ${F[$fam]:-0})); recon=$((recon + ${X[$fam]:-0})); done
 
-  cell() {   # $1 끝 조건 (0/1) · $2 진행 조건 · $3 멈춤 조건
-    if [ "$1" = 1 ]; then echo "[끝]"; elif [ "$3" = 1 ]; then echo "[멈춤]"; elif [ "$2" = 1 ]; then echo "[진행]"; else echo "[대기]"; fi; }
   local line="" e p s
   for fam in undoped Se CuI Zr8c Zr4b; do
     e=0; p=0; s=0
     [ -n "${N[$fam]}" ] && [ "${C[$fam]:-0}" -ge "${N[$fam]}" ] && e=1
-    [ "$phase" = U ] && p=1
+    [ "$phase" = U ] && [ "${C[$fam]:-0}" -gt 0 ] && p=1      # 기록이 아직 0 이면 [대기] (조각이 그 묶음에 아직 안 왔다)
     [ "$stop_phase" = U ] && s=1
     line="$line $fam $(cell $e $p $s) ·"
   done
@@ -165,6 +265,8 @@ if [ "${1:-}" = "--selftest" ]; then
   t = "기록 5/8 · 실패 1 · 자리바뀜 1" "UMA 기록 · 실패 · 자리바뀜 셈"
   t = "CuI 2/3" "묶음별 셈"
   t = "undoped [끝] · Se [끝] · CuI [진행]" "단계표 — 다 된 묶음은 끝 · 도는 묶음은 진행"
+  t = "Zr8c [진행] · Zr4b [대기]" "단계표 — U 단계라도 기록 0 인 묶음은 [대기] (12-17 고침)"
+  t ! "Zr4b [진행]" "음성: 기록 0 인 묶음을 [진행] 으로 찍지 않는다"
   t = "최근 중간값 3.0 s/배치 · 남은 ≈ 0.0 h (조각 2)" "중간값 · 남은 시간 어림 (조각 수로 나눔)"
   t = "최대 7300 MiB" "GPU 최대 — 숫자 아닌 줄은 버림"
   t = "폴더    ~/run1" "경로는 ~ 로 줄인다"
@@ -217,7 +319,46 @@ EOF
   t = "QE      마지막 CuI_second · 반복 7" "끝난 뒤에는 '마지막' 역할"
   t ! "· 경과 " "음성: 끝난 뒤에는 경과를 안 낸다 (멈춘 시계)"
   OUT=$(HOME="$T" bash "$SELF" "$T/none")
-  t = "없다 (블록 S0-1 이 아직 안 돌았다)" "실행 폴더가 없으면 그렇게 말한다"
+  t = "없다 (블록이 아직 안 돌았다)" "실행 폴더가 없으면 그렇게 말한다"
+  # S0-3 — 도는 중 (조각 둘 · 경로 3/5 · 표지 하나)
+  nrec() { printf '{"schema": "li2s_s03_neb/v1", "path_id": "%s", "idx": %s, "family": "%s", "kind": "escape", "state": "%s", "flags": [%s], "wall_s": %s, "profile": {}}\n' "$@"; }
+  R4="$T/run4"; mkdir -p "$R4/neb" "$R4/logs"
+  printf 'MODE=S03\nPATHS=5\nN_CuI=2\nN_Zr8c=2\nN_Zr4b=1\nESC=3\nFIRST=1\nFAR=1\nSPEC=x\n' > "$R4/plan.txt"; echo S03 > "$R4/run.mode"
+  printf 'PHASE=N\nSINCE=2026-12-17 10:00:00\nMSG=UMA NEB — 조각 2 도는 중\n' > "$R4/state.txt"
+  { nrec 'CuI:escape:28->7|o' 1 CuI ok '' 90.0; nrec 'CuI:far:53->14|o' 2 CuI flagged '"안장점 하나 아님"' 110.0; } > "$R4/neb/paths.s0of2.jsonl"
+  { nrec 'Zr8c:escape:28->6|o' 3 Zr8c ok '' 100.0; } > "$R4/neb/paths.s1of2.jsonl"
+  printf 'PATH=4 Zr8c:escape:28->7|o\nSTAGE=NEB CI 켬\nSTEP=312\nFMAX=0.0410\nTIME=10:20:00\n' > "$R4/neb/cur.s0of2.txt"
+  printf 'PATH=5 Zr8c:far:12->42|o\nSTAGE=끝점 이완\nSTEP=\nFMAX=\nTIME=10:21:00\n' > "$R4/neb/cur.s1of2.txt"
+  : > "$R4/neb_s0.pid"; : > "$R4/neb_s1.pid"; echo $$ > "$R4/runner.pid"; : > "$R4/neb_meta.json"
+  OUT=$(HOME="$T" bash "$SELF" "$R4")
+  t = "══ Li₂S 0 단계 S0-3 · UMA NEB · kgy ·" "S0-3 폴더면 S0-3 화면 (run.mode · neb_meta)"
+  t = "단계표  CHECK [끝] · NEB [진행] · 회수 [대기]" "S0-3 단계표 — CHECK 끝 · NEB 진행 · 회수 대기"
+  t = "경로 CuI 2/2 [끝] · Zr8c 1/2 [진행] · Zr4b 0/1 [대기]" "S0-3 묶음마다 경로 수 — 끝 · 진행 · 기록 0 은 대기"
+  t = "NEB     경로 3/5 · 실패 0 · 표지 1 (안장점 하나 아님 1 · site 0) · 최근 중간값 100.0 s/경로 · 남은 ≈ 0.0 h (조각 2)" "S0-3 경로 셈 · 표지 · 중간값 · 남은 어림"
+  t = "지금    조각 0/2 — 4 Zr8c:escape:28->7|o · NEB CI 켬 · 걸음 312 · fmax 0.0410 (10:20:00)" "조각 지금 경로 — NEB 걸음 · fmax · CI 켬"
+  t = "지금    조각 1/2 — 5 Zr8c:far:12->42|o · 끝점 이완 (10:21:00)" "조각 지금 경로 — 끝점 이완 (걸음 · fmax 없음)"
+  t ! "⚠ 경고" "음성: 표지 (기록만) 는 경고가 아니다"
+  { nrec 'Zr4b:escape:0->28|o' 5 Zr4b failed '' 50.0; } >> "$R4/neb/paths.s1of2.jsonl"
+  printf 'PHASE=N\nUMA NEB: 조각 1 rc=2 (⛔ 경로 5/5 Zr4b:escape:0->28|o — NEB 미수렴 (멈춤 · 사용자 결정))\n' > "$R4/STOPPED.txt"
+  printf 'PHASE=STOP\nSINCE=x\nMSG=멈춤\n' > "$R4/state.txt"
+  echo "판정 S0-3 멈춤 (사용자 결정) (경로 4/5 · 실패 1 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0)) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤) · 멈춘 자리: UMA NEB: 조각 1 rc=2" > "$R4/verdict.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R4")
+  t = "Zr4b 1/1 [멈춤]" "실패 경로가 있는 묶음은 [멈춤]"
+  t = "NEB [멈춤]" "N 에서 멈추면 NEB [멈춤]"
+  t = "실패 경로 1 (멈춤 자리 — 사용자 결정)" "⚠ 실패 경로 경고"
+  t = "판정    S0-3 멈춤 (사용자 결정) (경로 4/5" "판정 — verdict.txt 의 S0-3 부분"
+  t = "        G0 숫자 판정은 아직" "판정 — G0 는 다음 줄"
+  t = "        멈춘 자리: UMA NEB: 조각 1 rc=2" "판정 — 멈춘 자리는 그다음 줄"
+  t = "끝      멈춤 (N) — UMA NEB" "끝 줄 — 멈춘 자리"
+  rm -f "$R4/STOPPED.txt" "$R4/verdict.txt"; sed -i '$d' "$R4/neb/paths.s1of2.jsonl"
+  { nrec 'Zr8c:far:12->42|o' 4 Zr8c ok '' 30.0; nrec 'Zr4b:escape:0->28|o' 5 Zr4b ok '' 40.0; } >> "$R4/neb/paths.s1of2.jsonl"
+  mkdir -p "$R4/neb_collect"; date > "$R4/END.txt"; printf 'PHASE=END\nSINCE=x\nMSG=끝\n' > "$R4/state.txt"
+  echo "판정 S0-3 기준 채움 (경로 5/5 · 실패 0 · 표지 1 (안장점 하나 아님 1 · site_reconstructed 0) · 먼 경로 비대칭 0 — 기록만) · G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5) — G0 숫자 판정은 아직 (S0-4 · S0-5 뒤)" > "$R4/verdict.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R4")
+  t = "단계표  CHECK [끝] · NEB [끝] · 회수 [끝]" "끝난 S0-3 — 단계표 다 끝"
+  t = "판정    S0-3 기준 채움 (경로 5/5" "판정 — S0-3 기준 채움"
+  t = "        G0 ⑥ 고르기 됨 (Zr · Cu/I 탈출 홉 하나씩 → S0-5)" "판정 — G0 ⑥ 고르기는 다음 줄 (줄 자르기에 안 잘린다)"
+  t = "남은 ≈ 0 (조각 2)" "다 끝나면 남은 0"
   PG="pg""rep"; n=$((n + 1)); if grep -v '^\s*#' "$SELF" | grep -q "$PG"; then echo "  ✗ 음성: 감시가 프로세스 이름 검색으로 센다 (자기 자신을 센다)"; else ok=$((ok + 1)); echo "  ✓ 프로세스 이름 검색을 안 쓴다 (PID 파일 · kill -0)"; fi
   echo "selftest: $ok/$n"; [ "$ok" = "$n" ]; exit $?
 fi

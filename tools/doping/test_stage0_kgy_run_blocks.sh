@@ -13,7 +13,9 @@
 # 진짜: li2s_stage0_run.py · run_li2s_stage0_kgy.sh · watch_li2s_stage0.sh · li2s_screen.py · li2s_orbits.py · build_neb_inputs.py ·
 #   qe_gpu_runtime.sh · ASE · numpy · tmux · flock · git (가짜 원격 · 실제 commit / push).
 # 바꾸는 것: 블록 · 줄의 봉인 해시와 매니페스트 지문 — 가짜 체크포인트 해시로 다시 봉인한 매니페스트를 쓴다 (봉인 해시가 체크포인트 해시를 품는다).
-#   나머지 지문 열둘은 노트 그대로 대조한다 (노트 지문이 작업 폴더 파일과 다르면 양성이 빨강).
+#   나머지 지문 열둘은 노트 그대로 대조한다 (노트 지문이 핀 판 파일과 다르면 양성이 빨강).
+# 핀 판 (12-17): S0-1 블록이 박은 도구 지문은 커밋 fdabc0e8d 의 파일이다 (그 뒤 S0-3 이 구동기 · 러너 · 감시를 넓혔다 · S0-1 은 회수 끝) —
+#   시험 원격 · 지문 대조 · 가짜 pw.x 가 부르는 구동기는 작업 폴더가 아니라 그 커밋에서 꺼낸다 (S01_PIN=<커밋> 으로 바꿀 수 있다 · 히스토리에 없으면 멈춤).
 #
 # ⛔ 이 도구가 못 하는 것
 #   · 진짜 UMA · 진짜 QE 의 수치 · 시간 · GPU 메모리 · kgy 의 ldd 꼴 · fairchem 2.21.0 이 체크포인트를 여는 실제 길을 확인하지 못한다 (전부 대역).
@@ -30,6 +32,7 @@ SHELLM=db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/mp/manifest_shell.json
 O_REL=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0
 SNAP=be2896459a03fcde05e20d2fcefd11f450601fce
 FHOST=kgy-fake-host
+PIN=${S01_PIN:-fdabc0e8d}   # S0-1 블록 지문이 박은 도구 판 (노트 ## 블록 S0-1 · 12-16)
 
 PY_BIN=""
 for cand in "${PY_TEST:-}" "$(command -v python3 2>/dev/null || true)"; do
@@ -38,6 +41,7 @@ done
 [ -n "$PY_BIN" ] || { echo "⛔ numpy · scipy · ase 가 있는 python 을 못 찾았다"; exit 2; }
 for c in tmux flock git timeout sha256sum gzip; do command -v $c >/dev/null 2>&1 || { echo "⛔ $c 가 없다"; exit 2; }; done
 
+PIN_FULL=$(git -C "$REPO" rev-parse -q --verify "$PIN^{commit}" 2>/dev/null) || { echo "⛔ 핀 판 $PIN 이 저장소 히스토리에 없다 (얕은 복제?) — S01_PIN"; exit 2; }
 SEAL_REAL=$("$PY_BIN" -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["seal"]["sha256"])' "$REPO/$M/manifest.json")
 MAN_REAL=$(sha256sum < "$REPO/$M/manifest.json" | cut -c1-64)
 CARD_REAL=$(sha256sum < "$REPO/$CARD" | cut -c1-64)
@@ -68,7 +72,12 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p "$T/bin" "$T/tmp" "$T/fixture" "$T/stub/common" "$T/stub/fc" "$T/stub/fc219" "$T/fakempi/bin" "$T/fakempi/lib" \
-         "$T/fakecuda/lib" "$T/fakenv/lib"
+         "$T/fakecuda/lib" "$T/fakenv/lib" "$T/pin"
+PINDIR=$T/pin   # 핀 판의 도구 · 매니페스트 · 카드 · 결정 원장 · MP 껍질 (git archive — 작업 폴더의 S0-3 변경과 섞지 않는다)
+git -C "$REPO" archive "$PIN_FULL" -- tools/doping tools/sei tools/cascade tools/lib "$M" "$CARD" db/governance/decisions.json "$SHELLM" \
+  | tar -xf - -C "$PINDIR" || { echo "⛔ 핀 판 $PIN 꺼내기 실패"; exit 2; }
+[ "$(sha256sum < "$PINDIR/$M/manifest.json" | cut -c1-64)" = "$MAN_REAL" ] && [ "$(sha256sum < "$PINDIR/$CARD" | cut -c1-64)" = "$CARD_REAL" ] \
+  || { echo "⛔ 핀 판의 매니페스트 · 카드가 작업 폴더와 다르다 — S0-1 블록 지문을 새로 봐야 한다"; exit 2; }
 
 # ---------------------------------------------------------------- 가짜 체크포인트
 printf 'fake uma-s-1p1 checkpoint bytes (stage0 kgy run-block test)\n' > "$T/fixture/uma.pt"
@@ -210,7 +219,7 @@ if not txt.strip():
                      '     bad line in namelist &control: "" (error could be in the previous line)\n'
                      ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n')
     sys.exit(1)
-sys.path.insert(0, '$REPO/tools/doping')
+sys.path.insert(0, '$PINDIR/tools/doping')
 import li2s_stage0_run as D
 role = os.path.basename(os.getcwd())
 if os.environ.get('FAKE_PW_CPU') == '1':
@@ -229,10 +238,8 @@ chmod +x "$T/bin/nvidia-smi" "$T/bin/ldd" "$T/bin/hostname" "$T/fakempi/bin/mpir
 mk_base() {  # mk_base <bare 경로> <good|tamper> — 봉인 해시를 찍는다
   local S=$T/seed_$2 out
   rm -rf "$S"; mkdir -p "$S"
-  ( cd "$REPO" && { git ls-files -co --exclude-standard -- tools/doping tools/sei tools/cascade tools/lib "$M"
-                    printf '%s\n' "$CARD" db/governance/decisions.json "$SHELLM"; } | grep -v '/_mut[0-9]*_' | sort -u | tar -cf - -T - ) \
-    | tar -xf - -C "$S" || return 1
-  out=$("$PY_BIN" - "$S/$M/manifest.json" "$FAKE_CK" "$2" "$REPO/tools/doping" <<'PY'
+  cp -a "$PINDIR/." "$S/" || return 1
+  out=$("$PY_BIN" - "$S/$M/manifest.json" "$FAKE_CK" "$2" "$PINDIR/tools/doping" <<'PY'
 import json, sys
 p, ck, var, tools = sys.argv[1:5]
 sys.path.insert(0, tools)
@@ -342,8 +349,8 @@ echo "== 구조 — 노트에서 꺼낸 블록"
 B1_FIRST=$(printf '%s\n' "$B1_0" | head -1); BC_FIRST=$(printf '%s\n' "$BC_0" | head -1)
 case "$B1_FIRST" in 'set +H; echo "kgy — GPU run'*'CPU 는 검사만'*) say "s01 S0-1 첫 줄이 GPU run · CPU 검사 범위를 먼저 말한다" 0;; *) say "s01 S0-1 첫 줄" 1;; esac
 case "$BC_FIRST" in *'검사용'*'run 아님'*) say "s02 회수 첫 줄이 '검사용 … run 아님' 을 먼저 말한다" 0;; *) say "s02 회수 첫 줄" 1;; esac
-( cd "$REPO" && printf '%s\n' "$B1_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
-say "s03 S0-1 지문 열셋 = 작업 폴더 파일 (노트 지문이 낡지 않았다)" $?
+( cd "$PINDIR" && printf '%s\n' "$B1_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
+say "s03 S0-1 지문 열셋 = 핀 판 ${PIN:0:9} 의 파일 (노트 지문이 낡지 않았다)" $?
 [ "$(printf '%s\n' "$B1_0" | grep -acE '"[0-9a-f]{64}  [^"]+"')" = 13 ]; say "s04 지문 줄이 열셋" $?
 { [ "$(printf '%s\n' "$B1_0" | grep -c "SEAL=$SEAL_REAL")" = 1 ] && [ "$(printf '%s\n' "$BC_0" | grep -c "SEAL=$SEAL_REAL")" = 1 ] \
   && [[ $FIXT_0 == *"--expect-seal $SEAL_REAL "* ]]; }; say "s05 S0-1 · 회수 · fix-tail 이 봉인 매니페스트의 봉인 해시를 쓴다" $?

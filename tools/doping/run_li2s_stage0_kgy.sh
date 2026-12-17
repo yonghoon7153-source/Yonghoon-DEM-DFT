@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Li₂S 양극 도핑 0 단계 — kgy 러너: S0-1 (UMA 이완 → 고르기 · 풀어낸 상태 · 앞방향 11 · QE 입력) → S0-2 (QE scf 11 · GPU) → 회수.
-# (트랙 Li₂S 양극 도핑 · 1저자 = 재민 · 계산 쪽 결정 = 사용자 · 블록 노트 kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md)
+# Li₂S 양극 도핑 0 단계 — kgy 러너: S0-1 (UMA 이완 → 고르기 · 풀어낸 상태 · 앞방향 11 · QE 입력) → S0-2 (QE scf 11 · GPU) → 회수 ·
+#   MODE=S03 이면 S0-3 (UMA NEB — 회수된 S0 원자료의 C* · 풀어낸 상태에서 탈출 · 첫 껍질 · 먼 경로 → E3 줄 · G0 ⑥ 고르기).
+# (트랙 Li₂S 양극 도핑 · 1저자 = 재민 · 계산 쪽 결정 = 사용자 · 블록 노트 kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md ·
+#  S0-3 블록 노트 kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md)
 #
 #   PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인 sha256> [NSHARD=2] [GPU_WAIT_MAX=21600] \
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W 저장소 worktree> <R 실행 폴더>        (tmux 안에서)
+#   MODE=S03 PY=<uma python> SEAL=<봉인> SRC=<S0 원자료 · 저장소 상대> SRC_SUMS=<그 SHA256SUMS 의 sha256> EXPECT_PLAN=<경로 수> \
+#     [NSHARD=2] bash tools/doping/run_li2s_stage0_kgy.sh <W> <R>                       (tmux 안에서 · pw.x 안 씀)
 #   bash tools/doping/run_li2s_stage0_kgy.sh --selftest
+#
+# S0-3 단계: CHECK (봉인 · fairchem/ase 판 · UMA 체크포인트 해시 · 단일점 1 · 원자료 지문 · 경로 계획 = EXPECT_PLAN) →
+#   N (NEB 조각 NSHARD 개 · 배경 · 조각마다 로그 · rc — 처음 멈춤 조건 (끝점 이완 미수렴 · NEB 미수렴 · 판독 실패) 에서 그 조각이 멈추고
+#   다른 조각은 다음 경로 전에 멈춘다) → C (neb-collect — E3 줄 · G0 ⑥ 고르기 · 고르기 불가면 멈춤) → END / STOP.
 #
 # 단계 (state.txt 의 PHASE — watch 가 읽는다):
 #   CHECK  pw.x 링크 (MPI · CUDA) · 빈 입력 머리 (판) · 구동기 check (봉인 · fairchem/ase 판 · UMA 체크포인트 해시 · 단일점 1)
@@ -39,6 +47,12 @@ _ldd_has_cuda() {   # $1 = pw.x · 0 = CUDA 라이브러리가 링크돼 있다
   ldd "$1" 2>/dev/null | grep -aqE '(^|[[:space:]/])libcu(da|dart|dafor|blas|blasLt|fft|solver|rand|sparse)\.so'
 }
 
+_s03_env_ok() {   # MODE=S03 환경 — SRC 는 저장소 안 상대 경로 (절대 · .. 금지) · SRC_SUMS 는 64 자리 16진 · EXPECT_PLAN 은 비지 않음 (0 = 맞음)
+  case "${SRC:-}" in ''|/*|*..*) echo "⛔ SRC 는 저장소 안 상대 경로 (${SRC:-없음})"; return 1;; esac
+  printf '%s' "${SRC_SUMS:-}" | grep -qxE '[0-9a-f]{64}' || { echo "⛔ SRC_SUMS 는 64 자리 16진 (원자료 SHA256SUMS 의 sha256)"; return 1; }
+  [ -n "${EXPECT_PLAN:-}" ] || { echo "⛔ EXPECT_PLAN (블록이 박은 경로 수) 이 없다"; return 1; }
+}
+
 if [ "${1:-}" = "--selftest" ]; then
   T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; ok=0; n=0
   _t() { n=$((n+1)); if [ "$1" = 0 ]; then ok=$((ok+1)); echo "  ✓ $2"; else echo "  ✗ $2"; fi; }
@@ -64,13 +78,22 @@ EOF
   FL='\tlibmpi.so.40 => /x/lib/libmpi.so.40 (0x1)\n\tlibcufft.so.11 => /c/lib/libcufft.so.11 (0x2)\n' _ldd_has_cuda "$T/bin/ldd"; _t $? "ldd 에 libcufft → GPU 빌드"
   FL='\tlibmpi.so.40 => /x/lib/libmpi.so.40 (0x1)\n\tlibgomp.so.1 => /g/libgomp.so.1 (0x2)\n' _ldd_has_cuda "$T/bin/ldd"; [ $? -ne 0 ]; _t $? "음성: CUDA 라이브러리 없음 → CPU 빌드"
   FL='\tlibcurl.so.4 => /u/libcurl.so.4 (0x1)\n' _ldd_has_cuda "$T/bin/ldd"; [ $? -ne 0 ]; _t $? "음성: libcurl 은 CUDA 가 아니다"
+  K=db/raw/x/kgy_s0; H=$(printf '%064d' 7 | tr 0 a)
+  SRC=$K SRC_SUMS=$H EXPECT_PLAN='CuI=2,1,1' _s03_env_ok >/dev/null; _t $? "S0-3 환경: 상대 SRC · 64 자리 지문 · 경로 수 → 맞음"
+  SRC=/abs/$K SRC_SUMS=$H EXPECT_PLAN=x _s03_env_ok >/dev/null; [ $? -ne 0 ]; _t $? "음성: SRC 절대 경로 → 거부"
+  SRC=db/../$K SRC_SUMS=$H EXPECT_PLAN=x _s03_env_ok >/dev/null; [ $? -ne 0 ]; _t $? "음성: SRC 에 .. → 거부"
+  SRC=$K SRC_SUMS=abc EXPECT_PLAN=x _s03_env_ok >/dev/null; [ $? -ne 0 ]; _t $? "음성: SRC_SUMS 가 64 자리 16진이 아니면 거부"
+  SRC=$K SRC_SUMS=$H EXPECT_PLAN= _s03_env_ok >/dev/null; [ $? -ne 0 ]; _t $? "음성: EXPECT_PLAN 이 없으면 거부"
   PATH=$P0
   echo "selftest: $ok/$n"; [ "$ok" = "$n" ]; exit $?
 fi
 
 W=${1:?worktree}; R=${2:?실행 폴더}
 trap '' PIPE   # tmux 창이 닫혀 tee 가 먼저 죽어도 멈춤 기록 · 정리가 끝까지 가게 (echo 가 SIGPIPE 로 러너를 죽이지 않게)
-: "${PY:?PY (uma python 절대경로)}" "${PWX:?PWX (GPU pw.x)}" "${SEAL:?SEAL (봉인 sha256)}"
+MODE=${MODE:-S01}
+case "$MODE" in S01|S03) ;; *) echo "⛔ MODE 는 S01 · S03 ($MODE)"; exit 2;; esac
+: "${PY:?PY (uma python 절대경로)}" "${SEAL:?SEAL (봉인 sha256)}"
+if [ "$MODE" = S03 ]; then _s03_env_ok || exit 2; else : "${PWX:?PWX (GPU pw.x)}"; fi
 NSHARD=${NSHARD:-2}; GPU_WAIT_MAX=${GPU_WAIT_MAX:-21600}; GPU_POLL=${GPU_POLL:-60}; QE_POLL=${QE_POLL:-20}
 mkdir -p "$R/logs" || exit 2
 R=$(cd "$R" && pwd)
@@ -79,7 +102,7 @@ R=$(cd "$R" && pwd)
 if [ "${LI2S_S0_SNAPPED:-0}" != 1 ]; then
   exec 9>>"$R/.runner.lock"
   flock -n 9 || { echo "⛔ 이 실행 폴더에 러너가 이미 돈다 ($R) — 두 번 띄우지 않는다"; exit 3; }
-  for f in "$R"/uma_s*.pid "$R/qe.pid"; do
+  for f in "$R"/uma_s*.pid "$R/qe.pid" "$R"/neb_s*.pid; do
     [ -e "$f" ] || continue
     p=$(cat "$f" 2>/dev/null)
     if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then
@@ -87,11 +110,12 @@ if [ "${LI2S_S0_SNAPPED:-0}" != 1 ]; then
     fi
   done
   TS=$(date +%Y%m%d_%H%M%S)
+  EXTRA=(); [ "$MODE" = S03 ] && EXTRA=("$SRC")   # S0-3 은 S0 원자료 폴더도 떠 간다 (worktree 를 바꿔도 도는 런은 안 바뀐다)
   rm -rf "$R/snap.new" && mkdir -p "$R/snap.new" || exit 2
   ( cd "$W" && tar --exclude='__pycache__' -cf - tools/doping tools/sei tools/cascade tools/lib \
       db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json db/governance/decisions.json \
       db/inputs/li2s_cathode_doping_stage0_2026_12_08 \
-      db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/mp/manifest_shell.json ) | tar -xf - -C "$R/snap.new" \
+      db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/mp/manifest_shell.json ${EXTRA[@]+"${EXTRA[@]}"} ) | tar -xf - -C "$R/snap.new" \
     || { echo "⛔ 도구 스냅숏 실패 ($W)"; exit 2; }
   ( cd "$R/snap.new" && find . -type f ! -name '*.pyc' | LC_ALL=C sort | xargs -d '\n' sha256sum ) > "$R/logs/snap_$TS.sha256"
   rm -rf "$R/snap" && mv "$R/snap.new" "$R/snap" || exit 2
@@ -133,6 +157,54 @@ gpu_wait() {
     sleep "$GPU_POLL"
   done
 }
+sampler() {   # GPU 표본 (30 초) — 러너가 죽으면 같이 끝난다 · 잠금 fd 9 와 화면 (tee) 을 쥐지 않는다
+  ( while kill -0 $$ 2>/dev/null; do printf '%s, %s\n' "$(date +%s)" "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -1)" >> "$R/gpumem.csv"; sleep 30; done ) > /dev/null 2>&1 9>&- &
+  SAMPLER=$!
+}
+
+# ══ S0-3 (MODE=S03) — CHECK → N (NEB 조각) → C (E3 줄 · G0 ⑥) → END
+if [ "$MODE" = S03 ]; then
+  echo S03 > "$R/run.mode"
+  SA=(--src "$SNAP/$SRC" --src-sums "$SRC_SUMS")
+  st CHECK "봉인 · 판 · 체크포인트 · S0 원자료 지문 · 경로 계획"
+  [ -x "$PY" ] || stop "uma python 이 없다 ($PY)"
+  nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits > /dev/null 2>&1 || stop "nvidia-smi 가 안 된다"
+  gpu_wait
+  sampler
+  HF_HUB_OFFLINE=1 drv check --uma-load --write-sw "$R/software.json" > "$R/logs/check.log" 2>&1 \
+    || stop "구동기 check — $(lastbad "$R/logs/check.log")"
+  sed 's/^/[check] /' "$R/logs/check.log"
+  drv neb-plan "${SA[@]}" --expect-plan "$EXPECT_PLAN" > "$R/logs/neb_plan.log" 2>&1 || stop "경로 계획 — $(lastbad "$R/logs/neb_plan.log")"
+  sed 's/^/[plan] /' "$R/logs/neb_plan.log"
+
+  PHASE=N; st N "UMA NEB — 조각 $NSHARD"
+  gpu_wait
+  drv neb-init --run "$R" "${SA[@]}" --expect-plan "$EXPECT_PLAN" >> "$R/logs/driver.log" 2>&1 || stop "neb-init — $(lastbad "$R/logs/driver.log")"
+  SPIDS=()
+  for i in $(seq 0 $((NSHARD - 1))); do
+    rm -f "$R/neb_s$i.rc"
+    ( cd "$R" && HF_HUB_OFFLINE=1 exec "$PY" "$DRV" neb --expect-seal "$SEAL" --run "$R" "${SA[@]}" --shard "$i/$NSHARD" ) >> "$R/logs/neb_s$i.log" 2>&1 &
+    SPIDS[$i]=$!; echo "${SPIDS[$i]}" > "$R/neb_s$i.pid"
+  done
+  st N "UMA NEB — 조각 $NSHARD 도는 중"
+  BAD=
+  for i in $(seq 0 $((NSHARD - 1))); do
+    wait "${SPIDS[$i]}"; rc=$?; echo "$rc" > "$R/neb_s$i.rc"
+    [ "$rc" -eq 0 ] || BAD="$BAD 조각 $i rc=$rc ($(lastbad "$R/logs/neb_s$i.log"))"
+  done
+  SPIDS=()
+  [ -z "$BAD" ] || stop "UMA NEB:$BAD"
+
+  PHASE=C; st C "회수 — E3 줄 · G0 ⑥ 고르기"
+  drv neb-collect --run "$R" "${SA[@]}" > "$R/logs/neb_collect.log" 2>&1 || stop "회수 — $(lastbad "$R/logs/neb_collect.log")"
+  drv status --run "$R" --write-verdict > /dev/null 2>&1
+  date '+%F %T' > "$R/END.txt"
+  PHASE=END; st END "끝 — 회수 블록을 붙인다"
+  echo "[러너] 끝 — $(cat "$R/verdict.txt" 2>/dev/null)"
+  trap - INT TERM HUP
+  cleanup
+  exit 0
+fi
 
 # ── CHECK
 st CHECK "pw.x 링크 · 머리 · 봉인 · 판 · 체크포인트"
