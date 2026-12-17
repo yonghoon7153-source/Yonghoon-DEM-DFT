@@ -105,6 +105,12 @@ D-2026-12-09-dem-req03-gb-theta-uma-amend1 · 강체 경로 · 출력은 그대�
     부모 폴더에 legacy_parent_proof.json · redaction_proof.txt 가 있을 때만 그 모듈을 부른다 (없으면 오늘과 같은 거부) · 구 러너 회수 폴더
     (collect_402147.txt) 의 .postcheck · .receipt 와 PP 를 pseudo_local 밖에서 읽은 출력의 영수증 · 사후 검사는 손으로 만든 것으로 보고 거부한다
     (영수증 · 사후 검사가 실행기 기록인지는 이 둘레까지만 본다 — 서명이 아니다).
+  · (2026-12-17 리뷰 GM) PP 출처: 출력의 PP 블록마다 원소 → 파일 이름이 그 단계 입력 ATOMIC_SPECIES 와 같고 PSEUDO_SHA256 목록 안인지까지 본다 —
+    가리기 전 원래 폴더 (잡 폴더 실제 경로) 는 회수 폴더에서 다시 못 본다 (회수 블록 v2 ② 의 ppid 몫) · UPF 내용 (MD5 줄) 은 안 본다.
+    부모에 어느 단계든 .receipt · .postcheck 가 있으면 --legacy_proof (손 증명) 길로 안 받는다 · 다시 돌리기 장부: 공식 발급은 공용 장부 하나 —
+    GB_RELAX_LEDGER 는 GB_RELAX_LEDGER_TEST_ONLY=1 (시험 전용) 과 같이만 받는다 (두 장부를 다 지우면 못 막는 것은 그대로) ·
+    rmsd · c 두 점 가지 점검의 평균 · 제곱합은 math.fsum (python 판에 안 묶임) — 다른 내적 (_dot · 3 항) 은 내장 sum 그대로라 판마다 끝자리가 갈릴 수 있다
+    (근거는 한 폴더뿐 — 402147 실물 read --relax JSON 이 3.11 · 3.12 둘 다 12-15 판독 기록과 바이트 같음 · 다른 폴더에서 갈리면 그 칸도 fsum 으로).
 """
 import argparse
 import csv
@@ -557,6 +563,7 @@ LEGACY_COLLECT_FILE = "collect_402147.txt"       # 402147 회수 블록 기록 �
 REDACTION_PROOF_FILE = "redaction_proof.txt"     # 가린 회수 증명 — 회수 블록 v2 가 가리기 전 원본과 대조해 적는다 (OUT_SHA256 만 · 2026-12-15)
 RY_BOHR3_TO_KBAR = 147105.07848260711
 STAGE2_LEDGER_FILE = ".gb_relax_ledger.json"   # 저장소 공용 부모 지문 장부 (부모 복사 우회 · stress 실패 이력 추적)
+LEDGER_TEST_SWITCH = "GB_RELAX_LEDGER_TEST_ONLY"   # 시험 전용 — 이 값이 '1' 일 때만 GB_RELAX_LEDGER (다른 장부 경로) 를 받는다 (공식 블록 · 문서는 안 쓴다 · 12-17 리뷰 GM P2-g)
 CSCAN_BRANCH_MAX_DISP_A = 0.8   # c-scan 끝점의 아핀 스케일 기준 구조 대비 최대 원자 변위 상한 (같은 구조 가지)
 CSCAN_BRANCH_RMSD_A = 0.4       # c-scan 끝점의 아핀 스케일 기준 구조 대비 RMSD 상한 (같은 구조 가지)
 REDUCE_T = {"a2": (0.5, 0.0, 0.0), "b2": (0.0, 0.5, 0.0), "ab2": (0.5, 0.5, 0.0)}
@@ -1522,8 +1529,15 @@ def _carried_ok(f):
 
 
 def _stage2_ledger_path():
+    """공용 장부 경로 = 저장소 뿌리 .gb_relax_ledger.json 하나 (공식 발급 · 기록). GB_RELAX_LEDGER (다른 경로) 는 시험 전용 스위치
+    (GB_RELAX_LEDGER_TEST_ONLY=1) 가 같이 있을 때만 받고, 없으면 ValueError — 발급 · 기록 전에 멈춘다 (2026-12-17 리뷰 GM P2-g:
+    부모 폴더 장부를 지우고 새 GB_RELAX_LEDGER 를 주면 공용 장부를 안 읽어 같은 부모에서 두 번째 다시 돌리기가 rc 0 으로 나왔다).
+    ⛔ 못 하는 것: 두 장부 (부모 rerun_ledger.json · 공용 장부) 를 다 지우면 못 막는다 · 시험 스위치를 일부러 주는 사람은 못 막는다 (공식 블록은 안 준다)."""
     env_p = os.environ.get("GB_RELAX_LEDGER")
     if env_p:
+        if os.environ.get(LEDGER_TEST_SWITCH) != "1":
+            raise ValueError(f"GB_RELAX_LEDGER 가 있다 ({env_p}) — 공식 발급 · 기록은 공용 장부 (저장소 뿌리 {STAGE2_LEDGER_FILE}) 하나만 쓴다 "
+                             f"(리뷰 GM P2-g · 다른 장부 경로는 시험 전용 {LEDGER_TEST_SWITCH}=1 과 같이만) — 발급 중단 (쓴 것 없음)")
         return env_p
     return os.path.join(_repo_root(), STAGE2_LEDGER_FILE)
 
@@ -1701,12 +1715,51 @@ def _out_reasons(dirpath, rec, out_path, recorded):
     return [] if ok_r else ["OUT_SHA256불일치" + (f"(가린회수증명거부:{why_r})" if why_r else "")]
 
 
-_PP_SRC_RE = re.compile(r"PseudoPot\.[ \t]*#[ \t]*\d+[ \t]+for[ \t]+\S+[ \t]+read from file:[ \t]*\r?\n[ \t]*(\S+)[ \t]*(?:\r?\n|$)")
+_PP_SRC_RE = re.compile(r"PseudoPot\.[ \t]*#[ \t]*\d+[ \t]+for[ \t]+(\S+)[ \t]+read from file:[ \t]*\r?\n[ \t]*(\S+)[ \t]*(?:\r?\n|$)")   # (원소, 경로)
 _PP_HEAD_RE = re.compile(r"PseudoPot\.\s*#")                                       # PP 머리 (빈칸 너그럽게 · 위 블록으로 다 읽혀야 한다)
 _NTYP_OUT_RE = re.compile(r"(?m)^[ \t]*number of atomic types[ \t]*=[ \t]*(\d+)[ \t]*\r?$")   # QE summary 의 원소 수
 _NTYP_IN_RE = re.compile(r"(?im)^[^!\n]*?(?<![A-Za-z0-9_])ntyp[ \t]*=[ \t]*(\d+)")                # 입력 &SYSTEM 의 ntyp (주석 '!' 뒤는 안 본다)
 _QE_SUMMARY_RE = re.compile(r"(?m)^[ \t]*(?:number of atomic types|number of electrons|number of Kohn-Sham states|kinetic-energy cutoff|"
                             r"charge density cutoff|Exchange-correlation)[ \t]*=")                 # QE summary.f90 머리 줄 (가짜 시험 출력에는 없다)
+
+
+_SPECIES_LINE_RE = re.compile(r"[ \t]*([A-Za-z][A-Za-z0-9_]*)[ \t]+[0-9.eEdD+-]+[ \t]+(\S+)[ \t]*(?:!.*)?\r?")
+
+
+def _input_species(txt):
+    """입력 ATOMIC_SPECIES → {원소 이름: UPF 파일} (카드 줄 다음부터 꼴이 맞는 줄까지) · 카드가 정확히 하나가 아니거나 · 줄이 없거나 · 원소가 겹치면 None
+    (2026-12-17 리뷰 GM P1-2 — 출력 PP 줄의 파일 이름을 원소마다 입력과 맞춘다 · gb_relax_parent_proofs.species_map 과 같은 꼴 · 원소 이름은 QE 라벨 (Li1 꼴) 까지)."""
+    ls = txt.split("\n")
+    idx = [i for i, x in enumerate(ls) if x.strip().upper() == "ATOMIC_SPECIES"]
+    if len(idx) != 1:
+        return None
+    sp = {}
+    for ln in ls[idx[0] + 1:]:
+        m = _SPECIES_LINE_RE.fullmatch(ln)
+        if not m:
+            break
+        if m.group(1) in sp:
+            return None
+        sp[m.group(1)] = m.group(2)
+    return sp or None
+
+
+def _pp_list_names(job_dir):
+    """<잡 폴더>/PSEUDO_SHA256 의 파일 이름 집합 (주석 · 빈 줄 빼고 '<sha256>  <이름>' 꼴만) · 없거나 꼴이 깨졌으면 None (2026-12-17 리뷰 GM P1-2)."""
+    try:
+        txt = open(os.path.join(job_dir, "PSEUDO_SHA256"), encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError):
+        return None
+    names = set()
+    for raw in txt.splitlines():
+        ln = raw.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        m = re.fullmatch(r"[0-9a-f]{64}  ([^/\\\s]+)", ln)
+        if not m:
+            return None
+        names.add(m.group(1))
+    return names or None
 
 
 def _pp_path_label(p, names):
@@ -1731,13 +1784,17 @@ def _pp_source_reasons(out_path, job_dir, in_path=None):
         PP 블록 수 = 원소 수 (출력의 'number of atomic types' · 입력 ntyp · 값이 갈리면 거부 · 둘 다 없으면 PP 블록이 하나는 있어야) — PP 줄을 지운 출력 거부
       · 경로 = 절대 경로 또는 ~/… · '.' '..' 빈 칸 없음 · …/<이 잡 폴더 이름>/pseudo_local/<파일> 만 (이름 = job_dir 의 이름 또는 실제 경로 이름 ·
         회수본은 회수 블록이 ~/work/ibb_jobs/<이름>_<번호> 로 가린다) — 다른 잡의 pseudo_local · ~/work/pseudo_local · 상대 경로 거부
+    2026-12-17 리뷰 GM P1-2: 파일 이름 = 그 단계 입력 (in_path) 의 ATOMIC_SPECIES 에서 그 원소의 UPF · 같은 원소 블록 둘 거부 ·
+      PSEUDO_SHA256 (job_dir) 목록 안 — 가림은 파일 이름을 안 바꾸니 가린 회수본에서도 본다 (입력 · 목록을 못 읽으면 그것도 까닭).
     ⛔ 못 하는 것: PP 머리와 summary 머리 줄이 다 없는 출력 (가짜 시험 출력 · 잘린 출력 · 그 줄들까지 다 지운 출력) 은 가르지 못해 수를 안 본다 ·
-      잡 폴더 이름만 보고 그 위 경로는 안 본다 (같은 이름의 다른 자리는 못 가른다) · 서명이 아니다 (출력 · 영수증을 다 손으로 맞추면 못 막는다)."""
+      잡 폴더 이름만 보고 그 위 경로는 안 본다 (같은 이름의 다른 자리는 못 가른다 — 가린 회수본에서 원래 폴더가 그 잡의 pseudo_local 이었는지는
+      회수 블록 v2 의 가리기 전 대조 (② ppid) 몫이다 · 이 함수는 가린 글만 본다) · 출력의 MD5 줄은 안 본다 · 서명이 아니다 (출력 · 영수증을 다 손으로 맞추면 못 막는다)."""
     try:
         txt = open(out_path, encoding="utf-8", errors="replace").read()
     except OSError:
         return []
-    paths = _PP_SRC_RE.findall(txt)
+    blocks = _PP_SRC_RE.findall(txt)   # [(원소, 경로)]
+    paths = [p for _, p in blocks]
     n_head = len(_PP_HEAD_RE.findall(txt))
     why = []
     if n_head != len(paths):
@@ -1755,16 +1812,50 @@ def _pp_source_reasons(out_path, job_dir, in_path=None):
     bad = sorted({lab for lab in (_pp_path_label(p, names) for p in paths) if lab is not None})
     if bad:
         why.append(f"PP출처≠pseudo_local({','.join(bad)})")
+    if blocks:   # 2026-12-17 리뷰 GM P1-2 — 파일 이름 = 입력 원소별 UPF · PSEUDO_SHA256 목록 안
+        sp = None
+        if in_path is not None:
+            try:
+                sp = _input_species(open(in_path, encoding="utf-8", errors="replace").read())
+            except OSError:
+                sp = None
+        if sp is None:
+            why.append("PP원소대조불가(입력ATOMIC_SPECIES)")
+        else:
+            seen, odd = set(), set()
+            for el, p in blocks:
+                if el in seen or sp.get(el) != os.path.basename(p):
+                    odd.add(el)
+                seen.add(el)
+            if odd:
+                why.append(f"PP파일≠입력원소({','.join(sorted(odd))})")
+        lst = _pp_list_names(job_dir)
+        if lst is None:
+            why.append("PP목록못읽음")
+        elif any(os.path.basename(p) not in lst for p in paths):
+            why.append("PP파일≠PSEUDO_SHA256")
     return why
+
+
+def _runner_records(d):
+    """폴더 맨 위의 실행기 기록 (.receipt · .postcheck · 링크 포함) 이름 목록 — 못 읽으면 ['?'] (있는 것으로 본다 · 손 증명 길을 열지 않는다 · 2026-12-17 리뷰 GM P2-e)."""
+    try:
+        return sorted(fn for fn in os.listdir(d) if fn.endswith((".receipt", ".postcheck")))
+    except OSError:
+        return ["?"]
 
 
 def _legacy_parent_carried(ct, cdir, cin, cout, pp_sha, man, legacy_proof):
     """옮겨 온 상태의 부모가 구 러너 회수 폴더면 영수증 대신 구 러너 부모 증명 → (표지, bad 목록) · 아니면 None (오늘 길) —
     구 러너 회수 폴더가 아니면 None · 그 폴더의 영수증은 --legacy_proof 와 상관없이 거부 (2026-12-16 리뷰 GL R8 — 전 판은 --legacy_proof 를 주면 먼저 None) ·
-    --legacy_proof (손 증명 · FO P0-2) 를 줬거나 증명 파일이 없으면 None (오늘과 같다)."""
+    --legacy_proof (손 증명 · FO P0-2) 를 줬거나 증명 파일이 없으면 None (오늘과 같다).
+    2026-12-17 리뷰 GM P2-e: 그 단계 영수증뿐 아니라 어느 단계든 .receipt · .postcheck 가 있으면 (402147 사본에 01_gb_relax.postcheck 를 더한 꼴) —
+    --legacy_proof 를 줘도 손 증명 길 (None) 로 가기 전에 거부한다 (전 판은 자동 길만 막고 손 증명은 legacy_ok)."""
     if not _legacy_mode(cdir):
         return None
     if os.path.lexists(os.path.join(cdir, ct + ".receipt")):
+        return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
+    if _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 다른 단계의 영수증 · 사후 검사도
         return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
     if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):
         return None
@@ -3232,14 +3323,16 @@ def d3_geoms(geoms):
 
 
 def _rmsd(m, p0, p1):
-    """같은 셀 · 같은 원자 순서의 이동 — 면내 최소 영상 · z 는 그대로 (셀 고정 · QE 는 좌표를 접지 않는다)."""
+    """같은 셀 · 같은 원자 순서의 이동 — 면내 최소 영상 · z 는 그대로 (셀 고정 · QE 는 좌표를 접지 않는다).
+    제곱합은 math.fsum (2026-12-17 리뷰 GM P1-3 · M5 — 내장 sum 은 python 3.12 에서 합산 방식이 바뀌어 3.11 과 끝자리가 갈렸다 ·
+    판독 JSON 의 rmsd_A 가 판마다 달랐다 · fsum 은 정확히 반올림한 합이라 판에 안 묶인다)."""
     to_f = _frac_inplane(m)
     ds = []
     for a, b in zip(p0, p1):
         fa, fb = to_f(a), to_f(b)
         d, _ = _min_image([fb[0] - fa[0], fb[1] - fa[1], fb[2] - fa[2]], m)
         ds.append(d)
-    return math.sqrt(sum(d * d for d in ds) / len(ds)), max(ds)
+    return math.sqrt(math.fsum(d * d for d in ds) / len(ds)), max(ds)
 
 
 def _check_sums(dirpath, man=None):
@@ -3905,6 +3998,14 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
                        "(손으로 만든 증명 거부 · --legacy_proof 와 상관없이)")
         return out
     if here_tags and not present_rcp:
+        if legacy_proof and _runner_records(dirpath):   # 2026-12-17 리뷰 GM P2-e — 영수증 · 사후 검사가 하나라도 있는 폴더는 손 증명 (--legacy_proof) 길로 안 받는다
+            rr = _runner_records(dirpath)
+            out["mode"] = "legacy_hand_receipt"
+            out["receipts"] = {fn.rsplit(".", 1)[0]: "legacy_hand_receipt" for fn in rr}
+            out["bad"] = [f"{fn}:실행기기록있음(손증명거부)" for fn in rr]
+            out["note"] = (f"{', '.join(rr)} 이 있는 폴더 — 손 증명 (--legacy_proof) 은 영수증 · 사후 검사가 하나도 없는 옛 실행기 폴더만 받는다 "
+                           "(리뷰 GM P2-e)")
+            return out
         if legacy_proof:
             ok_l, why_l = _verify_legacy_proof(dirpath, here_tags, legacy_proof, carried_checks=carried_checks, man=man)
             out["pass"] = ok_l
@@ -3971,6 +4072,10 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
             continue
         rp = os.path.join(cdir, ct + ".receipt")
         if not os.path.exists(rp):
+            if legacy_proof and os.path.exists(legacy_proof) and _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 부모에 어느 단계든 영수증 · 사후 검사
+                out["receipts"][f"carried:{ct}"] = "legacy_hand_receipt"
+                bad.append(f"carried:{ct}:부모실행기기록있음(손증명거부)")
+                continue
             if legacy_proof and os.path.exists(legacy_proof):
                 ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, legacy_proof, pp_sha=pp_sha, man=man)
                 if ok_c and man is not None:
@@ -4160,10 +4265,11 @@ def _cscan_branch_check(out_txt, in_txt, exp_cell, c_scale, ref_gb=None, gb_in_t
         _, dv = _min_image([fb[0] - fa[0], fb[1] - fa[1], fb[2] - fa[2]], exp_cell)
         dvs.append(dv)
     n_at = len(dvs)
-    mean_dv = [sum(v[q] for v in dvs) / n_at for q in range(3)]
+    # 평균 · 제곱합 = math.fsum (2026-12-17 리뷰 GM P1-3 — 내장 sum 이면 같은 입력이 python 3.11 탈락 · 3.12 통과로 갈렸다 · 문턱은 그대로)
+    mean_dv = [math.fsum(v[q] for v in dvs) / n_at for q in range(3)]
     ds = [_norm([v[q] - mean_dv[q] for q in range(3)]) for v in dvs]
     max_d = max(ds)
-    rmsd_d = math.sqrt(sum(d * d for d in ds) / n_at)
+    rmsd_d = math.sqrt(math.fsum(d * d for d in ds) / n_at)
     info["max_disp_A"] = round(max_d, 6)
     info["rmsd_A"] = round(rmsd_d, 6)
     if max_d > CSCAN_BRANCH_MAX_DISP_A:
@@ -8332,8 +8438,9 @@ def selftest_relax5():
                 and msg_c2 is not None and "손상" in msg_c2 and not os.path.exists(os.path.join(T, "sx_corrupt_out")))
             bad_lg_dir = os.path.join(T, "ledger_is_dir")
             os.makedirs(bad_lg_dir, exist_ok=True)
-            old_env_lg = os.environ.get("GB_RELAX_LEDGER")
+            old_env_lg, old_sw_lg = os.environ.get("GB_RELAX_LEDGER"), os.environ.get(LEDGER_TEST_SWITCH)
             os.environ["GB_RELAX_LEDGER"] = bad_lg_dir
+            os.environ[LEDGER_TEST_SWITCH] = "1"   # 12-17 리뷰 GM P2-g — 다른 장부 경로는 시험 스위치와 같이만
             try:
                 msg_w = raises(lambda: _write_stage2_ledger({"reruns": {}, "stress": {}}))
             finally:
@@ -8341,6 +8448,10 @@ def selftest_relax5():
                     os.environ.pop("GB_RELAX_LEDGER", None)
                 else:
                     os.environ["GB_RELAX_LEDGER"] = old_env_lg
+                if old_sw_lg is None:
+                    os.environ.pop(LEDGER_TEST_SWITCH, None)
+                else:
+                    os.environ[LEDGER_TEST_SWITCH] = old_sw_lg
             chk("음성 FL P2-9 공용 장부 쓰기 실패(OSError) → ValueError 발급 중단", msg_w is not None and "쓰기 실패" in msg_w)
             code, so, se = cli(["prepare", "--rerun", "--stress", "--from", fin, "--tag", "x", "--out", os.path.join(T, "cli_x")])
             chk("CLI prepare --rerun --stress 같이 → 인자 오류", code == 2 and not os.path.exists(os.path.join(T, "cli_x")))
@@ -8483,9 +8594,14 @@ def selftest_relax5():
             jdump(lp_car, {"carried_outputs_sha256": ["bad"], "job_id": LEGACY_010_JOB_ID, "job_name": LEGACY_010_JOB_NAME,
                            "sacct_state": "FAILED", "sacct_exit_code": "4:0", "sacct_line": f"{LEGACY_010_JOB_ID}|{LEGACY_010_JOB_NAME}|FAILED|4:0"})
             try:
+                # 12-17 리뷰 GM P2-e 뒤: fin_car 는 02 .postcheck 가 있는 현행 실행기 꼴 부모라 read_relax 는 손 증명 검증 전에 거부한다 —
+                # 손 증명 검증 (비객체 carried_outputs_sha256 를 AttributeError 없이 거부) 은 그 함수를 바로 불러 본다
+                ok_v_mal, why_v_mal = _verify_legacy_carried_step("01_gb_relax", fin_car, os.path.join(fin_car, "01_gb_relax.in"),
+                                                                 os.path.join(fin_car, "01_gb_relax.out"), lp_car)
                 r_mal_map = read_relax(rr_car, stress_dir=sx_car, legacy_proof=lp_car)
-                ok_mal_map = (r_mal_map["gates"]["runner_status"]["pass"] is False and r_mal_map["dem_input"]["eligible"] is False
-                              and "carried_outputs_sha256" in str(r_mal_map["gates"]["runner_status"]["receipts"].get("carried:01_gb_relax", "")))
+                ok_mal_map = (ok_v_mal is False and "carried_outputs_sha256" in (why_v_mal or "")
+                              and r_mal_map["gates"]["runner_status"]["pass"] is False and r_mal_map["dem_input"]["eligible"] is False
+                              and r_mal_map["gates"]["runner_status"]["receipts"].get("carried:01_gb_relax") == "legacy_hand_receipt")
             except Exception:
                 ok_mal_map = False
             chk("FR P1 carried_outputs_sha256 비객체 배열 → AttributeError 없이 runner_status 걸림 · dem_input=no", ok_mal_map)
@@ -9104,9 +9220,12 @@ def selftest_relax5():
         try:
             jd7 = os.path.join(T7, "ibb_jobs", "gbrlx111_510111")
             os.makedirs(jd7)
-            ups7 = [("Cl", "cl.UPF"), ("Li", "li.UPF"), ("P", "p.UPF"), ("S", "s.UPF")]
+            # 12-17 리뷰 GM P1-2 — PP 파일 이름 = 입력 원소별 UPF · PSEUDO_SHA256 목록 안 (정본 이름 넷 · 입력에 ATOMIC_SPECIES · 폴더에 정본 목록)
+            ups7 = [("Cl", "cl_pbe_v1.4.uspp.F.UPF"), ("Li", "li_pbe_v1.4.uspp.F.UPF"), ("P", "P.pbe-n-rrkjus_psl.1.0.0.UPF"), ("S", "s_pbe_v1.4.uspp.F.UPF")]
             op7, ip7 = os.path.join(jd7, "03_gb_relax.out"), os.path.join(jd7, "03_gb_relax.in")
-            in7 = "&SYSTEM\n    ibrav       = 0\n    nat         = 4\n    ntyp        = 4\n/\n"
+            sp_card7 = "ATOMIC_SPECIES\n" + "".join(f"  {e}  1.0000  {u}\n" for e, u in ups7)
+            in7 = "&SYSTEM\n    ibrav       = 0\n    nat         = 4\n    ntyp        = 4\n/\n" + sp_card7
+            open(os.path.join(jd7, "PSEUDO_SHA256"), "w", encoding="utf-8").write(_pseudo_text())
 
             def qe7(paths, heads=None, summ="full", nl="\n"):
                 """진짜 QE 7.4 꼴 (summary.f90 머리 줄 · PP 블록) — summ: full · no_ntyp (원소 수 줄만 뺌) · none (머리 줄 없음 = 가짜 시험 출력 꼴)."""
@@ -9156,8 +9275,8 @@ def selftest_relax5():
             chk("GL R7 음성 출력 원소 수 4 · 입력 ntyp 3 (갈림) — 'PP줄수4≠원소수3/4'",
                 pp7(qe7(good7), inp=in7.replace("ntyp        = 4", "ntyp        = 3")) == ["PP줄수4≠원소수3/4"])
             chk("GL R7 양성 입력 주석 '! ntyp = 3' · 다른 이름 'xntyp = 3' 은 안 본다 · 'nat=4, ntyp=4,' 한 줄 꼴도 읽는다",
-                pp7(qe7(good7), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n") == []
-                and pp7(qe7([], summ="no_ntyp"), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n") == ["PP줄수0≠원소수4"])
+                pp7(qe7(good7), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n" + sp_card7) == []
+                and pp7(qe7([], summ="no_ntyp"), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n" + sp_card7) == ["PP줄수0≠원소수4"])
             lab7 = [("~/work/pseudo_local/{u}", "다른잡:work"),
                     ("~/work/ibb_jobs/gbrlx111_510999/pseudo_local/{u}", "다른잡:gbrlx111_510999"),
                     ("~/work/ibb_jobs/x/../gbrlx111_510111/pseudo_local/{u}", "점·빈칸경로"),
@@ -9173,7 +9292,7 @@ def selftest_relax5():
                 + str([r for lab, r in res_lab7 if r != [f"PP출처≠pseudo_local({lab})"]]),
                 all(r == [f"PP출처≠pseudo_local({lab})"] for lab, r in res_lab7))
             chk("GL R7 음성 넷 중 하나만 다른 잡 — 그 이름표 하나",
-                pp7(qe7(good7[:3] + ["~/work/ibb_jobs/gbrlx111_510999/pseudo_local/s.UPF"])) == ["PP출처≠pseudo_local(다른잡:gbrlx111_510999)"])
+                pp7(qe7(good7[:3] + ["~/work/ibb_jobs/gbrlx111_510999/pseudo_local/s_pbe_v1.4.uspp.F.UPF"])) == ["PP출처≠pseudo_local(다른잡:gbrlx111_510999)"])
             jl7 = os.path.join(T7, "ibb_jobs", "gbrlx111_510222")
             os.symlink(jd7, jl7)   # 이어 돌리기 (RUN_DIR) — 새 잡 이름 → 옛 폴더
             new7 = [f"~/work/ibb_jobs/gbrlx111_510222/pseudo_local/{u}" for _, u in ups7]
@@ -9263,6 +9382,134 @@ def selftest_relax5():
                 lc8["rcp"] == hr8 and lc8["rcp_lp"] == hr8 and lc8["no_rcp"] is None and lc8["no_rcp_lp"] is None
                 and isinstance(lc8["proof"], tuple) and lc8["proof"][0].startswith("legacy_parent_proof_failed(") and lc8["proof_lp"] is None
                 and lc8["plain"] is None and lc8["plain_lp"] is None)
+
+            # ── 2026-12-17 리뷰 GM P1-2 — 출력 PP 파일 이름 = 입력 원소별 UPF · PSEUDO_SHA256 목록 (가림은 파일 이름을 안 바꾼다 · 가린 회수본에서도 본다) ──
+            pl9 = os.path.join(jd7, "PSEUDO_SHA256")
+            dup9 = [f"     PseudoPot. # {i + 1} for {e:<2s} read from file:" for i, e in enumerate(("Cl", "Cl", "P", "S"))]
+            gm9 = {"good": pp7(qe7(good7)),
+                   "wrong_file": pp7(qe7(good7).replace("cl_pbe_v1.4.uspp.F.UPF", "OTHER.UPF")),   # Codex GM P/proof.py 'wrong_file' (출력만 · 전 판 통과)
+                   "swap": pp7(qe7([good7[1], good7[0]] + good7[2:])),                              # Cl ↔ Li 파일 (경로 · 수는 맞음)
+                   "dup": pp7(qe7([good7[0], good7[0]] + good7[2:], heads=dup9)),                   # 'for Cl' 블록 둘 · 둘 다 Cl 파일 (수 · 파일 이름은 맞음)
+                   "dup_species": pp7(qe7(good7), inp=in7.replace("ATOMIC_SPECIES\n", "ATOMIC_SPECIES\n" + f"  Cl  1.0000  {ups7[0][1]}\n")),   # 입력 카드에 Cl 두 줄
+                   "no_species": pp7(qe7(good7), inp="&SYSTEM\n    ntyp        = 4\n/\n"),
+                   "two_cards": pp7(qe7(good7), inp=in7 + sp_card7),
+                   "list_out": pp7(qe7([x.replace("cl_pbe_v1.4.uspp.F.UPF", "OTHER.UPF") for x in good7]),
+                                   inp=in7.replace("cl_pbe_v1.4.uspp.F.UPF", "OTHER.UPF"))}               # 입력 · 출력은 맞고 목록 밖
+            pp7(qe7(good7))
+            gm9["no_in_arg"] = _pp_source_reasons(op7, jd7)
+            pl_txt9 = open(pl9, encoding="utf-8").read()
+            os.remove(pl9)
+            gm9["no_list"] = pp7(qe7(good7))
+            open(pl9, "w", encoding="utf-8").write(pl_txt9 + "garbage line\n")
+            gm9["bad_list"] = pp7(qe7(good7))
+            open(pl9, "w", encoding="utf-8").write("# 시험 주석\n\n" + pl_txt9)
+            gm9["list_comment"] = pp7(qe7(good7))   # 주석 · 빈 줄은 건너뛴다 (_check_pseudo_file 과 같다)
+            open(pl9, "w", encoding="utf-8").write(pl_txt9)
+            want9 = {"good": [], "wrong_file": ["PP파일≠입력원소(Cl)", "PP파일≠PSEUDO_SHA256"], "swap": ["PP파일≠입력원소(Cl,Li)"],
+                     "dup": ["PP파일≠입력원소(Cl)"], "dup_species": ["PP원소대조불가(입력ATOMIC_SPECIES)"], "no_species": ["PP원소대조불가(입력ATOMIC_SPECIES)"], "two_cards": ["PP원소대조불가(입력ATOMIC_SPECIES)"],
+                     "list_out": ["PP파일≠PSEUDO_SHA256"], "no_in_arg": ["PP원소대조불가(입력ATOMIC_SPECIES)"], "no_list": ["PP목록못읽음"],
+                     "bad_list": ["PP목록못읽음"], "list_comment": []}
+            chk("GM P1-2 PP 파일 이름 — 맞는 꼴 통과 · 출력만 다른 파일 (Codex wrong_file) · 원소 바꿈 · 같은 원소 블록 둘 · 입력 카드 원소 겹침 · 카드 없음/둘 · 목록 밖 · 입력 안 줌 · 목록 없음/꼴 깨짐 → 까닭 "
+                + str({k: v for k, v in gm9.items() if v != want9[k]}), gm9 == want9)
+            open(os.path.join(jd7, "done.txt"), "w", encoding="utf-8").write("RC=0 WALL_S=1\n")
+            pp7(qe7(good7).replace("cl_pbe_v1.4.uspp.F.UPF", "OTHER.UPF"))
+            _stamp_test_receipt(jd7, "03_gb_relax")
+            r9 = _check_runner_status(jd7, ["03_gb_relax"])
+            chk("GM P1-2 영수증 (여기) — 출력만 다른 PP 파일 (값은 다 맞춤) → 'PP파일≠입력원소(Cl),PP파일≠PSEUDO_SHA256' · 실행기 불통 " + str(r9["receipts"]),
+                r9["pass"] is False and r9["receipts"].get("03_gb_relax") == "PP파일≠입력원소(Cl),PP파일≠PSEUDO_SHA256")
+            os.remove(os.path.join(jd7, "03_gb_relax.receipt"))
+
+            # ── 2026-12-17 리뷰 GM P2-e — 손 증명 (--legacy_proof) 길 앞에서 부모 · 이 폴더의 영수증 · 사후 검사 (어느 단계든) 거부 ──
+            c9 = os.path.join(T7, "gm_leg_pc")
+            os.makedirs(c9)
+            open(os.path.join(c9, LEGACY_COLLECT_FILE), "w", encoding="utf-8").write("x\n")
+            open(os.path.join(c9, "01_gb_relax.postcheck"), "w", encoding="utf-8").write("STEP=01_gb_relax\nRC=4\n")   # Codex GM P/proof.py — 402147 사본 + 01 .postcheck
+            ci9, co9 = os.path.join(c9, "01_gb_relax.in"), os.path.join(c9, "01_gb_relax.out")
+            e9 = {"auto": _legacy_parent_carried("01_gb_relax", c9, ci9, co9, None, None, None),
+                  "manual": _legacy_parent_carried("01_gb_relax", c9, ci9, co9, None, None, "/dev/null")}
+            os.remove(os.path.join(c9, "01_gb_relax.postcheck"))
+            open(os.path.join(c9, "02_open_relax.receipt"), "w", encoding="utf-8").write("STEP=02_open_relax\nRC=0\n")
+            e9["other_rcp_manual"] = _legacy_parent_carried("01_gb_relax", c9, ci9, co9, None, None, "/dev/null")
+            chk("GM P2-e 음성 구 러너 부모에 01 .postcheck · 다른 단계 영수증 — 자동 · --legacy_proof 둘 다 손 증명 길 (None) 전에 legacy_hand_receipt (전 판은 None) " + str(e9),
+                all(v == hr8 for v in e9.values()))
+            chk("GM P2-e _runner_records — 못 읽는 폴더는 ['?'] (있는 것으로 · 손 증명 길을 열지 않는다) · .receipt · .postcheck 둘 다 셈",
+                _runner_records(os.path.join(T7, "없는폴더")) == ["?"] and _runner_records(c9) == ["02_open_relax.receipt"]
+                and (open(os.path.join(c9, "01_gb_relax.postcheck"), "w").close() or _runner_records(c9) == ["01_gb_relax.postcheck", "02_open_relax.receipt"]))
+            h9 = os.path.join(T7, "gm_here")
+            n9 = os.path.join(T7, "gm_parent")
+            os.makedirs(h9)
+            os.makedirs(n9)
+            for d9 in (h9, n9):
+                open(os.path.join(d9, "done.txt"), "w", encoding="utf-8").write("RC=0 WALL_S=1\n")
+                open(os.path.join(d9, "PSEUDO_SHA256"), "w", encoding="utf-8").write(_pseudo_text())
+            cc9 = [("01_gb_relax", n9, os.path.join(n9, "01_gb_relax.in"), os.path.join(n9, "01_gb_relax.out"))]
+            rn9 = _check_runner_status(h9, [], legacy_proof=None, carried_checks=cc9)            # 대조 — 손 증명 안 줌: 오늘과 같이 '영수증없음'
+            rl9 = _check_runner_status(h9, [], legacy_proof="/dev/null", carried_checks=cc9)     # 대조 — 기록 없는 부모: 손 증명 검증으로 간다 (거기서 거부)
+            open(os.path.join(n9, "02_open_relax.postcheck"), "w", encoding="utf-8").write("STEP=02_open_relax\nRC=4\n")   # 현행 실행기 꼴 부모 (표지 없음) 의 다른 단계 기록
+            rc9 = _check_runner_status(h9, [], legacy_proof="/dev/null", carried_checks=cc9)
+            open(os.path.join(h9, "02_open_relax.postcheck"), "w", encoding="utf-8").write("STEP=02_open_relax\nRC=4\n")
+            rh9 = _check_runner_status(h9, ["01_gb_relax"], legacy_proof="/dev/null")
+            chk("GM P2-e 음성 손 증명 길 — 옮겨 온 부모 (표지 없음) 에 다른 단계 .postcheck → 'legacy_hand_receipt' · 이 폴더에 .postcheck → mode legacy_hand_receipt (전 판은 손 증명 검증으로 넘어감) · "
+                "대조: 손 증명 안 줌 = '영수증없음' · 기록 없는 부모 = 손 증명 검증 (legacy_failed) "
+                + str((rn9["receipts"], rl9["receipts"], rc9["receipts"], rc9["bad"], rh9["mode"], rh9["bad"])),
+                rn9["receipts"].get("carried:01_gb_relax") == "missing" and rn9["bad"] == ["carried:01_gb_relax:영수증없음"]
+                and str(rl9["receipts"].get("carried:01_gb_relax")).startswith("legacy_failed(") and rl9["bad"] == ["carried:01_gb_relax:구러너증명실패"]
+                and rc9["pass"] is False and rc9["receipts"].get("carried:01_gb_relax") == "legacy_hand_receipt"
+                and rc9["bad"] == ["carried:01_gb_relax:부모실행기기록있음(손증명거부)"]
+                and rh9["mode"] == "legacy_hand_receipt" and rh9["pass"] is not True and rh9["bad"] == ["02_open_relax.postcheck:실행기기록있음(손증명거부)"])
+
+            # ── 2026-12-17 리뷰 GM P2-g — GB_RELAX_LEDGER 는 시험 스위치 (GB_RELAX_LEDGER_TEST_ONLY=1) 와 같이만 · 공식 발급 · 기록은 거부 ──
+            o9 = os.path.join(T7, "other_ledger.json")
+            env9 = (os.environ.get("GB_RELAX_LEDGER"), os.environ.get(LEDGER_TEST_SWITCH))
+            try:
+                os.environ["GB_RELAX_LEDGER"] = o9
+                os.environ.pop(LEDGER_TEST_SWITCH, None)
+                g9 = [raises(_stage2_ledger_path), raises(_read_stage2_ledger), raises(lambda: _write_stage2_ledger({"reruns": {}, "stress": {}}))]
+                os.environ[LEDGER_TEST_SWITCH] = "0"
+                g9.append(raises(_stage2_ledger_path))
+                os.environ[LEDGER_TEST_SWITCH] = "1"
+                p9 = _stage2_ledger_path()
+            finally:
+                for k9, v9 in zip(("GB_RELAX_LEDGER", LEDGER_TEST_SWITCH), env9):
+                    if v9 is None:
+                        os.environ.pop(k9, None)
+                    else:
+                        os.environ[k9] = v9
+            chk("GM P2-g 음성 GB_RELAX_LEDGER (시험 스위치 없음 · '0') — 장부 경로 · 읽기 · 쓰기 다 'GB_RELAX_LEDGER 가 있다' 로 거부 · 쓴 것 없음 · 스위치 '1' 이면 그 경로 (시험 전용) "
+                + str([m[:40] if m else m for m in g9]),
+                all(m is not None and "GB_RELAX_LEDGER 가 있다" in m for m in g9) and not os.path.exists(o9) and p9 == o9)
+
+            # ── 2026-12-17 리뷰 GM P1-3 — 합 = math.fsum (판 무관) · c-scan 가지 문턱 바로 아래 · 같음 · 위 (출력 좌표 10 자리 = 1e-10 Å) · 기록 정밀도 ──
+            m9 = [[16.0, 0.0, 0.0], [0.0, 16.0, 0.0], [0.0, 0.0, 32.0]]
+            q0 = [[0.0, 0.0, 4.0 + i] for i in range(11)]
+            q1 = [[0.0, 0.0, 4.0 + i + (1.0 if i == 0 else 2.0 ** -27)] for i in range(11)]   # 제곱 1 · 2^-54 ×10 — 3.11 내장 sum 은 작은 항을 다 잃는다
+            rm9 = _rmsd(m9, q0, q1)
+            chk(f"GM P1-3 _rmsd 제곱합 = math.fsum (판 무관 · 3.11 내장 sum 이면 sqrt(1/11)) — {rm9[0]!r}",
+                rm9[0] == math.sqrt(math.fsum([1.0] + [2.0 ** -54] * 10) / 11) and rm9[0] != math.sqrt(1.0 / 11) and rm9[1] == 1.0)
+            r9c = []
+            for z9 in (10.0, 22.0):
+                for e9c, y9, d9c in (("P", 6, 0), ("S", 8, 0), ("S", 4, 0), ("S", 6, 2), ("S", 6, -2), ("S", 1, 0), ("Cl", 13, 0),
+                                     ("Li", 2, 3), ("Li", 2, -3), ("Li", 9, 3), ("Li", 9, -3), ("Li", 12, 3), ("Li", 12, -3)):
+                    r9c.append((e9c, [0.0, float(y9), z9 + d9c]))   # Codex GM P/m5.py 26 원자 (P–S 2 Å · 두 반쪽)
+            in9 = write_relax_input("01_g", m9, r9c, 0.0, [1, 1, 1])
+
+            def cs9(q):
+                o = _fake_relax_out([e for e, _ in r9c], [(-10.0, 0.05, 0.0), (-10.0, 0.01, 0.0)], final_pos=q, mid_pos=q, stress=False, cell=m9,
+                                    init_pos=[p for _, p in r9c])
+                v = _cscan_branch_check(o, in9, m9, 1.0, ref_gb=(m9, r9c))
+                return v["pass"], v["rmsd_A"], v["max_disp_A"], v["why"]
+            half9 = lambda d: [[d if i < 13 else -d, p[1], p[2]] for i, (_, p) in enumerate(r9c)]                        # noqa: E731 — 반쪽마다 ±d (x)
+            two9 = lambda d, t=0.0: [[t + (d if i == 7 else (-d if i == 20 else 0.0)), p[1], p[2]] for i, (_, p) in enumerate(r9c)]   # noqa: E731 — Li 둘 ±d · 모두 t
+            why_r9 = ["아핀 스케일 대비 RMSD 0.400 Å > 0.4 Å (가지 이탈)"]
+            why_m9 = ["아핀 스케일 대비 최대 원자 변위 0.800 Å > 0.8 Å (가지 이탈)"]
+            b9 = {"rmsd_below": cs9(half9(0.4 - 1e-10)), "rmsd_equal": cs9(half9(0.4)), "rmsd_above": cs9(half9(0.4 + 1e-10)),
+                  "max_below": cs9(two9(0.8 - 1e-10)), "max_equal": cs9(two9(0.8)), "max_above": cs9(two9(0.8 + 1e-10)),
+                  "max_equal_t": cs9(two9(0.8, 0.24)), "max_above_t": cs9(two9(0.8 + 1e-10, 0.24))}
+            wb9 = {"rmsd_below": (True, 0.4, 0.4, []), "rmsd_equal": (True, 0.4, 0.4, []), "rmsd_above": (False, 0.4, 0.4, why_r9),
+                   "max_below": (True, 0.22188, 0.8, []), "max_equal": (True, 0.22188, 0.8, []), "max_above": (False, 0.22188, 0.8, why_m9),
+                   "max_equal_t": (True, 0.22188, 0.8, []), "max_above_t": (False, 0.22188, 0.8, why_m9)}
+            chk("GM P1-3 c-scan 가지 문턱 (RMSD 0.4 · 최대 0.8 그대로) — 바로 아래 · 같음 통과 · 바로 위 탈락 · 면내 강체 이동 0.24 Å 를 뺀 같음 통과 (변위 평균 fsum) · "
+                "기록 rmsd_A · max_disp_A 는 6 자리라 경계 위도 0.4 · 0.8 로 적힌다 (판정은 반올림 전 값) " + str({k: v for k, v in b9.items() if v != wb9[k]}), b9 == wb9)
         finally:
             shutil.rmtree(T7, ignore_errors=True)
     finally:
