@@ -83,7 +83,7 @@
 
 - 제출 전 검사 (C-0 꼴): `sinfo` · 같은 이름 잡 없음 · qos 사용 코어 + 요청 ≤ 60 · 요청 + 다른 웨이브 몫 20 ≤ 60 · 코드 핀 · 드라이버 `--check`.
 
-## 7. 시험 (`scripts/test_coating_mpm_stage3b0_r3.py` · unittest · 52 개) [⚠ v2: 71 개 · §12-5 · v2.1: 79 개 · §13-3 · v2.2: 89 개 · §14-3]
+## 7. 시험 (`scripts/test_coating_mpm_stage3b0_r3.py` · unittest · 52 개) [⚠ v2: 71 개 · §12-5 · v2.1: 79 개 · §13-3 · v2.2: 89 개 · §14-3 · v2.3: 95 개 · §15-3]
 
 - **고치기 전 (시험 먼저 커밋 `7f5d20522`)**: 52 개 모두 실패 — 오류 51 (도구 모듈 없음 48 · 생성기 모듈 없음 2 · README 없음 1) · 실패 1 (실행기 없음 · bash 종료 코드 127).  모두 '그 파일이 아직 없다' 는 옳은 이유.
 - **도구 뒤 (이 컨테이너 · Python 3.11.18 · NumPy 2.4.6)**: **52 / 52 통과** — 가벼운 51 (`S3R3_SKIP_HEAVY=1` · 약 75–85 s) + 무거운 `test_39` (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음 · 594.8 s).  지금 시험 파일을 도구 파일 (드라이버 · 생성기 · 실행기 · README) 없는 사본에 다시 돌려도 52 / 52 가 같은 이유로 실패한다 (오류 51 · 실패 1).
@@ -251,7 +251,7 @@
 8. v1 한계 (§10 1–6) 그대로 · 실행기 `rerun-env` 는 가짜 Slurm 으로만 시험.
 9. **남은 것 (본 세션 몫)**: 내부 사전 공격 (독립 조수 · diff 만) → Codex 한 창 재확인 (계획 §7) → GO 뒤 r2 HOLD 봉인 확인 · 발사 전 점검 (서버 s404 기하 재현 · 사전 측정 · `env_key_complete`) → 1저자 발사 승인.
 
-### 12-9 지문 (v2) [⚠ v2.1 = §13-8 · v2.2 = §14-7]
+### 12-9 지문 (v2) [⚠ v2.1 = §13-8 · v2.2 = §14-7 · v2.3 = §15-7]
 
 - 도구 `scripts/coating_mpm_stage3b0_r3.py` sha256 `839367a18b3ea136cb7c440ad3766c38511a29b0074d883672712b05546c8268` (영수증 스키마 `coating_stage3b0_r3_arm_receipt_v2` · 요약 `coating_stage3b0_r3_summary_v2` · 실행 기록 · probe 스키마 그대로) · 생성기 `0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe` · 실행기 sha256 `9839c217c96053a15ec2f3b2261b6d56c14afb3cf376c18fd99b666aca389b1f` · md5 `72a75c3baffb37a88a51cf2bb9ef7912` (블록의 md5 게이트) · 블록 sha256 `f0b7eb98d9ef37cbd12caee031f5e8266c5f945eb00e508ddff52b81c4bfdab4` · 코드 핀 20.
 - 시험 `scripts/test_coating_mpm_stage3b0_r3.py` sha256 `963f10ff8890195aaa90f2671c14a42e83ef7c96e5659b63df0a40166b6b25e4` (71 개) · 변이 하네스 `ab94e8e7aab8b65f3cb21f6c18c3deb68e83a4cf8a44c3ea5a8d924850a3b821`.
@@ -366,7 +366,7 @@
 | 변이 | 165 / 165 (§13-5) |
 | 위생 | 새 · 바뀐 파일 · 커밋 글에 주소 · 계정 · 포트 · 집 절대 경로 · 모델 이름 없음 (grep) · 작업 트리 `__pycache__` 남김 0 (`git status --porcelain --ignored`) |
 
-### 13-8 지문 (v2 → v2.1) [⚠ v2.2 = §14-7]
+### 13-8 지문 (v2 → v2.1) [⚠ v2.2 = §14-7 · v2.3 = §15-7]
 
 | 파일 | v2 | v2.1 |
 |---|---|---|
@@ -480,6 +480,7 @@
    - (c) 다른 소프트웨어 열쇠의 다시 돌리기에서 난 FAIL = FAIL 이 섬 (OK 는 TECH-도구 · 비대칭).  가까운 근거 = L358 "결과를 본 사람이 FAIL 을 TECH 로 (또는 거꾸로) 옮기지 않는다" · L357 "다른 환경에서 난 오류끼리는 같은 TECH-팔의 반복 (FAIL) 으로 묶지 않는다" (결정론 FAIL 만 막음).  반대 = L350 "실행 기록과 영수증의 모순 · 원인으로 설명되지 않는 결측 … TECH-도구로 가장 앞선다" — 등록 밖 한 팔 환경 교체를 그 부류로 보면 TECH-도구.  v2.2 는 부류를 두고 표지만 요약에 옮김 (N6).
    - (e) 환경 교체와 도구 수정이 둘 다 필요한 팔: L357 · L363 을 잇는 문장이 없다 → 등록에 길 없음 = 1저자 몫 (재확인과 같은 읽기) · v2.2 = 일 전 거부 + 안내 (N2).  (b) · (d) 는 재확인이 등록 근거로 지지 — 그대로.
 8. **[미확인]**: 무거운 test_39 (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음) 를 이번에 돌리지 않음 — v2.2 는 관측기 · 감싸개 경로를 바꾸지 않았고 (AST: 바뀐 함수 일곱에 없음) 12c 감싸개 비트 같음 test_38 은 가벼운 묶음에서 통과 → 영향 없다고 봄 [추론] · 동결 r2 회귀 시험 (`scripts.test_coating_mpm_stage3b_r2`) 안 돌림 (r2 · 코어 blob 같음) · 정직한 관측기가 B1–B4 꼴을 낼 수 없다 = 코드 읽기 [추론] · 새 규칙과 실제 관측기 출력의 맞물림 증거 = test_80 의 실제 관측기 대조 (가짜 투영 10 호출 · NaN · ±inf · K 읽기 MemoryError → 자기 기록 12 줄 ↔ 자기 보고 모순 0) 와 `cx_observer` 12c 연기 뿐 — 큰 격자 · s404 에서 비유한이 나는 실제 런의 기록은 본 적 없음 · 서버 · Slurm · 등록 런 0.
+   - ⛔ **정정 (v2.3 · 12-17 · 위 문장은 그대로 둠)**: 위의 "정직한 관측기가 B1–B4 꼴을 낼 수 없다 = 코드 읽기 [추론]" 은 신호 아래서 틀렸다 (v2.2 재확인 `v22/recheck_20261217/REPORT.md` §5 동의하지 않는 점 1 · RC2-01 = `R3R2-P201`).  신호 (`TerminationSignal` · `KeyboardInterrupt` = BaseException) 는 감싸개의 `except MemoryError` · `except Exception` (L1012–L1021 · v2.2 · v2.3 같은 줄) 을 지나므로, 마지막 투영 호출의 기록 도중에 끊긴 정직한 관측기는 외톨이 `j_bn` / `j_bt` (B2a · B2b 꼴) · 외톨이 `K_before` (B1c 꼴) · 유한 관측 합 옆의 비유한 `w_blade` (B1a · B1b 꼴의 관측 쪽 · 코어 결과 없음) · 앞 최대의 ULP 비 옆의 `K_before` 0 (B4 의 ULP 꼴 · 최대 갱신 도중 · test_90) 을 낸다.  B3 (`domain_exit_info` 반환 기록) · B4 의 정수 위치 (`max_at_phase_step`) 기록 꼴은 그래도 생기지 않는다 (test_89 '그대로').  → v2.3 = §15-1.  위 문장은 관측기 오류 (센 오류 · 자리 기록) 와 끝난 호출에는 맞다.
 9. **남은 것 (본 세션 몫)**: 원장 등재 (재확인 N1–N7 · 이 처분) · Codex 한 창 재확인 (v2.2 · 해석 질문 (a) · (c) · (e)) → GO 뒤 r2 HOLD 봉인 확인 · 발사 전 점검 → 1저자 발사 승인.  원장 · 진행 기록 · CLAUDE.md 는 이 작업에서 손대지 않음.
 
 ### 14-6 확인 (이 컨테이너 · 한 번에 한 프로세스 · 수치 스레드 1 · `python3 -B`)
@@ -497,7 +498,7 @@
 | 변이 | 210 / 211 · 살아남음 Z13 = 같은 동작 (§14-4) |
 | 위생 | 새 · 바뀐 파일 · 커밋 글 본문 (끝 두 줄 = 지시받은 공동 저자 · 세션 꼬리 밖) 에 주소 · 계정 · 포트 · 사람 이름 · 집 절대 경로 · 모델 이름 없음 (grep · 리포 밖 보고 = `<scratch>` 표기) · 작업 트리 `__pycache__` 남김 0 (`git status --porcelain --ignored`) |
 
-### 14-7 지문 (v2.1 → v2.2)
+### 14-7 지문 (v2.1 → v2.2) [⚠ v2.3 = §15-7]
 
 | 파일 | v2.1 | v2.2 |
 |---|---|---|
@@ -511,3 +512,126 @@
 - **도구 sha256 을 품은 산출물** = 실행기 (`PINNED_SHA256` 의 드라이버 줄) · 블록 (같은 줄 + 실행기 md5 게이트) — 생성기를 **인자 없이** 돌려 다시 씀 (구현 커밋 ② · ③ · ④ 각각 · 손으로 고친 줄 0) · 생성기 `--check` 통과.  ⚠ §13-8 의 "생성기 `--write` 로 다시 씀" 은 없는 인자 — 생성기는 인자 없이 돌리면 쓰고 `--check` 는 대조만 한다 (§13-8 본문은 역사로 그대로 둠).
 - 옛 (v2.1) 지문을 적은 기록은 역사로 그대로 둠: 이 README §13-8 · `v21/` 아래 · `v22/tests_first_red_20261217.md` 머리 (그 커밋의 도구 = v2.1).  원장 `docs/reviews/findings.json` 은 손대지 않음.
 - 실행기 명령 · 도구 CLI 그대로 (새 인자 없음) — 바뀐 것은 `--rerun-check` · `--env-change-check` 거부 줄 (힌트 · `guide=…`) 과 `--env-change-check` 의 옛 핀 거부 (N2).
+
+## 15. 도구 v2.3 (12-17 · v2.2 독립 재확인 `RC2-01`–`RC2-04` 처분 · 개발 자료 · 판정 아님)
+
+> **근거**: v2.2 독립 재확인 (12-17 · 대상 = v2.2 도구 sha256 `1ba3292b…` · 보고 = `v22/recheck_20261217/REPORT.md` · 반입 기록 = 같은 폴더 `README.md`) — 새 지적 넷 = 원장 이름 `R3R2-P201` (RC2-01 · 원장 P2 · 보고 등급 P3 = N3 선례 · 보고 자신이 "부류 규약만 보면 P2" · 반입 기록: v2.2 가 만든 회귀이고 등록 L343 의 정직한 흐름 (신호 = TECH-자원 · 한 번 다시) 을 막는다) · `R3R2-P202` (RC2-02 · P2) · `R3R2-P203` (RC2-03 · P2) · `R3R2-P301` (RC2-04 · P3).  범위 = 본 세션이 맡긴 지시 (1저자 12-17 "ㄱㄱ" 는 본 세션이 전한 말 · 원문 [미확인]): v2.3 에서 P201 (신호로 끊긴 마지막 호출 · 최대 갱신 꼴 포함 · 좁게) · P202 (안전한 두 규칙만) · P301 (시험 공백 셋) 을 고치고, P203 · N3 · N7 · B5 · `adhesion.T_coh` 는 고치지 않는다 (§15-5).  시험 먼저 기록 `v23/tests_first_red_20261217.md` · 반례 다시 돌리기 `v23/recheck_rerun/` (`README.md` · 출력 `out/` · 줄 차이 `out/diff_v22_v23.txt` · 바이트 대조 `out/compare_v23.txt` · 탐침 `probe/`) · 확인 기록 `v23/checks/`.
+> **커밋 (제목 · 차례대로)**: ① `cf83d9398` "Coating r3 tool v2.3: tests first for the v2.2 recheck (RC2-01 RC2-02 RC2-04)" (test_89–94 · 적색 기록) → ② `59b2e2be2` "Coating r3 tool v2.3: signal-cut last call waived, per-disk return leaves checked" (드라이버 +66 −1 · 실행기 핀 줄 · 블록) → ③ "Coating r3 tool v2.3: README section 15, evidence, fingerprints, mutation round 8" (이 절 · 증거 · 지문 · 변이 8 회차 하네스와 결과 · 변이 목록을 쓰다 드러난 가드 둘의 시험 입력 · 시험 파일 머리 설명의 등급 — 도구 무변경).  실행기 `r3_run.sh` · 블록 `r3_block.txt` 를 ② 에서 바꾼 이유 = 실행기가 드라이버 sha256 을 핀으로 품는다 (`PINNED_SHA256`) — 생성기를 인자 없이 돌려 다시 씀 · 손으로 고친 줄 0.
+> **지위**: 등록 런 0 · 서버 접속 0 · 실제 제출 0 (가짜 Slurm 만) · 이 컨테이너 MPM = 기존 시험의 연기 (s202 · s101) + 재확인 스크립트 `cx_observer` · `cx_v22_smoke` · `cx_v22_rc01_suite` (와 v2.2 고친 사람의 다시 돌리기 `cx_observer_v21`) 의 12c 연기 (s202 · PINCH 6 걸음) 만 · **s404 적분 0** (모듈 지킴 = test_63 · 새 시험 열은 실제 관측기를 가짜 투영 · 작은 단계표로 부름 = MPM 적분 0) · 신호는 모두 프로세스 안에서 raise (`drv.TerminationSignal` · `KeyboardInterrupt` · OS 신호 0).  무거운 test_39 · 동결 r2 회귀 시험은 이번에 돌리지 않음 (§15-5 [미확인]).  §0–§14 본문은 그대로 (머리 네 곳 — §7 시험 수 · §12-9 · §13-8 · §14-7 지문 — 에 §15 가리킴만 더함 · §14-5 8 아래에 ⛔ 정정 줄 하나 · 옛 문장 그대로).
+> **바뀌지 않은 것**: 등록 문면 (sha256 `e75a0ef7…` · `test_50`) · 문턱 · 정의 · 팔 9 · 시드 (관문 s404 · probe s202) · dt 비트 · 걸음 · 판정 이름 · 우선순위 — `--plan` · `--check` 출력이 v2.2 출력과 **바이트 같음** (3,067 B `de21184e…` · 3,437 B `54ef8bb3…`) · 도구 모듈 상수 (최상위 이름 대입 · AST · `v23/checks/ast_compare_v22_v23.txt`) v2.2 136 개 모두 같은 식 · 더한 4 (`_FINITE_RETURN_LEAF_RE` · `_PER_DISK_SEP_LEAF_RE` · `UNSEPARATED_CATEGORIES` · `SIGNAL_EXCEPTION_TYPES`) · 최상위 함수 · 클래스 163 개 중 162 개 같음 (바뀐 하나 = `record_receipt_problems` · 더한 둘 = `signal_cut_step` · `unseparated_disk_leaf` · 관측기 `R3Observer` · 감싸개 · `run_r3_arm` · 워커 · `classify_attempt` 무변경) · 새 사유 코드 둘 (`RETURN_RECORD_AT_FINITE_ONLY_LEAF` · `RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF` · 앞머리 `NONFINITE_RECORD_CONTRADICTS_RECEIPT:` = TECH-도구 · v2.1 · v2.2 와 같은 길) · 영수증 · 요약 · 실행 기록 · probe 스키마 · CLI 그대로 · 생성기 무변경 · 동결 · 의존 16 + 등록 초안 = 17 의 git blob 같음 (§15-6) · 원장 · 진행 기록 · CLAUDE.md 무변경.
+
+### 15-1 고친 것 ↔ 등록 근거 ↔ 자리 ↔ 닫은 시험
+
+등록 근거의 줄 번호 = 등록 v0.4 §6-4 (§14-1 과 같은 줄 · L342 TECH-도구 (출처 불명) · L343 TECH-자원 = "`TIME_LIMIT` · 메모리 부족 · 노드 중단 · 잡 취소" → 그 팔만 같은 입력으로 한 번 다시 · L346 먼저 가르기 1 의 종료 원인 (… 신호 …) · L347 자원 중단 → TECH-자원 · L348 그 원인에서 생긴 결측 · 파생 비교 (관측 합 = 커널 합 등) → TECH-도구로 올리지 않는다 · L350 모순 · 원인으로 설명되지 않는 결측 → TECH-도구 · L352 정제 전 기록 (정제기는 비유한 float 만 `null`) · L353 읽는 자리 · L355 정상 null 목록).  코드 줄 = v2.3 도구 `scripts/coating_mpm_stage3b0_r3.py` · 커널 `scripts/coating_mpm_stage3b.py` (무변경) [코드 읽기].
+
+| 항목 (원장 · 재확인) | 고친 것 | 등록 근거 | 자리 | 닫은 시험 |
+|---|---|---|---|---|
+| `R3R2-P201` (RC2-01 · S3 · S4 · S5 · S8 · 보고의 '변형' = 최대 갱신 도중) | **신호로 끊긴 마지막 호출 = TECH-자원 (v2.1 판정으로 돌아옴)** — 영수증의 예외 형이 `TerminationSignal` (워커의 SIGTERM 처리기) 또는 `KeyboardInterrupt` 이고 코어 결과가 없을 때만 (`signal_cut_step`): 잘린 걸음 = 관측 보고의 `real_projection_calls` (없거나 형이 틀리면 걸음 기록의 가장 큰 걸음).  그 한 걸음의 걸음 기록을 사슬 · 관측 합 대조에서 뺀다 — 단 그 걸음의 기록이 한 호출 사슬의 앞부분이 될 수 없는 꼴 (`j_bn` / `j_bt` 기록 + `w_blade` 기록 + `W_b` 기록 없음) 이면 빼지 않음.  그 걸음이 쓰던 단계 최대 (`max_at_step` = 잘린 걸음) 의 `ulp_ratio_at_max` 기록은 '센 오류 있음' 의 잎 규칙 (`K_before > 0` 조건을 풂 · 최대 위치 `max_at_phase_step` 은 요구) 으로 읽음.  그 밖 규칙은 모두 그대로 | L343 TECH-자원 (`TIME_LIMIT` · 노드 중단 · 잡 취소 — 스케줄러의 SIGTERM 은 워커에서 `TerminationSignal` · 도구는 v1 부터 신호 예외를 TECH-자원으로 읽음 = `classify_exception` L1474 · 재확인 기대와 같음) · L346 (종료 원인 … 신호 …) · L347 (자원 중단 → TECH-자원) · L348 (그 원인에서 생긴 결측 · 관측 합 = 커널 합 같은 파생 비교 → TECH-도구로 올리지 않는다) · L353 읽는 자리 · L350 (TECH-도구 = 원인으로 설명되지 않는 것만) | `SIGNAL_EXCEPTION_TYPES` · `signal_cut_step` · `record_receipt_problems` (잘린 걸음 L2281 · 잘린 최대 L2282–L2284 · 관측 잎 L2323 · 사슬 면제 L2329–L2333) · 식: 감싸개 L1005 (투영) → L1006 (호출 수 +1) → L1013 (`on_step`) · 신호는 감싸개의 `except MemoryError` · `except Exception` (L1014–L1021) 을 지나 `run_r3_arm` 의 L1599 에서 잡힘 · `on_step` 기록 차례 L1071–L1082 · 최대 갱신 L1095–L1102 | test_89 · test_90 · test_91 |
+| `R3R2-P202` (RC2-02 · `cx_v22_chain` C1 · C2) | **원판별 반환 잎 두 규칙 (안전한 둘만)** — (ii) 어느 원판이든 `per_disk_separation[i].separation_time` 을 가리키는 `core_return` · `r2_return` 기록 = `RETURN_RECORD_AT_FINITE_ONLY_LEAF` (경로만으로 · 코어 결과 없는 예외 영수증에서도) · (i) 저장된 팔 결과에서 그 원판의 범주가 ATTACHED · DOMAIN_EXIT · UNOBSERVED 인데 그 원판의 `separation_*` 잎 (또는 그 성분 `[k]`) 을 가리키는 기록 = `RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF` (코어 결과가 있을 때).  대조: SEPARATED 원판의 `separation_com_v` 성분 NaN · `separation_ke` NaN 과 그 기록 = 받음 (TECH-팔 그대로 · 두 판 = 결정론 FAIL).  규칙 차례 = 비-float 잎 (v2.2) → 저장 값이 null 아님 (v2.1) → (ii) → (i) | L352 (정제기는 비유한 float 만 `null`) · L355 정상 null 목록 · L342 출처 불명 · L350.  커널: 분리 칸은 그 원판의 분리 사건에서만 채움 (L1607–L1616) · 다른 범주 = 모든 분리 칸 None (L1747–L1784) · `separation_time = float(sim_time)` · `sim_time` = 0.0 (L1005) 에 단계표의 고정 dt 만 더함 (L1236 · L1269) → 어느 원판이든 유한 | `_FINITE_RETURN_LEAF_RE` · `_PER_DISK_SEP_LEAF_RE` · `UNSEPARATED_CATEGORIES` · `unseparated_disk_leaf` · `record_receipt_problems` (L2316 · L2319) | test_92 · test_93 |
+| `R3R2-P301` (RC2-04 · 재확인 변이 M14 · M15 · M17) | **시험만** — M14 (`ratio_max_b` 를 비유한이 될 수 있는 잎에서 뺌 = 정직 기록 거부) 의 정직 대조 (실제 관측기 · `w` 1e-15 · 에너지 눈금 5e-324 → `la_b_ratio` +inf) · M15 (양수 `j_bn` 0 인 단계의 `max_jbn` 기록) · M17 (DWELL 창 첫 걸음 3,340 전 호출 3,339 의 `P_dwell` 기록) 의 입력.  도구 동작은 v2.2 부터 맞음 (test_94 는 v2.2 에서도 통과 · 옳은 이유로 실패함 = 변이 U30–U32 · §15-4) | §14-1 N1 (iii) 과 같은 근거 (L355 · L342 · L350) | `observer_leaf_can_be_nonfinite` (무변경) | test_94 |
+
+**구현 결정 (선택 · 이유)**:
+1. 재확인의 고침 방향 [제안] "그 영수증의 관측기를 '깨끗' 으로 보지 않는다" 는 영수증 전체에 쓰지 않음 — '깨끗' (센 관측기 오류 0) 을 끄면 ULP 잎 규칙과 DWELL 창 대조 (`DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE`) 가 모든 걸음에서 풀린다.  DWELL 대조는 끊겨도 맞다: `on_step` 은 충격을 `dwell_ps` 에 넣고 (L1066) 나서 `j_bn` 기록을 쓴다 (L1073) — 창 안 `j_bn` 기록이 있으면 그 값은 이미 `P_dwell` 의 평균에 들어 있다.  그래서 풂은 잘린 걸음 하나와 그 걸음이 쓰던 최대에만.
+2. 앞부분 규칙: 한 호출의 기록 차례 = `j_bn` · `j_bt` · `K_before` · `K_after` (L1071–L1073) → `W_b` (L1079) → `w_blade` (L1081) → 관측 합 (L1082).  `j` 가 비유한이면 `W_b` 도 늘 비유한 (§14-1 N1 ii) 이고 `w_blade` 보다 먼저 적히므로, `j` + `w_blade` 인데 `W_b` 없음은 어느 끊김에서도 생기지 않는다 → 면제 안 함 (U09).  다른 조합 (외톨이 `K_*` · `W_b` · `w_blade` · `j` + `K_*` 등) 은 끊긴 앞부분이거나 완결 호출의 정직한 꼴 (§14-5 6 (나)) 이라 막지 않음.  기록 종류 (`nan` · `±inf`) 는 보지 않음 (§14-5 6 (가) 와 같음).
+3. 잘린 걸음 = `real_projection_calls`: 감싸개는 투영이 돌아온 뒤 호출 수를 올리고 (L1006) 그다음 `on_step` 을 부른다 (L1013) → `on_step` 안에서 끊기면 그 호출의 걸음 = 호출 수.  수가 있으면 기록에서 고르지 않음 (U05) · 없을 때만 가장 큰 기록 걸음 (U06 · U07).
+4. 잘린 최대: 갱신 차례 = `max_w_blade_positive` (L1096) → `max_at_phase_step` (L1097) → `max_at_step` (L1098) → `k_before_at_max` (L1099) → `w_b_at_max` (L1100) → `n_mass_nodes_at_max` (L1101) → `ulp_ratio_at_max` (L1102).  `max_at_step` 이 잘린 걸음이면 그 호출이 그 단계 최대를 쓰던 중이다 → 그 호출의 `K_before` (0 일 수 있음) 옆에 앞 최대의 ULP 비 (+inf 일 수 있음) 가 남는다 (test_90 의 최대 갱신 꼴 = 재확인 '변형').  `max_at_phase_step` 은 `max_at_step` 보다 먼저 쓰이므로 최대 위치 요구는 그대로 (U16) · 앞 걸음의 최대 · 다른 단계의 최대는 v2.2 규칙 그대로 (U13) · 신호가 없으면 잘린 최대도 없음 (U14).  양수 수 칸의 끊김 (`n_jbn_positive` L1058 → `max_jbn` L1060 · `n_w_blade_positive` L1092 → 합 L1093) 은 비유한 잎을 만들지 않고 수만 하나 크게 남기며, 그 수를 대는 교차 검사 (양수 줄 · 단계 호출 수) 는 코어 결과가 있을 때만 돈다 (`classify_attempt` 의 코어 결과 없음 → 반환 L2770) → 신호 영수증에 닿지 않음 [코드 읽기].
+5. 다른 예외 · 코어 결과가 있는 영수증에는 면제 없음: 커널 `ArithmeticError` (신호 아님) · 관측기 밖 `MemoryError` (마지막 `on_step` 은 끝남) · 코어 결과 옆의 신호 기록 (모든 걸음이 끝남) 은 v2.2 그대로 TECH-도구 (test_89 '그대로' · U03 · U04).  실행 기록의 원인 (`SIGNAL`) 은 조건에 넣지 않음 — 영수증의 예외 형만 봄 (실행 기록 ↔ 영수증 원인 대조는 v2.1 그대로).
+6. P202: (ii) 는 경로만으로 (원판의 범주와 무관하게 유한 · 코어 결과 없이도) · (i) 은 범주가 필요해 코어 결과가 있을 때만.  같은 기록이 둘 다에 걸리면 (ii) 의 코드 (U27) · 비-float · 값 null 아님 규칙이 먼저 (v2.2 · v2.1 사유 그대로).
+7. 바뀐 함수는 `record_receipt_problems` 하나 — 관측기 · 감싸개 · 팔 실행기 · 워커 · 판정 · 요약은 그대로 (§15-5 2 의 핀치 목록 꼴은 그래서 고치지 않음).
+
+### 15-2 판정 경로가 바뀌는 곳 (v2.2 → v2.3 · 재확인 반례 다시 돌리기)
+
+재확인 하네스 13 개 (바이트 그대로 · 공용 `_common.py` 만 이 폴더의 것) 를 v2.2 · v2.3 두 판 사본에서 돌린 출력 = `v23/recheck_rerun/out/` · v2.2 출력 = 재확인의 것 · 줄 차이 = `v23/recheck_rerun/out/diff_v22_v23.txt` (자세한 다시 돌리기 = 그 폴더 `README.md`).
+
+| 반례 (스크립트) | v2.2 | v2.3 |
+|---|---|---|
+| S3 (`j_bn` 기록 뒤) · S8 (`blade_work_step` 입구 · `j_bn` 기록 뒤) · 실제 12c 연기 (`cx_v22_smoke`) | TECH_TOOL (`STEP_CHAIN_NO_W_B` · `STEP_CHAIN_NO_W_BLADE`) | TECH_RESOURCE (도구 사유 0 · `EXCEPTION:TerminationSignal:IN_STEP`) |
+| S4 (`W_b` 기록 뒤) | TECH_TOOL (`STEP_CHAIN_NO_W_BLADE`) | TECH_RESOURCE |
+| S5 (`w_blade` 기록 뒤 · 관측 합 갱신 전) | TECH_TOOL (`W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE`) | TECH_RESOURCE |
+| R7 신호 예외 영수증 + 외톨이 `j_bn` (최소 관측 · 연기 관측 보고 · `cx_v22_smoke`) | TECH_TOOL · `FIX_TOOL_NEW_PIN` | TECH_RESOURCE · `RERUN_ONCE` |
+| 대조 S0 (비유한 없음 · 신호 없음) · S1 (정직한 `j_bn` NaN · 끝까지) · S2 (`j_bt` NaN) · S7 (같은 자리 신호 · 유한 j) | FAIL · TECH_TOOL (`LOAD_FIELD_INVALID` · 연기 길이 · v2.1 과 같음) · TECH_ARM · TECH_RESOURCE | 줄 바이트 같음 |
+| 묶음 (`cx_v22_rc01_suite`): R7 시도 1 = 신호 영수증 (외톨이 `j_bn` · 온 사슬 + 관측 합 유한) | `3B0_R3_TECH_HOLD` · R7 TECH_TOOL · `FIX_TOOL_NEW_PIN` · `--verify-out` rc 2 · 다시 거부 `NEXT_ACTION_FIX_TOOL_NEW_PIN` | `3B0_R3_TECH_HOLD` · R7 TECH_RESOURCE · `RERUN_ONCE` · `--verify-out` rc 0 · 같은 환경 다시 허락 (시도 2) |
+| `cx_v22_smoke` · `cx_v22_rc01_suite` 출력 전체 | — | v2.1 출력 (재확인의 것) 과 바이트 같음 (`# VER` 줄 빼고 · `compare_v23.txt` 4) |
+| C1 ATTACHED 원판 0 의 core 기록 `separation_ke` (`cx_v22_chain`) | TECH_ARM → 두 판 결정론 FAIL L | TECH_TOOL (`RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF`) · `FIX_TOOL_NEW_PIN` |
+| C1 … `separation_time` | TECH_ARM → 두 판 결정론 FAIL L | TECH_TOOL (`RETURN_RECORD_AT_FINITE_ONLY_LEAF`) · `FIX_TOOL_NEW_PIN` |
+| C1 … `separation_step` · `separation_com_v` | TECH_TOOL (`RETURN_RECORD_AT_NON_FLOAT_LEAF` · v2.2) | 같음 |
+| C2 묶음 (R7 core `separation_ke` 두 판) | `3B0_R3_HOLD` · 팔 FAIL · `--verify-out` rc 0 | `3B0_R3_TECH_HOLD` · 팔 TECH_TOOL · 요약 검증 통과 · `--verify-out` rc 2 |
+| RC2-03 (가) F3 · F3b · (나) F4 · F4s 묶음 · F5 · (다) B6 · 정직 가능 F6 (`cx_v22_chain`) | TECH_ARM → 두 판 FAIL · 묶음 `3B0_R3_HOLD` rc 0 | 같음 (고치지 않음 · §15-5 1) |
+| A1 – A7 · B1a – B4b · H 묶음 · C0 대조 · D1 – D11 · E1 – E3 · F1 · F2 (`cx_v22_chain` 나머지) | — | 줄 바이트 같음 |
+| `cx_records` · `cx_suite` · `cx_env` · `cx_misc` · `cx_extra` · `cx_observer` · `cx_observer_loops` · `cx_v22_comv` · `cx_v22_m20probe` · v2.2 고친 사람의 `cx_v22_added` | — | 출력 바이트 같음 · `cx_v22_env2` 는 `# VER` 줄만 |
+
+- 다시 돌리기 = 두 판 × 13 · 모두 rc 0 · 오류 출력 0 바이트 · 한 번에 하나 (`v23/recheck_rerun/out/harness_run_log.txt` · 판마다 합 v2.2 ≈ 11.9 s · v2.3 ≈ 11.4 s).
+- 바이트 대조 (`v23/recheck_rerun/out/compare_v23.txt`): v2.2 사본 출력 = 재확인 출력 13 / 13 · 최종 시험 파일 사본 출력 = `out/` 13 / 13 · v2.2 고친 사람의 `v22/recheck_rerun/run_rerun.sh` (무변경) 를 v2.3 사본 안에서 = 커밋된 v2.2 출력 17 / 17 (v2.2 반례 줄의 회귀 0) · v2.1 ↔ v2.3 (신호 꼴 둘) 같음 · 탐침 p5 · p6 v2.2 = v2.3.
+
+### 15-3 시험 전 → 뒤 (이 컨테이너 · Python 3.13.18 · NumPy 2.5.3 · §14-3 과 같은 판)
+
+- **시험 먼저 커밋 ① (v2.2 도구)**: 95 개 돌림 · 통과 89 (옛 가벼운 88 + 새 test_94) · 건너뜀 1 (test_39) · **실패 시험 함수 5 = 새 test_89–93 (하위 23 · test_93 은 하위 없는 함수 하나로 셈)** · 오류 0 · 67.5 s (벽시계 67.8 s) · 새 열만 6 돌림 · 0.6 s (`v23/tests_first_red_20261217.md` 머리의 결과 줄 · 실패 표 = 그 §1 · test_94 는 v2.2 에서 통과 = §15-1 P301).
+- **구현 커밋 ②**: 실행기 · 블록은 생성기를 인자 없이 돌려 같은 커밋에서 다시 씀 · 커밋 직후 가벼운 묶음 95 돌림 · OK (건너뜀 1) · 68.9 s (리포 밖 기록).
+- **보강 (커밋 ③ · 도구 무변경)**: 변이 목록을 쓰다가 어느 시험 입력도 닿지 않는 가드 둘을 찾음 — 첫 변이 실행 (U01–U32 만 · 커밋 ② 의 시험 파일) 에서 U14 · U28 살아남음 (§15-4) → 입력 하나씩: test_89 '그대로 TECH-도구' (신호 없음 · 커널 예외 · `max_at_phase_step` 은 있고 `max_at_step` 은 없는 최대의 ULP 비 = 잘린 걸음도 잘린 최대도 없음 · U14) · test_92 단위 (ATTACHED 원판의 `separation_com_v` 가 저장된 목록 `[0.0, nan]` 일 때 성분 `[1]` 의 기록 = 커널의 None 과 다른 꼴 · U28).  최종 시험 파일을 v2.2 도구에서 돌리면 하위 실패 24 (U28 입력이 v2.2 에서 실패 · U14 입력은 v2.2 에서도 통과 = '그대로' 대조).  같은 커밋에서 시험 파일 머리 설명 · test_89 설명의 등급 글 (보고 P3 · 원장 P2) 과 test_92 하위 이름 하나 (`separation_ke` / `separation_time` 기록 — 실제 입력과 맞춤) 를 고침 (기대값 무변경).
+- 하위 수 (커밋 ① → 최종): test_89 20 → 21 (TECH-자원 8 + '그대로 TECH-도구' 12 → 13 · 코어 결과 옆 신호 기록 포함) · test_90 4 · test_91 2 · test_92 12 → 13 · test_93 하위 없음 · test_94 5.
+- **최종**: 시험 89 → **95** (새 test_89–94) · 가벼운 95 = **94 통과 + test_39 건너뜀** (`S3R3_SKIP_HEAVY=1` · 실패 · 오류 0 · README 마지막 손질 뒤 다시 돌림 = `v23/checks/light_suite_v23.txt` · 시간은 그 파일) · 무거운 test_39 = 이번에 안 돌림 (§15-5).
+- 바꾼 옛 시험 0 (v2.2 까지의 시험 · 기대값 · 입력 그대로 · 새 도우미만 더함 · 적색 기록 §3).
+
+### 15-4 변이 8 회차 (`mutation/run_mutations.py`)
+
+- 목록 243 = v2.2 의 211 (글 그대로 · 모두 적용됨) + **U01–U32** (v2.3 가드마다 하나 이상 · U30–U32 = 재확인 변이 M14 · M15 · M17 과 같은 가드를 끈 것).  나열한 시험은 s404 를 적분하지 않는다.
+- 목록을 쓰다 어느 시험 입력도 닿지 않는 가드 둘을 찾음 — 첫 실행 (U01–U32 만 · 커밋 ② 의 시험 파일 · 기준선 나열 시험 6 개 0.9 s) = **30 / 32 · 살아남음 U14 · U28** (`mutation/mutation_results_round8_first_20261217.jsonl`) → 시험 입력 하나씩 (§15-3 보강 · 도구 무변경) 뒤 전체 실행.
+- **결과 (`mutation/mutation_results_round8_20261217.jsonl`) = 242 / 243 잡힘 · 살아남음 Z13 (7 회차와 같은 변이 · 같은 동작 · §14-4) · 적용 안 됨 0 · 변이 합 240.6 s** (기준선 = 나열 시험 76 개 통과 · 54.5 s).
+- 하네스의 꼬리 기록은 600 자에서 잘린다 → U01–U32 를 하나씩 다시 걸어 실패 하위 이름을 다 모음 (`v23/checks/round8_fail_labels.py` · 출력 `v23/checks/round8_fail_labels.txt` · 32 / 32 rc 1 · 같은 사본 · 복원 확인).  아래 '옳은 이유' 는 그 출력에서.
+
+| 변이 | 끈 가드 (항목) | 잡은 시험 (옳은 이유) |
+|---|---|---|
+| U01 · U02 | 신호 형 (`KeyboardInterrupt` · `TerminationSignal`) 을 신호로 안 읽음 (P201) | test_89 (`KeyboardInterrupt` 하위 · S3 · S4 · S5 · 외톨이 `K_before` · 외톨이 `w_blade` +inf · 호출 수 없는 보고 · 잘린 최대) · U02 는 test_90 (네 꼴) · test_91 (두 꼴) 도 |
+| U03 · U04 | 아무 예외 영수증 · 코어 결과 옆 신호 기록도 면제 (P201 경계) | test_89 '그대로' (커널 `ArithmeticError` · 관측기 밖 `MemoryError` · 코어 결과 옆 신호 기록) · U03 은 test_90 (같은 기록을 커널 예외로 준 대조) 도 |
+| U05 · U06 · U07 | 잘린 걸음 고르기 (호출 수 우선 · 없을 때 가장 큰 기록 걸음) (P201) | test_89 (U05 = 잘린 최대 · 앞 걸음 외톨이 `j_bn` · 앞 걸음 `w_blade` NaN 사슬 '그대로' · U06 · U07 = 호출 수 없는 보고) |
+| U08 – U12 | 잘린 걸음의 사슬 · 관측 합 면제 · 앞부분 규칙 (P201) | U08 (면제 끔) · U10 (온 사슬 안 면제) · U11 (외톨이 `j` 안 면제) = test_89 · test_90 · test_91 · U09 (앞부분 아닌 꼴 면제 → '그대로' 하위) · U12 (외톨이 `w_blade` +inf 안 면제) = test_89 |
+| U13 – U17 | 잘린 최대의 ULP 비 (P201) | test_89 (U13 앞 걸음 최대 · U14 신호 없는 최대 (보강 입력) · U16 최대 위치 없음 = '그대로' 하위 · U15 · U17 잘린 최대) · U15 · U17 은 test_90 (실제 관측기 최대 갱신 꼴) 도 |
+| U18 – U21 | (ii) `separation_time` (P202) | test_92 (ATTACHED · DOMAIN_EXIT · UNOBSERVED · SEPARATED 원판 · 코어 결과 없는 예외 영수증 · U20 은 SEPARATED 대조 · 경계 하위도) · U18 은 test_93 도 |
+| U22 – U29 | (i) 범주로 가르는 잎 (P202) | test_92 (U22 규칙 끔 = ATTACHED core · r2 기록 · DOMAIN_EXIT · UNOBSERVED 단위 · 성분 · U23 ATTACHED · U24 DOMAIN_EXIT · U25 UNOBSERVED · U26 SEPARATED 를 안 떨어진 것으로 = 대조 셋 · U27 사유 차례 · U28 성분 (보강 입력) · U29 범주를 원판 0 에서 읽음 = DOMAIN_EXIT · UNOBSERVED 단위) · U22 · U23 은 test_93 도 |
+| U30 · U31 · U32 | 재확인 M14 · M15 · M17 (P301) | test_94 (M14 대조 · M15 · M17 하위) |
+| **Z13 (살아남음)** | 7 회차와 같은 변이 (`observer_steps_located` 의 '버림 > 0' 조건) | — 같은 동작 (§14-4) |
+
+- **재확인의 변이 목록 34 개 (M01–M34 · 글 그대로) 도 v2.3 에서** (`v23/recheck_rerun/mut_run_v23.py` · 최종 시험 파일 사본 · 대조 통과): **33 / 34 잡힘 · 살아남음 M20** (재확인이 직접 탐침해 같은 동작으로 받아들인 것 · 보고 §4 · §5 끝 · 그 변이에서 시험 rc 0) · 75.7 s · M14 · M15 · M17 = test_94 가 잡음 (옳은 이유: M14 대조 하위 `False is not True` · M15 하위 `[] != ['OBSERVER_RECORD_AT_NON_VALUE_LEAF']` · M17 하위 `True is not False` · `v23/recheck_rerun/out/mutations_v23.json`).
+
+### 15-5 알려진 한계 · 질문 · [미확인]
+
+1. **`R3R2-P203` (RC2-03 · 고치지 않음 · Codex 재확인 질문)**: 원인 기록 없이 합만 비유한 — (가) 관측 `sum_pos_blade_observed` NaN · 커널 합 유한 · 걸음 기록 없음 (F3 · F3b) · (나) 커널 합 셋 NaN · 관측 합 유한 (F4 · 묶음 F4s) · 커널 `sum_pos_blade` 만 NaN (F5) · (다) 위쪽 기록 없는 외톨이 `w_blade` NaN + null 합 (B6 · §14-5 6 (가) · (나) 의 경계) = TECH-팔 그대로 (두 판 = 결정론 FAIL · 묶음 `3B0_R3_HOLD`).  F6 (커널 `cum_D_c` 만 NaN · 부분 투영 항의 −inf 로 정직 가능) 은 TECH-팔이 맞다 (재확인과 같은 읽기).  고치지 않은 이유 [추정]: 거꾸로 규칙 ('합이 비유한이면 어떤 걸음에 `w_blade` NaN · +inf 기록') 은 기록 상한 뒤에 정직한 팔을 거부할 수 있다 — 관측기 `_nf` 는 목록이 `NONFINITE_CAP` (5,000) 에 차면 기록을 쓰지 않고 자기 `nonfinite_dropped` 만 올리는데 (L1035–L1040) 그 수는 관측 보고 (`report()`) 에 없고, 영수증의 `nonfinite_dropped` 는 합친 목록 (관측기 기록 + 정제 기록 + 관측 보고 훑기) 이 5,000 을 넘은 몫만 센다 (L1530–L1531) → 상한 뒤 걸음의 정직한 `w_blade` NaN 은 원인 기록도 버린 수도 영수증에 남기지 않는다 (`R3PA-P304` 의 자리 · §13-6 2 · 고치지 않음).  또 자리 기록된 K 읽기 실패 걸음 (관측기는 그 걸음의 `w` 를 계산하지 않음 · L1074–L1075) 에서도 커널 합만 비유한일 수 있다 [추론 · 코드 읽기] — 거꾸로 규칙에는 v2.2 와 같은 면제가 필요하다.  **Codex 재확인 질문**: (1) 상한 뒤 · 실패 걸음처럼 원인 기록이 없을 수 있는 꼴을 등록 L348 (원인에서 생긴 결측 · 파생 비교 → TECH-도구로 올리지 않는다) 로 읽어 TECH-팔에 두는 지금 읽기가 맞나 · (2) 아니면 걸음 기록이 상한 아래 (`NONFINITE_CAP` 미만 = 관측기가 버린 기록 없음) 이고 자리 기록된 실패가 없을 때만 거꾸로 규칙을 거는 길 · 관측기의 버린 수를 보고에 넣는 길 (새 핀) 중 어느 것이 등록에 맞나 [제안 · 구현 안 함].
+2. **핀치 목록 끊김 (새 발견 · v1 부터 · 고치지 않음 · 범위 밖)**: `on_step` 의 PINCH 두 줄 `pinch_dts.append(dt_ph)` (L1063) → `pinch_ps.append(p_bn)` (L1064) 사이에 신호가 오면 두 목록 길이가 [n+1, n] 이 된다.  `report()` (L1173–L1177) 는 동결 `s2c._exact_pinch_window_stats` (`scripts/coating_mpm_cluster_stage2c.py` L301 `np.cumsum(ps * dts, …)`) 와 `np.sum(ps * dts)` 를 부른다 — 탐침 (`v23/recheck_rerun/probe/p5_pinch_lists_cut.py` · 실제 관측기 · 가짜 투영 · 작은 단계표 · PINCH 호출 k 에서 `pinch_dts.append` 뒤에 raise 해 두 줄 사이 끊김을 흉내) = 호출 1 (n = 0 · 길이 [1, 0]) → `pinch_ps` 가 비어 I_pinch 0.0 · 호출 2 (n = 1 · [2, 1]) → 조용히 퍼져 (broadcast) 틀린 I_pinch (138.888…) · 호출 3 (n = 2 · [3, 2]) → `ValueError` (operands could not be broadcast together with shapes (2,) (3,)).  그 `report()` 는 `run_r3_arm` 의 try 밖 (L1605) 이라 `ValueError` 가 워커의 `except Exception` (L4408) 으로 간다 → 관측기 없는 영수증 (`build_receipt(spec, None, None, …)`) · 원인 EXCEPTION → TECH_TOOL (`EXCEPTION:ValueError:PRE_STEP` · `OBSERVER_MISSING`) · `FIX_TOOL_NEW_PIN` — 탐침 p6 (`probe/p6_worker_record_after_report_error.py`) 은 그 길을 도구 함수 (`attribute_exception` · `build_receipt` · `classify_attempt`) 로 다시 짠 것이고 워커를 돌리지는 않았다 (traceback 에 코어 틀이 없어 자리 = `PRE_STEP` · 잠긴 코어라도 `PRE_STEP` 은 TECH-도구 = `classify_exception` L1476–L1483 [코드 읽기]).  등록 L343 으로는 TECH-자원 (잡 취소 · 신호) 이어야 할 흐름이다.  v1 (`ce10d3286` L917–L918) 부터 v2.3 까지 같은 두 줄 (p5 · p6 출력 v2.2 = v2.3).  n = 1 의 틀린 I_pinch 는 신호 영수증 (코어 결과 없음) 이라 판정 칸에 닿지 않는다 (TECH-자원 · 다시 돌리기) [코드 읽기].  실제로 닿는지 = CPython 이 두 `append` 사이 (C 함수 호출 뒤 검사점) 에서 신호 처리기를 부르는지 [추정 · 미확인 — 실제 OS 신호로 재현하지 않음].  고침 후보 [제안 · 구현 안 함]: 두 값을 한 번에 넣기 (한 목록의 튜플) 또는 `report()` 를 try 안으로 — 관측기 · 팔 실행기 변경 (새 핀) 이라 이번 범위 (바뀐 함수 = `record_receipt_problems` 하나) 밖 · 재확인 · 1저자 판단.
+3. **P201 면제의 경계**: (가) 예외 형 둘 + 코어 결과 없음일 때만 — 다른 예외 · 코어 결과 옆 신호 기록은 면제 없음 (§15-1 결정 5).  (나) 면제 = 잘린 걸음 하나의 걸음 기록 (사슬 · 관측 합 읽기) + 그 걸음이 쓰던 단계 최대의 ULP 비 기록뿐 — 앞부분이 될 수 없는 꼴 (`j` + `w_blade` − `W_b`) 은 면제 안 함 · 기록 종류는 보지 않음 (그래서 잘린 걸음의 외톨이 `w_blade` NaN — 정직한 산술로는 위쪽 비유한 없이 생기지 않음 · 재확인 RC2-03 (다) — 도 면제된다 · §14-5 6 (가) 와 같은 경계 [코드 읽기]).  앞 걸음 · 다른 최대 · KE 비 · PINCH / DWELL 충격 대조 · 반환 잎 · `STEP_AFTER_LAST_CALL` · 관측기 셈 칸 · 정수 형은 그대로.  (다) **끊긴 때는 확인하지 않는다**: 신호가 다음 호출의 투영 (L1005) · `K_before` 읽기 (L1004) 안에서, 또는 걸음 루프가 끝난 뒤 코어가 돌아오기 전에 오면, 잘린 걸음 = 마지막으로 끝난 호출이다 (호출 수는 투영이 돌아온 뒤 오른다).  그때 면제는 끝난 호출의 결함 기록 (예: 도구 결함으로 생긴 외톨이 기록 · `K_before` 0 옆의 ULP 비) 을 한 걸음만큼 덮는다 — 그 팔은 TECH-자원 · 한 번 다시 (`RERUN_ONCE`) 로 가고, 결함이 결정론이면 다시 돌린 판 (끝까지 돌면 코어 결과가 있어 면제 없음) 에서 TECH-도구로 드러난다 [추론].  (라) 면제는 기록 대조만 푼다 — 부류는 예외 형 (`classify_exception` · 신호 = TECH-자원 · v1 부터) 이 정한다.
+4. **KE 비 · 에너지 눈금은 신호로 갈라지지 않는다 [추론 · CPython 구현 읽기 · 미확인]**: `_read_ke_from_core_frame` 의 `ke_ratio` (L1153) · `ke_status = "OK"` (L1154) 와 `_read_e_scale` 의 `e_scale` (L1135) · `e_scale_status = "OK"` (L1136) 는 이어진 두 저장이고 그 사이에 함수 호출이 없다 (`R3Observer` 에 `__setattr__` 없음) — CPython 은 신호 처리기를 정해진 검사점 (함수 호출 · 뒤로 뛰기 등) 에서만 부르므로 둘 사이에서 끊기지 않는다고 봄 → KE 비 잎 규칙 (상태 `OK` 일 때만) 은 신호 아래서도 엄격하게 둠 (test_89 '그대로' · KE 비 기록 + 상태 `NOT_REACHED`).
+5. **P202 의 남은 칸 (범위 밖)**: (가) 범주 SEPARATED 인데 분리 사건이 없는 원판 — 커널은 그 원판에도 모든 분리 칸 None 을 쓴다 (else 갈래 L1773–L1784) → (i) 이 범주로 가르지 못한다.  `separation_step` 이 None 인 것으로 가를 수는 있다 (사건이 있으면 늘 정수 · L1611) [코드 읽기] — '안전한 두 규칙' 밖이라 두고, 그 원판의 `separation_ke` 기록은 TECH-팔 그대로 (`separation_step` · `separation_phase` · `separation_com_v` 칸 자체의 기록 = v2.2 비-float 잎 규칙 · `separation_time` = (ii) · 둘 다 TECH-도구).  (나) 코어 결과 없는 예외 영수증의 `separation_ke` 기록 = 범주를 몰라 TECH-팔 그대로 (test_92 경계 하위 · 적색 기록 §2) · `separation_time` 은 경로만으로 (ii).
+6. **§14-5 7 해석 질문 (a) · (c) · (e) 그대로 넘김** (도구 읽기 무변경 · Codex 재확인 질문에 그대로): (a) 다시 돌리기의 '같은 환경' = 소프트웨어 열쇠 4 칸 (CPU · 노드 차이 허용) · (c) 다른 소프트웨어 열쇠의 다시 돌리기에서 난 FAIL = FAIL 이 섬 (요약 `env_notes` 표지) · (e) 환경 교체와 도구 수정이 둘 다 필요한 팔 = 등록에 길 없음 → 일 전 거부 + 안내 (`FIRST_RUN_PIN_NOT_CURRENT`).  (b) · (d) 그대로.
+7. **고치지 않은 것 그대로**: N3 (`on_step` 첫머리 MemoryError = TECH-도구 · §14-5 1) · N7 (CPU 만 다른 다시 돌리기 · §14-5 2) · B5 (§14-5 3) · `adhesion.T_coh` (§14-5 4) · v2 · v2.1 · v2.2 한계 (§12-8 · §13-6 · §14-5 5 · 6).  §14-5 8 의 "정직한 관측기가 B1–B4 꼴을 낼 수 없다" 는 신호 아래서 틀렸다 (그 줄 아래 ⛔ 정정 · 재확인 보고 §5 동의하지 않는 점 1).
+8. **[미확인]**: 무거운 test_39 (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음) 를 이번에 돌리지 않음 — v2.3 은 관측기 · 감싸개 · 워커를 바꾸지 않았고 (AST: 바뀐 함수 = `record_receipt_problems` 하나) 12c 감싸개 비트 같음 test_38 은 가벼운 묶음에서 통과 → 영향 없다고 봄 [추론] · 동결 r2 회귀 시험 (`scripts.test_coating_mpm_stage3b_r2`) 안 돌림 (r2 · 코어 blob 같음) · 1저자 12-17 "ㄱㄱ" (본 세션이 전한 말 · 원문 못 봄) · CPython 이 신호 처리기를 기록 사슬 사이 · 두 `append` 사이에서 부르는지 = 실제 OS 신호로 재현하지 않음 (모든 신호 = 프로세스 안 raise) · 큰 격자 · s404 에서 신호로 끊긴 실제 런의 영수증은 본 적 없음 · 서버 · Slurm · 등록 런 0.
+9. **남은 것 (본 세션 몫)**: 원장 (`R3R2-P201` · `P202` · `P301` 처분 · `P203` 열림 · 핀치 목록 꼴 등재 여부) · Codex 한 창 재확인 (v2.3 · P203 질문 (1) · (2) · 핀치 목록 꼴 · P201 면제의 경계 · 해석 (a) · (c) · (e)) → GO 뒤 r2 HOLD 봉인 확인 · 발사 전 점검 → 1저자 발사 승인.  원장 · 진행 기록 · CLAUDE.md 는 이 작업에서 손대지 않음.
+
+### 15-6 확인 (이 컨테이너 · 한 번에 한 프로세스 · 수치 스레드 1 · `python3 -B`)
+
+| 확인 | 결과 |
+|---|---|
+| 가벼운 시험 `S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3` | 95 돌림 · OK (건너뜀 1 = test_39) · 실패 · 오류 0 · test_38 (12c 감싸개 비트 같음) 포함 · 커밋 ② 직후 68.9 s · README 마지막 손질 뒤 다시 돌림 (`v23/checks/light_suite_v23.txt`) |
+| 무거운 test_39 · 동결 r2 회귀 시험 | 돌리지 않음 (§15-5 8) |
+| `--plan` · 도구 `--check` | rc 0 · 3,067 B · 3,437 B · 둘 다 v2.2 출력과 sha256 같음 · `CHECK_R3_OK` · `frozen_pins_ok` · `locked_3a_3b_ok` · `engine_sources_ok` · `env_key_complete` 참 · `locked_core_files` 15 · 오류 0 · 오류 출력 0 B (`v23/checks/checks_v23.txt`) |
+| 생성기 `--check` | `CHECK_OK` · 핀 20 · 실행기 md5 `e44ec1fe…` |
+| 실행기 `PINNED_SHA256` 20 줄 ↔ 파일 | `sha256sum -c` 20 / 20 OK · v2.2 대비 바뀐 줄 = 드라이버 한 줄 (블록 = 그 줄 + md5 게이트 줄) |
+| 동결 · 의존 16 (잠긴 코어 15 + C-0 드라이버) + 등록 초안 | git blob 이 v2.2 기준 `2c36dde3c` · HEAD · 작업 파일에서 같음 · sha256 앞 16 자리가 v2.2 기록 (`v22/checks/frozen_blob_compare_v22.txt`) 과 같음 — 17 / 17 (`v23/checks/frozen_blob_compare_v23.txt` · HEAD = 커밋 ② 에서 잼 · 커밋 ③ 은 이 17 을 건드리지 않음) · 등록 sha256 `e75a0ef7…` · `docs/data/` · 원장 · CLAUDE.md · 생성기 차이 0 |
+| AST 대조 (v2.2 ↔ v2.3) | `v23/checks/ast_compare_v22_v23.txt` (`ast_compare.py`) — §15 머리 |
+| 재확인 반례 다시 돌리기 | 두 판 × 13 rc 0 · 바이트 대조 다섯 묶음 (§15-2) |
+| 변이 | 8 회차 242 / 243 · 살아남음 Z13 = 같은 동작 · 재확인 목록 33 / 34 · 살아남음 M20 = 같은 동작 (§15-4) |
+| 위생 | 새 · 바뀐 파일 · 커밋 글 본문 (끝 두 줄 = 지시받은 공동 저자 · 세션 꼬리 밖) 에 주소 · 계정 · 포트 · 사람 이름 · 집 절대 경로 · 모델 이름 없음 (grep · 리포 밖 자리 = `<scratch>` 표기) · 작업 트리 `__pycache__` 남김 0 (`git status --porcelain --ignored`) |
+
+### 15-7 지문 (v2.2 → v2.3)
+
+| 파일 | v2.2 | v2.3 |
+|---|---|---|
+| 도구 `scripts/coating_mpm_stage3b0_r3.py` sha256 | `1ba3292b7f69c1f95c28e954d7b6e8ec735bf28c190010b282bd8da1d9e8ced1` | `376d6dc41c1770914a0709ea052033e43dd47ab347fd55fd91f0c019f3c726a3` |
+| 실행기 `r3_run.sh` sha256 · md5 (블록의 md5 게이트) | `05cd57c57875040e010cb3ce888acb772d2466ef39cf145c1e6614ec6943670e` · `66e0ba92036679a126ebb1bd013a6930` | `aba6c31d573b1024ab0284649511c75b65154cf912edeca1233b30ae71c8f179` · `e44ec1fefeee7e0d5472b6cbc3f0733a` |
+| 블록 `r3_block.txt` sha256 | `3f03ccc2cf5a44a5127cba9c69150eeea120a221f5efe488c7f4d2d0f13a30f0` | `cd3b9881d2ab7fb7095af750010ef7b8988c53b75cdeb5dad577fe5edec60f73` |
+| 생성기 `scripts/make_coating_stage3b0_r3_block.py` sha256 | `0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe` | 같음 |
+| 시험 `scripts/test_coating_mpm_stage3b0_r3.py` sha256 (개수) | `b870aa59e7a8efcb4c4833c396e9cd50378b03f3333a05b02226fe31f2ca87cd` (89) | `87742af0965843c3e5732260cc4de3abfd7164e27d6f46026b888942728e4423` (95) · 커밋 ① 판 `7ff38e574581c65ff27e20c958db74326f4a53e47558c60a34a0d64e13708860` (95) |
+| 변이 하네스 `mutation/run_mutations.py` sha256 | `bb70d9e8fa7c61c3770c3ed4cbd1230f87ff9ae8ebdd24788d39a227ef30a61c` | `13ac23fcb688e4da2ea662f51848e4b1c026d3ee1a86ec09d4f1769a53931d3a` |
+| 변이 결과 (8 회차 · 첫 실행) | — | `mutation_results_round8_20261217.jsonl` `15c61eb933e59858c18805de9b61b39776ab22ebe777dfd85f70e377a15a3047` · `mutation_results_round8_first_20261217.jsonl` `122ce61e6924888593f7fff01dd936693d1b686f021b33728480a23ecb68cf71` |
+
+- **도구 sha256 을 품은 산출물** = 실행기 (`PINNED_SHA256` 의 드라이버 줄) · 블록 (같은 줄 + 실행기 md5 게이트) — 생성기를 **인자 없이** 돌려 다시 씀 (구현 커밋 ② · 손으로 고친 줄 0) · 생성기 `--check` 통과.
+- 옛 (v2.2) 지문을 적은 기록은 역사로 그대로 둠: 이 README §14-7 · `v22/` 아래 · `v23/tests_first_red_20261217.md` 머리 (그 커밋의 도구 = v2.2).  원장 `docs/reviews/findings.json` 은 손대지 않음.
+- 실행기 명령 · 도구 CLI 그대로 (새 인자 없음 · 새 거부 줄 없음).

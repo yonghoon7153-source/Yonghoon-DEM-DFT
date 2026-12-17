@@ -1,0 +1,8 @@
+module constants: v2.2 136 · v2.3 140 · same 136
+  changed: []
+  added: ['_FINITE_RETURN_LEAF_RE', '_PER_DISK_SEP_LEAF_RE', 'UNSEPARATED_CATEGORIES', 'SIGNAL_EXCEPTION_TYPES']
+  removed: []
+top-level def / class: v2.2 163 · v2.3 165 · same 162
+  changed: ['record_receipt_problems']
+  added: ['signal_cut_step', 'unseparated_disk_leaf']
+  removed: []

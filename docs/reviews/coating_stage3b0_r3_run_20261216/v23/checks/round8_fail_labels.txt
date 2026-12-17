@@ -1,0 +1,133 @@
+# round-8 mutants U01-U32 (run_mutations.py sha256 13ac23fc..., final test file 87742af0...): every failing test [subtest label], untruncated; one process at a time, Python 3.13.18, NumPy 2.5.3, thread 1; scratch copy only, restore checked; 32 / 32 rc 1
+U01 rc=1 listed=89 | P201: Ctrl-C (KeyboardInterrupt) not read as a signal
+    test_89 [KeyboardInterrupt (the same raise path as the signal)]
+U02 rc=1 listed=89,90,91 | P201: the SIGTERM handler's TerminationSignal not read as a signal
+    test_89 [RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)]
+    test_89 [RC2-01 S4: j_bn and W_b at the last call (signal before the w_blade record)]
+    test_89 [RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)]
+    test_89 [lone K_before +inf at the last call (signal before the K_after record / W_b)]
+    test_89 [lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))]
+    test_89 [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+    test_89 [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+    test_90 [S3 signal after the j_bn record]
+    test_90 [S4 signal after the W_b record]
+    test_90 [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+    test_90 [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+    test_91 [lone j_bn at the last call]
+    test_91 [the whole chain at the last call, observed sum finite]
+U03 rc=1 listed=89,90 | P201: any exception receipt read as a signal cut (a kernel exception, a MemoryError outside the observer)
+    test_89 [stays TECH-tool: a locked-core ArithmeticError (not a signal) with a lone j_bn at the last call]
+    test_89 [stays TECH-tool: a MemoryError outside the observer (not a signal: the last on_step had finished) with a lone j_bn]
+    test_90 [S3 signal after the j_bn record]
+    test_90 [S4 signal after the W_b record]
+    test_90 [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+    test_90 [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+U04 rc=1 listed=89 | P201: a signal record next to a core result (every step finished) still waives the last step
+    test_89 [stays TECH-tool: a signal exception record next to a core result (every step finished)]
+U05 rc=1 listed=89 | P201: the cut step read from the records although the real call count is there
+    test_89 [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+    test_89 [stays TECH-tool: lone j_bn one step before the last call]
+    test_89 [stays TECH-tool: a w_blade NaN chain at an earlier step with a finite observed sum]
+U06 rc=1 listed=89 | P201: a report without real_projection_calls has no cut step
+    test_89 [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+U07 rc=1 listed=89 | P201: the fallback cut step = the first step with a record
+    test_89 [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+U08 rc=1 listed=89,90,91 | P201: the cut call not waived from the chain / observed-sum reading
+    test_89 [RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)]
+    test_89 [RC2-01 S4: j_bn and W_b at the last call (signal before the w_blade record)]
+    test_89 [RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)]
+    test_89 [lone K_before +inf at the last call (signal before the K_after record / W_b)]
+    test_89 [lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))]
+    test_89 [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+    test_89 [KeyboardInterrupt (the same raise path as the signal)]
+    test_90 [S3 signal after the j_bn record]
+    test_90 [S4 signal after the W_b record]
+    test_90 [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+    test_91 [lone j_bn at the last call]
+    test_91 [the whole chain at the last call, observed sum finite]
+U09 rc=1 listed=89 | P201: a non-prefix chain at the cut call (j with w_blade, no W_b) waived
+    test_89 [stays TECH-tool: j_bn and w_blade without W_b at the last call (not a prefix of one call's chain)]
+U10 rc=1 listed=89,90,91 | P201: a whole chain at the cut call (j, W_b, w_blade) not waived
+    test_89 [RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)]
+    test_90 [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+    test_91 [the whole chain at the last call, observed sum finite]
+U11 rc=1 listed=89,90,91 | P201: a lone j record at the cut call not waived
+    test_89 [RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)]
+    test_89 [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+    test_89 [KeyboardInterrupt (the same raise path as the signal)]
+    test_90 [S3 signal after the j_bn record]
+    test_91 [lone j_bn at the last call]
+U12 rc=1 listed=89 | P201: a lone w_blade +inf at the cut call (no j record) not waived
+    test_89 [lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))]
+U13 rc=1 listed=89 | P201: a phase maximum written at an earlier step read as the cut call's own update
+    test_89 [stays TECH-tool: ULP ratio next to K_before = 0 of a maximum written at an earlier step (max_at_step 2, cut at 54962)]
+U14 rc=1 listed=89 | P201: with no signal (no cut step) a maximum without max_at_step read as a cut maximum
+    test_89 [stays TECH-tool: no signal (a kernel exception): ULP ratio next to K_before = 0 of a maximum with max_at_phase_step but no max_at_step (round-8 guard input: no cut step, no cut maximum)]
+U15 rc=1 listed=89,90 | P201: the cut maximum's ULP ratio held to K_before > 0 (the v2.2 rule)
+    test_89 [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+    test_90 [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+U16 rc=1 listed=89 | P201: a cut-maximum ULP ratio accepted without a maximum position
+    test_89 [stays TECH-tool: ULP ratio next to K_before = 0 with max_at_step = the cut step but no max_at_phase_step]
+U17 rc=1 listed=89,90 | P201: the cut-maximum branch never taken
+    test_89 [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+    test_90 [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+U18 rc=1 listed=92,93 | P202 ii: a return record at separation_time
+    test_92 [core record at an ATTACHED disk's separation_time]
+    test_92 [r2 record at an ATTACHED disk's separation_time]
+    test_92 [a SEPARATED disk's separation_time NaN with its own record (a sum of fixed dt)]
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+    test_92 [exception receipt (no core result) + a core record at separation_time = TECH-tool]
+    test_93 [-]
+U19 rc=1 listed=92 | P202 ii: separation_time read at disk 0 only
+    test_92 [a SEPARATED disk's separation_time NaN with its own record (a sum of fixed dt)]
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+U20 rc=1 listed=92 | P202 ii: every separation_* leaf read as finite-only (a SEPARATED disk's honest NaN refused)
+    test_92 [core record at an ATTACHED disk's separation_ke (None by construction)]
+    test_92 [r2 record at an ATTACHED disk's separation_ke]
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+    test_92 [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+    test_92 [unit control: a SEPARATED disk's stored-null separation_ke (its NaN) is accepted]
+    test_92 [boundary: no core result -> the disk's category is unknown; a separation_ke record stays TECH-arm (known limit, README section 15-5)]
+    test_92 [control: a SEPARATED disk's separation_com_v[0] NaN (a mean of its node velocities)]
+    test_92 [control: a SEPARATED disk's separation_ke NaN (its APIC kinetic energy)]
+U21 rc=1 listed=92 | P202 ii: separation_time not read without a core result
+    test_92 [exception receipt (no core result) + a core record at separation_time = TECH-tool]
+U22 rc=1 listed=92,93 | P202 i: a return record at an unseparated disk's separation_* leaf
+    test_92 [core record at an ATTACHED disk's separation_ke (None by construction)]
+    test_92 [r2 record at an ATTACHED disk's separation_ke]
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+    test_92 [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+    test_93 [-]
+U23 rc=1 listed=92,93 | P202 i: an ATTACHED disk read as separated
+    test_92 [core record at an ATTACHED disk's separation_ke (None by construction)]
+    test_92 [r2 record at an ATTACHED disk's separation_ke]
+    test_92 [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+    test_93 [-]
+U24 rc=1 listed=92 | P202 i: a DOMAIN_EXIT disk read as separated
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+U25 rc=1 listed=92 | P202 i: an UNOBSERVED disk read as separated
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+U26 rc=1 listed=92 | P202 i: a SEPARATED disk read as unseparated (its honest NaN refused)
+    test_92 [unit control: a SEPARATED disk's stored-null separation_ke (its NaN) is accepted]
+    test_92 [control: a SEPARATED disk's separation_com_v[0] NaN (a mean of its node velocities)]
+    test_92 [control: a SEPARATED disk's separation_ke NaN (its APIC kinetic energy)]
+U27 rc=1 listed=92 | P202: an unseparated disk's separation_time given the unseparated code (rule order; the reason code only)
+    test_92 [core record at an ATTACHED disk's separation_time]
+    test_92 [r2 record at an ATTACHED disk's separation_time]
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+U28 rc=1 listed=92 | P202 i: a component of an unseparated disk's separation_com_v not read
+    test_92 [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+U29 rc=1 listed=92 | P202 i: the category read from disk 0 whatever the record's disk
+    test_92 [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+    test_92 [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+U30 rc=1 listed=94 | P301 (recheck M14): ratio_max_b left out of the leaves the observer can make non-finite (an honest +inf refused)
+    test_94 [M14 control: the real observer's ratio_max_b +inf (w 1e-15 over E_scale 5e-324) and its record]
+U31 rc=1 listed=94 | P301 (recheck M15): a max_jbn record taken with no positive j_bn in that phase
+    test_94 [M15: a HOLD_FREE max_jbn NaN with its record (positive j_bn in that phase: none)]
+U32 rc=1 listed=94 | P301 (recheck M17): a P_dwell record taken from the first DWELL call (before the window's first step)
+    test_94 [M17: a P_dwell record with 3339 DWELL calls (window first step 3340)]

@@ -4655,10 +4655,12 @@ class TestR3V22SuiteRecords(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# v2.3 (2026-12-17): independent recheck of v2.2 (README section 15) - R3R2-P201 (recheck RC2-01, P2, a v2.2
-# regression: a scheduler signal / Ctrl-C inside the last projection call's bookkeeping cuts its record chain),
-# R3R2-P202 (RC2-02, P2: per-disk return leaves that are null or finite by construction), R3R2-P301 (RC2-04, P3: three
-# leaf-rule test gaps).  R3R2-P203 (RC2-03, sums non-finite with no cause record) stays a known limit.  Tests first.
+# v2.3 (2026-12-17): independent recheck of v2.2 (README section 15) - R3R2-P201 (recheck RC2-01: P3 in the report,
+# P2 by its class rule = the ledger grade; a v2.2 regression: a scheduler signal / Ctrl-C inside the last projection
+# call's bookkeeping cuts its record chain), R3R2-P202 (RC2-02: a remaining N1 cell, the parent item's P1 rule in the
+# report, ledger P2: per-disk return leaves that are null or finite by construction), R3R2-P301 (RC2-04, P3: three
+# leaf-rule test gaps).  R3R2-P203 (RC2-03, sums non-finite with no cause record) stays a known limit.  Tests first;
+# the round-8 mutation list then added two guard inputs (test_89 last 'stays' form, test_92 com_v component unit).
 
 _R7_R5 = 61645   # R7 RELEASE phase step 5 (RELEASE = global steps 61641 ... 91964)
 _V23_PHASES = [("PINCH", 3, 0.1, 0.0, -cm.V_B), ("DWELL", 2, 0.1, 0.0, 0.0), ("RELEASE", 3, 0.1, 0.0, cm.V_B),
@@ -4768,7 +4770,8 @@ def _v23_real_obs(drv, *, signal_after=None, max_update=False, e_scale=7.0 * cm.
 
 class TestR3V23SignalCut(unittest.TestCase):
     def test_89_signal_cut_last_call_is_tech_resource(self) -> None:
-        """R3R2-P201 (recheck RC2-01, P2; a v2.2 regression): the worker's SIGTERM handler (TerminationSignal) and
+        """R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+        handler (TerminationSignal) and
         Ctrl-C (KeyboardInterrupt) raise inside whatever Python code runs - also inside the observer's bookkeeping of
         its last projection call: between that call's records (j -> W_b -> w_blade), before max(w, 0) joins the
         observed sum, inside a maximum update.  Such a receipt (that exception, no core result) is TECH-resource = that
@@ -4842,6 +4845,9 @@ class TestR3V23SignalCut(unittest.TestCase):
             ("DWELL-window j_bn chain at the last call with a finite observed P_dwell (the impulse joins dwell_ps first)",
              _r7_dwell_chain(3340), {"obs_extra": {"loads_observed": {"P_dwell": 0.5}}},
              {"DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE"}),
+            ("no signal (a kernel exception): ULP ratio next to K_before = 0 of a maximum with max_at_phase_step but no "
+             "max_at_step (round-8 guard input: no cut step, no cut maximum)", [_v23_obs_rec("per_phase.PINCH.ulp_ratio_at_max")],
+             {"ex": _v23_kernel_ex(), "calls": r5, "obs_extra": _v23_phase_max("PINCH", None, phase_step=54962)}, {leaf}),
         )
         for label, recs, kw, codes in stay:
             with self.subTest(f"stays TECH-tool: {label}"):
@@ -4988,7 +4994,7 @@ class TestR3V23PerDiskLeaves(unittest.TestCase):
                 self.assertNotEqual(fin["class"], drv.CLASS_FAIL, (fin["class"], fin.get("fail_reasons")))
         phases7 = drv.spec_by_tag()["R7"]["phases"]
         for cat, d in (("DOMAIN_EXIT", 3), ("UNOBSERVED", 4)):
-            with self.subTest(f"unit: a {cat} disk's separation_ke / separation_com_v[1] record"):
+            with self.subTest(f"unit: a {cat} disk's separation_ke / separation_time record"):
                 def mut(c, cat=cat, d=d):
                     c["per_disk_separation"][d].update(outcome_category=cat, separation_step=None, separation_phase=None,
                                                        separation_time=None, separation_com_v=None, separation_ke=None)
@@ -4997,6 +5003,14 @@ class TestR3V23PerDiskLeaves(unittest.TestCase):
                                  [unsep])
                 self.assertEqual(drv.record_receipt_problems(
                     rec, [nf(f"per_disk_separation[{d}].separation_time", site="r2_return")], phases7), [fin_only])
+        with self.subTest("unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v "
+                          "(a stored list, not the kernel's None)"):
+            def mut_c(c):
+                _v23_attached(c)
+                c["per_disk_separation"][0]["separation_com_v"] = [0.0, nan]
+            rec = make_receipt(drv, "R7", core_mut=mut_c)
+            self.assertEqual(drv.record_receipt_problems(rec, [nf("per_disk_separation[0].separation_com_v[1]")], phases7),
+                             [unsep])
         with self.subTest("unit control: a SEPARATED disk's stored-null separation_ke (its NaN) is accepted"):
             rec = make_receipt(drv, "R7", core_mut=sep_nan("separation_ke"))
             self.assertEqual(drv.record_receipt_problems(rec, rec["nonfinite_records"], phases7), [])

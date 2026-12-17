@@ -1,0 +1,3 @@
+report_after_cut_at_call1: {"ok": true, "I_pinch": 0.0, "lens": [1, 0]}
+report_after_cut_at_call2: {"ok": true, "I_pinch": 138.88888888888889, "lens": [2, 1]}
+report_after_cut_at_call3: {"ok": false, "exc": "ValueError: operands could not be broadcast together with shapes (2,) (3,) ", "lens": [3, 2]}

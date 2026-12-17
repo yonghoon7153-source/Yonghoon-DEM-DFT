@@ -1,0 +1,2 @@
+worker_record_after_report_ValueError: {"exception": {"type": "ValueError", "first_repo_module": null, "timing": "PRE_STEP"}, "class": "TECH_TOOL", "tool": ["EXCEPTION:ValueError:PRE_STEP", "OBSERVER_MISSING"], "resource": [], "next_action": "FIX_TOOL_NEW_PIN"}
+signal_receipt_without_the_ValueError: {"class": "TECH_RESOURCE", "next_action": "RERUN_ONCE"}

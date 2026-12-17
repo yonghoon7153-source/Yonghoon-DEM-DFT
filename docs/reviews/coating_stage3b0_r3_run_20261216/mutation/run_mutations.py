@@ -22,7 +22,10 @@ unchanged).  Round 7 (tool v2.2, 12-17 recheck of v2.1: N1 record chain / sums /
 after a tool fix · N4 string-end anchors · N5 observer ints · N6 env notes in the summary): Z01-Z46.  Writing the list
 showed three guards no test input reached (Z12 the KE frame-read error counted as located · Z29 the guidance on the
 --rerun-check line · Z39 a bool position); test_80 · test_83 · test_85 gained one input each before the run (tests only,
-tool unchanged).
+tool unchanged).  Round 8 (tool v2.3, 12-17 recheck of v2.2: R3R2-P201 signal-cut last call · R3R2-P202 per-disk return
+leaves · R3R2-P301 the recheck's three test gaps M14 / M15 / M17 = U30-U32): U01-U32.  Writing the list showed two
+guards no test input reached (U14 the cut-maximum set read only under a signal · U28 a component of an unseparated
+disk's separation_com_v); test_89 · test_92 gained one input each before the run (tests only, tool unchanged).
 """
 from __future__ import annotations
 
@@ -559,6 +562,106 @@ MUTATIONS += [
      '_ENV_NOTE_KEYS = ("rerun_env_note", "env_note")', T86, 'N6: the first-run FAIL note under a valid change left out'),
     ("Z46", DRV, '    return {"env_notes": notes} if notes else {}', '    return {"env_notes": notes}', T86,
      'N6: an arm entry without a note gains an empty env_notes'),
+]
+
+# ---------------------------------------------------------------------------
+# Round 8 (tool v2.3, 12-17 independent recheck of v2.2: R3R2-P201 = RC2-01 a signal cut inside the last call's
+# bookkeeping · R3R2-P202 = RC2-02 per-disk return leaves null / finite by construction · R3R2-P301 = RC2-04 the
+# recheck's mutants M14 / M15 / M17 that the v2.2 tests let live): U01-U32 = one or more mutations per v2.3 guard and
+# the three recheck mutants again (U30-U32).  The older 211 apply to the v2.3 text unchanged.
+# ---------------------------------------------------------------------------
+T89, T90, T91 = ("test_89_signal_cut_last_call_is_tech_resource",), ("test_90_signal_cut_real_observer_records_agree",), \
+    ("test_91_signal_cut_suite_reruns_that_arm_once",)
+T92, T93, T94 = ("test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction",), \
+    ("test_93_per_disk_record_defects_twice_are_tech_hold",), ("test_94_observer_leaf_rule_gaps",)
+_R8_RULES = ('            elif isinstance(path, str) and _FINITE_RETURN_LEAF_RE.fullmatch(path):\n'
+             '                probs.append("RETURN_RECORD_AT_FINITE_ONLY_LEAF")   # v2.3 (R3R2-P202 ii)\n'
+             '            elif unseparated_disk_leaf(core, path):\n'
+             '                probs.append("RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF")   # v2.3 (R3R2-P202 i)\n')
+_R8_RULES_SWAPPED = ('            elif unseparated_disk_leaf(core, path):\n'
+                     '                probs.append("RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF")   # v2.3 (R3R2-P202 i)\n'
+                     '            elif isinstance(path, str) and _FINITE_RETURN_LEAF_RE.fullmatch(path):\n'
+                     '                probs.append("RETURN_RECORD_AT_FINITE_ONLY_LEAF")   # v2.3 (R3R2-P202 ii)\n')
+MUTATIONS += [
+    ("U01", DRV, 'SIGNAL_EXCEPTION_TYPES = ("TerminationSignal", "KeyboardInterrupt")',
+     'SIGNAL_EXCEPTION_TYPES = ("TerminationSignal",)', T89, 'P201: Ctrl-C (KeyboardInterrupt) not read as a signal'),
+    ("U02", DRV, 'SIGNAL_EXCEPTION_TYPES = ("TerminationSignal", "KeyboardInterrupt")',
+     'SIGNAL_EXCEPTION_TYPES = ("KeyboardInterrupt",)', T89 + T90 + T91,
+     "P201: the SIGTERM handler's TerminationSignal not read as a signal"),
+    ("U03", DRV, '    if core is not None or not isinstance(ex, dict) or ex.get("type") not in SIGNAL_EXCEPTION_TYPES:',
+     '    if core is not None or not isinstance(ex, dict):', T89 + T90,
+     'P201: any exception receipt read as a signal cut (a kernel exception, a MemoryError outside the observer)'),
+    ("U04", DRV, '    if core is not None or not isinstance(ex, dict) or ex.get("type") not in SIGNAL_EXCEPTION_TYPES:',
+     '    if not isinstance(ex, dict) or ex.get("type") not in SIGNAL_EXCEPTION_TYPES:', T89,
+     'P201: a signal record next to a core result (every step finished) still waives the last step'),
+    ("U05", DRV, '    if calls is not None:\n        return calls\n    steps = [s for s in',
+     '    steps = [s for s in', T89, 'P201: the cut step read from the records although the real call count is there'),
+    ("U06", DRV, '    return max(steps) if steps else None', '    return None', T89,
+     'P201: a report without real_projection_calls has no cut step'),
+    ("U07", DRV, '    return max(steps) if steps else None', '    return min(steps) if steps else None', T89,
+     'P201: the fallback cut step = the first step with a record'),
+    ("U08", DRV, '            placed = [x for x in placed if x[0] != sig_step]', '            pass', T89 + T90 + T91,
+     'P201: the cut call not waived from the chain / observed-sum reading'),
+    ("U09", DRV, '        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):',
+     '        if True:', T89, 'P201: a non-prefix chain at the cut call (j with w_blade, no W_b) waived'),
+    ("U10", DRV, '        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):',
+     '        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at):', T89 + T90 + T91,
+     'P201: a whole chain at the cut call (j, W_b, w_blade) not waived'),
+    ("U11", DRV, '        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):',
+     '        if not (bool(at & _STEP_J_FIELDS) and "W_b" not in at):', T89 + T90 + T91,
+     'P201: a lone j record at the cut call not waived'),
+    ("U12", DRV, '        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):',
+     '        if not ("w_blade" in at and "W_b" not in at):', T89,
+     'P201: a lone w_blade +inf at the cut call (no j record) not waived'),
+    ("U13", DRV, '                  if sig_step is not None and isinstance(st, dict) and _counter(st.get("max_at_step")) == sig_step}',
+     '                  if sig_step is not None and isinstance(st, dict)}', T89,
+     "P201: a phase maximum written at an earlier step read as the cut call's own update"),
+    ("U14", DRV, '                  if sig_step is not None and isinstance(st, dict) and _counter(st.get("max_at_step")) == sig_step}',
+     '                  if isinstance(st, dict) and _counter(st.get("max_at_step")) == sig_step}', T89,
+     'P201: with no signal (no cut step) a maximum without max_at_step read as a cut maximum'),
+    ("U15", DRV, '            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False):',
+     '            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, clean):', T89 + T90,
+     "P201: the cut maximum's ULP ratio held to K_before > 0 (the v2.2 rule)"),
+    ("U16", DRV, '            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False):',
+     '            elif path in cut_leaves:', T89, 'P201: a cut-maximum ULP ratio accepted without a maximum position'),
+    ("U17", DRV, '            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False):',
+     '            elif False:', T89 + T90, 'P201: the cut-maximum branch never taken'),
+    ("U18", DRV, '                probs.append("RETURN_RECORD_AT_FINITE_ONLY_LEAF")   # v2.3 (R3R2-P202 ii)',
+     '                pass', T92 + T93, 'P202 ii: a return record at separation_time'),
+    ("U19", DRV, r'_FINITE_RETURN_LEAF_RE = re.compile(r"per_disk_separation\[[0-9]+\]\.separation_time")',
+     r'_FINITE_RETURN_LEAF_RE = re.compile(r"per_disk_separation\[0\]\.separation_time")', T92,
+     'P202 ii: separation_time read at disk 0 only'),
+    ("U20", DRV, r'_FINITE_RETURN_LEAF_RE = re.compile(r"per_disk_separation\[[0-9]+\]\.separation_time")',
+     r'_FINITE_RETURN_LEAF_RE = re.compile(r"per_disk_separation\[[0-9]+\]\.separation_.*")', T92,
+     "P202 ii: every separation_* leaf read as finite-only (a SEPARATED disk's honest NaN refused)"),
+    ("U21", DRV, '            elif isinstance(path, str) and _FINITE_RETURN_LEAF_RE.fullmatch(path):',
+     '            elif core is not None and isinstance(path, str) and _FINITE_RETURN_LEAF_RE.fullmatch(path):', T92,
+     'P202 ii: separation_time not read without a core result'),
+    ("U22", DRV, '                probs.append("RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF")   # v2.3 (R3R2-P202 i)',
+     '                pass', T92 + T93, "P202 i: a return record at an unseparated disk's separation_* leaf"),
+    ("U23", DRV, 'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED")',
+     'UNSEPARATED_CATEGORIES = ("DOMAIN_EXIT", "UNOBSERVED")', T92 + T93, 'P202 i: an ATTACHED disk read as separated'),
+    ("U24", DRV, 'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED")',
+     'UNSEPARATED_CATEGORIES = ("ATTACHED", "UNOBSERVED")', T92, 'P202 i: a DOMAIN_EXIT disk read as separated'),
+    ("U25", DRV, 'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED")',
+     'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT")', T92, 'P202 i: an UNOBSERVED disk read as separated'),
+    ("U26", DRV, 'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED")',
+     'UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED", "SEPARATED")', T92,
+     "P202 i: a SEPARATED disk read as unseparated (its honest NaN refused)"),
+    ("U27", DRV, _R8_RULES, _R8_RULES_SWAPPED, T92,
+     "P202: an unseparated disk's separation_time given the unseparated code (rule order; the reason code only)"),
+    ("U28", DRV, r'_PER_DISK_SEP_LEAF_RE = re.compile(r"per_disk_separation\[([0-9]+)\]\.separation_[a-z_]+(?:\[[0-9]+\])?")',
+     r'_PER_DISK_SEP_LEAF_RE = re.compile(r"per_disk_separation\[([0-9]+)\]\.separation_[a-z_]+")', T92,
+     "P202 i: a component of an unseparated disk's separation_com_v not read"),
+    ("U29", DRV, '    k = int(m.group(1))\n    ent = per[k]', '    k = 0\n    ent = per[k]', T92,
+     "P202 i: the category read from disk 0 whatever the record's disk"),
+    ("U30", DRV, 'r"sum_pos_blade_observed|ratio_max_b"', 'r"sum_pos_blade_observed"', T94,
+     'P301 (recheck M14): ratio_max_b left out of the leaves the observer can make non-finite (an honest +inf refused)'),
+    ("U31", DRV, 'return _obs_count(st, "n_jbn_positive") >= 1', 'return _obs_count(st, "n_jbn_positive") >= 0', T94,
+     'P301 (recheck M15): a max_jbn record taken with no positive j_bn in that phase'),
+    ("U32", DRV, 'return n_dw is not None and _obs_count(per.get("DWELL"), "calls") >= dwell_window_first_step(n_dw)',
+     'return n_dw is not None and _obs_count(per.get("DWELL"), "calls") >= 1', T94,
+     "P301 (recheck M17): a P_dwell record taken from the first DWELL call (before the window's first step)"),
 ]
 
 

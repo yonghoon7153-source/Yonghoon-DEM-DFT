@@ -1,0 +1,54 @@
+# byte comparisons for the v2.3 rerun (cmp; one process at a time; Python 3.13.18 · NumPy 2.5.3 · thread 1)
+## 1. the same harness on a v2.2 copy (git archive 2c36dde3c) vs the recheck's own v2.2 outputs in this repo
+cx_records: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_records_v22.txt: SAME (stderr 0 B)
+cx_suite: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_suite_v22.txt: SAME (stderr 0 B)
+cx_env: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_env_v22.txt: SAME (stderr 0 B)
+cx_misc: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_misc_v22.txt: SAME (stderr 0 B)
+cx_extra: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_extra_v22.txt: SAME (stderr 0 B)
+cx_observer: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_observer_v22.txt: SAME (stderr 0 B)
+cx_observer_loops: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_observer_loops_v22.txt: SAME (stderr 0 B)
+cx_v22_chain: rerun-on-v2.2 vs v22/recheck_20261217/rerun_cx_v22_chain_v22.txt: SAME (stderr 0 B)
+cx_v22_smoke: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_v22_smoke_v22.txt: SAME (stderr 0 B)
+cx_v22_rc01_suite: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_v22_rc01_suite_v22.txt: SAME (stderr 0 B)
+cx_v22_env2: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_v22_env2_v22.txt: SAME (stderr 0 B)
+cx_v22_comv: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_v22_comv_v22.txt: SAME (stderr 0 B)
+cx_v22_m20probe: rerun-on-v2.2 vs v22/recheck_20261217/out/cx_v22_m20probe_v22.txt: SAME (stderr 0 B)
+## 2. v2.3 harness outputs: tool + test file of commit 2 (out/) vs the final test file of commit 3 (only test_89 / test_92 inputs and comments differ; the '# VER v23f' footer read as '# VER v23')
+cx_records: final-test-file rerun vs out/cx_records_v23.txt: SAME (stderr 0 B)
+cx_suite: final-test-file rerun vs out/cx_suite_v23.txt: SAME (stderr 0 B)
+cx_env: final-test-file rerun vs out/cx_env_v23.txt: SAME (stderr 0 B)
+cx_misc: final-test-file rerun vs out/cx_misc_v23.txt: SAME (stderr 0 B)
+cx_extra: final-test-file rerun vs out/cx_extra_v23.txt: SAME (stderr 0 B)
+cx_observer: final-test-file rerun vs out/cx_observer_v23.txt: SAME (stderr 0 B)
+cx_observer_loops: final-test-file rerun vs out/cx_observer_loops_v23.txt: SAME (stderr 0 B)
+cx_v22_chain: final-test-file rerun vs out/cx_v22_chain_v23.txt: SAME (stderr 0 B)
+cx_v22_smoke: final-test-file rerun vs out/cx_v22_smoke_v23.txt: SAME (stderr 0 B)
+cx_v22_rc01_suite: final-test-file rerun vs out/cx_v22_rc01_suite_v23.txt: SAME (stderr 0 B)
+cx_v22_env2: final-test-file rerun vs out/cx_v22_env2_v23.txt: SAME (stderr 0 B)
+cx_v22_comv: final-test-file rerun vs out/cx_v22_comv_v23.txt: SAME (stderr 0 B)
+cx_v22_m20probe: final-test-file rerun vs out/cx_v22_m20probe_v23.txt: SAME (stderr 0 B)
+## 3. the v2.2 fixer's rerun (v22/recheck_rerun/run_rerun.sh, unchanged) inside a v2.3 copy (commit 2) vs its committed v2.2 outputs (v22/recheck_rerun/out)
+cx_env_v22.err: SAME
+cx_env_v22.txt: SAME
+cx_extra_v22.err: SAME
+cx_extra_v22.txt: SAME
+cx_misc_v22.err: SAME
+cx_misc_v22.txt: SAME
+cx_observer_loops_v22.err: SAME
+cx_observer_loops_v22.txt: SAME
+cx_observer_v22.err: SAME
+cx_observer_v22.txt: SAME
+cx_records_v22.err: SAME
+cx_records_v22.txt: SAME
+cx_suite_v22.err: SAME
+cx_suite_v22.txt: SAME
+cx_v22_added.err: SAME
+cx_v22_added.txt: SAME
+diff_v21_v22.txt: SAME
+fixer rerun on v2.3: 17 / 17 files byte-identical
+## 4. v2.1 (the recheck's v2.1 outputs) vs v2.3 for the RC2-01 scripts, '# VER' footer lines left out
+cx_v22_smoke: v2.1 vs v2.3: SAME
+cx_v22_rc01_suite: v2.1 vs v2.3: SAME
+## 5. pinch-list probes (probe/): v2.2 vs v2.3 outputs
+p5: SAME
+p6: SAME

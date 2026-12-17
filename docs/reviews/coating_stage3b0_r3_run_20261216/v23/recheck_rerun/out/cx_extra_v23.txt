@@ -1,0 +1,4 @@
+core_extra_finite_unknown_key: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+core_extra_finite_key_domain_exit_info_NL: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+core_extra_null_key_domain_exit_info_NL: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:domain_exit_info\n"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+core_extra_null_key_Lambda_jn_NL: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:Lambda_jn\n"], "resource": [], "arm": [], "fail": [], "fail_gate": null}

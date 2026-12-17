@@ -1,0 +1,73 @@
+# v2.2 outputs (the recheck's files in this repo) -> v2.3 outputs (out/<name>_v23.txt).  cx_v22_chain v2.2 = v22/recheck_20261217/rerun_cx_v22_chain_v22.txt (the line F4s included, the authoritative copy) · cx_v22_added v2.2 = v22/recheck_rerun/out/cx_v22_added.txt (the v2.2 fixer's script).
+=== cx_records: v22/recheck_20261217/out/cx_records_v22.txt -> v23/recheck_rerun/out/cx_records_v23.txt (lines 24 -> 24)
+(diff rc=0)
+=== cx_suite: v22/recheck_20261217/out/cx_suite_v22.txt -> v23/recheck_rerun/out/cx_suite_v23.txt (lines 6 -> 6)
+(diff rc=0)
+=== cx_env: v22/recheck_20261217/out/cx_env_v22.txt -> v23/recheck_rerun/out/cx_env_v23.txt (lines 18 -> 18)
+(diff rc=0)
+=== cx_misc: v22/recheck_20261217/out/cx_misc_v22.txt -> v23/recheck_rerun/out/cx_misc_v23.txt (lines 19 -> 19)
+(diff rc=0)
+=== cx_extra: v22/recheck_20261217/out/cx_extra_v22.txt -> v23/recheck_rerun/out/cx_extra_v23.txt (lines 4 -> 4)
+(diff rc=0)
+=== cx_observer: v22/recheck_20261217/out/cx_observer_v22.txt -> v23/recheck_rerun/out/cx_observer_v23.txt (lines 9 -> 9)
+(diff rc=0)
+=== cx_observer_loops: v22/recheck_20261217/out/cx_observer_loops_v22.txt -> v23/recheck_rerun/out/cx_observer_loops_v23.txt (lines 4 -> 4)
+(diff rc=0)
+=== cx_v22_chain: v22/recheck_20261217/rerun_cx_v22_chain_v22.txt -> v23/recheck_rerun/out/cx_v22_chain_v23.txt (lines 48 -> 48)
+20,21c20,21
+< C1_core_record_at_attached_disk0.separation_ke: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_ke"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_ke"]}}
+< C1_core_record_at_attached_disk0.separation_time: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_time"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_time"]}}
+---
+> C1_core_record_at_attached_disk0.separation_ke: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF"], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_ke"], "fail": ["NEG_CONDITION"], "fail_gate": null}, "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF", "NONFINITE:core_return:per_disk_separation[0].separation_ke"]}}
+> C1_core_record_at_attached_disk0.separation_time: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_FINITE_ONLY_LEAF"], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_time"], "fail": ["NEG_CONDITION"], "fail_gate": null}, "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_FINITE_ONLY_LEAF", "NONFINITE:core_return:per_disk_separation[0].separation_time"]}}
+24c24
+< C2_suite_core_record_attached_disk0.separation_ke: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+---
+> C2_suite_core_record_attached_disk0.separation_ke: {"verdict": "3B0_R3_TECH_HOLD", "arm_class": "TECH_TOOL", "det_fail": false, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF"], "verified": true, "verify_rc": 2}
+40c40
+< # VER v22
+---
+> # VER v23
+(diff rc=1)
+=== cx_v22_smoke: v22/recheck_20261217/out/cx_v22_smoke_v22.txt -> v23/recheck_rerun/out/cx_v22_smoke_v23.txt (lines 11 -> 11)
+4,6c4,6
+< S3_RC2-01a_signal_after_jbn_record: {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+< S4_RC2-01b_signal_after_W_b_record (before w_blade record): {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["step", "W_b", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+< S5_RC2-01c_signal_after_w_blade_record (before observed sum update): {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["step", "W_b", 3, "nan"], ["step", "w_blade", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+---
+> S3_RC2-01a_signal_after_jbn_record: {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+> S4_RC2-01b_signal_after_W_b_record (before w_blade record): {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["step", "W_b", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+> S5_RC2-01c_signal_after_w_blade_record (before observed sum update): {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["step", "W_b", 3, "nan"], ["step", "w_blade", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+8,11c8,11
+< S8_RC2-01a'_signal_at_blade_work_step_in_on_step_after_jbn_NaN_record: {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+< R7_exception_receipt_signal_lone_jbn (minimal observer): {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"]}}
+< R7_exception_receipt_signal_lone_jbn (smoke observer report): {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"]}}
+< # VER v22 python 3.13.18
+---
+> S8_RC2-01a'_signal_at_blade_work_step_in_on_step_after_jbn_NaN_record: {"status": "EXCEPTION:TerminationSignal", "records": [["step", "j_bn", 3, "nan"], ["observer", "loads_observed.I_pinch", null, "nan"], ["observer", "pinch_series.mean[0]", null, "nan"]], "obs_sum": 0.0, "kernel_sums": {"sum_pos_blade": null, "sum_pos_subproj": null, "cum_D_c": null}, "mem": 0, "ie": 0, "xf": [], "calls": 3, "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}}
+> R7_exception_receipt_signal_lone_jbn (minimal observer): {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "final": {"class": "TECH_RESOURCE", "deterministic_fail": false, "next_action": "RERUN_ONCE", "tech_reasons": ["EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"]}}
+> R7_exception_receipt_signal_lone_jbn (smoke observer report): {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:TerminationSignal:IN_STEP"], "final": {"class": "TECH_RESOURCE", "deterministic_fail": false, "next_action": "RERUN_ONCE", "tech_reasons": ["EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"]}}
+> # VER v23 python 3.13.18
+(diff rc=1)
+=== cx_v22_rc01_suite: v22/recheck_20261217/out/cx_v22_rc01_suite_v22.txt -> v23/recheck_rerun/out/cx_v22_rc01_suite_v23.txt (lines 3 -> 3)
+1,3c1,3
+< RC2-01_suite_signal_after_j_bn_record: {"records": [["j_bn", 3, "nan"]], "exception_type": "TerminationSignal", "timing": "IN_STEP", "verdict": "3B0_R3_TECH_HOLD", "R7_class": "TECH_TOOL", "next_action": "FIX_TOOL_NEW_PIN", "tech": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"], "verify_rc": 2, "rerun_allowed_same_env": {"allowed": false, "reason": "NEXT_ACTION_FIX_TOOL_NEW_PIN", "next_attempt": null, "hint": null}}
+< RC2-01_suite_signal_after_w_blade_record: {"records": [["j_bn", 3, "nan"], ["W_b", 3, "nan"], ["w_blade", 3, "nan"]], "exception_type": "TerminationSignal", "timing": "IN_STEP", "verdict": "3B0_R3_TECH_HOLD", "R7_class": "TECH_TOOL", "next_action": "FIX_TOOL_NEW_PIN", "tech": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"], "verify_rc": 2, "rerun_allowed_same_env": {"allowed": false, "reason": "NEXT_ACTION_FIX_TOOL_NEW_PIN", "next_attempt": null, "hint": null}}
+< # VER v22
+---
+> RC2-01_suite_signal_after_j_bn_record: {"records": [["j_bn", 3, "nan"]], "exception_type": "TerminationSignal", "timing": "IN_STEP", "verdict": "3B0_R3_TECH_HOLD", "R7_class": "TECH_RESOURCE", "next_action": "RERUN_ONCE", "tech": ["EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"], "verify_rc": 0, "rerun_allowed_same_env": {"allowed": true, "reason": null, "next_attempt": 2, "hint": null}}
+> RC2-01_suite_signal_after_w_blade_record: {"records": [["j_bn", 3, "nan"], ["W_b", 3, "nan"], ["w_blade", 3, "nan"]], "exception_type": "TerminationSignal", "timing": "IN_STEP", "verdict": "3B0_R3_TECH_HOLD", "R7_class": "TECH_RESOURCE", "next_action": "RERUN_ONCE", "tech": ["EXCEPTION:TerminationSignal:IN_STEP", "NONFINITE:step:j_bn"], "verify_rc": 0, "rerun_allowed_same_env": {"allowed": true, "reason": null, "next_attempt": 2, "hint": null}}
+> # VER v23
+(diff rc=1)
+=== cx_v22_env2: v22/recheck_20261217/out/cx_v22_env2_v22.txt -> v23/recheck_rerun/out/cx_v22_env2_v23.txt (lines 5 -> 5)
+5c5
+< # VER v22
+---
+> # VER v23
+(diff rc=1)
+=== cx_v22_comv: v22/recheck_20261217/out/cx_v22_comv_v22.txt -> v23/recheck_rerun/out/cx_v22_comv_v23.txt (lines 2 -> 2)
+(diff rc=0)
+=== cx_v22_m20probe: v22/recheck_20261217/out/cx_v22_m20probe_v22.txt -> v23/recheck_rerun/out/cx_v22_m20probe_v23.txt (lines 8 -> 8)
+(diff rc=0)
+=== cx_v22_added: v22/recheck_rerun/out/cx_v22_added.txt -> v23/recheck_rerun/out/cx_v22_added_v23.txt (lines 4 -> 4)
+(diff rc=0)
