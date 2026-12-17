@@ -1,0 +1,18 @@
+PASS A-old reproduces the server STOP
+PASS A-new held three read by id
+PASS B-new queue fallback
+PASS C-new held job gone
+PASS D-new pending, not held
+PASS E-new extra job only in the queue
+PASS E-old blind spot: passes with it
+PASS F-new extra job in sacct
+PASS G-new no queue fallback for COMPLETED
+PASS H1-new GPU arm still running
+PASS H2-new GPU arm failed
+PASS I-new held job already cancelled
+PASS J-new sacct -j fails
+PASS K-new wrong name in sacct -j
+PASS L-new wrong name in the queue row
+PASS M-new time-window sacct lists all
+PASS M-old time-window sacct lists all
+fix1 tests: 17 PASS · 0 FAIL

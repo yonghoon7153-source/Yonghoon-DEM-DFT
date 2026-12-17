@@ -1,0 +1,6 @@
+['--help'] nonblocking-full out buf (2, ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--help'] nonblocking-full out -u (0, 'empty', 0)
+['--bad'] nonblocking-full err buf (120, ('CLI', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--bad'] nonblocking-full err -u (2, 'empty', 0)
+['--check-w1h'] nonblocking-full out buf (2, ('CHECK_W1H', 'OUTPUT_WRITE_FAILED', 2, ['output_write_failed:BlockingIOError']), 0)
+['--check-w1h'] nonblocking-full out -u (0, 'empty', 0)

@@ -1,0 +1,180 @@
+test_17_cli_smoke_and_fail_closed_eval (__main__.TestCli.test_17_cli_smoke_and_fail_closed_eval) ... ok
+test_12_go_go_and_seed_matrix (__main__.TestEvaluator.test_12_go_go_and_seed_matrix) ... ok
+test_13_exact_10pct_boundary_strict (__main__.TestEvaluator.test_13_exact_10pct_boundary_strict) ... ok
+test_14_tech_precedence_and_identity_checks (__main__.TestEvaluator.test_14_tech_precedence_and_identity_checks) ... ok
+test_15_own_window_rule_enforced (__main__.TestEvaluator.test_15_own_window_rule_enforced) ... ok
+test_g1_ram_workload_for_14c_is_12c_gate (__main__.TestFrozenWave1GGapFor14c.test_g1_ram_workload_for_14c_is_12c_gate) ... ok
+test_g2_vram_preflight_refuses_cells_14 (__main__.TestFrozenWave1GGapFor14c.test_g2_vram_preflight_refuses_cells_14) ... ok
+test_g3_receipt_validation_refuses_14c_arm (__main__.TestFrozenWave1GGapFor14c.test_g3_receipt_validation_refuses_14c_arm) ... ok
+test_g4_run_tau2_16_has_no_input_fingerprint (__main__.TestFrozenWave1GGapFor14c.test_g4_run_tau2_16_has_no_input_fingerprint) ... ok
+test_16_locked_producer_accepts_14c_until_ti_init (__main__.TestProducerPreTaichiPath14c.test_16_locked_producer_accepts_14c_until_ti_init)
+Stub taichi: run the locked producer for a real 14c arm up to ti.init (floor pin, clock, VRAM estimate). ... skipped 'heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1'
+test_16b_registered_grid_height_is_the_locked_producer_value (__main__.TestProducerPreTaichiPath14c.test_16b_registered_grid_height_is_the_locked_producer_value)
+agy W1HFX-P3-01 pin: the registered receipt grid[2] (12c 232, 14c 269) is what the locked producer itself ... skipped 'heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1'
+test_04_ram_workload_and_thresholds (__main__.TestRamAndVramPreflight.test_04_ram_workload_and_thresholds) ... ok
+test_05_vram_preflight_14c (__main__.TestRamAndVramPreflight.test_05_vram_preflight_14c) ... ok
+test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells (__main__.TestRegistryAndProducerCLI.test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells) ... ok
+test_02_relative_out_dir_required_and_reuse_arm_refused (__main__.TestRegistryAndProducerCLI.test_02_relative_out_dir_required_and_reuse_arm_refused) ... ok
+test_03_self_check_pins_and_plan (__main__.TestRegistryAndProducerCLI.test_03_self_check_pins_and_plan) ... ok
+test_09_real_stage1_files_match_pins (__main__.TestReusePins.test_09_real_stage1_files_match_pins) ... ok
+test_10_reuse_pin_tamper_refused (__main__.TestReusePins.test_10_reuse_pin_tamper_refused) ... ok
+test_11_reuse_binding_recompute (__main__.TestReusePins.test_11_reuse_binding_recompute) ... ok
+test_06_fingerprinted_tau2_16_same_numbers_as_frozen (__main__.TestTau2WrapperCpuSmall.test_06_fingerprinted_tau2_16_same_numbers_as_frozen) ... ok
+test_07_refusals_before_loading (__main__.TestTau2WrapperCpuSmall.test_07_refusals_before_loading) ... ok
+test_08_window_record_rounding (__main__.TestTau2WrapperCpuSmall.test_08_window_record_rounding) ... ok
+test_21_strict_loader_rejects_duplicate_keys_at_any_depth (__main__.TestV02DuplicateKeys.test_21_strict_loader_rejects_duplicate_keys_at_any_depth) ... ok
+test_22_cli_eval_duplicate_key_is_tech_in_both_orders (__main__.TestV02DuplicateKeys.test_22_cli_eval_duplicate_key_is_tech_in_both_orders)
+Codex H-P102: the two key orders gave GO / HOLD; both must be TECH_ERROR at the tool entry. ... ok
+test_27_two_seeds_same_state_file_refused (__main__.TestV02Identity.test_27_two_seeds_same_state_file_refused)
+Codex H-P104 H2_file_both_seeds + agy CE-6: the four state fingerprints must be distinct. ... ok
+test_28_14c_t16_arm_rc_hashes_bytes_tools (__main__.TestV02Identity.test_28_14c_t16_arm_rc_hashes_bytes_tools)
+Codex H-P104 + agy P1-02 CE-2: the 14c t16 must be this arm's, rc 0, unchanged input, adopted tool set. ... ok
+test_29_reuse_binding_provenance_and_c1r_allowed_set (__main__.TestV02Identity.test_29_reuse_binding_provenance_and_c1r_allowed_set)
+Codex binding mutations + agy CE-3 / CE-4 on the 12c recompute. ... ok
+test_30_adopted_manifest (__main__.TestV02Identity.test_30_adopted_manifest)
+Codex H-P104: one adopted manifest (2 tools + 3 producer files + 2 sealed t16 pins) for every CPU output. ... ok
+test_31_evaluator_checks_tool_pins (__main__.TestV02Identity.test_31_evaluator_checks_tool_pins)
+agy P1-02: EVAL runs verify_pins_w1h() itself. ... ok
+test_32_identity_checked_before_any_compute (__main__.TestV02Intake.test_32_identity_checked_before_any_compute)
+Codex H-P104 intake: no expected hash, other seed metadata, fractional grid -> refused before computing. ... ok
+test_33_input_deleted_or_tool_changed_during_run (__main__.TestV02Intake.test_33_input_deleted_or_tool_changed_during_run)
+agy CE-11: deletion during the run is TECH_ERROR (no traceback, no path); tool file change too. ... ok
+test_34_error_outputs_are_reason_codes (__main__.TestV02OutputsAndHygiene.test_34_error_outputs_are_reason_codes)
+Codex H-P203 + agy CE-10: refusals and exceptions carry reason codes, never an input path. ... ok
+test_35_partial_check_is_labelled (__main__.TestV02OutputsAndHygiene.test_35_partial_check_is_labelled)
+Codex H-P201 + agy CE-14: without the .npz the reuse / eval check is labelled partial. ... ok
+test_36_hygiene_scans_out_bodies_and_raw_gpu_uuids (__main__.TestV02OutputsAndHygiene.test_36_hygiene_scans_out_bodies_and_raw_gpu_uuids)
+agy CE-13: the Wave 1H hygiene check reads .out bodies and finds unmasked GPU UUIDs. ... ok
+test_37_linked_state_files_keep_go (__main__.TestV02OutputsAndHygiene.test_37_linked_state_files_keep_go)
+Control: genuine-looking 14c records bound to registered state files stay GO / GO. ... ok
+test_23_common_fields_friction_damp_arch (__main__.TestV02PairAndGrid.test_23_common_fields_friction_damp_arch)
+Codex H-P103 + agy CE-5: friction set, damping (must be present), arch and the other common fields. ... ok
+test_24_registered_grid_receipt_t16_voxel_npz (__main__.TestV02PairAndGrid.test_24_registered_grid_receipt_t16_voxel_npz)
+agy P1-01 CE-1 + Codex H-P103 paired_y_240: 14c = 280 x 280 and 12c = 240 x 240, each record independently. ... ok
+test_25_state_file_layers_vs_t16_layers (__main__.TestV02PairAndGrid.test_25_state_file_layers_vs_t16_layers)
+Codex H-P103 cross_layer: the receipt keeps 6 decimals, the t16 window must give the state file's layer count. ... ok
+test_26_window_types_r_gb_false_and_float_grid (__main__.TestV02PairAndGrid.test_26_window_types_r_gb_false_and_float_grid)
+agy CE-7: r_gb = False (Python False == 0.0) and a float vox_nx must not pass the own-window rule. ... ok
+test_18_row_storage_contradiction_is_tech (__main__.TestV02RowsAndRequiredFields.test_18_row_storage_contradiction_is_tech)
+Codex H-P101: a non-origin row whose stored tau2 cannot come from its stored phi / sigma -> TECH_ERROR. ... ok
+test_19_storage_rule_accepts_every_sealed_row (__main__.TestV02RowsAndRequiredFields.test_19_storage_rule_accepts_every_sealed_row)
+Control: every percolating converged row in the sealed Wave 1F / 1G records passes the storage rule. ... ok
+test_20_required_gate_fields_missing_or_not_finite_is_tech (__main__.TestV02RowsAndRequiredFields.test_20_required_gate_fields_missing_or_not_finite_is_tech)
+Codex H-P102: a missing / non-numeric gate field is TECH_ERROR, not a physics threshold failure. ... ok
+test_45_adopted_tools_must_cover_the_manifest (__main__.TestV03AdoptedToolsHygieneGrid.test_45_adopted_tools_must_cover_the_manifest)
+agy W1HFX-P2-01: Python API adopted_tools={} with empty t16 tool records passed the tool comparison as ... ok
+test_46_hygiene_out_err_cr_bom_and_unreadable_archive (__main__.TestV03AdoptedToolsHygieneGrid.test_46_hygiene_out_err_cr_bom_and_unreadable_archive)
+agy W1HFX-P2-04: .out / .err bodies with CR or a BOM passed (HYGIENE_OK) and a damaged .tgz raised ... ok
+test_47_grid_height_and_required_layer_and_size_keys (__main__.TestV03AdoptedToolsHygieneGrid.test_47_grid_height_and_required_layer_and_size_keys)
+agy W1HFX-P3-01: grid[2] was only '> 0' (grid [280, 280, 1] passed) and a missing ... ok
+test_42_eval_reasons_are_fixed_codes_and_tech_publishes_no_comparison_number (__main__.TestV03FixedCodes.test_42_eval_reasons_are_fixed_codes_and_tech_publishes_no_comparison_number)
+Codex HF-P201 + SELF-240 + agy W1HFX-P2-02: every reason entry is an allowlisted fixed code (no input ... ok
+test_43_run_tau2_refusal_outputs_are_codes_only (__main__.TestV03FixedCodes.test_43_run_tau2_refusal_outputs_are_codes_only)
+agy W1HFX-P2-02 + Codex HF-P201: a RUN_TAU2_16 refusal or after-run TECH_ERROR (input deleted during the ... ok
+test_44_eval_and_verify_reuse_cli_print_codes_only (__main__.TestV03FixedCodes.test_44_eval_and_verify_reuse_cli_print_codes_only)
+EVAL_W1H prints a completion / failure marker with fixed codes only (no verdict word, no number); on ... ok
+test_40_state_file_t16_and_window_record_are_one_window (__main__.TestV03FloorChain.test_40_state_file_t16_and_window_record_are_one_window)
+Codex HF-P102: the state file and its w1h_window record at floor 0.026 with the t16 floor kept on the ... ok
+test_41_receipt_floor_plane_is_the_registered_plane (__main__.TestV03FloorChain.test_41_receipt_floor_plane_is_the_registered_plane)
+agy W1HFX-P2-03: a 14c record moved as a whole to floor 0.10 (receipt, t16, w1h_window and state file all ... ok
+test_48_run_stamp_written_and_checked (__main__.TestV03RunStamp.test_48_run_stamp_written_and_checked)
+Codex H-P201 residual: an old success file could stand in for this run's output.  RUN_TAU2_16 stamps its ... ok
+test_49_cli_eval_full_go_on_this_run_only (__main__.TestV03RunStamp.test_49_cli_eval_full_go_on_this_run_only)
+EVAL_W1H on four registered state files, the adopted manifest and one run id: FULL scope, THIS_RUN, GO / GO, ... ok
+test_38_off_precision_row_value_is_tech (__main__.TestV03StorageDigits.test_38_off_precision_row_value_is_tech)
+Codex HF-P101: a percolating converged row value with more digits than the producer stores (tau2 4, phi 5, ... ok
+test_39_digit_constants_are_the_locked_producer_rounding (__main__.TestV03StorageDigits.test_39_digit_constants_are_the_locked_producer_rounding)
+The 4 / 5 / 6 digit constants are pinned to the locked producer itself: compute_voxel_metrics_and_tau2 (the ... ok
+test_52_output_write_failure_is_a_fixed_code (__main__.TestV04OutputsAndTools.test_52_output_write_failure_is_a_fixed_code)
+Codex H2F-P201 (ledger W1HGC-P201, P2): with the output's parent path an ordinary file, RUN_TAU2_16 and ... ok
+test_53_api_adopted_tool_is_the_running_tool (__main__.TestV04OutputsAndTools.test_53_api_adopted_tool_is_the_running_tool)
+agy W1HFX2-P2-01 (ledger W1HGA-P201, P2): the Python API accepted an adopted tool set whose Wave 1H tool sha ... ok
+test_54_w1h_window_rule_name_is_the_registered_rule (__main__.TestV04OutputsAndTools.test_54_w1h_window_rule_name_is_the_registered_rule)
+agy W1HFX2-P3-01 (ledger W1HGA-P301, P3): a 14c w1h_window record whose 'rule' said 'intersect' passed GO / GO ... ok
+test_50_cli_reads_stored_digits_from_the_json_source_text (__main__.TestV04RawDigits.test_50_cli_reads_stored_digits_from_the_json_source_text)
+Codex H2F-P101 (ledger W1HGC-P101, P1): the JSON token 4.5899999999999998 (stored precision is 4 digits) was ... ok
+test_51_api_reads_decimal_values_by_their_own_digits (__main__.TestV04RawDigits.test_51_api_reads_decimal_values_by_their_own_digits)
+Codex H2F-P101 API rows (boundary.py 'API_decimal'): Decimal('4.5900000000000001') given to the Python API ... ok
+test_57_output_path_without_a_name_and_a_closed_pipe (__main__.TestV05OutputsParserRecords.test_57_output_path_without_a_name_and_a_closed_pipe)
+Codex H4-P201 / agy W1HV04-P2-02 (ledger W1HHC-P201, W1HHA-P202): --out . / '/' / '' (no file name) made the ... ok
+test_58_argument_parser_does_not_touch_a_closed_console (__main__.TestV05OutputsParserRecords.test_58_argument_parser_does_not_touch_a_closed_console)
+agy W1HV04-P2-03 (ledger W1HHA-P203): on Python 3.14 argparse asks the console about colour (isatty) whenever ... ok
+test_59_detail_decimal_text_and_recompute_window_rule (__main__.TestV05OutputsParserRecords.test_59_detail_decimal_text_and_recompute_window_rule)
+agy W1HV04-P3-01 (ledger W1HHA-P301): the detail-record writer turned an API Decimal into the text 'Decimal'. ... ok
+test_55_cli_reads_every_number_from_the_json_source_text (__main__.TestV05RawNumbers.test_55_cli_reads_every_number_from_the_json_source_text)
+Codex H4-P101 (P1) / agy W1HV04-P2-01 (ledger W1HHC-P101, W1HHA-P201): outside the transport rows the source ... ok
+test_56_api_reads_every_number_by_its_own_value (__main__.TestV05RawNumbers.test_56_api_reads_every_number_by_its_own_value)
+The same rule for the Python API (Codex: the API Decimal takes the same check; agy: Decimal('-1e-400') gave ... ok
+test_60_cli_integer_decimal_and_exponent_spellings_read_one_rule (__main__.TestV06NumberRule.test_60_cli_integer_decimal_and_exponent_spellings_read_one_rule)
+Codex H5-P101 (P1, ledger proposal W1HIC-P101): v0.5 read a JSON integer by the float's exact binary value ... ok
+test_61_api_integer_decimal_and_exponent_values_read_one_rule (__main__.TestV06NumberRule.test_61_api_integer_decimal_and_exponent_values_read_one_rule)
+Codex H5-P101 for the Python API: an int, a Decimal written with '.0' and one with an exponent are one value ... ok
+test_62_api_takes_named_value_types_only (__main__.TestV06NumberRule.test_62_api_takes_named_value_types_only)
+Codex H5-P102 (P1, ledger proposal W1HIC-P102): the API's value types were open.  np.longdouble('-1e-400') ... ok
+test_63_output_name_is_read_from_the_command_line_text (__main__.TestV06OutputsAndParser.test_63_output_name_is_read_from_the_command_line_text)
+Codex H5-P201 (P2, ledger proposal W1HIC-P201): '--out marker/.' and '--out marker/' were turned into the ... ok
+test_64_parser_output_failure_is_a_fixed_code (__main__.TestV06OutputsAndParser.test_64_parser_output_failure_is_a_fixed_code)
+Codex H5-P202 (P2) / agy W1HV05-P3-01 (P3) (ledger proposals W1HIC-P202, W1HIA-P301): with the reader of ... ok
+test_65_help_formatter_never_asks_the_console_about_colour (__main__.TestV06OutputsAndParser.test_65_help_formatter_never_asks_the_console_about_colour)
+agy W1HV05-P2-01 (P2, ledger proposal W1HIA-P201): on the real Python 3.14 the v0.5 parser still asked a ... ok
+test_66_api_values_are_of_a_named_type_before_any_walk (__main__.TestV07NumbersAndRecords.test_66_api_values_are_of_a_named_type_before_any_walk)
+Codex H6-P101 (P1, ledger W1HJC-P101; reopens W1HIC-P102, W1HHC-P101): the v0.6 type rule looked at a value ... FAIL
+test_67_a_refused_value_is_read_no_further (__main__.TestV07NumbersAndRecords.test_67_a_refused_value_is_read_no_further)
+Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a ... FAIL
+test_68_usage_error_with_a_broken_stderr_pipe (__main__.TestV07Streams.test_68_usage_error_with_a_broken_stderr_pipe)
+Codex H6-P202 (P2, ledger W1HJC-P202) / agy W1HV06-P2-01 (P2, ledger W1HJA-P201; reopens W1HIC-P202, ... FAIL
+test_69_closed_standard_streams (__main__.TestV07Streams.test_69_closed_standard_streams)
+agy W1HV06-P2-02 (P2, ledger W1HJA-P202): a standard stream closed before the start (sys.stdout / sys.stderr ... FAIL
+
+======================================================================
+FAIL: test_66_api_values_are_of_a_named_type_before_any_walk (__main__.TestV07NumbersAndRecords.test_66_api_values_are_of_a_named_type_before_any_walk)
+Codex H6-P101 (P1, ledger W1HJC-P101; reopens W1HIC-P102, W1HHC-P101): the v0.6 type rule looked at a value
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_wave1h.py", line 3721, in test_66_api_values_are_of_a_named_type_before_any_walk
+    _assert_tech(self, res, "s101_14c:raw_number_type")
+  File "scripts/test_suyoung_3d_wave1h.py", line 987, in _assert_tech
+    tc.assertEqual(res["mechanical_verdict"], "TECH_ERROR", res.get("tech_reasons"))
+AssertionError: 'GO' != 'TECH_ERROR'
+- GO
++ TECH_ERROR
+ : []
+
+======================================================================
+FAIL: test_67_a_refused_value_is_read_no_further (__main__.TestV07NumbersAndRecords.test_67_a_refused_value_is_read_no_further)
+Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_wave1h.py", line 3814, in test_67_a_refused_value_is_read_no_further
+    self.assertEqual(_Touched.calls, [], path)
+AssertionError: Lists differ: ['__float__', '__float__', '__float__'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'__float__'
+
+- ['__float__', '__float__', '__float__']
++ [] : ('ke_am_over_wext_target',)
+
+======================================================================
+FAIL: test_68_usage_error_with_a_broken_stderr_pipe (__main__.TestV07Streams.test_68_usage_error_with_a_broken_stderr_pipe)
+Codex H6-P202 (P2, ledger W1HJC-P202) / agy W1HV06-P2-01 (P2, ledger W1HJA-P201; reopens W1HIC-P202,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_wave1h.py", line 3887, in test_68_usage_error_with_a_broken_stderr_pipe
+    self.assertEqual(r.returncode, 2, where)
+AssertionError: 120 != 2 : (['--bad'], 'buffered')
+
+======================================================================
+FAIL: test_69_closed_standard_streams (__main__.TestV07Streams.test_69_closed_standard_streams)
+agy W1HV06-P2-02 (P2, ledger W1HJA-P202): a standard stream closed before the start (sys.stdout / sys.stderr
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_wave1h.py", line 3929, in test_69_closed_standard_streams
+    self.assertEqual(r.returncode, 2, (where, err))
+AssertionError: 0 != 2 : (('1>&-', ['--help']), 'usage: suyoung_3d_wave1h.py [-h] [--check-w1h]\n                            {PRINT_ARM_ARGS,PREFLIGHT_RAM,PREFLIGHT_VRAM,RUN_TAU2_16,VERIFY_REUSE,EVAL_W1H,HYGIENE_CHECK}\n                            ...\n\nSuyoung 3D Wave 1H (12c <-> 14c) tool — v0.6\n\npositional arguments:\n  {PRINT_ARM_ARGS,PREFLIGHT_RAM,PREFLIGHT_VRAM,RUN_TAU2_16,VERIFY_REUSE,EVAL_W1H,HYGIENE_CHECK}\n    PRINT_ARM_ARGS      print the exact producer RUN_3WAY argv (JSON list) for\n                        a 14c arm\n    PREFLIGHT_RAM       fail-closed CPU RAM gate (12c_compacted 32 GiB /\n                        14c_compacted 56 GiB)\n    PREFLIGHT_VRAM      assigned-device + producer row-0 cap VRAM gate for 14c\n    RUN_TAU2_16         fingerprinted own-window 16-offset tau2_geom16 +\n                        full-f64 C1R (load state)\n    VERIFY_REUSE        12c reuse file pins (receipt raw or repo-masked,\n                        sealed t16, .npz)\n    EVAL_W1H            EVAL_W1H_REFINE_12C_14C (two seeds, strict AND)\n    HYGIENE_CHECK       frozen Wave 1G scanner + .out / .err bodies + raw GPU\n                        UUIDs\n\noptions:\n  -h, --help            show this help message and exit\n  --check-w1h           registry + producer / frozen Wave 1G pins self-check\n')
+
+----------------------------------------------------------------------
+Ran 74 tests in 55.362s
+
+FAILED (failures=4, skipped=2)

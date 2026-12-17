@@ -1,0 +1,79 @@
+step 4934665d8 2bb61c9b1
+445	0	scripts/test_suyoung_3d_wave1h.py
+tests ['test_66_api_values_are_of_a_named_type_before_any_walk', 'test_67_a_refused_value_is_read_no_further', 'test_68_usage_error_with_a_broken_stderr_pipe', 'test_69_closed_standard_streams']
+tool/test hashes 074ed2ce089fac8edff76bf43c99e48846cba60e9a6ea2de4b08abec3030066b fbb8a97ce25bae08a73ed493fc53aca0a0c6cb6eeb40c7eb5b58b0ab2570dcb5
+step 2bb61c9b1 a1bb22b0c
+322	83	scripts/suyoung_3d_wave1h.py
+100	5	scripts/test_suyoung_3d_wave1h.py
+tests ['test_67_a_refused_value_is_read_no_further', 'test_68_usage_error_with_a_broken_stderr_pipe']
+tool/test hashes fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654 9506ab057ea9c6d8104a5367687627c5a862f0f68ff993e4fc855aee53ccdbf6
+step a1bb22b0c eec6b6ffe
+2	0	docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
+tests []
+tool/test hashes fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654 9506ab057ea9c6d8104a5367687627c5a862f0f68ff993e4fc855aee53ccdbf6
+step eec6b6ffe 5b0a0ba95
+tests []
+tool/test hashes fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654 9506ab057ea9c6d8104a5367687627c5a862f0f68ff993e4fc855aee53ccdbf6
+tool methods changed ['_build_parser_w1h', '_completion_class_w1h', '_gate_digits_ok_w1h', '_pair_failure_record_w1h', '_path_text_w1h', '_plain_dict_w1h', '_print_console_w1h', '_print_message', '_report_output_write_failure_w1h', '_seed_cross_checks_w1h', '_stored_digits_ok_w1h', '_unload_fv_status_w1h', '_value_kind_w1h', 'check_rows_storage_w1h', 'error', 'evaluate_w1h_refine_12c_14c', 'is_map', 'main', 'raw_number_code_w1h', 'raw_number_errors_w1h', 'record_types_ok_w1h', 'row_storage_off_precision_w1h']
+pin ok scripts/suyoung_3d_wave1h.py fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654
+pin ok scripts/test_suyoung_3d_wave1h.py 9506ab057ea9c6d8104a5367687627c5a862f0f68ff993e4fc855aee53ccdbf6
+pin ok scripts/suyoung_3d_wave1g.py 2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a
+pin ok scripts/suyoung_3d_am_benchmark.py 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de
+pin ok scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+pin ok scripts/additives.py e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+data tree 4934665d8 f2f47e3c0cb1807650570b8fa16fdfec8f19bd86
+data tree 5b0a0ba95 f2f47e3c0cb1807650570b8fa16fdfec8f19bd86
+M	scripts/coating_mpm_stage3b0_r3.py
+M	scripts/make_coating_stage3b0_r3_block.py
+M	scripts/suyoung_3d_wave1h.py
+M	scripts/test_coating_mpm_stage3b0_r3.py
+M	scripts/test_suyoung_3d_wave1h.py
+red Ran 74 tests in 55.362s FAILED (failures=4, skipped=2) warnings 0
+quick Ran 74 tests in 65.602s OK (skipped=2) warnings 0
+heavy Ran 74 tests in 190.351s OK warnings 0
+frozen Ran 20 tests in 2.212s OK warnings 0
+api rows 23 different [1, 6, 7, 8, 10, 11, 12, 16, 19, 20, 21, 22]
+cli rows 28 different [23, 25, 27]
+numbers rows 42 different [29, 41, 42]
+streams rows 24 different []
+legacy rows 27 different []
+count rows 15 different [1]
+trace rows 231 different [1]
+probe rows 113 different []
+boundary rows 51 different []
+compare rows 13 different [1]
+binding rows 28 different [1]
+api 6 named-neg ['action', 'both', 'codes', 'gates', 'mechanical_h1', 'raw', 'rel_present', 'scope', 'states', 'tau_pairs']
+api 7 named-neg-off-grid ['codes', 'gates', 'mechanical_h1', 'raw', 'rel_present', 'scope', 'states', 'tau_pairs']
+api 8 named-round ['action', 'both', 'codes', 'gates', 'mechanical_h1', 'raw', 'rel_present', 'scope', 'states', 'tau_pairs']
+api 10 counted ['float_calls_counted']
+api 11 status-array ['action', 'both', 'codes', 'completion_h1', 'error', 'float_calls_counted', 'gates', 'mechanical_h1', 'rel_present', 'run', 'scope', 'states', 'tau_pairs', 'trace']
+api 12 pack-array ['action', 'both', 'codes', 'completion_h1', 'error', 'float_calls_counted', 'gates', 'mechanical_h1', 'rel_present', 'run', 'scope', 'states', 'tau_pairs', 'trace']
+api 16 printed-4.59 ['codes', 'gates', 'mechanical_h1', 'raw', 'rel_present', 'tau_pairs']
+api 19 printed-4.5900000000000001 ['action', 'both', 'codes', 'gates', 'mechanical_h1', 'raw', 'rel_present', 'tau_pairs']
+api 20 array-overflow ['action', 'both', 'codes', 'completion_h1', 'error', 'float_calls_counted', 'gates', 'mechanical_h1', 'rel_present', 'run', 'scope', 'states', 'tau_pairs', 'trace']
+api 21 counted-row ['codes', 'float_calls_counted']
+api 22 extended-array ['codes']
+cli 23 broken-stderr ['rc']
+cli 25 broken-stderr ['rc']
+cli 27 broken-stderr ['rc']
+numbers 29 API ['codes']
+numbers 41 API row ['codes', 'off']
+numbers 42 API row ['codes', 'off']
+fields ok True PASS None
+fields tuple False PASS None
+fields negative False PASS None
+fields record-tiny True TECH_ERROR None
+fields count-fraction True PASS None
+fields ratio True PASS None
+fields unload-map None None AttributeError
+fields06 ok True PASS None
+fields06 tuple True PASS None
+fields06 negative False PASS None
+fields06 record-tiny False PASS None
+fields06 count-fraction True PASS None
+fields06 ratio True PASS None
+fields06 unload-map None None AttributeError
+nonblocking full differences [3]
+queue cases 41 predicate differs 11
+AUDIT_OK
