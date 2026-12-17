@@ -1,6 +1,6 @@
 // A2 원화의 등록 좌표를 보존한다. 물리는 초 단위이며 캔버스 픽셀 수에 의존하지 않는다.
 import { paintFace } from "./features.js";
-import { geometry, mapper, layout, turnOf } from "./deform.js";
+import { geometry, mapper, layout, turnOf, keyedParts, keyWeights } from "./deform.js";
 import { software } from "./software.js";
 const clamp = (x, lo = 0, hi = 1) => Math.min(Math.max(lo, x), hi),
   mix = (a, b, t) => a + (b - a) * t;
@@ -64,6 +64,7 @@ function gpu(cv) {
     preserveDrawingBuffer: true,
   });
   if (!gl) return null;
+  let side = cv.width;
   const prog = gl.createProgram();
   function shader(type, src) {
     let s = gl.createShader(type);
@@ -78,11 +79,13 @@ function gpu(cv) {
   );
   shader(
     gl.FRAGMENT_SHADER,
-    "#version 300 es\nprecision highp float;in vec2 tc;uniform sampler2D art;out vec4 color;void main(){color=texture(art,tc);}",
+    "#version 300 es\nprecision highp float;in vec2 tc;uniform sampler2D art, adjacent;uniform float weight;out vec4 color;void main(){color=texture(art,tc);if(weight>0.0)color=mix(color,texture(adjacent,tc),weight);}",
   );
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
+  const weight = gl.getUniformLocation(prog, "weight");
+  gl.uniform1i(gl.getUniformLocation(prog, "adjacent"), 1);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -109,10 +112,19 @@ function gpu(cv) {
     }
   }
   return {
+    resize(next) {
+      side = next;
+    },
     begin() {
+      // Resizing clears the drawing buffer. Do it in the same frame as the next
+      // draw, leaving the current expression visible until then.
+      if (side !== cv.width) {
+        cv.width = cv.height = side;
+        gl.viewport(0, 0, side, side);
+      }
       gl.clear(gl.COLOR_BUFFER_BIT);
     },
-    draw(g, im, changed) {
+    draw(g, im, changed, next, amount = 0) {
       if (!g.va) {
         g.va = gl.createVertexArray();
         gl.bindVertexArray(g.va);
@@ -129,6 +141,14 @@ function gpu(cv) {
       } else gl.bindVertexArray(g.va);
       gl.bindBuffer(gl.ARRAY_BUFFER, g.buf);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, g.xy);
+      // Both samples are in the same UV space. Blend premultiplied ink,
+      // then composite the plane once, including at opaque overlaps.
+      if (next || !tex.size) {
+        gl.activeTexture(gl.TEXTURE1);
+        select(next || im, false);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+      gl.uniform1f(weight, amount);
       select(im, changed);
       gl.drawElements(gl.TRIANGLES, g.idx.length, gl.UNSIGNED_SHORT, 0);
     },
@@ -149,7 +169,7 @@ function wardrobeMix(time, before, target, start, duration = 0.42) {
   return before.map((a, i) => mix(a, i === target ? 1 : 0, q));
 }
 
-function engine(canvas, sheet, atlas, names) {
+function engine(canvas, sheet, atlas, names, directions) {
   const backend = gpu(canvas) || software(canvas);
   const parts = atlas.layers;
   function tile(c, k, x = 0, y = 0) {
@@ -178,6 +198,22 @@ function engine(canvas, sheet, atlas, names) {
         tag: [],
       }[k] ?? [k],
     );
+  // Directional ink is packed separately so every original side texel stays intact.
+  const angles = {};
+  if (directions) {
+    for (const k of keyedParts) {
+      angles[k] = ["front", "mid"].map((name) => {
+        const src = atlas.directions[name][k] || atlas.directions.front[k];
+        const view = make(k);
+        if (src) {
+          const { sx, sy, w, h, x, y } = src;
+          view.getContext("2d").drawImage(directions, sx, sy, w, h, x, y, w, h);
+        }
+        return view;
+      });
+      angles[k].push(mat[k]);
+    }
+  }
   const badge = make("tag", ["badge"]);
   const clothes = names.map((k) => ({
     lining: make("lining", [k + "_lining"]),
@@ -220,6 +256,7 @@ function engine(canvas, sheet, atlas, names) {
   }
   return {
     mode: backend.mode,
+    resize: backend.resize,
     dispose() {
       backend.dispose?.();
     },
@@ -241,6 +278,9 @@ function engine(canvas, sheet, atlas, names) {
         lastWear = key;
       }
       const fn = mapper(p, d, point);
+      const [front, , side] = keyWeights(turnOf(p.x));
+      const source = side ? 1 : 0;
+      const amount = side || 1 - front;
       backend.begin();
       for (const [k, g] of planes) {
         if (k === "tag" && weights[0] < 0.0001) continue;
@@ -248,11 +288,15 @@ function engine(canvas, sheet, atlas, names) {
           (k === "paint" && face) || ((k === "torso" || k === "lining" || k === "tag") && changed);
         const { xy, base } = g;
         for (let i = 0; i < base.length; i += 2) {
-          const at = fn(k, base[i], base[i + 1]);
+          const at = fn(k, base[i], base[i + 1], i / 2);
           xy[i] = at[0];
           xy[i + 1] = at[1];
         }
-        backend.draw(g, mat[k], dynamic);
+        const inks = angles[k];
+        if (!inks) backend.draw(g, mat[k], dynamic);
+        else if (amount === 1) backend.draw(g, inks[source + 1], false);
+        else if (amount === 0) backend.draw(g, inks[source], false);
+        else backend.draw(g, inks[source], false, inks[source + 1], amount);
       }
       backend.end?.();
     },

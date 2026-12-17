@@ -3,22 +3,26 @@ import { motion, type Signal } from "./motion.ts";
 import { engine } from "./rig/rig.js";
 import atlas from "./rig/atlas.json";
 import texture from "./rig/texture.webp";
+import angles from "./rig/angles.webp";
 
-let sheet: Promise<HTMLImageElement> | undefined;
-function loadSheet() {
-  if (!sheet) {
+function loadTexture(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
     const img = new Image();
-    const loading = new Promise<HTMLImageElement>((resolve, reject) => {
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = texture;
-    });
-    sheet = loading.catch((e) => {
-      sheet = undefined;
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+let sheets: Promise<[HTMLImageElement, HTMLImageElement]> | undefined;
+function loadSheet() {
+  if (!sheets) {
+    sheets = Promise.all([loadTexture(texture), loadTexture(angles)]).catch((e) => {
+      sheets = undefined;
       throw e;
     });
   }
-  return sheet;
+  return sheets;
 }
 
 /** 하나의 화면에 캔버스 하나를 유지한다. 언마운트 후 늦게 도착한 그림은 그리지 않는다. */
@@ -28,11 +32,19 @@ export async function mount(
   signal: AbortSignal,
   showRig: (ready: boolean) => void,
 ) {
-  const image = await loadSheet();
+  const [image, views] = await loadSheet();
   if (signal.aborted) return;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 384;
-  const rig = engine(canvas, image, atlas, OUTFITS);
+  const rig = engine(canvas, image, atlas, OUTFITS, views);
+  // 화면 회전과 오버레이 크기 변경 후에도 같은 구도에서 눈과 잔머리를 선명하게 유지한다.
+  // 실시간 소프트웨어 렌더링은 384px로 유지한다.
+  function fit() {
+    const scale = Math.max(2, window.devicePixelRatio || 1);
+    rig.resize?.(Math.min(768, Math.max(384, Math.ceil(host.clientWidth * scale))));
+  }
+  const sizeObserver =
+    rig.resize && typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
   const step = motion(current());
   canvas.dataset.renderer = rig.mode;
   let visible = true;
@@ -79,6 +91,8 @@ export async function mount(
     stopped = true;
     cancelAnimationFrame(raf);
     observer?.disconnect();
+    sizeObserver?.disconnect();
+    window.removeEventListener("resize", fit);
     document.removeEventListener("visibilitychange", refresh);
     canvas.removeEventListener("webglcontextlost", fail);
     canvas.remove();
@@ -91,6 +105,11 @@ export async function mount(
   signal.addEventListener("abort", dispose, { once: true });
   canvas.addEventListener("webglcontextlost", fail);
   document.addEventListener("visibilitychange", refresh);
+  if (rig.resize) {
+    fit();
+    sizeObserver?.observe(host);
+    window.addEventListener("resize", fit);
+  }
   observer?.observe(host);
   refresh();
 }

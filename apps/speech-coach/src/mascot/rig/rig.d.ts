@@ -14,8 +14,10 @@ export function engine(
   sheet: HTMLImageElement,
   data: typeof atlas,
   outfits: typeof OUTFITS,
+  directions: HTMLImageElement,
 ): {
   mode: "WebGL 2" | "Canvas 2D";
+  resize?(side: number): void;
   render(p: Parameters, d: Dynamics, weights: number[]): void;
   dispose(): void;
 };

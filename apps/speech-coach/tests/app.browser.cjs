@@ -319,6 +319,18 @@ async function animation(mode) {
     await canvas.waitFor();
     const renderer = await canvas.getAttribute("data-renderer");
     if (mode === "canvas2d") assert.equal(renderer,"Canvas 2D");
+    // Keep the same rig through rotation. Updating only the CSS size blurs the eyes.
+    const original = await canvas.elementHandle();
+    for (const [width,height] of [[1024,768],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await p.waitForFunction(c=>{
+        const host = c.parentElement;
+        if (!host || !host.clientWidth) return false;
+        const target = Math.ceil(host.clientWidth * Math.max(2,devicePixelRatio));
+        const size = c.dataset.renderer === "WebGL 2" ? Math.min(768,Math.max(384,target)) : 384;
+        return c.width === size && c.height === size && c === document.querySelector(".mascot canvas");
+      },original);
+    }
     const changed = await canvas.evaluate(async c=>{
       const sample = () => c.toDataURL("image/png");
       const first = sample();

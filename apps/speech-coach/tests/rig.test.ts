@@ -3,7 +3,8 @@ import test from "node:test";
 import { motion, type Signal } from "../src/mascot/motion.ts";
 import { lipTrack } from "../src/lib/lipTrack.ts";
 import { speechWindow } from "../src/lib/voicePacing.ts";
-import { geometry, layout, mapper, turnOf } from "../src/mascot/rig/deform.js";
+import { restKeys } from "../src/mascot/rig/restKeys.js";
+import { geometry, layout, mapper, turnOf, INBETWEEN, keyedParts, keyWeights } from "../src/mascot/rig/deform.js";
 import { eyeAnchor } from "../src/mascot/rig/features.js";
 import { Physics } from "../src/mascot/rig/rig.js";
 import config from "../src/mascot/rig/presets.json" with { type: "json" };
@@ -54,9 +55,116 @@ test("정면의 두 눈과 턱은 목 중심에 맞고, 승인된 방향까지 �
   }
 });
 
+test("삐진 표정도 기준 측면의 양쪽 볼을 원래 위치에 둔다", () => {
+  // 승인된 측면에서 양 볼 메시의 기준점 두 개를 네 높이에서 측정한 값.
+  const marks = [
+    [480, 504.359559, 795.338765],
+    [531, 502.011849, 797.370249],
+    [560, 502.365483, 796.838057],
+    [580, 504.869768, 794.600567],
+  ];
+  const side = mapper({ ...neutral, x: 10, pout: 1 }, rest);
+  for (const [y, left, right] of marks) {
+    assert.ok(Math.abs(side("face", 515, y)[0] - left) < 0.0001);
+    assert.ok(Math.abs(side("face", 815, y)[0] - right) < 0.0001);
+  }
+});
+
+test("정면에서 턱끝만 맞고 볼 아래가 가로로 퍼지는 회귀를 잡는다", () => {
+  // A2 피부 원화의 각 높이에서 알파 50%를 넘는 양끝. 머리카락으로 가린 선도 포함한다.
+  const marks = [
+    [420, 473, 870],
+    [480, 481, 847],
+    [510, 490, 834],
+    [540, 506, 824],
+    [580, 534, 808],
+    [600, 553, 792],
+    [620, 578, 770],
+    [640, 615, 739],
+    [660, 665, 703],
+  ];
+  const face = (x: number) => mapper({ ...neutral, x }, rest);
+  const front = face(0), approved = face(10);
+  const axis = front("paint", 650, 455)[0];
+  for (const [y, left, right] of marks) {
+    const span = (key: typeof front) => key("face", right, y)[0] - key("face", left, y)[0];
+    const midpoint = (front("face", left, y)[0] + front("face", right, y)[0]) / 2;
+    assert.ok(Math.abs(midpoint - axis) < 2, "얼굴 중심 " + y);
+    const a = span(approved), b = span(front);
+    assert.ok(Math.abs(a - (right - left) * 0.954) < 0.01, "승인 각도 " + y);
+    assert.ok(b / a > 0.91 && b / a < (y >= 580 ? 1.01 : 1.06), "윤곽 폭 " + y);
+    for (let i = 1; i < 40; i++) {
+      const w = span(face(i / 4));
+      assert.ok(w >= Math.min(a, b) - 0.01 && w <= Math.max(a, b) + 0.01, "회전 중 폭 " + y);
+    }
+  }
+});
+
+test("정면으로 돌아올 때 정수리 절단면과 뒷머리 모서리가 드러나지 않는다", () => {
+  for (const x of [-24, 0, 2.5, 5, 7.5, 10, 24]) {
+    const project = mapper({ ...neutral, x }, rest);
+    const knot = project("tail", 548, 90);
+    for (const k of ["crown", "rear"]) {
+      const cap = project(k, 548, 90);
+      assert.ok(Math.hypot(cap[0] - knot[0], cap[1] - knot[1]) < 0.5);
+    }
+    const cheek = project("face", 816, 563);
+    const rear = project("rear", 794, 563);
+    assert.ok(rear[0] < cheek[0] - 12, "뺨 아래로 뒷머리가 노출됨 " + x);
+    for (const [u, v] of [[584, 781], [650, 831], [716, 794]]) {
+      assert.deepEqual(project("neck", u, v), project("torso", u, v));
+    }
+  }
+});
+
+test("관자놀이 잔머리가 회전 중 정수리와 옆머리로 갈라지지 않는다", () => {
+  const seam = [[962, 365], [969, 384], [974, 412], [975, 431]];
+  for (let i = 0; i <= 100; i++) {
+    const project = mapper({ ...neutral, x: i / 10 }, rest);
+    for (const [x, y] of seam) {
+      const a = project("crown", x, y);
+      const b = project("curlR", x, y);
+      assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.3, "겹친 선 " + [i, x, y]);
+    }
+  }
+});
+
+test("정면·중간 원화·측면을 한 장씩 통과하고 인접한 두 각도의 잉크만 겹친다", () => {
+  assert.deepEqual(keyWeights(0), [1, 0, 0]);
+  assert.deepEqual(keyWeights(turnOf(6.4)), [0, 1, 0]);
+  assert.deepEqual(keyWeights(turnOf(10)), [0, 0, 1]);
+  for (let i = -240; i <= 240; i++) {
+    const [front, mid, side] = keyWeights(turnOf(i / 10));
+    assert.ok(Math.abs(front + mid + side - 1) < 1e-10);
+    assert.ok(Math.min(front, mid, side) >= 0 && front * side === 0);
+  }
+  for (const key of [0, INBETWEEN, 1]) {
+    const peak = keyWeights(key).indexOf(1);
+    for (const delta of [-1e-5, 1e-5]) {
+      assert.ok(1 - keyWeights(key + delta)[peak] < 3e-9, "원화 경계에서 농도가 튑니다");
+    }
+  }
+});
+
+test("각도별 머리와 귀의 대응점이 오프라인 레이어와 렌더러에서 같은 좌표를 쓴다", () => {
+  for (const [k, deltas] of Object.entries(restKeys)) {
+    assert.ok(keyedParts.includes(k));
+    const { base } = geometry(...layout[k]);
+    assert.equal(deltas.length, base.length * 2, k);
+    for (const x of [0, 3.2, 6.4, 8.2, 10]) {
+      const project = mapper({ ...neutral, x }, rest);
+      for (let i = 0; i < base.length; i += 2) {
+        const [px, py] = project(k, base[i], base[i + 1]);
+        const [tx, ty] = project(k, base[i], base[i + 1], i / 2);
+        assert.ok(Math.abs(px - tx) + Math.abs(py - ty) < 1e-7, k);
+      }
+    }
+  }
+});
+
 test("시선·발화·옷깃·포니테일의 극단 조합에도 모든 메시 삼각형의 방향을 보존한다", () => {
   const meshes = Object.entries(layout).map(([k, v]) => [k, geometry(...v)] as const);
-  for (const x of [-24, 0, 5, 10, 24])
+  for (const x of [-24, -1, 0, 1.6, 3.2, 4.8, 5, 6.4, 7.3, 8.2, 9.1, 10, 24])
     for (const y of [-16, 16])
       for (const z of [-18, 18])
         for (const body of [-10, 10])

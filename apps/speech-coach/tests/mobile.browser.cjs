@@ -357,7 +357,9 @@ async function cheekEdges(browser, engineName) {
       const still = {mid:0,tip:0,lock:0,fringe:0,pin:0,wind:0};
       const image = new Image();
       image.src = "./texture.webp";
-      await image.decode();
+      const directions = new Image();
+      directions.src = "./angles.webp";
+      await Promise.all([image.decode(), directions.decode()]);
       function canvas(w,h) {
         const c = document.createElement("canvas");
         c.width=w; c.height=h; return c;
@@ -367,32 +369,69 @@ async function cheekEdges(browser, engineName) {
       for (const {sx,sy,w,h} of [atlas.layers.blushL,atlas.layers.blushR]) empty.clearRect(sx,sy,w,h);
       const views = [image,empty.canvas].map(sheet => {
         const c = canvas(atlas.N,atlas.N);
-        return {c,rig:engine(c,sheet,atlas,["labcoat","blouse","cardigan"])};
+        return {c,rig:engine(c,sheet,atlas,["labcoat","blouse","cardigan"],directions)};
       });
-      const area = canvas(520,260).getContext("2d",{willReadFrequently:true});
+      const area = canvas(520,295).getContext("2d",{willReadFrequently:true});
       try {
-        return [-24,0,5,10,24].map(x => {
+        // 고개를 크게 기울일 때 목과 후드 사이에 남았던 옛 목선. 실제 합성 결과로 확인한다.
+        const coat = views[0];
+        coat.rig.render({...pose, x:-24, y:16, z:-18, body:10},
+          {...still, lock:23, mid:29, tip:-53, fringe:4.6, wind:2}, [1,0,0]);
+        area.drawImage(coat.c, -723, -680);
+        const gap = area.getImageData(0, 0, 5, 14).data;
+        for (let i=3; i<gap.length; i+=4) {
+          if (gap[i] > 4) throw new Error("안감에 목선 잔상 " + gap[i]);
+        }
+        // 정면과 중간 원화가 반씩 섞일 때 후드 위의 가는 잔머리는 단일 획이어야 한다.
+        // 이전에는 아래쪽 9행이 두 갈래로 나뉘고 두 획이 모두 반투명해졌다.
+        coat.rig.render({...pose,x:3.2}, still, [1,0,0]);
+        area.clearRect(0,0,30,17);
+        area.drawImage(coat.c,810,674,30,17,0,0,30,17);
+        const tips = area.getImageData(0,0,30,17).data;
+        for (let y=0; y<17; y++) {
+          let runs=0, peak=0, ink=false;
+          for (let x=0; x<30; x++) {
+            const a=tips[4*(30*y+x)+3];
+            if (a>46 && !ink) runs++;
+            ink=a>46;
+            peak=Math.max(peak,a);
+          }
+          if (runs!==1 || peak<155) throw new Error("잔머리 겹침 또는 끊김 " + JSON.stringify({y,runs,peak}));
+        }
+        return [-24,-1,0,1.6,3.2,4.8,6.4,7.3,8.2,9.1,10,24].map(x => {
           const [dark,bare] = views.map(({c,rig}) => {
             rig.render({...pose,x,blush:1},still,[1,0,0]);
-            area.clearRect(0,0,520,260);
-            area.drawImage(c,-385,-410);
-            return area.getImageData(0,0,520,260).data;
+            area.clearRect(0,0,520,295);
+            area.drawImage(c,-385,-375);
+            return area.getImageData(0,0,520,295).data;
           });
           let pigment=0, spill=0;
           for (let i=0;i<dark.length;i+=4) {
             if (Math.abs(dark[i+1]-bare[i+1])>5) pigment++;
             spill=Math.max(spill,dark[i+3]-bare[i+3]);
           }
-          return {x,pigment,spill,mode:views[0].rig.mode};
+          // A bad ear mask exposes the background through the temple. Check
+          // alpha on the bare render so opaque blush cannot hide a missing patch.
+          let templeAlpha=255;
+          const inspect = (left,top,right,bottom) => {
+            for(let y=top;y<bottom;y++) for(let u=left;u<right;u++) {
+              const a=bare[((y-375)*520+u-385)*4+3];
+              templeAlpha=Math.min(templeAlpha,a);
+            }
+          };
+          inspect(458,383,827,492);
+          if(x<=0) inspect(789,490,810,559);
+          if(x>=0 && x<=6.4) inspect(454,490,469,528);
+          return {x,pigment,spill,templeAlpha,mode:views[0].rig.mode};
         });
       } finally {
         for (const v of views) v.rig.dispose();
       }
     });
     for (const row of checks) {
-      assert.ok(row.pigment>1000 && row.spill<=2, engineName+" "+JSON.stringify(row));
+      assert.ok(row.pigment>1000 && row.spill<=2 && row.templeAlpha>=247, engineName+" "+JSON.stringify(row));
     }
-    console.log("PASS",engineName,checks[0].mode,"blush stays inside jaw, max alpha delta",Math.max(...checks.map(v=>v.spill)));
+    console.log("PASS",engineName,checks[0].mode,"single wisp, clean collar and temple, blush inside jaw, max alpha delta",Math.max(...checks.map(v=>v.spill)));
   } finally { await p.close(); }
 }
 
