@@ -220,7 +220,20 @@ function gpu(cv) {
   }
   shader(
     gl.VERTEX_SHADER,
-    "#version 300 es\nlayout(location=0) in vec2 pt;layout(location=1) in vec2 uv;out vec2 tc;void main(){tc=uv;gl_Position=vec4(pt.x/512.-1.,1.-pt.y/512.,0.,1.);}",
+    // styles.css의 정적 컷과 동일한 표시 비율. 원화·표정·물리 좌표는 그대로 둔다.
+    `#version 300 es
+    layout(location=0) in vec2 pt;
+    layout(location=1) in vec2 uv;
+    out vec2 tc;
+    void main(){
+      tc=uv;
+      vec2 anchor=vec2(.54,1.);
+      vec2 p=pt/1024.-anchor;
+      float angle=radians(11.);
+      float w=1.+p.y*.81*sin(angle);
+      vec2 xy=anchor*w+p*vec2(.90,.81*cos(angle));
+      gl_Position=vec4(2.*xy.x-w,w-2.*xy.y,0.,w);
+    }`,
   );
   shader(
     gl.FRAGMENT_SHADER,

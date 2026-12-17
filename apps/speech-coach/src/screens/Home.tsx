@@ -1,11 +1,11 @@
 import { OPENING_BEATS, speechOptions } from "../lib/relationship.ts";
 import { localPrep, pickPrep } from "../lib/loop.ts";
 import { reminderDue } from "../lib/reminder.ts";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
-import { joinLines, say, greetSituation, contextVars, type Utterance } from "../lib/dialogue.ts";
+import { dialogueTurn, joinLines, say, greetSituation, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
@@ -35,19 +35,19 @@ export default function Home({ app }: { app: AppApi }) {
     const rem = reminderDue({ now: new Date(), today, on: s.remindOn, hour: s.remindHour, practicedToday: doneToday, lastPracticeDate: data.habit.lastPracticeDate, lastRemindDate: data.lastRemindDate ?? null });
     // 저녁에 아직 안 했으면 리마인더 대사가 인사를 대신한다 (앱 안 배너 = 무대 말풍선)
     const sit = data.habit.pendingComeback ? "comeback_intro" : rem.due && data.sessions.length ? rem.situation : firstToday ? (drift ? "greet_drift" : greetSituation(data.sessions.length ? away : null)) : "mission_intro";
-    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, ...speechOptions(data), recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic.trim() ? prep.topic || s.researchTopic : undefined, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[data.sessions.length - 1]?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const ctx = dialogueTurn({ stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, ...speechOptions(data), recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic.trim() ? prep.topic || s.researchTopic : undefined, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[data.sessions.length - 1]?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } });
     const a = say(sit, ctx);
-    if (firstToday && sit !== "comeback_intro") {
-      const b = say("mission_intro", ctx);
-      if (a && b && a.bubbles.length + b.bubbles.length <= 3) return joinLines([a,b]);
+    if (firstToday && a && sit.startsWith("greet_")) {
+      const b = say("mission_intro", { ...ctx, missionId: mission.id, after: sit === "greet_first" ? "first" : "greeting" });
+      if (b && a.bubbles.length + b.bubbles.length <= 3) return joinLines([a,b]);
     }
     return a;
   });
 
   const firstGreet = useState(() => data.lastGreetDate !== today)[0];
   const v = useVoiceLine(s);
-  useEffect(() => {
-    if (utt && firstGreet) void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles); // 음성은 그날 첫 인사에만
+  useLayoutEffect(() => {
+    if (utt && firstGreet) v.playLines(utt.lines, stage.level); // 음성은 그날 첫 인사에만
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!utt) return;
@@ -92,18 +92,20 @@ export default function Home({ app }: { app: AppApi }) {
           </div>
         </div>
         <div className="stage-cast">
-          <Mascot outfit={s.mascotOutfit} emotion={utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"} talking={v.talking || (!v.pending && v.audioMs === null && talking)} level={v.level} size={176} reduced={reduced} />
+          <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.talking || (v.visible === null && talking)} level={v.level} size={176} reduced={reduced} />
           <div className="stage-talk">
-            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} pending={v.pending} offsets={v.offsets} onIndex={v.setIndex} />}
-            {utt && s.voiceOn && !v.pending && !v.speaking && (
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
+            {utt && s.voiceOn && s.voiceVolume > 0 && (
               <button
                 className="btn chip-btn"
                 onClick={() => {
+                  if (v.pending || v.speaking) return v.stop();
                   unlockAudio();
-                  void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles);
+                  v.playLines(utt.lines, stage.level);
                 }}
               >
-                <LabIcon name="sound" size={19} />{audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
+                <LabIcon name="sound" size={19} />{v.pending || v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
               </button>
             )}
           </div>

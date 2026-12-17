@@ -51,6 +51,11 @@ npm run build:pages
 npx wrangler pages dev dist --ip 127.0.0.1 --port 8797 --local-protocol https
 ```
 
-Node 22 이상과 개발용 Playwright의 Chromium·WebKit을 사용해요. 브라우저 테스트에서 시스템 Chromium은 `TEST_CHROMIUM`으로 지정할 수 있어요. Wrangler 실행 중 다른 터미널에서 `node tests/cloud.browser.cjs`를 실행하면 실제 결제·계정 연결 없이 서버 음성 재생과 Google 응답을 모사해요. 이 검사는 공급자의 실계정 동작을 보장하지 않아요. 일반 개발은 `npm run dev:https`, 선택 사항인 PC 심층 리뷰는 `npm run bridge`를 사용해요.
+Node 22 이상과 개발용 Playwright의 Chromium·WebKit을 사용해요. 브라우저 테스트에서 시스템 Chromium은 `TEST_CHROMIUM`으로 지정할 수 있어요. Wrangler 실행 중 다른 터미널에서 `node tests/cloud.browser.cjs`를 실행하면 실제 결제·계정 연결 없이 서버 음성 재생과 Google 응답을 모사해요. 같은 상태에서 `node tests/voiceFlow.browser.cjs`를 실행하면 합성 대신 앞뒤 무음이 있는 테스트 오디오로 줄 사이 간격, 자막과 표정 전환, 예약 취소와 재시도를 확인해요. 이 검사는 공급자의 실계정 동작을 보장하지 않아요. 일반 개발은 `npm run dev:https`, 선택 사항인 PC 심층 리뷰는 `npm run bridge`를 사용해요.
 
 폰에서는 HTTPS로 열고 시작을 누른다. 카메라와 마이크는 탭할 때만 요청한다. 다른 앱으로 이동하거나 장치가 끊어지면 멈추며 ‘이어서 하기’로 다시 연다. 브라우저가 탭을 종료하기 전에 ‘끝내기’를 눌러야 이 기기에 기록을 남길 수 있다. 기기 없이 연습하면 시간·질문만 사용하고 측정 기록을 저장하지 않는다. 실기기에서는 iOS Safari·Android Chrome·삼성 인터넷의 권한 대화창, 기기별 MP4/WebM 지원, 회전·잠금·통화 중단 후 재개를 확인한다.
+
+## ZIP 인수인계 규칙
+
+- 받을 때는 별도 작업 폴더에 안전하게 압축을 풀고, 작업 전에 모든 파일의 상대 경로와 실제 크기(바이트)를 확인해요. 목록에 없는 파일은 포함됐다고 가정하지 않아요.
+- 보낼 때는 ZIP 옆에 `manifest.csv` 또는 `manifest.json`을 함께 제공해요. 각 파일의 상대 경로, 용도, 압축 전 크기(바이트), 가능하면 SHA-256 체크섬을 기록해요. 전달 직전에 최종 ZIP의 내용과 목록을 대조해요.

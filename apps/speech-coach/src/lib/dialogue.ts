@@ -2,13 +2,15 @@
 // 규칙 = docs/04_relationship_design.md `3–`6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
-import { CLOSE_POLITE, DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
+import { CLOSE_POLITE, DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, MISSION_CUES, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
+import type { VoiceLine } from "./voicePacing.ts";
 
 export interface Utterance {
   emotion: Emotion;
   bubbles: string[];
+  lines: VoiceLine[]; // 말풍선 순서와 일대일. 전체 voice는 기존 내보내기용.
   faces?: Emotion[]; // 말풍선 경계별 표정
   key: string; // 반복 피하기용
   voice: string; // 음성용 글 (표기 포함 · 맨 바깥에 [[tone preset 세기]]…[[/]])
@@ -66,6 +68,10 @@ export interface DialogueCtx {
   banmal?: boolean; // 실제 동의가 있을 때만 true
   allowVocative?: boolean;
   vars?: Record<string, string | number>;
+  hasAdvice?: boolean;
+  missionId?: string;
+  metricAlreadySpoken?: boolean;
+  after?: "first" | "greeting" | "feedback"; // 실제 앞 대사가 있을 때만 연결어를 쓴다.
   recent?: string[]; // 최근에 쓴 key (최근 5개 제외)
   blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
 }
@@ -136,6 +142,8 @@ export function joinLines(parts: Utterance[]): Utterance {
   return {
     ...first, key: parts.map(p=>p.key).join("+"),
     bubbles: parts.flatMap(p=>p.bubbles),
+    lines: parts.flatMap((p, i) => p.lines.map((line, j) =>
+      i > 0 && j === 0 ? { ...line, newTopic: true } : line)),
     faces: parts.flatMap(p=>p.faces ?? p.bubbles.map(()=>p.emotion)),
     voice: parts.map(p=>p.voice).join(` [[pause ${PAUSE.block}]] `),
   };
@@ -143,6 +151,11 @@ export function joinLines(parts: Utterance[]): Utterance {
 
 // 슬롯에 입력한 기호는 연기 지시·말풍선 경계로 해석하지 않는다.
 export const plainSlot = (s: string) => s.replace(/[\[\]{}|\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
+
+/** 한 대화 안에서 칭찬과 조언이 서로 다른 높임말을 쓰지 않도록 한 번만 뽑는다. */
+export function dialogueTurn(ctx: DialogueCtx): DialogueCtx {
+  return { ...ctx, blendPrev: (ctx.blendPrev ?? 0) > Math.random() ? 1 : 0 };
+}
 
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
@@ -167,21 +180,48 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   }
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
-  const lastKey = ctx.recent?.[ctx.recent.length - 1];
-  const notLast = options.filter((o) => o.key !== lastKey);
+  const lastKeys = ctx.recent?.[ctx.recent.length - 1]?.split("+") ?? [];
+  const notLast = options.filter((o) => !lastKeys.includes(o.key));
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
   const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? plainSlot(String(vars[k])) : "")));
   let text = fill(o.t);
+  if (sit === "praise_effort" && ctx.hasAdvice) text = text.split("|")[0];
+  if (sit === "critique" && has("observation")) text = fill("{observation}|{fix}");
+  const onlyTip = sit === "critique" && ctx.metricAlreadySpoken && has("fix");
+  if (onlyTip) text = fill("{fix}");
+  // 인사 뒤에는 미션을 한 호흡으로 잇는다. 군말을 연습하는 날에는 망설임을 덧붙이지 않는다.
+  if (sit === "mission_intro" && ctx.after && has("mission")) {
+    const mission = plainSlot(String(vars.mission));
+    const focus = lv >= 4 ? "같이 연습해 보자." : "같이 연습해 봐요.";
+    const lead = ctx.after === "first" ? "그럼, " : lv === 3 && /강조 낱말|카메라 쪽 보기/.test(mission) ? "음… " : "";
+    const cue = ctx.missionId && MISSION_CUES[ctx.missionId];
+    text = lead + (cue ? cue + (lv >= 4 ? " 볼까?" : " 볼까요?") : "오늘은 ‘" + mission + "’만 " + focus);
+  }
+  if (sit === "levelup" && ctx.after === "feedback" && !/^아[, …]/.test(text)) text = "아, 그리고 " + text;
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
   const body = o.v
     ? fill(o.v)
     : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
-  const tone = toneFor(sit, ctx.stage, o.key);
+  const tone: Tone = onlyTip ? { preset: "normal", intensity: 0.85 } : toneFor(sit, ctx.stage, o.key);
   if (set.emotion === "shy" || set.emotion === "affectionate") tone.intensity=Math.min(tone.intensity,.85);
-  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice: `[[tone ${tone.preset} ${tone.intensity}]]${body}[[/]]`, tone };
+  const emotion = gateEmotion(onlyTip ? "encourage" : set.emotion, ctx.stage);
+  const wrap = (s: string) => `[[tone ${tone.preset} ${tone.intensity}]]${s}[[/]]`;
+  // 별도 낭독문을 쓰려면 말풍선과 같은 개수의 | 경계를 둔다. 문장 안의 쉼 표기는 보존한다.
+  const custom = o.v && !ctx.after ? fill(o.v).split("|") : [];
+  // 측정값을 짚을 때와 다시 시도할 방법을 건넬 때의 표정·어조를 나눈다.
+  const lines = bubbles.map((bubble, i) => {
+    const advice = sit === "critique" && i === 1;
+    const phrase = (custom.length === bubbles.length && custom[i].trim()) || bubble;
+    return {
+      text: advice ? `[[tone normal 0.85]]${phrase}[[/]]` : wrap(phrase),
+      emotion: advice ? gateEmotion("encourage", ctx.stage) : emotion,
+      linked: i > 0 && endsWithHonorific(bubbles[i - 1], ctx.name),
+    };
+  });
+  return { emotion, bubbles, lines, faces: lines.map(line => line.emotion), key: o.key, voice: wrap(body), tone };
 }
 
 /** 맥락 슬롯 값 — 기록·설정에 있는 것만. 없으면 키를 넣지 않는다 (그 줄은 후보에서 빠진다). */

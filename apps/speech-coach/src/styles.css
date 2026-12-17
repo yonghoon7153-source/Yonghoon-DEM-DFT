@@ -479,6 +479,8 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   text-wrap: pretty;
   animation: bubble-in 185ms ease-out;
 }
+/* 실제 발성에 맞춰 추가된 자막은 첫 프레임부터 읽을 수 있어야 한다. */
+.bubbles.voiced .bubble:not(.typing) { animation: none; }
 .bubble.typing { display: inline-flex; gap: 4px; padding: 13px 14px; }
 .bubble.typing span {
   width: 6px;
@@ -607,6 +609,15 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   width: 100%;
   height: 100%;
   user-select: none;
+}
+/* Muse outfit1-petite의 좁은 어깨와 짧은 상체. 바닥선과 눈 주변의 배율을 유지한다.
+   WebGL에서는 같은 투영을 rig.js의 마지막 출력 단계에 적용해 이중 보간을 피한다. */
+@supports (width: 1cqw) and (container-type: inline-size) {
+  .mascot-rig, .mascot-poster { container-type: inline-size; }
+  .mascot-rig canvas[data-renderer="Canvas 2D"], .mascot-poster img:not([data-renderer="WebGL 2"]) {
+    transform-origin: 54% 100%;
+    transform: perspective(100cqw) rotateX(-11deg) scale(.90, .81);
+  }
 }
 .outfit-preview {
   display: flex;

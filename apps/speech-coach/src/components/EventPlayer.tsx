@@ -4,6 +4,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
 import Mascot from "./Mascot.tsx";
+import { eventLines } from "../lib/eventSpeech.ts";
 import { toEmotion } from "../lib/mascotKeys.ts";
 import { typingMs, applyJosa, plainSlot } from "../lib/dialogue.ts";
 import { useVoiceLine } from "./useVoiceLine.ts";
@@ -31,7 +32,10 @@ export default function EventPlayer({
   replay?: boolean;
   onClose: (r: EventResult) => void;
 }) {
-  const [i, setI] = useState(0);
+  const [start, setI] = useState(0);
+  const v = useVoiceLine(settings);
+  const i = start + v.index;
+  const script = useMemo(() => eventLines(ev.lines, start, name), [ev, start, name]);
   const [typing, setTyping] = useState(false);
   const [flags, setFlags] = useState<string[]>([]);
   const [sceneOk, setSceneOk] = useState<Record<string, boolean>>({});
@@ -72,22 +76,17 @@ export default function EventPlayer({
   }, [ev.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fill = (t: string) => applyJosa(t.replace(/\{name\}/g, () => plainSlot(name)));
-  const v = useVoiceLine(settings);
-  // 재생이 시작된 문장을 타이핑 표시가 가리지 않게 한다.
-  const showingTyping = typing && !v.speaking && v.audioMs === null;
-  useEffect(() => {
-    v.stop();
-    if (!line || line.type === "choice") return setTyping(false);
-    const say = line;
-    if (say.speaker === "yongsuni") void v.play(fill(say.voice ?? say.text), toEmotion(say.emotion), stage);
+  const showingTyping = v.visible === null ? typing : v.visible === 0 && typing;
+  useLayoutEffect(() => {
+    const say = ev.lines[start];
+    if (!say || say.type === "choice") return setTyping(false);
+    if (say.speaker === "yongsuni") v.playLines(script, stage);
     const ms = typingMs(say.text, say.typing ?? "normal");
     if (!ms || reduced) return setTyping(false);
     setTyping(true);
     const t = setTimeout(() => setTyping(false), ms);
     return () => clearTimeout(t);
-  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => { if (v.speaking) setTyping(false); }, [v.speaking]);
+  }, [start]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const finish = (skipped: boolean, chosen = flags) => {
     v.stop();
@@ -112,8 +111,9 @@ export default function EventPlayer({
       )}
       {!hasScene && (
         <div className="event-cutout">
-          <Mascot outfit={settings.mascotOutfit} emotion={toEmotion(lastSay?.emotion)} size={220}
-            talking={v.talking || (typing && !v.pending && !v.audioMs && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
+          <Mascot outfit={settings.mascotOutfit} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
+            nextEmotion={v.pending ? toEmotion(lastSay?.emotion) : v.speaking && script[v.index+1] ? toEmotion(script[v.index+1].emotion) : undefined}
+            talking={v.talking || (typing && v.visible === null && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
         </div>
       )}
       {ev.stage?.fx && ev.stage.fx !== "none" && !reduced && <div className={`fx fx-${ev.stage.fx}`} aria-hidden="true" />}

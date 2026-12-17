@@ -1,5 +1,7 @@
 // 음성은 항상 같은 출처의 /api/tts. 재생기는 하나, 화면이 바뀌면 예약·합성·재생을 함께 취소한다.
 import { createAudioContext } from "./media.ts";
+import { pauseMs, planClip, speechWindow, stripMarkup, type VoiceLine } from "./voicePacing.ts";
+export { stripMarkup } from "./voicePacing.ts";
 
 const errors: Record<string, string> = {
   unconfigured: "서버에 음성 키가 등록되지 않았어요.",
@@ -102,9 +104,6 @@ export async function checkVoice() {
 }
 let ctx: AudioContext | null = null;
 let unlocked = false;
-let serial = 0;
-let current: { stop: () => void } | null = null;
-let pending: AbortController | undefined;
 const cache = new Map<string, ArrayBuffer>(); // 현재 탭에만, 12개 / 6 MiB 제한
 export const audioUnlocked = () => unlocked;
 
@@ -124,32 +123,6 @@ export function unlockAudio(): void {
     unlocked = typeof Audio === "function" || typeof SpeechSynthesisUtterance === "function";
   }
 }
-export function stopVoice() {
-  serial++;
-  pending?.abort();
-  pending = undefined;
-  const before = current;
-  current = null;
-  before?.stop();
-}
-export function forgetVoice() {
-  stopVoice();
-  cache.clear();
-}
-export function stripMarkup(t: string) {
-  return t
-    .replace(/\[\[[^\]]*\]\]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-export interface Playback {
-  durationMs: number;
-  source: "typecast" | "browser";
-  done: Promise<void>;
-  offsets: number[];
-}
-type VoiceOpts = { on: boolean; volume: number; browserFallback: boolean; bubbles?: string[] };
-
 // 말풍선 경계를 예상 글자 위치 근처의 실제 무음 끝에 맞춘다. 프레임은 10ms 단위.
 export function bubbleStarts(bubbles: string[], ms: number, rms: number[] = []): number[] {
   const sizes = bubbles.map((x) => Math.max(1, x.replace(/\s/g, "").length));
@@ -171,7 +144,9 @@ export function bubbleStarts(bubbles: string[], ms: number, rms: number[] = []):
     const prev = result[i - 1] || 0;
     const next = ((chars + sizes[i]) * ms) / count;
     const near = ends
-      .filter((t) => t > prev + 80 && t < (ideal + next) / 2 && Math.abs(t - ideal) < Math.min(680, ms * 0.16))
+      .filter(
+        (t) => t > prev + 80 && t < (ideal + next) / 2 && Math.abs(t - ideal) < Math.min(680, ms * 0.16),
+      )
       .sort((a, b) => Math.abs(a - ideal) - Math.abs(b - ideal))[0];
     result.push(i === 0 ? 0 : Math.max(prev + 1, near ?? ideal));
     chars += sizes[i];
@@ -206,29 +181,58 @@ function remember(key: string, bytes: ArrayBuffer) {
     n -= b.byteLength;
   }
 }
-function decodedPlay(ac: AudioContext, buf: AudioBuffer, o: VoiceOpts, level: (v: number) => void): Playback {
+
+export type VoiceSource = "typecast" | "browser";
+type Options = {
+  volume: number;
+  browserFallback: boolean;
+  onStart: (index: number, source: VoiceSource) => void;
+  onLevel: (value: number) => void;
+};
+type Clip = { done: Promise<void>; stop: () => void; endAt?: number };
+type AudioData = { bytes: ArrayBuffer; buffer?: AudioBuffer };
+export type VoiceRun = { stop: () => void; done: Promise<boolean> };
+let current: VoiceRun | undefined;
+export function stopVoice() {
+  current?.stop();
+}
+export function forgetVoice() {
+  stopVoice();
+  cache.clear();
+}
+
+function decodedPlay(
+  ac: AudioContext,
+  buf: AudioBuffer,
+  o: Options,
+  index: number,
+  prevEnd: number | undefined,
+  gap: number,
+): Clip {
   const source = ac.createBufferSource(),
     gain = ac.createGain();
-  const data = buf.getChannelData(0),
-    step = Math.max(1, Math.round(buf.sampleRate / 100));
-  const rms: number[] = [];
-  for (let i = 0; i < data.length; i += step) {
-    let s = 0;
-    const end = Math.min(data.length, i + step);
-    for (let j = i; j < end; j++) s += data[j] ** 2;
-    rms.push(Math.sqrt(s / (end - i)));
-  }
-  const durationMs = buf.duration * 1000;
-  const offsets = bubbleStarts(o.bubbles || [], durationMs, rms);
+  const waveform = speechWindow(buf.getChannelData(0), buf.sampleRate);
+  const { when, offset, duration, audibleAt, endAt } = planClip(waveform, ac.currentTime, prevEnd, gap);
   source.buffer = buf;
-  gain.gain.value = Math.max(0, Math.min(1, o.volume));
+  const volume = Math.max(0, Math.min(1, o.volume));
+  gain.gain.value = volume;
+  // 여백 안쪽의 짧은 페이드로 자른 경계에서만 클릭음을 없앤다.
+  if (offset > 0) {
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(volume, when + 0.004);
+  }
+  if (offset + duration < buf.duration) {
+    gain.gain.setValueAtTime(volume, when + duration - 0.006);
+    gain.gain.linearRampToValueAtTime(0, when + duration);
+  }
   source.connect(gain);
   gain.connect(ac.destination);
   let frame = 0,
+    started = false,
     ended = false,
     finish!: () => void;
-  const done = new Promise<void>((r) => {
-    finish = r;
+  const done = new Promise<void>((resolve) => {
+    finish = resolve;
   });
   const end = () => {
     if (ended) return;
@@ -236,11 +240,11 @@ function decodedPlay(ac: AudioContext, buf: AudioBuffer, o: VoiceOpts, level: (v
     cancelAnimationFrame(frame);
     source.disconnect();
     gain.disconnect();
-    level(0);
+    if (started) o.onLevel(0);
     finish();
-    if (current?.stop === stop) current = null;
   };
   const stop = () => {
+    if (ended) return;
     try {
       source.stop();
     } catch {
@@ -248,143 +252,320 @@ function decodedPlay(ac: AudioContext, buf: AudioBuffer, o: VoiceOpts, level: (v
     }
     end();
   };
-  const t = ac.currentTime;
+  // 예약 시점에는 화면을 바꾸지 않는다. 발성과 같은 시계로 자막·표정·입을 구동한다.
   const tick = () => {
     if (ended) return;
-    const i = Math.floor((ac.currentTime - t) * 100);
-    level(Math.min(1, (rms[i] || 0) * 7));
+    const now = ac.currentTime;
+    if (now >= audibleAt) {
+      if (!started) {
+        started = true;
+        o.onStart(index, "typecast");
+      }
+      const i = Math.floor((now - when + offset) * 100);
+      o.onLevel(Math.min(1, (waveform.rms[i] || 0) * 7));
+    }
     frame = requestAnimationFrame(tick);
   };
   source.onended = end;
-  source.start();
-  current = { stop };
-  tick();
-  return { source: "typecast", durationMs, offsets, done };
+  try {
+    source.start(when, offset, duration);
+    tick();
+  } catch (e) {
+    end();
+    throw e;
+  }
+  return { stop, done, endAt };
 }
 
-async function nativePlay(
-  bytes: ArrayBuffer,
-  o: VoiceOpts,
-  level: (v: number) => void,
-  ticket: number,
-): Promise<Playback> {
+// Web Audio가 없는 기기와 기기 음성은 시작/종료 이벤트로 같은 큐에 참여한다.
+function nativePlay(bytes: ArrayBuffer, o: Options, index: number): Clip & { ready: Promise<void> } {
+  const audio = new Audio();
   const url = URL.createObjectURL(
     new Blob([bytes], { type: new Uint8Array(bytes)[0] === 82 ? "audio/wav" : "audio/mpeg" }),
   );
-  const audio = new Audio(url);
-  audio.volume = o.volume;
-  let finished = false,
-    resolve!: () => void;
-  const done = new Promise<void>((r) => {
-    resolve = r;
+  let resolve!: () => void,
+    startedOK!: () => void,
+    reject!: (e: unknown) => void,
+    ended = false,
+    started = false;
+  const done = new Promise<void>((res) => {
+    resolve = res;
   });
-  const stop = () => {
-    if (finished) return;
-    finished = true;
+  const ready = new Promise<void>((res, rej) => {
+    startedOK = res;
+    reject = rej;
+  });
+  const finish = (error?: unknown) => {
+    if (ended) return;
+    ended = true;
+    clearTimeout(timer);
+    audio.onplaying = audio.onerror = audio.onended = null;
     audio.pause();
     URL.revokeObjectURL(url);
-    if (current?.stop === stop) current = null;
-    level(0);
+    o.onLevel(0);
+    if (error && !started) reject(error);
+    else startedOK();
     resolve();
   };
-  current = { stop };
-  audio.onended = stop;
-  audio.onerror = stop;
+  const timer = window.setTimeout(() => finish(new Error("audio")), 5000);
+  audio.onplaying = () => {
+    if (started || ended) return;
+    started = true;
+    clearTimeout(timer);
+    o.onStart(index, "typecast");
+    o.onLevel(0.35);
+    startedOK();
+  };
+  audio.onended = () => finish();
+  audio.onerror = () => finish(new Error("audio"));
   try {
-    await timed(Promise.resolve(audio.play()), 5000);
-    if (ticket !== serial || finished) throw new Error("audio");
-    level(0.35);
-    const durationMs = (Number.isFinite(audio.duration) ? audio.duration : 2) * 1000;
-    return { source: "typecast", durationMs, offsets: bubbleStarts(o.bubbles || [], durationMs), done };
+    audio.src = url;
+    audio.volume = o.volume;
+    void Promise.resolve(audio.play()).catch(finish);
   } catch (e) {
-    stop();
-    throw e;
+    finish(e);
   }
+  return { done, ready, stop: () => finish() };
 }
 
-export async function speak(
-  text: string,
-  emotion: string,
-  stage: number,
-  o: VoiceOpts,
-  onLevel: (v: number) => void,
-): Promise<Playback | null> {
-  if (!o.on || !unlocked || document.hidden || o.volume <= 0) return null;
-  stopVoice();
-  ++probeId;
-  const ticket = serial,
-    c = controller();
-  pending = c;
-  try {
-    // StrictMode의 첫 효과가 즉시 정리되는 경우 유료 요청을 전송하지 않는다.
-    await Promise.resolve();
-    if (ticket !== serial) return null;
-    const body = JSON.stringify({ text, emotion, stage });
-    const hit = cache.get(body);
-    const bytes = hit || (await timed(getAudio(body, c), 24500, c));
-    if (ticket !== serial || document.hidden) return null;
-    let result: Playback;
-    const ac = ctx;
-    if (ac && ac.state === "running" && ac.decodeAudioData) {
-      const buf = await timed(
-        new Promise<AudioBuffer>((res, rej) => ac.decodeAudioData(bytes.slice(0), res, rej)),
-        5500,
-      );
-      if (ticket !== serial || document.hidden) return null;
-      result = decodedPlay(ac, buf, o, onLevel);
-    } else result = await nativePlay(bytes, o, onLevel, ticket);
-    if (!hit) {
-      remember(body, bytes);
-      publish("ready");
-    }
-    return result;
-  } catch (e) {
-    if (ticket !== serial || document.hidden) return null;
-    const err = e as Error;
-    publish(err.name === "NotAllowedError" ? "gesture" : err.name === "EncodingError" ? "audio" : err.message);
-  } finally {
-    if (ticket === serial) pending = undefined;
-  }
-  if (!o.browserFallback || typeof SpeechSynthesisUtterance !== "function" || !("speechSynthesis" in window))
-    return null;
-  try {
-    const plain = stripMarkup(text);
-    const u = new SpeechSynthesisUtterance(plain);
-    u.lang = "ko-KR";
-    u.voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("ko")) || null;
-    u.volume = o.volume;
-    u.rate = 0.97 + 0.03 * stage;
-    const durationMs = Math.max(1200, plain.length * 150);
-    let settled = false,
-      resolve!: () => void;
-    const done = new Promise<void>((r) => {
-      resolve = r;
-    });
-    const end = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      onLevel(0);
-      resolve();
-      if (current?.stop === stop) current = null;
-    };
-    const stop = () => {
+function browserPlay(line: VoiceLine, o: Options, stage: number, index: number): Clip {
+  const plain = stripMarkup(line.text);
+  const u = new SpeechSynthesisUtterance(plain);
+  u.lang = "ko-KR";
+  u.voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("ko")) || null;
+  u.volume = o.volume;
+  u.rate = 0.97 + 0.03 * stage;
+  let ended = false,
+    started = false,
+    resolve!: () => void;
+  const done = new Promise<void>((res) => {
+    resolve = res;
+  });
+  const end = () => {
+    if (ended) return;
+    ended = true;
+    clearTimeout(timer);
+    o.onLevel(0);
+    resolve();
+  };
+  const stop = () => {
+    if (!ended) {
       end();
       speechSynthesis.cancel();
-    };
-    const timer = window.setTimeout(stop, durationMs * 2 + 3000);
-    current = { stop };
-    u.onstart = () => {
-      if (!settled) onLevel(0.35);
-    };
-    u.onboundary = () => {
-      if (!settled) onLevel(0.5);
-    };
-    u.onend = u.onerror = end;
+    }
+  };
+  const timer = window.setTimeout(stop, Math.max(1200, plain.length * 150) * 2 + 3000);
+  const start = () => {
+    if (ended || started) return;
+    started = true;
+    o.onStart(index, "browser");
+    o.onLevel(0.35);
+  };
+  u.onstart = start;
+  u.onboundary = () => {
+    if (!ended) {
+      start();
+      o.onLevel(0.5);
+    }
+  };
+  u.onend = u.onerror = end;
+  try {
     speechSynthesis.speak(u);
-    return { source: "browser", durationMs, offsets: bubbleStarts(o.bubbles || [], durationMs), done };
-  } catch {
-    stopVoice();
-    return null;
+  } catch (e) {
+    end();
+    throw e;
   }
+  return { done, stop };
+}
+
+// 이벤트의 '다음'을 탭해 소유권이 넘어가도 이미 합성 중인 같은 줄은 공유한다.
+// 한 번의 화면 갱신 사이에 새 소유자가 없으면 실제 HTTP 요청도 취소한다.
+type Job = { bytes: Promise<ArrayBuffer>; release: () => void; abortTimer: number };
+const loading = new Map<string, Job>();
+function acquire(key: string): Job {
+  const existing = loading.get(key);
+  if (existing) {
+    clearTimeout(existing.abortTimer);
+    return existing;
+  }
+  const c = controller();
+  const job: Job = {
+    abortTimer: 0,
+    bytes: timed(getAudio(key, c), 24500, c).finally(() => {
+      clearTimeout(job.abortTimer);
+      if (loading.get(key) === job) loading.delete(key);
+    }),
+    release() {
+      job.abortTimer = window.setTimeout(() => {
+        if (loading.get(key) !== job) return;
+        loading.delete(key);
+        c?.abort();
+      }, 0);
+    },
+  };
+  loading.set(key, job);
+  return job;
+}
+
+// 한 탭에 소유자는 하나뿐이다. 완료한 오디오만 탭 캐시에 남기고, 예약한 노드·요청은 소유자와 함께 닫는다.
+export function playVoiceLines(
+  lines: readonly VoiceLine[],
+  stage: number,
+  options: Options,
+): VoiceRun | null {
+  if (!unlocked || document.hidden || options.volume <= 0 || !lines.length) return null;
+  stopVoice();
+  ++probeId;
+  const clips = new Set<Clip>();
+  let stopped = false,
+    pending: (() => void) | undefined,
+    wake: (() => void) | undefined;
+  const live = () => !stopped && !document.hidden;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    pending?.();
+    wake?.();
+    for (const clip of clips) clip.stop();
+    clips.clear();
+    if (current === run) current = undefined;
+  };
+  const wait = (ms: number) =>
+    new Promise<void>((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        wake = undefined;
+        resolve();
+      };
+      const timer = window.setTimeout(done, ms);
+      wake = done;
+    });
+  const ac = ctx;
+  const bodyOf = (line: VoiceLine) => JSON.stringify({ text: line.text, emotion: line.emotion, stage });
+  // 첫 응답이 오자마자 다음 줄을 준비한다. 합성 요청은 동시에 하나만 보내 쿼터가 막혀도 연쇄 요청하지 않는다.
+  async function prepare(line: VoiceLine): Promise<AudioData> {
+    const key = bodyOf(line);
+    const cached = cache.get(key);
+    const job = cached ? null : acquire(key);
+    pending = job?.release;
+    try {
+      const bytes = cached || (await job!.bytes);
+      if (!live()) throw new Error("cancelled");
+      let buffer: AudioBuffer | undefined;
+      if (ac?.state === "running" && ac.decodeAudioData) {
+        buffer = await timed(
+          new Promise<AudioBuffer>((res, rej) => ac.decodeAudioData(bytes.slice(0), res, rej)),
+          5500,
+        );
+      }
+      if (!live()) throw new Error("cancelled");
+      if (!cached) {
+        remember(key, bytes);
+        publish("ready");
+      }
+      return { bytes, buffer };
+    } finally {
+      pending = undefined;
+    }
+  }
+  function failed(e: unknown) {
+    const err = e as Error;
+    publish(
+      err?.name === "NotAllowedError" ? "gesture" : err?.name === "EncodingError" ? "audio" : err?.message,
+    );
+  }
+  async function play() {
+    let last: Clip | undefined;
+    let fallback = false;
+    let activeIndex = -1;
+    let lastEnd = 0;
+    const track = (clip: Clip) => {
+      clips.add(clip);
+      const release = () => {
+        clips.delete(clip);
+        lastEnd = performance.now();
+      };
+      void clip.done.then(release, release);
+      last = clip;
+    };
+    // StrictMode가 바로 정리하는 마운트에는 과금 요청을 보내지 않는다.
+    await Promise.resolve();
+    for (let i = 0; i < lines.length; i++) {
+      if (!live()) return false;
+      const line = lines[i];
+      const o: Options = {
+        ...options,
+        onStart: (n, s) => {
+          if (live() && n > activeIndex) {
+            activeIndex = n;
+            options.onStart(n, s);
+          }
+        },
+        onLevel: (v) => {
+          if (live() && i === activeIndex) options.onLevel(v);
+        },
+      };
+      const gap = i ? pauseMs(lines[i - 1], line) : 0;
+      // 긴 대본이라도 디코딩 버퍼는 재생 중인 것과 그 뒤 두 개까지만 유지한다.
+      if (clips.size >= 3) await Promise.race([...clips].map((c) => c.done));
+      if (!live()) return false;
+      let bytes: ArrayBuffer | undefined;
+      if (!fallback) {
+        try {
+          const prepared = await prepare(line);
+          if (!live()) return false;
+          if (ac && prepared.buffer && ac.state === "running" && (!last || last.endAt != null)) {
+            track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap));
+            continue;
+          }
+          bytes = prepared.bytes;
+        } catch (e) {
+          if (!live()) return false;
+          failed(e);
+          fallback = true;
+        }
+      }
+      if (last) {
+        await last.done;
+        if (!live()) return false;
+        const remaining = gap - (performance.now() - lastEnd);
+        if (remaining > 0) await wait(remaining);
+      }
+      if (!live()) return false;
+      if (bytes && !fallback) {
+        try {
+          const native = nativePlay(bytes, o, i);
+          track(native);
+          await native.ready; // 재생 종료 전에 다음 요청을 시작한다.
+          continue;
+        } catch (e) {
+          if (!live()) return false;
+          cache.delete(bodyOf(line));
+          failed(e);
+          fallback = true;
+        }
+      }
+      if (
+        !live() ||
+        !o.browserFallback ||
+        typeof SpeechSynthesisUtterance !== "function" ||
+        !("speechSynthesis" in window)
+      )
+        return false;
+      track(browserPlay(line, o, stage, i));
+    }
+    await last?.done;
+    return live();
+  }
+  const run: VoiceRun = {
+    stop,
+    done: play()
+      .catch((e) => {
+        if (live()) failed(e);
+        return false;
+      })
+      .finally(stop),
+  };
+  current = run;
+  return run;
 }

@@ -4,6 +4,7 @@ import type { Emotion } from "../lib/types.ts";
 
 export interface MascotProps {
   emotion: Emotion;
+  nextEmotion?: Emotion;
   outfit: Outfit;
   talking?: boolean;
   /** 코치 재생 음량. 발표자의 마이크는 listenLevel에만 전달한다. */
@@ -15,10 +16,11 @@ export interface MascotProps {
   intensity?: number;
 }
 
-function Poster({ outfit, emotion, freeze }: Pick<MascotProps, "outfit" | "emotion"> & {
+function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "outfit" | "emotion" | "nextEmotion"> & {
   freeze: { current: HTMLDivElement | null };
 }) {
   const slot = useRef<HTMLSpanElement>(null);
+  const warm = useRef<{ path: string; image: HTMLImageElement } | null>(null);
   const [missing, setMissing] = useState(false);
   useLayoutEffect(() => {
     // 움직임을 끄는 순간 마지막 프레임을 멈춰 둔다. 새 컷을 받는 중에도 얼굴이 사라지지 않는다.
@@ -26,21 +28,30 @@ function Poster({ outfit, emotion, freeze }: Pick<MascotProps, "outfit" | "emoti
     if (!canvas || !slot.current) return;
     const still = new Image();
     still.alt = "";
+    still.dataset.renderer = canvas.dataset.renderer;
     still.src = canvas.toDataURL();
     slot.current.replaceChildren(still);
   }, [freeze]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let stale = false;
     // 화면을 먼저 비우지 않는다. 다 읽은 새 그림만 한 번에 교체하고, 늦은 이전 응답은 버린다.
     void (async () => {
       for (const path of posterPaths(outfit, emotion)) {
         if (stale) return;
-        const img = new Image();
+        const staged = warm.current?.path === path ? warm.current.image : null;
+        const img = staged ?? new Image();
         img.alt = "";
         img.draggable = false;
-        img.src = path;
+        if (!staged) img.src = path;
         try {
-          await img.decode();
+          if (!img.complete || !img.naturalWidth) {
+            if (typeof img.decode === "function") await img.decode();
+            else if (img.complete) continue;
+            else await new Promise<void>((resolve, reject) => {
+              img.onload = () => resolve();
+              img.onerror = () => reject();
+            });
+          }
         } catch {
           continue;
         }
@@ -57,6 +68,16 @@ function Poster({ outfit, emotion, freeze }: Pick<MascotProps, "outfit" | "emoti
     })();
     return () => { stale = true; };
   }, [outfit, emotion]);
+  // 애니메이션을 끈 경우에도 다음 표정의 디코딩을 기다리느라 자막만 먼저 바뀌지 않도록 한다.
+  useEffect(() => {
+    warm.current = null;
+    if (!nextEmotion || nextEmotion === emotion) return;
+    const path = posterPaths(outfit, nextEmotion)[0];
+    const image = new Image();
+    image.src = path;
+    warm.current = { path, image };
+    if (typeof image.decode === "function") void image.decode().catch(() => {});
+  }, [outfit, emotion, nextEmotion]);
   return <>
     <span ref={slot} className="mascot-poster" aria-hidden="true" />
     {missing && <Placeholder emotion={emotion} />}
@@ -64,7 +85,7 @@ function Poster({ outfit, emotion, freeze }: Pick<MascotProps, "outfit" | "emoti
 }
 
 export default function Mascot({
-  emotion, outfit, talking = false, level = 0, listenLevel = 0, size = 132, reduced, dim, intensity = 1,
+  emotion, nextEmotion, outfit, talking = false, level = 0, listenLevel = 0, size = 132, reduced, dim, intensity = 1,
 }: MascotProps) {
   const host = useRef<HTMLDivElement>(null);
   const state = useRef({ emotion, outfit, talking, level, listenLevel, intensity });
@@ -109,7 +130,7 @@ export default function Mascot({
   return (
     <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size }}
       role="img" aria-label={"용순이, " + LABEL[emotion]}>
-      {(reduced || !ready) && <Poster outfit={outfit} emotion={emotion} freeze={host} />}
+      {(reduced || !ready) && <Poster outfit={outfit} emotion={emotion} nextEmotion={nextEmotion} freeze={host} />}
       <div className="mascot-rig" ref={host} aria-hidden="true" />
     </div>
   );

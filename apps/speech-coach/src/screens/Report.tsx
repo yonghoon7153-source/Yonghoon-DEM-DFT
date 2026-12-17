@@ -4,14 +4,15 @@ import { speechOptions } from "../lib/relationship.ts";
 import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
+import { spokenMetric } from "../lib/spokenFeedback.ts";
 import { unlockAudio } from "../lib/voice.ts";
 import { ReportFiles } from "../components/DrivePanel.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
+import { dialogueTurn, joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
@@ -20,11 +21,13 @@ import { personaById } from "../data/personas.ts";
 import type { ExpertReview, SessionRecord } from "../lib/types.ts";
 
 function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typeof say>[1], leveled: boolean): Utterance | null {
+  ctx = dialogueTurn(ctx);
+  const casual = !!ctx.banmal && ctx.stage - (ctx.blendPrev ?? 0) >= 4;
   const vals = itemValues(rec.summary, rec.qa);
   const parts: Utterance[] = [];
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === rec.missionId);
-  const unit = (id: string) => critiqueById(id)?.threshold?.unit ?? "";
-  const title = (id: string) => critiqueById(id)?.title ?? id;
+  const metric = (id: string, v: number) => spokenMetric(id, v, casual) ??
+    { title: critiqueById(id)?.title ?? id, value: fmt(v), unit: critiqueById(id)?.threshold?.unit ?? "", fix: critiqueById(id)?.fix[0] ?? "" };
   // 칭찬 — 근거가 있는 값으로만
   let praised = false;
   if (rec.isComebackMission) {
@@ -38,27 +41,30 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
     const last = [...prev].reverse().find((p) => itemValues(p.summary, p.qa)[id] != null);
     const lv = last ? itemValues(last.summary, last.qa)[id] : null;
     if (v != null && lv != null && (itemScore(id, v) ?? 0) > (itemScore(id, lv) ?? 0)) {
-      const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), before: fmt(lv), unit: unit(id) } });
+      const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, ...metric(id, v), before: metric(id, lv).value } });
       if (u) parts.push(u);
       praised = true;
     } else if (rec.missionMet && v != null) {
-      const u = say("praise_met", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), unit: unit(id) } });
+      const u = say("praise_met", { ...ctx, vars: { ...ctx.vars, ...metric(id, v) } });
       if (u) parts.push(u);
       praised = true;
     }
   }
+  const top = rec.findings.find((f) => f.value !== null && critiqueById(f.id)?.threshold);
   if (!praised) {
-    const u = say("praise_effort", ctx);
+    const u = say("praise_effort", { ...ctx, hasAdvice: !!top });
     if (u) parts.push(u);
   }
-  const top = rec.findings.find((f) => f.value !== null && critiqueById(f.id)?.threshold);
-  if (top) {
-    const c = critiqueById(top.id)!;
-    const u = say("critique", { ...ctx, vars: { ...ctx.vars, title: c.title, value: fmt(top.value), unit: unit(top.id), fix: c.fix[0] } });
+  if (top?.value != null) {
+    const u = say("critique", {
+      ...ctx,
+      metricAlreadySpoken: praised && !rec.isComebackMission && mission?.critique === top.id,
+      vars: { ...ctx.vars, ...metric(top.id, top.value) },
+    });
     if (u) parts.push(u);
   }
   if (leveled) {
-    const u = say("levelup", ctx);
+    const u = say("levelup", { ...ctx, after: "feedback" });
     if (u) parts.push(u);
   }
   if (!parts.length) return null;
@@ -85,9 +91,9 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
 
   const v = useVoiceLine(s);
   const shownFor = useRef<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!fresh || !utt) return;
-    void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles);
+    v.playLines(utt.lines, stage.level);
     update(d=>d.recentLines[d.recentLines.length-1]===utt.key ? d : {...d,recentLines:[...d.recentLines,utt.key].slice(-5)});
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -142,12 +148,13 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </header>
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot outfit={s.mascotOutfit} emotion={utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"} talking={v.talking || (!v.pending && v.audioMs === null && talking)} level={v.level} size={140} reduced={reduced} />
+          <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.talking || (v.visible === null && talking)} level={v.level} size={140} reduced={reduced} />
           <div className="stage-talk">
-            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={v.audioMs} pending={v.pending} offsets={v.offsets} onIndex={v.setIndex} />}
-            {utt && s.voiceOn && <button type="button" className="btn small" onClick={() => {
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
+            {utt && s.voiceOn && s.voiceVolume > 0 && <button type="button" className="btn small" onClick={() => {
               if (v.pending || v.speaking) v.stop();
-              else { unlockAudio(); void v.play(utt.voice, utt.emotion, stage.level, utt.bubbles); }
+              else { unlockAudio(); v.playLines(utt.lines, stage.level); }
             }}>{v.pending || v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
           </div>
         </div>
