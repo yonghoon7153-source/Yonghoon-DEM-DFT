@@ -763,7 +763,12 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - 01_gb_relax 증거 수준 (amend2 ②): 옛 실행기 — 입력 · PP 를 MD5 로만 대조 · RUNTIME_SHA256 · 실행 뒤 입력/PP 대조 없음 (지금 실행기 사후 검사보다 약함 · 증명 `cannot_prove` 다섯 줄이 같은 뜻).
 - 010r1 블록: `EXP_SUMS` 채움 (`035ad112…`) · 둘째 줄 주석에 amend2 결정 ID · TODO 지움 — **제출은 111 이 큐를 떠난 뒤** (amend1-order) · 그다음 110.
 - 다시 못 돈 것: relax_uma_d3 변이 68 (에이전트 B 의 임시 하네스 · 저장소 밖) · fcenv 266 · 실제 로더 27 (fairchem 2.21.0 CPU env 가 여기 없음).
-- 전수 변이 (P0 · P1 · 코드 규율) — 도는 중 · 결과는 이 절에 덧붙인다.
+- 전수 변이 (P0 · P1 · 코드 규율 · 실행기 기반은 setpriv) — **끝 · 에이전트 수 그대로**:
+  회수 v2 84/84 · 제출 v2 111/111 · r1 61/61 · 끝-끝 M1 65/65 · M2 35/35 · kgy V1 블록 112/112 · kgy 실행기 75/75 · 핀 생성기 18/18 · θ 감시 39/39 · 은퇴 ibb 61/61 (전원 빨강) ·
+  θ 드라이버 196/204 (초록 8 = 알려진 m67 · m68 · m107 · m113 · m114 · m116–m118) ·
+  grs py 전수 (`gb_relax_mutations.py --target py` · 4 조각 · 넷째 조각이 2 시간 제한에 #2223 에서 끊겨 남은 14 개를 다시) 2,237 → **빨강 1,829 · 초록 408** = 에이전트 A 보고 · 함수별 초록 수도 같다 (`read_relax` 104 · `_read_stress` 24 · `_read_cscan` 21 · `prepare_rerun` 9 · `_check_runner_status` 27 · `_verify_legacy_proof` 7) ·
+  새 코드 · 고친 줄 (#617–#653 · 손 #218–#247 · #1385 · #1391) 초록 0 — 초록은 다 손대지 않은 곳 (에이전트가 옛 나무에서 225 개 0/225 빨강 = 이 묶음 전부터).
+  ⚠ GM P1-3 (c-scan `math.fsum`) 이 고칠 `_rmsd` · `_cscan_branch_check` 는 지금 초록 20 (`_cscan_branch_check`) 이 있다 — GN-A 뒤 그 두 함수에 닿는 변이를 따로 다시 본다.
 - 사용자 12-17: 다시 리뷰 **GM = Codex 한 곳** (agy 토큰 없음 · 반박 두 곳 규칙의 예외) · 요청서 `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` · `TUSER=kgy` 그대로 (권고대로) · 111 이 GM 회신 전에 끝나면 고친 회수 v2 로 원자료 커밋까지만 · 판독 · DEM 전달은 GM 뒤 · V1 은 실행 · 회수 (§4) 까지 · `v1-judge` 는 GM 뒤.
 - 사용자 12-17 *'ㅇㅇ'* (질문: *'GN-A 를 고친 뒤 Codex 재확인을 받고 나서 111 을 회수할까요?'*) ⇒ **111 회수는 GN-A 고침 → Codex 재확인 (GN) 뒤** · 그 전에는 현장 원본 보존 블록만 (`kb/projects/dem_req03_gbrlx111_preserve_block_2026_12_17.md` · 412183 이 큐를 떠난 뒤 · 전송 없음) · 010r1 제출은 111 이 큐를 떠나고 큐 판별 고침 (GM P2-f) 이 들어간 뒤 따로 (재확인과 무관 · GM M6 (iii) 조건부 GO).
 - θ V1 kgy 첫 시도 (12-17 · 사용자): ①–③ 통과 · ④ `--check` 가 GPU 계산 프로세스 조회에서 멈춤 (시작 안 함) → 진단 블록: `--query-compute-apps` rc 1 · 3 ms · *"Process-level GPU information is restricted."* (kgy 는 일반 계정에 프로세스별 GPU 정보를 막아 둠 · 카드 조회는 정상) · GL R17 의 '모르면 멈춤' 이 맞게 막았다 → 사용자 12-17 *'합계와 사용률'* = **kgy 제한 갈래**: 정확히 이 메시지일 때만 카드 합계 ≤ 8,000 MiB + GPU 사용률 표본 (몇 번 · 다 ≤ 10 %) 으로 '다른 계산 없음' 을 보고 그 갈래를 탔다는 줄을 기록 · 그 밖의 오류는 지금처럼 멈춤 — 고친 묶음 GN-B 에 (GN 재확인 같이).
