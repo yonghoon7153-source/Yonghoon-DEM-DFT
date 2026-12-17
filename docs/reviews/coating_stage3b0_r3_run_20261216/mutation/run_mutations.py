@@ -12,7 +12,13 @@ restored byte for byte afterwards (the runner and block too, since the block mak
 runner or block-maker mutation the copy's block maker is re-run so the runner pins match the mutated driver - then the
 runner tests fail only for the mutated logic, not for a stale pin.  Results are printed as JSON with repository-relative
 paths only.  Round 4 (tool v2): a mutation may hold several replacements in one file (old / new = tuples), and the
-block maker itself can be mutated (restored like the driver).
+block maker itself can be mutated (restored like the driver).  Round 6 (tool v2.1, 12-17 pre-attack R3PA-P101 / P201 /
+P202 / P301 / P303 / P306 + the bounded on_step lost-row exemption): Y01-Y37 = one or more mutations per v2.1 guard.
+The older lists keep their v2 text (V03 applies again as written: the final v2.1 call has that line again).
+In the first full round-6 run V04 and V21 survived because a v2.1 check caught the same synthetic input first (an
+observer I_pinch that the observer could not give; a lone-environment arm that is also a rerun in another
+environment) - test_53 and test_59 then gained one input each that only the older check can see (tests only, tool
+unchanged).
 """
 from __future__ import annotations
 
@@ -208,6 +214,11 @@ T60, T61, T62 = ("test_60_start_binds_probe_to_current_launch",), ("test_61_acco
 T64, T65, T66, T67, T68 = ("test_64_missing_required_keys_are_tech_tool",), ("test_65_early_exit_and_det_fail_gate_report",), \
     ("test_66_locked_core_list_independent",), ("test_67_deploy_return_repo_roundtrip",), ("test_68_gate_fail_paths_and_s9_pairs",)
 T69, T70 = ("test_69_environment_change_runner_and_plan",), ("test_70_record_forms_pins_and_cli_guards",)
+T71, T72, T73, T74 = ("test_71_step_record_bound_to_phase_table_and_calls",), \
+    ("test_72_return_and_observer_records_point_at_stored_nulls",), ("test_73_record_defect_twice_is_tech_hold_not_gate_fail",), \
+    ("test_74_on_step_memory_error_is_resource_with_its_place",)
+T75, T76, T77, T78 = ("test_75_rerun_in_another_software_environment",), ("test_76_patterns_refuse_a_trailing_line_break",), \
+    ("test_77_row_integer_fields_are_native_ints",), ("test_78_run_refuses_a_repeated_arm_id_before_any_work",)
 
 MUTATIONS += [
     # Codex (T202) S9 mutant and agy P2-06 N01-N07, on the v2 text
@@ -351,6 +362,88 @@ MUTATIONS += [
     ("W27", DRV, '        errs.append("locked_core_list")', "        pass", T70, "--check accepts a changed locked-core list"),
     ("W28", RUN, '    if [ -n "$acc" ] && known_state "$acc"; then', '    if [ -n "$acc" ]; then', T70, "an unknown accounting state recorded"),
     ("W29", RUN, "{ ok = ($0 ~ /^[0-9]+$/ && length($0) <= 12) }", "{ ok = 1 }", T70, "a non-numeric sbatch answer kept as the job id"),
+]
+
+# ---------------------------------------------------------------------------
+# Round 6 (tool v2.1, 12-17 independent pre-attack): Y01-Y37 = one or more mutations per v2.1 guard (R3PA-P101 record
+# <-> receipt check · P201 on_step place and the bounded lost-row exemption · P202 rerun environment · P301 \Z · P303
+# row ints · P306 --arms).  The old 128 apply to the v2.1 text unchanged.
+# ---------------------------------------------------------------------------
+MUTATIONS += [
+    ("Y01", DRV, '                probs.append("STEP_FIELD")',
+     '                pass', T71, 'P101: a step record at a field that is not a read place'),
+    ("Y02", DRV, '                probs.append("STEP_PHASE")',
+     '                pass', T71, 'P101: a step record at a phase outside the table'),
+    ("Y03", DRV, '            if ps is None or st is None or not 1 <= ps <= hi - lo + 1 or st != lo + ps - 1:',
+     '            if ps is None or st is None or not 1 <= ps <= hi - lo + 1:', T71, 'P101: step = phase start + phase step - 1 not checked'),
+    ("Y04", DRV, '            if ps is None or st is None or not 1 <= ps <= hi - lo + 1 or st != lo + ps - 1:',
+     '            if ps is None or st is None or st != lo + ps - 1:', T71, 'P101: phase step inside the phase length not checked'),
+    ("Y05", DRV, '                probs.append("STEP_AFTER_LAST_CALL")',
+     '                pass', T71, 'P101: a step record after the last real call'),
+    ("Y06", DRV, '                probs.append("PINCH_IMPULSE_BUT_I_PINCH_FINITE")',
+     '                pass', T72, 'P101: a PINCH j_bn record with a finite observed I_pinch'),
+    ("Y07", DRV, '                probs.append("DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE")',
+     '                pass', T72, 'P101: a DWELL window j_bn record with a finite observed P_dwell'),
+    ("Y08", DRV, '            if (path == "j_bn" and phase == "DWELL" and clean and w_start is not None and ps >= w_start',
+     '            if (path == "j_bn" and phase == "DWELL" and clean and w_start is not None and ps > w_start', T72, "P101: the window's first step left out of the P_dwell contradiction"),
+    ("Y09", DRV, '            if (path == "j_bn" and phase == "DWELL" and clean and w_start is not None and ps >= w_start',
+     '            if (path == "j_bn" and phase == "DWELL" and w_start is not None and ps >= w_start', T72, 'P101: the P_dwell contradiction applied to an observer with a counted error'),
+    ("Y10", DRV, '                probs.append("CORE_RETURN_VALUE_NOT_NULL" if site == "core_return" else "R2_RETURN_VALUE_NOT_NULL")',
+     '                pass', T72 + T73, 'P101: a core / r2 return record at a stored non-null'),
+    ("Y11", DRV, '                probs.append("OBSERVER_VALUE_NOT_NULL")',
+     '                pass', T72, 'P101: an observer record at a stored non-null'),
+    ("Y12", DRV, '            probs.append("SITE_NOT_AN_ARM_SANITIZER")',
+     '            pass', T72, "P101: a sanitizer site outside the arm's two return points"),
+    ("Y13", DRV, '        tool.append(f"NONFINITE_RECORD_CONTRADICTS_RECEIPT:{code}")',
+     '        pass', T71 + T72 + T73, 'P101: the record <-> receipt check not wired into the classifier'),
+    ("Y14", DRV, '        if o is None:\n            out.add(p)',
+     '        if not isinstance(o, (dict, list, tuple)):\n            out.add(p)', T72, 'P101: every stored leaf counts as a sanitizer null'),
+    ("Y15", DRV, '                obs._extra_failed("on_step", obs.real_calls, "MemoryError")',
+     '                pass', T74, 'P201: an on_step MemoryError counted without its place'),
+    ("Y16", DRV, '                obs._extra_failed("on_step", obs.real_calls, type(exc).__name__)',
+     '                pass', T74, 'P201: an on_step internal error counted without its place'),
+    ("Y17", DRV, '        if step is None or step < 1 or which not in ("before", "after", "on_step") \\',
+     '        if step is None or step < 1 or which not in ("before", "after") \\', T74, 'P201: an on_step entry refused by the entry check'),
+    ("Y18", DRV, '            if not per_counts[name] - k_lost <= counts.get(name, 0) <= per_counts[name]:',
+     '            if counts.get(name, 0) != per_counts[name]:', T74, "P201: no missing row allowed in the lost row's phase"),
+    ("Y19", DRV, '            if k > lost_ph.get(name, 0):   # unset only when every positive step of the phase was lost (v2.1)',
+     '            if k > 0:', T74, "P201: the lost row's phase maximum position required"),
+    ("Y20", DRV, 'not tot - lost_rows <= len(rows) + dropped <= tot',
+     'len(rows) + dropped != tot', T74, 'P201: lost rows not allowed at the row cap'),
+    ("Y21", DRV, 'skip_total=bool(scope["any"] or lost or "positive_rows_totals" in set(derived or ())),',
+     'skip_total=bool(scope["any"] or "positive_rows_totals" in set(derived or ())),', T74, 'P201: the global total compared after a lost row'),
+    ("Y22", DRV, '    if software_key(a1.get("env_key")) != software_key(a2.get("env_key")):',
+     '    if False:', T75, 'P202: a same-pin rerun in another software key accepted'),
+    ("Y23", DRV, '        if a2.get("class") == CLASS_FAIL:\n            return _with(a2, next_action=None, rerun_env_note=',
+     '        if False:\n            return _with(a2, next_action=None, rerun_env_note=', T75, 'P202: a FAIL in the other environment turned into TECH'),
+    ("Y24", DRV, 'rerun_env_note="RERUN_ENV_DIFFERS_FAIL_STANDS", ',
+     '', T75, 'P202: the standing FAIL without its environment note'),
+    ("Y25", DRV, '        if software_key(env_key(env_record())) != software_key(_att_key(last)):',
+     '        if False:', T75, 'P202: the rerun guards do not compare the current software key'),
+    ("Y26", DRV, '        hint = f" hint={res[\'hint\']}" if res.get("hint") else ""',
+     '        hint = ""', T75, 'P202: --rerun-check without the --env-change-check hint'),
+    ("Y27", DRV, 'ATTEMPT_DIR_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\\Z")',
+     'ATTEMPT_DIR_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})$")', T76, 'P301: attempt folder pattern takes a final line break'),
+    ("Y28", DRV, '_HEX64_RE = re.compile(r"^[0-9a-f]{64}\\Z")',
+     '_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")', T76, 'P301: hex64 takes a final line break'),
+    ("Y29", DRV, '_JOB_ID_RE = re.compile(r"^[0-9]{1,12}\\Z")',
+     '_JOB_ID_RE = re.compile(r"^[0-9]{1,12}$")', T76, 'P301: job id takes a final line break'),
+    ("Y30", DRV, '_REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}\\Z")',
+     '_REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")', T76, 'P301: reason takes a final line break'),
+    ("Y31", DRV, '_SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\\w{1,80})\\Z")',
+     '_SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\\w{1,80})$")', T76, 'P301: record site takes a final line break'),
+    ("Y32", DRV, '            probs.append("ROW_INT_TYPE")   # v2.1 (R3PA-P303): not a bool, not an integral float',
+     '            pass', T77, 'P303: row integer fields not type-checked'),
+    ("Y33", DRV, 'if any(_counter(r.get(k)) is None for k in ("step", "phase_step", "n_mass_nodes")):',
+     'if any(_counter(r.get(k)) is None for k in ("step", "phase_step")):', T77, 'P303: the node count left out of the type check'),
+    ("Y34", DRV, '        if len(set(want)) != len(want):',
+     '        if False:', T78, 'P306: a repeated --arms id accepted'),
+    ("Y35", DRV, '            if not per_counts[name] - k_lost <= counts.get(name, 0) <= per_counts[name]:',
+     '            if not counts.get(name, 0) <= per_counts[name]:', T74, "P201: any number of missing rows accepted in a lost row's phase"),
+    ("Y36", DRV, '            if k > lost_ph.get(name, 0):   # unset only when every positive step of the phase was lost (v2.1)',
+     '            if not lost_ph.get(name, 0):', T74, "P201: a lost row's phase with a kept row may lack its maximum position"),
+    ("Y37", DRV, '            if not k_lost and not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):',
+     '            if not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):', T74, "P201: the lost row's phase sum compared"),
 ]
 
 

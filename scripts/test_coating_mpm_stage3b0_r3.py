@@ -2475,6 +2475,23 @@ class TestR3V2DerivedScope(unittest.TestCase):
             with self.subTest(pinch_load_field=label):
                 res = classify(drv, "R7", make_receipt(drv, "R7", core_mut=fn, extra_records=[nf_step("j_bn", "PINCH", 2, 2)]))
                 self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+        # v2.1 reinforcement (mutation round 6 · V04): the same three defects in a PINCH NaN receipt the core and the
+        # observer could write (core and observed I_pinch NaN, observed P_bar_W its own finite value), so the v2.1
+        # record <-> receipt check has nothing to say and only the load-cell check can give TECH_TOOL
+        p_obs = make_core(dict(drv.spec_by_tag()["R7"]), None)["P_bar_W"]
+        for label, fn in (("missing", lambda c: c.pop("P_bar_W")), ("string", lambda c: c.__setitem__("P_bar_W", "CORRUPT")),
+                          ("bool", lambda c: c.__setitem__("P_bar_W", True))):
+            with self.subTest(pinch_load_field_pinch_nan_receipt=label):
+                def core_nan(c, f=fn):
+                    c["I_pinch"] = float("nan")
+                    f(c)
+                rec = make_receipt(drv, "R7", core_mut=core_nan,
+                                   obs_mut=lambda o: o["loads_observed"].__setitem__("P_bar_W", p_obs),
+                                   extra_records=[nf_step("j_bn", "PINCH", 2, 2)])
+                res = classify(drv, "R7", rec)
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res)
+                self.assertTrue({"CORE_KEY_MISSING:P_bar_W", "LOAD_FIELD_TYPE:P_bar_W"} & set(res["tech_reasons_tool"]), res)
+                self.assertFalse([r for r in res["tech_reasons_tool"] if str(r).startswith("NONFINITE_RECORD_CONTRADICTS")], res)
         # agy P1-04c / P1-04d: a non-finite sub-path does not mask a different sub-path of the same top-level key
         def blade_inf(c):
             c["blade_projection_diag"]["PINCH"]["max_jbn"] = float("inf")
@@ -2785,6 +2802,16 @@ class TestR3V2Sequence(unittest.TestCase):
         with self.subTest("one arm alone in a new software environment after TECH_ARM"):
             r = _v2_suite(drv, {"R1": [_v2_nan_load(drv, "R1", 1), _v2_att(drv, "R1", 2, env=_V2_NEW_ENV)]})
             self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+        with self.subTest("one arm whose only run is in a new software environment (no rerun) = TECH_TOOL"):
+            # v2.1 reinforcement (mutation round 6 · V21): with no rerun the v2.1 per-arm rerun environment check has
+            # nothing to compare, so only the suite-level software key can give TECH_TOOL
+            vals = s202_values()
+            suite = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}
+            suite["R1"] = [_v2_att(drv, "R1", 1, vals=vals, env=_V2_NEW_ENV)]
+            r = _v21_suite(drv, suite)
+            self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
+            self.assertIn("SOFTWARE_KEY_DIFFERS_FROM_SUITE", r["per_arm"]["R1"].get("tech_reasons_tool") or [], r["per_arm"]["R1"])
+            self.assertEqual({t: c for t, c in r["cls"].items() if t != "R1"}, {t: drv.CLASS_OK for t in TAGS if t != "R1"})
         with self.subTest("approved nine-arm environment change: judged by the new runs (Q5 minimal)"):
             over = {t: [_v2_att(drv, t, 1), _v2_att(drv, t, 2, env=_V2_NEW_ENV, reason="synthetic_change")] for t in TAGS}
             over["R1"][0] = _v2_nan_load(drv, "R1", 1)

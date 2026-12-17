@@ -62,3 +62,20 @@ S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3.Te
 | 줄 상한 · kept + dropped = count − 2 · 기록 1 = TECH_TOOL | 통과 | 같음 |
 
 옛 하위 넷 (자리 기록 · 그 영수증 = TECH_RESOURCE · 호출 수 하나 많음 · 기록이 DWELL 걸음을 가리킴) 은 그대로 통과.
+
+## 5. 보강 2 — 변이 6 회차 첫 전체 실행이 드러낸 것 (test_53 하위 3 · test_59 하위 1 · 시험 파일만 바꾼 커밋 · 어느 도구에서도 적색 아님)
+
+첫 전체 실행 (변이 165 · 최종 도구 · 이 보강 전 시험 · `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round6_first_20261217.jsonl`) 에서 살아남은 둘 = **V04** · **V21** (v2 목록).  둘 다 시험의 합성 입력을 v2.1 대조가 먼저 잡아, 변이가 끈 v2 검사 하나를 시험이 가르지 못한 것이다 (도구 결함 아님 · v2 의 변이 4 회차 N07 · V06 · W19 와 같은 꼴).
+
+- V04 (PINCH 비유한이 하중 칸 '없음 · 문자열 · bool' 을 면제 — 하중 칸 두 검사 끔): test_53 의 그 하위는 관측 `I_pinch` 가 유한한 채 PINCH `j_bn` 기록을 둔다 → v2.1 `PINCH_IMPULSE_BUT_I_PINCH_FINITE` 가 TECH_TOOL 을 낸다.
+- V21 (외톨이 소프트웨어 환경 팔을 받음 — 묶음 단위 검사 끔): test_59 의 그 하위는 TECH_ARM 뒤 새 환경에서 다시 돈 팔이다 → v2.1 `RERUN_ENV_DIFFERS` 가 TECH_TOOL 을 낸다.
+
+보강 = 그 검사만 볼 수 있는 입력 하나씩 (옛 하위는 그대로 둠 · 기대값은 같은 TECH_TOOL).
+
+| 시험 | 새 하위 | 최종 도구 | v2 도구 | 변이 |
+|---|---|---|---|---|
+| test_53 | `pinch_load_field_pinch_nan_receipt` = 코어 · 관측기가 낼 수 있는 PINCH 비유한 영수증 (코어 · 관측 `I_pinch` NaN · 관측 `P_bar_W` 는 자기 유한값) + 코어 `P_bar_W` 없음 / `"CORRUPT"` / `True` → TECH_TOOL · 사유 `CORE_KEY_MISSING:P_bar_W` 또는 `LOAD_FIELD_TYPE:P_bar_W` · v2.1 모순 사유 없음 | 통과 | 통과 | V04 = 셋 모두 실패 (`TECH_ARM` ≠ `TECH_TOOL`) |
+| test_59 | "one arm whose only run is in a new software environment (no rerun)" = 다시 돌리기 없이 첫 판만 새 소프트웨어 환경인 외톨이 팔 → TECH_TOOL (`SOFTWARE_KEY_DIFFERS_FROM_SUITE`) · 나머지 여덟 OK · 묶음 `3B0_R3_TECH_HOLD` | 통과 | 통과 | V21 = 실패 (`('OK', '3B0_R3_PASS')`) |
+
+- v2 도구 확인 = 리포 밖 사본 (변이 하네스의 사본 꼴) 에 v2 의 드라이버 · 실행기 · 블록을 놓고 이 시험 파일로 `test_53` · `test_59` 를 돌림 (2 개 · OK · 2.4 s).
+- 보강 뒤 변이 6 회차 전체 = 165 / 165 잡힘 (`docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round6_20261217.jsonl` · README §13-5).
