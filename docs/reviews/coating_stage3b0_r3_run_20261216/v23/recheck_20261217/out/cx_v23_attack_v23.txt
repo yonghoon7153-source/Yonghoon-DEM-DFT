@@ -1,0 +1,43 @@
+VER v23
+A0 H control: honest in-observer cut (IN_STEP, steps_done = calls = 61645) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+A1 X timing PRE_STEP (no loop step ran; the v2.3 tests' own signal record) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+A2 X timing POST_LOOP (every call finished) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+A3 X IN_STEP steps_done = calls + 1 (signal before call 61646 was counted: call 61645 finished) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+A4 X IN_STEP steps_done = calls but phase PINCH / phase_step 9 (record place RELEASE 5) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+A5 H/X earlier-step defect (lone j_bn at 61643) + lone j_bn at the cut step 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+A6 X not a signal: SystemExit (kernel IN_STEP record) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+A6 X not a signal: GeneratorExit (kernel IN_STEP record) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+A6 X not a signal: ArithmeticError (kernel IN_STEP record) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+A6 X not a signal: worker MemoryError record (no place) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+A7 H KeyboardInterrupt (honest place) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+B1 X calls missing (an honest report always has it) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+B2 X calls = -1 (int, _counter -> None, not flagged) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+B2 X calls = 10000000000000 (int, _counter -> None, not flagged) + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+B3 X calls = True (wrong type) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": [], "other_tool": ["OBSERVER_INT_TYPE:real_projection_calls"], "next": "FIX_TOOL_NEW_PIN"}
+B3 X calls = 61645.0 (wrong type) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": [], "other_tool": ["OBSERVER_INT_TYPE:real_projection_calls"], "next": "FIX_TOOL_NEW_PIN"}
+B3 X calls = '61645' (wrong type) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": [], "other_tool": ["OBSERVER_INT_TYPE:real_projection_calls"], "next": "FIX_TOOL_NEW_PIN"}
+B4 X calls forged to 61643 = the defect step (calls_by_phase sums to 61645, RELEASE calls 5, exception steps_done 61645) + lone j_bn at 61643 only: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+B5 H/X calls = 105319 (planned; cut far after) + lone j_bn at 61645: {"class": "TECH_TOOL", "contra": ["STEP_CHAIN_NO_W_B", "STEP_CHAIN_NO_W_BLADE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+C1 X lone w_blade NaN at the cut step + finite observed sum (NaN needs a non-finite operand = an upstream record): {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+C2 H lone w_blade +inf at the cut step + finite observed sum (finite operands overflowed): {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+C3 H/X lone w_blade NaN at the cut step + null observed sum (v2.2 known-limit class RC2-03 (c)): {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+C4 X lone w_blade NaN at an earlier step 61643 + cut at 61645 + finite observed sum: {"class": "TECH_TOOL", "contra": ["W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+D0 H control: RELEASE max at the cut step (max_at_phase_step 5 = 61645) + its ULP ratio record: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+D1 X PINCH max_at_step = 61645 (a RELEASE step, outside PINCH 1..54962) + PINCH ULP ratio record: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+D2 X two phases (PINCH and DWELL) both with max_at_step = 61645 + both ULP ratio records: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+D3 X RELEASE max_at_step = 61645 but max_at_phase_step = 1 (start + 1 - 1 = 61641) + ULP ratio record: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+D4 X RELEASE max at 61645 with k_before_at_max = 1.0 (> 0) + its ULP ratio record (clean leaf anyway): {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+E1 X PINCH lone j_bn at the cut step 100 + finite I_pinch (pinch_ps appended before any record): {"class": "TECH_TOOL", "contra": ["PINCH_IMPULSE_BUT_I_PINCH_FINITE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+E2 X DWELL window lone j_bn at the cut step (phase step 3340) + finite P_dwell: {"class": "TECH_TOOL", "contra": ["DWELL_WINDOW_IMPULSE_BUT_P_DWELL_FINITE"], "other_tool": [], "next": "FIX_TOOL_NEW_PIN"}
+E3 H PINCH lone j_bn at the cut step 100 + null I_pinch: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+F1 X core_result_raw = 'garbage' (not a dict, not null) + honest signal + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+F2 X core_result_raw = [] + honest signal + lone j_bn at 61645: {"class": "TECH_RESOURCE", "contra": [], "other_tool": [], "next": "RERUN_ONCE"}
+G A1 PRE_STEP + lone j_bn -> attempt 2 clean (class OK): {"a1": "TECH_RESOURCE", "arm": "OK", "next": null, "tech": []}
+G B2 calls -1 + lone j_bn -> attempt 2 clean (class OK): {"a1": "TECH_RESOURCE", "arm": "OK", "next": null, "tech": []}
+G A3 steps_done = calls + 1 + lone j_bn -> attempt 2 clean (class OK): {"a1": "TECH_RESOURCE", "arm": "OK", "next": null, "tech": []}
+H0 R7 synthetic core per-disk categories: ["SEPARATED", "SEPARATED", "SEPARATED", "SEPARATED", "SEPARATED", "SEPARATED", "SEPARATED"]
+H1 H SEPARATED disk 2 separation_ke NaN: attempt 1 / twice: {"a1": "TECH_ARM", "contra": [], "arm": "FAIL", "det": true}
+H1 H SEPARATED disk 2 separation_com_v[0] NaN: attempt 1 / twice: {"a1": "TECH_ARM", "contra": [], "arm": "FAIL", "det": true}
+H1 H SEPARATED disk 2 separation_com_v[1] NaN: attempt 1 / twice: {"a1": "TECH_ARM", "contra": [], "arm": "FAIL", "det": true}
+H1 H SEPARATED disk 2 separation_ke +inf: attempt 1 / twice: {"a1": "TECH_ARM", "contra": [], "arm": "FAIL", "det": true}
+H2 H SEPARATED separation_ke NaN recorded at r2_return (unit): []

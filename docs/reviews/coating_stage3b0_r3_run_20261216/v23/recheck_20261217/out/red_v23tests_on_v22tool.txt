@@ -1,0 +1,430 @@
+test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource)
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... 
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S4: j_bn and W_b at the last call (signal before the w_blade record)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [lone K_before +inf at the last call (signal before the K_after record / W_b)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [KeyboardInterrupt (the same raise path as the signal)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+  test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... FAIL
+test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree)
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... 
+  test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S3 signal after the j_bn record]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... FAIL
+  test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S4 signal after the W_b record]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... FAIL
+  test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... FAIL
+  test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... FAIL
+test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once)
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside ... 
+  test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once) [lone j_bn at the last call]
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside ... FAIL
+  test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once) [the whole chain at the last call, observed sum finite]
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside ... FAIL
+test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction)
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... 
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [core record at an ATTACHED disk's separation_ke (None by construction)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [core record at an ATTACHED disk's separation_time]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [r2 record at an ATTACHED disk's separation_ke]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [r2 record at an ATTACHED disk's separation_time]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [a SEPARATED disk's separation_time NaN with its own record (a sum of fixed dt)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+  test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [exception receipt (no core result) + a core record at separation_time = TECH-tool]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... FAIL
+test_93_per_disk_record_defects_twice_are_tech_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_93_per_disk_record_defects_twice_are_tech_hold)
+RC2-02 suite form (recheck cx_v22_chain C2): R7 (core record at an ATTACHED disk's separation_ke) and R3 (r2 ... FAIL
+test_94_observer_leaf_rule_gaps (scripts.test_coating_mpm_stage3b0_r3.TestR3V23LeafGaps.test_94_observer_leaf_rule_gaps)
+R3R2-P301 (recheck RC2-04, P3: three mutants the v2.2 tests let live): (M14) the L-B ratio is a leaf the ... ok
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S3: lone RELEASE j_bn at the last call (signal right after the j_bn record)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B', 'NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:j_bn'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S4: j_bn and W_b at the last call (signal before the w_blade record)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:j_bn'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [RC2-01 S5: the whole chain at the last call, observed sum finite (signal before max(w, 0) was added)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:j_bn'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [lone K_before +inf at the last call (signal before the K_after record / W_b)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:K_before'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [lone w_blade +inf at the last call, observed sum finite (finite operands overflowed; signal at max(w, 0))]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:w_blade'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [a report without real_projection_calls: the cut step = the last step with a record (an earlier full chain stays read)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B', 'NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:K_after'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [KeyboardInterrupt (the same raise path as the signal)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B', 'NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:KeyboardInterrupt:PRE_STEP', 'NONFINITE:step:j_bn'])
+
+======================================================================
+FAIL: test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource) [ULP ratio next to K_before = 0 of the maximum the cut call was writing (PINCH, max_at_step = 54962)]
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4814, in test_89_signal_cut_last_call_is_tech_resource
+    self.assertEqual(res["class"], drv.CLASS_TECH_RESOURCE, (res["class"], res["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_TOOL' != 'TECH_RESOURCE'
+- TECH_TOOL
++ TECH_RESOURCE
+ : ('TECH_TOOL', ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:observer:per_phase.PINCH.ulp_ratio_at_max'])
+
+======================================================================
+FAIL: test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S3 signal after the j_bn record]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4902, in test_90_signal_cut_real_observer_records_agree
+    self.assertEqual(drv.record_receipt_problems(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"observer": stored, "core_result_raw": None, "exception": ex}, recs, _V23_PHASES), [])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['STEP_CHAIN_NO_W_B', 'STEP_CHAIN_NO_W_BLADE'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'STEP_CHAIN_NO_W_B'
+
+- ['STEP_CHAIN_NO_W_B', 'STEP_CHAIN_NO_W_BLADE']
++ []
+
+======================================================================
+FAIL: test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S4 signal after the W_b record]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4902, in test_90_signal_cut_real_observer_records_agree
+    self.assertEqual(drv.record_receipt_problems(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"observer": stored, "core_result_raw": None, "exception": ex}, recs, _V23_PHASES), [])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['STEP_CHAIN_NO_W_BLADE'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'STEP_CHAIN_NO_W_BLADE'
+
+- ['STEP_CHAIN_NO_W_BLADE']
++ []
+
+======================================================================
+FAIL: test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [S5 signal after the w_blade record (before max(w, 0) joins the sum)]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4902, in test_90_signal_cut_real_observer_records_agree
+    self.assertEqual(drv.record_receipt_problems(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"observer": stored, "core_result_raw": None, "exception": ex}, recs, _V23_PHASES), [])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE'
+
+- ['W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE']
++ []
+
+======================================================================
+FAIL: test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree) [signal inside call 2's maximum update (float(W_b) after K_before_at_max = 0.0)]
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4902, in test_90_signal_cut_real_observer_records_agree
+    self.assertEqual(drv.record_receipt_problems(
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"observer": stored, "core_result_raw": None, "exception": ex}, recs, _V23_PHASES), [])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['OBSERVER_RECORD_AT_NON_VALUE_LEAF'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'OBSERVER_RECORD_AT_NON_VALUE_LEAF'
+
+- ['OBSERVER_RECORD_AT_NON_VALUE_LEAF']
++ []
+
+======================================================================
+FAIL: test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once) [lone j_bn at the last call]
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4930, in test_91_signal_cut_suite_reruns_that_arm_once
+    self.assertEqual((pa.get("class"), pa.get("next_action")), (drv.CLASS_TECH_RESOURCE, "RERUN_ONCE"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (pa.get("tech_reasons") or [])[:4])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_RESOURCE', 'RERUN_ONCE')
+
+First differing element 0:
+'TECH_TOOL'
+'TECH_RESOURCE'
+
+- ('TECH_TOOL', 'FIX_TOOL_NEW_PIN')
++ ('TECH_RESOURCE', 'RERUN_ONCE') : ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B', 'NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:j_bn']
+
+======================================================================
+FAIL: test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once) [the whole chain at the last call, observed sum finite]
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4930, in test_91_signal_cut_suite_reruns_that_arm_once
+    self.assertEqual((pa.get("class"), pa.get("next_action")), (drv.CLASS_TECH_RESOURCE, "RERUN_ONCE"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (pa.get("tech_reasons") or [])[:4])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_RESOURCE', 'RERUN_ONCE')
+
+First differing element 0:
+'TECH_TOOL'
+'TECH_RESOURCE'
+
+- ('TECH_TOOL', 'FIX_TOOL_NEW_PIN')
++ ('TECH_RESOURCE', 'RERUN_ONCE') : ['NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE', 'EXCEPTION:TerminationSignal:PRE_STEP', 'NONFINITE:step:j_bn']
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [core record at an ATTACHED disk's separation_ke (None by construction)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4992, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ('TECH_ARM', ['NONFINITE:core_return:per_disk_separation[0].separation_ke'])
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [core record at an ATTACHED disk's separation_time]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4992, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ('TECH_ARM', ['NONFINITE:core_return:per_disk_separation[0].separation_time'])
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [r2 record at an ATTACHED disk's separation_ke]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4992, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ('TECH_ARM', ['NONFINITE:r2_return:per_disk_separation[0].separation_ke'])
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [r2 record at an ATTACHED disk's separation_time]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4992, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ('TECH_ARM', ['NONFINITE:r2_return:per_disk_separation[0].separation_time'])
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [a SEPARATED disk's separation_time NaN with its own record (a sum of fixed dt)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 4992, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, (r1["class"], r1["tech_reasons"][:4]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ('TECH_ARM', ['NONFINITE:core_return:per_disk_separation[2].separation_time'])
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit: a DOMAIN_EXIT disk's separation_ke / separation_time record]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 5002, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(drv.record_receipt_problems(rec, [nf(f"per_disk_separation[{d}].separation_ke")], phases7),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [unsep])
+                     ^^^^^^^^
+AssertionError: Lists differ: [] != ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF'
+
+- []
++ ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit: a UNOBSERVED disk's separation_ke / separation_time record]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 5002, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(drv.record_receipt_problems(rec, [nf(f"per_disk_separation[{d}].separation_ke")], phases7),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [unsep])
+                     ^^^^^^^^
+AssertionError: Lists differ: [] != ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF'
+
+- []
++ ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [unit (round-8 guard input): a record at a component of an ATTACHED disk's separation_com_v (a stored list, not the kernel's None)]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 5012, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(drv.record_receipt_problems(rec, [nf("per_disk_separation[0].separation_com_v[1]")], phases7),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [unsep])
+                     ^^^^^^^^
+AssertionError: Lists differ: [] != ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF'
+
+- []
++ ['RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF']
+
+======================================================================
+FAIL: test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction) [exception receipt (no core result) + a core record at separation_time = TECH-tool]
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 5024, in test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction
+    self.assertEqual(res["class"], d2.CLASS_TECH_TOOL, res["tech_reasons"][:4])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+- TECH_ARM
++ TECH_TOOL
+ : ['NONFINITE:core_return:L_c_theta_total', 'EXCEPTION:TypeError:POST_LOOP']
+
+======================================================================
+FAIL: test_93_per_disk_record_defects_twice_are_tech_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_93_per_disk_record_defects_twice_are_tech_hold)
+RC2-02 suite form (recheck cx_v22_chain C2): R7 (core record at an ATTACHED disk's separation_ke) and R3 (r2
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/coat_v23_recheck_out/mut/RED/scripts/test_coating_mpm_stage3b0_r3.py", line 5056, in test_93_per_disk_record_defects_twice_are_tech_hold
+    self.assertEqual(r["verdict"], drv.VERDICT_TECH, (r["verdict"], r["summary"].get("reasons")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '3B0_R3_HOLD' != '3B0_R3_TECH_HOLD'
+- 3B0_R3_HOLD
++ 3B0_R3_TECH_HOLD
+?        +++++
+ : ('3B0_R3_HOLD', ['GATE_FAIL_L'])
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.548s
+
+FAILED (failures=24)

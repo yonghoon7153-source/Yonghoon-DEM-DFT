@@ -1,0 +1,2 @@
+M57 rc=1 Ran 95 tests in 50.484s | FAILED (failures=12, skipped=1) failed_functions=['test_41_block_sync_md5_and_pins', 'test_43_runner_marker_generic_env_and_start_guards', 'test_44_status_self_241_and_no_gate_values', 'test_45_probe_tiny_real_and_once_per_folder', 'test_46_bundle_full_partial_reproducible', 'test_47_rerun_single_arm_guarded_by_evaluator', 'test_59_attempt_pin_env_sequence_suite_level', 'test_60_start_binds_probe_to_current_launch', 'test_67_deploy_return_repo_roundtrip', 'test_69_environment_change_runner_and_plan'] 50.8s
+mut dir after: []

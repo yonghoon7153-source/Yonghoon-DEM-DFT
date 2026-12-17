@@ -1,0 +1,3 @@
+P signal right after pinch_dts.append (call 3): {"signal_caught": true, "len_dts_ps_calls": [3, 2, 3], "report": "RAISES ValueError: operands could not be broadcast together with shapes (2,) (3,) ", "worker_receipt_class": "TECH_TOOL", "tool": ["EXCEPTION:ValueError:PRE_STEP", "OBSERVER_MISSING"], "next": "FIX_TOOL_NEW_PIN", "exc_first_repo": "scripts/coating_mpm_cluster_stage2c.py", "python_cause": null}
+P control: signal right after pinch_ps.append (call 3): {"signal_caught": true, "len_dts_ps_calls": [3, 3, 3], "report": "OK", "receipt_class": "TECH_RESOURCE", "tool": [], "next": "RERUN_ONCE"}
+VER v22

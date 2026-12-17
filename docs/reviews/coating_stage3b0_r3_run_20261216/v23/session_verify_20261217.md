@@ -24,7 +24,7 @@
 | `--plan` · `--check` | 본 가지 트리에서 | rc 0 · 3,067 B `de21184e…` · 3,437 B `54ef8bb3…` · stderr 0 B = v2.2 와 바이트 같음 |
 | 생성기 `scripts/make_coating_stage3b0_r3_block.py --check` | 본 가지 트리에서 | `CHECK_OK r3_block.txt md5=e44ec1fe… pins=20` · rc 0 |
 | 동결 · 의존 16 + 등록 초안 | `2c36dde3c` · HEAD · 작업 파일의 git blob | **17 / 17 같음** · 그 사이 diff 0 |
-| 반례 하네스 13 개 × 두 판 (v2.2 = `2c36dde3c` · v2.3 = `bd8826883` 를 `git archive` 로 새로 푼 사본 · 스크립트 = `v22/recheck_20261217/scripts/` 와 바이트 같음) | `RC_VER=v22\|v23` | 26 / 26 rc 0 · stderr 0 B · v2.3 출력 13 = 조수 `v23/recheck_rerun/out/` 과 바이트 같음 · v2.2 출력 13 = 조수 사본 출력과 같음 |
+| 반례 하네스 13 개 × 두 판 (v2.2 = `2c36dde3c` · v2.3 = `bd8826883` (임시 가지 · paths.txt 12 경로 blob = 본 가지 `117be3532` 와 같음 · 12-17 재확인 RC3-04 대응) 를 `git archive` 로 새로 푼 사본 · 스크립트 = `v22/recheck_20261217/scripts/` 와 바이트 같음) | `RC_VER=v22\|v23` | 26 / 26 rc 0 · stderr 0 B · v2.3 출력 13 = 조수 `v23/recheck_rerun/out/` 과 바이트 같음 · v2.2 출력 13 = 조수 사본 출력과 같음 |
 | v2.2 ↔ v2.3 바뀐 출력 줄 | `diff` | `cx_v22_chain` 4 · `cx_v22_smoke` 7 · `cx_v22_rc01_suite` 3 · `cx_v22_env2` 1 (VER 줄) · 나머지 9 개 0 = 조수 표와 같음 |
 | P201 이 v2.1 판정으로 돌아왔나 | v2.3 출력 ↔ 앞선 세션 재현의 v2.1 출력 (`cx_v22_smoke` · `cx_v22_rc01_suite`) | VER 줄 빼고 바이트 같음 (R7 = TECH_RESOURCE · `RERUN_ONCE`) |
 | P202 | `cx_v22_chain` C1 · C2 | ATTACHED 원판 0 의 `separation_ke` → TECH_TOOL `RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF` · `separation_time` → `RETURN_RECORD_AT_FINITE_ONLY_LEAF` · C2 묶음 `3B0_R3_HOLD` rc 0 → `3B0_R3_TECH_HOLD` (`--verify-out` rc 2) |
