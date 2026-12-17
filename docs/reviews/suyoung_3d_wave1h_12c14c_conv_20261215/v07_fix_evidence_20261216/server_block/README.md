@@ -11,3 +11,17 @@ b7593795366c83853292fea4e97a593f47fc34e9b086f9481e4e0619a4e6aa83  w1h_v07_block_
 64c6d1aeb6c9c3c945fa4efae2d0cf25b5657cf4f487afec3febcd395a99c9b6  w1h_v07_block_4_eval_after_go.txt
 709dcaf149224333e0aaad7f78fdbb3bf6b8a61de987306e19dab6fef277707a  w1h_v07_block_5_collect.txt
 ```
+
+## fix1 (12-17) — 블록 2 의 거짓 STOP 고침 (`SELF-247`)
+
+- **무엇**: 1저자 12-17 블록 2 = `W1H_V07_CHECK_FAIL 1` — 5 절이 보류 잡 셋 (412127 · 412128 · 412129) 을 "not found in sacct (expected HELD)" 로 멈춤 · 같은 화면 6 절의 squeue 에는 셋 다 PENDING JobHeldUser cpu (기대 그대로) · 412124 = COMPLETED 0:0 (허용된 변화) · 블록 2 는 읽기만 (취소 · 제출 없음).  블록 3 도 같은 검사를 맨 앞에서 부르므로 고치기 전에는 멈춘다.
+- **원인** [추정]: Slurm 은 실행 자격 (eligible) 을 얻은 적 없는 보류 잡을 시간 창 조회 (`sacct -S …`) 에서 뺀다 — 블록의 `w1h_expect_check` 는 일곱 잡을 그 조회로만 찾았다.  이 컨테이너의 가짜 Slurm 건식 시험이 "시간 창 조회가 보류 잡을 돌려준다" 고 흉내 내서 못 잡았다.
+- **고침** (`w1h_env_v07.sh` 의 `w1h_expect_check` 하나 · 다른 일곱 파일 바이트 같음): ① 일곱을 번호로도 읽는다 (`sacct -j`) ② 기대가 HELD 인데 회계에 줄이 없으면 squeue 줄 (번호 · 이름 · 상태 · 종료 코드 `-`) 로 판정 (보류 사유는 원래도 squeue 에서 읽었다 · COMPLETED · RUNNING 기대에는 대체하지 않음) ③ "12-15 뒤 다른 Wave 1H 잡" 검사에 squeue 의 Wave 1H 이름 잡을 더함 (보류 · 의존 대기 잡도 시간 창 조회에서 빠지는 같은 부류 — 옛 검사는 큐에만 있는 보류 `w1h2_*` 잡이 있어도 통과했다).  판정 규칙 (COMPLETED 0:0 · 412124 RUNNING 또는 COMPLETED 0:0 · HELD = PENDING JobHeldUser 또는 CANCELLED) 은 그대로.
+- **파일**: `w1h_v07_block_1_prepare_fix1.txt` (블록 1 전체 · 옛 블록 1 은 위 목록 그대로 둠) · `w1h_env_v07.sh` md5 `efca323b…` → `363ab905…` (블록 끝 md5 줄을 같이 고침 · 블록 README 9 절의 md5 는 옛 블록 1 의 것) · 빈 홈에서 블록 전체를 돌려 `W1H_V07_FILES_OK` (8/8).
+- **시험**: `fix1_tests/test_fix1.sh` (가짜 sacct · squeue · 검사 함수만 · 두 블록에서 env 를 꺼내 돌림) = 17/17 — 옛 함수가 서버 화면의 STOP 세 줄을 그대로 재현 · 고친 함수 = 통과 (번호 조회 · 큐 대체 둘 다) · 음성 = 보류 잡 사라짐 · 보류 아닌 대기 · 큐에만 있는 다른 Wave 1H 잡 · 회계의 다른 잡 · COMPLETED 잡 없음 · GPU 팔 실패 · `sacct -j` 실패 · 이름 다름 둘 = 모두 STOP · 고침 일부를 빼거나 바꾼 변이 6/6 을 잡음.  실제 서버 = [미확인] (1저자 블록 2 재실행으로 확인).
+- **붙이는 순서 (다시)**: 고친 블록 1 (다시 붙여도 된다 · 여덟 파일을 다시 쓰고 바뀌지 않은 생산자 넷만 다시 복사 · 손으로 넣은 새 도구 (서버 실행 폴더의 v0.7 사본) 는 건드리지 않음) → 블록 2 (`W1H_V07_CHECK_OK` 이어야) → 블록 3 · 블록 4 = Codex GO 와 1저자 GO 뒤 그대로.  Codex 에는 원 프롬프트 끝에 `W1H-V07-RECHECK-1216_addendum_fix1.md` 의 덧붙임을 붙여 보낸다.
+
+```
+5e5f5fd1bc9b7642884342a00c2b49460a25ab392d75cba6b707ddc3a9e73ae3  w1h_v07_block_1_prepare_fix1.txt
+f176535ce49e84e3e87aaa3e814c8089fde0234669a29edc2de915fc0ecb861e  fix1_tests/test_fix1.sh
+```
