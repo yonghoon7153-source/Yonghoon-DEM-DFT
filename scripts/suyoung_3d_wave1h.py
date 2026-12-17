@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suyoung 3D Wave 1H tooling (v0.7): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
+"""Suyoung 3D Wave 1H tooling (v0.8): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
 
 Registration draft: docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
 
@@ -137,6 +137,30 @@ Added (all TECH_ERROR or output form only):
   - FIX-5 a standard stream closed before the start (sys.stdout / sys.stderr None) takes no text: help, usage and
     error texts go to their own stream only, and when it is closed the result is the fixed-code record (step CLI, rc 2)
     on the other stream, alone; argparse's usage line no longer goes to stdout when stderr is closed (agy W1HV06-P2-02)
+
+v0.8 (narrow recheck W1H-V07-RECHECK-1216: Codex HOLD on the direct Python API only - registration section 8-A A-11):
+the CLI path, thresholds, the tau2_geom16 definition, the verdict table, the priority and the registered plan (plan
+sha256 unchanged: the plan still names v0.7, WAVE1H_PLAN_TOOL_VERSION) are unchanged.  v0.8 is not the tool of the
+pending evaluation (that stays the A-10 v0.7 CLI run).  Changed (the two Python API entries only):
+  - FIX-1 evaluate_w1h_refine_12c_14c and check_reuse_binding_w1h read every record through one plain copy made by
+    type() alone at their entry (_normalized_record_w1h): exact dict / list / tuple are looked into, a str subclass
+    becomes its plain text (no method of its own called), everything else stays as given for the v0.7 walk.  Every
+    later check and reader - the isinstance() sites, the integer checks before the frozen checks, the completion class
+    of the returned record - reads that copy.  v0.7 read a str subclass as text in the walk (type()) but as a dict or
+    an int where the checks after it asked isinstance(), which the subclass answers through its own __class__: a record
+    given as such a text carried a negative KE to GO / GO, a 12c recompute whose C1R record was such a text was bound
+    OK, int() of a text '0.9' counted as 0 (Codex H7-P101).  A JSON record (the CLI) holds no str subclass and comes
+    back as the same object.
+  - FIX-2 the top level is read by type() first (no __class__ lookup: a value that is no dict is invalid_receipt_type /
+    sealed_t16_invalid / recomputed_t16_missing_or_invalid); the report-only unload classifier is given a plain dict or
+    None only, and a frozen check that raises there anyway makes that arm's pair TECH_ERROR (unhandled_eval_exception,
+    as the CLI) with a record returned (Codex H7-P201: voxel_unload given as a text whose __class__ says dict raised
+    AttributeError outside every net)
+  - DOC-1 the walk's cost (proportional to the record with its shared parts unfolded plus the total length of the path
+    texts it writes - not to the number of distinct objects; Codex H7-P302) and the console support range (buffered
+    output and blocking pipes, files and terminals: a write failure is the fixed-code record, rc 2; with python -u on a
+    full non-blocking pipe whose reader is still open, help and --check-w1h can end rc 0 with no bytes written and a
+    usage error rc 2 with no record - a caller also checks that a complete JSON record arrived; Codex H7-P301)
 """
 from __future__ import annotations
 
@@ -174,8 +198,11 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 
 WAVE1H_LABEL = "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014"
-WAVE1H_TOOL_VERSION = "v0.7"
+WAVE1H_TOOL_VERSION = "v0.8"
 WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_7"
+#: v0.8 changes the two Python API entries only (registration section 8-A A-11): the registered plan stays the v0.7
+#: plan, so the plan names its own tool version and --check-w1h prints the v0.7 plan sha256.
+WAVE1H_PLAN_TOOL_VERSION = "v0.7"
 WAVE1H_PREREG_PATH = "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
 WAVE1G_TOOL_SHA256_PIN = "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a"
 WAVE1H_PRODUCER_SHA256: dict[str, str] = dict(w1g.WAVE1G_PRODUCER_SHA256)
@@ -942,8 +969,11 @@ def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
     digits are read only from a plain dict (_plain_dict_w1h)."""
     errs: list[str] = []
     open_ids: set[int] = set()              # containers on the path from the top to the value being walked
-    # a path is a chain of (parent, key text) nodes, written out only for a listed value (_path_text_w1h): the walk
-    # stays linear in the record's size however deep it is nested
+    # a path is a chain of (parent, key text) nodes, written out only for a listed value (_path_text_w1h): depth costs
+    # nothing of its own.  v0.8 DOC-1 (Codex H7-P302; v0.7 said "linear in the record's size"): only the containers on
+    # the current path are remembered (to stop a loop), so a container reached by n paths is walked n times - the cost
+    # is proportional to the record with its shared parts unfolded plus the total length of the path texts written for
+    # listed values, not to the number of distinct objects (a JSON record shares nothing)
     stack: list[tuple[Any, Any, bool]] = [(None, obj, False)]
     while stack:
         node, x, leaving = stack.pop()
@@ -985,8 +1015,94 @@ def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
 def record_types_ok_w1h(obj: Any) -> bool:
     """v0.7 FIX-2: obj and everything inside it are of the named types (the walk lists no raw_number_type); a value
     that passes is read by the frozen checks without running code of its own (text subclasses aside: their methods are
-    their own - registration section 8-A A-10)."""
+    their own - registration section 8-A A-10; v0.8: at the two API entries a text subclass is first copied to its
+    plain text, _normalized_record_w1h - A-11)."""
     return not any(e.startswith("raw_number_type:") for e in raw_number_errors_w1h(obj, kind="types"))
+
+
+#: v0.8 FIX-1: a container met again inside itself, in the entry copy (the walk refuses it: raw_number_type).
+_LOOP_MARK_W1H = object()
+
+
+def _normalized_record_w1h(obj: Any) -> Any:
+    """v0.8 FIX-1 (Codex H7-P101; ledger W1HKC-P101): the one copy of an API record that every later check and reader
+    uses, made by type() alone at the two API entries (evaluate_w1h_refine_12c_14c, check_reuse_binding_w1h).  v0.7
+    read a str subclass as text by type() in the walk, while the checks and readers after the walk asked isinstance(),
+    which a str subclass answers through its own __class__ (a class attribute __class__ = dict or int).
+      - a dict / list / tuple of exactly that type is looked into; a dict only when every key is exactly a str (a dict
+        with another key is kept as given - rebuilding it would hash its keys; the walk refuses it as before)
+      - a str subclass becomes its plain text: str.__str__ copies the characters (no method of the subclass is called)
+      - every other value is kept as given (the walk reads its kind by type(), as in v0.7)
+      - a container is rebuilt only when something below it changed; everything else keeps its identity (a JSON
+        record - the CLI's - holds no str subclass and comes back as the same object)
+      - a container shared without a loop is copied once (its copies stay shared); a container met again inside itself
+        becomes _LOOP_MARK_W1H, which the walk refuses (raw_number_type) at the place v0.7 listed the loop
+    No method of the record's values runs (type(), id(), the exact types' own iteration and str.__str__ only); iterative
+    (no recursion limit).  A part without a loop is copied once however often it is shared; a part with a loop inside
+    is copied once per path that reaches it, as the walk walks it (DOC-1).  The given record is not changed."""
+    memo: dict[int, Any] = {}               # finished containers without a loop below: their copy (sharing kept)
+    open_ids: set[int] = set()              # containers on the path from the top to the value being copied
+    # one frame per open container: [container, its type, keys (dict) or None, children, next child, copies, loop below]
+    frames: list[list[Any]] = []
+
+    def enter(x: Any) -> tuple[Any, bool] | None:
+        """(copy, loop below) for a value that needs no frame; None once a frame for a container is pushed."""
+        t = type(x)
+        if t is dict or t is list or t is tuple:
+            xid = id(x)
+            if xid in open_ids:
+                return _LOOP_MARK_W1H, True
+            if xid in memo:
+                return memo[xid], False
+            if t is dict:
+                items = list(x.items())
+                if not all(type(k) is str for k, _v in items):
+                    return x, False
+                keys: list[str] | None = [k for k, _v in items]
+                kids = [v for _k, v in items]
+            else:
+                keys, kids = None, list(x)
+            open_ids.add(xid)
+            frames.append([x, t, keys, kids, 0, [], False])
+            return None
+        if t is not str and issubclass(t, str):
+            return str.__str__(x), False
+        return x, False
+
+    top = enter(obj)
+    if top is not None:
+        return top[0]
+    result: Any = None
+    while frames:
+        fr = frames[-1]
+        x, t, keys, kids, i, new, loop = fr
+        if i < len(kids):
+            fr[4] = i + 1
+            got = enter(kids[i])
+            if got is not None:
+                new.append(got[0])
+                if got[1]:
+                    fr[6] = True
+            continue
+        frames.pop()
+        open_ids.discard(id(x))
+        if all(a is b for a, b in zip(new, kids)):
+            val = x
+        elif t is dict:
+            val = dict(zip(keys, new))
+        elif t is list:
+            val = new
+        else:
+            val = tuple(new)
+        if not loop:
+            memo[id(x)] = val
+        if frames:
+            frames[-1][5].append(val)
+            if loop:
+                frames[-1][6] = True
+        else:
+            result = val
+    return result
 
 
 def row_storage_consistent_w1h(row: Any) -> bool | None:
@@ -1045,7 +1161,7 @@ def build_wave1h_plan() -> dict[str, Any]:
         "tau2_offsets_dx": [list(o) for o in w1g.TAU2_16_OFFSETS],
         "auto_extend_16c": False,
         "auto_rerun_on_recontact": False,
-        "tool_version": WAVE1H_TOOL_VERSION,
+        "tool_version": WAVE1H_PLAN_TOOL_VERSION,
         "registered_grid_xy": {str(k): list(v) for k, v in WAVE1H_REGISTERED_GRID_XY.items()},
         "registered_constants": dict(WAVE1H_REGISTERED_CONSTANTS),
         "pair_common_keys": list(WAVE1H_PAIR_COMMON_KEYS),
@@ -1718,14 +1834,18 @@ def check_reuse_binding_w1h(
     C1R rel_tau2_raw read 0.0 through float() in the class check); a failing record is compared no further.  A
     recompute that carries a w1h_window record (RUN_TAU2_16 writes one) must name the registered rule (agy
     W1HV04-P3-02); a recompute without it reads as before (the sealed Stage 1 t16 has none; its window ends and 16
-    offsets are compared field by field)."""
+    offsets are compared field by field).
+    v0.8 FIX-1 / FIX-2 (Codex H7-P101 / H7-P201): both t16 are read through their plain entry copy
+    (_normalized_record_w1h) - a str subclass whose own __class__ says dict (a recompute, or its C1R record, given as
+    such a text) is its plain text here, as in a JSON file; the top level is read by type() (no __class__ lookup)."""
+    sealed_t16, recomputed_t16 = _normalized_record_w1h(sealed_t16), _normalized_record_w1h(recomputed_t16)
     reasons: list[str] = []
     pin = WAVE1H_REUSE_12C.get(arm_name)
     if pin is None:
         reasons.append("not_a_reuse_arm")
-    if not isinstance(sealed_t16, dict):
+    if not issubclass(type(sealed_t16), dict):
         reasons.append("sealed_t16_invalid")
-    if not isinstance(recomputed_t16, dict):
+    if not issubclass(type(recomputed_t16), dict):
         reasons.append("recomputed_t16_missing_or_invalid")
     if run_id is not None and not _valid_run_id(run_id):
         reasons.append("run_id_invalid")
@@ -2594,7 +2714,8 @@ def _eval_pair_w1h(
     mech: list[str] = []
     trans: list[str] = []
     t12, t14 = f"{seed_tag}_12c", f"{seed_tag}_14c"
-    if not (isinstance(a12, dict) and isinstance(a14, dict)):
+    # v0.8 FIX-2 (Codex H7-P201): the top level by type() - isinstance() would look the value's own __class__ up
+    if not (issubclass(type(a12), dict) and issubclass(type(a14), dict)):
         return {"seed_tag": seed_tag, "mechanical_verdict": "TECH_ERROR", "transport_verdict": "TECH_ERROR",
                 "tech_reasons": [f"{seed_tag}:invalid_receipt_type"], "mech_reasons": [], "transport_reasons": [],
                 "d_phi_deformed_j_load": None, "d_f_am_top_hold_end": None, "rel_tau2_geom16": None,
@@ -2761,18 +2882,30 @@ def _completion_class_w1h(tag: str, arm: Any) -> str:
     return word if type(word) is str and word in _COMPLETION_WORDS else w1g.COMPLETION_TECH
 
 
+#: v0.8 FIX-2: the frozen unload classifier's word for a record that is neither converged nor not (its word for {}).
+_UNLOAD_FV_UNKNOWN_W1H = "UNLOAD_FV_UNKNOWN_REPORT_ONLY"
+
+
 def _unload_fv_status_w1h(arm: Any) -> str:
     """v0.7 FIX-2: the report-only unload status (frozen w1g.classify_unload_fv_status, identity checks on
     voxel_unload.fv_converged / se_percolating) is given voxel_unload only when the frozen function can read it without
-    running code of the record's own: a plain dict, or a value of the named types that is no dict.  A refused value
-    reads UNLOAD_FV_UNKNOWN_REPORT_ONLY (the frozen word for 'neither converged nor not'); an arm that is no plain dict
-    reads as a missing record, as before."""
+    running code of the record's own.  A refused value reads UNLOAD_FV_UNKNOWN_REPORT_ONLY (the frozen word for
+    'neither converged nor not'); an arm that is no plain dict reads as a missing record, as before.
+    v0.8 FIX-2 (Codex H7-P201; ledger W1HKC-P201): the frozen classifier is given a plain dict or None only - v0.7 also
+    gave it a value of the named types that is no dict, and a text subclass whose own __class__ says dict
+    (voxel_unload = TextMap('u')) made it call .get of a text: AttributeError outside every net, no record returned.
+    The words are those of v0.7 for every value v0.7 returned a word for: a plain dict -> its word; a dict that is not
+    plain or a refused value -> the word for {} (UNKNOWN); any other value (text, a number, a list, missing) and an arm
+    that is no plain dict -> the word for None (MISSING - the classifier's word for every value that is no dict).  The
+    evaluator still nets an exception from the frozen classifier (that arm's pair TECH_ERROR)."""
     if not _plain_dict_w1h(arm):
         return w1g.classify_unload_fv_status(None)
     vu = arm.get("voxel_unload")
-    if _plain_dict_w1h(vu) or (type(vu) is not dict and _value_kind_w1h(vu) != "refused"):
+    if _plain_dict_w1h(vu):
         return w1g.classify_unload_fv_status(vu)
-    return w1g.classify_unload_fv_status({})
+    if type(vu) is dict or _value_kind_w1h(vu) == "refused":
+        return w1g.classify_unload_fv_status({})
+    return w1g.classify_unload_fv_status(None)
 
 
 def _pair_failure_record_w1h(seed_tag: str, n12: str, n14: str, exc_name: str, binding: Any) -> dict[str, Any]:
@@ -2919,7 +3052,14 @@ def evaluate_w1h_refine_12c_14c(
     fail inside a frozen check - a text subclass's __eq__) is TECH_ERROR with the exception type name only
     (unhandled_eval_exception, as the CLI).  The other arguments (reuse_binding, reuse_inputs, input_errors,
     adopted_tools, paths, overrides, detail_sink) are the caller's own objects (the CLI builds them), not records.
+
+    v0.8 FIX-1 / FIX-2 (Codex H7-P101 / H7-P201; registration section 8-A A-11): the four records are read through one
+    plain copy each, made by type() alone here (_normalized_record_w1h) - every check below, the completion class and
+    the report-only unload status included, reads that copy, so a str subclass whose own __class__ says dict or int is
+    its plain text (what the CLI reads from the same JSON).  The unload status is read before the verdicts: a frozen
+    check that raises there makes that arm's pair TECH_ERROR (unhandled_eval_exception) and a record is returned.
     """
+    r101, h1, r202, h2 = (_normalized_record_w1h(x) for x in (r101, h1, r202, h2))
     rb = reuse_binding if isinstance(reuse_binding, dict) else {}
     ri = reuse_inputs if isinstance(reuse_inputs, dict) else {}
     seeds: dict[str, Any] = {}
@@ -2940,6 +3080,7 @@ def evaluate_w1h_refine_12c_14c(
         tech_all.append("reuse_binding_missing")
     if reuse_inputs is None:
         tech_all.append("reuse_inputs_missing")
+    failed: set[str] = set()
     for (seed_tag, n12, n14), a12, a14, p12, p14 in zip(WAVE1H_SEED_PAIRS, (r101, r202), (h1, h2), (npz_r101, npz_r202), (npz_h1, npz_h2)):
         try:
             seeds[seed_tag] = _eval_pair_w1h(
@@ -2950,6 +3091,21 @@ def evaluate_w1h_refine_12c_14c(
             )
         except Exception as exc:  # noqa: BLE001 - v0.7 FIX-2: a record value's own method failed in a frozen check
             seeds[seed_tag] = _pair_failure_record_w1h(seed_tag, n12, n14, type(exc).__name__, rb.get(n12))
+            failed.add(seed_tag)
+    arms = {"r101": r101, "h1": h1, "r202": r202, "h2": h2}
+    # v0.8 FIX-2 (Codex H7-P201): the report-only unload status before the verdicts - a frozen check that raises there
+    # makes that arm's pair TECH_ERROR (unhandled_eval_exception, as the CLI) and a record is still returned
+    unload: dict[str, str] = {}
+    for (seed_tag, n12, n14), tags in zip(WAVE1H_SEED_PAIRS, (("r101", "h1"), ("r202", "h2"))):
+        for k in tags:
+            try:
+                unload[k] = _unload_fv_status_w1h(arms[k])
+            except Exception as exc:  # noqa: BLE001 - a frozen check raised on a record value
+                unload[k] = _UNLOAD_FV_UNKNOWN_W1H
+                if seed_tag not in failed:
+                    seeds[seed_tag] = _pair_failure_record_w1h(seed_tag, n12, n14, type(exc).__name__, rb.get(n12))
+                    failed.add(seed_tag)
+    for seed_tag in seeds:
         tech_all += seeds[seed_tag]["tech_reasons"]
     tech_all += _seed_cross_checks_w1h(r101, h1, r202, h2)    # v0.7 FIX-2: named-type values only
     npz_checked = {
@@ -2964,7 +3120,6 @@ def evaluate_w1h_refine_12c_14c(
         mech_v = w1g._combine_verdicts([seeds[s]["mechanical_verdict"] for s in seeds])
         trans_v = w1g._combine_verdicts([seeds[s]["transport_verdict"] for s in seeds])
     both_go = bool(mech_v == "GO" and trans_v == "GO")
-    arms = {"r101": r101, "h1": h1, "r202": r202, "h2": h2}
     full = {
         "gate": "EVAL_W1H_REFINE_12C_14C",
         **_flags(),
@@ -2982,7 +3137,7 @@ def evaluate_w1h_refine_12c_14c(
         "seeds": seeds,
         "reuse_binding": rb,
         "reuse_inputs": ri,
-        "unload_fv_status": {k: _unload_fv_status_w1h(v) for k, v in arms.items()},          # v0.7 FIX-2
+        "unload_fv_status": unload,                                                             # v0.8 FIX-2
         "completion_class": {k: _completion_class_w1h(k, v) for k, v in arms.items()},       # v0.7 FIX-2
         "plan_sha256": wave1h_plan_sha256(),
         "tool_version": WAVE1H_TOOL_VERSION,

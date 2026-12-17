@@ -109,6 +109,17 @@ is called; the top level is read by type() first; the unload classifier gets a p
 check that raises there anyway makes that pair TECH_ERROR (unhandled_eval_exception) with a record returned.  One
 earlier test is changed: test_67's sub-case of a text subclass whose own comparison fails (v0.7: its pair TECH_ERROR,
 unhandled_eval_exception) now expects the plain record's verdicts.  No fixture is changed.
+Honest record: after the tests-first commit and before the tool fix, three checks of the new tests were changed (on
+v0.7 the same tests fail at the same first counterexamples): test_67's changed sub-case and test_70's NumPy str_ extra
+field no longer ask the codes-only scan made for TECH_ERROR records (both results are GO and publish their numbers;
+test_70 asks that the text is not in the result), and test_72's list shared 2**40 times over must end within 5 s
+instead of 30 s.  A mutation run
+on the tool fix (each new guard switched off once, 29 mutations) left 4 without a test of their own; sub-cases marked
+"mutation-test addition" were added then (test_70: the sealed t16's own C1R record given as such a text, and the 14c
+t16 of R101, R202 and H2 each given as such a text; test_71: the pair and then its unload check both raise - the pair
+keeps its own failure; test_72: a dict key that is a text subclass, its own hash not called; test_73: the plan is the
+adopted v0.7 plan - hash unchanged, the plan's tool_version v0.7 while the tool reads v0.8).  The second run (those 4
+and 4 more - each of the four records left without its copy, one at a time) caught all 8.
 """
 from __future__ import annotations
 
@@ -3945,7 +3956,6 @@ class TestV07NumbersAndRecords(unittest.TestCase):
             plain_res, _classified = ev(arm, (key,), lambda old: old)
             res, _classified = ev(arm, (key,), lambda old: _EqFailsText(old))
             self.assertEqual(res, plain_res, (arm, key))
-            _scan_public(self, w1h, res, where=f"api:{arm}:{key}:text-subclass")
         self.assertEqual(res["completion_class"]["h1"], w1g.COMPLETION_PASS)
         import signal  # noqa: PLC0415
         if hasattr(signal, "setitimer"):
@@ -4183,6 +4193,15 @@ def _set_at(path: tuple, val):
     return change
 
 
+class _HashCount(str):
+    """A text-subclass dict key that counts its own hashing."""
+    calls = 0
+
+    def __hash__(self):
+        type(self).calls += 1
+        return str.__hash__(self)
+
+
 def _acyclic(x) -> bool:
     """Does no dict / list / tuple of exactly those types meet itself again below itself (iterative)?"""
     stack, open_ids = [(x, False)], set()
@@ -4271,6 +4290,10 @@ class TestV08ApiEntryCopy(unittest.TestCase):
             _assert_tech(self, res)
             plain, _s, _m, _n = replay(_set_at((1, "tau2_geom16"), "carrier"))
             self.assertEqual(res, plain)
+            for i in (0, 2, 3):        # mutation-test addition: R101, R202 and H2 each read through their own copy
+                res, _sink, _m, _n = replay(_set_at((i, "tau2_geom16"), lambda old: _record_text(old)))
+                _assert_tech(self, res)
+                self.assertEqual(res, replay(_set_at((i, "tau2_geom16"), "carrier"))[0], i)
             # integer fields given a text whose own __class__ says int: the plain text's verdicts, int() never called
             for path, val, needle in ((("nonfinite_count",), _TextCount("0"), "s101_14c:invalid_type"),
                                       (("nonfinite_count",), _ReadCount("0.9"), "s101_14c:invalid_type"),
@@ -4292,7 +4315,7 @@ class TestV08ApiEntryCopy(unittest.TestCase):
             res, _sink, _m, _n = replay(_set_at((1, "CANARY_extra"), np.str_("CANARY")))
             self.assertEqual(res, replay(_set_at((1, "CANARY_extra"), "CANARY"))[0])
             self.assertTrue(res["both_go"], res["tech_reasons"])
-            _scan_public(self, w1h, res, where="api:np-str-extra")
+            self.assertNotIn("CANARY", json.dumps(res, default=str))      # a GO record keeps its numbers, not the text
         # the 12c binding (Codex nested.py and the same class at its top level and at an integer field)
         sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
 
@@ -4309,6 +4332,19 @@ class TestV08ApiEntryCopy(unittest.TestCase):
         y_plain = _w1h_recompute(w1h, sealed, Decimal("1e-400"))
         y_plain["c1r_roll"] = "carrier"
         r, r_plain = bind(sealed, y), bind(sealed, y_plain)
+        self.assertEqual(r["status"], "TECH_ERROR", r["reasons"])
+        self.assertEqual(r, r_plain)
+        # mutation-test addition: the same on the sealed side (the sealed t16's own C1R record given as such a text)
+        s = copy.deepcopy(sealed)
+        s["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=Decimal("1e-400"), abs_phi_raw=0.0)
+        self.assertEqual(bind(s, _w1h_recompute(w1h, sealed))["reasons"],
+                         ["sealed:raw_number_underflow:c1r_roll.rel_tau2_raw"])            # a plain dict
+        wrapper = _TextMap("carrier")
+        wrapper.get, wrapper.items = s["c1r_roll"].get, s["c1r_roll"].items
+        s["c1r_roll"] = wrapper
+        s_plain = copy.deepcopy(sealed)
+        s_plain["c1r_roll"] = "carrier"
+        r, r_plain = bind(s, _w1h_recompute(w1h, sealed)), bind(s_plain, _w1h_recompute(w1h, sealed))
         self.assertEqual(r["status"], "TECH_ERROR", r["reasons"])
         self.assertEqual(r, r_plain)
         for s, y, s_plain, y_plain, reason in (
@@ -4384,6 +4420,21 @@ class TestV08ApiEntryCopy(unittest.TestCase):
                 res, sink = replay(lambda a: None)
             _assert_tech(self, res, "s101:unhandled_eval_exception:RuntimeError")
             self.assertEqual(res["seeds"]["s202"]["tech_reasons"], [])
+            # mutation-test addition: the pair and then its unload check both raise - the pair keeps its own failure
+            a = list(copy.deepcopy(args))
+            target = a[1]["voxel_unload"]
+
+            def unload_fails(v):
+                if v is target:
+                    raise ValueError("frozen unload check")
+                return real(v)
+
+            sink = {}
+            with mock.patch.object(w1h, "validate_w1h_new_arm_receipt", side_effect=fails_for_h1), \
+                    mock.patch.object(w1g, "classify_unload_fv_status", side_effect=unload_fails):
+                res = w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink))
+            self.assertEqual(res["seeds"]["s101"]["tech_reasons"], ["s101:unhandled_eval_exception:RuntimeError"])
+            self.assertEqual((res["seeds"]["s202"]["tech_reasons"], sink["unload_fv_status"]["h1"]), ([], unknown))
             # Codex bad-root: a top-level record that is no dict, its own __class__ never looked up
             for i, arm in ((1, "h1"), (0, "r101")):
                 _RootLookup.lookups = []
@@ -4472,6 +4523,11 @@ class TestV08ApiEntryCopy(unittest.TestCase):
         rec = {"x": bad}
         self.assertIs(norm(rec), rec)                                       # a key that is not text: kept as given
         self.assertEqual(w1h.raw_number_errors_w1h(norm(rec), kind="types"), ["raw_number_type:x.<key>"])
+        rec = {"x": {_HashCount("k"): _NoCallText("t")}}                   # mutation-test addition: a text-subclass key
+        _HashCount.calls = 0
+        self.assertIs(norm(rec), rec)                                       # kept as given: its own hash not called
+        self.assertEqual(_HashCount.calls, 0)
+        self.assertEqual(w1h.raw_number_errors_w1h(norm(rec), kind="types"), ["raw_number_type:x.<key>"])
         self.assertEqual(_NoCallText.seen, [])
         # loops: the walk of the copy = the walk of the original (v0.7 paths), and the copy holds no loop
         loops = []
@@ -4514,13 +4570,22 @@ class TestV08ApiEntryCopy(unittest.TestCase):
             dag = [_NoCallText("leaf")]
             for _ in range(40):
                 dag = [dag, dag]
-            done, out = _within_seconds(30.0, lambda: norm(dag))
+            done, out = _within_seconds(5.0, lambda: norm(dag))
             self.assertTrue(done, "a list shared 2**40 times over: the copy did not end")
             self.assertIs(out[0], out[1])
             for _ in range(40):
                 out = out[0]
             self.assertIs(type(out[0]), str)
         self.assertEqual(_NoCallText.seen, [])
+
+    def test_73_v08_keeps_the_adopted_plan(self):
+        """Mutation-test addition (registration section 8-A A-11): v0.8 changes the API entry only, so the registered
+        plan is the A-10 plan - its hash (printed by --check-w1h) is unchanged and its tool_version still reads v0.7,
+        while the tool's own version (run stamps, records, console) reads v0.8."""
+        w1h = _import_w1h()
+        self.assertEqual((w1h.WAVE1H_TOOL_VERSION, w1h.build_wave1h_plan()["tool_version"]), ("v0.8", "v0.7"))
+        self.assertEqual(w1h.wave1h_plan_sha256(),
+                         "9854bf4d195f7fffcbca86d7cc26a94575773e0fdd1d993e56296aa791e8bd56")
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
