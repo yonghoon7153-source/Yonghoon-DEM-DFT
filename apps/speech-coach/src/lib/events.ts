@@ -6,6 +6,7 @@ import { EMOTIONS, type Emotion } from "./types.ts";
 import { FORBIDDEN } from "../data/yongsuni.ts";
 import { EXTERNAL_TO_V4 } from "./mascotKeys.ts";
 import type { Temperature } from "./habit.ts";
+import { BANMAL_EVENT } from "./relationship.ts";
 
 export const EVENT_FORMAT_VERSION = 1;
 
@@ -64,6 +65,7 @@ export interface EventScript {
   title: string;
   trigger: { type: TriggerType; params?: Record<string, number | string> };
   conditions?: {
+    point?: "home" | "report";
     minStage?: number;
     maxStage?: number;
     temperature?: Temperature[];
@@ -96,12 +98,13 @@ export function validateEvent(e: unknown): string[] {
     } else {
       if (typeof l.text !== "string") err.push(`lines[${i}] text 없음`);
       if (!["yongsuni", "narration", "user"].includes(l.speaker)) err.push(`lines[${i}] speaker 값`);
-      if (l.emotion && !EMOTIONS.includes(l.emotion) && !(String(l.emotion) in EXTERNAL_TO_V4)) err.push(`lines[${i}] emotion '${l.emotion}' 은 12종도 외부 별칭도 아님`);
+      if (l.emotion && !EMOTIONS.includes(l.emotion) && !Object.hasOwn(EXTERNAL_TO_V4, l.emotion)) err.push(`lines[${i}] 알 수 없는 표정 '${l.emotion}'`);
       if (l.goto && l.goto !== "end" && !labels.has(l.goto)) err.push(`lines[${i}] goto '${l.goto}' 없는 label`);
       for (const bad of FORBIDDEN) if (l.text?.includes(bad)) err.push(`lines[${i}] 금지 낱말 '${bad}'`);
     }
   });
   if (ev.stage?.fx && !FX.includes(ev.stage.fx)) err.push("stage.fx 값");
+  if (ev.conditions?.point && !["home", "report"].includes(ev.conditions.point)) err.push("conditions.point 값");
   if (ev.rewards?.affinity !== undefined && (ev.rewards.affinity < 0 || ev.rewards.affinity > 20)) err.push("rewards.affinity 는 0–20");
   return err;
 }
@@ -118,6 +121,7 @@ export interface EventContext {
   affinity: number;
   milestones: Record<string, number>; // first_session · first_full_talk · mission_met_count · qa_answers · critique_met:<id>
   point: "home" | "report";
+  canAskBanmal?: boolean;
 }
 
 const HOME_TRIGGERS: TriggerType[] = ["comeback", "season", "time_of_day", "stage_reached"];
@@ -133,7 +137,11 @@ function dayDiff(a: string, b: Date): number {
 export function isEligible(e: EventScript, c: EventContext): boolean {
   const t = e.trigger.type;
   if (t === "manual") return false;
-  if (!(c.point === "home" ? HOME_TRIGGERS : REPORT_TRIGGERS).includes(t)) return false;
+  if (e.id === BANMAL_EVENT && c.canAskBanmal !== true) return false;
+  if (e.conditions?.point && c.point !== e.conditions.point) return false;
+  if (t === "season") {
+    if (c.point !== (e.conditions?.point ?? "home")) return false;
+  } else if (!(c.point === "home" ? HOME_TRIGGERS : REPORT_TRIGGERS).includes(t)) return false;
   // 반복
   const seenAt = c.seen[e.id];
   const rep = e.repeat ?? defaultRepeat(t);

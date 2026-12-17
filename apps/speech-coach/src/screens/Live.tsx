@@ -1,3 +1,4 @@
+import { openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (20초에 1번 이하 · 질문 카드 중엔 숨김).
 
 import { useEffect, useRef, useState } from "react";
@@ -21,6 +22,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const s = data.settings;
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
   const [phase, setPhase] = useState<Phase>("setup");
+  const [opening, setOpening] = useState<Opening>();
   const [talkId, setTalkId] = useState(data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id);
   const [personaId, setPersonaId] = useState(mission?.audience ? "advisor" : "advisor");
   const [ownKw, setOwnKw] = useState<string>(() => (localStorage.getItem("rehearsal-lab/own-kw") ?? ""));
@@ -60,7 +62,8 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const persona = personaById(personaId);
   const plannedSec = (mission?.minutes ?? talk.minutes) * 60;
   const stage = stageFor(data.habit.affinity).level;
-  const ctx = { stage, name: s.name, banmal: s.banmal, recent: data.recentLines };
+  const cue = openingCue(data, stage, opening);
+  const ctx = { stage, name: s.name, ...speechOptions(data), recent: data.recentLines };
 
   // 화면 꺼짐 · 다른 앱으로 가면 멈춘다 (모바일 PWA 제약 · docs/02_prd.md §6.3)
   useEffect(() => {
@@ -124,6 +127,16 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
     });
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 발화가 재개되면 침묵 안내를 즉시 걷는다.
+  useEffect(() => {
+    if (snap?.speaking && nudge?.key.startsWith("live_pause:")) setNudge(null);
+  }, [snap?.speaking, nudge]);
+  useEffect(() => {
+    if (!nudge) return;
+    const id = window.setTimeout(() => setNudge(null), 5000);
+    return () => clearTimeout(id);
+  }, [nudge]);
+
   // 실시간 규칙 — 1초마다
   useEffect(() => {
     if (phase !== "live" || !snap || paused) return;
@@ -164,7 +177,6 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         lastNudge.current = t;
         setNudge(u);
         timeline.current.push({ t: Math.round(t), kind: "nudge", text: u.bubbles.join(" ") });
-        setTimeout(() => setNudge((n) => (n === u ? null : n)), 5000);
       }
     }
   }, [snap?.t && Math.floor(snap.t)]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -233,6 +245,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         ...d,
         habit: g.state,
         sessions: [...d.sessions, rec],
+        openingMemory: opening ? { kind: opening, sessionId: id } : undefined,
         flags: { ...d.flags, [`levelup:${id}`]: g.leveledUp, [`unlocks:${id}`]: g.newUnlocks.length > 0, "talk:last-free": talkId === "free" },
         eventQueue: d.eventQueue,
       };
@@ -293,6 +306,19 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
             <span>내 핵심어 (쉼표로)</span>
             <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 계면, 산화, 4.25 V" />
           </label>
+          <div className="opening-cue">
+            {!s.mascotHidden && <Mascot emotion={cue.emotion} size={80} reduced={reduced} />}
+            <p aria-live="polite">{cue.text}</p>
+          </div>
+          <div className="seg" role="group" aria-label="첫 문장 방식">
+            {(["question", "conclusion"] as const).map((kind) => (
+              <button key={kind} className={opening === kind ? "on" : ""} aria-pressed={opening === kind}
+                onClick={() => setOpening(opening === kind ? undefined : kind)}>
+                {kind === "question" ? "질문부터" : "결론부터"}
+              </button>
+            ))}
+          </div>
+          <p className="muted small">선택은 자유예요. 연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요.</p>
         </section>
         <section className="card">
           <label className="switch">

@@ -1,3 +1,4 @@
+import { BANMAL_EVENT } from "../lib/relationship.ts";
 import { useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
@@ -20,7 +21,7 @@ export default function History({ app }: { app: AppApi }) {
     setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
   };
   const recent = data.sessions.slice(-12);
-  const seen = events.filter((e) => data.seenEvents[e.id]);
+  const seen = events.filter((e) => e.id !== BANMAL_EVENT && data.seenEvents[e.id]);
 
   return (
     <>
@@ -125,7 +126,8 @@ export default function History({ app }: { app: AppApi }) {
               <button
                 className="btn ghost small"
                 aria-label={`${r.date} 기록 지우기`}
-                onClick={() => update((d) => ({ ...d, sessions: d.sessions.filter((x) => x.id !== r.id) }))}
+                onClick={() => update((d) => ({ ...d, sessions: d.sessions.filter((x) => x.id !== r.id),
+                  openingMemory: d.openingMemory?.sessionId === r.id ? undefined : d.openingMemory }))}
               >
                 지우기
               </button>

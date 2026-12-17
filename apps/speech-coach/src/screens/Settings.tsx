@@ -1,10 +1,17 @@
 import type { AppApi } from "../App.tsx";
 import { exportJson, wipe, type Settings as S } from "../lib/store.ts";
+import { BANMAL_EVENT, changeSpeech, speechMode, type SpeechMode } from "../lib/relationship.ts";
 
 export default function Settings({ app }: { app: AppApi }) {
   const { data, update, go } = app;
   const s = data.settings;
-  const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => ({ ...d, settings: { ...d.settings, [k]: v } }));
+  const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => {
+    const settings = { ...d.settings, [k]: v };
+    if (k === "researchTopic" || k === "talkDate") {
+      settings.clearedContext = { ...settings.clearedContext, [k]: !String(v).trim() };
+    }
+    return { ...d, settings };
+  });
   const sw = (k: keyof S, label: string, note?: string) => (
     <>
       <label className="switch">
@@ -108,7 +115,20 @@ export default function Settings({ app }: { app: AppApi }) {
           </button>
         )}
         {sw("saveVideo", "연습 영상을 이 기기에 저장", "기기 안에만 둬요 (오래된 것부터 600 MB 까지). 피드백을 받으려면 기록에서 직접 보내요.")}
-        {sw("banmal", "가까워지면 반말 허용", "'특별한 사이' 단계에서만. 끄면 계속 존댓말.")}
+        <label className="field">
+          <span>용순이의 말투</span>
+          <select value={speechMode(data)} onChange={(e) => {
+            const mode = e.target.value as SpeechMode;
+            update((d) => changeSpeech(d, mode));
+          }}>
+            <option value="polite">계속 존댓말</option>
+            {!data.seenEvents[BANMAL_EVENT] && <option value="ask">가까워지면 한 번 물어보기</option>}
+            <option value="casual">4단계부터 반말 허용</option>
+          </select>
+        </label>
+        <p className="muted small">직접 허용할 때까지 존댓말을 써요. 어떤 선택을 해도 점수는 같아요.</p>
+        {speechMode(data) === "casual" && sw("allowVocative", "5단계부터 이름에 ‘아·야’ 붙이기")}
+        {data.openingMemory && <button className="btn" onClick={() => update((d) => ({ ...d, openingMemory: undefined }))}>지난 도입 방식 잊기</button>}
         {sw("fastTyping", "말풍선 빠르게")}
         {sw("mascotHidden", "연습 중 용순이 숨기기")}
         <div className="seg">

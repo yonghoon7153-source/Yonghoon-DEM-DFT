@@ -8,9 +8,9 @@ import { EMOTIONS, type Emotion } from "./types.ts";
 /** 외부 그림 키 → 앱 표정 (알 수 없으면 idle) */
 export const EXTERNAL_TO_V4: Record<string, Emotion> = {
   waiting: "idle",
-  shy: "surprised",
-  sulky: "worried",
-  affectionate: "praise",
+  shy: "shy",
+  sulky: "sulky",
+  affectionate: "affectionate",
   cheering: "cheer",
 };
 

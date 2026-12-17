@@ -674,6 +674,25 @@ input[type="range"] {
 }
 
 /* 연습 (라이브) */
+.opening-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  margin: 8px 0;
+}
+.opening-cue p { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.opening-cue .mascot { flex-shrink: 0; }
+.field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  background: inherit;
+  color: inherit;
+  font: inherit;
+}
+.field select option { color: CanvasText; background: Canvas; }
 .live {
   position: fixed;
   inset: 0;

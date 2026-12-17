@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { load, save, type AppData } from "./lib/store.ts";
 import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, daysSinceLast } from "./lib/habit.ts";
 import { loadEvents, pickEvents, type EventScript, type EventContext } from "./lib/events.ts";
+import { BANMAL_EVENT, changeSpeech, speechMode, speechOptions } from "./lib/relationship.ts";
 import EventPlayer, { type EventResult } from "./components/EventPlayer.tsx";
 import Home from "./screens/Home.tsx";
 import Live from "./screens/Live.tsx";
@@ -90,7 +91,7 @@ export default function App() {
         const t = ymd(new Date());
         const r = reminderDue({ now: new Date(), today: t, on: d.settings.remindOn, hour: d.settings.remindHour, practicedToday: practiceDays(d.sessions).has(t), lastPracticeDate: d.habit.lastPracticeDate, lastRemindDate: d.lastRemindDate ?? null });
         if (!r.due || !d.sessions.length) return d;
-        const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, banmal: d.settings.banmal, recent: d.recentLines, vars: { ...contextVars({ topic: d.prep?.topic ?? d.settings.researchTopic, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
+        const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, ...speechOptions(d), recent: d.recentLines, vars: { ...contextVars({ topic: d.settings.researchTopic.trim() ? d.prep?.topic || d.settings.researchTopic : undefined, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
         if (!u) return d;
         void notify(u.bubbles.join(" "));
         return { ...d, lastRemindDate: t };
@@ -122,6 +123,7 @@ export default function App() {
         affinity: data.habit.affinity,
         milestones: {},
         point,
+        canAskBanmal: speechMode(data) === "ask",
         ...extra,
       };
     },
@@ -131,6 +133,7 @@ export default function App() {
   const playEvent = useCallback((ev: EventScript, replay = false, reportId?: string) => {
     const r = currentRoute.current;
     if (r.name === "live") return;
+    if (replay && ev.id === BANMAL_EVENT) return;
     if (reportId && (r.name !== "report" || r.id !== reportId || !r.fresh)) return;
     setPlaying((active) => active ?? { ev, replay });
   }, []);
@@ -150,6 +153,10 @@ export default function App() {
     setPlaying(null);
     if (p.replay) return;
     update((d) => {
+      if (p.ev.id === BANMAL_EVENT) {
+        const mode = !r.skipped && r.flags.includes("banmal_ok") ? "casual" : "polite";
+        return { ...changeSpeech(d, mode), seenEvents: { ...d.seenEvents, [p.ev.id]: today } };
+      }
       const gain = Math.max(0, (p.ev.rewards?.affinity ?? 0) + r.choiceAffinity);
       const unlock = (p.ev.rewards?.unlock ?? []).filter((u) => !d.habit.unlocked.includes(u));
       return {

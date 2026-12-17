@@ -1,6 +1,6 @@
 // 공용 타입 — 앱 전체가 같이 쓴다.
 
-/** 용순이 표정 12종 (뮤즈 요청서 파일 이름과 같다) */
+/** 기존 12종 + 시트에서 구분하는 연습 전후 표정 */
 export const EMOTIONS = [
   "idle",
   "listening",
@@ -14,6 +14,9 @@ export const EMOTIONS = [
   "professor",
   "encourage",
   "sleepy",
+  "shy",
+  "affectionate",
+  "sulky",
 ] as const;
 export type Emotion = (typeof EMOTIONS)[number];
 

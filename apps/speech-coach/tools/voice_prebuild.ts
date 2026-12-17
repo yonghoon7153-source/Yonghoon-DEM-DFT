@@ -37,7 +37,7 @@ for (const [lv, table] of Object.entries(DIALOGUE)) {
     const set = (table as any)[sit];
     if (!set) continue;
     set.lines.forEach((_: string, i: number) => {
-      const u = say(sit as any, { stage: +lv, name, recent: set.lines.map((__: string, k: number) => `${sit}:${lv}:${k}`).filter((_k: string, k: number) => k !== i) });
+      const u = say(sit as any, { stage: +lv, name, banmal: true, allowVocative: true, recent: set.lines.map((__: string, k: number) => `${sit}:${lv}:${k}`).filter((_k: string, k: number) => k !== i) });
       if (u && !/\{\w+\}/.test(u.voice)) jobs.push({ text: u.voice, emotion: u.emotion, stage: +lv, why: `${lv}/${sit}/${i}` });
     });
   }

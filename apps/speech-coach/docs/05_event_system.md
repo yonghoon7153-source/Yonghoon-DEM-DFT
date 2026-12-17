@@ -1,7 +1,7 @@
 # 이벤트 장면 시스템 — 형식 · 트리거 · 연출
 
 > 작성 2026-12-16 · 감독 지시 (이벤트 장면 시스템 · 마스코트 두 모드 확정) 반영 — 이벤트 장면 = **배경 모드** (풍경 배경 풀 일러스트) · 평소 = **무배경 모드** (누끼 오버레이 · `06_mascot_overlay.md`)
-> **실제 이벤트 대본은 여기서 만들지 않는다** — 외부 스크립트가 `public/events/` 에 JSON 으로 꽂힌다. 저장소에는 내용 없는 더미 1 개 (`public/events/evt_dummy_template.json`) 만 둔다.
+> 등록된 대본은 [이벤트 목록](../public/events/index.json)에 있다. 계절 이벤트는 홈이 기본이고, 생일은 conditions.point를 report로 지정해 새 리포트에서만 보여 준다. 말투 제안은 동의 설정을 확인하며 다시보기에서 제외한다. 상세 규칙은 [바이블](08_yongsuni_bible.md)을 따른다.
 > 코드 = `src/lib/events.ts` (형식 타입 · 검사 · 트리거 판정 · 우선순위) · 스키마 = `public/events/event.schema.json` · 연출 = `src/components/EventPlayer.tsx`
 
 ## 1. 트리거

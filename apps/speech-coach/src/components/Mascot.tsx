@@ -123,6 +123,9 @@ export const LABEL: Record<Emotion, string> = {
   professor: "교수님 모드",
   encourage: "격려",
   sleepy: "졸림",
+  shy: "수줍은 미소",
+  affectionate: "다정한 미소",
+  sulky: "장난스러운 표정",
 };
 
 /** 그림이 오기 전 자리표시 — 흰 가운 · 포니테일 · 표정만 바뀐다 (그라데이션·하이라이트로 일러스트처럼 · PNG 가 오면 그게 주인공) */

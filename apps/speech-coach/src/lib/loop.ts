@@ -58,10 +58,10 @@ export function localPrep(o: { today: string; topic?: string; sessions: SessionR
     date: o.today,
     source: "local",
     topic,
-    why: o.feedback ? "어제 피드백을 반영했어요." : topic ? "설정의 연구 주제예요." : null,
+    why: o.feedback ? "지난 피드백을 반영했어요." : topic ? "설정의 연구 주제예요." : null,
     questions,
     summaryMission: topic ? applyJosa(`'${topic}'{~을}`) + ` 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.` : "지금 하는 연구를 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.",
-    recheck: issue ? `어제 짚은 '${issue.title}', 오늘 다시 볼게요.` : null,
+    recheck: issue ? `지난번에 짚은 '${issue.title}', 오늘 다시 볼게요.` : null,
   };
 }
 

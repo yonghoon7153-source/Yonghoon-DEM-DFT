@@ -14,6 +14,8 @@ let browser;
 async function open(mode, seed = {}) {
   const p = await browser.newPage({ locale: "ko-KR", timezoneId: "Asia/Seoul", viewport: { width: 390, height: 844 } });
   p.setDefaultTimeout(5500);
+  // 실제 실행 날짜에 따라 생일이 말투 이벤트를 가리지 않도록 고정한다.
+  await p.clock.setFixedTime(new Date(mode === "birthday" ? "2028-03-14T12:00:00+09:00" : "2026-12-17T12:00:00+09:00"));
   p.on("pageerror", e => errors.push(String(e)));
   await p.route("**/*", async r => {
     const u = r.request().url();
@@ -169,6 +171,49 @@ async function report(mode, rec) {
       await p.locator(".event").getByRole("button",{name:/건너/}).click();
       await p.waitForTimeout(1350);
       assert.equal(await p.locator(".event").count(),0);
+      assert.equal((await read(p)).settings.banmal,false);
+    }
+    console.log("PASS",mode);
+  } finally { await p.close(); }
+}
+
+async function relationship(mode,rec) {
+  const seed = mode === "birthday" ? {} : fifthSession(rec);
+  if (mode === "off") seed.settings = {banmal:false};
+  const p = await open(mode, seed);
+  try {
+    await p.locator(".tabbar button").nth(1).click();
+    await p.getByRole("button",{name:"질문부터"}).click();
+    await p.locator(".screen-live button.sticky").click();
+    const saved = await finish(p);
+    const after = await read(p);
+    assert.deepEqual(after.openingMemory,{kind:"question",sessionId:saved.id});
+    if (mode === "off") {
+      await p.waitForTimeout(1400);
+      assert.equal(await p.locator(".event").count(),0);
+    } else {
+      const text = p.locator(".event-text");
+      await text.waitFor();
+      if (mode === "birthday") assert.match(await text.textContent(),/생일/);
+      await text.click();
+      if (mode !== "birthday") await text.click();
+      await p.locator(".choices button").nth(mode === "allow" ? 0 : 1).click();
+      if (mode !== "birthday") {
+        assert.match(await text.textContent(),mode === "allow" ? /같이 보자/ : /지금처럼 할게요/);
+        await text.click();
+      }
+      await p.locator(".event").waitFor({state:"detached"});
+      const closed = await read(p);
+      assert.equal(closed.habit.affinity,after.habit.affinity);
+      if (mode === "birthday") assert.equal(closed.seenEvents.evt_pi_day,"2028-03-14");
+      else assert.equal(closed.flags.banmal_ok,mode === "allow");
+    }
+    if (mode !== "birthday") {
+      await p.reload();
+      await p.locator(".tabbar button").nth(1).click();
+      assert.match(await p.locator(".opening-cue p").textContent(),mode === "allow" ? /질문으로 시작해 볼까\?/ : /질문으로 시작해 볼까요\?/);
+      await p.getByRole("button",{name:"결론부터"}).click();
+      assert.match(await p.locator(".opening-cue p").textContent(),/결론이 먼저/);
     }
     console.log("PASS",mode);
   } finally { await p.close(); }
@@ -179,6 +224,7 @@ async function report(mode, rec) {
   try {
     const [rec] = await Promise.all(["fallback","missing","deny","audio","delayed","retry","lateWake","model"].map(measurement));
     await Promise.all(["lateVoice","lateEvents","stay"].map(mode=>report(mode,rec)));
+    await Promise.all(["allow","later","off","birthday"].map(mode=>relationship(mode,rec)));
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e,errors);process.exitCode=1;});

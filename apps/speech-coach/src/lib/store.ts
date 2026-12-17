@@ -13,7 +13,9 @@ export interface Settings {
   engine: "codex" | "claude" | "mock" | "off";
   bridgeUrl: string; // 기본 = 같은 출처 /api (Vite 프록시)
   aiInterject: boolean; // 라이브 중 AI 끼어들기 (토큰)
-  banmal: boolean; // 5단계 반말
+  banmal: boolean; // 제안 허용 여부. 실제 동의는 flags.banmal_ok
+  allowVocative?: boolean;
+  clearedContext?: Partial<Record<"researchTopic" | "talkDate", boolean>>;
   reduceMotion: "system" | "on" | "off";
   fastTyping: boolean;
   mascotSize: "s" | "m" | "l";
@@ -54,6 +56,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export interface AppData {
+  openingMemory?: { kind: import("./relationship.ts").Opening; sessionId: string };
   settings: Settings;
   sessions: SessionRecord[];
   habit: HabitState;
@@ -73,7 +76,9 @@ const KEY = "rehearsal-lab/v1";
 /** 저장된 설정 + 기본값 · {topic}·{dday} 는 비어 있으면 기본값으로 (예전에 빈 값으로 저장된 기기 마이그레이션) · 비어 있지 않은 값은 그대로 */
 export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
   const m: Settings = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
-  for (const k of ["researchTopic", "talkDate"] as const) if (typeof m[k] !== "string" || !m[k].trim()) m[k] = DEFAULT_SETTINGS[k];
+  for (const k of ["researchTopic", "talkDate"] as const) {
+    if (typeof m[k] !== "string" || !m[k].trim()) m[k] = m.clearedContext?.[k] ? "" : DEFAULT_SETTINGS[k];
+  }
   return m;
 }
 

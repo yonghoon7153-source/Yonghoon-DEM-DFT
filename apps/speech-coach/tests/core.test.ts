@@ -166,7 +166,7 @@ test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 �
   const { speechBlend } = await import("../src/lib/habit.ts");
   assert.ok(speechBlend(260) > 0.6 && speechBlend(300) === 0 && speechBlend(10) === 0);
   let prev = 0;
-  for (let i = 0; i < 60; i++) if (say("greet_0", { stage: 4, name: "용훈", blendPrev: 0.7 })!.key.includes(":3:")) prev++;
+  for (let i = 0; i < 60; i++) if (say("greet_0", { stage: 4, name: "용훈", banmal: true, blendPrev: 0.7 })!.key.includes(":3:")) prev++;
   assert.ok(prev > 10 && prev < 60);
   for (let i = 0; i < 20; i++) assert.ok(!/:(4|5):/.test(say("greet_0", { stage: 5, name: "용훈", banmal: false })!.key));
   // 숨은 장면: 형식 통과 · 등록됨 · 호감도 4단계 + 연습 연속 5일이 쌓였을 때 연습 끝(리포트)에서만 · 한 번만 · 홈 목록에 미리 안 뜬다
@@ -175,8 +175,9 @@ test("말 풀림: 단계 전환 직후엔 이전 말투가 섞이고 · 반말 �
   const idx = JSON.parse(readFileSync(new URL("../public/events/index.json", import.meta.url), "utf8"));
   assert.ok(idx.files.includes("evt_banmal_moment.json"));
   assert.ok(!JSON.stringify(t).includes("더미"));
-  const base: EventContext = { now: new Date("2026-12-16T23:30:00"), stage: 4, temperature: "warm" as any, unlocked: [], seen: {}, daysAway: 0, newStageReached: null, streak: 5, affinity: 300, milestones: {}, point: "report" };
+  const base: EventContext = { now: new Date("2026-12-16T23:30:00"), stage: 4, temperature: "warm" as any, unlocked: [], seen: {}, daysAway: 0, newStageReached: null, streak: 5, affinity: 300, milestones: {}, point: "report", canAskBanmal: true };
   assert.equal(pickEvents([t], base).show?.id, t.id);
+  assert.equal(pickEvents([t], { ...base, canAskBanmal: false }).show, null);
   assert.equal(pickEvents([t], { ...base, streak: 4 }).show, null);
   assert.equal(pickEvents([t], { ...base, stage: 3 }).show, null);
   assert.equal(pickEvents([t], { ...base, point: "home" }).show, null);

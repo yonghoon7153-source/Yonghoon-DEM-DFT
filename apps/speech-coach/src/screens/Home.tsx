@@ -1,3 +1,4 @@
+import { speechOptions } from "../lib/relationship.ts";
 import { localPrep, pickPrep } from "../lib/loop.ts";
 import { reminderDue } from "../lib/reminder.ts";
 import { useEffect, useMemo, useState } from "react";
@@ -33,11 +34,11 @@ export default function Home({ app }: { app: AppApi }) {
     const rem = reminderDue({ now: new Date(), today, on: s.remindOn, hour: s.remindHour, practicedToday: doneToday, lastPracticeDate: data.habit.lastPracticeDate, lastRemindDate: data.lastRemindDate ?? null });
     // 저녁에 아직 안 했으면 리마인더 대사가 인사를 대신한다 (앱 안 배너 = 무대 말풍선)
     const sit = data.habit.pendingComeback ? "comeback_intro" : rem.due && data.sessions.length ? rem.situation : firstToday ? (drift ? "greet_drift" : greetSituation(data.sessions.length ? away : null)) : "mission_intro";
-    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: prep.topic ?? s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, ...speechOptions(data), recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic.trim() ? prep.topic || s.researchTopic : undefined, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
     const a = say(sit, ctx);
     if (firstToday && sit !== "comeback_intro") {
       const b = say("mission_intro", ctx);
-      if (a && b) return { ...a, bubbles: [...a.bubbles, ...b.bubbles].slice(0, 3) };
+      if (a && b && a.bubbles.length + b.bubbles.length <= 3) return { ...a, bubbles: [...a.bubbles, ...b.bubbles], voice: `${a.voice} [[pause 0.3]] ${b.voice}` };
     }
     return a;
   });

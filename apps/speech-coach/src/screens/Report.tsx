@@ -1,3 +1,4 @@
+import { speechOptions } from "../lib/relationship.ts";
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -74,7 +75,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -85,7 +86,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
     if (fresh && utt) void v.play(utt.voice, utt.emotion, stage.level); // 연습이 끝난 뒤에만 말한다
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fresh || !rec || shownFor.current === id || !events.length) return;
+    if (!fresh || !rec || v.speaking || shownFor.current === id || !events.length) return;
     const { show } = pickEvents(events, eventContext("report", { newStageReached: leveled ? stage.level : null }));
     if (!show) return;
     const timer = window.setTimeout(() => {
@@ -93,7 +94,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       playEvent(show, false, id);
     }, 1200);
     return () => clearTimeout(timer);
-  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent]);
+  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent, v.speaking]);
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
   const persona = personaById(rec.personaId);
