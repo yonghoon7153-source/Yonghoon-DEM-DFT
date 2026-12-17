@@ -4,6 +4,7 @@ import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
 import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
 import { exportJson, wipe, type Settings as S } from "../lib/store.ts";
+import { onPages } from "../lib/deployment.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, type SpeechMode } from "../lib/relationship.ts";
 
 export default function Settings({ app }: { app: AppApi }) {
@@ -85,10 +86,12 @@ export default function Settings({ app }: { app: AppApi }) {
           ))}
         </div>
         <label className="field">
-          <span>다리 서버 주소 (비우면 같은 주소)</span>
+          <span>다리 서버 주소 {onPages ? "(선택, HTTPS)" : "(비우면 같은 주소)"}</span>
           <input value={s.bridgeUrl} onChange={(e) => set("bridgeUrl", e.target.value.trim())} placeholder="https://내-PC:8787" />
         </label>
-        <p className="muted small">PC에서 npm run bridge 를 켜 두면 Codex CLI 또는 Claude API로 리뷰를 받아요. 꺼져 있어도 앱은 그대로 돌아요.</p>
+        <p className="muted small">{onPages
+          ? "비워 두면 기기에서 연습할 수 있어요. 음성·심층 리뷰에 쓸 서버는 본인이 관리하는 주소만 입력해 주세요."
+          : "PC에서 npm run bridge 를 켜 두면 Codex CLI 또는 Claude API로 리뷰를 받아요. 꺼져 있어도 앱은 그대로 돌아요."}</p>
       </section>
       <section className="plain">
         <h2>용순이</h2>

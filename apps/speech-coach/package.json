@@ -8,6 +8,7 @@
     "dev": "vite --host",
     "dev:https": "vite --host --mode https",
     "build": "tsc -b && vite build",
+    "build:pages": "node tools/fetch_assets.mjs --required && npm run build -- --mode pages --base /",
     "preview": "vite preview --host",
     "bridge": "node --env-file-if-exists=bridge/.env.local bridge/server.mjs",
     "voice:prebuild": "node --experimental-strip-types --env-file-if-exists=bridge/.env.local tools/voice_prebuild.ts",

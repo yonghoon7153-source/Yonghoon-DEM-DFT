@@ -1,4 +1,5 @@
 import { speechOptions } from "../lib/relationship.ts";
+import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -103,7 +104,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const sendReview = async () => {
     setReview({ state: "busy" });
     try {
-      const res = await fetch(`${s.bridgeUrl || ""}/api/review`, {
+      const res = await fetch(`${bridgeBase(s.bridgeUrl)}/api/review`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -234,6 +235,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         <h2>{persona.name}의 심층 리뷰</h2>
         {rec.review ? (
           <ReviewView r={rec.review} />
+        ) : !hasBridge(s.bridgeUrl) ? (
+          <p className="muted small">기기에서 분석한 결과는 그대로 볼 수 있어요. 심층 리뷰는 설정에서 다리 서버를 연결하면 쓸 수 있어요.</p>
         ) : s.engine === "off" ? (
           <p className="muted small">설정에서 리뷰 엔진(Codex · Claude · 모의)을 고르면 받을 수 있어요.</p>
         ) : review.state === "preview" ? (

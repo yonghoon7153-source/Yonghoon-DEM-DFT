@@ -4,6 +4,7 @@ import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
+import { hasBridge } from "../lib/deployment.ts";
 import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
@@ -21,6 +22,7 @@ export default function History({ app }: { app: AppApi }) {
     setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
   };
   const recent = data.sessions.slice(-12);
+  const canSend = hasBridge(data.settings.bridgeUrl);
   const seen = events.filter((e) => e.id !== BANMAL_EVENT && data.seenEvents[e.id]);
 
   return (
@@ -66,7 +68,9 @@ export default function History({ app }: { app: AppApi }) {
 
       <section className="card">
         <h2>다음날 피드백</h2>
-        <p className="muted small">영상은 이 기기에만 있어요. '피드백 받기' 를 누르면 받아쓰기·지표·질문답과 영상이 이 PC 의 다리 서버로만 가고, 밤에 Codex 가 보고 다음날 여기 들어와요. 지금 Codex 는 영상 화면을 보지 않고 받아쓰기·지표로 판단해요.</p>
+        <p className="muted small">{canSend
+          ? "‘피드백 받기’를 누르면 받아쓰기·지표·질문답과 영상이 연결된 다리 서버로 전송돼요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
+          : "녹화는 이 기기에 저장돼요. 다음날 피드백은 설정에서 다리 서버를 연결하면 요청할 수 있어요."}</p>
         {sendMsg && <p className="small" role="status">{sendMsg}</p>}
         <ul className="list">
           {withMedia.map((r) => (
@@ -85,7 +89,7 @@ export default function History({ app }: { app: AppApi }) {
                 )}
               </div>
               <div className="row">
-                {!r.videoSentAt && (
+                {canSend && !r.videoSentAt && (
                   <button
                     className="btn small"
                     onClick={() =>

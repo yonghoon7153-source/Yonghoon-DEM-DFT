@@ -17,6 +17,29 @@ npm run voice:prebuild      # 고정 대사 음성 목록 (실제 생성은 -- -
 
 설정의 **표정 미리보기**에서 옷과 표정을 바꿀 수 있다. 움직임 줄이기를 켜면 같은 포즈의 정적 컷으로 전환한다. 영상은 계속 기기에만 저장된다. Drive 모듈은 인터페이스와 순수 함수만 제공한다.
 
+## Cloudflare Pages 연결
+
+[니혼치즈의 운영 설정](https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT/blob/aa7e775f2c82ec64d26cb3c6f19b10517a91becf/README.md)과 같은 [Git 연동 Pages](https://developers.cloudflare.com/pages/get-started/git-integration/)를 사용한다. 저장소 한 개에 별도 프로젝트를 만들고 각 프로젝트의 운영 브랜치를 분리한다. Wrangler 설정이나 터널, 배포 키는 필요 없다.
+
+1. 기존 `bmlwork.kr` 계정의 **DNS → Records**에서 `speech-coach`를 검색한다. **Workers & Pages**에서도 같은 도메인이나 프로젝트가 이미 쓰이고 있으면 중단한다. 기존 레코드 교체에 동의하지 않는다.
+2. **Workers & Pages → Create application → Continue to Pages** (또는 **Get started**) **→ Import an existing Git repository**에서 `yonghoon7153-source/Yonghoon-DEM-DFT`를 고른다. 기존 GitHub 연결을 사용한다.
+
+| 입력란 | 값 |
+| --- | --- |
+| Project name | `speech-coach-bmlwork` |
+| Production branch | `claude/friendly-meitner-lldvar` |
+| Framework preset | None |
+| Root directory (advanced) | `apps/speech-coach` |
+| Build command | `npm run build:pages` |
+| Build output directory | `dist` |
+| Build system / 환경 변수 | v3 기본값 / 추가 없음 |
+
+3. **Save and Deploy** 후 **Settings → Build → Branch control → Preview branch**를 **None**으로 저장한다. Deployments에서 브랜치와 커밋을 확인하고 발급된 `*.pages.dev` 주소로 앱을 연다. 다른 앱이 사용하는 `speech-coach.pages.dev`를 연결하지 않는다.
+4. [Custom domains → Set up a custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/)에 `speech-coach.bmlwork.kr`을 입력한다. 기존 DNS가 비어 있고 새 CNAME이 방금 발급된 주소를 가리키는지 확인한다. **Activate domain**을 누르면 같은 계정에서 DNS를 자동 생성한다. Pages 편집과 해당 영역의 DNS 편집 권한이 필요하다.
+5. **Active** 후 두 HTTPS 주소의 `/`와 `/practice/rehearsal/`을 열고 새로고침한다. 제목은 **리허설 랩**이다. [Pages의 기본 SPA 처리](https://developers.cloudflare.com/pages/configuration/serving-pages/)로 앱이 열리며 화면 이동은 앱 내부 상태로 관리한다. 폰에서 **연습**을 열고 권한을 허용한 뒤 짧게 녹화해 **기록**에서 재생한다. 기록은 접속 주소별로 따로 저장된다.
+
+배포 빌드는 모델과 WASM을 확인하고 자산 경로를 사이트 루트에 맞춘다. `dist`만 공개한다. 개인용 이름·주제·발표일 기본값은 제외한다. 다리 서버를 설정하지 않으면 기기 분석과 브라우저 음성 또는 자막을 사용하고 `/api` 요청을 보내지 않는다. PC용 서버와 비밀값은 Pages에 올리지 않는다.
+
 ## 로컬 회귀 검사
 
 Node 24에서 확인했다. 설치 후 `npm test`, `npm run check:mascot`, `npm run build`를 차례로 실행한다. 브라우저 검사는 Playwright와 Chromium이 있는 환경에서 `node tests/app.browser.cjs`로 실행한다. 시스템 Chromium을 쓸 때는 `TEST_CHROMIUM`에 실행 파일 경로를 지정한다. 테스트는 하위 경로에 있는 빌드 결과와 합성 입력을 사용하며 외부 요청을 차단한다.

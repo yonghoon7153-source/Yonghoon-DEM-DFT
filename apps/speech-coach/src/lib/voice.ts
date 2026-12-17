@@ -3,6 +3,8 @@
 // 녹음 중 규칙: 연습(라이브) 중에는 말하지 않는다 — 마이크에 섞여 속도·군말 측정이 오염된다. 넛지는 글로만.
 // 못 하는 것: 음성 길이에 맞춘 낱말 단위 싱크 (말풍선 단위로 글자 수 비례 배분만).
 
+import { bridgeBase, hasBridge } from "./deployment.ts";
+
 export interface VoiceOpts {
   on: boolean;
   volume: number; // 0–1
@@ -57,7 +59,7 @@ export interface Playback {
 export async function speak(text: string, emotion: string, stage: number, o: VoiceOpts, onLevel: (l: number) => void): Promise<Playback | null> {
   if (!o.on || !unlocked) return null;
   stopVoice();
-  if (!blockedReason) {
+  if (!blockedReason && hasBridge(o.bridgeUrl)) {
     const request = (pending = new AbortController());
     try {
       return await playBridge(text, emotion, stage, o, onLevel, request.signal);
@@ -75,7 +77,7 @@ async function playBridge(text: string, emotion: string, stage: number, o: Voice
   const key = `${emotion}|${stage}|${text}`;
   let url = urlCache.get(key);
   if (!url) {
-    const r = await fetch(`${o.bridgeUrl || ""}/api/voice`, {
+    const r = await fetch(`${bridgeBase(o.bridgeUrl)}/api/voice`, {
       signal,
       method: "POST",
       headers: { "content-type": "application/json" },

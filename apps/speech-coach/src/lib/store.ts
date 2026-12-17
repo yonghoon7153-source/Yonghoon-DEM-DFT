@@ -1,6 +1,7 @@
 // 기기 저장 (localStorage) — 서버로 보내지 않는다. 지우기 = 기록 화면 · 설정.
 
 import { LIVE_SIZES, toOutfit, type Outfit } from "./mascotKeys.ts";
+import { onPages } from "./deployment.ts";
 import type { SessionRecord } from "./types.ts";
 import { initialHabit, type HabitState } from "./habit.ts";
 
@@ -33,7 +34,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  name: "용훈",
+  name: onPages ? "발표자" : "용훈",
   paceMin: 260,
   paceMax: 340,
   useStt: true,
@@ -48,8 +49,8 @@ export const DEFAULT_SETTINGS: Settings = {
   mascotSize: "m",
   mascotOutfit: "labcoat",
   mascotHidden: false,
-  researchTopic: "전고체 건식 양극 DEM·DFT", // 설정에서 바꾸거나 비울 수 있다
-  talkDate: "2026-12-29", // {dday} 기준 발표일
+  researchTopic: onPages ? "" : "전고체 건식 양극 DEM·DFT", // 설정에서 바꾸거나 비울 수 있다
+  talkDate: onPages ? "" : "2026-12-29", // {dday} 기준 발표일
   saveVideo: true,
   remindOn: true,
   remindHour: 20,
