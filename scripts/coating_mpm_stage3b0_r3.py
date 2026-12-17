@@ -2094,6 +2094,16 @@ _OBS_PHASE_LEAF_RE = re.compile(r"per_phase\.([A-Z_]+)\.(max_jbn|sum_w_blade_pos
 _STEP_J_FIELDS = frozenset({"j_bn", "j_bt"})
 _STEP_W_UPSTREAM = frozenset({"j_bn", "j_bt", "K_before", "K_after", "W_b"})
 KERNEL_BLADE_SUMS = ("sum_pos_blade", "sum_pos_subproj", "cum_D_c")
+# v2.3 (R3R2-P202, recheck RC2-02): per-disk return leaves that are null or finite by construction.  The kernel fills a
+# disk's separation_* fields only from that disk's own separation event (scripts/coating_mpm_stage3b.py L1607-L1616);
+# an ATTACHED / DOMAIN_EXIT / UNOBSERVED disk gets None there (L1747-L1784), never a sanitized NaN.  separation_time
+# = float(sim_time) and sim_time only adds the phase table's fixed dt (L1005 · L1236 · L1269): finite for any disk.
+_FINITE_RETURN_LEAF_RE = re.compile(r"per_disk_separation\[[0-9]+\]\.separation_time")
+_PER_DISK_SEP_LEAF_RE = re.compile(r"per_disk_separation\[([0-9]+)\]\.separation_[a-z_]+(?:\[[0-9]+\])?")
+UNSEPARATED_CATEGORIES = ("ATTACHED", "DOMAIN_EXIT", "UNOBSERVED")
+# v2.3 (R3R2-P201, recheck RC2-01): the exceptions a scheduler signal (the worker's SIGTERM handler) or Ctrl-C raises
+# wherever Python code runs - also inside the observer's bookkeeping of a projection call
+SIGNAL_EXCEPTION_TYPES = ("TerminationSignal", "KeyboardInterrupt")
 
 
 def _obs_count(st: Any, key: str) -> int:
@@ -2198,6 +2208,38 @@ def step_chain_problems(placed: list[tuple[int, str, Any]], cut: int | None, obs
     return probs
 
 
+def signal_cut_step(receipt: dict[str, Any], core: dict[str, Any] | None, calls: int | None,
+                    recs: list[dict[str, Any]]) -> int | None:
+    """v2.3 (R3R2-P201, recheck RC2-01): the step whose bookkeeping a signal may have cut, or None.
+
+    The worker's SIGTERM handler (TerminationSignal) and Ctrl-C (KeyboardInterrupt) raise wherever Python code runs -
+    also inside the observer's bookkeeping of its last projection call: between that call's records (j -> W_b ->
+    w_blade), before max(w, 0) joins the observed sum, inside a maximum update.  Both are BaseException: the observer
+    wrap catches MemoryError / Exception only, so the signal leaves no counted error and no place record, and the arm
+    runner ends without a core result.  The cut call's step = the observer's real projection calls (counted before
+    on_step runs); a report without them: the last step with a record.  Any other exception, or a core result present
+    (every step finished): None."""
+    ex = receipt.get("exception")
+    if core is not None or not isinstance(ex, dict) or ex.get("type") not in SIGNAL_EXCEPTION_TYPES:
+        return None
+    if calls is not None:
+        return calls
+    steps = [s for s in (_counter(r.get("step")) for r in recs if r.get("site") == "step") if s is not None]
+    return max(steps) if steps else None
+
+
+def unseparated_disk_leaf(core: dict[str, Any] | None, path: Any) -> bool:
+    """v2.3 (R3R2-P202 i, recheck RC2-02): a separation_* leaf (or a component of it) of a disk whose own category in the
+    stored arm result is ATTACHED / DOMAIN_EXIT / UNOBSERVED - None by construction (needs the core result)."""
+    m = _PER_DISK_SEP_LEAF_RE.fullmatch(path) if (isinstance(core, dict) and isinstance(path, str)) else None
+    if m is None:
+        return False
+    per = core.get("per_disk_separation")
+    k = int(m.group(1))
+    ent = per[k] if (isinstance(per, list) and k < len(per)) else None
+    return isinstance(ent, dict) and ent.get("outcome_category") in UNSEPARATED_CATEGORIES
+
+
 def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]], phases: Any) -> list[str]:
     """v2.1 (R3PA-P101): a well-formed pre-sanitize record must agree with the receipt it came with (section 6-4: a
     record defect is TECH-tool - never TECH-arm evidence, never turned into a repeat FAIL).
@@ -2212,7 +2254,15 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
     v2.2 (N1): the cause -> effect chain of one projection call and the stored sums it makes non-finite
     (step_chain_problems); an observer record only at a leaf the observer's arithmetic can make non-finite
     (observer_leaf_can_be_nonfinite); a return record never at a leaf that holds no float (_NON_FLOAT_RETURN_LEAF_RE,
-    also without a core result)."""
+    also without a core result).
+
+    v2.3 (R3R2-P201): under a signal receipt (TerminationSignal / KeyboardInterrupt, no core result) the call the signal
+    cut (signal_cut_step) is waived from the chain and observed-sum reading when its records form a prefix of one call's
+    chain (a j record with w_blade and no W_b never does), and the ULP ratio of a phase maximum that call itself was
+    writing (max_at_step = that step) is read as a cut maximum update - TECH-resource, never TECH-arm evidence.  Every
+    other rule stands (earlier steps, other maxima, the KE ratio, the PINCH / DWELL impulse checks, return leaves).
+    v2.3 (R3R2-P202): a return record at any per-disk separation_time (finite by construction, also without a core
+    result) or at a separation_* leaf of a disk that did not separate (null by construction) is a record defect."""
     probs: list[str] = []
     try:
         bounds = {name: (lo, hi) for name, lo, hi in phase_bounds(list(phases or []))}
@@ -2228,6 +2278,10 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
     has = {r.get("site") for r in recs}
     core_nulls = _null_leaves(core) if (core is not None and has & {"core_return", "r2_return"}) else None
     obs_nulls = _null_leaves(obs) if (obs is not None and "observer" in has) else set()
+    sig_step = signal_cut_step(receipt, core, calls, recs)   # v2.3 (R3R2-P201)
+    per_obs = obs.get("per_phase") if (obs is not None and isinstance(obs.get("per_phase"), dict)) else {}
+    cut_leaves = {f"per_phase.{name}.ulp_ratio_at_max" for name, st in per_obs.items()
+                  if sig_step is not None and isinstance(st, dict) and _counter(st.get("max_at_step")) == sig_step}
     placed: list[tuple[int, str, Any]] = []
     n_step, last_step = 0, None
     for r in recs:
@@ -2259,13 +2313,24 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
                 probs.append("RETURN_RECORD_AT_NON_FLOAT_LEAF")   # v2.2 (N1 iv)
             elif core_nulls is not None and path not in core_nulls:
                 probs.append("CORE_RETURN_VALUE_NOT_NULL" if site == "core_return" else "R2_RETURN_VALUE_NOT_NULL")
+            elif isinstance(path, str) and _FINITE_RETURN_LEAF_RE.fullmatch(path):
+                probs.append("RETURN_RECORD_AT_FINITE_ONLY_LEAF")   # v2.3 (R3R2-P202 ii)
+            elif unseparated_disk_leaf(core, path):
+                probs.append("RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF")   # v2.3 (R3R2-P202 i)
         elif site == "observer":
             if path not in obs_nulls:
                 probs.append("OBSERVER_VALUE_NOT_NULL")
+            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False):
+                pass   # v2.3 (R3R2-P201): the cut call's own maximum update may stop after K_before_at_max
             elif not observer_leaf_can_be_nonfinite(obs, path, phases, clean):   # v2.2 (N1 iii)
                 probs.append("OBSERVER_RECORD_AT_NON_VALUE_LEAF")
         else:
             probs.append("SITE_NOT_AN_ARM_SANITIZER")
+    if sig_step is not None:
+        # v2.3 (R3R2-P201): the call a signal cut may hold any prefix of its chain - never j with w_blade and no W_b
+        at = {p for st, p, _k in placed if st == sig_step}
+        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):
+            placed = [x for x in placed if x[0] != sig_step]
     # v2.2 (N1 i-ii): the chain of one projection call; the last step of a list at its cap may be cut mid-chain
     probs.extend(step_chain_problems(placed, last_step if n_step >= NONFINITE_CAP else None, obs, core, phases))
     return sorted(set(probs), key=probs.index)
