@@ -5,6 +5,7 @@
 #
 #   bash tools/wad/test_gbrlx010_rerun_e2e.sh            # 'gbrlx010 끝-끝 시험 N/N' + 실물 꼴 거부 문구 원문
 #   bash tools/wad/test_gbrlx010_rerun_e2e.sh --mutate   # 새 가드 · 고리를 하나씩 끄고 빨개지는지 → 'M1 … k/K 빨강' · 'M2 … k/K 빨강'
+#   E2E_M2_ONLY='<정규식>' bash … --mutate                # M2 변이 중 이름이 맞는 것만 (M1 은 건너뜀 — 바뀐 고리만 다시 볼 때 · 전수는 비운다)
 #                                                         #   M1 = gb_relax_parent_proofs.py 의 가드 (# LG · RD · RS 표지가 붙은 if) → 모듈 selftest
 #                                                         #   M2 = gb_rigid_separation.py 의 2026-12-15 고리 → 이 시험의 판독 칸 ③'–⑧ (시험 폴더는 한 번만 만든다)
 #   KEEP=1 이면 임시 폴더를 남긴다 · VERBOSE=1 이면 실패 칸의 출력 끝을 보인다
@@ -28,11 +29,13 @@
 #      collect 의 PSEUDO_NOW 한 줄만 ok 로 바꾸고 RAW_SHA256SUMS 를 다시 만든 흉내 폴더 (시험 안에서만) 에서 legacy --dir → prepare --rerun rc 0 ·
 #      새 입력 = 카드 R1 (02_open_relax_r1 하나 · mixing_beta 0.1 · 좌표 = 다 쓰인 마지막 블록 p3 · prefix/outdir 02_open_relax_r1 · 01 옮겨 옴 · 1/1) ·
 #      음성 (사본마다 증명을 먼저 내고 폴더를 바꾼다): 고친 증명 · 잡 번호 · 봉인 줄 · 봉인 · PSEUDO_NOW=bad · VERDICT · collect 없음 · sacct 없음 ·
-#      모듈 파일 없음 → 증명 거부 · prepare rc 2 · 쓴 것 없음.
+#      모듈 파일 없음 → 증명 거부 · prepare rc 2 · 쓴 것 없음 · (12-17 리뷰 GM P2-g) 공식 prepare 에 GB_RELAX_LEDGER (시험 스위치 없음) → rc 2 · 쓴 것 없음
+#      (이 시험의 다른 GB_RELAX_LEDGER 는 다 GB_RELAX_LEDGER_TEST_ONLY=1 과 같이 준다).
 #   ⑥ 사슬 A (오늘 밤 길): ⑤ 의 r1 을 push → 현행 실행기 (지금 판) 가 gbrlx010r1 을 가짜 홈에서 → 회수 블록 v2 (문서 원문 · r1 봉인 칸만 채움) →
 #      read --relax: 영수증 (가린 회수 증명) · 옮겨 온 01 (구 러너 부모 증명) · first_scf_from 통과 ·
 #      음성: 부모 증명 없음 · 고친 증명 · 부모에 손 영수증 (--legacy_proof /dev/null 을 줘도 · 2026-12-16 R8) · 자식 가린 회수 증명 없음 · raw · red 틀림 ·
-#      손 영수증 (PP ~/work/pseudo) · 부모를 현행 실행기인 척 · ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 (STOPPED 빼고 RC=0 · 2026-12-16 R8).
+#      손 영수증 (PP ~/work/pseudo) · 부모를 현행 실행기인 척 · ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 (STOPPED 빼고 RC=0 · 2026-12-16 R8) ·
+#      (12-17 리뷰 GM P2-e) 손 증명 (--legacy_proof · 값이 다 맞는 manual.json) 대조 → legacy_ok · 부모에 01_gb_relax.postcheck · 표지를 뺀 부모에 02 사후 검사 → 손 증명 길 전에 legacy_hand_receipt.
 #   ⑦ 사슬 B (현행 실행기 부모): 010_0.25 를 현행 실행기로 (02 EXIT 정지 → 사후 검사) → 회수 블록 v2 (시험만 gbrlx010 칸을 더한다) →
 #      prepare --rerun 이 가린 회수 증명으로 받음 · 음성: 증명 없음 (오늘 거부 문구 원문) · raw · red 틀림 · 증명이 RAW 와 안 맞음 · 출력이 심볼릭 링크 →
 #      rc 2 · 쓴 것 없음 · 자식 (gbrlx010r1 · 회수 블록 v2) read --relax: 옮겨 온 01 영수증 · first_scf_from 이 부모의 가린 회수 증명으로 통과 ·
@@ -40,8 +43,8 @@
 #   ⑦' 영수증 기존 가드 음성 (12-15 하네스에서 초록으로 남은 _check_runner_status 변이를 잡는다): 자식 영수증 IN 틀림 · 부모 (옮겨 온) 영수증 IN · PP 틀림 ·
 #      부모 PP 목록 ≠ 자식 PP 목록 · 부모 오염 표지 → 그 까닭 · 실행기 불통.
 #   ⑧ 실물 부모: 저장소에 회수된 진짜 402147 폴더 (회수 커밋 0be078d00 · 회수 뒤 도구가 쓰는 증명 · 장부는 빼고 RAW_SHA256SUMS 로 확인한 스냅숏) —
-#      증명 없음 → 오늘과 같은 거부 원문 · 손 사후 검사 → 거부 · 실제 자리 (작은 나무) 에서 read --relax = 고치기 전 도구 (8d571669c 판 d9fd…) 와 바이트 같음
-#      (저장소 판독 기록 gbrlx010_402147_read_2026_12_15 이 있으면 그것과도) ·
+#      증명 없음 → 오늘과 같은 거부 원문 · 손 사후 검사 → 거부 · 실제 자리 (작은 나무) 에서 read --relax JSON · 화면 = 저장소 판독 기록 gbrlx010_402147_read_2026_12_15 과 바이트 같음
+#      (python 3.11 · 3.12 둘 다 — 12-17 리뷰 GM P1-3 math.fsum) · 고치기 전 도구 (8d571669c 판 d9fd…) 와는 화면 · 오류 줄 바이트 같음 · JSON 은 rmsd_A 끝자리만 (그 판은 내장 sum 이라 python 판마다 갈린다) ·
 #      legacy --dir · --check rc 0 · prepare --rerun rc 0 · 새 입력 좌표 = 실물 02 .out 의 마지막 다 쓰인 블록 (이 시험이 따로 읽는다) ·
 #      증명 · 새 입력 봉인 sha256 = 2026-12-15 미리 낸 값 (저장소에 증명 · 새 입력이 들어오면 그것과도 바이트 대조).
 #
@@ -98,8 +101,8 @@ BLOCK=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC"); [ -
 #   (블록 글 자체의 시험은 test_gbrlx010_fetch_block.sh 몫 · 회수 v2 (DOC2) 는 글 그대로 $BR 을 쓴다)
 BLOCK=${BLOCK//claude\/friendly-meitner-lldvar/$BR}; grep -q "^B=$BR;" <<< "$BLOCK" || die "402147 회수 블록의 가지를 $BR 로 못 맞췄다"
 BLOCK2=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC2"); [ -n "$BLOCK2" ] || die "회수 블록 v2 를 못 찾았다: $DOC2"
-grep -qxF "$NJ0" <<< "$BLOCK2" && grep -qF "gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$PH;;" <<< "$BLOCK2" \
-  && grep -qF '*) I=; EXP=;;' <<< "$BLOCK2" || die "회수 블록 v2 의 칸 (N/J 줄 · gbrlx010r1 자리표시 · 나머지 칸) 이 예상 꼴이 아니다"
+grep -qxF "$NJ0" <<< "$BLOCK2" && grep -qF "gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$REAL_R1_SUMS;;" <<< "$BLOCK2" \
+  && grep -qF '*) I=; EXP=;;' <<< "$BLOCK2" || die "회수 블록 v2 의 칸 (N/J 줄 · gbrlx010r1 봉인 035ad112… (12-17 GM P3) · 나머지 칸) 이 예상 꼴이 아니다"
 [ "$(sha "$REPO/$INP/SHA256SUMS")" = "$EXP" ] || die "저장소 $INP/SHA256SUMS ≠ 봉인 efee2118…"
 
 # ── 1. 가짜 origin = 도구가 읽는 것만 담은 저장소 (도구 · 증명 모듈 · 현행 실행기 · 런타임 · 입력 · manifest 가 가리키는 1 단계 자료) ──
@@ -254,7 +257,7 @@ chk "② push 된 커밋 = 회수 폴더만 더함 · RAW_SHA256SUMS 통과 · �
 # ── 7. 실제 CLI — read --relax · prepare --rerun (저장소 뿌리 = push 된 판 · 장부 = 임시) — 증명이 없는 실물 꼴 ──
 cd "$C" || die "받은 판으로 못 간다"
 GT=$C/tools/wad/gb_rigid_separation.py; PM=$C/tools/wad/gb_relax_parent_proofs.py
-GB_RELAX_LEDGER=$T/ledger.json python3 "$GT" read --relax --dir "$DST" --json "$T/read.json" > "$T/read.out" 2> "$T/read.err"; RDC=$?
+GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER=$T/ledger.json python3 "$GT" read --relax --dir "$DST" --json "$T/read.json" > "$T/read.out" 2> "$T/read.err"; RDC=$?
 LAST=$T/read.err
 python3 - "$T/read.json" > "$T/read.sum" 2>&1 <<'PY'
 import json, sys
@@ -270,7 +273,7 @@ PY
 chk "③ read --relax — rc 0 · 01 R1 통과 · 02 R1 못 넘음 (까닭 둘) · W_sep_relax 없음 · 실행기 상태 stopped · DEM 입력 안 됨" bash -c '
   [ "$1" = 0 ] && grep -qx "R1 True False bfgs converged 없음 · 마지막 SCF 미수렴" "$2" && grep -qx "W_RELAX None" "$2" &&
   grep -qx "RUNNER stopped False" "$2" && grep -qx "DEM_INPUT False" "$2"' _ "$RDC" "$T/read.sum"
-GB_RELAX_LEDGER=$T/ledger.json python3 "$GT" prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" > "$T/prep.out" 2> "$T/prep.err"; PRC=$?
+GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER=$T/ledger.json python3 "$GT" prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" > "$T/prep.out" 2> "$T/prep.err"; PRC=$?
 LAST=$T/prep.err
 WANT_REFUSE="멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (실패 단계 사후 입력/PP 검증 증명(02_open_relax.postcheck) 없음) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)"
 chk "③ prepare --rerun (실물 꼴 · 증명 없음) — rc 2 · 거부 = postcheck 없음 (오늘과 같은 원문) · 아무것도 안 씀 (새 폴더 · rerun_ledger · 공용 장부 없음)" bash -c '
@@ -328,7 +331,7 @@ sed -i 's/^PSEUDO_NOW=bad (/PSEUDO_NOW=ok (/' "$C/$DST/collect_402147.txt" && gr
 reraw "$DST" || die "RAW_SHA256SUMS 다시 만들기 실패"
 ( cd "$C" && python3 "$PM" legacy --dir "$DST" ) > "$T/fx_legacy.log" 2>&1 || { cat "$T/fx_legacy.log"; die "시험 폴더: 흉내 부모에서 증명이 안 나온다"; }
 cp -a "$C/$DST" "$T/snap/L1"   # 흉내 부모 + 증명 (prepare 전)
-( cd "$C" && GB_RELAX_LEDGER=$T/ledger_fx.json python3 "$GT" prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" ) > "$T/fx_prep.log" 2>&1 \
+( cd "$C" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER=$T/ledger_fx.json python3 "$GT" prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" ) > "$T/fx_prep.log" 2>&1 \
   || { tail -n 5 "$T/fx_prep.log"; die "시험 폴더: 증명이 있는데 prepare --rerun 이 거부"; }
 r1tpl "$C/$OUTR1/02_open_relax_r1.in" || die "자식 출력 꼴을 못 만든다"
 gcommit "fixture: 402147 legacy proof (PSEUDO_NOW=ok simulated) + r1" || die "시험 폴더 커밋 실패"
@@ -337,7 +340,7 @@ run_cur gbrlx010r1 510001 "$C/$OUTR1"; RA=$?
 JA=$H/work/ibb_jobs/gbrlx010r1_510001
 [ "$RA" = 0 ] && [ -f "$JA/02_open_relax_r1.receipt" ] && canon "$JA" || { tail -n 5 "$T/runner_510001.log"; die "사슬 A: 현행 실행기 rc=$RA (0 이어야)"; }
 SUMA=$(sha "$C/$OUTR1/SHA256SUMS")
-run_v2 gbrlx010r1 510001 "${BLOCK2/"EXP=$PH"/"EXP=$SUMA"}" || { tail -n 8 "$T/v2_510001.log"; die "사슬 A: 회수 블록 v2 실패"; }
+run_v2 gbrlx010r1 510001 "${BLOCK2/"EXP=$REAL_R1_SUMS"/"EXP=$SUMA"}" || { tail -n 8 "$T/v2_510001.log"; die "사슬 A: 회수 블록 v2 실패"; }
 [ -f "$C/$CA/redaction_proof.txt" ] || die "사슬 A: 회수 폴더에 가린 회수 증명이 없다"
 # 사슬 B — 현행 실행기 gbrlx010 (510002 · 02 EXIT 정지) → 회수 블록 v2 (시험만 gbrlx010 칸) → prepare --rerun → 자식 (510003)
 run_cur gbrlx010 510002 "$REPO/$INP"; RB=$?
@@ -346,13 +349,13 @@ JB=$H/work/ibb_jobs/gbrlx010_510002
 BLOCKB=${BLOCK2/'*) I=; EXP=;;'/"gbrlx010) I=$INP; EXP=$EXP;; *) I=; EXP=;;"}
 run_v2 gbrlx010 510002 "$BLOCKB" || { tail -n 8 "$T/v2_510002.log"; die "사슬 B: 회수 블록 v2 실패"; }
 cp -a "$C/$PB" "$T/snap/PB"   # 현행 실행기 부모 회수 (prepare 전)
-( cd "$C" && GB_RELAX_LEDGER=$T/ledger_fxb.json python3 "$GT" prepare --rerun --from "$PB" --tag 02_open_relax --out "$R1B" ) > "$T/fx_prepb.log" 2>&1 \
+( cd "$C" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER=$T/ledger_fxb.json python3 "$GT" prepare --rerun --from "$PB" --tag 02_open_relax --out "$R1B" ) > "$T/fx_prepb.log" 2>&1 \
   || { tail -n 5 "$T/fx_prepb.log"; die "사슬 B: 가린 회수 증명이 있는데 prepare --rerun 이 거부"; }
 gcommit "fixture: chain B r1b" || die "사슬 B 커밋 실패"
 run_cur gbrlx010r1 510003 "$C/$R1B"; RC3=$?
 JC=$H/work/ibb_jobs/gbrlx010r1_510003
 [ "$RC3" = 0 ] && canon "$JC" || { tail -n 5 "$T/runner_510003.log"; die "사슬 B 자식: 현행 실행기 rc=$RC3"; }
-BLOCKC=${BLOCK2/"I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$PH"/"I=$R1B; EXP=$(sha "$C/$R1B/SHA256SUMS")"}
+BLOCKC=${BLOCK2/"I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$REAL_R1_SUMS"/"I=$R1B; EXP=$(sha "$C/$R1B/SHA256SUMS")"}
 run_v2 gbrlx010r1 510003 "$BLOCKC" || { tail -n 8 "$T/v2_510003.log"; die "사슬 B 자식: 회수 블록 v2 실패"; }
 [ -z "$(git -C "$C" status --porcelain)" ] || gcommit "fixture: leftovers" || die "시험 폴더 마감 커밋 실패"
 FIX=$(git -C "$C" rev-parse HEAD)
@@ -398,19 +401,19 @@ cp -a "$S/." "$RT" && rm -rf "$RT/.git" "$RT/README_fake.md" && mkdir -p "$RT/$R
 git -C "$REPO" show "$OLD_TOOL_COMMIT:tools/wad/gb_rigid_separation.py" > "$T/gt_old.py" 2>/dev/null && [ "$(sha "$T/gt_old.py")" = "$OLD_TOOL_SHA" ] \
   || die "git 이력에서 고치기 전 판독 도구 ($OLD_TOOL_COMMIT · d9fd…) 를 못 꺼낸다"
 cp -a "$T/snap/REAL" "$RT/$DST" && cp "$T/gt_old.py" "$RT/tools/wad/gb_rigid_separation.py" || die "작은 나무에 실물 부모 · 옛 도구를 못 넣는다"
-( cd "$RT" && GB_RELAX_LEDGER="$T/rt_old.ledger" python3 tools/wad/gb_rigid_separation.py read --relax --dir "$DST" --json "$T/outs/real_read_old.json" ) \
+( cd "$RT" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$T/rt_old.ledger" python3 tools/wad/gb_rigid_separation.py read --relax --dir "$DST" --json "$T/outs/real_read_old.json" ) \
   > "$T/outs/real_read_old.out" 2> "$T/outs/real_read_old.err" || die "고치기 전 도구 read --relax 가 실물 부모에서 실패"
 
 # ── 판독 칸 (③'–⑧) — 시험 폴더에서 다시 돌릴 수 있게 (변이 M2 가 도구만 바꿔 다시 부른다) ──
 restore() { git -C "$C" checkout -q "$FIX" -- "$1" 2>/dev/null; git -C "$C" clean -qfd -- "$1"; }
 cpd() { rm -rf "${C:?}/$2"; mkdir -p "$(dirname "$C/$2")" && cp -a "$1" "$C/$2"; }   # $1 스냅숏 (절대) → $2 저장소 상대 새 자리 (윗 폴더는 만든다)
 prep() {  # $1 부모 · $2 새 폴더 · $3 이름표 → $T/k/$3.{out,err} · 장부 $T/k/$3.ledger · 끝 코드
-  ( cd "$C" && GB_RELAX_LEDGER="$T/k/$3.ledger" python3 "$GT" prepare --rerun --from "$1" --tag 02_open_relax --out "$2" > "$T/k/$3.out" 2> "$T/k/$3.err" )
+  ( cd "$C" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$T/k/$3.ledger" python3 "$GT" prepare --rerun --from "$1" --tag 02_open_relax --out "$2" > "$T/k/$3.out" 2> "$T/k/$3.err" )
 }
 nowrite() { [ ! -e "$C/$2" ] && [ ! -e "$C/$1/rerun_ledger.json" ] && [ ! -e "$T/k/$3.ledger" ]; }
 legacy() { ( cd "$C" && python3 "$PM" legacy --dir "$1" ${3:+"$3"} > "$T/k/$2.leg" 2>&1 ); }   # $1 폴더 · $2 이름표 · [$3 --check]
 rd() {  # $1 폴더 · $2 이름표 · [$3… 덧 인자 (예 --legacy_proof)] → $T/k/$2.sum (RUNNER · REC · FSF · BAD)
-  ( cd "$C" && GB_RELAX_LEDGER="$T/k/$2.ledger" python3 "$GT" read --relax --dir "$1" --json "$T/k/$2.json" "${@:3}" > "$T/k/$2.out" 2> "$T/k/$2.err" )
+  ( cd "$C" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$T/k/$2.ledger" python3 "$GT" read --relax --dir "$1" --json "$T/k/$2.json" "${@:3}" > "$T/k/$2.out" 2> "$T/k/$2.err" )
   python3 - "$T/k/$2.json" > "$T/k/$2.sum" 2>&1 <<'PY'
 import json, sys
 try:
@@ -474,6 +477,35 @@ r1ok() {  # $1 요약 · $2 새 폴더 · [$3 넘긴 블록 번호 (기본 3 = �
   ( cd "${4:-$C}/$2" && sha256sum -c --quiet SHA256SUMS )
 }
 has() { grep -qF -- "$2" "$1"; }
+mkman() {  # $1 = 구 러너 부모 (저장소 상대) → $T/k/manual.json — 값이 다 맞는 손 증명 (--legacy_proof · FO P0-2 꼴 · Codex GM P/proof.py 의 manual.json 과 같은 칸)
+  python3 -B - "$C/$1" "$T/k/manual.json" "$REPO/tools/wad" <<'PY'
+import hashlib, json, os, sys
+d, o, w = sys.argv[1:4]
+sys.path.insert(0, w)
+import gb_rigid_separation as g
+sha = lambda f: hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()
+ct = "01_gb_relax"
+m = {"job_id": g.LEGACY_010_JOB_ID, "job_name": g.LEGACY_010_JOB_NAME, "parent_inputs_sha256_file_sha256": sha("SHA256SUMS"),
+     "parent_pseudo_sha256": sha("PSEUDO_SHA256"), "parent_chain_log_sha256": sha("chain.log"), "parent_done_sha256": sha("done.txt")}
+json.dump(dict(m, sacct_line="%s|%s|FAILED|4:0" % (g.LEGACY_010_JOB_ID, g.LEGACY_010_JOB_NAME), carried_outputs_sha256={ct: sha(ct + ".out")},
+               carried_step_success={ct: dict(m, step_rc=0, in_sha256=sha(ct + ".in"), out_sha256=sha(ct + ".out"))}), open(o, "w"))
+PY
+}
+json_near() {  # $1 · $2 = JSON — 값이 다 같다 · rmsd_A 만 상대 1e-12 안에서 다를 수 있다 (고치기 전 도구 = 내장 sum — python 3.11 · 3.12 끝자리가 갈린다 · 12-17 리뷰 GM P1-3)
+  python3 -B - "$1" "$2" <<'PY'
+import json, sys
+a, b = (json.load(open(p)) for p in sys.argv[1:3])
+def eq(x, y, k=None):
+    if isinstance(x, dict) and isinstance(y, dict):
+        return x.keys() == y.keys() and all(eq(x[q], y[q], q) for q in x)
+    if isinstance(x, list) and isinstance(y, list):
+        return len(x) == len(y) and all(eq(u, v, k) for u, v in zip(x, y))
+    if k == "rmsd_A" and type(x) is float and type(y) is float:
+        return abs(x - y) <= 1e-12 * max(1.0, abs(x), abs(y))
+    return type(x) is type(y) and x == y
+sys.exit(0 if eq(a, b) else 1)
+PY
+}
 E64=$(printf 'e%.0s' $(seq 64)); D64=$(printf 'd%.0s' $(seq 64))
 WANT_B1="멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (02_open_relax.postcheck OUT_SHA256 불일치) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)"
 lneg() {  # $1 이름표 · $2 증명 거부 까닭 조각 · $3 바꾸기 (eval · $X = 사본) · [$4 = noraw] — 사본에 증명을 먼저 내고 폴더를 바꾼다
@@ -582,6 +614,10 @@ run_checks() {
   chk "⑤ 음성 VERDICT=NOT_EXIT_STOP — 거부 · prepare rc 2" lneg n6 "≠ VERDICT=EXIT_STOP" 'sed -i "s/^VERDICT=EXIT_STOP$/VERDICT=NOT_EXIT_STOP/" "$C/$X/collect_402147.txt"'
   chk "⑤ 음성 collect 없음 — 필수 파일 없음 · prepare rc 2 (증명 파일이 남아 있어도)" lneg n7 "필수 파일 없음 ['collect_402147.txt']" 'rm "$C/$X/collect_402147.txt"'
   chk "⑤ 음성 sacct 없음 — 필수 파일 없음 (잡 폴더 밖 증인 없음 → 받지 않는다) · prepare rc 2" lneg n8 "필수 파일 없음 ['sacct_402147.txt']" 'rm "$C/$X/sacct_402147.txt"'
+  cpd "$T/snap/L1" "${L}_g9"; rm -f "$C/${L}_g9/legacy_parent_proof.json"; legacy "${L}_g9" g9w   # 증명은 이 폴더 이름으로 다시 (⑤ 양성과 같은 꼴 — 전 판 도구면 발급된다)
+  ( cd "$C" && GB_RELAX_LEDGER="$T/k/g9.ledger" python3 "$GT" prepare --rerun --from "${L}_g9" --tag 02_open_relax --out "${OUTR1}_g9" > "$T/k/g9.out" 2> "$T/k/g9.err" ); rc=$?; LAST=$T/k/g9.err
+  chk "⑤ 음성 (12-17 리뷰 GM P2-g) 공식 prepare --rerun 에 GB_RELAX_LEDGER (시험 스위치 없음 · 부모 장부 없음 = 지운 꼴 · 증명은 맞음) — rc 2 · 'GB_RELAX_LEDGER 가 있다' · 쓴 것 없음 (새 폴더 · 부모 장부 · 그 장부 · 공용 장부)" \
+    eval '[ "$rc" = 2 ] && has "$T/k/g9.err" "GB_RELAX_LEDGER 가 있다" && nowrite "${L}_g9" "${OUTR1}_g9" g9 && [ ! -e "$C/.gb_relax_ledger.json" ]'
   cpd "$T/snap/L1" "${L}_nm"; rm -f "$C/${L}_nm/legacy_parent_proof.json"; legacy "${L}_nm" nmw
   mv "$PM" "$T/pm.away"; prep "${L}_nm" "${OUTR1}_nm" nm; rc=$?; mv "$T/pm.away" "$PM"; LAST=$T/k/nm.err
   chk "⑤ 증명 모듈 파일이 없으면 — prepare rc 2 · '못 읽는다' · 쓴 것 없음 (닫힌 쪽)" \
@@ -627,6 +663,16 @@ run_checks() {
   mkrc "$DST" 01_gb_relax; rd "$CA" a9 --legacy_proof /dev/null; restore "$DST"; LAST=$T/k/a9.sum
   chk "⑥ 음성 구 러너 부모에 손 영수증 + --legacy_proof /dev/null — 그래도 legacy_hand_receipt · 실행기 불통 (2026-12-16 리뷰 GL R8 · 전 판은 손 영수증 길로 넘어감)" \
     eval 'grep -qx "REC carried:01_gb_relax legacy_hand_receipt" "$T/k/a9.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a9.sum"'
+  mkman "$DST"; rd "$CA" a13 --legacy_proof "$T/k/manual.json"; LAST=$T/k/a13.sum
+  chk "⑥ 대조 (12-17 리뷰 GM P2-e) 손 증명 (--legacy_proof · 값이 다 맞음 · 부모에 실행기 기록 없음) — 옮겨 온 01 legacy_ok" \
+    eval 'grep -qx "REC carried:01_gb_relax legacy_ok" "$T/k/a13.sum"'
+  printf 'STEP=01_gb_relax\nRC=4\n' > "$C/$DST/01_gb_relax.postcheck"; rd "$CA" a14 --legacy_proof "$T/k/manual.json"; rd "$CA" a14b; restore "$DST"; LAST=$T/k/a14.sum
+  chk "⑥ 음성 (GM P2-e · Codex legacy_carry_.postcheck) 구 러너 부모에 01_gb_relax.postcheck + 손 증명 (값이 다 맞음) — 손 증명 길 전에 legacy_hand_receipt · 실행기 불통 (자동 길도 같다 · 전 판은 손 증명이면 legacy_ok)" \
+    eval '( for k in a14 a14b; do grep -qx "REC carried:01_gb_relax legacy_hand_receipt" "$T/k/$k.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/$k.sum" || exit 1; done )'
+  rm -f "$C/$DST/legacy_parent_proof.json" "$C/$DST/collect_402147.txt"; printf 'STEP=02_open_relax\nRC=4\n' > "$C/$DST/02_open_relax.postcheck"
+  rd "$CA" a15 --legacy_proof "$T/k/manual.json"; restore "$DST"; LAST=$T/k/a15.sum
+  chk "⑥ 음성 (GM P2-e) 부모 (구 러너 표지 뺌) 에 다른 단계 (02) 사후 검사 + 손 증명 — legacy_hand_receipt · '부모실행기기록있음(손증명거부)' · 실행기 불통 (전 판은 legacy_ok)" \
+    eval 'grep -qx "REC carried:01_gb_relax legacy_hand_receipt" "$T/k/a15.sum" && grep -q "^BAD .*carried:01_gb_relax:부모실행기기록있음(손증명거부)" "$T/k/a15.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a15.sum"'
   # ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 — STOPPED 빼고 RC=0 (agy A-P1-2 (a) 꼴 · 2026-12-16 R8)
   x=${L}_h8; cpd "$T/snap/REAL" "$x"; rm -f "$C/$x/STOPPED.txt"; sed -i 's/^RC=4 /RC=0 /' "$C/$x/done.txt"; mkrc "$x" 01_gb_relax; mkrc "$x" 02_open_relax
   rd "$x" h8; rd "$x" h8b --legacy_proof /dev/null; LAST=$T/k/h8.sum
@@ -691,17 +737,16 @@ run_checks() {
     eval '[ "$rc" = 2 ] && has "$T/k/rh.err" "구 러너 회수 폴더의 02_open_relax.postcheck — 옛 실행기는 사후 검사를 쓰지 않는다 (손으로 만든 증명 거부)" && nowrite "${L}_rh" "${OUTR1}_rh" rh'
   # 실제 자리 (작은 나무 · 도구 = 지금 판 · 변이 M2 면 변이본)
   rm -rf "${RT:?}/$DST" "${RT:?}/$OUTR1"; cp -a "$T/snap/REAL" "$RT/$DST" && cp "$GT" "$RT/tools/wad/gb_rigid_separation.py" && cp "$PM" "$RT/tools/wad/gb_relax_parent_proofs.py"
-  ( cd "$RT" && GB_RELAX_LEDGER="$T/k/rr.ledger" python3 tools/wad/gb_rigid_separation.py read --relax --dir "$DST" --json "$T/k/rr.json" > "$T/k/rr.out" 2> "$T/k/rr.err" ); rc=$?; LAST=$T/k/rr.err
-  chk "⑧ 실물 부모 read --relax (증명 전) — rc 0 · JSON · 화면 · 오류 줄 = 고치기 전 도구 (d9fd…) 와 바이트 같음 · 저장소 판독 기록 (de0a690c8) 이 있으면 그것과도" \
-    eval '[ "$rc" = 0 ] && cmp -s "$T/k/rr.json" "$T/outs/real_read_old.json" && cmp -s "$T/k/rr.out" "$T/outs/real_read_old.out" && cmp -s "$T/k/rr.err" "$T/outs/real_read_old.err" &&
-      { [ ! -e "$REPO/$RAWP/gbrlx010_402147_read_2026_12_15/read_relax.json" ] || { cmp -s "$REPO/$RAWP/gbrlx010_402147_read_2026_12_15/read_relax.json" "$T/k/rr.json" &&
-        cmp -s "$REPO/$RAWP/gbrlx010_402147_read_2026_12_15/read_relax_stdout.txt" "$T/k/rr.out"; }; }'
+  ( cd "$RT" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$T/k/rr.ledger" python3 tools/wad/gb_rigid_separation.py read --relax --dir "$DST" --json "$T/k/rr.json" > "$T/k/rr.out" 2> "$T/k/rr.err" ); rc=$?; LAST=$T/k/rr.err
+  chk "⑧ 실물 부모 read --relax (증명 전) — rc 0 · JSON · 화면 = 저장소 판독 기록 (de0a690c8) 과 바이트 같음 (python 판과 상관없이 — 12-17 리뷰 GM P1-3 math.fsum) · 고치기 전 도구 (d9fd…) 와 화면 · 오류 줄 바이트 같음 · JSON 은 rmsd_A 끝자리만 (상대 ≤ 1e-12)" \
+    eval '[ "$rc" = 0 ] && cmp -s "$REPO/$RAWP/gbrlx010_402147_read_2026_12_15/read_relax.json" "$T/k/rr.json" && cmp -s "$REPO/$RAWP/gbrlx010_402147_read_2026_12_15/read_relax_stdout.txt" "$T/k/rr.out" &&
+      cmp -s "$T/k/rr.out" "$T/outs/real_read_old.out" && cmp -s "$T/k/rr.err" "$T/outs/real_read_old.err" && json_near "$T/k/rr.json" "$T/outs/real_read_old.json"'
   ( cd "$RT" && python3 tools/wad/gb_relax_parent_proofs.py legacy --dir "$DST" > "$T/k/rw.leg" 2>&1 ); rc=$?; LAST=$T/k/rw.leg
   chk "⑧ 실물 부모 legacy --dir — rc 0 · 증명 sha256 = 미리 낸 값 (1b51c8cd…) · 저장소에 증명이 들어와 있으면 그것과 바이트 같음" \
     eval '[ "$rc" = 0 ] && [ "$(sha "$RT/$DST/legacy_parent_proof.json")" = "$REAL_PROOF_SHA" ] && { [ ! -e "$REAL/legacy_parent_proof.json" ] || cmp -s "$REAL/legacy_parent_proof.json" "$RT/$DST/legacy_parent_proof.json"; }'
   ( cd "$RT" && python3 tools/wad/gb_relax_parent_proofs.py legacy --dir "$DST" --check > "$T/k/rc.leg" 2>&1 ); rc=$?; LAST=$T/k/rc.leg
   chk "⑧ 실물 부모 legacy --check — rc 0 (증명 = 폴더에서 다시 낸 것)" test "$rc" = 0
-  ( cd "$RT" && GB_RELAX_LEDGER="$T/k/rp.ledger" python3 tools/wad/gb_rigid_separation.py prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" > "$T/k/rp.out" 2> "$T/k/rp.err" ); rc=$?
+  ( cd "$RT" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$T/k/rp.ledger" python3 tools/wad/gb_rigid_separation.py prepare --rerun --from "$DST" --tag 02_open_relax --out "$OUTR1" > "$T/k/rp.out" 2> "$T/k/rp.err" ); rc=$?
   r1sum "$OUTR1" "$DST" "$T/outs/real.json" "$RT" > "$T/k/rp.sum" 2>&1; LAST=$T/k/rp.err
   chk "⑧ 실물 부모 prepare --rerun — rc 0 · 새 입력 = 카드 R1 꼴 · 좌표 = 실물 02 .out 마지막 다 쓰인 블록 ($RBLK/$RNBLK · 따로 읽음 · < 1e-9 Å · 원소 순서 같음) · 봉인 sha256sum -c" \
     eval '[ "$rc" = 0 ] && has "$T/k/rp.out" "(블록 $RBLK · 뒤에 안 쓴 블록 $((RNBLK - RBLK)))" && r1ok "$T/k/rp.sum" "$OUTR1" "$RBLK" "$RT" && grep -qx "ELS True" "$T/k/rp.sum"'
@@ -735,12 +780,13 @@ PY
 ) || die "M1 변이를 못 만든다"
   r1=0; t1=0; g1=""
   for m in "$M1"/muts/*.py; do
+    [ -n "${E2E_M2_ONLY:-}" ] && break   # M2 만 골라 돌릴 때 (E2E_M2_ONLY) M1 은 건너뛴다
     t1=$((t1+1)); cp "$m" "$M1/tree/tools/wad/gb_relax_parent_proofs.py"
     if timeout 120 python3 "$M1/tree/tools/wad/gb_relax_parent_proofs.py" --selftest > "$M1/out.txt" 2>&1; then
       g1="$g1 $(basename "$m" .py)"; echo "  ✗ M1 초록 — $(basename "$m" .py) ($(tail -n 1 "$M1/out.txt"))"
     else r1=$((r1+1)); fi
   done
-  [ "$t1" = "$N1" ] || g1="$g1 (만든 수 $N1 ≠ 돈 수 $t1)"
+  [ -n "${E2E_M2_ONLY:-}" ] || [ "$t1" = "$N1" ] || g1="$g1 (만든 수 $N1 ≠ 돈 수 $t1)"
   echo "M1 증명 모듈 가드 변이 $r1/$t1 빨강${g1:+ · 초록:$g1}"
   # M2 — 판독 도구 고리 (2026-12-15) → 이 시험 판독 칸 (③'–⑧)
   M2W=(); M2O=(); M2N=()
@@ -767,7 +813,7 @@ PY
   m2 "남의 잡 pseudo_local 검사 끔 (R7)" '    if len(parts) < 3 or parts[-3] not in names:' '    if False:'
   m2 "옮겨 온 단계 구 러너 길 끔" $'    if not _legacy_mode(cdir):\n        return None' $'    if True:\n        return None'
   m2 "옮겨 온 단계 — --legacy_proof 를 주면 손 영수증 거부 앞에서 None (R8 되돌림)" $'    if not _legacy_mode(cdir):\n        return None' $'    if legacy_proof or not _legacy_mode(cdir):\n        return None'
-  m2 "구 러너 부모 손 영수증 거부 끔" $'    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):\n        return "legacy_hand_receipt"' $'    if False:\n        return "legacy_hand_receipt"'
+  m2 "구 러너 부모 손 영수증 거부 끔 (12-17 GM: 합친 줄에서 이 단계 기록만 빼고 봄)" '    if _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 다른 단계의 영수증 · 사후 검사도' '    if [x for x in _runner_records(cdir) if not x.startswith(ct + ".")]:'
   m2 "구 러너 부모 증명 없으면 오늘 길 — 끔" $'    if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):\n        return None' $'    if False:\n        return None'
   m2 "구 러너 회수 폴더 자체의 손 영수증 거부 끔 (R8)" '    if hand:   # 2026-12-16 리뷰 GL R8' '    if False:   # 2026-12-16 리뷰 GL R8'
   m2 "옮겨 온 단계 증명 결과 무시" '    return ("legacy_parent_proof", []) if ok_c else' '    return ("legacy_parent_proof", []) if True else'
@@ -779,12 +825,16 @@ PY
   m2 "사후 검사 OUT 을 옛 꼴로" '        ok_r, why_r = _redaction_ok(dirpath, f"{tag}.postcheck", out_path, kv["OUT_SHA256"])' '        ok_r, why_r = False, None'
   m2 "사후 검사 거부 덧말 뺌" '            return False, f"{tag}.postcheck OUT_SHA256 불일치" + (f" (가린 회수 증명 거부: {why_r})" if why_r else "")' '            return False, f"{tag}.postcheck OUT_SHA256 불일치"'
   m2 "사후 검사 PP 출처 끔" $'    if why_ps:\n        head = ' $'    if False:\n        head = '
+  m2 "GM P2-e 구 러너 부모 — 다른 단계 실행기 기록이 있어도 손 증명 길로" '    if _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 다른 단계의 영수증 · 사후 검사도' '    if False:'
+  m2 "GM P2-e 부모 — 실행기 기록이 있어도 손 증명 (--legacy_proof) 받음" '            if legacy_proof and os.path.exists(legacy_proof) and _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 부모에 어느 단계든 영수증 · 사후 검사' '            if False:'
+  m2 "GM P2-g 시험 스위치 없이도 GB_RELAX_LEDGER 받음" '        if os.environ.get(LEDGER_TEST_SWITCH) != "1":' '        if False:'
   m2 "증명 모듈 못 읽으면 받음" '        return False, f"gb_relax_parent_proofs.py 를 못 읽는다 ({e})"' '        return True, None'
   ORIG=$T/gt.orig; cp "$GT" "$ORIG"
   b0=$bad; run_checks > "$T/m2_base.log" 2>&1
   [ "$bad" = "$b0" ] || { cat "$T/m2_base.log"; die "M2 기준 (변이 없음) 판독 칸이 빨갛다 — 변이를 셀 수 없다"; }
   r2=0; t2=0; g2=""
   for i in "${!M2O[@]}"; do
+    [ -z "${E2E_M2_ONLY:-}" ] || [[ "${M2W[$i]}" =~ $E2E_M2_ONLY ]] || continue   # 이름 정규식으로 골라 돌리기 (12-17 · 바뀐 고리만 — 전수는 비우고)
     t2=$((t2+1)); MF=$T/m2_$i.py
     if ! python3 - "$ORIG" "$MF" "${M2O[$i]}" "${M2N[$i]}" <<'PY'
 import sys

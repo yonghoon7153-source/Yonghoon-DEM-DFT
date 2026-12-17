@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · 잡 환경 셋 · 큐 먼저 · 2026-12-15"
 date: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 160/160 · 변이 111/111 · ① ✓ 줄 libmpi 는 파일 이름만 (리뷰 GL R15 · 12-16) · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
+status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 168/168 · 변이 119/119 · ① ✓ 줄 libmpi 는 파일 이름만 (리뷰 GL R15 · 12-16) · 큐 = bash 무늬 · 판 받기 = 이 세션 전용 ref (리뷰 GM P2-f · P2-b · 12-17) · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -32,6 +32,11 @@ evidenceScope: multi-source-primary
    (12-17 대피) 두 블록의 `B=` 를 `claude/evac-2026-12-16` 으로 — 대피 동안 원격 블록은 friendly 로 받지 않아요 (새 커밋이 안 보여요) · 복귀 뒤에는 friendly 로 되돌려요 (4. 는 12-15 기록 그대로).
 7. **(12-16 · 리뷰 GL R15) ① ✓ 줄의 libmpi 는 파일 이름만 찍어요** (`libmpi libmpi.so.40` 꼴). 12-15 밤 판은 `$HOME` 과 실제 경로 (`cd ~ && pwd -P`) 를 `~` 로 줄였는데,
    HOME 끝에 `/` 가 붙거나 (`HOME=/…/acct/`) 중간 폴더가 링크 (`~/apps` → 다른 곳) 면 계정 이름이 든 경로를 그대로 찍었어요 (시험 c28d · c28e 가 옛 판에서 빨개요).
+
+8. **(12-17 · 리뷰 GM P2-f) 큐 이름 대조를 bash 무늬로 해요** — `case $'\n'"$SQ" in *$'\n'gbrlx*|*$'\n'r0p*)` (조회에 성공한 목록의 줄 머리). 전 판 `! printf … | grep -qE '^(gbrlx|r0p)'` 은
+   grep 이 깨지면 (끝 코드 2) `!` 가 그것을 '없음' 으로 바꿔 큐에 2 단계 잡이 있어도 냈어요. 지금은 '무늬에 안 걸림' 만 '없음' 이고, `squeue` 조회 실패는 전처럼 멈춰요 (grep 은 멈춤 줄에 이름을 찍는 데만 써요).
+9. **(12-17 · 리뷰 GM P2-b) 판 받기를 이 세션 전용 ref 로 해요** — `refs/gbfetch/s<셸 번호>-<난수>` 로 받아 그 SHA (`REV`) 를 잡고 ref 는 바로 지운 뒤 worktree 를 `REV` 로 (있으면 `checkout --detach "$REV"` · 없으면 `worktree add … "$REV"`).
+   전 판은 공용 `FETCH_HEAD` 를 읽어서, 같은 저장소 (worktree) 에서 다른 세션이 그사이 fetch 하면 남의 판으로 옮길 수 있었어요. 가지 (`claude/evac-2026-12-16`) 는 그대로예요.
 
 봉인 검사 (세 폴더 `SHA256SUMS` · 그 폴더 입력 · R0 줄 · 정본 PP 목록 `c307ced3…` · `~/work/pseudo` · 실행기 `a2c302fd…`) 는 §19 와 한 글자도 안 바꿨어요 (시험이 §19 의 줄 그대로인지 봐요).
 
@@ -67,7 +72,7 @@ B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
 EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
 ( echo "== ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } \
- && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+ && { case $'\n'"$SQ" in *$'\n'gbrlx*|*$'\n'r0p*) echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false;; esac; } \
  && { TL=$(sinfo -h -p rtx3090 -o %l) || { echo "⛔ sinfo 조회 실패 — 파티션 시간 한도 확인 불가"; false; }; } \
  && { printf '%s\n' "$TL" | awk 'NF { n++; s = $1; if (s == "infinite" || s == "UNLIMITED") next; d = 0; if (s ~ /^[0-9]+-[0-9]+:[0-9]+:[0-9]+$/) { d = substr(s, 1, index(s, "-") - 1); s = substr(s, index(s, "-") + 1) } else if (s !~ /^[0-9]+:[0-9]+:[0-9]+$/) { bad = 1; next }; split(s, t, ":"); if (d * 86400 + t[1] * 3600 + t[2] * 60 + t[3] < 604800) bad = 1 } END { exit !(n > 0 && !bad) }' || { echo "⛔ 파티션 rtx3090 시간 한도 '$(printf '%s' "$TL" | tr '\n' ' ')' 가 7-00:00:00 보다 짧거나 못 읽는다 — -t 7-00:00:00 제출 불가"; false; }; } \
  && { C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; [ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 은 --export 를 쉼표로 자른다 · 그 경로를 빼거나 쉼표 없는 경로로 옮긴 셸에서 다시 붙인다"; false; }; } \
@@ -76,9 +81,10 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
  && { LM=${LM##*/}; echo "  ✓ 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
- && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
+ && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (이 세션 전용 ref 로 받아 SHA 고정 · 메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
- && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && FR=refs/gbfetch/s$$-$RANDOM && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then GR=$W; else GR=$MAIN; fi; } && git -C "$GR" fetch -q origin "+refs/heads/$B:$FR" && REV=$(git -C "$GR" rev-parse --verify -q "$FR^{commit}") && git -C "$GR" update-ref -d "$FR" \
+ && { if [ "$GR" = "$W" ]; then git -C "$W" checkout -q --detach "$REV"; else git -C "$MAIN" worktree add -q --detach "$W" "$REV"; fi; } \
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
  && echo "== ③ 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 111_0.45 입력 · R0 통과 (NGPU=3 16.62 GB) · 정본 PP 목록 · pseudo · 실행기 sha256" \
  && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
@@ -110,7 +116,7 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && echo "  ⚠ 메모리 위험 — 110 R0 어림 19.76 GB/장 (4 장) · 010 (402147) 은 실측 21.5 GB/장으로 R0 어림 16.94 보다 +4.6 GB 컸다 · 같은 차이면 110 은 ≈ 24.3 GB/장 = RTX 3090 24 GB 를 넘을 수 있다 (카드 · 장 수는 안 바꿨다)" \
  && { [ "$OKV" = 1 ] || { echo "⛔ OK110=1 이 없다 — 위 위험을 알고 내기로 1저자가 정했으면 셸에 OK110=1 을 친 다음 블록을 다시 붙인다 (블록을 붙이면 OK110 은 지워진다)"; false; }; } \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } \
- && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+ && { case $'\n'"$SQ" in *$'\n'gbrlx*|*$'\n'r0p*) echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false;; esac; } \
  && { TL=$(sinfo -h -p rtx3090 -o %l) || { echo "⛔ sinfo 조회 실패 — 파티션 시간 한도 확인 불가"; false; }; } \
  && { printf '%s\n' "$TL" | awk 'NF { n++; s = $1; if (s == "infinite" || s == "UNLIMITED") next; d = 0; if (s ~ /^[0-9]+-[0-9]+:[0-9]+:[0-9]+$/) { d = substr(s, 1, index(s, "-") - 1); s = substr(s, index(s, "-") + 1) } else if (s !~ /^[0-9]+:[0-9]+:[0-9]+$/) { bad = 1; next }; split(s, t, ":"); if (d * 86400 + t[1] * 3600 + t[2] * 60 + t[3] < 604800) bad = 1 } END { exit !(n > 0 && !bad) }' || { echo "⛔ 파티션 rtx3090 시간 한도 '$(printf '%s' "$TL" | tr '\n' ' ')' 가 7-00:00:00 보다 짧거나 못 읽는다 — -t 7-00:00:00 제출 불가"; false; }; } \
  && { C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; [ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 은 --export 를 쉼표로 자른다 · 그 경로를 빼거나 쉼표 없는 경로로 옮긴 셸에서 다시 붙인다"; false; }; } \
@@ -119,9 +125,10 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
  && { LM=${LM##*/}; echo "  ✓ OK110=1 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
- && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
+ && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (이 세션 전용 ref 로 받아 SHA 고정 · 메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
- && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && FR=refs/gbfetch/s$$-$RANDOM && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then GR=$W; else GR=$MAIN; fi; } && git -C "$GR" fetch -q origin "+refs/heads/$B:$FR" && REV=$(git -C "$GR" rev-parse --verify -q "$FR^{commit}") && git -C "$GR" update-ref -d "$FR" \
+ && { if [ "$GR" = "$W" ]; then git -C "$W" checkout -q --detach "$REV"; else git -C "$MAIN" worktree add -q --detach "$W" "$REV"; fi; } \
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
  && echo "== ③ 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 110_0.47 입력 · R0 통과 (NGPU=4 19.76 GB) · 정본 PP 목록 · pseudo · 실행기 sha256" \
  && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
@@ -190,9 +197,12 @@ GPU    3 장 · 최대 … GB / 24 (장마다) · R0 문턱 23 GB
 
 ## 시험
 
-`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **160/160** (구조 30 · gbrlx111 48 경우 · gbrlx110 51 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i · 12-15 밤 링크 홈 경우 셋 c28 · c28b · c28c ·
-12-16 리뷰 GL R15 경우 둘 c28d (링크 HOME 끝에 `/`) · c28e (중간 폴더 링크) 와 구조 '✓ 줄은 libmpi 파일 이름만' 더함 — 12-15 밤 판 블록으로 돌리면 c28d · c28e 가 계정 폴더가 든 경로를 찍어 빨개요) ·
-`--mutate` → **변이 111/111 빨강** (111 54 · 110 57 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 · 파일 이름만 찍기 빼기 ×5 (c28 – c28e) · `${LM#*/}` 로 바꾸기 · 12-15 밤 판 가림으로 되돌리기 ×2 (c28d · c28e)) ·
+`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **168/168** (구조 32 · gbrlx111 51 경우 · gbrlx110 54 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i · 12-15 밤 링크 홈 경우 셋 c28 · c28b · c28c ·
+12-16 리뷰 GL R15 경우 둘 c28d (링크 HOME 끝에 `/`) · c28e (중간 폴더 링크) 와 구조 '✓ 줄은 libmpi 파일 이름만' 더함 — 12-15 밤 판 블록으로 돌리면 c28d · c28e 가 계정 폴더가 든 경로를 찍어 빨개요 ·
+12-17 리뷰 GM 경우 셋 c08h (큐에 gbrlx111 · 큐 이름 grep 이 깨짐 → 멈춤) · c01f · c02f (fetch 직후 다른 세션이 `FETCH_HEAD` 를 옛 판으로 덮음 → 끝 판으로 냄) 와 구조 '공용 FETCH_HEAD 안 씀 · 이 세션 전용 ref' 더함 —
+12-16 판 블록 (`S2V2_DOC=`) 으로 돌리면 168 중 10 이 빨개요: 새 경우 셋 × 두 면 · 구조 넷) ·
+`--mutate` → **변이 119/119 빨강** (111 58 · 110 61 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 · 파일 이름만 찍기 빼기 ×5 (c28 – c28e) · `${LM#*/}` 로 바꾸기 · 12-15 밤 판 가림으로 되돌리기 ×2 (c28d · c28e) ·
+큐 무늬 끄기 · 이름 셋만 · `r0p` 빼기 · `gbrlx0` 만 · 첫 줄 못 봄 · 전 판 grep 줄로 되돌리기 · 판 받기를 전 판 `FETCH_HEAD` 줄로 되돌리기 ×2 · checkout 빼기) ·
 공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **20/20** (s16 · s17 = 드라이버에도 링크된 진짜 ELF · 로그인 노드엔 없음 / GPU 노드엔 있음 · s18 = 시험 ldd 가 진짜 ldd 와 같은 출력 · s19 = 호스트 흉내 캐시 안에서도 가짜 이름이 안 풀림) (음성 포함 · 부품을 일부러 깬 꼴마다 빨강 확인).
 리뷰 GL R20 (A-P2-4) 확인: 시스템 캐시에 `libmpi.so.40` · `libcudart.so.12` · `libcuda.so.1` 이 있는 호스트를 흉내 (`unshare -m` 안에서 ld.so.cache 바꿔 끼움) 내면 12-15 판 시험은 154 중 144 (c26 · c26b · c26f · c26g · c26h 가 두 면 다 거짓 빨강) 이고, 지금 판은 160/160 이에요.
 

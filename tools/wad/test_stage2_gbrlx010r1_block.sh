@@ -15,6 +15,7 @@
 # 블록의 EXP_SUMS (자리표시든 채운 값이든) 는 시험 폴더 값으로, 정본 PP 목록 sha256 은 가짜 P/Cl 목록 값으로 바꿔 끼운다.
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16 · 옛 판 → r1 판 두 커밋) · squeue · sinfo · sbatch · sacct ·
+#       git (c01f · c02f — 진짜 git 을 감싸 fetch 뒤 그 저장소 FETCH_HEAD 를 옛 판으로 덮는다 · 12-17 리뷰 GM P2-b) · grep (c08h — 큐 이름 grep 만 끝 코드 2 · GM P2-f) ·
 #       pw.x (블록 경우 = 진짜 ELF · \$TK_MPI_SO · \$TK_CUDART_SO (호스트에 없을 soname — 리뷰 GL R20) · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) ·
 #       시험 폴더의 부모 잡 = bash 가짜 + 가짜 ldd) · mpirun · nvidia-smi · hostname · P/Cl UPF (li/s 는 진짜 UPF) ·
 #       링크 HOME (c27 · c27b · c27c — HOME 은 실제 폴더를 가리키는 링크 · ibb 12-15 꼴 · c27d = 그 링크 HOME 끝에 / · c27e = ~/apps 가 다른 곳을 가리키는 중간 링크 — 리뷰 GL R15) ·
@@ -42,6 +43,7 @@ BR=claude/evac-2026-12-16
 PH=FILL_AFTER_PREPARE_RERUN
 RUNNER_PIN=a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3
 MODE=${1:-test}
+REAL_GIT=$(command -v git); REAL_GREP=$(command -v grep)
 # shellcheck source=tools/wad/stage2_submit_testkit.sh
 . "$REPO/tools/wad/stage2_submit_testkit.sh"
 
@@ -135,7 +137,7 @@ EOF
   cp "$REPO/$INP/010_0.25/PSEUDO_SHA256" "$FX/repo/$RAWD/PSEUDO_SHA256"
   canon=$(sha256sum < "$FX/repo/$RAWD/PSEUDO_SHA256" | cut -c1-64)
   for x in "$FX/repo/$RAWD"/*.receipt "$FX/repo/$RAWD"/*.postcheck; do [ -e "$x" ] && sed -i "s/^PP_SHA256=[0-9a-f]\{64\}$/PP_SHA256=$canon/" "$x"; done
-  ( cd "$FX/repo" && GB_RELAX_LEDGER="$FX/ledger.json" python3 -B tools/wad/gb_rigid_separation.py prepare --rerun --from "$RAWD" --tag 02_open_relax --out "$R1" ) > "$FX/prep.log" 2>&1
+  ( cd "$FX/repo" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER="$FX/ledger.json" python3 -B tools/wad/gb_rigid_separation.py prepare --rerun --from "$RAWD" --tag 02_open_relax --out "$R1" ) > "$FX/prep.log" 2>&1
   FX_PREP_RC=$?
   [ -f "$FX/repo/$R1/02_open_relax_r1.in" ] || return 0
   # 아이 (r1) 출력 — 수렴 (실행기 종단 · 끝난 감시 화면) · 진행 중 (도는 감시 화면) · 값은 가짜
@@ -458,20 +460,59 @@ c27e() { mk_case c27e; mkdir -p "$CUR/data/zz_acct_c27e" && PHY=$(cd "$CUR/data/
   chk "c27e 양성 (중간 폴더 링크 · LD 가 실제 경로 · 시험 ldd) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 실제 경로 · 그 폴더 이름 · HOME 없음" \
     eval 'submitted && no_leak'; }
 
-CASES="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c11b c11c c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c21b c22 c22b c23 c23b c24 c24b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c27 c27b c27c c27d c27e"
+fake_fetch_head() {  # $1 = 남의 커밋 — 진짜 fetch 뒤 그 저장소 (worktree) 의 FETCH_HEAD 를 덮는다 (다른 세션이 같은 저장소에서 fetch 한 꼴 · 리뷰 GM P2-b)
+  cat > "$CUR/bin/git" <<EOF
+#!/bin/bash
+case " \$* " in *" fetch "*) "$REAL_GIT" "\$@" || exit \$?; printf '%s\t\tbranch foreign\n' "$1" > "\$("$REAL_GIT" -C "\$2" rev-parse --absolute-git-dir)/FETCH_HEAD"; exit 0;; esac
+exec "$REAL_GIT" "\$@"
+EOF
+  chmod +x "$CUR/bin/git"; }
+c01f() { mk_case "c01f"; fake_fetch_head "$OLD"; run_block "${1:-$BLOCK}"
+  chk "c01f 양성 (GM P2-b · worktree 새로 · fetch 직후 다른 세션이 FETCH_HEAD 를 옛 판으로 덮음) — 이 세션 전용 ref 의 끝 판으로 냈다" submitted; }
+c02f() { mk_case "c02f" wt; fake_fetch_head "$OLD"; run_block "${1:-$BLOCK}"
+  chk "c02f 양성 (GM P2-b · 옛 판 worktree · FETCH_HEAD 를 옛 판으로 덮음) — 끝 판으로 옮기고 냈다" submitted; }
+c08h() { mk_case "c08h"; echo gbrlx111 > "$CUR/mock/queue"
+  printf '#!/bin/bash\ncase "$*" in *"(gbrlx|r0p)"*) exit 2;; esac\nexec %q "$@"\n' "$REAL_GREP" > "$CUR/bin/grep" && chmod +x "$CUR/bin/grep"; run_block "${1:-$BLOCK}"
+  chk "c08h 음성 (GM P2-f — 큐에 gbrlx111 · 큐 이름 grep 이 깨짐 rc 2 · 전 판은 '없음' 으로 읽고 냈다) — ① 멈춤 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && has "2단계 잡이 큐에 있다" && [ "$(nsb)" = 0 ] && no_wt'; }
+
+CASES="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c08h c01f c02f c09 c10 c11 c11b c11c c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c21b c22 c22b c23 c23b c24 c24b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c27 c27b c27c c27d c27e"
+
+# 12-17 리뷰 GM 변이 · 구조 원문 — P2-f 큐 (bash 무늬 · 조회에 성공한 목록만 · grep 은 이름 찍기에만) · P2-b 판 받기 (이 세션 전용 ref → SHA 고정 · 공용 FETCH_HEAD 안 씀)
+IFS= read -r QUEUE_OLD <<'EOF'
+ && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+EOF
+IFS= read -r FETCH_NOW1 <<'EOF'
+ && FR=refs/gbfetch/s$$-$RANDOM && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then GR=$W; else GR=$MAIN; fi; } && git -C "$GR" fetch -q origin "+refs/heads/$B:$FR" && REV=$(git -C "$GR" rev-parse --verify -q "$FR^{commit}") && git -C "$GR" update-ref -d "$FR" \
+EOF
+IFS= read -r FETCH_NOW2 <<'EOF'
+ && { if [ "$GR" = "$W" ]; then git -C "$W" checkout -q --detach "$REV"; else git -C "$MAIN" worktree add -q --detach "$W" "$REV"; fi; } \
+EOF
+IFS= read -r FETCH_OLD <<'EOF'
+ && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+EOF
+IFS= read -r QUEUE_NOW <<'EOF'
+ && { case $'\n'"$SQ" in *$'\n'gbrlx*|*$'\n'r0p*) echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false;; esac; } \
+EOF
+NL="\$'\\n'"   # 글자 그대로 $'\n' (큐 줄의 case 무늬)
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=()
   mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); }
   mut c17 'printf '\''%s\n'\'' "$EXP_SUMS" | grep -qxE '\''[0-9a-f]{64}'\'' ||' 'true ||'
   mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; }' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; }'
-  mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qE '\''^(gbrlx|r0p)'\'' ||' 'true ||'
-  mut c08 "grep -qE '^(gbrlx|r0p)' ||" "grep -qxE 'gbrlx(010|111|110)' ||"
-  mut c08f "grep -qE '^(gbrlx|r0p)' ||" "grep -qxE 'gbrlx(010|010r1|111|110)' ||"
-  mut c08g "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^gbrlx' ||"
-  mut c08b "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx(010r|1)|r0p)' ||"
-  mut c08c "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx0|r0p)' ||"
-  mut c08d "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx(0|111)|r0p)' ||"
+  # ── 12-17 리뷰 GM P2-f (큐 = bash 무늬) · P2-b (이 세션 전용 ref · SHA 고정) ──
+  mut c08 '다시 붙인다"; false;; esac; }' '다시 붙인다"; true;; esac; }'
+  mut c08 "*${NL}gbrlx*|*${NL}r0p*)" "*${NL}gbrlx010|*${NL}gbrlx111|*${NL}gbrlx110)"
+  mut c08g "|*${NL}r0p*)" ")"
+  mut c08c "*${NL}gbrlx*|" "*${NL}gbrlx0*|"
+  mut c08f "*${NL}gbrlx*|*${NL}r0p*)" "*${NL}gbrlx010|*${NL}gbrlx010r1|*${NL}gbrlx111|*${NL}gbrlx110)"
+  mut c08b "*${NL}gbrlx*|" "*${NL}gbrlx010r*|*${NL}gbrlx1*|"
+  mut c08d "*${NL}gbrlx*|" "*${NL}gbrlx0*|*${NL}gbrlx111*|"
+  mut c08c "case ${NL}\"\$SQ\" in" 'case "$SQ" in'                                        # 첫 줄 (잡 하나) 을 못 봄
+  mut c08h "$QUEUE_NOW" "$QUEUE_OLD"                                                    # 전 판 (! printf | grep -qE — grep 오류 = '없음')
+  mut c02 'then git -C "$W" checkout -q --detach "$REV";' 'then true;'
+  mut c02f "$FETCH_NOW1"$'\n'"$FETCH_NOW2" "$FETCH_OLD"                                      # 전 판 (공용 FETCH_HEAD)
+  mut c01f "$FETCH_NOW1"$'\n'"$FETCH_NOW2" "$FETCH_OLD"
   mut c19 'TL=$(sinfo -h -p rtx3090 -o %l) || { echo "⛔ sinfo 조회 실패 — 파티션 시간 한도 확인 불가"; false; }; }' 'TL=$(sinfo -h -p rtx3090 -o %l) || true; }'
   mut c18 'END { exit !(n > 0 && !bad) }' 'END { exit 0 }'
   mut c23b '< 604800)' '< 518400)'
@@ -497,7 +538,6 @@ if [ "$MODE" = --mutate ]; then
   mut c27d ' LM=${LM##*/};' "$OLD_HP"   # 12-15 밤 판 그대로 되돌림 — 끝 / 에서 논리 경로를 찍는다
   mut c27e ' LM=${LM##*/};' "$OLD_HP"   # 12-15 밤 판 그대로 되돌림 — 중간 링크에서 실제 경로를 찍는다
   mut c03 '[ -z "$(git -C "$W" status --porcelain)" ] ||' 'true ||'
-  mut c02 'git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD' 'true'
   mut c05 '| sha256sum -c --quiet - )' '| true )'
   mut c05b '&& ( cd "$I" && sha256sum -c --quiet SHA256SUMS )' ''
   mut c24 '[ "$(grep -cE '\''^[0-9a-f]{64}  [0-9][0-9]_[^/ ]+\.in$'\'' "$I/SHA256SUMS")" = 1 ] &&' ''
@@ -568,7 +608,7 @@ IFS= read -r LINE3 <<'EOF'
 B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EOF
 IFS= read -r QUEUE_LINE <<'EOF'
- && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+ && { case $'\n'"$SQ" in *$'\n'gbrlx*|*$'\n'r0p*) echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false;; esac; } \
 EOF
 IFS= read -r COMMA_LINE <<'EOF'
  && { C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; [ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 은 --export 를 쉼표로 자른다 · 그 경로를 빼거나 쉼표 없는 경로로 옮긴 셸에서 다시 붙인다"; false; }; } \
@@ -606,6 +646,8 @@ chk "구조: sbatch 줄 그대로 (-J gbrlx010r1 · 3 장 · CPU 12 · -t 7-00:0
 chk "구조: ALL · NONE · RUN_DIR · PROBE 없음" bash -c '! grep -qE -- "--export=(ALL|NONE)|RUN_DIR|PROBE" <<< "$1"' _ "$BLOCK0"
 chk "구조: 큐 검사 (앞머리 gbrlx · r0p) · 쉼표 검사 · ldd (env -i 셋) 줄 그대로 · sinfo 한도" eval '
   grep -qxF -- "$QUEUE_LINE" <<< "$BLOCK0" && grep -qxF -- "$COMMA_LINE" <<< "$BLOCK0" && grep -qF -- "$LDD_HEAD" <<< "$BLOCK0" && grep -qF "TL=\$(sinfo -h -p rtx3090 -o %l)" <<< "$BLOCK0"'
+chk "구조 (GM P2-b): 공용 FETCH_HEAD 안 씀 · 이 세션 전용 ref 로 받아 SHA (REV) 고정 · worktree = REV (두 줄 그대로)" eval '
+  ! grep -q FETCH_HEAD <<< "$BLOCK0" && grep -qxF -- "$FETCH_NOW1" <<< "$BLOCK0" && grep -qxF -- "$FETCH_NOW2" <<< "$BLOCK0"'
 if [ -n "$V2_111" ]; then
   chk "구조: 큐 줄 · 잡 환경 검사 넷 (쉼표 · ldd · not found · libmpi) = 111 · 110 블록 v2 와 글자 그대로" eval '
     [ "$(env_lines "$BLOCK0" | wc -l)" = 4 ] && [ "$(env_lines "$BLOCK0")" = "$(env_lines "$V2_111")" ] && grep -qxF -- "$QUEUE_LINE" <<< "$V2_111"'
