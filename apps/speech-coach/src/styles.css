@@ -791,7 +791,16 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
 .qcard h2 { font-size: 1.2rem; line-height: 1.38; }
 .live-mascot { flex: none; pointer-events: none; }
 .live-top .live-mascot { margin-left: 8px; }
-.live-top .mascot { max-width: 50px; max-width: min(15vw, 12vh, 72px); }
+.live-top .mascot { max-width: 72px; }
+@supports (width: min(10vw, max(20px, 4rem))) {
+  /* 카메라와 상태 문구를 위한 공간을 남기고 96·120·144px를 같은 배율로 줄인다. */
+  .live-top .live-mascot {
+    --mascot-room: min(37.5vw, 20vh, max(66px, 100vw - 9rem));
+  }
+  .live-top .live-mascot[data-size="s"] { --mascot-ratio: calc(2 / 3); }
+  .live-top .live-mascot[data-size="m"] { --mascot-ratio: calc(5 / 6); }
+  .live-top .mascot { max-width: calc(var(--mascot-room) * var(--mascot-ratio, 1)); }
+}
 .live-mascot .mascot {
   border-radius: 50%;
   background: linear-gradient(158deg, #fff7d6, #ffd892);

@@ -31,6 +31,7 @@ async function open(browser, mode) {
   await p.addInitScript(({key,mode}) => {
     localStorage.setItem(key, JSON.stringify({ settings:{
       useCamera:true, useStt:true, reduceMotion:mode === "noFonts" ? "system" : "on",
+      mascotSize:mode === "legacy" ? "l" : mode === "noFonts" ? "s" : "m",
       remindOn:false, voiceOn:mode === "noFonts", saveVideo:true,
     }}));
     const prop = (o,k,v) => Object.defineProperty(o,k,{ configurable:true, value:v });
@@ -132,6 +133,12 @@ async function layout(p, screen, pairs=sizes) {
         const video = document.querySelector(".preview");
         if (video) {
           const v = video.getBoundingClientRect(), a = document.querySelector(".live-actions").getBoundingClientRect();
+          const avatar = document.querySelector(".live-top .mascot");
+          const box = avatar.getBoundingClientRect(), status = document.querySelector(".live-top .muted").getBoundingClientRect();
+          if (Math.abs(box.width-box.height) > 1 || box.left < status.right-1 || box.bottom > v.top+1 || box.right > w+1)
+            problems.push("camera mascot overlap or distortion");
+          if (scale === 100 && w >= 390 && h >= 768 && Math.abs(box.width-parseFloat(avatar.style.width)) > 1)
+            problems.push("camera mascot size "+box.width+" instead of "+avatar.style.width);
           if (!video.playsInline || !video.muted || !video.srcObject || getComputedStyle(video).objectFit !== "contain" ||
             v.height < 58 || v.width < 100 || v.top < 0 || v.bottom > a.top+1 || v.top < document.querySelector(".live-top").getBoundingClientRect().bottom-1) problems.push("video "+v.width+"×"+v.height);
         }

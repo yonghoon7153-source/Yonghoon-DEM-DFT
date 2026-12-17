@@ -451,7 +451,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const mode = manual ? "수동 연습" : !hasMic ? "카메라만" : !hasCamera ? "마이크만" : "카메라와 마이크";
 
   const mascot = !s.mascotHidden && (
-    <div className="live-mascot">
+    <div className="live-mascot" data-size={s.mascotSize}>
       <Mascot outfit={s.mascotOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
         presenting listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
     </div>
