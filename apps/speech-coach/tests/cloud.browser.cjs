@@ -315,13 +315,14 @@ async function testVoice(browser) {
   const errors = [],
     posted = [];
   let fail = false;
+  let healthError = null;
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("**/*", (r) => {
     const req = r.request(),
       url = new URL(req.url());
     if (url.origin !== site) return r.abort();
     if (url.pathname === "/api/tts") {
-      if (req.method() === "GET") return r.fulfill({ json: { ok: true, voice: "하은" } });
+      if (req.method() === "GET") return r.fulfill(healthError || { json: { ok: true, voice: "하은" } });
       posted.push(req.postDataJSON());
       return fail
         ? r.fulfill({ status: 503, json: { ok: false, code: "quota" } })
@@ -378,6 +379,20 @@ async function testVoice(browser) {
   await page.goto(site + "/");
   await btn(page, "설정").click();
   await page.locator('[data-voice="ready"]').waitFor();
+  for (const [response, reason] of [
+    [{ status: 502, contentType: "text/html", body: "<html>Bad Gateway</html>" }, /음성 서버 응답/],
+    [{ status: 503, json: { ok: false, code: "auth" } }, /Typecast API 인증/],
+    [{ status: 503, json: { ok: false, code: "voice" } }, /하은 음성을 찾지/],
+    [{ status: 422, json: { ok: false, code: "format" } }, /Typecast 요청 형식/],
+    [{ status: 503, json: { ok: false, code: "upstream" } }, /Typecast 서비스에 오류/],
+  ]) {
+    healthError = response;
+    await btn(page, "연결 다시 확인").click();
+    await page.locator('[data-voice="failed"]').filter({ hasText: reason }).waitFor();
+  }
+  healthError = null;
+  await btn(page, "연결 다시 확인").click();
+  await page.locator('[data-voice="ready"]').waitFor();
   assert.equal(posted.length, 0, "사용자 재생 전 합성 금지");
   await btn(page, "하은 목소리 듣기").click();
   await page.waitForFunction(() => window.calls.starts === 1);
@@ -413,7 +428,7 @@ async function testVoice(browser) {
   console.log(
     "PASS",
     browser.browserType().name(),
-    "server voice fixture, autostart blocked, WAV playback, cancel, cache, quota fallback, retry",
+    "server voice fixture, HTML 502 + Typecast errors, autostart blocked, WAV playback, cancel, cache, quota fallback, retry",
   );
   await page.close();
 }

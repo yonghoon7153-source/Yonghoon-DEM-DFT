@@ -4,18 +4,27 @@ import { createAudioContext } from "./media.ts";
 const errors: Record<string, string> = {
   unconfigured: "서버에 음성 키가 등록되지 않았어요.",
   origin: "같은 사이트에서 다시 열어 주세요.",
-  auth: "음성 서비스 인증 또는 권한을 확인해 주세요.",
+  key_format: "등록한 음성 키의 공백과 따옴표를 확인해 주세요.",
+  auth: "Typecast API 인증에 실패했어요. 서버의 음성 키를 확인해 주세요.",
+  forbidden: "Typecast API 접근이 거부됐어요. 계정 권한을 확인해 주세요.",
   voice: "하은 음성을 찾지 못했어요.",
   ambiguous: "하은 음성 ID를 지정해야 해요.",
   model: "하은 음성 모델을 확인해 주세요.",
-  quota: "합성 이용 한도를 확인해 주세요.",
+  quota: "합성 이용 한도와 Typecast 계정 상태를 확인해 주세요.",
   rate: "요청이 많아요. 잠시 후 다시 시도해 주세요.",
   audio: "오디오를 재생할 수 없어요.",
   invalid: "대사 형식을 확인해 주세요.",
   too_long: "대사가 너무 길어요.",
   timeout: "음성 응답이 늦어졌어요.",
-  format: "음성 서비스 형식을 확인해 주세요.",
-  upstream: "음성 서비스가 응답하지 않아요.",
+  format: "Typecast 요청 형식을 확인해 주세요.",
+  text: "읽을 수 없는 문자가 있어요. 대사의 기호를 확인해 주세요.",
+  catalog: "Typecast 음성 목록을 읽지 못했어요.",
+  endpoint: "Typecast 음성 목록 주소를 확인해 주세요.",
+  redirect: "음성 서비스가 다른 주소로 연결을 요청해 중단했어요.",
+  unreachable: "서버에서 Typecast에 접속하지 못했어요. 잠시 후 다시 시도해 주세요.",
+  upstream: "Typecast 서비스에 오류가 생겼어요. 잠시 후 다시 시도해 주세요.",
+  gateway: "음성 서버 응답을 받지 못했어요. 잠시 후 다시 연결해 주세요.",
+  internal: "앱의 음성 서버에서 오류가 생겼어요.",
   offline: "네트워크 또는 서버 경로를 확인해 주세요.",
   gesture: "화면을 눌러 오디오 재생을 허용해 주세요.",
 };
@@ -57,6 +66,17 @@ async function timed<T>(task: Promise<T>, ms: number, abort?: AbortController): 
     clearTimeout(timer);
   }
 }
+// Pages나 프록시가 JSON 대신 오류 페이지를 보내도 연결 오류와 인증 실패를 구별한다.
+async function serverCode(r: Response): Promise<string> {
+  const b = await r.json().catch(() => null);
+  if (r.ok) return b?.ok === true && b?.voice === "하은" ? "ready" : "catalog";
+  if (typeof b?.code === "string" && Object.prototype.hasOwnProperty.call(errors, b.code)) return b.code;
+  if (r.status === 429) return "rate";
+  if (r.status === 504) return "timeout";
+  if (r.status >= 500) return "gateway";
+  return "offline";
+}
+
 export async function checkVoice() {
   const id = ++probeId,
     c = controller();
@@ -64,9 +84,13 @@ export async function checkVoice() {
   try {
     const result = await timed(
       (async () => {
-        const r = await fetch("/api/tts", { signal: c?.signal, cache: "no-store", redirect: "error" });
-        const b = await r.json();
-        return r.ok && b.ok && b.voice === "하은" ? "ready" : b.code === "ready" ? "format" : b.code;
+        const r = await fetch("/api/tts", {
+          signal: c?.signal,
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          redirect: "error",
+        });
+        return serverCode(r);
       })(),
       8500,
       c,
@@ -157,16 +181,13 @@ export function bubbleStarts(bubbles: string[], ms: number, rms: number[] = []):
 async function getAudio(body: string, c?: AbortController) {
   const r = await fetch("/api/tts", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "audio/mpeg, audio/wav, application/json" },
     cache: "no-store",
     body,
     signal: c?.signal,
     redirect: "error",
   });
-  if (!r.ok) {
-    const json = await r.json().catch(() => null);
-    throw new Error(json?.code || "upstream");
-  }
+  if (!r.ok) throw new Error(await serverCode(r));
   if (!r.headers.get("content-type")?.startsWith("audio/")) throw new Error("format");
   const bytes = await r.arrayBuffer();
   if (!bytes.byteLength || bytes.byteLength > 8000000) throw new Error("audio");
