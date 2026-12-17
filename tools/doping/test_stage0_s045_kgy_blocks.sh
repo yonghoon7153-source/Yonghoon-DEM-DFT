@@ -344,9 +344,9 @@ say "s04 지문 줄 — S0-4 열다섯 (+ KS) · S0-5 열여섯 (+ KS · KS3) ·
   && printf '%s\n' "$B4_0" | grep -qF 'MODE=S04 PY=$PY PWX=$PWX SEAL=$SEAL SRC=$K SRC_SUMS=$KS EXPECT_PLAN=$P4 CAP_GPUH=$CAP_GPUH' \
   && printf '%s\n' "$B5_0" | grep -qF 'dft-plan --expect-seal $SEAL --stage S05 --src $W/$K --src-sums $KS --s03 $W/$K3 --s03-sums $KS3 --plan4 $P4 --s04-run $R4 --expect-plan $P5' \
   && printf '%s\n' "$B5_0" | grep -qF 'MODE=S05 PY=$PY PWX=$PWX NEBX=$NEBX SEAL=$SEAL SRC=$K SRC_SUMS=$KS SRC3=$K3 SRC3_SUMS=$KS3 PLAN4=$P4 S04_RUN=$R4 EXPECT_PLAN=$P5 CAP_GPUH=$CAP_GPUH' \
-  && [ "$(printf '%s\n' "$B4_0" | grep -c '^CAP_GPUH=40   # 비용 상한 (GPU-h) — 사용자 결정 대기')" = 1 ] \
-  && [ "$(printf '%s\n' "$B5_0" | grep -c '^CAP_GPUH=150   # 비용 상한 (GPU-h) — 사용자 결정 대기')" = 1 ]; }
-say "s05 블록이 봉인 · 원자료 지문 둘 · 계획 해시 둘 · 비용 상한 (한 변수 · 사용자 결정 대기) 를 검사와 러너에 같이 준다" $?
+  && [ "$(printf '%s\n' "$B4_0" | grep -c '^CAP_GPUH=40   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh)')" = 1 ] \
+  && [ "$(printf '%s\n' "$B5_0" | grep -c '^CAP_GPUH=150   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh)')" = 1 ]; }
+say "s05 블록이 봉인 · 원자료 지문 둘 · 계획 해시 둘 · 비용 상한 (한 변수 · 사용자 12-17 결정 40 · 150) 을 검사와 러너에 같이 준다" $?
 P4L=$(printf '%s\n' "$BC4_0" | tail -n 1); P5L=$(printf '%s\n' "$BC5_0" | tail -n 1)
 [[ $P4L == *"git push origin HEAD:\$B || echo"* ]] && [[ $P5L == *"git push origin HEAD:\$B || echo"* ]] && [ "$(printf '%s\n' "$BC4_0" "$BC5_0" | grep -c 'git push')" = 2 ] \
   && [ "$(printf '%s\n' "$BP4_0" | wc -l)" = 1 ] && [ "$(printf '%s\n' "$BP5_0" | wc -l)" = 1 ] && [[ $BP4_0 == *"git push origin HEAD:$BR" ]] && [[ $BP5_0 == *"git push origin HEAD:$BR" ]] \
