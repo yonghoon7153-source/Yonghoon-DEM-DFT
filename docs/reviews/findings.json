@@ -27094,6 +27094,21 @@
     "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/README.md"
    ],
    "claimed_fixed_sha": "cfbe44e6c"
+  },
+  {
+   "id": "SELF-248",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "1저자 (12-17 · \"아니 뭘 줘야지 내가 보내지 생각해보니까\")",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "W1H-V07-RECHECK-1216 Codex 요청: 자리를 채운 붙일 글을 채팅으로 드리지 않고 (relay §5) 리포 파일만 가리킴 + 1저자 \"Codex 보냄\" 을 발송 완료로 진행 기록에 적어 push",
+   "note": "영향 = 발송이 늦어짐 · 기록 한 줄이 틀림 (데이터 · 판정 영향 없음) · 고침 = 붙일 글 파일 (원 프롬프트 + fix1 덧붙임 + 참고 한 줄 · sha256 0d308d0a…) 을 리포에 넣고 채팅으로 드림 · 틀린 진행 기록 줄을 지우지 않고 취소선 + 정정 · 같은 부류 = 기록 문장을 원문 · 출력과 대조 (SELF-196 · 197 · 218 · 219 · 225 · 235)",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v07_fix_evidence_20261216/server_block/W1H-V07-RECHECK-1216_paste_20261217.txt",
+    "docs/session_20260923_progress.md"
+   ],
+   "claimed_fixed_sha": "12d18cc83"
   }
  ]
 }
