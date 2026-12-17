@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "rc": 0,
+  "status": "OK",
+  "cells_per_d_se": 14,
+  "assigned_device_id": "0",
+  "assigned_index": "0",
+  "assigned_uuid_sha12": "530bbb3ef119",
+  "assigned_total_mib": 24576,
+  "assigned_free_mib": 24135,
+  "required_mib": 20480,
+  "row0_free_mib": 24135,
+  "row0_is_assigned": true,
+  "producer_init_cap_gb": 18.0,
+  "field_floor_gib": 13.285,
+  "reason": "",
+  "matching_logic": "suyoung_3d_wave1g.evaluate_assigned_gpu_vram_preflight (frozen)"
+}

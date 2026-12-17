@@ -1,0 +1,19 @@
+{
+  "arm": "w1h_m3_mu25_v0025_14c_s202",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "python": "3.10.20",
+  "numpy": "1.26.4",
+  "taichi": "(1, 7, 3)",
+  "cuda_visible_devices": "0",
+  "nvidia_smi_rows": [
+    {
+      "index": "0",
+      "uuid_sha12": "9468643e58e8",
+      "total_mib": "24576",
+      "free_mib": "24135"
+    }
+  ],
+  "slurm_job_id": "412124",
+  "utc": "2026-12-15T11:11:48Z"
+}

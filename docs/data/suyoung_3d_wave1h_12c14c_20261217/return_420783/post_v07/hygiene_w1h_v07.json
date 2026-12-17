@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "rc": 0,
+  "status": "HYGIENE_OK",
+  "n_violations": 0,
+  "violations": [],
+  "scanner": "frozen_wave1g_scan + w1h_v0_3_out_err_bodies_cr_bom_raw_gpu_uuid_unreadable_archive"
+}

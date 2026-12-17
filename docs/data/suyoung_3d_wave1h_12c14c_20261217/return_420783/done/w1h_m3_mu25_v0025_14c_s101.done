@@ -1,0 +1,11 @@
+arm=w1h_m3_mu25_v0025_14c_s101
+rc=0
+status=AM_3WAY_PASS
+wall_s=91934
+ru_maxrss_kb=26456916
+json_sha256=f0ccca96c417c27249e591b2f6ce103dd6a163762b123f0c85aff427151a4cc3
+npz_bytes=1424466957
+npz_sha256=2872c5ea40d0fa26701e9f75cb5ffebf5d89fc211a4ba4498e261a8d59686249
+utc_start=2026-12-15T11:11:46Z
+utc_end=2026-12-16T12:44:00Z
+slurm_job_id=412123

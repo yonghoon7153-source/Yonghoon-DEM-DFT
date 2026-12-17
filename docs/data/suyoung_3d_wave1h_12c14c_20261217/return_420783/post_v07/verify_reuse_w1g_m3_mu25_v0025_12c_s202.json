@@ -1,0 +1,14 @@
+{
+  "arm": "w1g_m3_mu25_v0025_12c_s202",
+  "status": "OK",
+  "npz_checked": true,
+  "errors": [],
+  "tool_version": "v0.7",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false
+}
