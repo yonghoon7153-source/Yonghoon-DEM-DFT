@@ -416,24 +416,21 @@ function engine(canvas, sheet, atlas, names) {
   // The chest is placed behind the common neck plate, never in front of a collar cut.
   const badge = make("tag", ["badge"]);
   const meshes = meshesFor();
-  const fields = [
-    "mouth",
-    "form",
-    "smile",
-    "blush",
-    "pout",
-    "sad",
-    "eyeX",
-    "eyeY",
-    "eyeL",
-    "eyeR",
-    "browL",
-    "browR",
-    "x",
-    "y",
-  ];
-  let last = "",
-    lastWear = "";
+  // 얼굴과 눈썹을 따로 갱신한다. 직전 업로드와 비교해 소수점 아래의 흔들림이
+  // 누적되면 다시 그리되 미세한 호흡만으로 매 프레임 텍스처를 전송하지 않는다.
+  const faceFields = Object.entries({
+    mouth: .005, form: .016, smile: .015, blush: .01, pout: .01, sad: .01,
+    eyeX: .015, eyeY: .02, eyeL: .005, eyeR: .005, x: 1.4, y: 1.4,
+  });
+  const browFields = Object.entries({ browL: .018, browR: .018, sad: .01, pout: .016 });
+  function dirty(fields, last, p) {
+    if (!last) return true;
+    for (const [key, tolerance] of fields) {
+      if (Math.abs(last[key] - p[key]) >= tolerance) return true;
+    }
+    return false;
+  }
+  let lastFace, lastBrows, lastWear = "";
   function redraw(key, p) {
     let c = mat[key].getContext("2d"),
       [x, y, w, h] = layout[key];
@@ -462,12 +459,15 @@ function engine(canvas, sheet, atlas, names) {
       backend.dispose?.();
     },
     render(p, d, weights) {
-      const serial = fields.map((k) => Math.round(p[k] * (k === "x" || k === "y" ? 1.25 : 360))).join(","),
-        changed = serial !== last;
-      if (changed) {
+      const face = dirty(faceFields, lastFace, p);
+      const brows = dirty(browFields, lastBrows, p);
+      if (face) {
         redraw("paint", p);
+        lastFace = p;
+      }
+      if (brows) {
         redraw("brows", p);
-        last = serial;
+        lastBrows = p;
       }
       const key = weights.map((w) => Math.round(w * 1024)).join(","),
         different = key !== lastWear;
@@ -479,7 +479,7 @@ function engine(canvas, sheet, atlas, names) {
       backend.begin();
       for (const [k, g] of Object.entries(meshes)) {
         let im = mat[k],
-          dynamic = (k === "paint" || k === "brows") && changed;
+          dynamic = (k === "paint" && face) || (k === "brows" && brows);
         if (k === "torso" || k === "lining" || k === "tag") {
           dynamic = different;
         }

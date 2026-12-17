@@ -113,7 +113,7 @@ export default function EventPlayer({
         <div className="event-cutout">
           <Mascot outfit={settings.mascotOutfit} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
             nextEmotion={v.pending ? toEmotion(lastSay?.emotion) : v.speaking && script[v.index+1] ? toEmotion(script[v.index+1].emotion) : undefined}
-            talking={v.talking || (typing && v.visible === null && lastSay?.speaker === "yongsuni")} level={v.level} reduced={reduced} />
+            talking={typing && v.visible === null && lastSay?.speaker === "yongsuni"} voiceLevel={v.voiceLevel} reduced={reduced} />
         </div>
       )}
       {ev.stage?.fx && ev.stage.fx !== "none" && !reduced && <div className={`fx fx-${ev.stage.fx}`} aria-hidden="true" />}

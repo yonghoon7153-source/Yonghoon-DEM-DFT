@@ -289,6 +289,8 @@ async function check(browser, mode) {
       await p.waitForFunction(() => window.flow.clips.length === 6);
       await btn(p, "읽기 멈추기").tap();
       await p.waitForFunction(() => window.flow.stops >= 3);
+      await p.waitForTimeout(400);
+      assert.equal(await text.count(), 1, "중단한 뒤에는 다음 말풍선이 나오지 않는다");
       assert.equal(posts.length, 3);
       console.log(
         "PASS",

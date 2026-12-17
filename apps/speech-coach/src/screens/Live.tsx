@@ -372,7 +372,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
           </label>
           <ScriptPad app={app} />
           <div className="opening-cue">
-            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} talking={preparation.talking} level={preparation.level} size={80} reduced={reduced} />}
+            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} voiceLevel={preparation.voiceLevel} size={80} reduced={reduced} />}
             <p aria-live="polite">{cue.text}</p>
           </div>
           {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
@@ -453,7 +453,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const mascot = !s.mascotHidden && (
     <div className="live-mascot">
       <Mascot outfit={s.mascotOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
-        listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
+        presenting listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
     </div>
   );
 

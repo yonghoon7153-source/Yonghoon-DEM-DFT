@@ -10,7 +10,9 @@ export type Signal = {
   outfit: Outfit;
   talking: boolean;
   level: number;
+  voiceDriven?: boolean; // 음성 트랙의 무음과 글자만 보여 주는 모드를 구분한다.
   listenLevel?: number;
+  presenting?: boolean; // 발표 중에는 마이크 연결이나 코치 음성 설정과 관계없이 시선을 유지한다.
   intensity: number;
 };
 
@@ -72,10 +74,109 @@ function blend(from: Parameters, to: Parameters, age: number) {
   return pose;
 }
 
-const blinks = [2.11, 5.58, 5.94, 9.68, 14.69];
+const follow = (from: number, to: number, seconds: number, dt: number) =>
+  from + (to - from) * (1 - Math.exp(-dt / seconds));
+
+// 놀라거나 활짝 웃은 순간의 입·눈을 새 대사가 올 때까지 고정하지 않는다.
+// 이 상태도 다음 표정의 출발점이 된다.
+function settle(e: Emotion, pose: Parameters, age: number) {
+  if (age <= 0.9 || (!pose.mouth && e !== "praise")) return pose;
+  const q = ease(age, 0.9, 1.85);
+  const relaxed = { ...pose, mouth: pose.mouth * (1 - q) };
+  if (e === "praise") {
+    relaxed.eyeL = relaxed.eyeR = 0.87 * q;
+    relaxed.smile -= 0.32 * q;
+  }
+  return relaxed;
+}
+
+// 작은 숨, 눈맞춤, 웃음기가 서로 같은 박자로 반복되지 않게 한다.
+function presence(random: () => number) {
+  let due = 1.65 + 0.73 * random(),
+    blink = -1,
+    speed = 1,
+    allowPair = false;
+  let nextLook = 3.2 + random() * 2.4,
+    look = -2,
+    hold = 0,
+    side = 0,
+    gaze = 0;
+  let warmth = 0,
+    focus = 0,
+    sinceSpeech = 1;
+  return (p: Parameters, input: Signal, now: number, dt: number, age: number, amp: number) => {
+    const { emotion, talking } = input;
+    // 홈의 마지막 끄덕임은 다시 대기로 돌아오지만 발표 중의 끄덕임은 시선을 유지한다.
+    const attending = emotion === "listening" || input.presenting === true;
+    sinceSpeech = talking ? 0 : sinceSpeech + dt;
+    const resting =
+      !attending &&
+      sinceSpeech > 0.75 &&
+      age > 0.85 &&
+      (emotion === "idle" ||
+        emotion === "nod" ||
+        emotion === "affectionate" ||
+        emotion === "encourage" ||
+        emotion === "praise");
+    // 들숨은 조금 빠르게, 날숨은 길게. 매 호흡의 속도와 깊이가 따로 변한다.
+    const phase = 1.61 * now + 0.44 * Math.sin(0.39 * now) + 0.19 * Math.sin(0.91 * now);
+    const breath = Math.sin(phase) + 0.12 * Math.sin(2 * phase + 0.2);
+    p.breath += amp * (0.34 + 0.055 * Math.sin(now * 0.53)) * breath;
+    p.z += amp * (0.52 * Math.sin(now * 1.09) + 0.23 * Math.sin(phase - 0.4));
+    p.x += amp * (0.88 * Math.sin(now * 0.77) + 0.24 * Math.sin(now * 0.31));
+    if (now >= nextLook) {
+      if (resting && now - blink > 0.32) {
+        look = now;
+        side = (random() < 0.5 ? -1 : 1) * (0.25 + random() * 0.14);
+        hold = 0.38 + 0.36 * random();
+        nextLook = now + 5.2 + 4.4 * random();
+      } else nextLook = now + 1.2 + random();
+    }
+    const lt = now - look;
+    const glance = side * ease(lt, 0, 0.14) * (1 - ease(lt, hold, hold + 0.21));
+    gaze = follow(gaze, resting ? glance : 0, 0.048, dt);
+    focus = follow(focus, attending || emotion === "nod" ? 1 : 0, 0.083, dt);
+    p.eyeX *= 1 - 0.8 * focus;
+    p.eyeY *= 1 - 0.74 * focus;
+    p.eyeX += amp * (gaze + 0.022 * Math.sin(now * 1.47));
+    p.eyeY -= amp * (Math.abs(gaze) * 0.31 + 0.013 * Math.sin(now * 1.85));
+    p.x += amp * gaze * 2;
+    warmth = follow(
+      warmth,
+      resting ? 0.46 + 0.3 * Math.sin(now * 1.33) + 0.24 * Math.sin(phase * 0.42) : 0,
+      0.23,
+      dt,
+    );
+    const lift = warmth * amp;
+    p.browL += 0.078 * lift;
+    p.browR += 0.057 * lift;
+    p.form += 0.072 * lift;
+    p.smile += 0.06 * lift;
+
+    // 말의 강세가 지나가길 잠깐 기다린다. 원래 눈을 감고 있는 표정에는 겹치지 않는다.
+    if (
+      now >= due &&
+      age >= 0.5 &&
+      Math.min(p.eyeL, p.eyeR) > 0.64 &&
+      (!talking || input.level < 0.16 || now - due > 0.33)
+    ) {
+      blink = now;
+      speed = 0.93 + 0.15 * random();
+      const pair = allowPair && !talking && random() < 0.075;
+      due = now + (pair ? 0.34 + 0.09 * random() : 2.55 + 3.5 * random());
+      allowPair = !pair;
+    }
+    const t = (now - blink) / speed;
+    const open = 1 - ease(t, 0, 0.078) + ease(t, 0.135, 0.265);
+    p.eyeL *= open;
+    p.eyeR *= open;
+    return t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001);
+  };
+}
 
 // 한 인스턴스를 계속 써야 전환 도중 신호가 바뀌어도 직전 자세와 머리카락 관성이 이어진다.
-export function motion(initial: Signal) {
+export function motion(initial: Signal, random = Math.random) {
+  const animatePresence = presence(random);
   const physics = new Physics();
   let pose = target(initial.emotion),
     from = pose,
@@ -86,16 +187,18 @@ export function motion(initial: Signal) {
     emotion = initial.emotion;
   let now = 0,
     changed = 0,
-    dressed = -1,
-    blink = -1,
-    nextBlink = 0;
+    dressed = -1;
+  let audioMix = 0,
+    quiet = 1,
+    accent = -1,
+    emphasis = 0;
   let voice = 0,
     listen = 0,
     nod = 0;
 
   return (input: Signal, elapsed: number) => {
     // 느린 프레임이나 숨겨졌다 다시 열린 탭에서 표정의 중간 단계를 건너뛰지 않는다.
-    const dt = Math.min(0.05, Math.max(0, elapsed));
+    const dt = Number.isFinite(elapsed) ? Math.min(0.055, Math.max(0, elapsed)) : 0;
     if (input.outfit !== outfit) {
       before = weights;
       dressed = now;
@@ -110,25 +213,10 @@ export function motion(initial: Signal) {
     now += dt;
     const age = now - changed;
     weights = wardrobeMix(now, before, OUTFITS.indexOf(outfit), dressed);
-    pose = blend(from, to, age);
+    pose = settle(emotion, blend(from, to, age), age);
     const p = { ...pose };
-    const amp = input.intensity;
-    p.breath += amp * 0.46 * Math.sin(now * 1.7);
-    p.z += amp * Math.sin(now * 1.15);
-    p.x += amp * 1.3 * Math.sin(now * 0.78);
-    p.eyeX += amp * 0.06 * Math.sin(now * 1.47);
-
-    // 표정으로 눈을 감는 동안 새 깜빡임을 중첩하지 않는다. 이미 시작한 깜빡임은 마친다.
-    const scheduled = blinks[nextBlink % blinks.length] + 16.47 * Math.floor(nextBlink / blinks.length);
-    if (now >= scheduled) {
-      if (age >= 0.49 && p.eyeL > 0.6 && p.eyeR > 0.6) blink = now;
-      nextBlink++;
-    }
-    const t = now - blink;
-    const open = 1 - ease(t, 0, 0.085) + ease(t, 0.12, 0.245);
-    p.eyeL *= open;
-    p.eyeR *= open;
-
+    const amp = volume(input.intensity);
+    const attentive = animatePresence(p, input, now, dt, age, amp);
     const listening = !input.talking && (emotion === "listening" || emotion === "nod");
     listen += ((listening ? volume(input.listenLevel) : 0) - listen) * (1 - Math.exp(-dt / 0.15));
     const gesture = emotion === "nod" && age < 0.84 ? Math.sin((age * Math.PI) / 0.84) ** 2 : 0;
@@ -136,14 +224,31 @@ export function motion(initial: Signal) {
     p.y -= amp * (6.4 * nod + 2.7 * listen);
 
     // 발표자의 마이크는 위 경청 반응에만 쓰고 입에는 코치 발화 신호만 더한다.
+    const level = volume(input.level);
+    const voiced = input.voiceDriven === true;
     const pulse = 0.21 + 0.13 * Math.sin(now * 22) + 0.06 * Math.sin(now * 14);
-    const speech = input.talking ? Math.min(0.63, volume(input.level) || pulse) : 0;
-    voice += (speech - voice) * (1 - Math.exp(-dt / (input.talking ? 0.068 : 0.09)));
-    p.mouth += voice * (1 - p.mouth) * 0.85;
+    const speech = input.talking ? (voiced ? 0.69 * Math.sqrt(level) : Math.min(0.63, level || pulse)) : 0;
+    audioMix = follow(audioMix, voiced ? 1 : 0, 0.054, dt);
+    voice = follow(voice, speech, speech > voice ? 0.044 : 0.029, dt);
+    if (!speech && voice < 0.003) voice = 0;
+    p.mouth *= 1 - audioMix;
+    p.mouth += voice * (1 - p.mouth) * 0.91;
+    if (voiced && !speech && p.mouth < 0.003) p.mouth = 0;
+
+    // 첫 강세에만 작게 호응한다. 음절마다 고개를 흔들거나 무음 중에 고개가 움직이지 않는다.
+    if (voiced && speech > 0.21 && quiet > 0.115 && now - accent > 0.7) {
+      accent = now;
+      emphasis = 0.78 + level * 0.67;
+    }
+    quiet = speech > 0.21 ? 0 : quiet + dt;
+    const t = now - accent;
+    const beat = ease(t, 0, 0.113) * (1 - ease(t, 0.113, 0.34));
+    p.y -= amp * beat * emphasis * ease(voice, 0.01, 0.19);
     for (const k of keys) {
       const [lo, hi] = ranges[k];
       p[k] = Math.min(hi, Math.max(lo, p[k]));
     }
-    return { pose: p, dynamics: physics.update(p, now, dt), weights };
+    const active = attentive || age < 0.86 || now - dressed < 0.5 || input.talking || voice > 0.01;
+    return { pose: p, dynamics: physics.update(p, now, dt), weights, active };
   };
 }

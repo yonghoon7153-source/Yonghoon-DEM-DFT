@@ -149,11 +149,11 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
           <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
-            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.talking || (v.visible === null && talking)} level={v.level} size={140} reduced={reduced} />
+            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={140} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
             {utt && s.voiceOn && s.voiceVolume > 0 && <button type="button" className="btn small" onClick={() => {
-              if (v.pending || v.speaking) v.stop();
+              if (v.pending || v.speaking) v.halt();
               else { unlockAudio(); v.playLines(utt.lines, stage.level); }
             }}>{v.pending || v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
           </div>

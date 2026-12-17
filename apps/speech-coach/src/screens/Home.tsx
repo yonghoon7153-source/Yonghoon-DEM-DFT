@@ -93,14 +93,14 @@ export default function Home({ app }: { app: AppApi }) {
         </div>
         <div className="stage-cast">
           <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
-            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.talking || (v.visible === null && talking)} level={v.level} size={176} reduced={reduced} />
+            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
             {utt && s.voiceOn && s.voiceVolume > 0 && (
               <button
                 className="btn chip-btn"
                 onClick={() => {
-                  if (v.pending || v.speaking) return v.stop();
+                  if (v.pending || v.speaking) return v.halt();
                   unlockAudio();
                   v.playLines(utt.lines, stage.level);
                 }}

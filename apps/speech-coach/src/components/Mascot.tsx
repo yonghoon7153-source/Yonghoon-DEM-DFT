@@ -8,8 +8,9 @@ export interface MascotProps {
   outfit: Outfit;
   talking?: boolean;
   /** 코치 재생 음량. 발표자의 마이크는 listenLevel에만 전달한다. */
-  level?: number;
+  voiceLevel?: { readonly current: number };
   listenLevel?: number;
+  presenting?: boolean;
   size?: number;
   reduced?: boolean;
   dim?: boolean;
@@ -85,15 +86,15 @@ function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "out
 }
 
 export default function Mascot({
-  emotion, nextEmotion, outfit, talking = false, level = 0, listenLevel = 0, size = 132, reduced, dim, intensity = 1,
+  emotion, nextEmotion, outfit, talking = false, voiceLevel, listenLevel, presenting, size = 132, reduced, dim, intensity = 1,
 }: MascotProps) {
   const host = useRef<HTMLDivElement>(null);
-  const state = useRef({ emotion, outfit, talking, level, listenLevel, intensity });
+  const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity });
   const [ready, setReady] = useState(false);
 
   useLayoutEffect(() => {
-    state.current = { emotion, outfit, talking, level, listenLevel, intensity };
-  }, [emotion, outfit, talking, level, listenLevel, intensity]);
+    state.current = { emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity };
+  }, [emotion, outfit, talking, voiceLevel, listenLevel, presenting, intensity]);
 
   useEffect(() => {
     const slot = host.current;
@@ -104,10 +105,15 @@ export default function Mascot({
     const controller = new AbortController();
     const signal = controller.signal;
     const abort = () => controller.abort();
+    const read = () => {
+      const { voiceLevel: track, ...pose } = state.current;
+      const level = track?.current ?? 0;
+      return { ...pose, level, voiceDriven: !!track, talking: track ? level > 0.045 : pose.talking };
+    };
     const start = () => {
       if (signal.aborted) return;
       void import("../mascot/animate.ts")
-        .then(({ mount }) => signal.aborted ? undefined : mount(slot, () => state.current, signal, setReady))
+        .then(({ mount }) => signal.aborted ? undefined : mount(slot, read, signal, setReady))
         .catch(() => { if (!signal.aborted) setReady(false); });
     };
     if (typeof IntersectionObserver === "undefined") {

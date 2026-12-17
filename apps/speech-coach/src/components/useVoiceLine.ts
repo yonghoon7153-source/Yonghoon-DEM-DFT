@@ -13,7 +13,8 @@ const idle: Cue = { index: 0, visible: null, phase: "idle" };
 
 export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Settings) {
   const [cue, setCue] = useState<Cue>(idle);
-  const [level, setLevel] = useState(0);
+  // 음량은 리그가 그릴 때 읽는다. 파형 한 칸마다 리포트 전체를 렌더링하지 않는다.
+  const level = useRef(0);
   const active = useRef<VoiceRun | null>(null);
   const reveal = useRef(0);
   const cancel = useCallback(() => {
@@ -24,20 +25,26 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
   const stop = useCallback(() => {
     cancel();
     setCue(idle);
-    setLevel(0);
+    level.current = 0;
+  }, [cancel]);
+  // 숨김·읽기 중단은 이미 읽은 줄에 머문다. 이벤트를 처음으로 돌리거나 입을 다시 움직이지 않는다.
+  const halt = useCallback(() => {
+    cancel();
+    level.current = 0;
+    setCue((c) => (c.visible == null ? c : { ...c, phase: "done", visible: Math.max(1, c.visible) }));
   }, [cancel]);
   useEffect(() => {
     const pause = () => {
-      if (document.hidden) stop();
+      if (document.hidden) halt();
     };
     document.addEventListener("visibilitychange", pause);
-    window.addEventListener("pagehide", stop);
+    window.addEventListener("pagehide", halt);
     return () => {
       document.removeEventListener("visibilitychange", pause);
-      window.removeEventListener("pagehide", stop);
+      window.removeEventListener("pagehide", halt);
       cancel();
     };
-  }, [cancel, stop]);
+  }, [cancel, halt]);
   useEffect(() => {
     if (!voiceOn || voiceVolume <= 0) stop();
   }, [voiceOn, voiceVolume, stop]);
@@ -55,7 +62,7 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
           setCue({ index, visible: index + 1, phase: "playing", source });
         },
         onLevel(value) {
-          if (active.current === run) setLevel(value);
+          if (active.current === run) level.current = value;
         },
       });
       if (!run) return;
@@ -69,7 +76,7 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
         if (active.current !== run) return;
         clearTimeout(reveal.current);
         active.current = null;
-        setLevel(0);
+        level.current = 0;
         setCue((c) =>
           completed
             ? { ...c, phase: "done", visible: lines.length, index: lines.length - 1 }
@@ -91,10 +98,9 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
     setCue((c) => (c.visible === null && c.index !== index ? { ...c, index } : c));
   }, []);
   return {
-    level,
+    voiceLevel: cue.visible === null ? undefined : level,
     pending: cue.phase === "pending",
     speaking: cue.phase === "playing",
-    talking: cue.phase === "playing" && level > 0.055,
     index: cue.index,
     visible: cue.visible,
     source: cue.source,
@@ -102,5 +108,6 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
     play,
     playLines,
     stop,
+    halt,
   };
 }
