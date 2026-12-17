@@ -314,3 +314,7 @@ append-only. 형식: `## [YYYY-MM-DD] action | subject` — 커밋 제목 `actio
 학습 사본 변경분을 암호화된 카드 피드에 반영했다. 개인 원문과 연결 키는 저장소에 넣지 않았다.
 
 검증: 암호문 envelope 구조, 지정 경로, nihon check. Revision: `0dd91d15989a29bbfae1d0ee4e8d7b89ebab5bfd6e6b71d4fbdbf27fb2bd5e57`.
+
+## [2026-12-17] chore | 공개 일본어 카드 5장 추가
+
+공개용 표현 다섯 장을 추가했다. 기존 카드 ID를 유지하고 31일치 복습 목록을 대조했다.
