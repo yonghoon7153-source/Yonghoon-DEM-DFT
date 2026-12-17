@@ -582,6 +582,11 @@ run 'audit_adjudication   (원시 감사 ↔ 판정 원장)' python3 scripts/che
 #    믿고 판단한 뒤다.  예외는 `docs/reviews/doc_refs_allowlist.tsv` 에 **이유와 함께**
 #    등재하고, 그 파일이 생기면 검사기가 등재 자체를 낡았다고 지적한다.
 run 'check_doc_refs         (문서가 가리키는 것이 실재하는가)' python3 scripts/check_doc_refs.py --quiet
+#  ★ 2026-12-17 (원장 SELF-249 · 1저자 Q2 *"권고대로"*) — 커밋되는 tar 묶음의 헤더 소유자 · 그룹 이름 칸이 비었는가.
+#    W1H 회수 원본 (HSEAL-P101) 에서 찾고 리포를 훑으니 기존 묶음 40 개에 계정 이름이 있었다 — 그 40 개는
+#    예외 목록 (`docs/reviews/tar_header_exceptions.tsv` · 경로 + blob) 으로 그대로 두고 새 묶음만 막는다.  출력에 이름 값 없음.
+run 'check_tar_headers 시험 (합성 리포 · 예외 · 이름 안 찍음 · unittest)' python3 scripts/test_check_tar_headers.py
+run 'check_tar_headers      (커밋되는 tar 헤더에 계정 이름이 없는가)' python3 scripts/check_tar_headers.py
 #  ★★ 2026-08-30 — 봉인된 설계를 **매번** 다시 검증한다 (R14 조건 6·7).
 #    상자는 기존 130 런에서 유도되고 CSV 는 해시로 사전등록에 묶여 있는데, 08-29~30 에는
 #    사람이 한 번 돌려 보고 끝이었다.  손으로만 도는 검사는 없는 것과 같다 (규칙 K).
