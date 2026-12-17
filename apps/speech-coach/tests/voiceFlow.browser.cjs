@@ -63,9 +63,15 @@ function instrument() {
   };
   const observe = () => {
     const count = document.querySelectorAll(".stage-talk .bubble:not(.typing)").length;
-    const face = document.querySelector(".stage-cast .mascot")?.getAttribute("aria-label");
+    const mascot = document.querySelector(".stage-cast .mascot");
+    const face = mascot?.getAttribute("aria-label");
     const last = t.ui[t.ui.length - 1];
-    if (last?.count !== count || last?.face !== face) t.ui.push({ at: ac?.currentTime ?? 0, count, face });
+    if (last?.count !== count || last?.face !== face) {
+      const at = ac?.currentTime ?? 0;
+      const y = mascot?.getBoundingClientRect().top;
+      const shown = document.querySelector(".stage-talk .bubbles")?.textContent;
+      t.ui.push({ at, count, face, y, shown });
+    }
   };
   new MutationObserver(observe).observe(document, {
     attributes: true,
@@ -93,6 +99,16 @@ function instrument() {
       },
     },
   });
+}
+
+// 숨겨 둔 다음 문장은 접근성 트리와 텍스트에 나타나지 않고, 발성 시 그림의 위치가 바뀌지 않는다.
+function checkCast(flow, transcript) {
+  const seen = transcript.map((_, i) => flow.ui.findLast((u) => u.count === i + 1));
+  for (const [i, frame] of seen.entries()) {
+    assert.ok(Number.isFinite(frame?.y), JSON.stringify(flow.ui));
+    assert.equal(frame.shown, transcript.slice(0, i + 1).join(""));
+    assert.ok(Math.abs(frame.y - seen[0].y) <= 1, `대사 중 용순이 위치 변경 ${JSON.stringify(seen)}`);
+  }
 }
 
 async function check(browser, mode) {
@@ -250,6 +266,7 @@ async function check(browser, mode) {
           transcript,
           posts.map((b) => b.text.replace(/\[\[[^\]]*\]\]/g, "").trim()),
         );
+        checkCast(await p.evaluate(() => window.flow), transcript);
         assert.match(transcript[1], /분당 386음절/);
         assert.match(transcript[2], /쉬어 볼까요/);
         console.log("PASS", browser.browserType().name(), "report, number, tip, expressions");
@@ -277,6 +294,10 @@ async function check(browser, mode) {
       );
       assert.equal((await p.evaluate(() => window.flow)).clips.length, 0);
       assert.equal(posts.length, 1);
+      const speech = p.locator(".stage-talk .bubbles");
+      assert.equal(await speech.innerText(), await text.first().innerText());
+      const firstSpoken = await speech.ariaSnapshot();
+      assert.ok(firstSpoken.includes(await text.first().innerText()));
       release();
       await btn(p, "다시 듣기").waitFor();
       const t = await p.evaluate(() => window.flow);
@@ -288,6 +309,9 @@ async function check(browser, mode) {
         await text.allTextContents(),
         posts.map((b) => b.text.replace(/\[\[[^\]]*\]\]/g, "").trim()),
       );
+      const transcript = await text.allTextContents();
+      for (const line of transcript.slice(1)) assert.ok(!firstSpoken.includes(line));
+      checkCast(t, transcript);
       const gaps = [1, 2].map((i) => Math.round((t.clips[i].from - t.clips[i - 1].to) * 1000));
       const sync = [1, 2].map((i) => {
         const shown = t.ui.find((u) => u.count === i + 1 && u.at > 0);

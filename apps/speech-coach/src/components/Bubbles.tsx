@@ -55,17 +55,24 @@ export default function Bubbles({
         if (canReveal) setN(bubbles.length);
       }}
     >
-      {bubbles.slice(0, count).map((b, i) => (
-        <p className="bubble" key={i}>
-          {b}
-        </p>
-      ))}
-      {(synced ? count === 0 : count < bubbles.length) && (
-        <p className="bubble typing" aria-label="용순이가 입력 중">
-          <span />
-          <span />
-          <span />
-        </p>
+      {/* 나중 줄도 같은 글꼴·폭으로 자리만 잡아 둔다. 본문과 접근성 트리에는 발성 시점에 추가한다. */}
+      {bubbles.map((b, i) =>
+        i < count ? (
+          <p className="bubble" key={i}>
+            {b}
+          </p>
+        ) : (
+          <div className="bubble-slot" key={i}>
+            <span className="bubble-measure" aria-hidden="true" data-line={b} />
+            {i === count && (!synced || count === 0) && (
+              <p className="bubble typing" aria-label="용순이가 입력 중">
+                <span />
+                <span />
+                <span />
+              </p>
+            )}
+          </div>
+        ),
       )}
     </div>
   );

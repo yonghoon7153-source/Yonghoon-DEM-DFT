@@ -462,7 +462,12 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   gap: 8px;
   align-items: flex-start;
 }
-.bubble {
+/* 대사가 늘어날 때 눈높이와 재생 버튼이 움직이지 않도록 실제 줄바꿈대로 공간을 확보한다. */
+.bubble-slot { align-self: stretch; position: relative; }
+.bubble-slot .typing { position: absolute; top: 0; left: 0; }
+.bubble-measure { display: block; visibility: hidden; }
+.bubble-measure::before { content: attr(data-line); }
+.bubble, .bubble-measure {
   color: var(--ink);
   background: #fffefa;
   font-weight: 680;
@@ -477,8 +482,8 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   overflow-wrap: break-word;
   overflow-wrap: anywhere;
   text-wrap: pretty;
-  animation: bubble-in 185ms ease-out;
 }
+.bubble { animation: bubble-in 185ms ease-out; }
 /* 실제 발성에 맞춰 추가된 자막은 첫 프레임부터 읽을 수 있어야 한다. */
 .bubbles.voiced .bubble:not(.typing) { animation: none; }
 .bubble.typing { display: inline-flex; gap: 4px; padding: 13px 14px; }
@@ -564,7 +569,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   .stat { padding: 0 3px; }
   .stat-k { gap: 2px; }
   .stat b { font-size: 1.15rem; }
-  .bubble { padding: 8px 9px; }
+  .bubble, .bubble-measure { padding: 8px 9px; }
   .stage-cast, .outfit-preview { flex-wrap: wrap; justify-content: center; }
   .stage-stats { gap: 6px; }
   .week, .cal { gap: 4px; }
@@ -1244,7 +1249,7 @@ details[open] > summary::before { transform: rotate(45deg); }
   .stage-talk { padding: 18px 28px 18px 15px; }
   .stage-stats { padding: 15px; }
   .stage-cast .mascot { margin-left: 2%; }
-  .bubble { font-size: 1.08rem; }
+  .bubble, .bubble-measure { font-size: 1.08rem; }
 }
 /* 가로 화면에서 용순이와 첫 미션을 나란히 배치 */
 @media (min-width: 550px) and (max-height: 460px), (min-width: 960px) {
@@ -1271,7 +1276,7 @@ details[open] > summary::before { transform: rotate(45deg); }
   .screen-home .stage-stats { padding: 5px; }
   .screen-home .stage-cast { min-height: 150px; }
   .screen-home .stage-talk { padding: 8px 8px 10px 0; }
-  .screen-home .bubble { padding: 5px 8px; font-size: 0.94rem; }
+  .screen-home .bubble, .screen-home .bubble-measure { padding: 5px 8px; font-size: 0.94rem; }
   .screen-home .mission { padding: 12px; gap: 7px; }
 }
 
@@ -1286,7 +1291,7 @@ details[open] > summary::before { transform: rotate(45deg); }
   .screen-home .stage-cast .stage-talk { flex-basis: 7.5rem; }
   .screen-home .stat { padding: 0 2px; }
   .screen-home .stage-talk .btn { padding: 5px; }
-  .screen-home .bubble { font-size: 0.9rem; padding: 4px 6px; }
+  .screen-home .bubble, .screen-home .bubble-measure { font-size: 0.9rem; padding: 4px 6px; }
   .screen-home .stage-talk, .screen-home .bubbles { gap: 5px; }
 }
 /* 작은 세로 화면에서는 글자 확대를 막지 않고 무대 안팎의 간격을 먼저 줄인다. */
@@ -1297,7 +1302,7 @@ details[open] > summary::before { transform: rotate(45deg); }
   .screen-home .stage-next { padding: 5px 8px 7px; }
   .screen-home .stage-cast { min-height: 158px; }
   .screen-home .stage-talk { gap: 7px; padding-top: 8px; padding-bottom: 10px; }
-  .screen-home .bubble { padding: 5px 8px; font-size: 0.94rem; line-height: 1.36; }
+  .screen-home .bubble, .screen-home .bubble-measure { padding: 5px 8px; font-size: 0.94rem; line-height: 1.36; }
   .screen-home .bubbles { gap: 6px; }
   .screen-home .card.mission { padding: 11px 12px 14px; gap: 7px; }
   .mission p { font-size: 0.94rem; }
@@ -1306,7 +1311,7 @@ details[open] > summary::before { transform: rotate(45deg); }
 @media (max-height: 600px) and (orientation: portrait) {
   .screen-home { gap: 9px; }
   .screen-home .stage-talk { padding: 6px 6px 8px 0; }
-  .screen-home .bubble { padding: 4px 7px; font-size: 0.9rem; }
+  .screen-home .bubble, .screen-home .bubble-measure { padding: 4px 7px; font-size: 0.9rem; }
   .screen-home .stage-cast .mascot { width: 48% !important; }
   .screen-home .card.mission { padding: 8px 9px 13px; gap: 5px; }
   .mission .lab-icon { max-height: 25px; }
