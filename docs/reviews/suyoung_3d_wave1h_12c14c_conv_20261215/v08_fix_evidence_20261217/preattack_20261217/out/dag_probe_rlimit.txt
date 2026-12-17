@@ -1,0 +1,6 @@
+v07 lim=300: n=18 RETURNED mech=TECH_ERROR tech_public=['s101:unhandled_eval_exception:MemoryError'] n_detail_tech=1 first=['s101:unhandled_eval_exception:MemoryError'] t=13.18s peak_MB=85
+v07 lim=450: n=18 RETURNED mech=TECH_ERROR tech_public=['s101_14c:raw_number_type'] n_detail_tech=524288 first=['s101_14c:raw_number_type:CANARY_dag.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0'] t=28.73s peak_MB=120
+v08 lim=300: n=18 RAISED MemoryError t=4.72s peak_MB=44
+v08 lim=450: lost sys.stderr
+
+[exited with code 0]

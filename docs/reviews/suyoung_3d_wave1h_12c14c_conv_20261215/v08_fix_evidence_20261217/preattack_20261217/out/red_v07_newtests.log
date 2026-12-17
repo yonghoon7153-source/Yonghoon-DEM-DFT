@@ -1,0 +1,95 @@
+test_67_a_refused_value_is_read_no_further (scripts.test_suyoung_3d_wave1h.TestV07NumbersAndRecords.test_67_a_refused_value_is_read_no_further)
+Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a ... FAIL
+test_70_api_records_are_read_through_one_plain_copy (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_70_api_records_are_read_through_one_plain_copy)
+Codex H7-P101 (P1, ledger W1HKC-P101; the direct Python API only - the CLI refuses all of these, rc 2): the ... FAIL
+test_71_unload_status_and_top_level_type_run_no_record_code (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_71_unload_status_and_top_level_type_run_no_record_code)
+Codex H7-P201 (P2, ledger W1HKC-P201): voxel_unload given as a text whose own __class__ says dict made the ... ERROR
+test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk)
+v0.8 FIX-1, the entry copy itself (_normalized_record_w1h): read by type() alone; a str subclass becomes its ... ERROR
+test_73_v08_keeps_the_adopted_plan (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_73_v08_keeps_the_adopted_plan)
+Mutation-test addition (registration section 8-A A-11): v0.8 changes the API entry only, so the registered ... FAIL
+
+======================================================================
+ERROR: test_71_unload_status_and_top_level_type_run_no_record_code (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_71_unload_status_and_top_level_type_run_no_record_code)
+Codex H7-P201 (P2, ledger W1HKC-P201): voxel_unload given as a text whose own __class__ says dict made the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 4387, in test_71_unload_status_and_top_level_type_run_no_record_code
+    res, _sink = replay(_set_at((1, "voxel_unload"), _TextMap("u")))        # Codex unload-map
+                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 4385, in replay
+    return w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink)), sink
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/suyoung_3d_wave1h.py", line 2985, in evaluate_w1h_refine_12c_14c
+    "unload_fv_status": {k: _unload_fv_status_w1h(v) for k, v in arms.items()},          # v0.7 FIX-2
+                            ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/suyoung_3d_wave1h.py", line 2774, in _unload_fv_status_w1h
+    return w1g.classify_unload_fv_status(vu)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/suyoung_3d_wave1g.py", line 1080, in classify_unload_fv_status
+    conv = voxel_unload.get("fv_converged")
+           ^^^^^^^^^^^^^^^^
+AttributeError: '_TextMap' object has no attribute 'get'
+
+======================================================================
+ERROR: test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk)
+v0.8 FIX-1, the entry copy itself (_normalized_record_w1h): read by type() alone; a str subclass becomes its
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 4491, in test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk
+    norm = w1h._normalized_record_w1h
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_wave1h' has no attribute '_normalized_record_w1h'
+
+======================================================================
+FAIL: test_67_a_refused_value_is_read_no_further (scripts.test_suyoung_3d_wave1h.TestV07NumbersAndRecords.test_67_a_refused_value_is_read_no_further)
+Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 3958, in test_67_a_refused_value_is_read_no_further
+    self.assertEqual(res, plain_res, (arm, key))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'gat[391 chars]t': 'TECH_ERROR', 'transport_verdict': 'TECH_E[1866 chars]True} != {'gat[391 chars]t': 'GO', 'transport_verdict': 'GO', 'both_go'[5499 chars]216'}
+Diff is 14340 characters long. Set self.maxDiff to None to see it. : ('h1', 'status')
+
+======================================================================
+FAIL: test_70_api_records_are_read_through_one_plain_copy (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_70_api_records_are_read_through_one_plain_copy)
+Codex H7-P101 (P1, ledger W1HKC-P101; the direct Python API only - the CLI refuses all of these, rc 2): the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 4281, in test_70_api_records_are_read_through_one_plain_copy
+    _assert_tech(self, res, "s101:invalid_receipt_type")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 1024, in _assert_tech
+    tc.assertEqual(res["mechanical_verdict"], "TECH_ERROR", res.get("tech_reasons"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GO' != 'TECH_ERROR'
+- GO
++ TECH_ERROR
+ : []
+
+======================================================================
+FAIL: test_73_v08_keeps_the_adopted_plan (scripts.test_suyoung_3d_wave1h.TestV08ApiEntryCopy.test_73_v08_keeps_the_adopted_plan)
+Mutation-test addition (registration section 8-A A-11): v0.8 changes the API entry only, so the registered
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/red/scripts/test_suyoung_3d_wave1h.py", line 4586, in test_73_v08_keeps_the_adopted_plan
+    self.assertEqual((w1h.WAVE1H_TOOL_VERSION, w1h.build_wave1h_plan()["tool_version"]), ("v0.8", "v0.7"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('v0.7', 'v0.7') != ('v0.8', 'v0.7')
+
+First differing element 0:
+'v0.7'
+'v0.8'
+
+- ('v0.7', 'v0.7')
+?      ^
+
++ ('v0.8', 'v0.7')
+?      ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.567s
+
+FAILED (failures=3, errors=2)

@@ -1,0 +1,23 @@
+{"id": "M01-no-norm-evaluate", "rc": 1, "results": {}, "why": {"test_67": "Diff is 14340 characters long. Set self.maxDiff to None to see it. : ('h1', 'status')", "test_70": " : []"}}
+{"id": "M02-no-norm-binding", "rc": 1, "results": {}, "why": {"test_70": " : []"}}
+{"id": "M02b-norm-binding-sealed-only", "rc": 1, "results": {}, "why": {"test_70": " : []"}}
+{"id": "M03-pair-top-isinstance", "rc": 1, "results": {}, "why": {"test_71": "+ [] : h1"}}
+{"id": "M04-binding-top-isinstance", "rc": 1, "results": {}, "why": {"test_71": "+ [] : recomputed_t16_missing_or_invalid"}}
+{"id": "M05-unload-v07-body", "rc": 1, "results": {}, "why": {"test_71": "AttributeError: '_TextMap' object has no attribute 'get'"}}
+{"id": "M06-unload-no-net", "rc": 1, "results": {}, "why": {"test_71": "RuntimeError: frozen check"}}
+{"id": "M07-unload-net-ignores-failed", "rc": 1, "results": {}, "why": {"test_71": "?                                 ^ ++++"}}
+{"id": "M07b-unload-net-no-pair-record", "rc": 1, "results": {}, "why": {"test_71": " : []"}}
+{"id": "M08-norm-keeps-str-subclass", "rc": 1, "results": {}, "why": {"test_67": "Diff is 14340 characters long. Set self.maxDiff to None to see it. : ('h1', 'status')", "test_70": " : []", "test_72": "AssertionError: unexpectedly identical: <dict object at 0x7f0947f39480>"}}
+{"id": "M09-norm-uses-str()", "rc": 1, "results": {}, "why": {"test_72": "RuntimeError: __str__"}}
+{"id": "M10-norm-no-key-check", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: <dict object at 0x7f4b6bb39300> is not <dict object at 0x7f4b696586c0>"}}
+{"id": "M11-norm-no-memo", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: ['s'] is not ['s']"}}
+{"id": "M12-loop-returns-original", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: False is not true : 0"}}
+{"id": "M13-always-rebuild", "rc": 1, "results": {}, "why": {"test_67": "AssertionError: 'h1' not found in set() : ndarray", "test_70": " : []", "test_71": " : []", "test_72": "AssertionError: {'arch': 'cuda', 'd_am_um': 6.0, 'd_se_um': 1.0, 'am_wt_actual': 0.80001, 'n_fields': 12, 'k_am': 4, 'k_se': 8, 'e_se_gpa': 22.06, 'nu_se': 0.36, 'sigma_y_se_gpa': 0.3, 'e_am_gpa': 140.0, 'nu_am': 0.25, 'rho_am_rel': 2.95732, 'mu_se_se': 0.0, 'mu_am_am': 0.25, 'hertz_e_rest': None, '"}}
+{"id": "M14-loop-mark-none", "rc": 1, "results": {}, "why": {"test_67": " : []", "test_72": "+ ['raw_number_type:0'] : 0"}}
+{"id": "M15-plan-tool-version-live", "rc": 1, "results": {}, "why": {"test_73": "?              ^"}}
+{"id": "M16-unload-refused-missing", "rc": 1, "results": {}, "why": {"test_71": " : 2"}}
+{"id": "M17-tuple-rebuilt-as-list", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: <class 'list'> is not <class 'tuple'>"}}
+{"id": "M18-memo-loop-parts-too", "rc": 1, "results": {}, "why": {"test_72": " : 3"}}
+{"id": "M19-loop-flag-not-propagated", "rc": 1, "results": {}, "why": {"test_72": "+ ['raw_number_type:0.p.q', 'raw_number_type:1.q.p'] : 3"}}
+{"id": "M20-dict-keys-rebuilt-unordered", "rc": 1, "results": {}, "why": {"test_72": "?            +++++"}}
+{"id": "M21-tool-version-v07", "rc": 1, "results": {}, "why": {"test_73": "?      ^"}}

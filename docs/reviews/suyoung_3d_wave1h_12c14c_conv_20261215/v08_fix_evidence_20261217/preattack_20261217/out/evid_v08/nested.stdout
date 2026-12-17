@@ -1,0 +1,5 @@
+v0.8
+{"reasons": [], "status": "OK", "test": "zero"}
+{"reasons": ["recomputed:raw_number_underflow:c1r_roll.rel_tau2_raw"], "status": "TECH_ERROR", "test": "tiny"}
+{"reasons": ["recomputed:raw_number_type:c1r_roll.rel_tau2_raw"], "status": "TECH_ERROR", "test": "tuple"}
+{"reasons": ["c1r_missing"], "status": "TECH_ERROR", "test": "text-as-record"}

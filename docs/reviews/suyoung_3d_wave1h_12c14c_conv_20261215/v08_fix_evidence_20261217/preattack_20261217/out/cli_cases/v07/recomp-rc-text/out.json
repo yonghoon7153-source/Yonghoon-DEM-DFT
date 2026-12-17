@@ -1,0 +1,109 @@
+{
+  "gate": "EVAL_W1H_REFINE_12C_14C",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "auto_rerun_on_recontact": false,
+  "auto_extend_16c": false,
+  "window_rule": "own_window_each_arm",
+  "mechanical_verdict": "TECH_ERROR",
+  "transport_verdict": "TECH_ERROR",
+  "both_go": false,
+  "next_step": "stop_report_to_first_author",
+  "tech_reasons": [
+    "s101_12c:reuse_binding_not_ok"
+  ],
+  "mech_reasons": [],
+  "transport_reasons": [],
+  "seeds": {
+    "s101": {
+      "seed_tag": "s101",
+      "arm_12c": "w1g_m3_mu25_v0025_12c_s101",
+      "arm_14c": "w1h_m3_mu25_v0025_14c_s101",
+      "mechanical_verdict": "TECH_ERROR",
+      "transport_verdict": "TECH_ERROR",
+      "tech_reasons": [
+        "s101_12c:reuse_binding_not_ok"
+      ],
+      "mech_reasons": [],
+      "transport_reasons": [],
+      "d_phi_deformed_j_load": null,
+      "d_f_am_top_hold_end": null,
+      "rel_tau2_geom16": null,
+      "tau2_geom16_12c": null,
+      "tau2_geom16_14c": null,
+      "pair_pressure_parity": {},
+      "reuse_binding_status": "TECH_ERROR",
+      "qc": {},
+      "window": {
+        "rule": "own_window_each_arm"
+      },
+      "npz_checked": {
+        "12c": true,
+        "14c": true
+      }
+    },
+    "s202": {
+      "seed_tag": "s202",
+      "arm_12c": "w1g_m3_mu25_v0025_12c_s202",
+      "arm_14c": "w1h_m3_mu25_v0025_14c_s202",
+      "mechanical_verdict": "WITHHELD_ON_TECH_ERROR",
+      "transport_verdict": "WITHHELD_ON_TECH_ERROR",
+      "tech_reasons": [],
+      "mech_reasons": [],
+      "transport_reasons": [],
+      "d_phi_deformed_j_load": null,
+      "d_f_am_top_hold_end": null,
+      "rel_tau2_geom16": null,
+      "tau2_geom16_12c": null,
+      "tau2_geom16_14c": null,
+      "pair_pressure_parity": {},
+      "reuse_binding_status": "OK",
+      "qc": {},
+      "window": {
+        "rule": "own_window_each_arm"
+      },
+      "npz_checked": {
+        "12c": true,
+        "14c": true
+      }
+    }
+  },
+  "reuse_binding": {
+    "w1g_m3_mu25_v0025_12c_s101": {
+      "status": "TECH_ERROR",
+      "reasons": [
+        "recomputed:t16_rc_not_0"
+      ]
+    },
+    "w1g_m3_mu25_v0025_12c_s202": {
+      "status": "OK",
+      "reasons": []
+    }
+  },
+  "reuse_inputs": {
+    "w1g_m3_mu25_v0025_12c_s101": [],
+    "w1g_m3_mu25_v0025_12c_s202": []
+  },
+  "completion_class": {
+    "r101": "PASS",
+    "h1": "PASS",
+    "r202": "PASS",
+    "h2": "PASS"
+  },
+  "tool_version": "v0.7",
+  "tool_pins_ok": true,
+  "npz_checked": {
+    "r101": true,
+    "h1": true,
+    "r202": true,
+    "h2": true
+  },
+  "check_scope": "FULL",
+  "run_stamp_scope": "THIS_RUN",
+  "numbers_withheld": true
+}

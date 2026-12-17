@@ -1,0 +1,33 @@
+.........ss..{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+..........................................................F..
+======================================================================
+FAIL: test_67_a_refused_value_is_read_no_further (test_suyoung_3d_wave1h.TestV07NumbersAndRecords.test_67_a_refused_value_is_read_no_further)
+Codex H6-P201 (P2, ledger W1HJC-P201) / agy W1HV06-P3-01 (P3, ledger W1HJA-P301): v0.6 named the type of a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/v08_t07/scripts/test_suyoung_3d_wave1h.py", line 3930, in test_67_a_refused_value_is_read_no_further
+    _assert_tech(self, res, needle)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/185331330936/scratchpad/w1h_v08_preattack_out/trees/v08_t07/scripts/test_suyoung_3d_wave1h.py", line 998, in _assert_tech
+    tc.assertEqual(res["mechanical_verdict"], "TECH_ERROR", res.get("tech_reasons"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GO' != 'TECH_ERROR'
+- GO
++ TECH_ERROR
+ : []
+
+----------------------------------------------------------------------
+Ran 74 tests in 34.077s
+
+FAILED (failures=1, skipped=2)

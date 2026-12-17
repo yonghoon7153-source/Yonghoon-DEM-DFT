@@ -1,0 +1,20 @@
+{
+  "gate": "EVAL_W1H_REFINE_12C_14C",
+  "rc": 2,
+  "completed": true,
+  "tech_error": true,
+  "tech_reasons": [
+    "s101:B:c1r_invalid_type",
+    "s202_14c:voxel_downsample_not_1"
+  ],
+  "check_scope": "FULL",
+  "run_stamp_scope": "THIS_RUN",
+  "tool_version": "v0.8",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false
+}

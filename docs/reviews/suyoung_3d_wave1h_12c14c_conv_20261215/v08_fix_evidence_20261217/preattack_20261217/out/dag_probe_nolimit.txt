@@ -1,0 +1,12 @@
+# dag_probe_rss.py (no RLIMIT, no tracemalloc; peak = VmHWM), cwd = trees/<tree>
+v07: n=14 RETURNED TECH s101_14c:raw_number_type n_detail_tech=32768 t=0.19s peak_MB=66
+v08: n=14 RETURNED TECH s101_14c:raw_number_type n_detail_tech=32768 t=0.26s peak_MB=72
+v07: n=16 RETURNED TECH n_detail_tech=131072 t=0.66s peak_MB=87
+v08: n=16 RETURNED TECH n_detail_tech=131072 t=1.01s peak_MB=111
+v07: n=18 RETURNED TECH n_detail_tech=524288 t=3.82s peak_MB=188
+v08: n=18 RETURNED TECH n_detail_tech=524288 t=4.37s peak_MB=284
+v07: n=20 RETURNED TECH n_detail_tech=2097152 t=11.88s peak_MB=575
+v08: n=20 RETURNED TECH n_detail_tech=2097152 t=18.45s peak_MB=960
+# dag_probe.py (tracemalloc peak), no RLIMIT
+v07: n=8 t=0.10s peak 1MB · n=12 t=0.47s 2MB · n=14 t=1.66s 7MB
+v08: n=8 t=0.14s peak 1MB · n=12 t=0.65s 3MB · n=14 t=2.88s 13MB

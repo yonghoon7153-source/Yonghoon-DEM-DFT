@@ -1,0 +1,28 @@
+{"accepted_values": 2053, "below53": 1687, "case": "shortest", "disagreements": 0, "distinct": 5397, "tokens": 16191}
+-0 None
+0 None
+0e-400 None
+-0.0 None
+0.000000e500 None
+-1e-400 raw_number_underflow
+{"both": true, "case": "json", "m": "GO", "rc": 0, "t": "GO", "tech": [], "token": "0"}
+{"both": true, "case": "json", "m": "GO", "rc": 0, "t": "GO", "tech": [], "token": "-0.0"}
+{"both": true, "case": "json", "m": "GO", "rc": 0, "t": "GO", "tech": [], "token": "0e-400"}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:receipt:raw_number_underflow", "s101_14c:receipt:raw_storage_off_precision:ke_am_over_wext_target", "s101:invalid_receipt_type"], "token": "-1e-400"}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:required_field:ke_am_over_wext_target"], "token": "[\"-1e-400\"]"}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:required_field:ke_am_over_wext_target"], "token": "{\"text\":\"-1e-400\"}"}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:required_field:ke_am_over_wext_target"], "token": "\"-1e-400\""}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:receipt:raw_storage_off_precision:ke_am_over_wext_target", "s101:invalid_receipt_type"], "token": "1e-7"}
+{"both": true, "case": "json", "m": "GO", "rc": 0, "t": "GO", "tech": [], "token": "0.009999"}
+{"both": false, "case": "json", "m": "SCIENTIFIC_HOLD", "rc": 0, "t": "GO", "tech": [], "token": "0.010000"}
+{"both": false, "case": "json", "m": "TECH_ERROR", "rc": 2, "t": "TECH_ERROR", "tech": ["s101_14c:receipt:raw_storage_off_precision:ke_am_over_wext_target", "s101:invalid_receipt_type"], "token": "0.01000001"}
+{"case": "input-dot", "normalized": true, "rc": 0}
+{"case": "no-name", "changed_files": 0, "cmd": "EVAL_W1H", "refused": 8}
+{"case": "no-name", "changed_files": 0, "cmd": "VERIFY_REUSE", "refused": 8}
+{"case": "no-name", "changed_files": 0, "cmd": "RUN_TAU2_16", "refused": 8}
+{"args": ["--bad"], "buffered": true, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}
+{"args": ["--bad"], "buffered": false, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}
+{"args": ["EVAL_W1H", "--bad"], "buffered": true, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}
+{"args": ["EVAL_W1H", "--bad"], "buffered": false, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}
+{"args": ["VERIFY_REUSE"], "buffered": true, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}
+{"args": ["VERIFY_REUSE"], "buffered": false, "case": "broken-stderr", "control": 2, "rc": 2, "reason": ["output_write_failed:BrokenPipeError"], "record": 2, "status": "OUTPUT_WRITE_FAILED", "step": "CLI"}

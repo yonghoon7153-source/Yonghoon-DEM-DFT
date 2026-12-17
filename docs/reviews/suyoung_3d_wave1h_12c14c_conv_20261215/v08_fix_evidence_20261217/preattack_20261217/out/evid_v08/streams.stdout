@@ -1,0 +1,24 @@
+path VERIFY_REUSE '.' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE '' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE '..' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE '/' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE 'marker/.' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE 'marker/' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path VERIFY_REUSE 'marker/..' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 '.' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 '' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 '..' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 '/' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 'marker/.' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 'marker/' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+path RUN_TAU2_16 'marker/..' rc 2 OUTPUT_WRITE_FAILED ['output_write_failed:output_path_without_name'] stderr_bytes 0 marker_same True extra []
+pipe ['--check-w1h'] buffered True merged False rc 2 fixed True ignored False trace False path False
+pipe [] buffered True merged False rc 2 fixed True ignored False trace False path False
+pipe ['--help'] buffered True merged False rc 2 fixed True ignored False trace False path False
+pipe ['EVAL_W1H', '-h'] buffered True merged False rc 2 fixed True ignored False trace False path False
+pipe ['--check-w1h'] buffered True merged True rc 2 fixed False ignored False trace False path False
+pipe ['--check-w1h'] buffered False merged False rc 2 fixed True ignored False trace False path False
+pipe [] buffered False merged False rc 2 fixed True ignored False trace False path False
+pipe ['--help'] buffered False merged False rc 2 fixed True ignored False trace False path False
+pipe ['EVAL_W1H', '-h'] buffered False merged False rc 2 fixed True ignored False trace False path False
+pipe ['--check-w1h'] buffered False merged True rc 2 fixed False ignored False trace False path False

@@ -1,0 +1,20 @@
+{
+  "gate": "EVAL_W1H_REFINE_12C_14C",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "tool_version": "v0.7",
+  "mechanical_verdict": "TECH_ERROR",
+  "transport_verdict": "TECH_ERROR",
+  "both_go": false,
+  "tech_reasons": [
+    "unhandled_eval_exception:RecursionError"
+  ],
+  "mech_reasons": [],
+  "transport_reasons": [],
+  "numbers_withheld": true
+}

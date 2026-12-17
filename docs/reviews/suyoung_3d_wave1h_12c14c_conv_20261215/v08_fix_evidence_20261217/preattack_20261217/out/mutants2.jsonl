@@ -1,0 +1,14 @@
+{"id": "M22-pair-top-isinstance-a12-only", "rc": 1, "results": {}, "why": {"test_71": "+ [] : r101"}}
+{"id": "M23-binding-top-isinstance-sealed-only", "rc": 1, "results": {}, "why": {"test_71": "+ [] : sealed_t16_invalid"}}
+{"id": "M23b-binding-top-isinstance-recomputed-only", "rc": 1, "results": {}, "why": {"test_71": "+ [] : recomputed_t16_missing_or_invalid"}}
+{"id": "M24-unload-arm-isinstance", "rc": 1, "results": {}, "why": {"test_67": "AssertionError: False is not true : ('s101_14c:raw_number_type', ['s101:unhandled_eval_exception:RuntimeError'])", "test_71": "+ [] : h1"}}
+{"id": "M25-norm-first-seed-only", "rc": 1, "results": {}, "why": {"test_67": "Diff is 14270 characters long. Set self.maxDiff to None to see it. : ('r202', 'pack_sha256')", "test_70": " : []"}}
+{"id": "M26-norm-skip-r101", "rc": 1, "results": {}, "why": {"test_70": " : []"}}
+{"id": "M26b-norm-skip-r202", "rc": 1, "results": {}, "why": {"test_67": "Diff is 14270 characters long. Set self.maxDiff to None to see it. : ('r202', 'pack_sha256')", "test_70": " : []"}}
+{"id": "M27-norm-lists-not-looked-into", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: <class 'test_suyoung_3d_wave1h._NoCallText'> is not <class 'str'>"}}
+{"id": "M28-norm-tuples-not-looked-into", "rc": 1, "results": {}, "why": {"test_72": "AssertionError: <class 'test_suyoung_3d_wave1h._NoCallText'> is not <class 'str'>"}}
+{"id": "M29-norm-recomputed-only-in-binding", "rc": 1, "results": {}, "why": {"test_70": " : []"}}
+{"id": "M30-unload-net-word-missing", "rc": 1, "results": {}, "why": {"test_71": "?           ^ ^^^^^"}}
+{"id": "M31-unload-net-wrong-binding", "rc": 0, "results": {}, "why": {}}
+{"id": "M32-unload-before-pairs-not-moved", "rc": 0, "results": {}, "why": {}}
+{"id": "M33-unload-refused-as-ok-word", "rc": 1, "results": {}, "why": {"test_71": " : 2"}}
