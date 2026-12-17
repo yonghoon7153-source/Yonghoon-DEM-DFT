@@ -222,3 +222,4 @@ friendly `06f4403f6` 위 임시 worktree 에서 **A → B 순서 `git am --3way`
 - **12-17 GL 묶음** — 패치 A → B `git am --3way` 깨끗 (`378d76630` · `946eb9b5f` · `7c9e5d8ca` · `3e3b46927` · `73932da3d`) · 시험 18 묶음 = 에이전트 수 (허브 §28-5 · 환경 차이 셋) · θ V1 핀 다시 · DEM 03 원격 블록 가지 = evac · 은퇴 ibb 문서 표시 · 010r1 TODO → `44f098a89`.
 - **12-17 r1 발급** — 402147 임시 사본 바이트 대조 같음 → 저장소 발급 · 한 커밋 `951ee1440` (r1 · 증명 `1b51c8cd…` · `rerun_ledger.json` · 공용 장부) · 010r1 블록 `EXP_SUMS` 채움 (제출은 111 이 큐를 떠난 뒤).
 - ⏳ 전수 변이 (12-17 오전 시작) — 블록 하네스 넷 · θ kgy 블록 (block · runner · gen) → θ 드라이버 · 감시 · 은퇴 ibb → grs py 전수 (조각).
+- **12-17 사용자 답** — 다시 리뷰 GM = **Codex 한 곳만** (*'Agy는 지금 토큰이없어서 codex 리뷰만'* · 반박 두 곳 규칙의 예외 · 요청서 `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md`) · `TUSER=kgy` 시험 고정값 그대로 (*'2도 권고대로'*) · 111 이 GM 전에 끝나면 고친 회수 v2 로 원자료 커밋까지만 · 판독 · DEM 전달 · V1 `v1-judge` 는 GM 뒤.

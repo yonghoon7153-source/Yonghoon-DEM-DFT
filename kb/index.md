@@ -1,14 +1,15 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 821
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-17 · managed-files: 822
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 612건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 613건)
+- 2026-12-17 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-17 · `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` — GM 프롬프트 — DEM 요청문 03 GL 고친 묶음 재확인: 2 단계 회수 v2 · 제출 블록 · 402147 → r1 발급 · θ V1 kgy (회수 §4 · 결박 · 판정) — Codex 한 곳 (agy 토큰 없음 · 사용자 12-17) · 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 …
 - 2026-12-16 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
-- 2026-12-16 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
 - 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
 - 2026-12-16 · `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글) · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …
@@ -26,7 +27,6 @@
 - 2026-12-16 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…
 - 2026-12-15 · `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
-- 2026-12-15 · `kb/reviews/claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 처분표 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (Codex GK · a01e4a64d / a199865ad) — ✅ V1 단독 최종 GO 마감 (3트랙 전원 GO 완료) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -216,9 +216,9 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (434)
+## reviews/ (435)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-16 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-17 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
 - `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수)  (2026-12-01 · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…)
@@ -551,6 +551,7 @@
 - `kb/reviews/codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` — Codex GK 회신 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (a01e4a64d · a199865ad) — ✅ V1 단독 최종 GO (잔여 P0–P3 0건 · 추가 재승인 불필요)  (2026-12-15 · 수령 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P…)
 - `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-16 · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …)
 - `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — Codex GL 회신 — DEM 요청문 03 묶음 (4a037a534 · 하네스 403cc8838) — A13 ① 010r1 입력 조건부 GO · ② 가린 회수 증명 자동 판독 NO-GO · ③ 110 · 010r1 제출 조건부 GO / 회수 v2 NO-GO · B6 도달 불가 · C6 V1 검사 · 실행 조건부 GO / 자동 회수 → 판정 NO-GO  (2026-12-16 · 수령 2026-12-16 (P0 1 · P1 3 · P2 7 · P3…)
+- `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` — GM 프롬프트 — DEM 요청문 03 GL 고친 묶음 재확인: 2 단계 회수 v2 · 제출 블록 · 402147 → r1 발급 · θ V1 kgy (회수 §4 · 결박 · 판정) — Codex 한 곳 (agy 토큰 없음 · 사용자 12-17)  (2026-12-17 · 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 …)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)

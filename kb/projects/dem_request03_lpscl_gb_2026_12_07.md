@@ -764,3 +764,4 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - 010r1 블록: `EXP_SUMS` 채움 (`035ad112…`) · 둘째 줄 주석에 amend2 결정 ID · TODO 지움 — **제출은 111 이 큐를 떠난 뒤** (amend1-order) · 그다음 110.
 - 다시 못 돈 것: relax_uma_d3 변이 68 (에이전트 B 의 임시 하네스 · 저장소 밖) · fcenv 266 · 실제 로더 27 (fairchem 2.21.0 CPU env 가 여기 없음).
 - 전수 변이 (P0 · P1 · 코드 규율) — 도는 중 · 결과는 이 절에 덧붙인다.
+- 사용자 12-17: 다시 리뷰 **GM = Codex 한 곳** (agy 토큰 없음 · 반박 두 곳 규칙의 예외) · 요청서 `kb/reviews/codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` · `TUSER=kgy` 그대로 (권고대로) · 111 이 GM 회신 전에 끝나면 고친 회수 v2 로 원자료 커밋까지만 · 판독 · DEM 전달은 GM 뒤 · V1 은 실행 · 회수 (§4) 까지 · `v1-judge` 는 GM 뒤.

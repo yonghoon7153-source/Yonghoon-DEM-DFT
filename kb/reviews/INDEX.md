@@ -220,6 +220,7 @@ evidenceScope: multi-source-primary
 | GJ | 2026-12-14 | `codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` | `codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` · 대조표 `claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` | 회신 수령 완료 2026-12-15 (V1 단독 NO-GO · 기존 209건 오봉인 0건 · relax_uma_d3 _extra_state P0-1 1묶음만 · codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GK | 2026-12-15 | `codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` | `codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` · 대조표 `claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` | 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P3 0건 · 355건 오봉인 0건 · 추가 재승인 불필요 · codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GL | 2026-12-16 | `codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` | ⚑보조 (확인됨 아님) `agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` · `codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` · 대조표 `claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` | 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy 반박창 두 곳 · 같은 글 · 서로의 회신은 붙이지 않음) — 회신 둘 수령 12-16 (Codex · agy ⚑보조) · 처분표 kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
+| GM | 2026-12-17 | `codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` | — | 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 이번엔 안 보냄 · 사용자 12-17 *'Agy는 지금 토큰이없어서 codex 리뷰만'*) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
