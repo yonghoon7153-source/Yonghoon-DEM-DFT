@@ -1,7 +1,7 @@
 ---
 title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)
 date: 2026-12-08
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
 status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ✅ 매니페스트 기계 칸 30 · 봉인 (12-16 · 0ddb3b2d…) · ▶ 0 단계 대조 잡 — kgy S0-1 (UMA) → S0-2 (QE scf 11) 도는 중 (12-16 19:11 U 시작)
 confidence: medium
@@ -186,3 +186,6 @@ evidenceScope: single-source
     실측 (값 아님 · 비용만): QE scf 벽시계 344–1,520 s (역할마다 · 합 9,844 s) · 반복 14–19 · k 4–14 (대칭 줄인 수) · 메모리 어림 10.6–12.6 GB · GPU 최대 17,974 MiB / 24,576 ·
     UMA 배치 중간값 4.1 s (CuI · Zr8c) · 6.0 s (Zr4b) · 배치 시간 합 ≈ 12,140 s (조각 2 동시) · 풀어낸 8 은 배치마다 2–3 s.
     ⏭ 카드 §4 비용_상한: '첫 DFT 단일점 실측 뒤 GPU-h 로 바꿔 적는다' · '1 단계 (UMA) 상한은 0 단계 UMA 실측 뒤 개정으로' — 사용자 결정 (값을 보기 전 · 비용 실측만으로) · 다음 블록 S0-3 (UMA NEB) … S0-7 은 결과 전 기준부터 · ⛔ `li2s_screen.py` 고정 (d0292a02) 은 S0 회수로 풀렸다 → 보충 변이 조각 4–27 다시 · 초록 둘 (조각 14 · 15) 시험 더해 고침.
+  · ⏭ **12-17 S0-3 블록 준비 (에이전트 · 결과 전 · 메인 검토 대기)** — 블록 노트 `kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md` (UMA NEB 15 경로 = 탈출 10 · 첫 껍질 2 · 먼 3 · 결과 전 기준 · watch · 회수) ·
+    구동기 `neb-plan` · `neb-init` · `neb` · `neb-collect` (+ `status` · `export` · `fix-tail` 이 S0-3 폴더를 알아봄) · 러너 `MODE=S03` (CHECK → N → C → END) · 감시 S0-3 화면 + U 단계 '기록 0 → [대기]' 고침 ·
+    `li2s_screen.py` · `li2s_orbits.py` 는 안 고침 · S0-1 블록 시험은 커밋 `fdabc0e8d` 판으로 핀.
