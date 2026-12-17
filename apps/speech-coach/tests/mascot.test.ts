@@ -6,7 +6,7 @@ import { EMOTIONS } from "../src/lib/types.ts";
 import { mergeSettings } from "../src/lib/store.ts";
 import { gateEmotion } from "../src/lib/dialogue.ts";
 import { motion, type Signal } from "../src/mascot/motion.ts";
-import config from "../src/mascot/v4/presets.json" with { type: "json" };
+import config from "../src/mascot/rig/presets.json" with { type: "json" };
 
 const initial: Signal = { emotion: "idle", outfit: "labcoat", talking: false, level: 0, intensity: 1 };
 

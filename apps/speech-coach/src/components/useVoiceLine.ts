@@ -14,7 +14,8 @@ const idle: Cue = { index: 0, visible: null, phase: "idle" };
 export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Settings) {
   const [cue, setCue] = useState<Cue>(idle);
   // 음량은 리그가 그릴 때 읽는다. 파형 한 칸마다 리포트 전체를 렌더링하지 않는다.
-  const level = useRef(0);
+  const lips = useRef({ current: 0, round: 0, aperture: 1 });
+  const level = lips.current;
   const active = useRef<VoiceRun | null>(null);
   const reveal = useRef(0);
   const cancel = useCallback(() => {
@@ -61,8 +62,11 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
           clearTimeout(reveal.current);
           setCue({ index, visible: index + 1, phase: "playing", source });
         },
-        onLevel(value) {
-          if (active.current === run) level.current = value;
+        onLevel(value, round = 0, aperture = 1) {
+          if (active.current !== run) return;
+          level.current = value;
+          level.round = round;
+          level.aperture = aperture;
         },
       });
       if (!run) return;

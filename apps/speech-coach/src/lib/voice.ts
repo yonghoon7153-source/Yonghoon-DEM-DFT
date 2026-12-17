@@ -1,5 +1,6 @@
 // 음성은 항상 같은 출처의 /api/tts. 재생기는 하나, 화면이 바뀌면 예약·합성·재생을 함께 취소한다.
 import { createAudioContext } from "./media.ts";
+import { lipTrack } from "./lipTrack.ts";
 import { pauseMs, planClip, speechWindow, stripMarkup, type VoiceLine } from "./voicePacing.ts";
 export { stripMarkup } from "./voicePacing.ts";
 
@@ -187,7 +188,7 @@ type Options = {
   volume: number;
   browserFallback: boolean;
   onStart: (index: number, source: VoiceSource) => void;
-  onLevel: (value: number) => void;
+  onLevel: (value: number, round?: number, aperture?: number) => void;
 };
 type Clip = { done: Promise<void>; stop: () => void; endAt?: number };
 type AudioData = { bytes: ArrayBuffer; buffer?: AudioBuffer };
@@ -208,10 +209,12 @@ function decodedPlay(
   index: number,
   prevEnd: number | undefined,
   gap: number,
+  text: string,
 ): Clip {
   const source = ac.createBufferSource(),
     gain = ac.createGain();
   const waveform = speechWindow(buf.getChannelData(0), buf.sampleRate);
+  const lips = lipTrack(text, waveform);
   const { when, offset, duration, audibleAt, endAt } = planClip(waveform, ac.currentTime, prevEnd, gap);
   source.buffer = buf;
   const volume = Math.max(0, Math.min(1, o.volume));
@@ -262,7 +265,7 @@ function decodedPlay(
         o.onStart(index, "typecast");
       }
       const i = Math.floor((now - when + offset) * 100);
-      o.onLevel(Math.min(1, (waveform.rms[i] || 0) * 7));
+      o.onLevel(Math.min(1, (waveform.rms[i] || 0) * 7), lips.round[i], lips.aperture[i]);
     }
     frame = requestAnimationFrame(tick);
   };
@@ -501,8 +504,8 @@ export function playVoiceLines(
             options.onStart(n, s);
           }
         },
-        onLevel: (v) => {
-          if (live() && i === activeIndex) options.onLevel(v);
+        onLevel: (v, round, aperture) => {
+          if (live() && i === activeIndex) options.onLevel(v, round, aperture);
         },
       };
       const gap = i ? pauseMs(lines[i - 1], line) : 0;
@@ -515,7 +518,7 @@ export function playVoiceLines(
           const prepared = await prepare(line);
           if (!live()) return false;
           if (ac && prepared.buffer && ac.state === "running" && (!last || last.endAt != null)) {
-            track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap));
+            track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap, line.text));
             continue;
           }
           bytes = prepared.bytes;

@@ -8,7 +8,7 @@ export interface MascotProps {
   outfit: Outfit;
   talking?: boolean;
   /** 코치 재생 음량. 발표자의 마이크는 listenLevel에만 전달한다. */
-  voiceLevel?: { readonly current: number };
+  voiceLevel?: { readonly current: number; readonly round?: number; readonly aperture?: number };
   listenLevel?: number;
   presenting?: boolean;
   size?: number;
@@ -108,7 +108,8 @@ export default function Mascot({
     const read = () => {
       const { voiceLevel: track, ...pose } = state.current;
       const level = track?.current ?? 0;
-      return { ...pose, level, voiceDriven: !!track, talking: track ? level > 0.045 : pose.talking };
+      return { ...pose, level, round: track?.round, aperture: track?.aperture,
+        voiceDriven: !!track, talking: track ? level > 0.045 : pose.talking };
     };
     const start = () => {
       if (signal.aborted) return;

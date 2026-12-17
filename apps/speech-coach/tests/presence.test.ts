@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { motion, type Signal } from "../src/mascot/motion.ts";
-import type { Parameters } from "../src/mascot/v4/rig.js";
+import type { Parameters } from "../src/mascot/rig/rig.js";
 import { EMOTIONS } from "../src/lib/types.ts";
 
 const idle: Signal = { emotion: "idle", outfit: "labcoat", talking: false, level: 0, intensity: 1 };

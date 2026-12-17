@@ -1,7 +1,7 @@
 import type { Emotion } from "../lib/types.ts";
 import { OUTFITS, POSE, type Outfit } from "../lib/mascotKeys.ts";
-import { Physics, wardrobeMix, type Parameters } from "./v4/rig.js";
-import config from "./v4/presets.json" with { type: "json" };
+import { Physics, wardrobeMix, type Parameters } from "./rig/rig.js";
+import config from "./rig/presets.json" with { type: "json" };
 
 const { ranges, style } = config;
 
@@ -11,6 +11,8 @@ export type Signal = {
   talking: boolean;
   level: number;
   voiceDriven?: boolean; // 음성 트랙의 무음과 글자만 보여 주는 모드를 구분한다.
+  round?: number;
+  aperture?: number;
   listenLevel?: number;
   presenting?: boolean; // 발표 중에는 마이크 연결이나 코치 음성 설정과 관계없이 시선을 유지한다.
   intensity: number;
@@ -21,7 +23,7 @@ const neutral = {} as Parameters;
 for (const k of keys) neutral[k] = ranges[k][2];
 // 고유 원화가 없는 내부 신호는 같은 표정에서 시선·눈썹·고개를 조금씩 바꾼다.
 const accents: Partial<Record<Emotion, Partial<Parameters>>> = {
-  thinking: { z: -4, x: -3, eyeX: 0.48, eyeY: 0.42, form: -0.12 },
+  thinking: { z: -4, x: 7.2, eyeX: 0.48, eyeY: 0.42, form: -0.12 },
   professor: { x: 0, z: 1, browL: -0.3, browR: -0.3, eyeX: 0, form: 0.02 },
   question: { z: 6.9, browL: 0.54, mouth: 0.16 },
   surprised: { y: 3, mouth: 0.28, browL: 0.56, browR: 0.54, form: -0.14 },
@@ -44,7 +46,7 @@ const timing: Partial<Record<keyof Parameters, Window>> = {
   form: [0.05, 0.32],
   pout: [0.05, 0.32],
   mouth: [0.075, 0.345],
-  x: [0.035, 0.385],
+  x: [0.035, 0.49],
   y: [0.045, 0.41],
   z: [0.06, 0.42],
   body: [0.075, 0.49],
@@ -101,7 +103,8 @@ function presence(random: () => number) {
     hold = 0,
     side = 0,
     gaze = 0;
-  let warmth = 0,
+  let meet = 0,
+    warmth = 0,
     focus = 0,
     sinceSpeech = 1;
   return (p: Parameters, input: Signal, now: number, dt: number, age: number, amp: number) => {
@@ -123,7 +126,7 @@ function presence(random: () => number) {
     const breath = Math.sin(phase) + 0.12 * Math.sin(2 * phase + 0.2);
     p.breath += amp * (0.34 + 0.055 * Math.sin(now * 0.53)) * breath;
     p.z += amp * (0.52 * Math.sin(now * 1.09) + 0.23 * Math.sin(phase - 0.4));
-    p.x += amp * (0.88 * Math.sin(now * 0.77) + 0.24 * Math.sin(now * 0.31));
+    const headDrift = amp * (0.88 * Math.sin(now * 0.77) + 0.24 * Math.sin(now * 0.31));
     if (now >= nextLook) {
       if (resting && now - blink > 0.32) {
         look = now;
@@ -140,7 +143,14 @@ function presence(random: () => number) {
     p.eyeY *= 1 - 0.74 * focus;
     p.eyeX += amp * (gaze + 0.022 * Math.sin(now * 1.47));
     p.eyeY -= amp * (Math.abs(gaze) * 0.31 + 0.013 * Math.sin(now * 1.85));
+    // 승인 원화에서 출발해 눈을 맞추고 잠깐 시선을 돌린다. 발표 때에는 정면을 유지한다.
+    const window = (now + 0.31 * Math.sin(now * 0.58)) % 13.7;
+    const faceOn = ease(window, 0.95, 2.45) * (1 - ease(window, 8.7, 11.9));
+    const previous = meet;
+    meet = follow(meet, emotion === "idle" ? faceOn * amp : 0, 0.36, dt);
+    p.x *= 1 - 0.99 * meet;
     p.x += amp * gaze * 2;
+    p.x += headDrift * (1 - 0.8 * focus);
     warmth = follow(
       warmth,
       resting ? 0.46 + 0.3 * Math.sin(now * 1.33) + 0.24 * Math.sin(phase * 0.42) : 0,
@@ -156,7 +166,8 @@ function presence(random: () => number) {
     // 말의 강세가 지나가길 잠깐 기다린다. 원래 눈을 감고 있는 표정에는 겹치지 않는다.
     if (
       now >= due &&
-      age >= 0.5 &&
+      // 발표자의 음량에 따라 경청과 끄덕임이 빠르게 바뀌어도 눈은 같은 상태다.
+      (age >= 0.5 || (input.presenting && (emotion === "listening" || emotion === "nod"))) &&
       Math.min(p.eyeL, p.eyeR) > 0.64 &&
       (!talking || input.level < 0.16 || now - due > 0.33)
     ) {
@@ -170,7 +181,7 @@ function presence(random: () => number) {
     const open = 1 - ease(t, 0, 0.078) + ease(t, 0.135, 0.265);
     p.eyeL *= open;
     p.eyeR *= open;
-    return t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001);
+    return t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.82;
   };
 }
 
@@ -192,7 +203,8 @@ export function motion(initial: Signal, random = Math.random) {
     quiet = 1,
     accent = -1,
     emphasis = 0;
-  let voice = 0,
+  let rounding = 0,
+    voice = 0,
     listen = 0,
     nod = 0;
 
@@ -224,16 +236,33 @@ export function motion(initial: Signal, random = Math.random) {
     p.y -= amp * (6.4 * nod + 2.7 * listen);
 
     // 발표자의 마이크는 위 경청 반응에만 쓰고 입에는 코치 발화 신호만 더한다.
-    const level = volume(input.level);
+    const level = input.presenting ? 0 : volume(input.level);
     const voiced = input.voiceDriven === true;
     const pulse = 0.21 + 0.13 * Math.sin(now * 22) + 0.06 * Math.sin(now * 14);
-    const speech = input.talking ? (voiced ? 0.69 * Math.sqrt(level) : Math.min(0.63, level || pulse)) : 0;
+    const aperture =
+      input.aperture !== undefined && Number.isFinite(input.aperture)
+        ? Math.max(0.55, Math.min(1.25, input.aperture))
+        : 1;
+    const round =
+      input.round !== undefined && Number.isFinite(input.round) ? Math.min(1, Math.max(-1, input.round)) : 0;
+    const speech =
+      input.talking && !input.presenting
+        ? voiced
+          ? 0.76 * Math.sqrt(level) * aperture
+          : Math.min(0.63, level || pulse)
+        : 0;
+    rounding = follow(rounding, voiced && speech ? round : 0, 0.052, dt);
+    p.round = rounding;
     audioMix = follow(audioMix, voiced ? 1 : 0, 0.054, dt);
     voice = follow(voice, speech, speech > voice ? 0.044 : 0.029, dt);
     if (!speech && voice < 0.003) voice = 0;
     p.mouth *= 1 - audioMix;
     p.mouth += voice * (1 - p.mouth) * 0.91;
     if (voiced && !speech && p.mouth < 0.003) p.mouth = 0;
+    if (input.presenting) {
+      voice = rounding = 0;
+      p.mouth = p.round = 0;
+    }
 
     // 첫 강세에만 작게 호응한다. 음절마다 고개를 흔들거나 무음 중에 고개가 움직이지 않는다.
     if (voiced && speech > 0.21 && quiet > 0.115 && now - accent > 0.7) {

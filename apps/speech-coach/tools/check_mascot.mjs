@@ -2,9 +2,10 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { layout } from "../src/mascot/rig/deform.js";
 
 const dir = process.argv[2] ?? "public/mascot";
-const rig = "src/mascot/v4";
+const rig = "src/mascot/rig";
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const { layers, group, N } = read(join(rig, "atlas.json"));
 const { style } = read(join(rig, "presets.json"));
@@ -28,12 +29,19 @@ function transparentWebP(path) {
 
 const [width, height] = transparentWebP(join(rig, "texture.webp"));
 const entries = Object.entries(layers);
-assert.equal(entries.length, 34);
-assert.equal(N, 1024);
+const plane = { pony: "tail", occiput: "rear", badge: "tag", jaw_shadow: "neck" };
+for (const k of outfits) {
+  plane[k + "_lining"] = "lining";
+  for (const part of group["04 " + k]) plane[part] = "torso";
+}
+assert.equal(entries.length, 35);
+assert.equal(N, 1254);
 assert.deepEqual(Object.values(group).flat().sort(), Object.keys(layers).sort());
 for (const [i, [key, a]] of entries.entries()) {
   assert.ok(a.w > 0 && a.h > 0 && Math.min(a.x, a.y, a.sx, a.sy) >= 0, key);
   assert.ok(a.sx + a.w <= width && a.sy + a.h <= height && a.x + a.w <= N && a.y + a.h <= N, key);
+  const [x,y,w,h] = layout[plane[key] ?? key] ?? layout.paint;
+  assert.ok(a.x >= x && a.y >= y && a.x+a.w <= x+w && a.y+a.h <= y+h, key + " 메시 경계");
   for (const [other, b] of entries.slice(i + 1)) {
     assert.ok(a.sx + a.w <= b.sx || b.sx + b.w <= a.sx || a.sy + a.h <= b.sy || b.sy + b.h <= a.sy, key + "/" + other);
   }
@@ -52,4 +60,4 @@ for (const file of index.files) {
   const { stage } = read(join("public/events", file));
   for (const bg of stage?.scenes ?? []) assert.ok(existsSync(join("public/scenes", bg)), bg);
 }
-console.log("V4 파츠 34개, 투명 컷 45개, 이벤트 경로 " + index.files.length + "개 정상");
+console.log("A2 파츠 35개, 투명 컷 45개, 이벤트 경로 " + index.files.length + "개 정상");

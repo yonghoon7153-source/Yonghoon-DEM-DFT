@@ -1,21 +1,22 @@
 import { OUTFITS } from "../lib/mascotKeys.ts";
 import { motion, type Signal } from "./motion.ts";
-import { engine } from "./v4/rig.js";
-import atlas from "./v4/atlas.json";
-import texture from "./v4/texture.webp";
+import { engine } from "./rig/rig.js";
+import atlas from "./rig/atlas.json";
+import texture from "./rig/texture.webp";
 
 let sheet: Promise<HTMLImageElement> | undefined;
 function loadSheet() {
   if (!sheet) {
     const img = new Image();
-    img.src = texture;
-    sheet = img
-      .decode()
-      .then(() => img)
-      .catch((e) => {
-        sheet = undefined;
-        throw e;
-      });
+    const loading = new Promise<HTMLImageElement>((resolve, reject) => {
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = texture;
+    });
+    sheet = loading.catch((e) => {
+      sheet = undefined;
+      throw e;
+    });
   }
   return sheet;
 }

@@ -9,7 +9,12 @@ export class Physics {
   update(p: Parameters, time: number, dt: number): Dynamics;
 }
 export function wardrobeMix(time: number, before: number[], target: number, start: number): number[];
-export function engine(canvas: HTMLCanvasElement, sheet: HTMLImageElement, data: typeof atlas, outfits: typeof OUTFITS): {
+export function engine(
+  canvas: HTMLCanvasElement,
+  sheet: HTMLImageElement,
+  data: typeof atlas,
+  outfits: typeof OUTFITS,
+): {
   mode: "WebGL 2" | "Canvas 2D";
   render(p: Parameters, d: Dynamics, weights: number[]): void;
   dispose(): void;
