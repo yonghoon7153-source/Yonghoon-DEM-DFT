@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) �
 date: 2026-12-16
 updated: 2026-12-17
 tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
-status: GN 리뷰 고침 반영 (GP-B · 대조표 `kb/reviews/claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md`) — 누출 검사는 서식 벗긴 사본도 · 다시 자르기 · 제한 갈래 표본 (메모리 + 사용률 한 조회 · 정수 꼴 · 문구 바이트 그대로) · 세션 ref 는 mktemp 이름 · 덫에서만 지움 · push 에 태그 안 실음 · done.txt · node.txt 줄 전체 · 판정은 실행 판 핀으로 · 모드 100644 · 핀 새로 (§6) · 시험 §7 · 앞 판 (GM 고침 GN-B · 사용자 결정 12-17 '합계와 사용률') 위에 · Codex 재확인 뒤 사용자에게 줘요
+status: GP 리뷰 고침 반영 (GQ-B · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md`) — 누출 검사는 서식을 벗긴 사본 전부 (차례 · 조합 · 알아본 태그만 — 브라우저 꼴 · 마크다운 링크 · 한글 채움 글자 · JSON 문자열 풀기 · 사본마다 남은 제어 글자 · 글 방향 제어 글자 · 깨진 바이트는 멈춤 · 점 포트 · 다섯 마디도 IPv4 창이면 멈춤) · done.txt 는 파일 전체가 그 한 줄 · MODE 줄 끝까지 · nvidia-smi 출력은 파일로 받아 NUL 거부 · 판정은 실행 판에서 꺼낸 사본 (정해진 코드 여섯) · 핀 새로 · 시험 §7 · 앞 판 GN 고침 (GP-B) — 누출 검사는 서식 벗긴 사본도 · 다시 자르기 · 제한 갈래 표본 (메모리 + 사용률 한 조회 · 정수 꼴 · 문구 바이트 그대로) · 세션 ref 는 mktemp 이름 · 덫에서만 지움 · push 에 태그 안 실음 · done.txt · node.txt 줄 전체 · 판정은 실행 판 핀으로 · 모드 100644 · 핀 새로 (§6) · 시험 §7 · 앞 판 (GM 고침 GN-B · 사용자 결정 12-17 '합계와 사용률') 위에 · Codex 재확인 뒤 사용자에게 줘요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -36,6 +36,7 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 �
   계산 폴더 `~/work/runs/gbthv1_<ID>` 는 실행기가 만들어요 (ID = 시작 시각 `YYYYmmdd_HHMMSS` · 블록 ⑤ 가 찍어요).
 - **GPU 문턱** (개정 4 *"다른 계산 프로세스 · 합계 메모리"*): 보이는 장 1 · 이름에 3090 · 카드 합계 ≤ 8,000 MiB · 계산 프로세스마다 < 1,024 MiB · 메모리를 모르는 계산 프로세스가 있으면 멈춤 · **시작 직전에 한 번 더** 봐요.
   `nvidia-smi` 는 부를 때마다 20 초 한도 · 그래도 안 끝나면 5 초 뒤 KILL (`timeout -k` · GM P3).
+  출력은 셸 변수로 옮기기 전에 임시 파일로 먼저 받아, 인쇄 가능한 ASCII · 줄바꿈 밖 바이트 (NUL · 탭 · CR · 제어 바이트) 가 하나라도 있으면 그 조회를 못 읽은 것으로 쳐요 — 검사 · 시작 직전 · 드라이버 직전 문턱은 멈추고, 실행 중 표본은 `chain.log` 에 실패 줄을 남겨요 (GP P2-3 — bash 명령 치환은 NUL 을 버려서, 제한 문구 안의 NUL 이나 사용률 `2<NUL>1` 이 그대로 문구 · `21` 로 읽혔어요).
   값은 li2s 12-15 kgy 블록과 같아요 — 화면 앱 몫 (≈ 3.8 GB · 계산 프로세스 아님) 은 지나가고, 남의 계산이 하나라도 1 GB 를 넘으면 기다려요. V1 은 156 원자 단일점이라 ≈ 2–3 GB 로 봐요 (kgy 398 원자 UMA 탐침 최대 예약 2,666 MiB · UMA 로드 ≈ 1.2 GB) → 문턱에서 시작해도 남는 몫이 16 GB 넘어요.
   시작한 뒤 남이 GPU 를 쓰기 시작하면 막지 않고 5 초 표본 (`gpumem.csv` 카드 합계 · `gpu_ours.csv` 우리 프로세스 — 프로세스 표가 막혀 있으면 대신 `gpu_util.csv` 카드 사용률) 만 남겨요.
   표본 조회가 실패하거나 꼴이 '정수, 정수' 한 줄이 아니면 그 표본은 csv 에 안 넣고 `chain.log` 에 시각 · 무엇 (카드 메모리 · 사용률 · 계산 프로세스) · 종료 코드를 한 줄 남겨요 — 멈추지는 않아요 (GN P2-4 · 표본이 조용히 0 개로 끝나지 않게).
@@ -117,7 +118,7 @@ a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2  12_d05p00.in
 aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
-PIN_CODE='2075a071cfeb45354565dca3a57115bf357a9c4723a81a3d0b14fedac6e8f083  tools/wad/run_gb_theta_uma_kgy.sh
+PIN_CODE='f45884d4177eeb232823951e07afcc1153c106046e5d7aa28296bdf0b410ca9a  tools/wad/run_gb_theta_uma_kgy.sh
 453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
 03c1f8d5ef7ef90704a574eb0fac01e058a9ea29f14c5183e92e032b3dd3e4c0  tools/wad/gb_rigid_separation.py
@@ -186,7 +187,7 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
 - 하는 일:
   - ① 봉인된 `gbthv1_*` 폴더가 꼭 하나 (ID 는 폴더 이름에서 읽어요) · tmux `gbthv1` 없음 · `run.pid` 의 실행기가 안 돎 · `STOPPED.txt` 없음 →
     **기록 사본 한 번** (GL R2) — 봉인 · 옆 `.sha256` · 실행 기록을 괄호 안 임시 폴더로 (링크인 기록 · 없는 필수 기록이면 멈춤). 이 뒤 검사 · 가림 · 커밋은 다 이 사본만 봐요 — 그새 원본이 바뀌어도 검사한 바이트 = 올린 바이트예요.
-    사본에서: `done.txt` 가 꼭 한 줄이고 그 줄 전체가 `RC=0 WALL_S=… START=… END=… PREFLIGHT_RC=0 DRIVER_RC=0` (GN P2-5 — 종료 상태 줄이 둘이거나 꼬리가 붙으면 멈춤) · 봉인 sha256 (S1) = 옆 `.sha256` = `progress.txt` 의 `sealed_sha256` · 런 `in/` 의 입력 19 = 핀 · `node.txt` 의 판 · 드라이버 · 실행기 · **코드 사본 목록** sha256 = 핀 — **줄 전체**가 같고 그 줄은 꼭 하나 · `MODE=v1-run` 줄도 꼭 하나 (GN P2-5 · GM P2-d — 실행기가 전용 코드 사본에 대조한 값) ·
+    사본에서: `done.txt` **파일 전체**가 꼭 그 한 줄 `RC=0 WALL_S=… START=… END=… PREFLIGHT_RC=0 DRIVER_RC=0` + 끝 줄바꿈 (바이트로 한 번에 · GN P2-5 · GP P2-1 — 종료 상태 줄이 둘 · 꼬리 · 끝 줄바꿈 없이 붙은 `RC=4` · 끝나지 않은 줄이면 멈춤 · `wc -l` 로 세던 옛 꼴은 끝 줄바꿈 없는 둘째 줄을 못 셌어요) · 봉인 sha256 (S1) = 옆 `.sha256` = `progress.txt` 의 `sealed_sha256` · 런 `in/` 의 입력 19 = 핀 · `node.txt` 의 판 · 드라이버 · 실행기 · **코드 사본 목록** sha256 = 핀 — **줄 전체**가 같고 그 줄은 꼭 하나 · `MODE=` 가 든 줄도 꼭 하나이고 그 줄 전체가 `MODE=v1-run PLANE=- CPU=<n> HF_HUB_OFFLINE=1` (GN P2-5 · GP P2-1 — 한 줄에 `MODE=` 둘 · 꼬리도 멈춤 · GM P2-d — 실행기가 전용 코드 사본에 대조한 값) ·
     **봉인 칸** (GM P2-c — JSON 을 펴서 · 같은 키가 두 번이면 멈춤): 최상위 `driver_sha256` = 핀 · `calc` 의 `checkpoint_sha256` · `checkpoint` (sha256 · source `loaded_calc`) · `loaded_checkpoint_sha256` = 원장 — `annotation` 같은 안쪽 사본 칸은 안 봐요 ·
     **이름 조회** (GM P1-1 — 하나라도 못 읽거나 비면 멈춤): 계정 (`id -un`) · 호스트 (`hostname` · 안 되면 `uname -n`) · 짧은 이름 (`hostname -s`) · 주소 (`hostname -I` — `ipaddress` 로 읽혀야) ·
     봉인 안에 홈 경로 · 계정 · 호스트 · IP 없음 (봉인은 가리지 않아요 — 가리면 sha256 이 바뀌어요).
@@ -194,10 +195,16 @@ bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_s
   - ③ **가림** (GL R3) — 봉인 · 옆 `.sha256` 은 바이트 그대로 (사본 sha256 = S1 을 다시 봐요). 실행 기록 (`done.txt` · `node.txt` · `gates.txt` · `chain.log` · `run.log` · `preflight.log` · `progress.txt` + 있으면 `gpumem.csv` · `gpu_ours.csv` · `gpu_util.csv` · `progress.json`) 은
     홈 별칭을 **긴 것부터 글자 그대로** `~` 로 바꿔요 (`python3 -I` · 정규식 꼴 아님) — 별칭 = 논리 `$HOME` · `pwd -P` · 링크 단계마다 (3 단 링크도) · `getent passwd` 의 홈. 논리 셸 · 실제 경로 셸 어느 쪽에서 돌려도 같은 별칭을 가려요.
     옆에 글자가 이어지는 꼴 (`<홈>2` · `<홈>.bak`) 은 가리지 않아요 — 그건 누출 검사가 잡아 멈춰요.
-    **누출 검사** (GM P1-1 · GN P1-1): 홈 별칭 · 계정 이름 (`$USER` · `id -un` · 대소문자 무시 · 밑줄 `_` 도 경계라 `torchinductor_<계정>` 도 · 파일 이름도) · 호스트 이름 (`hostname` · `hostname -s` · FQDN 의 앞 마디 · 대소문자 무시) ·
-    IP — 점 넷 IPv4 꼴 (마디마다 ≤ 255 · 앞뒤가 숫자 · `.숫자` 가 아닐 때) · **IPv6 전부** — 글자 · 숫자 · `_ . : % -` 로 이어진 덩이 가운데 `:` 가 있는 것을 구분자 (`_ . : % -`) 바로 뒤에서 시작하고 바로 앞에서 끝나게 다시 잘라 `ipaddress` 로 읽어요
+    **누출 검사** (GM P1-1 · GN P1-1 · GP P1-2): 홈 별칭 · 계정 이름 (`$USER` · `id -un` · 대소문자 무시 · 밑줄 `_` 도 경계라 `torchinductor_<계정>` 도 · 파일 이름도) · 호스트 이름 (`hostname` · `hostname -s` · FQDN 의 앞 마디 · 대소문자 무시) ·
+    IP — **IPv4** 는 점으로 이은 숫자 덩이 (마디 몇 개든) 안에 1–3 자리 · ≤ 255 인 마디 넷이 이어 있으면 (앞에 마디가 붙은 꼴 · 끝에 점 포트가 붙은 꼴 · 라벨 없는 꼴도 — 아래 '점 포트' · GP P1-2) · **IPv6 전부** — 글자 · 숫자 · `_ . : % -` 로 이어진 덩이 가운데 `:` 가 있는 것을 구분자 (`_ . : % -`) 바로 뒤에서 시작하고 바로 앞에서 끝나게 다시 잘라 `ipaddress` 로 읽어요
     (`peer:2001:db8::77` · 영역 꼬리 `%eth0` · 밑줄로 붙은 `addr_2001:db8::77_x` · 확장자 앞 `…::77.log` · 확장형 · 대문자 · `[…]:포트` · 문장 끝 마침표도) · 조회한 주소의 글자 꼴 (그대로 · 줄인 꼴 · 확장형) 은 앞뒤가 글자 · 숫자만 아니면 구두점 · 밑줄과 상관없이 (대소문자 무시) —
-    이 검사를 원문과 **서식을 벗긴 사본** (ANSI 색 · 터미널 제목 꼴 · `<…>` 태그 · 제어 문자 · `*` · `` ` `` · `~~` 를 뺀 글 — `2001:db8::**77**` 처럼 서식으로 쪼갠 꼴) 두 쪽에, 파일 이름에도 같이 걸어요. 하나라도 있으면 멈춰요 (종류 · 파일 이름만 찍고 값은 안 찍어요 · 커밋 · push 앞이라 원격은 그대로예요).
+    이 검사를 원문과 **서식을 벗긴 사본 전부**에 걸어요 (GP P1-2) — 벗기는 단계 다섯: ⓐ 터미널 이스케이프 (CSI · OSC · DCS 문자열 · `ESC ( B` 같은 문자 집합 지정 · 한 글자 꼴) ⓑ **알아본 HTML 태그만** (이름이 글자로 시작하는 `<b>` · `</b>` · 속성 꼴 · 이름 뒤 `/` · 점 붙은 이름 · 따옴표 속성 안의 `>` — 브라우저가 태그로 읽는 꼴 · 주석 표지 `<!--` · `-->` — 주석 몸통은 남김) + HTML 엔티티 풀기
+    ⓒ 주석 통째로 ⓓ 마크다운 표지 (`*` · `` ` `` · `~~` · `__` · 구두점 앞 `\` · 링크 · 그림 꼴 `[글](주소)` · `[글][이름]` 은 글만) ⓔ NFKC (전각 숫자 · 점 · 쌍점) + 폭 없는 글자 (서식 글자 · 한글 채움 글자 `U+3164` 같은 기본 무시 글자) · 결합 글자 · CR 빼기 — 를 **차례 · 조합마다** 다 만들어 (같은 사본이 더 안 나올 때까지 · 512 개를 넘으면 도구 오류 2) 사본마다 봐요.
+    꺾쇠 안을 통째로 지우던 옛 꼴은 `peer=<2001:db8:**:77**>` 처럼 꺾쇠 안 주소를 서식으로 가른 꼴을 검사본에서 지웠어요 (Codex GP P1-2) — 이제 태그 꼴이 아닌 꺾쇠는 남겨요.
+    **JSON 파일** (`progress.json` · 봉인) 은 문자열 (키 · 값 · 같은 키가 둘이면 둘 다) 을 풀어서도 같은 검사를 해요 (JSON 이스케이프로 넣은 색 코드 · 점).
+    **해석 못 한 것은 멈춤** (fail closed · `해석 못 한 서식 · 제어 글자 남음`): 알아본 이스케이프를 뺀 뒤에도 남은 제어 글자 (탭 · 줄바꿈 · CR 밖의 C0 · DEL · C1 — **사본마다** 봐서 엔티티로 넣은 C1 `&#x81;` 도) · 글 방향 제어 글자 (`U+202E` 같은 — 보이는 차례를 바꿔서 빼도 못 읽어요) · UTF-8 로 안 읽히는 바이트 · 글자로 적은 제어 글자 (`\u001b` · `\x1b` · `\033` · `\e[` 꼴) · JSON 으로 안 읽히는 `.json`.
+    파일 이름에도 같이 걸어요. 하나라도 있으면 멈춰요 (종류 · 파일 이름만 찍고 값은 안 찍어요 · 커밋 · push 앞이라 원격은 그대로예요).
+    **점 포트** (GP P1-2 — 지금 판 규칙 · 사용자 확인 대기 §8): 점으로 이은 끝 마디 (점 포트) 와 다섯 마디 판 번호는 글자로 못 가르고 라벨 (`peer=` 등) 이 없는 도구 출력 (tcpdump · netstat 꼴) 도 있어서, 문맥을 가리지 않고 덩이 안에 IPv4 창 (마디 넷) 이 하나라도 있으면 주소로 보고 멈춰요 — 다섯 마디 판 번호도 거짓 멈춤 (안전한 쪽) 이에요.
     실행기 파일 이름 `run_gb_theta_uma_kgy.sh` 만 허용 목록인데 **그 이름 그대로일 때만** (앞뒤에 글자 · `.` · `_` · `-` 가 붙은 `….sh.bak` · `x…` 는 허용 아님 · GM P3) 지워 놓고 봐요. 검사 도구 자체가 오류 (종료 2) 면 '없음' 으로 안 읽고 멈춰요 → `RAW_SHA256SUMS`.
   - ④ 사본을 목적 폴더로 → `git add -f` (전역 gitignore 의 `*.log` 같은 규칙이 기록을 조용히 빼지 않게 · GL R16) → **올린 목록 = 사본 목록** · 올린 봉인 = S1 · 올린 `progress.txt` 가 S1 →
     커밋 (이름 `gbthv1` — 작성자 · 커미터 둘 다) → **커밋 대조** (`vc` — GM P2-a): 부모 = 받은 판 (C0) · 그 위 커밋 하나 · 바뀐 파일 = 목적 폴더 파일 = 사본 목록 · 바이트 = 사본 (`hash-object --no-filters`) · 이름 · **메시지 전체** (세 단락 글자 그대로 — 훅이 줄 수를 지키며 마지막 줄을 바꿔도 걸려요) · **파일 모드가 다 `100644`** (일반 파일 — 실행 비트 · 링크로 들어가면 멈춤 · GN P3).
@@ -237,12 +244,12 @@ aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
 DRV_SHA=453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56
-RUN_SHA=2075a071cfeb45354565dca3a57115bf357a9c4723a81a3d0b14fedac6e8f083
-CODE_SHA=76abab4de794a8e5d294bd8a8dde1d1c06c207fab0e1c4a550726f4ab6a37b31
+RUN_SHA=f45884d4177eeb232823951e07afcc1153c106046e5d7aa28296bdf0b410ca9a
+CODE_SHA=f21f64011a8d962da666dc6011205f3a7b520cf98f72df64a6ea2f613df83fa2
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a
 # ⟪핀 끝⟫
-RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1 · GN P1-1) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 — 원문 · 서식을 벗긴 사본 (ANSI · 제어 글자 · HTML 태그 · * ` ~~) · 파일 이름 둘 다 (0 없음 · 1 남음 · 2 오류)
-import ipaddress, os, re, sys
+RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1 · GN P1-1 · GP P1-2) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 남았나 — 원문과 서식을 벗긴 사본 전부 (ANSI · 알아본 HTML 태그 · 주석 · 엔티티 · 마크다운 · 폭 없는 · 결합 글자 · CR · NFKC 를 차례 · 조합마다) · JSON 파일은 문자열을 풀어서도 · 파일 이름도 · 해석 못 한 제어 글자 (사본마다) · 글 방향 제어 글자 · 깨진 바이트 · 글자로 적은 제어 글자 · 못 읽는 JSON 은 멈춤 (0 없음 · 1 남음 · 2 오류)
+import html, ipaddress, json, os, re, sys, unicodedata
 def hops(p):
     out = []
     p = os.path.normpath(p)
@@ -265,30 +272,64 @@ def addr(w):
         return ipaddress.ip_address(w)
     except ValueError:
         return None
-ESC = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-Z\\-_])")
-def plain(t):
-    t = ESC.sub("", t)
-    t = re.sub(r"<[^<>\n]{0,200}>", "", t)
-    t = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", t)
-    return t.replace("*", "").replace("`", "").replace("~~", "")
+ESC = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[PX^_][^\x1b]*\x1b\\|[ -/]+[0-~]|[0-~])")
+CTRL = re.compile(r"[\x00-\x08\x0b\x0c\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\x0e-\x1f\x7f-\x9f\ud800-\udfff]")
+TXT = re.compile(r"\\(?:u00[0189][0-9A-Fa-f]|u007[Ff]|x[0189][0-9A-Fa-f]|x7[Ff]|0?33(?![0-7])|e\[)")
+TAG = re.compile(r"</?[A-Za-z][^\s/<>]*(?:[\s/](?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^<>\x22\x27])*)?>|<!--|-->")
+CMT = re.compile(r"<!--.*?-->", re.S)
+MD = re.compile(r"\*|`|~~|__|\\(?=[!-/:-@\[-`{-~])")
+LNK = re.compile(r"!?\[([^\[\]]*)\](?:\([^()]*\)|\[[^\[\]]*\])")
+HIDE = re.compile(r"[\u115f\u1160\u3164\uffa0\u2065\ufff0-\ufff8\U000e0000-\U000e0fff]")
+DROP = {}
+def inv(t):
+    if not DROP:
+        DROP.update((c, None) for c in range(0x110000) if c == 13 or unicodedata.category(chr(c)) in ("Cf", "Mn", "Me"))
+    return HIDE.sub("", unicodedata.normalize("NFKC", t)).translate(DROP)
+STEPS = (lambda t: ESC.sub("", t), lambda t: html.unescape(TAG.sub("", t)), lambda t: CMT.sub("", t), lambda t: MD.sub("", LNK.sub(r"\1", t)), inv)
+def views(t):
+    seen, todo = {t}, [t]
+    while todo:
+        x = todo.pop()
+        for f in STEPS:
+            y = f(x)
+            if y not in seen:
+                if len(seen) >= 512:
+                    raise ValueError("서식 사본이 512 개를 넘는다")
+                seen.add(y)
+                todo.append(y)
+    return seen
+def strs(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from strs(v)
 RUN = re.compile(r"[0-9A-Za-z_.:%-]+")
+SIX = {}
 def ips_in(t):
     out = set()
     for m in RUN.finditer(t):
         w = m.group(0)
         if ":" not in w:
             continue
-        cut = [i for i, c in enumerate(w) if c in "_.:%-"]
-        for a in [0] + [i + 1 for i in cut]:
-            for b in cut + [len(w)]:
-                if a < b <= a + 64:
-                    x = addr(w[a:b])
-                    if isinstance(x, ipaddress.IPv6Address):
-                        out.add(x)
+        if w not in SIX:
+            SIX[w] = got = set()
+            cut = [i for i, c in enumerate(w) if c in "_.:%-"]
+            for a in [0] + [i + 1 for i in cut]:
+                for b in cut + [len(w)]:
+                    if a < b <= a + 64:
+                        x = addr(w[a:b])
+                        if isinstance(x, ipaddress.IPv6Address):
+                            got.add(x)
+        out |= SIX[w]
     return out
-V4 = re.compile(r"(?<![0-9])(?<![0-9]\.)[0-9]{1,3}(?:\.[0-9]{1,3}){3}(?![0-9])(?!\.[0-9])")
+DOTS = re.compile(r"[0-9]+(?:\.[0-9]+)+")
 def v4_in(t):
-    return any(all(int(o) <= 255 for o in m.group(0).split(".")) for m in V4.finditer(t))
+    for m in DOTS.finditer(t):
+        f = m.group(0).split(".")
+        if any(all(len(o) <= 3 and int(o) <= 255 for o in f[i:i + 4]) for i in range(len(f) - 3)):
+            return True
+    return False
 def main(mode, home, hp, gh, names, hosts, ips, path, dst=None):
     al = set()
     for x in (home, hp, gh):
@@ -318,13 +359,24 @@ def main(mode, home, hp, gh, names, hosts, ips, path, dst=None):
     for f in fs:
         b = os.path.basename(f)
         raw = rd(f)
-        for s in (raw, plain(raw), b, plain(b)):
-            t = ok_name.sub(" ", s)
-            for k, bad in (("홈 경로", any(a in s for a in al)), ("계정 이름", any(r.search(t) for r in nm)),
-                           ("호스트 이름", any(r.search(t) for r in hs)), ("IP 주소", any(r.search(t) for r in ip) or v4_in(t) or ips_in(t))):
-                if bad:
-                    hit.setdefault(k, set()).add(b)
-    for k in ("홈 경로", "계정 이름", "호스트 이름", "IP 주소"):
+        texts, odd = [raw, b], False
+        if b.endswith(".json"):
+            try:
+                texts += list(strs(json.loads(raw, object_pairs_hook=lambda kv: kv)))
+            except ValueError:
+                odd = True
+        for x in texts:
+            vs = views(x)
+            odd = odd or any(CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)
+            for s in vs:
+                t = ok_name.sub(" ", s)
+                for k, bad in (("홈 경로", any(a in s for a in al)), ("계정 이름", any(r.search(t) for r in nm)),
+                               ("호스트 이름", any(r.search(t) for r in hs)), ("IP 주소", any(r.search(t) for r in ip) or v4_in(t) or ips_in(t))):
+                    if bad:
+                        hit.setdefault(k, set()).add(b)
+        if odd:
+            hit.setdefault("해석 못 한 서식 · 제어 글자", set()).add(b)
+    for k in ("홈 경로", "계정 이름", "호스트 이름", "IP 주소", "해석 못 한 서식 · 제어 글자"):
         if k in hit:
             print("⛔ %s 남음 (%s)" % (k, " ".join(sorted(hit[k]))))
     return 1 if hit else 0
@@ -372,12 +424,12 @@ if bad:
       else case $f in gpumem.csv|gpu_ours.csv|gpu_util.csv|out/progress.json) ;; *) echo "⛔ 파일 없음: $f"; exit 1;; esac; fi
     done \
  && echo "  사본 $(find "$TD/raw" -type f | wc -l) 파일 — 이 뒤 검사 · 가림 · 커밋은 이 사본만" \
- && { [ "$(wc -l < "$TD/raw/log/done.txt")" = 1 ] && grep -qxE 'RC=0 WALL_S=[0-9]+ START=[^ ]+ END=[^ ]+ PREFLIGHT_RC=0 DRIVER_RC=0' "$TD/raw/log/done.txt" || { echo "⛔ done.txt 가 종료 상태 한 줄 'RC=0 … PREFLIGHT_RC=0 DRIVER_RC=0' 이 아니다 (RC 가 둘 · 다른 RC · 덧붙은 글)"; false; }; } \
+ && { python3 -I -c 'import re, sys; sys.exit(0 if re.fullmatch(rb"RC=0 WALL_S=[0-9]+ START=[0-9T:+-]+ END=[0-9T:+-]+ PREFLIGHT_RC=0 DRIVER_RC=0\n", open(sys.argv[1], "rb").read()) else 1)' "$TD/raw/log/done.txt" || { echo "⛔ done.txt 가 종료 상태 한 줄 'RC=0 … PREFLIGHT_RC=0 DRIVER_RC=0' 이 아니다 (파일 전체가 꼭 그 한 줄 · 끝 줄바꿈 — RC 가 둘 · 다른 RC · 덧붙은 글 · 끝나지 않은 줄 · GP P2-1)"; false; }; } \
  && S1=$(sha256sum < "$TD/raw/seal/v1_uma_energies.json" | cut -c1-64) \
  && { [ "$(cat "$TD/raw/seal/v1_uma_energies.json.sha256")" = "$S1  v1_uma_energies.json" ] || { echo "⛔ 봉인 sha256 ≠ 옆 .sha256"; false; }; } \
  && { grep -qx "sealed_sha256=$S1" "$TD/raw/log/progress.txt" && grep -qx 'verdict=봉인 끝' "$TD/raw/log/progress.txt" || { echo "⛔ progress.txt 가 이 봉인을 가리키지 않는다"; false; }; } \
  && { ( cd "$JD/in" && printf '%s\n' "$PIN_IN" | sha256sum -c --quiet - ) || { echo "⛔ 런의 입력 사본 ≠ 핀"; false; }; } \
- && { NT=$TD/raw/log/node.txt && [ "$(grep -c '^commit ' "$NT")" = 1 ] && grep -qxE "commit [0-9a-f]{40} · 드라이버 sha256 $DRV_SHA" "$NT" && [ "$(grep -c '^실행기 sha256 ' "$NT")" = 1 ] && grep -qx "실행기 sha256 $RUN_SHA" "$NT" && [ "$(grep -c '^코드 사본 sha256 목록 ' "$NT")" = 1 ] && grep -qx "코드 사본 sha256 목록 $CODE_SHA (블록 핀 · 시작 직전 다시 대조)" "$NT" && [ "$(grep -c '^MODE=' "$NT")" = 1 ] && grep -q '^MODE=v1-run ' "$NT" || { echo "⛔ node.txt 의 판 · 드라이버 · 실행기 · 코드 사본 sha256 (또는 MODE) 이 핀과 다르다 (전체 줄 · 줄마다 꼭 하나)"; false; }; } \
+ && { NT=$TD/raw/log/node.txt && [ "$(grep -c '^commit ' "$NT")" = 1 ] && grep -qxE "commit [0-9a-f]{40} · 드라이버 sha256 $DRV_SHA" "$NT" && [ "$(grep -c '^실행기 sha256 ' "$NT")" = 1 ] && grep -qx "실행기 sha256 $RUN_SHA" "$NT" && [ "$(grep -c '^코드 사본 sha256 목록 ' "$NT")" = 1 ] && grep -qx "코드 사본 sha256 목록 $CODE_SHA (블록 핀 · 시작 직전 다시 대조)" "$NT" && [ "$(grep -c 'MODE=' "$NT")" = 1 ] && grep -qxE 'MODE=v1-run PLANE=- CPU=[0-9]+ HF_HUB_OFFLINE=1' "$NT" || { echo "⛔ node.txt 의 판 · 드라이버 · 실행기 · 코드 사본 sha256 (또는 MODE) 이 핀과 다르다 (전체 줄 · 줄마다 꼭 하나)"; false; }; } \
  && { python3 -I -c "$SJ" "$TD/raw/seal/v1_uma_energies.json" "$DRV_SHA" "$CK" || { [ $? = 1 ] && echo "⛔ 봉인의 최상위 드라이버 · calc 체크포인트 칸 ≠ 핀 · 원장 ${CK:0:16}… — 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
  && { AC=$(id -un 2>/dev/null) && [ -n "$AC" ] || { echo "⛔ 계정 이름 조회 (id -un) 실패 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
  && { HN=$(hostname 2>/dev/null || uname -n 2>/dev/null) && [ -n "$HN" ] || { echo "⛔ 호스트 이름 조회 (hostname · uname -n) 실패 — 누출 검사를 못 하니 회수하지 않는다 (이 화면을 보내 주세요)"; false; }; } \
@@ -434,22 +486,27 @@ if bad:
 3. 아래 블록을 저장소 뿌리 (가지 `claude/evac-2026-12-16` 위) 에서 돌려요 — 앞에 `ID=<런 ID>; SHA=<적은 64 자>;`.
    ① 이 **회수 커밋** (그 봉인 파일을 더한 커밋 꼭 하나 · 이름 gbthv1 · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 이 세션 전용 ref 로 받은 origin 가지의 조상인지 ·
    HEAD 의 회수 폴더 = 그 커밋의 폴더 (뒤 커밋이 안 바꿈) · **작업 트리의 회수 폴더 파일 = 그 커밋의 blob** (목록 · 바이트 — 커밋 안 된 · 바꾼 · 더한 파일이면 멈춤) 인지 보고 (GM P2-b),
-   **실행 판 핀** (GN P2-6): `node.txt` 의 판 (commit 줄 꼭 하나 · 회수 커밋의 조상) 의 blob 에서 이 문서의 `PIN_CODE` 여섯 줄을 읽어 그 판의 코드 blob 과 대조하고 →
+   **실행 판 핀** (GN P2-6 · GP P2-4): `node.txt` 의 판 (commit 줄 꼭 하나 · 회수 커밋의 조상) 의 blob 에서 이 문서의 `PIN_CODE` 를 읽어 — 꼭 **정해진 코드 여섯** (이 블록의 `PIN_PATHS` · 생성기가 쓴다 · 경로 · 차례 · 중복 없음 · 줄마다 `<sha256>  <경로>`) 이어야 해요 (두 줄 · 일곱 줄 · 차례 바뀜이면 멈춤) —
+   **판정 사본** (GP P2-4): 그 판에서 코드 여섯 · 1 단계 정본 (`.in` 17 · manifest · SHA256SUMS) · DFT 결과 기록 · 점 CSV · 원장을 blob 그대로 이 블록의 임시 폴더로 꺼내 코드 여섯 sha256 = 그 `PIN_CODE` 를 보고 (그 판의 코드가 핀과 다르면 멈춤) →
    `node.txt` 의 드라이버 · 실행기 · 코드 사본 목록 sha256 줄이 그 핀과 **줄 전체로** 같은지 (줄마다 꼭 하나) → 원장 기준_체크포인트를 **실행 판의 원장 blob** 에서 읽고 작업 파일 원장 값과 같은지 (커밋 안 된 · 바뀐 원장이면 멈춤) 봐요.
    봉인 칸 (같은 키 두 번 없음 · 최상위 `driver_sha256` = 실행 판 핀의 드라이버 · `calc` 의 체크포인트 칸 셋 = 실행 판 원장의 기준_체크포인트 — `annotation` 같은 사본 칸은 안 봐요 · GM P2-c) 을 그 값으로 맞대고,
-   `v1-judge` 에도 `--driver_sha256` · `--ckpt_sha256` 으로 같은 두 값을 넘겨요 — 드라이버가 봉인 · 작업 파일 원장과 다시 대조해요 (지금 저장소 드라이버가 실행 판과 달라도 핀은 실행 당시 값이에요).
+   `v1-judge` 에도 `--driver_sha256` · `--ckpt_sha256` 으로 같은 두 값을 넘겨요 — 드라이버가 봉인 · 원장과 다시 대조해요 (핀은 실행 당시 값이에요).
+   **`v1-judge` 는 그 판정 사본에서 돌아요** (GP P2-4 — `python3 -I <임시 폴더>/code/tools/wad/gb_theta_uma.py`) — 작업 트리의 드라이버 · 모듈 · DFT 기록 · 원장을 고쳐도 (커밋 안 함) 판정에 안 들어가요. 임시 폴더는 블록이 끝날 때 지워요.
    ② 가 HEAD 의 open_items · 카드에서 그 sha256 을 못 찾으면 판정하지 않아요.
 4. 판정 한 줄 (통과 / 못 넘음) 을 open_items · 카드에 적어요. 못 넘음이면 카드 §6 (θ 길 닫기) · 값 (|Δ| · RMSE) 은 게이트 표 JSON 에만 둬요.
 
 **클라우드에서 돌아요.** `v1-judge` 는 numpy · ase 만 써요 — torch · fairchem · GPU 가 필요 없고, 체크포인트 파일도 열지 않고 봉인에 적힌 sha256 · 결박 기록만 대조해요
 (GM P2-c 뒤로는 `v1-judge` 도 봉인 JSON 의 같은 키 두 번을 거부하고 calc 의 체크포인트 칸 셋을 원장과 직접 맞대요 — 블록 ① 은 그 앞에서 같은 것을 먼저 봐요 · GN P2-6 뒤로는 실행 판 핀 둘 (`--driver_sha256` · `--ckpt_sha256`) 도 받아 대조해요 — 꼴이 64 자리 16 진수가 아니면 거부).
-기준 파일은 저장소에 있어요 — 1 단계 정본 `db/raw/dem_req03_gb_sep_010_398866` · DFT 결과 기록 `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` · 점 CSV · 원장 `db/properties/uma_checkpoint_provenance_2026_09_13.json`.
+기준 파일은 저장소에 있어요 — 1 단계 정본 `db/raw/dem_req03_gb_sep_010_398866` · DFT 결과 기록 `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` · 점 CSV · 원장 `db/properties/uma_checkpoint_provenance_2026_09_13.json` — 판정은 이 파일들을 **실행 판의 blob** 으로 꺼낸 사본에서 읽어요 (GP P2-4 · 작업 파일 원장은 기준_체크포인트 값만 실행 판 원장과 같아야 하고 다른 메모 칸은 달라도 돼요).
 게이트 표는 `db/raw/dem_req03_gb_theta_v1_kgy_<ID>_judge_<날짜>/` (`v1_gates.json` · `v1_judge.log` · `SHA256SUMS`) 에 써요. 거부 (2) · 판정 못 함 (3) 이면 까닭을 찍고 그 폴더를 지워요.
 
 ```bash
 set +H
 # 클라우드 (메인 세션) · 사용자 붙여넣기 아님 — kgy 회수 커밋을 가지를 적어 받고 (git pull --ff-only origin claude/evac-2026-12-16), 봉인 sha256 을 kb/open_items.md · 카드에 먼저 적어 커밋한 뒤 (카드 §9 ③) · 저장소 뿌리 (그 가지 위) 에서 ID · SHA 를 주고
-B=claude/evac-2026-12-16; ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 봉인 sha256 64 자}; D=db/raw/dem_req03_gb_theta_v1_kgy_$ID; CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json; LEDGER=db/properties/uma_checkpoint_provenance_2026_09_13.json; DOC=kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md; O=${D}_judge_$(TZ=Asia/Seoul date +%Y_%m_%d)
+B=claude/evac-2026-12-16; ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 봉인 sha256 64 자}; D=db/raw/dem_req03_gb_theta_v1_kgy_$ID; CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json; LEDGER=db/properties/uma_checkpoint_provenance_2026_09_13.json; DOC=kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md; O=${D}_judge_$(TZ=Asia/Seoul date +%Y_%m_%d); V1R=db/raw/dem_req03_gb_sep_010_398866; DFTR=db/properties/dem_req03_gb_separation_010_result_2026_12_08.json; DFTC=db/properties/dem_req03_gb_separation_010_result_2026_12_08_points.csv
+# ⟪핀 · 판정⟫ theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다 (코드 6 · 차례)
+PIN_PATHS='tools/wad/run_gb_theta_uma_kgy.sh tools/wad/gb_theta_uma.py tools/wad/gb_csl_bicrystal.py tools/wad/gb_rigid_separation.py tools/wad/relax_uma_d3.py tools/wad/se_sym_slab.py'
+# ⟪핀 끝⟫
 LG='# θV1-원장 (판정 블록 · GM P2-c) — 원장 기준_체크포인트.sha256 를 한 줄로 (같은 키 두 번 · 꼴 다름 · 못 읽음이면 종료 2)
 import json, re, sys
 def nodup(pairs):
@@ -507,7 +564,8 @@ if bad:
  && { [ "$(sha256sum < "$D/v1_uma_energies.json" | cut -c1-64)" = "$SHA" ] && [ "$(cat "$D/v1_uma_energies.json.sha256")" = "$SHA  v1_uma_energies.json" ] || { echo "⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다"; false; }; } \
  && { [ "$(grep -c '^commit ' "$D/node.txt")" = 1 ] && SC=$(sed -n 's/^commit \([0-9a-f]\{40\}\) · 드라이버 sha256 [0-9a-f]\{64\}$/\1/p' "$D/node.txt") && git merge-base --is-ancestor "$SC" "$CC" || { echo "⛔ node.txt 의 판 (commit 줄 꼭 하나) 이 회수 커밋의 조상이 아니다 — 실행 당시 핀을 모른다 (GN P2-6)"; false; }; } \
  && PCL=$(git cat-file blob "$SC:$DOC" | sed -n "/^PIN_CODE='/,/'\$/p" | sed -e "1s/^PIN_CODE='//" -e "\$s/'\$//") \
- && { ( while read -r h f; do [ "$(git cat-file blob "$SC:$f" | sha256sum | cut -c1-64)" = "$h" ] || exit 1; done <<< "$PCL" ) || { echo "⛔ 실행 판 ${SC:0:12} 의 PIN_CODE 여섯 줄을 못 읽었거나 그 판의 코드와 다르다"; false; }; } \
+ && { [ "$(awk '{print $2}' <<< "$PCL" | paste -sd ' ' -)" = "$PIN_PATHS" ] && ! grep -qvxE '[0-9a-f]{64}  tools/wad/[A-Za-z0-9_.]+' <<< "$PCL" || { echo "⛔ 실행 판 ${SC:0:12} 의 PIN_CODE 가 정해진 코드 여섯 (경로 · 차례 · 중복 없음 · 줄 꼴 '<sha256>  <경로>') 이 아니다 — 판정하지 않는다 (GP P2-4)"; false; }; } \
+ && JC=$JT/code && { ( for f in $PIN_PATHS $LEDGER $DFTR $DFTC $(git ls-tree --name-only "$SC" -- "$V1R/" | grep -E '/([0-9][0-9]_[^/]*\.in|manifest\.json|SHA256SUMS)$'); do mkdir -p "$JC/${f%/*}" && git cat-file blob "$SC:$f" > "$JC/$f" || exit 1; done ) && ( cd "$JC" && printf '%s\n' "$PCL" | sha256sum -c --quiet - ) || { echo "⛔ 실행 판 ${SC:0:12} 의 PIN_CODE 여섯 줄을 못 읽었거나 그 판의 코드와 다르다 (판정 사본 — 그 판에서 꺼낸 코드 · 1 단계 정본 · DFT 결과 기록 · 점 CSV · 원장)"; false; }; } \
  && PCS=$(printf '%s\n' "$PCL" | sha256sum | cut -c1-64) && DRS=$(awk '$2 == "tools/wad/gb_theta_uma.py" {print $1}' <<< "$PCL") && RNS=$(awk '$2 == "tools/wad/run_gb_theta_uma_kgy.sh" {print $1}' <<< "$PCL") \
  && { grep -qxF "commit $SC · 드라이버 sha256 $DRS" "$D/node.txt" && [ "$(grep -c '^실행기 sha256 ' "$D/node.txt")" = 1 ] && grep -qxF "실행기 sha256 $RNS" "$D/node.txt" && [ "$(grep -c '^코드 사본 sha256 목록 ' "$D/node.txt")" = 1 ] && grep -qxF "코드 사본 sha256 목록 $PCS (블록 핀 · 시작 직전 다시 대조)" "$D/node.txt" || { echo "⛔ node.txt 의 드라이버 · 실행기 · 코드 사본 sha256 ≠ 실행 판 ${SC:0:12} 의 핀 (전체 줄 · 줄마다 꼭 하나 · GN P2-6)"; false; }; } \
  && CK=$(git cat-file blob "$SC:$LEDGER" | python3 -I -c "$LG" /dev/stdin) && CKH=$(python3 -I -c "$LG" "$LEDGER") \
@@ -516,9 +574,9 @@ if bad:
  && echo "== ② 기록 먼저 (카드 §9 ③) — 이 sha256 이 HEAD 의 kb/open_items.md 와 카드에 있다 · 게이트 표 폴더 없음" \
  && { git grep -qF "$SHA" HEAD -- kb/open_items.md && git grep -qF "$SHA" HEAD -- "$CARD" || { echo "⛔ sha256 이 커밋된 open_items · 카드에 없다 — 먼저 적고 커밋한 뒤 판정한다"; false; }; } \
  && { [ ! -e "$O" ] || { echo "⛔ $O 가 이미 있다 — 덮지 않는다"; false; }; } \
- && echo "== ③ v1-judge — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만" \
+ && echo "== ③ v1-judge (실행 판 ${SC:0:12} 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만" \
  && mkdir "$O" \
- && { python3 -I tools/wad/gb_theta_uma.py v1-judge --sealed "$D/v1_uma_energies.json" --sha256 "$SHA" --driver_sha256 "$DRS" --ckpt_sha256 "$CK" --json "$O/v1_gates.json" > "$O/v1_judge.log" 2>&1; JR=$?; cat "$O/v1_judge.log"
+ && { python3 -I "$JC/tools/wad/gb_theta_uma.py" v1-judge --sealed "$D/v1_uma_energies.json" --sha256 "$SHA" --driver_sha256 "$DRS" --ckpt_sha256 "$CK" --json "$O/v1_gates.json" > "$O/v1_judge.log" 2>&1; JR=$?; cat "$O/v1_judge.log"
       case $JR in 0|1) echo "  v1-judge 종료 $JR (0 통과 · 1 못 넘음)";; *) rm -r "$O"; echo "⛔ v1-judge 종료 $JR (2 거부 · 3 판정 못 함 — 게이트 표 없음 · 폴더 지움)"; false;; esac; } \
  && { [ -s "$O/v1_gates.json" ] || { rm -r "$O"; echo "⛔ 게이트 표 (v1_gates.json) 가 없다 — 폴더 지움"; false; }; } \
  && ( cd "$O" && sha256sum v1_gates.json v1_judge.log > SHA256SUMS ) \
@@ -530,7 +588,8 @@ if bad:
 
 핀 (블록의 `PIN_IN` · `PIN_CODE` · `DRV_SHA` · `RUN_SHA` · `CODE_SHA` · `CK` 와 아래 표) 은 손으로 안 써요. `tools/wad/theta_v1_kgy_pins.py` 가 지금 저장소 파일에서 다시 내요:
 
-- `python3 tools/wad/theta_v1_kgy_pins.py --check` — 0 신선 · 1 낡음 · 2 거부. `--write` — 세 자리 (`# ⟪핀 · 제출⟫` · `# ⟪핀 · 회수⟫` · 핀표) 를 다시 써요. `--selftest` — 음성 포함.
+- `python3 tools/wad/theta_v1_kgy_pins.py --check` — 0 신선 · 1 낡음 · 2 거부. `--write` — 네 자리 (`# ⟪핀 · 제출⟫` · `# ⟪핀 · 회수⟫` · `# ⟪핀 · 판정⟫` · 핀표) 를 다시 써요. `--selftest` — 음성 포함.
+- `# ⟪핀 · 판정⟫` 의 `PIN_PATHS` = 코드 핀 여섯의 경로 · 차례 (실행기 `CODE_FILES` 와 같은 목록 · GP P2-4) — 판정 블록이 실행 판 `PIN_CODE` 가 꼭 이 여섯인지 보고 그 판에서 판정 사본을 꺼내요.
 - 다시 내기 전에 맞대는 것 (어긋나면 안 써요): 드라이버 `STAGE1_MANIFEST_SHA256` · `STAGE1_SUMS_SHA256` = 지금 입력 · SHA256SUMS 줄 = `.in` 17 · 실행기 `CK` · `CK_BYTES` = 원장 · 실행기 판 다섯 = 결정 ⑤ 문장 · 그 결정 active ·
   실행기 `CODE_FILES` (코드 사본에 복사 · 대조할 여섯 · 차례) = 아래 코드 핀 목록 (GM P2-d — 다르면 블록 PC 와 실행기 대조가 갈라져요).
 - `CODE_SHA` = 제출 `PIN_CODE` 여섯 줄 (줄마다 줄 끝) 의 sha256 = 블록 ⑤ 가 실행기에 넘기는 PC = 실행기가 `node.txt` 에 적는 *'코드 사본 sha256 목록'* — 회수 ① 이 대조해요. 판정 ① 은 같은 값을 **실행 판 blob 의 `PIN_CODE`** 에서 다시 내서 대조해요 (GN P2-6 — 그 뒤 이 문서 핀이 새로 나와도 실행 당시 핀으로 판정).
@@ -540,7 +599,7 @@ if bad:
 <!-- 핀표 시작 (theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다) -->
 | 핀 | sha256 (앞 16) | 분류 |
 |---|---|---|
-| `tools/wad/run_gb_theta_uma_kgy.sh` | `2075a071cfeb4535…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
+| `tools/wad/run_gb_theta_uma_kgy.sh` | `f45884d4177eeb23…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
 | `tools/wad/gb_theta_uma.py` | `453321564222ef76…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
 | `tools/wad/gb_rigid_separation.py` | `03c1f8d5ef7ef907…` | GK 목록 밖 (지금 저장소 값) |
@@ -559,16 +618,17 @@ if bad:
 시험이 블록 글을 이 문서 §2 · §4 · §5 의 첫 `bash` 울타리에서 그대로 읽어요 (고치지 않아요). `bash tools/wad/test_theta_v1_kgy_block.sh` · `--mutate` (`MUT_ONLY="block runner gen"` 으로 나눠 돌려요).
 다른 θ V1 시험 (실행기 `--selftest` 등) 과 동시에 돌리지 않아요 — 사본 검사가 기계의 프로세스 표를 같이 봐요.
 
-| 묶음 | 결과 (12-17 · GN 고침 판 · GP-B) | 무엇 |
+| 묶음 | 결과 (12-17 · GP 고침 판 · GQ-B) | 무엇 |
 |---|---|---|
-| 블록 시험 | 266/266 | 구조 · 제출 k01–k48 · 끝-끝 e01–e04 (제출 → 가짜 tmux 안 실제 실행기 (LJ · CPU) → 감시 두 장 → 회수 → 진짜 `v1-judge` 의 거부까지) · 회수 f01–f72 · 판정 j01–j33 · 회수 가림 도구 x01 |
-| 고치기 전 빨간불 (GP-B) | 블록 205/266 (새 사례 46 중 44 빨강) · 실행기 104/152 (새 사례 42 중 38 빨강) · 드라이버 새 사례 6 다 빨강 | 새 시험을 고치기 전 판 (`95a8042ff` · 문서 · 실행기 · 드라이버 옛 판) 에 — 블록 초록 2 = f71f · j32c (가지가 없어진 origin 에서 정리 경고가 거짓으로 안 나는지 보는 시험이라 옛 블록도 통과) · j27b 는 문구만 달라요 (옛 블록도 봉인 드라이버 대조에서 멈췄어요) · 실행기 초록 4 = c65b (양성) · c65c · c65d · c65e (회귀 — 옛 꼴도 멈췄어요) · c63e 는 문구만 · 양성 c61c · c63h · c64c 는 화면 글이 바뀌어 빨강 · 드라이버는 옛 `v1_judge` 에 핀 인자가 없어 시작을 못 해요 (TypeError — Codex `judge.json` 의 driver_mismatch · uncommitted_ledger 인정과 같은 자리) |
+| 블록 시험 | 296/296 (git 작성자 설정 없는 빈 HOME 에서도 296/296) | 구조 · 제출 k01–k48 · 끝-끝 e01–e04 (제출 → 가짜 tmux 안 실제 실행기 (LJ · CPU) → 감시 두 장 → 회수 → 진짜 `v1-judge` 의 거부까지) · 회수 f01–f79b · 판정 j01–j36 · 회수 가림 도구 x01 |
+| 고치기 전 빨간불 (GQ-B) | 블록 265/296 (31 빨강) · 실행기 152/161 (새 사례 9 다 빨강) · git 작성자 없는 빈 HOME 의 옛 j28 20/21 | 새 시험을 고치기 전 판 (`5c183ed80` · 문서 · 실행기 옛 판) 에 — 블록 빨강 = 누출 f76–f76o · 가림 도구 x01 (넷 + 사본 수 한도) · `done.txt` · MODE f78 · f78b · f79 · f79b · 판정 j01 · j34 · j34b · j34c · j34d · j35 · j36 (원장 쪽은 옛 판도 통과 — 판정 사본 확인에서만 빨강) · 초록 = 양성 f77 · 회귀 f78c · f78d (옛 꼴도 멈춤) · GQ-B 2 차에 더한 x01 꼴 (엔티티로 넣은 C1 · 한글 채움 글자 · 마크다운 링크 · 그림 꼴 · 글 방향 제어 · 태그 꼴 셋) 은 1 차 판 (`22b0bf047`) 의 가림 도구에서도 다 새는 것을 따로 봤어요 |
+| 고치기 전 빨간불 (GP-B · 앞 판) | 블록 205/266 (새 사례 46 중 44 빨강) · 실행기 104/152 (새 사례 42 중 38 빨강) · 드라이버 새 사례 6 다 빨강 | 새 시험을 고치기 전 판 (`95a8042ff` · 문서 · 실행기 · 드라이버 옛 판) 에 — 블록 초록 2 = f71f · j32c (가지가 없어진 origin 에서 정리 경고가 거짓으로 안 나는지 보는 시험이라 옛 블록도 통과) · j27b 는 문구만 달라요 (옛 블록도 봉인 드라이버 대조에서 멈췄어요) · 실행기 초록 4 = c65b (양성) · c65c · c65d · c65e (회귀 — 옛 꼴도 멈췄어요) · c63e 는 문구만 · 양성 c61c · c63h · c64c 는 화면 글이 바뀌어 빨강 · 드라이버는 옛 `v1_judge` 에 핀 인자가 없어 시작을 못 해요 (TypeError — Codex `judge.json` 의 driver_mismatch · uncommitted_ledger 인정과 같은 자리) |
 | 고치기 전 빨간불 (GN-B · 앞 판) | 57/78 빨강 (사례 50 중 48) | 새 시험 파일을 고치기 전 저장소 (`deb60c7ea` · 문서 · 실행기 · 드라이버 · 감시 다 옛 판) 에 — 빨강 = 구조 5 · 동작으로 41 사례 · 문구만 다른 7 사례 (f10–f14 · j11 · k44b — 옛 블록 · 실행기도 멈췄고 문구만 달라요) · 초록 2 (f41f — 옛 `diff-tree` 대조가 이미 막아요 · f56 — 블록을 처음부터 다시 붙이는 길은 옛 블록도 됐어요 · 옛 위험은 '한 줄만 다시' 였고 문서에서 빼고 구조 검사가 지켜요) · 템플릿 잡만 옛 실행기 인자 (`--run <ID>`) 로 만들었어요 |
-| 블록 변이 | 213/213 빨강 (전수 212 에서 초록 셋 — 앞 검사가 먼저 막는 사례를 겨눈 탓 — 을 j19 · f66b 로 다시 겨눠 4/4 · 바깥 멈춤 처리 변이 하나 더함) | 제출 · 회수 · 판정 — 검사를 한 자리씩 끄거나 넓혀 그 사례가 빨개지는지 (GP-B 새 변이 — 세션 ref 덫 · 서식 벗긴 사본 · 다시 자르기 · 조회 주소 경계 · `done.txt` 한 줄 · `node.txt` 줄 전체 · 실행 판 핀 · 원장 blob · 모드 100644 · `--no-follow-tags` · 앞 판 GN-B 는 166/166) |
-| 실행기 변이 | 124/124 빨강 (세션이 한 번 끊겨 45 + 79 로 나눠 돌림) | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` (GP-B 새 m102–m123 — 제한 문구 바이트 · 끝 표지 · 산술 반복 · `sleep` 실패 · 한 조회 표본 · 정수 꼴 · 표본마다 메모리 · 유효 표본 셋 · 드라이버 직전 갈래 · 실행 중 표본 실패 기록 · 앞 판 GN-B 는 103/103) |
-| 생성기 변이 | 21/21 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류 · CODE_FILES · CODE_SHA 를 한 자리씩 → `--selftest` |
-| 자체 시험 | 실행기 152/152 · 생성기 35/35 · 감시 182/182 (변이 43/43 빨강) | 셋 다 음성 포함 · 감시는 이번에 안 고쳤어요 |
-| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 안 고침) · `gb_theta_uma.py` 405/405 · 변이 전수 212/220 빨강 (세션이 끊겨 150 + 70 으로 나눠 돌림) (초록 8 = 고치기 전부터 있던 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관) · 새 m214–m220 7/7 | GN P2-6 (실행 판 핀 둘 · 꼴 검사 · CLI 한 번만) |
+| 블록 변이 | 261/261 빨강 | 제출 · 회수 · 판정 — 검사를 한 자리씩 끄거나 넓혀 그 사례가 빨개지는지 (GQ-B 새 변이 — 서식 사본 (차례 · 조합 · 한도) · 태그 읽기 (알아본 것만 · 브라우저 꼴 셋) · 주석 · 엔티티 · 마크다운 표지 · 링크 · NFKC · 서식 글자 · 결합 글자 · 한글 채움 · CR · 사본마다 제어 글자 · 글 방향 · 깨진 바이트 · 글자로 적은 제어 글자 · JSON 풀기 · 같은 키 · 못 읽는 JSON · IPv4 창 · 표 · 기억 · `done.txt` 파일 전체 · MODE 끝까지 · 판정 핀 여섯 (차례 · 중복 · 줄 꼴) · 판정 사본 · 원장 지문까지 · 조회 주소 글자 대조를 끄는 변이 둘은 초록이라 표에서 뺐어요 §8 · 앞 판 GP-B 는 213/213) |
+| 실행기 변이 | 132/132 빨강 | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` (GQ-B 새 m124–m131 — nvidia-smi 출력 바이트를 카드 조회 · 표본 · 계산 프로세스 · 실행 중 셋에서 안 봄 · 바이트 검사가 아무것도 안 거름 · 앞 판 GP-B 는 124/124) |
+| 생성기 변이 | 23/23 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류 · CODE_FILES · CODE_SHA · 판정 핀 `PIN_PATHS` (GQ-B) 를 한 자리씩 → `--selftest` |
+| 자체 시험 | 실행기 161/161 · 생성기 38/38 · 감시 182/182 (변이 43/43 빨강) | 셋 다 음성 포함 · 감시는 이번에 안 고쳤어요 |
+| 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 안 고침) · `gb_theta_uma.py` 405/405 · 변이 전수 212/220 빨강 (110 + 110 으로 나눠 돌림) (초록 8 = 고치기 전부터 있던 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — V3b · sweep · relax_job 검사 · 이번 고침과 무관 · 새 초록 없음) | 드라이버 · relax 는 이번에 안 고쳤어요 |
 | 은퇴 ibb 시험 | `test_theta_v1_block.sh` 93/93 (핀 blob 재생 — 드라이버 · relax · gb_rigid_separation) · `test_run_gb_theta_uma_ibb.sh` 158/158 | 아래 |
 
 - 짚은 음성: 판 fairchem 2.21.1 (k15) · torch 2.8.1 (k16) · python · numpy · ase (k17–k19) · 체크포인트 sha256 (k23) · 둘 (k24) · 없음 · 크기 · 홈 밖 · 깨진 링크 (k25–k28) ·
@@ -598,6 +658,19 @@ if bad:
   실행기 자체 시험: 산술 반복 (가짜 `seq` 가 빈 목록 c58 · 한 줄 뒤 실패 c58b) · 표본 수 0 · 1 c59 · c59b · `sleep` 실패 c60 · 둘째 표본 메모리 16,000 c61 · 셋째 표본 8,001 c61b · 경계 8,000 통과 c61c · 칸 안 빈칸 (`2 1` c62 · `38 12` c62b · 카드 합계 c62c · c62d) ·
   7 자리 (c62e–c62g · c63c) · 과대 정수 c63 · c63b · `[N/A]` · 소수 · 음수 · 부호 · 16 진 · 빈 칸 c63d · 소수 c63e · 칸 셋 c63f · 탭 c63g · 양끝 빈칸 통과 c63h · 칸 하나 c63i · 뒤 빈 줄 c64 · 앞 빈 줄 c64b · 끝 줄바꿈 없음 통과 c64c ·
   제한 문구 + 빈 줄 c65 · 끝 줄바꿈 없는 문구 통과 c65b · 문구 · 종료 0 c65c · 앞 빈 줄 c65d · CR c65e · 실행 (검사 거부 r40 · 시작 직전 16,000 r41 · r41b · 드라이버 직전 갈래 `node.txt` r42 · r42b · 실행 중 표본 실패 r43–r43e). 드라이버: 실행 판 핀 사례 여섯 (드라이버 다름 · 체크포인트 다름 · 꼴 다름 둘 · 양성 · CLI 두 번 · 넘김) · 변이 m214–m220.
+- **GQ-B 새 음성 (Codex GP)** — 회수 ③ 누출 (전송 전 멈춤 · 원격 그대로 · 종류 줄까지 봐요): 꺾쇠 안 조회 IPv6 + 마크다운 f76 (bracket6_md) · + ANSI f76b (bracket6) · 꺾쇠 안 남의 IPv4 + ANSI f76c (bracket4) · progress.json 의 JSON 이스케이프 색 f76d (json_ansi) ·
+  `ESC ( B` 로 가른 IPv4 · IPv6 f76e · f76f (ansi_charset · ipv6_style) · 폭 없는 공백 f76g (zero_width) · 점 포트 (주소 문맥) f76h (dot_prefix) · 점 포트 (라벨 없음 · tcpdump 꼴) f76i (dottedport) · 앞 마디 f76j (dotted_before) ·
+  JSON 이스케이프 점 f76k · 못 읽는 JSON f76l · 제어 글자 0x01 f76m · 글자로 적은 ESC f76n · 깨진 바이트 f76o · 서식만 있고 주소 · 이름 없는 기록은 그대로 push f77 (양성 · Codex cpp) ·
+  ① `done.txt` 끝 줄바꿈 없는 RC=4 f78 (unterminated_rc) · RC=4 줄 뒤 끝나지 않은 맞는 줄 f78b (unterminated_first) · 끝나지 않은 맞는 줄 하나 f78c (회귀) · START 칸 안 줄바꿈 뒤에 숨긴 RC=4 줄 f78d · 한 줄에 MODE 둘 f79 (double_mode) · MODE 줄 꼬리 f79b ·
+  판정 ① 실행 판 `PIN_CODE` 두 줄 j34 (short_pins) · 일곱 줄 (같은 줄 둘) j34b · 차례 바뀜 j34c · 줄 끝에 칸 더 j34d · 작업 트리의 드라이버 · DFT 기록 · 점 CSV 만 바뀜 → 판정 사본으로 판정 j35 (양성 · local_driver_drift) · 작업 트리 원장의 기준_체크포인트 안 다른 칸만 바뀜 → 판정 j36 (양성 · ledger_other_field — 원장 대조는 지문 sha256 까지) · j01 에 판정 사본 = 실행 판 blob 28 · 끝나면 지움 ·
+  가림 도구 x01 (꺾쇠 · ANSI · `ESC ( B` · OSC · DCS · `ESC 7` · 폭 없는 · 결합 글자 · CR · 전각 · 엔티티 · 주석 몸통 · 주석 표지만 · 태그 속성 · 서식 차례 · 백틱 · 취소선 · 밑줄 둘 · 역슬래시 · 다섯 마디 · C1 · 엔티티로 넣은 C1 · 한글 채움 글자 · 마크다운 링크 · 그림 꼴 · 글 방향 제어 · 태그 꼴 셋 (`<b/x>` · `<b.x>` · 따옴표 속성 안 `>`) · 깨진 바이트 · 글자로 적은 ESC · 사본 수 한도 512 · JSON 다섯 ·
+  누출 아님 — Codex cpp · 태그가 아닌 꺾쇠 · CR 진행 줄 · ANSI 색만 · 부등호 · 엔티티 · 네 자리 마디).
+  실행기 자체 시험 (NUL — Codex app_nul · util_nul): 제한 문구 c66 · 표본 c66b · 카드 조회 c66c · 계산 프로세스 표 c66d · 시작 때 표본 r44 · 드라이버 직전 표본 r44b · 실행 중 카드 메모리 r44c · 사용률 r44d · 계산 프로세스 r44e.
+  생성기: 판정 핀 `PIN_PATHS` = 제출 `PIN_CODE` 경로 · 차례 P10 · 판정 핀 손고침 → 낡음 N23 · 판정 표지 없음 → 2 N24.
+  P3: j28 의 옆 가지 커밋에 임시 이름 · 메일 (`G`) · 준비 실패는 '시험 준비 오류' 로 따로 — git 작성자 설정 없는 HOME (빈 폴더) 에서 옛 j28 은 20/21 (`unable to auto-detect email address`) · 고친 판은 전체 블록 시험이 통과해요.
+  Codex 반례 입력 (`kb/reviews/codex_GP_reply_evidence_2026_12_17/C/gp_c.py` 의 θ 회수 · 판정 꼴) 은 우리 시험에 옮겨 고치기 전 판에서 빨간불 · 고친 판에서 초록을 봤어요.
+  Codex 회수 하네스 자체 (`C/gp_c.py` 의 회수 갈래 — 옛 판 지문 단언 셋만 빼고 · 셸 한도 18 → 180 초 · 임시 폴더 사본 · `python3 -I`) 도 고친 판에 돌렸어요: 56 꼴 가운데 GP 반례 13 꼴 (`unterminated_rc` · `unterminated_first` · `double_mode` · `dottedport` · `bracket4` · `bracket6` · `bracket6_md` · `dot_prefix` · `dotted_before` · `ansi_charset` · `zero_width` · `json_ansi` · `ipv6_style`) 이
+  push → 커밋 · push 앞 멈춤으로 바뀌고 나머지 43 꼴은 Codex 기록 (`C/gp_c.json`) 과 같아요 (세션 ref 남음 0 · 앞 덫 그대로) · 판정 갈래는 그 하네스의 가짜 판정기가 작업 트리 경로만 받아서 안 돌렸어요 (j34–j36 이 봐요).
   Codex 반례 입력 — θ (`kb/reviews/codex_GN_reply_evidence_2026_12_17/C/gn_c.py`) 의 누출 꼴 열다섯 · 회수 2 단계 (`A/gn_collection.py`) 의 누출 꼴 열둘 — 은 문서의 가림 도구에 그대로 넣어 다 멈추는 것을 따로 봤어요 (`std::vector` · `c10::Error` · `aten::add` · 시각 · 판 번호 · `cuda:0` 은 안 멈춤). Codex 스크립트는 돌리지 않았어요.
   ⚠ 변이 시험 하네스 고침 — 실행기 selftest 가 끝에 가짜 드라이버 (30 초 잠 · 인자에 그 임시 폴더) 를 KILL 해요. 안 그러면 한도 · 신호 길을 깬 변이 (m48 · m49) 가 남긴 드라이버가 다음 selftest 의 사본 검사에 걸려
   그 뒤 변이가 전부 c01 에서 빨개져요 (GN-B 첫 실행기 변이에서 m50 뒤 52 개가 그랬어요 — 거짓 빨강 · 고친 뒤 전수를 다시 돌린 값이 위 표예요). 판정 x01 ([홈 /]) · j09 (RAW_SHA256SUMS) 는 새 검사가 앞에서 막아 변이가 초록이 돼서,
@@ -620,11 +693,19 @@ if bad:
 - 제한 갈래 (사용자 결정 12-17) 의 진짜 kgy 값 — 계산 프로세스 조회의 종료 1 · 그 한 줄과 카드 조회는 12-17 에 봤지만, `utilization.gpu` 는 12-17 검사용 읽기에서 우리 잡 없이 18 · 20 · 13 % 였어요 (그래서 문턱 30 % · 사용자 12-17).
   GP-B 의 표본 조회 (`--query-gpu=memory.used,utilization.gpu` 한 번에 둘) 는 kgy 에서 낸 적이 없어요 — 꼴 (`3812, 18` 한 줄) 은 따로 본 두 조회에서 미뤄 본 거예요. 꼴이 다르면 (예: 칸 사이 다른 글자) ④ 가 멈춰요 (안전한 쪽) · 시험은 가짜 nvidia-smi 예요.
   끝 줄바꿈이 둘 이상이거나 앞뒤 공백이 붙은 제한 문구도 멈춰요 (바이트 그대로 · GN P1-2) — 12-17 실측은 문구 한 줄이었어요. 쉬고 있는 남의 작은 계산 (합계 문턱 안 · 표본 순간 사용률 0) 은 이 갈래로 못 가려요 (§0).
-- 출력 안 NUL 바이트 — bash 명령 치환이 NUL 을 버려서 (경고만) 제한 문구 · 표본에 NUL 이 끼어도 그 바이트는 못 봐요 (꼴 검사는 NUL 을 뺀 글로 해요).
+- ~~출력 안 NUL 바이트 — bash 명령 치환이 NUL 을 버려서 제한 문구 · 표본에 NUL 이 끼어도 그 바이트는 못 봐요~~ → **GQ-B 에서 고침** (Codex GP P2-3): nvidia-smi 출력은 다 파일로 먼저 받고 인쇄 가능한 ASCII · 줄바꿈 밖 바이트가 있으면 셸 변수로 안 옮겨요 (문턱은 멈춤 · 실행 중 표본은 `chain.log` 실패 줄).
+  진짜 nvidia-smi 가 탭 · CR · 비 ASCII 를 내면 거짓 멈춤이에요 (안전한 쪽) — kgy 12-17 실측 꼴 (카드 · 제한 문구) 은 다 인쇄 가능한 ASCII 였어요 · 한 조회 표본 (`memory.used,utilization.gpu`) 은 kgy 에서 아직 안 냈어요 (위).
 - 감시 화면은 실행 중 표본 실패 줄 (`chain.log` 의 `GPU 표본 실패 — …`) 을 따로 안 띄워요 — 회수 기록에만 남아요 (감시 스크립트는 이번에 안 고쳤어요 · 핀 밖).
 - kgy 의 git 판 · 전역 설정 — `author.name` · `committer.name` 설정 키는 git 2.22 부터예요 (옛 판이면 무시되고 `user.name=gbthv1` 로 가요 · 커밋 뒤 이름 대조가 봐요) · 전역 훅 (`core.hooksPath`) · 전역 gitignore 는 시험의 꼴 (commit-msg 훅 · `*.log` `*.txt` 무시) 만 봤어요. `push.followTags=true` 설정에서 `--no-follow-tags` 가 태그를 막는 것도 가짜 origin 에서만 봤어요 (f67).
 - 거짓 멈춤 (안전한 쪽) — 기록에 홈 경로 바로 뒤 `.` · `-` 가 붙으면 (문장 끝 마침표 등) 옆 이름으로 보고 가리지 않아 누출 검사가 멈춰요 · 네 마디 판 번호 (숫자 넷을 점 셋으로 이은 꼴) · 루프백처럼 아무것도 드러내지 않는 주소 꼴 (예: 분산 초기화 로그) 도 IPv4 꼴로 잡혀 멈춰요 ·
+  GQ-B (GP P1-2) 에서 더한 거짓 멈춤 — 다섯 마디 이상 점 이은 숫자 (판 번호 꼴) 안에 1–3 자리 · ≤ 255 인 네 마디 창이 있으면 · UTF-8 로 안 읽히는 바이트 · 탭 · 줄바꿈 · CR 밖의 제어 글자 (알아본 터미널 이스케이프 밖) · 글 방향 제어 글자 (아랍 · 히브리 글이 섞인 기록) · 글자로 적은 제어 글자 (`\u001b` 등) · JSON 으로 안 읽히는 `.json` ·
+  NFKC 로 숫자가 되는 글자 (원 숫자 ①–⑳ · 위첨자 · 전각) 가 점과 이어져 네 마디가 되는 꼴 · 마크다운 링크 꼴 `[글](주소)` 로 갈린 숫자 · 태그 꼴이 아닌 꺾쇠는 남겨서 (`<1>`) 그 꺾쇠로 갈린 숫자는 안 이어요 ·
   IPv6 도 꼴이면 다 잡아요 (GM P1-1) — 홀로 선 `::` · `[::1]` · `[::2]` 나 쌍점 일곱 개로 이은 16 진 여덟 마디가 기록에 있으면 멈춰요 (C++ 이름 `std::vector` · `c10::Error` · 시각 `10:15:00` · MAC 꼴은 안 잡아요 — x01). GP-B 의 다시 자르기는 덩이 안의 `a::b` 꼴도 읽어요 — 16 진 글자만으로 된 이름 (`c10::add` · `dead::beef`) 은 IPv6 로 읽혀 멈춰요 (사용자 결정 12-17 ⑤ — IPv6 꼴이면 멈춤 그대로) · 서식 벗긴 사본은 `*` · `` ` `` · `~~` · `<…>` 를 지워 보니, 그 글자로 갈린 숫자 넷 (`1.2.3.<x>4`) 도 IPv4 꼴로 잡혀요. 멈추면 화면 (종류 · 파일 이름) 을 보고 정해요.
+- 누출 검사 시간 — 서식 사본을 다 만들어 보니 기록이 크면 느려요. 여기서 잰 값 (CPU 4 개 · 다른 일과 같이): 꾸민 기록 600 KB (ANSI · `<module>` · `**` · 엔티티 · 시각 · 한글 섞음) 에 10 초 안쪽 · 3.8 MB 에 1 분 안쪽 · 메모리 400 MiB 안쪽 (같은 판 앞 꼴은 3.8 MB 에 2 분 넘게 — 글자마다 도는 고리 · 같은 덩이를 매번 다시 읽음 → 표 · 기억으로 바꿈) ·
+  진짜 UMA 기록 크기는 아직 몰라요 (기다리면 끝나요 · 사본 수 한도 512 를 넘으면 오류 2 로 멈춰요).
+- 누출 검사가 **못 잡는 꼴** — 서식이 아니라 보이는 글자로 바꿔 쓴 주소 · 이름: 빈칸 · 다른 점 글자 (`。` 같은 NFKC 가 점으로 안 바꾸는 글자) · 줄 나눔으로 가른 꼴 · 정수 · 16 진 한 덩이 IPv4 · 숫자를 글로 쓴 꼴 ·
+  HTML 이 숨기는 몸통 (`<style>` · `<script>` 안 · `hidden` 속성 · CSS) 으로 가른 마디 — 태그 · 주석 · 엔티티만 벗기고 HTML 뜻은 흉내 내지 않아요 (기록 `.txt` · `.log` · `.json` 은 GitHub 이 HTML 로 그리지 않아요).
+  검사는 '서식을 벗기면 드러나는 주소' 까지예요 (도구 출력이 실수로 싣는 꼴 · Codex GP 반례) — 일부러 숨긴 글은 못 막아요.
 - 진짜 UMA 봉인 안 체크포인트 경로가 `~` 로 줄어드는지 (LJ 라 안 읽음) — 회수 블록 ① 의 '봉인 안 홈 경로 · 계정 · 호스트 · IP' 검사가 봐요.
 - 진짜 UMA 봉인의 `v1-judge` 종료 0 / 1 — 가짜 LJ 봉인은 거부 (2) 까지만 봤어요.
 - push 자격 증명 · kgy 의 홈이 링크인지 (실행기 ④ 가 봐요).
@@ -633,6 +714,10 @@ if bad:
 - GN-B 에서 못 본 것 — 진짜 kgy 에서 블록 ⑤ 가 낸 PC 와 실행기 코드 사본 목록이 같은지 · 사본 드라이버가 진짜 UMA (GPU) 로 도는지 (시험은 가짜 HOME 의 같은 저장소 · LJ · CPU 끝-끝 e01 까지) ·
   드라이버가 첫 평가 전에 보는 결박 잣대의 실물 값 (CPU 결박 탐침과 같은 함수 · 시험은 가짜 계산기) · Codex 증거 스크립트 (`kb/reviews/codex_GM_reply_evidence_2026_12_17/`) 는 돌리지 않았어요 — 반례 입력만 우리 시험에 옮겼어요
   (대문자 · 확장형 IPv6 · 주소 · 짧은 이름 조회 실패 · 마지막 서명 줄 · 그새 같은 폴더 · 관계없는 커밋 둘 · annotation 칸 · 다른 가지 · 커밋 안 된 회수물 · 검사 뒤 코드 바뀜).
+- **사용자 확인 대기 (GQ-B · 점 포트 규칙)** — 지금 판은 *'점 이은 숫자 덩이에 IPv4 창 (마디 넷) 이 있으면 문맥 없이 멈춤'* 이에요 (점 포트 · 앞 마디 · tcpdump · netstat 꼴까지 · 다섯 마디 판 번호도 거짓 멈춤).
+  다른 길은 *'주소 라벨 (`peer=` · `addr` · `host` 등) 뒤에서만 끝 마디를 포트로 떼고 라벨 없는 다섯 마디는 판 번호로 지나감'* 인데, 라벨 없는 점 포트가 새요 — 권고는 지금 판 그대로예요 (kgy 기록에 다섯 마디 판 번호가 나올 자리가 안 보여요).
+- GQ-B 에서 못 본 것 — 진짜 kgy 기록 (UMA 로그 · torch 경고 · tqdm 진행 줄) 이 새 누출 검사를 지나가는지 (ANSI 색 · CR 진행 줄 · C++ 이름 · 판 번호는 f77 · x01 로 봤어요 · 처음 보는 제어 글자 · 깨진 바이트가 있으면 멈춰요 — 화면을 보고 정해요) ·
+  판정 사본의 진짜 v1-judge 통과 / 못 넘음 길 (끝-끝 e01 은 LJ 봉인이라 사본 드라이버가 'UMA 봉인만' 으로 거부하는 데까지 · 사본의 자료 읽기는 j01 · j35 가 파일 목록 · blob 대조로만) · 진짜 nvidia-smi 의 바이트 꼴 (위).
 - GP-B 에서 못 본 것 — 진짜 kgy 의 git 이 `update-ref -d <ref> <받은 SHA>` (값 대조 지우기) · `for-each-ref --format` 을 시험의 git 과 같게 다루는지 · 진짜 kgy 의 셸에서 세션 ref 덫 (`srx`) 이 성공 · 멈춤 어느 쪽이든 ref 를 남기지 않는지 (시험은 가짜 HOME · 같은 git) · 진짜 회수 기록 (UMA 로그 · torch 경고) 에 IPv6 로 읽히는 이름이 있어 멈추는지 (멈추면 사용자가 화면을 보고 정해요).
 - 변이로 빨간불을 못 낸 검사 — 앞 검사와 겹치는 뒷받침이라 남겨 뒀어요 (끄면 앞 검사가 먼저 막아요):
   제출 ③ `sha256sum -c SHA256SUMS` (`PIN_IN` 이 manifest · SHA256SUMS · `.in` 17 을 먼저 봐요) · 제출 ② `HEAD = $C` (바로 앞 `checkout --detach "$C"` 가 `&&` 로 걸려 있어요) ·
@@ -641,7 +726,9 @@ if bad:
   GN-B 에서 더한 뒷받침 — 회수 `vc` 의 `ls-tree` 목적 폴더 = 목록 (`diff-tree` 와 ⑤ 의 `cat-file` 이 먼저 막아요) · 부모 수 (`rev-list --parents`) · 부모 = 받은 판과 커밋 수 하나는 서로 뒷받침 (둘을 같이 끈 변이만 빨개요 · f41g) ·
   호스트 짧은 이름 `${HN%%.*}` (`hostname -s` 가 같은 값을 줘요) · 조회한 주소의 줄인 꼴 `str(a)` (`hostname -I` 가 이미 줄인 꼴을 줘요) ·
   GP-B — 옛 '괄호 밖 멈춤 처리 · 검증 ref' 줄은 없앴어요: push 가 괄호 안 ⑥ 으로 들어와 바깥 멈춤 처리를 끄면 (종료 0) 이제 빨개져요 (f05) · GP-B 의 새 검사는 다 변이로 빨개요 (앞 검사가 먼저 막는 사례를 겨눴던 셋은 j19 · f66b 로 다시 겨눴어요) ·
-  실행기 `--run` 인자 수 (case 줄은 변이 도구가 못 고치는 자리 · 실행기 r33 이 봐요).
+  실행기 `--run` 인자 수 (case 줄은 변이 도구가 못 고치는 자리 · 실행기 r33 이 봐요) ·
+  GQ-B — 회수 ③ 의 조회한 주소 글자 대조 (`lit` · `ip` 정규식 — GM P1-1) 는 이제 IPv4 창 규칙 (조회한 IPv4 의 모든 글자 꼴 · 앞 마디가 붙은 꼴까지) 과 IPv6 다시 자르기 (조회한 IPv6 의 모든 꼴) 가 먼저 잡아 뒷받침이 됐어요 —
+  GP-B 까지는 앞 마디가 붙은 조회 IPv4 꼴을 이것만 잡았어요 · 이 대조를 끄거나 좁히는 변이 둘은 초록이라 표에서 뺐어요 (검사는 남겨 둬요 — 한쪽 규칙이 나중에 좁아져도 막게) · 판정 블록의 판정 사본 sha256 대조 (`sha256sum -c`) 앞에 따로 있던 blob 대조 고리는 없앴어요 (사본 대조가 같은 것을 봐요).
 
 어긋남 (보고만):
 

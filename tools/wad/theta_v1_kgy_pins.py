@@ -2,14 +2,15 @@
 """theta_v1_kgy_pins.py — θ V1 kgy 블록 문서의 sha256 핀을 지금 저장소 파일에서 다시 낸다 (핀은 이 도구 한 곳에서만 나온다).
 
   python3 tools/wad/theta_v1_kgy_pins.py --check      # 문서 핀 = 지금 파일? · 0 신선 · 1 낡음 (--write 로 다시) · 2 거부 (대조 어긋남 · 표지 꼴)
-  python3 tools/wad/theta_v1_kgy_pins.py --write      # 문서의 핀 자리 셋을 다시 쓴다 (# ⟪핀 · 제출⟫ · # ⟪핀 · 회수⟫ · <!-- 핀표 시작 …)
+  python3 tools/wad/theta_v1_kgy_pins.py --write      # 문서의 핀 자리 넷을 다시 쓴다 (# ⟪핀 · 제출⟫ · # ⟪핀 · 회수⟫ · # ⟪핀 · 판정⟫ · <!-- 핀표 시작 …)
   python3 tools/wad/theta_v1_kgy_pins.py --selftest   # 임시 사본에서 (음성 포함)
 
-문서 = kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md (§2 제출 블록 · §4 회수 블록 · §6 핀표).
+문서 = kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md (§2 제출 블록 · §4 회수 블록 · §5 판정 블록 · §6 핀표).
 핀 — 제출 블록: 1 단계 정본 입력 (manifest.json · SHA256SUMS · [0-9][0-9]_*.in 17 개 = 실행기가 복사하는 그 파일들) ·
   코드 (kgy 실행기 · 드라이버 · 드라이버가 모듈 머리에서 가져오는 tools/wad 모듈의 닫힘 — AST 로 센다).
   회수 블록: 같은 입력 핀 · 드라이버 sha256 (node.txt · 봉인 driver_sha256 대조) · 실행기 sha256 · 코드 핀 목록 sha256 (CODE_SHA = 제출 PIN_CODE 여섯 줄의
   sha256 — 실행기가 계산 폴더 code/ 사본에 대조하고 node.txt 에 적는 값 · GM P2-d) · 체크포인트 sha256 (원장).
+  판정 블록: 코드 핀 여섯의 경로 · 차례 (PIN_PATHS — 판정 블록이 실행 판 PIN_CODE 가 꼭 이 여섯 · 이 차례 · 중복 없음인지 보고 그 판에서 판정 사본을 꺼낸다 · GP P2-4).
 대조 (하나라도 어긋나면 쓰지 않고 2): 드라이버 STAGE1_MANIFEST_SHA256 · STAGE1_SUMS_SHA256 = 지금 manifest · SHA256SUMS ·
   SHA256SUMS 의 줄 = 입력 17 개 (이름 · sha256) · 실행기 CK · CK_BYTES = 원장 기준_체크포인트 ·
   실행기 WANT_* (판 다섯) = 결정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ⑤ 문장의 판 · 그 결정 active ·
@@ -42,7 +43,8 @@ DECISIONS_REL = "db/governance/decisions.json"
 WEIGHT_DECISION = "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule"
 GK_PINS_REL = "kb/reviews/codex_GK_evidence_2026_12_15/pins.json"
 VERSION_KEYS = (("python", "WANT_PYTHON"), ("torch", "WANT_TORCH"), ("fairchem-core", "WANT_FAIRCHEM"), ("ase", "WANT_ASE"), ("numpy", "WANT_NUMPY"))
-MARKS = {"submit": ("# ⟪핀 · 제출⟫", "# ⟪핀 끝⟫"), "collect": ("# ⟪핀 · 회수⟫", "# ⟪핀 끝⟫"), "table": ("<!-- 핀표 시작", "<!-- 핀표 끝 -->")}
+MARKS = {"submit": ("# ⟪핀 · 제출⟫", "# ⟪핀 끝⟫"), "collect": ("# ⟪핀 · 회수⟫", "# ⟪핀 끝⟫"), "judge": ("# ⟪핀 · 판정⟫", "# ⟪핀 끝⟫"),
+         "table": ("<!-- 핀표 시작", "<!-- 핀표 끝 -->")}
 
 
 class Refuse(Exception):
@@ -191,6 +193,7 @@ def regions(b):
            f"PIN_IN='{pin_in}'\nPIN_CODE='{pin_code}'\n{MARKS['submit'][1]}")
     col = (f"{MARKS['collect'][0]} {head}\nPIN_IN='{pin_in}'\nDRV_SHA={b['code_sha'][DRIVER_REL]}\n"
            f"RUN_SHA={b['code_sha'][RUNNER_REL]}\nCODE_SHA={code_list_sha(b)}\nCK={b['ck']}\n{MARKS['collect'][1]}")
+    jud = f"{MARKS['judge'][0]} {head} (코드 {len(b['code'])} · 차례)\nPIN_PATHS='{' '.join(b['code'])}'\n{MARKS['judge'][1]}"   # GP P2-4
     rows = ["| 핀 | sha256 (앞 16) | 분류 |", "|---|---|---|"]
     for r in b["code"]:
         rows.append(f"| `{r}` | `{b['code_sha'][r][:16]}…` | {classify(r, b['code_sha'][r], b['gk'])} |")
@@ -202,7 +205,7 @@ def regions(b):
     lz = " · ".join(f"`{k}` ({', '.join(v)})" for k, v in sorted(b["lazy"].items())) or "없음"
     rows.append(f"| 함수 안 가져오기 (핀 밖) | {lz} | 모듈 머리에서 안 불린다 |")
     tab = f"{MARKS['table'][0]} ({head}) -->\n" + "\n".join(rows) + f"\n{MARKS['table'][1]}"
-    return {"submit": sub, "collect": col, "table": tab}
+    return {"submit": sub, "collect": col, "judge": jud, "table": tab}
 
 
 def _span(lines, key):
@@ -224,7 +227,7 @@ def check(repo, write=False, quiet=False):
         doc = os.path.join(repo, DOC_REL)
         lines = open(doc, encoding="utf-8").read().split("\n")
         want = regions(b)
-        spans = {k: _span(lines, k) for k in ("submit", "collect", "table")}
+        spans = {k: _span(lines, k) for k in ("submit", "collect", "judge", "table")}
     except (Refuse, OSError, ValueError, SyntaxError) as e:
         say(f"⛔ 거부: {e}")
         return 2
@@ -271,6 +274,7 @@ def selftest():
         os.makedirs(os.path.join(R, os.path.dirname(DOC_REL)), exist_ok=True)
         open(os.path.join(R, DOC_REL), "w", encoding="utf-8").write(
             "# 시험 문서\n```bash\nset +H\n# ⟪핀 · 제출⟫ 옛\nPIN_IN='x'\n# ⟪핀 끝⟫\necho 다음\n```\n\n```bash\n# ⟪핀 · 회수⟫ 옛\n# ⟪핀 끝⟫\n```\n\n"
+            "```bash\n# ⟪핀 · 판정⟫ 옛\nPIN_PATHS='x'\n# ⟪핀 끝⟫\n```\n\n"
             "<!-- 핀표 시작 옛 -->\n| 옛 |\n<!-- 핀표 끝 -->\n끝 줄\n")
         return R
 
@@ -309,6 +313,10 @@ def selftest():
         doc_b = open(os.path.join(R, DOC_REL), encoding="utf-8").read()
         ck("P8b GK 핀 = 지금 드라이버 → 드라이버 줄 'GK 그대로'", f"`{DRIVER_REL}` | `{b['code_sha'][DRIVER_REL][:16]}…` | GK 그대로 |" in doc_b)
         ck("P9 지연 가져오기가 핀표에 이름만", "핀 밖" in doc and "`build_aprime_interfaces`" in doc and "`gb_relax_parent_proofs`" in doc)
+        # P10 GP P2-4: 판정 핀 PIN_PATHS = 제출 PIN_CODE 의 경로 여섯 (차례 그대로 · 한 줄 · 빈칸 하나로) — 기대값은 문서의 PIN_CODE 글에서 따로 낸다
+        pcode10 = doc.split("PIN_CODE='", 1)[1].split("'", 1)[0]
+        ck("P10 판정 핀 PIN_PATHS = 제출 PIN_CODE 경로 여섯 (차례 · 실행기 맨 앞)", f"\nPIN_PATHS='{' '.join(ln.split()[1] for ln in pcode10.split(chr(10)))}'\n" in doc
+           and doc.count("PIN_PATHS='") == 1 and len(pcode10.split(chr(10))) == 6 and f"PIN_PATHS='{RUNNER_REL} {DRIVER_REL} " in doc)
         # N relax_uma_d3 바뀜 → 낡음 · 다시 쓰면 '새 핀 (GK 뒤 바뀜 · GK f7834…)'
         with open(os.path.join(R, WAD_REL, "relax_uma_d3.py"), "a", encoding="utf-8") as fh:   # 끝에 한 줄 (결박 고침이 파일을 바꿔도 같은 시험)
             fh.write("# 바뀜\n")
@@ -357,6 +365,11 @@ def selftest():
         s = open(f, encoding="utf-8").read()
         open(f, "w", encoding="utf-8").write(s.replace(f"CK={build(R)['ck']}", "CK=" + "0" * 64, 1))
         ck("N12 문서 핀 한 줄 손고침 → 낡음 1 · --write 로 0", check(R, quiet=True) == 1 and check(R, write=True, quiet=True) == 0)
+        s = open(f, encoding="utf-8").read()
+        pp = s.split("PIN_PATHS='", 1)[1].split("'", 1)[0]
+        open(f, "w", encoding="utf-8").write(s.replace(f"PIN_PATHS='{pp}'", "PIN_PATHS='" + " ".join(pp.split()[:2]) + "'", 1))
+        ck("N23 판정 핀 PIN_PATHS 손고침 (두 경로만 — Codex short_pins 꼴) → 낡음 1 · --write 로 0 · 다시 여섯", check(R, quiet=True) == 1 and check(R, write=True, quiet=True) == 0
+           and open(f, encoding="utf-8").read().count("PIN_PATHS='" + pp + "'") == 1)
         os.remove(os.path.join(R, GK_PINS_REL))
         check(R, write=True, quiet=True)
         ck("N13 GK 핀 파일 없음 → 분류 '확인 못 함'", "GK 핀 파일 없음 — 확인 못 함" in open(f, encoding="utf-8").read())
@@ -406,6 +419,11 @@ def selftest():
         s_ = open(f, encoding="utf-8").read()
         open(f, "w", encoding="utf-8").write(s_.replace("# ⟪핀 끝⟫\n", "", 1))
         ck("N17 제출 끝 표지 없음 (회수 끝 표지가 대신 걸림) → 2", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
+        R = fresh()
+        f = os.path.join(R, DOC_REL)
+        s_ = open(f, encoding="utf-8").read()
+        open(f, "w", encoding="utf-8").write(s_.replace("# ⟪핀 · 판정⟫ 옛\n", "", 1))
+        ck("N24 판정 표지 없음 (GP P2-4 — 판정 핀 자리를 못 찾음) → 2", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
     except Exception as e:   # 시험 도중 예외 = 실패로 센다 (집계 없이 죽지 않게 · 변이 시험이 FAIL 줄로 읽는다)
         bad += 1
         print("FAIL 예외", type(e).__name__, str(e)[:120])
