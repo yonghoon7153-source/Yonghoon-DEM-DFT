@@ -780,6 +780,7 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - **GN 회신 (Codex · 12-17)** `kb/reviews/codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` · 증거 37 파일 · 처분표 `kb/reviews/claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 은 현장 보존까지만 GO) · (ii) 자동 판독 **GO** (c-scan 추가 판정 보류) · (iii) 010r1 · 110 순차 제출 **GO** (111 이탈 + 보존 확인 + 대기열 빔 · 한 잡씩 · 110 `OK110=1`) · (iv) θ V1 **NO-GO** (`--check` 진단만 · §5 조건부) ·
   P1 셋 재현: 주소 누출 (`peer=2001:db8::7.conf` · 서식 · θ `peer:…`) · θ 제한 GPU 분기 (`seq` 실패 0 표본 · 메모리 한 번만) · c-scan 다축 경계 (`_dot` 의 `sum`) · P2 여섯 · P3 하나 · ⏭ 다음 고친 묶음 = GP (사용자 결정).
+- 사용자 12-17: *'GQ 만들고 재확인'* (GQ-A 2 단계 회수 v2 · GQ-B θ §4 · §5 · 러너 NUL · 시험 작성자) · θ V1 은 *'S0-4 끝난 뒤'* (Li₂S S0-4 → θ V1 `--check` · `--run` → S0-5 · 결과는 kgy 보존).
 - **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
   P1 둘 = 자동 전송 두 곳 (2 단계 주석 안 서식 · QE 판 예외 / θ 꺾쇠 + 서식 자기 주소 · JSON 이스케이프) · P2 넷 · P3 하나 · Codex '계산을 더 미룰 이유 없음' · ⏭ GQ 고친 묶음 (사용자).
