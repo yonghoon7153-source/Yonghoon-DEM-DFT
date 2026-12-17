@@ -1060,6 +1060,8 @@ def _count_states(R):
 
 def verdict(R):
     """결과 전 기준 (노트 '결과 전 기준') 과 대조한 한 줄 — 멈춤은 실패가 아니라 미리 정한 멈춤 자리다. S0-3 폴더면 verdict_s03."""
+    if is_s045_run(R):
+        return verdict_s045(R)
     if is_s03_run(R):
         return verdict_s03(R)
     n, _ = _count_states(R)
@@ -1145,7 +1147,7 @@ def fix_tail(R, log=print):
         except PermissionError:
             raise Stop('러너 PID 를 확인하지 못했다 — 끝난 뒤에')
     moved = []
-    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')] + neb_rec_paths(R):
+    for p in enum_paths(R) + [os.path.join(R, 'uma', 'released.jsonl')] + neb_rec_paths(R) + dft_rec_paths(R):
         if not os.path.exists(p):
             continue
         data = open(p, 'rb').read()
@@ -1445,7 +1447,7 @@ def load_src(ctx, src, src_sums):
         if e is None or q.get('geometry_hash') != rows[role]['geometry_hash']:
             raise Stop(f'{rel}: qe_collect {role} — DFT 단일점 에너지가 없거나 geometry_hash ≠ 앞방향 행')
         qe[role] = e
-    return {'dir': d, 'rel': rel, 'sums': src_sums, 'rows': rows, 'far': far, 'w': ws, 'qe': qe}
+    return {'dir': d, 'rel': rel, 'sums': src_sums, 'rows': rows, 'far': far, 'w': ws, 'qe': qe, 'sums_map': sums, 'json': J}
 
 
 def _hop_id(h):
@@ -2129,6 +2131,1548 @@ def export_s03(ctx, R, out, log=print):
     return state
 
 
+# ---------------------------------------------------------------- S0-4 · S0-5 (DFT — E4 이온 이완 4 · NEB 두 경로 · 카드 §2 E3 · E4 · §4 G0 ⑥ · 비용_상한)
+# 블록 노트 kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md · 러너 MODE=S04 · S05 · 결과 전 기준은 그 노트 '결과 전 기준'.
+# 이 절이 못 하는 것: G0 판정 (판독기 gate_g0 — S0-6 역방향 UMA 단일점 · S0-7 기준상 vc-relax 뒤) · E4 nscf (G0 판정 뒤) ·
+#   QE 를 돌리지 않는다 (러너가 GPU pw.x · neb.x 를 띄운다 · 여기는 입력 · 판독 · 기록 · 회수만) · 실패한 잡을 다시 돌리지 않는다 (사용자 결정).
+SCHEMA_DFT_RUN = 'li2s_s045_run/v1'
+SCHEMA_DFT_PLAN = 'li2s_s045_plan/v1'
+SCHEMA_DFT_REC = 'li2s_s045_job/v1'
+SCHEMA_DFT_E4 = 'li2s_s04_e4/v1'
+SCHEMA_DFT_E3 = 'li2s_s05_e3_dft/v1'
+DFT_STAGES = ('S04', 'S05')
+E4_JOBS = (('E4_Se', 'Se', 'Se_cstar'), ('E4_CuI', 'CuI', 'CuI_cstar'), ('E4_Zr8c', 'Zr8c', 'Zr8c_cstar'),
+           ('E4_Zr4b', 'Zr4b', 'Zr4b_cstar'))
+NEB_KEYS = ('Zr', 'CuI')
+BN_NEB_NSTEP = 100       # neutral_cell_inputs 기본 nstep (= nstep_path) — QE 는 다시 붙여도 .path 의 반복 번호를 잇는다 (no-CI + CI 합)
+QE_RELAX_NSTEP = 50      # QE 기본 nstep (neutral_cell_inputs 'relax' 가 nstep 을 안 쓴다 · 출력 머리 'nstep = 50' 으로 본다) — BFGS 걸음 상한 (이어 돌기 합)
+SP_DFT_TOL_EV = 0.01     # E4 첫 SCF ↔ S0-2 단일점 (같은 구조 · 같은 설정인지 · UMA 쪽 SP_RELAX_TOL_EV 와 같은 값)
+HA_EV = 27.211386245988
+NEB_E_TOL_EV = 1e-4      # .path 에너지 (Ha) ↔ neb 출력 마지막 표 (eV · 7 자리)
+NEB_CONT_TOL_A = 1.0     # NEB 끝점 둘 — 뛰는 Li 밖 원자는 (감싸지 않은 좌표로) 이만큼 안이어야 (주기 경계로 감긴 끝점을 막는다)
+DFT_STATES = ('ok', 'failed', 'flagged', 'skipped')
+DFT_FLAGS = ('site_reconstructed', '안장점 하나 아님')
+S03_FILES = ('neb_meta.json', 'neb_plan.json', 'export_state.json', 'software.json', 'neb/records.jsonl.gz', 'neb_collect/e3.json')
+NEB_HEAD_RE = re.compile(r'^\s*image\s+energy \(eV\)\s+error \(eV/A\)\s+frozen\s*$', re.M)
+RELAX_FAIL = {'exhaust': f'BFGS {QE_RELAX_NSTEP} 걸음 안에 미수렴 (The maximum number of steps has been reached)',
+              'bfgs_failed': 'BFGS 실패 (bfgs failed)', 'scf_noconv': 'SCF 미수렴 (convergence NOT achieved)'}
+QE_CRASH = '끝 표시 없이 끝남 (크래시 · 끊김)'
+
+
+def is_s045_run(R):
+    """S0-4 · S0-5 실행 폴더인가 — run.mode = S04 · S05 (러너가 처음에 쓴다 · CHECK 에서 멈춰도 그 판정 줄) 또는 dft_meta.json."""
+    return _s045_mode(R) is not None
+
+
+def _s045_mode(R):
+    try:
+        m = open(os.path.join(R, 'run.mode'), encoding='utf-8').read().strip()
+    except OSError:
+        m = None
+    if m in DFT_STAGES:
+        return m
+    try:
+        st = json.load(open(os.path.join(R, 'dft_meta.json'), encoding='utf-8')).get('stage')
+    except (OSError, ValueError, AttributeError):
+        return None
+    return st if st in DFT_STAGES else None
+
+
+def dft_settings(ctx):
+    """봉인 매니페스트 qe → DFT 설정. 입력 생성기 (build_neb_inputs.neutral_cell_inputs · SEI NEB 절연체 갈래) 의 숫자와 같아야 한다 —
+    다르면 Stop (다른 꼴을 돌리지 않는다 · 숫자의 두 번째 사본을 여기 두지 않는다)."""
+    q = ctx['m'].get('qe') or {}
+    bad = []
+    if (_fin(q.get('ecutwfc_Ry')), _fin(q.get('ecutrho_Ry'))) != (BN.ECUTWFC, BN.ECUTRHO):
+        bad.append(f"ecut {q.get('ecutwfc_Ry')!r}/{q.get('ecutrho_Ry')!r} ≠ 생성기 {BN.ECUTWFC}/{BN.ECUTRHO}")
+    if q.get('smearing') != 'gaussian' or _fin(q.get('degauss_Ry')) != 0.005:
+        bad.append(f"번짐 {q.get('smearing')!r} {q.get('degauss_Ry')!r} (생성기 gaussian 0.005)")
+    if q.get('tot_charge') != 0.0 or q.get('jellium') is not False:
+        bad.append('중성 셀 · jellium 없음이 아니다')
+    if q.get('num_of_images') != 7:
+        bad.append(f"상 수 {q.get('num_of_images')!r} (끝 포함 7)")
+    pt = _fin(q.get('path_thr'))
+    if pt is None or pt <= 0:
+        bad.append(f"path_thr {q.get('path_thr')!r}")
+    if q.get('neb_stages') != 'no-CI → CI auto (restart)':
+        bad.append(f"NEB 단계 {q.get('neb_stages')!r}")
+    if q.get('pp_library') != 'GBRV v1.4':
+        bad.append(f"PP {q.get('pp_library')!r}")
+    if bad:
+        raise Stop('매니페스트 qe — ' + ' · '.join(bad) + ' — 이 구동기는 그 꼴을 돌리지 않는다')
+    return {'ecut_Ry': [BN.ECUTWFC, BN.ECUTRHO], 'smearing': 'gaussian', 'degauss_Ry': 0.005, 'kdens': BN.NEUTRAL_KDENS,
+            'relax': 'ions only (bfgs) · fixed cell host.dft 3×3×3 · forc_conv_thr 1e-3 Ry/bohr · tstress', 'relax_nstep': QE_RELAX_NSTEP,
+            'images': 7, 'path_thr': pt, 'nstep_path': BN_NEB_NSTEP, 'neb_stages': q['neb_stages']}
+
+
+
+def dft_host(ctx):
+    """봉인 host.dft (DFT 이완 Li₂S 격자) × 3 — DFT 이온 이완 · NEB 의 고정 셀 (카드 §4 G3 '각 방법의 무도핑 Li₂S 이완 격자를 3×3×3 으로')."""
+    h = S._sealed_dft_host_3x3x3((ctx['m'].get('host') or {}).get('dft'))
+    return {'a_conv_A': float(h['a_conv_A']), 'cell_A': np.asarray(h['cell_A'], float)}
+
+
+def to_dft_positions(ctx, pos):
+    """UMA 셀 (봉인 host.uma 3×3×3) 좌표 → 같은 분율 좌표의 DFT 셀 (host.dft 3×3×3) 좌표 (감싸지 않음 · 1e-6 Å 반올림)."""
+    frac = np.asarray(pos, float) @ np.linalg.inv(np.asarray(ctx['cell_A'], float))
+    return _round_pos(frac @ dft_host(ctx)['cell_A'])
+
+
+def site_check_dft(ctx, pos, smap, syms):
+    h = dft_host(ctx)
+    dop = [i for i, s in enumerate(syms) if s not in ('Li', 'S')]
+    return S.site_check(np.asarray(pos, float), S._cell(3), h['a_conv_A'], [tuple(s) for s in smap], dop, symbols=list(syms),
+                        cell_A=h['cell_A'])
+
+
+def verify_pp(ctx, pdir=None):
+    """PP 파일마다 sha256 = 봉인 (실행 폴더 jobs/pseudo 사본 · 없으면 저장소 원본) — 다르면 Stop (지문 · 바로 멈춤)."""
+    for el, fn in sorted(ctx['pool'].items()):
+        p = os.path.join(pdir or ctx['pseudo_dir'], fn)
+        if not os.path.isfile(p) or S._sha256_file(p) != ctx['pp_sha'][el]:
+            raise Stop(f'PP {fn} ({el}) 의 sha256 이 봉인과 다르다 (또는 파일 없음) — QE 를 돌리지 않는다')
+
+
+def _sha_txt(txt):
+    return hashlib.sha256(txt.encode('utf-8')).hexdigest()
+
+
+def _atoms(syms, pos, cell):
+    from ase import Atoms
+    return Atoms(symbols=list(syms), positions=np.asarray(pos, float), cell=np.asarray(cell, float), pbc=True)
+
+
+def render_relax(ctx, at, prefix, role, orbit_id, out_dir=None, pdir=None):
+    """relax 입력 (이온만 · 고정 셀 · neutral_cell_inputs 'relax') → (글, meta). out_dir 이 없으면 임시 폴더에 써서 읽는다 (계획 지문용)."""
+    verify_pp(ctx, pdir)
+    kw = dict(target_formula=dict(S.G0_ROLE_COMPOSITION[role]), orbit_id=orbit_id, manifest_sha256=ctx['seal'], pseudo_dir_run='../pseudo')
+    if out_dir is not None:
+        meta = BN.neutral_cell_inputs(out_dir, prefix, at, dict(ctx['pool']), pdir or ctx['pseudo_dir'], 'relax', **kw)
+        return open(meta['path'], encoding='utf-8').read(), meta
+    with tempfile.TemporaryDirectory(prefix='li2s_s045_') as td:
+        meta = BN.neutral_cell_inputs(td, prefix, at, dict(ctx['pool']), ctx['pseudo_dir'], 'relax', **kw)
+        return open(meta['path'], encoding='utf-8').read(), meta
+
+
+def load_src_e4(ctx, src, src_sums):
+    """S0 원자료 — load_src (S0-3 와 같은 검사) + Se_cstar 앞방향 행 + qe_collect 의 C* 넷 DFT 단일점 (E4 첫 SCF 대조용)."""
+    s = load_src(ctx, src, src_sums)
+    rel, sums, J = s['rel'], s['sums_map'], s['json']
+    fn = 'picks/forward/Se_cstar.json'
+    p = os.path.join(s['dir'], fn)
+    if fn not in sums or not os.path.isfile(p) or S._sha256_file(p) != sums[fn]:
+        raise Stop(f'{rel}: {fn} 가 SHA256SUMS 와 맞지 않는다 (없거나 바뀌었다)')
+    ixr = {r.get('role'): r for r in J['picks/index.json'].get('roles') or [] if isinstance(r, dict)}
+    row = _read_json(p)
+    if row.get('manifest_sha256') != ctx['seal']:
+        raise Stop(f'{rel}: {fn} 이 다른 봉인으로 만들어졌다 — 섞지 않는다')
+    s['rows']['Se_cstar'] = _src_row(ctx, rel, 'Se_cstar', 'Se', 'cstar', row, sums[fn], ixr.get('Se_cstar'))
+    if (J['picks/picks.json'].get('cstar') or {}).get('Se') != row['orbit_id']:
+        raise Stop(f'{rel}: picks.json 의 C* (Se) ≠ Se_cstar 행')
+    qc = J['collect/qe_collect.json'].get('roles') or {}
+    for _, _, role in E4_JOBS:
+        q = qc.get(role) or {}
+        e = _fin(q.get('energy_eV'))
+        if e is None or q.get('geometry_hash') != s['rows'][role]['geometry_hash']:
+            raise Stop(f'{rel}: qe_collect {role} — DFT 단일점 에너지가 없거나 geometry_hash ≠ 앞방향 행')
+        s['qe'][role] = e
+    return s
+
+
+def dft_plan_s04(ctx, ds, src):
+    """S0-4 계획 — 카드 §2 E4 '기준 넷의 C* (0 단계 DFT 단일점 기준) 를 DFT 이온 이완 (G3)' · 판독기 gate_g0 가 E4 행의 궤도를
+    앞방향 C* 궤도와 대조한다 → 시작 구조 = 원자료 앞방향 C* 넷 (S0-2 가 단일점을 낸 바로 그 구조) 을 DFT 셀 (host.dft) 로 옮긴 것."""
+    h = dft_host(ctx)
+    jobs = []
+    for job, fam, role in E4_JOBS:
+        row = src['rows'][role]
+        syms = [str(x) for x in row['symbols']]
+        P = to_dft_positions(ctx, row['positions_A'])
+        sc = site_check_dft(ctx, P, row['smap'], syms)
+        if sc['reconstructed']:
+            raise Stop(f"{job}: DFT 셀로 옮긴 시작 구조가 자리 검사에서 바뀜 — {sc['reasons'][:2]}")
+        txt, mj = render_relax(ctx, _atoms(syms, P, h['cell_A']), job.lower(), job, row['orbit_id'])
+        jobs.append({'job': job, 'kind': 'relax', 'bin': 'pw', 'dir': job, 'prefix': job.lower(), 'input': 'relax.in', 'out': 'relax.out',
+                     'role': job, 'family': fam, 'source_role': role, 'orbit_id': row['orbit_id'], 'X': list(row['X']), 'V': list(row['V']),
+                     'symbols': syms, 'smap': [list(x) for x in row['smap']], 'dopant_sites': row['dopant_sites'],
+                     'vacancy_sites': row['vacancy_sites'], 'local_idx': row['local_idx'], 'start_positions_A': P,
+                     'source_geometry_hash': row['geometry_hash'], 'start_geometry_hash': geometry_hash(h['cell_A'], syms, P),
+                     'input_sha256': _sha_txt(txt), 'kpts': list(mj['kpts']), 'nelec': mj['nelec'], 'sp_dft_eV': src['qe'][role], 'deps': []})
+    return {'schema': SCHEMA_DFT_PLAN, 'stage': 'S04', 'manifest_sha256': ctx['seal'], 'src_rel': src['rel'], 'src_sums': src['sums'],
+            'dft_cell_A': h['cell_A'].tolist(), 'a_conv_A': h['a_conv_A'], 'settings': ds, 'jobs': jobs, 'n_jobs': len(jobs)}
+
+
+def load_s03_raw(ctx, src, s03, s03_sums):
+    """S0-3 원자료 (회수 묶음 db/raw/…/kgy_s03) — 블록 지문 (SHA256SUMS 의 sha256) → 파일 sha256 → 봉인 · S0 원자료 지문 (src_sums) ·
+    계획 해시 → 계획을 S0 원자료에서 다시 세어 같은지 → 경로 기록 전부 검사 (validate_neb_record) · 기록 지문 = e3 → 곡선 판독을 다시 셈 →
+    G0 ⑥ 고르기를 다시 셈 (g0_6_pick) = e3.json 의 것. 하나라도 다르면 Stop (바로 멈춤)."""
+    if not isinstance(s03_sums, str) or not re.fullmatch(r'[0-9a-f]{64}', s03_sums):
+        raise Stop(f'--s03-sums 는 64 자리 소문자 16진 (S0-3 원자료 SHA256SUMS 의 sha256) ({s03_sums!r})')
+    d = os.path.abspath(s03)
+    rel = os.path.relpath(d, ROOT)
+    if rel == '.' or rel.startswith('..') or os.path.isabs(rel):
+        rel = 'outside-root/' + os.path.basename(d)
+    sp = os.path.join(d, 'SHA256SUMS')
+    if not os.path.isfile(sp) or S._sha256_file(sp) != s03_sums:
+        raise Stop(f'{rel}/SHA256SUMS 지문 ≠ 블록 지문 {s03_sums[:12]}… (또는 없음) — 다른 S0-3 원자료라 쓰지 않는다')
+    sums = {}
+    for ln in open(sp, encoding='utf-8').read().splitlines():
+        mm = re.fullmatch(r'([0-9a-f]{64})  (\S.*)', ln)
+        if not mm or mm.group(2) in sums:
+            raise Stop(f'{rel}/SHA256SUMS 줄 형식 · 중복')
+        sums[mm.group(2)] = mm.group(1)
+    for fn in S03_FILES:
+        p = os.path.join(d, fn)
+        if fn not in sums or not os.path.isfile(p) or S._sha256_file(p) != sums[fn]:
+            raise Stop(f'{rel}: {fn} 의 sha256 ≠ SHA256SUMS (없거나 바뀌었다)')
+    meta, plan, e3 = (_read_json(os.path.join(d, fn)) for fn in ('neb_meta.json', 'neb_plan.json', 'neb_collect/e3.json'))
+    es, sw = _read_json(os.path.join(d, 'export_state.json')), _read_json(os.path.join(d, 'software.json'))
+    if meta.get('manifest_sha256') != ctx['seal'] or e3.get('manifest_sha256') != ctx['seal'] or plan.get('manifest_sha256') != ctx['seal']:
+        raise Stop(f'{rel}: S0-3 원자료가 다른 봉인으로 만들어졌다 — 섞지 않는다')
+    if meta.get('src_sums') != src['sums'] or e3.get('src_sums') != src['sums'] or plan.get('src_sums') != src['sums']:
+        raise Stop(f'{rel}: S0-3 이 쓴 S0 원자료 지문 ≠ 이번 S0 원자료 {src["sums"][:12]}… — 사슬이 끊겼다')
+    if _plan_sha(plan) != meta.get('plan_sha256') or e3.get('plan_sha256') != meta.get('plan_sha256'):
+        raise Stop(f'{rel}: neb_plan · neb_meta · e3 의 계획 해시가 서로 맞지 않는다')
+    st = neb_settings(ctx)
+    if neb_plan(ctx, st, src) != plan:
+        raise Stop(f'{rel}: S0-3 경로 계획을 S0 원자료에서 다시 세니 다르다 — 섞지 않는다')
+    vd = str(es.get('verdict') or '')
+    if not (es.get('collect') is True and es.get('g0_6_pick') == 'ok' and vd.startswith('판정 S0-3 기준 채움')):
+        raise Stop(f'{rel}: S0-3 기준을 채운 회수 묶음이 아니다 (export_state — 회수 · G0 ⑥ 고르기 · 판정 줄)')
+    if (sw.get('fairchem'), sw.get('ase'), sw.get('checkpoint_sha256')) != (ctx['sw']['fairchem'], ctx['sw']['ase'], ctx['ck_sha']):
+        raise Stop(f'{rel}: S0-3 의 fairchem · ase 판 · 체크포인트가 봉인과 다르다 (software.json)')
+    idx = {p['path_id']: p for p in plan['paths']}
+    with gzip.open(os.path.join(d, 'neb', 'records.jsonl.gz'), 'rt', encoding='utf-8') as fh:
+        lines = fh.read().splitlines()
+    by = {}
+    for n, raw in enumerate(lines, 1):
+        try:
+            rec = json.loads(raw, object_pairs_hook=S._no_duplicate_keys)
+        except ValueError as e:
+            raise Stop(f'{rel}: records.jsonl.gz {n} 번째 줄 JSON 오류 ({e})')
+        validate_neb_record(ctx, meta, idx, rec, f'{rel}: records {n}')
+        if rec['path_id'] in by:
+            raise Stop(f"{rel}: 경로 {rec['path_id']} 기록이 두 줄")
+        by[rec['path_id']] = rec
+    if len(by) != plan['n_paths'] or _records_digest(list(by.values())) != e3.get('records_sha256'):
+        raise Stop(f'{rel}: 경로 기록 {len(by)}/{plan["n_paths"]} · 기록 지문 ≠ e3.json (records_sha256)')
+    prof = {}
+    for pid, r in by.items():
+        pr = _clean_profile(path_profile(r['neb'], r['moving_atom'], r['cell_A'], r['near'], r['symbols'],
+                                         r['endpoints']['initial']['positions_A'], r['endpoints']['final']['positions_A'], r['reason']))
+        if S._canon_json(r['profile']) != S._canon_json(pr):
+            raise Stop(f'{rel}: {pid} 기록된 곡선 판독 ≠ 기록 값으로 다시 셈')
+        prof[pid] = pr
+    pick = g0_6_pick(src, plan, by, prof)
+    if pick.get('status') != 'ok' or S._canon_json(pick) != S._canon_json(e3.get('g0_6_pick')):
+        raise Stop(f"{rel}: G0 ⑥ 고르기를 다시 세니 e3.json 과 다르다 (또는 ok 아님 · {pick.get('status')})")
+    return {'dir': d, 'rel': rel, 'sums': s03_sums, 'meta': meta, 'plan': plan, 'pick': pick, 'by': by}
+
+
+def dft_plan_s05(ctx, ds, src, s3, plan4_sha):
+    """S0-5 계획 — 카드 §4 G0 ⑥ 'E3 두 경로: Zr 탈출 + Cu/I 탈출 · DFT NEB 2 경로 · 끝점 이완 포함' = S0-3 의 g0_6_pick 두 홉.
+    시작 끝점 = C* (탈출 홉은 C* 의 첫 껍질 공공에서) — 그 DFT 이온 이완은 S0-4 의 E4 이완과 같은 계산이다 (같은 시작 구조 · 같은 입력)
+    → 새로 돌리지 않고 S0-4 결과를 쓴다 (판독기 gate_g0 의 '정당한 역할 공유' — E4 행과 NEB 시작 끝점 행이 같은 geometry_hash).
+    끝 끝점 = S0-3 의 UMA 이완 끝 끝점 (geometry_hash = g0_6_pick final_geometry_hash) 을 DFT 셀로 옮겨 DFT 이온 이완 (잡 EP_<열쇠>_final).
+    NEB = no-CI → CI auto (restart) · 상 7 (끝 포함) · path_thr · nstep_path 100 (매니페스트 qe · 생성기 neutral_cell_inputs).
+    S0-4 계획을 S0 원자료에서 다시 세어 블록이 박은 해시 (plan4_sha) 와 같아야 한다 (공유 끝점이 그 계획의 E4 잡이다)."""
+    plan4 = dft_plan_s04(ctx, ds, src)
+    if _plan_sha(plan4) != plan4_sha:
+        raise Stop(f'S0-4 계획 해시 {_plan_sha(plan4)[:16]}… ≠ 블록이 박은 {str(plan4_sha)[:16]}… — 공유 끝점의 계획이 다르다')
+    j4 = {j['job']: j for j in plan4['jobs']}
+    h = dft_host(ctx)
+    pick = s3['pick']
+    paths, jobs = {}, []
+    for key in NEB_KEYS:
+        hp = pick['hops'][key]
+        fam = hp['family']
+        rec = s3['by'][hp['path_id']]
+        row = src['rows'][fam + '_cstar']
+        eps = rec['endpoints']
+        if not (eps['initial']['geometry_hash'] == hp['initial_geometry_hash'] == hp['cstar_geometry_hash'] == row['geometry_hash']):
+            raise Stop(f'{key}: S0-3 시작 끝점 geometry_hash ≠ g0_6_pick · C* 앞방향 행 — 끝점 기하가 고른 홉과 다르다')
+        if eps['final']['geometry_hash'] != hp['final_geometry_hash']:
+            raise Stop(f'{key}: S0-3 끝 끝점 geometry_hash ≠ g0_6_pick final_geometry_hash — 끝점 기하가 고른 홉과 다르다')
+        if rec['state'] != 'ok' or rec['hop'] != {kk: hp[kk] for kk in HOP_KEYS}:
+            raise Stop(f"{key}: S0-3 경로 기록 ({hp['path_id']}) 이 ok 가 아니거나 홉이 g0_6_pick 와 다르다")
+        e4 = j4.get('E4_' + fam)
+        if e4 is None or e4['source_geometry_hash'] != row['geometry_hash']:
+            raise Stop(f'{key}: 공유 끝점 E4_{fam} 이 S0-4 계획에 없거나 시작 구조가 C* 가 아니다')
+        fam_o = family_obj(fam)
+        X, V = tuple(int(i) for i in row['X']), tuple(int(i) for i in row['V'])
+        ini, smap = build(ctx, fam, X, V)
+        ini.positions = np.asarray(row['positions_A'], float)
+        fin, smap_f, k = O.hop_endpoint(ini, [tuple(x) for x in smap], fam_o, int(hp['from']), int(hp['to']), ctx['a_uma'])
+        syms = [str(x) for x in row['symbols']]
+        if k != rec['moving_atom'] or fin.get_chemical_symbols() != syms or rec['symbols'] != syms:
+            raise Stop(f'{key}: 홉 끝점을 다시 만들면 뛰는 원자 · 원자 순서가 S0-3 기록과 다르다')
+        Vf = tuple(sorted(int(hp['to']) if v == int(hp['from']) else v for v in V))
+        if fam_o.orbit_id(X, Vf) != hp['final_orbit']:
+            raise Stop(f"{key}: 끝 끝점 공공 배치의 궤도 ≠ g0_6_pick final_orbit ({hp['final_orbit']})")
+        Pf = to_dft_positions(ctx, eps['final']['positions_A'])
+        sc = site_check_dft(ctx, Pf, smap_f, syms)
+        if sc['reconstructed']:
+            raise Stop(f"{key}: DFT 셀로 옮긴 끝 끝점이 자리 검사에서 바뀜 — {sc['reasons'][:2]}")
+        dop, vac = defect_sites(smap_f, syms, Vf)
+        li = S.local_atoms(S._cell(3), [tuple(x) for x in smap_f], [tuple(x) for x in dop], [tuple(x) for x in vac], ctx['local_mode'])
+        ep = f'EP_{key}_final'
+        txt, mj = render_relax(ctx, _atoms(syms, Pf, h['cell_A']), ep.lower(), f'NEB_{key}_final', hp['final_orbit'])
+        jobs.append({'job': ep, 'kind': 'relax', 'bin': 'pw', 'dir': ep, 'prefix': ep.lower(), 'input': 'relax.in', 'out': 'relax.out',
+                     'role': f'NEB_{key}_final', 'family': fam, 'source_role': f"S0-3 {hp['path_id']} final", 'orbit_id': hp['final_orbit'],
+                     'X': list(X), 'V': list(Vf), 'symbols': syms, 'smap': [list(x) for x in smap_f], 'dopant_sites': dop, 'vacancy_sites': vac,
+                     'local_idx': li, 'start_positions_A': Pf, 'source_geometry_hash': hp['final_geometry_hash'],
+                     'start_geometry_hash': geometry_hash(h['cell_A'], syms, Pf), 'input_sha256': _sha_txt(txt), 'kpts': list(mj['kpts']),
+                     'nelec': mj['nelec'], 'sp_dft_eV': None, 'deps': []})
+        paths[key] = {'key': key, 'family': fam, 'zr_state': pick.get('zr_state') if key == 'Zr' else None, 's03_path_id': hp['path_id'],
+                      'hop_id': hp['hop_id'], 'from': int(hp['from']), 'to': int(hp['to']), 'final_orbit': hp['final_orbit'],
+                      'cstar_orbit': hp['cstar_orbit'], 'moving_atom': int(k), 'near': 'initial', 'initial_job': 'E4_' + fam,
+                      'initial_role': f'NEB_{key}_initial', 'final_job': ep, 'uma_escape': hp['escape'], 'uma_escape_hops': hp['uma_escape_hops'],
+                      'uma_cstar_geometry_hash': hp['cstar_geometry_hash'], 'uma_final_geometry_hash': hp['final_geometry_hash']}
+    for key in NEB_KEYS:
+        d = f'NEB_{key}'
+        jobs.append({'job': f'NEB_{key}_noCI', 'kind': 'neb_noci', 'bin': 'neb', 'dir': d, 'prefix': d.lower(), 'input': 'neb.in',
+                     'out': 'neb.out', 'path_key': key, 'deps': [f'EP_{key}_final']})
+        jobs.append({'job': f'NEB_{key}_CI', 'kind': 'neb_ci', 'bin': 'neb', 'dir': d, 'prefix': d.lower(), 'input': 'neb_ci.in',
+                     'out': 'neb_ci.out', 'path_key': key, 'deps': [f'NEB_{key}_noCI']})
+    return {'schema': SCHEMA_DFT_PLAN, 'stage': 'S05', 'manifest_sha256': ctx['seal'], 'src_rel': src['rel'], 'src_sums': src['sums'],
+            's03_rel': s3['rel'], 's03_sums': s3['sums'], 'plan4_sha256': plan4_sha, 'dft_cell_A': h['cell_A'].tolist(),
+            'a_conv_A': h['a_conv_A'], 'settings': ds, 'paths': paths, 'jobs': jobs, 'n_jobs': len(jobs)}
+
+
+def dft_plan_line(plan):
+    if plan['stage'] == 'S04':
+        js = ' · '.join(f"{j['job']} (k {'×'.join(str(x) for x in j['kpts'])} · 입력 {j['input_sha256'][:8]})" for j in plan['jobs'])
+        return (f"S0-4 입력 계획 — 이온 이완 {plan['n_jobs']}: {js} · 셀 host.dft 3×3×3 고정 · 원자료 {plan['src_sums'][:12]}… · "
+                f"봉인 {plan['manifest_sha256'][:12]}… · 계획 {_plan_sha(plan)[:16]}…")
+    ps = ' | '.join(f"{k} = {p['family']} 탈출 {p['hop_id'].split('|')[0]} (시작 끝점 = S0-4 {p['initial_job']} 공유 · 끝 끝점 이완 {p['final_job']})"
+                    for k, p in plan['paths'].items())
+    return (f"S0-5 입력 계획 — NEB 두 경로: {ps} · 잡 {plan['n_jobs']} (끝점 이완 2 · NEB no-CI 2 · CI 2) · 상 {plan['settings']['images']} · "
+            f"path_thr {plan['settings']['path_thr']} · S0-3 원자료 {plan['s03_sums'][:12]}… · S0-4 계획 {plan['plan4_sha256'][:16]}… · "
+            f"계획 {_plan_sha(plan)[:16]}…")
+
+
+def check_dft_expect(plan, expect):
+    if expect is None:
+        return
+    if not isinstance(expect, str) or not re.fullmatch(r'[0-9a-f]{64}', expect):
+        raise Stop(f'--expect-plan 은 64 자리 소문자 16진 (계획 해시) ({expect!r})')
+    if _plan_sha(plan) != expect:
+        raise Stop(f'입력 계획 해시 {_plan_sha(plan)[:16]}… ≠ 블록이 박은 {expect[:16]}… — 입력이 달라 돌리지 않는다 (사용자 결정)')
+
+
+def _pid_alive(pid_file):
+    """pid 파일의 프로세스가 사나 — 없거나 못 읽으면 False · 권한으로 못 보면 True (안전한 쪽)."""
+    try:
+        pid = int(open(pid_file).read().strip())
+    except (OSError, ValueError):
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def bind_s04(ctx, plan5, R4):
+    """S0-5 의 공유 시작 끝점 — S0-4 실행 폴더의 E4 이완 (계획 해시 = plan5 의 plan4) 이 ok 로 기록됐고 그 출력 · 마지막 좌표가 기록과 같아야.
+    S0-4 러너가 살아 있으면 Stop (한 GPU 에 둘을 띄우지 않는다). → {열쇠: {'e4_job', 'record', 'relax_out' (글), 'positions_A', 'geometry_hash'}}."""
+    R4 = os.path.abspath(R4)
+    mp = os.path.join(R4, 'dft_meta.json')
+    if not os.path.isfile(mp):
+        raise Stop(f'S0-4 실행 폴더 {_rel(R4)} 에 dft_meta.json 이 없다 — S0-4 를 먼저 (S0-5 를 시작하지 않는다)')
+    if _pid_alive(os.path.join(R4, 'runner.pid')):
+        raise Stop(f'S0-4 러너가 아직 돈다 ({_rel(R4)}/runner.pid) — 끝난 뒤에 S0-5 (한 GPU 에 둘을 띄우지 않는다)')
+    m4, p4 = load_run_plan(ctx, R4)
+    if m4['stage'] != 'S04' or m4['plan_sha256'] != plan5['plan4_sha256']:
+        raise Stop(f'S0-4 실행 폴더 {_rel(R4)} 의 단계 · 계획 해시가 S0-5 가 기대한 S0-4 계획과 다르다')
+    recs = {r['job']: r for r in dft_load(ctx, m4, p4, R4)}
+    out = {}
+    for key, pth in plan5['paths'].items():
+        jn = pth['initial_job']
+        r = recs.get(jn)
+        if r is None or r['state'] != 'ok':
+            raise Stop(f"S0-4 의 {jn} 이 ok 로 기록되지 않았다 ({r['state'] if r else '기록 없음'}) — 공유 끝점이 없어 S0-5 를 시작하지 않는다 (사용자 결정)")
+        job4 = _job(p4, jn)
+        po = os.path.join(R4, 'jobs', job4['dir'], job4['out'])
+        if not os.path.isfile(po) or S._sha256_file(po) != r['out_sha256']:
+            raise Stop(f'S0-4 {jn}: relax.out 이 기록 (out_sha256) 과 다르다 — 기록 뒤에 바뀌었다')
+        try:
+            rows = BN.relaxed_rows(po, job4['symbols'])
+        except ValueError as e:
+            raise Stop(f'S0-4 {jn}: 마지막 좌표를 다시 못 읽었다 — {e}')
+        P = _round_pos(rows)
+        if geometry_hash(plan5['dft_cell_A'], job4['symbols'], P) != r['result']['geometry_hash']:
+            raise Stop(f'S0-4 {jn}: 마지막 좌표의 geometry_hash ≠ 기록')
+        out[key] = {'e4_job': jn, 'record': r, 'relax_out': open(po, encoding='utf-8', errors='replace').read(),
+                    'positions_A': P, 'geometry_hash': r['result']['geometry_hash']}
+    return out
+
+
+def _dft_meta(ctx, plan, shared=None):
+    m = {'schema': SCHEMA_DFT_RUN, 'stage': plan['stage'], 'manifest_sha256': ctx['seal'], 'src_sums': plan['src_sums'],
+         'plan_sha256': _plan_sha(plan), 'n_jobs': plan['n_jobs'], 'settings': plan['settings']}
+    if plan['stage'] == 'S05':
+        m.update({'s03_sums': plan['s03_sums'], 'plan4_sha256': plan['plan4_sha256'],
+                  'shared': {k: {'e4_job': v['e4_job'], 'record_sha256': hashlib.sha256(S._canon_json(v['record'])).hexdigest(),
+                                 'relax_out_sha256': _sha_txt(v['relax_out']), 'geometry_hash': v['geometry_hash']}
+                             for k, v in (shared or {}).items()}})
+    return m
+
+
+def _job(plan, name):
+    j = next((x for x in plan['jobs'] if x['job'] == name), None)
+    if j is None:
+        raise Stop(f'계획에 없는 잡 {name!r}')
+    return j
+
+
+def _jdir(R, job):
+    return os.path.join(R, 'jobs', job['dir'])
+
+
+def dft_rec_paths(R):
+    p = os.path.join(R, 'jobs.jsonl')
+    return [p] if os.path.exists(p) else []
+
+
+def dft_init(ctx, plan, R, shared=None):
+    """S0-4 · S0-5 실행 폴더 — dft_plan.json · plan.txt (watch) · jobs/pseudo (봉인 PP 사본) · 잡마다 계획 입력 (지문 = 계획) ·
+    S0-5 는 공유 끝점 (S0-4 E4 이완 출력 · 기록) 사본 shared/ · 마지막에 dft_meta.json. 있으면 같아야 이어 돈다."""
+    for fn, what in (('run_meta.json', 'S0-1'), ('neb_meta.json', 'S0-3')):
+        if os.path.exists(os.path.join(R, fn)):
+            raise Stop(f'{_rel(R)} 는 {what} 실행 폴더다 ({fn}) — S0-4 · S0-5 는 다른 폴더에서 (섞지 않는다)')
+    mp = os.path.join(R, 'dft_meta.json')
+    if os.path.exists(mp):
+        old = _read_json(mp)
+        if old.get('stage') != plan['stage']:
+            raise Stop(f"{_rel(R)} 는 {old.get('stage')} 실행 폴더다 — {plan['stage']} 를 섞지 않는다")
+        dft_require(ctx, plan, R, _dft_meta(ctx, plan, shared) if (plan['stage'] == 'S04' or shared is not None) else None)
+        return 'exists'
+    if plan['stage'] == 'S05' and not shared:
+        raise Stop('S0-5 처음 init 에는 S0-4 공유 끝점 (--s04-run) 이 있어야 한다')
+    meta = _dft_meta(ctx, plan, shared)
+    os.makedirs(os.path.join(R, 'jobs'), exist_ok=True)
+    pdir = os.path.join(R, 'jobs', 'pseudo')
+    stage_pseudo(ctx, pdir)
+    h = np.asarray(plan['dft_cell_A'], float)
+    for j in plan['jobs']:
+        if j['kind'] != 'relax':
+            os.makedirs(_jdir(R, j), exist_ok=True)
+            continue
+        txt, _ = render_relax(ctx, _atoms(j['symbols'], j['start_positions_A'], h), j['prefix'], j['role'], j['orbit_id'],
+                              out_dir=_jdir(R, j), pdir=pdir)
+        if _sha_txt(txt) != j['input_sha256']:
+            raise Stop(f"{j['job']}: 실행 폴더에 쓴 relax.in 의 sha256 ≠ 계획 — 입력이 달라 돌리지 않는다")
+    if plan['stage'] == 'S05':
+        for key, v in shared.items():
+            d = os.path.join(R, 'shared', v['e4_job'])
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'relax.out'), 'w', encoding='utf-8').write(v['relax_out'])
+            _write_json(os.path.join(d, 'record.json'), v['record'])
+    _write_json(os.path.join(R, 'dft_plan.json'), plan)
+    with open(os.path.join(R, 'plan.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(f"MODE={plan['stage']}\nJOBS={plan['n_jobs']}\nJOB_LIST={' '.join(j['job'] for j in plan['jobs'])}\n"
+                 + ''.join(f"OUT_{j['job']}={j['dir']}/{j['out']}\n" for j in plan['jobs']))
+    fd, tmp = tempfile.mkstemp(dir=R, prefix='.dft_meta.')
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        json.dump(dict(meta, created=datetime.now().isoformat(timespec='seconds')), fh, ensure_ascii=False, indent=1)
+    try:
+        os.link(tmp, mp)
+    except FileExistsError:
+        raise Stop(f'{_rel(mp)} 을 다른 쪽이 먼저 만들었다')
+    finally:
+        os.unlink(tmp)
+    return 'new'
+
+
+def dft_require(ctx, plan, R, meta=None):
+    """실행 폴더가 이 봉인 · 계획 (· S0-5 공유 끝점) 으로 init 됐는지 — 아니면 Stop (섞지 않는다). meta 가 없으면 폴더의 공유 끝점 묶음을 그대로 두고 대조."""
+    mp = os.path.join(R, 'dft_meta.json')
+    if not os.path.exists(mp):
+        raise Stop(f'{_rel(mp)} 이 없다 — dft-init 먼저 (러너가 한다)')
+    old = {k: v for k, v in _read_json(mp).items() if k != 'created'}
+    want = meta if meta is not None else dict(_dft_meta(ctx, plan), **({'shared': old.get('shared')} if plan['stage'] == 'S05' else {}))
+    if old != want:
+        raise Stop(f'{_rel(mp)} 이 이번 봉인 · 계획 · 공유 끝점과 다르다 — 섞지 않는다 (다른 폴더를 쓰거나 사용자 결정)')
+    if _read_json(os.path.join(R, 'dft_plan.json')) != plan:
+        raise Stop(f'{_rel(R)}/dft_plan.json 이 이번 계획과 다르다 — 섞지 않는다')
+    if plan['stage'] == 'S05':
+        sh = old.get('shared') or {}
+        if sorted(sh) != sorted(plan['paths']):
+            raise Stop('공유 끝점 묶음이 두 경로 (Zr · CuI) 가 아니다 — 섞지 않는다')
+        for key, b in sh.items():
+            d = os.path.join(R, 'shared', b['e4_job'])
+            po, pr = os.path.join(d, 'relax.out'), os.path.join(d, 'record.json')
+            if (b['e4_job'] != plan['paths'][key]['initial_job'] or not os.path.isfile(po) or S._sha256_file(po) != b['relax_out_sha256']
+                    or not os.path.isfile(pr) or hashlib.sha256(S._canon_json(_read_json(pr))).hexdigest() != b['record_sha256']):
+                raise Stop(f"공유 끝점 사본 shared/{b['e4_job']} 이 init 때와 다르다 — 섞지 않는다")
+    return old
+
+
+def load_run_plan(ctx, R, expect=None):
+    """실행 폴더의 계획 · meta — 계획 해시 = meta = 블록 (expect) · 봉인 = 이번 봉인. (다시 세지 않고 init 때 쓴 것을 지문으로 본다)"""
+    mp, pp = os.path.join(R, 'dft_meta.json'), os.path.join(R, 'dft_plan.json')
+    if not os.path.exists(mp) or not os.path.exists(pp):
+        raise Stop(f'{_rel(R)} 에 dft_meta · dft_plan 이 없다 — dft-init 먼저 (러너가 한다)')
+    meta, plan = _read_json(mp), _read_json(pp)
+    if meta.get('schema') != SCHEMA_DFT_RUN or plan.get('schema') != SCHEMA_DFT_PLAN or meta.get('stage') not in DFT_STAGES \
+            or plan.get('stage') != meta.get('stage'):
+        raise Stop(f'{_rel(R)}: dft_meta · dft_plan 형식 · 단계가 아니다')
+    if meta.get('manifest_sha256') != ctx['seal'] or plan.get('manifest_sha256') != ctx['seal']:
+        raise Stop(f'{_rel(R)}: 다른 봉인으로 init 된 폴더 — 섞지 않는다')
+    if _plan_sha(plan) != meta.get('plan_sha256'):
+        raise Stop(f'{_rel(R)}: dft_plan.json 이 init 때 계획 해시와 다르다 (계획이 바뀌었다)')
+    check_dft_expect(plan, expect)
+    dft_require(ctx, plan, R, {k: v for k, v in meta.items() if k != 'created'})
+    return {k: v for k, v in meta.items() if k != 'created'}, plan
+
+
+# ---- QE 출력 판독 (relax · neb · .path · 상 PW.out)
+def parse_qe_relax(text):
+    """pw.x relax 출력 한 조각 (한 번 실행) → 읽은 값. 판정은 classify_relax · relax_result 가 한다."""
+    seg = BN._last_pwscf_segment(text)
+    r = {'gpu': 'GPU acceleration is ACTIVE' in seg, 'header_done': bool(re.search(r'number of k points=', seg)),
+         'job_done': 'JOB DONE' in seg, 'n_iter': len(re.findall(r'iteration #\s*\d+', seg)),
+         'restart_read': 'Atomic positions and unit cell read from directory' in seg}
+    mm = re.search(r'Program PWSCF v\.(\S+) starts', seg)
+    r['version'] = mm.group(1) if mm else None
+    mm = re.search(r'number of k points=\s*(\d+)', seg)
+    r['n_k'] = int(mm.group(1)) if mm else None
+    mm = re.search(r'number of atoms/cell\s*=\s*(\d+)', seg)
+    r['nat'] = int(mm.group(1)) if mm else None
+    mm = re.search(r'^\s*nstep\s*=\s*(\d+)\s*$', seg, re.M)
+    r['nstep'] = int(mm.group(1)) if mm else None
+    mm = re.search(r'celldm\(1\)=\s*([-\d.]+)', seg)
+    alat = float(mm.group(1)) if mm else None
+    mm = re.search(r'Estimated max dynamical RAM per process >\s*([\d.]+)\s*(\w+)', seg)
+    r['ram'] = f'{mm.group(1)} {mm.group(2)}' if mm else None
+    ax = re.findall(r'^\s*a\((\d)\) = \(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\)', seg, re.M)
+    r['axes_A'] = ([[float(c) * alat * S.BOHR_TO_A for c in a[1:]] for a in ax[:3]] if (alat and len(ax) >= 3) else None)
+    syms, pos = [], []
+    k = seg.find('positions (alat units)')
+    if k >= 0 and alat and r['nat']:
+        for ln in seg[k:].splitlines()[1:]:
+            mm = re.match(r'^\s*(\d+)\s+(\S+)\s+tau\(\s*(\d+)\)\s*=\s*\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\)', ln)
+            if not mm:
+                break
+            syms.append(mm.group(2))
+            pos.append([float(mm.group(j)) * alat * S.BOHR_TO_A for j in (4, 5, 6)])
+    r['symbols'], r['positions_A'] = syms, pos
+    r['bang_Ry'] = [float(x) for x in re.findall(r'^!\s+total energy\s+=\s+([-\d.]+)\s+Ry', seg, re.M)]
+    sc = re.findall(r'number of scf cycles\s*=\s*(\d+)', seg)
+    bf = re.findall(r'number of bfgs steps\s*=\s*(\d+)', seg)
+    r['scf_cycles'] = int(sc[-1]) if sc else None
+    r['bfgs_steps'] = int(bf[-1]) if bf else None
+    mm = re.search(r'bfgs converged in\s+(\d+)\s+scf cycles and\s+(\d+)\s+bfgs steps', seg)
+    r['conv'] = (int(mm.group(1)), int(mm.group(2))) if mm else None
+    mm = re.search(r'Final energy\s+=\s+([-\d.]+)\s+Ry', seg)
+    r['final_energy_Ry'] = float(mm.group(1)) if mm else None
+    r['final_block'] = bool(re.search(r'Begin final coordinates.*?End final coordinates', seg, re.S))
+    r['exhaust'] = 'The maximum number of steps has been reached' in seg
+    r['bfgs_failed'] = bool(re.search(r'bfgs failed', seg, re.I))
+    r['scf_noconv'] = 'convergence NOT achieved' in seg
+    r['stopped'] = bool(re.search(r'Program stopped by user request|Maximum CPU time exceeded', seg))
+    mm = re.search(r'Error in routine\s+(\S+)', seg)
+    r['error'] = mm.group(1) if mm else None
+    r['oom'] = bool(re.search(r'out of memory|cudaErrorMemoryAllocation|CUDA_ERROR_OUT_OF_MEMORY|cannot allocate', seg, re.I))
+    F, idx = [], []
+    lb = max(seg.rfind('\n!'), 0)   # 힘 · 응력은 마지막 '!' (마지막 기하) 뒤의 것만 — 앞 걸음의 블록을 마지막 것으로 읽지 않는다
+    k = seg.rfind('Forces acting on atoms (cartesian axes, Ry/au):')
+    if k >= lb and r['nat']:
+        for ln in seg[k:].splitlines()[1:]:
+            mm = re.match(r'^\s*atom\s+(\d+)\s+type\s+\d+\s+force =\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)', ln)
+            if mm:
+                idx.append(int(mm.group(1)))
+                F.append([float(mm.group(j)) for j in (2, 3, 4)])
+                if len(F) == r['nat']:
+                    break
+            elif F:
+                break
+    r['force_idx'], r['forces_Ry_bohr'] = idx, F
+    tf = re.findall(r'Total force =\s+([\d.]+)', seg)
+    r['total_force_Ry_bohr'] = float(tf[-1]) if tf else None
+    r['stress_kbar'], r['P_kbar'] = None, None
+    k = seg.rfind('total   stress  (Ry/bohr**3)')
+    if k >= lb:
+        mm = re.match(r'total   stress  \(Ry/bohr\*\*3\)\s+\(kbar\)\s+P=\s*([-\d.]+)', seg[k:])
+        rows = []
+        for ln in seg[k:].splitlines()[1:4]:
+            t = ln.split()
+            if len(t) == 6:
+                try:
+                    rows.append([float(x) for x in t[3:]])
+                except ValueError:
+                    break
+        if mm and len(rows) == 3:
+            r['P_kbar'], r['stress_kbar'] = float(mm.group(1)), rows
+    mm = re.search(r'PWSCF\s+:(.*?)CPU(.*?)WALL', seg)
+    r['wall_s'] = _qe_time(mm.group(2)) if mm else None
+    return r
+
+
+def classify_relax(p):
+    """→ conv (끝까지 수렴) · stopped (사용자 · 시간 — 이어 돈다) · exhaust · bfgs_failed · scf_noconv (failed) · oom · error · none (멈춤)."""
+    if p['conv'] and p['final_block'] and p['job_done']:
+        return 'conv'
+    for k in ('stopped', 'exhaust', 'bfgs_failed', 'scf_noconv', 'oom'):
+        if p[k]:
+            return k
+    return 'error' if p['error'] else 'none'
+
+
+def parse_neb_out(text):
+    """neb.x 출력 한 조각 (마지막 'Program NEB' 실행) → 읽은 값 (반복 · 마지막 표 · 수렴 · CI · 표지)."""
+    i = text.rfind('Program NEB')
+    seg = text[i:] if i >= 0 else text
+    r = {'job_done': 'JOB DONE' in seg}
+    mm = re.search(r'Program NEB v\.(\S+) starts', seg)
+    r['version'] = mm.group(1) if mm else None
+    mm = re.search(r'CI_scheme\s*=\s*(\S+)', seg)
+    r['ci_scheme'] = mm.group(1).strip("'") if mm else None
+    mm = re.search(r'restart_mode\s*=\s*(\S+)', seg)
+    r['restart_mode'] = mm.group(1).strip("'") if mm else None
+    mm = re.search(r'nstep_path\s*=\s*(\d+)', seg)
+    r['nstep_path'] = int(mm.group(1)) if mm else None
+    mm = re.search(r'num_of_images\s*=\s*(\d+)', seg)
+    r['num_of_images'] = int(mm.group(1)) if mm else None
+    its = [int(x) for x in re.findall(r'-{5,}\s*iteration\s+(\d+)\s*-{5,}', seg)]
+    r['iterations'] = its
+    r['last_iter'] = its[-1] if its else None
+    r['n_act'] = len(re.findall(r'activation energy \(->\)', seg))
+    tabs = []
+    for mm in NEB_HEAD_RE.finditer(seg):
+        rows = []
+        for ln in seg[mm.end():].splitlines()[1:]:
+            t = ln.split()
+            if len(t) == 4 and t[0].isdigit() and t[3] in ('T', 'F'):
+                try:
+                    rows.append((int(t[0]), float(t[1]), float(t[2])))
+                except ValueError:
+                    break
+            elif rows:
+                break
+        tabs.append(rows)
+    r['tables'] = tabs
+    last = tabs[-1] if tabs else []
+    r['energies_eV'] = [e for _, e, _ in last]
+    r['max_error'] = max((er for _, _, er in last), default=None)
+    ci = re.findall(r'climbing image\s*=\s*(\d+)', seg)
+    r['climbing_image'] = int(ci[-1]) if ci else None
+    mm = re.search(r'convergence achieved in\s+(\d+)\s+iterations', seg)
+    r['converged'] = bool(mm)
+    r['conv_iter'] = int(mm.group(1)) if mm else None
+    r['maxsteps'] = bool(re.search(r'maximum number of steps', seg, re.I))
+    r['stopped'] = bool(re.search(r'Program stopped by user request|Maximum CPU time exceeded', seg))
+    mm = re.search(r'Error in routine\s+(\S+)', seg)
+    r['error'] = mm.group(1) if mm else None
+    r['oom'] = bool(re.search(r'out of memory|cudaErrorMemoryAllocation|CUDA_ERROR_OUT_OF_MEMORY|cannot allocate', seg, re.I))
+    mm = re.search(r'NEB\s+:(.*?)CPU(.*?)WALL', seg)
+    r['wall_s'] = _qe_time(mm.group(2)) if mm else None
+    return r
+
+
+def classify_neb(p, nstep_path):
+    """→ conv · stopped (이어 돈다) · maxsteps (failed — nstep_path 소진) · oom · error · none (멈춤)."""
+    if p['converged']:
+        return 'conv'
+    if p['stopped']:
+        return 'stopped'
+    if p['maxsteps'] or (p['job_done'] and p['last_iter'] is not None and p['last_iter'] >= nstep_path):
+        return 'maxsteps'
+    if p['oom']:
+        return 'oom'
+    return 'error' if p['error'] else 'none'
+
+
+def parse_neb_path(text):
+    """<prefix>.path (QE NEB 재시작 파일) → 반복 번호 · 상 수 · 상마다 에너지 (Ha → eV) · 좌표 (bohr → Å)."""
+    L = text.splitlines()
+    try:
+        i = L.index('RESTART INFORMATION')
+        istep, nstep = int(L[i + 1].split()[0]), int(L[i + 2].split()[0])
+        j = L.index('NUMBER OF IMAGES')
+        nimg = int(L[j + 1].split()[0])
+        k = L.index('ENERGIES, POSITIONS AND GRADIENTS')
+    except (ValueError, IndexError) as e:
+        raise ValueError(f'.path 머리를 못 읽었다 ({e})')
+    E, P, cur = [], [], None
+    for ln in L[k + 1:]:
+        t = ln.split()
+        if not t:
+            continue
+        if t[0] == 'Image:':
+            cur = []
+            P.append(cur)
+            E.append(None)
+            continue
+        if cur is None:
+            raise ValueError('.path: Image: 앞에 줄이 있다')
+        if E[-1] is None and len(t) == 1:
+            E[-1] = float(t[0]) * HA_EV
+            continue
+        if len(t) not in (6, 9):
+            raise ValueError(f'.path 좌표 줄 꼴이 아니다 ({ln.strip()[:60]})')
+        cur.append([float(x) * S.BOHR_TO_A for x in t[:3]])
+    if len(P) != nimg or any(e is None for e in E):
+        raise ValueError(f'.path 상 {len(P)} ≠ {nimg} (또는 에너지 없음)')
+    return {'istep': istep, 'nstep': nstep, 'n_images': nimg, 'energies_eV': E, 'positions_A': P}
+
+
+def image_outputs(D):
+    """NEB 상마다의 pw 출력 (QE 7.4.1 neb.x — <outdir>/<prefix>_<상>/PW.out) → [(상대 경로, 글)]."""
+    out = []
+    for dp, _, fns in os.walk(os.path.join(D, 'tmp')):
+        for fn in fns:
+            if fn == 'PW.out':
+                p = os.path.join(dp, fn)
+                out.append((os.path.relpath(p, D), open(p, encoding='utf-8', errors='replace').read()))
+    return sorted(out)
+
+
+def neb_gpu_check(D, version):
+    """상 PW.out 마다: 판 = 봉인 · k 점 줄을 찍은 출력은 GPU 줄이 있어야. → (상 출력 수, 나쁜 것 목록, GPU 줄 없는 것 목록, 메모리 어림 첫 값)."""
+    bad, nogpu, ram = [], [], None
+    outs = image_outputs(D)
+    for rel, txt in outs:
+        mm = re.search(r'Program PWSCF v\.(\S+) starts', txt)
+        if mm and mm.group(1) != version:
+            bad.append(f'{rel}: QE {mm.group(1)} ≠ 봉인 {version}')
+        if 'number of k points=' in txt and 'GPU acceleration is ACTIVE' not in txt:
+            nogpu.append(rel)
+        mm = re.search(r'Estimated max dynamical RAM per process >\s*([\d.]+)\s*(\w+)', txt)
+        if mm and ram is None:
+            ram = f'{mm.group(1)} {mm.group(2)}'
+    return len(outs), bad, nogpu, ram
+
+
+def _segments(D, out):
+    """잡 출력 조각 — <out>.seg1 … (앞 조각 · 다시 붙기 전) + <out> (지금 · 있으면) → [(이름, 글)]."""
+    segs, n = [], 1
+    while os.path.exists(os.path.join(D, f'{out}.seg{n}')):
+        segs.append((f'{out}.seg{n}', open(os.path.join(D, f'{out}.seg{n}'), encoding='utf-8', errors='replace').read()))
+        n += 1
+    if os.path.exists(os.path.join(D, out)):
+        segs.append((out, open(os.path.join(D, out), encoding='utf-8', errors='replace').read()))
+    return segs
+
+
+# ---- 기록 (jobs.jsonl · 잡마다 끝난 상태 한 줄)
+def validate_dft_record(ctx, meta, plan, rec, where):
+    """잡 기록 한 줄 — 형식 · 봉인 · 계획 · 잡 이름 · 상태 ↔ 표지 · 이유 · (ok · flagged) 결과 좌표 · 해시 · 에너지 · 힘 · 곡선."""
+    if not isinstance(rec, dict) or rec.get('schema') != SCHEMA_DFT_REC:
+        raise Stop(f'{where}: 잡 기록 형식이 아니다')
+    if str(rec.get('manifest_sha256')) != ctx['seal']:
+        raise Stop(f"{where}: 다른 봉인의 잡 기록 ({str(rec.get('manifest_sha256'))[:12]}…) — 섞지 않는다 (사용자 결정)")
+    if rec.get('plan_sha256') != meta['plan_sha256'] or rec.get('stage') != meta['stage'] or rec.get('src_sums') != meta['src_sums']:
+        raise Stop(f'{where}: 다른 계획 · 단계 · 원자료의 잡 기록 — 섞지 않는다 (사용자 결정)')
+    j = next((x for x in plan['jobs'] if x['job'] == rec.get('job')), None)
+    if j is None or rec.get('kind') != j['kind']:
+        raise Stop(f"{where}: 계획에 없는 잡 · 종류 {rec.get('job')!r} · {rec.get('kind')!r}")
+    state, flags, why = rec.get('state'), rec.get('flags'), rec.get('reason')
+    if state not in DFT_STATES or not isinstance(flags, list) or any(x not in DFT_FLAGS for x in flags):
+        raise Stop(f'{where}: 상태 · 표지 {state!r} · {flags!r}')
+    if ((state == 'ok' and (flags or why)) or (state == 'flagged' and (not flags or not why))
+            or (state in ('failed', 'skipped') and (flags or not why))):
+        raise Stop(f'{where}: 상태 {state} 와 표지 {flags} · 이유가 맞지 않는다')
+    res = rec.get('result')
+    if state == 'skipped':
+        if res is not None or rec.get('segments'):
+            raise Stop(f'{where}: 안 돌린 잡 (skipped) 에 결과 · 출력이 있다')
+        return
+    segs = rec.get('segments')
+    if not isinstance(segs, list) or not segs or not all(isinstance(s, dict) and re.fullmatch(r'[0-9a-f]{64}', str(s.get('sha256')))
+                                                        for s in segs):
+        raise Stop(f'{where}: 출력 조각 지문이 없다')
+    if rec.get('out_sha256') != segs[-1]['sha256']:
+        raise Stop(f'{where}: out_sha256 ≠ 마지막 조각 지문')
+    if not isinstance(res, dict):
+        raise Stop(f'{where}: 결과가 없다')
+    if state == 'failed':
+        return
+    if j['kind'] == 'relax':
+        syms, P = j['symbols'], res.get('positions_A')
+        if not _pos_ok(P, len(syms)) or not _pos_ok(res.get('forces_eV_A'), len(syms)):
+            raise Stop(f'{where}: 이완 결과 좌표 · 힘이 (nat, 3) 유한 배열이 아니다')
+        if res.get('geometry_hash') != geometry_hash(plan['dft_cell_A'], syms, P):
+            raise Stop(f'{where}: 결과 geometry_hash 가 좌표 · 셀과 맞지 않는다')
+        try:
+            en = S.check(res.get('energy'))
+        except S.TypedError as e:
+            raise Stop(f'{where}: 에너지 형식 — {e}')
+        if en['status'] != state or en.get('unit') != 'eV/cell' or sorted(en.get('flags') or []) != sorted(flags):
+            raise Stop(f'{where}: 에너지 상태 · 단위 · 표지 ≠ 기록 상태')
+        if (state == 'flagged') != bool((res.get('site') or {}).get('reconstructed')):
+            raise Stop(f'{where}: 자리 검사 결과 ↔ site_reconstructed 표지가 맞지 않는다')
+        bs = res.get('bfgs_steps')
+        if isinstance(bs, bool) or not isinstance(bs, int) or not 0 <= bs <= QE_RELAX_NSTEP:
+            raise Stop(f'{where}: BFGS 걸음 {bs!r} (0…{QE_RELAX_NSTEP})')
+        return
+    E, P = res.get('energies_eV'), res.get('positions_A')
+    n_img = plan['settings']['images']
+    nat = len(_job(plan, plan['paths'][j['path_key']]['final_job'])['symbols'])
+    if (not isinstance(E, list) or len(E) != n_img or any(_fin(x) is None for x in E) or not isinstance(P, list) or len(P) != n_img
+            or not all(_pos_ok(q, nat) for q in P) or res.get('converged') is not True):
+        raise Stop(f'{where}: NEB 결과 — 상 {n_img} 개의 에너지 · 좌표 · 수렴이 아니다')
+    if j['kind'] == 'neb_ci':
+        pr = res.get('profile') if isinstance(res.get('profile'), dict) else {}
+        try:
+            st_e = S.check(pr.get('escape'))['status']
+            for kk in ('KRA', 'capture'):
+                S.check(pr.get(kk))
+        except S.TypedError as e:
+            raise Stop(f'{where}: 곡선 판독 값 형식 — {e}')
+        if st_e != state or sorted(pr.get('flags') or []) != sorted(flags) or res.get('ci_ran') is not True:
+            raise Stop(f'{where}: 곡선 판독 ({st_e} {pr.get("flags")}) · CI 가 기록 상태 ({state} {flags}) 와 맞지 않는다')
+    elif state != 'ok':
+        raise Stop(f'{where}: no-CI 단계는 ok · failed 뿐 (표지는 CI 곡선에서)')
+
+
+def dft_load(ctx, meta, plan, R):
+    """jobs.jsonl 의 잡 기록 전부 (검사 · 같은 잡 두 줄이면 Stop)."""
+    recs, seen = [], set()
+    for p in dft_rec_paths(R):
+        for r in read_jsonl(ctx, p, validate=lambda c, rec, w: validate_dft_record(c, meta, plan, rec, w)):
+            if r['job'] in seen:
+                raise Stop(f"잡 {r['job']} 기록이 두 줄 — 섞지 않는다")
+            seen.add(r['job'])
+            recs.append(r)
+    return recs
+
+
+def _dft_rec(ctx, meta, job, state, flags, reason, segs, result, input_sha):
+    return {'schema': SCHEMA_DFT_REC, 'stage': meta['stage'], 'job': job['job'], 'kind': job['kind'], 'state': state, 'flags': list(flags),
+            'reason': reason, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
+            'input_sha256': input_sha, 'segments': [{'name': n, 'sha256': _sha_txt(t)} for n, t in segs],
+            'out_sha256': _sha_txt(segs[-1][1]) if segs else None, 'result': result, 'tool': TOOL_SHA16,
+            'finished': datetime.now().isoformat(timespec='seconds')}
+
+
+def _append_rec(ctx, meta, plan, R, rec):
+    validate_dft_record(ctx, meta, plan, rec, 'new')
+    append_jsonl(os.path.join(R, 'jobs.jsonl'), rec)
+    return rec
+
+
+# ---- 잡 판정 (relax · neb) → 기록
+def _first_bang(segs):
+    for _, t in segs:
+        b = parse_qe_relax(t)['bang_Ry']
+        if b:
+            return b[0] * RY_EV
+    return None
+
+
+def _sp_check(job, segs):
+    """E4 첫 SCF ↔ S0-2 단일점 → (기록, 나쁨 글 · 없으면 None) · 계획에 S0-2 값이 없으면 (None, None)."""
+    if job.get('sp_dft_eV') is None:
+        return None, None
+    e = _first_bang(segs)
+    sp = {'s02_sp_eV': job['sp_dft_eV'], 'first_scf_eV': e, 'delta_eV': None if e is None else round(e - job['sp_dft_eV'], 6),
+          'tol_eV': SP_DFT_TOL_EV}
+    if e is not None and abs(e - job['sp_dft_eV']) > SP_DFT_TOL_EV:
+        return sp, f'첫 SCF ≠ S0-2 단일점 (|Δ| > {SP_DFT_TOL_EV} eV — 같은 구조 · 같은 설정이 아니다)'
+    return sp, None
+
+
+def relax_result(ctx, plan, job, segs, D):
+    """수렴한 relax → (상태, 표지, 이유, 결과). 판 · GPU 줄 (SCF 를 돈 조각마다) · pw.x 가 읽은 시작 좌표 · 셀 = 계획 · BFGS 걸음 ≤ 상한
+    (이어 돌기 합 — QE 가 bfgs 이력을 잇는다) · nstep 머리 · 마지막 좌표 (relaxed_rows) · '!' = Final energy · 힘 · 응력 · 자리 검사 ·
+    (E4) 첫 SCF = S0-2 단일점. 하나라도 틀리면 failed (이유)."""
+    ps = [parse_qe_relax(t) for _, t in segs]
+    last = ps[-1]
+    syms, nat = job['symbols'], len(job['symbols'])
+    cell = np.asarray(plan['dft_cell_A'], float)
+    bad = []
+    for (n, _), p in zip(segs, ps):
+        if p['version'] not in (None, ctx['sw']['qe']):
+            bad.append(f"{n}: QE {p['version']} ≠ 봉인 {ctx['sw']['qe']}")
+        if p['n_iter'] and not p['gpu']:
+            bad.append(f'{n}: SCF 를 돌았는데 GPU 줄 없음 (CPU 로 돈 조각)')
+        if p['header_done'] and p['nstep'] != QE_RELAX_NSTEP:
+            bad.append(f"{n}: nstep {p['nstep']} ≠ {QE_RELAX_NSTEP} (QE 기본 — 입력 생성기가 nstep 을 안 쓴다)")
+        if p['header_done'] and (p['axes_A'] is None or float(np.abs(np.asarray(p['axes_A']) - cell).max()) > QE_POS_TOL_A):
+            bad.append(f'{n}: pw.x 가 읽은 셀이 host.dft 3×3×3 과 다르다')
+    p0 = next((p for p in ps if p['header_done']), None)
+    if p0 is None or p0['symbols'] != syms or len(p0['positions_A']) != nat:
+        bad.append('pw.x 가 읽은 원자 목록이 입력과 다르다')
+    elif float(np.abs(np.asarray(p0['positions_A']) - np.asarray(job['start_positions_A'])).max()) > QE_POS_TOL_A:
+        bad.append('pw.x 가 읽은 시작 좌표가 입력과 다르다')
+    nb = last['conv'][1]
+    if nb > QE_RELAX_NSTEP:
+        bad.append(f'BFGS {nb} 걸음 > {QE_RELAX_NSTEP} (이어 돌기 합)')
+    try:
+        P = _round_pos(BN.relaxed_rows(os.path.join(D, segs[-1][0]), syms))
+    except ValueError as e:
+        P = None
+        bad.append(f'마지막 좌표를 못 읽었다 ({str(e)[:120]})')
+    if not last['bang_Ry'] or last['final_energy_Ry'] is None or abs(last['bang_Ry'][-1] - last['final_energy_Ry']) > 1e-6:
+        bad.append("마지막 '!' 총에너지 ≠ Final energy (또는 없음)")
+    if last['force_idx'] != list(range(1, nat + 1)):
+        bad.append(f"마지막 힘 줄 {len(last['force_idx'])} 개 (atom 1…{nat} 이어야)")
+    if last['stress_kbar'] is None:
+        bad.append('마지막 응력 줄 없음 (tstress)')
+    sp, sp_bad = _sp_check(job, segs)
+    if sp is not None and sp['first_scf_eV'] is None:
+        sp_bad = "첫 SCF '!' 가 없다 (S0-2 단일점과 못 견준다)"
+    if sp_bad:
+        bad.append(sp_bad)
+    base = {'bfgs_steps': nb, 'scf_cycles': last['conv'][0], 'n_segments': len(segs), 'n_k': p0['n_k'] if p0 else None,
+            'ram': p0['ram'] if p0 else None, 'wall_s': round(sum(p['wall_s'] or 0.0 for p in ps), 2),
+            'total_force_Ry_bohr': last['total_force_Ry_bohr'], 'sp_check': sp}
+    if bad:
+        return 'failed', [], ' · '.join(bad)[:600], dict(base, energy=S.failed('판정 실패', 'eV/cell'))
+    F = np.asarray(last['forces_Ry_bohr'], float) * RYB_EVA
+    sig = np.asarray(last['stress_kbar'], float) / 10.0
+    sc = site_check_dft(ctx, P, job['smap'], syms)
+    E = S.ok(last['bang_Ry'][-1] * RY_EV, 'eV/cell', source="QE relax (마지막 '!') × 13.605693122994")
+    flags = ['site_reconstructed'] if sc['reconstructed'] else []
+    if flags:
+        E = S.with_flags(E, 'site_reconstructed')
+    res = dict(base, energy=E, positions_A=P, geometry_hash=geometry_hash(cell, syms, P), forces_eV_A=np.round(F, 8).tolist(),
+               max_force_eV_A=round(float(np.linalg.norm(F, axis=1).max()), 6), stress_GPa=np.round(sig, 6).tolist(),
+               P_GPa=round(last['P_kbar'] / 10.0, 6),
+               site={'reconstructed': bool(sc['reconstructed']), 'reasons': [str(x)[:300] for x in sc['reasons']][:10],
+                     'max_disp_A': _fin(sc.get('max_disp_A')), 'dopant_disp_A': {str(k): _fin(v) for k, v in (sc.get('dopant_disp_A') or {}).items()}})
+    if flags:
+        return 'flagged', flags, 'site_reconstructed — DFT 이완 뒤 결함 자리가 바뀜 (카드 §2 E2 · E3 · 판독기 gate_g0 가 거부)', res
+    return 'ok', [], None, res
+
+
+def _neb_endpoints(ctx, meta, plan, R, key):
+    """NEB 끝점 둘 (DFT 이완 좌표) — 시작 = 공유 S0-4 E4 이완 (shared/ 사본의 마지막 좌표 · 해시 = init 때 묶은 것) · 끝 = EP_<열쇠>_final 기록 (ok)."""
+    pth = plan['paths'][key]
+    jf = _job(plan, pth['final_job'])
+    syms = jf['symbols']
+    try:
+        pi = _round_pos(BN.relaxed_rows(os.path.join(R, 'shared', pth['initial_job'], 'relax.out'), syms))
+    except (OSError, ValueError) as e:
+        raise Stop(f"{key}: 공유 시작 끝점 shared/{pth['initial_job']} 의 마지막 좌표를 못 읽었다 — {str(e)[:120]}")
+    b = (meta.get('shared') or {}).get(key) or {}
+    if geometry_hash(plan['dft_cell_A'], syms, pi) != b.get('geometry_hash'):
+        raise Stop(f"{key}: 공유 시작 끝점 (shared/{pth['initial_job']}) 의 geometry_hash ≠ init 때 묶은 값")
+    rf = next((r for r in dft_load(ctx, meta, plan, R) if r['job'] == pth['final_job']), None)
+    if rf is None or rf['state'] != 'ok':
+        raise Stop(f"{key}: 끝 끝점 {pth['final_job']} 이 ok 가 아니다")
+    return syms, pi, rf['result']['positions_A'], b['geometry_hash'], rf['result']['geometry_hash']
+
+
+def neb_result(ctx, meta, plan, job, segs, D, R):
+    """끝난 NEB 단계 → (상태, 표지, 이유, 결과). 판 · CI 차례 (no-CI · auto) · 상 PW.out 마다 GPU 줄 · .path 의 반복 번호 = 출력 ·
+    .path 에너지 = 마지막 표 · (CI) 기어오른 상 줄 · 곡선 판독 (li2s_screen.neb_profile — 봉우리 수 · 구경꾼 0.8 Å · 끝점 = 입력 끝점)."""
+    key = job['path_key']
+    pth = plan['paths'][key]
+    p = parse_neb_out(segs[-1][1])
+    bad = []
+    if p['version'] != ctx['sw']['qe']:
+        bad.append(f"NEB 판 {p['version']} ≠ 봉인 {ctx['sw']['qe']}")
+    want_ci = 'auto' if job['kind'] == 'neb_ci' else 'no-CI'
+    if p['ci_scheme'] != want_ci:
+        bad.append(f"CI_scheme {p['ci_scheme']!r} ≠ {want_ci}")
+    if job['kind'] == 'neb_ci' and p['climbing_image'] is None:
+        bad.append('CI 단계인데 climbing image 줄이 없다')
+    n_img_out, gbad, nogpu, ram = neb_gpu_check(D, ctx['sw']['qe'])
+    if n_img_out == 0:
+        bad.append('상 PW.out 이 없다 (GPU 줄을 못 봤다)')
+    bad += gbad + [f'{x}: GPU 줄 없음' for x in nogpu]
+    try:
+        pf = parse_neb_path(open(os.path.join(D, job['prefix'] + '.path'), encoding='utf-8').read())
+    except (OSError, ValueError) as e:
+        pf = None
+        bad.append(f'.path 를 못 읽었다 ({str(e)[:120]})')
+    syms, pi, pfin, _, _ = _neb_endpoints(ctx, meta, plan, R, key)
+    nat = len(syms)
+    if pf is not None:
+        if pf['n_images'] != plan['settings']['images'] or pf['istep'] != p['last_iter']:
+            bad.append(f".path 상 {pf['n_images']} · 반복 {pf['istep']} ≠ 출력 ({plan['settings']['images']} · {p['last_iter']})")
+        elif len(p['energies_eV']) != pf['n_images'] or max(abs(a - b) for a, b in zip(pf['energies_eV'], p['energies_eV'])) > NEB_E_TOL_EV:
+            bad.append('.path 에너지 ≠ 출력 마지막 표')
+        if any(np.asarray(q).shape != (nat, 3) for q in pf['positions_A']):
+            bad.append('.path 좌표가 (nat, 3) 이 아니다')
+    res = {'iterations': p['last_iter'], 'conv_iter': p['conv_iter'], 'ci_scheme': p['ci_scheme'], 'climbing_image': p['climbing_image'],
+           'max_error_eV_A': p['max_error'], 'path_thr': plan['settings']['path_thr'], 'n_image_outputs': n_img_out, 'ram': ram,
+           'wall_s': round(sum(parse_neb_out(t)['wall_s'] or 0.0 for _, t in segs), 2), 'n_segments': len(segs), 'converged': True,
+           'ci_ran': job['kind'] == 'neb_ci'}
+    if bad:
+        return 'failed', [], ' · '.join(bad)[:600], dict(res, converged=None)
+    E, P = [round(e, 8) for e in pf['energies_eV']], [_round_pos(q) for q in pf['positions_A']]
+    res.update(energies_eV=E, positions_A=P)
+    if job['kind'] == 'neb_noci':
+        return 'ok', [], None, res
+    cell = np.asarray(plan['dft_cell_A'], float)
+    pr = _clean_profile(S.neb_profile(E, True, P, moving=pth['moving_atom'], cellA=cell, near='initial', symbols=syms,
+                                      moving_symbol='Li', expected_endpoints=(pi, pfin)))
+    res['profile'] = pr
+    res['hop_check_line'] = S.hop_line(pr['escape']['value'], HOP_T_K) if pr['escape'].get('value') is not None else None
+    st_e = pr['escape']['status']
+    if st_e == 'ok':
+        return 'ok', [], None, res
+    if st_e == 'flagged':
+        return 'flagged', list(pr['flags']), '; '.join(pr['reasons'])[:600] or '안장점 하나 아님', res
+    return 'failed', [], 'NEB 곡선 판독 실패 — ' + '; '.join(pr['reasons'])[:500], dict(res, converged=None)
+
+
+def _input_sha(R, job):
+    if job['kind'] == 'relax':
+        return job['input_sha256']
+    pp = os.path.join(_jdir(R, job), f"prep_{job['kind']}.json")
+    return _read_json(pp)['input_sha256'] if os.path.exists(pp) else None
+
+
+def finalize_job(ctx, meta, plan, R, job, log=print):
+    """잡의 지금 출력 → (코드, 글). 0 = 끝난 상태를 기록함 (ok · flagged · failed) · 4 = 깨끗이 멈춤 (이어 돈다 · 기록 없음) ·
+    3 = 덜 끝남 · 크래시 · QE 오류 · 메모리 (기록 없음 · 멈춤 — 사용자 결정).
+    GPU 줄 없는 조각 · (E4) 첫 SCF ≠ S0-2 단일점은 출력이 끝났든 끊겼든 failed 로 적는다 (러너가 보자마자 끊는다 · 결과 전 기준)."""
+    D = _jdir(R, job)
+    segs = _segments(D, job['out'])
+    if not segs:
+        return 3, '출력 없음'
+    res = None
+    if job['kind'] == 'relax':
+        ps = [parse_qe_relax(t) for _, t in segs]
+        p = ps[-1]
+        nogpu = [n for (n, _), q in zip(segs, ps) if q['header_done'] and not q['gpu']]
+        sp, sp_bad = _sp_check(job, segs)
+        c = classify_relax(p)
+        if nogpu or sp_bad:
+            st, fl = 'failed', []
+            why = ' · '.join(([f"GPU 줄 없음 ({', '.join(nogpu)} — CPU 로 돈 조각 · 끊음)"] if nogpu else []) + ([sp_bad] if sp_bad else []))
+            res = {'bfgs_steps': p['bfgs_steps'], 'n_segments': len(segs), 'sp_check': sp, 'energy': S.failed(why[:200], 'eV/cell')}
+        elif c == 'conv':
+            st, fl, why, res = relax_result(ctx, plan, job, segs, D)
+        elif c in RELAX_FAIL:
+            tf = p['total_force_Ry_bohr']
+            st, fl, why = 'failed', [], RELAX_FAIL[c] + (f" · 걸음 {p['bfgs_steps']} · 마지막 Total force {tf}" if tf is not None else '')
+            res = {'bfgs_steps': p['bfgs_steps'], 'scf_cycles': p['scf_cycles'], 'n_segments': len(segs), 'total_force_Ry_bohr': tf,
+                   'sp_check': sp, 'energy': S.failed(RELAX_FAIL[c], 'eV/cell'),
+                   'wall_s': round(sum(q['wall_s'] or 0.0 for q in ps), 2)}
+        elif c == 'stopped':
+            return 4, '깨끗이 멈춤 (사용자 · 시간) — 다시 붙이면 outdir 에서 이어 돈다'
+        else:
+            return 3, {'oom': 'GPU 메모리 오류', 'error': f"QE 오류 ({p['error']})", 'none': QE_CRASH}[c]
+    else:
+        p = parse_neb_out(segs[-1][1])
+        n_img, _, nogpu, _ = neb_gpu_check(D, ctx['sw']['qe'])
+        c = classify_neb(p, plan['settings']['nstep_path'])
+        if nogpu:
+            st, fl, why = 'failed', [], f"GPU 줄 없음 ({', '.join(nogpu[:3])} — CPU 로 돈 상 · 끊음)"
+            res = {'iterations': p['last_iter'], 'converged': False, 'n_segments': len(segs), 'n_image_outputs': n_img}
+        elif c == 'conv':
+            st, fl, why, res = neb_result(ctx, meta, plan, job, segs, D, R)
+        elif c == 'maxsteps':
+            st, fl, why = 'failed', [], (f"NEB 미수렴 (nstep_path {plan['settings']['nstep_path']} 소진 · 마지막 반복 {p['last_iter']} · "
+                                         f"경로 최대 힘 {p['max_error']} eV/Å > {plan['settings']['path_thr']})")
+            res = {'iterations': p['last_iter'], 'max_error_eV_A': p['max_error'], 'converged': False, 'n_segments': len(segs)}
+        elif c == 'stopped':
+            return 4, '깨끗이 멈춤 (사용자 · 시간) — 다시 붙이면 .path 에서 이어 돈다'
+        else:
+            return 3, {'oom': 'GPU 메모리 오류', 'error': f"QE 오류 ({p['error']})", 'none': QE_CRASH}[c]
+    rec = _append_rec(ctx, meta, plan, R, _dft_rec(ctx, meta, job, st, fl, why, segs, res, _input_sha(R, job)))
+    log(f"  {job['job']}: {rec['state']}{(' ' + ','.join(fl)) if fl else ''}{(' — ' + why[:160]) if why else ''}")
+    return 0, rec['state']
+
+
+def early_sp(job, R):
+    """E4 잡의 첫 '!' (첫 SCF) ↔ S0-2 단일점 — 0 = 같음 · 5 = 다름 (|Δ| > SP_DFT_TOL_EV) · 7 = 아직 '!' 없음 · 계획에 S0-2 값이 없으면 0."""
+    if job.get('sp_dft_eV') is None:
+        return 0, '대조할 S0-2 단일점 없음'
+    sp, bad = _sp_check(job, _segments(_jdir(R, job), job['out']))
+    if sp['first_scf_eV'] is None:
+        return 7, "아직 '!' 줄 없음"
+    if bad:
+        return 5, bad
+    return 0, f'첫 SCF = S0-2 단일점 (|Δ| ≤ {SP_DFT_TOL_EV} eV)'
+
+
+# ---- 다음 잡 (끝난 출력 기록 · 막힌 잡 안 돌림 · 이어 돌기 입력 · NEB 입력 만들기)
+RESTART_LINE = "    restart_mode    = 'restart'"
+NEB_PREFIX_FILES = ('.path', '.dat', '.int', '.xyz', '.crd', '.axsf')
+
+
+def restart_variant(text, kind):
+    """이어 돌기 입력 — 계획 입력과 restart_mode 한 줄만 다르다 (relax: &CONTROL 밑에 'restart' 를 넣음 · NEB no-CI: from_scratch → restart).
+    다른 데가 다르면 ValueError (조용히 다른 입력을 쓰지 않는다)."""
+    L = text.splitlines()
+    if kind == 'relax':
+        if any('restart_mode' in ln for ln in L) or L.count('&CONTROL') != 1:
+            raise ValueError('relax 입력에 restart_mode 가 이미 있거나 &CONTROL 이 하나가 아니다')
+        i = L.index('&CONTROL')
+        new = L[:i + 1] + [RESTART_LINE] + L[i + 1:]
+    elif kind == 'neb_noci':
+        hits = [i for i, ln in enumerate(L) if ln.strip() == "restart_mode    = 'from_scratch'"]
+        if len(hits) != 1:
+            raise ValueError("NEB 입력에 restart_mode = 'from_scratch' 줄이 하나가 아니다")
+        new = list(L)
+        new[hits[0]] = "  restart_mode    = 'restart'"
+        if sum(a != b for a, b in zip(L, new)) != 1:
+            raise ValueError('NEB 이어 돌기 입력이 한 줄 바꾸기와 다르다')
+    else:
+        raise ValueError(f'이어 돌기 입력이 없는 종류 {kind!r}')
+    return '\n'.join(new) + ('\n' if text.endswith('\n') else '')
+
+
+def prepare_neb(ctx, meta, plan, R, job):
+    """NEB 입력 — no-CI: 끝점 둘 (DFT 이완) 로 neb.in (neutral_cell_inputs 'neb_noci' · 상 7 · path_thr · nstep_path 100) ·
+    CI: no-CI 가 남긴 <prefix>.path 위에서 neb_ci.in ('neb_ci' · CI auto · restart). 한 번 쓰면 prep_<종류>.json 에 지문 · 끝점 해시를 남기고
+    다시 붙을 때는 그 지문과 같아야 한다. 끝점 연속성 (뛰는 Li 밖 원자가 1.0 Å 안 · 뛰는 Li 가 a/2 의 0.5–1.5 배) 을 본다 (감긴 끝점 막기)."""
+    D = _jdir(R, job)
+    key = job['path_key']
+    pth = plan['paths'][key]
+    pp = os.path.join(D, f"prep_{job['kind']}.json")
+    syms, pi, pf, ghi, ghf = _neb_endpoints(ctx, meta, plan, R, key)
+    k = pth['moving_atom']
+    disp = np.linalg.norm(np.asarray(pf, float) - np.asarray(pi, float), axis=1)
+    other = float(np.delete(disp, k).max())
+    hop = float(plan['a_conv_A']) / 2.0
+    if other > NEB_CONT_TOL_A or not 0.5 * hop < float(disp[k]) < 1.5 * hop:
+        raise Stop(f'{key}: NEB 끝점이 이어지지 않는다 (뛰는 Li {float(disp[k]):.3f} Å · 그 밖 최대 {other:.3f} Å) — 감긴 좌표 · 자리 바뀜?')
+    h = np.asarray(plan['dft_cell_A'], float)
+    stage = job['kind']
+    inp = os.path.join(D, job['input'])
+    if os.path.exists(pp):
+        pr = _read_json(pp)
+        if not os.path.isfile(inp) or S._sha256_file(inp) != pr.get('input_sha256') or (pr.get('initial_geometry_hash'), pr.get('final_geometry_hash')) != (ghi, ghf):
+            raise Stop(f"{job['job']}: {job['input']} · 끝점이 처음 만든 때 (prep) 와 다르다 — 섞지 않는다")
+        return pr
+    if stage == 'neb_ci' and not os.path.isfile(os.path.join(D, job['prefix'] + '.path')):
+        raise Stop(f"{job['job']}: no-CI 가 남긴 {job['prefix']}.path 가 없다 — CI 를 시작하지 않는다")
+    verify_pp(ctx, os.path.join(R, 'jobs', 'pseudo'))
+    try:
+        mt = BN.neutral_cell_inputs(D, job['prefix'], _atoms(syms, pi, h), dict(ctx['pool']), os.path.join(R, 'jobs', 'pseudo'), stage,
+                                    final_atoms=_atoms(syms, pf, h), nstep=plan['settings']['nstep_path'], images=plan['settings']['images'],
+                                    path_thr=plan['settings']['path_thr'], target_formula=dict(S.G0_ROLE_COMPOSITION[pth['initial_role']]),
+                                    orbit_id=pth['cstar_orbit'], manifest_sha256=ctx['seal'], pseudo_dir_run='../pseudo')
+    except ValueError as e:
+        raise Stop(f"{job['job']}: NEB 입력을 못 만들었다 — {e}")
+    if os.path.basename(mt['path']) != job['input']:
+        raise Stop(f"{job['job']}: 생성기가 쓴 입력 이름 {os.path.basename(mt['path'])} ≠ 계획 {job['input']}")
+    txt = open(inp, encoding='utf-8').read()
+    if stage == 'neb_ci':
+        base = open(os.path.join(D, 'neb.in'), encoding='utf-8').read().splitlines()
+        cur = txt.splitlines()
+        dif = [(a.strip(), b.strip()) for a, b in zip(base, cur) if a != b]
+        if len(base) != len(cur) or sorted(dif) != sorted([("CI_scheme       = 'no-CI'", "CI_scheme       = 'auto'"),
+                                                           ("restart_mode    = 'from_scratch'", "restart_mode    = 'restart'")]):
+            raise Stop(f"{job['job']}: neb_ci.in 이 neb.in 과 CI_scheme · restart_mode 두 줄 밖에서도 다르다")
+    pr = {'job': job['job'], 'input': job['input'], 'input_sha256': _sha_txt(txt), 'initial_geometry_hash': ghi, 'final_geometry_hash': ghf,
+          'initial_source': f"S0-4 {pth['initial_job']} (shared/)", 'final_source': pth['final_job'], 'moving_atom': k,
+          'moving_disp_A': round(float(disp[k]), 6), 'other_max_disp_A': round(other, 6)}
+    _write_json(pp, pr)
+    return pr
+
+
+def _rotate(D, out):
+    """지금 출력 → <out>.seg<n> (다음 빈 번호) · 그 stderr 도 같이."""
+    n = 1
+    while os.path.exists(os.path.join(D, f'{out}.seg{n}')):
+        n += 1
+    os.rename(os.path.join(D, out), os.path.join(D, f'{out}.seg{n}'))
+    err = os.path.join(D, out[:-4] + '.err') if out.endswith('.out') else None
+    if err and os.path.exists(err):
+        os.rename(err, f'{err}.seg{n}')
+    return n
+
+
+def _clear_exit(D, prefix):
+    for p in (os.path.join(D, prefix + '.EXIT'), os.path.join(D, 'tmp', prefix + '.EXIT')):
+        if os.path.exists(p):
+            os.unlink(p)
+
+
+def _drop_scratch(D):
+    """잡 폴더의 QE 스크래치 (tmp/ — 파동함수 · 상마다 폴더) 를 지운다 — 처음부터 다시 돌 때 · 크래시 뒤 (출력 · .path · 입력은 둔다)."""
+    t = os.path.join(D, 'tmp')
+    if os.path.isdir(t):
+        shutil.rmtree(t)
+
+
+def dft_next(ctx, meta, plan, R, log=print):
+    """다음에 돌 잡 → dict (러너가 읽는 KEY=VALUE) · 다 끝났으면 {'JOB': ''} · 사용자 결정 자리면 {'STOP_WHY': …}.
+    · 기록이 있는 잡은 건너뛴다 (failed · skipped 도 기록 — 다시 안 돈다 · 조용히 다시 돌리지 않는다).
+    · 앞 잡 (deps) 이 ok 가 아니면 skipped 를 적는다.
+    · PP 사본 sha256 = 봉인 · relax.in = 계획 지문 — 다르면 Stop (바로 멈춤).
+    · 출력이 이미 있으면: 끝난 출력이면 판정해 적고 다음 잡으로 (러너가 판정 전에 끊겼다) · QE 오류 · 메모리로 끝났으면 STOP_WHY
+      (같은 오류를 되풀이하지 않는다) · 그 밖 (깨끗한 멈춤 · 끊김) 은 출력을 조각 <out>.seg<n> 로 옮기고 다시 돈다:
+        relax — 깨끗이 멈춤 (EXIT · 'Program stopped by user request') 이고 outdir 의 <prefix>.save/data-file-schema.xml 이 있으면 restart
+                (이어 돌기 합 BFGS 가 이미 50 이면 failed 로 적는다) · 끊김 (끝 표시 없음) 은 tmp/ 를 지우고 처음부터 (SEI 선례
+                restart_qe_relax.sh — 마커 없이 죽은 잡의 save 는 못 믿는다).
+        NEB no-CI — .path 가 읽히고 앞 조각에 끝난 반복이 있으면 restart (끊김이면 상 스크래치 tmp/ 만 지운다 · .path 는 반복마다 쓰인 재시작 파일) ·
+                아니면 tmp/ · <prefix>.path 등을 지우고 처음부터.
+        NEB CI — 입력이 늘 restart (.path 에서) · 끊김이면 상 스크래치 tmp/ 를 지운다."""
+    done = {r['job']: r for r in dft_load(ctx, meta, plan, R)}
+    verify_pp(ctx, os.path.join(R, 'jobs', 'pseudo'))
+    for job in plan['jobs']:
+        if job['job'] in done:
+            continue
+        bad = [d for d in job['deps'] if (done.get(d) or {}).get('state') != 'ok']
+        if bad:
+            why = ' · '.join(f"앞 잡 {d} 이 {(done.get(d) or {}).get('state', '기록 없음')}" for d in bad) + ' — 안 돌림'
+            done[job['job']] = _append_rec(ctx, meta, plan, R, _dft_rec(ctx, meta, job, 'skipped', [], why, [], None, None))
+            log(f"  {job['job']}: skipped — {why}")
+            continue
+        D = _jdir(R, job)
+        os.makedirs(D, exist_ok=True)
+        if job['kind'] != 'relax':
+            prepare_neb(ctx, meta, plan, R, job)
+        inp = os.path.join(D, job['input'])
+        if job['kind'] == 'relax' and (not os.path.isfile(inp) or S._sha256_file(inp) != job['input_sha256']):
+            raise Stop(f"{job['job']}: relax.in 이 계획 (input_sha256) 과 다르다 — 입력이 달라 돌리지 않는다")
+        out = os.path.join(D, job['out'])
+        mode, use = 'fresh', job['input']
+        if os.path.exists(out) and os.path.getsize(out) == 0:
+            os.unlink(out)
+            if job['kind'] != 'neb_ci':
+                _drop_scratch(D)
+        if os.path.exists(out):
+            code, msg = finalize_job(ctx, meta, plan, R, job, log)
+            if code == 0:
+                done = {r['job']: r for r in dft_load(ctx, meta, plan, R)}
+                continue
+            if code == 3 and msg != QE_CRASH:
+                return {'STOP_WHY': f"{job['job']}: 앞 조각이 {msg} 로 끝났다 — 사용자 결정 (노트 '다시 붙는 법' · 같은 오류를 되풀이하지 않는다)"}
+            stopped = code == 4
+            nseg = _rotate(D, job['out'])
+            segs = _segments(D, job['out'])
+            if job['kind'] == 'relax':
+                if stopped and os.path.isfile(os.path.join(D, 'tmp', job['prefix'] + '.save', 'data-file-schema.xml')):
+                    nb = max((parse_qe_relax(t)['bfgs_steps'] or 0 for _, t in segs), default=0)
+                    if nb >= QE_RELAX_NSTEP:
+                        why = f'BFGS {nb} 걸음을 이어 돌기 합으로 다 썼다 (상한 {QE_RELAX_NSTEP}) — 미수렴'
+                        res = {'bfgs_steps': nb, 'n_segments': len(segs), 'energy': S.failed(why, 'eV/cell')}
+                        _append_rec(ctx, meta, plan, R, _dft_rec(ctx, meta, job, 'failed', [], why, segs, res, _input_sha(R, job)))
+                        log(f"  {job['job']}: failed — {why}")
+                        done = {r['job']: r for r in dft_load(ctx, meta, plan, R)}
+                        continue
+                    mode = 'restart'
+                else:
+                    _drop_scratch(D)
+            elif job['kind'] == 'neb_noci':
+                try:
+                    okp = parse_neb_path(open(os.path.join(D, job['prefix'] + '.path'), encoding='utf-8').read())['istep'] >= 1
+                except (OSError, ValueError):
+                    okp = False
+                if okp and any(parse_neb_out(t)['n_act'] for _, t in segs):
+                    mode = 'restart'
+                    if not stopped:
+                        _drop_scratch(D)
+                else:
+                    _drop_scratch(D)
+                    for ext in NEB_PREFIX_FILES:
+                        if os.path.exists(os.path.join(D, job['prefix'] + ext)):
+                            os.unlink(os.path.join(D, job['prefix'] + ext))
+            elif not stopped:
+                _drop_scratch(D)
+            log(f"  {job['job']}: 앞 조각 ({'깨끗이 멈춤 · EXIT' if stopped else msg}) → {job['out']}.seg{nseg} · "
+                + ('이어서 (restart)' if (mode == 'restart' or job['kind'] == 'neb_ci') else
+                   '처음부터 (tmp/ 지움' + (' · .path 지움' if job['kind'] == 'neb_noci' else '') + ' — 마커 없이 끊긴 save 는 안 믿는다)'))
+        if job['kind'] == 'neb_ci':
+            mode = 'restart'
+        elif mode == 'restart':
+            base = open(inp, encoding='utf-8').read()
+            use = 'relax_restart.in' if job['kind'] == 'relax' else 'neb_resume.in'
+            try:
+                rtxt = restart_variant(base, job['kind'])
+            except ValueError as e:
+                raise Stop(f"{job['job']}: 이어 돌기 입력을 못 만들었다 — {e}")
+            rp = os.path.join(D, use)
+            if os.path.exists(rp) and open(rp, encoding='utf-8').read() != rtxt:
+                raise Stop(f"{job['job']}: {use} 이 이어 돌기 꼴과 다르다 — 섞지 않는다")
+            open(rp, 'w', encoding='utf-8').write(rtxt)
+        _clear_exit(D, job['prefix'])
+        segs = _segments(D, job['out'])
+        sp = 1 if (job.get('sp_dft_eV') is not None and _first_bang(segs) is None) else 0
+        return {'JOB': job['job'], 'KIND': job['kind'], 'BIN': job['bin'], 'DIR': D, 'INPUT': use, 'OUT': job['out'], 'PREFIX': job['prefix'],
+                'SEG': str(len(segs) + 1), 'MODE': mode, 'SPCHECK': str(sp)}
+    return {'JOB': ''}
+
+
+# ---- 비용 (GPU-h — 이 실행 폴더의 QE 조각 벽시계 합 · 카드 §4 비용_상한)
+def dft_cost(R):
+    """segments.tsv (러너가 조각마다 시작 줄 · 끝 줄 — 잡 · 폴더 · 조각 · 시작 · 끝 · 어떻게) → 쓴 초. 끝 줄이 없는 조각 (크래시 · 재부팅 ·
+    지금 도는 것) 은 그 조각의 마지막 심장 박동 (jobs/<잡 폴더>/hb_<잡>.seg<n> — 러너가 QE_POLL 마다) 까지만 센다. GPU 한 장 = 벽시계 = GPU-h."""
+    p = os.path.join(R, 'segments.tsv')
+    starts, ends = set(), {}
+    if os.path.exists(p):
+        for ln in open(p, encoding='utf-8').read().splitlines():
+            t = ln.split('\t')
+            if len(t) != 6:
+                continue
+            job, d, seg, t0, t1, how = t
+            try:
+                key = (job, d, int(seg), int(t0))
+            except ValueError:
+                continue
+            if t1 == '':
+                starts.add(key)
+            else:
+                try:
+                    ends[key] = int(t1)
+                except ValueError:
+                    continue
+    used = 0
+    for key in starts | set(ends):
+        job, d, seg, t0 = key
+        if key in ends:
+            used += max(0, ends[key] - t0)
+            continue
+        try:
+            hb = int(open(os.path.join(R, 'jobs', d, f'hb_{job}.seg{seg}'), encoding='utf-8').read().split()[0])
+        except (OSError, ValueError, IndexError):
+            hb = t0
+        used += max(0, hb - t0)
+    return used
+
+
+# ---- 회수 (S0-4 → e4.json · S0-5 → e3_dft.json)
+def dft_collect(ctx, meta, plan, R, log=print):
+    """기록 → 회수 묶음 dft_collect/. 기록 없는 잡이 있으면 쓰지 않고 Stop · 잡이 하나라도 ok 가 아니면 쓴 뒤 Stop (멈춤 자리 C — 사용자 결정)."""
+    recs = dft_load(ctx, meta, plan, R)
+    by = {r['job']: r for r in recs}
+    miss = [j['job'] for j in plan['jobs'] if j['job'] not in by]
+    if miss:
+        raise Stop(f"기록 없는 잡 {len(miss)}/{plan['n_jobs']} ({' · '.join(miss[:3])}) — 블록을 다시 붙이면 남은 잡만 돈다")
+    dig = _records_digest_dft(recs)
+    cell = plan['dft_cell_A']
+    if plan['stage'] == 'S04':
+        rows = {}
+        for j in plan['jobs']:
+            r = by[j['job']]
+            res = r['result'] or {}
+            rows[j['job']] = {'role': j['role'], 'set': 'reverse', 'state': r['state'], 'flags': r['flags'], 'reason': r['reason'],
+                              'family': j['family'], 'orbit_id': j['orbit_id'], 'source_role': j['source_role'],
+                              'source_geometry_hash': j['source_geometry_hash'], 'geometry_hash': res.get('geometry_hash'),
+                              'cell_A': cell, 'a_conv_A': plan['a_conv_A'], 'symbols': j['symbols'], 'positions_A': res.get('positions_A'),
+                              'smap': j['smap'], 'dopant_sites': j['dopant_sites'], 'vacancy_sites': j['vacancy_sites'], 'local_idx': j['local_idx'],
+                              'local_mode': ctx['local_mode'], 'energy': res.get('energy'), 'unit_forces': 'eV/Å', 'F_dft': res.get('forces_eV_A'),
+                              'stress_GPa': res.get('stress_GPa'), 'P_GPa': res.get('P_GPa'), 'bfgs_steps': res.get('bfgs_steps'),
+                              'site': res.get('site'), 'sp_check': res.get('sp_check')}
+        body = {'schema': SCHEMA_DFT_E4, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
+                'records_sha256': dig, 'tool': TOOL_SHA16, 'rows': rows,
+                'note': '역방향 행 (E4 이온 이완 4 · DFT 셀 host.dft) — F_uma 는 S0-6 (UMA 단일점) 이 더한다 · G0 판정은 S0-5 · S0-6 · S0-7 뒤 · '
+                        'E4 고정 점유 nscf 는 G0 판정 뒤 (카드 §2 E4) · 값은 절대값으로 인용하지 않는다'}
+        fname = 'e4.json'
+    else:
+        paths = {}
+        for key, pth in plan['paths'].items():
+            rci, rno, rep = by[f'NEB_{key}_CI'], by[f'NEB_{key}_noCI'], by[pth['final_job']]
+            ji, jf = pth['initial_job'], _job(plan, pth['final_job'])
+            b = meta['shared'][key]
+            rec4 = _read_json(os.path.join(R, 'shared', ji, 'record.json'))
+            res = rci['result'] or {}
+            pr = res.get('profile') or {}
+            paths[key] = {'family': pth['family'], 'zr_state': pth['zr_state'], 's03_path_id': pth['s03_path_id'], 'hop_id': pth['hop_id'],
+                          'from': pth['from'], 'to': pth['to'], 'moving_atom': pth['moving_atom'], 'state': rci['state'], 'flags': rci['flags'],
+                          'reason': rci['reason'], 'jobs': {kk: by[kk]['state'] for kk in (pth['final_job'], f'NEB_{key}_noCI', f'NEB_{key}_CI')},
+                          'uma': {'escape': pth['uma_escape'], 'uma_escape_hops': pth['uma_escape_hops'],
+                                  'cstar_geometry_hash': pth['uma_cstar_geometry_hash'], 'final_geometry_hash': pth['uma_final_geometry_hash']},
+                          'dft': {'escape': pr.get('escape'), 'KRA': pr.get('KRA'), 'capture': pr.get('capture'), 'n_peaks': pr.get('n_peaks'),
+                                  'spectator_max_A': pr.get('spectator_max_A'), 'flags': pr.get('flags'), 'energies_eV': res.get('energies_eV'),
+                                  'iterations_total': res.get('iterations'), 'iterations_noCI': (rno['result'] or {}).get('iterations'),
+                                  'climbing_image': res.get('climbing_image'), 'hop_check_line': res.get('hop_check_line')},
+                          'initial': {'role': pth['initial_role'], 'source': f'S0-4 {ji} (공유 — 같은 계산)', 'geometry_hash': b['geometry_hash'],
+                                      'energy': (rec4.get('result') or {}).get('energy'), 'positions_A': (rec4.get('result') or {}).get('positions_A'),
+                                      'F_dft': (rec4.get('result') or {}).get('forces_eV_A')},
+                          'final': {'role': f'NEB_{key}_final', 'source': pth['final_job'], 'geometry_hash': (rep['result'] or {}).get('geometry_hash'),
+                                    'energy': (rep['result'] or {}).get('energy'), 'positions_A': (rep['result'] or {}).get('positions_A'),
+                                    'F_dft': (rep['result'] or {}).get('forces_eV_A'), 'smap': jf['smap'], 'dopant_sites': jf['dopant_sites'],
+                                    'vacancy_sites': jf['vacancy_sites'], 'local_idx': jf['local_idx'], 'orbit_id': jf['orbit_id']},
+                          'cell_A': cell, 'a_conv_A': plan['a_conv_A'], 'symbols': jf['symbols'], 'local_mode': ctx['local_mode']}
+        body = {'schema': SCHEMA_DFT_E3, 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'src_sums': meta['src_sums'],
+                's03_sums': meta['s03_sums'], 'plan4_sha256': meta['plan4_sha256'], 'records_sha256': dig, 'tool': TOOL_SHA16, 'paths': paths,
+                'note': 'DFT NEB 두 경로 (G0 ⑥) — 시작 끝점 = S0-4 E4 이완 (같은 계산 · 판독기의 정당한 역할 공유) · 끝 끝점 = EP 잡 · '
+                        'F_uma 는 S0-6 이 더한다 · G0 ⑥ 숫자 판정은 판독기 gate_g0 (S0-6 · S0-7 뒤) · 값은 절대값으로 인용하지 않는다'}
+        fname = 'e3_dft.json'
+    cdir = os.path.join(R, 'dft_collect')
+    tmp = cdir + '.tmp'
+    if os.path.exists(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    _write_json(os.path.join(tmp, fname), body)
+    with open(os.path.join(tmp, 'summary.txt'), 'w', encoding='utf-8') as fh:
+        for j in plan['jobs']:
+            r = by[j['job']]
+            res = r['result'] or {}
+            fh.write(f"{j['job']}\t{r['state']}\t{','.join(r['flags']) or '—'}\t"
+                     + (f"BFGS {res.get('bfgs_steps', '—')}\tk {res.get('n_k', '—')}\t{res.get('ram', '—')}" if j['kind'] == 'relax'
+                        else f"반복 {res.get('iterations', '—')}\t상 출력 {res.get('n_image_outputs', '—')}\t{res.get('ram', '—')}")
+                     + f"\t조각 {len(r['segments'] or [])}\t벽시계 {res.get('wall_s', '—')} s\t{(r['reason'] or '')[:120]}\n")
+    if os.path.isdir(cdir):
+        if _tree_bytes(tmp) != _tree_bytes(cdir):
+            raise Stop(f'{_rel(cdir)} 가 이미 있고 다시 만든 것과 다르다 — 섞지 않는다 (사용자 결정 · 다시 만든 것은 dft_collect.tmp)')
+        shutil.rmtree(tmp)
+        log(f'  회수 — 앞 회수 {_rel(cdir)} 와 같다 (그대로 둔다)')
+    else:
+        os.rename(tmp, cdir)
+        log(f"  회수 끝 — 잡 {len(recs)}/{plan['n_jobs']} ({_rel(cdir)})")
+    notok = [r for r in recs if r['state'] != 'ok']
+    if notok:
+        raise Stop(f"ok 아닌 잡 {len(notok)} ({'; '.join(r['job'] + ' ' + r['state'] + ' · ' + str(r['reason'])[:70] for r in notok)}) "
+                   f"(사용자 결정 · 회수 묶음은 dft_collect/ 에 남았다)")
+    return body
+
+
+def _records_digest_dft(recs):
+    return hashlib.sha256(b''.join(S._canon_json(r) + b'\n' for r in sorted(recs, key=lambda r: r['job']))).hexdigest()
+
+
+def _dft_counts(R):
+    """판정 줄용 셈 (검사 없이 읽는다 — 검사는 dft_load · 회수가 한다)."""
+    n = {'total': 0, 'ok': 0, 'failed': 0, 'flagged': 0, 'skipped': 0, 'bad': []}
+    for p in dft_rec_paths(R):
+        for raw in open(p, 'rb').read().split(b'\n'):
+            try:
+                rec = json.loads(raw)
+            except ValueError:
+                continue
+            if not isinstance(rec, dict) or rec.get('schema') != SCHEMA_DFT_REC:
+                continue
+            n['total'] += 1
+            s = rec.get('state')
+            if s in ('ok', 'failed', 'flagged', 'skipped'):
+                n[s] += 1
+            if s != 'ok':
+                n['bad'].append(f"{rec.get('job')} {s} · {str(rec.get('reason') or ','.join(rec.get('flags') or []))[:70]}")
+    return n
+
+
+def verdict_s045(R):
+    """S0-4 · S0-5 결과 전 기준 (블록 노트 '결과 전 기준') 과 대조한 한 줄 — 멈춤은 실패가 아니라 미리 정한 멈춤 자리다."""
+    mode = _s045_mode(R) or 'S04'
+    name = f'S0-{mode[2]}'
+    c = _dft_counts(R)
+    N = '?'
+    try:
+        N = re.search(r'^JOBS=(\d+)$', open(os.path.join(R, 'plan.txt'), encoding='utf-8').read(), re.M).group(1)
+    except (OSError, AttributeError):
+        pass
+    stop = paused = ''
+    sp = os.path.join(R, 'STOPPED.txt')
+    if os.path.exists(sp):
+        stop = (open(sp, encoding='utf-8', errors='replace').read().strip().splitlines() or [''])[-1][:300]
+    pp = os.path.join(R, 'PAUSED.txt')
+    if os.path.exists(pp):
+        paused = (open(pp, encoding='utf-8', errors='replace').read().strip().splitlines() or [''])[-1][:200]
+    coll = os.path.isdir(os.path.join(R, 'dft_collect'))
+    what = '이온 이완' if mode == 'S04' else '잡'
+    core = (f"{what} {c['total']}/{N} 기록 · ok {c['ok']} · 실패 {c['failed']} · 표지 {c['flagged']}"
+            + (f" · 안 돌림 {c['skipped']}" if mode == 'S05' else ''))
+    bad = f" · ok 아닌 잡 ({'; '.join(c['bad'][:4])})" if c['bad'] else ''
+    if coll and not stop and not paused and not c['bad'] and str(c['ok']) == N:
+        s = (f'S0-4 기준 채움 (이온 이완 {N}/{N} ok · 실패 0 · 표지 0)' if mode == 'S04' else
+             f'S0-5 기준 채움 (잡 {N}/{N} ok — 끝점 이완 2 (+ S0-4 E4 공유 2) · NEB no-CI → CI 2 경로 수렴 · 안장점 하나 · 구경꾼 ≤ 0.8 Å)')
+    elif paused and not stop:
+        s = f'{name} 잠깐 멈춤 (사용자 요청 · 다시 붙이면 이어 돈다) ({core}){bad}'
+    elif stop or coll:
+        s = f'{name} 멈춤 (사용자 결정) ({core}){bad}'
+    else:
+        s = f'{name} 진행 중 ({core}){bad}'
+    tail = (' — G0 숫자 판정은 아직 (S0-5 · S0-6 · S0-7 뒤) · E4 nscf 는 G0 판정 뒤' if mode == 'S04'
+            else ' — G0 ⑥ 숫자 판정은 아직 (S0-6 · S0-7 뒤 · 판독기 gate_g0)')
+    return f"판정 {s}{tail}{(' · 멈춘 자리: ' + stop) if stop else ''}{(' · 잠깐 멈춘 자리: ' + paused) if (paused and not stop) else ''}"
+
+
+def _gpu_samples(R):
+    """gpumem.csv (러너 표본 30 초 — '시각, 메모리, 사용률, 상태' · 상태 ok 아니면 실패 표본) → (메모리 최대 · 표본 수 · 실패 표본 수 · 실패 상태 목록)."""
+    mx, n, bad, kinds = None, 0, 0, []
+    p = os.path.join(R, 'gpumem.csv')
+    if not os.path.exists(p):
+        return {'mem_used_MiB_max': None, 'samples': 0, 'failed_samples': 0, 'failed_states': []}
+    for ln in open(p, encoding='utf-8', errors='replace').read().splitlines():
+        t = [x.strip() for x in ln.split(',')]
+        if not t or not t[0]:
+            continue
+        n += 1
+        if len(t) >= 4 and t[3] == 'ok' and re.fullmatch(r'\d{1,6}', t[1]):
+            mx = max(mx or 0, int(t[1]))
+        else:
+            bad += 1
+            st = t[3] if len(t) >= 4 else '형식 아님'
+            if st not in kinds:
+                kinds.append(st[:80])
+    return {'mem_used_MiB_max': mx, 'samples': n, 'failed_samples': bad, 'failed_states': kinds[:10]}
+
+
+def export_s045(ctx, R, out, log=print):
+    """S0-4 · S0-5 회수 묶음 — dft_meta · 계획 · 잡 기록 · 잡마다 입력 (평문) · 출력 조각 (gz · stderr 는 안 올린다 — 기계 이름이 섞일 수 있다) ·
+    NEB .path · .dat · .xyz · 상 PW.out (gz) · S0-5 공유 끝점 사본 · dft_collect · 판 · 벽시계 (조각 · 쓴 GPU-h) · GPU 표본 · 멈춤 · SHA256SUMS.
+    이미 있으면 Stop · dft_collect 판정 뒤에 기록이 바뀌었으면 Stop (판정한 기록만 올린다)."""
+    if os.path.lexists(os.path.abspath(out)):
+        raise Stop(f'{_rel(out)} 이 이미 있다 — 덮어쓰지 않는다')
+    if not os.path.exists(os.path.join(R, 'dft_meta.json')):
+        raise Stop('dft_meta.json 이 없다 — CHECK 에서 멈춘 런은 올릴 기록이 없다 (STOPPED.txt 를 보고 블록을 다시)')
+    meta, plan = load_run_plan(ctx, R)
+    recs = sorted(dft_load(ctx, meta, plan, R), key=lambda r: r['job'])
+    tmp = out + '.tmp'
+    if os.path.exists(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    for fn in ('dft_meta.json', 'dft_plan.json', 'plan.txt', 'software.json', 'STOPPED.txt', 'PAUSED.txt', 'run.mode', 'gpu_gate.txt',
+               'cap.txt', 'segments.tsv', 'jobs.jsonl', 'gpumem.csv'):
+        if os.path.exists(os.path.join(R, fn)):
+            shutil.copyfile(os.path.join(R, fn), os.path.join(tmp, fn))
+    n_out = 0
+    for j in plan['jobs']:
+        D = _jdir(R, j)
+        if not os.path.isdir(D):
+            continue
+        od = os.path.join(tmp, 'jobs', j['dir'])
+        os.makedirs(od, exist_ok=True)
+        for fn in ('relax.in', 'relax_restart.in', 'neb.in', 'neb_ci.in', 'neb_resume.in', 'meta_relax.json', 'meta_neb_noci.json',
+                   'meta_neb_ci.json', 'prep_neb_noci.json', 'prep_neb_ci.json'):
+            if os.path.exists(os.path.join(D, fn)) and not os.path.exists(os.path.join(od, fn)):
+                shutil.copyfile(os.path.join(D, fn), os.path.join(od, fn))
+        for name, txt in _segments(D, j['out']):
+            open(os.path.join(od, name + '.gz'), 'wb').write(_gz_bytes(txt.encode('utf-8')))
+            n_out += 1
+        if j['kind'] != 'relax':
+            for ext in ('.path', '.dat', '.xyz'):
+                p = os.path.join(D, j['prefix'] + ext)
+                if os.path.exists(p) and not os.path.exists(os.path.join(od, j['prefix'] + ext)):
+                    shutil.copyfile(p, os.path.join(od, j['prefix'] + ext))
+            for rel, txt in image_outputs(D):
+                q = os.path.join(od, 'images', rel.replace(os.sep, '__') + '.gz')
+                os.makedirs(os.path.dirname(q), exist_ok=True)
+                if not os.path.exists(q):
+                    open(q, 'wb').write(_gz_bytes(txt.encode('utf-8')))
+    if plan['stage'] == 'S05':
+        for key, b in (meta.get('shared') or {}).items():
+            d = os.path.join(R, 'shared', b['e4_job'])
+            od = os.path.join(tmp, 'shared', b['e4_job'])
+            os.makedirs(od, exist_ok=True)
+            open(os.path.join(od, 'relax.out.gz'), 'wb').write(_gz_bytes(open(os.path.join(d, 'relax.out'), 'rb').read()))
+            shutil.copyfile(os.path.join(d, 'record.json'), os.path.join(od, 'record.json'))
+    state = {'mode': plan['stage'], 'records': len(recs), 'jobs': plan['n_jobs'], 'outputs': n_out, 'collect': False}
+    cdir = os.path.join(R, 'dft_collect')
+    if os.path.isdir(cdir):
+        fn = 'e4.json' if plan['stage'] == 'S04' else 'e3_dft.json'
+        body = _read_json(os.path.join(cdir, fn))
+        if body.get('records_sha256') != _records_digest_dft(recs) or body.get('plan_sha256') != meta['plan_sha256']:
+            raise Stop('dft_collect 판정 뒤에 잡 기록이 바뀌었다 — 판정한 기록만 올린다 (사용자 결정)')
+        shutil.copytree(cdir, os.path.join(tmp, 'dft_collect'))
+        state['collect'] = True
+    used = dft_cost(R)
+    tim = {'jobs': [{'job': r['job'], 'state': r['state'], 'n_segments': len(r['segments'] or []),
+                     'wall_s': (r['result'] or {}).get('wall_s'), 'bfgs_steps': (r['result'] or {}).get('bfgs_steps'),
+                     'iterations': (r['result'] or {}).get('iterations'), 'ram': (r['result'] or {}).get('ram')} for r in recs],
+           'used_s': used, 'used_gpu_h': round(used / 3600.0, 3), 'gpu': _gpu_samples(R)}
+    _write_json(os.path.join(tmp, 'timings.json'), tim)
+    snaps = sorted(glob.glob(os.path.join(R, 'logs', 'snap_*.sha256')))
+    if snaps:
+        os.makedirs(os.path.join(tmp, 'tool_snapshots'))
+        for sp in snaps:
+            shutil.copyfile(sp, os.path.join(tmp, 'tool_snapshots', os.path.basename(sp)))
+    state['verdict'] = verdict_s045(R)
+    _write_json(os.path.join(tmp, 'export_state.json'), state)
+    files = sorted(os.path.relpath(os.path.join(dp, fn), tmp) for dp, _, fns in os.walk(tmp) for fn in fns)
+    with open(os.path.join(tmp, 'SHA256SUMS'), 'w', encoding='utf-8') as fh:
+        fh.write(''.join(f'{S._sha256_file(os.path.join(tmp, p))}  {p}\n' for p in files))
+    os.rename(tmp, out)
+    log(f"  내보냄 {len(files) + 1} 파일 · 잡 기록 {len(recs)}/{plan['n_jobs']} · 출력 조각 {n_out} · 회수 {state['collect']} · "
+        f"쓴 GPU {tim['used_gpu_h']} h")
+    return state
+
+
 # ---------------------------------------------------------------- 장난감 계산기 (selftest · 시험 대역)
 class _ToyLattice(Calculator):
     """장난감: 원자마다 가장 가까운 이상 자리 (8c · 4a · 4b = a/4 단위 짝수 · 홀수 격자점) 로 조화 (k) +
@@ -2292,15 +3836,26 @@ def _shard(text):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Li₂S 양극 도핑 0 단계 — kgy S0-1 · S0-2 · S0-3 구동기')
+    ap = argparse.ArgumentParser(description='Li₂S 양극 도핑 0 단계 — kgy S0-1 · S0-2 · S0-3 · S0-4 · S0-5 구동기')
     ap.add_argument('--selftest', action='store_true')
     sub = ap.add_subparsers(dest='cmd')
     for name in ('plan', 'check', 'init', 'uma', 'picks', 'qe-check', 'qe-collect', 'status', 'export', 'fix-tail',
-                 'neb-plan', 'neb-init', 'neb', 'neb-collect'):
+                 'neb-plan', 'neb-init', 'neb', 'neb-collect', 'dft-plan', 'dft-init', 'dft-next', 'dft-check', 'dft-cost', 'dft-collect'):
         p = sub.add_parser(name)
         p.add_argument('--expect-seal', required=True)
-        if name not in ('plan', 'check', 'neb-plan'):
+        if name not in ('plan', 'check', 'neb-plan', 'dft-plan'):
             p.add_argument('--run', required=True)
+        if name in ('dft-plan', 'dft-init'):
+            p.add_argument('--stage', required=True, choices=list(DFT_STAGES))
+            p.add_argument('--src', required=True)
+            p.add_argument('--src-sums', required=True)
+            for opt in ('--s03', '--s03-sums', '--plan4', '--s04-run'):
+                p.add_argument(opt)
+        if name.startswith('dft-') and name != 'dft-cost':
+            p.add_argument('--expect-plan')
+        if name == 'dft-check':
+            p.add_argument('--job', required=True)
+            p.add_argument('--early', action='store_true')
         if name in ('uma', 'neb'):
             p.add_argument('--shard', required=True)
         if name in ('uma', 'picks', 'check', 'neb'):
@@ -2312,6 +3867,7 @@ def main(argv=None):
             p.add_argument('--expect-plan')
         if name == 'check':
             p.add_argument('--qe-out')
+            p.add_argument('--neb-out')
             p.add_argument('--uma-load', action='store_true')
             p.add_argument('--write-sw')
         if name == 'qe-check':
@@ -2345,6 +3901,12 @@ def main(argv=None):
                     raise Stop(f"pw.x 머리 판 {p['version']!r} ≠ 봉인 {ctx['sw']['qe']}")
                 sw['qe'] = p['version']
                 print(f"  pw.x 머리 Program PWSCF v.{p['version']} (= 봉인)")
+            if a.neb_out:
+                nv = parse_neb_out(open(a.neb_out, encoding='utf-8', errors='replace').read())['version']
+                if nv != ctx['sw']['qe']:
+                    raise Stop(f"neb.x 머리 판 {nv!r} ≠ 봉인 {ctx['sw']['qe']}")
+                sw['neb'] = nv
+                print(f"  neb.x 머리 Program NEB v.{nv} (= 봉인)")
             if a.uma_load:
                 calc, info = load_calc_checked(ctx, a.device)
                 at, _ = build(ctx, 'undoped', (), ())
@@ -2376,6 +3938,51 @@ def main(argv=None):
             return 0
         if a.cmd == 'fix-tail':
             fix_tail(R)
+            return 0
+        if a.cmd in ('dft-plan', 'dft-init'):
+            ds = dft_settings(ctx)
+            src = load_src_e4(ctx, a.src, a.src_sums)
+            if a.stage == 'S04':
+                plan = dft_plan_s04(ctx, ds, src)
+            else:
+                if not (a.s03 and a.s03_sums and a.plan4):
+                    raise Stop('S0-5 는 --s03 · --s03-sums · --plan4 (S0-4 계획 해시) 가 있어야 한다')
+                plan = dft_plan_s05(ctx, ds, src, load_s03_raw(ctx, src, a.s03, a.s03_sums), a.plan4)
+            check_dft_expect(plan, a.expect_plan)
+            shared = bind_s04(ctx, plan, a.s04_run) if (a.stage == 'S05' and a.s04_run) else None
+            if a.cmd == 'dft-plan':
+                print('  ' + dft_plan_line(plan))
+                if shared:
+                    print('  공유 끝점 (S0-4 E4 이완 · ok · 출력 지문 = 기록) — ' + ' · '.join(f"{k} ← {v['e4_job']}" for k, v in shared.items()))
+                print(f'  PLAN_SHA={_plan_sha(plan)}')
+                return 0
+            os.makedirs(R, exist_ok=True)
+            s0 = dft_init(ctx, plan, R, shared)
+            print(f"  실행 폴더 {_rel(R)} — {'처음' if s0 == 'new' else '이어서 (같은 봉인 · 원자료 · 계획)'} · {plan['stage']} 잡 {plan['n_jobs']}")
+            return 0
+        if a.cmd == 'dft-cost':
+            print(f'USED_S={dft_cost(R)}')
+            return 0
+        if a.cmd in ('dft-next', 'dft-check', 'dft-collect'):
+            meta, plan = load_run_plan(ctx, R, a.expect_plan)
+            if a.cmd == 'dft-next':
+                nx = dft_next(ctx, meta, plan, R, log=lambda s: print(s, file=sys.stderr, flush=True))
+                print(''.join(f"{k}={str(v).replace(chr(10), ' ')}\n" for k, v in nx.items()), end='')
+                return 0
+            if a.cmd == 'dft-check':
+                job = _job(plan, a.job)
+                if a.early:
+                    code, msg = early_sp(job, R)
+                    print(f'  {a.job}: {msg}')
+                    return code
+                if any(r['job'] == a.job for r in dft_load(ctx, meta, plan, R)):
+                    print(f'  {a.job}: 이미 기록됨')
+                    return 0
+                code, msg = finalize_job(ctx, meta, plan, R, job)
+                if code != 0:
+                    print(f'  {a.job}: {msg}')
+                return code
+            dft_collect(ctx, meta, plan, R)
             return 0
         if a.cmd in ('neb-plan', 'neb-init', 'neb', 'neb-collect'):
             st = neb_settings(ctx)
@@ -2431,7 +4038,9 @@ def main(argv=None):
                     fh.write(line + '\n')
             return 0
         if a.cmd == 'export':
-            if is_s03_run(R):
+            if is_s045_run(R):
+                export_s045(ctx, R, os.path.abspath(a.out))
+            elif is_s03_run(R):
                 export_s03(ctx, R, os.path.abspath(a.out))
             else:
                 export_run(ctx, R, os.path.abspath(a.out))
@@ -3010,6 +4619,7 @@ def _selftest():
         open(os.path.join(R3, 'STOPPED.txt'), 'w').write('PHASE=P\n고르기 멈춤 (시험)\n')
         chk('S0-1 멈춤 (사용자 결정)' in verdict(R3) and '고르기 멈춤 (시험)' in verdict(R3), '⑫ 판정 줄 — 고르기에서 멈추면 S0-1 멈춤 · 멈춘 자리')
         _selftest_s03(ctx, seal, tmp, chk, stops)
+        _selftest_s045(ctx, seal, tmp, chk, stops)
     finally:
         for k, v in keep_mods.items():
             if v is None:
@@ -3479,6 +5089,938 @@ def _selftest_s03(ctx, seal, tmp, chk, stops):
     open(os.path.join(Rm, 'STOPPED.txt'), 'w').write('PHASE=CHECK\n구동기 check — 시험\n')
     chk(is_s03_run(Rm) and verdict(Rm).startswith('판정 S0-3 멈춤 (사용자 결정) (경로 0/?') and not is_s03_run(T),
         '⑳ 판정 줄 — CHECK 에서 멈춘 S0-3 폴더 (run.mode 만) 도 S0-3 판정 줄 · 다른 폴더는 S0-3 아님')
+
+
+
+# ---------------------------------------------------------------- S0-4 · S0-5 시험 대역 (가짜 pw.x relax · neb.x · S0-3 원자료 — selftest · 블록 시험)
+def _neb_in(text):
+    """neb.in (neutral_cell_inputs 'neb_noci' · 'neb_ci' 꼴) → prefix · CI · restart · nstep_path · 상 수 · 원자 · 두 끝 좌표 · 셀."""
+    L = text.splitlines()
+
+    def kv(name):
+        mm = re.search(rf"^\s*{name}\s*=\s*'?([^'\s]+)'?\s*$", text, re.M)
+        return mm.group(1) if mm else None
+    nat = int(kv('nat'))
+
+    def block(tag):
+        i = L.index(tag)
+        j = next(k for k in range(i, len(L)) if L[k].strip() == 'ATOMIC_POSITIONS angstrom')
+        rows = [ln.split() for ln in L[j + 1:j + 1 + nat]]
+        return [r[0] for r in rows], [[float(x) for x in r[1:4]] for r in rows]
+    syms, P0 = block('FIRST_IMAGE')
+    _, P1 = block('LAST_IMAGE')
+    i = L.index('CELL_PARAMETERS angstrom')
+    cell = [[float(t) for t in L[i + 1 + k].split()] for k in range(3)]
+    return {'prefix': kv('prefix'), 'ci': kv('CI_scheme'), 'restart': kv('restart_mode'), 'nstep_path': int(kv('nstep_path')),
+            'n_images': int(kv('num_of_images')), 'path_thr': float(kv('path_thr')), 'nat': nat, 'symbols': syms,
+            'first': P0, 'last': P1, 'cell': cell}
+
+
+def _fake_pw_head(prog, cell, syms, pos, *, version='7.4.1', gpu=True, nstep=50, restart_prefix=None, ram='11.20 GB', nk=14, cell_shift=False):
+    cell = np.asarray(cell, float)
+    alat = float(np.linalg.norm(cell[0])) / S.BOHR_TO_A
+    L = ['', f'     Program {prog} v.{version} starts on 17Dec2026 at 10: 0: 0 ', '',
+         '     This program is part of the open-source Quantum ESPRESSO suite', '',
+         '     bravais-lattice index     =            0', f'     lattice parameter (alat)  = {alat:12.4f}  a.u.',
+         f'     number of atoms/cell      = {len(syms):12d}', '     kinetic-energy cutoff     =      60.0000  Ry']
+    if nstep is not None:
+        L.append(f'     nstep                     = {nstep:12d}')
+    L.append('')
+    if gpu:
+        L += ['', '     GPU acceleration is ACTIVE.  1 visible GPUs per MPI rank', '']
+    L += [f'     celldm(1)={alat:11.6f}  celldm(2)=   0.000000  celldm(3)=   0.000000', '',
+          '     crystal axes: (cart. coord. in units of alat)']
+    for i in range(3):
+        v = cell[i] / (alat * S.BOHR_TO_A) + (np.array([0.001, 0.0, 0.0]) if (cell_shift and i == 0) else 0.0)
+        L.append(f'               a({i + 1}) = ( {v[0]:10.6f} {v[1]:10.6f} {v[2]:10.6f} )  ')
+    L += ['', '     site n.     atom                  positions (alat units)']
+    for i, (s, p) in enumerate(zip(syms, np.asarray(pos, float))):
+        t = p / (alat * S.BOHR_TO_A)
+        L.append(f'     {i + 1:5d}           {s:2s}  tau({i + 1:4d}) = ( {t[0]:11.7f}  {t[1]:11.7f}  {t[2]:11.7f}  )')
+    L += ['', f'     number of k points= {nk:5d}  gaussian smearing, width (Ry)=  0.0050', '',
+          f'     Estimated max dynamical RAM per process >      {ram}', '']
+    if restart_prefix:
+        L += ['     Atomic positions and unit cell read from directory:', f'     ./tmp/{restart_prefix}.save/', '']
+    return L
+
+
+def _fake_force_stress(syms, P_kbar=-1.23, drop_force=False, no_stress=False):
+    types = {s: k + 1 for k, s in enumerate(sorted(set(syms)))}
+    L = ['', '     Forces acting on atoms (cartesian axes, Ry/au):', '']
+    for i, s in enumerate(syms[:-1] if drop_force else syms):
+        f = 0.0004 * ((i % 3) - 1)
+        L.append(f'     atom {i + 1:4d} type {types[s]:2d}   force = {f:14.8f}{-f:14.8f}{0.0:14.8f}')
+    L += ['', '     Total force =     0.000900     Total SCF correction =     0.000010', '']
+    if no_stress:
+        return L
+    L += ['     Computing stress (Cartesian axis) and pressure', '',
+          f'          total   stress  (Ry/bohr**3)                   (kbar)     P= {P_kbar:12.2f}',
+          f'  -0.00000836   0.00000000   0.00000000 {P_kbar:15.2f} {0.0:11.2f} {0.0:11.2f}',
+          f'   0.00000000  -0.00000836   0.00000000 {0.0:15.2f} {P_kbar:11.2f} {0.0:11.2f}',
+          f'   0.00000000   0.00000000  -0.00000836 {0.0:15.2f} {0.0:11.2f} {P_kbar:11.2f}', '']
+    return L
+
+
+def _fake_relax_plan(inp, mode='conv', n_scf=4, disp=0.002):
+    """가짜 relax 의 걸음마다 좌표 · 마지막 좌표 (시작 + 작은 변위 · mode 'site' 면 도펀트를 1.6 Å 옮김)."""
+    P0 = np.asarray(inp['positions'], float)
+    d = np.zeros_like(P0)
+    d[:, 0] = disp * np.array([(i % 3) - 1 for i in range(len(P0))], float)
+    if mode == 'site':
+        k = next(i for i, s in enumerate(inp['symbols']) if s not in ('Li', 'S'))
+        d[k] = [1.6, 0.0, 0.0]
+    return [P0 + d * (s / max(1, n_scf - 1)) for s in range(n_scf)]
+
+
+def _fake_relax_events(inp, *, e_first_Ry=-2500.0, mode='conv', n_scf=4, start=0, restart=False, version='7.4.1', gpu=True,
+                       nstep=50, final_mismatch=False, scf_noconv_at=1, cell_shift=False, drop_force=False, no_stress=False, no_jobdone=False):
+    """가짜 pw.x relax 출력 — ('text', 줄들) · ('step', s) (이온 걸음 s 의 끝 · 저장 · EXIT 볼 자리) · ('crash',) 를 차례로 낸다.
+    mode: conv · exhaust · scf_noconv · bfgs_failed · nogpu (머리 뒤 바로 끊김) · nogpu_run (CPU 빌드처럼 GPU 줄 없이 계속 돈다 — 러너가 보고 끊는지 보는 블록 시험용) ·
+    crash · oom · site · sp_off (첫 SCF 를 0.01 Ry 옮김)."""
+    syms, cell, pf = inp['symbols'], inp['cell'], inp['prefix']
+    path = _fake_relax_plan(inp, mode, n_scf)
+    e0 = e_first_Ry + (0.01 if mode == 'sp_off' else 0.0)
+    yield ('text', _fake_pw_head('PWSCF', cell, syms, path[start], version=version, gpu=gpu and mode not in ('nogpu', 'nogpu_run'), nstep=nstep,
+                                 restart_prefix=pf if restart else None, cell_shift=cell_shift))
+    if mode == 'nogpu':
+        yield ('step', start)
+        yield ('crash',)
+        return
+    for s in range(start, n_scf):
+        L = [f'     iteration #{it:3d}     ecut=    60.00 Ry     beta= 0.30' for it in (1, 2, 3)]
+        if mode == 'scf_noconv' and s == scf_noconv_at:
+            yield ('text', L + ['', '     convergence NOT achieved after 200 iterations: stopping', '',
+                                '     PWSCF        :  0h 1m 2.00s CPU  0h 1m 2.00s WALL', '', '   JOB DONE.'])
+            yield ('end',)
+            return
+        if mode == 'crash' and s == start + 1:
+            yield ('text', L)
+            yield ('crash',)
+            return
+        if mode == 'oom' and s == start + 1:
+            yield ('text', L + ['', ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
+                                '     Error in routine cdiaghg (1):', '     CUDA_ERROR_OUT_OF_MEMORY',
+                                ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%'])
+            yield ('crash',)
+            return
+        e = e0 - 0.0005 * s
+        L += ['', f'!    total energy              = {e:17.8f} Ry', '     estimated scf accuracy    <          8.0E-09 Ry', '',
+              '     convergence has been achieved in   3 iterations']
+        last = s == n_scf - 1
+        L += _fake_force_stress(syms, drop_force=drop_force and last, no_stress=no_stress and last)
+        if mode == 'exhaust' and s == min(n_scf - 1, start + 2):
+            yield ('text', L + ['     The maximum number of steps has been reached.', '', '     End of BFGS Geometry Optimization', '',
+                                '     PWSCF        :  0h 1m 2.00s CPU  0h 1m 2.00s WALL', '', '   JOB DONE.'])
+            yield ('end',)
+            return
+        if mode == 'bfgs_failed' and s == min(n_scf - 1, start + 2):
+            yield ('text', L + ['     bfgs failed after   2 scf cycles and   1 bfgs steps', '', '   JOB DONE.'])
+            yield ('end',)
+            return
+        if not last or mode in ('exhaust', 'bfgs_failed'):
+            L += ['     BFGS Geometry Optimization', f'     number of scf cycles    = {s + 1:3d}', f'     number of bfgs steps    = {s:3d}', '',
+                  'ATOMIC_POSITIONS (angstrom)']
+            L += [f'{sy:2s} {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}' for sy, p in zip(syms, path[min(s + 1, n_scf - 1)])]
+            L += ['', '', f'     Writing config-only to output data dir ./tmp/{pf}.save/ :', '']
+            yield ('text', L)
+            yield ('step', s)
+            continue
+        fe = e + (0.001 if final_mismatch else 0.0)
+        L += [f'     bfgs converged in {s + 1:3d} scf cycles and {s:3d} bfgs steps', '     (criteria: energy <  1.0E-04 Ry, force <  1.0E-03 Ry/Bohr)',
+              '', '     End of BFGS Geometry Optimization', '', f'     Final energy             = {fe:18.10f} Ry', '',
+              f'     File ./tmp/{pf}.bfgs deleted, as requested', 'Begin final coordinates', '', 'ATOMIC_POSITIONS (angstrom)']
+        L += [f'{sy:2s} {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}' for sy, p in zip(syms, path[-1])]
+        L += ['End final coordinates', '', '', '', f'     Writing all to output data dir ./tmp/{pf}.save/ :', '',
+              '     PWSCF        :  0h 3m 4.00s CPU  0h 3m 5.00s WALL', '']
+        if not no_jobdone:
+            L += ['=------------------------------------------------------------------------------=', '   JOB DONE.',
+                  '=------------------------------------------------------------------------------=']
+        yield ('text', L)
+        yield ('end',)
+        return
+
+
+def _fake_relax_text(inp, stop_after=None, **kw):
+    """가짜 relax 출력 한 조각 (글) — stop_after = 그 걸음 끝에서 EXIT 로 깨끗이 멈춤."""
+    out = []
+    for ev in _fake_relax_events(inp, **kw):
+        if ev[0] == 'text':
+            out += ev[1]
+        elif ev[0] == 'step' and stop_after is not None and ev[1] == stop_after:
+            out += ['', '     Program stopped by user request', '', '   JOB DONE.']
+            break
+    return '\n'.join(out) + '\n'
+
+
+def _neb_energies(pf, n, mode, base=-5600.0):
+    t = np.linspace(0.0, 1.0, n)
+    ea = 0.40 if 'zr' in pf else 0.30
+    E = base + ea * np.sin(np.pi * t) ** 2 + 0.02 * t
+    if mode == 'twopeak':
+        E = E - 0.7 * ea * np.exp(-((t - 0.5) / 0.12) ** 2)
+    return [float(x) for x in E]
+
+
+def _fake_neb_path_text(it, nstep, P, E):
+    L = ['RESTART INFORMATION', f'{it:8d}', f'{nstep:8d}', '       0', 'NUMBER OF IMAGES', f'{len(P):4d}', 'APPLY CONSTANT BIAS', 'F',
+         'ENERGIES, POSITIONS AND GRADIENTS']
+    for i, (p, e) in enumerate(zip(P, E)):
+        L += [f'Image: {i + 1:4d}', f'{e / HA_EV:20.10f}']
+        for x in np.asarray(p, float) / S.BOHR_TO_A:
+            L.append(f'{x[0]:20.12f}{x[1]:20.12f}{x[2]:20.12f}{0.0:20.12f}{0.0:20.12f}{0.0:20.12f}' + ('  1  1  1' if i == 0 else ''))
+    return '\n'.join(L) + '\n'
+
+
+def _fake_neb_head(cfg, version='7.4.1'):
+    return ['', f'     Program NEB v.{version} starts on 17Dec2026 at 10: 0: 0 ', '', '     Parsing file: neb.in', '',
+            '     string_method                 =    neb',
+            f"     restart_mode                  =    {cfg['restart']}", '     opt_scheme                    =    broyden',
+            f"     num_of_images                 =    {cfg['n_images']}", f"     nstep_path                    =    {cfg['nstep_path']}",
+            f"     CI_scheme                     =    {cfg['ci']}", '     first_last_opt                =    F',
+            f"     path_thr                      =    {cfg['path_thr']:.4f} eV / A", '']
+
+
+def _fake_neb_iter(cfg, it, E, mode, converged):
+    """neb.x 반복 하나의 출력 줄 (이미지 표 · CI · 수렴)."""
+    n = cfg['n_images']
+    L = [f'     ------------------------------ iteration {it:3d} ------------------------------', '']
+    for i in range(1 if it == 1 else 2, n + 1 if it == 1 else n):
+        L.append(f'     tcpu = {10.0 * i:8.1f}    self-consistency for image {i:3d}')
+    err = (0.5 * cfg['path_thr']) if converged else (2.0 * cfg['path_thr'])
+    L += ['', f'     activation energy (->) = {max(E) - E[0]:10.6f} eV', f'     activation energy (<-) = {max(E) - E[-1]:10.6f} eV', '',
+          '     image        energy (eV)        error (eV/A)        frozen', '']
+    for i, e in enumerate(E):
+        L.append(f'     {i + 1:5d} {e:18.7f} {err:19.6f}            {"T" if i in (0, n - 1) else "F"}')
+    if cfg['ci'] == 'auto':
+        L += ['', f'     climbing image = {int(np.argmax(E)) + 1:2d}']
+    L += ['', '     path length          =  5.156 bohr', '     inter-image distance =  0.859 bohr', '']
+    if converged:
+        L += ['     ---------------------------------------------------------------------------', '',
+              f'     neb: convergence achieved in {it:3d} iterations', '']
+    return L
+
+
+def _fake_neb_images(cfg):
+    a, b = np.asarray(cfg['first'], float), np.asarray(cfg['last'], float)
+    n = cfg['n_images']
+    return [a + (b - a) * (i / (n - 1)) for i in range(n)]
+
+
+def _fake_image_out(D, pf, i, cfg, P, e, gpu=True):
+    d = os.path.join(D, 'tmp', f'{pf}_{i}')
+    os.makedirs(d, exist_ok=True)
+    L = _fake_pw_head('PWSCF', cfg['cell'], cfg['symbols'], P, gpu=gpu, nstep=None)
+    L += [f'!    total energy              = {e / RY_EV:17.8f} Ry', '']
+    open(os.path.join(d, 'PW.out'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
+
+def _fake_neb_files(D, text, *, mode='conv', iters=3, stop=None, write=print, version='7.4.1'):
+    """가짜 neb.x 한 번 (no-CI 또는 CI · restart 면 .path 의 반복에서 잇는다) — 상 PW.out · .path 를 쓰고 출력 줄을 write 로 낸다.
+    → 끝 꼴 'conv' · 'maxsteps' · 'stopped' · 'crash'. mode: conv · twopeak · maxsteps · nogpu · crash."""
+    cfg = _neb_in(text)
+    pf = cfg['prefix']
+    write('\n'.join(_fake_neb_head(cfg, version)))
+    it0 = 0
+    if cfg['restart'] == 'restart':
+        try:
+            it0 = parse_neb_path(open(os.path.join(D, pf + '.path'), encoding='utf-8').read())['istep']
+        except (OSError, ValueError):
+            write('     Error in routine read_restart (1):\n     restart file not found\n')
+            return 'error'
+    P = _fake_neb_images(cfg)
+    E = _neb_energies(pf, cfg['n_images'], mode)
+    for it in range(it0 + 1, cfg['nstep_path'] + 1):
+        for i in (range(1, cfg['n_images'] + 1) if it == 1 else range(2, cfg['n_images'])):
+            _fake_image_out(D, pf, i, cfg, P[i - 1], E[i - 1], gpu=mode != 'nogpu')
+        if mode == 'nogpu':
+            return 'crash'
+        if mode == 'crash' and it == it0 + 2:
+            return 'crash'
+        conv = mode != 'maxsteps' and ((cfg['ci'] == 'auto' and it >= it0 + 1) or (cfg['ci'] != 'auto' and it >= iters))
+        write('\n'.join(_fake_neb_iter(cfg, it, E, mode, conv)))
+        open(os.path.join(D, pf + '.path'), 'w', encoding='utf-8').write(_fake_neb_path_text(it, cfg['nstep_path'], P, E))
+        if conv:
+            write('     NEB          :  0h 5m 1.00s CPU  0h 5m 2.00s WALL\n\n   JOB DONE.\n')
+            return 'conv'
+        if stop is not None and stop(it):
+            write('\n     Program stopped by user request\n\n   JOB DONE.\n')
+            return 'stopped'
+    write('     NEB          :  0h 5m 1.00s CPU  0h 5m 2.00s WALL\n\n   JOB DONE.\n')
+    return 'maxsteps'
+
+
+def _fake_modes(var):
+    """FAKE_QE_MODE='prefix=mode,…' → {prefix: mode}."""
+    out = {}
+    for t in (os.environ.get(var) or '').split(','):
+        if '=' in t:
+            k, v = t.split('=', 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def _fake_qe_main(argv):
+    """시험 대역 — 가짜 pw.x · neb.x 프로세스 (블록 · 러너 시험용 · QE · GPU 없음). argv = ['pw'|'neb', QE 인자 …].
+    표준 출력에 QE 꼴 줄을 걸음마다 내고 (FAKE_QE_DT 초 쉼) · 걸음 사이에 <prefix>.EXIT (작업 폴더 · tmp/) 를 보면 깨끗이 멈춘다 (종료 255) ·
+    relax 는 걸음마다 tmp/<prefix>.save/data-file-schema.xml · tmp/<prefix>.fake (걸음) 를 쓰고 restart 면 거기서 잇는다.
+    FAKE_QE_MODE · FAKE_NEB_MODE = 'prefix=mode,…' · FAKE_QE_SP = {prefix: 첫 SCF eV} JSON 파일 · FAKE_QE_NSCF · FAKE_NEB_ITERS ·
+    FAKE_QE_LOG = 부를 때마다 한 줄 (종류 · prefix · mode · restart) 을 덧붙일 파일."""
+    kind, args = argv[0], argv[1:]
+    inp = next((args[i + 1] for i, a in enumerate(args[:-1]) if a in ('-in', '-inp', '-input', '-i')), None)
+    text = open(inp, encoding='utf-8').read() if inp and os.path.exists(inp) else ''
+    dt = float(os.environ.get('FAKE_QE_DT', '0.05'))
+
+    def out(s):
+        sys.stdout.write(s + ('' if s.endswith('\n') else '\n'))
+        sys.stdout.flush()
+
+    def exit_req(pf):
+        return any(os.path.exists(p) for p in (pf + '.EXIT', os.path.join('tmp', pf + '.EXIT')))
+    if not text.strip():
+        out(f"\n     Program {'NEB' if kind == 'neb' else 'PWSCF'} v.7.4.1 starts on 17Dec2026 at 10: 0: 0 \n")
+        out('     Error in routine read_namelists (1):\n     empty input\n')
+        return 1
+    log = os.environ.get('FAKE_QE_LOG')
+    if kind == 'neb':
+        cfg = _neb_in(text)
+        mode = _fake_modes('FAKE_NEB_MODE').get(cfg['prefix'], 'conv')
+        if log:
+            open(log, 'a').write(f"neb {cfg['prefix']} {cfg['ci']} {cfg['restart']} {mode}\n")
+        if mode == 'hang':
+            out('\n'.join(_fake_neb_head(cfg)))
+            while not exit_req(cfg['prefix']):
+                time.sleep(dt)
+            out('\n     Program stopped by user request\n\n   JOB DONE.\n')
+            return 255
+        def w(s):
+            out(s)
+            time.sleep(dt)
+        how = _fake_neb_files('.', text, mode=mode, iters=int(os.environ.get('FAKE_NEB_ITERS', '3')), write=w,
+                              stop=lambda it: exit_req(cfg['prefix']))
+        return {'conv': 0, 'maxsteps': 0, 'stopped': 255, 'crash': 1, 'error': 1}[how]
+    inp_d = parse_scf_in(text)
+    pf = inp_d['prefix']
+    mode = _fake_modes('FAKE_QE_MODE').get(pf, 'conv')
+    restart = bool(re.search(r"restart_mode\s*=\s*'restart'", text))
+    if log:
+        open(log, 'a').write(f"pw {pf} {mode} {'restart' if restart else 'fresh'}\n")
+    sp = {}
+    if os.environ.get('FAKE_QE_SP'):
+        sp = json.load(open(os.environ['FAKE_QE_SP'], encoding='utf-8'))
+    e1 = (sp.get(pf, -2500.0 * RY_EV)) / RY_EV
+    n_scf = int(os.environ.get('FAKE_QE_NSCF', '4'))
+    state = os.path.join('tmp', pf + '.fake')
+    start = 0
+    if restart:
+        try:
+            start = int(open(state).read().split()[0]) + 1
+        except (OSError, ValueError, IndexError):
+            out('     Error in routine read_file (1):\n     restart: no save\n')
+            return 1
+    if mode == 'hang':
+        out('\n'.join(_fake_pw_head('PWSCF', inp_d['cell'], inp_d['symbols'], inp_d['positions'])))
+        while not exit_req(pf):
+            time.sleep(dt)
+        out('\n     Program stopped by user request\n\n   JOB DONE.\n')
+        return 255
+    for ev in _fake_relax_events(inp_d, e_first_Ry=e1, mode=mode, n_scf=n_scf, start=start, restart=restart):
+        if ev[0] == 'text':
+            out('\n'.join(ev[1]))
+            time.sleep(dt)
+        elif ev[0] == 'step':
+            os.makedirs(os.path.join('tmp', pf + '.save'), exist_ok=True)
+            open(os.path.join('tmp', pf + '.save', 'data-file-schema.xml'), 'w').write('<fake/>\n')
+            open(state, 'w').write(f'{ev[1]}\n')
+            time.sleep(dt)
+            if exit_req(pf):
+                out('\n     Program stopped by user request\n\n   JOB DONE.\n')
+                return 255
+        elif ev[0] == 'crash':
+            return 1
+    return 0
+
+
+def _fake_s0_se(ctx, out, calc):
+    """시험 대역 — _fake_s0_src 묶음에 Se_cstar 앞방향 행 + qe_collect Se_cstar 를 더한다 (S0-4 E4_Se 용) → 새 SHA256SUMS 의 sha256."""
+    oid = expected_orbits('Se')[0]
+    x, v = orbit_xv('Se', oid)
+    rec = relax_one(ctx, calc, 'Se', oid, x, v, 'enum', 'fake')
+    row = forward_row(ctx, calc, 'Se_cstar', 'Se', 'cstar', rec)
+    fj = os.path.join(out, 'picks', 'forward', 'Se_cstar.json')
+    _write_json(fj, row)
+    ix = _read_json(os.path.join(out, 'picks', 'index.json'))
+    ix['roles'].append({'role': 'Se_cstar', 'geometry_hash': row['geometry_hash'], 'forward_json_sha256': S._sha256_file(fj)})
+    _write_json(os.path.join(out, 'picks', 'index.json'), ix)
+    pk = _read_json(os.path.join(out, 'picks', 'picks.json'))
+    pk['cstar']['Se'] = oid
+    _write_json(os.path.join(out, 'picks', 'picks.json'), pk)
+    qc = _read_json(os.path.join(out, 'collect', 'qe_collect.json'))
+    e = row['uma']['energy_sp_eV'] - 1000.0
+    qc['roles']['Se_cstar'] = {'role': 'Se_cstar', 'energy_Ry': e / RY_EV, 'energy_eV': e, 'geometry_hash': row['geometry_hash'],
+                               'scf_out_sha256': '0' * 64}
+    _write_json(os.path.join(out, 'collect', 'qe_collect.json'), qc)
+    return resum(out)
+
+
+def _fake_s03_raw(ctx, src_dir, src_sums, out, calc):
+    """시험 대역 — 장난감 계산기로 S0-3 을 끝까지 (계획 15 · NEB · 회수 · 내보내기) 돌려 S0-3 원자료 묶음을 만든다 → SHA256SUMS 의 sha256."""
+    st = neb_settings(ctx)
+    src = load_src(ctx, src_dir, src_sums)
+    plan = neb_plan(ctx, st, src)
+    R = out + '.run'
+    neb_init(ctx, st, plan, R)
+    meta = require_neb_run(ctx, st, plan, R)
+    _, todo, own = neb_todo(ctx, R, meta, plan, 0, 1)
+    run_neb(ctx, st, src, meta, plan, R, calc, 0, 1, todo, own, None, log=lambda s: None)
+    neb_collect(ctx, st, src, plan, meta, R, log=lambda s: None)
+    _write_json(os.path.join(R, 'software.json'), {'manifest_sha256': ctx['seal'], 'tool': TOOL_SHA16, 'fairchem': ctx['sw']['fairchem'],
+                                                   'ase': ctx['sw']['ase'], 'checkpoint_sha256': ctx['ck_sha']})
+    export_s03(ctx, R, out, log=lambda s: None)
+    shutil.rmtree(R)
+    return S._sha256_file(os.path.join(out, 'SHA256SUMS'))
+
+
+def _selftest_s045(ctx, seal, tmp, chk, stops):
+    """S0-4 · S0-5 (DFT E4 이완 · NEB 두 경로) — 장난감 원자료 (_fake_s0_src + Se · _fake_s03_raw) · 가짜 QE 출력 위에서
+    설정 · 계획 · init · 다음 잡 (이어 돌기 · 처음부터) · 판정 (ok · failed · flagged · 멈춤) · 기록 · 회수 · 내보내기 · 비용 (음성 포함)."""
+    T = os.path.join(tmp, 's045')
+    os.makedirs(T)
+    quiet = lambda s: None  # noqa: E731
+    toy = _ToyHop()
+    # ㉑ DFT 설정 = 매니페스트 qe = 생성기 숫자
+    ds = dft_settings(ctx)
+    chk(ds['ecut_Ry'] == [60.0, 480.0] and ds['images'] == 7 and ds['path_thr'] == 0.05 and ds['nstep_path'] == 100
+        and ds['relax_nstep'] == QE_RELAX_NSTEP == 50 and ds['kdens'] == BN.NEUTRAL_KDENS,
+        '㉑ DFT 설정 = 매니페스트 qe (ecut 60/480 · 상 7 · path_thr 0.05) = 생성기 숫자 · nstep_path 100 · relax nstep 50 (QE 기본)')
+    for what, edit, needle in (('ecut', lambda q: q.update(ecutwfc_Ry=70), 'ecut'), ('NEB 단계', lambda q: q.update(neb_stages='CI'), 'NEB 단계'),
+                               ('번짐', lambda q: q.update(degauss_Ry=0.01), '번짐'), ('상 수', lambda q: q.update(num_of_images=9), '상 수')):
+        mq = copy.deepcopy(ctx['m'])
+        edit(mq['qe'])
+        chk(stops(lambda: dft_settings(dict(ctx, m=mq)), needle), f'㉑ 음성: 매니페스트 qe 의 {what} 가 생성기와 다르면 멈춤')
+    # ㉒ 원자료 (+ Se) · S0-4 계획
+    K = os.path.join(T, 'k', 'kgy_s0')
+    _fake_s0_src(ctx, K, toy)
+    ks = _fake_s0_se(ctx, K, toy)
+    src = load_src_e4(ctx, K, ks)
+    plan4 = dft_plan_s04(ctx, ds, src)
+    P4 = _plan_sha(plan4)
+    h = dft_host(ctx)
+    chk([j['job'] for j in plan4['jobs']] == ['E4_Se', 'E4_CuI', 'E4_Zr8c', 'E4_Zr4b']
+        and all(j['orbit_id'] == src['rows'][j['source_role']]['orbit_id'] and j['source_geometry_hash'] == src['rows'][j['source_role']]['geometry_hash']
+                and j['sp_dft_eV'] == src['qe'][j['source_role']] and j['kpts'] == [3, 3, 3] and j['deps'] == [] for j in plan4['jobs'])
+        and np.allclose(plan4['dft_cell_A'], h['cell_A']) and plan4['a_conv_A'] == h['a_conv_A'],
+        '㉒ S0-4 계획 — E4 넷 = 원자료 앞방향 C* (궤도 · 해시 · S0-2 단일점) · 셀 host.dft 3×3×3 · k 3×3×3')
+    chk(stops(lambda: check_dft_expect(plan4, '0' * 64), '블록이 박은') and stops(lambda: check_dft_expect(plan4, 'xyz'), '64 자리'),
+        '㉒ 음성: 계획 해시 ≠ 블록 · 형식 거부')
+
+    def kcopy(name, edit):
+        d = os.path.join(T, name, 'kgy_s0')
+        shutil.copytree(K, d)
+        edit(d)
+        return d, resum(d)
+
+    def jed(d, fn, fun):
+        p = os.path.join(d, fn)
+        j = json.load(open(p, encoding='utf-8'))
+        fun(j)
+        _write_json(p, j)
+    k1 = kcopy('k1', lambda d: jed(d, 'collect/qe_collect.json', lambda j: j['roles'].pop('Se_cstar')))
+    chk(stops(lambda: load_src_e4(ctx, *k1), 'qe_collect Se_cstar'), '㉒ 음성: 원자료에 Se_cstar DFT 단일점이 없으면 멈춤')
+    k2 = kcopy('k2', lambda d: jed(d, 'picks/picks.json', lambda j: j['cstar'].update(Se='4a+0V|n3|X-|V-x')))
+    chk(stops(lambda: load_src_e4(ctx, *k2), 'picks.json 의 C* (Se)'), '㉒ 음성: picks.json 의 Se C* ≠ Se_cstar 행이면 멈춤')
+    k3 = kcopy('k3', lambda d: open(os.path.join(d, 'picks/forward/Se_cstar.json'), 'a').write(' '))
+    chk(stops(lambda: load_src_e4(ctx, k3[0], ks), '지문'), '㉒ 음성: Se_cstar 행이 바뀌면 (원자료 지문) 멈춤')
+    srcz = copy.deepcopy(src)
+    rz8 = srcz['rows']['Zr8c_cstar']
+    Pz = np.asarray(rz8['positions_A'], float)
+    Pz[rz8['symbols'].index('Zr')] += [1.6, 0.0, 0.0]
+    rz8['positions_A'] = Pz.tolist()
+    chk(stops(lambda: dft_plan_s04(ctx, ds, srcz), '자리 검사'), '㉒ 음성: DFT 셀로 옮긴 시작 구조가 자리 검사에서 바뀌면 계획을 안 만든다')
+    # ㉓ init (S0-4)
+    R4 = os.path.join(T, 'r4')
+    chk(dft_init(ctx, plan4, R4) == 'new' and dft_init(ctx, plan4, R4) == 'exists'
+        and all(S._sha256_file(os.path.join(R4, 'jobs', j['dir'], 'relax.in')) == j['input_sha256'] for j in plan4['jobs'])
+        and 'JOBS=4' in open(os.path.join(R4, 'plan.txt'), encoding='utf-8').read() and is_s045_run(R4) and _s045_mode(R4) == 'S04',
+        '㉓ init — relax.in 넷 (지문 = 계획) · PP 사본 · plan.txt · dft_meta · 다시 init 은 이어서')
+    R4i = os.path.join(T, 'r4_init')
+    shutil.copytree(R4, R4i)
+    meta4, p4 = load_run_plan(ctx, R4, P4)
+    chk(stops(lambda: load_run_plan(ctx, R4, '0' * 64), '블록이 박은'), '㉓ 음성: 실행 폴더 계획 ≠ 블록 계획 해시 → 멈춤')
+    chk(stops(lambda: dft_init(ctx, dict(plan4, n_jobs=3), R4), '섞지 않는다'), '㉓ 음성: 다른 계획으로 같은 폴더 → 멈춤')
+    Rmt = os.path.join(T, 'r4_mt')
+    shutil.copytree(R4, Rmt)
+    jed(Rmt, 'dft_meta.json', lambda j: j.update(n_jobs=5))
+    chk(stops(lambda: dft_init(ctx, plan4, Rmt), '이번 봉인 · 계획 · 공유 끝점과 다르다'),
+        '㉓ 음성: 계획은 같아도 dft_meta.json 이 init 뒤에 바뀌면 다시 init 이 멈춤')
+    Rpl = os.path.join(T, 'r4_pl')
+    shutil.copytree(R4, Rpl)
+    jed(Rpl, 'dft_plan.json', lambda j: j.update(n_jobs=3))
+    chk(stops(lambda: load_run_plan(ctx, Rpl), 'init 때 계획 해시'), '㉓ 음성: dft_plan.json 이 init 뒤에 바뀌면 멈춤')
+    Rx = os.path.join(T, 'rx')
+    os.makedirs(Rx)
+    open(os.path.join(Rx, 'neb_meta.json'), 'w').write('{}')
+    chk(stops(lambda: dft_init(ctx, plan4, Rx), 'S0-3 실행 폴더'), '㉓ 음성: S0-3 실행 폴더에 S0-4 를 섞지 않는다')
+
+    def run_copy(name, base=R4i):
+        d = os.path.join(T, name)
+        shutil.copytree(base, d)
+        return d
+
+    def put_relax(R, plan, name, out='relax.out', **kw):
+        j = _job(plan, name)
+        D = _jdir(R, j)
+        inp = parse_scf_in(open(os.path.join(D, 'relax.in'), encoding='utf-8').read())
+        if kw.pop('shift', False):
+            inp['positions'] = (np.asarray(inp['positions']) + np.array([0.01, 0, 0])).tolist()
+        e1 = (j['sp_dft_eV'] / RY_EV) if j.get('sp_dft_eV') is not None else -2500.0
+        open(os.path.join(D, out), 'w', encoding='utf-8').write(_fake_relax_text(inp, e_first_Ry=e1, **kw))
+        return j
+    nx = dft_next(ctx, meta4, p4, R4, log=quiet)
+    chk(nx == {'JOB': 'E4_Se', 'KIND': 'relax', 'BIN': 'pw', 'DIR': os.path.join(R4, 'jobs', 'E4_Se'), 'INPUT': 'relax.in', 'OUT': 'relax.out',
+               'PREFIX': 'e4_se', 'SEG': '1', 'MODE': 'fresh', 'SPCHECK': '1'}, '㉓ 다음 잡 — E4_Se · 처음 · 첫 조각 · S0-2 단일점 대조 켬')
+    Rp = run_copy('r4_pp')
+    open(os.path.join(Rp, 'jobs', 'pseudo', ctx['pool']['Li']), 'a').write('x')
+    chk(stops(lambda: dft_next(ctx, *load_run_plan(ctx, Rp), Rp, log=quiet), 'PP'), '㉓ 음성: PP 사본이 봉인과 다르면 다음 잡을 안 낸다 (바로 멈춤)')
+    Ri = run_copy('r4_in')
+    open(os.path.join(Ri, 'jobs', 'E4_Se', 'relax.in'), 'a').write('\n')
+    chk(stops(lambda: dft_next(ctx, *load_run_plan(ctx, Ri), Ri, log=quiet), 'relax.in 이 계획'), '㉓ 음성: relax.in 이 계획 지문과 다르면 멈춤')
+    # ㉔ relax 판정 (가짜 pw.x 출력)
+    jse = _job(p4, 'E4_Se')
+    chk(early_sp(jse, R4)[0] == 7, "㉔ 첫 SCF 대조 — 아직 '!' 가 없으면 7 (다음 표본에)")
+    put_relax(R4, p4, 'E4_Se')
+    chk(early_sp(jse, R4)[0] == 0, '㉔ 첫 SCF = S0-2 단일점 → 0')
+    code, st_ = finalize_job(ctx, meta4, p4, R4, jse, log=quiet)
+    r0 = dft_load(ctx, meta4, p4, R4)[0]
+    res0 = r0['result']
+    chk(code == 0 and st_ == 'ok' and r0['state'] == 'ok' and res0['bfgs_steps'] == 3 and abs(res0['sp_check']['delta_eV']) < 1e-6
+        and len(res0['forces_eV_A']) == len(jse['symbols']) and res0['site']['reconstructed'] is False and res0['n_k'] == 14
+        and res0['ram'] == '11.20 GB' and res0['P_GPa'] == -0.123 and res0['energy']['status'] == 'ok' and len(r0['segments']) == 1
+        and res0['geometry_hash'] != jse['start_geometry_hash'],
+        '㉔ 수렴한 relax → ok (BFGS 3 · 첫 SCF = S0-2 · 힘 nat · 응력 · 자리 검사 · k · 메모리 어림 · 결과 해시 = 마지막 좌표)')
+    bad_cases = (('exhaust', dict(mode='exhaust'), 'BFGS 50 걸음 안에 미수렴'), ('scf', dict(mode='scf_noconv'), 'SCF 미수렴'),
+                 ('bfgs', dict(mode='bfgs_failed'), 'BFGS 실패'), ('nogpu', dict(mode='nogpu'), 'GPU 줄 없음'),
+                 ('sp', dict(mode='sp_off'), '첫 SCF ≠ S0-2'), ('ver', dict(version='7.3'), 'QE 7.3'), ('nstep', dict(nstep=100), 'nstep 100'),
+                 ('fin', dict(final_mismatch=True), "'!' 총에너지 ≠ Final"), ('shift', dict(shift=True), '읽은 시작 좌표'),
+                 ('b51', dict(n_scf=52), 'BFGS 51 걸음 > 50'), ('cell', dict(cell_shift=True), '셀이 host.dft'),
+                 ('force', dict(drop_force=True), '마지막 힘 줄'), ('stress', dict(no_stress=True), '응력 줄 없음'))
+    for tag, kw, needle in bad_cases:
+        Rb = run_copy(f'r4_{tag}')
+        mb, pb = load_run_plan(ctx, Rb)
+        jb = put_relax(Rb, pb, 'E4_Se', **kw)
+        code, st_ = finalize_job(ctx, mb, pb, Rb, jb, log=quiet)
+        rb = dft_load(ctx, mb, pb, Rb)
+        chk(code == 0 and st_ == 'failed' and len(rb) == 1 and needle in rb[0]['reason'] and rb[0]['result']['energy']['status'] == 'failed',
+            f'㉔ 음성: {needle} → failed 로 적는다 (값 없음 · 다음 잡으로)')
+    Rs = run_copy('r4_site')
+    ms_, ps_ = load_run_plan(ctx, Rs)
+    jsi = put_relax(Rs, ps_, 'E4_CuI', mode='site')
+    code, st_ = finalize_job(ctx, ms_, ps_, Rs, jsi, log=quiet)
+    rs_ = dft_load(ctx, ms_, ps_, Rs)
+    chk(st_ == 'flagged' and rs_[0]['flags'] == ['site_reconstructed'] and rs_[0]['result']['site']['reconstructed'] is True
+        and 'site_reconstructed' in rs_[0]['result']['energy']['flags'],
+        '㉔ 도펀트가 자리를 떠난 relax → flagged (site_reconstructed · 값은 표지와 함께 기록)')
+    chk(early_sp(_job(p4, 'E4_CuI'), run_copy('r4_sp5', Rs))[0] == 0, '㉔ 첫 SCF 대조 — 다른 잡 (E4_CuI) 도 같은 길')
+    Rq = run_copy('r4_spq')
+    mq, pq = load_run_plan(ctx, Rq)
+    put_relax(Rq, pq, 'E4_Se', mode='sp_off')
+    chk(early_sp(_job(pq, 'E4_Se'), Rq)[0] == 5, '㉔ 음성: 첫 SCF ≠ S0-2 단일점 → 5 (러너가 끊고 failed 로 적는다)')
+    for tag, kw, want in (('crash', dict(mode='crash'), (3, QE_CRASH)), ('oom', dict(mode='oom'), (3, 'GPU 메모리 오류')),
+                          ('stop', dict(stop_after=1), (4, None)), ('nojd', dict(no_jobdone=True), (3, QE_CRASH))):
+        Rc = run_copy(f'r4_{tag}')
+        mc, pc = load_run_plan(ctx, Rc)
+        jc = put_relax(Rc, pc, 'E4_Se', **kw)
+        code, msg = finalize_job(ctx, mc, pc, Rc, jc, log=quiet)
+        chk(code == want[0] and (want[1] is None or msg == want[1]) and dft_load(ctx, mc, pc, Rc) == [],
+            f'㉔ {tag} — 기록 없이 코드 {want[0]} ({msg[:30]})')
+    # ㉕ 다음 잡 — 이어 돌기 · 처음부터 · 사용자 결정
+    Rk = run_copy('r4_k')
+    mk, pk_ = load_run_plan(ctx, Rk)
+    put_relax(Rk, pk_, 'E4_Se', mode='crash')
+    os.makedirs(os.path.join(Rk, 'jobs', 'E4_Se', 'tmp', 'e4_se.save'))
+    open(os.path.join(Rk, 'jobs', 'E4_Se', 'tmp', 'e4_se.save', 'data-file-schema.xml'), 'w').write('x')
+    nk = dft_next(ctx, mk, pk_, Rk, log=quiet)
+    chk(nk['JOB'] == 'E4_Se' and nk['MODE'] == 'fresh' and nk['SEG'] == '2' and nk['SPCHECK'] == '0'
+        and os.path.exists(os.path.join(Rk, 'jobs', 'E4_Se', 'relax.out.seg1')) and not os.path.exists(os.path.join(Rk, 'jobs', 'E4_Se', 'tmp')),
+        '㉕ 끊긴 relax (끝 표시 없음) → 출력은 조각 seg1 로 · tmp/ 를 지우고 처음부터 (save 가 있어도 — SEI 선례 · 첫 SCF 는 seg1 에 있다)')
+    Rr = run_copy('r4_r')
+    mr, pr_ = load_run_plan(ctx, Rr)
+    jr = put_relax(Rr, pr_, 'E4_Se', stop_after=1)
+    os.makedirs(os.path.join(Rr, 'jobs', 'E4_Se', 'tmp', 'e4_se.save'))
+    open(os.path.join(Rr, 'jobs', 'E4_Se', 'tmp', 'e4_se.save', 'data-file-schema.xml'), 'w').write('x')
+    nr = dft_next(ctx, mr, pr_, Rr, log=quiet)
+    base_in = open(os.path.join(Rr, 'jobs', 'E4_Se', 'relax.in'), encoding='utf-8').read()
+    rin = open(os.path.join(Rr, 'jobs', 'E4_Se', 'relax_restart.in'), encoding='utf-8').read()
+    chk(nr['MODE'] == 'restart' and nr['INPUT'] == 'relax_restart.in' and nr['SEG'] == '2' and nr['SPCHECK'] == '0'
+        and rin == restart_variant(base_in, 'relax') and rin.replace(RESTART_LINE + '\n', '') == base_in,
+        '㉕ 깨끗이 멈춘 relax (EXIT) + save → restart (계획 입력에 restart_mode 한 줄만 · 첫 SCF 는 앞 조각에서 봤다)')
+    inp_r = parse_scf_in(base_in)
+    open(os.path.join(Rr, 'jobs', 'E4_Se', 'relax.out'), 'w', encoding='utf-8').write(
+        _fake_relax_text(inp_r, e_first_Ry=jr['sp_dft_eV'] / RY_EV, start=2, restart=True))
+    code, st_ = finalize_job(ctx, mr, pr_, Rr, jr, log=quiet)
+    rr_ = dft_load(ctx, mr, pr_, Rr)[0]
+    chk(st_ == 'ok' and rr_['result']['n_segments'] == 2 and [s['name'] for s in rr_['segments']] == ['relax.out.seg1', 'relax.out']
+        and abs(rr_['result']['sp_check']['delta_eV']) < 1e-6,
+        '㉕ 이어 돈 relax → ok (조각 둘 · 첫 SCF 는 첫 조각 · BFGS 이력 승계)')
+    Rrx = run_copy('r4_rx')
+    mrx, prx = load_run_plan(ctx, Rrx)
+    put_relax(Rrx, prx, 'E4_Se', stop_after=1)
+    os.makedirs(os.path.join(Rrx, 'jobs', 'E4_Se', 'tmp', 'e4_se.save'))
+    open(os.path.join(Rrx, 'jobs', 'E4_Se', 'tmp', 'e4_se.save', 'data-file-schema.xml'), 'w').write('x')
+    open(os.path.join(Rrx, 'jobs', 'E4_Se', 'relax_restart.in'), 'w').write('junk\n')
+    chk(stops(lambda: dft_next(ctx, mrx, prx, Rrx, log=quiet), '이어 돌기 꼴과 다르다'), '㉕ 음성: 남아 있는 이어 돌기 입력이 그 꼴과 다르면 멈춤 (섞지 않는다)')
+    Rb5 = run_copy('r4_b50')
+    mb5, pb5 = load_run_plan(ctx, Rb5)
+    put_relax(Rb5, pb5, 'E4_Se', n_scf=60, stop_after=50)
+    os.makedirs(os.path.join(Rb5, 'jobs', 'E4_Se', 'tmp', 'e4_se.save'))
+    open(os.path.join(Rb5, 'jobs', 'E4_Se', 'tmp', 'e4_se.save', 'data-file-schema.xml'), 'w').write('x')
+    nb5 = dft_next(ctx, mb5, pb5, Rb5, log=quiet)
+    rb5 = dft_load(ctx, mb5, pb5, Rb5)
+    chk(nb5['JOB'] == 'E4_CuI' and rb5[0]['job'] == 'E4_Se' and rb5[0]['state'] == 'failed' and '이어 돌기 합으로 다 썼다' in rb5[0]['reason'],
+        '㉕ 음성: 멈춘 relax 의 BFGS 가 이미 50 → 이어 돌지 않고 failed 로 적고 다음 잡')
+    Ro = run_copy('r4_o')
+    mo, po = load_run_plan(ctx, Ro)
+    put_relax(Ro, po, 'E4_Se', mode='oom')
+    no = dft_next(ctx, mo, po, Ro, log=quiet)
+    chk(set(no) == {'STOP_WHY'} and 'GPU 메모리 오류' in no['STOP_WHY'] and dft_load(ctx, mo, po, Ro) == [],
+        '㉕ 음성: QE 메모리 오류로 끝난 출력 → 다음 잡 대신 멈춤 (사용자 결정 · 같은 오류를 되풀이하지 않는다)')
+    Rz = run_copy('r4_z')
+    mz, pz_ = load_run_plan(ctx, Rz)
+    open(os.path.join(Rz, 'jobs', 'E4_Se', 'relax.out'), 'w').write('')
+    nz = dft_next(ctx, mz, pz_, Rz, log=quiet)
+    chk(nz['JOB'] == 'E4_Se' and nz['MODE'] == 'fresh' and nz['SEG'] == '1' and not os.path.exists(os.path.join(Rz, 'jobs', 'E4_Se', 'relax.out')),
+        '㉕ 빈 출력 (시작하자마자 끊김) → 지우고 처음부터 (조각으로 안 남김)')
+    chk(restart_variant("&CONTROL\n    calculation     = 'relax'\n/\n", 'relax').splitlines()[1] == RESTART_LINE
+        and isinstance(_try(lambda: restart_variant(RESTART_LINE + "\n&CONTROL\n/\n", 'relax')), ValueError)
+        and isinstance(_try(lambda: restart_variant("&CONTROL\n/\n&CONTROL\n/\n", 'relax')), ValueError)
+        and isinstance(_try(lambda: restart_variant("  restart_mode    = 'from_scratch'\n  restart_mode    = 'from_scratch'\n", 'neb_noci')), ValueError)
+        and isinstance(_try(lambda: restart_variant('x', 'neb_ci')), ValueError),
+        '㉕ 이어 돌기 입력 — relax 는 &CONTROL 밑 한 줄 · 음성: 이미 restart_mode · &CONTROL 둘 · from_scratch 둘 · CI 종류 → 거부 (ValueError)')
+    # 나머지 E4 셋을 끝까지 → ㉖ 기록 · ㉗ 회수 · 내보내기
+    for name in ('E4_CuI', 'E4_Zr8c', 'E4_Zr4b'):
+        nxx = dft_next(ctx, meta4, p4, R4, log=quiet)
+        chk(nxx['JOB'] == name, f'㉖ 다음 잡 = {name} (기록된 잡은 건너뜀)') if name == 'E4_CuI' else None
+        finalize_job(ctx, meta4, p4, R4, put_relax(R4, p4, name), log=quiet)
+    recs4 = dft_load(ctx, meta4, p4, R4)
+    chk(len(recs4) == 4 and all(r['state'] == 'ok' for r in recs4) and dft_next(ctx, meta4, p4, R4, log=quiet) == {'JOB': ''},
+        '㉖ E4 넷 다 ok · 다음 잡 없음')
+    rv = copy.deepcopy(recs4[0])
+
+    def vbad(edit, needle):
+        r = copy.deepcopy(rv)
+        edit(r)
+        return stops(lambda: validate_dft_record(ctx, meta4, p4, r, 't'), needle)
+    chk(vbad(lambda r: r.update(manifest_sha256='f' * 64), '다른 봉인') and vbad(lambda r: r.update(plan_sha256='0' * 64), '다른 계획')
+        and vbad(lambda r: r.update(job='E4_X'), '계획에 없는') and vbad(lambda r: r.update(kind='neb_ci'), '계획에 없는')
+        and vbad(lambda r: r.update(flags=['site_reconstructed']), '맞지 않는다')
+        and vbad(lambda r: r.update(state='skipped'), '맞지 않는다') and vbad(lambda r: r['result'].update(bfgs_steps=51), 'BFGS 걸음')
+        and vbad(lambda r: r['result']['positions_A'][0].__setitem__(0, 9.0), 'geometry_hash')
+        and vbad(lambda r: r.update(out_sha256='0' * 64), 'out_sha256'),
+        '㉖ 음성: 잡 기록 — 다른 봉인 · 계획 · 없는 잡 · 종류 · ok 인데 표지 · 상태 ↔ 이유 · BFGS > 50 · 해시 · 출력 지문 → 멈춤')
+    Rd = run_copy('r4_dup', R4)
+    open(os.path.join(Rd, 'jobs.jsonl'), 'a').write(json.dumps(recs4[0], ensure_ascii=False) + '\n')
+    chk(stops(lambda: dft_load(ctx, meta4, p4, Rd), '두 줄'), '㉖ 음성: 같은 잡 기록이 두 줄이면 멈춤')
+    chk(verdict(R4).startswith('판정 S0-4 진행 중 (이온 이완 4/4 기록 · ok 4'), '㉗ 판정 줄 — 회수 전은 진행 중')
+    body = dft_collect(ctx, meta4, p4, R4, log=quiet)
+    rows = body['rows']
+    chk(sorted(rows) == ['E4_CuI', 'E4_Se', 'E4_Zr4b', 'E4_Zr8c'] and all(r['set'] == 'reverse' and r['state'] == 'ok' and r['F_dft'] for r in rows.values())
+        and body['records_sha256'] == _records_digest_dft(recs4) and rows['E4_CuI']['orbit_id'] == src['rows']['CuI_cstar']['orbit_id']
+        and verdict(R4).startswith('판정 S0-4 기준 채움 (이온 이완 4/4 ok · 실패 0 · 표지 0)'),
+        '㉗ 회수 — e4.json 역방향 행 넷 (궤도 = 앞방향 C* · 힘 · 기록 지문) · 판정 줄 S0-4 기준 채움')
+    logs = []
+    dft_collect(ctx, meta4, p4, R4, log=logs.append)
+    chk(any('같다' in x for x in logs), '㉗ 회수를 다시 해도 같으면 그대로 둔다')
+    Rf = run_copy('r4_f', R4)
+    shutil.rmtree(os.path.join(Rf, 'dft_collect'))
+    L = open(os.path.join(Rf, 'jobs.jsonl'), encoding='utf-8').read().splitlines()
+    open(os.path.join(Rf, 'jobs.jsonl'), 'w', encoding='utf-8').write('\n'.join(L[:-1]) + '\n')
+    chk(stops(lambda: dft_collect(ctx, meta4, p4, Rf, log=quiet), '기록 없는 잡 1/4'), '㉗ 음성: 기록 없는 잡이 있으면 회수하지 않는다')
+    Rg = run_copy('r4_g', R4i)
+    mg, pg = load_run_plan(ctx, Rg)
+    for name, kw in (('E4_Se', {}), ('E4_CuI', dict(mode='exhaust')), ('E4_Zr8c', {}), ('E4_Zr4b', dict(mode='site'))):
+        finalize_job(ctx, mg, pg, Rg, put_relax(Rg, pg, name, **kw), log=quiet)
+    chk(stops(lambda: dft_collect(ctx, mg, pg, Rg, log=quiet), 'ok 아닌 잡 2') and os.path.exists(os.path.join(Rg, 'dft_collect', 'e4.json'))
+        and verdict(Rg).startswith('판정 S0-4 멈춤 (사용자 결정) (이온 이완 4/4 기록 · ok 2 · 실패 1 · 표지 1)'),
+        '㉗ 실패 · 표지가 있으면 회수는 쓰고 멈춤 · 판정 줄 S0-4 멈춤 (ok 아닌 잡 목록)')
+    open(os.path.join(Rg, 'PAUSED.txt'), 'w').write('PHASE=J\n잠깐 멈춤 (시험)\n')
+    shutil.rmtree(os.path.join(Rg, 'dft_collect'))
+    chk(verdict(Rg).startswith('판정 S0-4 잠깐 멈춤 (사용자 요청'), '㉗ 판정 줄 — 잠깐 멈춤 (PAUSED.txt) 은 멈춤과 다른 말')
+    out4 = os.path.join(T, 'exp4')
+    stx = export_s045(ctx, R4, out4, log=quiet)
+    allf = [os.path.join(dp, fn) for dp, _, fns in os.walk(out4) for fn in fns]
+    leak = any(R4.encode() in (gzip.decompress(open(p, 'rb').read()) if p.endswith('.gz') else open(p, 'rb').read()) for p in allf)
+    sums_ok = all(S._sha256_file(os.path.join(out4, ln[66:])) == ln[:64] for ln in open(os.path.join(out4, 'SHA256SUMS')).read().splitlines())
+    chk(stx['collect'] and stx['records'] == 4 and stx['outputs'] == 4 and os.path.exists(os.path.join(out4, 'jobs', 'E4_Se', 'relax.out.gz'))
+        and os.path.exists(os.path.join(out4, 'dft_collect', 'e4.json')) and sums_ok and not leak and not any(p.endswith('.UPF') for p in allf)
+        and stx['verdict'].startswith('판정 S0-4 기준 채움'),
+        '㉗ 내보내기 — 입력 · 출력 (gz) · 기록 · e4.json · SHA256SUMS · 실행 폴더 경로 · PP 없음')
+    chk(stops(lambda: export_s045(ctx, R4, out4, log=quiet), '덮어쓰지 않는다'), '㉗ 음성: 내보낼 폴더가 있으면 덮어쓰지 않는다')
+    Re = run_copy('r4_e', R4)
+    rr = [json.loads(x) for x in open(os.path.join(Re, 'jobs.jsonl'), encoding='utf-8').read().splitlines()]
+    rr[0]['finished'] = '2000-01-01T00:00:00'
+    open(os.path.join(Re, 'jobs.jsonl'), 'w', encoding='utf-8').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in rr))
+    chk(stops(lambda: export_s045(ctx, Re, os.path.join(T, 'exp4e'), log=quiet), '판정 뒤에'), '㉗ 음성: 회수 판정 뒤에 기록이 바뀌면 안 올린다')
+    Rcd = run_copy('r4_cd', R4)
+    jed(Rcd, 'dft_collect/e4.json', lambda j: j.update(note='x'))
+    chk(stops(lambda: dft_collect(ctx, meta4, p4, Rcd, log=quiet), '다시 만든 것과 다르다'), '㉗ 음성: 앞 회수가 다시 만든 것과 다르면 섞지 않는다')
+    Rnm = os.path.join(T, 'r_nometa')
+    os.makedirs(Rnm)
+    open(os.path.join(Rnm, 'run.mode'), 'w').write('S04\n')
+    chk(stops(lambda: export_s045(ctx, Rnm, os.path.join(T, 'exp_nm'), log=quiet), 'dft_meta.json 이 없다') and is_s045_run(Rnm)
+        and verdict(Rnm).startswith('판정 S0-4 진행 중 (이온 이완 0/? 기록'),
+        '㉗ CHECK 에서 멈춘 S0-4 폴더 (run.mode 만) — 판정 줄은 S0-4 · 내보내기는 멈춤 (올릴 기록 없음)')
+    Rft = run_copy('r4_ft', R4)
+    open(os.path.join(Rft, 'jobs.jsonl'), 'a').write('{"schema": "li2s_s045_job/v1", "job": "E4')
+    moved = fix_tail(Rft, log=quiet)
+    chk(moved == [('jobs.jsonl', len('{"schema": "li2s_s045_job/v1", "job": "E4'))] and len(dft_load(ctx, meta4, p4, Rft)) == 4,
+        '㉗ fix-tail — 잡 기록 (jobs.jsonl) 의 잘린 꼬리도 .torn 으로 옮긴다')
+    # ㉘ 비용 (segments.tsv · 심장 박동) · GPU 표본
+    Rt = os.path.join(T, 'cost')
+    os.makedirs(os.path.join(Rt, 'jobs', 'E4_Se'))
+    open(os.path.join(Rt, 'segments.tsv'), 'w').write('E4_Se\tE4_Se\t1\t1000\t\tstart\nE4_Se\tE4_Se\t1\t1000\t1600\tend rc=0\n'
+                                                      'E4_CuI\tE4_CuI\t1\t2000\t\tstart\nE4_Se\tE4_Se\t2\t5000\t\tstart\nbad line\n')
+    os.makedirs(os.path.join(Rt, 'jobs', 'E4_CuI'))
+    open(os.path.join(Rt, 'jobs', 'E4_CuI', 'hb_E4_CuI.seg1'), 'w').write('2300\n')
+    chk(dft_cost(Rt) == 600 + 300 + 0, '㉘ 비용 — 끝난 조각 (끝 − 시작) + 끊긴 조각은 마지막 심장 박동까지 + 박동 없는 조각 0 · 못 읽는 줄은 건너뜀')
+    open(os.path.join(Rt, 'gpumem.csv'), 'w').write('1700000000, 3800, 18, ok\n1700000030, 17900, 95, ok\n1700000060, -, -, 조회 실패 (종료 124)\n'
+                                                    '1700000090, 2 1, 5, 정수 아님\n1700000120, 20000, 5, 표본 실패\n')
+    gs = _gpu_samples(Rt)
+    chk(gs == {'mem_used_MiB_max': 17900, 'samples': 5, 'failed_samples': 3, 'failed_states': ['조회 실패 (종료 124)', '정수 아님', '표본 실패']},
+        '㉘ GPU 표본 — 최대 메모리 (ok 줄만) · 실패 표본은 시각과 상태 그대로 센다 (버리지 않는다)')
+    # ㉙ S0-3 원자료 (장난감으로 끝까지 돈 묶음)
+    K3 = os.path.join(T, 'k3', 'kgy_s03')
+    ks3 = _fake_s03_raw(ctx, K, ks, K3, toy)
+    s3 = load_s03_raw(ctx, src, K3, ks3)
+    pick = s3['pick']
+    chk(pick['status'] == 'ok' and sorted(pick['hops']) == ['CuI', 'Zr'] and len(s3['by']) == s3['plan']['n_paths'] == 15,
+        '㉙ S0-3 원자료 — 지문 · 경로 기록 15 다시 검사 · 곡선 판독 다시 셈 · G0 ⑥ 고르기 다시 셈 = e3.json')
+    chk(stops(lambda: load_s03_raw(ctx, src, K3, '0' * 64), '블록 지문'), '㉙ 음성: S0-3 원자료 지문 ≠ 블록 → 멈춤')
+
+    def k3copy(name, edit):
+        d = os.path.join(T, name, 'kgy_s03')
+        shutil.copytree(K3, d)
+        edit(d)
+        return d, resum(d)
+    k3a = k3copy('k3a', lambda d: jed(d, 'neb_collect/e3.json', lambda j: j['g0_6_pick'].update(zr_state='8c' if j['g0_6_pick']['zr_state'] == '4b' else '4b')))
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3a), 'G0 ⑥ 고르기를 다시 세니'), '㉙ 음성: e3.json 의 G0 ⑥ 고르기를 고치면 (다시 센 것과 다름) 멈춤')
+    k3b = k3copy('k3b', lambda d: jed(d, 'export_state.json', lambda j: j.update(verdict='판정 S0-3 멈춤 (사용자 결정)')))
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3b), '기준을 채운'), '㉙ 음성: S0-3 기준을 못 채운 묶음이면 멈춤')
+
+    def tamper_rec(d):
+        p = os.path.join(d, 'neb', 'records.jsonl.gz')
+        L3 = [json.loads(x) for x in gzip.decompress(open(p, 'rb').read()).decode().splitlines()]
+        L3[0]['endpoints']['final']['positions_A'][0][0] += 0.1
+        open(p, 'wb').write(_gz_bytes(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L3).encode()))
+    k3c = k3copy('k3c', tamper_rec)
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3c)), '㉙ 음성: 경로 기록 좌표를 고치면 (해시 · 판독 · 지문) 멈춤')
+
+    def replan(d):
+        jed(d, 'neb_plan.json', lambda j: j['paths'][0].update(multiplicity=j['paths'][0]['multiplicity'] + 1))
+        ps_ = _plan_sha(_read_json(os.path.join(d, 'neb_plan.json')))
+        jed(d, 'neb_meta.json', lambda j: j.update(plan_sha256=ps_))
+        jed(d, 'neb_collect/e3.json', lambda j: j.update(plan_sha256=ps_))
+    k3d = k3copy('k3d', replan)
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3d), '다시 세니 다르다'), '㉙ 음성: S0-3 경로 계획을 고치면 (해시까지 맞춰도) S0 원자료에서 다시 센 것과 달라 멈춤')
+    k3f = k3copy('k3f', lambda d: jed(d, 'software.json', lambda j: j.update(fairchem='2.19.0')))
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3f), 'software.json'), '㉙ 음성: S0-3 의 fairchem 판이 봉인과 다르면 멈춤')
+
+    def reprof(d):
+        pg = os.path.join(d, 'neb', 'records.jsonl.gz')
+        L3 = [json.loads(x) for x in gzip.decompress(open(pg, 'rb').read()).decode().splitlines()]
+        L3[0]['profile']['KRA']['value'] += 0.01
+        open(pg, 'wb').write(_gz_bytes(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in L3).encode()))
+        jed(d, 'neb_collect/e3.json', lambda j: j.update(records_sha256=_records_digest(L3)))
+    k3g = k3copy('k3g', reprof)
+    chk(stops(lambda: load_s03_raw(ctx, src, *k3g), '기록 값으로 다시 셈'), '㉙ 음성: 기록된 곡선 판독을 고치면 (지문까지 맞춰도) 다시 센 것과 달라 멈춤')
+    k3e = os.path.join(T, 'k3e', 'kgy_s03')
+    shutil.copytree(K3, k3e)
+    jed(k3e, 'neb_collect/e3.json', lambda j: j.update(note='x'))
+    chk(stops(lambda: load_s03_raw(ctx, src, k3e, ks3), 'SHA256SUMS'), '㉙ 음성: S0-3 원자료 파일이 SHA256SUMS 와 다르면 멈춤')
+    k0b = kcopy('k0b', lambda d: jed(d, 'collect/qe_collect.json', lambda j: j['roles']['CuI_cstar'].update(scf_out_sha256='1' * 64)))
+    src_b = load_src_e4(ctx, *k0b)
+    chk(stops(lambda: load_s03_raw(ctx, src_b, K3, ks3), '사슬이 끊겼다'), '㉙ 음성: S0-3 이 쓴 S0 원자료 지문 ≠ 이번 원자료 → 멈춤')
+    # ㉚ S0-5 계획 · 공유 끝점
+    plan5 = dft_plan_s05(ctx, ds, src, s3, P4)
+    P5 = _plan_sha(plan5)
+    zf = pick['hops']['Zr']['family']
+    chk([j['job'] for j in plan5['jobs']] == ['EP_Zr_final', 'EP_CuI_final', 'NEB_Zr_noCI', 'NEB_Zr_CI', 'NEB_CuI_noCI', 'NEB_CuI_CI']
+        and plan5['paths']['Zr']['initial_job'] == f'E4_{zf}' and plan5['paths']['CuI']['initial_job'] == 'E4_CuI'
+        and all(plan5['paths'][k]['uma_final_geometry_hash'] == pick['hops'][k]['final_geometry_hash'] for k in NEB_KEYS)
+        and all(_job(plan5, f'EP_{k}_final')['source_geometry_hash'] == pick['hops'][k]['final_geometry_hash'] for k in NEB_KEYS),
+        '㉚ S0-5 계획 — 끝 끝점 이완 2 (출발 = g0_6_pick 끝 끝점 해시) · NEB no-CI · CI 둘씩 · 시작 끝점 = S0-4 E4 (공유)')
+    chk(stops(lambda: dft_plan_s05(ctx, ds, src, s3, '0' * 64), 'S0-4 계획 해시'), '㉚ 음성: S0-4 계획 해시 ≠ 블록 → 멈춤')
+    s3x = copy.deepcopy(s3)
+    s3x['pick']['hops']['CuI']['final_geometry_hash'] = '0' * 64
+    chk(stops(lambda: dft_plan_s05(ctx, ds, src, s3x, P4), '끝 끝점 geometry_hash'), '㉚ 음성: 끝점 기하 (해시) ≠ g0_6_pick → 바로 멈춤')
+    for tag, edit, needle in (('initial', lambda s_: s_['pick']['hops']['Zr'].update(cstar_geometry_hash='0' * 64), '시작 끝점 geometry_hash'),
+                              ('state', lambda s_: s_['by'][s_['pick']['hops']['Zr']['path_id']].update(state='flagged'), 'ok 가 아니거나'),
+                              ('site', lambda s_: s_['by'][s_['pick']['hops']['CuI']['path_id']]['endpoints']['final']['positions_A'][
+                                  s_['by'][s_['pick']['hops']['CuI']['path_id']]['symbols'].index('Cu')].__setitem__(0, 9.9), '자리 검사')):
+        s3t = copy.deepcopy(s3)
+        edit(s3t)
+        chk(stops(lambda: dft_plan_s05(ctx, ds, src, s3t, P4), needle), f'㉚ 음성: S0-3 {tag} 이 고른 홉과 다르면 → 계획을 안 만든다 ({needle})')
+    shared = bind_s04(ctx, plan5, R4)
+    chk(sorted(shared) == ['CuI', 'Zr'] and shared['CuI']['e4_job'] == 'E4_CuI' and shared['Zr']['e4_job'] == f'E4_{zf}',
+        '㉚ 공유 끝점 — S0-4 의 E4 (ok · 출력 지문 = 기록 · 마지막 좌표 해시 = 기록)')
+    Rpid = run_copy('r4_pid', R4)
+    open(os.path.join(Rpid, 'runner.pid'), 'w').write(f'{os.getpid()}\n')
+    chk(stops(lambda: bind_s04(ctx, plan5, Rpid), '아직 돈다'), '㉚ 음성: S0-4 러너가 살아 있으면 S0-5 를 시작하지 않는다')
+    Rto = run_copy('r4_to', R4)
+    open(os.path.join(Rto, 'jobs', 'E4_CuI', 'relax.out'), 'a').write('\n')
+    chk(stops(lambda: bind_s04(ctx, plan5, Rto), 'out_sha256'), '㉚ 음성: S0-4 출력이 기록 뒤에 바뀌면 멈춤')
+    chk(stops(lambda: bind_s04(ctx, plan5, Rg), 'ok 로 기록되지'), '㉚ 음성: 공유 E4 가 ok 가 아니면 S0-5 를 시작하지 않는다')
+    R5 = os.path.join(T, 'r5')
+    chk(stops(lambda: dft_init(ctx, plan5, R5, None), '공유 끝점') and dft_init(ctx, plan5, R5, shared) == 'new'
+        and dft_init(ctx, plan5, R5, None) == 'exists' and dft_init(ctx, plan5, R5, shared) == 'exists'
+        and os.path.exists(os.path.join(R5, 'shared', 'E4_CuI', 'relax.out')),
+        '㉚ S0-5 init — 공유 끝점 사본 shared/ (지문은 dft_meta) · 처음엔 --s04-run 필수 · 다시 붙을 때는 없어도 됨')
+    chk(stops(lambda: dft_init(ctx, plan5, R4, shared), '는 S04 실행 폴더다') and stops(lambda: bind_s04(ctx, plan5, R5), '단계 · 계획 해시'),
+        '㉚ 음성: S0-4 폴더에 S0-5 를 섞지 않는다 · S0-5 폴더를 S0-4 로 묶지 않는다')
+    R5i = os.path.join(T, 'r5_init')
+    shutil.copytree(R5, R5i)
+    R5t = run_copy('r5_t', R5i)
+    open(os.path.join(R5t, 'shared', 'E4_CuI', 'relax.out'), 'a').write(' ')
+    chk(stops(lambda: load_run_plan(ctx, R5t), 'shared/E4_CuI'), '㉚ 음성: 공유 끝점 사본이 바뀌면 멈춤')
+    m5, p5 = load_run_plan(ctx, R5, P5)
+    for k in NEB_KEYS:
+        nx5 = dft_next(ctx, m5, p5, R5, log=quiet)
+        chk(nx5['JOB'] == f'EP_{k}_final' and nx5['SPCHECK'] == '0', f'㉚ 다음 잡 EP_{k}_final (첫 SCF 대조 없음)') if k == 'Zr' else None
+        finalize_job(ctx, m5, p5, R5, put_relax(R5, p5, f'EP_{k}_final'), log=quiet)
+    # ㉛ NEB
+    nn = dft_next(ctx, m5, p5, R5, log=quiet)
+    D5 = os.path.join(R5, 'jobs', 'NEB_Zr')
+    prep = _read_json(os.path.join(D5, 'prep_neb_noci.json'))
+    chk(nn['JOB'] == 'NEB_Zr_noCI' and nn['BIN'] == 'neb' and nn['MODE'] == 'fresh' and os.path.exists(os.path.join(D5, 'neb.in'))
+        and prep['input_sha256'] == S._sha256_file(os.path.join(D5, 'neb.in')) and 0.5 < prep['moving_disp_A'] / (p5['a_conv_A'] / 2) < 1.5,
+        '㉛ NEB no-CI 입력 — 끝점 둘 (공유 E4 · EP 기록) · 지문 prep · 뛰는 Li ≈ a/2')
+    keep_ep = globals()['_neb_endpoints']
+
+    def ep_moved(*a):
+        sy, pi, pf_, gi, gf = keep_ep(*a)
+        pf_ = copy.deepcopy(pf_)
+        pf_[0 if p5['paths']['Zr']['moving_atom'] != 0 else 1][2] += 1.2
+        return sy, pi, pf_, gi, gf
+    globals()['_neb_endpoints'] = ep_moved
+    try:
+        Rm = run_copy('r5_m', R5)
+        os.unlink(os.path.join(Rm, 'jobs', 'NEB_Zr', 'prep_neb_noci.json'))
+        chk(stops(lambda: prepare_neb(ctx, m5, p5, Rm, _job(p5, 'NEB_Zr_noCI')), '이어지지 않는다'),
+            '㉛ 음성: 끝점 둘에서 뛰는 Li 밖 원자가 1.0 Å 넘게 다르면 (감긴 좌표) NEB 를 만들지 않는다')
+    finally:
+        globals()['_neb_endpoints'] = keep_ep
+
+    def put_neb(R, name, out, inp=None, **kw):
+        D = os.path.join(R, 'jobs', name)
+        txt = []
+        how = _fake_neb_files(D, open(os.path.join(D, inp or ('neb.in' if out == 'neb.out' else 'neb_ci.in')), encoding='utf-8').read(),
+                              write=txt.append, **kw)
+        open(os.path.join(D, out), 'w', encoding='utf-8').write('\n'.join(txt) + '\n')
+        return how
+    Rtn = run_copy('r5_tn', R5)
+    open(os.path.join(Rtn, 'jobs', 'NEB_Zr', 'neb.in'), 'a').write('\n')
+    chk(stops(lambda: dft_next(ctx, *load_run_plan(ctx, Rtn), Rtn, log=quiet), '처음 만든 때'), '㉛ 음성: neb.in 이 처음 만든 때 (prep 지문) 와 다르면 멈춤')
+    Rn = {tag: run_copy(f'r5_{tag}', R5) for tag in ('two', 'max', 'gpu', 'stop', 'crash', 'nver', 'ci', 'noimg', 'istep', 'nopath')}
+    for tag, needle in (('nver', 'NEB 판 7.3'), ('ci', 'CI_scheme'), ('noimg', '상 PW.out 이 없다'), ('istep', '.path 상')):
+        Rq_ = Rn[tag]
+        mq_, pq_ = load_run_plan(ctx, Rq_)
+        Dq = os.path.join(Rq_, 'jobs', 'NEB_Zr')
+        if tag == 'ci':
+            open(os.path.join(Dq, 'neb_x.in'), 'w').write(open(os.path.join(Dq, 'neb.in')).read().replace("CI_scheme       = 'no-CI'", "CI_scheme       = 'auto'"))
+        put_neb(Rq_, 'NEB_Zr', 'neb.out', inp='neb_x.in' if tag == 'ci' else None, **({'version': '7.3'} if tag == 'nver' else {}))
+        if tag == 'noimg':
+            shutil.rmtree(os.path.join(Dq, 'tmp'))
+        if tag == 'istep':
+            pth_ = parse_neb_path(open(os.path.join(Dq, 'neb_zr.path')).read())
+            open(os.path.join(Dq, 'neb_zr.path'), 'w').write(_fake_neb_path_text(pth_['istep'] + 1, pth_['nstep'], pth_['positions_A'], pth_['energies_eV']))
+        code, st_ = finalize_job(ctx, mq_, pq_, Rq_, _job(pq_, 'NEB_Zr_noCI'), log=quiet)
+        rq_ = next(r for r in dft_load(ctx, mq_, pq_, Rq_) if r['job'] == 'NEB_Zr_noCI')
+        chk(st_ == 'failed' and needle in rq_['reason'], f'㉛ 음성: NEB {needle} → failed')
+    chk(put_neb(R5, 'NEB_Zr', 'neb.out') == 'conv' and finalize_job(ctx, m5, p5, R5, _job(p5, 'NEB_Zr_noCI'), log=quiet) == (0, 'ok'),
+        '㉛ NEB no-CI 수렴 → ok (판 · CI 차례 · 상 PW.out GPU 줄 · .path 반복 = 출력 · .path 에너지 = 표)')
+    Rnp = Rn['nopath']
+    mnp, pnp = load_run_plan(ctx, Rnp)
+    put_neb(Rnp, 'NEB_Zr', 'neb.out')
+    finalize_job(ctx, mnp, pnp, Rnp, _job(pnp, 'NEB_Zr_noCI'), log=quiet)
+    os.unlink(os.path.join(Rnp, 'jobs', 'NEB_Zr', 'neb_zr.path'))
+    chk(stops(lambda: dft_next(ctx, mnp, pnp, Rnp, log=quiet), '.path 가 없다'), '㉛ 음성: no-CI 가 남긴 .path 가 없으면 CI 를 시작하지 않는다')
+    nci = dft_next(ctx, m5, p5, R5, log=quiet)
+    cin = open(os.path.join(D5, 'neb_ci.in'), encoding='utf-8').read()
+    chk(nci['JOB'] == 'NEB_Zr_CI' and nci['MODE'] == 'restart' and nci['INPUT'] == 'neb_ci.in' and "CI_scheme       = 'auto'" in cin,
+        '㉛ 다음 잡 NEB CI — neb_ci.in (CI auto · restart · no-CI 의 .path 위) · neb.in 과 두 줄만 다름')
+    put_neb(R5, 'NEB_Zr', 'neb_ci.out')
+    code, st_ = finalize_job(ctx, m5, p5, R5, _job(p5, 'NEB_Zr_CI'), log=quiet)
+    rci = next(r for r in dft_load(ctx, m5, p5, R5) if r['job'] == 'NEB_Zr_CI')
+    prc = rci['result']['profile']
+    chk(st_ == 'ok' and prc['n_peaks'] == 1 and prc['escape']['status'] == 'ok' and rci['result']['ci_ran'] and rci['result']['climbing_image'] == 4
+        and rci['result']['iterations'] == 4 and rci['result']['hop_check_line'],
+        '㉛ NEB CI 수렴 → ok (봉우리 하나 · 구경꾼 · 끝점 = 입력 끝점 · 기어오른 상 · 반복 합 · 홉 수 검산 한 줄)')
+    for tag, kw, want, needle in (('two', dict(mode='twopeak'), 'flagged', '안장점 하나 아님'), ('max', dict(mode='maxsteps'), 'failed', 'NEB 미수렴'),
+                                  ('gpu', dict(mode='nogpu'), 'failed', 'GPU 줄 없음')):
+        Rq_ = Rn[tag]
+        mq_, pq_ = load_run_plan(ctx, Rq_)
+        dft_next(ctx, mq_, pq_, Rq_, log=quiet)
+        if tag == 'two':
+            put_neb(Rq_, 'NEB_Zr', 'neb.out')
+            finalize_job(ctx, mq_, pq_, Rq_, _job(pq_, 'NEB_Zr_noCI'), log=quiet)
+            dft_next(ctx, mq_, pq_, Rq_, log=quiet)
+            put_neb(Rq_, 'NEB_Zr', 'neb_ci.out', **kw)
+            jn = 'NEB_Zr_CI'
+        else:
+            put_neb(Rq_, 'NEB_Zr', 'neb.out', **kw)
+            jn = 'NEB_Zr_noCI'
+        code, st_ = finalize_job(ctx, mq_, pq_, Rq_, _job(pq_, jn), log=quiet)
+        rq_ = next(r for r in dft_load(ctx, mq_, pq_, Rq_) if r['job'] == jn)
+        chk(st_ == want and (needle in (rq_['reason'] or '') or needle in rq_['flags']), f'㉛ 음성: {needle} → {want}')
+    nmx = dft_next(ctx, *load_run_plan(ctx, Rn['max']), Rn['max'], log=quiet)
+    rmx = {r['job']: r for r in dft_load(ctx, *load_run_plan(ctx, Rn['max']), Rn['max'])}
+    chk(nmx['JOB'] == 'NEB_CuI_noCI' and rmx['NEB_Zr_CI']['state'] == 'skipped' and '앞 잡 NEB_Zr_noCI 이 failed' in rmx['NEB_Zr_CI']['reason'],
+        '㉛ 앞 잡 (no-CI) 이 failed → CI 는 skipped 로 적고 다른 경로 (CuI) 로 간다')
+    Rs5 = Rn['stop']
+    ms5, ps5 = load_run_plan(ctx, Rs5)
+    dft_next(ctx, ms5, ps5, Rs5, log=quiet)
+    put_neb(Rs5, 'NEB_Zr', 'neb.out', stop=lambda it: it >= 2)
+    ns5 = dft_next(ctx, ms5, ps5, Rs5, log=quiet)
+    rres = open(os.path.join(Rs5, 'jobs', 'NEB_Zr', 'neb_resume.in'), encoding='utf-8').read()
+    chk(ns5['JOB'] == 'NEB_Zr_noCI' and ns5['MODE'] == 'restart' and ns5['INPUT'] == 'neb_resume.in' and ns5['SEG'] == '2'
+        and rres == restart_variant(open(os.path.join(Rs5, 'jobs', 'NEB_Zr', 'neb.in'), encoding='utf-8').read(), 'neb_noci')
+        and os.path.isdir(os.path.join(Rs5, 'jobs', 'NEB_Zr', 'tmp')),
+        '㉛ 깨끗이 멈춘 NEB no-CI → .path 에서 restart (from_scratch → restart 한 줄 · 상 스크래치는 둔다)')
+    put_neb(Rs5, 'NEB_Zr', 'neb.out', inp='neb_resume.in')
+    ld = open(os.path.join(Rs5, 'jobs', 'NEB_Zr', 'neb.out'), encoding='utf-8').read()
+    chk(finalize_job(ctx, ms5, ps5, Rs5, _job(ps5, 'NEB_Zr_noCI'), log=quiet) == (0, 'ok') and 'iteration   3' in ld,
+        '㉛ 이어 돈 NEB no-CI → 반복 번호를 이어 수렴 → ok (조각 둘)')
+    Rc5 = Rn['crash']
+    mc5, pc5 = load_run_plan(ctx, Rc5)
+    dft_next(ctx, mc5, pc5, Rc5, log=quiet)
+    put_neb(Rc5, 'NEB_Zr', 'neb.out', mode='crash')
+    nc5 = dft_next(ctx, mc5, pc5, Rc5, log=quiet)
+    chk(nc5['MODE'] == 'restart' and not os.path.isdir(os.path.join(Rc5, 'jobs', 'NEB_Zr', 'tmp'))
+        and os.path.exists(os.path.join(Rc5, 'jobs', 'NEB_Zr', 'neb_zr.path')),
+        '㉛ 끊긴 NEB no-CI (반복 하나 끝남) → 상 스크래치만 지우고 .path 에서 restart')
+    for tag in ('CuI',):
+        nq = dft_next(ctx, m5, p5, R5, log=quiet)
+        put_neb(R5, f'NEB_{tag}', 'neb.out')
+        finalize_job(ctx, m5, p5, R5, _job(p5, nq['JOB']), log=quiet)
+        nq = dft_next(ctx, m5, p5, R5, log=quiet)
+        put_neb(R5, f'NEB_{tag}', 'neb_ci.out')
+        finalize_job(ctx, m5, p5, R5, _job(p5, nq['JOB']), log=quiet)
+    body5 = dft_collect(ctx, m5, p5, R5, log=quiet)
+    chk(sorted(body5['paths']) == ['CuI', 'Zr'] and all(v['state'] == 'ok' and v['dft']['escape']['status'] == 'ok' for v in body5['paths'].values())
+        and body5['paths']['CuI']['initial']['geometry_hash'] == m5['shared']['CuI']['geometry_hash']
+        and verdict(R5).startswith('판정 S0-5 기준 채움 (잡 6/6 ok'),
+        '㉛ 회수 — e3_dft.json 두 경로 (DFT 탈출 · UMA 쪽 · 시작 = 공유 E4 · 끝 = EP) · 판정 줄 S0-5 기준 채움')
+    out5 = os.path.join(T, 'exp5')
+    st5 = export_s045(ctx, R5, out5, log=quiet)
+    chk(st5['collect'] and os.path.exists(os.path.join(out5, 'shared', 'E4_CuI', 'relax.out.gz'))
+        and os.path.exists(os.path.join(out5, 'jobs', 'NEB_Zr', 'neb_zr.path')) and os.path.exists(os.path.join(out5, 'jobs', 'NEB_Zr', 'neb_ci.out.gz'))
+        and any(fn.endswith('PW.out.gz') for fn in os.listdir(os.path.join(out5, 'jobs', 'NEB_Zr', 'images'))),
+        '㉛ 내보내기 S0-5 — 공유 끝점 사본 · .path · NEB 출력 (gz) · 상 PW.out (gz)')
+
+
+def _try(fn):
+    try:
+        return fn()
+    except Exception as e:
+        return e
 
 
 if __name__ == '__main__':
