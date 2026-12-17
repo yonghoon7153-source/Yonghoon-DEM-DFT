@@ -1,0 +1,9 @@
+{"id": "M00", "rc": 0, "failed": [], "ran": "78", "summary": "OK (skipped=2)"}
+{"id": "M03", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M11", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M21", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M26", "rc": 1, "failed": ["test_73_v08_keeps_the_adopted_plan"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M30", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M31", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy"], "ran": "78", "summary": "FAILED (failures=2, skipped=2)"}
+{"id": "M32", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy"], "ran": "78", "summary": "FAILED (failures=2, skipped=2)"}
+{"id": "M33", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy"], "ran": "78", "summary": "FAILED (failures=1, skipped=2)"}

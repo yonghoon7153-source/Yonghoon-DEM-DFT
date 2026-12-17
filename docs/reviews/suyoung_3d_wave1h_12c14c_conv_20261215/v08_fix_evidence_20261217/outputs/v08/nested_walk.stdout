@@ -1,0 +1,12 @@
+v0.8
+{"reasons": [], "status": "OK", "test": "zero"}
+{"reasons": ["recomputed:raw_number_underflow:c1r_roll.rel_tau2_raw"], "status": "TECH_ERROR", "test": "tiny"}
+{"reasons": ["recomputed:raw_number_type:c1r_roll.rel_tau2_raw"], "status": "TECH_ERROR", "test": "tuple"}
+{"reasons": ["c1r_missing"], "status": "TECH_ERROR", "test": "text-as-record"}
+{"containers": 1, "errors": 0, "leaves": 2, "test": "shared"}
+{"containers": 4, "errors": 0, "leaves": 16, "test": "shared"}
+{"containers": 8, "errors": 0, "leaves": 256, "test": "shared"}
+{"containers": 12, "errors": 0, "leaves": 4096, "test": "shared"}
+{"containers": 16, "errors": 0, "leaves": 65536, "test": "shared"}
+{"errors": ["raw_number_type:1"], "hits": 1, "test": "cycle"}
+{"errors": [], "hits": 1, "test": "deep"}

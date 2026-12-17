@@ -1,0 +1,30 @@
+{"id": "M00", "rc": 0, "failed": [], "ran": "77", "summary": "OK (skipped=2)"}
+{"id": "M01", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy"], "ran": "77", "summary": "FAILED (failures=2, skipped=2)"}
+{"id": "M02", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M03", "rc": 0, "failed": [], "ran": "77", "summary": "OK (skipped=2)"}
+{"id": "M04", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M05", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy", "test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=3, skipped=2)"}
+{"id": "M06", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (errors=1, skipped=2)"}
+{"id": "M07", "rc": 1, "failed": ["test_62_api_takes_named_value_types_only", "test_66_api_values_are_of_a_named_type_before_any_walk", "test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy", "test_71_unload_status_and_top_level_type_run_no_record_code", "test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=6, skipped=2)"}
+{"id": "M08", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M09", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M10", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M11", "rc": 0, "failed": [], "ran": "77", "summary": "OK (skipped=2)"}
+{"id": "M12", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M13", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M14", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M15", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M16", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (errors=1, skipped=2)"}
+{"id": "M17", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M18", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M19", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (errors=1, skipped=2)"}
+{"id": "M20", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M21", "rc": 0, "failed": [], "ran": "77", "summary": "OK (skipped=2)"}
+{"id": "M22", "rc": 1, "failed": ["test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M23", "rc": 1, "failed": ["test_70_api_records_are_read_through_one_plain_copy", "test_71_unload_status_and_top_level_type_run_no_record_code"], "ran": "77", "summary": "FAILED (failures=2, skipped=2)"}
+{"id": "M24", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M25", "rc": 1, "failed": ["test_67_a_refused_value_is_read_no_further", "test_70_api_records_are_read_through_one_plain_copy"], "ran": "77", "summary": "FAILED (failures=2, skipped=2)"}
+{"id": "M26", "rc": 0, "failed": [], "ran": "77", "summary": "OK (skipped=2)"}
+{"id": "M27", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M28", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}
+{"id": "M29", "rc": 1, "failed": ["test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk"], "ran": "77", "summary": "FAILED (failures=1, skipped=2)"}

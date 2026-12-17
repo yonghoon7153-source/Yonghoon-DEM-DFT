@@ -1,0 +1,88 @@
+diff -r v07/api.stdout v08/api.stdout
+1c1
+< tool v0.7 python 3.13.18 numpy 2.5.3
+---
+> tool v0.8 python 3.13.18 numpy 2.5.3
+13c13
+< {"action": "separate_12c_qualification_registration_first_author", "both": true, "case": "str-scalar", "codes": [], "completion_h1": true, "field": "CANARY_extra", "float_calls_counted": 0, "gates": ["GO", "GO"], "mechanical_h1": true, "raw": null, "rel_present": true, "run": "THIS_RUN", "scope": "FULL", "states": 4, "tau_pairs": ["s101:", "s202:"]}
+---
+> {"action": "separate_12c_qualification_registration_first_author", "both": true, "case": "str-scalar", "codes": [], "completion_h1": false, "field": "CANARY_extra", "float_calls_counted": 0, "gates": ["GO", "GO"], "mechanical_h1": false, "raw": null, "rel_present": true, "run": "THIS_RUN", "scope": "FULL", "states": 4, "tau_pairs": ["s101:", "s202:"]}
+diff -r v07/binding.stdout v08/binding.stdout
+1c1
+< v0.7
+---
+> v0.8
+diff -r v07/check.stdout v08/check.stdout
+11c11
+<   "tool_version": "v0.7",
+---
+>   "tool_version": "v0.8",
+19c19
+<   "wave1h_tool_sha256": "fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654",
+---
+>   "wave1h_tool_sha256": "62ed52e15562b1df7e56f00b5d0989cd799e8d1bcc6f183132c85d17ddb52a86",
+diff -r v07/compare.stdout v08/compare.stdout
+1c1
+< v0.7
+---
+> v0.8
+diff -r v07/count.stdout v08/count.stdout
+1c1
+< tool v0.7 gate_storage_digits {"f_am_top_hold_end": 4, "ke_am_over_wext_target": 6, "ke_se_over_wext_target": 6, "p_bot_at_target_gpa": 5, "p_bot_hold_last25_gpa": 5, "p_top_at_target_gpa": 5, "p_top_hold_last25_gpa": 5, "phi_deformed_j_load": 5, "w_ext_load": 8}
+---
+> tool v0.8 gate_storage_digits {"f_am_top_hold_end": 4, "ke_am_over_wext_target": 6, "ke_se_over_wext_target": 6, "p_bot_at_target_gpa": 5, "p_bot_hold_last25_gpa": 5, "p_top_at_target_gpa": 5, "p_top_hold_last25_gpa": 5, "phi_deformed_j_load": 5, "w_ext_load": 8}
+diff -r v07/fields.stdout v08/fields.stdout
+1c1
+< v0.7
+---
+> v0.8
+7,10c7,10
+< {"both": true, "calls": [], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "text-as-int", "withheld": false}
+< {"both": true, "calls": ["int", "int", "int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "count-fraction", "withheld": false}
+< {"both": true, "calls": ["int", "int", "int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "count-tiny", "withheld": false}
+< {"both": true, "calls": ["int", "int"], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "ratio", "withheld": false}
+---
+> {"both": false, "calls": [], "code": ["s101_14c:invalid_type"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "text-as-int", "withheld": true}
+> {"both": false, "calls": [], "code": ["s101_14c:invalid_type"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "count-fraction", "withheld": true}
+> {"both": false, "calls": [], "code": ["s101_14c:invalid_type"], "completion": "TECH_ERROR", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "count-tiny", "withheld": true}
+> {"both": false, "calls": [], "code": ["s101_14c:voxel_downsample_not_1"], "completion": "PASS", "file_count": 4, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "FULL", "t": "TECH_ERROR", "test": "ratio", "withheld": true}
+12c12
+< {"calls": [], "exception": "AttributeError", "frames": [["suyoung_3d_wave1h.py", 2985], ["suyoung_3d_wave1h.py", 2774], ["suyoung_3d_wave1g.py", 1080]], "test": "unload-map"}
+---
+> {"both": true, "calls": [], "code": [], "completion": "PASS", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "unload-map", "withheld": false}
+17,18c17,18
+< {"both": false, "calls": ["class"], "code": ["s101_14c:raw_number_type"], "completion": "TECH_ERROR", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "bad-root", "withheld": true}
+< {"both": true, "calls": [], "code": [], "completion": "TECH_ERROR", "file_count": 4, "m": "GO", "next": "separate_12c_qualification_registration_first_author", "published_delta": true, "scope": "FULL", "t": "GO", "test": "record-tiny", "withheld": false}
+---
+> {"both": false, "calls": [], "code": ["s101:invalid_receipt_type"], "completion": "TECH_ERROR", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "bad-root", "withheld": true}
+> {"both": false, "calls": [], "code": ["s101:invalid_receipt_type"], "completion": "TECH_ERROR", "file_count": 2, "m": "TECH_ERROR", "next": "stop_report_to_first_author", "published_delta": false, "scope": "PARTIAL_NPZ_NOT_CHECKED", "t": "TECH_ERROR", "test": "record-tiny", "withheld": true}
+diff -r v07/nested.stdout v08/nested.stdout
+1c1
+< v0.7
+---
+> v0.8
+5,12c5
+< {"reasons": [], "status": "OK", "test": "text-as-record"}
+< {"containers": 1, "errors": 0, "leaves": 2, "test": "shared"}
+< {"containers": 4, "errors": 0, "leaves": 16, "test": "shared"}
+< {"containers": 8, "errors": 0, "leaves": 256, "test": "shared"}
+< {"containers": 12, "errors": 0, "leaves": 4096, "test": "shared"}
+< {"containers": 16, "errors": 0, "leaves": 65536, "test": "shared"}
+< {"errors": ["raw_number_type:1"], "hits": 1, "test": "cycle"}
+< {"errors": [], "hits": 1, "test": "deep"}
+---
+> {"reasons": ["c1r_missing"], "status": "TECH_ERROR", "test": "text-as-record"}
+diff -r v07/nested_walk.stdout v08/nested_walk.stdout
+1c1
+< v0.7
+---
+> v0.8
+5c5
+< {"reasons": [], "status": "OK", "test": "text-as-record"}
+---
+> {"reasons": ["c1r_missing"], "status": "TECH_ERROR", "test": "text-as-record"}
+diff -r v07/trace.stdout v08/trace.stdout
+1c1
+< tool v0.7
+---
+> tool v0.8
