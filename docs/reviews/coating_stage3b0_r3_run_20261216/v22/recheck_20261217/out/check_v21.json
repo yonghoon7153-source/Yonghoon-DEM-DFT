@@ -1,0 +1,130 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R3-LA-C2",
+  "prior_amendments": [
+    "G3B0-R2-C1",
+    "GC-1"
+  ],
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_note": "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정) · v2.3 → r2 → r3 · 결과 전 시험 = 코팅 경로에서 계산된 적 없는 시드 s404 의 칸",
+  "registration_doc": "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+  "status": "CHECK_R3_OK",
+  "registration": "coating_stage3b0_r3_7disk_baseline_20261216_v1",
+  "study_scope": "STAGE3B0_R3_7DISK_BASELINE_NU_FIXED_C2",
+  "n_arms": 9,
+  "arms": [
+    {
+      "tag": "R1",
+      "arm_id": "S3B0R3_C18_MU50_DT36_S404",
+      "cells": 18,
+      "seed": 404,
+      "dt_hex": "0x1.3a109b750f4b7p-12",
+      "nu_exact": "1/2",
+      "planned_steps": 52660
+    },
+    {
+      "tag": "R2",
+      "arm_id": "S3B0R3_C24_MU50_DT24H_S404",
+      "cells": 24,
+      "seed": 404,
+      "dt_hex": "0x1.d718e92f96f13p-13",
+      "nu_exact": "1/2",
+      "planned_steps": 70213
+    },
+    {
+      "tag": "R3",
+      "arm_id": "S3B0R3_C36_MU50_DT36H_S404",
+      "cells": 36,
+      "seed": 404,
+      "dt_hex": "0x1.3a109b750f4b7p-13",
+      "nu_exact": "1/2",
+      "planned_steps": 105319
+    },
+    {
+      "tag": "R4",
+      "arm_id": "S3B0R3_C18_MU50_DT36H_S404",
+      "cells": 18,
+      "seed": 404,
+      "dt_hex": "0x1.3a109b750f4b7p-13",
+      "nu_exact": "1/4",
+      "planned_steps": 105319
+    },
+    {
+      "tag": "R5",
+      "arm_id": "S3B0R3_C24_MU50_DT24Q_S404",
+      "cells": 24,
+      "seed": 404,
+      "dt_hex": "0x1.d718e92f96f13p-14",
+      "nu_exact": "1/4",
+      "planned_steps": 140425
+    },
+    {
+      "tag": "R6",
+      "arm_id": "S3B0R3_C36_MU50_DT36Q_S404",
+      "cells": 36,
+      "seed": 404,
+      "dt_hex": "0x1.3a109b750f4b7p-14",
+      "nu_exact": "1/4",
+      "planned_steps": 210635
+    },
+    {
+      "tag": "R7",
+      "arm_id": "S3B0R3_C36_MU50_DT36H_S202",
+      "cells": 36,
+      "seed": 202,
+      "dt_hex": "0x1.3a109b750f4b7p-13",
+      "nu_exact": "1/2",
+      "planned_steps": 105319
+    },
+    {
+      "tag": "R8",
+      "arm_id": "S3B0R3_C36_MU50_DT36H_S101",
+      "cells": 36,
+      "seed": 101,
+      "dt_hex": "0x1.3a109b750f4b7p-13",
+      "nu_exact": "1/2",
+      "planned_steps": 105319
+    },
+    {
+      "tag": "R9",
+      "arm_id": "S3B0R3_C48_MU50_DT48H_S404",
+      "cells": 48,
+      "seed": 404,
+      "dt_hex": "0x1.d718e92f96f13p-14",
+      "nu_exact": "1/2",
+      "planned_steps": 140425
+    }
+  ],
+  "locked_3a_3b_ok": true,
+  "frozen_pins_ok": true,
+  "engine_sources_ok": true,
+  "geometry_s404": {
+    "pass": true,
+    "rule_pass_count": 4,
+    "mismatches": [],
+    "rule": "registered grid rule 4/4 + record equality (floats strict relative 1e-12 · zero exact · ints / strings / lists exact)"
+  },
+  "python_version": "3.13.18",
+  "numpy_version": "2.5.3",
+  "env_key": {
+    "python_version": "3.13.18",
+    "numpy_version": "2.5.3",
+    "blas_name": "scipy-openblas",
+    "blas_version": [
+      "0",
+      "3",
+      "34",
+      "106",
+      "0"
+    ],
+    "blas_core": "SkylakeX",
+    "cpu_model": "Intel(R) Xeon(R) Processor at 2.30GHz"
+  },
+  "env_key_complete": true,
+  "locked_core_files": 15,
+  "errors": []
+}

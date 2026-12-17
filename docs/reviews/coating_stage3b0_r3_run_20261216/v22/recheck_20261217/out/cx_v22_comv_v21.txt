@@ -1,0 +1,2 @@
+walk_paths_for_NaN_component: ["per_disk_separation[0].separation_com_v[0]"]
+regex_refuses_component_path: "n/a (v21)"

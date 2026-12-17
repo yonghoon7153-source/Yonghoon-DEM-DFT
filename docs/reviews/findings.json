@@ -27041,12 +27041,12 @@
   {
    "id": "R3PA-P101",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "open",
    "owner": "claude",
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2 (5e49b91a4) · 시험 (dc7c6889d) · 작업 트리 f45918319 · 근거 = 비준 등록 v0.4 · v1 두 창 판정문 · 대조표 · diff (고친 사람 설명 안 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_v2_preattack_20261217/README.md",
    "title": "비유한 기록의 내용이 단계표 · 영수증 저장값과 대조되지 않음 — 모순 기록 (단계표에 없는 단계 · 모르는 칸 · 걸음 불일치 · 범위 밖 걸음 · 반환 기록인데 저장값 유한) 이 TECH-팔 증거로 받아지고 두 판에 같으면 결정론적 FAIL (L · C · NEG) → 3B0_R3_HOLD (등록 §6-4 = 기록 결함은 TECH-도구 · FAIL 로 바꾸지 않음 · 기대 3B0_R3_TECH_HOLD)",
-   "note": "보고서 REPORT.md §2 PA-P1-01 (C04a–f · C10 · C10s) · 세션 직접 재현 12-17 (scripts/cx_records3.py · R3 P_bar_W 저장값 0.4900950242573405 → GATE C · R8 n_attached 저장값 0 → GATE NEG · 둘 다 --verify-out rc 0) · 정직한 흐름 = 기록기의 결정론적 결함 · 손 편집에서만 [추론] · 최소 고침 = 기록 꼴 검사 뒤 기록 ↔ 영수증 대조 하나 (걸음 자리 = 단계표 결속 · r2_return · observer 자리 = 그 경로 저장값 null · core_return = r2 가 옮긴 키만) → 어긋나면 TECH-도구 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 정제 전 기록 ↔ 단계표 · 영수증 대조 · 어긋나면 NONFINITE_RECORD_CONTRADICTS_RECEIPT = TECH-도구 (두 판이어도 FAIL 아님) · 시험 test_71+ (v2 빨강 → v2.1 통과) · README §13-1 · 사전 공격 반례 C04a–f · C10 · C10s 다시 돌림 = §13-2 · 독립 재확인 · Codex 한 창 재확인 전 · 내부 독립 재확인 (12-17 · docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md §1) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 결과 사슬 대조 → R3RC-P101 · v2.2 에서 (1저자 12-17 \"코팅 권고대로\" Q2) · 남은 것 (R3RC-P101) 고침 = v2.2 (12-17 · baaaf1084) → claimed_fixed_sha = baaaf1084 (옛 1a4ef53de = v2.1 몫) · 닫힘 확인 = 독립 짧은 재확인 → Codex 한 창 재확인",
+   "note": "보고서 REPORT.md §2 PA-P1-01 (C04a–f · C10 · C10s) · 세션 직접 재현 12-17 (scripts/cx_records3.py · R3 P_bar_W 저장값 0.4900950242573405 → GATE C · R8 n_attached 저장값 0 → GATE NEG · 둘 다 --verify-out rc 0) · 정직한 흐름 = 기록기의 결정론적 결함 · 손 편집에서만 [추론] · 최소 고침 = 기록 꼴 검사 뒤 기록 ↔ 영수증 대조 하나 (걸음 자리 = 단계표 결속 · r2_return · observer 자리 = 그 경로 저장값 null · core_return = r2 가 옮긴 키만) → 어긋나면 TECH-도구 · 실행 우선 (11-16 Q2) = 알려진 한계 · 고칠지 (v2.1 · 시험 먼저) = 1저자 Q1 (12-17) · 닫힘 확인 = Codex 한 창 재확인 · v2.1 (12-17) = 정제 전 기록 ↔ 단계표 · 영수증 대조 · 어긋나면 NONFINITE_RECORD_CONTRADICTS_RECEIPT = TECH-도구 (두 판이어도 FAIL 아님) · 시험 test_71+ (v2 빨강 → v2.1 통과) · README §13-1 · 사전 공격 반례 C04a–f · C10 · C10s 다시 돌림 = §13-2 · 독립 재확인 · Codex 한 창 재확인 전 · 내부 독립 재확인 (12-17 · docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md §1) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 결과 사슬 대조 → R3RC-P101 · v2.2 에서 (1저자 12-17 \"코팅 권고대로\" Q2) · 남은 것 (R3RC-P101) 고침 = v2.2 (12-17 · baaaf1084) → claimed_fixed_sha = baaaf1084 (옛 1a4ef53de = v2.1 몫) · 닫힘 확인 = 독립 짧은 재확인 → Codex 한 창 재확인 · v2.2 독립 재확인 (12-17 · docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/README.md) = 부분 → 재개방 (claimed_fixed_sha 유지) · 이름 붙은 반례 B1a · B1b · B1c · B2a · B2b · B3 · B4 = TECH_HOLD rc 2 로 닫힘 · 남은 칸 = R3R2-P202 · R3R2-P203 (정직한 도구가 쓸 수 없는 기록으로만 닿음) · 세션 직접 재현 = 두 판 같음",
    "claimed_fixed_sha": "baaaf1084",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -27287,7 +27287,7 @@
    "found_by": "Codex 반박 창 (W1H-V07-RECHECK-1216 · 리뷰 핀 5b0a0ba95 · fix1 cfbe44e6c · ZIP a5822755 · stable patch-id 619b9eeacf72 · 반입 514c35f60)",
    "opened_in": "docs/reviews/codex_review_w1h_v07_recheck_20261216.md",
    "title": "순회 비용 문장 — 공유 리스트를 16 번 겹치면 고유 리스트 16 개에 잎 검사 65,536 회 = '고유 객체 수에 선형' 은 성립하지 않음",
-   "note": "판정문 Q4 · 증거 nested.py · 자리 = H 943–979 (현재 경로의 객체만 기억) · 권고 = '공유를 펼친 입력 크기 · 생성한 오류 경로 문자열 총길이에 비례' 로 범위를 적음 · JSON 의 독립 노드엔 공유 없음 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · DOC-1 = 비용 문장 정정 (등록 A-11 · 증거 §6 · v0.7 증거 README FIX-2 행 ⛔ 표지) · 시간 상한 = test_72 · Codex W1H-V08-RECHECK-1217 (docs/reviews/codex_review_w1h_v08_recheck_20261217.md 표 H7-P302) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 선행 빈 열쇠의 경로 비용이 문장 밖 (extra.py paths · 빈 키 깊이 0/256 · 경로 글 658 자 같은데 연결 방문 256 → 65,792) · 정정안 = \"공유를 펼친 입력과 각 오류 경로에서 선행 빈 키를 지우기 전까지 거친 구성 요소 및 문자열 길이를 합산한다\" · 처분 = docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 (1저자 결정 전)",
+   "note": "판정문 Q4 · 증거 nested.py · 자리 = H 943–979 (현재 경로의 객체만 기억) · 권고 = '공유를 펼친 입력 크기 · 생성한 오류 경로 문자열 총길이에 비례' 로 범위를 적음 · JSON 의 독립 노드엔 공유 없음 · 처분 docs/reviews/rebuttal_w1h_v07_disposition_20261217.md · 12-17 고침 = 도구 v0.8 (시험 먼저 09c033b4b · 도구 39a1518eb sha256 62ed52e1… · 등록 A-11 7672602ca · 증거 docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/README.md §2–§5 · 1저자 12-17 \"W1H 권고대로\" Q1) · CLI 경로 출력 = v0.7 과 판 · sha 줄 말고 바이트 같음 (요청자 보고 · 같은 증거 §5) · v0.8 은 대기 중인 평가에 쓰지 않음 (A-11) · 닫힘 확인 = Codex 한 창 좁은 재확인 W1H-V08-RECHECK-1217 · DOC-1 = 비용 문장 정정 (등록 A-11 · 증거 §6 · v0.7 증거 README FIX-2 행 ⛔ 표지) · 시간 상한 = test_72 · Codex W1H-V08-RECHECK-1217 (docs/reviews/codex_review_w1h_v08_recheck_20261217.md 표 H7-P302) = 부분 → 재개방 (claimed_fixed_sha 유지) · 남은 것 = 선행 빈 열쇠의 경로 비용이 문장 밖 (extra.py paths · 빈 키 깊이 0/256 · 경로 글 658 자 같은데 연결 방문 256 → 65,792) · 정정안 = \"공유를 펼친 입력과 각 오류 경로에서 선행 빈 키를 지우기 전까지 거친 구성 요소 및 문자열 길이를 합산한다\" · 처분 = docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 (1저자 결정 전) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 문구만 고침 (v0.8 증거 README §6 · 등록 A-11 에 ⛔ 정정 · 원문 그대로 · 도구 v0.8 설명 문장은 핀 유지로 그대로 = 다음 판)",
    "claimed_fixed_sha": "7672602ca",
    "evidence_tests": [
     "scripts/test_suyoung_3d_wave1h.py",
@@ -27297,13 +27297,13 @@
   {
    "id": "R3RC-P101",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "open",
    "external_id": "재확인 N1",
    "owner": "claude",
    "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.1 (임시 가지 179fc7297 · 본 가지 69ab47d69 – 423c3add0 (여섯 커밋 · 양 끝 포함)) ↔ v2 (7cc7d0a05) · 근거 = 등록 §6-4 · 사전 공격 보고 · diff (README §13 은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v21/recheck_20261217/REPORT.md",
    "title": "정제 전 기록의 원인 · 결과 사슬을 영수증과 대조하지 않음 — w_blade nan/+inf 기록인데 관측 · 커널 합 유한 (B1a · B1b) · K_before · j_bn · j_bt 기록 단독 (B1c · B2a · B2b) · 정상 null 잎을 가리키는 관측 기록 (B4) · domain_exit_info 를 가리키는 float 기록 (B3) 이 TECH-팔 증거로 받아져 두 판 결정론 FAIL L → 3B0_R3_HOLD · --verify-out rc 0 (기대 3B0_R3_TECH_HOLD rc 2)",
-   "note": "보고서 §4 N1 · 세션 직접 재현 12-17 (cx_suite_v21.py 다시 돌림 = 출력 바이트 같음 · B1a → 3B0_R3_HOLD rc 0) · 정직 관측기가 이런 기록을 낼 수 없다 = [추정 · 코드 읽기] · R3PA-P101 의 남은 부분 · 고침 = v2.2 (1저자 12-17 \"코팅 권고대로\" Q2 · 시험 먼저) · adhesion.T_coh 는 정직 NaN 과 겉이 같아 못 가름 = 알려진 한계 (README §13-6 5) · v2.2 (12-17) = 정제 전 기록의 걸음 안 사슬 · 관측 · 커널 합 · 잎을 영수증과 대조 (B1a · B1b → TECH-도구 · B1c → STEP_CHAIN_NO_W_BLADE · B2a · B2b → NO_W_B · NO_W_BLADE · B3 domain_exit_info → RETURN_RECORD_AT_NON_FLOAT_LEAF · B4 → OBSERVER_RECORD_AT_NON_VALUE_LEAF · 묶음 B1a_R7 · B3_R8 · B4_R3 → 3B0_R3_TECH_HOLD · --verify-out rc 2) (baaaf1084 · 시험 먼저 · 실행 README §14-1 · §14-2) · 닫힘 확인 = 독립 짧은 재확인 → Codex 한 창 재확인",
+   "note": "보고서 §4 N1 · 세션 직접 재현 12-17 (cx_suite_v21.py 다시 돌림 = 출력 바이트 같음 · B1a → 3B0_R3_HOLD rc 0) · 정직 관측기가 이런 기록을 낼 수 없다 = [추정 · 코드 읽기] · R3PA-P101 의 남은 부분 · 고침 = v2.2 (1저자 12-17 \"코팅 권고대로\" Q2 · 시험 먼저) · adhesion.T_coh 는 정직 NaN 과 겉이 같아 못 가름 = 알려진 한계 (README §13-6 5) · v2.2 (12-17) = 정제 전 기록의 걸음 안 사슬 · 관측 · 커널 합 · 잎을 영수증과 대조 (B1a · B1b → TECH-도구 · B1c → STEP_CHAIN_NO_W_BLADE · B2a · B2b → NO_W_B · NO_W_BLADE · B3 domain_exit_info → RETURN_RECORD_AT_NON_FLOAT_LEAF · B4 → OBSERVER_RECORD_AT_NON_VALUE_LEAF · 묶음 B1a_R7 · B3_R8 · B4_R3 → 3B0_R3_TECH_HOLD · --verify-out rc 2) (baaaf1084 · 시험 먼저 · 실행 README §14-1 · §14-2) · 닫힘 확인 = 독립 짧은 재확인 → Codex 한 창 재확인 · v2.2 독립 재확인 (12-17 · docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/README.md) = 부분 → 재개방 (claimed_fixed_sha 유지) · 이름 붙은 반례 B1a · B1b · B1c · B2a · B2b · B3 · B4 = TECH_HOLD rc 2 로 닫힘 · 남은 칸 = R3R2-P202 · R3R2-P203 (정직한 도구가 쓸 수 없는 기록으로만 닿음) · 세션 직접 재현 = 두 판 같음",
    "claimed_fixed_sha": "baaaf1084",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -27476,7 +27476,7 @@
    "found_by": "내부 사전 공격 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = W1H 도구 v0.8 (39a1518eb · 시험 먼저 09c033b4b · 등록 A-11 7672602ca · 작업 트리 def215969) ↔ v0.7 (55fb4ba53) · 근거 = 처분표 · 등록 A-11 · diff · 직접 반례 (고친 사람 README · 커밋 본문은 판단 뒤 읽음)",
    "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/v08_fix_evidence_20261217/preattack_20261217/REPORT.md",
    "title": "입구 사본이 짝 그물 밖 — 고리가 든 공유 (DAG) 기록 + 메모리 제한: 300 MB 에서 v0.7 = 기록 반환 (s101 TECH unhandled_eval_exception:MemoryError) · v0.8 = MemoryError 가 평가기 밖으로 (기록 없음) · 450 MB 에서 v0.8 은 600 s 안 반환 없음 (원인 [미확인]) · 제한 없으면 판정 · 오류 수 같음 · 최고 RSS 1.5–1.7 배 (n=18 284/188 MB · n=20 960/575 MB)",
-   "note": "보고 §1 PA8-04 · 재현 dag_probe.py 18 300 · dag_probe_rss.py · 직접 API 만 (CLI = JSON = 공유 없음) · v0.8 은 대기 평가에 쓰지 않음 (A-11) · 문서 = 증거 README §6 ⛔ · A-11 한정 (87ba2815f) · 알려진 한계 · 고칠지 = W1H-V08-RECHECK-1217 판정 뒤 (요청서 §5 Q5) · Codex W1H-V08-RECHECK-1217 Q5 = 이번 판 P3 한계로 받아들임 · 다음 판에서 보강 권고 (평가기는 짝별 · 결속은 양쪽 입력 각각 실패 기록을 먼저 시험 · 사본 예외 잡기와 순환 공유 중복 복사 줄이기는 별개) · 재현 extra.py · budget.py (17 단계: v0.7 TECH MemoryError 사유 · v0.8 반환 밖 MemoryError)"
+   "note": "보고 §1 PA8-04 · 재현 dag_probe.py 18 300 · dag_probe_rss.py · 직접 API 만 (CLI = JSON = 공유 없음) · v0.8 은 대기 평가에 쓰지 않음 (A-11) · 문서 = 증거 README §6 ⛔ · A-11 한정 (87ba2815f) · 알려진 한계 · 고칠지 = W1H-V08-RECHECK-1217 판정 뒤 (요청서 §5 Q5) · Codex W1H-V08-RECHECK-1217 Q5 = 이번 판 P3 한계로 받아들임 · 다음 판에서 보강 권고 (평가기는 짝별 · 결속은 양쪽 입력 각각 실패 기록을 먼저 시험 · 사본 예외 잡기와 순환 공유 중복 복사 줄이기는 별개) · 재현 extra.py · budget.py (17 단계: v0.7 TECH MemoryError 사유 · v0.8 반환 밖 MemoryError) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 다음 판이 생기면 보강 (지금 v0.9 만들지 않음 · v0.8 은 평가에 안 씀)"
   },
   {
    "id": "W1HLP-P305",
@@ -27542,7 +27542,7 @@
    "found_by": "Codex 반박 창 (W1H-V08-RECHECK-1217 · 리뷰 핀 d9191cc18 · ZIP 435b2e7c · stable patch-id 59c0fbbe36f3 · 반입 bc8d6a3a7)",
    "opened_in": "docs/reviews/codex_review_w1h_v08_recheck_20261217.md",
    "title": "평가 블록 4 제출 셸 (fix1 L383–387) 이 이름마다 마지막 잡 번호와 과거 성공 한 줄만 본다 — 같은 작업의 RC 0 뒤 RC 2 가 있거나 한 이름이 두 번호로 적혀 있어도 rc 0 · 제출 1 회 (h1 이 큐에 있어도 둘째 번호에 완료 표지가 있으면 의존 103:104 → 104)",
-   "note": "판정문 새 지적 표 H8-P201 · 재현 block.py (conflict · dupid · 우리 트리 재현 바이트 같음) · 정상 제출 이력에서 났다는 근거 없음 · 보고 숫자 · 과학 판정 변화 확인 못 함 (Codex) · 권고 = 이름당 고유 번호 하나 · 유일한 종료 표지 · 상충 시 정지 · 처분 docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 · §3 (1저자 결정 전 · 권고 = 알려진 한계 + 제출 전 읽기 전용 점검)"
+   "note": "판정문 새 지적 표 H8-P201 · 재현 block.py (conflict · dupid · 우리 트리 재현 바이트 같음) · 정상 제출 이력에서 났다는 근거 없음 · 보고 숫자 · 과학 판정 변화 확인 못 함 (Codex) · 권고 = 이름당 고유 번호 하나 · 유일한 종료 표지 · 상충 시 정지 · 처분 docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 · §3 (1저자 결정 전 · 권고 = 알려진 한계 + 제출 전 읽기 전용 점검) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 알려진 한계 (블록 4 파일 안 바꿈 = Codex GO 범위 · 이번 제출은 읽기 전용 점검 (잡 목록 행 · 칸 · .out 의 TASK= 줄 수 · 큐) 이 대신)"
   },
   {
    "id": "W1HLC-P301",
@@ -27553,7 +27553,51 @@
    "found_by": "Codex 반박 창 (W1H-V08-RECHECK-1217 · 리뷰 핀 d9191cc18 · ZIP 435b2e7c · stable patch-id 59c0fbbe36f3 · 반입 bc8d6a3a7)",
    "opened_in": "docs/reviews/codex_review_w1h_v08_recheck_20261217.md",
    "title": "평가 블록 4 제출 셸이 잘린 평가 행 · 개행 없는 둘째 run id 행 · 빈 종료 시각을 받아들임 (L138–142 · 373 · 386 = 개행 수 · 공백 · 접미 일치만)",
-   "note": "판정문 새 지적 표 H8-P301 · 재현 block.py (cut · extraid · emptytime · 각 rc 0 · 모의 제출 1 회) · 권고 = 전체 행 수와 칸 수 확인 · 평가 이름은 둘째 칸으로 대조 · 처분 docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 · §3 (1저자 결정 전)"
+   "note": "판정문 새 지적 표 H8-P301 · 재현 block.py (cut · extraid · emptytime · 각 rc 0 · 모의 제출 1 회) · 권고 = 전체 행 수와 칸 수 확인 · 평가 이름은 둘째 칸으로 대조 · 처분 docs/reviews/rebuttal_w1h_v08_disposition_20261217.md §2 · §3 (1저자 결정 전) · 1저자 12-17 20:21 KST \"ㅇㅇ ㄱㄱ\" = 처분 Q2 권고대로 = 알려진 한계 (같은 점검이 잘린 행 · 칸 수를 본다)"
+  },
+  {
+   "id": "R3R2-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "재확인 RC2-01",
+   "owner": "claude",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.2 (본 가지 d1e7727d8 – aa6842c98 (다섯 커밋 · 양 끝 포함) · 도구 sha256 1ba3292b…) ↔ v2.1 (55fb4ba53) · 판정 먼저 기록 (out/judgments_before_readme.txt) · 실행 README §14 는 판단 뒤 읽음",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/REPORT.md",
+   "title": "신호로 끊긴 정직한 팔 (관측기가 비유한 j_bn 을 적은 뒤 · W_b · w_blade 기록이나 합 갱신 전 SIGTERM) 이 TECH_RESOURCE → TECH_TOOL (STEP_CHAIN_NO_W_B · NO_W_BLADE · W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE) — 다음 행동 RERUN_ONCE → FIX_TOOL_NEW_PIN · 정직한 다시 돌리기 거부 · --verify-out rc 0 → 2 (묶음은 두 판 TECH_HOLD) · v2.2 가 만든 회귀",
+   "note": "보고서 §3 RC2-01 · 실제 12 칸 연기 S3 · S4 · S5 · S8 + 팔 · 묶음 (cx_v22_smoke · cx_v22_rc01_suite) · 세션 직접 재현 12-17 = 출력 바이트 같음 · 원인 [코드 읽기] = 신호는 BaseException 이라 관측기 감싸개 (MemoryError · Exception) 를 지나 run_r3_arm 에서 잡힘 → 자리 앎 면제 밖 · 조수 등급 P3 (N3 선례 · 드묾) → 세션 P2 (v2.2 회귀 · 등록 L343 TECH-자원 정직 흐름) · 고침 방향 [조수 제안] = 예외 영수증이 TerminationSignal · KeyboardInterrupt 면 마지막 관측 걸음을 잘린 걸음으로 면제 · 처분 = 1저자"
+  },
+  {
+   "id": "R3R2-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "재확인 RC2-02",
+   "owner": "claude",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.2 (본 가지 d1e7727d8 – aa6842c98 (다섯 커밋 · 양 끝 포함) · 도구 sha256 1ba3292b…) ↔ v2.1 (55fb4ba53) · 판정 먼저 기록 (out/judgments_before_readme.txt) · 실행 README §14 는 판단 뒤 읽음",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/REPORT.md",
+   "title": "N1 남은 칸 — 구성상 null 인 per-disk float 잎 (SEPARATED 아닌 원판의 separation_ke · 늘 유한한 separation_time) 을 가리키는 core_return 비유한 기록 → TECH_ARM → 결정론 FAIL · 묶음 HOLD rc 0 (기대 TECH-도구) · v2.1 과 같음",
+   "note": "보고서 §3 RC2-02 · cx_v22_chain C1 · C2 · 세션 직접 재현 12-17 · 가를 근거 = 커널 L1609–1616 · L1757–1781 · r2 검증기 L2517–2522 · separation_time = 고정 dt 의 합 · 정직한 도구가 쓸 수 없는 기록으로만 닿음 (GO 아님) · 모 항목 N1 (P1) 의 부류 · 실행 README §14-5 4 (정직 NaN 과 못 가름) 는 adhesion.T_coh 에만 맞음 · 처분 = 1저자 (비-float 규칙 추가 또는 알려진 한계)"
+  },
+  {
+   "id": "R3R2-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "재확인 RC2-03",
+   "owner": "claude",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.2 (본 가지 d1e7727d8 – aa6842c98 (다섯 커밋 · 양 끝 포함) · 도구 sha256 1ba3292b…) ↔ v2.1 (55fb4ba53) · 판정 먼저 기록 (out/judgments_before_readme.txt) · 실행 README §14 는 판단 뒤 읽음",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/REPORT.md",
+   "title": "N1 남은 칸 (거꾸로 방향) — 원인 기록 없이 합만 비유한 ((가) 관측 sum_pos_blade_observed NaN · (나) 커널 합 NaN · 걸음 기록 없음) → TECH_ARM → 결정론 FAIL · 묶음 HOLD rc 0 · (다) 위쪽 기록 없는 외톨이 w_blade NaN + null 합 = 묶음 HOLD rc 0 · v2.1 과 같음",
+   "note": "보고서 §3 RC2-03 · cx_v22_chain F3–F5 · F4s · B6 (F4s 줄은 세션 재실행 출력에만 · rerun_cx_v22_chain_v2x.txt) · 정직 대조 F6 (커널 cum_D_c 만 NaN) = TECH_ARM 이 맞음 · (다) 는 실행 README §14-5 6 의 경계로 이미 적힘 · (가) · (나) 는 README 에 없음 · 기록 상한 (5,000) 뒤 걸음은 기록이 없어 규칙을 더하면 정직 꼴을 막을 수 있음 [세션 추정 · 미확인] · 처분 = 1저자"
+  },
+  {
+   "id": "R3R2-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "재확인 RC2-04",
+   "owner": "claude",
+   "found_by": "내부 독립 재확인 (독립 조수 · Codex 아님 · agy 아님 · 12-17 서브 세션) — 대상 = 코팅 r3 도구 v2.2 (본 가지 d1e7727d8 – aa6842c98 (다섯 커밋 · 양 끝 포함) · 도구 sha256 1ba3292b…) ↔ v2.1 (55fb4ba53) · 판정 먼저 기록 (out/judgments_before_readme.txt) · 실행 README §14 는 판단 뒤 읽음",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v22/recheck_20261217/REPORT.md",
+   "title": "변이가 남긴 시험 공백 셋 — M14 (ANY 잎 목록에서 ratio_max_b 를 뺌 · 정직 대조 없음) · M15 (양수 j_bn 0 개에서 max_jbn 받음 · 나쁜 쪽 입력 없음) · M17 (DWELL 첫 호출부터 P_dwell 받음 · 창 첫 걸음 전 입력 없음) · 도구 동작은 맞음",
+   "note": "보고서 §4 · 변이 34 중 잡힘 30 · 생존 M20 = 같은 동작 (cx_v22_m20probe) · 세션 재실행 = out/mutations_v22.json 바이트 같음 · 고친 사람의 210/211 은 목록이 달라 이 공백을 덮지 않음 · 처분 = 1저자"
   }
  ]
 }

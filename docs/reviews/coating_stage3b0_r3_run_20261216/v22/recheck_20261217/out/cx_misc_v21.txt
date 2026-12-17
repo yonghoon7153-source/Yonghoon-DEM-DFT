@@ -1,0 +1,19 @@
+P301_patterns: {"": {"job": true, "reason": true, "site": true, "hex": true, "attempt_dir": true}, "\n": {"job": false, "reason": false, "site": false, "hex": false, "attempt_dir": false}, "\r": {"job": false, "reason": false, "site": false, "hex": false, "attempt_dir": false}, "\r\n": {"job": false, "reason": false, "site": false, "hex": false, "attempt_dir": false}, " ": {"job": false, "reason": false, "site": false, "hex": false, "attempt_dir": false}, " ": {"job": false, "reason": false, "site": false, "hex": false, "attempt_dir": false}}
+P301_unicode_digits: {"attempt_dir_fullwidth": false, "job_arabic_indic": false}
+P301_normal_null_with_newline: [true]
+P301_per_disk_msg_with_newline: true
+P301_receipt_with_extra_null_key_domain_exit_info_NL: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P301_control_extra_null_key_unknown: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:no_such_null_key"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P301_postloop_exception_base: {"status": "EXCEPTION:TypeError", "message": "float() argument must be a string or a real number, not 'NoneType'", "derived": true, "res": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:u_el_release_start_per_disk[1]", "EXCEPTION:TypeError:POST_LOOP"], "fail": [], "fail_gate": "L"}}
+P301_postloop_message_with_trailing_newline: {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:u_el_release_start_per_disk[1]", "EXCEPTION:TypeError:POST_LOOP"], "fail": [], "fail_gate": "L"}
+P303_row_n_mass_nodes=-1: {"class": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_INT_TYPE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P303_row_n_mass_nodes=9223372036854775808: {"class": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_INT_TYPE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P303_row_phase_step=0: {"class": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_PHASE_STEP_RANGE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P303_sibling_per_phase_max_at_phase_step=7: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P303_sibling_per_phase_max_at_phase_step=7.0: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P303_sibling_per_phase_max_at_phase_step=True: {"class": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_RANGE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+P306_arms='S3B0R3_C36_MU50_DT36H_S202, S3B0R3_C36_MU50_DT36H_S202': {"rc": 2, "stub_calls": [], "stderr": "STOP --arms lists an arm id more than once"}
+P306_arms='S3B0R3_C36_MU50_DT36H_S202,,S3B0R3_C36_MU50_DT36H_S202': {"rc": 2, "stub_calls": [], "stderr": "STOP --arms lists an arm id more than once"}
+P306_arms=' S3B0R3_C36_MU50_DT36H_S202 ,S3B0R3_C36_MU50_DT36H_S202': {"rc": 2, "stub_calls": [], "stderr": "STOP --arms lists an arm id more than once"}
+P306_arms='s3b0r3_c36_mu50_dt36h_s202': {"rc": 2, "stub_calls": [], "stderr": "STOP --arms lists an id outside the registration"}
+P306_arms='S3B0R3_C36_MU50_DT36H_S202,S3B0R3_C36_MU50_DT36H_S101': {"rc": 0, "stub_calls": ["S3B0R3_C36_MU50_DT36H_S202", "S3B0R3_C36_MU50_DT36H_S101"], "stderr": ""}

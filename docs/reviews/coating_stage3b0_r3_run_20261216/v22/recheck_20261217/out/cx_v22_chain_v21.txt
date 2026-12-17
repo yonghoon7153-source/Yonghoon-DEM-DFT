@@ -1,0 +1,47 @@
+A1_DWELL_jbn_chain_null_sums_P_dwell_NaN: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bn"]}}
+A2_RELEASE_jbt_chain_null_sums: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bt"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bt"]}}
+A3_K_before_chain_null_sums: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:K_before"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:K_before"]}}
+A4_K_after_+inf_chain_w_blade_+inf_null_sums: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:K_after"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:K_after"]}}
+A5_RELEASE_jbn_chain_w_blade_-inf_finite_sums: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bn"]}}
+A6_two_steps_full_chains_null_sums: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:K_after"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:K_after"]}}
+A7_K_after_read_MemoryError_placed_then_lone_jbn_at_that_step: {"first": {"class": "TECH_RESOURCE", "tool": [], "resource": ["OBSERVER_EXTRA_CALL_MEMORY_ERROR"], "arm": ["NONFINITE:step:j_bt"], "fail": [], "fail_gate": null}, "final": {"class": "TECH_RESOURCE", "deterministic_fail": false, "next_action": "CLOSED_TECH_HOLD", "tech_reasons": ["OBSERVER_EXTRA_CALL_MEMORY_ERROR", "NONFINITE:step:j_bt", "SECOND_ATTEMPT_TECH"]}}
+B1a_w_blade_NaN_finite_sums: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B1b_w_blade_+inf_finite_sums: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B1c_K_before_alone_finite_sums: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B2a_lone_RELEASE_jbn: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B2b_lone_HOLD_FREE_jbt: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B3_domain_exit_info_R8: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B4a_obs_HOLD_FREE_max_at_phase_step_R3: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B4b_obs_PINCH_ulp_ratio_at_max_R3: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+H_suite_K_after_chain_null_sums_twice: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+B6_lone_w_blade_NaN_with_null_sums (no upstream read record): {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+C0_control_disk0_attached_no_record: {"class": "FAIL", "tool": [], "resource": [], "arm": [], "fail": ["NEG_CONDITION"], "fail_gate": "NEG"}
+C0_core_null_leaves_disk0: ["per_disk_separation[0].exit_phase", "per_disk_separation[0].exit_step", "per_disk_separation[0].separation_com_v", "per_disk_separation[0].separation_ke", "per_disk_separation[0].separation_phase", "per_disk_separation[0].separation_step", "per_disk_separation[0].separation_time"]
+C1_core_record_at_attached_disk0.separation_ke: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_ke"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_ke"]}}
+C1_core_record_at_attached_disk0.separation_time: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_time"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_time"]}}
+C1_core_record_at_attached_disk0.separation_step: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_step"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_step"]}}
+C1_core_record_at_attached_disk0.separation_com_v: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:per_disk_separation[0].separation_com_v"], "fail": ["NEG_CONDITION"], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:per_disk_separation[0].separation_com_v"]}}
+C2_suite_core_record_attached_disk0.separation_ke: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "det_fail": true, "contra": [], "verified": true, "verify_rc": 0}
+D1_HOLD_FREE_max_jbn_null_n_jbn_positive_0: {"codes": []}
+D2_PINCH_max_jbn_null_n_jbn_positive_ge1 (honest +inf possible): {"codes": []}
+D3_pinch_window_W_start_time_null: {"codes": []}
+D4_pinch_window_W_max_mean_null (honest): {"codes": []}
+D5_ke_ratio_null_status_OK (honest: kp=+inf): {"codes": []}
+D6_ke_ratio_null_status_NOT_REACHED: {"codes": []}
+D7_e_scale_observed_null: {"codes": []}
+D8_sum_pos_blade_observed_null_kernel_sums_finite_no_step_record: {"codes": []}
+D9_PINCH_k_before_at_max_null_no_max (max_at_phase_step None): {"codes": []}
+D10_PINCH_sum_w_blade_positive_null_n_w_0: {"codes": []}
+D11_dwell_series_mean_0_null_no_series: {"codes": ["OBSERVER_VALUE_NOT_NULL"]}
+E0_cap: 5000
+E1_cut_mid_chain_last_step: {"n": 5000, "codes": "v21:no_chain_check"}
+E2_cap_but_broken_earlier_step: {"n": 5000, "codes": []}
+E3_below_cap_incomplete_last_step: {"n": 4999, "codes": []}
+# VER v21
+F1_HOLD_FREE_k_before_at_max_null_no_max: {"codes": []}
+F2_HOLD_FREE_sum_w_blade_positive_null_n_w_0: {"codes": []}
+F3_obs_sum_NaN_kernel_finite_no_step_record_classify: {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:observer:sum_pos_blade_observed"], "fail": [], "fail_gate": "L"}
+F3b_twice: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:observer:sum_pos_blade_observed"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:observer:sum_pos_blade_observed"]}}
+F4_kernel_sums_NaN_observed_finite_no_step_record: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:ledger_summary.cum_D_c"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:ledger_summary.cum_D_c"]}}
+F5_kernel_only_sum_pos_blade_NaN_others_finite_observed_finite: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:ledger_summary.sum_pos_blade"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:ledger_summary.sum_pos_blade"]}}
+F6_kernel_only_cum_D_c_NaN: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:ledger_summary.cum_D_c"], "fail": [], "fail_gate": "L"}, "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:ledger_summary.cum_D_c"]}}
