@@ -94,6 +94,21 @@ did (only a refused record is read through plain dicts alone), so the v0.5 trace
 read is unchanged.  The second run (the final tool, 28 mutations) caught 27; the one left (a closed standard stream
 tried in the failure report instead of skipped) fails the same way and is reported the same way - an equivalent
 mutation.
+
+v0.8 (narrow recheck W1H-V07-RECHECK-1216: Codex HOLD on the direct Python API only; tests written before the tool
+fix): class TestV08ApiEntryCopy turns Codex H7-P101 / H7-P201 (ledger W1HKC-P101, W1HKC-P201) into failing tests.  A
+str subclass whose own __class__ says dict or int (Codex's TextMap / Record / TextCount / ReadCount) was text to the
+v0.7 type walk (type()) but a dict or an int to the isinstance() checks and readers after it: a record given as such a
+text carried a negative KE to GO / GO with all four state files checked, a 12c recompute whose C1R record was such a
+text was bound OK, an integer field given '0.9' passed (int() of the text); voxel_unload given as such a text made the
+report-only unload classifier raise outside every net (no record returned), and a top-level value that is no dict had
+its own __class__ looked up once.  The CLI refuses all of these already (its records are plain JSON).  The tests ask
+the two API entries (the evaluator, the 12c binding) to read every record through one plain copy made by type() alone:
+a str subclass gives the verdicts of its plain text (what the CLI gives for the same JSON) and none of its own methods
+is called; the top level is read by type() first; the unload classifier gets a plain dict or None only, and a frozen
+check that raises there anyway makes that pair TECH_ERROR (unhandled_eval_exception) with a record returned.  One
+earlier test is changed: test_67's sub-case of a text subclass whose own comparison fails (v0.7: its pair TECH_ERROR,
+unhandled_eval_exception) now expects the plain record's verdicts.  No fixture is changed.
 """
 from __future__ import annotations
 
@@ -3837,7 +3852,8 @@ class TestV07NumbersAndRecords(unittest.TestCase):
         Same class, refused without being read: a value that tells isinstance() it is text, a dict subclass whose
         lookups fail, a key that is not text, a record that holds itself.  (Added with the tool fix: a text
         subclass whose own comparison fails inside the frozen checks makes its pair TECH_ERROR; a record is
-        returned.)"""
+        returned.  Changed with v0.8: the API entry reads the plain copy of such a text - the plain record's verdicts,
+        test_70.)"""
         w1h = _import_w1h()
         b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
 
@@ -3922,12 +3938,13 @@ class TestV07NumbersAndRecords(unittest.TestCase):
         h1_sha = _four_receipts(w1h, run_id=TEST_RUN_ID)[1]["state_npz_sha256"]
         res, _classified = ev("r202", ("state_npz_sha256",), lambda old: _HashFailsText(h1_sha))
         self.assertIn("state_npz_sha256_not_distinct", res["tech_reasons"])
-        # same-class addition with the tool fix (v0.7): a text subclass is text (A-9), and where its own comparison
-        # fails inside the frozen checks the pair is TECH_ERROR (unhandled_eval_exception) - a record is returned
-        for arm, key, needle in (("h1", "status", "s101:unhandled_eval_exception:RuntimeError"),
-                                 ("r202", "pack_sha256", "s202:unhandled_eval_exception:RuntimeError")):
+        # same-class addition with the tool fix (v0.7): a text subclass is text (A-9); v0.7 made the pair TECH_ERROR
+        # (unhandled_eval_exception) where its own comparison failed inside the frozen checks.  Changed with v0.8
+        # (test_70): the API entry reads its plain copy - the plain record's verdicts, its own comparison is not called
+        for arm, key in (("h1", "status"), ("r202", "pack_sha256")):
+            plain_res, _classified = ev(arm, (key,), lambda old: old)
             res, _classified = ev(arm, (key,), lambda old: _EqFailsText(old))
-            _assert_tech(self, res, needle)
+            self.assertEqual(res, plain_res, (arm, key))
             _scan_public(self, w1h, res, where=f"api:{arm}:{key}:text-subclass")
         self.assertEqual(res["completion_class"]["h1"], w1g.COMPLETION_PASS)
         import signal  # noqa: PLC0415
@@ -4049,6 +4066,461 @@ class TestV07Streams(unittest.TestCase):
             obj = json.loads(r.stderr.decode("utf-8"))
             self.assertEqual((r.returncode, obj["step"], obj["reason_codes"]),
                              (2, "CHECK_W1H", ["output_write_failed:AttributeError"]))
+
+
+class _TextCount(str):
+    """Codex H7-P101 (W1H-V07-RECHECK-1216 fields.py TextCount): a str subclass whose own __class__ tells isinstance()
+    it is an int - int() of it parses its text."""
+    __class__ = int  # type: ignore[assignment]
+
+
+class _ReadCount(_TextCount):
+    """The same with an int() of its own (Codex fields.py ReadCount: the integer part of its text); calls counted."""
+    calls: list = []
+
+    def __int__(self) -> int:
+        _ReadCount.calls.append("int")
+        return int(Decimal(str.__str__(self)))
+
+
+class _TextMap(str):
+    """A str subclass whose own __class__ tells isinstance() it is a dict (Codex fields.py / nested.py TextMap)."""
+    __class__ = dict  # type: ignore[assignment]
+
+
+class _Record(_TextMap):
+    """... that hands on the lookups and the walk of a real dict (Codex fields.py Record): read through isinstance(),
+    get, [], in, items, keys, values, len and iter it is that dict (made by _record_text)."""
+    body: dict
+
+    def get(self, key, *default):
+        return self.body.get(key, *default)
+
+    def __getitem__(self, key):
+        return self.body[key]
+
+    def __contains__(self, key):
+        return key in self.body
+
+    def items(self):
+        return self.body.items()
+
+    def keys(self):
+        return self.body.keys()
+
+    def values(self):
+        return self.body.values()
+
+    def __iter__(self):
+        return iter(self.body)
+
+    def __len__(self) -> int:
+        return len(self.body)
+
+
+def _record_text(body: dict, text: str = "carrier") -> _Record:
+    rec = _Record(text)
+    rec.body = body
+    return rec
+
+
+class _RootLookup:
+    """No record at all; its own __class__ is a property that says dict and counts each lookup (Codex fields.py Root)."""
+    lookups: list = []
+
+    @property
+    def __class__(self):  # type: ignore[override]
+        _RootLookup.lookups.append("class")
+        return dict
+
+
+class _NoCallText(str):
+    """A str subclass whose own methods all fail and are counted (set below), and whose __class__ lookups are counted:
+    a plain text copy of it is made without calling any of them."""
+    seen: list = []
+    __class__ = property(lambda self: _NoCallText.class_lookup())  # type: ignore[assignment]
+
+    @staticmethod
+    def class_lookup():
+        _NoCallText.seen.append("__class__")
+        return dict
+
+
+def _no_call_method(name: str):
+    def method(self, *args, **kw):
+        _NoCallText.seen.append(name)
+        raise RuntimeError(name)
+
+    method.__name__ = name
+    return method
+
+
+for _name in ("__str__", "__repr__", "__format__", "__eq__", "__ne__", "__lt__", "__le__", "__gt__", "__ge__",
+              "__hash__", "__len__", "__iter__", "__getitem__", "__contains__", "__add__", "__mul__", "__mod__",
+              "__int__", "__float__", "__index__", "__bool__", "__copy__", "__deepcopy__", "__reduce__",
+              "__reduce_ex__", "__getnewargs__", "__sizeof__", "encode", "strip", "split", "join", "replace", "format",
+              "get", "items", "keys", "values"):
+    setattr(_NoCallText, _name, _no_call_method(_name))
+
+
+def _w1h_recompute(w1h, sealed: dict, rel=Decimal("0")) -> dict:
+    """A stamped G1 recompute of the sealed Stage 1 t16 (test_66 bind()): C1R EXACT_FULL_F64 with rel_tau2_raw = rel."""
+    pin = w1h.WAVE1H_REUSE_12C[G1]
+    y = copy.deepcopy(sealed)
+    y["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+    y["w1h_test_only"] = False
+    y["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=rel, abs_phi_raw=0.0)
+    return y
+
+
+def _set_at(path: tuple, val):
+    """A change for the evaluator's argument list: put val (or val(old) when val is a function) at path."""
+    def change(a):
+        cur = a
+        for k in path[:-1]:
+            cur = cur[k]
+        cur[path[-1]] = val(cur[path[-1]]) if type(val) is types.FunctionType else val
+    return change
+
+
+def _acyclic(x) -> bool:
+    """Does no dict / list / tuple of exactly those types meet itself again below itself (iterative)?"""
+    stack, open_ids = [(x, False)], set()
+    while stack:
+        y, leaving = stack.pop()
+        if leaving:
+            open_ids.discard(id(y))
+            continue
+        t = type(y)
+        if t is dict or t is list or t is tuple:
+            if id(y) in open_ids:
+                return False
+            open_ids.add(id(y))
+            stack.append((y, True))
+            stack.extend((v, False) for v in (y.values() if t is dict else y))
+    return True
+
+
+class TestV08ApiEntryCopy(unittest.TestCase):
+    @contextlib.contextmanager
+    def _cli_call(self, w1h):
+        """The evaluator's arguments exactly as main() passes them for the official fixture (four state files, run id,
+        manifest), with the pins and the RAM probe patched as for that call."""
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            argv, patched, _paths = _cli_full_setup(w1h, tdp)
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
+                with mock.patch.object(w1h, "evaluate_w1h_refine_12c_14c",
+                                       wraps=w1h.evaluate_w1h_refine_12c_14c) as call:
+                    rc, _out = _run_main(w1h, argv)
+                self.assertEqual(rc, 0)
+                args, kw = call.call_args
+                self.assertEqual(kw["input_errors"], {})
+                yield args, kw
+
+    def test_70_api_records_are_read_through_one_plain_copy(self):
+        """Codex H7-P101 (P1, ledger W1HKC-P101; the direct Python API only - the CLI refuses all of these, rc 2): the
+        v0.7 type walk read a str subclass as text by type(), but the checks and readers after it asked isinstance(),
+        which a str subclass answers through its own __class__ (dict, int).  A record given as such a text that hands
+        on the lookups of a real dict (Codex fields.py Record) carried KE Decimal('-1e-400') to GO / GO with all four
+        state files checked (H1, and the same for R101); the same text in place of the 14c t16 gave GO / GO; a 12c
+        recompute whose c1r_roll was such a text (EXACT_FULL_F64, rel_tau2_raw 1e-400; Codex nested.py) was bound OK,
+        and so was a recompute or a sealed t16 given whole as such a text, or a provenance size given as a text whose
+        __class__ says int; an integer field given '0', or a text whose int() gives 0 ('0.9', '-1e-400'), passed the
+        count check (int() called 4 times), and voxel_load.downsample_used '1.9' passed as 1 (2 times).  v0.8: the two
+        API entries (the evaluator, the 12c binding) make one copy of each record by type() alone - exact dict / list
+        / tuple looked into, a str subclass made a plain str - and every later check and reader uses that copy: a str
+        subclass gives exactly the verdicts of its plain text (what the CLI gives for the same JSON) and its own
+        methods are not called; the CLI's own records come back as the same objects."""
+        w1h = _import_w1h()
+        with self._cli_call(w1h) as (args, kw):
+
+            def replay(change):
+                """The CLI's evaluator arguments with one change: the published and the detail record, whether the H1
+                mechanical check got the very record object given, and how many state files were read."""
+                a = list(copy.deepcopy(args))
+                change(a)
+                sink: dict = {}
+                with mock.patch.object(w1g, "_check_arm_mechanical", wraps=w1g._check_arm_mechanical) as mech, \
+                        mock.patch.object(w1h, "read_npz_identity_w1h", wraps=w1h.read_npz_identity_w1h) as npz:
+                    res = w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink))
+                mech_h1 = any(c.args and c.args[0] is a[1] for c in mech.call_args_list)
+                return res, sink, mech_h1, npz.call_count
+
+            res, _sink, mech_h1, n_npz = replay(lambda a: None)          # control: the CLI's own records
+            self.assertEqual((res["both_go"], res["check_scope"], res["run_stamp_scope"], mech_h1, n_npz),
+                             (True, "FULL", "THIS_RUN", True, 4), res["tech_reasons"])
+            ok = res
+
+            def tiny(old):
+                old["ke_am_over_wext_target"] = Decimal("-1e-400")
+                return _record_text(old)
+
+            for i in (1, 0):                                              # H1, then R101 (Codex record-tiny)
+                res, sink, mech_h1, n_npz = replay(_set_at((i,), tiny))
+                _assert_tech(self, res, "s101:invalid_receipt_type")
+                self.assertEqual((res["check_scope"], res["numbers_withheld"], mech_h1, n_npz),
+                                 ("PARTIAL_NPZ_NOT_CHECKED", True, False, 2), i)
+                _no_number_from(self, sink, "s101", ("record-tiny", i))
+                _scan_public(self, w1h, res, where=f"api:record-tiny:{i}")
+                plain, _s, _m, _n = replay(_set_at((i,), "carrier"))
+                self.assertEqual(res, plain, i)
+            # the same text in place of the 14c t16 (a nested record): the verdicts of the text 'carrier' there
+            res, _sink, _m, _n = replay(_set_at((1, "tau2_geom16"), lambda old: _record_text(old)))
+            _assert_tech(self, res)
+            plain, _s, _m, _n = replay(_set_at((1, "tau2_geom16"), "carrier"))
+            self.assertEqual(res, plain)
+            # integer fields given a text whose own __class__ says int: the plain text's verdicts, int() never called
+            for path, val, needle in ((("nonfinite_count",), _TextCount("0"), "s101_14c:invalid_type"),
+                                      (("nonfinite_count",), _ReadCount("0.9"), "s101_14c:invalid_type"),
+                                      (("nonfinite_count",), _ReadCount("-1e-400"), "s101_14c:invalid_type"),
+                                      (("voxel_load", "downsample_used"), _ReadCount("1.9"),
+                                       "s101_14c:voxel_downsample_not_1")):
+                where = (path, str.__str__(val))
+                _ReadCount.calls = []
+                res, _sink, _m, _n = replay(_set_at((1,) + path, val))
+                _assert_tech(self, res, needle)
+                self.assertEqual(_ReadCount.calls, [], where)
+                plain, _s, _m, _n = replay(_set_at((1,) + path, str.__str__(val)))
+                self.assertEqual(res, plain, where)
+            for val, needle in ((1, "s101_14c:arm_inconsistent_record"), ("0", "s101_14c:invalid_type")):
+                _assert_tech(self, replay(_set_at((1, "nonfinite_count"), val))[0], needle)     # controls (v0.7 too)
+            # text subclasses of honest records (NumPy str_): the plain record's verdicts, nothing published from them
+            res, _sink, _m, _n = replay(_set_at((1, "status"), lambda old: np.str_(old)))
+            self.assertEqual(res, ok)
+            res, _sink, _m, _n = replay(_set_at((1, "CANARY_extra"), np.str_("CANARY")))
+            self.assertEqual(res, replay(_set_at((1, "CANARY_extra"), "CANARY"))[0])
+            self.assertTrue(res["both_go"], res["tech_reasons"])
+            _scan_public(self, w1h, res, where="api:np-str-extra")
+        # the 12c binding (Codex nested.py and the same class at its top level and at an integer field)
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+
+        def bind(s, y):
+            return w1h.check_reuse_binding_w1h(s, y, arm_name=G1)
+
+        self.assertEqual(bind(sealed, _w1h_recompute(w1h, sealed))["status"], "OK")              # control (v0.7 too)
+        r = bind(sealed, _w1h_recompute(w1h, sealed, Decimal("1e-400")))
+        self.assertEqual(r["reasons"], ["recomputed:raw_number_underflow:c1r_roll.rel_tau2_raw"])  # a plain dict
+        y = _w1h_recompute(w1h, sealed, Decimal("1e-400"))
+        wrapper = _TextMap("carrier")
+        wrapper.get, wrapper.items = y["c1r_roll"].get, y["c1r_roll"].items
+        y["c1r_roll"] = wrapper
+        y_plain = _w1h_recompute(w1h, sealed, Decimal("1e-400"))
+        y_plain["c1r_roll"] = "carrier"
+        r, r_plain = bind(sealed, y), bind(sealed, y_plain)
+        self.assertEqual(r["status"], "TECH_ERROR", r["reasons"])
+        self.assertEqual(r, r_plain)
+        for s, y, s_plain, y_plain, reason in (
+                (sealed, _record_text(_w1h_recompute(w1h, sealed, Decimal("1e-400"))), sealed, "carrier",
+                 "recomputed_t16_missing_or_invalid"),
+                (_record_text(copy.deepcopy(sealed)), _w1h_recompute(w1h, sealed), "carrier",
+                 _w1h_recompute(w1h, sealed), "sealed_t16_invalid")):
+            r = bind(s, y)
+            self.assertEqual((r["status"], r["reasons"]), ("TECH_ERROR", [reason]))
+            self.assertEqual(r, bind(s_plain, y_plain))
+        pin_bytes = str(w1h.WAVE1H_REUSE_12C[G1]["npz_bytes"])
+        y, y_plain = _w1h_recompute(w1h, sealed), _w1h_recompute(w1h, sealed)
+        y["w1h_provenance"]["input_npz"]["bytes_after"] = _TextCount(pin_bytes)
+        y_plain["w1h_provenance"]["input_npz"]["bytes_after"] = pin_bytes
+        r = bind(sealed, y)
+        self.assertEqual(r["status"], "TECH_ERROR", r["reasons"])
+        self.assertEqual(r, bind(sealed, y_plain))
+
+    def test_71_unload_status_and_top_level_type_run_no_record_code(self):
+        """Codex H7-P201 (P2, ledger W1HKC-P201): voxel_unload given as a text whose own __class__ says dict made the
+        frozen report-only unload classifier (w1g.classify_unload_fv_status: isinstance(), then get) raise
+        AttributeError outside every net - no record was returned (Codex fields.py unload-map); and a top-level record
+        that is no dict was asked isinstance() first, which looked its own __class__ up once (Codex bad-root: a
+        property that counts the lookups).  v0.8: the top level is read by type() first (no __class__ lookup:
+        invalid_receipt_type in the evaluator, sealed_t16_invalid / recomputed_t16_missing_or_invalid in the 12c
+        binding); the unload classifier is given a plain dict or None only (a text there reads
+        UNLOAD_FV_MISSING_REPORT_ONLY - what the CLI gives for the JSON text), and a frozen check that raises there
+        anyway makes that arm's pair TECH_ERROR (unhandled_eval_exception, as the CLI): a record is returned.  The pair
+        net itself (v0.7) is kept: a check that raises inside a pair gives the same code."""
+        w1h = _import_w1h()
+        unknown = w1g.classify_unload_fv_status({})
+        with self._cli_call(w1h) as (args, kw):
+
+            def replay(change):
+                a = list(copy.deepcopy(args))
+                change(a)
+                sink: dict = {}
+                return w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink)), sink
+
+            res, _sink = replay(_set_at((1, "voxel_unload"), _TextMap("u")))        # Codex unload-map
+            plain, _s = replay(_set_at((1, "voxel_unload"), "u"))                   # the CLI's JSON text "u"
+            self.assertEqual(res, plain)
+            self.assertEqual((res["both_go"], res["unload_fv_status"]["h1"]),
+                             (True, "UNLOAD_FV_MISSING_REPORT_ONLY"), res["tech_reasons"])
+            # a frozen unload check that raises anyway: that arm's pair is TECH_ERROR, a record is returned
+            a = list(copy.deepcopy(args))
+            target = a[1]["voxel_unload"]
+            real = w1g.classify_unload_fv_status
+
+            def fails_on_h1(v):
+                if v is target:
+                    raise RuntimeError("frozen check")
+                return real(v)
+
+            sink: dict = {}
+            with mock.patch.object(w1g, "classify_unload_fv_status", side_effect=fails_on_h1):
+                res = w1h.evaluate_w1h_refine_12c_14c(*a, **dict(kw, detail_sink=sink))
+            _assert_tech(self, res, "s101:unhandled_eval_exception:RuntimeError")
+            self.assertEqual((res["seeds"]["s202"]["tech_reasons"], res["check_scope"]),
+                             ([], "PARTIAL_NPZ_NOT_CHECKED"))
+            self.assertEqual(sink["unload_fv_status"]["h1"], unknown)
+            _no_number_from(self, sink, "s101", "unload check raised")
+            _scan_public(self, w1h, res, where="api:unload-raised")
+            # the v0.7 pair net is kept: a check that raises inside the H1 pair gives the same code
+            real_v = w1h.validate_w1h_new_arm_receipt
+
+            def fails_for_h1(rec, *, expected_arm_name, **kw2):
+                if expected_arm_name == H1:
+                    raise RuntimeError("frozen check")
+                return real_v(rec, expected_arm_name=expected_arm_name, **kw2)
+
+            with mock.patch.object(w1h, "validate_w1h_new_arm_receipt", side_effect=fails_for_h1):
+                res, sink = replay(lambda a: None)
+            _assert_tech(self, res, "s101:unhandled_eval_exception:RuntimeError")
+            self.assertEqual(res["seeds"]["s202"]["tech_reasons"], [])
+            # Codex bad-root: a top-level record that is no dict, its own __class__ never looked up
+            for i, arm in ((1, "h1"), (0, "r101")):
+                _RootLookup.lookups = []
+                res, sink = replay(_set_at((i,), _RootLookup()))
+                self.assertEqual(_RootLookup.lookups, [], arm)
+                _assert_tech(self, res, "s101:invalid_receipt_type")
+                self.assertEqual((res["completion_class"][arm], sink["unload_fv_status"][arm]),
+                                 (w1g.COMPLETION_TECH, "UNLOAD_FV_MISSING_REPORT_ONLY"), arm)
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        for s, y, reason in ((sealed, _RootLookup(), "recomputed_t16_missing_or_invalid"),
+                             (_RootLookup(), _w1h_recompute(w1h, sealed), "sealed_t16_invalid")):
+            _RootLookup.lookups = []
+            r = w1h.check_reuse_binding_w1h(s, y, arm_name=G1)
+            self.assertEqual(_RootLookup.lookups, [], reason)
+            self.assertEqual((r["status"], r["reasons"]), ("TECH_ERROR", [reason]))
+        # the report-only unload classifier gets a plain dict or None only, whatever the arm holds (direct call, no
+        # entry copy in front of it)
+        given: list = []
+
+        def spy(v):
+            given.append(type(v))
+            return real(v)
+
+        cases = [({"voxel_unload": _TextMap("u")}, "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 ({"voxel_unload": _record_text({"fv_converged": True, "se_percolating": True})},
+                  "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 ({"voxel_unload": _GetRaises({"fv_converged": True})}, unknown),
+                 ({"voxel_unload": {_BadKey(): 1}}, unknown),
+                 ({"voxel_unload": np.array([1, 2])}, unknown),
+                 ({"voxel_unload": [1, 2]}, "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 ({"voxel_unload": "u"}, "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 ({"voxel_unload": {"fv_converged": True, "se_percolating": True}}, "UNLOAD_FV_OK_REPORT_ONLY"),
+                 ({"voxel_unload": {"fv_converged": False}}, "UNLOAD_FV_NONCONVERGED_REPORT_ONLY"),
+                 ({}, "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 (_TextMap("arm"), "UNLOAD_FV_MISSING_REPORT_ONLY"),
+                 (_RootLookup(), "UNLOAD_FV_MISSING_REPORT_ONLY")]
+        _RootLookup.lookups = []
+        with mock.patch.object(w1g, "classify_unload_fv_status", side_effect=spy):
+            for i, (arm, word) in enumerate(cases):
+                given.clear()
+                self.assertEqual(w1h._unload_fv_status_w1h(arm), word, i)
+                self.assertTrue(given and all(t is dict or t is type(None) for t in given), (i, given))
+        self.assertEqual(_RootLookup.lookups, [])
+
+    def test_72_the_entry_copy_runs_no_record_code_and_keeps_the_walk(self):
+        """v0.8 FIX-1, the entry copy itself (_normalized_record_w1h): read by type() alone; a str subclass becomes its
+        plain text without any of its own methods called (str.__str__ copies the text); a container is rebuilt only
+        when something below it changed (the rest keeps its identity, the input is not changed); a container shared
+        without a loop is copied once; a container met again inside itself becomes a marker the walk refuses at the
+        same place, so the walk of the copy lists exactly what the v0.7 walk listed for the original; a dict with a
+        key that is not exactly a str and every other value are kept as given (the walk refuses them as before);
+        200,000 levels of nesting and a list shared 2**40 times over end at once."""
+        w1h = _import_w1h()
+        norm = w1h._normalized_record_w1h
+        for rec in _four_receipts(w1h, run_id=TEST_RUN_ID):              # honest records: the same objects
+            out = norm(rec)
+            self.assertIs(out, rec)
+            self.assertIs(out["tau2_geom16"], rec["tau2_geom16"])
+        _NoCallText.seen = []
+        leaf = _NoCallText("CANARY-leaf")
+        keep_d, keep_l = {"e": None, "n": 0.5}, [1, Decimal("2"), np.float64(3.0)]
+        refused = [_GetRaises({"a": 1}), _NumberList(), np.array([1.0]), _ClassText(), _RootLookup(), Fraction(1, 3)]
+        rec = {"a": {"b": [1, ("x", leaf)], "c": np.str_("s")}, "d": keep_d, "l": keep_l, "f": leaf, "r": refused}
+        out = norm(rec)
+        self.assertEqual(_NoCallText.seen, [])
+        self.assertIsNot(out, rec)
+        self.assertIs(rec["f"], leaf)                                      # the input is not changed
+        self.assertIs(type(rec["a"]["b"][1][1]), _NoCallText)
+        for got in (out["f"], out["a"]["b"][1][1], out["a"]["c"]):
+            self.assertIs(type(got), str)
+        self.assertEqual((str.__str__(out["f"]), out["a"]["c"]), ("CANARY-leaf", "s"))
+        self.assertIs(type(out["a"]["b"][1]), tuple)
+        self.assertIs(type(out["a"]["b"]), list)
+        self.assertEqual(list(out), ["a", "d", "l", "f", "r"])            # key order kept
+        self.assertIs(out["d"], keep_d)                                     # unchanged containers keep their identity
+        self.assertIs(out["l"], keep_l)
+        self.assertIs(out["r"], refused)
+        self.assertTrue(all(x is y for x, y in zip(out["r"], refused)))
+        shared, clean = [_NoCallText("s")], {"z": 1}
+        out = norm({"p": shared, "q": shared, "c1": clean, "c2": clean})
+        self.assertIs(out["p"], out["q"])                                   # shared without a loop: copied once
+        self.assertIs(type(out["p"][0]), str)
+        self.assertIs(out["c1"], clean)
+        self.assertIs(out["c2"], clean)
+        bad = {_BadKey(): 1, "v": _NoCallText("t")}
+        rec = {"x": bad}
+        self.assertIs(norm(rec), rec)                                       # a key that is not text: kept as given
+        self.assertEqual(w1h.raw_number_errors_w1h(norm(rec), kind="types"), ["raw_number_type:x.<key>"])
+        self.assertEqual(_NoCallText.seen, [])
+        # loops: the walk of the copy = the walk of the original (v0.7 paths), and the copy holds no loop
+        loops = []
+        a = []
+        a.append(a)
+        loops.append(a)
+        d = {"k": 1}
+        d["self"] = d
+        loops.append({"top": d, "t": _NoCallText("t")})
+        inner: list = []
+        tup = (inner,)
+        inner.append(tup)
+        loops.append({"x": tup})
+        p: dict = {"name": _NoCallText("n")}
+        q = {"p": p}
+        p["q"] = q
+        loops.append([q, p])
+        sh: list = [_NoCallText("s")]
+        r = {"a": sh, "b": sh}
+        sh.append(r)
+        loops.append(r)
+        for i, obj in enumerate(loops):
+            out = norm(obj)
+            want = w1h.raw_number_errors_w1h(obj, kind="types")
+            self.assertTrue(want and all(e.startswith("raw_number_type:") for e in want), (i, want))
+            self.assertEqual(w1h.raw_number_errors_w1h(out, kind="types"), want, i)
+            self.assertTrue(_acyclic(out), i)
+        self.assertEqual(_NoCallText.seen, [])
+        import signal  # noqa: PLC0415
+        if hasattr(signal, "setitimer"):
+            deep = _NoCallText("deep")
+            for _ in range(200_000):
+                deep = [deep]
+            done, out = _within_seconds(30.0, lambda: norm(deep))
+            self.assertTrue(done, "200,000 levels: the copy did not end")
+            for _ in range(200_000):
+                self.assertIs(type(out), list)
+                out = out[0]
+            self.assertIs(type(out), str)
+            dag = [_NoCallText("leaf")]
+            for _ in range(40):
+                dag = [dag, dag]
+            done, out = _within_seconds(30.0, lambda: norm(dag))
+            self.assertTrue(done, "a list shared 2**40 times over: the copy did not end")
+            self.assertIs(out[0], out[1])
+            for _ in range(40):
+                out = out[0]
+            self.assertIs(type(out[0]), str)
+        self.assertEqual(_NoCallText.seen, [])
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
