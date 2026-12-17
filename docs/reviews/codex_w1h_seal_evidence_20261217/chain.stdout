@@ -1,0 +1,13 @@
+sealed records: scope, flags, FULL, THIS_RUN, 4 PASS, 4 checked, unload report only
+r101 418730 2026-12-17T14:02:33 2026-12-17T14:02:33 2026-12-17T18:18:30 04:15:57 task marker OK
+  state receipt vs provenance before/after 3e7fcf65080e3baf0e893e4141691b2c5a321ca5c3d20e4cf1d9657628c90ffc 895260353 required GiB 32 explicit expected digest False
+r202 418731 2026-12-17T14:02:33 2026-12-17T14:02:33 2026-12-17T17:45:44 03:43:11 task marker OK
+  state receipt vs provenance before/after f65f30c058bf42a7ffc34710f225a93901002af49c692bf87806812efbd0470e 895010808 required GiB 32 explicit expected digest False
+h1 418732 2026-12-17T14:02:33 2026-12-17T14:02:33 2026-12-17T20:43:26 06:40:53 task marker OK
+done 412123 receipt digest OK
+  state receipt vs provenance before/after 2872c5ea40d0fa26701e9f75cb5ffebf5d89fc211a4ba4498e261a8d59686249 1424466957 required GiB 56 explicit expected digest True
+h2 418733 2026-12-17T14:02:33 2026-12-17T14:02:33 2026-12-17T20:01:51 05:59:18 task marker OK
+done 412124 receipt digest OK
+  state receipt vs provenance before/after e8130949bfa182bfa3baad687cf12bd0eddecc5277d3f2a46dc111d72a471a12 1425448112 required GiB 56 explicit expected digest True
+eval 420783 2026-12-17T21:06:40 2026-12-17T21:06:41 2026-12-17T21:07:09 00:00:28 task marker OK
+OK: digest records only, not raw NPZ

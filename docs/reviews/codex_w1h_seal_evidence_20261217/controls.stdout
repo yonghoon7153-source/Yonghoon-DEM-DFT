@@ -1,0 +1,12 @@
+collect 9 shopt -s nullglob
+collect 32 HYGIENE_CHECK --root
+collect 45 find . -type f
+collect 46 tar czf
+collect 47 echo "W1H_V07_COLLECT_OK
+eval 22 id = $1
+eval 25 grep -qx "TASK=$task RC=0 END_UTC=.*"
+inventory model None self-checked 67 67 required-set equality True
+inventory model post_v07/eval_w1h.detail.json self-checked 66 66 required-set equality False
+marker model 1 match-any True unique terminal success True
+marker model 2 match-any True unique terminal success False
+OK

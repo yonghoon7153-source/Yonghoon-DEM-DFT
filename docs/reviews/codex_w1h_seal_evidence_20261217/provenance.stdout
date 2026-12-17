@@ -1,0 +1,17 @@
+inside 67 distinct paths; no extras; SHA256SUMS e78d49af5c65e90d4bd32ea1fec844e45ef503b9c99e912816ce491b8c2069ca
+pin 285a1297146829d81245a260f265dd59b8903ab1 working bytes = git 70
+suyoung_3d_am_benchmark.py 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de
+suyoung_3d_stage4_dev.py 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+additives.py e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+suyoung_3d_wave1h.py fcfa559fead96bd88b6beea67652a695c54a4f2063683b0c546976b6dbe99654
+suyoung_3d_wave1g.py 2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a
+101 registered raw receipt record, masked bytes, t16 bytes, NPZ record and size match
+202 registered raw receipt record, masked bytes, t16 bytes, NPZ record and size match
+code 5 + t16 2 = 7/7, stage1 used files 7/7
+CL-33 allowed_in: exact path only; single trace[133].max_vam_over_vw token; receipt unchanged
+content/files 69 path ip uuid node_or_account mail alias formatting [0, 0, 0, 0, 0, 0, 0]
+local download 121714 95b47e28e0b52c45dce5ad8f08e8b46c3eeff880cf7256303ad1efc109ddb5a5
+tgz vs git: 68/68, directories 10
+non-neutral headers: owner,group,uid,gid 78 78 78 78
+owner/group complete-token matches in files 0
+OK

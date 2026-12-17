@@ -1,0 +1,15 @@
+version v0.7 run w1h7_20261217T050233Z manifest OK, plan 9854bf4d195f7fffcbca86d7cc26a94575773e0fdd1d993e56296aa791e8bd56
+sealed_content HYGIENE_OK 0 0
+archive HYGIENE_VIOLATION 2 156 {'member_gname': 78, 'member_uname': 78}
+neutral control HYGIENE_OK 0 0 {}
+s101 reuse/input [] OK 124 mismatched run refused
+s202 reuse/input [] OK 124 mismatched run refused
+published leaves 166 equal 157 different ['/check_scope', '/npz_checked/h1', '/npz_checked/h2', '/npz_checked/r101', '/npz_checked/r202', '/seeds/s101/npz_checked/12c', '/seeds/s101/npz_checked/14c', '/seeds/s202/npz_checked/12c', '/seeds/s202/npz_checked/14c']
+published PARTIAL_NPZ_NOT_CHECKED SCIENTIFIC_HOLD GO ['s202:d_f_am'] [] stop_report_to_first_author
+detail leaves 173 equal 164 different ['/check_scope', '/npz_checked/h1', '/npz_checked/h2', '/npz_checked/r101', '/npz_checked/r202', '/seeds/s101/npz_checked/12c', '/seeds/s101/npz_checked/14c', '/seeds/s202/npz_checked/12c', '/seeds/s202/npz_checked/14c']
+detail PARTIAL_NPZ_NOT_CHECKED SCIENTIFIC_HOLD GO ['s202:d_f_am=0.058100>=0.05'] [] stop_report_to_first_author
+sealed detail -> publication exact
+synthetic H2 0.5799 GO GO [] []
+synthetic H2 0.58 SCIENTIFIC_HOLD GO [] ['s202:d_f_am']
+synthetic H2 0.5801 SCIENTIFIC_HOLD GO [] ['s202:d_f_am']
+OK
