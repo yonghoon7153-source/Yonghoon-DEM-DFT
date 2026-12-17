@@ -1,4 +1,4 @@
-// npm run build 후 Playwright로 실행. 로컬 dist만 사용하고 실제 카메라·마이크와 외부 통신은 차단한다.
+// npm run build 후 Playwright로 실행. 로컬 dist와 리그 원본만 사용하고 실제 카메라·마이크와 외부 통신은 차단한다.
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -336,6 +336,66 @@ async function record(b) {
   } finally { await p.close(); }
 }
 
+// 같은 자세에서 홍조만 지워 비교한다. 피부 안의 색은 바뀌되 투명한 배경의 알파는 그대로여야 한다.
+async function cheekEdges(browser, engineName) {
+  const p = await browser.newPage();
+  const rig = path.resolve(__dirname, "../src/mascot/rig");
+  try {
+    await p.route("**/*", r => {
+      const u = new URL(r.request().url());
+      if (u.origin !== origin) return r.abort();
+      if (u.pathname === "/") return r.fulfill({contentType:"text/html",body:"<!doctype html>"});
+      const file = path.resolve(rig, "." + u.pathname);
+      return file.startsWith(rig + path.sep) ? r.fulfill({path:file}) : r.abort();
+    });
+    await p.goto(origin);
+    const checks = await p.evaluate(async () => {
+      const {engine} = await import("./rig.js");
+      const atlas = await (await fetch("./atlas.json")).json();
+      const {ranges} = await (await fetch("./presets.json")).json();
+      const pose = Object.fromEntries(Object.entries(ranges).map(([k,v]) => [k,v[2]]));
+      const still = {mid:0,tip:0,lock:0,fringe:0,pin:0,wind:0};
+      const image = new Image();
+      image.src = "./texture.webp";
+      await image.decode();
+      function canvas(w,h) {
+        const c = document.createElement("canvas");
+        c.width=w; c.height=h; return c;
+      }
+      const empty = canvas(image.width,image.height).getContext("2d");
+      empty.drawImage(image,0,0);
+      for (const {sx,sy,w,h} of [atlas.layers.blushL,atlas.layers.blushR]) empty.clearRect(sx,sy,w,h);
+      const views = [image,empty.canvas].map(sheet => {
+        const c = canvas(atlas.N,atlas.N);
+        return {c,rig:engine(c,sheet,atlas,["labcoat","blouse","cardigan"])};
+      });
+      const area = canvas(520,260).getContext("2d",{willReadFrequently:true});
+      try {
+        return [-24,0,5,10,24].map(x => {
+          const [dark,bare] = views.map(({c,rig}) => {
+            rig.render({...pose,x,blush:1},still,[1,0,0]);
+            area.clearRect(0,0,520,260);
+            area.drawImage(c,-385,-410);
+            return area.getImageData(0,0,520,260).data;
+          });
+          let pigment=0, spill=0;
+          for (let i=0;i<dark.length;i+=4) {
+            if (Math.abs(dark[i+1]-bare[i+1])>5) pigment++;
+            spill=Math.max(spill,dark[i+3]-bare[i+3]);
+          }
+          return {x,pigment,spill,mode:views[0].rig.mode};
+        });
+      } finally {
+        for (const v of views) v.rig.dispose();
+      }
+    });
+    for (const row of checks) {
+      assert.ok(row.pigment>1000 && row.spill<=2, engineName+" "+JSON.stringify(row));
+    }
+    console.log("PASS",engineName,checks[0].mode,"blush stays inside jaw, max alpha delta",Math.max(...checks.map(v=>v.spill)));
+  } finally { await p.close(); }
+}
+
 async function run(kind) {
   const engine = kind.name();
   const b = await kind.launch(kind === chromium ? {
@@ -343,6 +403,7 @@ async function run(kind) {
     args:["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"],
   } : {});
   try {
+    await cheekEdges(b,engine);
     await rotation(b,engine);
     await fallbackFonts(b,engine);
     await permissions(b,engine);

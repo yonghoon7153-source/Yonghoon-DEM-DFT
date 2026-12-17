@@ -348,6 +348,25 @@ export function brow(c, p, turn, j, tile) {
 export function cheek(c, p, turn, j, tile) {
   const [x, y] = eyeAnchor(turn, j);
   c.save();
+  // The blush follows the eye, but its outer edge follows the jaw. Keep
+  // both passes inside the skin even in the gap between the cheek and hair.
+  const front = 1 - turn;
+  c.beginPath();
+  if (j) {
+    c.moveTo(615, 422);
+    c.lineTo(866 - 4 * front, 422);
+    c.bezierCurveTo(856 - 6 * front, 461, 834 - 7 * front, 490, 820 - 7 * front, 540);
+    c.bezierCurveTo(805 - 7 * front, 606, 753 - 15 * front, 630, 697 - 13 * front, 661);
+    c.lineTo(615, 661);
+  } else {
+    c.moveTo(718, 420);
+    c.lineTo(478 - 32 * front, 420);
+    c.bezierCurveTo(480 - 32 * front, 489, 498 - 40 * front, 531, 529 - 51 * front, 563);
+    c.quadraticCurveTo(560 - 63 * front, 621, 650 - 33 * front, 650);
+    c.lineTo(718, 650);
+  }
+  c.closePath();
+  c.clip();
   c.translate(x + (j ? 10 : -12), y + 65);
   c.globalAlpha = clamp(0.78 + 0.42 * p.blush);
   tile(c, j ? "blushR" : "blushL", j ? 794 : 588, j ? 532 : 514);
