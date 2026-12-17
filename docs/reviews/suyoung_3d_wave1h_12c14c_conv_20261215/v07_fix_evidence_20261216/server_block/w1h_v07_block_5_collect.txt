@@ -1,0 +1,3 @@
+set +H
+# Wave 1H v0.7 - 회수 (평가 잡까지 w1h7_* · GPU 잡이 모두 큐에서 빠진 뒤).  W1H_V07_COLLECT_OK 줄의 크기 · sha256 을 그대로 전한다.
+cd "$HOME/wave1h_run_20261215" && bash w1h_collect_v07.sh

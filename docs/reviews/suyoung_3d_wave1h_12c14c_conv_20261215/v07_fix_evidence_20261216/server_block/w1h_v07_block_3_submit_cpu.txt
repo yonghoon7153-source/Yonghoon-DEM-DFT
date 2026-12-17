@@ -1,0 +1,8 @@
+set +H
+# Wave 1H v0.7 - CPU 단계 넷 (r101 · r202 · t16 h1 · t16 h2) 만 낸다 · 평가 없음 · 산출 = post_v07/ (열지 않는다).
+# 1저자 12-16 Q2 (가): Codex 좁은 재확인과 같은 때.  맨 앞에서 Wave 1H 잡 일곱을 sacct 로 다시 읽어 12-16 상태와 다르면 멈춘다
+# (허용: 412124 가 COMPLETED 0:0 로 끝남 · 보류 잡이 이미 취소됨) → 점검 → 보류 셋 (412127 · 412128 · 412129) 만 번호 · 이름 · 상태 ·
+# 보류 사유를 다시 읽은 뒤 scancel (도는 GPU 팔 412124 와 다른 잡은 건드리지 않음) → r101 · r202 · t16 h1 = 의존 없음 · t16 h2 = afterok:412124
+# (그 잡이 큐에 있을 때만 · 끝난 잡에는 afterok 를 걸지 않음).  옛 v0.1 r101 · r202 산출 (post/) 은 채택하지 않고 지우지도 않는다.
+cd "$HOME/wave1h_run_20261215" && bash w1h_cpu_submit_v07.sh --first-author-go
+# 감시 (큐 · 표지 · 종료값만):  cd "$HOME/wave1h_run_20261215" && watch -n 30 bash w1h_watch_v07.sh

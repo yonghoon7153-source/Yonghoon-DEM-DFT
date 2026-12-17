@@ -1,0 +1,3 @@
+set +H
+# Wave 1H v0.7 - 평가 (EVAL_W1H) 한 줄 · Codex 좁은 재확인 GO 와 1저자 GO 뒤에만.  출력 = post_v07/eval_w1h.json (화면엔 잡 번호만).
+cd "$HOME/wave1h_run_20261215" && bash w1h_eval_v07.sh --codex-go --first-author-go
