@@ -1,0 +1,8 @@
+module constants: v2.1 123 · v2.2 136 · same 120
+  changed: ['_NORMAL_NULL_RE', '_PER_DISK_MSG', '_LATTICE_MSG']
+  added: ['_NON_FLOAT_RETURN_LEAF_RE', '_OBS_ANY_LEAF_RE', '_OBS_PINCH_LEAF_RE', '_OBS_SERIES_LEAF_RE', '_OBS_PHASE_LEAF_RE', '_STEP_J_FIELDS', '_STEP_W_UPSTREAM', 'KERNEL_BLADE_SUMS', '_OBS_INT_TOP', '_OBS_INT_PHASE', '_OBS_INT_PHASE_NULLABLE', 'RERUN_ENV_GUIDE', '_ENV_NOTE_KEYS']
+  removed: []
+top-level def / class: v2.1 157 · v2.2 163 · same 150
+  changed: ['record_receipt_problems', 'classify_attempt', 'rerun_allowed', 'env_change_allowed_now', '_tech_summary', 'evaluate_r3', 'main']
+  added: ['_obs_count', 'observer_leaf_can_be_nonfinite', 'observer_steps_located', 'step_chain_problems', 'observer_int_problems', '_env_notes']
+  removed: []

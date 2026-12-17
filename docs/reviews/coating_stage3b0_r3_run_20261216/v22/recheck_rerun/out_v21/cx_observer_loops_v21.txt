@@ -1,0 +1,4 @@
+BL_core_raises_MemoryError_before_any_step: {"status": "EXCEPTION:MemoryError", "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:MemoryError:PRE_STEP"], "arm": [], "fail": [], "fail_gate": null}}
+AL_r2_postloop_MemoryError_clean_core: {"status": "EXCEPTION:MemoryError", "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:MemoryError:POST_LOOP"], "arm": [], "fail": [], "fail_gate": null}}
+AL2_r2_postloop_MemoryError_after_honest_core_NaN: {"status": "EXCEPTION:MemoryError", "records": [["core_return", "ke_release_start_cluster"]], "res": {"class": "TECH_RESOURCE", "tool": [], "resource": ["EXCEPTION:MemoryError:POST_LOOP"], "arm": ["NONFINITE:core_return:ke_release_start_cluster"], "fail": [], "fail_gate": null}}
+TIME_LIMIT_run_record_only: {"class": "TECH_RESOURCE", "tool": [], "resource": ["RUN_RECORD:TIME_LIMIT"], "arm": [], "fail": [], "fail_gate": null}

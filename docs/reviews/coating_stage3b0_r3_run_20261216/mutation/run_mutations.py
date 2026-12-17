@@ -18,7 +18,11 @@ The older lists keep their v2 text (V03 applies again as written: the final v2.1
 In the first full round-6 run V04 and V21 survived because a v2.1 check caught the same synthetic input first (an
 observer I_pinch that the observer could not give; a lone-environment arm that is also a rerun in another
 environment) - test_53 and test_59 then gained one input each that only the older check can see (tests only, tool
-unchanged).
+unchanged).  Round 7 (tool v2.2, 12-17 recheck of v2.1: N1 record chain / sums / leaves · N2 environment change
+after a tool fix · N4 string-end anchors · N5 observer ints · N6 env notes in the summary): Z01-Z46.  Writing the list
+showed three guards no test input reached (Z12 the KE frame-read error counted as located · Z29 the guidance on the
+--rerun-check line · Z39 a bool position); test_80 · test_83 · test_85 gained one input each before the run (tests only,
+tool unchanged).
 """
 from __future__ import annotations
 
@@ -444,6 +448,117 @@ MUTATIONS += [
      '            if not lost_ph.get(name, 0):', T74, "P201: a lost row's phase with a kept row may lack its maximum position"),
     ("Y37", DRV, '            if not k_lost and not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):',
      '            if not _bit_eq(sums.get(name, 0.0), st.get("sum_w_blade_positive")):', T74, "P201: the lost row's phase sum compared"),
+]
+
+# ---------------------------------------------------------------------------
+# Round 7 (tool v2.2, 12-17 independent recheck of v2.1: N1 record chain / sums / leaves (B1-B4) · N2 environment
+# change after a tool fix (reading (e)) · N4 \Z · N5 observer ints · N6 env notes in the summary): Z01-Z46 = one or
+# more mutations per v2.2 guard.  The older 165 apply to the v2.2 text unchanged.
+# ---------------------------------------------------------------------------
+T79, T80, T81, T82 = ("test_79_nonfinite_w_blade_record_needs_nonfinite_sums",), \
+    ("test_80_step_record_chain_of_one_projection_call",), ("test_81_observer_record_only_at_a_leaf_that_can_be_nonfinite",), \
+    ("test_82_return_record_at_a_non_float_leaf",)
+T83, T84, T85, T86 = ("test_83_env_change_refused_when_first_runs_are_in_an_older_pin",), \
+    ("test_84_normal_null_and_message_patterns_end_at_the_string_end",), ("test_85_observer_integer_fields_are_native_ints",), \
+    ("test_86_fail_stands_notes_reach_the_summary",)
+T87, T88 = ("test_87_honest_records_keep_their_class",), ("test_88_new_record_defects_twice_are_tech_hold",)
+MUTATIONS += [
+    ("Z01", DRV, '                probs.append("STEP_CHAIN_NO_W_B")',
+     '                pass', T80, 'N1 ii: a j record without W_b at its step'),
+    ("Z02", DRV, '                probs.append("STEP_CHAIN_NO_W_BLADE")',
+     '                pass', T80 + T88, 'N1 ii: a j / K / W_b record without w_blade at its step'),
+    ("Z03", DRV, '            probs.append("W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE")',
+     '            pass', T79, 'N1 i: a w_blade NaN / +inf record next to a finite observed sum'),
+    ("Z04", DRV, '        probs.append("W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE")',
+     '        pass', T79 + T88, 'N1 i: a w_blade NaN / +inf record next to a finite kernel sum'),
+    ("Z05", DRV, '        if path == "w_blade" and kind in ("nan", "+inf"):',
+     '        if path == "w_blade" and kind == "nan":', T79, 'N1 i: a w_blade +inf record not a cause of non-finite sums'),
+    ("Z06", DRV, '        if path == "w_blade" and kind in ("nan", "+inf"):',
+     '        if path == "w_blade":', T79 + T87, 'N1 i: a w_blade -inf record read as a cause (max(-inf, 0) = 0)'),
+    ("Z07", DRV, '            if st in waived or st == cut:',
+     '            if st == cut:', T80, 'N1 ii: a step with a located observer failure not waived'),
+    ("Z08", DRV, '    probs.extend(step_chain_problems(placed, last_step if n_step >= NONFINITE_CAP else None, obs, core, phases))',
+     '    probs.extend(step_chain_problems(placed, None, obs, core, phases))', T80, 'N1 ii: the last step of a full record list not waived'),
+    ("Z09", DRV, '    if located:\n        for st in sorted(by_step):',
+     '    if True:\n        for st in sorted(by_step):', T80, 'N1: observer-side chain read with an observer error counted without a place'),
+    ("Z10", DRV, '        if obs is not None and any(st not in waived for st in hits) and obs.get("sum_pos_blade_observed") is not None:',
+     '        if obs is not None and hits and obs.get("sum_pos_blade_observed") is not None:', T79,
+     "N1 i: the observed sum compared at a w_blade step whose bookkeeping stopped"),
+    ("Z11", DRV, '    if hits and ls is not None and any(ls.get(k) is not None for k in KERNEL_BLADE_SUMS):',
+     '    if hits and ls is not None and all(ls.get(k) is not None for k in KERNEL_BLADE_SUMS):', T79,
+     'N1 i: a kernel blade sum compared only when all three are finite'),
+    ("Z12", DRV, '    if me + ie != len(xf) + ke_read:',
+     '    if me + ie != len(xf):', T80 + T87, 'N1: the DWELL-end KE frame-read error (no entry) not counted as located'),
+    ("Z13", DRV, '    if not ok or me is None or ie is None or _counter(obs.get("extra_call_failures_dropped", 0)) != 0:',
+     '    if not ok or me is None or ie is None:', T80, 'N1: dropped observer entries read as located'),
+    ("Z14", DRV, '            elif path in STEP_RECORD_FIELDS:\n                placed.append((st, path, r.get("kind")))',
+     '            elif False:\n                placed.append((st, path, r.get("kind")))', T79 + T80, 'N1: no step record reaches the chain check'),
+    ("Z15", DRV, '                probs.append("OBSERVER_RECORD_AT_NON_VALUE_LEAF")',
+     '                pass', T81 + T88, 'N1 iii: an observer record at a leaf the observer cannot make non-finite'),
+    ("Z16", DRV, '        return obs.get("ke_status") == "OK"',
+     '        return True', T81, 'N1 iii: a KE-ratio record although the ratio was never computed'),
+    ("Z17", DRV, '        return (not clean) or (kb is not None and kb > 0.0)',
+     '        return kb is not None and kb > 0.0', T81, 'N1 iii: the ULP-ratio rule kept with a counted observer error'),
+    ("Z18", DRV, '        return (not clean) or (kb is not None and kb > 0.0)',
+     '        return True', T81, 'N1 iii: a ULP-ratio record over K_before = 0'),
+    ("Z19", DRV, '        if st.get("max_at_phase_step") is None:\n            return False',
+     '        if False:\n            return False', T81, "N1 iii: a phase's maximum fields read without a maximum"),
+    ("Z20", DRV, '_OBS_ANY_LEAF_RE = re.compile(r"sum_pos_blade_observed|ratio_max_b"',
+     '_OBS_ANY_LEAF_RE = re.compile(r"sum_pos_blade_observed|ratio_max_b|.*"', T81 + T88, 'N1 iii: every observer leaf accepted'),
+    ("Z21", DRV, '                probs.append("RETURN_RECORD_AT_NON_FLOAT_LEAF")   # v2.2 (N1 iv)',
+     '                pass', T82 + T88, 'N1 iv: a return record at a non-float leaf'),
+    ("Z22", DRV, '    re.compile(r"domain_exit_info(?:[.\\[].*)?", re.S),',
+     '    re.compile(r"(?!)"),', T82 + T88, 'N1 iv: domain_exit_info read as a float leaf'),
+    ("Z23", DRV, 'r"|separation_com_v|exit_step|exit_phase)"),',
+     'r"|separation_com_v)"),', T82, "N1 iv: a per-disk entry's exit step / phase read as float leaves"),
+    ("Z24", DRV, '        errs.append("FIRST_RUN_PIN_NOT_CURRENT")',
+     '        pass', T83, 'N2: an environment change over first runs in an older pin'),
+    ("Z25", DRV, '    if any(_att_pin(a) != cur_pin for sp in arm_specs() for a in (inp.get(sp["arm_id"]) or [])):',
+     '    if all(_att_pin(a) != cur_pin for sp in arm_specs() for a in (inp.get(sp["arm_id"]) or [])) and False:', T83,
+     'N2: the first-run pin not compared'),
+    ("Z26", DRV, '        res["guide"] = RERUN_ENV_GUIDE',
+     '        pass', T83, 'N2: the refusal without its guidance'),
+    ("Z27", DRV, '            if env_change_allowed_now(arms_input, accounting=accounting, pin=cur).get("allowed"):',
+     '            if True:', T83, 'N2: the rerun hint points to an environment change that is refused'),
+    ("Z28", DRV, '            if env_change_allowed_now(arms_input, accounting=accounting, pin=cur).get("allowed"):',
+     '            if False:', T75, 'N2: the rerun hint never points to an allowed environment change'),
+    ("Z29", DRV, '        guide = f" guide={res[\'guide\']}" if res.get("guide") else ""   # v2.2 (N2): still one line',
+     '        guide = ""', T83, '--rerun-check line without the guidance'),
+    ("Z30", DRV, '              + (f" guide={res[\'guide\']}" if res.get("guide") else ""))',
+     '              + "")', T83, '--env-change-check line without the guidance'),
+    ("Z31", DRV, '    re.compile(r"^domain_exit_info\\Z"),', '    re.compile(r"^domain_exit_info$"),', T84,
+     'N4: normal-null domain_exit_info takes a final line break'),
+    ("Z32", DRV, '    re.compile(r"^adhesion\\.(T_coh|T_coh_over_dt_eff)\\Z"),', '    re.compile(r"^adhesion\\.(T_coh|T_coh_over_dt_eff)$"),',
+     T84, 'N4: normal-null adhesion takes a final line break'),
+    ("Z33", DRV, 'separation_ke|exit_step|exit_phase)\\Z"),', 'separation_ke|exit_step|exit_phase)$"),', T84,
+     'N4: normal-null per-disk takes a final line break'),
+    ("Z34", DRV, '    re.compile(r"^(L_c_theta_over_L_c_jn|ke_over_e_tot_release_start|Lambda_jn|Lambda_theta)\\Z"),',
+     '    re.compile(r"^(L_c_theta_over_L_c_jn|ke_over_e_tot_release_start|Lambda_jn|Lambda_theta)$"),', T84,
+     'N4: normal-null release ratios take a final line break'),
+    ("Z35", DRV, '    re.compile(r"^(ke_over_e_tot_pinched_release_start|Lambda_jn_pinched_el|Lambda_theta_pinched_el)\\Z"),',
+     '    re.compile(r"^(ke_over_e_tot_pinched_release_start|Lambda_jn_pinched_el|Lambda_theta_pinched_el)$"),', T84,
+     'N4: normal-null pinched ratios take a final line break'),
+    ("Z36", DRV, '_PER_DISK_MSG = re.compile(r"^invalid per-disk input at disk ([0-6])\\Z")',
+     '_PER_DISK_MSG = re.compile(r"^invalid per-disk input at disk ([0-6])$")', T84, 'N4: the per-disk message takes a final line break'),
+    ("Z37", DRV, '_LATTICE_MSG = (re.compile(r"^non-finite (xy|jn)\\Z"),', '_LATTICE_MSG = (re.compile(r"^non-finite (xy|jn)$"),',
+     T84, 'N4: the lattice message takes a final line break'),
+    ("Z38", DRV, '        tool.extend(observer_int_problems(obs))   # v2.2 (N5)',
+     '        pass', T85, 'N5: observer int types not checked'),
+    ("Z39", DRV, '        return not ((nullable and v is None) or type(v) is int)',
+     '        return not ((nullable and v is None) or isinstance(v, int))', T85, 'N5: a bool taken as an observer int'),
+    ("Z40", DRV, '_OBS_INT_PHASE_NULLABLE = ("max_at_phase_step", "max_at_step", "n_mass_nodes_at_max")',
+     '_OBS_INT_PHASE_NULLABLE = ("max_at_step", "n_mass_nodes_at_max")', T85, "N5: a phase's maximum position not type-checked"),
+    ("Z41", DRV, '_OBS_INT_TOP = ("real_projection_calls", "extra_observation_calls")',
+     '_OBS_INT_TOP = ("extra_observation_calls",)', T85, 'N5: the real call count not type-checked'),
+    ("Z42", DRV, '            if bad(v):\n                out.append(f"OBSERVER_INT_TYPE:calls_by_phase.{name}")',
+     '            if False:\n                out.append(f"OBSERVER_INT_TYPE:calls_by_phase.{name}")', T85, 'N5: calls by phase not type-checked'),
+    ("Z43", DRV, '            **_env_notes(fin),   # v2.2 (N6)', '', T86, 'N6: a TECH summary without the env notes'),
+    ("Z44", DRV, '                       **_env_notes(f)} for aid, f in per_arm.items()},   # v2.2 (N6)',
+     '                       } for aid, f in per_arm.items()},', T86, 'N6: a PASS / HOLD summary without the env notes'),
+    ("Z45", DRV, '_ENV_NOTE_KEYS = ("rerun_env_note", "env_change_note", "env_note")',
+     '_ENV_NOTE_KEYS = ("rerun_env_note", "env_note")', T86, 'N6: the first-run FAIL note under a valid change left out'),
+    ("Z46", DRV, '    return {"env_notes": notes} if notes else {}', '    return {"env_notes": notes}', T86,
+     'N6: an arm entry without a note gains an empty env_notes'),
 ]
 
 

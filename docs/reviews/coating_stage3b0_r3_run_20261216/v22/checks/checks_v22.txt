@@ -1,0 +1,12 @@
+# v2.2 checks (repo root · python3 -B · one process at a time · thread 1) - Python 3.13.18 NumPy 2.5.3
+# v2.1 sha256 of the same outputs (12-17 recheck): --plan de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a · --check 54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342
+--plan rc=0 bytes=3067 sha256=de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a stderr_bytes=0
+--check rc=0 bytes=3437 sha256=54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342 stderr_bytes=0
+check fields: {"status": "CHECK_R3_OK", "frozen_pins_ok": true, "locked_3a_3b_ok": true, "engine_sources_ok": true, "env_key_complete": true, "locked_core_files": 15, "errors": []}
+CHECK_OK r3_block.txt md5=66e0ba92036679a126ebb1bd013a6930 pins=20
+generator --check rc=0
+runner PINNED_SHA256 lines=20
+sha256sum -c rc=0 ok=20
+runner sha256=05cd57c57875040e010cb3ce888acb772d2466ef39cf145c1e6614ec6943670e md5=66e0ba92036679a126ebb1bd013a6930
+block sha256=3f03ccc2cf5a44a5127cba9c69150eeea120a221f5efe488c7f4d2d0f13a30f0 block_lines_with_runner_md5=1
+runner vs v2.1 base (55fb4ba53): changed lines = 2

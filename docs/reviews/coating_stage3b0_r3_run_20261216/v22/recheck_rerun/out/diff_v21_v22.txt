@@ -1,0 +1,80 @@
+=== cx_records: out_v21/cx_records_v21.txt -> out/cx_records_v22.txt
+7c7
+< H5_DWELL_window_j_bn_record_with_P_dwell_NaN: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bn"]}}
+---
+> H5_DWELL_window_j_bn_record_with_P_dwell_NaN: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "NONFINITE:step:j_bn"]}}
+11,16c11,16
+< B1a_w_blade_NaN_record_at_valid_PINCH_step_but_finite_totals: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:w_blade"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:w_blade"]}}
+< B1b_w_blade_+inf_record_finite_totals: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:w_blade"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:w_blade"]}}
+< B1c_K_before_NaN_record_alone_finite_totals (honest: w_blade NaN record + null totals too): {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:K_before"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:K_before"]}}
+< B2a_lone_RELEASE_j_bn_NaN_no_W_b_w_blade_records_no_extra_failure: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bn"]}}
+< B2b_lone_HOLD_FREE_j_bt_NaN: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:step:j_bt"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:step:j_bt"]}}
+< B3_core_return_record_at_normal_null_leaf:domain_exit_info: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:core_return:domain_exit_info"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:core_return:domain_exit_info"]}}
+---
+> B1a_w_blade_NaN_record_at_valid_PINCH_step_but_finite_totals: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "resource": [], "arm": ["NONFINITE:step:w_blade"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE", "NONFINITE:step:w_blade"]}}
+> B1b_w_blade_+inf_record_finite_totals: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "resource": [], "arm": ["NONFINITE:step:w_blade"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE", "NONFINITE:step:w_blade"]}}
+> B1c_K_before_NaN_record_alone_finite_totals (honest: w_blade NaN record + null totals too): {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": [], "arm": ["NONFINITE:step:K_before"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "NONFINITE:step:K_before"]}}
+> B2a_lone_RELEASE_j_bn_NaN_no_W_b_w_blade_records_no_extra_failure: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": [], "arm": ["NONFINITE:step:j_bn"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "NONFINITE:step:j_bn"]}}
+> B2b_lone_HOLD_FREE_j_bt_NaN: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "resource": [], "arm": ["NONFINITE:step:j_bt"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE", "NONFINITE:step:j_bt"]}}
+> B3_core_return_record_at_normal_null_leaf:domain_exit_info: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_NON_FLOAT_LEAF"], "resource": [], "arm": ["NONFINITE:core_return:domain_exit_info"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_NON_FLOAT_LEAF"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_NON_FLOAT_LEAF", "NONFINITE:core_return:domain_exit_info"]}}
+19,20c19,20
+< B4_observer_record_at_normal_null_leaf:per_phase.HOLD_FREE.max_at_phase_step: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:observer:per_phase.HOLD_FREE.max_at_phase_step"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:observer:per_phase.HOLD_FREE.max_at_phase_step"]}}
+< B4_observer_record_at_normal_null_leaf:per_phase.PINCH.ulp_ratio_at_max: {"first": {"class": "TECH_ARM", "tool": [], "resource": [], "arm": ["NONFINITE:observer:per_phase.PINCH.ulp_ratio_at_max"], "fail": [], "fail_gate": "L"}, "contra": [], "final": {"class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "tech_reasons": ["NONFINITE:observer:per_phase.PINCH.ulp_ratio_at_max"]}}
+---
+> B4_observer_record_at_normal_null_leaf:per_phase.HOLD_FREE.max_at_phase_step: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "resource": [], "arm": ["NONFINITE:observer:per_phase.HOLD_FREE.max_at_phase_step"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF", "NONFINITE:observer:per_phase.HOLD_FREE.max_at_phase_step"]}}
+> B4_observer_record_at_normal_null_leaf:per_phase.PINCH.ulp_ratio_at_max: {"first": {"class": "TECH_TOOL", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "resource": [], "arm": ["NONFINITE:observer:per_phase.PINCH.ulp_ratio_at_max"], "fail": [], "fail_gate": null}, "contra": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "final": {"class": "TECH_TOOL", "deterministic_fail": false, "next_action": "FIX_TOOL_NEW_PIN", "tech_reasons": ["TECH_TOOL_RERUN_IN_SAME_PIN", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF", "NONFINITE:observer:per_phase.PINCH.ulp_ratio_at_max"]}}
+(diff rc=1)
+=== cx_suite: out_v21/cx_suite_v21.txt -> out/cx_suite_v22.txt
+4,6c4,6
+< B1a_R7_w_blade_NaN_record_finite_totals: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+< B3_R8_core_record_domain_exit_info: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+< B4_R3_observer_record_HOLD_FREE_max_at_phase_step: {"verdict": "3B0_R3_HOLD", "arm_class": "FAIL", "deterministic_fail": true, "fail_gate": "L", "verified": true, "verify_rc": 0, "summary_reasons": ["GATE_FAIL_L"]}
+---
+> B1a_R7_w_blade_NaN_record_finite_totals: {"verdict": "3B0_R3_TECH_HOLD", "arm_class": "TECH_TOOL", "deterministic_fail": false, "fail_gate": null, "verified": true, "verify_rc": 2, "summary_reasons": ["TECH_TOOL"]}
+> B3_R8_core_record_domain_exit_info: {"verdict": "3B0_R3_TECH_HOLD", "arm_class": "TECH_TOOL", "deterministic_fail": false, "fail_gate": null, "verified": true, "verify_rc": 2, "summary_reasons": ["TECH_TOOL"]}
+> B4_R3_observer_record_HOLD_FREE_max_at_phase_step: {"verdict": "3B0_R3_TECH_HOLD", "arm_class": "TECH_TOOL", "deterministic_fail": false, "fail_gate": null, "verified": true, "verify_rc": 2, "summary_reasons": ["TECH_TOOL"]}
+(diff rc=1)
+=== cx_observer: out_v21/cx_observer_v21.txt -> out/cx_observer_v22.txt
+(diff rc=0)
+=== cx_observer_loops: out_v21/cx_observer_loops_v21.txt -> out/cx_observer_loops_v22.txt
+(diff rc=0)
+=== cx_env: out_v21/cx_env_v21.txt -> out/cx_env_v22.txt
+11c11
+< c_TECH_arm_then_FAIL_in_new_software (FAIL stands?): {"verdict": "3B0_R3_HOLD", "arm": {"class": "FAIL", "deterministic_fail": false, "fail_gate": "L", "next_action": null, "rerun_env_note": "RERUN_ENV_DIFFERS_FAIL_STANDS", "env_note": "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"}, "tech": [], "note_in_summary": false, "summary_reasons": ["GATE_FAIL_L"], "verify_rc": 0, "rerun_allowed_now": {"allowed": false, "reason": "NEXT_ACTION_None", "next_attempt": null}}
+---
+> c_TECH_arm_then_FAIL_in_new_software (FAIL stands?): {"verdict": "3B0_R3_HOLD", "arm": {"class": "FAIL", "deterministic_fail": false, "fail_gate": "L", "next_action": null, "rerun_env_note": "RERUN_ENV_DIFFERS_FAIL_STANDS", "env_note": "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"}, "tech": [], "note_in_summary": true, "summary_reasons": ["GATE_FAIL_L"], "verify_rc": 0, "rerun_allowed_now": {"allowed": false, "reason": "NEXT_ACTION_None", "next_attempt": null}}
+14,17c14,17
+< e_R1_rerun_allowed_in_NEW_env_fixed_pin: {"allowed": false, "reason": "RERUN_ENV_DIFFERS", "class": "TECH_TOOL", "hint": "--env-change-check"}
+< e_env_change_allowed_now_NEW_env_fixed_pin: {"allowed": true, "errors": [], "max_attempts_in_pin": 0}
+< e_run_attempt_problems_env_change: []
+< e_cli_env_change_check: {"rc": 0, "out": "ENV_CHANGE_ALLOWED max_attempts_in_pin=0"}
+---
+> e_R1_rerun_allowed_in_NEW_env_fixed_pin: {"allowed": false, "reason": "RERUN_ENV_DIFFERS", "class": "TECH_TOOL", "hint": "RERUN_IN_LAST_SOFTWARE_ENV", "guide": "(가) 마지막으로 돈 소프트웨어 환경 (Python · NumPy · BLAS 판) 이 남아 있으면 그 환경에서 --rerun-check 가 허락한 팔만 다시 (도구를 고친 새 핀이면 그 핀으로) · (나) 남아 있지 않으면 등록에 정한 길이 없다 = 1저자 판단 (예: r3 를 3B0_R3_TECH_HOLD 로 닫고 r4 등록에서 다룸)"}
+> e_env_change_allowed_now_NEW_env_fixed_pin: {"allowed": false, "errors": ["FIRST_RUN_PIN_NOT_CURRENT"], "max_attempts_in_pin": 0, "guide": "(가) 마지막으로 돈 소프트웨어 환경 (Python · NumPy · BLAS 판) 이 남아 있으면 그 환경에서 --rerun-check 가 허락한 팔만 다시 (도구를 고친 새 핀이면 그 핀으로) · (나) 남아 있지 않으면 등록에 정한 길이 없다 = 1저자 판단 (예: r3 를 3B0_R3_TECH_HOLD 로 닫고 r4 등록에서 다룸)"}
+> e_run_attempt_problems_env_change: ["FIRST_RUN_PIN_NOT_CURRENT"]
+> e_cli_env_change_check: {"rc": 2, "out": "ENV_CHANGE_REFUSED max_attempts_in_pin=0 reasons=FIRST_RUN_PIN_NOT_CURRENT guide=(가) 마지막으로 돈 소프트웨어 환경 (Python · NumPy · BLAS 판) 이 남아 있으면 그 환경에서 --rerun-check 가 허락한 팔만 다시 (도구를 고친 새 핀이면 그 핀으로) · (나) 남아 있지 않으면 등록에 정한 길이 없다 = 1저자 판단 (예: r3 를 3B0_R3_TECH_HOLD 로 닫고 r4 등록에서 다룸)"}
+(diff rc=1)
+=== cx_misc: out_v21/cx_misc_v21.txt -> out/cx_misc_v22.txt
+3,5c3,5
+< P301_normal_null_with_newline: [true]
+< P301_per_disk_msg_with_newline: true
+< P301_receipt_with_extra_null_key_domain_exit_info_NL: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+---
+> P301_normal_null_with_newline: [false]
+> P301_per_disk_msg_with_newline: false
+> P301_receipt_with_extra_null_key_domain_exit_info_NL: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:domain_exit_info\n"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+13,14c13,14
+< P303_sibling_per_phase_max_at_phase_step=7.0: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+< P303_sibling_per_phase_max_at_phase_step=True: {"class": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_RANGE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+---
+> P303_sibling_per_phase_max_at_phase_step=7.0: {"class": "TECH_TOOL", "tool": ["OBSERVER_INT_TYPE:per_phase.PINCH.max_at_phase_step"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+> P303_sibling_per_phase_max_at_phase_step=True: {"class": "TECH_TOOL", "tool": ["OBSERVER_INT_TYPE:per_phase.PINCH.max_at_phase_step", "CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_RANGE"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+(diff rc=1)
+=== cx_extra: out_v21/cx_extra_v21.txt -> out/cx_extra_v22.txt
+3,4c3,4
+< core_extra_null_key_domain_exit_info_NL: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+< core_extra_null_key_Lambda_jn_NL: {"class": "OK", "tool": [], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+---
+> core_extra_null_key_domain_exit_info_NL: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:domain_exit_info\n"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+> core_extra_null_key_Lambda_jn_NL: {"class": "TECH_TOOL", "tool": ["NULL_SOURCE_UNKNOWN:Lambda_jn\n"], "resource": [], "arm": [], "fail": [], "fail_gate": null}
+(diff rc=1)

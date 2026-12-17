@@ -4195,6 +4195,11 @@ class TestR3V22StepChainLinks(unittest.TestCase):
             ("a 'before' MemoryError located at another step (61646) does not excuse a lone j_bn at 61645",
              {**_v22_obs_finite(drv, _v22_fail_at(61646, "RELEASE", 6, "before")),
               "extra_records": [nf_step("j_bn", "RELEASE", 5, 61645)]}, {nb, nw}),
+            # mutation round 7 (Z12): the DWELL-end KE frame read counts its error without an entry and stops no step
+            ("a DWELL-end KE frame-read MemoryError (counted, no entry) is located: a lone RELEASE j_bn stays a defect",
+             {"obs_mut": lambda o: o.update({"ke_over_e_tot_dwell_last_step_start": None,
+                                             "ke_status": "READ_ERROR:MemoryError", "memory_errors": 1}),
+              "extra_records": [nf_step("j_bn", "RELEASE", 5, 61645)]}, {nb, nw}),
         )
         for label, kw, codes in bad:
             with self.subTest(label):
@@ -4441,6 +4446,7 @@ class TestR3V22EnvChangeAfterToolFix(unittest.TestCase):
                     self.assertEqual(rc, 2, buf.getvalue())
                     self.assertNotIn("--env-change-check", line)
                     self.assertIn("RERUN_IN_LAST_SOFTWARE_ENV", line)
+                    self.assertIn("(가)", line)   # mutation round 7 (Z29): the guidance on the same line
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             _v2_write(drv, root, {t: [_v21_limit(drv, t)] for t in TAGS})
@@ -4526,6 +4532,10 @@ class TestR3V22ObserverInts(unittest.TestCase):
                 res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=mut))
                 self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res["tech_reasons"][:4])
                 self.assertIn(f"OBSERVER_INT_TYPE:{path}", res["tech_reasons_tool"])
+        with self.subTest("a bool maximum position (mutation round 7, Z39: True is an int subclass)"):
+            res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=per_phase("max_at_phase_step", True)))
+            self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res["tech_reasons"][:4])
+            self.assertIn("OBSERVER_INT_TYPE:per_phase.PINCH.max_at_phase_step", res["tech_reasons_tool"])
 
 
 class TestR3V22EnvNotes(unittest.TestCase):
