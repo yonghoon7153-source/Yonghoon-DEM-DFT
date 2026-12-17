@@ -790,7 +790,7 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   JSON 문자열도 풀어서 · 남은 제어 글자 · 글 방향 제어 · 깨진 바이트 · 글자로 적은 제어 · 못 읽는 JSON 이면 멈춤 · IPv4 = 점 이은 숫자의 네 마디 창 (점 포트 · 다섯 마디도 멈춤) · 꺾쇠 통째 지우기 없앰 /
   done.txt 파일 전체가 그 한 줄 · MODE 줄 하나 끝까지 / 실행기: nvidia-smi 출력을 파일로 먼저 받아 인쇄 가능 ASCII · 줄바꿈 밖 (NUL) 이면 멈춤 / §5: 실행 판 `PIN_CODE` 가 정해진 여섯 (차례 · 중복 · 줄 꼴) · 그 판 blob 으로 만든 판정 사본에서 `v1-judge` /
   시험 작성자 임시 이름 · 핀 그대로 신선 (`--check` rc 0) · 지문 V1 제출 §2 `ab64fe817a5c6456` · 회수 §4 `cb1b3451ff1ffb14` · 판정 §5 `7d2330270cf7c9ac` · CODE_SHA `f21f6401…` ·
-  합친 판 시험: 핀 38 · kgy 실행기 161 · 감시 182 · 드라이버 405 · relax_uma 264 · kgy 블록 296 · 은퇴 93 · ibb θ 158 · 변이 블록 261/261 · 생성기 23/23 · 감시 43/43 빨강 · 실행기 · 드라이버 변이 도는 중 ·
+  합친 판 시험: 핀 38 · kgy 실행기 161 · 감시 182 · 드라이버 405 · relax_uma 264 · kgy 블록 296 · 은퇴 93 · ibb θ 158 · 변이 블록 261/261 · 실행기 132/132 · 생성기 23/23 · 감시 43/43 빨강 · 드라이버 변이 도는 중 ·
   **GQ 요청서** `kb/reviews/codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` (Codex 한 곳 · 코드 `048f7bfec`) — 보내기 전 사용자 결정 둘 (§3 한계 · θ V1 §2 시점).
 - **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
