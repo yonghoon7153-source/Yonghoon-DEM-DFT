@@ -61,3 +61,20 @@ evidenceScope: multi-source-primary
 
 - 고친 묶음 **GN** 을 둘로 — GN-A 2 단계 (P1-1 · P1-2 · P1-3 · P2-a · b · e · f · g · P3 EXP · 오탐) · GN-B θ V1 (P1-1 V1 쪽 · P2-a V1 · c · d · P3 `timeout -k` · kgy 경계 + kgy `nvidia-smi` 조회 막힘) — P1 이 있어 전수 변이까지.
 - 사용자 결정 ① 고친 뒤 Codex 재확인 (GO) 을 받고 회수할지 (권고: 받는다 — 111 원본은 보존해 두니 서두를 까닭이 없다) ② kgy GPU 조회 갈래 (진단 출력을 본 뒤).
+
+## 5. 처리 — GN-A (2 단계 쪽 · 12-17 · 합침 `489410e4b`)
+
+- 에이전트 커밋 `da19da73a` (판독 도구) · `a74e9d783` (제출 블록 111 · 110 · 010r1) · `6400ee9f1` (회수 v2) · `4c5ef4e4d` (색인) · `d81cbb1f1` (겹친 검사 합침) — 기준 `dbd6e9cf4` · evac 에 합침 (충돌 0).
+- 고친 것: P1-1 (주소 꼴 — 구두점 · 대괄호에서 떼어 IPv4 · IPv6 `ipaddress` · 호스트 대소문자 무시 + 짧은 이름 · 파일 이름 · 조회 없이 꼴이면 멈춤 · 예외는 `NN_*.out` QE 머리 줄 판 번호 하나) ·
+  P1-2 (회수 v2 ② `ppid` — 가리기 전 PP 폴더 = 잡 폴더 실제 경로/pseudo_local · 파일 = 입력 원소별 UPF · `PSEUDO_SHA256` 목록 · 별칭은 같은 실제 폴더로 풀리는 것만 · 판독 도구 `_pp_source_reasons` 도 원소 → 파일 · 목록) ·
+  P1-3 (`_rmsd` · `_cscan_branch_check` 평균 · 제곱합 `math.fsum` · 문턱 그대로 · 경계 시험) · P2-a (`final` — 보낼 커밋 부모 · 메시지 · 작성자 · 파일 집합 · blob `--no-filters` · 모드 대조 뒤 그 SHA 를 push) ·
+  P2-b (`refs/gbfetch/…` 전용 ref · SHA 고정) · P2-e (`_runner_records` — 어느 단계든 .receipt · .postcheck 가 있으면 손 증명 길 전에 거부 · GL R8 검사와 합침) ·
+  P2-f (큐 판별 `case` — grep rc 2 를 '없음' 으로 안 읽음) · P2-g (`GB_RELAX_LEDGER` 는 `GB_RELAX_LEDGER_TEST_ONLY=1` 과 같이만) · P3 (010r1 회수 EXP `035ad112…` · 네 토막 판 오탐) · M2 (`PP_LOCAL` = 회수 시점 참고 기록 · 문서).
+  ⇒ V1 쪽 (P1-1 V1 · P2-a V1 · P2-c · P2-d · P3 `timeout -k` · kgy 경계 · kgy 제한 갈래 사용률 ≤ 30 %) 은 GN-B.
+- 시험 (이 컨테이너 · 실행기 기반 setpriv · testkit 은 그냥 root) = 에이전트 수: grs selftest 56/263/286 (3.11 venv) · 52/261/286 (3.12) · parent_proofs 164/164 · 변이 하네스 selftest 44/44 · testkit 20/20 ·
+  회수 v2 145/145 · 제출 v2 168/168 · r1 95/95 · **끝-끝 79/79 (3.11 · 3.12 둘 다 — fsum 뒤 3.11 도 12-15 판독 기록과 바이트 같음 · 환경 차이 ③ 해소)** · 111 보존 16/16 · 실행기 312/312 · 감시 229/229.
+- 실제 402147 폴더: 영수증 · 사후 검사 파일 없음 · `PSEUDO_SHA256` 있음 → P2-e · P1-2 새 거부에 r1 발급이 안 걸린다 (끝-끝 ⑧ 이 실물로 본다).
+- grs `5ca91168…` → `7b066c15…` ⇒ θ V1 kgy 핀 낡음 — GN-B 를 합친 뒤 `theta_v1_kgy_pins.py --write` 한 번.
+- 변이 — 도는 중 (블록 하네스 넷 · grs py 전수 2,282 = 손 267 + 자동 2,015 · P1 이 있어 전수) · 결과는 이 절에 덧붙인다.
+- 에이전트가 올린 사용자 결정 넷 ([W_ad] · 1저자 = 사용자 · GN 요청서와 같이 묻는다): ① 주소 꼴은 조회 없이 꼴만 · QE 머리 줄 말고는 다 멈춤 (권고: 엄격하게 · 실제로 나오면 그 칸만 더함) ·
+  ② PP 줄이 논리 경로로 찍힌 출력은 ② 에서 멈춤 (권고: 그대로) · ③ 계산 노드 이름 (`node.txt`) 가리기 (권고: 다음 회수 묶음에서) · ④ `_dot` 등 다른 합도 fsum (권고: 판 차이가 실제로 보일 때만).
