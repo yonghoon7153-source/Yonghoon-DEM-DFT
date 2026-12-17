@@ -15,7 +15,8 @@ export type Signal = {
 };
 
 const keys = Object.keys(ranges) as (keyof Parameters)[];
-const neutral = Object.fromEntries(keys.map((k) => [k, ranges[k][2]])) as Parameters;
+const neutral = {} as Parameters;
+for (const k of keys) neutral[k] = ranges[k][2];
 // 고유 원화가 없는 내부 신호는 같은 표정에서 시선·눈썹·고개를 조금씩 바꾼다.
 const accents: Partial<Record<Emotion, Partial<Parameters>>> = {
   thinking: { z: -4, x: -3, eyeX: 0.48, eyeY: 0.42, form: -0.12 },

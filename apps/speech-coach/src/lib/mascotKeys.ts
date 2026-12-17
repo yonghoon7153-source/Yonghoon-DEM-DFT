@@ -26,7 +26,7 @@ export function toEmotion(key: string | null | undefined): Emotion {
   const k = String(key ?? "").trim();
   if ((EMOTIONS as readonly string[]).includes(k)) return k as Emotion;
   const alias = k.toLowerCase();
-  return Object.hasOwn(EXTERNAL_TO_V4, alias) ? EXTERNAL_TO_V4[alias] : "idle";
+  return Object.prototype.hasOwnProperty.call(EXTERNAL_TO_V4, alias) ? EXTERNAL_TO_V4[alias] : "idle";
 }
 
 /** 그림 파일 후보 키 (중복 없음) */

@@ -350,7 +350,9 @@ const layout = {
   brows: [408, 282, 308, 110, 9],
 };
 function meshesFor() {
-  return Object.fromEntries(Object.entries(layout).map(([name, s]) => [name, geometry(...s)]));
+  const meshes = {};
+  for (const [name, spec] of Object.entries(layout)) meshes[name] = geometry(...spec);
+  return meshes;
 }
 function wardrobeMix(time, before, target, start, duration = 0.42) {
   let q = smooth(0, duration, time - start);

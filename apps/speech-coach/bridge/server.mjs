@@ -169,8 +169,11 @@ const server = http.createServer(async (req, res) => {
       chunks.push(c);
     }
     await mkdir(join(LOOP, "videos"), { recursive: true });
-    const ext = String(req.headers["content-type"] ?? "").includes("mp4") ? "mp4" : "webm";
-    if (n) await writeFile(join(LOOP, "videos", `${id}.${ext}`), Buffer.concat(chunks));
+    const part = new URL(req.url, "http://x").searchParams.get("part");
+    if (part !== null && !/^[1-9][0-9]{0,4}$/.test(part)) return send(res, 400, { error: "part" });
+    const mime = String(req.headers["content-type"] ?? "");
+    const ext = mime.includes("mp4") ? "mp4" : mime.includes("ogg") ? "ogg" : "webm";
+    if (n) await writeFile(join(LOOP, "videos", `${id}${part ? "-" + part : ""}.${ext}`), Buffer.concat(chunks));
     return send(res, 200, { status: "stored", id, bytes: n });
   }
   if (req.url?.startsWith("/api/session?") && req.method === "POST") {

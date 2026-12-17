@@ -1,7 +1,7 @@
 // 매일 루프 ↔ 다리 서버 (같은 PC) — 실패하면 조용히 기기 준비로 간다 (앱은 멈추지 않는다)
 import type { DailyPrep, DeepFeedback } from "./loop.ts";
 import type { SessionRecord } from "./types.ts";
-import { getVideo } from "./videoStore.ts";
+import { getClips } from "./videoStore.ts";
 import { bridgeBase, hasBridge } from "./deployment.ts";
 
 export async function fetchPrep(bridgeUrl: string): Promise<DailyPrep | null> {
@@ -31,9 +31,11 @@ export async function sendForFeedback(bridgeUrl: string, rec: SessionRecord, wit
   const r = await fetch(`${base}/api/session?id=${rec.id}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(meta) });
   if (!r.ok) throw new Error(`다리 서버 ${r.status}`);
   if (withVideo && rec.video) {
-    const blob = await getVideo(rec.video.key);
-    if (blob) {
-      const v = await fetch(`${base}/api/video?id=${rec.id}`, { method: "POST", headers: { "content-type": blob.type || "video/webm" }, body: blob });
+    const files = await getClips(rec.video.key);
+    if (!files.length) throw new Error("저장 파일을 찾지 못했어요.");
+    for (const [index, blob] of files.entries()) {
+      const part = index ? `&part=${index + 1}` : "";
+      const v = await fetch(`${base}/api/video?id=${rec.id}${part}`, { method: "POST", headers: { "content-type": blob.type || "application/octet-stream" }, body: blob });
       if (!v.ok) throw new Error(`영상 ${v.status}`);
     }
   }

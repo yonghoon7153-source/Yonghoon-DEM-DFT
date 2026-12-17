@@ -61,8 +61,13 @@ export default function App() {
   useEffect(() => {
     // 모바일 자동재생 정책 — 첫 터치에서 오디오를 연다
     const f = () => unlockAudio();
-    window.addEventListener("pointerdown", f, { once: true });
-    return () => window.removeEventListener("pointerdown", f);
+    const gesture = "PointerEvent" in window ? "pointerdown" : "touchend";
+    window.addEventListener(gesture, f, { once: true });
+    window.addEventListener("click", f, { once: true });
+    return () => {
+      window.removeEventListener(gesture, f);
+      window.removeEventListener("click", f);
+    };
   }, []);
   useEffect(() => {
     loadEvents("events/").then(({ events, errors }) => {
@@ -162,7 +167,7 @@ export default function App() {
       return {
         ...d,
         seenEvents: { ...d.seenEvents, [p.ev.id]: today },
-        flags: { ...d.flags, ...Object.fromEntries(r.flags.map((f) => [f, true])) },
+        flags: { ...d.flags, ...r.flags.reduce<Record<string, boolean>>((flags, f) => { flags[f] = true; return flags; }, {}) },
         memoryFacts: p.ev.rewards?.memoryFact ? [...d.memoryFacts, { text: p.ev.rewards.memoryFact, uses: 0, at: today }] : d.memoryFacts,
         habit: {
           ...d.habit,

@@ -5,6 +5,7 @@ import { practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
 import { hasBridge } from "../lib/deployment.ts";
+import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
@@ -76,7 +77,7 @@ export default function History({ app }: { app: AppApi }) {
           {withMedia.map((r) => (
             <li key={r.id} className="fb">
               <div>
-                <b>{r.date}</b> <span className="muted small">{r.video ? `영상 ${(r.video.bytes / 1048576).toFixed(1)} MB` : "영상 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
+                <b>{r.date}</b> <span className="muted small">{r.video ? `${r.video.mime.startsWith("audio/") ? "녹음" : "녹화"} ${(r.video.bytes / 1048576).toFixed(1)} MB` : "저장 파일 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
                 {r.deep ? (
                   <div className="deep">
                     {r.deep.content.length > 0 && <p><span className="tag">내용</span> {r.deep.content[0]}</p>}
@@ -104,12 +105,22 @@ export default function History({ app }: { app: AppApi }) {
                     피드백 받기
                   </button>
                 )}
+                {r.video && <RecordingPlayer media={r.video} />}
                 {r.video && (
                   <button
                     className="btn ghost small"
-                    onClick={() => void deleteVideo(r.video!.key).then(() => update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, video: undefined } : x)) })))}
+                    onClick={async () => {
+                      if (!r.video) return;
+                      try {
+                        await deleteVideo(r.video.key);
+                        update((d) => ({
+                          ...d,
+                          sessions: d.sessions.map((x) => x.id === r.id ? { ...x, video: undefined, recordingNotice: undefined } : x),
+                        }));
+                      } catch { setSendMsg("파일을 지우지 못했어요. 저장소 권한을 확인해 주세요."); }
+                    }}
                   >
-                    영상 지우기
+                    파일 지우기
                   </button>
                 )}
               </div>

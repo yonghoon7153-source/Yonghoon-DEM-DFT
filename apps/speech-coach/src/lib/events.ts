@@ -98,7 +98,7 @@ export function validateEvent(e: unknown): string[] {
     } else {
       if (typeof l.text !== "string") err.push(`lines[${i}] text 없음`);
       if (!["yongsuni", "narration", "user"].includes(l.speaker)) err.push(`lines[${i}] speaker 값`);
-      if (l.emotion && !EMOTIONS.includes(l.emotion) && !Object.hasOwn(EXTERNAL_TO_V4, l.emotion)) err.push(`lines[${i}] 알 수 없는 표정 '${l.emotion}'`);
+      if (l.emotion && !EMOTIONS.includes(l.emotion) && !Object.prototype.hasOwnProperty.call(EXTERNAL_TO_V4, l.emotion)) err.push(`lines[${i}] 알 수 없는 표정 '${l.emotion}'`);
       if (l.goto && l.goto !== "end" && !labels.has(l.goto)) err.push(`lines[${i}] goto '${l.goto}' 없는 label`);
       for (const bad of FORBIDDEN) if (l.text?.includes(bad)) err.push(`lines[${i}] 금지 낱말 '${bad}'`);
     }

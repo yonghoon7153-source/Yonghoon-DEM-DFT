@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { notificationPermission } from "../lib/reminder.ts";
 import Mascot, { LABEL } from "../components/Mascot.tsx";
 import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
 import { EMOTIONS, type Emotion } from "../lib/types.ts";
@@ -12,6 +13,11 @@ export default function Settings({ app }: { app: AppApi }) {
   // 미리보기만 바꾼다. 저장하거나 연습 중 감정을 덮어쓰지 않는다.
   const [preview, setPreview] = useState<Emotion>("idle");
   const s = data.settings;
+  const [notification, setNotification] = useState(notificationPermission);
+  const allowNotifications = async () => {
+    try { setNotification(await Notification.requestPermission() ?? notificationPermission()); }
+    catch { setNotification(null); }
+  };
   const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => {
     const settings = { ...d.settings, [k]: v };
     if (k === "researchTopic" || k === "talkDate") {
@@ -113,18 +119,18 @@ export default function Settings({ app }: { app: AppApi }) {
           </select>
         </label>
         <p className="muted small">
-          {typeof Notification === "undefined"
+          {notification === null
             ? "이 브라우저는 알림을 못 띄워요. 앱을 열면 용순이가 말풍선으로 불러요."
-            : Notification.permission === "granted"
+            : notification === "granted"
               ? "알림 허용됨 · 앱이 완전히 꺼져 있으면 알림은 못 가요 (푸시 서버 없음). 그때는 다음에 열 때 말풍선으로 불러요."
               : "알림이 꺼져 있어요. 앱을 열면 말풍선으로 불러요."}
         </p>
-        {typeof Notification !== "undefined" && Notification.permission === "default" && (
-          <button className="btn small" onClick={() => void Notification.requestPermission().then(() => update((d) => ({ ...d })))}>
+        {notification === "default" && (
+          <button className="btn small" onClick={allowNotifications}>
             알림 허용하기
           </button>
         )}
-        {sw("saveVideo", "연습 영상을 이 기기에 저장", "기기 안에만 둬요 (오래된 것부터 600 MB 까지). 피드백을 받으려면 기록에서 직접 보내요.")}
+        {sw("saveVideo", "연습 영상·녹음을 이 기기에 저장", "기기 안에만 둬요 (오래된 것부터 600 MB 까지). 피드백을 받으려면 기록에서 직접 보내요.")}
         <label className="field">
           <span>용순이의 말투</span>
           <select value={speechMode(data)} onChange={(e) => {
@@ -132,11 +138,11 @@ export default function Settings({ app }: { app: AppApi }) {
             update((d) => changeSpeech(d, mode));
           }}>
             <option value="polite">계속 존댓말</option>
-            {!data.seenEvents[BANMAL_EVENT] && <option value="ask">가까워지면 한 번 물어보기</option>}
-            <option value="casual">4단계부터 반말 허용</option>
+            {!data.seenEvents[BANMAL_EVENT] && <option value="ask">한 번 물어보기</option>}
+            <option value="casual">4단계부터 반말</option>
           </select>
         </label>
-        <p className="muted small">직접 허용할 때까지 존댓말을 써요. 어떤 선택을 해도 점수는 같아요.</p>
+        <p className="muted small">‘한 번 물어보기’를 고르면 가까워졌을 때 말투를 물어봐요. 허용할 때까지 존댓말을 써요. 어떤 선택을 해도 점수는 같아요.</p>
         {speechMode(data) === "casual" && sw("allowVocative", "5단계부터 이름에 ‘아·야’ 붙이기")}
         {data.openingMemory && <button className="btn" onClick={() => update((d) => ({ ...d, openingMemory: undefined }))}>지난 도입 방식 잊기</button>}
         {sw("fastTyping", "말풍선 빠르게")}

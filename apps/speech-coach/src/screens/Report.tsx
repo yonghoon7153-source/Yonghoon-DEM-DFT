@@ -1,3 +1,4 @@
+import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { speechOptions } from "../lib/relationship.ts";
 import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
@@ -99,7 +100,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
   const persona = personaById(rec.personaId);
-  const frames: string[] = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]");
+  let frames: string[] = [];
+  try { frames = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]"); } catch { /* 사설 모드 */ }
 
   const sendReview = async () => {
     setReview({ state: "busy" });
@@ -160,8 +162,10 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
 
       <section className="card">
         <h2>무엇을 쟀나</h2>
+        {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
+        {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
         <p className="muted small">
-          {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.speakingSec}초 · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
+          {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.micAvailable && rec.summary.volumeAvailable !== false ? `${rec.summary.speakingSec}초` : "못 잼"} · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
         </p>
         <p className="muted small">총점은 내지 않아요. 항목마다 문턱 안이면 100이고, 못 잰 항목은 빼요.</p>
         {rec.axes.map((a) => (
@@ -223,7 +227,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
                 <b>{q.question}</b>
               </p>
               <p className="muted small">
-                {q.durationSec}초 · 첫 5초 군말 {q.fillersFirst5s}번
+                {q.durationSec}초 · 첫 5초 군말 {q.fillersFirst5s == null ? "못 잼" : `${q.fillersFirst5s}번`}
               </p>
               {q.transcript && <p className="small">{q.transcript.slice(0, 240)}</p>}
             </div>

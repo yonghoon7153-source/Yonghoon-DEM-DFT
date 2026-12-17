@@ -43,3 +43,7 @@ npm run voice:prebuild      # 고정 대사 음성 목록 (실제 생성은 -- -
 ## 로컬 회귀 검사
 
 Node 24에서 확인했다. 설치 후 `npm test`, `npm run check:mascot`, `npm run build`를 차례로 실행한다. 브라우저 검사는 Playwright와 Chromium이 있는 환경에서 `node tests/app.browser.cjs`로 실행한다. 시스템 Chromium을 쓸 때는 `TEST_CHROMIUM`에 실행 파일 경로를 지정한다. 테스트는 하위 경로에 있는 빌드 결과와 합성 입력을 사용하며 외부 요청을 차단한다.
+
+모바일 검사는 같은 빌드에서 Playwright의 Chromium과 WebKit을 준비한 뒤 `node tests/mobile.browser.cjs`를 실행한다. 폭 320~1024px, 글자 100%·200%, 노치 여백, 탭 크기, 권한 조합, 화면 전환과 재연결을 검사한다. Chromium에서는 가상 장치와 실제 녹화기로 구간별 저장·재생까지 확인한다. `TEST_SHOTS`가 있으면 해당 폴더에 검사 화면을 저장한다.
+
+폰에서는 HTTPS로 열고 시작을 누른다. 카메라와 마이크는 탭할 때만 요청한다. 다른 앱으로 이동하거나 장치가 끊어지면 멈추며 ‘이어서 하기’로 다시 연다. 브라우저가 탭을 종료하기 전에 ‘끝내기’를 눌러야 이 기기에 기록을 남길 수 있다. 기기 없이 연습하면 시간·질문만 사용하고 측정 기록을 저장하지 않는다. 실기기에서는 iOS Safari·Android Chrome·삼성 인터넷의 권한 대화창, 기기별 MP4/WebM 지원, 회전·잠금·통화 중단 후 재개를 확인한다.

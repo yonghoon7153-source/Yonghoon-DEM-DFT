@@ -1,4 +1,4 @@
-// 이벤트 재생 — 배경 모드(장면 그림) / 무배경 모드(컷아웃 + 어둡게 + 효과). 규칙 = docs/05_event_system.md §3·§5.
+// 이벤트 재생 — 배경 모드(장면 그림) / 무배경 모드(컷아웃 + 어둡게 + 효과). 규칙 = docs/05_event_system.md `3·`5.
 // 장면 그림이 없으면: 장면 → 컷아웃+어둡게 → SVG 자리표시+그라데이션 (조용히 멈추지 않는다).
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -38,7 +38,11 @@ export default function EventPlayer({
   const [aff, setAff] = useState(0);
   const [flags, setFlags] = useState<string[]>([]);
   const [sceneOk, setSceneOk] = useState<Record<string, boolean>>({});
-  const labels = useMemo(() => Object.fromEntries(ev.lines.map((l, k) => [l.label, k]).filter(([l]) => l)), [ev]);
+  const labels = useMemo(() => {
+    const index = new Map<string, number>();
+    ev.lines.forEach((line, i) => { if (line.label) index.set(line.label, i); });
+    return index;
+  }, [ev]);
   const line = ev.lines[i];
   const scenes = ev.stage?.scenes ?? [];
   const lastSay = [...ev.lines.slice(0, i + 1)].reverse().find((l): l is EventLineSay => l.type !== "choice");
@@ -47,8 +51,14 @@ export default function EventPlayer({
 
   useLayoutEffect(() => {
     const el = dialog.current!;
-    el.showModal();
-    return () => el.close();
+    if (typeof el.showModal === "function") {
+      try {
+        el.showModal();
+        return () => el.close();
+      } catch { /* 오래된 브라우저는 화면을 덮는 대화창으로 대체 */ }
+    }
+    el.setAttribute("open", "");
+    return () => el.removeAttribute("open");
   }, []);
   useLayoutEffect(() => {
     // 선택지 직전에는 묶음에만 초점을 둔다. 연속 Enter로 동의가 선택되지 않는다.
@@ -80,7 +90,7 @@ export default function EventPlayer({
   const finish = (skipped: boolean) => onClose({ choiceAffinity: replay ? 0 : aff, flags: replay ? [] : flags, skipped });
   const go = (target?: string) => {
     if (target === "end") return finish(false);
-    const n = target && labels[target] !== undefined ? (labels[target] as number) : i + 1;
+    const n = target ? labels.get(target) ?? i + 1 : i + 1;
     if (n >= ev.lines.length) finish(false);
     else setI(n);
   };
@@ -88,7 +98,7 @@ export default function EventPlayer({
   const hasScene = sceneFile && sceneOk[sceneFile];
 
   return (
-    <dialog ref={dialog} onCancel={e => { e.preventDefault(); finish(true); }} className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}`} aria-label={ev.title}>
+    <dialog role="dialog" aria-modal="true" ref={dialog} onCancel={e => { e.preventDefault(); finish(true); }} className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}`} aria-label={ev.title}>
       {hasScene ? (
         <img className="event-bg" src={`scenes/${sceneFile}`} alt="" style={{ transform: reduced ? undefined : `scale(${Math.min(ev.stage?.zoom ?? 1.05, 1.1)})` }} />
       ) : (

@@ -1,5 +1,5 @@
 // 용순이 대화 엔진 — 단계 · 온도 · 상황 · 지표로 대사를 고르고 말풍선으로 나눈다.
-// 규칙 = docs/04_relationship_design.md §3–§6. 대사 원본 = src/data/yongsuni.ts
+// 규칙 = docs/04_relationship_design.md `3–`6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
 import { DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
@@ -101,7 +101,9 @@ export function josa(before: string, j: string): string {
 export function applyJosa(text: string): string {
   let out = "";
   let last = 0;
-  for (const m of text.matchAll(/\{~([^}]+)\}/g)) {
+  const particles = /\{~([^}]+)\}/g;
+  let m: RegExpExecArray | null;
+  while ((m = particles.exec(text))) {
     out += text.slice(last, m.index);
     out += josa(out, m[1]);
     last = m.index! + m[0].length;
@@ -144,12 +146,12 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
     if (!cand) continue;
     options = cand.lines
       .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
-      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1]))); // {~조사} 는 \w 가 아니라 안 걸린다
+      .filter((o) => (o.t.match(/\{\w+\}/g) ?? []).every((m) => has(m.slice(1, -1)))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
-  const lastKey = ctx.recent?.at(-1);
+  const lastKey = ctx.recent?.[ctx.recent.length - 1];
   const notLast = options.filter((o) => o.key !== lastKey);
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];

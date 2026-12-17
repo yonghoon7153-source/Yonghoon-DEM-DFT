@@ -27,8 +27,13 @@ export function reminderDue(r: RemindInput): { due: boolean; situation: Situatio
 }
 
 export type PushSupport = "notification" | "banner-only";
+export function notificationPermission(): NotificationPermission | null {
+  try { return typeof Notification === "undefined" ? null : Notification.permission ?? null; }
+  catch { return null; }
+}
+
 export function pushSupport(): PushSupport {
-  return typeof Notification !== "undefined" && Notification.permission === "granted" ? "notification" : "banner-only";
+  return notificationPermission() === "granted" ? "notification" : "banner-only";
 }
 
 /** 백그라운드일 때 시스템 알림 (용순이 말 그대로) · 실패하면 false → 다음에 앱을 열면 배너로 */

@@ -84,7 +84,7 @@ export function mergeSettings(saved: Partial<Settings> | null | undefined): Sett
     if (typeof m[k] !== "string" || !m[k].trim()) m[k] = m.clearedContext?.[k] ? "" : DEFAULT_SETTINGS[k];
   }
   m.mascotOutfit = toOutfit(m.mascotOutfit);
-  if (!Object.hasOwn(LIVE_SIZES, m.mascotSize)) m.mascotSize = DEFAULT_SETTINGS.mascotSize;
+  if (!Object.prototype.hasOwnProperty.call(LIVE_SIZES, m.mascotSize)) m.mascotSize = DEFAULT_SETTINGS.mascotSize;
   return m;
 }
 

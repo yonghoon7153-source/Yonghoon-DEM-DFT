@@ -38,13 +38,14 @@ function sensor(get?: (constraints: any) => unknown, camera = false) {
   return new Sensor({ useCamera: camera, useStt: true, record: true, keywords: [], onTick() {} });
 }
 
-test("측정할 수 없으면 받아쓰기·녹화·타이머를 열지 않는다", async () => {
+test("사용 가능한 입력도 녹화기도 없으면 받아쓰기·녹화·타이머를 열지 않는다", async () => {
   for (const [get, camera, requests, resources] of [
-    [undefined, false, 0, 0], [deny, false, 1, 0], [deny, true, 2, 0], [() => stream, false, 1, 1],
+    [undefined, false, 0, 0], [deny, false, 1, 0], [deny, true, 3, 0], [() => stream, false, 1, 1],
     [() => ({ ...stream, getAudioTracks: () => [] }), true, 1, 1],
   ] as const) {
     const sn = sensor(get, camera);
     audio = "bad";
+    if (get && get !== deny && !camera) env.MediaRecorder = undefined;
     assert.equal((await sn.start()).status, "failed");
     assert.deepEqual([calls, stops, recognitions, recordings, tickers.size], [requests, resources, 0, 0, 0]);
     assert.equal(sn.stop().micAvailable, false);
@@ -67,8 +68,14 @@ test("카메라 실패 후 오디오 성공과 중복 종료, 녹화 정지 오�
 test("종료 뒤 도착한 미디어는 즉시 닫고 실패해도 재요청하지 않는다", async () => {
   for (const where of ["first", "fallback", "reject"]) {
     const deferred = Promise.withResolvers<typeof stream>();
-    const sn = sensor((c) => where === "fallback" && c.video ? deny() : deferred.promise, true);
+    const requested = Promise.withResolvers<void>();
+    const sn = sensor((c) => {
+      if (where === "fallback" && c.video) return deny();
+      requested.resolve();
+      return deferred.promise;
+    }, true);
     const job = sn.start();
+    if (where === "fallback") await requested.promise;
     sn.stop();
     if (where === "reject") deferred.reject(new Error("late"));
     else deferred.resolve(stream);
@@ -86,4 +93,31 @@ test("AudioContext 재개 대기 중 취소한 세션에서 측정이 부활하�
   resume();
   assert.equal((await job).status, "cancelled");
   assert.deepEqual([closed, stops, recognitions, recordings, tickers.size], [1, 1, 0, 0, 0]);
+});
+
+test("Web Audio 분석이 안 돼도 녹음과 질문은 유지하고 측정값은 비운다", async () => {
+  const sn = sensor(() => stream);
+  audio = "bad";
+  assert.equal((await sn.start()).status, "audioOnly");
+  assert.deepEqual([recordings, tickers.size], [1, 1]);
+  const summary = sn.stop();
+  assert.equal(summary.micAvailable, true);
+  assert.equal(summary.volumeAvailable, false);
+  assert.equal(summary.longPausesPer3Min, null);
+  assert.equal(summary.syllablesPerMin, null);
+});
+
+test("접두사 받아쓰기가 거부되면 자동 재시작 없이 연습을 이어간다", async () => {
+  const sn = sensor(() => stream);
+  let instance: any;
+  env.window.SpeechRecognition = undefined;
+  env.window.webkitSpeechRecognition = class {
+    start() { instance = this; recognitions++; }
+    stop() {}
+  };
+  assert.equal((await sn.start()).status, "audioOnly");
+  instance.onerror({ error: "not-allowed" });
+  instance.onend();
+  assert.deepEqual([recognitions, recordings, tickers.size], [1, 1, 1]);
+  assert.equal(sn.stop().sttAvailable, false);
 });

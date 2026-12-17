@@ -74,6 +74,10 @@ async function open(mode, seed = {}) {
     window.clearInterval = id => { ids.delete(id); m.timers=ids.size; clear(id); };
     window.SpeechRecognition = class { start(){ m.asr++; } stop(){ m.stopped++; } };
     if (mode === "audio") window.AudioContext = class { constructor(){ throw Error("unavailable"); } };
+    // 가상 장치의 권한도 동일한 시나리오를 사용한다. 호스트의 실제 권한은 무관하다.
+    if (mode === "fallback") Object.defineProperty(navigator, "permissions", { value: {
+      query: async ({ name }) => ({ state: name === "camera" ? "denied" : "granted" }),
+    } });
     Object.defineProperty(navigator, "mediaDevices", {value: mode === "missing" ? undefined : {
       getUserMedia: async () => {
         m.tries++;

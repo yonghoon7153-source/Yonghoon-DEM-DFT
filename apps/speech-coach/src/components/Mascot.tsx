@@ -76,7 +76,7 @@ export default function Mascot({
 
   useEffect(() => {
     const slot = host.current;
-    if (reduced || !slot) {
+    if (reduced || !slot || typeof AbortController !== "function") {
       setReady(false);
       return;
     }
