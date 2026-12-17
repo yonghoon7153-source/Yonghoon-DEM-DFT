@@ -869,7 +869,7 @@ x01() {
   chk "x01 누출 — 가린 사본에서 옆 이름 '홈 경로 남음 (b.log)' · 깨진 바이트 (UTF-8 아님 · GP P1-2 해석 못 함) '해석 못 한 서식 · 제어 글자 남음 (c.bin)' · 종료 1" eval '[ $rc = 1 ] &&
     [ "$o" = "$(printf "⛔ 홈 경로 남음 (b.log)\n⛔ 해석 못 한 서식 · 제어 글자 남음 (c.bin)")" ]'
   sc() { printf '%s\n' "$1" > "$F/s/t.txt"; o=$(rx scan "${PVX[@]}" "$F/s/t.txt"); rc=$?; }
-  local miss="" w E=$'\e' BS=$'\b' ZW=$'\xe2\x80\x8b' CA=$'\xcc\x81' CR=$'\r' BEL=$'\a' C1=$'\xc2\x9b' B9=$'\x9b' FF=$'\xff' FW=$'\xef\xbc\x91\xef\xbc\x99\xef\xbc\x92\xef\xbc\x8e\xef\xbc\x90\xef\xbc\x8e\xef\xbc\x92\xef\xbc\x8e\xef\xbc\x98'
+  local miss="" w E=$'\e' BS=$'\b' ZW=$'\xe2\x80\x8b' CA=$'\xcc\x81' CR=$'\r' BEL=$'\a' C1=$'\xc2\x9b' B9=$'\x9b' FF=$'\xff' HF=$'\xe3\x85\xa4' CF=$'\xe1\x85\x9f' RLO=$'\xe2\x80\xae' FW=$'\xef\xbc\x91\xef\xbc\x99\xef\xbc\x92\xef\xbc\x8e\xef\xbc\x90\xef\xbc\x8e\xef\xbc\x92\xef\xbc\x8e\xef\xbc\x98'
   for w in "/tmp/torchinductor_$TUSER/x|계정" "${TUSER^^} here|계정" "/srv/$TUSER/run_gb_theta_uma_kgy.sh|계정" "x SYNTH-NODE-07.LAB.INVALID|호스트" "at synth-node-07:22|호스트" \
            "192.0.2.9.|IP" "10.0.0.1:8080|IP" "[2001:db8::77]:22|IP" "$F/l2/b/q|홈" \
            "peer [2001:DB8::77]:22|IP" "x 2001:0db8:0000:0000:0000:0000:0000:0077.|IP" "fe80::1ff:fe23:4567:890a%eth0|IP" "2001:db8::778|IP" "::ffff:192.0.2.1|IP" \
@@ -883,23 +883,24 @@ x01() {
            "peer=192.0.2.19.22|IP" "peer 192.0.2.8.22|IP" "1.192.0.2.8|IP" "1.2.3.4.5|IP" "2026-12-17 10:15:00,123 · 300.1.2.3.4|IP" \
            "<!-- peer 192.0.<b>2.8</b> -->|IP" "peer 192.0.<!-- hello -->2.8|IP" "<a title=\"2001:db8:**:77**\">|IP" "192.0.<**b**>2.8|IP" "2001:db8:__:77__|IP" "2001:db8:\\:77|IP" \
            "192&#46;0&#46;2&#46;8|IP" "$FW|IP" "192.0.2${CA}.8|IP" "192.0.${CR}2.8|IP" "192.0.${E}]0;t${BEL}2.8|IP" "192.0.${E}P1;2|x${E}\\2.8|IP" "192.0.${E}72.8|IP" "${TUSER:0:1}&#103;${TUSER:2}|계정" \
-           "peer 192.0.<!--2.8-->|IP" "peer 2001:db8:\`:88\`|IP" "peer 192.0.~~2.8~~|IP" "x ${C1}31m y|해석 못 한" "192.0.${B9}31m2.8|해석 못 한" "192.0.\\u001b[32m2.8|해석 못 한" "step 3"$'\x01'" ok|해석 못 한" "bytes ${FF} end|해석 못 한" "x \\x1b[1m y|해석 못 한" "x \\e[1m y|해석 못 한"; do
+           "peer 192.0.<!--2.8-->|IP" "peer 2001:db8:\`:88\`|IP" "peer 192.0.~~2.8~~|IP" "x ${C1}31m y|해석 못 한" "192.0.${B9}31m2.8|해석 못 한" "192.0.\\u001b[32m2.8|해석 못 한" "step 3"$'\x01'" ok|해석 못 한" "bytes ${FF} end|해석 못 한" "x \\x1b[1m y|해석 못 한" "x \\e[1m y|해석 못 한" \
+           "192.0.&#x81;2.8|해석 못 한" "peer 192.0.&#x9d;2.8 x|해석 못 한" "192.0.${HF}2.8|IP" "192.0.${CF}2.8|IP" "peer 192.0.[2](u).8|IP" "peer 192.0.![2][r].8|IP" "peer ${RLO}8.2.0.291|해석 못 한" "192.0.<b/x>2.8|IP" "192.0.<b.x>2.8|IP" "192.0.<b title=\">\">2.8|IP" "192.0.<b title='>'>2.8|IP"; do
     sc "${w%|*}"; [ $rc = 1 ] && grep -q "^⛔ ${w##*|}" <<< "$o" || miss="$miss [${w%|*}]"
   done
   chk "x01 누출 잡음 (종료 1) — 밑줄 경계 · 대문자 · 허용 목록 밖 · FQDN · IPv4 · 남의 IPv4 · IPv6 (대문자 · 확장형 · 남의 주소 · 영역 꼬리 · 사상) · 조회한 주소 글자 (밑줄 뒤 · 대문자 · 확장형) · 앞자리 0 IPv4 · 실행기 이름 경계 (GM P1-1 · P3) · 가운데 단 경로 · 끝 마침표 · 쌍점 붙은 남의 IPv6 ·
     GN P1-1 (라벨 쌍점 · 영역 꼬리 · 밑줄 · 등호 · 줄표 뒤 · 확장자 앞 · ANSI · 마크다운 · HTML · 0 채운 IPv4 · 점 이어진 조회 주소 · 갈린 계정 · 호스트) ·
     GP P1-2 (꺾쇠 안 주소 + 마크다운 · ANSI · ESC ( B · 폭 없는 공백 · 점 포트 · 앞 마디 · 다섯 마디 · 주석 몸통 · 태그 속성 · 서식 차례 · 밑줄 둘 · 역슬래시 · 엔티티 · 전각 · 결합 글자 · CR · OSC · DCS · ESC 7 ·
-    해석 못 함 = 남은 제어 글자 (BS · 0x01) · C1 · 깨진 바이트 · 글자로 적은 ESC)${miss:+ — 못 잡음:$miss}" eval '[ -z "$miss" ]'
+    해석 못 함 = 남은 제어 글자 (BS · 0x01) · C1 · 깨진 바이트 · 글자로 적은 ESC · GQ-B 2 차 = 엔티티로 넣은 C1 (사본마다) · 한글 채움 글자 · 마크다운 링크 · 그림 꼴 · 글 방향 제어)${miss:+ — 못 잡음:$miss}" eval '[ -z "$miss" ]'
   miss=""
   for w in "${TUSER}2 x${TUSER} ${TUSER}x" "~/w/run_gb_theta_uma_kgy.sh" "synth-node-070" "256.1.1.1" "v 2.8.0+cu128 · 550.54.15" \
            "[12:00:00] c10::Error · std::vector · at::Tensor · 10:15:00.123 · 2.21.0 · aa:bb:cc:dd:ee:ff · 0.0512 J/m²" "sha 07068e9c76702ca1… · RC=0 · 2026-12-17T10:15:00+0900" "std::1 · cub::0" \
            "uuid 123e4567-e89b-12d3-a456-426614174000 · at::native::add · c10::cuda::CUDAError" "torch.nn.Module._call_impl · x**2 · <b>bold</b> 2.8.0 · in <module>" "2026-12-17 10:15:00,123 · 1.2.3" \
            "std::vector c10::Error 12:45:30 3.11.15" "10.0.<1>0.1" "progress 3/15${CR}progress 4/15" "${E}[32m✓ 봉인 끝${E}[0m · 판 2.21.0" "a < b > c · 1.2 < 3.4" "256.300.1.2.999" \
-           "&lt;b&gt;x&lt;/b&gt; · &amp; · \\n · \\t" "== ① 사본 — 홈 · 판 ✓ · 3812 / 24576 MiB" "v 1.2.3.0001 · 2001.1.2.3"; do
+           "&lt;b&gt;x&lt;/b&gt; · &amp; · \\n · \\t" "step [1/3] (a) · [docs](u) · [x][y] · 한글 ㅎ ${HF} 끝" "<class 'torch.Tensor'> · <function f at 0x7f> · <br/> 2.8.0" "== ① 사본 — 홈 · 판 ✓ · 3812 / 24576 MiB" "v 1.2.3.0001 · 2001.1.2.3"; do
     sc "$w"; [ $rc = 0 ] && [ -z "$o" ] || miss="$miss [$w]"
   done
   chk "x01 누출 아님 (종료 0) — 이어진 낱말 · 허용 목록 · 이어진 호스트 · 범위 밖 · 판 번호 · 시각 · C++ 이름 (std::1 · cub::0 · c10::Error · at::native::add) · MAC 꼴 · 숫자 · 해시 · UUID · 서식 벗긴 글 (GN P1-1) ·
-    GP P1-2 (Codex cpp · 태그가 아닌 꺾쇠는 남겨 숫자를 안 잇는다 · CR 진행 줄 · ANSI 색만 · 부등호 · 엔티티 · 글자 \\n · \\t · 다섯 마디라도 IPv4 창이 없음)${miss:+ — 잘못 잡음:$miss}" eval '[ -z "$miss" ]'
+    GP P1-2 (Codex cpp · 태그가 아닌 꺾쇠는 남겨 숫자를 안 잇는다 · CR 진행 줄 · ANSI 색만 · 부등호 · 엔티티 · 글자 \\n · \\t · 다섯 마디라도 IPv4 창이 없음 · 마크다운 링크 · 한글 채움 글자만)${miss:+ — 잘못 잡음:$miss}" eval '[ -z "$miss" ]'
   # GP P1-2 JSON — progress.json 의 문자열을 풀어서도 본다 (JSON 이스케이프 색 · 이스케이프 점 · 같은 키 둘 (앞 값) · 못 읽는 JSON) · 실제 꼴은 지나간다
   rm -rf "$F/sj"; mkdir -p "$F/sj"; miss=""
   for w in '{"message": "192.0.\u001b[32m2.8"}|IP 주소' '{"m": "192\u002e0\u002e2\u002e8"}|IP 주소' '{"m": "192\u002e0\u002e2\u002e8", "m": "x"}|IP 주소' \
@@ -1334,6 +1335,11 @@ j35() { mk_case j35; mk_cloud both; mk_judge_stub; local C=$CUR/cloud
   chk "j35 양성 (작업 트리의 드라이버 · DFT 결과 기록 · 점 CSV 만 바뀜 · 커밋 안 함 — Codex local_driver_drift) — 판정은 실행 판에서 꺼낸 사본으로 (드라이버 sha256 = 핀 · 자료 = 그 판 blob) · 판정 끝" eval '
     [ "$LAST_RC" = 0 ] && has "✅ 판정 끝" && [ "$(jcalls)" = 1 ] && judge_from_sc'; }
 
+j36() { mk_case j36; mk_cloud both; mk_judge_stub; set_ledger "$CUR/cloud" 메모_시험 '"작업 트리에서만 더한 메모 (Codex ledger_other_field)"'
+  run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
+  chk "j36 양성 (작업 트리 원장의 기준_체크포인트 안 다른 칸만 바뀜 · 커밋 안 함 — Codex ledger_other_field) — 원장 대조는 기준 체크포인트 지문 (sha256) 까지 · 판정 끝 · 판정 사본의 원장 = 실행 판 blob" eval '
+    [ "$LAST_RC" = 0 ] && has "✅ 판정 끝" && [ "$(jcalls)" = 1 ] && judge_from_sc'; }
+
 CASES="k01 k02 k03 k04 k05 k06 k07 k08 k09 k10 k10b k10c k10d k11 k11b k12 k13 k13b k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 k40 k41 k42
 k43 k44 k44b k45 k46
 e01 e02 e03 e04 f01 f02 f02b f03 f03b f04 f05 f06 f07 f08 f09 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f21b f22 f23 f24 f25 f26 f27 f28 f29
@@ -1342,7 +1348,7 @@ f46 f47 f48 f49 f49b f50 f51 f52 f53 f54 f55 f56 f57 f58 f59 f60 f61 f62 f63 f64
 j01 j02 j03 j03b j04 j05 j06 j07 j08 j09 j10 j11 j11b j11c j12 j13 j14 j15 j16 j17 j18 j19 j19b j19c j20 j21 j22 j23 j24
 k47 k47b k47c k47d k48 f66 f66b f66c f66d f66e f66f f66g f66h f67 f68 f68b f68c f68d f68e f68f f68g f69 f70 f70b f71 f71b f71c f71d f71e f71f f72
 j25 j26 j27 j27b j28 j29 j30 j31 j31b j31c j31d j32 j32b j32c j33
-f76 f76b f76c f76d f76e f76f f76g f76h f76i f76j f76k f76l f76m f76n f76o f77 f78 f78b f78c f78d f79 f79b j34 j34b j34c j34d j35"
+f76 f76b f76c f76d f76e f76f f76g f76h f76i f76j f76k f76l f76m f76n f76o f77 f78 f78b f78c f78d f79 f79b j34 j34b j34c j34d j35 j36"
 
 # ───────────────────────────── 변이 — 블록 (사례 함수) · 실행기 (FAILFAST selftest) · 핀 생성기 (selftest)
 grp() { [ -z "${MUT_ONLY:-}" ] || grep -qw -- "$1" <<< "$MUT_ONLY"; }
@@ -1465,7 +1471,6 @@ if [ "$MODE" = --mutate ]; then
     mut f33 FET '("호스트 이름", any(r.search(t) for r in hs))' '("호스트 이름", False)'
     mut f34 FET 'any(r.search(t) for r in ip) or v4_in(t)' 'any(r.search(t) for r in ip)'
     mut f34b FET 'any(r.search(t) for r in ip) or v4_in(t) or ips_in(t)' 'v4_in(t)'
-    mut x01 FET 'any(r.search(t) for r in ip) or v4_in(t)' 'v4_in(t)'
     mut x01 FET ' or ips_in(t)' ''
     mut f44 FET '("홈 경로", any(a in s for a in al))' '("홈 경로", False)'
     mut f44 FET '+ re.escape(a) + "(?![A-Za-z0-9._-])"' '+ re.escape(a)'
@@ -1562,9 +1567,8 @@ if [ "$MODE" = --mutate ]; then
     mut f66d FET '            vs = views(x)' '            vs = {x}'   # GQ-B: 서식 벗긴 사본 (차례 · 조합) 을 안 만든다
     mut f66d FET 'STEPS = (lambda t: ESC.sub("", t),' 'STEPS = (lambda t: t,'
     mut f66f FET 'lambda t: html.unescape(TAG.sub("", t))' 'lambda t: html.unescape(t)'
-    mut f66e FET 'lambda t: MD.sub("", t)' 'lambda t: t'
+    mut f66e FET 'lambda t: MD.sub("", LNK.sub(r"\1", t))' 'lambda t: t'
     mut f66b FET 'if isinstance(x, ipaddress.IPv6Address):' 'if isinstance(x, ipaddress.IPv4Address):'
-    mut x01 FET 'ip = [re.compile("(?<![0-9A-Za-z])" + re.escape(w) + "(?![0-9A-Za-z])", re.I) for w in lit]' 'ip = [re.compile("(?<![0-9A-Fa-f:.])" + re.escape(w) + "(?![0-9A-Fa-f:])", re.I) for w in lit]'
     mut x01 FET 'all(len(o) <= 3 and int(o) <= 255 for o in f[i:i + 4])' 'True'
     mut f66h FET 'all(len(o) <= 3 and int(o) <= 255 for o in f[i:i + 4])' 'all(len(o) <= 3 and int(o) <= 255 and (o == "0" or o[0] != "0") for o in f[i:i + 4])'
     mut f68 FET 're.fullmatch(rb"RC=0 WALL_S' 're.match(rb"RC=0 WALL_S'
@@ -1599,8 +1603,11 @@ if [ "$MODE" = --mutate ]; then
     mut f78d FET 'START=[0-9T:+-]+ END=[0-9T:+-]+ PREFLIGHT_RC=0' 'START=[^ ]+ END=[^ ]+ PREFLIGHT_RC=0'
     mut f79b FET "grep -qxE 'MODE=v1-run PLANE=-" "grep -qE 'MODE=v1-run PLANE=-"
     mut f76 FET '            vs = views(x)' '            vs = {x}'
-    mut x01 FET 'TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>|<!--|-->")' 'TAG = re.compile(r"<[^<>\n]{0,200}>")'
-    mut x01 FET '(?:\s[^<>]*)?/?>|<!--|-->")' '(?:\s[^<>]*)?/?>")'
+    mut x01 FET 'TAG = re.compile(r"</?[A-Za-z][^\s/<>]*(?:[\s/](?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^<>\x22\x27])*)?>|<!--|-->")' 'TAG = re.compile(r"<[^<>\n]{0,200}>")'
+    mut x01 FET '|[^<>\x22\x27])*)?>|<!--|-->")' '|[^<>\x22\x27])*)?>")'
+    mut x01 FET '[A-Za-z][^\s/<>]*(?:[\s/]' '[A-Za-z][A-Za-z0-9-]*(?:[\s/]'
+    mut x01 FET '(?:[\s/](?:' '(?:\s(?:'
+    mut x01 FET '(?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|' '(?:'
     mut f76e FET '|[ -/]+[0-~]|[0-~])")' '|[0-~])")'
     mut x01 FET '|[PX^_][^\x1b]*\x1b\\' ''
     mut x01 FET '|\][^\x07\x1b]*(?:\x07|\x1b\\)' ''
@@ -1613,14 +1620,25 @@ if [ "$MODE" = --mutate ]; then
     mut x01 FET '|__|\\(?=[!-/:-@\[-`{-~])")' '|__")'
     mut f76 FET 'MD = re.compile(r"\*|' 'MD = re.compile(r"'
     mut x01 FET 'unicodedata.normalize("NFKC", t)' 't'
-    mut x01 FET 'if c != "\r" and unicodedata' 'if unicodedata'
-    mut f76g FET 'not in ("Cf", "Mn", "Me")' 'not in ("Mn", "Me")'
-    mut x01 FET 'not in ("Cf", "Mn", "Me")' 'not in ("Cf", "Me")'
+    mut x01 FET 'if c == 13 or unicodedata' 'if unicodedata'
+    mut x01 FET '.translate(DROP)' ''
+    mut x01 FET 'out |= SIX[w]' 'out |= set()'
+    mut f76g FET 'in ("Cf", "Mn", "Me")' 'in ("Mn", "Me")'
+    mut x01 FET 'in ("Cf", "Mn", "Me")' 'in ("Cf", "Me")'
     mut x01 FET '                if len(seen) >= 512:' '                if False:'
-    mut f76m FET 'odd = odd or bool(CTRL.search(STEPS[0](x))) or ' 'odd = odd or '
+    mut f76m FET 'any(CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'any(TXT.search(s) for s in vs)'
+    mut x01 FET 'any(CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'bool(CTRL.search(STEPS[0](x))) or any(TXT.search(s) for s in vs)'
+    mut x01 FET 'HIDE.sub("", unicodedata.normalize("NFKC", t))' 'unicodedata.normalize("NFKC", t)'
+    mut x01 FET 'HIDE = re.compile(r"[\u115f\u1160' 'HIDE = re.compile(r"[\u1160'
+    mut x01 FET 'HIDE = re.compile(r"[\u115f\u1160' 'HIDE = re.compile(r"[\u115f'
+    mut x01 FET 'MD.sub("", LNK.sub(r"\1", t))' 'MD.sub("", t)'
+    mut x01 FET '\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069' ''
+    mut x01 FET 'LNK = re.compile(r"!?\[' 'LNK = re.compile(r"\['
+    mut x01 FET '(?:\([^()]*\)|\[[^\[\]]*\])")' '(?:\([^()]*\))")'
+    mut x01 FET '(?:\([^()]*\)|\[[^\[\]]*\])")' '(?:\[[^\[\]]*\])")'
     mut f76o FET '\x7f-\x9f\ud800-\udfff]")' '\x7f-\x9f]")'
     mut x01 FET '\x0e-\x1f\x7f-\x9f' '\x0e-\x1f\x7f'
-    mut f76n FET ' or any(TXT.search(s) for s in vs)' ''
+    mut f76n FET 'CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'CTRL.search(STEPS[0](s)) for s in vs)'
     mut f76k FET 'texts += list(strs(json.loads(raw, object_pairs_hook=lambda kv: kv)))' 'json.loads(raw)'
     mut x01 FET 'object_pairs_hook=lambda kv: kv)' 'object_pairs_hook=lambda kv: list(dict(kv).items()))'
     mut f76l FET '                odd = True' '                odd = False'
@@ -1632,6 +1650,7 @@ if [ "$MODE" = --mutate ]; then
     mut j30 JUD ' && ( cd "$JC" && printf '"'"'%s\n'"'"' "$PCL" | sha256sum -c --quiet - )' ''
     mut j01 JUD 'for f in $PIN_PATHS $LEDGER $DFTR $DFTC $(git ls-tree' 'for f in $PIN_PATHS $(git ls-tree'
     mut j35 JUD 'git cat-file blob "$SC:$f" > "$JC/$f"' 'cat -- "$f" > "$JC/$f"'
+    mut j36 JUD 'CKH=$(python3 -I -c "$LG" "$LEDGER")' 'CKH=$(git cat-file blob "$SC:$LEDGER" | cmp -s - "$LEDGER" && echo "$CK")'
     red=0; tot=0
     for i in "${!MT[@]}"; do
       tgt=${MT[$i]}; var=${MV[$i]}; old=${MO[$i]}; new=${MN[$i]}
