@@ -1853,8 +1853,7 @@ def _legacy_parent_carried(ct, cdir, cin, cout, pp_sha, man, legacy_proof):
     --legacy_proof 를 줘도 손 증명 길 (None) 로 가기 전에 거부한다 (전 판은 자동 길만 막고 손 증명은 legacy_ok)."""
     if not _legacy_mode(cdir):
         return None
-    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):
-        return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
+    # 그 단계 영수증 (GL R8) 검사는 아래 하나로 합쳤다 — 이 단계 · 다른 단계 · 사후 검사 다 같은 거부 (12-17 GM: 따로 두면 그 줄을 꺼도 아래가 잡아 변이가 초록)
     if _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 다른 단계의 영수증 · 사후 검사도
         return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
     if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):

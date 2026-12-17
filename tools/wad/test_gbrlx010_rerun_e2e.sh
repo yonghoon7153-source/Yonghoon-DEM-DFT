@@ -5,6 +5,7 @@
 #
 #   bash tools/wad/test_gbrlx010_rerun_e2e.sh            # 'gbrlx010 끝-끝 시험 N/N' + 실물 꼴 거부 문구 원문
 #   bash tools/wad/test_gbrlx010_rerun_e2e.sh --mutate   # 새 가드 · 고리를 하나씩 끄고 빨개지는지 → 'M1 … k/K 빨강' · 'M2 … k/K 빨강'
+#   E2E_M2_ONLY='<정규식>' bash … --mutate                # M2 변이 중 이름이 맞는 것만 (M1 은 건너뜀 — 바뀐 고리만 다시 볼 때 · 전수는 비운다)
 #                                                         #   M1 = gb_relax_parent_proofs.py 의 가드 (# LG · RD · RS 표지가 붙은 if) → 모듈 selftest
 #                                                         #   M2 = gb_rigid_separation.py 의 2026-12-15 고리 → 이 시험의 판독 칸 ③'–⑧ (시험 폴더는 한 번만 만든다)
 #   KEEP=1 이면 임시 폴더를 남긴다 · VERBOSE=1 이면 실패 칸의 출력 끝을 보인다
@@ -779,12 +780,13 @@ PY
 ) || die "M1 변이를 못 만든다"
   r1=0; t1=0; g1=""
   for m in "$M1"/muts/*.py; do
+    [ -n "${E2E_M2_ONLY:-}" ] && break   # M2 만 골라 돌릴 때 (E2E_M2_ONLY) M1 은 건너뛴다
     t1=$((t1+1)); cp "$m" "$M1/tree/tools/wad/gb_relax_parent_proofs.py"
     if timeout 120 python3 "$M1/tree/tools/wad/gb_relax_parent_proofs.py" --selftest > "$M1/out.txt" 2>&1; then
       g1="$g1 $(basename "$m" .py)"; echo "  ✗ M1 초록 — $(basename "$m" .py) ($(tail -n 1 "$M1/out.txt"))"
     else r1=$((r1+1)); fi
   done
-  [ "$t1" = "$N1" ] || g1="$g1 (만든 수 $N1 ≠ 돈 수 $t1)"
+  [ -n "${E2E_M2_ONLY:-}" ] || [ "$t1" = "$N1" ] || g1="$g1 (만든 수 $N1 ≠ 돈 수 $t1)"
   echo "M1 증명 모듈 가드 변이 $r1/$t1 빨강${g1:+ · 초록:$g1}"
   # M2 — 판독 도구 고리 (2026-12-15) → 이 시험 판독 칸 (③'–⑧)
   M2W=(); M2O=(); M2N=()
@@ -811,7 +813,7 @@ PY
   m2 "남의 잡 pseudo_local 검사 끔 (R7)" '    if len(parts) < 3 or parts[-3] not in names:' '    if False:'
   m2 "옮겨 온 단계 구 러너 길 끔" $'    if not _legacy_mode(cdir):\n        return None' $'    if True:\n        return None'
   m2 "옮겨 온 단계 — --legacy_proof 를 주면 손 영수증 거부 앞에서 None (R8 되돌림)" $'    if not _legacy_mode(cdir):\n        return None' $'    if legacy_proof or not _legacy_mode(cdir):\n        return None'
-  m2 "구 러너 부모 손 영수증 거부 끔" $'    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):\n        return "legacy_hand_receipt"' $'    if False:\n        return "legacy_hand_receipt"'
+  m2 "구 러너 부모 손 영수증 거부 끔 (12-17 GM: 합친 줄에서 이 단계 기록만 빼고 봄)" '    if _runner_records(cdir):   # 2026-12-17 리뷰 GM P2-e — 다른 단계의 영수증 · 사후 검사도' '    if [x for x in _runner_records(cdir) if not x.startswith(ct + ".")]:'
   m2 "구 러너 부모 증명 없으면 오늘 길 — 끔" $'    if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):\n        return None' $'    if False:\n        return None'
   m2 "구 러너 회수 폴더 자체의 손 영수증 거부 끔 (R8)" '    if hand:   # 2026-12-16 리뷰 GL R8' '    if False:   # 2026-12-16 리뷰 GL R8'
   m2 "옮겨 온 단계 증명 결과 무시" '    return ("legacy_parent_proof", []) if ok_c else' '    return ("legacy_parent_proof", []) if True else'
@@ -832,6 +834,7 @@ PY
   [ "$bad" = "$b0" ] || { cat "$T/m2_base.log"; die "M2 기준 (변이 없음) 판독 칸이 빨갛다 — 변이를 셀 수 없다"; }
   r2=0; t2=0; g2=""
   for i in "${!M2O[@]}"; do
+    [ -z "${E2E_M2_ONLY:-}" ] || [[ "${M2W[$i]}" =~ $E2E_M2_ONLY ]] || continue   # 이름 정규식으로 골라 돌리기 (12-17 · 바뀐 고리만 — 전수는 비우고)
     t2=$((t2+1)); MF=$T/m2_$i.py
     if ! python3 - "$ORIG" "$MF" "${M2O[$i]}" "${M2N[$i]}" <<'PY'
 import sys
