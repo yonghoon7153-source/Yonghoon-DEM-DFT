@@ -21,10 +21,11 @@ export default function Settings({ app }: { app: AppApi }) {
   const sw = (k: keyof S, label: string, note?: string) => (
     <>
       <label className="switch">
-        <input type="checkbox" checked={!!s[k]} onChange={(e) => set(k, e.target.checked as never)} />
+        <input type="checkbox" aria-describedby={note ? "note-" + k : undefined}
+          checked={!!s[k]} onChange={(e) => set(k, e.target.checked as never)} />
         <span>{label}</span>
       </label>
-      {note && <p className="muted small">{note}</p>}
+      {note && <p className="muted small" id={"note-" + k}>{note}</p>}
     </>
   );
   return (
@@ -63,7 +64,7 @@ export default function Settings({ app }: { app: AppApi }) {
       </section>
       <section className="plain">
         <h2>개인정보</h2>
-        {sw("useCamera", "카메라로 얼굴 방향 재기", "얼굴 인식은 기기 안에서만 돌아요.")}
+        {sw("useCamera", "카메라로 얼굴 방향 재기", "얼굴 방향은 기기에서 분석해요. 카메라를 켜면 MediaPipe가 사용량과 성능 통계를 Google에 보내요.")}
         {sw("useStt", "받아쓰기 쓰기", "브라우저 음성 인식은 Google·Apple 서버로 보낼 수 있어요. 끄면 속도·군말은 '못 잼'.")}
         {sw("sendFrames", "심층 리뷰에 사진 몇 장 보내기", "질문 순간과 끝의 작은 사진(최대 4장)만. 기본은 꺼짐.")}
       </section>

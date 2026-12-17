@@ -4,6 +4,8 @@
 
 ## 기존 경로를 보존하는 방법
 
+**저장과 측정의 범위**　현재 카메라를 켜면 MediaPipe가 기기에서 얼굴 방향을 분석한다. [설치한 Tasks Vision 1.4.0의 개인정보 안내](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.4.0#privacy-notice)에 따르면 입력 영상은 기기에서 처리하며 성능·사용량 통계는 Google로 전송한다. 브라우저 받아쓰기는 별도의 음성 인식 서버를 이용할 수 있다. 둘 다 설정에서 끌 수 있다. 이 설정과 영상 업로드 동의는 분리한다.
+
 1. [Live](../src/screens/Live.tsx)가 측정을 마치면 기존 [videoStore](../src/lib/videoStore.ts)가 IndexedDB의 `rehearsal-lab-video/videos`에 Blob을 저장한다. 로컬 한도는 [loop](../src/lib/loop.ts)의 600 MiB다. 저장에 실패하거나 마이크만 쓴 세션이면 영상 백업을 제안하지 않는다. 영상 트랙 여부를 먼저 기록한다.
 2. 이후 [기록 화면](../src/screens/History.tsx)에 영상별 ‘내 Drive에 복사’를 추가한다. 동의 전에 목적지 계정·파일 용량·녹화에 포함된 얼굴과 음성을 안내한다. 계정 연결과 해당 영상 전송을 각각 선택받는다. 기존 ‘피드백 받기’의 [브리지](../src/lib/loopSync.ts)와 완전히 독립시킨다. `videoSentAt`은 그 브리지 전송에만 쓴다.
 3. 원격 저장 모듈은 `getVideo(key)`로 로컬 원본을 읽고 `DriveVideoPort`에 조각만 건넨다. 로컬 저장·리포트·점수 처리를 원격 작업 때문에 기다리지 않는다. 파일이 없으면 ‘원본 없음’으로 멈춘다. 취소·오류·동의 철회 시 기존 로컬 사본을 유지한다.

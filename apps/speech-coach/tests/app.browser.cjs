@@ -111,6 +111,9 @@ async function open(mode, seed = {}) {
 
 async function start(p) {
   await p.locator(".tabbar button").nth(1).click();
+  const camera = p.getByRole("checkbox",{name:"카메라로 얼굴 방향 재기"});
+  assert.equal(await camera.getAttribute("aria-describedby"),"camera-use");
+  assert.match(await p.locator("#camera-use").innerText(),/MediaPipe.*사용량과 성능 통계.*Google/);
   await p.locator(".screen-live button.sticky").click();
 }
 async function finish(p) {

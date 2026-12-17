@@ -323,12 +323,13 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         </section>
         <section className="card">
           <label className="switch">
-            <input type="checkbox" checked={cam} onChange={(e) => setCam(e.target.checked)} />
+            <input type="checkbox" aria-describedby="camera-use" checked={cam} onChange={(e) => setCam(e.target.checked)} />
             <span>카메라로 얼굴 방향 재기</span>
           </label>
-          <p className="muted small">
-            카메라·마이크 원본은 기기 밖으로 나가지 않아요. 받아쓰기는 브라우저가 음성 인식 서버로 보낼 수 있어요 (설정에서 끌 수 있음).
+          <p className="muted small" id="camera-use">
+            카메라를 켜면 얼굴 방향은 기기에서 분석하고, MediaPipe가 사용량과 성능 통계를 Google에 보내요.
           </p>
+          {s.useStt && <p className="muted small">받아쓰기가 켜져 있어요. 브라우저가 음성을 인식 서버로 보낼 수 있어요. 설정에서 끌 수 있어요.</p>}
         </section>
         <button className="btn primary big sticky" onClick={start}>
           시작하기
