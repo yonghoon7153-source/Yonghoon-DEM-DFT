@@ -739,3 +739,5 @@ pei2026_crack_dendrite_coevolution_phase_field	batch_fracture/14. coordinated cr
 pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode	paper3_
 # ── 2026-12-18 듀엣 세션 (대피) · 업로드 파일 이름이 paper2_main / paper2_SI 라 slug 토큰과 안 겹친다 · 크롭은 손작업 포함 (손 크롭 13 · 다시 자른 것 4) — --inbox --run 으로 다시 뽑지 말 것
 ko2025_lgps_isovalent_cation_substitution_paddlewheel_mlmd	paper2_
+# ── 2026-12-18 듀엣 세션 (대피) · N-168 · inbox 파일 이름 '4. Ligand-modified ZIF …' · '4. Sup Ligand-modified ZIF …' (본문 · SI 둘 다 걸리게 공통 부분만) · 크롭은 손작업 포함 (tab_S2 · S3 다시 자름 · 식 8 · 문단 6) — --inbox --run 으로 다시 뽑지 말 것
+kim2026_ligand_modified_zif_n_interstitial_co_nc_lis	ligand-modified zif interstitial engineering

@@ -260,6 +260,7 @@
 | **[Tong25LiGa]** ⭐ **석출 없는 고용체 Li 합금 (LiGa) 음극 — 격자 팽창 · Li 확산 · 압력 의존 수명** · ⛔ **exp + AIMD · 점착 정량 없음 · AIMD 값은 우리 MLIP-MD 와 다른 축** | Z. Tong / S. Wang / X. Wei / Y. Guo / H. Liang / X. Zhong et al. *ACS Energy Lett.* 10, 6207 (2025) | `papers/tong2025_nondeposition_solid_solution_li_alloy_anode.md` ✅ | exp+sim |
 | **[Orlandi25LiLi2O]** ⭐ **Li \| Li₂O 계면 원자 구조 · 계면 에너지 γ_int (제1원리 · 변형항 분리)** · ⛔ **dft · γ_int ≠ W_ad — 우리 W_ad 값과 숫자가 겹쳐도 (0.449) 다른 양 · 같은 표에 넣지 않는다** | Orlandi / J. Li / Kenny / Martinez *ACS Appl. Mater. Interfaces* 17, 21958 (2025) | `papers/orlandi2025_li_li2o_interface_atomic_structure_dft.md` ✅ | dft |
 | **[Pang26GaI]** ⭐ **Li 금속 위 Li–Ga 합금 + LiI 인공 SEI (GaI₃ 적하) · Li \| Li₅.₅PS₄.₅Cl₁.₅ · DFT 띠틈 · NEB · 흡착 · σ / W_adh + AIMD 30 ps** · ⛔ **dft · SEI 산물 띠틈 · Li₂S 장벽은 우리 값과 같은 줄 금지 (우리 SEI 값은 CONDITIONAL · 위치만) · W_adh 정의 (γ 기준) ≠ 우리 W_ad · 설정 절반 없음 → 방향만** | Pang / Lu / … / J. Zhang *Small* 0, e76829 (2026) | `papers/pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode.md` ✅ | dft |
+| **[Kim26CoN]** 🔧 **방법 원전 (침입 자리 판정 보고 꼴 · 슬랩 일함수 분해 · 장벽 홉 수 검산 예)** · ⛔ **액체 Li–S 분리막 촉매 중간층 (Co 코어 · N 도핑 탄소) — A–D 물성 4축에 행을 만들지 않는다 · DEM 내용 0** (§J-112 에만) | B. J. Kim / S. Chae (공동 1저자) / … / J.-W. Park\* / S. G. Lee\* / J. H. Lee\* *Adv. Funct. Mater.* 0, e80123 (2026) — "Ligand-Modified ZIF Enables Interstitial Engineering for Core-to-Interface Electronic Modulation in Lithium–Sulfur Batteries" | `papers/kim2026_ligand_modified_zif_n_interstitial_co_nc_lis.md` ✅ | dft |
 | **[Kasem19CSC]** ⭐⭐ **Li\|Li₆PS₅Cl 박리 임계 전류 (CCS) < 도금 임계 전류 (CCP) — 박리 공극이 다음 도금의 덴드라이트를 부른다 · 3 / 7 MPa** · ⚠ **CCS 숫자 두 벌 (안전 값 0.2 / 1.0 · 실패 값 1.0 / 2.0 mA cm⁻²)** · ⛔ **exp — A–D 물성 4축 진입 금지 (§E 행만)** | Jitti Kasemchainan/Stefanie Zekoll/Dominic Spencer Jolly/Ziyang Ning/Gareth O. Hartley/James Marrow/**Peter G. Bruce\*** (Oxford) ***Nat. Mater.* 18, 1105–1111 (2019)** (DOI 10.1038/s41563-019-0438-9) — "Critical stripping current leads to dendrite formation on plating in lithium anode solid electrolyte cells" | ✅ `papers/kasemchainan2019_critical_stripping_current_dendrite_on_plating.md` — 판정은 §E 1 행 + `comparison_vs_ours_DEM.md` §I 블록 | exp (3 전극 전기화학 · SEM · in situ XCT · EIS · XPS) · 계산 0 |
 | **[Xie24AgC]** 🔧 **Ag/C 버퍼층 기전 — Ag–Li 자유에너지 (CE-MC + 포논) · 리튬화 전위 (평형 · 과포화) · 연속체 (ASR · 점착 세기 · 압력 · 전류 분포)** · ⛔ **W_ad · W_sep · 계면 에너지 0 — '점착' 은 문헌 MPa 입력 (`Fig. 7c` = LLZO 계) · 우리 W 와 같은 줄 금지** · ⛔ **A–D 4축 진입 금지** | Fengyu Xie/Mouhamad Said Diallo/Haegyeom Kim/Qingsong Howard Tu\*/Gerbrand Ceder\* (UC Berkeley · LBNL · RIT) 2024 ***Adv. Energy Mater.* 14, 2302960** (DOI 10.1002/aenm.202302960 · CC BY-NC-ND) — "The Microscopic Mechanism of Lithiation and Delithiation in the Ag/C Buffer Layer for Anode-Free Solid-State Batteries" | ✅ `papers/xie2024_agc_buffer_layer_lithiation_delithiation_mechanism.md` — 판정은 §E 1 행 + §J (방법) | DFT (VASP-PBE · 벌크 합금) + CE-MC + 포논 + 연속체 FEM · 실험 0 |
 | **[Park25AgC]** ⭐⭐ **Ag–C 다공 인터레이어 (Super C65 : Ag NP 3 : 1 · 7.2 µm · SS316 위) 안 Li 이동 — Ag 입경 (50 · 200 nm) · 적층압 (1 · 5 MPa) · 전류 (0.1–0.5 mA cm⁻²) 로 석출 자리 · 형태가 갈린다 · 처음 2D 기공률 ≈29 % (380 MPa 뒤 cryo FIB-SEM)** · ⛔ **A–D 4축 진입 금지 (SE 물성 측정 0 · SE = Li₃PS₄ · 80 °C)** · ⛔ 점착 = 테이프 박리 정성뿐 · 우리 W 와 같은 줄 금지 | Se Hwan Park/Kaustubh G. Naik/Bairav S. Vishnugopi/Partha P. Mukherjee/Kelsey B. Hatzell\* (Princeton · Purdue) 2025 ***Adv. Energy Mater.* 15, 2405129** (DOI 10.1002/aenm.202405129 · CC BY-NC-ND) — "Lithium Kinetics in Ag–C Porous Interlayer in Reservoir-Free Solid-State Batteries" | ✅ `papers/park2025_li_kinetics_agc_porous_interlayer_reservoir_free.md` — 판정은 §E 2 행 + `comparison_vs_ours_DEM.md` §I 블록 · §A 한 줄 | 실험 (단면 SEM/EDS · cryo FIB-SEM 2D 기공 · XRD · EDXRD · GITT · EIS · 테이프 박리) + 연속체 (2D 선형 탄성 FE · 확산 FE · Coble 척도식) · 원자 단위 계산 0 |
@@ -8164,6 +8165,24 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 이 논문 띠틈 · 장벽을 우리 SEI 값과 한 표에 · W_adh 를 우리 W_ad 와 같은 축에 · 'AIMD 로 LPSC 분해 억제 확인' (그림이 안 받침) · 대조군 CCD 0.6 (그림 흔적 ≈ 1.4 까지 단락 없음).
 
 ✅ 가져올 것 — SEI 상 역할 분담을 네 지표로 한 그림에 놓는 보고 꼴 · 반응 에너지 혼합 곡선으로 '반응 없음' 을 보이는 꼴 · σ / W 정의식 (SI 식 1–2) 을 그대로 적어 두는 습관 (단 γ 값까지).
+
+---
+
+### J-112. 🔧 **방법 원전 — [Kim26CoN] 리간드 개질 ZIF → Co–N@NC 중간층 (*Adv. Funct. Mater.*, 0, e80123 (2026)): 침입형 N 배정을 형성 에너지 · 모의 XRD · Rietveld 세 겹으로 한 실례 · 경쟁 화합물 (Co₄N) 대조 빠짐 · 형성 에너지 전부 양수 · Li₂S 산화 장벽은 홉 수 검산에 걸림 · 설정 절반 없음** (2026-12-18 신설)
+
+> 📎 출처: `papers/kim2026_ligand_modified_zif_n_interstitial_co_nc_lis.md` (본문 Fig. 1–6 · SI 표 S1–S5 · 식 8 장 · 근거 문단 6 장 원해상도로 봄 · SI 그림은 모음 크기). ⛔ 액체 Li–S 촉매 · 우리 SE 벌크 · 계면 값과 같은 줄에 놓지 않는다 · 문헌 수치 = 소환값 · DEM 쪽 행 없음 (압착 · 압력 · 기공 0).
+
+| 항목 | [Kim26CoN] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 침입 자리 배정 (`Fig. 1g` · `Fig. 2f` · `Table S4` · `Fig. S21`) | N 하나 팔면체 (Octa 1 · E_f 0.268 eV · a 3.718 Å) 를 14 배열 중 최저로 고르고 모의 XRD · Rietveld 2 상 (73 wt.%) 으로 받침 · Co₂N · CoN 만 배제 · 배정은 'tentatively' | 우리 도핑 자리 판정 (카드 · 결정 원장) — 값 싣지 않음 | ⚠ Octa 1 단위포 = Co₄N 조성 · 새 봉우리 41.6° · 48.4° 가 한 입방 a ≈ 3.76 Å 로 맞음 [카드 산술] → Co₄N 과 못 가름 · 문헌 Co₄N 격자 값은 [미확인] |
+| 형성 에너지 (`Table S4` · 식 9) | 14 배열 전부 양수 (0.268–1.656 eV) · 1 · 2 위 차 10 meV · 정규화 미기재 · 셀 이완 방식 미기재 | argyrodite 는 고정셀 + EOS 기본 (이 계에는 안 걸림) | ⚠ '가장 유리' = '가장 덜 불리' · 기준 μ_N = ½E(N₂) 같이 적기 |
+| 슬랩 전자 구조 (`Fig. 3a–g` · `S23–S28`) | d-band −1.22 → −1.27 eV · Bader 코어→NC 1.95 → 1.31 \|e\| · 일함수 5.03 → 5.15 eV (페르미 · 진공 준위 나눠 설명) | 우리 띠틈 = fixed-occ nscf 고유값 · DOS 판독 금지 | ✅ 일함수를 페르미 / 진공 준위 이동으로 쪼개 말하는 꼴 · ⚠ 원문 스스로 d-band · Bader 를 흡착 지표가 아니라 함 |
+| 흡착 · ΔG (`Fig. 3h,i` · 식 10–11) | E_b 6 종 (≈ −0.9 ~ −2.3 eV [판독]) · ΔG 오르막 0.51/0.69/0.90 → 0.36/0.51/0.59 eV · 단계 = Li₂Sₓ* → ¼S₈ + Li₂Sₓ₋₂* | 흡착 규율 = 자리 배위수 · 상태 선언 (자성 기판) | ⚠ 자성 Co 인데 스핀 미기재 → 상태 미선언 · 사다리 단계가 S 떼기 화학 단계라 전위와 안 이어짐 [추정] · 배위 미확인 |
+| Li₂S 산화 장벽 (`Fig. 3j` · `S31`) | CI-NEB 1.61 → 1.24 eV · 경로 · 영상 수 미기재 | 장벽 인용 시 홉 수 검산 · 우리 Li₂S 쪽 장벽 값 싣지 않음 (위치: Li₂S 양극 도핑 카드 · SEI NEB 원장) | ⛔ 홉 수 검산 (ν₀ 10¹³ s⁻¹ 가정 · 298 K): 대기 ≈ 1.6 × 10¹⁴ s → ≈ 9 × 10⁷ s [카드 산술] · 셀 시간 척도와 차수 모순 → 상대 차 0.37 eV 로만 |
+
+⛔ 인용 금지 — 'N 침입이 Li₂S 산화를 쉽게 만든다 (1.24 eV)' · 'Co₄N 이 아님' · 이 논문 E_b · ΔG · 일함수를 우리 SE 계면 · 흡착 값과 한 표에 · 액체 Li–S 용량 · Tafel 을 전고체 지표로 · Table S5 의 '1469.0 / 11.8 / 10.9' 를 한 셀 값으로 (0.2 C 저부하 용량과 고부하 면적 용량을 붙인 줄).
+
+✅ 가져올 것 — 침입 · 도핑 자리를 세 겹으로 배정하는 보고 꼴 (단 경쟁 화합물을 후보에 넣는 한 줄까지) · 형성 에너지가 전부 양수일 때의 서술 꼴 · 일함수 분해 습관 · 장벽 홉 수 검산이 걸리는 문헌 예.
 
 ---
 
