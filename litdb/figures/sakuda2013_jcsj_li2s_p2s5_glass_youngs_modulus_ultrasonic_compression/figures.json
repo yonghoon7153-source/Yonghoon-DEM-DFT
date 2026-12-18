@@ -1,0 +1,440 @@
+{
+ "slug": "sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Young’s moduli of xLi2S·(100 − x)P2S5 (mol %) glass pellets prepared by hot press and cold press at the pressure of 360 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    82.5,
+    260.4,
+    240.9
+   ],
+   "w": 759,
+   "h": 661,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "blank": 0.93,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (auto crop — axes, ticks, legend, markers complete; no body text inside)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Stress–strain curve in compression test for the 75Li2S·25P2S5 hot press rod.",
+   "rotated_deg": 0,
+   "bbox": [
+    76.9,
+    275.5,
+    261.8,
+    431.3
+   ],
+   "w": 771,
+   "h": 650,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (auto crop — axes, ticks, legend, markers complete; no body text inside)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Young’s moduli of various materials.",
+   "rotated_deg": 0,
+   "bbox": [
+    334.4,
+    82.5,
+    516.4,
+    306.7
+   ],
+   "w": 759,
+   "h": 936,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "blank": 0.917,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (auto crop — axes, ticks, legend, markers complete; no body text inside)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1. Velocities of longitudinal and shear waves, density, shear modulus, Young's modulus, Poisson's ratio of xLi2S·(100 − x)P2S5 (mol %) solid electrolytes prepared using various molding pressures and temperatures. The shear modulus, Young's modulus, and Poisson's ratio were calculated using an ultrasonic sound velocity technique. The Li7La3Zr2O12 ceramic pellet was prepared by sintering at 1230°C, and the 60KNO3·40Ca(NO3)2 glass pellet was prepared by the melt quenching method",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    86.0,
+    542.5,
+    346.0
+   ],
+   "w": 2041,
+   "h": 1084,
+   "dpi": 292,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "blank": 0.886,
+   "recrop": "2026-12-18 litdb-curator: auto crop held the whole of page 2 (table + both text columns) — recut by hand to caption + table only (p.2, 18 rows: Si3N4 ×2, Li2S–P2S5 ×12, Na2S–P2S5 ×2, LLZO, KNO3–Ca(NO3)2); values taken from the PDF text layer",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (caption + all 18 rows + 9 columns complete, nothing clipped)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq1-3",
+   "page": 2,
+   "file": "eq_01_03_ultrasonic_g_nu_e.png",
+   "caption": "Equations, p.2 left column (unnumbered in the paper): G = ρV_S², ν = (V_L² − 2V_S²)/[2(V_L² − V_S²)], E = 2G(1 + ν) — 'where V_S is velocity of shear wave, V_L is velocity of longitudinal wave, G is shear modulus, ρ is density of the pellet, ν is the Poisson's ratio, and E is Young's modulus.'",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    657.5,
+    286.5,
+    757.0
+   ],
+   "w": 974,
+   "h": 416,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x1a",
+   "kind": "text",
+   "label": "p1-abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "Abstract, p.1: hot-pressed Li2S–P2S5 pellets 18–25 GPa and cold-pressed 'about 14–17 GPa' by ultrasonic sound velocity; compression test also done; E rises with Li2S content in both; lower than oxide solid electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    248.0,
+    542.5,
+    313.0
+   ],
+   "w": 2041,
+   "h": 272,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x1b",
+   "kind": "text",
+   "label": "p1-mechanical-contact-motivation",
+   "page": 1,
+   "file": "txt_p1_mechanical_contact_motivation.png",
+   "caption": "Introduction, p.1 left column last paragraph + right column top (two pieces stacked): SE processability for intimate solid–solid contact; the contact should be held during charging and discharging although the active material volume changes; 'The mechanical properties of electrode and solid electrolytes should affect the electrode/electrolyte contacts during cycling.'",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    581.5,
+    286.5,
+    713.0
+   ],
+   "w": 974,
+   "h": 746,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip); pieces stacked top to bottom: [[52.8, 581.5, 286.5, 713.0], [308.9, 395.0, 542.5, 439.0]]",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x1c",
+   "kind": "text",
+   "label": "p1-elastic-modulus-scope",
+   "page": 1,
+   "file": "txt_p1_elastic_modulus_scope.png",
+   "caption": "Introduction, p.1 right column: elastic modulus is needed to investigate the electrode/electrolyte contact; oxide SE moduli reported (refs 6, 7), few for sulfide SEs 'because of the difficulty of the experiments in air atmosphere'.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    438.5,
+    542.5,
+    549.0
+   ],
+   "w": 974,
+   "h": 461,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x1d",
+   "kind": "text",
+   "label": "p1-compressed-pellets-aim",
+   "page": 1,
+   "file": "txt_p1_compressed_pellets_aim.png",
+   "caption": "Introduction, p.1 right column last two paragraphs + first line of p.2 (stacked): electrolytes are used as powder-compressed pellets in bulk-type ASSBs, so compressed as well as fully dense pellets are studied; aim — Young's modulus vs glass composition, applied pressure and temperature by ultrasonic and compression tests.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    625.0,
+    542.5,
+    779.0
+   ],
+   "w": 974,
+   "h": 705,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip); pieces stacked top to bottom: [[308.9, 625.0, 542.5, 779.0], [52.8, 373.0, 136.0, 385.0]]",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x2a",
+   "kind": "text",
+   "label": "p2-experimental-milling",
+   "page": 2,
+   "file": "txt_p2_experimental_milling.png",
+   "caption": "2. Experimental, p.2 first paragraph: planetary ball mill (Fritsch Pulverisette 7), Li2S (Idemitsu Kosan), P2S5 (Aldrich), ZrO2 pot 45 ml, 500 ZrO2 balls of 4 mm, 10 h at 510 rpm; Na2S–P2S5 glasses from Na2S (Nagao) by a similar route; dry Ar.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    389.5,
+    286.5,
+    527.0
+   ],
+   "w": 974,
+   "h": 574,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x2b",
+   "kind": "text",
+   "label": "p2-pressing-density-rod",
+   "page": 2,
+   "file": "txt_p2_pressing_density_rod.png",
+   "caption": "p.2 second paragraph: uniaxial cold press at room temperature or hot press 'at about 200°C', 10 mm pellets, 5 min (cold) and 1 h (hot); density from weight and volume measured from pellet geometry; compression rod hot pressed 360 MPa, 190°C, 1 h, 4 × 4 × 8 mm; strain rate 5 × 10⁻³ s⁻¹.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    526.5,
+    286.5,
+    658.0
+   ],
+   "w": 974,
+   "h": 549,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x2c",
+   "kind": "text",
+   "label": "p2-plastic-bag-si3n4",
+   "page": 2,
+   "file": "txt_p2_plastic_bag_si3n4.png",
+   "caption": "p.2 last line of left column + top of right column (stacked): measured in plastic bags to avoid air exposure; bag checked with Si3N4 (same value with and without the bag); bag ignored as thin enough.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    756.5,
+    286.5,
+    779.0
+   ],
+   "w": 974,
+   "h": 294,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip); pieces stacked top to bottom: [[52.8, 756.5, 286.5, 779.0], [308.9, 372.5, 542.5, 417.5]]",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x2d",
+   "kind": "text",
+   "label": "p2-results-ranges-densities",
+   "page": 2,
+   "file": "txt_p2_results_ranges_densities.png",
+   "caption": "3. Results and discussion, p.2 right column: 50Li2S·50P2S5 density 1.89 agrees with melt-quenched glass (ref 17) → 'almost fully dense pellets were obtained by the hot press near 200°C'; hot-pressed 18–25 GPa, cold-pressed 'about 14–17 GPa' (360 MPa, Fig. 1); E rises with Li2S; 75Li2S·25P2S5 densities 1.45 / 1.68 (RT, 180 / 360 MPa) and 1.68 / 1.86 / 1.89 / 1.88 (RT / 100 / 150 / 190°C, 360 MPa); 'Almost fully dense pellets were obtained by hot press at temperatures higher than 100°C at 360 MPa.'",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    422.0,
+    542.5,
+    714.0
+   ],
+   "w": 974,
+   "h": 1217,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x2e",
+   "kind": "text",
+   "label": "p2-llzo-kno3",
+   "page": 2,
+   "file": "txt_p2_llzo_kno3.png",
+   "caption": "p.2 right column bottom + p.3 left column top (stacked): LLZO sintered 1230°C without pressure, theoretical 5.1, measured 4.52 g cm⁻³ (88 %), E 92 GPa 'although it was not fully dense'; 60KNO3·40Ca(NO3)2 melt-quenched glass, 2.22 g cm⁻³, E 14 GPa, close to a previous report (ref 20).",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    713.0,
+    542.5,
+    779.5
+   ],
+   "w": 974,
+   "h": 568,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip); pieces stacked top to bottom: [[308.9, 713.0, 542.5, 779.5], [52.8, 471.5, 286.5, 538.0]]",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x3a",
+   "kind": "text",
+   "label": "p3-bond-energy-na",
+   "page": 3,
+   "file": "txt_p3_bond_energy_na.png",
+   "caption": "p.3 left column: E of a glass estimated from bond dissociation energy per unit volume and ion packing density (ref 21); 75Na2S·25P2S5 lower than 75Li2S·25P2S5 (larger Na+, smaller S–Na coulomb energy).",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    537.5,
+    286.5,
+    638.0
+   ],
+   "w": 974,
+   "h": 420,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x3b",
+   "kind": "text",
+   "label": "p3-kno3-large-anions",
+   "page": 3,
+   "file": "txt_p3_kno3_large_anions.png",
+   "caption": "p.3 left column: KNO3–Ca(NO3)2 glass similar E to Li2S–P2S5; both ionic glasses with large anions (NO3⁻, PS4³⁻, P2S7⁴⁻), which lower E.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    636.0,
+    286.5,
+    702.0
+   ],
+   "w": 974,
+   "h": 275,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x3c",
+   "kind": "text",
+   "label": "p3-compression-test",
+   "page": 3,
+   "file": "txt_p3_compression_test.png",
+   "caption": "p.3 left column bottom + right column top (stacked): compression of the 75Li2S·25P2S5 hot-pressed rod (4 × 4 × 8 mm, Fig. 2); slope straight below 130 MPa, gentler above; 'The Young's modulus calculated based on the slope below 130 MPa of the stress–strain curve is ca. 17 GPa.' — called 'similar' to ultrasonic 23 GPa; slope change = 'small degree of plastic deformation occurs before fracture', related to high processability; 'Further studies should be needed'.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.8,
+    701.5,
+    286.5,
+    779.0
+   ],
+   "w": 974,
+   "h": 658,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip); pieces stacked top to bottom: [[52.8, 701.5, 286.5, 779.0], [308.9, 340.0, 542.5, 417.0]]",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x3d",
+   "kind": "text",
+   "label": "p3-fig3-sulfide-vs-oxide",
+   "page": 3,
+   "file": "txt_p3_fig3_sulfide_vs_oxide.png",
+   "caption": "p.3 right column: Fig. 3 comparison — Li2S–P2S5 glasses below oxide glasses and most transition metals, above polymers (refs 6, 22, 23); sulfides have lower bond dissociation energy per unit volume and ion packing density.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    416.5,
+    542.5,
+    483.0
+   ],
+   "w": 974,
+   "h": 278,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  },
+  {
+   "key": "x3e",
+   "kind": "text",
+   "label": "p3-conclusion",
+   "page": 3,
+   "file": "txt_p3_conclusion.png",
+   "caption": "4. Conclusion, p.3: 'The Young's moduli of the solid electrolytes were about 20 GPa'; rises with Li2S; below oxide SEs; pellets pressed below Tg had high packing density and moduli 'close to the almost fully dense pellets'; ultrasonic value confirmed by compression test.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.9,
+    488.0,
+    542.5,
+    637.0
+   ],
+   "w": 974,
+   "h": 622,
+   "dpi": 300,
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: hand crop from the PDF at 300 dpi (pymupdf clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (first and last lines whole, nothing clipped)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
