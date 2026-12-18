@@ -1,0 +1,862 @@
+{
+ "slug": "cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "13. CFD-DEM high-shear disperser.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) Schematic diagram of the internal structure of a high-shear disperser; (b) Schematic diagram of internal dimensions of high-shear disperser; (c) Computational domain of the numerical model",
+   "rotated_deg": 0,
+   "bbox": [
+    65.1,
+    50.7,
+    539.2,
+    175.5
+   ],
+   "w": 1976,
+   "h": 521,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.795,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a) Computational mesh; (b) Velocity profiles at Z = 0.14 m in the YZ plane for different mesh resolutions",
+   "rotated_deg": 0,
+   "bbox": [
+    50.7,
+    50.9,
+    516.6,
+    252.6
+   ],
+   "w": 1942,
+   "h": 841,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.774,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Computational workflow of the two-way coupled CFD-DEM model",
+   "rotated_deg": 0,
+   "bbox": [
+    79.1,
+    534.7,
+    530.7,
+    765.6
+   ],
+   "w": 1883,
+   "h": 964,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.879,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Comparison of experimental and simulated flow rates at different speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    60.5,
+    230.4,
+    286.4,
+    399.8
+   ],
+   "w": 942,
+   "h": 707,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.935,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Velocity contours in YZ section and Z = 0.03 m section at 1000–4000 r/min",
+   "rotated_deg": 0,
+   "bbox": [
+    93.3,
+    50.7,
+    504.5,
+    219.5
+   ],
+   "w": 1715,
+   "h": 704,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.572,
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Pressure contours in the YZ plane and at Z = 0.03 m at different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    113.1,
+    238.7,
+    502.6,
+    403.6
+   ],
+   "w": 1624,
+   "h": 688,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.608,
+   "viewed": true
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Particle motion inside the disperser at different speeds within 0.5 s (1000–4000 r/min)",
+   "rotated_deg": 0,
+   "bbox": [
+    137.2,
+    422.2,
+    457.3,
+    766.6
+   ],
+   "w": 1335,
+   "h": 1436,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.785,
+   "viewed": true
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 (a) Time evolution of particle number inside the disperser from 0.1 to 0.5 s at different rotor speeds; (b) Number of particles at t = 0.5 s for different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    77.2,
+    50.7,
+    520.0,
+    235.3
+   ],
+   "w": 1846,
+   "h": 770,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.888,
+   "viewed": true
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 Maximum wall shear stress at different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    53.3,
+    50.7,
+    280.3,
+    222.1
+   ],
+   "w": 946,
+   "h": 715,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.907,
+   "viewed": true
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 Power consumption at different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    283,
+    50,
+    532,
+    223
+   ],
+   "w": 1038,
+   "h": 722,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.911,
+   "tool_bbox": [
+    64.3,
+    50.7,
+    530.5,
+    222.1
+   ],
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 Fig. 9 와 Fig. 10 을 함께 담음(같은 줄의 두 그림) — 오른쪽 Fig. 10 만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 Trade-off between suction pressure deficit and power consumption at different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    50.7,
+    249.0,
+    296.5,
+    438.9
+   ],
+   "w": 1025,
+   "h": 792,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.959,
+   "viewed": true
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 10,
+   "file": "fig_12.png",
+   "caption": "Fig. 12 Particle motion inside the disperser at 3000 r/min for different particle diameters",
+   "rotated_deg": 0,
+   "bbox": [
+    137.5,
+    54.3,
+    464.5,
+    427.1
+   ],
+   "w": 1364,
+   "h": 1554,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.68,
+   "viewed": true
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 10,
+   "file": "fig_13.png",
+   "caption": "Fig. 13 (a) Time evolution of particle number from 0.1 to 0.5 s for different particle diameters; (b) Number of particles at t = 0.5 s for different diameters",
+   "rotated_deg": 0,
+   "bbox": [
+    70.2,
+    451.7,
+    525.5,
+    651.8
+   ],
+   "w": 1898,
+   "h": 834,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.877,
+   "viewed": true
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 11,
+   "file": "fig_14.png",
+   "caption": "Fig. 14 High-shear disperser rotors with different blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    79.1,
+    50.7,
+    534.0,
+    195.0
+   ],
+   "w": 1896,
+   "h": 602,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.734,
+   "viewed": true
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 11,
+   "file": "fig_15.png",
+   "caption": "Fig. 15 Velocity contours in YZ and Z = 0.03 m sections at 3000 r/min for different blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    93.7,
+    225.6,
+    500.9,
+    398.6
+   ],
+   "w": 1698,
+   "h": 722,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.552,
+   "viewed": true
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 11,
+   "file": "fig_16.png",
+   "caption": "Fig. 16 Pressure contours in the YZ plane and at Z = 0.03 m at different blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    93.7,
+    429.0,
+    504.8,
+    618.0
+   ],
+   "w": 1714,
+   "h": 788,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.666,
+   "viewed": true
+  },
+  {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 12,
+   "file": "fig_17.png",
+   "caption": "Fig. 17 Particle motion inside the disperser at 3000 r/min for different blade geometries within 0.5 s",
+   "rotated_deg": 0,
+   "bbox": [
+    122.5,
+    50.7,
+    490.7,
+    454.3
+   ],
+   "w": 1535,
+   "h": 1682,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.778,
+   "viewed": true
+  },
+  {
+   "key": "f18",
+   "kind": "figure",
+   "label": "18",
+   "page": 13,
+   "file": "fig_18.png",
+   "caption": "Fig. 18 (a) Time evolution of particle number from 0.1 to 0.5 s for different blade geometries; (b) Number of particles at t = 0.5 s for different blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    70.6,
+    50.7,
+    544.4,
+    249.5
+   ],
+   "w": 1975,
+   "h": 829,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.845,
+   "viewed": true
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Main dimensions of the high-shear disperser",
+   "rotated_deg": 0,
+   "bbox": [
+    52.1,
+    207.1,
+    543.3,
+    281.4
+   ],
+   "w": 2047,
+   "h": 310,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.887,
+   "viewed": true
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 3,
+   "file": "tab_2.png",
+   "caption": "Table 2 Mesh independence verification based on pressure drop, maximum velocity, and torque",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    288,
+    548,
+    392
+   ],
+   "w": 2076,
+   "h": 434,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.868,
+   "tool_bbox": [
+    51.7,
+    289.7,
+    550.4,
+    766.8
+   ],
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 아래 끝까지(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 5,
+   "file": "tab_3.png",
+   "caption": "Table 3 Parameter settings for CFD-DEM simulation",
+   "rotated_deg": 0,
+   "bbox": [
+    302.9,
+    52.0,
+    544.1,
+    271.2
+   ],
+   "w": 1006,
+   "h": 915,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.854,
+   "viewed": true
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 6,
+   "file": "tab_4.png",
+   "caption": "Table 4 Average pressure and pressure difference on the line above the rotor top at different speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    52.0,
+    721.8,
+    543.5,
+    785.1
+   ],
+   "w": 2049,
+   "h": 265,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.858,
+   "viewed": true
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 8,
+   "file": "tab_5.png",
+   "caption": "Table 5 Power consumption and specific energy input at different rotor speeds",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    265,
+    548,
+    370
+   ],
+   "w": 2076,
+   "h": 438,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.863,
+   "tool_bbox": [
+    51.7,
+    266.9,
+    546.3,
+    813.2
+   ],
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 아래 끝까지(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 11,
+   "file": "tab_6.png",
+   "caption": "Table 6 Average pressure and pressure difference for different rotor blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    64.0,
+    644.0,
+    531.4,
+    707.3
+   ],
+   "w": 1949,
+   "h": 264,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.842,
+   "viewed": true
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 12,
+   "file": "tab_7.png",
+   "caption": "Table 7 Maximum wall shear stress for different rotor blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    480,
+    548,
+    536
+   ],
+   "w": 2076,
+   "h": 234,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.861,
+   "tool_bbox": [
+    51.7,
+    481.5,
+    546.5,
+    782.4
+   ],
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 아래 끝까지(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 13,
+   "file": "tab_8.png",
+   "caption": "Table 8 Power consumption for different rotor blade geometries",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    285,
+    548,
+    343
+   ],
+   "w": 2076,
+   "h": 243,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "blank": 0.866,
+   "tool_bbox": [
+    51.7,
+    286.8,
+    546.3,
+    784.8
+   ],
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 아래 끝까지(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 3,
+   "file": "eq_01_mass_conservation.png",
+   "bbox": [
+    303,
+    712,
+    547,
+    761
+   ],
+   "w": 1018,
+   "h": 205,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (1) mass conservation (continuity) for the fluid phase",
+   "viewed": true
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 4,
+   "file": "eq_02_momentum.png",
+   "bbox": [
+    52,
+    281,
+    295,
+    338
+   ],
+   "w": 1014,
+   "h": 239,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (2) fluid momentum equation with particle source term",
+   "viewed": true
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 4,
+   "file": "eq_03_dem_translational.png",
+   "bbox": [
+    52,
+    445,
+    295,
+    481
+   ],
+   "w": 1014,
+   "h": 151,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (3) DEM translational motion (contact, rolling-friction and fluid-particle forces, gravity)",
+   "viewed": true
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 4,
+   "file": "eq_04_dem_rotational.png",
+   "bbox": [
+    52,
+    483,
+    295,
+    518
+   ],
+   "w": 1014,
+   "h": 147,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (4) DEM rotational motion (tangential and rolling-resistance torques)",
+   "viewed": true
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 4,
+   "file": "eq_05_power.png",
+   "bbox": [
+    52,
+    720,
+    295,
+    756
+   ],
+   "w": 1014,
+   "h": 150,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (5) shaft power P = 2 pi N M / 60",
+   "viewed": true
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 4,
+   "file": "eq_06_reynolds.png",
+   "bbox": [
+    303,
+    310,
+    547,
+    348
+   ],
+   "w": 1018,
+   "h": 159,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (6) rotational Reynolds number Re = rho N D^2 / mu",
+   "viewed": true
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_numerical_diameter.png",
+   "bbox": [
+    303,
+    681.6,
+    546,
+    776
+   ],
+   "w": 1013,
+   "h": 394,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p4: LFP primary particles are submicron-micrometer; 0.5 mm numerical diameter used; not the true particle size",
+   "viewed": true
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt",
+   "page": 5,
+   "file": "txt_p5_equivalent_parameter.png",
+   "bbox": [
+    52,
+    54,
+    295,
+    93
+   ],
+   "w": 1014,
+   "h": 163,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p5: 0.5 mm is an equivalent parameter, not the true size (continued)",
+   "viewed": true
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt",
+   "page": 5,
+   "file": "txt_p5_contact_parameters.png",
+   "bbox": [
+    52,
+    188.6,
+    295,
+    249
+   ],
+   "w": 1014,
+   "h": 253,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p5: restitution 0.3, static friction 0.5, rolling friction 0.01 adopted from Wang (2024) as equivalent parameters",
+   "viewed": true
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt",
+   "page": 5,
+   "file": "txt_p5_drag_only.png",
+   "bbox": [
+    303,
+    270,
+    546,
+    436
+   ],
+   "w": 1013,
+   "h": 692,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p5: Hertz-Mindlin (no-slip) + rolling friction; drag only, pressure-gradient/virtual-mass/Saffman lift neglected",
+   "viewed": true
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt",
+   "page": 6,
+   "file": "txt_p6_validation_limits.png",
+   "bbox": [
+    52,
+    576.3,
+    295,
+    705
+   ],
+   "w": 1014,
+   "h": 537,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p6: validation limited to hydraulic flow rate at 800-1200 r/min; local quantities not validated",
+   "viewed": true
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt",
+   "page": 9,
+   "file": "txt_p9_sensitivity_not_coarse_graining.png",
+   "bbox": [
+    303,
+    286.7,
+    546,
+    392
+   ],
+   "w": 1013,
+   "h": 440,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p9: particle-size study is a sensitivity analysis, not coarse-graining; excludes agglomerate porosity, structure, breakup",
+   "viewed": true
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt",
+   "page": 13,
+   "file": "txt_p13_limitations_2_3.png",
+   "bbox": [
+    303,
+    476,
+    546,
+    647
+   ],
+   "w": 1013,
+   "h": 713,
+   "dpi": 300,
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
+   "caption": "p13: limitations (2) spherical elements, no cohesion/deformation/breakup; (3) neglected forces",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "13. CFD-DEM high-shear disperser.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 8,
+   "caption_below": false
+  }
+ ]
+}

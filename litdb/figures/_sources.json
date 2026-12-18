@@ -514,6 +514,13 @@
    "Cao 2026 - Sup) Dual-binder 18 um sulfide electrolyte film (Adv Mater e74533) SI.pdf"
   ]
  },
+ "cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport": {
+  "figures": 39,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "13. CFD-DEM high-shear disperser.pdf"
+  ]
+ },
  "capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders": {
   "figures": 13,
   "generated": "2026-11-30",
@@ -1391,6 +1398,14 @@
    "940e56ed-4._Sup_FeCo_codoping_and_sulfur-vacancy_engineering_regulating_Li2S_electrocrystallization_in_practical_lithium-sulfur_pouch_cells.pdf"
   ]
  },
+ "guan2026_lips_ternary_dpgen_calypso_csp_superionic": {
+  "figures": 43,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "14. Ternary sulfide MLIP structure search.pdf",
+   "14. Sup Ternary sulfide MLIP structure search.pdf"
+  ]
+ },
  "guilkey2003_implicit_mpm_newton_quasistatic_fem_comparison": {
   "figures": 53,
   "generated": "2026-11-12",
@@ -1868,6 +1883,14 @@
   "pdfs": [
    "123. AdvEnergyMater_2025_Jeong_Tough_adhesive_protective_binder_shield_highNi_NCM811_MAIN.pdf",
    "123. Sup) AdvEnergyMater_2025_Jeong_binder_shield_SI.docx"
+  ]
+ },
+ "jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb": {
+  "figures": 26,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "20. SE cathode secondary phase MLIP.pdf",
+   "20. Sup SE cathode secondary phase MLIP.pdf"
   ]
  },
  "ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode": {
@@ -4297,6 +4320,13 @@
    "10049d58-2._Fiber-Scale_Discrete_Element_Modeling_Approach_for_Microstructural_Evolution_in_Carbon_Felt_Electrode_Manufacturing.pdf"
   ]
  },
+ "saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering": {
+  "figures": 38,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf"
+  ]
+ },
  "schlautmann2023_se_particle_size_composite_transport": {
   "figures": 32,
   "generated": "2026-09-23",
@@ -5625,6 +5655,14 @@
   "generated": "2026-08-05",
   "pdfs": [
    "★ 랩실 논문/10. Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes Interfacial reaction versus ionic transport.pdf"
+  ]
+ },
+ "yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16": {
+  "figures": 34,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf"
   ]
  },
  "zaby2026_reliable_conductivity_estimates_md": {

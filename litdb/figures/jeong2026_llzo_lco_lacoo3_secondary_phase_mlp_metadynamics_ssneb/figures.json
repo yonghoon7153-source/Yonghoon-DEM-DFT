@@ -1,0 +1,588 @@
+{
+ "slug": "jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "20. SE cathode secondary phase MLIP.pdf",
+  "20. Sup SE cathode secondary phase MLIP.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Workflow of the multiscale atomistic simulation framework suggested in this work. The workflow consists of three major steps: (1) Ab initio molecular dynamics (AIMD) simulations to probe early stage interfacial intermixing. (2) metadynamics simulations with a machine-learning potential (MLP) to explore seed formation pathways, followed by solid-state nudged elastic band (SSNEB) calculations with DFT to extract activation energy barriers. (3) Large-scale MLP-driven metadynamics simulations to study secondary phase evolution and the effects of external pressure on phase transformation.",
+   "rotated_deg": 0,
+   "bbox": [
+    147.0,
+    54.4,
+    459.9,
+    272.8
+   ],
+   "w": 1305,
+   "h": 911,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.559,
+   "caption_fix": "2026-12-18 litdb-curator (듀엣): 캡션 뒤에 붙은 본문 글을 잘라냄",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Example interface structure of LLZO[100]/LCO[100]. (b) Evolution of Co−O coordination environment during the AIMD simulation. For clarity, the lines are smoothed using a Savitzky-Golay filter.13,14 (c) The atomic density profiles of La and Co over time along the z-axis, perpendicular to the LLZO/LCO interface, highlighting the extent of La and Co intermixing during the AIMD simulations. comprising four formula units, were sampled from metady- namics MD simulations to explore their phase evolution pathways leading to the formation of perovskite-like LaCoO3 structure. Snapshots from the metadynamics MD simulations were then taken and used as initial, final and intermediate images for the SSNEB calculations with DFT to estimate the activation energy barriers for seed formation. The MLP adopted in this study does not explicitly account for spin and is used to generate candidate",
+   "rotated_deg": 0,
+   "bbox": [
+    147.0,
+    54.4,
+    459.9,
+    269.5
+   ],
+   "w": 1305,
+   "h": 897,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.6,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) Illustration of the workflow for investigating secondary phase crystal seed formation. Over 10,000 random LaCoO3 precursors with four formula units are generated. These structures undergo MD simulations with metadynamics using a validated MLP. From these metadynamics simulations, pathways that successfully transformed into perovskite-like LaCoO3 lattice are down-selected for DFT SSNEB calculations. (b) Identified correlation between volume change (ΔV = V(saddle point) −V(local minimum)) and activation energy for crystal seed formation. The gray dots represent raw data, while the blue dots indicate interval-averaged points along ΔV with standard deviation represented by error bars.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    389.5
+   ],
+   "w": 1051,
+   "h": 1397,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.781,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Snapshots of perovskite-like LaCoO3 crystal growth within an amorphous-like La−Co−O structure, constructed to reflect local coordination statistics of the intermixed LLZO/LCO interface. Atoms with high local similarity to the reference LaCoO3 structure, evaluated using the same Piaggi−Parrinello environment-similarity metric employed in the metadynamics CVs, are shown as fully opaque, while other atoms are rendered partially transparent for clarity. For each frame, the similarity value was evaluated independently for each atom, and atoms whose values exceeded 0.7 were highlighted accordingly. (b) Plot of collective variables (CV) during the metadynamics simulations with applied pressure. The CV measures the structural similarity of the La−Co−O motif to the perovskite-like LaCoO3 lattice, with an increase in similarity indicating the growth of the perovskite-like LaCoO3 phas",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    422.6
+   ],
+   "w": 1051,
+   "h": 1535,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.566,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Change in total energy, volume, and averaged atomic contributions to energy and volume of each element (La, Co, and O). The energy scale is set to 0.13 eV, and the volume scale is set to 1 Å3 for consistency. Lines are smoothed using a Savitzky-Golay filter to reduce noise.13,14 number. For O, the number of Voronoi faces decreases from 16.4 to 16.0, while for Co it remains almost constant at 11.8. In contrast, the number of Voronoi faces for La increases from 14.7 to 15.6, indicating an increase in the coordination number of La with O. We speculate that this increase in Las coordination number during phase evolution is the dominant factor contributing to the stabilized La−O network and the reduced atomic energy of La. Overall, based on these detailed analyses, we conclude that the energy reduction during LaCoO3 ordering in the reduced model is primarily associated with stabiliz",
+   "rotated_deg": 0,
+   "bbox": [
+    147.0,
+    54.4,
+    459.9,
+    275.2
+   ],
+   "w": 1305,
+   "h": 921,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.81,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Validation of the MLP for seed formation pathways analyzed in Step 2. Structures are sampled from local minima and saddle points along SSNEB pathways used in the volume barrier correlation analysis. Parity plots compare MLP predictions against non spin-polarized DFT values for (a) energy per atom and (b) atomic forces. PerdewBurkeErnzerhof (PBE) exchange-correlation functional.25 melted at 1800 K (identified as the ad hoc melting point via mean square displacement analysis) for 8 ps with a 2 fs time step, quenched to 300 K at a rate of 200 K/ps, and then annealed at 500 K for 4 ps. All MD steps were performed under the canonical (NVT) ensemble to ensure thermal control, while allowing the cell geometry to relax between melt, quench, and anneal stages so that the cell volume adapts appropriately to temperature. This combination was found to enable robust sampling of local enviro",
+   "rotated_deg": 0,
+   "bbox": [
+    147.0,
+    54.4,
+    459.9,
+    210.4
+   ],
+   "w": 1305,
+   "h": 651,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "blank": 0.871,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: (a) Atomic structure of 8La3Li7O12Zr2[100]/51LiCoO2[110] after structural relax- ation using DFT. (b) The evolution of the Co-O coordination number, illustrating changes in the local atomic structure over time. To improve the clarity of the overall trend, the lines are smoothed using a Savitzky-Golay filter to reduce small fluctuations.S1,S2 (c) The atomic density profiles of La and Co over time along the z-axis, perpendicular to the LLZO/LCO interface, highlighting the extent of La and Co intermixing during the AIMD simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.3,
+    81.5,
+    453.7,
+    285.5
+   ],
+   "w": 1232,
+   "h": 851,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.647,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: (a) Atomic structure of 8La3Li7O12Zr2[100]/44LiCoO2[104] after structural relax- ation using DFT. (b) The evolution of the Co-O coordination number, illustrating changes in the local atomic structure over time. To improve the clarity of the overall trend, the lines are smoothed using a Savitzky-Golay filter to reduce small fluctuations.S1,S2 (c) The atomic density profiles of La and Co over time along the z-axis, perpendicular to the LLZO/LCO interface, highlighting the extent of La and Co intermixing during the AIMD simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.3,
+    411.2,
+    453.7,
+    613.8
+   ],
+   "w": 1232,
+   "h": 845,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.649,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Quantitative AIMD metrics used to characterize sustained interfacial intermixing for the three LLZO/LCO interfaces. Left: cross-interface mixing fraction, defined as the sum of the fractions of La and Co atoms crossing the initial interface plane. Right: average Co-O coordination number as a function of time. The LLZO[100]/LCO[100] interface shows the strongest persistent intermixing and coordination change, consistent with the more extensive intermixing discussed in the main text.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.3,
+    283.3,
+    453.7,
+    412.0
+   ],
+   "w": 1232,
+   "h": 537,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.789,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Electronic descriptors of Co from spin-polarized PBE+U (UCo = 3.32 eV) single- point calculations on AIMD snapshots of the three LLZO[100]/LCO[hkl] interfaces, selected at 0, 5, 10, 20, 40 and 60 ps. (a) Magnitude of the Co local magnetic moment and (b) projected Co 3d occupation as a function of Co–O coordination number (cutoff 2.64 ˚A). The occupation is calculated as the spin-summed trace of the on-site 3d occupation matrix. Grey points represent individual Co atoms, while symbols and error bars indicate the mean and standard deviation for each coordination number and interface. (c,d) Time evolution of the same quantities, averaged over Co atoms with at least one La neighbour within 3.5 ˚A (“La nb”, solid lines) and those without (“no La nb”, dashed lines). The projected Co 3d occupation increases systematically by approximately 0.05 e for each decrease of one in coordinati",
+   "rotated_deg": 0,
+   "bbox": [
+    129.9,
+    144.8,
+    482.1,
+    377.2
+   ],
+   "w": 1468,
+   "h": 969,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Comparison of the non-spin-polarized MLP with spin-polarized DFT+U for the converged SSNEB pathways. (a) Energy comparisons using all DFT+U-relaxed images. The left panel compares energies relative to the initial local minimum of each pathway, E −E00, with MLP energies evaluated on the DFT+U-relaxed geometries (Pearson r = 0.90). The right panel compares the reported barrier measure, defined as the largest forward energy rise between consecutive images, using energies evaluated on the same DFT+U- relaxed geometries (Spearman ρ = 0.84). Dashed lines indicate parity. (b) Comparison of Co–O bond-length distributions (cutoff 2.6 ˚A) and O–Co–O angle distributions for structures sampled from the MLP-metadynamics trajectories at 500 K and the corresponding structures after 0 K DFT+U SSNEB optimization. The geometry comparison includes interior images from the pathways. Endpoints are",
+   "rotated_deg": 0,
+   "bbox": [
+    129.9,
+    145.9,
+    482.1,
+    419.5
+   ],
+   "w": 1468,
+   "h": 1141,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.922,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Relationship between the Co Voronoi volume difference (∆V (Co)= V (Co, saddle point)−V (Co, local minimum)) and the barrier energy for crystal seed formation. The gray dots represent raw data, while the blue dots indicate interval-averaged points along ∆V (Co). The error bars represent the standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.3,
+    92.2,
+    453.7,
+    316.8
+   ],
+   "w": 1232,
+   "h": 937,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Evolution of total energy during the metadynamics simulations under different applied pressures (0, 2, 3, and 4 GPa). Higher pressures lead to faster energy descent and more stable final configurations, consistent with pressure-assisted phase transformation. For visualization clarity of the overall trend, lines are smoothed using a Savitzky-Golay filter.S1,S2",
+   "rotated_deg": 0,
+   "bbox": [
+    158.3,
+    435.0,
+    453.7,
+    632.0
+   ],
+   "w": 1232,
+   "h": 822,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "blank": 0.822,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 크롭 13 장 하나씩 + 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p1-conductivity-unit",
+   "page": 1,
+   "file": "txt_p1_conductivity_unit.png",
+   "caption": "본문 p.1: 본문 단위 오타 '(0.1−1) mS/cm−1'",
+   "bbox": [
+    49.0,
+    561.4,
+    293.0,
+    590.9
+   ],
+   "w": 1017,
+   "h": 124,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p4-workflow-counts",
+   "page": 4,
+   "file": "txt_p4_workflow_counts.png",
+   "caption": "본문 p.4: 2217 전구체 → 248 도달 → 100 선택 → 5-image SSNEB DFT+U(U=3.32 eV) → 76 수렴",
+   "bbox": [
+    313.0,
+    325.0,
+    557.0,
+    620.6
+   ],
+   "w": 1017,
+   "h": 1232,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p4-mlp-vs-dftu",
+   "page": 4,
+   "file": "txt_p4_mlp_vs_dftu.png",
+   "caption": "본문 p.4: MLP vs DFT+U: Pearson r=0.90 · Spearman ρ=0.84 · MLP 장벽 과대",
+   "bbox": [
+    313.0,
+    624.6,
+    557.0,
+    720.4
+   ],
+   "w": 1017,
+   "h": 400,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p5-strongest-dV",
+   "page": 5,
+   "file": "txt_p5_strongest_dV.png",
+   "caption": "본문 p.5: 서술자 중 ΔV 가 가장 강한 상관 (r=0.44) 라는 문장",
+   "bbox": [
+    313.0,
+    61.7,
+    557.0,
+    213.0
+   ],
+   "w": 1017,
+   "h": 631,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p5-pressure-PdV",
+   "page": 5,
+   "file": "txt_p5_pressure_PdV.png",
+   "caption": "본문 p.5: G=E+PV · 압력 하 Eb → Eb+PΔV · 음의 ΔV 경로",
+   "bbox": [
+    313.0,
+    427.9,
+    557.0,
+    690.1
+   ],
+   "w": 1017,
+   "h": 1094,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p5-fig3-caption-10000",
+   "page": 5,
+   "file": "txt_p5_fig3_caption_10000.png",
+   "caption": "본문 p.5: Fig 3 캡션 'Over 10,000 random LaCoO3 precursors' (본문 2217 과 어긋남)",
+   "bbox": [
+    49.0,
+    394.9,
+    293.0,
+    500.9
+   ],
+   "w": 1017,
+   "h": 443,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p6-step3-reduced-model",
+   "page": 6,
+   "file": "txt_p6_step3_reduced_model.png",
+   "caption": "본문 p.6: Step 3 2560 원자 축소 모델 (Li · Zr · 변형률 · 계면 없음)",
+   "bbox": [
+    49.0,
+    138.3,
+    293.0,
+    289.7
+   ],
+   "w": 1017,
+   "h": 632,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p6-gpa-not-sintering",
+   "page": 6,
+   "file": "txt_p6_gpa_not_sintering.png",
+   "caption": "본문 p.6: 0/2/3/4 GPa 메타다이나믹스 · GPa 압력은 실제 소결 조건 재현 아님 · 20 ns 뒤 ~10 meV/atom",
+   "bbox": [
+    49.0,
+    293.7,
+    293.0,
+    689.4
+   ],
+   "w": 1017,
+   "h": 1650,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p8-nnp-rmse",
+   "page": 8,
+   "file": "txt_p8_nnp_rmse.png",
+   "caption": "본문 p.8: NNP 서술자 · 구조 · RMSE 5.1 meV/atom · 0.29 eV/Å · 8.8 kbar",
+   "bbox": [
+    313.0,
+    456.7,
+    557.0,
+    603.1
+   ],
+   "w": 1017,
+   "h": 611,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p9-rigid-shift",
+   "page": 9,
+   "file": "txt_p9_rigid_shift.png",
+   "caption": "본문 p.9: ~20 meV/atom 오프셋을 'rigid shift' 로 둔 문장",
+   "bbox": [
+    49.0,
+    61.3,
+    293.0,
+    206.7
+   ],
+   "w": 1017,
+   "h": 607,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p9-metadynamics-settings",
+   "page": 9,
+   "file": "txt_p9_metadynamics_settings.png",
+   "caption": "본문 p.9: Step 2 메타다이나믹스 설정 (500 K NPT · CV · 2 ns)",
+   "bbox": [
+    49.0,
+    418.9,
+    293.0,
+    643.9
+   ],
+   "w": 1017,
+   "h": 938,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p9-ssneb-settings-a",
+   "page": 9,
+   "file": "txt_p9_ssneb_settings_a.png",
+   "caption": "본문 p.9: SSNEB 설정 ① (76 수렴 · k 0.3 Å−1 · 스프링 5 eV/Å2 · 5 image)",
+   "bbox": [
+    49.0,
+    647.8,
+    293.0,
+    753.4
+   ],
+   "w": 1017,
+   "h": 441,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p9-ssneb-settings-b",
+   "page": 9,
+   "file": "txt_p9_ssneb_settings_b.png",
+   "caption": "본문 p.9: SSNEB 설정 ② (climbing image 없음 · 장벽 = 이웃 image 간 최대 상승)",
+   "bbox": [
+    313.0,
+    61.3,
+    557.0,
+    107.0
+   ],
+   "w": 1017,
+   "h": 191,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

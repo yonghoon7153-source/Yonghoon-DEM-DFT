@@ -1,0 +1,994 @@
+{
+ "slug": "saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 7,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Schematic overview of the proposed workflow, starting with transformer-based particle shape extraction from 2D SEM images and representative particle selection, followed by discrete element method (DEM) simulations of hard carbon (HC) slurries and electrodes to investigate the impact of material properties and manufacturing parameters on slurry processing and final electrode properties.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    89.7,
+    533.2,
+    436.4
+   ],
+   "w": 1952,
+   "h": 1446,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.708
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 12,
+   "file": "fig_2.png",
+   "caption": "Figure 2: (a) The initial porous solid and its corresponding particle labelling to generate 3D artificial particles (b) Workflow of artificial height map development using particle selection based on different property distribution (c) An example of input and output of the trained",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    255.3,
+    533.1,
+    686.7
+   ],
+   "w": 1952,
+   "h": 1799,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.654
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 18,
+   "file": "fig_3.png",
+   "caption": "Figure 3: Our model calibration workflow. An initial volume of 30 x 30 x 30 µm of the 35% SC was used for calibrating the slurry model parameters. Once the parameters were optimized, the assumption of representative volume element was checked. Following that, the model was validated using the case of 40% SC slurry. After RVE and validation, the production runs for different material and manufacturing properties were simulated. The resulting slurry models were used for further drying and calendering simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    533.2,
+    409.3
+   ],
+   "w": 1952,
+   "h": 1436,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.612
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 21,
+   "file": "fig_4.png",
+   "caption": "Figure 4: Our complete production workflow. The shearing of 35% SC slurry model is simulated, followed by relaxation of the sheared slurry. The corresponding slurry is then dried and calendered to get the final compacted electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    106.5,
+    533.2,
+    452.3
+   ],
+   "w": 1952,
+   "h": 1442,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.553
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 25,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Prediction Result for an input artificial height map from the test dataset (a) The height map (b-g) True cumulative distribution functions compared against the predicted distribution and distribution of the selected particles for (b) Elongation (c) Flatness (d) Isometric Ratio (e) Sphericity (f) Convexity (g) Maximum Diameter.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    533.2,
+    460.0
+   ],
+   "w": 1952,
+   "h": 1647,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.861
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 27,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Comparison between properties of the particles obtained from segmented and labelled FIB-SEM volumes of electrodes, the averaged predictions of Swin-T models for each particle properties and the properties of the final particles selected using greedy selection. The shaded region represents one standard deviation of the predicted values.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    106.5,
+    533.2,
+    340.6
+   ],
+   "w": 1952,
+   "h": 977,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.867
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 27,
+   "file": "fig_7.png",
+   "rotated_deg": 0,
+   "bbox": [
+    180,
+    590,
+    415,
+    750
+   ],
+   "w": 1942,
+   "h": 881,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "parts": [
+    [
+     27,
+     [
+      180,
+      590,
+      415,
+      750
+     ]
+    ],
+    [
+     28,
+     [
+      66,
+      70,
+      532,
+      121
+     ]
+    ]
+   ],
+   "manual_crop": "figure image and its caption sit on different pages; stitched by hand from two page clips (image + caption) (2026-12-18, litdb-curator)",
+   "caption": "Figure 7: cumulative distribution of equivalent spherical diameter — bulk granulometry vs Swin-T predicted distribution (image p27, caption p28)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 28,
+   "file": "fig_8.png",
+   "caption": "Figure 8: Viscosity plots of measured and simulated slurries and the measured viscosity of binders and their fitted curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    97.4,
+    475.8,
+    497.8,
+    718.4
+   ],
+   "w": 1670,
+   "h": 1012,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.886
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 31,
+   "file": "fig_9.png",
+   "caption": "Figure 9: Results of slurry characterization. (a) Slurry microstructure at the end of shear for different material properties and slurry formulations. (b) The slurry viscosity at 100 s-1 for different material properties and solid content. (c) The slurry viscosity at 100 s-1 for different material properties and solid content. (d) The coordination number, Z, for the shear rate 100 s-1 and 1000 s-1, for different material properties and solid content. 29",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    483.7,
+    684.0
+   ],
+   "w": 1746,
+   "h": 2580,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.658
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 33,
+   "file": "fig_10.png",
+   "caption": "Figure 10: Microstructure of the calendered electrode for different material properties and slurry formulations. The CBD-CBD RDF is computed (Figure S14) and the corresponding coordination number (Figure 11(c)) is reported for both dried and calendered electrodes. From Figure 11(c), as expected an increase in CBD contacts upon calendering is seen. A linear increase in CBD-CBD contact is observed as the friction reduces. For all solid contents, we see the same amount of CBD-CBD contact. The electrodes obtained from spherical particles shows the highest CBD- CBD contact. No difference has been observed between the electrode obtained from the slurries sheared with the two shear rates. Overall, the largest impact on CBD-CBD contact for hard carbon electrodes is led by particle properties such as shape and surface morphology. The surface roughness can be taken as an indicator of electrode het",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    533.2,
+    243.5
+   ],
+   "w": 1952,
+   "h": 745,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.489
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 34,
+   "file": "fig_11.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    210,
+    532,
+    748
+   ],
+   "w": 1942,
+   "h": 2806,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "parts": [
+    [
+     34,
+     [
+      66,
+      210,
+      532,
+      748
+     ]
+    ],
+    [
+     35,
+     [
+      66,
+      70,
+      532,
+      205
+     ]
+    ]
+   ],
+   "manual_crop": "figure image and its caption sit on different pages; stitched by hand from two page clips (image + caption) (2026-12-18, litdb-curator)",
+   "caption": "Figure 11: electrode characterization — (a) porosity profile, (b) porosity vs HC–HC friction, (c) CBD coordination Z, (d) roughness Sa, (e) long-axis order S, (f) plate normal <n_t^2> — image p34, caption p35"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 24,
+   "file": "tab_1.png",
+   "caption": "Table 1: Performance results of the two models’ types comparing the R2 value between the mean value of the true and predicted distribution and the average W1 loss of all images in the test dataset.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    67.2,
+    532.1,
+    226.4
+   ],
+   "w": 1944,
+   "h": 664,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.907
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 26,
+   "file": "tab_2.png",
+   "caption": "Table 2: Comparison of median value of different properties of particles from FIB-SEM, and the properties predicted from SEM images by Swin-T and DINOv2 model. DINOv2 mean W1 Elongation 0.717 0.589 0.119 0.565 0.148 Flatness 0.683 0.643 0.053 0.568 0.122 Isometric Property FIB-SEM Swin-T median Swin-T mean DINOv2 median median W1 ratio 0.477 0.461 0.021 0.436 0.053 Sphericity 0.220 0.210 0.026 0.208 0.009 Convexity 0.685 0.738 0.061 0.745 0.058 Maximum diameter 1.25 1.54 0.35 1.41 0.16 (µm)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    68.2,
+    529.3,
+    304.2
+   ],
+   "w": 1932,
+   "h": 984,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 32,
+   "file": "tab_3.png",
+   "caption": "Table 3. Porosity values (in fraction) of measured and simulated electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    254.1,
+    529.3,
+    391.5
+   ],
+   "w": 1932,
+   "h": 574,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 8,
+   "file": "eq_01_porosity_from_mass_volume.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    585,
+    527,
+    632
+   ],
+   "w": 1901,
+   "h": 197,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (1) — electrode porosity from punched mass, thickness and component densities"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 13,
+   "file": "eq_02_cross_model_binder_viscosity.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    612,
+    527,
+    652
+   ],
+   "w": 1901,
+   "h": 167,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (2) — Cross model for binder-solution viscosity"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 14,
+   "file": "eq_03_tcs_eta0_lambda_concentration.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    133,
+    527,
+    160
+   ],
+   "w": 1901,
+   "h": 113,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (3) — eta0 and lambda as functions of binder concentration"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 14,
+   "file": "eq_04_lubrication_force_squeeze_shear_pump.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    718,
+    527,
+    772
+   ],
+   "w": 1901,
+   "h": 226,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (4) — pairwise lubrication force (squeeze, shear, pump)"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 15,
+   "file": "eq_05_omega_n.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    72,
+    527,
+    103
+   ],
+   "w": 1901,
+   "h": 130,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (5) — omega_n definition used in Eq. (4)"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 15,
+   "file": "eq_06_hamaker_surface_energy.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    432,
+    527,
+    472
+   ],
+   "w": 1901,
+   "h": 167,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (6) — surface energy from Hamaker constant (A, D0)"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq7",
+   "page": 15,
+   "file": "eq_07_virial_viscosity.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    690,
+    527,
+    730
+   ],
+   "w": 1901,
+   "h": 167,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (7) — virial (contact) viscosity from stress"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq8",
+   "page": 16,
+   "file": "eq_08_einstein_hydro_viscosity.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    188,
+    527,
+    222
+   ],
+   "w": 1901,
+   "h": 142,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (8) — Einstein hydrodynamic viscosity 2.5 phi eta_bg"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq9",
+   "page": 16,
+   "file": "eq_09_total_sim_viscosity.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    314,
+    527,
+    348
+   ],
+   "w": 1901,
+   "h": 142,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (9) — simulated viscosity = virial + hydro + background"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq10",
+   "page": 16,
+   "file": "eq_10_viscous_scale_alpha.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    576,
+    527,
+    618
+   ],
+   "w": 1901,
+   "h": 175,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (10) — viscous scale alpha (dynamic similarity)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq11",
+   "page": 17,
+   "file": "eq_11_12_real_shear_rate_viscosity_map.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    66,
+    527,
+    132
+   ],
+   "w": 1901,
+   "h": 275,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (11)–(12) — map simulated shear rate/viscosity to real values"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq13",
+   "page": 19,
+   "file": "eq_13_pressure_servo_strain_step.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    692,
+    527,
+    742
+   ],
+   "w": 1901,
+   "h": 209,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (13) — pressure servo strain step for drying/calendering wall"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq14",
+   "page": 22,
+   "file": "eq_14_saupe_nematic_tensor.png",
+   "rotated_deg": 0,
+   "bbox": [
+    71,
+    402,
+    527,
+    462
+   ],
+   "w": 1901,
+   "h": 250,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (14) — Saupe nematic order tensor Q"
+  },
+  {
+   "key": "t5_sd",
+   "kind": "text",
+   "label": "txt p5",
+   "page": 5,
+   "file": "txt_p5_sd_ld_spherical_only.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    415.2,
+    532,
+    601.8
+   ],
+   "w": 1942,
+   "h": 778,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "SD/LD analysis valid only for spherical particles (motivation for real shapes)"
+  },
+  {
+   "key": "t13_multisphere",
+   "kind": "text",
+   "label": "txt p13",
+   "page": 13,
+   "file": "txt_p13_multisphere_025um_density.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    198.7,
+    532,
+    368.3
+   ],
+   "w": 1942,
+   "h": 707,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "HC particles = rigid clumps of 0.25 um spheres on 0.5 um grid; HC density 1.68 g/cm3"
+  },
+  {
+   "key": "t13_cbd",
+   "kind": "text",
+   "label": "txt p13",
+   "page": 13,
+   "file": "txt_p13_cbd_sphere_implicit_binder.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    384.0,
+    532,
+    553.8
+   ],
+   "w": 1942,
+   "h": 708,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "CBD = single sphere r 0.25 um; binder/solvent implicit"
+  },
+  {
+   "key": "t16_dynamic",
+   "kind": "text",
+   "label": "txt p16",
+   "page": 16,
+   "file": "txt_p16_dynamic_similarity_timestep.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    431.3,
+    532,
+    550.4
+   ],
+   "w": 1942,
+   "h": 497,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "simulated shear rate 0.5 /us mapped by dynamic similarity; timestep"
+  },
+  {
+   "key": "t19_drying",
+   "kind": "text",
+   "label": "txt p19",
+   "page": 19,
+   "file": "txt_p19_drying_force_scaling_k.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    314.1,
+    532,
+    419.9
+   ],
+   "w": 1942,
+   "h": 442,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "drying: force scaling k = 94.75 (E, surface energy, pressure divided by k)"
+  },
+  {
+   "key": "t20_calendering",
+   "kind": "text",
+   "label": "txt p20",
+   "page": 20,
+   "file": "txt_p20_calendering_250mpa_calibration.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    491.9,
+    532,
+    737.6
+   ],
+   "w": 1942,
+   "h": 1025,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "calendering to 250 MPa; dry calibration vs porosity (150 & 250 MPa)"
+  },
+  {
+   "key": "t26_fibsem",
+   "kind": "text",
+   "label": "txt p26",
+   "page": 26,
+   "file": "txt_p26_fibsem_resolution_convexity.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    374.3,
+    532,
+    661.9
+   ],
+   "w": 1942,
+   "h": 1199,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "FIB-SEM resolution (~10 nm x,y; 100 nm milling) and convexity bias"
+  },
+  {
+   "key": "t28_low",
+   "kind": "text",
+   "label": "txt p28",
+   "page": 28,
+   "file": "txt_p28_low_shear_brownian_dlvo_missing.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    332.4,
+    532,
+    451.6
+   ],
+   "w": 1942,
+   "h": 497,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "40% SC low-shear mismatch: Brownian/DLVO forces missing"
+  },
+  {
+   "key": "t32_error",
+   "kind": "text",
+   "label": "txt p32",
+   "page": 32,
+   "file": "txt_p32_error_ref_45pct_validation.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    113.4,
+    532,
+    249.3
+   ],
+   "w": 1942,
+   "h": 567,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "original text: \"Error! Reference source not found.\" and 45% SC named as calendering validation (Table 3 has 40% SC)"
+  },
+  {
+   "key": "t36_32pct",
+   "kind": "text",
+   "label": "txt p36",
+   "page": 36,
+   "file": "txt_p36_32pct_porosity_spheres_low_friction.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    213.0,
+    532,
+    281.5
+   ],
+   "w": 1942,
+   "h": 287,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "spheres + low friction reach ~32% porosity"
+  },
+  {
+   "key": "t38_supplementar",
+   "kind": "text",
+   "label": "txt p38",
+   "page": 38,
+   "file": "txt_p38_supplementary_doi_placeholder.png",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    117.6,
+    532,
+    227.5
+   ],
+   "w": 1942,
+   "h": 459,
+   "dpi": 300,
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "supplementary material given as \"doi:XYZ\" placeholder"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p24 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p9",
+    "p10",
+    "p24"
+   ]
+  },
+  {
+   "key": "fS2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p17"
+   ]
+  },
+  {
+   "key": "fS3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p23",
+    "p24"
+   ]
+  },
+  {
+   "key": "fS4",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p23"
+   ]
+  },
+  {
+   "key": "fS5",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p23"
+   ]
+  },
+  {
+   "key": "fS6",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p24"
+   ]
+  },
+  {
+   "key": "fS7",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p11",
+    "p25",
+    "p26"
+   ]
+  },
+  {
+   "key": "fS8",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p25"
+   ]
+  },
+  {
+   "key": "fS9",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p27"
+   ]
+  },
+  {
+   "key": "fS10",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p29"
+   ]
+  },
+  {
+   "key": "fS11",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p29"
+   ]
+  },
+  {
+   "key": "fS12",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p29"
+   ]
+  },
+  {
+   "key": "fS13",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p32"
+   ]
+  },
+  {
+   "key": "fS14",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S14 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p33"
+   ]
+  },
+  {
+   "key": "tS1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  },
+  {
+   "key": "tS2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p18",
+    "p29",
+    "p32"
+   ]
+  },
+  {
+   "key": "tS4",
+   "why": "끝 번호 — 본문이 Table S4 까지 가리키는데 추출 최대는 3 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p32"
+   ]
+  },
+  {
+   "key": "tS3",
+   "why": "supplementary only — the tool cropped body text that begins \"Table S3. To understand ...\" (p29) as a table; removed. SI given as \"doi:XYZ\" placeholder in the preprint (not available)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p29"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "12. From 2D SEM to Electrode Manufacturing ViT hard carbon Na anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ],
+ "manual_note": "f7, f11 stitched by hand (image and caption on different pages); tS3 false positive removed; eq_* and txt_* cropped by hand. All Fig. S / Table S / Video S are supplementary and not available (preprint gives \"doi:XYZ\"). 2026-12-18 litdb-curator"
+}

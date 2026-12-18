@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 447편 · 생성 2026-12-18
+> digest 450편 · 생성 2026-12-18
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -184,7 +184,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (69편)
+## 복합양극 미세구조 · percolation (70편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -255,10 +255,11 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `vijay2025_hybrid_cgmd_dl_slurry_microstructure` | CGMD 슬러리 궤적의 앞 절반을 보고 평형 미세구조를 예측하는 딥러닝 surrogate(Slurry-NN)를 ARTISTIC CGMD/DEM 제조 사슬에 끼워 넣다 — NMC-111 / LFP / ASSB(NMC-622+argyrodite) 3계 — Vijay / Galvez-Aranda / Zanotto / Le-Di | CGMD(LAMMPS, LJ + granular-Hertz) + DEM 압연 + 지도학습 DL 시간-surr | 2026-09-11 | 🖼 12 |
 | `wang2027_ncm811_effective_bulk_modulus_mapper_dfs_gnn` | NCM811 양극 유효 체적탄성률 K — BIB-SEM 재구성 · 복셀 FE 라벨 1000 개 + Mapper-DFS 그래프 GIN 대리모델: 3D CNN 대비 시간 −81.92 % · 그러나 CBD-기공 분율 φ 이차식 (R² 0.905) 이 GNN (0.880) 보다 낫다 · 입자 E 140 GPa = de Vasco | FEM + ML surrogate (Abaqus voxel FE homogenization C3D8R 80³ | 2026-10-27 | 🖼 31 |
 | `yoo2026_porosity_gradient_dry_electrode` | Yoo 2026 (Energy Storage Materials 90, 105331) — Porosity-구배 건식 흑연 전극 + 변형성 Primer Layer | MPM | 2026-07-28 | 🖼 7 |
+| `yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16` | 우리-랩 — Deciphering and Mitigating Kinetic Bottlenecks in Thick Cathodes for All‐Solid‐State Batteries Via Hybrid Catholyte Design — Yun, Kang, Yoon, Lee, Yang, Lee (EcoEnergy 2026, | exp + 3D particle-resolved continuum electrochemical model + | 2026-12-18 | 🖼 57 |
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (96편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (98편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -267,6 +268,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `benhadjali2025_cgmd_calendering_to_3d_electrochemistry_assb_cathode` | 습식 제조 모의 (CGMD · 슬러리 → 건조 → 판 하강 캘린더링 0 · 20 · 35 %) 로 만든 NMC622 / Li₆PS₅Cl / 탄소-바인더 양극을 겹침 우선순위 (AM → SE → CBD) + 복셀 다상 메싱 (INNOV) 으로 COMSOL 3D 전기화학 (AM 안 Fick · 옴 · Butler–Volmer | CGMD wet-manufacturing microstructures (LAMMPS · Lennard-Jon | 2026-11-12 | 🖼 51 |
 | `benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem` | 온간 등방 가압 (WIP · 400 MPa · 80 °C · 5 min) vs 냉간 단축 가압 (CUP · ≈116 MPa · 상온 · 30 s) 한 습식 NMC622 : LPSCl : 탄소-바인더 69 : 27.6 : 3.4 양극 — 실험 (게이지 두께 −26 vs −12 % · 보고 기공률 10.9 vs 25.1 %  | exp (WIP vs CUP · thickness gauge · geometric porosity · SEM | 2026-11-06 | 🖼 11 |
 | `bzox_dry_zro2x_nmc_shell_coating_sulfide_assb` | → superseded by `choi2026_bzox_dry_zro2x_nmc_shell_coating.md` |  | — | — |
+| `cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport` | 리튬이온 슬러리용 액–고 고전단 분산기 (wet slurry mixer · 프리믹싱 챔버만) 를 2 방향 CFD-DEM (Fluent k-ε + EDEM 구 입자 · 항력만) 으로 — 회전수 1000 → 4000 r/min 에서 흡입 압력 부족 −1.83 → −23.94 % · 0.5 s 뒤 남은 입자 227 → 538  | DEM (CFD-DEM two-way · Fluent + EDEM · Hertz-Mindlin no-slip | 2026-12-18 | 🖼 39 |
 | `chandratilleke2010_blade_speed_flow_mixing_cylindrical_mixer` | 날개 속도 2–100 rpm 수직 원통 2 날개 믹서 DEM — 단분산 5 mm 유리 유사 구 16,000 개 · 수평 · 원통 단면 속도장 · 배위수 · Lacey 지수 · 힘 망 · 날개 토크 · Table 1 = Yu 그룹 DEM 의 힘 · 토크 식 한 벌 (법선 δ_n^{3/2} 탄성 · μ_s 한도 3/2 승 접 | DEM (vertical bladed mixer · in-house soft-sphere DEM: Hertz | 2026-11-12 | 🖼 45 |
 | `chen2004_mechanofusion_dry_coating_dem_2d_host_scraper_inner_piece_collision_frequency` | 메카노퓨전 (회전 챔버 + 고정 안쪽 조각 + 고정 긁개) 장치의 2D DEM — Walton–Braun 부분 걸쇠 스프링 (K1 20,000 N/m · e 0.85 · 점착 없음) · host 1500 개 (반지름 0.2 mm · 1.20 g/cm³) · 챔버 25 mm · 안쪽 원통 10 mm · 틈 1.6 mm ·  | DEM (2-D soft-sphere · Walton–Braun partially latching sprin | 2026-11-24 | 🖼 55 |
 | `cho2024_conflicting_roles_conductive_additive` | 필독 / 우리-랩 — Conflicting roles of conductive additives in controlling cathode performance in ASSBs — Cho, Yun, Kang, Kim, Lee (Electrochimica Acta 2024) | exp + AC-impedance decoupling (modified TLM) + DC-polarizati | 2026-06-26 | 🖼 6 |
@@ -338,6 +340,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sangros2019_dem_calendering_lib_electrode` | LIB 전극 calendering(압연)을 DEM으로 — 단일 NMC 입자 탄소성 접촉모델(나노압입 보정) + 바인더 bond 모델 + ~17% 점탄성 회복 — Sangrós Giménez (Powder Technology 2019) | DEM (in-house, 나노압입 실험 보정 + calendering 실측 검증) | 2026-06-26 | 🖼 14 |
 | `sangros2020_lib_electrode_dem_mech_elec_ionic` | LIB 전극의 역학·전기·이온 거동을 DEM으로 — calendering + 바인더 bond 모델 + 삼중 전달 — Sangrós Giménez (Energy Technology 2020) | DEM (+ analytic homogenization, exp 검증) | 2026-06-26 | 🖼 12 |
 | `sankar2026_fiber_scale_dem_carbon_felt_manufacturing` | 섬유를 한 가닥씩 DEM 으로 — 산화 PAN 탄소펠트 전구체의 웹 형성 → 웹 적층 → 니들펀칭 → 캘린더링 을 결합구 사슬(LAMMPS bpm/rotational)로 잇고 기공목 분포 · 배향텐서 A_zz · 투과 경로 · 유효확산을 잰다 — Franco 그룹의 첫 섬유-해상 제조 DEM — Sankar · Valis | DEM (LAMMPS: bpm/rotational 결합구 사슬 섬유 + granular Hertz 법선 ·  | 2026-09-27 | 🖼 18 |
+| `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | 2D SEM 한 장 → ViT 로 3D 입자 형상 분포 → 대표 입자 고르기 → LAMMPS 강체 다구 (multisphere) DEM 으로 슬러리 (유체역학 RPY · 윤활) → 건조 → 압연 — 하드카본 Na 이온 음극 · 점도 · 기공으로 보정 · 프리프린트 — Saravanan / Franco (ChemRxiv 2 | mixed (ML: Swin-T · DINOv2 ViT 가 SEM 높이맵에서 입자 형상 분포 예측 · DEM | 2026-12-18 | 🖼 38 |
 | `schmitt2026_chemomech_stability_dry_cathode_separator_sheets` | PTFE 건식 (dry-process) 양극 · 분리막 시트 vs 냉간압축 펠릿 — 시트 양극이 첫 방전 · CE · 율속에서 앞서고 계면 분해 (ToF-SIMS PO₃⁻ · SO₃⁻ · DEMS O₂) 는 더 크다 · 100 사이클 유지율은 여섯 시트 구성 중 셋만 펠릿보다 높다 (남은 용량은 다섯 [판독]) → 저자  | exp (PTFE 건식 시트 공정 · 분리막 binder 0–1 wt% EIS · 양극 DC 분극 σ_ion | 2026-11-06 | 🖼 9 |
 | `so2021_dem_mold_pressure_assb_coldpress` | 몰드압력이 ASSB 압밀·이온전도도에 미치는 영향 — 소성변형 포함 3D DEM cold-press 모델 — So (J. Power Sources 2021) | DEM | 2026-06-23 | 🖼 9 |
 | `song2025_insitu_ct_dem_cathode_calendering_nominal_stress_breakage` | 액체 LIB 양극 (NCM9055 + PVDF + 도전재 95 : 2.5 : 2.5 · SE 없음) 을 X 선 CT 안에서 지름 200 µm 평두 압자로 누른 채 (in situ · 다섯 단계 · 두께 87.5 → 44 µm) 찍고, 그 CT 입자를 등가 구 942 개로 옮긴 DEM (탄성 구 + 평행 결합 · E 47  | experiment + DEM (in situ X-ray CT 압축 스테이지 · CT 기반 등가 구 DEM  | 2026-11-12 | 🖼 93 |
