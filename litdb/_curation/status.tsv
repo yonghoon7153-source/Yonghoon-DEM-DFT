@@ -165,7 +165,7 @@ N-162	대피	끝	ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistanc
 N-163	대피	끝	koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate · b53335485	정독 202 · OpenAI API (gpt-6.2-astra · xhigh · 입력 103,614 · 출력 23,639 · 약 $1.77) · 독립 원문 대조 반영 (약 210 값 (본문 + SI) · 고친 것 2 (인용 낱말 · SI Fig. S5a 판독) · [미확인] 1) · 1저자 11-30 업로드 (추가 필요 목록)
 N-164	대피	끝	capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders · 20bd00bda	정독 203 · OpenAI API (gpt-6.2-astra · xhigh · 입력 73,295 · 출력 24,094 · 약 $1.55) · 독립 원문 대조 반영 (약 390 값 · 고친 것 13 (참고문헌 [29] 쪽 · Fig. 5 · 7 · 9 판독) · 원문 내부 불일치 1 추가 (메인 세션)) · 1저자 11-30 업로드 (추가 필요 목록)
 N-165	듀엣	도는 중		PDF 받음 · Gao 2027 J. Energy Storage 187 125563 (본문 + SI) · 1저자 12-18 업로드 (듀엣 첫 편 · DFT / DEM 나눠 쓰기 요청) · 시작 12-18 15:15 KST
-N-167	듀엣	도는 중		PDF 받음 · Pang 2026 Small e76829 (본문 + SI) · 1저자 12-18 업로드 (논문 3 · DFT / DEM 나눠 쓰기 요청) · 시작 12-18 15:19 KST
+N-167	듀엣	끝	pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode · 427420fb	PDF 받음 · Pang 2026 Small e76829 (본문 + SI) · 1저자 12-18 업로드 (논문 3 · DFT / DEM 나눠 쓰기 요청) · 시작 12-18 15:19 KST · 끝 12-18 · 정독 206 · 의도 (DFT / DEM 나눠 쓰기) DFT 채움 · DEM 일부 (DEM 계산 없음 · 닿는 조건 셋은 입력 아님으로 §I-40) · 크롭 25
 N-166	듀엣	도는 중		PDF 받음 · Ko 2025 J. Alloys Compd. 1027 180614 (저자 원고 본문 + SI) · 1저자 12-18 업로드 (듀엣 둘째 편 · DFT / DEM 나눠 쓰기 요청) · 시작 12-18 15:20 KST
 N-169	듀엣	도는 중		PDF 받음 · Li 2026 Mater. Chem. Front. (리뷰 · 본문만 · SI 없음 · DOI 10.1039/d6qm00813e) · 1저자 12-18 업로드 (듀엣 다섯째 편 · DFT / DEM 나눠 쓰기 요청) · 정독 208 · 시작 12-18 15:25 KST
 N-168	듀엣	도는 중		PDF 받음 · Kim 2026 Adv. Funct. Mater. e80123 (본문 + SI · DOI 10.1002/adfm.80123) · 1저자 12-18 업로드 (듀엣 넷째 편 · 업로드 파일 이름은 다른 논문 (Li-Ga/LiI) 이름이었고 내용은 리간드 개질 ZIF Li–S) · DFT / DEM 나눠 쓰기 요청 · 정독 207 · 시작 12-18 15:30 KST
