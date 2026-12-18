@@ -213,3 +213,12 @@ evidenceScope: single-source
     kgy 순서 S0-4 지금 → S0-5 (θ V1 은 GO 뒤 잠깐 멈춤으로) · 어림 (실측 아님): S0-4 보통 ≈ 9 GPU-h · S0-5 보통 ≈ 87 GPU-h (kgy ≈ 3.6 일) · 블록 지문 S0-4 `b539fefe93585062` · S0-5 `f70078e5d6c0692f`.
   · ▶ **12-17 S0-4 시작** (사용자 · kgy · 블록 `b539fefe93585062` · evac `f65931c61`): CHECK 통과 → J 23:11:16 (KST) · 첫 잡 E4_Se (relax · fresh · k 4 · RAM 어림 10.65 GB) ·
     GPU 문 = 막힘 갈래 (GN 조임 판) 표본 셋 3,761 MiB / 12 % (세 번 같음) · 카드 합계 15,888 MiB (바탕 ≈ 3.7 GB + pw.x) · ⏭ END · 멈춤 뒤 회수 블록 (S0-4 · 지문 `df4e02ac6f70977a`) → S0-5.
+  · ⏩ **12-18 S0-4 끝 · 회수 · 판독** — kgy END 12-18 01:12:41 (KST · 사용자 watch) · 회수 블록 (지문 `df4e02ac6f70977a`) → 원자료 커밋 `6654402f1`
+    (`db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04` · 28 파일 · `SHA256SUMS` 27 ✓ · 400 K · 누출 0 — 여기서 gz 를 풀어 다시 봄 · 걸린 것은 저장소 경로 `kgy_s0` 와 궤도 이름 `V00.01.31.37` 꼴뿐 · S0-3 과 같음).
+    판정 줄 (구동기 글 그대로): **S0-4 기준 채움** (이온 이완 4/4 ok · 실패 0 · 표지 0) — G0 숫자 판정은 S0-5 · S0-6 · S0-7 뒤 · E4 nscf 는 G0 판정 뒤.
+    기준을 여기서 다시 봄 (원자료 · 값은 안 옮김): 계획 해시 = 블록 (`d8b3e234…`) · 봉인 = 블록 · relax.in 넷 sha256 = 계획 · 잡마다 조각 하나 · 판 v.7.4.1 · `GPU acceleration is ACTIVE` ·
+    `bfgs converged` + final coordinates + `JOB DONE` · BFGS 걸음 ≤ 50 · 마지막 `!` = `Final energy` (1e-6 Ry) · 마지막 힘 nat 줄 · 응력 줄 · 첫 `!` − S0-2 단일점 ≤ 0.01 eV (넷 다 · 구동기 `sp_check` 와 같음) · 자리 재구성 0 (넷 다).
+    여기서 따로 안 본 것: 머리 `nstep = 50` · pw.x 가 읽은 셀 · 시작 좌표 1e-4 Å (러너 검사 · relax.in = 계획 해시로만 이어 봄).
+    판 (software.json): QE 7.4.1 · fairchem 2.21.0 · ase 3.29.0 · 도구 `ba7c2888509ba01f` · GPU 문 = 막힘 갈래 다섯 번 (CHECK · J 넷 — 사용률 11–26 % · 합계 3,729–3,761 MiB · 30 % 문턱 아래).
+    실측 (값 아님 · 비용만): 잡 벽시계 829–3,426 s (k 4–14 · RAM 어림 10.65–12.61 GB) · 쓴 GPU 2.013 h (상한 40) · GPU 최대 18,008 MiB · 값은 `dft_collect/e4.json` 에만.
+    ⏭ (사용자 12-18) θ V1 (DEM 03 · 새 §2 · ≈ 6 분) → S0-5 블록 (지문 `f70078e5d6c0692f` · 시작 끝점 = 이 S0-4 E4 공유).
