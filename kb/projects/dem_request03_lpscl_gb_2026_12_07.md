@@ -803,6 +803,12 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - **GR-A (GQ 2 단계 쪽 고침) 합침 `5c85445af`** (`8c149706a`) — 회수 v2: 강조를 갈래마다 (`*` · `_` · `~` · `` ` ``) 그대로 · 다 지움 · 낱말 밖만 지움 (일곱 꼴 · 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 주석) · 안 보이는 글자 (Default_Ignorable 전부 · 못 푼 바이트) 벗긴 사본 ·
   `ls-remote` 는 git 종료 0 + `<SHA><탭>refs/heads/<가지>` 줄 하나일 때만 · 회수 v2 지문 **`a93de97bf362ce7f`** (전 `8bc2dbb6ca3879dc`) · 합친 판 시험: 회수 v2 251/251 (3.11 · 3.12) · 보존 16 · 끝-끝 79/79 · 변이 225/225 빨강 ·
   에이전트: 옛 판에 새 시험 36 중 32 빨강 · 저장소 실물 7,643 파일 새 오탐 0 · 402147 실물 누출 검사 0 (5.5 → 11.9 s) · Codex `A/gq_focus.py` 새던 12 꼴 다 멈춤 · gq_collection 61 · gq_concurrency 9 = GQ 결과 그대로.
+- **GR-B (GQ θ 쪽 고침 + 무효 런) 합침 `7aa627448`** (`5928ecebf`) — 실행기: nvidia-smi 출력마다 판독기 하나 (`smi_read` — `od` 로 한 번 읽어 바이트 검사 · 성공해야만 내용 · 빈 표는 통과 · 실패 = 세 문턱 멈춤 · 드라이버 0 회 · 실행 중 표본은 `chain.log` 실패 줄만) ·
+  §4: 단일 밑줄 푼 사본 (`us1`) · `_` 를 경계로 남기는 사본 (`MDK`) · CSI · OSC · DCS 도입부를 일반 갈래에서 뺌 (안 닫힌 것 = 멈춤) · done.txt 시각 = 실행기 꼴 /
+  무효 런 `gbthv1_20261218_091154` — 핀 생성기가 카드 개정 5 · 결정 active · statement 를 맞대 세 블록 `VOID` · 실행기 `VOID_RUNS` 로 · §2 ① · 실행기는 이름이 꼭 한 줄 + 봉인이 일반 파일 + sha256 = 기록값일 때만 뺌 · §4 · §5 는 그 ID · 봉인을 거부 /
+  핀 그대로 신선 · V1 지문 §2 **`13f7a135d831f350`** · §4 **`4f98bba2429ac494`** · §5 **`2fa049b190c25325`** · CODE_SHA `1e0b6068…` · RUN_SHA `8790600f…` · 에이전트: 블록 331 · 실행기 194 · 생성기 47 · 변이 287 · 141 · 32 다 빨강 ·
+  옛 판에 새 시험: 블록 31 · 실행기 29 빨강 · Codex 스크립트 — `drop_a` · `read_error` · `tr_error` 가 '드라이버 1 번' → '0 번' · `md_single` · `md6` · `open_csi` · `open_osc` · `bad_time` 멈춤 · 누출 검사 2.8 배 느림 (꾸민 2.95 MB 15 → 43 s).
+  **GR 요청서** `kb/reviews/codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` (Codex 한 곳 · 코드 `7aa627448`) — 합친 판 θ 시험 · 변이 도는 중 (끝나면 결과 칸 채움).
 - **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
   P1 둘 = 자동 전송 두 곳 (2 단계 주석 안 서식 · QE 판 예외 / θ 꺾쇠 + 서식 자기 주소 · JSON 이스케이프) · P2 넷 · P3 하나 · Codex '계산을 더 미룰 이유 없음' · ⏭ GQ 고친 묶음 (사용자).
