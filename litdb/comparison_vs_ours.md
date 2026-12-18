@@ -1606,6 +1606,7 @@
 | **[Fitz21]** 🔧 | `fitzhugh2021_sei_design_constrained_ensemble` — **구속 앙상블의 계면판: K_crit 정의 + 코팅 조성 HT 스크린 (유사상 > 80,000 · 4 V) + 결정트리 · SHAP 조성 설계** (*Energy Environ. Sci.* 14, 4574 (2021), DOI 10.1039/D1EE00754H). ⚠ 계 = 유리 코팅 / LGPS · LSPS · Li₇P₃S₁₁ · Na₇P₃S₁₁ · **argyrodite · 도펀트 계열 · 산물 물성 · ε_RXN 수치 0 · 양극 전압만** → 아래 **J-71** 에만 등장, A–D 축 금지. 같은 틀의 Cl 계열판은 [GG] |
 | **[Fitz19HT]** 🔧 | `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` — **LSPS × MP 67,062 물질의 코팅 HT 탐색: '기능적 안정' = 코팅 자신의 분해 + 계면이 더한 몫 ΔG′ 가 각각 50 meV/atom 미만 (SE 고유 분해는 판정 밖)** (*Adv. Energy Mater.* 9, 1900807 (2019), DOI 10.1002/aenm.201900807). ⚠ 계 = Li₁₀SiP₂S₁₂ 한 조성 · **argyrodite · 도핑 조성 · 부피/구속 축 · 산물 물성 · 새 DFT 0** → 아래 **J-72** 에만 등장, A–D 축 금지. MLIP 편은 아니고 cascade 트랙의 '계면 몫 / 고유 몫 분리' 정의 원전이자 갭 판정 대상이다. 2 년 뒤 구속을 넣은 판이 [Fitz21] |
 | **[Tian20]** 🔧 | `tian2020_electrochemo_mechanical_stress_assb` — **SE 분해 부피 → 응력의 연속체 환산 (DFT 자료 → FEM)** (*J. Electrochem. Soc.* 167, 090541 (2020), DOI 10.1149/1945-7111/ab8f5b). ⚠ 계 = Si / LiPON (Li₂PO₂N) / LiCoO₂ 박막 셀 · **황화물 0 · 도펀트 0 · 자체 DFT 0** · 물성값 0 (우리 계) → 아래 **J-73** 에만 등장, A–D 축 금지. MLIP 편은 아니고 cascade 트랙의 '분해 부피 회계 · 응력 환산' 방법 원전이다 |
+| **[Yoo26JET]** 🔧 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` — **등변 MLIP GPU 추론 백엔드 JET-MLIPs (반경 MLP → 3차 Hermite 표 + 합성곱 커널 융합 · LAMMPS)** (Jaekyun Yoo/Suyeon Ju · 독립 연구자, **arXiv:2611.31865v1**, 2026-11-24, **동료심사 전** · 85 pp · SI 포함). 공개 체크포인트 15 개 (SevenNet · MACE · NequIP-OAM · Nequix · EquFlash) 를 재학습 없이 5632 원자 전해질에서 기존 TP 가속 백엔드 대비 1.5–5.9× · 최대 메모리 2.4–24× (H200 · `Table 2`) · '정밀도 예산' 판정 틀 (§2.4) · Li₆PS₅Cl 확산 응용 (7net-nano-6.0 + D3 · σ_NE 6.95 > 측정 2–5 mS/cm). ⚠ **물성값은 응용 시연 · DFT 정확도 시험 아님 · 우리 UMA 는 지원 목록 밖** → 아래 **J-118** 에만 등장, A–D 축 금지 · ⛔ NE 값으로 우리 결과 검증 금지 · DEM 행 없음 |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8269,6 +8270,24 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 장벽 라벨 (Cl 0.51 등) 을 Ea (eV) 로 · LiX 순서 "F < Cl < Br < I" · D · σ 절대값 · Cl 변환 비율 36.79 % (그림은 36.39).
 
 ✅ 가져올 것 — 도핑 셀의 동반 결함을 조성에서 밝히는 꼴 · 다면체 변환 비율 후처리 · 아레니우스 라벨 단위 · 기울기 검산 · Haven 정의 방향 명시. 같은 그룹 방법 틀은 [Ko25LGPS] (§J 없음 · 축 A 행) 와 같다.
+
+---
+
+### J-118. 🔧 **방법 원전 — [Yoo26JET] 등변 MLIP 추론 가속 (arXiv:2611.31865v1 (2026) · 프리프린트): 반경 MLP 가 TP 보다 큰 병목임을 셈으로 보이고 (7net-0 66,048 대 6848 FMA/간선) 표 + 커널 융합으로 1.5–5.9× · 메모리 2.4–24× · 가속판을 '기존 fp32 자신의 흔들림' 에 견주는 정밀도 예산 · Li₆PS₅Cl 확산은 백엔드 일치의 증거이지 물성 검증이 아님 · 우리 UMA 는 지원 밖** (2026-12-18 신설)
+
+> 📎 출처: `papers/yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md.md` (본문 Fig. 1–6 · Table 1–4 · SI Fig. S1–S9 · Table S1–S7 · 식 · 알고리즘 · 근거 문단 17 장 원해상도로 봄). ⛔ 점도 · Li₆PS₅Cl D · Ea · σ_NE 는 소환값 — 우리 argyrodite 전도도 (§A) 와 같은 줄에 놓지 않고 검증값으로 쓰지 않는다 (1저자 읽기 노트 2026-12-15 와 같은 판정) · DEM 쪽 행 없음.
+
+| 항목 | [Yoo26JET] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 지원 모델 (p.15 · p.35 · SI S6) | NequIP 계열 15 체크포인트 · 표 조건 = 반경 가중치가 거리 · 원소쌍만의 함수 | 우리 계산기 UMA (§J-0b) · 대조군 SevenNet ([Park24] · §J-7) | ⛔ UMA 는 지원 밖 · 조건 충족 여부 [미확인] · SevenNet 대조 MD 에는 후보 도구 (코드 CC BY-NC-SA) |
+| 병목 (`Fig. 2` · p.10–11) | 7net-0 반경 MLP 66,048 FMA ↔ TP 6848 · W(r) 3765 MiB (5632 원자) | 큰 셀 MLIP MD 의 GPU 메모리 한계 (§J-2 '스케일만') | ✅ 메모리 막힘의 원인 진단 근거 (위치만) |
+| 속도 · 메모리 (`Table 2` · `Fig. 4` · `Fig. 6`) | 1.5–5.9× · 2.4–24× · 단일 호출 7net-nano 2.88 M 원자 · 10 ns × 3 = 3.9 일 (JET) ↔ 129 일 (e3nn) | — | 위치만 — 숫자는 H200 · 5632 원자 전해질 · D3 없음 조건 (원문: 보편 속도비 없음 · p.36) |
+| 정확도 판정 (§2.4 · `Table 1` · p.19–22) | rms 힘 오차 비 0.54–1.02 · 표 오차 < fp32 반올림 9–188 배 · NVE 표류 < 3 × 10⁻⁵ meV/atom/ps · RMSD e 배 ≈ 110 fs (같은 백엔드끼리도) | 백엔드 · 정밀도 · GPU 바꿀 때의 점검 규약 (없음) | ✅ 규약을 빌려 옴 — fp64 기준 · 반복 호출 산포 · NVE · 관측량 반복 산포 |
+| Li₆PS₅Cl (`Table 4` · p.33–34) | D(400 K) 9.17 · 7.54 · 7.09 × 10⁻⁷ cm²/s (x 0.25 · 0.50 · 0.615) · Ea 0.24–0.29 eV · σ_NE(300 K) 6.95 mS/cm > 측정 2–5 · Haven 1 · FlashTP 교차 0.2 % | §A argyrodite 전도도 (값은 여기 안 싣음) | ⛔ 검증 근거 아님 — 같은 모델 다른 백엔드 일치 · 7net-nano-6.0 + D3 의 DFT 정확도는 시험 안 함 |
+
+⛔ 인용 금지 — 'MLIP MD 로 Li₆PS₅Cl σ 6.95 mS/cm 가 재현됐다 [Yoo 2026]' · 'JET 가 5.9× 빠르다' (조건 · 모델 없이) · '표 방식이 UMA 에도 된다' · 점도 3.17 ↔ 측정 3.2 를 일치 증거로 (조성 다름: 부피 36 wt % ↔ 질량 30 wt % EC).
+
+✅ 가져올 것 — 정밀도 예산 꼴의 백엔드 점검 규약 · 'MD 궤적 발산은 오류가 아니다 (e 배 ≈ 110 fs)' 근거 · NE 보고 꼴 (Haven 가정 · 맞춤 창 · log–log 기울기 · 측정보다 크면 적기) · 반경 MLP 가 메모리 병목이라는 진단.
 
 ---
 
