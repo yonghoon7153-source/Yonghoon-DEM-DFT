@@ -51,7 +51,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-ebc0326bf2fa98550d64ad210a3e00d9d4fc16937848a1b3fb3fd48004d572a5  scripts/coating_mpm_stage3b0_r3.py
+44e3e524c203cf32c2df911b8d2fcb4e48acb38c3f45a47e90d72ddac4ce8537  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -290,12 +290,13 @@ driver_check() {
     local chk_out chk_rc chk_ok
     chk_out="$("$PY" -I "$DRIVER" --check 2>&1)"
     chk_rc=$?
-    chk_ok="$("$PY" -I -c 'import json, sys; d=json.loads(sys.stdin.read()); g=d.get("geometry_s404") or {}; print("OK" if d.get("status")=="CHECK_R3_OK" and d.get("physics_result") is False and d.get("n_arms")==9 and g.get("pass") is True else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
+    # v2.4 (R3V23-Q701): a refused check names its status and the incomplete environment-key fields (one line)
+    chk_ok="$("$PY" -I -c 'import json, re, sys; d=json.loads(sys.stdin.read()); g=d.get("geometry_s404") or {}; ok=d.get("status")=="CHECK_R3_OK" and d.get("physics_result") is False and d.get("n_arms")==9 and g.get("pass") is True; k=[e for e in d.get("errors") or [] if str(e).startswith("ENV_KEY_INCOMPLETE:")]; print("OK" if ok else " ".join(re.sub(r"[^A-Za-z0-9_:,.-]", "", str(t))[:120] for t in ["BAD", d.get("status"), *k[:1]]))' <<< "$chk_out" 2>/dev/null || echo "BAD")"
     if [ "$chk_rc" -eq 0 ] && [ "$chk_ok" = "OK" ]; then
         echo "  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)"
         return 0
     fi
-    echo "  FAIL driver --check (rc=${chk_rc})"
+    echo "  FAIL driver --check (rc=${chk_rc} ${chk_ok})"
     return 1
 }
 

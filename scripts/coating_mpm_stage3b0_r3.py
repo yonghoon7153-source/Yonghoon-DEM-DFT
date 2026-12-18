@@ -471,9 +471,47 @@ def env_key_wellformed(k: Any) -> bool:
     return isinstance(k, dict) and set(k) == set(ENV_KEY_FIELDS)
 
 
-def software_key(k: Any) -> tuple[Any, ...] | None:
-    """Software part of the environment key (Python · NumPy · BLAS name · version) - the environment-change axis."""
+def env_key_fields_wellformed(k: Any) -> bool:
+    """v2.4 (R3V23-P202): every recorded key field has its written form before it reaches a set or a dict - Python ·
+    NumPy · BLAS name · BLAS core · CPU model = a string or null, the BLAS version = a list of strings or null.  A key
+    that is not a table is not judged here (software_key() is None; the record-form rules decide)."""
     if not isinstance(k, dict):
+        return True
+    for f in ENV_KEY_FIELDS:
+        v = k.get(f)
+        if v is None:
+            continue
+        if f == "blas_version":
+            if not (isinstance(v, list) and all(isinstance(x, str) for x in v)):
+                return False
+        elif not isinstance(v, str):
+            return False
+    return True
+
+
+def env_key_problems(k: Any) -> list[str]:
+    """v2.4 (R3V23-Q701, ratified Q4): the six key fields (Python · NumPy · BLAS name · BLAS version · BLAS core · CPU
+    model) that are missing, empty, unrecorded ('미기록') or of another type, in ENV_KEY_FIELDS order - the pre-launch
+    stop line of --check (only a complete key lets a same-environment rerun, a replay check or a deterministic FAIL
+    stand on the six fields)."""
+    if not isinstance(k, dict):
+        return list(ENV_KEY_FIELDS)
+    bad: list[str] = []
+    for f in ENV_KEY_FIELDS:
+        v = k.get(f)
+        if f == "blas_version":
+            ok = isinstance(v, list) and bool(v) and all(isinstance(x, str) and x.strip() and "미기록" not in x for x in v)
+        else:
+            ok = isinstance(v, str) and bool(v.strip()) and "미기록" not in v
+        if not ok:
+            bad.append(f)
+    return bad
+
+
+def software_key(k: Any) -> tuple[Any, ...] | None:
+    """Software part of the environment key (Python · NumPy · BLAS name · version) - the environment-change axis.
+    v2.4 (R3V23-P202): None for a key whose fields are not of their form (never an unhashable tuple)."""
+    if not isinstance(k, dict) or not env_key_fields_wellformed(k):
         return None
     out = []
     for f in SOFTWARE_KEY_FIELDS:
@@ -3322,6 +3360,8 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
             else:
                 fin = resolve_arm(res)
         fin["tag"] = sp["tag"]
+        if any(not env_key_fields_wellformed(k) for a in atts for k in (_att_key(a), _att_rr(a).get("env_key"))):
+            fin = _as_tool(fin, "ENV_KEY_FIELD_FORM")   # v2.4 (R3V23-P202): a structured TECH, not a TypeError
         per_arm[aid] = fin
         if atts:
             by_att = {(_int(a.get("attempt"))): a for a in atts}
@@ -4055,17 +4095,66 @@ def make_summary(out_dir: Path, *, wall_s: float) -> dict[str, Any]:
 
 
 SUMMARY_RUN_FIELDS = ("wall_s", "env", "code_sha256")
+# v2.4 (R3V23-P201): the run fields a summary carries beyond the evaluation have make_summary's written form only
+ENV_RECORD_FIELDS = ("python_version", "python_implementation", "numpy_version", "machine", "system", "os_cpu_count",
+                     "thread_env", "blas_lapack", "blas_core", "blas_core_status", "cpu_model")
+
+
+def summary_run_field_problems(summary: dict[str, Any]) -> list[str]:
+    """v2.4 (R3V23-P201, reopened R3T-P110): wall_s = a non-negative int; env = env_record()'s fields with their
+    types (strings · an int CPU count or null · the thread variables as strings or null · the BLAS / LAPACK name and
+    version parts as strings or null); code_sha256 = {files: sha256 or null per runtime file, frozen_pins_ok: bool}.
+    Anything else under them (a gates table, another key, another type) is not the written form.  Absent = allowed."""
+    errs: list[str] = []
+    if "wall_s" in summary:
+        w = summary["wall_s"]
+        if not (type(w) is int and w >= 0):
+            errs.append("summary_run_field:wall_s")
+    if "env" in summary:
+        e = summary["env"]
+        if not (isinstance(e, dict) and set(e) == set(ENV_RECORD_FIELDS)):
+            errs.append("summary_run_field:env")
+        else:
+            for f in ("python_version", "python_implementation", "numpy_version", "machine", "system", "blas_core_status"):
+                if not isinstance(e[f], str):
+                    errs.append(f"summary_run_field:env.{f}")
+            for f in ("blas_core", "cpu_model"):
+                if not (e[f] is None or isinstance(e[f], str)):
+                    errs.append(f"summary_run_field:env.{f}")
+            n = e["os_cpu_count"]
+            if not (n is None or (type(n) is int and n >= 1)):
+                errs.append("summary_run_field:env.os_cpu_count")
+            te = e["thread_env"]
+            if not (isinstance(te, dict) and set(te) == set(cm.THREAD_ENV_KEYS)
+                    and all(v is None or isinstance(v, str) for v in te.values())):
+                errs.append("summary_run_field:env.thread_env")
+            bl = e["blas_lapack"]
+            if bl is not None and not (isinstance(bl, dict) and set(bl) <= {"blas", "lapack"} and all(
+                    isinstance(ent, dict) and set(ent) == {"name", "version_parts"} and isinstance(ent["name"], str)
+                    and isinstance(ent["version_parts"], list) and all(isinstance(x, str) for x in ent["version_parts"])
+                    for ent in bl.values())):
+                errs.append("summary_run_field:env.blas_lapack")
+    if "code_sha256" in summary:
+        c = summary["code_sha256"]
+        if not (isinstance(c, dict) and set(c) == {"files", "frozen_pins_ok"} and isinstance(c["files"], dict)
+                and set(c["files"]) == set(runtime_files())
+                and all(v is None or (isinstance(v, str) and _is_hex64(v)) for v in c["files"].values())
+                and isinstance(c["frozen_pins_ok"], bool)):
+            errs.append("summary_run_field:code_sha256")
+    return errs
 
 
 def verify_summary(summary: Any, arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
     """Stored summary == re-evaluation, field by field, and NO other field (R3T-P110: a TECH summary with gates,
-    details, a hypothetical table or comparison values added is not verified)."""
+    details, a hypothetical table or comparison values added is not verified).  v2.4 (R3V23-P201): the three run
+    fields keep make_summary's written form (nothing can hide under them)."""
     if not isinstance(summary, dict):
         return {"pass": False, "errors": ["summary_not_a_dict"]}
     ev = json.loads(json.dumps(evaluate_r3(arms_input, accounting=accounting), ensure_ascii=False, allow_nan=False))
     errs = [f"summary_field:{k}" for k, v in ev.items()
             if json.loads(json.dumps(s3b._sanitize_json(summary.get(k)), ensure_ascii=False, allow_nan=False)) != v]
     errs.extend(f"summary_extra_field:{k}" for k in sorted(set(summary) - set(ev) - set(SUMMARY_RUN_FIELDS)))
+    errs.extend(summary_run_field_problems(summary))
     return {"pass": not errs, "errors": errs}
 
 
@@ -4516,10 +4605,16 @@ def cmd_check() -> tuple[int, dict[str, Any]]:
     if set(LOCKED_CORE_FILES) != {rel for rel in c0d.FROZEN_PINS if rel.endswith(".py")}:
         errs.append("locked_core_list")
     env = env_record()
+    # v2.4 (R3V23-Q701, ratified Q4): the environment record is the pre-launch stop line - a key field missing,
+    # empty, '미기록' or of another type stops the check (status CHECK_R3_STOP_ENV_KEY when it is the only error)
+    key_bad = env_key_problems(env_key(env))
+    if key_bad:
+        errs.append(f"ENV_KEY_INCOMPLETE:{','.join(key_bad)}")
     ok = not errs
+    status = "CHECK_R3_OK" if ok else ("CHECK_R3_STOP_ENV_KEY" if (key_bad and len(errs) == 1) else "CHECK_R3_FAIL")
     return (0 if ok else 2), s3b._sanitize_json({
         **LABELS,
-        "status": "CHECK_R3_OK" if ok else "CHECK_R3_FAIL",
+        "status": status,
         "registration": REGISTRATION,
         "study_scope": STUDY_SCOPE,
         "n_arms": len(arms),
