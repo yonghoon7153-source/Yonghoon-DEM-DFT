@@ -1,0 +1,48 @@
+{
+ "jobs": [
+  {
+   "job": "E4_CuI",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 3426.15,
+   "bfgs_steps": 3,
+   "iterations": null,
+   "ram": "12.61 GB"
+  },
+  {
+   "job": "E4_Se",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 984.16,
+   "bfgs_steps": 3,
+   "iterations": null,
+   "ram": "10.65 GB"
+  },
+  {
+   "job": "E4_Zr4b",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 829.19,
+   "bfgs_steps": 1,
+   "iterations": null,
+   "ram": "10.76 GB"
+  },
+  {
+   "job": "E4_Zr8c",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 1944.96,
+   "bfgs_steps": 2,
+   "iterations": null,
+   "ram": "11.52 GB"
+  }
+ ],
+ "used_s": 7246,
+ "used_gpu_h": 2.013,
+ "gpu": {
+  "mem_used_MiB_max": 18008,
+  "samples": 243,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}

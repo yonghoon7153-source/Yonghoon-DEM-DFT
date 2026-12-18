@@ -1,0 +1,4 @@
+E4_Se	ok	—	BFGS 3	k 4	10.65 GB	조각 1	벽시계 984.16 s	
+E4_CuI	ok	—	BFGS 3	k 14	12.61 GB	조각 1	벽시계 3426.15 s	
+E4_Zr8c	ok	—	BFGS 2	k 10	11.52 GB	조각 1	벽시계 1944.96 s	
+E4_Zr4b	ok	—	BFGS 1	k 6	10.76 GB	조각 1	벽시계 829.19 s	

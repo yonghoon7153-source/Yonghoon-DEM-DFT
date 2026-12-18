@@ -1,0 +1,7 @@
+MODE=S04
+JOBS=4
+JOB_LIST=E4_Se E4_CuI E4_Zr8c E4_Zr4b
+OUT_E4_Se=E4_Se/relax.out
+OUT_E4_CuI=E4_CuI/relax.out
+OUT_E4_Zr8c=E4_Zr8c/relax.out
+OUT_E4_Zr4b=E4_Zr4b/relax.out

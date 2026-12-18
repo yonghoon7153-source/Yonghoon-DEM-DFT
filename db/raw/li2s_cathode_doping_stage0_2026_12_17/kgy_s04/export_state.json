@@ -1,0 +1,8 @@
+{
+ "mode": "S04",
+ "records": 4,
+ "jobs": 4,
+ "outputs": 4,
+ "collect": true,
+ "verdict": "판정 S0-4 기준 채움 (이온 이완 4/4 ok · 실패 0 · 표지 0) — G0 숫자 판정은 아직 (S0-5 · S0-6 · S0-7 뒤) · E4 nscf 는 G0 판정 뒤"
+}
