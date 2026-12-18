@@ -269,7 +269,7 @@
 ## 9. ★ 자세한 분석 — 우리 계획에 무엇을 주나
 
 1. **'보정이 어디서 작동하나' 를 가르는 규칙** — 식 (6) 의 보정은 GGA 와 GGA+U 를 잇는 반응에서만 남고, 양변이 모두 GGA+U 인 반응에서는 0 이 된다 (p.5). 우리 계면 반응성 · 분해 에너지에서 '보정이 결과를 바꾸나' 를 물을 때, **반응 양변의 전이금속이 같은 수준 (GGA+U) 으로 계산됐으면 ΔE_M 은 상쇄된다** 는 판정 규칙으로 쓸 수 있다 (예: NCM 산화물 → 다른 산화물). 반대로 금속 · 황화물 (GGA) 과 산화물 (GGA+U) 을 잇는 반응에서는 보정이 그대로 결과에 들어간다 [추정 · 이 논문의 논리를 우리 계에 옮긴 것].
-2. **음이온 · 화학 부류마다 따로 맞춰야 한다는 경고는 원문에 이미 있다** — 금속당 U 하나 가정의 한계 · Fe 황화물 U 1.9 따로 맞추기 (p.8). 우리 황화물–산화물 혼합 hull 의 보정 민감도 (comparison §B 의 MP2020 황 보정 0.25 V 이동) 를 설명할 때, '보정은 부류별로 맞춘 것이다' 의 1차 근거로 이 쪽을 인용할 수 있다.
+2. **음이온 · 화학 부류마다 따로 맞춰야 한다는 경고는 원문에 이미 있다** — 금속당 U 하나 가정의 한계 · Fe 황화물 U 1.9 따로 맞추기 (p.8). 우리 황화물–산화물 혼합 hull 의 보정 민감도 (comparison §B 의 MP2020 S 보정 · 산화측 전압 민감도 논의 — 값은 그 행에서만 읽고 이 카드에 옮기지 않는다) 를 설명할 때, '보정은 부류별로 맞춘 것이다' 의 1차 근거로 이 쪽을 인용할 수 있다.
 3. **오차를 '금속 분율에 비례' 로 본 것이 핵심 가정** — Fig. 2 가 그 가정의 그림 근거다. 다만 V (VO 가 선 위 · V₂O₅ 아래) · Fe (FeO 아래 · Fe₂O₃ 위) 는 산화수에 따라 선에서 같은 방향으로 벗어난다 [판독] — 원문은 이를 '산화수별 U · 보정' 확장 제안으로만 적었다 (p.8). 우리가 산화수가 바뀌는 반응 (탈리튬 · 산화) 에 MP 보정 에너지를 쓸 때 남는 계통 오차의 원전 그림으로 쓸 수 있다.
 4. **'MAE 45 meV/atom' 의 범위** — 49 개 모두 산화물 · 다중음이온 없음 · 강자성만. 이 숫자를 'MP 형성 에너지 정확도' 로 일반화해 인용하면 넘친다.
 
@@ -297,7 +297,9 @@
 
 ---
 
-## 12. ★ Q&A (1저자가 물을 법한 것)
+## 🗨️ Q&A 로그
+
+(§12 자리 · 1저자가 물을 법한 것 · 답은 원문에서만)
 
 **Q1. 이 논문이 Ni U 6.2 eV 의 출처인가?** — 아니다. Table I Ni = 6.0 (이 논문) · 6.4 (Wang 2006) 이고 10 쪽 어디에도 6.2 가 없다 [인쇄 · `tab_1.png`]. 6.2 의 논문 출처로는 Moore *et al.* *Phys. Rev. Mater.* 8, 014409 (2024) Table I (MP Ueff) 이 맞다 (12-08 점검).
 
@@ -350,6 +352,32 @@
 - S. Lany, *Phys. Rev. B* **78**, 245207 (2008) — ref 22 · ΔH²⁹⁸ − ΔH⁰ < 0.03 eV/atom.
 - R. E. Doe, K. A. Persson, Y. S. Meng, G. Ceder, *Chem. Mater.* **20**, 5274 (2008) — ref 47 · LiFeF₃ GGA · Fe 맞춤 [서지는 원문 목록 그대로 · 내용 미확인].
 - G. C. Moore *et al.*, *Phys. Rev. Mater.* **8**, 014409 (2024) — 같은 SDCP 업로드 묶음 S2 (N-206 · 따로 카드) · Ni MP Ueff 6.2 의 논문 출처.
+
+---
+
+## 16. 용어집 (이 카드를 자립시키기 위해 · 뜻은 원문 쓰임 그대로)
+
+- **GGA (PBE)**: 일반화 기울기 근사 교환상관 범함수. 이 논문에서는 금속 원소 · 비국재 (금속성 · 공유성) 화합물에 쓴다 (Fig. 1 캡션).
+- **GGA+U (Dudarev)**: d 궤도에 현장 쿨롱 벌점을 더한 GGA. Dudarev 회전 불변 형식이라 U 와 J 가 U−J 하나로만 들어가고, 원문은 이를 그냥 'U' 라 부른다 (식 (1) · p.2).
+- **ΔE_M (에너지 조정값)**: 금속 M 마다 하나인 상수. 이원 산화물 실험 생성엔탈피와 계산값의 차를 금속 분율에 대해 원점 직선으로 맞춘 기울기 (Fig. 2 · p.5). GGA+U 총에너지에서 n_M ΔE_M 을 뺀다 (식 (6)).
+- **다리 (bridge) 반응**: 한쪽은 GGA (금속), 다른 쪽은 GGA+U (산화물) 인 반응 — 예 반응 [4] Fe + ¾O₂ → ½Fe₂O₃. 보정이 실제로 결과를 바꾸는 곳은 여기뿐이다 (p.5).
+- **O₂ 보정 (Wang)**: GGA 의 O₂ 결합 · 상관 오차를 메우는 1.36 eV 조정 (ref 15 · p.2). '재맞춤 O₂' 는 49 삼원 산화물 MARE 를 최소로 한 다른 O₂ 에너지 (p.6 · §11 ③).
+- **MAE · MARE**: 평균 절대 오차 (meV/atom) · 평균 절대 상대 오차 (%) — 49 삼원 산화물 시험의 지표 (p.5–6).
+- **상도 (0 K 볼록 껍질)**: 0 K · 0 atm 총에너지로 그린 안정상 그림 (Fig. 5 캡션). 껍질 위의 상만 '안정' 으로 나온다.
+- **자기 상호작용 오차**: GGA 가 국재 d 전자의 에너지를 틀리게 주는 원인으로 원문이 든 것 (서론 · p.1). +U 가 이를 줄이지만 국재 ↔ 비국재 사이 에너지 차는 못 맞춘다는 것이 이 논문의 출발점.
+
+---
+
+## 🔗 관련 카드
+
+- [`zhu2015_esw_grand_potential_origin`](zhu2015_esw_grand_potential_origin.md) — 이 혼합 보정 스킴을 refs 18–19 로 쓴 ESW grand-potential 원전 (우리 ESW 형식의 원전).
+- [`zhu2016_first_principles_interface_stability_assb`](zhu2016_first_principles_interface_stability_assb.md) · [`richards2016_interface_stability_pseudobinary`](richards2016_interface_stability_pseudobinary.md) — 계면 반응성 계산에서 이 스킴으로 절연체 / 금속 혼재 반응을 처리 (§8-3 2차 확인: 맞음).
+- [`xiao2019_cathode_coating_screening`](xiao2019_cathode_coating_screening.md) · [`fitzhugh2019_ht_functionally_stable_interfaces_sulfide`](fitzhugh2019_ht_functionally_stable_interfaces_sulfide.md) · [`aykol2016_ht_cathode_coating_design`](aykol2016_ht_cathode_coating_design.md) · [`nolan2019_chemistries_stable_high_energy_cathodes`](nolan2019_chemistries_stable_high_energy_cathodes.md) · [`wang2026_interface_stability_kinetics_sulfide_assb`](wang2026_interface_stability_kinetics_sulfide_assb.md) — MP 에너지 (혼합 보정 계보) 로 hull · 코팅 · 계면을 고른 고속 스크리닝 카드들.
+- [`han2025_icep_binder_ultrahigh_loading_ncm811`](han2025_icep_binder_ultrahigh_loading_ncm811.md) — 이 논문의 U (Ni 6.0 · Co 3.4 · Mn 3.9) 를 CASTEP 에 씀 (Table I 과 맞음).
+- [`park2026_mattergen_fluoride_ion_electrolyte`](park2026_mattergen_fluoride_ion_electrolyte.md) — Ni U_eff 6.2 를 MP 관례로 적음 (이 논문에 돌리지 않음 · 맞음).
+- [`he2019_dft_for_battery_materials_review`](he2019_dft_for_battery_materials_review.md) · [`peng2023_ebeam_charging_li_growth`](peng2023_ebeam_charging_li_growth.md) — 이 논문을 인용하는 이웃 카드.
+- ⚠ [`jain2026_ml_pipelines_solid_state_electrolyte_design`](jain2026_ml_pipelines_solid_state_electrolyte_design.md) — 이름만 같은 **다른 논문** (2026 리뷰).
+- 같은 SDCP 업로드 묶음 S2 (Moore *et al.* 2024 · Ni MP Ueff 6.2 의 출처) 카드는 아직 litdb 에 없다 (2026-12-18 `ls` 확인).
 
 ---
 
