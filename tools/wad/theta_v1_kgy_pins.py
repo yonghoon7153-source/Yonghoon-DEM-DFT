@@ -11,15 +11,18 @@
   회수 블록: 같은 입력 핀 · 드라이버 sha256 (node.txt · 봉인 driver_sha256 대조) · 실행기 sha256 · 코드 핀 목록 sha256 (CODE_SHA = 제출 PIN_CODE 여섯 줄의
   sha256 — 실행기가 계산 폴더 code/ 사본에 대조하고 node.txt 에 적는 값 · GM P2-d) · 체크포인트 sha256 (원장).
   판정 블록: 코드 핀 여섯의 경로 · 차례 (PIN_PATHS — 판정 블록이 실행 판 PIN_CODE 가 꼭 이 여섯 · 이 차례 · 중복 없음인지 보고 그 판에서 판정 사본을 꺼낸다 · GP P2-4).
+  무효 런 (GR-B · 사용자 12-18 · 카드 ⏩ 개정 5): 세 블록의 VOID ('<폴더 이름> <봉인 sha256>' 줄마다) = 카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 (status active ·
+  그 개정의 '결정' 이 원장에 꼭 하나 · active · statement 에 이름과 봉인 sha256 이 다 있다) — 정본은 카드 한 곳 · 이 도구가 블록에 써 넣고 실행기 VOID_RUNS 는 같은지 맞대기만 한다.
 대조 (하나라도 어긋나면 쓰지 않고 2): 드라이버 STAGE1_MANIFEST_SHA256 · STAGE1_SUMS_SHA256 = 지금 manifest · SHA256SUMS ·
   SHA256SUMS 의 줄 = 입력 17 개 (이름 · sha256) · 실행기 CK · CK_BYTES = 원장 기준_체크포인트 ·
   실행기 WANT_* (판 다섯) = 결정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ⑤ 문장의 판 · 그 결정 active ·
   그 문장에 CK 앞 16 자리와 원장 bytes (쉼표 꼴) 가 있다 · 실행기 CODE_FILES (코드 사본에 복사 · 대조할 핀 여섯 · 차례) = 이 도구가 센 코드 핀 목록 (GM P2-d —
-  어긋나면 블록 ⑤ 가 넘기는 PC 와 실행기 대조가 갈린다).
+  어긋나면 블록 ⑤ 가 넘기는 PC 와 실행기 대조가 갈린다) · 실행기 VOID_RUNS = 카드 무효 런 (이름 · 봉인 sha256 · 차례 = 이름 차례).
 분류 (핀표): GK 그대로 (codex GK 핀 = 지금) · 새 핀 (GK 뒤 바뀜 — GK 값을 같이 적는다) · GK 목록 밖 (지금 저장소 값) · 새 파일 (GK 뒤 생김).
 못 하는 것: 파일 내용이 옳은지 보지 않는다 (해시만) · 함수 안 (지연) 가져오기는 핀에 넣지 않는다 (핀표에 '핀 밖' 으로 이름만 적는다 —
   V1 길에서 안 불린다는 것은 사람이 본 것이다) · sys.path 를 바꿔 tools/wad 밖에서 가져오는 모듈은 못 센다 · 감시 스크립트는 핀하지 않는다
-  (화면만 · 봉인에 안 닿는다) · GK 핀 파일이 없으면 분류를 '확인 못 함' 으로 · 커밋하지 않는다.
+  (화면만 · 봉인에 안 닿는다) · GK 핀 파일이 없으면 분류를 '확인 못 함' 으로 · 커밋하지 않는다 ·
+  무효 런 봉인 sha256 이 kgy 의 그 폴더 봉인과 같은지는 못 본다 (카드에 적힌 값을 옮길 뿐 — 블록 · 실행기가 그 자리에서 맞대 본다).
 """
 import argparse
 import ast
@@ -42,6 +45,7 @@ LEDGER_REL = "db/properties/uma_checkpoint_provenance_2026_09_13.json"
 DECISIONS_REL = "db/governance/decisions.json"
 WEIGHT_DECISION = "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule"
 GK_PINS_REL = "kb/reviews/codex_GK_evidence_2026_12_15/pins.json"
+CARD_REL = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"   # 무효 런 정본 (⏩_개정_* 의 '무효_런' · GR-B)
 VERSION_KEYS = (("python", "WANT_PYTHON"), ("torch", "WANT_TORCH"), ("fairchem-core", "WANT_FAIRCHEM"), ("ase", "WANT_ASE"), ("numpy", "WANT_NUMPY"))
 MARKS = {"submit": ("# ⟪핀 · 제출⟫", "# ⟪핀 끝⟫"), "collect": ("# ⟪핀 · 회수⟫", "# ⟪핀 끝⟫"), "judge": ("# ⟪핀 · 판정⟫", "# ⟪핀 끝⟫"),
          "table": ("<!-- 핀표 시작", "<!-- 핀표 끝 -->")}
@@ -113,6 +117,49 @@ def _const(text, name, pat):
     return ms[0].strip('"')
 
 
+def _nodup(pairs):
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise Refuse(f"JSON 같은 키 두 번 ({str(k)[:30]})")
+        d[k] = v
+    return d
+
+
+def void_runs(repo, decs):
+    """카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 → [(폴더 이름, 봉인 sha256)] (이름 차례) — 개정 status active · '결정' 이 원장에 꼭 하나 · active ·
+    그 statement 에 이름과 봉인 sha256 이 다 있다 · 꼴 (gbthv1_YYYYmmdd_HHMMSS · 64 자 16 진) · 이름 겹침 없음 (GR-B · 사용자 12-18 · 어긋나면 Refuse)."""
+    card = json.load(open(os.path.join(repo, CARD_REL), encoding="utf-8"), object_pairs_hook=_nodup)
+    out = []
+    for k, v in card.items():
+        if not (k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v):
+            continue
+        st = v.get("status")
+        if not (isinstance(st, str) and st.startswith("active")):
+            raise Refuse(f"카드 {k[:20]}… (무효 런) status 가 active 가 아니다")
+        did = v.get("결정")
+        hit = [d for d in decs if isinstance(d, dict) and d.get("id") == did]
+        if not isinstance(did, str) or len(hit) != 1 or hit[0].get("decision_state") != "active":
+            raise Refuse(f"무효 런 결정 {did} 이 원장에 꼭 하나 · active 가 아니다")
+        stmt = hit[0].get("statement") or ""
+        rows = v["무효_런"] if isinstance(v["무효_런"], list) else [v["무효_런"]]
+        for r in rows:
+            n, h = (r.get("id"), r.get("봉인_sha256")) if isinstance(r, dict) else (None, None)
+            if not (isinstance(n, str) and re.fullmatch(r"gbthv1_[0-9]{8}_[0-9]{6}", n) and isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h)):
+                raise Refuse(f"카드 {k[:20]}… 의 무효_런 꼴 (id = gbthv1_YYYYmmdd_HHMMSS · 봉인_sha256 = 64 자 16 진)")
+            if n not in stmt or h not in stmt:
+                raise Refuse(f"결정 {did} statement 에 무효 런 {n} · 봉인 sha256 이 다 있지 않다")
+            out.append((n, h))
+    if len({n for n, _ in out}) != len(out):
+        raise Refuse("무효 런 이름이 두 번")
+    return sorted(out)
+
+
+def void_text(voids):
+    """블록 VOID · 실행기 VOID_RUNS 꼴 — '<폴더 이름> <봉인 sha256>' 줄마다 (줄 끝 없음 · 없으면 빈 글)."""
+    return "\n".join(f"{n} {h}" for n, h in voids)
+
+
 def build(repo):
     """핀 · 대조 · 분류 → dict (거부는 Refuse)."""
     p = lambda rel: os.path.join(repo, rel)
@@ -162,6 +209,12 @@ def build(repo):
     if run_code != code:
         raise Refuse(f"실행기 CODE_FILES ({' '.join(os.path.basename(x) for x in run_code)}) ≠ 코드 핀 목록 ({' '.join(os.path.basename(x) for x in code)}) "
                      f"— 차례까지 같아야 블록 PC 와 실행기 코드 사본 대조가 맞는다")
+    voids = void_runs(repo, decs)   # GR-B: 무효 런 정본 = 카드 (결정 active · statement 대조)
+    rv = re.findall(r"^VOID_RUNS='([^']*)'", run_text, re.M)
+    if len(rv) != 1:
+        raise Refuse(f"실행기 VOID_RUNS 를 꼭 한 번 못 찾았다 ({len(rv)} 번)")
+    if rv[0] != void_text(voids):
+        raise Refuse("실행기 VOID_RUNS ≠ 카드 무효 런 (이름 · 봉인 sha256 · 차례) — 실행기가 다른 봉인을 '무효' 로 뺄 수 있다")
     code_sha = {rel: sha(p(rel)) for rel in code}
     try:
         gk = json.load(open(p(GK_PINS_REL), encoding="utf-8")).get("sha256")
@@ -169,7 +222,7 @@ def build(repo):
     except (OSError, ValueError):
         gk = None
     return {"ins": ins, "in_sha": in_sha, "man": man, "sums": sm, "code": code, "code_sha": code_sha, "ck": ck, "ck_bytes": ck_bytes,
-            "want": want, "lazy": lazy, "gk": gk}
+            "want": want, "lazy": lazy, "gk": gk, "voids": voids}
 
 
 def classify(rel, h, gk):
@@ -189,11 +242,12 @@ def regions(b):
     pin_in = "\n".join([f"{b['man']}  manifest.json", f"{b['sums']}  SHA256SUMS"] + [f"{b['in_sha'][f]}  {f}" for f in b["ins"]])
     pin_code = "\n".join(f"{b['code_sha'][r]}  {r}" for r in b["code"])
     head = "theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다"
-    sub = (f"{MARKS['submit'][0]} {head} (입력 {len(b['ins']) + 2} · 코드 {len(b['code'])})\n"
-           f"PIN_IN='{pin_in}'\nPIN_CODE='{pin_code}'\n{MARKS['submit'][1]}")
+    void = f"VOID='{void_text(b['voids'])}'"   # GR-B: 무효 런 (카드 ⏩ 개정 5) — 세 블록 같은 글
+    sub = (f"{MARKS['submit'][0]} {head} (입력 {len(b['ins']) + 2} · 코드 {len(b['code'])} · 무효 런 {len(b['voids'])})\n"
+           f"PIN_IN='{pin_in}'\nPIN_CODE='{pin_code}'\n{void}\n{MARKS['submit'][1]}")
     col = (f"{MARKS['collect'][0]} {head}\nPIN_IN='{pin_in}'\nDRV_SHA={b['code_sha'][DRIVER_REL]}\n"
-           f"RUN_SHA={b['code_sha'][RUNNER_REL]}\nCODE_SHA={code_list_sha(b)}\nCK={b['ck']}\n{MARKS['collect'][1]}")
-    jud = f"{MARKS['judge'][0]} {head} (코드 {len(b['code'])} · 차례)\nPIN_PATHS='{' '.join(b['code'])}'\n{MARKS['judge'][1]}"   # GP P2-4
+           f"RUN_SHA={b['code_sha'][RUNNER_REL]}\nCODE_SHA={code_list_sha(b)}\nCK={b['ck']}\n{void}\n{MARKS['collect'][1]}")
+    jud = f"{MARKS['judge'][0]} {head} (코드 {len(b['code'])} · 차례 · 무효 런 {len(b['voids'])})\nPIN_PATHS='{' '.join(b['code'])}'\n{void}\n{MARKS['judge'][1]}"   # GP P2-4 · GR-B
     rows = ["| 핀 | sha256 (앞 16) | 분류 |", "|---|---|---|"]
     for r in b["code"]:
         rows.append(f"| `{r}` | `{b['code_sha'][r][:16]}…` | {classify(r, b['code_sha'][r], b['gk'])} |")
@@ -202,6 +256,8 @@ def regions(b):
     rows.append(f"| 입력 .in {len(b['ins'])} 개 (`{b['ins'][0]}` … `{b['ins'][-1]}`) | SHA256SUMS 줄 | SHA256SUMS 줄 = 파일 (이름 · sha256) |")
     rows.append(f"| 체크포인트 uma-s-1p1.pt | `{b['ck'][:16]}…` | 원장 기준_체크포인트 ({b['ck_bytes']:,} B) = 실행기 CK = 결정 ⑤ |")
     rows.append("| 판 (실행기 WANT_*) | " + " · ".join(f"{k} {b['want'][k]}" for k, _ in VERSION_KEYS) + " | 결정 ⑤ 문장과 같다 |")
+    for n, h in b["voids"]:
+        rows.append(f"| 무효 런 `{n}` | 봉인 `{h[:16]}…` | 카드 ⏩ 개정 (무효_런) = 결정 active · statement = 실행기 VOID_RUNS — §2 ① · 실행기 사본 검사는 봉인 sha256 이 맞을 때만 뺀다 · §4 · §5 는 받지 않는다 |")
     lz = " · ".join(f"`{k}` ({', '.join(v)})" for k, v in sorted(b["lazy"].items())) or "없음"
     rows.append(f"| 함수 안 가져오기 (핀 밖) | {lz} | 모듈 머리에서 안 불린다 |")
     tab = f"{MARKS['table'][0]} ({head}) -->\n" + "\n".join(rows) + f"\n{MARKS['table'][1]}"
@@ -264,12 +320,14 @@ def selftest():
         for rel in (SRC_REL,):
             shutil.copytree(os.path.join(REPO_DEFAULT, rel), os.path.join(R, rel))
         cl, lz = closure(REPO_DEFAULT)
-        for rel in [RUNNER_REL, LEDGER_REL, GK_PINS_REL] + cl + [f"{WAD_REL}/{k}.py" for k in lz]:
+        for rel in [RUNNER_REL, LEDGER_REL, GK_PINS_REL, CARD_REL] + cl + [f"{WAD_REL}/{k}.py" for k in lz]:
             os.makedirs(os.path.dirname(os.path.join(R, rel)), exist_ok=True)
             shutil.copy2(os.path.join(REPO_DEFAULT, rel), os.path.join(R, rel))
         decs = json.load(open(os.path.join(REPO_DEFAULT, DECISIONS_REL), encoding="utf-8"))["decisions"]
         os.makedirs(os.path.join(R, os.path.dirname(DECISIONS_REL)), exist_ok=True)
-        json.dump({"decisions": [d for d in decs if isinstance(d, dict) and d.get("id") == WEIGHT_DECISION]},
+        card = json.load(open(os.path.join(REPO_DEFAULT, CARD_REL), encoding="utf-8"))
+        vdec = {v.get("결정") for k, v in card.items() if k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v}   # GR-B: 무효 런 결정도
+        json.dump({"decisions": [d for d in decs if isinstance(d, dict) and (d.get("id") == WEIGHT_DECISION or d.get("id") in vdec)]},
                   open(os.path.join(R, DECISIONS_REL), "w", encoding="utf-8"), ensure_ascii=False)
         os.makedirs(os.path.join(R, os.path.dirname(DOC_REL)), exist_ok=True)
         open(os.path.join(R, DOC_REL), "w", encoding="utf-8").write(
@@ -424,6 +482,60 @@ def selftest():
         s_ = open(f, encoding="utf-8").read()
         open(f, "w", encoding="utf-8").write(s_.replace("# ⟪핀 · 판정⟫ 옛\n", "", 1))
         ck("N24 판정 표지 없음 (GP P2-4 — 판정 핀 자리를 못 찾음) → 2", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
+        # ── GR-B (사용자 12-18 · 카드 ⏩ 개정 5): 무효 런 — 정본은 카드 · 세 블록 VOID 는 이 도구가 쓴다 · 실행기 VOID_RUNS 는 맞대기만
+        #   기대값은 카드 JSON 에서 따로 낸다 (void_runs 를 안 빌린다)
+        R = fresh()
+        check(R, write=True, quiet=True)
+        doc = open(os.path.join(R, DOC_REL), encoding="utf-8").read()
+        cj = json.load(open(os.path.join(R, CARD_REL), encoding="utf-8"))
+        vr = [v["무효_런"] for k, v in cj.items() if k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v]
+        want_v = "VOID='" + "\n".join(f"{r['id']} {r['봉인_sha256']}" for r in sorted(vr, key=lambda r: r["id"])) + "'"
+        ck("P11 세 블록 VOID = 카드 무효 런 (이름 · 봉인 sha256) · 제출 · 회수 · 판정 표지 안에 꼭 한 번씩", len(vr) >= 1 and doc.count("\n" + want_v + "\n") == 3
+           and all(doc.split(MARKS[k][0], 1)[1].split("# ⟪핀 끝⟫", 1)[0].count(want_v) == 1 for k in ("submit", "collect", "judge"))
+           and "gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e" in want_v)
+        ck("P12 핀표에 무효 런 줄 (이름 · 봉인 앞 16)", "| 무효 런 `gbthv1_20261218_091154` | 봉인 `a574dc3a9fa1f7ee…` |" in doc)
+        f = os.path.join(R, DOC_REL)
+        open(f, "w", encoding="utf-8").write(doc.replace(want_v, "VOID=''", 1))
+        ck("N29 블록 VOID 한 곳 손고침 (빈 목록) → 낡음 1 · --write 로 0 · 다시 셋", check(R, quiet=True) == 1 and check(R, write=True, quiet=True) == 0
+           and open(f, encoding="utf-8").read().count("\n" + want_v + "\n") == 3)
+
+        def card_edit(R, fn):
+            cp = os.path.join(R, CARD_REL)
+            d = json.load(open(cp, encoding="utf-8"))
+            k = next(k for k, v in d.items() if k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v)
+            fn(d[k])
+            json.dump(d, open(cp, "w", encoding="utf-8"), ensure_ascii=False)
+        R = fresh()
+        edit(R, RUNNER_REL, "VOID_RUNS='gbthv1_20261218_091154 a574", "VOID_RUNS='gbthv1_20261218_091154 b574")
+        ck("N25 실행기 VOID_RUNS 봉인이 카드와 다름 → 2 (실행기가 다른 봉인을 뺄 수 있다)", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
+        R = fresh()
+        edit(R, RUNNER_REL, "VOID_RUNS='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e'", "VOID_RUNS=''")
+        ck("N25b 실행기 VOID_RUNS 빈 목록 (카드엔 무효 런) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        card_edit(R, lambda v: v["무효_런"].update({"봉인_sha256": "b" + v["무효_런"]["봉인_sha256"][1:]}))
+        edit(R, RUNNER_REL, "VOID_RUNS='gbthv1_20261218_091154 a574", "VOID_RUNS='gbthv1_20261218_091154 b574")
+        ck("N26 카드 · 실행기 봉인을 같이 바꿈 (결정 statement 는 옛 봉인) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        card_edit(R, lambda v: v.update({"status": "proposed — 시험"}))
+        ck("N27 무효 런 개정 status 가 active 아님 → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        dj = os.path.join(R, DECISIONS_REL)
+        d = json.load(open(dj, encoding="utf-8"))
+        for x in d["decisions"]:
+            if x.get("id") != WEIGHT_DECISION:
+                x["decision_state"] = "proposed"
+        json.dump(d, open(dj, "w", encoding="utf-8"), ensure_ascii=False)
+        ck("N28 무효 런 결정이 active 아님 → 2", check(R, quiet=True) == 2)
+        R = fresh()   # 꼴만 어긋나게 — 결정 statement 와 실행기 VOID_RUNS 는 그 이름으로 맞춘다 (꼴 검사만 걸린다)
+        card_edit(R, lambda v: v["무효_런"].update({"id": "gbthv1_2026-12-18"}))
+        edit(R, RUNNER_REL, "VOID_RUNS='gbthv1_20261218_091154 ", "VOID_RUNS='gbthv1_2026-12-18 ")
+        dj = os.path.join(R, DECISIONS_REL)
+        d = json.load(open(dj, encoding="utf-8"))
+        for x in d["decisions"]:
+            if x.get("id") != WEIGHT_DECISION:
+                x["statement"] += " (시험: gbthv1_2026-12-18)"
+        json.dump(d, open(dj, "w", encoding="utf-8"), ensure_ascii=False)
+        ck("N30 카드 무효 런 이름 꼴 다름 (결정 · 실행기는 그 이름으로 맞춤) → 2", check(R, quiet=True) == 2)
     except Exception as e:   # 시험 도중 예외 = 실패로 센다 (집계 없이 죽지 않게 · 변이 시험이 FAIL 줄로 읽는다)
         bad += 1
         print("FAIL 예외", type(e).__name__, str(e)[:120])
