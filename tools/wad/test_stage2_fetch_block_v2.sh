@@ -2,7 +2,7 @@
 # =============================================================================
 # test_stage2_fetch_block_v2.sh — DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡 · 가린 회수 증명) 가짜 HOME 시험 (2026-12-15)
 #
-#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 28 칸 + 음성 173 칸 (시험 251)
+#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 29 칸 + 음성 191 칸 (시험 270)
 #   bash tools/wad/test_stage2_fetch_block_v2.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 n17" · VERBOSE=1 · S2_FETCH_DOC=<옛 판 문서> (새 칸이 옛 판에서 빨간지)
 #
@@ -39,6 +39,10 @@
 #   '~' 하나 (GFM) · U+E0100 · U+180B · 파일 이름의 U+034F · 계정 · 홈 경로 (U+034F · '_' 든 집 'ho_me' 에서 'ho_**me**') · 낱말 사이 '<br>' + 토막 안 '<b>' /
 #   양성 — '_' · 강조 · 태그 · C++ 이름이 든 보통 글 (c26) · ls-remote 를 묻지 않게 (GIT_TERMINAL_PROMPT=0 · c27) · '_' 든 집 (c28) /
 #   ls-remote — 맞는 줄 + 끝 코드 128 · 줄 끝 여분 칸 · 같은 줄 둘 · 탭 대신 빈칸 (Codex lsr_* · ④ 에서 멈춤 · ref 는 받은 SHA 그대로 남기고 알림).
+#   12-18 리뷰 GR 칸 (Codex A/extra.json · A/render.json 입력 그대로 + 같은 갈래): 줄 · 셀 경계 태그 — '111<br><b>…</b>…' (break_prefix) · 표 옆 칸의 주소 · 계정 · 호스트 이름 (table_bold · table_user ·
+#   table_host) · '<span>' 라벨 + '<br>' (tag_break) · 010r1 단계 출력 끝 · 파일 이름 · 주석 안 · 경계와 주소 사이 주석 · 강조로 만든 '<**td**>' · U+034F · '<TH>' · '<Th class=…>' (IPv6) ·
+#   '</tr><tr>' · '<BR/>' · '<td class=…>' / 강조 CommonMark 꼴 'job_111_2001:d**b**8:…:_7_' (md_full_v6) / 전 판 갈래 따로 — 낱말 사이 인라인 '<i>' (n89q) · '*' 라벨 + 토막 안 '__' (n89r) /
+#   양성 c29 (Codex table_clean · break_clean · 주소 없는 표 · 경계 태그 사이 보통 수 · 밑줄 라벨 + '**') — 음성은 다 ⑤ 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0.
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
 #   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
@@ -840,7 +844,37 @@ n88b() { MB=${1:-} lsr_neg n88b lsr_broken 0 "Codex lsr_broken_line — 줄 끝�
 n88c() { MB=${1:-} lsr_neg n88c lsr_twin 0 "Codex lsr_twin — 같은 줄 둘"; }
 n88d() { MB=${1:-} lsr_neg n88d lsr_space 0 "탭 대신 빈칸 ('<SHA> refs/heads/…' — 꼴이 다르면 안 읽는다)"; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d"
+# ── 12-18 리뷰 GR (Codex) — P1-1 줄 · 셀 경계 태그 (br · td · th · tr → 빈칸 · 인라인 태그 → 빈 글 검사본) · 강조 CommonMark 꼴 (1,2,1,1) ──
+#   Codex A/extra.json · A/render.json 입력 그대로 (03_gb_relax.err 끝 줄) + 같은 갈래 · 음성은 다 ⑤ 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0
+GRL() { printf '%s\n' "$1" >> "$(JDOF)/03_gb_relax.err"; }   # 03_gb_relax.err 끝에 한 줄 (Codex gr_extra 꼴)
+n89() { MB=${1:-} neg n89 gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 줄 경계 '<br>' + 토막 안 '<b>' — 태그를 다 지우면 숫자 라벨이 주소에 붙는다 (Codex break_prefix)" GRL '111<br><b>192.0.</b>2.8'; }
+n89b() { MB=${1:-} neg n89b gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 표 옆 칸의 주소 (Codex table_bold)" GRL '<table><tr><td>111</td><td>192.0.<b>2.8</b></td></tr></table>'; }
+n89c() { MB=${1:-} neg n89c gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 인라인 태그 라벨 + '<br>' + '<strong>' (Codex tag_break)" GRL '<span>111</span><br>192.0.<strong>2.8</strong>'; }
+n89d() { MB=${1:-} neg n89d gbrlx111 510111 "⑤" "${ACF}03_gb_relax.err:" "GR P1-1 · 표 옆 칸의 시험 계정 (Codex table_user)" GRL '<table><tr><td>111</td><td>IBB<b>TEST</b>USER</td></tr></table>'; }
+n89e() { MB=${1:-} neg n89e gbrlx111 510111 "⑤" "${HSF}03_gb_relax.err:" "GR P1-1 · 표 옆 칸의 시험 호스트 이름 (Codex table_host)" GRL '<table><tr><td>111</td><td>IBB<b>TEST</b>LOGIN</td></tr></table>'; }
+n89f() { MB=${1:-} neg n89f gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 밑줄 라벨 + 토막 안 '**' + 끝 '_7_' — CommonMark 꼴 ('_' 낱말 밖만 · 나머지 다 지움 · EMS (1,2,1,1)) 로만 보인다 (Codex md_full_v6)" \
+  GRL 'job_111_2001:d**b**8:0:0:0:0:0:_7_'; }
+n89g() { MB=${1:-} neg n89g gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 주석 안의 줄 경계 + 토막 안 태그 (주석 본문 남긴 꼴에서 경계 태그 → 빈칸)" GRL '<!-- 111<br><b>192.0.</b>2.8 -->'; }
+n89h() { MB=${1:-} neg n89h gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 줄 경계와 주소 사이 주석 '<!--9-->' (주석째 지운 꼴에서 경계 태그 → 빈칸 · 본문 남긴 꼴은 '9192…' 로 붙는다)" GRL '111<br><!--9--><b>192.0.</b>2.8'; }
+n89i() { MB=${1:-} neg n89i gbrlx111 510111 "⑤" "${IPF}111<br><i>192.0.<b>2.8.txt(파일 이름)(서식 벗김))" "GR P1-1 · 파일 이름의 줄 경계 태그 + 인라인 태그 (이름엔 '/' 가 없어 닫는 태그 없이)" eval 'echo x > "$(JDOF)/111<br><i>192.0.<b>2.8.txt"'; }
+n89j() { MB=${1:-} neg n89j gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 강조로 만든 칸 태그 '<**td**>' (강조를 먼저 벗긴 뒤 경계 태그 → 빈칸)" GRL '<**td**>111</td><**td**>192.0.<**b**>2.8</td>'; }
+n89k() { MB=${1:-} neg n89k gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 줄 경계 + 토막 안 '<b>' + 안 보이는 글자 U+034F (경계 검사본도 안 보이는 글자를 벗긴 글에서)" GRL "$(printf '111<br><b>192.0.</b>2\315\217.8')"; }
+n89l() { MB=${1:-} neg n89l gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 머리 칸 '<TH>' · '<Th class=…>' 만 (대소문자 · 속성) + 확장형 IPv6" GRL '<TH>111</TH><Th class="a">2001:d<b>b</b>8:0:0:0:0:0:7</Th>'; }
+n89m() { MB=${1:-} neg n89m gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 줄 태그 '</tr><tr>' 만" GRL '111</tr><tr>192.0.<b>2.8</b>'; }
+n89n() { MB=${1:-} neg n89n gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 대문자 · 스스로 닫는 '<BR/>' + '<i>'" GRL '111<BR/><i>192.0.</i>2.8'; }
+n89o() { MB=${1:-} neg n89o gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 · 속성 든 칸 태그 '<td class=…>' 만 (낱말 사이가 아니라 낱말 밖 태그만 지운 꼴로는 안 보인다)" GRL '111<td class="x"><i>192.0.</i>2.8'; }
+n89p() { MB=${1:-} neg n89p gbrlx010r1 510113 "⑤" "${IPF}02_open_relax_r1.out:" "GR P1-1 · Codex break_prefix 를 010r1 단계 출력 끝에 (영수증 맞춤)" \
+  eval 'J0=$(JDOF); echo "     111<br><b>192.0.</b>2.8" >> "$J0/02_open_relax_r1.out"; fixrc "$J0/02_open_relax_r1.receipt"'; }
+n89q() { MB=${1:-} neg n89q gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 갈래 · 낱말 사이 인라인 태그 '<i>' + 토막 안 '<b>' (낱말 밖 태그만 지운 꼴로만 보인다 — 경계 검사본은 '<i>' 를 지운다)" GRL '111<i>192.0.<b>2.8</b>'; }
+n89r() { MB=${1:-} neg n89r gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 갈래 · '*' 라벨 + 토막 안 '__' ('*' 만 남기고 다 지운 꼴로만 보인다 — CommonMark 꼴 (1,2,1,1) 은 '*' 를 다 지운다)" GRL 'job*111*192.1__0__0.2.8'; }
+c29() { mk_case c29 gbrlx111 510111
+  printf '%s\n' '<table><tr><td>111</td><td>ready <b>now</b></td></tr></table>' '111<br><b>done</b>' \
+    '<TABLE><TR><TH>step</TH><Th class="e">E (Ry)</Th></TR><tr><td>1</td><td>-123.<b>457</b></td></tr><tr><td>2</td><td>0.25<br/>0.47</td></tr></TABLE>' \
+    'rank 0<BR/>rank 1<br class="x" />done · job_111_rank_**4**_of_8 · run_7_**ok**_ · a_b**c**_d 1.2.3 · std::<br>vector' >> "$(JDOF)/03_gb_relax.err"
+  run_block "${1:-}"
+  chk "c29 양성 (GR P1-1 오탐 막기 — Codex table_clean · break_clean · 주소 없는 표 (머리 칸 · 대소문자 · 속성 · 수) · 줄 경계 태그 사이 보통 수 · '<BR/>' · '<br … />' · 밑줄 라벨 + '**' (CommonMark 꼴) · C++ 이름 + '<br>') — 회수" pushed_ok 4; }
+
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d n89 n89b n89c n89d n89e n89f n89g n89h n89i n89j n89k n89l n89m n89n n89o n89p n89q n89r c29"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); MO2=(); MN2=()
@@ -991,8 +1025,8 @@ if [ "$MODE" = --mutate ]; then
   mut n76 'ESC = re.compile("(?:\x1b\\[|[\x9b\udc9b])[0-?]*[ -/]*[@-~]"' 'ESC = re.compile("(?!)(?:\x1b\\[|[\x9b\udc9b])[0-?]*[ -/]*[@-~]"'   # CSI (색) 를 안 벗김
   mut n76b '"|(?:\x1b[\\]PX^_]|' '"|(?!)(?:\x1b[\\]PX^_]|'                                                       # OSC (제목 줄) · DCS 끈을 안 벗김
   mut n76b '"|\x1b(?:[ -/]+[0-~]|' '"|(?!)\x1b(?:[ -/]+[0-~]|'                                                   # ESC 두세 글자 (ESC ( B) 를 안 벗김
-  mut n77 'return [TAG.sub("", CMT.sub(lambda m: m.group(1), x)), TAG.sub("", CMT.sub("", x)), outer(TAG, outer(CMT, x))]' 'return [CMT.sub(lambda m: m.group(1), x), CMT.sub("", x), outer(CMT, x)]'   # 꺾쇠 태그를 안 벗김 (셋 다)
-  mut n77b 'TAG.sub("", CMT.sub("", x)), outer(TAG, outer(CMT, x))]' 'TAG.sub("", x), outer(TAG, x)]'          # 주석을 통째로 안 벗김 (주석째 · 낱말 밖 둘 다)
+  mut n77 'return [TAG.sub("", k), TAG.sub("", d), outer(TAG, outer(CMT, x))]' 'return [k, d, outer(CMT, x)]'   # 꺾쇠 태그를 안 벗김 (셋 다 · 12-18 GR 새 꼴 — 경계 검사본은 경계 태그가 있을 때만이라 이 칸엔 없다)
+  mut n77b 'TAG.sub("", d), outer(TAG, outer(CMT, x))]' 'TAG.sub("", x), outer(TAG, x)]'          # 주석을 통째로 안 벗김 (주석째 · 낱말 밖 둘 다 · 12-18 GR 새 꼴)
   mut n77c 'CTL = re.compile("[\x00-\x08' 'CTL = re.compile("[\x01-\x08'                                         # NUL 을 안 벗김
   mut n80 'for k, m in enumerate(x.finditer(b)):' 'for k, m in enumerate(x.finditer(b) if not sfx else []):'   # 호스트 이름도 서식 벗긴 글에서 (주소만이 아니다)
   mut n80b 'for k, m in enumerate(x.finditer(b)):' 'for k, m in enumerate(x.finditer(b) if not sfx else []):'  # 홈 경로도 서식 벗긴 글에서
@@ -1010,12 +1044,12 @@ if [ "$MODE" = --mutate ]; then
   mut n82 '{ ( FR= && FS= && FOK= && TMP=' '{ ( FOK= && TMP='                                                  # FR · FS 만 물려받음 (끝 정리가 남의 ref 이름으로 '정리 실패' 를 찍는다)
   mut s01 "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" 'FR=refs/gbfetch/w$J-$$-$RANDOM'   # 셸 번호 + 난수 (전 판 · 같은 셸의 동시 서브셸이 같을 수 있다)
   # ── 12-17 리뷰 GP — P1-1 서식 겹침 · 못 읽은 서식 · 파일 이름 · QE 판 예외 (이 잡 단계 · 확인한 빌드 판) / P2-2 원격 가지 대조 ──
-  mut n83 'TAG.sub("", CMT.sub(lambda m: m.group(1), x))' 'TAG.sub("", CMT.sub("", x))'                         # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움)
-  mut n83b 'bs = [a]' 'bs = [c]' 'for z in (t, c, o):' 'for z in (o,):'                                          # ANSI 만 · 주석 본문 남긴 바탕이 없으면 (주석 안 색)
-  mut n83c 't, c, o = strips(a)' 't, c, o = strips(s)' '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색 · 강조 먼저 길도 끔)
+  mut n83 'k, d = CMT.sub(lambda m: m.group(1), x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움 · 12-18 GR 새 꼴 — 경계 검사본의 주석 꼴도 같이)
+  mut n83b 'bs = [a]' 'bs = [c]' 'for z in [t, c, o] + w:' 'for z in [o] + w:'                                          # ANSI 만 · 주석 본문 남긴 바탕이 없으면 (주석 안 색)
+  mut n83c 't, c, o, *w = strips(a)' 't, c, o, *w = strips(s)' '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색 · 강조 먼저 길도 끔)
   mut n83d 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:' 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:[ \t/][^<>\n]*)?>|(?!)(?:'   # 따옴표를 안 보는 태그 (전 판 — 'title="n > 3"' 에서 끊김)
   mut n83e '"*": re.compile("\\*+")' '"*": re.compile("(?!)")'                                                 # '*' 강조를 안 벗김
-  mut n83e 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0)]'   # 강조 벗긴 검사본이 없으면
+  mut n83e 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0)]'   # 강조 벗긴 검사본이 없으면
   mut n83f '"_": re.compile("_+")' '"_": re.compile("(?!)")'                                                      # '_' 강조
   mut n83g '"~": re.compile("~+")' '"~": re.compile("(?!)")'                                                      # '~~' 지움줄
   mut n83h '"`": re.compile("`+")' '"`": re.compile("(?!)")'                                                      # '`' 글자 표지
@@ -1029,7 +1063,7 @@ if [ "$MODE" = --mutate ]; then
   mut n84d ' + lines3(e, ESC_LEFT)' ''                                                                           # (줄 끝 CSI)
   mut n84e ' + lines3(c, CMT_OPEN)' ''                                                                           # 안 닫힌 · 여러 줄 주석을 안 봄
   mut n84f 'for sfx, nb in vw(n0, nf):' 'for sfx, nb in vw(n0, []):'                                            # 파일 이름의 서식 벗긴 검사본을 안 봄 (강조)
-  mut n84g 'TAG.sub("", CMT.sub(lambda m: m.group(1), x))' 'TAG.sub("", CMT.sub("", x))'                        # (파일 이름 · 주석 본문)
+  mut n84g 'k, d = CMT.sub(lambda m: m.group(1), x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # (파일 이름 · 주석 본문)
   mut n84h 'if nbad:' 'if False:'                                                                                # 파일 이름의 못 읽은 서식을 안 봄
   mut n84i '(?:\x1b\\[|[\x9b\udc9b])' '(?:\x1b\\[)'                                                              # (파일 이름 · 8 비트 CSI)
   mut n85 'm = HEAD.match(b) if n in st else None' 'm = HEAD.match(b)' 'return [m.span("v")] if m and m.group("v") == QE_V else []' 'return [m.span("v")] if m else []'   # 전 판처럼 아무 'NN_' · 아무 판 (99_sample.out)
@@ -1048,23 +1082,24 @@ if [ "$MODE" = --mutate ]; then
   mut c25 '$2 == r { n++; s = $1;' '{ n++; s = $1;'                                                              # 이름이 정확히 같은 줄만 세지 않음
   mut s01 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'                                                            # 인증을 물을 수 있는 ls-remote (구조)
   # ── 12-18 리뷰 GQ — P1-2 강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 · 한 갈래만 남김 · 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 안 보이는 글자 · 못 푼 바이트 / P2 ls-remote 끝 코드 · 줄 꼴 ──
-  mut n87 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87b 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87c 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87h 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87i 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87j 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87n 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87y 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87d ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
-  mut n87e ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
-  mut n87t ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
-  mut n87x ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
-  mut n87m '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]'   # 낱말 밖만 지운 꼴을 뺌
+  mut n87 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87b 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87c 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87h 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87i 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87j 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87n 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87y 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87d ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
+  mut n87e ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
+  mut n87t ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
+  mut n87x ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
+  mut n87m '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]' ' + [(1, 2, 1, 1)]' ''   # 낱말 밖만 지운 꼴 · CommonMark 꼴을 뺌 (둘 다 끝 '_2.8_' 강조를 지운다 · 12-18 GR)
   mut n87w '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]'   # 낱말 밖만 지운 꼴을 뺌
   mut n87m 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김)
-  mut n87v 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김)
-  mut n87v 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]'   # 낱말 밖 태그 · 주석만 지운 바탕을 뺌
+  mut n89q 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김 · 12-18 GR — n87v 는 이제 경계 검사본도 잡아 n89q 로 옮김)
+  mut n89q 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]'   # 낱말 밖 태그 · 주석만 지운 바탕을 뺌 (12-18 GR — n87v 에서 옮김)
+  mut n87v 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]' 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # 낱말 밖 태그만 지운 바탕 · 경계 검사본을 둘 다 뺌 (둘 다 '<br>' 를 경계로 남긴다 · 12-18 GR)
   mut n87k '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
   mut n87l '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
   mut n87o '"~": re.compile("~+")' '"~": re.compile("~~")'   # 지움줄 '~~' 만 (GFM '~' 하나를 안 봄 · 전 판)
@@ -1081,6 +1116,28 @@ if [ "$MODE" = --mutate ]; then
   mut n88d 'if ($0 != s "\t" r || length(s) != 40' 'if (length(s) != 40'   # 줄 꼴 '<SHA><탭><ref>' 를 안 봄
   mut n88c 'if (n == 1 && !bad) print s' 'if (n >= 1 && !bad) print s'   # 같은 줄 둘을 받음
   mut c27 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'   # 묻지 않게 부르지 않으면 (행동 — 가짜 git 끝 코드 47)
+  # ── 12-18 리뷰 GR — P1-1 줄 · 셀 경계 태그 검사본 (br · td · th · tr → 빈칸 · 인라인 → 빈 글 · 주석 두 꼴 · 강조 먼저 길 · 안 보이는 글자 뒤) · 강조 CommonMark 꼴 (1,2,1,1) ──
+  mut n89 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # 경계 태그도 빈 글로 (전 판 — 태그를 다 지운 꼴만)
+  mut n89b 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 · Codex table_bold)
+  mut n89c 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (Codex tag_break)
+  mut n89d 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 계정 · Codex table_user)
+  mut n89e 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 호스트 이름 · Codex table_host)
+  mut n89i 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (파일 이름)
+  mut n89p 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (010r1 단계 출력)
+  mut n89 '(?:br|td|th|tr)' '(?:td|th|tr)'   # 'br' 를 경계로 안 봄
+  mut n89b '(?:br|td|th|tr)' '(?:br|th|tr)'   # 'td' 를 경계로 안 봄
+  mut n89l '(?:br|td|th|tr)' '(?:br|td|tr)'   # 'th' 를 경계로 안 봄
+  mut n89m '(?:br|td|th|tr)' '(?:br|td|th)'   # 'tr' 를 경계로 안 봄
+  mut n89n '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<BR/>')
+  mut n89l '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<TH>' · '<Th …>')
+  mut n89n '(?:br|td|th|tr)(?![A-Za-z0-9:._-])' '(?:br|td|th|tr)(?=>)'   # 스스로 닫는 꼴 · 속성을 안 봄 ('<BR/>')
+  mut n89o '(?:br|td|th|tr)(?![A-Za-z0-9:._-])' '(?:br|td|th|tr)(?=>)'   # 속성 든 경계 태그를 안 봄 ('<td class=…>')
+  mut n89g 'for z in (k, d) if BRK.search(z)]' 'for z in (d,) if BRK.search(z)]'   # 주석 본문을 남긴 꼴의 경계 검사본을 뺌
+  mut n89h 'for z in (k, d) if BRK.search(z)]' 'for z in (k,) if BRK.search(z)]'   # 주석째 지운 꼴의 경계 검사본을 뺌
+  mut n89j '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 강조를 먼저 벗긴 길에는 경계 검사본이 없으면
+  mut n89k 't, c, o, *w = strips(a)' 't, c, o, *w = strips(a)[:3] + strips(e)[3:]' '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 경계 검사본을 안 보이는 글자를 벗기기 전 글에서 만들면
+  mut n89f ' + [(1, 2, 1, 1)]' ''   # CommonMark 꼴 (1,2,1,1) 을 뺌 (전 판)
+  mut n89r ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴만 뺌 (CommonMark 꼴은 남음 — '*' 라벨은 못 본다)
   # ⑥ 커밋 신원 (R3) · push 뒤 정리
   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
   mut c14 ' -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit' ' commit'
