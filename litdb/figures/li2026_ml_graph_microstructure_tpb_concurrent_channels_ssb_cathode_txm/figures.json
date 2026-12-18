@@ -333,18 +333,19 @@
    "rotated_deg": 0,
    "bbox": [
     80.7,
-    225.3,
+    228.6,
     531.6,
     394.0
    ],
    "w": 1879,
-   "h": 704,
+   "h": 690,
    "dpi": 300,
    "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
    "blank": 0.912,
    "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the table body (p · Cohen's d · CI cells); cut back to the printed title — values are in the card §3",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+   "viewed_how": "2026-12-18 검수: 다시 자른 뒤 Read 로 열어 확인 (제목 · 표 전부 · 이웃 글 없음)",
+   "recrop": "2026-12-18 검수: 위 끝에 앞 문단 마지막 줄 ('…pathways.') 아랫부분이 비쳐 표 제목 바로 위 (y 228.6 pt) 에서 다시 자름 · 300 dpi · 폭 그대로"
   },
   {
    "key": "tS2",
@@ -939,6 +940,6 @@
    "caption_below": false
   }
  ],
- "note_manual": "2026-12-18 — published version (ACS Energy Lett. 2026, 11, 4334–4342; Letter; 9 PDF pages, CC-BY 4.0) + SI (16 pp; Fig. S1–S8 · Table S1–S3 — every SI item the main text cites is present). Tool crops 17 (Fig. 1–6 · Fig. S1–S8 · Table S1–S3): all kept, none re-cut; 10 auto captions trimmed or completed (caption_fix: f1 f2 f4 f5 f6 fS3 fS8 tS1 tS2 tS3). Hand crops 20 text paragraphs (x…), every one opened at full resolution; x1a and x5c re-cut at the bottom edge. No equation crops: the paper prints no numbered equations (the SI defines graph metrics and the dilation rule in words only).",
+ "note_manual": "2026-12-18 — published version (ACS Energy Lett. 2026, 11, 4334–4342; Letter; 9 PDF pages, CC-BY 4.0) + SI (16 pp; Fig. S1–S8 · Table S1–S3 — every SI item the main text cites is present). Tool crops 17 (Fig. 1–6 · Fig. S1–S8 · Table S1–S3): all kept; tS1 re-cut at the top edge in the 12-18 check (stray fragment of the preceding line); 10 auto captions trimmed or completed (caption_fix: f1 f2 f4 f5 f6 fS3 fS8 tS1 tS2 tS3). Hand crops 20 text paragraphs (x…), every one opened at full resolution; x1a and x5c re-cut at the bottom edge. No equation crops: the paper prints no numbered equations (the SI defines graph metrics and the dilation rule in words only).",
  "key_note": "manual keys: x<main PDF page><letter> = main-text evidence paragraph · xS<SI page><letter> = SI evidence paragraph (src = SI file); page = PDF page (main PDF page 1 = printed p. 4334)"
 }

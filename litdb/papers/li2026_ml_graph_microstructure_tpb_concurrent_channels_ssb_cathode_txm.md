@@ -11,7 +11,7 @@
 > **저자**: Zebin Li ¹ · Shimao Deng ² · **Yijin Liu\*** ² · **Jia-Mian Hu\*** ¹ — ¹ Department of Materials Science and Engineering, University of Wisconsin–Madison · ² Walker Department of Mechanical Engineering, University of Texas at Austin — \* 교신 · *ACS Energy Lett.* **2026**, **11**, **4334–4342** (Letter · 호 6 [카드 해석 — 쪽 여백 내려받기 경로 '…/11/6/4334/…']) · 접수 2025-12-24 · 개정 2026-04-26 · 수락 2026-05-08 · 출판 2026-05-14 · © 2026 The Authors (CC-BY 4.0) · 연구비 = NSF CBET-2412157 / 2412156 · NSLS-II 18-ID (DE-SC0012704) · AFOSR FA9550-24-1-0159 · 원문 sha256 본문 `beb6a816…41214dc` · SI `040aa914…04d9e1c` (SDCP 판정 문서가 12-08 에 본 파일과 같다).
 > **SDCP 원고와의 관계**: SDCP 원고 (Manuscript_Wiley v13) ¶63 의 참고문헌 **[43]** 이 이 논문이다 (12-08 교체 · 옛 [43] Zhang 2026 Nat. Energy 를 대신함) — 판정 정본 = `kb/papers/sdcp_v13_citation_check_dft_dem_2026_12_08.md` §7 · 이 카드 §0-2.
 > **이웃 카드 (링크만)**: [`choi2018_fibsem_3d_composite_cathode_microstructure_tpb_pore_decomposition`](choi2018_fibsem_3d_composite_cathode_microstructure_tpb_pore_decomposition.md) (같은 'TPB' 낱말 · 그쪽은 **두 상** 경계 면적 · 3D FIB-SEM) · [`park2025_high_loading_cathode_cam_ratio_coordination_chemomechanics`](park2025_high_loading_cathode_cam_ratio_coordination_chemomechanics.md) (이 논문 ref 41 로 보임 · 배위수) · [`lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model`](lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model.md) (ref 44 · AM : SE 크기비 → TPB 밀도) · [`puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups`](puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups.md) (ref 40) · [`strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation`](strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation.md) · [`wang2025_miec_tis2_lps_three_phase_interface_lis_assb`](wang2025_miec_tis2_lps_three_phase_interface_lis_assb.md) (AM–SE–C 삼상 접점) · [`chang2026_li_percolation_interfacial_resistance_cathode_diagnostic`](chang2026_li_percolation_interfacial_resistance_cathode_diagnostic.md).
-> **크롭**: 그림 · 표 **37 장** (도구 17 = 그림 1–6 · 그림 S1–S8 · 표 S1–S3 · 다시 자른 것 0 · 자동 캡션 10 개 정리 + 손 크롭 20 = 근거 문단 · 식 크롭 0 — 번호 붙은 식이 없다) — `figures.json` · 판독 값은 이 카드 §3 에 방법과 함께 적었다.
+> **크롭**: 그림 · 표 **37 장** (도구 17 = 그림 1–6 · 그림 S1–S8 · 표 S1–S3 · 다시 자른 것 1 = 표 S1 (12-18 검수: 위 끝에 앞 문단 줄 조각이 비쳐 표 제목 바로 위에서 다시 자름) · 자동 캡션 10 개 정리 + 손 크롭 20 = 근거 문단 · 식 크롭 0 — 번호 붙은 식이 없다) — `figures.json` · 판독 값은 이 카드 §3 에 방법과 함께 적었다.
 
 ---
 
@@ -193,7 +193,7 @@
 
 ## 5. Figure set ★
 
-| 그림 | 쪽 | 내용 (패널 · 축 — 다시 확인함) | 크롭 |
+| 그림 | 쪽 | 내용 (패널 · 축 — 다시 확인함 · 축 범위 숫자는 모두 [판독]) | 크롭 |
 |---|---|---|---|
 | 그림 1 | p.4335 | (a) SSB 모식 (b) 다중 모달 영상 (사람 주석 상 + Ni K-edge) · 확대: TPB · 동시 Li⁺/e⁻ 통로 (c) ML 작업 흐름 (원 영상 → 분할 → 그래프 → 아래 작업) | `fig_1.png` (캡션 정리) |
 | 그림 2 | p.4336 | 시험 세트 예 한 장: 원 영상 · 사람 주석 (ground truth) · 상 분할 (번호 붙은 물체) · 그래프 구성 (노드 크기 = 물체 크기 · 간선 굵기 = 계면) — 범례 NMC · 흑연 · SSE · 배경 | `fig_2.png` (캡션 정리) |
@@ -207,7 +207,7 @@
 | 그림 S4 | SI p.8 | 그림 4a NMC #2–#8 의 에너지 분포 | `fig_S4.png` |
 | 그림 S5–S7 | SI p.9–11 | SOC · 불균일도 · 분극과 |r| 큰 네 지표 산점도 (S5 = NMC 이웃 · 가중 차수 · 근접 · 고유벡터 · S6 · S7 = 가중 차수 · 근접 · 고유벡터 · SSE 이웃) [판독] | `fig_S5.png` · `fig_S6.png` · `fig_S7.png` |
 | 그림 S8 | SI p.15 | TPB 1 개 (첫 줄) · 2 개 (둘째 줄) NMC 의 크기 ↔ 상태량 | `fig_S8.png` (캡션 정리) |
-| 표 S1 | SI p.12 | Welch t: p · Cohen d · 95 % CI (그림 4e–g · 5c–e) | `tab_S1.png` (캡션 정리) |
+| 표 S1 | SI p.12 | Welch t: p · Cohen d · 95 % CI (그림 4e–g · 5c–e) | `tab_S1.png` (캡션 정리 · 위 끝 다시 자름 12-18) |
 | 표 S2 · S3 | SI p.13 | 2 원 분산분석 (불균일도 · 분극) | `tab_S2.png` · `tab_S3.png` (캡션 정리) |
 
 글 크롭 20 장 (`txt_*`) — 위 각 절에 이름 · figures.json key x1a–xS15a.
@@ -230,7 +230,7 @@
 | TPB 삼각형 (NMC–SSE–흑연 서로 이웃) | 접촉 그래프의 AM–SE–CA 삼각형 수 (AM 마다) | 2D 에선 삼각형이 덜 보임 (저자도 3D 에선 있을 수 있다고 적음) |
 | 동시 Li⁺/e⁻ 통로 (NMC–SSE–NMC + NMC–흑연/직접–NMC) | AM 쌍마다 길이 2 경로가 SE 로도 · CA (또는 AM 직접) 로도 있는지 | 우리 도전재가 섬유면 '흑연 입자' 노드와 꼴이 다르다 |
 | 가중 차수 (가중치 = 근접 경계 화소) | AM 마다 접촉 면적 (또는 접촉 반지름) 합 | 2D 근접 화소 ≠ 3D 접촉 면적 (저자 본문은 'interface area' 라 부름) |
-| 근접 · 고유벡터 · 매개 중심성 | 3D 접촉망에서 그대로 계산 가능 | 그래프 크기 (떼어 낸 덩어리 8–12 노드 ↔ 우리 수천 입자) 가 중심성 값의 척도를 바꾼다 |
+| 근접 · 고유벡터 · 매개 중심성 | 3D 접촉망에서 그대로 계산 가능 | 그래프 크기 (떼어 낸 덩어리 8–12 노드 [판독] ↔ 우리 수천 입자) 가 중심성 값의 척도를 바꾼다 |
 
 ### 7-2. ★ 결과 전 대조 항목 (단계 7)
 - 우리 접촉망에서 **AM 마다 TPB 삼각형 수 분포 · 동시 통로를 가진 AM 비율 · 종류별 부분 배위수** 를 뽑아 두면, 이 논문의 '대부분 TPB 1–2 개 · 48/350 · 136/350 · NMC→SSE→NMC 이 가장 흔함' 이라는 **정성 꼴** 과 견줄 수 있다 (숫자 비교는 2D ↔ 3D 라 하지 않는다).
