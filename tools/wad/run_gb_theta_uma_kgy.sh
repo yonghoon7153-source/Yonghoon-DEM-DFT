@@ -35,6 +35,11 @@
 #     실행 중 표본 (카드 메모리 · 사용률 · 계산 프로세스) 이 실패하거나 꼴이 다르면 시각 · 실패 상태를 chain.log 에 한 줄 (멈추지 않는다 · GN P2-4).
 #     nvidia-smi 출력 (검사 · 시작 때 · 드라이버 직전 세 문턱 · 실행 중 표본) 은 다 임시 파일로 먼저 받고 바이트가 인쇄 가능한 ASCII · 줄바꿈만일 때만 셸 변수로 옮긴다
 #     (GP P2-3 — bash 명령 치환은 NUL 을 버려 'restr<NUL>icted.' 이 제한 문구 · '2<NUL>1' 이 21 로 읽혔다) · 아니면 문턱은 멈춤 · 실행 중 표본은 chain.log 에 실패 줄.
+#     GQ P1-1: 그 파일은 판독기 하나 (smi_read — od 한 번이 열기 · 읽기 · 바이트 검사까지) 로만 읽고 성공했을 때만 내용을 쓴다 — 옛 꼴은 tr | wc 로 검사하고 cat 으로 따로 읽어
+#     tr 실패를 wc 의 0 이 · cat 실패를 뒤의 printf 가 가렸다 (검사 직후 폴더가 사라지면 계산 프로세스 0 개 · 표본 31 이 3 으로 짧게 읽혀 통과) · 열기 · 읽기 · 검사 실패 = 문턱 멈춤 ·
+#     실행 중 표본은 chain.log 에 '못 읽음' 실패 줄 (CSV 에 안 씀) · 정상적인 빈 프로세스 표 (빈 파일) 는 읽음.
+#   무효 런 (카드 ⏩ 개정 5 · 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run · 사용자 12-18) = VOID_RUNS ('<폴더 이름> <봉인 sha256>' 줄마다 ·
+#     핀 생성기가 카드와 맞대 본다) — '봉인된 폴더' 검사에서 그 폴더는 봉인이 일반 파일이고 sha256 = 기록한 값일 때만 뺀다 (이름만 같고 봉인이 다르면 멈춤 · 다른 봉인이 숨지 못하게).
 #   코드 (GM P2-d) = 블록이 넘긴 PC (PIN_CODE 여섯 줄 '<sha256>  <경로>' 의 sha256) — --run 은 핀 여섯 (CODE_FILES · 핀 생성기가 드라이버 닫힘과 맞대 본다) 을
 #     계산 폴더 code/ 로 복사한 직후와 드라이버 바로 앞 (GPU 문턱 다음) 에 그 사본 목록의 sha256 = PC 를 본다 · 드라이버 · preflight 는 그 사본에서 돈다 ·
 #     드라이버에 --ckpt_sha256 = 원장 (CK) 을 넘긴다 (드라이버가 첫 평가 전에 결박 탐침과 같은 잣대를 본다).
@@ -51,7 +56,9 @@
 #   --run 은 결박 탐침을 다시 돌리지 않는다 (드라이버가 GPU 에서 실물 결박을 하고 첫 평가 전에 같은 잣대 v1_bind_probe_report 를 본다).
 #   제한 갈래의 '남의 계산 없음' 은 카드 합계 · 표본 (메모리 · 사용률 · 몇 초) 으로 미루어 본 것이다 — 표본 사이에 잠깐 도는 계산 · 메모리가 적고 사용률이 낮은 남의 프로세스는 못 가린다
 #   (사용자 결정 12-17 이 받은 한계 · 시작 뒤 경합은 지금처럼 막지 않고 표본만 · 실패한 표본은 chain.log 에 남길 뿐 멈추지 않는다) · GPU 독점 증명이 아니다 ·
-#   nvidia-smi 출력의 바이트 검사는 인쇄 가능한 ASCII · 줄바꿈 밖을 다 거부한다 (탭 · CR 도 — 진짜 nvidia-smi 출력에 없다고 본 것이다 · kgy 12-17 실측은 그 꼴). 실행기 자신은 worktree 에서 돈다 (bash 는 스크립트를 읽어 가며 돈다) — 코드 사본 대조는
+#   nvidia-smi 출력의 바이트 검사는 인쇄 가능한 ASCII · 줄바꿈 밖을 다 거부한다 (탭 · CR 도 — 진짜 nvidia-smi 출력에 없다고 본 것이다 · kgy 12-17 실측은 그 꼴) ·
+#   판독기 (smi_read) 는 od (coreutils · -An -v -tx1) 에 기댄다 — od 가 없거나 실패하거나 꼴이 다른 줄을 내면 '못 읽음' 으로 멈춘다 (안전한 쪽 · 거짓 멈춤일 수 있다) ·
+#   무효 런 빼기는 VOID_RUNS 의 이름 + 봉인 sha256 둘 다 맞을 때만이다 — 무효 런 폴더 안의 다른 기록 (로그 · done.txt) 은 보지 않는다 (그 폴더는 회수 · 판정하지 않는다). 실행기 자신은 worktree 에서 돈다 (bash 는 스크립트를 읽어 가며 돈다) — 코드 사본 대조는
 #   복사한 순간의 바이트가 핀과 같음을 보일 뿐 · 실행 중에 worktree 의 실행기를 고치면 막지 못한다.
 set -u
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a   # 원장 기준_체크포인트 sha256
@@ -65,6 +72,7 @@ BIND_T=600                                                               # 결�
 BIND_K=15                                                                # 결박 · 판 탐침이 TERM 을 받고도 안 끝나면 이만큼 뒤 KILL (초 · GM P3)
 UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5                                      # 제한 갈래 (사용자 결정 12-17): 사용률 표본마다 ≤ % (30 = 사용자 12-17 '30 % 로 올림' — kgy 바탕 13–20 %) · 표본 수 · 간격 (초)
 RESTRICTED_MSG='Process-level GPU information is restricted.'            # 제한 갈래를 여는 꼭 이 한 줄 (kgy 실측 12-17 · 종료 1)
+VOID_RUNS='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e'   # 무효 런 (카드 ⏩ 개정 5 · 사용자 12-18 · 핀 생성기가 카드와 맞댄다) — '<폴더 이름> <봉인 sha256>' 줄마다
 CODE_FILES="tools/wad/run_gb_theta_uma_kgy.sh tools/wad/gb_theta_uma.py tools/wad/gb_csl_bicrystal.py tools/wad/gb_rigid_separation.py tools/wad/relax_uma_d3.py tools/wad/se_sym_slab.py"
 V1REF=db/raw/dem_req03_gb_sep_010_398866                                 # 드라이버가 REPO 아래에서 대조하는 1 단계 정본 (code/ 사본에 같이 — 드라이버 상수가 지킨다)
 SESSION=gbthv1
@@ -122,7 +130,7 @@ except Exception as e:
 print("\n".join(lines))
 print("bind_secs=%d" % (time.time() - t0))
 sys.exit(0 if ok else 1)'
-VERS_LINE=""; GPU_LINE=""; GPU_MODE=""; CK_REL=""; PC=""; SMI_D=""
+VERS_LINE=""; GPU_LINE=""; GPU_MODE=""; CK_REL=""; PC=""; SMI_D=""; APPS=""; APPS_RC=1; APPS_RD=1
 
 say() { printf '%s\n' "$*"; }
 tilde() { case $1 in "$HOME"/*) printf '~%s' "${1#"$HOME"}";; "$HOME") printf '~';; *) printf '%s' "$1";; esac; }
@@ -132,17 +140,38 @@ smi_dir() {  # nvidia-smi 출력을 받을 임시 폴더 (GP P2-3 — 셸 변수
   [ -n "$SMI_D" ] && [ -d "$SMI_D" ] && return 0
   SMI_D=$(mktemp -d "${TMPDIR:-/tmp}/gbthv1smi.XXXXXX") || { SMI_D=""; say "⛔ nvidia-smi 출력을 받을 임시 폴더를 못 만들었다 — GPU 를 못 본다"; return 1; }
 }
-smi_text() {  # smi_text <파일> — 바이트가 다 인쇄 가능한 ASCII (0x20–0x7E) · 줄바꿈 (0x0A) 이다 (NUL · 탭 · CR · 제어 바이트 · 비 ASCII 가 없다 · GP P2-3 — bash 명령 치환은 NUL 을 버린다)
-  [ -f "$1" ] && [ "$(LC_ALL=C tr -d '\040-\176\n' < "$1" | wc -c)" -eq 0 ]
+smi_read() {  # smi_read <변수> <파일> — GQ P1-1: nvidia-smi 출력 파일을 od 하나로 한 번 읽어 바이트 검사 (인쇄 가능한 ASCII 0x20–0x7E · 줄바꿈 0x0A 만) 까지 하고
+  #   성공했을 때만 <변수> 에 그 바이트 그대로 (끝 줄바꿈도 그대로 — 명령 치환을 안 거쳐 표지가 필요 없다) · 반환 0 = 읽음 (빈 파일 = 빈 글 · 정상적인 빈 프로세스 표) ·
+  #   1 = 못 읽음 (열기 · 읽기 · od 실패 — 앞 몇 바이트만 내고 실패한 짧은 읽기도) · 2 = 바이트 검사 실패 (NUL · 탭 · CR · 제어 · 비 ASCII · GP P2-3) —
+  #   0 이 아니면 <변수> 는 빈 글 · 부르는 쪽은 반환 코드부터 본다 (옛 꼴: tr | wc 로 검사하고 cat 으로 따로 읽어 tr 실패를 wc 의 0 이 · cat 실패를 printf 가 가렸다)
+  local _h _b _e="" IFS=$' \t\n'
+  local -a _a=()
+  printf -v "$1" '%s' ""
+  _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2") || return 1
+  read -r -d '' -a _a <<< "$_h"
+  for _b in "${_a[@]}"; do
+    case $_b in 0a|2[0-9a-f]|[3-6][0-9a-f]|7[0-9a-e]) _e+="\\x$_b";; *) return 2;; esac
+  done
+  printf -v "$1" '%b' "$_e"
 }
-apps_q() {  # 계산 프로세스 조회 한 번 → APPS_RC (그 조회의 종료) · APPS_TXT (1 = 출력 바이트가 smi_text) · APPS (stdout · stderr 합친 출력 · 끝 줄바꿈 보존 — 표지 x 로 잡고 뗀다 · GN P2-3 ·
-  #   GP P2-3: 파일로 먼저 받고 smi_text 일 때만 셸 변수로 — 아니면 APPS 는 빈 글 · NUL 이 빠진 글이 제한 문구 · 프로세스 표로 안 읽힌다)
+smp_why() {  # smp_why <조회 종료> <smi_read 반환> — 실행 중 표본 실패 줄의 까닭 (종료 n · 못 읽음 · 꼴 다름 — GN P2-4 · GQ P1-1)
+  printf '종료 %s' "$1"
+  case $2 in 1) printf ' · 못 읽음';; *) [ "$1" = 0 ] && printf ' · 꼴 다름';; esac
+  return 0
+}
+apps_q() {  # 계산 프로세스 조회 한 번 → APPS_RC (그 조회의 종료) · APPS_RD (smi_read 반환 — 0 읽음 · 1 못 읽음 · 2 바이트 검사 실패) ·
+  #   APPS (stdout · stderr 합친 출력 · 끝 줄바꿈 그대로 · GN P2-3 — APPS_RD 가 0 일 때만 · 아니면 빈 글 · NUL 이 빠진 글 · 짧게 읽힌 글이 제한 문구 · 프로세스 표로 안 읽힌다)
   timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits > "$SMI_D/a" 2>&1; APPS_RC=$?
-  APPS=""; APPS_TXT=0
-  if smi_text "$SMI_D/a"; then APPS_TXT=1; APPS=$(cat -- "$SMI_D/a"; printf x); APPS=${APPS%x}; fi
+  smi_read APPS "$SMI_D/a"; APPS_RD=$?
 }
-restricted() {  # 제한 갈래: 종료 꼭 1 · 출력 = RESTRICTED_MSG 그대로 (끝 줄바꿈 0 개 또는 1 개만 — 빈 줄 더 · 빈칸 더 · 다른 줄은 아니다 · 사용자 결정 12-17 · GN P2-3)
-  [ "$APPS_RC" = 1 ] && { [ "$APPS" = "$RESTRICTED_MSG" ] || [ "$APPS" = "$RESTRICTED_MSG"$'\n' ]; }
+restricted() {  # 제한 갈래: 출력을 읽었다 (APPS_RD 0) · 종료 꼭 1 · 출력 = RESTRICTED_MSG 그대로 (끝 줄바꿈 0 개 또는 1 개만 — 빈 줄 더 · 빈칸 더 · 다른 줄은 아니다 · 사용자 결정 12-17 · GN P2-3)
+  [ "$APPS_RD" = 0 ] && [ "$APPS_RC" = 1 ] && { [ "$APPS" = "$RESTRICTED_MSG" ] || [ "$APPS" = "$RESTRICTED_MSG"$'\n' ]; }
+}
+void_seal() {  # void_seal <폴더 이름> — VOID_RUNS 에 그 이름이 꼭 한 줄이면 기록한 봉인 sha256 · 아니면 빈 글 (셸 내장만 — 바깥 명령 실패가 '무효 아님' 으로 새지 않게)
+  local n s v="" c=0
+  while read -r n s; do [ -n "$n" ] && [ "$n" = "$1" ] && { v=$s; c=$((c + 1)); }; done <<< "$VOID_RUNS"
+  [ "$c" = 1 ] && [[ $v =~ ^[0-9a-f]{64}$ ]] && printf '%s' "$v"
+  return 0
 }
 
 home_ok() {  # 홈 · ~/work/runs 의 실제 경로 = $HOME 글자 — 실제 경로는 화면에 안 찍는다
@@ -200,13 +229,18 @@ gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프�
   #   카드 합계 ≤ GPU_TOTAL_MAX · 표본 UTIL_N 개 (산술 반복 · UTIL_EVERY 초 간격 · sleep 실패 = 멈춤) 를 표본마다 한 조회 (memory.used,utilization.gpu) 로 —
   #   꼭 한 줄 · 칸 꼭 둘 · 칸마다 양끝 빈칸만 떼고 ^[0-9]{1,6}$ · 메모리 ≤ GPU_TOTAL_MAX · 사용률 ≤ UTIL_MAX · 유효 표본 3 개 → 통과 (GPU_MODE=restricted · 화면 '제한 갈래 ✓')
   #   비교는 다 '넘어야 통과' 꼴 ([ … -le … ] && … || 멈춤) — 비교 오류 (종료 2) 가 통과로 새지 않는다 (GN P2-3)
-  #   GP P2-3: nvidia-smi 출력 (카드 · 계산 프로세스 · 표본) 은 다 파일로 먼저 받고 smi_text (인쇄 가능한 ASCII · 줄바꿈만) 일 때만 셸 변수로 — NUL 이 빠진 글로 안 읽는다
-  local q n idx name used total np big unk s m u i nv=0 us=""
+  #   GP P2-3: nvidia-smi 출력 (카드 · 계산 프로세스 · 표본) 은 다 파일로 먼저 받고 인쇄 가능한 ASCII · 줄바꿈만일 때만 셸 변수로 — NUL 이 빠진 글로 안 읽는다
+  #   GQ P1-1: 그 파일은 smi_read 한 번 (열기 · 읽기 · 바이트 검사) 으로만 · 반환 코드부터 본다 — 못 읽음 · 짧게 읽고 실패 · 검사 실패는 다 멈춤
+  local q n idx name used total np big unk s m u i rd nv=0 us=""
   GPU_MODE=""
   smi_dir || return 1
   timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits > "$SMI_D/q" 2>/dev/null || { say "⛔ nvidia-smi 실패 (오류 또는 ${SMI_T} 초 넘김) — GPU 를 못 본다"; return 1; }
-  smi_text "$SMI_D/q" || { say "⛔ nvidia-smi 카드 조회 출력에 NUL · 제어 바이트 (인쇄 가능한 ASCII · 줄바꿈 밖) 가 있다 — GPU 를 못 본다 · 계속이면 이 화면을 보내 주세요"; return 1; }
-  q=$(cat -- "$SMI_D/q")
+  smi_read q "$SMI_D/q"; rd=$?
+  case $rd in
+    0) ;;
+    2) say "⛔ nvidia-smi 카드 조회 출력에 NUL · 제어 바이트 (인쇄 가능한 ASCII · 줄바꿈 밖) 가 있다 — GPU 를 못 본다 · 계속이면 이 화면을 보내 주세요"; return 1;;
+    *) say "⛔ nvidia-smi 카드 조회 출력을 못 읽었다 (열기 · 읽기 실패 — 짧게 읽힌 값을 쓰지 않는다 · GQ P1-1) — GPU 를 못 본다 · 계속이면 이 화면을 보내 주세요"; return 1;;
+  esac
   n=$(printf '%s\n' "$q" | grep -c .)
   [ "$n" = 1 ] || { say "⛔ 보이는 GPU $n 장 ≠ 1"; return 1; }
   IFS=, read -r idx name used total <<< "$q"
@@ -224,9 +258,13 @@ gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프�
       fi
       timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits > "$SMI_D/s" 2>/dev/null ||
         { say "⛔ GPU 표본 조회 실패 (표본 $i · 제한 갈래 · 메모리 + 사용률 · 오류 또는 ${SMI_T} 초 넘김) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
-      s=""; smi_text "$SMI_D/s" && { s=$(cat -- "$SMI_D/s"; printf x); s=${s%x}; }   # GP P2-3: NUL · 제어 바이트면 빈 글 (아래 정수 꼴에서 멈춘다)
-      s=${s%$'\n'}; m=""; u=""   # 꼭 한 줄 · 칸 꼭 둘 = 쉼표가 있고 두 칸이 다 정수 꼴 (줄바꿈 · 쉼표 · 빈칸이 칸에 더 들면 정수 꼴에서 떨어진다)
-      case $s in *,*) trim_sp m "${s%%,*}"; trim_sp u "${s#*,}";; esac
+      smi_read s "$SMI_D/s"; rd=$?; m=""; u=""   # GQ P1-1: 한 번 읽어 바이트 검사까지 — 반환 코드부터
+      case $rd in
+        0) s=${s%$'\n'}   # 꼭 한 줄 · 칸 꼭 둘 = 쉼표가 있고 두 칸이 다 정수 꼴 (줄바꿈 · 쉼표 · 빈칸이 칸에 더 들면 정수 꼴에서 떨어진다)
+           case $s in *,*) trim_sp m "${s%%,*}"; trim_sp u "${s#*,}";; esac;;
+        2) ;;   # GP P2-3: NUL · 제어 바이트 — 칸이 빈 채 아래 정수 꼴에서 멈춘다 (문구 그대로)
+        *) say "⛔ GPU 표본 출력을 못 읽었다 (표본 $i · 제한 갈래 · 열기 · 읽기 실패 — 짧게 읽힌 값을 쓰지 않는다 · GQ P1-1) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1;;
+      esac
       { int6 "$m" && int6 "$u"; } ||
         { say "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 $i · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }
       us="$us${us:+ · }$m/$u"
@@ -241,8 +279,12 @@ gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프�
     say "  GPU    제한 갈래 ✓ — $GPU_LINE (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 문턱 합계 · 표본마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX %)"
     return 0
   fi
-  [ "$APPS_RC" = 0 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (종료 $APPS_RC · 오류 또는 ${SMI_T} 초 넘김 — 제한 갈래는 종료 1 + 꼭 그 한 줄일 때만)"; return 1; }
-  [ "$APPS_TXT" = 1 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 출력에 NUL · 제어 바이트 (인쇄 가능한 ASCII · 줄바꿈 밖) 가 있다 — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1; }   # GP P2-3
+  [ "$APPS_RC" = 0 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (종료 $APPS_RC$(case $APPS_RD in 0) ;; 2) echo ' · 출력에 NUL · 제어 바이트';; *) echo ' · 출력 못 읽음';; esac) · 오류 또는 ${SMI_T} 초 넘김 — 제한 갈래는 종료 1 + 꼭 그 한 줄일 때만)"; return 1; }
+  case $APPS_RD in   # GQ P1-1: 반환 코드부터 — 읽었을 때만 프로세스 표로 본다 (못 읽은 출력을 빈 표로 읽지 않는다)
+    0) ;;
+    2) say "⛔ nvidia-smi 계산 프로세스 조회 출력에 NUL · 제어 바이트 (인쇄 가능한 ASCII · 줄바꿈 밖) 가 있다 — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1;;   # GP P2-3
+    *) say "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다 (열기 · 읽기 실패 — 빈 표로 읽지 않는다 · GQ P1-1) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1;;
+  esac
   # GL R17 (agy C-P3-1): 빈 줄이 아닌 줄은 다 '정수, 정수' 여야 한다 — 쉼표 없는 [N/A] · 'Insufficient Permissions' 같은 줄을 빈 목록으로 읽지 않는다
   np=$(printf '%s\n' "$APPS" | awk 'NF > 0 {c++} END {print c + 0}')
   big=$(printf '%s\n' "$APPS" | awk -v m="$GPU_PROC_MAX" '/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ { split($0, f, ","); if (f[2] + 0 >= m) c++ } END {print c + 0}')
@@ -282,8 +324,8 @@ argv_is() {  # argv_is <pid> <argv[1] 끝> <argv[2]> [argv[3]] — /proc 의 인
   [ "${#a[@]}" -ge 3 ] && case ${a[1]} in *"$2") true;; *) false;; esac && [ "${a[2]}" = "$3" ] && { [ -z "${4:-}" ] || [ "${a[3]:-}" = "$4" ]; }
 }
 
-dup_ok() {  # $1 = check | run — 두 번째 사본 · 이전 런
-  local x d
+dup_ok() {  # $1 = check | run — 두 번째 사본 · 이전 런 (봉인된 폴더 가운데 무효 런 — 이름이 VOID_RUNS 에 있고 봉인이 일반 파일 · sha256 = 기록한 값 — 만 뺀다 · 카드 개정 5)
+  local x d f n v nvoid=0
   if [ "$1" = check ] && tmux has-session -t "=$SESSION" 2>/dev/null; then
     say "⛔ tmux 세션 $SESSION 이 이미 있다 — 두 번째 사본을 띄우지 않는다 (감시 화면을 보내 주세요)"; return 1
   fi
@@ -297,15 +339,20 @@ dup_ok() {  # $1 = check | run — 두 번째 사본 · 이전 런
     [ "$x" = "$$" ] && continue
     if argv_is "$x" /run_gb_theta_uma_kgy.sh --run; then say "⛔ 다른 θ V1 실행기가 돈다 (PID $x) — 두 번째 사본을 띄우지 않는다"; return 1; fi
   done
-  if [ -n "$(ls -d "$RUNS"/"${SESSION}"_*/out/v1_uma_energies.json 2>/dev/null)" ]; then
-    say "⛔ 봉인된 $SESSION 폴더가 이미 있다 — 다시 내지 않는다 (봉인은 한 번)"; return 1
-  fi
+  for f in "$RUNS"/"${SESSION}"_*/out/v1_uma_energies.json; do   # 봉인된 폴더 (봉인 이름이 있으면 — 링크 · 깨진 링크도 센다)
+    [ -e "$f" ] || [ -L "$f" ] || continue
+    n=${f%/out/v1_uma_energies.json}; n=${n##*/}; v=$(void_seal "$n")
+    if [ -n "$v" ] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" 2>/dev/null | cut -c1-64)" = "$v" ]; then
+      say "  무효   ~/work/runs/$n — 봉인 = 기록한 무효 봉인 ${v:0:16}… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 봉인된 폴더 검사에서 뺀다"; nvoid=$((nvoid + 1)); continue
+    fi
+    say "⛔ 봉인된 $SESSION 폴더가 이미 있다 (~/work/runs/$n${v:+ — 무효 목록의 이름인데 봉인이 기록한 무효 봉인이 아니다 (일반 파일 · sha256)}) — 다시 내지 않는다 (봉인은 한 번)"; return 1
+  done
   for d in "$RUNS"/"${SESSION}"_*/; do
     [ -d "$d" ] || continue
     [ "$1" = run ] && [ "${d%/}" = "${R:-}" ] && continue
     [ -s "$d/done.txt" ] || { say "⛔ 끝나지 않은 $SESSION 폴더가 있다 (~/work/runs/$(basename "$d")) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)"; return 1; }
   done
-  say "  사본   tmux $SESSION · 도는 θ V1 드라이버 · 실행기 · 봉인된 폴더 · 끝나지 않은 폴더 없음 ✓"
+  say "  사본   tmux $SESSION · 도는 θ V1 드라이버 · 실행기 · 봉인된 폴더 (무효 런 $nvoid 빼고) · 끝나지 않은 폴더 없음 ✓"
 }
 
 code_list() {  # $1 = 뿌리 — 핀 여섯 (CODE_FILES 차례) 의 '<sha256>  <경로>' 줄 (블록 PIN_CODE 와 같은 꼴) · 못 읽으면 1
@@ -426,19 +473,20 @@ run() {
   # 표본 · 한도 감시 — sleep 을 자식으로 두고 wait (TERM 이 오면 바로 깨어 그 sleep 을 지우고 끝 · 남는 sleep 없음 · agy C-P3-2)
   #   프로세스 표본이 제한 문구 (종료 1 · 바이트 그대로 그 한 줄) 면 그 표본 대신 카드 사용률 (gpu_util.csv) — 사용자 결정 12-17 · 멈추지 않는다 (시작 뒤 경합은 표본만)
   #   GN P2-4: 표본 조회가 실패하거나 꼴 ('정수, 정수' 한 줄) 이 다르면 그 표본은 csv 에 안 넣고 시각 · 무엇 · 종료를 chain.log 에 (smp_fail · 조용히 0 개로 끝나지 않게)
-  #   GP P2-3: 표본도 파일로 먼저 받고 smi_text 일 때만 셸 변수로 — NUL · 제어 바이트면 그 표본은 '꼴 다름' (카드) · 'NUL · 제어 바이트' (계산 프로세스) 로 chain.log 에
+  #   GP P2-3: 표본도 파일로 먼저 받고 바이트 검사를 넘을 때만 셸 변수로 — NUL · 제어 바이트면 그 표본은 '꼴 다름' (카드) · 'NUL · 제어 바이트' (계산 프로세스) 로 chain.log 에
+  #   GQ P1-1: 표본 파일도 smi_read 한 번 — 못 읽으면 (열기 · 읽기 실패 · 짧은 읽기) 그 표본은 CSV 에 안 쓰고 chain.log 에 '못 읽음' (멈추지 않는다)
   ( sp=""; trap '[ -n "$sp" ] && kill "$sp" 2>/dev/null; exit 0' TERM   # SMI_D = 드라이버 직전 gpu_ok 가 만든 폴더 (못 만들면 그 문턱에서 멈췄다 · 그새 지워지면 표본마다 chain.log 에 실패 줄)
     while :; do
-      timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits > "$SMI_D/m" 2>/dev/null; gc=$?; g=""; smi_text "$SMI_D/m" && g=$(cat -- "$SMI_D/m")
-      if [ "$gc" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpumem.csv; else smp_fail "카드 메모리 (종료 $gc$([ "$gc" = 0 ] && echo ' · 꼴 다름'))"; fi
+      timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits > "$SMI_D/m" 2>/dev/null; gc=$?; smi_read g "$SMI_D/m"; rd=$?; g=${g%$'\n'}
+      if [ "$gc" = 0 ] && [ "$rd" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpumem.csv; else smp_fail "카드 메모리 ($(smp_why "$gc" "$rd"))"; fi
       apps_q
       if restricted; then
-        timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader,nounits > "$SMI_D/u" 2>/dev/null; gc=$?; g=""; smi_text "$SMI_D/u" && g=$(cat -- "$SMI_D/u")
-        if [ "$gc" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpu_util.csv; else smp_fail "카드 사용률 (제한 갈래 · 종료 $gc$([ "$gc" = 0 ] && echo ' · 꼴 다름'))"; fi
-      elif [ "$APPS_RC" = 0 ] && [ "$APPS_TXT" = 1 ]; then
+        timeout -k "$SMI_K" "$SMI_T" nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader,nounits > "$SMI_D/u" 2>/dev/null; gc=$?; smi_read g "$SMI_D/u"; rd=$?; g=${g%$'\n'}
+        if [ "$gc" = 0 ] && [ "$rd" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpu_util.csv; else smp_fail "카드 사용률 (제한 갈래 · $(smp_why "$gc" "$rd"))"; fi
+      elif [ "$APPS_RC" = 0 ] && [ "$APPS_RD" = 0 ]; then
         printf '%s\n' "$APPS" | awk -F', *' -v p="$DPID" '$1 == p { print "ours, " $2 }' >> gpu_ours.csv
       else
-        smp_fail "계산 프로세스 (종료 $APPS_RC$([ "$APPS_TXT" = 1 ] || echo ' · NUL · 제어 바이트'))"
+        smp_fail "계산 프로세스 (종료 $APPS_RC$(case $APPS_RD in 0) ;; 2) echo ' · NUL · 제어 바이트';; *) echo ' · 못 읽음';; esac))"
       fi
       sleep "$SMI_EVERY" & sp=$!; wait "$sp"; sp=""
     done ) & SMI=$!
@@ -495,7 +543,17 @@ selftest() {  # 가짜 HOME · python · nvidia-smi · tmux · sha256sum + 이 �
 #   util_fail · util_multi (두 줄) · util_hang (TERM 무시 30 초 · 끝나면 util_after) — 표본 조회 (memory.used,utilization.gpu) · 옛 사용률 단독 조회 (utilization.gpu) 둘 다
 #   (옛 단독 조회는 고치기 전 실행기에 같은 시험을 돌려 빨간불을 보려고 남긴다 · GN P1-2) · run_mem_fail · run_util_fail · run_apps_fail = 실행 중 (driver.pid 뒤) 표본 조회 실패 ·
 #   run_mem_garbage · run_util_garbage = 실행 중 표본이 종료 0 인데 꼴이 다름 (GN P2-4) ·
-#   run_mem_raw · run_util_raw · run_apps_raw = 실행 중 (driver.pid 뒤) 표본 출력을 이 파일 바이트 그대로 (NUL 포함 · run_apps_raw 의 PID 는 드라이버 PID 로 · GQ-B)
+#   run_mem_raw · run_util_raw · run_apps_raw = 실행 중 (driver.pid 뒤) 표본 출력을 이 파일 바이트 그대로 (NUL 포함 · run_apps_raw 의 PID 는 드라이버 PID 로 · GQ-B) ·
+#   GR-B (GQ P1-1): busy_only = 카드 조회 n 번째만 9,000 MiB · apps_at = 계산 프로세스 조회 n 번째만 apps_at_out 바이트 그대로 (종료 apps_at_rc · 기본 0) ·
+#   smi_gone = '<이름> <몇 번째|all>' — 그 이름의 출력 파일 (gbthv1smi.*/<이름>) 을 다 쓴 뒤 그 폴더를 옮긴다 (판독 전에 사라짐 = 열기 실패)
+gone() {
+  [ -s "$M/smi_gone" ] || return 0
+  local o g k n; o=\$(readlink /proc/\$\$/fd/1 2>/dev/null); case \$o in */gbthv1smi.*/*) ;; *) return 0;; esac
+  read -r g k < "$M/smi_gone"; [ "\${o##*/}" = "\$g" ] || return 0
+  n=\$(( \$(cat "$M/gonec" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "$M/gonec"; [ "\$k" = all ] || [ "\$k" = "\$n" ] || return 0
+  mv -- "\${o%/*}" "$T/gone.\$n.\$\$" 2>/dev/null; return 0
+}
+trap gone EXIT
 case "\$*" in
   *--query-gpu=index,name,memory.used,memory.total*)
     [ -e "$M/smi_fail" ] && exit 9
@@ -503,7 +561,7 @@ case "\$*" in
     [ -e "$M/smi_termign" ] && { trap '' TERM; sleep 30; touch "$M/smi_after"; }
     n=\$(( \$(cat "$M/qcount" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "$M/qcount"
     if [ -s "$M/code_drift_at" ] && [ "\$n" = "\$(cat "$M/code_drift_at")" ]; then for f in "$H"/work/runs/gbthv1_*/code/tools/wad/relax_uma_d3.py; do echo '# drift' >> "\$f"; done; fi
-    if [ -s "$M/busy_after" ] && [ "\$n" -gt "\$(cat "$M/busy_after")" ]; then echo "0, NVIDIA GeForce RTX 3090, 9000, 24576"; else cat "$M/gpu"; fi;;
+    if { [ -s "$M/busy_after" ] && [ "\$n" -gt "\$(cat "$M/busy_after")" ]; } || { [ -s "$M/busy_only" ] && [ "\$n" = "\$(cat "$M/busy_only")" ]; }; then echo "0, NVIDIA GeForce RTX 3090, 9000, 24576"; else cat "$M/gpu"; fi;;
   *--query-gpu=index,name,driver_version,memory.total*) [ -s "$M/node_hang" ] && sleep "\$(cat "$M/node_hang")"; awk -F', ' '{print \$1 ", " \$2 ", 550.00, " \$4 " MiB"}' "$M/gpu";;
   *--query-gpu=index,memory.used*) [ -e "$M/run_mem_fail" ] && exit 9; [ -e "$M/run_mem_garbage" ] && { echo "[N/A]"; exit 0; }; [ -s "$M/samp_hang" ] && sleep "\$(cat "$M/samp_hang")"
     [ -s "$M/run_mem_raw" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && { cat "$M/run_mem_raw"; exit 0; }
@@ -524,6 +582,7 @@ case "\$*" in
     [ -e "$M/run_apps_fail" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && exit 9
     [ -s "$M/run_apps_raw" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && { sed "s/PID/\$(cat "$H"/work/runs/gbthv1_*/driver.pid | head -1)/" "$M/run_apps_raw"; exit 0; }
     a=\$(( \$(cat "$M/acount" 2>/dev/null || echo 0) + 1 )); echo "\$a" > "$M/acount"
+    if [ -s "$M/apps_at" ] && [ "\$a" = "\$(cat "$M/apps_at")" ]; then cat "$M/apps_at_out"; exit "\$(cat "$M/apps_at_rc" 2>/dev/null || echo 0)"; fi
     if [ -s "$M/apps_restricted" ] && [ "\$a" -gt "\$(cat "$M/apps_restricted_after" 2>/dev/null || echo 0)" ]; then
       if [ -e "$M/apps_restricted_err" ]; then cat "$M/apps_restricted" >&2; else cat "$M/apps_restricted"; fi; exit "\$(cat "$M/apps_restricted_rc" 2>/dev/null || echo 1)"
     fi
@@ -607,7 +666,8 @@ EOF
       "$M/smi_termign" "$M/smi_after" "$M/code_drift_at" "$M/apps_restricted" "$M/apps_restricted_rc" "$M/apps_restricted_err" "$M/ucount" \
       "$M/util_fail" "$M/util_multi" "$M/util_hang" "$M/util_after" "$M/bind_after" "$M/drv_args" \
       "$M/smem" "$M"/sraw_* "$M/acount" "$M/apps_restricted_after" "$M/run_mem_fail" "$M/run_util_fail" "$M/run_apps_fail" "$M/run_mem_garbage" "$M/run_util_garbage" "$M/sleep_fail" "$T/bin/seq" "$T/bin/sleep" \
-      "$M/run_mem_raw" "$M/run_util_raw" "$M/run_apps_raw"
+      "$M/run_mem_raw" "$M/run_util_raw" "$M/run_apps_raw" \
+      "$M/rdx" "$M/rdxc" "$T/bin/od" "$T/bin/cat" "$T/bin/tr" "$M/apps_at" "$M/apps_at_out" "$M/apps_at_rc" "$M/smi_gone" "$M/gonec" "$M/busy_only"
     echo 0 > "$M/util"
   }
   dummy() { "$@" > /dev/null 2>&1 & echo $! >> "$M/dummies"; }   # 두 번째 사본 흉내 (EXIT 에서 PID 로 정리)
@@ -959,6 +1019,116 @@ EOF
   ck r44d '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 사용률 \(제한 갈래 · 종료 0 · 꼴 다름\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_util.csv" ]'; reset; rm -rf "$H/work/runs"
   printf 'PID, 15\00030\n' > "$M/run_apps_raw"; id=20261216_000054; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
   ck r44e '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 계산 프로세스 \(종료 0 · NUL · 제어 바이트\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_ours.csv" ]'; reset; rm -rf "$H/work/runs"
+  # ── GR-B (Codex GQ P1-1 · 사용자 12-18 '셋 다 권고대로'): nvidia-smi 출력 파일은 판독기 하나 (smi_read — od 한 번이 열기 · 읽기 · 바이트 검사) 로만 읽고 반환 코드부터 본다 —
+  #   짧게 읽고 실패 (c67b · c67c · r45g · r45h · r45i) · 읽기 오류 (c67d · r45 · r45b) · 검사 도구 실패 (c67e · r45d) · 검사 직후 폴더 사라짐 (c67f · r45c) · 판독 전에 폴더 사라짐 = 열기 실패 (c67g–c67i) ·
+  #   od 가 꼴 다른 줄 · 실패 (c67k · c67l) 는 다 멈춤 · 드라이버 0 번 (세 지점: --check · 실행 시작 · 드라이버 직전) · 정상적인 빈 프로세스 표는 지나감 (c67j) · 실행 중 표본은 chain.log '못 읽음' · CSV 에 안 씀 (r46–r46c)
+  #   대조 (Codex 그대로 · 옛 판도 멈춤): c67 (gpu_io normal · 셋째 표본 31 %) · r45e (busy_last) · r45f (nul_last)
+  #   (옛 실행기에 붙이면 대조 셋 · c67j 밖은 다 빨갛다 — tr | wc 로 검사하고 cat 으로 따로 읽어 tr · cat 실패를 가렸다 · Codex B/gpu_run.json · B/gpu_io.json)
+  local od_real cat_real tr_real vd vs RV
+  od_real=$(command -v od); cat_real=$(command -v cat); tr_real=$(command -v tr)
+  cat > "$M/rdwrap" <<EOF
+#!/bin/bash
+# 가짜 판독 도구 (od · cat · tr 한 글 — 이름으로 갈린다 · GQ P1-1 시험): $M/rdx = '<꼴> <이름> <몇 번째|all> <바이트> [run]' — 그 nvidia-smi 출력 파일 (gbthv1smi.*/<이름>) 을 읽을 때
+#   err  = n 번째 읽기 (cat · od) 가 앞 <바이트> 바이트만 내고 종료 1 (짧게 읽고 실패 · Codex gpu_io short_error · gpu_run read_error)
+#   chk  = n 번째 바이트 검사 · 판독 (tr · od) 이 아무것도 안 내고 종료 1 (Codex gpu_run tr_error)
+#   drop = n 번째 바이트 검사 · 판독 (tr · od) 이 끝까지 읽은 바로 뒤 그 폴더를 옮김 (Codex gpu_run drop_a — 검사 직후 사라짐)
+#   run  = driver.pid 가 생긴 뒤 (실행 중 표본) 의 읽기만 센다 · 그 밖은 진짜 도구
+me=\${0##*/}; case \$me in od) real=$od_real;; cat) real=$cat_real;; *) real=$tr_real;; esac
+f=""; if [ "\$me" = cat ]; then [ \$# = 2 ] && [ "\$1" = -- ] && f=\$2; else f=\$(readlink /proc/\$\$/fd/0 2>/dev/null); fi
+[ -n "\$f" ] && [ -s "$M/rdx" ] || exec "\$real" "\$@"
+read -r mode b k nb when < "$M/rdx"
+case \$f in */gbthv1smi.*/"\$b") ;; *) exec "\$real" "\$@";; esac
+case "\$mode:\$me" in err:cat|err:od|chk:tr|chk:od|drop:tr|drop:od) ;; *) exec "\$real" "\$@";; esac
+if [ "\$when" = run ]; then ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 || exec "\$real" "\$@"; fi
+n=\$(( \$($cat_real "$M/rdxc" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "$M/rdxc"
+[ "\$k" = all ] || [ "\$k" = "\$n" ] || exec "\$real" "\$@"
+case \$mode in
+  err) if [ "\$me" = cat ]; then head -c "\$nb" -- "\$f"; else head -c "\$nb" | "\$real" "\$@"; fi; exit 1;;
+  chk) exit 1;;
+  drop) "\$real" "\$@"; rc=\$?; mv -- "\${f%/*}" "$T/dropped.\$n.\$\$" 2>/dev/null; exit \$rc;;
+esac
+exec "\$real" "\$@"
+EOF
+  rdx() { local x; printf '%s\n' "$*" > "$M/rdx"; rm -f "$M/rdxc"; for x in od cat tr; do cp "$M/rdwrap" "$T/bin/$x" && chmod +x "$T/bin/$x"; done; }
+  busy_a() { echo "$1" > "$M/apps_at"; printf '233, 2500\n' > "$M/apps_at_out"; }   # n 번째 계산 프로세스 조회만 남의 계산 2,500 MiB (Codex busy_last 꼴)
+  nul_a() { echo "$1" > "$M/apps_at"; printf 'Process-level GPU information is restr\0icted.\n' > "$M/apps_at_out"; echo 1 > "$M/apps_at_rc"; }   # n 번째만 NUL 든 제한 문구 · 종료 1 (Codex nul_last 꼴)
+  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n31\n' > "$M/util"; sx bash "$RU" --check
+  ck c67 '[ $rc = 1 ] && grep -q "표본 (메모리 MiB / 사용률 %) 8000/0 · 8000/0 · 8000/31 · 제한 갈래 문턱" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # 대조 (Codex gpu_io normal)
+  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n31\n' > "$M/util"; rdx err s 3 7; sx bash "$RU" --check
+  ck c67b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 출력을 못 읽었다 (표본 3 · 제한 갈래 · 열기 · 읽기 실패" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out" && ! grep -q "8000/3" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex gpu_io short_error ('8000, 3' 만 읽고 종료 1)
+  echo "0, NVIDIA GeForce RTX 3090, 9000, 24576" > "$M/gpu"; rdx err q 1 30; sx bash "$RN" --check
+  ck c67c '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다 (열기 · 읽기 실패" "$T/out" && ! grep -q "검사 다 통과" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # 카드 9,000 → '…, 90' 까지만 읽고 종료 1
+  printf '233, 2500\n' > "$M/apps"; rdx err a 1 0; sx bash "$RN" --check
+  ck c67d '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다 (열기 · 읽기 실패" "$T/out" && ! grep -q "계산 프로세스 0 개" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex read_error (--check)
+  printf 'Process-level GPU information is restr\0icted.\n' > "$M/apps_restricted"; rdx chk a 1 0; sx bash "$RU" --check
+  ck c67e '[ $rc = 1 ] && ! grep -q "제한 갈래 ✓" "$T/out" && grep -q "계산 프로세스 조회 실패 (종료 1 · 출력 못 읽음" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex tr_error (--check)
+  printf '233, 2500\n' > "$M/apps"; rdx drop a 1 0; sx bash "$RN" --check
+  ck c67f '[ $rc = 1 ] && grep -q "계산 프로세스 1 개 · 문턱" "$T/out" && grep -q "넘는 프로세스 1" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex drop_a (--check · 검사 직후 사라짐)
+  echo "q 1" > "$M/smi_gone"; sx bash "$RN" --check; ck c67g '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
+  echo "a 1" > "$M/smi_gone"; sx bash "$RN" --check; ck c67h '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
+  RQ; echo "s 2" > "$M/smi_gone"; sx bash "$RU" --check; ck c67i '[ $rc = 1 ] && grep -q "⛔ GPU 표본 출력을 못 읽었다 (표본 2 · " "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
+  sx bash "$RN" --check; ck c67j '[ $rc = 0 ] && grep -qx "  GPU    NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 0 개 ✓ (문턱 합계 ≤ 8000 · 프로세스마다 < 1024 MiB)" "$T/out"'; reset   # 정상적인 빈 프로세스 표 (양성)
+  printf '#!/bin/bash\necho " zz 0a"\n' > "$T/bin/od"; chmod +x "$T/bin/od"; sx bash "$RN" --check
+  ck c67k '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력에 NUL · 제어 바이트" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # od 가 꼴 다른 칸을 냄 → 검사 실패
+  printf '#!/bin/bash\nexit 127\n' > "$T/bin/od"; chmod +x "$T/bin/od"; sx bash "$RN" --check
+  ck c67l '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # od 없음 · 실패 → 못 읽음 (안전한 쪽)
+  # 실행 — 시작 때 문턱 (r45 · r45h) · 드라이버 직전 문턱 (r45b · r45c · r45d · r45g · r45i) 의 판독 실패 → 드라이버 0 번 · 대조 (r45e busy_last · r45f nul_last)
+  busy_a 1; rdx err a 1 0; id=20261216_000060; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45 '[ $rc = 2 ] && grep -q "검사 거부 — ⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=- DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
+    ! grep -q -- "--device cuda" "$M/drv_args" 2>/dev/null'; reset; rm -rf "$H/work/runs"
+  busy_a 2; rdx err a 2 0; id=20261216_000061; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45b '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=0 DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
+    [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] && grep -q "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"   # Codex read_error
+  busy_a 2; rdx drop a 2 0; id=20261216_000062; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45c '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] &&
+    grep -q "넘는 프로세스 1" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"   # Codex drop_a
+  RQ; nul_a 2; rdx chk a 2 0; id=20261216_000063; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r45d '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] &&
+    grep -q "계산 프로세스 조회 실패 (종료 1 · 출력 못 읽음" "$r/gates.txt" && [ "$(grep -c "^  GPU    제한 갈래 ✓ — " "$r/gates.txt")" = 1 ]'; reset; rm -rf "$H/work/runs"   # Codex tr_error
+  busy_a 2; id=20261216_000064; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45e '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && grep -q "넘는 프로세스 1" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"   # 대조 (Codex busy_last)
+  RQ; nul_a 2; id=20261216_000065; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r45f '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && grep -q "계산 프로세스 조회 실패 (종료 1 " "$r/gates.txt"'; reset; rm -rf "$H/work/runs"   # 대조 (Codex nul_last)
+  RQ; printf '8000\n' > "$M/smem"; printf '0\n0\n0\n0\n0\n31\n' > "$M/util"; rdx err s 6 7; id=20261216_000066; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r45g '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] &&
+    grep -q "⛔ GPU 표본 출력을 못 읽었다 (표본 3 · 제한 갈래" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"   # 드라이버 직전 셋째 표본 31 → '8000, 3' 까지만
+  echo 1 > "$M/busy_only"; rdx err q 1 30; id=20261216_000067; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45h '[ $rc = 2 ] && grep -q "검사 거부 — ⛔ nvidia-smi 카드 조회 출력을 못 읽었다" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && ! grep -q -- "--device cuda" "$M/drv_args" 2>/dev/null'; reset; rm -rf "$H/work/runs"
+  echo 2 > "$M/busy_only"; rdx err q 2 30; id=20261216_000068; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r45i '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ] && [ "$(grep -c -- "--device cuda" "$M/drv_args" 2>/dev/null)" = 0 ] &&
+    grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+  # 실행 중 표본 판독 실패 — 멈추지 않고 chain.log 에 '못 읽음' 줄 · CSV 에 안 씀 (카드 메모리 r46 · 사용률 r46b · 계산 프로세스 r46c)
+  rdx err m all 5 run; id=20261216_000069; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r46 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 메모리 \(종료 0 · 못 읽음\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpumem.csv" ]'; reset; rm -rf "$H/work/runs"
+  RQ; rdx err u all 4 run; id=20261216_000070; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  ck r46b '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 카드 사용률 \(제한 갈래 · 종료 0 · 못 읽음\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_util.csv" ]'; reset; rm -rf "$H/work/runs"
+  rdx err a all 0 run; id=20261216_000071; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
+  ck r46c '[ $rc = 0 ] && grep -qE "^\[[0-9-]+ [0-9:]+\] GPU 표본 실패 — 계산 프로세스 \(종료 0 · 못 읽음\) \(실행 중 · 멈추지 않는다\)$" "$r/chain.log" && [ ! -s "$r/gpu_ours.csv" ]'; reset; rm -rf "$H/work/runs"
+  # ── 무효 런 (카드 ⏩ 개정 5 · 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run · 사용자 12-18): '봉인된 폴더' 검사에서 무효 런은 이름 + 봉인 sha256 (일반 파일) 이 VOID_RUNS 와 맞을 때만 뺀다 —
+  #   맞음 → 검사 · 실행 지나감 (c68 · r47) · 이름만 같고 봉인 다름 (c68b · r47b) · 무효 + 다른 봉인 폴더 (c68c) · 봉인이 링크 (c68d) · 같은 이름이 목록에 둘 (c68f) 은 멈춤 ·
+  #   이 파일 그대로 (진짜 무효 런 이름 gbthv1_20261218_091154) 에 다른 봉인 → 멈춤 '무효 목록의 이름' (c68e — 진짜 목록이 걸렸다) · 봉인 이름이 깨진 링크인 폴더도 센다 (c68g)
+  vd=$H/work/runs/gbthv1_20000101_000002; mkdir -p "$vd/out"; printf '{"void": "test seal"}\n' > "$vd/out/v1_uma_energies.json"; echo "RC=0 WALL_S=46 START=x END=y PREFLIGHT_RC=0 DRIVER_RC=0" > "$vd/done.txt"
+  vs=$("$sha_real" < "$vd/out/v1_uma_energies.json" | cut -c1-64); RV=$RT/tools/wad/run_gb_theta_uma_kgy_void.sh
+  sed "s/^VOID_RUNS='[^']*'/VOID_RUNS='gbthv1_20000101_000002 $vs'/" "$RN" > "$RV"
+  sx bash "$RV" --check
+  ck c68 '[ $rc = 0 ] && grep -qF "  무효   ~/work/runs/gbthv1_20000101_000002 — 봉인 = 기록한 무효 봉인 ${vs:0:16}… (카드 개정 5" "$T/out" && grep -q "봉인된 폴더 (무효 런 1 빼고)" "$T/out" && grep -q "검사 다 통과" "$T/out"'; reset
+  id=20261216_000072; r=$H/work/runs/gbthv1_$id; sx bash "$RV" --run "$id" "$PCX"
+  ck r47 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && grep -qF "  무효   ~/work/runs/gbthv1_20000101_000002 — 봉인 = 기록한 무효 봉인" "$r/gates.txt" && [ "$("$sha_real" < "$vd/out/v1_uma_energies.json" | cut -c1-64)" = "$vs" ]'
+  rm -rf "$r"; printf '{"void": "other seal"}\n' > "$vd/out/v1_uma_energies.json"; sx bash "$RV" --check
+  ck c68b '[ $rc = 1 ] && grep -qF "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20000101_000002 — 무효 목록의 이름인데 봉인이 기록한 무효 봉인이 아니다" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
+  id=20261216_000073; r=$H/work/runs/gbthv1_$id; sx bash "$RV" --run "$id" "$PCX"
+  ck r47b '[ $rc = 2 ] && grep -q "검사 거부 — ⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20000101_000002 — 무효 목록의 이름인데" "$r/STOPPED.txt" && [ ! -e "$r/driver.pid" ]'; rm -rf "$r"
+  printf '{"void": "test seal"}\n' > "$vd/out/v1_uma_energies.json"; mkdir -p "$H/work/runs/gbthv1_20000101_000003/out"; echo '{}' > "$H/work/runs/gbthv1_20000101_000003/out/v1_uma_energies.json"
+  echo "RC=0 " > "$H/work/runs/gbthv1_20000101_000003/done.txt"; sx bash "$RV" --check
+  ck c68c '[ $rc = 1 ] && grep -qF "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20000101_000003) — 다시 내지 않는다" "$T/out"'; reset; rm -rf "$H/work/runs/gbthv1_20000101_000003"
+  mv "$vd/out/v1_uma_energies.json" "$T/void_seal.json"; ln -s "$T/void_seal.json" "$vd/out/v1_uma_energies.json"; sx bash "$RV" --check
+  ck c68d '[ $rc = 1 ] && grep -qF "(~/work/runs/gbthv1_20000101_000002 — 무효 목록의 이름인데" "$T/out"'; reset; rm "$vd/out/v1_uma_energies.json"; mv "$T/void_seal.json" "$vd/out/v1_uma_energies.json"
+  sed "s/^VOID_RUNS='[^']*'/VOID_RUNS='gbthv1_20000101_000002 $vs\ngbthv1_20000101_000002 $vs'/" "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_void2.sh"; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_void2.sh" --check
+  ck c68f '[ $rc = 1 ] && grep -qF "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20000101_000002) — " "$T/out"'; reset
+  rm -rf "$H/work/runs"; vd=$H/work/runs/gbthv1_20261218_091154; mkdir -p "$vd/out"; printf '{"not": "the recorded seal"}\n' > "$vd/out/v1_uma_energies.json"; echo "RC=0 " > "$vd/done.txt"; sx bash "$RN" --check
+  ck c68e '[ $rc = 1 ] && grep -qF "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261218_091154 — 무효 목록의 이름인데" "$T/out"'; reset; rm -rf "$H/work/runs"
+  vd=$H/work/runs/gbthv1_20000101_000004; mkdir -p "$vd/out"; ln -s "$T/nowhere.json" "$vd/out/v1_uma_energies.json"; echo "RC=2 " > "$vd/done.txt"; sx bash "$RN" --check
+  ck c68g '[ $rc = 1 ] && grep -qF "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20000101_000004) — " "$T/out"'; reset; rm -rf "$H/work/runs"   # 봉인 이름이 깨진 링크 — 옛 ls -d 처럼 센다
   echo "selftest ${ok}/$((ok+bad))"; [ "$bad" = 0 ]
 }
 
