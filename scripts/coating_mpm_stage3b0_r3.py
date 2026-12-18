@@ -472,12 +472,14 @@ def env_key_wellformed(k: Any) -> bool:
 
 
 def env_key_fields_wellformed(k: Any) -> bool:
-    """v2.4 (R3V23-P202): every recorded key field has its written form before it reaches a set or a dict - Python ·
-    NumPy · BLAS name · BLAS core · CPU model = a string or null, the BLAS version = a list of strings or null.  A key
-    that is not a table is not judged here (software_key() is None; the record-form rules decide)."""
+    """v2.4 (R3V23-P202): the recorded key fields that reach a set or a dict (the software key: Python · NumPy · BLAS
+    name = a string or null, the BLAS version = a list of strings or null) have their written form first.  BLAS core
+    and CPU model never reach a set or a dict (compared as JSON text); their types for repeat evidence are R3V23-P104's
+    place (env_key_wellformed / _key_complete), not this check.  A key that is not a table is not judged here
+    (software_key() is None; the record-form rules decide)."""
     if not isinstance(k, dict):
         return True
-    for f in ENV_KEY_FIELDS:
+    for f in SOFTWARE_KEY_FIELDS:
         v = k.get(f)
         if v is None:
             continue
@@ -510,7 +512,7 @@ def env_key_problems(k: Any) -> list[str]:
 
 def software_key(k: Any) -> tuple[Any, ...] | None:
     """Software part of the environment key (Python · NumPy · BLAS name · version) - the environment-change axis.
-    v2.4 (R3V23-P202): None for a key whose fields are not of their form (never an unhashable tuple)."""
+    v2.4 (R3V23-P202): None for a key whose software fields are not of their form (never an unhashable tuple)."""
     if not isinstance(k, dict) or not env_key_fields_wellformed(k):
         return None
     out = []
