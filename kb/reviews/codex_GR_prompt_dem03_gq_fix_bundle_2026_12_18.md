@@ -7,7 +7,7 @@ letter: GR
 track: wad
 channel: codex
 kind: prompt
-status: 초안 — 합친 판 θ 시험 · 변이 결과 칸을 채우는 중 · 아직 보내지 않는다 (사용자 12-18 *'셋 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳)
+status: 준비 — 사용자 결정 둘 (누출 검사 2.8 배 느림 · Codex 가 안 짚은 기록 둘) 뒤에 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -58,7 +58,9 @@ Again only one reviewer (you) receives this letter.
 
 - Runner-based tests and mutants under `setpriv --bounding-set -dac_override,-dac_read_search,-fowner`; θ tests one at a time.
 - Stage 2 (at `5c85445af`, unchanged since): **collection v2 251/251** on python 3.11 and on 3.12 · collection v2 mutants **225/225 red** · preservation block 16/16 · e2e 79/79. The agent: a scan of 7,643 real repository files (`db/raw`, `db/inputs`) — no new stop; the real 402147 folder leak check exit 0 on 3.11 and 3.12 (5.5 s → 11.9 s).
-- θ: ⟪θ 결과⟫
+- θ: pins selftest 47/47 (`--check` rc 0) · **kgy runner 194/194** · watch 182/182 · driver 405/405 · `relax_uma_d3.py` 264/264 (no torch) · **kgy block test 331/331** (also 331/331 with an empty HOME and no git identity) · retired cluster block test 93/93 · cluster θ runner test 158/158.
+- θ mutants (P1 in the bundle, so full sets) on the merged tree: **block 287/287 · generator 32/32 red**; the runner set (agent's run: 141/141) is still running here at the time of sending — if any mutant on changed code survives, we will send a short follow-up note. Watch and driver are unchanged since GQ (their sets were not rerun). Five backup checks whose mutants stay green because an earlier check already stops the same input were dropped from the mutant table and are listed in θ doc §8 (`restricted`'s read status, `smi_read` clearing the variable, the run-time `[ "$rd" = 0 ]`, `od -v`, part of the old emphasis view).
+- Red before the fix (agent's runs on `bcee47f85`): the old blocks pass 300 of the 331 block-test checks (31 red; k49b–k49g · f80c · f80e stop there too, with another message); the old runner passes 165 of 194 runner selftest checks (29 of the 33 new cases red); the old pins generator raises at N25 (no `VOID_RUNS` in the old runner).
 - Not run: any cluster or workstation command for this bundle, any real UMA prediction or real `v1-judge` pass / fail, a fairchem-core 2.21.0 environment, your `J/forms.py` (its `forms()` is now a generator — `len(av)` would need `list()`), your GQ evidence scripts other than those named above.
 
 ## 3. Limits we accept unless you object
