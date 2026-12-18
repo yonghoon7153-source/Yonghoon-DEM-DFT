@@ -1,0 +1,542 @@
+{
+ "slug": "panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "panahianjand2017_li2s_superionic.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Arrhenius plot of diffusion coefficients in Li2S. Diffusion coefficient in the pristine structure is shown by Ddis since in this case Li ion migration takes place via temperature–induced disorder (interstitial Li). Li diffusion in Li2S with a single vacancy is illustrated by vac&dis as charge carriers are both Li vacancy and disorder (interstitial Li). The inset presents total mean square displacements (MSD) versus lag time calculated for 40 ps AIMD simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.6,
+    40.5,
+    401.6,
+    245.8
+   ],
+   "w": 1051,
+   "h": 857,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Visited Li and S ion positions in the {110} planes of Li2S within slices of 1.7 Å thickness during 40 ps of AIMD simulations at 300 K, 830 K, 900 K, 1050 K, 1170 K and 1300 K. The visited positions by Li and S ions are in purple and gold, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.6,
+    40.5,
+    562.2,
+    333.1
+   ],
+   "w": 1958,
+   "h": 1220,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "blank": 0.658
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (left) Formation energies of different types of defects in bulk Li2S as function of ΔμLi (chemical potential of Li). Kroger–Vink representations are given in parentheses. (right) Concentration of Li vacancy as function of ΔμLi.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.6,
+    40.5,
+    557.6,
+    219.1
+   ],
+   "w": 1701,
+   "h": 745,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "blank": 0.865
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Concentration of Li vacancy as function of temperature inverse calculated by eqs (1) and (2) for −2.3 eV ≤ ΔμLi ≤ −2.0 eV (vac) and −2.0 eV < ΔμLi ≤ 0 eV (vac′) as well as that of interstitial Li calculated by eq. (3) (dis). Li ion conductivities as function of temperature inverse for (b) vac&dis and (c) vac′&dis.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.6,
+    40.5,
+    560.6,
+    178.3
+   ],
+   "w": 1951,
+   "h": 575,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "blank": 0.593
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "Eq. (1) ΔE_d(i,q) = E_tot(i,q) − E_tot(Li2S) + Σ n_i μ_i + q(ε_F + E_VBM) + ΔE — 결함 생성 에너지 (ΔE = 유한 셀 · 전위 맞춤 보정, ε_s ≈ 10)",
+   "bbox": [
+    153.0,
+    553.0,
+    559.0,
+    577.5
+   ],
+   "w": 1693,
+   "h": 103,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 3,
+   "file": "eq_2.png",
+   "caption": "Eq. (2) 전하 중성 조건 — ∫D f − ∫D(1−f) = Σ q_i n_i⁰ exp(−ΔE_d/k_BT) · 식 (1) 과 자기일관 반복으로 ε_F 결정",
+   "bbox": [
+    153.0,
+    398.0,
+    559.0,
+    447.0
+   ],
+   "w": 1693,
+   "h": 205,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 3,
+   "file": "eq_3.png",
+   "caption": "Eq. (3) 상세균형 n_dis/n_Li(8c) = τ_4b/τ_8c — AIMD 체류 시간으로 4b 틈새 Li 농도",
+   "bbox": [
+    153.0,
+    684.0,
+    559.0,
+    722.0
+   ],
+   "w": 1693,
+   "h": 159,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 4,
+   "file": "eq_4.png",
+   "caption": "Eq. (4) σ_tot = σ_vac + σ_dis = (q²F/RT)[n_vac D_vac + n_dis D_dis] — Nernst–Einstein 꼴 전도도",
+   "bbox": [
+    153.0,
+    343.0,
+    559.0,
+    377.0
+   ],
+   "w": 1693,
+   "h": 142,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 5,
+   "file": "eq_5.png",
+   "caption": "Eq. (5) MSD(τ) — 확산 Li 수 N_atom · 단계 수 N_step (40000) 평균",
+   "bbox": [
+    153.0,
+    290.0,
+    559.0,
+    322.0
+   ],
+   "w": 1693,
+   "h": 134,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 5,
+   "file": "eq_6.png",
+   "caption": "Eq. (6) Einstein 관계 D = lim MSD(τ)/6τ",
+   "bbox": [
+    153.0,
+    349.0,
+    559.0,
+    380.0
+   ],
+   "w": 1693,
+   "h": 130,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §4 · §8 이 인용하는 식 — 수동 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p1_abstract_900k",
+   "page": 1,
+   "file": "txt_p1_abstract_900k.png",
+   "caption": "근거 문단: 초록: DFT 결함 열역학 (저온) + AIMD 상세균형 (고온) · 900 K 초이온 전이 · 원인 = 열역학 (무질서 결함 농도)",
+   "bbox": [
+    153.0,
+    236.0,
+    559.0,
+    311.3
+   ],
+   "w": 1693,
+   "h": 314,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p1_supersonic_exp_sigma_altorfer",
+   "page": 1,
+   "file": "txt_p1_supersonic_exp_sigma_altorfer.png",
+   "caption": "근거 문단: Li₂S 는 ≈900 K 위 초이온 (\"supersonic\" 오기) · 실험 σ 1.27×10⁻¹ S/cm (1170 K · Altorfer ref 22) · 두 모델 (빈자리 / 틈새)",
+   "bbox": [
+    153.0,
+    443.2,
+    559.0,
+    503.8
+   ],
+   "w": 1693,
+   "h": 254,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p1_aimd_temps_32jumps",
+   "page": 1,
+   "file": "txt_p1_aimd_temps_32jumps.png",
+   "caption": "근거 문단: AIMD 50 ps (평형 10 + 표본 40) · 8 온도 300–1300 K · 2×2×2 · 빈자리 하나 · 300/600/750 K 는 홉 적어 뺌 · 32 홉 넘음 · 1050 K 기울기 꺾임",
+   "bbox": [
+    153.0,
+    543.2,
+    559.0,
+    653.8
+   ],
+   "w": 1693,
+   "h": 462,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p2_mechanism_d_1170_kinetic",
+   "page": 2,
+   "file": "txt_p2_mechanism_d_1170_kinetic.png",
+   "caption": "근거 문단: 8c–8c (830 K) → 8c–4b–8c (900 K 시작 · 1170/1300 K 주) · D_vac&dis 1.03×10⁻⁵ ↔ 실험 1.39×10⁻⁵ cm²/s (1170 K) · D_dis/D_vac 1.2 배 → 동역학 원인 아님",
+   "bbox": [
+    153.0,
+    332.3,
+    559.0,
+    462.9
+   ],
+   "w": 1693,
+   "h": 545,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p2_eps_10_333_cell",
+   "page": 2,
+   "file": "txt_p2_eps_10_333_cell.png",
+   "caption": "근거 문단: ε_el (DFPT ≈3.6) 대신 ε_s ≈ 10 (Yang ref 24) · 2×2×2 → 3×3×3 · Δμ_Li 범위 = 0 ~ ΔG_f(Li2S)/2",
+   "bbox": [
+    153.0,
+    602.5,
+    559.0,
+    689.0
+   ],
+   "w": 1693,
+   "h": 361,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p3_vli_080_022_lower",
+   "page": 3,
+   "file": "txt_p3_vli_080_022_lower.png",
+   "caption": "근거 문단: Δμ_Li −2.0~0: V_Li⁻ 생성 0.80 eV (ε 3.6 · 2×2×2 보다 0.22 낮음) · Li⁺ 틈새 비슷 → Frenkel 쌍",
+   "bbox": [
+    153.0,
+    491.8,
+    559.0,
+    536.1
+   ],
+   "w": 1693,
+   "h": 185,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p3_barriers_activation_conc",
+   "page": 3,
+   "file": "txt_p3_barriers_activation_conc.png",
+   "caption": "근거 문단: Δμ −2.3~−2.0: 정공 늘고 V_Li⁻ 주도 · NEB 장벽 V_Li⁻ 0.27 · Li⁺ 0.45 eV (ref 23) · Frenkel 활성 1.8 eV · V_Li 최소 0.95 eV (Δμ −2.3) · c′ 2.8×10⁹ · c 3.5×10¹¹ cm⁻³",
+   "bbox": [
+    153.0,
+    536.4,
+    559.0,
+    653.6
+   ],
+   "w": 1693,
+   "h": 489,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p4_nli8c_486",
+   "page": 4,
+   "file": "txt_p4_nli8c_486.png",
+   "caption": "근거 문단: n_Li(8c) 4.27×10²² cm⁻³ (a 5.72 Å) · τ_4b/τ_8c (10–50 ps) · 1300 K n_dis = 최대 n_vac 의 48.6 배",
+   "bbox": [
+    153.0,
+    279.7,
+    559.0,
+    331.2
+   ],
+   "w": 1693,
+   "h": 216,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p4_transition_900k_300k_sigma",
+   "page": 4,
+   "file": "txt_p4_transition_900k_300k_sigma.png",
+   "caption": "근거 문단: σ(T) 900 K 초이온 전이 (고농도 영역) · 실험 800 K (Altorfer) · 900 K (Buehrer) · Arrhenius 1050 K ↔ 무질서 900 K · σ(300 K) 9.43×10⁻¹⁷ S/cm",
+   "bbox": [
+    153.0,
+    377.2,
+    559.0,
+    477.9
+   ],
+   "w": 1693,
+   "h": 421,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p4_sigma_1170_ratios",
+   "page": 4,
+   "file": "txt_p4_sigma_1170_ratios.png",
+   "caption": "근거 문단: σ(1170 K) 3.02×10⁻² S/cm = 실험 1.27×10⁻¹ 의 1/4.2 · 이유 (n_dis 과소 · 불확도) · σ_dis/σ_vac 900/1170/1300 K = 1.1/47.1/138.9",
+   "bbox": [
+    153.0,
+    477.2,
+    559.0,
+    547.9
+   ],
+   "w": 1693,
+   "h": 295,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p4_summary_1050_vs_900",
+   "page": 4,
+   "file": "txt_p4_summary_1050_vs_900.png",
+   "caption": "근거 문단: 요약: 830 K 빈자리 홉 · 900 K 이상 두 기구 · 틈새 Li 증가가 주원인 · Arrhenius 1050 K ↔ σ 900 K",
+   "bbox": [
+    153.0,
+    547.2,
+    559.0,
+    647.9
+   ],
+   "w": 1693,
+   "h": 420,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p4_methods_dft",
+   "page": 4,
+   "file": "txt_p4_methods_dft.png",
+   "caption": "근거 문단: 방법 DFT: VASP PAW · 3×3×3 · k 2×2×2 · 300 eV · PBE",
+   "bbox": [
+    153.0,
+    669.2,
+    559.0,
+    719.9
+   ],
+   "w": 1693,
+   "h": 212,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p5_methods_aimd",
+   "page": 5,
+   "file": "txt_p5_methods_aimd.png",
+   "caption": "근거 문단: 방법 AIMD: NVT · 1 fs · 2×2×2 · k 4×4×4 · 360 eV",
+   "bbox": [
+    153.0,
+    237.8,
+    559.0,
+    278.4
+   ],
+   "w": 1693,
+   "h": 171,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p5_nstep_40000",
+   "page": 5,
+   "file": "txt_p5_nstep_40000.png",
+   "caption": "근거 문단: 식 (5) 기호: N_atom = 확산 Li 수 · N_step 40000",
+   "bbox": [
+    153.0,
+    325.9,
+    559.0,
+    346.5
+   ],
+   "w": 1693,
+   "h": 87,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p6_author_contributions",
+   "page": 6,
+   "file": "txt_p6_author_contributions.png",
+   "caption": "근거 문단: 저자 기여: 계산 대부분 Zhang · 일부 + 분석 Panahian Jand · 분석 + 원고 Kaghazchi",
+   "bbox": [
+    153.0,
+    157.3,
+    559.0,
+    177.9
+   ],
+   "w": 1693,
+   "h": 87,
+   "dpi": 300,
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 (시작 · 끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "단독 열람 + 접촉 시트로 열어 봄 — 첫·끝 줄 잘림 · 이웃 문단 · 쪽 머리글 섞임 없음 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "panahianjand2017_li2s_superionic.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
