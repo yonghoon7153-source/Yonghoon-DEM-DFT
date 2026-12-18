@@ -1,5 +1,5 @@
 // A2 원화의 등록 좌표를 보존한다. 물리는 초 단위이며 캔버스 픽셀 수에 의존하지 않는다.
-import { paintFace } from "./features.js";
+import { paintFace, eye } from "./features.js";
 import { geometry, mapper, layout, turnOf, keyedParts } from "./deform.js";
 import { TurnHair, trim } from "./turnHair.js";
 import { software } from "./software.js";
@@ -287,6 +287,31 @@ function engine(canvas, sheet, atlas, names, directions) {
     c.clearRect(0,0,c.canvas.width,c.canvas.height);
     c.drawImage(directions,a.sx,a.sy,a.w,a.h,a.x,a.y,a.w,a.h);
   }
+  // Reuse only the outermost ink, never a duplicate iris or a cut-out in
+  // the lock. The two swatches share the original face sample and grid.
+  const tips = [[430, 417, 134, 78], [765, 417, 122, 78]].map(([x, y, w, h]) => {
+    const scale = mat.paint.width / layout.paint[2];
+    const art = el(w * scale, h * scale);
+    const pen = art.getContext("2d", { willReadFrequently: backend.mode === "Canvas 2D" });
+    pen.setTransform(scale, 0, 0, scale, -x * scale, -y * scale);
+    return { art, pen, mesh: geometry(x, y, w, h, 10) };
+  });
+  function redrawTips(p) {
+    const t = turnOf(p.x);
+    for (const [j, { mesh, pen }] of tips.entries()) {
+      pen.save();
+      pen.clearRect(mesh.x, mesh.y, mesh.w, mesh.h);
+      const [x, y] = eye(pen, p, t, j, tile, "lash");
+      const mask = pen.createRadialGradient(x, y, 2, x, y, 9);
+      mask.addColorStop(0, "rgba(0,0,0,0.48)");
+      mask.addColorStop(1, "rgba(0,0,0,0)");
+      pen.globalCompositeOperation = "destination-in";
+      pen.fillStyle = mask;
+      pen.fillRect(mesh.x, mesh.y, mesh.w, mesh.h);
+      pen.restore();
+    }
+  }
+
   const badge = make("tag", ["badge"]);
   const neck = make("neck", ["neck", "jaw_shadow"]);
   const clothes = names.map((k) => ({
@@ -313,7 +338,7 @@ function engine(canvas, sheet, atlas, names, directions) {
   });
   const planes = Object.entries(meshes);
   const point = [0, 0];
-  let lastFace,
+  let lastFace, lastOverride,
     lastWear = "";
   // A soft material wipe in the same rest coordinates on the lining, collar,
   // skin and ID badge. A fast second choice resumes the visible bands rather
@@ -358,16 +383,22 @@ function engine(canvas, sheet, atlas, names, directions) {
       backend.dispose?.();
     },
     render(p, d, weights) {
-      const face =
-        !lastFace || fields.some(([key, threshold]) => Math.abs(p[key] - lastFace[key]) >= threshold);
+      // Mouth, brows and eyes share one texture. Drive its clock with the original
+      // sample. An eyelid override only repaints the eyes at that same sampled pose.
+      const keyPose = p.blinkKey ? { ...p, eyeL: p.blinkKey[0], eyeR: p.blinkKey[1] } : p;
+      const refresh = !lastFace || fields.some(([key, threshold]) => Math.abs(keyPose[key] - lastFace[key]) >= threshold);
+      if (refresh) lastFace = { ...keyPose };
+      const face = refresh || !!p.blinkKey || lastOverride;
+      lastOverride = !!p.blinkKey;
       if (face) {
         const [x, y, w, h] = layout.paint,
           c = mat.paint.getContext("2d");
         const density = c.canvas.width / w;
         c.setTransform(density, 0, 0, density, -x*density, -y*density);
         c.clearRect(x, y, w, h);
-        paintFace(c, p, turnOf(p.x), tile);
-        lastFace = { ...p };
+        const sample = p.blinkKey ? { ...lastFace, eyeL: p.eyeL, eyeR: p.eyeR } : lastFace;
+        paintFace(c, sample, turnOf(sample.x), tile);
+        redrawTips(sample);
       }
       const key = weights.map((w) => Math.round(w * 1024)).join(),
         changed = key !== lastWear;
@@ -388,6 +419,14 @@ function engine(canvas, sheet, atlas, names, directions) {
           xy[i + 1] = at[1];
         }
         backend.draw(g, mat[k], dynamic);
+      }
+      for (const { mesh, art } of tips) {
+        for (let i = 0; i < mesh.base.length; i += 2) {
+          const at = fn("paint", mesh.base[i], mesh.base[i + 1]);
+          mesh.xy[i] = at[0];
+          mesh.xy[i + 1] = at[1];
+        }
+        backend.draw(mesh, art, face);
       }
       backend.end?.();
     },

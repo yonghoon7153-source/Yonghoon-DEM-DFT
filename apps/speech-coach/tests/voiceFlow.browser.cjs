@@ -134,7 +134,7 @@ async function check(browser, mode) {
       if (r.method() === "GET") return route.fulfill({ json: { ok: true, voice: "하은" } });
       const n = posts.push(r.postDataJSON());
       if ((mode === "normal" && n === 1) || (["abort", "event"].includes(mode) && n === 2)) await hold;
-      if (mode === "fallback" && n > 1)
+      if ((mode === "fallback" && n > 1) || mode === "optin" || mode === "migrate")
         return route.fulfill({ status: 503, json: { ok: false, code: "quota" } });
       await delay(65);
       return route.fulfill({ contentType: "audio/wav", body: file }).catch(() => {});
@@ -181,6 +181,7 @@ async function check(browser, mode) {
         settings: {
           voiceOn: mode !== "silent-report",
           voiceBrowserFallback: true,
+          deviceVoiceConsent: mode === "migrate" ? undefined : 1,
           reduceMotion: "on",
           remindOn: false,
           name: "지민",
@@ -352,9 +353,17 @@ async function check(browser, mode) {
     } else {
       await btn(p, "다시 듣기").waitFor();
       const t = await p.evaluate(() => window.flow);
-      assert.deepEqual([t.posts.length, t.clips.length, t.fallback.length], [2, 1, 2]);
-      assert.deepEqual((await text.allTextContents()).slice(1).map((s) => s.replace("지민 님, ", "지민님 ")), t.fallback);
-      console.log("PASS", browser.browserType().name(), "quota mid-queue, only remaining lines use browser");
+      if (mode === "optin") {
+        assert.deepEqual([t.posts.length, t.clips.length, t.fallback.length], [1, 0, 3]);
+        assert.deepEqual((await text.allTextContents()).map((s) => s.replace("지민 님, ", "지민님 ")), t.fallback);
+        assert.equal(await p.locator('[data-voice-source="browser"]').count(), 1);
+      } else {
+        const expected = mode === "migrate" ? [1, 0, 0] : [2, 1, 0];
+        assert.deepEqual([t.posts.length, t.clips.length, t.fallback.length], expected);
+        assert.equal(await p.locator('[data-voice-source="text"]').count(), 1);
+        assert.equal(await text.count(), 3);
+      }
+      console.log("PASS", browser.browserType().name(), mode, "single voice per run, explicit consent");
     }
     assert.deepEqual(errors, []);
   } finally {
@@ -372,6 +381,8 @@ async function check(browser, mode) {
         "normal",
         "abort",
         "fallback",
+        "optin",
+        "migrate",
         "report",
         "silent-report",
         "event",

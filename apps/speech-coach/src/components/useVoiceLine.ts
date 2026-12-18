@@ -13,6 +13,7 @@ const idle: Cue = { index: 0, visible: null, phase: "idle" };
 
 export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Settings) {
   const [cue, setCue] = useState<Cue>(idle);
+  const [unavailable, setUnavailable] = useState(false);
   // 음량은 리그가 그릴 때 읽는다. 파형 한 칸마다 리포트 전체를 렌더링하지 않는다.
   const lips = useRef({ current: 0, round: 0, aperture: 1 });
   const level = lips.current;
@@ -26,6 +27,7 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
   const stop = useCallback(() => {
     cancel();
     setCue(idle);
+    setUnavailable(false);
     level.current = 0;
   }, [cancel]);
   // 숨김·읽기 중단은 이미 읽은 줄에 머문다. 이벤트를 처음으로 돌리거나 입을 다시 움직이지 않는다.
@@ -83,6 +85,7 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
         clearTimeout(reveal.current);
         active.current = null;
         level.current = 0;
+        setUnavailable(!completed);
         setCue((c) =>
           completed
             ? { ...c, phase: "done", visible: lines.length, index: lines.length - 1 }
@@ -110,6 +113,7 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
     index: cue.index,
     visible: cue.visible,
     source: cue.source,
+    unavailable,
     setIndex,
     play,
     playLines,

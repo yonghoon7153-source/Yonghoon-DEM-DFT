@@ -32,6 +32,7 @@ export interface Settings {
   saveVideo: boolean; // 연습 영상을 기기에 저장 (기본 켬 · 기기 밖으로는 '보내기' 를 눌러야)
   voiceOn: boolean; // 용순이 목소리 (Typecast 하은 · 같은 출처)
   voiceVolume: number; // 0–1
+  deviceVoiceConsent?: 1;
   voiceBrowserFallback: boolean; // 서버 음성 실패 시 브라우저 기본 음성
 }
 
@@ -59,7 +60,7 @@ export const DEFAULT_SETTINGS: Settings = {
   remindHour: 20,
   voiceOn: true,
   voiceVolume: 0.8,
-  voiceBrowserFallback: true,
+  voiceBrowserFallback: false,
 };
 
 export interface AppData {
@@ -85,6 +86,8 @@ const KEY = "rehearsal-lab/v1";
 /** 저장된 설정 + 기본값 · {topic}·{dday} 는 비어 있으면 기본값으로 (예전에 빈 값으로 저장된 기기 마이그레이션) · 비어 있지 않은 값은 그대로 */
 export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
   const m: Settings = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
+  // Previously true by default: an old saved value was not an opt-in.
+  m.voiceBrowserFallback = saved?.deviceVoiceConsent === 1 && saved.voiceBrowserFallback === true;
   for (const k of ["researchTopic", "talkDate"] as const) {
     if (typeof m[k] !== "string" || !m[k].trim()) m[k] = m.clearedContext?.[k] ? "" : DEFAULT_SETTINGS[k];
   }

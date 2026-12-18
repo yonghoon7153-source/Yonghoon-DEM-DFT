@@ -6,6 +6,7 @@ import { voiceWithAddress } from "./voiceAddress.ts";
 export { stripMarkup } from "./voicePacing.ts";
 
 const errors: Record<string, string> = {
+  not_recorded: "하은 녹음이 없는 대사예요.",
   unconfigured: "서버에 음성 키가 등록되지 않았어요.",
   origin: "같은 사이트에서 다시 열어 주세요.",
   key_format: "등록한 음성 키의 공백과 따옴표를 확인해 주세요.",
@@ -35,7 +36,7 @@ const errors: Record<string, string> = {
 export function voiceReason(code: string): string {
   return Object.prototype.hasOwnProperty.call(errors, code) ? errors[code] : errors.offline;
 }
-type Status = { phase: "checking" | "ready" | "failed"; message: string };
+type Status = { phase: "checking" | "ready" | "recorded" | "failed"; message: string };
 let status: Status = { phase: "checking", message: "서버 음성 확인 중" };
 const watchers = new Set<() => void>();
 export const voiceStatus = () => status;
@@ -47,7 +48,9 @@ export function observeVoice(fn: () => void) {
 }
 function publish(code: string) {
   status =
-    code === "ready"
+    code === "recorded" || code === "not_recorded"
+      ? { phase: "recorded", message: "베타 · 하은 녹음 재생 가능 · 실시간 합성 꺼짐" }
+      : code === "ready"
       ? { phase: "ready", message: "서버 음성 연결됨 · Typecast 하은" }
       : code === "checking"
         ? { phase: "checking", message: "서버 음성 확인 중" }
@@ -73,7 +76,10 @@ async function timed<T>(task: Promise<T>, ms: number, abort?: AbortController): 
 // Pages나 프록시가 JSON 대신 오류 페이지를 보내도 연결 오류와 인증 실패를 구별한다.
 async function serverCode(r: Response): Promise<string> {
   const b = await r.json().catch(() => null);
-  if (r.ok) return b?.ok === true && b?.voice === "하은" ? "ready" : "catalog";
+  if (r.ok) {
+    if (b?.ok !== true || b?.voice !== "하은") return "catalog";
+    return b.code === "recorded" ? "recorded" : "ready";
+  }
   if (typeof b?.code === "string" && Object.prototype.hasOwnProperty.call(errors, b.code)) return b.code;
   if (r.status === 429) return "rate";
   if (r.status === 504) return "timeout";
@@ -106,7 +112,7 @@ export async function checkVoice() {
 }
 let ctx: AudioContext | null = null;
 let unlocked = false;
-const cache = new Map<string, ArrayBuffer>(); // 현재 탭에만, 12개 / 6 MiB 제한
+const cache = new Map<string, AudioFile>(); // 현재 탭에만, 12개 / 6 MiB 제한
 export const audioUnlocked = () => unlocked;
 
 export function unlockAudio(): void {
@@ -168,23 +174,23 @@ async function getAudio(body: string, c?: AbortController) {
   if (!r.headers.get("content-type")?.startsWith("audio/")) throw new Error("format");
   const bytes = await r.arrayBuffer();
   if (!bytes.byteLength || bytes.byteLength > 8000000) throw new Error("audio");
-  return bytes;
+  return { bytes, recorded: r.headers.get("x-voice-source") === "haeun-recording" };
 }
 
-function remember(key: string, bytes: ArrayBuffer) {
-  cache.set(key, bytes);
+function remember(key: string, file: AudioFile) {
+  cache.set(key, file);
   let n = 0;
   cache.forEach((b) => {
-    n += b.byteLength;
+    n += b.bytes.byteLength;
   });
   for (const [id, b] of cache) {
     if (n <= 6 * 1024 * 1024 && cache.size <= 12) break;
     cache.delete(id);
-    n -= b.byteLength;
+    n -= b.bytes.byteLength;
   }
 }
 
-export type VoiceSource = "typecast" | "browser";
+export type VoiceSource = "typecast" | "recorded" | "browser" | "text";
 type Options = {
   volume: number;
   browserFallback: boolean;
@@ -192,7 +198,8 @@ type Options = {
   onLevel: (value: number, round?: number, aperture?: number) => void;
 };
 type Clip = { done: Promise<void>; stop: () => void; endAt?: number };
-type AudioData = { bytes: ArrayBuffer; buffer?: AudioBuffer };
+type AudioFile = { bytes: ArrayBuffer; recorded: boolean };
+type AudioData = AudioFile & { buffer?: AudioBuffer };
 export type VoiceRun = { stop: () => void; done: Promise<boolean> };
 let current: VoiceRun | undefined;
 export function stopVoice() {
@@ -390,7 +397,7 @@ function browserPlay(line: VoiceLine, o: Options, stage: number, index: number):
 
 // 이벤트의 '다음'을 탭해 소유권이 넘어가도 이미 합성 중인 같은 줄은 공유한다.
 // 한 번의 화면 갱신 사이에 새 소유자가 없으면 실제 HTTP 요청도 취소한다.
-type Job = { bytes: Promise<ArrayBuffer>; release: () => void; abortTimer: number };
+type Job = { bytes: Promise<AudioFile>; release: () => void; abortTimer: number };
 const loading = new Map<string, Job>();
 function acquire(key: string): Job {
   const existing = loading.get(key);
@@ -459,7 +466,8 @@ export function playVoiceLines(
     const job = cached ? null : acquire(key);
     pending = job?.release;
     try {
-      const bytes = cached || (await job!.bytes);
+      const file = cached || (await job!.bytes);
+      const { bytes } = file;
       if (!live()) throw new Error("cancelled");
       let buffer: AudioBuffer | undefined;
       if (ac?.state === "running" && ac.decodeAudioData) {
@@ -470,10 +478,10 @@ export function playVoiceLines(
       }
       if (!live()) throw new Error("cancelled");
       if (!cached) {
-        remember(key, bytes);
-        publish("ready");
+        remember(key, file);
+        publish(file.recorded ? "recorded" : "ready");
       }
-      return { bytes, buffer };
+      return { ...file, buffer };
     } finally {
       pending = undefined;
     }
@@ -486,7 +494,7 @@ export function playVoiceLines(
   }
   async function play() {
     let last: Clip | undefined;
-    let fallback = false;
+    let fallback = false, deviceSequence = false;
     let activeIndex = -1;
     let lastEnd = 0;
     const track = (clip: Clip) => {
@@ -524,6 +532,10 @@ export function playVoiceLines(
         try {
           const prepared = await prepare(line);
           if (!live()) return false;
+          if (prepared.recorded) {
+            const signal = o.onStart;
+            o.onStart = (n, s) => signal(n, s === "typecast" ? "recorded" : s);
+          }
           if (ac && prepared.buffer && ac.state === "running" && (!last || last.endAt != null)) {
             track(decodedPlay(ac, prepared.buffer, o, i, last?.endAt, gap, line));
             continue;
@@ -532,6 +544,21 @@ export function playVoiceLines(
         } catch (e) {
           if (!live()) return false;
           failed(e);
+          if ((e as Error).message === "not_recorded") {
+            // Let the previous recording end before revealing the missing caption.
+            // A hole in the local library is per-line, not a failed session.
+            if (last) await last.done;
+            if (!live()) return false;
+            const rest = gap - (performance.now() - lastEnd);
+            if (rest > 0) await wait(rest);
+            if (!live()) return false;
+            o.onStart(i, "text");
+            o.onLevel(0);
+            last = undefined;
+            lastEnd = 0;
+            if (i + 1 < lines.length) await wait(Math.min(3200, Math.max(1100, stripMarkup(line.text).length * 90)));
+            continue;
+          }
           fallback = true;
         }
       }
@@ -557,11 +584,14 @@ export function playVoiceLines(
       }
       if (
         !live() ||
+        // Never switch narrators halfway through a sentence sequence.
+        (activeIndex >= 0 && !deviceSequence) ||
         !o.browserFallback ||
         typeof SpeechSynthesisUtterance !== "function" ||
         !("speechSynthesis" in window)
       )
         return false;
+      deviceSequence = true;
       track(browserPlay(line, o, stage, i));
     }
     await last?.done;

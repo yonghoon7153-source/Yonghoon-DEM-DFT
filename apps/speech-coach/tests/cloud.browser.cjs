@@ -355,7 +355,7 @@ async function testVoice(browser) {
     localStorage.setItem(
       k,
       JSON.stringify({
-        settings: { voiceOn: true, voiceBrowserFallback: true, remindOn: false, reduceMotion: "on" },
+        settings: { voiceOn: true, voiceBrowserFallback: true, deviceVoiceConsent: 1, remindOn: false, reduceMotion: "on" },
       }),
     );
     const calls = (window.calls = { starts: 0, stops: 0, ended: 0, fallback: [] });
@@ -433,10 +433,9 @@ async function testVoice(browser) {
   await page.locator('[data-voice="ready"]').waitFor();
   await btn(page, "하은 목소리 듣기").click();
   await page.getByText(/합성 이용 한도/).waitFor();
-  await page.waitForFunction(() => window.calls.fallback.length === 1);
-  assert.deepEqual(await page.evaluate(() => window.calls.fallback), [
-    "안녕하세요. 용순이예요. 같이 연습해 볼까요?",
-  ]);
+  await btn(page, "하은 목소리 듣기").waitFor();
+  assert.deepEqual(await page.evaluate(() => window.calls.fallback), [], "하은 샘플은 기기 음성으로 바뀌지 않는다");
+  assert.equal(await page.evaluate(() => window.calls.starts), 0);
   fail = false;
   await btn(page, "하은 목소리 듣기").click();
   await page.locator('[data-voice="ready"]').waitFor();
@@ -448,7 +447,7 @@ async function testVoice(browser) {
   console.log(
     "PASS",
     browser.browserType().name(),
-    "server voice fixture, HTML 502 + Typecast errors, autostart blocked, WAV playback, cancel, cache, quota fallback, retry",
+    "server voice fixture, HTML 502 + Typecast errors, autostart blocked, WAV playback, cancel, cache, no substituted sample on quota failure, retry",
   );
   await page.close();
 }

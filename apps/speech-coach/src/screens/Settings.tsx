@@ -28,6 +28,7 @@ export default function Settings({ app }: { app: AppApi }) {
   };
   const set = <K extends keyof S>(k: K, v: S[K]) => update((d) => {
     const settings = { ...d.settings, [k]: v };
+    if (k === "voiceBrowserFallback") settings.deviceVoiceConsent = v ? 1 : undefined;
     if (k === "researchTopic" || k === "talkDate") {
       settings.clearedContext = { ...settings.clearedContext, [k]: !String(v).trim() };
     }
@@ -118,7 +119,7 @@ export default function Settings({ app }: { app: AppApi }) {
           <input type="range" min={0} max={1} step={0.05} value={s.voiceVolume} onChange={(e) => set("voiceVolume", +e.target.value)} />
         </label>
         <ServerVoice settings={s} />
-        {sw("voiceBrowserFallback", "목소리 서버가 안 되면 기기 기본 음성으로", "끄면 글만 보여요.")}
+        {sw("voiceBrowserFallback", "목소리 서버가 안 되면 기기 기본 음성으로", "기기 음성은 하은과 달라요. 기본은 자막이며 하은 미리듣기는 기기 음성으로 바뀌지 않아요.")}
         {sw("remindOn", "용순이가 불러 주기", "하루 한 번 이하 · 오늘 연습하면 안 불러요.")}
         <label className="field">
           <span>부르는 시각 (이 시각 이후)</span>

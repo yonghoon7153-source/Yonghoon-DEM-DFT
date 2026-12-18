@@ -83,6 +83,7 @@ export function eye(c, p, turn, j, tile, part = "all") {
   const {upper:u,lower:l,close,far,near,dir,joy,shut,roll} = palpebra(p,turn,j);
   const [a,ay,x1,uy,x2,vy,b,by] = u;
   const visible = 1 - close;
+  let endpoint;
   const paint = (key) => part === "all" || part === key;
 
   c.save();
@@ -98,7 +99,12 @@ export function eye(c, p, turn, j, tile, part = "all") {
     c.clip();
     // Same painted iris at every distance; compress horizontally in
     // perspective, maintaining a single world light and common focus.
-    const dx = 2.5 - 2.4*near - 5.35*far + dir*p.eyeX*(12-3*far);
+    // Static art at 64% and 100% turn is 3.5 and 5.5 screen px narrower
+    // between pupils (1254 canvas, 0.954 scale). Keep the aperture fixed.
+    // The shared face cache may keep an angle within 0.029 degrees of zero.
+    // Settle before that boundary without invalidating the mouth/brow sample.
+    const converge = j ? 5.75 * far * ramp(0.003, 0.035, far) : 0;
+    const dx = 2.5 - 2.4*near - 5.35*far + dir*p.eyeX*(12-3*far) + converge;
     const dy = -8*p.eyeY + -.12 -1.6*far + 1.8*close;
     if (paint("iris")) {
       c.save();
@@ -141,6 +147,7 @@ export function eye(c, p, turn, j, tile, part = "all") {
     // with the aperture. The outer point curls up just before the temple.
     const pt = (i,j,k) => i + (j-i)*near+(k-i)*far;
     const edge = [a - pt(26,27,24) + 8*close, ay - pt(4,6,3) - 3.2*close];
+    if (part === "lash") endpoint = [x + dir * edge[0], y + edge[1]];
     const base = [pt(-58,-51,-45),pt(-9,-9,-10),pt(-50,-39,-52),pt(-45,-46,-41),
                   pt(-10,1,-20),-46,pt(17,29,8),-46,pt(36,46,28),pt(-33,-34,-34)];
     // Interpolate to the fully closed curve. Using the current lid twice
@@ -224,6 +231,7 @@ export function eye(c, p, turn, j, tile, part = "all") {
     c.restore();
   }
   c.restore();
+  return endpoint;
 }
 
 

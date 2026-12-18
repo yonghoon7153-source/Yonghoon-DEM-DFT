@@ -59,7 +59,10 @@ test("90초 대기 중 호흡의 깊이·주기와 깜빡임 간격이 달라지
     const delta = range(frames.map((f) => f.p[key]));
     assert.ok(delta > 0.025 && delta < 0.1, key);
   }
-  assert.ok(frames.filter((f) => !f.active).length > frames.length * 0.7);
+  // 활성 프레임은 초당 30개, 대기는 20개다. 프레임 수가 아닌 실제 대기 시간으로 확인한다.
+  const restSeconds = frames.slice(1).reduce((t, f, i) =>
+    t + (frames[i].active ? 0 : f.t - frames[i].t), 0);
+  assert.ok(restSeconds > 90 * 0.7);
 });
 
 test("한 번의 긴 발화 중에도 양쪽 눈이 함께 감겼다가 다시 열린다", () => {
@@ -124,7 +127,7 @@ test("홈에서 마지막 끄덕임이 끝나면 목소리 설정과 관계없�
   }
 });
 
-test("홈 마지막 줄이 끝난 뒤 정면에서 승인 방향까지 서서히 돌고, 다시 듣기와 발표에는 개입하지 않는다", () => {
+test("홈 마지막 줄이 끝난 뒤 정면에서 승인 방향까지 가속·감속하고, 다시 듣기와 발표에는 개입하지 않는다", () => {
   for (const emotion of ["nod", "encourage", "affectionate", "praise"] as const) {
     const start = { ...idle, emotion, afterLine: true };
     const rows = sample(start, 60);
@@ -132,7 +135,11 @@ test("홈 마지막 줄이 끝난 뒤 정면에서 승인 방향까지 서서히
     assert.ok(away > 0 && rows[away].t > 4, emotion);
     assert.ok(rows.filter(({ t, p }) => t > 20 && p.x >= 9).length > 3);
     assert.ok(rows.slice(away).some(({ p }) => p.x < 3), emotion);
-    assert.ok(rows.every(({ p }, i) => !i || Math.abs(p.x - rows[i-1].p.x) < 0.95));
+    // R8의 0.444초 복귀는 중앙에서 최대 약 44단위/초다. 가변 샘플 간격을 반영한다.
+    const speeds = rows.slice(1).map(({ p, t }, i) => (p.x - rows[i].p.x) / (t - rows[i].t));
+    assert.ok(Math.max(...speeds) > 25 && Math.max(...speeds) < 41);
+    assert.ok(Math.min(...speeds) < -28 && Math.min(...speeds) > -46);
+    assert.ok(speeds.every((v, i) => !i || Math.abs(v - speeds[i-1]) < 18));
     for (const block of [{ afterLine: false }, { talking: true }, { presenting: true }]) {
       assert.ok(sample({ ...start, ...block }, 20).every(({ p }) => p.x < 5));
     }

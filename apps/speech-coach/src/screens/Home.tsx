@@ -55,6 +55,10 @@ export default function Home({ app }: { app: AppApi }) {
     update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5), lastRemindDate: utt.key.startsWith("remind_") ? today : d.lastRemindDate }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const voiceAction = v.pending || v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기";
+  const source = v.unavailable ? "text" : v.source;
+  const sourceLabel = source === "recorded" ? "하은 녹음" : source === "browser" ? "기기 음성"
+    : source === "text" ? "자막만 표시" : "";
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
   const pct = next ? Math.round(((data.habit.affinity - stage.min) / (next.min - stage.min)) * 100) : 100;
 
@@ -93,7 +97,7 @@ export default function Home({ app }: { app: AppApi }) {
           </div>
         </div>
         <div className="stage-cast">
-          <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+          <Mascot entryFront outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
             afterLine={!!utt && v.index === utt.lines.length - 1 && !v.pending && !v.speaking && !talking}
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
           <div className="stage-talk">
@@ -101,13 +105,20 @@ export default function Home({ app }: { app: AppApi }) {
             {utt && s.voiceOn && s.voiceVolume > 0 && (
               <button
                 className="btn chip-btn"
+                aria-label={voiceAction}
+                aria-describedby={sourceLabel ? "home-voice-source" : undefined}
                 onClick={() => {
                   if (v.pending || v.speaking) return v.halt();
                   unlockAudio();
                   v.playLines(utt.lines, stage.level);
                 }}
               >
-                <LabIcon name="sound" size={19} />{v.pending || v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기"}
+                <LabIcon name="sound" size={19} />
+                <span className="voice-action">
+                  {voiceAction}
+                  <span id="home-voice-source" data-voice-source={sourceLabel ? source : undefined}
+                    aria-live="polite">{sourceLabel}</span>
+                </span>
               </button>
             )}
           </div>

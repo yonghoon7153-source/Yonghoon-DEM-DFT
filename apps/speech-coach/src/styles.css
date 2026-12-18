@@ -227,6 +227,16 @@ a { color: var(--link); }
   background: #fff7d3;
   box-shadow: inset 0 -3px #ffe69a, 0 2px var(--stroke);
 }
+/* A voice-source label must not move the face or the tap target between lines. */
+.stage-talk .voice-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.05;
+  gap: 1px;
+}
+.stage-talk .voice-action span:empty { display: none; }
+.stage-talk [data-voice-source] { font-size: .75rem; color: var(--ink); }
 .btn:disabled { background: #e3e9ec; color: #50616a; border-color: var(--frame); box-shadow: none; cursor: default; }
 .link {
   border: 0;
@@ -1359,6 +1369,8 @@ details[open] > summary::before { transform: rotate(45deg); }
 [data-voice=failed] { color: var(--bad); }
 .server-voice, .drive-panel, .visual-observation { word-break: keep-all; overflow-wrap: anywhere; }
 [data-voice=ready] { color: var(--ok); }
+.server-voice .voice-sample { min-width: min(8.4em, 100%); }
+.server-voice [data-voice=recorded] { margin-block: .5em; }
 .cloud-items { list-style: none; margin: 0; padding: 0; }
 .cloud-items > li, .save-action { display: grid; gap: 6px; grid-template-columns: minmax(0,1fr); }
 .save-action { justify-items: start; max-width: 100%; }

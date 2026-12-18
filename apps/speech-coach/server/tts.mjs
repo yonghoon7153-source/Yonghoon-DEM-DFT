@@ -234,7 +234,7 @@ async function haeun(fetcher, key, id, signal) {
   return voice;
 }
 
-export async function serveSpeech(request, env, fetcher = fetch) {
+export async function serveSpeech(request, env, fetcher = fetch, recordings = null) {
   let phase;
   try {
     const origin = request.headers.get("Origin");
@@ -248,6 +248,15 @@ export async function serveSpeech(request, env, fetcher = fetch) {
     if (method !== "GET" && method !== "POST") return reply(405, "method");
     const params = method === "POST" ? await input(request) : null;
     const key = setting(env.TYPECAST_API_KEY);
+    // Only the beta adapter supplies a verified recording library. It cannot
+    // mask an authentication or synthesis error on a configured service.
+    if (!key && recordings) {
+      if (!params) return reply(200, "recorded", { voice: DEFAULT_VOICE_NAME });
+      const clip = recordings(params);
+      if (!clip) return reply(404, "not_recorded");
+      return new Response(clip, { headers: { ...headers, "Content-Type": "audio/mpeg",
+        "X-Voice-Source": "haeun-recording" } });
+    }
     if (!key) return reply(503, "unconfigured");
     if (!/^[\x21-\x7e]+$/.test(key) || /['"]/.test(key)) return reply(503, "key_format");
     limit(request);

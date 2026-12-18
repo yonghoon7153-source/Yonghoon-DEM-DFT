@@ -3,6 +3,8 @@ import type atlas from "./atlas.json";
 import type presets from "./presets.json";
 
 export type Parameters = Record<keyof typeof presets.ranges, number>;
+/** Original blink sample for the shared face texture clock, only during a handoff. */
+export type FramePose = Parameters & { blinkKey?: readonly [number, number] };
 type Dynamics = Record<"mid" | "tip" | "lock" | "fringe" | "pin" | "wind", number> & {
   drape?: number;
   midY?: number;
@@ -27,6 +29,6 @@ export function engine(
 ): {
   mode: "WebGL 2" | "Canvas 2D";
   resize?(side: number): void;
-  render(p: Parameters, d: Dynamics, weights: number[]): void;
+  render(p: FramePose, d: Dynamics, weights: number[]): void;
   dispose(): void;
 };

@@ -70,6 +70,8 @@ export function mapper(p, d, scratch) {
   // A little counterturn is allowed; the angular overshoot must not stretch a temple.
   const scale = 1 - Math.max(-0.16, Math.min(q, 1));
   return function project(k, x, y, vertex) {
+    // Material coordinates keep both edges of a strand on the same mesh through a turn.
+    const bindX = x, bindY = y;
     const offsets = restKeys[k];
     if (offsets) {
       const offset = (j) => scale * offsets[j] + influence * (offsets[j+2] - (1-INBETWEEN)*offsets[j]);
@@ -182,6 +184,25 @@ export function mapper(p, d, scratch) {
       const curtain = smooth(.1,1,q)*smooth(771,862,x)*smooth(955,880,x)*smooth(278,458,y)*smooth(604,481,y);
       u -= 22 * curtain;
       // Keep a tapered bang from cutting into the specular highlight on a turn.
+      // Anchor the two locks to the drawing, independently of blinks and physics.
+      // Zero weight on every panel seam, the separate bang and rear temple.
+      if (bindY > 360 && bindY < 550) {
+        if (k === "curlL" && bindX > 470 && bindX < 570) {
+          const w = smooth(470, 525, bindX) * smooth(570, 533, bindX) *
+            smooth(375, 426, bindY) * smooth(500, 451, bindY);
+          u += w * (14.6 * (1 - smooth(0.05, 1, q)) + 1.6 * influence +
+            1.8 * smooth(1, 1.044, q));
+        } else if (k === "curlR" && bindX > 800 && bindX < 910) {
+          // The fine tapered bang ends at (818, 440), just inside this lock.
+          const inner = 850 - 10 * smooth(410, 420, bindY) -
+            10 * smooth(430, 440, bindY) - 30 * smooth(440, 490, bindY);
+          const w = smooth(inner, 857, bindX) * smooth(905, 854, bindX) *
+            smooth(366, 458, bindY) * smooth(550, 459, bindY) *
+            (1 - smooth(835, 870, bindX) * smooth(458, 510, bindY));
+          u += w * (mix(-6.5, 22.4, smooth(0, 0.9, q)) - 2.5 * smooth(-0.16, -0.285, q));
+        }
+      }
+
       const tip = smooth(740,808,x) * smooth(850,819,x) * smooth(348,436,y) * smooth(492,445,y);
       u += tip * (1.5 + 3.2*q);
       v -= tip * (6 + 14*q);
