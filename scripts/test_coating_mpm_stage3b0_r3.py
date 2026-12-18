@@ -3573,10 +3573,13 @@ class TestR3V2Forms(unittest.TestCase):
             _make_old_pin(drv, a1["receipt"], a1["run_record"])
             r = _v2_suite(drv, {"R1": [a1]})
             self.assertEqual((r["rerun"]["R1"]["allowed"], r["rerun"]["R1"].get("next_attempt")), (True, 2), r["rerun"]["R1"])
-        with self.subTest("a lone FAIL in another software environment stands"):
+        with self.subTest("v2.4 (Q2 · R3V23-P102): a lone FAIL in another software environment = TECH-tool"):
+            # v2.3 expected (R3 FAIL, HOLD) - 'a FAIL stands next to another software environment'; that reading is
+            # dropped (ratified Q2): without an eligible nine-arm change another software key is a history violation
             bad = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": 0.0}}, env=_V2_NEW_ENV)
             r = _v2_suite(drv, {"R3": [bad]})
-            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_FAIL, drv.VERDICT_HOLD))
+            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_TECH_TOOL, drv.VERDICT_TECH))
+            self.assertIn("SOFTWARE_KEY_DIFFERS_FROM_SUITE", r["summary"]["arms"][drv.spec_by_tag()["R3"]["arm_id"]]["reasons"])
         with self.subTest("--verify-out: an older-pin TECH-tool before a fixed-pin OK is history; an extra folder is not"):
             a1 = _v2_att(drv, "R1", 1)
             a1["receipt"]["registration"] = "old_registration"
@@ -5546,7 +5549,9 @@ class TestR3V24EnvChange(unittest.TestCase):
                     if len(atts) > 1 or carries:
                         fin = suite["per_arm"][spec[t]["arm_id"]]
                         self.assertEqual(fin["class"], drv.CLASS_TECH_TOOL, (label, t))
-                        self.assertTrue(str((fin.get("tech_reasons") or [""])[0]).startswith("ENV_CHANGE_NOT_ELIGIBLE_"),
+                        # any position: an arm also in a minority software key carries SOFTWARE_KEY_DIFFERS_FROM_SUITE
+                        # first (the suite-key rule runs last and prepends, as in v2.3)
+                        self.assertTrue(any(str(x).startswith("ENV_CHANGE_NOT_ELIGIBLE_") for x in fin.get("tech_reasons") or []),
                                         (label, t, fin.get("tech_reasons")))
 
     def test_98_another_software_key_without_an_eligible_change_is_tech_tool(self) -> None:
@@ -5643,10 +5648,18 @@ class TestR3V24EnvChange(unittest.TestCase):
 
             old = snap()
             self.assertEqual(len(old), 18)
+            real_worker = drv._run_one_worker
+
+            def tiny_worker(task):
+                # the stand-in core and tiny schedules only inside the worker: the permission before the work reads the
+                # old run (real schedules) with the real schedules, as the runner would (v2.4 test-harness note)
+                with mock.patch.object(drv, "r3_phases", TestR3RunPath._tiny), \
+                        mock.patch.dict(drv.PLAN_STEPS, {k: 5 for k in drv.PLAN_STEPS}), \
+                        mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()):
+                    return real_worker(task)
+
             with mock.patch.object(drv, "env_record", lambda: copy.deepcopy(new_full)), \
-                    mock.patch.object(drv, "r3_phases", TestR3RunPath._tiny), \
-                    mock.patch.dict(drv.PLAN_STEPS, {k: 5 for k in drv.PLAN_STEPS}), \
-                    mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()), \
+                    mock.patch.object(drv, "_run_one_worker", tiny_worker), \
                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--limit-s", "3600", "--attempt", "2",
                                "--arms", "all", "--env-change-reason", _V24_REASON])
@@ -5659,7 +5672,7 @@ class TestR3V24EnvChange(unittest.TestCase):
                     self.assertEqual(atts[1]["run_record"]["env_change_reason"], _V24_REASON, aid)
                     self.assertIsInstance(atts[1]["receipt"], dict, aid)
                 spec = drv.arm_specs()[0]
-                self.assertEqual(drv._run_one_worker((spec, str(out), 1, None)), (spec["arm_id"], "REFUSED_EXISTS"))
+                self.assertEqual(real_worker((spec, str(out), 1, None)), (spec["arm_id"], "REFUSED_EXISTS"))
                 self.assertEqual(snap(), old)
             rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "part.tgz", partial=True, extra_paths=[],
                                        deny_tokens=[])

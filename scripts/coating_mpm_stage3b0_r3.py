@@ -3041,9 +3041,8 @@ def _resolve_pin_block(group: list[dict[str, Any]]) -> dict[str, Any]:
     if software_key(a1.get("env_key")) != software_key(a2.get("env_key")):
         # v2.1 (R3PA-P202): a rerun is '같은 입력 · 같은 환경으로 한 번 다시'; another software environment is the
         # nine-arm change of the viewing boundary (reason before values · first author · once), not this rerun.
-        # A FAIL there is never turned into TECH (it stands, with a note).
-        if a2.get("class") == CLASS_FAIL:
-            return _with(a2, next_action=None, rerun_env_note="RERUN_ENV_DIFFERS_FAIL_STANDS", **first)
+        # v2.4 (R3V23-P102, ratified Q2): a rerun in another software key without an eligible nine-arm change is a
+        # history violation = TECH-tool, OK or FAIL alike (v2.2-v2.3 let the FAIL stand with a note - dropped).
         return _as_tool(a2, "RERUN_ENV_DIFFERS", **first)
     if a2.get("class") in (CLASS_OK, CLASS_FAIL):
         return _with(a2, next_action=None, **first)
@@ -3149,57 +3148,130 @@ def plan_env_change_rerun(arms_input: dict[str, Any], *, pin: str | None = None)
     return {"allowed": allowed, "max_attempts_in_pin": worst, "reason": reason}
 
 
-def env_change_plan(arms_input: dict[str, Any]) -> dict[str, Any] | None:
-    """Q5 minimal (R3T-P107): None = no run record carries an environment-change reason.  Valid = all nine arms have
-    exactly attempts 1 and 2, all in one pin, the same reason on every attempt 2 (none on attempt 1), one software key
-    on the first runs and one different, complete software key on the second runs.  The approval itself is the runner's
-    confirmation flags (the code cannot see it)."""
-    inp = arms_input or {}
-    if not any(_att_rr(a).get("env_change_reason") not in (None, "") for atts in inp.values() for a in (atts or [])):
-        return None
+def _err_code(err: Any) -> str:
+    """The code part of an error string ('REASON_MISSING:R4' -> 'REASON_MISSING'; 'X (설명)' -> 'X')."""
+    m = re.match(r"[A-Z0-9_]+", str(err))
+    return m.group(0) if m else "UNKNOWN"
+
+
+def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None, recorded: bool, pin: str | None = None,
+                           new_key: Any = None) -> dict[str, Any]:
+    """v2.4 (R3V23-P101 · P102; reopened R3T-P107 · R3PA-P202; ratified Q1): may the nine-arm environment change of
+    section 6-4 (L363 '판정 = 새 판') judge this suite?  ONE function for the permission before the work
+    (recorded=False: --env-change-check and the --run guard; only the first runs exist, the new key = the current one)
+    and for the evaluation after it (recorded=True: first and second runs).  Conditions, in this order (Codex: '첫 9팔만
+    분리해 현 핀 · 이전 판 TECH · TOOL 부재 · 시도 한도 · 열쇠'):
+      (1) before: the attempt limit (L357, plan_env_change_rerun: every arm has a first run, none ran twice in this pin);
+      (2) the old run = the nine attempts 1 and nothing else before the change (NOT_ONLY_FIRST_RUN:<tag>); after it the
+          nine arms have exactly attempts 1 and 2 (ATTEMPTS_NOT_ONE_AND_TWO:<tag>); no folder outside the nine arms;
+      (3) after: the nine attempts 2 in one pin (PINS_DIFFER) = the change pin (before: the current pin);
+      (4) the old run in the change pin, else FIRST_RUN_PIN_NOT_CURRENT alone with RERUN_ENV_GUIDE (first runs in an
+          older pin are not this change - Codex Q5 (e));
+      (5) no reason on an attempt 1; after: the same registered reason on every attempt 2;
+      (6) one software key on the old run and one complete, different software key on the new run (before: the
+          current key) - SOFTWARE_KEYS_NOT_ONE / SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE;
+      (7) the old run alone (the nine attempts 1, evaluated as if nothing else existed) is TECH - an unresolved TECH,
+          never after a PASS / HOLD (OLD_RUN_NOT_TECH) - and has no TECH-tool (OLD_RUN_TECH_TOOL: a TECH-tool at the
+          current pin is fixed in a new pin first, ENV_CHANGE_TOOL_GUIDE - Codex Q5 (e)).
+    The old run's evaluation reads classes and reason codes only (a TECH suite yields no comparison values).  The
+    approval itself is the runner's --confirm-env-change (the code cannot see it)."""
+    inp = arms_input if isinstance(arms_input, dict) else {}
+    specs = arm_specs()
     errs: list[str] = []
-    reasons: set[Any] = set()
-    pins: set[Any] = set()
-    keys1: set[Any] = set()
-    keys2: set[Any] = set()
-    for sp in arm_specs():
-        atts = sorted(inp.get(sp["arm_id"]) or [], key=lambda a: _int(a.get("attempt")) or 0)
-        if [_int(a.get("attempt")) for a in atts] != [1, 2]:
-            errs.append(f"ATTEMPTS_NOT_ONE_AND_TWO:{sp['tag']}")
-            continue
-        a1, a2 = atts
-        if _att_rr(a1).get("env_change_reason") is not None:
+    res: dict[str, Any] = {"eligible": False, "errors": [], "reason": None}
+    if not recorded:
+        base = plan_env_change_rerun(inp, pin=pin)
+        res["max_attempts_in_pin"] = base["max_attempts_in_pin"]
+        if not base["allowed"]:
+            errs.append(str(base["reason"]))
+    want = [1, 2] if recorded else [1]
+    arms: dict[str, list[dict[str, Any]]] = {}
+    for sp in specs:
+        atts = sorted([a for a in (inp.get(sp["arm_id"]) or []) if isinstance(a, dict)], key=lambda a: _int(a.get("attempt")) or 0)
+        arms[sp["arm_id"]] = atts
+        if [_int(a.get("attempt")) for a in atts] != want:
+            errs.append(f"{'ATTEMPTS_NOT_ONE_AND_TWO' if recorded else 'NOT_ONLY_FIRST_RUN'}:{sp['tag']}")
+    if any(k not in arms for k in inp):
+        errs.append("UNEXPECTED_ARM_FOLDER")
+    first = {aid: next((a for a in atts if _int(a.get("attempt")) == 1), None) for aid, atts in arms.items()}
+    second = {aid: next((a for a in atts if _int(a.get("attempt")) == 2), None) for aid, atts in arms.items()}
+    if recorded:
+        new_pins = {_att_pin(a) for a in second.values() if a is not None}
+        if len(new_pins) != 1 or not all(_is_hex64(p) for p in new_pins):
+            errs.append("PINS_DIFFER")
+        change_pin = next(iter(new_pins)) if len(new_pins) == 1 else None
+    else:
+        change_pin = pin or code_pin()
+    if change_pin is not None and any(a is not None and _att_pin(a) != change_pin for a in first.values()):
+        errs.append("FIRST_RUN_PIN_NOT_CURRENT")
+        res.update(errors=errs[:12], guide=RERUN_ENV_GUIDE)
+        return res
+    for sp in specs:
+        a1 = first[sp["arm_id"]]
+        if a1 is not None and _att_rr(a1).get("env_change_reason") is not None:
             errs.append(f"REASON_ON_FIRST_RUN:{sp['tag']}")
-        rsn = _att_rr(a2).get("env_change_reason")
-        if not (isinstance(rsn, str) and _REASON_RE.match(rsn)):
-            errs.append(f"REASON_MISSING:{sp['tag']}")
-        reasons.add(rsn)
-        pins.update({_att_pin(a1), _att_pin(a2)})
-        keys1.add(software_key(_att_key(a1)))
-        keys2.add(software_key(_att_key(a2)))
-    if len(reasons) != 1:
-        errs.append("REASONS_DIFFER")
-    if len(pins) != 1 or not all(_is_hex64(p) for p in pins):
-        errs.append("PINS_DIFFER")
-    if len(keys1) != 1 or len(keys2) != 1:
+    if recorded:
+        reasons: dict[str, Any] = {}
+        for sp in specs:
+            a2 = second[sp["arm_id"]]
+            if a2 is None:
+                continue
+            rsn = _att_rr(a2).get("env_change_reason")
+            if not (isinstance(rsn, str) and _REASON_RE.match(rsn)):
+                errs.append(f"REASON_MISSING:{sp['tag']}")
+            reasons[_jdump(rsn)] = rsn
+        if len(reasons) != 1:
+            errs.append("REASONS_DIFFER")
+        else:
+            res["reason"] = next(iter(reasons.values()))
+    old_keys = {software_key(_att_key(a)) for a in first.values() if a is not None}
+    if recorded:
+        new_keys = {software_key(_att_key(a)) for a in second.values() if a is not None}
+    else:
+        new_keys = {software_key(new_key if new_key is not None else env_key(env_record()))}
+    if len(old_keys) != 1 or len(new_keys) != 1:
         errs.append("SOFTWARE_KEYS_NOT_ONE")
     else:
-        k1, k2 = next(iter(keys1)), next(iter(keys2))
-        if not software_key_complete(k2) or k1 == k2:
-            errs.append("NEW_SOFTWARE_KEY_NOT_COMPLETE_OR_UNCHANGED")
-    return {"valid": not errs, "errors": errs[:12], "reason": next(iter(reasons)) if len(reasons) == 1 else None}
+        k_old, k_new = next(iter(old_keys)), next(iter(new_keys))
+        if not software_key_complete(k_new) or k_new == k_old:
+            errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
+    old_carries = any(_att_rr(a).get("env_change_reason") not in (None, "") for a in first.values() if a is not None)
+    if all(a is not None for a in first.values()) and not old_carries:
+        # the old run alone; no record of it carries a reason, so its evaluation never asks this function again
+        try:
+            ev = evaluate_r3({aid: [a] for aid, a in first.items()}, accounting=accounting)
+            if ev.get("verdict") != VERDICT_TECH:
+                errs.append("OLD_RUN_NOT_TECH")
+            elif "TECH_TOOL" in (ev.get("reasons") or []):
+                errs.append("OLD_RUN_TECH_TOOL")
+                res["guide"] = ENV_CHANGE_TOOL_GUIDE
+        except Exception as exc:  # noqa: BLE001
+            errs.append(f"EVALUATION_ERROR:{type(exc).__name__}")
+    res.update(eligible=not errs, errors=errs[:12])
+    return res
+
+
+def env_change_plan(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any] | None:
+    """The evaluation's side of env_change_eligibility (v2.4).  None = no run record carries an environment-change
+    reason.  Valid = eligible (recorded=True): the nine arms have exactly attempts 1 and 2, the attempts 2 in one pin
+    with the first runs, the same reason on every attempt 2 (none on attempt 1), one software key on the first runs and
+    one different, complete software key on the second runs, and the first runs alone were TECH without a TECH-tool.
+    The approval itself is the runner's confirmation flags (the code cannot see it)."""
+    inp = arms_input if isinstance(arms_input, dict) else {}
+    if not any(_att_rr(a).get("env_change_reason") not in (None, "") for atts in inp.values() for a in (atts or [])):
+        return None
+    el = env_change_eligibility(inp, accounting=accounting, recorded=True)
+    return {"valid": el["eligible"], "errors": el["errors"], "reason": el["reason"]}
 
 
 def _resolve_env_change(results: list[dict[str, Any]]) -> dict[str, Any]:
-    """A valid nine-arm environment change: each arm is judged by its attempt 2 (first-run receipt sha256 kept).
-    A first-run FAIL stands (a result is never overwritten; conservative reading, [추론] - README v2)."""
+    """An eligible nine-arm environment change (v2.4, ratified Q1 - registration L363 '판정 = 새 판'): each arm is judged
+    by its attempt 2 alone.  The first run is history: its receipt sha256 is kept here and its class is reported after
+    the verdict (environment_change.old_run); a first-run FAIL no longer stands (the v2-v2.3 reading is dropped)."""
     rs = sorted(results, key=lambda r: _int(r.get("attempt")) or 0)
     a1, a2 = rs[0], rs[1]
-    info = {"n_attempts": 2, "env_change": True, "first_attempt_receipt_sha256": a1.get("receipt_sha256"),
-            "first_attempt_class": a1.get("class")}
-    if a1.get("class") == CLASS_FAIL:
-        return _with(a1, next_action=None, env_change_note="FIRST_RUN_FAIL_STANDS", **info)
-    return _with(a2, next_action=None if a2.get("class") in (CLASS_OK, CLASS_FAIL) else "CLOSED_TECH_HOLD", **info)
+    return _with(a2, next_action=None if a2.get("class") in (CLASS_OK, CLASS_FAIL) else "CLOSED_TECH_HOLD", n_attempts=2,
+                 env_change=True, first_attempt_receipt_sha256=a1.get("receipt_sha256"))
 
 
 def _arm_results(atts: list[dict[str, Any]], spec: dict[str, Any], accounting: Any) -> list[dict[str, Any]]:
@@ -3223,10 +3295,12 @@ def _arm_results(atts: list[dict[str, Any]], spec: dict[str, Any], accounting: A
 
 def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
     """Per-arm resolution over the suite (R3T-P107): the environment-change plan, then one software environment over
-    the judged attempts (a lone arm in another Python / NumPy / BLAS = TECH-tool; a FAIL stands)."""
+    the judged attempts.  v2.4 (ratified Q1 · Q2): an eligible change is judged on the nine attempts 2 alone; a second
+    run that is not eligible makes every arm with a second run (or a reason) TECH-tool (ENV_CHANGE_NOT_ELIGIBLE_<why>);
+    a lone arm in another Python / NumPy / BLAS = TECH-tool, OK or FAIL alike (no FAIL stands next to it)."""
     specs = arm_specs()
     inp = arms_input if isinstance(arms_input, dict) else {}
-    plan = env_change_plan(inp)
+    plan = env_change_plan(inp, accounting=accounting)
     per_arm: dict[str, dict[str, Any]] = {}
     finals: dict[str, dict[str, Any]] = {}
     results: dict[str, list[dict[str, Any]]] = {}
@@ -3240,8 +3314,11 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
             results[aid] = res
             if plan is not None and plan["valid"]:
                 fin = _resolve_env_change(res)
-            elif plan is not None and len(atts) > 1:
-                fin = _as_tool(resolve_arm(res), "ENV_CHANGE_INVALID", env_change_errors=plan["errors"])
+            elif plan is not None and (len(atts) > 1 or any(_att_rr(a).get("env_change_reason") not in (None, "")
+                                                            for a in atts)):
+                # v2.4 (R3V23-P101): a second run that is no eligible change = history violation (never PASS)
+                code = _err_code(plan["errors"][0]) if plan["errors"] else "UNKNOWN"
+                fin = _as_tool(resolve_arm(res), f"ENV_CHANGE_NOT_ELIGIBLE_{code}", env_change_errors=plan["errors"])
             else:
                 fin = resolve_arm(res)
         fin["tag"] = sp["tag"]
@@ -3259,9 +3336,7 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
         for aid, k in keys.items():
             if major is not None and k == major:
                 continue
-            if per_arm[aid].get("class") == CLASS_FAIL:
-                per_arm[aid]["env_note"] = "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"
-                continue
+            # v2.4 (ratified Q2): a FAIL in another software key without an eligible change no longer stands
             per_arm[aid] = _as_tool(per_arm[aid], "SOFTWARE_KEY_DIFFERS_FROM_SUITE", tag=per_arm[aid].get("tag"))
     unexpected = sorted(k for k in inp if k not in {sp["arm_id"] for sp in specs})
     return {"per_arm": per_arm, "finals": finals, "extra": ["UNEXPECTED_ARM_FOLDER"] if unexpected else [], "plan": plan,
@@ -3274,6 +3349,9 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
 RERUN_ENV_GUIDE = ("(가) 마지막으로 돈 소프트웨어 환경 (Python · NumPy · BLAS 판) 이 남아 있으면 그 환경에서 --rerun-check 가 "
                    "허락한 팔만 다시 (도구를 고친 새 핀이면 그 핀으로) · (나) 남아 있지 않으면 등록에 정한 길이 없다 = "
                    "1저자 판단 (예: r3 를 3B0_R3_TECH_HOLD 로 닫고 r4 등록에서 다룸)")
+# v2.4 (Codex Q5 (e)): a TECH-tool in the old run at the current pin is not fixed by an environment change - the tool
+# fix (a new pin) comes first; then the paths of RERUN_ENV_GUIDE.  One line, no decimals.
+ENV_CHANGE_TOOL_GUIDE = "TECH-도구 = 환경 교체가 아니라 도구를 고친 새 핀이 먼저 · 그 뒤 " + RERUN_ENV_GUIDE
 
 
 def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = None, pin: str | None = None) -> dict[str, Any]:
@@ -3321,35 +3399,16 @@ def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = 
 
 def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None, current_key: Any = None,
                            pin: str | None = None) -> dict[str, Any]:
-    """Runner rerun-env precondition: plan_env_change_rerun + every arm has only its first run (current pin) + the
-    current software key is complete and differs from the first runs' one key + the suite is in TECH (an environment
-    change only re-runs a TECH state; never after a PASS / HOLD verdict).
-
-    v2.2 (N2, recheck (e)): the first runs must be in the current pin - '환경 교체도 같은 핀의 횟수에 넣는다' (section
-    6-4); after a tool fix (new pin) the change would be read ENV_CHANGE_INVALID by the evaluation, so it is refused
-    here before any work, with RERUN_ENV_GUIDE."""
-    base = plan_env_change_rerun(arms_input, pin=pin)
-    errs = [] if base["allowed"] else [str(base["reason"])]
-    inp = arms_input or {}
-    for sp in arm_specs():
-        if [_int(a.get("attempt")) for a in (inp.get(sp["arm_id"]) or [])] != [1]:
-            errs.append(f"NOT_ONLY_FIRST_RUN:{sp['tag']}")
-    cur_pin = pin or code_pin()
-    if any(_att_pin(a) != cur_pin for sp in arm_specs() for a in (inp.get(sp["arm_id"]) or [])):
-        errs.append("FIRST_RUN_PIN_NOT_CURRENT")
-    k1 = {software_key(_att_key(a)) for atts in inp.values() for a in (atts or [])}
-    cur = software_key(current_key if current_key is not None else env_key(env_record()))
-    if len(k1) != 1 or not software_key_complete(cur) or cur in k1:
-        errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
-    try:
-        ev = evaluate_r3(inp, accounting=accounting)
-        if ev.get("verdict") != VERDICT_TECH:
-            errs.append("SUITE_NOT_TECH")
-    except Exception as exc:  # noqa: BLE001
-        errs.append(f"EVALUATION_ERROR:{type(exc).__name__}")
-    res = {"allowed": not errs, "errors": errs[:12], "max_attempts_in_pin": base["max_attempts_in_pin"]}
-    if "FIRST_RUN_PIN_NOT_CURRENT" in errs:
-        res["guide"] = RERUN_ENV_GUIDE
+    """Runner rerun-env precondition = env_change_eligibility before the work (v2.4: the same function and the same
+    conditions the evaluation applies after it - the attempt limit, only the nine first runs, in the current pin, no
+    reason on them, one old software key and a complete, different current one, the first runs TECH without a
+    TECH-tool).  v2.2 (N2, recheck (e)): first runs in an older pin are refused alone, with RERUN_ENV_GUIDE; v2.4
+    (Codex Q5 (e)): a TECH-tool at the current pin is refused with ENV_CHANGE_TOOL_GUIDE (the tool fix comes first).
+    The approval itself is the runner's --confirm-env-change (the code cannot see it)."""
+    el = env_change_eligibility(arms_input, accounting=accounting, recorded=False, pin=pin, new_key=current_key)
+    res = {"allowed": el["eligible"], "errors": el["errors"], "max_attempts_in_pin": el["max_attempts_in_pin"]}
+    if el.get("guide"):
+        res["guide"] = el["guide"]
     return res
 
 
@@ -3722,18 +3781,28 @@ def replay_compare(tag: str, receipt: dict[str, Any]) -> dict[str, Any]:
 # 10. Suite evaluation (TECH first, no numbers while TECH), summary I/O
 # ---------------------------------------------------------------------------
 
-# v2.2 (N6, recheck (c)): the resolution's notes on a FAIL that stands next to another software environment, carried
-# into the summary's arm entry as env_notes as recorded - the arm's own resolution note first (a rerun in another key,
-# a first-run FAIL under a valid nine-arm change), then the suite key note.  pin_note (a new pin) is not one.
-_ENV_NOTE_KEYS = ("rerun_env_note", "env_change_note", "env_note")
+# v2.4 (ratified Q1 · Q2): no FAIL stands next to another software environment any more, so the v2.2 env_notes (N6)
+# are gone.  The environment change is reported after the verdict in one history section that the verdict never reads
+# (registration L363 '판정 뒤 두 판 모두 보고'): eligible or not, the reason, the codes when not eligible, and for an
+# eligible change the old run per arm (tag, class, receipt sha256 - the old run's values are never opened).
+def _env_change_history(suite: dict[str, Any]) -> dict[str, Any] | None:
+    plan = suite.get("plan")
+    if plan is None:
+        return None
+    rsn = plan.get("reason")
+    hist: dict[str, Any] = {"eligible": plan.get("valid") is True, "reason": None if rsn is None else _norm_reason(rsn)}
+    if plan.get("valid") is not True:
+        hist["errors"] = [_norm_reason(e) for e in (plan.get("errors") or [])][:12]
+        return hist
+    old: dict[str, Any] = {}
+    for sp in arm_specs():
+        r1 = next((r for r in (suite.get("results") or {}).get(sp["arm_id"]) or [] if _int(r.get("attempt")) == 1), None) or {}
+        old[sp["arm_id"]] = {"tag": sp["tag"], "class": r1.get("class"), "receipt_sha256": r1.get("receipt_sha256")}
+    hist["old_run"] = old
+    return hist
 
 
-def _env_notes(fin: dict[str, Any]) -> dict[str, Any]:
-    notes = [str(fin[k]) for k in _ENV_NOTE_KEYS if fin.get(k)]
-    return {"env_notes": notes} if notes else {}
-
-
-def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str]) -> dict[str, Any]:
+def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str], history: dict[str, Any] | None = None) -> dict[str, Any]:
     reasons: set[str] = set()
     arms: dict[str, Any] = {}
     for aid, fin in per_arm.items():
@@ -3751,11 +3820,10 @@ def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str]) -> dict[str
             "receipt_sha256": fin.get("receipt_sha256"),
             "attempts": fin.get("n_attempts"),
             "next_action": fin.get("next_action"),
-            **_env_notes(fin),   # v2.2 (N6)
         }
     if extra_reasons:
         reasons.add("TECH_TOOL")
-    return {
+    out = {
         **LABELS,
         "schema": SUMMARY_SCHEMA,
         "registration": REGISTRATION,
@@ -3766,6 +3834,9 @@ def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str]) -> dict[str
         "arms": arms,
         "note": "TECH: 판정 · 부류 · 사유 코드 · 팔 ID · 영수증 sha256 만 (비교 수치 없음 · SELF-240)",
     }
+    if history is not None:
+        out["environment_change"] = history   # v2.4: history only (classes · codes · sha256), never read by the verdict
+    return out
 
 
 def _norm_reason(r: str) -> str:
@@ -3794,7 +3865,7 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
                 per_arm[aid]["class"] = CLASS_TECH_TOOL
                 per_arm[aid]["tech_reasons"] = [*(per_arm[aid].get("tech_reasons") or []), "REPLAY_MISMATCH_KEYS_EQUAL"]
     if extra or any(is_tech(f.get("class")) for f in per_arm.values()):
-        return s3b._sanitize_json(_tech_summary(per_arm, extra))
+        return s3b._sanitize_json(_tech_summary(per_arm, extra, _env_change_history(suite)))
 
     # values for C (final attempts, all OK or FAIL here).  v2 (R3T-P113): an arm whose values were emptied by its own
     # confirmed cause (early exit, deterministic FAIL) carries 'not computable · cause' cells; gates are True / False /
@@ -3900,8 +3971,8 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
         "arms": {aid: {"tag": f.get("tag"), "class": f.get("class"), "fail_reasons": f.get("fail_reasons"),
                        "fail_gate": f.get("fail_gate"), "deterministic_fail": f.get("deterministic_fail"),
                        "receipt_sha256": f.get("receipt_sha256"), "first_attempt_receipt_sha256": f.get("first_attempt_receipt_sha256"),
-                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change")),
-                       **_env_notes(f)} for aid, f in per_arm.items()},   # v2.2 (N6)
+                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change"))}
+                 for aid, f in per_arm.items()},
         "details": {
             "L": {tag: {"class": per_arm[by_tag[tag]["arm_id"]].get("class"), "gate_L": arm_l[tag]} for tag in by_tag},
             "NEG": {tag: neg_vals.get(tag) for tag in NEG_TAGS},
@@ -3912,7 +3983,7 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
         "replay": replay,
     }
     if suite["plan"] is not None:
-        out["environment_change"] = {"valid": suite["plan"]["valid"], "reason": suite["plan"]["reason"]}
+        out["environment_change"] = _env_change_history(suite)   # v2.4: after the verdict, never read by it
     try:
         out["hypothetical_table"] = hypothetical_table(ctx)
     except Exception as exc:  # noqa: BLE001 - report only: never changes the verdict
