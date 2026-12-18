@@ -18,6 +18,7 @@
 > - **Beomsu Kim** ↔ 본 논문 + (다른 랩 논문 공저).
 > ⇒ 이 한 편이 **(1) 계면반응 R_int**(↔ Kim 2025 TLM·Cho 2024 CA 양면성), **(2) 역학 균열**(↔ Kang 2025 입자균열·Kim
 > 2023 anode-strain), **(3) 단결정 NCM**(↔ Jung 2023 SC/PC morphology)을 *한 실험-FEM 프레임*에 모은다.
+> - **같은 1저자 후속 편 (2026-12-18 카드)**: [`yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16`](yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16.md) — *EcoEnergy* 2026 · 이 논문을 참고 [40] 으로 인용 · '계면 반응 대 이온 수송' 축을 두께 (40–200 µm) 로 옮기고 LZC 코팅 NCM + Li₅.₄PS₄.₄Cl₁.₆ 캐솔라이트 (하이브리드) 로 푼 편.
 >
 > ★ **우리에게 왜 중요한가 (3줄):** (1) **열화 인자가 *소재 의존*임을 임피던스 분해로 증명** — 황화물 LPSCl = *계면반응*(R_int↑,
 > 저항성 interphase), 할라이드 LIC = *이온수송*(R_ion↑, **SE 자체의 가압 균열**).  → 우리 transport-σ 가 채우는 *구조→수송*
