@@ -1304,6 +1304,14 @@
    "0927-2. Sup) ElectrochemEnergyRev_2026_Gao_SIB_electrolyte_AI_review_SI.pdf"
   ]
  },
+ "gao2027_mechanical_strain_li_transport_lpscl_aimd_bif": {
+  "figures": 77,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "bd9518c0-main.pdf",
+   "8d0b5dea-SI.pdf"
+  ]
+ },
  "garcia2017_nmc111_surface_energy_wulff_dft": {
   "figures": 14,
   "generated": "2026-10-13",
