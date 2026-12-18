@@ -5,13 +5,13 @@
      [카드 산술] = 인쇄 · 판독 값으로 이 카드가 계산 (식 병기) · [카드 추론] = 원문에 말이 없어 카드가 읽은 뜻 · [다른 카드] = slug 병기 ·
      [우리] = CLAUDE.md 출처 랩 값 · [미확인] = 본문 16 쪽 전수에 없음.  본문은 글자 층 (PyMuPDF) 과 렌더 영상으로 전부 읽었다.
      크롭: 도구 26 (그림 18 · 표 8) 가운데 표 2 · 5 · 7 · 8 과 그림 10 은 도구 bbox 가 본문 · 옆 그림을 삼켜서 다시 잘랐다 · 손 크롭 13 (식 6 · 본문 7). -->
-# 리튬이온 슬러리용 액–고 고전단 분산기 (wet slurry mixer · 프리믹싱 챔버만) 를 2 방향 CFD-DEM (Fluent k-ε + EDEM 구 입자 · 항력만) 으로 — 회전수 1000 → 4000 r/min 에서 흡입 압력 부족 −1.83 → −23.94 % · 0.5 s 뒤 남은 입자 227 → 538 · 동력 0.17 → 14.7 kW · 3000 r/min 를 고르고 · 수치 입경 0.3–2 mm · 날개 네 꼴 (곡선 날개 = 흡입 최대 · 전단 · 동력은 15 % · 5 % 안) — 검증은 물 유량 하나 (상대 오차 12.5–17.3 %) · 입자는 실제 LFP 가 아닌 '등가 매개변수'
+# 리튬이온 슬러리용 액–고 고전단 분산기 (wet slurry mixer · 프리믹싱 챔버만) 를 2 방향 CFD-DEM (Fluent k-ε + EDEM 구 입자 · 항력만) 으로 — 흡입 압력: 1000 r/min 결손 없음 (+7.54 kPa) · 2000 → 4000 r/min −1.83 → −23.94 % · 0.5 s 뒤 남은 입자 227 → 538 · 동력 0.17 → 14.7 kW · 3000 r/min 를 고르고 · 수치 입경 0.3–2 mm · 날개 네 꼴 (곡선 날개 = 흡입 최대 · 전단 · 동력은 15 % · 5 % 안) — 검증은 물 유량 하나 (상대 오차 12.5–17.3 %) · 입자는 실제 LFP 가 아닌 '등가 매개변수'
 
 > slug `cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport` · DOI `10.47176/jafm.20.2.4808` · type `DEM (CFD-DEM two-way · Fluent + EDEM · Hertz-Mindlin no-slip + rolling friction · drag only · k-epsilon · MRF → sliding mesh · liquid-solid high-shear disperser · LFP powder in NMP · rotor speed / particle diameter / blade geometry · wet slurry mixing · flow-rate validation only)` · PDF `13. CFD-DEM high-shear disperser.pdf` (16 쪽 · 본문만) · digested 2026-12-18 · status ✅
 >
 > **원제**: *CFD-DEM Modeling, Characterization, and Structural Optimization of Particle Dynamics in a Liquid-solid High-shear Disperser* (p.408)
-> **저자 · 소속 (p.408)**: X. Cao¹ · Y. Wu¹ · F. Zhong¹ · D. Liang² · L. Li¹† — ¹ Dongguan University of Technology (중국) · ² Guangdong Sophon Intelligent Technology Co., Ltd. († 교신) · *Journal of Applied Fluid Mechanics* **20(2)** 408–423 (2027) · 접수 2026-07-03 · 수정 2026-08-25 · 승인 2026-10-23 · 온라인 2026-12-09
-> **연구비 · 이해 상충 (p.421–422)**: Dongguan SongShan Lake 과제 20234432-01KCJ-G · Anhui 박사후 2024C944 · 이해 상충 '없음' 선언 — ⚠ 공저자 소속 회사 (Sophon) 가 원문이 인용한 슬러리 믹서 특허 CN202311622026.5 의 출원인이다 [인쇄 참고문헌] (선언과 함께 적어 둔다 · 판단 없음).
+> **저자 · 소속 (p.408)**: X. Cao¹† · Y. Wu¹˒² · F. Zhong¹˒² · D. Liang² · L. Li² — ¹ School of Mechanical Engineering, Dongguan University of Technology (중국) · ² Guangdong Sophon Intelligent Technology Co., Ltd. († 교신 = X. Cao · caoxc@dgut.edu.cn) [인쇄 p.408 · 2026-12-18 검수에서 고침 — 앞 판은 L. Li 를 교신 · ¹ 소속으로 잘못 적었다] · *Journal of Applied Fluid Mechanics* **20(2)** 408–423 (2027) · 접수 2026-07-03 · 수정 2026-08-25 · 승인 2026-10-23 · 온라인 2026-12-09
+> **연구비 · 이해 상충 (p.421–422)**: Dongguan SongShan Lake 과제 20234432-01KCJ-G · Anhui 박사후 2024C944 · 이해 상충 '없음' 선언 — ⚠ 공저자 넷 (Wu · Zhong · Liang · Li) 의 소속 회사 (Sophon) 가 원문이 인용한 슬러리 믹서 특허 CN202311622026.5 의 출원인이다 [인쇄 참고문헌] (선언과 함께 적어 둔다 · 판단 없음).
 > **믹싱 축 이웃 (링크만)**: [`hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode`](hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode.md) (실험 · 건식 고전단) · [`frankenberg2024_dem_high_intensity_mixer_assb`](frankenberg2024_dem_high_intensity_mixer_assb.md) · [`lischka2025_dem_eirich_intensive_mixer_dry_mixing`](lischka2025_dem_eirich_intensive_mixer_dry_mixing.md) · [`hare2026_dem_pept_dry_mixing_nmc622_eirich`](hare2026_dem_pept_dry_mixing_nmc622_eirich.md) (건식 DEM) · [`jadidi2023_dem_batch_solid_mixers_review`](jadidi2023_dem_batch_solid_mixers_review.md) (총설).
 > **그림 · 크롭**: `litdb/figures/cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport/` 39 장 (그림 18 · 표 8 · 식 6 · 본문 7) · 전부 눈으로 확인 (`viewed: true`).
 
@@ -35,7 +35,7 @@
 | ① 무엇을 (계 · 장치 · 조건) | LFP 분말 → NMP (μ 1.65×10⁻³ Pa·s · ρ 1028 kg m⁻³) · 분산기 D 140 · d1 97 · 회전자 d2 90 · d3 37 · H 161 · h1 104 mm · 분말 입구 2 m s⁻¹ · 슬러리 입구 0.5 MPa (게이지) · 출구 0.3 MPa | [인쇄] 표 1 · 표 3 · p.411–412 |
 | ② 입자를 어떻게 | **구 · 지름 0.5 mm (수치 입경) · ρ 3600 · E 10⁷ Pa · ν 0.25 · 반발 0.3 · 정지 마찰 0.5 · 구름 마찰 0.01** · 벽 E 10⁹ Pa · ν 0.3 · 0.5 s 동안 1000 개 생성 · 접촉 계수는 Wang (2024 · 석사 논문 · 집진 엘보 관의 LFP) 에서 '등가 매개변수' 로 가져옴 | [인쇄] 표 3 · p.411–412 · `txt_p4_numerical_diameter.png` · `txt_p5_contact_parameters.png` |
 | ③ 유체–입자 힘 | **항력만** (Fluent DPM 의 spherical drag law) · 압력 구배 · 가상 질량 · Saffman 양력 생략 | [인쇄] p.412 · `txt_p5_drag_only.png` |
-| ④ 회전수 → 흡입 · 수송 · 동력 | 평균 압력 차 +7536 / −9162 / −50651 / −119709 Pa (−1.83 / −10.13 / −23.94 %) · 0.5 s 남은 입자 227 / 394 / 471 / 538 · 동력 0.169 / 2.138 / 6.797 / 14.681 kW → **3000 r/min 선택** | [인쇄] 표 4 · 표 5 · p.414–416 |
+| ④ 회전수 → 흡입 · 수송 · 동력 | 평균 압력 차 +7536 / −9162 / −50651 / −119709 Pa — **1000 r/min = 결손 없음 (+7.54 kPa · *"fails to establish a pressure deficit"*)** · 2000 / 3000 / 4000 r/min = −1.83 / −10.13 / −23.94 % · 0.5 s 남은 입자 227 / 394 / 471 / 538 · 동력 0.169 / 2.138 / 6.797 / 14.681 kW → **3000 r/min 선택** | [인쇄] 표 4 · 표 5 · p.414–416 |
 | ⑤ 입경 | 3000 r/min 에서 0.3 / 0.5 / 1 / 2 mm → 384 / 471 / 595 / 930 개 (클수록 많이 남는다 · 관성) | [인쇄] p.416–417 · 그림 13 |
 | ⑥ 날개 꼴 | 곡선 날개 흡입 압력 부족 −53,778 Pa (경사 대비 +6.2 % · 곧은 대비 +94 %) · 벽 전단 차 15 % 안 · 동력 차 5 % 안 | [인쇄] 표 6–8 · p.418–420 |
 | ⑦ 검증 | 물 유량만 · 오차 12.5–17.3 % · MAPE 14.96 % · 시뮬이 세 점 모두 높음 · *"Other quantities … were not independently validated"* | [인쇄] p.413 · 그림 4 · `txt_p6_validation_limits.png` |
@@ -109,7 +109,7 @@
 | 3000 | 449,348.71 | −50,651.29 (−10.13) | 471 | ≈ 4.1 | 6.797 | 14,424.7 | 3.399 |
 | 4000 | 380,291.32 | −119,708.68 (−23.94) | 538 | ≈ 6.2 | 14.681 | 31,154.0 | 7.340 |
 
-¹ [카드 산술] 7,536.36 / 500,000 = +1.51 % — 원문 % 열은 −1.83 / −10.13 / −23.94 세 값 (2000–4000 r/min) 이다.
+¹ [카드 산술] 7,536.36 / 500,000 = +1.51 % — 표 4 에는 % 열이 없다 · 원문 % 는 본문 (p.413) 의 2000 / 3000 / 4000 r/min 세 값 (*"pressure reductions of approximately 1.83%, 10.13%, and 23.94%"*) 뿐이고, 1000 r/min 은 *"a +7.54‑kPa deviation that fails to establish a pressure deficit"* (결손 없음) 이다 [인쇄 p.413].
 - [인쇄] 입자 수송 속도 452 / 786 / 942 / 1074 s⁻¹ · 1000 대비 +73.9 / +108.4 / +137.2 % · [카드 산술] 개수 ÷ 0.5 s = 454 / 788 / 942 / 1076 · 개수 비 +73.6 / +107.5 / +137.0 % (작은 어긋남 · 원문 율 계산 방식 [미확인]).
 - [인쇄] 3000 · 4000 r/min 에서 회전자 가장자리 속도가 출구 속도보다 크다 · 3000 → 4000 은 동력 +116 % ✓ · 비에너지 14,424.7 / 31,154 = 46.3 % ✓ [카드 산술].
 - [인쇄] 늘어난 흡입 ÷ 늘어난 동력: 2000→3000 = 41.49 kPa / 4.66 kW = **8.90 kPa kW⁻¹** · 3000→4000 = 69.06 / 7.88 = **8.76** (✓ [카드 산술]) → 3000 r/min 선택 (맞교환 그림 11).
@@ -123,7 +123,7 @@
 - ⚠ [카드 산술] **개수를 1000 으로 고정** → 넣은 질량이 d³ 로 바뀐다 (2 mm = 0.5 mm 의 64 배 · 0.3 mm = 0.216 배) — 원문 *"isolates inertia effects"* 와 엇갈린다 (질량 부하 · 입자–입자 충돌 빈도가 같이 변한다). 입경마다 시간 간격을 바꿨는지 [미확인].
 
 ### 3-6. ★ 날개 꼴 (3000 r/min · p.418–420 · 그림 14–18 · 표 6–8 · `fig_14.png`–`fig_18.png` · `tab_6.png`–`tab_8.png`)
-| 날개 | 평균 압력 (Pa) | 압력 차 (Pa) | 최대 벽 전단 (Pa) | 동력 (W) | 0.5 s 남은 입자 [판독 그림 18b] |
+| 날개 | 평균 압력 (Pa) | 압력 차 (Pa) | 최대 벽 전단 (Pa) | 동력 (W) | 0.5 s 남은 입자 [인쇄 그림 18b 막대 위 글자 · 461 은 본문에도] |
 |---|---|---|---|---|---|
 | 곡선 (curved) | 446,222.1 | −53,777.9 | 4,193.325 | 6,869.233 | 461 |
 | 굽은 (bent) | 473,125.23 | −26,874.77 | 4,616.168 | 7,039.417 | 583 |
@@ -132,7 +132,7 @@
 
 - [인쇄] 곡선 = 흡입 최대 (경사 대비 ~6.2 % · 곧은 대비 ~94 % ✓ [카드 산술] 1.062 · 1.939) · 벽 전단은 경사 −14.1 % · 곡선 −12.6 % (곧은 대비 ✓) · 셋의 차 15 % 안 · 동력 차 < 5 % ✓.
 - [인쇄] 경사 날개 행 = 표 4 · 5 의 3000 r/min 행과 같은 런 (같은 값).
-- [인쇄] 남은 입자: 곡선 −2.1 % (경사 대비 ✓) · 곧은 +20.6 % ✓ · **굽은 +21.7 %** → 573 개에 해당 (그림 18a 곡선 끝과 맞음) 인데 **그림 18b 막대는 583** (+23.8 %) — 원문 안 어긋남 [판독].
+- [인쇄] 남은 입자: 곡선 −2.1 % (경사 대비 ✓) · 곧은 +20.6 % ✓ · **굽은 +21.7 %** → 573 개에 해당 [카드 산술 471 × 1.217] (그림 18a 굽은 날개 곡선 끝 ≈ 570–575 [판독 그림 18a · 600 · 500 눈금 사이 맞춤] 과 맞음) 인데 **그림 18b 막대 위 글자는 583** (+23.8 % [카드 산술]) [인쇄 그림 18b] — 원문 안 어긋남 (본문 % ↔ 그림 인쇄값).
 - 저자 결론: 곡선 날개 = 흡입 최대 · 전단 · 동력 차는 작음 · 입자 수는 곧은 · 굽은 날개가 더 많다 (흡입과 체류가 다른 축이라는 것을 원문이 같이 보여 준다).
 
 ### 3-7. ★ 이 카드가 더 센 것 (원문에 없음 · [카드 산술])
