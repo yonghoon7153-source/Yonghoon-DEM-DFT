@@ -92,6 +92,13 @@ function target(e: Emotion): Parameters {
   return { ...neutral, ...style[POSE[e]], ...accents[e] };
 }
 
+// Reduced motion uses one frozen, centered drawing per expression without
+// running the blink, gaze, voice or pose clocks.
+export function stillExpression(emotion: Emotion): FramePose {
+  if (emotion === "idle") return { ...neutral };
+  return { ...target(emotion), x: 0, y: 0, z: 0, body: 0, breath: neutral.breath };
+}
+
 function blend(from: Parameters, to: Parameters, age: number) {
   if (age >= 0.49) return to;
   const pose = { ...from };
@@ -335,7 +342,7 @@ function presence(random: () => number, frontEntry: boolean) {
 
 // 한 인스턴스를 계속 써야 전환 도중 신호가 바뀌어도 직전 자세와 머리카락 관성이 이어진다.
 export function motion(initial: Signal, random = Math.random) {
-  const frontEntry = !!initial.entryFront && initial.outfit === "labcoat";
+  const frontEntry = !!initial.entryFront;
   const animatePresence = presence(random, frontEntry);
   const physics = new Physics();
   let pose = frontEntry ? { ...neutral } : target(initial.emotion),

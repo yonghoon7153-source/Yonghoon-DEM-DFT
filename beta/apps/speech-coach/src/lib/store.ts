@@ -23,7 +23,7 @@ export interface Settings {
   reduceMotion: "system" | "on" | "off";
   fastTyping: boolean;
   mascotSize: keyof typeof LIVE_SIZES;
-  mascotOutfit: Outfit;
+  mascotOutfit: Outfit; // 이전 백업과의 호환 전용. 화면에서는 wardrobe.ts의 배정만 사용한다.
   mascotHidden: boolean;
   researchTopic: string; // 맥락 슬롯 {topic} — 비우면 그 대사는 안 나온다
   talkDate: string; // YYYY-MM-DD · {dday}

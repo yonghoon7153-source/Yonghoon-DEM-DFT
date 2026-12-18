@@ -75,18 +75,27 @@ test("R8.1 • 늦게 도착한 첫 신호와 관계없이 정면 원화로 등�
   const tick = motion(home, random());
   for (let i=0;i<136;i++) assert.ok(Math.abs(tick(home, i ? 1/60 : 0).pose.x) < .001);
 });
-test("R8.1 • 기존 의상 선택과 경청에는 새 첫 자세를 강제하지 않는다", () => {
-  for (const outfit of OUTFITS.slice(1)) {
-    const a = { ...home, outfit }, b = { ...a, entryFront: false };
-    const pose = motion(a,random()), old = motion(b,random());
-    for (const dt of [0,.016,.033,.1,.04]) assert.deepEqual(pose(a,dt),old(b,dt));
-  }
-  const listening: Signal = { ...home, emotion:"listening", entryFront:false, presenting:true, talking:true, level:.9 };
-  const tick = motion(listening,random());
-  for (let i=0;i<901;i++) {
-    const {pose:p} = tick(listening,i ? 1/60 : 0);
-    assert.equal(p.mouth,0);
-    assert.ok(Math.abs(p.eyeX)<.2);
+test("의상 베타 • 모든 옷은 가운과 같은 정면으로 등장하고, 경청과 미리보기의 자세도 일치한다", () => {
+  for (const outfit of OUTFITS) {
+    for (const entryFront of [true, false]) {
+      const ref = { ...home, entryFront }, other = { ...ref, outfit };
+      const base = motion(ref,random()), actual = motion(other,random());
+      for (const dt of [0,.016,.033,.1,.04]) {
+        const expected = base(ref,dt), got = actual(other,dt);
+        assert.deepEqual(got.pose,expected.pose);
+        assert.deepEqual(got.dynamics,expected.dynamics);
+        assert.deepEqual(got.weights,OUTFITS.map(k => Number(k === outfit)));
+        if (entryFront && dt === 0) assert.equal(got.pose.x,0);
+      }
+    }
+    const listening: Signal = { ...home, outfit, emotion:"listening", entryFront:false, presenting:true, talking:true, level:.9 };
+    const tick = motion(listening,random());
+    for (let i=0;i<901;i++) {
+      const {pose:p,weights} = tick(listening,i ? 1/60 : 0);
+      assert.equal(p.mouth,0);
+      assert.ok(Math.abs(p.eyeX)<.2);
+      assert.equal(weights[OUTFITS.indexOf(outfit)],1);
+    }
   }
 });
 test("R8.1 • 60 Hz 양방향 통과 시간과 방향, 착지 뒤의 시선 복귀", () => {
