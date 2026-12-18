@@ -6297,6 +6297,20 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 > 2026-12-08 추가 — `hong2026_anode_free_ssb_interfacial_engineering_review` [Hong26AFRev] — 무음극 SSB 리뷰 (자체 데이터 0) · 부피 환산 · 압력 창 · Table 2 조건 지도 · pressiometry 예 · 상세 위.
 
+### I-40. `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` — ★ (Li 금속 음극 · 실험 + DFT · DEM 계산 0) **DEM 과 닿는 실험 조건 셋은 옮기지 않는다 — SE 100 MPa 30 s 압착 한 점 · AFM DMT (Li 위 막) · W_adh (γ 기준 · Li 음극 쪽)**
+
+> **무엇을 주나.** *Small*, 0, e76829 (2026) · GaI₃ 적하로 Li–Ga 합금 + LiI 인공 SEI · Li \| Li₅.₅PS₄.₅Cl₁.₅ · 본체는 SE · DFT 축 (`comparison_vs_ours.md` §J-111).
+>
+> **DEM 축에 닿는 곳 (전부 '입력 아님').**
+> ① **압착** — SE 120 mg · 100 MPa · 30 s (SI p.S3) · 기공률 · 밀도 · 두께 · 탈압 측정 없음 → 단계 4 대조값 아님 · 랩 표준 (순수 SE 10–13 % · 1.64 g cm⁻³) 과 견줄 숫자 없음 · 운전 압력 · 온도 [미확인].
+> ② **DMT 탄성률** — 평균 맨 Li 3.23 · GaI₃@Li 14.29 GPa (p.3) · Li 위 얇은 막을 기판째 잰 값 · 색 막대 음의 값 (맞춤 인공물) → 우리 E_eff · MPM E (SE 입자) 와 다른 물질 · 다른 측정 → 입력 금지.
+> ③ **W_adh** — 0.26–1.45 J m⁻² (Li 음극 쪽 SEI 상 \| Li · W = γ_A + γ_B − σ · γ 값 없음) → 우리 결합 법칙의 양극 쪽 W 갈래와 계면 · 정의가 다르다 · 부류 = DFT 점착 일 (G_c 아님).
+> 상세: digest §0-1 · §7-2 · §10.
+
+> 2026-12-18 추가 — `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` [Pang26GaI] — Li–Ga/LiI 인공 SEI · DEM 입력 아님 (위 세 줄) · 상세 위.
+
+---
+
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)
 
 > 문헌마다 같은 양을 τ 로도 τ² 로도 부른다. 이 절은 **양**으로 묶고 이름은 원문 그대로 병기한다.

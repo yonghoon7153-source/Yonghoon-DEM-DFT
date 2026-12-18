@@ -257,6 +257,7 @@
 | **[Becker25Purity]** ⭐ **Li 금속 순도 (Na 등 불순물) 와 무가압 박리 — LPSCl · LLZO** · ⛔ **exp 전용 · 원문 안 LLZO 접합압 400 대 450 MPa 불일치 · 점착 정량 없음** | J. Becker / Weintraut / Benz / T. Fuchs / Lerch / P. Becker / Eckhardt / Henß / F. H. Richter / J. Janek *Nat. Commun.* 16, 5395 (2025) | `papers/becker2025_li_purity_stripping_solid_state.md` ✅ | exp |
 | **[Tong25LiGa]** ⭐ **석출 없는 고용체 Li 합금 (LiGa) 음극 — 격자 팽창 · Li 확산 · 압력 의존 수명** · ⛔ **exp + AIMD · 점착 정량 없음 · AIMD 값은 우리 MLIP-MD 와 다른 축** | Z. Tong / S. Wang / X. Wei / Y. Guo / H. Liang / X. Zhong et al. *ACS Energy Lett.* 10, 6207 (2025) | `papers/tong2025_nondeposition_solid_solution_li_alloy_anode.md` ✅ | exp+sim |
 | **[Orlandi25LiLi2O]** ⭐ **Li \| Li₂O 계면 원자 구조 · 계면 에너지 γ_int (제1원리 · 변형항 분리)** · ⛔ **dft · γ_int ≠ W_ad — 우리 W_ad 값과 숫자가 겹쳐도 (0.449) 다른 양 · 같은 표에 넣지 않는다** | Orlandi / J. Li / Kenny / Martinez *ACS Appl. Mater. Interfaces* 17, 21958 (2025) | `papers/orlandi2025_li_li2o_interface_atomic_structure_dft.md` ✅ | dft |
+| **[Pang26GaI]** ⭐ **Li 금속 위 Li–Ga 합금 + LiI 인공 SEI (GaI₃ 적하) · Li \| Li₅.₅PS₄.₅Cl₁.₅ · DFT 띠틈 · NEB · 흡착 · σ / W_adh + AIMD 30 ps** · ⛔ **dft · SEI 산물 띠틈 · Li₂S 장벽은 우리 값과 같은 줄 금지 (우리 SEI 값은 CONDITIONAL · 위치만) · W_adh 정의 (γ 기준) ≠ 우리 W_ad · 설정 절반 없음 → 방향만** | Pang / Lu / … / J. Zhang *Small* 0, e76829 (2026) | `papers/pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode.md` ✅ | dft |
 | **[Kasem19CSC]** ⭐⭐ **Li\|Li₆PS₅Cl 박리 임계 전류 (CCS) < 도금 임계 전류 (CCP) — 박리 공극이 다음 도금의 덴드라이트를 부른다 · 3 / 7 MPa** · ⚠ **CCS 숫자 두 벌 (안전 값 0.2 / 1.0 · 실패 값 1.0 / 2.0 mA cm⁻²)** · ⛔ **exp — A–D 물성 4축 진입 금지 (§E 행만)** | Jitti Kasemchainan/Stefanie Zekoll/Dominic Spencer Jolly/Ziyang Ning/Gareth O. Hartley/James Marrow/**Peter G. Bruce\*** (Oxford) ***Nat. Mater.* 18, 1105–1111 (2019)** (DOI 10.1038/s41563-019-0438-9) — "Critical stripping current leads to dendrite formation on plating in lithium anode solid electrolyte cells" | ✅ `papers/kasemchainan2019_critical_stripping_current_dendrite_on_plating.md` — 판정은 §E 1 행 + `comparison_vs_ours_DEM.md` §I 블록 | exp (3 전극 전기화학 · SEM · in situ XCT · EIS · XPS) · 계산 0 |
 | **[Xie24AgC]** 🔧 **Ag/C 버퍼층 기전 — Ag–Li 자유에너지 (CE-MC + 포논) · 리튬화 전위 (평형 · 과포화) · 연속체 (ASR · 점착 세기 · 압력 · 전류 분포)** · ⛔ **W_ad · W_sep · 계면 에너지 0 — '점착' 은 문헌 MPa 입력 (`Fig. 7c` = LLZO 계) · 우리 W 와 같은 줄 금지** · ⛔ **A–D 4축 진입 금지** | Fengyu Xie/Mouhamad Said Diallo/Haegyeom Kim/Qingsong Howard Tu\*/Gerbrand Ceder\* (UC Berkeley · LBNL · RIT) 2024 ***Adv. Energy Mater.* 14, 2302960** (DOI 10.1002/aenm.202302960 · CC BY-NC-ND) — "The Microscopic Mechanism of Lithiation and Delithiation in the Ag/C Buffer Layer for Anode-Free Solid-State Batteries" | ✅ `papers/xie2024_agc_buffer_layer_lithiation_delithiation_mechanism.md` — 판정은 §E 1 행 + §J (방법) | DFT (VASP-PBE · 벌크 합금) + CE-MC + 포논 + 연속체 FEM · 실험 0 |
 | **[Park25AgC]** ⭐⭐ **Ag–C 다공 인터레이어 (Super C65 : Ag NP 3 : 1 · 7.2 µm · SS316 위) 안 Li 이동 — Ag 입경 (50 · 200 nm) · 적층압 (1 · 5 MPa) · 전류 (0.1–0.5 mA cm⁻²) 로 석출 자리 · 형태가 갈린다 · 처음 2D 기공률 ≈29 % (380 MPa 뒤 cryo FIB-SEM)** · ⛔ **A–D 4축 진입 금지 (SE 물성 측정 0 · SE = Li₃PS₄ · 80 °C)** · ⛔ 점착 = 테이프 박리 정성뿐 · 우리 W 와 같은 줄 금지 | Se Hwan Park/Kaustubh G. Naik/Bairav S. Vishnugopi/Partha P. Mukherjee/Kelsey B. Hatzell\* (Princeton · Purdue) 2025 ***Adv. Energy Mater.* 15, 2405129** (DOI 10.1002/aenm.202405129 · CC BY-NC-ND) — "Lithium Kinetics in Ag–C Porous Interlayer in Reservoir-Free Solid-State Batteries" | ✅ `papers/park2025_li_kinetics_agc_porous_interlayer_reservoir_free.md` — 판정은 §E 2 행 + `comparison_vs_ours_DEM.md` §I 블록 · §A 한 줄 | 실험 (단면 SEM/EDS · cryo FIB-SEM 2D 기공 · XRD · EDXRD · GITT · EIS · 테이프 박리) + 연속체 (2D 선형 탄성 FE · 확산 FE · Coble 척도식) · 원자 단위 계산 0 |
@@ -8118,6 +8119,25 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 상온 σ (Li₇NbO₆ ≈5 mS cm⁻¹ 등) · 'pinball 은 DFT 수준 정확도' · '예측률 ≈85 %' · '실험으로 알려진 구조만' · 결론의 '7 종' · Ea 를 홉 수 검산 없이 · `Table 2` 의 FPMD / pinball 비를 UMA 오차의 추정으로 · 이 논문의 σ · D · Ea 를 우리 UMA · DFT 값 옆에 같은 양으로.
 
 ✅ 가져올 것 — 깔때기 꼴 (규칙 풀 → 계산 없는 구조 거름 → 싼 전자 거름 → 대리 MD → 기준 MD) · provenance 공개 · 대리 대 기준 비교 그림 (단 표와 같은 데이터로 그리고, 판정 문턱 · 검출 바닥 · 시드 수를 결과 전에 카드에 적는다).
+
+---
+
+### J-111. 🔧 **방법 원전 — [Pang26GaI] Li–Ga/LiI 이중상 인공 SEI (*Small*, 0, e76829 (2026)): SEI 상 역할 분담을 띠틈 · 장벽 · 흡착 · W 네 지표로 한 그림에 놓은 실례 · 설정 절반 없음 · AIMD 대조가 그림에서 안 보임 · W_adh 는 γ 기준 (우리 W_ad 와 정의 다름)** (2026-12-18 신설)
+
+> 📎 출처: `papers/pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode.md` (본문 Fig. 2–5 · SI Fig. S2 · S5 · S7 · S9 · S11 · 식 2 장 원해상도로 봄). ⛔ Li 금속 음극 쪽 계면 · 우리 LPSCl 벌크 · 양극 쪽 값과 같은 줄에 놓지 않는다 · 문헌 수치 = 소환값.
+
+| 항목 | [Pang26GaI] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 띠틈 (`Fig. 4a`) | PBE · LiI 4.28 · LiGa 0 · LiCl 6.26 · Li₂S 3.39 eV · 판독법 미기재 | 띠틈 = fixed-occupations nscf 고유값만 · SEI 산물 띠틈은 원장 CONDITIONAL (`HZ-sei-gaps-pre-20260913-nonground-polymorph`) | ⚠ 같은 표 금지 · 'wide-gap / 금속' 구분으로만 |
+| 이동 장벽 (`Fig. 4b`) | CI-NEB 0.03 / 0.09 / 0.10 / 0.17 eV · 그림 제목 '표면' ↔ 본문 '벌크 LiI' | 우리 Li₂S NEB 는 원장 CONDITIONAL (`HZ-sei-neb-li2s-cc-cellconv`) · 값 싣지 않음 | ⚠ 홉 수 검산 (ν₀ 10¹³ s⁻¹ 가정 · 298 K): 0.03 eV → 대기 ≈ 0.3 ps · 0.17 eV → ≈ 70 ps [카드 산술] · 0.03 은 kT 수준이라 표면 경로부터 의심 |
+| 흡착 · 전하 (`Fig. 4c`) | LiGa −2.19 eV (0.86 e⁻) · Li₂S −0.77 · LiCl −0.29 · LiI −0.23 | 흡착 규율 = 자리 배위수 · Li 기준 명시 | ⚠ Li 기준 (원자 / bcc) · 전하 방법 미기재 → 차수 순서만 |
+| σ · W_adh (`Fig. 4d` · SI 식 1–2) | σ 변형 벌크 기준 (c 축만 이완) · W_adh = γ_A + γ_B − σ · LiGa/Li 1.45 · LiI/Li 0.39 J m⁻² · γ 값 없음 | 우리 W_ad (DEM 03 · 양극 쪽 · 강체 분리 꼴) — 값 싣지 않음 · 위치 W_ad 보고서 | ⛔ 정의 · 계면이 다르다 → 우리 W 와 같은 축 금지 · 재현 불가 (γ 없음) |
+| AIMD (`Fig. 4h–k` · `S11`) | 298 K · 30 ps · '맨 Li 쪽 분해 · LiGa · LiI 쪽 intact' | 짧은 MD '안정' 서술엔 관측창 한 줄 | ⚠ 관측창 (298 K · 30 ps · n = 1 · ν₀ 가정): 기대 사건 1 ≈ 0.15 eV (검출 63 %) · 95 % 검출 ≈ 0.12 eV [카드 산술] · 그림 4i · 4k 열지도 사실상 같음 · S11 제목 오류 |
+| 반응 에너지 (`Fig. 4g`) | Li ≈ −0.59 · LiGa ≈ −0.32 eV atom⁻¹ · LiI 직선 · 끝점 공통 −0.08 | 우리 환원 쪽 라벨 CONDITIONAL (`HZ-esw-reduction-limit-label`) | ✅ 꼴만 가져옴 (반응 없음을 보이는 그림) · 가로축 뒤집힘 의심 [추정] |
+
+⛔ 인용 금지 — 이 논문 띠틈 · 장벽을 우리 SEI 값과 한 표에 · W_adh 를 우리 W_ad 와 같은 축에 · 'AIMD 로 LPSC 분해 억제 확인' (그림이 안 받침) · 대조군 CCD 0.6 (그림 흔적 ≈ 1.4 까지 단락 없음).
+
+✅ 가져올 것 — SEI 상 역할 분담을 네 지표로 한 그림에 놓는 보고 꼴 · 반응 에너지 혼합 곡선으로 '반응 없음' 을 보이는 꼴 · σ / W 정의식 (SI 식 1–2) 을 그대로 적어 두는 습관 (단 γ 값까지).
 
 ---
 

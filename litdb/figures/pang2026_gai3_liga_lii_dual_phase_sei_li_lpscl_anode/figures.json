@@ -1,0 +1,550 @@
+{
+ "slug": "pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "paper3_main.pdf",
+  "paper3_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Schematic illustration of the interfacial engineering and protective mechanisms. (a) The in situ fabrication process of the GaI3 @Li composite anode via the spontaneous reaction between the GaI3 solution and pristine lithium metal. (b) Comparison of the morphological evolution and interfacial stability between the bare Li and the modified GaI3 @Li anode in sulfide-based all-solid-state lithium batteries (ASSLBs) during long-term cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.9,
+    34.8,
+    491.9,
+    246.3
+   ],
+   "w": 1551,
+   "h": 882,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "blank": 0.629
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 (a) Binary phase diagram of the Li-Ga system. (b) Calculated formation energies of various Li-Ga alloys. (c) High-resolution transmission electron microscopy (HRTEM) image of the GaI3 @Li composite anode. (d) The corresponding fast Fourier transform (FFT) pattern. Enlarged HRTEM images showing the specific lattice fringes of the (e) LiGa (220), (f) LiI (220), and (g) Li (110) planes. (h) High-resolution XPS spectrum of Ga 3d for the GaI3 @Li anode. Atomic force microscopy (AFM) PeakForce QNM mapping of the DMT modulus for the (i) bare Li and (j) GaI3 @Li surfaces.",
+   "rotated_deg": 0,
+   "bbox": [
+    89.9,
+    35.6,
+    521.9,
+    524.3
+   ],
+   "w": 1801,
+   "h": 2037,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "blank": 0.459,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 (a) Tafel plots and the corresponding exchange current densities (i0 ) of the symmetric cells. (b) Voltage profiles showing the nucleation and growth overpotentials of Li deposition in Cu||LPSC||Li and GaI3 @Cu||LPSC||Li cells. (c) Critical current density (CCD) measurement of the GaI3 @Li||GaI3 @Li cells. Galvanostatic cycling performance of the (d) bare Li||Li cells and (e) GaI3 @Li||GaI3 @Li cells. (f) Cross-sectional SEM images of the bare Li and GaI3 @Li anodes before (pristine) and after 100 cycles. (g) Nyquist plots of the NCM/LPSC/GaI3 @Li full cell during cycling. Distribution of relaxation times (DRT) analysis for the (h) charge and (i) discharge processes. High-resolution XPS spectra of (j) Li 1s and (k) S 2p for the GaI3 @Li anode after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.3,
+    568.2,
+    531.3
+   ],
+   "w": 2170,
+   "h": 2067,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "blank": 0.714,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 (a) Total density of states (TDOS) and band gaps of LiI, LiGa, LiCl, and Li2 S. (b) Migration pathways and corresponding energy barriers for Li+ diffusion on the LiI, LiGa, LiCl, and Li2 S surfaces. (c) Adsorption energies of a single Li atom on different component surfaces. (d) Calculated interfacial energies and work of adhesion for various interphase models. (e) Electrostatic potential distribution across the simulated interphases. (f) Density of states for the LiGa (220)/Li (001) interphase, with the inset showing the band structure. (g) Reaction energies of Li, LiGa, and LiI with the LPSC electrolyte as a function of molar fraction. AIMD simulation snapshots of the (h) Li/LPSC and (j) LiGa/LPSC interphases at 0 and 30 ps at 298 K. Time evolution of the P-S bond lengths (r(P-S)) in the PS4 3 − tetrahedra for the (i) Li/LPSC and (k) LiGa/LPSC interphases during the AIMD simul",
+   "rotated_deg": 0,
+   "bbox": [
+    68.7,
+    35.2,
+    543.1,
+    549.2
+   ],
+   "w": 1977,
+   "h": 2143,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "blank": 0.707,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 (a) Rate capability of the full cells equipped with bare Li and GaI3 @Li anodes from 0.1 to 5 C. Charge–discharge voltage profiles of the full cells using (b) bare Li and (c) GaI3 @Li anodes at various C-rates. Long-term cycling performance of the full cells at (d) 1 C and (e) 5 C. (f) Ultra- high-rate cycling performance of the GaI3 @Li full cell at a high current density of 10 C. (g) Comparison of the electrochemical performance (specific capacity and cycle life) of the assembled NCM/LPSC/GaI3 @Li full cell with recently reported ASSLBs utilizing modified lithium alloy anodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.1,
+    568.3,
+    453.3
+   ],
+   "w": 2170,
+   "h": 1743,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "blank": 0.901,
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 6,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Optical photographs of (a) the GaI3@Li electrode and (b) the pristine bare Li electrode. Top-view scanning electron microscopy (SEM) images of (c) the GaI3@Li surface and (d) the pristine bare Li surface.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    475.6
+   ],
+   "w": 1793,
+   "h": 1851,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.477
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Ab initio molecular dynamics (AIMD) simulation snapshots of GaI3 decomposition on metallic surface at (a) 0 fs, (b) 500 fs, and (c) 2000 fs.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    218.7
+   ],
+   "w": 1793,
+   "h": 781,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.919,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. High-resolution X-ray photoelectron spectroscopy (XPS) Li 1s spectrum of the GaI3-modified Li surface.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    395.9
+   ],
+   "w": 1793,
+   "h": 1519,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Galvanostatic charge-discharge (GCD) curves of (a) bare Li||Cu and (b) GaI3@Li||Cu half-cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    260.4
+   ],
+   "w": 1793,
+   "h": 954,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Critical current density (CCD) test for the pristine Li || Li symmetric cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    510.5,
+    382.8
+   ],
+   "w": 1777,
+   "h": 1464,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.903,
+   "viewed": true
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 11,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. In-situ electrochemical impedance spectroscopy (EIS) Nyquist plots and the corresponding distribution of relaxation times (DRT) color maps for the NCM||Li cell during the initial (a, b) charge and (c, d) discharge processes.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    404.0
+   ],
+   "w": 1793,
+   "h": 1553,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.759
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Fitted interfacial resistance components (R0, RCT1, RCT2) as a function of the charge/discharge depth during the initial cycle for (a) the NCM||GaI3@Li cell and (b) the NCM||Li cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    290.4
+   ],
+   "w": 1794,
+   "h": 1080,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.937,
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. High-resolution XPS spectra of (a) Li 1s and (b) S 2p at the bare Li/LPSC interface after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    257.3
+   ],
+   "w": 1793,
+   "h": 941,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Configurations of various interfacial supercells between solid electrolyte interphase (SEI) components and metallic lithium before and after optimization: (a) Li2S/Li, (b) LiCl/Li, (c) LiI/Li, and (d) LiGa/Li interfaces.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.0,
+    514.0,
+    299.0
+   ],
+   "w": 1792,
+   "h": 955,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.824,
+   "auto_bbox": [
+    84.0,
+    91.8,
+    514.3,
+    297.0
+   ],
+   "recrop": "2026-12-18 다시 자름 — 자동 크롭 (위 91.8 pt 부터) 이 패널 기호 a–d 와 모델 이름 줄 (Li2S(110)/Li(001) … LiGa(220)/Li(001) · y 75–90 pt) 을 잘랐다 → 위를 70 pt 로 넓혀 손으로 렌더 (300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Layer-resolved density of states (DOS) and corresponding band structures for the (a) Li2S/Li, (b) LiCl/Li, and (c) LiI/Li interfaces.",
+   "rotated_deg": 0,
+   "bbox": [
+    192.2,
+    31.6,
+    514.3,
+    618.7
+   ],
+   "w": 1343,
+   "h": 2448,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. AIMD simulations of the LiI/LPSC interface at 0 ps and 30 ps.",
+   "rotated_deg": 0,
+   "bbox": [
+    104.6,
+    31.6,
+    531.8,
+    303.6
+   ],
+   "w": 1781,
+   "h": 1135,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.699
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Differential capacity (dQ/dV) profiles at the 1st, 50th, and 100th cycles for all-solid-state full cells utilizing (a-c) the bare Li and (d-f) the GaI3@Li as the anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    291.3
+   ],
+   "w": 1793,
+   "h": 1083,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.951
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 18,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Galvanostatic charge-discharge voltage profiles at selected cycles for full cells utilizing the bare Li anode and the GaI3@Li composite anode at (a)1 C, (b) 5 C and (c) 10 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    31.6,
+    514.3,
+    202.9
+   ],
+   "w": 1793,
+   "h": 715,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "eS01",
+   "kind": "equation",
+   "label": "eqS1",
+   "page": 5,
+   "file": "eq_S01_interfacial_energy.png",
+   "caption": "SI Eq. (1), SI p.S5: interfacial energy σ = (E_AB − n_A E_A^C − n_B E_B^C)/2S — E_A^C · E_B^C = 'constrained bulks' (only axis C relaxed, A · B fixed) · S = interfacial supercell area · 2 = two interfaces in the periodic cell",
+   "rotated_deg": 0,
+   "bbox": [
+    236.0,
+    449.0,
+    512.0,
+    494.0
+   ],
+   "w": 1151,
+   "h": 189,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "manual_crop": "SI 식 (1) 손 크롭 — 도구에 식 크롭 관례 없음 · 기존 MPM 카드 꼴 (eq_*.png · kind equation) 을 따름 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "eS02",
+   "kind": "equation",
+   "label": "eqS2",
+   "page": 5,
+   "file": "eq_S02_work_of_adhesion.png",
+   "caption": "SI Eq. (2), SI p.S5: work of adhesion W_adh = γ_A + γ_B − σ (γ_A · γ_B = surface energies of surface A and B · σ from Eq. (1)) — the paper prints no γ_A · γ_B values",
+   "rotated_deg": 0,
+   "bbox": [
+    236.0,
+    569.0,
+    512.0,
+    603.0
+   ],
+   "w": 1151,
+   "h": 143,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "manual_crop": "SI 식 (2) 손 크롭 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "xS5_dft",
+   "kind": "text",
+   "label": "txt pS5",
+   "page": 5,
+   "file": "txt_pS5_dft_aimd_settings.png",
+   "caption": "SI p.S5 §1.6 DFT/AIMD settings: VASP · PAW · PBE-GGA · ENCUT 500 eV · E 1.0e-4 eV · F 0.02 eV/Å (relax) · 0.05 eV/Å (CI-NEB) · DFT-D3 · Ea = Etotal − Eslab − ELi · VESTA — no k-mesh, supercell size, AIMD ensemble · thermostat · time step given; refs [1]–[3] point to Pan 2020 · Zhu 2021 · Fan 2018 (not VASP · PAW · PBE originals)",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    68.0,
+    512.0,
+    394.0
+   ],
+   "w": 1776,
+   "h": 1359,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "manual_crop": "카드가 방법 근거로 인용한 문단 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "xS3_cell",
+   "kind": "text",
+   "label": "txt pS3",
+   "page": 3,
+   "file": "txt_pS3_cell_assembly_100mpa.png",
+   "caption": "SI p.S3 §1.4 cell assembly: 120 mg LPSC powder · pressed at 100 MPa for 30 s (symmetric and full cells) · 2032 coin cells — the only pressure condition in the paper (no stack pressure during cycling)",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    352.0,
+    512.0,
+    659.0
+   ],
+   "w": 1776,
+   "h": 1280,
+   "dpi": 300,
+   "src": "paper3_SI.pdf",
+   "manual_crop": "카드 DEM 절이 인용한 문단 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "x6_gap",
+   "kind": "text",
+   "label": "txt p6",
+   "page": 6,
+   "file": "txt_p6_dft_gap_lii_liga.png",
+   "caption": "Main p.6 §2.3: LiI band gap 4.28 eV ('robust electronic insulator') · LiGa 0 eV ('excellent metallic conductivity') · Li+ barrier 'within the LiI phase' 0.03 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    508.0,
+    305.0,
+    742.0
+   ],
+   "w": 1063,
+   "h": 976,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "manual_crop": "카드 DFT 절이 인용한 문단 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "x6_bar",
+   "kind": "text",
+   "label": "txt p6",
+   "page": 6,
+   "file": "txt_p6_barriers_adsorption_adhesion.png",
+   "caption": "Main p.6: barriers LiCl 0.10 · Li2S 0.17 eV · Li adsorption on LiGa −2.19 eV with 0.86 e− · W_adh LiGa/Li 1.45 J m−2 · σ LiI/Li 0.16 J m−2 · smooth electrostatic potential · continuous DOS of LiGa/Li",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    38.0,
+    566.0,
+    420.0
+   ],
+   "w": 1068,
+   "h": 1592,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "manual_crop": "카드 DFT 절이 인용한 문단 (2026-12-18)",
+   "viewed": true
+  },
+  {
+   "key": "x3_afm",
+   "kind": "text",
+   "label": "txt p3",
+   "page": 3,
+   "file": "txt_p3_afm_dmt_modulus.png",
+   "caption": "Main p.3: AFM PeakForce QNM · DMT modulus average bare Li 3.23 GPa vs GaI3@Li 14.29 GPa · 'mechanical shield' claim",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    313.0,
+    566.0,
+    488.0
+   ],
+   "w": 1068,
+   "h": 730,
+   "dpi": 300,
+   "src": "paper3_main.pdf",
+   "manual_crop": "카드 기계 · DEM 절이 인용한 문단 (2026-12-18)",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "paper3_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "paper3_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
