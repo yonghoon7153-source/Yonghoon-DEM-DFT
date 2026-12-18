@@ -1,30 +1,22 @@
-import { OUTFITS } from "../lib/mascotKeys.ts";
+import { OUTFITS, type Outfit } from "../lib/mascotKeys.ts";
 import { motion, type Signal } from "./motion.ts";
-import { engine } from "./rig/rig.js";
 import { mountArt } from "./art.ts";
 import { frontPlate } from "./front.ts";
-import atlas from "./rig/atlas.json";
-import texture from "./rig/texture.webp";
-import angles from "./rig/angles.webp";
+import { stillExpression } from "./director.ts";
 
-function loadTexture(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
-let sheets: Promise<[HTMLImageElement, HTMLImageElement]> | undefined;
-function loadSheet() {
-  if (!sheets) {
-    sheets = Promise.all([loadTexture(texture), loadTexture(angles)]).catch((e) => {
-      sheets = undefined;
-      throw e;
-    });
-  }
-  return sheets;
+/** No animation loop is created when reduced motion is active. */
+export async function still(host: HTMLDivElement, signal: AbortSignal) {
+  const art = await mountArt(signal);
+  if (!art) return;
+  if (signal.aborted) { art.dispose(); return; }
+  signal.addEventListener("abort", () => art.dispose(), { once: true });
+  art.resize(384);
+  return ({ outfit, emotion }: Pick<Signal, "outfit" | "emotion">) => {
+    if (signal.aborted) return;
+    const weights = OUTFITS.map(k => Number(k === outfit));
+    const canvas = art.present(stillExpression(emotion), null, weights);
+    if (host.firstChild !== canvas) host.replaceChildren(canvas);
+  };
 }
 
 /** 하나의 화면에 캔버스 하나를 유지한다. 언마운트 후 늦게 도착한 그림은 그리지 않는다. */
@@ -33,45 +25,22 @@ export async function mount(
   current: () => Signal,
   signal: AbortSignal,
   showRig: (ready: boolean) => void,
+  from?: Outfit,
 ) {
-  const frontEntry = !!current().entryFront && current().outfit === OUTFITS[0];
+  const frontEntry = !!current().entryFront || (!!from && from !== current().outfit);
   if (frontEntry) await frontPlate().catch(() => undefined);
   if (signal.aborted) return;
-  const [art, sheets] = await Promise.all([mountArt(signal), loadSheet().catch(() => undefined)]);
+  const art = await mountArt(signal);
   if (signal.aborted) { art?.dispose(); return; }
-  // Never display a different face at launch if the GPU or its artwork failed.
-  if (frontEntry && !art && current().outfit === OUTFITS[0]) return;
-  if (!sheets && (!art || current().outfit !== OUTFITS[0])) {
-    art?.dispose();
-    showRig(false);
-    return;
-  }
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 384;
-  canvas.dataset.art = "atlas";
-  let rig: ReturnType<typeof engine> | undefined;
-  let size = 384;
-  function wardrobe() {
-    if (!rig) {
-      if (!sheets) throw Error("Wardrobe unavailable");
-      rig = engine(canvas, sheets[0], atlas, OUTFITS, sheets[1]);
-      canvas.dataset.renderer = rig.mode;
-      rig.resize?.(size);
-    }
-    return rig;
-  }
-  if (!art || (current().outfit !== OUTFITS[0] && sheets)) wardrobe();
-  // 화면 회전과 오버레이 크기 변경 후에도 같은 구도에서 눈과 잔머리를 선명하게 유지한다.
-  // 실시간 소프트웨어 렌더링은 384px로 유지한다.
+  if (!art) { showRig(false); return; }
+  const renderer = art;
   function fit() {
     const scale = Math.max(2, window.devicePixelRatio || 1);
-    size = Math.min(768, Math.max(384, Math.ceil(host.clientWidth * scale)));
-    rig?.resize?.(size);
-    art?.resize(size);
+    renderer.resize(Math.min(768, Math.max(384, Math.ceil(host.clientWidth * scale))));
   }
-  const sizeObserver =
-    (art || rig?.resize) && typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
-  const step = motion(current());
+  const sizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+  const first = current();
+  const step = motion({ ...first, entryFront: frontEntry, outfit: from ?? first.outfit });
   let visible = true;
   let raf = 0;
   let last = 0;
@@ -91,14 +60,12 @@ export async function mount(
       entryAge += dt;
       const frame = step(state, dt);
       // 짧은 깜빡임의 중간 눈매도 보인다. 비활성 탭과 화면 밖에서는 그리지 않는다.
-      const hz = art || rig?.mode === "WebGL 2" ? (frame.active ? 60 : 30) : (frame.active ? 30 : 20);
+      const hz = frame.active ? 60 : 30;
       interval = 1000 / hz;
       last = at;
       try {
         const { pose, dynamics, weights } = frame;
-        const coat = art ? weights[0] : 0;
-        if (coat < 1) wardrobe().render(pose, dynamics, weights);
-        const shown = art && coat > 0 ? art.present(pose, frontEntry && !ready ? null : dynamics, coat, canvas) : canvas;
+        const shown = renderer.present(pose, frontEntry && !ready ? null : dynamics, weights);
         if (host.firstChild !== shown) host.replaceChildren(shown);
       } catch {
         fail();
@@ -132,25 +99,19 @@ export async function mount(
     sizeObserver?.disconnect();
     window.removeEventListener("resize", fit);
     document.removeEventListener("visibilitychange", refresh);
-    canvas.removeEventListener("webglcontextlost", fail);
-    art?.canvas.removeEventListener("webglcontextlost", fail);
-    art?.dispose();
-    canvas.remove();
-    rig?.dispose();
+    renderer.canvas.removeEventListener("webglcontextlost", fail);
+    renderer.dispose();
   }
   function fail() {
     dispose();
     if (!signal.aborted) showRig(false);
   }
   signal.addEventListener("abort", dispose, { once: true });
-  canvas.addEventListener("webglcontextlost", fail);
-  art?.canvas.addEventListener("webglcontextlost", fail);
+  renderer.canvas.addEventListener("webglcontextlost", fail);
   document.addEventListener("visibilitychange", refresh);
-  if (art || rig?.resize) {
-    fit();
-    sizeObserver?.observe(host);
-    window.addEventListener("resize", fit);
-  }
+  fit();
+  sizeObserver?.observe(host);
+  window.addEventListener("resize", fit);
   observer?.observe(host);
   refresh();
 }

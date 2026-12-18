@@ -3,7 +3,9 @@ import { skies } from "../lib/collection.ts";
 import type { Sky } from "../lib/events.ts";
 import { notificationPermission } from "../lib/reminder.ts";
 import Mascot, { LABEL } from "../components/Mascot.tsx";
-import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
+import { forHome } from "../lib/wardrobe.ts";
+import { practiceDays, stageFor } from "../lib/habit.ts";
+import { OUTFIT_LABELS } from "../lib/mascotKeys.ts";
 import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
 import { exportJson, load, wipe, type Settings as S } from "../lib/store.ts";
@@ -21,6 +23,8 @@ export default function Settings({ app }: { app: AppApi }) {
   const [preview, setPreview] = useState<Emotion>("idle");
   const [eraseError, setEraseError] = useState("");
   const s = data.settings;
+  const stage = stageFor(data.habit.affinity);
+  const homeOutfit = forHome(stage.level, practiceDays(data.sessions).has(app.today));
   const [notification, setNotification] = useState(notificationPermission);
   const allowNotifications = async () => {
     try { setNotification(await Notification.requestPermission() ?? notificationPermission()); }
@@ -178,14 +182,10 @@ export default function Settings({ app }: { app: AppApi }) {
         </label>
         <p className="muted small">위치를 수집하지 않아요. 선택한 날씨는 이 기기에서 오늘만 사용해요.</p>
         <div className="outfit-preview">
-          <Mascot outfit={s.mascotOutfit} emotion={preview} size={144} reduced={app.reduced} />
+          <Mascot outfit={homeOutfit} emotion={preview} size={144} reduced={app.reduced} />
           <div className="outfit-controls">
-            <label className="field">
-              <span>용순이 옷</span>
-              <select value={s.mascotOutfit} onChange={e => set("mascotOutfit", toOutfit(e.target.value))}>
-                {OUTFITS.map(k => <option key={k} value={k}>{OUTFIT_LABELS[k]}</option>)}
-              </select>
-            </label>
+            <strong>홈 의상 · {OUTFIT_LABELS[homeOutfit]}</strong>
+            <p className="muted small">{stage.name} 단계예요. 친해진 정도와 연습 상황에 따라 옷이 바뀌어요. 발표 중에는 그대로예요.</p>
             <label className="field">
               <span>표정 미리보기</span>
               <select value={preview} onChange={e => setPreview(e.target.value as Emotion)}>

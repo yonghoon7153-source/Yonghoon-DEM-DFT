@@ -1,3 +1,4 @@
+import { wardrobeFor } from "../lib/wardrobe.ts";
 // 이벤트 재생 — 배경 모드(장면 그림) / 무배경 모드(컷아웃 + 어둡게 + 효과). 규칙 = docs/05_event_system.md `3·`5.
 // 장면 그림이 없으면: 장면 → 컷아웃+어둡게 → SVG 자리표시+그라데이션 (조용히 멈추지 않는다).
 
@@ -114,7 +115,7 @@ export default function EventPlayer({
       {film && <div className="memory-screen"><MemoryClip title={ev.title} film={film} auto={!reduced}/></div>}
       {!hasScene && !film && (
         <div className="event-cutout">
-          <Mascot outfit={settings.mascotOutfit} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
+          <Mascot outfit={wardrobeFor(stage, "home")} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
             nextEmotion={v.pending ? toEmotion(lastSay?.emotion) : v.speaking && script[v.index+1] ? toEmotion(script[v.index+1].emotion) : undefined}
             talking={typing && v.visible === null && lastSay?.speaker === "yongsuni"} voiceLevel={v.voiceLevel} reduced={reduced} />
         </div>

@@ -312,6 +312,99 @@ vec3 hairTone(vec4 ink,vec2 m,float t,float k){
  return ink.rgb+gain*(density/255.);
 }
 
+// The registered face remains a single draw. Only the y>=614 facing on
+// the torso has new coordinates. A trim atlas supplies the original ringlets
+// crossing the old coat, never a second pair of eyes.
+uniform vec4 head;
+uniform vec4 wear; // blouse, cardigan, jacket, bolero. Remainder = lab coat.
+uniform float drape;
+uniform sampler2D ends;
+uniform sampler2D blouse;
+uniform sampler2D cardigan;
+uniform sampler2D jacket;
+uniform sampler2D bolero;
+vec4 premul(vec4 q){return vec4(q.rgb*q.a,q.a);}
+vec4 straight(vec4 q){return vec4(q.rgb/max(q.a,1.e-6),q.a);}
+vec4 lockAt(vec2 uv,float row){
+ vec2 s=uv-vec2(0.,632.);
+ if(s.x<0.||s.x>=1024.||s.y<0.||s.y>337.)return vec4(0.);
+ vec2 pos=s+vec2(0.,352.*row);
+ if(scale==1. && all(lessThan(abs(fract(pos)-.5),vec2(.00072))))return texelFetch(ends,ivec2(floor(pos)),0);
+ return textureLod(ends,pos/vec2(1024.,1056.),max(log2(1./scale),0.));
+}
+// Neck pivot, placket and armholes. Fabric below the armholes has a small
+// trailing spring. Neither ponytail deformation nor hair velocity is sampled.
+vec2 torsoRest(vec2 screen,float t){
+ float dx=screen.x-634.,y=screen.y;
+ float chest=ramp(704.,891.,y);
+ float neck=1.-ramp(695.,801.,y);
+ float hem=ramp(835.,1176.,y);
+ float side=ramp(93.,312.,abs(dx));
+ float seat=1.-ramp(855.,1274.,y);
+ float xTurn=t*mix(-.85,12.8-6.*side,chest);
+ float yTurn=t*(-7.6+1.9*side)*seat;
+ float z=head.y;
+ float arm=side*ramp(748.,910.,y);
+ vec2 away=vec2(xTurn,yTurn);
+ away.x+=2.15*head.z*seat+.012*dx*head.w*seat;
+ away.x+=neck*sin(z)*(34.-(y-592.));
+ away.y+=neck*(sin(z)*dx-head.x*.37);
+ away.y+=(-10.52*head.w-2.44*head.w*side+dx*.0023*head.z)*seat;
+ away.x+=drape*hem*(.75+.44*side);
+ away.y+=drape*.17*arm*sign(dx)*seat;
+ return screen-away;
+}
+vec4 dye(sampler2D layer,vec2 uv){
+ // Uploaded in premultiplied alpha to keep the sleeve clean after downsampling.
+ if(scale==1.&&all(lessThan(abs(fract(uv)-.5),vec2(.00072))))return texelFetch(layer,ivec2(floor(uv)),0);
+ return textureLod(layer,uv/vec2(1024.,640.),max(log2(1./scale),0.));
+}
+float hemWeight(float edge,float y){
+ if(edge<=0. || edge>=1.)return clamp(edge,0.,1.);
+ return smoothstep(-.155,.155,edge*1.31-.155-y);
+}
+vec4 dressed(vec4 coat,vec2 base,vec2 a,vec2 b,vec2 c,float t,float k){
+ float nonCoat=dot(wear,vec4(1.));
+ if(nonCoat<1.e-5||b.y<650.)return coat;
+ // Follow the active plate to the jaw. The middle sheet alone is a poor
+ // coverage test where the side-view ponytail has swung above the trim.
+ vec2 locus=t<k?mix(a,b,t/k):mix(b,c,(t-k)/(1.-k));
+ float chin=t<k?mix(636.,664.,t/k):mix(664.,666.,(t-k)/(1.-k));
+ float core=ramp(566.,580.,locus.x)*ramp(709.,695.,locus.x);
+ float edge=max(665.,max(665.+core*(38.-.43*abs(locus.x-chin)),
+        665.+42.*ramp(430.,397.,locus.x)+91.*ramp(372.,287.,locus.x)));
+ if(locus.y<=edge)return coat;
+ vec4 hair;
+ if(t<k)hair=mixInk(lockAt(a,0.),lockAt(b,1.),t/k,b,1.);
+ else hair=mixInk(lockAt(b,1.),lockAt(c,2.),(t-k)/(1.-k),b,0.);
+ hair.rgb=hairTone(hair,b,t,k);
+ vec2 sheet=torsoRest(base,t)-vec2(120.,614.);
+ float y=clamp((sheet.y-32.)/632.,0.,1.);
+ y=clamp(y+.047*ramp(96.,366.,abs(sheet.x-514.))*(1.-y),0.,1.);
+ // A single continuous partition, not four independently eased fades.
+ vec4 z;
+ z.w=hemWeight(wear.w,y);
+ z.z=hemWeight(wear.z+wear.w,y);
+ z.y=hemWeight(wear.y+wear.z+wear.w,y);
+ z.x=hemWeight(nonCoat,y);
+ float amount=z.x;
+ if(amount<1.e-5)return coat;
+ vec4 w=max(z-vec4(z.yzw,0.),vec4(0.))/amount;
+ vec4 cloth=vec4(0.);
+ if(sheet.x>=0.&&sheet.x<1024.&&sheet.y>=0.){
+  sheet.y=min(639.4,sheet.y);
+  if(w.x>0.)cloth+=w.x*dye(blouse,sheet);
+  if(w.y>0.)cloth+=w.y*dye(cardigan,sheet);
+  if(w.z>0.)cloth+=w.z*dye(jacket,sheet);
+  if(w.w>0.)cloth+=w.w*dye(bolero,sheet);
+ }
+ vec4 fore=premul(hair);
+ // Tail behind the upper arm. Both temple strands over the neckline.
+ vec4 dressedPx=(b.x<393. && b.y>722.) ?
+     (cloth+fore*(1.-cloth.a)):(fore+cloth*(1.-fore.a));
+ return straight(mix(premul(coat),dressedPx,amount*ramp(edge,edge+9.,locus.y)));
+}
+
 void main(){
  float t=param.x,k=param.y;
  vec2 base=vec2(gl_FragCoord.x/scale,param.w-gl_FragCoord.y/scale);
@@ -323,7 +416,7 @@ void main(){
  if(control.w==1.)outp=tex(frontPlate,a);
  if(control.w==2.)outp=tex(keyPlate,b);
  if(control.w==3.)outp=tex(sidePlate,c);
- color=outp;
+ color=dressed(outp,base,a,b,c,t,k);
 }
 `;
 function eq(p,d){
@@ -334,10 +427,10 @@ function eq(p,d){
 }
 // Decode only the three known RGBA8 noninterlaced plates to avoid
 // premultiplication and colour conversion on WebKit's image upload path.
-async function plate(blob){
+async function plate(blob,width=1254,height=1254){
  const a=new Uint8Array(await blob.arrayBuffer()),v=new DataView(a.buffer)
  const w=v.getUint32(16),h=v.getUint32(20)
- if(v.getUint32(0)!==0x89504e47||w!==1254||h!==1254||a[24]!==8||a[25]!==6||a[28]!==0)throw Error('Expected 1254 RGBA8 reference')
+ if(v.getUint32(0)!==0x89504e47||w!==width||h!==height||a[24]!==8||a[25]!==6||a[28]!==0)throw Error('Unexpected RGBA8 plate dimensions')
  let chunks=[]
  for(let i=8;i<a.length;){
   const l=v.getUint32(i),type=v.getUint32(i+4)
@@ -405,7 +498,7 @@ function lidData(){
  return data
 }
 
-async function makeRig(canvas,images,field,mode={}){
+async function makeRig(canvas,images,field,mode={},materials=null){
  const gl=canvas.getContext('webgl2',{antialias:false, alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,depth:false,stencil:false})
  if(!gl)throw Error('WebGL 2 required')
  // Avoid running the facial shader once per sub-pixel triangle on small canvases.
@@ -446,7 +539,7 @@ async function makeRig(canvas,images,field,mode={}){
  const base=link(vert,deferred?storeFrag:frag)
  const program=deferred?link(fullVert,resolveFrag):base
  gl.useProgram(program)
- const names=['param','head','tail','lock','lead','eyelid','face','control','scale']
+ const names=['wear','drape','param','head','tail','lock','lead','eyelid','face','control','scale']
  const lookup=prog=>Object.fromEntries(names.map(k=>[k,gl.getUniformLocation(prog,k)]))
  const baseU=lookup(base),shadeU=lookup(program)
  let offsets=null
@@ -483,6 +576,28 @@ async function makeRig(canvas,images,field,mode={}){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D)
   textures.push(t)
  }
+ // Slots 5..9 are optional. No head texture is duplicated while dressing.
+ if(materials){
+  const uniforms=['ends','blouse','cardigan','jacket','bolero']
+  if(materials.length!==uniforms.length)throw Error('Incomplete wardrobe')
+  for(let [i,blob] of materials.entries()){
+   const h=i?640:1056
+   const buf=await plate(blob,1024,h)
+   if(i)for(let k=0;k<buf.length;k+=4)if(buf[k+3]<255){
+    const alpha=buf[k+3]/255
+    buf[k]=Math.round(alpha*buf[k]);buf[k+1]=Math.round(alpha*buf[k+1]);buf[k+2]=Math.round(alpha*buf[k+2])
+   }
+   const tex=gl.createTexture(),unit=5+i
+   gl.uniform1i(gl.getUniformLocation(program,uniforms[i]),unit)
+   gl.activeTexture(gl.TEXTURE0+unit)
+   gl.bindTexture(gl.TEXTURE_2D,tex)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,h,0,gl.RGBA,gl.UNSIGNED_BYTE,buf)
+   for(let axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE)
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+   gl.generateMipmap(gl.TEXTURE_2D);textures.push(tex)
+  }
+ }
  const lt=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,lt)
  gl.uniform1i(gl.getUniformLocation(program,'lidsTex'),3)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,1254,6,0,gl.RGBA,gl.FLOAT,lidData())
@@ -498,7 +613,7 @@ async function makeRig(canvas,images,field,mode={}){
  }
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW)
  gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.clearColor(0,0,0,0)
- function render(state={},d=null,cfg=mode){
+ function render(state={},d=null,cfg=mode,weights=null){
   const p={x:0,y:0,z:0,body:0,breath:.5,eyeX:0,eyeY:0,eyeL:1,eyeR:1,smile:0,mouth:0,form:.2,...state}
   const a=eq(p,d),q=Math.max(0,Math.min(1,p.x/10))
   function uniformsOf(prog,uniforms){
@@ -506,6 +621,9 @@ async function makeRig(canvas,images,field,mode={}){
    const u=(k,...v)=>{if(uniforms[k])gl.uniform4f(uniforms[k],...v.map(a=>a||0))}
    u('param',q,.64,n,1254);u('control',cfg.soft||0,cfg.bias,cfg.style,cfg.opt)
    u('head',p.y,(p.z*.63+p.body*.115)*Math.PI/180,p.body,p.breath-.5)
+   if(materials&&weights)u('wear',weights[1],weights[2],weights[3],weights[4])
+   else u('wear',0,0,0,0)
+   if(uniforms.drape)gl.uniform1f(uniforms.drape,d?.drape||0)
    u('tail',a.mid,a.midY,a.tip,a.tipY)
    u('lock',a.lock,a.lockY,a.sideX,a.sideY)
    u('lead',a.fringe,a.fringeY,a.wind,a.pin)

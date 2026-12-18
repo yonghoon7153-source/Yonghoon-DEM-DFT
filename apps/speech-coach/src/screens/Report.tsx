@@ -1,3 +1,4 @@
+import { wardrobeFor } from "../lib/wardrobe.ts";
 import { LiveVisual } from "../components/VisualReport.tsx";
 import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { speechOptions } from "../lib/relationship.ts";
@@ -149,7 +150,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </header>
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+          <Mascot outfit={wardrobeFor(stage.level, "report")} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
             afterLine={!!utt && v.index === utt.lines.length - 1 && !v.pending && !v.speaking && !talking}
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={140} reduced={reduced} />
           <div className="stage-talk">

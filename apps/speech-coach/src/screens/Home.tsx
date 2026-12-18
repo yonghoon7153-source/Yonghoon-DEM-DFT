@@ -1,3 +1,4 @@
+import { forHome } from "../lib/wardrobe.ts";
 import { OPENING_BEATS, speechOptions } from "../lib/relationship.ts";
 import { localPrep, pickPrep } from "../lib/loop.ts";
 import { reminderDue } from "../lib/reminder.ts";
@@ -97,7 +98,7 @@ export default function Home({ app }: { app: AppApi }) {
           </div>
         </div>
         <div className="stage-cast">
-          <Mascot entryFront outfit={s.mascotOutfit} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+          <Mascot entryFront outfit={forHome(stage.level, doneToday)} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
             afterLine={!!utt && v.index === utt.lines.length - 1 && !v.pending && !v.speaking && !talking}
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
           <div className="stage-talk">

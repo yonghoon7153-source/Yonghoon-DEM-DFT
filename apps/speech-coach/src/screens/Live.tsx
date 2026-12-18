@@ -1,3 +1,4 @@
+import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (20초에 1번 이하 · 질문 카드 중엔 숨김).
 
@@ -76,6 +77,8 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const persona = personaById(personaId);
   const plannedSec = (mission?.minutes ?? talk.minutes) * 60;
   const stage = stageFor(data.habit.affinity).level;
+  const prepOutfit = wardrobeFor(stage, forAudience(personaId));
+  const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
   const cue = openingCue(data, stage, opening);
   const preparation = useVoiceLine(s);
   const ctx = { stage, name: s.name, ...speechOptions(data), recent: data.recentLines };
@@ -134,6 +137,8 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
     preparation.stop();
     try { localStorage.setItem("rehearsal-lab/own-kw", ownKw); } catch { /* 사설 모드 */ }
     setWarnings([]);
+    // Freeze on an explicit start, including time-only mode. Keep it on pause/retry.
+    if (phase === "setup") setSessionOutfit(prepOutfit);
     setPhase("starting");
     setManual(withoutDevices);
     const id = ++attempt.current;
@@ -372,7 +377,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
           </label>
           <ScriptPad app={app} />
           <div className="opening-cue">
-            {!s.mascotHidden && <Mascot outfit={s.mascotOutfit} emotion={cue.emotion} voiceLevel={preparation.voiceLevel} size={80} reduced={reduced} />}
+            {!s.mascotHidden && <Mascot outfit={prepOutfit} emotion={cue.emotion} voiceLevel={preparation.voiceLevel} size={80} reduced={reduced} />}
             <p aria-live="polite">{cue.text}</p>
           </div>
           {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
@@ -452,7 +457,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
 
   const mascot = !s.mascotHidden && (
     <div className="live-mascot" data-size={s.mascotSize}>
-      <Mascot outfit={s.mascotOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
+      <Mascot outfit={sessionOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
         presenting listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
     </div>
   );

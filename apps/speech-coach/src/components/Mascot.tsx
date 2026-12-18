@@ -1,9 +1,13 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { frontUrl } from "../mascot/front.ts";
 import entry384 from "../mascot/rig/registered/entry-384.png";
 import entry576 from "../mascot/rig/registered/entry-576.png";
 import { posterPaths, type Outfit } from "../lib/mascotKeys.ts";
 import type { Emotion } from "../lib/types.ts";
+
+// Scoped to the current app view tree. Neither storage nor other overlays
+// can supply a manual override. A reload starts directly in the assigned look.
+export const WardrobeHandoff = createContext<{current: Outfit | undefined} | null>(null);
 
 export interface MascotProps {
   emotion: Emotion;
@@ -24,7 +28,12 @@ export interface MascotProps {
 
 // Keep the neutral front drawing during the whole cold start, including any
 // subtitle changes. The canvas is only unveiled after the first complete draw.
-function OpeningPortrait() {
+const previews = import.meta.glob<string>("../mascot/rig/registered/*-{384,576}.png", { eager: true, import: "default" });
+const cover = (outfit: Outfit, px: 384 | 576) => outfit === "labcoat"
+  ? px === 384 ? entry384 : entry576
+  : previews["../mascot/rig/registered/" + outfit + "-" + px + ".png"];
+
+function OpeningPortrait({outfit, onMissing}: {outfit: Outfit; onMissing: () => void}) {
   const slot = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const img = new Image();
@@ -38,13 +47,14 @@ function OpeningPortrait() {
     img.onload = () => slot.current?.replaceChildren(img);
     let backup = 0;
     img.onerror = () => {
-      if (++backup === 1) img.src = large ? entry384 : entry576;
+      if (++backup === 1) img.src = cover(outfit, large ? 384 : 576);
       else if (backup === 2) img.src = frontUrl;
+      else onMissing();
     };
     img.setAttribute("fetchpriority", "high");
-    img.src = large ? entry576 : entry384;
+    img.src = cover(outfit, large ? 576 : 384);
     return () => { img.onload = img.onerror = null; };
-  }, []);
+  }, [outfit]);
   return <span ref={slot} className="mascot-poster" aria-hidden="true" />;
 }
 
@@ -120,7 +130,15 @@ export default function Mascot({
   emotion, nextEmotion, outfit, entryFront = false, talking = false, voiceLevel, listenLevel, presenting, afterLine, size = 132, reduced, dim, intensity = 1,
 }: MascotProps) {
   const host = useRef<HTMLDivElement>(null);
-  const portrait = entryFront && outfit === "labcoat";
+  const handoff = useContext(WardrobeHandoff);
+  const [seed] = useState(() => reduced || presenting || typeof WebGL2RenderingContext === "undefined"
+    ? undefined : handoff?.current);
+  const from = useRef(seed);
+  const [settled, setSettled] = useState(false);
+  useLayoutEffect(() => {
+    if (handoff) handoff.current = outfit;
+  }, [handoff, outfit]);
+  const paintStill = useRef<((look: Pick<MascotProps, "outfit" | "emotion">) => void) | null>(null);
   const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity });
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -129,30 +147,45 @@ export default function Mascot({
     state.current = { emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity };
   }, [emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity]);
 
+  useLayoutEffect(() => {
+    if (reduced) paintStill.current?.({ outfit, emotion });
+  }, [reduced, outfit, emotion]);
+
   useEffect(() => {
+    setFailed(false);
     const slot = host.current;
-    if (reduced || !slot || typeof AbortController !== "function") {
-      setReady(false);
+    setReady(false);
+    if (!slot || typeof AbortController !== "function") {
+      setSettled(true);
       return;
     }
     const controller = new AbortController();
     const signal = controller.signal;
-    const abort = () => controller.abort();
+    const abort = () => { paintStill.current = null; controller.abort(); };
     const read = () => {
       const { voiceLevel: track, ...pose } = state.current;
       const level = track?.current ?? 0;
-      return { ...pose, entryFront: entryFront && pose.outfit === "labcoat", level, round: track?.round, aperture: track?.aperture,
+      return { ...pose, entryFront, level, round: track?.round, aperture: track?.aperture,
         voiceDriven: !!track, talking: track ? level > 0.045 : pose.talking };
     };
     const reveal = (ok: boolean) => {
       if (signal.aborted) return;
-      setFailed(!ok);
+      from.current = undefined;
+      setSettled(true);
       setReady(ok);
     };
     const start = () => {
       if (signal.aborted) return;
       void import("../mascot/animate.ts")
-        .then(({ mount }) => signal.aborted ? undefined : mount(slot, read, signal, reveal))
+        .then(async ({ mount, still }) => {
+          if (signal.aborted) return;
+          if (!reduced) return mount(slot, read, signal, reveal, from.current);
+          const paint = await still(slot, signal);
+          if (!paint || signal.aborted) return;
+          paintStill.current = paint;
+          paint(state.current);
+          reveal(true);
+        })
         .catch(() => reveal(false));
     };
     if (typeof IntersectionObserver === "undefined") {
@@ -173,12 +206,12 @@ export default function Mascot({
   }, [reduced, entryFront]);
 
   return (
-    <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size }}
+    <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size }} data-wardrobe={outfit}
       role="img" aria-label={"용순이, " + LABEL[emotion]}>
-      {(reduced || !ready) && (portrait ? <OpeningPortrait /> :
-        (reduced || !entryFront || failed) &&
-          <Poster outfit={outfit} emotion={emotion} nextEmotion={nextEmotion} freeze={host} />)}
-      <div className="mascot-rig" style={{ visibility: ready && !reduced ? "visible" : "hidden" }} ref={host} aria-hidden="true" />
+      {!ready && (failed ?
+        <Poster outfit={outfit} emotion={emotion} nextEmotion={nextEmotion} freeze={host} /> :
+        <OpeningPortrait outfit={!reduced && !settled && seed ? seed : outfit} onMissing={() => setFailed(true)} />)}
+      <div className="mascot-rig" style={{ visibility: ready ? "visible" : "hidden" }} ref={host} aria-hidden="true" />
     </div>
   );
 }

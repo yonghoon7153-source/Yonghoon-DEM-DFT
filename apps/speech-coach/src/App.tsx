@@ -1,3 +1,5 @@
+import { WardrobeHandoff } from "./components/Mascot.tsx";
+import type { Outfit } from "./lib/mascotKeys.ts";
 import { fetchFeedback, fetchPrep } from "./lib/loopSync.ts";
 import { notify, reminderDue } from "./lib/reminder.ts";
 import { say, contextVars } from "./lib/dialogue.ts";
@@ -56,6 +58,7 @@ export default function App() {
   });
   const [route, setRoute] = useState<Route>({ name: "home" });
   const currentRoute = useRef(route);
+  const lastOutfit = useRef<Outfit | undefined>(undefined);
   const [events, setEvents] = useState<EventScript[]>([]);
   const [playing, setPlaying] = useState<{ ev: EventScript; replay: boolean } | null>(null);
   const reduced = useReducedMotion(data.settings.reduceMotion);
@@ -215,6 +218,7 @@ export default function App() {
 
   return (
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
+      <WardrobeHandoff.Provider value={lastOutfit}>
       <main className={`screen screen-${route.name}`}>
         {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
@@ -224,6 +228,7 @@ export default function App() {
         {route.name === "tips" && <Tips focus={route.focus} />}
         {route.name === "settings" && <Settings app={api} />}
       </main>
+      </WardrobeHandoff.Provider>
       {route.name !== "live" && (
         <nav className="tabbar" aria-label="화면 바꾸기">
           {(
