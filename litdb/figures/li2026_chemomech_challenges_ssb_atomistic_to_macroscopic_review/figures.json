@@ -397,16 +397,17 @@
    "rotated_deg": 0,
    "bbox": [
     36.0,
-    501.4,
+    501.9,
     288.0,
     523.4
    ],
    "w": 1050,
-   "h": 92,
+   "h": 90,
    "dpi": 300,
    "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
    "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
-   "caption": "Eq. (8) — stack pressure constraint stress (same form as eq 6)"
+   "caption": "Eq. (8) — stack pressure constraint stress (same form as eq 6)",
+   "recrop": "2026-12-18 검수: 맨 위 줄에 윗줄 글자 꼬리 조각 (회색 점 몇 개) 이 묻어 위 가장자리를 0.5 pt 내려 다시 잘랐다"
   },
   {
    "key": "e09",
@@ -437,16 +438,17 @@
    "rotated_deg": 0,
    "bbox": [
     296.0,
-    358.0,
+    358.5,
     548.0,
     379.9
    ],
    "w": 1051,
-   "h": 92,
+   "h": 90,
    "dpi": 300,
    "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
    "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
-   "caption": "Eq. (10) — yield criterion"
+   "caption": "Eq. (10) — yield criterion",
+   "recrop": "2026-12-18 검수: 맨 위 줄에 윗줄 글자 꼬리 조각 (회색 점 몇 개) 이 묻어 위 가장자리를 0.5 pt 내려 다시 잘랐다"
   },
   {
    "key": "e11",
@@ -457,16 +459,17 @@
    "rotated_deg": 0,
    "bbox": [
     296.0,
-    214.5,
+    215.0,
     548.0,
     236.4
    ],
    "w": 1051,
-   "h": 92,
+   "h": 90,
    "dpi": 300,
    "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
    "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
-   "caption": "Eq. (11) — energy release rate criterion"
+   "caption": "Eq. (11) — energy release rate criterion",
+   "recrop": "2026-12-18 검수: 맨 위 줄에 윗줄 글자 꼬리 조각 (회색 점 몇 개) 이 묻어 위 가장자리를 0.5 pt 내려 다시 잘랐다"
   },
   {
    "key": "e12",
@@ -477,16 +480,17 @@
    "rotated_deg": 0,
    "bbox": [
     296.0,
-    298.2,
+    298.7,
     548.0,
     320.2
    ],
    "w": 1051,
-   "h": 93,
+   "h": 91,
    "dpi": 300,
    "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
    "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
-   "caption": "Eq. (12) — mixed mode G"
+   "caption": "Eq. (12) — mixed mode G",
+   "recrop": "2026-12-18 검수: 맨 위 줄에 윗줄 글자 꼬리 조각 (회색 점 몇 개) 이 묻어 위 가장자리를 0.5 pt 내려 다시 잘랐다"
   },
   {
    "key": "e13",
@@ -577,16 +581,17 @@
    "rotated_deg": 0,
    "bbox": [
     36.0,
-    441.6,
+    442.1,
     288.0,
     463.6
    ],
    "w": 1050,
-   "h": 92,
+   "h": 90,
    "dpi": 300,
    "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
    "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
-   "caption": "Eq. (17) — interphase reaction free energy"
+   "caption": "Eq. (17) — interphase reaction free energy",
+   "recrop": "2026-12-18 검수: 맨 위 줄에 윗줄 글자 꼬리 조각 (회색 점 몇 개) 이 묻어 위 가장자리를 0.5 pt 내려 다시 잘랐다"
   },
   {
    "key": "e18",
