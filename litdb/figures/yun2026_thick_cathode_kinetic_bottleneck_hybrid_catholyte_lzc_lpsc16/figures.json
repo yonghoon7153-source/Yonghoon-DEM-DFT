@@ -1,0 +1,1208 @@
+{
+ "slug": "yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+  "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf"
+ ],
+ "figures": [
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 3,
+   "file": "eq_01_delta_newman_tobias.png",
+   "caption": "Eq. (1) δ = L|j|(αn_eF/RT)(1/σe,eff + 1/σion,eff) — Newman–Tobias 반응 분포 무차원수 (본문 3쪽)",
+   "bbox": [
+    362,
+    486,
+    553,
+    518
+   ],
+   "w": 797,
+   "h": 134,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 11,
+   "file": "eq_02_butler_volmer.png",
+   "caption": "Eq. (2) Butler–Volmer i_loc (3D 연속체 모델, 본문 11쪽)",
+   "bbox": [
+    80,
+    680,
+    292,
+    708
+   ],
+   "w": 884,
+   "h": 117,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 11,
+   "file": "eq_03_ohm.png",
+   "caption": "Eq. (3) 이온 전류 i_ion = −σ_ion∇φ_SE (3D 모델, 본문 11쪽)",
+   "bbox": [
+    306,
+    80,
+    553,
+    100
+   ],
+   "w": 1030,
+   "h": 84,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 11,
+   "file": "eq_04_fick.png",
+   "caption": "Eq. (4) NCM 입자 안 Fick 확산 (3D 모델, 본문 11쪽)",
+   "bbox": [
+    306,
+    154,
+    553,
+    185
+   ],
+   "w": 1030,
+   "h": 130,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS01",
+   "kind": "equation",
+   "label": "eqS1",
+   "page": 8,
+   "file": "eq_S01_delta.png",
+   "caption": "SI Note 1 δ 식 (SI 8쪽)",
+   "bbox": [
+    200,
+    354,
+    400,
+    395
+   ],
+   "w": 834,
+   "h": 171,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS02",
+   "kind": "equation",
+   "label": "eqS2",
+   "page": 8,
+   "file": "eq_S02_volume_fraction.png",
+   "caption": "SI Note 1 φ_i = (w_i/ρ_i)/Σ(w_k/ρ_k) 부피분율 환산 (SI 8쪽)",
+   "bbox": [
+    245,
+    603,
+    350,
+    645
+   ],
+   "w": 439,
+   "h": 176,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS03",
+   "kind": "equation",
+   "label": "eqS3",
+   "page": 9,
+   "file": "eq_S03_epsilon.png",
+   "caption": "SI Note 1 ε = Lj(αn_eF/RT)(1/σion,eff) (SI 9쪽)",
+   "bbox": [
+    228,
+    287,
+    372,
+    326
+   ],
+   "w": 600,
+   "h": 164,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS04",
+   "kind": "equation",
+   "label": "eqS4",
+   "page": 9,
+   "file": "eq_S04_djdy.png",
+   "caption": "SI Note 1 dj/dy = 2θ²/δ · sec²(θy−ψ) (SI 9쪽)",
+   "bbox": [
+    230,
+    370,
+    368,
+    409
+   ],
+   "w": 576,
+   "h": 164,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS05",
+   "kind": "equation",
+   "label": "eqS5",
+   "page": 9,
+   "file": "eq_S05_psi.png",
+   "caption": "SI Note 1 ψ = tan⁻¹(ε/2θ) (SI 9쪽)",
+   "bbox": [
+    250,
+    450,
+    350,
+    488
+   ],
+   "w": 418,
+   "h": 159,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS06",
+   "kind": "equation",
+   "label": "eqS6",
+   "page": 9,
+   "file": "eq_S06_theta_transcendental.png",
+   "caption": "SI Note 1 θ 초월방정식 tanθ − 2δθ/(4θ² − ε(δ−ε)) = 0 (SI 9쪽)",
+   "bbox": [
+    222,
+    530,
+    375,
+    567
+   ],
+   "w": 638,
+   "h": 155,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "eS07",
+   "kind": "equation",
+   "label": "eqS7",
+   "page": 27,
+   "file": "eq_S07_sigma_e_eff.png",
+   "caption": "SI Fig S20 설명의 σe,eff = (L/A)·dIss/dV (SI 27쪽)",
+   "bbox": [
+    245,
+    321,
+    352,
+    358
+   ],
+   "w": 447,
+   "h": 155,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt",
+   "page": 2,
+   "file": "txt_p2_lpsc_conductivity.png",
+   "caption": "근거 문단: LPSC 이온전도도 0.98 mS/cm (본문 2쪽)",
+   "bbox": [
+    303,
+    478,
+    555,
+    502
+   ],
+   "w": 1051,
+   "h": 101,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt",
+   "page": 3,
+   "file": "txt_p3_delta_definition.png",
+   "caption": "근거 문단: δ 의 정의와 뜻 (본문 3쪽)",
+   "bbox": [
+    303,
+    526,
+    555,
+    720
+   ],
+   "w": 1051,
+   "h": 809,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt",
+   "page": 7,
+   "file": "txt_p7_void_fraction.png",
+   "caption": "근거 문단: SEM 이진화 공극률 4.0 % → 2.8 % (본문 7쪽)",
+   "bbox": [
+    303,
+    169,
+    555,
+    250
+   ],
+   "w": 1051,
+   "h": 338,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt",
+   "page": 7,
+   "file": "txt_p7_modulus_pressing_claim.png",
+   "caption": "근거 문단: AFM 탄성률 LZC 20.1 · LPSC1.6 17.2 GPa 와 '가압 때 코팅이 요철을 받아준다'는 주장 (본문 7쪽)",
+   "bbox": [
+    303,
+    249,
+    555,
+    468
+   ],
+   "w": 1051,
+   "h": 913,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt",
+   "page": 9,
+   "file": "txt_p9_capacity_191_vs_168.png",
+   "caption": "근거 문단: 191.3 vs 168.5 mAh/g (본문 9쪽 — 168.5 는 원문 대조 필요)",
+   "bbox": [
+    42,
+    318,
+    294,
+    365
+   ],
+   "w": 1050,
+   "h": 196,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt",
+   "page": 11,
+   "file": "txt_p11_kpfm_modulus_method.png",
+   "caption": "근거 문단: KPFM 5 μm × 5 μm · 탄성률 pinpoint force spectroscopy (본문 11쪽)",
+   "bbox": [
+    42,
+    31,
+    294,
+    90
+   ],
+   "w": 1050,
+   "h": 246,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt",
+   "page": 11,
+   "file": "txt_p11_cell_assembly_400_150MPa.png",
+   "caption": "근거 문단: 셀 조립 — 82:17:1 · 100 MPa 펠릿 · 400 MPa 복합양극 · 150 MPa 구동압 (본문 11쪽)",
+   "bbox": [
+    42,
+    158,
+    294,
+    328
+   ],
+   "w": 1050,
+   "h": 709,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt",
+   "page": 11,
+   "file": "txt_p11_eis_frequency.png",
+   "caption": "근거 문단: EIS '7–5 mHz' 표기와 DC 분극 조건 (본문 11쪽)",
+   "bbox": [
+    42,
+    357,
+    294,
+    497
+   ],
+   "w": 1050,
+   "h": 584,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt",
+   "page": 11,
+   "file": "txt_p11_simulation_geometry.png",
+   "caption": "근거 문단: 3D 모델 형상 — 4 μm NCM 무작위 충전 · 18.6 % · 61.22/37.07/1.70 vol% (본문 11쪽)",
+   "bbox": [
+    42,
+    507,
+    294,
+    677
+   ],
+   "w": 1050,
+   "h": 709,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt",
+   "page": 12,
+   "file": "txt_p12_ref10_11_duplicate.png",
+   "caption": "근거 문단: 참고문헌 10 과 11 의 제목 · DOI 겹침 (본문 12쪽)",
+   "bbox": [
+    42,
+    162,
+    294,
+    241
+   ],
+   "w": 1050,
+   "h": 330,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt",
+   "page": 8,
+   "file": "txt_pS8_sigma_inputs.png",
+   "caption": "근거 문단: δ 입력 σion,eff 0.25 · σe,eff 0.40 mS/cm [S1] · 입자 1/4 μm · 밀도 (SI 8쪽)",
+   "bbox": [
+    68,
+    510,
+    530,
+    714
+   ],
+   "w": 1926,
+   "h": 850,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt",
+   "page": 9,
+   "file": "txt_pS9_delta_checkpoints.png",
+   "caption": "근거 문단: δ = 0.972 · 8.744 · 24.288 (SI 9쪽)",
+   "bbox": [
+    68,
+    69,
+    530,
+    170
+   ],
+   "w": 1926,
+   "h": 422,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
+   "viewed": true
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 | (A) Cathode thickness and calculated areal capacity as a function of active material loading. Colored symbols indicate the representative cathode configurations investigated in this study. (B) Schematic illustrations and cross‐sectional SEM images of composite cathodes with thicknesses of 40, 120, and 200 μm. (C) Initial charge/discharge voltage profiles at 0.1C for NCM || Li–In cells employing cathodes of different thicknesses. (D) Rate‐capability tests of the cells with different cathode thicknesses evaluated from 0.1 to 1C. (E) Comparison of discharge capacities at 0.1 and 1C as a function of cathode thickness. (F) Calculated reaction rate distribution along the electrode thickness direction based on porous‐electrode theory. (G) Contour map of the dimensionless reaction‐distribution parameter (δ) as a function of cathode thickness and applied current density.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    28.5,
+    531.0,
+    395.0
+   ],
+   "w": 1946,
+   "h": 1528,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.72,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 | Simulated (A) Li concentration and (B) local current density distributions in T (40)/LPSC and T (200)/LPSC cathodes under different charging conditions. Simulated time‐dependent (C) current density and (D) SE potential profiles at different positions (top, middle, and bottom) of the composite cathode during 1C charge. (E) AFM‐KPFM work function maps obtained from the top and bottom regions of charged composite cathodes. (F) Comparison of the average work functions and corresponding top‐to‐bottom work function differences (ΔΦ) for cathodes with different thicknesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    28.5,
+    531.1,
+    483.2
+   ],
+   "w": 1946,
+   "h": 1896,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.782,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 | (A) Nyquist plots of LZC and LPSC1.6 electrolytes used for ionic conductivity measurements. Area‐specific ionic and interfacial resistance of (B) T (40) and (C) T (200) cathodes extracted from impedance analysis. (D) Rate‐capability tests of NCM || Li–In cells employing T (40) and T (200) cathodes with LZC and LPSC1.6 catholytes. (E) Simulated Li concentration and local current density distributions in T (200)/LZC and T (200)/LPSC1.6 cathodes during 1C charging. (F) AFM‐KPFM work function maps obtained from the top and bottom regions of the charged T (200)/LPSC1.6 cathode. (G) Average work functions and the corresponding ΔΦ for T (200)/LPSC1.6.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.4,
+    28.5,
+    530.9,
+    371.7
+   ],
+   "w": 1945,
+   "h": 1431,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.819,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 | (A) Schematic illustration of the dry coating process used to prepare LZC‐coated NCM (NCM@LZC). (B) SEM image and corresponding EDS elemental maps of NCM@LZC. (C) TEM image of NCM@LZC showing the conformal LZC coating layer and its thickness on the NCM surface. (D) Cross‐sectional SEM images of T (200)/LPSC1.6 and T (200)@LZC/LPSC1.6 cathodes, highlighting void formation and contact loss in the uncoated cathode and improved interfacial contact in the LZC‐coated cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    484.8,
+    531.0,
+    684.3
+   ],
+   "w": 1946,
+   "h": 833,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.363,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | (A) AFM‐KPFM work function maps obtained from the top and bottom regions of the T (200)@LZC/LPSC1.6 cathode after charging. (B) Average work functions and corresponding top‐to‐bottom work function differences (ΔΦ) for T (200)@LZC/LPSC1.6. (C) Comparison of Rion and Rint of T (200)@LZC/LPSC1.6 with the corresponding values of T (200)/LZC and T (200)/LPSC1.6. (D) Initial charge–discharge voltage profiles of NCM || Li–In cells employing T (200)@LZC/LZC and T (200)@LZC/LPSC1.6 cathodes at 0.1C. (E) Rate capabilities of NCM || Li–In cells employing T (200) @LZC/LZC and T (200)@LZC/LPSC1.6 cathodes. (F) Comparison of discharge capacities at 0.1 and 1C for T (200)/LZC, T (200)/LPSC1.6, and T (200) @LZC/LPSC1.6 cathodes, with the corresponding capacity differences indicated. (G) Long‐term cycling performances and Coulombic efficiencies of the three cathode configurations at 0.5C and 3",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    198.4,
+    531.0,
+    638.5
+   ],
+   "w": 1946,
+   "h": 1835,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.807,
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 | Schematic illustration comparing Li+ transport kinetics and interfacial stability in thick ASSB cathodes employing different catholyte designs.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.1,
+    28.5,
+    531.2,
+    393.5
+   ],
+   "w": 1947,
+   "h": 1522,
+   "dpi": 300,
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.322,
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. SEM image of pristine NCM used for cathode fabrication.",
+   "rotated_deg": 0,
+   "bbox": [
+    225.6,
+    29.4,
+    530.5,
+    180.8
+   ],
+   "w": 1271,
+   "h": 632,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.693,
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. SEM image and corresponding EDS elemental maps of the LPSC SE.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    29.4,
+    530.5,
+    164.5
+   ],
+   "w": 1937,
+   "h": 564,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.377,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XRD spectra of LPSC electrolyte used for electrochemical tests.",
+   "rotated_deg": 0,
+   "bbox": [
+    169.3,
+    29.4,
+    530.5,
+    216.4
+   ],
+   "w": 1506,
+   "h": 780,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.945,
+   "viewed": true
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Nyquist plot of the LPSC symmetric cell for ionic conductivity measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    210.4,
+    29.4,
+    530.5,
+    227.6
+   ],
+   "w": 1335,
+   "h": 827,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.962,
+   "viewed": true
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Voltage profiles obtained by rate-capability tests of T(40)/LPSC, T(120)/LPSC, and T(200)/LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    533.4,
+    200.5
+   ],
+   "w": 1953,
+   "h": 714,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.908,
+   "viewed": true
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Three-dimensional cathode geometries used for electrochemical modeling of T(40) and T(200).",
+   "rotated_deg": 0,
+   "bbox": [
+    241.4,
+    29.4,
+    533.4,
+    254.8
+   ],
+   "w": 1218,
+   "h": 940,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.92,
+   "viewed": true
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Simulated charging voltage profiles of T(40)/LPSC and T(200)/LPSC cathodes at 0.1C and 1C.",
+   "rotated_deg": 0,
+   "bbox": [
+    104.2,
+    29.4,
+    533.1,
+    235.0
+   ],
+   "w": 1789,
+   "h": 858,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.949,
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Ni 2p XPS spectra obtained from the top and bottom regions of T(40)/LPSC and T(200)/LPSC composite cathodes after initial charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    147.5,
+    29.4,
+    530.5,
+    331.4
+   ],
+   "w": 1597,
+   "h": 1259,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.885,
+   "viewed": true
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. P 2p XPS spectra obtained from the top and bottom regions of the T(200)/LPSC composite cathode after initial charging, showing the fitted contributions of PS43−, P2Sx, and PO43− species.",
+   "rotated_deg": 0,
+   "bbox": [
+    130.8,
+    29.4,
+    530.5,
+    199.3
+   ],
+   "w": 1667,
+   "h": 709,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.904,
+   "viewed": true
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. XRD spectra of LZC and LPSC1.6 catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    98.2,
+    29.4,
+    530.5,
+    229.1
+   ],
+   "w": 1803,
+   "h": 833,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.938,
+   "viewed": true
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Nyquist plots of NCM || Li–In cells employing LZC and LPSC1.6 catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.0,
+    29.4,
+    533.3,
+    220.8
+   ],
+   "w": 1952,
+   "h": 799,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.929,
+   "viewed": true
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. The equivalent circuit model used for impedance analysis of composite cathodes. In the equivalent circuit, rion represents the ionic resistance per unit length, while the interfacial impedance is described by rint, cpeint, and Zw, corresponding to the interfacial resistance, constant-phase element, and Warburg diffusion component, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.6,
+    29.4,
+    533.4,
+    218.0
+   ],
+   "w": 1537,
+   "h": 787,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.638,
+   "viewed": true
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 19,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Voltage profiles obtained by rate-capability tests of composite cathodes employing LZC and LPSC1.6 catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    533.4,
+    170.5
+   ],
+   "w": 1953,
+   "h": 589,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.903,
+   "viewed": true
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 20,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Simulated charging voltage profiles for T(200)/LZC and T(200)/LPSC1.6 cathodes at 1C.",
+   "rotated_deg": 0,
+   "bbox": [
+    188.8,
+    29.4,
+    533.5,
+    238.3
+   ],
+   "w": 1437,
+   "h": 872,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.957,
+   "viewed": true
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 21,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Simulated time-dependent current density profiles at different positions (top, middle, and bottom) of the composite cathode during 1C charge for T(200)/LZC and T(200)/LPSC1.6 cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    133.2,
+    29.4,
+    533.3,
+    254.0
+   ],
+   "w": 1668,
+   "h": 937,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.942,
+   "viewed": true
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 22,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Simulated time-dependent SE potential profiles at different positions (top, middle, and bottom) of the composite cathode during 1C charge for T(200)/LZC and T(200)/LPSC1.6 cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    129.5,
+    29.4,
+    533.5,
+    257.3
+   ],
+   "w": 1684,
+   "h": 951,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.939,
+   "viewed": true
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 23,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Cross-sectional SEM images of T(200)/LPSC1.6 and T(200)@LZC/LPSC1.6 cathodes with pores highlighted in red.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.7,
+    29.4,
+    533.5,
+    192.8
+   ],
+   "w": 1858,
+   "h": 682,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.359,
+   "viewed": true
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 24,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. AFM-based elastic modulus maps and corresponding modulus distributions of LZC and LPSC1.6. The measured elastic moduli were 20.1 ± 0.4 GPa for LZC and 17.2 ± 0.2 GPa for LPSC1.6, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.1,
+    29.4,
+    533.3,
+    359.5
+   ],
+   "w": 1626,
+   "h": 1377,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.751,
+   "viewed": true
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 25,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Nyquist plot of T(200)@LZC/LPSC1.6 || Li–In cell after initial charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    214.3,
+    29.4,
+    530.5,
+    228.0
+   ],
+   "w": 1318,
+   "h": 828,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.955,
+   "viewed": true
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 27,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. DC polarization current responses of T(200)/LPSC1.6 and T(200)@LZC/LPSC1.6 composite cathodes under stepwise applied voltages for determining their effective electronic conductivities. The steady-state current (Iss) at each voltage was used to construct the current– voltage (I–V) relationship. The effective electronic conductivity was calculated as follows: 𝜎e,eff = 𝐿 𝐴 × 𝑑𝐼𝑠𝑠 𝑑𝑉 where L is the composite cathode thickness, A is the electrode contact area, and dIss/dV is the slope of the linear fit to the steady-state I–V relationship.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.3,
+    29.4,
+    530.5,
+    216.2
+   ],
+   "w": 1823,
+   "h": 780,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.94,
+   "viewed": true
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 28,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Voltage profiles of the T(200)@LZC/LPSC1.6 cathode during rate-capability tests.",
+   "rotated_deg": 0,
+   "bbox": [
+    181.4,
+    29.4,
+    533.5,
+    251.2
+   ],
+   "w": 1468,
+   "h": 925,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.942,
+   "viewed": true
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 29,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. Nyquist plots of NCM || Li–In cells employing T(200)/LZC, T(200)/LPSC1.6, and T(200)@LZC/LPSC1.6 cathodes after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    202.4,
+    29.4,
+    533.5,
+    243.6
+   ],
+   "w": 1380,
+   "h": 893,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.95,
+   "viewed": true
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 30,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Comparison of Rion and Rint extracted from impedance analysis of the three 200 μm-thick cathode configurations after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.9,
+    29.4,
+    533.3,
+    223.4
+   ],
+   "w": 1761,
+   "h": 809,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.891,
+   "viewed": true
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Parameter values used for calculating the cathode thickness and areal capacity as a function of NCM active material loading. The volume of each component was calculated from its mass and true density, and the volume fractions of all components, including the pore fraction, satisfy the following equation:",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.3,
+    530.2,
+    452.0
+   ],
+   "w": 1936,
+   "h": 1608,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.942,
+   "manual_crop": "2026-12-18 litdb-curator: 표 다시 자름 (자동 크롭이 좌우를 자르거나 tab_S4 는 머리글을 잡음) — PyMuPDF clip 300 dpi",
+   "viewed": true
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 12,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Parameters used for three-dimensional electrochemical modeling.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    66.3,
+    527.0,
+    396.0
+   ],
+   "w": 1913,
+   "h": 1374,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.944,
+   "manual_crop": "2026-12-18 litdb-curator: 표 다시 자름 (자동 크롭이 좌우를 자르거나 tab_S4 는 머리글을 잡음) — PyMuPDF clip 300 dpi",
+   "viewed": true
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 18,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Fitting parameters extracted from impedance analysis of T(40) and T(200) cathodes employing LZC and LPSC1.6 catholytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.3,
+    532.2,
+    318.0
+   ],
+   "w": 1944,
+   "h": 1049,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.957,
+   "manual_crop": "2026-12-18 litdb-curator: 표 다시 자름 (자동 크롭이 좌우를 자르거나 tab_S4 는 머리글을 잡음) — PyMuPDF clip 300 dpi",
+   "viewed": true
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 26,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Fitting parameters extracted from impedance analysis of T(200)@LZC/LPSC1.6 cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.0,
+    66.3,
+    530.5,
+    222.0
+   ],
+   "w": 1941,
+   "h": 649,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.967,
+   "auto_fallback": "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)",
+   "manual_crop": "2026-12-18 litdb-curator: 표 다시 자름 (자동 크롭이 좌우를 자르거나 tab_S4 는 머리글을 잡음) — PyMuPDF clip 300 dpi",
+   "viewed": true
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 31,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Fitting parameters extracted from impedance analysis of T(200) cathodes after 100 cycles at 0.5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.3,
+    527.6,
+    286.0
+   ],
+   "w": 1925,
+   "h": 916,
+   "dpi": 300,
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "blank": 0.959,
+   "manual_crop": "2026-12-18 litdb-curator: 표 다시 자름 (자동 크롭이 좌우를 자르거나 tab_S4 는 머리글을 잡음) — PyMuPDF clip 300 dpi",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "7. Sup Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
