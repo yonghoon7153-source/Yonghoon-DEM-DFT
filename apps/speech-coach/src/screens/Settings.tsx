@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { skies } from "../lib/collection.ts";
+import type { Sky } from "../lib/events.ts";
 import { notificationPermission } from "../lib/reminder.ts";
 import Mascot, { LABEL } from "../components/Mascot.tsx";
 import { OUTFITS, OUTFIT_LABELS, toOutfit } from "../lib/mascotKeys.ts";
@@ -164,6 +166,16 @@ export default function Settings({ app }: { app: AppApi }) {
         </label>
         {data.openingMemory && <button className="btn" onClick={() => update((d) => ({ ...d, openingMemory: undefined }))}>지난 도입 방식 잊기</button>}
         {sw("fastTyping", "말풍선 빠르게")}
+        {sw("collectMoments", "새 추억 모으기", "꺼도 기록에 모아 둔 추억은 다시 볼 수 있어요.")}
+        <label className="field">
+          <span>오늘의 날씨 (선택)</span>
+          <select aria-label="오늘의 날씨" value={s.skyToday?.date === app.today ? s.skyToday.value : ""}
+            onChange={e => set("skyToday", e.target.value ? {date:app.today, value:e.target.value as Sky} : undefined)}>
+            <option value="">선택 안 함</option>
+            {Object.entries(skies).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          </select>
+        </label>
+        <p className="muted small">위치를 수집하지 않아요. 선택한 날씨는 이 기기에서 오늘만 사용해요.</p>
         <div className="outfit-preview">
           <Mascot outfit={s.mascotOutfit} emotion={preview} size={144} reduced={app.reduced} />
           <div className="outfit-controls">

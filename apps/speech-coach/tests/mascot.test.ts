@@ -50,7 +50,7 @@ test("기존 설정과 잘못된 저장 키는 경로에 넣지 않는다", () =
 
 test("빠른 전환·느린 프레임에서도 파라미터와 관성이 유한하고 옷의 총 불투명도는 1이다", () => {
   const step = motion(initial);
-  let weights = [1, 0, 0];
+  let weights: number[] = OUTFITS.map((_, i) => Number(i === 0));
   for (const outfit of OUTFITS)
     for (const emotion of EMOTIONS)
       for (let i = 0; i < 12; i++) {
@@ -67,12 +67,12 @@ test("빠른 전환·느린 프레임에서도 파라미터와 관성이 유한�
         assert.ok(Math.abs(s.weights.reduce((a, b) => a + b) - 1) < 1e-6);
         weights = s.weights;
       }
-  assert.deepEqual(weights, [0, 0, 1]);
+  assert.deepEqual(weights, OUTFITS.map((_, i) => Number(i === OUTFITS.length - 1)));
   // 첫 전환이 끝나기 전에 세 번째 옷으로 바꿔도 직전 혼합값을 유지한다.
   const a = { ...initial, outfit: "blouse" as const };
   step(a, 0.01);
   const mid = step(a, 0.08);
-  assert.ok(mid.weights[1] > 0 && mid.weights[2] > 0);
+  assert.ok(mid.weights[1] > 0 && mid.weights[mid.weights.length - 1] > 0);
   assert.deepEqual(step(initial, 0).weights, mid.weights);
 });
 

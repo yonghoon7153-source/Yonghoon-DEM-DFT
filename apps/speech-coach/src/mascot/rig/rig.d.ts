@@ -3,11 +3,20 @@ import type atlas from "./atlas.json";
 import type presets from "./presets.json";
 
 export type Parameters = Record<keyof typeof presets.ranges, number>;
-type Dynamics = Record<"mid" | "tip" | "lock" | "fringe" | "pin" | "wind", number>;
+type Dynamics = Record<"mid" | "tip" | "lock" | "fringe" | "pin" | "wind", number> & {
+  drape?: number;
+  midY?: number;
+  tipY?: number;
+  lockY?: number;
+  fringeY?: number;
+  sideX?: number;
+  sideY?: number;
+};
 
 export class Physics {
   update(p: Parameters, time: number, dt: number): Dynamics;
 }
+export function fabricBands(weights: number[]): {index:number; stops:[number,number][]}[];
 export function wardrobeMix(time: number, before: number[], target: number, start: number): number[];
 export function engine(
   canvas: HTMLCanvasElement,

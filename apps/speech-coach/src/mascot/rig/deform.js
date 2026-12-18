@@ -1,4 +1,4 @@
-import { restKeys } from "./restKeys.js";
+import { restKeys, hairLayout } from "./restKeys.js";
 
 // 1254px 원화 좌표. 시선과 고개를 따로 움직이고, 목 밑과 후드는 몸 좌표에서 맞물린다.
 const mix = (a, b, t) => a + (b - a) * t;
@@ -19,9 +19,8 @@ export function turnOf(degrees) {
 // 가운데 원화에서 가까운 눈과 먼 눈의 이동량이 각각 전 회전 거리의 약 64%다.
 export const INBETWEEN = 0.64;
 
-// 같은 뼈대를 공유하되 가림 순서가 바뀌는 부분만 각도별 원화를 쓴다.
-// 어깨·목·피부·눈·입과 포니테일은 이 재질 전환에 포함하지 않는다.
-export const keyedParts = ["rear", "earL", "earR", "crown", "fringe", "curlL", "curlR"];
+// 세 각도의 대응점은 공통 선화를 움직인다. 농도 전환에는 쓰지 않는다.
+export const keyedParts = Object.keys(hairLayout);
 export function keyWeights(turn) {
   const t = smooth(0, INBETWEEN, turn);
   const end = smooth(INBETWEEN, 1, turn);
@@ -35,23 +34,22 @@ export const layout = {
   torso: [140, 600, 1010, 654, 22],
   tag: [598, 1040, 178, 199, 12],
   rear: [338, 48, 564, 550, 16],
+  templeBack: hairLayout.templeBack,
   earL: [418, 420, 108, 146, 12],
   earR: [782, 420, 110, 146, 12],
   face: [458, 166, 433, 522, 9],
   paint: [430, 284, 475, 373, 11],
-  crown: [414, 56, 584, 508, 14],
-  fringe: [550, 223, 281, 268, 10],
-  curlL: [422, 330, 210, 480, 10],
-  curlR: [752, 300, 254, 515, 11],
+  ...hairLayout,
 };
 
 export const isBody = (k) => k === "torso" || k === "lining" || k === "neck" || k === "tag";
+export const headAngle = (p) => ((p.z * 0.63 + p.body * 0.115) * Math.PI) / 180;
 export function mapper(p, d, scratch) {
   const q = turnOf(p.x),
     toward = 1 - q,
     breath = p.breath - 0.5,
     pitch = p.y / 16;
-  const ax = ((p.z * 0.63 + p.body * 0.115) * Math.PI) / 180,
+  const ax = headAngle(p),
     ca = Math.cos(ax),
     sa = Math.sin(ax);
   const lean = p.body * 2.25,
@@ -61,7 +59,7 @@ export function mapper(p, d, scratch) {
   // The realtime caller consumes each pair immediately. Offline rig tools can keep independent points.
   // The two offsets at the frontal and intermediate keys share a tangent
   // at the middle pose. The original side has zero correction at exactly 1.
-  const influence = smooth(0, INBETWEEN, q) - smooth(INBETWEEN, 1, q);
+  const [,influence,side] = keyWeights(q);
   const keyed = (front, mid) => toward * front + influence * (mid - (1 - INBETWEEN) * front);
   const frame = (x, y) => {
     const point = scratch ?? [0, 0];
@@ -69,16 +67,18 @@ export function mapper(p, d, scratch) {
     point[1] = 1254 + (y - 1254) * 0.954;
     return point;
   };
-  const [near, through, side] = keyWeights(q);
+  // A little counterturn is allowed; the angular overshoot must not stretch a temple.
+  const scale = 1 - Math.max(-0.16, Math.min(q, 1));
   return function project(k, x, y, vertex) {
     const offsets = restKeys[k];
-    if (offsets && q < 1) {
+    if (offsets) {
+      const offset = (j) => scale * offsets[j] + influence * (offsets[j+2] - (1-INBETWEEN)*offsets[j]);
       // Bind each vertex to the same ink landmark (not to an average face).
       // Offline tools and point probes may use coordinates between vertices.
       if (vertex !== undefined) {
         const i = 4 * vertex;
-        x += 0.25 * (near * offsets[i] + through * offsets[i + 2]);
-        y += 0.25 * (near * offsets[i + 1] + through * offsets[i + 3]);
+        x += offset(i);
+        y += offset(i+1);
       } else {
         const [left, top, width, height, step] = layout[k];
         const nx = Math.ceil(width / step), ny = Math.ceil(height / step);
@@ -86,7 +86,6 @@ export function mapper(p, d, scratch) {
         const a = Math.min(Math.floor(u), nx - 1), b = Math.min(Math.floor(v), ny - 1);
         const dx = u - a, dy = v - b;
         const i = 4 * (b * (1 + nx) + a), stride = 4 * (nx + 1);
-        const offset = (j) => 0.25 * (near * offsets[j] + through * offsets[j + 2]);
         const onMesh = (j) => {
           const l = offset(j + 4), r = offset(j + stride);
           return dx + dy <= 1
@@ -101,8 +100,15 @@ export function mapper(p, d, scratch) {
       const a = smooth(1254, 753, y),
         top = smooth(739, 582, y);
       const pin = k === "tag" ? d.pin * smooth(1060, 1208, y) : 0;
-      const sx = x + lean * a + (x - 650) * breath * 0.012 * a + pin;
-      const sy = y - up * a + (x - 650) * p.body * 0.0023 * a;
+      // Drape slack is zero at the neckline. The sleeve responds a little
+      // later than the lift of the shoulder and settles before the hem.
+      const outside = smooth(171, 359, Math.abs(x - 650));
+      const slack = smooth(759, 1022, y) * smooth(1245, 1083, y) * outside;
+      const shoulder = outside * smooth(728,819,y) * smooth(1120,863,y);
+      const sway = (d.drape ?? 0) * slack;
+      const sx = x + lean * a + (x - 650) * breath * 0.012 * a + pin + sway;
+      const sy = y - up * a + (x - 650) * p.body * 0.0023 * a
+        - 2.9 * breath * shoulder + 0.22 * Math.sign(x - 650) * sway;
       if (k === "lining") {
         // 고개가 왼쪽으로 기울면 목 뒤에 숨은 후드 안쪽 선도 목을 따라간다.
         // 옷깃 여밈과 승인된 측면에서는 원래 위치를 유지한다.
@@ -148,49 +154,39 @@ export function mapper(p, d, scratch) {
       const left = k === "earL";
       // Both ears show between the rear hair and the temple locks in the front key.
       // The far ear slides back under the hair before it leaves the drawing.
-      u += left ? keyed(-14, -13) : -27 + keyed(32, -22) + 88 * Math.min(q, 0);
-      v += (left ? 0 : 7 * q) + toward * (25 - (y - 425) * 0.19);
+      u += left ? keyed(-16, -6) : 5 - 65 * smooth(0.02, 0.71, q) + 60 * Math.min(q,0);
+      v += (left ? 0 : 7*q) + toward * (24 - (y - 425) * 0.18);
     } else if (k === "tail") {
       // Scalp attachment has no free motion. Release the middle before the tip.
       let b = smooth(150, 617, y),
         tip = smooth(403, 879, y);
       const wave = d.mid * b * (1 - tip) + d.tip * tip;
+      // Fine ends travel slightly further than the mass of the ponytail.
+      const bend = (smooth(128,292,x)-.5)*tip;
+      u += (d.tip - d.mid) * 0.085 * bend;
+      v -= bend * Math.min(6, Math.abs(d.tip)*.21);
       u += toward * (11 * smooth(127, 311, y) + 33 * b) + wave + sa * 164 * b;
       v += d.wind * b + 0.087 * wave + pitch * 12 * b;
+      v += (d.midY ?? 0) * b * (1 - tip) + (d.tipY ?? 0) * tip;
     } else {
-      // Follow the new parting, the points over the eyes and the two
-      // temples separately. The ponytail root stays fixed in skull space.
-      const lower = smooth(116, 402, y);
-      const root = smooth(552, 726, x);
-      const part = smooth(557, 667, x) * smooth(781, 682, x);
-      const temple = smooth(765, 863, x);
-      const first = 49 + 17 * smooth(528, 601, x) + 15 * part - 23 * temple;
-      const middle = 21 + 7 * smooth(525, 620, x) + 12 * part - 7 * temple;
-      const toForehead = keyed(-first, -middle);
-      u += mix(keyed(-62, -32) * root, toForehead, lower);
-      v += keyed(18 - (x - 558) * 0.03, 11 - (x - 558) * 0.013) * lower;
-      if (k === "curlL" || k === "curlR") {
-        const left = k === "curlL";
-        // Follow the ink of each cheek and the independent tips at the collar.
-        const slide = smooth(437, 538, y);
-        if (left) {
-          const tip = smooth(662, 731, y);
-          const bend = smooth(529, 613, y);
-          u += slide * (keyed(-39 - 11 * bend + 34 * tip, -15 - 10 * bend + 22 * tip) - toForehead);
-          v += slide * keyed(-15 + 6 * bend, -8 + 8 * bend);
-        } else {
-          const tip = smooth(642, 727, y);
-          u += slide * (keyed(-45 + 16 * tip, -23 + 11 * tip) - toForehead);
-          v += slide * keyed(-7 + 17 * tip, -8 + 18 * tip);
-        }
-        const f = smooth(406, 776, y);
-        u += f * (d.lock + sa * 108 + (left ? 1 : -1) * d.wind * 1.35);
-        v += f * (d.lock * 0.086 + pitch * 9);
-      } else if (k === "fringe") {
-        const f = smooth(307, 449, y);
-        u += d.fringe * f;
-        v += f * (0.45 * d.wind + 0.19 * d.fringe);
-      }
+      // 선을 나눈 패널의 경계와 무관하게 같은 뿌리에서 변형한다.
+      const left = x < 649;
+      const outer = left ? smooth(617,553,x) : smooth(783,840,x);
+      const curl = smooth(428,776,y);
+      const flick = smooth(300,445,y) * (1 - outer) * smooth(550,459,y);
+      // 가닥 경계에 있는 정점도 같은 좌표로 움직이도록 파츠 이름 대신 위치로 보간한다.
+      const sideWeight = 1 - 2 * smooth(568,744,x);
+      const lock = d.lock + sa * 108 + sideWeight *
+        (d.wind * 1.35 + 0.085 * (d.mid - d.lock) * smooth(505,766,y));
+      u += curl * (lock + sideWeight * (d.sideX ?? 0)) + d.fringe * flick;
+      const curtain = smooth(.1,1,q)*smooth(771,862,x)*smooth(955,880,x)*smooth(278,458,y)*smooth(604,481,y);
+      u -= 22 * curtain;
+      // Keep a tapered bang from cutting into the specular highlight on a turn.
+      const tip = smooth(740,808,x) * smooth(850,819,x) * smooth(348,436,y) * smooth(492,445,y);
+      u += tip * (1.5 + 3.2*q);
+      v -= tip * (6 + 14*q);
+      v += ((d.lockY ?? 0) + sideWeight * (d.sideY ?? 0)) * curl + (d.fringeY ?? 0) * flick;
+      v += curl * (d.lock * 0.086 + pitch * 9) + flick * (0.45*d.wind + 0.19*d.fringe);
     }
     const facial = k === "face" || k === "paint";
     const z = facial ? 1 : k === "tail" ? 0.07 : k === "rear" ? 0.14 : k.startsWith("ear") ? 0.39 : 0.73;

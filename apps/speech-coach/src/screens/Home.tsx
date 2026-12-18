@@ -4,6 +4,7 @@ import { reminderDue } from "../lib/reminder.ts";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
+import { MemoryNotice } from "../components/MemoryAlbum.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { dialogueTurn, joinLines, say, greetSituation, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { critiqueById } from "../data/kb.ts";
@@ -114,6 +115,7 @@ export default function Home({ app }: { app: AppApi }) {
         <p className="stage-next">{next ? `다음 단계 '${next.name}'까지 ${next.min - data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
       </section>
 
+      <MemoryNotice app={app} onOpen={v.halt} />
       <section className="card mission">
         <h2><LabIcon name="mission" size={31} /><span>{mission.title}</span></h2>
         <p>{mission.how}</p>

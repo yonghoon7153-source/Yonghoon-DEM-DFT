@@ -2,14 +2,14 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { keyedParts, layout } from "../src/mascot/rig/deform.js";
+import { layout } from "../src/mascot/rig/deform.js";
 
 const dir = process.argv[2] ?? "public/mascot";
 const rig = "src/mascot/rig";
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
-const { layers, group, N, directions } = read(join(rig, "atlas.json"));
+const { layers, group, N, ink } = read(join(rig, "atlas.json"));
 const { style } = read(join(rig, "presets.json"));
-const outfits = ["labcoat", "blouse", "cardigan"];
+const outfits = ["labcoat", "blouse", "cardigan", "jacket", "bolero"];
 
 function transparentWebP(path) {
   const buf = readFileSync(path);
@@ -29,12 +29,12 @@ function transparentWebP(path) {
 
 const [width, height] = transparentWebP(join(rig, "texture.webp"));
 const entries = Object.entries(layers);
-const plane = { pony: "tail", occiput: "rear", badge: "tag", jaw_shadow: "neck" };
+const plane = { pony: "tail", occiput: "rear", badge: "tag", jaw_shadow: "neck", bolero_neck: "neck" };
 for (const k of outfits) {
   plane[k + "_lining"] = "lining";
   for (const part of group["04 " + k]) plane[part] = "torso";
 }
-assert.equal(entries.length, 35);
+assert.equal(entries.length, 22);
 assert.equal(N, 1254);
 assert.deepEqual(Object.values(group).flat().sort(), Object.keys(layers).sort());
 for (const [i, [key, a]] of entries.entries()) {
@@ -46,23 +46,19 @@ for (const [i, [key, a]] of entries.entries()) {
     assert.ok(a.sx + a.w <= b.sx || b.sx + b.w <= a.sx || a.sy + a.h <= b.sy || b.sy + b.h <= a.sy, key + "/" + other);
   }
 }
-// The far ear slides behind the temple at the intermediate angle and shares its front art.
+// A single connected drawing is registered against each rest pose.
 const [aw, ah] = transparentWebP(join(rig, "angles.webp"));
+assert.deepEqual(Object.keys(ink).sort(), ["crown","rear","earL","earR","templeBack"].sort());
 const occupied = [];
-for (const key of ["front", "mid"]) {
-  const expected = keyedParts.filter(k => key !== "mid" || k !== "earR");
-  assert.deepEqual(Object.keys(directions[key]).sort(), expected.sort());
-  for (const [part, cell] of Object.entries(directions[key])) {
-    const { x, y, w, h, sx, sy } = cell;
-    const [, , meshW, meshH] = layout[part];
-    assert.ok(Math.min(x, y, sx, sy) >= 0 && w > 0 && h > 0, part);
-    assert.ok(x + w <= meshW && y + h <= meshH, key + "/" + part + " 메시 경계");
-    assert.ok(sx + w <= aw && sy + h <= ah, key + "/" + part + " 시트 경계");
-    for (const b of occupied) {
-      assert.ok(sx + w <= b.sx || b.sx + b.w <= sx || sy + h <= b.sy || b.sy + b.h <= sy, part);
-    }
-    occupied.push(cell);
+for (const [part, cell] of Object.entries(ink)) {
+  const { x, y, w, h, sx, sy } = cell;
+  const [, , meshW, meshH] = layout[part];
+  assert.deepEqual([x,y,w,h], [0,0,meshW,meshH], part);
+  assert.ok(sx >= 0 && sy >= 0 && sx + w <= aw && sy + h <= ah, part);
+  for (const b of occupied) {
+    assert.ok(sx + w <= b.sx || b.sx + b.w <= sx || sy + h <= b.sy || b.sy + b.h <= sy, part);
   }
+  occupied.push(cell);
 }
 assert.equal(Object.keys(style).length, 8);
 const posters = [...Object.keys(style), "nod", "thinking", "surprised", "question", "professor", "encourage", "sleepy"];
@@ -74,8 +70,32 @@ for (const outfit of outfits) {
   }
 }
 const index = read("public/events/index.json");
-for (const file of index.files) {
-  const { stage } = read(join("public/events", file));
-  for (const bg of stage?.scenes ?? []) assert.ok(existsSync(join("public/scenes", bg)), bg);
+const items = [...index.files.map(file => read(join("public/events", file))), ...read(join("public/events",index.collection))];
+const media = new Set();
+for (const {stage, film} of items) {
+  for (const bg of stage?.scenes ?? []) assert.ok(existsSync(join("public/scenes", bg)));
+  assert.match(film.cover, /^m[a-f0-9]{14}\.webp$/);
+  assert.equal(film.clip,film.cover.slice(0,-5)+".mp4");
+  const bytes = readFileSync(join("public/scenes",film.clip));
+  // Match memoryMedia.ts. Catch a regular MP4 renamed as a streaming clip.
+  let offset = 0;
+  const boxes = [];
+  while (offset < bytes.length) {
+    const size = bytes.readUInt32BE(offset);
+    assert.ok(size >= 8 && offset + size <= bytes.length, "truncated or invalid MP4 box");
+    boxes.push(bytes.toString("ascii", offset+4, offset+8));
+    offset += size;
+  }
+  assert.equal(boxes[0], "ftyp");
+  assert.ok(boxes.indexOf("moov") > 0 && boxes.indexOf("moov") < boxes.indexOf("moof"));
+  assert.equal(boxes.filter(t => t === "moof").length, boxes.filter(t => t === "mdat").length);
+  const config = bytes.indexOf("avcC");
+  assert.ok(config > 0);
+  assert.equal(bytes.toString("hex",config+5,config+8), "42c01f");
+  assert.ok(!bytes.subarray(0,bytes.indexOf("moof")-4).includes("soun"), "silent by design");
+  assert.equal(readFileSync(join("public/scenes",film.cover)).toString("ascii",8,12), "WEBP");
+  media.add(film.clip);
 }
-console.log("A2 파츠 35개, 각도별 원화 " + occupied.length + "개, 투명 컷 45개, 이벤트 경로 " + index.files.length + "개 정상");
+assert.equal(media.size,items.length);
+console.log("리그 시트 " + (entries.length+occupied.length) + "개, 투명 컷 " +
+  outfits.length * posters.length + "개, 영상과 표지 " + items.length + "쌍 정상");

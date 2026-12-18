@@ -14,6 +14,8 @@ export interface Settings {
   sendFrames: boolean; // 심층 리뷰에 대표 프레임 보내기 (기본 꺼짐)
   engine: "codex" | "claude" | "mock" | "off";
   bridgeUrl: string; // 기본 = 같은 출처 /api (Vite 프록시)
+  collectMoments?: boolean;
+  skyToday?: { date: string; value: import("./events.ts").Sky };
   rememberPractice?: boolean; // 첫 문장 방식과 직전 지표를 대사에서 회상
   banmal: boolean; // 제안 허용 여부. 실제 동의는 flags.banmal_ok
   allowVocative?: boolean;
@@ -43,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   engine: "off",
   bridgeUrl: "",
   rememberPractice: true,
+  collectMoments: true,
   banmal: true,
   reduceMotion: "system",
   fastTyping: false,
@@ -107,7 +110,10 @@ export function load(): AppData {
     const raw = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (!raw) return base;
     const d = JSON.parse(raw);
-    return { ...base, ...d, settings: mergeSettings(d.settings), habit: { ...initialHabit(), ...(d.habit ?? {}) } };
+    return { ...base, ...d,
+      eventQueue: Array.isArray(d.eventQueue) ? d.eventQueue.filter((v: {id?:string; queuedAt?:string}) =>
+        v && typeof v.id === "string" && typeof v.queuedAt === "string") : [],
+      settings: mergeSettings(d.settings), habit: { ...initialHabit(), ...(d.habit ?? {}) } };
   } catch {
     return base;
   }

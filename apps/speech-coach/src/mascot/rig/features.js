@@ -1,61 +1,3 @@
-// 승인 원화의 눈꺼풀·눈꼬리 곡선을 각 홍채 중심 기준으로 기록한다. 양쪽 모두 바깥에서 안쪽으로 읽는다.
-const keys = [
-  {
-    cornea: [-51, -2, -32, -41, 30, -48, 54, -8],
-    bottom: [-51, -2, -55, 44, 37, 51, 46, 14, 52, 4, 54, -8],
-    shut: [-60, 12, -30, 28, 25, 37, 51, 11],
-    joyous: [-59, 16, -28, -18, 27, -14, 51, 12],
-    upper: [-77, -9, -51, -9, -39, -46, 1, -46, 29, -47, 46, -34, 54, -8],
-    upperEnd: [-75, 4, -42, 14, -27, 20, 1, 20, 23, 21, 40, 18, 51, 11],
-    corner: [-77, -9, -63, -4, -56, 13, -41, 23, -48, 14, -54, 6, -51, -2],
-    cornerEnd: [-75, 4, -69, 8, -57, 23, -43, 20, -52, 17, -58, 15, -60, 12],
-    crease: [-43, -36, -12, -60, 38, -62, 53, -39],
-    creaseEnd: [-47, 7, -44, -3, 22, 16, 46, 3],
-    flares: [
-      [-59, -33, -49, -26, -39, -36, -27, -39, -37, -24, -47, -25, -59, -33],
-      [-41, -43, -31, -39, -26, -43, -17, -45, -24, -35, -34, -37, -41, -43],
-      [-20, -49, -16, -45, -11, -44, -6, -46, -10, -40, -18, -42, -20, -49],
-    ],
-    minor: [
-      [-39, 25, -36, 28],
-      [-33, 30, -29, 32],
-      [-24, 33, -20, 36],
-    ],
-  },
-  {
-    cornea: [-48, 0, -46, -39, 9, -51, 28, -13],
-    bottom: [-48, 0, -48, 38, 7, 48, 21, 30, 33, 19, 28, -13],
-    shut: [-52, 12, -27, 33, 10, 30, 27, 6],
-    joyous: [-52, 16, -27, -17, 8, -19, 27, 8],
-    upper: [-71, -2, -45, -17, -60, -42, -21, -45, 5, -47, 19, -34, 28, -13],
-    upperEnd: [-71, 2, -53, 2, -39, 17, -11, 16, 4, 16, 21, 13, 27, 6],
-    corner: [-71, -2, -57, 3, -52, 20, -39, 25, -44, 19, -51, 9, -48, 0],
-    cornerEnd: [-71, 2, -60, 7, -57, 20, -35, 23, -48, 18, -52, 14, -52, 12],
-    crease: [-52, -38, -30, -56, 10, -59, 23, -36],
-    creaseEnd: [-52, 7, -42, 0, 2, 11, 23, -2],
-    flares: [
-      [-72, -18, -58, -15, -50, -28, -43, -32, -46, -19, -63, -10, -72, -18],
-      [-64, -34, -54, -29, -47, -36, -38, -39, -48, -26, -57, -28, -64, -34],
-      [-31, -48, -32, -45, -27, -43, -22, -43, -29, -37, -34, -42, -31, -48],
-    ],
-    minor: [
-      [-33, 25, -36, 29],
-      [-28, 31, -31, 34],
-      [-19, 35, -22, 38],
-    ],
-  },
-];
-
-// The frontal drawing has a lower, finer wing. Key the actual lid and
-// canthus together; their endpoint also anchors the blink and the waterline.
-const frontal = {
-  cornea: [-55, -2, -33, -43, 20, -44, 45, -7],
-  bottom: [-55, -2, -45, 40, 23, 52, 39, 19, 45, 6, 45, -7],
-  upper: [-81, -6, -58, -4, -51, -43, -11, -45, 13, -47, 34, -34, 45, -7],
-  corner: [-81, -6, -65, -3, -61, 9, -42, 24, -52, 12, -56, 5, -55, -2],
-  crease: [-44, -37, -19, -59, 24, -62, 43, -35],
-};
-
 const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 const mix = (a, b, t) => a + (b - a) * t;
 const lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -96,226 +38,194 @@ function fan(c, pts) {
   c.closePath();
 }
 
-// 깜빡일 때 속눈썹 뿌리를 윗눈꺼풀의 실제 곡선에 붙인다.
-function lashTip(upper, index, close) {
-  const t = [0.44, 0.65, 0.84][index] - close * 0.19;
-  const u = 1 - t;
-  const at = (i) => u ** 3 * upper[i] + 3 * t * u * u * upper[i + 2]
-    + 3 * t * t * u * upper[i + 4] + t ** 3 * upper[i + 6];
-  const x = at(0), y = at(1);
-  const size = (1 - index * 0.22) * (1 - close * 0.31);
-  const tipX = x - 15 * size, tipY = y - 7.6 * size;
-  return [tipX, tipY, x - 8 * size, y - 1, x - 4 * size, y - 3, x + 7 * size, y - 3,
-    x + 3 * size, y + 4, x - 6 * size, y + 4, tipX, tipY];
-}
-
 // 정면은 좌우가 같은 깊이에 있다. 돌아보면서 먼 눈의 흰자·눈꼬리·홍채가 각각 다른 폭으로 줄어든다.
 export function eyeAnchor(turn, j) {
   return [mix(j ? 746 : 554, j ? 789 : 606, turn), mix(463, j ? 467 : 450, turn)];
 }
+// The iris and lashes are drawn inside the very same aperture; at full
+// closure the upper and lower splines coincide without fading a second eye.
+function point(s, t) {
+  const u = 1 - t;
+  const f = (k) => u*u*u*s[k] + 3*t*u*u*s[k+2] + 3*t*t*u*s[k+4] + t*t*t*s[k+6];
+  return [f(0), f(1)];
+}
+export function palpebra(p, turn, j) {
+  const dir = j ? -1 : 1;
+  const far = clamp(-dir * turn, 0, 1);
+  const near = clamp(dir * turn, 0, 1);
+  const close = 1 - clamp(j ? p.eyeR : p.eyeL, 0, 1);
+  const joy = ramp(0.31,0.9,p.smile);
+  const side = (a,b,c) => a + (b-a)*near + (c-a)*far;
+  const outside = side(-55,-51,-49), inside = side(45.5,54,34);
+  const lowerLift = 0.72 * p.pout + 4.5 * joy;
+  const axis = side(-2,-3,-1);
+  const inner = side(-6,-8,-11);
+  // Both curves share corners and meet at the same control points on
+  // closure. A little roll keeps the upper lid rounded through half-blinks.
+  const a = outside - close * 3, b = inside + close * 1.5;
+  const x1 = side(-36,-34,-45), x2 = side(28,31,20);
+  const roll = (1-joy) * 16 * close * close * (1-close) * (1-close);
+  const c0 = mix(axis, 13,close)+roll*4, c3 = mix(inner,side(11,10,6),close)+roll*3;
+  const c1 = side(31,28,33) - 48 * joy, c2 = side(34,36,29) - 48 * joy;
+  const upper = [a,c0,x1,mix(side(-42,-41,-39),c1,close)-3.5*roll,x2,mix(side(-45,-48,-48.5),c2,close)-3.9*roll,b,c3];
+  const lower = [
+    a, c0, mix(side(-52,-49,-48),x1,close),
+    mix(side(49,50,46)-lowerLift,c1,close*close)-2.9*roll,
+    mix(side(40,46,33.5),x2,close),
+    mix(side(51.6,54,54.5)-lowerLift,c2,close*close)-3.5*roll, b, c3
+  ];
+  const shut = [outside - 3,13,x1,c1,x2,c2,inside+1.5,side(11,10,6)];
+  return {upper,lower: close === 1 ? upper.slice() : lower,close,far,near,dir,joy,shut,roll};
+}
+
 export function eye(c, p, turn, j, tile, part = "all") {
-  const [x, y] = eyeAnchor(turn, j),
-    side = j ? -1 : 1;
-  const far = clamp(-turn * side, 0, 1);
-  const blink = 1 - (j ? p.eyeR : p.eyeL),
-    close = ramp(0.02, 1, blink);
-  const happy = ramp(0.3, 0.8, p.smile);
+  const [x, y] = eyeAnchor(turn,j);
+  const {upper:u,lower:l,close,far,near,dir,joy,shut,roll} = palpebra(p,turn,j);
+  const [a,ay,x1,uy,x2,vy,b,by] = u;
+  const visible = 1 - close;
   const paint = (key) => part === "all" || part === key;
-  const front = 1 - ramp(0, 1, Math.abs(turn));
-  const at = (key) => {
-    const sideView = lerp(keys[0][key], keys[1][key], far);
-    return front && frontal[key] ? lerp(sideView, frontal[key], front) : sideView;
-  };
-  const shut = lerp(at("shut"), at("joyous"), happy);
-  const lid = lerp(at("cornea"), shut, close);
-  const bottom = lerp(at("bottom"), [...shut, ...shut.slice(6), ...shut.slice(6)], close ** 3);
-  const xScale = 1 - 0.045 * (1 - Math.abs(turn)) + front * 0.045,
-    yScale = 1 - 0.02 * (1 - Math.abs(turn)) + front * 0.022;
-  const [x1, y1, x2, y2, x3, y3, x4, y4] = lid;
+
   c.save();
-  c.translate(x, y);
-  c.scale(side * xScale, yScale);
+  c.translate(x,y);
+  c.scale(dir,1);
   c.lineCap = c.lineJoin = "round";
-  if (close < 0.996) {
+  if (visible > 0.0001) {
     c.save();
-    start(c, lid);
-    c.quadraticCurveTo(bottom[8], bottom[9], bottom[6], bottom[7]);
-    c.bezierCurveTo(bottom[4], bottom[5], bottom[2], bottom[3], x1, y1);
+    start(c,u);
+    c.bezierCurveTo(l[4],l[5],l[2],l[3],a,ay);
     c.closePath();
-    if (paint("white")) fill(c, gradient(c, -2, -36, 3, 36, ["#c9bcc8", "#fffbfb", "#fffdfc"]));
+    if(paint("white")) fill(c,gradient(c,0,-30,0,36,["#cdc2d0","#fffafa","#fffdfa"]));
     c.clip();
-    const dx = side * p.eyeX * 15 * (1 - 0.19 * far) + 2.3 * front,
-      dy = -p.eyeY * 10;
+    // Same painted iris at every distance; compress horizontally in
+    // perspective, maintaining a single world light and common focus.
+    const dx = 2.5 - 2.4*near - 5.35*far + dir*p.eyeX*(12-3*far);
+    const dy = -8*p.eyeY + -.12 -1.6*far + 1.8*close;
     if (paint("iris")) {
       c.save();
-      c.translate(dx, dy);
-      c.scale(side * (j ? 1.155 - 0.155 * far + 0.040 * front : 1 - 0.135 * far + 0.008 * front), 1);
-      // Keep the specular highlights on the same side of the light in both eyes.
-      c.transform(1, 0, j ? 0.235 * (1 - far) : -0.14 * far, 1, 0, 0);
-      tile(c, j ? "irisR" : "irisL", j ? 789 : 606, j ? 467 : 450);
+      c.translate(dx,dy);
+      c.scale(dir * (1.01 - .17*far),1-.07*far);
+      c.transform(1,0,dir*(.165*far-.02*near),1,0,0);
+      tile(c,"irisL",606,450);
       c.restore();
     }
-    if (paint("glint")) {
-      // Each iris already contains the two painted reflections. Only carry
-      // the extra grazing light at the approved three-quarter angle.
-      if (front < 1) {
-        c.save();
-        c.globalAlpha = ramp(0.45, 1, turn);
-        dot(c, dx - side * 3, dy - 19, 7.6, 6.3, "#fffdf8a8");
-        c.restore();
-      }
-      dot(c, dx - side * 1.5, dy + 29, 2.2, 1.8, "#fff7cec4");
+    if(paint("glint")) {
+      dot(c,dx-dir*4,dy+29,2.45,1.6,"#fff6c2c8");
+      dot(c,dx-dir*14,dy+6,1.65,1.3,"#fff9eec4");
     }
     if (paint("shade")) {
-      c.globalAlpha = 0.14 - front * 0.017 + 0.15 * close;
+      // Lid contact shades the lower reflection before it can become a
+      // bright horizontal sliver. Keep the iris fixed under the moving lid.
+      if (visible < .35) {
+        c.globalAlpha = .9*(1-ramp(.018,.35,visible));
+        c.fillStyle = "#653131";
+        c.fillRect(-72,-62,142,125);
+      }
+      c.globalAlpha = .125 + close*.059;
       c.beginPath();
-      c.moveTo(x1 - 8, y1 + 15);
-      c.bezierCurveTo(x2, y2 + 14, x3, y3 + 17, x4 + 7, y4 + 16);
-      c.lineTo(x4 + 7, -64);
-      c.lineTo(x1 - 8, -64);
-      fill(c, "#644b6b");
+      c.moveTo(a-7,ay+13);
+      c.bezierCurveTo(x1,uy+15,x2,vy+16,b+6,by+12);
+      c.lineTo(b+9,-57);
+      c.lineTo(a-8,-57);
+      fill(c,"#68526d");
+      if (far > 0) {
+        c.globalAlpha = .21*far;
+        c.fillStyle=gradient(c,-53,0,-28,-2,["#392236","#6d445700"]);
+        c.fillRect(-60,-59,65,118);
+      }
     }
     c.restore();
   }
   if (paint("lash")) {
-    const ink = gradient(c, -67, -7, 41, -45, ["#4b1a16", "#200f14", "#120709", "#210f0f", "#59241a"]);
-    const upper = lerp(at("upper"), at("upperEnd"), close);
-    const corner = lerp(at("corner"), at("cornerEnd"), close);
-    const outer = front * (1 - close);
-    const f = happy * close;
-    upper[5] -= 32 * f;
-    upper[7] -= 29 * f;
-    upper[9] -= 27 * f;
-    upper[11] -= 11 * f;
-    corner[7] -= 13 * f;
-    corner[9] -= 8 * f;
-    // The closing outer wing contracts along the lid, instead of leaving a second
-    // translucent arc above the new lash line.
-    const fold = front * ramp(0.04, 0.64, close);
-    if (fold) {
-      const a = x1 - 16, b = y1 - 6, d = y2 - 9, e = y3 - 5;
-      // Same cubic as the closed eye, split at t=.5 so both contours can interpolate.
-      const closed = [a, b, (a+x2)/2, (b+d)/2, (a+2*x2+x3)/4, (b+2*d+e)/4,
-        (a+3*x2+3*x3+x4)/8, (b+3*d+3*e+y4)/8, (x2+2*x3+x4)/4, (d+2*e+y4)/4, (x3+x4)/2, (e+y4)/2];
-      const end = [a,b, x1-11,y1, x1-5,y1+2, x1,y1, x1,y1, x1,y1];
-      for (let k = 0; k < 12; k++) {
-        upper[k] = mix(upper[k], closed[k], fold);
-        corner[k] = mix(corner[k], end[k], fold);
-      }
-    }
-    // Taper the short top line into the inner corner as the eyelid closes.
-    const flick = outer * (1 - ramp(0, 0.5, close));
-    if (flick > 0) {
-      c.save();
-      c.globalAlpha = flick;
-      c.beginPath();
-      c.moveTo(upper[6], upper[7]);
-      c.quadraticCurveTo(x3, upper[7] - 3, x4 + 1, y4 - 13);
-      c.quadraticCurveTo(x3, upper[7] + 7, upper[6], upper[7] + 5);
-      fill(c, gradient(c, upper[6], upper[7], x4, y4, ["#241012", "#55221a", "#8d482200"]));
-      c.restore();
-    }
-    const thin = ramp(0.21 + 0.26 * front, 0.75 + 0.08 * front, close);
-    if (thin < 1) {
-      c.save();
-      c.globalAlpha = 1 - thin;
-      start(c, upper);
-      c.bezierCurveTo(...upper.slice(8, 12), x4, y4);
-      c.bezierCurveTo(x3, y3, x2, y2, x1, y1);
-      c.bezierCurveTo(corner[10], corner[11], corner[8], corner[9], corner[6], corner[7]);
-      c.bezierCurveTo(corner[4], corner[5], corner[2], corner[3], corner[0], corner[1]);
-      c.closePath();
-      fill(c, ink);
-      if (outer) {
-        // Faint amber bounce on the inside of the outer lash and wet line.
-        c.clip();
-        c.globalAlpha = outer * (1 - thin);
-        c.fillStyle = gradient(c, x1, y1 - 28, x1 + 16, y1 + 19,
-          ["#100607", "#381210", "#873d2f", "#ad4a32"]);
-        c.fillRect(x1 - 38, y1 - 60, 170, 99);
-        start(c, lid);
-        stroke(c, gradient(c, x1, y1, x4, y4,
-          ["#310d0a", "#100305", "#160609", "#371209", "#974c32"]), 6.1);
-        start(c, corner);
-        stroke(c, "#2a0f0d", 2.25);
-        c.globalAlpha *= 0.85;
-        start(c, upper);
-        c.bezierCurveTo(...upper.slice(8, 12), x4, y4);
-        stroke(c, gradient(c, x1, y1, x4, y4, ["#170a0a", "#080608", "#6e2d19"]), 4.0);
-        stroke(c, "#110908", 1.7);
-      }
-      c.restore();
-    }
-    if (thin > 0) {
-      c.save();
-      c.globalAlpha = thin;
-      start(c, lid);
-      c.bezierCurveTo(x3, y3 - 5, x2, y2 - 9, x1 - 16, y1 - 6);
-      c.quadraticCurveTo(x1 - 8, y1 + 3, x1, y1);
-      fill(c, ink);
-      c.translate(x1, y1);
-      c.rotate(-happy * 0.62);
-      for (const [dx, dy] of [
-        [-20, -9],
-        [-14, -12],
-      ]) {
-        c.beginPath();
-        c.moveTo(4, 1);
-        c.quadraticCurveTo(dx + 3, -4, dx, dy);
-        c.quadraticCurveTo(dx * 0.7, 0, 0, 1);
-        fill(c, "#271012");
-      }
-      c.restore();
-    }
-    start(c, lid);
-    stroke(c, "#241216", 1.4 - 0.57 * outer + 1.65 * close);
-    if (close < 0.94) {
-      c.save();
-      c.globalAlpha = 1 - ramp(0.12, 0.96, close);
-      keys[0].flares.forEach((points, i) => {
-        let pts = lerp(points, keys[1].flares[i], far).map(
-          (v, k) => v + (k % 2 ? close * ([41, 54, 62][i] - 7 * happy * (i + 1)) : -1.6 * close),
-        );
-        if (front) pts = lerp(pts, lashTip(upper, i, close), front);
-        fan(c, pts);
-        fill(c, "#271014");
-      });
-      c.restore();
-    }
-  }
-  if (paint("fold")) {
-    const fold = lerp(at("crease"), at("creaseEnd"), close * 0.65);
-    fold[3] -= 12 * happy * close;
-    fold[5] -= 15 * happy * close;
+    const ink = gradient(c,-71,ay,43,by,["#6c2d23","#301518","#180e12","#211015","#552419"]);
+    // Two contours from the open-eye key share the corner and slide down
+    // with the aperture. The outer point curls up just before the temple.
+    const pt = (i,j,k) => i + (j-i)*near+(k-i)*far;
+    const edge = [a - pt(26,27,24) + 8*close, ay - pt(4,6,3) - 3.2*close];
+    const base = [pt(-58,-51,-45),pt(-9,-9,-10),pt(-50,-39,-52),pt(-45,-46,-41),
+                  pt(-10,1,-20),-46,pt(17,29,8),-46,pt(36,46,28),pt(-33,-34,-34)];
+    // Interpolate to the fully closed curve. Using the current lid twice
+    // here used to inflate the ink into a crescent at 50% aperture.
+    const closedY = (t) => point(shut,t)[1];
+    const end = [shut[0]-2,shut[1]-.8,shut[0]+10,closedY(.29)-7,(shut[0]+shut[6])*.5,closedY(.5)-5.7,
+                 (shut[0]+shut[6])*.5+(shut[6]-shut[0])*.23,closedY(.68)-5,shut[6]-12,closedY(.86)-3];
+    const upper = [...edge,...lerp(base,end,close),b,by];
+    upper[3] += 2*roll;
+    upper[5] -= 2*roll;
+    upper[7] -= 2.85*roll;
+    upper[9] -= 3.1*roll;
+    upper[11] -= 1.9*roll;
+    const [ex,ey] = point(l,.214);
+    c.beginPath();
+    c.moveTo(...edge);
+    curve(c,upper);
+    c.bezierCurveTo(...upper.slice(8));
+    c.bezierCurveTo(x2,vy,x1,uy,a,ay);
+    c.quadraticCurveTo(a+(l[2]-a)*.26,ay+(l[3]-ay)*.28,ex,ey);
+    c.bezierCurveTo(a-3,ay+8,a-9,ay+2,...edge);
+    fill(c,ink);
+    stroke(c,"#300f11",.86);
+    // Reflected light only inside the lash. Use the same spline for all
+    // three flicks, lightening the outer one at the end of a blink.
     c.save();
-    c.globalAlpha = 1 - 0.82 * close;
-    start(c, fold);
-    stroke(c, "#e18a772e", 4.1);
-    stroke(
-      c,
-      gradient(c, fold[0], fold[1], fold[6], fold[7], ["#99483400", "#ae6758", "#9a564c", "#ba766300"]),
-      1.55,
-    );
+    c.clip();
+    c.globalAlpha=.42;
+    dot(c,upper[6]-15,upper[7]+4.5,14,1.65,"#b8694c");
+    c.restore();
+    start(c,u);
+    stroke(c,gradient(c,a,ay,b,by,["#7035326b","#682e2680","#5b2823a8","#ac5a40c2"]),1.5);
+    const anchor= (t) => point(upper,t);
+    for (const [i,t] of [.319,.534,.74].entries()) {
+      const w = (1-i*.15)*(1-.21*close);
+      const [sx,sy] = anchor(t);
+      const [fx,fy] = anchor(t+.233*w);
+      c.beginPath();
+      c.moveTo(fx+1,fy+1);
+      c.bezierCurveTo(sx+3,sy-.6,sx-4*w,sy-1,sx-15*w,sy-(6.2-10.2*close*close)*w);
+      c.quadraticCurveTo(sx-5*w,sy+(8.5-5*close)*w,fx,fy+Math.min(5.5*w,2.8+visible*4.7));
+      fill(c,"#261216");
+    }
+    c.save();
+    c.globalAlpha=visible*.87;
+    c.beginPath();
+    c.moveTo(...point(upper.slice(6),.02));
+    c.quadraticCurveTo(x2+1,vy-6,b-1,by-9);
+    c.quadraticCurveTo(x2,vy-3,upper[6],upper[7]+3.8);
+    fill(c,"#652819");
+    c.restore();
+    const crease = [a+5,ay-33,x1+10,uy-23,x2+4,vy-18,b-1,by-29];
+    crease[1] -= close*5;
+    crease[3] -= close*5;
+    crease[5] -= close*6;
+    c.save();
+    c.globalAlpha=.79*(1-.96*close);
+    start(c,crease);
+    stroke(c,"#e48c702c",5.5);
+    stroke(c,gradient(c,a,0,b,0,["#ae533900","#a14b32","#9a564c","#a1563b00"]),1.52);
     c.restore();
   }
-  if (paint("lower") && close < 0.94) {
+  if (paint("lower") && visible>0) {
     c.save();
-    c.globalAlpha = 1 - ramp(0.09, 0.93, close);
-    c.beginPath();
-    c.moveTo(-17 - 3 * front, 34 + 0.6 * front);
-    c.quadraticCurveTo(0, 39, 15 + 5 * front, 34);
-    stroke(c, "#79392399", 1.4 + front * 0.28);
-    keys[0].minor.forEach((a, i) => {
-      let r = lerp(a, keys[1].minor[i], far);
+    c.globalAlpha=ramp(.12,.78,visible);
+    start(c,l);
+    stroke(c,gradient(c,a,0,b,0,["#9b3a3085","#9e553e56","#e2896230","#de997200"]),1.25);
+    c.globalAlpha *= .84;
+    const water = gradient(c,a+7,ay,b,by,["#7c362400","#9b635730","#432119e3","#a2432930","#9e432600"]);
+    start(c,l);
+    stroke(c,water,1.85);
+    dot(c,...point(l,.34),2.6,1.26,"#fffaf3");
+    dot(c,...point(l,.727),2.15,1.01,"#fffefa");
+    for (const [i,t] of [.212,.274,.352].entries()) {
+      const [sx,sy]=point(l,t);
       c.beginPath();
-      c.moveTo(r[0], r[1]);
-      c.lineTo(r[2], r[3]);
-      stroke(c, "#772f2070", 1.3 + front * 0.41);
-    });
+      c.moveTo(sx,sy-.6);
+      c.quadraticCurveTo(sx-1,sy+2,sx-4+i*.4,sy+3.9-i*.48);
+      stroke(c,"#7436229e",1.3-i*.09);
+    }
     c.restore();
   }
   c.restore();
 }
+
 
 // 입꼬리, 구강, 혀, 윗니, 아랫입술 반사를 따로 그린다. 발성 중에도 감정의 곡률을 유지한다.
 export function mouth(c, p, turn, part = "all") {
@@ -384,7 +294,8 @@ export function mouth(c, p, turn, part = "all") {
         Math.max(2.2, h * 0.47),
         gradient(c, 0, bottom - h * 0.55, 0, bottom, ["#faa28d", "#ed7d75"]),
       );
-    if (h > 3.7 && round < 0.91 && paint("teeth")) {
+    if (paint("teeth")) {
+      c.globalAlpha = ramp(3,10,h) * (1 - ramp(0.68,0.96,round));
       c.translate(0, Math.min(6.4, h * (0.24 + 0.1 * joy)) * (1 - round * 0.85));
       upper();
       c.lineTo(w, -52);
@@ -509,33 +420,7 @@ export function nose(c, turn, tile) {
   }
   c.restore();
 }
-export function fringeShadow(c, turn) {
-  const t = 1 - turn;
-  c.save();
-  c.translate(-61 * t, 14 * t);
-  c.beginPath();
-  c.moveTo(555, 285);
-  c.lineTo(662, 285);
-  c.quadraticCurveTo(617, 373, 532, 436);
-  c.lineTo(523, 406);
-  c.closePath();
-  c.moveTo(660, 288);
-  c.quadraticCurveTo(682, 379, 662, 441);
-  c.quadraticCurveTo(687, 403, 687, 290);
-  c.moveTo(694, 294);
-  c.quadraticCurveTo(701, 414, 668, 452);
-  c.quadraticCurveTo(757, 428, 770, 295);
-  c.moveTo(776, 294);
-  c.quadraticCurveTo(778, 386, 745, 450);
-  c.quadraticCurveTo(796, 396, 797, 295);
-  c.moveTo(792, 292);
-  c.quadraticCurveTo(841, 397, 828, 437);
-  c.quadraticCurveTo(873, 390, 847, 292);
-  fill(c, gradient(c, 677, 295, 677, 458, ["#ba594a00", "#cb664648", "#e5886a3b", "#f3956d03"]));
-  c.restore();
-}
 export function paintFace(c, p, turn, tile) {
-  fringeShadow(c, turn);
   for (let side = 0; side < 2; side++) {
     cheek(c, p, turn, side, tile);
     brow(c, p, turn, side, tile);

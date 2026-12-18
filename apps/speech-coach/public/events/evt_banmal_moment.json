@@ -2,19 +2,69 @@
   "id": "evt_banmal_moment",
   "formatVersion": 1,
   "title": "조금 더 편하게",
-  "trigger": { "type": "streak", "params": { "days": 5 } },
-  "conditions": { "minStage": 4 },
-  "repeat": { "mode": "once" },
+  "trigger": {
+    "type": "streak",
+    "params": {
+      "days": 5
+    }
+  },
+  "conditions": {
+    "minStage": 4
+  },
+  "repeat": {
+    "mode": "once"
+  },
   "priority": 95,
-  "stage": { "mode": "overlay", "fx": "nightglow", "dim": 0.35 },
+  "stage": {
+    "mode": "overlay",
+    "fx": "nightglow",
+    "dim": 0.35
+  },
   "lines": [
-    { "speaker": "yongsuni", "emotion": "affectionate", "text": "여기까지 같이 연습하니까, 저도 조금 편해졌어요." },
-    { "speaker": "yongsuni", "emotion": "shy", "text": "저… 이제 말 좀 편하게 해도 될까요?", "typing": "slow" },
-    { "type": "choice", "prompt": "말투는 설정에서 언제든 바꿀 수 있어요.", "options": [
-      { "label": "편하게 해도 돼", "setFlag": "banmal_ok", "goto": "ok" },
-      { "label": "지금처럼 존댓말로", "setFlag": "banmal_later", "goto": "later" }
-    ] },
-    { "label": "ok", "speaker": "yongsuni", "emotion": "affectionate", "text": "응, 그럼 다음엔 첫 줄부터 같이 보자.", "goto": "end" },
-    { "label": "later", "speaker": "yongsuni", "emotion": "nod", "text": "네, 지금처럼 할게요.", "goto": "end" }
-  ]
+    {
+      "speaker": "yongsuni",
+      "emotion": "affectionate",
+      "text": "여기까지 같이 연습하니까, 저도 조금 편해졌어요."
+    },
+    {
+      "speaker": "yongsuni",
+      "emotion": "shy",
+      "text": "저… 이제 말 좀 편하게 해도 될까요?",
+      "typing": "slow"
+    },
+    {
+      "type": "choice",
+      "prompt": "말투는 설정에서 언제든 바꿀 수 있어요.",
+      "options": [
+        {
+          "label": "편하게 해도 돼",
+          "setFlag": "banmal_ok",
+          "goto": "ok"
+        },
+        {
+          "label": "지금처럼 존댓말로",
+          "setFlag": "banmal_later",
+          "goto": "later"
+        }
+      ]
+    },
+    {
+      "label": "ok",
+      "speaker": "yongsuni",
+      "emotion": "affectionate",
+      "text": "응, 그럼 다음엔 첫 줄부터 같이 보자.",
+      "goto": "end"
+    },
+    {
+      "label": "later",
+      "speaker": "yongsuni",
+      "emotion": "nod",
+      "text": "네, 지금처럼 할게요.",
+      "goto": "end"
+    }
+  ],
+  "film": {
+    "cover": "ma26f52b43adf5e.webp",
+    "clip": "ma26f52b43adf5e.mp4"
+  }
 }

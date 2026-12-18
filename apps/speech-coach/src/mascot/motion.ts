@@ -170,14 +170,15 @@ function presence(random: () => number) {
     p.eyeX += amp * (gaze + 0.022 * Math.sin(now * 1.47));
     p.eyeY -= amp * (Math.abs(gaze) * 0.31 + 0.013 * Math.sin(now * 1.85));
     // 승인 원화에서 출발해 눈을 맞추고 잠깐 시선을 돌린다. 발표 때에는 정면을 유지한다.
-    const window = (now + 0.31 * Math.sin(now * 0.58)) % 13.7;
+    // 호흡과 같은 위상으로 매번 고개를 돌리지 않게 한다.
+    const window = (now + 0.31 * Math.sin(now * 0.58) + 1.32 * Math.sin(now * 0.144)) % 13.7;
     const faceOn = ease(window, 0.95, 2.45) * (1 - ease(window, 8.7, 11.9));
     const previous = meet;
     meet = follow(meet, emotion === "idle" ? faceOn * amp : 0, 0.36, dt);
     p.x *= 1 - 0.99 * meet;
     p.x += amp * turn.amount * (10 - p.x);
     p.body += amp * turn.amount * 0.55;
-    p.x += amp * gaze * 2;
+    p.x += amp * gaze * 1.75;
     p.x += headDrift * (1 - 0.8 * focus);
     warmth = follow(
       warmth,
@@ -190,6 +191,10 @@ function presence(random: () => number) {
     p.browR += 0.057 * lift;
     p.form += 0.072 * lift;
     p.smile += 0.06 * lift;
+    // 시선이 먼 곳으로 갈 때만 눈꺼풀이 조금 내려오며 양쪽을 함께 감는다.
+    const lid = 1 - amp * (0.055 * Math.abs(gaze) + 0.008 * warmth * (1 - focus));
+    p.eyeL *= lid;
+    p.eyeR *= lid;
 
     // 말의 강세가 지나가길 잠깐 기다린다. 원래 눈을 감고 있는 표정에는 겹치지 않는다.
     if (
@@ -209,7 +214,7 @@ function presence(random: () => number) {
     const open = 1 - ease(t, 0, 0.078) + ease(t, 0.135, 0.265);
     p.eyeL *= open;
     p.eyeR *= open;
-    return turn.moving || t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.82;
+    return turn.moving || t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.91;
   };
 }
 
@@ -282,7 +287,7 @@ export function motion(initial: Signal, random = Math.random) {
     rounding = follow(rounding, voiced && speech ? round : 0, 0.052, dt);
     p.round = rounding;
     audioMix = follow(audioMix, voiced ? 1 : 0, 0.054, dt);
-    voice = follow(voice, speech, speech > voice ? 0.044 : 0.029, dt);
+    voice = follow(voice, speech, speech > voice ? 0.033 : 0.026, dt);
     if (!speech && voice < 0.003) voice = 0;
     p.mouth *= 1 - audioMix;
     p.mouth += voice * (1 - p.mouth) * 0.91;

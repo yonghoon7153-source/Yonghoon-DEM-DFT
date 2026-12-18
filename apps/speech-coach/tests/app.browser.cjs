@@ -254,7 +254,7 @@ async function posters() {
   try {
     await p.getByRole("img",{name:/용순이/}).waitFor();
     const srcs = fs.readdirSync(path.join(dist,"mascot")).filter(s=>s.endsWith(".webp"));
-    assert.equal(srcs.length,45);
+    assert.equal(srcs.length,75);
     await p.evaluate(async names=>{
       const c = document.createElement("canvas");
       c.width = c.height = 480;
@@ -286,7 +286,7 @@ async function posters() {
     await p.locator(".live-actions button.primary").click();
     await p.locator(".screen-report").waitFor();
     assert.match(await p.locator(".screen-report .mascot img").getAttribute("src"),/cardigan_/);
-    console.log("PASS posters · 45 transparent cuts, system reduce, persisted outfit/size");
+    console.log("PASS posters · 75 transparent cuts, system reduce, persisted outfit/size");
   } finally { await p.close(); }
 }
 
@@ -342,7 +342,7 @@ async function animation(mode) {
     await p.locator(".outfit-preview").scrollIntoViewIfNeeded();
     await canvas.waitFor();
     const ref = await canvas.elementHandle();
-    for (const k of ["blouse","cardigan","labcoat","blouse"]) await p.getByLabel("용순이 옷").selectOption(k);
+    for (const k of ["blouse","cardigan","jacket","bolero","labcoat","blouse"]) await p.getByLabel("용순이 옷").selectOption(k);
     const preview = p.getByLabel("표정 미리보기");
     assert.equal(await preview.locator("option").count(), 15);
     for (const e of ["listening", "praise", "worried", "affectionate"]) await preview.selectOption(e);

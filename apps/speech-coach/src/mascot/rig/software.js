@@ -98,21 +98,9 @@ export function software(canvas) {
     begin() {
       frame.data.fill(0);
     },
-    draw(g, im, dirty, next, amount) {
+    draw(g, im, dirty) {
       if (dirty || !textures.has(im)) textures.set(im, premultiplied(im));
-      const a = textures.get(im);
-      if (!next) return raster(g, a, frame);
-      if (!textures.has(next)) textures.set(next, premultiplied(next));
-      const b = textures.get(next);
-      // Reuse a single premultiplied surface per active plane for the mobile fallback.
-      const mix = (g.interpolated ??= new Uint8ClampedArray(a.length));
-      const weight = Math.round(amount * 256);
-      if (g.source !== im || g.weight !== weight) {
-        for (let i = 0; i < a.length; i++) mix[i] = (a[i] * (256 - weight) + b[i] * weight + 128) >> 8;
-        g.source = im;
-        g.weight = weight;
-      }
-      raster(g, mix, frame);
+      raster(g, textures.get(im), frame);
     },
     end() {
       const b = frame.data;

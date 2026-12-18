@@ -1,5 +1,5 @@
 import { VideoLibrary } from "../components/VisualReport.tsx";
-import { BANMAL_EVENT } from "../lib/relationship.ts";
+import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
 import { useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
@@ -11,7 +11,7 @@ import { cancelSources } from "../lib/drive.ts";
 import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
-  const { data, go, today, update, events, playEvent } = app;
+  const { data, go, today, update } = app;
   const [sendMsg, setSendMsg] = useState<string | null>(null);
   const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
   const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
@@ -26,7 +26,6 @@ export default function History({ app }: { app: AppApi }) {
   };
   const recent = data.sessions.slice(-12);
   const canSend = hasBridge(data.settings.bridgeUrl);
-  const seen = events.filter((e) => e.id !== BANMAL_EVENT && data.seenEvents[e.id]);
 
   return (
     <>
@@ -163,23 +162,7 @@ export default function History({ app }: { app: AppApi }) {
         </ul>
       </section>
 
-      <section className="plain">
-        <h2>추억 앨범</h2>
-        {seen.length === 0 ? (
-          <p className="muted small">아직 본 이벤트가 없어요.</p>
-        ) : (
-          <ul className="list">
-            {seen.map((e) => (
-              <li key={e.id}>
-                <button className="link" onClick={() => playEvent(e, true)}>
-                  {e.title} · {data.seenEvents[e.id]}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {data.eventErrors.length > 0 && <p className="warn-box small">이벤트 파일 오류: {data.eventErrors.join(" / ")}</p>}
-      </section>
+      <MemoryAlbum app={app} />
     </>
   );
 }

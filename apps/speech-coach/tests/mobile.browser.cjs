@@ -369,22 +369,22 @@ async function cheekEdges(browser, engineName) {
       for (const {sx,sy,w,h} of [atlas.layers.blushL,atlas.layers.blushR]) empty.clearRect(sx,sy,w,h);
       const views = [image,empty.canvas].map(sheet => {
         const c = canvas(atlas.N,atlas.N);
-        return {c,rig:engine(c,sheet,atlas,["labcoat","blouse","cardigan"],directions)};
+        return {c,rig:engine(c,sheet,atlas,["labcoat","blouse","cardigan","jacket","bolero"],directions)};
       });
       const area = canvas(520,295).getContext("2d",{willReadFrequently:true});
       try {
         // 고개를 크게 기울일 때 목과 후드 사이에 남았던 옛 목선. 실제 합성 결과로 확인한다.
         const coat = views[0];
         coat.rig.render({...pose, x:-24, y:16, z:-18, body:10},
-          {...still, lock:23, mid:29, tip:-53, fringe:4.6, wind:2}, [1,0,0]);
+          {...still, lock:23, mid:29, tip:-53, fringe:4.6, wind:2}, [1,0,0,0,0]);
         area.drawImage(coat.c, -723, -680);
         const gap = area.getImageData(0, 0, 5, 14).data;
         for (let i=3; i<gap.length; i+=4) {
           if (gap[i] > 4) throw new Error("안감에 목선 잔상 " + gap[i]);
         }
-        // 정면과 중간 원화가 반씩 섞일 때 후드 위의 가는 잔머리는 단일 획이어야 한다.
+        // 정면과 중간 원화 사이를 지날 때 후드 위의 가는 잔머리는 단일 획이어야 한다.
         // 이전에는 아래쪽 9행이 두 갈래로 나뉘고 두 획이 모두 반투명해졌다.
-        coat.rig.render({...pose,x:3.2}, still, [1,0,0]);
+        coat.rig.render({...pose,x:3.2}, still, [1,0,0,0,0]);
         area.clearRect(0,0,30,17);
         area.drawImage(coat.c,810,674,30,17,0,0,30,17);
         const tips = area.getImageData(0,0,30,17).data;
@@ -400,7 +400,7 @@ async function cheekEdges(browser, engineName) {
         }
         return [-24,-1,0,1.6,3.2,4.8,6.4,7.3,8.2,9.1,10,24].map(x => {
           const [dark,bare] = views.map(({c,rig}) => {
-            rig.render({...pose,x,blush:1},still,[1,0,0]);
+            rig.render({...pose,x,blush:1},still,[1,0,0,0,0]);
             area.clearRect(0,0,520,295);
             area.drawImage(c,-385,-375);
             return area.getImageData(0,0,520,295).data;

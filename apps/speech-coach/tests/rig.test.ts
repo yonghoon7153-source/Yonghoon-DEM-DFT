@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fabricBands, wardrobeMix } from "../src/mascot/rig/rig.js";
 import { motion, type Signal } from "../src/mascot/motion.ts";
 import { lipTrack } from "../src/lib/lipTrack.ts";
 import { speechWindow } from "../src/lib/voicePacing.ts";
 import { restKeys } from "../src/mascot/rig/restKeys.js";
 import { geometry, layout, mapper, turnOf, INBETWEEN, keyedParts, keyWeights } from "../src/mascot/rig/deform.js";
-import { eyeAnchor } from "../src/mascot/rig/features.js";
+import { eyeAnchor, palpebra } from "../src/mascot/rig/features.js";
 import { Physics } from "../src/mascot/rig/rig.js";
 import config from "../src/mascot/rig/presets.json" with { type: "json" };
 
@@ -129,7 +130,7 @@ test("관자놀이 잔머리가 회전 중 정수리와 옆머리로 갈라지�
   }
 });
 
-test("정면·중간 원화·측면을 한 장씩 통과하고 인접한 두 각도의 잉크만 겹친다", () => {
+test("정면·중간·측면에서 원화의 각도 제어점에 도달하고 가중치 합을 보존한다", () => {
   assert.deepEqual(keyWeights(0), [1, 0, 0]);
   assert.deepEqual(keyWeights(turnOf(6.4)), [0, 1, 0]);
   assert.deepEqual(keyWeights(turnOf(10)), [0, 0, 1]);
@@ -248,5 +249,55 @@ test("하은 발화에서 아·우·이의 입꼴이 나뉘고, 쉼이나 발표
     );
     assert.equal(frame.pose.mouth, 0);
     assert.equal(frame.pose.round, 0);
+  }
+});
+
+test("눈꺼풀은 같은 양 끝점을 공유하고 닫힐 때까지 교차하지 않는다", () => {
+  // Compare at the same on-screen x, not at equal Bezier parameters.
+  function height(curve: number[], at: number) {
+    const f = (t: number, k: number) => {
+      const a = 1-t;
+      return a*a*a*curve[k] + 3*a*a*t*curve[k+2] + 3*a*t*t*curve[k+4] + t*t*t*curve[k+6];
+    };
+    let lo = 0, hi = 1;
+    for (let j = 0; j < 20; j++) {
+      const t = (lo+hi)*.5;
+      if (f(t,0)<at) lo = t;
+      else hi = t;
+    }
+    return f((lo+hi)*.5,1);
+  }
+  for (const x of [-24,0,2.7,5,6.4,8.35,10,24]) for (const side of [0,1]) {
+    for (const smile of [0,.5,1]) for (const pout of [0,1]) {
+      for (let f = 0; f<=50; f++) {
+        const p = {...neutral,smile,pout,eyeL:f/50,eyeR:f/50};
+        const {upper,lower} = palpebra(p,turnOf(x),side);
+        if (f === 0) assert.deepEqual(upper,lower);
+        for (const i of [0,1,6,7]) assert.equal(upper[i],lower[i]);
+        for (const edge of [upper,lower])
+          assert.ok(edge[0] < edge[2] && edge[2] < edge[4] && edge[4] < edge[6]);
+        for (let i=1;i<24;i++) {
+          const at=upper[0]+i/24*(upper[6]-upper[0]);
+          assert.ok(height(lower,at)+.0001 >= height(upper,at), "눈꺼풀 교차 "+[x,side,smile,pout,f,i].join("/"));
+        }
+      }
+    }
+  }
+});
+test("빠른 의상 선택도 목과 어깨에서 같은 경계와 불투명도를 유지한다", () => {
+  let weights = [1, 0, 0, 0, 0];
+  for (const next of [4, 1, 2, 3, 4, 0, 2, 1]) {
+    weights = wardrobeMix(0.131, weights, next, 0);
+    const bands = fabricBands(weights);
+    assert.ok(bands.length > 1);
+    const stops = bands[0].stops.map(([u]) => u);
+    assert.deepEqual([stops[0],stops.at(-1)], [0,1]);
+    for (const band of bands) assert.deepEqual(band.stops.map(([u]) => u), stops);
+    for (let i = 0; i < stops.length; i++) {
+      const alpha = bands.map(b => b.stops[i][1]);
+      assert.ok(alpha.every(n => n >= 0 && n <= 1));
+      assert.ok(Math.abs(alpha.reduce((n,a)=>n+a,0)-1) < 1e-9);
+    }
+    assert.deepEqual(fabricBands(wardrobeMix(1, weights, next, 0)), [{index:next,stops:[]}]);
   }
 });

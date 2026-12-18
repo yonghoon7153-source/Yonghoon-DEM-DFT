@@ -3,6 +3,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EventScript, EventLineSay } from "../lib/events.ts";
+import { MemoryClip } from "./MemoryAlbum.tsx";
 import Mascot from "./Mascot.tsx";
 import { eventLines } from "../lib/eventSpeech.ts";
 import { toEmotion } from "../lib/mascotKeys.ts";
@@ -100,16 +101,18 @@ export default function EventPlayer({
     else setI(n);
   };
 
+  const film = lastSay?.speaker === "narration" && ev.film;
   const hasScene = sceneFile && sceneOk[sceneFile];
 
   return (
-    <dialog role="dialog" aria-modal="true" ref={dialog} onCancel={e => { e.preventDefault(); finish(true); }} className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}`} aria-label={ev.title}>
+    <dialog role="dialog" aria-modal="true" ref={dialog} onCancel={e => { e.preventDefault(); finish(true); }} className={`event${hasScene ? " scene-mode" : " overlay-mode"}${reduced ? " reduced" : ""}${film ? " with-memory" : ""}`} aria-label={ev.title}>
       {hasScene ? (
         <img className="event-bg" src={`scenes/${sceneFile}`} alt="" style={{ transform: reduced ? undefined : `scale(${Math.min(ev.stage?.zoom ?? 1.05, 1.1)})` }} />
       ) : (
         <div className="event-bg gradient" />
       )}
-      {!hasScene && (
+      {film && <div className="memory-screen"><MemoryClip title={ev.title} film={film} auto={!reduced}/></div>}
+      {!hasScene && !film && (
         <div className="event-cutout">
           <Mascot outfit={settings.mascotOutfit} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
             nextEmotion={v.pending ? toEmotion(lastSay?.emotion) : v.speaking && script[v.index+1] ? toEmotion(script[v.index+1].emotion) : undefined}

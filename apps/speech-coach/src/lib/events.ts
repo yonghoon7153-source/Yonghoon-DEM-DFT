@@ -18,6 +18,8 @@ export type TriggerType =
   | "affinity_milestone"
   | "season"
   | "time_of_day"
+  | "weather"
+  | "anniversary"
   | "manual";
 
 export const DEFAULT_PRIORITY: Record<TriggerType, number> = {
@@ -28,6 +30,8 @@ export const DEFAULT_PRIORITY: Record<TriggerType, number> = {
   affinity_milestone: 65,
   season: 50,
   time_of_day: 30,
+  weather: 55,
+  anniversary: 85,
   manual: 0,
 };
 
@@ -40,6 +44,7 @@ export interface EventLineSay {
   speaker: "yongsuni" | "narration" | "user";
   emotion?: Emotion;
   text: string;
+  casual?: string; // 동의와 관계 단계가 모두 맞을 때만 사용한다.
   voice?: string; // 음성용 글 (없으면 text) · 표기 = bridge/voice.mjs 머리말
   typing?: "none" | "fast" | "normal" | "slow";
   scene?: number;
@@ -59,7 +64,12 @@ export interface EventLineChoice {
 }
 export type EventLine = EventLineSay | EventLineChoice;
 
+export type Sky = "clear" | "clouds" | "rain" | "snow";
+export interface MemoryFilm { cover: string; clip: string }
+
 export interface EventScript {
+  film?: MemoryFilm;
+  keepsake?: boolean;
   id: string;
   formatVersion: number;
   title: string;
@@ -67,6 +77,7 @@ export interface EventScript {
   conditions?: {
     point?: "home" | "report";
     minStage?: number;
+    minPractice?: number;
     maxStage?: number;
     temperature?: Temperature[];
     requiresUnlocked?: string[];
@@ -87,7 +98,10 @@ export function validateEvent(e: unknown): string[] {
   if (typeof ev.id !== "string" || !/^evt_[a-z0-9_]+$/.test(ev.id)) err.push("id 는 evt_ 로 시작하는 소문자·숫자·밑줄");
   if (ev.formatVersion !== EVENT_FORMAT_VERSION) err.push(`formatVersion 은 ${EVENT_FORMAT_VERSION}`);
   if (typeof ev.title !== "string" || !ev.title) err.push("title 없음");
-  if (!ev.trigger || !(ev.trigger.type in DEFAULT_PRIORITY)) err.push("trigger.type 이 알 수 없는 값");
+  if (ev.film && (!/^m[a-f0-9]{14}\.webp$/.test(ev.film.cover) ||
+      ev.film.clip !== ev.film.cover.slice(0,-5) + ".mp4")) err.push("앨범 미디어 경로 오류");
+  if (ev.keepsake && !ev.film) err.push("앨범 미디어 없음");
+  if (!ev.trigger || !Object.prototype.hasOwnProperty.call(DEFAULT_PRIORITY, ev.trigger.type)) err.push("trigger.type 이 알 수 없는 값");
   if (!Array.isArray(ev.lines) || ev.lines.length === 0) err.push("lines 가 비었음");
   const labels = new Set<string>();
   for (const l of ev.lines ?? []) if (l.label) labels.add(l.label);
@@ -100,7 +114,7 @@ export function validateEvent(e: unknown): string[] {
       if (!["yongsuni", "narration", "user"].includes(l.speaker)) err.push(`lines[${i}] speaker 값`);
       if (l.emotion && !EMOTIONS.includes(l.emotion) && !Object.prototype.hasOwnProperty.call(EXTERNAL_TO_V4, l.emotion)) err.push(`lines[${i}] 알 수 없는 표정 '${l.emotion}'`);
       if (l.goto && l.goto !== "end" && !labels.has(l.goto)) err.push(`lines[${i}] goto '${l.goto}' 없는 label`);
-      for (const bad of FORBIDDEN) if (l.text?.includes(bad)) err.push(`lines[${i}] 금지 낱말 '${bad}'`);
+      for (const bad of FORBIDDEN) if (l.text?.includes(bad) || l.casual?.includes(bad) || l.voice?.includes(bad)) err.push(`lines[${i}] 금지 낱말 '${bad}'`);
     }
   });
   if (ev.stage?.fx && !FX.includes(ev.stage.fx)) err.push("stage.fx 값");
@@ -122,9 +136,14 @@ export interface EventContext {
   milestones: Record<string, number>; // first_session · first_full_talk · mission_met_count · qa_answers · critique_met:<id>
   point: "home" | "report";
   canAskBanmal?: boolean;
+  sky?: Sky;
+  practiceDays?: number;
+  sinceFirstPractice?: number;
+  collectionOpen?: boolean;
+  reserved?: string[];
 }
 
-const HOME_TRIGGERS: TriggerType[] = ["comeback", "season", "time_of_day", "stage_reached"];
+const HOME_TRIGGERS: TriggerType[] = ["comeback", "season", "time_of_day", "stage_reached", "weather", "anniversary"];
 const REPORT_TRIGGERS: TriggerType[] = ["stage_reached", "perf_milestone", "streak", "affinity_milestone"];
 
 function mmdd(d: Date): string {
@@ -137,6 +156,8 @@ function dayDiff(a: string, b: Date): number {
 export function isEligible(e: EventScript, c: EventContext): boolean {
   const t = e.trigger.type;
   if (t === "manual") return false;
+  if (e.keepsake && (c.collectionOpen === false || c.reserved?.includes(e.id))) return false;
+  if (e.conditions?.minPractice && (c.practiceDays ?? 0) < e.conditions.minPractice) return false;
   if (e.id === BANMAL_EVENT && c.canAskBanmal !== true) return false;
   if (e.conditions?.point && c.point !== e.conditions.point) return false;
   if (t === "season") {
@@ -175,6 +196,11 @@ export function isEligible(e: EventScript, c: EventContext): boolean {
       const from = String(p.from), to = String(p.to), d = mmdd(c.now);
       return from <= to ? d >= from && d <= to : d >= from || d <= to;
     }
+    case "weather":
+      return c.sky !== undefined && c.sky === p.sky;
+    case "anniversary":
+      return c.sinceFirstPractice != null && c.sinceFirstPractice >= Number(p.days)
+        && c.sinceFirstPractice < Number(p.days) + Number(p.span ?? 1);
     case "time_of_day": {
       const h = c.now.getHours(), f = Number(p.fromHour), to = Number(p.toHour);
       return f <= to ? h >= f && h < to : h >= f || h < to;
@@ -209,15 +235,32 @@ export async function loadEvents(base = "./events/"): Promise<{ events: EventScr
   const errors: string[] = [];
   const events: EventScript[] = [];
   try {
-    const idx = await fetch(base + "index.json").then((r) => (r.ok ? r.json() : { files: [] }));
-    for (const f of idx.files ?? []) {
+    const res = await fetch(base + "index.json");
+    if (!res.ok) throw new Error();
+    const idx = await res.json();
+    if (!Array.isArray(idx.files)) throw new Error();
+    // Fetch the small scripts together. No poster or media bytes for locked cuts.
+    const files: string[] = [...idx.files, ...(idx.collection ? [idx.collection] : [])];
+    const packs = await Promise.all(files.map(async (f, i) => {
       try {
-        const e = await fetch(base + f).then((r) => r.json());
-        const v = validateEvent(e);
-        if (v.length) errors.push(`${f}: ${v.join(" · ")}`);
-        else events.push(e);
-      } catch (x) {
-        errors.push(`${f}: 읽기 실패 (${(x as Error).message})`);
+        if (!/^[a-z0-9_-]+\.json$/i.test(f)) throw new Error();
+        const response = await fetch(base + f);
+        if (!response.ok) throw new Error();
+        const body = await response.json();
+        return Array.isArray(body) ? body : [body];
+      } catch {
+        errors.push("장면 묶음 " + (i+1) + "을 읽지 못했어요.");
+        return [];
+      }
+    }));
+    const ids = new Set<string>();
+    for (const e of packs.flat()) {
+      try {
+        if (validateEvent(e).length || ids.has(e.id)) throw new Error();
+        ids.add(e.id);
+        events.push(e);
+      } catch {
+        errors.push("장면 하나를 불러오지 못했어요.");
       }
     }
   } catch {

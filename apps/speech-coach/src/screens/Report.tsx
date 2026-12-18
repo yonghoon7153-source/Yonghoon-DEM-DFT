@@ -7,6 +7,7 @@ import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
+import { MemoryNotice } from "../components/MemoryAlbum.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { spokenMetric } from "../lib/spokenFeedback.ts";
 import { unlockAudio } from "../lib/voice.ts";
@@ -175,6 +176,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         </p>
       )}
 
+      <MemoryNotice app={app} onOpen={v.halt} />
       <section className="card">
         <h2>무엇을 쟀나</h2>
         <ReportFiles rec={rec} />

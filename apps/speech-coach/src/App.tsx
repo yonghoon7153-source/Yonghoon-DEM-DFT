@@ -6,6 +6,7 @@ import { load, save, type AppData } from "./lib/store.ts";
 import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, daysSinceLast } from "./lib/habit.ts";
 import { loadEvents, pickEvents, type EventScript, type EventContext } from "./lib/events.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, speechOptions } from "./lib/relationship.ts";
+import { archive, collectionContext, scriptTone } from "./lib/collection.ts";
 import EventPlayer, { type EventResult } from "./components/EventPlayer.tsx";
 import LabIcon from "./components/LabIcon.tsx";
 import Home from "./screens/Home.tsx";
@@ -32,6 +33,7 @@ export interface AppApi {
   reduced: boolean;
   events: EventScript[];
   playEvent: (e: EventScript, replay?: boolean, reportId?: string) => void;
+  openMemory: (e: EventScript) => void;
   eventContext: (point: "home" | "report", extra?: Partial<EventContext>) => EventContext;
 }
 
@@ -118,8 +120,9 @@ export default function App() {
   const eventContext = useCallback(
     (point: "home" | "report", extra?: Partial<EventContext>): EventContext => {
       const days = practiceDays(data.sessions);
+      const now = new Date();
       return {
-        now: new Date(),
+        now,
         stage: stageFor(data.habit.affinity).level,
         temperature: temperature(days, today),
         unlocked: data.habit.unlocked,
@@ -128,7 +131,7 @@ export default function App() {
         newStageReached: null,
         streak: currentStreak(days, today),
         affinity: data.habit.affinity,
-        milestones: {},
+        ...collectionContext(data, now, days),
         point,
         canAskBanmal: speechMode(data) === "ask",
         ...extra,
@@ -142,8 +145,28 @@ export default function App() {
     if (r.name === "live") return;
     if (replay && ev.id === BANMAL_EVENT) return;
     if (reportId && (r.name !== "report" || r.id !== reportId || !r.fresh)) return;
+    // A new collection entry never starts a film or takes focus while the user is practising.
+    if (ev.keepsake && !replay) {
+      const date = ymd(new Date());
+      setData(d => archive(d, ev, date));
+      return;
+    }
     setPlaying((active) => active ?? { ev, replay });
   }, []);
+
+  const openMemory = useCallback((ev: EventScript) => {
+    if (currentRoute.current.name === "live" || !ev.keepsake) return;
+    if (!data.eventQueue.some(q => q.id === ev.id)) return;
+    setPlaying(active => active ?? { ev, replay: false });
+  }, [data.eventQueue]);
+
+  const currentStory = useMemo(() => {
+    if (!playing) return null;
+    const { ev } = playing;
+    return ev.keepsake ? {
+      ...ev, lines: scriptTone(ev.lines, speechMode(data) === "casual", stageFor(data.habit.affinity).level),
+    } : ev;
+  }, [playing, data.habit.affinity, data.settings.banmal, data.flags, data.seenEvents]);
 
   // 홈 진입 이벤트 — 하루 한 번 · 라이브 중 절대 없음
   useEffect(() => {
@@ -169,7 +192,8 @@ export default function App() {
       const unlock = (p.ev.rewards?.unlock ?? []).filter((u) => !d.habit.unlocked.includes(u));
       return {
         ...d,
-        seenEvents: { ...d.seenEvents, [p.ev.id]: today },
+        seenEvents: { ...d.seenEvents, [p.ev.id]: d.eventQueue.find(q => q.id === p.ev.id)?.queuedAt ?? today },
+        eventQueue: d.eventQueue.filter(q => q.id !== p.ev.id),
         flags: { ...d.flags, ...r.flags.reduce<Record<string, boolean>>((flags, f) => { flags[f] = true; return flags; }, {}) },
         memoryFacts: p.ev.rewards?.memoryFact ? [...d.memoryFacts, { text: p.ev.rewards.memoryFact, uses: 0, at: today }] : d.memoryFacts,
         habit: {
@@ -183,8 +207,8 @@ export default function App() {
   };
 
   const api: AppApi = useMemo(
-    () => ({ data, update, go, today, reduced, events, playEvent, eventContext }),
-    [data, update, go, today, reduced, events, playEvent, eventContext],
+    () => ({ data, update, go, today, reduced, events, playEvent, openMemory, eventContext }),
+    [data, update, go, today, reduced, events, playEvent, openMemory, eventContext],
   );
 
   const tab = route.name === "report" || route.name === "settings" ? (route.name === "settings" ? "home" : "history") : route.name;
@@ -217,7 +241,7 @@ export default function App() {
           ))}
         </nav>
       )}
-      {route.name !== "live" && playing && <EventPlayer ev={playing.ev} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
+      {route.name !== "live" && playing && currentStory && <EventPlayer ev={currentStory} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
     </div>
   );
 }

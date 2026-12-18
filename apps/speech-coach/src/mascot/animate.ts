@@ -57,8 +57,9 @@ export async function mount(
     if (stopped || document.hidden || !visible) return;
     if (!last || at - last >= interval - 1) {
       const frame = step(current(), last ? (at - last) / 1000 : 0);
-      // 조용한 호흡에서는 20fps, 깜빡임·발성·시선과 표정 전환은 30fps.
-      interval = 1000 / (frame.active ? 30 : 20);
+      // 짧은 깜빡임의 중간 눈매도 보인다. 비활성 탭과 화면 밖에서는 그리지 않는다.
+      const hz = rig.mode === "WebGL 2" ? (frame.active ? 60 : 30) : (frame.active ? 30 : 20);
+      interval = 1000 / hz;
       last = at;
       try {
         rig.render(frame.pose, frame.dynamics, frame.weights);
