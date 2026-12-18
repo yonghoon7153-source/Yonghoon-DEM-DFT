@@ -102,12 +102,12 @@ LPSC 가 반응하지 않는 1.4–1.9 V 창에서 부피 변화만 다른 두 �
 |---|---|---|---|
 | 0.1 | **135** [인쇄] | **65** [인쇄] | **62 %** [인쇄] |
 | 0.5 | ≈156 [인쇄 '≥0.5 MPa'] | 98 [인쇄] | ≈75.5 % [판독] |
-| 1 | ≈156 | 121 [인쇄] | ≈94.5 % [판독] |
-| 2 | ≈156 | 127 [인쇄 '≥2 MPa'] | ≈96.3 % [판독] |
-| 5 | ≈156 | 127 | ≈96 % [판독] |
-| 50 | ≈156 | 127 | ≈97 % [판독] |
+| 1 | ≈156 [인쇄 '≥0.5 MPa'] | 121 [인쇄] | ≈94.5 % [판독] |
+| 2 | ≈156 [인쇄 '≥0.5 MPa'] | 127 [인쇄 '≥2 MPa'] | ≈96.3 % [판독] |
+| 5 | ≈156 [인쇄 '≥0.5 MPa'] | 127 [인쇄 '≥2 MPa'] | ≈96 % [판독] |
+| 50 | ≈156 [인쇄 '≥0.5 MPa'] | 127 [인쇄 '≥2 MPa'] | ≈97 % [판독] |
 
-- ⚠ **효율 정의** = *"total charge capacity / discharge capacity between 1.4 and 1.9 V"* (그림 1 · 2 캡션) — 방전 곡선은 ≈2.3 V 개로 전압에서 시작하고 [판독 그림 1B] 1.9 V 위 몫 (≈26 mAh g⁻¹ [판독 그림 1B · 눈금 화소 보간]) 은 분모에서 빠진다. 그림 1B 곡선 끝 [판독]: 방전 0.1 MPa ≈136 · 1 MPa ≈154 · 0.5 MPa ≈157 · 2–50 MPa ≈158–161 / 충전 0.1 MPa ≈68 · 0.5 ≈98 · 1 ≈121 · 2–50 ≈127–128 mAh g⁻¹. 그래서 127/156 = 81 % 가 아니라 ≈96 % 로 그려진다 (127/(158−26) ≈ 96 · 121/(154−26) ≈ 94.5 · 98/(157−26) ≈ 75 · 68/(136−26) ≈ 62 %) [카드 산술 · 판독] — 그림 1C 점과 맞는다. 본문 '≈156' 은 그림의 방전 끝 (≈158–161 [판독]) 보다 조금 작고, 0.1 MPa 충전 '65' 는 그림 ≈68 [판독]. **'첫 사이클 효율' 을 인용할 때 이 분모를 붙인다.** **'첫 사이클 효율' 을 인용할 때 이 분모를 붙인다.**
+- ⚠ **효율 정의** = *"total charge capacity / discharge capacity between 1.4 and 1.9 V"* (그림 1 · 2 캡션) — 방전 곡선은 ≈2.3 V 개로 전압에서 시작하고 [판독 그림 1B] 1.9 V 위 몫 (≈26 mAh g⁻¹ [판독 그림 1B · 눈금 화소 보간]) 은 분모에서 빠진다. 그림 1B 곡선 끝 [판독]: 방전 0.1 MPa ≈136 · 1 MPa ≈154 · 0.5 MPa ≈157 · 2–50 MPa ≈158–161 / 충전 0.1 MPa ≈68 · 0.5 ≈98 · 1 ≈121 · 2–50 ≈127–128 mAh g⁻¹. 그래서 127/156 = 81 % 가 아니라 ≈96 % 로 그려진다 (127/(158−26) ≈ 96 · 121/(154−26) ≈ 94.5 · 98/(157−26) ≈ 75 · 68/(136−26) ≈ 62 %) [카드 산술 · 판독] — 그림 1C 점과 맞는다. 본문 '≈156' 은 그림의 방전 끝 (≈158–161 [판독]) 보다 조금 작고, 0.1 MPa 충전 '65' 는 그림 ≈68 [판독]. **'첫 사이클 효율' 을 인용할 때 이 분모를 붙인다.**
 - 본문 *"over 95% for stack pressures ≥1 MPa"* ↔ 그림 1C 의 1 MPa 점 ≈94.5 % [판독] — 경계선 위아래 [원문 어긋남 후보].
 - LTO: 첫 충전 ≈**154 mAh g⁻¹** · 효율 ≈**98 %** · 0.1–50 MPa 에서 거의 같다 [인쇄 p.3]. 그림 2B 는 0.1 · 5 · 50 MPa 세 점만 (≈99 · ≈100 · ≈99 % [판독]) — 본문의 '0.1 to 50 MPa' 가 6 개 압력 전부인지 [미확인].
 - 저자 해석: 높은 스택압이 부피 변화 동안 Nb₂O₅/LPSC 접촉을 붙들고, 낮은 압력에선 *"porous interface, void formation, and incomplete delithiation"* (그림 1D 모식도) [인쇄 p.3] — 모식도는 관측이 아니다.
@@ -292,6 +292,29 @@ LPSC 가 반응하지 않는 1.4–1.9 V 창에서 부피 변화만 다른 두 �
 - [27] Conforto G, Ruess R, Schröder D, et al. Quantification of the impact of chemo-mechanical degradation on the performance and cycling stability of NCM-based cathodes in solid-state Li-ion batteries. *J Electrochem Soc.* 2021;168(7):070546. — 화학-기계 열화의 정량 (모델) · 카드 없음.
 - [44] Tan DHS, Chen Y-T, Yang H, et al. Carbon-free high-loading silicon anodes enabled by sulfide solid electrolytes. *Science.* 2021;373(6562):1494-1499. — 큰 부피 변화 (Si) 의 스택압 대조점.
 - [10] Yu HC, Taha D, Thompson T, et al. Deformation and stresses in solid-state composite battery cathodes. *J Power Sources.* 2019;440:227116. — 복합 양극 변형 · 응력 계산 (DEM 축에 직접) · 카드 없음.
+
+## 14. 용어집 (이 카드에서 쓰는 말 · 원문 정의가 있으면 원문 쪽)
+
+- **SSC** (solid-state composite cathode): AM + LPSC + CNF 를 막자 사발로 30 분 섞은 복합 양극 [인쇄 SI p.2].
+- **CAM / AM**: cathode active material — 여기서는 α-Nb₂O₅ 와 Li₄Ti₅O₁₂ (같은 1.4–1.9 V 창에서 일하는 '모델' 활물질 두 개 [인쇄 p.2]).
+- **LPSC**: Li₆PS₅Cl (MSE Supplies) · **CNF**: carbon nanofiber (전자 경로 · 5 wt%).
+- **영 변형 (zero-strain) 양극**: 리튬화에 부피가 거의 변하지 않는 AM — 이 논문의 LTO · 저자 결론의 '해법' 한쪽 [인쇄 p.2].
+- **제작압 ↔ 운전 스택압**: 400 MPa 5 분 냉간 압축 (셀 꾸림) ↔ 순환 중 스프링이 주는 0.1–50 MPa (하중 센서로 감지) [인쇄 SI p.3]. 이 카드의 '문턱 2 MPa' 는 운전 스택압이다.
+- **3 전극 셀**: 작업극 · 상대극 (미리 리튬화한 LTO 복합) · 옆 핀의 Li 미량 기준극 — 작업극 전위를 상대극 분극과 떼어 읽는 장치 [인쇄 SI p.3].
+- **첫 사이클 효율 (이 논문 정의)**: 총 충전 용량 ÷ 1.4–1.9 V 사이 방전 용량 [인쇄 그림 1 · 2 캡션] — 개로 전압 → 1.9 V 몫이 분모에서 빠진다 (§3-3 · Q5).
+- **충전 용량 유지 (retention)**: 원문 *"charge capacity retention"* — 방전이 아니라 충전 (탈리튬화) 용량 기준 [인쇄 p.4]. 기준 사이클 (1 회 대비인지) 은 원문에 적혀 있지 않다 [미확인] — §3-4 의 % 는 1 회 대비 [카드 산술].
+- **P-FIB-SEM**: plasma focused-ion beam 으로 100 µm 육면체를 파고 옆면을 깎아 본 단면 SEM [인쇄 SI p.3] — 2D 단면 하나 · 3D 재구성 아님.
+- **커튼 (curtaining)**: 이온빔 가공이 무른 LPSC 에 남긴 세로 줄무늬 — 결함이 아니라 가공 흔적 [인쇄 p.4].
+- **interfacial delamination (계면 벌어짐)**: CAM/SE 계면이 떨어져 생긴 틈 — 저자가 0.5 MPa 단면의 *"voiding from inter-particle cracking"* 을 이렇게 부른다 [인쇄 p.4–5]. AM 입자 자체의 파괴와 구별 (Q7).
+- **이방 부피 변화**: 표 S1 격자 맞춤에서 b 축만 늘고 a · c 는 줄어든 변화 (b +6.6 % [카드 산술]) — 평균 3.8 % 와 국소 변형이 다르다.
+
+## 🔗 관련 카드
+
+- **이 논문이 인용한 원전 (litdb 카드 있음)**: [`koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`](koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb.md) (참고 28 = 33 · 부피 변화 원전) · [`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`](koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate.md) (참고 31 · NCM 수축 뒤 둘레 틈) · [`shi2020_assb_cathode_contact_loss_fib_sem_tomography`](shi2020_assb_cathode_contact_loss_fib_sem_tomography.md) (참고 32 · 접촉 상실의 FIB-SEM 정량 — Q4 의 정량 대안) · [`bucci2017_chemomech_failure_assb_cycling_czm`](bucci2017_chemomech_failure_assb_cycling_czm.md) (참고 46 · '무른 SE 가 낫다' 의 모델) · [`doux2020_pressure_effects_sulfide_se_jmca`](doux2020_pressure_effects_sulfide_se_jmca.md) (참고 41 · σ 의 스택압 의존) · [`bielefeld2020_effective_ionic_conductivity_binder`](bielefeld2020_effective_ionic_conductivity_binder.md) (참고 42) · [`doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density`](doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density.md) (참고 20 · 같은 그룹).
+- **제작압 ↔ 운전압 축**: [`doux2020_stack_pressure_assb`](doux2020_stack_pressure_assb.md) (운전압 대 제조압의 LPSCl 앵커) · [`cronau2021_stack_pressure_ionic_conductivity`](cronau2021_stack_pressure_ionic_conductivity.md) (σ 측정의 스택압 딜레마 — §3-5 의 σ 5.3 → 7.7 을 읽을 때) · [`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`](shi2026_argyrodite_stack_pressure_viscoplastic_deformation.md) (아지로다이트의 스택압 · 점소성).
+- **같은 질문의 계산판 (부피 변화 · 스택압 · 계면 분리)**: [`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`](benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode.md) (스택압 9 ↔ 68 MPa · NMC811) · [`liu2024_grain_level_chemomechanics_composite_cathode_degradation`](liu2024_grain_level_chemomechanics_composite_cathode_degradation.md) (결정립 수준 · 계면 인장) · [`lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model`](lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model.md) (국소 접촉 · 계면 분리 모델) · [`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`](taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode.md) (2D phase-field 파괴).
+- **복합 양극 미세구조 · 치밀화**: [`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`](jeong2024_operando_densification_chemomechanics_se_size_composite_cathode.md) (SE 입경 · 기공 수치 — 이 논문에 없는 공극률 쪽).
+- 비교 문서: `comparison_vs_ours_DEM.md` §C 의 [Liu23Vol] 한 줄 (앞 [Koerver17] · 뒤 [BenHadjAli26OW]).
 
 ## 🗨️ Q&A 로그 (예상 질문 · 2026-12-18 작성 시점 답)
 
