@@ -207,7 +207,7 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 | 파일 | 내용 | 비고 |
 |---|---|---|
 | `fig_1.png` | LCO 격자 변형 · 결 방향 그림 · 003 / 110-LCO 율별 축 압력 (c–f) | 판독 §3-2 |
-| `fig_2.png` | P/Z/N 그림 · 단면 SEM · XRD · 2g 응력 비교 · 2h 복합 포함 막대 | 손 크롭 (p.4) · 판독 §3-3 · §3-4 |
+| `fig_2.png` | a–b 결 방향 · 응력 부호 그림 · c–e 단면 SEM · f XRD · g 0.1 C 전압 + ΔP–시간 (P/Z/N) · h 복합 · 치밀 전극의 ΔP/(mAh/cm²)–SOC 곡선 (막대 그림 아님) | 손 크롭 (p.4) · 판독 §3-3 · §3-4 |
 | `fig_3.png` | P/Z/N 단계 전류 충방전 (1 MPa) · 3d 공극 지도 | 손 크롭 (p.5) · §3-6 |
 | `fig_4.png` | N/P EIS · 4c–f 저항 | 추출기가 놓쳐 손 크롭 · §3-7 |
 | `fig_5.png` | 0.4 mA/cm² 순환 · N 0.75 mA/cm² · 5d 가설 그림 | §3-8 |
@@ -224,7 +224,7 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 ## 6. Post-processing ★
 
 - 축 압력: 기준선 빼기 (Fityk) · 평활 없음 [인쇄 p.11] — 우리 쪽에서 쓸 '이완 · 기준선' 기준.
-- 응력 정규화: 본문 · 그림 2h 는 MPa/(mAh/cm²) 로 나눴다고 하나 일부 막대는 1.2 mAh/cm² 로 나눈 값과 안 맞는다 (§3-4) → 분모 (실제 충전 용량인지 공칭 적재인지) [미확인].
+- 응력 정규화: 본문 · 그림 2h 는 MPa/(mAh/cm²) 로 나눴다고 하나 일부 곡선의 끝값은 1.2 mAh/cm² 로 나눈 값과 안 맞는다 (§3-4) → 분모 (실제 충전 용량인지 공칭 적재인지) [미확인].
 - EIS: 등가 회로 S14 로 맞춤 · 중간 / 고주파 저항만 그림 4c–f 에 냄.
 - 순환 그림은 형성 사이클을 뺀 값 (*"Cycling data shown excludes the initial formation cycle"*) · 형성은 S23.
 
@@ -280,7 +280,7 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 
 - ① **단계 6 시나리오에 '운전압' 과 'AM 부피 변화 부호' 를 짝으로 적는다** — 1 MPa 에서 같은 크기의 응력이라도 양 (팽창) 인지 음 (수축) 인지가 Li 계면을 가른다는 실험 [인쇄 p.6]. 우리 NMC 입력은 수축 쪽.
 - ② **압력–시간 실험값을 견줄 때 이완 처리를 먼저 묻는다** — 제작 압착 시간 · 이완 대기 (72 h) · 절연판 재질 (석영 ↔ PEEK) · 평활 여부 [인쇄 p.10–11]. 이 넷이 없는 kPa 단위 응력은 결과 전 대조 항목에 넣지 않는다.
-- ③ **'MPa/(mAh/cm²)' 를 옮길 때 분모를 확인한다** — 이 논문 그림 2h 는 일부 막대가 1.2 mAh/cm² 로 나눈 값과 안 맞는다 (§3-4).
+- ③ **'MPa/(mAh/cm²)' 를 옮길 때 분모를 확인한다** — 이 논문 그림 2h 는 일부 곡선의 끝값이 1.2 mAh/cm² 로 나눈 값과 안 맞는다 (§3-4).
 - ④ 사이클 장부의 양극 ΔV 를 '압력' 으로 바꿔 말할 때 이 논문의 kPa 를 근거로 쓰지 않는다 — 셀 하중 (틀 강성 포함) 이다. 그 자리는 koerver2018 카드의 부분 몰 부피 · 격자 변화가 맞다 [다른 카드].
 
 ---
@@ -291,14 +291,14 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 2. **세 전극이 결 무늬만 다른가**: 단면 SEM 이 '비슷' 하다는 근거 · 용량 차 (P ≈83 ↔ N ≈110 mAh/g [판독 그림 3]) 가 커서 전류 밀도 대비 실제 Li 이동량도 다르다 — CCD 비교에 섞인다.
 3. **S9 · S10 캡션 ↔ 그림**: S9 캡션 70 / 75 / 85 % ↔ 판독 ≈69 / 73 / 82 % · 본문 '비슷' 과 달리 P 가 10 %p 넘게 높음 · S10 P 60 MPa 캡션 95 % ↔ 판독 ≈88–90 %.
 4. **이용률 80 % ↔ 72 %**: 본문은 003-LCO 이용률 ≈80 % · 판독 용량비 88/122 ≈72 % [카드 산술].
-5. **그림 2h 정규화** (§3-4) — 일부 막대가 1.2 mAh/cm² 정규화와 안 맞음.
-6. **오기 · 표기**: 'KPa' (p.2 본문 · 그림 1 · 2 축) · EIS *"1–500 MHz"* (전기화학 EIS 범위로 보기 어렵다 · mHz–MHz 를 뜻했을 것 [추정]) · SI 글의 'Fig. 3 (e and f)' 는 그림 S7e · f · S7g ΔP 축 'MPa' (값은 kPa 자릿수) · S8 은 변형률을 'σ' 로 · ab 부호 반대 · 그림 S15 'Hieght' · 'Lentgh' · 그림 6 'Capcity'.
+5. **그림 2h 정규화** (§3-4) — 일부 곡선의 끝값이 1.2 mAh/cm² 정규화와 안 맞음.
+6. **오기 · 표기**: 'KPa' (p.2 본문 · 그림 1 · 2 축) · EIS *"1–500 MHz"* (전기화학 EIS 범위로 보기 어렵다 · mHz–MHz 를 뜻했을 것 [추정]) · SI 글의 'Fig. 3 (e and f)' 는 그림 S7e · f · S7g ΔP 축 'MPa' (값은 kPa 자릿수) · S8 은 변형률을 'σ' 로 · ab 부호 반대 · 그림 S15 'Hieght' · 'Lentgh' · 그림 6 'Capcity'. · 본문 p.7 *"(Fig. 6b, c) with a capacity retention of 98% and 99% over 530 and 220 cycles"* 의 그림 번호는 한 칸 밀렸다 — 캡션 · 그림에서 530 회 (≈2 mAh/cm²) 는 **6c**, 220 회 (≈5 mAh/cm²) 는 **6d** 이고 6b 는 1–100 회 전압 곡선이다 [인쇄 p.7 · p.10 캡션 · 판독 그림 6]. 이 카드는 캡션 기준 (6c · 6d) 으로 적는다.
 7. **조성 · 전류 어긋남**: SI 그림 S18 캡션 70 : 27 : 3 (LCO : SE : 탄소) ↔ 본문 LCO 순환용 80 : 18 : 2 · 그림 6b 표지 1.2 mA/cm² ↔ 캡션 1 mA/cm².
 8. **NMC 이름 · 창**: 본문 방법 'SC-NMC622 2.5–4.5 V' ↔ 그림 S17 'SC-NMC631' · 4.3 V 로 시작해 4.5 V 로 바꿈.
 9. **표 S2 ↔ 본문**: 표 S2 '이 연구 2 mAh 500 회 99 % · 5 mAh 100 회 99 %' ↔ 본문 530 회 98 % · 220 회 99 %.
 10. **003-LCO 말**: 본문 p.2 *"003-LCO (003 c-axis parallel to the substrate, c-LCO), and 110-LCO (ab-planes parallel to the substrate, ab-LCO)"* · SI 그림 S1 캡션도 같은 말 — 그런데 충전 팽창 (c 축) 이 축 방향 압력 (양) 으로 나오려면 c 축이 기판에 수직이어야 하고, 그림 1b · 2a 도 그렇게 그려진다 [판독] → '(003) 면이 기판과 나란' 을 뜻한 낱말 혼동으로 읽는다 [카드 해석].
 11. **Source Data**: 4e · 4f 시트의 P-LCO / N-LCO 표지가 그림과 바뀌어 있다 (그림이 본문과 맞음) · 시트마다 ≈1,000 줄에서 잘렸고 단위 머리 (예: 그림 1f 'MPa' 인데 값은 kPa) 가 어긋난다 — 우리가 받은 텍스트 변환본의 문제일 수 있다.
-12. **이 논문을 인용한 다른 카드의 오류** (고치지 않음 · 보고만): `li2026_electrochemomechanical_coupling_asslmb_review` L76 *"003-LCO 충전 +≈40 kPa (압축) ↔ 110-LCO −≈30 kPa"* — +40 kPa 는 **P-LCO** (본문 p.2) 이고 003-LCO 는 ≈+95–111 kPa [판독 그림 1] · *"200 사이클 > 99 %"* 는 본문 220 회 99 %.
+12. **이 논문을 인용한 다른 카드의 오류** (고치지 않음 · 보고만): `li2026_electrochemomechanical_coupling_asslmb_review` L76 *"003-LCO 충전 +≈40 kPa (압축) ↔ 110-LCO −≈30 kPa"* — +40 kPa 는 **P-LCO** (본문 p.2) 이고 003-LCO 는 ≈+95–111 kPa [판독 그림 1] · *"200 사이클 > 99 %"* 는 본문 220 회 99 %. (12-18 검수 확인: 이 줄은 Batteries 2026 리뷰 카드 [2026-10-13 작성] 의 것이고, 같은 날 만든 Mater. Chem. Front. 리뷰 카드 `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` 는 Moradi 를 참고 8 로 서론에서만 인용해 이 값을 쓰지 않는다. Batteries 리뷰 PDF 가 업로드 폴더에 없어 리뷰 본문이 틀렸는지 카드가 틀렸는지는 [미확인].)
 13. **일반화 범위**: SE 는 LIC | LPSC 2 층 하나 · 26 °C · Li 40 µm · 셀 지름 10 mm. 다른 SE · 두께 · 온도에서의 문턱 (5 MPa) 은 말하지 않는다.
 
 ## 11. 인용 가능 문장 (deck/paper 용 — 표지 그대로)
@@ -336,6 +336,28 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 - 22. Gu, J., Liang, Z., Shi, J. & Yang, Y. Electrochemo-mechanical stresses and their measurements in sulfide-based all-solid-state batteries: a review. *Adv. Energy Mater.* 13, 2203153 (2023). — 응력 측정 리뷰 · 카드 없음.
 - 19. Zahiri, B. et al. Revealing the role of the cathode–electrolyte interface on solid-state batteries. *Nat. Mater.* 20, 1392–1400 (2021). — 같은 그룹 전착 LCO 계면 · 카드 없음.
 
+## 🔗 관련 카드
+
+- 원전 · 같은 측정 틀: [`koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`](koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb.md) (참고 5 · 음극 0.8–1.5 · NMC 0.1 · LCO 0.15 MPa/(mAh/cm²) 의 출처 · 부분 몰 부피) · [`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`](koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate.md) (참고 15 · NCM 수축 → 양극–SE 접촉 상실)
+- 낮은 운전압 · 양극 쪽: [`liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination`](liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination.md) (참고 26 · 운전압 0.1–50 MPa 양극 계면 벌어짐) · [`tailored_cathode_microstructure_low_pressure_assb`](tailored_cathode_microstructure_low_pressure_assb.md) (낮은 압력 복합 양극 · DEM) · [`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`](benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode.md) (스택압 × 화학-기계 응력 계산)
+- Li 음극 공극 · CCD: [`spencerjolly2021_li_anode_voiding_temperature`](spencerjolly2021_li_anode_voiding_temperature.md) (참고 32) · [`kasemchainan2019_critical_stripping_current_dendrite_on_plating`](kasemchainan2019_critical_stripping_current_dendrite_on_plating.md) (참고 33) · [`tron2023_lpscl_ccd_ambient_pressure`](tron2023_lpscl_ccd_ambient_pressure.md) (참고 43) · [`masias2019_li_metal_elastic_plastic_creep_properties`](masias2019_li_metal_elastic_plastic_creep_properties.md) (Li 크리프)
+- 이 논문을 인용한 리뷰: [`li2026_electrochemomechanical_coupling_asslmb_review`](li2026_electrochemomechanical_coupling_asslmb_review.md) (참고 185 · ⚠ L76 값 §10-12) · [`li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review`](li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review.md) (참고 8 · 서론 인용만) · [`kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review`](kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review.md) (참고 125)
+- 우리 연구실: [`kim2023_chemomech_failure_highstrain_anode`](kim2023_chemomech_failure_highstrain_anode.md) (참고 28)
+
+## 용어집 (이 카드에서 쓰는 말)
+
+| 말 | 뜻 (이 논문 기준) |
+|---|---|
+| 결 무늬 (texture) · TC | 전착 LCO 결정립의 우선 방향. TC (texture coefficient) = XRD 봉우리 (면적) 세기로 계산한 반사별 결 계수 (표 S1 · 계산법은 참고 19 · 흔한 Harris 꼴로 보임 [카드 해석]) |
+| 003-LCO · 110-LCO | (003) 성분이 많은 결 (충전에 축 방향 팽창 → 양 응력) · (110) 결 (ab 면 수축 → 음 응력) — 그림 1 |
+| P- · Z- · N-LCO | 충전 축 응력이 양 · ≈0 · 음인 결 무늬 전착 LCO (N-LCO = 110-LCO) — 그림 2 |
+| P-CAT · N-CAT | 충전 (탈리튬화) 에 양 응력 / 음 응력을 내는 양극 일반 (P-LCO · 복합 LCO / N-LCO · 복합 NMC) — 그림 5d 가설 |
+| ΔP · MPa/(mAh/cm²) | 60 MPa 고정 틀의 셀 축 하중 변화 · 그것을 면적 용량으로 나눈 값 (분모 [미확인] §3-4) |
+| CCD (critical current density) | 단계별 전류에서 공극 · 단락이 나는 전류. N-LCO 는 '용량 >60 % 감소' 로 대신 정함 |
+| 공극 (voiding) · healing | Li 벗김 (방전) 중 Li–SE 계면에 빈 곳이 생기는 것 (전압 급변 · 고주파 저항 상승) · 낮은 전류에서 다음 충전 때 그 저항이 되돌아가는 것 |
+| LIC · LYC · LPSC | Li₃InCl₆ · Li₃YCl₆ (할라이드 SE) · Li₆PS₅Cl (황화물 SE · Li 쪽) |
+| 스택압 (stack pressure) | 운전 중 셀에 거는 외부 압력 (0.2–5 MPa · 주로 1 MPa) — 제작 압착 (400 · 500 MPa) 과 다르다 |
+
 ## 🗨️ Q&A 로그 (예상 질문 · 2026-12-18 작성 시점 답)
 
 ### Q1 · 2026-12-18 · "이 논문에 DFT 나 DEM 계산이 있나?"
@@ -354,7 +376,7 @@ LCO 는 충전 (탈리튬화) 때 c 축으로 ≈+2 % 늘고 ab 면으로 ≈−
 **가설이다.** 저자 스스로 *"hypothesis"* (그림 5d) 라 부른다. 근거는 CCD 지도 · 고주파 저항 · Li 표면 높이 · 단면의 상관이고, 셀 안 국부 응력이나 Li 크리프와의 정량 연결은 없다. P · N 전극의 용량 차 (≈83 ↔ ≈110 mAh/g [판독]) 도 섞인다.
 
 ### Q6 · 2026-12-18 · "li2026 리뷰 카드의 Moradi 줄을 믿어도 되나?"
-**두 군데 틀렸다.** L76 의 '003-LCO +≈40 kPa' 는 P-LCO 값이고 (003-LCO 는 ≈+95–111 kPa [판독]), '200 사이클 > 99 %' 는 본문 220 회 99 % 다. 남의 카드라 고치지 않고 보고만 한다.
+**두 군데 틀렸다.** L76 의 '003-LCO +≈40 kPa' 는 P-LCO 값이고 (003-LCO 는 ≈+95–111 kPa [판독]), '200 사이클 > 99 %' 는 본문 220 회 99 % 다. 남의 카드 (Batteries 2026 리뷰 · 10-13 작성) 라 고치지 않고 보고만 한다. 리뷰 본문 자체가 그렇게 적었는지는 리뷰 PDF 가 없어 [미확인]. (같은 성씨의 Mater. Chem. Front. 리뷰 카드 `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` 에는 이 값이 없다.)
 
 ### Q7 · 2026-12-18 · "0.5 MPa 에서 N-LCO 의 양극–SE 저항이 P-LCO 보다 큰 건 왜인가?"
 **원문이 말하지 않는다.** 2 MPa 에서는 P > N (그림 4c) 인데 0.5 MPa 에서는 N > P (그림 4e) 로 뒤집힌다 [판독]. 저자는 고주파 저항 (Li 계면) 만 논의한다. N-CAT 가 충전에 수축해 양극–SE 접촉을 잃는 몫일 수 있다는 해석은 [추정] 이다.
