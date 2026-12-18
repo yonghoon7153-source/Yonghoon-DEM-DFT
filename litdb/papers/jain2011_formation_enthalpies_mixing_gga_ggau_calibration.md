@@ -377,7 +377,7 @@
 - [`park2026_mattergen_fluoride_ion_electrolyte`](park2026_mattergen_fluoride_ion_electrolyte.md) — Ni U_eff 6.2 를 MP 관례로 적음 (이 논문에 돌리지 않음 · 맞음).
 - [`he2019_dft_for_battery_materials_review`](he2019_dft_for_battery_materials_review.md) · [`peng2023_ebeam_charging_li_growth`](peng2023_ebeam_charging_li_growth.md) — 이 논문을 인용하는 이웃 카드.
 - ⚠ [`jain2026_ml_pipelines_solid_state_electrolyte_design`](jain2026_ml_pipelines_solid_state_electrolyte_design.md) — 이름만 같은 **다른 논문** (2026 리뷰).
-- 같은 SDCP 업로드 묶음 S2 (Moore *et al.* 2024 · Ni MP Ueff 6.2 의 출처) 카드는 아직 litdb 에 없다 (2026-12-18 `ls` 확인).
+- [`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`](moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo.md) — 같은 SDCP 업로드 묶음 S2 (N-206) · Ni MP U_eff 6.2 가 인쇄된 곳 (MP 기본값으로만 · Table I · II · SI). 선형응답 Ni 값은 그 카드 참조.
 
 ---
 
