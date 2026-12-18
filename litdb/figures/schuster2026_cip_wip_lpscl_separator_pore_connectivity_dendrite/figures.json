@@ -287,13 +287,14 @@
    "label": "p16-overpressurization",
    "page": 16,
    "file": "txt_p16_overpressurization.png",
-   "caption": "PDF p.16: excessive compaction → overpressurization · embrittlement (uniaxial 대비)",
+   "caption": "PDF p.16: CCD 증가 > 300 MPa · excessive compaction → overpressurization · embrittlement · 일축 (S7) 대비 · isostatic = nearly stress-free compaction",
    "w": 1934,
-   "h": 180,
+   "h": 1033,
    "dpi": 300,
    "src": "21. Cold and Warm Isostatic Pressing of Li6PS5Cl Separators.pdf",
-   "manual_crop": "2026-12-18 수동 크롭 (PyMuPDF search_for 로 문장 처음·끝 줄 찾고 단 폭 x 66–530 pt, 300 dpi) — 카드가 수치 · 정의 · 단정의 근거로 인용한 자리",
-   "viewed": true
+   "manual_crop": "2026-12-18 수동 크롭 (PyMuPDF search_for 로 문장 처음·끝 줄 찾고 단 폭 x 66–530 pt, 300 dpi) — 카드가 수치 · 정의 · 단정의 근거로 인용한 자리 · 2026-12-18 다시 자름 (검수: 인용 문장이 크롭 밖·문장 중간에서 끊김 → 단락 전체 y 486.6–734.2 pt)",
+   "viewed": true,
+   "recrop": true
   },
   {
    "key": "x5",
@@ -315,13 +316,14 @@
    "label": "p15-sim-limits",
    "page": 15,
    "file": "txt_p15_sim_limits.png",
-   "caption": "PDF p.15: 2D-EIS 시뮬레이션에 passivation layer · microporosity 없음",
+   "caption": "PDF p.15: 2D-EIS 절대값 불일치 이유 — 3D 자유도 (p.14 끝 줄에서 이어짐) · passivation layer · microporosity 없음 · 경향은 재현",
    "w": 1934,
-   "h": 267,
+   "h": 686,
    "dpi": 300,
    "src": "21. Cold and Warm Isostatic Pressing of Li6PS5Cl Separators.pdf",
-   "manual_crop": "2026-12-18 수동 크롭 (PyMuPDF search_for 로 문장 처음·끝 줄 찾고 단 폭 x 66–530 pt, 300 dpi) — 카드가 수치 · 정의 · 단정의 근거로 인용한 자리",
-   "viewed": true
+   "manual_crop": "2026-12-18 수동 크롭 (PyMuPDF search_for 로 문장 처음·끝 줄 찾고 단 폭 x 66–530 pt, 300 dpi) — 카드가 수치 · 정의 · 단정의 근거로 인용한 자리 · 2026-12-18 다시 자름 (검수: 인용 문장이 크롭 밖·문장 중간에서 끊김 → 단락 전체 y 68.4–232.9 pt)",
+   "viewed": true,
+   "recrop": true
   },
   {
    "key": "x7",

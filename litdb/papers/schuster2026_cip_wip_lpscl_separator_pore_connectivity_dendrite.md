@@ -8,7 +8,7 @@
 
 > slug `schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite` · DOI `10.26434/chemrxiv.15013741/v1` · type `experiment (isostatic densification CIP / WIP · porosity · pore connectivity · microstructure SEM segmentation + SliceGAN 3D reconstruction · impedance PEIS / DRT · 2D voxel RC-network impedance simulation · dendrite critical current density · ToF-SIMS — DFT 0 · DEM 0 · MPM / FEM 0)` · PDF `21. Cold and Warm Isostatic Pressing of Li6PS5Cl Separators.pdf` (본문 45 쪽 · SI 미업로드) · digested `2026-12-18` · status ✅ (본문만 — SI 들어오면 §12 를 채운다)
 >
-> **저자**: **Luca Schuster**∆\* · **Johannes Hubl**∆\* (∆ 공동 1저자 · \* 교신) · René Rekers · Felix Schug · Sahin Cangaz · Pascal Dippell · Daniel Wagner · Johannes Westphal · Anugraha Mohan · Johannes Schubert · Sascha Kremer · Marcus Rohnke · Holger Althues · Christian Heiliger · Anja Bielefeld · Janis K. Eckhardt · **Jürgen Janek**\* — JLU Giessen 물리화학연구소 (IPC) · 재료연구센터 (ZfM) · 이론물리 (ITP) · Fraunhofer IWS Dresden · TU Braunschweig [인쇄 p.1–2] · *ChemRxiv* 프리프린트 **2026-12-10 게시** · **동료 심사 전** · **CC BY-NC-ND 4.0** · 연구비 = BMFTR 과제 (DELFIN 03XP0562D 등) · DFG · **BMW Group** (p.38) · AI 사용 선언 = ChatGPT · DeepL Write (문장 다듬기, p.38) · 참고문헌 76.
+> **저자**: **Luca Schuster**∆\* · **Johannes Hubl**∆\* (∆ 공동 1저자 · \* 교신) · René Rekers · Felix Schug · Sahin Cangaz · Pascal Dippell · Daniel Wagner · Johannes Westphal · Anugraha Mohan · Johannes Schubert · Sascha Kremer · Marcus Rohnke · Holger Althues · Christian Heiliger · Anja Bielefeld · Janis K. Eckhardt · **Jürgen Janek**\* — JLU Giessen 물리화학연구소 (IPC) · 재료연구센터 (ZfM) · 이론물리 (ITP) · Fraunhofer IWS Dresden · TU Braunschweig [인쇄 p.1–2] · *ChemRxiv* 프리프린트 **2026-12-10 게시** · **동료 심사 전** · **CC BY-NC-ND 4.0** · 연구비 = BMFTR 과제 (DELFIN 03XP0562D 등) · DFG · **BMW Group** (p.38) · AI 사용 선언 = ChatGPT · DeepL Write (문장 다듬기, p.37) · 참고문헌 76.
 > **이웃 카드 (링크만)**: [`korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens`](korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens.md) (이 논문 ref 10 · 순수 LPSCl 치밀화 · 누른 채 μ-CT) · [`dixit2022_isostatic_pressing_ssb_large_scale_manufacturing_review`](dixit2022_isostatic_pressing_ssb_large_scale_manufacturing_review.md) (ref 9 · 등방 가압 리뷰) · [`thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography`](thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography.md) (ref 62 · GPa LPSCl 결정 안정) · [`faka2026_particle_size_consolidation_strain_lpscl`](faka2026_particle_size_consolidation_strain_lpscl.md) (ref 63 · XRD 밀도 · 입경) · [`hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode`](hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode.md) (ref 21 · WIP 복합 양극) · [`cho2026_pore_network_homogeneity_powder_compacted_se_separator`](cho2026_pore_network_homogeneity_powder_compacted_se_separator.md) · [`lin2024_solid_electrolyte_pore_arrangement_filament_failure`](lin2024_solid_electrolyte_pore_arrangement_filament_failure.md) (같은 질문 — 기공 배치 ↔ 단락) · [`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`](becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free.md) (같은 1저자 Schuster · 같은 연구실) · [`doux2020_pressure_effects_sulfide_se_jmca`](doux2020_pressure_effects_sulfide_se_jmca.md) (진밀도 분모 묶음).
 > **본 그림 · 크롭 (27 장)**: `litdb/figures/schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite/` — 그림 8 (도구 크롭 · fig_4 · fig_8 은 위에 붙은 본문 한 줄을 잘라 다시 자름) · 식 3 (Eq 1–3 · 손 크롭) · 근거 문장 16 (`txt_p*` · 손 크롭) — `figures.json`.  모음 그림 = `/mnt/project-files/litdb_sheets/schuster2026_…_sheet.png` (저장소 밖).
 
@@ -128,7 +128,7 @@
 | 연결 기공 분율 | 90 % | 55 % | [인쇄 p.10] |
 | 같은 양 (Fig 3g 상자 그림) | ≈0.89–0.90 | ≈0.585 | [판독 · 눈금 눈대중] — **인쇄 55 % 와 ≈4 %p 어긋남** |
 | 중앙 기공 지름 | 0.5 µm | 0.1 µm | [인쇄 p.10] |
-| 누적 분율 (Fig 3h) 끝 | ≈0.92 (≈1.2 µm 까지) | ≈0.86 (≈0.15 µm 에서 평탄) | [판독] — 1 에 닿지 않는다 (정규화 정의 [미확인]) |
+| 누적 분율 (Fig 3h) 끝 | ≈0.86 (≈1.2 µm 까지 · ≈0.9 µm 부터 거의 평탄) | ≈0.92 (≈0.28 µm 까지 · ≈0.2 µm 부터 거의 평탄) | [판독] — 1 에 닿지 않는다 (정규화 정의 [미확인]) · 검수 12-18: 두 압력 값이 뒤바뀌어 있던 것을 고침 |
 | 이웃 기공 수 · 군집 부피 | ↓ | — | S3b · S3c (SI) |
 | 이방성 (FA) | 뚜렷 | 줄지만 남음 | S3a (SI) · 일축 예압 기원 (저자 해석) |
 - 문장: *"After densification at 130 MPa, highly connected pore clusters percolate through the microstructure, whereas after densification at 400 MPa the connected pore fraction decreases from 90% to 55%"* (p.10 · `txt_p10_pore_connectivity_90_55.png`).
@@ -146,7 +146,7 @@
 | ≈400 | **3.0** [인쇄 p.17 · 캡션] | 일정 → 급락 (*"hard short"*) |
 - 저자 결론: *"CCD increases with densification pressure above 300 MPa"* (p.16) · *"As a transition from gradual to sudden failure is observed at densification pressures above 250 MPa, a transition from lithium penetration through percolating pores to brittle fracture mechanics is expected at relative densities exceeding 80 %"* (p.17 · `txt_p17_ccd_transition_80pct.png`) · Fig 5d 표지 = '≤ 200 MPa / > 200 MPa'.
 - 저자 한정: *"CCD measurements were performed with the primary aim to explore the correlation … for an individual cell at each densification pressure"* (p.16) — 반복 없음.
-- 일축 비교 (S7 · SI): 일축은 130 MPa 에서 밀도 · σ 포화 · 고압에서 CCD 감소 · 단면에 수십 µm 기공 → *"embrittlement at higher pressures is assumed"* · 등방은 *"nearly stress-free compaction, enabling high pressures with reduced risk of overpressurization"* (p.16 · `txt_p16_overpressurization.png`).
+- 일축 비교 (S7 · SI): 일축은 130 MPa 에서 밀도 · σ 포화 · 고압에서 CCD 감소 · 단면에 수십 µm 기공 → *"embrittlement at higher pressures is assumed"* · 등방은 *"nearly stress-free compaction, enabling high pressures with reduced risk of overpressurization"* (p.16 · `txt_p16_overpressurization.png` — 12-18 검수에서 단락 전체로 다시 자름).
 
 ### 3-5. 바인더 시트 (Fig 6 · p.19–22) [판독]
 판독법: `fig_6.png` (b) — 왼축 σ 0.6 (y≈85) → 0 (y≈481) · 오른축 ρ 100 → 70 · 붉은 표지 무게중심 · 푸른 표지는 오차 막대 때문에 중심 판독이 흔들린다 (±1 %p).
@@ -170,11 +170,11 @@
 - 판독법: `fig_7.png` (b) 눈금 눈대중 (축 0–5 mS/cm · 75–100 %) — ±0.1 mS/cm · ±0.5 %p.
 - 새 과정 ≈150 kHz · *"Arrhenius plots … reveal an activation energy of E_a = 0.63 eV, significantly higher than that of the intrinsic SE conduction mechanism (E_a,SE = 0.39 eV)"* (p.23 · `txt_p23_activation_energy.png`) · XRD 비정질화 없음 (`txt_p23_no_amorphization.png`) · ToF-SIMS P₂OH⁻ · PS₂O⁻ · PSOH⁻ 80 °C 에서 조금 ↑ · 인산염 · 다황화물 차이 없음 · XPS 변화 없음 (S17) → *"partial hydrolyzation … with a trace moisture"* (저자 추정 · 파우치 진공 건조 1 주 이상에도).
 - 기공: 대부분 < 0.5 µm (S20e) · 연결성 · 군집 부피 조금 ↓ — 재구성 불확도 안 (저자).
-- ⚠ *"relative densities obtained by CIP and WIP cannot be directly compared"* (p.23) — WIP 25 °C σ 4.45 (ρ ≈82.5 %) > CIP 400 MPa σ 3.80 (85.1 %) 의 역전은 장치 · 시료 차이로 읽는다 [카드 추론].
+- ⚠ *"relative densities obtained by CIP and WIP cannot be directly compared"* (p.23) — WIP 25 °C σ ≈4.45 (ρ ≈82.5 %) [판독] > CIP 400 MPa σ 3.80 (85.1 %) [판독] 의 역전은 장치 · 시료 차이로 읽는다 [카드 추론].
 - 시트 WIP: 80 °C 에서 PIB 피브릴 사라짐 · 조립 중 취화 (S21) · HNBR 시트는 취화 없음 (ref 18 인용).
 
 ### 3-7. Li|SE 계면 (Fig 1 · p.6–8)
-- 등방 0.1 → 75 MPa: R_MF 500 → ≈0 Ω cm² · 오프셋 · MHz 반원은 그대로 [인쇄 p.5] · R_CT < 1 Ω cm² (인용).
+- 등방 0.1 → 75 MPa: R_MF 500 → ≈0 Ω cm² · 오프셋 · MHz 반원은 그대로 [인쇄 p.6] · R_CT < 1 Ω cm² (인용).
 - Eq 1 (`eq_1_constriction_resistance.png`): R_int = 1/(2σ_Li⁺) · √(π H_Li / F) — 단일 원형 접촉 · 강체 SE · SE 전도만 (ref 32 Slade).  띠 = σ 3 mS/cm · H_Li 2–8 MPa [인쇄 캡션].
 - Fig 1b [판독]: 점 x = F^−0.5 ≈0.022 · 0.030 · 0.042 · 0.060 N^−0.5 · R ≈12 · 28 · 58 · 100 Ω cm² · 파선 맞춤은 x ≈0.016 에서 R = 0 (원점을 지나지 않음) · 띠 x = 0.06 에서 ≈177–333 Ω cm².
 - [카드 산술] F = p × Li ⌀6 mm 면적 (0.283 cm²) 이면 점 x 는 ≈73 · 39 · 20 · 10 MPa 에 해당 (75 MPa → x 0.0217 ✓) · 같은 면적으로 Eq 1 을 Ω cm² 로 바꾸면 x = 0.06 에서 71–142 Ω cm² → 그림 띠 (≈177–333) 가 ≈2.3 배 높다 · ⌀10 mm 면적이면 197–394 (≈0.85–1.2 배) — **띠의 면적 정규화 정의 [미확인]**.
@@ -183,15 +183,15 @@
 ### 3-8. 2D-EIS 시뮬레이션 (Fig 4 · p.13–15)
 - 저주파 (0.1 Hz) 전류 지도: 130 MPa = 기공에 막힌 큰 입자 (파란) · 접촉점에 전류 몰림 (빨강) · 400 MPa = i₀,hom 에 가까움.  고주파에서는 기공 변위 전류로 덜 막힘 (S5).
 - Fig 4d [판독]: 실수축 절편 130 MPa ≈770 · 400 MPa ≈400 arb. u. → 비 **1.93** [카드 산술] (캡션 *"twofold"*) · 실험 σ 비 3.80 / 1.31 = **2.90** [카드 산술] → 2D 시뮬이 변화 폭을 ≈2/3 만 낸다.  a_CPE 0.96 (130) · 0.99 (400) [인쇄 p.14].
-- 저자 한정: 절대값 불일치 — 3D 자유도 · 패시베이션 층 · 미세 기공 없음 (p.14 · `txt_p15_sim_limits.png`) · 기공 이완 시간 대부분이 벌크보다 짧고 범위 밖 · 온도로 둘을 가를 수 없다 (S6).
+- 저자 한정: 절대값 불일치 — 3D 자유도 · 패시베이션 층 · 미세 기공 없음 (p.14–15 · `txt_p15_sim_limits.png` — 12-18 검수에서 단락 끝까지 다시 자름) · 기공 이완 시간 대부분이 벌크보다 짧고 범위 밖 · 온도로 둘을 가를 수 없다 (S6).
 
 ### 3-9. 인쇄값끼리 · 그림과 어긋남 (원문 비판 — §10 에 다시)
-1. 연결 기공 400 MPa: 본문 55 % ↔ Fig 3g ≈0.585.
-2. 시트 ρ_rel 400 MPa: 본문 85 % ↔ Fig 6b ≈83 %.
+1. 연결 기공 400 MPa: 본문 55 % [인쇄] ↔ Fig 3g ≈0.585 [판독].
+2. 시트 ρ_rel 400 MPa: 본문 85 % [인쇄] ↔ Fig 6b ≈83 % [판독].
 3. CCD 정의: Fig 5a = *"onset of hard short circuits"* 인데 130 MPa 셀은 *"does not reach 0 Ω cm"* (p.17) — 1.75 의 근거 [미확인].
-4. 전이 압력: 'CCD 증가 > 300 MPa' (p.16) · '전이 > 250 MPa' (p.17) · Fig 5d '> 200 MPa' · CCD 는 200 · 267 MPa (1.5) < 130 MPa (≈1.75) 로 단조 아님.
+4. 전이 압력: 'CCD 증가 > 300 MPa' (p.16) · '전이 > 250 MPa' (p.17) · Fig 5d '> 200 MPa' · CCD 는 200 · 267 MPa (≈1.5) < 130 MPa (≈1.75) [판독 Fig 5a] 로 단조 아님.
 5. 펠릿 두께 ≈1 mm (p.19) ↔ ≈2 mm (p.21).
-6. 시뮬 σ_LPSCl 3.0 < 실측 σ_eff 3.80 (CIP) · ≈4.45 (WIP 25 °C).
+6. 시뮬 σ_LPSCl 3.0 [인쇄] < 실측 σ_eff 3.80 (CIP · [판독] · 인쇄 3.8) · ≈4.45 (WIP 25 °C · [판독]).
 8. '굴곡도 (tortuosity) 감소' 는 초록 · 결론의 핵심 낱말인데 본문에 굴곡도 숫자 · 계산이 없다 (정성 해석).
 9. 서론은 시트로 옮기는 일을 *"in future work"* 라 하면서 같은 원고에서 첫 시트 결과를 낸다 — 시트 절은 예비 결과로 읽는다.
 10. 표기: 'W cm' (= Ω cm 글꼴 깨짐 · p.6 · p.9 · p.17) · *"whetherthe"* (p.20) · *"PTFE is reaction"* (p.21) · *"Dahari et el."* (p.10).
@@ -218,7 +218,7 @@
 - 이 카드: 굴곡도는 **숫자로 계산하지 않았다** (본문 · 결론 모두 정성 낱말) [카드 추론 · 본문 전수 검색] · 2D 시뮬이 실험 변화 비 2.90 중 1.93 만 낸다 [카드 산술].
 
 **절 3 · 미세구조가 덴드라이트 억제에 주는 영향 (p.16–18 · Fig 5)**
-- 보인 것: CCD (hard short) vs 압력 · 400 MPa 3.0 mA/cm² · 단계별 R_SE — 저압 = 처음부터 서서히 감소 · 고압 = 일정하다 급락.
+- 보인 것: CCD (hard short) vs 압력 · 400 MPa 3.0 mA/cm² [인쇄] · 나머지 [판독] · 단계별 R_SE — 저압 = 처음부터 서서히 감소 · 고압 = 일정하다 급락.
 - 근거: Fig 5a [판독] · 5c (곡선 모양) · 셀 하나씩 (p.16) · 일축 대조 (S7 · SI).
 - 저자 해석: 저밀도 = Li 가 연결 기공을 따라 점진 침투 · 고밀도 = 입자 결합 · 강성 ↑ + 닫힌 기공 → 파괴로 hard short · 전이 ≈80 % · 일축은 과가압 취화 (S7).
 - 이 카드: 전이 압력 표현이 셋 (200 · 250 · 300 MPa) · 130 MPa 의 1.75 가 hard short 인지 불분명 · '밀도 ↑ → CCD ↑' 은 위 두 점 (2.0 · 3.0) 에 기댄다 (§3-9 · §10 ②).
@@ -361,7 +361,7 @@ SE 등방 치밀화 (130–400 MPa) → 연마 · 기하 밀도 → Li 붙여 **
 5. **일축 과가압 취화 · 등방 무응력 압밀** 은 저자 해석 (S7 근거 · SI 없음) — 인용은 '저자 해석' 표지로만.
 
 ## 10. 주의/한계 (over-claim 방지 · 원문 비판)
-① **시뮬 σ_LPSCl 3.0 mS/cm 가 실측보다 낮다** — 같은 논문 펠릿 σ_eff 3.80 (85 %) · WIP 25 °C ≈4.45 · 결론 *"approaching the bulk ionic conductivity"* (p.30 · `txt_p30_approach_bulk.png`) 와 함께 읽으면 3.0 은 벌크가 아니다 (원문은 3.0 을 *"as well as the determined conductivities within this work"* 와 맞춘 값이라 적는다 · p.34 · `txt_p34_sim_params.png`) → 시뮬 절대값 불일치의 한 원인일 수 있다 [카드 추론] · 이 값을 입력으로 옮기지 않는다.
+① **시뮬 σ_LPSCl 3.0 mS/cm 가 실측보다 낮다** — 같은 논문 펠릿 σ_eff 3.80 (85 %) [판독 · 인쇄 3.8] · WIP 25 °C ≈4.45 [판독] · 결론 *"approaching the bulk ionic conductivity"* (p.30 · `txt_p30_approach_bulk.png`) 와 함께 읽으면 3.0 은 벌크가 아니다 (원문은 3.0 을 *"as well as the determined conductivities within this work"* 와 맞춘 값이라 적는다 · p.34 · `txt_p34_sim_params.png`) → 시뮬 절대값 불일치의 한 원인일 수 있다 [카드 추론] · 이 값을 입력으로 옮기지 않는다.
 ② **CCD = 셀 하나 · 정의 흔들림** — 130 MPa 1.75 는 hard short 가 아닌 듯 (본문) · 전이 압력 200 / 250 / 300 MPa 세 표현 · 200 · 267 MPa CCD (1.5) < 130 MPa (1.75) — '밀도 ↑ → CCD ↑' 은 300 MPa 위 두 점 (2.0 · 3.0) 에 기댄다.
 ③ **연결 분율 · 시트 밀도 인쇄 ↔ 그림** — 55 % ↔ ≈0.585 [판독] · 85 % ↔ ≈83 % [판독].
 ④ **3D 기공 = 생성 구조** — SliceGAN 은 2D 한 장의 통계를 3D 로 늘린다 (실측 3D 아님) · 이방성이 있는 시료에서 한 방향 단면만 학습했는지 [미확인] · 해상도 의존 (저자).
@@ -373,7 +373,7 @@ SE 등방 치밀화 (130–400 MPa) → 연마 · 기하 밀도 → Li 붙여 **
 ⑨ 두께 1 mm ↔ 2 mm (p.19 ↔ p.21) · 'W cm' 글꼴 깨짐 · 오타 (*"whetherthe"* · *"PTFE is reaction"*).
 
 ## 11. 인용 가능 문장 (deck/paper용 — 표지 그대로)
-- *"After densification at 130 MPa, highly connected pore clusters percolate through the microstructure, whereas after densification at 400 MPa the connected pore fraction decreases from 90% to 55%"* — p.10 [인쇄 · 그림 3g 는 ≈59 %].
+- *"After densification at 130 MPa, highly connected pore clusters percolate through the microstructure, whereas after densification at 400 MPa the connected pore fraction decreases from 90% to 55%"* — p.10 [인쇄 · 그림 3g 는 ≈59 % [판독]].
 - *"Although general trends remain consistent for all studied properties, absolute values from the reconstructed models should be interpreted with caution"* — p.11.
 - *"a transition from lithium penetration through percolating pores to brittle fracture mechanics is expected at relative densities exceeding 80 %"* — p.17 (셀 하나씩).
 - *"isostatic pressing is considered to provide nearly stress-free compaction, enabling high pressures with reduced risk of overpressurization"* — p.16 (저자 해석 · S7 근거).
@@ -402,7 +402,7 @@ SE 등방 치밀화 (130–400 MPa) → 연마 · 기하 밀도 → Li 붙여 **
 ---
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것 · 2026-12-18)
-- 서지 · 저자 · 소속 · 게시일 · 라이선스 · 연구비 · AI 선언: p.1–2 · p.38 렌더로 확인.
+- 서지 · 저자 · 소속 · 게시일 · 라이선스 · 연구비 · AI 선언: p.1–2 · p.37–38 렌더로 확인.
 - 수치 인쇄값: p.6–8 (계면) · p.9–10 (σ · ρ 끝점 · 연결 90 → 55 · 중앙 0.5 → 0.1) · p.14 (a_CPE) · p.16–17 (CCD · 전이) · p.20 (시트 75 → 85) · p.23 (Ea) · p.26 (WIP CCD) · p.30–34 (방법) — 텍스트 층 + 근거 문장 크롭 16 장.
 - 판독: Fig 3b · 5a · 6b (표지 무게중심 · 화소 보정) · 7b · 3g · 1b · 4d (눈금 눈대중).
 - 중복 확인: litdb/papers 파일 목록 · DOI · 제목 · 저자 grep — 기존 카드 없음.
@@ -424,6 +424,7 @@ SE 등방 치밀화 (130–400 MPa) → 연마 · 기하 밀도 → Li 붙여 **
   - **Q. 등방이 일축보다 나은가?** → 저자 근거는 SI 그림 S7 (일축: 130 MPa 포화 · 고압 CCD 감소 · 수십 µm 기공) 뿐이고 SI 가 없어 이 카드에서 확인 못 했다.  본문 표현은 '취화가 추정된다' · '거의 무응력 압밀로 여겨진다' (p.16).
   - **Q. '밀도 80 % 에서 실패 기전이 바뀐다' 는 얼마나 단단한가?** → 압력당 셀 하나 · 전이 압력 표현이 200 / 250 / 300 MPa 로 흔들림 · 130 MPa 의 1.75 가 hard short 인지 불분명 → 정성 가설 수준 (§10 ②).
   - **Q. 2D 시뮬은 무엇을 증명하나?** → 기공 막힘 · 접촉점 전류 집중이라는 **기하 효과만으로** 130 ↔ 400 MPa 임피던스 차의 ≈2/3 (1.93 / 2.90) 를 낸다 [카드 산술].  절대값은 안 맞고 (2D · 패시베이션 · 미세 기공 없음), 입력 σ 3.0 은 이 논문 실측 σ_eff 3.8 보다 낮다.
-  - **Q. 우리 DEM / MPM 에 바로 쓸 숫자가 있나?** → 맞춤 표적은 없다 (등방 · 뺀 뒤 · 기하 밀도).  결과 전 대조 항목으로 σ(ρ) 선형 (절편 ≈68 %) · 기공 5 점 · 연결 분율 두 점을 표지와 함께 등록할 수 있다 (§8).
+  - **Q. 우리 DEM / MPM 에 바로 쓸 숫자가 있나?** → 맞춤 표적은 없다 (등방 · 뺀 뒤 · 기하 밀도).  결과 전 대조 항목으로 σ(ρ) 선형 (절편 ≈68 % [카드 산술]) · 기공 5 점 [판독] · 연결 분율 두 점을 표지와 함께 등록할 수 있다 (§8).
   - **Q. 바인더 시트는 왜 다 실패했나?** → 저자 해석: 입자가 서로가 아니라 PIB 에 붙어 입자 사이 저항 · 약한 길이 생긴다.  같은 밀도 (≈83 %) 에서 σ 가 펠릿의 1/5–1/9 [카드 산술].  분할 · 바인더 함량이 없어 기공 쪽 근거는 약하다.
 
+- 검수 (2026-12-18 · 읽기 전용 검수 뒤 작은 고침): 숫자 15 개 원문 대조 (σ 1.3 → 3.8 · ρ 73 → 85 % · 연결 90 → 55 % · 중앙 0.5 → 0.1 µm · 1.87 · Ea 0.63 / 0.39 · CCD 3 · 2.25 · 1.75 · 시뮬 σ 3.0 · 50 ε₀ · 768³ · 24.42 nm · 45 분 · Δp ≤ 10 MPa · 시트 75 → 85 %) 모두 일치 · Fig 3b · 3g · 5a · 7b 판독 다시 봄 (일치) · **Fig 3h 누적 분율 끝값 두 압력이 뒤바뀌어 있던 것** 고침 (§3-3) · 쪽 고침 (R_MF 500 p.5 → p.6 · AI 선언 p.38 → p.37) · 그림 판독값에 [판독] 표지 보탬 (§3-6 · §3-9 · §10 · §11 · Q&A) · 글 크롭 둘 다시 자름 (`txt_p16_overpressurization` · `txt_p15_sim_limits` — 인용 문장이 크롭 밖).
