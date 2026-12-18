@@ -26,6 +26,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import copy
+import functools
 import gzip
 import hashlib
 import importlib
@@ -333,6 +334,34 @@ def nf(path: str, kind: str = "nan", *, phase: str = "AT_RETURN", phase_step=Non
 
 def nf_step(field: str, phase: str, phase_step: int, step: int, kind: str = "nan") -> dict:
     return nf(field, kind, phase=phase, phase_step=phase_step, step=step, site="step", reason="NONFINITE_STEP_VALUE")
+
+
+def _complete_env(drv) -> dict:
+    """v2.4 (R3V23-Q701): this host's environment record with the key fields a host may not record (BLAS core without
+    threadpoolctl, CPU model, BLAS name / version) filled in synthetically - for tests that need a complete key but do
+    not study the host (Codex's first run without threadpoolctl failed tests 11 · 17 · 23 · 58 · 65 there).  On a host
+    whose key is complete the record is returned unchanged."""
+    env = copy.deepcopy(drv.env_record())
+    if not env.get("blas_core"):
+        env["blas_core"], env["blas_core_status"] = "SyntheticCore", "OK"
+    if not env.get("cpu_model"):
+        env["cpu_model"] = "Synthetic CPU"
+    bl = env.get("blas_lapack") if isinstance(env.get("blas_lapack"), dict) else {}
+    b = bl.get("blas") if isinstance(bl.get("blas"), dict) else {}
+    if not b.get("name") or not b.get("version_parts"):
+        env["blas_lapack"] = {**bl, "blas": {"name": b.get("name") or "synthetic", "version_parts": list(b.get("version_parts") or ["1"])}}
+    return env
+
+
+def _with_complete_env(fn):
+    """Run one test with the driver's environment record = _complete_env (in-process only)."""
+    @functools.wraps(fn)
+    def wrapper(self, *a, **k):
+        drv = _drv()
+        env = _complete_env(drv)
+        with mock.patch.object(drv, "env_record", lambda: copy.deepcopy(env)):
+            return fn(self, *a, **k)
+    return wrapper
 
 
 def suite_input(drv, receipts: dict, run_records: dict | None = None) -> dict:
@@ -669,6 +698,7 @@ class TestR3ObserverSmoke(unittest.TestCase):
         self.assertEqual(la["a"]["class"], drv.CLASS_FAIL)
         self.assertIs(la["b"]["pass"], True)
 
+    @_with_complete_env
     def test_11_one_step_nan_is_tech_arm_and_repeat_is_fail(self) -> None:
         drv = _drv()
         attempts = []
@@ -869,6 +899,7 @@ class TestR3TechFail(unittest.TestCase):
         self.assertTrue(drv.normal_null("adhesion.T_coh"))
         self.assertFalse(drv.normal_null("P_bar_W"))
 
+    @_with_complete_env
     def test_17_repeat_same_bits_is_fail_otherwise_second_judged(self) -> None:
         drv = _drv()
 
@@ -1198,6 +1229,7 @@ class TestR3V04PostLoop(unittest.TestCase):
                                   env_key=drv.env_key(rec["env"]), input_pin=drv.code_pin())
         return drv.classify_attempt(rec, rr, None, check_identity=False)
 
+    @_with_complete_env
     def test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail(self) -> None:
         for field, line in (("u_el_release_start_per_disk", 593), ("L_c_theta_total", 594), ("L_c_jn_per_disk", 611),
                             ("L_c_jn_total", 612)):
@@ -1832,7 +1864,7 @@ class TestR3Runner(unittest.TestCase):
         e["PATH"] = f"{fake.bin}:{e.get('PATH', '')}"
         e["S3R3_RUN_DIR"] = str(run_dir)
         e["S3R3_CODE_DIR"] = str(REPO)
-        e["S3R3_PY"] = sys.executable
+        e["S3R3_PY"] = _key_py()
         if extra:
             e.update(extra)
         return e
@@ -1882,7 +1914,7 @@ class TestR3Runner(unittest.TestCase):
             dest.mkdir()
             with tarfile.open(a, "r:gz") as tf:
                 tf.extractall(dest, filter="data")   # explicit filter (R3T-P301; Python 3.12+ warns, 3.14 changes the default)
-            p = subprocess.run([sys.executable, "-I", str(dest / DRIVER_REL), "--check"], capture_output=True, text=True,
+            p = subprocess.run([_key_py(), "-I", str(dest / DRIVER_REL), "--check"], capture_output=True, text=True,
                                timeout=1800, cwd=str(tdp))
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             self.assertEqual(json.loads(p.stdout)["status"], "CHECK_R3_OK")
@@ -2305,6 +2337,9 @@ def tearDownModule() -> None:
         drv.run_r3_arm = _S404_GUARD["real_arm"]
         drv.run_smoke = _S404_GUARD["real_smoke"]
         _S404_GUARD.clear()
+    while _FIXTURE_DIRS:   # v2.4: the throwaway interpreters of _fixture_py
+        shutil.rmtree(_FIXTURE_DIRS.pop(), ignore_errors=True)
+    _FIXTURE_PY.clear()
 
 
 def _pin_from_files(drv, files: dict) -> str:
@@ -2370,12 +2405,55 @@ def _v2_suite(drv, overrides: dict, *, base_env=None) -> dict:
         return res
 
 
+# v2.4 (R3V23-Q701): --check stops on an incomplete environment key, and the runner calls the driver with -I (which
+# ignores PYTHONPATH).  The runner tests therefore get an interpreter whose -I children record a BLAS core: this one
+# when its threadpoolctl reports one, else a throwaway venv (no pip) with a stand-in threadpoolctl in its own
+# site-packages ahead of this interpreter's site directories (.pth).  'absent' = a stand-in that hides threadpoolctl.
+_TPC_STUBS = {
+    "core": ("def threadpool_info():\n"
+             "    return [{\"user_api\": \"blas\", \"internal_api\": \"openblas\", \"architecture\": \"SyntheticCore\"}]\n"),
+    "absent": "raise ImportError(\"hidden for test\")\n",
+}
+_FIXTURE_DIRS: list = []
+_FIXTURE_PY: dict = {}
+
+
+def _fixture_py(mode: str) -> str:
+    if mode in _FIXTURE_PY:
+        return _FIXTURE_PY[mode]
+    root = Path(tempfile.mkdtemp(prefix=f"s3r3_py_{mode}_"))
+    _FIXTURE_DIRS.append(root)
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(root / "venv")], check=True, capture_output=True,
+                   timeout=600)
+    py = root / "venv" / "bin" / "python"
+    sp = Path(subprocess.run([str(py), "-I", "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"], check=True,
+                             capture_output=True, text=True, timeout=600).stdout.strip())
+    (sp / "threadpoolctl.py").write_text(_TPC_STUBS[mode], encoding="utf-8")
+    dirs = []
+    for d in sys.path:
+        if d and ("site-packages" in d or "dist-packages" in d) and Path(d).is_dir() and d not in dirs:
+            dirs.append(d)
+    (sp / "s3r3_host_site.pth").write_text("".join(f"{d}\n" for d in dirs), encoding="utf-8")
+    _FIXTURE_PY[mode] = str(py)
+    return str(py)
+
+
+def _key_py() -> str:
+    if "key" not in _FIXTURE_PY:
+        probe = ("import numpy, sys, threadpoolctl; "
+                 "sys.exit(0 if any(e.get('user_api') == 'blas' and e.get('architecture') "
+                 "for e in threadpoolctl.threadpool_info()) else 3)")
+        p = subprocess.run([sys.executable, "-I", "-c", probe], capture_output=True, timeout=600)
+        _FIXTURE_PY["key"] = sys.executable if p.returncode == 0 else _fixture_py("core")
+    return _FIXTURE_PY["key"]
+
+
 def _renv(td: Path, fake: _FakeSlurm, run_dir: Path, extra: dict | None = None) -> dict:
     e = {k: v for k, v in os.environ.items() if not k.startswith("S3R3_")}
     e["PATH"] = f"{fake.bin}:{e.get('PATH', '')}"
     e["S3R3_RUN_DIR"] = str(run_dir)
     e["S3R3_CODE_DIR"] = str(REPO)
-    e["S3R3_PY"] = sys.executable
+    e["S3R3_PY"] = _key_py()
     if extra:
         e.update(extra)
     return e
@@ -2757,6 +2835,7 @@ class TestR3V2RunRecord(unittest.TestCase):
 
 
 class TestR3V2Repeat(unittest.TestCase):
+    @_with_complete_env
     def test_58_repeat_fail_needs_complete_evidence(self) -> None:
         """R3T-P106 (Codex T106 · agy P2-05 ③): a repeat is FAIL only on complete, matching evidence."""
         drv = _drv()
@@ -3190,6 +3269,7 @@ class TestR3V2MissingKeys(unittest.TestCase):
 
 
 class TestR3V2GateReport(unittest.TestCase):
+    @_with_complete_env
     def test_65_early_exit_and_det_fail_gate_report(self) -> None:
         """R3T-P113 (agy P1-02 · P3-02): cells emptied by a confirmed cause are 'not computable', not a gate FAIL."""
         drv = _drv()
@@ -3399,10 +3479,13 @@ class TestR3V2EnvChange(unittest.TestCase):
                 over[t][1] = att
             return over
 
-        with self.subTest("a first-run FAIL stands over the environment change (never overwritten)"):
+        with self.subTest("v2.4 (Q1 · R3V23-P101): an old run without TECH (all OK but a first-run FAIL) is no eligible change"):
+            # v2.3 expected (R3 FAIL, HOLD) - 'a first-run FAIL stands over the environment change'; that reading is
+            # dropped (ratified Q1) and this old run has no unresolved TECH, so the second run is a history violation
             bad = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": 0.0}})
             r = _v2_suite(drv, change(first={"R3": bad}))
-            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_FAIL, drv.VERDICT_HOLD), r["summary"].get("arms"))
+            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_TECH_TOOL, drv.VERDICT_TECH), r["summary"].get("arms"))
+            self.assertEqual(set(r["cls"].values()), {drv.CLASS_TECH_TOOL})
         with self.subTest("an attempt 2 in another pin is not an environment change"):
             a2 = _v2_att(drv, "R4", 2, vals=vals, env=_V2_NEW_ENV, reason="synthetic_change")
             _make_old_pin(drv, a2["receipt"], a2["run_record"])
@@ -3914,7 +3997,8 @@ class TestR3V21RerunEnv(unittest.TestCase):
         """R3PA-P202: TECH-arm '같은 입력 · 같은 환경으로 한 번 다시' and the viewing boundary (another environment = all
         nine arms, reason before values, first author, once) - a same-pin rerun in another software key is TECH-tool
         (RERUN_ENV_DIFFERS), the rerun guards refuse it and point to --env-change-check; a valid nine-arm environment
-        change is unchanged; a FAIL in the other environment is never turned into TECH (it stands, with a note)."""
+        change is unchanged.  v2.4 (ratified Q2 · R3V23-P102): a FAIL in the other environment is TECH-tool as well
+        (v2.3: 'it stands, with a note' - dropped); the E5 expectations below changed accordingly."""
         drv = _drv()
         vals = s202_values()
         lim = lambda t, env=None: _v21_limit(drv, t, env)  # noqa: E731
@@ -3945,11 +4029,14 @@ class TestR3V21RerunEnv(unittest.TestCase):
         e5["R1"] = [_v2_nan_load(drv, "R1", 1, vals=vals),
                     _v2_att(drv, "R1", 2, vals=vals, env=_V2_NEW_ENV, core_mut=la_fail, rows=[row("PINCH", 7, 7, 1.0e-10)])]
         r5 = _v21_suite(drv, e5)
-        with self.subTest("E5 control: a FAIL in the other environment stands (never turned into TECH)"):
-            self.assertEqual((r5["cls"]["R1"], r5["verdict"]), (drv.CLASS_FAIL, drv.VERDICT_HOLD))
-        with self.subTest("E5: the standing FAIL carries the environment note"):
-            self.assertEqual(r5["per_arm"]["R1"].get("rerun_env_note"), "RERUN_ENV_DIFFERS_FAIL_STANDS",
-                             {k: r5["per_arm"]["R1"].get(k) for k in ("class", "env_note", "rerun_env_note")})
+        with self.subTest("E5 (v2.4 Q2): a FAIL in the other environment without an eligible change = TECH-tool"):
+            # v2.3 expected (FAIL, HOLD) - 'a FAIL in the other environment stands (never turned into TECH)'
+            self.assertEqual((r5["cls"]["R1"], r5["verdict"]), (drv.CLASS_TECH_TOOL, drv.VERDICT_TECH))
+        with self.subTest("E5 (v2.4 Q2): RERUN_ENV_DIFFERS, no environment note"):
+            # v2.3 expected rerun_env_note = RERUN_ENV_DIFFERS_FAIL_STANDS
+            self.assertIn("RERUN_ENV_DIFFERS", r5["per_arm"]["R1"].get("tech_reasons") or [])
+            self.assertEqual({k: r5["per_arm"]["R1"].get(k) for k in ("env_note", "rerun_env_note", "env_change_note")},
+                             {"env_note": None, "rerun_env_note": None, "env_change_note": None})
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "out"
             _v2_write(drv, out, {**{t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}, "R1": [lim("R1")]})
@@ -4546,7 +4633,11 @@ class TestR3V22EnvNotes(unittest.TestCase):
         note first, then the suite key note), not only in the in-memory arm result; an arm entry without such a note is
         unchanged (no env_notes key).  pin_note (a FAIL standing over a new pin) is not an environment note (README
         section 14-5).  v2.2 implementation: the first-run FAIL under a valid change also differs from the suite's
-        software key (its final run is the old-key first run) - both notes (expectation corrected, README 14-3)."""
+        software key (its final run is the old-key first run) - both notes (expectation corrected, README 14-3).
+        v2.4 (ratified Q1 · Q2; R3V23-P101 · P102, Codex Q6 'V23-P102로 대체 시험 필요'): the same three inputs no longer
+        stand as FAILs with notes - a FAIL in another software key without an eligible change is TECH-tool (Q2), and the
+        third input's old run has no TECH, so its second run is no eligible change (Q1); no env_notes anywhere.  The new
+        reading is tested in test_95 · test_96 · test_98."""
         drv = _drv()
         vals = s202_values()
 
@@ -4557,26 +4648,29 @@ class TestR3V22EnvNotes(unittest.TestCase):
         aid7 = drv.spec_by_tag()["R7"]["arm_id"]
         r7 = [_v2_nan_load(drv, "R7", 1, vals=vals),
               _v2_att(drv, "R7", 2, vals=vals, env=_V2_NEW_ENV, core_mut=la_fail, rows=[row("PINCH", 7, 7, 1.0e-10)])]
-        notes = ["RERUN_ENV_DIFFERS_FAIL_STANDS", "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"]
-        with self.subTest("recheck (c): R7 TECH-arm, then a FAIL in another software key = HOLD, notes in the summary"):
+        with self.subTest("v2.4 Q2: R7 TECH-arm, then a FAIL in another software key = TECH-tool, no notes"):
+            # v2.3 expected HOLD with R7 FAIL and env_notes [RERUN_ENV_DIFFERS_FAIL_STANDS, SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS]
             r = _v21_suite(drv, {**base, "R7": r7})
-            self.assertEqual((r["verdict"], r["cls"]["R7"]), (drv.VERDICT_HOLD, drv.CLASS_FAIL))
-            self.assertEqual(r["summary"]["arms"][aid7].get("env_notes"), notes, r["summary"]["arms"][aid7])
+            self.assertEqual((r["verdict"], r["cls"]["R7"]), (drv.VERDICT_TECH, drv.CLASS_TECH_TOOL))
+            self.assertIn("RERUN_ENV_DIFFERS", r["per_arm"]["R7"].get("tech_reasons") or [])
+            self.assertNotIn("env_notes", r["summary"]["arms"][aid7])
             self.assertEqual((r["verified"], r["verify_rc"]), (True, 0))
-        with self.subTest("the same with R1 ended by the wall limit = TECH summary, the notes kept"):
+        with self.subTest("v2.4 Q2: the same with R1 ended by the wall limit = TECH summary, no notes"):
+            # v2.3 expected the same two notes kept in the TECH summary
             r = _v21_suite(drv, {**base, "R7": r7, "R1": [_v21_limit(drv, "R1")]})
-            self.assertEqual(r["verdict"], drv.VERDICT_TECH)
-            self.assertEqual(r["summary"]["arms"][aid7].get("env_notes"), notes, r["summary"]["arms"][aid7])
+            self.assertEqual((r["verdict"], r["cls"]["R7"]), (drv.VERDICT_TECH, drv.CLASS_TECH_TOOL))
+            self.assertNotIn("env_notes", r["summary"]["arms"][aid7])
             self.assertIs(r["verified"], True)
-        with self.subTest("a first-run FAIL standing over a valid nine-arm environment change: its note in the summary"):
+        with self.subTest("v2.4 Q1: a first-run FAIL beside an old run without TECH: no eligible change, TECH-tool"):
+            # v2.3 expected (R3 FAIL, HOLD) with env_notes [FIRST_RUN_FAIL_STANDS, SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS]
             over = {t: [_v2_att(drv, t, 1, vals=vals), _v2_att(drv, t, 2, vals=vals, env=_V2_NEW_ENV, reason="synthetic_change")]
                     for t in TAGS}
             over["R3"][0] = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": 0.0}})
             r = _v21_suite(drv, over)
             aid3 = drv.spec_by_tag()["R3"]["arm_id"]
-            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_FAIL, drv.VERDICT_HOLD))
-            self.assertEqual(r["summary"]["arms"][aid3].get("env_notes"),
-                             ["FIRST_RUN_FAIL_STANDS", "SOFTWARE_KEY_DIFFERS_FROM_SUITE_FAIL_STANDS"], r["summary"]["arms"][aid3])
+            self.assertEqual((r["cls"]["R3"], r["verdict"]), (drv.CLASS_TECH_TOOL, drv.VERDICT_TECH))
+            self.assertEqual((r["per_arm"]["R3"].get("tech_reasons") or [""])[0], "ENV_CHANGE_NOT_ELIGIBLE_OLD_RUN_NOT_TECH")
+            self.assertNotIn("env_notes", r["summary"]["arms"][aid3])
             self.assertEqual((r["verified"], r["verify_rc"]), (True, 0))
         with self.subTest("control: nine clean arms = PASS, no env_notes key in any arm entry"):
             r = _v21_suite(drv, base)
@@ -5096,6 +5190,852 @@ class TestR3V23LeafGaps(unittest.TestCase):
                 self.assertIs(drv.observer_leaf_can_be_nonfinite(rec["observer"], "loads_observed.P_dwell", phases7, True),
                               not want)
                 self.assertEqual(drv.record_receipt_problems(rec, [_v23_obs_rec("loads_observed.P_dwell")], phases7), want)
+
+
+# ---------------------------------------------------------------------------
+# Tool v2.4 bundle 1 (Codex v2.3 verdict V23-P101 · P102 · P106 · P201 · P202 · P301 · Q7; plan
+# docs/reviews/coating_stage3b0_r3_tool_v24_plan_20261218.md, first author 12-18: Q1-Q4 as recommended): tests first.
+# A = environment change eligibility (one function before and after) · D = accounting / queue state read exactly ·
+# F = summary run fields and environment-key field forms · H = the pre-launch key stop line · G = launch probe read.
+# ---------------------------------------------------------------------------
+
+_V24_REASON = "synthetic_change"
+
+
+def _v24_fail(drv, tag: str, i: int, *, vals=None, **kw) -> dict:
+    """A science FAIL of one arm: its P_dwell set to 0 (Codex environment.py first_fail)."""
+    vals = vals or s202_values()
+    return _v2_att(drv, tag, i, vals={**vals, tag: {**vals[tag], "P_dwell": 0.0}}, **kw)
+
+
+def _v24_new(drv, tag: str, kind: str = "OK", *, vals=None, env=None, reason=_V24_REASON, attempt: int = 2) -> dict:
+    """One arm of the second (new) run: OK · FAIL · TECH_ARM (NaN load) · TECH_RESOURCE (wall limit, no receipt) ·
+    TECH_TOOL (physics_result true on the receipt) - in the new software environment, with the registered reason."""
+    vals = vals or s202_values()
+    kw = {"env": env if env is not None else _V2_NEW_ENV, "reason": reason}
+    if kind == "OK":
+        return _v2_att(drv, tag, attempt, vals=vals, **kw)
+    if kind == "FAIL":
+        return _v24_fail(drv, tag, attempt, vals=vals, **kw)
+    if kind == "TECH_ARM":
+        return _v2_nan_load(drv, tag, attempt, vals=vals, **kw)
+    if kind == "TECH_RESOURCE":
+        return _v2_att(drv, tag, attempt, vals=vals, receipt=False, cause="TIME_LIMIT", **kw)
+    if kind == "TECH_TOOL":
+        a = _v2_att(drv, tag, attempt, vals=vals, **kw)
+        a["receipt"]["physics_result"] = True
+        return a
+    raise ValueError(kind)
+
+
+def _v24_as_lists(run: dict) -> dict:
+    return {t: (a if isinstance(a, list) else [a]) for t, a in run.items() if a is not None}
+
+
+def _v24_flow(drv, first: dict, second: dict | None = None, *, new_env=None) -> dict:
+    """Codex Q7-1: one suite through every stage - the permission asked on the first run (the function and the CLI
+    --env-change-check) -> record load -> resolution -> summary -> --evaluate-only -> verification and --verify-out ->
+    formal bundle (read back: the archived summary and every attempt's raw files), or the partial bundle when the
+    formal one refuses.  first / second: tag -> attempt (or a list of attempts)."""
+    new_env = new_env if new_env is not None else _V2_NEW_ENV
+    r: dict = {}
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        out = root / "out"
+        _v2_write(drv, out, _v24_as_lists(first))
+        one = drv.load_out(out)
+        r["before"] = drv.evaluate_r3(one)["verdict"]
+        chk = drv.env_change_allowed_now(one, current_key=drv.env_key(new_env))
+        r["allowed"], r["allowed_errors"], r["allowed_guide"] = chk["allowed"], list(chk["errors"]), chk.get("guide")
+        buf = io.StringIO()
+        with mock.patch.object(drv, "env_record", lambda: dict(new_env)), contextlib.redirect_stdout(buf):
+            r["check_rc"] = drv.main(["--env-change-check", "--out", str(out)])
+        r["check_line"] = (buf.getvalue().splitlines() or [""])[0]
+        if second:
+            _v2_write(drv, out, _v24_as_lists(second))
+        two = drv.load_out(out)
+        suite = drv.resolve_suite(two)
+        r["plan"] = suite["plan"]
+        r["per_arm"] = {t: suite["per_arm"][drv.spec_by_tag()[t]["arm_id"]] for t in TAGS}
+        r["cls"] = {t: r["per_arm"][t].get("class") for t in TAGS}
+        r["final"] = {t: r["per_arm"][t].get("final_attempt") for t in TAGS}
+        r["sha"] = {t: {a["attempt"]: a["receipt_sha256"] for a in two.get(drv.spec_by_tag()[t]["arm_id"], [])} for t in TAGS}
+        summ = drv.make_summary(out, wall_s=0)
+        r["summary"], r["verdict"] = summ, summ["verdict"]
+        r["verified"] = drv.verify_summary(summ, two)["pass"]
+        for key, argv in (("evaluate_only", ["--evaluate-only"]), ("verify_out", ["--verify-out"])):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = drv.main([*argv, "--out", str(out)])
+            r[key] = (rc, json.loads(buf.getvalue()))
+        rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "full.tgz", partial=False, extra_paths=[],
+                                   deny_tokens=[])
+        r["bundle"] = (rc, line)
+        dest = root / "full.tgz"
+        if rc != 0:
+            r["partial"] = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "part.tgz", partial=True, extra_paths=[],
+                                          deny_tokens=[])
+            dest = root / "part.tgz"
+        regs: dict = {}
+        if dest.is_file():
+            with tarfile.open(dest, "r:gz") as tf:
+                regs = {m.name: tf.extractfile(m).read() for m in tf.getmembers() if m.isfile()}
+        r["archive_summary"] = json.loads(regs[drv.SUMMARY_NAME]) if drv.SUMMARY_NAME in regs else None
+        r["raw_kept"] = {p.relative_to(out).as_posix(): regs.get(p.relative_to(out).as_posix()) == p.read_bytes()
+                         for p in sorted(out.glob("*/attempt_*/*.json"))}
+    return r
+
+
+class TestR3V24EnvChange(unittest.TestCase):
+    """A (R3V23-P101 · P102; reopened R3T-P107 · R3PA-P202; ratified Q1 · Q2): one eligibility test for the nine-arm
+    environment change, asked before the work and in the evaluation; an eligible change is judged on the new run
+    (registration L363 '판정 = 새 판'), the old run is history; a second run that is not eligible = TECH-tool."""
+
+    def _same_everywhere(self, drv, r: dict, verdict: str, label: str) -> None:
+        """Every stage that states a verdict states the same one; the stored summary is the evaluation itself; the
+        archive restores that summary and keeps every attempt's raw files of both runs (Codex Q7-1)."""
+        self.assertEqual(r["verdict"], verdict, (label, r["cls"]))
+        rc, ev = r["evaluate_only"]
+        self.assertEqual((rc, ev.get("verdict")), (0, verdict), label)
+        own = json.loads(json.dumps({k: v for k, v in r["summary"].items() if k not in drv.SUMMARY_RUN_FIELDS}))
+        self.assertEqual(own, ev, label)
+        self.assertIs(r["verified"], True, label)
+        if r["bundle"][0] == 0:
+            self.assertEqual(r["archive_summary"]["verdict"], verdict, label)
+        else:
+            self.assertIn("incomplete:", r["bundle"][1], label)   # only a final attempt without its receipt
+            self.assertEqual(r["partial"][0], 0, (label, r["partial"]))
+        self.assertTrue(r["raw_kept"] and all(r["raw_kept"].values()), (label, r["raw_kept"]))
+        self.assertTrue(any("/attempt_1/" in k for k in r["raw_kept"]) and any("/attempt_2/" in k for k in r["raw_kept"]),
+                        label)
+        if verdict == drv.VERDICT_TECH:
+            for k in ("gates", "details", "hypothetical_table", "report_only"):
+                self.assertNotIn(k, r["summary"], label)
+        self.assertEqual([a for a in r["summary"]["arms"].values() if "env_notes" in a], [], label)
+
+    def test_95_ineligible_second_run_is_tech_tool_at_every_stage(self) -> None:
+        """V23-P101 (Codex old_C_HOLD_no_TECH · old_TECH_TOOL_same_pin): a second run whose old run has no unresolved
+        TECH, or has a TECH-tool at the current pin (Codex Q5 (e): the tool fix = new pin comes first), is not an
+        eligible environment change.  Every arm with a second run is TECH-tool (ENV_CHANGE_NOT_ELIGIBLE_<why>), PASS is
+        impossible, and the same TECH comes out of the permission, the evaluation, --evaluate-only, the verification
+        and the formal bundle - whatever the new run of R3 holds (Codex Q7-1: OK · FAIL · three TECH)."""
+        drv = _drv()
+        vals = s202_values()
+
+        def first(kind: str) -> dict:
+            f = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            if kind == "OLD_RUN_NOT_TECH (science HOLD, R3 P_dwell x 1.8)":
+                f["R3"] = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": vals["R3"]["P_dwell"] * 1.8}})
+            elif kind == "OLD_RUN_NOT_TECH (R3 FAIL, the rest OK)":
+                f["R3"] = _v24_fail(drv, "R3", 1, vals=vals)
+            else:
+                f["R3"]["receipt"]["physics_result"] = True
+            return f
+
+        for kind, code in (("OLD_RUN_NOT_TECH (science HOLD, R3 P_dwell x 1.8)", "OLD_RUN_NOT_TECH"),
+                           ("OLD_RUN_NOT_TECH (R3 FAIL, the rest OK)", "OLD_RUN_NOT_TECH"),
+                           ("OLD_RUN_TECH_TOOL (R3 physics_result true, same pin)", "OLD_RUN_TECH_TOOL")):
+            for new_r3 in ("OK", "FAIL", "TECH_ARM", "TECH_RESOURCE", "TECH_TOOL"):
+                label = f"{kind} + second run with R3 {new_r3}"
+                with self.subTest(label):
+                    second = {t: _v24_new(drv, t, vals=vals) for t in TAGS}
+                    second["R3"] = _v24_new(drv, "R3", new_r3, vals=vals)
+                    r = _v24_flow(drv, first(kind), second)
+                    self.assertEqual((r["allowed"], r["check_rc"]), (False, 2), (label, r["allowed_errors"]))
+                    self.assertIn(code, r["allowed_errors"], label)
+                    self.assertTrue(r["check_line"].startswith("ENV_CHANGE_REFUSED") and code in r["check_line"], r["check_line"])
+                    self.assertIs(r["plan"]["valid"], False, label)
+                    self.assertIn(code, r["plan"]["errors"], label)
+                    for t in TAGS:
+                        self.assertEqual(r["cls"][t], drv.CLASS_TECH_TOOL, (label, t))
+                        self.assertEqual((r["per_arm"][t].get("tech_reasons") or [""])[0], f"ENV_CHANGE_NOT_ELIGIBLE_{code}",
+                                         (label, t))
+                    self._same_everywhere(drv, r, drv.VERDICT_TECH, label)
+                    hist = r["summary"].get("environment_change")
+                    self.assertEqual((hist or {}).get("eligible"), False, (label, hist))
+                    self.assertEqual(hist.get("reason"), _V24_REASON)
+                    self.assertIn(code, hist.get("errors") or [], label)
+                    self.assertNotIn("old_run", hist, label)
+                    tool_record = code == "OLD_RUN_TECH_TOOL" or new_r3 == "TECH_TOOL"
+                    self.assertEqual(r["verify_out"][0], 2 if tool_record else 0, (label, r["verify_out"]))
+
+    def test_96_eligible_change_is_judged_on_the_new_run(self) -> None:
+        """V23-P102 · ratified Q1 (registration L363 '판정 = 새 판'): an approved nine-arm change of an old run with an
+        unresolved TECH (R1 TECH-arm) is judged on the nine new attempts only - an old FAIL is history (never picked,
+        never a minority-key TECH-tool of the new arms), a new TECH = 3B0_R3_TECH_HOLD without gates or comparison
+        values.  The summary's environment_change section reports the old run (class and receipt sha256 per arm) after
+        the verdict and the verdict never reads it: the same new run gives the same verdict, gates and arm entries
+        whatever the old R3 held."""
+        drv = _drv()
+        vals = s202_values()
+
+        def first(fails) -> dict:
+            f = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            f["R1"] = _v2_nan_load(drv, "R1", 1, vals=vals)
+            for t in fails:
+                f[t] = _v24_fail(drv, t, 1, vals=vals)
+            return f
+
+        def second(new_r3: str) -> dict:
+            s = {t: _v24_new(drv, t, vals=vals) for t in TAGS}
+            s["R3"] = _v24_new(drv, "R3", new_r3, vals=vals)
+            return s
+
+        H, P, T = drv.VERDICT_HOLD, drv.VERDICT_PASS, drv.VERDICT_TECH
+        cases = (("old R3 FAIL, new R3 OK", ("R3",), "OK", P),
+                 ("old R3 FAIL, new R3 FAIL", ("R3",), "FAIL", H),
+                 ("old R3 FAIL, new R3 TECH_ARM", ("R3",), "TECH_ARM", T),
+                 ("old R3 FAIL, new R3 TECH_RESOURCE", ("R3",), "TECH_RESOURCE", T),
+                 ("old R3 FAIL, new R3 TECH_TOOL", ("R3",), "TECH_TOOL", T),
+                 ("control (Codex 'valid'): old R3 OK, new R3 OK", (), "OK", P),
+                 ("five old FAILs (R2-R6) beside R1 TECH-arm, a normal new run", ("R2", "R3", "R4", "R5", "R6"), "OK", P))
+        runs = {}
+        for label, fails, new_r3, verdict in cases:
+            with self.subTest(label):
+                r = runs[label] = _v24_flow(drv, first(fails), second(new_r3))
+                self.assertEqual((r["before"], r["allowed"], r["allowed_errors"], r["check_rc"]), (T, True, [], 0), label)
+                self.assertEqual(r["check_line"], "ENV_CHANGE_ALLOWED max_attempts_in_pin=1")
+                self.assertEqual((r["plan"]["valid"], r["plan"]["errors"], r["plan"]["reason"]), (True, [], _V24_REASON))
+                self.assertEqual(r["final"], {t: 2 for t in TAGS}, label)
+                for t in TAGS:
+                    self.assertEqual(r["cls"][t], new_r3 if t == "R3" else drv.CLASS_OK, (label, t))
+                    reasons = " ".join(r["per_arm"][t].get("tech_reasons") or [])
+                    self.assertNotIn("SOFTWARE_KEY_DIFFERS_FROM_SUITE", reasons, (label, t))
+                    self.assertNotIn("ENV_CHANGE_NOT_ELIGIBLE", reasons, (label, t))
+                self._same_everywhere(drv, r, verdict, label)
+                hist = r["summary"].get("environment_change") or {}
+                self.assertEqual((hist.get("eligible"), hist.get("reason")), (True, _V24_REASON), (label, hist))
+                self.assertNotIn("errors", hist)
+                old = hist.get("old_run") or {}
+                self.assertEqual(sorted(old), sorted(drv.spec_by_tag()[t]["arm_id"] for t in TAGS))
+                for t in TAGS:
+                    ent = old[drv.spec_by_tag()[t]["arm_id"]]
+                    want_old = drv.CLASS_FAIL if t in fails else (drv.CLASS_TECH_ARM if t == "R1" else drv.CLASS_OK)
+                    self.assertEqual((ent["tag"], ent["class"], ent["receipt_sha256"]), (t, want_old, r["sha"][t][1]),
+                                     (label, t))
+                if verdict != T:
+                    for t in TAGS:
+                        ent = r["summary"]["arms"][drv.spec_by_tag()[t]["arm_id"]]
+                        self.assertEqual((ent["attempts"], ent["env_change"], ent["receipt_sha256"],
+                                          ent["first_attempt_receipt_sha256"]),
+                                         (2, True, r["sha"][t][2], r["sha"][t][1]), (label, t))
+                self.assertEqual(r["verify_out"][0], 2 if new_r3 == "TECH_TOOL" else 0, (label, r["verify_out"]))
+        with self.subTest("the verdict never reads the old run: old R3 FAIL vs OK, the same new run"):
+            a, b = (copy.deepcopy(runs[k]["summary"]) for k in ("old R3 FAIL, new R3 OK",
+                                                                 "control (Codex 'valid'): old R3 OK, new R3 OK"))
+            aid3 = drv.spec_by_tag()["R3"]["arm_id"]
+            self.assertNotEqual(a["environment_change"]["old_run"][aid3], b["environment_change"]["old_run"][aid3])
+            for s in (a, b):
+                s["environment_change"]["old_run"].pop(aid3)
+                s["arms"][aid3].pop("first_attempt_receipt_sha256")
+                for f in drv.SUMMARY_RUN_FIELDS:
+                    s.pop(f, None)
+            self.assertEqual(a, b)
+
+    def test_97_eligibility_one_function_before_and_after(self) -> None:
+        """V23-P101 (Codex: '첫 9팔만 분리해 현 핀 · 이전 판 TECH · TOOL 부재 · 시도 한도 · 열쇠를 사전과 사후에 같은
+        함수로'): each condition broken alone on an otherwise eligible change is refused by the permission (first run
+        only) and read not eligible by the evaluation (both runs), with the same code; the evaluation then has no PASS.
+        The approval itself stays the runner's confirmation flags (the code cannot see it)."""
+        drv = _drv()
+        vals = s202_values()
+        spec = drv.spec_by_tag()
+        third_env = dict(_V2_OLD_ENV, python_version="3.12.0")
+
+        def first_run(**over) -> dict:
+            f = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            f["R1"] = _v2_nan_load(drv, "R1", 1, vals=vals)
+            f.update(over)
+            return f
+
+        def second_run(**over) -> dict:
+            s = {t: _v24_new(drv, t, vals=vals) for t in TAGS}
+            s.update(over)
+            return s
+
+        def inp(*runs) -> dict:
+            out: dict = {}
+            for run in runs:
+                for t, a in _v24_as_lists(run).items():
+                    for x in a:
+                        out.setdefault(spec[t]["arm_id"], []).append({**x, "receipt_sha256": None})
+            return {k: sorted(v, key=lambda a: a["attempt"]) for k, v in out.items()}
+
+        def old_pin_run() -> dict:
+            f = first_run()
+            for a in f.values():
+                _make_old_pin(drv, a["receipt"], a["run_record"])
+            return f
+
+        def tool_r5() -> dict:
+            a = _v2_att(drv, "R5", 1, vals=vals)
+            a["receipt"]["physics_result"] = True
+            return a
+
+        def r7_twice() -> list:
+            return [_v2_att(drv, "R7", 1, vals=vals), _v2_att(drv, "R7", 2, vals=vals)]
+
+        def r6_other_pin() -> dict:
+            a = _v24_new(drv, "R6", vals=vals)
+            _make_old_pin(drv, a["receipt"], a["run_record"])
+            return a
+
+        nonum = dict(_V2_NEW_ENV, numpy_version=None)
+        cases = (
+            # label, first run, second run, key asked before, code before (None = allowed), code after (None = eligible)
+            ("control: eligible", first_run(), second_run(), None, None, None),
+            ("old run without TECH", first_run(R1=_v2_att(drv, "R1", 1, vals=vals)), second_run(), None,
+             "OLD_RUN_NOT_TECH", "OLD_RUN_NOT_TECH"),
+            ("old run with a TECH-tool (R5) at the current pin", first_run(R5=tool_r5()), second_run(), None,
+             "OLD_RUN_TECH_TOOL", "OLD_RUN_TECH_TOOL"),
+            ("old run in an older pin", old_pin_run(), second_run(), None, "FIRST_RUN_PIN_NOT_CURRENT",
+             "FIRST_RUN_PIN_NOT_CURRENT"),
+            ("a reason on a first run (R2)", first_run(R2=_v2_att(drv, "R2", 1, vals=vals, reason=_V24_REASON)), second_run(),
+             None, "REASON_ON_FIRST_RUN:R2", "REASON_ON_FIRST_RUN:R2"),
+            ("the new key = the old key", first_run(), second_run(**{t: _v24_new(drv, t, vals=vals, env=_V2_OLD_ENV)
+                                                                      for t in TAGS}), _V2_OLD_ENV,
+             "SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE", "SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE"),
+            ("the new key incomplete (NumPy unrecorded)", first_run(), second_run(**{t: _v24_new(drv, t, vals=vals, env=nonum)
+                                                                                  for t in TAGS}), nonum,
+             "SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE", "SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE"),
+            ("two old keys (R9 first run in a third environment)", first_run(R9=_v2_att(drv, "R9", 1, vals=vals, env=third_env)),
+             second_run(), None, "SOFTWARE_KEYS_NOT_ONE", "SOFTWARE_KEYS_NOT_ONE"),
+            ("two new keys (R9 second run in a third environment)", first_run(),
+             second_run(R9=_v24_new(drv, "R9", vals=vals, env=third_env)), None, None, "SOFTWARE_KEYS_NOT_ONE"),
+            ("the reason missing on R4's second run", first_run(), second_run(R4=_v24_new(drv, "R4", vals=vals, reason=None)),
+             None, None, "REASON_MISSING:R4"),
+            ("two reasons", first_run(), second_run(R4=_v24_new(drv, "R4", vals=vals, reason="other_change")), None, None,
+             "REASONS_DIFFER"),
+            ("R6's second run in another pin", first_run(), second_run(R6=r6_other_pin()), None, None, "PINS_DIFFER"),
+            ("R7 three runs (attempt limit)", first_run(), second_run(R7=[_v24_new(drv, "R7", vals=vals),
+                                                                       _v24_new(drv, "R7", vals=vals, attempt=3)]),
+             None, None, "ATTEMPTS_NOT_ONE_AND_TWO:R7"),
+            ("R7 ran twice in the pin before the change", first_run(R7=r7_twice()), None, None, "NOT_ONLY_FIRST_RUN:R7",
+             None),
+            ("R8 without a first run", first_run(R8=None), second_run(), None, "NOT_ONLY_FIRST_RUN:R8",
+             "ATTEMPTS_NOT_ONE_AND_TWO:R8"),
+        )
+        for label, f, s, key, code_before, code_after in cases:
+            with self.subTest(label):
+                chk = drv.env_change_allowed_now(inp(f), current_key=drv.env_key(key or _V2_NEW_ENV))
+                if code_before is None:
+                    self.assertEqual((chk["allowed"], chk["errors"]), (True, []), (label, chk))
+                else:
+                    self.assertIs(chk["allowed"], False, (label, chk))
+                    self.assertIn(code_before, chk["errors"], (label, chk))
+                if code_before == "FIRST_RUN_PIN_NOT_CURRENT":
+                    self.assertEqual(chk["errors"], ["FIRST_RUN_PIN_NOT_CURRENT"], label)
+                if code_before in ("FIRST_RUN_PIN_NOT_CURRENT", "OLD_RUN_TECH_TOOL"):
+                    self.assertIn("(가)", chk.get("guide") or "", label)
+                if s is None:
+                    continue
+                both = inp(f, s)
+                suite = drv.resolve_suite(both)
+                plan = suite["plan"]
+                ev = drv.evaluate_r3(both)
+                if code_after is None:
+                    self.assertEqual((plan["valid"], plan["errors"]), (True, []), (label, plan))
+                    self.assertEqual(ev["verdict"], drv.VERDICT_PASS, label)
+                    continue
+                self.assertIs(plan["valid"], False, (label, plan))
+                self.assertIn(code_after, plan["errors"], (label, plan))
+                self.assertEqual(ev["verdict"], drv.VERDICT_TECH, label)
+                for t in TAGS:
+                    atts = both.get(spec[t]["arm_id"]) or []
+                    carries = any((a.get("run_record") or {}).get("env_change_reason") for a in atts)
+                    if len(atts) > 1 or carries:
+                        fin = suite["per_arm"][spec[t]["arm_id"]]
+                        self.assertEqual(fin["class"], drv.CLASS_TECH_TOOL, (label, t))
+                        self.assertTrue(str((fin.get("tech_reasons") or [""])[0]).startswith("ENV_CHANGE_NOT_ELIGIBLE_"),
+                                        (label, t, fin.get("tech_reasons")))
+
+    def test_98_another_software_key_without_an_eligible_change_is_tech_tool(self) -> None:
+        """Ratified Q2 (Codex Q5 (c)): an arm whose judged run is in another software key without an eligible nine-arm
+        change is a history violation = TECH-tool, OK or FAIL alike - a single-arm rerun in another key
+        (RERUN_ENV_DIFFERS) and an arm whose only run is in another key than the suite (SOFTWARE_KEY_DIFFERS_FROM_SUITE).
+        No environment note is written.  Honest controls keep their v2.3 result: same-environment reruns (TECH-arm
+        twice with the same bits = deterministic FAIL; TECH-resource = one rerun), and a CPU-model or BLAS-core-only
+        difference (the four software fields are the rerun permission; a deterministic FAIL needs all six equal)."""
+        drv = _drv()
+        vals = s202_values()
+        base = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+        r3_nan = _v2_nan_load(drv, "R3", 1, vals=vals)
+        aid3 = drv.spec_by_tag()["R3"]["arm_id"]
+        cases = (("a single-arm rerun in another key: OK", {"R3": [r3_nan, _v2_att(drv, "R3", 2, vals=vals, env=_V2_NEW_ENV)]},
+                  "R3", "RERUN_ENV_DIFFERS"),
+                 ("a single-arm rerun in another key: FAIL",
+                  {"R3": [r3_nan, _v24_fail(drv, "R3", 2, vals=vals, env=_V2_NEW_ENV)]}, "R3", "RERUN_ENV_DIFFERS"),
+                 ("an arm's only run in another key: OK", {"R5": _v2_att(drv, "R5", 1, vals=vals, env=_V2_NEW_ENV)}, "R5",
+                  "SOFTWARE_KEY_DIFFERS_FROM_SUITE"),
+                 ("an arm's only run in another key: FAIL", {"R5": _v24_fail(drv, "R5", 1, vals=vals, env=_V2_NEW_ENV)}, "R5",
+                  "SOFTWARE_KEY_DIFFERS_FROM_SUITE"))
+        for label, over, tag, code in cases:
+            with self.subTest(label):
+                r = _v24_flow(drv, {**base, **over})
+                self.assertEqual((r["cls"][tag], r["verdict"]), (drv.CLASS_TECH_TOOL, drv.VERDICT_TECH), (label, r["cls"]))
+                self.assertIn(code, r["per_arm"][tag].get("tech_reasons") or [], label)
+                self.assertIsNone(r["plan"], label)
+                self.assertEqual(r["verify_out"][0], 0, (label, r["verify_out"]))
+                self.assertEqual(r["evaluate_only"][1]["verdict"], drv.VERDICT_TECH)
+                self.assertNotIn("gates", r["summary"])
+                self.assertEqual([a for a in r["summary"]["arms"].values() if "env_notes" in a], [], label)
+                self.assertEqual(r["bundle"][0], 0, r["bundle"])
+                self.assertEqual(r["archive_summary"]["verdict"], drv.VERDICT_TECH)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, _v24_as_lists({**base, "R3": r3_nan}))
+            inp = drv.load_out(out)
+            with self.subTest("permission: the rerun in another key is refused, in the last key allowed (unchanged)"):
+                with mock.patch.object(drv, "env_record", lambda: dict(_V2_NEW_ENV)):
+                    ra = drv.rerun_allowed(inp, aid3)
+                self.assertEqual((ra["allowed"], ra.get("reason")), (False, "RERUN_ENV_DIFFERS"), ra)
+                with mock.patch.object(drv, "env_record", lambda: dict(_V2_OLD_ENV)):
+                    ra = drv.rerun_allowed(inp, aid3)
+                self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 2), ra)
+        cpu = dict(_V2_OLD_ENV, cpu_model="other synthetic CPU")
+        core = dict(_V2_OLD_ENV, blas_core="otherCore")
+        limit = _v21_limit(drv, "R3")
+        controls = (
+            ("same environment: TECH-arm twice, the same bits = deterministic FAIL", [r3_nan, _v2_nan_load(drv, "R3", 2, vals=vals)],
+             drv.CLASS_FAIL, drv.VERDICT_HOLD),
+            ("same environment: wall limit, then one rerun OK", [limit, _v2_att(drv, "R3", 2, vals=vals)], drv.CLASS_OK,
+             drv.VERDICT_PASS),
+            ("CPU model only: wall limit, then the rerun OK", [limit, _v2_att(drv, "R3", 2, vals=vals, env=cpu)], drv.CLASS_OK,
+             drv.VERDICT_PASS),
+            ("CPU model only: the same bits twice is not a FAIL (six fields)", [r3_nan, _v2_nan_load(drv, "R3", 2, vals=vals, env=cpu)],
+             drv.CLASS_TECH_ARM, drv.VERDICT_TECH),
+            ("BLAS core only: the same bits twice is not a FAIL (six fields)",
+             [r3_nan, _v2_nan_load(drv, "R3", 2, vals=vals, env=core)], drv.CLASS_TECH_ARM, drv.VERDICT_TECH))
+        for label, atts, cls, verdict in controls:
+            with self.subTest(f"control: {label}"):
+                r = _v24_flow(drv, {**base, "R3": atts})
+                self.assertEqual((r["cls"]["R3"], r["verdict"]), (cls, verdict), (label, r["per_arm"]["R3"].get("tech_reasons")))
+                self.assertEqual(r["evaluate_only"][1]["verdict"], verdict)
+                self.assertIs(r["verified"], True)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, _v24_as_lists({**base, "R3": limit}))
+            inp = drv.load_out(out)
+            for label, env in (("same environment", _V2_OLD_ENV), ("CPU model only", cpu), ("BLAS core only", core)):
+                with self.subTest(f"control: the wall-limit rerun is allowed once ({label})"):
+                    with mock.patch.object(drv, "env_record", lambda e=env: dict(e)):
+                        ra = drv.rerun_allowed(inp, aid3)
+                    self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 2), ra)
+
+    def test_99_both_runs_raw_records_are_kept(self) -> None:
+        """Codex Q7-1 '첫 시도와 두 번째 시도 모두의 원시 기록을 보존': the nine-arm change writes attempt_2 beside each
+        attempt_1 and leaves every first-run file byte for byte (stand-in core, tiny schedules, no MPM step); a worker
+        never overwrites an existing attempt folder; the bundle carries both runs' raw files."""
+        drv = _drv()
+        vals = s202_values()
+        new_full = {**drv.env_record(), "python_version": "3.11.0", "numpy_version": "1.26.0",
+                    "blas_lapack": {"blas": {"name": "synthetic", "version_parts": ["2"]}}, "blas_core": "SyntheticCore",
+                    "blas_core_status": "OK", "cpu_model": "Synthetic CPU"}
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            out = root / "out"
+            first = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            first["R1"] = _v2_nan_load(drv, "R1", 1, vals=vals)
+            _v2_write(drv, out, _v24_as_lists(first))
+
+            def snap():
+                return {p.relative_to(out).as_posix(): p.read_bytes() for p in sorted(out.glob("*/attempt_1/*.json"))}
+
+            old = snap()
+            self.assertEqual(len(old), 18)
+            with mock.patch.object(drv, "env_record", lambda: copy.deepcopy(new_full)), \
+                    mock.patch.object(drv, "r3_phases", TestR3RunPath._tiny), \
+                    mock.patch.dict(drv.PLAN_STEPS, {k: 5 for k in drv.PLAN_STEPS}), \
+                    mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--limit-s", "3600", "--attempt", "2",
+                               "--arms", "all", "--env-change-reason", _V24_REASON])
+                self.assertEqual(rc, 0)
+                self.assertEqual(snap(), old, "the old run's files are untouched")
+                inp = drv.load_out(out)
+                self.assertEqual(sorted(inp), sorted(sp["arm_id"] for sp in drv.arm_specs()))
+                for aid, atts in inp.items():
+                    self.assertEqual([a["attempt"] for a in atts], [1, 2], aid)
+                    self.assertEqual(atts[1]["run_record"]["env_change_reason"], _V24_REASON, aid)
+                    self.assertIsInstance(atts[1]["receipt"], dict, aid)
+                spec = drv.arm_specs()[0]
+                self.assertEqual(drv._run_one_worker((spec, str(out), 1, None)), (spec["arm_id"], "REFUSED_EXISTS"))
+                self.assertEqual(snap(), old)
+            rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "part.tgz", partial=True, extra_paths=[],
+                                       deny_tokens=[])
+            self.assertEqual(rc, 0, line)
+            with tarfile.open(root / "part.tgz", "r:gz") as tf:
+                regs = {m.name: tf.extractfile(m).read() for m in tf.getmembers() if m.isfile()}
+            for rel, data in old.items():
+                self.assertEqual(regs.get(rel), data, rel)
+            self.assertEqual(sum(1 for n in regs if "/attempt_2/" in n), 18)
+
+
+class TestR3V24Accounting(unittest.TestCase):
+    """D (R3V23-P106; reopened R3T-P109): the runner reads one queue / accounting state field exactly - 'STATE' or
+    'STATE|' with STATE in its known list, and Slurm's 'CANCELLED by <uid>' as CANCELLED.  Anything else is no state:
+    nothing is recorded, the attempt stays TECH-tool and no rerun is allowed.  The real Slurm output form is [미확인]
+    here (both trailing forms accepted).  The probe status in the status line is display only (start reads the marker
+    raw and compares it exactly)."""
+
+    def _status(self, drv, *, sacct=None, sacct_rc: int = 0, squeue=None, runner_rerun: bool = False) -> dict:
+        """One runner status call for a STARTED R1 attempt (fake Slurm; squeue=None: the job left the queue, rc 1)."""
+        spec = drv.spec_by_tag()["R1"]
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            fake = _FakeSlurm(root)
+            run = root / "run"
+            run.mkdir()
+            (run / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+            env = _renv(root, fake, run)
+            jid = "999123"
+            (run / "jobid.txt").write_text(jid + "\n", encoding="utf-8")
+            if squeue is None:
+                fake.set("jrc", "1")
+            else:
+                fake.set("jrc", "0")
+                fake.set("state", squeue)
+            if sacct is not None:
+                raw = root / "sacct_raw.txt"
+                raw.write_text(sacct + "\n", encoding="utf-8")
+                _mkexe(fake.bin / "sacct", f'cat "{raw}"\nexit {int(sacct_rc)}\n')
+            rr = run_record(drv, "R1", cause="STARTED", job_id=jid)
+            out = run / "out"
+            arm = out / spec["arm_id"] / "attempt_1"
+            arm.mkdir(parents=True)
+            (arm / drv.RUN_RECORD_NAME).write_text(json.dumps(rr), encoding="utf-8")
+            p = _rsh(env, "status")
+            acc = drv.load_accounting(out)
+            res = drv.classify_attempt(None, rr, spec, accounting=acc)
+            allow = drv.rerun_allowed(drv.load_out(out), spec["arm_id"], accounting=acc)
+            line = next((ln for ln in p.stdout.splitlines() if ln.startswith("STATUS ")), "")
+            rr_rc = None
+            if runner_rerun:
+                rr_rc = _rsh(env, "rerun", "--arm", spec["arm_id"], "--confirm-first-author-go",
+                             "--confirm-dft-notified").returncode
+            return {"rc": p.returncode, "line": line, "state": acc.get(jid), "cls": res["class"], "allowed": allow["allowed"],
+                    "submitted": fake.calls(), "runner_rerun_rc": rr_rc}
+
+    def test_100_accounting_state_field_read_exactly(self) -> None:
+        """Codex surface.py: TIMEOUT2| · TIMEOUT|9 · T1IMEOUT · 'TIMEOUT OTHER' were read TIMEOUT (TECH-resource, rerun
+        allowed).  Expected: unknown state, TECH-tool, no permission; honest TIMEOUT| (and TIMEOUT, CANCELLED by <uid>)
+        keep the permission; an accounting query with rc 1 is refused; nothing is ever submitted."""
+        drv = _drv()
+        for raw, state in (("TIMEOUT|", "TIMEOUT"), ("TIMEOUT", "TIMEOUT"), ("CANCELLED by 1234|", "CANCELLED"),
+                           ("CANCELLED by 1234", "CANCELLED"), ("OUT_OF_MEMORY|", "OUT_OF_MEMORY")):
+            with self.subTest(f"honest {raw!r} = {state}: TECH-resource, the rerun allowed"):
+                r = self._status(drv, sacct=raw)
+                self.assertEqual((r["rc"], r["state"], r["cls"], r["allowed"], r["submitted"]),
+                                 (0, state, drv.CLASS_TECH_RESOURCE, True, 0), r)
+                self.assertIn(f"state=LEFT_QUEUE_ACCOUNTING_{state}", r["line"])
+        with self.subTest("accounting query rc 1: nothing recorded, refused"):
+            r = self._status(drv, sacct="TIMEOUT|", sacct_rc=1)
+            self.assertEqual((r["state"], r["cls"], r["allowed"], r["submitted"]), (None, drv.CLASS_TECH_TOOL, False, 0), r)
+            self.assertIn("ACCOUNTING_QUERY_FAILED_RC_1", r["line"])
+        with self.subTest("two accounting lines: nothing recorded, refused"):
+            r = self._status(drv, sacct="TIMEOUT|\nTIMEOUT|")
+            self.assertEqual((r["state"], r["allowed"]), (None, False), r)
+            self.assertIn("ACCOUNTING_AMBIGUOUS_LINES_2", r["line"])
+        for raw in ("TIMEOUT2|", "TIMEOUT|9", "T1IMEOUT", "TIMEOUT OTHER", " TIMEOUT", "TIMEOUT ", "TIMEOUT||", "|TIMEOUT",
+                    "timeout", "TIME_OUT", "TIMEOUT\tX", "CANCELLED by", "CANCELLED by x1", "CANCELLED by 12 3",
+                    "CANCELLED  by 12", "CANCELLED by 12|9", "COMPLETED|0:0"):
+            with self.subTest(f"unknown state {raw!r}: nothing recorded, TECH-tool, no permission"):
+                codex = raw in ("TIMEOUT2|", "TIMEOUT|9", "T1IMEOUT", "TIMEOUT OTHER")
+                r = self._status(drv, sacct=raw, runner_rerun=codex)
+                self.assertEqual((r["rc"], r["state"], r["cls"], r["allowed"], r["submitted"]),
+                                 (0, None, drv.CLASS_TECH_TOOL, False, 0), r)
+                self.assertIn("state=ACCOUNTING_UNKNOWN_STATE", r["line"])
+                if codex:
+                    self.assertEqual(r["runner_rerun_rc"], 2, "the runner's rerun is refused (no permission)")
+
+    def test_101_queue_state_exact_and_probe_status_display_only(self) -> None:
+        """The squeue state decides whether the accounting is asked (a job still in the queue is not): it is read
+        exactly as well - an unknown answer is no state (nothing recorded, no permission), never 'in the queue' by a
+        filtered look-alike nor 'left the queue' by a filtered-out answer.  The probe status of the status line is a
+        filtered display: start compares the raw marker with the reproduced decision and refuses a look-alike."""
+        drv = _drv()
+        with self.subTest("control: squeue RUNNING = in the queue, the accounting not asked"):
+            r = self._status(drv, squeue="RUNNING", sacct="TIMEOUT|")
+            self.assertEqual((r["state"], r["allowed"]), (None, False), r)
+            self.assertIn("STATUS state=RUNNING ", r["line"])
+        with self.subTest("control: an empty squeue answer = left the queue, the accounting read"):
+            r = self._status(drv, squeue="", sacct="TIMEOUT|")
+            self.assertEqual((r["state"], r["cls"], r["allowed"]), ("TIMEOUT", drv.CLASS_TECH_RESOURCE, True), r)
+        for raw in ("RUN1NING", "RUNNING2", "RUNNING X", "123", "running", "PENDING|7"):
+            with self.subTest(f"squeue {raw!r}: unknown queue state, nothing recorded, no permission"):
+                r = self._status(drv, squeue=raw, sacct="TIMEOUT|")
+                self.assertEqual((r["state"], r["allowed"], r["submitted"]), (None, False, 0), r)
+                self.assertIn("state=SQUEUE_UNKNOWN_STATE", r["line"])
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            fake = _FakeSlurm(tdp)
+            run_dir = tdp / "r3run"
+            run_dir.mkdir()
+            (run_dir / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+            st = drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36]), _probe_rec(48, drv.C0_PROBE_MS[48]),
+                                    workers=9, slurm_mem_gb=32.0, steps=200)
+            self.assertEqual(st["decision"], "LAUNCH_OK")
+            (run_dir / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+            env = _renv(tdp, fake, run_dir)
+            go = ("start", "--confirm-first-author-go", "--confirm-dft-notified", "--confirm-r2-hold-sealed")
+            with self.subTest("a look-alike probe marker: status shows the filtered text, start refuses it"):
+                (run_dir / ".s3r3_probe_status").write_text("L1AUNCH_OK\n", encoding="utf-8")
+                s = _rsh(env, "status")
+                self.assertIn("probe=LAUNCH_OK", s.stdout)
+                p = _rsh(env, *go)
+                self.assertEqual(p.returncode, 2, p.stdout[-600:])
+                self.assertIn("does not match", p.stdout)
+                self.assertEqual(fake.calls(), 0)
+            with self.subTest("control: the exact marker launches once"):
+                (run_dir / ".s3r3_probe_status").write_text("LAUNCH_OK\n", encoding="utf-8")
+                p = _rsh(env, *go)
+                self.assertEqual(p.returncode, 0, p.stdout[-600:])
+                self.assertEqual(fake.calls(), 1)
+
+
+class TestR3V24SummaryForms(unittest.TestCase):
+    def test_102_summary_run_fields_have_their_written_form(self) -> None:
+        """R3V23-P201 (reopened R3T-P110; Codex surface.py): the three run fields a summary may carry beyond the
+        evaluation (wall_s · env · code_sha256) keep make_summary's form - a gates table (or any value) placed under one
+        of them, another key inside, or another type is not verified: --verify-out rc 2 and the formal bundle refuses.
+        Automatically written honest summaries (PASS · TECH · an eligible environment change) are unchanged: verified,
+        --verify-out rc 0, bundled."""
+        drv = _drv()
+        vals = s202_values()
+        gates = {"gates": {"P_dwell": 0.1234}}
+
+        def put(path, val):
+            def mut(s):
+                node = s
+                for k in path[:-1]:
+                    node = node[k]
+                node[path[-1]] = val
+            return mut
+
+        def drop(*keys):
+            def mut(s):
+                for k in keys:
+                    s.pop(k, None)
+            return mut
+
+        def first_thread_key(s):
+            return sorted(s["env"]["thread_env"])[0]
+
+        mutations = (
+            ("control: the written summary", lambda s: None, True),
+            ("control: run fields absent", drop(*drv.SUMMARY_RUN_FIELDS), True),
+            ("gates at the top level", lambda s: s.update(gates), False),
+            ("wall_s = a gates table", put(("wall_s",), gates), False),
+            ("env = a gates table", put(("env",), gates), False),
+            ("code_sha256 = a gates table", put(("code_sha256",), gates), False),
+            ("gates inside env", put(("env", "gates"), gates["gates"]), False),
+            ("gates inside env.thread_env", put(("env", "thread_env", "gates"), "0.1234"), False),
+            ("a thread_env value = a table", lambda s: s["env"]["thread_env"].__setitem__(first_thread_key(s), gates), False),
+            ("gates inside env.blas_lapack", put(("env", "blas_lapack"), {"blas": {"name": "x", "version_parts": ["1"]},
+                                                                       "gates": gates["gates"]}), False),
+            ("env.python_version a number", put(("env", "python_version"), 3.13), False),
+            ("env.cpu_model a table", put(("env", "cpu_model"), gates), False),
+            ("env.os_cpu_count a float", put(("env", "os_cpu_count"), 4.5), False),
+            ("gates inside code_sha256", put(("code_sha256", "gates"), gates["gates"]), False),
+            ("an extra path in code_sha256.files", lambda s: s["code_sha256"]["files"].__setitem__("x.py", "0" * 64), False),
+            ("a code_sha256.files value not a sha256", lambda s: s["code_sha256"]["files"].__setitem__(
+                sorted(s["code_sha256"]["files"])[0], "0.1234"), False),
+            ("code_sha256.frozen_pins_ok a string", put(("code_sha256", "frozen_pins_ok"), "true"), False),
+            ("wall_s a float", put(("wall_s",), 0.1234), False),
+            ("wall_s a bool", put(("wall_s",), True), False),
+            ("wall_s negative", put(("wall_s",), -1), False),
+        )
+        tech = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}
+        tech["R7"] = [_v2_nan_load(drv, "R7", 1, vals=vals)]
+        for suite_label, suite in (("TECH suite (R7 NaN load)", tech), ("PASS suite", {t: [_v2_att(drv, t, 1, vals=vals)]
+                                                                                         for t in TAGS})):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                out = root / "out"
+                _v2_write(drv, out, suite)
+                honest = drv.make_summary(out, wall_s=0)
+                self.assertEqual(sorted(honest["env"]), sorted(drv.env_record()))
+                for label, mut, want in mutations:
+                    with self.subTest(f"{suite_label}: {label}"):
+                        summ = copy.deepcopy(honest)
+                        mut(summ)
+                        vr = drv.verify_summary(summ, drv.load_out(out))
+                        self.assertIs(vr["pass"], want, (label, vr))
+                        if not want:
+                            self.assertTrue(vr["errors"], label)
+                        (out / drv.SUMMARY_NAME).write_text(json.dumps(summ), encoding="utf-8")
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            vo = drv.main(["--verify-out", "--out", str(out)])
+                        self.assertEqual(vo, 0 if want else 2, label)
+                        rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "b.tgz", partial=False, extra_paths=[],
+                                                   deny_tokens=[])
+                        self.assertEqual(rc, 0 if want else 2, (label, line))
+                        (root / "b.tgz").unlink(missing_ok=True)
+        with self.subTest("control: an eligible environment change's written summary verifies and bundles"):
+            f = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            f["R1"] = _v2_nan_load(drv, "R1", 1, vals=vals)
+            r = _v24_flow(drv, f, {t: _v24_new(drv, t, vals=vals) for t in TAGS})
+            self.assertEqual((r["verdict"], r["verified"], r["verify_out"][0], r["bundle"][0]), (drv.VERDICT_PASS, True, 0, 0),
+                             r["bundle"])
+
+    def test_103_env_key_field_forms_are_a_structured_tech_hold(self) -> None:
+        """R3V23-P202 (Codex reeval.py env{}): a software field of a recorded environment key that is not of its form (a
+        table, a list, a number; the BLAS version not a list of strings) never reaches a set or a dict as a key:
+        --evaluate-only rc 0 with 3B0_R3_TECH_HOLD (the arm TECH-tool, ENV_KEY_FIELD_FORM), not a TypeError (rc 1).  The
+        permission paths (--rerun-check, --env-change-check) answer without an exception."""
+        drv = _drv()
+        vals = s202_values()
+        aid1 = drv.spec_by_tag()["R1"]["arm_id"]
+        cases = (("receipt", "python_version", {}), ("receipt", "numpy_version", []), ("receipt", "blas_name", 5),
+                 ("receipt", "blas_version", "0.3"), ("receipt", "blas_version", [1, 2]), ("receipt", "blas_version", {"a": 1}),
+                 ("run record (no receipt)", "python_version", {}), ("run record (no receipt)", "blas_version", [[1]]),
+                 ("both", "numpy_version", {"x": []}))
+        for where, field, val in cases:
+            with self.subTest(f"{where}: env_key.{field} = {val!r}"):
+                with tempfile.TemporaryDirectory() as td:
+                    out = Path(td) / "out"
+                    suite = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS}
+                    if where == "run record (no receipt)":
+                        suite["R1"] = [_v21_limit(drv, "R1")]
+                    _v2_write(drv, out, suite)
+                    at = out / aid1 / "attempt_1"
+                    names = {"receipt": [drv.RECEIPT_NAME], "run record (no receipt)": [drv.RUN_RECORD_NAME],
+                             "both": [drv.RECEIPT_NAME, drv.RUN_RECORD_NAME]}[where]
+                    for name in names:
+                        d = json.loads((at / name).read_text(encoding="utf-8"))
+                        d["env_key"][field] = val
+                        (at / name).write_text(json.dumps(d), encoding="utf-8")
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = drv.main(["--evaluate-only", "--out", str(out)])
+                    ev = json.loads(buf.getvalue())
+                    self.assertEqual((rc, ev["verdict"]), (0, drv.VERDICT_TECH), ev.get("arms", {}).get(aid1))
+                    self.assertNotIn("gates", ev)
+                    self.assertEqual(ev["arms"][aid1]["class"], drv.CLASS_TECH_TOOL)
+                    self.assertIn("ENV_KEY_FIELD_FORM", ev["arms"][aid1]["reasons"])
+                    inp = drv.load_out(out)
+                    self.assertIs(drv.env_change_allowed_now(inp, current_key=drv.env_key(_V2_NEW_ENV))["allowed"], False)
+                    self.assertIs(drv.rerun_allowed(inp, aid1)["allowed"], False)
+                    for argv in (["--rerun-check", "--arm", aid1], ["--env-change-check"]):
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            self.assertEqual(drv.main([*argv, "--out", str(out)]), 2, argv)
+                    summ = drv.make_summary(out, wall_s=0)
+                    self.assertEqual(summ["verdict"], drv.VERDICT_TECH)
+                    self.assertIs(drv.verify_summary(summ, inp)["pass"], True)
+
+
+class TestR3V24CheckStop(unittest.TestCase):
+    def test_104_check_stops_on_an_incomplete_environment_key(self) -> None:
+        """R3V23-Q701 (ratified Q4): --check built the environment record but ignored it, so an incomplete key still
+        printed CHECK_R3_OK.  Now each of the six key fields (Python · NumPy · BLAS name · BLAS version · BLAS core ·
+        CPU model) missing, empty, '미기록' or of another type is a stop status naming the fields, rc 2 - and the runner's
+        check refuses.  Shown with threadpoolctl hidden in-process, in a child (PYTHONPATH stand-in) and in an
+        interpreter whose own site-packages hides it (the runner calls the driver with -I, which ignores PYTHONPATH).
+        A complete key keeps the v2.3 output (no new field)."""
+        drv = _drv()
+        full = {"python_version": "3.13.0", "numpy_version": "2.0.0", "blas_name": "openblas", "blas_version": ["0", "3"],
+                "blas_core": "Haswell", "cpu_model": "Synthetic CPU"}
+        with self.subTest("control: a complete key has no problem"):
+            self.assertEqual(drv.env_key_problems(full), [])
+        for field, bad in (("python_version", None), ("numpy_version", ""), ("blas_name", "미기록"),
+                           ("blas_version", None), ("blas_version", []), ("blas_version", "0.3"), ("blas_version", ["0", 3]),
+                           ("blas_version", ["0", ""]), ("blas_core", None), ("blas_core", "THREADPOOLCTL_ABSENT (미기록)"),
+                           ("cpu_model", None), ("cpu_model", 5), ("cpu_model", {}), ("cpu_model", "  "), ("cpu_model", False)):
+            with self.subTest(f"{field} = {bad!r}"):
+                self.assertEqual(drv.env_key_problems({**full, field: bad}), [field])
+        with self.subTest("a missing field and a key that is not a table"):
+            self.assertEqual(drv.env_key_problems({k: v for k, v in full.items() if k != "cpu_model"}), ["cpu_model"])
+            self.assertEqual(drv.env_key_problems(None), list(drv.ENV_KEY_FIELDS))
+
+        def cmd(env_override=None):
+            if env_override is None:
+                return drv.cmd_check()
+            with mock.patch.object(drv, "env_record", lambda: dict(env_override)):
+                return drv.cmd_check()
+
+        complete = _complete_env(drv)
+        with self.subTest("control: --check with a complete key = CHECK_R3_OK, no new field"):
+            rc, rep = cmd(complete)
+            self.assertEqual((rc, rep["status"], rep["errors"]), (0, "CHECK_R3_OK", []), rep["errors"])
+            self.assertEqual(sorted(rep), sorted([*drv.LABELS, "status", "registration", "study_scope", "n_arms", "arms",
+                                                  "locked_3a_3b_ok", "frozen_pins_ok", "engine_sources_ok", "geometry_s404",
+                                                  "python_version", "numpy_version", "env_key", "env_key_complete",
+                                                  "locked_core_files", "errors"]))
+            self.assertIs(rep["env_key_complete"], True)
+        for label, env in (("BLAS core missing", {**complete, "blas_core": None}),
+                           ("CPU model missing", {**complete, "cpu_model": None}),
+                           ("BLAS core and CPU model missing", {**complete, "blas_core": None, "cpu_model": None})):
+            with self.subTest(f"--check stops: {label}"):
+                rc, rep = cmd(env)
+                want = sorted(f for f in ("blas_core", "cpu_model") if env.get(f) is None)
+                self.assertEqual((rc, rep["status"]), (2, "CHECK_R3_STOP_ENV_KEY"), rep["errors"])
+                self.assertIn(f"ENV_KEY_INCOMPLETE:{','.join(f for f in drv.ENV_KEY_FIELDS if f in want)}", rep["errors"])
+        with self.subTest("threadpoolctl hidden in this process: --check stops naming blas_core"):
+            with mock.patch.dict(sys.modules, {"threadpoolctl": None}):
+                rc, rep = drv.cmd_check()
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc2 = drv.main(["--check"])
+            self.assertEqual((rc, rep["status"], rc2, json.loads(buf.getvalue())["status"]),
+                             (2, "CHECK_R3_STOP_ENV_KEY", 2, "CHECK_R3_STOP_ENV_KEY"))
+            self.assertTrue(any(e.startswith("ENV_KEY_INCOMPLETE:") and "blas_core" in e for e in rep["errors"]), rep["errors"])
+        with tempfile.TemporaryDirectory() as td:
+            shim = Path(td) / "shim"
+            shim.mkdir()
+            (shim / "threadpoolctl.py").write_text(_TPC_STUBS["absent"], encoding="utf-8")
+            with self.subTest("threadpoolctl hidden in a child (PYTHONPATH stand-in): --check stops"):
+                env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(shim), os.environ.get("PYTHONPATH", "")]).rstrip(os.pathsep),
+                           PYTHONDONTWRITEBYTECODE="1")
+                p = subprocess.run([sys.executable, "-B", str(REPO / DRIVER_REL), "--check"], env=env, capture_output=True,
+                                   text=True, timeout=1800)
+                rep = json.loads(p.stdout)
+                self.assertEqual((p.returncode, rep["status"]), (2, "CHECK_R3_STOP_ENV_KEY"), p.stderr[-400:])
+                self.assertTrue(any("blas_core" in e for e in rep["errors"] if e.startswith("ENV_KEY_INCOMPLETE:")))
+            fake = _FakeSlurm(Path(td))
+            run_dir = Path(td) / "r3run"
+            run_dir.mkdir()
+            with self.subTest("the runner check refuses with an interpreter that hides threadpoolctl (-I child)"):
+                p = _rsh(_renv(Path(td), fake, run_dir, {"S3R3_PY": _fixture_py("absent")}), "check")
+                self.assertNotEqual(p.returncode, 0, p.stdout[-800:])
+                self.assertIn("FAIL driver --check", p.stdout)
+                self.assertIn("ENV_KEY_INCOMPLETE:blas_core", p.stdout)
+            with self.subTest("control: the same runner check with a BLAS core reported passes"):
+                p = _rsh(_renv(Path(td), fake, run_dir, {"S3R3_PY": _fixture_py("core")}), "check")
+                self.assertEqual(p.returncode, 0, p.stdout[-800:])
+
+
+class TestR3V24LaunchProbe(unittest.TestCase):
+    def test_105_launch_probe_read_refuses_float_seed_and_non_positive_memory(self) -> None:
+        """R3V23-P301 (Codex surv4188 · surv4208): the launch-side probe read refuses a stored seed that is not an int
+        (202.0 · True · '202') and a job memory that is not a positive finite number (-32 · 0 · NaN · ±inf) - the two
+        mutants (seed type check widened to float · abs() on the launch memory) gave LAUNCH_OK."""
+        drv = _drv()
+        st = drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36]), _probe_rec(48, drv.C0_PROBE_MS[48]), workers=9,
+                                slurm_mem_gb=32.0, steps=200)
+        self.assertEqual(st["decision"], "LAUNCH_OK")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "probe.json"
+            p.write_text(json.dumps(st), encoding="utf-8")
+            with self.subTest("control: the stored record at 32 GB = LAUNCH_OK"):
+                self.assertEqual(drv.read_probe(p, for_launch=True, slurm_mem_gb=32.0), "LAUNCH_OK")
+                self.assertEqual(drv.read_probe(p, workers=9, slurm_mem_gb=32.0, steps=200), "LAUNCH_OK")
+            for mem in (-32.0, -0.5, 0.0, -0.0, float("nan"), float("inf"), float("-inf")):
+                with self.subTest(f"launch memory {mem!r}: FAIL"):
+                    self.assertEqual(drv.read_probe(p, for_launch=True, slurm_mem_gb=mem), "FAIL")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = drv.main(["--read-probe", str(p), "--for-launch", "--slurm-mem-gb", "-32"])
+            self.assertEqual((rc, buf.getvalue().strip()), (2, "FAIL"))
+            for seed in (202.0, True, "202", None, 202.5, [202]):
+                with self.subTest(f"stored probe_seed {seed!r}: FAIL"):
+                    p.write_text(json.dumps({**st, "probe_seed": seed}), encoding="utf-8")
+                    self.assertEqual(drv.read_probe(p, for_launch=True, slurm_mem_gb=32.0), "FAIL")
+                    self.assertEqual(drv.read_probe(p, workers=9, slurm_mem_gb=32.0, steps=200), "FAIL")
+            p.write_text(json.dumps({**st, "probe_seed": 202.0}), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = drv.main(["--read-probe", str(p), "--for-launch", "--slurm-mem-gb", "32"])
+            self.assertEqual((rc, buf.getvalue().strip()), (2, "FAIL"))
 
 
 class TestR3Readme(unittest.TestCase):
