@@ -958,6 +958,8 @@
 > ⇒ `[Cronk26]`(CE 129 %, LPSCl 의 용량 기여를 dQ/dV 로 **분리**)와 같은 현상 계열인데, 이쪽은 **분리를 안 한 사례**다.
 > ⛔ 그 비용량을 "Li₂S 이용률" 로 인용하지 않는다 · ⛔ 본문의 "negatively shifted oxidation onset" 은 실제로 **봉우리** 이동이다(≈3.06 → ≈2.84 V; 개시는 둘 다 ≈2.45 V, `figure-read`). digest §7e.
 
+> 2026-12-18 추가 — `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` (B 축 · 2 차 인용만) — 화학-기계 리뷰 §3.1.1 이 계면 반응 열역학 (ΔG_rxn < 0) 을 Richards 2016 · Zhu 2015 · Xiao 2019 · 2020 · Wang 2018 · He 2019 로 요약한다 — 값 · 방법 세부 없음 · 우리 ESW · 계면 분해 축에 더할 것 없음 (원 논문 카드로 간다).  카드 주 갈래 = DEM (`comparison_vs_ours_DEM.md`).
+
 
 ## C. 기계적 물성 — *값이 functional·정의 의존*
 | 주장 | 출처 | 우리 | 비고 |
