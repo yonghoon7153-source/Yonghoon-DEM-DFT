@@ -7,7 +7,7 @@ letter: GR
 track: wad
 channel: codex
 kind: prompt
-status: 준비 — 사용자 결정 둘 (누출 검사 2.8 배 느림 · Codex 가 안 짚은 기록 둘) 뒤에 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳)
+status: 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋 다 권고대로'* · *'둘 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -21,6 +21,7 @@ evidenceScope: multi-source-primary
 > **반박 두 곳 규칙의 예외 (사용자 12-17)** — GM · GN · GP · GQ 와 같이 Codex 한 곳. 회신은 `codex_GR_reply_dem03_gq_fix_bundle_2026_12_xx.md` (본문에 `요청:` 역링크) · 처분표 `claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_xx.md`.
 > 앞 리뷰: GQ (Codex) → 처분표 `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` · 허브 §28-5.
 > 사용자 결정 (12-18) *'셋 다 권고대로'*: GR 만들고 재확인 · 09:11 θ V1 런 무효 (결정 `D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run` · 카드 ⏩ 개정 5 · 값 안 봄) → GR 판으로 V1 한 번 다시 · kgy = Li₂S S0-5 지금 · θ 재실행은 GR 재확인 뒤 S0-5 '잠깐 멈춤' 으로.
+> 사용자 결정 (12-18) *'둘 다 권고대로'*: ① θ 회수 누출 검사가 2.8 배 느려진 것 (꾸민 2.95 MB 15 → 43 s) 은 그대로 (V1 기록은 작다) ② Codex 가 안 짚은 기록 둘 (깨진 링크 `STOPPED.txt` = 없음 · 실행 중 `PID, [N/A]` 줄이 `gpu_ours.csv` 에) 은 θ 문서 §8 에 기록만 하고 이 요청서 §3 에서 Codex 에게 묻는다.
 > 리뷰 중 잡 제출 · 운영 계산 금지. 주소 · 계정 · 사람 이름은 뺐다.
 > ⬇ 아래 `---` 다음 영어 본문을 Codex 반박창에 보낸다.
 
