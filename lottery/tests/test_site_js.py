@@ -87,7 +87,9 @@ def payload_rounds(L):
 @pytest.mark.skipif(shutil.which("node") is None, reason="node 없음")
 def test_backtest_matches_python_reference():
     L = dataset.load_lotto()
-    combos = [list(L[0].numbers), list(L[-1].numbers), [1, 2, 3, 4, 5, 6], [7, 11, 19, 27, 33, 42]]
+    # 1등이 있던 가장 최근 회차 — 최신 회차(L[-1])로 고정하면 1등 없이 이월된 주에 이 테스트가 주간 갱신을 막는다
+    last = next(d for d in reversed(L) if d.winners[0] >= 1)
+    combos = [list(L[0].numbers), list(last.numbers), [1, 2, 3, 4, 5, 6], [7, 11, 19, 27, 33, 42]]
     got = _node(_core() + f"const R = {json.dumps(payload_rounds(L))};"
                 f"console.log(JSON.stringify({json.dumps(combos)}.map(c => simulate(c, R))));")
     for c, g in zip(combos, got):
@@ -95,12 +97,12 @@ def test_backtest_matches_python_reference():
         assert g["counts"] == counts and g["spent"] == spent and g["unknown"] == unknown, c
         assert abs(g["won"] - won) < 1e-6 * max(won, 1), (c, g["won"], won)
     assert got[0]["counts"][0] >= 1 and got[0]["unknown"] >= 1   # 1회 번호: 1회는 1등이 없어 이월된 회차
-    last = L[-1]
     w1 = last.winners[0]
-    assert w1 >= 1 and got[1]["counts"][0] >= 1
-    # 최신 회차 번호 그대로: 그 회차 1등을 w1 명과 나눈다 → 1인당 금액의 w1/(w1+1) (공개 금액 그대로가 아니다)
+    assert got[1]["counts"][0] >= 1
+    # 그 회차 번호 그대로: 그 회차 1등을 w1 명과 나눈다 → 1인당 금액의 w1/(w1+1) (공개 금액 그대로가 아니다)
+    without = [d for d in L if d.round != last.round]
     assert got[1]["won"] < ref_backtest(L, list(last.numbers))[1] + 1 and \
-        abs(ref_backtest(L, list(last.numbers))[1] - ref_backtest(L[:-1], list(last.numbers))[1]
+        abs(ref_backtest(L, list(last.numbers))[1] - ref_backtest(without, list(last.numbers))[1]
             - last.prize[0] * w1 / (w1 + 1)) < 1e-6 * last.prize[0]
 
 

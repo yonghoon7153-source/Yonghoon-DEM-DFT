@@ -104,6 +104,8 @@ def josa(n, pair: str = "이가") -> str:
     return f"{n} {pair[1] if int(n) % 10 in (2, 4, 5, 9) else pair[0]}"
 
 
+SVR_MARGIN = 0.01  # 처음 보는 회차 R² 가 이만큼 이상 나아야 '높였다' 고 쓴다 (그 아래 차이는 같은 것으로 본다)
+
 FILTERS = {"p": fmt_p, "won": won, "pct": pct, "signed": signed, "num": num, "josa": josa}
 
 
@@ -415,9 +417,15 @@ def _build_view(D: dict) -> dict:
     v["ml_roi"] = (min(r["won"] / r["spent"] for r in real["rows"]), max(r["won"] / r["spent"] for r in real["rows"]))
     v["ml_best_raw_p"] = min(r["p_better"] for r in real["rows"])
     v["logloss_better"] = [r["model"] for r in real["rows"] if r.get("dlogloss") is not None and r["dlogloss"] < 0]
+    # '커널 SVR 이 R² 를 높였다' 는 비선형 커널(RBF)이 번호효과 합(OLS)보다 SVR_MARGIN 이상 나을 때만.
+    # 선형 SVR 은 커널 트릭이 아니고 가법 모형과 같은 꼴이라 근거가 못 된다 — 1254회에서 선형 SVR 이 OLS 를
+    # 0.0002 앞서자 화면이 '합으로 설명되지 않는 부분이 있다' 고 쓸 뻔했다 (2026-12-18).
     svr = lo["svr"]["r2_oof"]
     ols = next(v_ for k, v_ in svr.items() if k.startswith("OLS"))
-    v["svr_better"] = [k for k, r2 in svr.items() if k.startswith("SVR") and r2 > ols]
+    kern = {k: r2 for k, r2 in svr.items() if "RBF" in k}
+    best = max(kern, key=kern.get)
+    v["svr_ols"], v["svr_kernel"], v["svr_gain"] = ols, (best, kern[best]), kern[best] - ols
+    v["svr_better"] = [best] if kern[best] - ols >= SVR_MARGIN else []
     dd = lo["ddpm"]
     # 확산 모델 적중의 판정 — 양측 검정, 기준은 ALPHA (고정 문구 "무작위와 같음" 대신, 자체 리뷰 K1)
     v["ddpm_hits_same"] = abs(dd["hits_one_per_draw"]["z"]) < NormalDist().inv_cdf(1 - dataset.ALPHA / 2)

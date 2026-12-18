@@ -86,7 +86,7 @@ def svr_flipped() -> dict:
     was_better = bool(C._build_view(REAL)["svr_better"])
     for k in svr:
         if k.startswith("SVR"):
-            svr[k] = ols - 0.01 if was_better else ols + 0.01
+            svr[k] = ols - 0.05 if was_better else ols + 0.05  # '높였다' 는 커널이 0.01 넘게 앞설 때만 — 확실히 뒤집는다
     return D
 
 
@@ -161,3 +161,25 @@ def test_readme_conclusions_carry_no_stale_numbers():
     readme = (dataset.ROOT / "README.md").read_text(encoding="utf-8")
     concl = readme.split("## 결론", 1)[1].split("\n## ", 1)[0]
     assert not re.search(r"\d+\s*(%|회차|개 질문|개 ·)", concl), concl
+
+
+def svr_case(linear: float | None = None, rbf: float | None = None) -> dict:
+    """SVR 비교 값만 바꾼 사본 — OLS(번호효과 합) 대비 선형 SVR · 커널(RBF) SVR 의 R² 차이."""
+    D = copy.deepcopy(REAL)
+    svr = D["lotto"]["svr"]["r2_oof"]
+    ols = next(v for k, v in svr.items() if k.startswith("OLS"))
+    for k in svr:
+        if k == "SVR 선형" and linear is not None:
+            svr[k] = ols + linear
+        if "RBF" in k and rbf is not None:
+            svr[k] = ols + rbf
+    return D
+
+
+def test_svr_claim_needs_a_kernel_model_to_clearly_beat_the_additive_model(render):
+    """1254회 실제 값(2026-12-18 확인): 선형 SVR 0.6612 > OLS 0.6610 (+0.0002), 커널(RBF) 0.6436 · 0.6360 < OLS.
+    화면은 '커널 트릭 SVR 이 R² 를 높였다 — 번호별 효과의 합으로 설명되지 않는 부분이 있다' 를 쓸 뻔했다.
+    선형 SVR 은 커널 트릭이 아니고 번호효과의 합과 같은 가법 모형이라 그 근거가 못 되고, 0.0002 는 잡음이다."""
+    assert "R² 를 높였다" not in render(svr_case(linear=+0.0002, rbf=-0.02), "/ml")  # 1254회 실제 모양
+    assert "R² 를 높였다" not in render(svr_case(rbf=+0.003), "/ml")  # 커널이 근소하게 앞섬 (0.01 미만)
+    assert "R² 를 높였다" in render(svr_case(rbf=+0.05), "/ml")  # 커널이 분명히 앞섬
