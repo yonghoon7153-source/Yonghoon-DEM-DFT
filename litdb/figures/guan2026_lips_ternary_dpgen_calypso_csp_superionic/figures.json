@@ -1,0 +1,919 @@
+{
+ "slug": "guan2026_lips_ternary_dpgen_calypso_csp_superionic",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "14. Ternary sulfide MLIP structure search.pdf",
+  "14. Sup Ternary sulfide MLIP structure search.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Overview of the computational crystal structure prediction method. Top panel shows the active-learning workﬂow for constructing a universal machine learning potential (MLIP) for the Li–P–S ternary system. Bottom panel displays the new crystal structure prediction process powered by the trained MLIP.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.5,
+    376.1,
+    531.0,
+    696.7
+   ],
+   "w": 1945,
+   "h": 1337,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.816
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Performance evaluation of the Li–P–S DP model. DP model prediction and DFT simulations for (a) energy and (b) force. (c) Lattice constant comparison of Li3PS4 and Li7P3S11 based on DFT and DP calculations. (d) Evolution of energies during the structural PSO search for Li3PS4 (Pnma). (e) Crystal structure of Li3PS4 (Pnma).",
+   "rotated_deg": 0,
+   "bbox": [
+    50.3,
+    405.6,
+    545.1,
+    696.7
+   ],
+   "w": 2063,
+   "h": 1213,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.845
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) Constructed Li–P–S ternary phase diagram and thermodynamic convex hull derived from the machine learning interatomic potential framework. (b) Calculated partial density of states (PDOS) for Li8P2S9 (P2). The Fermi level (Ef) is aligned at 0 eV. (c) Crystal structure repre- sentations of the twelve dynamically stable and electronically insulating candidate phases successfully screened from the predictive search, labeled with their respective chemical stoichiometries and space groups.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.3,
+    385.1,
+    545.1,
+    686.8
+   ],
+   "w": 2063,
+   "h": 1258,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.788
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) Grand potential phase diagram of the representative Li7P1S6 ternary structure. (b) Calculated electrochemical stability windows versus Li/Li+ of predicted Li–P–S ternary SSEs. (c) Interfacial reaction energies (Erec) between Li–P–S candidates and three typical cathodes (Li3NiMnCoO6, LiCoO2, and LiFePO4). The chemical stabilities of Li7P3S11 and Li3P1S4 labeled by the black squares were also computed for comparison. (d) Heat map of Young's modulus (E), bulk modulus (B) and shear modulus (G) for Li–P–S candidates. Notably, the Li4P4S12 (P1) and Li8P2S9 (R3m) are mechanically unstable. The elastic properties of Li7P3S11 and Li3P1S4 were also calculated as references.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.3,
+    44.6,
+    545.1,
+    463.0
+   ],
+   "w": 2063,
+   "h": 1745,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.652
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 (a) The schematic of perfect and distorted Li–S tetrahedra. (b) Analysis of 12 potential predicted Li–P–S ternary compounds in terms of averaged Li–S tetrahedron volume (V), CSM, and activation energy. The V and CSM for each tetrahedron are extracted from AIMD simulations at 800 K over 60 ps. (c) The relationship between Li sublattice disorder (S2) and the activation energies for the predicted sulﬁdes; S2 values are calculated at 800 K. (d) Linear and quadratic ﬁts of the low-frequency VDOS of Li7P1S6 at 300 and 500 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.3,
+    44.6,
+    545.1,
+    421.8
+   ],
+   "w": 2063,
+   "h": 1573,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.846
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 7,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Compositional distribution of the 13,816 structures sampled across the active learning (DPGEN) iterations in the Li–P–S ternary system. And the color bar intensity indicates the number of structures per composition.",
+   "rotated_deg": 0,
+   "bbox": [
+    137.1,
+    70.1,
+    457.9,
+    321.1
+   ],
+   "w": 1337,
+   "h": 1048,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.75
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Parity plot of the virial components predicted by the DP model versus DFT reference values.",
+   "rotated_deg": 0,
+   "bbox": [
+    145,
+    372,
+    450,
+    697
+   ],
+   "w": 1271,
+   "h": 1355,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.937,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 그림 위에 붙은 Fig. S1 캡션 끝줄 ('structures per composition.') 을 빼고 다시 자름"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. The projected density of states (DOS) of 12 predicted candidates wide-band-gap characteristics exceeding 1 eV. The Fermi level (Ef) is aligned at 0 eV.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.2,
+    511.3,
+    570.7
+   ],
+   "w": 1781,
+   "h": 2087,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.844
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Arrhenius plots of the Li diffusivity for the 12 predicted Li-P-S solid electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.1,
+    511.3,
+    570.7
+   ],
+   "w": 1781,
+   "h": 2096,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.939,
+   "duplicate_label": "S4"
+  },
+  {
+   "key": "fS4p11",
+   "kind": "figure",
+   "label": "S4 (p.11)",
+   "page": 11,
+   "file": "fig_S4_p11.png",
+   "caption": "Figure S4. Linear and quadratic fits of the low-frequency VDOS of (a) Li3P1S4 and (b) Li7P3S11 at 300 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    69.3,
+    511.3,
+    243.1
+   ],
+   "w": 1781,
+   "h": 726,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.923,
+   "duplicate_label": "S4",
+   "note": "2026-12-18 듀엣 세션 (논문 에이전트): SI 에 'Figure S4' 가 두 개다 (9 쪽 Arrhenius · 11 쪽 VDOS) — 도구가 11 쪽 것을 'S4 (p.11)' 로 따로 둠 · 본문은 둘 다 'Fig. S4' 로 부른다"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Distinctive part of van Hove correlation function for Li ions at 800 K for predicted Li-P-S ternary candidates.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.8,
+    511.3,
+    352.3
+   ],
+   "w": 1781,
+   "h": 1183,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.479
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Analysis of 12 potential predicted Li-P-S ternary compounds in terms of averaged Li-S tetrahedron volume (V), CSM, and activation energy. The V and CSM for each tetrahedron is extracted from 0 K structures.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    386,
+    513,
+    634
+   ],
+   "w": 1788,
+   "h": 1034,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.833,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 그림 위에 붙은 Fig. S5 캡션 끝줄 ('ternary candidates.') 을 빼고 다시 자름"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Li-Li radial distribution functions g(r) of the 12 predicted Li-P-S phases, extracted from the AIMD trajectories at 800 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    73.6,
+    511.3,
+    584.6
+   ],
+   "w": 1781,
+   "h": 2130,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.937
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1 Activation energy (Ea, eV), room-temperature ionic conduc- tivity (sRT, mS cm−1), HSE06 band gap (Eg, eV), and Pugh's ratio (B/G) of the 12 predicted Li–P–S solid electrolytes, together with the reference electrolytes Li3PS4 and Li7P3S11 for comparison Phase Space group Ea sRT Eg Pugh's ratio",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    503,
+    296,
+    720
+   ],
+   "w": 1076,
+   "h": 905,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.862,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 자동 크롭이 6 쪽 전체였다 → 왼쪽 단의 표 1 (캡션 + 14 줄) 만 다시 자름"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Lattice parameters (a, b, c) of ten Li-P-S compositions relaxed by DFT and by the deep-potential (DP) model.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    70,
+    512,
+    296
+   ],
+   "w": 1780,
+   "h": 1047,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.946,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 자동 크롭은 SI 1 쪽 (Methods) 이었다 — 캡션은 SI 1 쪽 끝 (y 752–772), 표 본체는 SI 2 쪽 (y 70–296) → 두 조각을 위아래로 이어 붙임 (12 행 · 캡션은 'ten' 이라 적음)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 2,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Energy above hull (eV/atom) of the Li-P-S phases based on DFT calculations and DP model. system Ehull_DP Ehull_DFT Li3PS4 (Pnma) 0 0.010 Li7P3S11 (P-1) 0.001 0 Li7P1S6 (Cm) 0.047 0.014 Li4P4S12 (P1) 0.06 0.052 Li5P3S10 (P1) 0.035 0.023 Li2P1S4 (P-1) 0.047 0.036 Li5PS5 (P1) 0.066 0.053 Li5PS4 (Pnma) 0.061 0.05 Li8P2S9 (R3m) 0.087 0.058 Li4P1S4 (P2) 0.02 0.053 Li5P3S7 (P2) 0.039 0.022 Li8P2S9 (P-1) 0.043 0.015 Li16P2S5 (C2/m) 0.084 0.068 Li3P1S3 (P2) 0.07 0.059",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    320,
+    512,
+    580
+   ],
+   "w": 1780,
+   "h": 1084,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.96,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 자동 크롭이 SI 2 쪽 전체였다 → 표 S2 (14 행) 만 다시 자름"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 2,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Selected stable and metastable Li-P-S phases lying within 100 meV/atom of the ternary phase diagram (with respect to the pure Li/P/S phases). The mean square displacements (MSD) for Li, P, and S species. Formula Space group Ehull (eV/atom) σ900K (m MSDs (Å2) Li6P7S2 Pm(6) 0.069 1132.01 33.97 7.17 10.90 Li12P3S2 I4mm(107) 0.095 1811.19 19.58 1.26 0.27 Li12P3S2 Imm2(44) 0.091 1627.71 18.03 0.23 0.11 Li10P7S1 Cm(8) 0.092 1754.79 43.93 4.47 3.45 Li12P3S2 Cm(8) 0.093 2997.28 58.03 0.38 0.10 MSDLi (Å2) MSDp (Å2) S/cm)",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    600,
+    512,
+    770
+   ],
+   "w": 1187,
+   "h": 473,
+   "dpi": 200,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.958,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 표 S3 은 SI 2–5 쪽에 걸친다 — 이 조각은 2 쪽 (캡션 · 머리 · 첫 5 행) · 나머지는 tab_S3_p3 · p4 · p5 (200 dpi) · 행 131 개 (본문 '128')"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 6,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Screened candidate structures based on the criteria of structural dynamic stability, along with electronic band gaps.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    68,
+    512,
+    452
+   ],
+   "w": 1780,
+   "h": 1776,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "blank": 0.95,
+   "recrop": "2026-12-18 듀엣 세션 (논문 에이전트): 캡션은 SI 5 쪽 끝 (y 725–762), 표 본체는 SI 6 쪽 (y 68–452) → 두 조각을 이어 붙임 (22 행)"
+  },
+  {
+   "key": "tS3p3",
+   "kind": "table",
+   "label": "S3 (p.3)",
+   "page": 3,
+   "file": "tab_S3_p3.png",
+   "caption": "Table S3 (계속) SI p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    65,
+    512,
+    775
+   ],
+   "w": 1187,
+   "h": 1973,
+   "dpi": 200,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 여러 쪽 표의 이어지는 쪽 수동 크롭"
+  },
+  {
+   "key": "tS3p4",
+   "kind": "table",
+   "label": "S3 (p.4)",
+   "page": 4,
+   "file": "tab_S3_p4.png",
+   "caption": "Table S3 (계속) SI p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    65,
+    512,
+    775
+   ],
+   "w": 1187,
+   "h": 1973,
+   "dpi": 200,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 여러 쪽 표의 이어지는 쪽 수동 크롭"
+  },
+  {
+   "key": "tS3p5",
+   "kind": "table",
+   "label": "S3 (p.5)",
+   "page": 5,
+   "file": "tab_S3_p5.png",
+   "caption": "Table S3 (계속) SI p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    65,
+    512,
+    668
+   ],
+   "w": 1187,
+   "h": 1676,
+   "dpi": 200,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 여러 쪽 표의 이어지는 쪽 수동 크롭"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 3,
+   "file": "eq_01_model_deviation.png",
+   "caption": "Eq. (1), p.3: 모형 편차 ε_f^max = max_i sqrt(<‖F_w,i − <F_w,i>‖²>) (DP 4 개의 힘 표준편차 최대값 · 문턱 0.1 / 0.3 eV/Å)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    141,
+    557,
+    178
+   ],
+   "w": 1071,
+   "h": 155,
+   "dpi": 300,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 식 크롭"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eqS1",
+   "page": 1,
+   "file": "eq_S01_two_body_excess_entropy.png",
+   "caption": "SI Eq. (1), SI p.1: 2 체 과잉 엔트로피 S2 = −2πρk_B ∫[g ln g − g + 1] r² dr (ρ = Li 수밀도 · g = Li–Li RDF)",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    598,
+    512,
+    628
+   ],
+   "w": 1768,
+   "h": 126,
+   "dpi": 300,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 식 크롭"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p3-dp-descriptor-training",
+   "page": 3,
+   "file": "txt_p3_dp_descriptor_training.png",
+   "caption": "p.3: se_e2_a · rcut 7 Å (0.5 Å 부터 매끈) · embedding (25,50,100) · fitting (240,240,240) · 반복마다 6×10⁵ · 최종 8×10⁶ 스텝",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    334.5,
+    298,
+    548
+   ],
+   "w": 723,
+   "h": 594,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p3-trust-thresholds",
+   "page": 3,
+   "file": "txt_p3_trust_thresholds.png",
+   "caption": "p.3: 세 무리 분류 · 문턱 0.1 / 0.3 eV/Å",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    217.5,
+    557,
+    457
+   ],
+   "w": 715,
+   "h": 666,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p3-dft-labelling",
+   "page": 3,
+   "file": "txt_p3_dft_labelling_settings.png",
+   "caption": "p.3: VASP PBE · ENCUT 1000 eV · k 간격 0.16 Å⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    563.5,
+    557,
+    648
+   ],
+   "w": 715,
+   "h": 235,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p4-no-valence-iterations",
+   "page": 4,
+   "file": "txt_p4_no_valence_iterations.png",
+   "caption": "p.4: 원자가 균형 제약 없음 (명시) · 조성 범위 LixPySz 1≤x≤20,1≤y≤10,1≤z≤20 · 초기 500 · 77 반복",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    143.5,
+    298,
+    383
+   ],
+   "w": 723,
+   "h": 666,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p4-rmse-13816",
+   "page": 4,
+   "file": "txt_p4_rmse_13816.png",
+   "caption": "p.4: DFT 라벨 13 816 · 반복 77 에서 >98 % · RMSE 38 meV/atom · 298 meV/Å · virial 203 meV/atom (Fig. S1 로 인용 — 실제 S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    47.5,
+    557,
+    310
+   ],
+   "w": 715,
+   "h": 731,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p5-lattice-ehull-check",
+   "page": 5,
+   "file": "txt_p5_lattice_ehull_check.png",
+   "caption": "p.5: '8 compositions' · 'ten systems' · 평균 1.1 % · 최대 4.4 % · Ehull 오차 +10.5 / ~17 / 33 meV/atom · '일관된 부호'",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    166.5,
+    298,
+    335
+   ],
+   "w": 723,
+   "h": 469,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p6-128-aimd900-22",
+   "page": 6,
+   "file": "txt_p6_128_aimd900_22.png",
+   "caption": "p.6: 47 안정 + 81 준안정 = 128 · AIMD 900 K 40 ps · 22 개 (Table S4)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    47.5,
+    298,
+    179
+   ],
+   "w": 723,
+   "h": 367,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p6-band-gap-12",
+   "page": 6,
+   "file": "txt_p6_band_gap_12.png",
+   "caption": "p.6: Eg > 1 eV 12 개 (PDOS 를 'Fig. S1' 로 인용 — 실제 S3)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    178.5,
+    298,
+    262
+   ],
+   "w": 723,
+   "h": 233,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p6-esw-li16p2s5",
+   "page": 6,
+   "file": "txt_p6_esw_li16p2s5.png",
+   "caption": "p.6: ESW 서술 · Li16P2S5 0.00–0.94 V",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    370.5,
+    557,
+    537
+   ],
+   "w": 715,
+   "h": 463,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p7-erea-cathodes",
+   "page": 7,
+   "file": "txt_p7_erea_cathodes.png",
+   "caption": "p.7: Erea LiCoO2 ≈ −500 · 새 상 ≈ −350 · Li7P3S11–LFP −133 meV/atom",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    539.5,
+    298,
+    719
+   ],
+   "w": 723,
+   "h": 500,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p7-elastic-refs",
+   "page": 7,
+   "file": "txt_p7_elastic_refs.png",
+   "caption": "p.7: 기준 Li7P3S11 21.9 · Li3PS4 29.5 GPa (ref. 30)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    635.5,
+    557,
+    718.5
+   ],
+   "w": 715,
+   "h": 231,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p8-modulus-monroe-newman",
+   "page": 8,
+   "file": "txt_p8_modulus_monroe_newman.png",
+   "caption": "p.8: E Li7PS6 84.4 · Li16P2S5 65.4 · Li5P1S4 42.4 GPa · Monroe–Newman 을 E 로 인용",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    47.5,
+    298,
+    179
+   ],
+   "w": 723,
+   "h": 367,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p8-pugh-plastic-claim",
+   "page": 8,
+   "file": "txt_p8_pugh_plastic_claim.png",
+   "caption": "p.8: Pugh 1.75 · 'majority' · 'excellent plastic deformability' 주장",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    262.5,
+    298,
+    453
+   ],
+   "w": 723,
+   "h": 530,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p8-sigma-rt-gt1",
+   "page": 8,
+   "file": "txt_p8_sigma_rt_gt1.png",
+   "caption": "p.8: '선별 후보는 1 mS/cm 넘음' (표 1 은 넷이 아래)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    633.5,
+    298,
+    728.5
+   ],
+   "w": 723,
+   "h": 265,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p9-static-0K-descriptor",
+   "page": 9,
+   "file": "txt_p9_static_0K_descriptor.png",
+   "caption": "p.9: 0 K V · CSM 을 'Fig. S3' 으로 인용 (실제 S6)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    488.5,
+    298,
+    596
+   ],
+   "w": 723,
+   "h": 300,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p10-vdos-linear",
+   "page": 10,
+   "file": "txt_p10_vdos_linear.png",
+   "caption": "p.10: 저주파 VDOS 선형 → '액체 같은' 동역학 · 300/500 K",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    155.5,
+    298,
+    370
+   ],
+   "w": 723,
+   "h": 597,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p10-conclusion-128-on-hull",
+   "page": 10,
+   "file": "txt_p10_conclusion_128_on_hull.png",
+   "caption": "p.10 결론: '128 개가 볼록 껍질 위' (81 개는 준안정)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    573.5,
+    298,
+    609
+   ],
+   "w": 723,
+   "h": 99,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p10-data-availability",
+   "page": 10,
+   "file": "txt_p10_data_availability.png",
+   "caption": "p.10: 자료 공개 = SI 뿐 (DP 모형 · DFT 자료 링크 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    429.5,
+    557,
+    513
+   ],
+   "w": 715,
+   "h": 232,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p10-ai-schematic",
+   "page": 10,
+   "file": "txt_p10_ai_schematic.png",
+   "caption": "p.10: 그림 1 도식 일부를 생성형 AI 로 만듦 (저자 밝힘)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    645.5,
+    557,
+    669
+   ],
+   "w": 715,
+   "h": 66,
+   "dpi": 200,
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "si-p1-aimd-methods",
+   "page": 1,
+   "file": "txt_si_p1_aimd_methods.png",
+   "caption": "SI p.1: AIMD NVT 2 fs Nosé–Hoover 80 ps · ENCUT 400 eV · Γ 점 · 스핀 없음 · 300 K 외삽",
+   "rotated_deg": 0,
+   "bbox": [
+    88,
+    465.5,
+    512,
+    575
+   ],
+   "w": 1179,
+   "h": 305,
+   "dpi": 200,
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [
+  {
+   "kind": "figure",
+   "label": "S4",
+   "keys": [
+    "fS4",
+    "fS4p11"
+   ],
+   "pages": [
+    9,
+    11
+   ],
+   "files": [
+    "fig_S4.png",
+    "fig_S4_p11.png"
+   ],
+   "src": [
+    "14. Sup Ternary sulfide MLIP structure search.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "14. Ternary sulfide MLIP structure search.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "14. Sup Ternary sulfide MLIP structure search.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
