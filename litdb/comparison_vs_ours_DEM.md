@@ -3575,6 +3575,11 @@
 > · 우리 쪽: 메모 3.2 후보 A (강체 AM + SE 한 속도장) 와 **물리 짝은 같고 결합 위치가 다르다** — 이 논문은 MPM 외곽의 경계 입자 ↔ DEM 벽 (분할) · 후보 A 는 격자 노드에서 강체가 힘 · 토크를 받음 (단일 · `hu2018_mls_mpm_cpic_two_way_rigid_coupling` 꼴).
 > · ⛔ 분말 압축 · 고압 준정적 · 조밀 다입자 선례 0 · 수렴 시험 없음 · 약결합 안정은 경계 입자를 몸 안쪽 δ 로 옮겨 땜질 · 둘째 블록 회전각 평균 절대 오차 6.3° 로 Jiang 외 (5.0°) 보다 크다 [판독 + 카드 산술] · 빔 예제 속도 본문 −0.01 cm/s ↔ 그림 1 cm/s.
 
+> 2026-12-18 추가 — `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` [Quach25MxD] (EPJ Web Conf. 340, 09021, 2025 · Powders & Grains 2025 · 학회 4 쪽 · 2D 명시 MPM (MUSL · FLIP–PIC · 3 차 B-spline) 물질점마다 3D 3 주기 DEM 셀 (강체 구 · 점성 감쇠 마찰 접촉 + 탄성-취성 결합) · Love–Weber + 운동 응력 · CHCL) — **계층 (FE²-꼴) MPM×DEM 의 공개 선례 · 두 척도 모두 관성** · 예제 = 응집 '눈 같은' 기둥 붕괴 하나 (높이 2.4 m · d 370 µm · 550 kg/m³ [인쇄]) · 정성 대조만.
+> · ★ 셀이 큰 전단으로 일그러져 최소 치수 ≈ 입경이 되면 CHCL 이 대표성을 잃어 계산을 멈췄다 (p.3 [인쇄]) — '계층 균질화가 어디서 깨지나' 의 문헌 문장 · 걸음 맞춤 Δt^MPM = Σδt · Δt^MPM = Q_h d_min/|ḣ_p|_sup · 요동 응력은 마지막 Q_σΔt^MPM 회귀 끝값 (Q 값 · 계수 · 격자 · 셀 입자 수 전부 [미확인]).
+> · 우리 쪽: 이 논문 MPM = 거시 연속체 (구성식 = DEM 셀) · 우리 MPM = 입자 해상 — 역할이 반대 · DEM↔연속체 세 꼴 (분할 [Singer22] · 한 번 인계 (우리 scaffold · PyCompact) · 계층 [Quach25MxD]) 의 셋째 · 우리 계 (AM 4–12 배 큰 입자 · 펠릿 두께 ≈ 입경 수십 배) 는 척도 분리가 약해 계층 꼴의 근거로 쓰지 않는다 [카드 추론].
+> · ⛔ 압축 · 탈압 · 준정적 0 · 값 전이 0 · 수렴 · 정량 검증 0 (결론 'validated' 는 정성) · 식 (3) 인쇄 꼴 δt = Q_t π √(k_n/m_min) 차원 틀림 (√(m/k) 로 읽어야 [카드 산술]) · 2D 거시 ↔ 3D 셀 면 밖 처리 미기재.
+
 ## D. 패킹 / Furnas dip — DEM·기하 소유, 소성 MPM 불가
 > ★ **할라이드 cross-check (Varkey ↔ Kim 2025):** Varkey 2026 (할라이드 Li₃YBrCl₆) = 할라이드 *압밀/σ* (E=10.58 →
 > stiffer → floor 21/37 %); **Kim 2025 (할라이드 Li₂ZrCl₆ LZC) = 할라이드 *계면 kinetics*** (bulk σ 0.51 < LPSCl
