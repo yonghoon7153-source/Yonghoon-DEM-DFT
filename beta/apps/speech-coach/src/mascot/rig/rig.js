@@ -1,6 +1,7 @@
 // A2 원화의 등록 좌표를 보존한다. 물리는 초 단위이며 캔버스 픽셀 수에 의존하지 않는다.
 import { paintFace } from "./features.js";
 import { geometry, mapper, layout, turnOf, keyedParts } from "./deform.js";
+import { TurnHair, trim } from "./turnHair.js";
 import { software } from "./software.js";
 const clamp = (x, lo = 0, hi = 1) => Math.min(Math.max(lo, x), hi),
   mix = (a, b, t) => a + (b - a) * t;
@@ -21,40 +22,74 @@ class Spring {
     this.p += this.v * h;
   }
 }
+// 바람만 따로 적분해 회전 중 감쇠해도 자세에서 오는 탄성과 초기 정렬은 유지한다.
+class HairSpring extends Spring {
+  constructor(freq, drag) {
+    super(freq, drag);
+    this.air = new Spring(freq, drag);
+  }
+}
+
 class Physics {
   constructor() {
-    this.a = new Spring(11.8, 0.61);
-    this.b = new Spring(8.95, 0.58);
-    this.c = new Spring(14.7, 0.6);
-    this.d = new Spring(20, 0.62);
+    this.a = new HairSpring(11.8, 0.61);
+    this.b = new HairSpring(8.95, 0.58);
+    this.c = new HairSpring(14.7, 0.6);
+    this.d = new HairSpring(20, 0.62);
     this.e = new Spring(9.3, 0.66);
     this.drape = new Spring(12.6, 0.79);
     this.prev = null;
+    this.turn = new TurnHair();
   }
   update(p, t, dt) {
     const gain = p.hair,
       drive = 3.8 * p.z + 2.5 * p.x + 2.65 * p.body;
     const velocity = this.prev === null ? 0 : clamp((drive - this.prev) / Math.max(0.002, dt), -660, 660);
+    const turn = this.turn;
+    const delta = turn.update(p, dt);
+    // 회전분만 평형점으로 옮긴 뒤 원화 좌표에서 관성을 한 번만 적용한다.
+    // 명찰과 옷자락은 원래 속도를 사용한다.
+    const hairVelocity = this.prev === null ? 0
+      : clamp((drive - this.prev - delta) / Math.max(0.002, dt), -660, 660);
+    this.a.p += trim.mid * delta;
+    this.b.p += trim.tip * delta;
+    this.c.p += trim.lock * delta;
+    this.d.p += trim.fringe * delta;
     this.prev = drive;
     let n = Math.max(1, Math.ceil(dt * 120)),
       h = dt / n,
       air = 3.2 * Math.sin(t * 2.13) + 2.25 * Math.cos(t * 3.51 + 0.4);
     for (let j = 0; j < n; j++) {
-      this.a.step(-0.012 * velocity + 0.296 * drive + air, h);
+      this.a.step(-0.012 * hairVelocity + trim.mid * drive + air, h);
       this.b.step(this.a.p * 1.36 + 0.108 * drive + air * 1.32, h);
-      this.c.step(-0.004 * velocity + 0.237 * drive + air * 0.65, h);
-      this.d.step(-0.0004 * velocity + 0.035 * drive + air * 0.15, h);
+      this.c.step(-0.004 * hairVelocity + trim.lock * drive + air * 0.65, h);
+      this.d.step(-0.0004 * hairVelocity + trim.fringe * drive + air * 0.15, h);
+      this.a.air.step(air, h);
+      this.b.air.step(this.a.air.p * 1.36 + air * 1.32, h);
+      this.c.air.step(air * 0.65, h);
+      this.d.air.step(air * 0.15, h);
       this.e.step(-p.body * 0.65 - 0.013 * velocity, h);
       this.drape.step(-p.body * 0.28 + this.e.p * 0.25 - 0.003 * velocity, h);
     }
+    turn.release(
+      this.a.p + turn.drift("mid", this.a.air.p),
+      this.b.p + turn.drift("tip", this.b.air.p),
+      dt,
+    );
     return {
-      mid: clamp(this.a.p * gain, -35, 41),
-      tip: clamp(this.b.p * gain, -54, 71),
-      lock: clamp(this.c.p * gain, -24, 24),
-      fringe: clamp(this.d.p * gain, -4.7, 4.7),
+      mid: clamp(turn.lastMid * gain, -35, 41),
+      tip: clamp(turn.lastTip * gain, -54, 71),
+      lock: clamp((this.c.p + turn.lockX + turn.drift("lock", this.c.air.p)) * gain, -24, 24),
+      fringe: clamp((this.d.p + turn.fringeX + turn.drift("fringe", this.d.air.p)) * gain, -4.7, 4.7),
       pin: clamp(this.e.p, -8, 8),
       drape: clamp(this.drape.p, -5.5, 5.5),
-      wind: air * gain * 0.3,
+      wind: (air + turn.drift("wind", air)) * gain * 0.3,
+      sideX: turn.sideX * gain,
+      sideY: turn.sideY * gain,
+      midY: turn.midY * gain,
+      tipY: turn.tipY * gain,
+      lockY: turn.lockY * gain,
+      fringeY: turn.fringeY * gain,
     };
   }
 }

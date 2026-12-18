@@ -43,12 +43,13 @@ export const layout = {
 };
 
 export const isBody = (k) => k === "torso" || k === "lining" || k === "neck" || k === "tag";
+export const headAngle = (p) => ((p.z * 0.63 + p.body * 0.115) * Math.PI) / 180;
 export function mapper(p, d, scratch) {
   const q = turnOf(p.x),
     toward = 1 - q,
     breath = p.breath - 0.5,
     pitch = p.y / 16;
-  const ax = ((p.z * 0.63 + p.body * 0.115) * Math.PI) / 180,
+  const ax = headAngle(p),
     ca = Math.cos(ax),
     sa = Math.sin(ax);
   const lean = p.body * 2.25,
@@ -166,21 +167,25 @@ export function mapper(p, d, scratch) {
       v -= bend * Math.min(6, Math.abs(d.tip)*.21);
       u += toward * (11 * smooth(127, 311, y) + 33 * b) + wave + sa * 164 * b;
       v += d.wind * b + 0.087 * wave + pitch * 12 * b;
+      v += (d.midY ?? 0) * b * (1 - tip) + (d.tipY ?? 0) * tip;
     } else {
       // 선을 나눈 패널의 경계와 무관하게 같은 뿌리에서 변형한다.
       const left = x < 649;
       const outer = left ? smooth(617,553,x) : smooth(783,840,x);
       const curl = smooth(428,776,y);
       const flick = smooth(300,445,y) * (1 - outer) * smooth(550,459,y);
-      const lock = d.lock + sa * 108 + (1 - 2 * smooth(568,744,x)) *
+      // 가닥 경계에 있는 정점도 같은 좌표로 움직이도록 파츠 이름 대신 위치로 보간한다.
+      const sideWeight = 1 - 2 * smooth(568,744,x);
+      const lock = d.lock + sa * 108 + sideWeight *
         (d.wind * 1.35 + 0.085 * (d.mid - d.lock) * smooth(505,766,y));
-      u += curl * lock + d.fringe * flick;
+      u += curl * (lock + sideWeight * (d.sideX ?? 0)) + d.fringe * flick;
       const curtain = smooth(.1,1,q)*smooth(771,862,x)*smooth(955,880,x)*smooth(278,458,y)*smooth(604,481,y);
       u -= 22 * curtain;
       // Keep a tapered bang from cutting into the specular highlight on a turn.
       const tip = smooth(740,808,x) * smooth(850,819,x) * smooth(348,436,y) * smooth(492,445,y);
       u += tip * (1.5 + 3.2*q);
       v -= tip * (6 + 14*q);
+      v += ((d.lockY ?? 0) + sideWeight * (d.sideY ?? 0)) * curl + (d.fringeY ?? 0) * flick;
       v += curl * (d.lock * 0.086 + pitch * 9) + flick * (0.45*d.wind + 0.19*d.fringe);
     }
     const facial = k === "face" || k === "paint";
