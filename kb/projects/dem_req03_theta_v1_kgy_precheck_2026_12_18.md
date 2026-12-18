@@ -3,7 +3,7 @@ title: "DEM 요청문 03 θ V1 (kgy) — 다시 돌리기 전 확인 블록 (리
 date: 2026-12-18
 updated: 2026-12-18
 tags: [wad, dem, grain-boundary, lpscl, uma, theta, kgy, block, precheck]
-status: 블록 · 가짜 HOME 시험 끝 (GS-0 · 12-18) — V1 한 번 앞에 사용자가 붙임
+status: 블록 · 가짜 HOME 시험 끝 (GS-0 · 12-18 · 지문 9d8313824698848b) — V1 한 번 앞에 사용자가 붙임
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -32,7 +32,8 @@ GPU 는 표본 셋을 보여 주기만 해요 (실행기 문 = 합계 ≤ 8,000 
 
 ## 차례 (사용자 · kgy)
 
-1. S0-5 '지금 멈춤': `touch $HOME/work/runs/li2s_s05_kgy_run1/PAUSE_NOW` → S0-5 감시 화면에 `잠깐 멈춤` (PHASE=PAUSED) 이 뜰 때까지 (길어야 EXIT_WAIT 900 초).
+1. S0-5 가 아직 돌면 '지금 멈춤': `touch $HOME/work/runs/li2s_s05_kgy_run1/PAUSE_NOW` → S0-5 감시 화면에 `잠깐 멈춤` (PHASE=PAUSED) 이 뜰 때까지 (길어야 EXIT_WAIT 900 초) ·
+   이미 끝났거나 (PHASE=END) 멈춰 있으면 (PHASE=STOP) 이 단계는 건너뛰어요 — 확인 블록이 그 상태도 받고, 마지막 줄에 V1 뒤 할 일 (시작 블록 다시 · 회수 블록 · 화면 보내기) 을 붙여요.
 2. 아래 확인 블록 → 마지막 줄이 `✅ 확인 끝` 일 때만 다음.
 3. §2 제출 블록 (지문 `64cada50fa499a28`) → θ 감시 화면에서 끝 (`RC 0` · 봉인) 까지.
 4. S0-5 시작 블록을 그대로 다시 (지문 `f70078e5d6c0692f` · `kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md`) — 기록된 잡은 건너뛰고 멈춘 잡은 이어 돌아요.
@@ -43,9 +44,13 @@ GPU 는 표본 셋을 보여 주기만 해요 (실행기 문 = 합계 ≤ 8,000 
 set +H; echo "kgy — θ V1 앞 확인: 검사용 (읽기만 · run 아님 · 15 초쯤 · 자동 종료) — 바꾸는 것 없음"
 ( IFS=$' \t\n'; RUNS=$HOME/work/runs; L5=$RUNS/li2s_s05_kgy_run1; VID=gbthv1_20261218_091154; VS=a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e; bad=0; warn=0
   no() { echo "  ⛔ $*"; bad=$((bad+1)); }
-  echo "== ① Li2S S0-5 잠깐 멈춤"
-  P=$(sed -n 's/^PHASE=//p' "$L5/state.txt" 2>/dev/null)
-  if [ -s "$L5/PAUSED.txt" ] && [ ! -L "$L5/PAUSED.txt" ] && [ "$P" = PAUSED ]; then echo "  ✓ 잠깐 멈춤 (PHASE=PAUSED · $(sed -n 2p "$L5/PAUSED.txt" | cut -c1-70))"; else no "S0-5 가 잠깐 멈춤이 아니다 (PHASE=${P:-없음}) — PAUSE_NOW 뒤 S0-5 감시에 '잠깐 멈춤' 이 뜰 때까지 기다려요"; fi
+  echo "== ① Li2S S0-5 — 잠깐 멈춤 (또는 이미 끝 · 멈춤)"
+  P=$(sed -n 's/^PHASE=//p' "$L5/state.txt" 2>/dev/null); nx=""
+  reg() { [ -s "$L5/$1" ] && [ ! -L "$L5/$1" ]; }
+  if [ "$P" = PAUSED ] && reg PAUSED.txt; then echo "  ✓ 잠깐 멈춤 (PHASE=PAUSED · $(sed -n 2p "$L5/PAUSED.txt" | cut -c1-70))"; nx="V1 끝난 뒤 S0-5 시작 블록을 다시"
+  elif [ "$P" = END ] && reg END.txt; then echo "  ✓ S0-5 는 이미 끝 (PHASE=END · 멈춤 요청은 쓰이지 않음)"; nx="V1 끝난 뒤 S0-5 는 다시 시작하지 말고 회수 블록"
+  elif [ "$P" = STOP ] && reg STOPPED.txt; then echo "  ✓ S0-5 는 멈춰 있음 (PHASE=STOP · $(sed -n 1p "$L5/STOPPED.txt" | cut -c1-70))"; nx="V1 끝난 뒤 S0-5 는 그 감시 화면을 먼저 보내 주세요"
+  else no "S0-5 가 아직 돈다 (PHASE=${P:-없음}) — PAUSE_NOW 뒤 S0-5 감시에 '잠깐 멈춤' 이 뜰 때까지 기다려요"; fi
   if tmux has-session -t =li2s_s05 2>/dev/null; then no "tmux li2s_s05 가 아직 있다"; else echo "  ✓ tmux li2s_s05 없음"; fi
   q=$(pgrep -u "$(id -u)" -x 'pw\.x|neb\.x|mpirun' | wc -l); if [ "$q" = 0 ]; then echo "  ✓ 우리 QE 프로세스 0"; else no "우리 QE 프로세스 $q 개가 아직 돈다"; fi
   echo "== ② GPU (5 초 간격 셋 · 실행기 문 = 합계 ≤ 8000 MiB · 사용률 ≤ 30 % · 보기만)"
@@ -66,14 +71,14 @@ set +H; echo "kgy — θ V1 앞 확인: 검사용 (읽기만 · run 아님 · 15
   if tmux has-session -t =gbthv1 2>/dev/null; then no "tmux gbthv1 가 있다"; else echo "  ✓ tmux gbthv1 없음"; fi
   echo "== ⑤ 판정"
   if [ "$bad" != 0 ]; then echo "⛔ 걸림 $bad 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
-  elif [ "$warn" != 0 ]; then echo "✅ 확인 끝 (GPU ⚠ $warn — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = §2 블록 (지문 64cada50fa499a28)"
-  else echo "✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28)"; fi )
+  elif [ "$warn" != 0 ]; then echo "✅ 확인 끝 (GPU ⚠ $warn — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = §2 블록 (지문 64cada50fa499a28) · $nx"
+  else echo "✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28) · $nx"; fi )
 ```
 
 ## 성공하면 화면
 
 `== ①` … `== ⑤` 다섯 줄 머리 · ① 셋 다 ✓ · ② 표본 셋 · ③ ✓ · ④ 09:07 런 (`gbthv1_20261218_090711` · GPU 문 멈춤) 은 '실패 기록 (RC=2 · 봉인 없음 · 허용)' 으로 나와요 ·
-마지막 줄 `✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28)`.
+마지막 줄 `✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28) · V1 끝난 뒤 S0-5 시작 블록을 다시` (S0-5 가 이미 끝이면 '… 회수 블록').
 
 ## 못 하는 것
 
@@ -87,6 +92,7 @@ set +H; echo "kgy — θ V1 앞 확인: 검사용 (읽기만 · run 아님 · 15
 `tools/wad/test_theta_v1_kgy_precheck.sh` — 블록을 이 문서의 첫 `bash` 울타리에서 그대로 읽어 가짜 HOME (가짜 `nvidia-smi` · `tmux` · 이름이 `pw.x` 인 프로세스) 에서 돌려요 · 시험 상수 `VS` 만 가짜 봉인 지문으로 바꿔요.
 양성 (통과 · GPU ⚠) 과 음성 (멈춤 아님 · 멈춤 표지 링크 · tmux 남음 · QE 남음 · 봉인 없음 · 링크 봉인 · 다른 지문 · 다른 봉인 폴더 · 성공 기록만 (RC=0 · 옆 sha · 봉인 끝) · done 없음 · 꼴 다른 done · tmux gbthv1) 을 다 봐요.
 
-- 결과 (12-18 · PID 이름공간): **통과 28/28** · **변이 21/21 빨강** (`--mutate` · 검사 자리마다 하나) · HOME 이 바뀌면 빨강 (읽기만 검사 · 사례마다 앞뒤 파일 목록 대조).
+- 결과 (12-18 · PID 이름공간): **통과 34/34** · **변이 25/25 빨강** (`--mutate` · 검사 자리마다 하나) · HOME 이 바뀌면 빨강 (읽기만 검사 · 사례마다 앞뒤 파일 목록 대조) · 블록 지문 `9d8313824698848b`
+  (첫 판 `0b2f73e282c04702` 은 28/28 · 21/21 — 그 판은 S0-5 가 이미 끝 (END) · 멈춤 (STOP) 이어도 '아직 돈다' 로 걸어서, 그 두 상태를 받게 고침 · p05 · p06 · n01e–h 더함).
 - 같은 뜻 변이 하나는 뺐어요 — 블록 첫머리 `IFS=$' \t\n'` 를 지워도 결과가 같아요 (블록에 IFS 를 타는 풀이가 없음 · n15 가 붙이는 셸의 `IFS=$'\n\t'` 에서도 같은 결과를 봐요 · 방어로 둔 줄).
 - 화면 (가짜 HOME 한 번 · 위 '성공하면 화면' 과 같음): ① ✓ 셋 · ② 표본 셋 ✓ · ③ ✓ · ④ 09:07 런 '실패 기록 (RC=2 · 봉인 없음 · 허용)' · `✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28)`.

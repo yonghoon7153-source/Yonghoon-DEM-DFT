@@ -78,7 +78,7 @@ chk() { local id=$1 d=$2; shift 2; TOT=$((TOT+1))
 
 cases() {   # cases <블록 글>
   local B=$1 R
-  mk_home; run_block "$B"; chk p01 "정상 — 확인 끝 · ⚠ 없음 · 09:07 런은 실패 기록 (RC=2) 허용" eval 'ok_pass && ! has "⚠" && has "실패 기록 (RC=2 · 봉인 없음 · 허용)" && has "✓ gbthv1_20261218_091154 봉인 = 일반 파일"'
+  mk_home; run_block "$B"; chk p01 "정상 — 확인 끝 · ⚠ 없음 · 09:07 런은 실패 기록 (RC=2) 허용" eval 'ok_pass && ! has "⚠" && has "실패 기록 (RC=2 · 봉인 없음 · 허용)" && has "✓ gbthv1_20261218_091154 봉인 = 일반 파일" && has "V1 끝난 뒤 S0-5 시작 블록을 다시"'
   mk_home; printf '3889, 13\n9100, 12\n3889, 13\n' > "$CUR/fake/smi"; run_block "$B"; chk p02 "GPU 메모리 문턱 위 표본 하나 — 확인 끝 + ⚠ 1 (걸림 아님)" eval 'ok_pass && has "GPU ⚠ 1"'
   mk_home; printf '3889, 31\n' > "$CUR/fake/smi"; run_block "$B"; chk p02b "GPU 사용률 31 % — ⚠ 3" eval 'ok_pass && has "GPU ⚠ 3"'
   mk_home; printf 'FAIL\n' > "$CUR/fake/smi"; run_block "$B"; chk p03 "nvidia-smi 실패 — ⚠ 3 (읽기 실패)" eval 'ok_pass && has "GPU ⚠ 3" && has "읽기 실패"'
@@ -86,10 +86,18 @@ cases() {   # cases <블록 글>
   mk_home; printf -- '-1, 13\n' > "$CUR/fake/smi"; run_block "$B"; chk p03c "꼴 밖 GPU 줄 (음수 · 셈은 문턱 안) — ⚠ (꼴 검사가 막음)" eval 'ok_pass && has "GPU ⚠ 3"'
   mk_home; rm -rf "$H/work/runs/gbthv1_20261218_090711"; run_block "$B"; chk p04 "무효 런 말고 θ 폴더 없음 — 확인 끝" eval 'ok_pass && has "무효 런 말고는 없음"'
   R=$H/work/runs
-  mk_home; R=$H/work/runs; printf 'PHASE=J\nSINCE=x\n' > "$R/li2s_s05_kgy_run1/state.txt"; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; run_block "$B"; chk n01 "S0-5 도는 중 (PAUSED 없음) — 걸림" eval 'ok_stop && has "잠깐 멈춤이 아니다 (PHASE=J)"'
-  mk_home; R=$H/work/runs; printf 'PHASE=J\n' > "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01b "PAUSED.txt 는 있는데 상태 PHASE=J — 걸림" eval 'ok_stop && has "잠깐 멈춤이 아니다"'
+  mk_home; R=$H/work/runs; printf 'PHASE=J\nSINCE=x\n' > "$R/li2s_s05_kgy_run1/state.txt"; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; run_block "$B"; chk n01 "S0-5 도는 중 (PAUSED 없음) — 걸림" eval 'ok_stop && has "아직 돈다 (PHASE=J)"'
+  mk_home; R=$H/work/runs; printf 'PHASE=J\n' > "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01b "PAUSED.txt 는 있는데 상태 PHASE=J — 걸림" eval 'ok_stop && has "아직 돈다"'
   mk_home; R=$H/work/runs; mv "$R/li2s_s05_kgy_run1/PAUSED.txt" "$CUR/p.txt"; ln -s "$CUR/p.txt" "$R/li2s_s05_kgy_run1/PAUSED.txt"; run_block "$B"; chk n01c "PAUSED.txt 가 링크 — 걸림" eval 'ok_stop'
   mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01d "state.txt 없음 — 걸림 (PHASE=없음)" eval 'ok_stop && has "PHASE=없음"'
+  mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; printf 'PHASE=END\n' > "$R/li2s_s05_kgy_run1/state.txt"; date > "$R/li2s_s05_kgy_run1/END.txt"; run_block "$B"
+  chk p05 "S0-5 이미 끝 (END) — 확인 끝 + V1 뒤 회수 블록" eval 'ok_pass && has "S0-5 는 이미 끝" && has "회수 블록"'
+  mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; printf 'PHASE=STOP\n' > "$R/li2s_s05_kgy_run1/state.txt"; echo "STOP 사유" > "$R/li2s_s05_kgy_run1/STOPPED.txt"; run_block "$B"
+  chk p06 "S0-5 멈춰 있음 (STOP) — 확인 끝 + 화면 먼저" eval 'ok_pass && has "S0-5 는 멈춰 있음" && has "감시 화면을 먼저"'
+  mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; printf 'PHASE=END\n' > "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01e "PHASE=END 인데 END.txt 없음 — 걸림" eval 'ok_stop && has "아직 돈다 (PHASE=END)"'
+  mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; printf 'PHASE=STOP\n' > "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01f "PHASE=STOP 인데 STOPPED.txt 없음 — 걸림" eval 'ok_stop'
+  mk_home; R=$H/work/runs; printf 'PHASE=END\n' > "$R/li2s_s05_kgy_run1/state.txt"; run_block "$B"; chk n01g "PAUSED.txt 만 있고 PHASE=END (END.txt 없음) — 걸림" eval 'ok_stop'
+  mk_home; R=$H/work/runs; rm "$R/li2s_s05_kgy_run1/PAUSED.txt"; printf 'PHASE=END\n' > "$R/li2s_s05_kgy_run1/state.txt"; date > "$CUR/e.txt"; ln -s "$CUR/e.txt" "$R/li2s_s05_kgy_run1/END.txt"; run_block "$B"; chk n01h "END.txt 가 링크 — 걸림" eval 'ok_stop'
   mk_home; echo li2s_s05 > "$CUR/fake/tmux"; run_block "$B"; chk n02 "tmux li2s_s05 남음 — 걸림" eval 'ok_stop && has "tmux li2s_s05 가 아직 있다"'
   mk_home; "$T/qbin/pw.x" 120 & QP=$!; run_block "$B"; kill "$QP" 2>/dev/null; wait "$QP" 2>/dev/null; QP=
   chk n03 "이름이 pw.x 인 우리 프로세스 — 걸림" eval 'ok_stop && has "우리 QE 프로세스 1 개가 아직 돈다"'
@@ -118,9 +126,13 @@ cases() {   # cases <블록 글>
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); }
-  mut "멈춤 표지 검사 끔" '[ -s "$L5/PAUSED.txt" ] && [ ! -L "$L5/PAUSED.txt" ] && [ "$P" = PAUSED ]' 'true'
-  mut "멈춤 표지 링크 허용" '[ ! -L "$L5/PAUSED.txt" ] && ' ''
-  mut "상태 PHASE 안 봄" ' && [ "$P" = PAUSED ]' ''
+  mut "잠깐 멈춤 검사 끔" 'if [ "$P" = PAUSED ] && reg PAUSED.txt; then' 'if true; then'
+  mut "표지 파일 링크 허용" 'reg() { [ -s "$L5/$1" ] && [ ! -L "$L5/$1" ]; }' 'reg() { [ -s "$L5/$1" ]; }'
+  mut "표지 파일 안 봄" 'reg() { [ -s "$L5/$1" ] && [ ! -L "$L5/$1" ]; }' 'reg() { true; }'
+  mut "상태 PHASE 안 봄 (잠깐 멈춤)" 'if [ "$P" = PAUSED ] && reg PAUSED.txt; then' 'if reg PAUSED.txt; then'
+  mut "끝 표지 안 봄" 'elif [ "$P" = END ] && reg END.txt; then' 'elif [ "$P" = END ]; then'
+  mut "멈춤 표지 안 봄" 'elif [ "$P" = STOP ] && reg STOPPED.txt; then' 'elif [ "$P" = STOP ]; then'
+  mut "끝이면 다음 할 일 안 바꿈" 'nx="V1 끝난 뒤 S0-5 는 다시 시작하지 말고 회수 블록"' 'nx="V1 끝난 뒤 S0-5 시작 블록을 다시"'
   mut "tmux li2s_s05 안 봄" 'if tmux has-session -t =li2s_s05 2>/dev/null; then' 'if false; then'
   mut "tmux 이름 정확 대조 끔" 'has-session -t =li2s_s05' 'has-session -t =li2s_s05_x'
   mut "QE 프로세스 안 셈" 'q=$(pgrep -u "$(id -u)" -x '"'"'pw\.x|neb\.x|mpirun'"'"' | wc -l)' 'q=0'
