@@ -72,4 +72,5 @@
 - 원문 문제 (카드 §10 에 10 건): '1 mS/cm 넘음' ↔ Table 1 넷 아래 · '128 개가 껍질 위' ↔ 81 준안정 · Table S3 131 줄 · 121–131 줄 σ900K 복사 · 최종 12 상 중 6 개 Table S3 에 없음 · Table S1/S2 셈 ↔ 본문 문장 · 기준 Ea 출처 혼합 · Pugh 'majority' 5/10 · Monroe–Newman 을 E 로 · 띠틈 두 벌 (Table S4 ↔ Table 1) · AIMD 길이 셋 · SI 그림 번호 넷 어긋남 · DP 모형 · 자료 미공개.
 - SI 누락: 없음 — SI 12 쪽이 본문 Data availability 설명과 맞는다. 저자가 처음부터 안 낸 것 (DP 모형 · DFT 자료 · CIF · 탄성 · HSE 설정) 은 사용자가 구할 파일이 아니다.
 - 크롭: 43 장 (도구 21 + 손 22 (문단 20 · 식 2) · 다시 자른 것 7: 표 다섯 tab_1 · tab_S1–S4 + 그림 둘 fig_S2 · fig_S6) — 도구가 표를 쪽 전체로 잡아 손으로 다시 잘랐다.
+- 12-18 카드 고침: 손 크롭 22 장을 다시 열어 8 장을 다시 잘랐다 (txt_p5_lattice_ehull_check · txt_p6_128_aimd900_22 · eq_01 · txt_p6_esw · txt_p8_modulus · txt_p8_sigma · txt_p9_static · txt_p10_ai). SI Fig. S4 의 Ea ± · 온도 범위 · Fig. 4b 막대 라벨은 그림 래스터 → 카드에서 [판독] 으로 표시 · E_rea −350 은 본문 글이라 [인쇄] 로 고침 · Fig. 5c 의 빠진 점은 0.44 eV (Li₁₆P₂S₅) [판독].
 - 커밋 꼬리: 시작 줄 커밋 (15d9038fc) 의 Co-Authored-By 에 모델 이름이 들어갔다 (프로토콜 §7 위반 · 이미 push 되어 고치지 않는다 · 이 편 다음 커밋부터 뺀다).

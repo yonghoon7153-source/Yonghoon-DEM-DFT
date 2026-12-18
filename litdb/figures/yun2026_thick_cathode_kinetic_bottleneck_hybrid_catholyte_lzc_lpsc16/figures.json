@@ -239,14 +239,15 @@
     303,
     478,
     555,
-    502
+    514.5
    ],
    "w": 1051,
-   "h": 101,
+   "h": 153,
    "dpi": 300,
    "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
    "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
-   "viewed": true
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (카드 고침): 글자 잘림은 없었으나 문장이 끊긴 채 끝나거나 (p2 · p3) 앞 문장 조각으로 시작해 (p7) 한 줄을 더해 문장 단위로 다시 자름 · 같은 열 폭 · 300 dpi"
   },
   {
    "key": "x02",
@@ -259,14 +260,15 @@
     303,
     526,
     555,
-    720
+    732
    ],
    "w": 1051,
-   "h": 809,
+   "h": 859,
    "dpi": 300,
    "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
    "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
-   "viewed": true
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (카드 고침): 글자 잘림은 없었으나 문장이 끊긴 채 끝나거나 (p2 · p3) 앞 문장 조각으로 시작해 (p7) 한 줄을 더해 문장 단위로 다시 자름 · 같은 열 폭 · 300 dpi"
   },
   {
    "key": "x03",
@@ -277,16 +279,17 @@
    "caption": "근거 문단: SEM 이진화 공극률 4.0 % → 2.8 % (본문 7쪽)",
    "bbox": [
     303,
-    169,
+    157.5,
     555,
     250
    ],
    "w": 1051,
-   "h": 338,
+   "h": 386,
    "dpi": 300,
    "src": "7. Deciphering kinetic bottlenecks thick cathodes hybrid catholyte.pdf",
    "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi)",
-   "viewed": true
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (카드 고침): 글자 잘림은 없었으나 문장이 끊긴 채 끝나거나 (p2 · p3) 앞 문장 조각으로 시작해 (p7) 한 줄을 더해 문장 단위로 다시 자름 · 같은 열 폭 · 300 dpi"
   },
   {
    "key": "x04",

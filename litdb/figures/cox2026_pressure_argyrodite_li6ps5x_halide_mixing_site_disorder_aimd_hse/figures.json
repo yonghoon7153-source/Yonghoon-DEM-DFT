@@ -1,0 +1,660 @@
+{
+ "slug": "cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+  "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Crystal structure of Li6PS5X (X = Cl or Br). a Fully ordered unit cell of Li6PS5X. b Crystallographic description of the Li-ion cages around the centrally positioned S2−.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.1,
+    313.9,
+    561.3,
+    709.5
+   ],
+   "w": 1089,
+   "h": 1650,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.764,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Inﬂuence of pressure on structure and formation energy. a Unit cell volume and b formation energy for Li6PS5X (X = Cl and/or Br) with 0% and 75% S2−/X−site exchange as a function of pressure. The formation energies were calculated with respective to the relevant binary precursors, i.e., LiX (X = Cl or Br), Li2S and P2S5.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    43.7,
+    546.5,
+    490.0
+   ],
+   "w": 2050,
+   "h": 1860,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.896,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Inﬂuence of pressure on local structure. Radial distribution functions, g(r), for a Li–Li in Li6PS5X (X = Cl or Br) with 0% S2−/X−site exchange at 0 K and b Li–Li, Li–S and Li–X in Li6PS5X with 0% and 75% S2−/X−site exchange at 600 K under pressures of 0, 3 and 10 GPa. Data for b are time averaged from production AIMD trajectories.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    43.7,
+    546.5,
+    655.3
+   ],
+   "w": 2050,
+   "h": 2549,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.882,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Inﬂuence of pressure on electronic struc- ture. Projected electronic density of states (DOS) for Li6PS5X (X = Cl or Br) with 75% S2−/X−site exchange as a function of pressure. Rows show the DOS at increasing pressures of 0, 1, 2, 3, 4 and 10 GPa (from top to bottom). The valence band maximum is set to 0 eV.",
+   "rotated_deg": 0,
+   "bbox": [
+    256.9,
+    41.8,
+    567.3,
+    653.8
+   ],
+   "w": 1294,
+   "h": 2551,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.797,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Inﬂuence of pressure on bandgap. Bandgaps for Li6PS5X (X = Cl and/or Br with a 0% and b 75% S2−/X−site exchange as a function of pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    43.7,
+    300.8,
+    457.5
+   ],
+   "w": 1114,
+   "h": 1725,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.9,
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 | Inﬂuence of pressure on Li-ion conductivity. Arrhenius plots of Li-ion conductivity for Li6PS5X with 75% S2−/X−site exchange as a function of pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    355.1,
+    43.7,
+    512.3,
+    655.3
+   ],
+   "w": 656,
+   "h": 2549,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.881,
+   "viewed": true
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 | Influence of pressure on Li-ion transport. a Pressure dependence of Li-ion conductivity at 600 K for Li6PS5X (X = Cl and/or Br) with 75% S2−/X−site exchange. Insufficient Li-ion diffusion events were observed for the 0% S2−/X−site exchanged systems at 600 K so the corresponding conductivities could not be calculated. b Pressure dependence of Li-ion activation energy (Ea) for Li6PS5X (X = Cl or Br) with 0% and 75% S2−/X−site exchange. The equivalent Ea values for Li6PS5Cl0.5Br0.5, Li6PS5Cl0.75Br0.25 and Li6PS5Cl0.25Br0.75 are given in Fig. S2.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    43.7,
+    300.8,
+    470.1
+   ],
+   "w": 1114,
+   "h": 1777,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.929,
+   "caption_fixed": "2026-12-18 litdb-curator: 자동 캡션이 중간에서 잘려 PDF 본문에서 전체 캡션으로 교체",
+   "viewed": true
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 | Inﬂuence of pressure on lattice dynamics. Partial vibrational density of states (g(ω)) for Li6PS5X (X = Cl or Br) with 0% S2−/X−site exchange at 0 and 10 GPa. PBC values are denoted by dashed vertical lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.5,
+    43.7,
+    516.5,
+    379.8
+   ],
+   "w": 1800,
+   "h": 1401,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.86,
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Projected electronic density of states for Li6PS5X (X = Cl or Br) with 0% site exchange as a function of pressure. The valence band maximum is set to 0 eV.",
+   "rotated_deg": 0,
+   "bbox": [
+    134.9,
+    237.2,
+    415.8,
+    709.5
+   ],
+   "w": 1171,
+   "h": 1969,
+   "dpi": 300,
+   "src": "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.86,
+   "caption_fixed": "2026-12-18 litdb-curator: 자동 캡션이 중간에서 잘려 SI 본문에서 전체 캡션으로 교체",
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Pressure dependence of Li-ion activation energy (Ea) for Li6PS5Cl0.5Br0.5, Li6PS5Cl0.75Br0.25 and Li6PS5Cl0.25Br0.75 with 0% and 75% S2⁻/X⁻ site exchange.",
+   "rotated_deg": 0,
+   "bbox": [
+    94.6,
+    66.0,
+    500.7,
+    448.9
+   ],
+   "w": 1693,
+   "h": 1596,
+   "dpi": 300,
+   "src": "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.936,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Phonon dispersion spectra of Li6PS5X (X = Cl and Br) at 0 and 10 GPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    530.2,
+    400.3
+   ],
+   "w": 1935,
+   "h": 1394,
+   "dpi": 300,
+   "src": "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "blank": 0.419,
+   "viewed": true
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 9,
+   "file": "eq_1.png",
+   "caption": "Eq. (1) ⟨r²(t)⟩ = 6Dt — AIMD MSD 로 확산계수 D (이어서 Nernst–Einstein 으로 σ)",
+   "bbox": [
+    300.0,
+    598.0,
+    566.0,
+    628.0
+   ],
+   "w": 1109,
+   "h": 126,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §8 이 인용하는 식 — 수동 크롭 · 12-18 QC 다시 자름 (오른쪽 식 번호 괄호 잘림)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 10,
+   "file": "eq_2.png",
+   "caption": "Eq. (2) PBC = ∫ω g(ω) dω / ∫g(ω) dω — phonon band centre (진동 DOS 1차 모멘트)",
+   "bbox": [
+    38.0,
+    182.0,
+    300.0,
+    214.0
+   ],
+   "w": 1092,
+   "h": 134,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §8 이 인용하는 식 — 수동 크롭",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p1_abstract_sigma_ea_range",
+   "page": 1,
+   "file": "txt_p1_abstract_sigma_ea_range.png",
+   "caption": "근거 문단: The Li-ion conductivities … for high-performance solid-state batteries",
+   "bbox": [
+    34.0,
+    378.0,
+    564.0,
+    472.9
+   ],
+   "w": 2209,
+   "h": 397,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p2_stack_pressure_20_100mpa",
+   "page": 2,
+   "file": "txt_p2_stack_pressure_20_100mpa.png",
+   "caption": "근거 문단: The application of external pressure is another … between the components",
+   "bbox": [
+    34.0,
+    123.4,
+    297.0,
+    165.8
+   ],
+   "w": 1097,
+   "h": 177,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p2_lattice_params_bulk_moduli",
+   "page": 2,
+   "file": "txt_p2_lattice_params_bulk_moduli.png",
+   "caption": "근거 문단: Examination of the pressure-dependent … Such reductions in lattice",
+   "bbox": [
+    301.0,
+    144.8,
+    564.0,
+    305.0
+   ],
+   "w": 1096,
+   "h": 668,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p3_formation_energy_slopes",
+   "page": 3,
+   "file": "txt_p3_formation_energy_slopes.png",
+   "caption": "근거 문단: exhibit negative formation energies below … lower polarisability",
+   "bbox": [
+    34.0,
+    583.9,
+    297.0,
+    712.0
+   ],
+   "w": 1097,
+   "h": 535,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p5_li_x_contraction",
+   "page": 5,
+   "file": "txt_p5_li_x_contraction.png",
+   "caption": "근거 문단: The Li–X RDFs allow … applied pressure",
+   "bbox": [
+    34.0,
+    262.6,
+    297.0,
+    369.2
+   ],
+   "w": 1097,
+   "h": 445,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p5_bandgap_ordered_disordered",
+   "page": 5,
+   "file": "txt_p5_bandgap_ordered_disordered.png",
+   "caption": "근거 문단: For the anion site ordered compositions … not expected to substantially",
+   "bbox": [
+    301.0,
+    144.8,
+    564.0,
+    315.7
+   ],
+   "w": 1096,
+   "h": 713,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p5_bandgap_disordered_drop_rise",
+   "page": 5,
+   "file": "txt_p5_bandgap_disordered_drop_rise.png",
+   "caption": "근거 문단: In contrast, the disordered compositions … practical solid-state batteries",
+   "bbox": [
+    301.0,
+    316.2,
+    564.0,
+    487.1
+   ],
+   "w": 1096,
+   "h": 713,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p5_sigma_ea_0gpa",
+   "page": 5,
+   "file": "txt_p5_sigma_ea_0gpa.png",
+   "caption": "근거 문단: Figure 6 presents Arrhenius … marginally",
+   "bbox": [
+    301.0,
+    669.6,
+    564.0,
+    744.1
+   ],
+   "w": 1096,
+   "h": 312,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p6_monotonic_ea_10gpa",
+   "page": 6,
+   "file": "txt_p6_monotonic_ea_10gpa.png",
+   "caption": "근거 문단: below that of Li … 0.22–0.26 eV at 10 GPa",
+   "bbox": [
+    34.0,
+    680.3,
+    297.0,
+    733.4
+   ],
+   "w": 1097,
+   "h": 222,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p8_conclusion_up_to_gpa",
+   "page": 8,
+   "file": "txt_p8_conclusion_up_to_gpa.png",
+   "caption": "근거 문단: Li-ion conductivities remain high … moderate compression",
+   "bbox": [
+    301.0,
+    573.2,
+    564.0,
+    604.9
+   ],
+   "w": 1096,
+   "h": 133,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p9_dft_pbesol_enumeration",
+   "page": 9,
+   "file": "txt_p9_dft_pbesol_enumeration.png",
+   "caption": "근거 문단: DFT calculations were performed … respectively, were used throughout",
+   "bbox": [
+    34.0,
+    455.4,
+    297.0,
+    626.3
+   ],
+   "w": 1097,
+   "h": 713,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p9_pressures_far_beyond_device",
+   "page": 9,
+   "file": "txt_p9_pressures_far_beyond_device.png",
+   "caption": "근거 문단: Structural optimisations were completed … pressure effects on argyrodites experimentally",
+   "bbox": [
+    34.0,
+    616.0,
+    297.0,
+    701.2
+   ],
+   "w": 1097,
+   "h": 356,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p9_aimd_52atom_finite_size",
+   "page": 9,
+   "file": "txt_p9_aimd_52atom_finite_size.png",
+   "caption": "근거 문단: Nose-Hoover … 2 fs timestep",
+   "bbox": [
+    301.0,
+    455.4,
+    564.0,
+    572.7
+   ],
+   "w": 1096,
+   "h": 490,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p10_data_availability",
+   "page": 10,
+   "file": "txt_p10_data_availability.png",
+   "caption": "근거 문단: Data Availability … reasonable request",
+   "bbox": [
+    34.0,
+    261.2,
+    297.0,
+    315.7
+   ],
+   "w": 1097,
+   "h": 228,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p3_li_li_0k_intercage",
+   "page": 3,
+   "file": "txt_p3_li_li_0k_intercage.png",
+   "caption": "근거 문단: increasing the external pressure results … impact the overall conductivity",
+   "bbox": [
+    301.0,
+    541.1,
+    564.0,
+    658.4
+   ],
+   "w": 1096,
+   "h": 490,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p5_vb_splitting_0pct_contradiction",
+   "page": 5,
+   "file": "txt_p5_vb_splitting_0pct_contradiction.png",
+   "caption": "근거 문단: As shown in Fig. 4, with increasing pressure … process.",
+   "bbox": [
+    301.0,
+    48.4,
+    564.0,
+    133.6
+   ],
+   "w": 1096,
+   "h": 356,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p8_phonon_hardening_li_pbc",
+   "page": 8,
+   "file": "txt_p8_phonon_hardening_li_pbc.png",
+   "caption": "근거 문단: dynamically stable … the Li ions for both",
+   "bbox": [
+    34.0,
+    573.2,
+    297.0,
+    679.9
+   ],
+   "w": 1097,
+   "h": 445,
+   "dpi": 300,
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트와 단독 열람으로 전부 열어 봄 — 첫·끝 줄 잘림·이웃 문단 없음 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

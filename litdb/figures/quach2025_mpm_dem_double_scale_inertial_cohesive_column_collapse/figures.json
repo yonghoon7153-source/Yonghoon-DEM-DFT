@@ -1,0 +1,592 @@
+{
+ "slug": "quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "quach2025_E1_main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Illustration of force laws between rigid spherical particles, neglecting viscous forces and using stiffness weights wc = wb = 1/2. (a) Normal force combines elastic contact re- pulsion and bond force canceling u0",
+   "rotated_deg": 0,
+   "bbox": [
+    50.7,
+    193.5,
+    293.7,
+    402.3
+   ],
+   "w": 1013,
+   "h": 871,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "blank": 0.943,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Relations across scales in a hierarchical MPM×DEM model. Each material point links to a periodic DEM cell, queried by ∇u over duration ∆tMPM, returning the average Cauchy stress via Love-Weber homogenization (shown without kinetic term here).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    76.5,
+    541.6,
+    186.5
+   ],
+   "w": 988,
+   "h": 460,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "blank": 0.835,
+   "manual_crop": "re-cropped by hand (2026-12-18, duet): tool crop spanned both columns and the running head; now graphic only, one column (or full width for Fig. 5); checked visually",
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Schematic of computing homogenized stress σ•• for a dynamic response over ∆tMPM. Black scatter: instantaneous DEM stress; red line: linear regression over the final fraction Qσ; red circle: interpolated value returned to MPM.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    76.5,
+    290.7,
+    197.0
+   ],
+   "w": 989,
+   "h": 503,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "blank": 0.931,
+   "manual_crop": "re-cropped by hand (2026-12-18, duet): tool crop spanned both columns and the running head; now graphic only, one column (or full width for Fig. 5); checked visually",
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Collapse of the column at different times with the velocity norm represented by the color scale. The elementary cells associated with two selected material points are shown: one within the shear band and the other above it. The diameter of the blue (resp. black) tubes in the cells indicates the magnitude of cohesive (resp. purely frictional) interactions between spheres.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    76.5,
+    541.6,
+    435.0
+   ],
+   "w": 988,
+   "h": 1495,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "blank": 0.898,
+   "manual_crop": "re-cropped by hand (2026-12-18, duet): tool crop spanned both columns and the running head; now graphic only, one column (or full width for Fig. 5); checked visually",
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Evolution of deviatoric strain rate (top line) and damage (bottom line) inside the column at different times.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    76.8,
+    541.6,
+    280.0
+   ],
+   "w": 2034,
+   "h": 847,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "blank": 0.876,
+   "manual_crop": "re-cropped by hand (2026-12-18, duet): tool crop spanned both columns and the running head; now graphic only, one column (or full width for Fig. 5); checked visually",
+   "viewed": true
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 1,
+   "file": "eq_01_mpm_weak_momentum.png",
+   "caption": "Equation (1), p.1: weak form of momentum conservation over material domain Ω (test function w*) — MPM macro solver. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    496.5,
+    541.6,
+    537.0
+   ],
+   "w": 988,
+   "h": 170,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "equation region rendered by hand (2026-12-18, duet) — text layer splits fractions/roots; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 2,
+   "file": "eq_02_love_weber_kinetic_stress.png",
+   "caption": "Equation (2), p.2: homogenized Cauchy stress of DEM cell p = −1/|det h_p| (Σ_k f_k⊗ℓ_k + Σ_n m_n ṙ_n⊗ṙ_n) — Love–Weber + kinetic term. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    294.5,
+    541.6,
+    340.2
+   ],
+   "w": 988,
+   "h": 191,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "equation region rendered by hand (2026-12-18, duet) — text layer splits fractions/roots; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 2,
+   "file": "eq_03_dem_timestep_qt_qn.png",
+   "caption": "Equation (3), p.2: DEM time step δt = Q_t π √(k_n/m_min) as printed, and δt ≤ Δt^MPM/Q_n. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    340.0,
+    427.0,
+    541.6,
+    467.0
+   ],
+   "w": 841,
+   "h": 167,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "equation region rendered by hand (2026-12-18, duet) — text layer splits fractions/roots; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 2,
+   "file": "eq_04_mpm_timestep_qh_defs.png",
+   "caption": "Equation (4) + surrounding definitions, p.2: Δt^MPM = Q_h d_min/|ḣ_p|_sup (limits cell deformation per MPM step); Q_t, Q_n regulate DEM stepping. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    463.5,
+    541.6,
+    557.5
+   ],
+   "w": 988,
+   "h": 392,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "equation region rendered by hand (2026-12-18, duet) — text layer splits fractions/roots; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq5-6",
+   "page": 3,
+   "file": "eq_05_06_strain_rate_damage.png",
+   "caption": "Equations (5)–(6), p.3: deviatoric strain rate ε̇_q (2D velocity-gradient form) and damage D(t) = 1 − N_b(t)/N_b(0). (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    696.5,
+    290.7,
+    775.0
+   ],
+   "w": 989,
+   "h": 328,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "equation region rendered by hand (2026-12-18, duet) — text layer splits fractions/roots; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "Abstract: CHCL from many periodic DEM cells at each material point; focus on two-way coupling and MPM/DEM time-step coordination; cohesive column collapse benchmark.",
+   "rotated_deg": 0,
+   "bbox": [
+    96.0,
+    261.0,
+    499.0,
+    386.0
+   ],
+   "w": 1680,
+   "h": 522,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p1_intro_inertial_novelty",
+   "page": 1,
+   "file": "txt_p1_intro_inertial_novelty.png",
+   "caption": "Intro: novelty = both MPM (macro) and DEM (grain) handle inertia; CHCL built concurrently; rate dependency would enhance it.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    577.4,
+    290.7,
+    687.0
+   ],
+   "w": 989,
+   "h": 458,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p1_mpm_2d_gracia",
+   "page": 1,
+   "file": "txt_p1_mpm_2d_gracia.png",
+   "caption": "Sec 2.1: 2D MPM algorithm after Gracia et al. 2019, in-house code on GitHub.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    411.0,
+    541.6,
+    498.0
+   ],
+   "w": 988,
+   "h": 363,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p1_mpm_musl_flip_bspline",
+   "page": 1,
+   "file": "txt_p1_mpm_musl_flip_bspline.png",
+   "caption": "Sec 2.1: MUSL time integration, FLIP–PIC blend for dissipation, cubic B-splines against cell-crossing instability.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    534.5,
+    541.6,
+    632.0
+   ],
+   "w": 988,
+   "h": 407,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p1_mpm_boundary_stability",
+   "page": 1,
+   "file": "txt_p1_mpm_boundary_stability.png",
+   "caption": "Sec 2.1: boundaries by DEM-like elastic-frictional contact (material points as disks); critical step from CFL, point overlap and rigid-body criteria.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    631.0,
+    541.6,
+    748.0
+   ],
+   "w": 988,
+   "h": 488,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p2_periodic_cell_h",
+   "page": 2,
+   "file": "txt_p2_periodic_cell_h.png",
+   "caption": "Sec 2.2 (cont.): tri-periodic cell, matrix h with nine degrees of freedom (Allen–Tildesley; Radjai–Voivret).",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    78.0,
+    290.7,
+    189.5
+   ],
+   "w": 989,
+   "h": 465,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p2_interaction_law",
+   "page": 2,
+   "file": "txt_p2_interaction_law.png",
+   "caption": "Sec 2.2: simplified Couture law (no bond damage): visco-damped frictional contacts + elastic-fragile bonds; state variables Ψc, Ψb; expressions not given.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    527.7,
+    290.7,
+    687.0
+   ],
+   "w": 989,
+   "h": 665,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p2_sec3_dt_sum",
+   "page": 2,
+   "file": "txt_p2_sec3_dt_sum.png",
+   "caption": "Sec 3: each MPM step deforms the DEM cell at rate ḣ and returns CHCL stress; Δt^MPM = Σ δt.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    723.7,
+    290.7,
+    800.0
+   ],
+   "w": 989,
+   "h": 319,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p2_rate_density",
+   "page": 2,
+   "file": "txt_p2_rate_density.png",
+   "caption": "Sec 3: kinetic term matters in very rapid deformation; both scales dynamic; material-point density follows |det h_p|.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    377.6,
+    541.6,
+    437.5
+   ],
+   "w": 988,
+   "h": 250,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p2_stress_regression",
+   "page": 2,
+   "file": "txt_p2_stress_regression.png",
+   "caption": "Sec 3: stress fluctuates in DEM cell under rapid loading → linear regression over last fraction Q_σ of Δt^MPM.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    556.5,
+    541.6,
+    655.5
+   ],
+   "w": 988,
+   "h": 414,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p2_stress_not_static",
+   "page": 2,
+   "file": "txt_p2_stress_not_static.png",
+   "caption": "Sec 3: returned stress is not static; some intra-step dynamics lost; in the example stress stabilises quickly (loading not fast).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    654.6,
+    541.6,
+    799.0
+   ],
+   "w": 988,
+   "h": 603,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p3_column_setup",
+   "page": 3,
+   "file": "txt_p3_column_setup.png",
+   "caption": "Sec 4: column height 2.4 m, snow-like calibration, mean particle diameter 370 µm, density 550 kg/m³, settles under self-weight first.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    288.0,
+    290.7,
+    361.5
+   ],
+   "w": 989,
+   "h": 307,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p3_cell_distortion_stop",
+   "page": 3,
+   "file": "txt_p3_cell_distortion_stop.png",
+   "caption": "Sec 4: shear-band cell distorts extremely, upper cell flattens; bonds lost faster in shear band; runs stopped when smallest cell dimension ≈ grain size.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    433.2,
+    290.7,
+    649.0
+   ],
+   "w": 989,
+   "h": 900,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p3_shear_bands",
+   "page": 3,
+   "file": "txt_p3_shear_bands.png",
+   "caption": "Sec 4: strain and damage localise in two inclined shear bands; softening via microstructure damage; quasi-rigid top; agrees with Gans [7] and [8].",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    539.0,
+    541.6,
+    697.5
+   ],
+   "w": 988,
+   "h": 662,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p3_conclusion_goal",
+   "page": 3,
+   "file": "txt_p3_conclusion_goal.png",
+   "caption": "Sec 5: foundation for double-scale model of cohesive geophysical flows; goal = implementation challenges.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.6,
+    735.7,
+    541.6,
+    799.0
+   ],
+   "w": 988,
+   "h": 265,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p4_future_work",
+   "page": 4,
+   "file": "txt_p4_future_work.png",
+   "caption": "Sec 5: future work — polydispersity, non-spherical grains, loose microstructures (stability risk); MPM mesh-size dependence; DEM cell distortion under high shear (modular transformation). Left column + right-column continuation stitched.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    611.6,
+    290.7,
+    687.0
+   ],
+   "w": 989,
+   "h": 443,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p4_conclusion_novelty",
+   "page": 4,
+   "file": "txt_p4_conclusion_novelty.png",
+   "caption": "Sec 5: in-house codes; affine deformation of three-periodic cells (not rigid walls); inertia at both scales unlike FEM×DEM; stability conditions; results.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.7,
+    327.5,
+    290.7,
+    608.0
+   ],
+   "w": 989,
+   "h": 1170,
+   "dpi": 300,
+   "src": "quach2025_E1_main.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-18, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "quach2025_E1_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

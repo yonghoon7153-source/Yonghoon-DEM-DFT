@@ -31,7 +31,7 @@
 
 ## g — 2D→3D 전이
 
-- [g] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | 2D 분말 SEM → Depth Anything V2 단안 깊이 높이맵 → Swin-T 가 형상 지표 6 개의 분위수 20 개를 예측 (합성 시험 R² 0.86–0.99) · FIB-SEM 658 입자와 중앙값 비교 — 신장도 0.589 ↔ 0.717 · 최대 지름 1.54 ↔ 1.25 µm | p10–p12 · Table 1 p24 · Table 2 p26 | [인쇄 · 카드 산술] | 합성 높이맵으로 학습 · 실측 3D 는 한 종 · 저자도 깊이 추정은 대용이라 함 (p36)
+- [g] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | 2D 분말 SEM → Depth Anything V2 단안 깊이 높이맵 → Swin-T 가 형상 지표 6 개의 분위수 20 개를 예측 (합성 시험 R² 0.86–0.99) · FIB-SEM 입자와 중앙값 비교 (FIB-SEM 입자 수는 원문에 없음 · 658 은 Fig. 5(g) 합성 시험 높이맵의 입자 수 — 12-18 2 차 검수) — 신장도 0.589 ↔ 0.717 · 최대 지름 1.54 ↔ 1.25 µm | p10–p12 · Table 1 p24 · Table 2 p26 | [인쇄 · 카드 산술] | 합성 높이맵으로 학습 · 실측 3D 는 한 종 · 저자도 깊이 추정은 대용이라 함 (p36)
 
 ## h — DEM에서 FE·MPM으로 넘긴 선례
 
@@ -55,7 +55,7 @@
 
 ## m — 받아들일 통찰
 
-- [m] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | **단계 5:** 같은 공정 · 같은 µ 에서 실제 형상 ↔ 부피 등가 구 압연 기공 ≈9–12 %p · µ 0.2–0.25 위로 완만 — 형상 표현이 압밀 하한을 정한다는 외부 정성 근거 | Fig. 11(b) · p32 | [판독 · 인쇄] | HC 강체 · 숫자 이식 없음
+- [m] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | **단계 5:** 같은 공정 · 같은 µ 에서 실제 형상 ↔ 부피 등가 구 압연 기공 ≈8.5–12 %p (12-18 2 차 검수: µ 1 ≈8.5) · µ 0.2–0.25 위로 완만 — 형상 표현이 압밀 하한을 정한다는 외부 정성 근거 | Fig. 11(b) · p32 | [판독 · 인쇄] | HC 강체 · 숫자 이식 없음
 - [m] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | **단계 0:** 보정 (35 % SC) 과 검증 (40 % SC) 분리 · 기공 = 펀치 10 곳 질량 · 두께 (식 1) — 그러나 검증 1 점이고 하중 조건 (변위 ↔ 압력) 이 어긋남 → 우리 등록 카드의 '조건' 칸 점검 사례 | p8 · p20 · Table 3 p32 | [인쇄] | —
 - [m] `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | **단계 6:** 탈압 절차 (힘 0 · 수렴 · 롤 1 µm 위) 를 적고 되돌아옴 숫자는 안 냄 — 우리 탈압 출력 항목 (두께 · 기공 회복) 을 따로 낼 이유 | p20 · p32 | [인쇄] | —
 

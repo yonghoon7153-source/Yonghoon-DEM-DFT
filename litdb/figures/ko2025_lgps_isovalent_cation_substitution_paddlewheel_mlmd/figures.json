@@ -534,41 +534,79 @@
    "key": "x2",
    "kind": "text",
    "label": "p13-dft-md-200-atoms-1d-diffusion",
-   "page": 13,
+   "page": 12,
    "file": "txt_p13_dft_md_200_atoms_1d_diffusion.png",
-   "caption": "PDF p.13 (원고 p.12): 200 원자 미만 DFT-MD 는 c 축 1D 확산 · 큰 MD 는 ab 방향도 활발 → MLMD 를 쓴 이유 (Figs. S2–S3)",
+   "caption": "PDF p.12–13 (원고 p.11–12): 문단 전체 — 확산 공간 크기와 전도도의 관계를 보려면 확산 속도가 필요 · 200 원자 미만 DFT-MD 는 c 축 1D 확산 · 큰 MD 는 ab 방향도 활발 → MLMD 를 쓴 이유 (Figs. S2–S3)",
    "rotated_deg": 0,
    "bbox": [
     72,
-    82.6,
+    605.2,
     526.5,
-    267.5
+    735.0
    ],
    "w": 1944,
-   "h": 821,
+   "h": 1343,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "parts_bbox": [
+    [
+     72,
+     605.2,
+     526.5,
+     735.0
+    ],
+    [
+     72,
+     82.6,
+     526.5,
+     267.5
+    ]
+   ],
+   "pages": [
+    12,
+    13
+   ],
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄이 문장 가운데 (than 200 atoms, …) 에서 시작 → 앞 쪽 p.12 의 문단 첫 줄 (To clarify the above hypothesis …) 부터 두 토막으로 다시 자름"
   },
   {
    "key": "x3",
    "kind": "text",
    "label": "p14-energy-barriers-ge-and-p-site",
-   "page": 14,
+   "page": 13,
    "file": "txt_p14_energy_barriers_ge_and_p_site.png",
-   "caption": "PDF p.14 (원고 p.13): Ea 본문 값 — C 0.0926 · Pb 0.0937 · Co 0.0948 · Ti 0.0961 · 순수 0.0965 eV (Table S1 은 Ti 0.0948 · Co 0.0961 로 둘이 바뀜) · P 자리 Ea 는 \"크게 안 바뀜\" (Table S2 는 Sb 0.0854 · Nb 0.0896)",
+   "caption": "PDF p.13–14 (원고 p.12–13): 문단 전체 — Fig. 2b · C 가 D 를 가장 많이 올림 · Ea 본문 값 C 0.0926 · Pb 0.0937 · Co 0.0948 · Ti 0.0961 · 순수 0.0965 eV (Table S1 은 Ti · Co 가 바뀜) · P 자리는 D · Ea 를 크게 안 바꿈",
    "rotated_deg": 0,
    "bbox": [
     72,
-    165.4,
+    705.8,
     526.5,
-    377.9
+    725.1
    ],
    "w": 1944,
-   "h": 936,
+   "h": 1343,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "parts_bbox": [
+    [
+     72,
+     705.8,
+     526.5,
+     725.1
+    ],
+    [
+     72,
+     82.6,
+     526.5,
+     377.9
+    ]
+   ],
+   "pages": [
+    13,
+    14
+   ],
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄이 문장 가운데 (significant improvements …) 에서 시작 → 앞 쪽 마지막 줄 (Figure 2b shows …) 부터 두 토막으로 다시 자름"
   },
   {
    "key": "x4",
@@ -576,19 +614,20 @@
    "label": "p14-nernst-einstein-43-5-percent",
    "page": 14,
    "file": "txt_p14_nernst_einstein_43_5_percent.png",
-   "caption": "PDF p.14 (원고 p.13): Nernst–Einstein · Haven 비로 D ∝ σ 를 가정 → \"C 또는 Pb 치환으로 상온 이온전도도 최대 43.5 % 향상\" (Table S1 로 다시 세면 300 K 에서 C +27 % · Pb +15 % · 43.5 % 는 400 K 의 C 와 맞음 → 카드 §10)",
+   "caption": "PDF p.14 (원고 p.13): 문단 전체 — Nernst–Einstein · Haven 비로 D ∝ σ 가정 → \"C 또는 Pb 로 상온 이온전도도 최대 43.5 %\" (Table S1 로 다시 세면 300 K C +27 % · Pb +15 % · 43.5 % 는 400 K 의 C) · Fig. 2d–e: D 경향이 확산 공간 부피와 안 맞음 (Ti · Bi)",
    "rotated_deg": 0,
    "bbox": [
     72,
     394.1,
     526.5,
-    579.1
+    744.7
    ],
    "w": 1944,
-   "h": 821,
+   "h": 1461,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "recrop": "2026-12-18 듀엣 세션 (보강): 마지막 줄이 문장 가운데 (To verify whether …) 에서 끊김 → 문단 끝 (of pristine one.) 까지 넓힘"
   },
   {
    "key": "x5",
@@ -596,19 +635,20 @@
    "label": "p20-hopping-counts-triple-fraction",
    "page": 20,
    "file": "txt_p20_hopping_counts_triple_fraction.png",
-   "caption": "PDF p.20 (원고 p.19): 전체 hop 수 n — C 604 · 순수 530 · Co 466 · 삼중 hop 비율 C 17.05 %",
+   "caption": "PDF p.20 (원고 p.19): 문단 전체 — 전체 hop 수 n: C 604 · 순수 530 · Co 466 · 삼중 hop 비율 C 17.05 % · Figs. 4c–d: 삼중 hop 비율이 D 와 같은 경향 (C · Pb 가 1 · 2 위)",
    "rotated_deg": 0,
    "bbox": [
     72,
     200.9,
     526.5,
-    441.0
+    606.7
    ],
    "w": 1944,
-   "h": 1051,
+   "h": 1691,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "recrop": "2026-12-18 듀엣 세션 (보강): 마지막 줄이 문장 가운데 (To quantitatively …) 에서 끊김 → 문단 끝 (diffusion coefficient.) 까지 넓힘"
   },
   {
    "key": "x6",
@@ -616,19 +656,38 @@
    "label": "p27-decomposition-window-values",
    "page": 27,
    "file": "txt_p27_decomposition_window_values.png",
-   "caption": "PDF p.27 (원고 p.26): 분해 전위창 — 순수 LGPS 1.73–2.17 V · C · Pb · Co · Mn · Nb 같음 · Ti 1.97–2.16 V 로 가장 좁음",
+   "caption": "PDF p.27–28 (원고 p.26–27): 문단 전체 — 분해 전위창 순수 LGPS 1.73–2.17 V · C · Pb · Co · Mn · Nb 같음 · Bi · Sb · Ti 는 좁아짐 · Ti 1.97–2.16 V 가장 좁음 · 까닭: Li 와 반응해 LixBi · LixSb · LiTiS2 · 고온 계산에서 Sn 도 (Additional Notes)",
    "rotated_deg": 0,
    "bbox": [
     72,
-    457.4,
+    208.9,
     526.5,
-    669.9
+    725.1
    ],
-   "w": 1944,
-   "h": 937,
-   "dpi": 300,
+   "w": 1899,
+   "h": 2996,
+   "dpi": 293,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "parts_bbox": [
+    [
+     72,
+     208.9,
+     526.5,
+     725.1
+    ],
+    [
+     72,
+     82.6,
+     526.5,
+     295.1
+    ]
+   ],
+   "pages": [
+    27,
+    28
+   ],
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄 (decomposition of SEs …) · 마지막 줄 (… during) 이 문장 가운데에서 잘림 → 문단 첫 줄부터 다음 쪽 문단 끝 (less reactive to Li.) 까지 두 토막으로 다시 자름"
   },
   {
    "key": "x7",
@@ -636,19 +695,38 @@
    "label": "p28-energy-above-hull-values",
    "page": 28,
    "file": "txt_p28_energy_above_hull_values.png",
-   "caption": "PDF p.28 (원고 p.27): ΔE_hull — \"모두 0.1 eV/atom 아래\" 라 했지만 Mn 0.103 · Bi 0.063 · Co 0.063 · C 0.057 · Pb 0.045 · Nb 0.037 · Sb 0.034 · Ti 0.025 · 순수 0.022 eV",
+   "caption": "PDF p.28–29 (원고 p.27–28): 문단 앞부분 — ΔE_hull \"모두 0.1 eV/atom 아래\" 라 했지만 Mn 0.103 · Bi 0.063 · Co 0.063 · C 0.057 · Pb 0.045 · Nb 0.037 · Sb 0.034 · Ti 0.025 · 순수 0.022 eV · 합성된 Sn · Si · O 치환은 순수 이하 (Sn 0.025 eV/atom 이 가장 높음) → \"ΔE_hull 낮으면 합성 쉬움\"",
    "rotated_deg": 0,
    "bbox": [
     72,
-    421.7,
+    311.3,
     526.5,
-    606.7
+    744.8
    ],
    "w": 1944,
-   "h": 821,
+   "h": 2033,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "parts_bbox": [
+    [
+     72,
+     311.3,
+     526.5,
+     744.8
+    ],
+    [
+     72,
+     82.6,
+     526.5,
+     129.6
+    ]
+   ],
+   "pages": [
+    28,
+    29
+   ],
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄 (material, making it …) · 마지막 줄 (To make the degree of synthesis) 이 문장 가운데에서 잘림 → 문단 첫 줄부터 다음 쪽 문장 끝 (with relative ease.) 까지 두 토막으로 다시 자름"
   },
   {
    "key": "x8",
@@ -732,39 +810,157 @@
    "label": "p33-hopping-counting-rule",
    "page": 33,
    "file": "txt_p33_hopping_counting_rule.png",
-   "caption": "PDF p.33 (원고 p.32): hop 세는 규칙 — 1.0 ps 간격 · 2.5 Å 넘게 움직이면 hop · hop 한 Li 둘 (셋) 이 전후 4 Å 안이면 double (triple)",
+   "caption": "PDF p.33 (원고 p.32): 문단 전체 — hop 세는 규칙 (1.0 ps 간격 · 2.5 Å 넘게 움직이면 hop · 전후 4 Å 안이면 double / triple) · van Hove Gd(r,t) GROMACS · \"see Figure S5 and Additional Notes\" (SI Fig. S5 는 MO 그림 · Notes 에 van Hove 없음) · 식 (1)",
    "rotated_deg": 0,
    "bbox": [
     72,
-    248.2,
+    165.4,
     526.5,
-    405.5
+    621.4
    ],
    "w": 1944,
-   "h": 706,
+   "h": 1901,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄 (structures, we counted …) · 마지막 줄 (… further examined by) 이 문장 가운데에서 잘림 → 문단 첫 줄 (The recorded atom positions …) 부터 식 (1) 정의 끝 (respectively.) 까지 넓힘"
   },
   {
    "key": "x11",
    "kind": "text",
    "label": "p34-angular-displacement-900-atoms-kinisi",
-   "page": 34,
+   "page": 33,
    "file": "txt_p34_angular_displacement_900_atoms_kinisi.png",
-   "caption": "PDF p.34 (원고 p.33): 각변위 θ 정의 (중심 양이온 → 꼭짓점 음이온 벡터) · \"900 원자 모델에서 θ 432 개\" · <θ> = 0.5 ps 평균 · D = kinisi 베이지안 회귀",
+   "caption": "PDF p.33–34 (원고 p.32–33): 문단 전체 — 각변위 θ 정의 (중심 양이온 → 꼭짓점 음이온 벡터) · \"900 원자 모델에서 θ 432 개\" (= 사면체 108 개 × 4 · 치환 사면체만이 아님) · <θ> = 0.5 ps 평균 · D = kinisi 베이지안 회귀",
    "rotated_deg": 0,
    "bbox": [
     72,
-    110.2,
+    629.6,
     526.5,
-    295.6
+    731.8
    ],
    "w": 1944,
-   "h": 823,
+   "h": 1345,
    "dpi": 300,
    "src": "paper2_main.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi",
+   "parts_bbox": [
+    [
+     72,
+     629.6,
+     526.5,
+     731.8
+    ],
+    [
+     72,
+     82.6,
+     526.5,
+     295.6
+    ]
+   ],
+   "pages": [
+    33,
+    34
+   ],
+   "recrop": "2026-12-18 듀엣 세션 (보강): 첫 줄이 문장 가운데 (the central cation to …) 에서 시작 → 앞 쪽 문단 첫 줄 (To analyze paddle-wheel dynamics …) 부터 두 토막으로 다시 자름"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p24-co-mn-stdev-exception",
+   "page": 24,
+   "file": "txt_p24_co_mn_stdev_exception.png",
+   "caption": "PDF p.24–25 (원고 p.23–24): 문단 전체 — Co · Mn 예외 \"CoS4 · MnS4 M–S 결합 길이 Stdev 0.0179 · 0.0149 Å\" (Fig. 6a 판독 Co ≈ 0.0151 · 6b Mn ≈ 0.0157 Å 과 안 맞음) · Co · Cr · Mo · Mn 치환 D 가장 낮음 · 부분 점유 d 궤도 (Mo5+ 도 \"3d\" 로 씀 — Mo 는 4d) · VSEPR · e / t2 분리 (SI Fig. S5) · PDOS (SI Fig. S6)",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    394.1,
+    526.5,
+    747.1
+   ],
+   "w": 1738,
+   "h": 2997,
+   "dpi": 268,
+   "src": "paper2_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (보강) 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi · 토막 여럿을 30 px 틈 + 회색 선으로 이음",
+   "parts_bbox": [
+    [
+     72,
+     394.1,
+     526.5,
+     747.1
+    ],
+    [
+     72,
+     82.8,
+     526.5,
+     526.5
+    ]
+   ],
+   "pages": [
+    24,
+    25
+   ]
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p8-intro-claims-43-5-p-site-all-decrease",
+   "page": 8,
+   "file": "txt_p8_intro_claims_p_site_all_decrease.png",
+   "caption": "PDF p.8 (원고 p.7): 서론 마지막 문단 — 8 개 등가 양이온 · \"C · Pb 로 최대 43.5 %\" · \"P 자리 치환은 모든 경우 전도도 감소\" (Table S2 300 K 의 Sb +7 % · Nb +10 % 와 안 맞음)",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    118.1,
+    526.5,
+    413.4
+   ],
+   "w": 1944,
+   "h": 1231,
+   "dpi": 300,
+   "src": "paper2_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (보강) 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p19-co-least-rotation-hypothesis",
+   "page": 19,
+   "file": "txt_p19_cooperative_hopping_hypothesis_co_least_rotation.png",
+   "caption": "PDF p.19 (원고 p.18): 협동 hop 가설 문단 — paddle-wheel 과 협동 hop 결합 · \"Co 가 사면체 회전이 가장 적음\" (Table S1 <θ> 는 Ti 23.3 < Co 24.0) · C · Co 를 시험계로 고름",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    291.8,
+    526.5,
+    669.9
+   ],
+   "w": 1944,
+   "h": 1577,
+   "dpi": 300,
+   "src": "paper2_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (보강) 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p29-synthesis-vs-conductivity-pb-pressure",
+   "page": 29,
+   "file": "txt_p29_synthesis_difficulty_vs_conductivity_pb.png",
+   "caption": "PDF p.29 (원고 p.28): \"합성 어려운 LGPS 가 전도도 높을 가능성\" · Pb (0.045 eV/atom) 합성 경로 연구 필요 · Ti · Sb · Nb 는 합성 쉽고 전도도 순수 이상 (Ti 는 Table S1 에서 순수보다 낮음) · C 는 ΔE_hull 높음 · Pb 고압 셀에서 분해 적음 (Additional Notes)",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    137.8,
+    526.5,
+    488.2
+   ],
+   "w": 1944,
+   "h": 1461,
+   "dpi": 300,
+   "src": "paper2_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 (보강) 수동 근거 문단 크롭 — 카드가 숫자 · 정의 · 단정의 근거로 인용한 문장 · 단 폭 + 6 pt · 300 dpi"
   }
  ],
  "missing_labels": [

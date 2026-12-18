@@ -304,17 +304,18 @@
    "caption": "본문 p.1: 본문 단위 오타 '(0.1−1) mS/cm−1'",
    "bbox": [
     49.0,
-    561.4,
+    558.8,
     293.0,
-    590.9
+    592.1
    ],
    "w": 1017,
-   "h": 124,
+   "h": 140,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 561.4, 293.0, 590.9])"
   },
   {
    "key": "x2",
@@ -325,17 +326,18 @@
    "caption": "본문 p.4: 2217 전구체 → 248 도달 → 100 선택 → 5-image SSNEB DFT+U(U=3.32 eV) → 76 수렴",
    "bbox": [
     313.0,
-    325.0,
+    322.5,
     557.0,
-    620.6
+    619.7
    ],
    "w": 1017,
-   "h": 1232,
+   "h": 1239,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 325.0, 557.0, 620.6])"
   },
   {
    "key": "x3",
@@ -346,17 +348,18 @@
    "caption": "본문 p.4: MLP vs DFT+U: Pearson r=0.90 · Spearman ρ=0.84 · MLP 장벽 과대",
    "bbox": [
     313.0,
-    624.6,
+    623.2,
     557.0,
-    720.4
+    721.8
    ],
    "w": 1017,
-   "h": 400,
+   "h": 412,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 624.6, 557.0, 720.4])"
   },
   {
    "key": "x4",
@@ -367,17 +370,18 @@
    "caption": "본문 p.5: 서술자 중 ΔV 가 가장 강한 상관 (r=0.44) 라는 문장",
    "bbox": [
     313.0,
-    61.7,
+    60.2,
     557.0,
-    213.0
+    225.3
    ],
    "w": 1017,
-   "h": 631,
+   "h": 689,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 61.7, 557.0, 213.0]) · 아래끝을 'quantitatively.' 줄까지 늘림 (문장이 줄 중간에 끊겼었음)"
   },
   {
    "key": "x5",
@@ -388,17 +392,18 @@
    "caption": "본문 p.5: G=E+PV · 압력 하 Eb → Eb+PΔV · 음의 ΔV 경로",
    "bbox": [
     313.0,
-    427.9,
+    426.4,
     557.0,
-    690.1
+    689.0
    ],
    "w": 1017,
-   "h": 1094,
+   "h": 1095,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 427.9, 557.0, 690.1])"
   },
   {
    "key": "x6",
@@ -409,17 +414,18 @@
    "caption": "본문 p.5: Fig 3 캡션 'Over 10,000 random LaCoO3 precursors' (본문 2217 과 어긋남)",
    "bbox": [
     49.0,
-    394.9,
+    392.7,
     293.0,
-    500.9
+    502.2
    ],
    "w": 1017,
-   "h": 443,
+   "h": 457,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 394.9, 293.0, 500.9])"
   },
   {
    "key": "x7",
@@ -430,17 +436,18 @@
    "caption": "본문 p.6: Step 3 2560 원자 축소 모델 (Li · Zr · 변형률 · 계면 없음)",
    "bbox": [
     49.0,
-    138.3,
+    115.3,
     293.0,
-    289.7
+    290.9
    ],
    "w": 1017,
-   "h": 632,
+   "h": 733,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 138.3, 293.0, 289.7]) · 위끝을 'The reduced La−Co−O model (2560 atoms) … Packmol' 문장 첫 줄까지 올림"
   },
   {
    "key": "x8",
@@ -451,17 +458,18 @@
    "caption": "본문 p.6: 0/2/3/4 GPa 메타다이나믹스 · GPa 압력은 실제 소결 조건 재현 아님 · 20 ns 뒤 ~10 meV/atom",
    "bbox": [
     49.0,
-    293.7,
+    292.2,
     293.0,
-    689.4
+    688.7
    ],
    "w": 1017,
-   "h": 1650,
+   "h": 1653,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 293.7, 293.0, 689.4])"
   },
   {
    "key": "x9",
@@ -472,17 +480,18 @@
    "caption": "본문 p.8: NNP 서술자 · 구조 · RMSE 5.1 meV/atom · 0.29 eV/Å · 8.8 kbar",
    "bbox": [
     313.0,
-    456.7,
+    455.0,
     557.0,
-    603.1
+    604.5
    ],
    "w": 1017,
-   "h": 611,
+   "h": 624,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 456.7, 557.0, 603.1])"
   },
   {
    "key": "x10",
@@ -493,17 +502,18 @@
    "caption": "본문 p.9: ~20 meV/atom 오프셋을 'rigid shift' 로 둔 문장",
    "bbox": [
     49.0,
-    61.3,
+    59.6,
     293.0,
-    206.7
+    208.0
    ],
    "w": 1017,
-   "h": 607,
+   "h": 619,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 61.3, 293.0, 206.7])"
   },
   {
    "key": "x11",
@@ -514,17 +524,18 @@
    "caption": "본문 p.9: Step 2 메타다이나믹스 설정 (500 K NPT · CV · 2 ns)",
    "bbox": [
     49.0,
-    418.9,
+    417.2,
     293.0,
-    643.9
+    643.0
    ],
    "w": 1017,
-   "h": 938,
+   "h": 942,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 418.9, 293.0, 643.9])"
   },
   {
    "key": "x12",
@@ -535,17 +546,18 @@
    "caption": "본문 p.9: SSNEB 설정 ① (76 수렴 · k 0.3 Å−1 · 스프링 5 eV/Å2 · 5 image)",
    "bbox": [
     49.0,
-    647.8,
+    645.9,
     293.0,
-    753.4
+    754.6
    ],
    "w": 1017,
-   "h": 441,
+   "h": 454,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [49.0, 647.8, 293.0, 753.4])"
   },
   {
    "key": "x13",
@@ -556,17 +568,18 @@
    "caption": "본문 p.9: SSNEB 설정 ② (climbing image 없음 · 장벽 = 이웃 image 간 최대 상승)",
    "bbox": [
     313.0,
-    61.3,
+    59.6,
     557.0,
-    107.0
+    138.1
    ],
    "w": 1017,
-   "h": 191,
+   "h": 328,
    "dpi": 300,
    "src": "20. SE cathode secondary phase MLIP.pdf",
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 카드가 근거로 쓰는 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
-   "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 모음 시트 (잘림 · 이웃 글 확인)"
+   "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
+   "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 61.3, 557.0, 107.0]) · 아래끝을 'images.' 줄까지 늘림 (캡션이 말하는 '장벽 = 이웃 image 간 최대 상승' 문장이 빠져 있었음)"
   }
  ],
  "missing_labels": [],

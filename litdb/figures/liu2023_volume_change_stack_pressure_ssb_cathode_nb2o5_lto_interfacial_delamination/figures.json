@@ -1,0 +1,783 @@
+{
+ "slug": "liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+  "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Electrochemical behavior of the Nb2O5/LPSC composite electrode under different stack pressures. (A) In-situ XRD of Nb2O5 (1.9 and 1.4 V vs. Li+/Li). (B) 1st cycle voltage profiles and (C) Coulombic efficiency under various stack pressures; efficiency = total charge capacity / discharge capacity between 1.4 and 1.9 V. (D) Schematic of the Nb2O5/LPSC particle interface over the 1st cycle under high and low stack pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    552,
+    423
+   ],
+   "w": 2125,
+   "h": 1580,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기가 Wiley 캡션 'F I G U R E n' (자간 벌림) 을 못 읽어 본문 그림 1–4 를 놓쳤다 → 그림 + 캡션 영역을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Electrochemical behavior of the LTO/LPSC composite electrode at different stack pressures. (A) 1st cycle voltage profiles and (B) Coulombic efficiency; (C) schematic of the LTO/LPSC particle interface over the 1st cycle (stable regardless of stack pressure).",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    45,
+    552,
+    403
+   ],
+   "w": 2125,
+   "h": 1493,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기가 Wiley 캡션 'F I G U R E n' (자간 벌림) 을 못 읽어 본문 그림 1–4 를 놓쳤다 → 그림 + 캡션 영역을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Cycling behaviors and SEM before and after cycling of Nb2O5 SSC. (A) Cycling at different stack pressures. (B, C) 1st and 30th cycle profiles at 0.1 (B) and 50 (C) MPa. (D-F) Cross-sectional SEM: (D) pristine; (E) after 30 cycles at 0.5 MPa; (F) after 30 cycles at 5 MPa; cracking/empty space marked by yellow dashed lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    552,
+    367
+   ],
+   "w": 2125,
+   "h": 1347,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기가 Wiley 캡션 'F I G U R E n' (자간 벌림) 을 못 읽어 본문 그림 1–4 를 놓쳤다 → 그림 + 캡션 영역을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Cycling behavior and SEM of LTO SSC. (A) Cycling at 0.1 MPa. (B) 1st and 30th cycle profiles at 0.1 MPa. (C, D) Cross-sectional SEM before (C) and after 30 cycles at 0.1 MPa (D); LTO/SE interface marked with green dashed lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    45,
+    552,
+    376
+   ],
+   "w": 2125,
+   "h": 1380,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기가 Wiley 캡션 'F I G U R E n' (자간 벌림) 을 못 읽어 본문 그림 1–4 를 놓쳤다 → 그림 + 캡션 영역을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "txt_p2_model_choice_L",
+   "kind": "text",
+   "label": "p2_model_choice_L",
+   "page": 2,
+   "file": "txt_p2_model_choice_L.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    629,
+    291,
+    734
+   ],
+   "w": 1037,
+   "h": 439,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p2_model_choice_R",
+   "kind": "text",
+   "label": "p2_model_choice_R",
+   "page": 2,
+   "file": "txt_p2_model_choice_R.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    45,
+    553,
+    229
+   ],
+   "w": 1038,
+   "h": 769,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p2_over_50MPa_practical",
+   "kind": "text",
+   "label": "p2_over_50MPa_practical",
+   "page": 2,
+   "file": "txt_p2_over_50MPa_practical.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    396,
+    291,
+    565
+   ],
+   "w": 1037,
+   "h": 703,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p2_volume_ratio_particle_size",
+   "kind": "text",
+   "label": "p2_volume_ratio_particle_size",
+   "page": 2,
+   "file": "txt_p2_volume_ratio_particle_size.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    278,
+    553,
+    345
+   ],
+   "w": 1038,
+   "h": 282,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p2_counter_lto_lpsc_conductivity",
+   "kind": "text",
+   "label": "p2_counter_lto_lpsc_conductivity",
+   "page": 2,
+   "file": "txt_p2_counter_lto_lpsc_conductivity.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    552,
+    553,
+    734
+   ],
+   "w": 1038,
+   "h": 763,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p3_volume_expansion_3p8",
+   "kind": "text",
+   "label": "p3_volume_expansion_3p8",
+   "page": 3,
+   "file": "txt_p3_volume_expansion_3p8.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    500,
+    291,
+    603
+   ],
+   "w": 1037,
+   "h": 433,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p3_first_cycle_capacity",
+   "kind": "text",
+   "label": "p3_first_cycle_capacity",
+   "page": 3,
+   "file": "txt_p3_first_cycle_capacity.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    591,
+    291,
+    734
+   ],
+   "w": 1037,
+   "h": 596,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p3_ce_definition_contact",
+   "kind": "text",
+   "label": "p3_ce_definition_contact",
+   "page": 3,
+   "file": "txt_p3_ce_definition_contact.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    446,
+    553,
+    591
+   ],
+   "w": 1038,
+   "h": 605,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p3_lto_role_of_stack_pressure",
+   "kind": "text",
+   "label": "p3_lto_role_of_stack_pressure",
+   "page": 3,
+   "file": "txt_p3_lto_role_of_stack_pressure.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    591,
+    553,
+    734
+   ],
+   "w": 1038,
+   "h": 596,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p4_retention_2MPa_S14_typo",
+   "kind": "text",
+   "label": "p4_retention_2MPa_S14_typo",
+   "page": 4,
+   "file": "txt_p4_retention_2MPa_S14_typo.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    461,
+    291,
+    642
+   ],
+   "w": 1037,
+   "h": 756,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p4_fibsem_fig3BD_typo",
+   "kind": "text",
+   "label": "p4_fibsem_fig3BD_typo",
+   "page": 4,
+   "file": "txt_p4_fibsem_fig3BD_typo.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    448,
+    553,
+    551
+   ],
+   "w": 1038,
+   "h": 433,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p4_fibsem_voiding_0p5_vs_5MPa",
+   "kind": "text",
+   "label": "p4_fibsem_voiding_0p5_vs_5MPa",
+   "page": 4,
+   "file": "txt_p4_fibsem_voiding_0p5_vs_5MPa.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    616,
+    553,
+    720
+   ],
+   "w": 1038,
+   "h": 433,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p5_lto_100pct_S14b_typo",
+   "kind": "text",
+   "label": "p5_lto_100pct_S14b_typo",
+   "page": 5,
+   "file": "txt_p5_lto_100pct_S14b_typo.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    448,
+    291,
+    681
+   ],
+   "w": 1037,
+   "h": 972,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p5_critical_pressure_L",
+   "kind": "text",
+   "label": "p5_critical_pressure_L",
+   "page": 5,
+   "file": "txt_p5_critical_pressure_L.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    681,
+    291,
+    734
+   ],
+   "w": 1037,
+   "h": 223,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_p5_critical_pressure_open_question_R",
+   "kind": "text",
+   "label": "p5_critical_pressure_open_question_R",
+   "page": 5,
+   "file": "txt_p5_critical_pressure_open_question_R.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    381,
+    553,
+    655
+   ],
+   "w": 1039,
+   "h": 1140,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_SI_p2_mass_volume_ratio",
+   "kind": "text",
+   "label": "SI_p2_mass_volume_ratio",
+   "page": 2,
+   "file": "txt_SI_p2_mass_volume_ratio.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    215,
+    529,
+    318
+   ],
+   "w": 1919,
+   "h": 431,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_SI_p2_conductivity_pellet_400_100MPa",
+   "kind": "text",
+   "label": "SI_p2_conductivity_pellet_400_100MPa",
+   "page": 2,
+   "file": "txt_SI_p2_conductivity_pellet_400_100MPa.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    438,
+    529,
+    583
+   ],
+   "w": 1919,
+   "h": 604,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_SI_p2_lpsc_stability_xps",
+   "kind": "text",
+   "label": "SI_p2_lpsc_stability_xps",
+   "page": 2,
+   "file": "txt_SI_p2_lpsc_stability_xps.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    592,
+    532,
+    756
+   ],
+   "w": 1932,
+   "h": 685,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_SI_p3_cell_assembly_loading_spring",
+   "kind": "text",
+   "label": "SI_p3_cell_assembly_loading_spring",
+   "page": 3,
+   "file": "txt_SI_p3_cell_assembly_loading_spring.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    69,
+    529,
+    317
+   ],
+   "w": 1919,
+   "h": 1031,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "txt_SI_p3_pfib_cube",
+   "kind": "text",
+   "label": "SI_p3_pfib_cube",
+   "page": 3,
+   "file": "txt_SI_p3_pfib_cube.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    69,
+    590,
+    529,
+    734
+   ],
+   "w": 1919,
+   "h": 599,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 (텍스트 줄 경계 · 위아래 여백을 이웃 줄과의 중간까지로 제한) · 다시 자름 2026-12-18: 첫 크롭이 다음 줄 윗부분을 물었거나 문장 중간에서 시작해 한 줄 앞부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: 다시 자른 뒤 Read 도구로 20 장 전부 첫 줄 · 끝 줄을 열어 봄"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Properties of Nb2O5, LTO, and LPSC. (a-c). SEM images of the LTO, Nb2O5, and LPSC particles. (d). EIS plots of LPSC at 60 oC and different stack pressures. The area of the cell is 0.2 cm2, and the thickness is 0.9 mm. (e). Ionic conductivities of the LPSC at 60 oC and different stack pressures calculated from the EIS profiles.",
+   "rotated_deg": 0,
+   "bbox": [
+    73,
+    196,
+    523,
+    429
+   ],
+   "w": 1876,
+   "h": 972,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a). Voltage profile of LPSC/CNF cycled between 1.4 and 1.9 V, showing low redox capacity of LPSC in the potential window. (b-d). XPS of the LPSC/CNF before and after cycling. The XPS profiles before and after cycling indicates the chemical and electrochemical stability of LPSC in this voltage range.",
+   "rotated_deg": 0,
+   "bbox": [
+    130,
+    69,
+    466,
+    359
+   ],
+   "w": 1401,
+   "h": 1209,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XRD pattern of the as-synthesised Nb2O5 (red pattern) confirming the structure of the α- Nb2O5 reference (black pattern).",
+   "rotated_deg": 0,
+   "bbox": [
+    140,
+    436,
+    455,
+    678
+   ],
+   "w": 1313,
+   "h": 1009,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Coulombic Efficiency of (a) Nb2O5 and (b) LTO from the 2nd cycle at different stack pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    325,
+    526,
+    510
+   ],
+   "w": 1901,
+   "h": 771,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. XPS of Nb2O5/LPSC SSC before and after 30 cycles, showing the electrochemical stability of LPSC over cycling with Nb2O5. The XPS profiles before and after cycling indicates the chemical and electrochemical stability of LPSC when cycled with Nb2O5.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    69,
+    554,
+    208
+   ],
+   "w": 2018,
+   "h": 580,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Lattice parameters of Nb2O5 discharged and charged at the voltage window of 1.4-1.9 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    69,
+    526,
+    279
+   ],
+   "w": 1892,
+   "h": 876,
+   "dpi": 300,
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 추출기 크롭이 이웃 그림 · 빈 여백을 함께 잡아 (표 S1 크롭에 그림 S4 가 섞임 · S3 은 거의 빈 칸) 그림 · 표 영역으로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄"
+  },
+  {
+   "key": "txt_p4_first_cycle_most_severe_2col",
+   "kind": "text",
+   "label": "p4_first_cycle_most_severe_2col",
+   "page": 4,
+   "file": "txt_p4_first_cycle_most_severe_2col.png",
+   "caption": "본문 · SI 문장 크롭 (카드가 인용하는 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    43,
+    682,
+    291,
+    734
+   ],
+   "w": 1038,
+   "h": 401,
+   "dpi": 300,
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 수동 크롭 (PyMuPDF clip, 300 dpi) — 한 문장이 왼쪽 단 끝 (bbox) 에서 오른쪽 단 위 (bbox2) 로 넘어가 두 조각을 위아래로 이어 붙임 (사이 흰 띠 12 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-18 듀엣 litdb-curator: Read 도구로 크롭 전체를 열어 봄",
+   "bbox2": [
+    304,
+    420,
+    553,
+    461
+   ]
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "추출기가 한 장도 못 잡음 (Wiley 캡션 자간 벌림)",
+   "resolved": "2026-12-18 손 크롭 fig_1.png"
+  },
+  {
+   "key": "f2",
+   "why": "추출기가 한 장도 못 잡음 (Wiley 캡션 자간 벌림)",
+   "resolved": "2026-12-18 손 크롭 fig_2.png"
+  },
+  {
+   "key": "f3",
+   "why": "추출기가 한 장도 못 잡음 (Wiley 캡션 자간 벌림)",
+   "resolved": "2026-12-18 손 크롭 fig_3.png"
+  },
+  {
+   "key": "f4",
+   "why": "추출기가 한 장도 못 잡음 (Wiley 캡션 자간 벌림)",
+   "resolved": "2026-12-18 손 크롭 fig_4.png"
+  },
+  {
+   "key": "fS6",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS7",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS8",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS9",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS10",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS11",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS12",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS13",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  },
+  {
+   "key": "fS14",
+   "why": "끝 번호 경고 (본문 'Figure S14A/S14b')",
+   "resolved": "오기 — 실제는 SI 그림 S4 (그림 S6–S14 는 없다 · 누락 아님)"
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": " | 2026-12-18: 추출기 경고 'S6–S14 끝 번호' 는 본문 'Figure S14A' · 'S14b' 오기 (= SI 그림 S4) 때문 — SI 그림은 S1–S5 · 표 S1 뿐이고 빠진 것 없음."
+}

@@ -811,6 +811,14 @@
    "d7352304-62._Characterization_by_X-ray_tomography_of_granulated_alumina_powder_during_in_situ_die_compaction.pdf"
   ]
  },
+ "cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse": {
+  "figures": 30,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf",
+   "B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf"
+  ]
+ },
  "cronau2021_stack_pressure_ionic_conductivity": {
   "figures": 13,
   "generated": "2026-08-05",
@@ -1521,6 +1529,13 @@
    "81f219c1-81._Sup_Design_of_active-materialsolid-electrolyte_composite_particles_with_conductive_additives_for_all-solid-state_lithium-ion_batteries.pdf"
   ]
  },
+ "hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review": {
+  "figures": 32,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B5. Development of Sulfide Solid Electrolytes and Interface Formation Processes for Bulk-Type All-Solid-State Li and Na Batteries.pdf"
+  ]
+ },
  "hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode": {
   "figures": 36,
   "generated": "2026-11-12",
@@ -1795,6 +1810,13 @@
   "generated": "2026-09-19",
   "pdfs": [
    "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
+  ]
+ },
+ "jain2011_formation_enthalpies_mixing_gga_ggau_calibration": {
+  "figures": 33,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "S1. Formation enthalpies by mixing GGA and GGA+U calculations.pdf"
   ]
  },
  "jain2026_ml_pipelines_solid_state_electrolyte_design": {
@@ -2848,6 +2870,14 @@
    "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf"
   ]
  },
+ "li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm": {
+  "figures": 17,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf"
+  ]
+ },
  "li2026_na_sulfide_halide_interface_review": {
   "figures": 15,
   "generated": "2026-09-12",
@@ -2980,6 +3010,14 @@
   "pdfs": [
    "DFT 먹인 논문/05. Electron Redistribution Enables Redox-Resistible Li6PS5Cl towards High-Performance All-Solid-State Lithium Batteries.pdf",
    "DFT 먹인 논문/05. Sup) Electron Redistribution Enables Redox-Resistible Li6PS5Cl towards High-Performance All-Solid-State Lithium Batteries.pdf"
+  ]
+ },
+ "liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination": {
+  "figures": 31,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B1. Liu Bruce volume change stack pressure SSB cathodes.pdf",
+   "B1. Sup Liu Bruce volume change stack pressure SSB cathodes.pdf"
   ]
  },
  "liu2024_grain_level_chemomechanics_composite_cathode_degradation": {
@@ -3452,6 +3490,22 @@
    "28. Theory of yield of cohesive powders.pdf"
   ]
  },
+ "moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo": {
+  "figures": 20,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "S2. High-throughput determination of Hubbard U and Hund J values for transition metal oxides via the linear response formalism.pdf",
+   "S2. Sup) High-throughput determination of Hubbard U and Hund J values.pdf"
+  ]
+ },
+ "moradi2025_cathode_chemomechanics_textured_lco_li_metal_voiding_low_stack_pressure": {
+  "figures": 51,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B2. Cathode chemomechanics controls Li metal solid-state battery performance under low stack pressures.pdf",
+   "B2. Sup Cathode chemomechanics controls Li metal solid-state battery performance under low stack pressures.pdf"
+  ]
+ },
  "morasch2018_binder_gradient_impedance_tortuosity": {
   "figures": 7,
   "generated": "2026-10-03",
@@ -3846,6 +3900,13 @@
    "1. Engineering Rate Capable, Energy-Dense Lithium-Ion Battery Cathode Composites.pdf"
   ]
  },
+ "panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd": {
+  "figures": 25,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "panahianjand2017_li2s_superionic.pdf"
+  ]
+ },
  "pandey2026_mxene_ion_conducting_interfaces_ssb_review": {
   "figures": 23,
   "generated": "2026-11-23",
@@ -4150,6 +4211,13 @@
    "08c51434-1._Manufacturing_process_modeling_of_bilayer_cathode_for_graded_thick_electrode_design.pdf"
   ]
  },
+ "quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse": {
+  "figures": 27,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "quach2025_E1_main.pdf"
+  ]
+ },
  "rao2011_argyrodite_se_studies_bvse": {
   "figures": 2,
   "generated": "2026-08-05",
@@ -4244,6 +4312,13 @@
   "generated": "2026-11-16",
   "pdfs": [
    "daddb051-80._All-solid-state_lithium_secondary_batteries_using_LiCoO2_particles_with_pulsed_laser_deposition_coatings_of_Li2S_P2S5_solid_electrolytes.pdf"
+  ]
+ },
+ "sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression": {
+  "figures": 19,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf"
   ]
  },
  "sakuda2013_sulfide_mechanical_property": {
@@ -4364,6 +4439,13 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf"
+  ]
+ },
+ "schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite": {
+  "figures": 27,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "21. Cold and Warm Isostatic Pressing of Li6PS5Cl Separators.pdf"
   ]
  },
  "schwietert2020_redox_activity_vs_electrochemical_stability": {
@@ -5383,6 +5465,14 @@
    "06d030c6-2._Microstructure_Evolution_in_Dry_Coated_Sulfidic_All_Solid_State_Battery_Cathodes_Investigating_Core_Shell_Particle_Morphology.pdf"
   ]
  },
+ "wu2018_core_shell_lsps_cl_mechanical_constriction_esw": {
+  "figures": 72,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "B4. Advanced sulfide solid electrolyte by core-shell structural design.pdf",
+   "B4. Sup) Advanced sulfide solid electrolyte by core-shell structural design.pdf"
+  ]
+ },
  "wu2026_asslsb_li2s_reaction_mechanisms_engineering_review": {
   "figures": 20,
   "generated": "2026-10-03",
@@ -5588,6 +5678,21 @@
   "generated": "2026-10-30",
   "pdfs": [
    "d96b041b-1._Effect_of_size_distribution_of_solid_electrolyte_on_tortuosity_of_ionic_conductive_paths_A_combined_experimental_and_simulation_study.pdf"
+  ]
+ },
+ "yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics": {
+  "figures": 25,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "yoo2026_main.pdf",
+   "yoo2026_SI.pdf"
+  ]
+ },
+ "yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md": {
+  "figures": 48,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "yoo2026_C1_main.pdf"
   ]
  },
  "yoo2026_porosity_gradient_dry_electrode": {

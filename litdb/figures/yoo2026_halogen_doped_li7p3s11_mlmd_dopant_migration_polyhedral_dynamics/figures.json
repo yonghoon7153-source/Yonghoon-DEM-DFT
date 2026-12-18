@@ -1,0 +1,1008 @@
+{
+ "slug": "yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "yoo2026_main.pdf",
+  "yoo2026_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Comparison of the ionic conductivity of sulﬁde solid electrolytes before and after elemental substitution.6–32",
+   "rotated_deg": 0,
+   "bbox": [
+    78.7,
+    44.6,
+    516.7,
+    310.7
+   ],
+   "w": 1826,
+   "h": 1110,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.256
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a) Schematic of the unit cell structure of Li7P3S11 (LPS). The three possible sulfur positions (P2S7 edge, P2S7 center, and PS4 corner) that can be substituted by halogen dopants are illustrated in the inset. Comparison of the relative DFT energies of the X-doped LPS (Li6.5P3S10.5X0.5 (X = F, Cl, Br, and I)) structures with halogen (X)-doped (b) P2S7 polyhedron and (c) PS4 tetrahedron. Large-scale atomic structures used for ML-MD simulations, generated from the LPS structures of halogen-doped (d) P2S7, polyhedron and (e) PS4 tetrahedron. The structures in (d) and (e) were constructed based on the most energetically stable conﬁgurations for each chemical formula of Li6.5P3S10.5X0.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    378.1,
+    558.8,
+    676.8
+   ],
+   "w": 2177,
+   "h": 1245,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.798
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Arrhenius plots calculated for the X-doped LPS (Li6.5P3S10.5X0.5, X = F, Cl, Br, and I) structures with halogen elements being doped at the (a) PS4 corner and (b) P2S7 edge sites, showing the variation in lithium diﬀusion coeﬃcients with temperature. Comparison of the room-temperature diﬀusion coeﬃcients of structures with halogen atoms being doped at the (c) PS4 corner and (d) P2S7 edge. Ionic conductivity of halogen-doped LPS (90Li7P3S11–10LiX, X = F, Cl, Br, and I) reported in the literature is also plotted for comparison purposes.11–13",
+   "rotated_deg": 0,
+   "bbox": [
+    107.1,
+    419.0,
+    488.4,
+    686.8
+   ],
+   "w": 1589,
+   "h": 1117,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.826
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Arrhenius plots of halogen-doped LPS structures with extra lithium, calculated for the model LiX-doped LPS (Li7.5P3S10.5X0.5, X = F, Cl, Br, and I) structures with halogen dopants in the (a) PS4 corner and (b) P2S7 edge. Comparison of room-temperature diﬀusion coeﬃcients of the LiX- doped LPS structures calculated for the structures with halogen dopants in the (c) PS4 corner and (d) P2S7 edge. Ionic conductivity of the halogen-doped LPS (Li7.3P2.9S10.75X0.3, X = F, Cl, Br, and I) structures reported in the literature is also plotted for comparison purposes.11,12,16",
+   "rotated_deg": 0,
+   "bbox": [
+    107.1,
+    44.6,
+    488.4,
+    304.6
+   ],
+   "w": 1589,
+   "h": 1085,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.808
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Changes in the number fraction of the substructures in X-doped LPS (Li6.5P3S10.5X0.5, X = F, Cl, Br, and I) measured as a function of simulation time: (a) F-doped, (b) Cl-doped, (c) Br-doped and (d) I-doped LPS structures. The number fractions of PS3 and P3S10 substructures during last 5 ps are highlighted as black shadows. The average (Avg.) fractions per 1 ps of PS3 and P3S10 substructures structures during last 5 ps are denoted on the graph.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.7,
+    44.6,
+    516.7,
+    333.2
+   ],
+   "w": 1826,
+   "h": 1204,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.416
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Changes in the number fraction of substructures in LiX-doped LPS (Li7.5P3S10.5X0.5, X = F, Cl, Br, and I) measured as a function of simulation time: (a) LiF-doped, (b) LiCl-doped, (c) LiBr-doped and (d) LiI-doped LPS structures. The number fractions of PS3 and P3S10 substructures during last 5 ps are highlighted as black shadows. The average (Avg.) fractions per 1 ps of PS3 and P3S10 substructures structures during last 5 ps are denoted on the graph.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.7,
+    44.6,
+    516.7,
+    331.2
+   ],
+   "w": 1826,
+   "h": 1195,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.426
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Arrhenius plots of (a) X-doped and (b) LiX-doped LPS, calculated from the diﬀusion coeﬃcients (DX) of halogen elements (X = F, Cl, Br, and I). Trajectory lines of halogen elements within the P2S6X polyhedra plotted from (c) X-doped and (d) LiX-doped LPS. (e) Contour plot of experimental ionic conductivity as a function of the calculated diﬀusivity of halogen elements (DX) and fraction of transformed substructures.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.5,
+    44.6,
+    531.0,
+    321.2
+   ],
+   "w": 1945,
+   "h": 1154,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.699
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 Number of Li hopping events accumulated over time during ML-MD calculations in (a) F-, (b) Cl-, (c) Br-, (d) I-, (e) LiF-, (f) LiCl-, (g) LiBr-, and (h) LiI-LPS at 300 K. Black numbers in each graph denote the accumulated the total number of hopping events.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    558.8,
+    318.8
+   ],
+   "w": 2177,
+   "h": 1144,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "blank": 0.711
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Unit cell structure of the Li7P3S11 (LPS) solid electrolyte. Blue and yellow spheres represent phosphorus (P) and sulfur (S) atoms, respectively. Red spheres indicate the sites",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    392.7,
+    297.5
+   ],
+   "w": 1362,
+   "h": 911,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.739
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Molecular dynamics (MD) simulation results showing the diffusion pathways (light",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    529.6,
+    292.8
+   ],
+   "w": 1932,
+   "h": 891,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.708
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Formation of Li4X3+ complexes during molecular dynamics (MD) simulations of X-doped LPS (X = F, Cl, Br, I). Each panel shows a transiently formed Li4X3+ structure observed during the simulation for the halogen-doped models: (a) Li4F3+, (b) Li4Cl3+, (c) Li4Br3+, and (d) Li4I3+. In certain segments of the simulation trajectories, halide ions were observed to dissociate from PSxX polyhedral units and interact with nearby Li ions to form localized complexes. Green, yellow, and blue spheres represent lithium (Li), sulfur (S), and",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    457.7
+   ],
+   "w": 1931,
+   "h": 1578,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.318
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 7,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Van Hove functions representing the diffusion distance of Li ions in LPS solid",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    539.7
+   ],
+   "w": 1931,
+   "h": 1920,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.537
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Van Hove functions representing the diffusion distance of Li ions in LPS solid",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    114.6,
+    529.9,
+    408.2
+   ],
+   "w": 1934,
+   "h": 1224,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.578
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 9,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Radial distribution functions (RDF) plotted for (a) P–F bonds of F-doped LPS, (b)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    509.6,
+    453.0
+   ],
+   "w": 1849,
+   "h": 1559,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. (a) Ionic conductivity of amorphous Li3PS4 solid electrolytes at 300 K obtained by extrapolation of Arrhenius plots calculated at five to seven different temperatures. (b) and (c)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    529.3,
+    303.3
+   ],
+   "w": 1931,
+   "h": 935,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.702
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 11,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Structural cross-sections and corresponding charge density maps of F- and Cl-",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    440.2
+   ],
+   "w": 1931,
+   "h": 1506,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.48
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 12,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Structural cross-sections and corresponding charge density maps of Br- and I-doped",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    114.6,
+    530.0,
+    489.6
+   ],
+   "w": 1934,
+   "h": 1563,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.522
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 13,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. DFT-calculated convex-hull phase diagrams used for thermodynamic stability",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    114.6,
+    455.4,
+    683.9
+   ],
+   "w": 1623,
+   "h": 2373,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.789
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 14,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Parity plots comparing the (a) cluster volume and (b) P–X bond lengths of halogen-doped Li7P3S11 structures optimized using DFT and the M3GNet interatomic potential.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    237.0,
+    506.6,
+    421.3
+   ],
+   "w": 1820,
+   "h": 769,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 재크롭 — 도구 크롭 위쪽에 S10 캡션 끝줄('energy above hull (eV/atom).')이 끼어 있어 그림 상자(72–504.6 × 239–419.3)로 다시 자름. (b) 축 이름은 'P-S bond length' 로 캡션의 'P–X' 와 다름."
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 15,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Time-resolved coordination number heatmaps of halogen dopants in Li7P3S11 obtained from ML-MD simulations. Panels (a), (c), (e), and (g) show the dopant–Li",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    485.6,
+    594.9
+   ],
+   "w": 1749,
+   "h": 2150,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.446
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 17,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Cooperative motion metric for Li-ion dynamics in halogen-doped (X-doped) 𝐶(𝑡)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    491.2,
+    299.6
+   ],
+   "w": 1772,
+   "h": 920,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.688
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 18,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Parity plots of (a) X-doped LPS and (b) LiX-doped LPS comparing the calculated",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    421.1,
+    263.7
+   ],
+   "w": 1480,
+   "h": 770,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 19,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Radial distribution function (RDF) of P–S atomic pairs in Li7P3S11 obtained from molecular dynamics simulations. The RDF shows a pronounced first peak at approximately",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    266.5,
+    253.9
+   ],
+   "w": 836,
+   "h": 730,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.944
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 20,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Arrhenius plots of Li-ion diffusivity in halogen-doped Li7P3S11 (LPS) solid electrolytes obtained from AIMD simulations at temperatures ranging from 300 to 400 K. The diffusivity values are plotted in logarithmic scale as a function of inverse temperature for pristine and X-doped systems (X = F, Cl, Br, I). (a) Results obtained from 20 ps AIMD simulations and (b) results from 60 ps simulations. The similar diffusivity trends observed for different dopants in both cases indicate that a 20 ps simulation time is sufficient to reliably capture the relative changes in Li-ion transport behavior induced by halogen doping. Activation energies extracted from the Arrhenius fits are shown in each panel.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    498.1,
+    263.1
+   ],
+   "w": 1801,
+   "h": 768,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 21,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Site preference analysis for halogen dopants in Li7P3S11 (LPS). (a) Comparison of Madelung potentials for different sulfur sites in the LPS structure, where the y-axis represents",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    531.5,
+    309.9
+   ],
+   "w": 1940,
+   "h": 963,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "blank": 0.866
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p4_nernst_einstein_linear_proportional",
+   "page": 4,
+   "file": "txt_p4_nernst_einstein_linear_proportional.png",
+   "caption": "PDF p.4 (인쇄 p.18881): Nernst–Einstein·Haven 비로 σ 와 ML-MD D 가 '선형 비례'라는 전제. 이 전제 위에서 D 순서를 실험 σ 순서와 맞춘다 — Haven 비가 같다는 가정은 SI 뿐이고, SI Fig. S13 은 X·LiX 의 C(t) 가 약 3배 다름을 보여 줌 (카드 §10).",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    65.5,
+    297,
+    182.6
+   ],
+   "w": 1088,
+   "h": 497,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p4_ps3x_p2s6x_lowest_D",
+   "page": 4,
+   "file": "txt_p4_ps3x_p2s6x_lowest_D.png",
+   "caption": "PDF p.4 (인쇄 p.18881): PS3X 중 최저 D 2.02×10⁻⁵ (I), P2S6X 중 최저 2.12×10⁻⁵ (F) cm² s⁻¹ [인쇄].",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    233.3,
+    297,
+    373.8
+   ],
+   "w": 1088,
+   "h": 595,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p4_zhao42_vacancy_model_fig3cd",
+   "page": 4,
+   "file": "txt_p4_zhao42_vacancy_model_fig3cd.png",
+   "caption": "PDF p.4 (인쇄 p.18881): X-도핑 실험값을 'Zhao et al.,42' 에서 가져왔다는 문단. 참고문헌 42 는 Lee·Jun·Ouyang·Ceder (Chem Mater 2023) 이고 Zhao 는 13번 — 번호 오류, 수락본에도 같음. P2S6X 가 실험 경향과 맞는다는 결론의 근거.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    376.8,
+    297,
+    397.8
+   ],
+   "w": 1089,
+   "h": 1510,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(4, 'L', 376.8, 397.8), (4, 'R', 49.0, 381.3)]"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p5_hull_values_0p2_threshold_ref43",
+   "page": 5,
+   "file": "txt_p5_hull_values_0p2_threshold_ref43.png",
+   "caption": "PDF p.5 (인쇄 p.18882): P2S6X 볼록껍질 위 에너지 0.002–0.021 eV/atom 과 '0.2 eV 대략 문턱 (ref 43)'. ref 43 은 저자들 자신의 Ko 2025, 정식본에서 /atom 단위가 빠짐 (수락본은 '~0.2 eV/atom').",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    73.4,
+    297,
+    190.0
+   ],
+   "w": 1088,
+   "h": 495,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p5_max_D_cl_2p96_lii_2p35",
+   "page": 5,
+   "file": "txt_p5_max_D_cl_2p96_lii_2p35.png",
+   "caption": "PDF p.5 (인쇄 p.18882): X-도핑 Cl>Br>I>F 순서, LiX 'LiI·LiBr 에서 높음', 최대 D X-Cl 2.96×10⁻⁵ · LiX 2.35×10⁻⁵ '(LiI)'. Fig. 4b·4d·S14b 에서는 LiBr 가 가장 높아 'LiI 최대' 와 어긋남 (카드 §10).",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    671.2,
+    297,
+    728.0
+   ],
+   "w": 1089,
+   "h": 1010,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(5, 'L', 671.2, 728.0), (5, 'R', 49.5, 225.9)]"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p5_lix_model_zhou16_p2s7_preference",
+   "page": 5,
+   "file": "txt_p5_lix_model_zhou16_p2s7_preference.png",
+   "caption": "PDF p.5 (인쇄 p.18882): LiX 실험값을 Zhou et al.16 (Li7.3P2.9S10.75X0.3, Li 금속+S 합성) 에서 가져와 Li 사이자리 모델로 해석. P2S7 자리 치환이 LiX 에서도 실험과 맞는다는 근거.",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    228.9,
+    559,
+    538.2
+   ],
+   "w": 1089,
+   "h": 1298,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p6_ps3_p3s10_fraction_cl_36p79",
+   "page": 6,
+   "file": "txt_p6_ps3_p3s10_fraction_cl_36p79.png",
+   "caption": "PDF p.6 (인쇄 p.18883): 15 ps 뒤 PS3·P3S10 평균 비율 Cl 36.79 · Br 28.86 · F 24.54 · I 21.72 %. Fig. 5b 패널은 Cl 36.39 %, Fig. 7e 도 ≈36.4 — 본문 36.79 는 LiCl 값과 똑같아 옮겨 적은 오류로 보임 (카드 §10).",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    469.3,
+    559,
+    645.6
+   ],
+   "w": 1089,
+   "h": 744,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p7_lix_fractions_lif_exception",
+   "page": 7,
+   "file": "txt_p7_lix_fractions_lif_exception.png",
+   "caption": "PDF p.7 (인쇄 p.18884): LiCl 36.79 · LiBr 38.57 · LiI 40.26 % 와 LiF 39.12 % 예외, 그리고 'LiX 가 비율은 더 높은데 σ 는 낮다' 는 역설 — 구조 변환만으로 설명이 안 된다는 저자 결론.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    545.7,
+    297,
+    723.5
+   ],
+   "w": 1089,
+   "h": 1315,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(7, 'L', 545.7, 723.5), (7, 'R', 402.2, 530.8)]"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p9_hop_definition_counts_711_682",
+   "page": 9,
+   "file": "txt_p9_hop_definition_counts_711_682.png",
+   "caption": "PDF p.9 (인쇄 p.18886)–p.10: 홉 정의 '2.6 Å 안에서 움직임' 과 같은 거리 안 이중·삼중 홉, Cl 711·Br 682 '가장 많음'. SI 는 '>2.6 Å = 홉, 4 Å 안 = 이중' 으로 다르고, Fig. 8 에서 I 도 682.",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    561.2,
+    559,
+    725.6
+   ],
+   "w": 1089,
+   "h": 827,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(9, 'R', 561.2, 725.6), (10, 'L', 363.9, 388.8)]"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p10_rattling_lix_more_hops_lower_D",
+   "page": 10,
+   "file": "txt_p10_rattling_lix_more_hops_lower_D.png",
+   "caption": "PDF p.10 (인쇄 p.18887): LiX 는 홉 수가 더 많은데 D 는 낮다 → 사이자리 Li 의 제자리 흔들림(rattling)으로 해석하는 문단.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    391.8,
+    297,
+    580.1
+   ],
+   "w": 1088,
+   "h": 794,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p11_conclusion_orders",
+   "page": 11,
+   "file": "txt_p11_conclusion_orders.png",
+   "caption": "PDF p.11 (인쇄 p.18888): 결론: X-도핑 D 순서 Cl>Br>I>F, LiX F<Cl<Br<I. LiX 쪽은 Fig. 4b·4d·S14b (LiBr 최대) 와 어긋남.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    49.5,
+    297,
+    213.9
+   ],
+   "w": 1088,
+   "h": 694,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p11_si_list_s11_px_s16_aimd",
+   "page": 11,
+   "file": "txt_p11_si_list_s11_px_s16_aimd.png",
+   "caption": "PDF p.11 (인쇄 p.18888)–p.12: 본문의 SI 목록 (Fig. S1–S17 + 노트·방법·구조). S11 을 'P–X bond lengths', S16 을 'AIMD (20 and 60 ps)' 로 적음 — 실제 S11b 축은 P–S, S16 은 SI 방법상 ML-MD.",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    396.2,
+    559,
+    728.0
+   ],
+   "w": 1089,
+   "h": 1508,
+   "dpi": 300,
+   "src": "yoo2026_main.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(11, 'R', 396.2, 728.0), (12, 'L', 49.5, 70.4)]"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_si_p22_23_nernst_einstein_haven_assumption",
+   "page": 22,
+   "file": "txt_si_p22_23_nernst_einstein_haven_assumption.png",
+   "caption": "SI p.22/30–p.23: SI 노트: σ = nq²/(k_BT)·D·H, 'H 작을수록 상관 운동', 'X·LiX 의 H 가 비슷하다고 가정'. 본문 비교 전체가 기대는 가정.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    615.4,
+    536,
+    744.5
+   ],
+   "w": 1984,
+   "h": 1263,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(22, 'S', 615.4, 744.5), (23, 'S', 85.0, 250.0)]"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_si_p24_ct_similar_H_comparable",
+   "page": 24,
+   "file": "txt_si_p24_ct_similar_H_comparable.png",
+   "caption": "SI p.24/30: C(t) 로 상관 정도를 보았더니 비슷하다며 H 가 같다는 가정을 정당화하는 문단. 같은 SI 의 Fig. S13 수치 (X 2.3–3.0 vs LiX 0.6–0.9) 와 맞지 않음.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    222.6,
+    536,
+    404.4
+   ],
+   "w": 1984,
+   "h": 767,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_si_p25_26_x_lix_construction_voronoi",
+   "page": 25,
+   "file": "txt_si_p25_26_x_lix_construction_voronoi.png",
+   "caption": "SI p.25/30–p.26: 모델 구조 만들기: MP 의 P-1 42 원자 LPS, 11 개 S 자리 치환, X-도핑은 근처 Li 제거, LiX 는 pymatgen Voronoi 사이자리 (0.1 Å 병합, X 와 정전 상호작용 최소 자리) 뒤 DFT 이완.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    286.7,
+    536,
+    744.5
+   ],
+   "w": 1984,
+   "h": 2346,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림; 여러 단 이어 붙임 [(25, 'S', 286.7, 744.5), (26, 'S', 85.6, 181.6)]"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_si_p26_mlmd_m3gnet_6x3x2_20ps_60ps",
+   "page": 26,
+   "file": "txt_si_p26_mlmd_m3gnet_6x3x2_20ps_60ps.png",
+   "caption": "SI p.26/30: ML-MD 조건: M3GNet, [6×3×2] 초세포 '(~1000 atoms)' (Fig. 2 는 1,476 원자), 300 K 3 ps NVT 평형 + 격자 최적화, 300–400 K Berendsen NVT, 20 ps, 1.0 fs, X-도핑 60 ps 확인 (Fig. S16). 'cation-substituted' 는 할로젠(음이온) 치환이라 단어 오류.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    197.1,
+    536,
+    680.0
+   ],
+   "w": 1984,
+   "h": 2021,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_si_p27_hop_rule_2p6_4A",
+   "page": 27,
+   "file": "txt_si_p27_hop_rule_2p6_4A.png",
+   "caption": "SI p.27/30: 홉 세는 법: 1.0 ps 간격, 2.6 Å 초과 이동 = 홉, 홉한 Li 둘(셋)이 전후 4 Å 안 = 이중(삼중). van Hove G_d 는 GROMACS.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    286.7,
+    536,
+    603.6
+   ],
+   "w": 1984,
+   "h": 1330,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_si_p28_px_cutoff_3A",
+   "page": 28,
+   "file": "txt_si_p28_px_cutoff_3A.png",
+   "caption": "SI p.28/30: P–X 결합 끊김 기준 3.0 Å — 'P–X 첫 봉우리 약 2 Å, 둘째 약 4 Å' 근거. Fig. S6 판독 첫 봉우리는 F≈1.65 · I≈2.45 Å 로 퍼져 있음.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    535.1,
+    536,
+    631.2
+   ],
+   "w": 1984,
+   "h": 410,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_si_p17_S13_caption_ct_labels",
+   "page": 17,
+   "file": "txt_si_p17_S13_caption_ct_labels.png",
+   "caption": "SI p.17/30: Fig. S13 캡션: C(t)>1 을 '반상관', C(t)<1 을 '상관' 으로 표기 — 식 S3 (집단 변위²/자기 변위² 합) 으로는 C>1 이 양의 상관이라 뒤집혀 있음. X 는 C>1, LiX 는 C≲1.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    313.0,
+    536,
+    527.0
+   ],
+   "w": 1984,
+   "h": 900,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_si_p20_S16_caption_aimd",
+   "page": 20,
+   "file": "txt_si_p20_S16_caption_aimd.png",
+   "caption": "SI p.20/30: Fig. S16 캡션은 'AIMD' 20 ps·60 ps 라 하지만 SI 방법 (p.26) 은 ML-MD 로 60 ps 를 돌렸다고 씀. (a) 는 Fig. 3b 와 같은 그림.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    278.0,
+    536,
+    439.0
+   ],
+   "w": 1984,
+   "h": 680,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x21",
+   "kind": "equation",
+   "label": "eq_S01_nernst_einstein_sigma",
+   "page": 22,
+   "file": "eq_S01_nernst_einstein_sigma.png",
+   "caption": "SI p.22/30: 식: σ = nq²/(k_BT)·D·H (Haven 비를 곱하는 꼴 — H 를 D_charge/D_self 로 정의했기 때문).",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    704.0,
+    536,
+    745.0
+   ],
+   "w": 490,
+   "h": 180,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x22",
+   "kind": "equation",
+   "label": "eq_S02_haven_ratio_definition",
+   "page": 23,
+   "file": "eq_S02_haven_ratio_definition.png",
+   "caption": "SI p.23/30: Haven 비 정의 H_R = D_charge/D_self — 통상 정의 (D*/D_σ) 의 역수. 이 정의라면 H>1 이 상관(협동) 운동인데 본문은 'H 작을수록 상관' 이라 적음.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    262.0,
+    536,
+    336.0
+   ],
+   "w": 1969,
+   "h": 318,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x23",
+   "kind": "equation",
+   "label": "eq_S03_correlation_function_Ct",
+   "page": 23,
+   "file": "eq_S03_correlation_function_Ct.png",
+   "caption": "SI p.23/30: 협동 운동 지표 C(t) = ⟨|Σ Δr_i|²⟩ / Σ⟨|Δr_i|²⟩ — 곧 저자 정의의 H_R. C>1 = 양의 상관.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    610.0,
+    536,
+    690.0
+   ],
+   "w": 524,
+   "h": 343,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  },
+  {
+   "key": "x24",
+   "kind": "equation",
+   "label": "eq_S04_van_hove_Gd",
+   "page": 27,
+   "file": "eq_S04_van_hove_Gd.png",
+   "caption": "SI p.27/30: distinct van Hove 함수 G_d(r,t) = (1/N)⟨Σ_{i≠j} δ[r + r_j(0) − r_i(t)]⟩ (GROMACS).",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    622.0,
+    536,
+    732.0
+   ],
+   "w": 1958,
+   "h": 468,
+   "dpi": 300,
+   "src": "yoo2026_SI.pdf",
+   "manual_crop": "2026-12-18 듀엣 세션 수동 근거 크롭 — 문장 경계 밖 글자는 흰색으로 가림"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "yoo2026_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "yoo2026_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
