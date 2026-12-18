@@ -2,7 +2,7 @@
 # =============================================================================
 # test_stage2_fetch_block_v2.sh — DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡 · 가린 회수 증명) 가짜 HOME 시험 (2026-12-15)
 #
-#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 29 칸 + 음성 191 칸 (시험 270)
+#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 30 칸 + 음성 203 칸 (시험 283)
 #   bash tools/wad/test_stage2_fetch_block_v2.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 n17" · VERBOSE=1 · S2_FETCH_DOC=<옛 판 문서> (새 칸이 옛 판에서 빨간지)
 #
@@ -43,6 +43,9 @@
 #   table_host) · '<span>' 라벨 + '<br>' (tag_break) · 010r1 단계 출력 끝 · 파일 이름 · 주석 안 · 경계와 주소 사이 주석 · 강조로 만든 '<**td**>' · U+034F · '<TH>' · '<Th class=…>' (IPv6) ·
 #   '</tr><tr>' · '<BR/>' · '<td class=…>' / 강조 CommonMark 꼴 'job_111_2001:d**b**8:…:_7_' (md_full_v6) / 전 판 갈래 따로 — 낱말 사이 인라인 '<i>' (n89q) · '*' 라벨 + 토막 안 '__' (n89r) /
 #   양성 c29 (Codex table_clean · break_clean · 주소 없는 표 · 경계 태그 사이 보통 수 · 밑줄 라벨 + '**') — 음성은 다 ⑤ 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0.
+#   12-18 리뷰 GR 둘째 고침 칸 (블록 태그도 경계 — br · pre + CommonMark 0.31.2 HTML 블록 시작 조건 6 이름 62 개 · θ 회수기와 같은 목록 · 이름 그대로일 때만): '<div>' · '<p>' · '<ul><li>' ·
+#   '<h2>' · '<table><tbody>' · '<pre>' · '<blockquote>' · '<hr/>' · '<DIV CLASS=…>' · '<param …>' · '<colgroup>' · '<COL …/>' (n90 – n90l) / 양성 c30 (목록 태그로 갈린 보통 수 ·
+#   목록에 없는 '<span>' · '<pre-x>' · '<para>' · '<colx>' · '<h7>' 는 인라인).
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
 #   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
@@ -874,7 +877,28 @@ c29() { mk_case c29 gbrlx111 510111
   run_block "${1:-}"
   chk "c29 양성 (GR P1-1 오탐 막기 — Codex table_clean · break_clean · 주소 없는 표 (머리 칸 · 대소문자 · 속성 · 수) · 줄 경계 태그 사이 보통 수 · '<BR/>' · '<br … />' · 밑줄 라벨 + '**' (CommonMark 꼴) · C++ 이름 + '<br>') — 회수" pushed_ok 4; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d n89 n89b n89c n89d n89e n89f n89g n89h n89i n89j n89k n89l n89m n89n n89o n89p n89q n89r c29"
+# ── 12-18 리뷰 GR 둘째 고침 — 블록 태그도 경계 (br · pre + CommonMark 0.31.2 HTML 블록 시작 조건 6 의 이름 62 개 · θ 회수기와 같은 목록) · 이름이 그대로일 때만 · 그 밖은 인라인 ──
+#   음성은 라벨과 주소 사이에 그 블록 태그만 (낱말 밖 자리 — 낱말 밖 태그만 지운 꼴로는 안 보인다) · ⑤ 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0
+n90() { MB=${1:-} neg n90 gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<div>' 로 갈린 줄 + 토막 안 '<b>'" GRL '<div>111</div><div>192.0.<b>2.8</b></div>'; }
+n90b() { MB=${1:-} neg n90b gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<p>' 문단" GRL '<p>111</p><p>192.0.<b>2.8</b></p>'; }
+n90c() { MB=${1:-} neg n90c gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<ul>' 안 '<li>' 사이 (라벨과 주소 사이는 '<li>' 만)" GRL '<ul><li>111</li><li>192.0.<b>2.8</b></li></ul>'; }
+n90d() { MB=${1:-} neg n90d gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 머리 '<h2>' 뒤" GRL '<h2>111</h2><b>192.0.</b>2.8'; }
+n90e() { MB=${1:-} neg n90e gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<table><tbody>' (칸 태그 없이)" GRL '111<table><tbody><b>192.0.</b>2.8</tbody></table>'; }
+n90f() { MB=${1:-} neg n90f gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<pre>' (시작 조건 1 · 목록에 따로 넣음)" GRL '<pre>111</pre><pre>192.0.<b>2.8</b></pre>'; }
+n90g() { MB=${1:-} neg n90g gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · '<blockquote>'" GRL '111<blockquote><b>192.0.</b>2.8</blockquote>'; }
+n90h() { MB=${1:-} neg n90h gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 스스로 닫는 '<hr/>'" GRL '111<hr/><b>192.0.</b>2.8'; }
+n90i() { MB=${1:-} neg n90i gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 대문자 · 속성 '<DIV CLASS=\"row\">' · 따옴표 없는 속성 '<Div class=row>'" GRL '<DIV CLASS="row">111</DIV><Div class=row>192.0.<b>2.8</b></Div>'; }
+n90j() { MB=${1:-} neg n90j gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 이름 그대로 — '<param …>' (목록의 'p' 와 다른 이름 · 목록에 있다)" GRL '111<param name="x"><b>192.0.</b>2.8'; }
+n90k() { MB=${1:-} neg n90k gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 이름 그대로 — '<colgroup>' (목록의 'col' 과 다른 이름 · 목록에 있다)" GRL '111<colgroup><b>192.0.</b>2.8'; }
+n90l() { MB=${1:-} neg n90l gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 이름 그대로 — 대문자 · 속성 · 스스로 닫는 '<COL span=\"2\"/>'" GRL '111<COL span="2"/><b>192.0.</b>2.8'; }
+c30() { mk_case c30 gbrlx111 510111
+  printf '%s\n' '<p>1</p><p>2</p><ul><li>3</li></ul><h2>4.5</h2><hr/>6<pre>7.8</pre><blockquote>9</blockquote><div>10</div><table><tbody><tr><td>11</td></tr></tbody></table>' \
+    '<PARAM name="a"/>12<colgroup><col span="2"/></colgroup>13 · <dl><dt>14</dt><dd>15.5</dd></dl> · <section>v 7.4.1</section><footer>2026.12</footer>' \
+    '111<span><b>192.0.</b>2.8' '111<pre-x><b>192.0.</b>2.8' '111<para><i>192.0.</i>2.8' '111<colx><b>192.0.</b>2.8' '111<h7><b>192.0.</b>2.8' >> "$(JDOF)/03_gb_relax.err"
+  run_block "${1:-}"
+  chk "c30 양성 (GR P1-1 둘째 오탐 막기 — 목록의 블록 태그 (p · ul · li · h2 · hr · pre · blockquote · div · table · tbody · param · colgroup · col · dl · dt · dd · section · footer) 로 갈린 보통 수 · 목록에 없는 태그 ('<span>' · '<pre-x>' · '<para>' · '<colx>' · '<h7>') 는 인라인이라 화면처럼 붙여 봄) — 회수" pushed_ok 4; }
+
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d n89 n89b n89c n89d n89e n89f n89g n89h n89i n89j n89k n89l n89m n89n n89o n89p n89q n89r c29 n90 n90b n90c n90d n90e n90f n90g n90h n90i n90j n90k n90l c30"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); MO2=(); MN2=()
@@ -1124,20 +1148,47 @@ if [ "$MODE" = --mutate ]; then
   mut n89e 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 호스트 이름 · Codex table_host)
   mut n89i 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (파일 이름)
   mut n89p 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (010r1 단계 출력)
-  mut n89 '(?:br|td|th|tr)' '(?:td|th|tr)'   # 'br' 를 경계로 안 봄
-  mut n89b '(?:br|td|th|tr)' '(?:br|th|tr)'   # 'td' 를 경계로 안 봄
-  mut n89l '(?:br|td|th|tr)' '(?:br|td|tr)'   # 'th' 를 경계로 안 봄
-  mut n89m '(?:br|td|th|tr)' '(?:br|td|th)'   # 'tr' 를 경계로 안 봄
+  mut n89 '|br|' '|'   # 'br' 를 경계로 안 봄 (12-18 GR 둘째 고침 — 넓힌 목록에서 이름 하나만 뺌)
+  mut n89b '|td|' '|'   # 'td' 를 경계로 안 봄
+  mut n89l '|th|' '|'   # 'th' 를 경계로 안 봄
+  mut n89m '|tr|' '|'   # 'tr' 를 경계로 안 봄
   mut n89n '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<BR/>')
   mut n89l '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<TH>' · '<Th …>')
-  mut n89n '(?:br|td|th|tr)(?![A-Za-z0-9:._-])' '(?:br|td|th|tr)(?=>)'   # 스스로 닫는 꼴 · 속성을 안 봄 ('<BR/>')
-  mut n89o '(?:br|td|th|tr)(?![A-Za-z0-9:._-])' '(?:br|td|th|tr)(?=>)'   # 속성 든 경계 태그를 안 봄 ('<td class=…>')
+  mut n89n '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)'   # 스스로 닫는 꼴 · 속성을 안 봄 ('<BR/>')
+  mut n89o '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)'   # 속성 든 경계 태그를 안 봄 ('<td class=…>')
   mut n89g 'for z in (k, d) if BRK.search(z)]' 'for z in (d,) if BRK.search(z)]'   # 주석 본문을 남긴 꼴의 경계 검사본을 뺌
   mut n89h 'for z in (k, d) if BRK.search(z)]' 'for z in (k,) if BRK.search(z)]'   # 주석째 지운 꼴의 경계 검사본을 뺌
   mut n89j '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 강조를 먼저 벗긴 길에는 경계 검사본이 없으면
   mut n89k 't, c, o, *w = strips(a)' 't, c, o, *w = strips(a)[:3] + strips(e)[3:]' '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 경계 검사본을 안 보이는 글자를 벗기기 전 글에서 만들면
   mut n89f ' + [(1, 2, 1, 1)]' ''   # CommonMark 꼴 (1,2,1,1) 을 뺌 (전 판)
   mut n89r ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴만 뺌 (CommonMark 꼴은 남음 — '*' 라벨은 못 본다)
+  # ── 12-18 리뷰 GR 둘째 고침 — 경계 태그 목록을 br · pre + CommonMark 0.31.2 HTML 블록 (시작 조건 6) 이름 62 개로 (θ 회수기와 같은 목록) · 이름이 그대로일 때만 · 그 밖은 인라인 ──
+  mut n90 '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90b '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90c '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90d '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90e '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90f '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90g '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90h '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90i '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90j '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90k '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90l '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
+  mut n90 '|div|' '|'   # 'div' 를 경계로 안 봄
+  mut n90i '|div|' '|'   # ('<DIV CLASS=…>' · '<Div class=row>')
+  mut n90b '|p|' '|'   # 'p' 를 경계로 안 봄 ('param' · 'pre' 는 남음)
+  mut n90c '|li|' '|'   # 'li' 를 경계로 안 봄
+  mut n90d '|h2|' '|'   # 'h2' 를 경계로 안 봄
+  mut n90e '|table|tbody|' '|'   # 'table' · 'tbody' 를 경계로 안 봄
+  mut n90f '|pre|' '|'   # 'pre' 를 경계로 안 봄
+  mut n90g '|blockquote|' '|'   # 'blockquote' 를 경계로 안 봄
+  mut n90h '|hr|' '|'   # 'hr' 를 경계로 안 봄 ('<hr/>')
+  mut n90j '|param|' '|'   # 'param' 을 경계로 안 봄 ('p' 는 남음 — 이름 그대로)
+  mut n90k '|colgroup|' '|'   # 'colgroup' 을 경계로 안 봄 ('col' 은 남음)
+  mut n90l '|col|' '|'   # 'col' 을 경계로 안 봄 ('colgroup' 은 남음)
+  mut c30 '|track|ul)' '|track|ul|span)'   # 목록에 없는 인라인 태그 'span' 을 경계로 (오탐 — 화면에선 붙어 보이는 글이 멈춤)
+  mut c30 '|track|ul)(?![A-Za-z0-9:._-])' '|track|ul)'   # 이름 그대로 규칙을 끔 ('<pre-x>' 를 'pre' · '<para>' 를 'p' · '<colx>' 를 'col' 로)
   # ⑥ 커밋 신원 (R3) · push 뒤 정리
   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
   mut c14 ' -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit' ' commit'
