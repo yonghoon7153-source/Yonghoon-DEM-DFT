@@ -73,3 +73,19 @@
 - 식 9 본문 (1 − ν) ↔ Fig. 6 E/(1 − ν²) [판독].
 - Fig. 10 캡션 ↔ 그림 패널이 (e) 부터 어긋나고, 인용 번호가 (g) 부터 하나씩 밀렸다 ((g) 131 Nie 2018 → 실제 그림 Shi 2020 = 132 · 공극 값으로 확인) · 본문 p.28 광학 흐름 인용 132 도 같은 밀림 [판독 · 우리 대조].
 - 권 · 쪽 [미확인] (advance article).
+
+## 보강 (2026-12-18 · 내부 검수 뒤) — 더한 근거
+
+- [i] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | *"High electrode density improves initial contact and energy density, but excessive densification may remove deformation-accommodation space … excessive porosity may reduce stress but interrupt ionic and electronic percolation."* — 치밀화 대 기공 맞바꿈 | p.32 (§4.1) · 크롭 `txt_p32_densification_vs_porosity_tradeoff` | [인쇄] | 기공 값 없음
+- [i] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | *"optimizing pressure distribution is as important as optimizing its magnitude"* | p.28 · 크롭 `txt_p28_pressure_distribution_vs_magnitude` | [인쇄] | —
+- [b] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | 적층압 = *"time-dependent boundary condition"* · 정변위에서 점탄 · 소성 변형이 압력 감쇠를 낸다 | p.15 · 크롭 `txt_p15_stack_pressure_time_dependent_bc` | [인쇄] | 감쇠 양 없음
+- [c] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | *"hardness should not be treated as a proxy for fracture resistance"* | p.13 · 크롭 `txt_p13_hardness_not_fracture_proxy` | [인쇄] | 환산 없음
+- [m] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | **단계 1–3:** *"Multiscale models can help connect observations, but their assumptions, parameter uncertainty, and validation range should be stated explicitly."* — 방법 절 서술 기준 | p.37 · 크롭 `txt_p37_multiscale_models_state_assumptions` | [인쇄] | —
+- [m] `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | Fig. 9(g) 압력별 Li 접촉 면적 44 / 71 / 97 / 98 % (2 / 5 / 10 / 20 MPa) — 접촉 면적 포화 모양의 정성 예 | p.27 · 그림 확대 | [판독 · ~6 px 글자] | Li/집전체 계면 · 원 논문 (ref 124 Park 2025) 미대조 · 우리 압밀과 숫자로 견주지 않음
+
+카드 문제 (보강에서 더 찾은 것):
+- 첫 카드가 Fig. 10 Shi 공극 패널 이름표를 '미사이클 · 첫 충전 · 50 사이클' 로 적었다 — 그림 글자는 사이클 전 · 10 사이클 뒤 · 50 사이클 뒤 ('첫 충전' 은 옆 SEM 패널).  카드에서 고침.
+- Fig. 10 캡션 (h)–(k) 인용이 133 · 134 · 135 · 136 으로 하나씩 밀린 것으로 보임 [추정] · 캡션 (k) 파우치 연표는 그림 패널 없음 · 그림 (g) SEM 은 캡션 설명 없음 · 저작권 줄도 인용 논문과 안 맞음.
+- 식 6 = 식 8 · 식 10 = 식 15 (글자까지 같음) · Fig. 6 패널 제목 중복 · Fig. 9(f) 저작권 줄 'Elsevier' (Wiley 저널).
+- Fig. 8 · 9(i)(j) · 10(j)(k) 는 고체전지가 아닌 셀 그림.
+- ref 169 (Na 산염화물) 가 β-Li₃N 에도 인용 · ref 173 (LFP 열 조절) 이 Raman 응력 지도 · TXM-XANES 에 인용.
