@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 449편 · 생성 2026-12-18
+> digest 450편 · 생성 2026-12-18
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -259,7 +259,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (97편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (98편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -268,6 +268,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `benhadjali2025_cgmd_calendering_to_3d_electrochemistry_assb_cathode` | 습식 제조 모의 (CGMD · 슬러리 → 건조 → 판 하강 캘린더링 0 · 20 · 35 %) 로 만든 NMC622 / Li₆PS₅Cl / 탄소-바인더 양극을 겹침 우선순위 (AM → SE → CBD) + 복셀 다상 메싱 (INNOV) 으로 COMSOL 3D 전기화학 (AM 안 Fick · 옴 · Butler–Volmer | CGMD wet-manufacturing microstructures (LAMMPS · Lennard-Jon | 2026-11-12 | 🖼 51 |
 | `benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem` | 온간 등방 가압 (WIP · 400 MPa · 80 °C · 5 min) vs 냉간 단축 가압 (CUP · ≈116 MPa · 상온 · 30 s) 한 습식 NMC622 : LPSCl : 탄소-바인더 69 : 27.6 : 3.4 양극 — 실험 (게이지 두께 −26 vs −12 % · 보고 기공률 10.9 vs 25.1 %  | exp (WIP vs CUP · thickness gauge · geometric porosity · SEM | 2026-11-06 | 🖼 11 |
 | `bzox_dry_zro2x_nmc_shell_coating_sulfide_assb` | → superseded by `choi2026_bzox_dry_zro2x_nmc_shell_coating.md` |  | — | — |
+| `cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport` | 리튬이온 슬러리용 액–고 고전단 분산기 (wet slurry mixer · 프리믹싱 챔버만) 를 2 방향 CFD-DEM (Fluent k-ε + EDEM 구 입자 · 항력만) 으로 — 회전수 1000 → 4000 r/min 에서 흡입 압력 부족 −1.83 → −23.94 % · 0.5 s 뒤 남은 입자 227 → 538  | DEM (CFD-DEM two-way · Fluent + EDEM · Hertz-Mindlin no-slip | 2026-12-18 | 🖼 39 |
 | `chandratilleke2010_blade_speed_flow_mixing_cylindrical_mixer` | 날개 속도 2–100 rpm 수직 원통 2 날개 믹서 DEM — 단분산 5 mm 유리 유사 구 16,000 개 · 수평 · 원통 단면 속도장 · 배위수 · Lacey 지수 · 힘 망 · 날개 토크 · Table 1 = Yu 그룹 DEM 의 힘 · 토크 식 한 벌 (법선 δ_n^{3/2} 탄성 · μ_s 한도 3/2 승 접 | DEM (vertical bladed mixer · in-house soft-sphere DEM: Hertz | 2026-11-12 | 🖼 45 |
 | `chen2004_mechanofusion_dry_coating_dem_2d_host_scraper_inner_piece_collision_frequency` | 메카노퓨전 (회전 챔버 + 고정 안쪽 조각 + 고정 긁개) 장치의 2D DEM — Walton–Braun 부분 걸쇠 스프링 (K1 20,000 N/m · e 0.85 · 점착 없음) · host 1500 개 (반지름 0.2 mm · 1.20 g/cm³) · 챔버 25 mm · 안쪽 원통 10 mm · 틈 1.6 mm ·  | DEM (2-D soft-sphere · Walton–Braun partially latching sprin | 2026-11-24 | 🖼 55 |
 | `cho2024_conflicting_roles_conductive_additive` | 필독 / 우리-랩 — Conflicting roles of conductive additives in controlling cathode performance in ASSBs — Cho, Yun, Kang, Kim, Lee (Electrochimica Acta 2024) | exp + AC-impedance decoupling (modified TLM) + DC-polarizati | 2026-06-26 | 🖼 6 |
