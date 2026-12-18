@@ -1,0 +1,944 @@
+{
+ "slug": "li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+  "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Graph representation and analyses of multiphase particulate composites, using the composite cathode of the solid-state battery (SSB) as an example. (a) Illustration of an SSB. (b) Example of a multimodal image integrated from a 2D X-ray image with human-expert-annotated phases and the corresponding local electrochemical states (i.e., Ni oxidation states, represented by the Ni K-edge energy) of NMC particles obtained by TXM imaging. Zoomed-in figures demonstrate the two critical microstructure features, i.e., triple phase boundaries (TPBs) and concurrent Li+/e− channels via the connecting SSE/graphite. (c) The ML-enabled workflow for automatically converting raw X-ray images into microstructure graphs for facilitating and enabling various downstream tasks.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.0,
+    54.4,
+    519.9,
+    287.2
+   ],
+   "w": 1805,
+   "h": 971,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.529,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the body paragraph that runs into it ('represented by the Ni K-edge energy30−32) are incorporated …')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Example results of graph construction enabled by ML-based automated phase segmentation. In the constructed graphs, the node sizes and the edge thicknesses represent the sizes and the interface areas of the corresponding objects and connections, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    81.5,
+    87.9,
+    261.5,
+    293.6
+   ],
+   "w": 751,
+   "h": 858,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.417,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the body text printed beside the figure ('… can also be uniquely identified. Together, the microstructure graph …')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Microstructure morphology analysis. (a) Distribution of TPBs with respect to the TPB size (i.e., the perimeter of NMC−SSE− graphite triangle), and the interface area ratio (i.e., the edge weights for NMC−SSE over NMC−graphite). (b) Distribution of NMC particles with respect to the number of associated TPBs, and the particle size (quantified by pixel count). (c) Bar plot of NMC particle interparticle connections (i.e., the channel to the nearest NMC particle).",
+   "rotated_deg": 0,
+   "bbox": [
+    351.4,
+    253.0,
+    519.4,
+    519.8
+   ],
+   "w": 701,
+   "h": 1112,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.869,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Microstructure−property relationship at the node level. Example of (a) the original image, (b) the corresponding multimodal image, and (c) the constructed graph. (d) The distribution of the electrochemical state (i.e., Ni oxidation state represented by Ni K-edge energy) for #1 NMC in Figure 4a. The distributions of the remaining NMCs are shown in Figure S4. The electrochemical states are described by their distribution means, standard deviations, and peak distances, which are the measurements of intraparticle SOC, heterogeneity, and polarization, respectively. Detected peaks (≥40% of the maximum height) are marked in red dots. Peak distance is calculated as the distance between the mean locations of peaks smaller and larger than 8344 eV. Boxplots of NMC particles with and without TPBs in terms of (e) the SOC, (f) the heterogeneity, and (g) the polarization. The short horizontal orange line represents the median and the small dot shows the mean value. A lower value represents a higher degree of completion for the electrochemical reaction which is desirable.",
+   "rotated_deg": 0,
+   "bbox": [
+    97.5,
+    54.4,
+    509.3,
+    245.5
+   ],
+   "w": 1717,
+   "h": 797,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.717,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption stopped mid-sentence at 'The short horizontal'; completed from the printed caption",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Microstructure−property relationship at the network level. (a) Pearson correlation coefficients between graph-theoretic metrics and electrochemical states (i.e., intraparticle SOC, heterogeneity, and polarization). (b) Demonstration of two types of interparticle connections that entail concurrent Li+/e−channels in both the segmented X-ray image and constructed graph. Boxplots of NMC particles included and excluded in the interparticle connections in terms of (c) the intraparticle SOC, (d) heterogeneity, and (e) polarization. The short horizontal orange line represents the median, and the small dot shows the mean value. A lower value represents a higher degree of completion for the electrochemical reaction, which is desirable.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.4,
+    54.4,
+    519.4,
+    268.7
+   ],
+   "w": 1801,
+   "h": 894,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.804,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the body text of the right column ('is consistent with their large number of SSE neighbors …')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Predicting local microstructure−property relationship based on graphs. (a) The demonstration of predicting NMC electrochemical states using GNN, where the input of the GNN is the structural and morphological information on the graph (i.e., node size and edge weight) and the output is the NMC electrochemical state descriptors, (i.e., the intraparticle SOC, heterogeneity, and polarization). (b−d) GNN prediction versus truth on the testing set for the three electrochemical state descriptors, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    137.1,
+    54.4,
+    469.7,
+    268.0
+   ],
+   "w": 1387,
+   "h": 891,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.812,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the body text ('… align with the performance trends reported in ref38 …')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. (a) Original X-ray image with expert annotation of NMC, SSE, and graphite. (b) The pixel intensity distributions of the SSE, the graphite, and the background in (a), reveal their similarity. (c) Example of local electrochemical states (i.e., Ni oxidation states represented by the Ni K-edge energy) of NMC particles obtained by TXM imaging for (a).",
+   "rotated_deg": 0,
+   "bbox": [
+    94.5,
+    89.7,
+    517.3,
+    259.0
+   ],
+   "w": 1763,
+   "h": 707,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.691,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Example results of graph construction enabled by ML-based automated phase segmentation.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    271.8
+   ],
+   "w": 2013,
+   "h": 858,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.416,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Example of the instance segmentation result after performing the watershed algorithm. Each object in the X-ray image is represented by a unique color.",
+   "rotated_deg": 0,
+   "bbox": [
+    224.0,
+    66.0,
+    388.0,
+    231.2
+   ],
+   "w": 684,
+   "h": 689,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.176,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption lost the first letter ('igure S3.')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. The electrochemical state (i.e., Ni oxidation state, represented by the Ni K-edge energy) distributions of NMC particles #2 – #8 in Fig. 4a.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    423.6
+   ],
+   "w": 2013,
+   "h": 1491,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.836,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Scatter plots of the top four graph-theoretic metrics with the strongest absolute Pearson correlations with SOC.",
+   "rotated_deg": 0,
+   "bbox": [
+    117.9,
+    66.0,
+    494.1,
+    362.2
+   ],
+   "w": 1568,
+   "h": 1235,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.882,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Scatter plots of the top four graph-theoretic metrics with the strongest absolute Pearson correlations with heterogeneity.",
+   "rotated_deg": 0,
+   "bbox": [
+    120.0,
+    66.0,
+    491.9,
+    360.5
+   ],
+   "w": 1550,
+   "h": 1228,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.879,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Scatter plots of the top four graph-theoretic metrics with the strongest absolute Pearson correlations with polarization.",
+   "rotated_deg": 0,
+   "bbox": [
+    120.0,
+    66.0,
+    492.0,
+    361.2
+   ],
+   "w": 1550,
+   "h": 1231,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.885,
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 15,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Scatter plots of the electrochemical state (i.e., SOC, heterogeneity, and polarization) with respect to the NMC particles size for NMCs involved in one TPB (the first row) and two TPBs (the second row).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    226.8,
+    549.0,
+    519.6
+   ],
+   "w": 2013,
+   "h": 1222,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.913,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the SI p.15 paragraphs below the figure ('Contact area and local porosity …', 'Proximity to boundary layers …')",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 12,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Statistical Test Results for Figs. 4e-g and Figs. 5c-e",
+   "rotated_deg": 0,
+   "bbox": [
+    80.7,
+    225.3,
+    531.6,
+    394.0
+   ],
+   "w": 1879,
+   "h": 704,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.912,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the table body (p · Cohen's d · CI cells); cut back to the printed title — values are in the card §3",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 13,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Two-way ANOVA Results for Heterogeneity",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    219.7,
+    544.8,
+    388.8
+   ],
+   "w": 1991,
+   "h": 705,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.919,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the column header words ('Sum of Squares Degrees of'); cut back to the printed title",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 13,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Two-way ANOVA Results for Polarization",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    393.3,
+    544.8,
+    562.3
+   ],
+   "w": 1991,
+   "h": 705,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.921,
+   "caption_fix": "2026-12-18 litdb-curator: auto caption had swallowed the column header words; cut back to the printed title",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x1a",
+   "kind": "text",
+   "label": "p1-title-authors-cite",
+   "page": 1,
+   "file": "txt_p1_title_authors_cite.png",
+   "caption": "Main p.1 title + 4 authors (Zebin Li, Shimao Deng, Yijin Liu*, Jia-Mian Hu*) + 'Cite This: ACS Energy Lett. 2026, 11, 4334−4342'",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    108.7,
+    480.0,
+    193.5
+   ],
+   "w": 1796,
+   "h": 355,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.832,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi · 아래 끝은 다음 줄 윗부분이 비치지 않게 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x3a",
+   "kind": "text",
+   "label": "p3-edge-thickness-node-size",
+   "page": 3,
+   "file": "txt_p3_edge_thickness_node_size.png",
+   "caption": "Main p.3 left: graph of Fig. 2 'mostly captures the real geometric connections'; edge thickness ∝ interface area = number of overlapping pixels; node size ∝ pixels in each object",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    557.7,
+    293.0,
+    623.7
+   ],
+   "w": 1017,
+   "h": 276,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.823,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x3b",
+   "kind": "text",
+   "label": "p3-73-graphs-tpb-size-ratio",
+   "page": 3,
+   "file": "txt_p3_73_graphs_tpb_size_ratio.png",
+   "caption": "Main p.3 right, two parts: 73 new X-ray images → 73 graphs; Fig. 3a TPB size (= perimeter of TPB) vs NMC–SSE / NMC–graphite interface-area ratio, ideal = large TPB + balanced ratio, data scattered; Fig. 3b particle size (pixel count) vs number of TPBs",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    202.7,
+    557.0,
+    248.7
+   ],
+   "w": 1017,
+   "h": 777,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.83,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)",
+   "parts_bbox": [
+    [
+     313.0,
+     202.7,
+     557.0,
+     248.7
+    ],
+    [
+     313.0,
+     621.7,
+     557.0,
+     757.7
+    ]
+   ]
+  },
+  {
+   "key": "x4a",
+   "kind": "text",
+   "label": "p4-tpb-one-two-concurrent-sse-only",
+   "page": 4,
+   "file": "txt_p4_tpb_one_two_concurrent_sse_only.png",
+   "caption": "Main p.4 left: most NMC only in one or two TPBs; concurrent Li+/e− channels (NMC–SSE–NMC and NMC–graphite–NMC) desirable; Fig. 3c most NMC only connected to SSE, J_Li and J_e imbalanced",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    337.7,
+    293.0,
+    466.6
+   ],
+   "w": 1017,
+   "h": 538,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.844,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x4b",
+   "kind": "text",
+   "label": "p4-48-of-350-tpb-effect",
+   "page": 4,
+   "file": "txt_p4_48_of_350_tpb_effect.png",
+   "caption": "Main p.4 right: 48 of 350 NMC in TPBs; SOC largely independent of TPB, heterogeneity and polarization lower with TPB; 'significantly influences … even after significant relaxation'",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    474.6,
+    557.0,
+    620.8
+   ],
+   "w": 1017,
+   "h": 610,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.82,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x4c",
+   "kind": "text",
+   "label": "p4-confounders-dominant",
+   "page": 4,
+   "file": "txt_p4_confounders_dominant.png",
+   "caption": "Main p.4 right: particle size, contact area, local porosity, boundary proximity — 'TPB abundance captures the dominant structural contribution among these correlated factors' (see SI)",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    632.0,
+    557.0,
+    710.4
+   ],
+   "w": 1017,
+   "h": 328,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.821,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x5a",
+   "kind": "text",
+   "label": "p5-relaxed-residual-heterogeneity",
+   "page": 5,
+   "file": "txt_p5_relaxed_residual_heterogeneity.png",
+   "caption": "Main p.5 left: measured Ni oxidation-state distribution = residual heterogeneity after substantial relaxation, not transient polarization under current",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    376.4,
+    293.0,
+    476.8
+   ],
+   "w": 1017,
+   "h": 419,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.829,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x5b",
+   "kind": "text",
+   "label": "p5-pearson-closeness-eigenvector",
+   "page": 5,
+   "file": "txt_p5_pearson_closeness_eigenvector.png",
+   "caption": "Main p.5, two parts (left column end + right column top): Fig. 5a heterogeneity and polarization strongly correlated with network descriptors, SOC weaker; closeness and eigenvector high |r|; weighted degree > degree → interface area matters",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    677.6,
+    293.0,
+    757.7
+   ],
+   "w": 1017,
+   "h": 639,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.833,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)",
+   "parts_bbox": [
+    [
+     49.0,
+     677.6,
+     293.0,
+     757.7
+    ],
+    [
+     313.0,
+     341.0,
+     557.0,
+     409.9
+    ]
+   ]
+  },
+  {
+   "key": "x5c",
+   "kind": "text",
+   "label": "p5-136-of-350-concurrent",
+   "page": 5,
+   "file": "txt_p5_136_of_350_concurrent.png",
+   "caption": "Main p.5 right: 136 of 350 NMC connected through concurrent Li+/e− channels; lower heterogeneity and polarization than the remaining 214, SOC minor differences (bottom edge trimmed to drop the top of the next line)",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    532.6,
+    557.0,
+    655.4
+   ],
+   "w": 1017,
+   "h": 515,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.832,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi · 아래 끝은 다음 줄 윗부분이 비치지 않게 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x6a",
+   "kind": "text",
+   "label": "p6-gnn-limited-2d-rve",
+   "page": 6,
+   "file": "txt_p6_gnn_limited_2d_rve.png",
+   "caption": "Main p.6 left: GNN prediction 'limited predictive capability' — small data set, noise, 2D slices instead of 3D (NMC without TPB in 2D may have TPB in 3D), small representative volume",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    510.1,
+    293.0,
+    644.6
+   ],
+   "w": 1017,
+   "h": 561,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x6b",
+   "kind": "text",
+   "label": "p6-size-ratio-tpb-ref44",
+   "page": 6,
+   "file": "txt_p6_size_ratio_tpb_ref44.png",
+   "caption": "Main p.6 right: tuning AM : SE particle size ratio can potentially regulate TPB density and network connectivity (ref 44)",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    644.6,
+    557.0,
+    689.0
+   ],
+   "w": 1017,
+   "h": 186,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.818,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "x7a",
+   "kind": "text",
+   "label": "p7-rve-100-1000-ref45",
+   "page": 7,
+   "file": "txt_p7_rve_100_1000_ref45.png",
+   "caption": "Main p.7 left: 20 nm spatial resolution vs small probed fraction; RVE of 100 to 1,000 particles (ref 45) 'significantly larger than the number of NMC particles herein'",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    116.4,
+    293.0,
+    253.5
+   ],
+   "w": 1017,
+   "h": 573,
+   "dpi": 300,
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.824,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "xS1a",
+   "kind": "text",
+   "label": "s1-materials-530-867MPa-9MPa",
+   "page": 1,
+   "file": "txt_s1_materials_530_867MPa_9MPa.png",
+   "caption": "SI p.1: LiNbO3-coated NMC811 + LPSCl + graphite 6:4:2 by mass; 150 mg LPSCl 530 MPa 1 min; 40 mg composite 867 MPa 2 min; Li foil 100 µm without extra compression; casing tightened to 9 MPa; 0.1 C ×2 then 0.33 C, 2.8–4.3 V",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    317.7,
+    548.0,
+    530.5
+   ],
+   "w": 1993,
+   "h": 888,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.836,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "xS1b",
+   "kind": "text",
+   "label": "s1-s2-txm-ex-situ-20nm-detached",
+   "page": 1,
+   "file": "txt_s1_s2_txm_ex_situ_20nm_detached.png",
+   "caption": "SI p.1–2, two parts: TXM FXI 18-ID NSLS-II, ex situ, 1–2 days after cell preparation, pixel size 20 nm, particles 'gently detached from the electrode surface', Ni K-edge 8210–8700 eV in 63 steps, TXM-Wizard",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    530.5,
+    548.0,
+    699.9
+   ],
+   "w": 1993,
+   "h": 855,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.842,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)",
+   "parts_bbox": [
+    [
+     70.0,
+     530.5,
+     548.0,
+     699.9
+    ],
+    [
+     70.0,
+     69.8,
+     548.0,
+     101.3
+    ]
+   ]
+  },
+  {
+   "key": "xS3a",
+   "kind": "text",
+   "label": "s3-dilation-7x7-edge-weight",
+   "page": 3,
+   "file": "txt_s3_dilation_7x7_edge_weight.png",
+   "caption": "SI p.3: adjacency by dilating each mask with a 7×7 square (≤3 px Chebyshev); overlap pixel count 'reflects the extent of near-boundary contact rather than true geometric overlap'; edge weight = a scaled version of that count",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    340.2,
+    548.0,
+    507.6
+   ],
+   "w": 1993,
+   "h": 699,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.827,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "xS3b",
+   "kind": "text",
+   "label": "s3-peak-40pct-8344",
+   "page": 3,
+   "file": "txt_s3_peak_40pct_8344.png",
+   "caption": "SI p.3: pixel distribution cut at 8340 and 8348 eV; peak = ≥40% of max height (find_peaks); peak distance from mean peak positions either side of 8344 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    594.6,
+    548.0,
+    691.2
+   ],
+   "w": 1993,
+   "h": 404,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.82,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "xS4a",
+   "kind": "text",
+   "label": "s4-gnn-split-60-20-20",
+   "page": 4,
+   "file": "txt_s4_gnn_split_60_20_20.png",
+   "caption": "SI p.4: 73 images split 60/20/20; AdamW lr 1×10⁻³, weight decay 1×10⁻², grad norm ≤ 2, early stop 50 epochs; MSE loss; RMSE and MAE",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    570.0,
+    548.0,
+    655.3
+   ],
+   "w": 1993,
+   "h": 356,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.841,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  },
+  {
+   "key": "xS13a",
+   "kind": "text",
+   "label": "s13-s14-anova-tpb-not-independent",
+   "page": 13,
+   "file": "txt_s13_s14_anova_tpb_not_independent.png",
+   "caption": "SI p.13–14, two parts: two-way ANOVA — TPB stays significant for heterogeneity; for polarization only concurrent pathway significant, the p = 0.028 TPB effect 'is not independent'",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    569.0,
+    548.0,
+    697.7
+   ],
+   "w": 1993,
+   "h": 678,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.845,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)",
+   "parts_bbox": [
+    [
+     70.0,
+     569.0,
+     548.0,
+     697.7
+    ],
+    [
+     70.0,
+     69.8,
+     548.0,
+     99.8
+    ]
+   ]
+  },
+  {
+   "key": "xS15a",
+   "kind": "text",
+   "label": "s15-s16-confounders-embedded",
+   "page": 15,
+   "file": "txt_s15_s16_confounders_embedded.png",
+   "caption": "SI p.15–16, two parts: contact area and local porosity 'are embedded within the TPB/channel descriptors' (not tested separately); boundary proximity argued not to bias TPB comparisons",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    580.3,
+    548.0,
+    698.2
+   ],
+   "w": 1993,
+   "h": 639,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.849,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 여러 토막은 16 px 틈으로 위아래 이음 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)",
+   "parts_bbox": [
+    [
+     70.0,
+     580.3,
+     548.0,
+     698.2
+    ],
+    [
+     70.0,
+     69.8,
+     548.0,
+     101.2
+    ]
+   ]
+  },
+  {
+   "key": "xS4b",
+   "kind": "text",
+   "label": "s4-neighbors-each-type-physical-contacts",
+   "page": 4,
+   "file": "txt_s4_neighbors_each_type_physical_contacts.png",
+   "caption": "SI p.4: 'we also count the number of neighbors of each type, i.e., the number of NMC, SSE, and graphite neighbors, around each NMC particle'; heterogeneous graph where 'edges denote physical contacts' (the sentence behind SDCP ¶63 [43])",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    312.6,
+    548.0,
+    472.0
+   ],
+   "w": 1993,
+   "h": 665,
+   "dpi": 300,
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "blank": 0.861,
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장 · 단 폭 · 위아래는 글줄 사이 틈에서 자름 · 300 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-18 litdb-curator: Read at full resolution (opened and checked — complete, nothing clipped, no neighbouring text)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-18 — published version (ACS Energy Lett. 2026, 11, 4334–4342; Letter; 9 PDF pages, CC-BY 4.0) + SI (16 pp; Fig. S1–S8 · Table S1–S3 — every SI item the main text cites is present). Tool crops 17 (Fig. 1–6 · Fig. S1–S8 · Table S1–S3): all kept, none re-cut; 10 auto captions trimmed or completed (caption_fix: f1 f2 f4 f5 f6 fS3 fS8 tS1 tS2 tS3). Hand crops 20 text paragraphs (x…), every one opened at full resolution; x1a and x5c re-cut at the bottom edge. No equation crops: the paper prints no numbered equations (the SI defines graph metrics and the dilation rule in words only).",
+ "key_note": "manual keys: x<main PDF page><letter> = main-text evidence paragraph · xS<SI page><letter> = SI evidence paragraph (src = SI file); page = PDF page (main PDF page 1 = printed p. 4334)"
+}

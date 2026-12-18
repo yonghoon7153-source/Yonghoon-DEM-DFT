@@ -753,3 +753,5 @@ jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb	se cathode seco
 schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite	cold and warm isostatic pressing of li6ps5cl
 # ── 2026-12-18 듀엣 세션 (대피) · N-178 · inbox 파일 'B3. Evaluation of elastic modulus of Li2S-P2S5 glassy solid electrolyte by ultrasonic sound velocity measurement and compression test.pdf' (본문만 · SI 없음) · 크롭 손작업 (tab_1 다시 자름 · 식 1 · 문장 14) — --inbox --run 으로 다시 뽑지 말 것
 sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression	evaluation of elastic modulus of li2s-p2s5 glassy solid electrolyte
+# ── 2026-12-18 듀엣 세션 (대피) · N-207 · inbox 파일 'S3. Machine Learning Enabled Graph Analysis of Particulate Composites.pdf' · 'S3. Sup) Machine Learning Enabled Graph Analysis of Particulate Composites.pdf' (본문 · SI 둘 다 걸리게 공통 부분만) · 크롭은 손작업 포함 (캡션 10 고침 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
+li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm	machine learning enabled graph analysis of particulate composites
