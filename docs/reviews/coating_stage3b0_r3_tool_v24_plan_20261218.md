@@ -1,6 +1,6 @@
 # 코팅 2D MPM Stage 3B-0 r3 도구 v2.4 고침 계획 (초안) — COAT3B0R3-TOOL-V23-1217 Codex HOLD 처분 (2026-12-18)
 
-> **상태**: 초안 · 1저자 비준 전 (§6 질문).  개발 자료 · 판정 아님 — `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · Stage 3B-0 r2 `posthoc_amendment: true` / G3B0-R2-C1 / "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정" 그대로.
+> **상태**: ✅ 1저자 12-18 *"v2.4 권고대로"* = §6 Q1–Q4 권고대로 (비준) · 실행 = §3 순서 (묶음마다 시험 먼저).  개발 자료 · 판정 아님 — `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · Stage 3B-0 r2 `posthoc_amendment: true` / G3B0-R2-C1 / "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정" 그대로.
 > **근거**: Codex 판정문 `docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md` (리뷰 핀 `edc1aa0b2` · 반입 `b916cbc18`) · 증거 `docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/` · 원장 반영 `8cbe6fb84` · 등록 v0.4 `docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md` (sha256 `e75a0ef7…` · §6-4 · §6-5) · 실행 README `docs/reviews/coating_stage3b0_r3_run_20261216/README.md` (§12–§15).
 > **세션이 직접 확인한 코드 자리 (12-18)**: 실행기 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh` L657 = 회계 첫 토큰에서 대문자 · 밑줄 밖을 지움 (`tr -cd 'A-Z_'`) · 도구 `scripts/coating_mpm_stage3b0_r3.py` L4447–4451 = `env_record()` 를 만들지만 `ok` 판단에 넣지 않음 (열쇠 미완성이어도 `CHECK_R3_OK`) · 실행기 L644 (squeue 상태) · L732 (probe 상태) 도 같은 `tr -cd 'A-Z_'` 꼴 (Codex 미지목 · D 에서 같이 본다).  나머지 줄 번호는 판정문 그대로 (도구 v2.3 sha256 `376d6dc4…`).
 
@@ -101,7 +101,7 @@
 - 이번 묶음은 판정 경로 여러 곳을 같이 바꾼다 — 묶음 사이 상호작용은 3 · 5 단계 (전체 흐름 시험 · Codex) 에서만 닫힌다.
 - 걸리는 시간 = [추정] 시험 먼저 반나절 + 구현 하루 안팎 + 재확인.
 
-## 6. 사용자가 정할 것
+## 6. 사용자가 정할 것 (✅ 1저자 12-18 *"v2.4 권고대로"* = Q1–Q4 권고대로)
 
 | Q | 질문 | 권고 (한 줄) | 틀리면 무엇이 깨지나 (한 줄) |
 |---|---|---|---|
