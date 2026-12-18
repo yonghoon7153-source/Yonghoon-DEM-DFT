@@ -78,11 +78,38 @@ def test_sentences_follow_the_values(render, path):
         assert s not in html, (path, s)
 
 
-def test_sentences_still_read_the_same_on_real_results(render):
-    """대조: 실제 결과에서는 같은 뜻의 문장이 나온다 (값에서 만든 문장)."""
-    assert "7 이 1위다" in render(REAL, "/people")
-    ml = render(REAL, "/ml")
-    assert "(유형 없음)" in ml and "R² 가 나아지지 않았다" in ml and "없는 패턴을 만들어 냈다" in ml
+def svr_flipped() -> dict:
+    """실제 결과에서 SVR 판정 하나만 뒤집은 사본 — 1254회 반영 때 실제로 일어난 일 (2026-12-13 주간 갱신 실패)."""
+    D = copy.deepcopy(REAL)
+    svr = D["lotto"]["svr"]["r2_oof"]
+    ols = next(v for k, v in svr.items() if k.startswith("OLS"))
+    was_better = bool(C._build_view(REAL)["svr_better"])
+    for k in svr:
+        if k.startswith("SVR"):
+            svr[k] = ols - 0.01 if was_better else ols + 0.01
+    return D
+
+
+@pytest.mark.parametrize("make", [lambda: REAL, svr_flipped], ids=["real", "svr_flipped"])
+def test_sentences_still_read_the_same_on_real_results(render, make):
+    """대조: 실제 결과에서는 값이 가리키는 쪽의 문장이 나온다.
+
+    전에는 '7 이 1위다' · '(유형 없음)' · 'R² 가 나아지지 않았다' · '없는 패턴을 만들어 냈다' 를 고정으로
+    기대했다 — 매주 새 회차가 들어오는 실제 결과에 고정 문장을 걸면, 결과가 정당하게 뒤집힐 때 테스트가
+    주간 갱신을 막는다 (1254회: SVR 이 R² 를 높였다). 기대 문장도 값에서 고른다."""
+    D = make()
+    V = C._build_view(D)
+    people = render(D, "/people")
+    assert f"{C.josa(V['pop_rank'][0])} 1위다" in people
+    ml = render(D, "/ml")
+    expect = {
+        "R² 를 높였다": bool(V["svr_better"]),
+        "R² 가 나아지지 않았다": not V["svr_better"],
+        "(유형 없음)": D["lotto"]["em"]["best_k_bic"] == 1,
+        "없는 패턴을 만들어 냈다": bool(V["ddpm_disp_sig"]),
+    }
+    for s, shown in expect.items():
+        assert (s in ml) == shown, (s, shown)
     assert "33 이 1위다" in render(changed(), "/people")
 
 
