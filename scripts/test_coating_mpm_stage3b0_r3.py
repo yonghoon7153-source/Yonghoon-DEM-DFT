@@ -5524,6 +5524,10 @@ class TestR3V24EnvChange(unittest.TestCase):
             ("R8 without a first run", first_run(R8=None), second_run(), None, "NOT_ONLY_FIRST_RUN:R8",
              "ATTEMPTS_NOT_ONE_AND_TWO:R8"),
         )
+        # the attempt limit (L357) is named by its own code as well (pinned after the targeted mutant round: the
+        # structure check refuses the same inputs, so only the name showed whether the limit was still read)
+        limit_codes = {"R7 ran twice in the pin before the change": "AN_ARM_ALREADY_RAN_TWICE_IN_THIS_PIN",
+                       "R8 without a first run": "AN_ARM_HAS_NO_FIRST_ATTEMPT"}
         for label, f, s, key, code_before, code_after in cases:
             with self.subTest(label):
                 chk = drv.env_change_allowed_now(inp(f), current_key=drv.env_key(key or _V2_NEW_ENV))
@@ -5532,6 +5536,8 @@ class TestR3V24EnvChange(unittest.TestCase):
                 else:
                     self.assertIs(chk["allowed"], False, (label, chk))
                     self.assertIn(code_before, chk["errors"], (label, chk))
+                if label in limit_codes:
+                    self.assertTrue(any(str(e).startswith(limit_codes[label]) for e in chk["errors"]), (label, chk))
                 if code_before == "FIRST_RUN_PIN_NOT_CURRENT":
                     self.assertEqual(chk["errors"], ["FIRST_RUN_PIN_NOT_CURRENT"], label)
                 if code_before in ("FIRST_RUN_PIN_NOT_CURRENT", "OLD_RUN_TECH_TOOL"):
@@ -5559,6 +5565,18 @@ class TestR3V24EnvChange(unittest.TestCase):
                         # first (the suite-key rule runs last and prepends, as in v2.3)
                         self.assertTrue(any(str(x).startswith("ENV_CHANGE_NOT_ELIGIBLE_") for x in fin.get("tech_reasons") or []),
                                         (label, t, fin.get("tech_reasons")))
+        with self.subTest("a folder outside the nine arms: refused before, not eligible after (no PASS)"):
+            # added after the targeted mutant round (the extra-folder guard had no input): the nine arms are the old run
+            # and the new run only - an extra folder is neither, so neither the permission nor the evaluation accepts it
+            extra = {"S3B0R3_EXTRA_FOLDER": [dict(_v2_att(drv, "R1", 1, vals=vals), receipt_sha256=None)]}
+            chk = drv.env_change_allowed_now({**inp(first_run()), **extra}, current_key=drv.env_key(_V2_NEW_ENV))
+            self.assertIs(chk["allowed"], False, chk)
+            self.assertIn("UNEXPECTED_ARM_FOLDER", chk["errors"], chk)
+            both = {**inp(first_run(), second_run()), **extra}
+            plan = drv.resolve_suite(both)["plan"]
+            self.assertIs(plan["valid"], False, plan)
+            self.assertIn("UNEXPECTED_ARM_FOLDER", plan["errors"], plan)
+            self.assertEqual(drv.evaluate_r3(both)["verdict"], drv.VERDICT_TECH)
 
     def test_98_another_software_key_without_an_eligible_change_is_tech_tool(self) -> None:
         """Ratified Q2 (Codex Q5 (c)): an arm whose judged run is in another software key without an eligible nine-arm
@@ -5780,7 +5798,10 @@ class TestR3V24Accounting(unittest.TestCase):
         with self.subTest("control: an empty squeue answer = left the queue, the accounting read"):
             r = self._status(drv, squeue="", sacct="TIMEOUT|")
             self.assertEqual((r["state"], r["cls"], r["allowed"]), ("TIMEOUT", drv.CLASS_TECH_RESOURCE, True), r)
-        for raw in ("RUN1NING", "RUNNING2", "RUNNING X", "123", "running", "PENDING|7"):
+        # 'RUNNING\nRUNNING' / 'RUNNING\nPENDING' added after the targeted mutant round (one job id, one line: several
+        # lines are no single state, whichever comes first)
+        for raw in ("RUN1NING", "RUNNING2", "RUNNING X", "123", "running", "PENDING|7", "RUNNING\nRUNNING",
+                    "RUNNING\nPENDING"):
             with self.subTest(f"squeue {raw!r}: unknown queue state, nothing recorded, no permission"):
                 r = self._status(drv, squeue=raw, sacct="TIMEOUT|")
                 self.assertEqual((r["state"], r["allowed"], r["submitted"]), (None, False, 0), r)
