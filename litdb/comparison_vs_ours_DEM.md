@@ -1318,6 +1318,12 @@
 > · 카드 산술 [카드 §3-2]: 판독값 Heckel 꼴 P_y Li 211 · Na 157 MPa (전 구간) · 36–200 MPa 241 · 188 · 200–360 MPa 173 · 144 · 87 / 90 % 에 닿는 압력 Li ≈310 / 352 · Na ≈237 / 275 MPa · 빈 곳 Li 300 / 360 MPa ≈13.8 / 9.6 % · Na 8.5 / 5.9 %.
 > · 우리 쪽: 단계 4 (순수 SE 압밀 곡선 대조값 후보 · Li ↔ Na 조성 차를 항복 세기 차로 넣어야 재현) · 단계 0 (Li 가 기공으로 석출 → 기공 연결성) · 단계 6 (균열 · 부피 변화 · 접촉 손실 정성 시나리오) · 후보 D0 (연화 비 분모 22.9 · 19.2 → 우리 E_eff 1.35 대비 17× · 14× [카드 산술]) · 우리 Heckel P_y 138 MPa 와는 '같은 자릿수' 까지만 (구간 따라 173–241) · 랩 순수 SE 기공률 10–13 % 는 이 곡선의 300–360 MPa 영역과 겹쳐 보이나 재료 · 분모가 달라 판정 안 함 [카드 해석].
 > · ⛔ 유리 LPS / NPS (LPSCl 아님) · 상대밀도 분모 · 밀도 측정법 · 입도 · 가압 시간 [미확인] · 리뷰 재인쇄 (원전 Sakuda 2013b · Nose 2015) · p.5 'Figure 2A' 는 그림 4A 를 잘못 가리킴 · 위 [Sakuda13JCSJ] 블록과 영률 원전이 같음 (중복 소환 주의).
+> 2026-12-18 추가 — `cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse` [Cox26Press] (J. L. Cox · J. M. Hemingway · J. A. Quirk · E. Lu · J. A. Dawson, *npj Energy Mater.* 1, 7 (2026) · DOI 10.1038/s44456-026-00009-1) — **⚠ 문헌 DFT 값 (단결정 벌크 주기 셀 52 원자 · 등방 정수압 0–10 GPa · 0 K 이완 / 600–1050 K AIMD) · DEM 입력이 아니다.**
+> · 원문 [인쇄]: 서론 적층압 ~20–100 MPa (ref 41 인용) · 계산 압력 0 · 1 · 2 · 3 · 4 · 10 GPa — 저자 *"far beyond the scope of typical device operation values but are appropriate for probing intrinsic or limiting behaviour"* (p9) · 체적 계수 28.7 / 29.0 GPa 는 Deng 2016 인용 · 입자 · 접촉 · 기공 · 소성 0.
+> · 원문 [판독]: 600 K σ 0 → 1 GPa Cl −30 % · Br ≈−1 % · Cl₀.₅Br₀.₅ −13 % · Cl₀.₂₅Br₀.₇₅ −6 % · Cl₀.₇₅Br₀.₂₅ −18 % (`Fig. 7a` · 75 % 무질서).
+> · 카드 산술: 최저 1 GPa = 우리 300 MPa 의 3.3 배 · 300 MPa ↔ 단결정 부피 변형 ≈−0.9 ~ −1.1 % (1 GPa 판독 선형 · 인용 B 28.7 · 우리 B₀ 26.23) · 600 K σ 의 0.3 GPa 선형 축소 ≈0–9 % (선형 가정 · 52 원자 · 배열 하나).
+> · 우리 쪽: DEM 입력값 0 · 결과 전 대조 항목 1 = 단계 7 수송 계산의 '펠릿 벌크 σ 압력 무관' 가정 — 방향 (누르면 줄면 줄지 늘지 않음) 과 크기 자릿수 (0.3 GPa 에서 10 % 안팎 이하) 만 · [Gao27Strain] · `wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` 와 같은 방향.
+> · ⛔ 할선 B ≈33 GPa (0–1 GPa) 나 인용 28.7 GPa 로 우리 DEM 연화 전 E (24.3 GPa) 를 '지지' 한다고 쓰지 않는다 (체적 계수 ≠ 영률) · ⛔ 600 K σ 숫자를 상온 펠릿 σ 의 압력 의존으로 쓰지 않는다 · ⛔ 접촉 목 국소 응력이 GPa 급이라는 가설을 이 논문이 검증했다고 쓰지 않는다.
 
 ## B. 전달 삼중항 — σ_ionic은 교차검증, σ_e/σ_thermal은 우리만
 
