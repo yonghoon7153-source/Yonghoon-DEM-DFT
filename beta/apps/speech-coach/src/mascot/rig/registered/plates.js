@@ -1,0 +1,514 @@
+// R8. Three registered 1254px plates use a shared material lattice.
+// No portrait fade at rest. The same path samples the endpoint and its neighbourhood.
+const vert = '#version 300 es\n'+String.raw`
+precision highp float;
+layout(location=0) in vec4 flow;
+uniform vec4 param;  // angle, centre, N, reference width
+uniform vec4 head;   // pitch, roll radians, body, breath
+uniform vec4 tail;   // mid xy, tip xy
+uniform vec4 lock;   // curl xy and relative xy
+uniform vec4 lead;   // bangs xy, wind, badge
+uniform vec4 control;
+out vec2 uf;
+out vec2 um;
+out vec2 us;
+float ramp(float a,float b,float x){return smoothstep(0.,1.,clamp((x-a)/(b-a),0.,1.));}
+float bump(float x,float a,float b,float c,float d){return ramp(a,b,x)*ramp(d,c,x);}
+void main(){
+ int N=int(param.z+.5);
+ float t=param.x, k=param.y;
+ vec2 m=vec2(gl_VertexID%(N+1),gl_VertexID/(N+1))*param.w/float(N);
+ vec2 f=m+flow.xy/256., s=m+flow.zw/256.;
+ 
+ vec2 v=mix(f,s,t);
+ vec2 residual=m-mix(f,s,k);
+ float x=(m.x-627.)/.954+644.,y=(m.y-1254.)/.954+1254.;
+ float term=min(t/k,(1.-t)/(1.-k));
+ float r=control.x;
+ if(r>0.){
+    float l=k-r, h=k+r,factor=clamp((t-l)/(2.*r),0.,1.);
+    term=t/k-r*factor*factor*(1./k+1./(1.-k));
+    if(t>h)term=(1.-t)/(1.-k);
+ }
+ 
+ // Only the cranium follows the central drawing at full weight. A shoulder
+ // shift or vertical change between sheets is distributed over the entire turn.
+ float ponyArc=ramp(476.,347.,x)*ramp(91.,358.,y);
+ float bodyArc=ramp(520.,857.,y);
+ float facing=bump(x,408.,497.,859.,965.)*ramp(805.,613.,y);
+ float rollArc=ramp(325.,749.,y)*(1.-facing);
+ vec2 guide=vec2(1.);
+ guide.x=mix(1.,.28,max(ponyArc,bodyArc));
+ guide.y=mix(.91,.074,max(ponyArc,max(bodyArc,rollArc)));
+ float stage=control.z;
+ vec2 baseCoefficient = term * mix(vec2(1.),guide,stage);
+ // Keep all the painted facial features on the exact middle pose, with a
+ // common tangent on either side. The ponytail, clothes and loose ends have
+ // a different arc; forcing all three to follow this path causes a recoil.
+ float u=t<k?t/k:(t-k)/(1.-k);
+ float h=1.93;
+ float shape=t<k ? u+(1.+h*k)*u*u*(1.-u) : (1.-u)+(1.-h*(1.-k))*u*(1.-u)*(1.-u);
+ float cranium=bump(x,332.,419.,925.,991.)*ramp(771.,641.,y)*ramp(51.,205.,y);
+ v+=residual*mix(baseCoefficient,vec2(shape),cranium);
+
+
+ float shoulder=ramp(590.,817.,y);
+ float L=1.-shoulder;
+ float xh=x-650.;
+ float bodyX=head.z*2.25*L, up=head.w*11.;
+ float lift=head.x/16.;
+ float cheek=bump(x,385.,483.,815.,933.)*ramp(780.,611.,y);
+ float pony=ramp(451.,327.,x)*ramp(140.,377.,y)*(1.-ramp(749.,857.,y)*ramp(197.,276.,x));
+ float loose=bump(x,421.,491.,537.,603.)+bump(x,740.,803.,865.,930.);
+ float fringe=bump(x,420.,580.,784.,924.)*bump(y,94.,358.,420.,550.);
+ float arm=ramp(430.,765.,y)*loose*ramp(844.,747.,y);
+ float lower=ramp(403.,879.,y);
+ float wt=ramp(150.,617.,y);
+ float side=1.-2.*ramp(568.,744.,x);
+ vec2 offset=vec2(0.);
+ offset+=pony*(tail.xy*wt*(1.-lower)+tail.zw*lower+vec2(0.,wt*lead.z));
+ offset+=arm*(lock.xy+side*lock.zw+side*vec2(lead.z*1.35,0.));
+ offset+=fringe*lead.xy;
+ float z=mix(.7,1.,cheek)-.54*pony;
+ offset.y-=lift*(3.+z*ramp(134.,440.,y)*(17.-7.*ramp(520.,668.,y)))*L;
+ float sa=sin(head.y),ca=cos(head.y);
+ vec2 delta=(v-vec2(632.,592.))/.954;
+ offset+=L*vec2((ca-1.)*delta.x-sa*delta.y+sa*34.,sa*delta.x+(ca-1.)*delta.y);
+ offset.x+=sa*(164.*pony*wt+arm*80.);
+ float torso=ramp(630.,810.,y)*ramp(1254.,850.,y);
+ offset.x+=head.z*2.25*(L+torso)+xh*head.w*.012*torso;
+ offset.y-=up*(.91*L+torso)+2.9*head.w*torso*ramp(173.,356.,abs(xh));
+ offset.y+=xh*head.z*.0023*torso;
+ offset.x+=lead.w*bump(x,540.,612.,730.,820.)*bump(y,947.,1110.,1190.,1265.);
+ v+=offset*.954;
+ uf=f-v;um=m-v;us=s-v;
+ gl_Position=vec4(v.x/627.-1.,1.-v.y/627.,0.,1.);
+}
+`;
+const frag='#version 300 es\n'+String.raw`
+precision highp float;
+precision highp sampler2D;
+uniform sampler2D frontPlate;
+uniform float scale;
+uniform sampler2D keyPlate;
+uniform sampler2D sidePlate;
+uniform vec4 param;
+uniform vec4 control;
+uniform vec4 eyelid; // gaze and aperture
+uniform vec4 face;
+in vec2 uf;
+in vec2 um;
+in vec2 us;
+out vec4 color;
+float ramp(float a,float b,float x){return smoothstep(0.,1.,clamp((x-a)/(b-a),0.,1.));}
+vec4 tex(sampler2D page,vec2 p){
+ if(scale==1. && all(lessThan(abs(fract(p)-.5),vec2(.00072))))return texelFetch(page,ivec2(floor(p)),0);
+ return textureLod(page,p/param.w,max(log2(1./scale),0.));
+}
+
+
+float lens(vec2 p,vec2 o,vec2 size){
+ return 1.-smoothstep(.64,1.0,length((p-o)/size));
+}
+vec4 mixInk(vec4 a,vec4 b,float w,vec2 uv,float first){
+ if(w<=0.)return a;
+ if(w>=1.)return b;
+ float k=smoothstep(0.,1.,w);
+ // Hide the far ear as its matching lock moves in front of it.
+ vec2 pt=(uv-vec2(627.,1254.))/.954+vec2(644.,1254.);
+ float farEar=lens(pt,vec2(881.,506.),vec2(49.,87.))*first;
+ float row=pt.y-494.;
+ float arc=pt.x-(878.-.351*row-.00185*row*row);
+ float meet=clamp(.39+arc*.016-.000048*row*row,.115,.74);
+ float rim=smoothstep(meet-.112,meet+.112,w);
+ // Loosely matching flyaways belong to one sheet; use a moving transition,
+ // not two half-transparent ink lines washed over the paper.
+ vec3 ink=vec3(.30,.55,.15);
+ float y0=(1.-dot(a.rgb,ink))*a.a,y1=(1.-dot(b.rgb,ink))*b.a;
+ float difference=max(abs(y0-y1),abs(a.a-b.a));
+ float edge=smoothstep(.115,.52,difference);
+ float lower=lens(pt,vec2(532.,682.),vec2(100.,165.))+lens(pt,vec2(816.,704.),vec2(89.,169.));
+ float accent=clamp((pt.y-652.)*.0017,-.21,.20);
+ float center=.485+accent*lower+.045*(y1-y0);
+ float cover=smoothstep(center-.178,center+.178,w);
+ k=mix(k,cover,edge*.94);
+ k=mix(k,rim,farEar*min(1.,max(.75,edge)));
+ float alpha=mix(a.a,b.a,k);
+ return vec4(mix(a.rgb*a.a,b.rgb*b.a,k)/max(alpha,.00001),alpha);
+}
+
+
+uniform highp sampler2D lidsTex;
+const vec2 pupil[6]=vec2[6](vec2(545.5,501.),vec2(724.5,501.),vec2(581.7,497.8),vec2(755.8,506.9),vec2(590.6,488.8),vec2(761.6,505.2));
+const vec2 endpt[6]=vec2[6](vec2(495.,490.),vec2(495.,489.),vec2(489.,487.),vec2(504.,502.),vec2(481.,481.),vec2(503.,493.));
+float bell(float x,float c,float w){float t=(x-c)/w;return exp(-t*t);}
+float line(float x,float thickness,float unit){return 1.-smoothstep(max(-.5,thickness-unit*.74),thickness+unit*.74,abs(x));}
+vec4 moveEye(sampler2D page,vec2 p,vec4 col,int which){
+ bool far=p.x>673.;
+ int eye=which*2+(far?1:0);
+ vec2 rel=p-pupil[eye];
+ if(abs(rel.x)>80. || rel.y< -73. || rel.y>49.)return col;
+ float going=clamp(1.-(far?eyelid.w:eyelid.z),0.,1.);
+ 
+ float liftFade=ramp(0.025,.206,going);
+ // The drawn inner tip and the sideburn sometimes cross the baseline by a pixel.
+ // Use the blank of the lid under those accents, not a rectangular eye sticker.
+ vec3 filler=vec3(1.,.886,.851)-vec3(.0,.046,.034)*ramp(-9.,39.,rel.y);
+ if(far){
+   float outerX=which==0?798.5:which==1?828.:832.;
+   float innerX=which==0?686.:which==1?721.:734.;
+   float d=outerX-p.x;
+   float h=which==0?475.:485.;
+   float streak=(1.-smoothstep(2.,4.,abs(p.y-h)))*ramp(which==0?4.8:2.,which==0?8.4:4.8,d)*ramp(17.,10.,d);
+   if(which==2)streak=max(streak,bell(p.x,823.,5.6)*(1.-smoothstep(1.7,3.2,abs(p.y-473.))));
+   vec3 shade=mix(filler,vec3(.925,.687,.635),ramp(14.,2.,d));
+   col.rgb=mix(col.rgb,shade,liftFade*streak*.94);
+   float inner=ramp(innerX-4.,innerX-2.,p.x)*ramp(innerX+8.,innerX+1.,p.x);
+   float vert=ramp(which==2?483.:477.,which==2?487.:481.,p.y)*ramp(544.,531.,p.y);
+   col.rgb=mix(col.rgb,filler,liftFade*inner*vert);
+ }
+
+
+ float blink=clamp((going-.014)/.986,0.,1.);
+ int px=int(floor(p.x-.5));vec4 map=mix(texelFetch(lidsTex,ivec2(px,eye),0),texelFetch(lidsTex,ivec2(px+1,eye),0),fract(p.x-.5));
+ float u=map.r;
+ if(u<=.001 || u>=.999)return col;
+ float y=p.y,top=map.g,base=map.b,ceiling=map.a;
+ float thin=clamp(1./scale,1.,2.5);
+ float sq=sin(3.14159265*u),weight=sqrt(max(0.,sq));
+ float lash=(10.9+12.3*bell(u,.193,.129)-3.4*ramp(.72,.995,u))*weight;
+ float above=min(top+lash,base-.05);
+ float gazelim=ramp(above+1.2,above+9.5,y)*ramp(base-1.6,base-9.,y)*ramp(.17,.305,u)*ramp(.997,.94,u);
+ if(gazelim>0. && dot(eyelid.xy,eyelid.xy)>0.00000001){
+   vec2 delta=vec2(eyelid.x*(10.2-(far?float(which)*.88:0.)),eyelid.y*(-7.));
+   vec4 moved=tex(page,p-delta);
+   col.rgb=mix(col.rgb,moved.rgb,gazelim);
+ }
+ if(blink<.00005)return col;
+ float travel=clamp(blink*1.051,0.,1.);
+ float baseLine=mix(endpt[eye].x,endpt[eye].y,u);
+ float delight=clamp(face.x,0.,1.);
+ float shut=baseLine+(16.8-26.*delight)*sq+weight*(4.5+2.0*bell(u,.45,.25));
+ float lid=mix(above,shut,travel);
+ float cheek=mix(base,shut,travel);
+ float width=mix(lash,(5.8+3.*bell(u,.28,.17)-ramp(.65,.98,u)*2.9)*weight,travel);
+ float cap=lid-width;
+ // Keep the tips of the bangs visibly above the lid, including the far eye.
+ float span=ramp(.0,.021,u)*ramp(1.,.99,u);
+ ceiling-= (far?3.2:6.7)*bell(u,.79,.158);
+ float safe=ramp(ceiling-4.,ceiling+.95,y)*ramp(base+11.,base+3.,y);
+ float blend=span*safe;
+ if(blend<=.0)return col;
+ vec3 pink=mix(vec3(1.,.886,.846),vec3(1.,.806,.781),ramp(-24.,42.,rel.y)*(.4+.7*sq));
+ pink-=vec3(.014,.031,.035)*ramp(.81,.06,u);
+ pink+=vec3(.001,.013,.011)*ramp(.7,.96,u);
+ vec3 skin=mix(pink,col.rgb,.08*clamp((col.r-.73)*3.7,0.,1.));
+ float creaseY=mix(top-8.-weight*3.,lid-10.-18.*sq,travel);
+ float creaseMask=bell(u,.568,.303);
+ float trace=line(y-creaseY,.92*sq,thin);
+ vec3 warm=vec3(.57,.245,.182);
+ vec3 folded=mix(skin,warm,(.55*trace+.065*bell(y,creaseY,5.))*creaseMask*(1.-.6*travel));
+ folded=mix(folded,warm,.135*bell(y,cap,5.3)*weight);
+ vec3 below=mix(pink,vec3(1.,.765,.721),.105);
+ float cover=ramp(lid+thin*.63,lid-thin*.6,y);
+ float emerge=ramp(cheek-thin,cheek+thin*.32,y);
+ vec3 v=mix(col.rgb,below,emerge);
+ v=mix(v,folded,cover);
+ float glint=(y-cap)/max(.2,width);
+ vec3 brown=mix(vec3(.088,.027,.039),vec3(.335,.119,.103),.16+.46*bell(u,.16,.21)+.22*bell(u,.887,.19));
+ brown+=vec3(.095,.051,.043)*bell(glint,.25,.17)*bell(u,.44,.36);
+ float edge=ramp(cap-thin*.56,cap+thin*.65,y)*ramp(lid+thin*.65,lid-thin*.64,y);
+ // Give both fine lashes a root on the line and a narrow swept tip.
+ float vv=u+.018*travel;
+ float b0=clamp((vv-.061)/.177,.0,1.),b1=clamp((vv-.231)/.144,.0,1.);
+ float pr=1.-travel;
+ float arm0=mix(1.7,12.5,pr),arm1=mix(1.2,8.8,pr);
+ float tip0=cap-arm0*pow(1.-b0,2.)-1.4*sin(b0*3.14159)+1.7*b0;
+ float tip1=cap-arm1*pow(1.-b1,2.)+1.5*b1;
+ float lash0=line(y-tip0,(.94+pr*1.9)*sqrt(b0),thin)*ramp(.0,.17,b0)*ramp(1.,.93,b0);
+ float lash1=line(y-tip1,(.72+pr*.9)*sqrt(b1),thin)*ramp(.0,.17,b1)*ramp(1.,.94,b1);
+ edge=max(edge,max(lash0,lash1));
+ float water=line(y-cheek,.73*sq,thin)*ramp(.09,.35,u)*(1.-ramp(.68,.97,u))*(1.-travel)*.72;
+ v=mix(v,vec3(.4,.166,.129),water);
+ v=mix(v,brown,edge);
+ float opacity=ramp(0.,.118,blink);
+ // Move the crease as the upper lid descends, preserving source highlights at rest.
+ 
+ // Restore the drawn side of each narrow forelock crossing a moving lid.
+ // Only extend the obscured tip into the newly exposed strip of skin.
+ const vec4 edgeKey[6]=vec4[6](
+   vec4(523.,442.,510.,464.), vec4(752.6,442.,745.,478.),
+   vec4(561.,441.,544.,465.), vec4(794.,442.,784.,478.),
+   vec4(583.4,432.,560.,456.), vec4(810.,442.,798.,478.));
+ vec4 path=edgeKey[eye];
+ float L=clamp((p.y-path.y)/(path.w-path.y),-.38,1.5);
+ float arc=far?L*L*L:L*(.64+.36*L);
+ float centre=mix(path.x,path.z,arc);
+ float radius=max(0.,(far?5.1:4.7)*(1.-(far?L*(.36+.64*L):L)));
+ float amount=(1.-smoothstep(max(0.,radius-.43),radius+.65,abs(p.x-centre)))*ramp(1.02,.94,L);
+ float lead=ramp(-.17,.28,L);
+ vec3 shaft=mix(vec3(.146,.11,.132),vec3(.313,.257,.286),ramp(radius-.67,radius-2.8,abs(p.x-centre)));
+ v=mix(v,mix(col.rgb,shaft,lead),amount);
+ col.rgb=mix(col.rgb,v,blend*opacity);
+
+ return col;
+}
+const vec2 lip[3]=vec2[3](vec2(636.4,619.6),vec2(675.3,618.6),vec2(674.4,614.2));
+vec4 moveMouth(sampler2D page,vec2 p,vec4 col,int which){
+ vec2 l=p-lip[which];l.y-=l.x*(which==0?0.:which==1?.048:.081);
+ if(abs(l.x)>50. || l.y< -34. || l.y>54.)return col;
+ float say=clamp(face.y,0.,1.),joy=face.x,rounder=clamp(face.w,0.,1.);
+ float power=ramp(.003,.119,say);
+ if(joy<=.065&&say<.003)return col;
+ float u=l.x/(34.8+joy*3.2+face.z*1.8-say*rounder*15.);
+ float a=1.-u*u;
+ float h=(41.+4.*rounder)*say*sqrt(max(.0,a))*(1.+.19*rounder);
+ float z=-(8.2+2.4*joy)*(1.-.4*power)*u*u;
+ float top=z-h*.34,bot=top+h;
+ float thin=clamp(1./scale,1.,2.3);
+ float outline=(1.-smoothstep(1.,1.+thin*.05,abs(u)));
+ float mask=power*ramp(46.,36.,abs(l.x))*ramp(28.,18.,abs(l.y)-h);
+ vec3 skin=vec3(1.,.894,.847)+vec3(0.,.003,-.001)*l.y*.09;
+ vec3 mouth=mix(vec3(.339,.094,.15),vec3(.755,.27,.30),ramp(top-1.,bot+1.,l.y));
+ mouth=mix(mouth,vec3(.998,.571,.527),ramp(bot-h*.46+u*u*5.,bot-h*.46+u*u*5.+thin*1.3,l.y));
+ mouth=mix(mouth,vec3(1.,.949,.912),ramp(top+3.+.074*h,top+1.8+.074*h,l.y)*ramp(7.,14.,h)*(1.-rounder));
+ vec3 v=mix(skin,mouth,outline*ramp(top-thin*.5,top+thin*.6,l.y)*ramp(bot+thin*.5,bot-thin*.5,l.y));
+ float ink=max(line(l.y-top,1.,thin),line(l.y-bot,.84,thin))*outline;
+ v=mix(v,vec3(.385,.103,.095),ink);
+ v=mix(v,vec3(.968,.563,.505),bell(l.y,bot+3.,3.)*bell(l.x,0.,15.)*.45*outline);
+ col.rgb=mix(col.rgb,v,mask);return col;
+}
+vec4 detail(sampler2D page,vec2 p,int which) {
+ vec4 col=tex(page,p);if(all(equal(eyelid,vec4(0.,0.,1.,1.)))&&face.y==0.&&face.x==0.)return col;
+ if(p.x>460.&&p.x<852.&&p.y>420.&&p.y<560.)col=moveEye(page,p,col,which);
+ if(p.x>580.&&p.x<735.&&p.y>570.&&p.y<673.)col=moveMouth(page,p,col,which);
+ return col;
+}
+
+void main(){
+ float t=param.x,k=param.y;
+ vec2 base=vec2(gl_FragCoord.x/scale,param.w-gl_FragCoord.y/scale);
+ vec2 a=base+uf,b=base+um,c=base+us;
+ vec4 outp;
+ if(t<k)outp=mixInk(detail(frontPlate,a,0),detail(keyPlate,b,1),t/k,b,1.);
+ else outp=mixInk(detail(keyPlate,b,1),detail(sidePlate,c,2),(t-k)/(1.-k),b,0.);
+ if(control.w==1.)outp=tex(frontPlate,a);
+ if(control.w==2.)outp=tex(keyPlate,b);
+ if(control.w==3.)outp=tex(sidePlate,c);
+ color=outp;
+}
+`;
+function eq(p,d){
+ if(!d)return {}
+ // Only reuse non-equilibrium swish. The resting displacement is in the registered art.
+ const drive=3.8*(p.z||0)+2.5*p.x+2.65*(p.body||0),h=p.hair??1
+ return {...d,mid:d.mid-.296*drive*h,tip:d.tip-(.296*1.36+.108)*drive*h,lock:d.lock-.237*drive*h,fringe:d.fringe-.035*drive*h}
+}
+// Decode only the three known RGBA8 noninterlaced plates to avoid
+// premultiplication and colour conversion on WebKit's image upload path.
+async function plate(blob){
+ const a=new Uint8Array(await blob.arrayBuffer()),v=new DataView(a.buffer)
+ const w=v.getUint32(16),h=v.getUint32(20)
+ if(v.getUint32(0)!==0x89504e47||w!==1254||h!==1254||a[24]!==8||a[25]!==6||a[28]!==0)throw Error('Expected 1254 RGBA8 reference')
+ let chunks=[]
+ for(let i=8;i<a.length;){
+  const l=v.getUint32(i),type=v.getUint32(i+4)
+  if(type===0x49444154)chunks.push(a.subarray(i+8,i+8+l))
+  i+=l+12
+ }
+ const q=new Uint8Array(await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())
+ const stride=4*w,p=new Uint8Array(h*stride)
+ if(q.length!==p.length+h)throw Error('Truncated source plate')
+ const paeth=(a,b,c)=>{const d=a+b-c,x=Math.abs(d-a),y=Math.abs(d-b),z=Math.abs(d-c);return x<=y&&x<=z?a:y<=z?b:c}
+ let i=0,off=0
+ for(let y=0;y<h;y++){
+  const f=q[i++];if(f>4)throw Error('Unknown PNG filter')
+  for(let x=0;x<stride;x++,off++){
+   const l=x>=4?p[off-4]:0,t=y?p[off-stride]:0,c=y&&x>=4?p[off-stride-4]:0
+   p[off]=q[i++]+(f===0?0:f===1?l:f===2?t:f===3?((l+t)>>1):paeth(l,t,c))
+  }
+ }
+ return p
+}
+
+// Coordinates on registered plates. Each eye keeps its own curvature and
+// forelock occlusion ceiling. Four floating channels, not a baked second face.
+const lids=[
+ [472,590,495,490,545.5,501,
+  [494,489,478,471,465,461,458,456,456,455,456,458,460,464,469,478,490],
+  [495,501,508,515,521,526,530,532,534,535,535,534,533,529,522,511,490],
+  [489,468,463,457,449,441,444,448,440,439,439,440,442,446,451,464,485]],
+ [799,686,495,489,724.5,501,
+  [494,489,480,473,468,463,460,457,455,456,456,457,459,462,466,475,489],
+  [495,500,506,514,520,525,529,532,534,535,535,535,534,531,524,511,489],
+  [487,474,466,456,449,444,448,456,441,439,439,439,442,444,448,459,483]],
+ [509,629,489,487,581.7,498,
+  [488,483,475,467,462,459,456,453,452,452,453,454,456,458,464,473,487],
+  [490,497,505,513,518,522,526,528,529,530,531,531,529,525,518,505,487],
+  [481,460,458,454,445,440,445,449,437,434,434,435,438,440,446,457,476]],
+ [828,719,504,502,755.8,507,
+  [503,497,485,480,474,470,466,464,463,463,464,466,468,473,482,493,502],
+  [504,509,514,520,525,529,532,535,538,539,540,540,539,535,529,519,502],
+  [485,478,473,462,457,464,451,447,445,445,446,447,450,452,469,467,485]],
+ [518,647,481,481,590.5,489,
+  [480,476,469,460,455,450,447,444,443,442,443,444,446,449,456,466,481],
+  [481,486,493,502,508,513,516,519,522,523,523,522,519,513,504,496,481],
+  [477,455,453,445,440,435,428,435,439,429,426,426,427,433,436,448,471]],
+ [832,734,503,493,761.6,505,
+  [502,498,488,477,470,464,462,461,460,460,461,463,466,470,477,486,493],
+  [504,510,513,517,523,526,529,532,534,537,539,539,538,536,533,523,493],
+  [486,476,465,458,466,450,445,443,443,444,444,446,450,452,460,467,480]]
+]
+function lidData(){
+ const data=new Float32Array(6*1254*4)
+ function cubic(a,v){
+  const i=Math.floor(v),f=v-i,q=j=>a[Math.max(0,Math.min(a.length-1,j))],p=q(i),s=q(i+1)
+  return p+(s-p)*f*f*(3-2*f)+.5*f*(1-f)*((s-q(i-1))*(1-f)-(q(i+2)-p)*f)
+ }
+ for(let j=0;j<6;j++){
+  const [x0,x1,outer,inner,cx,cy,upper,lower,guard]=lids[j]
+  for(let x=0;x<1254;x++){
+   let u=(x+.5-x0)/(x1-x0),t=16*u
+   if(u<=0||u>=1)continue
+   let top=cubic(upper,t),bottom=cubic(lower,t),ceiling=cubic(guard,t)
+   for(let [k,y] of [u,top,bottom,ceiling].entries())data[(1254*j+x)*4+k]=y
+  }
+ }
+ return data
+}
+
+async function makeRig(canvas,images,field,mode={}){
+ const gl=canvas.getContext('webgl2',{antialias:false, alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,depth:false,stencil:false})
+ if(!gl)throw Error('WebGL 2 required')
+ // Avoid running the facial shader once per sub-pixel triangle on small canvases.
+ // Record exactly the same rasterized offsets in RGBA32F, never a resampled UV map.
+ // With no float target the original single pass is the fallback.
+ const deferred=!!gl.getExtension('EXT_color_buffer_float') && !mode.opt
+ const storeFrag='#version 300 es\n'+String.raw`
+ precision highp float;
+ in vec2 uf;
+ in vec2 um;
+ in vec2 us;
+ layout(location=0) out vec4 xy;
+ uniform vec4 param;
+ void main(){xy=vec4(param.x<param.y?uf:us, um);}
+ `
+ const fullVert='#version 300 es\n'+String.raw`
+ void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}
+ `
+ // Both active drawings use the same middle coordinates. Carry the other
+ // two components from the selected endpoint. Outside the mesh use clear alpha.
+ const resolveFrag=frag.replace('in vec2 uf;\nin vec2 um;\nin vec2 us;',
+ 'uniform sampler2D coord0;')
+ .replace('vec2 a=base+uf',String.raw`
+  ivec2 sampleAt=ivec2(gl_FragCoord.xy);
+  vec4 first=texelFetch(coord0,sampleAt,0);
+  if(first.w > 1e4){color=vec4(0.);return;}
+  vec2 uf=first.xy,um=first.zw,us=first.xy;
+  vec2 a=base+uf`)
+ function link(v,f){
+  const program=gl.createProgram()
+  for(let [src,type] of [[v,gl.VERTEX_SHADER],[f,gl.FRAGMENT_SHADER]]){
+  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+  gl.attachShader(program,s);gl.deleteShader(s)
+ }
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)); return program
+ }
+ const base=link(vert,deferred?storeFrag:frag)
+ const program=deferred?link(fullVert,resolveFrag):base
+ gl.useProgram(program)
+ const names=['param','head','tail','lock','lead','eyelid','face','control','scale']
+ const lookup=prog=>Object.fromEntries(names.map(k=>[k,gl.getUniformLocation(prog,k)]))
+ const baseU=lookup(base),shadeU=lookup(program)
+ let offsets=null
+ let fb=null,side=0
+ if(deferred){
+  fb=gl.createFramebuffer()
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
+  offsets=gl.createTexture()
+  gl.activeTexture(gl.TEXTURE4)
+  gl.bindTexture(gl.TEXTURE_2D,offsets)
+  gl.uniform1i(gl.getUniformLocation(program,'coord0'),4)
+  for(let k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,offsets,0)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+ }
+
+ const textures=[]
+ for(let [j,url] of images.entries()){
+  const t=gl.createTexture(),idx=['frontPlate','keyPlate','sidePlate'][j]
+  gl.uniform1i(gl.getUniformLocation(program,idx),j)
+  gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,t)
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
+  const blob=url instanceof Blob?url:new Blob([bytes(url)],{type:'image/png'})
+  if(typeof DecompressionStream!=='undefined'){
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1254,1254,0,gl.RGBA,gl.UNSIGNED_BYTE,await plate(blob))
+  }else{
+   let image=await createImageBitmap(blob,{premultiplyAlpha:'none',colorSpaceConversion:'none'})
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+  image.close()
+  }
+  for(let axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D)
+  textures.push(t)
+ }
+ const lt=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,lt)
+ gl.uniform1i(gl.getUniformLocation(program,'lidsTex'),3)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,1254,6,0,gl.RGBA,gl.FLOAT,lidData())
+ for(let k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)
+ textures.push(lt)
+ const n=Math.round(Math.sqrt(field.length/4))-1
+ const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,field,gl.STATIC_DRAW)
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.SHORT,false,0,0)
+ const tri=new Uint32Array(n*((n+1)*2+1));let ii=0
+ for(let y=0;y<n;y++){
+  for(let x=0;x<=n;x++){const i=y*(n+1)+x;tri[ii++]=i;tri[ii++]=i+n+1}
+  tri[ii++]=0xffffffff
+ }
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW)
+ gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.clearColor(0,0,0,0)
+ function render(state={},d=null,cfg=mode){
+  const p={x:0,y:0,z:0,body:0,breath:.5,eyeX:0,eyeY:0,eyeL:1,eyeR:1,smile:0,mouth:0,form:.2,...state}
+  const a=eq(p,d),q=Math.max(0,Math.min(1,p.x/10))
+  function uniformsOf(prog,uniforms){
+   gl.useProgram(prog)
+   const u=(k,...v)=>{if(uniforms[k])gl.uniform4f(uniforms[k],...v.map(a=>a||0))}
+   u('param',q,.64,n,1254);u('control',cfg.soft||0,cfg.bias,cfg.style,cfg.opt)
+   u('head',p.y,(p.z*.63+p.body*.115)*Math.PI/180,p.body,p.breath-.5)
+   u('tail',a.mid,a.midY,a.tip,a.tipY)
+   u('lock',a.lock,a.lockY,a.sideX,a.sideY)
+   u('lead',a.fringe,a.fringeY,a.wind,a.pin)
+   u('eyelid',p.eyeX,p.eyeY,p.eyeL,p.eyeR);u('face',p.smile,p.mouth,p.form,p.round)
+   if(uniforms.scale)gl.uniform1f(uniforms.scale,canvas.width/1254)
+  }
+  uniformsOf(base,baseU)
+  if(deferred){
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
+   if(side!==canvas.width){
+    side=canvas.width
+    gl.activeTexture(gl.TEXTURE4)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,side,side,0,gl.RGBA,gl.FLOAT,null)
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)
+      throw Error('Float coordinate target unavailable')
+   }
+  }
+  gl.viewport(0,0,canvas.width,canvas.height)
+  if(deferred)gl.clearBufferfv(gl.COLOR,0,[0,0,0,65535])
+  else gl.clear(gl.COLOR_BUFFER_BIT)
+  gl.drawElements(gl.TRIANGLE_STRIP,tri.length,gl.UNSIGNED_INT,0)
+  if(deferred){
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+   uniformsOf(program,shadeU)
+   gl.drawArrays(gl.TRIANGLES,0,3)
+  }
+  return canvas
+ }
+ function dispose(){if(deferred){gl.deleteProgram(base);gl.deleteFramebuffer(fb);gl.deleteTexture(offsets)}gl.deleteProgram(program);gl.deleteBuffer(ib);gl.deleteBuffer(vb);textures.forEach(t=>gl.deleteTexture(t))}
+ return {render,dispose,gl,canvas}
+}
+function bytes(a){return Uint8Array.from(atob(a.includes(',')?a.slice(a.indexOf(',')+1):a),c=>c.charCodeAt(0))}
+export { makeRig }
+
