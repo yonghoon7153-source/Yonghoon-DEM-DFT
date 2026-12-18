@@ -716,17 +716,18 @@
    "file": "txt_p4_numerical_diameter.png",
    "bbox": [
     303,
-    681.6,
+    648.5,
     546,
-    776
+    775.2
    ],
    "w": 1013,
-   "h": 394,
+   "h": 528,
    "dpi": 300,
    "src": "13. CFD-DEM high-shear disperser.pdf",
    "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
-   "caption": "p4: LFP primary particles are submicron-micrometer; 0.5 mm numerical diameter used; not the true particle size",
-   "viewed": true
+   "caption": "p4: boundary conditions after NMP dispersion; LFP primary particles are submicron-micrometer; 0.5 mm numerical diameter used; not the true particle size",
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (검수 다시 자름): 맨 위에 앞 줄 조각이 섞이고 첫 줄이 낱말 중간 ('methyl-2-…') 에서 시작 — 'The simulation boundary conditions …' 줄부터 온 줄로 다시 자름"
   },
   {
    "key": "x02",
@@ -756,17 +757,18 @@
    "file": "txt_p5_contact_parameters.png",
    "bbox": [
     52,
-    188.6,
+    121.0,
     295,
-    249
+    247.8
    ],
    "w": 1014,
-   "h": 253,
+   "h": 529,
    "dpi": 300,
    "src": "13. CFD-DEM high-shear disperser.pdf",
    "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
-   "caption": "p5: restitution 0.3, static friction 0.5, rolling friction 0.01 adopted from Wang (2024) as equivalent parameters",
-   "viewed": true
+   "caption": "p5: transient step Tr/100, 1000 particles generated over 0.5 s, fluid step = 100 x particle step; restitution 0.3, static friction 0.5, rolling friction 0.01 adopted from Wang (2024) as equivalent parameters",
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (검수 다시 자름): 첫 줄이 잘린 채 ('We assign DEM' 줄 아래 반) 시작하고 왼쪽 위에 앞 줄 조각 — 'The transient time step is Tr/100' 줄부터 온 줄로 다시 자름 (시간 간격 · 입자 1000 개 · 유체 = 입자 × 100 문장 포함)"
   },
   {
    "key": "x04",
@@ -796,17 +798,18 @@
    "file": "txt_p6_validation_limits.png",
    "bbox": [
     52,
-    576.3,
+    577.7,
     295,
-    705
+    715.2
    ],
    "w": 1014,
-   "h": 537,
+   "h": 573,
    "dpi": 300,
    "src": "13. CFD-DEM high-shear disperser.pdf",
    "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
    "caption": "p6: validation limited to hydraulic flow rate at 800-1200 r/min; local quantities not validated",
-   "viewed": true
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (검수 다시 자름): 맨 위에 앞 줄 아래끝 조각 — 온 줄로 다시 자르고 단 끝 줄 ('operating and structural parameters rather than direct') 까지 넣음"
   },
   {
    "key": "x06",
@@ -816,17 +819,18 @@
    "file": "txt_p9_sensitivity_not_coarse_graining.png",
    "bbox": [
     303,
-    286.7,
+    288.1,
     546,
-    392
+    392.1
    ],
    "w": 1013,
-   "h": 440,
+   "h": 434,
    "dpi": 300,
    "src": "13. CFD-DEM high-shear disperser.pdf",
    "manual_crop": "body-text lines rendered by hand from text-layer coordinates; cited in the card (2026-12-18, litdb-curator)",
    "caption": "p9: particle-size study is a sensitivity analysis, not coarse-graining; excludes agglomerate porosity, structure, breakup",
-   "viewed": true
+   "viewed": true,
+   "recrop": "2026-12-18 litdb-curator (검수 다시 자름): 맨 위에 앞 줄 아래끝 조각 — 'The numerical particle diameters' 줄부터 온 줄로 다시 자름"
   },
   {
    "key": "x07",
