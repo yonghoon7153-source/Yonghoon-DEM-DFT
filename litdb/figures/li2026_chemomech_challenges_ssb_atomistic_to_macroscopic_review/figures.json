@@ -1,0 +1,822 @@
+{
+ "slug": "li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "5. Chemo-mechanical challenges in solid-state batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Origins of stress in solid-state batteries. Multiple stress sources in SSBs, including lattice strain, phase transformation, Li plating/stripping, and stack-pressure constraints, interact across electrodes and interfaces. Their accumulation can trigger contact loss, cracking, delamination, void formation, dendrite growth, impedance rise, capacity fade, and short-circuit failure.",
+   "rotated_deg": 0,
+   "bbox": [
+    105.3,
+    43.8,
+    490.0,
+    426.5
+   ],
+   "w": 1604,
+   "h": 1595,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.364
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Lithium insertion and extraction induce chemical strain in electrode particles. Under mechanical constraint from neighboring solid electrolytes and other electrode components, lattice deformation is converted into stress, leading to contact loss, microcracking, and transport heterogeneity.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    308.8
+   ],
+   "w": 1090,
+   "h": 1105,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.611
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Phase transformation and interfacial reactions generate eigenstrain and volume mismatch. The resulting stress can drive phase-boundary cracking, interphase rupture, and interfacial debonding.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.4,
+    43.8,
+    484.0,
+    325.1
+   ],
+   "w": 1554,
+   "h": 1173,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.455
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Plating-induced nonuniform deposition and Li filament growth increase stress concentration and failure risk. During Li stripping, insuﬃcient Li replenishment at the Li/SSE interface causes void formation and reduces the real contact area. The remaining contact spots experience current constriction, which promotes nonuniform Li plating and filament penetration during subsequent cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.4,
+    43.8,
+    484.0,
+    315.6
+   ],
+   "w": 1554,
+   "h": 1133,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.434
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 11,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Eﬀects of stack pressure on solid-state battery performance and structure. (a) Illustrates the benefits of moderate stack pressure, which preserves solid–solid contact between cathode particles and solid electrolytes. (b) Shows the negative impacts of excessive stack pressure, including the fracture of solid electrolytes, particle cracking, and stress concentration, which can lead to mechanical damage and reduce stability.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.4,
+    43.8,
+    484.0,
+    346.1
+   ],
+   "w": 1554,
+   "h": 1260,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.587
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 12,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Mechanical descriptors governing failure in solid-state batteries. Mechanical descriptors include bulk mechanical properties, such as elastic modulus, hardness, and yield strength; interfacial properties, such as adhesion, cohesion, and debonding energy; and time-dependent mechanical behavior, including viscoelasticity, plasticity, creep, and fatigue. These parameters collectively determine deformation, interfacial contact, fracture, void formation, and impedance growth in solid-state cells under stack pressure and cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    75.3,
+    268.6,
+    520.2,
+    676.5
+   ],
+   "w": 1855,
+   "h": 1700,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.759
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 17,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Mechanically driven electrochemical failure loop in SSBs. The figure illustrates the feedback loop between mechanical evolution and electrochemical nonuniformity in SSBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.4,
+    43.8,
+    484.0,
+    459.3
+   ],
+   "w": 1554,
+   "h": 1732,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.873
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 23,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 Multiscale failure propagation. Localized defects and mechanical damage generated at particle and interface levels can accumulate and propagate across multiple length scales, linking microscale degradation to cell- and module-level failure.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    440.7,
+    558.8,
+    696.4
+   ],
+   "w": 2177,
+   "h": 1066,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.763
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 27,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 Multiscale failure behaviors of Li-metal anodes in solid-state batteries. (a) Time-resolved electron microscopical images showing preferential void nucleation and growth at defective Li/LLZO interfaces during Li stripping.120 Copyright 2025, the American Association for the Advancement of Science. (b) Schematic comparison of the fractal/dendritic and layered Li growth governed by the competition between Li atom attachment and diﬀusion.121 Copyright 2025, the American Chemical Society. (c) Protected transfer protocols for reactive Li-metal TEM specimens, including cryogenic, cooling- holder, and inert-gas transfer methods.122 Copyright 2026, Elsevier. (d) In situ X-ray tomography and 3D reconstruction showing crack propagation and Li ingress in a solid electrolyte during plating.18 Copyright 2021, Springer Nature. (e) SEM images revealing branched and segmented Li dendrite/filament",
+   "rotated_deg": 0,
+   "bbox": [
+    81.3,
+    43.8,
+    514.0,
+    464.3
+   ],
+   "w": 1804,
+   "h": 1753,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.634
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 29,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 Multiscale chemo-mechanical degradation of composite cathodes in solid-state batteries. (a) Layered NMC crystal structure and orientation- dependent Li-ion transport across Li3PO4/NMC interfaces.127 Copyright 2020, the American Chemical Society. (b) Atomic-resolution STEM imaging and strain mapping of intragranular cracks in layered cathode particles.50 Copyright 2016, Springer Nature. (c) TEM/EELS/EDS analysis of cycled Ni-rich NCM, showing intergranular cracking, rock-salt surface reconstruction, transition-metal reduction, and oxygen defects.128 Copyright 2021, Springer Nature. (d) Cross-sectional imaging of NMC secondary particles showing voltage-dependent intraparticle cracking during cycling.129 Copyright 2018, Wiley-VCH. (e) Nano-X-ray tomography images of NMC811 particles in pristine and charged states, visualizing state-of-charge-dependent crack formation.130 Copyright 2",
+   "rotated_deg": 0,
+   "bbox": [
+    75.3,
+    43.8,
+    520.2,
+    479.7
+   ],
+   "w": 1855,
+   "h": 1817,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.548
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 36,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 From electro-chemo-mechanical failure to condition-dependent regulation in solid-state batteries. Uncontrolled electro-chemo-mechanical coupling can form a self-reinforcing failure loop among reaction heterogeneity, Li+ flux focusing, stress accumulation, and contact loss or cracking, thereby accelerating impedance growth, capacity fade, and short-circuit risk. Beyond failure analysis, future solid-state battery design should treat electro-chemo-mechanical coupling as a condition-dependent design variable rather than a universal failure pathway. Regulation strategies, including current protocols, pressure management, compliant interlayers, interphase chemistry, and microstructure/defect control, may help stabilize interphases, homogenize Li+ flux, accommodate stress, and retain solid–solid contact. Mechanism-specific validation through operando measurements, controlled perturbati",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    396.4,
+    558.8,
+    636.6
+   ],
+   "w": 2177,
+   "h": 1002,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.67
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 24,
+   "file": "tab_1.png",
+   "caption": "Table 1 Sources of impedance growth and their feedback to accelerated failure in SSBs Impedance source Physical origin Polarization consequence Accelerated failure pathway Interphase resistance Cathode/SSE or Li/SSE decomposition products Higher local overpotential Faster interphase growth and impedance rise Contact resistance Debonding, voids, poor wetting Current crowding at remaining contacts Localized reaction or Li deposition Constriction resistance Reduced real contact area Local current amplification Hotspot formation and stress concentration Transport resistance Tortuous ion pathways, particle isolation Lower rate capability Cathode underutilization and SOC heterogeneity Grain-boundary resistance Grain-boundary degradation or cracking Uneven ion flux Preferred crack or Li penetration paths Charge-transfer resistance Sluggish interface kinetics Larger voltage hysteresis Higher rea",
+   "rotated_deg": 0,
+   "bbox": [
+    37.5,
+    20.8,
+    557.9,
+    760.5
+   ],
+   "w": 2111,
+   "h": 730,
+   "dpi": 292,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-18 · 자동 크롭이 쪽 전체 (본문 포함) 를 잡아 표 1 부분만 손으로 잘랐다 (원 크롭 y 2140–2870 px)"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 3,
+   "file": "eq_01_chemical_strain.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    558.0,
+    548.0,
+    580.0
+   ],
+   "w": 1051,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (1) — chemical strain"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 4,
+   "file": "eq_02_elastic_stress_minus_chemical_strain.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    656.9,
+    288.0,
+    678.8
+   ],
+   "w": 1050,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (2) — elastic stress minus chemical strain"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 5,
+   "file": "eq_03_diffusion.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    477.6,
+    288.0,
+    506.6
+   ],
+   "w": 1050,
+   "h": 121,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (3) — diffusion"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 5,
+   "file": "eq_04_misfit_strain.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    226.9,
+    548.0,
+    248.9
+   ],
+   "w": 1051,
+   "h": 93,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (4) — misfit strain"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 5,
+   "file": "eq_05_elastic_energy_density.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    646.0,
+    548.0,
+    675.0
+   ],
+   "w": 1051,
+   "h": 122,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (5) — elastic energy density"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 6,
+   "file": "eq_06_eigenstrain_stress.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    154.7,
+    548.0,
+    176.7
+   ],
+   "w": 1051,
+   "h": 93,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (6) — eigenstrain stress"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq7",
+   "page": 8,
+   "file": "eq_07_local_current_density_real_area.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    298.9,
+    548.0,
+    327.9
+   ],
+   "w": 1051,
+   "h": 122,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (7) — local current density real area"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq8",
+   "page": 10,
+   "file": "eq_08_stack_pressure_constraint_stress.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    501.4,
+    288.0,
+    523.4
+   ],
+   "w": 1050,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (8) — stack pressure constraint stress (same form as eq 6)"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq9",
+   "page": 13,
+   "file": "eq_09_constrained_stress_E_eps_over_1_minus_nu.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    72.5,
+    288.0,
+    101.5
+   ],
+   "w": 1050,
+   "h": 121,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (9) — constrained stress E eps over 1 minus nu"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq10",
+   "page": 13,
+   "file": "eq_10_yield_criterion.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    358.0,
+    548.0,
+    379.9
+   ],
+   "w": 1051,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (10) — yield criterion"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq11",
+   "page": 14,
+   "file": "eq_11_energy_release_rate_criterion.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    214.5,
+    548.0,
+    236.4
+   ],
+   "w": 1051,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (11) — energy release rate criterion"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq12",
+   "page": 14,
+   "file": "eq_12_mixed_mode_G.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    298.2,
+    548.0,
+    320.2
+   ],
+   "w": 1051,
+   "h": 93,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (12) — mixed mode G"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq13",
+   "page": 15,
+   "file": "eq_13_maxwell_relaxation.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    453.7,
+    288.0,
+    482.7
+   ],
+   "w": 1050,
+   "h": 122,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (13) — maxwell relaxation"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq14",
+   "page": 15,
+   "file": "eq_14_deborah_number.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    572.7,
+    288.0,
+    601.7
+   ],
+   "w": 1050,
+   "h": 122,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (14) — deborah number"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq15",
+   "page": 15,
+   "file": "eq_15_yield_criterion_repeat.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    656.3,
+    288.0,
+    678.3
+   ],
+   "w": 1050,
+   "h": 93,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (15) — yield criterion repeat"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq16",
+   "page": 15,
+   "file": "eq_16_power_law_creep.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    227.2,
+    548.0,
+    256.2
+   ],
+   "w": 1051,
+   "h": 122,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (16) — power law creep"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq17",
+   "page": 18,
+   "file": "eq_17_interphase_reaction_free_energy.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    441.6,
+    288.0,
+    463.6
+   ],
+   "w": 1050,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (17) — interphase reaction free energy"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq18",
+   "page": 19,
+   "file": "eq_18_stress_concentration_Kt.png",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    644.9,
+    548.0,
+    666.9
+   ],
+   "w": 1051,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (18) — stress concentration Kt"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq19",
+   "page": 21,
+   "file": "eq_19_stress_intensity_KI.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    117.5,
+    288.0,
+    139.4
+   ],
+   "w": 1050,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (19) — stress intensity KI"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq20",
+   "page": 21,
+   "file": "eq_20_fracture_criterion_KIC.png",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    178.5,
+    288.0,
+    200.4
+   ],
+   "w": 1050,
+   "h": 92,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "equation line rendered by hand from text-layer coordinates of the equation number (2026-12-18, litdb-curator)",
+   "caption": "Eq. (20) — fracture criterion KIC"
+  },
+  {
+   "key": "t34_granular_ass",
+   "kind": "text",
+   "label": "txt p34",
+   "page": 34,
+   "file": "txt_p34_granular_assemblies_nominal_pressure.png",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    514,
+    297,
+    662
+   ],
+   "w": 1080,
+   "h": 618,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "composite cathodes = granular assemblies; same nominal pressure → different contact states"
+  },
+  {
+   "key": "t28_dynamic_gran",
+   "kind": "text",
+   "label": "txt p28",
+   "page": 28,
+   "file": "txt_p28_dynamic_granular_networks.png",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    490,
+    558,
+    560
+   ],
+   "w": 1084,
+   "h": 293,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "operando optical flow: composite electrodes are dynamic granular networks"
+  },
+  {
+   "key": "t32_mechanically",
+   "kind": "text",
+   "label": "txt p32",
+   "page": 32,
+   "file": "txt_p32_mechanically_connected_granular_solids.png",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    452,
+    297,
+    522
+   ],
+   "w": 1080,
+   "h": 292,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "stress transmission across particle clusters; mechanically connected granular solids"
+  },
+  {
+   "key": "t15_sulfide_comp",
+   "kind": "text",
+   "label": "txt p15",
+   "page": 15,
+   "file": "txt_p15_sulfide_compliant_yet_brittle.png",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    574,
+    558,
+    646
+   ],
+   "w": 1084,
+   "h": 301,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "sulfide electrolytes mechanically compliant yet brittle"
+  },
+  {
+   "key": "t21_local_asperi",
+   "kind": "text",
+   "label": "txt p21",
+   "page": 21,
+   "file": "txt_p21_local_asperities_load.png",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    360,
+    297,
+    430
+   ],
+   "w": 1080,
+   "h": 292,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "processing flaws: local asperities bear disproportionately high load"
+  },
+  {
+   "key": "t18_interphase_f",
+   "kind": "text",
+   "label": "txt p18",
+   "page": 18,
+   "file": "txt_p18_interphase_first_principles.png",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    622,
+    297,
+    692
+   ],
+   "w": 1080,
+   "h": 293,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "interphase thermodynamics: first-principles (Zhu) citation"
+  },
+  {
+   "key": "t37_no_primary_d",
+   "kind": "text",
+   "label": "txt p37",
+   "page": 37,
+   "file": "txt_p37_no_primary_data.png",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    296,
+    558,
+    346
+   ],
+   "w": 1084,
+   "h": 209,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "data availability: no primary research results"
+  },
+  {
+   "key": "t37_ai_use_ackno",
+   "kind": "text",
+   "label": "txt p37",
+   "page": 37,
+   "file": "txt_p37_ai_use_acknowledgement.png",
+   "rotated_deg": 0,
+   "bbox": [
+    298,
+    478,
+    558,
+    548
+   ],
+   "w": 1084,
+   "h": 293,
+   "dpi": 300,
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "manual_crop": "text paragraph cropped by hand around a sentence the card quotes (2026-12-18, litdb-curator)",
+   "caption": "acknowledgement: generative AI used for figure design / text framework"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5. Chemo-mechanical challenges in solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

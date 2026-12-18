@@ -1276,6 +1276,13 @@
 > · 우리 쪽: 관례 오프셋 MPM union 부기 ↔ ε_sphere = 1.251 %p (real_14 · 메인 리포 CLAUDE.md 2026-08-12 정정) · real_14 실험 앵커 15.6 % — 통제 없는 SEM 분할 기공률로는 이 크기를 가를 수 없다 → 실험 앵커 1 순위 = 같은 시료의 질량 · 두께 · 면적 기공률 · SEM 분할은 영상 종류 (단면) · 화소 크기 · 방법 · T · 경계 화소 규약 · 히스토그램 (쌍봉 여부) 을 함께 기록할 때만 2 순위 · DEM/MPM 단면과 SEM 단면은 같은 분할 규칙으로 이진화해 견준다.
 > · ⛔ NiO / 니켈 폼 · 2D 한 장 — 기공률 값 전이 0 · 옮기는 것은 퍼짐의 크기와 기록 규약뿐.
 
+> 2026-12-18 추가 — `gao2027_mechanical_strain_li_transport_lpscl_aimd_bif` [Gao27Strain] (X. Gao · S. Chen · L. Hong · X. Zhang, *J. Energy Storage* 187 (2027) 125563 · DOI 10.1016/j.est.2026.125563) — **⚠ 문헌 DFT 값 (단결정 벌크 주기 셀 · 0 K 정적 / 1000 K AIMD) · DEM 입력이 아니다.**
+> · 원문 [`Table 2` · `Table S4`]: 무질서 Li₆PS₅Cl 208 원자 · 구속 일축 인장 (두 격자 벡터 고정) 구간 강성 K 0–2 % 26.41–29.53 GPa (U) → 2–4 % 11.88–18.46 GPa · 기준 셀 평균 인장 선응력 1.19 GPa · 인장만 (정적 압축 0) · 영률 아님 (저자 축자).
+> · 원문 [`Table S40` · `Table S36`]: 1000 K 이중축 −2 % (압축) 세 방향 Dtr 효과 모두 미해상 (−17.62 · −8.68 · −12.16 % · 구간이 0 포함) · 큰 압축 ab −10 % 2.922 · ac −10 % 2.461 ×10⁻⁵ cm²/s (bulk 6.383) · 저자: *'distinct from a cell-level stack-pressure condition'* (p5) · ±20 % 는 *'beyond typical operating elastic strains'* (p8).
+> · 카드 산술 [카드 §11-1]: 300 MPa / K 0–2 % → 구속 일축 ≈0.85–1.14 % · 300 MPa / 우리 comp1 B₀ 26.233 → 부피 −1.14 % (선형 ≈0.4 %) ⇒ 이 논문 ±2 % 이중축 (부피 ∓4 % ≈1.0–1.1 GPa 정수압 상당) 보다 작고 ±10 · ±20 % 와 자릿수 차. 우리 D0 연화 전 E (1.35 × 18 = 24.3 GPa) 와 K 는 같은 자릿수일 뿐 같은 양 아님.
+> · 우리 쪽: 단계 7 (수송) 결과 전 대조 항목 1 — '압밀 펠릿 벌크 σ 를 압력 무관으로 둔다' 는 가정이 이 논문 소변형 압축 결과 (미해상) 와 모순 없음 (Korjus 2025 · wang2024 와 같은 방향) · 단 1000 K · 궤적 하나 · 미해상 ≠ 0.
+> · ⛔ 입자 · 접촉 · 기공 · 소성 · 탈압 0 — 압밀 곡선 · E_eff · P_y · MPM E/σ_y 와 견주지 않는다 · 접촉 목 국소 응력 분포는 이 논문에 없다.
+
 ## B. 전달 삼중항 — σ_ionic은 교차검증, σ_e/σ_thermal은 우리만
 
 > 🆕 **2026-12-08 추가 — [Hong26ZrLS]** (`papers/hong2026_high_valence_cation_lattice_expansion_li2s_cathode.md` §3h · §5.1 · §5.10 — DFT 트랙 (Li₂S 양극 도핑) digest · AM = Li₂S 전환형): **AM 고유 전도도를 변수로 둔 2D COMSOL** (옴 전도 두 식 + BV · 두께 20 µm · 육각 타일 3 상 균등) — Li₂S 전자 · 이온 전도 배율 ×1 → ×10⁵ 에서 과전압 figure-read ≈180 → 1 mV · 어느 하나만 10²–10³ 배로 올려도 크게 준다 (L 자 등고선). 입력 Li₂S σ_e 1×10⁻⁹ S cm⁻¹ 는 자기 실측 (< 10⁻¹²) 보다 ≥10³ 배 높고 탄소 · LPSC σ · i₀ · 상 분율 미기재 → 숫자 이식 금지 · '전도 AM 이 입자 가장자리 전류 열점을 푼다' 는 정성만. 우리 σ_AM (NCM 전자) 앵커와 같은 양이 아니다 (AM 이 다르다).
@@ -3129,6 +3136,7 @@
 
 > 2026-10-13 추가 — `lee2026_unveiling_ptfe_dry_electrode_digital_twin` — PTFE 건식 혼합이 LPSCl 을 부숴 NCM 위에 100–500 nm 막으로 문지른다 (S3 주석 중앙 229 nm) = 형상 소성 + 파쇄 + 혼합 전단 — DEM 강체 구로 불가 · MPM 압밀에도 혼합 전단 없음 (카드 §4-7).
 > 2026-10-13 추가 — `li2026_electrochemomechanical_coupling_asslmb_review` — 표 3 의 LPSCl E 4.7 GPa = 13 % 다공 펠릿 벌크값 · 인용 번호 +7 어긋남 → E_SE 입력 금지.  DEM 언급 0.  복합양극 기계 문헌 지도로만 쓴다.
+> 2026-12-18 추가 — `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` — 화학-기계 결합 서술 리뷰 (새 데이터 0 · DEM · FEM 계산 0 · 값 없음).  주는 것은 어휘 · 틀: 복합양극 = *"granular assemblies"* · 공칭 압력 ≠ 국부 접촉 상태 · 압력 = *"spatiotemporal boundary condition"* · 압력 이력 (냉간 · 캘린더 · 열간) → 다른 접촉망 · 잔류응력 [인쇄 p.34] · Table 1 이 contact ↔ constriction (실접촉 면적) ↔ composite cathode disconnection (활물질 고립) 을 나눈다 [p.24] · 복합양극 손상 지표 (균열 분율 · 두께 · 기공 · 굴곡도 · 퍼콜레이션 손실) [p.31].  DEM 언급 0 · 접촉 법칙 · 소성 · 2D/3D · 탈압 말 없음.  ⚠ 식 9 · 11 · 13 인용 어긋남 · Fig. 10 캡션 ↔ 패널 · 인용 번호 밀림 → 식 · 그림은 원 논문으로 간다.
 > 2026-10-13 추가 — `kawaguchi2017_dry_coating_parametric_na2so4_model_se` · `nakamura2020_dry_coating_ncm_li3ps4_core_shell` — SE 껍질은 소성 변형 · 합체로 생기고 (낱알 → 연속), 게스트가 NCM 파쇄를 완충한다 — 우리 DEM · MPM 에는 둘 다 없다.
 > 2026-10-13 추가 — `kawaguchi2023_doe_electrode_fabrication_dry_coated_ncm_lps` — 막자 혼합 Xs 0.1 에서 NCM 균열 · Xs 0.3 과 코팅에서는 균열 억제 (SEM 정성).
 > 2026-11-16 추가 — `sakuda2011_pld_sulfide_se_coated_licoo2_composite_cathode` — SE 가 PLD 막 (≈1 wt%) 뿐인 LiCoO₂ 압분체 (360 MPa 냉간 · 450 사이클 뒤 FIB 단면 HAADF-STEM/EDX): *"the LiCoO2 particles were closely packed"* · *"the SE coating deposited on the LiCoO2 particles was connected"* · *"Some voids at the interfaces"* — 각진 입자가 면을 맞댄 단단한 입자 우세 충전 (기공 · 배위수 · 하중 측정 없음 · 2D 한 장) · 막 50–70 nm = 우리 MPM real_14 격자 dx 141 nm (CLAUDE.md) 의 0.35–0.50 칸 → 격자로 풀 수 없다 (막에 2 칸이면 입자 지름당 286–400 칸 [카드 산술]).
@@ -6296,6 +6304,20 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 > 상세: digest §3 · §4.4 · §7 · §10 · §15.
 
 > 2026-12-08 추가 — `hong2026_anode_free_ssb_interfacial_engineering_review` [Hong26AFRev] — 무음극 SSB 리뷰 (자체 데이터 0) · 부피 환산 · 압력 창 · Table 2 조건 지도 · pressiometry 예 · 상세 위.
+
+### I-40. `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` — ★ (Li 금속 음극 · 실험 + DFT · DEM 계산 0) **DEM 과 닿는 실험 조건 셋은 옮기지 않는다 — SE 100 MPa 30 s 압착 한 점 · AFM DMT (Li 위 막) · W_adh (γ 기준 · Li 음극 쪽)**
+
+> **무엇을 주나.** *Small*, 0, e76829 (2026) · GaI₃ 적하로 Li–Ga 합금 + LiI 인공 SEI · Li \| Li₅.₅PS₄.₅Cl₁.₅ · 본체는 SE · DFT 축 (`comparison_vs_ours.md` §J-111).
+>
+> **DEM 축에 닿는 곳 (전부 '입력 아님').**
+> ① **압착** — SE 120 mg · 100 MPa · 30 s (SI p.S3) · 기공률 · 밀도 · 두께 · 탈압 측정 없음 → 단계 4 대조값 아님 · 랩 표준 (순수 SE 10–13 % · 1.64 g cm⁻³) 과 견줄 숫자 없음 · 운전 압력 · 온도 [미확인].
+> ② **DMT 탄성률** — 평균 맨 Li 3.23 · GaI₃@Li 14.29 GPa (p.3) · Li 위 얇은 막을 기판째 잰 값 · 색 막대 음의 값 (맞춤 인공물) → 우리 E_eff · MPM E (SE 입자) 와 다른 물질 · 다른 측정 → 입력 금지.
+> ③ **W_adh** — 0.26–1.45 J m⁻² (Li 음극 쪽 SEI 상 \| Li · W = γ_A + γ_B − σ · γ 값 없음) → 우리 결합 법칙의 양극 쪽 W 갈래와 계면 · 정의가 다르다 · 부류 = DFT 점착 일 (G_c 아님).
+> 상세: digest §0-1 · §7-2 · §10.
+
+> 2026-12-18 추가 — `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` [Pang26GaI] — Li–Ga/LiI 인공 SEI · DEM 입력 아님 (위 세 줄) · 상세 위.
+
+---
 
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)
 

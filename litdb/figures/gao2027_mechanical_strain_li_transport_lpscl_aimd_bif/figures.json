@@ -1,0 +1,2313 @@
+{
+ "slug": "gao2027_mechanical_strain_li_transport_lpscl_aimd_bif",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-18",
+ "sources": [
+  "bd9518c0-main.pdf",
+  "8d0b5dea-SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Structural models and loading orientations of anion-disordered Li6PS5Cl and the Bi/F + 2Li configuration. (a) Perspective view of the undoped supercell. (b–d) Reoriented views corresponding to [100], [110] and [111] loading, respectively. (e) Undoped reference for constructing the Bi/F + 2Li model. (f) Constructed configuration containing one Bi-for-P substitution, one F-for-Cl substitution and two additional Li atoms. (g) Corresponding structure after internal-coordinate relaxation. The undoped and Bi/F + 2Li cells contain Li96P16S80Cl16 (208 atoms) and Li98P15BiS80Cl15F (210 atoms), respectively. In each loading orientation, strain is applied by scaling the third lattice vector while fixing the other two.",
+   "rotated_deg": 0,
+   "bbox": [
+    71.2,
+    50.4,
+    524.0,
+    413.0
+   ],
+   "w": 1888,
+   "h": 1512,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.665,
+   "caption_fix": "2026-12-18 litdb-curator: 캡션 끝에 붙은 본문 문단(six biaxial strain states …) 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Structural and transport descriptors for anion-disordered LPSC. (a) Three-anion window and its geometric inradius, rw = 2Aw/Pw, defined from the triangle area Aw and perimeter Pw without subtracting ionic radii. (b) Representative time-averaged Li positional-density motifs illustrating local occupancy and density extending between cage regions. (c) Visualization based on frames 1067 (left) and 1202 (right) of the 1000 K AIMD trajectory for the Bi/F + 2Li model under fixed ab + 2% biaxial strain. Li73 occupies the S149-centered cage 5 in the first frame and the Cl201-centered cage 13 in the second. Translucent regions denote nearest-center partitions defined by the 16 instantaneous anion centers. The local labels cage1 and cage2 denote cage 13 and cage 5, respectively; other atoms are omitted for clarity. (d) Schematic sequences containing six equal-length steps, ℓ, but producing net displacements of zero and 4ℓ through different return patterns. The sequences in panel (d) are schematic and are not extracted from an AIMD trajectory.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.7,
+    295.1,
+    502.2,
+    673.4
+   ],
+   "w": 1707,
+   "h": 1577,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.577,
+   "viewed": true,
+   "caption_fix": "2026-12-18 litdb-curator: 추출기 캡션이 잘렸거나 본문 문단이 붙음 — PDF 캡션 블록 전체로 교체"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Constrained tensile response and local structural accommodation. (a, b) Reference-subtracted axial stress increments for undoped LPSC and Bi/F + 2Li, respectively, along [100], [110] and [111]. Both stress panels cover 0–20% tensile strain. (c) Median (Q50) and 95th percentile (Q95) of ηi = Vi(relaxed)/Vi(affine) −1, expressed in percent, over the 96 Li sites in undoped [100]. Relaxed and affine configurations have the same strained cell. Q95 is a site percentile, not a confidence interval. (d) Local Li–Cl coordination in undoped LPSC at +2% (left) and + 4% (right) constrained uniaxial tensile strain along [100], obtained from separately relaxed DFT structures. Red dashed circles highlight the replacement of the Li23–Cl3 contact by Li16–Cl3; Cl3 corresponds to global atom ID 195. (For interpretation of the references to colour in this figure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.0,
+    565.8,
+    448.0
+   ],
+   "w": 2227,
+   "h": 1659,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.89,
+   "viewed": true,
+   "caption_fix": "2026-12-18 litdb-curator: 추출기 캡션이 잘렸거나 본문 문단이 붙음 — PDF 캡션 블록 전체로 교체"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Atomic tracer diffusivity and mean-squared displacement at 1000 K. (a) Atomic tracer diffusivities, in 10−5 cm2 s−1, of the undoped and Bi/F + 2Li models for bulk and the six biaxial ±2% loading states. Error bars are trajectory-internal Li-cluster 95% percentile intervals. (b) Three-dimensional, multi-origin Li MSD curves for undoped bulk, ab + 2% and ac + 2%, with the 2–8 ps lag range used for free-intercept linear fits. Dtr is obtained from the atomic MSD independently of cage assignments.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    49.9,
+    509.7,
+    214.4
+   ],
+   "w": 1770,
+   "h": 687,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.84,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Dynamic window geometry and strain-dependent tracer diffusion at 1000 K. (a) Equal-window temporal mean-square fluctuation, 〈〈[rw(t) −r‾w]2〉t〉w, in Å2. (b) Equal-window mean geometric radius in Å. Panels (a, b) show bulk and the six biaxial ±2% states of each composition, comprising 14 composition–state combinations. The undoped and substituted ensembles contain 261 and 263 fixed parent windows, respectively, and are not paired window by window. Window MSF is a descriptive temporal statistic, not an error bar for the mean radius. (c) Change in atomic diffusivity relative to each composition's own bulk, 100[DX(s)/ DX(0) −1], in percent, for the six strained states of each composition; X denotes the composition and s the loading state. Error bars are trajectory-internal Li-cluster 95% intervals evaluated from directly resampled comparisons.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.0,
+    566.0,
+    187.4
+   ],
+   "w": 2228,
+   "h": 573,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.914,
+   "viewed": true,
+   "caption_fix": "2026-12-18 litdb-curator: 추출기 캡션이 잘렸거나 본문 문단이 붙음 — PDF 캡션 블록 전체로 교체"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Radial distribution functions of strained LPSC at 1000 K. (a) P–S RDFs for the undoped (U) and Bi/F + 2Li (B) models in bulk, ab −2% and ac + 2%. (b, c) Bi–S and Li–F RDFs, respectively, for the Bi/F + 2Li model in the same three states. RDFs describe time-averaged pair distributions; first-shell integration limits and coordination summaries are provided in Supplementary Note S6 and Supplementary Table S47.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    568.0,
+    565.8,
+    711.7
+   ],
+   "w": 2227,
+   "h": 600,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "blank": 0.93,
+   "viewed": true,
+   "caption_fix": "2026-12-18 litdb-curator: 캡션 끝 쪽 번호 \"9\" 제거"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 21,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure S1. Affine deformation and internal relaxation used to define the local-volume reference. The reference cell is deformed while fractional coordinates are held fixed; internal coordinates are then relaxed at the prescribed strained cell. The affine and internally relaxed configurations therefore share the same cell. The two-dimensional grid illustrates this distinction and is not a computed three-dimensional Voronoi tessellation.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    123.7,
+    555.7,
+    276.5
+   ],
+   "w": 2071,
+   "h": 638,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.92,
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 22,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure S2. Matched-site structural comparisons at 4% tensile strain in undoped LPSC. (a) Median η (in percent) and (b) median neighbor-mean non-affine squared residual for Li sites that lose or retain their initial Li–Cl contact, grouped within the 56 initially Cl-coordinated Li sites. Lost/retained group sizes are 3/53 for [100], 3/53 for [110] and 5/51 for [111]. The plotted values are group medians, not confidence intervals. Definitions are given in Supplementary Note S3.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    107.4,
+    555.6,
+    327.8
+   ],
+   "w": 2071,
+   "h": 919,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.907,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 23,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure S3. Adjacent-state contact changes in the first sampled post-maximum interval of undoped LPSC. Li– Cl, Li–S and P–S contacts lost and formed are compared for (a) [100], 12%→14%; (b) [110], 10%→12%; and (c) [111], 10%→12%. Counts are set differences between the two stated structures and use the native undoped contact definition. They are distinct from losses relative to zero strain and from AIMD exchange counts.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    51.5,
+    535.5,
+    418.4
+   ],
+   "w": 1987,
+   "h": 1530,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.914,
+   "viewed": true
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 24,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Figure S4. Strain dependence of the 95th percentile of η (expressed in percent) over Li sites in undoped LPSC along [100], [110] and [111], shown over 0–20% tensile strain. η compares internally relaxed and affine-reference local geometrical volumes in the same strained cell. Q95 denotes a site percentile, not a confidence interval.",
+   "rotated_deg": 0,
+   "bbox": [
+    138.0,
+    107.1,
+    474.0,
+    392.8
+   ],
+   "w": 1400,
+   "h": 1191,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.954,
+   "viewed": true
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 25,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure S5. Persistent-event comparison for undoped bulk, ab+2% and ac+2% at 1000 K. (a) Accepted exchange count, (b) direct-return probability Pback, (c) mean adjacent-event directional correlation C1 and (d) atomic tracer diffusivity in 10−5 cm2 s−1. Exchanges use complete periodic cage states and a 0.10 ps residence criterion. Panels (a–c) show descriptive event statistics; the error bars in (d) are trajectory-internal Li-cluster 95% percentile intervals. The diffusivities are calculated from atomic MSD without cage assignments.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    107.4,
+    555.6,
+    543.6
+   ],
+   "w": 2071,
+   "h": 1818,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.853,
+   "viewed": true
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 26,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Figure S6. Persistent exchange and net diffusion under larger uniaxial tensile strains in undoped LPSC. (a) Per-Li exchange frequency, (b) atomic tracer diffusivity in 10−5 cm2 s−1, (c) direct-return probability and (d) adjacent-event directional correlation for a-, b- and c-axis loading at +10% and +20%. Lines connect the sampled states. Error bars in (b) are the available trajectory-internal Li-cluster 95% percentile intervals; the event statistics are descriptive estimates.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    120.1,
+    555.6,
+    556.2
+   ],
+   "w": 2071,
+   "h": 1818,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.963,
+   "viewed": true
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 27,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Figure S7. Complete large-strain atomic tracer-diffusivity comparisons for undoped LPSC at 1000 K, in 10−5 cm2 s−1. (a) Uniaxial a-, b- and c-axis loading at −20%, −10%, +10% and +20%, together with the bulk reference. (b) Biaxial ±10% states in the ab, ac and bc planes. Available error bars are trajectory-internal Li-cluster 95% percentile intervals. The b−20% point has no reported interval, and the bc−10% atomic diffusivity is not reported.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    107.5,
+    555.7,
+    329.0
+   ],
+   "w": 2071,
+   "h": 923,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.956,
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 28,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Figure S8. Composition effects and relative strain responses of the Bi/F + 2Li model. (a) Matched-state diffusivity change, 100[DB(s)/DU(s) − 1]. (b) Matched-state per-Li exchange-frequency change versus the corresponding diffusivity change; vertical error bars describe the diffusivity comparison. (c) Relative strain-response ratio I(s) = [DB(s)/DB(0)]/[DU(s)/DU(0)], where 0 denotes each composition’s bulk reference. Panels (a,b) contain bulk and six biaxial ±2% states; (c) contains the six strained states. The reference is 0% (no same-state composition effect) in (a) and I(s) = 1 (equal bulk- normalized strain responses) in (c). Reported intervals are trajectory-internal Li-cluster 95% intervals obtained from the saved joint resampling comparisons.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.8,
+    51.5,
+    555.7,
+    433.0
+   ],
+   "w": 2071,
+   "h": 1591,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.947,
+   "viewed": true
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 29,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Figure S9. Sensitivity to the cage-mapping reference in the Bi/F + 2Li model. Percentage changes in persistent- exchange count and mapped diffusivity under reference M1 relative to production reference M0 are shown for bulk, ab+2% and bc−2%. Atomic tracer diffusivity is independent of these cage assignments. The changes are descriptive estimates without uncertainty intervals; the reference definitions are specified in Supplementary Note S4.",
+   "rotated_deg": 0,
+   "bbox": [
+    160.5,
+    107.1,
+    451.2,
+    354.6
+   ],
+   "w": 1213,
+   "h": 1032,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.908,
+   "viewed": true
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 30,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Figure S10. Change in Li positional-density occupied-volume fraction between the Bi/F + 2Li and undoped models. Δφ = φB − φU is reported in percentage points for bulk and the six biaxial ±2% states at common thresholds equal to 5%, 10% and 20% of the undoped bulk maximum of the normalized Li density, ρ̃ = ρLi/(NLi/V). The same thresholds are used for both compositions and all states. φ is the fraction of grid voxels above a threshold and is distinct from the probability mass above that threshold and from electronic charge density.",
+   "rotated_deg": 0,
+   "bbox": [
+    151.3,
+    107.1,
+    460.7,
+    370.3
+   ],
+   "w": 1290,
+   "h": 1097,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "blank": 0.924,
+   "viewed": true
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1 Undoped [100] contact identity relative to the zero-strain reference. Counts use the undoped native cutoffs. Stress increments are in GPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.6,
+    516.5,
+    295.0,
+    608.8
+   ],
+   "w": 1090,
+   "h": 385,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 전체(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "Table 2 Constrained directional interval stiffness K (GPa). Intervals are differences be­ tween adjacent relaxed states, not fitted Young's moduli. Both compositions use the same applied strain protocol in each direction.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.6,
+    522.8,
+    564.0,
+    641.8
+   ],
+   "w": 1090,
+   "h": 497,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 전체(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 7,
+   "file": "tab_3.png",
+   "caption": "Table 3 Atomic tracer diffusivities at 1000 K, in 10−5 cm2 s−1, with primary within- trajectory Li-cluster 95% percentile intervals. Each loading label includes its strain magnitude.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.6,
+    286.5,
+    295.0,
+    409.8
+   ],
+   "w": 1090,
+   "h": 515,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 전체(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 7,
+   "file": "tab_4.png",
+   "caption": "Table 4 Persistent exchanges in the undoped comparison. Frequencies use T = 19.998 ps and 96 Li ions; Pback and C1 average valid consecutive event pairs.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.6,
+    661.8,
+    564.0,
+    745.4
+   ],
+   "w": 1090,
+   "h": 349,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 전체(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 8,
+   "file": "tab_5.png",
+   "caption": "Table 5 Independently simulated undoped uniaxial and biaxial + 10% states. Dtr is in 10−5 cm2 s−1; intervals are the available primary Li-cluster percentiles. State Dtr Interval Dtr/D0 a + 10% 8.928 [7.304, 10.500] 1.399 b + 10% 7.665 [6.521, 9.113] 1.201 ab + 10% 7.879 [6.894, 9.177] 1.234",
+   "rotated_deg": 0,
+   "bbox": [
+    33.6,
+    661.8,
+    295.0,
+    745.4
+   ],
+   "w": 1090,
+   "h": 349,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 bbox 가 페이지 전체(본문 문단 포함) — 캡션+표 본체만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Electronic-structure identities by composition and calculation stage. Record U NPT / U bulk NVT B NPT input / B bulk NVT B bulk: vasp.6.5.1 10Mar25; gamma-only; build 08 Apr 2026, 14:26:44. B NPT executable not identified by its input files. Exchange– correlation PBE PBE Executable vasp.5.4.4.18Apr17-6-g9f103f2a35; gamma-only; build 12 Nov 2024, 11:29:07 k-point mesh Γ-centered 1 × 1 × 1 Γ-centered 1 × 1 × 1 PAW datasets Li_sv (10 Sep 2004); P, S and Cl (06 Sep 2000) Li_sv (10 Sep 2004); P, S, Cl and Bi_d (06 Sep 2000); F (08 Apr 2002) B NPT INCAR/POSCAR/KPOINTS/POTCAR; B bulk INCAR/OUTCAR. Electronic settings for other stages are not inferred from these headers. Stage scope U NPT and U bulk OUTCAR identities Supporting Note S2. Reference states, ensembles and transport cells Reference preparation and strained production are separate stages. NPT dynamics at 1000 K and a target ",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    193.2,
+    554.2,
+    378.6
+   ],
+   "w": 2057,
+   "h": 773,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 2,
+   "file": "tab_S2.png",
+   "caption": "Table S2. AIMD parameters by composition and calculation stage. Parameter U NPT U bulk NVT B NPT input B bulk NVT MDALGO / ISIF / IBRION 3 / 3 / 0 2 / 2 / 0 3 / 3 / 0 2 / 2 / 0 Temperature / pressure 1000 K / 0 GPa 1000 K / fixed cell 1000 K / 0 GPa 1000 K / fixed cell NSW / POTIM 10000 / 2 fs 10000 / 2 fs 10000 / 2 fs 10000 / 2 fs Species Langevin γ (ps−1) 10 5 5 5 (Li P S Cl) — 10 5 5 5 3 10 (Li P S Cl Bi F) — LANGEVIN_GAMMA _L / PMASS 10 / 1000 — 10 / 1000 — SMASS — 1.0 — 1.0 ENCUT / PREC 520 eV / Normal 520 eV / Normal 520 eV / Normal 520 eV / Normal ALGO Fast Fast (IALGO = 68) Fast Fast (IALGO = 68)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    556.6,
+    554.2,
+    732.0
+   ],
+   "w": 2057,
+   "h": 1361,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     556.6,
+     554.2,
+     732.0
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     196.0
+    ]
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 3,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Finite-temperature transport references and loading-volume ratios. Quantity U B Composition Li96P16S80Cl16 Li98P15BiS80Cl15F Total atoms / Li atoms 208 / 96 210 / 98 Selected reference volume (Å 3) 4402.252 4504.622 B reference-selection mean (Å 3) — 4504.215518 B selected-frame volume (Å 3) — 4504.621856 Biaxial −2% / +2% volume ratios 0.9604 / 1.0404 0.9604 / 1.0404 Biaxial −10% / +10% volume ratios 0.81 / 1.21 Not studied Uniaxial −10% / +10% volume ratios 0.90 / 1.10 Not studied Uniaxial −20% / +20% volume ratios 0.80 / 1.20 Not studied Each loading state is referenced to its own composition-specific bulk cell. A matched nominal strain therefore does not imply an identical absolute volume. The U/B reference-volume difference is a composition comparison and is not used to infer thermal expansion. A matched zero-pressure equilibrium comparison between 0 K and 1000 K is not av",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    196.3,
+    554.2,
+    329.9
+   ],
+   "w": 2057,
+   "h": 557,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 3,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Mechanical reference cells and axial reference stresses. Model Path V0 (Å 3) σnn(0) (GPa) Mean normal stress (GPa) U [100] 4344.859 1.1010 1.191 U [110] 4344.859 1.1593 1.190 U [111] 4344.859 1.3105 1.190 B [100] 4344.859 1.1500 1.080 B [110] 4344.859 1.1108 1.080 B [111] 4344.860 1.2395 1.081 Loading protocol. Lattice vectors are stored as rows of H, so fractional row coordinates s give Cartesian row coordinates x = sH. The deformation gradient Fε = HεT(H0T)−1 acts on reference Cartesian column vectors.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    593.0,
+    554.2,
+    705.8
+   ],
+   "w": 2057,
+   "h": 471,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 4,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Applied-strain protocol and matched-state comparisons. Sequences Deformation Projection Direct U/B comparison U/B [100] a1(ε) = a1(0); a2(ε) = a2(0); a3(ε) = (1 + ε)a3(0) n = a3(0)/|a3(0)| At the same imposed strain U/B [110] a1(ε) = a1(0); a2(ε) = a2(0); a3(ε) = (1 + ε)a3(0) n = a3(0)/|a3(0)| At the same imposed strain U/B [111] a1(ε) = a1(0); a2(ε) = a2(0); a3(ε) = (1 + ε)a3(0) n = a3(0)/|a3(0)| At the same imposed strain Electronic settings vary among the static calculations. The documented U states use ISIF = 2, EDIFFG = −0.03 eV Å−1, NSW = 200, Γ-point sampling and SIGMA = 0.05 eV. Most U states use ENCUT = 520 eV, EDIFF = 10−5 eV and IBRION = 2; the exceptions are listed in Table S6. All 36 B static-state inputs specify ENCUT = 520 eV, PREC = Accurate, EDIFF = 10−5 eV, EDIFFG = −0.03 eV Å−1, ISIF = 2, IBRION = 2, NSW = 200, ISMEAR = 0, SIGMA = 0.05 eV, ALGO = Normal, NELM",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    118.0,
+    554.2,
+    217.6
+   ],
+   "w": 2057,
+   "h": 416,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 4,
+   "file": "tab_S6.png",
+   "caption": "Table S6. Reported U settings differing from the main 520 eV, 10−5 eV, IBRION = 2 settings. Path Strain ENCUT (eV) EDIFF (eV) IBRION [100] 8% 520 1e-06 1 [100] 14% 520 1e-06 1 [100] 16% 520 1e-06 1 [100] 20% 520 1e-06 1 [100] 25% 520 1e-06 1 [110] 12% 520 1e-06 1 [110] 14% 520 1e-06 1 [110] 16% 600 1e-07 2 [110] 18% 600 1e-07 2 Contact identities. Each direction uses its own zero-strain contact set E0, with persistent atom IDs and periodic distances. Initial contacts lost at strain ε are E0\\Eε; new contacts are Eε\\E0. Thus Nε = N0 − Nlost + Nnew. For adjacent states a and b, losses and gains are Ea\\Eb and Eb\\Ea. These are static set differences, not counted dynamical hops during relaxation. Missing initial contacts can re-form, so cumulative missing-initial counts are not necessarily monotonic and adjacent events cannot be obtained by subtracting cumulative losses. For U [100] at 4%, 68 ",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    324.6,
+    554.2,
+    461.8
+   ],
+   "w": 2057,
+   "h": 573,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 5,
+   "file": "tab_S7.png",
+   "caption": "Table S7. Native and common distance cutoffs for hard contacts. Pair U native (Å ) B native (Å ) Common U/B (Å ) Li–Cl 3.005 3.095 3.005 Li–S 3.095 2.905 2.905 P–S 2.305 2.295 2.295 Li–F Not applicable 2.455 B only Bi–S Not applicable 3.565 B only Native U initial contact counts are 68 Li–Cl, 292 Li–S and 64 P–S. The B model has 65 initial Li–Cl and 60 initial P–S contacts. Under the common hard-contact definition, initial Li–S counts are 291 for U and 297 for B. At B [100] 8%, the native Li–Cl cutoff gives 10 initial contacts missing, whereas the common cutoff gives 11 (16.92% of 65); these definitions must not be mixed. Initial Li–F and Bi–S counts are only 3 and 4, respectively, and refer to the specified local environments. The production classification S_free includes S near Bi, so it is not interpreted as a pure free-sulfur network. Voronoi volume. Ordinary, unweighted all-atom per",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    138.8
+   ],
+   "w": 2057,
+   "h": 373,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 5,
+   "file": "tab_S8.png",
+   "caption": "Table S8. U same-site comparisons at 4% strain, restricted to Li initially coordinated to Cl. Path Lost/retained Li η medians (%) Residual medians (Å 2) [100] 3 / 53 10.51 / 0.02 0.829 / 0.022 [110] 3 / 53 11.87 / −0.20 0.489 / 0.014 [111] 5 / 51 6.78 / 0.09 0.330 / 0.024",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    515.2,
+    554.2,
+    580.6
+   ],
+   "w": 2057,
+   "h": 274,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 5,
+   "file": "tab_S9.png",
+   "caption": "Table S9. Direct adjacent-state contact changes in the first U post-maximum interval. Path Interval Li–Cl lost/gained Li–S lost/gained P–S lost/gained [100] 12→14% 2 / 1 14 / 5 0 / 0 [110] 10→12% 3 / 3 11 / 7 0 / 0 [111] 10→12% 7 / 8 14 / 11 0 / 0 Complete state tables follow. K is the constrained interval stiffness; an em dash denotes an unreported result. Contact loss/gain columns refer to the zero-strain set and use native cutoffs. The residual columns are Li-site Q95 values. Every state is retained in each numerical category. Energy differences are not interpreted as dissipation, fracture work or toughness.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    581.0,
+    554.2,
+    642.4
+   ],
+   "w": 2057,
+   "h": 257,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 6,
+   "file": "tab_S10.png",
+   "caption": "Table S10. U [100]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.1010 0.0000 — 2% 1.6380 0.5370 26.85 4% 2.0073 0.9063 18.46 6% 2.3426 1.2416 16.76 8% 2.3796 1.2786 1.85 10% 2.6435 1.5426 13.20 12% 2.6761 1.5751 1.63 14% 2.1524 1.0514 −26.18 16% 2.0069 0.9059 −7.28 18% 2.0433 0.9423 1.82 20% 1.9708 0.8699 −3.62 23% 1.1920 0.0910 — 25% 1.3506 0.2496 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    235.0
+   ],
+   "w": 2057,
+   "h": 774,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 6,
+   "file": "tab_S11.png",
+   "caption": "Table S11. U [100]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 68 0/0 64 2% 2/2 68 2/1 64 4% 3/3 68 4/1 64 6% 5/3 66 7/4 64 8% 8/5 65 10/9 64 10% 7/4 65 9/7 64 12% 8/6 66 13/7 64 14% 8/5 65 26/11 64 16% 10/5 63 30/16 64 18% 8/5 65 37/22 64 20% 8/6 66 43/24 64 23% 9/5 64 63/44 64 25% 11/4 61 54/36 64",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    235.3,
+    554.2,
+    417.1
+   ],
+   "w": 2057,
+   "h": 758,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS12",
+   "kind": "table",
+   "label": "S12",
+   "page": 6,
+   "file": "tab_S12.png",
+   "caption": "Table S12. U [100]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.24 4.69 0.314 0.314 4% 0.14 8.08 0.644 0.100 6% 0.37 11.33 1.000 0.247 8% −0.23 14.12 1.397 0.641 10% −0.52 18.74 1.293 0.289 12% −0.42 24.30 1.322 0.064 14% −3.20 27.91 2.339 0.962 16% −4.21 29.79 3.780 0.282 18% −3.87 32.06 3.513 1.097 20% −3.82 32.52 4.088 0.236 23% −4.21 41.03 6.722 — 25% −4.38 39.69 6.202 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    417.4,
+    554.2,
+    599.0
+   ],
+   "w": 2057,
+   "h": 757,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS13",
+   "kind": "table",
+   "label": "S13",
+   "page": 6,
+   "file": "tab_S13.png",
+   "caption": "Table S13. U [110]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.1593 0.0000 — 2% 1.7499 0.5906 29.53 4% 2.0640 0.9047 15.70 6% 2.4597 1.3004 19.79 8% 2.4571 1.2978 −0.13 10% 2.4628 1.3036 0.29 12% 2.3061 1.1468 −7.84 14% 2.1954 1.0361 −5.54 16% 2.0081 0.8489 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    599.4,
+    554.2,
+    737.1
+   ],
+   "w": 2057,
+   "h": 865,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     599.4,
+     554.2,
+     737.1
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     114.5
+    ]
+   ],
+   "pages": [
+    6,
+    7
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS14",
+   "kind": "table",
+   "label": "S14",
+   "page": 7,
+   "file": "tab_S14.png",
+   "caption": "Table S14. U [110]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 68 0/0 64 2% 0/0 68 1/0 64 4% 3/1 66 3/2 64 6% 4/1 65 4/1 64 8% 7/4 65 8/3 64 10% 11/7 64 12/5 64 12% 14/10 64 23/12 64 14% 15/12 65 32/19 64 16% 15/13 66 42/29 64 18% 16/12 64 48/28 64 20% 16/11 63 36/18 64 23% 14/10 64 50/29 64 25% 15/9 62 54/34 64",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    114.8,
+    554.2,
+    296.6
+   ],
+   "w": 2057,
+   "h": 758,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS15",
+   "kind": "table",
+   "label": "S15",
+   "page": 7,
+   "file": "tab_S15.png",
+   "caption": "Table S15. U [110]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.19 1.93 0.010 0.010 4% 0.11 8.41 0.445 0.295 6% 0.53 9.78 0.651 0.029 8% 0.62 11.40 1.138 0.448 10% 0.22 15.15 1.882 0.503 12% 0.34 22.22 3.419 1.101 14% 0.12 22.53 3.409 0.982 16% −0.63 26.62 4.371 — 18% −1.85 27.23 4.556 — 20% −2.38 33.95 3.532 — 23% −5.85 41.16 4.338 — 25% −6.03 47.45 5.561 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    296.9,
+    554.2,
+    478.5
+   ],
+   "w": 2057,
+   "h": 757,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS16",
+   "kind": "table",
+   "label": "S16",
+   "page": 7,
+   "file": "tab_S16.png",
+   "caption": "Table S16. U [111]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.3105 0.0000 — 2% 1.8387 0.5282 26.41 4% 2.0762 0.7657 11.88 6% 2.1988 0.8882 6.13 8% 2.3575 1.0469 7.94 10% 2.6053 1.2948 12.39 12% 2.0434 0.7328 −28.10 14% 2.1609 0.8504 5.88 16% 1.8890 0.5785 −13.60 18% 2.0355 0.7249 7.32 20% 1.8225 0.5120 — 23% 1.6063 0.2957 — 25% 1.5121 0.2015 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    478.9,
+    554.2,
+    660.6
+   ],
+   "w": 2057,
+   "h": 758,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS17",
+   "kind": "table",
+   "label": "S17",
+   "page": 7,
+   "file": "tab_S17.png",
+   "caption": "Table S17. U [111]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 68 0/0 64 2% 1/2 69 2/1 64 4% 5/1 64 5/1 64 6% 9/4 63 7/2 64",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    660.9,
+    554.2,
+    738.5
+   ],
+   "w": 2057,
+   "h": 865,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     660.9,
+     554.2,
+     738.5
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     174.5
+    ]
+   ],
+   "pages": [
+    7,
+    8
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS18",
+   "kind": "table",
+   "label": "S18",
+   "page": 8,
+   "file": "tab_S18.png",
+   "caption": "Table S18. U [111]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.29 3.32 0.176 0.176 4% 0.44 7.06 0.412 0.268 6% 0.51 12.31 0.925 0.365 8% 1.02 14.35 1.782 0.432 10% 0.99 17.89 1.915 0.063 12% 0.12 24.22 2.658 1.529 14% 1.08 25.94 2.858 0.919 16% 1.31 25.16 2.867 1.179 18% 0.02 26.13 3.389 1.222 20% 0.36 27.60 3.550 — 23% 1.16 28.26 4.116 — 25% 0.38 28.74 4.228 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    174.8,
+    554.2,
+    356.6
+   ],
+   "w": 2057,
+   "h": 758,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS19",
+   "kind": "table",
+   "label": "S19",
+   "page": 8,
+   "file": "tab_S19.png",
+   "caption": "Table S19. B [100]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.1500 0.0000 — 2% 1.7709 0.6209 31.05 4% 2.1342 0.9842 18.16 6% 2.2475 1.0975 5.67 8% 2.5364 1.3864 14.44 10% 2.5317 1.3817 — 12% 2.4857 1.3357 — 14% 2.5109 1.3609 — 16% 2.5004 1.3504 — 18% 2.3725 1.2225 — 20% 2.2504 1.1004 — 22% 1.9676 0.8176 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    356.8,
+    554.2,
+    526.5
+   ],
+   "w": 2057,
+   "h": 708,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS20",
+   "kind": "table",
+   "label": "S20",
+   "page": 8,
+   "file": "tab_S20.png",
+   "caption": "Table S20. B [100]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 65 0/0 60 2% 0/0 65 0/0 60 4% 4/0 61 1/0 60 6% 8/1 58 8/1 60 8% 10/1 56 8/1 60 10% 13/7 59 14/5 60 12% 18/8 55 21/9 60 14% 15/8 58 31/11 60 16% 17/7 55 31/12 60 18% 17/10 58 40/13 60 20% 19/11 57 45/20 60 22% 18/11 58 53/21 60",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    526.9,
+    554.2,
+    700.6
+   ],
+   "w": 2057,
+   "h": 725,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS21",
+   "kind": "table",
+   "label": "S21",
+   "page": 9,
+   "file": "tab_S21.png",
+   "caption": "Table S21. B [100]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.18 1.59 0.007 0.007 4% 0.24 4.52 0.109 0.059 6% 0.48 8.80 0.698 0.371 8% 0.97 10.92 0.946 0.058 10% 1.27 16.69 1.409 — 12% 1.33 16.74 2.559 — 14% 0.00 18.86 2.241 — 16% 1.19 17.99 2.308 — 18% 0.02 21.02 3.224 — 20% −0.43 25.55 3.952 — 22% −0.96 27.67 4.241 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    223.0
+   ],
+   "w": 2057,
+   "h": 724,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS22",
+   "kind": "table",
+   "label": "S22",
+   "page": 9,
+   "file": "tab_S22.png",
+   "caption": "Table S22. B [110]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.1108 0.0000 — 2% 1.8039 0.6931 34.65 4% 1.9786 0.8678 8.74 6% 2.3961 1.2853 20.87 8% 2.4859 1.3751 4.49 10% 2.6315 1.5207 7.28 12% 2.4045 1.2937 — 14% 2.1517 1.0409 — 16% 2.0419 0.9311 — 18% 1.8659 0.7551 — 20% 1.4104 0.2995 — 22% 1.4690 0.3582 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    223.3,
+    554.2,
+    393.0
+   ],
+   "w": 2057,
+   "h": 708,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS23",
+   "kind": "table",
+   "label": "S23",
+   "page": 9,
+   "file": "tab_S23.png",
+   "caption": "Table S23. B [110]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 65 0/0 60 2% 0/0 65 0/0 60 4% 5/3 63 5/1 60 6% 7/3 61 6/2 60 8% 12/5 58 12/3 60 10% 12/6 59 17/3 60 12% 13/7 59 22/5 60 14% 12/9 62 34/14 60 16% 15/10 60 38/15 60 18% 15/11 61 43/18 60 20% 14/9 60 48/26 60 22% 17/9 57 49/25 60",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    393.4,
+    554.2,
+    563.0
+   ],
+   "w": 2057,
+   "h": 707,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS24",
+   "kind": "table",
+   "label": "S24",
+   "page": 9,
+   "file": "tab_S24.png",
+   "caption": "Table S24. B [110]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.10 1.14 0.002 0.002 4% 0.68 8.27 0.457 0.418 6% 0.69 12.08 0.603 0.054 8% 0.81 13.33 1.189 0.307 10% 0.88 13.40 1.481 0.258 12% 0.02 17.64 1.805 — 14% −1.78 19.38 3.234 — 16% −2.19 24.49 3.744 — 18% −3.81 30.55 4.106 — 20% −4.06 33.97 5.390 — 22% −4.62 35.13 5.230 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    563.3,
+    554.2,
+    737.1
+   ],
+   "w": 2057,
+   "h": 725,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS25",
+   "kind": "table",
+   "label": "S25",
+   "page": 10,
+   "file": "tab_S25.png",
+   "caption": "Table S25. B [111]: axial stress and constrained interval stiffness. Strain σnn (GPa) Δσnn (GPa) K (GPa) 0% 1.2395 0.0000 — 2% 1.9463 0.7067 35.34 4% 2.0830 0.8434 6.83 6% 2.4361 1.1966 17.66 8% 2.8509 1.6114 20.74 10% 2.9150 1.6754 3.20 12% 2.6905 1.4510 — 14% 2.5207 1.2811 — 16% 2.1597 0.9202 — 18% 1.6638 0.4243 — 20% 1.3638 0.1242 — 22% 1.1219 −0.1176 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    223.0
+   ],
+   "w": 2057,
+   "h": 724,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS26",
+   "kind": "table",
+   "label": "S26",
+   "page": 10,
+   "file": "tab_S26.png",
+   "caption": "Table S26. B [111]: complete native-cutoff contact summary. Strain Cl lost/gained Cl total S lost/gained Initial P–S retained 0% 0/0 65 0/0 60 2% 0/0 65 1/0 60 4% 6/0 59 4/3 60 6% 9/3 59 8/2 60 8% 9/3 59 10/1 60 10% 13/5 57 15/4 60 12% 12/5 58 22/7 60 14% 13/5 57 32/11 60 16% 12/8 61 33/13 60 18% 13/9 61 41/13 60 20% 15/8 58 47/22 60 22% 17/10 58 44/23 60",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    223.3,
+    554.2,
+    393.0
+   ],
+   "w": 2057,
+   "h": 708,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS27",
+   "kind": "table",
+   "label": "S27",
+   "page": 10,
+   "file": "tab_S27.png",
+   "caption": "Table S27. B [111]: complete local geometrical volume and non-affine summary. Strain η median (%) η Q95 (%) Cumulative Q95 (Å 2) Adjacent Q95 (Å 2) 0% 0.00 0.00 0.000 — 2% 0.16 0.92 0.002 0.002 4% 0.47 8.45 0.442 0.420 6% 0.26 11.24 0.692 0.209 8% 0.72 11.89 0.820 0.015 10% 0.83 14.02 1.252 0.375 12% 0.04 18.01 2.363 — 14% −0.04 17.51 2.764 — 16% −1.38 19.48 3.153 — 18% −1.36 19.98 3.458 — 20% −3.55 29.24 3.958 — 22% −5.61 33.63 4.214 —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    393.4,
+    554.2,
+    563.0
+   ],
+   "w": 2057,
+   "h": 707,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS28",
+   "kind": "table",
+   "label": "S28",
+   "page": 10,
+   "file": "tab_S28.png",
+   "caption": "Table S28. [100]: matched-strain comparisons under common hard-contact cutoffs. Strain Model Cl lost/gained Cl lost (%) S lost/gained S lost (%) 0% U 0/0 0.00 0/0 0.00 0% B 0/0 0.00 0/0 0.00 2% U 2/2 2.94 2/1 0.69 2% B 0/0 0.00 0/0 0.00 4% U 3/3 4.41 5/1 1.72 4% B 4/0 6.15 1/0 0.34 6% U 5/3 7.35 10/5 3.44 6% B 9/1 13.85 8/1 2.69 8% U 8/5 11.76 10/9 3.44 8% B 11/1 16.92 8/1 2.69",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    563.3,
+    554.2,
+    713.1
+   ],
+   "w": 2057,
+   "h": 625,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS29",
+   "kind": "table",
+   "label": "S29",
+   "page": 11,
+   "file": "tab_S29.png",
+   "caption": "Table S29. [110]: matched-strain comparisons under common hard-contact cutoffs. Strain Model Cl lost/gained Cl lost (%) S lost/gained S lost (%) 0% U 0/0 0.00 0/0 0.00 0% B 0/0 0.00 0/0 0.00 2% U 0/0 0.00 0/0 0.00 2% B 0/0 0.00 0/0 0.00 4% U 3/1 4.41 2/0 0.69 4% B 5/3 7.69 5/1 1.68 6% U 4/1 5.88 4/1 1.37 6% B 8/3 12.31 6/2 2.02 8% U 7/4 10.29 10/3 3.44 8% B 12/5 18.46 12/3 4.04 10% U 11/7 16.18 13/5 4.47 10% B 12/6 18.46 17/3 5.72 Supporting Note S4. Atomic diffusion, persistent cage exchanges and uncertainty Successive fractional-coordinate increments are corrected by Δs ← Δs − round(Δs), accumulated into continuous unwrapped trajectories, and transformed with the fixed lattice matrix of each state. For transport, the arithmetic-mean displacement of the 112 non-Li atoms relative to the first frame is subtracted from every atomic coordinate. This is a geometric translation correction, no",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    227.0
+   ],
+   "w": 2057,
+   "h": 740,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS30",
+   "kind": "table",
+   "label": "S30",
+   "page": 12,
+   "file": "tab_S30.png",
+   "caption": "Table S30. Resampling definitions used for the reported intervals. Mode Resampled unit Interpretation One whole Li ion: its complete contribution column over all lags. The same Li indices are applied to atomic, mapped and RW quantities. Ion-to-ion sampling within one trajectory; “cluster” is not a spatial cluster. Li-cluster (primary) Non-circular contiguous origin blocks; common origin indices across all lags and atomic/mapped/RW quantities. Time-origin blocks, 0.5 / 1 / 2 ps Three separate time-sampling sensitivity schemes. A different library; its rows are not paired with diffusion- library rows. The 14 matched trajectories supply four diffusion-resampling modes each, with 1000 stored draws per library. Independent trajectories are permuted independently by whole sample rows. Within a joint draw, each composition’s bulk draw is shared across all its strain contrasts, while atomic/mapp",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    454.1,
+    554.2,
+    588.4
+   ],
+   "w": 2057,
+   "h": 560,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS31",
+   "kind": "table",
+   "label": "S31",
+   "page": 13,
+   "file": "tab_S31.png",
+   "caption": "Table S31. Reference definitions for the mapping sensitivity checks. Reference Cage assignment Event and mapped geometry M0, production Instantaneous centers at each frame Full-trajectory mean centers M1 Mean centers over the first 0–2 ps, fixed thereafter Same 0–2 ps mean centers M2 Separate mean centers within 0–10 ps and 10– 20 ps Same segment means; no cross-seam concatenation",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    149.5
+   ],
+   "w": 2057,
+   "h": 418,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS32",
+   "kind": "table",
+   "label": "S32",
+   "page": 13,
+   "file": "tab_S32.png",
+   "caption": "Table S32. Full-trajectory reference sensitivity for B. Diffusivities are in 10−5 cm2 s−1. State Referen ce Events Pback (%) C1 Dmapped Datomic bulk M0 516 42.65 −0.5646 7.385 6.909 bulk M1 450 38.94 −0.5190 7.387 6.909 ab+2% M0 683 43.12 −0.5860 8.019 7.633 ab+2% M1 583 47.66 −0.5967 8.104 7.633 bc−2% M0 494 44.78 −0.5788 6.055 6.096 bc−2% M1 401 42.26 −0.5474 5.950 6.096",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    149.9,
+    554.2,
+    259.0
+   ],
+   "w": 2057,
+   "h": 456,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS33",
+   "kind": "table",
+   "label": "S33",
+   "page": 13,
+   "file": "tab_S33.png",
+   "caption": "Table S33. M2 changes relative to M0 over the same 10 ps segment. State Segment Events Δ (%) Pback Δ (pp) C1 Δ Dmapped Δ (%) bulk 0–10 ps −6.40 +0.08 +0.0281 +1.755 bulk 10–20 ps −13.51 −10.17 +0.0539 +0.001 ab+2% 0–10 ps −8.64 +3.62 −0.0107 +0.414 ab+2% 10–20 ps −5.36 +1.64 +0.0061 −2.661 bc−2% 0–10 ps −8.30 −4.85 +0.0181 +3.008 bc−2% 10–20 ps −2.71 +1.55 −0.0223 −2.249 For segment comparisons, M0 and M1 are also residence-filtered separately within each 10 ps segment. Neither mapped MSD pairs nor reference-switch events cross the seam. For 2–8 ps lags, each segment supplies 4000–1000 valid origins; the segments are not independent trajectories. Across the tested segment comparisons, mapped diffusivity changes by at most about 4.05%, whereas some return probabilities shift by about 10 percentage points. Mapping diagnostics for B ab+2% and bc−2% identify long-lived spatial-region changes",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    259.4,
+    554.2,
+    356.9
+   ],
+   "w": 2057,
+   "h": 408,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS34",
+   "kind": "table",
+   "label": "S34",
+   "page": 13,
+   "file": "tab_S34.png",
+   "caption": "Table S34. B fit-window and residence-threshold sensitivity. State D main D min–max Fit span (%) Mapped residence span",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    476.6,
+    554.2,
+    601.3
+   ],
+   "w": 2057,
+   "h": 521,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS35",
+   "kind": "table",
+   "label": "S35",
+   "page": 14,
+   "file": "tab_S35.png",
+   "caption": "Table S35. Matched U/B tracer diffusivities at 1000 K (10−5 cm2 s−1). State U Dtr U 95% interval B Dtr B 95% interval bulk 6.383 [5.623, 7.393] 6.909 [5.780, 8.058] ab−2% 5.259 [4.452, 6.292] 7.297 [6.101, 8.794] ab+2% 6.424 [5.681, 7.557] 7.633 [6.499, 8.880] ac−2% 5.829 [4.826, 6.868] 6.823 [5.387, 8.022] ac+2% 8.762 [7.505, 10.210] 8.251 [7.045, 9.347] bc−2% 5.607 [4.747, 6.479] 6.096 [5.177, 7.007] bc+2% 7.279 [6.005, 8.596] 7.246 [6.359, 8.707]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    163.0
+   ],
+   "w": 2057,
+   "h": 474,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS36",
+   "kind": "table",
+   "label": "S36",
+   "page": 14,
+   "file": "tab_S36.png",
+   "caption": "Table S36. Complete undoped large-strain tracer diffusivities (10−5 cm2 s−1). State Dtr Li-cluster 95% interval 1 ps origin-block 95% interval Bulk 6.383 [5.623, 7.393] [6.285, 6.643] ab−10% 2.922 [2.413, 3.516] [2.732, 3.106] ab+10% 7.879 [6.894, 9.177] [7.466, 8.758] ac−10% 2.461 [1.967, 2.844] [2.001, 2.672] ac+10% 7.743 [6.591, 8.869] [7.053, 8.210] bc−10% — — — bc+10% 8.264 [6.859, 9.689] [7.892, 8.633] a−10% 4.477 [3.788, 5.202] [4.166, 4.773] a+10% 8.928 [7.304, 10.500] [8.426, 9.180] a−20% 2.831 [2.373, 3.252] [2.477, 3.161] a+20% 8.795 [7.385, 10.276] [8.373, 9.253] b−10% 4.891 [4.146, 5.613] [4.545, 5.206] b+10% 7.665 [6.521, 9.113] [7.284, 8.204] b−20% 2.982 — Not reported b+20% 6.011 [5.305, 7.116] [5.426, 6.709] c−10% 4.183 [3.444, 4.720] [3.983, 4.174] c+10% 8.690 [7.309, 10.286] [7.911, 9.414] c−20% 2.666 [2.175, 3.136] [2.511, 2.737] c+20% 7.851 [6.776, 9.134] [7.672, 8.1",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    163.3,
+    554.2,
+    416.9
+   ],
+   "w": 2057,
+   "h": 1058,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS37",
+   "kind": "table",
+   "label": "S37",
+   "page": 14,
+   "file": "tab_S37.png",
+   "caption": "Table S37. Undoped persistent-exchange statistics over all reported loading states. State Events ν (ps−1 Li−1) Pback (%) C1 Bulk 363 0.1891 42.55 −0.5732 ab−2% 342 0.1781 35.55 −0.5384 ab+2% 405 0.2110 41.85 −0.5779 ac−2% 370 0.1927 45.00 −0.5899 ac+2% 403 0.2099 38.22 −0.4894 bc−2% 313 0.1630 48.67 −0.5843 bc+2% 426 0.2219 41.84 −0.5235 ab−10% 225 0.1172 60.93 −0.7081 ab+10% 1531 0.7975 50.17 −0.6677 ac−10% 216 0.1125 69.01 −0.7621 ac+10% 946 0.4928 48.30 −0.6586 bc−10% — — — — bc+10% 963 0.5016 51.67 −0.6410 a−10% 283 0.1474 48.24 −0.5925 a+10% 539 0.2808 45.54 −0.5891 a−20% 216 0.1125 64.54 −0.7233 a+20% 1235 0.6433 50.92 −0.6650 b−10% 283 0.1474 50.51 −0.6278 b+10% 537 0.2797 50.45 −0.6486 b−20% — — — —",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    468.3,
+    554.2,
+    741.6
+   ],
+   "w": 2057,
+   "h": 1480,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     468.3,
+     554.2,
+     741.6
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     126.5
+    ]
+   ],
+   "pages": [
+    14,
+    15
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS38",
+   "kind": "table",
+   "label": "S38",
+   "page": 15,
+   "file": "tab_S38.png",
+   "caption": "Table S38. Matched composition changes in persistent exchange activity. State Events U→B Per-Li ν change",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    126.8,
+    554.2,
+    248.0
+   ],
+   "w": 2057,
+   "h": 506,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS39",
+   "kind": "table",
+   "label": "S39",
+   "page": 15,
+   "file": "tab_S39.png",
+   "caption": "Table S39. Same-state composition effect in tracer diffusivity. State D effect (%) Li-cluster 95% interval (%) bulk +8.24 [−13.60, 30.42] ab−2% +38.77 [6.50, 79.20] ab+2% +18.82 [−7.86, 43.00] ac−2% +17.06 [−11.45, 51.76] ac+2% −5.83 [−24.59, 16.05] bc−2% +8.72 [−12.57, 34.50] bc+2% −0.45 [−19.00, 28.82]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    299.3,
+    554.2,
+    412.6
+   ],
+   "w": 2057,
+   "h": 473,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS40",
+   "kind": "table",
+   "label": "S40",
+   "page": 15,
+   "file": "tab_S40.png",
+   "caption": "Table S40. Strain effects relative to each composition’s own bulk. State U effect (%) U interval (%) B effect (%) B interval (%) ab−2% −17.62 [−33.4, 5.0] +5.62 [−15.5, 36.3] ab+2% +0.65 [−16.5, 24.3] +10.49 [−12.4, 37.7] ac−2% −8.68 [−27.9, 11.8] −1.24 [−24.9, 25.8] ac+2% +37.27 [9.8, 68.2] +19.43 [−4.8, 48.7] bc−2% −12.16 [−30.0, 5.9] −11.77 [−30.0, 11.8] bc+2% +14.04 [−11.1, 40.9] +4.88 [−13.1, 36.7]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    413.0,
+    554.2,
+    510.7
+   ],
+   "w": 2057,
+   "h": 408,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS41",
+   "kind": "table",
+   "label": "S41",
+   "page": 15,
+   "file": "tab_S41.png",
+   "caption": "Table S41. Direct comparison of relative strain responses. State Response ratio I(s) Li-cluster 95% interval ab−2% 1.282 [0.931, 1.792] ab+2% 1.098 [0.785, 1.459] ac−2% 1.081 [0.784, 1.544] ac+2% 0.870 [0.646, 1.186] bc−2% 1.004 [0.761, 1.405] bc+2% 0.920 [0.694, 1.322]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    511.0,
+    554.2,
+    608.6
+   ],
+   "w": 2057,
+   "h": 407,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS42",
+   "kind": "table",
+   "label": "S42",
+   "page": 15,
+   "file": "tab_S42.png",
+   "caption": "Table S42. Sampling-model sensitivity of same-state composition-effect intervals (%). State Li-cluster Origin blocks 0.5 ps Origin blocks 1 ps Origin blocks 2 ps bulk [−13.6, 30.4] [0.8, 11.8] [−1.6, 14.6] [−1.7, 17.6] ab−2% [6.5, 79.2] [32.8, 45.3] [31.1, 46.9] [27.7, 47.5] ab+2% [−7.9, 43.0] [9.2, 22.8] [7.9, 25.0] [4.9, 27.2] ac−2% [−11.4, 51.8] [8.4, 23.2] [5.8, 27.3] [4.1, 32.5] ac+2% [−24.6, 16.0] [−12.4, −4.1] [−14.6, −3.3] [−16.9, −4.0] bc−2% [−12.6, 34.5] [4.1, 13.4] [2.3, 14.7] [0.4, 15.8] bc+2% [−19.0, 28.8] [−4.9, 9.9] [−8.2, 14.0] [−11.9, 17.2]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    609.0,
+    554.2,
+    722.7
+   ],
+   "w": 2057,
+   "h": 475,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS43",
+   "kind": "table",
+   "label": "S43",
+   "page": 16,
+   "file": "tab_S43.png",
+   "caption": "Table S43. Sampling-model sensitivity of direct strain-response-ratio intervals. State Li-cluster Origin blocks 0.5 ps Origin blocks 1 ps Origin blocks 2 ps ab−2% [0.931, 1.792] [1.218, 1.397] [1.186, 1.426] [1.136, 1.428] ab+2% [0.785, 1.459] [1.003, 1.180] [0.982, 1.203] [0.943, 1.203] ac−2% [0.784, 1.544] [1.002, 1.192] [0.972, 1.231] [0.932, 1.253] ac+2% [0.646, 1.186] [0.808, 0.922] [0.775, 0.934] [0.739, 0.935] bc−2% [0.761, 1.405] [0.956, 1.101] [0.924, 1.125] [0.891, 1.127] bc+2% [0.694, 1.322] [0.881, 1.051] [0.843, 1.096] [0.805, 1.110] Only ab−2% has a positive same-state composition effect resolved by the primary Li-cluster interval. All six primary 95% intervals for the relative strain-response ratio I(s) include 1, the reference value for equal bulk-normalized strain responses. Time-origin schemes resolve additional directions, so sampling-model differences are retained rat",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    49.5,
+    554.2,
+    150.8
+   ],
+   "w": 2057,
+   "h": 423,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS44",
+   "kind": "table",
+   "label": "S44",
+   "page": 16,
+   "file": "tab_S44.png",
+   "caption": "Table S44. B/U ratios of fitted cage random-walk activity and f. State RWB/RWU 95% interval fB/fU 95% interval bulk 1.540 [1.217, 1.984] 0.703 [0.525, 0.929] ab−2% 1.583 [1.252, 1.958] 0.876 [0.686, 1.157] ab+2% 1.858 [1.457, 2.406] 0.639 [0.474, 0.816] ac−2% 1.206 [0.938, 1.539] 0.971 [0.709, 1.299] ac+2% 1.511 [1.208, 1.876] 0.623 [0.501, 0.782] bc−2% 1.585 [1.143, 2.231] 0.686 [0.483, 0.964] bc+2% 1.366 [1.112, 1.725] 0.729 [0.572, 0.964]",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    270.5,
+    554.2,
+    383.9
+   ],
+   "w": 2057,
+   "h": 473,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS45",
+   "kind": "table",
+   "label": "S45",
+   "page": 16,
+   "file": "tab_S45.png",
+   "caption": "Table S45. B Cartesian tracer-diffusivity components (10−5 cm2 s−1). State Dx Dy Dz Mean D Max/min bulk 7.460 6.688 6.578 6.909 1.134 ab−2% 7.619 7.155 7.118 7.297 1.070 ab+2% 6.583 8.057 8.261 7.633 1.255 ac−2% 5.904 7.479 7.087 6.823 1.267 ac+2% 6.500 8.898 9.357 8.251 1.440 bc−2% 5.058 5.625 7.604 6.096 1.503 bc+2% 8.552 6.657 6.529 7.246 1.310 The Nernst–Einstein reference conductivity is σNE = (NLi/V)e2Dtr/(kB T). It omits displacement cross- correlations between different ions. The conditional intervals hold number density and temperature fixed and propagate only the Dtr interval. These results describe the 1000 K reference conductivity; they do not estimate collective conductivity or room-temperature transport.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    384.2,
+    554.2,
+    493.4
+   ],
+   "w": 2057,
+   "h": 456,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS46",
+   "kind": "table",
+   "label": "S46",
+   "page": 16,
+   "file": "tab_S46.png",
+   "caption": "Table S46. Bulk Nernst–Einstein reference conductivities at 1000 K. Model NLi V (Å 3) σNE (S cm−1) Conditional 95% interval (S cm−1) U 96 4402.252 2.588 [2.280, 2.997] B 98 4504.622 2.795 [2.338, 3.259] Supporting Note S6. Pair structure, Li density, dynamic windows and periodic connectivity Radial distribution functions were evaluated from minimum-image Cartesian pair distances using a bin width of 0.02 Å . The common analysis radius was 4.06 Å for Li–S, Li–Cl, Li–P and P–S, selected from half the minimum cell face height across the compared structures. An additional 5.00 Å branch was used for the Bi/F + 2Li model, including Li–F, Li–Bi and Bi–S. Coordination numbers represent the number of B atoms around each A atom and were obtained by integrating pair counts to the state-specific first minimum. Gaussian smoothing with a width of two bins (0.04 Å ) was used for peak/minimum identifica",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    545.1,
+    554.2,
+    602.5
+   ],
+   "w": 2057,
+   "h": 240,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS47",
+   "kind": "table",
+   "label": "S47",
+   "page": 17,
+   "file": "tab_S47.png",
+   "caption": "Table S47. B pair-structure summaries and state-specific first-minimum cutoffs. State P–S CN Bi–S peak (Å ) Bi–S cutoff",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    148.3,
+    554.2,
+    272.9
+   ],
+   "w": 2057,
+   "h": 521,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS48",
+   "kind": "table",
+   "label": "S48",
+   "page": 17,
+   "file": "tab_S48.png",
+   "caption": "Table S48. Common dimensionless Li-density thresholds used for all 14 matched states. Reference level ρ̃ threshold 5% 0.9296710362 10% 1.8593420723 20% 3.7186841446",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    405.4,
+    554.2,
+    470.6
+   ],
+   "w": 2057,
+   "h": 273,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS49",
+   "kind": "table",
+   "label": "S49",
+   "page": 17,
+   "file": "tab_S49.png",
+   "caption": "Table S49. B minus U changes in occupied voxel fraction at common thresholds (percentage points). State Common 5% threshold Common 10% threshold Common 20% threshold bulk +1.117 +0.119 −0.564 ab−2% +1.633 +0.182 −0.527 ab+2% +3.085 +0.247 −1.512 ac−2% +1.469 +0.324 −0.585 ac+2% +1.478 −0.298 −0.746 bc−2% +1.509 +0.257 −0.521 bc+2% +1.497 +0.124 −0.602 The dynamic parent-window ensemble is constructed separately for each composition by periodic Delaunay tessellation of the bulk anion point cloud. Tetrahedral voids occupied by P or P/Bi are excluded. Remaining voids are assigned to complete cage states, and shared three-anion faces between different cages are candidate windows. Window atom identities and periodic translations are fixed thereafter. Initial images are aligned to the equivalent bulk reference images before framewise unwrapping.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    470.9,
+    554.2,
+    580.5
+   ],
+   "w": 2057,
+   "h": 457,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS50",
+   "kind": "table",
+   "label": "S50",
+   "page": 17,
+   "file": "tab_S50.png",
+   "caption": "Table S50. Dynamic-window topology and retained parent ensembles. Quantity U B Central tetrahedra / remaining voids 562 / 546 566 / 550 Candidate / retained faces 262 / 261 265 / 263 Periodic cage edges 102 102 Cl–S–S / S–S–S retained faces 166 / 95 162 / 101",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    644.5,
+    554.2,
+    725.9
+   ],
+   "w": 2057,
+   "h": 527,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     644.5,
+     554.2,
+     725.9
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     89.9
+    ]
+   ],
+   "pages": [
+    17,
+    18
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS51",
+   "kind": "table",
+   "label": "S51",
+   "page": 18,
+   "file": "tab_S51.png",
+   "caption": "Table S51. Matched dynamic-window summaries. Each composition uses its own parent ensemble. Model State Mean r (Å ) RMS (Å ) MSF (Å 2) MSF change from own bulk (%) U Bulk 1.15555 0.07029 0.004940 0.00 B Bulk 1.16783 0.09458 0.008945 0.00 U ab−2% 1.14035 0.07110 0.005055 2.33 B ab−2% 1.15529 0.09064 0.008216 −8.15 U ab+2% 1.17260 0.07649 0.005850 18.43 B ab+2% 1.21191 0.14960 0.022381 150.21 U ac−2% 1.13792 0.06675 0.004456 −9.81 B ac−2% 1.14113 0.07802 0.006087 −31.95 U ac+2% 1.17376 0.07693 0.005919 19.81 B ac+2% 1.18144 0.09816 0.009636 7.72 U bc−2% 1.13854 0.06634 0.004401 −10.91 B bc−2% 1.15631 0.09526 0.009074 1.44 U bc+2% 1.17802 0.08890 0.007903 59.99 B bc+2% 1.18897 0.10990 0.012079 35.04 For U ab+2% and ac+2%, the window RMS increases correspond to MSF increases of 18.43% and 19.81%, respectively. These are aggregate window statistics; the analysis does not pair individual geome",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    235.1,
+    554.2,
+    432.3
+   ],
+   "w": 2057,
+   "h": 823,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS52",
+   "kind": "table",
+   "label": "S52",
+   "page": 18,
+   "file": "tab_S52.png",
+   "caption": "Table S52. Sampled periodic event-network connectivity for U small-strain states. State Visited cages Largest component Winding rank ab−2% 16 / 16 16 3 ab+2% 16 / 16 16 3 ac−2% 16 / 16 16 3 ac+2% 16 / 16 16 3 bc−2% 16 / 16 16 3 bc+2% 16 / 16 16 3",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    589.9,
+    554.2,
+    695.3
+   ],
+   "w": 2057,
+   "h": 441,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "recrop": "2026-12-18 litdb-curator: 도구 크롭이 위/아래 본문 문단 또는 이웃 표 조각을 삼킴 — 캡션 줄부터 표 마지막 줄(괘선 포함)까지만 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "tS53",
+   "kind": "table",
+   "label": "S53",
+   "page": 19,
+   "file": "tab_S53.png",
+   "caption": "Table S53. Analysis implementation and per-state data records. Analysis Implementation Data records trajectory_io.py: unwrap_fractional; load_fixed_cell_xdatcar. msd_uncertainty.py: compute_msds; msd_fft; linear_fit. cage_transport_analysis_v6.py: fit_msd_decomposition Atomic preprocessing State-specific lattice, fractional coordinates and non-Li drift correction Cage-center construction and inheritance argyrodite_cage_model_v6.py / argyrodite_cage_model_v6_3.py; version selected by the source index and per-state run_config.json Framework-S assignment; 16 center atom identities inherited by strained states cage_transport_analysis_v6.py: assign_dynamic_cages; build_committed_states_and_events; mapped_coordinates events_main.csv; complete cage/image states; transition frames and cage-step vectors Cage assignment and events cage_transport_analysis_v6.py: random_walk_msd_curves; _window_aver",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    215.4,
+    554.2,
+    731.7
+   ],
+   "w": 2057,
+   "h": 2483,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "parts_bbox": [
+    [
+     60.8,
+     215.4,
+     554.2,
+     731.7
+    ],
+    [
+     60.8,
+     50.0,
+     554.2,
+     124.4
+    ]
+   ],
+   "pages": [
+    19,
+    20
+   ],
+   "recrop": "2026-12-18 litdb-curator: 두 쪽에 걸친 표 — 도구 크롭은 첫 쪽만 잡음; 이어지는 쪽 표 본체를 세로로 이어 붙임(20px 간격)",
+   "viewed": true
+  },
+  {
+   "key": "tS54",
+   "kind": "table",
+   "label": "S54",
+   "page": 20,
+   "file": "tab_S54.png",
+   "caption": "Table S54. Source records for the two main-text VESTA comparisons.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    124.8,
+    554.2,
+    261.5
+   ],
+   "w": 2057,
+   "h": 570,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 추출기가 p20 표를 놓침(영역 없음/거의 백지 판정) — 캡션 줄부터 다음 표 캡션 직전까지 수동 크롭",
+   "viewed": true
+  },
+  {
+   "key": "tS55",
+   "kind": "table",
+   "label": "S55",
+   "page": 20,
+   "file": "tab_S55.png",
+   "caption": "Table S55. Contact identities in Figure 3d using the 3.005 Å Li–Cl cutoff.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    258.9,
+    554.2,
+    329.6
+   ],
+   "w": 2057,
+   "h": 296,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 추출기가 p20 표를 놓침(영역 없음/거의 백지 판정) — 캡션 줄부터 다음 표 캡션 직전까지 수동 크롭",
+   "viewed": true
+  },
+  {
+   "key": "tS56",
+   "kind": "table",
+   "label": "S56",
+   "page": 20,
+   "file": "tab_S56.png",
+   "caption": "Table S56. Li73 cage assignments in the two Figure 2c frames.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    326.9,
+    554.2,
+    397.4
+   ],
+   "w": 2057,
+   "h": 294,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 추출기가 p20 표를 놓침(영역 없음/거의 백지 판정) — 캡션 줄부터 다음 표 캡션 직전까지 수동 크롭",
+   "viewed": true
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 5,
+   "file": "eq_01_drw_event.png",
+   "caption": "Eq. (1) D_RW,event = ν⟨ℓ²⟩/6 — 지속 교환 사건 빈도 ν 와 평균 제곱 cage step ⟨ℓ²⟩ 로 만든 무상관 random-walk 확산 척도",
+   "bbox": [
+    31.6,
+    366.0,
+    297.0,
+    419.0
+   ],
+   "w": 1107,
+   "h": 221,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §8 이 번호로 인용하는 식 — 앞뒤 한 줄 문맥 포함 수동 크롭",
+   "viewed": true
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 5,
+   "file": "eq_02_cage_ratio_f.png",
+   "caption": "Eq. (2) f = Dtr / Dcage,RW — 원자 추적 확산계수와 cage 무작위보행 척도의 비(상관인자 성격)",
+   "bbox": [
+    31.6,
+    566.0,
+    297.0,
+    618.0
+   ],
+   "w": 1107,
+   "h": 217,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 litdb-curator: 카드 §8 이 번호로 인용하는 식 — 앞뒤 한 줄 문맥 포함 수동 크롭",
+   "viewed": true
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "근거 문단: Argyrodite sulfide solid electrolytes such … diffusion.",
+   "bbox": [
+    196.0,
+    286.0,
+    566.0,
+    471.1
+   ],
+   "w": 1543,
+   "h": 772,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p2_bulk_vs_contact_pressure",
+   "page": 2,
+   "file": "txt_p2_bulk_vs_contact_pressure.png",
+   "caption": "근거 문단: Because sulfide-based ASSBs are often … uniform hydrostatic compression alone",
+   "bbox": [
+    31.6,
+    52.3,
+    297.0,
+    188.8
+   ],
+   "w": 1107,
+   "h": 570,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p2_isolate_bulk_strain",
+   "page": 2,
+   "file": "txt_p2_isolate_bulk_strain.png",
+   "caption": "근거 문단: Despite these ad … extrinsic contact and densification effects.",
+   "bbox": [
+    31.6,
+    366.1,
+    297.0,
+    429.5
+   ],
+   "w": 1107,
+   "h": 265,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p2_single_disorder_realization",
+   "page": 2,
+   "file": "txt_p2_single_disorder_realization.png",
+   "caption": "근거 문단: Specifically, disorder is introduced … intrinsic anisotropy nor isotropy.",
+   "bbox": [
+    300.6,
+    282.6,
+    566.0,
+    366.9
+   ],
+   "w": 1107,
+   "h": 352,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p2_strain_protocol_K_definition",
+   "page": 2,
+   "file": "txt_p2_strain_protocol_K_definition.png",
+   "caption": "근거 문단: Uniaxial strain is applied along … without identifying a macroscopic crack.",
+   "bbox": [
+    300.6,
+    398.0,
+    566.0,
+    680.9
+   ],
+   "w": 1107,
+   "h": 1180,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p3_aimd_protocol",
+   "page": 3,
+   "file": "txt_p3_aimd_protocol.png",
+   "caption": "근거 문단: For each composition, the unstrained … plementary Note S2.",
+   "bbox": [
+    31.6,
+    549.0,
+    297.0,
+    654.1
+   ],
+   "w": 1107,
+   "h": 439,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p3_bif_model_caveat",
+   "page": 3,
+   "file": "txt_p3_bif_model_caveat.png",
+   "caption": "근거 문단: The internal coordinates of the Bi/F … established by thermodynamic screening or experimental optimization.",
+   "bbox": [
+    300.6,
+    569.9,
+    566.0,
+    675.0
+   ],
+   "w": 1107,
+   "h": 439,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p4_dtr_estimator",
+   "page": 4,
+   "file": "txt_p4_dtr_estimator.png",
+   "caption": "근거 문단: Li trajectories are recorded throughout … segment (Supplementary Note S4).",
+   "bbox": [
+    31.6,
+    209.2,
+    297.0,
+    283.0
+   ],
+   "w": 1107,
+   "h": 431,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인",
+   "parts_bbox": [
+    [
+     31.6,
+     209.2,
+     297.0,
+     283.0
+    ],
+    [
+     300.6,
+     52.3,
+     566.0,
+     73.8
+    ]
+   ],
+   "pages": [
+    4,
+    4
+   ]
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p5_interval_definition",
+   "page": 5,
+   "file": "txt_p5_interval_definition.png",
+   "caption": "근거 문단: Primary trajectory-internal Li-cluster … unadjusted for multiple comparisons.",
+   "bbox": [
+    31.6,
+    680.6,
+    297.0,
+    733.5
+   ],
+   "w": 1107,
+   "h": 431,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인",
+   "parts_bbox": [
+    [
+     31.6,
+     680.6,
+     297.0,
+     733.5
+    ],
+    [
+     300.6,
+     52.3,
+     566.0,
+     94.7
+    ]
+   ],
+   "pages": [
+    5,
+    5
+   ]
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p5_stress_peak_K_interval",
+   "page": 5,
+   "file": "txt_p5_stress_peak_K_interval.png",
+   "caption": "근거 문단: For undoped [100], the axial stress … distinct from a cell-level stack-pressure condition.",
+   "bbox": [
+    300.6,
+    188.9,
+    566.0,
+    315.0
+   ],
+   "w": 1107,
+   "h": 526,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p5_bif_stiffness",
+   "page": 5,
+   "file": "txt_p5_bif_stiffness.png",
+   "caption": "근거 문단: Along [100], the Bi/F + 2Li model has … coexists with distinct subsequent responses.",
+   "bbox": [
+    300.6,
+    314.4,
+    566.0,
+    419.6
+   ],
+   "w": 1107,
+   "h": 439,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p5_li_cl_exchange_ps_intact",
+   "page": 5,
+   "file": "txt_p5_li_cl_exchange_ps_intact.png",
+   "caption": "근거 문단: Across [100] 12–14% strain, the axial … remain intact between these states.",
+   "bbox": [
+    300.6,
+    596.9,
+    566.0,
+    660.2
+   ],
+   "w": 1107,
+   "h": 265,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p7_acplus2_only_resolved",
+   "page": 7,
+   "file": "txt_p7_acplus2_only_resolved.png",
+   "caption": "근거 문단: Applying ±2% biaxial strain in the … established as absent.",
+   "bbox": [
+    31.6,
+    431.0,
+    297.0,
+    515.3
+   ],
+   "w": 1107,
+   "h": 353,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p7_ab_ac_equal_volume_ratio",
+   "page": 7,
+   "file": "txt_p7_ab_ac_equal_volume_ratio.png",
+   "caption": "근거 문단: The recorded sequences show fewer … 95% interval of [1.078, 1.662].",
+   "bbox": [
+    300.6,
+    388.9,
+    566.0,
+    515.0
+   ],
+   "w": 1107,
+   "h": 526,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p8_large_strain_exchange_vs_dtr",
+   "page": 8,
+   "file": "txt_p8_large_strain_exchange_vs_dtr.png",
+   "caption": "근거 문단: Extending uniaxial tension from +10% … stronger anticorrelation between adjacent directions.",
+   "bbox": [
+    31.6,
+    167.4,
+    297.0,
+    262.1
+   ],
+   "w": 1107,
+   "h": 396,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p8_large_strain_not_service",
+   "page": 8,
+   "file": "txt_p8_large_strain_not_service.png",
+   "caption": "근거 문단: These comparisons involve different … rather than representative service conditions.",
+   "bbox": [
+    31.6,
+    334.7,
+    297.0,
+    450.4
+   ],
+   "w": 1107,
+   "h": 483,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p8_bif_composition_effect",
+   "page": 8,
+   "file": "txt_p8_bif_composition_effect.png",
+   "caption": "근거 문단: Supplementary Fig. S8(a) compares … Table S38). This normalization accounts",
+   "bbox": [
+    31.6,
+    643.0,
+    297.0,
+    654.1
+   ],
+   "w": 1107,
+   "h": 648,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인",
+   "parts_bbox": [
+    [
+     31.6,
+     643.0,
+     297.0,
+     654.1
+    ],
+    [
+     300.6,
+     52.3,
+     566.0,
+     188.8
+    ]
+   ],
+   "pages": [
+    8,
+    8
+   ]
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p8_ne_conductivity",
+   "page": 8,
+   "file": "txt_p8_ne_conductivity.png",
+   "caption": "근거 문단: At 1000 K, the Nernst–Einstein … extrapolation.",
+   "bbox": [
+    300.6,
+    448.6,
+    566.0,
+    523.6
+   ],
+   "w": 1107,
+   "h": 313,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p10_limitations",
+   "page": 10,
+   "file": "txt_p10_limitations.png",
+   "caption": "근거 문단: It is emphasized that the present AIMD … solid electrolytes.",
+   "bbox": [
+    31.6,
+    230.1,
+    297.0,
+    366.7
+   ],
+   "w": 1107,
+   "h": 570,
+   "dpi": 300,
+   "src": "bd9518c0-main.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "si_p3_tensile_only_reference_stress",
+   "page": 3,
+   "file": "txt_si_p3_tensile_only_reference_stress.png",
+   "caption": "근거 문단: The mechanical dataset contains tensile … stress-free.",
+   "bbox": [
+    58.8,
+    462.2,
+    556.2,
+    591.4
+   ],
+   "w": 2073,
+   "h": 540,
+   "dpi": 300,
+   "src": "8d0b5dea-SI.pdf",
+   "manual_crop": "2026-12-18 수동 근거 문단 크롭 — 카드가 인용한 문장(시작·끝 구절로 줄 단위 자름)",
+   "viewed": true,
+   "viewed_how": "세로 접촉 시트(shT1/shT2)로 전부 열어 봄 — 문장 잘림·이웃 문단 없음 확인"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "tS54",
+   "why": "끝 번호 — 본문이 Table S56 까지 가리키는데 추출 최대는 53 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p20 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p12",
+    "p20"
+   ],
+   "resolved": "manual_crop tab_S54.png (2026-12-18, litdb-curator) - see figures[tS54].manual_crop"
+  },
+  {
+   "key": "tS55",
+   "why": "끝 번호 — 본문이 Table S56 까지 가리키는데 추출 최대는 53 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p20 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p20"
+   ],
+   "resolved": "manual_crop tab_S55.png (2026-12-18, litdb-curator) - see figures[tS55].manual_crop"
+  },
+  {
+   "key": "tS56",
+   "why": "끝 번호 — 본문이 Table S56 까지 가리키는데 추출 최대는 53 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p20 거의 백지(1.000)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p12",
+    "p20"
+   ],
+   "resolved": "manual_crop tab_S56.png (2026-12-18, litdb-curator) - see figures[tS56].manual_crop"
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "bd9518c0-main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "8d0b5dea-SI.pdf",
+   "above_adjacent": 28,
+   "below_adjacent": 53,
+   "caption_below": false
+  }
+ ]
+}

@@ -1304,6 +1304,14 @@
    "0927-2. Sup) ElectrochemEnergyRev_2026_Gao_SIB_electrolyte_AI_review_SI.pdf"
   ]
  },
+ "gao2027_mechanical_strain_li_transport_lpscl_aimd_bif": {
+  "figures": 77,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "bd9518c0-main.pdf",
+   "8d0b5dea-SI.pdf"
+  ]
+ },
  "garcia2017_nmc111_surface_energy_wulff_dft": {
   "figures": 14,
   "generated": "2026-10-13",
@@ -2328,6 +2336,14 @@
    "이상욱 교수님/3. Deciphering Li₂S-like SEI Formation Mechanism at LiArgyrodite Anodic Interfaces via Large-Scale Machine-Learned Reactive Dynamics.pdf"
   ]
  },
+ "kim2026_ligand_modified_zif_n_interstitial_co_nc_lis": {
+  "figures": 67,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "4. Ligand-modified ZIF interstitial engineering Li-S.pdf",
+   "4. Sup Ligand-modified ZIF interstitial engineering Li-S.pdf"
+  ]
+ },
  "kim2026_moisture_surface_degradation_lpscl_dryroom": {
   "figures": 33,
   "generated": "2026-09-15",
@@ -2388,6 +2404,14 @@
   "generated": "2026-11-29",
   "pdfs": [
    "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf"
+  ]
+ },
+ "ko2025_lgps_isovalent_cation_substitution_paddlewheel_mlmd": {
+  "figures": 35,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "paper2_main.pdf",
+   "paper2_SI.pdf"
   ]
  },
  "ko2025_metal_interlayer_anode_less_li_plating_stripping_mechanism": {
@@ -2755,6 +2779,13 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/09. Engineering high-performance argyrodite sulfide electrolytes via metal halide doping for all-solid-state lithium metal batteries.pdf"
+  ]
+ },
+ "li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review": {
+  "figures": 12,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "5. Chemo-mechanical challenges in solid-state batteries.pdf"
   ]
  },
  "li2026_electrochemomechanical_coupling_asslmb_review": {
@@ -3797,6 +3828,14 @@
   "generated": "2026-11-23",
   "pdfs": [
    "20fa5823-Two_Dimensional_MXenes_for_Ion_Conducting_Interfaces_in_Solid_State_Energy_Storage_Systems.pdf"
+  ]
+ },
+ "pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode": {
+  "figures": 18,
+  "generated": "2026-12-18",
+  "pdfs": [
+   "paper3_main.pdf",
+   "paper3_SI.pdf"
   ]
  },
  "papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation": {
