@@ -448,15 +448,16 @@
    "rotated_deg": 0,
    "bbox": [
     300,
-    141,
+    142.7,
     557,
-    178
+    177
    ],
    "w": 1071,
-   "h": 155,
+   "h": 144,
    "dpi": 300,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 식 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 식 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 종전 크롭 윗변에 앞 줄 ('…model deviation:') 글자 아랫부분이 걸려 있었다 → y 142.7 부터 다시 자름"
   },
   {
    "key": "eS1",
@@ -584,19 +585,20 @@
    "label": "p5-lattice-ehull-check",
    "page": 5,
    "file": "txt_p5_lattice_ehull_check.png",
-   "caption": "p.5: '8 compositions' · 'ten systems' · 평균 1.1 % · 최대 4.4 % · Ehull 오차 +10.5 / ~17 / 33 meV/atom · '일관된 부호'",
+   "caption": "p.5: '8 compositions' · 'ten systems' · 평균 1.1 % · 최대 4.4 % · Ehull 오차 MSE +10.5 · MAD ∼17 · 최대 33 meV/atom · '일관된 부호' (오른단 첫머리까지)",
    "rotated_deg": 0,
    "bbox": [
     38,
     166.5,
     298,
-    335
+    359.5
    ],
    "w": 723,
-   "h": 469,
+   "h": 721,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 종전 크롭이 '+10.5 meV' 에서 끝나 카드가 인용한 MAD ∼17 · 최대 33 · '부호 일관' 이 빠졌다 → 5 쪽 왼단 (y 166.5–359.5) + 오른단 첫 다섯 줄 (x 300–557 · y 47.5–107.5) 을 위아래로 이어 붙여 다시 자름"
   },
   {
    "key": "x7",
@@ -613,10 +615,11 @@
     179
    ],
    "w": 723,
-   "h": 367,
+   "h": 487,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 종전 크롭은 6 쪽 첫 줄부터라 '47' 이 빠졌다 → 5 쪽 오른단 끝 세 줄 (x 300–557 · y 322.5–359.5 · 'we identified 47') + 6 쪽 왼단 (y 47.5–179) 을 이어 붙여 다시 자름"
   },
   {
    "key": "x8",
@@ -648,15 +651,16 @@
    "rotated_deg": 0,
    "bbox": [
     300,
-    370.5,
+    358.5,
     557,
     537
    ],
    "w": 715,
-   "h": 463,
+   "h": 497,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 문장 첫머리 ('Notably, several newly') 가 잘려 있었다 → 한 줄 위 (y 358.5) 부터 다시 자름"
   },
   {
    "key": "x10",
@@ -710,13 +714,14 @@
     38,
     47.5,
     298,
-    179
+    191
    ],
    "w": 723,
-   "h": 367,
+   "h": 400,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): Monroe–Newman 문장 끝 ('during extended electrochemical cycling.') 이 잘려 있었다 → 한 줄 아래 (y 191) 까지 다시 자름"
   },
   {
    "key": "x13",
@@ -748,15 +753,16 @@
    "rotated_deg": 0,
    "bbox": [
     38,
-    633.5,
+    621.5,
     298,
-    728.5
+    729
    ],
    "w": 723,
-   "h": 265,
+   "h": 299,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 문장 첫머리 ('As summa-') 가 잘려 있었다 → 한 줄 위 (y 621.5) 부터 다시 자름"
   },
   {
    "key": "x15",
@@ -770,13 +776,14 @@
     38,
     488.5,
     298,
-    596
+    632.5
    ],
    "w": 723,
-   "h": 300,
+   "h": 401,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 마지막 문장 ('Finite-temperature dynamics induce distinct struc-') 이 중간에서 끊겼다 → 'distribution.' 까지 (y 632.5) 다시 자름"
   },
   {
    "key": "x16",
@@ -848,15 +855,16 @@
    "rotated_deg": 0,
    "bbox": [
     300,
-    645.5,
+    633.5,
     557,
     669
    ],
    "w": 715,
-   "h": 66,
+   "h": 100,
    "dpi": 200,
    "src": "14. Ternary sulfide MLIP structure search.pdf",
-   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭"
+   "manual_crop": "2026-12-18 듀엣 세션 (논문 에이전트): 수동 근거 문장 크롭",
+   "recrop": "2026-12-18 듀엣 세션 (카드 고침 에이전트): 문장 첫머리 ('During the') 가 잘려 있었다 → 한 줄 위 (y 633.5) 부터 다시 자름"
   },
   {
    "key": "x20",
