@@ -762,8 +762,10 @@ hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review	development of
 # ── 2026-12-18 듀엣 세션 (대피) · N-179 · inbox 파일 'B4. Advanced sulfide solid electrolyte by core-shell structural design.pdf' · 'B4. Sup) Advanced sulfide solid electrolyte by core-shell structural design.pdf' (본문 + SI) · 크롭은 손작업 포함 (Fig. 3 · 6 · SI Fig. 1 · SI 표 1 다시 자름 · SI 표 2 손 크롭 · 식 · 글 크롭 손작업) — --inbox --run 으로 다시 뽑지 말 것
 wu2018_core_shell_lsps_cl_mechanical_constriction_esw	advanced sulfide solid electrolyte by core-shell structural design
 # ── 2026-12-18 듀엣 세션 (대피) · N-181 · inbox 파일 yoo2026_main.pdf (정식본) · yoo2026_SI.pdf · 수락 원고는 inbox 밖 (대조만) · 크롭 손작업 (글 · 식 24 · fig_S11 다시 자름) — --inbox --run 으로 다시 뽑지 말 것
-yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics	yoo2026_
+yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics	yoo2026_main
+yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics	yoo2026_si
 # ── 2026-12-18 듀엣 세션 (대피) · N-183 · inbox 파일 yoo2026_C1_main.pdf (1저자 업로드 C1 · 본문 + SI 한 파일 · 85 쪽) · 크롭 손작업 (fig_2 · fig_S1 · tab_1 · tab_3 · tab_4 · tab_S1–S7 다시 자름 · 식 · 알고리즘 · 글 크롭 손작업) — --inbox --run 으로 다시 뽑지 말 것
 yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md	accelerating equivariant interatomic potentials for molecular dynamics
+yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md	yoo2026_c1_
 # ── 2026-12-18 듀엣 세션 (대피) · N-182 · inbox 파일 'B7. Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf' · 'B7. Sup) Cox 2026 pressure argyrodite structure ionic conductivity npj Energy Mater.pdf' (본문 · SI 둘 다 걸리게 공통 부분만) · 크롭은 손작업 포함 (식 2 · 문단 17 · 캡션 2 고침) — --inbox --run 으로 다시 뽑지 말 것
 cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse	cox 2026 pressure argyrodite structure ionic conductivity
