@@ -737,3 +737,5 @@ focassio2024_umlip_surfaces_assessment	batch_fracture/13. performance assessment
 pei2026_crack_dendrite_coevolution_phase_field	batch_fracture/14. coordinated crack-dendrite evolution and
 # ── 2026-12-18 듀엣 세션 (대피) · 업로드 파일 이름이 paper3_main / paper3_SI (SI 원래 이름 smll76829-sup-0001-SuppMat.pdf) 라 slug 토큰과 안 겹친다 · 크롭은 손작업 포함 (fig_S9 다시 자름 · 식 2 · 문단 5) — --inbox --run 으로 다시 뽑지 말 것
 pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode	paper3_
+# ── 2026-12-18 듀엣 세션 (대피) · 업로드 파일 이름이 paper2_main / paper2_SI 라 slug 토큰과 안 겹친다 · 크롭은 손작업 포함 (손 크롭 13 · 다시 자른 것 4) — --inbox --run 으로 다시 뽑지 말 것
+ko2025_lgps_isovalent_cation_substitution_paddlewheel_mlmd	paper2_
