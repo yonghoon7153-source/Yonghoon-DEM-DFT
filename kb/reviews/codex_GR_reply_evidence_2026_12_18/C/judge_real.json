@@ -1,0 +1,42 @@
+{
+  "clean": {
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "gate_miss": {
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": false,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "dirty_all": {
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "missing_ref": {
+    "rc": 1,
+    "judge_reached": true,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": true,
+    "refs_left": 0
+  },
+  "ledger_mismatch": {
+    "rc": 1,
+    "judge_reached": false,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  }
+}

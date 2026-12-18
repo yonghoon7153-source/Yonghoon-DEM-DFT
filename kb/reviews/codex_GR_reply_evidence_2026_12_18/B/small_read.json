@@ -1,0 +1,143 @@
+{
+  "bash": "5.2.21",
+  "10": {
+    "fd4": {
+      "raw_len": 0,
+      "diagnostic": "environment: cannot make pipe for command substitution: Too many open files",
+      "patched_rc": 1,
+      "patched_roundtrip": false
+    },
+    "cases": 17,
+    "gate_accepted": [],
+    "read_rc0_changed": [
+      "fd_4"
+    ],
+    "normal": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "filesize_1k": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "errors": []
+  },
+  "20": {
+    "fd4": {
+      "raw_len": 0,
+      "diagnostic": "environment: cannot make pipe for command substitution: Too many open files",
+      "patched_rc": 1,
+      "patched_roundtrip": false
+    },
+    "cases": 17,
+    "gate_accepted": [],
+    "read_rc0_changed": [
+      "fd_4"
+    ],
+    "normal": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "filesize_1k": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "errors": []
+  },
+  "130": {
+    "fd4": {
+      "raw_len": 0,
+      "diagnostic": "environment: cannot make pipe for command substitution: Too many open files",
+      "patched_rc": 1,
+      "patched_roundtrip": false
+    },
+    "cases": 17,
+    "gate_accepted": [],
+    "read_rc0_changed": [
+      "fd_4"
+    ],
+    "normal": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "filesize_1k": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "errors": []
+  },
+  "410": {
+    "fd4": {
+      "raw_len": 0,
+      "diagnostic": "environment: cannot make pipe for command substitution: Too many open files",
+      "patched_rc": 1,
+      "patched_roundtrip": false
+    },
+    "cases": 17,
+    "gate_accepted": [],
+    "read_rc0_changed": [
+      "fd_4"
+    ],
+    "normal": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "filesize_1k": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "errors": []
+  },
+  "510": {
+    "fd4": {
+      "raw_len": 0,
+      "diagnostic": "environment: cannot make pipe for command substitution: Too many open files",
+      "patched_rc": 1,
+      "patched_roundtrip": false
+    },
+    "cases": 17,
+    "gate_accepted": [],
+    "read_rc0_changed": [
+      "fd_4"
+    ],
+    "normal": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "filesize_1k": {
+      "read_rc": 0,
+      "roundtrip": true,
+      "gate_rc": 1,
+      "empty_claim": false,
+      "warning": false
+    },
+    "errors": []
+  }
+}

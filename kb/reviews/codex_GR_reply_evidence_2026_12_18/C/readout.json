@@ -1,0 +1,117 @@
+{
+  "judge_input_pairs": {
+    "manifest.json": true,
+    "SHA256SUMS": true,
+    "01_d00p00.in": true,
+    "02_d00p25.in": true,
+    "03_d00p50.in": true,
+    "04_d00p75.in": true,
+    "05_d01p00.in": true,
+    "06_d01p25.in": true,
+    "07_d01p50.in": true,
+    "08_d02p00.in": true,
+    "09_d02p50.in": true,
+    "10_d03p00.in": true,
+    "11_d04p00.in": true,
+    "12_d05p00.in": true,
+    "13_d06p00.in": true,
+    "14_d08p00.in": true,
+    "15_d10p00.in": true,
+    "16_kp_d00p00.in": true,
+    "17_kp_d10p00.in": true
+  },
+  "collection_test": {
+    "open_osc": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "open_csi": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "bare_escape": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "closed_csi": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false,
+      "no_follow_tags": true
+    },
+    "cap": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0
+    },
+    "ip4_suffix": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "simple_underscore": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "visible_name": {
+      "rc": 0,
+      "mock_push": true,
+      "prior_trap": true,
+      "leak_check_stopped": false,
+      "refs_left": 0,
+      "alias_redacted": true,
+      "extra_in_blob": true,
+      "inherited_name_absent": true,
+      "synthetic_trailer": false,
+      "branches_ok": true,
+      "extra_file_in_tree": false,
+      "file_mode": "100644",
+      "logs": 3,
+      "seal_matches_S1": true,
+      "live_seal_changed": false,
+      "no_follow_tags": true
+    },
+    "fullwidth": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    },
+    "json_ansi": {
+      "rc": 1,
+      "mock_push": false,
+      "prior_trap": true,
+      "leak_check_stopped": true,
+      "refs_left": 0
+    }
+  }
+}

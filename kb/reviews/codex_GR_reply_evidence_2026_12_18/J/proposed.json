@@ -1,0 +1,294 @@
+{
+  "stage2": {
+    "normal": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": false
+      }
+    },
+    "table_plain": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "table_bold": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "table_nonnumeric": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "table_clean": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      }
+    },
+    "break_prefix": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "break_suffix": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "break_plain": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "break_clean": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      }
+    },
+    "md_mixed": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "md_full_v6": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "md_full_v6_plain": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "md_short_v6": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "label_ctrl": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "hidden_plus": {
+      "baseline": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "tag_break": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "table_user": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "table_host": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    }
+  },
+  "theta": {
+    "line": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "link": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "tilde": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 1,
+        "pushed": false,
+        "marker": false
+      }
+    },
+    "normal": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      }
+    },
+    "clean": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      }
+    },
+    "home": {
+      "baseline": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      },
+      "extra_views": {
+        "rc": 0,
+        "pushed": true,
+        "marker": true
+      }
+    }
+  }
+}

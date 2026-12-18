@@ -1,0 +1,26 @@
+{
+  "normal": {
+    "rc": 1,
+    "sample": "8000, 31",
+    "claimed_3": false,
+    "gate_accept": false
+  },
+  "complete_error": {
+    "rc": 1,
+    "sample": "8000, 31",
+    "claimed_3": false,
+    "gate_accept": false
+  },
+  "short_error": {
+    "rc": 1,
+    "sample": "8000, 31",
+    "claimed_3": false,
+    "gate_accept": false
+  },
+  "empty_error": {
+    "rc": 1,
+    "sample": "8000, 31",
+    "claimed_3": false,
+    "gate_accept": false
+  }
+}

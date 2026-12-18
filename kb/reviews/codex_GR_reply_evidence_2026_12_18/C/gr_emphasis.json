@@ -1,0 +1,27 @@
+{
+  "markdown_it_version": "3.0.0",
+  "md_single": {
+    "test_log": "peer 192.0._2.8_",
+    "visible_text": "peer 192.0.2.8",
+    "mock_push": false,
+    "same_text_in_commit_blob": false
+  },
+  "md_double": {
+    "test_log": "peer 192.0.__2.8__",
+    "visible_text": "peer 192.0.2.8",
+    "mock_push": false,
+    "same_text_in_commit_blob": false
+  },
+  "md6": {
+    "test_log": "peer 2001:db8:_:77_",
+    "visible_text": "peer 2001:db8::77",
+    "mock_push": false,
+    "same_text_in_commit_blob": false
+  },
+  "balanced_link": {
+    "test_log": "peer [192.0.](https://example.invalid/v(1))2.8",
+    "visible_text": "peer 192.0.2.8",
+    "mock_push": true,
+    "same_text_in_commit_blob": true
+  }
+}

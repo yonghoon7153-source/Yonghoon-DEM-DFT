@@ -1,0 +1,18 @@
+GR @ 7aa627448b9ed25a3659491a4d4443fcc8598150
+Offline Bash on WSL. Exported source and fixture-only Git history. No real GPU query or prediction.
+Only final summaries preserved. No science output or raw environment logs.
+All of the following returned zero.
+collect311   회수 블록 v2 시험 251/251
+collect312   회수 블록 v2 시험 251/251
+onsite   보존 블록 시험 16/16
+e2e   gbrlx010 끝-끝 시험 79/79
+tk   θ V1 kgy 블록 시험 331/331
+run   selftest 194/194
+pins   selftest 47/47
+pincheck   ✓ 핀 신선 (코드 6 · 입력 19 · 체크포인트 07068e9c76702ca1…)
+driver   selftest 405/405 · 양성 110 · 음성 295 · 24 s
+watch   selftest 182/182
+relax   ✅ relax_uma_d3 selftest 264/264 통과 (torch 없음 — _float32_cast_sha torch 갈래 1 건 미검 · 세지 않음) (omegaconf 없음 — 설정 칸 OmegaConf 펴기 실물 1 건 미검 · 세지 않음)
+relax_full   ✅ relax_uma_d3 selftest 266/266 통과
+fc   27/27 pass
+CPU BINDPROBE positive 0 / deliberately wrong expected 3 (both synthetic caches).

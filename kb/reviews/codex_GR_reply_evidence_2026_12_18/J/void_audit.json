@@ -1,0 +1,69 @@
+{
+  "baseline": {
+    "void_count": 1,
+    "blocks_equal": true,
+    "decision": "D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run",
+    "key": "⏩_개정_5_2026_12_18_결과_전 (kgy V1 런 하나 무효 · 사용자)",
+    "no_duplicate_json_keys": true
+  },
+  "generator": {
+    "clean": "accepted: 1",
+    "proposed": "refused",
+    "other_proposed": "refused",
+    "void_id_missing": "refused",
+    "runner_changed": "refused",
+    "hash_mismatch_together": "refused",
+    "duplicate_id": "refused",
+    "duplicate_decision_field": "accepted: 1",
+    "active_prefix": "accepted: 1",
+    "list_swapped": "accepted: 2",
+    "inactive_card": "refused"
+  },
+  "mockguards": {
+    "ok": [
+      0,
+      0,
+      0
+    ],
+    "wrong_sha": [
+      1,
+      1,
+      1
+    ],
+    "same_sha_elsewhere": [
+      1,
+      1,
+      1
+    ],
+    "other_seal": [
+      1,
+      1,
+      1
+    ],
+    "broken_link": [
+      1,
+      1,
+      1
+    ],
+    "still_running": [
+      1,
+      1,
+      1
+    ],
+    "missing_void_file": [
+      0,
+      0,
+      0
+    ],
+    "absent_void_folder": [
+      0,
+      0,
+      0
+    ],
+    "lost_new_seal_with_sidecar": [
+      0,
+      0,
+      0
+    ]
+  }
+}
