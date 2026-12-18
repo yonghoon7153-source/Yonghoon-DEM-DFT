@@ -182,6 +182,32 @@ known_state() {
     return 1
 }
 
+# v2.4 (R3V23-P106): one queue / accounting state field, read whole and exactly.  Honest forms: STATE or STATE| with
+# STATE in known_state, and the accounting's 'CANCELLED by <digits>' (with or without the trailing |) = CANCELLED.
+# The real Slurm output form is unconfirmed here, so both trailing forms are accepted.  Anything else (a look-alike
+# such as TIMEOUT2| / TIMEOUT|9 / T1IMEOUT / 'TIMEOUT OTHER', spaces, lower case) is no state: prints nothing, rc 1.
+exact_state() {
+    local s="$1" uid
+    s="${s%|}"
+    case "$s" in
+        "CANCELLED by "*)
+            uid="${s#CANCELLED by }"
+            case "$uid" in
+                ""|*[^0123456789]*)
+                    return 1
+                    ;;
+            esac
+            printf '%s' "CANCELLED"
+            return 0
+            ;;
+    esac
+    if known_state "$s"; then
+        printf '%s' "$s"
+        return 0
+    fi
+    return 1
+}
+
 in_arms() {
     local a
     for a in $ARMS; do
@@ -638,23 +664,33 @@ do_rerun_env() {
 }
 
 job_state() {
-    local jid="$1" q_out q_rc q err acc acc_rc acc_n
+    local jid="$1" q_out q_rc q q_line q_n err acc acc_line acc_rc acc_n
     q_out="$(squeue -h -j "$jid" -o '%T' 2>"$RUN/.s3r3_squeue_err")"
     q_rc=$?
-    q="$(printf '%s\n' "$q_out" | head -n 1 | tr -cd 'A-Z_')"
-    if [ "$q_rc" -eq 0 ] && [ -n "$q" ]; then
-        echo "state=${q}"
+    # v2.4 (R3V23-P106): the queue answer decides whether the accounting is asked, so it is read exactly as well -
+    # one non-blank line holding one known state; any other answer is no state (nothing recorded, no permission)
+    q_n="$(printf '%s\n' "$q_out" | awk 'NF' | wc -l | tr -d '[:space:]')"
+    q_line="$(printf '%s\n' "$q_out" | awk 'NF {print; exit}')"
+    if [ "$q_rc" -eq 0 ] && [ -n "$q_line" ]; then
+        if [ "${q_n:-0}" -eq 1 ] && q="$(exact_state "$q_line")"; then
+            echo "state=${q}"
+        else
+            echo "state=SQUEUE_UNKNOWN_STATE"
+        fi
         return 0
     fi
     err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
     acc=""
+    acc_line=""
     acc_rc=0
     acc_n=0
     if command -v sacct >/dev/null 2>&1; then
         sacct -n -X -P -j "$jid" -o State > "$RUN/.s3r3_sacct_out" 2>/dev/null
         acc_rc=$?
         acc_n="$(awk 'NF' "$RUN/.s3r3_sacct_out" 2>/dev/null | wc -l | tr -d '[:space:]')"
-        acc="$(awk 'NF {print $1; exit}' "$RUN/.s3r3_sacct_out" 2>/dev/null | tr -cd 'A-Z_')"
+        # v2.4 (R3V23-P106): the whole line, not a filtered first word (TIMEOUT2| was read TIMEOUT before)
+        acc_line="$(awk 'NF {print; exit}' "$RUN/.s3r3_sacct_out" 2>/dev/null)"
+        acc="$(exact_state "$acc_line" || true)"
     fi
     if [ "$acc_rc" -ne 0 ]; then
         echo "state=ACCOUNTING_QUERY_FAILED_RC_${acc_rc} squeue_error=${err}"
@@ -664,7 +700,7 @@ job_state() {
         echo "state=ACCOUNTING_AMBIGUOUS_LINES_${acc_n} squeue_error=${err}"
         return 0
     fi
-    if [ -n "$acc" ] && known_state "$acc"; then
+    if [ -n "$acc" ]; then
         mkdir -p "$OUT"
         printf '%s %s\n' "$jid" "$acc" >> "$OUT/job_accounting.txt.new"
         if [ "$q_rc" -ne 0 ]; then
@@ -674,7 +710,7 @@ job_state() {
         fi
         return 0
     fi
-    if [ -n "$acc" ]; then
+    if [ -n "$acc_line" ]; then
         echo "state=ACCOUNTING_UNKNOWN_STATE squeue_error=${err}"
         return 0
     fi
@@ -729,6 +765,7 @@ do_status() {
         summ="yes"
     fi
     if [ -f "$RUN/.s3r3_probe_status" ]; then
+        # display only: start compares the raw marker with the reproduced probe decision, exactly
         pr="$(head -n 1 "$RUN/.s3r3_probe_status" 2>/dev/null | tr -cd 'A-Z_')"
     fi
     echo "STATUS ${state} ${id_tag} arms_done=${done_cnt}/9 reruns=${reruns}${rr_states} summary=${summ} probe=${pr}"

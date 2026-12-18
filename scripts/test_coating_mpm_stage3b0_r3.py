@@ -1827,7 +1827,7 @@ class _FakeSlurm:
         self.sbatch_log = td / "sbatch_calls.log"
         self.sbatch_copy = td / "sbatch_script_copy.txt"
         for name, val in (("rc", "0"), ("same_name", ""), ("qos", "cpu-60 20"), ("state", "RUNNING"), ("jrc", "0"),
-                          ("jerr", ""), ("sacct", "COMPLETED 0:0")):
+                          ("jerr", ""), ("sacct", "COMPLETED")):   # v2.4: the one-field -P answer (was 'COMPLETED 0:0')
             (self.ctl / name).write_text(val + "\n", encoding="utf-8")
         _mkexe(self.bin / "sinfo", 'echo "cpu*|up|14-00:00:00|4|mix|100/508/0/608"\n')
         _mkexe(
@@ -2005,7 +2005,13 @@ class TestR3Runner(unittest.TestCase):
             self.assertIn("arms_done=2/9", st.stdout)
             fake.set("jrc", "1")
             fake.set("jerr", "slurm_load_jobs error: Invalid job id specified")
+            # v2.4 (R3V23-P106): the honest answer of 'sacct -n -X -P -o State' is one field; the v2.3 fake answer
+            # 'COMPLETED 0:0' (two words, read by its first word) is now an unknown state like Codex's 'TIMEOUT OTHER'
             fake.set("sacct", "COMPLETED 0:0")
+            st1b = self._sh(env, "status")
+            self.assertIn("state=ACCOUNTING_UNKNOWN_STATE", st1b.stdout)
+            self.assertFalse((out / "job_accounting.txt").exists())
+            fake.set("sacct", "COMPLETED")
             st2 = self._sh(env, "status")
             self.assertIn("state=LEFT_QUEUE_ACCOUNTING_COMPLETED", st2.stdout)
             self.assertIn("squeue_error=Invalid job id specified", st2.stdout)
@@ -2013,11 +2019,11 @@ class TestR3Runner(unittest.TestCase):
             fake.set("sacct", "")
             st3 = self._sh(env, "status")
             self.assertIn("state=SQUEUE_ERROR_RC_1", st3.stdout)
-            fake.set("sacct", "OUT_OF_MEMORY 0:125")
+            fake.set("sacct", "OUT_OF_MEMORY")   # v2.4: was 'OUT_OF_MEMORY 0:125' (see above)
             st4 = self._sh(env, "status")
             self.assertIn("state=LEFT_QUEUE_ACCOUNTING_OUT_OF_MEMORY", st4.stdout, "a long state must not be cut (parsable sacct)")
             self.assertEqual((out / "job_accounting.txt").read_text(encoding="utf-8").split(), ["999123", "OUT_OF_MEMORY"])
-            for txt in (st.stdout, st2.stdout, st3.stdout, st4.stdout):
+            for txt in (st.stdout, st1b.stdout, st2.stdout, st3.stdout, st4.stdout):
                 self.assertIsNone(re.search(r"\d\.\d{4,}", txt), "status prints no gate values")
                 for v in vals["R1"].values():
                     self.assertNotIn(repr(v)[:6], txt)
