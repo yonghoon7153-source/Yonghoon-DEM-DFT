@@ -2,6 +2,7 @@ import { OUTFITS } from "../lib/mascotKeys.ts";
 import { motion, type Signal } from "./motion.ts";
 import { engine } from "./rig/rig.js";
 import { mountArt } from "./art.ts";
+import { frontPlate } from "./front.ts";
 import atlas from "./rig/atlas.json";
 import texture from "./rig/texture.webp";
 import angles from "./rig/angles.webp";
@@ -33,9 +34,18 @@ export async function mount(
   signal: AbortSignal,
   showRig: (ready: boolean) => void,
 ) {
-  const [sheets, art] = await Promise.all([loadSheet(), mountArt(signal)]);
+  const frontEntry = !!current().entryFront && current().outfit === OUTFITS[0];
+  if (frontEntry) await frontPlate().catch(() => undefined);
+  if (signal.aborted) return;
+  const [art, sheets] = await Promise.all([mountArt(signal), loadSheet().catch(() => undefined)]);
   if (signal.aborted) { art?.dispose(); return; }
-  const [image, views] = sheets;
+  // Never display a different face at launch if the GPU or its artwork failed.
+  if (frontEntry && !art && current().outfit === OUTFITS[0]) return;
+  if (!sheets && (!art || current().outfit !== OUTFITS[0])) {
+    art?.dispose();
+    showRig(false);
+    return;
+  }
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 384;
   canvas.dataset.art = "atlas";
@@ -43,13 +53,14 @@ export async function mount(
   let size = 384;
   function wardrobe() {
     if (!rig) {
-      rig = engine(canvas, image, atlas, OUTFITS, views);
+      if (!sheets) throw Error("Wardrobe unavailable");
+      rig = engine(canvas, sheets[0], atlas, OUTFITS, sheets[1]);
       canvas.dataset.renderer = rig.mode;
       rig.resize?.(size);
     }
     return rig;
   }
-  if (!art || current().outfit !== OUTFITS[0]) wardrobe();
+  if (!art || (current().outfit !== OUTFITS[0] && sheets)) wardrobe();
   // 화면 회전과 오버레이 크기 변경 후에도 같은 구도에서 눈과 잔머리를 선명하게 유지한다.
   // 실시간 소프트웨어 렌더링은 384px로 유지한다.
   function fit() {
@@ -67,10 +78,18 @@ export async function mount(
   let interval = 1000 / 30;
   let stopped = false;
   let ready = false;
+  let entryAge = 0;
   function render(at: number) {
     if (stopped || document.hidden || !visible) return;
     if (!last || at - last >= interval - 1) {
-      const frame = step(current(), last ? (at - last) / 1000 : 0);
+      // The very first GPU frame may block while the shader compiles. Do not
+      // count this invisible time as a nod or as a piece of the first turn.
+      const elapsed = last ? (at - last) / 1000 : 0;
+      const state = current();
+      const dt = frontEntry && entryAge < .28 && !state.talking
+        ? Math.min(elapsed, 1 / 30) : elapsed;
+      entryAge += dt;
+      const frame = step(state, dt);
       // 짧은 깜빡임의 중간 눈매도 보인다. 비활성 탭과 화면 밖에서는 그리지 않는다.
       const hz = art || rig?.mode === "WebGL 2" ? (frame.active ? 60 : 30) : (frame.active ? 30 : 20);
       interval = 1000 / hz;
@@ -79,13 +98,14 @@ export async function mount(
         const { pose, dynamics, weights } = frame;
         const coat = art ? weights[0] : 0;
         if (coat < 1) wardrobe().render(pose, dynamics, weights);
-        const shown = art && coat > 0 ? art.present(pose, dynamics, coat, canvas) : canvas;
+        const shown = art && coat > 0 ? art.present(pose, frontEntry && !ready ? null : dynamics, coat, canvas) : canvas;
         if (host.firstChild !== shown) host.replaceChildren(shown);
       } catch {
         fail();
         return;
       }
       if (!ready) {
+        if (frontEntry) last = 0;
         ready = true;
         showRig(true);
       }

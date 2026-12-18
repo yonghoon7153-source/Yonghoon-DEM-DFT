@@ -285,6 +285,33 @@ vec4 detail(sampler2D page,vec2 p,int which) {
  return col;
 }
 
+
+// A material-space grade, after the original ink decisions. m is the same point
+// on the middle sheet at every yaw. The transfer never changes edge coverage,
+// registration, the eye layer, or the response of the physics solver.
+vec3 hairTone(vec4 ink,vec2 m,float t,float k){
+ if(t<=0. || ink.a<.95 || m.y>852. || ink.r>.64)return ink.rgb;
+ // Follow the round fringe and lock boundaries in registration space.
+ float arch=min(1.,abs(m.x-658.)/218.);
+ float crown=ramp(394.,345.,m.y-13.*arch*arch);
+ float nearHair=ramp(481.,445.,m.x)*ramp(558.,427.,m.y+.48*(m.x-430.));
+ float tie=ramp(425.,344.,m.x+.043*(m.y-417.))*ramp(851.,667.,m.y);
+ float farHair=ramp(841.,857.,m.x)*ramp(572.,433.,m.y);
+ float area=1.-(1.-crown)*(1.-nearHair)*(1.-tie)*(1.-farHair);
+ // Exclude line ink, skin and bright rim light from the midtone compensation.
+ float density=area*ramp(.95,1.,ink.a)*ramp(.043,.132,ink.g)*ramp(.64,.384,ink.r)
+              *ramp(-.015,.021,ink.b-ink.g);
+ float high=lens(m,vec2(635.,210.),vec2(165.,104.));
+ float rim=ramp(795.,861.,m.x)*ramp(213.,304.,m.y);
+ float shadow=max(ramp(584.,462.,m.x)*ramp(172.,324.,m.y)*ramp(600.,456.,m.y),ramp(465.,617.,m.y));
+ vec3 mid=vec3(-4.22,-3.26,-3.4)-rim*vec3(2.57,2.,1.9)-shadow*vec3(.54,.43,.44);
+ vec3 side=mix(vec3(4.85,3.33,4.02)+shadow*vec3(1.12,.83,.99),vec3(7.,5.12,5.48),high);
+ side=mix(side,vec3(-3.83,-3.3,-2.02),rim);
+ float amount=t<k?smoothstep(0.,k,t):smoothstep(k,1.,t);
+ vec3 gain=t<k?mid*amount:mix(mid,side,amount);
+ return ink.rgb+gain*(density/255.);
+}
+
 void main(){
  float t=param.x,k=param.y;
  vec2 base=vec2(gl_FragCoord.x/scale,param.w-gl_FragCoord.y/scale);
@@ -292,6 +319,7 @@ void main(){
  vec4 outp;
  if(t<k)outp=mixInk(detail(frontPlate,a,0),detail(keyPlate,b,1),t/k,b,1.);
  else outp=mixInk(detail(keyPlate,b,1),detail(sidePlate,c,2),(t-k)/(1.-k),b,0.);
+ outp.rgb=hairTone(outp,b,t,k);
  if(control.w==1.)outp=tex(frontPlate,a);
  if(control.w==2.)outp=tex(keyPlate,b);
  if(control.w==3.)outp=tex(sidePlate,c);

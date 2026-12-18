@@ -1,0 +1,66 @@
+[
+  {
+    "id": "hello",
+    "text": "안녕하세요. 용순이예요. 같이 연습해 볼까요?",
+    "emotion": "encourage",
+    "stage": 1,
+    "bytes": 170361,
+    "sha256": "64daea880f6e4f890fa21a25d8a9e41adac75402c095f2603440176b8e89411a"
+  },
+  {
+    "id": "coach",
+    "text": "안녕하세요, 발표 코치 용순이예요.",
+    "emotion": "idle",
+    "stage": 1,
+    "bytes": 128565,
+    "sha256": "180083a24fb1a1caaee8b2cc345d52b2dc42e12e3f6d6464ca8e96f5be511851"
+  },
+  {
+    "id": "intro",
+    "text": "반가워요, 용순이예요.",
+    "emotion": "idle",
+    "stage": 1,
+    "bytes": 89904,
+    "sha256": "cb05402ac8993b335e400db2029b34232fbc2ea774185ce7a944300eb1ad0cb7"
+  },
+  {
+    "id": "first",
+    "text": "첫 문장부터 편하게 들려주세요.",
+    "emotion": "idle",
+    "stage": 1,
+    "bytes": 114981,
+    "sha256": "bd61f77b1220984810b0f311541b478566e729b0c360d2c2e107ee066b690932"
+  },
+  {
+    "id": "question",
+    "text": "그럼, 교수님 질문 두 개에 답해 볼까요?",
+    "emotion": "nod",
+    "stage": 1,
+    "bytes": 130655,
+    "sha256": "ffdf71ea68b1b14380339374969736995cadfe30895f161c2e70d7bd666a710a"
+  },
+  {
+    "id": "listen",
+    "text": "그럼, 질문을 듣고 한 박자 쉬었다가 답해 볼까요?",
+    "emotion": "nod",
+    "stage": 1,
+    "bytes": 168271,
+    "sha256": "b5e541ecacae479e75baf00b306e11a1f9cf49692e9fd87d2a164c52d362829d"
+  },
+  {
+    "id": "finish",
+    "text": "수고하셨어요.",
+    "emotion": "nod",
+    "stage": 1,
+    "bytes": 61692,
+    "sha256": "e042819cf42174786cd00d10128799669ee61e5ee514be77a3fbaa7622708b84"
+  },
+  {
+    "id": "pause",
+    "text": "숫자를 말하기 전에 한 박자만 쉬어 볼까요?",
+    "emotion": "nod",
+    "stage": 1,
+    "bytes": 137969,
+    "sha256": "5a681f32814fee33f3737ca5ba314136567522dd049c5f5084ca7a1238bc93cf"
+  }
+]

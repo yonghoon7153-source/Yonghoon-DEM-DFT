@@ -1,6 +1,6 @@
 import type { FramePose, Physics } from "./rig/rig.js";
 import { makeRig } from "./rig/registered/plates.js";
-import front from "./rig/registered/front.png";
+import { frontPlate } from "./front.ts";
 import center from "./rig/registered/k64.png";
 import side from "./rig/registered/side.png";
 import arc from "./rig/registered/arc.bin?url";
@@ -12,12 +12,14 @@ async function fetchData(url: string) {
 }
 
 async function load() {
+  // Warm the primary plate before loading the two other angles and registration field.
+  const front = await frontPlate();
   const [plates, field] = await Promise.all([
-    Promise.all([front, center, side].map(async url => (await fetchData(url)).blob())),
+    Promise.all([center, side].map(async url => (await fetchData(url)).blob())),
     fetchData(arc).then(r => r.arrayBuffer()),
   ]);
   if (field.byteLength !== 419 * 419 * 4 * 2) throw new Error("Incomplete registration field");
-  return { plates, field: new Int16Array(field) };
+  return { plates: [front, ...plates], field: new Int16Array(field) };
 }
 
 let cached: ReturnType<typeof load> | undefined;

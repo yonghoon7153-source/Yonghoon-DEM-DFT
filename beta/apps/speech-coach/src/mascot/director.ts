@@ -7,8 +7,8 @@ export function progress(u:number) {
   const v = u + .255 * u*(1-u);
   return v*v*v*(10+v*(-15+v*6));
 }
-export function transfer() {
-  let began=-10, span=.4, start=0, dest=0, x=0;
+export function transfer(initial = 0) {
+  let began=-10, span=.4, start=initial, dest=initial, x=initial;
   return function step(target:number, now:number, duration:number) {
     if (target!==dest) {
       began=now; start=x; dest=target;
@@ -38,6 +38,7 @@ export type Signal = {
   aperture?: number;
   listenLevel?: number;
   presenting?: boolean; // 발표 중에는 마이크 연결이나 코치 음성 설정과 관계없이 시선을 유지한다.
+  entryFront?: boolean; // One-time neutral portrait on the home screen.
   afterLine?: boolean; // 홈·리포트의 마지막 줄을 다 읽었을 때만 고개를 편하게 돌린다.
   intensity: number;
 };
@@ -119,15 +120,22 @@ function settle(e: Emotion, pose: Parameters, age: number) {
 
 // 마지막 표정은 남겨 두고, 가끔 원화 방향으로 몸을 풀었다가 다시 눈을 맞춘다.
 // 다시 듣기를 누르거나 다른 표정이 오면 진행 중이던 회전만 서서히 거둔다.
+function fixation(seconds: number, duration: number) {
+  // A small shared saccade. At 1254 px it stays under 2 px. No overshoot
+  // or residual offset after the cranium reaches its target.
+  return ease(seconds, -0.081, 0.059) * (1 - ease(seconds, 0.059, duration * 0.73));
+}
+
 function afterLineTurn(random: () => number) {
   const angular = transfer();
-  let next = 0, start = -10, back = -5, amount = 0;
+  let next = 0, start = -10, back = -5, amount = 0, cue = -10;
   return (enabled: boolean, now: number, dt: number) => {
     if (!enabled) next = 0;
     else if (!next) {
       next = now + 3.8 + 2.5 * random();
-      start = next;
+      start = cue = next;
     } else if (now >= next) {
+      cue = next;
       start = now;
       back = now + 2.6 + 1.4 * random();
       next = back + 10 + 9 * random();
@@ -137,7 +145,12 @@ function afterLineTurn(random: () => number) {
     amount = angular(Number(outward),now,outward?outwardSeconds:returnSeconds);
     const lead = enabled ? .27*(progress((now-start+.094)/outwardSeconds)
       * (1-progress((now-back+.088)/returnSeconds))-amount) : 0;
-    return { amount, lead, moving: Math.abs(amount - previous) > dt * 0.1 };
+    // The previous cue starts *at* the scheduled turn. Use the pending
+    // timestamp too so the eyes can acquire the target before the first step.
+    const orient = enabled ? fixation(now - cue, outwardSeconds)
+      + (next > start ? fixation(now - next, outwardSeconds) : 0)
+      - (back > start ? fixation(now - back, returnSeconds) : 0) : 0;
+    return { amount, lead, orient, moving: Math.abs(amount - previous) > dt * 0.1 };
   };
 }
 
@@ -197,9 +210,9 @@ function blinkHandoff() {
 
 
 // 작은 숨, 눈맞춤, 웃음기가 서로 같은 박자로 반복되지 않게 한다.
-function presence(random: () => number) {
+function presence(random: () => number, frontEntry: boolean) {
   const restTurn = afterLineTurn(random);
-  const idleAngle = transfer();
+  const idleAngle = transfer(frontEntry ? 1 : 0);
   const handoff = blinkHandoff();
   let due = 1.65 + 0.73 * random(),
     blink = -1,
@@ -210,10 +223,11 @@ function presence(random: () => number) {
     hold = 0,
     side = 0,
     gaze = 0;
-  let meet = 0,
+  let meet = frontEntry ? 1 : 0,
     warmth = 0,
     focus = 0,
-    sinceSpeech = 1;
+    sinceSpeech = 1,
+    leadingLook = 0;
   return (p: FramePose, input: Signal, now: number, dt: number, age: number, amp: number, goal: number) => {
     const { emotion, talking } = input;
     // 홈의 마지막 끄덕임은 다시 대기로 돌아오지만 발표 중의 끄덕임은 시선을 유지한다.
@@ -257,7 +271,22 @@ function presence(random: () => number) {
     const window = (now + 0.31 * Math.sin(now * 0.58) + 1.32 * Math.sin(now * 0.144)) % 13.7;
     // Preserve long rests. Only the head crossing uses a short motion clip.
     // A separate clock keeps breathing, blinks, phonemes and spring dt unchanged.
-    const faceOn = (window >= 1.84 && window < 10.44) && emotion === "idle";
+    const faceOn = ((frontEntry && now < 1.85 || window >= 1.84) && window < 10.44) && emotion === "idle";
+    // Estimate phase in seconds only for the glance. The independent head
+    // clock and R7.1 spring inputs are unchanged.
+    const rate = 1 + .31 * .58 * Math.cos(now * .58) + 1.32 * .144 * Math.cos(now * .144);
+    const returning = frontEntry && now < 2.2 ? 0 : fixation((window - 1.84) / rate, returnSeconds);
+    const point = emotion === "idle" ? fixation((window - 10.44) / rate, outwardSeconds) - returning : 0;
+    // Keep ordinary glances from pulling the gaze the other way during a turn.
+    // Smaller than an independent side glance. Never initiate one mid-phrase.
+    const orient = .14 * point + .106 * turn.orient;
+    const glanceX = gaze - turn.lead * .85;
+    const competingLook = ease(Math.abs(orient), 0, .10) * glanceX;
+    const steer = orient * glanceX >= 0
+      ? Math.sign(orient) * Math.max(0, Math.abs(orient) - Math.abs(glanceX))
+      : orient - competingLook * .82;
+    leadingLook = attending ? 0 : sinceSpeech <= .4 ? follow(leadingLook, 0, .028, dt) : steer;
+    p.eyeX += amp * leadingLook;
     const previous = meet;
     const space = .018*Math.sin(now*0.08);
     meet = amp * idleAngle(Number(faceOn), now, faceOn ? returnSeconds+space : outwardSeconds+space);
@@ -300,17 +329,18 @@ function presence(random: () => number) {
       allowPair = !pair;
     }
     const t = handoff(p, emotion, age, now, blink, speed, lid, goal);
-    return turn.moving || t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.91;
+    return Math.abs(leadingLook) > .001 || turn.moving || t < 0.27 || (lt < hold + 0.37 && Math.abs(gaze) > 0.001) || Math.abs(previous - meet) > dt * 0.91;
   };
 }
 
 // 한 인스턴스를 계속 써야 전환 도중 신호가 바뀌어도 직전 자세와 머리카락 관성이 이어진다.
 export function motion(initial: Signal, random = Math.random) {
-  const animatePresence = presence(random);
+  const frontEntry = !!initial.entryFront && initial.outfit === "labcoat";
+  const animatePresence = presence(random, frontEntry);
   const physics = new Physics();
-  let pose = target(initial.emotion),
+  let pose = frontEntry ? { ...neutral } : target(initial.emotion),
     from = pose,
-    to = pose;
+    to = target(initial.emotion);
   let weights = OUTFITS.map((k) => Number(k === initial.outfit));
   let before = weights;
   let outfit = initial.outfit,
@@ -396,6 +426,8 @@ export function motion(initial: Signal, random = Math.random) {
       const [lo, hi] = ranges[k];
       p[k] = Math.min(hi, Math.max(lo, p[k]));
     }
+    // dt=0 at mount is the source portrait. Seed physics from that pose too.
+    if (frontEntry && now === 0) Object.assign(p, neutral);
     const active = attentive || age < 0.86 || now - dressed < 0.5 || input.talking || voice > 0.01;
     return { pose: p, dynamics: physics.update(p, now, dt), weights, active };
   };
