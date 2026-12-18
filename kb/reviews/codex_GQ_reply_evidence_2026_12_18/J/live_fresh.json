@@ -1,0 +1,17 @@
+{
+  "positive": {
+    "rc": 0,
+    "checks": [
+      "bind_ckpt=6ce8e0634f0d08635235fd986084a0477aa0560de1f1c4214d6aad742a671266",
+      "bind_fairchem=2.21.0",
+      "bind_weights_match=True",
+      "bind_aux=Jd.pt ×2 b4059c45… · wigner_d_coefficients.pt ×1 f431b4f9…"
+    ]
+  },
+  "wrong_expected": {
+    "rc": 3,
+    "checks": [
+      "bind_why=Refuse: UMA 체크포인트 sha256 이 요구 값과 다르다 (6ce8e0634f0d0863 ≠ 0000000000000000)"
+    ]
+  }
+}

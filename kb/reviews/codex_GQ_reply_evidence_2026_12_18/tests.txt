@@ -1,0 +1,33 @@
+GQ 048f7bfec89c3cdf6f509fe233479bb67a86be03 | CPU offline | no production
+Shipped scripts under tools/wad. Use full Git history if replaying from source.
+Run the theta shell scripts one at a time. Tests use mocked scheduler, Git remotes and GPU.
+Command | rc | results
+bash test_stage2_fetch_block_v2.sh (3.11.14) | 0 | 215/215
+bash test_stage2_fetch_block_v2.sh (3.12.3) | 0 | 215/215
+bash test_gbrlx111_preserve_block.sh | 0 | 16/16
+bash test_gbrlx010_rerun_e2e.sh | 0 | 79/79
+python theta_v1_kgy_pins.py --selftest | 0 | 38/38
+python theta_v1_kgy_pins.py --check | 0 | pins current, 6 code + 19 inputs
+bash watch_gb_theta_uma_ibb.sh --selftest | 0 | 182/182
+python gb_theta_uma.py --selftest | 0 | 405/405
+python relax_uma_d3.py --selftest (no torch/OmegaConf) | 0 | 264/264
+python relax_uma_d3.py --selftest (CPU torch/OmegaConf) | 0 | 266/266
+bash test_theta_v1_kgy_block.sh (no Git identity) | 0 | 296/296
+bash run_gb_theta_uma_kgy.sh --selftest | 0 | 161/161
+bash fc.sh (isolated synthetic loader) | 0 | 27/27
+
+Environment note: initial /usr/bin/python3 lacked numpy and ASE. Before switching environment: {'tk': '2', 'run': '1', 'driver': '1', 'relax': '1'} (rc). Corrected results above use ASE 3.30.0 and numpy 2.5.5. For actual CPU fairchem see J/loader_checks.json.
+The first loader attempt lacked torch/fairchem. The isolated environment with fairchem-core 2.21.0 was then used for the binding tests.
+No full mutation campaign or production prediction. Some sleeping was accelerated in simulated device tests.
+Additional fixture case counts (not passes):
+A/collection cases 61
+A/concurrency cases 9
+A/focus cases 35
+C/gq_c collection 80
+C/gq_c cloud_shell_only 20
+C/judge_real  5
+B/gpu_gate  40
+B/gpu_run  20
+B/gpu_io  4
+J/judge  10
+J/forms  31

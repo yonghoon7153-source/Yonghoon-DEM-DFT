@@ -1,0 +1,529 @@
+{
+  "limit": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": true,
+    "interval_s": [
+      5.006,
+      5.006
+    ],
+    "elapsed_s": 10.025,
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "stale": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": true,
+    "interval_s": [
+      5.005
+    ],
+    "elapsed_s": 5.019,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "last": {
+    "rc": 1,
+    "combined_samples": 3,
+    "real_5s": true,
+    "interval_s": [
+      5.005,
+      5.006
+    ],
+    "elapsed_s": 10.024,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "mem_high": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.01,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "mem_overflow": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": true,
+    "cat_read_error": false
+  },
+  "mem_split": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": true,
+    "cat_read_error": false
+  },
+  "rc2": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.009,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "rc0": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "extra": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.009,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "no_nl": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.008,
+      0.006
+    ],
+    "elapsed_s": 0.029,
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "extended": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.011,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "blank_line": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.012,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "stderr": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.006
+    ],
+    "elapsed_s": 0.027,
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "noproc": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.015,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": true,
+    "cat_read_error": false
+  },
+  "procbusy": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "high": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.02,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "bad": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.007
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "failed": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "overflow": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "split": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.007
+    ],
+    "elapsed_s": 0.023,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "missing_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.007
+    ],
+    "elapsed_s": 0.028,
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "short_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.006
+    ],
+    "elapsed_s": 0.029,
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "broken_sleep": {
+    "rc": 1,
+    "combined_samples": 1,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "under": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "elapsed_s": 0.021,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "blank_util": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.007
+    ],
+    "elapsed_s": 0.024,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "tab": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.007
+    ],
+    "elapsed_s": 0.023,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "two": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "comma": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "zeropad": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "app_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.011,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "util_nul": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "elapsed_s": 0.022,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "mem_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.005,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "app_pid_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.009,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "mktemp_failed": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.002,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "tr_fail": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.007
+    ],
+    "elapsed_s": 0.029,
+    "restricted_recorded": true,
+    "shell_warn": true,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "busy": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "btn": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "bth": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.014,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": false,
+    "cat_read_error": false
+  },
+  "io_fail": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.013,
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "missing_after_validation": false,
+    "empty_claim": true,
+    "cat_read_error": false
+  },
+  "drop_after_one": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "elapsed_s": 0.018,
+    "restricted_recorded": false,
+    "shell_warn": true,
+    "missing_after_validation": true,
+    "empty_claim": true,
+    "cat_read_error": true
+  }
+}

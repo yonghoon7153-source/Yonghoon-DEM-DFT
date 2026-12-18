@@ -794,6 +794,11 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   **GQ 요청서** `kb/reviews/codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` (Codex 한 곳 · 코드 `048f7bfec`) — 보내기 전 사용자 결정 둘 (§3 한계 · θ V1 §2 시점).
 - 사용자 12-18 *'둘 다 권고대로'* — GQ 요청서 §3 의 한계 셋 받아들임 (① 2 단계 회수의 QE 판 예외 = 블록에 박은 7.4.1 만 · 판이 바뀌면 블록을 새로 ② 겹쳐 쓰기 (백스페이스 · 줄 가운데 CR) 면 회수 멈춤 ③ θ 회수는 점 이은 숫자에 네 마디 창이면 문맥 없이 멈춤 — 다섯 마디 판 번호도 거짓 멈춤) ·
   θ V1 은 Li₂S S0-4 가 끝나면 **새 §2 (`ab64fe817a5c6456`) 로 바로** (GQ 회신 안 기다림 · GP (iv) `--check` · `--run` GO · 결과는 kgy 보존 · §4 · §5 는 GQ 회신 뒤) → 그 뒤 S0-5 · 사용자가 GQ 요청서를 Codex 에 보냄 (12-18).
+- ⚠ **θ V1 kgy 런 둘 (12-18 · GQ 회신 전)** — `gbthv1_20261218_090711` (09:07) 은 실행기 시작 때 GPU 문턱에서 멈춤 (막힘 갈래 표본 3889/12 · 3889/31 > 30 % · RC 2 · 봉인 없음 — 문턱이 맞게 막음) ·
+  `gbthv1_20261218_091154` (09:11) 은 RC 0 · 46 s · 단일점 15/15 · 봉인 `a574dc3a9fa1f7ee…` · 문턱 두 번 ✓ (3889/13 · 12 · 13 / 3889/13 · 13 · 13) · 카드 최대 5.3 GB · **값 안 봄** (kgy 보존 · 회수 안 함).
+- **GQ 회신 (Codex · 12-18)** `kb/reviews/codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md` · 증거 39 파일 · 처분표 `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` —
+  M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (iv) §2 `--check` GO · **현재 판 `--run` NO-GO** (P1-1 GPU 판독 파일 실패를 깨끗으로 읽음) · §4 NO-GO (P1-3 단일 밑줄 · P2 안 닫힌 CSI/OSC) · §5 GO (정상 회수 + 사전 기록 봉인) ·
+  P1-2 2 단계 숫자 라벨 + 강조 (`job_111_192.0.**2.8**`) · P2 ls-remote 종료 코드 · P3 done 시각 꼴 · ⚠ 09:11 런은 그 '--run NO-GO' 판으로 돌았다 → 처분 · GR · kgy 순서 = 사용자 결정 (처분표 §5).
 - **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
   P1 둘 = 자동 전송 두 곳 (2 단계 주석 안 서식 · QE 판 예외 / θ 꺾쇠 + 서식 자기 주소 · JSON 이스케이프) · P2 넷 · P3 하나 · Codex '계산을 더 미룰 이유 없음' · ⏭ GQ 고친 묶음 (사용자).

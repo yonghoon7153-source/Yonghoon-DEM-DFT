@@ -1,0 +1,71 @@
+{
+  "normal": {
+    "runner_SEALCHK": true,
+    "collect_fields": true,
+    "cloud_fields": true,
+    "judge_admits": true
+  },
+  "wrong_ledger": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": false,
+    "judge_admits": false,
+    "why": "V1 봉인 calc.checkpoint_sha256 (aaaaaaaaaaaaaaaa) ≠ 원장 기준_체크포인트 (9999999999999999) — 원장"
+  },
+  "annotation_only": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": false,
+    "judge_admits": false,
+    "why": "V1 봉인 calc.checkpoint_sha256 (aaaaaaaaaaaaaaaa) ≠ 원장 기준_체크포인트 (9999999999999999) — 원장"
+  },
+  "missing_aux": {
+    "runner_SEALCHK": true,
+    "collect_fields": true,
+    "cloud_fields": true,
+    "judge_admits": false,
+    "why": "V1 봉인 loaded_checkpoint_evidence.aux_package_loads 에 보조 파일 1 개가 없다 (2.21.0 로더는 둘 다 읽는"
+  },
+  "wrong_version": {
+    "runner_SEALCHK": true,
+    "collect_fields": true,
+    "cloud_fields": true,
+    "judge_admits": false,
+    "why": "V1 봉인 calc['fairchem.core'] = '2.20.0' ≠ 2.21.0 — 가중치 증명이 입증된 판의 봉인만 판정한다"
+  },
+  "missing_ck": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": false,
+    "judge_admits": false,
+    "why": "V1 봉인 calc.checkpoint_sha256 (None) ≠ 원장 기준_체크포인트 (aaaaaaaaaaaaaaaa) — 원장 체크포인트로 돈 봉인"
+  },
+  "duplicate": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": false,
+    "judge_admits": false,
+    "why": "V1 봉인 JSON 을 못 읽었다 (JSON 에 같은 키가 두 번 ('driver_sha256')) — 같은 키 두 번 · 깨진 JSON 은 판정 거부"
+  },
+  "driver_mismatch": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": false,
+    "judge_admits": false,
+    "why": "V1 봉인 최상위 driver_sha256 (1111111111111111) ≠ 실행 당시 드라이버 핀 --driver_sha256 (dddddddddd"
+  },
+  "driver_and_node_mismatch": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": true,
+    "judge_admits": false,
+    "why": "V1 봉인 최상위 driver_sha256 (1111111111111111) ≠ 실행 당시 드라이버 핀 --driver_sha256 (dddddddddd"
+  },
+  "uncommitted_ledger": {
+    "runner_SEALCHK": false,
+    "collect_fields": false,
+    "cloud_fields": true,
+    "judge_admits": false,
+    "why": "작업 파일 원장 기준_체크포인트 (aaaaaaaaaaaaaaaa) ≠ --ckpt_sha256 (9999999999999999) — 실행 판의 원장 bl"
+  }
+}
