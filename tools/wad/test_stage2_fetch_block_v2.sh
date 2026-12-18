@@ -2,7 +2,7 @@
 # =============================================================================
 # test_stage2_fetch_block_v2.sh — DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡 · 가린 회수 증명) 가짜 HOME 시험 (2026-12-15)
 #
-#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 25 칸 + 음성 144 칸 (시험 215)
+#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 28 칸 + 음성 173 칸 (시험 251)
 #   bash tools/wad/test_stage2_fetch_block_v2.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 n17" · VERBOSE=1 · S2_FETCH_DOC=<옛 판 문서> (새 칸이 옛 판에서 빨간지)
 #
@@ -33,6 +33,12 @@
 #   안 닫힌 OSC · 8 비트 CSI) / QE 판 예외 — 99_sample.out 머리 줄 · 단계 출력 맨 앞 판 = 주소 (111 · 110 · 010r1) · 다섯 토막 · 태그 든 판 · 확인한 판 (7.4.1) 이 아닌
 #   네 토막 판 · 판을 네 토막으로 바꿔 끼운 블록에서 단계 밖 출력 (99_ · 봉인에 없는 05_) / 이 세션 ref — fetch 뒤 첫 읽기 전에 옮김 (끝 코드 0 · 1 · 셸에 앞 블록 FOK=1) ·
 #   ls-remote 실패 · 꼬리가 같은 다른 ref 줄 (양성) — 음성은 다 원격 바이트 그대로 · 이 세션 ref 는 0 (원격 가지와 다르면 남기고 알림).
+#   12-18 리뷰 GQ 칸 (Codex A/focus.json · J/forms.json 입력 그대로 + 같은 갈래): 숫자 라벨 + 강조 — 'job_111_<주소 + **>' (markdown_prefix · J md_num) · 꼬리 라벨 (markdown_suffix) ·
+#   파일 이름 (namesplit) · 계정 · 호스트 이름 (named_account · named_host) · 주석 안 · '~~' (commented_prefix · code_prefix) · 강조로 만든 태그 '<**b**>' · '<_b_>' (bold_in_tag · md_tag) ·
+#   안 보이는 글자 U+034F · U+FE0F (hidden_char · hidden_selector) · 못 푼 바이트 (wrong_utf8) / 같은 갈래 — 단일 밑줄 강조 + 밑줄 라벨 · '*' 라벨 · 토막 안 '**' + 라벨 · IPv6 라벨 ·
+#   '~' 하나 (GFM) · U+E0100 · U+180B · 파일 이름의 U+034F · 계정 · 홈 경로 (U+034F · '_' 든 집 'ho_me' 에서 'ho_**me**') · 낱말 사이 '<br>' + 토막 안 '<b>' /
+#   양성 — '_' · 강조 · 태그 · C++ 이름이 든 보통 글 (c26) · ls-remote 를 묻지 않게 (GIT_TERMINAL_PROMPT=0 · c27) · '_' 든 집 (c28) /
+#   ls-remote — 맞는 줄 + 끝 코드 128 · 줄 끝 여분 칸 · 같은 줄 둘 · 탭 대신 빈칸 (Codex lsr_* · ④ 에서 멈춤 · ref 는 받은 SHA 그대로 남기고 알림).
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
 #   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
@@ -201,10 +207,10 @@ for j in "$J1" "$J2" "$J3" "$J4" "$J5"; do canon "$j" || die "정본 목록 바�
 cp -a "$J1" "$J2" "$J5" "$FX/jobs/plain/" && cp -a "$J3" "$J4" "$FX/jobs/sym/" || die "잡 폴더 보관 실패"
 # 집 꼴 다섯 (12-16 리뷰 GL) — 실행기 PP 줄은 잡 폴더 실제 경로 (readlink -f .) 라 그 자리 실제 경로로 옮긴다
 WL=$T/scratch/${TUSER}_work   # ~/work 링크가 가는 곳 (계정 이름 + '_' — grep -w 가 못 잡던 꼴)
-for k in hash wlink hops dotdot rundir fakealias; do mkdir -p "$FX/jobs/$k" && cp -a "$FX/jobs/plain/." "$FX/jobs/$k/" || die "잡 폴더 복사 실패 $k"; done
+for k in hash wlink hops dotdot rundir fakealias under; do mkdir -p "$FX/jobs/$k" && cp -a "$FX/jobs/plain/." "$FX/jobs/$k/" || die "잡 폴더 복사 실패 $k"; done
 relocate "$FX/jobs/hash" "$T/home/" "$T/ho#me/" && relocate "$FX/jobs/wlink" "$T/home/work/" "$WL/" && relocate "$FX/jobs/hops" "$T/home/" "$T/hopreal/h/" \
   && relocate "$FX/jobs/dotdot" "$T/home/" "$T/dd/z/h/" && relocate "$FX/jobs/rundir" "$T/home/work/ibb_jobs/" "$T/home/runs/" \
-  && relocate "$FX/jobs/fakealias" "$T/home/" "$T/fa/z/home/" || die "잡 폴더 옮기기 실패"
+  && relocate "$FX/jobs/fakealias" "$T/home/" "$T/fa/z/home/" && relocate "$FX/jobs/under" "$T/home/" "$T/ho_me/" || die "잡 폴더 옮기기 실패"   # under = '_' 든 집 (12-18 GQ P1-2)
 printf '%s\n' "[2026-12-17 09:00:00 KST] 시작 — 잡 510111 · $T/hop1/work/ibb_jobs/gbrlx111_510111 · 04_open_relax" \
   "[2026-12-17 09:40:10 KST] EXIT 생성 $T/hop2/h/work/ibb_jobs/gbrlx111_510111/04_open_relax.EXIT · BFGS 줄 3" > "$FX/jobs/hops/gbrlx111_510111/exit_stop.log" \
   && echo "cp $WL/pseudo/cl_pbe_v1.4.uspp.F.UPF (~/work 아래 · 잡 폴더 밖 실제 경로)" >> "$FX/jobs/wlink/gbrlx111_510111/03_gb_relax.err" || die "기록 꼴 쓰기 실패"
@@ -230,15 +236,16 @@ chk() {
   fi
 }
 
-mk_case() {  # $1 = 칸 · $2 = 잡 이름 · $3 = 잡 번호 · [$4 = 집 꼴: (빈칸) 보통 · sym · hash · wlink · hops · dotdot · rundir]
+mk_case() {  # $1 = 칸 · $2 = 잡 이름 · $3 = 잡 번호 · [$4 = 집 꼴: (빈칸) 보통 · sym · hash · wlink · hops · dotdot · rundir · fakealias · under]
   CUR=${T:?}/c/$1; CN=$2; CJ=$3; HSUF=""; XENV=(); JS=${4:-plain}
-  chmod -R u+w "$CUR" "${T:?}/home" "$PHY" "${T:?}/ho#me" "${T:?}/scratch" "${T:?}/hopreal" "${T:?}/dd" "${T:?}/fa" "${T:?}/pwhome2" "${T:?}/alt" 2>/dev/null
-  rm -rf -- "$CUR" "${T:?}/home" "${PHY:?}" "${T:?}/ho#me" "${T:?}/scratch" "${T:?}/hopreal" "${T:?}/hop1" "${T:?}/hop2" "${T:?}/dd" "${T:?}/ddh" \
+  chmod -R u+w "$CUR" "${T:?}/home" "$PHY" "${T:?}/ho#me" "${T:?}/ho_me" "${T:?}/scratch" "${T:?}/hopreal" "${T:?}/dd" "${T:?}/fa" "${T:?}/pwhome2" "${T:?}/alt" 2>/dev/null
+  rm -rf -- "$CUR" "${T:?}/home" "${PHY:?}" "${T:?}/ho#me" "${T:?}/ho_me" "${T:?}/scratch" "${T:?}/hopreal" "${T:?}/hop1" "${T:?}/hop2" "${T:?}/dd" "${T:?}/ddh" \
     "${T:?}/fa" "${T:?}/fah" "${T:?}/pwhome2" "${T:?}/alt"
   mkdir -p "$CUR/bin" "$CUR/mock" "$T/home" "$PHY"
   case "$JS" in
     sym) CH=$T/symhome; CHP=$PHY;;
     hash) CH="$T/ho#me"; CHP=$CH; mkdir -p "$CH";;
+    under) CH="$T/ho_me"; CHP=$CH; mkdir -p "$CH";;   # '_' 든 집 (12-18 GQ P1-2 — 'ho_**me**' 처럼 밑줄 라벨 + 강조로 갈린 홈 경로)
     wlink) CH=$T/home; CHP=$T/home; mkdir -p "$WL" && ln -s "$WL" "$CH/work";;
     hops) CH=$T/hop1; CHP=$T/hopreal/h; mkdir -p "$CHP" && ln -s "$T/hopreal" "$T/hop2" && ln -s "$T/hop2/h" "$CH";;
     dotdot) CH=$T/ddh; CHP=$T/dd/z/h; mkdir -p "$CHP" "$T/dd/z/q" "$T/dd/b" && ln -s "$T/dd/z/q" "$T/dd/b/c" && ln -s "$T/dd/b/c/../h" "$CH";;
@@ -300,6 +307,12 @@ case " \$* " in *" fetch "*) if [ -e "$CUR/mock/early_ref" ]; then "$REAL_GIT" "
 # 12-17 GP P2-2 — ls-remote 실패 (원격 가지를 못 읽음) · 꼬리가 같은 다른 ref 줄을 하나 더 줌 (이름이 정확히 같은 줄만 읽는지)
 case " \$* " in *" ls-remote "*) [ -e "$CUR/mock/lsr_fail" ] && exit 128
   if [ -e "$CUR/mock/lsr_extra" ]; then "$REAL_GIT" "\$@" || exit \$?; printf '%s\trefs/heads/x/refs/heads/%s\n' "\$(cat "$CUR/mock/lsr_extra")" "$BR"; exit 0; fi;; esac
+# 12-18 GQ P2 — ls-remote 가 맞는 줄을 찍은 뒤 끝 코드 128 · 줄 끝에 여분 칸 · 같은 줄 둘 · 탭 대신 빈칸 (Codex lsr_*) / 묻지 않게 (GIT_TERMINAL_PROMPT=0) 부르지 않으면 실패 (Codex lsr_ok 의 47)
+case " \$* " in *" ls-remote "*) [ -e "$CUR/mock/lsr_noprompt" ] && [ "\${GIT_TERMINAL_PROMPT:-}" != 0 ] && exit 47
+  [ -e "$CUR/mock/lsr_late" ] && { "$REAL_GIT" "\$@" || exit \$?; exit 128; }
+  [ -e "$CUR/mock/lsr_broken" ] && { "$REAL_GIT" "\$@" | sed 's/\$/ extra/'; exit 0; }
+  [ -e "$CUR/mock/lsr_twin" ] && { "$REAL_GIT" "\$@" || exit \$?; "$REAL_GIT" "\$@"; exit \$?; }
+  [ -e "$CUR/mock/lsr_space" ] && { "$REAL_GIT" "\$@" | tr '\t' ' '; exit 0; };; esac
 exec "$REAL_GIT" "\$@"
 EOF
   cat > "$CUR/bin/python3" <<EOF
@@ -648,15 +661,15 @@ n70e() { mk_case n70e gbrlx111 510111; hook pre-commit "h=\$(git rev-parse :$RAW
   run_block "${1:-}"; chk "n70e 음성 (GM P2-a — commit 훅이 같은 blob 을 링크 (120000) 로 바꿈) — ⑥ 'blob ≠ 가린 사본 (03_gb_relax.err)' 로 멈춤 · push 안 함" stopped_at "⑥" "blob ≠ 가린 사본 (03_gb_relax.err)"; }
 
 # ── 12-17 리뷰 GN (Codex) — P1-1 주소 (라벨 · 확장자 · 서식 · 머리 줄 칸 · 밑줄) · P2-1 태그 · P2-2 이 세션 ref — 음성은 다 원격 바이트 그대로 (remote_same) · 이 세션 ref 0 (no_sref) ──
-sref_struct() {  # $1 = 블록 — 이 세션 ref (12-17 GN · GP P2-2): 이름 = 임시 폴더 이름 ($$ · $RANDOM · 시각 아님) · 서브셸 처음에 FR · FS · FOK 비움 · 받은 SHA = 원격 가지 (ls-remote · 묻지 않음 · 이름이 정확히 같은 줄 하나) 일 때만 FOK ·
+sref_struct() {  # $1 = 블록 — 이 세션 ref (12-17 GN · GP P2-2 · 12-18 GQ P2): 이름 = 임시 폴더 이름 ($$ · $RANDOM · 시각 아님) · 서브셸 처음에 FR · FS · FOK 비움 · 받은 SHA = 원격 가지 (ls-remote · 묻지 않음 · 끝 코드 0 · 이름이 같은 줄 하나 · 그 줄이 '<40 자 16 진><탭><ref>' 그대로) 일 때만 FOK ·
   local b=$1      #   끝 정리 (EXIT) 는 FOK 이고 받은 SHA 그대로일 때만 지움 · 실패 알림 · update-ref -d 둘 다 받은 SHA 조건 · BASE = 대조한 SHA
   grep -qF "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" <<< "$b" && ! grep -E 'FR=refs/gbfetch/[^ ]*(\$\$|\$RANDOM|date)' <<< "$b" > /dev/null \
     && grep -qF '{ ( FR= && FS= && FOK= && TMP=$(mktemp -d) && trap '"'"'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' <<< "$b" \
     && grep -qF 'else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다' <<< "$b" && [ "$(grep -o 'update-ref -d "$FR" "$FS"' <<< "$b" | wc -l)" = 2 ] && [ "$(grep -o 'update-ref -d' <<< "$b" | wc -l)" = 2 ] \
-    && grep -qF 'RS=$(GIT_TERMINAL_PROMPT=0 git -C "$MAIN" ls-remote origin "refs/heads/$B" 2>/dev/null | awk -v r="refs/heads/$B" '"'"'$2 == r { n++; s = $1 } END { if (n == 1) print s }'"'"'); [ -n "$FS" ] && [ "$FS" = "$RS" ] && FOK=1;' <<< "$b" \
+    && grep -qF 'RS=; LR=$(GIT_TERMINAL_PROMPT=0 git -C "$MAIN" ls-remote origin "refs/heads/$B" 2>/dev/null); LRC=$?; [ "$LRC" = 0 ] && RS=$(printf '"'"'%s\n'"'"' "$LR" | awk -v r="refs/heads/$B" '"'"'$2 == r { n++; s = $1; if ($0 != s "\t" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'"'"'); [ -n "$FS" ] && [ "$FS" = "$RS" ] && FOK=1;' <<< "$b" \
     && [ "$(grep -o 'FOK=1' <<< "$b" | wc -l)" = 1 ] && [ "$(grep -o 'git -C "$MAIN" ls-remote' <<< "$b" | wc -l)" = 1 ] && grep -qF ' && BASE=$FS && { git -C "$MAIN" update-ref -d "$FR" "$FS" ||' <<< "$b"
 }
-s01() { chk "s01 구조 (GN · GP P2-2): 이 세션 ref 이름 = 임시 폴더 이름 (\$\$ · \$RANDOM · 시각 아님) · 서브셸 처음 FR · FS · FOK 비움 · 받은 SHA = 원격 가지 (ls-remote · 묻지 않음 · 정확한 이름 하나) 일 때만 쓰고 지움 · 끝 정리는 그때만 · 실패를 알림 · update-ref -d 둘 다 받은 SHA 조건" sref_struct "${1:-$BLOCK}"; }
+s01() { chk "s01 구조 (GN · GP P2-2 · GQ P2): 이 세션 ref 이름 = 임시 폴더 이름 (\$\$ · \$RANDOM · 시각 아님) · 서브셸 처음 FR · FS · FOK 비움 · 받은 SHA = 원격 가지 (ls-remote · 묻지 않음 · 끝 코드 0 · 정확한 이름 하나 · 줄 꼴 그대로) 일 때만 쓰고 지움 · 끝 정리는 그때만 · 실패를 알림 · update-ref -d 둘 다 받은 SHA 조건" sref_struct "${1:-$BLOCK}"; }
 n73() { MB=${1:-} neg n73 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 라벨 + 확장자 'peer=2001:db8::7.conf' (Codex ip6prefix)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/03_gb_relax.err"'; }
 n73b() { MB=${1:-} neg n73b gbrlx110 510110 "⑤" "IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:" "GN P1-1 · 110 잡에도 'peer=2001:db8::7.conf' (Codex ip6prefix110)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/03_gb_relax.err"'; }
 n73c() { MB=${1:-} neg n73c gbrlx010r1 510113 "⑤" "IP 주소 꼴이 있다 (파일:줄 02_open_relax_r1.err:" "GN P1-1 · 010r1 잡에도 'peer=2001:db8::7.conf' (Codex ip6prefixr1)" eval 'echo "peer=2001:db8::7.conf" >> "$(JDOF)/02_open_relax_r1.err"'; }
@@ -772,7 +785,62 @@ c25() { mk_case c25 gbrlx111 510111; echo 11111111111111111111111111111111111111
   chk "c25 양성 (GP P2-2 · ls-remote 가 꼬리가 같은 다른 ref 줄 (refs/heads/x/refs/heads/<가지>) 을 더 줘도 이름이 정확히 같은 줄만 읽음) — 회수 · 이 세션 ref 지움" pushed_ok 4
   chk "c25 이 세션 ref 0 (④ 에서 지움) · 정리 실패 알림 없음" bash -c '[ -z "$(git -C "$1" for-each-ref refs/gbfetch/)" ] && ! grep -aqF "정리 실패" "$2/out.txt"' _ "$CH/work/Yonghoon-DEM-DFT" "$CUR"; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25"
+# ── 12-18 리뷰 GQ (Codex 한 곳) — P1-2 숫자 라벨 + 강조 · 안 보이는 글자 (강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 · 한 갈래만 남김 · 강조 먼저 벗긴 태그 · 낱말 밖 태그) / P2 ls-remote 끝 코드 · 줄 꼴 ──
+#   음성은 다 ⑤ (P2 는 ④) 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0 (P2 는 받은 SHA 그대로 남기고 알림 — REF_LEFT · kept_ref) · Codex 입력은 A/focus.json · J/forms.json 그대로
+ACF='계정 이름이 남았다 (파일:줄 '
+HSF='호스트 이름이 남았다 (파일:줄 '
+HMF='홈 경로가 남았다 (파일:줄 '
+n87() { MB=${1:-} neg n87 gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 숫자 라벨 + 강조 (Codex markdown_prefix — 전 판은 '_' 와 '*' 를 한 번에 지워 라벨 숫자가 주소 첫 토막에 붙었다)" \
+  eval 'echo "job_111_192.0.**2.8**" >> "$(JDOF)/03_gb_relax.err"'; }
+n87b() { MB=${1:-} neg n87b gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 강조 뒤 꼬리 라벨 '_111' (Codex markdown_suffix)" eval 'echo "peer 192.0.**2.8**_111" >> "$(JDOF)/03_gb_relax.err"'; }
+n87c() { MB=${1:-} neg n87c gbrlx111 510111 "⑤" "${IPF}job_111_192.0.**2.8**.log(파일 이름)(서식 벗김))" "GQ P1-2 · 파일 이름의 숫자 라벨 + 강조 (Codex namesplit)" \
+  eval 'echo test > "$(JDOF)/job_111_192.0.**2.8**.log"'; }
+n87d() { MB=${1:-} neg n87d gbrlx111 510111 "⑤" "${ACF}03_gb_relax.err:" "GQ P1-2 · 숫자 라벨 + 강조로 갈린 계정 이름 (Codex named_account)" eval 'echo "job_111_IBB**TEST**USER" >> "$(JDOF)/03_gb_relax.err"'; }
+n87e() { MB=${1:-} neg n87e gbrlx111 510111 "⑤" "${HSF}03_gb_relax.err:" "GQ P1-2 · 숫자 라벨 + 강조로 갈린 로그인 호스트 이름 (Codex named_host)" eval 'echo "job_111_IBB**TEST**LOGIN" >> "$(JDOF)/03_gb_relax.err"'; }
+n87f() { MB=${1:-} neg n87f gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 결합 글자 이음 U+034F 로 갈린 IPv4 (Codex hidden_char)" eval 'printf "peer 192.0.\315\2172.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n87g() { MB=${1:-} neg n87g gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 변이 선택자 U+FE0F 로 갈린 IPv4 (Codex hidden_selector)" eval 'printf "peer 192.0.\357\270\2172.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n87h() { MB=${1:-} neg n87h gbrlx010r1 510113 "⑤" "${IPF}02_open_relax_r1.out:" "GQ P1-2 · J/forms md_num 입력을 010r1 단계 출력 끝에 (영수증 맞춤)" \
+  eval 'J0=$(JDOF); echo "     job_111_192.0.**2.8**" >> "$J0/02_open_relax_r1.out"; fixrc "$J0/02_open_relax_r1.receipt"'; }
+n87i() { MB=${1:-} neg n87i gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 주석 안 숫자 라벨 + 강조 (Codex commented_prefix)" eval 'echo "<!-- job_111_192.0.**2.8** -->" >> "$(JDOF)/03_gb_relax.err"'; }
+n87j() { MB=${1:-} neg n87j gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 숫자 라벨 + 지움줄 '~~' (Codex code_prefix)" eval 'echo "rank_4_192.0.~~2.8~~" >> "$(JDOF)/03_gb_relax.err"'; }
+n87k() { MB=${1:-} neg n87k gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 강조를 벗겨야 태그가 되는 '<**b**>' (Codex bold_in_tag — 강조를 먼저 벗긴 뒤 태그)" eval 'echo "peer 192.0.<**b**>2.8</b>" >> "$(JDOF)/03_gb_relax.err"'; }
+n87l() { MB=${1:-} neg n87l gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · '<_b_>' (Codex md_tag)" eval 'echo "peer 192.0.<_b_>2.8</b>" >> "$(JDOF)/03_gb_relax.err"'; }
+n87m() { MB=${1:-} neg n87m gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 밑줄 라벨 + 단일 밑줄 강조 (같은 갈래가 두 일 — 낱말 밖 '_' 만 지운 꼴)" eval 'echo "job_111_192.0._2.8_" >> "$(JDOF)/03_gb_relax.err"'; }
+n87n() { MB=${1:-} neg n87n gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · IPv6 + 숫자 라벨 + 강조 'run_42_<IPv6 + **>'" eval 'echo "run_42_fe80:**:7**" >> "$(JDOF)/03_gb_relax.err"'; }
+n87o() { MB=${1:-} neg n87o gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · GFM 지움줄 '~' 하나로 갈린 IPv4 (전 판은 '~~' 만 벗겼다)" eval 'echo "peer 192.0.~2.8~" >> "$(JDOF)/03_gb_relax.err"'; }
+n87p() { MB=${1:-} neg n87p gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 못 푼 바이트 0xFF 로 갈린 IPv4 (Codex wrong_utf8 — 그 바이트를 버리는 화면)" eval 'printf "peer 192.0.\3772.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n87q() { MB=${1:-} neg n87q gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 변이 선택자 U+E0100 으로 갈린 IPv4" eval 'printf "peer 192.0.\363\240\204\2002.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n87r() { MB=${1:-} neg n87r gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 몽골 변이 선택자 U+180B 로 갈린 IPv4" eval 'printf "peer 192.0.\341\240\2132.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n87s() { MB=${1:-} neg n87s gbrlx111 510111 "⑤" "${IPF}192.0.?2.8.txt(파일 이름)(서식 벗김))" "GQ P1-2 · 파일 이름의 U+034F (화면엔 안 보이는 글자를 '?' 로)" eval 'echo x > "$(JDOF)/$(printf "192.0.\315\2172.8.txt")"'; }
+n87t() { MB=${1:-} neg n87t gbrlx111 510111 "⑤" "${ACF}job_111_IBB**TEST**USER.txt(파일 이름)(서식 벗김))" "GQ P1-2 · 파일 이름의 숫자 라벨 + 강조로 갈린 계정 이름" eval 'echo x > "$(JDOF)/job_111_IBB**TEST**USER.txt"'; }
+n87u() { MB=${1:-} neg n87u gbrlx111 510111 "⑤" "${HMF}03_gb_relax.err:" "GQ P1-2 · U+034F 로 갈린 홈 경로" eval 'printf "cp %s/ho\315\217me/notes.txt\n" "${CH%/*}" >> "$(JDOF)/03_gb_relax.err"'; }
+n87v() { MB=${1:-} neg n87v gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 낱말 사이 '<br>' (경계) + 토막 안 '<b>' (낱말 밖 태그만 지운 꼴)" eval 'echo "111<br>192.0.<b>2.8</b>" >> "$(JDOF)/03_gb_relax.err"'; }
+n87w() { MB=${1:-} neg n87w gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · '*' 라벨 + '**' 강조 (낱말 밖 '*' 만 지운 꼴)" eval 'echo "job*111*192.0.**2.8**" >> "$(JDOF)/03_gb_relax.err"'; }
+n87x() { MB=${1:-} neg n87x gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 · 밑줄 라벨 + 토막 안 '**' ('_' 만 남기고 '*' 를 다 지운 꼴)" eval 'echo "job_111_192.1**0**0.2.8" >> "$(JDOF)/03_gb_relax.err"'; }
+n87y() { mk_case n87y gbrlx111 510111 under; echo "cp ${CH%/*}/ho_**me**/notes.txt" >> "$(JDOF)/03_gb_relax.err"; run_block "${1:-}"
+  chk "n87y 음성 (GQ P1-2 · '_' 든 집 (ho_me) 의 홈 경로를 밑줄 라벨 + 강조로 가름 'ho_**me**' — 전 판은 '_' 까지 지워 다른 경로로 봤다) — ⑤ 에서 멈춤 · push 안 함 · 손대지 않음" \
+    stopped_at "⑤" "${HMF}03_gb_relax.err:"; }
+c26() { mk_case c26 gbrlx111 510111
+  printf '%s\n' "rank_0_of_4 · job_111_510111 · tmp_04_open_relax/04_open_relax.save · var__init__ · a_b_c_1.2.3 · v_7.4.1" \
+    "std::bad_alloc · std::__cxx11::basic_string<char> · integer :: n" \
+    "**bold note** 12 · _under_ 3.14 · ~~old~~ 2.0 · ~new~ 1.5 · \`code\` 1.2.3 · *x* 255.255 · 1_2_3 · 4*5*6 · q~~7.8~~9" \
+    "<b>bold</b> 1.2.3 · 10<br>20 · <i>x</i>_7.4.1 · 한글 줄 · 완료 — 잡 510111" >> "$(JDOF)/03_gb_relax.err"
+  echo x > "$(JDOF)/run_1_of_4_v_7.4.1.log"; run_block "${1:-}"   # 파일 이름은 판독 도구가 받는 꼴 ([A-Za-z0-9_.-]) 안에서
+  chk "c26 양성 (GQ P1-2 오탐 막기 — '_' 라벨 · '__init__' · C++ 'std::bad_alloc' · 'std::__cxx11::…<char>' · 강조 · 지움줄 · 태그 · 한글이 든 보통 글 · 파일 이름 'run_1_of_4_v_7.4.1.log') — 회수" pushed_ok 4; }
+c27() { mk_case c27 gbrlx111 510111; touch "$CUR/mock/lsr_noprompt"; run_block "${1:-}"
+  chk "c27 양성 (GQ P2 · Codex lsr_ok — ls-remote 를 묻지 않게 (GIT_TERMINAL_PROMPT=0) 부른다 · 아니면 가짜 git 이 끝 코드 47) — 회수" pushed_ok 4; }
+c28() { mk_case c28 gbrlx111 510111 under; run_block "${1:-}"
+  chk "c28 양성 (GQ P1-2 · '_' 든 집 (ho_me) — 가림 · 누출 검사가 강조 꼴 검사본을 다 봐도 회수 · PP 줄 ~/work/ibb_jobs/…)" pushed_ok 4; }
+lsr_neg() {  # $1 = 칸 · $2 = 가짜 git 표지 · $3 = 끝 코드 · $4 = 설명 — ④ 에서 멈춤 · ref 는 받은 SHA 그대로 남기고 알림 (12-18 GQ P2)
+  mk_case "$1" gbrlx111 510111; touch "$CUR/mock/$2"; run_block "${MB:-}"
+  REF_LEFT=1 chk "$1 음성 (GQ P2 · $4) — ④ 에서 멈춤 · push 안 함 · 원격 바이트 그대로" stopped_at "④" "(ls-remote 못 읽음) 와 다르다"
+  chk "$1 그 ref 를 안 지움 (받은 SHA 그대로 · 정리 실패 알림) · 'ls-remote 끝 코드 $3' 을 찍음" eval 'kept_ref "$BASE_SHA" && has "ls-remote 끝 코드 '"$3"'"'; }
+n88() { MB=${1:-} lsr_neg n88 lsr_late 128 "Codex lsr_late_err — 맞는 줄을 찍고 끝 코드 128 · 전 판은 파이프 끝 awk 의 종료만 봐 FOK → push"; }
+n88b() { MB=${1:-} lsr_neg n88b lsr_broken 0 "Codex lsr_broken_line — 줄 끝에 여분 칸 ' extra' · 전 판은 둘째 칸만 봐 FOK → push"; }
+n88c() { MB=${1:-} lsr_neg n88c lsr_twin 0 "Codex lsr_twin — 같은 줄 둘"; }
+n88d() { MB=${1:-} lsr_neg n88d lsr_space 0 "탭 대신 빈칸 ('<SHA> refs/heads/…' — 꼴이 다르면 안 읽는다)"; }
+
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); MO2=(); MN2=()
@@ -919,16 +987,16 @@ if [ "$MODE" = --mutate ]; then
   mut n73c 'if v6_in(t):' 'if v6(t):'                                                                              # (010r1 잡 칸)
   mut n51 'if j - i > 45 or b":::" in c:' 'if j - i > 38 or b":::" in c:'                                          # 조각 길이 상한을 줄이면 확장형 (39 자) 을 놓친다
   mut n76 'a = CTL.sub("", e)' 'a = CTL.sub("", s)'                                                              # ANSI 를 안 벗김 (제어 글자만 — 'ESC[1m' 이 '[1m' 으로 남는다)
-  mut n76 'for sfx, b in [("", b0)] + [("(서식 벗김)", x) for x in fb]:' 'for sfx, b in [("", b0)]:'           # 내용은 서식 벗긴 검사본을 안 봄
+  mut n76 'for sfx, b in vw(b0, fb):' 'for sfx, b in vw(b0, []):'                                               # 내용은 서식 벗긴 검사본을 안 봄
   mut n76 'ESC = re.compile("(?:\x1b\\[|[\x9b\udc9b])[0-?]*[ -/]*[@-~]"' 'ESC = re.compile("(?!)(?:\x1b\\[|[\x9b\udc9b])[0-?]*[ -/]*[@-~]"'   # CSI (색) 를 안 벗김
   mut n76b '"|(?:\x1b[\\]PX^_]|' '"|(?!)(?:\x1b[\\]PX^_]|'                                                       # OSC (제목 줄) · DCS 끈을 안 벗김
   mut n76b '"|\x1b(?:[ -/]+[0-~]|' '"|(?!)\x1b(?:[ -/]+[0-~]|'                                                   # ESC 두세 글자 (ESC ( B) 를 안 벗김
-  mut n77 't = TAG.sub("", CMT.sub(lambda m: m.group(1), a))' 't = CMT.sub(lambda m: m.group(1), a)' 'c = TAG.sub("", CMT.sub("", a))' 'c = CMT.sub("", a)'   # 꺾쇠 태그를 안 벗김
-  mut n77b 'c = TAG.sub("", CMT.sub("", a))' 'c = TAG.sub("", a)'                                              # 주석을 통째로 안 벗김
+  mut n77 'return [TAG.sub("", CMT.sub(lambda m: m.group(1), x)), TAG.sub("", CMT.sub("", x)), outer(TAG, outer(CMT, x))]' 'return [CMT.sub(lambda m: m.group(1), x), CMT.sub("", x), outer(CMT, x)]'   # 꺾쇠 태그를 안 벗김 (셋 다)
+  mut n77b 'TAG.sub("", CMT.sub("", x)), outer(TAG, outer(CMT, x))]' 'TAG.sub("", x), outer(TAG, x)]'          # 주석을 통째로 안 벗김 (주석째 · 낱말 밖 둘 다)
   mut n77c 'CTL = re.compile("[\x00-\x08' 'CTL = re.compile("[\x01-\x08'                                         # NUL 을 안 벗김
   mut n80 'for k, m in enumerate(x.finditer(b)):' 'for k, m in enumerate(x.finditer(b) if not sfx else []):'   # 호스트 이름도 서식 벗긴 글에서 (주소만이 아니다)
   mut n80b 'for k, m in enumerate(x.finditer(b)):' 'for k, m in enumerate(x.finditer(b) if not sfx else []):'  # 홈 경로도 서식 벗긴 글에서
-  mut n80c 'for sfx, nb in [("", n0)] + [("(서식 벗김)", x) for x in nf]:' 'for sfx, nb in [("", n0)]:'           # 파일 이름은 서식 벗긴 검사본을 안 봄
+  mut n80c 'for sfx, nb in vw(n0, nf):' 'for sfx, nb in vw(n0, []):'                                            # 파일 이름은 서식 벗긴 검사본을 안 봄
   mut n78 'return [m.span("v")] if m and m.group("v") == QE_V else []' 'return [x.span("v") for x in re.finditer(rb"(?m)^[ \t]*Program PWSCF v\.(?P<v>[0-9]+(?:\.[0-9]+){1,4}) starts on ", b)]'   # 머리 줄 꼴이면 파일 어디든 · 아무 판이나 뺌 (GM 판)
   mut n78b 'HEAD = re.compile(rb"(?:[ \t]*\r?\n)*[ \t]*Program PWSCF v\.' 'HEAD = re.compile(rb"(?s).*?Program PWSCF v\.' 'm and m.group("v") == QE_V' 'm'   # 맨 앞 머리 줄이 아니어도 처음 나온 머리 줄 꼴 · 아무 판이나 뺌
   mut c24 'push --no-follow-tags origin' 'push origin'                                                             # push.followTags 가 켜져 있으면 태그도 감 (전 판)
@@ -942,15 +1010,15 @@ if [ "$MODE" = --mutate ]; then
   mut n82 '{ ( FR= && FS= && FOK= && TMP=' '{ ( FOK= && TMP='                                                  # FR · FS 만 물려받음 (끝 정리가 남의 ref 이름으로 '정리 실패' 를 찍는다)
   mut s01 "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" 'FR=refs/gbfetch/w$J-$$-$RANDOM'   # 셸 번호 + 난수 (전 판 · 같은 셸의 동시 서브셸이 같을 수 있다)
   # ── 12-17 리뷰 GP — P1-1 서식 겹침 · 못 읽은 서식 · 파일 이름 · QE 판 예외 (이 잡 단계 · 확인한 빌드 판) / P2-2 원격 가지 대조 ──
-  mut n83 't = TAG.sub("", CMT.sub(lambda m: m.group(1), a))' 't = TAG.sub("", CMT.sub("", a))'                 # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움)
-  mut n83b 'for x in (a, t, c, MD.sub("", a), MD.sub("", t), MD.sub("", c)):' 'for x in (c, MD.sub("", c)):'  # ANSI 만 · 주석 본문 남긴 검사본이 없으면 (주석 안 색)
-  mut n83c 't = TAG.sub("", CMT.sub(lambda m: m.group(1), a))' 't = TAG.sub("", CMT.sub(lambda m: m.group(1), s))' 'c = TAG.sub("", CMT.sub("", a))' 'c = TAG.sub("", CMT.sub("", s))'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색)
+  mut n83 'TAG.sub("", CMT.sub(lambda m: m.group(1), x))' 'TAG.sub("", CMT.sub("", x))'                         # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움)
+  mut n83b 'bs = [a]' 'bs = [c]' 'for z in (t, c, o):' 'for z in (o,):'                                          # ANSI 만 · 주석 본문 남긴 바탕이 없으면 (주석 안 색)
+  mut n83c 't, c, o = strips(a)' 't, c, o = strips(s)' '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색 · 강조 먼저 길도 끔)
   mut n83d 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:' 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:[ \t/][^<>\n]*)?>|(?!)(?:'   # 따옴표를 안 보는 태그 (전 판 — 'title="n > 3"' 에서 끊김)
-  mut n83e 'MD = re.compile("[*_`]|~~")' 'MD = re.compile("[_`]|~~")'                                            # '*' 강조를 안 벗김
-  mut n83e 'for x in (a, t, c, MD.sub("", a), MD.sub("", t), MD.sub("", c)):' 'for x in (a, t, c):'             # 강조 벗긴 검사본이 없으면
-  mut n83f 'MD = re.compile("[*_`]|~~")' 'MD = re.compile("[*`]|~~")'                                            # '_' 강조
-  mut n83g 'MD = re.compile("[*_`]|~~")' 'MD = re.compile("[*_`]")'                                              # '~~' 지움줄
-  mut n83h 'MD = re.compile("[*_`]|~~")' 'MD = re.compile("[*_]|~~")'                                            # '`' 글자 표지
+  mut n83e '"*": re.compile("\\*+")' '"*": re.compile("(?!)")'                                                 # '*' 강조를 안 벗김
+  mut n83e 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0)]'   # 강조 벗긴 검사본이 없으면
+  mut n83f '"_": re.compile("_+")' '"_": re.compile("(?!)")'                                                      # '_' 강조
+  mut n83g '"~": re.compile("~+")' '"~": re.compile("(?!)")'                                                      # '~~' 지움줄
+  mut n83h '"`": re.compile("`+")' '"`": re.compile("(?!)")'                                                      # '`' 글자 표지
   mut n83i '(?:\x1b\\[|[\x9b\udc9b])' '(?:\x1b\\[|[\x9b])'                                                       # 못 푼 바이트 0x9B 를 CSI 로 안 봄
   mut n83j '(?:\x1b\\[|[\x9b\udc9b])' '(?:\x1b\\[|[\udc9b])'                                                     # U+009B 를 CSI 로 안 봄
   mut n83k '"|(?:\x1b[\\]PX^_]|' '"|(?:\x1b[\\]]|'                                                               # DCS 끈 (ESC P …) 을 안 봄
@@ -960,8 +1028,8 @@ if [ "$MODE" = --mutate ]; then
   mut n84c ' + lines3(e, ESC_LEFT)' ''                                                                           # 안 닫힌 이스케이프를 안 봄 (OSC)
   mut n84d ' + lines3(e, ESC_LEFT)' ''                                                                           # (줄 끝 CSI)
   mut n84e ' + lines3(c, CMT_OPEN)' ''                                                                           # 안 닫힌 · 여러 줄 주석을 안 봄
-  mut n84f 'for sfx, nb in [("", n0)] + [("(서식 벗김)", x) for x in nf]:' 'for sfx, nb in [("", n0)]:'           # 파일 이름의 서식 벗긴 검사본을 안 봄 (강조)
-  mut n84g 't = TAG.sub("", CMT.sub(lambda m: m.group(1), a))' 't = TAG.sub("", CMT.sub("", a))'                # (파일 이름 · 주석 본문)
+  mut n84f 'for sfx, nb in vw(n0, nf):' 'for sfx, nb in vw(n0, []):'                                            # 파일 이름의 서식 벗긴 검사본을 안 봄 (강조)
+  mut n84g 'TAG.sub("", CMT.sub(lambda m: m.group(1), x))' 'TAG.sub("", CMT.sub("", x))'                        # (파일 이름 · 주석 본문)
   mut n84h 'if nbad:' 'if False:'                                                                                # 파일 이름의 못 읽은 서식을 안 봄
   mut n84i '(?:\x1b\\[|[\x9b\udc9b])' '(?:\x1b\\[)'                                                              # (파일 이름 · 8 비트 CSI)
   mut n85 'm = HEAD.match(b) if n in st else None' 'm = HEAD.match(b)' 'return [m.span("v")] if m and m.group("v") == QE_V else []' 'return [m.span("v")] if m else []'   # 전 판처럼 아무 'NN_' · 아무 판 (99_sample.out)
@@ -977,8 +1045,42 @@ if [ "$MODE" = --mutate ]; then
   mut n86 '{ ( FR= && FS= && FOK= && TMP=' '{ ( FR= && FS= && TMP='                                              # 붙여 넣는 셸의 FOK=1 을 물려받음
   mut n86b 'if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' 'if [ -n "$FS" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then'   # 끝 정리가 대조 없이 받은 SHA 로 지움 (전 판)
   mut n86c '[ "$FS" = "$RS" ]' '[ "$FS" = "${RS:-$FS}" ]'                                                        # ls-remote 를 못 읽으면 받은 SHA 를 믿음
-  mut c25 '$2 == r { n++; s = $1 }' '{ n++; s = $1 }'                                                            # 이름이 정확히 같은 줄만 세지 않음
-  mut s01 'RS=$(GIT_TERMINAL_PROMPT=0 git' 'RS=$(git'                                                            # 인증을 물을 수 있는 ls-remote (구조)
+  mut c25 '$2 == r { n++; s = $1;' '{ n++; s = $1;'                                                              # 이름이 정확히 같은 줄만 세지 않음
+  mut s01 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'                                                            # 인증을 물을 수 있는 ls-remote (구조)
+  # ── 12-18 리뷰 GQ — P1-2 강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 · 한 갈래만 남김 · 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 안 보이는 글자 · 못 푼 바이트 / P2 ls-remote 끝 코드 · 줄 꼴 ──
+  mut n87 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87b 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87c 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87h 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87i 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87j 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87n 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87y 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
+  mut n87d ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
+  mut n87e ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
+  mut n87t ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
+  mut n87x ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴을 뺌 (낱말 밖만 지운 꼴은 남음)
+  mut n87m '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]'   # 낱말 밖만 지운 꼴을 뺌
+  mut n87w '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]'   # 낱말 밖만 지운 꼴을 뺌
+  mut n87m 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김)
+  mut n87v 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김)
+  mut n87v 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]'   # 낱말 밖 태그 · 주석만 지운 바탕을 뺌
+  mut n87k '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
+  mut n87l '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
+  mut n87o '"~": re.compile("~+")' '"~": re.compile("~~")'   # 지움줄 '~~' 만 (GFM '~' 하나를 안 봄 · 전 판)
+  mut n87f '\u00ad\u034f' '\u00ad'   # U+034F 를 안 벗김
+  mut n87s '\u00ad\u034f' '\u00ad'   # U+034F 를 안 벗김
+  mut n87u '\u00ad\u034f' '\u00ad'   # U+034F 를 안 벗김
+  mut n87g '\ufe00-\ufe0f' ''   # 변이 선택자 U+FE00–FE0F 를 안 벗김
+  mut n87q '\U000e0000-\U000e0fff' ''   # U+E0000–E0FFF (변이 선택자 17–256 · 태그 글자) 를 안 벗김
+  mut n87r '\u180b-\u180f' '\u180e'   # 몽골 변이 선택자를 안 벗김 (전 판 — U+180E 만)
+  mut n87p '\x7f-\x9f\udc80-\udcff\u00ad' '\x7f-\x9f\udc80-\udc9f\u00ad'   # 못 푼 바이트는 0x80–0x9F 만 (전 판)
+  mut n87s 'return CTL.sub("?", re.sub("[\t\n\r]", "?", n))' 'return re.sub("[\x00-\x1f\x7f-\x9f\udc80-\udcff]", "?", n)'   # 화면의 파일 이름에 안 보이는 글자를 그대로 (전 판)
+  mut n88 '[ "$LRC" = 0 ] && RS=' 'true && RS='   # ls-remote 끝 코드를 안 봄 (전 판 — 파이프 끝 awk 만)
+  mut n88b 'if ($0 != s "\t" r || length(s) != 40' 'if (length(s) != 40'   # 줄 꼴 '<SHA><탭><ref>' 를 안 봄
+  mut n88d 'if ($0 != s "\t" r || length(s) != 40' 'if (length(s) != 40'   # 줄 꼴 '<SHA><탭><ref>' 를 안 봄
+  mut n88c 'if (n == 1 && !bad) print s' 'if (n >= 1 && !bad) print s'   # 같은 줄 둘을 받음
+  mut c27 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'   # 묻지 않게 부르지 않으면 (행동 — 가짜 git 끝 코드 47)
   # ⑥ 커밋 신원 (R3) · push 뒤 정리
   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
   mut c14 ' -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit' ' commit'
