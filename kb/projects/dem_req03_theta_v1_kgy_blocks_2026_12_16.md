@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) �
 date: 2026-12-16
 updated: 2026-12-18
 tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
-status: GQ 리뷰 고침 반영 (GR-B · 12-18 · 처분표 `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md`) — nvidia-smi 출력은 판독기 하나 (`smi_read`) 로 한 번 읽으며 바이트까지 검사 (열기 · 읽기 · 검사 실패 = 멈춤 · 빈 프로세스 표는 통과 · 실행 중 표본은 실패 줄만 · 세 지점 다 드라이버 0 번) · 누출 검사 사본 둘 더 (밑줄 하나 강조를 벗긴 사본 · 밑줄을 경계로 남기고 `*` · `~~` · 백틱만 벗긴 사본) · 끝나지 않은 CSI · OSC · DCS · SOS · PM · APC 는 해석 못 함 (멈춤) · done.txt 시각은 실행기 꼴만 · 무효 런 `gbthv1_20261218_091154` (카드 ⏩ 개정 5 · 사용자 12-18 — 봉인 sha256 이 기록과 같을 때만 제출 ① 에서 빼고 · 회수 · 판정 안 함 · 목록은 생성기가 카드에서 세 블록에 씀) · 새 지문 §2 `13f7a135d831f350` · §4 `4f98bba2429ac494` · §5 `2fa049b190c25325` · 핀 새로 · 시험 §7 · 앞 판 GP 리뷰 고침 (GQ-B · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md`) — 누출 검사는 서식을 벗긴 사본 전부 (차례 · 조합 · 알아본 태그만 — 브라우저 꼴 · 마크다운 링크 · 한글 채움 글자 · JSON 문자열 풀기 · 사본마다 남은 제어 글자 · 글 방향 제어 글자 · 깨진 바이트는 멈춤 · 점 포트 · 다섯 마디도 IPv4 창이면 멈춤) · done.txt 는 파일 전체가 그 한 줄 · MODE 줄 끝까지 · nvidia-smi 출력은 파일로 받아 NUL 거부 · 판정은 실행 판에서 꺼낸 사본 (정해진 코드 여섯) · 핀 새로 · 시험 §7 · 앞 판 GN 고침 (GP-B) — 누출 검사는 서식 벗긴 사본도 · 다시 자르기 · 제한 갈래 표본 (메모리 + 사용률 한 조회 · 정수 꼴 · 문구 바이트 그대로) · 세션 ref 는 mktemp 이름 · 덫에서만 지움 · push 에 태그 안 실음 · done.txt · node.txt 줄 전체 · 판정은 실행 판 핀으로 · 모드 100644 · 핀 새로 (§6) · 시험 §7 · 앞 판 (GM 고침 GN-B · 사용자 결정 12-17 '합계와 사용률') 위에 · Codex 재확인 뒤 사용자에게 줘요
+status: GR 리뷰 실행 길 고침 반영 (GS-0 · 12-18 · 판독기 끝 표지 · 실행기 V1 회수까지 얼림) · GQ 리뷰 고침 반영 (GR-B · 12-18 · 처분표 `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md`) — nvidia-smi 출력은 판독기 하나 (`smi_read`) 로 한 번 읽으며 바이트까지 검사 (열기 · 읽기 · 검사 실패 = 멈춤 · 빈 프로세스 표는 통과 · 실행 중 표본은 실패 줄만 · 세 지점 다 드라이버 0 번) · 누출 검사 사본 둘 더 (밑줄 하나 강조를 벗긴 사본 · 밑줄을 경계로 남기고 `*` · `~~` · 백틱만 벗긴 사본) · 끝나지 않은 CSI · OSC · DCS · SOS · PM · APC 는 해석 못 함 (멈춤) · done.txt 시각은 실행기 꼴만 · 무효 런 `gbthv1_20261218_091154` (카드 ⏩ 개정 5 · 사용자 12-18 — 봉인 sha256 이 기록과 같을 때만 제출 ① 에서 빼고 · 회수 · 판정 안 함 · 목록은 생성기가 카드에서 세 블록에 씀) · 새 지문 §2 `13f7a135d831f350` · §4 `4f98bba2429ac494` · §5 `2fa049b190c25325` · 핀 새로 · 시험 §7 · 앞 판 GP 리뷰 고침 (GQ-B · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md`) — 누출 검사는 서식을 벗긴 사본 전부 (차례 · 조합 · 알아본 태그만 — 브라우저 꼴 · 마크다운 링크 · 한글 채움 글자 · JSON 문자열 풀기 · 사본마다 남은 제어 글자 · 글 방향 제어 글자 · 깨진 바이트는 멈춤 · 점 포트 · 다섯 마디도 IPv4 창이면 멈춤) · done.txt 는 파일 전체가 그 한 줄 · MODE 줄 끝까지 · nvidia-smi 출력은 파일로 받아 NUL 거부 · 판정은 실행 판에서 꺼낸 사본 (정해진 코드 여섯) · 핀 새로 · 시험 §7 · 앞 판 GN 고침 (GP-B) — 누출 검사는 서식 벗긴 사본도 · 다시 자르기 · 제한 갈래 표본 (메모리 + 사용률 한 조회 · 정수 꼴 · 문구 바이트 그대로) · 세션 ref 는 mktemp 이름 · 덫에서만 지움 · push 에 태그 안 실음 · done.txt · node.txt 줄 전체 · 판정은 실행 판 핀으로 · 모드 100644 · 핀 새로 (§6) · 시험 §7 · 앞 판 (GM 고침 GN-B · 사용자 결정 12-17 '합계와 사용률') 위에 · Codex 재확인 뒤 사용자에게 줘요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -125,7 +125,7 @@ a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2  12_d05p00.in
 aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
-PIN_CODE='8790600ff0314d6ded11e5bb608146fe404a2b3079cdc966af603892c913fdb3  tools/wad/run_gb_theta_uma_kgy.sh
+PIN_CODE='12ee9f4b05d14298c0c229fc0824f62ad093a3264bf2782b3fa67aec476840d6  tools/wad/run_gb_theta_uma_kgy.sh
 453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
 03c1f8d5ef7ef90704a574eb0fac01e058a9ea29f14c5183e92e032b3dd3e4c0  tools/wad/gb_rigid_separation.py
@@ -255,8 +255,8 @@ aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e  15_d10p00.in
 578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287  16_kp_d00p00.in
 fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e  17_kp_d10p00.in'
 DRV_SHA=453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56
-RUN_SHA=8790600ff0314d6ded11e5bb608146fe404a2b3079cdc966af603892c913fdb3
-CODE_SHA=1e0b606859d9bf410c0ba862d8e2cd7a39b64efa09a0bbebc17d0e2bda3e729d
+RUN_SHA=12ee9f4b05d14298c0c229fc0824f62ad093a3264bf2782b3fa67aec476840d6
+CODE_SHA=5ae592b929f0df94a68a43c69ad3f08b3f52926a2d3fd9b37e9e19ce6d38c1ff
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a
 VOID='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e'
 # ⟪핀 끝⟫
@@ -623,7 +623,7 @@ if bad:
 <!-- 핀표 시작 (theta_v1_kgy_pins.py --write 가 쓴다 — 손으로 고치지 않는다) -->
 | 핀 | sha256 (앞 16) | 분류 |
 |---|---|---|
-| `tools/wad/run_gb_theta_uma_kgy.sh` | `8790600ff0314d6d…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
+| `tools/wad/run_gb_theta_uma_kgy.sh` | `12ee9f4b05d14298…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |
 | `tools/wad/gb_theta_uma.py` | `453321564222ef76…` | 새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`) |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
 | `tools/wad/gb_rigid_separation.py` | `03c1f8d5ef7ef907…` | GK 목록 밖 (지금 저장소 값) |
@@ -652,6 +652,7 @@ if bad:
 | 고치기 전 빨간불 (GN-B · 앞 판) | 57/78 빨강 (사례 50 중 48) | 새 시험 파일을 고치기 전 저장소 (`deb60c7ea` · 문서 · 실행기 · 드라이버 · 감시 다 옛 판) 에 — 빨강 = 구조 5 · 동작으로 41 사례 · 문구만 다른 7 사례 (f10–f14 · j11 · k44b — 옛 블록 · 실행기도 멈췄고 문구만 달라요) · 초록 2 (f41f — 옛 `diff-tree` 대조가 이미 막아요 · f56 — 블록을 처음부터 다시 붙이는 길은 옛 블록도 됐어요 · 옛 위험은 '한 줄만 다시' 였고 문서에서 빼고 구조 검사가 지켜요) · 템플릿 잡만 옛 실행기 인자 (`--run <ID>`) 로 만들었어요 |
 | 블록 변이 | 287/287 (전수는 286/287 — 남은 초록 f83b 는 변이가 약했어요 (날짜의 '-' 만 선택 · 사례 입력은 `:` · 시간대도 없어 그대로 막힘) · 기본 ISO 꼴 전체를 받는 변이로 바꿔 f83 무리 넷을 다시 돌려 빨강) 빨강 | 제출 · 회수 · 판정 — 검사를 한 자리씩 끄거나 넓혀 그 사례가 빨개지는지 (GR-B 새 변이 — 무효 런 (제출 ① 빼기 · 봉인 sha256 · 일반 파일 · 목록에 한 줄 · 깨진 링크도 셈 · 회수 ① 빼고 세기 · 무효 이름 · 무효 봉인 · 판정 ① 런 ID · 봉인) · 밑줄 하나 사본 · 밑줄 경계 사본 (`*` · `~~` · 백틱 · 역슬래시 · 링크) · ESC 일반 갈래 · done.txt 시각 꼴 · 옛 MD 사본의 일부만 끄는 변이 (백틱 · `~~` · 역슬래시 · 별표 · 링크) 는 새 사본이 같은 꼴을 잡아 초록이라 새 사본을 겨눈 변이로 바꿨어요 §8 · 앞 판 GQ-B 261/261 의 새 변이 — 서식 사본 (차례 · 조합 · 한도) · 태그 읽기 (알아본 것만 · 브라우저 꼴 셋) · 주석 · 엔티티 · 마크다운 표지 · 링크 · NFKC · 서식 글자 · 결합 글자 · 한글 채움 · CR · 사본마다 제어 글자 · 글 방향 · 깨진 바이트 · 글자로 적은 제어 글자 · JSON 풀기 · 같은 키 · 못 읽는 JSON · IPv4 창 · 표 · 기억 · `done.txt` 파일 전체 · MODE 끝까지 · 판정 핀 여섯 (차례 · 중복 · 줄 꼴) · 판정 사본 · 원장 지문까지 · 조회 주소 글자 대조를 끄는 변이 둘은 초록이라 표에서 뺐어요 §8 · 그 앞 GP-B 는 213/213) |
 | 실행기 변이 | 141/141 빨강 | `run_gb_theta_uma_kgy.sh` 의 문턱 · 검사 · 실행 길을 한 자리씩 → `FAILFAST=1 --selftest` (GR-B 새 m124–m140 — 판독기 (od 실패 · 바이트 검사 · 끝 줄바꿈) · 카드 조회 · 표본 · 계산 프로세스의 판독 반환을 안 봄 · 못 읽음 알림 · 실행 중 실패 까닭 · 무효 런 (빼기 끔 · 봉인 sha256 · 링크 · 같은 이름 두 줄 · 목록 비움 · 깨진 링크 안 셈) · GQ-B 의 m124–m131 은 새 판독기에 맞춰 다시 썼어요 · 앞 판 GQ-B 는 132/132 · 그 앞 GP-B 는 124/124) |
+| GS-0 (12-18 · Codex GR P1-3 · 사용자 '둘 다 권고대로') | 실행기 selftest 200/200 (새 c70 · c70b · c70c · c70c2 · c70d · c70e) · 블록 331/331 · 생성기 47/47 · 핀 다시 (`--check` rc 0) | `smi_read` 를 Codex 두 줄 그대로 — od 가 성공했을 때만 끝 표지 `#` · `read -r -d '#' … \|\| return 1` (here-string 임시 입력 실패 = 못 읽음 · 빈 표로 안 읽음) · 옛 판독기에 새 시험을 붙이면 197/200 (c70 · c70b · c70e 빨강) · 변이 m125 (실패에도 표지) · m141 (표지 없음) · m142 (read 반환 안 봄) 더함 · **실행기는 이 판으로 V1 회수까지 얼린다** (§4 가 이 런의 실행기 지문을 대조) |
 | 생성기 변이 | 32/32 빨강 | `theta_v1_kgy_pins.py` 의 대조 · 표지 · 분류 · CODE_FILES · CODE_SHA · 판정 핀 `PIN_PATHS` (GQ-B) · 무효 런 (GR-B g24–g32 — 개정 · 결정 active · 결정 진술 대조 · 실행기 `VOID_RUNS` 대조 · 꼴 · 세 블록 VOID 줄 · 핀표 줄) 를 한 자리씩 → `--selftest` (앞 판 23/23) |
 | 자체 시험 | 실행기 194/194 · 생성기 47/47 · 감시 182/182 | 셋 다 음성 포함 · 감시는 이번에 안 고쳐 변이를 안 돌렸어요 (앞 판 43/43 빨강) |
 | 핀한 코드 | `relax_uma_d3.py` 264/264 (torch · omegaconf 없는 python — 두 갈래 미검 · 안 고침) · `gb_theta_uma.py` 405/405 · 둘 다 이번에 안 고쳐 변이를 안 돌렸어요 (앞 판 드라이버 변이 212/220 · 초록 8 은 고치기 전부터 있던 V3b · sweep · relax_job 검사) | 드라이버 · relax 는 이번에 안 고쳤어요 |

@@ -144,11 +144,13 @@ smi_read() {  # smi_read <변수> <파일> — GQ P1-1: nvidia-smi 출력 파일
   #   성공했을 때만 <변수> 에 그 바이트 그대로 (끝 줄바꿈도 그대로 — 명령 치환을 안 거쳐 표지가 필요 없다) · 반환 0 = 읽음 (빈 파일 = 빈 글 · 정상적인 빈 프로세스 표) ·
   #   1 = 못 읽음 (열기 · 읽기 · od 실패 — 앞 몇 바이트만 내고 실패한 짧은 읽기도) · 2 = 바이트 검사 실패 (NUL · 탭 · CR · 제어 · 비 ASCII · GP P2-3) —
   #   0 이 아니면 <변수> 는 빈 글 · 부르는 쪽은 반환 코드부터 본다 (옛 꼴: tr | wc 로 검사하고 cat 으로 따로 읽어 tr 실패를 wc 의 0 이 · cat 실패를 printf 가 가렸다)
+  #   GR P1-3 (Codex 12-18 · 두 줄 그대로): od 가 성공했을 때만 끝 표지 '#' 를 붙이고, 그 표지까지 읽어야 (read -d '#') 성공 — bash 가 here-string 임시 입력을 못 만들거나
+  #   (파일 크기 한도 · 5.0 호환 · fd 한도) 명령 치환이 깨지면 표지가 없어 read 가 실패 → 1 (전 판은 read 반환을 안 봐 빈 배열 → 반환 0 · 빈 글 = '계산 프로세스 0 개' 로 읽혔다)
   local _h _b _e="" IFS=$' \t\n'
   local -a _a=()
   printf -v "$1" '%s' ""
-  _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2") || return 1
-  read -r -d '' -a _a <<< "$_h"
+  _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2" && printf '#') || return 1
+  read -r -d '#' -a _a <<< "$_h" || return 1
   for _b in "${_a[@]}"; do
     case $_b in 0a|2[0-9a-f]|[3-6][0-9a-f]|7[0-9a-e]) _e+="\\x$_b";; *) return 2;; esac
   done
@@ -1072,6 +1074,24 @@ EOF
   ck c67k '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력에 NUL · 제어 바이트" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # od 가 꼴 다른 칸을 냄 → 검사 실패
   printf '#!/bin/bash\nexit 127\n' > "$T/bin/od"; chmod +x "$T/bin/od"; sx bash "$RN" --check
   ck c67l '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # od 없음 · 실패 → 못 읽음 (안전한 쪽)
+  # ── GS-0 (Codex GR P1-3 · 사용자 12-18 '둘 다 권고대로'): 판독기 안에서 bash 가 here-string 임시 입력을 못 만드는 실패 (파일 크기 한도 · 5.0 호환) 를 빈 표로 읽지 않는다 —
+  #   함수 단독 (c70 5.0 호환 + 1 KiB 한도 · 작은 표 / c70b 기본 bash + 32 KiB 한도 · 큰 표 — 실패면 반환 1 · 빈 글) · 대조 (c70c — 한도 없으면 바이트 그대로 · 반환 0) ·
+  #   256 바이트 분류 (c70d — 줄바꿈 · 0x20–0x7E 만 0 · 나머지 2) · 문턱 (c70e — 큰 표 끝 '233, 2500' 이 '계산 프로세스 0 개' 로 안 읽힘 · 결박 탐침 안 부름)
+  #   (옛 판독기에 붙이면 c70 · c70b · c70e 가 빨갛다 — read 반환을 안 봐 빈 배열 → 반환 0 · 빈 글 · Codex B/small_read · B/bytecheck)
+  local i srx
+  sed -n '/^smi_read() {/,/^}/p' "$SELF" > "$M/sr_fn.sh"
+  printf '%s\n' 'z=old; smi_read z "$1"; r=$?; printf "%s" "$z" > "$2"; exit $r' > "$M/sr_call.sh"
+  : > "$M/sr_small"; for ((i = 0; i < 40; i++)); do printf '%d, 2\n' $((100000 + i)); done >> "$M/sr_small"; printf '233, 2500\n' >> "$M/sr_small"
+  : > "$M/sr_big"; for ((i = 0; i < 2400; i++)); do printf '%d, 2\n' $((100000 + i)); done >> "$M/sr_big"; printf '233, 2500\n' >> "$M/sr_big"
+  srb() { rm -f "$M/sr_out"; bash --norc --noprofile -c "$1"'; . "$0"; . "$1" "$2" "$3"' "$M/sr_fn.sh" "$M/sr_call.sh" "$2" "$M/sr_out" > "$T/out" 2>&1; rc=$?; }
+  srb "BASH_COMPAT=50; ulimit -f 1; trap '' XFSZ" "$M/sr_small"; ck c70 '[ $rc = 1 ] && [ ! -s "$M/sr_out" ]'
+  srb "ulimit -f 32; trap '' XFSZ" "$M/sr_big"; ck c70b '[ $rc = 1 ] && [ ! -s "$M/sr_out" ]'
+  srb "true" "$M/sr_big"; ck c70c '[ $rc = 0 ] && cmp -s "$M/sr_out" "$M/sr_big"' && { srb "true" "$M/sr_small"; ck c70c2 '[ $rc = 0 ] && cmp -s "$M/sr_out" "$M/sr_small"'; }
+  for ((i = 0; i < 256; i++)); do printf "\\x$(printf %02x "$i")" > "$M/byte_$i"; done
+  srx=$(bash --norc --noprofile -c '. "$0"; bad=0; for ((i = 0; i < 256; i++)); do smi_read z "$1/byte_$i"; r=$?; if [ "$i" = 10 ] || { [ "$i" -ge 32 ] && [ "$i" -le 126 ]; }; then w=0; else w=2; fi; [ "$r" = "$w" ] || bad=$((bad + 1)); done; echo "$bad"' "$M/sr_fn.sh" "$M" 2>&1)
+  ck c70d '[ "$srx" = 0 ]'
+  cp "$M/sr_big" "$M/apps"; sx bash -c 'ulimit -f 32; trap "" XFSZ; exec bash "$0" --check' "$RN"
+  ck c70e '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다" "$T/out" && ! grep -q "계산 프로세스 0 개" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
   # 실행 — 시작 때 문턱 (r45 · r45h) · 드라이버 직전 문턱 (r45b · r45c · r45d · r45g · r45i) 의 판독 실패 → 드라이버 0 번 · 대조 (r45e busy_last · r45f nul_last)
   busy_a 1; rdx err a 1 0; id=20261216_000060; r=$H/work/runs/gbthv1_$id; sx bash "$RN" --run "$id" "$PCX"
   ck r45 '[ $rc = 2 ] && grep -q "검사 거부 — ⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=- DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&

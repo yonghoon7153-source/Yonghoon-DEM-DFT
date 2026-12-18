@@ -813,6 +813,8 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 - **GR 회신 (Codex · 12-18)** `kb/reviews/codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` · 증거 55 파일 · 처분표 `kb/reviews/claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** · (iv) §2 `--check` GO · **`--run` 조건부 GO** (판독기 두 줄 + 재핀 + 무효 봉인 보존 확인 + 다른 과제 QE 의 GPU 반납 확인 → V1 한 번 → 그 과제 재개) · §4 NO-GO · §5 GO (표준 IFS · 적법 회수 새 봉인) ·
   P1 셋 = 줄 · 셀 경계 태그 (`111<br><b>192.0.</b>2.8` · 두 회수기 · A `EMS (1,2,1,1)` 빠짐) · θ 링크 목적지 괄호 + 단일 물결표 · `smi_read` 셸 내부 실패 = 빈 표 · P2 셋 (IFS · 무효 폴더 빠짐 · 생성기 쌍) · P3 끊긴 `STOPPED.txt` 링크 · ⏭ GS-0 · GS (사용자).
+- 사용자 12-18 *'둘 다 권고대로'* — ① **GS-0 반영** (이 세션 · 실행 길만): 실행기 `smi_read` 를 Codex 두 줄 그대로 · 음성 시험 c70–c70e (옛 판독기 197/200 · 새 판 200/200) · 변이 m125 바꿈 · m141 · m142 더함 · 핀 다시 · V1 지문 §2 `64cada50fa499a28` · §4 `f54d3e3076ccfc83` · §5 `2fa049b190c25325` · 실행기 `12ee9f4b05d14298` (**V1 회수까지 얼림**) · 블록 331 · 생성기 47 · 실행기 변이 전수 백그라운드 ·
+  ⏭ 사용자 블록: S0-5 '지금 멈춤' → 읽기만 하는 확인 (무효 봉인 · 다른 완료 폴더 · GPU) → 새 §2 → V1 끝 → S0-5 시작 블록 다시 · ② **GS** (에이전트 둘 · GS-A 2 단계 / GS-B θ 블록 · 생성기 · 실행기 안 건드림) → Codex 재확인.
 - **GP 회신 (Codex · 12-17)** `kb/reviews/codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 증거 43 파일 · 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** (111 현장 보존 GO) · (ii) 자동 판독 **GO** (c-scan 추가 경계까지) · (iii) 010r1 · 110 순차 제출 **GO** · (iv) θ V1 **`--check` · `--run` GO** · §4 자동 회수 NO-GO · §5 조건부 ·
   P1 둘 = 자동 전송 두 곳 (2 단계 주석 안 서식 · QE 판 예외 / θ 꺾쇠 + 서식 자기 주소 · JSON 이스케이프) · P2 넷 · P3 하나 · Codex '계산을 더 미룰 이유 없음' · ⏭ GQ 고친 묶음 (사용자).

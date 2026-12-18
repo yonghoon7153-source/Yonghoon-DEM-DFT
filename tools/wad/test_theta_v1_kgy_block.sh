@@ -1943,7 +1943,7 @@ m121 표본 실패 줄을 안 씀 (시각 · 상태) ‖     echo "[$(date '+%F 
 m122 실행 중 카드 메모리 표본 꼴 안 봄 (꼴 다른 줄을 그대로 적음) ‖ [ "$rd" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpumem.csv ‖ [ "$rd" = 0 ]; then printf '%s\n' "$g" >> gpumem.csv
 m123 실행 중 사용률 표본 꼴 안 봄 ‖ [ "$rd" = 0 ] && [[ $g =~ ^[0-9]+,\ *[0-9]{1,6}$ ]]; then printf '%s\n' "$g" >> gpu_util.csv ‖ [ "$rd" = 0 ]; then printf '%s\n' "$g" >> gpu_util.csv
 m124 판독기 바이트 검사 끔 (NUL 이 빠진 글이 문구 · 값으로 · GP P2-3) ‖ 0a|2[0-9a-f]|[3-6][0-9a-f]|7[0-9a-e]) _e+="\\x$_b";; *) return 2;; ‖ *) _e+="\\x$_b";;
-m125 판독기가 od 실패를 안 봄 (짧게 읽고 실패한 '8000, 3' 이 통과 · GQ P1-1) ‖ _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2") || return 1 ‖ _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2")
+m125 판독기가 od 실패에도 끝 표지를 붙임 (짧게 읽고 실패한 '8000, 3' 이 통과 · GQ P1-1 · GR P1-3) ‖ _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2" && printf '#') || return 1 ‖ _h=$(LC_ALL=C od -An -v -tx1 2>/dev/null < "$2"; printf '#') || return 1
 m126 카드 조회 판독 반환 안 봄 (GQ P1-1) ‖ smi_read q "$SMI_D/q"; rd=$? ‖ smi_read q "$SMI_D/q"; rd=0
 m127 카드 조회 못 읽음을 따로 안 알림 (GQ P1-1) ‖ *) say "⛔ nvidia-smi 카드 조회 출력을 못 읽었다 (열기 · 읽기 실패 — 짧게 읽힌 값을 쓰지 않는다 · GQ P1-1) — GPU 를 못 본다 · 계속이면 이 화면을 보내 주세요"; return 1;; ‖ *) ;;
 m128 계산 프로세스 판독 실패를 빈 표로 (드라이버가 뜬다 · GQ P1-1) ‖ *) say "⛔ nvidia-smi 계산 프로세스 조회 출력을 못 읽었다 (열기 · 읽기 실패 — 빈 표로 읽지 않는다 · GQ P1-1) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"; return 1;; ‖ *) ;;
@@ -1959,6 +1959,8 @@ m137 무효 런 봉인이 링크여도 뺌 ‖ [ -f "$f" ] && [ ! -L "$f" ] && [
 m138 무효 목록 같은 이름 두 줄도 뺌 ‖ [ "$c" = 1 ] && [[ $v =~ ^[0-9a-f]{64}$ ]] && printf '%s' "$v" ‖ [ "$c" -ge 1 ] && [[ $v =~ ^[0-9a-f]{64}$ ]] && printf '%s' "$v"
 m139 무효 런 목록 비움 (진짜 무효 런 이름이 그냥 봉인 폴더로) ‖ VOID_RUNS='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e' ‖ VOID_RUNS=''
 m140 깨진 링크 봉인을 안 셈 (옛 ls -d 는 셌다) ‖ [ -e "$f" ] || [ -L "$f" ] || continue ‖ [ -e "$f" ] || continue
+m141 판독기 끝 표지 없음 (표지를 못 찾아 늘 못 읽음 — 정상 표도 멈춤 · GR P1-3) ‖ < "$2" && printf '#') || return 1 ‖ < "$2") || return 1
+m142 판독기가 here-string 읽기 반환을 안 봄 (임시 입력 실패 → 빈 표 · GR P1-3 · 옛 꼴) ‖ read -r -d '#' -a _a <<< "$_h" || return 1 ‖ read -r -d '#' -a _a <<< "$_h"
 TAB
     echo "실행기 변이 누계 $MRED/$MTOT 빨강"
   fi
