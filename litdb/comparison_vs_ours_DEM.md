@@ -6323,7 +6323,7 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 ### I-40. `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` — ★ (Li 금속 음극 · 실험 + DFT · DEM 계산 0) **DEM 과 닿는 실험 조건 셋은 옮기지 않는다 — SE 100 MPa 30 s 압착 한 점 · AFM DMT (Li 위 막) · W_adh (γ 기준 · Li 음극 쪽)**
 
-> **무엇을 주나.** *Small*, 0, e76829 (2026) · GaI₃ 적하로 Li–Ga 합금 + LiI 인공 SEI · Li \| Li₅.₅PS₄.₅Cl₁.₅ · 본체는 SE · DFT 축 (`comparison_vs_ours.md` §J-111).
+> **무엇을 주나.** *Small*, 0, e76829 (2026) · GaI₃ 적하로 Li–Ga 합금 + LiI 인공 SEI · Li \| Li₅.₅PS₄.₅Cl₁.₅ · 본체는 SE · DFT 축 (`comparison_vs_ours.md` §J-113).
 >
 > **DEM 축에 닿는 곳 (전부 '입력 아님').**
 > ① **압착** — SE 120 mg · 100 MPa · 30 s (SI p.S3) · 기공률 · 밀도 · 두께 · 탈압 측정 없음 → 단계 4 대조값 아님 · 랩 표준 (순수 SE 10–13 % · 1.64 g cm⁻³) 과 견줄 숫자 없음 · 운전 압력 · 온도 [미확인].

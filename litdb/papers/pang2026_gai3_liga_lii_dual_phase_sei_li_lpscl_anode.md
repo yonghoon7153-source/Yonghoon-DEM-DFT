@@ -27,7 +27,7 @@
 
 | 분류 | 이 논문에 있는 것 | 우리 쪽 자리 | 판정 |
 |---|---|---|---|
-| **DFT (주)** | Li–Ga 합금 형성 에너지 (Fig. 2b) · 띠틈 LiI 4.28 / LiGa 0 / LiCl 6.26 / Li₂S 3.39 eV (Fig. 4a) · Li 이동 장벽 0.03 / 0.09 / 0.10 / 0.17 eV (Fig. 4b) · Li 흡착 에너지 · 전하 이동 (Fig. 4c) · 계면 에너지 σ · 점착 일 W_adh (Fig. 4d · SI 식 1 · 2) · 층별 DOS (Fig. S10) · LPSC 와의 반응 에너지 (Fig. 4g) | SE · DFT 축 — `INDEX.md` Li 금속 음극 절 · `comparison_vs_ours.md` 머리 표 + §J-111 | ✅ 이 카드의 본체 |
+| **DFT (주)** | Li–Ga 합금 형성 에너지 (Fig. 2b) · 띠틈 LiI 4.28 / LiGa 0 / LiCl 6.26 / Li₂S 3.39 eV (Fig. 4a) · Li 이동 장벽 0.03 / 0.09 / 0.10 / 0.17 eV (Fig. 4b) · Li 흡착 에너지 · 전하 이동 (Fig. 4c) · 계면 에너지 σ · 점착 일 W_adh (Fig. 4d · SI 식 1 · 2) · 층별 DOS (Fig. S10) · LPSC 와의 반응 에너지 (Fig. 4g) | SE · DFT 축 — `INDEX.md` Li 금속 음극 절 · `comparison_vs_ours.md` 머리 표 + §J-113 | ✅ 이 카드의 본체 |
 | **AIMD (주)** | GaI₃ 분자 1 개가 Li 판 위에서 분해 (Fig. S2 · 2 ps) · LiGa / LPSC · LiI / LPSC 계면 298 K 30 ps (Fig. 4h–k · S11) | SE · DFT 축 (우리 MLIP-MD 와 다른 축 — 힘 계산이 DFT) | ✅ 방법 · 해석 비판 대상 |
 | **실험 전기화학 (주)** | Tafel i₀ · CCD · Li \| Li 수명 · in situ EIS + DRT · NCM811 전전지 율 · 수명 | SE · DFT 축의 '실험 대조' | ✅ 값은 문헌 소환값 |
 | **DEM 과 닿는 것 (부)** | ① 셀 조립 펠릿 **100 MPa · 30 s** (SE 120 mg · SI §1.4) ② AFM PeakForce QNM **DMT 탄성률** (Li 3.23 대 GaI₃@Li 14.29 GPa · 평균 · p.3) ③ W_adh (Fig. 4d) — 우리 DEM 결합 법칙의 '계면 입력' 과 이름이 같다 | `comparison_vs_ours_DEM.md` §I-40 (한 줄 · 옮기지 않는 이유 위주) | ⚠ **DEM 입력으로 쓰지 않는다** — ① 은 분리막 압착 한 점 (기공률 · 밀도 측정 없음) ② 는 얇은 막을 기판 위에서 잰 값 (기판 효과 · 음의 색 막대 = 맞춤 인공물 흔적) ③ 은 Li 금속 음극 쪽 계면이라 우리 NCM \| LPSCl 양극 DEM 과 계면이 다르다 |
@@ -162,7 +162,7 @@ GaI₃ 의 DME 용액을 Li 금속에 떨어뜨리면 `GaI₃ + 3Li → Ga + 3Li
 | `Fig. 1` | ASEI 만드는 법 · 보호 기전 모식도 (시트 크기로만 봄) | 개념도 · 값 없음 |
 | `Fig. 2` | (a) Li–Ga 상평형도 (출처 없음) · (b) 합금 형성 에너지 · SEM · HRTEM · XPS · AFM DMT 지도 · 막대그림 | 형성 에너지는 방향만 · DMT 는 DEM 입력 금지 (§7-2) |
 | `Fig. 3` | Tafel i₀ · 석출 과전압 · CCD · Li \| Li 수명 (0.9 · 1.5 mA cm⁻²) · in situ EIS + DRT | 실험 대조 · 대조군 서술 비판 (§10) |
-| `Fig. 4` | (a) 띠틈 (b) 이동 장벽 (c) 흡착 · 전하 (d) σ · W_adh (e–f) 계면 모형 · DOS (g) LPSC 반응 에너지 (h–k) AIMD 30 ps | ★ DFT 본체 — §3-4 · §3-5 · §J-111 |
+| `Fig. 4` | (a) 띠틈 (b) 이동 장벽 (c) 흡착 · 전하 (d) σ · W_adh (e–f) 계면 모형 · DOS (g) LPSC 반응 에너지 (h–k) AIMD 30 ps | ★ DFT 본체 — §3-4 · §3-5 · §J-113 |
 | `Fig. 5` | 율 · 1 / 5 / 10 C 수명 · 비교 별 그림 | 실험 소환값 · 비교 문헌 오류 (§10) |
 | `Fig. S1` | 광학 사진 · 표면 SEM (시트 크기) | — |
 | `Fig. S2` | GaI₃ 분해 AIMD 2 ps | 분자 1 개 · 해석 한정 |
