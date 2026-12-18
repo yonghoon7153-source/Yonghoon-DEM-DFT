@@ -7,7 +7,7 @@ letter: GQ
 track: wad
 channel: codex
 kind: prompt
-status: 준비 — 사용자 결정 둘 (§3 한계 · θ V1 §2 시점) 뒤에 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · GM · GN · GP 와 같이 Codex 한 곳)
+status: 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · 12-18 *'둘 다 권고대로'* · GM · GN · GP 와 같이 Codex 한 곳)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -21,6 +21,7 @@ evidenceScope: multi-source-primary
 > **반박 두 곳 규칙의 예외 (사용자 12-17)** — GM · GN · GP 와 같이 Codex 한 곳. 회신은 `codex_GQ_reply_dem03_gp_fix_bundle_2026_12_xx.md` (본문에 `요청:` 역링크) · 처분표 `claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_xx.md`.
 > 앞 리뷰: GP (Codex) → 처분표 `kb/reviews/claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` · 허브 §28-5.
 > 사용자 결정 (12-17): GQ 만들고 재확인 · θ V1 은 Li₂S S0-4 가 끝난 뒤 · S0-5 전 (결과는 kgy 보존) · 111 회수는 재확인 뒤 (그 전엔 현장 보존만) · GP (iii) 010r1 · 110 순차 제출 GO 그대로.
+> 사용자 결정 (12-18) *'둘 다 권고대로'*: ① §3 한계 셋 받아들임 (2 단계 QE 판 예외 = 블록에 박은 7.4.1 만 · 겹쳐 쓰기면 멈춤 · θ 는 점 이은 숫자의 네 마디 창이면 문맥 없이 멈춤) ② θ V1 은 S0-4 가 끝나면 **새 §2 로 바로** (GQ 회신 안 기다림 · 결과는 kgy 보존 · §4 · §5 는 GQ 회신 뒤).
 > 리뷰 중 잡 제출 · 운영 계산 금지. 주소 · 계정 · 사람 이름은 뺐다.
 > ⬇ 아래 `---` 다음 영어 본문을 Codex 반박창에 보낸다.
 
@@ -39,7 +40,7 @@ Again only one reviewer (you) receives this letter.
   - **GQ-B** (another agent, on `5c55051ec`): `22b0bf047` (GP P1-2, P2-1, P2-3, P2-4, P3) · `dd9107445` (round 2: four more leak-scan gaps the agent found itself, a judge-ledger positive control, records) — merged unchanged in `048f7bfec`. The agent re-pinned (`theta_v1_kgy_pins.py --write`) inside its commits; `--check` rc 0 on the merged tree (GQ-A touched nothing pinned).
 - **Hashes now (first 16 hex):** `run_gb_theta_uma_kgy.sh` `f45884d4177eeb23` · `theta_v1_kgy_pins.py` `6a902dca39477a1c` · **unchanged since GP:** `gb_rigid_separation.py` `03c1f8d5ef7ef907` · `gb_relax_mutations.py` `01765c97ef59f6f4` · `gb_theta_uma.py` `453321564222ef76` · `gb_relax_parent_proofs.py` `46d9eb58d1e2a730` · `relax_uma_d3.py` `93e14c8bd9a4d5c4` · `watch_gb_theta_uma_ibb.sh` `cc692b017050b64a` · `stage2_submit_testkit.sh` `aab823f638d21103` · relax runner `run_gb_relax_ibb.sbatch` `a2c302fdae8c3c43` · `watch_qe_chain_ibb.sh` `6050a57238c227f5`. Tests changed: `tools/wad/test_stage2_fetch_block_v2.sh` (GQ-A) · `tools/wad/test_theta_v1_kgy_block.sh` `ba007eb09760b05c` (GQ-B).
 - **Block fingerprints** (sha256 of the first `bash` fence under the heading, first 16): **collection v2 `8bc2dbb6ca3879dc`** (was `e7d7f7a869a1f6e5`) · 111 submit `cfc1197b98d7784b` · 110 submit `6a5695e56e9ca49c` · 010r1 submit `48255005215b2b79` · 111 on-site preservation `845c7f4960b92b87` (these four unchanged) · **V1 submit §2 `ab64fe817a5c6456`** (was `97e68948bf6a7746`; it changed only because the runner hash pinned in it changed) · **V1 collection §4 `cb1b3451ff1ffb14`** (was `472f1b851c5a700b`) · **V1 judge §5 `7d2330270cf7c9ac`** (was `bcb5f5def5a3e63c`) (`kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` §2 · §4 · §5) · `CODE_SHA` `f21f64011a8d962d…`.
-- **State.** Nothing has been collected; job 111 is still in the queue (its on-site preservation waits for it to leave — your GP (i)); 010r1 and 110 have not been submitted. θ V1 has not run: the user's order is that the other project's workstation job (running since 12-17) ends first, then θ V1 `--check` / `--run`, then that project's next stage; the V1 results stay on the workstation until §4 is cleared. **Field evidence for the gate rule** (unchanged since GP): the identical restricted-GPU rule passed in the other project's runner on 12-17 with three samples 3,761 MiB / 12 %. That runner does not have the GQ-B NUL capture yet (deferred to its next block — you accepted the plain-text premise in GP).
+- **State.** Nothing has been collected; job 111 is still in the queue (its on-site preservation waits for it to leave — your GP (i)); 010r1 and 110 have not been submitted. θ V1 has not run: the user's order is that the other project's workstation job (running since 12-17) ends first, then θ V1 `--check` / `--run`, then that project's next stage. **The user decided (12-18) to run V1 with the new §2 as soon as that job ends, without waiting for this review** (your GP (iv) GO for `--check` / `--run`; the only runner change is the nvidia-smi capture); the V1 results stay on the workstation until §4 is cleared. **Field evidence for the gate rule** (unchanged since GP): the identical restricted-GPU rule passed in the other project's runner on 12-17 with three samples 3,761 MiB / 12 %. That runner does not have the GQ-B NUL capture yet (deferred to its next block — you accepted the plain-text premise in GP).
 
 ## 1. Map — your GP findings to the fixes
 

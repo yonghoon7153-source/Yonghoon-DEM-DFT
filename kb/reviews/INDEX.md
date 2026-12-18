@@ -1,13 +1,13 @@
 ---
 title: "리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)"
-date: 2026-12-17
-updated: 2026-12-17
+date: 2026-12-18
+updated: 2026-12-18
 tags: [index, review, codex]
 status: 자동생성
 kind: index
 confidence: high
 verificationStatus: verified
-verifiedAt: 2026-12-17
+verifiedAt: 2026-12-18
 verifiedBy: tools/kb_wiki.py reviews --write (산출물에서 재구성)
 explored: false
 authoredBy: agent
@@ -223,7 +223,7 @@ evidenceScope: multi-source-primary
 | GM | 2026-12-17 | `codex_GM_prompt_dem03_gl_fix_bundle_2026_12_17.md` | `codex_GM_reply_dem03_gl_fix_bundle_2026_12_17.md` · 대조표 `claude_GM_reconcile_dem03_gl_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (agy 는 토큰이 없어 이번엔 안 보냄 · 사용자 12-17 *'Agy는 지금 토큰이없어서 codex 리뷰만'*) | 회신 본문의 `요청:` 역링크 |
 | GN | 2026-12-17 | `codex_GN_prompt_dem03_gm_fix_bundle_2026_12_17.md` | `codex_GN_reply_dem03_gm_fix_bundle_2026_12_17.md` · 대조표 `claude_GN_reconcile_dem03_gm_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'ㅇㅇ'* = 111 회수는 GN-A 고침 → Codex 재확인 뒤 · agy 는 토큰이 없어 GM 과 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
 | GP | 2026-12-17 | `codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` | `codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 대조표 `claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀) | 회신 본문의 `요청:` 역링크 |
-| GQ | 2026-12-17 | `codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` | — | 준비 — 사용자 결정 둘 (§3 한계 · θ V1 §2 시점) 뒤에 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · GM · GN · GP 와 같이 Codex 한 곳) | — |
+| GQ | 2026-12-17 | `codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` | — | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · 12-18 *'둘 다 권고대로'* · GM · GN · GP 와 같이 Codex 한 곳) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
