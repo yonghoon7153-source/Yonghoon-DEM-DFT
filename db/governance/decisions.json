@@ -18693,6 +18693,89 @@
         "근거_발화": "사용자 2026-12-17 질문 셋에 답 — ① 'Li₂S S0-5 (DFT NEB) 의 시작 끝점을 S0-4 의 E4 이온 이완 결과와 공유할까요?' → '공유 (Recommended)' · ② 'S0-4 · S0-5 의 GPU-h 비용 상한을 어떻게 할까요?' → 'S0-4 40 · S0-5 150 (Recommended)' · ③ 'kgy 를 쓰는 순서를 어떻게 할까요?' → 'S0-4 지금 → S0-5 (Recommended)'",
         "decision_digest": "sha256:7e6f5e1854ba2bbed4e4bde2aab1fc6899051af81552c604db32325ff505c423"
       }
+    },
+    {
+      "id": "D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma_amend5_v1_void_run",
+      "applies_to": {
+        "systems": [
+          "V1 대조 기하 — Xie 2024 쌍정 010_0.25 (1 단계 정본 입력 17)"
+        ],
+        "tasks": [
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) 단일점 — kgy RTX 3090 한 장"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ 카드 — 개정 5 (결과 전): kgy V1 런 gbthv1_20261218_091154 (봉인 a574dc3a…) 무효 — Codex GQ 가 '--run NO-GO' 한 실행기 판으로 회신 전에 돎 · 값을 보기 전에 무효 · 회수 · 판정 안 함 · GR 판 실행기로 V1 한 번 다시 (사용자 12-18)",
+      "statement": "θ 카드의 '봉인은 한 번' 을 이 한 런에 한해 이렇게 적용한다 — kgy V1 런 gbthv1_20261218_091154 (2026-12-18 09:11:54–09:12:40 KST · RC 0 · 단일점 15/15 · 봉인 sha256 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e · 실행기 sha256 f45884d4…) 는 무효다. 이 런은 Codex GQ (12-18) 가 '현재 판 --run NO-GO' 로 판정한 실행기 판으로 회신이 오기 전에 돌았다. 값은 아무도 보지 않았고 (kgy 에 봉인된 채), 이 런은 그 내용과 상관없이 회수 · 판정하지 않는다. V1 은 고친 묶음 GR 의 실행기 판 (Codex 재확인 GO 뒤) 으로 한 번 다시 돌리고, 그 봉인이 V1 의 기록 봉인이다. 다음 §2 는 이 런 ID 를 무효 목록으로 갖고 '봉인된 폴더' 검사에서 빼며, §4 · §5 는 이 런을 받지 않는다. 무효 런 폴더는 kgy 에서 지우지 않는다.",
+      "rationale": "V1 은 GPU ≈ 1 분이라 다시 돌리는 비용이 작다. 이 런을 받으려면 §4 에 NO-GO 판 실행기 핀 예외를 넣어 다시 리뷰받아야 한다. 무효를 값을 보기 전에 정하므로 '봉인은 한 번' 의 목적 (결과를 보고 고르지 않기) 이 지켜진다. 시작 전 문턱 기록 둘 (막힘 갈래 표본 3889/13 · 12 · 13 · 3889/13 · 13 · 13) 은 정상 바탕과 같은 꼴이지만, P1-1 의 짧은 읽기는 기록만으로 배제할 수 없다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "V1 값 아무도 안 봄 — 본 것은 봉인 sha256 지문 · RC · 단일점 개수 · GPU 문턱 표본뿐 (값 없음) · 봉인은 kgy 에 그대로",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-15-dem-req03-gb-theta-uma-amend4-v1-kgy"
+      ],
+      "evidence": [
+        "kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md",
+        "kb/reviews/codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md",
+        "kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md",
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md"
+      ],
+      "reopen_criteria": [
+        "이 무효 런은 어떤 경우에도 회수 · 판정하지 않는다 (재개 조건 없음)",
+        "GR 판 재실행이 봉인 없이 멈추면 (GPU 문턱 등) 같은 블록을 다시 낸다 — 봉인된 런이 생기면 그것이 기록 봉인 (둘째 봉인은 없다)"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-18",
+          "session": "대피 세션 claude/evac-2026-12-16"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-18",
+          "state": "proposed",
+          "by": "claude",
+          "note": "GQ 처분표 §5 ② — 09:11 런 무효 후 GR 판으로 재실행 (권고) · 값을 보기 전"
+        },
+        {
+          "at": "2026-12-18",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "셋 다 권고대로 · 근거: 사용자 2026-12-18 '셋 다 권고대로' — 질문 ② '09:11 θ V1 런 (Codex 가 --run NO-GO 한 실행기 판으로 회신 전에 돎 · 값은 안 봄 · kgy 에 봉인된 채)' — (가) 값을 보기 전인 지금 무효로 기록 (봉인 지문은 남김) 하고 GR 판 실행기로 다시 돌린다 (GPU 1 분쯤 · 다음 §2 에 무효 목록) — 권고 · (나) 이 런을 그대로 쓰고 §4 에 NO-GO 판 실행기 핀 예외 (Codex 재확인 거리 하나 더)"
+        }
+      ],
+      "비준_선택 (2026-12-18 · 권고대로)": {
+        "09:11 런": "무효 (회수 · 판정 안 함 · 폴더는 kgy 에 그대로)",
+        "V1": "GR 판 실행기로 한 번 다시 (Codex 재확인 GO 뒤 · S0-5 '잠깐 멈춤' 으로)"
+      },
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-18T00:21:47Z",
+        "commit": "b1caf44286a1dd9c0c44908465badf808244e671",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-18 '셋 다 권고대로' — 질문 ② '09:11 θ V1 런 (Codex 가 --run NO-GO 한 실행기 판으로 회신 전에 돎 · 값은 안 봄 · kgy 에 봉인된 채)' — (가) 값을 보기 전인 지금 무효로 기록 (봉인 지문은 남김) 하고 GR 판 실행기로 다시 돌린다 (GPU 1 분쯤 · 다음 §2 에 무효 목록) — 권고 · (나) 이 런을 그대로 쓰고 §4 에 NO-GO 판 실행기 핀 예외 (Codex 재확인 거리 하나 더)",
+        "decision_digest": "sha256:91b3df89d267d0f899ae22519276cd449873bb0d79ddddcd035e16ebae25e3ee"
+      }
     }
   ]
 }
