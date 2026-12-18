@@ -11,8 +11,9 @@
   회수 블록: 같은 입력 핀 · 드라이버 sha256 (node.txt · 봉인 driver_sha256 대조) · 실행기 sha256 · 코드 핀 목록 sha256 (CODE_SHA = 제출 PIN_CODE 여섯 줄의
   sha256 — 실행기가 계산 폴더 code/ 사본에 대조하고 node.txt 에 적는 값 · GM P2-d) · 체크포인트 sha256 (원장).
   판정 블록: 코드 핀 여섯의 경로 · 차례 (PIN_PATHS — 판정 블록이 실행 판 PIN_CODE 가 꼭 이 여섯 · 이 차례 · 중복 없음인지 보고 그 판에서 판정 사본을 꺼낸다 · GP P2-4).
-  무효 런 (GR-B · 사용자 12-18 · 카드 ⏩ 개정 5): 세 블록의 VOID ('<폴더 이름> <봉인 sha256>' 줄마다) = 카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 (status active ·
-  그 개정의 '결정' 이 원장에 꼭 하나 · active · statement 에 이름과 봉인 sha256 이 다 있다) — 정본은 카드 한 곳 · 이 도구가 블록에 써 넣고 실행기 VOID_RUNS 는 같은지 맞대기만 한다.
+  무효 런 (GR-B · 사용자 12-18 · 카드 ⏩ 개정 5): 세 블록의 VOID ('<폴더 이름> <봉인 sha256>' 줄마다) = 카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 (status 첫 낱말이 꼭 active ·
+  그 개정의 '결정' 이 원장에 꼭 하나 · decision_state 꼭 active · 결정당 한 쌍 — statement 의 런 이름 꼴 (gbthv1_…) 과 64 자 16 진이 꼭 하나씩이고 카드의 이름 · 봉인 sha256 과 같다 ·
+  GS-B · Codex GR P2-3) — 정본은 카드 한 곳 · 이 도구가 블록에 써 넣고 실행기 VOID_RUNS 는 같은지 맞대기만 한다. 원장 · 카드는 같은 키 두 번이면 거부 (_nodup).
 대조 (하나라도 어긋나면 쓰지 않고 2): 드라이버 STAGE1_MANIFEST_SHA256 · STAGE1_SUMS_SHA256 = 지금 manifest · SHA256SUMS ·
   SHA256SUMS 의 줄 = 입력 17 개 (이름 · sha256) · 실행기 CK · CK_BYTES = 원장 기준_체크포인트 ·
   실행기 WANT_* (판 다섯) = 결정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ⑤ 문장의 판 · 그 결정 active ·
@@ -127,28 +128,33 @@ def _nodup(pairs):
 
 
 def void_runs(repo, decs):
-    """카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 → [(폴더 이름, 봉인 sha256)] (이름 차례) — 개정 status active · '결정' 이 원장에 꼭 하나 · active ·
-    그 statement 에 이름과 봉인 sha256 이 다 있다 · 꼴 (gbthv1_YYYYmmdd_HHMMSS · 64 자 16 진) · 이름 겹침 없음 (GR-B · 사용자 12-18 · 어긋나면 Refuse)."""
+    """카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 → [(폴더 이름, 봉인 sha256)] (이름 차례) — 개정 status 첫 낱말이 꼭 active ('active_pending' 같은 꼴 거부) ·
+    '결정' 이 원장에 꼭 하나 · decision_state 꼭 active · 결정당 한 쌍 (GS-B · Codex GR P2-3): 그 statement 에 런 이름 꼴 (gbthv1_YYYYmmdd_HHMMSS) 과
+    64 자 16 진 글이 꼭 하나씩이고 카드의 이름 · 봉인 sha256 과 같다 — 한 결정에 무효 런 둘을 적고 카드에서 짝을 맞바꾸면 '둘 다 문장 어딘가에 있다' 로는
+    못 막는다 · 비준된 결정 항목은 봉인이라 구조 칸 (쌍 목록) 을 더하지 못해서 이 길을 골랐다 (무효 런을 더 두려면 결정을 따로 낸다) ·
+    꼴 (gbthv1_YYYYmmdd_HHMMSS · 64 자 16 진) · 이름 겹침 없음 (GR-B · 사용자 12-18 · 어긋나면 Refuse)."""
     card = json.load(open(os.path.join(repo, CARD_REL), encoding="utf-8"), object_pairs_hook=_nodup)
     out = []
     for k, v in card.items():
         if not (k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v):
             continue
         st = v.get("status")
-        if not (isinstance(st, str) and st.startswith("active")):
-            raise Refuse(f"카드 {k[:20]}… (무효 런) status 가 active 가 아니다")
+        if not (isinstance(st, str) and st.split(None, 1)[:1] == ["active"]):
+            raise Refuse(f"카드 {k[:20]}… (무효 런) status 첫 낱말이 active 가 아니다")
         did = v.get("결정")
         hit = [d for d in decs if isinstance(d, dict) and d.get("id") == did]
         if not isinstance(did, str) or len(hit) != 1 or hit[0].get("decision_state") != "active":
             raise Refuse(f"무효 런 결정 {did} 이 원장에 꼭 하나 · active 가 아니다")
         stmt = hit[0].get("statement") or ""
+        names = sorted(set(re.findall(r"gbthv1_[0-9]{8}_[0-9]{6}", stmt)))
+        shas = sorted(set(re.findall(r"[0-9a-f]{64}", stmt)))
         rows = v["무효_런"] if isinstance(v["무효_런"], list) else [v["무효_런"]]
         for r in rows:
             n, h = (r.get("id"), r.get("봉인_sha256")) if isinstance(r, dict) else (None, None)
             if not (isinstance(n, str) and re.fullmatch(r"gbthv1_[0-9]{8}_[0-9]{6}", n) and isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h)):
                 raise Refuse(f"카드 {k[:20]}… 의 무효_런 꼴 (id = gbthv1_YYYYmmdd_HHMMSS · 봉인_sha256 = 64 자 16 진)")
-            if n not in stmt or h not in stmt:
-                raise Refuse(f"결정 {did} statement 에 무효 런 {n} · 봉인 sha256 이 다 있지 않다")
+            if names != [n] or shas != [h]:
+                raise Refuse(f"결정 {did} statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 ({n} · {h[:16]}…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)")
             out.append((n, h))
     if len({n for n, _ in out}) != len(out):
         raise Refuse("무효 런 이름이 두 번")
@@ -191,7 +197,7 @@ def build(repo):
     if led.get("sha256") != ck or led.get("bytes") != ck_bytes:
         raise Refuse("실행기 CK · CK_BYTES ≠ 원장 기준_체크포인트")
     want = {k: _const(run_text, v, r"[0-9][0-9.]*") for k, v in VERSION_KEYS}
-    decs = json.load(open(p(DECISIONS_REL), encoding="utf-8")).get("decisions") or []
+    decs = json.load(open(p(DECISIONS_REL), encoding="utf-8"), object_pairs_hook=_nodup).get("decisions") or []   # GS-B (GR P2-3): 같은 키 두 번 (proposed 다음 active) 거부
     hit = [d for d in decs if isinstance(d, dict) and d.get("id") == WEIGHT_DECISION]
     if len(hit) != 1 or hit[0].get("decision_state") != "active":
         raise Refuse(f"결정 {WEIGHT_DECISION} 이 꼭 하나 · active 가 아니다")
@@ -536,6 +542,40 @@ def selftest():
                 x["statement"] += " (시험: gbthv1_2026-12-18)"
         json.dump(d, open(dj, "w", encoding="utf-8"), ensure_ascii=False)
         ck("N30 카드 무효 런 이름 꼴 다름 (결정 · 실행기는 그 이름으로 맞춤) → 2", check(R, quiet=True) == 2)
+        # ── GS-B (Codex GR P2-3 · J/void_audit): 원장 같은 키 · status 첫 낱말 · 결정당 한 쌍 — 무효 런 (이름 · 봉인 · 결정) 은 카드 JSON 에서 따로 읽는다
+        cv = next(v for k, v in json.load(open(os.path.join(REPO_DEFAULT, CARD_REL), encoding="utf-8")).items()
+                  if k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v)
+        nm, sl, vdid = cv["무효_런"]["id"], cv["무효_런"]["봉인_sha256"], cv["결정"]
+
+        def stmt_add(R, extra):
+            dj = os.path.join(R, DECISIONS_REL)
+            d = json.load(open(dj, encoding="utf-8"))
+            hit = [x for x in d["decisions"] if x.get("id") == vdid]
+            assert len(hit) == 1, len(hit)
+            hit[0]["statement"] += extra
+            json.dump(d, open(dj, "w", encoding="utf-8"), ensure_ascii=False)
+        R = fresh()
+        card_edit(R, lambda v: v.update({"status": "active_pending — 시험"}))
+        ck("N31 무효 런 개정 status 가 active_pending (첫 낱말이 active 가 아님 — Codex active_prefix) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        dj = os.path.join(R, DECISIONS_REL)
+        s_ = open(dj, encoding="utf-8").read()
+        a_ = '{"id": "%s"' % vdid
+        assert s_.count(a_) == 1, s_.count(a_)
+        open(dj, "w", encoding="utf-8").write(s_.replace(a_, '{"decision_state": "proposed", "id": "%s"' % vdid))
+        ck("N32 무효 런 결정에 decision_state 두 번 (proposed 다음 active — Codex duplicate_decision_field · 마지막 값만 읽던 옛 꼴) → 2", check(R, quiet=True) == 2)
+        R = fresh()   # Codex list_swapped: 한 결정 statement 에 런 둘 · 봉인 둘 · 카드와 실행기는 짝을 맞바꿔 서로 맞춤
+        second, hb = "gbthv1_20261219_000000", "b" * 64
+        stmt_add(R, f" (시험: {second} · 봉인 sha256 {hb})")
+        card_edit(R, lambda v: v.update({"무효_런": [{"id": nm, "봉인_sha256": hb}, {"id": second, "봉인_sha256": sl}]}))
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", f"VOID_RUNS='{nm} {hb}\n{second} {sl}'")
+        ck("N33 한 결정에 무효 런 둘 · 카드 · 실행기가 짝을 맞바꿈 (Codex list_swapped — 이름 · sha256 이 다 문장에 있어 옛 꼴은 받음) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_add(R, " (시험: 앞 런 gbthv1_20261218_090711 은 봉인 없음)")
+        ck("N34 무효 런 결정 statement 에 런 이름 꼴이 둘 (64 자 16 진은 하나) → 2 (결정당 한 쌍)", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_add(R, " (시험: 다른 sha256 " + "c" * 64 + ")")
+        ck("N35 무효 런 결정 statement 에 64 자 16 진이 둘 (런 이름은 하나) → 2 (결정당 한 쌍)", check(R, quiet=True) == 2)
     except Exception as e:   # 시험 도중 예외 = 실패로 센다 (집계 없이 죽지 않게 · 변이 시험이 FAIL 줄로 읽는다)
         bad += 1
         print("FAIL 예외", type(e).__name__, str(e)[:120])
