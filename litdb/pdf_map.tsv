@@ -757,3 +757,5 @@ sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression	evaluation
 li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm	machine learning enabled graph analysis of particulate composites
 # ── 2026-12-18 듀엣 세션 (대피) · N-206 · inbox 파일 'S2. High-throughput determination of Hubbard U and Hund J values for transition metal oxides via the linear response formalism.pdf' · 'S2. Sup) High-throughput determination of Hubbard U and Hund J values.pdf' (본문 · SI 둘 다 걸리게 공통 부분만) · 크롭은 손작업 포함 (식 16 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
 moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo	high-throughput determination of hubbard u and hund j values
+# ── 2026-12-18 듀엣 세션 (대피) · N-180 · inbox 파일 'B5. Development of Sulfide Solid Electrolytes and Interface Formation Processes for Bulk-Type All-Solid-State Li and Na Batteries.pdf' (본문만 · SI 없음) · 크롭 손작업 (tab_1 다시 자름 · 문장 19) — --inbox --run 으로 다시 뽑지 말 것
+hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review	development of sulfide solid electrolytes and interface formation
