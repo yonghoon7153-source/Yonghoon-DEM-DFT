@@ -1,8 +1,11 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { frontUrl } from "../mascot/front.ts";
+import { observeTouch, restAttention } from "../mascot/posture.ts";
+import { speechFrame } from "../mascot/speechFrame.ts";
+import mouthStrip from "../mascot/speech-strip.png";
 import entry384 from "../mascot/rig/registered/entry-384.png";
 import entry576 from "../mascot/rig/registered/entry-576.png";
 import { posterPaths, type Outfit } from "../lib/mascotKeys.ts";
+import { isSmile, smileHold, smileReturn } from "../mascot/smile.ts";
 import type { Emotion } from "../lib/types.ts";
 
 // Scoped to the current app view tree. Neither storage nor other overlays
@@ -24,6 +27,7 @@ export interface MascotProps {
   dim?: boolean;
   intensity?: number;
   entryFront?: boolean;
+  immediateOutfit?: boolean;
 }
 
 // Keep the neutral front drawing during the whole cold start, including any
@@ -33,7 +37,15 @@ const cover = (outfit: Outfit, px: 384 | 576) => outfit === "labcoat"
   ? px === 384 ? entry384 : entry576
   : previews["../mascot/rig/registered/" + outfit + "-" + px + ".png"];
 
-function OpeningPortrait({outfit, onMissing}: {outfit: Outfit; onMissing: () => void}) {
+// A device without WebGL must use the *same* cut and registered expression.
+// Vite fingerprints each URL. Only the expression that is actually shown is fetched.
+const stills = import.meta.glob<string>("../mascot/rig/rests/*.webp", { eager:true, import:"default" });
+function alignedStill(k:Outfit, emotion:Emotion) {
+  const plate = emotion === "idle" ? cover(k,384) : stills["../mascot/rig/rests/"+k+"-"+emotion+".webp"];
+  return [plate,cover(k,384), ...posterPaths(k,emotion)].filter(Boolean);
+}
+
+function OpeningPortrait({outfit, onMissing, voiceLevel, afterLine, emotion}: Pick<MascotProps,"outfit"|"voiceLevel"|"afterLine"> & {emotion?:Emotion} & {onMissing: () => void}) {
   const slot = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const img = new Image();
@@ -48,14 +60,40 @@ function OpeningPortrait({outfit, onMissing}: {outfit: Outfit; onMissing: () => 
     let backup = 0;
     img.onerror = () => {
       if (++backup === 1) img.src = cover(outfit, large ? 384 : 576);
-      else if (backup === 2) img.src = frontUrl;
+      else if (backup === 2) img.src = stills["../mascot/rig/rests/"+outfit+"-listening.webp"];
       else onMissing();
     };
     img.setAttribute("fetchpriority", "high");
-    img.src = cover(outfit, large ? 576 : 384);
+    img.src = emotion && emotion !== "idle" ? alignedStill(outfit, emotion)[0] : cover(outfit, large ? 576 : 384);
+    if (img.complete && img.naturalWidth) slot.current?.replaceChildren(img);
     return () => { img.onload = img.onerror = null; };
-  }, [outfit]);
-  return <span ref={slot} className="mascot-poster" aria-hidden="true" />;
+  }, [outfit, emotion]);
+  // A cold, lost or unavailable GPU must not freeze an audible sentence.
+  // Override only the registered mouth, leaving the chosen garment intact.
+  const lips = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const c = lips.current;
+    const g = c?.getContext("2d");
+    if (!g || !c) return;
+    const strip = new Image();
+    let raf = 0, last = -1;
+    const draw = () => {
+      const tile = speechFrame(voiceLevel, afterLine);
+      if (last !== tile) {
+        g.drawImage(strip, tile % 10 * 36, Math.floor(tile / 10) * 30, 36, 26, 0, 0, 36, 26);
+        last = tile;
+      }
+      if (!afterLine) raf = requestAnimationFrame(draw);
+    };
+    strip.onload = draw;
+    strip.src = mouthStrip;
+    return () => { strip.onload = null; cancelAnimationFrame(raf); };
+  }, [voiceLevel, afterLine]);
+  return <>
+    <span ref={slot} className="mascot-poster" aria-hidden="true" />
+    {(voiceLevel || afterLine) && <canvas ref={lips} width={36} height={26} aria-hidden="true"
+      style={{position:"absolute",left:"46.09375%",top:"45.833333%",width:"9.375%",height:"6.770833%"}} />}
+  </>;
 }
 
 function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "outfit" | "emotion" | "nextEmotion"> & {
@@ -78,7 +116,7 @@ function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "out
     let stale = false;
     // 화면을 먼저 비우지 않는다. 다 읽은 새 그림만 한 번에 교체하고, 늦은 이전 응답은 버린다.
     void (async () => {
-      for (const path of posterPaths(outfit, emotion)) {
+      for (const path of alignedStill(outfit, emotion)) {
         if (stale) return;
         const staged = warm.current?.path === path ? warm.current.image : null;
         const img = staged ?? new Image();
@@ -114,7 +152,7 @@ function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "out
   useEffect(() => {
     warm.current = null;
     if (!nextEmotion || nextEmotion === emotion) return;
-    const path = posterPaths(outfit, nextEmotion)[0];
+    const path = alignedStill(outfit, nextEmotion)[0];
     const image = new Image();
     image.src = path;
     warm.current = { path, image };
@@ -127,29 +165,53 @@ function Poster({ outfit, emotion, nextEmotion, freeze }: Pick<MascotProps, "out
 }
 
 export default function Mascot({
-  emotion, nextEmotion, outfit, entryFront = false, talking = false, voiceLevel, listenLevel, presenting, afterLine, size = 132, reduced, dim, intensity = 1,
+  emotion: requested, nextEmotion, outfit, entryFront = false, immediateOutfit = false, talking = false, voiceLevel, listenLevel, presenting, afterLine, size = 132, reduced, dim, intensity = 1,
 }: MascotProps) {
   const host = useRef<HTMLDivElement>(null);
+  const attention = useRef(restAttention());
+  const responsive = (immediateOutfit || presenting) && !reduced;
+  useLayoutEffect(() => {
+    const surface = host.current?.parentElement;
+    if (!responsive || !surface) return;
+    attention.current = restAttention();
+    return observeTouch(surface,attention.current);
+  }, [responsive]);
   const handoff = useContext(WardrobeHandoff);
-  const [seed] = useState(() => reduced || presenting || typeof WebGL2RenderingContext === "undefined"
+  const [seed] = useState(() => immediateOutfit || reduced || presenting || typeof WebGL2RenderingContext === "undefined"
     ? undefined : handoff?.current);
   const from = useRef(seed);
   const [settled, setSettled] = useState(false);
   useLayoutEffect(() => {
     if (handoff) handoff.current = outfit;
   }, [handoff, outfit]);
-  const paintStill = useRef<((look: Pick<MascotProps, "outfit" | "emotion">) => void) | null>(null);
-  const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity });
+  const paintStill = useRef<((look: Pick<MascotProps, "outfit" | "emotion" | "afterLine">) => void) | null>(null);
   const [ready, setReady] = useState(false);
+  const [missingArt, setMissingArt] = useState<Outfit>();
   const [failed, setFailed] = useState(false);
+  // A still has no motion clock. Respect reduced motion with a single
+  // return to the previous image, and cancel it when a new cue arrives.
+  const prior = useRef<Emotion>("idle");
+  const [expired, setExpired] = useState<Emotion | null>(null);
+  const cue = afterLine ? "idle" : requested;
+  const staticFace = failed || (reduced && ready);
+  const emotion = staticFace && expired === cue ? prior.current : cue;
+  useLayoutEffect(() => {
+    setExpired(null);
+    if (!isSmile(cue)) prior.current = cue;
+    else if (staticFace) {
+      const timer = window.setTimeout(() => setExpired(cue), 1000 * (smileHold + smileReturn / 2));
+      return () => window.clearTimeout(timer);
+    }
+  }, [cue, staticFace]);
+  const state = useRef({ emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity });
 
   useLayoutEffect(() => {
     state.current = { emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity };
   }, [emotion, outfit, talking, voiceLevel, listenLevel, presenting, afterLine, intensity]);
 
   useLayoutEffect(() => {
-    if (reduced) paintStill.current?.({ outfit, emotion });
-  }, [reduced, outfit, emotion]);
+    if (reduced) paintStill.current?.({ outfit, emotion, afterLine });
+  }, [reduced, outfit, emotion, afterLine]);
 
   useEffect(() => {
     setFailed(false);
@@ -165,13 +227,14 @@ export default function Mascot({
     const read = () => {
       const { voiceLevel: track, ...pose } = state.current;
       const level = track?.current ?? 0;
-      return { ...pose, entryFront, level, round: track?.round, aperture: track?.aperture,
+      return { ...pose, attention: responsive ? attention.current : undefined, entryFront, level, round: track?.round, aperture: track?.aperture,
         voiceDriven: !!track, talking: track ? level > 0.045 : pose.talking };
     };
     const reveal = (ok: boolean) => {
       if (signal.aborted) return;
       from.current = undefined;
       setSettled(true);
+      setFailed(!ok);
       setReady(ok);
     };
     const start = () => {
@@ -179,9 +242,10 @@ export default function Mascot({
       void import("../mascot/animate.ts")
         .then(async ({ mount, still }) => {
           if (signal.aborted) return;
-          if (!reduced) return mount(slot, read, signal, reveal, from.current);
+          if (!reduced) return mount(slot, read, signal, reveal, from.current, immediateOutfit);
           const paint = await still(slot, signal);
-          if (!paint || signal.aborted) return;
+          if (signal.aborted) return;
+          if (!paint) { reveal(false); return; }
           paintStill.current = paint;
           paint(state.current);
           reveal(true);
@@ -203,14 +267,15 @@ export default function Mascot({
       observer.disconnect();
       abort();
     };
-  }, [reduced, entryFront]);
+  }, [reduced, entryFront, immediateOutfit, responsive]);
 
   return (
-    <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size }} data-wardrobe={outfit}
+    <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size, pointerEvents: responsive ? "auto" : undefined, touchAction: responsive ? (presenting ? "pinch-zoom" : "pan-y pinch-zoom") : undefined, cursor: responsive ? "grab" : undefined }} data-wardrobe={outfit}
       role="img" aria-label={"용순이, " + LABEL[emotion]}>
-      {!ready && (failed ?
+      {!ready && (missingArt === outfit ?
         <Poster outfit={outfit} emotion={emotion} nextEmotion={nextEmotion} freeze={host} /> :
-        <OpeningPortrait outfit={!reduced && !settled && seed ? seed : outfit} onMissing={() => setFailed(true)} />)}
+        <OpeningPortrait emotion={failed && !afterLine && (!voiceLevel || reduced) ? emotion : undefined}
+          afterLine={afterLine} voiceLevel={reduced ? undefined : voiceLevel} outfit={!reduced && !settled && seed ? seed : outfit} onMissing={() => setMissingArt(outfit)} />)}
       <div className="mascot-rig" style={{ visibility: ready ? "visible" : "hidden" }} ref={host} aria-hidden="true" />
     </div>
   );
@@ -220,13 +285,14 @@ export const LABEL: Record<Emotion, string> = {
   idle: "기본",
   listening: "듣는 중",
   nod: "끄덕",
-  praise: "칭찬",
-  cheer: "응원",
+  proud: "뿌듯함",
+  praise: "활짝 칭찬",
+  cheer: "환호",
   thinking: "생각 중",
   worried: "걱정",
   surprised: "놀람",
   question: "질문",
-  professor: "교수님 모드",
+  professor: "진지한 심사",
   encourage: "격려",
   sleepy: "졸림",
   shy: "수줍은 미소",
@@ -238,7 +304,7 @@ export const LABEL: Record<Emotion, string> = {
 function Placeholder({ emotion }: { emotion: Emotion }) {
   const id = useId();
   const INK = "#2a2340";
-  const happy = emotion === "praise" || emotion === "cheer" || emotion === "encourage";
+  const happy = emotion === "proud" || emotion === "praise" || emotion === "cheer" || emotion === "encourage";
   const eyes = (() => {
     if (emotion === "sleepy") return <path d="M42 63 q7 5 14 0 M64 63 q7 5 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
     if (happy) return <path d="M42 65 q7 -8 14 0 M64 65 q7 -8 14 0" stroke={INK} strokeWidth="2.8" fill="none" strokeLinecap="round" />;

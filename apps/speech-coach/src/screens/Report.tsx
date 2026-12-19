@@ -1,3 +1,4 @@
+import { dialogueEnded } from "../mascot/smile.ts";
 import { wardrobeFor } from "../lib/wardrobe.ts";
 import { LiveVisual } from "../components/VisualReport.tsx";
 import RecordingPlayer from "../components/RecordingPlayer.tsx";
@@ -150,16 +151,25 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </header>
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot outfit={wardrobeFor(stage.level, "report")} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
-            afterLine={!!utt && v.index === utt.lines.length - 1 && !v.pending && !v.speaking && !talking}
+          <Mascot immediateOutfit outfit={wardrobeFor(stage.level, "report")} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+            afterLine={dialogueEnded(v, talking, utt?.lines.length ?? 0)}
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={140} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
             {utt && s.voiceOn && s.voiceVolume > 0 && <button type="button" className="btn small" onClick={() => {
               if (v.pending || v.speaking) v.halt();
               else { unlockAudio(); v.playLines(utt.lines, stage.level); }
-            }}>{v.pending || v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
+            }}>{v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
+            {s.voiceOn && s.voiceVolume>0 && (v.unavailable || v.source==="text" || v.source==="browser") &&
+              <p className="small" role="status">{v.unavailable || v.source==="text" ? "자막만 표시 · 설정에서 목소리 연결을 확인해 주세요." : "기기 음성으로 재생"}</p>}
           </div>
+        </div>
+        <div className="action-strip" aria-label="복습">
+        <div className="report-row">
+          <button className="btn primary report-redo" onClick={() => go({name:"live", missionId:rec.missionId, reprise:{talkId:rec.talkId, personaId:rec.personaId}})}>다시 연습</button>
+        {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
+        </div>
+        {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
         </div>
         <ul className="rings" aria-label="영역별 점수">
           {rec.axes.map((a) => (
@@ -178,14 +188,33 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       )}
 
       <MemoryNotice app={app} onOpen={v.halt} />
-      <section className="card">
-        <h2>무엇을 쟀나</h2>
-        <ReportFiles rec={rec} />
-        {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
-        {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
+      <section className="card report-actions" aria-label="복습">
         <p className="muted small">
           {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.micAvailable && rec.summary.volumeAvailable !== false ? `${rec.summary.speakingSec}초` : "못 잼"} · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
         </p>
+        <ReportFiles rec={rec} />
+      </section>
+      {rec.findings.length > 0 && (
+        <section className="card">
+          <h2>고칠 점</h2>
+          <ul className="findings">
+            {rec.findings.slice(0, 5).map((f, k) => {
+              const c = critiqueById(f.id);
+              return (
+                <li key={k}>
+                  <span className={`sev ${f.severity}`}>{f.severity}</span>
+                  <div>
+                    <p>{f.note}</p>
+                    {c && <p className="muted small">{c.fix[0]}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      <details className="card score-sheet">
+        <summary>무엇을 쟀나 · 항목별 점수</summary>
         <p className="muted small">총점은 내지 않아요. 항목마다 문턱 안이면 100이고, 못 잰 항목은 빼요.</p>
         {rec.axes.map((a) => (
           <div key={a.axis} className="axis">
@@ -216,28 +245,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
             </table>
           </div>
         ))}
-      </section>
-
-      {rec.findings.length > 0 && (
-        <section className="card">
-          <h2>고칠 점</h2>
-          <ul className="findings">
-            {rec.findings.slice(0, 5).map((f, k) => {
-              const c = critiqueById(f.id);
-              return (
-                <li key={k}>
-                  <span className={`sev ${f.severity}`}>{f.severity}</span>
-                  <div>
-                    <p>{f.note}</p>
-                    {c && <p className="muted small">{c.fix[0]}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
+      </details>
       <LiveVisual app={app} rec={rec} key={rec.id} />
       {rec.qa.length > 0 && (
         <section className="plain">

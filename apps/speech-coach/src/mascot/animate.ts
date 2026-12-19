@@ -11,10 +11,12 @@ export async function still(host: HTMLDivElement, signal: AbortSignal) {
   if (signal.aborted) { art.dispose(); return; }
   signal.addEventListener("abort", () => art.dispose(), { once: true });
   art.resize(384);
-  return ({ outfit, emotion }: Pick<Signal, "outfit" | "emotion">) => {
+  return ({ outfit, emotion, afterLine }: Pick<Signal, "outfit" | "emotion" | "afterLine">) => {
     if (signal.aborted) return;
     const weights = OUTFITS.map(k => Number(k === outfit));
-    const canvas = art.present(stillExpression(emotion), null, weights);
+    const pose = stillExpression(emotion);
+    if (afterLine) pose.form = pose.smile = pose.mouth = 0;
+    const canvas = art.present(pose, null, weights);
     if (host.firstChild !== canvas) host.replaceChildren(canvas);
   };
 }
@@ -26,6 +28,7 @@ export async function mount(
   signal: AbortSignal,
   showRig: (ready: boolean) => void,
   from?: Outfit,
+  immediateOutfit = false,
 ) {
   const frontEntry = !!current().entryFront || (!!from && from !== current().outfit);
   if (frontEntry) await frontPlate().catch(() => undefined);
@@ -48,6 +51,7 @@ export async function mount(
   let stopped = false;
   let ready = false;
   let entryAge = 0;
+  let slowFrames = 0;
   function render(at: number) {
     if (stopped || document.hidden || !visible) return;
     if (!last || at - last >= interval - 1) {
@@ -65,7 +69,13 @@ export async function mount(
       last = at;
       try {
         const { pose, dynamics, weights } = frame;
-        const shown = renderer.present(pose, frontEntry && !ready ? null : dynamics, weights);
+        // Ignore startup and isolated stalls. Once sustained under 15 fps,
+        // reduce mesh work for this mount, never the audio or simulation clock.
+        if (state.attention && slowFrames < 4)
+          slowFrames = entryAge > .45 && elapsed > .067 ? slowFrames+1 : 0;
+        if (slowFrames >= 4) pose.sparse = true;
+        const shown = renderer.present(pose, frontEntry && !ready ? null : dynamics,
+          immediateOutfit ? OUTFITS.map(k => Number(k === state.outfit)) : weights);
         if (host.firstChild !== shown) host.replaceChildren(shown);
       } catch {
         fail();

@@ -1,10 +1,11 @@
 // 공용 타입 — 앱 전체가 같이 쓴다.
 
-/** 기존 12종 + 시트에서 구분하는 연습 전후 표정 */
+/** 연습과 피드백에 쓰는 표정 16종 */
 export const EMOTIONS = [
   "idle",
   "listening",
   "nod",
+  "proud",
   "praise",
   "cheer",
   "thinking",

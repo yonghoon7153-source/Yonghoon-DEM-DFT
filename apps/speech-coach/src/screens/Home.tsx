@@ -1,3 +1,4 @@
+import { dialogueEnded } from "../mascot/smile.ts";
 import { forHome } from "../lib/wardrobe.ts";
 import { OPENING_BEATS, speechOptions } from "../lib/relationship.ts";
 import { localPrep, pickPrep } from "../lib/loop.ts";
@@ -56,7 +57,7 @@ export default function Home({ app }: { app: AppApi }) {
     update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5), lastRemindDate: utt.key.startsWith("remind_") ? today : d.lastRemindDate }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const voiceAction = v.pending || v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기";
+  const voiceAction = v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기";
   const source = v.unavailable ? "text" : v.source;
   const sourceLabel = source === "recorded" ? "하은 녹음" : source === "browser" ? "기기 음성"
     : source === "text" ? "자막만 표시" : "";
@@ -67,11 +68,7 @@ export default function Home({ app }: { app: AppApi }) {
     <>
       <header className="top">
         <h1><img className="lab-mark" src="icons/icon.svg" width="40" height="40" alt="" />오늘의 연습</h1>
-        <button className="icon-btn" aria-label="설정" onClick={() => go({ name: "settings" })}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm8 3-2 1 .5 2.3-2 2-2.3-.5L13 20h-2l-1.2-2.2-2.3.5-2-2L6 14l-2-2 2-1-.5-2.3 2-2 2.3.5L11 4h2l1.2 2.2 2.3-.5 2 2L18 10z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          </svg>
-        </button>
+        <time className="day-mark" dateTime={today}>{Number(today.slice(5,7))}월 {Number(today.slice(-2))}일 {WD[new Date(today + "T12:00:00").getDay()]}요일</time>
       </header>
 
       <section className="stage" aria-label="용순이">
@@ -98,8 +95,8 @@ export default function Home({ app }: { app: AppApi }) {
           </div>
         </div>
         <div className="stage-cast">
-          <Mascot entryFront outfit={forHome(stage.level, doneToday)} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
-            afterLine={!!utt && v.index === utt.lines.length - 1 && !v.pending && !v.speaking && !talking}
+          <Mascot immediateOutfit entryFront outfit={forHome(stage.level, doneToday)} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+            afterLine={dialogueEnded(v, talking, utt?.lines.length ?? 0)}
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
@@ -143,6 +140,8 @@ export default function Home({ app }: { app: AppApi }) {
         <h2><LabIcon name="prep" size={28} /><span>{prep.topic ? `오늘은 ${prep.topic} 설명 어때요` : "오늘 준비"}</span></h2>
         {prep.why && <p className="muted small">{prep.why}</p>}
         <p>{prep.summaryMission}</p>
+        <details className="prep-notes">
+          <summary>예상 질문 {prep.questions.length}개와 준비 메모</summary>
         <ol className="prep-q">
           {prep.questions.map((q) => (
             <li key={q}>{q}</li>
@@ -150,6 +149,7 @@ export default function Home({ app }: { app: AppApi }) {
         </ol>
         {prep.recheck && <p className="recheck">{prep.recheck}</p>}
         <p className="muted small">{prep.source === "nightly" ? "어젯밤 PC 에서 준비했어요." : "PC 의 밤 준비가 없어서 이 기기 기록으로 준비했어요."}</p>
+        </details>
       </section>
 
       <section className="plain">

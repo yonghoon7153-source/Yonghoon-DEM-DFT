@@ -53,3 +53,11 @@ export function openingCue(d: AppData, level: number, choice?: Opening): { text:
   }
   return { text: casual && beat.casual ? beat.casual : beat.polite, emotion: beat.face };
 }
+
+// A reviewer listens for the claim and evidence. Respect the existing speech consent.
+export function reviewerCue(d: AppData, level: number, choice?: Opening): {text:string; emotion:Emotion} {
+  const casual=level>=4 && speechOptions(d).banmal;
+  if(choice==="question")return {emotion:"question", text:casual?"첫 질문이 연구의 핵심과 어떻게 이어질까?":"첫 질문이 연구의 핵심과 어떻게 이어질까요?"};
+  if(choice==="conclusion")return {emotion:"thinking", text:casual?"그 결론을 뒷받침하는 근거에 집중해 볼게.":"그 결론을 뒷받침하는 근거에 집중해 볼게요."};
+  return {emotion:"professor",text:casual?"기존 연구와 다른 점을 한 문장으로 들려줘.":"기존 연구와 다른 점을 한 문장으로 들려주세요."};
+}

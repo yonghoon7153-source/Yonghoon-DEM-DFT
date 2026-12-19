@@ -61,7 +61,7 @@ for (const [part, cell] of Object.entries(ink)) {
   occupied.push(cell);
 }
 assert.equal(Object.keys(style).length, 8);
-const posters = [...Object.keys(style), "nod", "thinking", "surprised", "question", "professor", "encourage", "sleepy"];
+const posters = [...Object.keys(style), "proud", "nod", "thinking", "surprised", "question", "professor", "encourage", "sleepy"];
 for (const outfit of outfits) {
   assert.ok(group["04 " + outfit]?.length && layers[outfit + "_lining"], outfit);
   for (const pose of posters) {

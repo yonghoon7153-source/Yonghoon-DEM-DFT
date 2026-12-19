@@ -1,0 +1,129 @@
+/* Daily practice, pocket layout. Preserve legibility and the tap floor. */
+.app { padding-bottom: calc(100px + var(--safe-b)); }
+.screen { gap: 12px; }
+.screen .top { padding-top: calc(8px + var(--safe-t)); min-height: calc(52px + var(--safe-t)); }
+.day-mark, .ledger-count { font-weight: 760; color: var(--mint-dark); font-size:.94rem }
+.screen .card, .screen-home .plain, .screen-settings .plain, .screen-history .plain {
+ border-radius: 20px; padding: 13px 14px 15px;
+}
+.screen .stage { border-radius: 23px; }
+.stage-stats { padding: 6px 4px; }
+.stage-next { padding: 5px 7px 7px; }
+.stage-talk { padding: 9px 10px 11px 0; gap: 7px; }
+.stage-cast { min-height: 165px; }
+.stage-cast .mascot { margin-right: -1.5%; }
+.mission { gap: 7px; }
+.screen-home .mission h2 { margin:0; }
+.prep-notes { margin-top: 8px; padding: 0; }
+.screen .card:has(>summary), .screen .history-panel, .screen .score-sheet { padding-block: 5px 8px; }
+.tabbar { grid-template-columns: repeat(5,minmax(0,1fr)); bottom: calc(8px + var(--safe-b)); }
+.tabbar button { min-width: 44px; padding-inline: 0; }
+.screen-live .mission { grid-template-columns: 1fr; gap: 4px; }
+.screen-live .mission .meta { grid-row: 1; }
+.screen-live .mission h2 { margin-bottom: 0; }
+.audience .seg, .talk-options .seg {
+ display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
+}
+.screen-live .seg button { padding-inline:4px; word-break:keep-all; overflow-wrap:anywhere; }
+.audience .muted, .talk-options .muted { margin-top: 8px; }
+.opening-cue { margin: 8px 0 -4px; padding: 8px 9px 0; gap: 8px; border-radius: 15px; background: #e0f6f0; }
+.opening-cue .mascot { align-self: end; max-width: 33%; }
+.cue-copy { min-width:0; padding-bottom:8px; }
+.cue-copy .btn { margin-top: 7px; border:1px solid var(--frame); border-radius:20px; background:#fffdf5; padding-inline:10px; }
+.screen-live .talk-options details { margin-bottom: 4px; }
+.screen-live .talk-options .seg[aria-label="첫 문장 방식"] { margin-top: 10px; }
+.start-bar {
+ position:sticky; z-index:5; bottom:calc(7px + var(--safe-b));
+ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+ gap:6px 8px; background:var(--paper); border:2px solid var(--stroke);
+ box-shadow:0 -8px 20px #1b47552b,0 4px var(--stroke);
+ padding:8px 10px 12px; border-radius:21px;
+}
+.start-bar p { grid-column: 1/-1; text-align: center; color:var(--mut); font-weight:760; margin:0; }
+.start-bar .btn { padding-inline:6px; margin:0; min-height:48px; }
+.app:has(.start-bar) { padding-bottom:calc(14px + var(--safe-b)); }
+.screen-live :is(button,input,textarea,summary) {scroll-margin-bottom:80px;}
+.live-actions .btn { min-height:52px }
+.session-status h1 { margin-bottom:3px; }
+.live .audio-mode {background: radial-gradient(ellipse at 50% 40%,#38736f,#143347 78%); }
+.live-info > p { padding:6px; }
+.live-info .qcard { margin-top: 0; }
+.screen-report .rings { padding-block:8px; }
+.report-row { display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; }
+.report-row > .btn, .report-row > .recording-player { flex: 1 1 112px; min-width:0; margin:0; }
+.report-row .recording-player .btn { width:100%; margin:0; font-size:1rem; }
+.report-row .recording-player:has([aria-expanded=true]) {flex-basis:100%;}
+.report-actions .muted { margin-top:10px; }
+.report-actions > details { padding:0; }
+.ledger .list { margin-bottom:0; }
+.ledger .list li { display:grid; grid-template-columns:1fr auto; padding: 8px 0; }
+.ledger .list li > .link { display:flex; flex-direction:column; gap:5px; padding:4px 0; min-width: 0; }
+.ledger .list .link b { color:var(--ink); font-size:1.05rem; }
+.link-more { display:inline-block; font-size:.93rem; margin-left:6px; color:var(--link); }
+.ledger .recording-player { grid-row:2; grid-column:1/-1; margin:0; }
+.ledger .btn.ghost { grid-column:2;grid-row:1; }
+.ledger .empty { padding:3px 0; }
+.empty-start { margin-top:12px; width:100%; }
+.history-panel > .card { margin:0; border:0; padding:3px; box-shadow:none; }
+.history-panel > .card > h2:first-child { display:none; }
+.history-panel > summary,.score-sheet > summary { font-family:var(--title); font-size:1.14rem; font-weight:400; }
+.history-panel[open]>summary, .score-sheet[open]>summary { border-bottom:1px solid var(--line); margin-bottom:8px; }
+.tip-tools .field { margin: 0 0 8px; }
+.tip-tools input { width:100%; }
+.tip-cats { display:grid; gap:6px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.tip-cats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.tip-cats button { min-width:44px; min-height:46px; padding:5px 2px; background:var(--paper); border:1.5px solid var(--stroke); border-radius:14px; font-size:.94rem; line-height:1.28; font-weight:770; word-break:keep-all; box-shadow:0 2px var(--stroke); }
+.tip-cats button[aria-pressed=true]{ background:var(--mint); box-shadow:inset 0 -3px #62ccb2,0 2px var(--stroke); }
+.server-voice .row .btn { flex: 1 1 110px; padding-inline:4px; }
+.screen-tips .tips.grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:9px; }
+.screen-tips .tips.grid li { padding:11px 13px; }
+.screen-tips details {background:var(--paper); padding:3px 12px 6px; border:1px solid var(--frame); border-radius:14px; margin-block: 8px;}
+.screen-tips summary { justify-content:flex-start; }
+.screen-tips .tag {margin-left:auto; white-space:nowrap;}
+@media (max-width: 360px){
+ .app {padding-inline:calc(9px + var(--safe-l)) calc(9px + var(--safe-r));}
+ .screen {gap:10px;}
+ .screen .card,.screen-settings .plain,.screen-history .plain { padding:11px 11px 13px; }
+ .screen .history-panel,.screen .score-sheet { padding-block:4px 6px; }
+ .screen-home .stage-cast {min-height:156px;}
+ .screen .stage-talk {padding:6px 7px 8px 0;}
+ .tip-cats {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+ .settings-body .field .small { min-width:0; }
+ .day-mark {font-size:.9rem;}
+ .tabbar { width:calc(100% - 12px - var(--safe-l) - var(--safe-r));gap:2px;}
+}
+@media (max-height:460px) { .start-bar { position:static; } }
+@media (prefers-reduced-motion:reduce) { .tabbar button { transition:none; } }
+
+
+/* Keep the home stage spacious. Reserve a thumb path for the actions that move practice on. */
+@media(min-width:361px) {
+ .screen-home {gap:16px}
+ .screen-home .stage-stats {padding:10px 6px}
+ .screen-home .stage-talk {gap:9px;padding-block:12px}
+ .screen-home .mission {gap:10px;padding:16px 18px 19px}
+}
+.visually-off {position:absolute; width:1px; height:1px; padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.preflight {
+ grid-column:1/-1; background:#e6f6ed; border:1px solid #aacbc4; color:#23574f;
+ font-size:.915rem; font-weight:770; border-radius:12px; min-height:44px; padding:3px 4px;
+ display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.28;
+}
+.start-bar {padding-top:6px;gap:6px 8px;}
+.action-strip {padding:12px 12px 15px;border-top:2px solid var(--stroke); background:var(--paper);}
+.action-strip .report-row {align-items:stretch}
+.action-strip .report-row .btn {min-height:46px}
+.action-strip .report-row .recording-player {display:flex; flex-direction:column; justify-content:center;}
+.action-strip .report-row .recording-player .btn:first-child {flex-grow:1;}
+.action-strip p {margin-block:9px 0;}
+.screen-live :is(input,button,textarea,summary) {scroll-margin-bottom:56px;}
+@media(max-height:526px){.start-bar{position:static}}
+
+.preflight {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+.preflight .stt-hint {display:inline-block;}
+@media(max-width:350px) and (max-height:640px) {
+ .screen-report .stage-talk {gap:6px;}
+ .screen-report .bubbles {gap:6px;}
+ .screen-report :is(.bubble:not(.typing), .bubble-measure) {padding-block:5px;}
+ .screen-report .action-strip {padding-top:7px;}
+}

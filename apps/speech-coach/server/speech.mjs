@@ -3,11 +3,12 @@ export const DEFAULT_VOICE_NAME = "하은";
 export const MODELS = ["ssfm-v31", "ssfm-v30", "ssfm-v21"]; // 문서 enum (text-to-speech · compose 공통)
 export const PRESETS = ["normal", "sad", "happy", "angry", "whisper", "toneup", "tonedown"]; // 문서 EmotionEnum
 
-// ── 감정 키 · 단계 → 파라미터 (docs/06의 내부 신호 15종) ──
+// ── 감정 키 · 단계 → 파라미터 (docs/06의 내부 신호 16종) ──
 export const EMO = {
   idle: ["normal", 1.0],
   listening: ["normal", 0.9],
   nod: ["normal", 1.0],
+  proud: ["happy", 0.82],
   praise: ["happy", 1.0],
   cheer: ["happy", 1.3],
   thinking: ["tonedown", 0.8],

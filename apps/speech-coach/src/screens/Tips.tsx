@@ -1,7 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AXIS_LABEL, CRITIQUES, TIPS, type Axis } from "../data/kb.ts";
 
 export default function Tips({ focus }: { focus?: string }) {
+  const [axis, setAxis] = useState<Axis | null>(() => CRITIQUES.find(c=>c.id===focus)?.axis ?? null);
+  const [filter, find] = useState("");
+  const clean = (s:string)=>s.toLowerCase().replace(/\s+/g,"");
+  const query = clean(filter);
+  const hints = TIPS.filter(t=>clean(t.title+t.body).includes(query));
+  const results = CRITIQUES.filter(c=>clean([c.title,c.why,c.heard,...c.fix].join("")).includes(query));
+  const categories: Axis[] = ["delivery", "nonverbal", "content", "qa"];
   useEffect(() => {
     if (focus) document.getElementById(`c-${focus}`)?.scrollIntoView({ block: "start" });
   }, [focus]);
@@ -10,24 +17,33 @@ export default function Tips({ focus }: { focus?: string }) {
       <header className="top">
         <h1>팁북</h1>
       </header>
-      <section className="plain">
+      <div className="tip-tools">
+        <label className="field">
+          <input type="search" placeholder="궁금한 점 검색 · 속도, 시선, 답변…" aria-label="팁 검색" value={filter} onChange={e=>find(e.target.value)}/>
+        </label>
+        <div className="tip-cats" role="group" aria-label="팁 분류">
+          {[null,...categories].map(a=><button key={a??"all"} aria-pressed={!query && axis===a} onClick={()=>{find("");setAxis(a)}}>{a ? AXIS_LABEL[a] : "전체"}</button>)}
+        </div>
+      </div>
+      {query && <div className="row between"><span role="status">{results.length+hints.length ? "검색 결과 "+(results.length+hints.length)+"개" : "일치하는 팁이 없어요."}</span><button className="btn small" onClick={()=>find("")}>검색 지우기</button></div>}
+      {(query || !axis) && hints.length > 0 && <section className="plain">
         <h2>발표 팁</h2>
         <ul className="tips grid">
-          {TIPS.map((t) => (
+          {hints.map((t) => (
             <li key={t.title}>
               <b>{t.title}</b>
               <p className="small">{t.body}</p>
             </li>
           ))}
         </ul>
-      </section>
-      {(["delivery", "nonverbal", "content", "qa"] as Axis[]).map((ax) => (
+      </section>}
+      {categories.filter(a=>query?results.some(c=>c.axis===a):(!axis||a===axis)).map((ax) => (
         <section className="plain" key={ax}>
           <h2>{AXIS_LABEL[ax]}에서 듣는 지적</h2>
-          {CRITIQUES.filter((c) => c.axis === ax).map((c) => (
+          {results.filter((c) => c.axis === ax).map((c) => (
             <details key={c.id} id={`c-${c.id}`} open={focus === c.id}>
               <summary>
-                {c.title} {c.auto ? <small className="tag">앱이 잼</small> : <small className="tag soft">사람이 봄</small>}
+                {c.title} {c.auto ? <small className="tag">자동 측정</small> : <small className="tag soft">직접 확인</small>}
               </summary>
               <p className="quote">“{c.heard}”</p>
               <p className="small">{c.why}</p>

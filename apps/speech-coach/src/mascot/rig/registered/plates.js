@@ -4,6 +4,7 @@ const vert = '#version 300 es\n'+String.raw`
 precision highp float;
 layout(location=0) in vec4 flow;
 uniform vec4 param;  // angle, centre, N, reference width
+uniform vec4 torso;
 uniform vec4 head;   // pitch, roll radians, body, breath
 uniform vec4 tail;   // mid xy, tip xy
 uniform vec4 lock;   // curl xy and relative xy
@@ -75,12 +76,15 @@ void main(){
  vec2 delta=(v-vec2(632.,592.))/.954;
  offset+=L*vec2((ca-1.)*delta.x-sa*delta.y+sa*34.,sa*delta.x+(ca-1.)*delta.y);
  offset.x+=sa*(164.*pony*wt+arm*80.);
- float torso=ramp(630.,810.,y)*ramp(1254.,850.,y);
- offset.x+=head.z*2.25*(L+torso)+xh*head.w*.012*torso;
- offset.y-=up*(.91*L+torso)+2.9*head.w*torso*ramp(173.,356.,abs(xh));
- offset.y+=xh*head.z*.0023*torso;
+ float chestWeight=ramp(630.,810.,y)*ramp(1254.,850.,y);
+ offset.x+=head.z*2.25*(L+chestWeight)+xh*head.w*.012*chestWeight;
+ offset.y-=up*(.91*L+chestWeight)+2.9*head.w*chestWeight*ramp(173.,356.,abs(xh));
+ offset.y+=xh*head.z*.0023*chestWeight;
  offset.x+=lead.w*bump(x,540.,612.,730.,820.)*bump(y,947.,1110.,1190.,1265.);
  v+=offset*.954;
+ // One continuous upper-body transform. Never articulate sleeves separately.
+ v.x+=torso.x*clamp((1254.-v.y)/510.,0.,1.);
+ v.y+=torso.y*min(1.,(1254.-v.y)/434.);
  uf=f-v;um=m-v;us=s-v;
  gl_Position=vec4(v.x/627.-1.,1.-v.y/627.,0.,1.);
 }
@@ -96,6 +100,8 @@ uniform vec4 param;
 uniform vec4 control;
 uniform vec4 eyelid; // gaze and aperture
 uniform vec4 face;
+uniform vec4 expression; // left/right brow, concern, blush
+uniform vec4 articulation; // lip gathering
 in vec2 uf;
 in vec2 um;
 in vec2 us;
@@ -180,7 +186,7 @@ vec4 moveEye(sampler2D page,vec2 p,vec4 col,int which){
  float above=min(top+lash,base-.05);
  float gazelim=ramp(above+1.2,above+9.5,y)*ramp(base-1.6,base-9.,y)*ramp(.17,.305,u)*ramp(.997,.94,u);
  if(gazelim>0. && dot(eyelid.xy,eyelid.xy)>0.00000001){
-   vec2 delta=vec2(eyelid.x*(10.2-(far?float(which)*.88:0.)),eyelid.y*(-7.));
+   vec2 delta=vec2(eyelid.x*(15.2-(far?float(which)*.88:0.)),eyelid.y*(-10.));
    vec4 moved=tex(page,p-delta);
    col.rgb=mix(col.rgb,moved.rgb,gazelim);
  }
@@ -188,7 +194,7 @@ vec4 moveEye(sampler2D page,vec2 p,vec4 col,int which){
  float travel=clamp(blink*1.051,0.,1.);
  float baseLine=mix(endpt[eye].x,endpt[eye].y,u);
  float delight=clamp(face.x,0.,1.);
- float shut=baseLine+(16.8-26.*delight)*sq+weight*(4.5+2.0*bell(u,.45,.25));
+ float shut=baseLine+(16.8-34.*delight)*sq+weight*(4.5+2.0*bell(u,.45,.25));
  float lid=mix(above,shut,travel);
  float cheek=mix(base,shut,travel);
  float width=mix(lash,(5.8+3.*bell(u,.28,.17)-ramp(.65,.98,u)*2.9)*weight,travel);
@@ -258,28 +264,56 @@ vec4 moveMouth(sampler2D page,vec2 p,vec4 col,int which){
  vec2 l=p-lip[which];l.y-=l.x*(which==0?0.:which==1?.048:.081);
  if(abs(l.x)>50. || l.y< -34. || l.y>54.)return col;
  float say=clamp(face.y,0.,1.),joy=face.x,rounder=clamp(face.w,0.,1.);
- float power=ramp(.003,.119,say);
- if(joy<=.065&&say<.003)return col;
- float u=l.x/(34.8+joy*3.2+face.z*1.8-say*rounder*15.);
+ float gather=articulation.x;
+ float power=max(ramp(.002,.09,say),max(ramp(.02,.17,abs(face.z-.2)),max(ramp(.03,.24,joy),gather)));
+ if(power<=0.)return col;
+ float roundness=max(gather,rounder*say);
+ float halfWidth=mix(31.+joy*7.+face.z*5.,16.,roundness);
+ float u=l.x/halfWidth;
  float a=1.-u*u;
- float h=(41.+4.*rounder)*say*sqrt(max(.0,a))*(1.+.19*rounder);
- float z=-(8.2+2.4*joy)*(1.-.4*power)*u*u;
- float top=z-h*.34,bot=top+h;
+ float h=(45.+6.*roundness)*say*sqrt(max(.0,a))*(1.+.18*roundness);
+ float bend=clamp(face.z*13.+joy*4.5-expression.z*3.,-9.,16.);
+ float z=-bend*(1.-.48*say)*(1.-.65*gather)*min(u*u,1.)-2.4*expression.z;
+ float top=z-h*.32,bot=top+h;
  float thin=clamp(1./scale,1.,2.3);
  float outline=(1.-smoothstep(1.,1.+thin*.05,abs(u)));
- float mask=power*ramp(46.,36.,abs(l.x))*ramp(28.,18.,abs(l.y)-h);
- vec3 skin=vec3(1.,.894,.847)+vec3(0.,.003,-.001)*l.y*.09;
+ float mask=power*ramp(49.,40.,abs(l.x))*ramp(29.,18.,abs(l.y)-h);
+ vec3 skin=vec3(1.,.889,.852)+vec3(0.,.003,-.001)*l.y*.09;
  vec3 mouth=mix(vec3(.339,.094,.15),vec3(.755,.27,.30),ramp(top-1.,bot+1.,l.y));
  mouth=mix(mouth,vec3(.998,.571,.527),ramp(bot-h*.46+u*u*5.,bot-h*.46+u*u*5.+thin*1.3,l.y));
  mouth=mix(mouth,vec3(1.,.949,.912),ramp(top+3.+.074*h,top+1.8+.074*h,l.y)*ramp(7.,14.,h)*(1.-rounder));
  vec3 v=mix(skin,mouth,outline*ramp(top-thin*.5,top+thin*.6,l.y)*ramp(bot+thin*.5,bot-thin*.5,l.y));
- float ink=max(line(l.y-top,1.,thin),line(l.y-bot,.84,thin))*outline;
- v=mix(v,vec3(.385,.103,.095),ink);
+ float ink=max(line(l.y-top,1.65,thin),line(l.y-bot,1.46,thin))*outline;
+ v=mix(v,vec3(.399,.136,.129),ink);
  v=mix(v,vec3(.968,.563,.505),bell(l.y,bot+3.,3.)*bell(l.x,0.,15.)*.45*outline);
  col.rgb=mix(col.rgb,v,mask);return col;
 }
 vec4 detail(sampler2D page,vec2 p,int which) {
- vec4 col=tex(page,p);if(all(equal(eyelid,vec4(0.,0.,1.,1.)))&&face.y==0.&&face.x==0.)return col;
+ // Keep the cheek deformation below the eyes and outside the mouth.
+ if(articulation.y>0. && p.y>545. && p.y<661.){
+   float side=p.x>673.?1.:-1.;
+   vec2 cheek=pupil[which*2+(side>0.?1:0)]+vec2(side*49.,95.);
+   float puff=bell(p.x,cheek.x,41.)*bell(p.y,cheek.y,34.);
+   p.x-=side*8.*articulation.y*puff*ramp(545.,566.,p.y)*ramp(661.,639.,p.y);
+ }
+ vec4 col=tex(page,p);
+ // Shape the existing brow ink in plate space, fading out before the lash and hairline.
+ bool right=p.x>673.;
+ int idx=which*2+(right?1:0);
+ vec2 v=p-pupil[idx];
+ float inward=v.x*(right?-1.:1.);
+ if(v.y< -52. && v.y> -144. && abs(v.x)<80.){
+   float arch=right?expression.y:expression.x;
+   float slope=expression.z*16.+min(arch,0.)*24.;
+   float height=arch*21.+clamp(inward/44.,-1.,1.)*slope;
+   float region=ramp(-144.,-118.,v.y)*ramp(-52.,-73.,v.y)*ramp(80.,48.,abs(v.x));
+   col=tex(page,p+vec2(0.,height*region));
+ }
+ if(v.y>32.&&v.y<100.&&abs(v.x)<76.){
+   float m=bell(v.y,62.,20.)*bell(inward,-4.,36.)*ramp(.68,.91,col.r);
+   col.rgb=mix(col.rgb,vec3(1.,.32,.35),expression.w*m*.41);
+   col.rgb+=vec3(.04,.065,.045)*m*face.x;
+ }
  if(p.x>460.&&p.x<852.&&p.y>420.&&p.y<560.)col=moveEye(page,p,col,which);
  if(p.x>580.&&p.x<735.&&p.y>570.&&p.y<673.)col=moveMouth(page,p,col,which);
  return col;
@@ -315,6 +349,7 @@ vec3 hairTone(vec4 ink,vec2 m,float t,float k){
 // The registered face remains a single draw. Only the y>=614 facing on
 // the torso has new coordinates. A trim atlas supplies the original ringlets
 // crossing the old coat, never a second pair of eyes.
+uniform vec4 torso;
 uniform vec4 head;
 uniform vec4 wear; // blouse, cardigan, jacket, bolero. Remainder = lab coat.
 uniform float drape;
@@ -335,6 +370,9 @@ vec4 lockAt(vec2 uv,float row){
 // Neck pivot, placket and armholes. Fabric below the armholes has a small
 // trailing spring. Neither ponytail deformation nor hair velocity is sampled.
 vec2 torsoRest(vec2 screen,float t){
+ // Invert the same warp before sampling the garment and the placket.
+ screen.y-=torso.y*min(1.,(1254.-screen.y)*torso.z);
+ screen.x-=torso.x*clamp((1254.-screen.y)/510.,0.,1.);
  float dx=screen.x-634.,y=screen.y;
  float chest=ramp(704.,891.,y);
  float neck=1.-ramp(695.,801.,y);
@@ -395,7 +433,33 @@ vec4 dressed(vec4 coat,vec2 base,vec2 a,vec2 b,vec2 c,float t,float k){
   sheet.y=min(639.4,sheet.y);
   if(w.x>0.)cloth+=w.x*dye(blouse,sheet);
   if(w.y>0.)cloth+=w.y*dye(cardigan,sheet);
-  if(w.z>0.)cloth+=w.z*dye(jacket,sheet);
+  if(w.z>0.){
+    // Conference blazer only. Keep the painted neck on the jaw pivot.
+    // Ease out into the shoulder seam without moving the head or hair.
+    vec2 cut=sheet-vec2(4.+t*3.,0.);
+    // Ease width in above the seam and let the sleeve hang below it.
+    float span=abs(cut.x-512.);
+    float shoulder=ramp(93.,204.,cut.y);
+    cut.y-=11.*ramp(126.,326.,span)*ramp(90.,168.,cut.y)*ramp(395.,218.,cut.y);
+    cut.x+=sign(cut.x-512.)*9.*bell(span,104.,93.)*ramp(224.,458.,cut.y)*ramp(632.,505.,cut.y);
+    cut.x=512.+(cut.x-512.)*mix(1.,.875,shoulder);
+    vec4 fabric=dye(jacket,cut);
+    // Sharpen the illustrated seams locally, preserving the transparent contour.
+    vec3 meanInk=(dye(jacket,cut+vec2(3.,0.)).rgb+dye(jacket,cut-vec2(3.,0.)).rgb+
+                  dye(jacket,cut+vec2(0.,3.)).rgb+dye(jacket,cut-vec2(0.,3.)).rgb)*.25;
+    float tailoring=ramp(119.,202.,cut.y)*ramp(319.,220.,abs(cut.x-512.));
+    fabric.rgb=clamp(fabric.rgb+.6*tailoring*(fabric.rgb-meanInk),vec3(0.),vec3(fabric.a));
+    float placket=abs(cut.x-509.)-mix(83.,63.,ramp(185.,413.,cut.y))-11.*ramp(484.,634.,cut.y);
+    float seam=bell(placket,-7.,9.)*ramp(166.,226.,cut.y);
+    float collar=bell(abs(cut.x-512.),81.,19.)*ramp(203.,119.,cut.y);
+    fabric.rgb*=1.-vec3(.12,.15,.14)*(seam+collar);
+    float jawX=locus.x-chin;
+    float depth=locus.y-703.+.43*abs(jawX);
+    float under=bell(jawX,0.,87.)*ramp(80.,5.,depth)*ramp(160.,90.,cut.y);
+    float lockShade=bell(abs(locus.x-636.)-123.,0.,14.)*ramp(854.,761.,locus.y);
+    fabric.rgb*=1.-vec3(.13,.235,.21)*under-vec3(.09,.12,.1)*lockShade;
+    cloth+=w.z*fabric;
+  }
   if(w.w>0.)cloth+=w.w*dye(bolero,sheet);
  }
  vec4 fore=premul(hair);
@@ -539,7 +603,7 @@ async function makeRig(canvas,images,field,mode={},materials=null){
  const base=link(vert,deferred?storeFrag:frag)
  const program=deferred?link(fullVert,resolveFrag):base
  gl.useProgram(program)
- const names=['wear','drape','param','head','tail','lock','lead','eyelid','face','control','scale']
+ const names=['torso','wear','drape','param','head','tail','lock','lead','eyelid','face','expression','articulation','control','scale']
  const lookup=prog=>Object.fromEntries(names.map(k=>[k,gl.getUniformLocation(prog,k)]))
  const baseU=lookup(base),shadeU=lookup(program)
  let offsets=null
@@ -598,6 +662,8 @@ async function makeRig(canvas,images,field,mode={},materials=null){
    gl.generateMipmap(gl.TEXTURE_2D);textures.push(tex)
   }
  }
+ // An incomplete sampler may yield a black rectangle without throwing.
+ if(gl.getError()!==gl.NO_ERROR)throw Error('Wardrobe upload failed')
  const lt=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,lt)
  gl.uniform1i(gl.getUniformLocation(program,'lidsTex'),3)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,1254,6,0,gl.RGBA,gl.FLOAT,lidData())
@@ -606,12 +672,26 @@ async function makeRig(canvas,images,field,mode={},materials=null){
  const n=Math.round(Math.sqrt(field.length/4))-1
  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,field,gl.STATIC_DRAW)
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.SHORT,false,0,0)
- const tri=new Uint32Array(n*((n+1)*2+1));let ii=0
- for(let y=0;y<n;y++){
-  for(let x=0;x<=n;x++){const i=y*(n+1)+x;tri[ii++]=i;tri[ii++]=i+n+1}
-  tri[ii++]=0xffffffff
+ // Keep the full-resolution texture and vertex field. On slow devices
+ // change only the index stride, with the last row and column always present.
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib)
+ let stride=0,count=0
+ function grid(step){
+  const cells=Math.ceil(n/step)
+  const tri=new Uint32Array(cells*((cells+1)*2+1))
+  let i=0
+  for(let y=0;y<n;y+=step){
+   const bottom=Math.min(y+step,n)*(n+1)
+   for(let col=0;col<=cells;col++){
+    const x=Math.min(col*step,n)
+    tri[i++]=y*(n+1)+x
+    tri[i++]=bottom+x
+   }
+   tri[i++]=0xffffffff
+  }
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW)
+  count=i;stride=step
  }
- const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tri,gl.STATIC_DRAW)
  gl.disable(gl.BLEND);gl.disable(gl.DITHER);gl.clearColor(0,0,0,0)
  function render(state={},d=null,cfg=mode,weights=null){
   const p={x:0,y:0,z:0,body:0,breath:.5,eyeX:0,eyeY:0,eyeL:1,eyeR:1,smile:0,mouth:0,form:.2,...state}
@@ -620,6 +700,8 @@ async function makeRig(canvas,images,field,mode={},materials=null){
    gl.useProgram(prog)
    const u=(k,...v)=>{if(uniforms[k])gl.uniform4f(uniforms[k],...v.map(a=>a||0))}
    u('param',q,.64,n,1254);u('control',cfg.soft||0,cfg.bias,cfg.style,cfg.opt)
+   const lift=p.torso?.[1]||0
+   u('torso',p.torso?.[0]||0,lift,1/(434-lift),0)
    u('head',p.y,(p.z*.63+p.body*.115)*Math.PI/180,p.body,p.breath-.5)
    if(materials&&weights)u('wear',weights[1],weights[2],weights[3],weights[4])
    else u('wear',0,0,0,0)
@@ -627,7 +709,7 @@ async function makeRig(canvas,images,field,mode={},materials=null){
    u('tail',a.mid,a.midY,a.tip,a.tipY)
    u('lock',a.lock,a.lockY,a.sideX,a.sideY)
    u('lead',a.fringe,a.fringeY,a.wind,a.pin)
-   u('eyelid',p.eyeX,p.eyeY,p.eyeL,p.eyeR);u('face',p.smile,p.mouth,p.form,p.round)
+   u('eyelid',p.eyeX,p.eyeY,p.eyeL,p.eyeR);u('face',p.smile,p.mouth,p.form,p.round);u('expression',p.browL,p.browR,p.sad,p.blush);u('articulation',p.pout,p.cheekPuff??0,0,0)
    if(uniforms.scale)gl.uniform1f(uniforms.scale,canvas.width/1254)
   }
   uniformsOf(base,baseU)
@@ -644,7 +726,9 @@ async function makeRig(canvas,images,field,mode={},materials=null){
   gl.viewport(0,0,canvas.width,canvas.height)
   if(deferred)gl.clearBufferfv(gl.COLOR,0,[0,0,0,65535])
   else gl.clear(gl.COLOR_BUFFER_BIT)
-  gl.drawElements(gl.TRIANGLE_STRIP,tri.length,gl.UNSIGNED_INT,0)
+  const step=p.sparse ? (canvas.width<=449 ? 3 : 2) : 1
+  if(step!==stride)grid(step)
+  gl.drawElements(gl.TRIANGLE_STRIP,count,gl.UNSIGNED_INT,0)
   if(deferred){
    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
    uniformsOf(program,shadeU)

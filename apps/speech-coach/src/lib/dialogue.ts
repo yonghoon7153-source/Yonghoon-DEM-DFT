@@ -226,7 +226,9 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
     const template = templates[i] ?? "";
     return {
       text: advice ? `[[tone normal 0.85]]${phrase}[[/]]` : wrap(phrase),
-      emotion: advice ? gateEmotion("encourage", ctx.stage) : emotion,
+      emotion: advice ? gateEmotion("encourage", ctx.stage)
+        : i>0 && (sit==="praise_met"||sit==="praise_improved") && ctx.stage>=3 ? "proud"
+        : i>0 && sit==="before_question" ? "question" : emotion,
       linked: i > 0 && endsWithHonorific(bubbles[i - 1], ctx.name),
       address: addressIn(template, phrase, nameForLine(template, ctx.name)),
     };

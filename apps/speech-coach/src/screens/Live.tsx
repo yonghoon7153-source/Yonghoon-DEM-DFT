@@ -1,5 +1,5 @@
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
-import { openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
+import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (20초에 1번 이하 · 질문 카드 중엔 숨김).
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -24,14 +24,14 @@ import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/typ
 
 type Phase = "setup" | "starting" | "failed" | "live" | "saving" | "manualDone" | "paused";
 
-export default function Live({ app, missionId }: { app: AppApi; missionId?: string }) {
+export default function Live({ app, missionId, reprise, script }: { app: AppApi; missionId?: string; reprise?: { personaId: string; talkId: string }; script?: boolean }) {
   const { data, update, go, today, reduced } = app;
   const s = data.settings;
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
   const [phase, setPhase] = useState<Phase>("setup");
   const [opening, setOpening] = useState<Opening>();
-  const [talkId, setTalkId] = useState(data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id);
-  const [personaId, setPersonaId] = useState(mission?.audience ? "advisor" : "advisor");
+  const [talkId, setTalkId] = useState(() => BUILTIN_TALKS.find(t => t.id === reprise?.talkId)?.id ?? (data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id));
+  const [personaId, setPersonaId] = useState(() => PERSONAS.find(p => p.id === reprise?.personaId)?.id ?? "advisor");
   const [ownKw, setOwnKw] = useState<string>(() => {
     try { return localStorage.getItem("rehearsal-lab/own-kw") ?? ""; } catch { return ""; }
   });
@@ -79,8 +79,10 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const stage = stageFor(data.habit.affinity).level;
   const prepOutfit = wardrobeFor(stage, forAudience(personaId));
   const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
-  const cue = openingCue(data, stage, opening);
+  const cue = (personaId==="reviewer"?reviewerCue:openingCue)(data,stage,opening);
+  const prepFace = cue.emotion;
   const preparation = useVoiceLine(s);
+
   const ctx = { stage, name: s.name, ...speechOptions(data), recent: data.recentLines };
 
   const interrupt = (reason: string) => {
@@ -346,45 +348,49 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         {mission && (
           <section className="card mission">
             <h2>{mission.title}</h2>
-            <p className="meta">오늘의 미션</p>
+            <span className="meta">오늘의 미션 · {mission.minutes}분</span>
             <p>{mission.how}</p>
           </section>
         )}
-        <section className="card">
+        <section className="card audience">
           <h2>들어 줄 사람</h2>
-          <div className="seg">
+          <div className="seg" role="group" aria-label="청중 선택">
             {PERSONAS.map((p) => (
-              <button key={p.id} className={p.id === personaId ? "on" : ""} aria-pressed={p.id === personaId} onClick={() => setPersonaId(p.id)}>
+              <button key={p.id} className={p.id === personaId ? "on" : ""} aria-pressed={p.id === personaId} onClick={() => {if(personaId!==p.id)preparation.stop();setPersonaId(p.id)}}>
                 {p.name}
               </button>
             ))}
           </div>
           <p className="muted small">{persona.role}. {persona.style}</p>
+          <div className="opening-cue">
+            {!s.mascotHidden && <Mascot immediateOutfit afterLine={preparation.visible !== null && !preparation.pending && !preparation.speaking} outfit={prepOutfit} emotion={prepFace} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced} />}
+            <div className="cue-copy">
+            <p aria-live="polite">{cue.text}</p>
+          {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
+            if(preparation.pending || preparation.speaking)return preparation.halt();
+            unlockAudio();
+            void preparation.play(cue.text.replace(" …"," [[pause 0.25]] "),cue.emotion,stage);
+          }}>{preparation.pending ? "준비 중 · 취소" : preparation.speaking ? "읽기 멈추기" : "코칭 한마디 듣기"}</button>}
+            {s.voiceOn && s.voiceVolume>0 && (preparation.unavailable || preparation.source==="text" || preparation.source==="browser") &&
+              <p className="small" role="status">{preparation.unavailable || preparation.source==="text" ? "자막만 표시 · 설정에서 목소리 연결을 확인해 주세요." : "기기 음성으로 재생"}</p>}
+            </div>
+          </div>
         </section>
-        <section className="card">
+        <section className="card talk-options" id="talk-options">
           <h2>발표</h2>
-          <div className="seg">
+          <div className="seg" role="group" aria-label="발표 주제">
             {BUILTIN_TALKS.map((t) => (
               <button key={t.id} className={t.id === talkId ? "on" : ""} aria-pressed={t.id === talkId} onClick={() => setTalkId(t.id)}>
                 {t.id === "free" ? "자유 연습" : "2026-08 세미나"}
               </button>
             ))}
           </div>
+          <ScriptPad app={app} beginOpen={script} />
           <p className="muted small">{talk.note}</p>
           <label className="field">
             <span>내 핵심어 (쉼표로)</span>
             <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 계면, 산화, 4.25 V" />
           </label>
-          <ScriptPad app={app} />
-          <div className="opening-cue">
-            {!s.mascotHidden && <Mascot outfit={prepOutfit} emotion={cue.emotion} voiceLevel={preparation.voiceLevel} size={80} reduced={reduced} />}
-            <p aria-live="polite">{cue.text}</p>
-          </div>
-          {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
-            if(preparation.pending || preparation.speaking)return preparation.stop();
-            unlockAudio();
-            void preparation.play(cue.text.replace(" …"," [[pause 0.25]] "),cue.emotion,stage);
-          }}>{preparation.speaking || preparation.pending ? "읽기 멈추기" : "코칭 한마디 듣기"}</button>}
           <div className="seg" role="group" aria-label="첫 문장 방식">
             {(["question", "conclusion"] as const).map((kind) => (
               <button key={kind} className={opening === kind ? "on" : ""} aria-pressed={opening === kind}
@@ -395,9 +401,9 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
           </div>
           <p className="muted small">선택은 자유예요. {s.rememberPractice === false ? "지금은 다음 연습에 기억하지 않아요." : "연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요."}</p>
         </section>
-        <section className="card">
+        <section className="card device-notes">
           <label className="switch">
-            <input type="checkbox" aria-describedby="camera-use" checked={cam} onChange={(e) => setCam(e.target.checked)} />
+            <input id="device-choices" type="checkbox" aria-describedby="camera-use" checked={cam} onChange={(e) => setCam(e.target.checked)} />
             <span>카메라로 얼굴 방향 재기</span>
           </label>
           <p className="muted small" id="camera-use">
@@ -407,12 +413,22 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
             시작할 때 {cam ? "카메라와 마이크를 요청해요. 하나만 허용해도 연습할 수 있어요." : "마이크만 요청해요."}
             {s.saveVideo ? " 허용한 영상이나 소리는 이 기기에 저장돼요. 설정에서 저장을 끌 수 있어요." : " 녹화와 녹음 저장은 꺼져 있어요."}
           </p>
+          <p className="muted small">연습 흐름을 지키기 위해 설정은 연습을 닫은 뒤에 바꿀 수 있어요.</p>
           {s.useStt && <p className="muted small">받아쓰기가 켜져 있어요. 브라우저가 음성을 인식 서버로 보낼 수 있어요. 설정에서 끌 수 있어요.</p>}
         </section>
-        <button className="btn ghost" onClick={() => start(true)}>기기 없이 시간과 질문만 연습</button>
+        <section className="start-bar" aria-label="연습 시작">
+          <button type="button" className="preflight" onClick={() => {
+            document.getElementById("device-choices")?.focus({preventScroll:true});
+            document.querySelector(".device-notes")?.scrollIntoView({block:"center"});
+          }} aria-controls="device-choices">
+            <span>{cam ? "카메라 + 마이크" : "마이크"} · {s.saveVideo ? "기기 저장" : "저장 안 함"}{s.useStt&&<span className="stt-hint"> · 받아쓰기(외부 전송 가능)</span>}</span>
+            <span aria-hidden="true">⌄</span><span className="visually-off">기기와 권한 확인</span>
+          </button>
+          <button className="btn ghost" aria-label="기기 없이 시간과 질문만 연습" onClick={() => start(true)}>기기 없이</button>
         <button className="btn primary big sticky" onClick={() => start()}>
           시작하기
         </button>
+        </section>
       </>
     );
 
@@ -457,7 +473,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
 
   const mascot = !s.mascotHidden && (
     <div className="live-mascot" data-size={s.mascotSize}>
-      <Mascot outfit={sessionOutfit} emotion={question ? "listening" : nudge?.key.startsWith("live_good:") ? "nod" : emotion}
+      <Mascot outfit={sessionOutfit} emotion={question ? (snap?.speaking ? "listening" : "question") : nudge?.emotion ?? emotion}
         presenting listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
     </div>
   );
@@ -514,7 +530,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
       <div className="live-actions">
         <button className="btn" onClick={() => interrupt("연습을 잠시 멈췄어요.")}>멈춤</button>
         <button className="btn" onClick={question ? endAnswer : askNow}>{question ? "답변 끝" : "질문 받기"}</button>
-        <button className="btn primary" onClick={finish} disabled={phase === "saving"}>끝내기</button>
+        <button className="btn primary" onClick={finish} disabled={phase === "saving"} aria-live="polite">{phase === "saving" ? "저장 중…" : "끝내기"}</button>
       </div>
     </div>
   );

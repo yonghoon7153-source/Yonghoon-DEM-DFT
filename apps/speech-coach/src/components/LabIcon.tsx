@@ -54,6 +54,10 @@ const artwork = {
     <path fill="currentColor" d="M4 13h5l7-6v18l-7-6H4z" />
     <path d="M20 12q4 4 0 8m4-12q7 8 0 16" strokeWidth="2.7"/>
   </>,
+  settings: <>
+    <path fill="#d1e9f5" d="M13 2h6l1 4 3 1 3-1.4 3 5-3 2.8v5.2l3 2.8-3 5-3-1.4-3 1-1 4h-6l-1-4-3-1-3 1.4-3-5 3-2.8v-5.2L3 10.6l3-5L9 7l3-1Z"/>
+    <circle cx="16" cy="16" r="5.2" fill="#fffdf5" />
+  </>,
   play: <path fill="currentColor" d="M7 7q0-4 4-2l15 9q3.6 2 0 4l-15 9q-4 2-4-2Z" />,
   star: <>
     <path fill="#ffda63" d="M14.5 3q1.5-2 3 0l3.7 7.1 7.3 1.2q2.3.3.7 2.3l-5.5 5.6 1.1 7.7q.4 2.2-1.8 1.3l-7-3.4-7 3.4q-2.2.9-1.8-1.3l1.1-7.7-5.5-5.6q-1.6-2 .7-2.3l7.3-1.2Z"/>

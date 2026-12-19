@@ -37,7 +37,7 @@ export function assetKeys(key: string | null | undefined): string[] {
 
 export const OUTFITS = ["labcoat", "blouse", "cardigan", "jacket", "bolero"] as const;
 export type Outfit = (typeof OUTFITS)[number];
-export const OUTFIT_LABELS = { labcoat: "연구 가운", blouse: "크림 블라우스", cardigan: "라벤더 가디건", jacket: "청록 재킷", bolero: "검은 볼레로" };
+export const OUTFIT_LABELS = { labcoat: "연구 가운", blouse: "크림 블라우스", cardigan: "라벤더 가디건", jacket: "아이보리 재킷", bolero: "검은 볼레로" };
 export const LIVE_SIZES = { s: 96, m: 120, l: 144 };
 export const POSES = ["waiting", "listening", "praise", "shy", "sulky", "worried", "affectionate", "cheering"] as const;
 export type Pose = (typeof POSES)[number];
@@ -46,6 +46,7 @@ export const POSE: Record<Emotion, Pose> = {
   idle: "waiting",
   listening: "listening",
   nod: "listening",
+  proud: "listening",
   praise: "praise",
   cheer: "cheering",
   thinking: "listening",

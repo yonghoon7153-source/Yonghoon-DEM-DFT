@@ -51,8 +51,8 @@ export function useVoiceLine({ voiceOn, voiceVolume, voiceBrowserFallback }: Set
   useEffect(() => {
     // 음소거 상태로 기록을 열면 말풍선이 이미 마지막 줄을 가리킨다.
     // 취소할 재생이 없을 때 stop()으로 그 표정을 첫 줄로 되돌리지 않는다.
-    if ((!voiceOn || voiceVolume <= 0) && active.current) stop();
-  }, [voiceOn, voiceVolume, stop]);
+    if (!voiceOn && active.current) stop();
+  }, [voiceOn, stop]);
 
   const playLines = useCallback(
     (lines: readonly VoiceLine[], stage: number) => {

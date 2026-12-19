@@ -16,12 +16,14 @@ import Live from "./screens/Live.tsx";
 import Report from "./screens/Report.tsx";
 import History from "./screens/History.tsx";
 import Tips from "./screens/Tips.tsx";
+import {TouchSafety} from "./components/TouchSafety.tsx";
 import Settings from "./screens/Settings.tsx";
+import type { Group } from "./lib/preferenceIndex.ts";
 import { unlockAudio } from "./lib/voice.ts";
 
 export type Route =
   | { name: "home" }
-  | { name: "live"; missionId?: string }
+  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string }; script?: boolean }
   | { name: "report"; id: string; fresh?: boolean }
   | { name: "history" }
   | { name: "tips"; focus?: string }
@@ -58,6 +60,8 @@ export default function App() {
   });
   const [route, setRoute] = useState<Route>({ name: "home" });
   const currentRoute = useRef(route);
+  // Remember only the open section for this tab. Never retain searches, drafts or expanded actions.
+  const prefGroup = useRef<Group>("sound");
   const lastOutfit = useRef<Outfit | undefined>(undefined);
   const [events, setEvents] = useState<EventScript[]>([]);
   const [playing, setPlaying] = useState<{ ev: EventScript; replay: boolean } | null>(null);
@@ -214,7 +218,7 @@ export default function App() {
     [data, update, go, today, reduced, events, playEvent, openMemory, eventContext],
   );
 
-  const tab = route.name === "report" || route.name === "settings" ? (route.name === "settings" ? "home" : "history") : route.name;
+  const tab = route.name === "report" ? "history" : route.name;
 
   return (
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
@@ -222,11 +226,11 @@ export default function App() {
       <main className={`screen screen-${route.name}`}>
         {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
-        {route.name === "live" && <Live app={api} missionId={route.missionId} />}
+        {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}
         {route.name === "history" && <History app={api} />}
         {route.name === "tips" && <Tips focus={route.focus} />}
-        {route.name === "settings" && <Settings app={api} />}
+        {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
       </main>
       </WardrobeHandoff.Provider>
       {route.name !== "live" && (
@@ -237,6 +241,7 @@ export default function App() {
               ["live", "연습"],
               ["history", "기록"],
               ["tips", "팁북"],
+              ["settings", "설정"],
             ] as const
           ).map(([k, label]) => (
             <button key={k} className={tab === k ? "on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => go({ name: k } as Route)}>

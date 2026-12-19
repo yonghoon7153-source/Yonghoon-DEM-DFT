@@ -116,6 +116,7 @@ export default function EventPlayer({
       {!hasScene && !film && (
         <div className="event-cutout">
           <Mascot outfit={wardrobeFor(stage, "home")} emotion={v.pending ? "idle" : toEmotion(lastSay?.emotion)} size={220}
+            afterLine={v.visible !== null && !v.pending && !v.speaking}
             nextEmotion={v.pending ? toEmotion(lastSay?.emotion) : v.speaking && script[v.index+1] ? toEmotion(script[v.index+1].emotion) : undefined}
             talking={typing && v.visible === null && lastSay?.speaker === "yongsuni"} voiceLevel={v.voiceLevel} reduced={reduced} />
         </div>

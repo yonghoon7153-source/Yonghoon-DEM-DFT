@@ -1,3 +1,4 @@
+import {useGuard,useOptionalGuard} from "./TouchSafety.tsx";
 import { useEffect, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import {
@@ -49,6 +50,7 @@ function progress(t: Task) {
   }
 }
 function Queue({ tasks }: { tasks: Task[] }) {
+  const ask=useGuard();
   return (
     <ul className="cloud-items">
       {tasks.map((t) => (
@@ -60,11 +62,11 @@ function Queue({ tasks }: { tasks: Task[] }) {
           <span className="small">{progress(t)}</span>
           <div className="row">
             {(t.progress.state === "paused" || t.progress.state === "retry") && (
-              <button className="btn small" onClick={() => void controlJob(t, true)}>
+              <button className="btn small" onClick={() => ask({title:"전송을 재개할까요?",high:true,detail:"Drive로 다시 보내요. 원본은 유지되고 저장된 사본은 직접 지워야 해요.",action:"다시 전송",apply:()=>void controlJob(t,true)})}>
                 다시 시도
               </button>
             )}
-            <button className="btn small ghost" onClick={() => void controlJob(t)}>
+            <button className="btn small ghost" onClick={() => ask({title:"전송 대기를 취소할까요?",high:true,detail:"기기 파일은 유지돼요. 대기 취소를 되돌리려면 새로 저장을 요청해야 해요.",action:"대기 취소",apply:()=>void controlJob(t)})}>
               대기 취소
             </button>
           </div>
@@ -86,6 +88,7 @@ export function SaveButton({
   label: string;
   notice: string;
 }) {
+  const ask=useOptionalGuard();
   const { connected, tasks, account } = useDrive();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -109,19 +112,11 @@ export function SaveButton({
         return;
       }
       const bytes = files.reduce((n, f) => n + f.size, 0);
-      if (
-        !window.confirm(
-          account.label +
-            "의 Drive에 " +
-            files.length +
-            "개 파일(" +
-            size(bytes) +
-            ")을 저장할까요?\n" +
-            notice +
-            " 연결이 끊기면 같은 계정에서 다시 시도해요.",
-        )
-      )
-        return;
+      const detail=account.label+"의 Drive에 "+files.length+"개 파일("+size(bytes)+")을 저장해요. "+notice+
+        " 연결이 끊기면 같은 계정에서 다시 시도해요. 원본은 남고 사본은 직접 지워야 해요.";
+      const approved=ask ? await new Promise<boolean>(resolve=>ask({title:"Drive에 저장할까요?",detail,
+        high:true,action:"저장",apply:()=>resolve(true),cancel:()=>resolve(false)})) : window.confirm(detail);
+      if(!approved)return;
       setLast({ ids: await queueFiles(files, account.generation, sessionId), version });
     } catch (e) {
       setNote(messageFor(e));
@@ -141,11 +136,11 @@ export function SaveButton({
     </div>
   );
 }
-export function ScriptPad({ app }: { app: AppApi }) {
+export function ScriptPad({ app, beginOpen }: { app: AppApi; beginOpen?: boolean }) {
   const { connected } = useDrive();
   const text = app.data.draft || "";
   return (
-    <details className="script-pad">
+    <details className="script-pad" open={beginOpen}>
       <summary>발표 대본{text ? " · " + text.length + "자" : " 작성하기"}</summary>
       <label className="field">
         <span>내 대본</span>
@@ -224,6 +219,7 @@ export function ReportFiles({ rec }: { rec: SessionRecord }) {
 }
 
 function CloudPreview({ item, blob, app, close }: { item: DriveItem; blob: Blob; app: AppApi; close: () => void }) {
+  const ask=useGuard();
   const [url, setUrl] = useState("");
   const [lines, setLines] = useState<string[]>([]);
   const [error, setError] = useState("");
@@ -269,9 +265,9 @@ function CloudPreview({ item, blob, app, close }: { item: DriveItem; blob: Blob;
           <button
             className="btn small"
             onClick={() => {
-              if (app.data.draft && !confirm("현재 기기 대본을 이 대본으로 바꿀까요?")) return;
+              ask({title:"기기 대본을 교체할까요?",high:true,detail:"기존 대본은 덮어쓰면 복구할 수 없어요. Drive 원본은 남아요.",action:"불러오기",apply:()=>{
               app.update((d) => ({ ...d, draft: lines[0] }));
-              close();
+              close();}});
             }}
           >
             내 대본으로 불러오기
@@ -289,6 +285,7 @@ function CloudPreview({ item, blob, app, close }: { item: DriveItem; blob: Blob;
 }
 
 function Library({ app }: { app: AppApi }) {
+  const ask=useGuard();
   const { items, space, tasks, account } = useDrive();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -317,15 +314,15 @@ function Library({ app }: { app: AppApi }) {
         </button>
         <button
           className="btn small"
-          onClick={() => logout(false, "로그아웃했어요. 대기 작업은 같은 계정으로 연결하면 재개돼요.")}
+          onClick={()=>ask({title:"로그아웃할까요?",high:true,detail:"파일은 남고 대기 작업은 같은 계정으로 다시 연결하면 재개돼요.",action:"로그아웃",apply:()=>logout(false,"로그아웃했어요.")})}
         >
           로그아웃
         </button>
         <button
           className="btn small ghost"
           onClick={() => {
-            if (confirm("Google에 권한 철회를 요청할까요? 저장한 파일은 지워지지 않아요."))
-              logout(true, "연결을 끊었어요. 권한 철회 여부는 Google 계정의 서드 파티 연결에서 확인해 주세요.");
+            ask({title:"Drive 연결을 해제할까요?",high:true,detail:"Google에 권한 철회를 요청해요. 저장한 파일은 남고 다시 연결하려면 권한을 허용해야 해요.",action:"연결 해제",apply:()=>
+              logout(true, "연결을 끊었어요. 권한 철회 여부는 Google 계정의 서드 파티 연결에서 확인해 주세요.")});
           }}
         >
           연결 해제
@@ -357,13 +354,8 @@ function Library({ app }: { app: AppApi }) {
               <button
                 className="btn small ghost"
                 disabled={busy}
-                onClick={async () => {
-                  if (
-                    !confirm(
-                      `${kindLabel[item.kind]} 파일을 Drive 휴지통으로 옮길까요? 기기 파일은 유지되고 Drive 용량은 즉시 늘지 않을 수 있어요.`,
-                    )
-                  )
-                    return;
+                onClick={()=>ask({title:kindLabel[item.kind]+" 파일을 휴지통으로 옮길까요?",high:true,
+                  detail:"기기 파일은 유지돼요. Drive 휴지통을 비우기 전까지 복원할 수 있어요.",action:"휴지통 이동",apply:async()=>{
                   setBusy(true);
                   setError("");
                   setPreview(null);
@@ -372,7 +364,7 @@ function Library({ app }: { app: AppApi }) {
                   } finally {
                     setBusy(false);
                   }
-                }}
+                }})}
               >
                 Drive 휴지통으로 이동
               </button>
@@ -387,6 +379,7 @@ function Library({ app }: { app: AppApi }) {
   );
 }
 export default function DrivePanel({ app }: { app: AppApi }) {
+  const ask=useGuard();
   const { config, busy, note, connected } = useDrive();
   useEffect(() => {
     if (config === "unknown") void readConfig();

@@ -21,6 +21,8 @@ export function transfer(initial = 0) {
   }
 }
 
+import { posture, type Attention } from "./posture.ts";
+import { isSmile, smileHold, smileReturn } from "./smile.ts";
 import type { Emotion } from "../lib/types.ts";
 import { OUTFITS, POSE, type Outfit } from "../lib/mascotKeys.ts";
 import { Physics, wardrobeMix, type Parameters, type FramePose } from "./rig/rig.js";
@@ -31,6 +33,7 @@ const { ranges, style } = config;
 export type Signal = {
   emotion: Emotion;
   outfit: Outfit;
+  attention?: Attention;
   talking: boolean;
   level: number;
   voiceDriven?: boolean; // 음성 트랙의 무음과 글자만 보여 주는 모드를 구분한다.
@@ -48,12 +51,21 @@ const neutral = {} as Parameters;
 for (const k of keys) neutral[k] = ranges[k][2];
 // 고유 원화가 없는 내부 신호는 같은 표정에서 시선·눈썹·고개를 조금씩 바꾼다.
 const accents: Partial<Record<Emotion, Partial<Parameters>>> = {
-  thinking: { z: -4, x: 7.2, eyeX: 0.48, eyeY: 0.42, form: -0.12 },
-  professor: { x: 0, z: 1, browL: -0.3, browR: -0.3, eyeX: 0, form: 0.02 },
-  question: { z: 6.9, browL: 0.54, mouth: 0.16 },
-  surprised: { y: 3, mouth: 0.28, browL: 0.56, browR: 0.54, form: -0.14 },
-  sleepy: { eyeL: 0.35, eyeR: 0.35, y: -4, z: 4, form: 0 },
-  encourage: { y: 1, z: 2, browL: 0.38, browR: 0.38, mouth: 0.24, form: 0.62 },
+  listening:{form:.055,eyeX:-.12,browL:.36,browR:.32,z:2.8},
+  nod:{eyeL:.71,eyeR:.71,form:.42,smile:.53,browL:.1,browR:.12,z:-1.8,blush:.25},
+  thinking:{z:-5,x:7.2,eyeX:.83,eyeY:.59,eyeL:.75,eyeR:.78,browL:-.18,browR:.41,form:-.14,pout:.32},
+  professor:{x:0,y:-1.8,z:0,browL:-.48,browR:-.45,eyeL:.77,eyeR:.77,eyeX:0,eyeY:.06,form:-.08},
+  question:{x:2.2,z:6.9,browL:.75,browR:-.08,eyeL:1,eyeR:.78,mouth:.25,form:.04,pout:.41},
+  surprised:{x:1,y:3.8,z:-1,mouth:.57,browL:.78,browR:.78,form:-.07,pout:1,blush:.16},
+  sleepy:{x:3,eyeL:.24,eyeR:.24,y:-4,z:4,form:.04,eyeY:-.34,browL:.12,browR:.15},
+  encourage:{y:1,z:3.5,browL:.34,browR:.39,eyeL:.84,eyeR:.84,mouth:.32,form:.78,smile:.52,blush:.4},
+  worried:{browL:.43,browR:.46,eyeL:.87,eyeR:.87,eyeY:.08,form:-.54,sad:1,mouth:.13},
+  proud:{y:3.3,z:-3.7,eyeX:.08,eyeY:-.19,eyeL:.96,eyeR:.88,browL:.37,browR:-.19,form:.84,smile:.72,blush:.21},
+  cheer:{eyeL:1,eyeR:1,smile:.7,form:.91,blush:.53,browL:.62,browR:.61,mouth:.68},
+  praise:{smile:1,mouth:.47,blush:.5,form:.86},
+  shy:{eyeX:.62,eyeY:-.42,eyeL:.68,eyeR:.68,blush:.94,form:.31,smile:.21},
+  affectionate:{eyeL:.06,eyeR:.06,smile:.92,form:.62,blush:.58,z:5.2},
+  sulky:{eyeX:-.48,eyeL:.89,eyeR:.04,browL:-.37,browR:-.23,blush:.56,pout:.87,form:-.34},
 };
 
 // 지연·도달 시각(초). 먼저 시선을 옮기고, 눈꼬리가 웃은 뒤 눈을 감는다.
@@ -61,20 +73,20 @@ const accents: Partial<Record<Emotion, Partial<Parameters>>> = {
 type Window = readonly [number, number];
 const lidWindow = [0.055, 0.315] as const;
 const timing: Partial<Record<keyof Parameters, Window>> = {
-  eyeX: [0, 0.217],
-  eyeY: [0, 0.217],
-  browL: [0.012, 0.25],
-  browR: [0.012, 0.25],
+  eyeX: [0, 0.30],
+  eyeY: [0, 0.30],
+  browL: [0.012, 0.316],
+  browR: [0.012, 0.316],
   smile: [0.02, 0.265],
   sad: [0.02, 0.285],
   eyeL: lidWindow,
   eyeR: lidWindow,
-  form: [0.05, 0.32],
+  form: [0.05, 0.365],
   pout: [0.05, 0.32],
-  mouth: [0.075, 0.345],
+  mouth: [0.075, 0.379],
   x: [0.035, 0.49],
   y: [0.045, 0.41],
-  z: [0.06, 0.42],
+  z: [0.06, 0.45],
   body: [0.075, 0.49],
   blush: [0.055, 0.45],
 };
@@ -96,7 +108,7 @@ function target(e: Emotion): Parameters {
 // running the blink, gaze, voice or pose clocks.
 export function stillExpression(emotion: Emotion): FramePose {
   if (emotion === "idle") return { ...neutral };
-  return { ...target(emotion), x: 0, y: 0, z: 0, body: 0, breath: neutral.breath };
+  return { ...target(emotion), x: 0, y: 0, z: target(emotion).z*.86, body: 0, breath: neutral.breath };
 }
 
 function blend(from: Parameters, to: Parameters, age: number) {
@@ -115,14 +127,13 @@ const follow = (from: number, to: number, seconds: number, dt: number) =>
 // 놀라거나 활짝 웃은 순간의 입·눈을 새 대사가 올 때까지 고정하지 않는다.
 // 이 상태도 다음 표정의 출발점이 된다.
 function settle(e: Emotion, pose: Parameters, age: number) {
-  if (age <= 0.9 || (!pose.mouth && e !== "praise")) return pose;
-  const q = ease(age, 0.9, 1.85);
-  const relaxed = { ...pose, mouth: pose.mouth * (1 - q) };
-  if (e === "praise") {
-    relaxed.eyeL = relaxed.eyeR = 0.87 * q;
-    relaxed.smile -= 0.32 * q;
+  if (age <= 0.9 || isSmile(e)) return pose;
+  if (e === "sulky") {
+    const t=ease(age,.90,1.62);
+    return {...pose, eyeL:pose.eyeL+(.84-pose.eyeL)*t,eyeR:pose.eyeR+(.84-pose.eyeR)*t};
   }
-  return relaxed;
+  if (!pose.mouth) return pose;
+  return { ...pose, mouth: pose.mouth * (1 - ease(age, 0.9, 1.85)) };
 }
 
 // 마지막 표정은 남겨 두고, 가끔 원화 방향으로 몸을 풀었다가 다시 눈을 맞춘다.
@@ -348,6 +359,8 @@ export function motion(initial: Signal, random = Math.random) {
   let pose = frontEntry ? { ...neutral } : target(initial.emotion),
     from = pose,
     to = target(initial.emotion);
+  let restingFace: Emotion = "idle";
+  const move = posture();
   let weights = OUTFITS.map((k) => Number(k === initial.outfit));
   let before = weights;
   let outfit = initial.outfit,
@@ -372,7 +385,14 @@ export function motion(initial: Signal, random = Math.random) {
       dressed = now;
       outfit = input.outfit;
     }
+    // A brief cue can end before the smile lands. Only defer a return to
+    // the preceding rest, never a new line, a different cue or presentation.
+    if (!input.afterLine && isSmile(emotion) && input.emotion === restingFace && now > changed &&
+        now - changed < smileHold && !input.presenting && !input.talking) {
+      input = { ...input, emotion };
+    }
     if (input.emotion !== emotion) {
+      if (isSmile(input.emotion) && !isSmile(emotion)) restingFace = emotion;
       changed = now;
       emotion = input.emotion;
       from = pose;
@@ -382,9 +402,28 @@ export function motion(initial: Signal, random = Math.random) {
     const age = now - changed;
     weights = wardrobeMix(now, before, OUTFITS.indexOf(outfit), dressed);
     pose = settle(emotion, blend(from, to, age), age);
+    if (isSmile(emotion) && age > smileHold) {
+      // Reuse the settled resting pose, so an earlier open mouth never
+      // reopens. Speech, blinks and head tracking are applied afterwards.
+      const rest = settle(restingFace, target(restingFace), 2);
+      const t = ease(age, smileHold, smileHold + smileReturn);
+      pose = { ...pose };
+      for (const k of ["eyeL","eyeR","eyeX","eyeY","browL","browR",
+        "mouth","form","smile","sad","pout","blush"] as const) {
+        pose[k] += (rest[k] - pose[k]) * t;
+      }
+    }
     const p: FramePose = { ...pose };
     const amp = volume(input.intensity);
     const attentive = animatePresence(p, input, now, dt, age, amp, to.eyeL);
+    // Return to the painted resting mouth without retaining the
+    // periodic warmth lift. Keep the head, breathing and blink clocks.
+    if (input.afterLine && emotion === "idle") {
+      const release = 1 - ease(age, 0, .32);
+      p.form = neutral.form + (p.form-neutral.form)*release;
+      p.smile *= release;
+      p.blush *= release;
+    }
     const listening = !input.talking && (emotion === "listening" || emotion === "nod");
     listen += ((listening ? volume(input.listenLevel) : 0) - listen) * (1 - Math.exp(-dt / 0.15));
     const gesture = emotion === "nod" && age < 0.84 ? Math.sin((age * Math.PI) / 0.84) ** 2 : 0;
@@ -428,14 +467,16 @@ export function motion(initial: Signal, random = Math.random) {
     quiet = speech > 0.21 ? 0 : quiet + dt;
     const t = now - accent;
     const beat = ease(t, 0, 0.113) * (1 - ease(t, 0.113, 0.34));
-    p.y -= amp * beat * emphasis * ease(voice, 0.01, 0.19);
+    const pulseBeat = beat * emphasis * ease(voice, 0.01, 0.19);
+    p.y -= amp * pulseBeat;
+    const engaged = input.attention && move(p,input.attention,now,dt,amp,pulseBeat,!!input.afterLine,input.talking);
     for (const k of keys) {
       const [lo, hi] = ranges[k];
       p[k] = Math.min(hi, Math.max(lo, p[k]));
     }
     // dt=0 at mount is the source portrait. Seed physics from that pose too.
     if (frontEntry && now === 0) Object.assign(p, neutral);
-    const active = attentive || age < 0.86 || now - dressed < 0.5 || input.talking || voice > 0.01;
+    const active = !!engaged || attentive || (isSmile(emotion) && age < smileHold + smileReturn) || age < 0.86 || now - dressed < 0.5 || input.talking || voice > 0.01;
     return { pose: p, dynamics: physics.update(p, now, dt), weights, active };
   };
 }

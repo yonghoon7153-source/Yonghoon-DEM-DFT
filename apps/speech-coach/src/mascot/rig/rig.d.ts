@@ -4,7 +4,7 @@ import type presets from "./presets.json";
 
 export type Parameters = Record<keyof typeof presets.ranges, number>;
 /** Original blink sample for the shared face texture clock, only during a handoff. */
-export type FramePose = Parameters & { blinkKey?: readonly [number, number] };
+export type FramePose = Parameters & { cheekPuff?: number; sparse?: boolean; torso?: readonly [number,number]; blinkKey?: readonly [number, number] };
 type Dynamics = Record<"mid" | "tip" | "lock" | "fringe" | "pin" | "wind", number> & {
   drape?: number;
   midY?: number;

@@ -177,12 +177,13 @@ export const MISSION_CUES: Record<string, string> = {
 export const OPEN_EMOTIONS: Record<number, Emotion[]> = {
   1: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised"],
   2: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried"],
-  3: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer"],
-  4: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy", "affectionate"],
-  5: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "encourage", "cheer", "sleepy", "affectionate", "shy", "sulky"],
+  3: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "proud", "encourage", "cheer"],
+  4: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "proud", "encourage", "cheer", "sleepy", "affectionate"],
+  5: ["idle", "listening", "nod", "thinking", "question", "professor", "surprised", "praise", "worried", "proud", "encourage", "cheer", "sleepy", "affectionate", "shy", "sulky"],
 };
 
 export const EMOTION_FALLBACK: Partial<Record<Emotion, Emotion[]>> = {
+  proud: ["praise", "nod"],
   praise: ["nod"],
   cheer: ["praise", "nod"],
   encourage: ["nod"],
