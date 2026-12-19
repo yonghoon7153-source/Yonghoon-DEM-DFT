@@ -29,12 +29,18 @@ export function countFillers(text: string): Record<string, number> {
   return out;
 }
 
+export function reliable(value:unknown){
+  return typeof value==="number" && Number.isFinite(value) && value>=.5 && value<=1;
+}
+
 interface Seg {
+  trusted:boolean;
   t: number; // 시작 기준 초
   text: string;
 }
 
 export interface Snapshot {
+  uncertain?:boolean;
   t: number;
   rmsDb: number | null;
   speaking: boolean;
@@ -308,7 +314,7 @@ export class Sensor {
       let interim = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
-        if (res.isFinal) this.segs.push({ t: this.now(), text: res[0].transcript.trim() });
+        if (res.isFinal) this.segs.push({ t: this.now(), text: res[0].transcript.trim(), trusted:reliable(res[0].confidence) });
         else interim += res[0].transcript;
       }
       this.interim = interim;
@@ -432,9 +438,10 @@ export class Sensor {
       } else if (this.silenceStart === null) this.silenceStart = t;
     }
     const recent = this.segs.filter((x) => x.t > t - 20);
-    const pace20s = this.sttOk && t > 10 ? (countSyllables(recent.map((x) => x.text).join(" ")) / Math.min(20, t)) * 60 : null;
+    const uncertain=this.segs.some(x=>!x.trusted && x.t>t-60);
+    const pace20s = !uncertain && recent.length && this.sttOk && t > 10 ? (countSyllables(recent.map((x) => x.text).join(" ")) / Math.min(20, t)) * 60 : null;
     const lastMin = this.segs.filter((x) => x.t > t - 60).map((x) => x.text).join(" ");
-    const fillersLastMin = this.sttOk ? Object.values(countFillers(lastMin)).reduce((a, b) => a + b, 0) : null;
+    const fillersLastMin = this.sttOk && !uncertain && lastMin ? Object.values(countFillers(lastMin)).reduce((a, b) => a + b, 0) : null;
     this.opts.onTick({
       t,
       rmsDb,
@@ -446,14 +453,18 @@ export class Sensor {
       facePresent: this.lastFace ? this.lastFace.present : null,
       silenceSec: this.silenceStart === null ? 0 : t - this.silenceStart,
       interim: this.interim,
-      sttOk: this.sttOk,
+      sttOk: this.sttOk, uncertain,
     });
   }
 
   /** from 초 이후 받아쓰기 */
-  textSince(from: number): { text: string; first5s: string } {
+  textSince(from: number): { text: string; first5s: string; trusted:boolean } {
     const xs = this.segs.filter((s) => s.t >= from);
-    return { text: xs.map((s) => s.text).join(" "), first5s: xs.filter((s) => s.t < from + 7).map((s) => s.text).join(" ") };
+    return { text: xs.map((s) => s.text).join(" "), trusted: xs.every(x=>x.trusted), first5s: xs.filter((s) => s.t < from + 7).map((s) => s.text).join(" ") };
+  }
+
+  reliableTranscript(){
+    return this.segs.every(s=>s.trusted)?this.transcript():"";
   }
 
   transcript(): string {
@@ -501,12 +512,13 @@ export class Sensor {
     const semis = this.pitches.map((hz) => 12 * Math.log2(hz / 100));
     const mean = semis.reduce((a, b) => a + b, 0) / (semis.length || 1);
     const std = Math.sqrt(semis.reduce((a, b) => a + (b - mean) ** 2, 0) / (semis.length || 1));
-    const stt = text.length > 0;
+    const uncertain=talkSegs.some(s=>!s.trusted);
+    const stt = text.length > 0 && !uncertain;
     const timedSpeech = stt && this.speakingSec >= 1;
     return (this.result = {
       durationSec: Math.round(dur),
       speakingSec: Math.round(this.speakingSec),
-      sttAvailable: stt,
+      sttAvailable: stt, uncertain,
       micAvailable: this.hadAudio,
       volumeAvailable: this.analyserWorked,
       camAvailable: visual.samples > 0,

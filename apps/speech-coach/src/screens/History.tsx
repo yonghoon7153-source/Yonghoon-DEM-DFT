@@ -37,14 +37,14 @@ export default function History({ app }: { app: AppApi }) {
       <section className="card ledger">
         <div className="row between"><h2>최근 연습</h2><span className="ledger-count">총 {data.sessions.length}회</span></div>
         {data.sessions.length === 0 && <div className="empty">
-          <p>첫 연습을 마치면 결과와 녹화 파일을 여기에서 다시 볼 수 있어요.</p>
+          <p>카메라나 마이크를 켜고 연습하면 결과가 여기에 남아요. 기기 없이 잰 시간은 저장되지 않아요.</p>
           <button className="btn primary empty-start" onClick={() => go({ name:"live" })}>첫 연습 준비하기</button>
         </div>}
         <ul className="list" id="practice-ledger">
           {[...data.sessions].reverse().slice(0,showAll?undefined:3).map((r) => (
             <li key={r.id}>
               <button className="link" onClick={() => go({ name: "report", id: r.id })}>
-                <b>{r.date} <span className="link-more">결과 보기 ›</span></b>
+                <b>{r.topic && r.topic+" · "}{r.date} <span className="link-more">결과 보기 ›</span></b>
                 <span className="muted small">{Math.floor(r.summary.durationSec / 60)}분 {Math.round(r.summary.durationSec % 60)}초 · 속도 {fmt(r.summary.syllablesPerMin)} · 질문 {r.qa.length}개</span>
               </button>
               {r.video && <RecordingPlayer media={r.video} />}
@@ -125,7 +125,7 @@ export default function History({ app }: { app: AppApi }) {
           {withMedia.map((r) => (
             <li key={r.id} className="fb">
               <div>
-                <b>{r.date}</b> <span className="muted small">{r.video ? `${r.video.mime.startsWith("audio/") ? "녹음" : "녹화"} ${(r.video.bytes / 1048576).toFixed(1)} MB` : "저장 파일 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
+                <b>{r.topic && r.topic+" · "}{r.date}</b> <span className="muted small">{r.video ? `${r.video.mime.startsWith("audio/") ? "녹음" : "녹화"} ${(r.video.bytes / 1048576).toFixed(1)} MB` : "저장 파일 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
                 {r.deep ? (
                   <div className="deep">
                     {r.deep.content.length > 0 && <p><span className="tag">내용</span> {r.deep.content[0]}</p>}

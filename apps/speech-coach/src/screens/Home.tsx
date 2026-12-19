@@ -1,3 +1,4 @@
+import { GENERAL } from "../data/talks.ts";
 import { dialogueEnded } from "../mascot/smile.ts";
 import { forHome } from "../lib/wardrobe.ts";
 import { OPENING_BEATS, speechOptions } from "../lib/relationship.ts";
@@ -19,6 +20,7 @@ const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
 export default function Home({ app }: { app: AppApi }) {
   const { data, today, update, go, reduced } = app;
+  const [firstTopic,setFirstTopic]=useState("");
   const s = data.settings;
   const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
   const streak = currentStreak(days, today);
@@ -124,7 +126,24 @@ export default function Home({ app }: { app: AppApi }) {
         <p className="stage-next">{next ? `다음 단계 '${next.name}'까지 ${next.min - data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
       </section>
 
+      {source==="text" && s.voiceOn && <p role="status" className="muted small">자막으로 안내 중이에요. 연결을 확인한 뒤 다시 듣기를 눌러 주세요.</p>}
       <MemoryNotice app={app} onOpen={v.halt} />
+      {!data.sessions.length&&!data.flags["welcome:v2"] && <section className="card quick" aria-labelledby="first-title">
+        <h2 id="first-title">첫 연습을 시작해 볼까요?</h2>
+        <label className="field"><span>1단계 · 한 문장으로 주제 정하기</span>
+          <input maxLength={80} placeholder="예: 우리 팀의 새 아이디어" value={firstTopic} onChange={e=>setFirstTopic(e.target.value)}/>
+        </label>
+        <div hidden={!firstTopic.trim()}>
+          <h3>2단계 · 누구에게 말할까요?</h3>
+          <p className="small">청중을 고르면 연습 준비로 이동해요. ‘기기 없이’로 바로 말하거나 ‘시작하기’로 측정해 보세요.</p>
+          <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
+            <button key={personaId} onClick={()=>go({name:"live",reprise:{personaId,talkId:"topic",topic:firstTopic.trim()}})}>{a.name}</button>)}</div>
+        </div>
+        <div className="row between">
+          <button className="link" onClick={()=>go({name:"live"})}>건너뛰기</button>
+          <button className="link" onClick={()=>update(d=>({...d,flags:{...d.flags,"welcome:v2":true}}))}>안내 닫기</button>
+        </div>
+      </section>}
       <section className="card mission">
         <h2><LabIcon name="mission" size={31} /><span>{mission.title}</span></h2>
         <p>{mission.how}</p>
@@ -134,8 +153,8 @@ export default function Home({ app }: { app: AppApi }) {
         <button className="btn ghost" onClick={() => go({ name: "live" })}>
           자유 연습
         </button>
+        <button className="link mission-tip" onClick={()=>go({name:"tips",focus:mission.critique})}>오늘의 미션 팁 보기 ›</button>
       </section>
-
       <section className="card prep" aria-label="오늘 준비">
         <h2><LabIcon name="prep" size={28} /><span>{prep.topic ? `오늘은 ${prep.topic} 설명 어때요` : "오늘 준비"}</span></h2>
         {prep.why && <p className="muted small">{prep.why}</p>}
@@ -148,7 +167,7 @@ export default function Home({ app }: { app: AppApi }) {
           ))}
         </ol>
         {prep.recheck && <p className="recheck">{prep.recheck}</p>}
-        <p className="muted small">{prep.source === "nightly" ? "어젯밤 PC 에서 준비했어요." : "PC 의 밤 준비가 없어서 이 기기 기록으로 준비했어요."}</p>
+        <p className="muted small">{prep.source === "nightly" ? "오늘을 위해 미리 준비했어요." : "연습을 쌓으면 내 기록에 맞춰 질문이 달라져요."}</p>
         </details>
       </section>
 

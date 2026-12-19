@@ -23,7 +23,7 @@ import { unlockAudio } from "./lib/voice.ts";
 
 export type Route =
   | { name: "home" }
-  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string }; script?: boolean }
+  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }
   | { name: "report"; id: string; fresh?: boolean }
   | { name: "history" }
   | { name: "tips"; focus?: string }
@@ -58,6 +58,12 @@ export default function App() {
     const d = load();
     return { ...d, habit: applyDecay(d.habit, today) };
   });
+  const [offline,setOffline]=useState(!navigator.onLine);
+  useEffect(()=>{
+    const sync=()=>setOffline(!navigator.onLine);
+    window.addEventListener("online",sync);window.addEventListener("offline",sync);
+    return ()=>{window.removeEventListener("online",sync);window.removeEventListener("offline",sync)};
+  },[]);
   const [route, setRoute] = useState<Route>({ name: "home" });
   const currentRoute = useRef(route);
   // Remember only the open section for this tab. Never retain searches, drafts or expanded actions.
@@ -68,6 +74,7 @@ export default function App() {
   const reduced = useReducedMotion(data.settings.reduceMotion);
 
   const [saveFailed, setSaveFailed] = useState(false);
+  useEffect(()=>{if(route.name!=="tips"||!route.focus)document.querySelector("main")?.focus({preventScroll:true})},[route]);
   useEffect(() => { setSaveFailed(!save(data)); }, [data]);
   useEffect(() => {
     // 모바일 자동재생 정책 — 첫 터치에서 오디오를 연다
@@ -223,7 +230,8 @@ export default function App() {
   return (
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
       <WardrobeHandoff.Provider value={lastOutfit}>
-      <main className={`screen screen-${route.name}`}>
+      <main aria-label={({home:"오늘의 연습",live:"발표 연습",report:"연습 결과",history:"기록",tips:"팁북",settings:"설정"})[route.name]} tabIndex={-1} className={`screen screen-${route.name}`}>
+        {offline && <p role="status" className="card">네트워크가 끊겼어요. 기기 없이 연습할 수 있어요. 연결 후 음성을 다시 눌러 주세요.</p>}
         {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
         {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} />}

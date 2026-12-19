@@ -1,0 +1,48 @@
+.screen { overflow-wrap:anywhere }
+.screen:focus { outline:none }
+:is(button,summary,input,textarea,select,a,[tabindex="0"]):focus-visible {
+  outline:3px solid #123755 !important;
+  outline-offset:3px;
+  box-shadow:0 0 0 3px white !important
+}
+.screen :is(.link,.btn,.seg button,.tip-cats button,summary,input:not([type=range],[type=checkbox]),select){
+  min-height:44px;
+  white-space:normal
+}
+.screen :is(.row,.seg,.card,.cue-copy,.field)>* {min-width:0}
+.screen :is(input,textarea,select){max-width:100%}
+.mission-tip {grid-column:1/-1;justify-self:center}
+.screen :is(summary,button,input,textarea,select){scroll-margin-block:4rem 9rem}
+.screen .nudge button {display:block;margin-top:6px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.scenario .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:8px}
+.scenario .seg button{line-height:1.35;padding-block:8px}
+.scenario :is(h3,p){margin-block:10px}
+.screen-report>.link{display:block;text-align:left}
+@media(max-width:360px){
+  .top{flex-wrap:wrap}
+  .top h1,.top button{flex-shrink:0}
+  .top h1{max-width:100%}
+  .screen-home .top{justify-content:flex-start}
+  .screen-home .top time{margin-left:auto}
+}
+.quick .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px}
+.quick h3{margin-top:16px}
+.quick .row{flex-wrap:wrap;margin-top:8px}
+.compare table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+.compare :is(th,td){text-align:right;padding:9px 2px;border-bottom:1px solid #94afa9}
+.compare th:first-child{text-align:left}
+.compare th small{display:block;font-weight:500}
+.compare td:nth-child(3){background:#def7f1;font-weight:800}
+.settings-top{flex-wrap:wrap}
+.settings-top .save-hint{flex:1 0 6em}
+.settings-top .undo{margin-left:auto}
+.version-unit,.chips small{white-space:nowrap}
+.live .chips li{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}
+.live .chips{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}
+@media(max-width:360px){.compare table{font-size:.87rem}}
+.guarded .pref-groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,4rem),1fr))}
+.guarded .pref-groups button,.lamps b,.live-top .muted{word-break:keep-all}
+.live .chips li small{display:inline-block}

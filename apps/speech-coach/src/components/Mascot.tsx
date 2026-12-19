@@ -267,7 +267,7 @@ export default function Mascot({
       observer.disconnect();
       abort();
     };
-  }, [reduced, entryFront, immediateOutfit, responsive]);
+  }, [reduced, entryFront, immediateOutfit, responsive, entryFront && outfit==="labcoat"]);
 
   return (
     <div className={"mascot" + (dim ? " dim" : "")} style={{ width: size, pointerEvents: responsive ? "auto" : undefined, touchAction: responsive ? (presenting ? "pinch-zoom" : "pan-y pinch-zoom") : undefined, cursor: responsive ? "grab" : undefined }} data-wardrobe={outfit}

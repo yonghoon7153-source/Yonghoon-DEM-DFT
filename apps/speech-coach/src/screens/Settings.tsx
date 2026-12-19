@@ -222,7 +222,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
   return <>
     <header className="settings-top">
       <h1>설정</h1>
-      <span className="save-hint small" role="status">{notice||"R8.3 · 기기 저장"}</span>
+      <span className="save-hint small" role="status">{notice||<><span className="version-unit">R8.3</span> · 기기 저장</>}</span>
       <button type="button" className="undo" disabled={!last} onClick={undo}
         aria-label={last?PREFS[last.key].label+" 되돌리기":"되돌리기"}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M5 10h9a6 6 0 0 1 0 12h-2"/></svg>

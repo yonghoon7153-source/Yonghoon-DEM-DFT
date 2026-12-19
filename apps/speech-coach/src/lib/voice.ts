@@ -94,7 +94,7 @@ export async function checkVoice() {
   try {
     const result = await timed(
       (async () => {
-        const r = await fetch("/api/tts", {
+        const r = await fetch("/api/tts", { priority:"high",
           signal: c?.signal,
           headers: { Accept: "application/json" },
           cache: "no-store",
@@ -112,7 +112,7 @@ export async function checkVoice() {
 }
 let ctx: AudioContext | null = null;
 let unlocked = false;
-const cache = new Map<string, AudioFile>(); // 현재 탭에만, 12개 / 6 MiB 제한
+const cache = new Map<string, AudioData>(); // 현재 탭에만, 12개 / 6 MiB 제한
 export const audioUnlocked = () => unlocked;
 
 export function unlockAudio(): void {
@@ -162,7 +162,7 @@ export function bubbleStarts(bubbles: string[], ms: number, rms: number[] = []):
   return result;
 }
 async function getAudio(body: string, c?: AbortController) {
-  const r = await fetch("/api/tts", {
+  const r = await fetch("/api/tts", { priority:"high",
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "audio/mpeg, audio/wav, application/json" },
     cache: "no-store",
@@ -177,16 +177,21 @@ async function getAudio(body: string, c?: AbortController) {
   return { bytes, recorded: r.headers.get("x-voice-source") === "haeun-recording" };
 }
 
-function remember(key: string, file: AudioFile) {
+function footprint(file:AudioData){
+  return file.bytes.byteLength+(file.buffer ? file.buffer.length*file.buffer.numberOfChannels*4 : 0);
+}
+function remember(key: string, file: AudioData) {
+  // Keep long clips encoded so one replay cannot evict every short cue.
+  if(footprint(file)>2*1024*1024)file={bytes:file.bytes,recorded:file.recorded};
   cache.set(key, file);
   let n = 0;
   cache.forEach((b) => {
-    n += b.bytes.byteLength;
+    n += footprint(b);
   });
   for (const [id, b] of cache) {
     if (n <= 6 * 1024 * 1024 && cache.size <= 12) break;
     cache.delete(id);
-    n -= b.bytes.byteLength;
+    n -= footprint(b);
   }
 }
 
@@ -469,8 +474,8 @@ export function playVoiceLines(
       const file = cached || (await job!.bytes);
       const { bytes } = file;
       if (!live()) throw new Error("cancelled");
-      let buffer: AudioBuffer | undefined;
-      if (ac?.state === "running" && ac.decodeAudioData) {
+      let buffer=cached?.buffer;
+      if (!buffer && ac?.state === "running" && ac.decodeAudioData) {
         buffer = await timed(
           new Promise<AudioBuffer>((res, rej) => ac.decodeAudioData(bytes.slice(0), res, rej)),
           5500,
@@ -478,7 +483,7 @@ export function playVoiceLines(
       }
       if (!live()) throw new Error("cancelled");
       if (!cached) {
-        remember(key, file);
+        remember(key, {...file,buffer});
         publish(file.recorded ? "recorded" : "ready");
       }
       return { ...file, buffer };

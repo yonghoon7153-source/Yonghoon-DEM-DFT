@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
+ for k,sec,words,expected in [('fast',22,'가'*150,'빨라졌어요'),('filler',22,'음 '*7,'대신'),('keyword',111,'도서관','좌석'),('close',162,'도서관','마무리'),('good',22,'가'*100,'듣기 편한')]:
+  p=b.new_page(viewport={'width':390,'height':800},is_mobile=True,has_touch=True,locale='ko-KR',reduced_motion='reduce')
+  p.set_default_timeout(18000)
+  p.on('pageerror',lambda e:print('ERROR',e))
+  p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:false,voiceOn:false,useStt:true,saveVideo:false}}));
+  const clock=performance.now.bind(performance);window.offset=0;performance.now=()=>clock()+offset;
+  AnalyserNode.prototype.getFloatTimeDomainData=a=>a.fill(.12)
+  window.SpeechRecognition=class {start(){window.mock=this} stop(){}};
+  """)
+  p.goto('http://127.0.0.1:4173/')
+  def tap(t):p.get_by_text(t,exact=True).first.tap()
+  tap('연습')
+  p.get_by_placeholder('예: 운영',exact=False).fill('좌석')
+  tap('시작하기');p.locator('.live').wait_for()
+  p.evaluate("""([t,text])=>{window.offset=t*1000;let r=[{transcript:text,confidence:.95}];r.isFinal=true;window.mock.onresult({results:[r],resultIndex:0})}""",[sec,words])
+  cue=p.locator('.nudge')
+  try:
+   cue.wait_for(timeout=14000)
+   assert expected in cue.inner_text()
+   p.screenshot(path=k+'.png')
+   print('PASS',k,cue.inner_text(),p.locator('.mascot').first.get_attribute('aria-label'))
+  except Exception as e:print('FAIL',k,str(e)[:170]);raise
+  p.close()
+ b.close()

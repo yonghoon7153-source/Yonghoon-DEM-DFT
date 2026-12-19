@@ -259,7 +259,7 @@ export const MISSIONS: Mission[] = [
   { id: "m-mono", critique: "D-MONO", title: "오늘은 강조 낱말 하나만", how: "장마다 낱말 하나를 높고 느리게. 목표: 높낮이 변화 2반음 이상.", minutes: 3, audience: false },
   { id: "m-hook", critique: "C-HOOK", title: "오늘은 첫 1분 결론 하나만", how: "'오늘 보여드릴 것은 한 가지입니다'로 시작해 결론을 먼저.", minutes: 2, audience: false },
   { id: "m-pause", critique: "D-PAUSE", title: "오늘은 막힘 없이 잇기 하나만", how: "막히면 그 장의 한 줄 요약을 말하고 넘어가기. 목표: 긴 멈춤 3분에 1번 이하.", minutes: 3, audience: false },
-  { id: "m-qa", critique: "Q-LEN", title: "오늘은 교수님 질문 두 개", how: "질문 두 개에 결론 한 문장 → 근거 → 한계 순서로, 각 20–90초.", minutes: 4, audience: true },
+  { id: "m-qa", critique: "Q-LEN", title: "오늘은 청중 질문 두 개", how: "질문 두 개에 결론 한 문장 → 근거 → 한계 순서로, 각 20–90초.", minutes: 4, audience: true },
   { id: "m-qa-first", critique: "Q-FILLER", title: "오늘은 답변 첫마디 하나만", how: "질문을 듣고 1초 쉬고, 군말 없이 결론부터.", minutes: 3, audience: true },
 ];
 

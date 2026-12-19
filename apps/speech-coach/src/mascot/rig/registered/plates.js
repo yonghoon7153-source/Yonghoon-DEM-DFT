@@ -583,7 +583,8 @@ async function makeRig(canvas,images,field,mode={},materials=null){
  `
  // Both active drawings use the same middle coordinates. Carry the other
  // two components from the selected endpoint. Outside the mesh use clear alpha.
- const resolveFrag=frag.replace('in vec2 uf;\nin vec2 um;\nin vec2 us;',
+ const shader=materials ? frag : frag.replace('color=dressed(outp,base,a,b,c,t,k);','color=outp;')
+ const resolveFrag=shader.replace('in vec2 uf;\nin vec2 um;\nin vec2 us;',
  'uniform sampler2D coord0;')
  .replace('vec2 a=base+uf',String.raw`
   ivec2 sampleAt=ivec2(gl_FragCoord.xy);
@@ -600,7 +601,7 @@ async function makeRig(canvas,images,field,mode={},materials=null){
  }
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)); return program
  }
- const base=link(vert,deferred?storeFrag:frag)
+ const base=link(vert,deferred?storeFrag:shader)
  const program=deferred?link(fullVert,resolveFrag):base
  gl.useProgram(program)
  const names=['torso','wear','drape','param','head','tail','lock','lead','eyelid','face','expression','articulation','control','scale']
@@ -620,6 +621,12 @@ async function makeRig(canvas,images,field,mode={},materials=null){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null)
  }
 
+ // Native decoders run concurrently. Keep source pixels unpremultiplied
+ // except for the fabric sheets, which are filtered in premultiplied space.
+ const bitmaps=await Promise.all([...images,...(materials||[])].map(async (blob,i)=>{
+  if(!(blob instanceof Blob) || blob.type!=='image/webp')return null
+  return createImageBitmap(blob,{premultiplyAlpha:i>3?'premultiply':'none',colorSpaceConversion:'none'})
+ }))
  const textures=[]
  for(let [j,url] of images.entries()){
   const t=gl.createTexture(),idx=['frontPlate','keyPlate','sidePlate'][j]
@@ -628,7 +635,10 @@ async function makeRig(canvas,images,field,mode={},materials=null){
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
   const blob=url instanceof Blob?url:new Blob([bytes(url)],{type:'image/png'})
-  if(typeof DecompressionStream!=='undefined'){
+  if(bitmaps[j]){
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmaps[j])
+   bitmaps[j].close()
+  }else if(typeof DecompressionStream!=='undefined'){
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1254,1254,0,gl.RGBA,gl.UNSIGNED_BYTE,await plate(blob))
   }else{
    let image=await createImageBitmap(blob,{premultiplyAlpha:'none',colorSpaceConversion:'none'})
@@ -646,8 +656,8 @@ async function makeRig(canvas,images,field,mode={},materials=null){
   if(materials.length!==uniforms.length)throw Error('Incomplete wardrobe')
   for(let [i,blob] of materials.entries()){
    const h=i?640:1056
-   const buf=await plate(blob,1024,h)
-   if(i)for(let k=0;k<buf.length;k+=4)if(buf[k+3]<255){
+   const bitmap=bitmaps[3+i],buf=bitmap?null:await plate(blob,1024,h)
+   if(i&&buf)for(let k=0;k<buf.length;k+=4)if(buf[k+3]<255){
     const alpha=buf[k+3]/255
     buf[k]=Math.round(alpha*buf[k]);buf[k+1]=Math.round(alpha*buf[k+1]);buf[k+2]=Math.round(alpha*buf[k+2])
    }
@@ -655,7 +665,10 @@ async function makeRig(canvas,images,field,mode={},materials=null){
    gl.uniform1i(gl.getUniformLocation(program,uniforms[i]),unit)
    gl.activeTexture(gl.TEXTURE0+unit)
    gl.bindTexture(gl.TEXTURE_2D,tex)
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,h,0,gl.RGBA,gl.UNSIGNED_BYTE,buf)
+   if(bitmap){
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap)
+    bitmap.close()
+   }else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,h,0,gl.RGBA,gl.UNSIGNED_BYTE,buf)
    for(let axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE)
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
@@ -726,7 +739,7 @@ async function makeRig(canvas,images,field,mode={},materials=null){
   gl.viewport(0,0,canvas.width,canvas.height)
   if(deferred)gl.clearBufferfv(gl.COLOR,0,[0,0,0,65535])
   else gl.clear(gl.COLOR_BUFFER_BIT)
-  const step=p.sparse ? (canvas.width<=449 ? 3 : 2) : 1
+  const step=p.sparse ? (canvas.width<=300 ? 6 : canvas.width<=449 ? 3 : 2) : 1
   if(step!==stride)grid(step)
   gl.drawElements(gl.TRIANGLE_STRIP,count,gl.UNSIGNED_INT,0)
   if(deferred){

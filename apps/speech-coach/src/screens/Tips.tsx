@@ -6,10 +6,11 @@ export default function Tips({ focus }: { focus?: string }) {
   const [filter, find] = useState("");
   const clean = (s:string)=>s.toLowerCase().replace(/\s+/g,"");
   const query = clean(filter);
-  const hints = TIPS.filter(t=>clean(t.title+t.body).includes(query));
+  const hints = TIPS.filter(t=>query?clean(t.title+t.body).includes(query):!axis||t.links.some(id=>CRITIQUES.find(c=>c.id===id)?.axis===axis));
   const results = CRITIQUES.filter(c=>clean([c.title,c.why,c.heard,...c.fix].join("")).includes(query));
   const categories: Axis[] = ["delivery", "nonverbal", "content", "qa"];
   useEffect(() => {
+    if (focus) document.querySelector<HTMLElement>(`#c-${focus} summary`)?.focus({preventScroll:true});
     if (focus) document.getElementById(`c-${focus}`)?.scrollIntoView({ block: "start" });
   }, [focus]);
   return (
@@ -26,7 +27,7 @@ export default function Tips({ focus }: { focus?: string }) {
         </div>
       </div>
       {query && <div className="row between"><span role="status">{results.length+hints.length ? "검색 결과 "+(results.length+hints.length)+"개" : "일치하는 팁이 없어요."}</span><button className="btn small" onClick={()=>find("")}>검색 지우기</button></div>}
-      {(query || !axis) && hints.length > 0 && <section className="plain">
+      {hints.length > 0 && <section className="plain">
         <h2>발표 팁</h2>
         <ul className="tips grid">
           {hints.map((t) => (
@@ -58,7 +59,7 @@ export default function Tips({ focus }: { focus?: string }) {
                   문턱: {c.threshold.goodMin ?? "—"} – {c.threshold.goodMax ?? "—"} {c.threshold.unit}
                 </p>
               )}
-              <p className="muted small">출처: {c.source}</p>
+
             </details>
           ))}
         </section>

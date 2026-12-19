@@ -141,7 +141,8 @@ export function ScriptPad({ app, beginOpen }: { app: AppApi; beginOpen?: boolean
   const text = app.data.draft || "";
   return (
     <details className="script-pad" open={beginOpen}>
-      <summary>발표 대본{text ? " · " + text.length + "자" : " 작성하기"}</summary>
+      <summary>발표 대본{text.trim() ? " · " + text.length + "자" : " 작성하기"}</summary>
+      {!text.trim() && <p className="muted small">대본 없이도 시작할 수 있어요. 막막하면 결론, 이유, 예시를 한 줄씩 써 보세요.</p>}
       <label className="field">
         <span>내 대본</span>
         <textarea

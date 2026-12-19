@@ -1,7 +1,7 @@
 import { OUTFITS, type Outfit } from "../lib/mascotKeys.ts";
 import { motion, type Signal } from "./motion.ts";
 import { mountArt } from "./art.ts";
-import { frontPlate } from "./front.ts";
+
 import { stillExpression } from "./director.ts";
 
 /** No animation loop is created when reduced motion is active. */
@@ -15,7 +15,7 @@ export async function still(host: HTMLDivElement, signal: AbortSignal) {
     if (signal.aborted) return;
     const weights = OUTFITS.map(k => Number(k === outfit));
     const pose = stillExpression(emotion);
-    if (afterLine) pose.form = pose.smile = pose.mouth = 0;
+    if (afterLine) { pose.form=.2; pose.smile=pose.mouth=0; }
     const canvas = art.present(pose, null, weights);
     if (host.firstChild !== canvas) host.replaceChildren(canvas);
   };
@@ -31,15 +31,16 @@ export async function mount(
   immediateOutfit = false,
 ) {
   const frontEntry = !!current().entryFront || (!!from && from !== current().outfit);
-  if (frontEntry) await frontPlate().catch(() => undefined);
+
   if (signal.aborted) return;
-  const art = await mountArt(signal);
+  const art = await mountArt(signal, !!current().entryFront && immediateOutfit && current().outfit==="labcoat");
   if (signal.aborted) { art?.dispose(); return; }
   if (!art) { showRig(false); return; }
   const renderer = art;
+  let compact=false;
   function fit() {
-    const scale = Math.max(2, window.devicePixelRatio || 1);
-    renderer.resize(Math.min(768, Math.max(384, Math.ceil(host.clientWidth * scale))));
+    const scale = compact ? Math.min(2,Math.max(1.2,devicePixelRatio*.82)) : Math.max(1.5,devicePixelRatio);
+    renderer.resize(Math.min(768, Math.max(compact?192:256, Math.ceil(host.clientWidth * scale))));
   }
   const sizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
   const first = current();
@@ -69,11 +70,15 @@ export async function mount(
       last = at;
       try {
         const { pose, dynamics, weights } = frame;
-        // Ignore startup and isolated stalls. Once sustained under 15 fps,
+        // Ignore startup and isolated stalls. Once sustained under 24 fps,
         // reduce mesh work for this mount, never the audio or simulation clock.
-        if (state.attention && slowFrames < 4)
-          slowFrames = entryAge > .45 && elapsed > .067 ? slowFrames+1 : 0;
-        if (slowFrames >= 4) pose.sparse = true;
+        if (slowFrames < 2)
+          slowFrames = entryAge > .06 && elapsed > .041 ? slowFrames+1 : 0;
+        if (slowFrames >= 2) {
+          if(!compact){compact=true;fit()}
+          pose.sparse=true;
+        }
+        if(renderer.canvas.width<=384)pose.sparse=true;
         const shown = renderer.present(pose, frontEntry && !ready ? null : dynamics,
           immediateOutfit ? OUTFITS.map(k => Number(k === state.outfit)) : weights);
         if (host.firstChild !== shown) host.replaceChildren(shown);

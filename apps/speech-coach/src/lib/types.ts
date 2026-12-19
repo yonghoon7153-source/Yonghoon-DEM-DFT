@@ -28,6 +28,7 @@ export interface MetricSummary {
   durationSec: number;
   speakingSec: number;
   sttAvailable: boolean;
+  uncertain?:boolean;
   micAvailable: boolean;
   volumeAvailable?: boolean; // Web Audio가 없더라도 원음은 저장할 수 있다.
   camAvailable: boolean;
@@ -106,7 +107,7 @@ export interface SessionRecord {
   id: string;
   startedAt: string; // ISO
   date: string; // YYYY-MM-DD (로컬)
-  talkId: string;
+  talkId: string; topic?: string; difficulty?: string;
   personaId: string;
   missionId?: string;
   missionMet?: boolean;

@@ -5,6 +5,7 @@
 
 import type { SessionRecord } from "./types.ts";
 import type { Snapshot } from "./sense.ts";
+import { generalQuestions } from "../data/talks.ts";
 import { PERSONAS } from "../data/personas.ts";
 import { critiqueById } from "../data/kb.ts";
 import { applyJosa } from "./dialogue.ts";
@@ -50,7 +51,7 @@ export function localPrep(o: { today: string; topic?: string; sessions: SessionR
   const topic = o.topic?.trim() || null;
   // 예상 질문: 지난 지적에 걸린 질문 먼저 → 아직 안 받은 질문 → 나머지 (3개)
   const asked = new Set(o.sessions.flatMap((x) => x.qa.map((q) => q.questionId)));
-  const all = PERSONAS.flatMap((p) => p.questions);
+  const all = PERSONAS.flatMap((p) => topic?p.questions:generalQuestions(p.id));
   const linked = issue ? all.filter((q) => q.links.includes(issue.id)) : [];
   const fresh = all.filter((q) => !asked.has(q.id));
   const questions = [...new Set([...linked, ...fresh, ...all].map((q) => q.text))].slice(0, 3);
@@ -60,7 +61,7 @@ export function localPrep(o: { today: string; topic?: string; sessions: SessionR
     topic,
     why: o.feedback ? "지난 피드백을 반영했어요." : topic ? "설정의 연구 주제예요." : null,
     questions,
-    summaryMission: topic ? applyJosa(`'${topic}'{~을}`) + ` 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.` : "지금 하는 연구를 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.",
+    summaryMission: topic ? applyJosa(`'${topic}'{~을}`) + ` 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.` : "내 발표를 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.",
     recheck: issue ? `지난번에 짚은 '${issue.title}', 오늘 다시 볼게요.` : null,
   };
 }

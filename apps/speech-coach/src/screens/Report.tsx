@@ -20,6 +20,7 @@ import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
 import { pickEvents } from "../lib/events.ts";
+import { GENERAL } from "../data/talks.ts";
 import { personaById } from "../data/personas.ts";
 import type { ExpertReview, SessionRecord } from "../lib/types.ts";
 
@@ -111,7 +112,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent, v.speaking, v.pending]);
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
-  const persona = personaById(rec.personaId);
+  const original = personaById(rec.personaId);
+  const persona = rec.difficulty && rec.talkId!=="research" ? {...original,...GENERAL[original.id],style:""} : original;
   let frames: string[] = [];
   try { frames = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]"); } catch { /* 사설 모드 */ }
 
@@ -147,8 +149,10 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           기록
         </button>
         <h1>연습 결과</h1>
+
         <span />
       </header>
+      {rec.topic && <p className="small">{rec.topic}</p>}
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
           <Mascot immediateOutfit outfit={wardrobeFor(stage.level, "report")} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
@@ -166,7 +170,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         </div>
         <div className="action-strip" aria-label="복습">
         <div className="report-row">
-          <button className="btn primary report-redo" onClick={() => go({name:"live", missionId:rec.missionId, reprise:{talkId:rec.talkId, personaId:rec.personaId}})}>다시 연습</button>
+          <button className="btn primary report-redo" onClick={() => go({name:"live", missionId:rec.missionId, reprise:{talkId:rec.talkId, topic:rec.topic, difficulty:rec.difficulty, personaId:rec.personaId}})}>다시 연습</button>
         {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
         </div>
         {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
@@ -180,6 +184,11 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           ))}
         </ul>
       </section>
+      <Comparison current={rec} history={data.sessions.slice(0,idx)} />
+
+          {Array.from(new Set((rec.timeline??[]).filter(x=>x.kind==="nudge"&&x.ref).map(x=>x.ref!))).map(id=>
+            <button key={id} className="link" onClick={()=>go({name:"tips",focus:id})}>관련 팁 · {rec.timeline.find(x=>x.kind==="nudge"&&x.ref===id)?.text}</button>)}
+
       {fresh && (rec.affinityGained ?? 0) > 0 && (
         <p className="gain">
           사이 +{rec.affinityGained}
@@ -377,4 +386,33 @@ function Ring({ value }: { value: number | null }) {
       <text x="28" y="33" textAnchor="middle">{value ?? "—"}</text>
     </svg>
   );
+}
+
+const compareRows=[
+  ["syllablesPerMin","발화 속도","음절/분"],
+  ["fillersPerMin","군말","회/분"],
+  ["keywordHitPct","핵심어 포함률","%"],
+  ["durationSec","발표 시간","초"],
+] as const;
+
+function Comparison({current,history}:{current:SessionRecord;history:SessionRecord[]}){
+  const title=current.topic?.trim();
+  const previous=title ? history.slice().reverse().find(r=>r.topic?.trim()===title) : undefined;
+  return <section className="card compare">
+    <h2>지난 연습과 비교</h2>
+    <p className="small">{previous ? previous.date+"에 같은 주제로 연습했어요." :
+      title ? "다시 연습하면 같은 주제의 두 기록을 비교할 수 있어요." : "다음에는 주제를 입력해 두세요. 같은 제목의 이전 기록을 찾을 수 있어요."}</p>
+    {current.summary.uncertain && <p role="status">받아쓰기가 정확했나요? 인식 신뢰도가 낮거나 확인되지 않아 발화 지표는 미측정으로 남겼어요.</p>}
+    <table aria-label="같은 주제의 연습 비교">
+      <thead><tr><th scope="col">항목</th><th scope="col">이전</th><th scope="col">이번</th><th scope="col">차이</th></tr></thead>
+      <tbody>{compareRows.map(([key,label,unit])=>{
+        const a=previous?.summary[key],b=current.summary[key];
+        const diff=a==null||b==null?null:Math.round((b-a)*10)/10;
+        return <tr key={key}><th scope="row">{label}<small>{unit}</small></th>
+          <td>{a??(previous?"미측정":"없음")}</td><td>{b??"미측정"}</td>
+          <td>{diff==null?"—":(diff>0?"+":"")+diff+(key==="keywordHitPct"?"%p":"")}</td></tr>
+      })}</tbody>
+    </table>
+    <p className="muted small">속도와 군말은 말한 시간 기준이에요. 핵심어 목록이 다르면 포함률을 직접 비교하기 어려워요. 미측정은 0과 달라요.</p>
+  </section>
 }

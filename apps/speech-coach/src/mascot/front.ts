@@ -1,4 +1,4 @@
-import source from "./rig/registered/front.png";
+import source from "./rig/registered/front.webp";
 
 // Share the full plate between prewarming and subsequent WebGL mounts on the no-store preview.
 let pending: Promise<Blob> | undefined;
