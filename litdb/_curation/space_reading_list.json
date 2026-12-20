@@ -1266,6 +1266,55 @@
     }
    },
    "note": "듀엣 G3 (N-195) 카드 제안값 · 메인 세션 요청으로 점검 스레드가 넣음 2026-12-21"
+  },
+  {
+   "key": "lee2027_low_temperature_assb_review_se_cathode_anode_strategies",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Low-Temperature All-Solid-State Batteries",
+   "title_known": true,
+   "venue": "Nano-Micro Lett., 19, 3 (2027)",
+   "doi": "10.1007/s40820-026-02270-0",
+   "url": null,
+   "slug": "lee2027_low_temperature_assb_review_se_cathode_anode_strategies",
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "C",
+    "D",
+    "E"
+   ],
+   "hyp": [],
+   "claim": [
+    "V11",
+    "V12",
+    "V27"
+   ],
+   "why": "저온 (영하) ASSB 리뷰 — 우주 · 극지 · 군 응용 온도 띠 (−30 / −50 / −70 / −100 °C) 를 동기로 걸고 SE · 양극 · 음극 전략과 표 3 개 (28 셀) 를 모은 field map · 극저온 성능 근거 문서는 아니다 (−40 °C 아래 ASSB 셀 한 행)",
+   "our_check": {
+    "V11": {
+     "verdict": "원문에 없음 (V11 의 첫 방전 네 값 · −60 °C 셀) · 2차 출처",
+     "date": "2026-12-21",
+     "where": "litdb/papers/lee2027_low_temperature_assb_review_se_cathode_anode_strategies.md § 우주 임무 관점 (b) · (c)",
+     "basis": "p.12 · Fig. 4h,i · 표 1 — Hong 2025 의 σ 와 −30 °C 100 사이클 (137.6 mAh g⁻¹ · 83.5 %) 만 옮김",
+     "caveat": "Fig. 4i 덧씌운 라벨 '−10 °C 0.2C' 는 원 논문 −30 °C 0.1C 와 다름 · V11 근거로는 원 카드 hong2025_assb_extreme_cold 만 쓴다"
+    },
+    "V12": {
+     "verdict": "부분 지지 (2차 출처 · 60.19 · 25.79 kJ mol⁻¹ 같음)",
+     "date": "2026-12-21",
+     "where": "litdb/papers/lee2027_low_temperature_assb_review_se_cathode_anode_strategies.md § 우주 임무 관점 (b) · (c)",
+     "basis": "p.22 · Fig. 9e,f — Lu 2024 ACS Nano 계면 Ea 60.19 (LPSCl) · 25.79 (LIC) kJ mol⁻¹ · −30 °C 용량비 26.9 % vs 2.1 %",
+     "caveat": "LZO 코팅 41.39 kJ mol⁻¹ 은 옮기지 않음 · 해석은 원 카드 lu2024_lowtemp_assb_li2zro3_interface 판정을 따른다"
+    },
+    "V27": {
+     "verdict": "원문에 없음 (액체 · 액화가스 비교 데이터 없음)",
+     "date": "2026-12-21",
+     "where": "litdb/papers/lee2027_low_temperature_assb_review_se_cathode_anode_strategies.md § 우주 임무 관점 (b) · (c)",
+     "basis": "p.2 · p.5 — 'ASSB 가 영하에서 액체 LIB 를 대체할 후보' 를 같은 온도 · 율의 액체 셀 대비 없이 선언 (카드 §10 ①)",
+     "caveat": "리뷰는 V27 의 반대 전제를 말할 뿐이라 V27 을 반박할 근거가 아니다"
+    }
+   },
+   "note": "듀엣 G5 (N-196) 카드 제안값 · 메인 세션 요청으로 점검 스레드가 넣음 2026-12-21"
   }
  ]
 }
