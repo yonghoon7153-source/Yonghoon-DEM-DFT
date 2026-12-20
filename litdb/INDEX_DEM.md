@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 461편 · 생성 2026-12-20
+> digest 462편 · 생성 2026-12-20
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -74,7 +74,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `stomakhin2013_mpm_snow_elastoplastic` | 눈(snow) 시뮬레이션을 위한 Material Point Method — Stomakhin (ACM TOG 2013, SIGGRAPH) | MPM | 2026-06-26 | 🖼 12 |
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 
-## 접촉역학 · 소성 (DEM 이론) (107편)
+## 접촉역학 · 소성 (DEM 이론) (108편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -149,6 +149,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `oguchi1986_contact_electrification_inorganic_binary_compounds` | 금속 황화물 13종에도 실측 대전열이 있다 — 표면 산화 철분말과 섞은 뒤 분리해 잰 전하는 양이온 전기음성도가 클수록 음으로 이동하지만, BaS는 양, FeS는 거의 0, CuS는 음이다. 황화물 회귀선은 중간 입도 10종의 비교척도이지 LPSCl의 전하나 믹서 접촉력은 아니다 — Oguchi · Journal of t | 실험 — 이원 무기화합물 시약 분말–기준 분말 접촉 대전, Faraday cage blow-off, 조성·입 | 2026-11-29 | 🖼 12 |
 | `oh2026_bimodal_composite_cathode` | Oh 2026 (ACS Energy Letters 11, 2103-2114) — Bimodal 복합양극: 큰 다결정 + 작은 단결정 CAM → packing·porosity·tortuosity 최적화 ★★★ 우리 정확한 소재계 + 정확한 조건 + 우리 a9_50 P:S sweep의 HEADLINE 실험 검증 | experiment | 2026-07-28 | 🖼 35 |
 | `onoda1990_random_loose_packing_uniform_spheres_dilatancy_onset` | 균일 구의 무작위 느슨 충전 (RLP) 은 유효 중력이 0 으로 갈 때 충전율 0.555 ± 0.005 까지 내려간다 — 유리 구 250 ± 20 µm 를 밀도를 맞춘 액체 (di-iodomethane + toluene) 속에 가라앉혀 유효 중력 Δg 를 바꾸고 0 으로 외삽 · 같은 충전율에서 전단 팽창 (dilatan | experiment (uniform glass spheres 250 µm — packing fraction  | 2026-11-12 | 🖼 31 |
+| `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` | Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries — Palmer, Singh … Janek, Sakamoto, Nazar | exp · 분말 압밀 (densification) · 미세압입 경도 (indentation) · 압축 일 · | 2026-12-21 | 🖼 64 |
 | `papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation` | 아르곤 글러브박스 안 온도 가변 (−40 → 300 °C) 나노압입으로 잰 무기 Li 전도 고체전해질 다섯 시편 (열간 가압 분말 펠릿 Li₆PS₅Cl · Li₁₀SnP₂S₁₂ (LSPS) + LAGP · LLZTO 2 종 · 기준 석영 유리) 의 환산 탄성률 · 경도 · 손실 계수 · 압입 크리프 — Li₆PS₅Cl ( | experiment (glovebox variable-temperature nanoindentation −4 | 2026-11-10 | 🖼 22 |
 | `pasha2014_linear_elastoplastic_adhesive_contact` | 선형 탄소성·점착 접촉 변형 모델 (미세 점착분말용 piecewise-linear LAW) — Pasha (Granular Matter 2014) | DEM (contact-LAW theory + EDEM 구현/검증) | 2026-06-26 | 🖼 23 |
 | `paulick2015_elastic_particle_properties_dem_review` | DEM 결과에 대한 입자 탄성 물성(Young's modulus E · shear modulus G · 접촉강성 contact stiffness)의 영향 리뷰 — 조밀계 vs 희박계 · 오버랩 1 % 규칙 · "밀할수록 강성이 중요해진다" — Paulick, Morgeneyer, Kwade (Powder Technolog | DEM (review — 탄성 파라미터 민감도) | 2026-08-25 | — |

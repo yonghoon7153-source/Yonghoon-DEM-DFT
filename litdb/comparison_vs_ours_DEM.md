@@ -1331,6 +1331,13 @@
 > · 우리 쪽: DEM 입력값 0 · 결과 전 대조 항목 1 = 단계 7 수송 계산에 '자유 표면 수 nm 의 D 증가는 μm 입자 유효 σ 에 영향 없음' 한 줄 · 압축 (격자 ↓) → σ ↓ 방향은 [Cox26Press] · [Gao27Strain] 과 같음.
 > · ⛔ 슬랩 '표면' 을 입자 접촉면 · 입계로 읽지 않는다 · ⛔ 슬랩 안쪽도 벌크 모델의 2.7 배 (600 K) 라 '표면 기여' 크기를 쓰지 않는다 · ⛔ D · σ 절대값 (그림 사이 10 배 · σ₃₀₀ 재현 안 됨) 을 쓰지 않는다.
 
+> 2026-12-21 추가 — `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` [Pal26EES] (M. Palmer · V. K. Singh … J. Janek · J. Sakamoto · L. F. Nazar, *Energy Environ. Sci.* 19, 3283–3299 (2026) · DOI 10.1039/d5ee07777j) — **⚠ 옥시할라이드 · 가넷 계면 논문 · LPSCl 은 대조군 · DEM 0 · 2D 상장 모델 방법 미기재 · DEM 입력이 아니다.**
+> · 원문 [인쇄 p.3–4]: LPSCl (NEI ≈1 µm) 120 MPa 3 분 상대밀도 74 % (분모 1.64 g/cm³) · LNOC 96 % (2.61) · 압축 일 (≈310 MPa · 2 mm 상당 질량) LPSCl 4.7 · LNOC 4.6 · LTOC 4.5 · LAOC 3.1 J · 미세압입 H LAOC 0.18 · LNOC 0.42 · LTOC 0.38 GPa · LPSCl 2 GPa (문헌 나노압입) · 모델 σ_y = H/3 · 크리프 = 압밀 주 기전 가정.
+> · 원문 [인쇄 · 판독]: 탈압 55 → 7.2 MPa σ 감소 라벨 LPSCl −56 % · 판독 −33 ~ −37 % (그림 1f) — σ 는 두께 고정으로 셈 (SI 그림 S6 캡션) · 2D 모델 120 MPa 3 분 상대밀도 LPSCl 꼴 (경도 600 MPa) ≈0.77 · LAOC 꼴 (200 MPa) 34 s 에 1.0 [판독 그림 2b].
+> · 카드 산술: σ_y = H/3 셈이면 우리 MPM σ_y 0.30 GPa ↔ H ≈0.9 GPa (문헌 LPSCl H 1.41–2.0 GPa 의 절반 안팎 · 정의 대조 · 판정 아님) · SI 질량 ÷ 부피로 다이 6.35 mm (원문 '6 mm') · 1000 kgf = 309.7 MPa.
+> · 우리 쪽: 단계 4 결과 전 대조 후보 1 (LPSCl ≈1 µm · 120 MPa 3 분 · 1.64 분모 · 뺀 뒤 → 74 % — 랩 표준과 다른 압력의 문헌 값 · 판정 안 함) · 단계 6 '두께를 안 잰 탈압 σ 는 되돌아옴 대조가 아니다' 한 줄 · 후보 M0 · C′ (경도 → 항복 H/3 의 연속체 선례) · R6.
+> · ⛔ LPSCl 74 % 를 압밀 곡선의 점으로 맞추지 않는다 (측정법 [미확인]) · ⛔ 모델 상대밀도 · 경도 600 MPa 를 LPSCl 물성으로 쓰지 않는다 · ⛔ 탈압 σ % 를 되돌아옴 양으로 쓰지 않는다.
+
 ## B. 전달 삼중항 — σ_ionic은 교차검증, σ_e/σ_thermal은 우리만
 
 > 🆕 **2026-12-21 추가 — [Ou24GB]** (`papers/ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning.md` §3-6 · §7-2 — DFT/MLIP 트랙 digest · Y. Ou · Y. Ikeda · L. Scholz · S. Divinski · F. Fritzen · B. Grabowski, *Phys. Rev. Materials* 8, 115407 (2024) · DOI 10.1103/PhysRevMaterials.8.115407) — **⚠ 문헌 MLIP 계산값 (원자 입계 3 종 · 300 K Arrhenius 외삽 · Wiener 경계) · DEM 입력이 아니다.**
@@ -6427,6 +6434,15 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 > 2026-12-21 추가 — `song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb` [SongMXSiAg26] — 음극 쪽 MXene–Si–Ag 중간층 · DEM 입력 아님 (위 세 줄) · 상세 위.
 
 ---
+
+### I-42. `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` — ★★ (exp + 2D 상장 모델 · ⛔ W 아님 · ⛔ G_c 아님 · ⚠ 가넷 LLZTO 계) **무른 옥시할라이드일수록 가넷 면에 넓게 붙어 이종 전해질 계면 R 이 낮다 (1.8 MPa 150–270 Ω cm² · 모델 접촉 분율 55 MPa 17 / 28 / 47 %) · LLZTO 위 탈젖음 Ag 씨앗 무저장 전셀 1–7 MPa**
+
+> 2026-12-21 추가 — `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` [Pal26EES] (Palmer · Singh … Janek · Sakamoto · Nazar, *Energy Environ. Sci.* 19, 3283–3299 (2026) · 🏷 Jeff Sakamoto) — **계면 둘: SE \| SE (옥시할라이드 \| 가넷 · 이 논문의 주제) 와 Li \| 가넷 \| Ag 씨앗 (무저장 음극)**
+> · 원문 [인쇄 p.5–8 · 표 S2 · 판독 그림 4e]: H-E 계면 R (55 MPa · 25 °C) LNOC 150 ± 24 · LTOC 155 ± 10 · LAOC 35 ± 5 Ω cm² · C 3.6 · 2 · 7 µF cm⁻² · 1.8 → 8.5 MPa 에서 R ↓ (LNOC 249 → 89 · LAOC 150 → 56) · C ↑ (LAOC 4.4 → 10.9 µF cm⁻²) — 저자: 기하 전류 협착 · *"mechanical properties have a larger influence on the H-E resistance than the ionic conductivity"* · 문헌 LPSCl \| LLZO 9368 Ω cm² (1 MPa) · ≈175 (30 MPa) (다른 논문).
+> · 원문 [인쇄 p.4–5 · 판독 그림 2c]: 2D 모델 — 평면 무른 전해질 \| Sq ≈220 nm LLZTO · 55 MPa 접촉 분율 LPSCl 17 · LNOC 28 · LAOC 47 % (0.05 계단) · σ_y = H/3 · 방법 · 매개변수 0.
+> · 원문 [인쇄 p.10–13 · SI p.7 · p.22]: Ag 100 nm 스퍼터 → 400 °C 탈젖음 씨앗 (대부분 < 1 µm) · 합금 평탄부 100 · 44–50 · 11–12 mV (IR 보정) · 반전지 CE 99.66 (7) · 99.67 (5) · 99.42 (3) · ≈97.61 % (1 MPa) · 무저장 전셀 평균 99.57 % · 1 MPa 157.6 mAh g⁻¹ · 순환 뒤 Ag 가 LLZTO 에 다시 붙음 (면도날로만 긁힘 · 정성).
+> · 우리 쪽: 단계 7 결과 전 대조 (접촉 분율 ↑ ⇒ 계면 C ↑ · R ↓ 방향 · 경도 ↓ ⇒ 같은 압력의 접촉 분율 ↑) · W_ad 보고서 §7 에는 '가넷 위 Ag 씨앗 · 1 MPa 까지 CE' 꼬리표 하나 (W 수치 0).
+> · ⛔ 가넷 계 숫자를 LPSCl \| Ag–C 로 옮기지 않는다 · ⛔ 2D 접촉 분율을 우리 3D 접촉 분율과 같은 눈금에 두지 않는다 · ⛔ '면도날로만 긁힘' 을 점착 세기 · G_c 로 쓰지 않는다 · 초록 '<150 Ω cm² at 2–3 MPa' · '2–3 배' 는 LAOC 하나만 (카드 §10-1 · §10-3).
 
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)
 
