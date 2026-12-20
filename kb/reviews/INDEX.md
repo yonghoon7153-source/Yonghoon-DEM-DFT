@@ -225,7 +225,7 @@ evidenceScope: multi-source-primary
 | GP | 2026-12-17 | `codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` | `codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 대조표 `claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀) | 회신 본문의 `요청:` 역링크 |
 | GQ | 2026-12-17 | `codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` | `codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md` · 대조표 `claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · 12-18 *'둘 다 권고대로'* · GM · GN · GP 와 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
 | GR | 2026-12-18 | `codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` | `codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` · 대조표 `claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋 다 권고대로'* · *'둘 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
-| GS | 2026-12-18 | `codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` | — | 준비 — 합친 판 시험 수 채움 (12-20) · V1 이 끝나면 §0 'V1 rerun' 줄에 런 ID 를 넣고 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'둘 다 권고대로'* — GS-0 · GS · GM–GR 과 같이 Codex 한 곳) | — |
+| GS | 2026-12-18 | `codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` | — | 준비 중 — 12-21 사용률 결정 반영 (실행기 e26c1da7 · §2 c382d2de · §4 331538d7) · 문턱 변이 수 · 커밋 채우는 중 · V1 뒤 사용자가 Codex 반박창에 보냄 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 

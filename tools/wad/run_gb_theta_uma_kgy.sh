@@ -29,7 +29,8 @@
 #     종료 꼭 1 이고 출력 (stdout · stderr 합쳐 · 끝 줄바꿈을 표지로 보존 — GN P2-3) 이 바이트 그대로 그 문구 (끝 줄바꿈 0–1 개) 일 때만 — 카드 합계 ≤ 8,000 MiB 이고
 #     표본 UTIL_N 개 (산술 반복 `for ((i=1; i<=UTIL_N; i++))` · UTIL_EVERY 초 간격 · 간격 sleep 실패 = 멈춤 · GN P1-2) 를 표본마다 한 조회
 #     (--query-gpu=memory.used,utilization.gpu · timeout -k) 로 읽어 — 꼭 한 줄 · 칸 꼭 둘 · 칸마다 양끝 빈칸만 떼고 ^[0-9]{1,6}$ · 메모리 ≤ GPU_TOTAL_MAX · 사용률 ≤ UTIL_MAX %
-#     (30 — 사용자 12-17 '30 % 로 올림': kgy 는 우리 잡이 없어도 사용률 13–20 % · 카드 3,803 MiB 라 10 % 면 늘 멈춘다) — 유효 표본 3 개가 다 모일 때만 '남의 계산 없음' 으로 보고
+#     (30 — 사용자 12-17 '30 % 로 올림': kgy 는 우리 잡이 없어도 사용률 13–20 % · 카드 3,803 MiB 라 10 % 면 늘 멈춘다 → 12-21 이 V1 한 번은 100 = 사용률 조건 뺌 ·
+#     사용자 12-21 · D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off — 남의 잡이 사용률 57–65 % 로 18 시간 넘게 돌아서 · 메모리 여유만 본다) — 유효 표본 3 개가 다 모일 때만 '남의 계산 없음' 으로 보고
 #     그 사실을 화면 · gates.txt · node.txt · chain.log 에 적는다 (감시 화면에도) · 그 밖 (다른 문구 · 다른 종료 · 빈 줄 더 · 조회 실패 · 꼴 다름 · 문턱 넘음 · 표본 모자람) 은 멈춤 ·
 #     검사 (--check) · 시작 때 · 드라이버 직전 세 곳이 같은 함수 (gpu_ok) · 실행 중 프로세스 표본이 막히면 그 표본 대신 카드 사용률을 gpu_util.csv 에 적는다 ·
 #     실행 중 표본 (카드 메모리 · 사용률 · 계산 프로세스) 이 실패하거나 꼴이 다르면 시각 · 실패 상태를 chain.log 에 한 줄 (멈추지 않는다 · GN P2-4).
@@ -56,6 +57,7 @@
 #   --run 은 결박 탐침을 다시 돌리지 않는다 (드라이버가 GPU 에서 실물 결박을 하고 첫 평가 전에 같은 잣대 v1_bind_probe_report 를 본다).
 #   제한 갈래의 '남의 계산 없음' 은 카드 합계 · 표본 (메모리 · 사용률 · 몇 초) 으로 미루어 본 것이다 — 표본 사이에 잠깐 도는 계산 · 메모리가 적고 사용률이 낮은 남의 프로세스는 못 가린다
 #   (사용자 결정 12-17 이 받은 한계 · 시작 뒤 경합은 지금처럼 막지 않고 표본만 · 실패한 표본은 chain.log 에 남길 뿐 멈추지 않는다) · GPU 독점 증명이 아니다 ·
+#   12-21 부터 (이 V1 한 번 · UTIL_MAX 100) 사용률로는 남의 계산을 안 가린다 — 메모리 합계 ≤ 8,000 MiB (남는 몫 ≥ 16 GB) 만 보고 남의 계산과 같이 돌 수 있다 (값은 같고 느려질 뿐 · 사용자 12-21) ·
 #   nvidia-smi 출력의 바이트 검사는 인쇄 가능한 ASCII · 줄바꿈 밖을 다 거부한다 (탭 · CR 도 — 진짜 nvidia-smi 출력에 없다고 본 것이다 · kgy 12-17 실측은 그 꼴) ·
 #   판독기 (smi_read) 는 od (coreutils · -An -v -tx1) 에 기댄다 — od 가 없거나 실패하거나 꼴이 다른 줄을 내면 '못 읽음' 으로 멈춘다 (안전한 쪽 · 거짓 멈춤일 수 있다) ·
 #   무효 런 빼기는 VOID_RUNS 의 이름 + 봉인 sha256 둘 다 맞을 때만이다 — 무효 런 폴더 안의 다른 기록 (로그 · done.txt) 은 보지 않는다 (그 폴더는 회수 · 판정하지 않는다). 실행기 자신은 worktree 에서 돈다 (bash 는 스크립트를 읽어 가며 돈다) — 코드 사본 대조는
@@ -70,7 +72,7 @@ KILL_GRACE_S=30                                                          # 한�
 SMI_T=20; SMI_K=5; SMI_EVERY=5                                           # nvidia-smi 한 번의 한도 (초 · GL R17) · 그 뒤 KILL 까지 (초 · GM P3 timeout -k) · GPU 표본 간격 (초)
 BIND_T=600                                                               # 결박 탐침 (CPU 실물 make_calc_bound 1 회) 한도 (초 · GL R11)
 BIND_K=15                                                                # 결박 · 판 탐침이 TERM 을 받고도 안 끝나면 이만큼 뒤 KILL (초 · GM P3)
-UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5                                      # 제한 갈래 (사용자 결정 12-17): 사용률 표본마다 ≤ % (30 = 사용자 12-17 '30 % 로 올림' — kgy 바탕 13–20 %) · 표본 수 · 간격 (초)
+UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=5                                     # 제한 갈래: 사용률 표본마다 ≤ % — 100 = 사용률 조건 뺌 (사용자 12-21 · D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off · 이 V1 한 번 · 남의 잡 사용률 57–65 % 가 18 시간 넘게 · 메모리 · 표본 꼴 · 셋 다는 그대로 · 전 값 30 = 사용자 12-17 '30 % 로 올림') · 표본 수 · 간격 (초)
 RESTRICTED_MSG='Process-level GPU information is restricted.'            # 제한 갈래를 여는 꼭 이 한 줄 (kgy 실측 12-17 · 종료 1)
 VOID_RUNS='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e'   # 무효 런 (카드 ⏩ 개정 5 · 사용자 12-18 · 핀 생성기가 카드와 맞댄다) — '<폴더 이름> <봉인 sha256>' 줄마다
 CODE_FILES="tools/wad/run_gb_theta_uma_kgy.sh tools/wad/gb_theta_uma.py tools/wad/gb_csl_bicrystal.py tools/wad/gb_rigid_separation.py tools/wad/relax_uma_d3.py tools/wad/se_sym_slab.py"
@@ -278,7 +280,7 @@ gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프�
       { say "⛔ 제한 갈래 유효 표본 $nv 개 (UTIL_N $UTIL_N · 3 개 이상이어야) — 남의 계산을 못 가린다"; return 1; }
     GPU_LINE="$GPU_LINE → 표본 $nv 개 (메모리 MiB / 사용률 %: $us)"
     GPU_MODE=restricted
-    say "  GPU    제한 갈래 ✓ — $GPU_LINE (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 문턱 합계 · 표본마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX %)"
+    say "  GPU    제한 갈래 ✓ — $GPU_LINE (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX %)"
     return 0
   fi
   [ "$APPS_RC" = 0 ] || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (종료 $APPS_RC$(case $APPS_RD in 0) ;; 2) echo ' · 출력에 NUL · 제어 바이트';; *) echo ' · 출력 못 읽음';; esac) · 오류 또는 ${SMI_T} 초 넘김 — 제한 갈래는 종료 1 + 꼭 그 한 줄일 때만)"; return 1; }
@@ -460,7 +462,7 @@ run() {
     echo "체크포인트 $CK_REL · $CK_BYTES B · sha256 $CK (원장 기준_체크포인트)"
     echo "GPU 문턱 합계 ≤ $GPU_TOTAL_MAX MiB · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 시작 때 $GPU_LINE"
     if [ "$GPU_MODE" = restricted ]; then
-      echo "GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · '$RESTRICTED_MSG') · 카드 합계 ≤ $GPU_TOTAL_MAX MiB · 표본 $UTIL_N 개 (${UTIL_EVERY} 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX % (사용자 결정 12-17 '합계와 사용률')"
+      echo "GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · '$RESTRICTED_MSG') · 카드 합계 ≤ $GPU_TOTAL_MAX MiB · 표본 $UTIL_N 개 (${UTIL_EVERY} 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ $GPU_TOTAL_MAX MiB · 사용률 ≤ $UTIL_MAX % (사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 = 100 · D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off)"
     fi
     echo "시작 $START"; } > node.txt 2>&1
   "$PY" -I -u "$CDRV" v1-run --src "$R/in" --out "$R/out" --preflight > preflight.log 2>&1; prc=$?
@@ -734,20 +736,23 @@ EOF
   n1=$(grep -o 'nvidia-smi --' <<< "$ctxt" | wc -l); n2=$(grep -oF 'timeout -k "$SMI_K" "$SMI_T" nvidia-smi --' <<< "$ctxt" | wc -l)
   n3=$(grep -v '^[[:space:]]*#' <<< "$ctxt" | grep -oE '(^|[^A-Za-z_-])timeout [^-]' | wc -l)
   ck c57 '[ "$n1" = 6 ] && [ "$n2" = 6 ] && [ "$n3" = 0 ]'
-  # 사용자 결정 12-17 '합계와 사용률' — 제한 갈래: 계산 프로세스 조회가 종료 1 + 꼭 그 한 줄일 때만 · 합계 ≤ 8,000 · 사용률 표본 3 개 (5 초 간격) 다 ≤ 30 % (사용자 12-17 '30 % 로 올림') → 통과 · 그 밖은 멈춤
+  # 사용자 결정 12-17 '합계와 사용률' — 제한 갈래: 계산 프로세스 조회가 종료 1 + 꼭 그 한 줄일 때만 · 합계 ≤ 8,000 · 사용률 표본 3 개 (5 초 간격) 다 ≤ UTIL_MAX → 통과 · 그 밖은 멈춤
+  #   UTIL_MAX = 100 (12-21 V1 한 번 · 사용률 조건 뺌 · 사용자) — 경계 100 통과 (c50c) · 101 은 꼴 밖이라 멈춤 (c51 · 비교가 살아 있는지) · kgy 12-21 실측 62 · 65 · 57 % 통과 (c51e)
   #   c50 = 이 파일 그대로 (간격 5 초 · 표본 셋 = 10 초 남짓) · 나머지는 간격 0.2 초 사본 (_u)
-  sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_u.sh"
-  sed -e 's/^SMI_T=20; SMI_K=5; /SMI_T=2; SMI_K=1; /' -e 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_uk.sh"
+  sed 's/^UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_u.sh"
+  sed -e 's/^SMI_T=20; SMI_K=5; /SMI_T=2; SMI_K=1; /' -e 's/^UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_uk.sh"
   RU=$RT/tools/wad/run_gb_theta_uma_kgy_u.sh
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '18\n20\n13\n' > "$M/util"; t0=$SECONDS; sx bash "$RN" --check; t1=$((SECONDS - t0))   # kgy 12-17 바탕 (우리 잡 없음)
   ck c50 '[ $rc = 0 ] && grep -q "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3812/18 · 3812/20 · 3812/13) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17" "$T/out" &&
     grep -q "검사 다 통과" "$T/out" && [ "$(cat "$M/ucount")" = 3 ] && [ "$t1" -ge 9 ] && [ -s "$M/bind_calls" ]'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; touch "$M/apps_restricted_err"; sx bash "$RU" --check
   ck c50b '[ $rc = 0 ] && grep -q "제한 갈래 ✓" "$T/out" && grep -q "검사 다 통과" "$T/out"'; reset   # 제한 문구가 stderr 로 와도
-  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '30\n30\n30\n' > "$M/util"; sx bash "$RU" --check
-  ck c50c '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 3812/30 · 3812/30 · 3812/30)" "$T/out"'; reset   # 경계 = 30 % 는 통과
-  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n31\n0\n' > "$M/util"; sx bash "$RU" --check
-  ck c51 '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3812/0 · 3812/31 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 30 %)" "$T/out" &&
+  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '100\n100\n100\n' > "$M/util"; sx bash "$RU" --check
+  ck c50c '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 3812/100 · 3812/100 · 3812/100)" "$T/out"'; reset   # 경계 = 100 % 는 통과 (12-21 사용률 조건 뺌)
+  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '62\n65\n57\n' > "$M/util"; sx bash "$RU" --check
+  ck c51e '[ $rc = 0 ] && grep -q "표본 3 개 (메모리 MiB / 사용률 %: 3812/62 · 3812/65 · 3812/57)" "$T/out" && grep -q "12-21 V1 한 번 사용률 조건 뺌" "$T/out" && grep -q "검사 다 통과" "$T/out"'; reset   # kgy 12-21 실측 (남의 잡 57–65 %) — 통과
+  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n101\n0\n' > "$M/util"; sx bash "$RU" --check
+  ck c51 '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3812/0 · 3812/101 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)" "$T/out" &&
     grep -q "결박   건너뜀" "$T/out" && [ ! -s "$M/bind_calls" ] && [ "$(cat "$M/ucount")" = 2 ]'; reset
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; echo "0, NVIDIA GeForce RTX 3090, 8001, 24576" > "$M/gpu"; sx bash "$RU" --check
   ck c52 '[ $rc = 1 ] && grep -q "제한 갈래 문턱: 합계 ≤ 8000 MiB" "$T/out" && [ ! -e "$M/ucount" ]'; reset
@@ -910,12 +915,12 @@ EOF
   printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n2\n0\n' > "$M/util"; id=20261216_000030; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
   ck r38 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && [ "$(grep -c "^  GPU    제한 갈래 ✓ — " "$r/gates.txt")" = 2 ] &&
     grep -q "^GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · " "$r/node.txt" && grep -qF "$RESTRICTED_MSG" "$r/node.txt" &&
-    grep -q " · 카드 합계 ≤ 8000 MiB · 표본 3 개 (0.2 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ 8000 MiB · 사용률 ≤ 30 % (사용자 결정 12-17 " "$r/node.txt" &&
+    grep -q " · 카드 합계 ≤ 8000 MiB · 표본 3 개 (0.2 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 % (사용자 결정 12-17 " "$r/node.txt" &&
     grep -q "^GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · " "$r/node.txt" &&
     [ "$(grep -c "GPU 제한 갈래 — 계산 프로세스 조회 막힘" "$r/chain.log")" = 2 ] && grep -q "^0, 0$" "$r/gpu_util.csv" && [ ! -s "$r/gpu_ours.csv" ]'; reset; rm -rf "$H/work/runs"
-  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n0\n0\n31\n' > "$M/util"; id=20261216_000031; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
+  printf '%s\n' "$RESTRICTED_MSG" > "$M/apps_restricted"; printf '0\n0\n0\n101\n' > "$M/util"; id=20261216_000031; r=$H/work/runs/gbthv1_$id; sx bash "$RU" --run "$id" "$PCX"
   ck r39 '[ $rc = 2 ] && grep -q "GPU 문턱 — 시작 직전" "$r/STOPPED.txt" && grep -q "^RC=2 .* PREFLIGHT_RC=0 DRIVER_RC=-$" "$r/done.txt" && [ ! -e "$r/driver.pid" ] &&
-    grep -q "표본 (메모리 MiB / 사용률 %) 3812/31 · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
+    grep -q "표본 (메모리 MiB / 사용률 %) 3812/101 · 제한 갈래 문턱" "$r/gates.txt"'; reset; rm -rf "$H/work/runs"
   # ── GP-B (Codex GN P1-2 · P2-3 · P2-4 — 사용자 결정 12-17 상한 그대로 · Li₂S S0-4 · S0-5 문과 같은 규칙): 표본 수 고정 (산술 반복 · seq 안 씀) · 간격 sleep 실패 = 멈춤 ·
   #   표본마다 메모리 + 사용률 한 조회 (둘째 · 셋째 표본에서 메모리가 넘어도 멈춤 · 드라이버 0 번) · 정수 꼴 (안쪽 빈칸 '2 1' · 7 자리 · 과대 정수 · 소수 · 부호 · 탭) ·
   #   한 줄 (빈 줄 더 · 앞 빈 줄) · 제한 문구 바이트 그대로 (빈 줄 더 · CR · 종료 0) · 드라이버 직전 갈래 node.txt (P2-4) · 실행 중 표본 실패 chain.log (P2-4)
@@ -926,8 +931,8 @@ EOF
   ck c58 '[ $rc = 0 ] && grep -q "제한 갈래 ✓ — .* → 표본 3 개 (메모리 MiB / 사용률 %: 3812/0 · 3812/0 · 3812/0)" "$T/out" && [ "$(cat "$M/ucount" 2>/dev/null)" = 3 ]'; reset   # seq 가 빈 목록 (옛 꼴 = 0 개로 통과)
   RQ; printf '#!/bin/bash\necho 1\nexit 1\n' > "$T/bin/seq"; chmod +x "$T/bin/seq"; sx bash "$RU" --check
   ck c58b '[ $rc = 0 ] && [ "$(cat "$M/ucount" 2>/dev/null)" = 3 ]'; reset   # seq 가 한 줄 뒤 실패 (옛 꼴 = 1 개로 통과)
-  sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=0; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n0.sh"
-  sed 's/^UTIL_MAX=30; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=30; UTIL_N=1; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n1.sh"
+  sed 's/^UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=100; UTIL_N=0; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n0.sh"
+  sed 's/^UTIL_MAX=100; UTIL_N=3; UTIL_EVERY=5 /UTIL_MAX=100; UTIL_N=1; UTIL_EVERY=0.2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_n1.sh"
   RQ; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_n0.sh" --check; ck c59 '[ $rc = 1 ] && grep -q "⛔ 제한 갈래 유효 표본 0 개 (UTIL_N 0 · 3 개 이상이어야)" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
   RQ; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_n1.sh" --check; ck c59b '[ $rc = 1 ] && grep -q "⛔ 제한 갈래 유효 표본 1 개 (UTIL_N 1 · 3 개 이상이어야)" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out"'; reset
   RQ; printf '#!/bin/bash\n[ "$1" = 0.2 ] && exit 1\nexec %s "$@"\n' "$sleep_real" > "$T/bin/sleep"; chmod +x "$T/bin/sleep"; sx bash "$RU" --check
@@ -1054,10 +1059,10 @@ EOF
   rdx() { local x; printf '%s\n' "$*" > "$M/rdx"; rm -f "$M/rdxc"; for x in od cat tr; do cp "$M/rdwrap" "$T/bin/$x" && chmod +x "$T/bin/$x"; done; }
   busy_a() { echo "$1" > "$M/apps_at"; printf '233, 2500\n' > "$M/apps_at_out"; }   # n 번째 계산 프로세스 조회만 남의 계산 2,500 MiB (Codex busy_last 꼴)
   nul_a() { echo "$1" > "$M/apps_at"; printf 'Process-level GPU information is restr\0icted.\n' > "$M/apps_at_out"; echo 1 > "$M/apps_at_rc"; }   # n 번째만 NUL 든 제한 문구 · 종료 1 (Codex nul_last 꼴)
-  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n31\n' > "$M/util"; sx bash "$RU" --check
-  ck c67 '[ $rc = 1 ] && grep -q "표본 (메모리 MiB / 사용률 %) 8000/0 · 8000/0 · 8000/31 · 제한 갈래 문턱" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # 대조 (Codex gpu_io normal)
-  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n31\n' > "$M/util"; rdx err s 3 7; sx bash "$RU" --check
-  ck c67b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 출력을 못 읽었다 (표본 3 · 제한 갈래 · 열기 · 읽기 실패" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out" && ! grep -q "8000/3" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex gpu_io short_error ('8000, 3' 만 읽고 종료 1)
+  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n101\n' > "$M/util"; sx bash "$RU" --check
+  ck c67 '[ $rc = 1 ] && grep -q "표본 (메모리 MiB / 사용률 %) 8000/0 · 8000/0 · 8000/101 · 제한 갈래 문턱" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # 대조 (Codex gpu_io normal · 12-21 UTIL_MAX 100 — 31 대신 101 로 '끝까지 읽어 멈춤' 을 본다)
+  RQ; printf '8000\n8000\n8000\n' > "$M/smem"; printf '0\n0\n101\n' > "$M/util"; rdx err s 3 7; sx bash "$RU" --check
+  ck c67b '[ $rc = 1 ] && grep -q "⛔ GPU 표본 출력을 못 읽었다 (표본 3 · 제한 갈래 · 열기 · 읽기 실패" "$T/out" && ! grep -q "제한 갈래 ✓" "$T/out" && ! grep -qE "8000/1([^0-9]|$)" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # Codex gpu_io short_error ('8000, 1' 만 읽고 종료 1 · 12-21 은 101 의 앞 7 바이트)
   echo "0, NVIDIA GeForce RTX 3090, 9000, 24576" > "$M/gpu"; rdx err q 1 30; sx bash "$RN" --check
   ck c67c '[ $rc = 1 ] && grep -q "⛔ nvidia-smi 카드 조회 출력을 못 읽었다 (열기 · 읽기 실패" "$T/out" && ! grep -q "검사 다 통과" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset   # 카드 9,000 → '…, 90' 까지만 읽고 종료 1
   printf '233, 2500\n' > "$M/apps"; rdx err a 1 0; sx bash "$RN" --check

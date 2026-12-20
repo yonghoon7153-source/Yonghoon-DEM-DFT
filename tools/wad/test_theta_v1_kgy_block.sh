@@ -1041,10 +1041,16 @@ k43() { mk_case k43; printf '%s\n' "$RMSG" > "$CUR/mock/apps_restricted"; printf
   run_block "$FET"
   chk "k43 회수 (제한 갈래 런) — push · gpu_util.csv 도 올림 (우리 프로세스 표본 없음)" eval '[ "$LAST_RC" = 0 ] &&
     verify_pushed 1 "RAW_SHA256SUMS chain.log done.txt gates.txt gpu_util.csv gpumem.csv node.txt preflight.log progress.json progress.txt run.log v1_uma_energies.json v1_uma_energies.json.sha256 " "$J"'; }
-k44() { mk_case k44; printf '%s\n' "$RMSG" > "$CUR/mock/apps_restricted"; printf '0\n31\n0\n' > "$CUR/mock/util"; run_block "$SUB"
-  chk "k44 음성 (제한 갈래 · 사용률 표본 하나가 31 % > 30 % — 경계) — ④ 멈춤 · 결박 탐침 안 돎" eval 'sub_stop "④" && has "제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 30 %" && [ ! -s "$CUR/mock/bind_calls" ]'; }
+k44() { mk_case k44; printf '%s\n' "$RMSG" > "$CUR/mock/apps_restricted"; printf '0\n101\n0\n' > "$CUR/mock/util"; run_block "$SUB"
+  chk "k44 음성 (제한 갈래 · 사용률 표본 하나가 101 % — 0–100 밖 · 12-21 V1 한 번 사용률 조건 뺌 (UTIL_MAX 100) 뒤에도 비교는 살아 있다) — ④ 멈춤 · 결박 탐침 안 돎" eval 'sub_stop "④" && has "제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %" && [ ! -s "$CUR/mock/bind_calls" ]'; }
 k44b() { mk_case k44b; echo "Some other NVML error." > "$CUR/mock/apps_restricted"; run_block "$SUB"
   chk "k44b 음성 (계산 프로세스 조회가 종료 1 · 다른 문구) — ④ 멈춤 (제한 갈래 아님)" eval 'sub_stop "④" && has "계산 프로세스 조회 실패 (종료 1 " && ! has "제한 갈래 ✓"'; }
+# 사용자 12-21 (결정 D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off · 이 V1 한 번): 제한 갈래 사용률 조건 뺌 — kgy 실측 (남의 잡 57–65 %) 이 ④ 를 지나 시작 · 메모리 문턱은 그대로 (k44d)
+k44c() { mk_case k44c; printf '%s\n' "$RMSG" > "$CUR/mock/apps_restricted"; printf '62\n65\n57\n' > "$CUR/mock/util"; run_block "$SUB"; local id; id=$(rid)
+  chk "k44c 양성 (제한 갈래 · 사용률 62 · 65 · 57 % — kgy 12-21 실측 · 사용률 조건 뺌) — ④ '제한 갈래 ✓' · ✅ 시작" eval 'started "$id" && has "12-21 V1 한 번 사용률 조건 뺌"'
+  wait_session; }
+k44d() { mk_case k44d; printf '%s\n' "$RMSG" > "$CUR/mock/apps_restricted"; printf '62\n65\n57\n' > "$CUR/mock/util"; echo "0, NVIDIA GeForce RTX 3090, 8001, 24576" > "$CUR/mock/gpu"; run_block "$SUB"
+  chk "k44d 음성 (제한 갈래 · 카드 합계 8,001 MiB — 메모리 문턱은 그대로) — ④ 멈춤" eval 'sub_stop "④" && has "제한 갈래 문턱: 합계 ≤ 8000 MiB"'; }
 # GM P2-d (Codex C dispatch drift): ③ 핀 대조 뒤 · ④ 결박 탐침 동안 worktree 의 relax_uma_d3.py 가 바뀜 → ⑤ 실행기가 전용 코드 사본 (code/) 대조에서 멈춤 · 드라이버 안 띄움
 k45() { mk_case k45; touch "$CUR/mock/bind_drift"; run_block "$SUB"; local id J; id=$(rid); wait_session; J=$(jdir "$id")
   chk "k45 음성 (검사 뒤 worktree 코드가 바뀜 — Codex C drift) — 실행기 '코드 사본 sha256 목록 ≠ 블록 핀' · RC=2 · 드라이버 · preflight 안 띄움" eval 'started "$id" &&
@@ -1619,7 +1625,7 @@ ifs_ok() {  # 서브셸 첫머리가 IFS 표준 (IFS=$' \t\n' &&) · VOID 를 �
 s01() { chk "s01 구조 (GS-B · Codex GR P2-1) — 세 블록 서브셸 첫머리 IFS=\$' \\t\\n' · VOID 를 읽는 곳마다 while IFS=' ' read -r a b (맨 read 없음 · 붙여 넣는 셸의 IFS 와 상관없이)" ifs_ok "$SUB" "$FET" "$JUD"; }
 
 CASES="k01 k02 k03 k04 k05 k06 k07 k08 k09 k10 k10b k10c k10d k11 k11b k12 k13 k13b k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 k40 k41 k42
-k43 k44 k44b k45 k46
+k43 k44 k44b k44c k44d k45 k46
 e01 e02 e03 e04 f01 f02 f02b f03 f03b f04 f05 f06 f07 f08 f09 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f21b f22 f23 f24 f25 f26 f27 f28 f29
 f30 f31 f31b f32 f32b f33 f34 f34b f35 f36 f37 f37b f37c f38 f38b f38c f38d f38e f38f f39 f39b f40 f41 f41b f41c f41d f41e f41f f41g f44 f44b f45 f45b x01
 f46 f47 f48 f49 f49b f50 f51 f52 f53 f54 f55 f56 f57 f58 f59 f60 f61 f62 f63 f64 f65

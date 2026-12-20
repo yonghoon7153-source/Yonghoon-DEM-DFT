@@ -80,7 +80,7 @@ cases() {   # cases <블록 글>
   local B=$1 R
   mk_home; run_block "$B"; chk p01 "정상 — 확인 끝 · ⚠ 없음 · 09:07 런은 실패 기록 (RC=2) 허용" eval 'ok_pass && ! has "⚠" && has "실패 기록 (RC=2 · 봉인 없음 · 허용)" && has "✓ gbthv1_20261218_091154 봉인 = 일반 파일" && has "V1 끝난 뒤 S0-5 시작 블록을 다시"'
   mk_home; printf '3889, 13\n9100, 12\n3889, 13\n' > "$CUR/fake/smi"; run_block "$B"; chk p02 "GPU 메모리 문턱 위 표본 하나 — 확인 끝 + ⚠ 1 (걸림 아님)" eval 'ok_pass && has "GPU ⚠ 1"'
-  mk_home; printf '3889, 31\n' > "$CUR/fake/smi"; run_block "$B"; chk p02b "GPU 사용률 31 % — ⚠ 3" eval 'ok_pass && has "GPU ⚠ 3"'
+  mk_home; printf '4382, 62\n' > "$CUR/fake/smi"; run_block "$B"; chk p02b "GPU 사용률 62 % (12-21 kgy 실측 · 사용률 조건 뺌) — ⚠ 없음" eval 'ok_pass && ! has "⚠" && has "4382 MiB · 62 % ✓"'
   mk_home; printf 'FAIL\n' > "$CUR/fake/smi"; run_block "$B"; chk p03 "nvidia-smi 실패 — ⚠ 3 (읽기 실패)" eval 'ok_pass && has "GPU ⚠ 3" && has "읽기 실패"'
   mk_home; printf '[N/A], 13\n' > "$CUR/fake/smi"; run_block "$B"; chk p03b "숫자 아닌 GPU 줄 — ⚠ (통과로 안 셈)" eval 'ok_pass && has "GPU ⚠ 3"'
   mk_home; printf -- '-1, 13\n' > "$CUR/fake/smi"; run_block "$B"; chk p03c "꼴 밖 GPU 줄 (음수 · 셈은 문턱 안) — ⚠ (꼴 검사가 막음)" eval 'ok_pass && has "GPU ⚠ 3"'
@@ -148,7 +148,7 @@ if [ "$MODE" = --mutate ]; then
   mut "꼴 다른 done 허용" ' || [ -z "$rc" ]; then no' '; then no'
   mut "tmux gbthv1 안 봄" 'if tmux has-session -t =gbthv1 2>/dev/null; then' 'if false; then'
   mut "GPU 문턱 안 봄 (메모리)" '[ "$m" -le 8000 ]' 'true'
-  mut "GPU 문턱 안 봄 (사용률)" '[ "$u" -le 30 ]' 'true'
+  mut "사용률을 다시 문턱으로 셈 (12-21 결정 전 꼴)" '&& [ "$m" -le 8000 ]; then' '&& [ "$m" -le 8000 ] && [ "$u" -le 30 ]; then'
   mut "GPU 줄 꼴 안 봄" '[[ "$g" =~ ^[0-9]+,\ [0-9]+$ ]] && ' ''
   mut "걸림을 판정이 안 셈" 'if [ "$bad" != 0 ]; then' 'if false; then'
   # 같은 뜻 변이 (빼 둠): 블록 첫머리 IFS=$' \t\n' 를 지워도 결과가 같다 — 블록에 IFS 를 타는 풀이 (따옴표 없는 확장 · read) 가 없다 (n15 가 그걸 본다 · 방어로 둔 줄).
