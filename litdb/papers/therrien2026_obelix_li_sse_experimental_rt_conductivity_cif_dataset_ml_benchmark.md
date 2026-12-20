@@ -164,7 +164,7 @@ LiIon (465 RT) · Laskowski (1346) 데이터셋에서 실온 σ · 공간군 · 
 | 큐레이터 메모가 남은 행 | `note` 136 행 · 그중 'duplicate with line …' · 'deleted' · 'should be deleted' · 'could be deleted' 11 행이 **표에 그대로 있음** (`gxz` `ui6` `2ro` `fkt` `ctg` `cjq` `4vd` `3rh` `0ew` `a6v` `tbj`) · 'composition should be corrected' 13 · 'lattice parameter should be checked / double check' 14 · `Checked = 0` 25 행 | 원문 "filtered for exact duplicates" (p.913) 와 달리 v1.0.0 표에 '중복' 메모 행이 남아 있다. `fkt` · `ctg` 는 조성이 다른데 같은 DOI · 같은 σ 0.000528 — 원문이 경고한 '같은 σ 두 항목' 꼴 |
 | 한 행에 DOI 여럿 | 예 `mdp` Li₇P₃S₁₁ — DOI 칸에 세 편 (σ 와 구조 출처가 다름) | 원문의 '한 항목 = 같은 물질' 원칙과 긴장 · 표기는 정직 |
 | 황화물 쪽 | 가족 argyrodites 52 (CIF 43) · LGPS 36 (12) · thio-LISICON 26 (9) · sulfides 11 (7) · thio-phosphate 4 (3) = 129 행 · S 원소 포함 143 행 | 아지로다이트 σ 1 × 10⁻⁹ – 5.5 × 10⁻³ · 중앙값 1.4 × 10⁻³ S/cm |
-| **Li₆PS₅Cl** | `122` 2.05 × 10⁻³ (Kraft 2017 *JACS* · CIF ICSD 259200 · 4a/4c Cl 0.385/0.615 · Li 48h 0.5) · `tt3` 1.3 × 10⁻³ (*Solid State Ionics* 2012 · CIF 없음) · `97p` 3.3 × 10⁻⁵ (*pssa* 2011 · 근접 일치 CIF) S/cm — 격자 9.898 · 9.840 · 9.85 Å | 같은 조성 · 같은 공간군에서 62 배 [카드 산술] — 공정 · 측정 차이 (원문은 개별 원인을 말하지 않음) |
+| **Li₆PS₅Cl** | `122` 2.05 × 10⁻³ (Kraft 2017 *JACS* · CIF ICSD 259200 · 4a/4c Cl 0.385/0.615 · Li 48h 0.5) · `tt3` 1.3 × 10⁻³ (*Solid State Ionics* 2012 · CIF 없음) · `97p` 3.3 × 10⁻⁵ (*pssa* 2011 · 근접 일치 CIF) S/cm — 격자 9.898 · 9.840 · 9.85 Å | 같은 조성 · 같은 공간군에서 62 배 [카드 산술] — 공정 · 측정 차이 (원문은 개별 원인을 말하지 않음) ⚠ **출처 귀속 의심 (2026-12-21 전수조사 · 판정 안 함)**: `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` L71 · L150 은 Kraft 2017 Fig. 6c 에서 Li₆PS₅Cl ≈1.3 × 10⁻³ S/cm [판독] 이고 ≈2 × 10⁻³ 는 Cl₀.₅Br₀.₅ 조성 값이다 — OBELiX 행 `122` 의 2.05 가 Kraft 의 Li₆PS₅Cl 값인지 원문 대조 전 [미확인] · 인용 보류. |
 | Li₁₀GeP₂S₁₂ | 4 행 1.43 × 10⁻³ – 2.46 × 10⁻² S/cm (17 배) | 같은 꼴 |
 
 > 이 절의 값은 1저자가 준 csv (OBELiX 버전 표시 없음 · 원문 v1.0.0 과 같은 판인지 [미확인]) 에서 센 것이다. 원문 값이 아니므로 인용할 때는 '[자료 셈] OBELiX csv' 로 쓴다.
@@ -291,7 +291,7 @@ LiIon (465 RT) · Laskowski (1346) 데이터셋에서 실온 σ · 공간군 · 
 
 ### 7-1. 우리 DFT · MLIP 대비 → `our_dft_baseline.md` (물성 4축 중 A (이온전도) 에 '외부 실험 산포' 한 행 · 표 = `comparison_vs_ours.md` 머리 약칭 [Ther26OBX] · §A 한 행 · §J-0 · **§J-127**)
 
-- **겹치는 값**: Li₆PS₅Cl 실험 σ_RT 세 점 (2.05 · 1.3 · 0.033 mS/cm) [자료 셈 · 원 출처 Kraft 2017 *JACS* · *SSI* 2012 · *pssa* 2011]. 우리 MD σ 는 `canonical_registry.json` 이 absolute_sigma 를 금지 (`HZ-sigma-ratio-non-citable` · `HZ-singleseed-sigma-1p33x`) 하므로 **값을 나란히 두지 않는다 (위치만)**. 이 카드가 주는 것은 '실험 쪽 σ 하나는 log₁₀ 로 ±0.4–0.6 흔들린다' 는 띠뿐이다.
+- **겹치는 값**: Li₆PS₅Cl 실험 σ_RT 세 점 (2.05 · 1.3 · 0.033 mS/cm) [자료 셈 · 원 출처 Kraft 2017 *JACS* · *SSI* 2012 · *pssa* 2011]. 우리 MD σ 는 `canonical_registry.json` 이 absolute_sigma 를 금지 (`HZ-sigma-ratio-non-citable` · `HZ-singleseed-sigma-1p33x`) 하므로 **값을 나란히 두지 않는다 (위치만)**. 이 카드가 주는 것은 '실험 쪽 σ 하나는 log₁₀ 로 ±0.4–0.6 흔들린다' 는 띠뿐이다. ⚠ 2.05 의 Kraft 귀속은 의심 (2026-12-21 전수조사 · §3 Li₆PS₅Cl 행 표지).
 - **방법 대조**: OBELiX 는 계산이 없다. 우리 쪽은 0 K DFT · MLIP-MD σ (고온 외삽). 같은 '실온 σ' 라도 OBELiX 는 펠릿 총 σ (입계 · 기공 포함 · 대부분 표시 없음) 이고 우리 MD 는 단결정 벌크 확산에서 Nernst–Einstein 로 낸 값이라 **정의가 다르다** — 견줄 때는 '벌크 σ 표시가 있는 행' (28 행 · 대부분 garnet [자료 셈]) 이 아니면 정의 차이를 조건절로 단다.
 - **MLIP 검증 표적으로**: 저자도 "OBELiX 부분집합으로 MLFF 와 ab initio 의 σ 예측을 견주는 중" (p.917). 우리 UMA-MD 검증 묶음을 만들 때 OBELiX 의 아지로다이트 43 CIF (ICSD 원본으로 다시 받은 뒤) + 반복 측정 산포를 함께 쓰면 '맞음' 판정 기준을 미리 정할 수 있다 (§9) — 단 CIF 조성 점검 (§3-6) 을 먼저.
 
@@ -345,7 +345,7 @@ LiIon (465 RT) · Laskowski (1346) 데이터셋에서 실온 σ · 공간군 · 
 
 ## 11. 🗨️ Q&A 로그 (1저자가 물을 법한 것)
 
-- **Q. 이 데이터셋에 우리 LPSCl 이 들어 있나?** — 있다. Li₆PS₅Cl 세 행: Kraft 2017 *JACS* 2.05 mS/cm (ICSD 259200 CIF · Cl 4a/4c 0.385/0.615 · Li 48h 0.5) · *Solid State Ionics* 2012 1.3 mS/cm (CIF 없음) · *pssa* 2011 0.033 mS/cm (근접 일치 CIF). 같은 조성에서 62 배 차이라 '문헌 LPSCl σ 하나' 로 무엇을 맞추면 안 된다는 사례로 쓸 수 있다. 우리 modelc (Li₅.₄PS₄.₄Cl₁.₆) 조성 행은 없다 (Cl-과잉 아지로다이트 Li₆₋ₓPS₅₋ₓCl₁₊ₓ 행 자체가 0) [자료 셈].
+- **Q. 이 데이터셋에 우리 LPSCl 이 들어 있나?** — 있다. Li₆PS₅Cl 세 행: Kraft 2017 *JACS* 2.05 mS/cm (ICSD 259200 CIF · Cl 4a/4c 0.385/0.615 · Li 48h 0.5) · *Solid State Ionics* 2012 1.3 mS/cm (CIF 없음) · *pssa* 2011 0.033 mS/cm (근접 일치 CIF). 같은 조성에서 62 배 차이라 '문헌 LPSCl σ 하나' 로 무엇을 맞추면 안 된다는 사례로 쓸 수 있다. 우리 modelc (Li₅.₄PS₄.₄Cl₁.₆) 조성 행은 없다 (Cl-과잉 아지로다이트 Li₆₋ₓPS₅₋ₓCl₁₊ₓ 행 자체가 0) [자료 셈]. ⚠ 2.05 의 Kraft 귀속은 의심 (2026-12-21 전수조사 · kraft2017 카드는 Li₆PS₅Cl ≈1.3 mS/cm).
 - **Q. 공개 CIF 를 DFT 출발 구조로 써도 되나?** — 권하지 않는다. 291–292 개는 분수좌표에 σ 0.01 잡음 (10 Å 셀이면 좌표당 0.1 Å) 이 들어갔고, 26 개는 조성이 표와 다르다 (아지로다이트 하나는 Li 가 1.9 배). ICSD ID 로 원본을 받아 쓴다.
 - **Q. 'GNN 이 RF 보다 못하다' 를 보고서에 써도 되나?** — "OBELiX v1.0.0 분할에서" 와 "시험 1 회 · 검열값 처리 미기재" 단서를 붙이면 된다. 검열값 37 개가 −15 로 점수에 들어갔다면 GNN 시험 MAE 의 상당 부분이 그 몫일 수 있다 (§10-3).
 - **Q. 실험 σ 산포 0.63 을 우리 MD 오차 막대로 쓸 수 있나?** — 실험 쪽 띠로는 쓸 수 있다 ('같은 물질 반복 측정 log₁₀ RMSD 0.63 · 48 묶음 122 개 [Therrien 2026]'). 우리 MD 쪽 오차와 합치거나 우리 σ 값을 그 옆에 쓰는 것은 레지스트리 규율 (absolute_sigma 금지) 에 걸린다.
@@ -358,7 +358,7 @@ LiIon (465 RT) · Laskowski (1346) 데이터셋에서 실온 σ · 공간군 · 
 ## 12. 인용 가능 문장 (deck/paper 용 — 표지 그대로)
 
 - ✅ "Experimental room-temperature ionic conductivities of the same Li solid electrolyte (same composition and space group) measured in different studies scatter by an RMS deviation of 0.63 in log₁₀ σ (mean absolute deviation from the median 0.41; 48 materials, 122 entries) [Therrien et al., Digital Discovery 2026, 5, 910, Section 4]."
-- ✅ "OBELiX lists three room-temperature conductivities for Li₆PS₅Cl spanning 0.033–2.05 mS cm⁻¹ (a 62-fold range) [OBELiX v1.0.0 table; original sources Kraft 2017, 2012 SSI, 2011 pssa]." — '[자료 셈]' 단서와 함께.
+- ✅ "OBELiX lists three room-temperature conductivities for Li₆PS₅Cl spanning 0.033–2.05 mS cm⁻¹ (a 62-fold range) [OBELiX v1.0.0 table; original sources Kraft 2017, 2012 SSI, 2011 pssa]." — '[자료 셈]' 단서와 함께. ⛔ **보류 (2026-12-21 전수조사)**: 2.05 를 Kraft 2017 에 귀속하는 부분이 kraft2017 카드 (Li₆PS₅Cl ≈1.3 · ≈2 = Cl₀.₅Br₀.₅) 와 어긋난다 — 원문 대조 전에는 출처 괄호 없이 범위만 쓰거나 쓰지 않는다.
 - ✅ "The authors note that measurement conditions (frequency, pressure), microstructure (grain size, porosity) and processing (sintering, cold/hot pressing) affect measured conductivity but are absent from the dataset [Therrien 2026, Section 5]."
 - ✅ "On a leakage-controlled split, a random forest on composition, space group and lattice parameters (test MAE 1.59 log₁₀ units) outperformed 3D graph networks (2.52–3.08 on the CIF subset), which were close to a median predictor (2.81) [Therrien 2026, Table S1]." — 검열값 처리 미기재 단서.
 - ⛔ "OBELiX CIFs can be used directly as DFT/MD starting structures" — 잡음판 · 조성 어긋남 26.
