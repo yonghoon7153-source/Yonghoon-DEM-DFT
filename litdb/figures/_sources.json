@@ -6136,5 +6136,13 @@
   "pdfs": [
    "I2_hu2027_main.pdf"
   ]
+ },
+ "lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm": {
+  "figures": 34,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "1. Polymer-Modified Li6PS5Cl Solid Electrolyte for Stable High-Voltage Operation of All-Solid-State Batteries.pdf",
+   "1. Sup Polymer-Modified Li6PS5Cl Solid Electrolyte for Stable High-Voltage Operation of All-Solid-State Batteries.pdf"
+  ]
  }
 }
