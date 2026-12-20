@@ -1333,6 +1333,13 @@
 
 ## B. 전달 삼중항 — σ_ionic은 교차검증, σ_e/σ_thermal은 우리만
 
+> 🆕 **2026-12-21 추가 — [Ou24GB]** (`papers/ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning.md` §3-6 · §7-2 — DFT/MLIP 트랙 digest · Y. Ou · Y. Ikeda · L. Scholz · S. Divinski · F. Fritzen · B. Grabowski, *Phys. Rev. Materials* 8, 115407 (2024) · DOI 10.1103/PhysRevMaterials.8.115407) — **⚠ 문헌 MLIP 계산값 (원자 입계 3 종 · 300 K Arrhenius 외삽 · Wiener 경계) · DEM 입력이 아니다.**
+> · 원문 [인쇄 · p.17]: *"the impact of GBs becomes nearly negligible above a grain size of 1 µm"* · 실험 입도 ≈1.5 µm 와 맞음 · 저자도 미세구조를 명시한 연속체 계산이 필요하다고 적음 · 입자 · 접촉 · 기공 · 압력 0.
+> · 원문 [판독 `Fig. 13a`]: 1 µm 결정립 D_macro — 무질서 벌크 다결정 ≈2.0–2.2 (벌크 2.2) · 질서 ≈0.012–0.013 (벌크 0.012) ×10⁻⁷ cm²/s.
+> · 카드 산술: GB 부피 분율 f = H_GB·δ̄/d = 2.9105 × 24.0 Å / 1 µm ≈ 0.7 % · Wiener 저대비 조건 (D 비 < 10²) 은 무질서 다결정 (최대 85) 안 · 질서/무질서 섞음 (184) 밖.
+> · 우리 쪽: DEM 입력값 0 · 결과 전 대조 항목 1 = 단계 7 수송 계산에 'µm 입자 안의 원자 입계는 유효 σ 에 거의 영향 없음 → σ 격차는 접촉 · 기공 · 압력 항에서 찾는다' 한 줄 · [Ou26MS] (FE 1 µm D_macro/D_bulk 0.993) 와 같은 방향.
+> · ⛔ 이 논문의 '결정립 (grain)' 을 DEM 입자 · 접촉 목으로 읽지 않는다 · ⛔ GB D · δ · γ · Λ 를 DEM 입력 (영률 · 항복 · 마찰) 으로 쓰지 않는다 · ⛔ `Fig. 13b` (저대비 조건 밖) 를 우리 미세구조 섞음 근거로 쓰지 않는다.
+
 > 🆕 **2026-12-08 추가 — [Hong26ZrLS]** (`papers/hong2026_high_valence_cation_lattice_expansion_li2s_cathode.md` §3h · §5.1 · §5.10 — DFT 트랙 (Li₂S 양극 도핑) digest · AM = Li₂S 전환형): **AM 고유 전도도를 변수로 둔 2D COMSOL** (옴 전도 두 식 + BV · 두께 20 µm · 육각 타일 3 상 균등) — Li₂S 전자 · 이온 전도 배율 ×1 → ×10⁵ 에서 과전압 figure-read ≈180 → 1 mV · 어느 하나만 10²–10³ 배로 올려도 크게 준다 (L 자 등고선). 입력 Li₂S σ_e 1×10⁻⁹ S cm⁻¹ 는 자기 실측 (< 10⁻¹²) 보다 ≥10³ 배 높고 탄소 · LPSC σ · i₀ · 상 분율 미기재 → 숫자 이식 금지 · '전도 AM 이 입자 가장자리 전류 열점을 푼다' 는 정성만. 우리 σ_AM (NCM 전자) 앵커와 같은 양이 아니다 (AM 이 다르다).
 
 > ⭐ **2026-11-10 추가 — [Kato16] 후막 · 셀 수준 지표의 *정의 사례* 넷 (`papers/kato2016_high_power_assb_lsipscl_superionic.md` §3d · §3g · §3i · §7g — DFT 트랙 digest · LGPS 형 SE · 우리 DEM 기준값은 이 브랜치에 아직 없다).**

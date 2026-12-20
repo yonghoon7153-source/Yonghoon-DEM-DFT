@@ -784,3 +784,6 @@ solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion	solovykh2
 kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl	kim2026_A1_reewc_
 # ── 2026-12-21 듀엣 세션 (대피) · N-194 · inbox 파일 F2_BattMo_2512.17933v2.pdf (1저자 업로드 F2 · arXiv 프리프린트 v2 · 7 쪽 · SI 없음) · 크롭 손작업 (번호 없는 표 1 · 문단 16) — --inbox --run 으로 다시 뽑지 말 것
 raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox	F2_BattMo_2512.17933v2
+# ── 2026-12-21 듀엣 세션 (대피) · N-190 · inbox 파일 ou2024_C2_main.pdf (1저자 업로드 "C1." 파일 = C2 정식본 · 24 쪽 · SI 없음) + 대조용 프리프린트 ou2024_C2_preprint_arxiv.pdf · 크롭 손작업 (표 IV 다시 자름 · 식 10 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
+ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning	ou2024_C2_
+ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning	Atomistic modeling of bulk and grain boundary diffusion in solid electrolyte Li6PS5Cl
