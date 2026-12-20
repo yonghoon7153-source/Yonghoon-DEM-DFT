@@ -1,0 +1,19 @@
+# top-level functions and module assignments: tool v2.3 (7aa3fb519) vs v2.4-b1 (b476c3d71) - source text of each named function (AST segment), sha256 first 12
+# named = the functions asked about plus the classification / probe paths bundle 1 must not touch; script = fn_compare2.py (this folder)
+rerun_allowed SAME v23 L3279-L3319 v24 L3399-L3439 98fa3a793bf1 98fa3a793bf1
+replay_compare SAME v23 L3692-L3718 v24 L3793-L3819 6abbb4e648f0 6abbb4e648f0
+make_summary SAME v23 L3974-L3983 v24 L4090-L4099 335b9bf92511 335b9bf92511
+read_probe SAME v23 L4175-L4216 v24 L4340-L4381 644e368f76a8 644e368f76a8
+classify_attempt SAME v23 L2624-L2985 v24 L2664-L3025 4e4661a68fcf 4e4661a68fcf
+record_receipt_problems SAME v23 L2243-L2336 v24 L2283-L2376 10abdac4ca9d 10abdac4ca9d
+resolve_arm SAME v23 L3066-L3105 v24 L3105-L3144 155edd104381 155edd104381
+plan_env_change_rerun SAME v23 L3136-L3149 v24 L3175-L3188 975851d3bb73 975851d3bb73
+run_attempt_problems SAME v23 L3356-L3381 v24 L3457-L3482 46300efe97fd 46300efe97fd
+changed functions: ['_resolve_env_change', '_resolve_pin_block', '_tech_summary', 'cmd_check', 'env_change_allowed_now', 'env_change_plan', 'evaluate_r3', 'resolve_suite', 'software_key', 'verify_summary']
+removed: ['_env_notes']
+added: ['_env_change_history', '_err_code', 'env_change_eligibility', 'env_key_fields_wellformed', 'env_key_problems', 'summary_run_field_problems']
+module assignments v23 140 v24 141
+changed: []
+removed: ['_ENV_NOTE_KEYS']
+added: ['ENV_CHANGE_TOOL_GUIDE', 'ENV_RECORD_FIELDS']
+top-level functions + classes: v2.3 165 · v2.4-b1 170

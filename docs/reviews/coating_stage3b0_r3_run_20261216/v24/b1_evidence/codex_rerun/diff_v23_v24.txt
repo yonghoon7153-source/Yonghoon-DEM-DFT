@@ -1,0 +1,113 @@
+# Codex v2.3 evidence scripts rerun on two scratch copies (git archive 7aa3fb519 = tool v2.3 · git archive b476c3d71 = tool v2.4-b1)
+# 12-20 (Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0); each script: PYTHONPATH=. python3 -B -W default <script> at the copy root, numeric threads 1
+# the earlier reruns of the same scripts (12-18 on the 66264f8f8 copy; 12-20 on the 66264f8f8 copy after the container restart) gave byte-identical .out / .err files (cmp, all files)
+
+  == v23
+  environment rc=0 secs=4 out_bytes=2658 err_bytes=0
+  surface rc=0 secs=1 out_bytes=1209 err_bytes=0
+  reeval rc=0 secs=2 out_bytes=662 err_bytes=0
+  records rc=0 secs=3 out_bytes=4072 err_bytes=0
+  sums rc=0 secs=1 out_bytes=1517 err_bytes=0
+  signals rc=0 secs=0 out_bytes=2086 err_bytes=0
+  cuts rc=0 secs=2 out_bytes=1930 err_bytes=0
+  cuts_adapted rc=0 secs=1 out_bytes=1930 err_bytes=0
+  edges rc=0 secs=1 out_bytes=195 err_bytes=0
+  edges_adapted rc=0 secs=0 out_bytes=195 err_bytes=0
+  == v24b
+  environment rc=0 secs=5 out_bytes=2830 err_bytes=0
+  surface rc=0 secs=2 out_bytes=1174 err_bytes=0
+  reeval rc=0 secs=2 out_bytes=667 err_bytes=0
+  records rc=0 secs=3 out_bytes=4072 err_bytes=0
+  sums rc=0 secs=1 out_bytes=1517 err_bytes=0
+  signals rc=0 secs=0 out_bytes=2086 err_bytes=0
+  cuts rc=0 secs=2 out_bytes=1857 err_bytes=0
+  cuts_adapted rc=0 secs=1 out_bytes=1930 err_bytes=0
+  edges rc=1 secs=1 out_bytes=0 err_bytes=577
+  edges_adapted rc=0 secs=0 out_bytes=195 err_bytes=0
+  == history (worktree, git objects only)
+  history rc=0
+
+## v2.3 copy vs Codex's committed .out (docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/)
+  same environment.out
+  same surface.out
+  same reeval.out
+  same records.out
+  same sums.out
+  same signals.out
+  same cuts.out
+  same edges.out
+  same history.out (history.py reads git objects at the pin only; run once in the worktree)
+  stats.py: not rerun - it reads Codex's local run logs (check.json · check2.json · light.log · r2.log · bootstrap.log are not in the evidence folder); it prints Codex run metadata only, no tool decision
+
+## v2.3 copy vs v2.4-b1 copy (stdout and stderr)
+  DIFF environment
+  DIFF surface
+  DIFF reeval
+  SAME records
+  SAME sums
+  SAME signals
+  DIFF cuts
+  SAME cuts_adapted
+  DIFF edges
+  SAME edges_adapted
+  (cuts and edges address the tool by v2.3 line numbers; on v2.4 those lines moved: unadapted cuts traces other lines (line-shift artifact: 10 lines out, 10 lines in, of 11), unadapted edges stops at its own assert (rc 1, stderr below).  The adapted copies find the same v2.3 line by identical text (adapted/linemap.py, map in line_map.txt) - their output equals the v2.3 output byte for byte.)
+
+--- v2.3/environment.out
++++ v2.4-b1/environment.out
+@@ -1,8 +1,8 @@
+ valid {"R3": ["OK", "OK"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_PASS"], "gates": true, "plan": true, "verdict": "3B0_R3_PASS", "verified": true, "verify_out": [0, true]}
+-old_FAIL_then_OK {"R3": ["FAIL", "OK"], "R3picked": 1, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "FAIL", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_HOLD"], "gates": true, "plan": true, "verdict": "3B0_R3_HOLD", "verified": true, "verify_out": [0, true]}
+-old_FAIL_then_TECH_ARM {"R3": ["FAIL", "TECH_ARM"], "R3picked": 1, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "FAIL", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_HOLD"], "gates": true, "plan": true, "verdict": "3B0_R3_HOLD", "verified": true, "verify_out": [0, true]}
+-old_FAIL_then_TECH_RESOURCE {"R3": ["FAIL", "TECH_RESOURCE"], "R3picked": 1, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "FAIL", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_HOLD"], "gates": true, "plan": true, "verdict": "3B0_R3_HOLD", "verified": true, "verify_out": [0, true]}
+-old_FAIL_then_TECH_TOOL {"R3": ["FAIL", "TECH_TOOL"], "R3picked": 1, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "FAIL", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_HOLD"], "gates": true, "plan": true, "verdict": "3B0_R3_HOLD", "verified": true, "verify_out": [2, false]}
+-five_old_FAIL {"R3": ["FAIL", "OK"], "R3picked": 1, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["TECH_TOOL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL"], "errors": [], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": true, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [0, true]}
+-old_C_HOLD_no_TECH {"R3": ["OK", "OK"], "R3picked": 2, "allowed": false, "before": "3B0_R3_HOLD", "classes": ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": ["SUITE_NOT_TECH"], "evaluate_only": [0, "3B0_R3_PASS"], "gates": true, "plan": true, "verdict": "3B0_R3_PASS", "verified": true, "verify_out": [0, true]}
+-old_TECH_TOOL_same_pin {"R3": ["TECH_TOOL", "OK"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_PASS"], "gates": true, "plan": true, "verdict": "3B0_R3_PASS", "verified": true, "verify_out": [2, false]}
++old_FAIL_then_OK {"R3": ["FAIL", "OK"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_PASS"], "gates": true, "plan": true, "verdict": "3B0_R3_PASS", "verified": true, "verify_out": [0, true]}
++old_FAIL_then_TECH_ARM {"R3": ["FAIL", "TECH_ARM"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "TECH_ARM", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": true, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [0, true]}
++old_FAIL_then_TECH_RESOURCE {"R3": ["FAIL", "TECH_RESOURCE"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "TECH_RESOURCE", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": true, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [0, true]}
++old_FAIL_then_TECH_TOOL {"R3": ["FAIL", "TECH_TOOL"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "TECH_TOOL", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": true, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [2, false]}
++five_old_FAIL {"R3": ["FAIL", "OK"], "R3picked": 2, "allowed": true, "before": "3B0_R3_TECH_HOLD", "classes": ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK"], "errors": [], "evaluate_only": [0, "3B0_R3_PASS"], "gates": true, "plan": true, "verdict": "3B0_R3_PASS", "verified": true, "verify_out": [0, true]}
++old_C_HOLD_no_TECH {"R3": ["OK", "OK"], "R3picked": 2, "allowed": false, "before": "3B0_R3_HOLD", "classes": ["TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL"], "errors": ["OLD_RUN_NOT_TECH"], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": false, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [0, true]}
++old_TECH_TOOL_same_pin {"R3": ["TECH_TOOL", "OK"], "R3picked": 2, "allowed": false, "before": "3B0_R3_TECH_HOLD", "classes": ["TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL", "TECH_TOOL"], "errors": ["OLD_RUN_TECH_TOOL"], "evaluate_only": [0, "3B0_R3_TECH_HOLD"], "gates": false, "plan": false, "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_out": [2, false]}
+
+--- v2.3/surface.out
++++ v2.4-b1/surface.out
+@@ -1,11 +1,11 @@
+ TIMEOUT| {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
+ TIMEOUT| {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 1, "state": null, "status": 0, "submitted": 0}
+-TIMEOUT2| {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
+-TIMEOUT|9 {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
+-T1IMEOUT {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
+-TIMEOUT OTHER {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
++TIMEOUT2| {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
++TIMEOUT|9 {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
++T1IMEOUT {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
++TIMEOUT OTHER {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
+ clean {"bundle": 0, "inside": false, "msg": "BUNDLED", "verdict": "3B0_R3_TECH_HOLD", "verified": true}
+ gates {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
+-wall_s {"bundle": 0, "inside": true, "msg": "BUNDLED", "verdict": "3B0_R3_TECH_HOLD", "verified": true}
+-env {"bundle": 0, "inside": true, "msg": "BUNDLED", "verdict": "3B0_R3_TECH_HOLD", "verified": true}
+-code_sha256 {"bundle": 0, "inside": true, "msg": "BUNDLED", "verdict": "3B0_R3_TECH_HOLD", "verified": true}
++wall_s {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
++env {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
++code_sha256 {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
+
+--- v2.3/reeval.out
++++ v2.4-b1/reeval.out
+@@ -1,4 +1,4 @@
+ reason{} {"after": {"error": "", "gates": false, "rc": 0, "verdict": "3B0_R3_TECH_HOLD"}, "before": {"error": "", "gates": true, "rc": 0, "verdict": "3B0_R3_PASS"}}
+-env{} {"after": {"error": "TypeError", "gates": false, "rc": 1, "verdict": null}, "before": {"error": "", "gates": true, "rc": 0, "verdict": "3B0_R3_PASS"}}
++env{} {"after": {"error": "", "gates": false, "rc": 0, "verdict": "3B0_R3_TECH_HOLD"}, "before": {"error": "", "gates": true, "rc": 0, "verdict": "3B0_R3_PASS"}}
+ reasonbad reason! {"after": {"error": "", "gates": false, "rc": 0, "verdict": "3B0_R3_TECH_HOLD"}, "before": {"error": "", "gates": true, "rc": 0, "verdict": "3B0_R3_PASS"}}
+ labelTrue {"after": {"error": "", "gates": false, "rc": 0, "verdict": "3B0_R3_TECH_HOLD"}, "before": {"error": "", "gates": true, "rc": 0, "verdict": "3B0_R3_PASS"}}
+
+## unadapted edges.py on v2.4-b1: stderr (scratch path replaced by <scratch>)
+Traceback (most recent call last):
+  File "<scratch>/codex_scripts/edges.py", line 21, in <module>
+    show("adjacent_disk",actual=d.postloop_derived(*args),mutant=altered(d.postloop_derived,1407,'== d','in (d,d+1)')(*args))
+                                                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/codex_scripts/edges.py", line 13, in altered
+    assert a in src[line-first]
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,27 @@
+# light suite (S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3 · numeric threads 1 · PYTHONDONTWRITEBYTECODE=1)
+# 12-20 (Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 installed); one run at a time
+# modes: normal | shim = threadpoolctl hidden by a PYTHONPATH stand-in (threadpoolctl.py: raise ImportError("hidden for test"); children inherit it)
+#        | venv = a venv without system site-packages and without threadpoolctl (numpy from that venv)
+# v2.4-b1 = worktree at b476c3d71 (final bundle-1 head) · v2.3 = git archive 7aa3fb519 (scratch copy)
+
+v2.4-b1 normal rc=0 wall_s=101.0 Ran 106 tests in 100.653s OK (skipped=1) 
+v2.4-b1 shim rc=0 wall_s=102.2 Ran 106 tests in 101.929s OK (skipped=1) 
+v2.4-b1 venv rc=0 wall_s=98.9 Ran 106 tests in 98.638s OK (skipped=1) 
+v2.3 normal rc=0 wall_s=73.2 Ran 95 tests in 73.001s OK (skipped=1) 
+v2.3 shim rc=1 wall_s=76.9 Ran 95 tests in 76.686s FAILED (failures=5, skipped=1) 
+
+v2.3 shim failures (the five tests Codex's first run failed without threadpoolctl):
+  FAIL: test_11_one_step_nan_is_tech_arm_and_repeat_is_fail
+  FAIL: test_17_repeat_same_bits_is_fail_otherwise_second_judged
+  FAIL: test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail
+  FAIL: test_65_early_exit_and_det_fail_gate_report
+  FAIL: test_58_repeat_fail_needs_complete_evidence
+
+(every log carries the same two verify JSON blobs on stdout, printed by an existing test of v2.3 as well - not a failure;
+ the two blobs have the same sha256 in the v2.3 and v2.4-b1 logs)
+
+earlier runs of the same suite (12-18 07:45-09:17, before the container restart; another machine - its CPU model differs, see plan_check.txt):
+  v2.3 normal 95 tests OK (skipped=1) 91.054s · v2.3 shim FAILED (failures=5, skipped=1) 103.992s (the same five)
+  at b8cba7a38 (A): 106 tests, failing functions only test_100-104 (D/F/H not yet fixed) · at 6425f965c (D): only test_102-104
+  at 08c3eb958 (F+H): 106 OK (skipped=1) 125.447s · at 150d4841c: normal 106 OK 134.117s · shim 106 OK 126.551s · venv 106 OK 131.972s
+  at 66264f8f8 (12-20, after the restart): normal 106 OK 111.776s · shim 106 OK 107.587s · venv 106 OK 104.699s

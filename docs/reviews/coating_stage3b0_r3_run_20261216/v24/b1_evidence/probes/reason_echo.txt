@@ -1,0 +1,8 @@
+# hand-edited attempt-2 reason (the same malformed text on every attempt 2; the runner and --run refuse this form before any folder) - what the summary's history section carries
+# scratch/probe_reason_echo.py at each copy root (git archive 66264f8f8 = before the guard · git archive b476c3d71 = after); verdict and history only
+== v24final
+'bad reason!' 3B0_R3_TECH_HOLD {"eligible": false, "reason": "bad reason!", "errors": ["REASON_MISSING:R1", "REASON_MISSING:R2", "REASON_MISSING:R3", "REASON_MISSING:R4", "REASON_MISSING:R5", "REASON_MISSING:R6", "REASON_MISSING:R7", "REASON_MISSING:R8", "REASON_MISSING:R9"]}
+'P_dwell 0.123 x 45' 3B0_R3_TECH_HOLD {"eligible": false, "reason": "P_dwell # x 45", "errors": ["REASON_MISSING:R1", "REASON_MISSING:R2", "REASON_MISSING:R3", "REASON_MISSING:R4", "REASON_MISSING:R5", "REASON_MISSING:R6", "REASON_MISSING:R7", "REASON_MISSING:R8", "REASON_MISSING:R9"]}
+== v24b
+'bad reason!' 3B0_R3_TECH_HOLD {"eligible": false, "reason": null, "errors": ["REASON_MISSING:R1", "REASON_MISSING:R2", "REASON_MISSING:R3", "REASON_MISSING:R4", "REASON_MISSING:R5", "REASON_MISSING:R6", "REASON_MISSING:R7", "REASON_MISSING:R8", "REASON_MISSING:R9"]}
+'P_dwell 0.123 x 45' 3B0_R3_TECH_HOLD {"eligible": false, "reason": null, "errors": ["REASON_MISSING:R1", "REASON_MISSING:R2", "REASON_MISSING:R3", "REASON_MISSING:R4", "REASON_MISSING:R5", "REASON_MISSING:R6", "REASON_MISSING:R7", "REASON_MISSING:R8", "REASON_MISSING:R9"]}

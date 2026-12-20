@@ -1,0 +1,17 @@
+genuine pre shape {"action": "RERUN_ONCE", "calls": 0, "cls": "TECH_RESOURCE", "fields": [], "step": null, "timing": "PRE_STEP"}
+before increment {"action": "RERUN_ONCE", "calls": 61644, "cls": "TECH_RESOURCE", "fields": [], "step": 61645, "timing": "IN_STEP"}
+matching prefix {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+pre with late record {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": null, "timing": "PRE_STEP"}
+bad step {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61644, "timing": "IN_STEP"}
+bad phase {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+late post {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "POST_LOOP"}
+missing {"action": "RERUN_ONCE", "calls": null, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+negative {"action": "RERUN_ONCE", "calls": -1, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+malformed core {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+repeat {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt", "j_bt"], "step": 61645, "timing": "IN_STEP"}
+ordering {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["W_b", "j_bt"], "step": 61645, "timing": "IN_STEP"}
+broken chain {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt", "w_blade"], "step": 61645, "timing": "IN_STEP"}
+earlier {"action": "FIX_TOOL_NEW_PIN", "calls": 61646, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+cut1 {"I_pinch": 0.0, "lens": [1, 0], "paired": 0}
+cut2 {"I_pinch": 138.88888888888889, "lens": [2, 1], "paired": 69.44444444444444}
+cut3 {"I_pinch": "ValueError", "lens": [3, 2], "paired": 138.88888888888889}

@@ -1,0 +1,8 @@
+# why --verify-out is rc 2 in the two physics_result TECH-tool cases of Codex environment.py - the same on both copies
+# (adapted/why_verify3.py at each copy root; the receipt label check refuses the forged physics_result label; unchanged by v2.4)
+== v23copy
+old_FAIL_then_TECH_TOOL rc 2 pass False errors ["S3B0R3_C36_MU50_DT36H_S404:attempt_2:LABEL:physics_result"]
+old_TECH_TOOL_same_pin rc 2 pass False errors ["S3B0R3_C36_MU50_DT36H_S404:attempt_1:LABEL:physics_result"]
+== v24b
+old_FAIL_then_TECH_TOOL rc 2 pass False errors ["S3B0R3_C36_MU50_DT36H_S404:attempt_2:LABEL:physics_result"]
+old_TECH_TOOL_same_pin rc 2 pass False errors ["S3B0R3_C36_MU50_DT36H_S404:attempt_1:LABEL:physics_result"]

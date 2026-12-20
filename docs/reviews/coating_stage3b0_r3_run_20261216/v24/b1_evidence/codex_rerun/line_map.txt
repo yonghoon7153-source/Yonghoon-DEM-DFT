@@ -1,0 +1,13 @@
+# v2.3 tool line -> the same line (identical text) in the v2.4-b1 tool (b476c3d71); difflib 'equal' blocks only (adapted/linemap.py)
+# used by adapted/edges_adapted.py (1407 · 2306 · 4188 · 4208) and adapted/cuts_adapted.py (1004 · 1005 · 1006 · 1011 · 1056 · 1064 · 1071)
+1004 -> 1044  k_before = obs._extra(lambda: cm.grid_ke(mass, gv), "before", obs.real_calls + 1)
+1005 -> 1045  ret = real(xy, mass, gv, y_b, vxb, vyb, dt_ph, g_in, *args, **kwargs)
+1006 -> 1046  obs.real_calls += 1
+1011 -> 1051  k_after = obs._extra(lambda: cm.grid_ke(mass, gv), "after", obs.real_calls)
+1056 -> 1096  st["calls"] += 1
+1064 -> 1104  self.pinch_ps.append(p_bn)
+1071 -> 1111  for fld, val in (("j_bn", j_bn), ("j_bt", j_bt), ("K_before", k_before), ("K_after", k_after)):
+1407 -> 1447  return any(x.get("field") in _PINCH_PER_DISK_ARGS and _int(x.get("index")) == d for x in nfl)
+2306 -> 2346  if path == "j_bn" and phase == "PINCH" and lo_obs.get("I_pinch") is not None:
+4188 -> 4353  if type(d.get("probe_seed")) is not int or d.get("probe_seed") != PROBE_SEED:
+4208 -> 4373  mem = float(slurm_mem_gb) if slurm_mem_gb is not None else float(st_m)

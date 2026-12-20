@@ -1,0 +1,12 @@
+# an eligible nine-arm environment change (old R1 TECH_ARM, old R3 FAIL; new run in another software key, the registered reason on every attempt 2)
+# scratch/probe_history.py at the v2.4-b1 copy root (git archive b476c3d71) - the verdict is taken from the new run; the old run's classes sit only in the history section
+old R1 TECH_ARM · old R3 FAIL · new R3 OK: before 3B0_R3_TECH_HOLD · allowed True · verdict 3B0_R3_PASS · evaluate_only 3B0_R3_PASS · verify_out rc 0 · bundle rc 0
+  final attempt per arm: {"R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "R6": 2, "R7": 2, "R8": 2, "R9": 2}
+  classes (verdict): {"R1": "OK", "R2": "OK", "R3": "OK", "R4": "OK", "R5": "OK", "R6": "OK", "R7": "OK", "R8": "OK", "R9": "OK"}
+  summary keys: ['amendment_id', 'arms', 'code_sha256', 'design_decision_note', 'details', 'env', 'environment_change', 'gates', 'hypothetical_table', 'label', 'physics_result', 'posthoc_amendment', 'posthoc_note', 'prior_amendments', 'reasons', 'registration', 'registration_doc', 'replay', 'report_only', 'schema', 'stage3_go', 'study_scope', 'three_dimensional_go', 'verdict', 'wall_s']
+  history: eligible True reason synthetic_change old_run classes {"R1": "TECH_ARM", "R2": "OK", "R3": "FAIL", "R4": "OK", "R5": "OK", "R6": "OK", "R7": "OK", "R8": "OK", "R9": "OK"}
+old R1 TECH_ARM · old R3 FAIL · new R3 TECH_ARM: before 3B0_R3_TECH_HOLD · allowed True · verdict 3B0_R3_TECH_HOLD · evaluate_only 3B0_R3_TECH_HOLD · verify_out rc 0 · bundle rc 0
+  final attempt per arm: {"R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "R6": 2, "R7": 2, "R8": 2, "R9": 2}
+  classes (verdict): {"R1": "OK", "R2": "OK", "R3": "TECH_ARM", "R4": "OK", "R5": "OK", "R6": "OK", "R7": "OK", "R8": "OK", "R9": "OK"}
+  summary keys: ['amendment_id', 'arms', 'code_sha256', 'design_decision_note', 'env', 'environment_change', 'label', 'note', 'physics_result', 'posthoc_amendment', 'posthoc_note', 'prior_amendments', 'reasons', 'registration', 'registration_doc', 'schema', 'stage3_go', 'study_scope', 'suite_reasons', 'three_dimensional_go', 'verdict', 'wall_s']
+  history: eligible True reason synthetic_change old_run classes {"R1": "TECH_ARM", "R2": "OK", "R3": "FAIL", "R4": "OK", "R5": "OK", "R6": "OK", "R7": "OK", "R8": "OK", "R9": "OK"}

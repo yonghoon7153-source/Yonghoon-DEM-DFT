@@ -1,0 +1,4 @@
+adjacent_disk {"actual": false, "mutant": true}
+4188 {"actual": "FAIL", "mutant": "LAUNCH_OK"}
+4208 {"actual": "FAIL", "mutant": "LAUNCH_OK"}
+pinch1 {"actual": "TECH_TOOL", "mutant": "TECH_ARM"}

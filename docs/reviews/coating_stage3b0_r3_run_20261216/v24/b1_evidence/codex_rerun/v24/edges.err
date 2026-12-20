@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<scratch>/codex_scripts/edges.py", line 21, in <module>
+    show("adjacent_disk",actual=d.postloop_derived(*args),mutant=altered(d.postloop_derived,1407,'== d','in (d,d+1)')(*args))
+                                                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/codex_scripts/edges.py", line 13, in altered
+    assert a in src[line-first]
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
