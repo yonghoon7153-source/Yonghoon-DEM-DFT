@@ -778,3 +778,5 @@ li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd	temperature effe
 # ── 2026-12-21 듀엣 세션 (대피) · N-188 · inbox 파일 liu2026_A5_main.pdf + liu2026_A5_SI.pdf (1저자 업로드 A5 · 정식본 AI Sci. 2 015004 · 프리프린트는 대조용으로만 · 카드에 안 묶음) · 크롭 손작업 (표 3 다시 자름 · SI 표 · 그림 · 알고리즘 · 식 9 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
 liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement	liu2026_A5_
 liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement	Beyond Adam: disentangling optimizer effects in the fine-tuning of atomistic foundation models
+# ── 2026-12-21 듀엣 세션 (대피) · N-187 · inbox 파일 solovykh2026_A4_main.pdf (1저자 업로드 A4 정식본 · 본문 8 쪽 · SI 없음) + 대조용 프리프린트 solovykh2025_A4_preprint_arxiv.pdf · 크롭 손작업 (표 1 · 식 14 · 알고리즘 · 문단 19 · 프리프린트 3) — --inbox --run 으로 다시 뽑지 말 것
+solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion	solovykh2026_a4_main
