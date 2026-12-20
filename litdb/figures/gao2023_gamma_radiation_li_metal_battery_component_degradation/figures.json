@@ -1,0 +1,1255 @@
+{
+ "slug": "gao2023_gamma_radiation_li_metal_battery_component_degradation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "G3. Radiation effects on lithium metal batteries.pdf",
+  "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Potential applications of Li metal batteries and their electrochemical performance under gamma radiation (A) Potential application of Li metal batteries. (B–E) Cycling stability of Li metal batteries with three different cathodes (NCM811, LFP, and LCO) after radiation (20 kGy) (B) as well as irradiated electrolyte (C), cathode active materials (D), and PVDF(E). (F) Comparison of the capacity retention rates of the aforementioned Li metal batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    23.8,
+    39.4,
+    576.5,
+    533.8
+   ],
+   "w": 2303,
+   "h": 2061,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.544
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Evaluation of electrolyte under gamma radiation (A) Schematic of gamma-irradiated electrolyte and post-radiation optical photos. (B–D) FTIR (B), UV-vis (C), and HRMS (D) spectra of electrolytes and their solvent components before and after gamma irradiation. (E) 31P NMR spectrum of the irradiated electrolyte. (F) HRMS spectra of LiBF4-based electrolytes before and after gamma irradiation. The inset shows an optical photo of the electrolyte before (left) and after (right) gamma irradiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.6,
+    39.4,
+    594.4,
+    571.9
+   ],
+   "w": 2367,
+   "h": 2220,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.639
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Exploration of cathode active materials under gamma radiation (A and B) Rietveld reﬁnement results of (A) XRD patterns and high-resolution (B) XPS Co 2p spectra for LCO. (C and D) Rietveld reﬁnement results of (C) XRD patterns and high-resolution (D) XPS Fe 2p spectra for LFP. (E and F) Rietveld reﬁnement results of (E) XRD patterns and (F) high- resolution XPS Co 2p spectra for NCM811. (G) Deterioration mechanism of cathode materials under gamma irradiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.6,
+    39.4,
+    594.4,
+    525.9
+   ],
+   "w": 2367,
+   "h": 2029,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.619
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Electrochemical analysis of binders under gamma radiation (A–D) XRD patterns(A), MM curves (B), FTIR spectra (C), and viscosity curves (D) of the binders before and after gamma irradiation. (E) Cycling performance of LFP||Li batteries with different binders. The inset shows a comparison of the capacity retention rates of LFP||Li batteries based on four binders after 350 cycles. (F) Mechanism of binder-induced deterioration of battery performance under gamma radiation. The Li+ on the lattice sites of active cathode materials may absorb the energy of gamma radiation, which speeds up their wagging vibration and intensiﬁes the disordering of the structure. The Li+/Ni2+, Li+/Fe2+, and Li+/Co2+ mixing that enhanced cell polarization and led to poor reversible capacity and cycle life should be responsible for the deteriorated electro- chemical performance of NCM811, LFP, and LCO mater",
+   "rotated_deg": 0,
+   "bbox": [
+    23.8,
+    39.4,
+    576.5,
+    542.2
+   ],
+   "w": 2303,
+   "h": 2097,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.733
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Interface chemistry of Li metal batteries under gamma radiation (A and B) XPS O 1s (A) and F 1s (B) spectra of SEI on the Li metal anode surface after 100 cycles. (C) SEM images of the Li metal anode after 100 cycles. (D and E) XPS O 1s (D) and F 1s (E) spectra of CEI on the NCM811 cathode surface after 100 cycles. (F and G) Transmission electron microscopy (TEM) images of the NCM811 cathode after 100 cycles (F) before and (G) after radiation. (H) Interfacial deterioration mechanisms of Li metal batteries under gamma radiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.6,
+    39.4,
+    594.4,
+    542.2
+   ],
+   "w": 2367,
+   "h": 2097,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.51
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Deterioration mechanism of Li metal batte- ries under gamma radiation",
+   "rotated_deg": 0,
+   "bbox": [
+    23.8,
+    39.5,
+    404.4,
+    264.6
+   ],
+   "w": 1586,
+   "h": 939,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "blank": 0.314
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Analysis of Super P conductive agent under gamma radiation. (A) XRD patterns of Super P-0 and Super P-20. (B) Cycling performance of NCM811||Li cells with Super P-0 and Super P-20.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.4,
+    64.0,
+    436.9,
+    186.0
+   ],
+   "w": 1162,
+   "h": 510,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Analysis of Li sheets under gamma radiation. (A) XRD patterns of Li-0 and Li-20 sheets. The inserts represent the corresponding optical photos of the Li sheets. (B) Cycling performance of Li||Li cells with Li-0 and Li-20 sheets.",
+   "rotated_deg": 0,
+   "bbox": [
+    162.6,
+    248.8,
+    432.7,
+    372.8
+   ],
+   "w": 1126,
+   "h": 518,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.879
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Analysis of polypropylene separator under gamma radiation. Wettability of the PP-0 (A) and PP-20 (B) separators. SEM images of the PP-0 (C) and PP-20 (D) separators. (E) Tensile",
+   "rotated_deg": 0,
+   "bbox": [
+    170.8,
+    448.9,
+    424.5,
+    708.5
+   ],
+   "w": 1058,
+   "h": 1083,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.677
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Effect of gamma radiation on electrolyte. Optical photos of the electrolyte after radiation with gamma rays for 0, 5, 10, and 20 kGy for 0 (A) and 30 (B) days.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.8,
+    93,
+    435.7,
+    179.9
+   ],
+   "w": 1605,
+   "h": 363,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.663,
+   "recrop": "2026-12-21 듀엣 G3: 위에 앞 그림 S3 캡션 꼬리 (\"PP-20 separators.\") 섞임 → 그 줄 아래부터"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Effect of gamma radiation on LiPF6. (A) Optical photos of LiPF6 after radiation at 0, 5, 10 and 20 kGy under gamma rays for 30 days. (B) Optical photos of radiated LiPF6 dissolved in EC/DEC/EMC (v:v:v=1:1:1) mixed solvents. (C) XRD patterns of LiPF6-0 and LiPF6-20. (D) Electrochemical performance of Li||Li symmetric cells assembled with LiPF6-0 and LiPF6-20 based electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    166.6,
+    235.7,
+    428.7,
+    407.7
+   ],
+   "w": 1093,
+   "h": 718,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.682
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Effect of gamma radiation on solvents. Optical photos of EC (A), DEC (B), EMC (C) and EC/DEC/EMC (D) solvents after irradiation with 0, 5, 10 and 20 kGy. (E) Optical photos of the electrolyte after radiated EC/DEC/EMC solvents with unirradiated LiPF6.",
+   "rotated_deg": 0,
+   "bbox": [
+    203.4,
+    516.5,
+    392.0,
+    703.3
+   ],
+   "w": 787,
+   "h": 779,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.343
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. 19F NMR spectrum of radiated electrolyte (1.0 M LiPF6+EC/DEC/EMC).",
+   "rotated_deg": 0,
+   "bbox": [
+    208.5,
+    50.7,
+    386.8,
+    198.7
+   ],
+   "w": 744,
+   "h": 617,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.956
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 6,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Electrochemical performance of Li||Li cells assembled with LiPF6-based electrolyte-0 and LiPF6-based electrolyte-20.",
+   "rotated_deg": 0,
+   "bbox": [
+    193.3,
+    228.3,
+    402.0,
+    389.9
+   ],
+   "w": 871,
+   "h": 674,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.81
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 6,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. XRD patterns of LiBF4-0 and LiBF4-20.",
+   "rotated_deg": 0,
+   "bbox": [
+    182.6,
+    427.3,
+    415.9,
+    606.2
+   ],
+   "w": 974,
+   "h": 746,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 7,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Effect of gamma radiation on LiBF4. SEM images of deposited Li (1 mAh cm−2 in LiBF4- based electrolyte-0 (A) and LiBF4-based electrolyte-20 (B) at the current density of 1 mA/cm2. Electrochemical performance of Li||Li (C) and Li||Cu (D) cells assembled with LiBF4-based electrolyte-0 and LiBF4-based electrolyte-20.",
+   "rotated_deg": 0,
+   "bbox": [
+    169.2,
+    50.7,
+    426.0,
+    233.0
+   ],
+   "w": 1071,
+   "h": 760,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.634
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 7,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. XRD patterns of LCO-0 and LCO-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    196.9,
+    344.0,
+    401.7,
+    511.7
+   ],
+   "w": 854,
+   "h": 700,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 7,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Comparison of XPS O 1s (A) and C1s (B) spectra of the LCO-0 and LCO-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    156.4,
+    529.0,
+    438.9,
+    653.3
+   ],
+   "w": 1178,
+   "h": 518,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.847
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 8,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Effect of gamma radiation on the electrochemical performance of LCO powders. (A) Cyclic voltammograms of LCO cathode at scan rates of 0.1 mV s−1 between 3.0 and 4.5 V. Comparison of electrochemical impedance (B) and rate performance (C) of the LCO-0||Li and LCO- 20||Li batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    128.1,
+    50.7,
+    467.1,
+    146.4
+   ],
+   "w": 1414,
+   "h": 399,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.88
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 8,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. XRD patterns of LFP-0 and LFP-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    185.9,
+    235.3,
+    412.7,
+    421.9
+   ],
+   "w": 946,
+   "h": 779,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 8,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. FTIR spectra of the LFP-0 and LFP-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    175.5,
+    450.9,
+    422.9,
+    644.3
+   ],
+   "w": 1032,
+   "h": 807,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 9,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Comparison of XPS O 1s spectra of the LFP-0 and LFP-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    211.4,
+    50.7,
+    383.8,
+    185.1
+   ],
+   "w": 720,
+   "h": 561,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.86
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 9,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Effect of gamma radiation on the electrochemical properties of LFP powders. (A) Cyclic voltammograms of LCO cathode at scan rates of 0.1 mV s−1 between 2.5 and 4.2 V. Comparison of electrochemical impedance (B) and rate performance (C) of the LFP-0||Li and LFP-20||Li batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    127.4,
+    202.4,
+    467.8,
+    297.2
+   ],
+   "w": 1419,
+   "h": 396,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.897
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 9,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. XRD patterns of NCM811-0 and NCM811-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    218.0,
+    354.2,
+    377.3,
+    484.2
+   ],
+   "w": 665,
+   "h": 543,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 9,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Comparison of XPS O 1s (A) and C 1s (B) spectra of the NCM811-0 and NCM811-20 powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    181.8,
+    501.5,
+    413.4,
+    607.5
+   ],
+   "w": 966,
+   "h": 443,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.803
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 9,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Effect of gamma radiation on the electrochemical properties of NCM811 powders. (A) Cyclic voltammograms of NCM811 cathode at scan rates of 0.1 mV s−1 between 3.0 and 4.5 V. 8",
+   "rotated_deg": 0,
+   "bbox": [
+    145.2,
+    644.8,
+    449.9,
+    731.5
+   ],
+   "w": 1270,
+   "h": 363,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 10,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Comparison of electrochemical impedance of Li||LFP cells based on PVDF (A), PAN (B), PEO (C) and CMC (D) binders before and after gamma radiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.8,
+    93,
+    412.3,
+    300.4
+   ],
+   "w": 1507,
+   "h": 865,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.952,
+   "recrop": "2026-12-21 듀엣 G3: 위에 앞 그림 S20 캡션 꼬리 (\"NCN811-20||Li batteries.\") 섞임 → 그 줄 아래부터"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 10,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. SEM images of LFP electrodes after 100 cycles with (a, e) PVDF, (b, f) PAN, (c, g) PEO, and (d, h) CMC binders, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    90.2,
+    337.7,
+    505.0,
+    466.2
+   ],
+   "w": 1729,
+   "h": 536,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.277,
+   "note": "패널 A 글자 윗부분이 원문 래스터에서부터 잘려 있다 (크롭 문제 아님 · 2026-12-21 확인)"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 10,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Comparison of rate performance of Li||LFP cells based on PVDF (A), PAN (B), PEO (C) and CMC (D) binders before and after gamma radiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    170.0,
+    515.2,
+    425.3,
+    706.8
+   ],
+   "w": 1064,
+   "h": 799,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 11,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. XPS P 2p spectra of SEI on Li metal anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    220.5,
+    50.7,
+    377.9,
+    177.4
+   ],
+   "w": 657,
+   "h": 528,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.849
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 11,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. The force–distance curves and the corresponding Young’s modulus values of the SEI on the surface of Li metal anode at 0 (A) and 20 (B) kGy.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.3,
+    194.6,
+    430.0,
+    306.4
+   ],
+   "w": 1104,
+   "h": 466,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 11,
+   "file": "fig_S26.png",
+   "caption": "Figure S26. Electrochemical impedance of Li||NCM811 cells based on electrolyte-0 and electrolyte- 20 electrolytes after 10 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    162.9,
+    355.5,
+    432.3,
+    467.5
+   ],
+   "w": 1124,
+   "h": 467,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.875
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 12,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Possible decomposition products of the electrolyte before gamma radiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    70,
+    548,
+    545
+   ],
+   "w": 2076,
+   "h": 1980,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.94,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 13,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Decomposition products specific to electrolyte after gamma radiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    70,
+    548,
+    285
+   ],
+   "w": 2076,
+   "h": 897,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.94,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 13,
+   "file": "tab_S3.png",
+   "caption": "Table S3. The results from the X-ray refinement of LCO-0. Atom x y z Occupancy Li (3b) 0 0 0.5 0.998 Co (3b) 0 0 0.5 0.002 Co (3a) 0 0 0 0.998 Li (3a) 0 0 0 0.002 O (6c) 0 0 0.26950 1 a, b, c (Å) 2.81566 2.81566 14.05324 Cell volume (Å) 111.4132 Rwp=1.89%, Rp=1.45%, χ2=1.12",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    308,
+    548,
+    518
+   ],
+   "w": 2076,
+   "h": 876,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.939,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 13,
+   "file": "tab_S4.png",
+   "caption": "Table S4. The results from the X-ray refinement of LCO-20. Atom x y z Occupancy Li (3b) 0 0 0.5 0.994 Co (3b) 0 0 0.5 0.006 Co (3a) 0 0 0 0.994 Li (3a) 0 0 0 0.006 O (6c) 0 0 0.26610 1 a, b, c (Å) 2.81528 2.81528 14.04995 Cell volume (Å) 111.3571 Rwp=2.28%, Rp=1.78%, χ2=1.04",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    535,
+    548,
+    744
+   ],
+   "w": 2076,
+   "h": 871,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.94,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 13,
+   "file": "tab_S5.png",
+   "caption": "Table S5. The results from the X-ray refinement of LFP-0. 12",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    744,
+    548,
+    775
+   ],
+   "w": 2076,
+   "h": 1094,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.941,
+   "pages": [
+    13,
+    14
+   ],
+   "recrop": "2026-12-21 듀엣 G3: 표가 두 쪽에 걸침 (캡션 p13 끝 · 본체 p14 위) → 두 조각을 세로로 이어 붙인 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 14,
+   "file": "tab_S6.png",
+   "caption": "Table S6. The results from the X-ray refinement of LFP-20. Atom x y z Occupancy Li (4a) 0 0 0 0.985 Fe (4a) 0 0 0 0.005 Fe (4c) 0.2827 0.2500 0.9739 1 P (4c) 0.09580 0.2500 0.4250 1 O (4c) 0.0900 0.2500 0.7490 1 O (4c) 0.4600 0.2500 0.2150 1 O (8d) 0.1647 0.0480 0.2860 1 a, b, c (Å) 10.32407 6.00354 4.69033 Cell volume (Å) 290.7112 Rwp=2.99%, Rp=2.35%, χ2=0.951",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    283,
+    548,
+    567
+   ],
+   "w": 2076,
+   "h": 1184,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.953,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 14,
+   "file": "tab_S7.png",
+   "caption": "Table S7. The results from the X-ray refinement of NCM811-0. Atom x y z Occupancy",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    720,
+    548,
+    772
+   ],
+   "w": 2076,
+   "h": 1089,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.953,
+   "pages": [
+    14,
+    15
+   ],
+   "recrop": "2026-12-21 듀엣 G3: 표가 두 쪽에 걸침 (캡션 p14 끝 · 본체 p15 위) → 두 조각을 세로로 이어 붙인 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 15,
+   "file": "tab_S8.png",
+   "caption": "Table S8. The results from the X-ray refinement of NCM811-20. Atom x y z Occupancy Ni (3a) 0 0 0 0.784 Li (3a) 0 0 0 0.095 Co (3a) 0 0 0 0.100 Mn (3a) 0 0 0 0.100 Li (3b) 0 0 0.5000 0.905 Ni (3b) 0 0 0.5000 0.095 O (6c) 0 0 0.2574 1.000 a, b, c (Å) 2.87239 2.87239 14.19479 Cell volume (Å) 117.1159 Rwp=2.98%, Rp=2.20%, χ2=1.51",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    293,
+    548,
+    546
+   ],
+   "w": 2076,
+   "h": 1055,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.957,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 16,
+   "file": "tab_S9.png",
+   "caption": "Table S9. Heavy average molecular mass of four common binders before and after gamma radiation. Binders Pre-radiation (MM) Post-radiation (MM) PVDF 4751766 5379954 PAN 3190707 3471421 PEO 7566944 5517274 CMC 17128 36034",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    70,
+    548,
+    224
+   ],
+   "w": 2076,
+   "h": 643,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "blank": 0.931,
+   "recrop": "2026-12-21 듀엣 G3: 도구가 쪽 전체 (다른 표 · 쪽 번호 포함) 를 잘랐음 → 이 표 영역만 손 크롭",
+   "manual_crop": true
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p2-full-cell-retention",
+   "page": 2,
+   "file": "txt_p2_full_cell_retention_350cycles.png",
+   "caption": "PDF p.2 (인쇄 p.1) 오른단: Co-60 · 20 kGy 표기 규칙 · 350 회 1 C 후 유지율 57.7/69.6/70.3 % (조사) vs 76.6/90.9/94.2 % (대조)",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    564.7840698242187,
+    575,
+    689.8689697265625
+   ],
+   "w": 1121,
+   "h": 522,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p3-active-material-retention",
+   "page": 3,
+   "file": "txt_p3_irradiated_cathode_retention.png",
+   "caption": "PDF p.3 왼단: 조사 양극 활물질 셀 유지율 73.1/84.4/86.8 % · Li 금속 · Super P 영향 무시 (Fig. S1–S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    575.2735107421875,
+    296,
+    616.6243408203125
+   ],
+   "w": 1109,
+   "h": 174,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p3-ranking-retention-drop",
+   "page": 3,
+   "file": "txt_p3_ranking_retention_drop_mislabel.png",
+   "caption": "PDF p.3 오른단: 전해질 > 양극 > 바인더 순위 · \"LFP||Li, NCM811||Li, LCO||Li 의 감소 18.9/21.3/23.9 %\" (카드 §10 — 라벨이 바뀐 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    575.2703369140625,
+    573,
+    648.028515625
+   ],
+   "w": 1113,
+   "h": 305,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p4-salt-vs-solvent-color",
+   "page": 4,
+   "file": "txt_p4_irradiated_lipf6_vs_solvent_color.png",
+   "caption": "PDF p.4 왼단: LiPF6 만 조사 · 용매만 조사 시험 · \"irradiated LiPF6 is added to EC/DEC/EMC\" 문장 (Fig. S6E 캡션과 어긋남 — 카드 §10)",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    618.41669921875,
+    299,
+    721.2229125976562
+   ],
+   "w": 1109,
+   "h": 430,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p5-nmr-peaks",
+   "page": 5,
+   "file": "txt_p5_31p_19f_nmr_peak_list.png",
+   "caption": "PDF p.5 왼단: 31P · 19F NMR 피크 목록 (음의 부호가 글에서 빠짐 — Fig. 2E · S7 과 대조)",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    221.22633056640626,
+    296,
+    283.55372314453126
+   ],
+   "w": 1109,
+   "h": 261,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-1-5",
+   "page": 5,
+   "file": "eq_1-5_lipf6_radiolysis.png",
+   "caption": "PDF p.5 왼단 식 1–5: LiPF6 → LiF + PF5 · PF5 + ROH → POF3 + HF + RF · POF3 + H2O → POF(OH)2/POF2OH + HF · POF3 + ROH → POF2OR/POF(OR)2 + HF · POF3 + RCO3R → POF2OR + CO2 + RF (모두 화살표 위 \"radiation\")",
+   "rotated_deg": 0,
+   "bbox": [
+    28,
+    287,
+    298,
+    421
+   ],
+   "w": 1126,
+   "h": 560,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p5-lco-mixing",
+   "page": 5,
+   "file": "txt_p5_lco_i003_i104_mixing_0p2_0p6.png",
+   "caption": "PDF p.5 오른단: LCO I003/I104 1.96 → 1.84 · Li/Co 섞임 0.2 → 0.6 % · 셀 부피 감소 (Tables S3–S4)",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    117.9318359375,
+    572,
+    178.898388671875
+   ],
+   "w": 1109,
+   "h": 255,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p5-lfp-antisite",
+   "page": 5,
+   "file": "txt_p5_lfp_antisite_0p2_0p5.png",
+   "caption": "PDF p.5 오른단: LFP Fe–Li 반자리 결함 0.2 → 0.5 % (Fig. 3C) · FTIR P–O 970 cm-1 기준",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    434.4477966308594,
+    572,
+    496.7185791015625
+   ],
+   "w": 1109,
+   "h": 260,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p6-ncm-occupancy",
+   "page": 6,
+   "file": "txt_p6_ncm_ni_li_site_0p7_0p95.png",
+   "caption": "PDF p.6 왼단: NCM811 Li 자리 Ni2+ 점유 0.7 → 0.95 % (Table S8 은 0.095) · XPS Ni 2p 854.8/860.9 · 856.3/864.2 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    638.0325439453125,
+    299,
+    700.30341796875
+   ],
+   "w": 1109,
+   "h": 260,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p7-radius-ratio-argument",
+   "page": 7,
+   "file": "txt_p7_cation_radius_ratio_tolerance_argument.png",
+   "caption": "PDF p.7 왼단: 반자리 결함 에너지 · 양이온 반지름 비 → 내성 순서 NCM811 > LFP > LCO 논증 (refs 39–40)",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    585.705029296875,
+    296,
+    752.6309326171875
+   ],
+   "w": 1109,
+   "h": 696,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p8-mm-cross-linking",
+   "page": 8,
+   "file": "txt_p8_binder_mw_crosslink_vs_scission.png",
+   "caption": "PDF p.8 왼단: 무게평균 분자량 (Table S9) — PVDF · PAN · CMC 가교 우세 · PEO 사슬 끊김 우세",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    596.1931274414062,
+    299,
+    679.3830688476562
+   ],
+   "w": 1109,
+   "h": 347,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p8-viscosity",
+   "page": 8,
+   "file": "txt_p8_binder_viscosity_drop.png",
+   "caption": "PDF p.8 오른단: 바인더 점도 감소 (Fig. 4D) · CMC 가장 큼 · 결착 약화 → 분극 · 균열 (Figs. S21–S22)",
+   "rotated_deg": 0,
+   "bbox": [
+    309,
+    658.9522216796875,
+    575,
+    752.6297119140625
+   ],
+   "w": 1109,
+   "h": 391,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p9-binder-retention",
+   "page": 9,
+   "file": "txt_p9_binder_retention_350cycles.png",
+   "caption": "PDF p.9 왼단: LFP||Li 바인더별 350 회 유지율 87.6/88.3/86.1/93.8 % (조사) vs 90.9/91.9/90.4/98.9 % (대조) · 순위 PVDF > PAN > PEO > CMC",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    277.18223266601564,
+    296,
+    329.02097778320314
+   ],
+   "w": 1109,
+   "h": 217,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p9-dead-li-235",
+   "page": 9,
+   "file": "txt_p9_dead_li_layer_235.png",
+   "caption": "PDF p.9 왼단: \"dead Li\" 층 두께 235 mm (그림 Fig. 5C 는 235 µm · 대조 199 µm)",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    679.8715942382812,
+    296,
+    721.22236328125
+   ],
+   "w": 1109,
+   "h": 174,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p9-cei-thickness",
+   "page": 9,
+   "file": "txt_p9_cei_3p9_to_6p5nm.png",
+   "caption": "PDF p.9 오른단 (Fig. 6 옆 좁은 단): NCM811 CEI 두께 3.9 → 6.5 nm (Fig. 5F–G) · 바인더 균열 → 계면 부반응",
+   "rotated_deg": 0,
+   "bbox": [
+    408,
+    182.9583251953125,
+    573,
+    276.6358154296875
+   ],
+   "w": 688,
+   "h": 391,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p9-rb-rct",
+   "page": 9,
+   "file": "txt_p9_rb_rct_significantly_increase.png",
+   "caption": "PDF p.9 오른단: \"Rb and Rct … significantly increase\" (Fig. S26 — Rb 1.68 → 1.94 Ω · Rct 224.85 → 323.43 Ω)",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    277.0672119140625,
+    573,
+    330.26881103515626
+   ],
+   "w": 1113,
+   "h": 223,
+   "dpi": 300,
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "si-p2-gamma-dose-rate",
+   "page": 2,
+   "file": "txt_si_p2_gamma_irradiation_co60_100rads.png",
+   "caption": "SI PDF p.2 (인쇄 p.1): 감마 조사 — 서북핵기술연구원 Co-60 · 100 rad/s · 유리병 · 5/10/15/20 kGy · 2032 셀은 0.1 C 2 회 활성화 뒤 조사",
+   "rotated_deg": 0,
+   "bbox": [
+    52,
+    279.12000732421876,
+    545,
+    368.90000610351564
+   ],
+   "w": 2055,
+   "h": 375,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "si-p3-electrode-prep",
+   "page": 3,
+   "file": "txt_si_p3_cathode_prep_811_volume_3mg_voltage.png",
+   "caption": "SI PDF p.3 (인쇄 p.2): 양극 = 활물질 : 바인더 : Super P = 8:1:1 \"by volume\" · NMP · 80 °C 12 h · 활물질 ~3.0 mg/cm2 · 전압창",
+   "rotated_deg": 0,
+   "bbox": [
+    52,
+    139.59998779296876,
+    545,
+    249.13001708984376
+   ],
+   "w": 2055,
+   "h": 458,
+   "dpi": 300,
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "G3. Radiation effects on lithium metal batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
