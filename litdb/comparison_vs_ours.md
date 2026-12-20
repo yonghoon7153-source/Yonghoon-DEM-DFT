@@ -357,6 +357,7 @@
 | **[Cox26Press]** 🔧🔴 **정수압 0–10 GPa ↔ 구조 · 띠틈 · 수송 · Li₆PS₅X (Cl · Br · 섞임 셋 × 자리 교환 0 / 75 %) — 52 원자 단위세포 · 배열 하나 · 600–1050 K AIMD** · a Cl 9.87 → 9.12 · Br 9.96 → 9.21 Å [인쇄] · 75 % Ea 0.14–0.16 → 0.22–0.26 eV (Cl₀.₇₅Br₀.₂₅ 0.42 · 3 점 맞춤) [인쇄] · σ(600 K) 0 GPa 0.70–1.05 → 10 GPa 0.12–0.24 S/cm [판독] · HSE 띠틈 질서 3.19–3.27 · 75 % 2.85–2.87 eV [인쇄] · ⚠ 본문 '0 GPa σ 0.54–1.05' 는 그림과 어긋남 (0.54 = 2 GPa 값) · '단조 감소' 반례 · 체적 계수 28.7 / 29.0 GPa 는 Deng 2016 인용 · 생성 에너지 정의 없음 · ⛔ σ · Ea 를 우리 MLIP-MD 값 옆에 놓지 않는다 · ⛔ HSE 띠틈을 우리 PBE 옆에 놓지 않는다 · ⛔ 1–10 GPa 결과를 적층압 · 압밀 조건으로 읽지 않는다 (§A · §C · §D 각 1 행 · §J-119) | Jemma L. Cox/Jack M. Hemingway/James A. Quirk/Erli Lu/**James A. Dawson\*** (Newcastle · Birmingham · **외부**) 2026 ***npj Energy Mater.* 1, 7** (DOI 10.1038/s44456-026-00009-1 · 접수 2025-12-19 · 수리 2026-05-04 · refs 68 · SI 3 pp Fig. S1–S3 · Research Square 프리프린트 2026-01-14 대조) — "Influence of pressure on structure, stability and ionic conductivity of lithium argyrodite solid electrolytes" | ✅ `papers/cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse.md` (2026-12-18 · 듀엣 세션 · 크롭 30 전부 실독) — 판정 §J-119 | DFT+AIMD+HSE06+포논 (VASP PBEsol · 실험 0) |
 | **[PanJand17Li2S]** 🔧🔴 **Li₂S 초이온 상전이 — 결함 형성 에너지 (ε_s≈10 · 3×3×3) + AIMD (96 원자) · V_Li⁻ 0.80 eV · D(1170 K) 1.03×10⁻⁵ cm²/s · 전이 900 K · 장벽 0.27 / 0.45 eV 는 ref 23 인용** | S. Panahian Jand · Q. Zhang · P. Kaghazchi 2017 *Sci. Rep.* 7, 5873 (DOI 10.1038/s41598-017-05775-2) — "Theoretical study of superionic phase transition in Li2S" | ✅ `papers/panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd.md` (본문 6 pp · SI 없음 · 크롭 25) — 판정 §J-120 | DFT+AIMD (Li₂S · argyrodite 아님) |
 | **[Li25TempLPSC]** 🔧🔴 **온도 ↔ 격자 ↔ Li 확산 · 질서 Li₆PS₅Cl (S/Cl 교환 0) · DP-GEN Deep Potential (ABACUS PBE NAO-DZP 자료) · 2×2×2 (416) DPMD 400–1200 K · NpT 격자 100–1200 K · (001) 진공 슬랩 832 원자** · 격자 10.05 → 10.56 Å [인쇄] · 온도 효과 D 500 K ≈0.22× 고정 격자 (10.279 Å) [판독] · Ea 0.49 (800–1200 K) / 0.65 eV (500–700 K) [인쇄 · 판독 재현] · ⚠ 원문 'increment of less than 3%' ↔ 실제 +5.07 % · σ₃₀₀ 2.20×10⁻³ / 2.16×10⁻⁴ S/cm 는 자기 직선으로 재현 안 됨 (8.9×10⁻⁵ / 2.5×10⁻⁶ [카드 산술]) · `Fig. 2` MSD 기울기 D = `Fig. 1` 의 1/10–1/13 · MLIP NpT 격자 < 자기 DFT 0 응력 ≈10.30 Å (2–2.5 %) · 슬랩 안쪽도 벌크 모델의 2.7 배 (SI `Table S4`) · ⛔ D · σ 절대값 · 'less than 3%' · σ₃₀₀ 인용 금지 · ⛔ 질서 셀 값을 실험 · 우리 MLIP-MD 옆에 놓지 않는다 (§A · §C 각 1 행 · §J-121) | Zicun Li/Jianxing Huang/Xinguo Ren\*/Jinbin Li\*/**Ruijuan Xiao\***/Hong Li (NUAA · IOP CAS · Xiamen · **외부**) 2025 ***J. Power Sources* 640, 236632** (DOI 10.1016/j.jpowsour.2025.236632 · 접수 2024-11-08 · 수리 2025-02-24 · refs 51 · SI 11 pp Fig. S1–S7 · Table S1–S4 · mmc2 CIF · arXiv:2403.14116v1 대조) — "Mechanistic insights into temperature effects for ionic conductivity in Li6PS5Cl" | ✅ `papers/li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd.md` (2026-12-21 · 듀엣 세션 · 크롭 39 전부 실독) — 판정 §J-121 | DFT (ABACUS) + DP-GEN MLIP + DPMD (실험 0) |
+| **[Solov26PIMD]** 🔧🔴 **MTP (MLIP-2) × PIMD (i-PI) · 능동 학습 γ_th 2.1 · γ_cr 10 · LiH · Si 열팽창 — 고전–양자 a 차 0.094 (LiH ≈2 %) · 0.009 (Si ≈0.2 %) · Si 음의 LTE ≈30–110 K · 범용 MatterSim 대조 · ⛔ argyrodite 아님 · 물성 4 축 금지** | A. A. Solovykh · N. E. Rybin · I. S. Novikov · A. V. Shapeev 2026 *Comput. Phys. Commun.* 319, 109902 (DOI 10.1016/j.cpc.2025.109902) — "Path-integral molecular dynamics with actively-trained and universal machine learning force fields" (프리프린트 arXiv:2505.14245v1) | ✅ `papers/solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion.md` (본문 8 pp · SI 없음 · 크롭 44) — 판정 §J-123 | MLIP × PIMD (LiH · Si · argyrodite 아님) |
 
 ---
 
@@ -1617,6 +1618,7 @@
 | **[Tian20]** 🔧 | `tian2020_electrochemo_mechanical_stress_assb` — **SE 분해 부피 → 응력의 연속체 환산 (DFT 자료 → FEM)** (*J. Electrochem. Soc.* 167, 090541 (2020), DOI 10.1149/1945-7111/ab8f5b). ⚠ 계 = Si / LiPON (Li₂PO₂N) / LiCoO₂ 박막 셀 · **황화물 0 · 도펀트 0 · 자체 DFT 0** · 물성값 0 (우리 계) → 아래 **J-73** 에만 등장, A–D 축 금지. MLIP 편은 아니고 cascade 트랙의 '분해 부피 회계 · 응력 환산' 방법 원전이다 |
 | **[Yoo26JET]** 🔧 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` — **등변 MLIP GPU 추론 백엔드 JET-MLIPs (반경 MLP → 3차 Hermite 표 + 합성곱 커널 융합 · LAMMPS)** (Jaekyun Yoo/Suyeon Ju · 독립 연구자, **arXiv:2611.31865v1**, 2026-11-24, **동료심사 전** · 85 pp · SI 포함). 공개 체크포인트 15 개 (SevenNet · MACE · NequIP-OAM · Nequix · EquFlash) 를 재학습 없이 5632 원자 전해질에서 기존 TP 가속 백엔드 대비 1.5–5.9× · 최대 메모리 2.4–24× (H200 · `Table 2`) · '정밀도 예산' 판정 틀 (§2.4) · Li₆PS₅Cl 확산 응용 (7net-nano-6.0 + D3 · σ_NE 6.95 > 측정 2–5 mS/cm). ⚠ **물성값은 응용 시연 · DFT 정확도 시험 아님 · 우리 UMA 는 지원 목록 밖** → 아래 **J-118** 에만 등장, A–D 축 금지 · ⛔ NE 값으로 우리 결과 검증 금지 · DEM 행 없음 |
 | **[Liu26BA]** 🔧 | `liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement` — **MACE 파운데이션 미세조정의 옵티마이저 7 종 + L-BFGS 다듬기 벤치마크** (Liu/Wang/Zhao, ***AI Sci.* 2, 015004 (2026)** · DOI 10.1088/3050-287X/ae5078 · 본문 16 pp + SI 5 pp · arXiv:2512.05489v1 대조). 3BPA (MACE-OFF-23) 힘 RMSE AdamW 8.1 · ScheduleFree 8.5 · Adam 13.4 · SGD 27.9 meV/Å (씨앗 3) · L-BFGS 가 MoS₂ 포논 Γ · 그래핀–물 힘을 줄임. ⚠ **우리 계 물성값 0 · UMA 범위 밖 · 순위가 NequIP 에서 뒤집힘 (SI 표 C2)** → 아래 **J-122** 에만 등장, A–D 축 금지 |
+| **[Kim26reEWC]** 🔧 | `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` — **망각 인지 미세조정 reEWC (Experience Replay + 대각 Fisher EWC) · SevenNet-0 → Li₆PS₅Cl** (Jisu Kim/Jiho Lee/…/Seungwu Han/**Sungwoo Kang\***/**Youngho Kang\*** · 서울대 · KIST · 인천대, ***npj Comput. Mater.* 12, 26 (2026)**, DOI 10.1038/s41524-025-01895-w · 본문 17 pp + SI 23 pp). argyrodite 126 + 비-argyrodite 9 AIMD 시험 · MLIP-MD D (800–1200 K) MPE/MAPE argyrodite SevenNet-0 24/26 → reEWC −5/11 % · 비-argyrodite 18/33 → 0/17 % · Vanilla 50/57 %. ⚠ **물성값은 방법 판정 도구 (고온 · 100 ps)** → 아래 **J-124** 에만 등장, A–D 축 금지 · ⛔ D 를 우리 MLIP-MD 값 옆에 두지 않음 · DEM 행 없음 · `wang2026_umlff…` 가 2 차 인용 (`Fig. 5`) |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8378,6 +8380,44 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 'AdamW 가 MLIP 미세조정의 최선' (조건 없이) · '옵티마이저 순위는 NequIP 에서도 같다 [Liu 2026]' · 'AdamW · ScheduleFree 가 곡률 조건을 개선함을 보였다' (측정으로) · 'Adam 대비 5–15 % 개선' · 'L-BFGS 다듬기 비용은 무시할 만하다' · ScheduleFree 의 '전역 배율 s_t' 설명 (원전 대조 전).
 
 ✅ 가져올 것 — 미세조정 파일럿에 옵티마이저 × 씨앗 3 × 학습률 3 축 · RMSE 다음 물성 (포논 Γ · GSFE · NVT 온도 띠 · RDF 봉우리 위치) 재검증 · L-BFGS 는 고정 데이터 끝단 · 검증 조기 종료.
+
+---
+
+### J-123. 🔧🔴 **방법 원전 — [Solov26PIMD] MTP × 경로적분 MD (*Comput. Phys. Commun.* 319, 109902 (2026)): MLIP-2 를 i-PI 클라이언트로 붙여 PIMD 궤적에서 능동 학습한 실례 · 고전 MD 가 영점 팽창을 빼먹는 크기 (LiH 10 K −2.3 % · 550 K −0.55 % · Si −0.2 %) · 범용 MatterSim 열팽창 +3 ~ +35 % · 검증은 훈련 RMSE 뿐 · 판 사이 Si 일곱 점 바뀜** (2026-12-21 신설)
+
+> 📎 출처: `papers/solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion.md` (크롭 44 장 전부 실독 · `Fig. 3` · `5` · `6` 은 PDF 벡터 좌표로 판독하고 눈으로 다시 확인). DFT/MLIP 트랙 판정 — DEM 쪽 넘길 것 0 (카드 §11). LiH · Si 는 argyrodite 4 축 (A–D) 에 넣지 않는다. 우리 격자상수 · 열팽창 값은 위치만 (프로토콜 §6).
+
+| 계산 · 서술 | 논문 값 | 우리 규율로 다시 읽으면 | 판정 |
+|---|---|---|---|
+| 고전–양자 격자상수 (`Fig. 3` · p5 · p6) | LiH '0 K' 3.990 ↔ 4.084 (차 0.094 ≈2 %) · Si 0.009 (≈0.2 %) | 그림 최저 점 10 K (3.993 · 4.087 [판독]) · 550 K 에서도 0.023 Å [판독] · Si a(T) 그림 없음 · 정식본 단위 없음 | ⚠ '0 K' 로 인용 금지 · 방향 · 크기 감각만 — 우리 UMA NPT MD (§J-0b) 격자상수에 '고전 · 영점 팽창 미포함' 조건절 |
+| 비드 수 규칙 (식 4 · `Fig. 3`) | P = 1.7 ħω_max/k_BT (그림 · 방법) ↔ P = ħω_max/k_BT (결론) · 100/200/400 K 16/8/4 비드 '충분' | '충분' = NQE 이동의 93/90/85 % (P_T 대비 −5 mÅ) [카드 산술] | ⚠ 결론 문장만 인용 금지 (×1.7 빠짐) |
+| 능동 학습 문턱 (p3 · Algorithm 1) | γ_th 2.1 · γ_cr 10 · 고전 500 K (+50 / +235) → PIMD 100 K (+60 / +13) | 같은 MLIP-2 γ 를 [KimMTP] 5 / 20 · Lai 2025 HAML 10 / 20 과 다르게 씀 · PIMD 학습 온도 하나 | ✅ 자체 학습 시 출발 문턱 · ⚠ 그룹마다 2–4 배 다름 |
+| 검증 (`Table 1` · `Fig. 2`) | 훈련 RMSE LiH 0.26 meV/atom · 14.81 meV/Å · Si 0.55 · 34.94 (프리프린트 14.12 · 0.54 · 33.40) | 시험 집합 없음 · 판 사이 RMSE 바뀜 (설명 없음) | 🔴 일반화 근거 아님 |
+| LiH α_L (`Fig. 5`) | MTP-PIMD ≈ Jex (300 K 35.2 ↔ ≈35.4) · MS-PIMD 200 K +35 % · 고전 MD 64–71 평평 ×10⁻⁶ K⁻¹ [판독] | 범용 MLIP (미니판 · 미세조정 없음) 의 2 차 미분량 오차 한 예 | ✅ 'UMA 열팽창 · 탄성은 정성만' 조건절의 외부 사례 (LiH 만) |
+| Si α_L (`Fig. 6`) | 음의 열팽창 ≈30–110 K (PIMD 만) · 300 K MTP +10–12 % · MS +3–5 % | MTP-PIMD 저온 점 흔들림 0.2–0.4 ≈ 바닥 깊이 · 프리프린트 대비 80–140 K 일곱 점 바뀜 · 'Okada [51]' (제목 300–1500 K) 곡선이 24 K 부터 · 고전 MD 두 MLIP 차 ≈15 % | ⚠ 정성만 · 바닥 깊이 · 끝 온도 인용 금지 |
+| 비용 (p7) | Si DFT-PIMD > 10⁸ ↔ MTP-PIMD ≈ 10⁴ CPU 시간 | 추정 근거 · 분해 없음 | ⛔ 일반 배율로 인용 금지 |
+
+⛔ 인용 금지 — LiH · Si 값을 우리 재료 값처럼 · '0 K 격자상수 3.990 / 4.084' · 결론의 'P = ħω_max/k_BT 로 충분' (1.7 배 없이) · Si 음의 열팽창 바닥 깊이 · 'MLIP 가 DFT 보다 10⁴ 배 싸다' · 훈련 RMSE 를 일반화 정확도로.
+
+✅ 가져올 것 — 고전 MLIP-MD 격자상수 · 밀도 비교에 '영점 팽창 미포함' 조건절 (크기는 계마다 다름 · Li₆PS₅Cl 값 [미확인]) · MLIP 검증 보고에 시험 집합 · 생산 궤적 γ (또는 산포) 를 같이 · 능동 학습 단계 설계 (고온 고전 → 저온 PIMD) · 같은 고전 MD 에서 퍼텐셜만 바꿔 열물성 감도를 먼저 잰다 · [Li25TempLPSC] (§J-121) 의 고전 DPMD Li₆PS₅Cl 저온 열팽창 · 격자 수축에 같은 조건절 (방향만 · 크기 [미확인]).
+
+---
+
+### J-124. 🔧 **방법 원전 — [Kim26reEWC] 망각 인지 미세조정 (*npj Comput. Mater.* 12, 26 (2026)): SevenNet-0 를 Li₆PS₅Cl 1000 구조로 미세조정할 때 Replay + EWC (reEWC) 가 사전학습 표본 손실을 지키며 argyrodite · 비-argyrodite 로 개선을 옮김 · 사전학습 SevenNet-0 의 argyrodite 연화를 E · F · D 로 정량 (우리 committee 대조군) · 구현은 SevenNet 전용 · 교환상관이 다르면 안 됨 (저자)** (2026-12-21 신설)
+
+> 📎 출처: `papers/kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl.md` (크롭 62 장 전부 실독 · `Fig. 4` · `5c` 두 번 판독). DFT 트랙 판정 — DEM 쪽 넘길 것 0 (카드 §11). 프로토콜 §6 에 따라 우리 값은 위치만.
+
+| 항목 | [Kim26reEWC] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 사전학습 SevenNet-0 의 argyrodite 연화 | E · F 척도 중앙값 ≈ 0.875 · 0.888 [판독 · `Fig. 4b,d`] · D MPE +24 % (45 조성 · 800–1200 K · `Fig. 6a` 인쇄) | committee 엔진 `sevennet-0(7net-0)` (`db/properties/mlip_committee_baseline.json`) | ⚠ committee 산포의 일부 = SevenNet-0 계통 연화 · 판 (2024-07-11 ↔ 우리 7net-0) · 온도 (800–1200 ↔ 600 K) [미확인] → 값 대 값 안 함 · 해석 문장만 |
+| 미세조정 · 망각 | sMPtrj 손실 reEWC 0.58 · EWC 0.87 (인쇄) · Vanilla ≈ 1.21 [판독] · 표적 손실은 여섯 방법 다 ≈ 0.04–0.16 | UMA-s-1p1 고정 · 미세조정 0 | 🟡 도입 시 설계 조건: 보존 시험 셋 · Replay + 규제 · 좁은 Replay 셋 피하기 · 교환상관 호환 먼저 ([Tompa26FT] 와 같은 결론 · 아키텍처 다름) |
+| 영역 밖 MD 안정 | Vanilla · Replay 가 Li₃N 에서 N 확산 · ≈ 0.85 Å Li–Li [판독] · MD 궤적 DFT 단일점이 증거 (`Fig. 9`) | MLIP-MD 검증 규약 | ✅ 'MD 궤적 → DFT 단일점' 진단 이식 후보 (DFT 수십 회) |
+| 비용 | reEWC 27 s/epoch · 7008 MiB (A100 · `Table S2`) + FIM 한 번 40 A100-h (p13) | — | 🟡 lab 규모 가능 · FIM 이 미세조정 한 번의 ≈ 13 배 [카드 산술] |
+| 원문 문제 | 식 (6) 부호 · LATP EWC ≈ +0.113 ↔ '0.1 안' · `Fig. 13b` 축 이름 · 시험셋에 표적 LPSC · SI 조성 이름 · 시드 반복 없음 | — | ⚠ 카드 §10 |
+
+⛔ 인용 금지 — 이 논문의 D · MPE · 준용융 값을 우리 MLIP-MD D · Ea 옆에 · reEWC 숫자를 UMA 결과 예측으로 · '아키텍처 무관' 을 일반 사실로 · wang2026 카드 §3c 의 '탄성상수 · 포논' 을 이 논문 귀속으로.
+
+✅ 가져올 것 — committee 해석에 '계통 연화' 항 · MD 궤적 DFT 단일점 진단 · 미세조정 도입 시 보존 시험 세트 (사전학습 표본 손실 · 다른 화학 시험셋 · 준용융 · RDF 이상 봉우리).
 
 ---
 
