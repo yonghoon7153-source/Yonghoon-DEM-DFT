@@ -15,7 +15,7 @@
 
 > elements: Li, S
 > methods: DFT, AIMD, MD, defect formation energy, charge neutrality
-> 🔗 **관련**: `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` (그 논문 `Fig. S11` 의 벌크 Li₂S 막대 출처 = 이 논문 ref 23 과 같은 Moradabadi & Kaghazchi *APL* 2016 — §7c · §16 '2차 인용 확인') · `liu2024_pband_center_sbo_dual_interface` (같은 APL 2016 을 2차로 인용) · 같은 1저자 묶음의 Li₂S 카드: `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` (Pan 2023 Li₂S–PI₃ 이중 도핑 · TOF 중성자 Li 공공 · §J-129) · `miura2025_li2s_cus_disordered_antifluorite_cu_dual_site` (Miura 2025 반형석 Li₂S–CuS · Cu 8c + 4b · §J-128) — 2026-12-21 연결.
+> 🔗 **관련**: `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` (그 논문 `Fig. S11` 의 벌크 Li₂S 막대 출처 = 이 논문 ref 23 과 같은 Moradabadi & Kaghazchi *APL* 2016 — §7c · §16 '2차 인용 확인') · `liu2024_pband_center_sbo_dual_interface` (같은 APL 2016 을 2차로 인용) · 같은 1저자 묶음의 Li₂S 카드: `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` (Pan 2023 Li₂S–PI₃ 이중 도핑 · TOF 중성자 Li 공공 · §J-129) · `miura2025_li2s_cus_disordered_antifluorite_cu_dual_site` (Miura 2025 반형석 Li₂S–CuS · Cu 8c + 4b · §J-128) — 2026-12-21 연결. · **대조 문서**: `comparison_vs_ours.md` [PanJand17Li2S] · §J-120 (2026-12-21).
 
 > **저자**: **Sara Panahian Jand** · Qian Zhang · **Payam Kaghazchi\*** — Freie Universität Berlin (Physikalische und Theoretische Chemie). 교신 P. Kaghazchi. 기여 (p6): Zhang 이 계산 대부분 · Panahian Jand 가 계산 일부와 분석 · Kaghazchi 가 분석과 원고.
 >

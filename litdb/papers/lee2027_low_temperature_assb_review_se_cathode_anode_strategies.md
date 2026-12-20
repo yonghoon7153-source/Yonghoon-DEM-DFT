@@ -195,7 +195,7 @@
 - **비정질** (p.7–12): 무르고 조성 유연 · 입계 없음이 장점, 낮은 σ 가 약점. Zhang xLi₂O–TaCl₅ (x ≥ 1.6 에서 불포화 Ta–Cl···Li · [TaCl₅₋ₐOₐ]ᵃ⁻ 무질서 → Li–Cl 상호작용) · Hong xLi₃N–TaCl₅ (Li₃N 가 운반자 원천 · TaCl₅ 가 비정질 골격) — LGPS 층을 Li–In 위 중간층으로 둔 것을 리뷰가 짚는다 (p.12).
 - **고엔트로피** (p.12): 자리 에너지 분포를 겹쳐 낮은 에너지 침투 경로 [107] · Li 2023 LSiGePSBrO (조성 복잡도 S_mix 최대화 · Fig. 5a 의 t (음이온/양이온 부피비) – S_mix 지도).
 - **아지로다이트** (p.12): 연성 · > 10⁻³ S cm⁻¹ · Ge 없음 · Li 금속과 부동화층 — Adeli Cl-rich (S²⁻/Cl⁻ 자리 무질서 · Li–골격 상호작용 약화) → Peng Li₅.₅PS₄.₅Cl₁.₅ 배치 확대.
-- **SE 교체로 율속 이동** (p.12–14 · `txt_p13_rate_limiting_shift.png`): LPSCl 층이면 영하 율속 = SE 입계 (R_ohm 38.21 > R_cc 35.22 kJ mol⁻¹) · LASI-80Si 층이면 율속이 R_cc (34.39 < 38.94) 로 넘어간다 (Lu 2024 ESM [111]). — `lu2024_lowtemp` 원 카드의 "율속이 계면을 떠나 SE 입계 (D1) 로 넘어간다" 와 **같은 논리의 짝** (한쪽은 SE 를 고쳐 계면으로 · 다른 쪽은 계면을 고쳐 SE 로).
+- **SE 교체로 율속 이동** (p.12–14 · `txt_p13_rate_limiting_shift.png`): LPSCl 층이면 영하 율속 = SE 입계 (R_ohm 38.21 > R_cc 35.22 kJ mol⁻¹) · LASI-80Si 층이면 율속이 R_cc (34.39 < 38.94) 로 넘어간다 (Lu 2024 ESM [111]). — `lu2024_lowtemp_assb_li2zro3_interface` 원 카드의 "율속이 계면을 떠나 SE 입계 (D1) 로 넘어간다" 와 **같은 논리의 짝** (한쪽은 SE 를 고쳐 계면으로 · 다른 쪽은 계면을 고쳐 SE 로).
 - **산화물** (p.14): 소결 보조 B₂O₃ 로 입자 성장 · 입계 저항 감소 (Saffirio).
 - `Fig. 4` (실독): a BStSi 합성식 · b 25 / 0 / −20 °C 사이클 · c CPE 공정 · d −10 °C 0.4C 50 사이클 · e 1.6Li₂O–TaCl₅ Cl 2p XPS (Ta–Cl···Li 1 · 2) · f [TaCl₄O]⁻ + [TaCl₅₋ₐOₐ]ᵃ⁻ 모식 — ⚠ **그림 안 글은 (2 ≤ a < 5) · 본문은 (1 ≤ a < 5)** (§10-⑮) · g −10 °C 0.2C 300 사이클 79.2 % · h Li₃N + TaCl₅ → 비정질 (AIMD 다면체) · i Hong 셀 100 사이클 83.50 % — ⚠ 덧씌운 라벨 `@−10°C 0.2C` (캡션 · 본문 · 표 1 · 원 논문 = −30 °C 0.1C) · 축 글 'Specific capacity (mA' 잘림 · 'Cycle nmuber' (원 논문 오타 그대로).
 - `Fig. 5` (실독): a t–S_mix 산점 (LGPS ○ · 아지로다이트 □ · 이 연구 ▲) · b 800 µm 후막 단면 SEM 삽입 + 25 / 10 / 0 / −10 °C 방전 곡선 (0.025C) · c x 에 따른 σ 막대 (9.4 mS cm⁻¹ 화살표) + Ea 선 (눈금 없음) · d −20 °C 200 사이클 · e 온도별 용량비 막대 (값 인쇄) · f LAGTP / LAGTPB 파단면 SEM (1 µm 막대).
@@ -460,7 +460,7 @@
 
 | ref | 서지 | 왜 |
 |---|---|---|
-| [111] | P. Lu, Y. Wu, D. Wu, F. Song, T. Ma et al., Rate-limiting mechanism of all-solid-state battery unravelled by low-temperature test-analysis flow. *Energy Storage Mater.* **67**, 103316 (2024). doi 10.1016/j.ensm.2024.103316 | 저온 율속 분해 방법 (R_ohm · R_cc Arrhenius) · LPSCl 셀 — `lu2024_lowtemp` 와 짝 · 우주 V12 계열 |
+| [111] | P. Lu, Y. Wu, D. Wu, F. Song, T. Ma et al., Rate-limiting mechanism of all-solid-state battery unravelled by low-temperature test-analysis flow. *Energy Storage Mater.* **67**, 103316 (2024). doi 10.1016/j.ensm.2024.103316 | 저온 율속 분해 방법 (R_ohm · R_cc Arrhenius) · LPSCl 셀 — `lu2024_lowtemp_assb_li2zro3_interface` 와 짝 · 우주 V12 계열 |
 | [91] | P. Lu, Z. Zhou, Z. Xiao, J. Lu, J. Zhang et al., Materials and chemistry design for low-temperature all-solid-state batteries. *Joule* **8**(3), 635–657 (2024). doi 10.1016/j.joule.2024.01.027 | 저온 ASSB 의 다른 리뷰 (이 리뷰보다 이른 field map) · `hong2025` 카드도 같은 논문을 '다른 논문' 으로 짚음 |
 | [94] | P. Lu, Y. Xia, Y. Huang, Z. Li, Y. Wu et al., Wide-temperature, long-cycling, and high-loading pyrite all-solid-state batteries enabled by argyrodite thioarsenate superionic conductor. *Adv. Funct. Mater.* **33**(8), 2211211 (2023). doi 10.1002/adfm.202211211 | 리뷰 안 최저 온도 (−60 °C) ASSB 셀 · 우주 트랙 극저온 근거 후보 |
 | [124] | S. Deng, M. Jiang, N. Chen, W. Li, M. Zheng et al., Regulating electronic conductivity at cathode interface for low-temperature halide-based all-solid-state batteries. *Adv. Funct. Mater.* **32**(45), 2205594 (2022). doi 10.1002/adfm.202205594 | '저온에서 탄소 부반응이 언다' — 양극 조성 온도별 판단 근거 |

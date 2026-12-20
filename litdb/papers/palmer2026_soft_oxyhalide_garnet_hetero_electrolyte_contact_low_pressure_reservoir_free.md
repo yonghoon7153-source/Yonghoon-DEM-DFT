@@ -386,6 +386,7 @@
 
 ## 🔗 관련 카드
 
+- (2026-12-21 전수조사) 같은 저압 Li 금속 묶음: [`song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb`](song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb.md) (DEM §I-41) · [`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`](lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb.md).
 - 같은 그룹 · 가넷 무저장: `wang2020_lithium_free_insitu_plating_llzo` · `haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free` · `sharafi2017_llzo_surface_chemistry_li_wetting_interfacial_resistance` · `wang2019_li_se_interface_dynamics_stack_pressure_current_density` · `lee2022_thin_insitu_li_void_rewetting_llzo` · `chu2026_solubility_guided_interlayer_li_plating_stripping_garnet`.
 - Ag 층: `sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free` · `ko2025_metal_interlayer_anode_less_li_plating_stripping_mechanism` · `lee2020_silver_carbon_composite_anode_all_solid_state_li_metal`.
 - LPSCl 압밀 · 경도 · 1.64: `lee2025_heckel_argyrodite_powder_densification_nanoindentation` · `papakyriakou2021_mechanical_behavior_inorganic_li_solid_electrolytes_nanoindentation` · `doux2020_pressure_effects_sulfide_se_jmca` · `schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite`.

@@ -348,7 +348,7 @@ SevenNet-0 (MPtrj 사전학습 · 2024-07-11 판) 을 Li₆PS₅Cl 52 원자 AIM
 | L455 `Fig. 2` 판독 (sMPtrj Vanilla 1.20 · LF 1.00 · Lower LR 0.99 · EWC 0.87 · Replay 0.68 · reEWC 0.58 · MAD 0.108 · 0.105 · 0.056 · 0.042 · 0.034 · ≈ 0.001 · 잡음 10⁻² ≈ 0.93 · 10⁻¹ ≈ 0.25 · FIM 10⁰ ≈ 0.77) | 이 카드 판독과 ±0.01 안 · EWC 0.87 · reEWC 0.58 은 원문 p13 인쇄 | ✅ 같음 |
 | §3c "naive 는 … **탄성상수 · 포논 예측을 바꿨다**" | 이 논문에 탄성상수 · 포논 계산 **없음** | ❌ 원문에 없음 (리뷰 자체 서술일 수 있음 — 이 논문 귀속 금지) |
 | L481 ⑫ "reEWC 증거는 한 그룹 · **한 아키텍처** … SevenNet-0 에서만 시험" | 원문은 MACE 꼴 (SevenNet 틀 안 재구현) 에도 적용 (`Fig. 11` · SI Note 5) | ⚠ 일부 틀림 — '한 코드 틀 · 사실상 한 그룹' 은 맞음 |
-| L104 · L432 Kim Zenodo '999 배치' | 원문은 1000 구조 (9 : 1) | ⚠ 999 의 출처 [미확인] (Zenodo 미확보) |
+| L104 · L432 Kim Zenodo '999 배치' | 원문은 1000 구조 (9 : 1) | ⚠ 999 의 출처 [미확인] (Zenodo 미확보) · 2026-12-21 전수조사: wang2026 의 999 줄은 L31 · L105 · L421 · L508 (L104 · L432 아님) · L105 가 '온도별 500 프레임 (첫 프레임 공유) → 999 고유 배치' 로 셈을 밝힌다 — 1000 과의 차는 공유 프레임 하나로 설명됨 (Zenodo 원자료 확인은 아직). |
 
 (남의 카드라 고치지 않는다 — 카드 문제로 보고.)
 
@@ -393,7 +393,7 @@ SevenNet-0 (MPtrj 사전학습 · 2024-07-11 판) 을 Li₆PS₅Cl 52 원자 AIM
 - ⛔ `Fig. 13b` 의 y 축 이름을 그대로 옮기지 않는다 (검증셋 손실이다).
 - ⚠ 원자 에너지 비교 (`Fig. 8` · `Fig. S7`) 의 기준은 DFT 가 아닌 MLIP.
 - ⚠ wang2026 카드 §3c 의 '탄성상수 · 포논' 문장은 이 논문 귀속 금지.
-- 남은 [미확인]: ① sMPtrj · Replay 셋 겹침 ② DFT 컷오프 · k 값 ③ 우리 7net-0 판과 2024-07-11 판의 같음 ④ MACE 꼴 손실 ≈ 4 와 MAE 의 관계 ⑤ 식 (9) 분모 (코드 확인 필요) ⑥ Zenodo '999' 와 1000 의 차이.
+- 남은 [미확인]: ① sMPtrj · Replay 셋 겹침 ② DFT 컷오프 · k 값 ③ 우리 7net-0 판과 2024-07-11 판의 같음 ④ MACE 꼴 손실 ≈ 4 와 MAE 의 관계 ⑤ 식 (9) 분모 (코드 확인 필요) ⑥ Zenodo '999' 와 1000 의 차이. (⑥ 은 2026-12-21 전수조사로 거의 풀림 — wang2026 L105: 온도별 500 프레임 · 첫 프레임 공유 → 999.)
 
 ---
 
@@ -428,8 +428,8 @@ SevenNet-0 (MPtrj 사전학습 · 2024-07-11 판) 을 Li₆PS₅Cl 52 원자 AIM
 | 37 | Kirkpatrick, J. et al., Overcoming catastrophic forgetting in neural networks, PNAS 114, 3521–3526 (2017) | 없음 (§n 후보 · EWC 원전) |
 | 43 | Eckhoff & Reiher, Lifelong machine learning potentials, J. Chem. Theory Comput. 19, 3509–3525 (2023) | 없음 |
 | 46 | Wang, R. et al., npj Comput. Mater. 11, 266 (2025) | `wang2025_pretrained_deep_potential_sulfide_sse` |
-| 63 | He, Zhu, Epstein, Mo, npj Comput. Mater. 4, 18 (2018) | 없음 |
-| 64 | Kamaya et al., Nat. Mater. 10, 682 (2011) | 확인 안 함 |
+| 63 | He, Zhu, Epstein, Mo, npj Comput. Mater. 4, 18 (2018) | 없음 → 있음 (2026-12-21): `he2018_statistical_variances_diffusional_aimd` |
+| 64 | Kamaya et al., Nat. Mater. 10, 682 (2011) | 확인 안 함 → 있음 (2026-12-21): `kamaya2011_lgps_lithium_superionic_conductor` |
 | 71 | Kim, J. et al., Data-efficient multifidelity training for high-fidelity machine learning interatomic potentials, J. Am. Chem. Soc. 147, 1042–1054 (2025) | 없음 (§n 후보 · SevenNet-MF) |
 | 72 | Kraft et al., J. Am. Chem. Soc. 139, 10909–10918 (2017) | `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` |
 
@@ -466,5 +466,5 @@ A. 없다. 본문이 가리키는 Note 1–7 · 그림 S1–S11 · 표 S1–S2 �
 3. 우리 committee 의 7net-0 판과 이 논문 SevenNet-0 (2024-07-11) 판이 같은지 (§7a).
 4. MACE 꼴 사전학습 총손실 ≈ 4 a.u. 와 인쇄 MAE 의 관계 (§10-⑰).
 5. 식 (9) 힘 항 분모의 M (§10-②) — 코드로 확인.
-6. wang2026 카드의 'Zenodo 999 배치' 와 원문 1000 구조의 차이.
+6. wang2026 카드의 'Zenodo 999 배치' 와 원문 1000 구조의 차이. (2026-12-21: wang2026 L105 — 온도별 500 · 첫 프레임 공유 → 999 · 거의 풀림.)
 7. tompa2026 의 'Li₆PS₅Cl 500 구성 · 130+ argyrodite 시험셋' 이 이 논문 자료 (Zenodo) 에서 왔는지 — tompa2026 카드에 출처 줄이 없다.

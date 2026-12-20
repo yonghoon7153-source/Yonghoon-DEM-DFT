@@ -313,7 +313,7 @@
 - SI 가 본문이 부르는 항목을 다 가졌는지: 그림 S1 (p.4335 · 4336) · S2 · S3 (p.4336) · S4 (그림 4 캡션) · S5–S7 (p.4338) · S8 · 표 S1–S3 · 교란 요인 절 (p.4337 *'see Supporting Information'*) — 전부 있음 → **SI 누락 없음**.
 - 크롭 37 장 = 도구 17 (`extract_figures.py --slug … --pdf <본문> <SI> --clean` · 다시 자른 것 0 · 자동 캡션 10 개가 본문 · 표 글자를 삼키거나 끊겨 `caption_fix`) + 손 크롭 20 (근거 문단 · 단 폭 · 글줄 사이 틈에서 자름 · 300 dpi).  37 장 전부 Read 로 열어 확인 · 둘 다시 자름 (§6).
 - [판독] 다시 확인 (12-18 · 묶음 규칙): 그림 3 · 4 · 5 · 6 · S6 을 다시 열어 패널 내용 · 축 이름 · 범위를 §5 표와 맞춤 · 4e–g · 5c–e 평균을 표 S1 CI 가운데와 다시 견줌 (다 일치) · 쪽 번호 = PDF n ↔ 인쇄 4333 + n 으로 전부 다시 맞춤 (그림 1 p.4335 · 그림 2 · 3 p.4336 · 그림 4 p.4337 · 그림 5 p.4338 · 그림 6 p.4339 · 20 nm 문장 p.4340).
-- 정본 litdb 중복 확인: papers/ 전체 grep (DOI 5c04258 · arXiv 2512.16085 · 제목 'Graph Analysis of Particulate' · 'Zebin Li') — 카드 없음 · 인용은 `kb/papers/sdcp_v13_citation_check_dft_dem_2026_12_08.md` 뿐 (그 문서는 고치지 않았다).
+- 정본 litdb 중복 확인: papers/ 전체 grep (DOI 5c04258 · arXiv 2512.16085 · 제목 'Graph Analysis of Particulate' · 'Zebin Li') — 카드 없음 · 인용은 `kb/papers/sdcp_v13_citation_check_dft_dem_2026_12_08.md` 뿐 (그 문서는 고치지 않았다). (2026-12-21 전수조사: 옛 카드 `patra2026_imaging_segmentation_reconstruction_transport_review` L330 도 [110] 으로 인용 — 그 줄에 이 카드 링크를 달았다.)
 - 2 차 인용 대조: SDCP 판정 문서 §7 의 인용 (SI p.1 · p.3 · p.4 문장 · 본문 p.4336 · 4338 · 4340 문장) 을 원문과 다시 맞춤 — 다 같다 (그 문서의 '본문 p.4336 edge thickness 문장' = PDF p.3 = 인쇄 4336 ✓).
 
 ## 🔗 관련 카드

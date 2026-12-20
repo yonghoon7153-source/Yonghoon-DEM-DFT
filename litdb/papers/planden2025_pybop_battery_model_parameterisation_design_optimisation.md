@@ -52,7 +52,7 @@
 | (ii) 입자 소성 · 큰 변형을 넣기 어려운 이유와 우회 · 비용 | **없음** | 역학 모델 0 · 설계 예의 변수는 두께 · 활물질 부피 분율뿐 (p.8) |
 | (iii) 2D / 3D 와 전이에 대한 말 | **없음** | 모델 차원 말 0 회 (DFN = '다공 전극 이론 바탕' 한 줄 · p.3) |
 | (iv) 압력을 뺄 때의 거동 | **없음** | 압력 · 적층압 · 하중 0 회 |
-| (덧) 가리킨 카드의 2 차 인용 | **해당 없음** | litdb 에서 PyBOP 을 인용한 카드는 F2 BattMo 하나 (ref [14] 를 '외부 보정 패키지' 로 · 원문 PyBOP 의 자기 설명 p.1 "leverages the open-source PyBaMM package" 와 어긋나지 않음) |
+| (덧) 가리킨 카드의 2 차 인용 | **해당 없음** | litdb 에서 PyBOP 을 인용한 카드는 F2 BattMo (ref [14] 를 '외부 보정 패키지' 로 · 원문 PyBOP 의 자기 설명 p.1 "leverages the open-source PyBaMM package" 와 어긋나지 않음) · 2026-12-21 전수조사: 옛 카드 `dahari2026_calendering_microstructure_rate_data_fused_imaging` L52 · L683 도 PyBOP (v26.10 · ref 30) 을 쓴다 — 둘째 인용 카드. |
 
 ## 1. 한 줄 요약
 

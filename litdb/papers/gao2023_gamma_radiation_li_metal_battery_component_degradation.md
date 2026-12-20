@@ -1,4 +1,4 @@
-<!-- digest 2026-12-21 · litdb-curator (듀엣 G3 · N-195) · 우주배터리 트랙 문헌 (읽기 목록 밖 — 항목 추가를 메인 세션에 요청).
+<!-- digest 2026-12-21 · litdb-curator (듀엣 G3 · N-195) · 우주배터리 트랙 문헌 (읽기 목록 밖 — 항목 추가를 메인 세션에 요청 → 2026-12-21 목록에 들어감: `_curation/space_reading_list.json` · 커밋 c3784c413).
      크롭 59 장 = 그림 32 (본문 6 + SI 26) · 표 9 (SI) · 식 1 (식 1–5 한 장) · 근거 문단 17. 그림 32 장을 전부 Read 로 봤다 (본문 6 장은 원 해상도 · Fig. 1B · 1E · 2E 확대 판독 · SI 26 장은 묶음 인화로).
      다시 자른 것 12: 표 S1–S9 (도구가 쪽 전체를 잘랐다 · S5 · S7 은 두 쪽 이어 붙임) · fig_S4 · fig_S21 (앞 캡션 꼬리 섞임) · 식 크롭 1 (왼쪽 잘림). 문단 크롭 17 장도 다 열어 봤다 (한 장은 Fig. 6 조각이 섞여 둘로 나눔). -->
 
@@ -340,7 +340,7 @@ Co-60 감마 (100 rad s⁻¹ · 20 kGy) 를 맞힌 NCM811 · LFP · LCO ‖ Li �
 
 ### (a) 시나리오 · 가설 · 게이트
 
-- **읽기 목록 항목 없음** — 이 digest 의 `space:` 주석 값은 **제안**이다: `scenario=` (빈칸) · `hyp=` (빈칸) · `claim=V17` · topic `space-mission` (방사선 · 장기 Phase 5). 메인 세션에 목록 항목 추가를 요청한다 (규칙 3c ①).
+- **읽기 목록 항목 없음** — 이 digest 의 `space:` 주석 값은 **제안**이다: `scenario=` (빈칸) · `hyp=` (빈칸) · `claim=V17` · topic `space-mission` (방사선 · 장기 Phase 5). 메인 세션에 목록 항목 추가를 요청한다 (규칙 3c ①). → **2026-12-21 목록에 들어감** (`space_reading_list.json` · topic space-mission · claim V17 · 커밋 c3784c413) — 위 값이 그대로 실렸다.
 - **시나리오 A–E**: 직접 자료 없음 — 방사선은 기획이 장기 확장 (Phase 5 · K5) 으로 떼어 둔 축이고 (00 헌장 §1 '범위 분리'), 이 논문은 특정 궤도 · 임무 선량을 말하지 않는다 (서론의 우주 · 원전 응용은 동기 문장뿐). 목록 배정 규칙 ('원문이 그 시나리오에 직접 자료를 주면 더한다') 에 따라 빈칸.
 - **가설 H1–H6**: 해당 없음 (H1–H6 은 열 · 압력 축).
 - **계산 게이트**: **K5 (PKA 방사선 · 장기 별도)** — 이 논문은 PKA · 충돌 계산 0 · 실험 감마만. K5 의 '실제 조사 실험 검증 필수' 조건에서 **비교 대상 실험 문헌**으로만 걸린다 (액체 전지라 우리 황화물 PKA 결과를 검증하는 데는 못 쓴다).
@@ -419,10 +419,11 @@ Co-60 감마 (100 rad s⁻¹ · 20 kGy) 를 맞힌 NCM811 · LFP · LCO ‖ Li �
 - 두 본문 PDF 의 바이트 비교 (다른 71 바이트 = XMP 태그 한 줄) · 쪽별 글자 · 40 dpi 렌더 해시 같음.
 - 글자 추출 (PyMuPDF) 이 빠뜨린 기호를 크롭 렌더로 다시 봤다: ³¹P · ¹⁹F 의 음수 부호는 원문에 있다 (`txt_p5_31p_19f_nmr_peak_list.png`) · '235 mm' 로 추출된 값은 원문 '235 µm' (`txt_p9_dead_li_layer_235.png`) — 둘 다 원문 문제 아님.
 - 표 S1–S9 는 PDF 텍스트로 읽고 손 크롭으로 다시 맞춰 봤다 (S5 · S7 은 두 쪽에 걸침).
-- 등록부 (`kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv`) 를 radiation · gamma · 방사 · Mrad · kGy · TID 로 검색 → V02 · V07 · V17 행만 걸림 · 이 논문 이름 없음. 읽기 목록 (`litdb/_curation/space_reading_list.json`) 에 이 논문 · DOI 없음.
+- 등록부 (`kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv`) 를 radiation · gamma · 방사 · Mrad · kGy · TID 로 검색 → V02 · V07 · V17 행만 걸림 · 이 논문 이름 없음. 읽기 목록 (`litdb/_curation/space_reading_list.json`) 에 이 논문 · DOI 없음. (2026-12-21: 읽기 목록에는 이제 이 논문 항목이 있음 · 커밋 c3784c413)
 
 ## 🔗 관련 카드
 
+- **대조 문서**: `comparison_vs_ours.md` 약칭 [Gao23Gamma] (우주 트랙 · §J 없음 — 계산 0) (2026-12-21 전수조사).
 - `miyazawa2025_iss_assb_demo` — 황화물 ASSB 감마 2 / 8 Mrad 99.6 % (같은 K5 거시 벤치마크 · 고체 쪽)
 - `peng2023_ebeam_charging_li_growth` — 전자빔 대전 · LLZO (V17 · 방사선 '조사' 연구 아님)
 - `aktekin2024_operando_xps_lpscl_decomposition` · `zhang2023_cryotem_tm_interdiffusion_se_poisoning` — V17 로 묶였던 분석빔 문헌
