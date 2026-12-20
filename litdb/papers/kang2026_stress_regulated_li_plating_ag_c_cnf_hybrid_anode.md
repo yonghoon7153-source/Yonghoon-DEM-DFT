@@ -13,7 +13,7 @@
 > **저자**: **Junhee Kang** ¹ · **Tae Young Lee** ¹ (공동 1 저자 — *"Junhee Kang and Tae Young Lee contributed equally to this work"*) · Jeongvin Park ¹ · Hong Rim Shin ¹ · Dong Seok Kim ¹ · Jieun Lee ¹ · **Hun-Gi Jung\*** ²·³·⁴ · **Jeong-Hee Choi\*** ⁵·⁶·⁷ · **Jong-Won Lee\*** ¹·⁸ — ¹ Division of Materials Science and Engineering, Hanyang University · ² Energy Storage Research Center, KIST · ³ Division of Energy & Environment Technology, KIST School, UST · ⁴ Department of Energy Science and KIST-SKKU Carbon-Neutral Research Center, Sungkyunkwan University · ⁵ Battery Research Division, KERI · ⁶ Department of Electro-Functionality Materials Engineering, UST · ⁷ Glocal University Project Group, Changwon National University · ⁸ Department of Battery Engineering, Hanyang University — \* 교신 3 인 · *Adv. Energy Mater.* **2026**, **0**:**e71816** (권 · 쪽이 아직 0 = [미확인 — 조판 전] · 18 쪽 · Research Article) · 받음 2026-07-29 · 고침 2026-10-25 · 승인 2026-10-31 · **CC BY-NC** · 키워드 *Ag–C interlayer · all-solid-state battery · high energy density · hybrid anode · Li metal* · 연구비 NRF RS-2025-25441254 · RS-2025-25418010 · 자료 = 교신 저자에게 요청.
 > **[우리 그룹]** = 한양대 Jong-Won Lee 연구실 (교신 3 인 중 1).  우리 계산 담당은 저자가 **아니다** — 선례 `kang2026_site_specific_customized_se_dendrite_tolerant_li_metal` · `kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review` 와 같은 표지.
 > **이웃 카드 (링크만)**: [`kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review`](kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review.md) (같은 1 저자 · 같은 해 · 이 논문 ref [9]) · [`ahn2026_cej_agno3_pvp_li3n_anodefree`](ahn2026_cej_agno3_pvp_li3n_anodefree.md) (같은 랩 · **같은 장치 · 같은 조건** — §0-1 ⑥) · [`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`](liao2025_interfacial_adhesion_li_plating_carbon_interlayer.md) (탄소 인터레이어 접착 ↔ Li 석출 위치) · [`spencerjolly2023_ag_graphite_interlayer_operando_xrd`](spencerjolly2023_ag_graphite_interlayer_operando_xrd.md) (Ag–C 의 Li–Ag 상) · [`lawrence2008_single_vgcnf_elastic_modulus_morphology`](lawrence2008_single_vgcnf_elastic_modulus_morphology.md) (같은 Pyrograf III 계열 단섬유 탄성률).
-> **판독 원자료**: `litdb/figures/kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode/digitized.csv` (55 행 — SI 그림 S3 · S16 막대 · S6 표지 (β 5 × 용량 3) · S12 표지 · 그림 4e 막대 · 그림 7e 표지 · S26 고원 · 그림 8c 표지 · S8 눈금 막대) · 그림 크롭 **150 장** (도구 44 = 본문 그림 8 · SI 그림 32 · SI 표 4 — 그중 **SI 그림 32 · 표 4 다시 자름** + 손 크롭 106 = 본문 패널 42 · SI 패널 12 · 식 32 · 근거 문단 20 · 손 크롭 1 장 다시 자름) — `figures.json`.
+> **판독 원자료**: `litdb/figures/kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode/digitized.csv` (55 행 + 2026-12-21 보강 42 행 = 그림 1a · 4c 꼭대기 · 바닥 — SI 그림 S3 · S16 막대 · S6 표지 (β 5 × 용량 3) · S12 표지 · 그림 4e 막대 · 그림 7e 표지 · S26 고원 · 그림 8c 표지 · S8 눈금 막대) · 그림 크롭 **150 장** (도구 44 = 본문 그림 8 · SI 그림 32 · SI 표 4 — 그중 **SI 그림 32 · 표 4 다시 자름** + 손 크롭 106 = 본문 패널 42 · SI 패널 12 · 식 32 · 근거 문단 20 · 손 크롭 1 장 다시 자름) — `figures.json`.
 
 ---
 
@@ -248,6 +248,44 @@
 9. **"Acid-treated CNF"** (그림 3a) ↔ 실험 절에 산 처리 없음.
 10. 그림 8f 의 철자 *"Unifrom deposition"* (그림 글자 그대로).
 11. **모델 전류 0.1C (0.49 mA cm⁻²)** ↔ ΔP 사이클 0.2C (0.98) — §3-1 마지막 행.
+12. **ε_p,interlayer 0.4 (표 S3 · Ref. 39 = Xie 2024)** — Xie 원문은 40 % 를 *'demonstrative'* (보여 주기용) 로 적었다 · 실측 아님 [다른 카드 `xie2024_agc_buffer_layer_lithiation_delithiation_mechanism` §10].  비슷한 배합의 실측 대역 = Park 2025 의 **2D 단면 · 380 MPa 압착 뒤 29 %** (충전 뒤 3–8 %) [다른 카드 `park2025_li_kinetics_agc_porous_interlayer_reservoir_free` §16] — '흔한 Ag/C 층 ≈29 %' 는 원문 표현이 아니다 (11-24b · 11-25 바로잡기를 여기로 합침 · 2026-12-21).
+13. **D_interlayer 3.15 × 10⁻¹⁰ m² s⁻¹ (표 S3 · Ref. S3 · S4)** ↔ Ref. S3 (= Park 2025 *Adv. Energy Mater.* 15, 2405129) 의 GITT D (Ag 50 nm) **3.14 × 10⁻⁹ cm² s⁻¹ = 3.14 × 10⁻¹³ m² s⁻¹** — 가수는 같고 지수가 10³ 다르다 [다른 카드 park2025 §16 · 그 카드가 그 SI `Fig. S9a` 축으로 확인].  게다가 Park 의 D 는 층의 화학 확산 (GITT) 이고 식 (17) 의 D 는 Li 의 계면 · 표면 확산이라 같은 양이 아니다.  Ref. S4 (Yoon 2023 *JMCA*) 는 정본 카드 없음 · 못 봤다 → **불일치 확정 아님**.  [카드 산술 · 식 (S9) 은 D 에 비례] 만약 D 가 10³ 작다면 크리프 등가 전류 고원 0.44 mA cm⁻² 는 ≈0.44 µA cm⁻² 가 되어 전기화학 수송 (S26 ≈0.02–0.03 mA cm⁻² [판독]) 보다 작아지고, 저자의 *"pressure-driven creep transport plays a dominant role"* (p.10) 이 뒤집힌다 — 같은 방향은 S24 의 호스트 D × 0.1 → 계면 압력 346.5 MPa [인쇄] 에서도 보인다.  D_host 3.15 × 10⁻¹¹ (Ref. S2 · S3) 는 D_interlayer 의 정확히 1/10 이다 (출처 설명 없음).
+14. **κ_e 1000 S m⁻¹ (SI Note 1 · Ref. S3)** — Park 2025 원문에서 이 값이 확인되지 않는다 (그 논문의 전자 전도 숫자는 탄소 1 × 10² S m⁻¹ 하나 · ref 23 인용) [다른 카드 park2025 §16] · 확인 필요.
+15. **그림 4c 의 ΔP 표지 ↔ 그린 곡선** (이 보강에서 새로 판독 · 2026-12-21): 꼭대기 → 다음 바닥 낙차 [판독 · digitized.csv 'Fig. 4c' 행] = Ag–C 만 **2.35 · 2.12** · CNF 10 µm **1.91 · 1.80** · CNF 20 µm **1.48 · 1.35 MPa** ↔ 표지 **2.3 / 2.0 / 1.6**.  Ag–C 만은 맞고, CNF 둘은 표지가 그린 곡선의 가장 큰 낙차보다 ≈0.1 MPa 크다 (점선 화살표가 놓인 둘째 사이클 낙차 1.80 · 1.35 와는 0.2 · 0.25 차이).  그림 1a 는 표지 1.1 / 1.8 / 2.4 ↔ 낙차 [판독] 1.12–1.23 / 1.66–1.83 / 2.35–2.48 로 맞는다.  ⇒ 결론 방향은 같다 (판독 감소율 2.35 → 1.48 = **−37 %** [카드 산술] · 인쇄 2.3 → 1.6 = −30 %) — 표지를 어떻게 뽑았는지 (어느 사이클 · 평활) [미확인].
+16. **ΔP 기준선 표류** (그림 1a · 4c · 원문 언급 없음 · 이 보강에서 수치화): 꼭대기가 사이클마다 내려간다 — 그림 1a 꼭대기 [판독] 2.3 셀 0.99 → 0.82 → ≈0.65 → 0.59 → 0.50 · 3.5 셀 1.50 → 1.27 → 1.07 → 0.90 → 0.76 · 4.9 셀 2.31 → 2.13 → 1.95 → 1.70 → 1.46 MPa (바닥도 −0.17 → −0.69) → 사이클당 **≈−0.12 / −0.19 / −0.21 MPa** (5 사이클 · 40 h) [카드 산술] · 그림 4c 는 Ag–C 만 ≈−0.14 · CNF 10 · 20 µm ≈−0.10 MPa/사이클.  매 사이클 낙차 (방전) 가 상승 (충전) 보다 0.1–0.2 MPa 커서 순 압력이 빠진다 — 비가역 Li (쿨롱 효율 < 100 %) · 셀 + 틀의 크리프 · 이완 중 무엇인지 원문은 가르지 않는다 [카드 해석].  그래서 ΔP 는 '한 사이클 안 낙차' 로만 읽고, 절대 압력이 20 MPa 에 머문다고 읽지 않는다.
+17. **그림 1c** — 4.9 셀 곡선에 사이클 ≈110 의 동떨어진 점 하나 (≈2.4 mAh cm⁻²) [판독 · 원문 언급 없음] · 단락 뒤 점들은 ≈150 사이클까지 흩어져 그려졌다 (본문은 "128th" · 그림 표지 "129th" — ① 과 같은 사건).
+
+### 3-8. ★ 결과 — 본문 절별 상세 (원문 순서 · 2026-12-21 보강)
+원문 결과 절 (2 Results and Discussion, p.2–13) 은 소절 번호가 없는 한 덩어리라, 그림 흐름을 따라 ②–⑨ 로 나눴다.  값은 §3-1–3-7 과 같고, 여기서는 **원문이 무엇을 주장하고 무엇을 근거로 썼는지** 순서대로 적는다.
+
+**① 1 서론 (p.1–2)** — 무음극 (Li-metal-free) · Li 금속 전고체에서 Ag–C 층이 핵생성 · 전자 분포를 고르게 한다 [ref 8 · 18 · 19] 는 것까지는 알려졌고, **고적재 양극에서 석출 · 탈리 부피 변화가 쌓는 기계 부담은 덜 다뤄졌다** 는 것이 출발점이다.  기존 해법 비판: Co 계 MOF 음극 (Ryu 외 [28]) 은 따로 합성하는 산화환원 골격 + SE 많은 복합 음극이라 비활성 질량 · 부피가 늘고, 두꺼운 Li 호스트로 '영변형' 을 노리면 호스트 리튬화 · 기공 채움의 비가역 용량과 깊은 곳까지 Li 를 보내는 구동력 부족 (불완전 활용 · 불균일 분포 [29 · 30]) 이 생긴다.  제안 = **전기화학 조절 (Ag–C) 과 기계 완충 (CNF) 을 공간적으로 나눠 각각 최적화** · EPD 로 만들고 '조절된 누름' 으로 붙인다 · 파우치 1 · 2 MPa 로 실용성 [인쇄 p.2].
+
+**② 압력 · 수명 — 고적재가 문제다 (p.2–4 · 그림 1 · S1–S5)** — 하중 셀 ΔP 가 면적 용량에 *"nearly proportionally"* 커진다 (1.1 / 1.8 / 2.4 MPa) · 최대 dP/dt 도 커진다 (S3) → *"repetitive and substantial mechanical stress accumulation"* 을 예상.  4.9 셀만 단락 (128 번째부터 불규칙 · 그림 1c 표지 129th) · 100 번째 유지율 76.8 / 73.5 / **68.3 %** · 첫 효율은 3.5 · 4.9 가 비슷 (87.6 · 88.8 %) → *"cannot be solely attributed to electrochemical limitations"*.  저자 스스로 같은 C-율이면 절대 전류가 커지므로 분극과 기계 열화가 섞인다고 인정하고, 같은 전류 0.98 mA cm⁻² 대조 (S5 · 80 번째 75.0 / 73.3 / 70.2 %) 로 *"not … solely to the applied current"* 라고 결론 [인쇄 p.3–4].  ⚠ 대조는 셀 하나씩 · 오차 없음 (§13 ⑦) · 4.9 셀은 SEM 단면 한 장 (그림 1f) 이 박리 근거.
+
+**③ 2D FE — 용량이 크면 SE 경계 응력이 커진다 (p.4–5 · 그림 2 · S6 · S7)** — 목적은 *"isolate the mechanical consequence"* (재현 아님).  β = 0.003 하나로 세 용량을 계산 → 첨두 σ_yy 4.6 / 43.3 / 110.8 MPa · 95 백분위 σ_vM 22.8 / 35.4 / 65.7 MPa → *"relatively manageable at moderate areal capacities but … strongly amplified under high-loading"*.  β · f(x) 민감도 (S6 · S7) 로 '순서는 β 와 무관' 을 보이고, 한계 (크리프 · 분리 · 파괴 없음) 를 스스로 적는다.  핵심 해석 문장: *"the modeling suggests that complete strain elimination is unnecessary"* (p.5) — 이 문장은 FE 결과에서 바로 나오지 않는다 (FE 는 줄인 변형을 계산하지 않았다) [카드 해석 · §3-3 ② 의 비선형 문제도 함께].
+
+**④ 설계 · 제작 — 두 층을 다른 압력으로 (p.5–6 · 그림 3 · S8–S15)** — CNF 를 고른 까닭 = 1D 섬유가 만드는 연속 빈 공간 · 엉킨 섬유가 *"elastically bend, rearrange, and relax"* [35 · 36] (원문 측정 아님 · 인용).  EPD 로 섬유 망을 보존 · 압축 시험 (≈35 µm · 5 MPa · 4 h 유지 · 5 회 누름–회복 · S10–S13) 으로 *"compliant and recoverable"*.  Ag–C 를 ≈450 MPa 로 먼저 치밀화 → SUS 박이 저절로 떨어짐 (SE 와의 접착이 더 셈 · 그림 3e) → CNF + SUS 를 150 MPa 로 붙여 기공 보존 (그림 3f) · 역할 나눔 모식 (그림 3g): Ag–C = 핵생성 · 전자 분포 · CNF = 일부 Li 수용 + *"slight elastic expansion"* 으로 압력 완충 + 전자 경로.  ⚠ '탄성 팽창으로 응력을 흩는다' 는 정성 주장 — CNF 망의 강성 · 응력 측정 없음 (할선 ≈90 MPa 는 이 카드 계산 · §3-5).
+
+**⑤ CNF 결정성 · 두께 (p.6–7 · 그림 4 · S16–S20)** — LC / HC 는 세공 부피 · 밀도 · 층 기공률이 거의 같고 (표 S2) 비표면적 (54 · 39) 과 I_D/I_G (0.99 · 0.19) 가 다르다 → 차이는 결정성 · 표면 결함 탓으로 보고 HC 선택 (그림 4b 는 전압 곡선만 · 수명 수치 없음).  두께 0 / 10 / 20 µm → ΔP 2.3 / 2.0 / 1.6 MPa (그림 4c · 표지 ↔ 판독 차이 §3-7 ⑮) · 충전 첫 ≈1 h 의 dP/dt 상승이 완만 (S17) · 첫 용량 · 효율은 조금 내려감 (그림 4e [판독] 5.17 / 5.04 / 4.96 mAh cm⁻² · 89.6 / 88.6 / 87.3 %) → 20 µm 선택.  충전 뒤 집전체 쪽 CNF 면 SEM (그림 4f) 에 Li 가 고르게.  CNF 만 (Ag–C 없음): Li 가 SE/CNF 계면에 모이고 (S19) ΔP ≈2.3 MPa (S20) → *"the porous host alone is insufficient"*.
+
+**⑥ Li 가 어디로 가나 — 단면 · XRD · ToF-SIMS + phase-field (p.7–10 · 그림 5 · 6 · S21–S27)** — 충전 뒤 CNF 18.5 → 21.0 µm · Ag 신호가 CNF 바닥까지 → Ag 는 Li 많은 Ag–Li 상으로 Li 와 함께 퍼진다 [19 · 31] · XRD 금속 Ag 봉우리 거의 없음 · ToF-SIMS Li⁻ 가 CNF 전체 → *"direct evidence for Li infiltration"* · 계면 Li 16.3 µm.  phase-field (§3-4) 는 Ag–C 포화 (SOC 14 %) → 호스트 채움 (≈58 %) → 계면 석출 순서를 예측 · SOC 10 / 50 / 75 % 단면 (S22 · S23) 이 이 순서와 *"broadly consistent"*.  CNF 만 계산 (그림 6d) 은 호스트에 들어가기 전에 훨씬 큰 압력 → 실험의 계면 국소화와 같은 방향.  민감도 (S24 · S25): 호스트 쪽 수송 저항이 지배 · 전기화학 수송보다 크리프 등가 전류가 크다 (S26 · Note S1).  방전 뒤 CNF 18.7 µm 로 거의 회복 (S27).  ⚠ phase-field 의 SOC 기준 · 크리프 우세 결론은 입력 D 에 걸려 있다 (§3-7 ⑬).
+
+**⑦ 반쪽 · 풀 몰드 셀 (p.10 · 그림 7 · S28–S30)** — 반쪽 셀: 핵생성 과전압 12.1 / 7.5 / 7.8 mV · 리튬화 용량 0.16 / 0.53 / 0.72 mAh cm⁻² (CNF 만 / Ag–C 만 / Ag–C/CNF · 그림 글자) → CNF 만의 작은 용량 = Li 가 CNF 에 안 들어갔다는 근거 · Ag–C/CNF 의 큰 용량은 비가역 리튬화도 포함.  DRT (그림 7c · S28): CNF 를 넣어도 전체 저항이 늘지 않고 R_ct,Li 가 조금 낮다.  풀 셀 (그림 7d–e): Ag–C 만 213 번째 단락 (S30 에서 dP/dt 가 0 으로) · Ag–C/CNF 250 사이클 이상 · ⚠ 단락 전 용량 · 유지율은 Ag–C/CNF 가 높지 않다 (§3-6 [판독]).  사이클 뒤 단면: Ag–C 만 층 붕괴 · 불규칙 Li (그림 7f · 사이클 전 S29 와 대조) · Ag–C/CNF 층 유지 (그림 7g).
+
+**⑧ 파우치 · 스택 압력 (p.10–11 · 그림 8a–b · S31 · S32)** — 3 × 3 cm² · 1 · 2 MPa · WIP 로 만든 파우치는 몰드 셀과 제작 이력이 달라 *"cannot be attributed solely to the applied stack pressure"* · 20 MPa 는 *"selected operating condition … rather than … intrinsic pressure requirement"* (p.10).  2 MPa 250 사이클 92.0 % vs Ag–C 만 80.8 % · 1 MPa 첫 방전 141.8 vs 2 MPa 158.3 mAh g⁻¹ · 1 MPa 도 *"stably operable"* (S32 · 35 사이클).  식 (S9) 로 '크리프 유속 ∝ 스택 압력 → 저압에서 계면 Li 가 먼저 쌓일 수 있다' 고 정성 논의 (§3-4 의 [카드 산술] 0.022 · 0.044 mA cm⁻² 는 이 카드 계산).
+
+**⑨ 문헌 비교 · 부분 수용 설계 (p.11–13 · 그림 8c–f · 표 S4)** — 그림 8c: 순환 전류 × 유지율 평면에서 호스트 · 인터레이어 계 문헌 [8 · 55–58] 과 비교 (이 논문 표지 ≈11.7 mA · 92.0 % [판독]) · ⚠ 비교 셀들의 면적 · 압력 · 온도가 다르다 [카드 해석].  저장량 추정 (Ag–C 0.61 · CNF 1.71–2.51 mAh cm⁻² · 35.4 µm 필요 · 비활성 부피 4.6 / 9.5 / 13.9 mm³) 은 *"an estimate … rather than a direct measurement"* (p.13) · 기전 모식 그림 8f.  결론 문장: *"partial Li accommodation as a more practical design principle than complete zero-strain operation"*.  ⚠ 비활성 부피 정의 ↔ 숫자 (§3-7 ④).
+
+**⑩ 3 결론 (p.13)** — ① – ⑨ 를 되풀이 · 새 숫자 없음.  *"Operando pressure measurements, cycling tests, and finite-element modeling consistently demonstrated …"* — FE 는 실측과 수치 대조가 없으므로 '일관' 은 정성 일치다 [카드 해석].
+
+**⑪ 4 실험 (p.13–16)** — 4.1 CNF · Ag–C 층 (p.13) · 4.2 펠릿 셀 (p.13) · 4.3 파우치 (p.14) · 4.4 전기화학 (p.14) · 4.5 분석 (p.14) · 4.6 FE (p.14–15 · 식 (1)–(10)) · 4.7 phase-field (p.15–16 · 식 (11)–(21)) — 값은 §3-1 · §3-3 · §3-4.  반복 셀 수 · 오차 · 도구 이름은 어느 절에도 없다 (§13).
+
+### 3-9. [판독] 다시 확인 (2026-12-21 · 받은 PDF 를 다시 렌더해 대조)
+- SI 그림 S3 막대 0.27 / 0.43 / 0.72 · S16 막대 0.88 / 0.61 / 0.46 MPa h⁻¹ — 110 dpi 렌더에서 같은 높이 ✓.
+- SI 그림 S12 누름 ≈33 · 회복 35.1 → 34.7 µm — 150 dpi 렌더 ✓.
+- 그림 4e 막대 5.17 / 5.04 / 4.96 mAh cm⁻² · 89.6 / 88.6 / 87.3 % — 200 dpi 렌더 ✓.
+- SI 그림 S26: 크리프 등가 전류가 κ 0.001 에서 ≈0.55 · κ 0.01 에서 ≈0.95 mAh cm⁻² 부근부터 오르고, 둘 다 ≈3.0 mAh cm⁻² 에서 **≈0.44 mA cm⁻²** 고원 · 전기화학 수송 ≈0.02 (κ 0.001) · ≈0.03–0.035 (κ 0.01) mA cm⁻² — §3-4 의 '≈0.6–0.7 · ≈1.0 에서 출발' 은 조금 늦게 읽은 것 (고원 · 결론 영향 없음) [판독].
+- **새 판독**: 그림 1a · 4c 의 꼭대기 · 바닥 (400 dpi · 곡선 중심선 추적 · 축 눈금 2 · 0 · −2 MPa 의 화소 위치로 보정 · 선 두께 ≈±0.03 MPa) → §3-7 ⑮ · ⑯ · `digitized.csv` 'Fig. 1a' · 'Fig. 4c' 행.
 
 ---
 
@@ -425,6 +463,8 @@
 - 2 차 인용 대조: 이 논문을 인용한 정본 카드 0 건 · 이 논문이 인용한 Pustorino 2025 (E 22.1) ↔ 정본 카드 표 3 불일치 (§3-7 ⑧).
 - 정본 litdb 중복 확인: `litdb/papers/` 파일 목록 + DOI (`aenm.71816`) · 제목 낱말 (Stress-Regulated · Carbon Nanofiber Anode) · 저자 (Junhee Kang) grep — 같은 논문 카드 없음 · 같은 1 저자 같은 해 = `kang2026_intertwined_…` (리뷰 · 다른 논문) (2026-11-16).
 
+- **2026-12-21 보강 (1저자 승인 · 같은 slug · 듀엣)**: 같은 논문 PDF 를 다시 받아 (본문 18 + SI 42 쪽 · 같은 판 0:e71816) 대조 — 쪽 번호 · 인쇄값 · 기존 [판독] 은 맞음 (§3-9).  더한 것: §3-7 ⑫ – ⑰ (11-24b · 11-25 바로잡기 합침 + 새 판독 둘 · 그림 1c 동떨어진 점) · §3-8 절별 결과 ① – ⑪ · §3-9 판독 재확인 · Q&A 8 · digitized.csv 'Fig. 1a' · 'Fig. 4c' 42 행.  옛 줄은 고치지 않았다 (§3-4 의 S26 출발점만 §3-9 에서 바로잡음).  크롭 · 그림 파일은 바꾸지 않았다.
+
 ## 🔗 관련 카드
 - 같은 1 저자 · 같은 해 (다른 논문): [`kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review`](kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review.md) — 이 논문 ref [9] · 리뷰의 Li–In 셀 압력 요동 ≈3.8 MPa vs LTO ≈0.2 MPa (같은 랩 ref 120).
 - 같은 랩 · 같은 장치 · 같은 조건: [`ahn2026_cej_agno3_pvp_li3n_anodefree`](ahn2026_cej_agno3_pvp_li3n_anodefree.md) (Ø 13 mm PEEK · 0.15 g LPSCl · 하중 셀 0.01 MPa · 20 MPa · 45 °C · 2.5–4.25 V — 그 카드의 ΔP 3.0 / 2.8 / 2.5 MPa 는 NCA 양극 · 다른 인터레이어) · [`kang2026_site_specific_customized_se_dendrite_tolerant_li_metal`](kang2026_site_specific_customized_se_dendrite_tolerant_li_metal.md) (같은 1 저자 · Tae Young Lee 공저 · Ø 10 mm · 20 MPa) · [`kim2023_chemomech_failure_highstrain_anode`](kim2023_chemomech_failure_highstrain_anode.md) (이 논문 ref [5] · 고변형 음극 → 양극 열화 · 그 카드 H1 = Kang & Shin).
@@ -433,12 +473,37 @@
 - SE 탄성 입력 · 출처: [`pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament`](pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament.md) (Ref. S1 · 표 3 에 22.1 없음) · [`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`](jeong2024_operando_densification_chemomechanics_se_size_composite_cathode.md) (같은 부류의 SE 선형 탄성 입력 E 22 · ν 0.27 ↔ 이 논문 22.1 · 0.33 · FE 경계 처방 인용 [31] · SI [S3] 가 같은 Hatzell–Mukherjee 계열).
 - 저압 운전 실측: [`zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector`](zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector.md) (0 / 1 / 4 MPa 하중 셀 · 정간극 틀 · ΔP/P 11–13 %) · [`doux2020_stack_pressure_assb`](doux2020_stack_pressure_assb.md) (이 논문 ref [54]).
 
-## 🗨️ Q&A 로그
+## 🗨️ Q&A 로그 (예상 질문 · 2026-12-21 보강 시점 답)
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->
+### Q1 · 2026-12-21 · "이 논문에 DFT 나 DEM 계산이 있나?"
+없다.  원자 · 입자 계산 0 (본문 · SI 에 DEM · discrete element 낱말 0 회).  계산은 연속체 둘 — LPSCl 한 상 2D 선형 탄성 FE (경계 변위 β h_Li f(x) 처방) 와 곧은 기공 2D phase-field (Li = Coble 크리프 점도 유체).  우리 쪽에는 **측정 · 보고 꼴** (스택 위 상대 ΔP · dP/dt · 효과 매개변수 민감도) 만 옮긴다 (§0 · §7).
+
+### Q2 · 2026-12-21 · "SI 가 빠진 게 있나?"
+없다.  본문이 부르는 그림 S1–S32 · 표 S1–S4 · Note S1–S2 · 식 (S1)–(S10) · 참고문헌 S1–S10 이 SI 42 쪽에 다 있다 (본문 끝 *"Supporting File: aenm71816-sup-0001-SuppMat.docx"* = 받은 PDF 의 원본 Word).  원자료 · 코드는 '교신 저자에게 요청' 뿐.  입력 출처 확인에 필요한 인용 논문 둘이 litdb 에 없다: Ref. S4 (Yoon 2023 *JMCA* · D 출처) · Ref. S2 (Surendran 2025 *ACS Energy Lett.* · D_host · SBR 밀도 출처) — §3-7 ⑬.
+
+### Q3 · 2026-12-21 · "ΔP 1.1 / 1.8 / 2.4 MPa 를 셀이 받는 압력으로 읽어도 되나?"
+안 된다.  **스택 20 MPa 위의 상대 요동** (한 사이클 꼭대기 → 바닥 낙차) 이고, 크기는 셀 + 하중 셀 틀의 순응이 정한다.  게다가 꼭대기 · 바닥이 사이클마다 0.1–0.2 MPa 씩 내려가 (§3-7 ⑯ [판독]) 절대 압력은 20 MPa 에 머물지 않는다 — 절대 곡선은 원문에 없다.
+
+### Q4 · 2026-12-21 · "FE 의 110.8 MPa 는 SE 가 실제로 받는 응력인가?"
+아니다.  β = 0.003 은 측정이 아닌 효과 매개변수이고 응력 크기는 β 에 따라 움직인다 (S6 · β 0.005 면 95 백분위 ≈131 MPa [판독]).  저자도 '비교 틀' 이라 부른다.  게다가 첨두값의 용량 의존은 적힌 선형 모델로 재현되지 않는다 (§3-3 ② · 경계 · 통계 정의 [미확인]) — 세 용량의 **순서** 만 쓴다.
+
+### Q5 · 2026-12-21 · "phase-field 의 'SOC 58 % 에 호스트가 찬다' 는 계산 결과인가 기하 결과인가?"
+대부분 기하다.  기공 부피 (0.4 × 8 + 0.7 × 20 µm) × Li 밀도 × 석출 밀도 인자 0.8 = 2.84 mAh cm⁻² = 4.9 의 57.9 % [카드 산술 · §3-4] — 모델이 주는 새 정보는 '순서' (인터레이어 먼저 → 호스트) 와 압력 크기다.  압력 크기와 '크리프 우세' 결론은 D 입력에 걸려 있고, 그 D 의 출처가 의심스럽다 (§3-7 ⑬).
+
+### Q6 · 2026-12-21 · "CNF 20 µm 로 ΔP 가 30 % 준다는 건 믿을 만한가?"
+방향은 그렇다.  그린 곡선을 판독하면 오히려 2.35 → 1.48 MPa (−37 %) 이고, CNF 셀의 표지 (2.0 · 1.6) 가 그린 낙차보다 ≈0.1 MPa 크다 (§3-7 ⑮).  다만 셀 하나씩 · 반복 · 오차 없음 · 첫 용량도 5.17 → 4.96 mAh cm⁻² 로 조금 다르다 (그림 4e [판독]) — Li 양이 4 % 적은 몫만큼은 ΔP 도 작아질 수 있다 [카드 해석].
+
+### Q7 · 2026-12-21 · "수명 개선은 CNF 의 기계 완충 덕인가?"
+원문 근거로는 **단락이 없어진 것** 이 차이다.  몰드 풀 셀에서 Ag–C/CNF 는 250 사이클 이상 돌았지만 단락 전까지의 용량 · 유지율은 Ag–C 만 셀보다 높지 않다 (200 번째 67.5 vs 65.0 % 는 Ag–C 만이 높음 [판독 · 카드 산술] · §3-6).  ΔP 감소 · 단면 보존 · 단락 없음이 같은 방향이라 저자 해석과 맞지만, 인과는 셀 하나의 대조다.
+
+### Q8 · 2026-12-21 · "우리 DEM · MPM 에 바로 넣을 숫자가 있나?"
+없다 (절대값 전이 0 건 · §0).  재료가 음극 쪽 (Li · Ag–C · CNF) 이고 우리는 양극 복합체 압밀이다.  LPSCl E 22.1 GPa · ν 0.33 도 출처 카드와 맞지 않는다 (§3-7 ⑧).  쓸 것은 꼴: 스택 단계를 넣을 때 '스택 위 상대 요동 + 표류' 를 따로 보고하고, 효과 매개변수는 민감도 표로 같이 낸다 (§7-2 · §9).
 
 ---
 
 ## 🔗 이어 읽기 · 바로잡기 (2026-11-24b 묶음)
+
+> 2026-12-21 보강: 이 절의 바로잡기는 §3-7 ⑫ – ⑭ 원문 문제 목록에 합쳤다 (아래 글은 기록으로 둔다).
 
 > 같은 날 둘째 묶음 12 편 (`litdb/_curation/batch_2026_11_24b/batch.json`) 의 끝 보고에서 이 카드에 걸리는 것만 모았다 (2026-11-24). 위 본문은 고치지 않았다 — 겹치면 이 절이 우선한다.
 
@@ -446,6 +511,8 @@
 - [19] Lee 2020 → 이제 digest `lee2020_silver_carbon_composite_anode_all_solid_state_li_metal` (Ag : 카본블랙 1 : 3 · 10 µm · SUS · 같은 배합 축).
 
 ## 🔗 이어 읽기 · 바로잡기 (2026-11-25 묶음)
+
+> 2026-12-21 보강: 이 절의 바로잡기는 §3-7 ⑫ – ⑭ 원문 문제 목록에 합쳤다 (아래 글은 기록으로 둔다).
 
 - **확인 필요 (11-25 · Park 외 2025 digest `park2025_li_kinetics_agc_porous_interlayer_reservoir_free` 를 원문과 대조)** — SI 표 S3 의 D_interlayer **3.15 × 10⁻¹⁰ m² s⁻¹** (출처 Ref. S3 · S4) 에 대해, Ref. S3 (= Park 2025) 원문의 GITT 값은 Ag–C 50 nm **3.14 × 10⁻⁹ cm² s⁻¹** (= 3.14 × 10⁻¹³ m² s⁻¹ · 단위는 그 SI `Fig. S9a` 축 · 본 세션이 그림으로 확인) 이라 10³ 배 차이다. 원문 D 는 층의 화학 확산 (GITT) 이라 모형의 표면 확산과 다른 양이기도 하다. Ref. S4 원문은 못 봐서 **불일치로 확정하지 않는다**.
 - 같은 표의 κ_e 1000 S m⁻¹ (Ref. S3) — Park 원문 글자층에서 이 값을 찾지 못했다 (SI Note S1 은 리튬화 탄소의 Li⁺ 전도도 8.4 × 10⁻³ S cm⁻¹ 를 계산한다 · 끝 보고는 원문의 전자 전도 숫자가 탄소 10² S m⁻¹ 하나라고 적었다) — 확인 필요.
