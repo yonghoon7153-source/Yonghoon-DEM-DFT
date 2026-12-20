@@ -6411,6 +6411,19 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 > 2026-12-18 추가 — `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` [Pang26GaI] — Li–Ga/LiI 인공 SEI · DEM 입력 아님 (위 세 줄) · 상세 위.
 
+### I-41. `song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb` — ★ (음극 쪽 중간층 · 실험 · DEM 계산 0) **MXene–Si–Ag 2–4 µm 중간층 — 옮길 값 0 · 조건 꼬리표 셋: 운전압 경로 (0.21 MPa 는 계산) · 용량당 스택압 요동 ≈0.31 MPa/(mAh cm⁻²) [판독] · 척도마다 바뀌는 경도 순서**
+
+> **무엇을 주나.** *Adv. Energy Mater.* 16, e71461 (2026) · POSTECH (외부) · Ti₃C₂Tₓ + 다척도 Si + Ag 중간층을 LPSCl 과 In–Li/Li 사이에 · NCM811 전셀 40 MPa 500 회 84.5 % · 코인셀 ≈0.21 MPa 200 회 72.4 % · 파우치 5 MPa.  DFT 0 → `comparison_vs_ours.md` 행 없음.
+>
+> **DEM 축에 닿는 곳 (전부 '입력 아님').**
+> ① **압력 이력** — SE 149 MPa 1 분 → 양극 + SE + 중간층 497 MPa 5 s → 전체 497 MPa 1 분 → 운전 40 (지그) · ≈0.21 (코인 스프링 선형식 **계산** · SI 다른 쪽 0.23) · 5 (파우치) · 63.5 MPa (하중 셀 실측 평균) [SI p.4–10 · p.8] — 탈압 경로 · 되돌아온 두께 없음 → 단계 6 문헌 표에 '경로' 칸 (측정 / 계산 / 보정) 의 근거.
+> ② **스택압 요동** — 63.5 MPa 위 사이클당 1.43 (중간층) vs 0.43 MPa (참조) [p.8] · 용량당 ≈0.31 vs ≈0.15–0.21 MPa/(mAh cm⁻²) [판독 그림 5d] — I-10 (`kang2026_stress_regulated_…`) 의 ΔP/Q ≈0.5 와 같은 꼴의 둘째 점 · 틀 순응 · In–Li · 중간층 Si 몫이 섞인 합 (재료 물성 아님).
+> ③ **역학값** — 전극 압입 경도 3.5–12.2 MPa [판독] · 탄성률 142–259 MPa · 입자 파괴 57–150 MPa · AM–FM 국소 GPa (순서 반대) · SAICAS 힘 (N · 날 폭 · 깊이 없음 → G_c 환산 불가 · W 아님) — 우리 E_eff 1.35 GPa · P_y 138 MPa · MPM E 1.53 · σ_y 0.30 GPa 와 다른 양 · 다른 재료 → 입력 금지.
+> ⛔ 수은 기공 7.15 % · 1.21 g cc⁻¹ · 0.79 mg cm⁻² · 2.5 µm 는 서로 모순 (골격 1.30 g cm⁻³ < Si 2.33 [카드 산술]) → 랩 표준 (순수 SE 10–13 % · 1.64 g cm⁻³) 옆 같은 표 금지.
+> 상세: digest §0-1 · §3-1 · §3-3 · §3-6 · §3-8 · §7-2 · §10.
+
+> 2026-12-21 추가 — `song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb` [SongMXSiAg26] — 음극 쪽 MXene–Si–Ag 중간층 · DEM 입력 아님 (위 세 줄) · 상세 위.
+
 ---
 
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)

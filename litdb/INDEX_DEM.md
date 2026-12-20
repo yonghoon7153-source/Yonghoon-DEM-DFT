@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 459편 · 생성 2026-12-20
+> digest 460편 · 생성 2026-12-20
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -365,7 +365,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (38편)
+## 화학-기계 열화 · 계면 (39편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -399,6 +399,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile` | 다결정 NMC811 2차입자의 입계 인장강도 745 MPa (Weibull, n = 3) · 인장 영률 165 ± 7 GPa · 나노압입 영률 138 ± 24 GPa (n = 29) — FIB push-to-pull 미세인장 + SEM-DIC, 입계(intercrystalline) cracking 지배 — Sedlatsc | exp (micromechanics: FIB push-to-pull micro-tensile + SEM-DI | 2026-09-25 | 🖼 8 |
 | `siroma2015_transmission_line_model_porous_electrode_impedance` | 다공 전극 전송선 모델 (TML/TLM) 임피던스 해석해 전집 — Z형 · T형 · E형 · 범용 연결 × 경계조건 변형 + TML-Y 변환 (★ Minnmann 2021 EIS-TLM 식 [1] 의 원전 · de Levie R/3 계열과 관통형의 위상 구분) — Siroma (Electrochim. Acta 2015) | theory (analytic impedance solutions — EIS transmission-line | 2026-10-03 | 🖼 16 |
 | `so2021_dem_fabrication_degradation_ductile_particles` | frame[5] 사이클 열화 DEM — Simulation of Fabrication and Degradation of All-Solid-State Batteries with Ductile Particles — So, Inoue, Hirate, Nunoshita, Ishikawa, Tsuge (J. Electrochem. | DEM (소성 ductile-particle contact model + 2-step fabrication→ | 2026-06-26 | 🖼 10 |
+| `song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb` | MXene–Si–Ag 이중 씨앗 중간층 — 저압 (0.21 MPa) 황화물 전고체 Li 계 음극의 chemomech 설계 · 40 MPa 500 회 84.5 % · 코인셀 200 회 72.4 % · 파우치 5 MPa — Song · Hong · Kim · Ko · Lee · Lee · Jo · Park (Adv. Ener | exp — stack-pressure in situ load cell · nanoindentation · m | 2026-12-21 | 🖼 102 |
 | `spencerjolly2023_ag_graphite_interlayer_operando_xrd` | Ag–흑연 복합 인터레이어(anodeless Li₆PS₅Cl)의 구조 변화를 operando XRD 로 — 충전: Li 가 흑연에 전기화학적으로 들어간 뒤 Ag 와 화학적으로 합금화 (Li_xAg → LiAg → Li₉Ag₄ → Li₁₀Ag₃) · 방전은 역경로가 아니다 · Ag 는 CCD 를 올리지 않고 CC 쪽 Li/ | exp (operando PXRD — lab Cu Kα reflection + Diamond I12 sync | 2026-09-23 | 🖼 11 |
 | `sun2026_ssb_interface_electromechanical_gaps_account` | Critical Gaps in Understanding Solid-State Battery Interfaces from an Electromechanical Perspective — Sun · Qian · Zhong · Bo (Acc. Chem. Res. 2026, ASAP) | Account (자기 그룹 작업 요약 · 새 자료 0) — exp 재수록 (operando 공초점 Raman | 2026-11-23 | 🖼 8 |
 | `tabakovic2026_mechanical_stress_eis_ica_drt_dfn` | 기계 응력(정수압 σ_h 1–10 MPa)이 LIB 의 EIS · DRT · ICA 를 어떻게 바꾸나 — DFN(PyBaMM) + 2-스케일 선형탄성 역학 완전 결합 시뮬레이션 · "우세 전극" 가설 — Tabaković · Katrašnik · Zelič (SSRN 프리프린트, 동료심사 전) | continuum (DFN/P2D in PyBaMM + 2-scale linear-elastic partic | 2026-09-23 | 🖼 10 |
