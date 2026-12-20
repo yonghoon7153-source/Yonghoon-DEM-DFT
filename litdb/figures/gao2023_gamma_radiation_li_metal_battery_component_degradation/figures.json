@@ -1224,16 +1224,16 @@
    "rotated_deg": 0,
    "bbox": [
     52,
-    139.59998779296876,
+    114.0,
     545,
-    249.13001708984376
+    251.5
    ],
    "w": 2055,
-   "h": 458,
+   "h": 573,
    "dpi": 300,
    "src": "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf",
    "manual_crop": true,
-   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+   "recrop": "2026-12-21 듀엣 G3: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 · 12-20 QC 다시 자름 (첫 줄 윗부분 잘림 · 문장 앞 한 줄 더함)"
   }
  ],
  "missing_labels": [],
