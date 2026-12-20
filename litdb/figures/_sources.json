@@ -1742,6 +1742,13 @@
    "129. Sup) AdvFunctMater_2024_Hu_Amorphous_LiF_coating_SI.pdf"
   ]
  },
+ "hu2026_facto_acks2_charge_density_mlip_reactive_electrode_electrolyte_interface": {
+  "figures": 70,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "K2. FACTO-ACKS2 A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces.pdf"
+  ]
+ },
  "hu2026_foundation_model_surrogates_active_learning": {
   "figures": 11,
   "generated": "2026-09-09",

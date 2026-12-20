@@ -1637,6 +1637,7 @@
 | **[Deng25MLIP]** 🔧 | `deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide` — **MACE-MP-0a 다중 헤드 미세조정 (SCAN 단일점 ≈ 2500) + 볼츠만 E_hull 가중 훈련 구조 선택 · 다성분 할라이드 SE 탐색** (Yanhao Deng/Yan Li/G. Sai Gautam/**Bonan Zhu\***/**Zeyu Deng\*** · NUS · IISc · UCL, ***J. Mater. Chem. A* 2025** Advance Article, DOI 10.1039/d5ta05321h · 본문 12 pp + SI 15 pp). NaSICON Ea 원본 0.15 → 미세조정 0.27–0.30 eV (실험 0.28–0.29) · Li₃PS₄ α/β 0.26/0.44 (실험 0.20/0.41) · LIYBC 800 K σ 0.3–0.62 S/cm · 최고 Li₃In₀.₅Y₀.₅Br₃Cl₃ 0.62 S/cm · Ea 0.28 eV (인쇄). ⚠ **물성값은 800 K 이상 · 단일 궤적 · 표 ↔ 그림 Ea 불일치** → 아래 **J-125** 에만 등장, A–D 축 금지 · ⛔ σ · Ea 를 우리 MLIP-MD 값 옆에 두지 않음 · DEM 행 없음 · 같은 교신 그룹 [Agarwal26AD] · `xie2024_gb…` |
 | **[Ou24GB]** 🔧 | `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` — **품질 단계 능동 학습 MTP (레벨 4 → 20 · 레벨마다 벌크 AIMD 사전학습 + 표적 구조 능동 학습) 로 Li₆PS₅Cl 벌크 · 입계 3 종 Li 확산** (**Y. Ou\***/**Y. Ikeda\***/L. Scholz/S. Divinski/F. Fritzen/**B. Grabowski** · Stuttgart · Münster, ***Phys. Rev. Materials* 8, 115407 (2024)**, DOI 10.1103/PhysRevMaterials.8.115407 · 24 pp · DaRUS 공개). 레벨 18 (807 변수) · 검증 RMSE 질서 3.1 meV/atom · 0.056 eV/Å · 무질서 6.0 · 0.095 · GB 검증 없음 · D(600 K) MTP 간 표준편차 (훈련 셋 차이 포함) 레벨 18 ≈ 1.6 ×10⁻⁷ cm²/s [판독] · CPU 3.8149 e^{0.256 L} core·h. ⚠ **DaRUS 학습 셋 > 표 III (+584–636) · GB 셀 면내 a 10.246 Å · '7 배 가속' 근거 없음** → 아래 **J-126** · 물성값은 §A 1 행 · 같은 그룹 후속 [Ou26MS] (J-9e · J-19) |
 | **[Ther26OBX]** 🔧 | `therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark` — **실험 실온 Li 이온전도도 데이터셋 OBELiX (599 · CIF 321) + 누출 막은 분할 + ML 기준 7 종** (Therrien/Abou Haibeh/…/Guo/Hernández-García/Shin · Mila · NRC, ***Digital Discovery* 5, 910–918 (2026)**, DOI 10.1039/d5dd00441a · 본문 9 pp + SI 6 pp · arXiv:2502.14234v2 대조). 반복 측정 산포 0.63/0.41 (log₁₀) · RF 1.59 · GNN ≈ 중앙값 예측. ⚠ **계산 0 · 검열값 −15 · CIF 조성 어긋남 26** → 아래 **J-127** 과 §A 산포 한 행에만, B–D 축 금지 · ⛔ σ 를 우리 MD 값 옆에 두지 않음 · DEM 행 없음 · `jain2026_ml_pipelines…` · `phuthi2026_mlip…` 가 2 차 인용 |
+| **[Hu26ACKS2]** 🔧 | `hu2026_facto_acks2_charge_density_mlip_reactive_electrode_electrolyte_interface` — **국소 등변 FACTO 잔차 + 핵–원자가 이중 전하 ACKS2 장거리 정전 MLIP · 부분전하 표지 없이 DFT 역공간 평활 전하밀도 (σ 0.93 Bohr · \|k\| ≤ 4 Bohr⁻¹) + E + F 로 끝단 학습** (Taiping Hu/…/Sheng Gong/…/**Wen Yan\***/**Kuang Yu\***/**Shenzhen Xu\*** · ByteDance Seed, **arXiv:2612.23832v1**, 2026-12-15, **동료심사 전** · 36 pp · SI 같은 파일). Li 금속 · LiC₄ · Li₁₅Si₄ \| 액체 전해질 (염 3 · 용매 20 · 첨가제 20) 계면 124,046 r²SCAN-D3 구조 · 시험 E 0.751 meV/atom · F 0.0492 eV/Å · 2500 원자 E 2.02 · 안 본 분자 E 4.23. ⚠ **황화물 SE 0 · 국소 모델 대조 0 · 비용 · 컷오프 · 자료 · 코드 공개 0 · Li–F 해리 '정확' ↔ 그림 3.0 Å ≈ 0.21 e 차** → 아래 **J-130** 에만 등장, A–D 축 금지 |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8529,6 +8530,25 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — '~10⁻⁴ S cm⁻¹' (인쇄 6.8×10⁻⁵ · 8.5×10⁻⁵ 를 쓴다) · '공공 형성이 σ 상승을 증명' · x 0 대비 배율 (인용 기준) · 이 논문 숫자를 우리 Li₂S 값 (도핑 트랙 · SEI `v2/li2s`) 옆에.
 
 ✅ 가져올 것 — Li₂S 양극 도핑 트랙 (허브 §5b) 에 '공공을 직접 잰' 실례: 계산 셀 도펀트 농도는 **정련값 기준** (명목 아님) · 공공당 유효 D 가 도핑과 함께 커진다는 경향 = E2 (공공 결합) · E3 (팽창) · 비정질 상 셋을 가를 계산 설계 동기 · 문헌 정련 결과를 받을 때 '제약 · 4b · 정련/명목' 세 점검 (hong2026 §J-107 · gao2024 §J-108 · miura2025 §J-128 과 같은 꼴). 같은 Li₂S–PI₃ 를 [Zhang26PI3] 는 '고용 아님' 으로 읽는다 — 밀링 조건 (530 rpm 40 h ↔ 1400 rpm 2 h) 차이 · 둘 다 σ 를 나르는 상을 가르지 못함.
+
+---
+
+### J-130. 🔧🔴 **방법 원전 — [Hu26ACKS2] 전하밀도 지도 정전 MLIP FACTO-ACKS2 (arXiv:2612.23832v1 · 미심사): 국소 MLIP (우리 UMA 포함) 이 못 다루는 세 가지 — 컷오프 밖 정전 · 전하 이동 · 전자 수 변화 — 를 ACKS2 이중 전하 + 보상 전하판으로 넣은 구체 꼴 · 그러나 국소 모델과 나란히 잰 결과가 없어 '얼마나 고치나' 는 답하지 않고, 500 ps 검증은 반응이 끝난 마지막 100 ps 만 재표지 · 액체 전해질 전용 · 황화물 0 · 비공개** (2026-12-21 신설)
+
+> 📎 출처: `papers/hu2026_facto_acks2_charge_density_mlip_reactive_electrode_electrolyte_interface.md` (크롭 70 장 전부 실독 · `Fig. 3a` · `S2` · `S3` 두 번 판독). DFT 트랙 판정 — DEM 쪽 넘길 것 0 (카드 §11). 프로토콜 §6 에 따라 우리 값은 위치만.
+
+| 항목 | [Hu26ACKS2] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 국소 MLIP 의 결손 | 컷오프 5–6 Å · 컷오프 밖 정전 · 전하밀도/전하 이동 · 전자 수 변화 못 다룸 (p2 인쇄 문장) | UMA-s-1p1 omat — 국소 6 Å · 계 전하 0 고정 (J-0b · `uma2026…` 카드) | ✅ 결손 목록의 문헌 근거 · '얼마나 틀리나' 는 [Agarwal26AD] (J-69) 에서 |
+| 장거리 · 전하 모듈 | ACKS2 (χ · J · σ⁻ 국소 예측 · Cᵢ · X_soft 상수 · KKT · Edge-Schur PCG) + 쌍극 보정 + 보상판 (비중성) | 없음 | 🟡 T3 (Li \| LPSCl) 를 전위 · 전자 이동으로 정량하려면 필요한 꼴 · 지금은 구조 · 산물 서술로 한정하는 우리 판정 유지 |
+| 정확도 | 시험 E 0.751 meV/atom · F 0.0492 eV/Å · ρ̃ 2.14e-5 e/Å³ (r²SCAN · 같은 분포 · 인쇄) · 큰 셀 E 2.02 · 안 본 분자 4.23 | UMA 힘 벤치 (`db/properties/uma_force_benchmark.json` 자리) | ⛔ 범함수 (r²SCAN ↔ PBE) · 전용 ↔ 범용 · 계 다름 — 값 대 값 안 함 |
+| 검증 설계 | 500 ps 300 K MD 의 **마지막 100 ps 만** DFT 재표지 (분해는 처음 ≈ 100 ps · `Fig. 3a` [판독]) · 힘 범위 ±5 vs 학습 ±15 eV/Å [판독] · 큰 셀 = 면내 2 배 [판독] · ρ̃ RMSE 는 1/Ω 로 셀 크기 의존 | 우리 MLIP-MD 'MD 궤적 → DFT 단일점' 규약 | ⚠ 반응 구간에서 고른다 · 원자당 E 오차를 크기별로 같이 · 1/Ω 지표는 크기끼리 비교 안 함 |
+| 전하 보고 | ACKS2 Li 전하 금속 ≈ 0 → 전해질 ≈ 0.64 e (`Fig. S2` [판독]) · '부분전하는 관측량 아님' (자기 서론) | Bader (`db/properties/bader_*.csv` 자리) | 🟡 우리 Bader 값에 '분할 방식 하나의 값' 표지를 붙이는 근거 |
+| 원문 문제 | 대조 모델 0 · 컷오프 · 비용 · 공개 0 · Li–F 3.0 Å ACKS2 ≈ 0.39 vs SA-CASSCF ≈ 0.60 e [판독] (본문 '정확') · 비중성은 전하밀도만 · LiC₄ 무반응 (전위 제어 없음) · 표 S1 'DME = 디메틸 에테르' · '120,000 넘는' ↔ 119,700 [카드 산술] | — | ⚠ 카드 §10 (21 건) |
+
+⛔ 인용 금지 — '장거리 모듈이 계면 오차를 줄인다' (대조 없음) · `Fig. S3` 를 'CASSCF 정확 재현' 으로 · Li 전하 +0.64 e 를 산화수처럼 · 액체 전해질 분해 결과를 황화물 계면 근거로 · 이 RMSE 를 UMA 벤치 옆에.
+
+✅ 가져올 것 — UMA 계면 한계 문장의 근거 (p2) · 장거리 모듈 꼴 (ACKS2 + 보상판 · UMA 위에 얹는다면) · 반응 MD 검증은 반응 구간에서 · 크기 시험은 원자당 오차로 · 능동학습 편차는 원자 평균만 보지 않는다 · 전하 숫자에 정의를 붙인다.
 
 ---
 
