@@ -358,6 +358,7 @@
 | **[PanJand17Li2S]** 🔧🔴 **Li₂S 초이온 상전이 — 결함 형성 에너지 (ε_s≈10 · 3×3×3) + AIMD (96 원자) · V_Li⁻ 0.80 eV · D(1170 K) 1.03×10⁻⁵ cm²/s · 전이 900 K · 장벽 0.27 / 0.45 eV 는 ref 23 인용** | S. Panahian Jand · Q. Zhang · P. Kaghazchi 2017 *Sci. Rep.* 7, 5873 (DOI 10.1038/s41598-017-05775-2) — "Theoretical study of superionic phase transition in Li2S" | ✅ `papers/panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd.md` (본문 6 pp · SI 없음 · 크롭 25) — 판정 §J-120 | DFT+AIMD (Li₂S · argyrodite 아님) |
 | **[Li25TempLPSC]** 🔧🔴 **온도 ↔ 격자 ↔ Li 확산 · 질서 Li₆PS₅Cl (S/Cl 교환 0) · DP-GEN Deep Potential (ABACUS PBE NAO-DZP 자료) · 2×2×2 (416) DPMD 400–1200 K · NpT 격자 100–1200 K · (001) 진공 슬랩 832 원자** · 격자 10.05 → 10.56 Å [인쇄] · 온도 효과 D 500 K ≈0.22× 고정 격자 (10.279 Å) [판독] · Ea 0.49 (800–1200 K) / 0.65 eV (500–700 K) [인쇄 · 판독 재현] · ⚠ 원문 'increment of less than 3%' ↔ 실제 +5.07 % · σ₃₀₀ 2.20×10⁻³ / 2.16×10⁻⁴ S/cm 는 자기 직선으로 재현 안 됨 (8.9×10⁻⁵ / 2.5×10⁻⁶ [카드 산술]) · `Fig. 2` MSD 기울기 D = `Fig. 1` 의 1/10–1/13 · MLIP NpT 격자 < 자기 DFT 0 응력 ≈10.30 Å (2–2.5 %) · 슬랩 안쪽도 벌크 모델의 2.7 배 (SI `Table S4`) · ⛔ D · σ 절대값 · 'less than 3%' · σ₃₀₀ 인용 금지 · ⛔ 질서 셀 값을 실험 · 우리 MLIP-MD 옆에 놓지 않는다 (§A · §C 각 1 행 · §J-121) | Zicun Li/Jianxing Huang/Xinguo Ren\*/Jinbin Li\*/**Ruijuan Xiao\***/Hong Li (NUAA · IOP CAS · Xiamen · **외부**) 2025 ***J. Power Sources* 640, 236632** (DOI 10.1016/j.jpowsour.2025.236632 · 접수 2024-11-08 · 수리 2025-02-24 · refs 51 · SI 11 pp Fig. S1–S7 · Table S1–S4 · mmc2 CIF · arXiv:2403.14116v1 대조) — "Mechanistic insights into temperature effects for ionic conductivity in Li6PS5Cl" | ✅ `papers/li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd.md` (2026-12-21 · 듀엣 세션 · 크롭 39 전부 실독) — 판정 §J-121 | DFT (ABACUS) + DP-GEN MLIP + DPMD (실험 0) |
 | **[Solov26PIMD]** 🔧🔴 **MTP (MLIP-2) × PIMD (i-PI) · 능동 학습 γ_th 2.1 · γ_cr 10 · LiH · Si 열팽창 — 고전–양자 a 차 0.094 (LiH ≈2 %) · 0.009 (Si ≈0.2 %) · Si 음의 LTE ≈30–110 K · 범용 MatterSim 대조 · ⛔ argyrodite 아님 · 물성 4 축 금지** | A. A. Solovykh · N. E. Rybin · I. S. Novikov · A. V. Shapeev 2026 *Comput. Phys. Commun.* 319, 109902 (DOI 10.1016/j.cpc.2025.109902) — "Path-integral molecular dynamics with actively-trained and universal machine learning force fields" (프리프린트 arXiv:2505.14245v1) | ✅ `papers/solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion.md` (본문 8 pp · SI 없음 · 크롭 44) — 판정 §J-123 | MLIP × PIMD (LiH · Si · argyrodite 아님) |
+| **[Deng25MLIP]** 🔧🔴 **MACE-MP-0a 다중 헤드 미세조정 (SCAN 단일점 ≈ 2500 · 볼츠만 E_hull 가중 800 K · ±3 % 변형) · NaSICON Ea 원본 0.15 → 미세조정 0.27–0.30 eV (실험 0.28–0.29) · 할라이드 Li₃InₓY₁₋ₓBr₆ᵧCl₆₋₆ᵧ 12 조성 800 K σ 0.3–0.62 S/cm · ⚠ 표 ↔ 그림 Ea 0.02–0.07 eV 어긋남 · Li₃InCl₆ σ 세 갈래 · 300 K 외삽 시 순위 뒤집힘 [카드 산술] · ⛔ argyrodite 아님 · 물성 4 축 금지** | Yanhao Deng · Yan Li · G. Sai Gautam · Bonan Zhu\* · Zeyu Deng\* 2025 *J. Mater. Chem. A* Advance Article (DOI 10.1039/d5ta05321h) — "Accelerating the discovery of disordered multi-component solid-state electrolytes using machine learning interatomic potentials" | ✅ `papers/deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide.md` (본문 12 pp + SI 15 pp · 크롭 48 · Zenodo 원자료 미확보) — 판정 §J-125 | MLIP 미세조정 + MLIP-MD (할라이드 · NaSICON · LPGSO · argyrodite 아님) |
 
 ---
 
@@ -1619,6 +1620,7 @@
 | **[Yoo26JET]** 🔧 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` — **등변 MLIP GPU 추론 백엔드 JET-MLIPs (반경 MLP → 3차 Hermite 표 + 합성곱 커널 융합 · LAMMPS)** (Jaekyun Yoo/Suyeon Ju · 독립 연구자, **arXiv:2611.31865v1**, 2026-11-24, **동료심사 전** · 85 pp · SI 포함). 공개 체크포인트 15 개 (SevenNet · MACE · NequIP-OAM · Nequix · EquFlash) 를 재학습 없이 5632 원자 전해질에서 기존 TP 가속 백엔드 대비 1.5–5.9× · 최대 메모리 2.4–24× (H200 · `Table 2`) · '정밀도 예산' 판정 틀 (§2.4) · Li₆PS₅Cl 확산 응용 (7net-nano-6.0 + D3 · σ_NE 6.95 > 측정 2–5 mS/cm). ⚠ **물성값은 응용 시연 · DFT 정확도 시험 아님 · 우리 UMA 는 지원 목록 밖** → 아래 **J-118** 에만 등장, A–D 축 금지 · ⛔ NE 값으로 우리 결과 검증 금지 · DEM 행 없음 |
 | **[Liu26BA]** 🔧 | `liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement` — **MACE 파운데이션 미세조정의 옵티마이저 7 종 + L-BFGS 다듬기 벤치마크** (Liu/Wang/Zhao, ***AI Sci.* 2, 015004 (2026)** · DOI 10.1088/3050-287X/ae5078 · 본문 16 pp + SI 5 pp · arXiv:2512.05489v1 대조). 3BPA (MACE-OFF-23) 힘 RMSE AdamW 8.1 · ScheduleFree 8.5 · Adam 13.4 · SGD 27.9 meV/Å (씨앗 3) · L-BFGS 가 MoS₂ 포논 Γ · 그래핀–물 힘을 줄임. ⚠ **우리 계 물성값 0 · UMA 범위 밖 · 순위가 NequIP 에서 뒤집힘 (SI 표 C2)** → 아래 **J-122** 에만 등장, A–D 축 금지 |
 | **[Kim26reEWC]** 🔧 | `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` — **망각 인지 미세조정 reEWC (Experience Replay + 대각 Fisher EWC) · SevenNet-0 → Li₆PS₅Cl** (Jisu Kim/Jiho Lee/…/Seungwu Han/**Sungwoo Kang\***/**Youngho Kang\*** · 서울대 · KIST · 인천대, ***npj Comput. Mater.* 12, 26 (2026)**, DOI 10.1038/s41524-025-01895-w · 본문 17 pp + SI 23 pp). argyrodite 126 + 비-argyrodite 9 AIMD 시험 · MLIP-MD D (800–1200 K) MPE/MAPE argyrodite SevenNet-0 24/26 → reEWC −5/11 % · 비-argyrodite 18/33 → 0/17 % · Vanilla 50/57 %. ⚠ **물성값은 방법 판정 도구 (고온 · 100 ps)** → 아래 **J-124** 에만 등장, A–D 축 금지 · ⛔ D 를 우리 MLIP-MD 값 옆에 두지 않음 · DEM 행 없음 · `wang2026_umlff…` 가 2 차 인용 (`Fig. 5`) |
+| **[Deng25MLIP]** 🔧 | `deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide` — **MACE-MP-0a 다중 헤드 미세조정 (SCAN 단일점 ≈ 2500) + 볼츠만 E_hull 가중 훈련 구조 선택 · 다성분 할라이드 SE 탐색** (Yanhao Deng/Yan Li/G. Sai Gautam/**Bonan Zhu\***/**Zeyu Deng\*** · NUS · IISc · UCL, ***J. Mater. Chem. A* 2025** Advance Article, DOI 10.1039/d5ta05321h · 본문 12 pp + SI 15 pp). NaSICON Ea 원본 0.15 → 미세조정 0.27–0.30 eV (실험 0.28–0.29) · Li₃PS₄ α/β 0.26/0.44 (실험 0.20/0.41) · LIYBC 800 K σ 0.3–0.62 S/cm · 최고 Li₃In₀.₅Y₀.₅Br₃Cl₃ 0.62 S/cm · Ea 0.28 eV (인쇄). ⚠ **물성값은 800 K 이상 · 단일 궤적 · 표 ↔ 그림 Ea 불일치** → 아래 **J-125** 에만 등장, A–D 축 금지 · ⛔ σ · Ea 를 우리 MLIP-MD 값 옆에 두지 않음 · DEM 행 없음 · 같은 교신 그룹 [Agarwal26AD] · `xie2024_gb…` |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8418,6 +8420,25 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 이 논문의 D · MPE · 준용융 값을 우리 MLIP-MD D · Ea 옆에 · reEWC 숫자를 UMA 결과 예측으로 · '아키텍처 무관' 을 일반 사실로 · wang2026 카드 §3c 의 '탄성상수 · 포논' 을 이 논문 귀속으로.
 
 ✅ 가져올 것 — committee 해석에 '계통 연화' 항 · MD 궤적 DFT 단일점 진단 · 미세조정 도입 시 보존 시험 세트 (사전학습 표본 손실 · 다른 화학 시험셋 · 준용융 · RDF 이상 봉우리).
+
+---
+
+### J-125. 🔧🔴 **방법 원전 — [Deng25MLIP] 다성분 SE 를 위한 MACE-MP-0a 다중 헤드 미세조정 (*J. Mater. Chem. A* 2025): 볼츠만 E_hull 가중 + uMLIP MD 흔들기 + ±3 % 변형 + SCAN 단일점 ≈ 2500 으로 원본의 Ea 연화 (NaSICON −0.15 eV) 를 바로잡은 실례 · 훈련 크기 수렴을 RMSE 와 Ea 둘로 보임 · 처음부터 학습한 모델의 Li–Li 붕괴 · 그러나 할라이드 탐색의 순위는 단일 궤적 800 K 값이고 표 ↔ 그림 Ea 가 어긋나 인용 불가** (2026-12-21 신설)
+
+> 📎 출처: `papers/deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide.md` (크롭 48 장 전부 실독 · `Fig. 4b` · SI `Fig. S9` 꼭짓점 두 번 판독). DFT 트랙 판정 — DEM 쪽 넘길 것 0 (카드 §11). 프로토콜 §6 에 따라 우리 값은 위치만.
+
+| 항목 | [Deng25MLIP] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| uMLIP 연화 · 보정 | MACE-MP-0a (PBE) NaSICON Ea 0.15 → 미세조정 0.27–0.30 eV · 실험 0.28–0.29 (SI `Table S1` 인쇄) · σ₃₀₀°C 미세조정은 실험의 0.4–0.57 배 | UMA-s-1p1 그대로 · committee (`db/properties/mlip_committee_baseline.json`) | ⚠ 우리 계에서 같은 크기 연화의 근거 아님 (계 · 모델 다름) · 연화 항은 [Kim26reEWC] · `alghamdi2026_finetuning…` 와 함께 해석 문장만 |
+| 훈련 자료 설계 | 조성마다 배열 열거 → uMLIP E_hull → 볼츠만 가중 (800 K) · 최저 구조 강제 · MACE-MP NVT 800 K 15 ps 에서 30 장 · ±3 % 변형 · SCAN 라벨 (p.2–3 · `Fig. 1`) | 미세조정 0 · 도핑 셀 열거는 있음 | 🟡 도입 시 그대로 쓸 수 있는 꼴 · 단 흔드는 MD 가 연화 모델이라 장벽 영역 표본 편향 가능 (카드 §10-19) → 미세조정 모델로 한 번 더 뽑는 능동 단계 |
+| 훈련 크기 수렴 | 50 → 2500 에서 E · F · σ RMSE 와 Ea · σ 를 함께 · Ea 는 50 개부터 0.02 eV 안 (`Fig. 2b,d`) | — | ✅ 보고 꼴 이식 후보 ('물성 수렴 크기 ≠ RMSE 수렴 크기') |
+| 불안정 점검 | 같은 자료로 처음부터 학습한 MACE 가 MD 에서 Li–Li ≈ 0.7 Å (SI `Fig. S6`–`S7`) | MLIP-MD 검증 규약 | ✅ 짧은 고온 MD 의 동종 원자 g(r) 점검 |
+| 탐색 순위의 통계 | 800 K σ 최고 0.62 대 차순위 ≈ 0.58 [판독] · 0.54 (7–15 %) · 온도마다 궤적 하나 · 오차는 Ea 맞춤 표준편차뿐 | `HZ-sigma-ratio-non-citable` · `HZ-singleseed-sigma-1p33x` | ⚠ 같은 꼴의 함정 — 300 K 외삽 시 순위 뒤집힘 [카드 산술 · 카드 §10-4] · Ea 0.05 eV 차 ↔ 300 K 에서 3.3 배 |
+| 원문 문제 | SI `Table S3` ↔ `Fig. S9`/`S11b` Ea · `Table S5` ab/ac 뒤바뀜 · Li₃InCl₆ σ 세 갈래 · 결론 '한 자릿수' ↔ 결과 '같은 자릿수' · Pmn2₁ 일반화 근거 없음 · `Table S1` 673 K ↔ 300 °C · RMSE 본문 ↔ `Table S2` · `Table S4` 행 복사 오류 | — | ⚠ 카드 §10 (24 건) |
+
+⛔ 인용 금지 — LIYBC σ · Ea (어느 출처든) 를 우리 MLIP-MD 값 · 실험 할라이드 옆에 · *"Li₃In₀.₅Y₀.₅Br₃Cl₃ 가 최고"* 를 온도 · 궤적 조건 없이 · SCAN 라벨 수치를 우리 PBE 옆에 · 응력 RMSE 를 기계 물성 정확도로.
+
+✅ 가져올 것 — 미세조정 자료 설계 (볼츠만 E_hull · 최저 구조 강제 · ±3 % 변형 · 상위 범함수 라벨) · 훈련 크기 수렴을 Ea 로도 보는 보고 꼴 · g(r) 붕괴 점검 · 고온 순위 → 상온 외삽 경고 · 표 ↔ 그림 Ea 맞대기.
 
 ---
 
