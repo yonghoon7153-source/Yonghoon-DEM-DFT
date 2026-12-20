@@ -27871,24 +27871,36 @@
   {
    "id": "R3V23-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23-P101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "환경 교체 자격을 사전 (--env-change-check) 과 사후 (L3152–3190 · --evaluate-only · --verify-out) 가 다르게 본다 — 첫 판이 과학 HOLD (TECH 없음 · 사전 SUITE_NOT_TECH 거부) 여도 같은 핀 · 같은 사유 · 다른 소프트웨어 열쇠의 정상 둘째 판 9 개를 붙이면 사후는 형식만 보고 PASS · verify-out rc 0 (첫 판 표지 한 곳을 TECH_TOOL 로 바꾼 경우도 PASS · 이때만 verify-out rc 2)",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/environment.py (old_C_HOLD_no_TECH · old_TECH_TOOL_same_pin) · Codex 수정안 [추론] = 첫 9 팔만 분리해 현 핀 · 이전 판 TECH · TOOL 부재 · 시도 한도 · 열쇠를 사전과 사후에 같은 함수로 검사 · 사람의 사전 승인 자체는 [미확인] · 판정 · 부류가 바뀜 (P1) · ✅ 1저자 12-18 *\"v2.4 권고대로\"* (Q1 · Q3) = v2.4 묶음 A 에서 고침 (교체 자격 함수 하나를 사전 · 사후가 같이 부름 · 시험 먼저)"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/environment.py (old_C_HOLD_no_TECH · old_TECH_TOOL_same_pin) · Codex 수정안 [추론] = 첫 9 팔만 분리해 현 핀 · 이전 판 TECH · TOOL 부재 · 시도 한도 · 열쇠를 사전과 사후에 같은 함수로 검사 · 사람의 사전 승인 자체는 [미확인] · 판정 · 부류가 바뀜 (P1) · ✅ 1저자 12-18 *\"v2.4 권고대로\"* (Q1 · Q3) = v2.4 묶음 A 에서 고침 (교체 자격 함수 하나를 사전 · 사후가 같이 부름 · 시험 먼저) · 교체 자격 함수 env_change_eligibility 하나를 사전 (--env-change-check) · 사후 (평가 · --verify-out) 가 같이 부름 (b1_notes §2 A) · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "6a0e89dad",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   },
   {
    "id": "R3V23-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23-P102 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "승인 가능한 전판 교체에서 옛 판 FAIL 이 새 판 TECH 를 숨긴다 — L3193–3202 가 첫 판에 FAIL 이 있는 팔만 첫 판을 골라 새 R3 = OK · TECH_ARM · TECH_RESOURCE · TECH_TOOL 모두 과학 HOLD (gates 있음 · verify-out rc 0 · TOOL 만 rc 2) · 옛 FAIL 다섯이면 L3252–3265 가 정상 새 판 네 팔을 소수 환경으로 보아 TECH_TOOL 로 바꿈",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/environment.py (valid + 첫 R3 P_dwell=0) · 기대 = 등록 L363 \"판정 = 새 판\" 대로 아홉 팔을 한꺼번에 선택 · 옛 FAIL 은 옛 판의 사실로 보존 · 옛 FAIL 을 별도 제약으로 남겨도 새 TECH 보다 먼저 처리할 수 없음 (L3796 에 닿을 때 이미 부류가 사라짐) · 시험 86 의 기대 (두 메모) 는 대체 시험 필요 (판정문 Q6) · ✅ 1저자 12-18 *\"v2.4 권고대로\"* Q1 = 승인된 아홉 팔 환경 교체의 판정 = 새 판 (등록 L363 문면 · v2 의 \"첫 판 FAIL 은 선다\" 보수 읽기를 버림 · 옛 FAIL = 이력 보고) · 새 판 TECH 면 비교값 없이 TECH_HOLD · v2.4 묶음 A"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/environment.py (valid + 첫 R3 P_dwell=0) · 기대 = 등록 L363 \"판정 = 새 판\" 대로 아홉 팔을 한꺼번에 선택 · 옛 FAIL 은 옛 판의 사실로 보존 · 옛 FAIL 을 별도 제약으로 남겨도 새 TECH 보다 먼저 처리할 수 없음 (L3796 에 닿을 때 이미 부류가 사라짐) · 시험 86 의 기대 (두 메모) 는 대체 시험 필요 (판정문 Q6) · ✅ 1저자 12-18 *\"v2.4 권고대로\"* Q1 = 승인된 아홉 팔 환경 교체의 판정 = 새 판 (등록 L363 문면 · v2 의 \"첫 판 FAIL 은 선다\" 보수 읽기를 버림 · 옛 FAIL = 이력 보고) · 새 판 TECH 면 비교값 없이 TECH_HOLD · v2.4 묶음 A · 자격 있으면 아홉 팔 모두 시도 2 로 판정 · 새 판 TECH 는 CLOSED_TECH_HOLD (옛 판 FAIL 이 덮지 않음) · 옛 판 부류 = 판정 뒤 이력 절만 (fbc310f89 = 이력 사유 등록 꼴만) · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "6a0e89dad",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   },
   {
    "id": "R3V23-P103",
@@ -27926,35 +27938,53 @@
   {
    "id": "R3V23-P106",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23-P106 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "잘못된 회계 응답이 자원 재시도를 연다 — 실행기 L654–668 이 첫 토큰에서 대문자 · 밑줄 밖을 지워 rc 0 의 TIMEOUT2| · TIMEOUT|9 · T1IMEOUT · \"TIMEOUT OTHER\" 이 모두 TIMEOUT → TECH_RESOURCE · 재시도 허가 (기대 = 미확인 상태 · TECH_TOOL · 허가 없음)",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surface.py (가짜 status) · 정상 TIMEOUT| = 허가 · rc 1 = 거부 · 모의 제출 0 회 · Codex 수정안 [추론] = 출력 형식을 하나로 정해 단일 상태 칸 전체를 검사하고 허용하는 끝 구분자만 제거 · 실제 회계 응답에서 이 꼴이 나올 빈도 = [미확인]"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surface.py (가짜 status) · 정상 TIMEOUT| = 허가 · rc 1 = 거부 · 모의 제출 0 회 · Codex 수정안 [추론] = 출력 형식을 하나로 정해 단일 상태 칸 전체를 검사하고 허용하는 끝 구분자만 제거 · 실제 회계 응답에서 이 꼴이 나올 빈도 = [미확인] · 회계 · 대기열 상태를 칸 전체로 정확히 읽음 (가짜 상태 넷 = 허가 false · TECH_TOOL · 제출 0) · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "37db5ed10",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   },
   {
    "id": "R3V23-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23-P201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "TECH 요약의 예외 세 칸 (wall_s · env · code_sha256 · L3986–3998) 아래 숨긴 gates 합성 값이 검증 · 정식 묶음 rc 0 으로 압축 안에 남는다 (맨 위 gates 는 rc 2)",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surface.py · 기대 rc 2 · Codex 수정안 [추론] = 예외 세 칸도 자료형과 하위 키까지 제한 · 자동 생성한 정상 요약의 판정 변화는 관찰 안 함"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surface.py · 기대 rc 2 · Codex 수정안 [추론] = 예외 세 칸도 자료형과 하위 키까지 제한 · 자동 생성한 정상 요약의 판정 변화는 관찰 안 함 · 요약 실행 칸 (wall_s · env · code_sha256) 형식 유지 · 틀리면 묶음 rc 2 · STOP · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "a12dd87c4",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   },
   {
    "id": "R3V23-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23-P202 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "첫 팔 영수증의 env_key.python_version 을 빈 객체로 바꾸면 --evaluate-only 가 구조화된 TECH_HOLD 대신 TypeError rc 1 로 끝난다 (L474–485 · 3252 · 집합 · 사전에 넣기 전 형식 확인 없음)",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/reeval.py · 잘못된 사유 · 표지 대조는 TECH_HOLD · 이 CLI 는 표준출력 전용 (과거 파일 자동 덮어쓰기 전제 안 함)"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/reeval.py · 잘못된 사유 · 표지 대조는 TECH_HOLD · 이 CLI 는 표준출력 전용 (과거 파일 자동 덮어쓰기 전제 안 함) · 열쇠 칸 형식을 집합 · 표에 넣기 전에 검사 (소프트웨어 열쇠 네 칸으로 좁힘 = baf3914f5) · env{} = TECH_HOLD rc 0 · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "a12dd87c4",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   },
   {
    "id": "R3V23-P301",
@@ -27965,18 +27995,24 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "시험 공백 — L1407 (이웃 원판 비유한도 파생으로 받음) · L2306 (첫 PINCH 만 대조에서 빠짐) · L4188 (실수 시드) · L4208 (음수 메모리) 변이와 L2223 IN_STEP 면제 끈 변이가 가벼운 전체 시험에서 살아남음",
-   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/edges.py · docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surv1407.out · surv2306.out · surv4188.out · surv4208.out · surv2223.out · 기대 false · TECH_TOOL · FAIL · FAIL ↔ 변이 true · TECH_ARM · LAUNCH_OK · LAUNCH_OK · 별도 변이 86 개 중 16 개 생존 (M55 형 · 이 넷은 동작 차이 확인 · 나머지 비동등은 [미확인]) · Codex 권고 = 이 네 경계와 IN_STEP 을 고정 시험으로"
+   "note": "재현 docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/edges.py · docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/surv1407.out · surv2306.out · surv4188.out · surv4208.out · surv2223.out · 기대 false · TECH_TOOL · FAIL · FAIL ↔ 변이 true · TECH_ARM · LAUNCH_OK · LAUNCH_OK · 별도 변이 86 개 중 16 개 생존 (M55 형 · 이 넷은 동작 차이 확인 · 나머지 비동등은 [미확인]) · Codex 권고 = 이 네 경계와 IN_STEP 을 고정 시험으로 · v2.4 묶음 1 = L4188 (실수 시드) · L4208 (음수 메모리) 두 변이를 잡는 시험 test_105 (b029f4fd7 · 출력 그대로 actual FAIL) · L1407 · L2306 = v2.4 묶음 2 몫 → 열림 유지"
   },
   {
    "id": "R3V23-Q701",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V23 Q7-3 (Codex · 번호 없음 → 세션이 번호 붙임)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V23-1217 · 리뷰 핀 edc1aa0b2 · ZIP 439d04cf · stable patch-id 664c15b5 · 반입 b916cbc18)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v23_20261217.md",
    "title": "발사 전 점검이 환경 열쇠가 미완성이어도 CHECK_R3_OK 를 낸다 — Codex 환경에서 처음에 BLAS 정보가 불완전해 시험 11 · 17 · 23 · 58 · 65 가 실패 (임시 venv 에만 threadpoolctl 3.6.0 을 넣고 통과) · 별도 중지 조건 필요",
-   "note": "판정문 Q7-3 · 실행 기록 절 · 계산 서버의 threadpoolctl 유무 = [미확인] · 발사 전 점검 (등록 Q13 봉인 확인 · 배포본 ↔ 리포 핀 · 재생 기준 · 환경 여섯 칸 대조) 과 같은 자리 · ✅ 1저자 12-18 *\"v2.4 권고대로\"* Q4 = 열쇠 여섯 칸 미완성이면 --check 멈춤 (v2.4 묶음 H) · 계산 서버 threadpoolctl 설치 여부 = 발사 전 점검 때 1저자"
+   "note": "판정문 Q7-3 · 실행 기록 절 · 계산 서버의 threadpoolctl 유무 = [미확인] · 발사 전 점검 (등록 Q13 봉인 확인 · 배포본 ↔ 리포 핀 · 재생 기준 · 환경 여섯 칸 대조) 과 같은 자리 · ✅ 1저자 12-18 *\"v2.4 권고대로\"* Q4 = 열쇠 여섯 칸 미완성이면 --check 멈춤 (v2.4 묶음 H) · 계산 서버 threadpoolctl 설치 여부 = 발사 전 점검 때 1저자 · --check 가 열쇠 여섯 칸 미완성이면 CHECK_R3_STOP_ENV_KEY (rc 2 · ENV_KEY_INCOMPLETE:<칸>) · 고침 = v2.4 묶음 1 (12-18 – 12-20 · 시험 먼저 b029f4fd7 · 기록 v24/b1_notes.md · 본 가지 반입 = cherry-pick 9 + 51ca7f43f) · 닫힘 확인 = 독립 짧은 재확인 → Codex · agy 두 창 재확인 (1저자 12-21 agy 복귀)",
+   "claimed_fixed_sha": "a12dd87c4",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/tests_first_red_b1_20261218.md",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md"
+   ]
   }
  ]
 }
