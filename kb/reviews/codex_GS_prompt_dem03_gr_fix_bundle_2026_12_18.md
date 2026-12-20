@@ -7,7 +7,7 @@ letter: GS
 track: wad
 channel: codex
 kind: prompt
-status: 초안 — 합친 판 θ 시험 · 블록 · 생성기 변이 수를 채우는 중 (⟨…⟩ 자리) · 아직 보내지 않음 (사용자 12-18 *'둘 다 권고대로'* — GS-0 · GS · GM–GR 과 같이 Codex 한 곳)
+status: 준비 — 합친 판 시험 수 채움 (12-20) · V1 이 끝나면 §0 'V1 rerun' 줄에 런 ID 를 넣고 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'둘 다 권고대로'* — GS-0 · GS · GM–GR 과 같이 Codex 한 곳)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -62,8 +62,8 @@ Again only one reviewer (you) receives this letter.
 
 - Runner-based tests and mutants inside a PID namespace (`unshare -pf --mount-proc`) under `setpriv --bounding-set -dac_override,-dac_read_search,-fowner`, python 3.11 venv first on PATH.
 - Stage 2 (merged tree): **collection v2 283/283** on python 3.11 and on 3.12 · e2e 79/79 · preservation block 16/16 (both pythons). Agent: collection v2 mutants **273/273 red** (both pythons); a scan of 7,643 real repository files (`db/raw`, `db/inputs`, ≤ 50 MiB), old vs new block: 0 newly stopped files, the same 121 stopped for the same reasons (views 18,191 → 18,524, address-check CPU ≈ 168 → 189 s); the real 402147 folder leak check exit 0 on both pythons.
-- θ (merged tree): pins `--check` rc 0 · ⟨block test⟩ · ⟨empty HOME, no git identity⟩ · ⟨generator selftest⟩ · ⟨runner selftest⟩ · precheck 34/34.
-- θ mutants: **runner 143/143 red** (GS-0; the 2-hour background limit cut the run after m134, the last eight ran separately — m141 by c01, m142 by c70, the changed m125 by c67b) · ⟨block⟩ · ⟨generator⟩ · precheck 25/25. Watch, driver and `relax_uma_d3.py` are unchanged since GR (sets not rerun).
+- θ (merged tree): pins `--check` rc 0 · **kgy block test 374/374** (also 374/374 with an empty HOME and no git identity) · **pins selftest 52/52** · **kgy runner 200/200** · precheck 34/34.
+- θ mutants: **runner 143/143 red** (GS-0; the 2-hour background limit cut the run after m134, the last eight ran separately — m141 by c01, m142 by c70, the changed m125 by c67b) · **block 348/348 · generator 36/36 red** on the merged tree (block set in two shards) · precheck 25/25. Watch, driver and `relax_uma_d3.py` are unchanged since GR (sets not rerun).
 - Red before the fix: see the last column of §1 (agents' runs against GS-0 copies for GS-B, against `a93de97b` / `14894e28` for GS-A).
 - Not run: any cluster or workstation command for this bundle (the V1 rerun is the user's), any real UMA prediction, a real `v1-judge`, your GR evidence scripts as scripts (their cases were copied into the harnesses as data), the new θ views on real workstation logs.
 
