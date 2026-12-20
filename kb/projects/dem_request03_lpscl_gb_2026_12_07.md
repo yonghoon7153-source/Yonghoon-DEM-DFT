@@ -810,6 +810,8 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   옛 판에 새 시험: 블록 31 · 실행기 29 빨강 · Codex 스크립트 — `drop_a` · `read_error` · `tr_error` 가 '드라이버 1 번' → '0 번' · `md_single` · `md6` · `open_csi` · `open_osc` · `bad_time` 멈춤 · 누출 검사 2.8 배 느림 (꾸민 2.95 MB 15 → 43 s).
   합친 판 θ 시험: 핀 47 · kgy 실행기 194 · 감시 182 · 드라이버 405 · relax_uma 264 · kgy 블록 331 (빈 HOME 도 331) · 은퇴 93 · ibb θ 158 · 변이 블록 287/287 · 생성기 32/32 빨강 · 실행기 변이 도는 중 ·
   **GR 요청서** `kb/reviews/codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` (Codex 한 곳 · 코드 `7aa627448`) — 사용자 12-18 *'둘 다 권고대로'* (누출 검사 2.8 배 느림은 그대로 · 안 짚인 기록 둘은 §8 기록 + 요청서 §3 에서 Codex 에 물음) → 사용자가 Codex 에 보냄.
+- **12-21 ibb 111 (412183) 끝 · 현장 보존** — sacct COMPLETED 3-11:26:40 · RC=0 · WALL_S 300393 · 단계 수렴 4/4 (카드 R1 꼴) · R0 통과 (NGPU 3 · 장마다 16.62 / 23 GB · 실측 최대 21.0 / 24 GB) · 값 · 나머지 게이트는 회수 뒤 판독 도구 ·
+  보존 블록 (`845c7f4960b92b87`) → `~/work/preserve/gbrlx111_412183_20261220T204907Z.tar` (맨 위 파일 + pseudo_local 29 · 뺀 것 없음 · 12 M · tar sha256 `ca2eb20cf5cd68e3…` · 파일 지문 대조 통과 · 0444 · 전송 없음) · ⏭ 010r1 제출 → 110 · 회수는 Codex GS 뒤.
 - **GR 회신 (Codex · 12-18)** `kb/reviews/codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` · 증거 55 파일 · 처분표 `kb/reviews/claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** · (iv) §2 `--check` GO · **`--run` 조건부 GO** (판독기 두 줄 + 재핀 + 무효 봉인 보존 확인 + 다른 과제 QE 의 GPU 반납 확인 → V1 한 번 → 그 과제 재개) · §4 NO-GO · §5 GO (표준 IFS · 적법 회수 새 봉인) ·
   P1 셋 = 줄 · 셀 경계 태그 (`111<br><b>192.0.</b>2.8` · 두 회수기 · A `EMS (1,2,1,1)` 빠짐) · θ 링크 목적지 괄호 + 단일 물결표 · `smi_read` 셸 내부 실패 = 빈 표 · P2 셋 (IFS · 무효 폴더 빠짐 · 생성기 쌍) · P3 끊긴 `STOPPED.txt` 링크 · ⏭ GS-0 · GS (사용자).
