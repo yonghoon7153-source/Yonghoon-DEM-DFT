@@ -57,7 +57,7 @@ MLIP(특히 파운데이션 퍼텐셜 FP)는 DFT 대비 **수 자릿수 싼 비�
 | 전고체 물질 언급 | Li₆PS₅Cl 두 번(Wang 2022 MTP 계면 · Ou&Grabowski GB) · Li₃PS₄ / Li₃OCl (GB 부호) · Li₇P₃S₁₁ · Na closo-hydridoborate(`Fig. 3`) · Mn-rich DRX(`Fig. 4`). **"argyrodite" 단어 0회.** |
 | 이름이 나오는 모델 | 경험: ReaxFF · EAM(SI) / custom: ACE · GAP · MTP · Allegro(SI) / FP: **M3GNet · CHGNet · MACE (MACE-MP-0 · MACE-MATPES-r2SCAN-0) · UMA (UMA-OMAT)** / 전하인식: 4G-HDNNP · AIMNet2 · QET · Latent Ewald · MACE-POLAR-1 / δ-학습: MLTB(DFTB) |
 | 이름이 **안** 나오는 모델·데이터 | SevenNet · Orb · MatterSim · eqV2 · PET-MAD · NequIP · DeePMD · **MPtrj** · Alexandria · GNoME (전문 검색 0회). **UMA 의 크기·버전(s/m · 1p1) 표기 없음.** |
-| 이름이 나오는 데이터셋 | MP 이완 궤적 · **MatPES (r2SCAN)** · **OMat24** · OMol25 · OC22 · OpenPolymers(OPoly26) · OBELiX(실험 σ) · Li–P–S 벤치마크(Fragapane & Deringer 2026) |
+| 이름이 나오는 데이터셋 | MP 이완 궤적 · **MatPES (r2SCAN)** · **OMat24** · OMol25 · OC22 · OpenPolymers(OPoly26) · OBELiX(실험 σ) · Li–P–S 벤치마크(Fragapane & Deringer 2026) (OBELiX 카드: `therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark` · 2026-12-21) |
 
 ---
 
@@ -75,7 +75,7 @@ MLIP(특히 파운데이션 퍼텐셜 FP)는 DFT 대비 **수 자릿수 싼 비�
 | MLIP 가 특히 맞는 계 | **"slower dynamics e.g., < 0.1 mS cm⁻¹"** · 비정질·다결정 | §2.1.2 | ref 87 |
 | DFT 탄성 vs 실험 | **0 K · 대개 15 % 이내** | §2.1.5 | ref 116 (de Jong 2015) |
 | GB 영향 폭 | **2–5 nm** · 결합 bulk–계면(공간전하 포함)은 **수십 nm** | §2.2.2 | ref 144 |
-| Ou & Grabowski (Li₆PS₅Cl GB) | **> 16,000 원자 · > 5 ns** | §2.2.2 | ref 146 (PRMaterials 2024) |
+| Ou & Grabowski (Li₆PS₅Cl GB) | **> 16,000 원자 · > 5 ns** | §2.2.2 | ref 146 (PRMaterials 2024) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 초록은 'more than 16 000 atoms for 5 ns' — 시간은 '> 5 ns' 가 아니라 5 ns (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L52). |
 | GB 밀도의 부호 | Li₃PS₄ 에선 σ **↑**, Li₃OCl 에선 σ **↓** | §2.2.2 | ref 143 |
 | MD 담금질 속도 | **~10¹⁴ K/min (MD) vs ~1 K/min (실험)** = **14 자릿수** | §2.2.3 | ⚠ 인용 ref 153 이 Ni-rich 양극 열처리 실험 논문이다 (§10-B3) |
 | 실제 입자 크기 | **> 10 μm** — 전 원자 시뮬레이션 밖 | §2.2.3 | refs 157, 158 |
@@ -90,7 +90,7 @@ MLIP(특히 파운데이션 퍼텐셜 FP)는 DFT 대비 **수 자릿수 싼 비�
 | 속성 | 하한 길이 | 하한 시간 | 근거 문헌 (SI) | 관측창 환산 (digest 계산 · 300 K · ν₀ 10¹³ s⁻¹ **가정** · 자리 1개) |
 |---|---|---|---|---|
 | Bulk ion diffusion | **2 nm** | **0.3 ns** | S1 Grasselli 2022 (유한크기) · S2 He 2018 (통계분산) | Ea_max ≈ 0.026·ln(3×10³) ≈ **0.21 eV** |
-| Grain-boundary transport | 10 nm | 5 ns | S3 Ou 2024 (LPSCl GB) | ≈ 0.28 eV |
+| Grain-boundary transport | 10 nm | 5 ns | S3 Ou 2024 (LPSCl GB) | ≈ 0.28 eV ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 GB Ea = 274–280 meV (Σ3(1̄12) · Σ5) · 360–369 meV (Σ3(1̄11)) [인쇄 Table V] — 0.28 eV 는 두 GB 만 · 10 nm 는 Ou 값 아님 (셀 z 133–148 Å) (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L53). |
 | Interfacial transport | 15 nm | 50 ns | S4, S5 | ≈ 0.34 eV |
 | Structural evolution | 5 nm | 20 ns | S6, S7 | ≈ 0.31 eV |
 | Local vibrations | 1 nm | 0.001 ns | S8, S9 | — |

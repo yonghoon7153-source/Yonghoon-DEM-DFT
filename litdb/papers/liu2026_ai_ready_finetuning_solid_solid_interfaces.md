@@ -511,7 +511,7 @@ long-timescale and multiscale simulations"*)이 전부다. 🔴 **자기비판 0
 | S1 | (SI(개) p.5) 6 계 학습 · 검증 손실 (0–300 에폭 · 모든 계에서 ≈225 에폭에 손실이 튄다 — 2 단계 (SWA) 가중 전환으로 보임 · MACE 기본 SWA 시작 = 최대 에폭의 3/4 = 225 로 알고 있음 · *우리 추정*) + 힘 패리티 Train/Valid — Li/LPSCl 패리티의 Valid 산포가 가장 넓다 | 수치 없음 · Fig. 2B 의 큰 판 |
 | S2 | (SI(개) p.12) **AFM 탄성률 지도** 5 × 5 µm — 컬러바 T-NSS 12.4–42.4 · LLZTO 2.10–252 · **LPSCl 4.85–74.8 GPa** (가운데 눈금 27.4 · 127 · 39.8 = Fig. 4B 실험 막대) | 실험 E 가 어떻게 한 숫자가 됐는지의 단서 (§5-4) · ⚠ 앞 판의 'S2 = 문헌 표' 는 Table S2 와 혼동 |
 | Table S1 | (SI(개) p.5) 데이터셋 6 — 훈련 크기 · 출처 · 코드 | §3 · §6 |
-| Table S2 | (SI(개) p.6) 문헌 MLIP 8 행 (2 행은 MAE 표지) — Li₆PS₅Cl: MTP 6.1 / 157 (Ou 2024) · NNP 1.16 / 130 (Lee 2024) | ⚠ v1 Fig. 2C `Reference` 막대 값과 하나도 같지 않다 → 막대 출처 확인 불가 |
+| Table S2 | (SI(개) p.6) 문헌 MLIP 8 행 (2 행은 MAE 표지) — Li₆PS₅Cl: MTP 6.1 / 157 (Ou 2024) · NNP 1.16 / 130 (Lee 2024) | ⚠ v1 Fig. 2C `Reference` 막대 값과 하나도 같지 않다 → 막대 출처 확인 불가 ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 Table III 의 6.1 meV/atom · 0.157 eV/Å 는 다섯 MTP 가운데 Σ5 GB MTP 하나의 **학습** RMSE (검증 아님) — `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L54. |
 | S3 | (SI(개) p.13) XRD T-NSS · LLZTO · LPSCl (Cu Kα · 표준 카드 눈금) — 그림 축 10–80° ↔ 본문 '10–70° 스캔' · LPSCl 에 15–25° 넓은 언덕 (*우리 판독* · 설명 없음) | 상 확인용 · 수치 없음 |
 | Table S3 | (SI(개) p.16) 기반 · FIRE 4 모델 스트레스 시험 (쌍 스캔 16 셀 · 구멍 찾기 50) | §7-3 · §12-3 |
 | Table S4 | (SI(개) p.17) 짧은 거리 반발벽 DFT ↔ 기반 ↔ 파인튜닝 7 쌍 | §12-3 ★ |

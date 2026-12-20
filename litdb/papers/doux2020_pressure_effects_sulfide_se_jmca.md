@@ -320,8 +320,8 @@ PEEK 펠릿 몰드 + Ti 플런저 (집전체) 조립체를 3 볼트 홀더에 �
 |---|---|---|---|
 | 10 | J.-M. Doux, H. Nguyen, D. H. S. Tan, A. Banerjee, X. Wang, E. A. Wu, C. Jo, H. Yang and Y. S. Meng, Adv. Energy Mater., 2020, 10, 1903253. | 같은 1저자 · 다른 논문 (적층압 · Li 금속) | `doux2020_stack_pressure_assb` |
 | 12 | A. Sakuda, A. Hayashi and M. Tatsumisago, Sci. Rep., 2013, 3, 2261. | 성형압 ↓ → 기공 ↑ → σ ↓ 의 근거 | `sakuda2013_sulfide_mechanical_property` |
-| 13 | A. Hayashi, A. Sakuda and M. Tatsumisago, Front. Energy Res., 2016, 4, 25. | 같은 문장의 둘째 근거 (황화물 성형성) | 없음 (papers/ ls · grep) |
-| 14 | F. Wu, W. Fitzhugh, L. Ye, J. Ning and X. Li, Nat. Commun., 2018, 9, 4037. | 적층압이 σ 에 주는 효과를 다룬 선행 (저자 인용) | 없음 |
+| 13 | A. Hayashi, A. Sakuda and M. Tatsumisago, Front. Energy Res., 2016, 4, 25. | 같은 문장의 둘째 근거 (황화물 성형성) | 없음 (papers/ ls · grep) → **있음 (2026-12-21)**: `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` |
+| 14 | F. Wu, W. Fitzhugh, L. Ye, J. Ning and X. Li, Nat. Commun., 2018, 9, 4037. | 적층압이 σ 에 주는 효과를 다룬 선행 (저자 인용) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Wu 2018 은 σ 를 1 MPa 한 점에서만 쟀고 압력 효과를 재지 않았다 — "더 높은 압력이면 더 높을 수 있다 (ref 27)" 고만 쓴다 [인쇄 p.5–6 · SI Fig. 10 캡션] · `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` L43 · L283 | 없음 → **있음 (2026-12-21)**: `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116) |
 | 15 | N. Riphaus, B. Stiaszny, H. Beyer, S. Indris, H. A. Gasteiger and S. J. Sedlmaier, J. Electrochem. Soc., 2019, 166, A975–A983. | 같은 자리 둘째 근거 | 없음 |
 | 28 | D. Pérez-Coll, E. Sánchez-López and G. C. Mather, Solid State Ionics, 2010, 181, 1033–1042. | 낮은 밀도 → 입계 몫 ↑ (산화물) | 없음 |
 | 31 | J. A. Dawson, P. Canepa, M. J. Clarke, T. Famprikis, D. Ghosh and M. S. Islam, Chem. Mater., 2019, 31, 5296–5304. | 황화물 입계의 높은 전도 (산화물 대비) — Rint ② SE–SE 계면 | 없음 |

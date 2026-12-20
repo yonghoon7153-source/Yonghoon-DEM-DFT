@@ -117,7 +117,7 @@ PVDF–LiTFSI 고분자 전해질에 **비정질 3Li₂S·2P₂S₅(LPS)** 를 �
 | Li₃PS₄ | ≈0.20 | ≈0.36 | [23] Lepley PRB 2013 · [24] Liu JACS 2013 |
 | **LiF (벌크, 문헌)** | **≈0.73** | **≈0.85** | [25] **Chen, Ouyang, Song, Sun, *JPCC* 2011, 115, 7044** · [26] Li/Maier *AFM* 2011 |
 | **LiF layer** | **≈0.67** | — | **Present work** |
-| **Li₂S (벌크, 문헌)** | **≈0.45** | **≈0.74** | [27] **Moradabadi & Kaghazchi, *APL* 2016, 108, 213906** · [28] Lin/Dudney/Liang *ACS Nano* 2013 |
+| **Li₂S (벌크, 문헌)** | **≈0.45** | **≈0.74** | [27] **Moradabadi & Kaghazchi, *APL* 2016, 108, 213906** · [28] Lin/Dudney/Liang *ACS Nano* 2013 ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: 같은 APL 2016 원전을 옮긴 Panahian Jand 2017 p.3 [인쇄] 에서 0.45 eV 는 **침입형 Li_i⁺** 장벽이고 빈자리 V_Li⁻ 장벽은 **0.27 eV** — `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` (§J-120 · L66). |
 | **Li₂S layer** | **≈0.22** | — | **Present work** |
 
 빨간 점선이 y ≈ 0.22 에 그어져 있어 자기 값을 전 계열에 겹쳐 보여 준다.
@@ -359,7 +359,7 @@ LPS 가 비정질이라 XPS 로 종을 정한다. **P 2p 는 PS₄³⁻ 이중�
 
 | | 값 | 출처 | 우리와의 관계 |
 |---|---|---|---|
-| **Li₂S (벌크) Cal.** | **figure-read ≈0.45 eV** | SI ref **[27] Moradabadi & Kaghazchi, *Appl. Phys. Lett.* 2016, 108, 213906 — "Thermodynamics and kinetics of defects in Li₂S"** | ★★ **우리 0.305 eV 가 겨눠야 할 문헌 짝은 여기다.** 제목이 *defects in Li₂S* 이므로 **결함 매개 홉**일 가능성이 높다 = 우리와 **같은 종류의 양**일 수 있다 |
+| **Li₂S (벌크) Cal.** | **figure-read ≈0.45 eV** | SI ref **[27] Moradabadi & Kaghazchi, *Appl. Phys. Lett.* 2016, 108, 213906 — "Thermodynamics and kinetics of defects in Li₂S"** | ★★ **우리 0.305 eV 가 겨눠야 할 문헌 짝은 여기다.** 제목이 *defects in Li₂S* 이므로 **결함 매개 홉**일 가능성이 높다 = 우리와 **같은 종류의 양**일 수 있다 ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: ≈0.45 = 침입형 Li_i⁺ 장벽 · 빈자리 V_Li⁻ = 0.27 eV (Panahian Jand 2017 p.3 [인쇄] · `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` (§J-120 · L66)) — 우리 빈자리 0.305 eV 의 짝은 0.27 쪽 (APL 원문 확인 전). |
 | Li₂S (벌크) Exp. | figure-read ≈0.74 eV | SI ref [28] Lin/Dudney/Liang *ACS Nano* 2013 | 실험 전도도 Arrhenius Ea (전도도 측정 ≠ 단일 홉 장벽) |
 | **Li₂S layer** | 0.22 eV | 이 논문 | ⛔ 우리와 비교 불가 (§11.2) |
 
