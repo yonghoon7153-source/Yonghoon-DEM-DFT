@@ -1,0 +1,739 @@
+{
+ "slug": "planden2025_pybop_battery_model_parameterisation_design_optimisation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1: The core PyBOP architecture with base class interfaces. Each class provides a direct mapping to a step in the optimisation workflow. Note that ‘inputs’ means candidate parameter values being optimised, following PyBaMM conventions.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.2,
+    201.7,
+    539.6,
+    408.9
+   ],
+   "w": 1499,
+   "h": 864,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.864,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2: A synthetic dataset (left) and cost landscape (right) depicting a time-series parameterisation problem using the root-mean-squared error cost function.",
+   "rotated_deg": 0,
+   "bbox": [
+    176.2,
+    482.0,
+    543.2,
+    668.6
+   ],
+   "w": 1530,
+   "h": 779,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.718,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3: Data and model fit (left) and cost landscape (right) for a frequency-domain EIS parameterisation, at 5% SOC, using the root-mean-squared error cost function.",
+   "rotated_deg": 0,
+   "bbox": [
+    176.2,
+    130.9,
+    543.2,
+    317.5
+   ],
+   "w": 1530,
+   "h": 778,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.728,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4: Convergence of the BFGS method for various cost (left) and likelihood (right) functions.",
+   "rotated_deg": 0,
+   "bbox": [
+    166.3,
+    476.8,
+    552.1,
+    661.1
+   ],
+   "w": 1608,
+   "h": 769,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.954,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Convergence in the parameter values for optimisation algorithms available in PyBOP.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.3,
+    130.8,
+    554.0,
+    379.0
+   ],
+   "w": 1621,
+   "h": 1036,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.912,
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Cost landscape plots showing the optimisation traces of 12 different optimisers.",
+   "rotated_deg": 0,
+   "bbox": [
+    163.0,
+    414.4,
+    556.4,
+    711.4
+   ],
+   "w": 1640,
+   "h": 1239,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.394,
+   "viewed": true
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7: Posterior distributions of model parameters and observation noise; shaded areas show the 95th percentile credible interval.",
+   "rotated_deg": 0,
+   "bbox": [
+    160.9,
+    343.8,
+    558.8,
+    509.5
+   ],
+   "w": 1659,
+   "h": 691,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.643,
+   "viewed": true
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Figure 8: Initial and optimised voltage profiles alongside the gravimetric energy density cost landscape.",
+   "rotated_deg": 0,
+   "bbox": [
+    176.2,
+    192.5,
+    554.7,
+    379.1
+   ],
+   "w": 1578,
+   "h": 779,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.718,
+   "viewed": true
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1: Currently supported optimisers classified by optimisation type. Gradient-based Evolutionary (Meta)heuristic Particle swarm (PSO) Gradient descent Exponential natural (xNES) Nelder-Mead SciPy minimize Separable natural (sNES) Cuckoo search Improved resilient backpropagation (iRProp-/+) Weight decayed adaptive moment estimation (AdamW) Covariance matrix adaptation (CMA-ES) SciPy differential evolution Simulated annealing",
+   "rotated_deg": 0,
+   "bbox": [
+    164,
+    93,
+    556,
+    216
+   ],
+   "w": 1634,
+   "h": 513,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.903,
+   "viewed": true,
+   "recrop": "re-cropped by hand (2026-12-21, duet): tool crop was the whole page; now caption + table only; checked visually",
+   "manual_crop": "re-cropped by hand (2026-12-21, duet): tool crop was the whole page; now caption + table only; checked visually"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 3,
+   "file": "tab_2.png",
+   "caption": "Table 2: Sampling methods supported by PyBOP, classified according to candidate proposal method. Gradient-based Adaptive Slicing Other Monomial gamma Metropolis adjusted Langevin No-U-turn Haario Bardenet Doubling Emcee hammer Hamiltonian Haario Stepout Metropolis random walk Relativistic Rao Blackwell Differential evolution Delayed rejection adaptive Rank shrinking",
+   "rotated_deg": 0,
+   "bbox": [
+    164,
+    307,
+    556,
+    418
+   ],
+   "w": 1634,
+   "h": 463,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "blank": 0.898,
+   "viewed": true,
+   "recrop": "re-cropped by hand (2026-12-21, duet): tool crop was the whole page; now caption + table only; checked visually",
+   "manual_crop": "re-cropped by hand (2026-12-21, duet): tool crop was the whole page; now caption + table only; checked visually"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq1-4",
+   "page": 3,
+   "file": "eq_01_04_dae_battery_model.png",
+   "caption": "Equations (1)–(4), p.3: generic battery model after spatial discretisation as a DAE — dx/dt = f(t,x,θ), 0 = g(t,x,θ), y(t) = h(t,x,θ), x(0) = x0(θ). (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    510,
+    556,
+    604
+   ],
+   "w": 1067,
+   "h": 392,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "equation region rendered by hand (2026-12-21, duet) — text layer splits fractions; checked visually"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 4,
+   "file": "eq_05_data_fitting_problem.png",
+   "caption": "Equation (5), p.4: data-fitting problem min_θ L_(ŷ_i)(θ) subject to Eqs (1)–(4); L: θ ↦ [0,∞) distance between model output and observations. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    255,
+    252,
+    556,
+    281
+   ],
+   "w": 1255,
+   "h": 121,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "equation region rendered by hand (2026-12-21, duet) — text layer splits fractions; checked visually"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 7,
+   "file": "eq_06_bayes_rule.png",
+   "caption": "Equation (6), p.7: Bayes' rule P(θ|D) = P(D|θ)P(θ)/P(D) — posterior, likelihood, prior, evidence. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    123,
+    556,
+    155
+   ],
+   "w": 1067,
+   "h": 134,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "equation region rendered by hand (2026-12-21, duet) — text layer splits fractions; checked visually"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq7",
+   "page": 7,
+   "file": "eq_07_design_optimisation.png",
+   "caption": "Equation (7), p.7: design problem min_{θ∈Ω} −L(θ) subject to Eqs (1)–(4); maximisation done as minimisation of the negative design metric. (curator description; equations have no caption)",
+   "rotated_deg": 0,
+   "bbox": [
+    255,
+    682,
+    556,
+    710
+   ],
+   "w": 1255,
+   "h": 118,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "equation region rendered by hand (2026-12-21, duet) — text layer splits fractions; checked visually"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_jos_metadata",
+   "page": 1,
+   "file": "txt_p1_jos_metadata.png",
+   "caption": "Sidebar p.1: DOI 10.21105/joss.07874, editor, two reviewers, submitted 06 Jan 2025, published 03 Dec 2025, CC BY 4.0.",
+   "rotated_deg": 0,
+   "bbox": [
+    26,
+    270,
+    160,
+    516
+   ],
+   "w": 559,
+   "h": 1025,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p1_summary",
+   "page": 1,
+   "file": "txt_p1_summary.png",
+   "caption": "Summary: deterministic + stochastic parameter estimation and design optimisation for PyBaMM electrochemical and equivalent-circuit models; diagnostics of optimiser convergence.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    296,
+    556,
+    451
+   ],
+   "w": 1638,
+   "h": 647,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p1_statement_of_need",
+   "page": 1,
+   "file": "txt_p1_statement_of_need.png",
+   "caption": "Statement of need: object-oriented interface on PyBaMM; PINTS, SciPy, own AdamW / gradient descent / cuckoo search; sits beside liionpack, pybamm-eis, BPX.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    460,
+    556,
+    692
+   ],
+   "w": 1638,
+   "h": 968,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p2_architecture_classes",
+   "page": 2,
+   "file": "txt_p2_architecture_classes.png",
+   "caption": "Architecture (cont.): Simulator (PyBaMM build–discretise–solve), Cost (error / likelihood / design metric, weighted sums), Problem, Optimiser/Sampler.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    95,
+    556,
+    198
+   ],
+   "w": 1638,
+   "h": 430,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p2_sensitivities_hessian_sobol",
+   "page": 2,
+   "file": "txt_p2_sensitivities_hessian_sobol.png",
+   "caption": "p.2: solver sensitivities for gradient optimisers; PINTS Monte Carlo; log of candidates; identifiability via Hessian approximation and Sobol sampling from SAlib (SAlib not in the reference list).",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    462,
+    556,
+    553
+   ],
+   "w": 1638,
+   "h": 380,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p2_eis_simulator",
+   "page": 2,
+   "file": "txt_p2_eis_simulator.png",
+   "caption": "p.2: EISSimulator discretises and linearises the forward model into sparse mass-matrix form with auto-differentiated Jacobian; frequency-domain output uses the same cost classes.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    552,
+    556,
+    631
+   ],
+   "w": 1638,
+   "h": 330,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p2_optimisation_tasks_eq5_eq7",
+   "page": 2,
+   "file": "txt_p2_optimisation_tasks_eq5_eq7.png",
+   "caption": "p.2: Table 1 introduced; SciPy minimize holds several gradient-based and gradient-free methods; point parameterisation and design called 'optimisation tasks' (Eq. 5 vs Eq. 7).",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    630,
+    556,
+    709
+   ],
+   "w": 1638,
+   "h": 330,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p3_model_structures_estimates",
+   "page": 3,
+   "file": "txt_p3_model_structures_estimates.png",
+   "caption": "Background p.3: t, x, y, θ definitions (inputs folded into the state); ECM, DFN, SPM, MSMR; different model structures give different estimates for parameters-in-common (diffusion time, series resistance).",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    605,
+    556,
+    762
+   ],
+   "w": 1638,
+   "h": 655,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p4_parameterisation_challenge",
+   "page": 4,
+   "file": "txt_p4_parameterisation_challenge.png",
+   "caption": "p.4: many parameters vs few measurements; stepwise identification of subsets; poor identifiability needs better experimental design and uncertainty-capable methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    122,
+    556,
+    233
+   ],
+   "w": 1638,
+   "h": 463,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p4_cost_and_synthetic_setup",
+   "page": 4,
+   "file": "txt_p4_cost_and_synthetic_setup.png",
+   "caption": "p.4: L: θ ↦ [0,∞); Jacobian ∂L/∂θ for gradient optimisers; synthetic SPM + contact resistance, true values 3.3e-14 m²/s and 10 mΩ, 1C 100→0 % SOC + 30 min rest, 2 mV Gaussian noise, known initial states.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    285,
+    556,
+    477
+   ],
+   "w": 1638,
+   "h": 801,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p4_eis_pybamm_eis",
+   "page": 4,
+   "file": "txt_p4_eis_pybamm_eis.png",
+   "caption": "p.4: EIS generated and fitted with pybamm-eis methods; SPM with double-layer capacitance and contact resistance (continues on p.5).",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    713,
+    556,
+    757
+   ],
+   "w": 1638,
+   "h": 185,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p5_eis_no_gradient",
+   "page": 5,
+   "file": "txt_p5_eis_no_gradient.png",
+   "caption": "p.5: at publication, gradient-based optimisation and sampling are not available for EIS simulators.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    95,
+    556,
+    126
+   ],
+   "w": 1638,
+   "h": 130,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p5_log_transform_bfgs",
+   "page": 5,
+   "file": "txt_p5_log_transform_bfgs.png",
+   "caption": "p.5: time- and frequency-domain may be combined; log transform of the search space for a common step size; Fig. 4 uses SciPy minimize BFGS.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    362,
+    556,
+    477
+   ],
+   "w": 1638,
+   "h": 480,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p5_optimiser_comparison_mse",
+   "page": 5,
+   "file": "txt_p5_optimiser_comparison_mse.png",
+   "caption": "p.5: Fig. 5 / Fig. 6 compare gradient-based, evolutionary and (meta)heuristic optimisers with a mean-squared-error cost (continues on p.6).",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    695,
+    556,
+    762
+   ],
+   "w": 1638,
+   "h": 280,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p6_performance_depends",
+   "page": 6,
+   "file": "txt_p6_performance_depends.png",
+   "caption": "p.6: optimiser performance depends on the cost landscape, the initial guess or prior, and the hyperparameters for each problem.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    95,
+    556,
+    126
+   ],
+   "w": 1638,
+   "h": 130,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p7_mle_map",
+   "page": 7,
+   "file": "txt_p7_mle_map.png",
+   "caption": "p.7: definitions of posterior, likelihood, prior, evidence; MLE / MAP posed as optimisation per Eq. 5.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    159,
+    556,
+    226
+   ],
+   "w": 1638,
+   "h": 280,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p7_posterior_sampling_haario",
+   "page": 7,
+   "file": "txt_p7_posterior_sampling_haario.png",
+   "caption": "p.7: full posterior needs sampling; PINTS methods (NUTS, Hamiltonian, DE-MCMC, Metropolis); Fig. 7 from Haario–Bardenet adaptive covariance sampler.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    225,
+    556,
+    340
+   ],
+   "w": 1638,
+   "h": 480,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p7_design_metric",
+   "page": 7,
+   "file": "txt_p7_design_metric.png",
+   "caption": "p.7: design optimisation maximises a design metric by minimising its negative; example gravimetric energy (power) density at e.g. 1C and given temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    552,
+    556,
+    663
+   ],
+   "w": 1638,
+   "h": 463,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p8_spme_design_setup",
+   "page": 8,
+   "file": "txt_p8_spme_design_setup.png",
+   "caption": "p.8: maximise gravimetric energy density with SPMe over positive electrode thickness and active material volume fraction; porosity tied to the volume fraction; 1C may be optimised via nominal capacity or set per design.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    95,
+    556,
+    186
+   ],
+   "w": 1638,
+   "h": 380,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p8_fig8_fixed_rate_nelder_mead",
+   "page": 8,
+   "file": "txt_p8_fig8_fixed_rate_nelder_mead.png",
+   "caption": "p.8: Fig. 8 left = fixed-rate 1C discharge selected from the initial design; right = Nelder–Mead search.",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    413,
+    556,
+    456
+   ],
+   "w": 1638,
+   "h": 180,
+   "dpi": 300,
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "viewed": true,
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
