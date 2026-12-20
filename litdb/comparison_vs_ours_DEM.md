@@ -5082,6 +5082,9 @@
 > 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] — **실영상 분할 경로가 통째로 없다**: 우리 기하는 전부 합성 (DEM 좌표 · MPM 상 격자 = 리뷰 Table 2 의 '물리 기반' 행).  리뷰가 정리한 획득 (XCT · FIB-SEM · SEM) → 분할 (임계값 · U-Net) → 3D 재구성 → 기술자 (EDT 입경 · Feret · 복셀 기공률) 를 우리 침대와 같은 규칙으로 돌릴 도구 · 자료가 없다 → 11-13 세미나 피드백의 단면 대조 · Ⓐ DEM 신뢰성의 SEM 단면 요청보다 '같은 분할 규칙을 DEM/MPM 단면에도 적용' 하는 규약이 먼저.  후속 읽을거리 (카드 없음): [110] Li, Deng, Liu, Hu 2026 (*ACS Energy Lett.* 11, 4334 — ASSB 양극 U-Net + GNN 그래프 = 우리 접촉망과 같은 표현) · [106] Hwang 2025 (*Small* 21, 2410016 — ASSB 복합양극 ML 분할).
 > · 리뷰의 DEM 서술 (*"force balance … to prevent overlaps"* · p.17) 은 우리 DEM (연화 E_eff 1.35 GPa 로 겹침을 소성 대리로 허용 · ε_sphere 관례) 에 해당하지 않는다 — 우리 DEM 설명에 이 리뷰를 인용하지 않는다.
 
+> 2026-12-21 추가 — `raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox` [Ray25] (Raynaud … Clark (SINTEF) · arXiv:2512.17933v2 · 2026-06-11 · 프리프린트 · 소프트웨어 논문 · DFT 0 · DEM 0 · **값 전이 0**) — DFN 바탕 MATLAB 유한체적 셀 모델 도구 BattMo (MRST 위 · 전기화학-열 결합 · 코인 · 파우치 · 젤리롤 3D + P2D/P3D · 자동미분 + 수반 기울기 보정 · 계산 그래프 모델 · JSON + BattINFO 입력) · 원문에 식 · 검증 · 성능 숫자 0 · 고체 전해질 · 입자 접촉 · 적층압 0 회.  흡수할 것 (위치만): ① M5 / T8 (P2D 파라미터 export) 넘김 꼴 후보 — 'JSON 스키마 + BattINFO' (스키마 항목은 원문 0 · 저장소 문서 대조 뒤) ② STEP4 의 둘째 연속체 셀 모델 대조 후보 (PyBaMM 다음 · Python 은 PyBattMo = Julia 판 감싸개) — 같은 문제 대조 숫자가 없으니 '검증된 기준' 으로 부르지 않는다.
+> · 우리에게 없는 것 (확인 범위 = 이 카드): 전고체 DFN (단일 이온 전도 · 입자 접촉 저항 · 적층압) — BattMo 원문도 이것을 안 준다 → 단계 7 결과를 셀로 넘기려면 모델 수정이 필요할 가능성 (카드 §9-4 · 원문 밖 확인 필요).
+
 ## G. AM 입자 **내부**(sub-particle) 미세구조 — 우리 축 **아래 한 칸**, 접점은 방법론뿐 (2026-08-25 신설)
 
 > **왜 새 축인가**: A(압밀/porosity) · B(전달 삼중항) · C(역학/morphology) · D(패킹) 는 전부 **입자 여러 개 =
