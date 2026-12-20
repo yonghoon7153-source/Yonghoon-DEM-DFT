@@ -791,3 +791,6 @@ ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning	Ato
 gao2023_gamma_radiation_li_metal_battery_component_degradation	g3. radiation effects on lithium metal
 # ── 2026-12-21 듀엣 세션 (대피) · N-193 · inbox 파일 'F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf' (1저자 업로드 F1 · 10 쪽 · SI 없음) · 크롭 손작업 (표 2 다시 자름 · 식 4 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
 planden2025_pybop_battery_model_parameterisation_design_optimisation	F1. PyBOP
+# ── 2026-12-21 듀엣 세션 (대피) · N-191 · inbox 파일 therrien2026_D1_main.pdf (정식본 9 쪽) + therrien2026_D1_SI.pdf (6 쪽) + 대조용 therrien2026_D1_preprint.pdf (arXiv v2 · 크롭에 안 씀) · 표 4 장 · 문단 20 장 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
+therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark	therrien2026_D1_
+therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark	OBELiX: a curated dataset of crystal structures
