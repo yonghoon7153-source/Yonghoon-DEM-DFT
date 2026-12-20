@@ -1,0 +1,700 @@
+{
+ "slug": "nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+  "I3. Sup) Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. XRD Characterization of the prepared samples a) HEBM LiNbO3. b) Commercial NCM811. Mechanochemically coated with dry route. c) bench-scale syn­ thesized NCM811. Mechanochemically coated via dry and ACN-assisted routes. 3",
+   "rotated_deg": 0,
+   "bbox": [
+    92.5,
+    417.2,
+    502.7,
+    721.3
+   ],
+   "w": 1710,
+   "h": 1268,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.918,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. SEM Analysis of a) Commercial LNO (pristine) and b) after HEBM for 1 h using 1.7 mm ZrO2 milling beads.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.5,
+    49.4,
+    502.7,
+    179.4
+   ],
+   "w": 1710,
+   "h": 543,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.153,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. a-d) SEM, and EDX mapping/spectra of BSS NCM 811 2.5 wt% LiNbO3 using HEBM with 10 mm ZrO2 milling beads. (Brightness was increased in Fig. 3c to enhance the visibility of Nb in black background). sample did not change. We will observe in the next section, that the particles' morphology affects their performance in a solid-state battery cell. sample Nr. 1 and 2, it can be observed that HEBM has considerably improved initial cell performance, especially in the first cycle we see ~48% improvement in initial discharge capacity. Several effects of high- energy ball milling may contribute to this enhancement: First, HEBM reduces the particle and agglomerate size of both the CAM and the solid electrolyte (as we can see in SEM images), which shortens solid-state Li+ diffusion pathways within the composite cathode. 2.7. The electrochemical performance of the various battery cell types Tr",
+   "rotated_deg": 0,
+   "bbox": [
+    92.5,
+    206.8,
+    502.7,
+    551.0
+   ],
+   "w": 1710,
+   "h": 1435,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.32,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. SEM/STEM images of the samples. a-b) SEM/STEM images of pristine commercial NCM811. c) STEM image of commercial NCM811 after HEBM. d) STEM images of pristine BSS NCM811. e) STEM images of dry high-energy ball milled LNO-coated BSS NCM811 (2.5 wt% LiNbO3) and f) ACN-assisted high-energy ball milled LNO-coated BSS NCM811 (2.5 wt% LiNbO3). and partially amorphize it as we have observed in XRD characterizations in Fig. 1. While moderate amorphization of CAM/sulfide electrolytes is known to be tolerable or even beneficial for interfacial contact owing to the solid electrolyte's favorable mechanical deformability, excessive structural damage to the CAM would be detrimental. The fact that the initial capacity increases substantially suggests that, under the applied milling conditions, the gains from enlarged contact area and improved homogeneity outweigh any losses from structural degra",
+   "rotated_deg": 0,
+   "bbox": [
+    93.0,
+    49.4,
+    502.3,
+    578.4
+   ],
+   "w": 1706,
+   "h": 2205,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.317,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Evaluation of the effect of HEBM, and areal capacity on high-capacity cell performance.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.4,
+    296.7,
+    235.1
+   ],
+   "w": 1106,
+   "h": 775,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.924,
+   "viewed": true
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Evaluation of the HEBM LiNbO3 effect on solid-state cell performance at different weight percents.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    532.3,
+    296.8,
+    721.3
+   ],
+   "w": 1106,
+   "h": 789,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.935,
+   "viewed": true
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Mechanochemical coating of BSS NCM811 in comparison to commercial 1 wt% LNO coated NCM811.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    536.6,
+    565.8,
+    721.3
+   ],
+   "w": 1106,
+   "h": 771,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.941,
+   "viewed": true
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. The Nyquist plots of the sample, and their corresponding electrical circuit model. a) Reference sample. b) HEBM sample with areal capacity of 14 mAh/cm2. c) 1.5 wt% LNO mixed sample. d) 5 wt% HEBM ground LNO. despite overnight drying under Ar, since ACN coordinates strongly to Li+ this cell configuration (Li-In | thiophosphate SE | NCM) by Koerver et al. and Ruhl et al. and are corroborated by the capacitance magnitudes: the high-frequency resistance R1 corresponds to the bulk of the solid elec­ trolyte; the nF-range elements (f ≥105 Hz) to grain-boundary transport in the SE (R2); the μF-range elements (102–104 Hz) to the SE/CAM interface (R3); and the mF-range low-frequency elements (f < 10 Hz) to the SE/anode interface (R4) [34–37]. and its complete removal at room temperature is difficult. Nitrile sol­ vents are known to chemically attack sulfide solid electrolytes: even trace",
+   "rotated_deg": 0,
+   "bbox": [
+    92.5,
+    49.4,
+    502.7,
+    392.3
+   ],
+   "w": 1710,
+   "h": 1430,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.91,
+   "viewed": true
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Cathode composite sample names, composition, and assisting materials/methods in preparation. Nr. Sample Sample weight ratio Assisting method/material NCM 811 LPSCl C65 LNO Hand mixed (pestle & mortar)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    48.0,
+    563.0,
+    232.0
+   ],
+   "w": 2205,
+   "h": 767,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "blank": 0.921,
+   "viewed": true,
+   "recrop": "2026-12-21 litdb-curator (듀엣): 자동 크롭이 쪽 전체 (표 + 본문 + 그림 1) 를 잡아 표만 다시 자름 — 300 dpi"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Fig. S-1. The schematic structure of the solid-state battery cells in this study.",
+   "bbox": [
+    138,
+    303,
+    474,
+    603
+   ],
+   "dpi": 300,
+   "src": "I3. Sup) Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 도구가 'Fig. S-1.' 꼴 캡션을 못 잡음",
+   "viewed": true,
+   "w": 1400,
+   "h": 1251
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S-1. The fitting parameters, and their error value for the measured solid-state cells according to their equivalent circuit model.",
+   "bbox": [
+    66,
+    66,
+    546,
+    690
+   ],
+   "dpi": 300,
+   "src": "I3. Sup) Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 도구가 'Table S-1.' 꼴 캡션을 못 잡음",
+   "viewed": true,
+   "w": 2000,
+   "h": 2600
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt",
+   "page": 2,
+   "file": "txt_p2_composite_routes_1_6.png",
+   "caption": "근거 문단: 복합양극 시료 1)–6) 조제 (1200 rpm · 10 min × 2 · LNO 1 h · 1.7 mm 볼) (본문 2쪽)",
+   "bbox": [
+    302.0,
+    509.2,
+    564.0,
+    747.9
+   ],
+   "w": 1093,
+   "h": 996,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt",
+   "page": 2,
+   "file": "txt_p2_materials_se_psd_emax_beads.png",
+   "caption": "근거 문단: LPSCl NEI d10/d50/d90 = 1/2/7 µm (인용 [26]) · Emax · 125 mL 통 · ZrO₂ 볼 1.7–10 mm (본문 2쪽)",
+   "bbox": [
+    302.0,
+    226.8,
+    564.0,
+    381.8
+   ],
+   "w": 1093,
+   "h": 612,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt",
+   "page": 2,
+   "file": "txt_p2_thick_14mah_target.png",
+   "caption": "근거 문단: 후막 · 14 mAh/cm² 목표 (본문 2쪽)",
+   "bbox": [
+    33.0,
+    215.7,
+    296.0,
+    381.2
+   ],
+   "w": 1097,
+   "h": 652,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt",
+   "page": 3,
+   "file": "txt_p3_mch_coating_procedure.png",
+   "caption": "근거 문단: 기계화학 LNO 코팅 절차 (전구체 1 h → NCM 10 min → 450 °C 3 h 건조실 → LPSCl 10 min) · ACN 회수 (본문 3쪽)",
+   "bbox": [
+    33.0,
+    236.0,
+    296.0,
+    411.9
+   ],
+   "w": 1097,
+   "h": 734,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_cell_fabrication_500mpa_loading.png",
+   "caption": "근거 문단: 셀 조립 500 MPa (양극 + SE) · 50 MPa (In/Li) · 200 mg · 100 mg SE · 14–28 mAh · 7–14 mAh/cm² · 'Batzer [28]' 오참조 (본문 4쪽)",
+   "bbox": [
+    33.0,
+    446.1,
+    296.0,
+    611.6
+   ],
+   "w": 1097,
+   "h": 691,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_eis_cycling_methods_fig1_misref.png",
+   "caption": "근거 문단: EIS (25 °C · 25 MPa · 0.1 Hz–8 MHz · 20 mV) · 사이클 (0.05–0.1 C · 2.7–4.2 V vs InLi) — 셀 그림을 'Fig. 1' 로 오참조 (본문 3쪽)",
+   "bbox": [
+    33.0,
+    152.9,
+    296.0,
+    297.4
+   ],
+   "w": 1097,
+   "h": 568,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_lno_80_500nm_partial_coverage.png",
+   "caption": "근거 문단: HEBM LNO 80–500 nm · Nb 분포 · '덮이지 않은 곳이 있다' (본문 4쪽)",
+   "bbox": [
+    302.0,
+    174.5,
+    564.0,
+    350.4
+   ],
+   "w": 1093,
+   "h": 720,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_nb_every_1um2_coverage_3pct.png",
+   "caption": "근거 문단: EDX 해상도 ≈1 µm · 'no micrometer-scale uncoated areas' · Nb 많은 영역 3 % (2.5–4.9 %) · 1.3 µm (본문 4쪽)",
+   "bbox": [
+    302.0,
+    341.9,
+    564.0,
+    559.7
+   ],
+   "w": 1093,
+   "h": 866,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_nb_map_image_analysis_method.png",
+   "caption": "근거 문단: Fiji Nb-Lα 지도 이진화 방법 (0.071 µm/px · σ 1.5 px · Otsu · ≥ 0.05 µm²) (본문 3쪽)",
+   "bbox": [
+    33.0,
+    330.7,
+    296.0,
+    423.0
+   ],
+   "w": 1097,
+   "h": 364,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_ncm_3_4um_hebm_100nm_bss_300nm.png",
+   "caption": "근거 문단: 상용 NCM 2 차 ≈3–4 µm · HEBM 뒤 < 100 nm · BSS ≈300 nm (본문 4쪽)",
+   "bbox": [
+    302.0,
+    551.1,
+    564.0,
+    747.9
+   ],
+   "w": 1093,
+   "h": 800,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt",
+   "page": 4,
+   "file": "txt_p4_xrd_lno_amorphized_samples_no4_5.png",
+   "caption": "근거 문단: HEBM 으로 LNO 비정질화 · 'samples No. 4 and 5' (표 1 로는 3 · 4) (본문 4쪽)",
+   "bbox": [
+    33.0,
+    634.7,
+    296.0,
+    706.1
+   ],
+   "w": 1097,
+   "h": 285,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt",
+   "page": 5,
+   "file": "txt_p5_hebm_48pct_improvement.png",
+   "caption": "근거 문단 (두 단 이음): HEBM '~48% improvement' · 세 원인 (입자 크기 · 접촉 면적 · 변형) (본문 5쪽)",
+   "bbox": [
+    [
+     33.0,
+     729.0,
+     296.0,
+     749.0
+    ],
+    [
+     302.0,
+     581.0,
+     565.0,
+     725.0
+    ]
+   ],
+   "w": 1097,
+   "h": 683,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 단이 넘어가는 문단이라 두 조각을 위아래로 이음 (점선) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt",
+   "page": 6,
+   "file": "txt_p6_hebm_24pct_decline_tradeoff.png",
+   "caption": "근거 문단 (두 단 이음): 원인 분리 불가 · 첫 사이클 감소 '~24%' · 맞교환 (본문 6쪽)",
+   "bbox": [
+    [
+     33.0,
+     702.0,
+     296.0,
+     750.0
+    ],
+    [
+     302.0,
+     618.0,
+     565.0,
+     721.0
+    ]
+   ],
+   "w": 1097,
+   "h": 640,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 단이 넘어가는 문단이라 두 조각을 위아래로 이음 (점선) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt",
+   "page": 7,
+   "file": "txt_p7_dry_mch_best_nr2_4.png",
+   "caption": "근거 문단: 건식 기계화학 코팅 '최고' · 'uncoated HEBM samples (Nr. 2 and 4)' · ACN ≈ 상용 (본문 7쪽)",
+   "bbox": [
+    302.0,
+    247.1,
+    564.0,
+    381.2
+   ],
+   "w": 1093,
+   "h": 524,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt",
+   "page": 7,
+   "file": "txt_p7_lno_mixing_blocking_180nm.png",
+   "caption": "근거 문단 (두 단 이음): 섞은 LNO 5 · 1.5 wt% · '0.5–1.5 wt%' · ≈180 nm · 결정질 LNO = 막는 상 · '한 자릿수' (본문 7쪽)",
+   "bbox": [
+    [
+     33.0,
+     276.0,
+     296.0,
+     523.0
+    ],
+    [
+     302.0,
+     48.0,
+     565.0,
+     140.0
+    ]
+   ],
+   "w": 1097,
+   "h": 1413,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 단이 넘어가는 문단이라 두 조각을 위아래로 이음 (점선) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt",
+   "page": 8,
+   "file": "txt_p8_acn_residual_attack.png",
+   "caption": "근거 문단: 잔류 ACN 이 LPSCl 공격 · 모세관 응집 · 분리 불가 (본문 8쪽)",
+   "bbox": [
+    33.0,
+    423.0,
+    296.0,
+    590.0
+   ],
+   "w": 1097,
+   "h": 697,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt",
+   "page": 8,
+   "file": "txt_p8_eis_44_13_ohm_15_28_ohm.png",
+   "caption": "근거 문단: '한 자릿수' 감소 · R2 44 → 13 Ω · R3 15.1 → 28.2 Ω '단조' (본문 8쪽)",
+   "bbox": [
+    302.0,
+    496.2,
+    564.0,
+    703.5
+   ],
+   "w": 1093,
+   "h": 843,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt",
+   "page": 8,
+   "file": "txt_p8_eis_assignment_scheme.png",
+   "caption": "근거 문단 (두 단 이음): EIS 배정 — nF ≥ 10⁵ Hz = R2 입계 · µF 10²–10⁴ Hz = R3 SE/CAM · mF < 10 Hz = R4 SE/음극 (본문 8쪽)",
+   "bbox": [
+    [
+     33.0,
+     697.0,
+     296.0,
+     749.0
+    ],
+    [
+     302.0,
+     423.0,
+     565.0,
+     505.0
+    ]
+   ],
+   "w": 1097,
+   "h": 549,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 단이 넘어가는 문단이라 두 조각을 위아래로 이음 (점선) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt",
+   "page": 9,
+   "file": "txt_p9_ai_assistance_declaration.png",
+   "caption": "근거 문단: AI 도구 사용 고지 (언어 · 셀 그림 · EDX Nb-Lα 점 지도 분석) (본문 9쪽)",
+   "bbox": [
+    33.0,
+    675.9,
+    296.0,
+    736.8
+   ],
+   "w": 1097,
+   "h": 255,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt",
+   "page": 9,
+   "file": "txt_p9_conclusion_first_48pct.png",
+   "caption": "근거 문단: 결론 첫째 — '~48% relative to the hand-mixed reference' · '~24%' (본문 9쪽)",
+   "bbox": [
+    33.0,
+    90.1,
+    296.0,
+    234.7
+   ],
+   "w": 1097,
+   "h": 568,
+   "dpi": 300,
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) · 이웃 줄 조각 잘라냄",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S1 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p4"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "I3. Sup) Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
