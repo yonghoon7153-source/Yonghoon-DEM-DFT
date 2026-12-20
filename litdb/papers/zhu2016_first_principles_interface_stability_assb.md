@@ -747,7 +747,7 @@ figure-read ≈ (meV per non-Li atom)
 - **code / version**: VASP (판 미기재) · PAW.
 - **functional**: PBE (GGA). vdW 언급 없음.
 - **k-points / ecut**: *"consistent with the parameters used in the Materials Project"* — 수치 미기재.
-- **DFT+U · 보정**: MP 의 보정 스킴 (산화물 · 전이금속 산화물 · 기체 O₂ · N₂ · F₂ · refs 16, 17 = Jain 2011 GGA/GGA+U 혼합 · Wang 2006). 값 미기재.
+- **DFT+U · 보정**: MP 의 보정 스킴 (산화물 · 전이금속 산화물 · 기체 O₂ · N₂ · F₂ · refs 16, 17 = Jain 2011 GGA/GGA+U 혼합 · Wang 2006). 값 미기재. (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21)
 - **에너지 출처**: 대부분 Materials Project DB (2015 년 판 · 판 번호 미기재). MP 에 없는 물질만 자체 DFT.
 - **구조**: LGPS = MP-696138 (실험 구조에서 정렬 · hull 위 21 meV/atom) · Li₃PS₄ = γ 상 Pmn2₁ 기반 바닥상태를 Li–P–S 상도에 추가 · LLZO = 입방 (정방상과 에너지 비슷하다고 봄) · LLTO Li₀.₃₃La₀.₅₆TiO₃ · LATP Li₁.₃Al₀.₃Ti₁.₇(PO₄)₃ · Li₂PO₂N 결정 (ref 29) 을 Li–P–O–N 에 추가 · LCO = MP-24850 · L₀.₅CO = MP-762036 (층상 최저).
 - **무질서 처리**: 이 논문에는 절차 서술이 없다 (2015 편에 있음). LiPON 은 구조 없이 hull 혼합물.

@@ -87,7 +87,7 @@
 | 항목 | 값 |
 |---|---|
 | code | **VASP** |
-| functional | **GGA-PBE** + **DFT+U**(Dudarev): **Ni U=6.2, J=0** / **Zr U=5, J=1 eV** (vdW 보정 언급 없음) |
+| functional | **GGA-PBE** + **DFT+U**(Dudarev): **Ni U=6.2, J=0** / **Zr U=5, J=1 eV** (vdW 보정 언급 없음) (Ni 6.2 = MP 기본값 · 인쇄된 출처 예: `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo` Table I · II · 2026-12-21) |
 | pseudo | **PAW** |
 | ecut | **520 eV** |
 | k-points | **3×3×1**(이완) / **9×9×3**(전자구조), Monkhorst–Pack |

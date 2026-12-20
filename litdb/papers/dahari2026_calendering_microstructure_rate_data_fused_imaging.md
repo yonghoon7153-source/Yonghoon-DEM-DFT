@@ -49,7 +49,7 @@
 > - TauFactor 2 = Kench, Squires, Cooper, *JOSS* 8(88):5358, 2023 [19]
 > - 생성 AI 미세구조 최적화 (CBD 10 % 규칙의 출처) = Kench et al., *Matter* 7(12):4260–4269, 2024 [20]
 > - 경사 기반 표면적 = Daubner & Nestler, *J. Electrochem. Soc.* 171(12):120514, 2024 [11]
-> - PyBOP = Planden et al., *JOSS* 10(116):7874, 2025 [30]
+> - PyBOP = Planden et al., *JOSS* 10(116):7874, 2025 [30] → `planden2025_pybop_battery_model_parameterisation_design_optimisation` (2026-12-21)
 >
 > 🎤 관련 발표: 확인하지 못했다. 이번 실행은 `litdb/talks/*` 인입 대기열을 볼 수 없으니 메인 세션이 확인한다.
 

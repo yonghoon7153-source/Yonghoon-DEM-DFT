@@ -17,7 +17,7 @@
 > elements: Li, Cu, S
 > methods: DFT, AIMD, MD, MLIP, LOBSTER, DOS, PDOS, Bader
 
-> 🔗 **관련**: `gao2024_cu_i_codoped_li2s_redox_kinetics` (이 논문 ref 10 · Cu⁺ + I⁻ 공도핑 Li₂S — CuI 로 넣음 ↔ 이 논문은 CuS 로 넣음 · 두 Rietveld 의 4b 점유가 크게 다름 §7c) · `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` (Li₂S 4b 침입 Li · 결함 형성 에너지의 Δμ_Li 손잡이 §7c) · `hong2026_high_valence_cation_lattice_expansion_li2s_cathode` · `wang2026_dual_conductivity_li2sexs1x_cathode` (Li₂S 양극 도핑 트랙 문헌 셋 · §J-107 · §J-109) · `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` (같은 묶음 B2b · Pan 2023 Li₂S–PI₃ 이중 도핑 · TOF 중성자 공공 정련 · §J-129)
+> 🔗 **관련**: `gao2024_cu_i_codoped_li2s_redox_kinetics` (이 논문 ref 10 · Cu⁺ + I⁻ 공도핑 Li₂S — CuI 로 넣음 ↔ 이 논문은 CuS 로 넣음 · 두 Rietveld 의 4b 점유가 크게 다름 §7c) · `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` (Li₂S 4b 침입 Li · 결함 형성 에너지의 Δμ_Li 손잡이 §7c) · `hong2026_high_valence_cation_lattice_expansion_li2s_cathode` · `wang2026_dual_conductivity_li2sexs1x_cathode` (Li₂S 양극 도핑 트랙 문헌 셋 · §J-107 · §J-109) · `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` (같은 묶음 B2b · Pan 2023 Li₂S–PI₃ 이중 도핑 · TOF 중성자 공공 정련 · §J-129) · **대조 문서**: `comparison_vs_ours.md` [Miura25CuS] · §J-128 (2026-12-21).
 
 > **저자**: **Akira Miura\*** (Hokkaido Univ.) · Yi-Ting Cheng (Univ. of Minnesota) · Takenaka Masahiro (Konan Univ.) · Yusuke Nambu (Kyoto Univ. 원자로 · JST FOREST) · Shunsuke Sasaki (Nantes Univ. · IMN) · Masanori Nagao (Univ. of Yamanashi) · Takato Mitsudome (Osaka Univ.) · Yuta Fujii · Kiyoharu Tadanaga (Hokkaido) · Nobuya Machida (Konan) · **Christopher J. Bartel\*** (Univ. of Minnesota). 교신 Miura · Bartel. 계산 = Minnesota (Cheng · Bartel · MSI 계산 자원) · 실험 = 일본 쪽 (감사의 글 p.8527).
 >

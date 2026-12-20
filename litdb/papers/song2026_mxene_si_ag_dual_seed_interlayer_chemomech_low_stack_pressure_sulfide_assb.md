@@ -436,6 +436,7 @@
 
 ## 🔗 관련 카드
 
+- (2026-12-21 전수조사) [`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`](lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb.md) — 같은 교신 (Soojin Park) 의 근상온 황화물 Li 금속 ASSB · [`palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free`](palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free.md) — 저압 무저장 (DEM §I-42).
 - [`kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode`](kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode.md) — 본 카드 (깊이 · 주제) · operando ΔP/Q 의 짝.
 - [`lee2020_silver_carbon_composite_anode_all_solid_state_li_metal`](lee2020_silver_carbon_composite_anode_all_solid_state_li_metal.md) — ref [4] · Ag 이동의 원전 관찰.
 - [`xie2024_agc_buffer_layer_lithiation_delithiation_mechanism`](xie2024_agc_buffer_layer_lithiation_delithiation_mechanism.md) — ref [21].

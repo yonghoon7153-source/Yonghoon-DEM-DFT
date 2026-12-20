@@ -11,7 +11,7 @@
 > ⚠ 저자진 자체는 신뢰도가 높다 — **MACE 를 만든 그룹 본인들**(Batatia = MACE 제1저자, Csányi = 교신)이고
 > 이 논문에서 구현한 세 기능이 **MACE 3.15+ 본체에 이미 들어가 있다**. 즉 "제안"이 아니라 "출시된 코드의 설명서"에 가깝다.
 
-> 🔗 **왜 이 편인가 (2026-09-09 인입 맥락).** 같은 날 들어온 UQ 3편
+> 🔗 **왜 이 편인가 (2026-09-09 인입 맥락).** 같은 날 들어온 UQ 3편 (2026-12-21: 같은 Li₆PS₅Cl 미세조정 표적의 망각 인지 미세조정 = `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` §J-124)
 > (`grasselli2025_uncertainty_era_ml_atomistic` · `imbalzano2021_committee_uq_md_thermodynamic_averages` ·
 > `kurniawan2025_comparative_ensemble_uq_nnip`)이 공통으로 남긴 막다른 골목 —
 > **Grasselli 식 (27) 이 M ≥ 4 를 요구하는데 우리 이종 committee 는 M = 3 이고, UMA 는 단일

@@ -155,7 +155,7 @@ ASSLMB 에서 고체 전해질의 강성이 전극 부피변화를 풀어 주지
 | 118 | Shi, T.; … Ceder, G. Characterization of Mechanical Degradation in an All-Solid-State Battery Cathode. J. Mater. Chem. A 2020, 8, 17399–17404 | 접촉 손실 vol % · 300 MPa 재가압 회복 (정본 카드 없음) |
 | 109 | Zheng, X.; … Unravelling Electro-Chemo-Mechanical Interplay in Layered Oxide Cathode Degradation in Solid-State Batteries. Sci. Adv. 2025, 11, eady7189 | TXM 균열 부피 · LNO 코팅 |
 | 50 · 85 | Farzanian, S.; … Tu, Q.H. Mechanical Investigations of Composite Cathode Degradation in All-Solid-State Batteries. ACS Appl. Energy Mater. 2023, 6, 9615–9623 | E < 20 GPa 수용 · 로딩 > 50 vol % |
-| 185 | Moradi, S.; Zahiri, B.; Braun, P.V. Cathode Chemomechanics Controls Li Metal Solid-State Battery Performance under Low Stack Pressures. Nat. Commun. 2025, 16, 9266 | 결정 방향으로 양극 응력 부호 제어 |
+| 185 | Moradi, S.; Zahiri, B.; Braun, P.V. Cathode Chemomechanics Controls Li Metal Solid-State Battery Performance under Low Stack Pressures. Nat. Commun. 2025, 16, 9266 | 결정 방향으로 양극 응력 부호 제어 → `moradi2025_cathode_chemomechanics_textured_lco_li_metal_voiding_low_stack_pressure` |
 | 184 | Oh, H.; … Lee, Y.M.; et al. Bimodal Composite Cathodes Advancing the Chemo-Mechanical Integrity and Kinetics for All-Solid-State Batteries. ACS Energy Lett. 2026, 11, 2103–2114 | 정본 카드 있음 (`oh2026_bimodal_composite_cathode`) |
 
 ## 원문 대조 기록 (2026-10-13)

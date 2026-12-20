@@ -393,7 +393,7 @@ Materials Project 의 67,062 개 물질을 LSPS 와 짝지어 화학 (닫힌계)
 
 ## 8. DFT/계산 방법 ★
 
-- **code / version**: **새 DFT 계산 없음.** 에너지 전량이 Materials Project 의 기존 계산이다 (ref [30] Jain 2013 · ref [33] Jain 2011). hull · pseudo-binary 는 pymatgen (ref [35]) + 자체 코드 (원소 집합 순회 · 이진 탐색). 코드 공개 언급 없음.
+- **code / version**: **새 DFT 계산 없음.** 에너지 전량이 Materials Project 의 기존 계산이다 (ref [30] Jain 2013 · ref [33] Jain 2011). hull · pseudo-binary 는 pymatgen (ref [35]) + 자체 코드 (원소 집합 순회 · 이진 탐색). 코드 공개 언급 없음. (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21)
 - **functional (+vdW)**: 본문에 없다 (n/a). MP 표준 설정을 그대로 물려받는다 (✎ 추정: PBE GGA / GGA+U 혼합 + MP 보정 — 2019 년 초 시점이라 지금의 MP2020 보정이 아니다).
 - **pseudo / PAW · k-points · ecut · supercell**: 본문에 없다 (n/a · MP 설정).
 - **DFT+U**: 본문에 없다 (n/a · MP 설정).

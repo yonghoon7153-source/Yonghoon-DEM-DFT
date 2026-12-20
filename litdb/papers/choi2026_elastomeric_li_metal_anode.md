@@ -146,7 +146,7 @@ Ni-PDMS; TREN/C-Ni-PDMS=거기에 TREN SAM 추가(최종); N/P=음극/양극 용
   추가: **N/P≈1.7 lean-Li**(LFP 7.83 mg cm⁻², Li 2 mAh cm⁻²) 가혹조건 검증.
 - **파우치셀:** TREN/C-Ni-PDMS에 Li 사전도금 10 mAh cm⁻² → LFP(17.1 mg cm⁻², ~2.9 mAh cm⁻²) double-stack.
 - **DFT(SI):** **VASP 5.4.4, PAW-PBE + DFT-D3, cutoff 400 eV, (2×2×1) k-mesh, EDIFF 1e−4 eV·force 0.05 eV/Å,
-  GGA+U(Ni U=6.2 eV)**, Ni(OH)₂/TREN-Ni(OH)₂ 슬랩 위 흡착에너지·CDD; **VASPsol** 암시적 용매(DME/DOL ε=7.17).
+  GGA+U(Ni U=6.2 eV)**, Ni(OH)₂/TREN-Ni(OH)₂ 슬랩 위 흡착에너지·CDD; **VASPsol** 암시적 용매(DME/DOL ε=7.17). (Ni 6.2 = MP 기본값 · 인쇄된 출처 예: `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo` Table I · II · 2026-12-21)
 - **COMSOL Multiphysics 6.3:** Tertiary Current Distribution(electroneutrality) — 오목 캐비티 형상이 전해질
   전류밀도분포에 미치는 영향(Fig 3c).
 

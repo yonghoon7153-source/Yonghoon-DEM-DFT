@@ -43,7 +43,7 @@
 
 ## 4. DFT/계산 방법 ★ (방법론 형식화 — 최우선)
 - **code**: VASP, PAW, **PBE(GGA)**. cutoff·k-point 밀도는 **"Materials Project와 일관"**(수치 명시 없음 — MP 표준 520 eV·k-density 상속으로 읽음).
-- **에너지 보정**: 산화물·전이금속·기체 분자에 **MP 보정 스킴**(refs 18–19 = Wang 2006 GGA+U 산화에너지 + Jain 2011 GGA/GGA+U 혼합) 적용. ⚠ **2015년 세대 보정** — MP2020 음이온(S) 보정 이전 (→ §7 우리와의 onset 차이의 근원).
+- **에너지 보정**: 산화물·전이금속·기체 분자에 **MP 보정 스킴**(refs 18–19 = Wang 2006 GGA+U 산화에너지 + Jain 2011 GGA/GGA+U 혼합) 적용. ⚠ **2015년 세대 보정** — MP2020 음이온(S) 보정 이전 (→ §7 우리와의 onset 차이의 근원). (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21)
 - **데이터 소스**: 대부분 **MP 데이터베이스**(ref 20)에서 소환; MP에 없는 물질만 자체 DFT (실험 구조 기반).
 - **무질서 처리**: 무질서 점유 구조는 **50–60개 배열 샘플 → 최저에너지 배열을 GS로**(Mo 2012 LGPS 방법 + He/Mo 2015 NBT 방법, SI refs 12–13). LLTO는 실험구조(Fourquet 1996)에서 ordering.
 - **(SI 실물 신규) Li₃PS₄ 다형 선택**: **Pmn2₁ γ-Li₃PS₄**(Homma 2011)가 다형 중 최저에너지로 판정되어 **Li–P–S 조성 상도에 명시적으로 추가**됨. → Li–P–S 계 전체(LGPS·Li₇P₃S₁₁·**LPSCl**·Li₇P₂S₈I)의 hull 경계가 이 γ 엔트리에 의존. 우리 MP-2026 hull은 Li₃PS₄ 다형 세트가 다르므로 **산화 onset 차이의 후보 원인 하나가 여기**(§18d).

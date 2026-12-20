@@ -42,7 +42,7 @@ MAE 도 같은 정의 (Cartesian 성분) 다. ⇒ **이 리뷰의 표와 우리 
    `Table 2` 에서 우리 엔진에 가장 가까운 것은 **Orb-v3 (conservative inf OMat)** — **같은 OMat24 코퍼스 · 같은 보존력 (conservative)**
    이지만 **아키텍처가 다르다**. ⇒ *"리뷰가 UMA 를 검증했다"* 고 읽으면 안 된다.
 2. **수치 대부분은 리뷰 재인용이다.** 리뷰가 직접 만든 수치는 `Table 2` · `Table 3` 뿐이고, 나머지 (`Table 1` · `Table 4` · `Table 5`,
-   reEWC 의 MPE/MAPE, 전해질 · LLZO · BaTiO₃ 응용값) 는 원전 확인 전이다.
+   reEWC 의 MPE/MAPE, 전해질 · LLZO · BaTiO₃ 응용값) 는 원전 확인 전이다. (2026-12-21: reEWC MPE/MAPE 는 원전과 같음 확인 — `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` L117–118 · §J-124)
 
 이 리뷰의 뼈대 = **신뢰성 병목 셋** — 우리 관행 셋과 1:1 로 맞물린다 (§7):
 

@@ -13,7 +13,7 @@
 > **서지**: arXiv:**2512.17933v2** [physics.comp-ph] · **11 Jun 2026** (v2 날짜 · 왼쪽 여백 인쇄 p.1) · 학술지 · 권 · 쪽 · DOI **없음** (프리프린트) · v1 날짜는 PDF 에 없음 [미확인] — arXiv 번호 앞 네 자리 2512 = 2025-12 첫 등록으로 읽어 slug 해를 2025 로 했다 [카드 추론 · 번호 관례].  글 꼴 (Statement of need · State of the field · Software design · Research impact statement · AI usage disclosure) 은 소프트웨어 학술지 투고 꼴이지만 **어느 학술지인지 원문이 안 밝힌다** [미확인].
 > **코드 · 판**: BattMo (MATLAB) — **판 번호 · 라이선스 · 저장소 보존 DOI 를 원문이 안 적는다** [미확인] · 문서 · 예제 목록 웹 주소 둘 (p.4 · `txt_p4_examples.png`) — **열지 않았다** (1저자가 주면 판 · 라이선스를 대조).
 > **연구비 (p.5)**: EU IntelLiGent (101069765) · HYDRA (875527) · BIG-MAP (957189) · BATMAX (101104013) · DigiBatt (101103997) [인쇄].
-> **짝 카드**: F1 PyBOP (Planden 외 2025 JOSS · N-193 · 같은 묶음에서 다른 에이전트가 작성 중) — 이 논문 ref [14] 로 인용되고 §2 에서 "PyBaMM 의 보정 · 최적화는 외부 패키지 PyBOP" 로 대비된다.
+> **짝 카드**: F1 PyBOP (Planden 외 2025 JOSS · N-193 · 카드 [`planden2025_pybop_battery_model_parameterisation_design_optimisation`](planden2025_pybop_battery_model_parameterisation_design_optimisation.md)) — 이 논문 ref [14] 로 인용되고 §2 에서 "PyBaMM 의 보정 · 최적화는 외부 패키지 PyBOP" 로 대비된다.
 > **그림 · 크롭**: `litdb/figures/raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox/` 19 장 (그림 2 · 표 1 · 문단 16) · 전부 눈으로 확인.
 
 ---

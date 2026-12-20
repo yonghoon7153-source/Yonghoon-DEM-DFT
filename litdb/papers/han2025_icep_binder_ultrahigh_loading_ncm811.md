@@ -196,7 +196,7 @@ Raman: 532 nm Nd:YAG. EELS ΔE 정의: O K pre-edge ≈528 eV ↔ main-edge ≈5
 | **수렴 기준** | 에너지 **2 × 10⁻⁵ eV/atom** · 힘 **0.05 eV/Å** · 응력 **0.1 GPa** · 변위 **2 × 10⁻³ Å** · SCF **2 × 10⁻⁶ eV/atom** | SI |
 | **컷오프** | **300 eV** | SI |
 | **k-point** (Monkhorst–Pack) | **LiNiO₂ 단위셀 최적화 6 × 6 × 1** / **NCM811 (001) 표면 기하최적화 1 × 1 × 1 (Γ-only)** | SI ref [5] |
-| **DFT+U** | **Ni 6.0 · Co 3.4 · Mn 3.9 eV** (d 오비탈 국소화) | SI ref [6] = Jain et al. 2011 (MP GGA/GGA+U 혼합) |
+| **DFT+U** | **Ni 6.0 · Co 3.4 · Mn 3.9 eV** (d 오비탈 국소화) | SI ref [6] = Jain et al. 2011 (MP GGA/GGA+U 혼합) (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21) |
 | **AIMD/MD** | **없음** (0 K 정적 최적화만) | SI 전수 검색 0건 |
 | **dipole correction** | **언급 없음** | SI 검색 0건 |
 | **자기 배열 (FM/AFM)** | **언급 없음** | SI 검색 0건 |

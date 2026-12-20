@@ -580,6 +580,132 @@
    "viewed": true,
    "viewed_how": "2026-12-18 litdb-curator (듀엣): 재크롭 뒤 Read — 13 장 하나씩 + 위·아래 가장자리 모음 (잘림 · 이웃 줄 조각 없음 확인)",
    "recrop": "2026-12-18 litdb-curator (듀엣) 재크롭: 손 bbox 가 글줄보다 약 1.5–2.7 pt 아래로 밀려 첫 줄 윗부분이 잘리고 아래 이웃 줄 윗부분이 들어갔음 — PyMuPDF 글줄 좌표 + 흰 픽셀 행으로 위·아래를 온 줄 경계에 다시 자름 (같은 300 dpi · 폭 1017 px · 이전 bbox [313.0, 61.3, 557.0, 107.0]) · 아래끝을 'images.' 줄까지 늘림 (캡션이 말하는 '장벽 = 이웃 image 간 최대 상승' 문장이 빠져 있었음)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p2-lacoo3-specific-case",
+   "page": 2,
+   "file": "txt_p2_lacoo3_specific_case.png",
+   "caption": "본문 p.2: 이 틀은 LaCoO₃ 하나의 형성 기작을 보는 사례 연구 (선택성 아님) · 다른 상은 기준 환경을 다시 정해야",
+   "bbox": [
+    50,
+    672.8,
+    293,
+    756.1
+   ],
+   "w": 1013,
+   "h": 338,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p5-negative-dv-few-cases",
+   "page": 5,
+   "file": "txt_p5_negative_dV_few_cases.png",
+   "caption": "본문 p.5: 음의 ΔV 경로는 '몇 경우뿐' 이지만 장벽이 유난히 낮다",
+   "bbox": [
+    314,
+    426.4,
+    557,
+    493.8
+   ],
+   "w": 1013,
+   "h": 278,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p6-10mev-20ns",
+   "page": 6,
+   "file": "txt_p6_10meV_20ns.png",
+   "caption": "본문 p.6: 20 ns 뒤 3 · 4 GPa 가 0 · 2 GPa 보다 ≈ 10 meV/atom 낮다",
+   "bbox": [
+    50,
+    634.7,
+    293,
+    690.9
+   ],
+   "w": 1013,
+   "h": 231,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p6-la-energy-o-volume",
+   "page": 6,
+   "file": "txt_p6_la_energy_o_volume.png",
+   "caption": "본문 p.6: 부피 감소는 O · 에너지 감소는 La 가 주로 · Co 는 조금 불안정 · O 는 조금 안정",
+   "bbox": [
+    314,
+    657.1,
+    557,
+    722.2
+   ],
+   "w": 1013,
+   "h": 275,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p7-conclusion-strategies",
+   "page": 7,
+   "file": "txt_p7_conclusion_strategies.png",
+   "caption": "본문 p.7: 처방 셋 (La 환경 도핑 안정화 · 계면층 · 압력 · 부피 구동 핵생성을 줄이는 공정)",
+   "bbox": [
+    314,
+    519.0,
+    557,
+    586.0
+   ],
+   "w": 1013,
+   "h": 276,
+   "dpi": 300,
+   "src": "20. SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "si-p3-figs3-caption",
+   "page": 3,
+   "file": "txt_si_p3_figS3_caption.png",
+   "caption": "SI p.3: Fig. S3 캡션 — [100] 이 섞임과 배위수 변화가 가장 강하다고 적음 (그림의 배위수 감소폭과 어긋남 · 카드 §10-14)",
+   "bbox": [
+    70,
+    415.3,
+    542,
+    502.5
+   ],
+   "w": 1968,
+   "h": 364,
+   "dpi": 300,
+   "src": "20. Sup SE cathode secondary phase MLIP.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣 · 보강): 카드 §3.5 · Q&A 가 근거로 쓰는 문단을 손으로 잘랐다 (PyMuPDF 글줄 좌표 → 위 · 아래 7 pt 여유로 그린 뒤 줄 경계 가까운 빈 픽셀 행에서 자름)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator (듀엣 · 보강): 한 장씩 원해상도로 Read · 첫 판 5 장에 이웃 줄 조각이 있어 다시 자름 · 위 · 아래 가장자리 행 픽셀 검사로 잘림 · 조각 없음 확인"
   }
  ],
  "missing_labels": [],

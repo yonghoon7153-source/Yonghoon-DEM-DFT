@@ -118,7 +118,7 @@
 
 | 항목 | 2024년 논문에서 확인되는 조건 |
 |---|---|
-| 전자 구조 | VASP, PAW, GGA-PBE, 평면파 cutoff **520 eV**, Monkhorst–Pack **3×3×3**. Ni U/J = **6.2/0 eV**, Zr U/J = **5/1 eV**; 힘 **0.001 eV/Å 미만**까지 원자 이완. spin-up/down pDOS는 **9×9×9** [인쇄 p.3 §2.4]. pDOS용 조밀망을 NEB 전용 망으로 인용하지 않는다. |
+| 전자 구조 | VASP, PAW, GGA-PBE, 평면파 cutoff **520 eV**, Monkhorst–Pack **3×3×3**. Ni U/J = **6.2/0 eV**, Zr U/J = **5/1 eV**; 힘 **0.001 eV/Å 미만**까지 원자 이완. spin-up/down pDOS는 **9×9×9** [인쇄 p.3 §2.4]. pDOS용 조밀망을 NEB 전용 망으로 인용하지 않는다. (Ni 6.2 = MP 기본값 · 인쇄된 출처 예: `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo` Table I · II · 2026-12-21) |
 | 계면 | 실험의 Mn·Co까지 넣은 NMC811이 아니라 LNO: Li **20**, Ni **20**, O **40**, 서로 마주보는 **(104)** 표면 사이 **10 Å** [인쇄 p.3; Fig. 5d,e, Fig. S6a]. “White ZrO₂ and black ZrO₂−x coating layers were formed on the truncated (104) surface of LiNiO₂ as a model system.”(p.7). 10 Å는 실측 막 두께가 아니다. |
 | 코팅재 | WZO 결정 **P4₂/nmc**, Zr **18**·O **36**; BZOx 비정질, Zr **18**·O **24** [인쇄 p.3]. [카드 산술] BZOx 모형 O/Zr = 24/18 = 4/3, 명목 x = 2 − 4/3 = 2/3. 비교 셀 기준 산소수 차 (36−24)/36 = 1/3. 합성 분말의 결함 분율 측정값이 아니다. |
 | Li 장벽 | climbing-image NEB, **셀 매개변수·부피 고정** [인쇄 p.3]. Fig. 3g의 side/top 도식에서 1·3은 Zr–O 배위 다면체 사이 안정 자리, 2는 안장점; BZOx에서는 O 결함 자리가 경로 중간에 위치 [인쇄 p.5 캡션, p.6 본문]. Fig. 3h의 가로축은 **정규화 반응좌표**, 세로축 eV. 실제 홉 길이·방향별 장벽 분포는 주지 않는다. |

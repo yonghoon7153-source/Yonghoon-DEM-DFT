@@ -18,7 +18,7 @@
 
 > elements: Li, P, S, Cl
 > methods: DFT, AIMD, MD, MLIP
-> 🔗 **관련**: `deklerk2016_diffusion_site_disorder_argyrodite` (ref 27 · doublet · intracage · intercage 세 홉의 원전 — 이 논문의 기전 이름이 여기서 옴) · `deiseroth2008_li6ps5x_argyrodite_high_li_mobility` (ref 26 · 실험 a = 9.859 Å — 이 논문 격자와 견줄 기준) · `he2018_statistical_variances_diffusional_aimd` (ref 12 · Einstein · MSD 통계 오차 — 이 논문 오차 막대는 맞춤 오차뿐) · `kamaya2011_lgps_lithium_superionic_conductor` (ref 7) · `gao2027_mechanical_strain_li_transport_lpscl_aimd_bif` (인용 안 됨 · 같은 질문 '격자를 늘이면 LPSCl Li 가 빨라지나' 의 변형률 판 · 1000 K AIMD) · `cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse` (인용 안 됨 · 정수압으로 격자를 줄이면 σ ↓ · 같은 방향) · `jun2022_argyrodite_ion_cage_size_descriptor` (인용 안 됨 · cage 크기 기술자 — 이 논문의 '공간이 넓으면 intercage' 해석과 같은 축) · `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` (인용 안 됨 · 격자 무름 ↔ 전도) · `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` (인용 안 됨 · 이 논문이 빠뜨린 S/Cl 자리 무질서가 superionic 의 열쇠라는 쪽) · `baer2026_li_metal_argyrodite_interface_stability_transport` (인용 안 됨 · 같은 LPSCl MLIP 확산) · `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` (인용 안 됨 · LPSCl 표면 에너지 · 끝맺음 — 이 논문 슬랩 끝맺음 선택과 대조) · `ohno2020_interlab_ionic_conductivity_argyrodite` (인용 안 됨 · 실험 σ 기관 간 흩어짐 — 이 논문의 '실험 1.1×10⁻³–6.0×10⁻⁵ S/cm' 범위의 실험 쪽 근거)
+> 🔗 **관련**: `deklerk2016_diffusion_site_disorder_argyrodite` (ref 27 · doublet · intracage · intercage 세 홉의 원전 — 이 논문의 기전 이름이 여기서 옴) · `deiseroth2008_li6ps5x_argyrodite_high_li_mobility` (ref 26 · 실험 a = 9.859 Å — 이 논문 격자와 견줄 기준) · `he2018_statistical_variances_diffusional_aimd` (ref 12 · Einstein · MSD 통계 오차 — 이 논문 오차 막대는 맞춤 오차뿐) · `kamaya2011_lgps_lithium_superionic_conductor` (ref 7) · `gao2027_mechanical_strain_li_transport_lpscl_aimd_bif` (인용 안 됨 · 같은 질문 '격자를 늘이면 LPSCl Li 가 빨라지나' 의 변형률 판 · 1000 K AIMD) · `cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse` (인용 안 됨 · 정수압으로 격자를 줄이면 σ ↓ · 같은 방향) · `jun2022_argyrodite_ion_cage_size_descriptor` (인용 안 됨 · cage 크기 기술자 — 이 논문의 '공간이 넓으면 intercage' 해석과 같은 축) · `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` (인용 안 됨 · 격자 무름 ↔ 전도) · `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` (인용 안 됨 · 이 논문이 빠뜨린 S/Cl 자리 무질서가 superionic 의 열쇠라는 쪽) · `baer2026_li_metal_argyrodite_interface_stability_transport` (인용 안 됨 · 같은 LPSCl MLIP 확산) · `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` (인용 안 됨 · LPSCl 표면 에너지 · 끝맺음 — 이 논문 슬랩 끝맺음 선택과 대조) · `ohno2020_interlab_ionic_conductivity_argyrodite` (인용 안 됨 · 실험 σ 기관 간 흩어짐 — 이 논문의 '실험 1.1×10⁻³–6.0×10⁻⁵ S/cm' 범위의 실험 쪽 근거) · (2026-12-21 전수조사) `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` (질서 Li₆PS₅Cl · PBE 학습 MLIP-MD · D · Ea — 같은 양 · §J-126).
 
 > **저자**: **Zicun Li** (a, b) · Jianxing Huang (c) · **Xinguo Ren\*** (b) · **Jinbin Li\*** (a) · **Ruijuan Xiao\*** (b) · Hong Li (b) — a 남경항공항천대 (NUAA) 물리 · b 중국과학원 물리연구소 (IOP · Beijing National Laboratory for Condensed Matter Physics) · c 샤먼대 (iChEM). 교신 세 사람 (정식본 p1 별표는 Xiao 에만 붙고, 이메일 줄과 SI p1 은 Ren · J. Li · Xiao 셋 — 표지 오탈자). 기여 (CRediT · p6): Z. Li 원고 · 자료 · Huang 소프트웨어 · 방법 · Ren 소프트웨어 · 과제 · J. Li · H. Li 착상 · Xiao 방법 · 착상.
 >
@@ -237,7 +237,7 @@ ABACUS (PBE · NAO DZP · SG15) 자료로 DP-GEN 21 반복 학습한 Li–P–S�
 
 ### 7c. 진짜 차이인가 방법 인공물인가
 
-- 격자 +2.4 % (같은 PBE) 는 **기저 · 의사퍼텐셜 인공물** 로 설명될 크기 [카드 해석]. 이 논문 '10.279 Å 고정 격자' 를 우리 셀 크기의 문헌 근거로 쓰지 않는다.
+- 격자 +2.4 % (같은 PBE) 는 **기저 · 의사퍼텐셜 인공물** 로 설명될 크기 [카드 해석]. 이 논문 '10.279 Å 고정 격자' 를 우리 셀 크기의 문헌 근거로 쓰지 않는다. ⚠ **해석 낮춤 (2026-12-21 전수조사)**: 평면파 VASP PBE 만으로도 Li₆PS₅Cl a = 9.940 (a+q P1 이완) – 10.246 Å (F-43m) 이 나온다 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L39 · Table IV) — 격자 차는 기저 · 대칭 · 이완 차가 섞인 것이라 하나로 돌리지 않는다 (어느 몫이 큰지 [미확인]).
 - 저온 '격자 수축 효과' 크기는 MLIP NpT 가 자기 DFT 와 맞는지에 달림 — 이 논문 자료로는 **MLIP 가 0 K 근처에서 DFT 평형보다 2–2.5 % 작은 격자를 준다** [카드 산술: 100 K 10.04 ↔ 응력 0 ≈10.30] → 효과의 일부 또는 전부가 퍼텐셜 압력 오차일 수 있다. 우리가 MLIP NpT 로 열팽창을 넣을 때의 경고로 쓴다 (§14-1).
 
 ---
@@ -371,7 +371,7 @@ ABACUS (PBE · NAO DZP · SG15) 자료로 DP-GEN 21 반복 학습한 Li–P–S�
 | 후보 D0 · A′-0 · A · A′ · B · C · C′ · M0 | 없음 | — |
 | U0–U6 · R1–R7 | 없음 | 입자 형상 · 파괴 없음 |
 | 흐름 밖: 우리 MLIP-MD 수송 규약 | ① **MLIP 로 NpT 열팽창을 넣기 전 0 응력 격자 ↔ DFT 평형 대조를 먼저** (이 논문이 안 해서 핵심 효과가 흔들림 · §10-5) ② 저온 홉 통계표 (t_init · N_a · N_t · t_res · `Table 1`) 는 우리 '홉 수' 판정축과 같은 꼴 — 칸 이름 참고 ③ MSD 그림의 기울기와 보고 D 를 교차 검산하는 단계를 보고서에 넣기 (§10-7) ④ σ 로 바꾼 식 · 운반자 수를 반드시 적기 (§10-2) | 절대값 |
-| 흐름 밖: 우리 DFT 원장 | 같은 PBE 라도 NAO-DZP 기저 격자가 평면파보다 ≈2.4 % 큰 예 (≈10.30 ↔ 10.055 Å) [카드 산술] — '범함수 이름이 같으면 격자가 같다' 는 가정 경고 | — |
+| 흐름 밖: 우리 DFT 원장 | 같은 PBE 라도 NAO-DZP 기저 격자가 평면파보다 ≈2.4 % 큰 예 (≈10.30 ↔ 10.055 Å) [카드 산술] — '범함수 이름이 같으면 격자가 같다' 는 가정 경고 | — ⚠ **해석 낮춤 (2026-12-21 전수조사)**: 평면파 VASP PBE 만으로도 Li₆PS₅Cl a = 9.940 (a+q P1 이완) – 10.246 Å (F-43m) 이 나온다 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L39 · Table IV) — 격자 차는 기저 · 대칭 · 이완 차가 섞인 것이라 하나로 돌리지 않는다 (어느 몫이 큰지 [미확인]). |
 | 흐름 밖: 표면 · 계면 계산 | 슬랩에서 표면 영역 / 안쪽을 나눠 D 를 내는 방법 (SI §5) 과 그 함정 (안쪽도 벌크가 아님) — 우리 LPSCl 표면 · 입계 MLIP 계산 때 '안쪽 D = 벌크 D' 확인을 먼저 | — |
 
 ---
@@ -477,7 +477,7 @@ A. **쓰지 않는다.**  같은 그림 (`Fig. 1` 붉은 별) 의 직선으로 E
 A. **약하다.**  ① 이 '표면' 은 진공 자유 표면이지 입자 접촉 · 입계가 아니다 ② SI `Table S4` 에서 표면 영역 / 안쪽 D 비는 600 K 1.01 · 400 K 1.94 뿐이고, 슬랩 안쪽이 벌크 모델보다 2.7 배 빠르다 (600 K) — 빠름이 표면에 국한되지 않는다 ③ μm 입자에서 표면 몇 층의 부피 비율은 10⁻³ 자릿수 [카드 산술].  저자 제안 (표면 비율 ↑) 은 계산으로 시험한 것이 아니다.
 
 **Q. 이 논문 격자 10.279 Å 를 우리 셀 크기 근거로 써도 되나?**
-A. **아니다.**  ABACUS NAO-DZP PBE 의 값으로 보이며 (응력 0 ≈10.30 Å 근처 · 출처 미기재) 우리 QE PBE (≈10.055 Å) 보다 2.4 % · 실험 9.859 Å 보다 4.3 % 크다.  같은 'PBE' 라도 기저가 다르면 격자가 다르다는 예로만 쓴다.
+A. **아니다.**  ABACUS NAO-DZP PBE 의 값으로 보이며 (응력 0 ≈10.30 Å 근처 · 출처 미기재) 우리 QE PBE (≈10.055 Å) 보다 2.4 % · 실험 9.859 Å 보다 4.3 % 크다.  같은 'PBE' 라도 기저가 다르면 격자가 다르다는 예로만 쓴다. ⚠ **해석 낮춤 (2026-12-21 전수조사)**: 평면파 VASP PBE 만으로도 Li₆PS₅Cl a = 9.940 (a+q P1 이완) – 10.246 Å (F-43m) 이 나온다 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L39 · Table IV) — 격자 차는 기저 · 대칭 · 이완 차가 섞인 것이라 하나로 돌리지 않는다 (어느 몫이 큰지 [미확인]).
 
 **Q. SI 가 빠진 것이 있나?**
 A. **없다.**  본문이 부르는 `Fig. S1` · `S2` · `S4` · `Table S2` · 오차 막대 설명이 모두 SI 에 있고, SI 안에서 부르는 `Fig. S3` · `S5`–`S7` · `Table S1` · `S3` · `S4` · 식 S1–S2 도 모두 있다.  작은 구멍은 `Table S3` 에 1000 K 슬랩 셀이 없다는 것 · mmc2 CIF 는 어디서도 부르지 않는 400 K 슬랩 초기 구조다.

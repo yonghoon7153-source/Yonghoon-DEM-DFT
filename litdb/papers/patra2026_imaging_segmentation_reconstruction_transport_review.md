@@ -327,7 +327,7 @@ NiO / 탄소 / 니켈 폼 층상 전극 SEM 그레이스케일 영상 **한 장*
 
 ④ **tortuosity 가져오기**: 리뷰가 인용한 τ (TauFactor [127] · PuMA [121] · Vijayaraghavan [132] · Neumann [157]) 는 각 원 논문의 식에서 tau2 / τ_geo 를 가린 뒤 J 절 (comparison_vs_ours_DEM.md) 표에 넣는다.  리뷰 자체의 정의 (경로 길이 비) 를 그 값들에 붙이지 않는다.
 
-⑤ **후속 읽을거리 (카드 없음)**: [110] Li, Deng, Liu, Hu 2026 (*ACS Energy Lett.* 11, 4334 — ASSB 양극 U-Net + GNN 그래프 · TXM 20 nm · 접촉 면적 · 이온 경로 = 우리 접촉망과 같은 그래프 표현) · [106] Hwang 2025 (*Small* 21, 2410016 — ASSB 복합양극 ML 분할 · gandla2026 카드도 '카드 없음' 으로 표시) · [132] Vijayaraghavan 2012 (*JES* 159, A548 — DEM 압축 구조의 tortuosity · 여러 카드에서 인용만) · [8] Nagda 2023 (영상 기반 3D 특성화 · 재구성) · [154] Henrique 2024 (*PNAS* — 기공 이온 수송 망 모델).
+⑤ **후속 읽을거리 (카드 없음)**: [110] Li, Deng, Liu, Hu 2026 (*ACS Energy Lett.* 11, 4334 — ASSB 양극 U-Net + GNN 그래프 · TXM 20 nm · 접촉 면적 · 이온 경로 = 우리 접촉망과 같은 그래프 표현) · [106] Hwang 2025 (*Small* 21, 2410016 — ASSB 복합양극 ML 분할 · gandla2026 카드도 '카드 없음' 으로 표시) · [132] Vijayaraghavan 2012 (*JES* 159, A548 — DEM 압축 구조의 tortuosity · 여러 카드에서 인용만) · [8] Nagda 2023 (영상 기반 3D 특성화 · 재구성) · [154] Henrique 2024 (*PNAS* — 기공 이온 수송 망 모델). (2026-12-21: [110] 은 카드 있음 — `li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm`)
 
 ## 13. 인용 가능 문장 (원문 그대로 · 쪽)
 

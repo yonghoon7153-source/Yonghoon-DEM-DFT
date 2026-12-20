@@ -52,7 +52,7 @@
 |---|---|---|---|---|
 | Ou, Scholz, Keshav, Ikeda, Kraft, Divinski, Gómez-Bombarelli, Zeier, Fritzen, Grabowski | Nat. Commun. 17, 8726 (2026) | 10.1038/s41467-026-76216-w | Li₆PS₅Cl (음이온 무질서 0/25/50/75/100 %) · Li₆PS₅Br (0/50/100 %) · Li₆PS₅I (0/50/100 %) | **순수 계산** (DFT + AIMD + MTP-MLIP-MD + FEM). 실험은 전부 **문헌 소환** |
 
-> **직계 선행연구 = ref 22 = Ou et al., *Phys. Rev. Mater.* **8**, 115407 (2024)** — 같은 저자의 Li₆PS₅Cl 벌크·GB MTP 논문. 이 논문의 **어닐-퀜치 프로토콜 · GB 폭 2.5 nm · 음이온 무질서 생성법 · Λ_Cl 값**이 전부 거기서 승계된다. ⚠ 우리는 그 편을 **미확보** — Λ_Cl 의 유래를 최종 확인하려면 필요하다(§9-A).
+> **직계 선행연구 = ref 22 = Ou et al., *Phys. Rev. Mater.* **8**, 115407 (2024)** — 같은 저자의 Li₆PS₅Cl 벌크·GB MTP 논문. 이 논문의 **어닐-퀜치 프로토콜 · GB 폭 2.5 nm · 음이온 무질서 생성법 · Λ_Cl 값**이 전부 거기서 승계된다. ⚠ 우리는 그 편을 **미확보** — Λ_Cl 의 유래를 최종 확인하려면 필요하다(§9-A). ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 (이제 카드 있음: `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L50 · §J-126) 의 GB 폭은 2.5 nm 하나가 아니라 GB 마다 16.7 · 28.8 · 26.5 Å [인쇄 Table II] — '2.5 nm 승계' 는 Ou 2024 값이 아니다. 어닐-퀜치 · 무질서 생성 · Λ_Cl 승계는 맞다.
 > **자매 방법론 논문 = ref 18 = Scholz, Ou, Grabowski, Fritzen, *Comput. Mater. Sci.* **260**, 114172 (2025)** — collapsed-interface FE 기법 원전.
 
 ## 3. 핵심 물성 (수치) — 전부 계산값, 소환값 표기
@@ -327,11 +327,11 @@ D_GB = ( D_measured_cell - (1-f) * D_bulk ) / f
 - **GB 표현 2종**:
   - **volume-resolved** (나노입도): 복셀 격자 **512³ ≈ 1.34억 자유도**, FFT 기반 균질화 솔버 **FANS** (ref 20)
   - **thickness-collapsed** (마이크로입도): NEPER 로 GB-정합 2차 메시 + 계면요소 (ref 18) · **0.44 M 자유도**(27립) / 0.23 M(2립)
-- **전이 입도**: 두 방식이 가장 잘 맞는 지점 = **100 nm** (GB 폭 2.5 nm 기준; GB 부피분율로는 **6.3 %**)
+- **전이 입도**: 두 방식이 가장 잘 맞는 지점 = **100 nm** (GB 폭 2.5 nm 기준; GB 부피분율로는 **6.3 %**) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: 2.5 nm 는 Ou 2024 (ref 22) 의 값이 아니다 (그쪽 GB 폭 16.7 · 28.8 · 26.5 Å · `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L50).
   · 전이점에서도 잔차 **≈ 5 %** 존재
 - **해상도 규칙** (SI Note 3C): 막는 GB(D_GB<D_bulk)면 **GB 폭 ≥ 복셀 10개**, 뚫는 GB 면 5개면 충분
 - **GB 는 transversely isotropic**: 면내 D_GB∥ / 법선 D_GB⊥ 를 따로 넣을 수 있으나, 평균 GB 를 쓸 땐 D_GB∥ = D_GB⊥ 로 둠
-- **GB 폭 = 2.5 nm** (ref 22 승계, SI Note 4 에서 1.0 / 1.5 nm 와 비교)
+- **GB 폭 = 2.5 nm** (ref 22 승계, SI Note 4 에서 1.0 / 1.5 nm 와 비교) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 원문 GB 폭 = 16.7 · 28.8 · 26.5 Å (Table II · `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L50) — 'ref 22 승계' 는 확인 안 됨.
 - 검증: 등방 GB 설정에서 해석적 **Maxwell–Garnett** 추정(ref 70)과 잘 맞음
 
 **⭐ 배포된 FE 캠페인 원장 (`Codes/continuum/*.csv`, repo 실측)** — 논문에 규모가 안 적혀 있다:
@@ -657,7 +657,7 @@ GB 가 거시 D 를 **1 자릿수 이상** 바꾸면 "GB-dominated", 아니면 "
 
 | 계 | Λ (Li Å⁻³) | 유래 |
 |---|---|---|
-| Li₆PS₅Cl | **2.181×10⁻²** | *"following our previous study22"* (Ou 2024 PRM — **우리 미확보**) |
+| Li₆PS₅Cl | **2.181×10⁻²** | *"following our previous study22"* (Ou 2024 PRM — **우리 미확보**) ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 는 이제 카드 있음 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L33 · L51) — Λ_Cl 21.808×10⁻³ = Schlenker 2020 σ 3.4 mS/cm · D 0.25×10⁻⁷ cm²/s (298 K) 역산 [인쇄 Table VI]. |
 | Li₆PS₅I | **1.590×10⁻¹** | **실험에서 역산**: ref 43(Brinek) 의 σ 와 ref 68(Hogrefe) 의 366 K D 를 맞춰서 |
 
 **Λ_I / Λ_Cl = 7.29.** 즉 **같은 D 를 넣어도 I 계는 Cl 계보다 σ 가 7.3× 높게 나온다.**
@@ -706,7 +706,7 @@ GB 가 거시 D 를 **1 자릿수 이상** 바꾸면 "GB-dominated", 아니면 "
 2. **⛔ Λ_I = 0.159 를 우리 계에 이식 금지.** 실험 앵커일 뿐이고 우리 Cl 계와 무관하다.
 3. **σ 절대값 인용 금지 규율은 이 논문으로 더 강해진다** — 같은 저자가 같은 논문 안에서 조성에 따라 변환계수를 7.3× 다르게 쓴다.
 
-**⚠ 남은 미확인**: Λ_Cl = 2.181×10⁻² 의 **원래 유도**는 ref 22(Ou 2024 PRM)에 있고 우리는 그 편이 없다.
+**⚠ 남은 미확인**: Λ_Cl = 2.181×10⁻² 의 **원래 유도**는 ref 22(Ou 2024 PRM)에 있고 우리는 그 편이 없다. ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: 풀림 — 원래 유도 = Schlenker 2020 σ · D 역산 (Ou 2024 Table VI · `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L33 · L51). 'H_R=1 · 300 K 격자' 추정은 맞지 않다.
 공칭 밀도와 1.3 % 차이라 "H_R=1 로 두고 300 K 격자로 계산" 이 가장 그럴듯하지만, **확정은 못 한다.**
 
 ---
@@ -1046,7 +1046,7 @@ SI Note 2 의 *"Σ9 가 Σ3 보다 형성에너지가 높다"* 도 소형셀 결
   ⇒ **헤드라인 "무질서 Li₆PS₅Cl 에서 GB 가 D 를 0.44× 로 깎는다" 는 폭 가정의 함수다.**
   1.5 nm 면 0.18×, 1.0 nm 면 **비물리적(음수)** 이 된다. SI Fig S12 가 *"1 nm 는 장벽을 과대평가"* 라고
   말한 것의 **수학적 정체가 이것**이다 — 큰 수 두 개의 차를 작은 f 로 나누는 **악조건 역산**.
-- 즉 2.5 nm 는 **"실험과 맞고 스케일 간 일치가 되는 값"** 으로 사후 선택된 것에 가깝다(ref 22 승계).
+- 즉 2.5 nm 는 **"실험과 맞고 스케일 간 일치가 되는 값"** 으로 사후 선택된 것에 가깝다(ref 22 승계). ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: Ou 2024 의 GB 폭은 16.7 · 28.8 · 26.5 Å 라 '(ref 22 승계)' 는 확인 안 됨 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` L50).
   코드 주석도 **`# temporary setting of gb width`** 다.
 - FE 의 전이입도 100 nm 도 **이 폭에 종속**(저자 명시). GB 부피분율 6.3 % 로 환산해야 폭 독립.
 - 🔴 **모델 불일치**: D_GB 를 **병렬(산술) 혼합**으로 역산해 놓고, 그 값을 **진짜 균질화를 하는 FE** 에
@@ -1115,7 +1115,7 @@ SI 본문: *"Transferability is relatively good for Li₆PS₅Cl, whereas it is 
     (⚠ 다만 원자수·셀 치수는 notebook 출력에 인쇄돼 있어 회수했다 — §10-①)
   · **`Figure2/distribution/` 의 `single_gb_energies`·`gb_diff_parallel`·`gb_diff_perp` 원본**
     (⚠ 값 자체는 `plot.tex` 좌표로 전부 회수했다)
-- 🔴 **ref 22 = Ou et al. PRM 8, 115407 (2024) 미확보** ⇒ **Λ_Cl = 2.181×10⁻² 의 원래 유도를 확정할 수 없다.** §9-A 의 "H_R ≈ 1.0–1.15" 는 **내 역산**이지 저자 진술이 아니다.
+- 🔴 **ref 22 = Ou et al. PRM 8, 115407 (2024) 미확보** ⇒ **Λ_Cl = 2.181×10⁻² 의 원래 유도를 확정할 수 없다.** §9-A 의 "H_R ≈ 1.0–1.15" 는 **내 역산**이지 저자 진술이 아니다. ⚠ **원문과 다름 (2026-12-21 전수조사 · 이 줄의 주장은 그대로 두고 표시만 함)**: 이제 카드 있음 (`ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning`) — Λ_Cl 유도 = Schlenker 2020 역산 (Table VI) 으로 확정.
 - 🔴 **DaRUS 저장소(10.18419/DARUS-5959) 미접속** — 훈련셋 실물 미확인.
 - 🔴 **Peer review file 미확보.**
 

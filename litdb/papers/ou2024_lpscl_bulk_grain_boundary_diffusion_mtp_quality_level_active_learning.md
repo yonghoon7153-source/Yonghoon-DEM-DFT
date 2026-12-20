@@ -438,8 +438,9 @@ Li₆PS₅Cl 의 질서 · 50 % 무질서 벌크와 CSL 입계 3 종 (Σ3 경사
 
 ## 🔗 관련 카드
 
+- (2026-12-21 전수조사) 같은 질서 Li₆PS₅Cl MLIP-MD 의 이웃: `li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd` (§J-121) · 같은 MTP 능동 학습: `solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion` (§J-123) · 이 카드를 원전으로 표시한 옛 카드: `ou2026_microstructural_multiscale_fast_ion_transport` · `phuthi2026_mlip_ssb_perspective` · `liu2026_ai_ready_finetuning_solid_solid_interfaces` ("원문과 다름" 표시).
 - [`ou2026_microstructural_multiscale_fast_ion_transport`](ou2026_microstructural_multiscale_fast_ion_transport.md) — 같은 그룹 후속 (Nat. Commun. 2026 · 이 논문 = ref 22). Λ_Cl · a+q · 무질서 생성 · GB 폭 승계 (§0-2 대조 표).
-- [`kim2024_mtp_argyrodite_disorder_gb`](kim2024_mtp_argyrodite_disorder_gb.md) — 이 논문 표 I 의 [16] · MTP · Σ5(021)[001] GB · 6 배열 무질서 · optB88-vdW.
+- [`kim2024_mtp_argyrodite_disorder_gb`](kim2024_mtp_argyrodite_disorder_gb.md) — 이 논문 표 I 의 [16] · MTP · Σ5(021)[001] GB · 6 배열 무질서 · optB88-vdW. ⚠ **표기 의심 (2026-12-21 전수조사 · 판정 안 함)**: kim2024 카드 (L105 · L124 · L143) 는 같은 GB 를 "tilt Σ5[100](021)" 로 적는다 — [001] 은 (021) 면 위에 있지 않아 tilt 축으로 맞지 않음 · Ou 표 I 원문 표기인지 [미확인].
 - [`morgan2021_anion_disorder_superionic_mechanism_li6ps5x`](morgan2021_anion_disorder_superionic_mechanism_li6ps5x.md) — [22] 음이온 무질서 → 케이지 간 확산 기전 (§10-3 의 뒤바뀐 인용 원전).
 - [`adeli2019_halide_substitution_boosting_argyrodite`](adeli2019_halide_substitution_boosting_argyrodite.md) — [7] 실험 NMR D · Ea · Λ (Table VI 2019 행).
 - [`xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes`](xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes.md) — [79] DFT GB 과잉 에너지 0.09–0.54 J/m² (이 논문 γ 비교 대상).
