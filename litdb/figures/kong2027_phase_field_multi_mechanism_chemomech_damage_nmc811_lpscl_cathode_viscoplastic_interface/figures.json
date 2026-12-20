@@ -1,0 +1,1562 @@
+{
+ "slug": "kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_viscoplastic_interface",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Schematic representation of a solid-state battery including Li metal anode, solid electrolyte and composite cathode, as well as its degradation mechanisms. (b) SEM image of sulfide/active layer interface [6]. (c) SEM image of electrolyte cracking and interface debonding [7]. (d) SEM image of NMC particle cracking [8].",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.1,
+    296.8,
+    258.0
+   ],
+   "w": 1106,
+   "h": 868,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.277
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Sharp and diffuse representations of a particle–electrolyte interface and a crack in an embedded active particle. The fields η and d represent the material interface and the crack, respectively. reliability of high-performance composite cathodes. where lc is the length scale that sets the width of the diffuse crack [36,37]. Appendix A examines the sensitivity of the 2C results to mesh reso­ lution and phase-field length. Appendix B describes dry fabrication and the 180◦peel tests used to estimate the effective interfacial fracture- energy parameters in Table 2. We represent the NMC/SE material interface by a diffuse field [38]. The normalized field ϕ interpolates the fracture energy between its interfacial value and the bulk value of each adjoining phase. 1 −(1 −ϕ)2 ] Gc,interface + (1 −ϕ)2Gc,bulk (4) [ 2. Theoretical framework Gloc c = For the prescribed geometry, we compute the",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    49.7,
+    530.6,
+    242.0
+   ],
+   "w": 1944,
+   "h": 802,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.62
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) Cell geometry and boundary conditions. (b) Diffuse representation of the material interface using η.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.1,
+    49.4,
+    542.7,
+    289.1
+   ],
+   "w": 2041,
+   "h": 1000,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.662
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Single-particle benchmark. (a) Geometry and boundary conditions. (b) Diffuse representation of the NMC/SE interface using η.",
+   "rotated_deg": 0,
+   "bbox": [
+    55.6,
+    49.4,
+    270.9,
+    146.5
+   ],
+   "w": 898,
+   "h": 406,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.646
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Lithium concentration and phase-field damage in the single-particle benchmark at 1C, 2C, and 3C. The mean NMC lithium site occupancy is 0.466 for delithiation and 0.728 for lithiation at each rate.",
+   "rotated_deg": 0,
+   "bbox": [
+    113.7,
+    320.3,
+    481.2,
+    546.2
+   ],
+   "w": 1532,
+   "h": 942,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.436
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Mean damage as a function of SOC during flux-controlled delithiation at 1C, 2C, and 3C for (a) the NMC particle, (b) the sulfide SE, and (c) the NMC/ SE interface. 7",
+   "rotated_deg": 0,
+   "bbox": [
+    64.9,
+    583.0,
+    530.4,
+    721.3
+   ],
+   "w": 1941,
+   "h": 577,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.926
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Mean damage as a function of SOC during flux-controlled lithiation at 1C, 2C, and 3C for (a) the NMC particle, (b) the sulfide SE, and (c) the NMC/ SE interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    49.5,
+    502.1,
+    172.0
+   ],
+   "w": 1704,
+   "h": 511,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Terminal voltage and SOC during a complete cycle at (a) 1C, (b) 2C, and (c) 3C. (d) Discharge voltage versus capacity normalized by theoretical NMC capacity. Horizontal lines mark the discharge cutoffs. toward higher SOC and as lithiation proceeds toward lower SOC.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    210.3,
+    502.1,
+    494.8
+   ],
+   "w": 1704,
+   "h": 1186,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Cathode-side damage d along the separator/composite cathode interface during charging at matched SOC for (a) 1C, (b) 2C, and (c) 3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.2,
+    49.4,
+    559.1,
+    198.1
+   ],
+   "w": 2180,
+   "h": 620,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Cathode-side damage d along the current collector/composite cathode interface during charging at matched SOC for (a) 1C, (b) 2C, and (c) 3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.2,
+    225.8,
+    549.1,
+    370.1
+   ],
+   "w": 2096,
+   "h": 602,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Damage along the NMC/SE interface as a function of SOC at 1C, 2C, and 3C. Length-averaged interfacial damage during (a) charge and (b) discharge. Fraction of interface length with d > 0.95 during (c) charge and (d) discharge. 9",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    404.3,
+    502.1,
+    721.3
+   ],
+   "w": 1704,
+   "h": 1322,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 10,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. NMC lithium occupancy, first principal stress, and phase-field damage at the end of CC charging. Rows correspond to 1C, 2C, and 3C. Each field uses the same color scale at all rates and in Fig. 14. The scale bar applies throughout. approximately 0.14 to 0.25. 3.3. Damage evolution at heterogeneous interfaces of multi-particle composite electrodes The charge capacity remains close to 73.9% of the theoretical NMC capacity at all three rates, so the rate dependence of first-cycle Coulombic efficiency follows that of the recovered discharge capacity (Table 3). From 1C to 3C, discharge capacity decreases from 53.69% to 37.67% at the 3.5V cutoff and from 63.72% to 55.63% at the 2.4 V cutoff. The corresponding Coulombic efficiencies decrease from 72.72% to 50.98% and from 86.31% to 75.29%, respectively. Lowering the cutoff from 3.5 to 2.4 V recovers an additional 10.04,14.82, and 17.96",
+   "rotated_deg": 0,
+   "bbox": [
+    111.2,
+    49.5,
+    483.7,
+    416.0
+   ],
+   "w": 1553,
+   "h": 1528,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.304
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 11,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. Bulk damage as a function of SOC during charging at 1C, 2C, and 3C. Area-averaged damage d in (a) NMC and (b) composite SE. Fraction of area satisfying d > 0.95 in (c) NMC and (d) composite SE. The length-averaged damage at this final sampled state decreases with increasing rate along both interfaces. stress are not confined to these phase boundaries. As the electro­ chemical reactions proceed, concentration gradients within the active particles, compounded by the mechanical constraints imposed on the solid electrolyte matrix, further drive cracks to propagate into the ma­ terial bulk. Consequently, this section systematically investigates the phase-field damage evolution laws within both the active particle bulk and the solid electrolyte bulk under various charging and discharging conditions. 3.3.2. Damage evolution at the ΓAP-SE interface Fig. 11(a) and (c) show that mean inte",
+   "rotated_deg": 0,
+   "bbox": [
+    111.2,
+    49.4,
+    484.1,
+    335.4
+   ],
+   "w": 1554,
+   "h": 1193,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 12,
+   "file": "fig_14.png",
+   "caption": "Fig. 14. NMC lithium occupancy, first principal stress, and phase-field damage at the 2.4 V discharge cutoff. Rows correspond to 1C, 2C, and 3C. Each field uses the same color scale as in Fig. 12. at 3C. At the same SOC, both NMC damage measures are higher at higher rates, and both continue to increase during the constant-voltage hold. At an SOC of 0.730, the cracked area fraction increases from 1.42% at 1C to 3.08% at 2C and 5.73% at 3C. This confirms the rate ordering seen in Fig. 12 at a common state of delithiation. along particle boundaries are less pronounced at the end of discharge than at the end of constant-current charging. Local tensile regions persist within some particles and near segments of the NMC/SE interface, consistent with the mechanical constraint on nonuniform particle expansion. The damage contours at 1C are concentrated mainly around particle perimeters. At 2C and",
+   "rotated_deg": 0,
+   "bbox": [
+    110.6,
+    49.9,
+    483.9,
+    417.0
+   ],
+   "w": 1556,
+   "h": 1531,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.305
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 13,
+   "file": "fig_15.png",
+   "caption": "Fig. 15. Evolution of bulk damage with SOC during constant-current discharge at 1C, 2C, and 3C, (a) and (b) show the area-averaged phase-field damage Vd in the NMC particles and the composite SE, respectively, (c) and (d) show the corresponding cracked area fractions fA. For each constituent, fA is the cross-sectional area satisfying d > 0.95 divided by the total cross-sectional area of that constituent, as defined in Eq. (35).",
+   "rotated_deg": 0,
+   "bbox": [
+    116.1,
+    49.4,
+    479.2,
+    329.0
+   ],
+   "w": 1514,
+   "h": 1166,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 13,
+   "file": "fig_16.png",
+   "caption": "Fig. 16. Discharge voltage versus capacity with and without NMC/SE contact-loss feedback at (a) 1C, (b) 2C, and (c) 3C. Capacity is normalized by theoretical NMC capacity. The horizontal line marks 2.4 V. (d) Increase in discharge capacity at 2.4 V and in terminal voltage at SOC = 0.46 when the full interface remains reactive. 3.5. Effect of NMC/SE contact loss on discharge polarization and capacity resolve displacement, matrix viscoplasticity, and phase-field damage. In the first, NMC/SE segments satisfying d > 0.95 cease to carry Faradaic current. In the control, the full geometric interface remains available for reaction. The same local occupancy limits apply to charge transfer in both cases. Differences in discharge capacity and terminal voltage At each rate, we compare two cycles with the same initial fields, material parameters (Table 2), and cycling protocol. Both calculations",
+   "rotated_deg": 0,
+   "bbox": [
+    121.6,
+    376.7,
+    474.0,
+    649.8
+   ],
+   "w": 1469,
+   "h": 1139,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "blank": 0.866
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq_01_sharp_crack_surface_energy",
+   "page": 3,
+   "file": "eq_01_sharp_crack_surface_energy.png",
+   "caption": "Eq. (1), p.3: Ψf = ∫_Γ Gc dΓ (sharp crack surface energy)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    589.2,
+    293,
+    620.3
+   ],
+   "w": 1428,
+   "h": 169,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq_02_regularized_crack_energy",
+   "page": 3,
+   "file": "eq_02_regularized_crack_energy.png",
+   "caption": "Eq. (2), p.3: Ψf ≈ ∫_Ω Gc γ(d,∇d) dΩ (Bourdin regularization)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    655.3,
+    293,
+    686.5
+   ],
+   "w": 1428,
+   "h": 170,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq_03_at2_crack_density",
+   "page": 3,
+   "file": "eq_03_at2_crack_density.png",
+   "caption": "Eq. (3), p.3: γ = d²/(2lc) + (lc/2)|∇d|² (AT-2)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    711.0,
+    293,
+    755.2
+   ],
+   "w": 1428,
+   "h": 173,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq_04_interface_gc_interpolation_phi",
+   "page": 3,
+   "file": "eq_04_interface_gc_interpolation_phi.png",
+   "caption": "Eq. (4), p.3: Gc_loc = [1−(1−φ)²] Gc,interface + (1−φ)² Gc,bulk",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    334.1,
+    562,
+    357.9
+   ],
+   "w": 1429,
+   "h": 133,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq_05_screened_diffusion_interface_field",
+   "page": 3,
+   "file": "eq_05_screened_diffusion_interface_field.png",
+   "caption": "Eq. (5), p.3: −li²∇²φ + φ = 0, φ = 1 on Γ_AP-SE",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    382.4,
+    562,
+    403.5
+   ],
+   "w": 1429,
+   "h": 118,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq_06_cc_separator_exponential_weights",
+   "page": 3,
+   "file": "eq_06_cc_separator_exponential_weights.png",
+   "caption": "Eq. (6), p.3: w_cc = exp(−|y−y_cc|/li), w_es = exp(−|y−y_es|/li)",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    490.8,
+    562,
+    508.5
+   ],
+   "w": 1429,
+   "h": 100,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq_07_gc_blend_cc_separator",
+   "page": 3,
+   "file": "eq_07_gc_blend_cc_separator.png",
+   "caption": "Eq. (7), p.3: Gc = (1−w_cc)(1−w_es)Gc_loc + w_cc Gc,cc + (1−w_cc) w_es Gc,es",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    543.5,
+    562,
+    569.8
+   ],
+   "w": 1429,
+   "h": 123,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq_08_small_strain",
+   "page": 3,
+   "file": "eq_08_small_strain.png",
+   "caption": "Eq. (8), p.3: ε = ½(∇u + ∇uᵀ)",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    625.6,
+    562,
+    655.3
+   ],
+   "w": 1429,
+   "h": 161,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq_09_nmc_strain_split_elastic_chemical",
+   "page": 3,
+   "file": "eq_09_nmc_strain_split_elastic_chemical.png",
+   "caption": "Eq. (9), p.3: ε = ε_e + ε_c in Ω_AP",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    721.6,
+    562,
+    759.9
+   ],
+   "w": 1429,
+   "h": 113,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq_10_se_strain_split_elastic_viscoplastic",
+   "page": 4,
+   "file": "eq_10_se_strain_split_elastic_viscoplastic.png",
+   "caption": "Eq. (10), p.4: ε = ε_e + ε_p in Ω_SE (ε_p printed; text calls it ε_vp)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    89.4,
+    293,
+    107.4
+   ],
+   "w": 1428,
+   "h": 101,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq_11_degradation_function_residual_k",
+   "page": 4,
+   "file": "eq_11_degradation_function_residual_k.png",
+   "caption": "Eq. (11), p.4: E(d) = g(d)E0, g = (1−d*)² + k, d* = min[1,max(0,d)]",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    184.2,
+    293,
+    214.1
+   ],
+   "w": 1428,
+   "h": 167,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq_12_equilibrium_degraded_isotropic_stress",
+   "page": 4,
+   "file": "eq_12_equilibrium_degraded_isotropic_stress.png",
+   "caption": "Eq. (12), p.4: ∇·σ = 0, σ = g(d)[K tr(εe) I + 2μ εe_dev] (both moduli degraded)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    249.1,
+    293,
+    268.1
+   ],
+   "w": 1428,
+   "h": 107,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq_13_tensile_driving_energy_vol_dev_split",
+   "page": 4,
+   "file": "eq_13_tensile_driving_energy_vol_dev_split.png",
+   "caption": "Eq. (13), p.4: ψ+ = K/2 ⟨tr εe⟩+² + μ εe_dev:εe_dev",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    354.6,
+    293,
+    381.3
+   ],
+   "w": 1428,
+   "h": 149,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq_14_deviator_von_mises_overstress",
+   "page": 4,
+   "file": "eq_14_deviator_von_mises_overstress.png",
+   "caption": "Eq. (14), p.4: s = σ − ⅓tr(σ)I, σvm = √(3/2 s:s), f_vp = σvm − g(d)σy0",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    508.5,
+    293,
+    539.9
+   ],
+   "w": 1428,
+   "h": 165,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq_15_overstress_power_law_rate",
+   "page": 4,
+   "file": "eq_15_overstress_power_law_rate.png",
+   "caption": "Eq. (15), p.4: ṗ = A_vp ⟨f_vp/σref⟩+^n_vp, σref = σy0",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    585.7,
+    293,
+    616.8
+   ],
+   "w": 1428,
+   "h": 174,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq_16_prandtl_reuss_flow_direction",
+   "page": 4,
+   "file": "eq_16_prandtl_reuss_flow_direction.png",
+   "caption": "Eq. (16), p.4: ε̇vp = (3/2) ṗ s/σvm, ṗ = √(2/3 ε̇vp:ε̇vp)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    675.0,
+    293,
+    708.5
+   ],
+   "w": 1428,
+   "h": 188,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq_17_backward_euler_viscoplastic_update",
+   "page": 4,
+   "file": "eq_17_backward_euler_viscoplastic_update.png",
+   "caption": "Eq. (17), p.4: backward Euler update of εvp and p",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    96.2,
+    562,
+    115.7
+   ],
+   "w": 1429,
+   "h": 109,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq_18_inplane_chemical_eigenstrain_2d",
+   "page": 4,
+   "file": "eq_18_inplane_chemical_eigenstrain_2d.png",
+   "caption": "Eq. (18), p.4: εch = Ω_Li(c−c0)/3 (ex⊗ex + ey⊗ey) (in-plane only)",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    234.3,
+    562,
+    260.9
+   ],
+   "w": 1429,
+   "h": 149,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq_19_li_conservation_nmc",
+   "page": 4,
+   "file": "eq_19_li_conservation_nmc.png",
+   "caption": "Eq. (19), p.4: ∂c/∂t + ∇·J_AP = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    444.7,
+    562,
+    474.7
+   ],
+   "w": 1429,
+   "h": 163,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq_20_fick_constant_diffusivity",
+   "page": 4,
+   "file": "eq_20_fick_constant_diffusivity.png",
+   "caption": "Eq. (20), p.4: J_AP = −Dp ∇c",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    499.3,
+    562,
+    523.1
+   ],
+   "w": 1429,
+   "h": 116,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eq_21_ohm_ionic_se",
+   "page": 4,
+   "file": "eq_21_ohm_ionic_se.png",
+   "caption": "Eq. (21), p.4: i_SE = −κ_SE ∇φ_SE",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    609,
+    562,
+    630
+   ],
+   "w": 1429,
+   "h": 115,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e22",
+   "kind": "equation",
+   "label": "eq_22_charge_conservation_se",
+   "page": 4,
+   "file": "eq_22_charge_conservation_se.png",
+   "caption": "Eq. (22), p.4: ∇·i_SE = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    662.9,
+    562,
+    680.5
+   ],
+   "w": 1429,
+   "h": 99,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq_23_molar_flux_from_current",
+   "page": 4,
+   "file": "eq_23_molar_flux_from_current.png",
+   "caption": "Eq. (23), p.4: J_SE = i_SE / F",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    705,
+    562,
+    740
+   ],
+   "w": 1429,
+   "h": 163,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq_24_ohm_electronic_nmc",
+   "page": 5,
+   "file": "eq_24_ohm_electronic_nmc.png",
+   "caption": "Eq. (24), p.5: i_AP = −κ_AP ∇φ_AP",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    367.9,
+    293,
+    385.5
+   ],
+   "w": 1428,
+   "h": 99,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e25",
+   "kind": "equation",
+   "label": "eq_25_charge_conservation_nmc",
+   "page": 5,
+   "file": "eq_25_charge_conservation_nmc.png",
+   "caption": "Eq. (25), p.5: ∇·i_AP = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    420.5,
+    293,
+    444.1
+   ],
+   "w": 1428,
+   "h": 110,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e26",
+   "kind": "equation",
+   "label": "eq_26_butler_volmer_contact_indicator",
+   "page": 5,
+   "file": "eq_26_butler_volmer_contact_indicator.png",
+   "caption": "Eq. (26), p.5: j_BV = a(d) i0(c)[exp(αaFη/RT) − exp(−αcFη/RT)]",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    489.5,
+    293,
+    518.1
+   ],
+   "w": 1428,
+   "h": 160,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e27",
+   "kind": "equation",
+   "label": "eq_27_faraday_interfacial_flux",
+   "page": 5,
+   "file": "eq_27_faraday_interfacial_flux.png",
+   "caption": "Eq. (27), p.5: J_in = −j_BV / F",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    399.5,
+    562,
+    418.4
+   ],
+   "w": 1429,
+   "h": 106,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq_28_history_field_max_psi",
+   "page": 5,
+   "file": "eq_28_history_field_max_psi.png",
+   "caption": "Eq. (28), p.5: H(t) = max ψ+(τ), 0≤τ≤t",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    548.6,
+    562,
+    566.5
+   ],
+   "w": 1429,
+   "h": 100,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq_29_history_update_discrete",
+   "page": 5,
+   "file": "eq_29_history_update_discrete.png",
+   "caption": "Eq. (29), p.5: H_j = max(H_j−1, ψ+_j), H0 = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    633,
+    562,
+    656.7
+   ],
+   "w": 1429,
+   "h": 133,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e30",
+   "kind": "equation",
+   "label": "eq_30_driving_energy_se_plastic_term",
+   "page": 6,
+   "file": "eq_30_driving_energy_se_plastic_term.png",
+   "caption": "Eq. (30), p.6: 𝓗_AP = H, 𝓗_SE = H + g(d)σy0 p",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    46,
+    293,
+    69.5
+   ],
+   "w": 1428,
+   "h": 117,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e31",
+   "kind": "equation",
+   "label": "eq_31_at2_phase_field_equation",
+   "page": 6,
+   "file": "eq_31_at2_phase_field_equation.png",
+   "caption": "Eq. (31), p.6: −∇·(Gc lc ∇d) + Gc d/lc = 2(1−d)𝓗",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    155.5,
+    293,
+    177.0
+   ],
+   "w": 1428,
+   "h": 114,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e32",
+   "kind": "equation",
+   "label": "eq_32_phase_field_bc_initial",
+   "page": 6,
+   "file": "eq_32_phase_field_bc_initial.png",
+   "caption": "Eq. (32), p.6: n·(Gc lc ∇d) = 0 on exterior boundaries, d(x,0) = 0",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    177.5,
+    293,
+    206.5
+   ],
+   "w": 1428,
+   "h": 161,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e33",
+   "kind": "equation",
+   "label": "eq_33_stack_pressure_traction",
+   "page": 6,
+   "file": "eq_33_stack_pressure_traction.png",
+   "caption": "Eq. (33), p.6: σn = −p_ext n (10 MPa stack pressure)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    607,
+    293,
+    628
+   ],
+   "w": 1428,
+   "h": 109,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e34",
+   "kind": "equation",
+   "label": "eq_34_area_length_mean_damage",
+   "page": 6,
+   "file": "eq_34_area_length_mean_damage.png",
+   "caption": "Eq. (34), p.6: V_d = (1/A)∫ d dA, S_d = (1/L)∫ d ds",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    578.4,
+    562,
+    606.0
+   ],
+   "w": 1429,
+   "h": 154,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e35",
+   "kind": "equation",
+   "label": "eq_35_cracked_fractions_indicator_095",
+   "page": 6,
+   "file": "eq_35_cracked_fractions_indicator_095.png",
+   "caption": "Eq. (35), p.6: f_A, f_L = averages of 1(d > 0.95)",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    661.9,
+    562,
+    689.4
+   ],
+   "w": 1429,
+   "h": 154,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 Comparison of representative chemo-mechanical degradation models for solid-state composite cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    326,
+    293,
+    490
+   ],
+   "w": 1071,
+   "h": 684,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "recrop": "tool crop was the whole page (2213×2980) — re-cut to the table with caption"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 2,
+   "file": "tab_2.png",
+   "caption": "Table 2 Model parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    51,
+    562,
+    330
+   ],
+   "w": 1072,
+   "h": 1163,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "recrop": "tool crop was the whole page (2213×2980) — re-cut to the table with caption"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 8,
+   "file": "tab_3.png",
+   "caption": "Table 3 Simulated first-cycle capacity and Coulombic efficiency at the two discharge cutoffs.",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    534,
+    562,
+    630
+   ],
+   "w": 1072,
+   "h": 400,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "recrop": "tool crop was the whole page (2213×2980) — re-cut to the table with caption"
+  },
+  {
+   "key": "tA1",
+   "kind": "table",
+   "label": "A1",
+   "page": 14,
+   "file": "tab_A1.png",
+   "caption": "Table A1 Terminal voltage and cracked NMC/SE interface length at SOC 0.459 (mean NMC lithium site occupancy of 0.65), interpolated between adjacent converged states. Differences are calculated by subtracting the first value in each pair from the second.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    575,
+    562,
+    666
+   ],
+   "w": 2192,
+   "h": 380,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21 · tool missed this appendix caption"
+  },
+  {
+   "key": "fB1",
+   "kind": "figure",
+   "label": "B1",
+   "page": 15,
+   "file": "fig_B1.png",
+   "caption": "Fig. B1. (a) Schematic illustration of the 180° peel test configurations for different constituent layers. (b) Representative force-displacement curves obtained from the 180° peel tests for the ΓES-CC, ΓCC-AC and ΓAP-SE interfaces, where the dashed lines indicate the average peeling force.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    443,
+    562,
+    612
+   ],
+   "w": 2192,
+   "h": 705,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21 · tool missed this appendix caption"
+  },
+  {
+   "key": "fC1",
+   "kind": "figure",
+   "label": "C1",
+   "page": 16,
+   "file": "fig_C1.png",
+   "caption": "Fig. C1. Effect of an initial NMC/SE debond at 1C as a function of SOC. Effective contact fraction during (a) charge and (b) discharge. Newly cracked fraction during (c) charge and (d) discharge. Both fractions refer to the total interface length. Newly cracked segments satisfy d > 0.95 at the state shown and d ≤ 0.95 initially.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    127,
+    562,
+    450
+   ],
+   "w": 2192,
+   "h": 1346,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21 · tool missed this appendix caption"
+  },
+  {
+   "key": "eB1",
+   "kind": "equation",
+   "label": "eq_B1_peel_separation_work_2Fc_w",
+   "page": 15,
+   "file": "eq_B1_peel_separation_work_2Fc_w.png",
+   "caption": "Eq. (B.1), p.15: Gc = 2Fc/w (180° peel, leading geometric work term)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    421,
+    562,
+    438
+   ],
+   "w": 2923,
+   "h": 96,
+   "dpi": 400,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp1aclr",
+   "kind": "text",
+   "label": "txt_p1_abstract_contact_loss_rate_cutoff",
+   "page": 1,
+   "file": "txt_p1_abstract_contact_loss_rate_cutoff.png",
+   "caption": "p.1 abstract: higher rates → more intraparticle cracking and a larger reactive fraction at the same discharge occupancy; contact loss raises Faradaic current density and polarization; lowering cutoff recovers capacity.",
+   "rotated_deg": 0,
+   "bbox": [
+    198.0,
+    298.7,
+    562.0,
+    431.0
+   ],
+   "w": 1517,
+   "h": 602,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp2pmtn",
+   "kind": "text",
+   "label": "txt_p2_prior_models_taghikhani_neglect_interface",
+   "page": 2,
+   "file": "txt_p2_prior_models_taghikhani_neglect_interface.png",
+   "caption": "p.2 intro: Bistri limited to delamination; Taghikhani et al. [25] model neglected the electrolyte-layer/cathode interface and gave no quantitative crack-density / area-loss laws.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    344.6,
+    562.0,
+    458.4
+   ],
+   "w": 1072,
+   "h": 526,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp4cpvt",
+   "kind": "text",
+   "label": "txt_p4_chaboche_parameters_vadhva_table1",
+   "page": 4,
+   "file": "txt_p4_chaboche_parameters_vadhva_table1.png",
+   "caption": "p.4 §2.2.2: Chaboche-type overstress flow rule; undamaged-matrix parameters are those reported for Li6PS5Cl in Table 1 of Vadhva et al. [34].",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    426.1,
+    293.0,
+    477.1
+   ],
+   "w": 1071,
+   "h": 264,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp4yoth",
+   "kind": "text",
+   "label": "txt_p4_yield_one_third_hardness_literature_e_avp_n",
+   "page": 4,
+   "file": "txt_p4_yield_one_third_hardness_literature_e_avp_n.png",
+   "caption": "p.4: yield stress in Table 2 estimated as one-third of the measured hardness; E, A_vp, n_vp of Li6PS5Cl from [34] used for the homogenized dry-processed matrix.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    128.5,
+    562.0,
+    179.6
+   ],
+   "w": 1072,
+   "h": 264,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp4cs2i",
+   "kind": "text",
+   "label": "txt_p4_chemical_strain_2d_inplane_only",
+   "page": 4,
+   "file": "txt_p4_chemical_strain_2d_inplane_only.png",
+   "caption": "p.4 §2.2.3: 2D law prescribes equal in-plane chemical strains and zero out-of-plane chemical strain.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    201.8,
+    562.0,
+    231.9
+   ],
+   "w": 1072,
+   "h": 177,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5ci0o",
+   "kind": "text",
+   "label": "txt_p5_contact_indicator_095_occupancy_limit",
+   "page": 5,
+   "file": "txt_p5_contact_indicator_095_occupancy_limit.png",
+   "caption": "p.5: contact indicator a(d) = 1 for d ≤ 0.95, 0 for d > 0.95; cracked segments lose all charge transfer.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    604.1,
+    293.0,
+    644.8
+   ],
+   "w": 1071,
+   "h": 220,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5lica",
+   "kind": "text",
+   "label": "txt_p5_linbo3_ideal_coating_assumption",
+   "page": 5,
+   "file": "txt_p5_linbo3_ideal_coating_assumption.png",
+   "caption": "p.5: nanometre LiNbO3 coating assumed ideal — transmits Li without coating resistance and suppresses sulfide oxidation/interphase growth.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    698.3,
+    293.0,
+    738.9
+   ],
+   "w": 1071,
+   "h": 220,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5dovr",
+   "kind": "text",
+   "label": "txt_p5_damage_only_via_reaction_area",
+   "page": 5,
+   "file": "txt_p5_damage_only_via_reaction_area.png",
+   "caption": "p.5: NMC diffusivity and ionic/electronic conductivities independent of damage; damage acts only through available reaction area.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    420.8,
+    562.0,
+    471.9
+   ],
+   "w": 1072,
+   "h": 264,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6r2pa",
+   "kind": "text",
+   "label": "txt_p6_rve_26_particles_area_fractions_vs_mass_ratio",
+   "page": 6,
+   "file": "txt_p6_rve_26_particles_area_fractions_vs_mass_ratio.png",
+   "caption": "p.6 §2.5.1: 30 × 40 µm RVE; 26 NMC domains; NMC/SE/pore 49.27/41.00/9.73 %; 108 interface segments, 375.46 µm; experimental 70:22:5:3 wt mass ratio distinct from RVE area fractions; not a reconstruction.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    325.6,
+    293.0,
+    470.8
+   ],
+   "w": 1071,
+   "h": 656,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6s1cp",
+   "kind": "text",
+   "label": "txt_p6_stack_10mpa_cccv_protocol_1c",
+   "page": 6,
+   "file": "txt_p6_stack_10mpa_cccv_protocol_1c.png",
+   "caption": "p.6: 10 MPa stack pressure; pore surfaces traction-free; CC to 4.2 V, CV to 0.01C, CC discharge to 2.4 V; 1C = all NMC Li sites / 3600 s.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    629.2,
+    293.0,
+    732.5
+   ],
+   "w": 1071,
+   "h": 482,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6isnr",
+   "kind": "text",
+   "label": "txt_p6_intact_start_no_residual_stress",
+   "page": 6,
+   "file": "txt_p6_intact_start_no_residual_stress.png",
+   "caption": "p.6: intact start with no manufacturing residual stress; calendering/stacking residual stresses or flaws could alter crack initiation (Appendix C one flaw).",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    74.1,
+    562.0,
+    125.2
+   ],
+   "w": 1072,
+   "h": 264,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6mll0",
+   "kind": "text",
+   "label": "txt_p6_mesh_lc_li_01_edge_005_015_bdf",
+   "page": 6,
+   "file": "txt_p6_mesh_lc_li_01_edge_005_015_bdf.png",
+   "caption": "p.6 §2.5.2: lc = li = 0.1 µm; max edge 0.05 µm on interfaces, 0.15 µm element size in composite domains.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    168.3,
+    562.0,
+    219.4
+   ],
+   "w": 1072,
+   "h": 263,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6fesf",
+   "kind": "text",
+   "label": "txt_p6_fracture_energy_sources_flat_punch_peel",
+   "page": 6,
+   "file": "txt_p6_fracture_energy_sources_flat_punch_peel.png",
+   "caption": "p.6: NMC811 Gc 0.50 J/m² from flat-punch tests [33]; SE E and viscoplastic parameters from [34]; NMC/SE Gc from peel tests; 0.65 (separator) and 0.48 (collector) J/m².",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    398.4,
+    562.0,
+    512.2
+   ],
+   "w": 1072,
+   "h": 525,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp10edvc",
+   "kind": "text",
+   "label": "txt_p10_end_discharge_vacancy_contact_0019pp",
+   "page": 10,
+   "file": "txt_p10_end_discharge_vacancy_contact_0019pp.png",
+   "caption": "p.10: end-of-discharge drop 3.4→2.4 V in ≈73 s (2.03 %); 11.11 % sites vacant at cutoff; contact fraction changes ≤0.019 pp over 3.5→2.4 V; Li–In 1.8 V ≈ 2.42 V vs Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    576.5,
+    293.0,
+    700.8
+   ],
+   "w": 1071,
+   "h": 569,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp11dirc",
+   "kind": "text",
+   "label": "txt_p11_discharge_interface_rate_cracked_lengths",
+   "page": 11,
+   "file": "txt_p11_discharge_interface_rate_cracked_lengths.png",
+   "caption": "p.11 §3.3.2: discharge — Sd +0.02, fL +3.3–4.1 pp; SOC 0.459 charge Sd 0.289→0.300 but fL 4.00→2.06 %; discharge 0.838/0.778, 66.61/52.10 %; cracked length at 2.4 V 250.21/222.12/195.60 of 375.46 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    506.3,
+    293.0,
+    672.5
+   ],
+   "w": 1071,
+   "h": 744,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp14clvc",
+   "kind": "text",
+   "label": "txt_p14_contact_loss_voltage_capacity_penalty",
+   "page": 14,
+   "file": "txt_p14_contact_loss_voltage_capacity_penalty.png",
+   "caption": "p.14 §3.5: contact loss lowers voltage 94 / ≈124 / ≈124 mV at SOC 0.459; reactive area 33.39/40.85/47.90 %; current density ×3.0/2.45/2.09; capacity −8.49/−11.06/−11.00 pp; 1C control taken at 2.400436 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    136.9,
+    293.0,
+    303.0
+   ],
+   "w": 1071,
+   "h": 743,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp14c242",
+   "kind": "text",
+   "label": "txt_p14_conclusions_2_4_261pct_43pct",
+   "page": 14,
+   "file": "txt_p14_conclusions_2_4_261pct_43pct.png",
+   "caption": "p.14 Conclusions 1–4 (tail of 1): NMC cracked area +261 % (2.12→7.67 %), SE 2.97→1.96 %; >half of interface cracking during CV hold; reactive fraction ≈43.0 % higher at 3C; voltage −3.90 %, −2.54/−3.45 %, capacity −11.75/−16.5 %.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.0,
+    53.2,
+    562.0,
+    261.2
+   ],
+   "w": 1072,
+   "h": 918,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp15pebe",
+   "kind": "text",
+   "label": "txt_p15_peel_eq_b1_effective_not_universal",
+   "page": 15,
+   "file": "txt_p15_peel_eq_b1_effective_not_universal.png",
+   "caption": "p.15 Appendix B: peel separation energies 0.96 (ΓAP–SE) · 0.65 (ΓES–CC) · 0.48 (ΓCC–AC) J/m²; Eq. (B.1) first-order estimate; effective response, not a universal interface property; transfer to particle scale is a modeling approximation.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    621.8,
+    562.0,
+    704.3
+   ],
+   "w": 2192,
+   "h": 395,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp14aaml",
+   "kind": "text",
+   "label": "txt_p14_appendix_a_mesh_lc_sensitivity_capacity",
+   "page": 14,
+   "file": "txt_p14_appendix_a_mesh_lc_sensitivity_capacity.png",
+   "caption": "p.14 Appendix A: charge voltage shift <0.30 mV; phase-field length dominates discharge; max |ΔVd_NMC| 0.0061 (mesh) · 0.1093 NMC / 0.0326 SE (length).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    688.0,
+    562.0,
+    728.7
+   ],
+   "w": 2192,
+   "h": 221,
+   "dpi": 300,
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "manual_crop": "hand crop (line-bounded column clip + ink trim) · opened and checked 2026-12-21"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "K3. Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-21 (듀엣 · N-211): tab_1–3 re-cut from whole-page tool crops (recrop); tab_A1 · fig_B1 · fig_C1 cut by hand (tool missed appendix captions); 35 equation crops (eq_*) + eq_B1 and 19 text crops (txt_*) cut by hand; digitized.csv = vector-path digitization of Fig. 6–8 · 11 · 13 · 15 · 16 · B1(b) · C1 (axes calibrated on major tick marks; checked against printed values)."
+}
