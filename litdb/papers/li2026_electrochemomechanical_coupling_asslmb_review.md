@@ -73,7 +73,7 @@ ASSLMB 에서 고체 전해질의 강성이 전극 부피변화를 풀어 주지
 - Minnmann [172] (JES 2024, 플라스마 FIB-SEM): SE 입경 ↓ → 공극 ↓ · 이온 tortuosity ↓ · 유효 이온전도도 ↑ [인쇄 p.34].
 - **Oh [184] (ACS Energy Lett. 2026)**: 큰 다결정 NCWA (LiNi₀.₈₈Co₀.₁₀W₀.₀₁Al₀.₀₁O₂) + 작은 단결정 NCM + LPSC · 단봉 대비 **공극 35–58 % 낮음** · 큰 PC : 작은 SC **= 7:3 최적** (0.5C 최고 · 2–3C 양호) · 200 사이클 **87.8 %** [인쇄 p.46] — 정본 `oh2026_bimodal_composite_cathode` 카드와 일치 (2D 공극 16.80 → 7.55 → 17.96 · 87.80 %) [우리 대조].
 - Conforto [108] (JES 2021): ASSB 에서 SC-NCM 100 사이클 ≈91 % · 사이클 뒤 Li 확산 경로 중앙값 **PC 3–4 배 ↑ ↔ SC < 2 배** [인쇄 p.13].
-- Moradi [185] (Nat. Commun. 2025): 003-LCO 충전 +≈40 kPa (압축) ↔ 110-LCO −≈30 kPa (인장) · 음응력 NMC622 복합양극 셀 **1 MPa** 적층압 · 5 mAh cm⁻² · 1.25 mA cm⁻² · 200 사이클 > 99 % [인쇄 p.46–47].
+- Moradi [185] (Nat. Commun. 2025): 003-LCO 충전 +≈40 kPa (압축) ↔ 110-LCO −≈30 kPa (인장) · 음응력 NMC622 복합양극 셀 **1 MPa** 적층압 · 5 mAh cm⁻² · 1.25 mA cm⁻² · 200 사이클 > 99 % [인쇄 p.46–47]. ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: Moradi 2025 원문은 +≈40 kPa 가 **P-LCO** (본문 p.2) 이고 003-LCO 는 ≈+95–111 kPa [판독 그림 1] · 복합 NMC622 ≈5 mAh cm⁻² 는 **220 사이클 99 %** (본문 p.7) 다. 확인: `moradi2025_cathode_chemomechanics_textured_lco_li_metal_voiding_low_stack_pressure` (B2 · §10-12).
 
 ### 3-4. 음극 · 적층압 · 열 (요약만)
 - Zhang [52] (임베디드 변형 센서): 초기 적층압 200 → 3500 kPa 면 초기 변형 증가 단계 ≈50 % 단축 · 정상 단계 평균 변형 −47.4 % · 전류 0.1 → 0.2 mA cm⁻² 면 정상 단계 변형 ≈4 배 [인쇄 p.10].

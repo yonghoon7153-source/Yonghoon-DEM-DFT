@@ -151,6 +151,8 @@ MAE = Cartesian 성분 (eV/Å) · 기울기 = 원점 통과 투영 · [ ] = 95 %
 | **D 오차 (MPE / MAPE)** | argyrodite: **reEWC −5 % / 11 %** vs **사전학습 SevenNet-0 24 % / 26 %** · 비-argyrodite: **reEWC 0 % / 17 %** vs 사전학습 **18 % / 33 %** · **naive 는 비-argyrodite 9 계에서 50 % / 57 %** |
 | 그 밖 | naive 는 표적 손실을 낮추되 sMPtrj 손실을 올리고 **탄성상수 · 포논 예측을 바꿨다** · 순차 · 동시 3 표적 시험 = *"initial evidence"* |
 
+> ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: Kim 2026 본문 · SI 에는 탄성상수 · 포논 계산이 없다 — '탄성상수 · 포논 예측을 바꿨다' 는 리뷰 자체의 서술일 수 있으나 Kim 2026 에 귀속하지 않는다. 확인: `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` (§J-124).
+
 ⚠ MPE 의 부호 규약 (예측 − 기준 인가) 이 리뷰에 없다 — 통상 규약이면 **사전학습 SevenNet-0 가 argyrodite D 를 ~24 % 과대** = softening (장벽 과소 → D 과대) 방향과 일치. 원전 확인 전에는 부호를 인용하지 않는다.
 
 ### 3d. Matbench Discovery 부분표 (`Table 1`, Ref. 36 리뷰 재인용 · WBM · MAE/RMSE eV/atom)
@@ -478,7 +480,7 @@ Box 2 의 설계 차원 넷 (현 한계 → 미래 우선순위):
 ⑨ **`Fig. 7a` 의 계통 추세 무언급** — σ_MLMD 의 온도 의존이 실험보다 가파르다 (≈ 1.4 → 0.5 배, figure-read ≈). 수송 주장에서 제일 중요한 부분인데 본문은 *"compared with experiment"* 한 마디다.
 ⑩ **응력 · 부피 · EOS 를 자체 시험에서 안 다룬다** — 평가 목록에는 *"energy, force and stress regression errors"* 가 있지만 자체 대조는 힘뿐이다. NPT MD · 셀 이완 (우리 cascade 부피 편향의 축) 에 대해선 이 리뷰가 줄 근거가 없다. 장시간 MD 안정성 (NVE 표류 · dt · 열욕) 도 '중요하다' 는 말뿐 지표가 없다. `Fig. 1` 의 평가 칸에 '확산' 이 없는 것도 같은 결손이다.
 ⑪ **가장 가까운 SE 벤치를 한 문장으로 넘겼다** — Du 2025 (Li₃YCl₆ · Li₆PS₅Cl · 에너지 · 힘 · 포논 · 탄성 · 확산) 의 숫자가 하나도 없다.
-⑫ **reEWC 증거는 한 그룹 · 한 아키텍처** — Kim 2026 은 SevenNet 계보 (같은 저자군: Park · Hwang · Han — ref 16 과 ref 20 대조) 이고 SevenNet-0 에서만 시험했다. MoLE (UMA) 같은 다른 구조로의 일반성은 미검증. MPE 부호 규약도 리뷰에 없다.
+⑫ **reEWC 증거는 한 그룹 · 한 아키텍처** — Kim 2026 은 SevenNet 계보 (같은 저자군: Park · Hwang · Han — ref 16 과 ref 20 대조) 이고 SevenNet-0 에서만 시험했다. MoLE (UMA) 같은 다른 구조로의 일반성은 미검증. MPE 부호 규약도 리뷰에 없다. ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: Kim 2026 원문은 MACE 꼴 모델 (SevenNet 틀 안 재구현) 에도 reEWC 를 적용했다 (`Fig. 11` · SI Note 5) — 'SevenNet-0 에서만' 은 맞지 않고 '한 코드 틀 · 사실상 한 그룹' 까지만 맞다. 확인: `kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl` (§J-124).
 ⑬ **수치 문턱이 없다** — 'task-specific validation' 을 수십 번 요구하지만 *얼마면 충분한가* (기울기 · MAE · 시험셋 크기) 는 한 번도 주지 않는다. Box 2 는 일반론이다. 우리 사전등록 문턱 관행 (예: 소셀 카드 F_RMSE ≤ 0.15 eV/Å · 상대 E MAE ≤ 15 meV/atom) 과 비교하면 **처방이 아니라 체크리스트**다.
 ⑭ (형식) R1 수정본이라 단서 문구가 매우 많다 — 읽기엔 정직하지만 인용할 '주장' 이 적다. 인용은 §13 의 원문 문장 단위로.
 
