@@ -15,7 +15,7 @@
 
 > elements: Li, S
 > methods: DFT, AIMD, MD, defect formation energy, charge neutrality
-> 🔗 **관련**: `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` (그 논문 `Fig. S11` 의 벌크 Li₂S 막대 출처 = 이 논문 ref 23 과 같은 Moradabadi & Kaghazchi *APL* 2016 — §7c · §16 '2차 인용 확인') · `liu2024_pband_center_sbo_dual_interface` (같은 APL 2016 을 2차로 인용) · 같은 1저자 묶음의 Li₂S 카드 (Pan 2023 Li₂S 도핑 · Miura 2025 반형석 황화물 양극) 는 아직 대기열 — 카드가 생기면 서로 연결.
+> 🔗 **관련**: `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` (그 논문 `Fig. S11` 의 벌크 Li₂S 막대 출처 = 이 논문 ref 23 과 같은 Moradabadi & Kaghazchi *APL* 2016 — §7c · §16 '2차 인용 확인') · `liu2024_pband_center_sbo_dual_interface` (같은 APL 2016 을 2차로 인용) · 같은 1저자 묶음의 Li₂S 카드: `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` (Pan 2023 Li₂S–PI₃ 이중 도핑 · TOF 중성자 Li 공공 · §J-129) · `miura2025_li2s_cus_disordered_antifluorite_cu_dual_site` (Miura 2025 반형석 Li₂S–CuS · Cu 8c + 4b · §J-128) — 2026-12-21 연결.
 
 > **저자**: **Sara Panahian Jand** · Qian Zhang · **Payam Kaghazchi\*** — Freie Universität Berlin (Physikalische und Theoretische Chemie). 교신 P. Kaghazchi. 기여 (p6): Zhang 이 계산 대부분 · Panahian Jand 가 계산 일부와 분석 · Kaghazchi 가 분석과 원고.
 >
@@ -207,7 +207,7 @@ Li₂S 의 초이온 상전이 (실험 ≈800–900 K) 를 **결함 형성 에�
 |---|---|---|
 | Li₂S 이온 수송 (SEI · 양극) 의 DFT 근거 | **채움** | 결함 형성 0.80 eV · D(1170) · σ 전이 900 K |
 | 우리 `v2/li2s` 장벽의 문헌 짝 | **일부** | 짝은 ref 23 (APL 2016) — 이 논문은 0.27 / 0.45 를 옮겨 적음 (§7c) |
-| Li₂S 도핑 (같은 묶음 Pan 2023 과 이어 읽기) | **일부** | 도핑 없음 · Δμ_Li 로 빈자리 농도를 바꾸는 틀만 (§13 C) |
+| Li₂S 도핑 (같은 묶음 Pan 2023 `pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity` §J-129 과 이어 읽기) | **일부** | 도핑 없음 · Δμ_Li 로 빈자리 농도를 바꾸는 틀만 (§13 C) |
 | DEM 입력 | **없음** | §11 |
 
 ## 13. 자세한 분석
