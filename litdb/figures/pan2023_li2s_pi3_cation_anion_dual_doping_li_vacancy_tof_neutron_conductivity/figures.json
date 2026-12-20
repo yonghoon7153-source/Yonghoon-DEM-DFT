@@ -1,0 +1,766 @@
+{
+ "slug": "pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "pan2023_li2s_pi3_main.pdf",
+  "pan2023_li2s_pi3_si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Phase characterization of Li2S–PI3. (a) Synchrotron XRD patterns of (100 −x) Li2S–xPI3 (x = 0, 2.5, 5, 6.25 and 7.5), with PI3 and LiI for comparison. (b) Lattice constants of (100 −x) Li2S–xPI3 (x = 0, 2.5, 5, 6.25 and 7.5) by the Rietveld reﬁnement of TOF neutron diﬀraction. (c) Relationship between the PI3 content of (100 −x) Li2S–xPI3 (x = 0, 2.5, 5, 6.25 and 7.5) and the Li vacancy. (d) Relationship between the Li vacancy and the ionic conductivities of (100 −x) Li2S–xPI3 (x = 0, 2.5, 5, 6.25, and 7.5). The ionic conductivity of Li2S marked as triangle is cited as reported previously.38",
+   "rotated_deg": 0,
+   "bbox": [
+    64.6,
+    44.6,
+    530.8,
+    429.2
+   ],
+   "w": 1943,
+   "h": 1604,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "blank": 0.923,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Electrochemical performance of (100 −x)Li2S–xPI3–C (x = 2.5, 3, 4, 5, 6.25, and 7.5) cathode composites. Speciﬁc capacities were calculated based on the overall mass of the cathode. (a) Galvanostatic charge–discharge curves at 0.05C. (b) Speciﬁc capacities at diﬀerent C- rates. (c) Cycling stability at 0.2C. (d) Apparent ionic conductivity for ﬁrst full charge. All the calculations for speciﬁc capacities are based on the mass of cathode composites. 1C is a necessary current density to charge the theoretical capacity of the cathode composite with 1 hour.",
+   "rotated_deg": 0,
+   "bbox": [
+    80.1,
+    330.9,
+    515.2,
+    686.8
+   ],
+   "w": 1814,
+   "h": 1484,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "blank": 0.859,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Reaction mechanism of 93.75Li2S–6.25PI3–C. (a) Charge–discharge curves at diﬀerent states during the second cycle. (b) Corresponding S K-edge XANES spectra during the second cycle, with Li2S and S8 as standard materials.",
+   "rotated_deg": 0,
+   "bbox": [
+    121.3,
+    489.4,
+    474.0,
+    706.6
+   ],
+   "w": 1471,
+   "h": 905,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "blank": 0.885,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Comparison among diﬀerent cathode composites for all-solid- state Li–S batteries for their energy densities and power densities at the cathode level.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    260.5,
+    558.8,
+    434.7
+   ],
+   "w": 1091,
+   "h": 727,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "blank": 0.909,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 The cross-section SEM with EDS mapping of Li2S-PI3-C/Li3PS4 pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.2,
+    534.4,
+    277.6
+   ],
+   "w": 1877,
+   "h": 873,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.249,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 Rietveld refinement results performed with TOF neutron diffraction data using all of QA, BS and LA detectors to determine the structural parameters more precisely for Li2S, 97.5Li2S-2.5PI3, 95Li2S-5PI3, 93.75Li2S-6.25PI3, 92.5Li2S-7.5PI3.",
+   "rotated_deg": 0,
+   "bbox": [
+    72.4,
+    66.0,
+    501.7,
+    651.7
+   ],
+   "w": 1790,
+   "h": 2441,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.844,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 SEM images of (a) 97.5Li2S-2.5PI3 (b) 95Li2S-5PI3 (c) 93.75Li2S-6.25PI3 (d) 92.5Li2S-7.5PI3.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.2,
+    511.3,
+    384.4
+   ],
+   "w": 1781,
+   "h": 1306,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.372,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 XPS P 2p, I 3d and S 2p for (100-x) Li2S-x PI3 (x=0, 2.5, 5, 6.25, 7.5).",
+   "rotated_deg": 0,
+   "bbox": [
+    61.6,
+    68.2,
+    595.3,
+    272.2
+   ],
+   "w": 2225,
+   "h": 851,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.934,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 The Nyquist plots of (100-x)Li2S-xPI3 (x=2.5, 3, 4, 5, 6.25, 7.5).",
+   "rotated_deg": 0,
+   "bbox": [
+    152.1,
+    89.4,
+    442.4,
+    334.8
+   ],
+   "w": 1211,
+   "h": 1024,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.941,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 The differential capacity (dQ/dV) plot of (1-x) Li2S-xPI3 (x=4-7.5).",
+   "rotated_deg": 0,
+   "bbox": [
+    156.4,
+    66.0,
+    409.3,
+    273.2
+   ],
+   "w": 1055,
+   "h": 864,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.924,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 The EIS and the fitting results by equivalent circuit model for the batteries with (100-x)Li2S-xPI3-C (x=4, 5, 6.25 and 7.5) as cathode at pristine state. .",
+   "rotated_deg": 0,
+   "bbox": [
+    177.2,
+    91.8,
+    419.3,
+    322.2
+   ],
+   "w": 1010,
+   "h": 961,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.954,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 The Rct obtained by equivalent circuit model for the batteries with (100- x)Li2S-xPI3-C (x=4, 5, 6.25 and 7.5) as cathode at pristine state.",
+   "rotated_deg": 0,
+   "bbox": [
+    136.5,
+    72.2,
+    446.1,
+    321.0
+   ],
+   "w": 1291,
+   "h": 1038,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.965,
+   "weak_gfx": {
+    "ink": 0.0256,
+    "thin": 25,
+    "dots": 0,
+    "items": 29,
+    "side": "up",
+    "order": "up→down"
+   },
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 The Cottrell plots of (100-x)Li2S-xPI3-C (x=2.5, 3, 4, 5, 6.25, 7.5).",
+   "rotated_deg": 0,
+   "bbox": [
+    132.4,
+    66.0,
+    461.3,
+    318.2
+   ],
+   "w": 1372,
+   "h": 1051,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.922,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 11,
+   "file": "tab_S1.png",
+   "caption": "Table S1 The structure information obtained by Rietveld refinement of TOF neutron diffraction — (a) Li2S · (b) 97.5Li2S–2.5PI3 · (c) 95Li2S–5PI3 · (d) 93.75Li2S–6.25PI3 (SI p.11) · (e) 92.5Li2S–7.5PI3 (SI p.12) · Fm-3m · 8c Li/P 점유 · 4a S/I 점유 · a · R 인자",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.3,
+    516.1,
+    708.3
+   ],
+   "w": 1201,
+   "h": 2191,
+   "dpi": 200,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.92,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음",
+   "manual_crop": "2026-12-21 litdb-curator: 두 쪽 표 — 도구 크롭은 SI p.11 의 (a)–(d) 만 · p.12 의 (e) 92.5Li2S–7.5PI3 (bbox 84.0 106.3 510.2 246.8) 를 아래에 이어 붙임 (200 dpi)",
+   "pages": [
+    11,
+    12
+   ]
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 13,
+   "file": "tab_S2.png",
+   "caption": "Table S2. The parameters of EIS fitting by equivalent circuit model for the batteries with (100-x)Li2S-xPI3-C (x=4, 5, 6.25 and 7.5) as cathode at pristine state.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    68.4,
+    502.5,
+    328.0
+   ],
+   "w": 1740,
+   "h": 1082,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "blank": 0.939,
+   "viewed": true,
+   "viewed_how": "2026-12-21 litdb-curator: 단독 열람 (본문 그림 4 장) 또는 접촉 시트 (SI) 로 열어 봄 — 축 · 캡션 영역 · 이웃 문단 섞임 없음"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p1_abstract_1e4_541_82",
+   "page": 1,
+   "file": "txt_p1_abstract_1e4_541_82.png",
+   "caption": "초록 — σ 10⁻⁴ · 541 mAh g⁻¹ · 82 % · 1C 207",
+   "bbox": [
+    168.0,
+    242.5,
+    555.5,
+    374.5
+   ],
+   "w": 1615,
+   "h": 551,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p2_aims_93p5_typo",
+   "page": 2,
+   "file": "txt_p2_aims_93p5_typo.png",
+   "caption": "목적 · '93.5Li2S–6.25PI3' 조성 오기 (합 99.75)",
+   "bbox": [
+    40.0,
+    262.2,
+    294.5,
+    371.3
+   ],
+   "w": 1062,
+   "h": 456,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p2_synthesis_530rpm_40h",
+   "page": 2,
+   "file": "txt_p2_synthesis_530rpm_40h.png",
+   "caption": "합성 — x 목록 · 530 rpm 40 h · 양극 90/10 500 rpm 10 h · Li3PS4 5×10⁻⁴",
+   "bbox": [
+    40.0,
+    421.1,
+    294.5,
+    590.0
+   ],
+   "w": 1062,
+   "h": 705,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p2_cell_360mpa_thickness",
+   "page": 2,
+   "file": "txt_p2_cell_360mpa_thickness.png",
+   "caption": "셀 — 양극 4 mg · Li3PS4 80 mg · 360 MPa · 550/28 µm · Li–In · 120 MPa",
+   "bbox": [
+    300.5,
+    175.1,
+    555.5,
+    379.8
+   ],
+   "w": 1063,
+   "h": 854,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p2_cutoff_theory_ac",
+   "page": 2,
+   "file": "txt_p2_cutoff_theory_ac.png",
+   "caption": "전압 범위 0–3.0 V (0.62–3.62 V vs Li) · 이론 용량 산식 · AC 펠렛 360 MPa · 1 MHz–0.1 Hz (두께 없음)",
+   "bbox": [
+    300.5,
+    378.3,
+    555.5,
+    547.2
+   ],
+   "w": 1063,
+   "h": 704,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p3_rietveld_vacancy_neutrality",
+   "page": 3,
+   "file": "txt_p3_rietveld_vacancy_neutrality.png",
+   "caption": "격자 · 공공 선형 · P³⁺ Li 자리 · I⁻ S 자리 · 고용 한계 6.25–7.5",
+   "bbox": [
+    [
+     40.0,
+     517.5,
+     294.5,
+     722.3
+    ],
+    [
+     300.5,
+     505.1,
+     555.5,
+     519.1
+    ]
+   ],
+   "w": 1063,
+   "h": 933,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p3_xps_s2p_order_x4",
+   "page": 3,
+   "file": "txt_p3_xps_s2p_order_x4.png",
+   "caption": "XPS — P 2p 132.4 · I 3d 619.1 · 'x = 4 부터' (x 4 측정 없음) · S 2p 배정 순서",
+   "bbox": [
+    300.5,
+    505.6,
+    555.5,
+    650.6
+   ],
+   "w": 1063,
+   "h": 605,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p3_ac_list_x7",
+   "page": 3,
+   "file": "txt_p3_ac_list_x7.png",
+   "caption": "AC 측정 x 목록 '… 6.25 and 7' (7.5 오기)",
+   "bbox": [
+    300.5,
+    661.0,
+    555.5,
+    722.3
+   ],
+   "w": 1063,
+   "h": 256,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p4_sigma_68e5_85e5_figS2",
+   "page": 4,
+   "file": "txt_p4_sigma_68e5_85e5_figS2.png",
+   "caption": "σ 10⁻⁹ → 6.8×10⁻⁵ (x 6.25) · 8.5×10⁻⁵ (x 7.5) · 입도 'Fig. S2' (실제 Fig. S3)",
+   "bbox": [
+    40.0,
+    47.0,
+    294.5,
+    168.1
+   ],
+   "w": 1062,
+   "h": 505,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p4_dqdv_single_plateau_capacities",
+   "page": 4,
+   "file": "txt_p4_dqdv_single_plateau_capacities.png",
+   "caption": "x 2.5 용량 없음 · 한 평탄 · dQ/dV 2.6 V · 방전 용량 30 · 319 · 560 · 541 · 459",
+   "bbox": [
+    [
+     40.0,
+     166.6,
+     294.5,
+     299.6
+    ],
+    [
+     300.5,
+     47.0,
+     555.5,
+     120.3
+    ]
+   ],
+   "w": 1063,
+   "h": 882,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p4_rate_541_207_657",
+   "page": 4,
+   "file": "txt_p4_rate_541_207_657.png",
+   "caption": "율 특성 — x 5 저율 최고 · x 6.25 541 / 207 (1C = 657) · 528 복귀",
+   "bbox": [
+    300.5,
+    106.8,
+    555.5,
+    299.6
+   ],
+   "w": 1063,
+   "h": 805,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p5_cycling_95_39_capacitance",
+   "page": 5,
+   "file": "txt_p5_cycling_95_39_capacitance.png",
+   "caption": "50 사이클 95 % · CE 99.8 % · x 4 39 % · EIS Rct · 정전용량 10⁻⁶–10⁻⁵ F",
+   "bbox": [
+    40.0,
+    47.0,
+    294.5,
+    263.7
+   ],
+   "w": 1062,
+   "h": 903,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p5_apparent_sigma_cottrell_41e5",
+   "page": 5,
+   "file": "txt_p5_apparent_sigma_cottrell_41e5.png",
+   "caption": "겉보기 σ — Cottrell + Nernst–Einstein (식 없음) · x 6.25 4.1×10⁻⁵",
+   "bbox": [
+    40.0,
+    274.2,
+    294.5,
+    466.9
+   ],
+   "w": 1062,
+   "h": 804,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p5_xas_peaks",
+   "page": 5,
+   "file": "txt_p5_xas_peaks.png",
+   "caption": "S K-edge — 2472.6 · 2475.3 (Li2S) · 2470.2 (폴리황화물) · 2471.8 (S8)",
+   "bbox": [
+    300.5,
+    47.0,
+    555.5,
+    227.9
+   ],
+   "w": 1063,
+   "h": 754,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p6_xas_fullcharge_wording",
+   "page": 6,
+   "file": "txt_p6_xas_fullcharge_wording.png",
+   "caption": "방전 XAS · 'full charge state' 가 before charge 와 같다 (그림은 FullDC)",
+   "bbox": [
+    40.0,
+    47.0,
+    294.5,
+    192.0
+   ],
+   "w": 1062,
+   "h": 604,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p6_fig4_highest_energy_power",
+   "page": 6,
+   "file": "txt_p6_fig4_highest_energy_power.png",
+   "caption": "Fig. 4 — 양극 기준 에너지 · 출력 비교 · 최고 주장",
+   "bbox": [
+    40.0,
+    190.5,
+    294.5,
+    311.5
+   ],
+   "w": 1062,
+   "h": 506,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p6_conclusion_82",
+   "page": 6,
+   "file": "txt_p6_conclusion_82.png",
+   "caption": "결론 — 82 % 이용률 · 'precisely' 제어 주장",
+   "bbox": [
+    40.0,
+    345.9,
+    294.5,
+    586.5
+   ],
+   "w": 1062,
+   "h": 1003,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p6_contributions",
+   "page": 6,
+   "file": "txt_p6_contributions.png",
+   "caption": "기여 — Machida 전략 · Matsunaga 결정 구조",
+   "bbox": [
+    40.0,
+    620.9,
+    294.5,
+    729.0
+   ],
+   "w": 1062,
+   "h": 451,
+   "dpi": 300,
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "접촉 시트 + 다시 자른 것 단독 열람 — 첫 · 끝 줄 잘림 · 옆 단 섞임 없음 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "pan2023_li2s_pi3_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "pan2023_li2s_pi3_si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "equations_note": "본문 · SI 에 번호 붙은 식 0 — Cottrell · Nernst–Einstein 은 이름만 (p.5) · 식 크롭 없음"
+}

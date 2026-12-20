@@ -6105,5 +6105,13 @@
    "105. Impact_of_the_Chlorination_of_Lithium_Argyrodites_on_the_ElectrolyteCathode_Interface_in_SolidState_Batteries.pdf",
    "105. Sup) Impact_of_the_Chlorination_of_Lithium_Argyrodites_on_the_ElectrolyteCathode_Interface_in_SolidState_Batteries.pdf"
   ]
+ },
+ "pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity": {
+  "figures": 33,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "pan2023_li2s_pi3_main.pdf",
+   "pan2023_li2s_pi3_si.pdf"
+  ]
  }
 }
