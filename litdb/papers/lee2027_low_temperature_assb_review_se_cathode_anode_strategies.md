@@ -9,14 +9,15 @@
 
 # 저온 (영하) 전고체전지 리뷰 — 응용 온도 띠 · 전지 역사 → 저온 열화 세 요인 → 고체전해질 · 양극 · 음극 전략 (전하 수송 · 부반응 억제 · 물리 접촉) + 표 3 개 (28 셀) → 전망 — Lee · Suh · Kim (공동 1) · Pang · Konstantinov · Mun\* · Song\* · Kim\* (*Nano-Micro Lett.* **19**, 3 (2027) · Review)
 
-> slug `lee2027_low_temperature_assb_review_se_cathode_anode_strategies` · DOI `10.1007/s40820-026-02270-0` · type `review (저온 ASSB 문헌 정리 · 자체 계산 0 · 자체 실험 0 · SI 없음)` · PDF `litdb/inbox/G5. Low-Temperature All-Solid-State Batteries.pdf` (35 pp · sha256 `878708fc…aaab27`) · digested `2026-12-21` · status ✅ (메인 세션 대조 전)
+> slug `lee2027_low_temperature_assb_review_se_cathode_anode_strategies` · DOI `10.1007/s40820-026-02270-0` · type `review (저온 ASSB 문헌 정리 · 자체 계산 0 · 자체 실험 0 · SI 없음)` · PDF `litdb/inbox/G5. Low-Temperature All-Solid-State Batteries.pdf` (35 pp · sha256 `878708fc…aaab27`) · digested `2026-12-21` · status ✅ (메인 세션 대조 전) · 태그 **[우주]**
+<!-- space: scenario=C,D,E · hyp= · claim=V11,V12,V27 -->
 > elements: Li, P, S, Cl, Br, I, Ge, Si, As, Ta, O, N, In, Nb, Zr, B, C, H, F, Co, Ni, Mn, Al, Fe, Cu, Mo, Ti, Se, Te, La, Ag
 > methods: — (리뷰 · 인용된 원 논문의 DFT 결합 에너지 · AIMD · EIS/DRT · GITT 를 요약만 함 — §5)
 
 > **저자 · 소속**: Hyojoo Lee (공동 1) · Joo Hyeong Suh (공동 1) · Jaeik Kim (공동 1) · Wei Kong Pang · Konstantin Konstantinov · **Junyoung Mun\*** (성균관대 신소재공학부 · SIEST) · **Taeseup Song\*** (한양대 에너지공학과) · **Jung Ho Kim\*** (울런공대 ISEM · AIIM) — Lee · Suh · Pang · Konstantinov · Mun · Kim 은 ISEM (울런공대) 소속을 겸함 · Jaeik Kim 은 한양대 에너지공학과.
 > **서지**: *Nano-Micro Lett.* (2027) 19:3 · 35 쪽 · 접수 2026-02-27 · 수리 2026-05-31 · © Crown 2026 · **OA CC BY 4.0** (p.30) · 키워드 Low-temperature secondary battery · All-solid-state battery · Ion conductivity · 자금 ARC NI240100355 · NRF RS-2024-00449682 · MOTIE/KEIT RS-2024-00449747 · 이해상충 없음 (p.29–30).
 > **같은 저자 묶음의 이웃**: `mun2025_dry_electrode_technology_assb_review` (Mun · Song · Park · Kim · *Adv. Mater.* 2025 — 이 리뷰의 ref [3] 로 자기 인용). 이 리뷰의 자기 인용은 [3] · [4] · [5] · [112] · [142] (§10-⑰).
-> **이 절에서의 자리**: INDEX 🚀 우주배터리 절 — 우주 · 극지 · 군 응용 온도 띠 (−30 / −50 / −70 / −100 °C · Fig. 1) 를 내걸고 저온 ASSB 전략을 모은 **field map**. 우주 읽기 목록 (`_curation/space_reading_list.json`) 에는 아직 항목이 없다 → 메인 세션에 추가 요청 (§우주 임무 관점 (a)). 그래서 이 카드 머리에는 `space:` 표지를 달지 않았다 (목록 밖 표지는 웹앱 시험이 빨간불로 잡는다).
+> **이 절에서의 자리**: INDEX 🚀 우주배터리 절 — 우주 · 극지 · 군 응용 온도 띠 (−30 / −50 / −70 / −100 °C · Fig. 1) 를 내걸고 저온 ASSB 전략을 모은 **field map**. 우주 읽기 목록 (`_curation/space_reading_list.json`) 항목은 2026-12-21 메인 세션 요청으로 더해졌고 (제안값 그대로), 머리에 `[우주]` · `space:` 표지를 달았다.
 > **본 그림 (2026-12-21)**: 크롭 34 장 중 그림 11 장 전부 + 표 3 장 (칸 대조) + 문단 20 장 = 34 장 봄.
 
 ---
@@ -480,7 +481,7 @@
 
 ### (a) 시나리오 · 가설 · 게이트
 
-- 읽기 목록 (`_curation/space_reading_list.json`) 에 **항목 없음** — 메인 세션에 추가 요청 (제안 배정 — 바꾸는 것은 목록에서: topic `space-thermal` · scenario C · D · E (기존 `hong2025` 배정과 같은 줄) · hyp 없음 (방치 뒤 회복 · 수송 이득 자료 없음) · claim V11 · V12 (2 차 출처) · V27 (반대편 주장 · 비교 데이터 없음)). 목록에 들어가면 이 카드 머리에 `space:` 표지를 단다.
+- 읽기 목록 (`_curation/space_reading_list.json`) 에 **항목 없음** — 메인 세션에 추가 요청 (제안 배정 — 바꾸는 것은 목록에서: topic `space-thermal` · scenario C · D · E (기존 `hong2025` 배정과 같은 줄) · hyp 없음 (방치 뒤 회복 · 수송 이득 자료 없음) · claim V11 · V12 (2 차 출처) · V27 (반대편 주장 · 비교 데이터 없음)). → 2026-12-21 목록에 들어감 (제안값 그대로) · 머리에 `space:` 표지 닮.
 
 ### (b) 기획 주장 등록부 (`05_CLAIM_REGISTER.csv`) 해당 행
 
