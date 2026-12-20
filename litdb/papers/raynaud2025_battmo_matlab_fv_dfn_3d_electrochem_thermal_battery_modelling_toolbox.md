@@ -32,7 +32,8 @@
 | **DEM** (입자 계산) | **없음** | 입자 하나하나를 푸는 계산 0 회 · 입자는 DFN 의 '대표 구 입자 안 고체 확산' (그림 2 SolidDiffusion 마디) 으로만 | 원문 낱말 셈 (DEM · discrete element · particle packing 0 회) · [판독] 그림 2 |
 | **연속체 셀 모델 (소프트웨어)** | **전부** | DFN 바탕 · 유한체적 · 완전 암시 시간 · 전기화학-열 결합 · 1D/2D/3D 형상 · 자동미분 · 수반 · 기울기 보정 · 설계 최적화 | [인쇄] p.1–2 · p.4 |
 
-→ **분류 = 소프트웨어 논문 (도구) · DFT 0 · DEM 0.**  DFT 표 (`INDEX.md` · `comparison_vs_ours.md`) 에는 넣지 않는다 (재료 · 원자 값 0).  색인은 생성 인덱스 `INDEX_DEM.md` (type `tool …` → DEM · 연속체 · 도구 트랙 · TauFactor · Eizenhammer 2026 · Tabakovic 2026 과 같은 자리) 에 자동으로 들고, `comparison_vs_ours_DEM.md` §F (우리가 아직 못 하는 것 / 흡수할 것) 에 '값 전이 0 · 위치만' 한 블록.  F1 PyBOP 카드가 정본에 들어오면 이 분류와 맞는지 대조한다 (§[미확인] 끝 줄).
+→ **분류 = 소프트웨어 논문 (도구) · DFT 0 · DEM 0.**  DFT 표 (`INDEX.md` · `comparison_vs_ours.md`) 에는 넣지 않는다 (재료 · 원자 값 0).  색인은 생성 인덱스 `INDEX_DEM.md` (type `tool …` → DEM · 연속체 · 도구 트랙 · TauFactor · Eizenhammer 2026 · Tabakovic 2026 과 같은 자리) 에 자동으로 들고, `comparison_vs_ours_DEM.md` §F (우리가 아직 못 하는 것 / 흡수할 것) 에 '값 전이 0 · 위치만' 한 블록.  F1 PyBOP 카드 (`planden2025_pybop_battery_model_parameterisation_design_optimisation` · N-193) 와 대조한 결과: **같다** (DFT 0 · DEM 0 · 도구 · INDEX_DEM '기타' · §F) — 2026-12-20 점검.
+→ **소프트웨어 논문 분류 규칙 (F1 · F2 공통으로 굳힘)**: ① 원자 계산 · 원자 값이 있으면 DFT 트랙 (MLIP · MD 도구 = `yoo2026_jet_mlips_…` 처럼 §J 블록) ② 그 밖의 연속체 · 셀 · 미세구조 도구는 type 을 `tool (…)` 로 시작해 DEM · 연속체 트랙 + `comparison_vs_ours_DEM.md` §F ③ 두 트랙 모두 '값 전이 0 · 위치 · 절차만' ④ 판 번호 · 라이선스 · 검증 숫자가 원문에 없으면 [미확인] 으로 적고 링크는 열지 않는다.
 
 ## 0-1. ★ 고른 의도 대조
 
@@ -41,7 +42,7 @@
 | 의도 문장 | 원문이 채우나 | 위치 · 값 · 조건 |
 |---|---|---|
 | DFT / DEM 나눠 쓰기 | **채움** | §0-A — DFT 0 · DEM 0 · 연속체 셀 모델 도구 |
-| 소프트웨어 논문으로 F1 PyBOP 과 같은 분류 | **채움** (이 카드 쪽) | §0-A — F1 카드는 아직 정본에 없어 대조 [미확인] · 원문 안에서 PyBOP 은 ref [14] 로 '외부 보정 패키지' 로 나온다 (p.2) |
+| 소프트웨어 논문으로 F1 PyBOP 과 같은 분류 | **채움** (이 카드 쪽) | §0-A — F1 카드와 대조 끝 · 같음 (2026-12-20) · 원문 안에서 PyBOP 은 ref [14] 로 '외부 보정 패키지' 로 나온다 (p.2) |
 | (i) DEM (단단한 구 · 점접촉) 의 한계를 말한 문장 | **없음** | DEM 이 원문에 안 나온다 |
 | (ii) 입자 소성 · 큰 변형을 넣기 어려운 이유와 우회 · 비용 | **없음** | 기계 모델은 'Si 팽윤 모델' 한 줄 (기능 목록 · p.2) 뿐 · 설명 · 식 · 참고문헌 0 |
 | (iii) 2D / 3D 와 전이에 대한 말 | **일부** | 셀 형상 차원만: *"supporting fully 3D geometry"* (p.1) · *"1D and 2D grids for P2D and P3D models can also be generated"* (p.2) · PyBaMM 은 2D · 3D 가 *"just recently (2025)"* (p.2) — 입자 · 미세구조 차원 말은 0 |
@@ -271,7 +272,7 @@ JSON 입력 · 자습서 · Julia 다리로 *"reproducible battery cell developm
 - 계산 시간 · 셀 수 · 격자 크기 · 정확도 · 다른 코드 / 실험 대조 · 보정 사례
 - JSON 스키마 · BattINFO 항목 이름 · 예제 수 (웹 주소 둘 · 안 엶)
 - 그림 1 코인 · 30 층 파우치의 실제 치수 · '층' 정의
-- F1 PyBOP 카드의 분류 (작성 중 · 이 카드를 쓸 때 정본에 없었다) — 들어오면 §0-A 와 맞춘다
+- ~~F1 PyBOP 카드의 분류 (작성 중 · 이 카드를 쓸 때 정본에 없었다)~~ → 2026-12-20 대조 끝 · 같음 (§0-A)
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것 · 2026-12-21)
 
@@ -282,7 +283,7 @@ JSON 입력 · 자습서 · Julia 다리로 *"reproducible battery cell developm
 
 ## 🔗 관련 카드
 
-- F1 PyBOP (N-193 · 작성 중) — 이 논문 ref [14] · PyBaMM 쪽 보정 · 최적화 패키지 (§4-3).
+- [`planden2025_pybop_battery_model_parameterisation_design_optimisation`](planden2025_pybop_battery_model_parameterisation_design_optimisation.md) F1 PyBOP (N-193) — 이 논문 ref [14] · PyBaMM 쪽 보정 · 최적화 패키지 (§4-3).
 - `taufactor_tortuosity_factor_tomography_tool` — 같은 '도구 카드' 꼴 (MATLAB · 소재 무관 · 경쟁자 아님).
 - `tabakovic2026_mechanical_stress_eis_ica_drt_dfn` — DFN (PyBaMM) + 역학 결합 (적층압 경로) · BattMo 에 없는 기계 결합의 예.
 - `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` — 연속체 다입자 셀 모델 · DFN 대응 등가회로.
