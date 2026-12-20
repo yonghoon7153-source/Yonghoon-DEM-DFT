@@ -3084,6 +3084,14 @@
    "8ce81d44-SI.pdf"
   ]
  },
+ "liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement": {
+  "figures": 42,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "liu2026_A5_main.pdf",
+   "liu2026_A5_SI.pdf"
+  ]
+ },
  "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free": {
   "figures": 20,
   "generated": "2026-11-30",

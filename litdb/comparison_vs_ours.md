@@ -1616,6 +1616,7 @@
 | **[Fitz19HT]** 🔧 | `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` — **LSPS × MP 67,062 물질의 코팅 HT 탐색: '기능적 안정' = 코팅 자신의 분해 + 계면이 더한 몫 ΔG′ 가 각각 50 meV/atom 미만 (SE 고유 분해는 판정 밖)** (*Adv. Energy Mater.* 9, 1900807 (2019), DOI 10.1002/aenm.201900807). ⚠ 계 = Li₁₀SiP₂S₁₂ 한 조성 · **argyrodite · 도핑 조성 · 부피/구속 축 · 산물 물성 · 새 DFT 0** → 아래 **J-72** 에만 등장, A–D 축 금지. MLIP 편은 아니고 cascade 트랙의 '계면 몫 / 고유 몫 분리' 정의 원전이자 갭 판정 대상이다. 2 년 뒤 구속을 넣은 판이 [Fitz21] |
 | **[Tian20]** 🔧 | `tian2020_electrochemo_mechanical_stress_assb` — **SE 분해 부피 → 응력의 연속체 환산 (DFT 자료 → FEM)** (*J. Electrochem. Soc.* 167, 090541 (2020), DOI 10.1149/1945-7111/ab8f5b). ⚠ 계 = Si / LiPON (Li₂PO₂N) / LiCoO₂ 박막 셀 · **황화물 0 · 도펀트 0 · 자체 DFT 0** · 물성값 0 (우리 계) → 아래 **J-73** 에만 등장, A–D 축 금지. MLIP 편은 아니고 cascade 트랙의 '분해 부피 회계 · 응력 환산' 방법 원전이다 |
 | **[Yoo26JET]** 🔧 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` — **등변 MLIP GPU 추론 백엔드 JET-MLIPs (반경 MLP → 3차 Hermite 표 + 합성곱 커널 융합 · LAMMPS)** (Jaekyun Yoo/Suyeon Ju · 독립 연구자, **arXiv:2611.31865v1**, 2026-11-24, **동료심사 전** · 85 pp · SI 포함). 공개 체크포인트 15 개 (SevenNet · MACE · NequIP-OAM · Nequix · EquFlash) 를 재학습 없이 5632 원자 전해질에서 기존 TP 가속 백엔드 대비 1.5–5.9× · 최대 메모리 2.4–24× (H200 · `Table 2`) · '정밀도 예산' 판정 틀 (§2.4) · Li₆PS₅Cl 확산 응용 (7net-nano-6.0 + D3 · σ_NE 6.95 > 측정 2–5 mS/cm). ⚠ **물성값은 응용 시연 · DFT 정확도 시험 아님 · 우리 UMA 는 지원 목록 밖** → 아래 **J-118** 에만 등장, A–D 축 금지 · ⛔ NE 값으로 우리 결과 검증 금지 · DEM 행 없음 |
+| **[Liu26BA]** 🔧 | `liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement` — **MACE 파운데이션 미세조정의 옵티마이저 7 종 + L-BFGS 다듬기 벤치마크** (Liu/Wang/Zhao, ***AI Sci.* 2, 015004 (2026)** · DOI 10.1088/3050-287X/ae5078 · 본문 16 pp + SI 5 pp · arXiv:2512.05489v1 대조). 3BPA (MACE-OFF-23) 힘 RMSE AdamW 8.1 · ScheduleFree 8.5 · Adam 13.4 · SGD 27.9 meV/Å (씨앗 3) · L-BFGS 가 MoS₂ 포논 Γ · 그래핀–물 힘을 줄임. ⚠ **우리 계 물성값 0 · UMA 범위 밖 · 순위가 NequIP 에서 뒤집힘 (SI 표 C2)** → 아래 **J-122** 에만 등장, A–D 축 금지 |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8356,6 +8357,27 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — 'increment of less than 3%' · σ₃₀₀ 두 값 · '실험과 일치해 MLIP 검증' · 절대 D (`Fig. 1` · `Fig. 2` 어느 쪽도) · '꺾임은 격자 감소 때문뿐' · 슬랩 결과를 입계 · 입자 표면 효과로 · 질서 셀 값을 실험 LPSCl 옆에.
 
 ✅ 가져올 것 — ① MLIP 로 NpT 열팽창을 넣기 전 '0 응력 격자 ↔ DFT EOS · 비리얼 RMSE' 대조를 먼저 ② 보고서에 MSD 기울기 → D → σ 한 줄 교차 검산 ③ Arrhenius 겉보기 Ea 는 맞춤 온도 구간과 함께 ④ 슬랩 계산은 안쪽 영역 D = 벌크 D 확인 뒤 표면 기여를 말함 ⑤ 같은 PBE 라도 NAO-DZP 격자 ≈10.30 ↔ 우리 평면파 ≈10.055 Å — 기저 차 기준점.
+
+---
+
+### J-122. 🔧🔴 **방법 원전 — [Liu26BA] MACE 파운데이션 미세조정의 옵티마이저 (*AI Sci.* 2, 015004 (2026)): 3BPA 에서는 AdamW · ScheduleFree 가 Adam 보다 힘 RMSE 를 37–40 % 줄이나, 같은 논문 SI 의 NequIP 에서는 ScheduleFree 가 Adam 의 3.3 배 · Si 차이는 씨앗 σ 안 · '곡률 조건' 은 측정 없는 해석 · L-BFGS 다듬기는 MoS₂ 포논 Γ · 그래핀–물 힘을 줄이나 Adam+L-BFGS MD 는 여전히 온도 폭주 · 하이퍼파라미터 0 · 우리 UMA 는 범위 밖** (2026-12-21 신설)
+
+> 📎 출처: `papers/liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement.md` (본문 Fig. 1–6 · Table 1–3 · SI Table C1 · C2 · Fig. C1 · 알고리즘 1 · 식 · 근거 문단 20 장 원해상도로 봄). ⛔ 3BPA · Si · Mo · MoS₂ · LFP · ZnO/GaN · 그래핀–물 의 RMSE · 물성은 소환값 — 우리 MLIP 힘 RMSE (§J-0b) 와 같은 줄에 놓지 않는다 · DEM 쪽 행 없음.
+
+| 항목 | [Liu26BA] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 다루는 모델 (p.3–4 · p.7) | MACE-OFF-23 (3BPA) · MACE-MPA-0 (Si) · MACE-MP-0 계열 (다섯 계 · 체크포인트 미기재) · NequIP (SI 표 C2) · multi-head replay | UMA-s-1p1 (omat · fairchem) — §J-0b | ⛔ UMA 실험 0 · [Liu26FT] 의 '아키텍처 하드락' 판정 그대로 |
+| 옵티마이저 순위 (`Table 1` · `Fig. 2`) | 3BPA 300 K 힘 AdamW 8.1 · SF 8.5 · LAMB 9.2 · Ranger 11.5 · RAdam 12.2 · Adam 13.4 (1.70) · SGD 27.9 meV/Å | 미세조정 파일럿 설계 (없음) | ✅ '옵티마이저는 설계 변수' 근거 — 단 MACE · 3BPA 한정 |
+| 아키텍처 의존 (SI `Table C2`) | NequIP 3BPA 300 K: Adam 9.40 · AdamW 9.23 · SF 31.20 · RAdam 23.95 · LAMB 30.20 · Ranger 52.27 · SGD 236.39 meV/Å · 본문은 '순위 identical' (p.8–9) | UMA 에서 순위는 미측정 | 🔴 본문 문장 인용 금지 · ✅ '순위는 아키텍처마다 다시 잰다' 의 근거로는 이 표 |
+| Si (`Table 2`) | SFs 힘 Adam 31.8 (2.27) · AdamW 30.1 (3.61) · SF 34.7 · SGD 31.7 · a-Si 64.0–80.7 | — | ⚠ 차이 대부분 씨앗 σ 안 · '모두 Adam 보다 낫다' 는 자기 표와 다름 |
+| L-BFGS 다듬기 (`Table 3` · SI 알고리즘 1) | 20–40 걸음 · Armijo–Wolfe · Powell 감쇠 · 검증 힘 조기 종료 · MoS₂ −13/−28 % · 그래핀–물 Adam −16 % · Mo · LFP · ZnO ≈ 0 · 고정 데이터에서만 (p.6) | — | ✅ 절차는 빌려 옴 · 비용 숫자 없음 ('negligible' 은 선언) |
+| 물성 재검증 (`Fig. 3–5`) | Mo GSFE RMSE 0.12–0.18 J/m² (MLIP 최대값 DFT 대비 ≈ 18 % 과대 [판독]) · MoS₂ 포논 점별 MAE ≈ 0.08–0.12 THz [판독] · 그래핀–물 Adam+L-BFGS (힘 10.2) NVT 순간 온도 ≈ 1600 K [판독] | MLIP-MD 점검 (§J-2 · §J-118 정밀도 예산) | ✅ 'RMSE 가 낮아도 MD 가 터진다' 실례 (궤적 하나 · NVE 없음) — 점검 목록에 NVT 온도 띠 이탈 한 줄 |
+| 이론 (§2.3 · SI 부록 A) | κ(PH) = κ(H)^(1−α) · Adam α ≈ 1 · L-BFGS Krylov 부분공간 α = 1 | — | ⚠ 이상화 정리 · 헤시안 · κ 측정 0 |
+| 재현 정보 | 코드 · 데이터 = GitHub `mace-ft-tutorial/Optimizers` → OneDrive 링크 둘 (카드 미열람) · 하이퍼파라미터 본문 · SI 0 | — | [미확인] — MACE 기본 (AMSGrad · 결합 L2 · multi-head 학습률 덮어쓰기 · [Liu26FT] 실측) 을 바꿨는지 모름 |
+
+⛔ 인용 금지 — 'AdamW 가 MLIP 미세조정의 최선' (조건 없이) · '옵티마이저 순위는 NequIP 에서도 같다 [Liu 2026]' · 'AdamW · ScheduleFree 가 곡률 조건을 개선함을 보였다' (측정으로) · 'Adam 대비 5–15 % 개선' · 'L-BFGS 다듬기 비용은 무시할 만하다' · ScheduleFree 의 '전역 배율 s_t' 설명 (원전 대조 전).
+
+✅ 가져올 것 — 미세조정 파일럿에 옵티마이저 × 씨앗 3 × 학습률 3 축 · RMSE 다음 물성 (포논 Γ · GSFE · NVT 온도 띠 · RDF 봉우리 위치) 재검증 · L-BFGS 는 고정 데이터 끝단 · 검증 조기 종료.
 
 ---
 

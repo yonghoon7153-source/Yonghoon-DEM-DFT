@@ -775,3 +775,6 @@ quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse	quach2025_e1_ma
 panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd	panahianjand2017_li2s_superionic
 # ── 2026-12-21 듀엣 세션 (대피) · N-185 · inbox 파일 'A2. Mechanistic insights into temperature effects for ionic conductivity in Li6PS5Cl (JPS 2025).pdf' · 'A2. Sup) …' (정식본 · 프리프린트는 inbox 에 안 둠)
 li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd	temperature effects for ionic conductivity in Li6PS5Cl (JPS 2025)
+# ── 2026-12-21 듀엣 세션 (대피) · N-188 · inbox 파일 liu2026_A5_main.pdf + liu2026_A5_SI.pdf (1저자 업로드 A5 · 정식본 AI Sci. 2 015004 · 프리프린트는 대조용으로만 · 카드에 안 묶음) · 크롭 손작업 (표 3 다시 자름 · SI 표 · 그림 · 알고리즘 · 식 9 · 문단 20) — --inbox --run 으로 다시 뽑지 말 것
+liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement	liu2026_A5_
+liu2026_beyond_adam_optimizer_finetuning_mace_lbfgs_refinement	Beyond Adam: disentangling optimizer effects in the fine-tuning of atomistic foundation models
