@@ -1,0 +1,526 @@
+{
+  "block_sha256": "ba381f66186998188312351138c26ee0937a179d69a21ce17102c1cc8f7de271",
+  "harness_sha256": "ca648945736eff0a6d57223169a3208f4666606f100ef3aa9d6d5985c1318640",
+  "total_cases": 57,
+  "ifs_nl_tab_details": {
+    "IFS_PROOF_LINE": "BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out e14be4aca59785024d291a4183b81b83494630428f2a5f917168448c939728eb OUT_SHA256  raw= red=",
+    "IFS_PROOF_OUT": "  01_rigid_d08p00.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out e14be4aca5)|  02_rigid_d10p00.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out e14be4aca5)|  03_gb_relax.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out e14be4aca5)|  04_open_relax.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out e14be4aca5)|⛔ 영수증 · 사후 검사 4 개 · 거부 4|",
+    "IFS_SUMMARY": "  ✓ 파일 25 4 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.3 MB · 홈 경로 가린 파일  개 · 가린 회수 증명 4 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local bad",
+    "IFS_STDERR_HIT": "sha256sum: -: Is a directory"
+  },
+  "cases": {
+    "normal": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": false,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "gr_table_bold": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_break_prefix": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_tag_break": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_md_full_v6": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_table_user": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_table_host": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "gr_table_clean": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": false,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "gr_break_clean": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": false,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ifs_nl_tab": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": false,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": 2
+    },
+    "md_link_simple": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_paren": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_ref": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_img": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_host": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_v6": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "md_link_filename": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_link_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_param_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_base_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_track_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_col_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_link_v6": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_link_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_param_host": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "brk_destroy_br_link": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cond1_style_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cond1_script_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cond1_textarea_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cond1_style_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cond1_script_host": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_template_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_hgroup_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_xmp_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_listing_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_select_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_ff_tag_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_ff_em_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_ff_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_ff_host": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_vt_em_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_nel_em_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ctl_ff_in_tag": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cm_pi_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cm_decl_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cm_cdata_v4": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cm_pi_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "cm_pi_filename": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_attr_nospace": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_slash_attr": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "html5_slash_space": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ems_tag_under_user": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ems_tag_under_host": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "ems_tag_under_v6": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "marker_in_remote": true,
+      "remote_bytes_same": false,
+      "refs_left": 0,
+      "last_phase": "⑥",
+      "proof_rc": -1
+    },
+    "w_in_bs_witness": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    },
+    "dash_filename": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "marker_in_remote": false,
+      "remote_bytes_same": true,
+      "refs_left": 0,
+      "last_phase": "⑤",
+      "proof_rc": -1
+    }
+  }
+}

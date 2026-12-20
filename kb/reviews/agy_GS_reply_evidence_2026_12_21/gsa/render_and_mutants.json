@@ -1,0 +1,60 @@
+{
+  "w_in_bs_mutant_check": {
+    "111<td id=* class=_ title=~><b>192.0.</b>2.8</td>": {
+      "orig_stops": true,
+      "mut_without_w_stops": true
+    },
+    "111<td id=* class=_ title=~ data=`><b>192.0.</b>2.8</td>": {
+      "orig_stops": true,
+      "mut_without_w_stops": true
+    },
+    "111<div id=* class=_ title=~><b>192.0.</b>2.8</div>": {
+      "orig_stops": true,
+      "mut_without_w_stops": true
+    },
+    "111<td id=* class=_ title=~>IBB<b>TEST</b>USER</td>": {
+      "orig_stops": true,
+      "mut_without_w_stops": true
+    }
+  },
+  "non_breaking_metadata_in_brk_64": [
+    "base",
+    "basefont",
+    "col",
+    "colgroup",
+    "frame",
+    "frameset",
+    "head",
+    "html",
+    "body",
+    "link",
+    "menuitem",
+    "noframes",
+    "param",
+    "title",
+    "track"
+  ],
+  "inline_outside_select_in_brk_64": [
+    "option",
+    "optgroup"
+  ],
+  "html5_browser_like_text": {
+    "<div>111</div><div>192.0.<link>2.8</div>": "111 192.0.2.8",
+    "<table><tr><td>111</td><td>192.0.<param name=\"x\">2.8</td></tr></table>": "111 192.0.2.8",
+    "<table><tr><td>111</td><td>2001:db8:0:0:0:0:0:<link>7</td></tr></table>": "111 2001:db8:0:0:0:0:0:7",
+    "<table><tr><td>111</td><td>IBB<link>TESTUSER</td></tr></table>": "111 IBBTESTUSER",
+    "111<br/><i>192.0.</i><link>2.8": "111 192.0.2.8",
+    "<style>111</style><b>192.0.</b>2.8": "192.0.2.8",
+    "<script>111</script><b>192.0.</b>2.8": "192.0.2.8",
+    "<textarea>111</textarea><b>192.0.</b>2.8": "111 192.0.2.8",
+    "<template>111</template><b>192.0.</b>2.8": "192.0.2.8",
+    "<hgroup>111</hgroup><b>192.0.</b>2.8": "111 192.0.2.8",
+    "<xmp>111</xmp><b>192.0.</b>2.8": "111 192.0.2.8",
+    "192.0.<?pi?>2.8": "192.0.2.8",
+    "192.0.<!A x>2.8": "192.0.2.8",
+    "192.0.<![CDATA[]]>2.8": "192.0.2.8",
+    "192.0.<b class=\"x\"id=\"y\">2.8</b>": "192.0.2.8",
+    "192.0.<b/class=x>2.8</b>": "192.0.2.8",
+    "192.0.<b/ >2.8</b>": "192.0.2.8"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "cf_missing_from_ctl_count": 32,
+  "cf_missing_sample": [
+    [
+      "U+0600",
+      "ARABIC NUMBER SIGN"
+    ],
+    [
+      "U+0601",
+      "ARABIC SIGN SANAH"
+    ],
+    [
+      "U+0602",
+      "ARABIC FOOTNOTE MARKER"
+    ],
+    [
+      "U+0603",
+      "ARABIC SIGN SAFHA"
+    ],
+    [
+      "U+0604",
+      "ARABIC SIGN SAMVAT"
+    ],
+    [
+      "U+0605",
+      "ARABIC NUMBER MARK ABOVE"
+    ],
+    [
+      "U+06DD",
+      "ARABIC END OF AYAH"
+    ],
+    [
+      "U+070F",
+      "SYRIAC ABBREVIATION MARK"
+    ],
+    [
+      "U+0890",
+      "ARABIC POUND MARK ABOVE"
+    ],
+    [
+      "U+0891",
+      "ARABIC PIASTRE MARK ABOVE"
+    ],
+    [
+      "U+08E2",
+      "ARABIC DISPUTED END OF AYAH"
+    ],
+    [
+      "U+FFF9",
+      "INTERLINEAR ANNOTATION ANCHOR"
+    ],
+    [
+      "U+FFFA",
+      "INTERLINEAR ANNOTATION SEPARATOR"
+    ],
+    [
+      "U+FFFB",
+      "INTERLINEAR ANNOTATION TERMINATOR"
+    ],
+    [
+      "U+110BD",
+      "KAITHI NUMBER SIGN"
+    ]
+  ],
+  "cf_bypass_tests": {
+    "U+0600_ARABIC_NUMBER_SIGN": {
+      "stopped": false
+    },
+    "U+070F_SYRIAC_ABBREV": {
+      "stopped": false
+    },
+    "U+08E2_ARABIC_DISPUTED": {
+      "stopped": false
+    }
+  },
+  "ems_tag_under_v6_verify": {
+    "input": "<b>111</b>_<i>2001</i>:d<b>__b__</b>8:0:0:0:0:0:7",
+    "stopped": false,
+    "views": [
+      "<b>111</b>_<i>2001</i>:d<b>__b__</b>8:0:0:0:0:0:7",
+      "111_2001:d__b__8:0:0:0:0:0:7",
+      "<b>111</b><i>2001</i>:d<b>b</b>8:0:0:0:0:0:7",
+      "1112001:db8:0:0:0:0:0:7",
+      "1112001:d<b>b</b>8:0:0:0:0:0:7"
+    ]
+  },
+  "proposed_fix_verification": {
+    "leaks_blocked_all": true,
+    "leaks_detail": {
+      "md_link_simple": true,
+      "md_link_paren": true,
+      "md_link_ref": true,
+      "md_link_user": true,
+      "md_link_v6": true,
+      "brk_destroy_link_v4": true,
+      "brk_destroy_param_v4": true,
+      "brk_destroy_link_v6": true,
+      "brk_destroy_link_user": true,
+      "cond1_style_v4": true,
+      "cond1_script_v4": true,
+      "cond1_textarea_v4": true,
+      "html5_template_v4": true,
+      "html5_hgroup_v4": true,
+      "html5_xmp_v4": true,
+      "ctl_ff_tag_v4": true,
+      "ctl_ff_em_v4": true,
+      "ctl_ff_user": true,
+      "ctl_ff_in_tag": true,
+      "cm_pi_v4": true,
+      "cm_decl_v4": true,
+      "cm_cdata_v4": true,
+      "html5_attr_nospace": true,
+      "html5_slash_attr": true,
+      "html5_slash_space": true,
+      "ems_tag_under_user": true,
+      "ems_tag_under_v6": true
+    },
+    "clean_pass_all": true,
+    "clean_detail": {
+      "table_clean": false,
+      "break_clean": false,
+      "c30_nums": false,
+      "c30_inline_glued": false,
+      "c30_custom_glued": false,
+      "normal_md_link": false,
+      "normal_style": false
+    }
+  }
+}

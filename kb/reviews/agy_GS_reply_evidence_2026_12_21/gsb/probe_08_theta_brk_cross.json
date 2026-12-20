@@ -1,0 +1,62 @@
+{
+  "theta_brk_overbroad_link_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_param_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_base_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_col_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_link_v6": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_link_user": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_overbroad_link_host": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_underbroad_style_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_underbroad_script_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_underbroad_textarea_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_underbroad_template_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_underbroad_hgroup_v4": {
+    "rc": 0,
+    "out": ""
+  },
+  "theta_brk_ctl_ff_v4": {
+    "rc": 1,
+    "out": "⛔ IP 주소 남음 (run.log)\n⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)"
+  },
+  "theta_brk_ctl_ff_em_v4": {
+    "rc": 1,
+    "out": "⛔ IP 주소 남음 (run.log)\n⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)"
+  },
+  "theta_brk_gr_control_br_v4": {
+    "rc": 1,
+    "out": "⛔ IP 주소 남음 (run.log)"
+  }
+}

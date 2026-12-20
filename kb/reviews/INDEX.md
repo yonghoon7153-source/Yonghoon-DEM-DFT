@@ -225,7 +225,7 @@ evidenceScope: multi-source-primary
 | GP | 2026-12-17 | `codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` | `codex_GP_reply_dem03_gn_fix_bundle_2026_12_17.md` · 대조표 `claude_GP_reconcile_dem03_gn_fix_bundle_2026_12_17.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GP 만들고 재확인'* · GM · GN 과 같이 Codex 한 곳 · 편지 이름 'GO' 는 판정 'GO' 와 헷갈려 건너뜀) | 회신 본문의 `요청:` 역링크 |
 | GQ | 2026-12-17 | `codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` | `codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md` · 대조표 `claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-17 *'GQ 만들고 재확인'* · 12-18 *'둘 다 권고대로'* · GM · GN · GP 와 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
 | GR | 2026-12-18 | `codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` | `codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` · 대조표 `claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` | 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋 다 권고대로'* · *'둘 다 권고대로'* · GM · GN · GP · GQ 와 같이 Codex 한 곳) | 회신 본문의 `요청:` 역링크 |
-| GS | 2026-12-18 | `codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` | `codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` | Codex 회신 수령 12-21 (kb/reviews/codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md · agy 회신은 아직 안 받음 · 대조표는 둘 다 온 뒤) · 보냄 준비 끝 (12-21) — V1 런 줄 (gbthv1_20261221_063048 · 봉인 c59dcf82…) · 문턱 변이는 '보낼 때 26/26 · 도는 중' 으로 적음 · 반박 두 곳 (Codex · agy · 같은 글) — 사용자가 둘에 보냄 | 회신 본문의 `요청:` 역링크 |
+| GS | 2026-12-18 | `codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` | ⚑보조 (확인됨 아님) `agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` · `codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` · 대조표 `claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md` | Codex 회신 수령 12-21 (kb/reviews/codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md · agy 회신 12-21 (agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md) · 처분표 claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md · 판정 넷 일치 · 엇갈린 셋 사용자 질문) · 보냄 준비 끝 (12-21) — V1 런 줄 (gbthv1_20261221_063048 · 봉인 c59dcf82…) · 문턱 변이는 '보낼 때 26/26 · 도는 중' 으로 적음 · 반박 두 곳 (Codex · agy · 같은 글) — 사용자가 둘에 보냄 | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -297,4 +297,3 @@ evidenceScope: multi-source-primary
 - `codex_GP_prompt_dem03_gn_fix_bundle_2026_12_17.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GQ_prompt_dem03_gp_fix_bundle_2026_12_17.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
-- `codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)

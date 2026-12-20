@@ -1,0 +1,116 @@
+[
+  {
+    "name": "G00_baseline",
+    "expect_note": "expect 0",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G01_empty_void_list_bypasses_decision",
+    "expect_note": "BUG if rc!=2 (empty list skips statement check and drops void run!)",
+    "rc": 1,
+    "exc": null
+  },
+  {
+    "name": "G02_65hex_hash_in_statement",
+    "expect_note": "BUG if rc==0 (65-hex substring matched as 64-hex!)",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G03_runid_extra_digit_in_statement",
+    "expect_note": "BUG if rc==0 (unbounded run-id regex matches prefix!)",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G04_uppercase_second_64hex_in_statement",
+    "expect_note": "BUG if rc==0 (uppercase 64-hex ignored by [0-9a-f]{64}!)",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G05_mixedcase_second_64hex_in_statement",
+    "expect_note": "BUG if rc==0 (mixed-case 64-hex ignored!)",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G06_duplicate_key_in_ledger",
+    "expect_note": "BUG if rc==0 (ledger read without _nodup, unlike card/decisions and §5 LG!)",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G07_nonstring_statement_crashes",
+    "expect_note": "BUG if unhandled TypeError (rc==-1) instead of rc==2",
+    "rc": -1,
+    "exc": "TypeError: expected string or bytes-like object, got 'list'"
+  },
+  {
+    "name": "G08_decision_state_trailing_space",
+    "expect_note": "expect 2",
+    "rc": 2,
+    "exc": null
+  },
+  {
+    "name": "G09_status_active_paren",
+    "expect_note": "check rc (0 expected for 'active (…)')",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G10_status_active_pending",
+    "expect_note": "expect 2",
+    "rc": 2,
+    "exc": null
+  },
+  {
+    "name": "G11_status_leading_space_active",
+    "expect_note": "check rc",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G12_two_amendments_same_void_run",
+    "expect_note": "expect 2",
+    "rc": 2,
+    "exc": null
+  },
+  {
+    "name": "G13_two_decisions_swapped_pairs",
+    "expect_note": "expect 2",
+    "rc": 2,
+    "exc": null
+  },
+  {
+    "name": "G14_tamper_sec2_PIN_CODE",
+    "expect_note": "expect 1",
+    "rc": 0,
+    "exc": null
+  },
+  {
+    "name": "G15_tamper_sec4_CODE_SHA",
+    "expect_note": "expect 1",
+    "rc": 1,
+    "exc": null
+  },
+  {
+    "name": "G16_tamper_sec5_PIN_PATHS",
+    "expect_note": "expect 1",
+    "rc": 1,
+    "exc": null
+  },
+  {
+    "name": "G17_tamper_sec5_VOID",
+    "expect_note": "expect 1",
+    "rc": 1,
+    "exc": null
+  },
+  {
+    "name": "G18_dup_row_in_void_list",
+    "expect_note": "expect 2",
+    "rc": 2,
+    "exc": null
+  }
+]

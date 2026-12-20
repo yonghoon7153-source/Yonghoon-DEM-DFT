@@ -1,0 +1,325 @@
+[
+  {
+    "name": "V01_legit_gatestop_history",
+    "expect_s2": true,
+    "expect_s4": true,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 c8b76d59fb5d 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V01_legit_gatestop_history.git",
+      "   2d099a6..c8b76d5  c8b76d59fb5d306aacf8737e3068302d8e4c14ed -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V02_midrun_crash_after_preflight_RC2",
+    "expect_s2": true,
+    "expect_s4": true,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 954a139e21c8 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V02_midrun_crash_after_preflight_RC2.git",
+      "   2d099a6..954a139  954a139e21c883dc4982f0d59a49c50167d3c284 -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V03_abrupt_kill_no_done_txt",
+    "expect_s2": false,
+    "expect_s4": "check",
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 a574dc3a9fa1f7ee… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다",
+      "⛔ 끝나지 않은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120500) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 954a139e21c8 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V03_abrupt_kill_no_done_txt.git",
+      "   2d099a6..954a139  954a139e21c883dc4982f0d59a49c50167d3c284 -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V04_void_folder_is_symlink",
+    "expect_s2": "check_symlink",
+    "expect_s4": "check_symlink",
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 f26c87636a62 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V04_void_folder_is_symlink.git",
+      "   2d099a6..f26c876  f26c87636a6202f41c195eef6b7de66e0cf54a7d -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V05_void_out_dir_is_symlink",
+    "expect_s2": "check_symlink",
+    "expect_s4": "check_symlink",
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 f26c87636a62 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V05_void_out_dir_is_symlink.git",
+      "   2d099a6..f26c876  f26c87636a6202f41c195eef6b7de66e0cf54a7d -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V06_void_seal_hardlink",
+    "expect_s2": true,
+    "expect_s4": true,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 f26c87636a62 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V06_void_seal_hardlink.git",
+      "   2d099a6..f26c876  f26c87636a6202f41c195eef6b7de66e0cf54a7d -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V07_void_seal_symlink",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "== ① 사본 — tmux gbthv1 없음 · 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "== ① V1 런 끝 확인 — 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 하나 (무효 런은 빼고 세고 회수하지 않는다 · 이 봉인이 무효 봉인이면 멈춤) · 봉인 없이 성공 기록만 남은 폴더 없음 · tmux · 실행기 없음 · STOPPED.txt 없음 (깨진 링크도) · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · done.txt = RC=0 한 줄 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V08_nonvoid_seal_with_RC1",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 a574dc3a9fa1f7ee… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다",
+      "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_130000) — 다시 내지 않는다 (봉인은 한 번)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 a574dc3a9fa1f7ee… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다",
+      "⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V09_nonvoid_seal_no_done",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 a574dc3a9fa1f7ee… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다",
+      "⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_130100) — 다시 내지 않는다 (봉인은 한 번)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 a574dc3a9fa1f7ee… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다",
+      "⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V10_dangling_STOPPED_symlink",
+    "expect_s2": "check",
+    "expect_s4": false,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048",
+      "⛔ STOPPED.txt 가 있다 (깨진 링크도 — 실행기는 일반 파일로만 쓴다) — 회수하지 않는다 (감시 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V11_dangling_sha256_sidecar_symlink",
+    "expect_s2": "check_okrec",
+    "expect_s4": "check_okrec",
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 bac92e8737f3 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V11_dangling_sha256_sidecar_symlink.git",
+      "   2d099a6..bac92e8  bac92e8737f3454eb2c1fc808830ad0d75ea9185 -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V12_void_folder_missing_done_txt",
+    "expect_s2": false,
+    "expect_s4": true,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 a574dc3a9fa1f7ee… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다",
+      "⛔ 끝나지 않은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261218_091154) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 bac92e8737f3 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V12_void_folder_missing_done_txt.git",
+      "   2d099a6..bac92e8  bac92e8737f3454eb2c1fc808830ad0d75ea9185 -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V13_okrec_rc0_on_line2",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 a574dc3a9fa1f7ee… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다",
+      "⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_160000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 다시 내지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 a574dc3a9fa1f7ee… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다",
+      "⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_160000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 회수하지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V14_okrec_rc00",
+    "expect_s2": true,
+    "expect_s4": true,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 044b66ba4522 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V14_okrec_rc00.git",
+      "   2d099a6..044b66b  044b66ba4522c5c72bddae196c10303a8b9ee50c -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V15_non_gbthv1_name_ignored",
+    "expect_s2": true,
+    "expect_s4": true,
+    "s2_pass": true,
+    "s2_rc": 0,
+    "s2_tail": [
+      "  ✓ 입력 · 코드 = 핀",
+      "== ④ 실행기 검사 (--check · 검사용 · run 아님 · ≈ 1 분) — 판 다섯 (결정 ⑤) · 체크포인트 꼭 하나 · sha256 = 원장 · 홈 실제 경로 · GPU 문턱 · 도는 사본 · CPU 결박 탐침 (실물 make_calc_bound 1 회 · 에너지 평가 없음 · 600 초 뒤 자동 종료)",
+      "PASS_S2_STEP123"
+    ],
+    "s4_pass": true,
+    "s4_rc": 0,
+    "s4_tail": [
+      "== ⑥ push — 대조한 커밋 044b66ba4522 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+      "To /tmp/gs_void_v5j5ra32/o4_V15_non_gbthv1_name_ignored.git",
+      "   2d099a6..044b66b  044b66ba4522c5c72bddae196c10303a8b9ee50c -> claude/evac-2026-12-16"
+    ]
+  },
+  {
+    "name": "V16_void_folder_absent",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "== ① 사본 — tmux gbthv1 없음 · 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "== ① V1 런 끝 확인 — 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 하나 (무효 런은 빼고 세고 회수하지 않는다 · 이 봉인이 무효 봉인이면 멈춤) · 봉인 없이 성공 기록만 남은 폴더 없음 · tmux · 실행기 없음 · STOPPED.txt 없음 (깨진 링크도) · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · done.txt = RC=0 한 줄 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  },
+  {
+    "name": "V17_void_seal_tampered",
+    "expect_s2": false,
+    "expect_s4": false,
+    "s2_pass": false,
+    "s2_rc": 1,
+    "s2_tail": [
+      "== ① 사본 — tmux gbthv1 없음 · 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)"
+    ],
+    "s4_pass": false,
+    "s4_rc": 1,
+    "s4_tail": [
+      "== ① V1 런 끝 확인 — 무효 런 (VOID) 먼저 — 폴더 · 봉인 (일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 하나 (무효 런은 빼고 세고 회수하지 않는다 · 이 봉인이 무효 봉인이면 멈춤) · 봉인 없이 성공 기록만 남은 폴더 없음 · tmux · 실행기 없음 · STOPPED.txt 없음 (깨진 링크도) · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · done.txt = RC=0 한 줄 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로",
+      "⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ]
+  }
+]

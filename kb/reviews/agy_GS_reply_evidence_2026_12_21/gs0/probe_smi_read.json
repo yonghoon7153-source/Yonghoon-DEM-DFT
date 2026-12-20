@@ -1,0 +1,421 @@
+{
+  "probe": "probe_smi_read",
+  "commit": "4a09b2d70",
+  "runner": "/tmp/gs_review_4a09b2d70/tools/wad/run_gb_theta_uma_kgy.sh",
+  "top_100_IFS_lines": [],
+  "smi_read_has_local_IFS": true,
+  "void_seal_uses_bare_read": true,
+  "total": 51,
+  "passed": 51,
+  "failed": [],
+  "results": [
+    {
+      "case": "compat50_ulimit_f1_small41",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "compat50_ulimit_f1_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "compat50_ulimit_f1_empty",
+      "rc": 0,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "default_ulimit_f32_big2401",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "default_big2401_ok",
+      "rc": 0,
+      "out_len": 24010,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "empty_file",
+      "rc": 0,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "missing_file",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "unreadable_file",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "directory_as_file",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "nul_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "cr_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "tab_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "esc_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "del_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "highbit_byte",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "tricky_printf_escapes",
+      "rc": 0,
+      "out_len": 41,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "backslash_c_escape",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "sweep_256_bytes_rc_and_roundtrip",
+      "rc": 0,
+      "out_len": 6,
+      "stderr": "",
+      "pass": true,
+      "notes": "BAD=0"
+    },
+    {
+      "case": "od_fail_partial",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "od_fail_empty",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "od_trunc_hex",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "od_upper_hex",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "od_garbage",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_nl_tab_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_nl_tab_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_nl_tab_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_colon_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_colon_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_colon_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_empty_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_empty_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_empty_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_a_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_a_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_a_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_0_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_0_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_0_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_hash_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_hash_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_hash_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_space_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_space_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_space_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_backslash_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_backslash_nul",
+      "rc": 2,
+      "out_len": 0,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "hostile_ifs_backslash_compat50_f1",
+      "rc": 1,
+      "out_len": 0,
+      "stderr": "/tmp/gs_probe_0/work_smi_read/smi_read.sh: line 11: cannot create temp file for here-document: No space left on device\n",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "opt_nocasematch_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "opt_noglobasciiranges_utf8",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "opt_set_e_tiny",
+      "rc": 0,
+      "out_len": 10,
+      "stderr": "",
+      "pass": true,
+      "notes": "ok"
+    },
+    {
+      "case": "bash_startup_resets_env_IFS",
+      "rc": 0,
+      "out_len": 8,
+      "stderr": "",
+      "pass": true,
+      "notes": "inherited env IFS=':' -> bash saw IFS=$' \\t\\n'"
+    }
+  ]
+}

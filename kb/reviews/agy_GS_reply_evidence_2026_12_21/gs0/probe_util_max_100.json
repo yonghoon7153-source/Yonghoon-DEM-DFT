@@ -1,0 +1,220 @@
+{
+  "probe": "probe_util_max_100",
+  "commit": "4a09b2d70",
+  "sample_cases_total": 25,
+  "sample_cases_passed": 25,
+  "sample_cases_failed": [],
+  "sample_cases": [
+    {
+      "case": "util_62_65_57_kgy_actual",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/62 · 4382/65 · 4382/57) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_100_used_8000",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 8000 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 8000/100 · 8000/100 · 8000/100) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_0",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3800/0 · 3800/0 · 3800/0) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_00",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3800/00 · 3800/00 · 3800/00) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_000100_6digits",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3800/000100 · 3800/000100 · 3800/000100) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_trailing_space",
+      "rc": 0,
+      "expect_rc": 0,
+      "pass": true,
+      "key_line": "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 3800/50 · 3800/50 · 3800/50) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    },
+    {
+      "case": "util_101",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3800/0 · 3800/0 · 3800/101 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %) — 빌 때 다시"
+    },
+    {
+      "case": "util_0101_octal_trap",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3800/0101 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %) — 빌 때 다시"
+    },
+    {
+      "case": "util_0000100_7digits",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_neg1",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_plus50",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_50_0_float",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_NA",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_bracket_NA",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_not_supported",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_empty_field",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_trailing_CR",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_extra_comma",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_missing_line_empty",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_two_lines",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_double_newline",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_inner_space",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "util_tab",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ GPU 표본 꼴이 '정수, 정수' 한 줄이 아니다 (표본 1 · 제한 갈래 · 빈 줄 더 · 여러 줄 · 칸 수 · [N/A] · 소수 · 안쪽 빈칸 · 7 자리 넘음 · NUL · 제어 바이트) — 남의 계산을 못 가린다 · 계속이면 이 화면을 보내 주세요"
+    },
+    {
+      "case": "used_8001_card_util_50",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 8001 / 24576 MiB · 계산 프로세스 조회 막힘 · 제한 갈래 문턱: 합계 ≤ 8000 MiB · 합계는 정수 1–6 자리) — 빌 때 다시"
+    },
+    {
+      "case": "used_8001_sample2_util_50",
+      "rc": 1,
+      "expect_rc": 1,
+      "pass": true,
+      "key_line": "⛔ 다른 계산이 이 GPU 를 쓰고 있다 (NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 (메모리 MiB / 사용률 %) 3800/50 · 8001/50 · 제한 갈래 문턱: 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %) — 빌 때 다시"
+    }
+  ],
+  "run_62_65_57": {
+    "rc": 0,
+    "s4_done_regex_ok": true,
+    "s4_node_regex_ok": true,
+    "gates_restricted_lines": [
+      "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/62 · 4382/65 · 4382/57) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)",
+      "  GPU    제한 갈래 ✓ — NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/57 · 4382/57 · 4382/57) (계산 프로세스 조회가 막힌 기계 · 사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 · 문턱 합계 · 표본마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 %)"
+    ],
+    "node_restricted_lines": [
+      "GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · 'Process-level GPU information is restricted.') · 카드 합계 ≤ 8000 MiB · 표본 3 개 (0 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 % (사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 = 100 · D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off)",
+      "GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · 'Process-level GPU information is restricted.') · NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/57 · 4382/57 · 4382/57)"
+    ],
+    "chain_restricted_lines": [
+      "[2026-12-21 07:00:28] GPU 제한 갈래 — 계산 프로세스 조회 막힘 · 카드 합계 · 표본 (메모리 · 사용률) 으로 남의 계산 없음 (사용자 결정 12-17 '합계와 사용률' · NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/62 · 4382/65 · 4382/57))",
+      "[2026-12-21 07:00:28] GPU 제한 갈래 — 계산 프로세스 조회 막힘 · 카드 합계 · 표본 (메모리 · 사용률) 으로 남의 계산 없음 (사용자 결정 12-17 '합계와 사용률' · NVIDIA GeForce RTX 3090 · 합계 3812 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4382/57 · 4382/57 · 4382/57))"
+    ],
+    "watch_rc": 0,
+    "watch_restricted_line": "GPU    제한 갈래 ✓ 2 번 — 계산 프로세스 조회가 막힌 기계라 카드 합계 · 사용률 표본으로 남의 계산이 없다고 봤다 (사용자 결정 12-17 '합계와 사용률')",
+    "chain_claims_no_other_calc_via_util": true,
+    "watch_claims_no_other_calc_via_util": true
+  },
+  "decision_amend6_digest": {
+    "got": "sha256:0d1f237f27c362573fa38afbf865a25a7476271a0a0937c9229acd5a0d0cbc5d",
+    "computed": "sha256:0d1f237f27c362573fa38afbf865a25a7476271a0a0937c9229acd5a0d0cbc5d",
+    "match": true,
+    "decision_state": "active",
+    "status": "active",
+    "ratification_state": "ratified",
+    "results_seen": false
+  },
+  "r45g_stale_31_lines": [
+    "  #   짧게 읽고 실패 (c67b · c67c · r45g · r45h · r45i) · 읽기 오류 (c67d · r45 · r45b) · 검사 도구 실패 (c67e · r45d) · 검사 직후 폴더 사라짐 (c67f · r45c) · 판독 전에 폴더 사라짐 = 열기 실패 (c67g–c67i) ·",
+    "  # 실행 — 시작 때 문턱 (r45 · r45h) · 드라이버 직전 문턱 (r45b · r45c · r45d · r45g · r45i) 의 판독 실패 → 드라이버 0 번 · 대조 (r45e busy_last · r45f nul_last)",
+    "  RQ; printf '8000\\n' > \"$M/smem\"; printf '0\\n0\\n0\\n0\\n0\\n31\\n' > \"$M/util\"; rdx err s 6 7; id=20261216_000066; r=$H/work/runs/gbthv1_$id; sx bash \"$RU\" --run \"$id\" \"$PCX\"",
+    "  ck r45g '[ $rc = 2 ] && grep -q \"GPU 문턱 — 시작 직전\" \"$r/STOPPED.txt\" && [ ! -e \"$r/driver.pid\" ] && [ \"$(grep -c -- \"--device cuda\" \"$M/drv_args\" 2>/dev/null)\" = 0 ] &&"
+  ]
+}

@@ -1,0 +1,36 @@
+=== 1. File SHA-256 pins at 4a09b2d70 ===
+OK   tools/wad/run_gb_theta_uma_kgy.sh            e26c1da775374e9c (want e26c1da775374e9c)
+OK   tools/wad/theta_v1_kgy_pins.py               031d5b57a780bfc5 (want 031d5b57a780bfc5)
+OK   tools/wad/test_theta_v1_kgy_block.sh         a74b985e39de8736 (want a74b985e39de8736)
+OK   tools/wad/test_theta_v1_kgy_precheck.sh      a4ff64820b9e3a9e (want a4ff64820b9e3a9e)
+OK   tools/wad/test_stage2_fetch_block_v2.sh      ca648945736eff0a (want ca648945736eff0a)
+OK   tools/wad/gb_theta_uma.py                    453321564222ef76 (want 453321564222ef76)
+OK   tools/wad/gb_rigid_separation.py             03c1f8d5ef7ef907 (want 03c1f8d5ef7ef907)
+OK   tools/wad/gb_relax_mutations.py              01765c97ef59f6f4 (want 01765c97ef59f6f4)
+OK   tools/wad/gb_relax_parent_proofs.py          46d9eb58d1e2a730 (want 46d9eb58d1e2a730)
+OK   tools/wad/relax_uma_d3.py                    93e14c8bd9a4d5c4 (want 93e14c8bd9a4d5c4)
+OK   tools/wad/watch_gb_theta_uma_ibb.sh          cc692b017050b64a (want cc692b017050b64a)
+OK   tools/wad/stage2_submit_testkit.sh           aab823f638d21103 (want aab823f638d21103)
+OK   tools/wad/run_gb_relax_ibb.sbatch            a2c302fdae8c3c43 (want a2c302fdae8c3c43)
+OK   tools/electronic/watch_qe_chain_ibb.sh       6050a57238c227f5 (want 6050a57238c227f5)
+FILE_PINS: 14/14
+
+=== 2. Block bash-fence SHA-256 at 4a09b2d70 vs d29905e33 ===
+collection v2   | 4a09b2d70: ba381f6618699818 (no_nl=f7186b23e6cf5258) | d29905e33: ba381f6618699818 (no_nl=f7186b23e6cf5258)
+theta §2        | 4a09b2d70: c382d2de11c1db4e (no_nl=e7b32cde92133f3f) | d29905e33: 8898735de0c87dba (no_nl=2938fb4defe5a3ce)
+theta §4        | 4a09b2d70: 331538d71971cdf2 (no_nl=0faf9ba06404a68c) | d29905e33: 31fd940679720221 (no_nl=61058147e4f27675)
+theta §5        | 4a09b2d70: 9a5819908f2797a4 (no_nl=91da8dedeb52239a) | d29905e33: 9a5819908f2797a4 (no_nl=91da8dedeb52239a)
+precheck        | 4a09b2d70: e9afa7f01c6d5a07 (no_nl=f0ed660370c3e35a) | d29905e33: 9d8313824698848b (no_nl=9bef65dd2f0ab255)
+
+=== 3. Check all bash fences in fetch_block_v2 & precheck & theta ===
+
+kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md: 1 bash fences
+  #1 L271: nl=ba381f6618699818 no_nl=f7186b23e6cf5258 | set +H
+
+kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md: 3 bash fences
+  #1 L117: nl=c382d2de11c1db4e no_nl=e7b32cde92133f3f | set +H
+  #2 L255: nl=331538d71971cdf2 no_nl=0faf9ba06404a68c | set +H
+  #3 L642: nl=9a5819908f2797a4 no_nl=91da8dedeb52239a | set +H
+
+kb/projects/dem_req03_theta_v1_kgy_precheck_2026_12_18.md: 1 bash fences
+  #1 L44: nl=e9afa7f01c6d5a07 no_nl=f0ed660370c3e35a | set +H; echo "kgy — θ V1 앞 확인: 검사용 (읽기만 · run 아님 · 15 초쯤 · 자동 종료) — 바꾸

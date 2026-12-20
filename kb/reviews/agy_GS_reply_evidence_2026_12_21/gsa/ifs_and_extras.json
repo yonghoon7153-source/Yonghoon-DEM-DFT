@@ -1,0 +1,130 @@
+{
+  "block_sha256": "ba381f66186998188312351138c26ee0937a179d69a21ce17102c1cc8f7de271",
+  "w_in_bs_mutant_check": {
+    "witness": "<td>111</td><td>192.0.<b id=* class=_>2.8</b></td>",
+    "orig_stops": true,
+    "mut_without_w_stops": false
+  },
+  "ifs_and_dash_e2e": {
+    "ifs_default": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "last_phase": "⑥",
+      "proof_verifier_rc": 0,
+      "redaction_proof_txt": [
+        "SCHEMA=gb_relax redaction-proof v1",
+        "JOB=510111 gbrlx111",
+        "BOUND 01_rigid_d08p00.receipt OUT_SHA256 01_rigid_d08p00.out raw=02f852f59cad9adeb9d57b9ea82217bc5cf7e5157593bd748b7ad20687dbc11f red=c7ac1646fe6d64aadd9a703bde9ceed77c268a22c065c53bcb883729ff4dbe7d",
+        "BOUND 02_rigid_d10p00.receipt OUT_SHA256 02_rigid_d10p00.out raw=66e10a0c379ea6611745311fec80ab0b0bc16c73c786289d4ddb3819a954c144 red=ea1dd22f8a05510df41681b343d16771f2dc2c4c2e2b2f9b220d5b306506eec9",
+        "BOUND 03_gb_relax.receipt OUT_SHA256 03_gb_relax.out raw=80fb0d43768aaf8502e38b01e4c6475664c1883909439f868efad57fef1883ab red=2f50fc11cdbf0abf2c7254243f640fa0925c2f01110d7343acd6ed87245968e2",
+        "BOUND 04_open_relax.receipt OUT_SHA256 04_open_relax.out raw=bffd701ccbddc2aec8aad8f7102ab654eb8f2f8eb9cf154e7264e7e87f960b29 red=90e11918e6cdb789779b8ec7dd83f22fa7773c42e6884a90875e486089a93ce4",
+        ""
+      ],
+      "proof_verifier_output": [
+        "  01_rigid_d08p00.receipt: 가림 증명",
+        "  02_rigid_d10p00.receipt: 가림 증명",
+        "  03_gb_relax.receipt: 가림 증명",
+        "  04_open_relax.receipt: 가림 증명",
+        "✅ 영수증 · 사후 검사 4 개 · 거부 0",
+        ""
+      ],
+      "summary_line": "  ✓ 파일 25 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.3 MB · 홈 경로 가린 파일 4 개 · 가린 회수 증명 4 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local bad",
+      "tail_out": [
+        "== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "  커밋 0005be4 DEM 03 stage 2: 510111 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 4)",
+        "  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 c98773e94ccc + 커밋 하나 · 메시지 · 작성자 · 파일 29 개 · blob = 가린 사본) — 그 SHA 를 push",
+        "To /tmp/gs_ifs_o9zhuq0a/s2fetchv2.Vwpnja/c/ifs_default/origin.git",
+        "   c98773e..0005be4  0005be4cfddf02475aea50ae331897c8ce626836 -> claude/evac-2026-12-16",
+        "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요",
+        ""
+      ]
+    },
+    "ifs_nl_tab": {
+      "rc": 0,
+      "pushed_to_origin": true,
+      "last_phase": "⑥",
+      "proof_verifier_rc": 2,
+      "redaction_proof_txt": [
+        "SCHEMA=gb_relax redaction-proof v1",
+        "JOB=510111 gbrlx111",
+        "BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out 02f852f59cad9adeb9d57b9ea82217bc5cf7e5157593bd748b7ad20687dbc11f OUT_SHA256  raw= red=",
+        "BOUND 02_rigid_d10p00.receipt 02_rigid_d10p00.out 66e10a0c379ea6611745311fec80ab0b0bc16c73c786289d4ddb3819a954c144 OUT_SHA256  raw= red=",
+        "BOUND 03_gb_relax.receipt 03_gb_relax.out 80fb0d43768aaf8502e38b01e4c6475664c1883909439f868efad57fef1883ab OUT_SHA256  raw= red=",
+        "BOUND 04_open_relax.receipt 04_open_relax.out bffd701ccbddc2aec8aad8f7102ab654eb8f2f8eb9cf154e7264e7e87f960b29 OUT_SHA256  raw= red=",
+        ""
+      ],
+      "proof_verifier_output": [
+        "  01_rigid_d08p00.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out 02f852f59c)",
+        "  02_rigid_d10p00.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out 02f852f59c)",
+        "  03_gb_relax.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out 02f852f59c)",
+        "  04_open_relax.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_rigid_d08p00.receipt 01_rigid_d08p00.out 02f852f59c)",
+        "⛔ 영수증 · 사후 검사 4 개 · 거부 4",
+        ""
+      ],
+      "summary_line": "  ✓ 파일 25 4 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.3 MB · 홈 경로 가린 파일  개 · 가린 회수 증명 4 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local bad",
+      "tail_out": [
+        "== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "  커밋 d2f5113 DEM 03 stage 2: 510111 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 4)",
+        "  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 c98773e94ccc + 커밋 하나 · 메시지 · 작성자 · 파일 29 개 · blob = 가린 사본) — 그 SHA 를 push",
+        "To /tmp/gs_ifs_o9zhuq0a/s2fetchv2.Vwpnja/c/ifs_nl_tab/origin.git",
+        "   c98773e..d2f5113  d2f5113a9aa23b61208a3e907a0b8d78ddf4787a -> claude/evac-2026-12-16",
+        "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요",
+        ""
+      ]
+    },
+    "ifs_empty": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "last_phase": "③",
+      "proof_verifier_rc": -1,
+      "redaction_proof_txt": [],
+      "proof_verifier_output": [],
+      "summary_line": "",
+      "tail_out": [
+        "03_gb_relax.receipt",
+        "04_open_relax.in 또는 01_rigid_d08p00.receipt",
+        "02_rigid_d10p00.receipt",
+        "03_gb_relax.receipt",
+        "04_open_relax.out 이 없다 (결속을 못 세운다 · 회수 안 함)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+        ""
+      ]
+    },
+    "ifs_colon": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "last_phase": "③",
+      "proof_verifier_rc": -1,
+      "redaction_proof_txt": [],
+      "proof_verifier_output": [],
+      "summary_line": "",
+      "tail_out": [
+        "03_gb_relax.receipt",
+        "04_open_relax.in 또는 01_rigid_d08p00.receipt",
+        "02_rigid_d10p00.receipt",
+        "03_gb_relax.receipt",
+        "04_open_relax.out 이 없다 (결속을 못 세운다 · 회수 안 함)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+        ""
+      ]
+    },
+    "dash_filename": {
+      "rc": 1,
+      "pushed_to_origin": false,
+      "last_phase": "⑤",
+      "proof_verifier_rc": -1,
+      "redaction_proof_txt": [],
+      "proof_verifier_output": [],
+      "summary_line": "",
+      "tail_out": [
+        "  판 c98773e fake base",
+        "== ⑤ 가린 회수 증명 · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6) · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)",
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "sha256sum: invalid option -- 'n'",
+        "Try 'sha256sum --help' for more information.",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+        ""
+      ]
+    }
+  }
+}

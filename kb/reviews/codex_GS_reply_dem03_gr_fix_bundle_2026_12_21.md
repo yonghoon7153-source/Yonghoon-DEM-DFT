@@ -7,7 +7,7 @@ letter: GS
 track: wad
 channel: codex
 kind: reply
-status: "수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거 ZIP 44 항목 반입 → kb/reviews/codex_GS_reply_evidence_2026_12_21/ · ZIP 안 SHA256SUMS 43 일치 · 시험용 주소만 (192.0.2.x · 2001:db8::/32 · example.invalid) · agy 회신 대기 — 두 곳 규칙이라 대조표는 둘 다 온 뒤)"
+status: "수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거 ZIP 44 항목 반입 → kb/reviews/codex_GS_reply_evidence_2026_12_21/ · ZIP 안 SHA256SUMS 43 일치 · 시험용 주소만 (192.0.2.x · 2001:db8::/32 · example.invalid) · agy 회신 12-21 반입 · 처분표 claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md)"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` · 증거 `kb/reviews/codex_GS_reply_evidence_2026_12_21/` (ZIP sha256 `2aaa68ced2c296cb…`) · 대조표는 agy 회신이 온 뒤에 만든다 (반박 두 곳 규칙 · 이 회신만으로 처분을 정하지 않는다)
+요청: `kb/reviews/codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` · 증거 `kb/reviews/codex_GS_reply_evidence_2026_12_21/` (ZIP sha256 `2aaa68ced2c296cb…`) · 처분표 `kb/reviews/claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md` (agy 회신 `kb/reviews/agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` 과 항목별 대조 · 12-21)
 
 > 아래는 증거 ZIP 의 `GS_reply.md` 원문 그대로 (Codex 상세 회신) · 맨 아래 부록은 사용자가 먼저 붙여 넣은 Codex 창 요약 (로컬 경로 한 줄만 뺌).
 

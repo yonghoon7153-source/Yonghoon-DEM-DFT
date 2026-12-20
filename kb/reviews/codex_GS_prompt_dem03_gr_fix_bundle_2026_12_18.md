@@ -7,7 +7,7 @@ letter: GS
 track: wad
 channel: codex
 kind: prompt
-status: Codex 회신 수령 12-21 (kb/reviews/codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md · agy 회신은 아직 안 받음 · 대조표는 둘 다 온 뒤) · 보냄 준비 끝 (12-21) — V1 런 줄 (gbthv1_20261221_063048 · 봉인 c59dcf82…) · 문턱 변이는 '보낼 때 26/26 · 도는 중' 으로 적음 · 반박 두 곳 (Codex · agy · 같은 글) — 사용자가 둘에 보냄
+status: Codex 회신 수령 12-21 (kb/reviews/codex_GS_reply_dem03_gr_fix_bundle_2026_12_21.md · agy 회신 12-21 (agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md) · 처분표 claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md · 판정 넷 일치 · 엇갈린 셋 사용자 질문) · 보냄 준비 끝 (12-21) — V1 런 줄 (gbthv1_20261221_063048 · 봉인 c59dcf82…) · 문턱 변이는 '보낼 때 26/26 · 도는 중' 으로 적음 · 반박 두 곳 (Codex · agy · 같은 글) — 사용자가 둘에 보냄
 confidence: medium
 verificationStatus: unverified
 explored: false

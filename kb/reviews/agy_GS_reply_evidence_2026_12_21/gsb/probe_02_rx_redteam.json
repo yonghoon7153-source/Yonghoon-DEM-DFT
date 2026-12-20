@@ -1,0 +1,867 @@
+{
+  "cases": [
+    {
+      "name": "A01_ansi_between_bracket_paren",
+      "input": "peer [192.0.]\u001b[0m(https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 76.91
+    },
+    {
+      "name": "A02_zwsp_between_bracket_paren",
+      "input": "peer [192.0.]​(https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.79
+    },
+    {
+      "name": "A03_cgj_between_bracket_paren",
+      "input": "peer [192.0.]͏(https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.55
+    },
+    {
+      "name": "A04_bold_between_bracket_paren",
+      "input": "peer [192.0.]**(https://example.invalid/v(1))**2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.75
+    },
+    {
+      "name": "A05_dunder_between_bracket_paren",
+      "input": "peer [192.0.]__(https://example.invalid/v(1))__2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.36
+    },
+    {
+      "name": "A06_backtick_between_bracket_paren",
+      "input": "peer [192.0.]`(https://example.invalid/v(1))`2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.43
+    },
+    {
+      "name": "A07_cr_between_bracket_paren",
+      "input": "peer [192.0.]\r(https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.6
+    },
+    {
+      "name": "A08_fullwidth_bracket_paren",
+      "input": "peer [192.0.］（https://example.invalid/v(1)）2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.36
+    },
+    {
+      "name": "A09_fullwidth_br_tag",
+      "input": "111＜br＞192.0.**2.8**\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.87
+    },
+    {
+      "name": "A10_entity_br_tag",
+      "input": "111&lt;br&gt;192.0.**2.8**\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 80.38
+    },
+    {
+      "name": "A11_fullwidth_tilde",
+      "input": "peer 192.0.～2.8～\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.44
+    },
+    {
+      "name": "A12_entity_tilde",
+      "input": "peer 192.0.&#126;2.8&#126;\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 76.58
+    },
+    {
+      "name": "A13_entity_ipv4_no_triggers",
+      "input": "peer 192&#46;0.2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 77.87
+    },
+    {
+      "name": "A14_entity_br_dec_tag",
+      "input": "111&#60;br&#62;192.0.**2.8**\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 76.78
+    },
+    {
+      "name": "A15_tilde_home_same_line_leak",
+      "input": "~/work/foo 192.0.~2.8~\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 76.98
+    },
+    {
+      "name": "A16_tilde_slash_leak_1",
+      "input": "peer 192.0.~/2.8~\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.81
+    },
+    {
+      "name": "A17_tilde_slash_leak_2",
+      "input": "peer ~192.0.2.8/\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.11
+    },
+    {
+      "name": "A18_tilde_slash_leak_3",
+      "input": "peer 192.0.~2.8~/\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.05
+    },
+    {
+      "name": "A19_tilde_slash_clean_home",
+      "input": "~/work/foo/bar\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.04
+    },
+    {
+      "name": "A20_tilde_slash_user_name",
+      "input": "peer ~alice/\n",
+      "rc": 1,
+      "stdout": "⛔ 계정 이름 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.67
+    },
+    {
+      "name": "A21_tilde_slash_split_user",
+      "input": "peer al~/ice~\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.69
+    },
+    {
+      "name": "B01_gr_balanced_paren",
+      "input": "peer [192.0.](https://example.invalid/v(1))2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.3
+    },
+    {
+      "name": "B02_overlap_title_eats_ip_dquote",
+      "input": "peer [192.0.](https://example.invalid \"a [b]((c\")2.8))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.85
+    },
+    {
+      "name": "B03_overlap_title_eats_ip_squote",
+      "input": "peer [192.0.](https://example.invalid 'a [b]((c')2.8))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.88
+    },
+    {
+      "name": "B04_overlap_title_eats_ip_angle",
+      "input": "peer [192.0.](https://example.invalid \"a [b](<c\")2.8>))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.85
+    },
+    {
+      "name": "B05_nested_brackets_no_parens",
+      "input": "peer [a [b] 192.0.](https://example.invalid)2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.2
+    },
+    {
+      "name": "B06_nested_brackets_with_parens",
+      "input": "peer [a [b] 192.0.](https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.29
+    },
+    {
+      "name": "B07_escaped_brackets_in_text",
+      "input": "peer [\\[x\\] 192.0.](https://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.81
+    },
+    {
+      "name": "B08_codespan_bracket_in_text",
+      "input": "peer [`]` 192.0.](https://example.invalid)2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.37
+    },
+    {
+      "name": "B09_title_over_2000_with_rparen",
+      "input": "peer [192.0.](https://example.invalid \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)b\")2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.98
+    },
+    {
+      "name": "B10_title_over_2000_balanced",
+      "input": "peer [192.0.](https://example.invalid \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.4
+    },
+    {
+      "name": "B11_escaped_rparen_dest",
+      "input": "peer [192.0.](https://example.invalid/a\\)b)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 81.37
+    },
+    {
+      "name": "B12_escaped_lparen_dest",
+      "input": "peer [192.0.](https://example.invalid/a\\(b)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)\n⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.5
+    },
+    {
+      "name": "B13_escaped_bslash_dest",
+      "input": "peer [192.0.](https://example.invalid/a\\\\)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.56
+    },
+    {
+      "name": "B14_angle_dest_rparen",
+      "input": "peer [192.0.](<https://example.invalid/a)b>)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.94
+    },
+    {
+      "name": "B15_angle_dest_lparen",
+      "input": "peer [192.0.](<https://example.invalid/a(b>)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.34
+    },
+    {
+      "name": "B16_angle_dest_esc_gt",
+      "input": "peer [192.0.](<https://example.invalid/a\\>b>)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.65
+    },
+    {
+      "name": "B17_angle_dest_space",
+      "input": "peer [192.0.](<https://example.invalid/a b>)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 81.43
+    },
+    {
+      "name": "B18_angle_dest_empty_title",
+      "input": "peer [192.0.](<> \"a)b\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 77.34
+    },
+    {
+      "name": "B19_title_dquote_rparen",
+      "input": "peer [192.0.](https://example.invalid \"a)b\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 77.92
+    },
+    {
+      "name": "B20_title_dquote_lparen",
+      "input": "peer [192.0.](https://example.invalid \"a(b\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.98
+    },
+    {
+      "name": "B21_title_squote_rparen",
+      "input": "peer [192.0.](https://example.invalid 'a)b')2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 80.9
+    },
+    {
+      "name": "B22_title_paren_esc_rparen",
+      "input": "peer [192.0.](https://example.invalid (a\\)b))2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 80.94
+    },
+    {
+      "name": "B23_title_dquote_esc_quote_rparen",
+      "input": "peer [192.0.](https://example.invalid \"a\\\"b)c\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 80.59
+    },
+    {
+      "name": "B24_whitespace_dest_title",
+      "input": "peer [192.0.]( https://example.invalid \"t\" )2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 77.79
+    },
+    {
+      "name": "B25_ref_link_full",
+      "input": "peer [192.0.][r]2.8\n\n[r]: https://example.invalid\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.17
+    },
+    {
+      "name": "B26_ref_link_shortcut",
+      "input": "peer [192.0.]2.8\n\n[192.0.]: https://example.invalid\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.76
+    },
+    {
+      "name": "B27_ref_link_nested_brackets",
+      "input": "peer [a [b] 192.0.][r]2.8\n\n[r]: https://example.invalid\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.85
+    },
+    {
+      "name": "B28_image_link_parens",
+      "input": "peer ![192.0.](https://example.invalid/x(1).png)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.31
+    },
+    {
+      "name": "B29_nested_links",
+      "input": "peer [[192.0.](https://example.invalid)2.8](https://example.invalid)\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.48
+    },
+    {
+      "name": "B30_link_in_middle",
+      "input": "peer 192.0.[2.](https://example.invalid/v(1))8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.63
+    },
+    {
+      "name": "B31_nested_img_in_link",
+      "input": "peer [192.0.![2.](https://example.invalid/a(1))](https://example.invalid/b(1))8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.1
+    },
+    {
+      "name": "B32_clean_code_arr_call",
+      "input": "x = arr[0](bar)\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.26
+    },
+    {
+      "name": "B33_clean_code_unclosed",
+      "input": "x = arr[i](y\n",
+      "rc": 1,
+      "stdout": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 82.42
+    },
+    {
+      "name": "B34_clean_code_multiline_call",
+      "input": "x = arr[i](\n  y)\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 81.04
+    },
+    {
+      "name": "B35_angle_dest_esc_bslash_gt",
+      "input": "peer [192.0.](<https://example.invalid/a\\\\>)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.64
+    },
+    {
+      "name": "B36_title_newline_single",
+      "input": "peer [192.0.](https://example.invalid \"a\nb)c\")2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.47
+    },
+    {
+      "name": "B37_title_with_inner_fake_link_dest_eat",
+      "input": "peer [192.0.](https://example.invalid \"a [b](x) c\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.23
+    },
+    {
+      "name": "B38_overlap_title_eats_ipv6",
+      "input": "peer [2001:db8:](https://example.invalid \"a [b]((c\"):77))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.05
+    },
+    {
+      "name": "B39_overlap_title_eats_user",
+      "input": "peer [ali](https://example.invalid \"a [b]((c\")ce))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.14
+    },
+    {
+      "name": "B40_overlap_title_eats_host",
+      "input": "peer [bo](https://example.invalid \"a [b]((c\")x))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.51
+    },
+    {
+      "name": "B41_overlap_title_plain_dest_lparen",
+      "input": "peer [192.0.](https://example.invalid \"a [b](c(d\")2.8))\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.62
+    },
+    {
+      "name": "C01_gr_br_bold",
+      "input": "111<br><b>192.0.</b>2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.98
+    },
+    {
+      "name": "C02_td_title_gt",
+      "input": "111<td title=\"a>b\">192.0.<b>2.8</b>\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 85.24
+    },
+    {
+      "name": "C03_short_comment_1",
+      "input": "peer 192.0.<!-->2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.73
+    },
+    {
+      "name": "C04_short_comment_2",
+      "input": "peer 192.0.<!--->2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 82.44
+    },
+    {
+      "name": "C05_bang_comment",
+      "input": "peer 192.0.<!--x--!>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.3
+    },
+    {
+      "name": "C06_pi_html",
+      "input": "peer 192.0.<?x?>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 83.09
+    },
+    {
+      "name": "C07_decl_html",
+      "input": "peer 192.0.<!DOCTYPE x>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.79
+    },
+    {
+      "name": "C08_cdata_html",
+      "input": "peer 192.0.<![CDATA[2.8]]>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 82.49
+    },
+    {
+      "name": "C09_hgroup_block",
+      "input": "111<hgroup><b>192.0.</b>2.8</hgroup>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.83
+    },
+    {
+      "name": "C10_textarea_elem",
+      "input": "111<textarea></textarea><b>192.0.</b>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 83.14
+    },
+    {
+      "name": "C11_script_elem",
+      "input": "111<script></script><b>192.0.</b>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.96
+    },
+    {
+      "name": "C12_style_elem",
+      "input": "111<style></style><b>192.0.</b>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.27
+    },
+    {
+      "name": "C13_svg_elem",
+      "input": "111<svg></svg><b>192.0.</b>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.62
+    },
+    {
+      "name": "C14_button_elem",
+      "input": "111<button></button><b>192.0.</b>2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 81.45
+    },
+    {
+      "name": "C15_listing_elem",
+      "input": "111<listing><b>192.0.</b>2.8</listing>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 79.88
+    },
+    {
+      "name": "C16_multiline_inline_after_br",
+      "input": "111<br>192.0.<b\nclass=x>2.8</b>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.58
+    },
+    {
+      "name": "C17_multiline_td_tag",
+      "input": "111<td\nclass=x>192.0.<b>2.8</b>\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 80.78
+    },
+    {
+      "name": "C18_multiline_link_dest",
+      "input": "peer [192.0.](\nhttps://example.invalid/v(1))2.8\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 81.02
+    },
+    {
+      "name": "C19_multiline_link_dest_simple",
+      "input": "peer [192.0.](\nhttps://example.invalid)2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 78.71
+    },
+    {
+      "name": "C20_multiline_single_tilde",
+      "input": "peer 192.0.~2\n.8~\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.21
+    },
+    {
+      "name": "C21_multiline_link_with_title_nl",
+      "input": "peer [192.0.](https://example.invalid\n\"t\")2.8\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.25
+    },
+    {
+      "name": "C22_raw_br_inline_tag_unquoted_quote",
+      "input": "peer 192.0.<b title=a\"b>2.8</b>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 78.97
+    },
+    {
+      "name": "C23_br_prefix_tag_then_ipv6",
+      "input": "111<br><b>2001:db8:</b>:77\n",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (run.log)",
+      "stderr": "",
+      "ms": 79.29
+    },
+    {
+      "name": "C24_div_prefix_user",
+      "input": "foo<div><b>ali</b>ce</div>\n",
+      "rc": 1,
+      "stdout": "⛔ 계정 이름 남음 (run.log)",
+      "stderr": "",
+      "ms": 83.1
+    },
+    {
+      "name": "C25_512_view_cap_clean_line",
+      "input": "<div><b>*a* _b_ ~c~ `d` [e](https://example.invalid) <!--f--> \u001b[31mg\u001b[0m &#65; __h__ ~~i~~</div>\n",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 80.3
+    },
+    {
+      "name": "F01_fn_br_ip",
+      "filename": "111<br><b>192.0.<b>2.8.log",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (111<br><b>192.0.<b>2.8.log)",
+      "stderr": "",
+      "ms": 77.91
+    },
+    {
+      "name": "F02_fn_link_paren",
+      "filename": "peer_[192.0.](http:example.invalid_v(1))2.8.log",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (peer_[192.0.](http:example.invalid_v(1))2.8.log)",
+      "stderr": "",
+      "ms": 77.73
+    },
+    {
+      "name": "F03_fn_single_tilde",
+      "filename": "192.0.~2.8~.log",
+      "rc": 1,
+      "stdout": "⛔ IP 주소 남음 (192.0.~2.8~.log)",
+      "stderr": "",
+      "ms": 78.91
+    },
+    {
+      "name": "F04_fn_overlap_link",
+      "filename": "p_[192.0.](u \"a [b]((c\")2.8)).log",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 77.98
+    }
+  ],
+  "timings": [
+    {
+      "name": "T01_open_200_x",
+      "len": 801,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 1.68,
+      "lnk_ms": 1.54
+    },
+    {
+      "name": "T02_open_x_200",
+      "len": 1000,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 1.91,
+      "lnk_ms": 1.84
+    },
+    {
+      "name": "T03_open_ll_200",
+      "len": 1000,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 1.09,
+      "lnk_ms": 1.04
+    },
+    {
+      "name": "T04_deep_500",
+      "len": 1004,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 0.22,
+      "lnk_ms": 0.2
+    },
+    {
+      "name": "T05_nested_brackets_500",
+      "len": 2000,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 0.22,
+      "lnk_ms": 0.22
+    },
+    {
+      "name": "T06_open_2000_x",
+      "len": 8001,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 16.59,
+      "lnk_ms": 16.62
+    },
+    {
+      "name": "T07_open_500_title_chain",
+      "len": 4500,
+      "spans": 33,
+      "odd": true,
+      "links_ms": 0.64,
+      "lnk_ms": 0.65
+    },
+    {
+      "name": "T08_many_valid_links_300",
+      "len": 8700,
+      "spans": 300,
+      "odd": false,
+      "links_ms": 1.04,
+      "lnk_ms": 0.78
+    },
+    {
+      "name": "T09_many_nested_300_links",
+      "len": 2100,
+      "spans": 33,
+      "odd": true,
+      "links_ms": 0.36,
+      "lnk_ms": 0.27
+    },
+    {
+      "name": "T10_long_unclosed_title_100k",
+      "len": 100007,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 1.2,
+      "lnk_ms": 1.09
+    },
+    {
+      "name": "T11_repeated_open_long_dest",
+      "len": 22000,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 43.04,
+      "lnk_ms": 43.12
+    },
+    {
+      "name": "T12_repeated_open_5000_long",
+      "len": 25001,
+      "spans": 0,
+      "odd": true,
+      "links_ms": 3.71,
+      "lnk_ms": 3.44
+    }
+  ],
+  "scan_timings": [
+    {
+      "name": "T06_scan",
+      "rc": 1,
+      "stdout": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 114.27
+    },
+    {
+      "name": "T07_scan",
+      "rc": 1,
+      "stdout": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 518.85
+    },
+    {
+      "name": "T08_scan",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 83.5
+    },
+    {
+      "name": "T11_scan",
+      "rc": 1,
+      "stdout": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 170.72
+    },
+    {
+      "name": "T12_scan",
+      "rc": 1,
+      "stdout": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "stderr": "",
+      "ms": 91.28
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "leak_proofs": [
+    {
+      "name": "L01_overlap_title_ipv4",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 bbadcb8ed5bb 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L01_overlap_title_ipv4.git",
+        "   dd0a0eb..bbadcb8  bbadcb8ed5bb75195ea9c399caa14f35d8b7f34e -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L02_overlap_title_ipv6",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 3a53ca86cf82 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L02_overlap_title_ipv6.git",
+        "   dd0a0eb..3a53ca8  3a53ca86cf82ed47cee053e79de783f526d1ff36 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L03_overlap_title_user",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 64e0c66be5b4 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L03_overlap_title_user.git",
+        "   dd0a0eb..64e0c66  64e0c66be5b47d0c547f3aa2210df2ad6f05fdf7 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L04_overlap_title_host",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 020d442e9c47 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L04_overlap_title_host.git",
+        "   dd0a0eb..020d442  020d442e9c47e4cd261ff64e9e711c1a561a5a91 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L05_title_2001_rparen",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 4e1f7a18764d 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L05_title_2001_rparen.git",
+        "   dd0a0eb..4e1f7a1  4e1f7a18764d8bb6f4b45af299f6e66ed183fd0c -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L06_ansi_between_bracket_paren",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 2f654ca3fbe1 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L06_ansi_between_bracket_paren.git",
+        "   dd0a0eb..2f654ca  2f654ca3fbe1ff7763b338fcf44baef28f85531c -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L07_zwsp_between_bracket_paren",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 7f85eebf1de5 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L07_zwsp_between_bracket_paren.git",
+        "   dd0a0eb..7f85eeb  7f85eebf1de577843f157efb5e9bac184cec4133 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L08_nested_brackets_link",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 97d4fc89e0cb 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L08_nested_brackets_link.git",
+        "   dd0a0eb..97d4fc8  97d4fc89e0cb271265305a68fa31615ef1eeb843 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L09_multiline_valid_link_dest",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 fe779e0b15be 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L09_multiline_valid_link_dest.git",
+        "   dd0a0eb..fe779e0  fe779e0b15be5b2d9e3938183bfd56a0c0077513 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L10_multiline_valid_link_title",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 9214acc4be8c 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L10_multiline_valid_link_title.git",
+        "   dd0a0eb..9214acc  9214acc4be8c684443718d9859e9a59b28632f72 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L11_short_html_comment",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 85c9464b5ae0 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L11_short_html_comment.git",
+        "   dd0a0eb..85c9464  85c9464b5ae000ee19d0f6aa08aef66d11300878 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L12_hgroup_block_tag",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 c6507a266754 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L12_hgroup_block_tag.git",
+        "   dd0a0eb..c6507a2  c6507a2667541158f901b140676a13858d920cf0 -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    },
+    {
+      "name": "L13_clean_1221_rerun",
+      "rc": 0,
+      "pushed_to_remote": true,
+      "payload_verbatim_in_remote": true,
+      "stdout_tail": [
+        "== ⑥ push — 대조한 커밋 0d483f24d518 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요",
+        "To /tmp/gs_e2e_bb8yr3vi/orig_L13_clean_1221_rerun.git",
+        "   dd0a0eb..0d483f2  0d483f24d5183c5b3149f19e0e6ec3572afbe5ab -> claude/evac-2026-12-16"
+      ],
+      "s1": "412d97c6900106b144d0990884bf1d8c8ebd7d6988d798d77efdb59d40557903",
+      "run_id": "20261221_063048"
+    }
+  ],
+  "sec5_e2e_1221_rerun": {
+    "rc": 1,
+    "passed_step1_and_step2": true,
+    "invoked_real_v1_judge": true,
+    "stdout": "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)\n== ② 기록 먼저 (카드 §9 ③) — 이 sha256 이 HEAD 의 kb/open_items.md 와 카드에 있다 · 게이트 표 폴더 없음\n== ③ v1-judge (실행 판 dd0a0eb666a1 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만\n⛔ 거부: 봉인 꼴 None ≠ gb_theta_uma_v1/v1\n⛔ v1-judge 종료 2 (2 거부 · 3 판정 못 함 — 게이트 표 없음 · 폴더 지움)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,1713 @@
+{
+  "block_sha256": "ba381f66186998188312351138c26ee0937a179d69a21ce17102c1cc8f7de271",
+  "markdown_it_py": "unavailable: No module named 'markdown_it'",
+  "gr_replay": {
+    "table_plain": {
+      "log_line": "<table><tr><td>111</td><td>192.0.2.8</td></tr></table>",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "table_bold": {
+      "log_line": "<table><tr><td>111</td><td>192.0.<b>2.8</b></td></tr></table>",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "table_nonnumeric": {
+      "log_line": "<table><tr><td>rank</td><td>192.0.<b>2.8</b></td></tr></table>",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "table_clean": {
+      "log_line": "<table><tr><td>111</td><td>ready <b>now</b></td></tr></table>",
+      "old_gr_rc": 0,
+      "new_stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "break_prefix": {
+      "log_line": "111<br><b>192.0.</b>2.8",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "break_suffix": {
+      "log_line": "111<br>192.0.<b>2.8</b>",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "break_plain": {
+      "log_line": "111<br>192.0.2.8",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "break_clean": {
+      "log_line": "111<br><b>done</b>",
+      "old_gr_rc": 0,
+      "new_stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "md_mixed": {
+      "log_line": "job_111_192.0._**2.8**_",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "md_full_v6": {
+      "log_line": "job_111_2001:d**b**8:0:0:0:0:0:_7_",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "md_full_v6_plain": {
+      "log_line": "job_111_2001:db8:0:0:0:0:0:7",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "md_short_v6": {
+      "log_line": "job_111_2001:d**b**8::_7_",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "label_ctrl": {
+      "log_line": "job_111_1**92**.0._2.8_",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "hidden_plus": {
+      "log_line": "job_111_192.0._**2.\udb40\udd008**_",
+      "old_gr_rc": 1,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "tag_break": {
+      "log_line": "<span>111</span><br>192.0.<strong>2.8</strong>",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": []
+    },
+    "table_user": {
+      "log_line": "<table><tr><td>111</td><td>IBB<b>TEST</b>USER</td></tr></table>",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": false,
+      "pat_hits": [
+        "user"
+      ],
+      "bad_lines": []
+    },
+    "table_host": {
+      "log_line": "<table><tr><td>111</td><td>IBB<b>TEST</b>LOGIN</td></tr></table>",
+      "old_gr_rc": 0,
+      "new_stopped": true,
+      "ip_hit": false,
+      "pat_hits": [
+        "host"
+      ],
+      "bad_lines": []
+    }
+  },
+  "brk_count": 64,
+  "brk_names": [
+    "address",
+    "article",
+    "aside",
+    "base",
+    "basefont",
+    "blockquote",
+    "body",
+    "br",
+    "caption",
+    "center",
+    "col",
+    "colgroup",
+    "dd",
+    "details",
+    "dialog",
+    "dir",
+    "div",
+    "dl",
+    "dt",
+    "fieldset",
+    "figcaption",
+    "figure",
+    "footer",
+    "form",
+    "frame",
+    "frameset",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "head",
+    "header",
+    "hr",
+    "html",
+    "iframe",
+    "legend",
+    "li",
+    "link",
+    "main",
+    "menu",
+    "menuitem",
+    "nav",
+    "noframes",
+    "ol",
+    "optgroup",
+    "option",
+    "p",
+    "param",
+    "pre",
+    "search",
+    "section",
+    "summary",
+    "table",
+    "tbody",
+    "td",
+    "tfoot",
+    "th",
+    "thead",
+    "title",
+    "tr",
+    "track",
+    "ul"
+  ],
+  "brk_all_64_boundary_work": true,
+  "brk_all_64_destroy_v4_when_inside_addr": true,
+  "brk_all_64_destroy_v6_when_inside_addr": true,
+  "missing_tags_bypass_count": 38,
+  "missing_tags": {
+    "script": {
+      "wrap_input": "<script>111</script><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "style": {
+      "wrap_input": "<style>111</style><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "textarea": {
+      "wrap_input": "<textarea>111</textarea><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "template": {
+      "wrap_input": "<template>111</template><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "noscript": {
+      "wrap_input": "<noscript>111</noscript><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "hgroup": {
+      "wrap_input": "<hgroup>111</hgroup><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "xmp": {
+      "wrap_input": "<xmp>111</xmp><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "listing": {
+      "wrap_input": "<listing>111</listing><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "plaintext": {
+      "wrap_input": "<plaintext>111</plaintext><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "select": {
+      "wrap_input": "<select>111</select><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "button": {
+      "wrap_input": "<button>111</button><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "input": {
+      "wrap_input": "<input>111</input><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "img": {
+      "wrap_input": "<img>111</img><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "svg": {
+      "wrap_input": "<svg>111</svg><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "math": {
+      "wrap_input": "<math>111</math><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "canvas": {
+      "wrap_input": "<canvas>111</canvas><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "video": {
+      "wrap_input": "<video>111</video><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "audio": {
+      "wrap_input": "<audio>111</audio><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "object": {
+      "wrap_input": "<object>111</object><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "embed": {
+      "wrap_input": "<embed>111</embed><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "picture": {
+      "wrap_input": "<picture>111</picture><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "marquee": {
+      "wrap_input": "<marquee>111</marquee><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "multicol": {
+      "wrap_input": "<multicol>111</multicol><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "wbr": {
+      "wrap_input": "<wbr>111</wbr><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "output": {
+      "wrap_input": "<output>111</output><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "meter": {
+      "wrap_input": "<meter>111</meter><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "progress": {
+      "wrap_input": "<progress>111</progress><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "rb": {
+      "wrap_input": "<rb>111</rb><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "rt": {
+      "wrap_input": "<rt>111</rt><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "rtc": {
+      "wrap_input": "<rtc>111</rtc><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "rp": {
+      "wrap_input": "<rp>111</rp><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "source": {
+      "wrap_input": "<source>111</source><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "meta": {
+      "wrap_input": "<meta>111</meta><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "area": {
+      "wrap_input": "<area>111</area><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "map": {
+      "wrap_input": "<map>111</map><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "slot": {
+      "wrap_input": "<slot>111</slot><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "portal": {
+      "wrap_input": "<portal>111</portal><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    },
+    "fencedframe": {
+      "wrap_input": "<fencedframe>111</fencedframe><b>192.0.</b>2.8",
+      "wrap_stopped": false,
+      "sep_stopped": false,
+      "cm_html": null
+    }
+  },
+  "probes": {
+    "md_link_simple": {
+      "input": "peer [192.0.](https://example.invalid)2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [192.0.](https://example.invalid)2.8"
+      ]
+    },
+    "md_link_paren": {
+      "input": "peer [192.0.](https://example.invalid/v(1))2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [192.0.](https://example.invalid/v(1))2.8"
+      ]
+    },
+    "md_link_ref": {
+      "input": "peer [192.0.][r]2.8\n\n[r]: https://example.invalid",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [192.0.][r]2.8\n\n[r]: https://example.invalid"
+      ]
+    },
+    "md_link_img": {
+      "input": "peer ![192.0.](https://example.invalid/a.png)2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer ![192.0.](https://example.invalid/a.png)2.8"
+      ]
+    },
+    "md_link_br": {
+      "input": "111<br>[192.0.](https://example.invalid/v(1))2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111<br>[192.0.](https://example.invalid/v(1))2.8",
+        "111[192.0.](https://example.invalid/v(1))2.8",
+        "111 [192.0.](https://example.invalid/v(1))2.8"
+      ]
+    },
+    "md_link_user": {
+      "input": "peer [IBB](https://example.invalid)TESTUSER",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [IBB](https://example.invalid)TESTUSER"
+      ]
+    },
+    "md_link_host": {
+      "input": "peer [IBB](https://example.invalid)TESTLOGIN",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [IBB](https://example.invalid)TESTLOGIN"
+      ]
+    },
+    "md_link_v6": {
+      "input": "peer [2001:db8:](https://example.invalid)0:0:0:0:0:7",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [2001:db8:](https://example.invalid)0:0:0:0:0:7"
+      ]
+    },
+    "md_link_short_v6": {
+      "input": "peer [2001:db8:](https://example.invalid):7",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer [2001:db8:](https://example.invalid):7"
+      ]
+    },
+    "md_link_in_filename": {
+      "input": "peer_[192.0.](x)2.8.txt",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "peer_[192.0.](x)2.8.txt",
+        "peer[192.0.](x)2.8.txt"
+      ]
+    },
+    "brk_destroy_link_v4": {
+      "input": "<div>111</div><div>192.0.<link>2.8</div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<link>2.8</div>",
+        "111192.0.2.8",
+        " 111  192.0. 2.8 "
+      ]
+    },
+    "brk_destroy_base_v4": {
+      "input": "<div>111</div><div>192.0.<base>2.8</div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<base>2.8</div>",
+        "111192.0.2.8",
+        " 111  192.0. 2.8 "
+      ]
+    },
+    "brk_destroy_param_v4": {
+      "input": "<table><tr><td>111</td><td>192.0.<param name=\"x\">2.8</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>192.0.<param name=\"x\">2.8</td></tr></table>",
+        "111192.0.2.8",
+        "   111  192.0. 2.8   "
+      ]
+    },
+    "brk_destroy_track_v4": {
+      "input": "<table><tr><td>111</td><td>192.0.<track>2.8</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>192.0.<track>2.8</td></tr></table>",
+        "111192.0.2.8",
+        "   111  192.0. 2.8   "
+      ]
+    },
+    "brk_destroy_col_v4": {
+      "input": "<table><tr><td>111</td><td>192.0.<col>2.8</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>192.0.<col>2.8</td></tr></table>",
+        "111192.0.2.8",
+        "   111  192.0. 2.8   "
+      ]
+    },
+    "brk_destroy_colgroup_v4": {
+      "input": "<table><tr><td>111</td><td>192.0.<colgroup>2.8</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>192.0.<colgroup>2.8</td></tr></table>",
+        "111192.0.2.8",
+        "   111  192.0. 2.8   "
+      ]
+    },
+    "brk_destroy_head_v4": {
+      "input": "<div>111</div><div>192.0.<head>2.8</div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<head>2.8</div>",
+        "111192.0.2.8",
+        " 111  192.0. 2.8 "
+      ]
+    },
+    "brk_destroy_basefont_v4": {
+      "input": "<div>111</div><div>192.0.<basefont>2.8</div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<basefont>2.8</div>",
+        "111192.0.2.8",
+        " 111  192.0. 2.8 "
+      ]
+    },
+    "brk_destroy_link_v6": {
+      "input": "<table><tr><td>111</td><td>2001:db8:0:0:0:0:0:<link>7</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>2001:db8:0:0:0:0:0:<link>7</td></tr></table>",
+        "1112001:db8:0:0:0:0:0:7",
+        "   111  2001:db8:0:0:0:0:0: 7   "
+      ]
+    },
+    "brk_destroy_link_user": {
+      "input": "<table><tr><td>111</td><td>IBB<link>TESTUSER</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 4,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>IBB<link>TESTUSER</td></tr></table>",
+        "111IBBTESTUSER",
+        "111IBB<link>TESTUSER",
+        "   111  IBB TESTUSER   "
+      ]
+    },
+    "brk_destroy_param_host": {
+      "input": "<table><tr><td>111</td><td>IBB<param name=\"a\">TESTLOGIN</td></tr></table>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 4,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<table><tr><td>111</td><td>IBB<param name=\"a\">TESTLOGIN</td></tr></table>",
+        "111IBBTESTLOGIN",
+        "111IBB<param name=\"a\">TESTLOGIN",
+        "   111  IBB TESTLOGIN   "
+      ]
+    },
+    "brk_destroy_br_plus_link": {
+      "input": "111<br/><i>192.0.</i><link>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111<br/><i>192.0.</i><link>2.8",
+        "111192.0.2.8",
+        "111 192.0. 2.8"
+      ]
+    },
+    "brk_destroy_opt_v4": {
+      "input": "<div>111</div><div>192.0.<option>2.8</option></div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<option>2.8</option></div>",
+        "111192.0.2.8",
+        " 111  192.0. 2.8  "
+      ]
+    },
+    "brk_destroy_title_v4": {
+      "input": "<div>111</div><div>192.0.<title>x</title>2.8</div>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 4,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<div>111</div><div>192.0.<title>x</title>2.8</div>",
+        "111192.0.x2.8",
+        "111192.0.x</title>2.8",
+        " 111  192.0. x 2.8 "
+      ]
+    },
+    "cond1_style_v4": {
+      "input": "<style>111</style><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<style>111</style><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "cond1_script_v4": {
+      "input": "<script>111</script><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<script>111</script><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "cond1_textarea_v4": {
+      "input": "<textarea>111</textarea><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<textarea>111</textarea><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "cond1_style_user": {
+      "input": "<style>111</style>IBB<b>TEST</b>USER",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<style>111</style>IBB<b>TEST</b>USER",
+        "111IBBTESTUSER",
+        "111</style>IBB<b>TEST</b>USER"
+      ]
+    },
+    "cond1_script_host": {
+      "input": "<script>111</script>IBB<b>TEST</b>LOGIN",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<script>111</script>IBB<b>TEST</b>LOGIN",
+        "111IBBTESTLOGIN",
+        "111</script>IBB<b>TEST</b>LOGIN"
+      ]
+    },
+    "cond1_style_v6": {
+      "input": "<style>111</style>2001:db8:0:0:0:0:0:<b>7</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "html5_template_v4": {
+      "input": "<template>111</template><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<template>111</template><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_noscript_v4": {
+      "input": "<noscript>111</noscript><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<noscript>111</noscript><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_hgroup_v4": {
+      "input": "<hgroup>111</hgroup><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<hgroup>111</hgroup><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_xmp_v4": {
+      "input": "<xmp>111</xmp><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<xmp>111</xmp><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_listing_v4": {
+      "input": "<listing>111</listing><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<listing>111</listing><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_select_v4": {
+      "input": "<select>111</select><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<select>111</select><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_button_v4": {
+      "input": "<button>111</button><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<button>111</button><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_img_sep_v4": {
+      "input": "<span>111</span><img src=\"x\"><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<span>111</span><img src=\"x\"><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_input_sep_v4": {
+      "input": "<span>111</span><input><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<span>111</span><input><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_svg_v4": {
+      "input": "<svg>111</svg><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<svg>111</svg><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "html5_wbr_v4": {
+      "input": "<span>111</span><wbr><b>192.0.</b>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<span>111</span><wbr><b>192.0.</b>2.8",
+        "111192.0.2.8"
+      ]
+    },
+    "ctl_ff_tag_v4": {
+      "input": "111\f192.0.<b>2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\f192.0.<b>2.8</b>",
+        "111192.0.<b>2.8</b>",
+        "111192.0.2.8"
+      ]
+    },
+    "ctl_ff_em_v4": {
+      "input": "111\f192.0.*2.8*",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\f192.0.*2.8*",
+        "111192.0.*2.8*",
+        "111192.0.2.8"
+      ]
+    },
+    "ctl_ff_user": {
+      "input": "111\fIBB*TEST*USER",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\fIBB*TEST*USER",
+        "111IBB*TEST*USER",
+        "111IBBTESTUSER"
+      ]
+    },
+    "ctl_ff_host": {
+      "input": "111\fIBB<b>TEST</b>LOGIN",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\fIBB<b>TEST</b>LOGIN",
+        "111IBB<b>TEST</b>LOGIN",
+        "111IBBTESTLOGIN"
+      ]
+    },
+    "ctl_vt_em_v4": {
+      "input": "111\u000b192.0.*2.8*",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\u000b192.0.*2.8*",
+        "111192.0.*2.8*",
+        "111192.0.2.8"
+      ]
+    },
+    "ctl_nel_em_v4": {
+      "input": "111\u0085192.0.*2.8*",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\u0085192.0.*2.8*",
+        "111192.0.*2.8*",
+        "111192.0.2.8"
+      ]
+    },
+    "ctl_ff_in_tag": {
+      "input": "192.0.<b\fclass=\"x\">2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<b\fclass=\"x\">2.8</b>",
+        "192.0.<bclass=\"x\">2.8</b>",
+        "192.0.<bclass=\"x\">2.8"
+      ]
+    },
+    "ansi_cuf_em_v4": {
+      "input": "111\u001b[1C192.0.*2.8*",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\u001b[1C192.0.*2.8*",
+        "111192.0.*2.8*",
+        "111192.0.2.8"
+      ]
+    },
+    "ansi_cud_tag_v4": {
+      "input": "111\u001b[1B192.0.<b>2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111\u001b[1B192.0.<b>2.8</b>",
+        "111192.0.<b>2.8</b>",
+        "111192.0.2.8"
+      ]
+    },
+    "cm_pi_v4": {
+      "input": "192.0.<?pi?>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<?pi?>2.8"
+      ]
+    },
+    "cm_decl_v4": {
+      "input": "192.0.<!DOCTYPE x>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<!DOCTYPE x>2.8"
+      ]
+    },
+    "cm_decl_short_v4": {
+      "input": "192.0.<!A x>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<!A x>2.8"
+      ]
+    },
+    "cm_cdata_v4": {
+      "input": "192.0.<![CDATA[]]>2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<![CDATA[]]>2.8"
+      ]
+    },
+    "cm_pi_user": {
+      "input": "IBB<?pi?>TESTUSER",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "IBB<?pi?>TESTUSER"
+      ]
+    },
+    "cm_decl_host": {
+      "input": "IBB<!A x>TESTLOGIN",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "IBB<!A x>TESTLOGIN"
+      ]
+    },
+    "cm_short_cmt1": {
+      "input": "111<!-->192.0.<b>2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [
+        1
+      ],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "cm_short_cmt2": {
+      "input": "111<!--->192.0.<b>2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [
+        1
+      ],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "html5_cmt_bang": {
+      "input": "111<!-- x --!>192.0.<b>2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [
+        1
+      ],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "html5_attr_nospace": {
+      "input": "192.0.<b class=\"x\"id=\"y\">2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<b class=\"x\"id=\"y\">2.8</b>",
+        "192.0.<b class=\"x\"id=\"y\">2.8"
+      ]
+    },
+    "html5_slash_attr_inline": {
+      "input": "192.0.<b/class=x>2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<b/class=x>2.8</b>",
+        "192.0.<b/class=x>2.8"
+      ]
+    },
+    "html5_slash_space_inline": {
+      "input": "192.0.<b/ >2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<b/ >2.8</b>",
+        "192.0.<b/ >2.8"
+      ]
+    },
+    "html5_td_slash_attr": {
+      "input": "111<td/class=x>192.0.<b>2.8</b></td>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_quoted_gt": {
+      "input": "111<td title=\"a>b\">192.0.<b>2.8</b></td>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 4,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_quoted_gt_inline": {
+      "input": "192.0.<b title=\"a>b\">2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_multiline_td": {
+      "input": "111<td\nclass=x>192.0.<b>2.8</b></td>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_multiline_inline": {
+      "input": "192.0.<b\nclass=x>2.8</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192.0.<b\nclass=x>2.8</b>",
+        "192.0.<b\nclass=x>2.8"
+      ]
+    },
+    "tag_unclosed_eof": {
+      "input": "111<br",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "111<br"
+      ]
+    },
+    "tag_attr_eq_space_unquoted": {
+      "input": "192.0.<b class = x>2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_attr_backtick_in_quoted": {
+      "input": "192.0.<b title=\"a`b\">2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_cmt_in_attr": {
+      "input": "<b title=\"<!--\">192.0.2.8",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "tag_cmt_in_attr_clean": {
+      "input": "<b title=\"<!--\">ok</b>",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<b title=\"<!--\">ok</b>",
+        "ok"
+      ]
+    },
+    "ems_tag_underscore_bypass_v4": {
+      "input": "<b>111</b>_<i>1</i><b>__92__</b>.0.2.8",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 5,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_tag_underscore_bypass_v4_sgl": {
+      "input": "<b>111</b>_<i>1</i><b>_92_</b>.0.2.8",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 5,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_tag_underscore_bypass_v6": {
+      "input": "<b>111</b>_<i>2001</i>:d**b**8:0:0:0:0:0:<b>__7__</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 10,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_tag_underscore_user": {
+      "input": "<b>111</b>_<i>IBB</i><b>__TEST__</b>USER",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 5,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "<b>111</b>_<i>IBB</i><b>__TEST__</b>USER",
+        "111_IBB__TEST__USER",
+        "<b>111</b><i>IBB</i><b>TEST</b>USER",
+        "111IBBTESTUSER",
+        "111IBBTEST</b>USER"
+      ]
+    },
+    "ems_tag_tilde_bypass": {
+      "input": "job~111~192.0.~~2.8~~",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_u1": {
+      "input": "111<br>192.0._2.8_",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_u2": {
+      "input": "111<br>192.0.__2.8__",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_s1": {
+      "input": "111<br>192.0.*2.8*",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_s2": {
+      "input": "111<br>192.0.**2.8**",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_t1": {
+      "input": "111<br>192.0.~2.8~",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_bt": {
+      "input": "111<br>192.0.`2.8`",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_a_u1": {
+      "input": "a_192.0._2.8_",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_td_u1": {
+      "input": "111<td>_192.0._2.8</td>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 8,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_star_label_star_split": {
+      "input": "job*111*192.0.**2.8**",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_star_label_under_split": {
+      "input": "job*111*192.0._2.8_",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 4,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_gfm_pipe_table": {
+      "input": "| 111 | 192.0.<b>2.8</b> |",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 2,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_backslash": {
+      "input": "192\\.0\\.2\\.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192\\.0\\.2\\.8"
+      ]
+    },
+    "ems_entity_dec": {
+      "input": "192&#46;0.2.8",
+      "stopped": false,
+      "ip_hit": false,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": [
+        "192&#46;0.2.8"
+      ]
+    },
+    "ems_entity_hex": {
+      "input": "&#x31;92.0.2.8",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 1,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_under_star_tilde_mix": {
+      "input": "job_111_192.0._**~2.8~**_",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 6,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_double_under_inner_label": {
+      "input": "job_111_192._0_.2.8",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 3,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_br_then_under_label_star": {
+      "input": "999<br>job_111_2001:d**b**8:0:0:0:0:0:_7_",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 18,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    },
+    "ems_code_span_with_tag": {
+      "input": "111<br>`192.0.`<b>2.8</b>",
+      "stopped": true,
+      "ip_hit": true,
+      "pat_hits": [],
+      "bad_lines": [],
+      "n_views": 8,
+      "cm_html": null,
+      "gfm_html": null,
+      "views": []
+    }
+  },
+  "timing_3mb_worst_case": {
+    "bytes": 3145695,
+    "n_views": 41,
+    "bad": [],
+    "elapsed_s": 13.67
+  }
+}

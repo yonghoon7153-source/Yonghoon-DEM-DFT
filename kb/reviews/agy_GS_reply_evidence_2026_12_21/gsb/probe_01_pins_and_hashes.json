@@ -1,0 +1,87 @@
+{
+  "file_sha256_16": {
+    "run_gb_theta_uma_kgy.sh": "e26c1da775374e9c",
+    "theta_v1_kgy_pins.py": "031d5b57a780bfc5",
+    "test_theta_v1_kgy_block.sh": "a74b985e39de8736"
+  },
+  "block_sha256_16": {
+    "sec2_with_nl": "c382d2de11c1db4e",
+    "sec2_no_nl": "e7b32cde92133f3f",
+    "sec4_with_nl": "331538d71971cdf2",
+    "sec4_no_nl": "0faf9ba06404a68c",
+    "sec5_with_nl": "9a5819908f2797a4",
+    "sec5_no_nl": "91da8dedeb52239a"
+  },
+  "consistency": {
+    "PIN_IN_2_eq_4": true,
+    "PIN_IN_count": 19,
+    "PIN_IN_all_match_repo": true,
+    "PIN_CODE_count": 6,
+    "PIN_CODE_all_match_repo": true,
+    "DRV_SHA_matches": true,
+    "RUN_SHA_matches": true,
+    "CODE_SHA_in_sec4": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "CODE_SHA_computed_from_sec2": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "CODE_SHA_matches": true,
+    "CK_matches_ledger": true,
+    "PIN_PATHS_5_eq_sec2_paths": true,
+    "PIN_PATHS_5_eq_runner_CODE_FILES": true,
+    "VOID_all_eq": true,
+    "runner_UTIL_MAX": "100"
+  },
+  "prose_check": {
+    "doc_CODE_SHA_mentions": [
+      "5ae592b929f0df94",
+      "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+      "0ff563bd"
+    ],
+    "gs_prompt_CODE_SHA_mentions": [
+      "0ff563bd18cdbc2f"
+    ],
+    "gs_prompt_sec_hashes": [
+      "64cada50fa499a28",
+      "8898735de0c87dba",
+      "31fd940679720221",
+      "9a5819908f2797a4",
+      "c382d2de11c1db4e",
+      "331538d71971cdf2",
+      "9a5819908f2797a4",
+      "c382d2de11c1db4e",
+      "c382d2de11c1db4e"
+    ]
+  },
+  "amend_meta": {
+    "D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run": [
+      {
+        "decision_state": "active",
+        "status": "active",
+        "results_seen": false
+      }
+    ],
+    "D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off": [
+      {
+        "decision_state": "active",
+        "status": "active",
+        "results_seen": false
+      }
+    ]
+  },
+  "card_amends": {
+    "⏩_개정_5_2026_12_18_결과_전 (kgy V1 런 하나 무효 · 사용자)": {
+      "status": "active — 사용자 2026-12-18 비준 (*'셋 다 권고대로'* · 결과 전 · V1 값 아무도 안 봄 — 봉인 지문만 봄)",
+      "decision": "D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run",
+      "void_run": {
+        "id": "gbthv1_20261218_091154",
+        "기계": "kgy (RTX 3090 한 장 · 새 §2 `ab64fe817a5c6456` · evac 판)",
+        "시각": "2026-12-18 09:11:54–09:12:40 KST · RC 0 · PREFLIGHT_RC 0 · DRIVER_RC 0 · 단일점 15/15",
+        "봉인_sha256": "a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e",
+        "실행기_sha256": "f45884d4177eeb232823951e07afcc1153c106046e5d7aa28296bdf0b410ca9a"
+      }
+    },
+    "⏩_개정_6_2026_12_21_결과_전 (kgy V1 한 번 · GPU 사용률 조건 뺌 · 사용자)": {
+      "status": "active (사용자 12-21 · 결정 D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off)",
+      "decision": "D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off",
+      "void_run": null
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "scaling": [
+    {
+      "pattern": "title_chain",
+      "n": 100,
+      "len": 900,
+      "links_ms": 0.15,
+      "views_ALL_ms": 69.15,
+      "views_count": 101,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_chain",
+      "n": 200,
+      "len": 1800,
+      "links_ms": 0.26,
+      "views_ALL_ms": 32.55,
+      "views_count": 201,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_chain",
+      "n": 400,
+      "len": 3600,
+      "links_ms": 1.03,
+      "views_ALL_ms": 126.88,
+      "views_count": 401,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_chain",
+      "n": 800,
+      "len": 7200,
+      "links_ms": 1.08,
+      "views_ALL_ms": 445.3,
+      "views_count": -1,
+      "odd": true,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다"
+    },
+    {
+      "pattern": "title_chain",
+      "n": 1600,
+      "len": 14400,
+      "links_ms": 2.05,
+      "views_ALL_ms": 1116.49,
+      "views_count": -1,
+      "odd": true,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다"
+    },
+    {
+      "pattern": "title_with_inner_opens",
+      "n": 50,
+      "len": 309,
+      "links_ms": 0.05,
+      "views_ALL_ms": 0.16,
+      "views_count": 2,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_with_inner_opens",
+      "n": 100,
+      "len": 609,
+      "links_ms": 0.09,
+      "views_ALL_ms": 0.25,
+      "views_count": 2,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_with_inner_opens",
+      "n": 200,
+      "len": 1209,
+      "links_ms": 0.18,
+      "views_ALL_ms": 0.48,
+      "views_count": 2,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_with_inner_opens",
+      "n": 400,
+      "len": 2409,
+      "links_ms": 0.33,
+      "views_ALL_ms": 0.83,
+      "views_count": 2,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "title_with_inner_opens",
+      "n": 800,
+      "len": 4809,
+      "links_ms": 0.56,
+      "views_ALL_ms": 1.52,
+      "views_count": 2,
+      "odd": true,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 5,
+      "len": 136,
+      "links_ms": 0.01,
+      "views_ALL_ms": 0.07,
+      "views_count": 6,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 10,
+      "len": 271,
+      "links_ms": 0.01,
+      "views_ALL_ms": 0.14,
+      "views_count": 11,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 20,
+      "len": 541,
+      "links_ms": 0.02,
+      "views_ALL_ms": 0.45,
+      "views_count": 21,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 30,
+      "len": 811,
+      "links_ms": 0.02,
+      "views_ALL_ms": 0.79,
+      "views_count": 31,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 32,
+      "len": 865,
+      "links_ms": 0.02,
+      "views_ALL_ms": 0.89,
+      "views_count": 33,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 33,
+      "len": 892,
+      "links_ms": 0.02,
+      "views_ALL_ms": 0.92,
+      "views_count": 34,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 64,
+      "len": 1729,
+      "links_ms": 0.04,
+      "views_ALL_ms": 3.19,
+      "views_count": 65,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "nested_link_brackets",
+      "n": 128,
+      "len": 3457,
+      "links_ms": 0.08,
+      "views_ALL_ms": 11.9,
+      "views_count": 129,
+      "odd": false,
+      "err": null
+    },
+    {
+      "pattern": "title_2k_chain",
+      "n": 50,
+      "len": 2450,
+      "links_ms": 0.21,
+      "spans": 33,
+      "odd": true
+    },
+    {
+      "pattern": "title_2k_chain",
+      "n": 100,
+      "len": 2900,
+      "links_ms": 0.25,
+      "spans": 33,
+      "odd": true
+    },
+    {
+      "pattern": "title_2k_chain",
+      "n": 200,
+      "len": 3800,
+      "links_ms": 0.37,
+      "spans": 33,
+      "odd": true
+    },
+    {
+      "pattern": "title_2k_chain",
+      "n": 400,
+      "len": 5600,
+      "links_ms": 0.63,
+      "spans": 33,
+      "odd": true
+    }
+  ],
+  "cap_tests": [
+    {
+      "depth": 5,
+      "len": 223,
+      "views": -1,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다",
+      "ms": 6.99
+    },
+    {
+      "depth": 10,
+      "len": 383,
+      "views": -1,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다",
+      "ms": 8.24
+    },
+    {
+      "depth": 15,
+      "len": 543,
+      "views": -1,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다",
+      "ms": 7.31
+    },
+    {
+      "depth": 20,
+      "len": 703,
+      "views": -1,
+      "err": "ValueError: 서식 사본이 512 개를 넘는다",
+      "ms": 6.58
+    }
+  ]
+}

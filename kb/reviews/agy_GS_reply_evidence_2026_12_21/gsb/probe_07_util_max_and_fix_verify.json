@@ -1,0 +1,365 @@
+{
+  "util_max_100": [
+    {
+      "name": "U01_0",
+      "payload": "4152, 0",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U02_61",
+      "payload": "4152, 61",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U03_100",
+      "payload": "4152, 100",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U04_101",
+      "payload": "4152, 101",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U05_mem8000_util100",
+      "payload": "8000, 100",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U06_mem8001_util61",
+      "payload": "8001, 61",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U07_leading_zero_08",
+      "payload": "4152, 08",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U08_leading_zero_0100",
+      "payload": "4152, 0100",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    },
+    {
+      "name": "U09_leading_zero_0101",
+      "payload": "4152, 0101",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U10_neg1",
+      "payload": "4152, -1",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U11_plus50",
+      "payload": "4152, +50",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U12_float",
+      "payload": "4152, 50.0",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U13_pct",
+      "payload": "4152, 50%",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U14_na",
+      "payload": "4152, [N/A]",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U15_inner_space",
+      "payload": "4152, 1 0",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U16_7digits",
+      "payload": "4152, 0000100",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U17_hex",
+      "payload": "4152, 0x32",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U18_sci",
+      "payload": "4152, 1e2",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U19_extra_col",
+      "payload": "4152, 50, 0",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U20_one_col",
+      "payload": "4152",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U21_two_lines",
+      "payload": "4152, 50\n4152, 50",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U22_empty",
+      "payload": "",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U23_tab",
+      "payload": "4152,\t50",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U24_nul",
+      "payload": "4152, 5\u00000",
+      "expected_pass": false,
+      "actual_pass": false,
+      "rc": 1,
+      "match": true
+    },
+    {
+      "name": "U25_spaces_around",
+      "payload": "  4152 ,  100  ",
+      "expected_pass": true,
+      "actual_pass": true,
+      "rc": 0,
+      "match": true
+    }
+  ],
+  "util_all_matched": true,
+  "g14_tamper_sec2_PIN_CODE_rc": 1,
+  "fix_verify": [
+    {
+      "name": "L01_overlap_title_ipv4",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L02_overlap_title_ipv6",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L03_overlap_title_user",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ 계정 이름 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L04_overlap_title_host",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ 호스트 이름 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L05_title_2001_rparen",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L06_ansi_between_bracket_paren",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L07_zwsp_between_bracket_paren",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L08_nested_brackets_link",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L09_multiline_valid_link_dest",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L10_multiline_valid_link_title",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L11_short_html_comment",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L12_hgroup_block_tag",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "L13_fullwidth_tilde",
+      "want_stop": true,
+      "orig_rc": 0,
+      "fixed_rc": 1,
+      "fixed_out": "⛔ IP 주소 남음 (run.log)",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_arr_call",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_multiline_call",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_home_tilde",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_cpp_log",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_inline_span",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    },
+    {
+      "name": "C_clean_uma_log",
+      "want_stop": false,
+      "orig_rc": 0,
+      "fixed_rc": 0,
+      "fixed_out": "",
+      "fixed_ok": true
+    }
+  ],
+  "fix_all_ok": true,
+  "code_sha_check": {
+    "with_nl": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "no_nl": "00e63576b50cb8b00c940a16d6b48fc29db6f5eeea9bee2f3185db3399d01992"
+  }
+}
