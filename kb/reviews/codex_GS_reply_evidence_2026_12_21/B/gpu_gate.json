@@ -1,0 +1,667 @@
+{
+  "limit": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "stale": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "last": {
+    "rc": 1,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.004
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "mem_high": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "mem_overflow": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": true,
+    "read_error": false
+  },
+  "mem_split": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": true,
+    "read_error": false
+  },
+  "rc2": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "rc0": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "extra": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "no_nl": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.022
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "extended": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "blank_line": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "stderr": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.004
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "noproc": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": true,
+    "read_error": false
+  },
+  "procbusy": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "high": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.006
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "bad": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "failed": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "overflow": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "split": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "missing_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "short_seq": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.006,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "broken_sleep": {
+    "rc": 1,
+    "combined_samples": 1,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "under": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "blank_util": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "tab": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "two": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "comma": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "zeropad": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "app_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "util_nul": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "mem_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "app_pid_nul": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "mktemp_failed": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "tr_fail": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": true
+  },
+  "busy": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "btn": {
+    "rc": 0,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "bth": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "io_fail": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": true
+  },
+  "drop_after_one": {
+    "rc": 1,
+    "combined_samples": 0,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false
+  },
+  "max": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "too_high": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "min": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.005,
+      0.005
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 0
+  },
+  "observed": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": true,
+    "interval_s": [
+      5.005,
+      5.004
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "chain_log_without_timestamp": "GPU 제한 갈래 — 계산 프로세스 조회 막힘 · 카드 합계 · 표본 (메모리 · 사용률) 으로 남의 계산 없음 (사용자 결정 12-17 '합계와 사용률' · NVIDIA GeForce RTX 3090 · 합계 8000 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4152/62 · 4152/65 · 4152/57))",
+    "rc_if_util_max_30": 1
+  },
+  "overlong": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.004
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "plus": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.004
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "fraction": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.004
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "max_zeros": {
+    "rc": 0,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.004
+    ],
+    "restricted_recorded": true,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "over_zeros": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "empty": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "max_overmem": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "max_over_first": {
+    "rc": 1,
+    "combined_samples": 1,
+    "real_5s": false,
+    "interval_s": [],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "max_over_last": {
+    "rc": 1,
+    "combined_samples": 3,
+    "real_5s": false,
+    "interval_s": [
+      0.004,
+      0.004
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "cr": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.005
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  },
+  "newline": {
+    "rc": 1,
+    "combined_samples": 2,
+    "real_5s": false,
+    "interval_s": [
+      0.006
+    ],
+    "restricted_recorded": false,
+    "shell_warn": false,
+    "empty_claim": false,
+    "read_error": false,
+    "rc_if_util_max_30": 1
+  }
+}

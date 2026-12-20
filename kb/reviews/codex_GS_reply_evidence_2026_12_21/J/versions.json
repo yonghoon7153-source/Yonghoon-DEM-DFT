@@ -1,0 +1,38 @@
+{
+  "4a09b2d70": {
+    "submit": "c382d2de11c1db4e1470208e59e0fa0cf3c065aab588ed9cd37d6c91a3b3ea1f",
+    "collect": "331538d71971cdf2d95ee57e5231c10f55d216b24621c95d75209659e48dcb70",
+    "judge": "9a5819908f2797a4377125f59f4037a7fe13966d72de9a26c6ed5bf4df213b22",
+    "code_sha": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "runner": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651"
+  },
+  "judge_inputs_equal": 19,
+  "174bb61a4": {
+    "submit": "64cada50fa499a28e4b0657d45c9d3f02a693445c7cdc3d0b61fd2c857f759b4",
+    "collect": "f54d3e3076ccfc83a3feaa39a51ea5b114fa9ceb965cebe640b177eb791c2d85",
+    "judge": "2fa049b190c25325f511ce1309ba23ec4672be9bb3f379588c2af0fa8a62732c",
+    "code_sha": "5ae592b929f0df94a68a43c69ad3f08b3f52926a2d3fd9b37e9e19ce6d38c1ff",
+    "runner": "12ee9f4b05d14298c0c229fc0824f62ad093a3264bf2782b3fa67aec476840d6"
+  },
+  "d29905e33": {
+    "submit": "8898735de0c87dba2592e0d75b1dd22139f49b6e7f943e5d30953f1603e7cb4d",
+    "collect": "31fd9406797202216ecea2fa825c1f08efaac625ac19de21c096492c4e29937b",
+    "judge": "9a5819908f2797a4377125f59f4037a7fe13966d72de9a26c6ed5bf4df213b22",
+    "code_sha": "5ae592b929f0df94a68a43c69ad3f08b3f52926a2d3fd9b37e9e19ce6d38c1ff",
+    "runner": "12ee9f4b05d14298c0c229fc0824f62ad093a3264bf2782b3fa67aec476840d6"
+  },
+  "merged_diff": {
+    "same_after_pin_regions": [
+      true,
+      true,
+      true
+    ]
+  },
+  "gpu_ok_body_same_except_success_message": true,
+  "new_limit": "100",
+  "old_limit": "30",
+  "amend6_active": "D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off",
+  "temp_write": 0,
+  "temp_check": 0,
+  "byte_identical_after_write": true
+}

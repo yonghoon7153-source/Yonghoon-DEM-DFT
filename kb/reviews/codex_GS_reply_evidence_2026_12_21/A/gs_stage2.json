@@ -1,0 +1,438 @@
+{
+  "block_sha256": "ba381f66186998188312351138c26ee0937a179d69a21ce17102c1cc8f7de271",
+  "harness_sha256": "ca648945736eff0a6d57223169a3208f4666606f100ef3aa9d6d5985c1318640",
+  "python": "3.12.3",
+  "markdown_it_py": "3.0.0",
+  "method": "Fake HOME, synthetic logs, file-only Git. Stops require stage 5 and byte-unchanged origin. Pushes require reclone and exact input present. For log rows the harness pushed_ok must pass, for both filename rows the proof reader fails after push. All rows require unchanged fixtures and no session ref. Only mutant_no_base removes '+ w' at line 356. HTML output is markdown-it-py CommonMark, plus strikethrough for strike_label. Rendering does not load external resources.",
+  "boundary_matrix": {
+    "names": [
+      "address",
+      "article",
+      "aside",
+      "base",
+      "basefont",
+      "blockquote",
+      "body",
+      "br",
+      "caption",
+      "center",
+      "col",
+      "colgroup",
+      "dd",
+      "details",
+      "dialog",
+      "dir",
+      "div",
+      "dl",
+      "dt",
+      "fieldset",
+      "figcaption",
+      "figure",
+      "footer",
+      "form",
+      "frame",
+      "frameset",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "head",
+      "header",
+      "hr",
+      "html",
+      "iframe",
+      "legend",
+      "li",
+      "link",
+      "main",
+      "menu",
+      "menuitem",
+      "nav",
+      "noframes",
+      "ol",
+      "optgroup",
+      "option",
+      "p",
+      "param",
+      "pre",
+      "search",
+      "section",
+      "summary",
+      "table",
+      "tbody",
+      "td",
+      "tfoot",
+      "th",
+      "thead",
+      "title",
+      "tr",
+      "track",
+      "ul"
+    ],
+    "positive_and_near_name_checks_passed": 640
+  },
+  "gr_helper_comparison": {
+    "gr_block": "a93de97bf362ce7fffda146cadac367b52d733aa733403bd376774f4cb7d7344",
+    "old_views_retained_for_all_inputs": true,
+    "newly_detected_ip_shapes_only": {
+      "break_prefix": [
+        "111 192.0.2.8"
+      ],
+      "table_bold": [
+        "   111  192.0.2.8   "
+      ],
+      "tag_break": [
+        "111 192.0.2.8"
+      ],
+      "md_full_v6": [
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ],
+      "cells_110": [
+        "111  192.0.2.8 "
+      ],
+      "cells_r1": [
+        "111 192.0.2.8"
+      ],
+      "inline_wbr": [
+        "111 192.0.2.8"
+      ],
+      "base_present": [
+        "job_111_192.0.2.8 111"
+      ],
+      "literal_underscore": [
+        "111 192.0.2.8"
+      ]
+    }
+  },
+  "traces": {
+    "md_full_v6": {
+      "html": "<p>job_111_2001:d<strong>b</strong>8:0:0:0:0:0:<em>7</em></p>",
+      "views": [
+        "job_111_2001:d**b**8:0:0:0:0:0:_7_",
+        "job1112001:db8:0:0:0:0:0:7",
+        "job_111_2001:d**b**8:0:0:0:0:0:7",
+        "job1112001:d**b**8:0:0:0:0:0:7",
+        "job_111_2001:db8:0:0:0:0:0:_7_",
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ],
+      "ip_hits": [
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ]
+    },
+    "base_present": {
+      "html": "<p>job_111_<b>192.</b>0.<em>2</em>.8<br><b>111</b></p>",
+      "views": [
+        "job_111_<b>192.</b>0._2_.8<br><b>111</b>",
+        "job_111_192.0._2_.8111",
+        "job_111_192.0._2_.8 111",
+        "job111<b>192.</b>0.2.8<br><b>111</b>",
+        "job111192.0.2.8111",
+        "job111192.0.2.8 111",
+        "job111<b>192.0.2.8111",
+        "job_111<b>192.</b>0.2.8<br><b>111</b>",
+        "job_111_192.0.2.8111",
+        "job_111_192.0.2.8 111",
+        "job_111192.0.2.8111",
+        "job_111<b>192.0.2.8111",
+        "job_111192.0.2.8 111"
+      ],
+      "ip_hits": [
+        "job_111_192.0.2.8 111"
+      ]
+    },
+    "code_label": {
+      "html": "<p>job_111_<code>2001:d</code>b8:0:0:0:0:0:<em>7</em></p>",
+      "views": [
+        "job_111_`2001:d`b8:0:0:0:0:0:_7_",
+        "job1112001:db8:0:0:0:0:0:7",
+        "job_111`2001:d`b8:0:0:0:0:0:7",
+        "job_111_2001:db8:0:0:0:0:0:_7_",
+        "job111`2001:d`b8:0:0:0:0:0:7",
+        "job_1112001:db8:0:0:0:0:0:7"
+      ],
+      "ip_hits": [],
+      "extra_order_detects": "job_111_2001:db8:0:0:0:0:0:7"
+    },
+    "strike_label": {
+      "html": "<p>job_111_<s>2001:d</s>b8:0:0:0:0:0:<em>7</em></p>",
+      "views": [
+        "job_111_~~2001:d~~b8:0:0:0:0:0:_7_",
+        "job1112001:db8:0:0:0:0:0:7",
+        "job_111~~2001:d~~b8:0:0:0:0:0:7",
+        "job_111_2001:db8:0:0:0:0:0:_7_",
+        "job111~~2001:d~~b8:0:0:0:0:0:7",
+        "job_1112001:db8:0:0:0:0:0:7"
+      ],
+      "ip_hits": [],
+      "extra_order_detects": "job_111_2001:db8:0:0:0:0:0:7"
+    },
+    "metadata": {
+      "html": "<p>111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8</p>",
+      "views": [
+        "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8",
+        "111192.0.2.8",
+        "111 192.0. 2.8"
+      ],
+      "ip_hits": []
+    },
+    "hgroup": {
+      "html": "<p><hgroup>111</hgroup><hgroup>192.0.<b>2.8</b></hgroup></p>",
+      "views": [
+        "<hgroup>111</hgroup><hgroup>192.0.<b>2.8</b></hgroup>",
+        "111192.0.2.8"
+      ],
+      "ip_hits": []
+    },
+    "entity": {
+      "html": "<p>111<br>192.0.<b>2.8</b></p>",
+      "views": [
+        "111<br>192.0.<b>2&period;8</b>",
+        "111192.0.2&period;8",
+        "111<br>192.0.2&period;8",
+        "111 192.0.2&period;8"
+      ],
+      "ip_hits": []
+    },
+    "plain_link": {
+      "html": "<p>111<br><a href=\"https://example.invalid\">192.0.</a>2.8</p>",
+      "views": [
+        "111<br>[192.0.](https://example.invalid)2.8",
+        "111[192.0.](https://example.invalid)2.8",
+        "111 [192.0.](https://example.invalid)2.8"
+      ],
+      "ip_hits": []
+    },
+    "split_numbers": {
+      "html": "<p>111<br>192.0.<br>2.8</p>",
+      "views": [
+        "111<br>192.0.<br>2.8",
+        "111192.0.2.8",
+        "111<br>192.0.2.8",
+        "111 192.0. 2.8"
+      ],
+      "ip_hits": [
+        "111<br>192.0.2.8"
+      ]
+    },
+    "literal_underscore": {
+      "html": "<p>111<br><b>192.0.</b>_2.8</p>",
+      "views": [
+        "111<br><b>192.0.</b>_2.8",
+        "111192.0._2.8",
+        "111 192.0._2.8",
+        "111<br><b>192.0.</b>2.8",
+        "111192.0.2.8",
+        "111 192.0.2.8"
+      ],
+      "ip_hits": [
+        "111 192.0.2.8"
+      ]
+    }
+  },
+  "cases": {
+    "break_prefix": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_bold": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>192.0.<b>2.8</b></td></tr></table>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_user": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>IBB<b>TEST</b>USER</td></tr></table>",
+      "rc": 1,
+      "result": "account",
+      "actual_input_at_local_origin": false
+    },
+    "table_host": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>IBB<b>TEST</b>LOGIN</td></tr></table>",
+      "rc": 1,
+      "result": "host",
+      "actual_input_at_local_origin": false
+    },
+    "tag_break": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<span>111</span><br>192.0.<strong>2.8</strong>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "md_full_v6": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_2001:d**b**8:0:0:0:0:0:_7_",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_clean": {
+      "job": "gbrlx110",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>ready <b>now</b></td></tr></table>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "break_clean": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>done</b>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "clean_r1": {
+      "job": "gbrlx010r1",
+      "target": "02_open_relax_r1.err",
+      "input": "111<br><b>192.0.</b><br>2.8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "inline_name": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<pre-x><b>192.0.</b>2.8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "cells_110": {
+      "job": "gbrlx110",
+      "target": "03_gb_relax.err",
+      "input": "111</div><DIV class=\"row\"><b>192.0.</b>2.8</DIV>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "cells_r1": {
+      "job": "gbrlx010r1",
+      "target": "02_open_relax_r1.err",
+      "input": "111<br><!--9--><b>192.0.</b>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "inline_wbr": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b><wbr>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "base_present": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_<b>192.</b>0._2_.8<br><b>111</b>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "mutant_no_base": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_<b>192.</b>0._2_.8<br><b>111</b>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "code_label": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_`2001:d`b8:0:0:0:0:0:_7_",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "code_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "job_111_`2001:d`b8:0:0:0:0:0:_7_.log",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true,
+      "post_push_check": "reader rejected RAW_SHA256SUMS line format"
+    },
+    "clean_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "notes(1).log",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true,
+      "post_push_check": "reader rejected RAW_SHA256SUMS line format"
+    },
+    "strike_label": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_~~2001:d~~b8:0:0:0:0:0:_7_",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "metadata": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "hgroup": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<hgroup>111</hgroup><hgroup>192.0.<b>2.8</b></hgroup>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "entity": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>192.0.<b>2&period;8</b>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "plain_link": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>[192.0.](https://example.invalid)2.8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "split_numbers": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>192.0.<br>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "literal_underscore": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b>_2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    }
+  }
+}

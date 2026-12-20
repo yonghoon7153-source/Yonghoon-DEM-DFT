@@ -1,0 +1,43 @@
+GS   4a09b2d70   오프라인 재확인 결과
+기준 파일 40개의 SHA-256은 target_pins.json, 문서 bash 블록 9개는 blocks.json에 수록했습니다.
+수치는 시험 개수입니다. 입력이나 실제 실행 결과를 묶지 않았습니다.
+
+배포 시험 (별도 시험 사본)
+Python 3.11.14 및 3.12.3 각각
+  test_stage2_fetch_block_v2.sh          283/283  rc 0
+  test_gbrlx111_preserve_block.sh         16/16   rc 0
+  test_gbrlx010_rerun_e2e.sh              79/79   rc 0
+theta_v1_kgy_pins.py --selftest           52/52   rc 0
+theta_v1_kgy_pins.py --check                     rc 0
+생성기 --write 및 --check (추가 사본)          모두 rc 0, 문서 바이트 동일
+
+공유 WSL 첫 실행
+  precheck 22/34, theta 블록 375/376 (k49), 러너 166/201.
+  precheck가 PID 격리 불가 경고를 내고 정상 사례에 pw.x 이름 등 2개가 추가로 보였습니다.
+  러너 c36b 등에서도 실행 중 판정이 개입했습니다. k49까지 같은 원인이라고 확정하지 않았습니다.
+  보조 진단 J/pre_session.py에서 pgrep을 자체 세션에 한정하면 34/34, 변이 25/25였습니다.
+
+별도 사용자·PID 이름공간, 접근권한 우회 capability 제거, 배포 시험 본문 무변경
+  theta 블록 k49 인접 부분시험             24/24   rc 0
+  test_theta_v1_kgy_precheck.sh           34/34   rc 0
+  J/gpu_run.py                            21 사례 rc 0 (CPU 모의, 판정 세부는 JSON)
+  run_gb_theta_uma_kgy.sh --selftest      201/201  rc 0
+  test_theta_v1_kgy_block.sh             376/376  rc 0
+  test_theta_v1_kgy_precheck.sh --mutate  25/25 변이 검출 rc 0
+
+독립 추가 시험 일부
+  A/gs_stage2.json   모의 로컬 Git 25건(변이 1건 포함), 경계 이름 검사 640건.
+  B/bytecheck.json   단일 바이트 256종. B/gpu_gate.json은 현행과 상한만 30으로 되돌린 복사본을 대조.
+  B/precheck.json    체크 표시, §2·§4 이력 조건과 러너 중복 검사 각각의 통과 여부.
+  C/gs_c.json        §4 모의 37건과 §5 셸 28건. C/focus.json은 추가 §4 모의 30건.
+  C/judge_real.json  가상 봉인과 복사한 실제 판독 코드의 양성·음성 6건.
+  C/replay.json      검사기만 메모리에서 바꾼 시범 대조. 운영 코드가 고쳐졌다는 뜻은 아님.
+  J/versions.json    판본과 개정 6, 입력과 판독 기준, 별도 사본의 핀 재생성.
+  J/link_checks.json links 함수만 3회 중앙값 측정. 전체 수집 시간의 추정치는 아님.
+
+한계
+  실물 V1 봉인, 장비 이력 및 과학 출력은 읽지 않았습니다. 생산 계산, 실서버 전송, 잡 제출 0건.
+  대규모 실로그 검사 및 사전 점검 외의 전체 변이 집합은 반복하지 않았습니다.
+  GR 반례는 고정 시험 및 별도 합성 입력으로 검증했습니다. 구판 증거 전체를 그대로 실행하지 않았습니다.
+  배포 시험 일부는 과거 버전 Git 객체를 요구합니다. 검증 시 이력 blob을 오프라인 임시 사본에 제공했습니다.
+  검토용 디렉터리·호스트·계정 정보가 담길 수 있는 원본 로그는 제외했습니다.

@@ -1,0 +1,90 @@
+{
+  "byte_probes_passed": 256,
+  "roundtrip": {
+    "empty": true,
+    "blank": true,
+    "all_printable": true,
+    "repeated": true,
+    "literal": true
+  },
+  "missing": {
+    "rc": 1,
+    "cleared": true
+  },
+  "directory": {
+    "rc": 1,
+    "cleared": true
+  },
+  "processes_41_normal_old": {
+    "input_bytes": 410,
+    "read_rc": 0,
+    "output_bytes": 410,
+    "warning": false,
+    "heredoc_error": false,
+    "gate_rc": 1,
+    "empty_claim": false
+  },
+  "processes_41_limited_old": {
+    "input_bytes": 410,
+    "read_rc": 0,
+    "output_bytes": 0,
+    "warning": true,
+    "heredoc_error": true,
+    "gate_rc": 0,
+    "empty_claim": true
+  },
+  "processes_41_limited": {
+    "input_bytes": 410,
+    "read_rc": 1,
+    "output_bytes": 0,
+    "warning": true,
+    "heredoc_error": true,
+    "gate_rc": 1,
+    "empty_claim": false
+  },
+  "processes_41_normal": {
+    "input_bytes": 410,
+    "read_rc": 0,
+    "output_bytes": 410,
+    "warning": false,
+    "heredoc_error": false,
+    "gate_rc": 1,
+    "empty_claim": false
+  },
+  "processes_2401_normal_old": {
+    "input_bytes": 24010,
+    "read_rc": 0,
+    "output_bytes": 24010,
+    "warning": false,
+    "heredoc_error": false,
+    "gate_rc": 1,
+    "empty_claim": false
+  },
+  "processes_2401_limited_old": {
+    "input_bytes": 24010,
+    "read_rc": 0,
+    "output_bytes": 0,
+    "warning": true,
+    "heredoc_error": true,
+    "gate_rc": 0,
+    "empty_claim": true
+  },
+  "processes_2401_limited": {
+    "input_bytes": 24010,
+    "read_rc": 1,
+    "output_bytes": 0,
+    "warning": true,
+    "heredoc_error": true,
+    "gate_rc": 1,
+    "empty_claim": false
+  },
+  "processes_2401_normal": {
+    "input_bytes": 24010,
+    "read_rc": 0,
+    "output_bytes": 24010,
+    "warning": false,
+    "heredoc_error": false,
+    "gate_rc": 1,
+    "empty_claim": false
+  }
+}

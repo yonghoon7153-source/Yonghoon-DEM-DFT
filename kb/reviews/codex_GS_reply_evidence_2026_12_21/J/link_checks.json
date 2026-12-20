@@ -1,0 +1,396 @@
+{
+  "stage2": {
+    "total": 64,
+    "distinct": 64,
+    "sorted_sha256": "8f296fb70bd8a8aef067eb2ffa3bc1e04da1c9111505ba33598d128f2e3f1b2f"
+  },
+  "theta": {
+    "total": 64,
+    "distinct": 64,
+    "sorted_sha256": "8f296fb70bd8a8aef067eb2ffa3bc1e04da1c9111505ba33598d128f2e3f1b2f"
+  },
+  "samples": {
+    "balanced": {
+      "source": "peer [192.0.](https://example.invalid/v(1))2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "title": {
+      "source": "peer [192.0.](https://example.invalid/v(1) \"a)\")2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "escaped": {
+      "source": "peer [192.0.](https://example.invalid/a\\)b)2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "empty_text": {
+      "source": "peer 192.0.[](https://example.invalid/v(1))2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "image": {
+      "source": "peer 192.0.![logo](https://example.invalid/image.png)2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.logo2.8"
+    },
+    "angle": {
+      "source": "peer [192.0.](<./v)1>)2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "endpoint": {
+      "source": "peer [192.0.](example.invalid/(((((((((((((((((((((((((((((((()))))))))))))))))))))))))))))))))2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "depth_33": {
+      "source": "[label](example.invalid/((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))",
+      "stage2_flag": false,
+      "rendered_text": "[label](example.invalid/((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))",
+      "theta_rc": 1,
+      "unresolved": true,
+      "unwrapped": "[label](example.invalid/((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))"
+    },
+    "unclosed": {
+      "source": "event [t](pending",
+      "stage2_flag": false,
+      "rendered_text": "event [t](pending",
+      "theta_rc": 1,
+      "unresolved": true,
+      "unwrapped": "event [t](pending"
+    },
+    "closed": {
+      "source": "start [a](example.invalid/r(1)) done",
+      "stage2_flag": false,
+      "rendered_text": "start a done",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "start a done"
+    },
+    "normal_home": {
+      "source": "the files are in ~/work/run",
+      "stage2_flag": false,
+      "rendered_text": "the files are in ~/work/run",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "the files are in ~/work/run"
+    },
+    "tilde": {
+      "source": "peer 192.0.~2.8~",
+      "stage2_flag": true,
+      "rendered_text": "peer 192.0.~2.8~",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.~2.8~"
+    },
+    "esc_tilde": {
+      "source": "peer 192.0.&#126;2.8&#126;",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.~2.8~",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.&#126;2.8&#126;"
+    },
+    "wrapped": {
+      "source": "peer [192.0.](example.invalid/a\n\"title\")2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "example_link_in_title": {
+      "source": "peer [192.0.](example.invalid \"try [x](v(1))\")2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer [192.0.](example.invalid \"try x\")2.8"
+    },
+    "term": {
+      "source": "peer [192.0.]\u001b[31m(example.invalid/x(1))2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer [192.0.]\u001b[31m(example.invalid/x(1))2.8",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "peer [192.0.]\u001b[31m(example.invalid/x(1))2.8"
+    },
+    "md_inline": {
+      "source": "peer 192.0.[2](example.invalid/v(1)).8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "formatted_label": {
+      "source": "job_111_192.0._2.8_",
+      "stage2_flag": true,
+      "rendered_text": "job_111_192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "job_111_192.0._2.8_"
+    },
+    "markup_span": {
+      "source": "111<br><b>192.0.</b><span>2.8</span>",
+      "stage2_flag": true,
+      "rendered_text": "111 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "111<br><b>192.0.</b><span>2.8</span>"
+    },
+    "normal_label": {
+      "source": "111<br><b>task</b>",
+      "stage2_flag": false,
+      "rendered_text": "111 task",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "111<br><b>task</b>"
+    },
+    "br_stop": {
+      "source": "111<br><b>192.0.</b>2.8",
+      "stage2_flag": true,
+      "rendered_text": "111 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "111<br><b>192.0.</b>2.8"
+    },
+    "tilde_home": {
+      "source": "~/work/line1|~/work/line2",
+      "stage2_flag": false,
+      "rendered_text": "~/work/line1|~/work/line2",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "~/work/line1|~/work/line2"
+    },
+    "br_no_proc": {
+      "source": "job [1] (no file)",
+      "stage2_flag": false,
+      "rendered_text": "job [1] (no file)",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "job [1] (no file)"
+    },
+    "hidden_between": {
+      "source": "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8",
+      "stage2_flag": false,
+      "rendered_text": "111 192.0.2.8",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8"
+    },
+    "hidden_base": {
+      "source": "111<br><b>192.0.</b><base>2.8",
+      "stage2_flag": false,
+      "rendered_text": "111 192.0.2.8",
+      "theta_rc": 0,
+      "unresolved": false,
+      "unwrapped": "111<br><b>192.0.</b><base>2.8"
+    },
+    "split_escape": {
+      "source": "[192.0.](<a)>)2.8",
+      "stage2_flag": false,
+      "rendered_text": "192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "192.0.2.8"
+    },
+    "escaped_before": {
+      "source": "peer \\[192.0.](example.invalid/r(1))2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer [192.0.](example.invalid/r(1))2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer \\192.0.2.8"
+    },
+    "multi": {
+      "source": "peer [192.0.](v1)[2.8](v2)",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    },
+    "angle_inside": {
+      "source": "peer [192.0.](<a(b>)2.8",
+      "stage2_flag": false,
+      "rendered_text": "peer 192.0.2.8",
+      "theta_rc": 1,
+      "unresolved": false,
+      "unwrapped": "peer 192.0.2.8"
+    }
+  },
+  "scaling": {
+    "nested": [
+      [
+        128,
+        640,
+        33,
+        true,
+        0.001047
+      ],
+      [
+        256,
+        1280,
+        33,
+        true,
+        0.002094
+      ],
+      [
+        512,
+        2560,
+        33,
+        true,
+        0.00437
+      ],
+      [
+        1024,
+        5120,
+        33,
+        true,
+        0.009638
+      ],
+      [
+        2048,
+        10240,
+        33,
+        true,
+        0.018092
+      ]
+    ],
+    "unclosed": [
+      [
+        128,
+        512,
+        0,
+        true,
+        0.000908
+      ],
+      [
+        256,
+        1024,
+        0,
+        true,
+        0.002006
+      ],
+      [
+        512,
+        2048,
+        0,
+        true,
+        0.006767
+      ],
+      [
+        1024,
+        4096,
+        0,
+        true,
+        0.011541
+      ],
+      [
+        2048,
+        8192,
+        0,
+        true,
+        0.017708
+      ]
+    ],
+    "siblings": [
+      [
+        128,
+        1152,
+        128,
+        false,
+        0.000185
+      ],
+      [
+        256,
+        2304,
+        256,
+        false,
+        0.000367
+      ],
+      [
+        512,
+        4608,
+        512,
+        false,
+        0.000753
+      ],
+      [
+        1024,
+        9216,
+        1024,
+        false,
+        0.001467
+      ],
+      [
+        2048,
+        18432,
+        2048,
+        false,
+        0.003181
+      ]
+    ],
+    "close_at_end": [
+      [
+        128,
+        897,
+        128,
+        false,
+        0.000131
+      ],
+      [
+        256,
+        1793,
+        256,
+        false,
+        0.00026
+      ],
+      [
+        512,
+        3585,
+        512,
+        false,
+        0.00049
+      ],
+      [
+        1024,
+        7169,
+        1024,
+        false,
+        0.001001
+      ],
+      [
+        2048,
+        14337,
+        2048,
+        false,
+        0.00205
+      ]
+    ]
+  }
+}
