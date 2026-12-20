@@ -222,7 +222,7 @@ Table S1 106종 전수에서 `|ΔE_rxt(반충 NCM)| > |ΔE_rxt(만충 NCM)|`인 
 ---
 
 ## 5. DFT/계산 방법 ★ (Experimental Procedures 전문 요약)
-- **code/셋업**: VASP + PAW. **GGA(PBE)/GGA+U 혼합 스킴**(rotationally invariant Hubbard; Jain 2011 혼합 보정) = MP 계열 표준. **ecut 520 eV**, k-grid **≥ 500/n_atom**. "Similar datasets available online as part of the Materials Project" — 즉 **자체(내부) DFT DB**(ICSD 구조 + data-mined 치환 신조성 [Hautier 2010])이며 MP 공개판과 동세대. MP 버전 번호는 명시 없음(2018년 무렵 세대).
+- **code/셋업**: VASP + PAW. **GGA(PBE)/GGA+U 혼합 스킴**(rotationally invariant Hubbard; Jain 2011 혼합 보정) = MP 계열 표준. **ecut 520 eV**, k-grid **≥ 500/n_atom**. "Similar datasets available online as part of the Materials Project" — 즉 **자체(내부) DFT DB**(ICSD 구조 + data-mined 치환 신조성 [Hautier 2010])이며 MP 공개판과 동세대. MP 버전 번호는 명시 없음(2018년 무렵 세대). (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21)
 - **상안정 (Filter 2)**: 조성 화학공간의 0 K convex hull(**pymatgen**)에서 E_hull 산출; <5 meV/atom 통과. hull 위 상은 "가장 가까운 hull 상(Gibbs triangle)으로 분해한다"는 표준 해석.
 - **ESW (Filter 3)** — [Zhu15]와 동일 construction (refs 18, 30, 35):
   - Eq 1: `Φ[c, μ_Li] = E[c] − n_Li[c]·μ_Li` (grand potential)

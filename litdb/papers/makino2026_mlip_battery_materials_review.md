@@ -532,7 +532,7 @@ D3 분산보정은 **5계 중 4계에서 개선, Cu-BTC 에서는 악화**시켰
 | **5** | **Du H. et al., "Assessment and Application of uMLIP in Solid-State Electrolyte Research"** (2025, *ACS Mater. Lett.*) = SI #125 | 제목 그대로 **uMLIP 을 SE 에서 평가**한 편. 우리 축 정면 | `10.1021/acsmaterialslett.5c00336` |
 | **6** | **Lee J. et al., "Disorder-Dependent Li Diffusion in Li₆PS₅Cl Investigated by MLIP"** (2024, *ACS AMI* 16, 46442) = ref 180 / SI #49 (서울대 한승우 그룹) | **우리 물질 + 우리 무질서 축**. 본문이 *"무질서와 σ 의 비단조 관계를 상온에서 직접 평가"* 라고 소개 | `10.1021/acsami.4c08865` |
 | **7** | **Chen J. et al., "Insights into the Atomic Mechanism of Li Diffusion in Li₆PS₅Cl via a MLIP"** (2025, *Chem. Mater.* 37, 591) = ref 181 / SI #98 | 위와 짝. 같은 계, B1 계열 | `10.1021/acs.chemmater.4c01152` |
-| **8** | **Ou Y. et al., "Atomistic modeling of bulk and grain boundary diffusion in Li₆PS₅Cl using MLIP"** (2024, *PRM* 8, 115407) = SI #63 | **입계 확산** — 우리가 못 하는 축. `_pending_index_ou2026_…` 와 같은 그룹 | `10.1103/PhysRevMaterials.8.115407` |
+| **8** | **Ou Y. et al., "Atomistic modeling of bulk and grain boundary diffusion in Li₆PS₅Cl using MLIP"** (2024, *PRM* 8, 115407) = SI #63 | **입계 확산** — 우리가 못 하는 축. `_pending_index_ou2026_…` 와 같은 그룹 | `10.1103/PhysRevMaterials.8.115407` → 카드 있음 (2026-12-21): `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` (§J-126) |
 | 9 | Yan & Zhu, *Impact of Li Nonstoichiometry on Ionic Diffusion in Tetragonal LLZO* (2024, *Chem. Mater.* 36, 11551) = ref 179 | `Fig. 9c` 10자릿수 그림의 원전 | — |
 | 10 | Lee H.-J. et al., *Lithium Localization by Anions in Argyrodite SE from ML-based Simulations* (2024, *AEM*) = SI #57 | 아지로다이트 국재화 | `10.1002/aenm.202402396` |
 

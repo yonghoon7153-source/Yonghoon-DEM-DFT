@@ -209,7 +209,7 @@ MatterGen (확산 생성모형) 에 **Ehull 하나만 조건**으로 걸어 일�
 - Ehull ≤ **0.02 eV/atom** · 그 뒤 **O · H 함유 제외** (산화물 · 수산화물 이차상이 금속–O 결합을 키우고 F⁻ 이동도를 낮춘다는 논리, ref 11).
 
 ### 4d. 자성 재평가 (최종 5 종만)
-- 스핀편극 **PBE+U_eff** (Dudarev, ref 45) · **U_eff = 6.2 eV (Ni 3d, MP 관례)** · NM / FM / AFM 비교 · NiF₂ 는 짝수 Ni 슈퍼셀.
+- 스핀편극 **PBE+U_eff** (Dudarev, ref 45) · **U_eff = 6.2 eV (Ni 3d, MP 관례)** · NM / FM / AFM 비교 · NiF₂ 는 짝수 Ni 슈퍼셀. (Ni 6.2 = MP 기본값 · 인쇄된 출처 예: `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo` Table I · II · 2026-12-21)
 - *"these calculations establish the preferred magnetic ordering and were **not propagated** to the screening-stage descriptors"* — 띠 끝 · 탄성 · 계면 서술자는 비스핀값 그대로. 스핀편극 상태에서 재이완했는지 n/a.
 
 ### 4e. 탄성 · 대칭

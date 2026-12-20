@@ -23,7 +23,7 @@
 > 자금: Harvard Climate Change Solutions Fund · Dean's Competitive Fund for Promising Scholarship · Harvard Data Science Initiative Competitive Research Fund · **Nissan USA** · **LG Energy Solution**. 계산 자원: Harvard Odyssey · XSEDE. 이해상충 없음 (신고).
 > 코드 · 자료 공개: **적힌 곳이 없다** (8 만 점 HT 자료 · 학습된 모형 · 합성한 유리의 실제 조성 어느 것도).
 > 🎤 **관련 발표**: 해당 없음 — `litdb/talks/` 전체와 인입 대기열 (`lee2026_skku_mlip_materials_design.md`) 을 'Fitzhugh · constrained ensemble · 4574' 로 찾았고 이 논문은 없다.
-> 계보: Xin Li 그룹 구속 앙상블 연작의 **계면판**이다. 벌크 SE 판 = 이 논문 refs 11–13 (Fitzhugh *J. Mater. Chem. A* 7, 23604 (2019) · Wu *Nat. Commun.* 9, 4037 (2018) · Fitzhugh *Small* 15, 1901470 (2019) — litdb 미보유). 유사상 (pseudo-phase) HT 의 전편 = ref 9 → `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` (목록 122). Li 금속 쪽 (E_hull, K\*) 판 = `wang2022_two_parameter_space_dendrite_constriction` (목록 120). Cl 함량 계열에 같은 틀을 쓴 후속 = `gilgonzalez2022_synergistic_cl_constricted_esw`. (120 · 122 의 slug 는 `litdb/pdf_map.tsv` 에 등록된 이름이고 digest 는 같은 날 따로 쓰였다.)
+> 계보: Xin Li 그룹 구속 앙상블 연작의 **계면판**이다. 벌크 SE 판 = 이 논문 refs 11–13 (Fitzhugh *J. Mater. Chem. A* 7, 23604 (2019) · Wu *Nat. Commun.* 9, 4037 (2018) · Fitzhugh *Small* 15, 1901470 (2019) — litdb 미보유). 유사상 (pseudo-phase) HT 의 전편 = ref 9 → `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` (목록 122). Li 금속 쪽 (E_hull, K\*) 판 = `wang2022_two_parameter_space_dendrite_constriction` (목록 120). Cl 함량 계열에 같은 틀을 쓴 후속 = `gilgonzalez2022_synergistic_cl_constricted_esw`. (120 · 122 의 slug 는 `litdb/pdf_map.tsv` 에 등록된 이름이고 digest 는 같은 날 따로 쓰였다.) (2026-12-21: Wu 2018 카드 있음 — `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116))
 > 이 논문을 인용한 litdb 편: `park2026_ml_framework_stable_interfaces_assb` (그 논문 ref 25 · digest 의 '읽을 것' 4 번) · `wang2025_ai_ecosystems_electrolyte_interface_ssb` (그 리뷰 ref 136 · digest §10f 가 옮긴 리뷰 그림 8 의 세 국면 · 결정트리 도식이 이 논문 `Fig. 1d` · `Fig. 2` 내용이다).
 
 ---
@@ -538,7 +538,7 @@ K_crit 비 = (G₀ 비) ÷ (ΔV 비).
 - **④ 조성 '설계' 는 만들 수 있는 조성 안에서.** 전구체 혼합으로 닿는 조성만 후보로 두면 §6.7 의 문제가 생기지 않는다. 우리 cascade 설계는 전구체 기반이라 이 조건을 이미 지킨다 — 유지한다.
 - **⑤ 대리모형에 대고 최적화하지 않는다 — 한다면 직접 계산으로 되짚는다.** 조성만 넣는 나무 모형은 계단 함수라, 최적화가 분기 문턱 (F ≈ 0.096) 을 넘는 쪽으로 가고 미량의 Pb · Sb · K · H 같은 답을 낸다. 이 논문은 child 의 K_crit 를 구속 앙상블로 직접 계산해 확인한 적이 없다.
 - **⑥ 실험 쪽에 제안할 대조 셀 꼴.** SE + 탄소 복합 '양극' 의 느린 CV (0.1 mV/s) 로 SE 분해 전류를 재는 방식은 그대로 쓸 만하다. 이 논문에서 빠진 것 = **'유리 + 탄소 (LGPS 없음)' 대조** · 반복 셀 · 실제 합성 조성 · 압력을 바꾼 계열. 넷이 있어야 프리피크의 귀속과 구속의 효과를 가를 수 있다.
-- **⑦ 부피 회계의 원전은 refs 11–13 이다.** Li 를 부피에 세는지 · 휘발성 산물을 어떻게 두는지는 Fitzhugh *J. Mater. Chem. A* 7, 23604 (2019) · Wu *Nat. Commun.* 9, 4037 (2018) · Fitzhugh *Small* 15, 1901470 (2019) 본문에 있을 것이다 (litdb 미보유). 보고서 B-② '회계 행렬' 을 쓰려면 그 셋 중 하나는 본문으로 열어야 한다.
+- **⑦ 부피 회계의 원전은 refs 11–13 이다.** Li 를 부피에 세는지 · 휘발성 산물을 어떻게 두는지는 Fitzhugh *J. Mater. Chem. A* 7, 23604 (2019) · Wu *Nat. Commun.* 9, 4037 (2018) · Fitzhugh *Small* 15, 1901470 (2019) 본문에 있을 것이다 (litdb 미보유). 보고서 B-② '회계 행렬' 을 쓰려면 그 셋 중 하나는 본문으로 열어야 한다. (2026-12-21: Wu 2018 카드 있음 — `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116))
 
 ---
 

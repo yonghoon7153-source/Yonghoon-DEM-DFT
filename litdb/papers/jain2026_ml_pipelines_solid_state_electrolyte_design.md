@@ -198,7 +198,7 @@ CMR/C2DB/QPOD · Materials Cloud(AiiDA provenance) · **COD >520,000 구조** ·
 | 데이터셋 | 규모 | 내용 |
 |---|---|---|
 | **LiIon** [ref 87 = Hargreaves 2023] | **820 entries / 214 문헌** · **403 unique 조성**이 실온 근처 σ 보유 | 조성 + 구조라벨(garnet·LISICON…) + AC 임피던스 σ(온도 명기). **CrabNet 고/저 전도 분류기 학습에 사용** |
-| **OBELiX** [ref 88 = Therrien 2025, arXiv 2502.14234] | **~600** 합성 SE | 실험 실온 σ + 조성 + 공간군 + 격자상수, **약 절반은 CIF 완비**. **ML 벤치마크 목적으로 설계** |
+| **OBELiX** [ref 88 = Therrien 2025, arXiv 2502.14234] | **~600** 합성 SE | 실험 실온 σ + 조성 + 공간군 + 격자상수, **약 절반은 CIF 완비**. **ML 벤치마크 목적으로 설계** → 카드 있음 (2026-12-21, 정식본 *Digital Discovery* 5, 910): `therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark` (§J-127) |
 | 문헌 마이닝 [ref 90 = Shon & Min 2023] | **>4,000 σ 측정 / ~1,500 논문** | NLP 추출. 이질성·조건 불일치·추출 정확도 문제 |
 
 **데이터 난제 (§3.1.3 + Table 3)** [리뷰 주장]: 실온 σ 희소 · 이질성(계산 vs 실험, 프로토콜 차이, 포맷 차이) ·

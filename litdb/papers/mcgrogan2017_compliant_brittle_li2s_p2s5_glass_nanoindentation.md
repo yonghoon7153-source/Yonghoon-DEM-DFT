@@ -370,7 +370,7 @@ Li₂S + P₂S₅ (70 : 30) → 앰플 750 °C 2 h → 얼음물 급랭 (유리 
 ## 12. 참고문헌 — 우리가 더 볼 것 (원문 목록 서지 그대로 + 이유 한 줄)
 | 번호 | 서지 (원문 목록 그대로) | 왜 |
 |---|---|---|
-| [8] | A. Sakuda, A. Hayashi, Y. Takigawa, K. Higashi, M. Tatsumisago, J. Ceram. Soc. Japan 2013, 121, 946. | ★ ν 0.3 (E · G 환산의 가정) 과 서론 "~20 GPa" 의 출처 — 정본 `sakuda2013_…` (Sci. Rep.) 와 **다른 논문** · 카드 없음 |
+| [8] | A. Sakuda, A. Hayashi, Y. Takigawa, K. Higashi, M. Tatsumisago, J. Ceram. Soc. Japan 2013, 121, 946. | ★ ν 0.3 (E · G 환산의 가정) 과 서론 "~20 GPa" 의 출처 — 정본 `sakuda2013_…` (Sci. Rep.) 와 **다른 논문** · 카드 없음 → **카드 있음 (2026-12-21)**: `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` |
 | [12] | G. R. Anstis, P. Chantikul, B. R. Lawn, D. B. Marshall, J. Am. Ceram. Soc. 1981, 64, 533. | ★ 식 (4) · k 0.016 의 원전 (적용 조건 · 균열 꼴) — 카드 없음 |
 | [19] | J. G. Swallow, W. H. Woodford, F. P. McGrogan, N. Ferralis, Y.-M. Chiang, K. J. Van Vliet, J. Electrochem. Soc. 2014, 161, F3084. | 그림 4 의 LiCoO₂ E 178 · H 8.3 · K 0.94 → 0.25 (탈리튬) — 활물질 파괴 (R7) · 카드 없음 (stallard2022 · xu2017 이 인용만) |
 | [33] | M. Qu, W. H. Woodford, J. M. Maloney, W. C. Carter, Y.-M. Chiang, K. J. Van Vliet, Adv. Energy Mater. 2012, 2, 940. | 팝인으로 Li 삽입 전극의 파괴 인성을 재는 법 (이 논문이 SE 에서 시도했다가 못 쓴 방법) — 카드 없음 |

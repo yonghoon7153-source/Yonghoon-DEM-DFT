@@ -398,7 +398,7 @@ CGMD 습식 제조 (LAMMPS · 슬러리 → 건조 (탄소-바인더-용매 영�
 | [39] | H. Hanyu, Y. Bai, S. Benz, T. Weintraut, S. Wang, A. Henss, D. Raabe, J. Janek, Adv. Mater. 2025, 37, 2415006. | 표 1 의 2D 위상장 · 소성 Yes (실리콘) — 질문 g · l | 없음 |
 | [42] | M. Alabdali, F. M. Zanotto, B. Notredame, V. Viallet, V. Seznec, A. A. Franco, Batteries Supercaps 2025, 8, e202400709. | CGMD 제조 모의 (구조 사슬) — 질문 h | 없음 |
 | [S4] | McGrogan, F.P.; Swamy, T.; Bishop, S.R.; Eggleton, E.; Porz, L.; Chen, X.; Chiang, Y.; Van Vliet, K.J. … Adv. Energy Mater. 2017, 7, 1602011 | SE E 의 원전 (유리) | `mcgrogan2017_compliant_brittle_li2s_p2s5_glass_nanoindentation` |
-| [S5] | Sakuda, A.; Hayashi, A.; Takigawa, Y.; Higashi, K.; Tatsumisago, M. … J. Ceram. Soc. Jpn. 2013, 121, 946–949 | SE ν 의 원전 (유리) | 없음 (wishlist 에 이미 있음) |
+| [S5] | Sakuda, A.; Hayashi, A.; Takigawa, Y.; Higashi, K.; Tatsumisago, M. … J. Ceram. Soc. Jpn. 2013, 121, 946–949 | SE ν 의 원전 (유리) | 없음 (wishlist 에 이미 있음) → **카드 있음 (2026-12-21)**: `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` (ν 0.31 / 0.29 · 18.5 GPa 행은 이 논문에 없음 — McGrogan 값) |
 | [S6] | Sun, H.; Zhao, K. … J. Phys. Chem. C 2017, 121, 6002–6010 | NMC811 E 175 GPa 원전 (DFT) | 없음 (wishlist 에 이미 있음) |
 | [S8] | Xu, R.; Sun, H.; Vasconcelos, L.S. de; Zhao, K. … J. Electrochem. Soc. 2017, 164, A3333 | NMC ν | `xu2017_nmc532_nanoindentation_modulus_hardness_toughness` |
 | [S3] | Schmidt, C.P.; Sinzig, S.; Gravemeier, V.; Wall, W.A. … Comput. Methods Appl. Mech. Eng. 2023, 417, 116468 | 3D FE 전기화학 + 고체역학 (ρ · 접촉 저항 출처) | 없음 (wishlist 에 이미 있음) |

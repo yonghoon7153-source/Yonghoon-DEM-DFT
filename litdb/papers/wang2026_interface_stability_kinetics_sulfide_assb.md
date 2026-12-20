@@ -321,7 +321,7 @@ a-Li_xSi/Li₆PS₅Cl 한 계에 AIMD 를 붙여 계면상의 Li 이동 장벽(0
 | 코드 | **VASP** (PAW) | SI refs 3–8 |
 | 범함수 | **PBE-GGA** + **GGA+U** | 전이금속 계에 U. ⛔ **U 값이 SI 어디에도 없다** — MP 프로토콜 승계로만 서술 |
 | vdW 보정 | ⛔ **없음** (언급 자체가 없다) | |
-| 에너지 보정 | **MP 프로토콜**(Wang 2006 산화물 GGA+U 보정 + Jain 2011 GGA/GGA+U 혼합) | SI refs 10–11 |
+| 에너지 보정 | **MP 프로토콜**(Wang 2006 산화물 GGA+U 보정 + Jain 2011 GGA/GGA+U 혼합) | SI refs 10–11 (Jain 2011 카드: `jain2011_formation_enthalpies_mixing_gga_ggau_calibration` · 2026-12-21) |
 | cutoff / k-mesh (열역학) | **"MP 와 일치하도록"** — 구체값 없음 | ⚠ 재현 불가 지점 |
 | cutoff (슬랩·계면) | **520 eV** | Gaussian smearing **0.05 eV** |
 | SCF 수렴 | **1×10⁻⁵ eV** | 슬랩·계면 |
