@@ -306,6 +306,14 @@
    "DEM 논문/01. Integration of DEM-based microstructure generation with FEM and RNM simulations for evaluating ionic conductivity in composite cathodes of all-solid-state batteries.pdf"
   ]
  },
+ "bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode": {
+  "figures": 15,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "J1_bazzoun2026_main.pdf",
+   "J1_bazzoun2026_SI.pdf"
+  ]
+ },
  "becker2025_li_microstructure_steel_lpscl_anode_free": {
   "figures": 30,
   "generated": "2026-11-30",
@@ -3638,6 +3646,14 @@
    "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf"
   ]
  },
+ "nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode": {
+  "figures": 31,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "I3. Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf",
+   "I3. Sup) Dry mechanochemical production of argyrodite-type all solid-state cathodes - Evaluating the effect of high-energy ball milling and LiNbO3 coating.pdf"
+  ]
+ },
  "nairn2015_mpm_axisymmetric_gimp_cpdi_shape_functions": {
   "figures": 100,
   "generated": "2026-11-12",
@@ -6112,6 +6128,21 @@
   "pdfs": [
    "pan2023_li2s_pi3_main.pdf",
    "pan2023_li2s_pi3_si.pdf"
+  ]
+ },
+ "hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation": {
+  "figures": 62,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "I2_hu2027_main.pdf"
+  ]
+ },
+ "lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm": {
+  "figures": 34,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "1. Polymer-Modified Li6PS5Cl Solid Electrolyte for Stable High-Voltage Operation of All-Solid-State Batteries.pdf",
+   "1. Sup Polymer-Modified Li6PS5Cl Solid Electrolyte for Stable High-Voltage Operation of All-Solid-State Batteries.pdf"
   ]
  }
 }

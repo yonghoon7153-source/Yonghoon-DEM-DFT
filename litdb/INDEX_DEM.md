@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 462편 · 생성 2026-12-20
+> digest 465편 · 생성 2026-12-20
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -187,11 +187,12 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (71편)
+## 복합양극 미세구조 · percolation (72편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity` | NMC111–Li₃PS₄ 유리 복합 양극의 전자 · 이온 전도도 — DC 분극 (이온 차단 / 전자 차단 대칭셀) vs AC 임피던스 (TLM 물방울) · NMC 48 / 55 / 62 vol% · SOC 0 → 50 % 에서 σ_e 26–45 배 · 식 없는 "tortuosity 4–6" — Asano (J. Elect | exp (DC 분극 · AC 임피던스 TLM — 이온 차단 · 전자 차단 대칭셀; 황화물 ASSB 복합 양극 | 2026-10-03 | 🖼 7 |
+| `bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode` | 공진 음향 혼합 (RAM) 으로 NMC811 위에 Li₆PS₅Cl 을 '띄엄띄엄 붙여' 85 wt% CAM 건식 막 양극의 이온 퍼콜레이션을 늘린다 — 400 MPa 뒤 기공 0.29 → 0.18 · σ_ion,eff 0.047 → 0.086 mS cm⁻¹ (+83 %, SI 표 평균으로는 0.084 · +77 %) ·  | exp — resonant acoustic mixing (LabRAM II 100 G) vs planetar | 2026-12-21 | 🖼 39 |
 | `becker2025_li_microstructure_steel_lpscl_anode_free` | Microstructure of Lithium Metal Electrodeposited at the Steel\|Li₆PS₅Cl Interface in “Anode-Free” Solid-State Batteries — Becker et al. (Advanced Energy Materials 2025, 15, 2404975) | mixed | 2026-11-30 | 🖼 30 |
 | `becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free` | Microstructure of electrodeposited lithium and its evolution during cycling when using metal interlayers in "anode-free" solid-state batteries — Becker et al. (Energy Environ. Sci. | exp (cryo-BIB 단면 EBSD · EDS · XRD · 전기화학) + Monte Carlo Pott | 2026-11-24 | 🖼 29 |
 | `beutl2024_round_robin_coin_cell_sulfide_assb` | 황화물 전고체전지 코인셀 (CR2032) 조립 · 시험의 4 기관 round robin — Li₆PS₅Cl (NEI "LPSCl fine" ≈1 µm) 펠릿 100 mg · ⌀10 mm · 360 MPa → 겉보기 밀도 1.49–1.60 g/cm³ ("crystallographic 1.64" 기준 상대밀도 > 90 % — | experiment (interlab round robin · CR2032 coin cell · EIS im | 2026-10-14 | 🖼 17 |
@@ -263,7 +264,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (98편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (99편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -334,6 +335,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `meyer2017_calendering_compaction_resistance_line_load_exponential_model` | 압연 선하중 → 코팅 밀도 · 기공률의 지수 포화 식 ρ_C = ρ_C,max − (ρ_C,max − ρ_C,0)·exp(−q_L/γ_C) 와 'compaction resistance' γ_C 의 원전 — 액체 LIB NCM 양극 γ_C 292 ± 9 / 309 ± 45 N/mm (2 / 5 m/min) ↔ 흑연 음극 1 | experiment (파일럿 2 롤 캘린더 · 롤 힘 추적 → 선하중 · 다이얼 게이지 두께 + 질량 → 코 | 2026-11-12 | 🖼 48 |
 | `meyer2018_calendering_process_model_active_material_mass_loading` | 압연 공정 모형 — 선하중 → 압연 뒤 코팅 기공률을 Heckel 꼴 지수 식 ε_C = ε_C,0·(p + (1 − p)·exp(−q_L/γ_C)) 한 줄로: 끝값 (최소 기공률) 을 압연 전 값의 0.4 배로 미리 정해 (같은 크기 구의 단순 입방 47.64 % ↔ 입방 조밀 25.95 % 충전의 비 0.54 에서 출 | experiment + empirical process model (파일럿 2 롤 캘린더 GKL 400 ·  | 2026-11-12 | 🖼 57 |
 | `mun2025_dry_electrode_technology_assb_review` | 차세대 ASSB를 위한 건식전극(dry electrode) 기술 — 무용매 제조(dry-mixing·PTFE 섬유화·calendering·co-rolling) 종합 리뷰 — Mun (Advanced Materials 2025) | review (exp/process; no DEM/MPM/FEM) | 2026-06-26 | 🖼 8 |
+| `nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode` | 고에너지 볼밀 (HEBM · Retsch Emax 1200 rpm) 로 NCM811–Li₆PS₅Cl 복합양극을 건식으로 만들고 LiNbO₃ (LNO) 를 세 가지로 넣어 본 공정 논문 — ① 무코팅 HEBM 은 첫 방전 용량을 크게 올리지만 첫 사이클 감소도 크고 ② 미리 간 결정질 LNO 를 섞으면 (1.5 · 5 wt | exp (dry process · high-energy ball milling · mechanochemica | 2026-12-21 | 🖼 31 |
 | `nam2018_dry_vs_slurry_mixed_electrode_binder_coverage_premixing_pouch` | 같은 NCM622 · Li₆PS₅Cl · C65 조성에서 바인더 없는 막자 손혼합 ('건식 혼합') 펠릿 ↔ NBR · 자일렌 습식 슬러리 시트 — GITT 로 낸 'SE 피복률' 25.2 → 17.5 % (NCM 70 wt%) · 15.4 → 14.0 (80) · 12.9 → 5.8 (85) · 0.1C 용량 차 18– | experiment (황화물 전고체 · 무바인더 막자 손혼합 펠릿 vs NBR slurry 시트 전극 · b | 2026-11-16 | 🖼 40 |
 | `nam2026_primer_layer_dry_electrode_collector` | Nam 2026 (ACS Energy Letters, acsenergylett.6c01260) — 건식전극(DPE)↔집전체 계면을 지배하는 Primer Layer 설계 (Super P/CNT 비율) ★ 우리 R_collector(N) 항과 PTFE 건식전극 계면의 직접 대응 논문 | exp + FEM·digital-twin (전자전도) | 2026-08-11 | 🖼 33 |
 | `ngandjong2021_dem_calendering_digital_twin` | LIB 전극 calendering(압연)을 DEM으로 — AM + carbon-binder domain 명시 + 슬러리→건조→압연→전기화학 "디지털 트윈" 파이프라인 — Ngandjong (J. Power Sources 2021) [2판] | DEM (+ CGMD 슬러리/건조 + FEM 전기화학; exp 검증) | 2026-06-26 | 🖼 11 |
@@ -366,7 +368,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (40편)
+## 화학-기계 열화 · 계면 (41편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -379,6 +381,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `gandla2026_layered_cathode_degradation_diagnostics_review` | 층상 산화물 양극 (NMC · NCA · LNO · Li-rich) 의 다중 척도 열화를 '진단 → 기전 → 완화 (D-M-M)' 로 엮은 진단 총설 — 균열은 수송을 지배하는 사건 (넓은 이온 경로 → 좁게 끊긴 목) · CEI 성장 · 공간전하층은 부차적 · 후막의 Li 흐름 불일치 → SE 함량 경사 설계 · 실용  | review (실험 진단 문헌 총설 · 자체 측정 · 모델 없음 — 균열 · contact loss · pe | 2026-10-13 | 🖼 17 |
 | `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` | Development of Sulfide Solid Electrolytes and Interface Formation Processes for Bulk-Type All-Solid-State Li and Na Batteries — Hayashi, Sakuda, Tatsumisago (Front. Energy Res. 4:2 | review (자기 그룹 결과 모음 · Li · Na 황화물 SE 전도 · 화학 안정성 · 성형성 · 영률  | 2026-12-18 | 🖼 32 |
 | `hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load` | 불규칙 시편 · 구를 두 점으로 눌러 암석 인장강도를 구하는 식의 원전 — 탄성 구 하중 축 중심의 인장 응력 (tensile stress) 1.21–1.36 F/(2πa²) (θ₀ < 5° · Poisson 수 m 3–7) + 10 % → S_t ≑ 1.4 F₀/(2πa²) 또는 ≑ 0.9 F₀/d² (= 2.8 F₀/ | continuum elasticity theory + 3D frozen-stress photoelastici | 2026-11-12 | 🖼 46 |
+| `hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation` | 2D 확률 연속체 (Gamma 무작위장 · KL 전개) + 결합 영역 (CZM) 계면 박리로 NMC811 \| Li₆PS₅Cl 복합 양극의 사이클 용량 감소를 맞춘 MOOSE/EEL 유한요소 모델 — 18 × 18 µm² · 양쪽 고정 경계 · 실험 두 셀 (Li₀.₅In 반쪽 셀) 에 계면 매개변수 두 개를 맞춤 — Hu | FEM (2D continuum electro-chemo-thermo-mechanical · MOOSE/EE | 2026-12-21 | 🖼 62 |
 | `interfacial_impedance_formulation_assb_cathode` | 복합 양극 계면 임피던스 정식화(TLM 등가회로)로 고에너지·고출력 ASSB 설계규칙 도출 — Choi 외 (ACS AMI 2024) | exp + equivalent-circuit modeling (TLM / de Levie) | 2026-06-26 | — |
 | `intergranular_cracking_nmc811_jmca2023` | Direct observations of electrochemically induced intergranular cracking in polycrystalline NMC811 particles — Parks et al. (J. Mater. Chem. A 2023) | exp (operando-style ex-situ X-ray nano-CT) + phase-field FEM | 2026-06-26 | 🖼 5 |
 | `kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review` | 전고체전지에서 역학의 결정적 역할 (Science 총설 · 자체 실험 · 계산 없음 · 숫자는 전부 2 차 인용) — 응력이 생기는 곳 (NMC 2 차 입자 부피 변화 3.3 → 7.8 % · 불균일 Li 석출 · 외부 가압) · 줄이는 길 (영 변형 양극 · 평탄 석출) · 풀리는 길 (Li 소성: 벌크 ≈1 MPa ↔ | review (Science Review — 자체 실험 · 계산 없음 · 2 차 인용만: Li metal l | 2026-11-12 | 🖼 31 |

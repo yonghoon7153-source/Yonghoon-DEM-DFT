@@ -1,0 +1,1291 @@
+{
+ "slug": "hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "I2_hu2027_main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Variation of the mixed-mode critical energy release rate 𝒢c (normalized by G_I,c) with the mode-mixity factor β, for the power-law criterion (left) and the Benzeggagh–Kenane criterion (right). Two ratios of mode-II to mode-I toughness (G_II,c/G_I,c = 2 and 5) and three values of the exponent n are shown to illustrate the role of these parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.9,
+    49.5,
+    507.6,
+    206.7
+   ],
+   "w": 1750,
+   "h": 656,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.918,
+   "caption_fixed": "tool caption swallowed following body text — trimmed to the printed caption (2026-12-21)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Schematic of the all-solid-state half-cell studied in this work. (a) Layer-by-layer architecture: current collectors sandwich a Li0.5In alloy anode, a pelletized LPSCl solid electrolyte separator, and the composite cathode. During charging, Li+ migrates from the composite cathode through the LPSCl separator to the anode (blue arrow). The dashed red box highlights the composite cathode region, expanded in (b). (b) Representative 18 × 18 μm2 RVE of the composite cathode showing NMC811 active-material particles (orange), LPSCl solid-electrolyte particles (blue), and VGCF conductive-additive fibers (black lines). Visual proportions are illustrative and do not reflect area or volume fractions.",
+   "rotated_deg": 0,
+   "bbox": [
+    96.0,
+    49.5,
+    499.2,
+    301.0
+   ],
+   "w": 1681,
+   "h": 1049,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.681
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Random close packings of solid electrolytes with different radius distributions.",
+   "rotated_deg": 0,
+   "bbox": [
+    112.8,
+    378.5,
+    482.7,
+    538.4
+   ],
+   "w": 1543,
+   "h": 667,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.349
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Empirical estimates of the isotropic covariance function of the Young’s modulus for the realizations shown in Fig. 3.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.9,
+    298.0,
+    454.1
+   ],
+   "w": 1111,
+   "h": 1685,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.91
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Cumulative eigenvalue fraction Σ_{k=1}^{q} λk / Σ_{k=1}^{N_dof} λk as a function of the number of retained KL modes q, for the three packing realizations of Fig. 3. Filled markers indicate the smallest q satisfying the 1 % truncation criterion of (26). Correlation lengths of the squared-exponential kernel are set equal to the mean particle diameter 2r̄ for each case.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    52.0,
+    563.0,
+    292.0
+   ],
+   "w": 2199,
+   "h": 991,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.883,
+   "auto_bbox": [
+    147.5,
+    63.6,
+    448.2,
+    240.0
+   ],
+   "recrop": "tool crop clipped the plot title and the x-axis label/caption — re-cut with title, axis label and full caption"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. One realization of the Young’s modulus random field 𝐸(𝒙) for each of the three radius distributions (𝑓1",
+   "rotated_deg": 0,
+   "bbox": [
+    105.6,
+    310.6,
+    487.0,
+    435.5
+   ],
+   "w": 1590,
+   "h": 522,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.688
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Specific differential capacity of the half cell at cycle counts 5, 10, 15, and 20. Experimental data are plotted as solid lines, and simulation data points are marked as crosses. The cycle-to-cycle evolution of the simulated curves is driven entirely by the accumulation of interfacial decohesion damage 𝐷 described in Section 2.3; no SEI growth, interfacial chemical reactions, or bulk cathode degradation are modeled.",
+   "rotated_deg": 0,
+   "bbox": [
+    147.5,
+    479.7,
+    447.5,
+    701.2
+   ],
+   "w": 1251,
+   "h": 924,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Depth of discharge as a function of cycle count. Two experimental trials are shown as solid lines. The simulated depth of discharge curve is the dashed line.",
+   "rotated_deg": 0,
+   "bbox": [
+    147.5,
+    162.4,
+    447.5,
+    383.9
+   ],
+   "w": 1251,
+   "h": 924,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.957
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Contour plots of the maximum principal stress and the ion concentration at the end of the 20th charging cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    114.0,
+    428.8,
+    481.4,
+    586.6
+   ],
+   "w": 1533,
+   "h": 659,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.721
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 Summary of relevant material properties in the IBVP for modeling the solid- state battery. Only macroscopic measurable properties are included. Other properties, e.g. the mobility 𝑀 and the diffusional conductivity 𝜎𝑑, can be inferred. Name Symbol SI (derived) unit Mass density 𝜌 kg m−3 Specific heat capacity 𝑐𝑝 J kg−1 K−1 Thermal conductivity 𝜅 J m−1 K−1 s−1 Mass diffusivity 𝐷 m2 s−1 Transference number 𝑡+ nondim. Fugacity coefficients 𝑓+, 𝑓− nondim. Ionic conductivity 𝜎𝑒 S m−1 Charge transfer coefficient 𝛼𝑐 nondim. Swelling coefficient 𝛼𝑠 nondim. Molar volume 𝛺 m3 mol−1 Thermal expansion coefficient 𝛼𝑡 K−1 Bulk modulus 𝜆 Pa Shear modulus 𝐺 Pa",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    48.0,
+    563.0,
+    229.0
+   ],
+   "w": 1078,
+   "h": 751,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.909,
+   "auto_bbox": [
+    32.6,
+    31.0,
+    566.0,
+    748.2
+   ],
+   "recrop": "tool crop = whole page 2 (text-strategy table swallowed the page) — re-cut to Table 1 only (right column, caption + rules)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2 Summary of the resulting tortuosity (29) and the maximum local tortuosity given by the Gamma random fields with different hyperparameters. Mean particle radius (μm) Tortuosity (×10−3) Max. local tortuosity (×10−3) 0.5 0.254 ± 0.0159 3.73 ± 0.764 1 0.461 ± 0.0328 6.79 ± 2.15 1.5 0.494 ± 0.0159 6.96 ± 1.78",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    48.0,
+    563.0,
+    124.0
+   ],
+   "w": 1078,
+   "h": 313,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.873,
+   "auto_bbox": [
+    32.6,
+    31.0,
+    566.0,
+    746.9
+   ],
+   "recrop": "tool crop = whole page 7 — re-cut to Table 2 only"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 9,
+   "file": "tab_3.png",
+   "caption": "Table 3 Hierarchy of characteristic length scales in the present model of the composite cathode. Length scale Model value Notes NMC811 primary crystallite not resolved (lumped) ∼100 nm (literature; [10]) LPSCl solid-electrolyte particle radius 𝑟∈{0.5, 1.0, 1.5} μm (𝛿= 0.1) three parametric cases (Section 5) NMC811 secondary particle radius 𝑟= 3 μm (𝛿= 0.1) homogeneous continuum body Cathode–electrolyte interface 1-D cohesive-zone interface traction–separation law of Section 2.3 KL grid spacing ℎ𝑒 0.36 μm Fredholm eigenproblem discretization RVE side length 18 μm two-dimensional RVE",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    48.0,
+    512.0,
+    142.0
+   ],
+   "w": 1778,
+   "h": 388,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "blank": 0.905,
+   "auto_bbox": [
+    32.6,
+    31.0,
+    563.3,
+    746.3
+   ],
+   "recrop": "tool crop = whole page 9 — re-cut to Table 3 only"
+  },
+  {
+   "key": "xp1abs",
+   "kind": "text",
+   "label": "txt_p1_abstract_stochastic_quantitatively_captures",
+   "page": 1,
+   "file": "txt_p1_abstract_stochastic_quantitatively_captures.png",
+   "caption": "p.1 abstract: stochastic continuum framework; Gamma-marginal Gaussian-translation random fields with copula correlation; 'The model quantitatively captures the evolution of specific differential capacity and depth of discharge, revealing how heterogeneous electrolyte properties amplify interfacial failure'.",
+   "rotated_deg": 0,
+   "bbox": [
+    197.0,
+    250.0,
+    562.0,
+    411.0
+   ],
+   "w": 1522,
+   "h": 667,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp1int",
+   "kind": "text",
+   "label": "txt_p1_intro_discrete_particle_refs_9_10_homogenized",
+   "page": 1,
+   "file": "txt_p1_intro_discrete_particle_refs_9_10_homogenized.png",
+   "caption": "p.1 Introduction: 'discrete particle and microstructure-resolved simulations … within polycrystalline electrolytes [9,10]' (ref [9] is a β-Si3N4 surface DFT paper) and continuum models 'rely on homogenized or idealized microstructural descriptions' [13].",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    425.0,
+    563.0,
+    594.0
+   ],
+   "w": 1078,
+   "h": 703,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp3int",
+   "kind": "text",
+   "label": "txt_p3_interface_stiffness_K_gD_regularization",
+   "page": 3,
+   "file": "txt_p3_interface_stiffness_K_gD_regularization.png",
+   "caption": "p.3 §2.3: K = interface stiffness (one scalar); g(D) regularized to a small ε at D = 1 in both the cohesive traction (9) and the reaction overpotential (4); onset governed by a mode-mixity envelope.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    317.5,
+    294.0,
+    406.0
+   ],
+   "w": 1078,
+   "h": 369,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp3mod",
+   "kind": "text",
+   "label": "txt_p3_mode_mixity_envelope_justification",
+   "page": 3,
+   "file": "txt_p3_mode_mixity_envelope_justification.png",
+   "caption": "p.3 §2.3: why a mode-mixity-dependent envelope — NMC811 swelling gives multi-axial interface traction depending on neighbour geometry (Fig. 9(a)); envelope interpolates ||t|| = N (β = 0) to S (β → ∞).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    503.5,
+    294.0,
+    694.0
+   ],
+   "w": 1078,
+   "h": 795,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp3dam",
+   "kind": "text",
+   "label": "txt_p3_damage_scales_potential_jump_overpotential",
+   "page": 3,
+   "file": "txt_p3_damage_scales_potential_jump_overpotential.png",
+   "caption": "p.3 §2.3: the same D scales the potential jump [[Φ]] in η = g(D)[[Φ]] − U; 'the reaction current is not driven identically to zero by damage alone'; 'in the operating regime … where [[Φ]] dominates' → progressive reduction of charge transfer.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    550.0,
+    563.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 806,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp4dam",
+   "kind": "text",
+   "label": "txt_p4_damage_feedback_interfacial_only_no_bulk_crack",
+   "page": 4,
+   "file": "txt_p4_damage_feedback_interfacial_only_no_bulk_crack.png",
+   "caption": "p.4 §2.3: damage feedback restricted to interfacial transport; bulk σ^e, D, M of the electrolyte not modified; no bulk cracks (only interfacial D on cathode–electrolyte sidesets); phase-field bulk crack beyond scope.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    277.0,
+    294.0,
+    446.0
+   ],
+   "w": 1078,
+   "h": 705,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp4hom",
+   "kind": "text",
+   "label": "txt_p4_homogenization_fails_stress_localization",
+   "page": 4,
+   "file": "txt_p4_homogenization_fails_stress_localization.png",
+   "caption": "p.4 §3: 'continuum-level homogenizations … (treating electrolyte particles and conductive additives as lumped entities) often fail to capture such stress localization, which leads to non-conservative predictions'; remedy = random-field constitutive parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    273.0,
+    563.0,
+    426.0
+   ],
+   "w": 1078,
+   "h": 636,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5exp",
+   "kind": "text",
+   "label": "txt_p5_experimental_composition_matrix_lumps_vgcf",
+   "page": 5,
+   "file": "txt_p5_experimental_composition_matrix_lumps_vgcf.png",
+   "caption": "p.5 §4: Li0.5In | pelletized LPSCl | NMC811 80 wt% / LPSCl 17 wt% / VGCF 3 wt%; model matrix = LPSCl + VGCF 20 wt% whose properties 'already incorporate the electronic-conduction contribution of VGCF'; uniaxial die, 'controlled stack pressure' (no value), RT, 2–3.65 V vs Li0.5In (2.65–4.3 V vs Li/Li+).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    433.0,
+    294.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 1290,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5cal",
+   "kind": "text",
+   "label": "txt_p5_calibrate_and_validate_same_data",
+   "page": 5,
+   "file": "txt_p5_calibrate_and_validate_same_data.png",
+   "caption": "p.5 §4: the same experimental cycling data are used 'to calibrate interfacial degradation parameters and to validate trends'.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    49.0,
+    563.0,
+    97.0
+   ],
+   "w": 1078,
+   "h": 199,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5eel",
+   "kind": "text",
+   "label": "txt_p5_eel_moose_p1_backward_euler_dg_interface",
+   "page": 5,
+   "file": "txt_p5_eel_moose_p1_backward_euler_dg_interface.png",
+   "caption": "p.5 §5.1: EEL (MOOSE) — first-order Lagrange P1 on quadrilateral (2D) / hexahedral (3D) mesh, backward Euler, interfaces by disconnected element pairs + interior-penalty DG, cohesive law as InterfaceMaterial, AD Jacobians.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    345.0,
+    563.0,
+    493.0
+   ],
+   "w": 1078,
+   "h": 618,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp5dom",
+   "kind": "text",
+   "label": "txt_p5_domain_18um_2d_random_close_packing",
+   "page": 5,
+   "file": "txt_p5_domain_18um_2d_random_close_packing.png",
+   "caption": "p.5 §5.2: two-dimensional domain Ω = [0, 0.018 mm]²; random close packing of circular SE particles → statistically equivalent continuum fields of E, ionic conductivity, ion diffusivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    654.0,
+    563.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 369,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6rad",
+   "kind": "text",
+   "label": "txt_p6_radius_gamma_monodisperse_hierarchical_packing",
+   "page": 6,
+   "file": "txt_p6_radius_gamma_monodisperse_hierarchical_packing.png",
+   "caption": "p.6 §5.2: SE radius Gamma, mean 0.5 / 1 / 1.5 µm, δ = 0.1; 'Monodisperse random close packings … hierarchical packing algorithm [26]'; per-particle E ~ Gamma(10⁴ MPa, δ_E 0.1).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    574.0,
+    294.0,
+    676.0
+   ],
+   "w": 1078,
+   "h": 424,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp6kl",
+   "kind": "text",
+   "label": "txt_p6_kl_grid_036um_modes_420_115_56",
+   "page": 6,
+   "file": "txt_p6_kl_grid_036um_modes_420_115_56.png",
+   "caption": "p.6 §5.2: Fredholm problem on a 50 × 50 P1 grid, h^e = 0.36 µm, N_dof = 2601, 1 % truncation → q ≈ 420 / 115 / 56 modes; squared-exponential fit to the empirical covariance.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    627.0,
+    563.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 486,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp7fie",
+   "kind": "text",
+   "label": "txt_p7_fields_uncorrelated_tortuosity_definition",
+   "page": 7,
+   "file": "txt_p7_fields_uncorrelated_tortuosity_definition.png",
+   "caption": "p.7 §5.2: counts vary by 𝒪(10 %) with the kernel; one realization of E(x) per case (Fig. 6); the three fields 'are assumed to be mutually uncorrelated, i.e., ρij = δij'; tortuosity τ = ∫Ω (1 − j/||j||·d) dV (29) → Table 2.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    498.0,
+    294.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 1020,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp7nmc",
+   "kind": "text",
+   "label": "txt_p7_nmc_placement_nonoverlapping_lumped",
+   "page": 7,
+   "file": "txt_p7_nmc_placement_nonoverlapping_lumped.png",
+   "caption": "p.7 §5.2: 'non-overlapping NMC811 cathode particles are randomly placed'; radius Gamma(3 µm, 0.1); homogeneous elastic-swelling body, polycrystalline structure (~100 nm primaries) not resolved.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    144.0,
+    563.0,
+    254.0
+   ],
+   "w": 1078,
+   "h": 458,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp7par",
+   "kind": "text",
+   "label": "txt_p7_parameters_interface_2200MPa_n6_ocp",
+   "page": 7,
+   "file": "txt_p7_parameters_interface_2200MPa_n6_ocp.png",
+   "caption": "p.7 §5.2: NMC σ^e 0.1 S/cm, D 5×10⁻⁵ mm²/s, E 10⁵ MPa, ν 0.3, Ω 10 cm³/mol; LPSCl 'electrical conductivity' σ^e 10⁻⁹ S/cm, D 10⁻⁴ mm²/s, E 10⁴ MPa, ν 0.25, Ω 4 cm³/mol; interface normal stiffness 10⁷ MPa, shear 5×10⁶ MPa (unit as printed); calibrated T_n^0 = 2200 MPa and n = 6; i0 = 10⁻⁴ mA/mm²; OCP U(α) eq. (30).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    253.0,
+    563.0,
+    469.0
+   ],
+   "w": 1078,
+   "h": 901,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp7bc",
+   "kind": "text",
+   "label": "txt_p7_bc_fully_fixed_charging_protocol",
+   "page": 7,
+   "file": "txt_p7_bc_fully_fixed_charging_protocol.png",
+   "caption": "p.7 §5.2: RVE 'fully fixed at all external boundaries'; constant current on one side; charge to ΔΦ > 3.65 V, discharge to < 2 V; repeat until no charge/discharge; abrupt failure signalled by potential reversal.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    469.0,
+    563.0,
+    565.0
+   ],
+   "w": 1078,
+   "h": 401,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp7sin",
+   "kind": "text",
+   "label": "txt_p7_single_degradation_source_interfacial_D",
+   "page": 7,
+   "file": "txt_p7_single_degradation_source_interfacial_D.png",
+   "caption": "p.7 §5.2: capacity fade arises from a single source — accumulated interfacial D scaling the potential jump in Butler–Volmer; drives Fig. 7 and Fig. 8; other mechanisms (SEI, chemical reactions, bulk) listed as not resolved.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    564.5,
+    563.0,
+    743.5
+   ],
+   "w": 1078,
+   "h": 746,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp9oth",
+   "kind": "text",
+   "label": "txt_p9_other_mechanisms_not_resolved_consistent",
+   "page": 9,
+   "file": "txt_p9_other_mechanisms_not_resolved_consistent.png",
+   "caption": "p.9: SEI, interphase, NMC phase transitions, intra-particle cracking not resolved; NMC homogeneous without evolving state; reproduction of Figs. 7–8 'is consistent with a significant mechanical-decohesion contribution'; Fig. 9(a) normal traction maximum between the two centre cathode particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    621.0,
+    563.0,
+    743.5
+   ],
+   "w": 2199,
+   "h": 506,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "xp10cyc",
+   "kind": "text",
+   "label": "txt_p10_cycle20_blocking_conclusions",
+   "page": 10,
+   "file": "txt_p10_cycle20_blocking_conclusions.png",
+   "caption": "p.10: after 20 cycles damage 'effectively blocking the ion transfer for the top right quarter of the RVE (Fig. 9(b))'; Conclusions incl. future work (particle-resolved multi-scale coupling, phase-field bulk damage–transport coupling, more chemistries).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    49.0,
+    294.0,
+    327.0
+   ],
+   "w": 1078,
+   "h": 1157,
+   "dpi": 300,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq_01_balance_laws_heat_mass_charge_momentum",
+   "page": 2,
+   "file": "eq_01_balance_laws_heat_mass_charge_momentum.png",
+   "caption": "Eq. (1a)–(1d), p.2 §2.2: energy, mass, charge and momentum balance (ρc_p Ṫ + ∇·h − (r_int + r_ext) = 0; ċ + ∇·j − m = 0; ∇·i = 0; −∇·P − b = 0).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    506.0,
+    294.0,
+    569.0
+   ],
+   "w": 1437,
+   "h": 345,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq_02_boundary_conditions",
+   "page": 2,
+   "file": "eq_02_boundary_conditions.png",
+   "caption": "Eq. (2a)–(2d), p.2: Neumann/Robin and Dirichlet BCs incl. Butler–Volmer heat and current fluxes h_BV, i_BV and traction t.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    596.0,
+    294.0,
+    659.0
+   ],
+   "w": 1437,
+   "h": 343,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e03a",
+   "kind": "equation",
+   "label": "eq_03a_initial_temperature",
+   "page": 2,
+   "file": "eq_03a_initial_temperature.png",
+   "caption": "Eq. (3a), p.2: T = T0 at t = 0.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    685.5,
+    294.0,
+    703.0
+   ],
+   "w": 1437,
+   "h": 92,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e03b",
+   "kind": "equation",
+   "label": "eq_03b_initial_concentration",
+   "page": 2,
+   "file": "eq_03b_initial_concentration.png",
+   "caption": "Eq. (3b), p.2: c = c0 at t = 0.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    248.0,
+    563.0,
+    266.0
+   ],
+   "w": 1437,
+   "h": 95,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq_04_constitutive_list_bv_swelling_pk1",
+   "page": 2,
+   "file": "eq_04_constitutive_list_bv_swelling_pk1.png",
+   "caption": "Eq. (4a)–(4k), p.2: constitutive list — heat flux, Joule source, mass flux j = −M0∇μ, μ = μ⋄ + 2RT ln(f±c/c⋄) + α^sΩp^m, current density, η = g(D)[[Φ]] − U, i_BV = 2 i0 sinh(α^c F η/RT), F^s = J^s^(1/3) I with J^s = 1 + α^sΩ(c − c⋄), thermal F^t, PK-1 P = [λ ln(I3) F^m−T + G(F^m − F^m−T)](F^s F^t)^−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    303.0,
+    563.0,
+    491.5
+   ],
+   "w": 1437,
+   "h": 1040,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e05a",
+   "kind": "equation",
+   "label": "eq_05a_05b_displacement_jump_local_basis",
+   "page": 2,
+   "file": "eq_05a_05b_displacement_jump_local_basis.png",
+   "caption": "Eq. (5a)–(5b), p.2: displacement jump in the local interface basis (e_n, e_s, e_t).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    716.0,
+    563.0,
+    745.0
+   ],
+   "w": 1437,
+   "h": 162,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e05c",
+   "kind": "equation",
+   "label": "eq_05c_06d_jump_and_traction_components",
+   "page": 3,
+   "file": "eq_05c_06d_jump_and_traction_components.png",
+   "caption": "Eq. (5c)–(6d), p.3: tangential jump components and traction components.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    53.0,
+    294.0,
+    147.5
+   ],
+   "w": 1437,
+   "h": 526,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq_07_active_inactive_jump_split",
+   "page": 3,
+   "file": "eq_07_active_inactive_jump_split.png",
+   "caption": "Eq. (7a)–(7c), p.3: active (opening + sliding, softened) / inactive (compressive normal, intact) split with Macaulay bracket — anti-penetration.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    186.0,
+    294.0,
+    232.0
+   ],
+   "w": 1437,
+   "h": 256,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq_08_degradation_function",
+   "page": 3,
+   "file": "eq_08_degradation_function.png",
+   "caption": "Eq. (8), p.3: g(D) = 1 − D.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    262.0,
+    294.0,
+    274.5
+   ],
+   "w": 1437,
+   "h": 70,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq_09_traction_separation_law",
+   "page": 3,
+   "file": "eq_09_traction_separation_law.png",
+   "caption": "Eq. (9), p.3: t = g(D) K [[u]]^(A) + K [[u]]^(I) — single scalar interface stiffness K.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    302.0,
+    294.0,
+    317.0
+   ],
+   "w": 1437,
+   "h": 85,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq_10_strength_envelope_mode_mixity",
+   "page": 3,
+   "file": "eq_10_strength_envelope_mode_mixity.png",
+   "caption": "Eq. (10a)–(10b), p.3: damage-onset envelope φ^t = ||t||² − (1+β²)N²S²/(β²N²+S²) ≤ 0 with KKT conditions; mode mixity β = sqrt([[u]]s² + [[u]]t²)/⟨[[u]]n⟩.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    407.0,
+    294.0,
+    461.0
+   ],
+   "w": 1437,
+   "h": 301,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq_11_envelope_displacement_space",
+   "page": 3,
+   "file": "eq_11_envelope_displacement_space.png",
+   "caption": "Eq. (11), p.3: envelope mapped to displacement space; [[u]]c from [[u]]n,c = N/K and [[u]]s,c = S/K.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    692.5,
+    294.0,
+    744.0
+   ],
+   "w": 1437,
+   "h": 273,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq_12_mixed_mode_gc_powerlaw_bk",
+   "page": 3,
+   "file": "eq_12_mixed_mode_gc_powerlaw_bk.png",
+   "caption": "Eq. (12), p.3: mixed-mode critical energy release rate — power-law and Benzeggagh–Kenane forms with exponent n.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    127.0,
+    563.0,
+    186.0
+   ],
+   "w": 1437,
+   "h": 329,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq_13_bilinear_softening_energy",
+   "page": 3,
+   "file": "eq_13_bilinear_softening_energy.png",
+   "caption": "Eq. (13a)–(13b), p.3: linear-softening branch and energy condition ½ K [[u]]c [[u]]f = 𝒢c.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    296.0,
+    563.0,
+    342.0
+   ],
+   "w": 1437,
+   "h": 256,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq_14_15_damage_failure_jump",
+   "page": 3,
+   "file": "eq_14_15_damage_failure_jump.png",
+   "caption": "Eq. (14)–(15), p.3: damage D̂(||[[u]]||) of the bilinear law and failure jump [[u]]f = 2𝒢c/(K[[u]]c).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    474.0,
+    563.0,
+    550.5
+   ],
+   "w": 1437,
+   "h": 426,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq_16_implicit_residuals_viscous",
+   "page": 4,
+   "file": "eq_16_implicit_residuals_viscous.png",
+   "caption": "Eq. (16a)–(16c), p.4: implicit traction/damage residuals with artificial viscosity v, Ḋ ≥ 0.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    487.0,
+    294.0,
+    530.0
+   ],
+   "w": 1437,
+   "h": 240,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq_17_staggered_residuals_previous_u",
+   "page": 4,
+   "file": "eq_17_staggered_residuals_previous_u.png",
+   "caption": "Eq. (17a)–(17c), p.4: modified (staggered) system — damage driven by the previously converged jump [[ū]]; fixed-point iteration.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    619.0,
+    294.0,
+    662.0
+   ],
+   "w": 1437,
+   "h": 240,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq_18_property_vector_field",
+   "page": 4,
+   "file": "eq_18_property_vector_field.png",
+   "caption": "Eq. (18), p.4: property vector field P(x) = (P1, P2, P3) (E, ionic conductivity, ion diffusivity).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    431.0,
+    563.0,
+    444.5
+   ],
+   "w": 1437,
+   "h": 76,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq_19_translation_map",
+   "page": 4,
+   "file": "eq_19_translation_map.png",
+   "caption": "Eq. (19), p.4: translation map P(x) = 𝒯(Ξ(x), x) of a centred Gaussian field Ξ.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    516.0,
+    563.0,
+    530.0
+   ],
+   "w": 1437,
+   "h": 79,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq_20_marginal_law",
+   "page": 4,
+   "file": "eq_20_marginal_law.png",
+   "caption": "Eq. (20), p.4: prescribed one-point marginal law of P(x).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    604.0,
+    563.0,
+    619.0
+   ],
+   "w": 1437,
+   "h": 84,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eq_21_gamma_marginal",
+   "page": 4,
+   "file": "eq_21_gamma_marginal.png",
+   "caption": "Eq. (21), p.4: Gamma marginals with mean p̲i and coefficient of variation δi.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    672.0,
+    563.0,
+    688.0
+   ],
+   "w": 1437,
+   "h": 90,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e22",
+   "kind": "equation",
+   "label": "eq_22_gaussian_copula_inverse_cdf",
+   "page": 5,
+   "file": "eq_22_gaussian_copula_inverse_cdf.png",
+   "caption": "Eq. (22), p.5: Gaussian copula — Pi(x) = F_𝒢^−1(Φ(Υi(x)); (p̲i, δi)).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    73.0,
+    294.0,
+    94.2
+   ],
+   "w": 1437,
+   "h": 119,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21 · neighbouring text line removed by redaction on a temporary copy"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq_23_cholesky",
+   "page": 5,
+   "file": "eq_23_cholesky.png",
+   "caption": "Eq. (23), p.5: Υ(x) = L_Υ^T Ξ(x) (Cholesky of C_Υ = [ρij]).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    134.5,
+    294.0,
+    150.0
+   ],
+   "w": 1437,
+   "h": 87,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq_24_kl_expansion",
+   "page": 5,
+   "file": "eq_24_kl_expansion.png",
+   "caption": "Eq. (24), p.5: truncated Karhunen–Loève expansion Ξi(x) = Σ_{k≤qi} sqrt(λk) ηk φk(x).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    197.0,
+    294.0,
+    227.0
+   ],
+   "w": 1437,
+   "h": 168,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e25",
+   "kind": "equation",
+   "label": "eq_25_fredholm_eigenproblem",
+   "page": 5,
+   "file": "eq_25_fredholm_eigenproblem.png",
+   "caption": "Eq. (25), p.5: Fredholm eigenproblem of the covariance operator.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    265.0,
+    294.0,
+    287.0
+   ],
+   "w": 1437,
+   "h": 123,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e26",
+   "kind": "equation",
+   "label": "eq_26_kl_truncation_criterion",
+   "page": 5,
+   "file": "eq_26_kl_truncation_criterion.png",
+   "caption": "Eq. (26), p.5: KL truncation by residual variance ε_KL(q) ≤ ε0.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    326.0,
+    294.0,
+    362.5
+   ],
+   "w": 1437,
+   "h": 203,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21 · neighbouring text line removed by redaction on a temporary copy"
+  },
+  {
+   "key": "e27",
+   "kind": "equation",
+   "label": "eq_27_particle_indicator_field",
+   "page": 6,
+   "file": "eq_27_particle_indicator_field.png",
+   "caption": "Eq. (27), p.6: normalized field Ẽ(x) = Σ Ẽi 𝟙i(x) over the N_c packed particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    678.0,
+    294.0,
+    707.5
+   ],
+   "w": 1437,
+   "h": 165,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq_28_empirical_covariance_estimator",
+   "page": 6,
+   "file": "eq_28_empirical_covariance_estimator.png",
+   "caption": "Eq. (28), p.6: empirical isotropic covariance estimator R̂(h) from particle overlaps |Vi ∩ (Vj − h)|.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    586.0,
+    563.0,
+    614.0
+   ],
+   "w": 1437,
+   "h": 157,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21 · neighbouring text line removed by redaction on a temporary copy"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq_29_tortuosity_domain_integral",
+   "page": 7,
+   "file": "eq_29_tortuosity_domain_integral.png",
+   "caption": "Eq. (29), p.7: tortuosity τ = ∫Ω (1 − j/||j||·d) dV (as printed: no 1/|Ω| normalisation; Table 2 values dimensionless).",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    663.0,
+    294.0,
+    695.0
+   ],
+   "w": 1437,
+   "h": 158,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "e30",
+   "kind": "equation",
+   "label": "eq_30_open_circuit_potential",
+   "page": 7,
+   "file": "eq_30_open_circuit_potential.png",
+   "caption": "Eq. (30), p.7: open-circuit potential U(α) polynomial + exponential fit (α = transfer degree).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.5,
+    415.0,
+    563.0,
+    443.0
+   ],
+   "w": 1437,
+   "h": 157,
+   "dpi": 400,
+   "src": "I2_hu2027_main.pdf",
+   "manual_crop": "hand crop (column clip + ink trim, 6 pt margin) · opened and checked 2026-12-21"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "I2_hu2027_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-21 (듀엣 · N-203): tab_1–3 and fig_5 re-cut (recrop); 30 equation crops (eq_*) and 20 text crops (txt_*) cut by hand; fig_1 / fig_5 captions repaired; digitized.csv = vector-path digitization of Fig. 7 and Fig. 8 + raster pixel reads of Fig. 3 / Fig. 9."
+}
