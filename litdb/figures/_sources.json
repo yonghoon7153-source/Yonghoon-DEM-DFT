@@ -952,6 +952,14 @@
    "3065876f-45._A_study_of_particle_adhesion_for_cohesive_powders_using_a_novel_mechanical_surface_energy_tester.pdf"
   ]
  },
+ "deng2025_mlip_finetune_disordered_multicomponent_sse_liybc_halide": {
+  "figures": 48,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "deng2025_main.pdf",
+   "deng2025_SI.pdf"
+  ]
+ },
  "deng2026_polysulfate_layer_moisture_oxidation_lpsc": {
   "figures": 33,
   "generated": "2026-08-27",
