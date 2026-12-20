@@ -6121,5 +6121,12 @@
    "pan2023_li2s_pi3_main.pdf",
    "pan2023_li2s_pi3_si.pdf"
   ]
+ },
+ "hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation": {
+  "figures": 62,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "I2_hu2027_main.pdf"
+  ]
  }
 }

@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 463편 · 생성 2026-12-20
+> digest 464편 · 생성 2026-12-20
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -367,7 +367,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (40편)
+## 화학-기계 열화 · 계면 (41편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -380,6 +380,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `gandla2026_layered_cathode_degradation_diagnostics_review` | 층상 산화물 양극 (NMC · NCA · LNO · Li-rich) 의 다중 척도 열화를 '진단 → 기전 → 완화 (D-M-M)' 로 엮은 진단 총설 — 균열은 수송을 지배하는 사건 (넓은 이온 경로 → 좁게 끊긴 목) · CEI 성장 · 공간전하층은 부차적 · 후막의 Li 흐름 불일치 → SE 함량 경사 설계 · 실용  | review (실험 진단 문헌 총설 · 자체 측정 · 모델 없음 — 균열 · contact loss · pe | 2026-10-13 | 🖼 17 |
 | `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` | Development of Sulfide Solid Electrolytes and Interface Formation Processes for Bulk-Type All-Solid-State Li and Na Batteries — Hayashi, Sakuda, Tatsumisago (Front. Energy Res. 4:2 | review (자기 그룹 결과 모음 · Li · Na 황화물 SE 전도 · 화학 안정성 · 성형성 · 영률  | 2026-12-18 | 🖼 32 |
 | `hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load` | 불규칙 시편 · 구를 두 점으로 눌러 암석 인장강도를 구하는 식의 원전 — 탄성 구 하중 축 중심의 인장 응력 (tensile stress) 1.21–1.36 F/(2πa²) (θ₀ < 5° · Poisson 수 m 3–7) + 10 % → S_t ≑ 1.4 F₀/(2πa²) 또는 ≑ 0.9 F₀/d² (= 2.8 F₀/ | continuum elasticity theory + 3D frozen-stress photoelastici | 2026-11-12 | 🖼 46 |
+| `hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation` | 2D 확률 연속체 (Gamma 무작위장 · KL 전개) + 결합 영역 (CZM) 계면 박리로 NMC811 \| Li₆PS₅Cl 복합 양극의 사이클 용량 감소를 맞춘 MOOSE/EEL 유한요소 모델 — 18 × 18 µm² · 양쪽 고정 경계 · 실험 두 셀 (Li₀.₅In 반쪽 셀) 에 계면 매개변수 두 개를 맞춤 — Hu | FEM (2D continuum electro-chemo-thermo-mechanical · MOOSE/EE | 2026-12-21 | 🖼 62 |
 | `interfacial_impedance_formulation_assb_cathode` | 복합 양극 계면 임피던스 정식화(TLM 등가회로)로 고에너지·고출력 ASSB 설계규칙 도출 — Choi 외 (ACS AMI 2024) | exp + equivalent-circuit modeling (TLM / de Levie) | 2026-06-26 | — |
 | `intergranular_cracking_nmc811_jmca2023` | Direct observations of electrochemically induced intergranular cracking in polycrystalline NMC811 particles — Parks et al. (J. Mater. Chem. A 2023) | exp (operando-style ex-situ X-ray nano-CT) + phase-field FEM | 2026-06-26 | 🖼 5 |
 | `kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review` | 전고체전지에서 역학의 결정적 역할 (Science 총설 · 자체 실험 · 계산 없음 · 숫자는 전부 2 차 인용) — 응력이 생기는 곳 (NMC 2 차 입자 부피 변화 3.3 → 7.8 % · 불균일 Li 석출 · 외부 가압) · 줄이는 길 (영 변형 양극 · 평탄 석출) · 풀리는 길 (Li 소성: 벌크 ≈1 MPa ↔ | review (Science Review — 자체 실험 · 계산 없음 · 2 차 인용만: Li metal l | 2026-11-12 | 🖼 31 |
