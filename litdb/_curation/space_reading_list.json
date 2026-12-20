@@ -1237,6 +1237,35 @@
      "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 시나리오 D 더함 (달 정오 >100 °C 내열에 바로 걸리는 열 자료)"
     }
    }
+  },
+  {
+   "key": "gao2023_gamma_radiation_li_metal_battery_component_degradation",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Radiation effects on lithium metal batteries",
+   "title_known": true,
+   "venue": "The Innovation, 4(4), 100468 (2023)",
+   "doi": "10.1016/j.xinn.2023.100468",
+   "url": null,
+   "slug": "gao2023_gamma_radiation_li_metal_battery_component_degradation",
+   "files": [],
+   "topic": "space-mission",
+   "scenario": [],
+   "hyp": [],
+   "claim": [
+    "V17"
+   ],
+   "why": "지상 Co-60 감마 20 kGy 가 액체 전해질 리튬금속전지의 350 사이클 유지율을 19–24 %p 떨어뜨리고 최대 몫이 전해질 방사선분해라는 실험 — 방사선은 장기 K5 · miyazawa2025 (황화물 ASSB 감마) 과 나란히 놓되 같은 조건 맞비교가 아니다",
+   "our_check": {
+    "V17": {
+     "verdict": "반박 (문헌 수 부분) · 등록부 정정 문장 ('검색 범위 내 미발견') 은 지지",
+     "date": "2026-12-21",
+     "where": "litdb/papers/gao2023_gamma_radiation_li_metal_battery_component_degradation.md § 우주 임무 관점 (c)",
+     "basis": "감마 조사 리튬전지 실험이 '감마 1 편 + e-beam 4 편' 밖에 적어도 한 편 더 있다 — SI p.1 (Co-60 · 100 rad s⁻¹ · 20 kGy) · Fig. 1B (350 사이클 유지율) · 이 논문이 감마 · 전지 선행 실험 셋을 더 인용 (ref 29 · 30 · 32)",
+     "caveat": "액체 전해질 (1 M LiPF₆ / LiBF₄ 카보네이트) 셀 — 황화물 고체전해질 감마 · 방사선분해와 벌크 PKA MD 최초성은 원문에 없음 · 판정은 이 논문 한 편이 V17 에 주는 몫까지"
+    }
+   },
+   "note": "듀엣 G3 (N-195) 카드 제안값 · 메인 세션 요청으로 점검 스레드가 넣음 2026-12-21"
   }
  ]
 }
