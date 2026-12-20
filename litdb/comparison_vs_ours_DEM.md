@@ -1599,6 +1599,7 @@
   우리 Stage-E 소성 접촉면적이 이 과소를 일부 보정. 그들은 σ_e/σ_thermal 없음(우리 삼중항 우위).
 - 인사이트: **Bazzoun 실험 σ_eff,ion = 우리 σ_ionic의 외부 절대 검증점** (그들 vol% CAM:SE → 우리 φ_SE 매핑 후).
   "missing direct validation"(다중압력 LPSCl σ_ionic) 확보.
+- 2026-12-21 추가 — 같은 1 저자 · 같은 재료 · 같은 측정 (대칭 완전 차단 셀 · Z 형 TLM · 400 MPa · ≈50 MPa) 의 **85 wt% 칸** = `bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode` [Bazz26RAM]: σ_ion,eff **BM 0.047 · RAM 0.086 (본문) / 0.084 (SI 표 S2 셋 평균 · 표본 SD 0.019)** mS cm⁻¹ · σ_elec,eff BM 2.69 (본문) / 2.99 (표 S3 평균) · RAM 1.89 · 같은 조성 400 MPa 뺀 뒤 기공 BM 0.29 · RAM 0.18 — 조성 사다리 70/75/80 → 85 wt% 로 이어지는 실험 앵커 (혼합법이 다르니 '같은 공정' 가정 금지) · ⛔ 본문 '+83 %' 를 그대로 옮기지 않는다 (SI 로는 +77 %) · 결과 전 대조 항목으로만.
 - **★ Doux 2020 (LPSCl, 실험) — 접촉-vs-압력 포화 + 비가역 (σ-vs-P 와 같은 계열)**:
   - Li 대칭셀 **임피던스 500→110→50→40→35→32 Ω** (1→5→10→15→20→25 MPa) → **~20–25 MPa 에서 포화**(plateau).
     ★ **압력↑→접촉↑→포화** = 우리 Heckel knee(P_y 138) / Bazzoun σ-포화@400 MPa 와 **같은 계열**의 "압력으로
@@ -5851,6 +5852,10 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 > **주는 것 (정성 · 입력 아님)**: ① 상용 다결정 NCM811 (2 차 ≈3–4 µm) 이 HEBM 10 min 으로 *"less than ~100 nm"* 까지 쪼개짐 (p.4 · 그림 4c STEM 1 장) — 밀링 전처리한 복합체를 D0 로 그릴 때 AM 을 원료 크기의 단단한 구로 두면 크기 관계가 뒤집힌다 (AM ≪ SE) · 조건 R7 의 공정 쪽 실례 ② 같은 조성에서 손 혼합 ↔ HEBM 첫 방전 54.5 ↔ 104.7 mAh/g (14 mAh/cm²) [판독 그림 5] = +92 % [카드 산술] (원문 '≈48 %' 는 분모를 HEBM 값으로 잡은 수) — 혼합 강도가 접촉 (이용률) 을 바꾼다는 방향은 frankenberg2025 (E_m 축) 와 같다.
 > **못 주는 것**: 볼 질량 · 장입 · 충전율 [미확인] → E_m · E_col 로 환산 불가 (frankenberg2025 와 달리 볼 DEM 없음) · 기공률 · 밀도 · 두께 · 탈압 0 · 입도 분포 0 · 셀 하나 · 탄소 (C65) 가 Reference · HEBM 셀에만 있어 LNO 셀 비교는 통제 안 됨.
 > ⛔ 값 전이 0 · 결과 전 대조 0 · DEM 03 수치와 나란히 두지 않는다.
+
+> 2026-12-21 추가 — `bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode` [Bazz26RAM] (A.M. Bazzoun · S. Hink · K.P. Birke, *Chem. Eng. J.* 543 (2026) 178637 · Mercedes-Benz · Stuttgart · 실험만 · DEM 0) — **공진 음향 혼합 (LabRAM II · 58–62 Hz · 100 G 30 min · 볼 없음) ↔ 행성 볼밀 (ZrO₂ 5 mm · 500 rpm 30 min)** 한 점씩 · NMC811 : LPSCl : CNF : PTFE = 85 : 12.7 : 2 : 0.3 wt% (SE 28.9 vol% [카드 산술]) 건식 막 → 400 MPa 뺀 뒤 기공 **0.29 → 0.18** · σ_ion,eff 0.047 → 0.084–0.086 mS cm⁻¹ · σ_elec,eff −30 ~ −37 % · 입도 평균 BM 10.4 (둘째 봉우리 ≈40–50 µm [판독]) · RAM 7.3 µm.
+> · 우리 믹서 축 대응 [카드 추론]: '혼합 상태 → 압밀 기공 · 수송' 의 실측 크기 (같은 조성 · 같은 압력에서 기공 0.11 · σ_ion ×1.8) = 혼합 DEM → 압밀 DEM 으로 **출발 배치를 넘겨야** 하는 근거 · 압밀 결과 보고에 출발 배치 꼬리표 (무작위 · 부착 · 덩어리).
+> · ⛔ 넘지 말 것: 피복률 · 퍼콜레이션 수치 0 (EDX 정성 · '부착' 은 저자 해석) · 혼합 조건 한 점씩 · RAM 채움률 · 가루 질량 · 에너지 미기재 · RAM 전극이 ≈17 % 얇고 면 질량 ≈5 % 작음 (율 비교 교락) · RAM σ_ion · BM σ_elec 본문 평균이 SI 표와 다름 · 형태 조절 주장 근거 = ref [46] (합금 논문) 하나.
 
 ## I. 계면 점착 · 인터레이어 트랙 — **W_ad ↔ G_c 를 섞지 않는 축** (2026-09-23 신설)
 

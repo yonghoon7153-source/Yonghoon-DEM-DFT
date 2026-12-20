@@ -306,6 +306,14 @@
    "DEM 논문/01. Integration of DEM-based microstructure generation with FEM and RNM simulations for evaluating ionic conductivity in composite cathodes of all-solid-state batteries.pdf"
   ]
  },
+ "bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode": {
+  "figures": 15,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "J1_bazzoun2026_main.pdf",
+   "J1_bazzoun2026_SI.pdf"
+  ]
+ },
  "becker2025_li_microstructure_steel_lpscl_anode_free": {
   "figures": 30,
   "generated": "2026-11-30",

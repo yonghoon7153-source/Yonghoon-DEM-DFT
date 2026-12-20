@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 464편 · 생성 2026-12-20
+> digest 465편 · 생성 2026-12-20
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -187,11 +187,12 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (71편)
+## 복합양극 미세구조 · percolation (72편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity` | NMC111–Li₃PS₄ 유리 복합 양극의 전자 · 이온 전도도 — DC 분극 (이온 차단 / 전자 차단 대칭셀) vs AC 임피던스 (TLM 물방울) · NMC 48 / 55 / 62 vol% · SOC 0 → 50 % 에서 σ_e 26–45 배 · 식 없는 "tortuosity 4–6" — Asano (J. Elect | exp (DC 분극 · AC 임피던스 TLM — 이온 차단 · 전자 차단 대칭셀; 황화물 ASSB 복합 양극 | 2026-10-03 | 🖼 7 |
+| `bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode` | 공진 음향 혼합 (RAM) 으로 NMC811 위에 Li₆PS₅Cl 을 '띄엄띄엄 붙여' 85 wt% CAM 건식 막 양극의 이온 퍼콜레이션을 늘린다 — 400 MPa 뒤 기공 0.29 → 0.18 · σ_ion,eff 0.047 → 0.086 mS cm⁻¹ (+83 %, SI 표 평균으로는 0.084 · +77 %) ·  | exp — resonant acoustic mixing (LabRAM II 100 G) vs planetar | 2026-12-21 | 🖼 39 |
 | `becker2025_li_microstructure_steel_lpscl_anode_free` | Microstructure of Lithium Metal Electrodeposited at the Steel\|Li₆PS₅Cl Interface in “Anode-Free” Solid-State Batteries — Becker et al. (Advanced Energy Materials 2025, 15, 2404975) | mixed | 2026-11-30 | 🖼 30 |
 | `becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free` | Microstructure of electrodeposited lithium and its evolution during cycling when using metal interlayers in "anode-free" solid-state batteries — Becker et al. (Energy Environ. Sci. | exp (cryo-BIB 단면 EBSD · EDS · XRD · 전기화학) + Monte Carlo Pott | 2026-11-24 | 🖼 29 |
 | `beutl2024_round_robin_coin_cell_sulfide_assb` | 황화물 전고체전지 코인셀 (CR2032) 조립 · 시험의 4 기관 round robin — Li₆PS₅Cl (NEI "LPSCl fine" ≈1 µm) 펠릿 100 mg · ⌀10 mm · 360 MPa → 겉보기 밀도 1.49–1.60 g/cm³ ("crystallographic 1.64" 기준 상대밀도 > 90 % — | experiment (interlab round robin · CR2032 coin cell · EIS im | 2026-10-14 | 🖼 17 |

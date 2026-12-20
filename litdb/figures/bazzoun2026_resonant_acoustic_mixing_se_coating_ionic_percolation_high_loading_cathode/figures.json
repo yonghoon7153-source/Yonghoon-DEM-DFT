@@ -1,0 +1,962 @@
+{
+ "slug": "bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-20",
+ "sources": [
+  "J1_bazzoun2026_main.pdf",
+  "J1_bazzoun2026_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Schematic illustration of ionic percolation in composite cathodes at low and high CAM loadings. Conventional mixing promotes SE discontinuity at high CAM fractions, whereas CAM@SE coatings can maintain continuous ionic pathways. (b) Simplified mass–spring–damper model of the resonant acoustic mixing (RAM) system. (c) Powder dynamics inside a RAM vessel showing repeated redistribution and particle mobility. (d) Conceptual depiction of discrete SE coating formation on CAM particles through RAM-driven interactions. (e) Comparison of different CAM–SE microstructural arrangements, including conventional mixing, discrete surface-associated SE distributions, and continuous core–shell-type coatings, highlighting the balance between ionic percolation and electronic transport. (f) Schematic illustration of repeated particle–particle and particle–wall interactions during RAM processing,",
+   "rotated_deg": 0,
+   "bbox": [
+    75.6,
+    49.5,
+    519.6,
+    569.2
+   ],
+   "w": 1851,
+   "h": 2166,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.892,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. SEM images of the pristine materials: (a) polycrystalline NMC811 cathode active material (CAM) with secondary particle morphology, and (b) Li6PS5Cl solid electrolyte (SE) consisting of sub-micrometer particles. (c) Nyquist plot of the pristine Li6PS5Cl solid electrolyte measured at room temperature, showing an ionic conductivity of approximately 0.96 mS cm−1. mechanical accommodation and surface adherence of the softer SE particles during repeated contact events. In contrast to ball milling, the absence of grinding media suppresses severe impact fracture, abrasive collisions, and large-scale SE agglomeration. As a result, RAM promotes the formation of discrete, boundary-associated, and surface-adherent SE domains around the CAM particles rather than isolated SE agglom- erates or dense continuous shell-like coatings (Fig. 1d–f). The sealed vessel further minimizes contamination an",
+   "rotated_deg": 0,
+   "bbox": [
+    75.6,
+    48.4,
+    519.6,
+    185.7
+   ],
+   "w": 1851,
+   "h": 573,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.518,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 눈: (c) 반원 끝 · 꼬리 시작 Z′ ≈143 Ω (−Z″ ≈20 Ω) · 고주파 첫 점 Z′ ≈85 Ω"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. SEM and EDX mapping of composite particles prepared by (a) ball milling (BM) and (b) resonant acoustic mixing (RAM). Each panel includes a secondary electron image together with elemental intensity maps for P, S, Cl, Mn, Co, and Ni shown in grayscale. False-color overlay maps highlight sulfur (S, yellow), representing the solid electrolyte (SE), and nickel (Ni, cyan), representing the cathode active material (CAM). BM produces discontinuous and agglomerated SE-rich regions with limited CAM–SE interfacial overlap, whereas RAM yields more homogeneous, boundary-associated, and surface-adherent SE distributions around the CAM particles. support improved ionic transport pathways and enhanced CAM–SE interfacial connectivity within the composite. in Fig. 3, which revealed boundary-associated and surface-adherent SE distributions around the CAM particles. In contrast, the BM-processed co",
+   "rotated_deg": 0,
+   "bbox": [
+    75.6,
+    49.5,
+    519.6,
+    400.7
+   ],
+   "w": 1851,
+   "h": 1464,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.249,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. (a) XRD patterns of the pristine CAM, SE, and the BM- and RAM- processed composites. All mixed samples show a simple superposition of NMC811 and Li6PS5Cl reflections, confirming no structural changes during mixing. (b) Particle-size distributions of the pristine CAM and SE powders together with the BM- and RAM-processed composite powders. The RAM composite maintains a narrower particle-size distribution with reduced ag- glomeration, whereas the BM composite exhibits broader and coarser particle domains consistent with enhanced particle agglomeration during processing.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.7,
+    282.8,
+    475.6
+   ],
+   "w": 1048,
+   "h": 1775,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.96,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 눈: SE 봉우리 ≈1.3–1.5 µm (q ≈14 %) · CAM ≈5.8 µm (q ≈25 %) · RAM ≈6.5–7.5 µm (q ≈14 %) · BM ≈6.5 µm (q ≈8 %) + 둘째 봉우리 ≈40–50 µm (q ≈1.4 %)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Ion-milled cross-sections with EDX elemental maps of pressed composite cathodes prepared by (a) ball milling (BM) and (b) resonant acoustic mixing (RAM). The BM electrode shows heterogeneous packing with discrete SE-rich regions, whereas the RAM electrode exhibits a more homogeneous CAM–SE distribution with boundary-associated and surface-adherent sulfur signals (yellow) around the CAM particles. respective ionic conductivities, confirming that electronic transport is not rate-limiting. Because electronic conduction is dominated by the CNF network, the lower 𝜎elec,eff in the RAM electrode is attributed to differences in CNF connectivity imposed by the distinct microstruc- tures. In the BM cathode, lower densification (2.65 g cm−3; 𝜀= 0.29) and the presence of CAM agglomerates permit long-range CNF bridging, consistent with the filament-like carbon features observed in Fig. 5a. In",
+   "rotated_deg": 0,
+   "bbox": [
+    94.6,
+    49.5,
+    500.7,
+    538.5
+   ],
+   "w": 1693,
+   "h": 2038,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.364,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. (a) Measured densities of BM and RAM cathodes before and after pressing. (b) Calculated porosity of BM and RAM cathodes before and after pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.0,
+    49.5,
+    275.0,
+    449.1
+   ],
+   "w": 934,
+   "h": 1666,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.856,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 화소 좌표 (축 눈금 2.0–4.0 · 0.1–0.5) 두 번: BM 전 2.26/0.398 · 뒤 2.66/0.290 · RAM 전 2.24/0.403 · 뒤 3.07/0.179"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. (a) Effective ionic conductivity and (b) effective electronic conductiv- ity of BM and RAM cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    49.5,
+    563.7,
+    443.7
+   ],
+   "w": 1097,
+   "h": 1643,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.865,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 화소 좌표 두 번: (a) BM 0.0475 (막대 0.0541 위끝) · RAM 0.0860 (0.0769–0.0953) · (b) BM 2.69 (위끝 3.01) · RAM 1.89 (1.79–1.99)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Electrochemical performance of BM and RAM composite cathodes: (a) first-cycle charge–discharge curves (0.05 C), (b) rate capability under discharge rates from 0.1 C to 2 C, and (c) cycling performance at 0.1 C. island-type SE arrangement on the CAM surface. Unlike the continuous, core–shell coatings that may develop during high-energy or shear-based processing, this morphology maintains open electronic contact between adjacent CAM particles while still providing intimate, localized AM–SE interfaces. Fully conformal coatings are known to impede electronic percolation and increase charge-transfer resistance in high-loading elec- trodes [16]. The discrete RAM-derived geometry avoids this limitation by balancing electronic continuity with effective ionic access. the composite for compaction: under 400 MPa, the RAM electrodes densify uniformly, collapse interparticle voids, and consol",
+   "rotated_deg": 0,
+   "bbox": [
+    75.5,
+    49.5,
+    519.5,
+    472.9
+   ],
+   "w": 1851,
+   "h": 1765,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.955,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 눈: 본문 숫자 (첫 회 · 율 · 30 회) 와 같은 자리 — 율 시험 0.1C RAM ≈158/157/156 · BM ≈140/138.5/137"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Triplicate impedance spectroscopy plots of full blocking cells for effective ionic conductivity: (a) ball-milled (BM) cathodes and (b) resonance acoustic mixed (RAM) cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    37.8,
+    64.8,
+    557.4,
+    265.4
+   ],
+   "w": 2166,
+   "h": 836,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_SI.pdf",
+   "blank": 0.958,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: DC polarization measurements for triplicate cells: (a) and (b) ball-milled (BM) cathodes, (c) and (d) resonance acoustic mixed (RAM) cathodes, used to determine effective electronic conductivity in ion blocking cell configurations.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.5,
+    297.4,
+    554.7,
+    697.1
+   ],
+   "w": 2165,
+   "h": 1666,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_SI.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)",
+   "figure_read": "[판독] 화소 좌표 (전류 축 0–6 mA): 25 mV 단계 전류 BM ≈3.84 · 3.31 · 3.06 mA · RAM ≈3.31 · 3.25 · 2.97 mA (10–25 mV 기울기 BM ≈6.6 · 7.5 · 8.4–8.7 Ω · RAM ≈8.5 · 7.5 · 7.7 Ω)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 Material densities used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    301.6,
+    44.4,
+    558.2,
+    125.2
+   ],
+   "w": 1070,
+   "h": 338,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.919,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 12,
+   "file": "tab_2.png",
+   "caption": "Table 2 Comparison of CAM–SE coating and mixing strategies based on key processing and microstructural characteristics. Method Scalability & industrial feasibility Process complexity Mechanical/ energy load Wear & contamination risk",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    44.4,
+    554.7,
+    313.6
+   ],
+   "w": 2177,
+   "h": 1123,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "blank": 0.919,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Measured density and porosity of BM and RAM cathodes before and after pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    37.1,
+    72.7,
+    557.9,
+    342.1
+   ],
+   "w": 2171,
+   "h": 1123,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_SI.pdf",
+   "blank": 0.907,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 4,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Fitted parameters of the Z-type TLM and calculated effective ionic conductivity for symmetric composite-cathode cells for BM and RAM, for three replicates each.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.4,
+    381.3,
+    554.0,
+    582.0
+   ],
+   "w": 2129,
+   "h": 838,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_SI.pdf",
+   "blank": 0.909,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 4,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Measured effective electronic conductivity of BM and RAM cathodes determined by DC polarization, for three replicates each.",
+   "rotated_deg": 0,
+   "bbox": [
+    55.7,
+    607.5,
+    555.7,
+    787.4
+   ],
+   "w": 2084,
+   "h": 750,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_SI.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 도구로 원해상도 전부 열어 봄 (도구 크롭 15 장 · 다시 자를 것 없음)"
+  },
+  {
+   "key": "txt_p1_abstract_83pct",
+   "kind": "text",
+   "label": "p1_abstract_83pct",
+   "page": 1,
+   "file": "txt_p1_abstract_83pct.png",
+   "caption": "본문 문장 크롭 — 초록: RAM · NMC811 + Li6PS5Cl · 유효 이온전도도 83 % 증가 · 볼밀 대비",
+   "rotated_deg": 0,
+   "bbox": [
+    199,
+    272.0,
+    563,
+    389.9
+   ],
+   "w": 1517,
+   "h": 492,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p2_mixing_protocol",
+   "kind": "text",
+   "label": "p2_mixing_protocol",
+   "page": 2,
+   "file": "txt_p2_mixing_protocol.png",
+   "caption": "본문 문장 크롭 — 2.2 혼합: 조성 85 : 12.7 : 2 : 0.3 wt% · BM 500 rpm 30 min (5 mm ZrO2 · 1 : 5) · RAM 100 G 30 min · CNF · PTFE 순차",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    522.8,
+    563,
+    741.7
+   ],
+   "w": 1080,
+   "h": 913,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p4_loading",
+   "kind": "text",
+   "label": "p4_loading",
+   "page": 4,
+   "file": "txt_p4_loading.png",
+   "caption": "본문 문장 크롭 — 2.3 막 두께 ≈170 µm · CAM 31–33 mg cm⁻² · 이론 6.3–6.5 mAh cm⁻² · Table S1",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    455.8,
+    294,
+    518.5
+   ],
+   "w": 1075,
+   "h": 262,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p4_porosity_caveat",
+   "kind": "text",
+   "label": "p4_porosity_caveat",
+   "page": 4,
+   "file": "txt_p4_porosity_caveat.png",
+   "caption": "본문 문장 크롭 — 2.5 기공률 정의: 거시 공극만 · 손 측정 질량 · 두께 → 절대값 편차 단서",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    532.9,
+    563,
+    584.8
+   ],
+   "w": 1080,
+   "h": 217,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p5_tlm_sigma_ion",
+   "kind": "text",
+   "label": "p5_tlm_sigma_ion",
+   "page": 5,
+   "file": "txt_p5_tlm_sigma_ion.png",
+   "caption": "본문 문장 크롭 — 식 (3) σ_ion,eff = l/(R_ion A) · l = 두 양극 층 전체 두께 · 대칭 완전 차단 셀",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    397.5,
+    294,
+    497.6
+   ],
+   "w": 1075,
+   "h": 418,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p5_dc_polarization",
+   "kind": "text",
+   "label": "p5_dc_polarization",
+   "page": 5,
+   "file": "txt_p5_dc_polarization.png",
+   "caption": "본문 문장 크롭 — DC 분극: 400 MPa · ≈50 MPa 셀 · 0→25 mV 5 mV 단계 2 h · 식 (4)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    498.0,
+    294,
+    668.8
+   ],
+   "w": 1075,
+   "h": 712,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p5_size_modulus",
+   "kind": "text",
+   "label": "p5_size_modulus",
+   "page": 5,
+   "file": "txt_p5_size_modulus.png",
+   "caption": "본문 문장 크롭 — SE ∼1.5 µm vs CAM ∼5.7 µm · 영률 ∼22 vs ∼161 GPa [32,33] (부착 해석)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    562.8,
+    563,
+    657.3
+   ],
+   "w": 1080,
+   "h": 395,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p6_cross_section_no_damage",
+   "kind": "text",
+   "label": "p6_cross_section_no_damage",
+   "page": 6,
+   "file": "txt_p6_cross_section_no_damage.png",
+   "caption": "본문 문장 크롭 — 단면: 'CAM 이 구형 유지 · 혼합 · 압축으로 보이는 손상 없음' (그림 5 와 대조할 문장)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    629.5,
+    563,
+    690.6
+   ],
+   "w": 1080,
+   "h": 255,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p7_sigma_ion_83",
+   "kind": "text",
+   "label": "p7_sigma_ion_83",
+   "page": 7,
+   "file": "txt_p7_sigma_ion_83.png",
+   "caption": "본문 문장 크롭 — σ_ion,eff RAM 0.086 · BM 0.047 mS cm⁻¹ (벌크 0.96 의 9 · 5 %) · +83 % · SE ≈29 vol%",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    282.8,
+    563,
+    522.5
+   ],
+   "w": 1080,
+   "h": 999,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p7_dem_uncited",
+   "kind": "text",
+   "label": "p7_dem_uncited",
+   "page": 7,
+   "file": "txt_p7_dem_uncited.png",
+   "caption": "본문 문장 크롭 — '우리 앞선 DEM 기반 수송 모델 연구와 맞는다' — 이 문장에는 참고문헌 번호가 없다 (p.10 의 [33,35] 가 그 연구)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    627.3,
+    563,
+    689.5
+   ],
+   "w": 1080,
+   "h": 260,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p7_sigma_elec",
+   "kind": "text",
+   "label": "p7_sigma_elec",
+   "page": 7,
+   "file": "txt_p7_sigma_elec.png",
+   "caption": "본문 문장 크롭 — σ_elec,eff BM 2.69 · RAM 1.89 mS cm⁻¹ · ∼30 % 감소 (Table S3 평균 2.99 와 대조)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    689.9,
+    563,
+    741.7
+   ],
+   "w": 1080,
+   "h": 217,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p8_first_cycle",
+   "kind": "text",
+   "label": "p8_first_cycle",
+   "page": 8,
+   "file": "txt_p8_first_cycle.png",
+   "caption": "본문 문장 크롭 — 셀 ≥3 개 평균 · 0.05C 첫 회: RAM 187/180 (96.3 %) · BM 172/163 (94.8 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    606.3,
+    563,
+    741.7
+   ],
+   "w": 1080,
+   "h": 565,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p9_rate",
+   "kind": "text",
+   "label": "p9_rate",
+   "page": 9,
+   "file": "txt_p9_rate.png",
+   "caption": "본문 문장 크롭 — 율: 0.1 · 0.3 · 0.5 · 1 · 2C 방전 용량과 차이 (+13 · 30 · 68 · 182 · 216 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    507.0,
+    294,
+    698.6
+   ],
+   "w": 1075,
+   "h": 799,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p11_percolation_limit",
+   "kind": "text",
+   "label": "p11_percolation_limit",
+   "page": 11,
+   "file": "txt_p11_percolation_limit.png",
+   "caption": "본문 문장 크롭 — 85 wt% · ≈33 mg cm⁻² (∼6.5 mAh cm⁻²) · SE ∼29 vol% · PTFE 0.3 wt% — '실용 이온 퍼콜레이션 한계 가까이'",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    84.5,
+    294,
+    219.8
+   ],
+   "w": 1075,
+   "h": 564,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p11_tunability_ref46",
+   "kind": "text",
+   "label": "p11_tunability_ref46",
+   "page": 11,
+   "file": "txt_p11_tunability_ref46.png",
+   "caption": "본문 문장 크롭 — 형태 조절 가능성 (입경 비 · 가속 · 채움 · 용기) 주장 · 근거 [46] = 합금 분산강화 논문 (Sci. Rep.)",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    485.5,
+    563,
+    618.1
+   ],
+   "w": 1080,
+   "h": 554,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "eq_1_density",
+   "kind": "equation",
+   "label": "1_density",
+   "page": 4,
+   "file": "eq_1_density.png",
+   "caption": "식 (1) 겉보기 밀도 ρ = m/(π(d/2)² h) · d = 10 mm",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    389.6,
+    563,
+    466.9
+   ],
+   "w": 1080,
+   "h": 323,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "eq_2_porosity",
+   "kind": "equation",
+   "label": "2_porosity",
+   "page": 4,
+   "file": "eq_2_porosity.png",
+   "caption": "식 (2) 기공률 ε = 1 − ρ_measured/ρ_theoretical",
+   "rotated_deg": 0,
+   "bbox": [
+    304,
+    456.9,
+    563,
+    512.1
+   ],
+   "w": 1080,
+   "h": 231,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "eq_3_sigma_ion",
+   "kind": "equation",
+   "label": "3_sigma_ion",
+   "page": 5,
+   "file": "eq_3_sigma_ion.png",
+   "caption": "식 (3) σ_ion,eff = l/(R_ion A)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    418.4,
+    294,
+    466.3
+   ],
+   "w": 1075,
+   "h": 200,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "eq_4_sigma_elec",
+   "kind": "equation",
+   "label": "4_sigma_elec",
+   "page": 5,
+   "file": "eq_4_sigma_elec.png",
+   "caption": "식 (4) σ_elec,eff = l/(R_elec A)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    614.3,
+    294,
+    668.8
+   ],
+   "w": 1075,
+   "h": 228,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)"
+  },
+  {
+   "key": "txt_p3_ram_resonance",
+   "kind": "text",
+   "label": "p3_ram_resonance",
+   "page": 3,
+   "file": "txt_p3_ram_resonance.png",
+   "caption": "본문 문장 크롭 — RAM 원리: 58–62 Hz 공진 · ∼100 G · mm 진폭 · 매체 없음 · 입경 비대칭 · 낮은 영률 SE (저자 해석) — 왼 단 + 오른 단",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    654.4,
+    294,
+    741.7
+   ],
+   "w": 1080,
+   "h": 698,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)",
+   "parts": [
+    [
+     3,
+     "L",
+     654.4,
+     741.7
+    ],
+    [
+     3,
+     "R",
+     654.4,
+     730.7
+    ]
+   ]
+  },
+  {
+   "key": "txt_p5_cell_cycling",
+   "kind": "text",
+   "label": "p5_cell_cycling",
+   "page": 5,
+   "file": "txt_p5_cell_cycling.png",
+   "caption": "본문 문장 크롭 — 2.7 셀: 분리막 SE ≈100 mg (평균 입경 ∼3 µm) 400 MPa · 9 mm 양극 · Li–In · 5.0 Nm ≈20 MPa · 3.63–1.93 V vs Li–In · 1C = 200 mA g⁻¹ — 왼 단 끝 + 오른 단 머리",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    700.4,
+    294,
+    741.7
+   ],
+   "w": 1080,
+   "h": 1242,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)",
+   "parts": [
+    [
+     5,
+     "L",
+     700.4,
+     741.7
+    ],
+    [
+     5,
+     "R",
+     53.2,
+     306.2
+    ]
+   ]
+  },
+  {
+   "key": "txt_p6_psd_means",
+   "kind": "text",
+   "label": "p6_psd_means",
+   "page": 6,
+   "file": "txt_p6_psd_means.png",
+   "caption": "본문 문장 크롭 — PSD 평균: SE 1.46 · CAM 5.73 · RAM 7.3 · BM 10.4 µm · 서브마이크론 분율 해석 — 왼 단 끝 + 오른 단",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    625.9,
+    294,
+    741.7
+   ],
+   "w": 1080,
+   "h": 1052,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)",
+   "parts": [
+    [
+     6,
+     "L",
+     625.9,
+     741.7
+    ],
+    [
+     6,
+     "R",
+     466.8,
+     599.4
+    ]
+   ]
+  },
+  {
+   "key": "txt_p7_density_porosity",
+   "kind": "text",
+   "label": "p7_density_porosity",
+   "page": 7,
+   "file": "txt_p7_density_porosity.png",
+   "caption": "본문 문장 크롭 — 이론 밀도 ∼3.75 · 전: BM 2.25 / 0.397 · RAM 2.21 / 0.41 · 400 MPa 뒤: BM 2.65 / 0.29 · RAM 3.07 / 0.18 — 왼 단 끝 + 오른 단 머리",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    688.9,
+    294,
+    741.7
+   ],
+   "w": 1080,
+   "h": 669,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)",
+   "parts": [
+    [
+     7,
+     "L",
+     688.9,
+     741.7
+    ],
+    [
+     7,
+     "R",
+     53.2,
+     157.1
+    ]
+   ]
+  },
+  {
+   "key": "txt_p9_cycling",
+   "kind": "text",
+   "label": "p9_cycling",
+   "page": 9,
+   "file": "txt_p9_cycling.png",
+   "caption": "본문 문장 크롭 — 0.1C 30 회: RAM 162.5 → 115.0 (71 %) · BM 142.3 → 84.6 (59 %) — 왼 단 끝 + 오른 단",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    699.7,
+    294,
+    743.6
+   ],
+   "w": 1080,
+   "h": 284,
+   "dpi": 300,
+   "src": "J1_bazzoun2026_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip, 300 dpi) — 카드 인용 문장 · 식, 줄 간격 가운데에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 도구로 열어 첫 줄 · 끝 줄 확인 (첫 판 22 장은 이웃 줄 조각이 섞여 전부 다시 자름)",
+   "parts": [
+    [
+     9,
+     "L",
+     699.7,
+     743.6
+    ],
+    [
+     9,
+     "R",
+     492.0,
+     512.4
+    ]
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "J1_bazzoun2026_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "J1_bazzoun2026_SI.pdf",
+   "above_adjacent": 3,
+   "below_adjacent": 0,
+   "caption_below": true
+  }
+ ]
+}
