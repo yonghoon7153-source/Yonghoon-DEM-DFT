@@ -1,0 +1,422 @@
+{
+ "slug": "raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "F2_BattMo_2512.17933v2.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1: A selection of the parameterized battery geometries available. Clockwise from top left are: A single-layer pouch cell, CR 2016 coin cell, 30-layer pouch cell and jelly roll cylindrical cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.9,
+    204.8,
+    612.0,
+    554.8
+   ],
+   "w": 2276,
+   "h": 1459,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "blank": 0.638,
+   "viewed": true,
+   "note": "tool crop kept: graphic only (caption in figures.json, as tool convention); 4 panels incl. jelly-roll zoom insets; checked visually at 300 dpi + 400–500 dpi page renders"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2: The computational graph of an active material model.",
+   "rotated_deg": 0,
+   "bbox": [
+    112.8,
+    66.0,
+    499.2,
+    336.8
+   ],
+   "w": 1610,
+   "h": 1130,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "blank": 0.886,
+   "viewed": true,
+   "note": "tool crop kept: whole graph (23 nodes) with no clipping; checked visually"
+  },
+  {
+   "key": "t_family",
+   "kind": "table",
+   "label": "tab_battmo_family",
+   "page": 5,
+   "file": "tab_battmo_family.png",
+   "caption": "Unnumbered table (p.5, under Sec 3.5 'BattMo family', heading line on p.4): BattMo (MATLAB, this paper) · BattMo.jl (Julia) · PyBattMo (Python wrapper around BattMo.jl) · BattMoApp (web app on BattMo.jl). No caption, no table number in the PDF.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    69.5,
+    544.0,
+    154.5
+   ],
+   "w": 1984,
+   "h": 355,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "table region rendered by hand (2026-12-21, duet) — unnumbered, uncaptioned table the tool cannot anchor; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_abstract_fv_dfn",
+   "page": 1,
+   "file": "txt_p1_abstract_fv_dfn.png",
+   "caption": "Abstract ¶1: BattMo = flexible finite-volume continuum framework in MATLAB for electrochemical cells; many chemistries; 3D designs (cylindrical, prismatic).",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    274.5,
+    516.9,
+    322.4
+   ],
+   "w": 1757,
+   "h": 201,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p1_abstract_json_battinfo",
+   "page": 1,
+   "file": "txt_p1_abstract_json_battinfo.png",
+   "caption": "Abstract ¶2: inputs (material + geometry) via JSON schemas following BattINFO ontology, FAIR principles.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    322.3,
+    516.9,
+    370.2
+   ],
+   "w": 1757,
+   "h": 201,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p1_abstract_dfn_thermal_sei_composite",
+   "page": 1,
+   "file": "txt_p1_abstract_dfn_thermal_sei_composite.png",
+   "caption": "Abstract ¶3: DFN as base model; fully coupled thermal; SEI growth; composite (Si + graphite) material possible.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    370.2,
+    516.9,
+    406.0
+   ],
+   "w": 1757,
+   "h": 150,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p1_abstract_graph",
+   "page": 1,
+   "file": "txt_p1_abstract_graph.png",
+   "caption": "Abstract ¶4: hierarchical models; each model = computational graph (variables = nodes, functional relations = edges).",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    406.0,
+    516.9,
+    453.9
+   ],
+   "w": 1757,
+   "h": 201,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p1_abstract_ad_adjoint",
+   "page": 1,
+   "file": "txt_p1_abstract_ad_adjoint.png",
+   "caption": "Abstract ¶5: automatic differentiation + adjoint; gradients of objectives w.r.t. all parameters; gradient-based calibration to experimental data.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    453.9,
+    516.9,
+    501.7
+   ],
+   "w": 1757,
+   "h": 200,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p1_need_3d_users",
+   "page": 1,
+   "file": "txt_p1_need_3d_users.png",
+   "caption": "Sec 1 ¶2: fully 3D geometry, modifiable equations, library of parameterized geometries, geometry design optimization; target users.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    601.9,
+    544.3,
+    682.5
+   ],
+   "w": 1985,
+   "h": 337,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p1_need_calibration",
+   "page": 1,
+   "file": "txt_p1_need_calibration.png",
+   "caption": "Sec 1 ¶3: parameter calibration is the challenge; adjoint approach calibrates in reasonable time (no time or case number given).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    683.2,
+    544.3,
+    723.2
+   ],
+   "w": 1985,
+   "h": 168,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p2_field_pybamm_pybop_cidemod",
+   "page": 2,
+   "file": "txt_p2_field_pybamm_pybop_cidemod.png",
+   "caption": "Sec 2: PyBaMM, cideMOD, LIONSIMBA, PETLion; PyBaMM 2D/3D only recently (2025), calibration via external PyBOP; BattMo degradation = SEI (Safari, Bolay) + plating; cideMOD (FEniCS) 3D but no AD.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    97.6,
+    544.3,
+    259.5
+   ],
+   "w": 1985,
+   "h": 676,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p2_design_mrst_octave_amgcl",
+   "page": 2,
+   "file": "txt_p2_design_mrst_octave_amgcl.png",
+   "caption": "Sec 3: built on MRST (meshing, nonlinear solves, low-order FV, fully implicit time); Octave compatibility attempted; no extra MATLAB toolboxes; AMGCL preconditioners recommended.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    304.8,
+    544.3,
+    399.0
+   ],
+   "w": 1985,
+   "h": 393,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p2_functionality_list",
+   "page": 2,
+   "file": "txt_p2_functionality_list.png",
+   "caption": "Sec 3.1: 14-item feature list (JSON input, format library, graph design, coupled electrochemical-thermal, 3D viz, calibration, design optimization, CC/CV/CCCV/time series, SEI, composite, Si swelling, material database, alkaline electrolyser, proton ceramic membrane).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    435.4,
+    448.2,
+    646.8
+   ],
+   "w": 1585,
+   "h": 881,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p2_format_library",
+   "page": 2,
+   "file": "txt_p2_format_library.png",
+   "caption": "Sec 3.2: coin, jelly roll, multi-pouch cells with tab layouts; parameterized; 1D/2D grids for P2D and P3D.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    683.2,
+    544.3,
+    723.2
+   ],
+   "w": 1985,
+   "h": 168,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p4_graph_model",
+   "page": 4,
+   "file": "txt_p4_graph_model.png",
+   "caption": "Sec 3.3: graph-based design — nodes = variables, directed edges = functional relations; ready when roots = governing variables and leaves = governing equations; coupling = new parent model with sub-graphs + new edges.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    398.2,
+    544.3,
+    533.1
+   ],
+   "w": 1985,
+   "h": 563,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p4_examples",
+   "page": 4,
+   "file": "txt_p4_examples.png",
+   "caption": "Sec 3.4: documented and tested examples; aim of cross-compatibility (any chemistry x any format); documentation and example-list web addresses (not opened).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    570.0,
+    544.3,
+    637.8
+   ],
+   "w": 1985,
+   "h": 283,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p5_research_impact",
+   "page": 5,
+   "file": "txt_p5_research_impact.png",
+   "caption": "Sec 4: research impact — reproducible cell development; used in commercial/non-commercial projects; publications [5],[16]; EU HYDRA and BATMAX (LNMO, commercial LFP/NMC, 1D and 3D).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    200.9,
+    544.3,
+    281.5
+   ],
+   "w": 1985,
+   "h": 336,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p5_ai_disclosure",
+   "page": 5,
+   "file": "txt_p5_ai_disclosure.png",
+   "caption": "Sec 5: AI usage disclosure — very minor AI use in software development; AI used for phrasing of the manuscript; authors reviewed.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    327.4,
+    544.3,
+    380.9
+   ],
+   "w": 1985,
+   "h": 224,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p5_acknowledgements",
+   "page": 5,
+   "file": "txt_p5_acknowledgements.png",
+   "caption": "Sec 6: funding — EU grants IntelLiGent, HYDRA, BIG-MAP, BATMAX, DigiBatt (contains the typo 'has been mainly been developed').",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    426.7,
+    544.3,
+    466.7
+   ],
+   "w": 1985,
+   "h": 168,
+   "dpi": 300,
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "manual_crop": "text paragraph rendered by hand (2026-12-21, duet) — cited as evidence in the card; checked visually",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "F2_BattMo_2512.17933v2.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

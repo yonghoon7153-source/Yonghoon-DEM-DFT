@@ -318,7 +318,7 @@ G_hull (분해 에너지 크기) 을 최대로 하는 x_β 를 **x_m** 이라 �
 3. *"Thus, the pre-peak H_L has to be contributed by the interface decomposition between LGPS and glass at a weak local mechanical constriction"* — 소거법이다.
 4. 프리피크가 전부 3 V 근처 → 초기 계면의 **K_eff ≈ 4.6–4.9 GPa** (2 V 의 K_crit 전부보다 높고 3 V 의 K_crit 전부보다 낮다).
 5. 첫 충전 뒤 전류가 사라진다 → 국소 분해가 K_eff 를 계면 K_crit (< 14 GPa) 과 유리 자기 K_crit (< 6 GPa) 위로 올렸다 → 충전된 펠릿 전체에서 K_eff > 14 GPa.
-6. 결정 LSPS (ref 12) · LGPS (refs 1, 4, 13) 의 K_eff 상한은 계산–실험 대조로 **15–20 GPa** 쯤 — 전해질의 탄성률이 정하고, 결정 (ref 19) 과 비정질 (ref 20) 황화물이 비슷하다.
+6. 결정 LSPS (ref 12) · LGPS (refs 1, 4, 13) 의 K_eff 상한은 계산–실험 대조로 **15–20 GPa** 쯤 — 전해질의 탄성률이 정하고, 결정 (ref 19) 과 비정질 (ref 20) 황화물이 비슷하다. ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: ref 12 = Wu 2018 원문에는 K_eff 값이 없다 (β_shell 축 그림과 코어 탄성률 20–30 GPa 만 있음) — '15–20 GPa' 는 이 논문 (Fitzhugh 2021) 의 문장이며 Wu 2018 의 값이 아니다. 20 GPa 는 코어 탄성률에서 왔을 수 있다 [추정]. 확인: `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116).
 7. 결론 단서: *"the examples given here are tested at an experimental condition with strong mechanical constriction … so that the decomposition current is largely inhibited after the initial charge regardless of the composition"* — 즉 **설계의 이득이 나야 할 '약한 구속' 조건은 시험하지 않았다.** 조성 수정 전략이 공극 제거 · 미세 균열 방지의 부담을 덜 것이라는 것은 전망이다.
 
 ---

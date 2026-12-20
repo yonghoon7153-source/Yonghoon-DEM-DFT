@@ -510,7 +510,7 @@ Li 금속과 닿은 전해질을 **두 숫자** — 구속이 없을 때의 계�
 
 - **ref 9** — Fitzhugh, Chen, Wang, Ye, Li, *Energy Environ. Sci.* **14**, 4574 (2021): K_crit · 양극 전압 쪽 계면상. 갭 보고서 (가) 묶음의 둘째 편. → 같은 날 digest `fitzhugh2021_sei_design_constrained_ensemble` (이 digest 작성자는 원문을 읽지 않았다).
 - **ref 16** — Fitzhugh, Wu, Ye, Deng, Qi, Li, *Adv. Energy Mater.* **9**, 1900807 (2019): 이 논문이 구속 hull 의 '절차' 출처로 든 편. → 같은 날 digest `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` — 그 digest 에 따르면 부피를 무시한 편이라 V(x) · ε(x) 의 식은 없다 (원문은 읽지 않았다).
-- **ref 10** — Fitzhugh, Wu, Ye, Su, Li, *Small* **15**, 1901470 (2019) · **ref 11** — Fitzhugh, Ye, Li, *J. Mater. Chem. A* **7**, 23604 (2019) · **ref 13** — Wu, Fitzhugh, Ye, Ning, Li, *Nat. Commun.* **9**, 4037 (2018): K_eff ≈ 20 GPa 의 근거 · core–shell 구조 설계 · **ε_RXN 과 기준 부피의 식이 있을 원전**. **안 읽음** — §5.3 의 [추정] 을 떼려면 여기.
+- **ref 10** — Fitzhugh, Wu, Ye, Su, Li, *Small* **15**, 1901470 (2019) · **ref 11** — Fitzhugh, Ye, Li, *J. Mater. Chem. A* **7**, 23604 (2019) · **ref 13** — Wu, Fitzhugh, Ye, Ning, Li, *Nat. Commun.* **9**, 4037 (2018): K_eff ≈ 20 GPa 의 근거 · core–shell 구조 설계 · **ε_RXN 과 기준 부피의 식이 있을 원전**. **안 읽음** — §5.3 의 [추정] 을 떼려면 여기. ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: Wu 2018 (ref 13) 원문에는 K_eff ≈ 20 GPa 라는 값이 없다 (본문 · SI 의 GPa 값: 140 · 75 · 코어 탄성률 20–30 · β_shell 두 값). 이 논문이 refs 7 · 8 · 10 · 13 을 함께 든 근거이고, 20 GPa 는 Wu 2018 의 코어 탄성률 20–30 GPa 에서 왔을 수 있다 [추정]. 확인: `wu2018_core_shell_lsps_cl_mechanical_constriction_esw` (§J-116).
 - **ref 4** — Ye & Li, *Nature* **593**, 218 (2021): dynamic stability · 다층 구성 · LGPS 중앙층 10,000 사이클. **안 읽음.**
 - 이 논문에서 **확인 못 한 것**: MP 판 · 준안정 상 처리 · 기체 상 처리 · K\* 학습 자료의 범위 (5–25 GPa 가 축 범위인지 자료 범위인지) · 오차 지표의 종류 · V(x) · ε(x) 의 식 · 셀 면적 기준 · 표지의 라이선스 문구.
 

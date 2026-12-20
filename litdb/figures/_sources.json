@@ -1311,6 +1311,14 @@
    "efd3b507-2._Decoding_Multiscale_Degradation_of_Layered_Cathodes_in_All_Solid_State_Lithium_Batteries_An_Advanced_Diagnostics_Driven_Framework.pdf"
   ]
  },
+ "gao2023_gamma_radiation_li_metal_battery_component_degradation": {
+  "figures": 59,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "G3. Radiation effects on lithium metal batteries.pdf",
+   "G3. Sup) Radiation effects on lithium metal batteries mmc1.pdf"
+  ]
+ },
  "gao2024_cu_i_codoped_li2s_redox_kinetics": {
   "figures": 37,
   "generated": "2026-12-08",
@@ -2770,12 +2778,27 @@
    "lee2026_deck.pdf"
   ]
  },
+ "lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb": {
+  "figures": 98,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "1. Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries.pdf",
+   "1. Sup Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries.pdf"
+  ]
+ },
  "lee2026_unveiling_ptfe_dry_electrode_digital_twin": {
   "figures": 36,
   "generated": "2026-10-13",
   "pdfs": [
    "aadb168b-4._Unveiling_the_Structural_Advantages_in_PTFE_Based_Dry_Processed_Electrodes_for_Sulfide_Based_All_Solid_State_Batteries_via_3D_Microstructure_Resolved_Analysis.pdf",
    "29772169-4._Sup_Unveiling_the_Structural_Advantages_in_PTFE_Based_Dry_Processed_Electrodes_for_Sulfide_Based_All_Solid_State_Batteries_via_3D_Microstructure_Resolved_Analysis.pdf"
+  ]
+ },
+ "lee2027_low_temperature_assb_review_se_cathode_anode_strategies": {
+  "figures": 34,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "G5. Low-Temperature All-Solid-State Batteries.pdf"
   ]
  },
  "lei2026_se_particle_size_effects_review": {
@@ -3501,6 +3524,14 @@
    "4. Sup2) Solid-liquid electrolyte interphases in quasi-solid-state lithium-sulfur batteries with argyrodite-type solid electrolyte separators.pdf"
   ]
  },
+ "miura2025_li2s_cus_disordered_antifluorite_cu_dual_site": {
+  "figures": 33,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "B1b. Disorder in the Antifluorite Sulfide Cathode - Li1.7Cu0.15S2.pdf",
+   "B1b. Sup) Disorder in the Antifluorite Sulfide Cathode - Li1.7Cu0.15S2.pdf"
+  ]
+ },
  "miyazawa2025_iss_assb_demo": {
   "figures": 17,
   "generated": "2026-11-29",
@@ -3910,6 +3941,13 @@
    "117e2ceb-01._Quantitative_Study_of_Solid_Electrolyte_Particle_Dispersion_and_Compression_Processes_in_All-Solid-State_Batteries_Using_DEM.pdf"
   ]
  },
+ "ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning": {
+  "figures": 50,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "ou2024_C2_main.pdf"
+  ]
+ },
  "ou2026_microstructural_multiscale_fast_ion_transport": {
   "figures": 31,
   "generated": "2026-09-09",
@@ -3923,6 +3961,14 @@
   "generated": "2026-11-29",
   "pdfs": [
    "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf"
+  ]
+ },
+ "palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free": {
+  "figures": 64,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "3. Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries.pdf",
+   "3. Sup Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries.pdf"
   ]
  },
  "pan2026_thesis_rate_capable_energy_dense_cathode_composites": {
@@ -4158,6 +4204,13 @@
    "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf"
   ]
  },
+ "planden2025_pybop_battery_model_parameterisation_design_optimisation": {
+  "figures": 34,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "F1. PyBOP - A Python package for battery model optimisation and parameterisation.pdf"
+  ]
+ },
  "porz2017_li_metal_penetration_inorganic_se": {
   "figures": 12,
   "generated": "2026-12-07",
@@ -4262,6 +4315,13 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/19. Iodide substituted halide-rich lithium argyrodite solid electrolytes with improved performance for all solid-state batteries†.pdf"
+  ]
+ },
+ "raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox": {
+  "figures": 19,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "F2_BattMo_2512.17933v2.pdf"
   ]
  },
  "reisacher2023_percolation_sulfide_carbon_matrix": {
@@ -4716,6 +4776,14 @@
    "852c4bbf-3._Investigation_of_the_Mechanical_Properties_of_Porous_Argyrodite_Sulfide_Electrolytes_for_All-Solid-State_Batteries.pdf"
   ]
  },
+ "song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb": {
+  "figures": 102,
+  "generated": "2026-12-20",
+  "pdfs": [
+   "H2_song2026_main.pdf",
+   "H2_song2026_SI.pdf"
+  ]
+ },
  "sonzogni2024_dem_rotating_roll_calendering_binder_coated_nmc811": {
   "figures": 76,
   "generated": "2026-11-16",
@@ -4954,6 +5022,14 @@
   "generated": "2026-12-16",
   "pdfs": [
    "91d673a1-Thakur_2026_Novel_fast_Li-ion_conductors_for_solid-state_electrolytes_from_first-principles_arXiv_2601.03151v1.pdf"
+  ]
+ },
+ "therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark": {
+  "figures": 30,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "therrien2026_D1_main.pdf",
+   "therrien2026_D1_SI.pdf"
   ]
  },
  "thiel1981_comment_ordered_random_mixture_nomenclature": {

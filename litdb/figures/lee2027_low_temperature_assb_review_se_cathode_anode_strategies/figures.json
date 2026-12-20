@@ -1,0 +1,788 @@
+{
+ "slug": "lee2027_low_temperature_assb_review_se_cathode_anode_strategies",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "G5. Low-Temperature All-Solid-State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Schematic illustration of low-temperature battery applications classified by operational temperature range: civil applications (down to − 30 °C; electric vehicles (EVs), charging stations, electronic devices), military applications (down to − 50 °C; unmanned aerial vehicles (UAVs), tactical radios, wearable systems), polar expeditions (down to − 70 °C; energy storage systems (ESS), GPS trackers, weather stations), and space applications (down to − 100 °C; satellites, space suits, deep-space probes)",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.9,
+    490.8
+   ],
+   "w": 2117,
+   "h": 1717,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.645,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 본문 문단 꼬리까지 섞임 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Overview of battery technology evolution (lead-acid to LIBs), highlighting the comparative Li-ion transport behavior in liquid electro- lytes versus SEs under low-temperature conditions",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    404.7
+   ],
+   "w": 2106,
+   "h": 1358,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.782
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Comparison of conventional LIBs and ASSBs, and degradation factors in low-temperature ASSBs",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    344.7
+   ],
+   "w": 2106,
+   "h": 1108,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.684
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 11,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 a Schematic of the synthesis process and proposed chemical structures of BStSi SPE (adapted from Lin et al., Copyright 2019, Royal Society of Chemistry) [80]. b Cycle performance of Li | BStSi | LFP cells at various temperatures (25 °C, 0 °C, – 20 °C) at 0.1C (adapted from Lin et al., Copyright 2019, Royal Society of Chemistry) [80]. c Schematic illustration of the fabrication process of CPE incorporating p-CN– SiO2 nanoparticles via UV curing (adapted with permission from Kwon et al., Copyright 2017, American Chemical Society) [105]. d Cycle performance of the Li | CPE with p-CN–SiO2 | LTO cell at –10 °C under 0.4C (adapted with permission from Kwon et al., Copyright 2017, American Chemical Society) [105]. e Cl 2p XPS for 1.6Li2O-TaCl5 amorphous SE (adapted from Zhang et al., Copyright 2023, Springer Nature) [106]. f Schematic of the local structures in xLi2O-TaCl5 amorphous SE (coordination environment and possible geometry shown; bond angles and Li-ion numbers are illustrative and not accurate) (adapted from Zhang et al., Copyright 2023, Springer Nature) [106]. g Cycle performance of the Li-In | LGPS | 1.6Li2O-TaCl5 | LCO + 1.6Li2O-TaCl5 cell at –10 °C under 0.2C (adapted from Zhang et al., Copyright 2023, Springer Nature) [106]. h Schematic illustration of Li3N incorporation into TaCl5 for amorphous xLi3N-TaCl5 formation (left); structure and coordination polyhedra from AIMD simulations (right) (adapted from Hong et al., Copyright 2025, Springer Nature) [96]. i Cycle performance of the Li-In | LGPS | L1.25NTCl | LCO + L1.25NTCl cell at –30 °C under 0.1C (adapted from Hong et al., Copyright 2025, Springer Nature) [96]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    572.0
+   ],
+   "w": 2115,
+   "h": 2055,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.859,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 13,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 a Relationship between the crystal structure indicator t (anion-to-cation volume ratio) and the compositional complexity metric (Smix) for LGPS-type (open circles) and argyrodite-type (open squares) SEs. (adapted with permission from Li et al., Copyright 2023, The American Asso- ciation for the Advancement of Science) [108]. b Discharge curves of the Li-In | LPSI | LNO@LCO + LSiGePSBrO cell at various temperatures (25 °C, 10 °C, 0 °C, – 10 °C) at 0.025C (adapted with permission from Li et al., Copyright 2023, The American Association for the Advance- ment of Science) [108]. c Schematic of Li-ion conductivities and activation energies in Li6-xPS5-xCl1+x (0 ≤ x ≤ 0.5) SEs (adapted with permis- sion from Adeli et al., Copyright 2019, Wiley). d Cycle performance of the Li-In | Li5.5PS4.5Cl1.5 | NCM622 + Li5.5PS4.5Cl1.5 cell at – 20 °C under 0.2C (adapted with permission from Peng et al., Copyright 2021, Elsevier) [110]. e Capacity ratio of Si + LPSCl | LPSCl | LCO + LIC and Si + LPSCl | LASI-80Si | LCO + LIC cells at each temperature to that of 30 °C (adapted with permission from Lu et al., Copyright 2024, Elsevier) [111]. f SEM images of the fracture surfaces of LAGTP and LAGTPB (adapted with permission from Saffirio et al., Copyright 2021, Elsevier) [113]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    507.0
+   ],
+   "w": 2115,
+   "h": 1784,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.766,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 15,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 a Schematic illustration of in situ formation of (OCH3)xBH4−x interfacial layer on LiBH4-based hybrid electrolyte (adapted with per- mission from Wei et al., Copyright 2023, Royal Society of Chemistry) [116]. b Li plating and stripping cycles of the Li-In | HT150 − xPMMA (x = 0.5) | Li-In cells at – 30 °C under 0.525 mA cm−2 (adapted with permission from Wei et al., Copyright 2023, Royal Society of Chemistry) [116]. c Schematic illustration of Li-ion transport model in the S-LHCE (adapted with permission from Xu et al., Copyright 2022, Royal Society of Chemistry) [117]. d Cycle performance of the Li | S-LHCE | LFP + Homo-SPE cell at – 10 °C under 0.05C and 0.1C (adapted with permis- sion from Xu et al., Copyright 2022, Royal Society of Chemistry) [117]. e Schematic of bare and GLC-coated Al foil with LIC(100)/Al(111) and LIC(100)/GLC binding energies (adapted with permission from Deng et al., Copyright 2022, Wiley) [118]. f Cycle performance of the Li-In | LPSCl | LIC | LNO@LCO + LIC cells with bare Al foil and GLC-coated Al foil at – 10 °C under 0.05C (adapted with permission from Deng et al., Copyright 2022, Wiley) [118]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    523.5
+   ],
+   "w": 2115,
+   "h": 1853,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.764,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 17,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 a Schematic illustration of the Li | in situ PVEC | Cathode cell (adapted with permission from Lin et al., Copyright 2020, Elsevier) [119]. b Charge–discharge curves of the Li | in situ PVEC | LFP cell cells at various temperatures (5 °C, − 5 °C, − 15 °C) at 0.1C (adapted with permis- sion from Lin et al., Copyright 2020, Elsevier) [119]. c Schematic representation of PEO-b-PA/LiTFSI/SN chemical structure (adapted with permission from Huang et al., Copyright 2023, Wiley) [120]. d Cycle performance of the Li | Liquid electrolyte | LFP and Li | PP6LS20@GF | LFP cells at – 20 °C under 0.2C (adapted with permission from Huang et al., Copyright 2023, Wiley) [120]. e Schematic illustration of the Li | PDE | Cathode cell (adapted with permission from Xiang et al., Copyright 2022, Royal Society of Chemistry) [121]. f Cycle performance of the Li | LDE | S and Li | PDE | S cells at – 20 °C (adapted with permission from Xiang et al., Copyright 2022, Royal Society of Chemistry) [121]. g Schematic illustration of the LCPE hybrid electrolyte (adapted with permission from Zhang et al., Copyright 2023, Elsevier) [122]. h Cycle per- formance of the Li | LCPE-60 | LFP + PEO-LiClO4-SN cell at – 10 °C under 0.1C (adapted with permission from Zhang et al., Copyright 2023, Elsevier) [122]. i Schematic illustration of the chemical structures of ETPTA and SN forming a cross-linking network (left) and their molecular interaction (right), adapted with permission from Wang et al., Copyright 2022, Wiley) [123]. j Charge–discharge curves of Li|CPCE|NCA full cells with high cathode active material loading under − 20 °C, adapted with permission from Wang et al., Copyright 2022, Wiley) [109]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    590.4
+   ],
+   "w": 2115,
+   "h": 2132,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.821,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 20,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 a Schematic illustration of Li-ion and electron transport within the composite cathode under low-temperature conditions. (adapted with permission from Deng et al., Copyright 2022, Wiley) [124]. b Cycle performance of the Li-In | LPSCl | LIC | LCO + LIC + CNT cell at – 10 °C under 0.4C (adapted with permission from Deng et al., Copyright 2022, Wiley) [124]. c Schematic illustration of the ion-conducting pathway between CAMs and SEs, enabled by a Cu+/Li+ dual-ion conductor (adapted with permission from Yu et al., Copyright 2023, The American Asso- ciation for the Advancement of Science) [125]. d Cycle performance of the Li-In | LPSCl | Cu2S + LPSCl cells at – 20 °C under 0.2 mA cm.−2 (adapted with permission from Yu et al., Copyright 2023, The American Association for the Advancement of Science) [125]. e Schematic illustra- tion of the FeS2 ASSB using Li6.8Si0.8As0.2S5I (adapted with permission from Lu et al., Copyright 2022, Wiley) [94]. f Cycle performance of Li-In | SE | FeS2 + SE cells (SE: LPSCl, LSPSC, Li6.8Si0.8As0.2S5I) at – 60 °C under 0.1C (adapted with permission from Lu et al., Copyright 2022, Wiley) [94]. g Schematic illustration of enhanced cathode utilization enabled by short-chain molecules (adapted with permission from Zhao et al., Copyright 2024, Wiley) [126]. h Cycle performance of the Li-In | LPSCl | S + LPSCl and Li-In | LPSCl | S7Se0.5Te0.5 + LPSCl cells at – 20 °C under 0.1C (adapted with permission from Zhao et al., Copyright 2024, Wiley) [126]. i XRD patterns of amorphous Mo0.5Ti0.5S4 after ball mill- ing for 40, 80, and 120 h (adapted with permission from Lu et al., Copyright 2023, Elsevier)[127]. j Cycle performance of the Li-In | LPSCl | Mo0.5Ti0.5S4 + LPSCl cell at – 20 °C under 0.1C (adapted with permission from Lu et al., Copyright 2023, Elsevier) [127]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    566.9
+   ],
+   "w": 2115,
+   "h": 2034,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.809,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 23,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 a TEM image and corresponding EDS mapping results of LNO@NCM712 (adapted with permission from Peng et al., Copyright 2021, Else- vier) [128]. b Cycle performance of the Li-In | Li5.5PS4.5Cl1.5 | LNO@NCM712 + Li5.5PS4.5Cl1.5 cell at – 20 °C under 0.05C (adapted with permission from Peng et al., Copyright 2021, Elsevier) [128]. c TEM image and corresponding EDS mapping results of LNO@NCM523 (light blue: Ni, pink: Nb), adapted from Morino et al., Copyright 2021, The Electrochemical Society of Japan[129]. d Discharge curves of Li-In | LPSCl | NCM523 + LPSCl and Li-In | LPSCl | LNO@NCM523 + LPSCl cells at various temperatures (45 °C to –40 °C) at 0.1C (adapted from Morino et al., Copyright 2021, The Elec- trochemical Society of Japan) [129]. e Structure of the NCM900505–LIC interface after 10 ps AIMD simulation at 400 K (adapted with permission from Lu et al., Copyright 2024, American Chemical Society)[130]. f Temperature-dependent specific capacity of the Li-In | LPSCl | NCM900505 + LIC cell (30 °C to − 30 °C) under 0.1C (adapted with permission from Lu et al., Copyright 2024, American Chemical Society) [130]. g Schematic illustration of the interface formation between NCM831106 and the Li-Ta-O-Cl (LTOC) SE (adapted with permission from Zhao et al., Copyright 2024, Royal Society of Chemistry)[131]. h Cycle performance of the Li-In | LGPS | LTOC | NCM831106 + LTOC cell at –10 °C under 1C (adapted with permission from Zhao et al., Copyright 2024, Royal Society of Chemistry)[131]. i Schematic illustration of the preparation process for B-NCM@Li3InCl6 (adapted with permission from Zhang et al., Copyright 2023, Royal Society of Chemistry)[132]. j Cycle performance of Li | LPSCl | NCM900604@LIC cells (B-, s-, and m-NCM@Li3InCl6) at – 20 °C under 0.1C (adapted with permission from Zhang et al., Copyright 2023, Royal Society of Chemistry) [132]. k Sum- mary of pros and cons for L/L, S/L, L/S, and S/S configurations. (CCL: composite cathode layer; EL: electrolyte layer), adapted with permission from Peng et al., Copyright 2021, Zhengzhou University) [133]. l Cycle performance of Li | Li5.5PS4.5Cl1.5 | LNO@NCM712 + Li5.5PS4.5Cl1.5 cells with S/L and S/S configurations at – 20 °C under 0.05C (adapted with permission from Peng et al., Copyright 2021, Zhengzhou University) [133]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    559.1
+   ],
+   "w": 2115,
+   "h": 2001,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.763,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 26,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 a Schematic illustration of Li plating and stripping on the current collector with Ag-C layer during cell operation. (adapted with per- mission from Lee et al., Copyright 2020, Springer Nature) [136]. b Discharge curves of the Ag-C | LPSCl | Li2O-ZrO2@NCM900505 + LPSCl cell at various temperatures (60 °C to – 10 °C) at 0.1C (adapted with permission from Lee et al., Copyright 2020, Springer Nature). The charg- ing temperature was fixed at 60 °C [136]. c Schematic illustration of the cell with μSi anode during lithiation (adapted with permission from Tan et al., Copyright 2021, The American Association for the Advancement of Science) [135]. d Charge–discharge curves of the Si | LPSCl | B-based@NCM811 + LPSCl cell at various temperatures (80 °C to − 20 °C) at 0.075C (adapted with permission from Tan et al., Copyright 2021, The American Association for the Advancement of Science) [135]. e Schematic illustration of the in situ prelithiation strategy of the Si anode (left) and open-circuit voltage profile of the Li | SE | PL-Si cell during 42 h rest (right), adapted with permission from Fan et al., Copy- right 2023, Elsevier[134]. f Temperature-dependent specific capacity of the PL-Si | LPSCl | LNO@NCM811 + LPSCl cell (50 °C to − 30 °C) under 0.05C and 0.1C (adapted with permission from Fan et al., Copyright 2023, Elsevier) [134]",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    527.2
+   ],
+   "w": 2115,
+   "h": 1868,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.789,
+   "caption_fixed": "2026-12-21 듀엣 G5: 도구 캡션이 900 자에서 잘림 → 쪽 글 블록에서 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 28,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 Key strategies from the material to the system level for stable low-temperature operation",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    364.5
+   ],
+   "w": 2106,
+   "h": 1190,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "blank": 0.607
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table 1 Summary of electrochemical performance of ASSBs at sub-zero temperatures enabled by charge transport improvement strategies",
+   "rotated_deg": 90,
+   "bbox": [
+    136.4,
+    86.5,
+    456.5,
+    727.8
+   ],
+   "w": 2673,
+   "h": 1335,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 도구가 쪽 전체 (쪽 머리 · 꼬리 · 옆으로 누운 표) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 가로로 세움"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 9,
+   "file": "tab_2.png",
+   "caption": "Table 2 Summary of electrochemical performance of ASSBs at sub-zero temperatures enabled by side reaction suppression strategies",
+   "rotated_deg": 90,
+   "bbox": [
+    169.9,
+    80.5,
+    423.4,
+    727.8
+   ],
+   "w": 2698,
+   "h": 1058,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 도구가 쪽 전체 (쪽 머리 · 꼬리 · 옆으로 누운 표) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 가로로 세움"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 10,
+   "file": "tab_3.png",
+   "caption": "Table 3 Summary of electrochemical performance of ASSBs at sub-zero temperatures enabled by physical connectivity enhancement and multiple strategies",
+   "rotated_deg": 90,
+   "bbox": [
+    128.9,
+    94.8,
+    465.8,
+    727.8
+   ],
+   "w": 2639,
+   "h": 1404,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 도구가 쪽 전체 (쪽 머리 · 꼬리 · 옆으로 누운 표) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 가로로 세움"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p2-application-temperature-bands",
+   "page": 2,
+   "file": "txt_p2_application_temperature_bands.png",
+   "caption": "PDF p.2 (인쇄 쪽 = PDF 쪽): 응용별 온도 띠 (민수 −30 · 군 −50 · 극지 −70 · 우주 −100 °C) — 근거 참고문헌 [15, 23, 24] 만",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    320.6,
+    300.0,
+    478.1
+   ],
+   "w": 1071,
+   "h": 657,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p4-nicd-energy-density",
+   "page": 4,
+   "file": "txt_p4_nicd_energy_density.png",
+   "caption": "PDF p.4 (인쇄 쪽 = PDF 쪽): Ni–Cd 50–75 Wh/kg (본문) ↔ Fig. 2 의 Ni–Cd 40–60 · NiH2 50–75",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    483.1,
+    300.0,
+    528.6
+   ],
+   "w": 1071,
+   "h": 191,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p5-three-degradation-factors",
+   "page": 5,
+   "file": "txt_p5_three_degradation_factors.png",
+   "caption": "PDF p.5 (인쇄 쪽 = PDF 쪽): 저온 열화 세 요인 (i)–(iii) · 율속 단계 합의 없음 [93, 94]",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     668.6,
+     300.0,
+     714.1
+    ],
+    [
+     298.0,
+     80.2,
+     555.0,
+     279.7
+    ]
+   ],
+   "w": 1072,
+   "h": 1043,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p6-three-strategies",
+   "page": 6,
+   "file": "txt_p6_three_strategies.png",
+   "caption": "PDF p.6 (인쇄 쪽 = PDF 쪽): 세 전략 (전하 수송 · 부반응 억제 · 물리 연결)",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    380.1,
+    555.0,
+    560.1
+   ],
+   "w": 1072,
+   "h": 751,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p7-bststi-lfp-31pct",
+   "page": 7,
+   "file": "txt_p7_bststi_lfp_31pct.png",
+   "caption": "PDF p.7 (인쇄 쪽 = PDF 쪽): BStSi σ 세 값 · −20 °C 55.9 mAh/g = LFP 이론의 31 % (카드 산술 32.9 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     654.7,
+     300.0,
+     728.2
+    ],
+    [
+     298.0,
+     80.2,
+     555.0,
+     209.7
+    ]
+   ],
+   "w": 1072,
+   "h": 867,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p12-hong-l125ntcl",
+   "page": 12,
+   "file": "txt_p12_hong_l125ntcl.png",
+   "caption": "PDF p.12 (인쇄 쪽 = PDF 쪽): L1.25NTCl σ 5.91 · Ea 0.279 · −30/−40/−60 °C 0.5/0.29/0.07 · −30 °C 100 사이클 83.5 % 137.6",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    248.2,
+    300.0,
+    517.7
+   ],
+   "w": 1071,
+   "h": 1123,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p12-li2023-high-entropy",
+   "page": 12,
+   "file": "txt_p12_li2023_high_entropy.png",
+   "caption": "PDF p.12 (인쇄 쪽 = PDF 쪽): LSiGePSBrO −10 °C 9 mS/cm · 17.3 mAh/cm2 (101.2 mAh/g) · 25 °C 의 75 %",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     514.2,
+     300.0,
+     727.7
+    ],
+    [
+     298.0,
+     79.3,
+     555.0,
+     181.7
+    ]
+   ],
+   "w": 1072,
+   "h": 1337,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p12-adeli-peng-cl-rich",
+   "page": 12,
+   "file": "txt_p12_adeli_peng_cl_rich.png",
+   "caption": "PDF p.12 (인쇄 쪽 = PDF 쪽): Adeli x=0.5 9.4 mS/cm · 0.29 eV · Peng 9.03 mS/cm · −20 °C 200 사이클 81.2 · 97.0 %",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    178.2,
+    555.0,
+    559.7
+   ],
+   "w": 1072,
+   "h": 1590,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p12-lu2024-lasi80si",
+   "page": 12,
+   "file": "txt_p12_lu2024_lasi80si.png",
+   "caption": "PDF p.12 (인쇄 쪽 = PDF 쪽): LPSCl 3.8 mS/cm 0.35 eV ↔ LASI-80Si 10.4 · 0.20 eV · −40 °C 28.9 → 38.6 %",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    556.2,
+    555.0,
+    727.7
+   ],
+   "w": 1072,
+   "h": 715,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p13-rate-limiting-shift",
+   "page": 13,
+   "file": "txt_p13_rate_limiting_shift.png",
+   "caption": "PDF p.13 (인쇄 쪽 = PDF 쪽): 율속 Rohm → Rcc 이동 · 38.21 / 35.22 → 34.39 / 38.94 kJ/mol",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     642.6,
+     300.0,
+     717.1
+    ],
+    [
+     298.0,
+     641.7,
+     555.0,
+     716.1
+    ]
+   ],
+   "w": 1072,
+   "h": 643,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p16-xiang-pde-negligible",
+   "page": 16,
+   "file": "txt_p16_xiang_pde_negligible.png",
+   "caption": "PDF p.16 (인쇄 쪽 = PDF 쪽): PDE −20 °C ~700 mAh/g 60 사이클 · LDE '무시할 만한 용량' (Fig. 7f 는 ≈130 [판독])",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    304.3,
+    555.0,
+    559.7
+   ],
+   "w": 1072,
+   "h": 1066,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p18-lcpe60-160cycles",
+   "page": 18,
+   "file": "txt_p18_lcpe60_160cycles.png",
+   "caption": "PDF p.18 (인쇄 쪽 = PDF 쪽): LCPE-60 7.66e-4 S/cm · −10 °C 160 사이클 87 mAh/g (Fig. 7h 는 ≈105 사이클까지만)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    79.3,
+    300.0,
+    237.7
+   ],
+   "w": 1071,
+   "h": 661,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p18-wang-cpce",
+   "page": 18,
+   "file": "txt_p18_wang_cpce.png",
+   "caption": "PDF p.18 (인쇄 쪽 = PDF 쪽): CPCE ETPTA–SN −0.47 vs SN–SN −0.35 eV · −20 °C 1.7 → ~1.6 mAh/cm2",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    234.2,
+    300.0,
+    615.7
+   ],
+   "w": 1071,
+   "h": 1591,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p19-deng-cnt-ref124",
+   "page": 19,
+   "file": "txt_p19_deng_cnt_ref124.png",
+   "caption": "PDF p.19 (인쇄 쪽 = PDF 쪽): Deng CNT 본문 [124] ↔ 표 1 [109] · −10 °C 300 사이클 100.4 · 89.2 %",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     578.7,
+     300.0,
+     722.2
+    ],
+    [
+     298.0,
+     80.2,
+     555.0,
+     125.7
+    ]
+   ],
+   "w": 1072,
+   "h": 809,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p21-peng-lno-over70",
+   "page": 21,
+   "file": "txt_p21_peng_lno_over70.png",
+   "caption": "PDF p.21 (인쇄 쪽 = PDF 쪽): LNO@NCM712 −20 °C 79.3 vs 35.7 · '50 사이클 뒤 70 넘게' (Fig. 9b ≈67 [판독])",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    477.2,
+    555.0,
+    648.7
+   ],
+   "w": 1072,
+   "h": 715,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p22-lu2024-lic-vs-lpscl",
+   "page": 22,
+   "file": "txt_p22_lu2024_lic_vs_lpscl.png",
+   "caption": "PDF p.22 (인쇄 쪽 = PDF 쪽): Lu 2024 계면 Ea 60.19 vs 25.79 kJ/mol · 장벽 0.28/0.48/0.17 eV · −30 °C 26.9 % (57.3) vs 2.1 %",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    136.2,
+    300.0,
+    489.7
+   ],
+   "w": 1071,
+   "h": 1474,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p22-zhao-ltoc-72vs62",
+   "page": 22,
+   "file": "txt_p22_zhao_ltoc_72vs62.png",
+   "caption": "PDF p.22 (인쇄 쪽 = PDF 쪽): LTOC NCM831106 −10 °C 3000 사이클 '~72 mAh/g' 85 % (표 2 · Fig. 9h ≈62)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     500.2,
+     300.0,
+     727.7
+    ],
+    [
+     298.0,
+     80.2,
+     555.0,
+     167.7
+    ]
+   ],
+   "w": 1072,
+   "h": 1333,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p25-fan-prelith-fig10ab",
+   "page": 25,
+   "file": "txt_p25_fan_prelith_fig10ab.png",
+   "caption": "PDF p.25 (인쇄 쪽 = PDF 쪽): Fan PL-Si 를 본문은 Fig. 10a,b 로 부름 (그림은 10e,f) · 24 h ↔ 그림 42 h · 79.2 / 36.4",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     43.0,
+     701.2,
+     300.0,
+     718.7
+    ],
+    [
+     298.0,
+     80.2,
+     555.0,
+     279.7
+    ]
+   ],
+   "w": 1072,
+   "h": 926,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 (두 단에 걸친 문단 — 왼단 · 오른단 조각을 위아래로 이어 붙임)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p27-lee-agc-fig10ef",
+   "page": 27,
+   "file": "txt_p27_lee_agc_fig10ef.png",
+   "caption": "PDF p.27 (인쇄 쪽 = PDF 쪽): Ag–C 를 본문은 Fig. 10e,f 로 부름 (그림은 10a,b) · 0.6 Ah · −10 °C > 40 %",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    290.3,
+    300.0,
+    629.7
+   ],
+   "w": 1071,
+   "h": 1415,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "p28-diffusivity-ranges",
+   "page": 28,
+   "file": "txt_p28_diffusivity_ranges.png",
+   "caption": "PDF p.28 (인쇄 쪽 = PDF 쪽): 상온 수송 차수 — TM 산화물 1e-14–1e-9 · 흑연 1e-7–1e-6 cm2/s · 황화물 ~1e-2 · 산화물/고분자 ~1e-4 S/cm",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    517.1,
+    300.0,
+    674.6
+   ],
+   "w": 1071,
+   "h": 657,
+   "dpi": 300,
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-21 듀엣 G5: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "G5. Low-Temperature All-Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

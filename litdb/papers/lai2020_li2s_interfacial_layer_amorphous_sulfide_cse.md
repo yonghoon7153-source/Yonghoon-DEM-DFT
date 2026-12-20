@@ -18,7 +18,7 @@
 | **(D) 우리 0.305 eV 와 비교 가능한가** | ⛔ **불가.** 다섯 축 중 **①셀 ②전하규약 ③홉정의 가 전부 어긋난다** | §11. 특히 ③ — 그들 것은 **여분 Li 한 개가 얇은 슬랩을 위→아래로 뚫는 6단 다중홉**이고, 우리 것은 **벌크 하전 공공의 최근접 c→c 단일홉** |
 
 **★ 이 digest 가 새로 캔 것 (Liu 2024 digest 에는 없던 사실)**
-1. **논문 스스로가 "Li₂S"(벌크, 문헌) 와 "Li₂S layer"(자기 계산) 를 분리해 그렸다** — `Fig. S11` 에서 문헌 벌크 Li₂S 는 **Cal. figure-read ≈0.45 eV / Exp. ≈0.74 eV** 이고, 자기 값 0.22 eV 는 **따로 "Li₂S layer — Present work"** 막대다. ⇒ **0.22 eV 는 애초에 벌크 Li₂S 물성으로 제시된 적이 없다.**
+1. **논문 스스로가 "Li₂S"(벌크, 문헌) 와 "Li₂S layer"(자기 계산) 를 분리해 그렸다** — `Fig. S11` 에서 문헌 벌크 Li₂S 는 **Cal. figure-read ≈0.45 eV / Exp. ≈0.74 eV** 이고, 자기 값 0.22 eV 는 **따로 "Li₂S layer — Present work"** 막대다. ⇒ **0.22 eV 는 애초에 벌크 Li₂S 물성으로 제시된 적이 없다.** ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: ≈0.45 eV 는 침입형 장벽 · 빈자리 장벽은 0.27 eV (§11 끝 표시 참조 · §J-120).
 2. 그 벌크 Li₂S 계산의 출처는 SI ref [27] = **Moradabadi & Kaghazchi, *Appl. Phys. Lett.* 2016, 108, 213906, "Thermodynamics and kinetics of defects in Li₂S"** — **우리 `v2/li2s` 0.305 eV 가 겨눠야 할 진짜 문헌 짝이 이것이다** (Lai 의 0.22 가 아니다).
 3. 본문이 *왜* 벌크가 아니라 층을 계산했는지 스스로 밝힌다: *"Though **bulk Li₂S shows low Li ion conductivity** at room temperature,[53] the **nanoscale Li₂S SEI exhibits high Li ion conductivity**.[54] **For these reasons**, DFT calculations were performed…"* ⇒ 벌크와 층이 다른 값이라는 걸 **알고** 층을 골랐다.
 4. **0.67 : 0.22 의 3배 대비는 장벽 정의에 의존한다** (§10-①). 그림에서 읽으면 LiF 는 *"경로 최대점 − 직전 극소"* 로 0.67 이지만, *"최대점 − 초기상태"* 로 재면 **≈0.43 eV** 다. Li₂S 는 두 정의가 같은 값(극소가 전부 0)이라 **LiF 쪽만 늘어난다** ⇒ 대비가 3.0× → 2.0× 로 줄어든다.
@@ -363,7 +363,7 @@ LPS 가 비정질이라 XPS 로 종을 정한다. **P 2p 는 PS₄³⁻ 이중�
 | Li₂S (벌크) Exp. | figure-read ≈0.74 eV | SI ref [28] Lin/Dudney/Liang *ACS Nano* 2013 | 실험 전도도 Arrhenius Ea (전도도 측정 ≠ 단일 홉 장벽) |
 | **Li₂S layer** | 0.22 eV | 이 논문 | ⛔ 우리와 비교 불가 (§11.2) |
 
-⛔ **단, ≈0.45 는 figure-read 이고 [27] 원문을 우리가 아직 안 봤다.** 그 논문도 **전하 규약(중성 vs 하전 공공)·셀 크기**를 확인하기 전에는 우리 0.305 와 나란히 놓을 수 없다. **다음 할 일 = [27] 확보 후 다섯 축 재대조.**
+⛔ **단, ≈0.45 는 figure-read 이고 [27] 원문을 우리가 아직 안 봤다.** 그 논문도 **전하 규약(중성 vs 하전 공공)·셀 크기**를 확인하기 전에는 우리 0.305 와 나란히 놓을 수 없다. **다음 할 일 = [27] 확보 후 다섯 축 재대조.** ⚠ **원문과 다름 (2026-12-20 점검 · 이 줄의 주장은 그대로 두고 표시만 함)**: 같은 원전 (Moradabadi & Kaghazchi APL 2016) 을 옮긴 Panahian Jand 2017 (p.3) 에 따르면 **≈0.45 eV 는 침입형 Li_i⁺ 장벽이고 빈자리 V_Li⁻ 장벽은 0.27 eV** 다 — 우리 빈자리 기구와 같은 종류의 값은 0.27 (이것도 2차 인용 · APL 원문 미확인). 확인: `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` (§J-120).
 
 ### 11.4 LiF — 우리 SEI 사다리의 빈 칸에 대한 소득
 
