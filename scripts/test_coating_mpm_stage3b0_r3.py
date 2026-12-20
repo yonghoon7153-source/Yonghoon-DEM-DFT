@@ -5367,6 +5367,24 @@ class TestR3V24EnvChange(unittest.TestCase):
                     self.assertNotIn("old_run", hist, label)
                     tool_record = code == "OLD_RUN_TECH_TOOL" or new_r3 == "TECH_TOOL"
                     self.assertEqual(r["verify_out"][0], 2 if tool_record else 0, (label, r["verify_out"]))
+        label = "TECH output boundary (L361): a reason in another form on every attempt 2 is not echoed by the history"
+        with self.subTest(label):
+            # a hand edit (the runner and --run refuse this form before any folder): REASON_MISSING on every arm; the
+            # history keeps the codes and drops the record text (TECH = verdict · classes · reason codes · arm IDs ·
+            # receipt sha256 only)
+            f = {t: _v2_att(drv, t, 1, vals=vals) for t in TAGS}
+            f["R1"] = _v2_nan_load(drv, "R1", 1, vals=vals)
+            bad = "P_dwell 0.123 x 45"
+            r = _v24_flow(drv, f, {t: _v24_new(drv, t, vals=vals, reason=bad) for t in TAGS})
+            for t in TAGS:
+                self.assertEqual(r["cls"][t], drv.CLASS_TECH_TOOL, (label, t))
+                self.assertEqual((r["per_arm"][t].get("tech_reasons") or [""])[0], "ENV_CHANGE_NOT_ELIGIBLE_REASON_MISSING",
+                                 (label, t))
+            self._same_everywhere(drv, r, drv.VERDICT_TECH, label)
+            hist = r["summary"].get("environment_change") or {}
+            self.assertEqual((hist.get("eligible"), hist.get("reason")), (False, None), (label, hist))
+            self.assertIn("REASON_MISSING:R1", hist.get("errors") or [], label)
+            self.assertNotIn("P_dwell", json.dumps(r["summary"], ensure_ascii=False), label)
 
     def test_96_eligible_change_is_judged_on_the_new_run(self) -> None:
         """V23-P102 · ratified Q1 (registration L363 '판정 = 새 판'): an approved nine-arm change of an old run with an
