@@ -182,25 +182,13 @@ def _resolve_official_chg_1d(sym: dict[str, Any] | Any, close_now: float, bar_da
         sym_close = int(sym["close"] or 0)
         sym_chg = sym["change_pct"]
         sym_vol = int(sym["volume"] or 0) if "volume" in sym.keys() else 1
-        sym_upd = str(sym["updated_at"] or "").strip()[:10] if "updated_at" in sym.keys() else ""
+        sym_upd = str(sym["updated_at"] or "").strip() if "updated_at" in sym.keys() else ""
     except Exception:
         return None
     if sym_close <= 0 or sym_chg is None or close_now <= 0:
         return None
     if bar_date and sym_upd:
-        try:
-            from datetime import timedelta as _td
-            d_sym = datetime.strptime(sym_upd, "%Y-%m-%d").date()
-            d_bar = datetime.strptime(bar_date, "%Y-%m-%d").date()
-            day_gap = (d_sym - d_bar).days
-            # Codex 6.3 R5 P1-B: Exact same weekday required; allow +1..+2 days ONLY when every intervening day is Sat/Sun!
-            if day_gap == 0:
-                pass
-            elif 1 <= day_gap <= 2 and all((d_bar + _td(days=k)).weekday() >= 5 for k in range(1, day_gap + 1)):
-                pass
-            else:
-                return None
-        except ValueError:
+        if not db.is_quote_date_compatible_for_bar(bar_date, sym_upd):
             return None
     # Codex 6.3 R5 P1-B: Require exact close match so a moved live/intraday price never reuses a stale official %
     if sym_close != int(round(close_now)):
@@ -618,12 +606,16 @@ def run_full_analysis(
         closes = np.array([b[4] for b in bars], dtype=np.float64)
         volumes = np.array([b[5] for b in bars], dtype=np.float64)
         # Codex 6.3 R8 P1-2: Reconcile Naver fchart signed int32 volume cap (2,147,483,647) with verified 64-bit symbols.volume
-        if len(volumes) and int(volumes[-1]) == 2_147_483_647:
+        if len(volumes) and int(volumes[-1]) == db.INT32_VOLUME_CAP:
             sym_v64 = int(sym.get("volume") or 0)
-            sym_u_td = str(sym.get("updated_at") or "").strip()[:10]
+            sym_u_raw = str(sym.get("updated_at") or "").strip()
             sym_c_i = int(sym.get("close") or 0)
             sym_tv_i = int(sym.get("trading_value") or 0)
-            if sym_v64 > 2_147_483_647 and sym_u_td == dates[-1] and sym_c_i == int(round(closes[-1])):
+            if (
+                sym_v64 > db.INT32_VOLUME_CAP
+                and db.is_quote_date_compatible_for_bar(dates[-1], sym_u_raw)
+                and sym_c_i == int(round(closes[-1]))
+            ):
                 lo_f, hi_f = float(lows[-1]), float(highs[-1])
                 tval_ok = (sym_tv_i <= 0) or (sym_v64 * lo_f <= sym_tv_i * 1.15 and sym_v64 * hi_f >= sym_tv_i * 0.85)
                 if tval_ok:

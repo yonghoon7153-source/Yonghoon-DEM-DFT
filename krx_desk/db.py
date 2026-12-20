@@ -10,7 +10,7 @@ import sqlite3
 import time
 import uuid
 from contextlib import contextmanager
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -273,6 +273,57 @@ def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> i
     return len(payload)
 
 
+INT32_VOLUME_CAP = 2_147_483_647
+
+
+def is_quote_date_compatible_for_bar(bar_date: str, updated_at: str) -> bool:
+    """symbols.updated_at 관측 시각이 bar_date 거래일 세션에 속하는지 검증.
+
+    - 동일 거래일(day_gap == 0): 허용
+    - 주말 휴장 구간(토/일, day_gap 1~2, 사이·당일 모두 토/일): 허용
+    - 직후 평일 개장 전(09:00 KST 미만, day_gap 1~3, 사이 날짜는 모두 토/일): 허용
+    - 평일 09:00 이후 전일 일봉 매칭 등(예: 화요일 일봉 + 수요일 09:27 시세)은 차단(fail-closed).
+    """
+    b_str = str(bar_date or "").strip()[:10]
+    u_str = str(updated_at or "").strip().replace("T", " ")
+    u_date = u_str[:10]
+    u_time = u_str[11:16] if len(u_str) >= 16 else ""
+    if len(b_str) != 10 or len(u_date) != 10:
+        return False
+    try:
+        d_bar = datetime.strptime(b_str, "%Y-%m-%d").date()
+        d_sym = datetime.strptime(u_date, "%Y-%m-%d").date()
+    except ValueError:
+        return False
+    day_gap = (d_sym - d_bar).days
+    if day_gap == 0:
+        return True
+    if day_gap < 0 or day_gap > 3:
+        return False
+    if day_gap <= 2 and all((d_bar + timedelta(days=k)).weekday() >= 5 for k in range(1, day_gap + 1)):
+        return True
+    if (
+        d_sym.weekday() < 5
+        and bool(u_time and u_time < "09:00")
+        and all((d_bar + timedelta(days=k)).weekday() >= 5 for k in range(1, day_gap))
+    ):
+        return True
+    return False
+
+
+def is_closing_quote_for_bar(bar_date: str, updated_at: str) -> bool:
+    """symbols.updated_at이 bar_date의 장 마감(>=15:35 KST) 이후 확정 시세 관측인지 검증."""
+    b_str = str(bar_date or "").strip()[:10]
+    u_str = str(updated_at or "").strip().replace("T", " ")
+    u_date = u_str[:10]
+    u_time = u_str[11:16] if len(u_str) >= 16 else ""
+    if not is_quote_date_compatible_for_bar(b_str, u_str):
+        return False
+    if u_date == b_str:
+        return bool(u_time and u_time >= "15:35")
+    return True
+
+
 def upsert_ohlcv_batch(rows: Iterable[tuple[str, str, int, int, int, int, int]], db_path: Path = DB_PATH) -> int:
     data = list(rows)
     if not data:
@@ -280,9 +331,21 @@ def upsert_ohlcv_batch(rows: Iterable[tuple[str, str, int, int, int, int, int]],
     with get_conn(db_path) as conn:
         conn.executemany(
             """
-            INSERT OR REPLACE INTO daily_ohlcv
+            INSERT INTO daily_ohlcv
             (code, trade_date, open, high, low, close, volume)
             VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(code, trade_date) DO UPDATE SET
+                open = excluded.open,
+                high = excluded.high,
+                low = excluded.low,
+                close = excluded.close,
+                volume = CASE
+                    WHEN excluded.volume = 2147483647
+                         AND daily_ohlcv.volume > 2147483647
+                         AND daily_ohlcv.close = excluded.close
+                    THEN daily_ohlcv.volume
+                    ELSE excluded.volume
+                END
             """,
             data,
         )

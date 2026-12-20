@@ -734,27 +734,34 @@ def collect_ohlcv_incremental(
 
 def reconcile_int32_capped_volumes(db_path: Path = DB_PATH) -> int:
     """Codex 6.3 R8 P1-2: Naver fchart XML의 signed int32(2,147,483,647) 거래량 상한 절단을
-    동일 거래일·동일 종가의 신뢰 가능한 64비트 symbols.volume 및 거래대금/가격 범위 교차 검증으로 보정."""
+    동일 거래 세션(당일·주말·익영업일 09:00 이전)·동일 종가의 신뢰 가능한 64비트 symbols.volume 및
+    거래대금/가격 범위 교차 검증으로 보정."""
     if not db_path.exists():
         return 0
-    INT32_MAX = 2_147_483_647
+    INT32_MAX = db.INT32_VOLUME_CAP
     fixed = 0
     try:
         with db.get_conn(db_path) as conn:
             cands = conn.execute(
                 """
-                SELECT o.code, o.trade_date, o.low, o.high, o.close, s.volume, s.trading_value
+                SELECT o.code, o.trade_date, o.low, o.high, o.close, s.volume, s.trading_value, s.updated_at
                 FROM daily_ohlcv o
                 JOIN symbols s ON o.code = s.code
+                JOIN (
+                    SELECT code, MAX(trade_date) AS max_td
+                    FROM daily_ohlcv
+                    GROUP BY code
+                ) m ON o.code = m.code AND o.trade_date = m.max_td
                 WHERE o.volume = ?
                   AND s.volume > ?
-                  AND o.trade_date = substr(s.updated_at, 1, 10)
                   AND s.close = o.close
                 """,
                 (INT32_MAX, INT32_MAX),
             ).fetchall()
             updates = []
-            for code_v, td_v, lo_v, hi_v, cl_v, sym_vol, sym_tval in cands:
+            for code_v, td_v, lo_v, hi_v, cl_v, sym_vol, sym_tval, sym_upd in cands:
+                if not db.is_quote_date_compatible_for_bar(str(td_v), str(sym_upd or "")):
+                    continue
                 sym_vol_i = int(sym_vol or 0)
                 sym_tval_i = int(sym_tval or 0)
                 lo_i, hi_i = int(lo_v or cl_v), int(hi_v or cl_v)
@@ -772,6 +779,98 @@ def reconcile_int32_capped_volumes(db_path: Path = DB_PATH) -> int:
     except Exception as exc:
         logger.warning("int32 거래량 상한 보정 중 경고: %s", exc)
     return fixed
+
+
+def catchup_lagging_closing_ohlcv(
+    db_path: Path = DB_PATH,
+    *,
+    today_iso: str | None = None,
+    max_codes: int = 150,
+    max_passes: int = 2,
+    wait_sec: float = 8.0,
+    workers: int = 8,
+) -> dict[str, int]:
+    """15:35~20:00 NXT 애프터마켓 구간에서 fchart CDN 캐시가 marketValue 누적 거래량보다
+    수 초~수십 초 뒤처진 소수 종목의 당일 봉만 안전하게 타깃 재조회하여 보완.
+
+    - 이미 당일(today_iso) 봉이 존재하는 종목의 당일 봉만 갱신하므로 과거 리베이스 가드를 절대 우회하지 않음.
+    """
+    if not db_path.exists():
+        return {"checked": 0, "caught_up": 0, "remaining": 0, "passes": 0}
+    if today_iso is None:
+        now_dt = datetime.now()
+        if now_dt.strftime("%H:%M") < "15:35":
+            return {"checked": 0, "caught_up": 0, "remaining": 0, "passes": 0}
+        today_iso = now_dt.strftime("%Y-%m-%d")
+
+    def _find_lagging() -> list[str]:
+        with db.get_conn(db_path) as conn:
+            rows = conn.execute(
+                """
+                SELECT o.code
+                FROM daily_ohlcv o
+                JOIN symbols s ON o.code = s.code
+                WHERE o.trade_date = ?
+                  AND substr(s.updated_at, 1, 10) = ?
+                  AND substr(s.updated_at, 12, 5) >= '15:35'
+                  AND s.close > 0 AND s.volume > 0
+                  AND (
+                      o.volume < s.volume
+                      OR (o.volume = s.volume AND o.close != s.close)
+                  )
+                """,
+                (today_iso, today_iso),
+            ).fetchall()
+        return [str(r[0]) for r in rows]
+
+    lagging = _find_lagging()
+    initial_cnt = len(lagging)
+    if initial_cnt == 0:
+        return {"checked": 0, "caught_up": 0, "remaining": 0, "passes": 0}
+    if initial_cnt > max_codes:
+        logger.warning(
+            "애프터마켓 지연 일봉 보완 건너뜀: 대상 %d종목 > 상한 %d종목",
+            initial_cnt,
+            max_codes,
+        )
+        return {"checked": initial_cnt, "caught_up": 0, "remaining": initial_cnt, "passes": 0}
+
+    passes_run = 0
+    for p_idx in range(1, max_passes + 1):
+        passes_run = p_idx
+        prev_cnt = len(lagging)
+        if wait_sec > 0:
+            time.sleep(wait_sec)
+        today_rows: list[tuple[str, str, int, int, int, int, int]] = []
+        with ThreadPoolExecutor(max_workers=max(1, min(workers, prev_cnt))) as ex:
+            futs = {ex.submit(fetch_fchart_ohlcv, cd, 5): cd for cd in lagging}
+            for fut in as_completed(futs):
+                try:
+                    fetched = fut.result() or []
+                    for r in fetched:
+                        if r and len(r) >= 7 and str(r[1]) == today_iso:
+                            today_rows.append(r)
+                except Exception:
+                    continue
+        if today_rows:
+            db.upsert_ohlcv_batch(today_rows, db_path)
+            reconcile_int32_capped_volumes(db_path=db_path)
+        lagging = _find_lagging()
+        logger.info(
+            "NXT 애프터마켓 지연 일봉 보완 %d차: 시도 %d → 잔여 %d종목",
+            p_idx,
+            prev_cnt,
+            len(lagging),
+        )
+        if not lagging:
+            break
+
+    return {
+        "checked": initial_cnt,
+        "caught_up": max(0, initial_cnt - len(lagging)),
+        "remaining": len(lagging),
+        "passes": passes_run,
+    }
 
 
 def _extract_finance_table(

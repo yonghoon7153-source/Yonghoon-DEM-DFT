@@ -15,16 +15,20 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
+$HiddenLauncher = Join-Path $Root "scripts\run_hidden.vbs"
 $WorkerScript = Join-Path $Root "scripts\auto_sync_and_publish_ready.ps1"
 $TaskName = "KRXReboundDesk_AutoSyncPublish"
 
+if (-not (Test-Path $HiddenLauncher -PathType Leaf)) {
+  throw "숨김 실행 런처를 찾을 수 없습니다: $HiddenLauncher"
+}
 if (-not (Test-Path $WorkerScript -PathType Leaf)) {
   throw "워커 스크립트를 찾을 수 없습니다: $WorkerScript"
 }
 
 $Action = New-ScheduledTaskAction `
-  -Execute "powershell.exe" `
-  -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$WorkerScript`"" `
+  -Execute "wscript.exe" `
+  -Argument "//B //NoLogo `"$HiddenLauncher`" `"$WorkerScript`"" `
   -WorkingDirectory $Root
 
 $TriggerAtStart = New-ScheduledTaskTrigger `

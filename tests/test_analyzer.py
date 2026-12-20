@@ -2812,3 +2812,158 @@ def test_real_world_nxt_single_bar_delayed_rebase_and_opposing_split_heal(tmp_pa
         assert conn.execute("SELECT close FROM daily_ohlcv WHERE code='021045' AND trade_date=?", (hist_dates[130],)).fetchone()[0] == 7570
         # 999999 MUST retain original uncorrupted 50,000 history and NOT accept partial adjust!
         assert conn.execute("SELECT MAX(trade_date), MIN(close) FROM daily_ohlcv WHERE code='999999'").fetchone()[:2] == (hist_dates[-1], 50000)
+
+
+def test_weekend_int32_volume_preservation_reconcile_and_closing_promote(tmp_path):
+    """2026-12-19/20 주말 실운영 장애 회귀:
+    1) is_quote_date_compatible_for_bar / is_closing_quote_for_bar: 당일·주말(토/일)·익영업일 09:00 미만 허용, 평일 09:00 이후 차단.
+    2) upsert_ohlcv_batch: 이미 보정된 64비트 거래량(>INT32_MAX)을 동일 종가 INT32_MAX(2,147,483,647)로 덮어쓰지 않음.
+    3) reconcile_int32_capped_volumes: 주말(일 09:03)·월 장전(05:45) symbols로 금요일 252670 보정, 월 09:03 장중에는 보정 차단.
+    4) 주말 symbols(2026-12-20T09:03:07) + 금요일 일봉(2026-12-18) 505종목 전체 분석·승격(is_intraday_snapshot=False) 성공."""
+    from datetime import date, timedelta
+    from krx_desk import analyzer, collector, db, run_daily
+
+    # 1) Date compatibility helper matrix
+    assert db.is_quote_date_compatible_for_bar("2026-12-18", "2026-12-18T09:03:00") is True
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-18T09:03:00") is False
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-18T15:46:00") is True
+    assert db.is_quote_date_compatible_for_bar("2026-12-18", "2026-12-19T09:03:00") is True
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-19T09:03:00") is True
+    assert db.is_quote_date_compatible_for_bar("2026-12-18", "2026-12-20T09:03:07") is True
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-20T09:03:07") is True
+    assert db.is_quote_date_compatible_for_bar("2026-12-18", "2026-12-21T05:45:00") is True
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-21T05:45:00") is True
+    assert db.is_quote_date_compatible_for_bar("2026-12-18", "2026-12-21T09:03:00") is False
+    assert db.is_closing_quote_for_bar("2026-12-18", "2026-12-21T09:03:00") is False
+    assert db.is_quote_date_compatible_for_bar("2026-12-15", "2026-12-16T08:30:00") is True
+    assert db.is_quote_date_compatible_for_bar("2026-12-15", "2026-12-16T09:27:00") is False
+
+    # 2) upsert_ohlcv_batch must NOT clobber reconciled 64-bit volume back to INT32_MAX on same close
+    wdb = tmp_path / "weekend_int32.db"
+    db.init_db(wdb)
+    db.upsert_ohlcv_batch([("252670", "2026-12-18", 110, 112, 105, 110, 6_228_183_117)], db_path=wdb)
+    db.upsert_ohlcv_batch([("252670", "2026-12-18", 110, 112, 105, 110, 2_147_483_647)], db_path=wdb)
+    with db.get_conn(wdb) as conn:
+        assert conn.execute("SELECT volume FROM daily_ohlcv WHERE code='252670' AND trade_date='2026-12-18'").fetchone()[0] == 6_228_183_117
+
+    # 3) reconcile_int32_capped_volumes: blocks post-09:00 Monday, fixes Sunday & pre-09:00 Monday
+    with db.get_conn(wdb) as conn:
+        conn.execute("UPDATE daily_ohlcv SET volume = 2147483647 WHERE code='252670' AND trade_date='2026-12-18'")
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("252670", "KODEX 200선물인버스2X", "ETF", "ETF·국내지수", 110, 0.0, 500_000_000_000, 6_228_183_117, 679_444_000_000, 1, "2026-12-21T09:03:00"),
+        )
+    assert collector.reconcile_int32_capped_volumes(db_path=wdb) == 0
+
+    with db.get_conn(wdb) as conn:
+        conn.execute("UPDATE symbols SET updated_at = '2026-12-20T09:03:07' WHERE code='252670'")
+    assert collector.reconcile_int32_capped_volumes(db_path=wdb) == 1
+    with db.get_conn(wdb) as conn:
+        assert conn.execute("SELECT volume FROM daily_ohlcv WHERE code='252670' AND trade_date='2026-12-18'").fetchone()[0] == 6_228_183_117
+
+    # 4) Full 505-symbol weekend analysis + _promote_release with Sunday updated_at & Friday as_of_date
+    promo_db = tmp_path / "weekend_promo.db"
+    db.init_db(promo_db)
+    # 30 consecutive trading dates ending Friday 2026-12-18
+    tdates = []
+    cur = date(2026, 12, 18)
+    while len(tdates) < 30:
+        if cur.weekday() < 5:
+            tdates.append(cur.isoformat())
+        cur -= timedelta(days=1)
+    tdates.reverse()
+
+    codes = ["252670"] + [f"{500000 + i:06d}" for i in range(504)]
+    sym_payload = []
+    ohlcv_payload = []
+    fin_payload = []
+    # 30-bar realistic rebound curve: 13000 peak -> dip to 8800 -> higher low 9100 -> bounce to 10000
+    rebound_closes = (
+        [13000, 12800, 12500, 12200, 11800, 11400, 11000, 10600, 10200, 9800]
+        + [9500, 9200, 9000, 8800, 8950, 9100, 9250, 9150, 9100, 9200]
+        + [9300, 9400, 9500, 9600, 9700, 9750, 9800, 9850, 9920, 10000]
+    )
+    for idx, c in enumerate(codes):
+        is_etf = 1 if c == "252670" else 0
+        cl = 110 if is_etf else 10000
+        vol = 6_228_183_117 if is_etf else 150_000
+        tval = 679_444_000_000 if is_etf else 1_500_000_000
+        sym_payload.append((c, "KODEX 200선물인버스2X" if is_etf else f"주말종목{idx}", "ETF" if is_etf else "KOSPI", "ETF·국내지수" if is_etf else "반도체", cl, 0.81 if not is_etf and idx <= 40 else 0.5, 500_000_000_000, vol, tval, is_etf, "2026-12-20T09:03:07"))
+        if not is_etf and idx <= 40:
+            fin_payload.append((c, "반도체", 12.0, 1.1, 15.0, 60.0, 10.0, 500, 400, 350, 1.5, "2025.12", "확정", "", "naver", "2026-12-18T15:46:00"))
+        for k_d, d in enumerate(tdates):
+            if not is_etf and idx <= 40:
+                rc = rebound_closes[k_d]
+                rv = 260_000 if k_d >= 27 else 150_000
+                ohlcv_payload.append((c, d, rc - 50, rc + 100, rc - 100, rc, rv))
+            else:
+                ohlcv_payload.append((c, d, cl, cl + 2 if is_etf else cl + 100, cl - 5 if is_etf else cl - 100, cl, vol))
+    with db.get_conn(promo_db) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            sym_payload,
+        )
+        conn.executemany(
+            "INSERT INTO financials(code, sector, per, pbr, roe, debt_ratio, revenue_yoy, op_income, op_income_prev, net_income, div_yield, fin_period, fin_basis, statement_json, source, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            fin_payload,
+        )
+    db.upsert_ohlcv_batch(ohlcv_payload, db_path=promo_db)
+
+    st_dir = tmp_path / "releases" / "run_200_20261220_090300"
+    st_dir.mkdir(parents=True, exist_ok=True)
+    snap = analyzer.run_full_analysis(
+        macro_data={"updated_at": "2026-12-20 09:03", "indices": [], "breadth": {}},
+        db_path=promo_db,
+        write_outputs=True,
+        output_dir=st_dir,
+        commit_rankings=False,
+        run_id=200,
+    )
+    assert snap["meta"]["as_of_date"] == "2026-12-18"
+    assert snap["meta"]["is_intraday_snapshot"] is False
+    (st_dir / "briefing.json").write_text('{"date": "2026-12-20", "hot_topics": []}', encoding="utf-8")
+    manifest = run_daily._promote_release(
+        st_dir,
+        tmp_path / "latest",
+        run_id=200,
+        as_of_date="2026-12-18",
+        snapshot=snap,
+        db_path=promo_db,
+    )
+    assert manifest["run_id"] == 200
+    assert manifest["analyzed_count"] == 505
+
+
+def test_nxt_aftermarket_lag_catchup_today_only(tmp_path, monkeypatch):
+    """15:35~20:00 NXT 애프터마켓 지연 일봉 보완이 당일 봉만 안전하게 따라잡고 과거 봉(리베이스 영역)은 절대 건드리지 않음을 검증."""
+    from krx_desk import collector, db
+
+    cdb = tmp_path / "nxt_catchup.db"
+    db.init_db(cdb)
+    with db.get_conn(cdb) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            ("005930", "삼성전자", "KOSPI", "반도체", 70100, 1.0, 400_000_000_000_000, 100_500, 7_045_050_000, 0, "2026-12-17T19:14:00"),
+        )
+    db.upsert_ohlcv_batch(
+        [
+            ("005930", "2026-12-16", 69000, 69500, 68800, 69400, 90_000),
+            ("005930", "2026-12-17", 69500, 70200, 69400, 70000, 100_100),
+        ],
+        db_path=cdb,
+    )
+
+    def _fake_fc(code, count=5):
+        assert code == "005930"
+        return [
+            # Attempt to alter prior day 2026-12-16 MUST be ignored by catchup_lagging_closing_ohlcv!
+            ("005930", "2026-12-16", 1000, 1000, 1000, 1000, 1),
+            ("005930", "2026-12-17", 69500, 70200, 69400, 70100, 100_600),
+        ]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_fc)
+    stats = collector.catchup_lagging_closing_ohlcv(db_path=cdb, today_iso="2026-12-17", wait_sec=0.0, workers=1)
+    assert stats == {"checked": 1, "caught_up": 1, "remaining": 0, "passes": 1}
+    with db.get_conn(cdb) as conn:
+        assert tuple(conn.execute("SELECT close, volume FROM daily_ohlcv WHERE code='005930' AND trade_date='2026-12-17'").fetchone()) == (70100, 100_600)
+        assert tuple(conn.execute("SELECT close, volume FROM daily_ohlcv WHERE code='005930' AND trade_date='2026-12-16'").fetchone()) == (69400, 90_000)

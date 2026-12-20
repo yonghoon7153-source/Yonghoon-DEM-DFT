@@ -504,16 +504,12 @@ def _promote_release(
                 raise RuntimeError(f"릴리스 검증 실패: 장중/마감 일관성 검증용 SQLite DB 부재 ({db_path})")
             try:
                 with db.get_conn(db_path) as conn:
-                    post_close_cnt = int(
-                        conn.execute(
-                            """
-                            SELECT COUNT(*) FROM symbols
-                            WHERE substr(updated_at, 1, 10) = ?
-                              AND substr(updated_at, 12, 5) >= '15:35'
-                              AND close > 0 AND volume > 0
-                            """,
-                            (as_of_date,),
-                        ).fetchone()[0]
+                    post_close_cnt = sum(
+                        1
+                        for (supd,) in conn.execute(
+                            "SELECT updated_at FROM symbols WHERE close > 0 AND volume > 0"
+                        ).fetchall()
+                        if db.is_closing_quote_for_bar(as_of_date, supd)
                     )
             except Exception as exc:
                 raise RuntimeError(f"릴리스 검증 실패: 장중/마감 관측 시세 조회 실패: {exc}") from exc
@@ -527,27 +523,19 @@ def _promote_release(
                 raise RuntimeError(f"릴리스 검증 실패: 마감 검증용 SQLite DB 부재 ({db_path})")
             try:
                 with db.get_conn(db_path) as conn:
-                    for sc, scl, svol in conn.execute(
-                        """
-                        SELECT code, close, volume FROM symbols
-                        WHERE substr(updated_at, 1, 10) = ?
-                          AND substr(updated_at, 12, 5) >= '15:35'
-                          AND close > 0 AND volume > 0
-                        """,
-                        (as_of_date,),
+                    for sc, scl, svol, supd in conn.execute(
+                        "SELECT code, close, volume, updated_at FROM symbols WHERE close > 0 AND volume > 0"
                     ).fetchall():
-                        closing_syms[str(sc)] = (int(scl), int(svol))
-                    for (sc_cap,) in conn.execute(
-                        """
-                        SELECT code FROM symbols
-                        WHERE substr(updated_at, 1, 10) = ?
-                          AND volume = ?
-                        """,
-                        (as_of_date, INT32_MAX),
+                        if db.is_closing_quote_for_bar(as_of_date, supd):
+                            closing_syms[str(sc)] = (int(scl), int(svol))
+                    for sc_cap, supd_cap in conn.execute(
+                        "SELECT code, updated_at FROM symbols WHERE volume = ?",
+                        (INT32_MAX,),
                     ).fetchall():
-                        sc_str = str(sc_cap)
-                        sym_int32_flagged.add(sc_str)
-                        closing_mismatches.append(f"{sc_str}(symbols_int32_cap {INT32_MAX})")
+                        if db.is_quote_date_compatible_for_bar(as_of_date, supd_cap):
+                            sc_str = str(sc_cap)
+                            sym_int32_flagged.add(sc_str)
+                            closing_mismatches.append(f"{sc_str}(symbols_int32_cap {INT32_MAX})")
                     for (dc_cap,) in conn.execute(
                         "SELECT code FROM daily_ohlcv WHERE trade_date = ? AND volume = ?",
                         (as_of_date, INT32_MAX),
@@ -642,12 +630,17 @@ def _promote_release(
                         exp_v = int(r_db["volume"])
                         if k_b == len(_exp_win) - 1 and exp_v == INT32_MAX:
                             sym_v64 = int(sym_rec.get("volume") or 0)
-                            sym_u_td = str(sym_rec.get("updated_at") or "").strip()[:10]
+                            sym_u_raw = str(sym_rec.get("updated_at") or "").strip()
                             sym_c_i = int(sym_rec.get("close") or 0)
                             sym_tv_i = int(sym_rec.get("trading_value") or 0)
                             lo_f, hi_f = float(r_db["low"]), float(r_db["high"])
                             tval_ok = (sym_tv_i <= 0) or (sym_v64 * lo_f <= sym_tv_i * 1.15 and sym_v64 * hi_f >= sym_tv_i * 0.85)
-                            if sym_v64 > INT32_MAX and sym_u_td == str(r_db["trade_date"]) and sym_c_i == int(round(float(r_db["close"]))) and tval_ok:
+                            if (
+                                sym_v64 > INT32_MAX
+                                and db.is_quote_date_compatible_for_bar(str(r_db["trade_date"]), sym_u_raw)
+                                and sym_c_i == int(round(float(r_db["close"])))
+                                and tval_ok
+                            ):
                                 exp_v = sym_v64
                         if type(b_ch.get("v")) is not int or b_ch["v"] != exp_v:
                             raise RuntimeError(
@@ -1621,6 +1614,9 @@ def run_pipeline(
                 progress_cb=lambda done, total: logger.info("  OHLCV 진행: %d / %d", done, total),
             )
             logger.info("  OHLCV 통계: %s", ohlcv_stats)
+            catchup_stats = collector.catchup_lagging_closing_ohlcv(db_path=db_path)
+            if catchup_stats.get("checked", 0) > 0:
+                logger.info("  애프터마켓 지연 일봉 보완 통계: %s", catchup_stats)
 
             # 3. Smart Financials + Company Profiles — P0-3: pre_snap runs PURELY IN MEMORY (write_outputs=False)
             logger.info("[3/5] 주요 기업 재무제표(연간/분기)·기업개요 캐시 기반 수집 중...")
