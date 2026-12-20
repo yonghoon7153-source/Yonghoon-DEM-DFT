@@ -3832,7 +3832,10 @@ def _env_change_history(suite: dict[str, Any]) -> dict[str, Any] | None:
     if plan is None:
         return None
     rsn = plan.get("reason")
-    hist: dict[str, Any] = {"eligible": plan.get("valid") is True, "reason": None if rsn is None else _norm_reason(rsn)}
+    # the reason only in its registered form (_REASON_RE, a code-like token); another form is a hand edit (the runner
+    # and --run refuse it before any folder) and is not echoed - the TECH summary carries codes, not record text (L361)
+    ok_rsn = isinstance(rsn, str) and _REASON_RE.match(rsn) is not None
+    hist: dict[str, Any] = {"eligible": plan.get("valid") is True, "reason": _norm_reason(rsn) if ok_rsn else None}
     if plan.get("valid") is not True:
         hist["errors"] = [_norm_reason(e) for e in (plan.get("errors") or [])][:12]
         return hist
