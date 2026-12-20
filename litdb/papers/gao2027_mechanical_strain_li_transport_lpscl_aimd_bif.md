@@ -9,7 +9,13 @@
      ③ 텍스트층 함정: 소프트 하이픈 (U+00AD) 이 줄끝마다 있음 · 'af­fine' 등 · SI 표 머리글 줄바꿈 ('Referen ce') · 본문 각 쪽 머리말 'X. Gao et al. / Journal of Energy Storage 187 (2027) 125563' 은 옮기지 않음.
      ④ 확인: talk 인입 대기열 미등재 (대기열 있는 talk = `talks/lee2026_skku_mlip_materials_design.md` 하나 · 이 편 행 없음) ·
         우주 읽기 목록 미등재 (`litdb/_curation/space_reading_list.json` — DOI · 제목 · slug 다 없음 · 3c 해당 없음) · Jeff Sakamoto 비공저.
-     ⑤ 1저자 요청 (12-18): "dft, dem 잘 분류해서 써줘" → 계산 내용은 §3–§8 (DFT 트랙) · DEM 쪽은 §11 'DEM · 압밀 관점' 한 절에 따로 모음. -->
+     ⑤ 1저자 요청 (12-18): "dft, dem 잘 분류해서 써줘" → 계산 내용은 §3–§8 (DFT 트랙) · DEM 쪽은 §11 'DEM · 압밀 관점' 한 절에 따로 모음.
+     ⑥ 2026-12-20 보강 (듀엣 세션 · 전수조사 뒤 1저자 '보강도 해'): 본문 §3.1–§4 · SI Note S4–S6 (표 S32–S47 · S51) 다시 정독 →
+        §5 절별 결과 보탬 (5.2 MSD 성분 · B 성분 표 S45 · 5.3 연결성 · Morgan 대조 · 5.4 압축 큰 변형 교환 · Pback · Žguns 대조 · 5.5 표 S38 상태별 · 사상 · 문턱 · 표본 모형 민감도 · 5.6 창 B ab+2 % · RDF 한정 · 5.7 결론 절) ·
+        Q&A 로그 7 쌍 (원문에서만 답) · §10 원문 내부 이상 1 (c −10 % 블록 구간이 점추정을 안 품음) · 참고문헌 17 → `hayashi2016_…` 카드 연결.
+        [판독] 다시 봄: `Fig. 5c` 눈금 어긋남 판단 유지 (400 dpi 재판독 — 0 기준선 ≈+3.9 % 자리) · `Fig. 4a` '≈+0.1 높게' 는 일정한 치우침이 아니어서 고침 · `Fig. 5a` 판독 = `Table S51` ±0.0005 Å² 안 · `Fig. 5b` 판독 = `Table S51` ±0.001 Å 안.
+        쪽 확인: 본문 인쇄 쪽 = PDF 쪽 (1–11) · SI 쪽 = PDF 쪽 (1–30) — 카드 쪽 인용 전부 맞음 (p2 · p3 · p4 · p5 · p7 · p8 · p10 · SI p3 · SI p16).
+        근거 문단 크롭 20 장 + 식 2 장 다시 열어 봄: `txt_p8_ne_conductivity.png` 위 가장자리에 앞 줄 글자 꼬리가 걸려 있어 그 줄만 지움 (본문 글자 · 위첨자 e² 온전). 나머지는 글자 잘림 없음 (단 경계에서 앞뒤 문장 조각이 붙은 크롭 3 장 — p2 둘 · p5 bif — 은 줄 단위라 그대로 둠). -->
 
 # Mechanical strain-regulated lithium-ion transport in argyrodite Li6PS5Cl solid electrolyte: A first-principles study — Gao et al. (*J. Energy Storage* 187 (2027) 125563)
 
@@ -17,7 +23,7 @@
 
 > elements: Li, P, S, Cl, Bi, F
 > methods: DFT, AIMD, MD, elastic
-> 🔗 **관련**: `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` (ref 14 · 무질서 → superionic 기전 · 같은 '단일 무질서 배열' 한계) · `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` (ref 13 · 격자 무름 ↔ 전도) · `deiseroth2008_li6ps5x_argyrodite_high_li_mobility` (ref 12 · 원전 · a = 9.859 Å) · `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` (ref 22 · '치밀화 뒤 벌크 전도는 압력에 약하게 의존' 의 근거로 인용됨) · `doux2020_pressure_effects_sulfide_se_jmca` (ref 18) · `doux2020_stack_pressure_assb` (ref 27) · `sakuda2013_sulfide_mechanical_property` (ref 16) · `feng2020_li_deficient_argyrodite_cl_disorder` (ref 30) · `janek2016_solid_future_battery_development` (ref 2) · `xiao2020_interface_stability_ssb_review` (ref 21) · `banerjee2020_interfaces_interphases_assb_review` (ref 5) · `chen2024_space_charge_layer_ncm_linbo3_lpscl` (ref 24 · 계면 공간전하 — 이 논문이 배제한 계면 쪽) · `wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` (인용 안 됨 · '압력에 둔한 벌크 σ' 실험 쪽 앵커) · `baer2026_li_metal_argyrodite_interface_stability_transport` (인용 안 됨 · 같은 1000 K 무질서 LPSCl 의 MLIP 확산)
+> 🔗 **관련**: `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` (ref 14 · 무질서 → superionic 기전 · 같은 '단일 무질서 배열' 한계) · `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` (ref 13 · 격자 무름 ↔ 전도) · `deiseroth2008_li6ps5x_argyrodite_high_li_mobility` (ref 12 · 원전 · a = 9.859 Å) · `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` (ref 22 · '치밀화 뒤 벌크 전도는 압력에 약하게 의존' 의 근거로 인용됨) · `doux2020_pressure_effects_sulfide_se_jmca` (ref 18) · `doux2020_stack_pressure_assb` (ref 27) · `sakuda2013_sulfide_mechanical_property` (ref 16) · `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` (ref 17 · 황화물 성형성 · 영률 리뷰 · '황화물은 산화물보다 무르다' 근거로 인용됨) · `feng2020_li_deficient_argyrodite_cl_disorder` (ref 30) · `janek2016_solid_future_battery_development` (ref 2) · `xiao2020_interface_stability_ssb_review` (ref 21) · `banerjee2020_interfaces_interphases_assb_review` (ref 5) · `chen2024_space_charge_layer_ncm_linbo3_lpscl` (ref 24 · 계면 공간전하 — 이 논문이 배제한 계면 쪽) · `wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` (인용 안 됨 · '압력에 둔한 벌크 σ' 실험 쪽 앵커) · `baer2026_li_metal_argyrodite_interface_stability_transport` (인용 안 됨 · 같은 1000 K 무질서 LPSCl 의 MLIP 확산)
 
 > **저자**: **Xiang Gao** (a,b) · Sizheng Chen (a,b) · Lin Hong (a,b) · **Xi Zhang\*** (a,b) — a 上海交通大学 기계공학원 · b 국가 자동차 동력 · 지능제어 공정연구센터 (SJTU). 교신 Xi Zhang. CRediT: Gao = 개념 · 방법 · 검토 · Chen = 초고 · 방법 · 형식 분석 · Hong = 검토 · Zhang = 지도 · 개념.
 >
@@ -183,7 +189,9 @@
 
 ### 5.2 ±2 % 이중축 → Dtr (§3.2 · `Fig. 4` · `Table 3` · `Fig. 5c` · `Table S40`)
 
-- `Fig. 4a` 막대 = `Table 3` (판독 [판독]: 막대 끝이 표 값보다 ≈+0.1 높게 읽힘 — 판독 해상도 안).
+- `Fig. 4a` 점 = `Table 3` [판독 · 눈금 선형 맞춤 · 2026-12-20 다시 읽음]: U bulk ≈6.48 (표 6.383) · U ab −2 % ≈5.25 (5.259) · U ac +2 % ≈8.80 (8.762) · B ab −2 % ≈7.27 (7.297) — 차이 −0.03 ~ +0.10 으로 **한쪽 치우침 없이 판독 해상도 (±0.1) 안**. (앞 판의 '≈+0.1 높게' 는 bulk 한 점만 본 것이라 고침.)
+- `Fig. 4b` 설명 (p7): bulk 에서도 MSD 의 방향 성분이 20 ps 창 안에서 *"can differ noticeably"* — 유한 시간 표본과 이 무질서 배열의 불균일 망 탓이라 저자는 **방향 성분을 고유 이방성으로 읽지 않고 평균 MSD 만** 쓴다고 밝힘. B 는 성분 표가 SI 에 있다 (`Table S45` printed): bulk Dx/Dy/Dz 7.460/6.688/6.578 (최대/최소 1.134) · ac +2 % 6.500/8.898/9.357 (1.440) · bc −2 % 5.058/5.625/7.604 (1.503) — 7 상태 최대/최소 1.070–1.503. U 성분 표는 SI 에 없다 [미확인].
+- 맞춤 창 민감도 (B · `Table S34` printed): 2–6 · 2–8 · 2–10 · 4–10 ps 네 창에서 D 폭 3.10–10.18 % (ac +2 % 가 가장 큼 · 7.669–8.509). 저자: *"A high linear-fit R² alone does not establish the infinite-time diffusion limit."* (SI p13). U 의 맞춤 창 민감도 표는 SI 에 없다 [미확인].
 - `Fig. 4b` MSD — 2–8 ps 맞춤 창 표시 · 세 곡선 (bulk · ab+2 · ac+2) 모두 직선 구간.
 - `Fig. 5c` — 자기 bulk 대비 % 변화. 🔴 **축 눈금 문제 [판독]**: 인쇄된 y 눈금 (−40 · −10 · 20 · 50 · 80) 에 대해 0 기준선이 ≈+4 % 자리에 그려져 있고, 점들이 `Table S40` 값보다 3–7 %p 높게 읽힌다 (예: U ab −2 % ≈−11.6 대 표 −17.62 · U ac +2 % ≈40.5 대 표 37.27). 점들끼리는 0 기준선에 대해 자기 일관적 (≈5.07 px/단위) → **눈금 라벨 위치 오류로 보인다**. 정본 = `Table S40` 값.
 
@@ -191,23 +199,54 @@
 
 - 같은 길이 step 여섯 개가 되돌아옴 모양에 따라 순 변위 0 또는 4ℓ 이 될 수 있다는 도식 (`Fig. 2d` — 저자: 도식이며 AIMD 에서 뽑은 것 아님).
 - ab+2 대 ac+2: 활동 같고 Dtr 다름 → 차이는 사건 순서 통계. 저자 한정: *"Event return/direction differences are descriptive and do not carry the same joint-D uncertainty test."* (SI p16).
+- 사상된 cage–cage 변위 (평균 ≈7.366 Å) 는 *"neither atomic path lengths nor elementary hops between crystallographic Li sites"* (p7) — cage 는 음이온 중심 하나의 최근접 영역이고 Li 자리가 아니다 (p4).
+- 연결성 (p7 · `Table S52`): U ±2 % 여섯 망 모두 16 cage 방문 · 최대 연결 성분 16 · winding rank 3 → 대비는 **3 차원으로 이어진 망 안에서** 생긴 것. 저자: 같은 winding rank 라도 간선 · 가중치 · 경로 사용은 다를 수 있고, 평균 기하가 같다고 국소 구조 · 장벽이 같지는 않다.
+- Morgan 2021 (ref 14 · `morgan2021_…`) 과의 관계 (p7): Morgan 은 S/할라이드 무질서 → 연결 경로 활성 · 줄 모양 협동 이동을 보였고, 이 논문은 **무질서 배열 하나를 고정한 채 하중 면만 바꿔** (같은 부피 팽창) 확산 차이를 본 것 — 무질서 정도 자체는 변수가 아니다.
 
 ### 5.4 큰 변형률 민감도 (§3.4 · `Table 5` · `Table S36`–`S37` · `Fig. S6`–`S7`)
 
 - +10 % 일축 a 는 bulk 의 1.399 배 · 이중축 ab +10 % 는 1.234 배 (`Table 5` printed). +10 → +20 % 는 교환 ×2.3 인데 Dtr 평탄 · 하락 (§3d).
 - 저자 한정 (p8 · `txt_p8_large_strain_not_service.png`): *"Because these large imposed strains, especially the ±20% uniaxial cases, extend well beyond typical operating elastic strains and may approach mechanical instability, they should be interpreted as large-deformation sensitivity tests rather than representative service conditions."*
 - `Fig. S7` 판독 = `Table S36` 일치 (bc −10 % 빈칸 · b −20 % 구간 없음 · 캡션 축자).
+- 일축 · 이중축 정의 (p8): 일축 V/V0 = 1 + ε · 이중축 (1 + ε)² · ab +10 % 는 a +10 % · b +10 % 를 더한 것이 아니라 **따로 돌린 궤적** (*"without assuming additive uniaxial diffusivities"*).
+- b · c 도 같은 꼴 (p8 · `Table S37` printed): 교환 537 → 1224 (×2.28) · 520 → 1274 (×2.45) · Dtr 7.665 → 6.011 · 8.690 → 7.851 · Pback b 50.45 → 53.94 % · c 45.67 → 49.15 % · C1 더 음수. 저자 한정: 부피 · step 길이가 같이 변하므로 교환 수 비만으로 D_RW,event 변화를 정할 수 없고, *"without establishing diffusion saturation or a statistically resolved decrease"* (p8).
+- **압축 큰 변형 쪽 사건 통계** (`Table S37` printed · 본문에는 서술 없음 — 표만): 교환 수가 bulk 363 보다 줄고 (ab −10 % 225 · ac −10 % 216 · a −20 % 216 · c −20 % 246) **Pback 이 크게 오른다** (ab −10 % 60.93 · ac −10 % 69.01 · a −20 % 64.54 · c −20 % **76.74 %** · C1 −0.71 ~ −0.79). [카드 판단] 큰 압축에서 Dtr 이 절반 아래로 떨어지는 것 (§3c) 은 '덜 뛰고 더 많이 되돌아옴' 과 같이 간다 — 저자는 압축 쪽 기전을 따로 논의하지 않았다.
+- Žguns & Yildiz (ref 33 · β-Li₃PS₄) 와의 규약 차이 (p8): 그쪽은 **500–650 K** 이중축 AIMD 에서 횡 격자를 평균 응력 0 쪽으로 맞췄고 (c 축 소압축 → Li 자리 무질서 · 확산 증가), 이 논문은 **1000 K · 나머지 격자 벡터 고정** — 응력 상태가 다르므로 두 논문의 '변형률 민감도' 를 같은 양으로 견줄 수 없다.
 
 ### 5.5 Bi/F + 2Li (§3.5 · `Fig. S8` · `Table S38`–`S39` · `Table S44`)
 
 - §3e 참고. 교환 빈도는 모든 상태에서 크게 오르는데 (+16.8 – +65.2 %) Dtr 은 ab −2 % 에서만 해상 → *"more frequent cage exchanges do not automatically guarantee faster net tracer diffusion"* (p10).
 - `Table S44` cage RW 활동 B/U bulk 1.540 [1.217, 1.984] · f B/U 0.703 [0.525, 0.929] — B 는 '많이 뛰고 많이 돌아온다'.
 - 사상 민감도 `Fig. S9` = `Table S32` (M1 대 M0 사건 −12.8 / −14.6 / −18.8 % 등 · 판독 일치).
+- 정적 쪽 (p8 · `Table S28` · `S12` · `S21` printed): [100] 8 % 공통 컷오프에서 B 는 초기 Li–Cl 의 16.92 % (잃음/얻음 11/1) 를 잃어 U 11.76 % (8/5) 보다 많이 잃는데, η Q95 는 **10.92 대 14.12 %** · 누적 비아핀 Q95 **0.946 대 1.397 Å²** 로 더 작다 → 저자: '접촉 손실' 과 '공간 수용' 은 다른 양이다.
+- 상태별 사건 (`Table S38` printed · 본문 p8 은 셋만):
+  - bulk 363 → 516 · ν +39.25 % · Pback 42.55 → 42.65 % · C1 −0.573 → −0.565 · D +8.24 % (미해상).
+  - **ab −2 %** 342 → 486 · ν +39.21 % · Pback **35.55 → 43.48 %** (오름) · D **+38.77 %** (유일 해상) → 저자: *"a lower Pback does not provide a universal transport ranking"* — §3.3 (활동 같음 · 순서만 다름) 과 달리 여기선 활동 · 순서가 함께 바뀐다.
+  - ac +2 % 403 → 590 · ν +43.41 % · Pback 38.22 → 43.60 % · C1 −0.489 → −0.573 · D −5.83 % (미해상).
+  - 나머지: ab +2 % ν **+65.20 %** (최대) · D +18.82 % · ac −2 % ν **+16.76 %** (최소) · D +17.06 % · bc −2 % +54.61 % · D +8.72 % · bc +2 % +29.69 % · D −0.45 % — 모두 D 구간 0 포함 (`Table S39`).
+- B 의 자기 bulk 대비 변형률 효과 (`Table S40` B 열 printed): ab −2 % +5.62 · ab +2 % +10.49 · ac −2 % −1.24 · **ac +2 % +19.43 [−4.8, 48.7]** · bc −2 % −11.77 · bc +2 % +4.88 % — **B 에서는 여섯 모두 미해상** (U 의 ac +2 % 해상이 B 에선 안 나온다). 저자: *"A resolved response in U and an unresolved response in B do not by themselves prove that the two responses differ."* (SI p16) — 그래서 I(s) 로 직접 비교 (`Table S41` 0.870–1.282 · 모두 1 포함).
+- **표본 모형이 결론을 바꾼다** (`Table S42`–`S43` printed): 시간원점 블록 (0.5 · 1 · 2 ps) 구간으로는 조성 효과가 bulk (0.5 ps [0.8, 11.8]) · ab +2 % · ac −2 % · bc −2 % 에서 **양수로**, ac +2 % 에서 **음수로** ([−12.4, −4.1]) 해상되고, I(s) 는 ab −2 % (>1) · ac +2 % (<1) 가 세 블록 길이 모두에서 해상된다. 저자는 Li 묶음을 주 구간으로 두고 *"sampling-model differences are retained rather than merged into one interval"* (SI p16) — 블록 길이 0.5–2 ps 가 최대 지연 8 ps 보다 짧아 장시간 의존을 덜 담는다는 이유 (SI p12).
+- 사상 · 문턱 민감도 (`Table S32`–`S34` printed): M2 (0–10 · 10–20 ps 따로) 대 M0 에서 사상 D 는 최대 ≈4.05 % 바뀌는데 Pback 은 최대 ≈10 %p (bulk 10–20 ps −10.17 %p) 바뀐다 · B 체류 문턱 0.05/0.10/0.20 ps → 사건 776/516/356 · f ≈0.183/0.278/0.403 · 사상 D 폭 < 1 %. ⇒ **원자 Dtr 은 사상과 무관하고, 사건 수 · Pback · f 는 규약 의존** (저자 축자). B ab +2 % (Cl196) · bc −2 % (F210) 는 cage 중심이 장시간 자리를 옮겨 사건 통계가 기준 민감 (p8 · SI p13).
 
 ### 5.6 창 · 배위 · 밀도 (§3.6 · `Fig. 5a,b` · `Fig. 6` · `Fig. S10` · `Table S47`–`S51`)
 
 - 평균 창 기하는 ab+2 와 ac+2 를 가르지 못한다 (§3d). B bulk 는 평균 반지름 · MSF 가 더 크다 (1.16783 대 1.15555 Å · MSF 0.008945 대 0.004940 Å² · `Table S51`) 인데 Dtr 이득은 미해상.
 - Li 밀도: B 는 일곱 상태 모두 저문턱 점유 넓고 고밀도 핵 부피 분율은 작다 (5 %/20 % 문턱 bulk +1.117/−0.564 %p · ab +2 % +3.085/−1.512 %p · `Table S49`). 저자: 점유 부피 변화만으로 이동 이온 증가 · 연결 채널을 뜻하지 않음.
+- 창 전체 표 (`Table S51` printed · 자기 bulk 대비 MSF 변화): U ab −2 % +2.33 · ac −2 % −9.81 · bc −2 % −10.91 · **bc +2 % +59.99 %** / B ab −2 % −8.15 · **ab +2 % +150.21 %** (MSF 0.022381 · 평균 반지름 1.21191 Å) · ac −2 % −31.95 · ac +2 % +7.72 · bc +2 % +35.04 %. U 는 −2 % 세 상태 평균 반지름이 모두 bulk 보다 작고 (1.138–1.140 대 1.156 Å) +2 % 세 상태는 크다 (1.173–1.178 Å).
+- B ab +2 % 의 큰 MSF 는 **창 평균 자체가 천천히 옮겨 가는 것** 을 포함해 평형 진동으로만 볼 수 없다 (p9 · SI p18) — 같은 상태가 cage 사상 민감 상태이기도 하다 (Cl196 · §5.5). 개별 창 열림과 Li 통과는 짝지어 보지 않았다 (p9 · SI p18).
+- `Fig. 5a,b` [판독 · 400 dpi · 2026-12-20]: (a) U bulk ≈0.0052 (표 0.004940) · U ab +2 % ≈0.0063 (0.005850) · B bulk ≈0.0092 (0.008945) · B ab +2 % ≈0.0220 (0.022381) — 차이가 +와 − 둘 다라 **판독 해상도 (±0.0005 Å²) 안 · 눈금 문제 없음** · (b) U bulk ≈1.1565 (1.15555) · U ab +2 % ≈1.1735 (1.17260) — ±0.001 Å 안. 눈금 어긋남은 (c) 패널만이다 (§5.2).
+- RDF 한정 (p9): 피크 높이는 결합 세기가 아니고, P–S 배위 유지가 단단한 결정을 뜻하지 않는다. Bi–S CN 은 상태별 첫 최소까지 적분 (3.7667–4.7881 · BiS₄ 고정 안 함) · 분석 반지름 4.06 Å (Li–S · Li–Cl · Li–P · P–S) · B 만 5.00 Å 가지 (Li–F · Li–Bi · Bi–S) · 빈 0.02 Å · 가우스 평활 두 빈 (SI Note S6).
+
+### 5.7 결론 (§4 · p9–10) — 저자 결론 문장과 카드 판정
+
+| 저자 결론 | 카드 판정 |
+|---|---|
+| 구속 셀 규약에서 강성은 하중 방향 · 변형률 구간에 의존 · 응력 손실은 Li 이웃 재배열과 같이 가고 초기 P–S 는 유지 · 같은 순 접촉 수가 이웃 정체 교환 · 다른 국소 수용을 숨길 수 있다 | 원문 값과 맞음 (`Table 1`–`2` · `S8`–`S9`) · 인장 · 선응력 기준 한정 (§10 ③④) |
+| Bi/F + 2Li 는 0–2 % 구속 강성을 세 방향 모두 올리지만 뒤 구간은 방향 의존 → '균일 강화' 로 나타낼 수 없다 | 맞음 (`Table 2`) |
+| 1000 K AIMD 에서 변형이 Dtr 을 변형 모드 · 면 의존으로 바꾼다 · ab = ac 부피 · 창 · 활동이 같아도 Dtr 비 1.364 | 맞음 · 단 '해상' 은 U ac +2 % 하나 (§3c) · B 에선 비 1.081 미해상 |
+| +10 → +20 % 교환 2 배 넘게 · Dtr 점추정 안 오름 | 맞음 (점추정 비교 · 형식 검정 아님 — 저자 축자) |
+| Bi/F + 2Li 는 일곱 상태 모두 교환 빈도 ↑ · bulk 확산 이득 미해상 · ab −2 % +38.8 % · I(s) 여섯 모두 1 포함 · 교환 ↑ ≠ 순 확산 ↑ | 맞음 (`Table S38`–`S41`) · 블록 구간으로는 더 많이 해상 (§5.5) |
+| 한계: 1000 K · 유한 셀 · 유한 궤적 · 무질서 · 결함 배열 의존 · B 는 '기전 탐침' · Bi · F · 추가 Li 효과 미분리 · 앞으로 배열 표본 · 긴 궤적 · 독립 반복 · 입계 · 계면 화학역학 연결 (p10 · `txt_p10_limitations.png`) | 저자 스스로 §10 의 ①⑤⑥ 을 인정 — 카드 비판과 같은 방향 |
 
 ---
 
@@ -338,6 +377,8 @@
 9. **변형률 도달 가능성**. ±2 % 이중축 = 부피 ±4 % (`Table S3`) — 우리 comp1 B₀ 로 환산하면 ≈1.0–1.1 GPa 정수압에 해당 [카드 산술 · 선형 근사]. ±10 · ±20 % 는 저자 말대로 운전 탄성 변형률을 '훨씬 넘는다'. 실제 셀 조건과의 거리는 §11.
 10. **B 모델 조성 간 코드 판 차이**. U = VASP 5.4.4 · B bulk = 6.5.1 · B NPT 실행 파일 '식별 안 됨' (`Table S1`) — 조성 효과 (+8.24 % 등) 에 코드 판 차이가 섞일 여지 [미확인 · 크기 모름].
 11. **데이터 '요청 시'** — 궤적 · 구조 · 코드 공개 없음 → 재분석 불가.
+12. **원문 내부 이상 (SI)** — `Table S36` 의 c −10 % 는 점추정 4.183 인데 1 ps 시간원점 블록 구간이 [3.983, **4.174**] 로 **점추정을 품지 않는다** (printed · 블록 구간이 있는 다른 16 상태 — bulk 포함 — 는 모두 점추정을 품음 [카드 확인]). 저자는 재추출 구현이 전 원점 점추정과 다르다고만 적었다 (p5 · SI Note S4) — 오탈자인지 구현 차이인지 [미확인]. 이 상태 값은 Li 묶음 구간 [3.444, 4.720] 만 쓸 것.
+13. **'U 해상 · B 미해상' 비대칭** — 같은 ac +2 % 가 U 에선 +37.27 % 해상 · B 에선 +19.43 % [−4.8, 48.7] 미해상 (`Table S40`). 저자도 이것이 두 응답이 다르다는 증거가 아니라고 밝혔다 (SI p16) · I(s) 0.870 [0.646, 1.186]. ⇒ '도핑이 변형률 민감도를 없앤다' 로 읽으면 안 된다.
 
 ---
 
@@ -405,7 +446,7 @@
 | 단계 1–3 | — | MPM · 속도장 · 2D 접촉 시험과 무관 |
 | 단계 4 (순수 SE 항복 하나 맞추기) | 단결정 구속 강성 자릿수 (26–35 GPa) 만 — 맞추는 값으로 쓰지 않음 | 항복 세기 · 소성 · 공극 0 |
 | 단계 5–6 (복합 가압 · 탈압) | — | AM · 하중 몫 · 되돌아옴 없음 |
-| **단계 7 (수송 계산)** | **결과 전 대조 항목**: 벌크 Dtr 의 소변형 (±2 %) 압축 효과는 1000 K 단일 궤적에서 미해상 · 인장 ac + 2 % 만 +37 % (§11-4) · 큰 압축 (−10 · −20 %) 은 ×0.39–0.70 | 상온 값 · 입계 · 접촉 저항 · 펠릿 σ |
+| **단계 7 (수송 계산)** | **결과 전 대조 항목**: 벌크 Dtr 의 소변형 (±2 %) 압축 효과는 1000 K 단일 궤적에서 미해상 · 인장 ac + 2 % 만 +37 % (§11-4) · 큰 압축 (−10 · −20 %) 은 ×0.39–0.77 [카드 산술 · 2026-12-20 b −10 % 0.766 을 넣어 고침] | 상온 값 · 입계 · 접촉 저항 · 펠릿 σ |
 | 후보 D0 (지금 DEM) | 연화 전 E (24.3 GPa [카드 산술]) 와 같은 자릿수의 단결정 K — 자릿수 대조만 | 접촉 법칙 · 연화 근거 아님 |
 | 후보 A′-0 · A · A′ · B · C · C′ · M0 | 없음 | — |
 | U0–U6 | 없음 | — |
@@ -467,7 +508,7 @@
 | 14 | Morgan, Chem. Mater. 33 (2021) 2004 | `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` |
 | 15 | Y. Wang et al., Cell Rep. Phys. Sci. 5 (2024) 102314 | 없음 (§n 후보) |
 | 16 | Sakuda, Hayashi, Tatsumisago, Sci. Rep. 3 (2013) 2261 | `sakuda2013_sulfide_mechanical_property` |
-| 17 | Hayashi, Sakuda, Tatsumisago, Front. Energy Res. 4 (2016) 25 | 없음 |
+| 17 | Hayashi, Sakuda, Tatsumisago, Front. Energy Res. 4 (2016) 25 | `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` (같은 저자 · 권 · 쪽 · 그 카드 DOI 10.3389/fenrg.2016.00025 · 2026-12-20 연결) |
 | 18 | Doux et al., J. Mater. Chem. A 8 (2020) 5049 | `doux2020_pressure_effects_sulfide_se_jmca` |
 | 21 | Xiao et al., Nat. Rev. Mater. 5 (2020) 105 | `xiao2020_interface_stability_ssb_review` |
 | 22 | Korjus et al., Energy Storage Mater. 82 (2025) 104589 | `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` |
@@ -478,3 +519,30 @@
 | 34 | Dong et al., Natl. Sci. Rev. 12 (2025) nwaf217 | 없음 |
 | 35 | Jiang et al., ChemSusChem 18 (2025) e202401664 | 없음 (§n 후보 — Bi/F 이중 도핑 실험 원전) |
 | 38 | Morgan, R. Soc. Open Sci. 4 (2017) 170824 | 없음 |
+
+---
+
+## 🗨️ Q&A 로그
+<!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 · 2026-12-20 보강에서 처음 일곱 쌍을 원문 (본문 · SI) 에서만 답해 심음 -->
+
+**Q. 이 논문의 K 26–35 GPa 를 LPSCl 영률로 우리 값 (comp1 E_VRH 22.06 GPa) 옆에 놓아도 되나?**
+A. **안 된다.**  K 는 다른 두 격자 벡터를 고정한 **구속 일축 구간 기울기**이고 저자가 *"not a conventional Young's modulus"* 라고 못 박았다 (p2 · SI p3).  게다가 기준 셀이 평균 ≈1.19 GPa (U) 인장 선응력 상태 (`Table S4`) 이고 인장 구간만 있다.  자릿수 (수십 GPa) 만 같다 — §7a 표.
+
+**Q. 적층압 같은 압축이 벌크 Li 확산을 바꾼다는 증거가 이 논문에 있나?**
+A. **작은 압축은 없다 (미해상).**  −2 % 이중축 세 상태의 U 효과는 −17.62 · −8.68 · −12.16 % 로 점추정은 모두 음수지만 구간이 모두 0 을 포함한다 (`Table S40`).  큰 압축 (−10 · −20 %) 은 Dtr 점추정이 bulk 의 0.39–0.77 배로 떨어지고 [카드 산술] Pback 이 60–77 % 로 오르지만 (`Table S36`–`S37`), 효과 구간은 따로 내지 않았고 저자는 이 변형률을 '운전 조건이 아니라 큰 변형 민감도 시험' 으로 한정했다 (p8).  300 MPa 매크로 압력은 단결정에 ≈0.4–1.1 % 탄성 변형만 준다 [카드 산술 §11-1].
+
+**Q. ab +2 % 와 ac +2 % 의 Dtr 차이 (1.364 배) 는 LPSCl 의 고유 방향 이방성인가?**
+A. **아니다.**  무질서 배열 **하나**의 결과이고 저자도 *"configuration-specific and establish neither disorder-averaged intrinsic anisotropy nor isotropy"* 라고 적었다 (p2).  같은 비교가 Bi/F + 2Li 셀에서는 1.081 [0.881, 1.317] 로 해상되지 않는다 (SI p16).  게다가 구간은 궤적 하나 안의 Li 묶음 부트스트랩이고 독립 속도 · 배열 반복이 아니다 (p5).
+
+**Q. 같은 교환 수 (405 대 403) 인데 Dtr 이 다른 이유를 저자는 무엇으로 보나?**
+A. **사건 순서 통계.**  ac +2 % 가 직접 되돌아옴이 적고 (Pback 41.85 → 38.22 %) 인접 사건 반상관이 약하다 (C1 −0.5779 → −0.4894 · `Table 4`).  평균 step (≈7.366 Å) · 창 평균 반지름 (1.17260 대 1.17376 Å) · 창 MSF 는 거의 같다.  단 Pback · C1 은 '기술 통계' 이고 Dtr 과 같은 결합 불확실도 검정을 거치지 않았다 (SI p16) — 그리고 Bi/F ab −2 % 처럼 Pback 이 **오르는데** Dtr 이 오르는 경우도 있어 *"a lower Pback does not provide a universal transport ranking"* (p8).
+
+**Q. Bi/F + 2Li 도핑이 확산을 높인다고 인용해도 되나?**
+A. **안 된다.**  bulk 이득 +8.24 % [−13.60, 30.42] 는 미해상이고, 해상된 것은 ab −2 % 의 +38.77 % [6.50, 79.20] 하나다 (`Table S39`).  교환 빈도는 일곱 상태 모두 +16.8 – +65.2 % 오르지만 순 확산과 같이 가지 않는다.  모델은 치환 배열 하나 · Bi³⁺ 형식 원자가 가정 · 상안정성 · 결함 형성 에너지 · 합성 가능성 검증 없음 (p3) · 조성 간 VASP 판이 다르다 (`Table S1`).  저자 표현 그대로 '기전 탐침' 이다 (p10).
+
+**Q. 시간원점 블록 구간을 쓰면 결론이 달라지나?**
+A. **달라진다.**  블록 (0.5 · 1 · 2 ps) 구간은 Li 묶음 구간보다 훨씬 좁아, 조성 효과가 ab +2 % · ac −2 % · bc −2 % 에서 양수로, ac +2 % 에서 음수로 해상되고 I(s) 는 ab −2 % (>1) · ac +2 % (<1) 가 해상된다 (`Table S42`–`S43`).  저자는 블록 길이가 최대 지연 8 ps 보다 짧아 장시간 의존을 덜 담는다고 보고 Li 묶음을 주 구간으로 둔다 (SI p12 · p16).  즉 '해상 개수' 는 표본 모형 선택에 달려 있다 — §10 ⑥.
+
+**Q. 이 논문의 1000 K NE 전도도 2.588 S/cm 를 상온 σ (10⁻³ S/cm 자릿수) 와 이어서 Ea 를 낼 수 있나?**
+A. **없다.**  온도가 1000 K 한 점뿐이라 아레니우스가 없고, NE 변환은 이온 사이 상호상관을 빼며 *"supplies neither an independent collective-transport test nor a room-temperature extrapolation"* (p8 · SI Note S5).  우리 쪽 원칙으로도 문헌 Ea 와 계간 비교는 막혀 있다 (`HZ-cross-system-Ea` BLOCKED · §7a).
+
