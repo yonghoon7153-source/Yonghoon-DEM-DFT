@@ -1,0 +1,77 @@
+[직접 재현] pin c56802b8e24f7470d256a01879f57329bfc89094 local litdb 92407ad1139f8db8b3ba4298140891b9bb139eba
+key blob sha256 bytes repo-path
+v1 c63eef1017ea1907db79246f5e6675119652af19 3c7548d4a94bbcf6869d03fc27ed3f5825d8ed3250afebbc1d0991fdae47fc2f 21943 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md
+v2 c61a58f703525e3ffdc1936ac9db780832e42dbb 38f819b9b086ce524d67695b1194e0b864c15f8a3976558ba611db0d3a66d26c 55596 docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md
+v3 3eafd6f48a9117d69a1b3e79c8c5e899521b762e 58c596707b156c2691ced1f7a7791625a067f1737f22d124d1a8a71a006ddf3c 89818 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md
+req 1af043820370acb132eb5649a0267f0c01181d67 4e12cfb4db2a7a857d8cfeb8682650577cac3a87c824dfe8801684c3056080bf 33031 docs/reviews/rebuttal_req04p_v3_request_20261221.md
+old 512c213a42035e799e2c184db2b0ffeb79132f52 c7fc8c6455fdae049924383eb2ca1147c19ee9330d1d3bb3c3d1b14c2ae1a4ff 16454 docs/reviews/codex_review_req04p_prereg_20261214.md
+plan 6ec0ccc81caf0dceea68a1dd04a8e7129cc6c7fe c6161e939515a0dda980709abaff38d7708e53fb878d1a68049d2faf4d106418 38484 docs/reviews/fixplan_req04p_v2_20261215.md
+purpose 32d4e721a552561e982bf1e67699d0b3daf06d6c 3d5078aa2bf42c789b45d9e5e167d1aa3c625ee5c75a167ed2fafc467751582a 4457 docs/reviews/w_ad_purpose_20261215.md
+map c32c5c47a688172e33b80f77b79e9ebc7920c469 7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8 14355 scripts/req03_trackb_bpm_mapping.py
+run d695dfdbec8e1a6586787a2a54274bb3a2d39774 e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4 109931 scripts/req03_trackb_pellet_runner.py
+two 7fb9fb078f6acff357f5e3574e3d1681e31063fb 2449d2f1f2fa1163e3dc4b2a66620abbecfa30e306cd9d02336f69bf1f33e232 33206 scripts/req03_trackb_twosphere.py
+area ba9da2b497ae134b537781460892997d4db0938e 265a941528b98637c71923b3eb1cd0971534e44677d2a5660808c521e1ab9790 16836 docs/reviews/w_ad_req04_area_ratio_method_20261208.md
+sent 3b44275a673fd314e927cf19c3b0ece964122f62 f0828ddc50b5974c1dcc8d8b52777bf257a21170d17a22387e6c746f743baf67 20634 docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.md
+r2 4daf56cb8145c604287060d6d03a979ed95062e4 07718190f3c26f7b0c52350d4daf813a87251f045257f8a6a3d7a7da98554848 99814 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md
+up 1003f05010c32736191ecce1e5fc34eca1d860a8 609f72231d97960ad5f57cf13f1fd8d8fd6fa4284d1fa71fdc001791622cea30 22072 docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/lammps_098ffdefa525_bpm_excerpt.json
+cand 30fc716ebfd1c5ec6928a5586a271b7b0bb86196 fa957c81cd195ace42535f97c237cf082640eb9d19210b522c43b1c6ee7ce2d7 10407 docs/reviews/agy_req04_pellet_prereg_evidence_20261214/verify_req04p_prereg_output.txt
+agyold c4520a34d61ddac1fb3d0bfcd05262772f674a0a 36b18880f84f7c22b2b6a7108551b4a86881b36a4ef31ea2be58cbc95d599a20 54019 docs/reviews/agy_review_req04_pellet_prereg_20261214.md
+before 5ce8afb3cc641b06890421047b253a9af400522f 4079623d334ffdef9f323191e7b93c3837e5237bfce478f43d8bc4afe723b4b0 50963 scripts/req03_trackb_pellet_runner.py
+card0 083dc910b67f8e54ab43d70c10263e85d8faf02d d57045f990b969087ce597ad6d78bd5b0b4a24c9f58d0f59b03feb9607d7abbb 131299 litdb/papers/zunker2025_dem_large_deformation_compaction.md
+card1 7c0f95a7d223f02fc96fa3b28f6c22359352b342 32ca8b64ce9a056e9b3d3af8777790fda7fd1288150301ba7961707fa6434bdc 74043 litdb/papers/var2026_sulfide_se_mechanical_properties_local_indentation_pellet.md
+card2 64cfcc00fa02aec7039ecbc35831aae7ebbe82b0 8b88570d2cfdeadc5b96b5bbbc69d439e37970501a712b38b36374231c698121 56663 litdb/papers/miss2026_insitu_conductivity_porosity_pressure_compaction.md
+same blob v1 c97008b49036458196b5bf092e01f4923f4402cb c56802b8e24f7470d256a01879f57329bfc89094
+same blob v2 cd5c5171cd0bea60f8ee80ab6907c66f24346016 c56802b8e24f7470d256a01879f57329bfc89094
+same blob run c97008b49036458196b5bf092e01f4923f4402cb c56802b8e24f7470d256a01879f57329bfc89094
+same blob map c97008b49036458196b5bf092e01f4923f4402cb c56802b8e24f7470d256a01879f57329bfc89094
+same blob two c97008b49036458196b5bf092e01f4923f4402cb c56802b8e24f7470d256a01879f57329bfc89094
+v1 v2 added removed 239 85
+hunks -1 +1 -3 +3,2 -5,2 +6,3 -15,3 +17,3 -18,0 +21 -25 +28,4 -28,0 +35,2 -32,3 +40,3 -36,5 +44,5 -47,2 +55,2 -50 +58 -54 +62 -58,2 +66,2 -70,3 +78,3 -76 +84 -78,7 +86,9 -86 +96,36 -92,3 +137,8 -101,3 +151,4 -105 +156 -109,2 +160,2 -112,13 +163,32 -127,4 +197,6 -132,0 +205,10 -134,0 +217,30 -137,6 +249,18 -144 +268 -149 +273 -166 +290 -169,8 +293,12 -180,5 +308,5 -187 +315 -195 +323,18 -201 +346 -204,0 +350,9
+v2 v3 added removed 175 30
+hunks -1 +1 -3,6 +3,10 -15,0 +20,2 -17,2 +23,2 -21 +27 -24,0 +31,12 -27,2 +45,2 -44 +62 -90 +108 -92 +110 -98 +116 -113,0 +132 -136,0 +156 -143 +163 -149,0 +170,2 -156 +178,3 -175 +199,5 -180,3 +208,45 -203,0 +274 -209,0 +281,5 -214,0 +291,16 -290 +382 -293 +385 -299,0 +392 -304 +397,19 -319 +430 -354,3 +465,9 -358 +475,29
+parent to pin changed lines v3 [7]
+parent to pin changed lines req [12]
+same bytes v1 45 46 v2 53 54
+same bytes v1 90 91 v2 135 136
+same bytes v1 160 164 v2 284 288
+same input numbers before qualification 47 55 ['0.25', '32.16', '84.1', '134.2', '189.8', '2.62', '4.17', '5.90', '0.11', '0.28', '0.56', '2', '2', '3']
+same input numbers before qualification 48 56 ['2024', '0.11', '0.28', '0.56', '2024']
+same bytes v2 30 31 v3 48 49
+same bytes v2 33 43 v3 51 61
+same bytes v2 45 89 v3 63 107
+same bytes v2 99 113 v3 117 131
+same bytes v2 114 135 v3 133 154
+same bytes v2 138 142 v3 158 162
+same bytes v2 150 154 v3 172 176
+same bytes v2 157 174 v3 181 198
+same bytes v2 176 179 v3 204 207
+same bytes v2 184 203 v3 254 273
+same bytes v2 205 209 v3 276 280
+same bytes v2 211 213 v3 287 289
+same bytes v2 215 289 v3 307 381
+same bytes v2 308 318 v3 419 429
+same bytes v2 320 353 v3 431 464
+same bytes v2 342 353 v3 453 464
+same bytes before 811 811 run 1138 1138
+same bytes before 723 723 run 1050 1050
+same bytes before 590 590 run 890 890
+same bytes before 632 632 run 955 955
+same bytes before 442 446 run 446 450
+same bytes before 842 845 run 1169 1172
+runner 592 -> 893: temp directory now conditional
+[원자료 대조] source line anchors
+map 163=E_star_si * a_si 170=G_shear_si 174=1 - B^4 177=W * A_b_si 180=f_rc_si / A_b_si 185=rs * f_rc_si 189=k_t_si 190=k_b_si 191=f_rc_si * a_si 198=m_red_si / k_r_si
+run 384=1e-3 396=a_bin 404=smooth=False 438=m_red_pg 443=I_red 552=2.0 554=min_lat_steps 558=H_free 726=len({ 727=< min_steps 955=smooth no 960=pressure NULL virial 1435=pbc_corrupt 1937=upstream_single_pbc_bug
+two 115=frame average
+up 280=Fr_elastic_mag 313=fabs(Fr_elastic_mag)
+r2 216=ρ_cl 217=f_rc,med 223=pure_bond_network
+area 46=경계 107=1.42 110=2.83 115=3,775
+sent 65=1.73–1.79 67=30 % 125=3.5–8.5 127=189.8
+card0 103=0.08 103=0.125 104=1e4 105=2/7 106=1.0 108=0.08√ 109=0.95 110=50 124=4.4 125=1.1 348=δ 354=0.95
+card1 21=1.87 29=530 38=0.775 148=38 % 157=600 MPa
+card2 30=Fig. 4a 73=1.87 96=1.62 136=0.30 136=0.04
+agyold 65=0.322 67=2.1969 93=0.20 GPa 94=22.5 134=0.5 MPa 135=2,112
+cand 99=4.667 102=2.457 103=6.224
+v3 listed blanks [12, 27, 116, 137, 140, 269, 300, 324, 331, 333, 409, 473, 500]
+v3 summary contains literal fields {'n_cross_B05': True, 'n_cross_B1': True, 'n_enter': False, 'n_preexisting': False, 'n_new': False, 'unbonded_face_frac': True, 'T_n_max_MPa': True, 'F_sc': False, 't_f_MPa': False}
+OK (document identity, line anchors only)

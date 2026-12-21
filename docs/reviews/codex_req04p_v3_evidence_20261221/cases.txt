@@ -1,0 +1,29 @@
+[직접 재현] 문면의 수로 다시 나눈 값. 실행 결과 없음.
+X2 beds, main, extra 9 27 22
+k_r/k_s 1.2763975155279503
+density [0.775, 0.832, 0.889]
+E1 nominal/contact 12.755102040816325 25.0
+travel at reference speed 4.666666666666666 6.2244
+m span traction 3.55 8.49
+margin division [9.90577, 53.46479, 15.66108, 43.88439]
+signed legacy example -0.1414 -2.1969 -23.343 new k positive 0.10351966873706005
+legacy sigma* from displayed tf -23.35
+[추론] 아래는 문면을 다르게 읽었을 때의 구별 사례. 실측값이 아님.
+101 endpoints, signed span, positive span 0 -1/100 1/100
+102 equal zero energy, opposite force conventions ('tens', Fraction(2, 1)) ('comp', None)
+103 sampled, break, observed union 0 1 1
+104 p01 empirical, linear 2 3
+104 equal S3 map, GB strengths in arbitrary units, weak face broke all min 1 survivor min 2
+104 compressed shear-dominated pair comp signed test True shear test True
+105 D3 bond, total load magnitudes 0 1
+106 max delta normal, inverse-B ratio divided by r, shear flags 0 1/3 False True
+106 median candidate all zero 0
+106 signed switch at common scale 1 1/500 < 1/200
+107 same step pre, post peak/first 1 None
+201 symmetric total overlap R, share before cap 1/2 vs total 1
+108 minimum 3: runner distinct steps, draft rows 2 4
+202 S6 same graph after different breaks does not imply equal state
+202 absolute ledger example: Wext=1, other terms=1, omitted rotational dK=.03 True False
+203 equal axial stress, same normal with x and z squared components 1/2
+203 tf when xz=0, xx=0 vs xx=zz=-1 -1/2 -1
+301 upper margin: printed m vs rounded traction 53.464788732394375 54.228571428571435
