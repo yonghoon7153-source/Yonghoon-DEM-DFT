@@ -28685,54 +28685,89 @@
    "note": "원인 = 리포에 초안이 있으면 넘긴 것으로 봄 · 12-21 규칙 줄 (SELF-250 · 251) 을 거꾸로 적용 · 처방 = '끝났나요?' 를 묻기 전에 그 일의 명령 · 붙일 글을 1저자에게 넘긴 기록 (채팅 · 붙일 글 파일 · 진행 기록 줄) 이 있는지 먼저 본다 · 없으면 묻지 않고 '세션 몫 (붙일 글 만들기)' 으로 적는다 · CLAUDE.md 12-21 규칙 줄에 한 마디 더함 · Q6 처분 = 안 보냄 → 권고 앞쪽 (지도 v2 R1_B3 짝 결과 뒤 11-23 Q1 AFM 힘 비 · B2 판정 한정을 넣어 다시 써서 붙일 글로 넘김) · 같은 보고의 회신 v2 '보내셨나요?' 는 넘긴 일 (14:58 파일 전달) 이라 이 꼴 아님 — 1저자 15:45 '그냥 닫아' 로 추적 닫음"
   },
   {
-   "id": "PA4-01",
+   "id": "SELF-255",
    "severity": "P1",
    "status": "open",
+   "owner": "claude",
+   "found_by": "1저자 12-21 (*\"지난주부터 계속 연구의 목적을 놓치고 있다.\"* · *\"그런데 왜 계속 균일 하중을 가정한 결합부 평균 응력과 결합 강도만 비교하면서 안 깨진다는 결론으로 돌아가는가?\"*)",
+   "opened_in": "docs/reviews/w_ad_purpose_correction_20261221.md",
+   "title": "W_ad 요청문 03 · 04 목적 해석 사슬 — 12-15 목적 문서 (세션 해석) 가 1저자 '그때 걸리는 압력' 의 '그때' 를 방전 중 보이드 위가 아니라 다이 안 재가압 (S4 · 전면 지지) 으로 옮기고, '입계 평균 인장 = 구동압' 가정 산술 (결합부 3.5–8.5 MPa · 필요 배수 10–54 배) 을 '버팀 여유' 로 불렀다 → CLAUDE.md W_ad 줄 · 펠릿 등록 v3–v5 주 산출 (S4 · M_f) · 12-14 · 12-21 주간보고 · 12-14 phase-field 답 ('경계조건 고정') 으로 번져, 방전 중 지지 손실 · 보이드 주변 국부 응력 · 입계 손상 저감이라는 목적이 빠지고 '구동압에서 안 깨진다' 쪽 결론으로 되돌아감",
+   "note": "E4 (펠릿 재가압 사전 예상) 를 방전 셀 파손 판정에 그대로 옮긴 기록 = 0 건 (검토 범위) · 같은 산술이 결론이 된 길 = 12-09 회신 §1 · §5 제목 · 한 줄 답 → 12-14 주간보고 7쪽 '열리기 어려움' → 12-15 목적 문서 '버팀 여유' → CLAUDE.md → 등록 v3–v5 S4 '버팀 여유 M_f' → 12-21 주간보고 6쪽 · 함께 빠진 것 = 방전 메모 (초안 · 결정 안 됨) · R03DC-P103 처방이 회신 .docx 안에서만 고쳐져 다른 기록으로 안 번짐 · 원인 = 우리 DEM 이 계산할 수 있는 상태 (전면 지지) 로 질문을 옮겨 읽음 + 가정 산술에 판단 이름을 붙임 · 처방 (12-21 · 1저자 '정정안 반영') = 정정 기록 §1 (목적 정본 · 역할 나눔 · 잇는 규칙) · CLAUDE.md W_ad 줄 · 목적 문서 취소선 + 12-21 블록 · 면적 문서 §7-4 · 답 기록 §8 · 메모 §9 · v5 배너 · 남은 것 = 펠릿 등록 v6 (주 산출 재지정 · 팔마다 몫 · D1 승격 권고 · 정정 기록 §6) · 요청자 회신 · 주간보고 정오 발송 (1저자 · 문안 = 정정 기록 §5)"
+  },
+  {
+   "id": "PA4-01",
+   "severity": "P1",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "S4 정착 판정이 유지 끝 기록을 따로 보지 않음 — 마지막 기록 하나만 −4.9 % 이거나 지속 진동 (±20 % · 위상에 따라) 이어도 (ㄱ)(ㄴ)(ㄷ) 통과 = 정착 · 주 산출 덤프 = 유지 끝 걸음이라 k_SC = F_n/(P_op·A_GB) 가 ×0.95–×1.2 어긋난 채 넘어감 (v4 L142 · L316)",
-   "note": "비준 v4 Q1 (반쪽 평균 차) 을 글자 그대로 옮긴 결과 · Codex 교체 문장 (범위 식) 이면 잡혔다 · 후보 = 반쪽 평균 차 그대로 + 창 안 모든 기록 (유지 끝 기록 포함) 이 P_op ± 1 % 안 (S1 O8 꼴) = 1저자 결정 (비준 규칙에 띠 하나를 더함) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q1 권고대로 = (ㄹ) 유지 끝 기록의 P_plate ∈ P_op ± 1 % 를 더함 (창 안 모든 기록 띠는 아님 · 기록 잡음 0.5 % 면 0.954^101 ≈ 0.9 % 만 통과 [우리 산술]) → 등록 v5 (agy ZIP 반입 뒤)"
+   "note": "비준 v4 Q1 (반쪽 평균 차) 을 글자 그대로 옮긴 결과 · Codex 교체 문장 (범위 식) 이면 잡혔다 · 후보 = 반쪽 평균 차 그대로 + 창 안 모든 기록 (유지 끝 기록 포함) 이 P_op ± 1 % 안 (S1 O8 꼴) = 1저자 결정 (비준 규칙에 띠 하나를 더함) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q1 권고대로 = (ㄹ) 유지 끝 기록의 P_plate ∈ P_op ± 1 % 를 더함 (창 안 모든 기록 띠는 아님 · 기록 잡음 0.5 % 면 0.954^101 ≈ 0.9 % 만 통과 [우리 산술]) → 등록 v5 (agy ZIP 반입 뒤) · 위상 맞은 지속 진동 = 남은 한계 (v5 L158 · L551) · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-05",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "뺀 결합의 사유 우선순위 없음 — 한 결합에 출처 사유 (힘 출처 없음) 와 기하 사유 (면 없음) 가 같이 있으면 exclusion_reason 하나에 무엇을 적느냐로 그 칸이 HOLD ↔ 몫 보고 (GO 가능) 로 갈림 (v4 L233 · L321)",
-   "note": "Codex V5 (사유 기록으로 출처 실패를 구제하지 않음) 구멍이 다시 열림 · 후보 = 사유는 전부 적고 (목록) 출처 사유가 하나라도 있으면 출처 쪽 (HOLD) = 1저자 결정 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q2 권고대로 = 사유를 전부 적고 출처 사유가 하나라도 있으면 그 결합은 HOLD (출처 쪽) → 등록 v5"
+   "note": "Codex V5 (사유 기록으로 출처 실패를 구제하지 않음) 구멍이 다시 열림 · 후보 = 사유는 전부 적고 (목록) 출처 사유가 하나라도 있으면 출처 쪽 (HOLD) = 1저자 결정 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q2 권고대로 = 사유를 전부 적고 출처 사유가 하나라도 있으면 그 결합은 HOLD (출처 쪽) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-02",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "S4 판정 창의 기록 소속 · 평균 뜻 · 기대 기록 수 없음 — 5000 걸음 기록을 어느 반쪽에 넣느냐로 N/A ↔ 정착 · 기록 평균 ↔ 걸음 평균 (100 걸음 울림 1.5 %) · 결측을 있는 기록만으로 재면 5900 걸음에서 멈춘 런도 통과 (v4 L142)",
-   "note": "고칠 문장 = 반쪽 경계 · 평균 = 기록 평균 · 기대 기록 수 101 (100 걸음 × 100 + 유지 끝) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5"
+   "note": "고칠 문장 = 반쪽 경계 · 평균 = 기록 평균 · 기대 기록 수 101 (100 걸음 × 100 + 유지 끝) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-03",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "S4 유지 1 × 10⁴ 걸음 고정 · 연장 없음 · 재시도 0 · Q2 연쇄 — 지수 접근 τ ≥ 453 걸음이면 N/A · 기록 잡음 0.5 % 면 한 유지 N/A 확률 0.315 · 2.5 나 3.0 N/A 0.531 · F0 에 결합 침대 S4 유지 시험이 없음 (v4 L142 · L152 · §8-2 F0-3 · F0-6 · O1 L423)",
-   "note": "결과 전 자리 — 본 묶음에서 N/A 가 쏟아지면 고칠 길이 결과 뒤뿐 · 후보 = F0 에 결합 침대 S4 유지 기술 시험 하나 (주 산출 아님) = 1저자 결정 · [추정] 실제 잡음 크기 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 · F0 에 결합 침대 S4 유지 기술 시험 하나를 더함 → 등록 v5"
+   "note": "결과 전 자리 — 본 묶음에서 N/A 가 쏟아지면 고칠 길이 결과 뒤뿐 · 후보 = F0 에 결합 침대 S4 유지 기술 시험 하나 (주 산출 아님) = 1저자 결정 · [추정] 실제 잡음 크기 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 · F0 에 결합 침대 S4 유지 기술 시험 하나를 더함 → 등록 v5 · F0-7 항목 · 판정선 · 유지 길이 그대로 · 실측 = F0 · 제목 숫자 = 사전 공격 격자 (v5 격자 = v5 지도 §5-1 ③) · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-04",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "재구성 정확도 시험 짝이 힘 부호 시험의 법선 짝이라 F_s · τ_b · τ_t 알려진 값이 0 일 수 있음 → 회전 · 전단을 버리는 재구성도 통과 (생산 결합 B 0.3 ↔ 0.7) · O5 0 힘 결합 제외가 결합 단위인지 성분 단위인지 없음 (v4 L222 · F0-1 L360 · O5 L427)",
-   "note": "고칠 문장 = 세 성분이 0 이 아닌 시험 짝 (전단 · 비틀림 알려진 값) · 0 성분 규칙 = 성분 단위 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5"
+   "note": "고칠 문장 = 세 성분이 0 이 아닌 시험 짝 (전단 · 비틀림 알려진 값) · 0 성분 규칙 = 성분 단위 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-06",
@@ -28742,196 +28777,286 @@
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "D1 = W 두 런 = 짝 하나 → 파단 1 건이면 W 점검 0 회로 넘김 (wcheck_na_breaks · GO 를 막지 않음) (v4 L319 · §12 L517)",
-   "note": "§12 에 한계로 적혀 있음 · 새 것 = D1 은 파단 1 건이면 충분하다는 산술 · 한계로 유지 후보 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인",
+   "note": "§12 에 한계로 적혀 있음 · 새 것 = D1 은 파단 1 건이면 충분하다는 산술 · 한계로 유지 후보 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · v5 §12 L554 한계 한 줄 (`33d462f53`)",
    "decision_note": "1저자 12-21 16:3x Q3 권고대로 = 알려진 한계로 둔다 — 규칙은 바꾸지 않는다 (D1 = W 두 런 = 짝 하나 → 파단 1 건이면 W 점검 0 회 · wcheck_na_breaks · GO 를 막지 않음 · v4 §12 L517 에 이미 적힘).  v5 §12 에 '파단 1 건이면 W 점검 0 회' 산술 한 줄을 더한다."
   },
   {
    "id": "PA4-07",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "W 점검 성분 상태가 두 가지 (네 항 · normal_only) 뿐 — τ_t 만 N/A 이고 F_n · F_s · τ_b 는 점검된 경우가 없어 (사) B ≥ 0.5 수 · 전단 지배 수를 넘기는지 두 답 (v4 L319 · L243)",
-   "note": "고칠 문장 = 네 성분이 다 점검되지 않았으면 (사) · 전단 지배 수도 넘기지 않음 (L243 의 (라) 꼴) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5"
+   "note": "고칠 문장 = 네 성분이 다 점검되지 않았으면 (사) · 전단 지배 수도 넘기지 않음 (L243 의 (라) 꼴) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-08",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "단위 · 부호 지킴 없음 — units micro 응력 = kPa · t_f 를 kPa 로 두면 0.01 P_op 문턱과 환산비 ≤ 100 을 다 통과하고 k_SC,f ×1000 · 압력 꼴 텐서면 부호가 뒤집혀 두 행이 빔 · 덤프 σ̄_zz = −p_vir 대조 없음 (v4 L245)",
-   "note": "고칠 문장 = 단위 환산 명시 (micro → MPa) + 같은 걸음 σ̄_zz = −p_vir 대조 (어긋나면 기술 HOLD) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5"
+   "note": "고칠 문장 = 단위 환산 명시 (micro → MPa) + 같은 걸음 σ̄_zz = −p_vir 대조 (어긋나면 기술 HOLD) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-09",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "F0-2 η_n 두 값 비교의 '다르면' 기준 없음 — 결과를 본 뒤 정하는 자리 (v4 §8-2 F0-2 L361 · §13 첫 행)",
-   "note": "고칠 문장 후보 = 넘기는 칸의 판정 (값 범주 · HOLD · N/A) 이 하나라도 바뀌면 '다름' (새 숫자 없음) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5"
+   "note": "고칠 문장 후보 = 넘기는 칸의 판정 (값 범주 · HOLD · N/A) 이 하나라도 바뀌면 '다름' (새 숫자 없음) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-10",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "두 유지 모두 미정착이면 3.0 칸에 S4_not_settled · prior_hold_unsettled 둘이 맞음 · '2.5 MPa 유지가 N/A 면' 이 비준 Q2 '2.5 미정착' 보다 넓게 읽힘 (v4 L142 · L316 · L309)",
-   "note": "표지 우선 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "표지 우선 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-11",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "시드 하나가 N/A 라 침대 n = 2 이면 '중앙값' 이 분위법 (아래 값) 인지 보통 중앙값인지 없음 (v4 §7-2 L296 · L257)",
-   "note": "한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-12",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "면 (A_GB · n_f) 이 S3 고정이라 '면 없음 · 분모 0' 의 S4 증가분이 늘 0 이거나 정의 없음 · 경계 낀 결합이 기하 사유 몫과 boundary 행에 이중 셈 가능 (v4 L233 · L321 · L309)",
-   "note": "한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-13",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "n = 0 에서 q_eq_min 의 두 꼴이 어긋남 (⌈0⌉ = 0 ≠ 1 ↔ 0 ≤ 100/k) — 칸이 N/A 라 해 없음 (v4 L255)",
-   "note": "'n = 0 이면 표지 없음' 한 마디 · 비준 규칙 (n ≤ 1/p) 구현은 n 1–100,000 · k 1/10/50/90/99 불일치 0 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "'n = 0 이면 표지 없음' 한 마디 · 비준 규칙 (n ≤ 1/p) 구현은 n 1–100,000 · k 1/10/50/90/99 불일치 0 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-14",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "머리 '바탕 = v3 (3075e5f14)' ↔ 두 창이 본 v3 핀 = c56802b8e (v4 L3)",
-   "note": "핀 표기 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "핀 표기 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-15",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "W 점검 분자 = 안쪽 + 경계 낀 결합 최대 차 · 분모 D_c = 안쪽만 최대 → 거짓 HOLD 쪽 (보수적) (v4 L319)",
-   "note": "한 마디 또는 한계 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "한 마디 또는 한계 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "PA4-16",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "런 요약표 D3 행 (n_break_S4 포함) 에 internal_only 표지 없음 (넘김 표 · GO 에서는 빠짐 = Q6 지킴) (v4 §7-3 L306)",
-   "note": "표지 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침"
+   "note": "표지 한 마디 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 한 줄 고침 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P1-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "S4 정착 부등식 |Δσ_zz|/σ_zz < 10⁻³ 의 음수 분모 — 압축 σ_zz = −3.0 MPa 이면 |Δσ_zz| = 10 MPa 미정착도 −3.33 < 10⁻³ 로 통과 · 창 · 판 ↔ 비리얼 · KE · 판 힘 평형 조건 없음 (v3 §4-1 L130 · §7-4 G-S4-1)",
-   "note": "판정문 §2-1 · 고칠 문장 = 후반 5 × 10³ 걸음에 (1) |P_plate − P_op|/P_op ≤ 0.01 (2) |Δσ_zz|/P_op < 10⁻³ (100 걸음 이동평균 최대−최소 · 판 · 비리얼 둘 다) (3) |F_top − F_bot|/(P_op L_x L_y) ≤ 0.01 (4) KE/U_bond,S4 ≤ 10⁻⁴ · Codex 같은 부류 = R04VC-P101 · 지난 회차 R04PA-P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H1 + v4 Q1 · Q2 (부호 · 창 · 두 압력 닫힘 · 판 힘 평형 · KE = 기록 열) · v4 사전 공격 = 부분 (PA4-01) · v5 = (ㄹ) 유지 끝 기록 P_plate ∈ P_op ± 1 % (1저자 12-21 16:3x Q1) · 판정선 제안 (3)(4) = 세션 권고 기록 열 유지 + 한계 한 줄 (대조 기록 §3 · 1저자 결정 전) · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-1 · 고칠 문장 = 후반 5 × 10³ 걸음에 (1) |P_plate − P_op|/P_op ≤ 0.01 (2) |Δσ_zz|/P_op < 10⁻³ (100 걸음 이동평균 최대−최소 · 판 · 비리얼 둘 다) (3) |F_top − F_bot|/(P_op L_x L_y) ≤ 0.01 (4) KE/U_bond,S4 ≤ 10⁻⁴ · Codex 같은 부류 = R04VC-P101 · 지난 회차 R04PA-P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H1 + v4 Q1 · Q2 (부호 · 창 · 두 압력 닫힘 · 판 힘 평형 · KE = 기록 열) · v4 사전 공격 = 부분 (PA4-01) · v5 = (ㄹ) 유지 끝 기록 P_plate ∈ P_op ± 1 % (1저자 12-21 16:3x Q1) · 판정선 제안 (3)(4) = 세션 권고 기록 열 유지 + 한계 한 줄 (대조 기록 §3 · 1저자 결정 전) · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = v4 H1 + v5 (ㄹ) · 판정선 제안 둘 ((3) 판 힘 평형 · (4) KE/U_bond) = 기록 열 (1저자 12-21 18:2x) — agy 안 그대로는 아님 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P1-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "G-S4-6 제외 비율 상한 없음 · 소표본 분위 추정기 미지정 (n = 5 에서 p99 가 추정기에 따라 10 배 갈림) · n_tension = 0 규칙 없음 · 문장 틀에 n_break_S4 자리 없음 (생존 편향)",
-   "note": "판정문 §2-1 · 고칠 문장 = (1) NumPy linear (R-7) · n < 20 이면 p01 · p99 = N/A (small_n) · n = 0 구간 인장 열 = N/A (no_tensile_bond_in_bin · 런 HOLD 아님) (2) n_excluded/n_inner > 1 % → HOLD (3) 문장 틀에 n_break_S4 (인장 · 압축 · 진입 대비 %) + 생존 결합 한정 (파단 k 건 → 실질 최소 여유 ≤ 1) 표지 · 지난 회차 R04PA-P102 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H3 · H4 · H5 + v4 Q3 · Q4 (사전 공격 = 닫힘 · 새 PA4-05) · 다른 단일 규칙으로 닫음 = 분위 ⌈n·p⌉ + q_eq_min/max (비준 v4 Q3) · 출처 사유 HOLD · 기하 사유 상한 없음 (비준 v4 Q4 · v5 = 모든 사유 기록 · 1저자 12-21 Q2) · v5 = N/A 만으로 런 HOLD 아님 한 줄 · 실질 최소 여유 ≤ 1 낱말 · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-1 · 고칠 문장 = (1) NumPy linear (R-7) · n < 20 이면 p01 · p99 = N/A (small_n) · n = 0 구간 인장 열 = N/A (no_tensile_bond_in_bin · 런 HOLD 아님) (2) n_excluded/n_inner > 1 % → HOLD (3) 문장 틀에 n_break_S4 (인장 · 압축 · 진입 대비 %) + 생존 결합 한정 (파단 k 건 → 실질 최소 여유 ≤ 1) 표지 · 지난 회차 R04PA-P102 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H3 · H4 · H5 + v4 Q3 · Q4 (사전 공격 = 닫힘 · 새 PA4-05) · 다른 단일 규칙으로 닫음 = 분위 ⌈n·p⌉ + q_eq_min/max (비준 v4 Q3) · 출처 사유 HOLD · 기하 사유 상한 없음 (비준 v4 Q4 · v5 = 모든 사유 기록 · 1저자 12-21 Q2) · v5 = N/A 만으로 런 HOLD 아님 한 줄 · 실질 최소 여유 ≤ 1 낱말 · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = H3 · H4 · H5 + v5 L268 · L271 · 사유 목록 · 기하 상한 없음 = 18:2x · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P1-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "(바) 보조 t_f 척도의 t_f → 0 발산 미차단 (t_f = −1e−5 MPa → k_SC,f = 15,528) · 압축 행 전단 지배 제외 누락 · F_n = 0 ∧ t_f ≠ 0 장부 누락",
-   "note": "판정문 §2-1 · 고칠 문장 = |t_f| ≥ 0.1 P_op (인장 · 압축 두 행) · 압축 행도 전단 지배 아님 · 제외 열 near_zero_tf · zero_fn · sign_mismatch · shear_dominated · 합 닫힘 · 지난 회차 R04PA-P102 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H6 + v4 Q5 (0.01 P_op · 환산비 ≤ 100 · 압축 행 전단 제외 · 영 결합 먼저 · 사전 공격 = 닫힘 · 단위 · 부호 = PA4-08) · 하한 값 0.1 ↔ 0.01 (비준) = 세션 권고 비준값 유지 (agy 현실 예 0.047 P_op 이 0.1 이면 빠짐 · 대조 기록 §3 · 1저자 결정 전) · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-1 · 고칠 문장 = |t_f| ≥ 0.1 P_op (인장 · 압축 두 행) · 압축 행도 전단 지배 아님 · 제외 열 near_zero_tf · zero_fn · sign_mismatch · shear_dominated · 합 닫힘 · 지난 회차 R04PA-P102 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H6 + v4 Q5 (0.01 P_op · 환산비 ≤ 100 · 압축 행 전단 제외 · 영 결합 먼저 · 사전 공격 = 닫힘 · 단위 · 부호 = PA4-08) · 하한 값 0.1 ↔ 0.01 (비준) = 세션 권고 비준값 유지 (agy 현실 예 0.047 P_op 이 0.1 이면 빠짐 · 대조 기록 §3 · 1저자 결정 전) · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = H6 · 0.01 P_op 비준 유지 · 0.1 안 씀 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P1-04 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "봉인 전 필수 빈칸 ⬜ 여섯 미폐쇄 · G-S4-4 차이 분모 median(|F_n|) 거짓 HOLD (3.00 % ↔ max 분모 0.010 %) · 실행본 · MPI 분할 불일치가 wcheck_na 로 GO 통과",
-   "note": "판정문 §2-1 · 고칠 문장 = 빈칸 여섯 제안값 (① η_n = 10⁴ ρ R₀² v_p · x_γ,t 1.0 ② 제하 기울기 90 → 50 % ③ F0-6 실측 × 3 (≤ 2 × 10⁶) · 재시도 0 ④ S6 = 100 MPa · 시드 1 · W 0.28 · 1/2 속도 ⑤ max (또는 평균) ⑥ max_f|F_n,f| + RMS) · 불일치 = HOLD (exec_or_mpi_mismatch) · 지난 회차 R04PA-P103 · P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H8 · H11 + v4 Q7 (⬜ 0 · 최대 분모 · wcheck_tech_hold · 사전 공격 = 닫힘 · F0-2 기준 = PA4-09) · 값 다름 = ② 100 → 50 % · ④ 가장 낮은 제작압 침대 (비준 v4 Q7 유지 · 대조 기록 §4) · v5 = RMS 기록 열 · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-1 · 고칠 문장 = 빈칸 여섯 제안값 (① η_n = 10⁴ ρ R₀² v_p · x_γ,t 1.0 ② 제하 기울기 90 → 50 % ③ F0-6 실측 × 3 (≤ 2 × 10⁶) · 재시도 0 ④ S6 = 100 MPa · 시드 1 · W 0.28 · 1/2 속도 ⑤ max (또는 평균) ⑥ max_f|F_n,f| + RMS) · 불일치 = HOLD (exec_or_mpi_mismatch) · 지난 회차 R04PA-P103 · P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H8 · H11 + v4 Q7 (⬜ 0 · 최대 분모 · wcheck_tech_hold · 사전 공격 = 닫힘 · F0-2 기준 = PA4-09) · 값 다름 = ② 100 → 50 % · ④ 가장 낮은 제작압 침대 (비준 v4 Q7 유지 · 대조 기록 §4) · v5 = RMS 기록 열 · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = H8 · H11 + RMS 기록 열 + [agy 후보] 민감도 칸 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P105",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P1-05 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "S4 덤프 재구성 입력 누락 (S3 기준 위치 · 쿼터니언 · 상자 · S4 상자 경계 · 결합 강성) · 패치 빌드 bond/local force 의 부호 · 비감쇠 · 재구성 정확도 (≤ 10⁻⁶) 시험 없음",
-   "note": "판정문 §2-1 · 고칠 문장 = S3 결합 생성 직후 기준 덤프 (id · 위치 · 쿼터니언 · 상자 · 결합 목록 (id_i · id_j · type) · 계수 12 항 · r₀) · S4 유지 끝 (상자 · 생존 결합 · 강성 · 문턱) · F0-1 비-PBC 두 입자 부호 · 감쇠 배제 · 재구성 상대오차 ≤ 10⁻⁶ · Codex 같은 부류 = R04VC-P102 · P203 · 지난 회차 R04PA-P101 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H2 (입력 목록 닫힘 · 사전 공격 = 부분 · 시험 짝이 세 성분 0 일 수 있음 = PA4-04) · v5 = 결합 목록 type 칸 · PA4-04 (세 성분이 0 아닌 짝 · 성분 단위 0 규칙) · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-1 · 고칠 문장 = S3 결합 생성 직후 기준 덤프 (id · 위치 · 쿼터니언 · 상자 · 결합 목록 (id_i · id_j · type) · 계수 12 항 · r₀) · S4 유지 끝 (상자 · 생존 결합 · 강성 · 문턱) · F0-1 비-PBC 두 입자 부호 · 감쇠 배제 · 재구성 상대오차 ≤ 10⁻⁶ · Codex 같은 부류 = R04VC-P102 · P203 · 지난 회차 R04PA-P101 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = H2 (입력 목록 닫힘 · 사전 공격 = 부분 · 시험 짝이 세 성분 0 일 수 있음 = PA4-04) · v5 = 결합 목록 type 칸 · PA4-04 (세 성분이 0 아닌 짝 · 성분 단위 0 규칙) · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = H2 + type 칸 + `PA4-04` 시험 짝 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P2-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "S5 위 판 σ_zz = 0 유지 방법 · 횡 되먹임 부피 분모 미명시 · KE/W_comp(S1) ≤ 10⁻⁴ 척도 과대 (10⁻⁴ W_S1 ≈ 7.78 × S4 탄성 에너지)",
-   "note": "판정문 §2-2 · 지난 회차 R04PA-P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = KE 척도 W_S4 (H12 · 7.78 = 우리 산술 확인) · 위 판 제어 = O1 (판 힘 비례 되먹임) · 남은 것 = 횡 되먹임 부피 (V_bed ↔ 상자) 한 줄 → v5 · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-2 · 지난 회차 R04PA-P105 의 잔여 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = KE 척도 W_S4 (H12 · 7.78 = 우리 산술 확인) · 위 판 제어 = O1 (판 힘 비례 되먹임) · 남은 것 = 횡 되먹임 부피 (V_bed ↔ 상자) 한 줄 → v5 · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = O1 + V_bed 줄 L161 + 7.78 확인 · 원문 낱말 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P2-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "S4 표에 n_Abond_gt_AGB · (마) 세 부류 × 시점 분해 누락 · pure_bond_network 등급의 S4 넘김 처리 미지정",
-   "note": "판정문 §2-2 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = n_Abond_gt_AGB (L240 · L309) · (마) 세 부류 × 두 시점 (L244 · 열 ub_*_{S3,end} L309 · 이름만 다름) 닫힘 · 남은 것 = pure_bond_network → 표지 단 GO 명시 한 줄 (agy 제안 Q12 · v4 지금 규칙의 뜻) → v5 · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-2 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = n_Abond_gt_AGB (L240 · L309) · (마) 세 부류 × 두 시점 (L244 · 열 ub_*_{S3,end} L309 · 이름만 다름) 닫힘 · 남은 것 = pure_bond_network → 표지 단 GO 명시 한 줄 (agy 제안 Q12 · v4 지금 규칙의 뜻) → v5 · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = v4 열 + L341 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 REQ04P-V3-P2-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "B ≥ 0.5 100 걸음 간격 앨리어싱 표지 (0.50 T_b · Z = 7 망 약 1.32 주기) · D3 S4 법선 강성 이중 계상 진단 표지 · §10 S1 이동거리 (참고)",
-   "note": "판정문 §2-2 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = 관측 하한 (H3 · L514 · 1.32 = 우리 산술 확인) · D3 이중 강성 표지 (L177) · S1 이동 = F0-6 실측 (agy 스스로 참고) · v5 = 표지 낱말 100걸음 표본 하한 · 법선 강성 이중 계상 진단 (§5 D3 · §7-4) · 처분 = 등록 v5 → 두 창 좁은 재확인"
+   "note": "판정문 §2-2 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 = 관측 하한 (H3 · L514 · 1.32 = 우리 산술 확인) · D3 이중 강성 표지 (L177) · S1 이동 = F0-6 실측 (agy 스스로 참고) · v5 = 표지 낱말 100걸음 표본 하한 · 법선 강성 이중 계상 진단 (§5 D3 · §7-4) · 처분 = 등록 v5 → 두 창 좁은 재확인 · v5 고침 (v5 지도 §8) = L262 표지 · 1.3229 · D3 표지 L193 · L340 · §10 S1 이동 = v4 H11 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인",
+   "claimed_fixed_sha": "33d462f53",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v5_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v5_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VA-P301",
@@ -28942,7 +29067,7 @@
    "found_by": "agy 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 d77047fdc450 · stable patch-id 5b0440ea8326 · 반입 b1a025974) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04p_v3_20261221.md",
    "title": "방위 경계 √3/2 반열린 구간 · DEM 전 산술 상한 반올림 주석 (53.46 · 9.91)",
-   "note": "판정문 §2-3 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 L254 반열린 구간 (√3/2 = 0.8660254) · L267 · L300 약 10–54 배 · 인쇄 m 양 끝 약 9.91–53.46 배 (H13) 에 이미 반영 · 우리 산술 189.804/3.55 = 53.466 (둘째 자리 반올림 53.47 · 약 표기라 뜻 차이 없음 · 대조 기록 §2) · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "판정문 §2-3 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md · 증거 스크립트 세션 재실행 안 함 (권한 거부) · v4 L254 반열린 구간 (√3/2 = 0.8660254) · L267 · L300 약 10–54 배 · 인쇄 m 양 끝 약 9.91–53.46 배 (H13) 에 이미 반영 · 우리 산술 189.804/3.55 = 53.466 (둘째 자리 반올림 53.47 · 약 표기라 뜻 차이 없음 · 대조 기록 §2) · 닫힘 확인 = 두 창 좁은 재확인 · v5 (`33d462f53`) = 0.866 유지 · 귀속 차 폭 2.54 × 10⁻⁵ · v5 L270",
    "claimed_fixed_sha": "33ae9d963",
    "evidence_tests": [
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v4_20261221.md",
