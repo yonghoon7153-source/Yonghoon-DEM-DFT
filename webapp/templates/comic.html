@@ -1,16 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<div id="comic-root" data-briefing-url="{{ briefing_api_url or '/api/briefing.json' }}">
+{% set is_us = (market_desk == 'us') %}
+{% set cm_base = '/us/comic' if is_us else '/comic' %}
+<div id="comic-root" data-briefing-url="{{ briefing_api_url or (api_prefix ~ '/briefing.json') }}">
 <div class="page-head">
   <div>
-    <h1 class="page-title">💬 오늘의 국장 · 핫이슈 · 유튜브</h1>
-    <p class="page-sub">기준일 {{ B.date }} · 오늘 증시 주요 뉴스와 경제 유튜브 이슈를 교차 검수하고 6컷 시황 만화로 1분 만에 읽습니다.</p>
+    <h1 class="page-title">{{ '💬 오늘의 미장 · 핫이슈 · 유튜브' if is_us else '💬 오늘의 국장 · 핫이슈 · 유튜브' }}</h1>
+    <p class="page-sub">기준일 {{ B.date }} · {{ '오늘 미국 증시 주요 외신·국내 보도와 월가/서학개미 유튜브 이슈를 교차 검수하고 6컷 시황 만화로 1분 만에 읽습니다.' if is_us else '오늘 증시 주요 뉴스와 경제 유튜브 이슈를 교차 검수하고 6컷 시황 만화로 1분 만에 읽습니다.' }}</p>
   </div>
   {% if B.archive and B.archive | length > 1 %}
   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
     <span class="muted" style="font-size:var(--fs-2xs);">아카이브:</span>
     {% for ar in B.archive[:7] %}
-    <a href="{{ '/comic/' ~ ar.date ~ '/' if is_static_build else '/comic?date=' ~ ar.date }}" class="lbadge{% if comic and comic.date == ar.date %} on{% endif %}" style="text-decoration:none;">{{ ar.date }}</a>
+    <a href="{{ (cm_base ~ '/' ~ ar.date ~ '/') if is_static_build else (cm_base ~ '?date=' ~ ar.date) }}" class="lbadge{% if comic and comic.date == ar.date %} on{% endif %}" style="text-decoration:none;">{{ ar.date }}</a>
     {% endfor %}
   </div>
   {% endif %}
@@ -33,8 +35,8 @@
 </section>
 {% else %}
 <section class="panel" style="margin-bottom:22px;text-align:center;padding:32px 20px;">
-  <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:6px;">오늘의 09:00 6컷 시황 만화 준비 중</div>
-  <p class="muted" style="margin:0;font-size:var(--fs-xs);">매일 오전 9시 오늘의 주요 뉴스와 경제 유튜브 시황을 정리해 6컷 만화로 발행합니다.</p>
+  <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:6px;">{{ '오늘의 6컷 미장 시황 만화 준비 중' if is_us else '오늘의 09:00 6컷 시황 만화 준비 중' }}</div>
+  <p class="muted" style="margin:0;font-size:var(--fs-xs);">{{ '매일 오전 미국장 마감 후 주요 뉴스와 유튜브 시황을 정리해 6컷 만화로 발행합니다.' if is_us else '매일 오전 9시 오늘의 주요 뉴스와 경제 유튜브 시황을 정리해 6컷 만화로 발행합니다.' }}</p>
 </section>
 {% endif %}
 

@@ -1,29 +1,36 @@
 {% extends "base.html" %}
 {% block content %}
+{% set is_us = (market_desk == 'us') %}
+{% set sc_url = '/us/screener' if is_us else '/screener' %}
+{% set cm_url = '/us/comic' if is_us else '/comic' %}
+{% set hero_ids = ('SPX', 'IXIC') if is_us else ('KOSPI', 'KOSDAQ') %}
+{% set fg = S.macro.get('fear_greed', {}) if is_us else {} %}
+{% set idx_by_id = {} %}
+{% for _i in S.macro.indices %}{% set _ = idx_by_id.update({_i.id: _i}) %}{% endfor %}
 <div class="page-head">
   <div>
-    <h1 class="page-title">오늘의 국장 모닝 브리핑</h1>
-    <p class="page-sub">시장 체온·수급 → 업종 강약 → 재무·기술 상위 종목 → 오늘의 국장 만화까지 한 흐름으로 읽습니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
+    <h1 class="page-title">{{ '오늘의 미장 모닝 브리핑' if is_us else '오늘의 국장 모닝 브리핑' }}</h1>
+    <p class="page-sub">{{ 'S&P500·나스닥 체온·공포탐욕 → 업종 강약 → 재무·기술 상위 미국주 → 오늘의 미장 만화까지 한 흐름으로 읽습니다.' if is_us else '시장 체온·수급 → 업종 강약 → 재무·기술 상위 종목 → 오늘의 국장 만화까지 한 흐름으로 읽습니다.' }} <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
   </div>
   <div class="mono muted" style="font-size:var(--fs-2xs);">
     거래일 기준 {{ S.meta.as_of_date }}{% if S.meta.get('is_intraday_snapshot') %} (장중 잠정){% endif %}{% if S.meta.quotes_updated_at %} · 종목 시세 {{ S.meta.quotes_updated_at }}{% endif %} · 분석 {{ S.meta.generated_at }}
   </div>
 </div>
 
-{# ── 1) 국내 시장 체온 · 수급 + 글로벌 핵심 지표 (시리즈별 관측 시각·세션 명시) ── #}
+{# ── 1) 시장 체온 · 수급/심리 + 핵심 거시 지표 ── #}
 <section class="panel" style="margin-bottom:18px;">
   <div class="panel-head">
     <div>
-      <h2 class="panel-title">국내 시장 체온 · 수급 &amp; 글로벌 지표</h2>
-      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">네이버 금융 경유 KRX·해외 시장 지연 시세 · 각 시장별 기준 시각과 세션(마감/장중)을 분리 표시합니다.</div>
+      <h2 class="panel-title">{{ '미국 시장 체온 · 공포탐욕 & 거시 지표' if is_us else '국내 시장 체온 · 수급 & 글로벌 지표' }}</h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">{{ 'Yahoo Finance · CNN Fear & Greed · Naver 해외주식(NASDAQ·NYSE 1,800종목) 기준 · 미국 정규장(ET) 마감 기준입니다.' if is_us else '네이버 금융 경유 KRX·해외 시장 지연 시세 · 각 시장별 기준 시각과 세션(마감/장중)을 분리 표시합니다.' }}</div>
     </div>
     <span class="mono muted" id="macro-updated-at" style="font-size:var(--fs-3xs);">{{ S.macro.updated_at or '' }}</span>
   </div>
 
   <div class="idx-cards">
-    {% for idx in S.macro.indices if idx.id in ('KOSPI', 'KOSDAQ') %}
+    {% for idx in S.macro.indices if idx.id in hero_ids %}
     {% set b = S.macro.breadth.get(idx.id, {}) %}
-    {% set b_all_present = b and (b.get('upper') is not none and b.get('rise') is not none and b.get('steady') is not none and b.get('fall') is not none and b.get('lower') is not none) %}
+    {% set b_all_present = b and (b.get('rise') is not none and b.get('steady') is not none and b.get('fall') is not none) %}
     {% set up_n = ((b.get('rise') or 0) + (b.get('upper') or 0)) if b_all_present else 0 %}
     {% set dn_n = ((b.get('fall') or 0) + (b.get('lower') or 0)) if b_all_present else 0 %}
     {% set fl_n = (b.get('steady') or 0) if b_all_present else 0 %}
@@ -72,10 +79,10 @@
       {% endif %}
       <div class="breadth-block" data-live-breadth="{{ idx.id }}">
         <div class="breadth-top-meta">
-          <span class="up">상승 <b data-b-up>{% if raw_tot > 0 %}{{ up_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-uppct>{% if raw_tot > 0 %}({{ up_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
+          <span class="up">{{ (b.get('exchange') ~ ' ' if is_us and b.get('exchange') else '') }}상승 <b data-b-up>{% if raw_tot > 0 %}{{ up_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-uppct>{% if raw_tot > 0 %}({{ up_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
           <span class="down">하락 <b data-b-dn>{% if raw_tot > 0 %}{{ dn_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-dnpct>{% if raw_tot > 0 %}({{ dn_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
         </div>
-        <div class="breadth-bar" data-bar-wrap{% if raw_tot <= 0 %} hidden{% else %} title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}"{% endif %}>
+        <div class="breadth-bar" data-bar-wrap{% if raw_tot <= 0 %} hidden{% else %} title="상승 {{ up_n | fmt_int }} / 보합(0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}"{% endif %}>
           <span class="breadth-up" data-bar-up style="width:{{ up_pct }}%"></span>
           <span class="breadth-flat" data-bar-fl style="width:{{ fl_pct }}%"></span>
           <span class="breadth-dn" data-bar-dn style="width:{{ dn_pct }}%"></span>
@@ -89,6 +96,47 @@
         </div>
         <div class="muted" data-bar-empty style="font-size:11px;margin-top:4px;"{% if raw_tot > 0 %} hidden{% endif %}>등락 종목 수 미집계</div>
       </div>
+
+      {% if is_us %}
+        {% if idx.id == 'SPX' %}
+        <div class="flow-grid" data-us-fg>
+          <div class="flow-cell" title="CNN Fear & Greed Index (0 극도공포 ~ 100 극도탐욕)">
+            <span class="flow-lbl">CNN 공포·탐욕</span>
+            <b class="flow-val {% if fg.get('score') is not none and fg.get('score') >= 55 %}up{% elif fg.get('score') is not none and fg.get('score') <= 45 %}down{% endif %}">
+              {% if fg.get('score') is not none %}{{ "%.0f"|format(fg.score) }} {{ fg.get('rating_ko', '') }}{% else %}—{% endif %}
+            </b>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-lbl">직전 마감</span>
+            <b class="flow-val">{% if fg.get('previous_close') is not none %}{{ "%.0f"|format(fg.previous_close) }}점{% else %}—{% endif %}</b>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-lbl">1주 전</span>
+            <b class="flow-val">{% if fg.get('previous_1_week') is not none %}{{ "%.0f"|format(fg.previous_1_week) }}점{% else %}—{% endif %}</b>
+          </div>
+        </div>
+        {% else %}
+        {% set vix_i = idx_by_id.get('VIX', {}) %}
+        {% set tn_i = idx_by_id.get('US10Y', {}) %}
+        {% set dxy_i = idx_by_id.get('DXY', {}) %}
+        <div class="flow-grid">
+          <div class="flow-cell">
+            <span class="flow-lbl">VIX 변동성</span>
+            <b class="flow-val {% if vix_i.get('change_pct') is not none and vix_i.change_pct < 0 %}up{% elif vix_i.get('change_pct') is not none and vix_i.change_pct > 0 %}down{% endif %}">
+              {% if vix_i.get('close') is not none %}{{ "{:,.2f}".format(vix_i.close) }}{% else %}—{% endif %}
+            </b>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-lbl">미 10년 국채</span>
+            <b class="flow-val">{% if tn_i.get('close') is not none %}{{ "{:,.2f}%".format(tn_i.close) }}{% else %}—{% endif %}</b>
+          </div>
+          <div class="flow-cell">
+            <span class="flow-lbl">달러 인덱스</span>
+            <b class="flow-val">{% if dxy_i.get('close') is not none %}{{ "{:,.2f}".format(dxy_i.close) }}{% else %}—{% endif %}</b>
+          </div>
+        </div>
+        {% endif %}
+      {% else %}
       <div class="flow-grid" data-live-flow="{{ idx.id }}">
         <div class="flow-cell">
           <span class="flow-lbl">외국인</span>
@@ -104,19 +152,20 @@
         </div>
       </div>
       {% endif %}
+      {% endif %}
     </div>
     {% endfor %}
   </div>
 
-  {# 글로벌 핵심 지표 균등 4열 그리드 (모바일 2x2 · 시장별 관측 시각·세션 표기) #}
+  {# 글로벌/거시 핵심 지표 균등 4열 그리드 #}
   <div class="macro-mini-grid">
-    {% for idx in S.macro.indices if idx.id not in ('KOSPI', 'KOSDAQ') %}
+    {% for idx in S.macro.indices if idx.id not in hero_ids %}
     <div class="macro-mini-card" data-live-mini="{{ idx.id }}">
       <div class="mm-head">
         <span class="mm-name">{{ idx.name.replace('필라델피아 반도체', '반도체 SOX') }}</span>
         {% if idx.session %}<span class="mm-sess" data-live-sess>{{ idx.session }}</span>{% endif %}
       </div>
-      <div class="mm-val" data-live-close>{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}원".format(idx.close) }}{% else %}—{% endif %}</div>
+      <div class="mm-val" data-live-close>{{ idx.close | fmt_macro_val(idx.unit, true) }}</div>
       <div class="mm-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-live-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</div>
       {% if idx.observed_at %}<div class="mm-obs mono" data-live-obs>{{ idx.observed_at }}</div>{% endif %}
     </div>
@@ -124,14 +173,14 @@
   </div>
 </section>
 
-{# ── 2) 업종/섹터 히트맵 (시장 → 업종 자연 동선 · 9단계 수치 범례 포함) ── #}
+{# ── 2) 업종/섹터 히트맵 ── #}
 <section class="panel" style="margin-bottom:18px;">
   <div class="panel-head">
     <div>
-      <h2 class="panel-title">업종별 1주 흐름 히트맵</h2>
+      <h2 class="panel-title">{{ '미장 섹터별 1주 흐름 히트맵' if is_us else '업종별 1주 흐름 히트맵' }}</h2>
       <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">업종 동일가중 1주 평균 수익률 · 업종을 누르면 해당 업종 전체 종목을 바로 필터링합니다.</div>
     </div>
-    <a href="/screener?tab=all" class="panel-more">전체 종목 탐색 →</a>
+    <a href="{{ sc_url }}?tab=all" class="panel-more">전체 종목 탐색 →</a>
   </div>
   <div class="hm-legend" aria-label="업종 히트맵 9단계 색상 범례">
     <span class="hm-leg-chip hm-n4">≤-16%</span>
@@ -146,7 +195,7 @@
   </div>
   <div class="hm-grid">
     {% for sec in S.sectors[:16] %}
-    <a href="/screener?sector={{ sec.sector | urlencode }}" class="hm-cell {{ sec.avg_1w | heat_cls }}">
+    <a href="{{ sc_url }}?sector={{ sec.sector | urlencode }}" class="hm-cell {{ sec.avg_1w | heat_cls }}">
       <div class="hm-name">{{ sec.sector }}</div>
       <div class="hm-val">{{ sec.avg_1w | fmt_pct(true, 1) }}</div>
       <div class="hm-sub">{{ sec.count }}종목 · 5/5 {{ sec.confirmed_count }}개</div>
@@ -155,7 +204,7 @@
   </div>
 </section>
 
-{# ── 2.5) 최근 1주 급등주 TOP 10 (시장 주도 모멘텀 · 수익률순/거래대금순 전환 · 모바일/큰글자 최적화) ── #}
+{# ── 2.5) 최근 1주 급등주 TOP 10 ── #}
 {% set surge_list = S.tabs.get('weekly_surge', []) %}
 {% set surge_secs = S.meta.get('surge_sectors', []) %}
 {% if surge_list %}
@@ -163,14 +212,14 @@
   <div class="panel-head surge-panel-head">
     <div style="min-width:0;">
       <h2 class="panel-title">🔥 최근 1주 급등주 TOP 10 <span class="surge-cnt-pill">{{ S.meta.get('weekly_surge_count', surge_list | length) | fmt_int }}종목</span></h2>
-      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">중앙 거래대금 5억↑ 코스피·코스닥 중 1주 +{{ S.meta.get('weekly_surge_threshold', 15) | int }}%↑ · 클릭 시 과열 진단·차트·뉴스</div>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">{{ '중앙 일거래대금 $5M↑ 나스닥·뉴욕증시 중 1주 +' ~ (S.meta.get('weekly_surge_threshold', 15) | int) ~ '%↑ · 클릭 시 과열 진단·차트·뉴스' if is_us else '중앙 거래대금 5억↑ 코스피·코스닥 중 1주 +' ~ (S.meta.get('weekly_surge_threshold', 15) | int) ~ '%↑ · 클릭 시 과열 진단·차트·뉴스' }}</div>
     </div>
     <div class="surge-head-actions">
       <div class="surge-sort-grp" role="group" aria-label="1주 급등 정렬">
         <button type="button" class="surge-sort-btn active" data-home-surge-sort="ret_1w">수익률순</button>
         <button type="button" class="surge-sort-btn" data-home-surge-sort="tval">거래대금순</button>
       </div>
-      <a href="/screener?tab=surge" class="panel-more">전체 보기 →</a>
+      <a href="{{ sc_url }}?tab=surge" class="panel-more">전체 보기 →</a>
     </div>
   </div>
 
@@ -178,7 +227,7 @@
   <div class="surge-sec-strip" aria-label="최근 1주 급등 주도 업종">
     <span class="surge-sec-lbl">급등 주도 업종</span>
     {% for ss in surge_secs[:5] %}
-    <a href="/screener?tab=surge&amp;sector={{ ss.sector | urlencode }}" class="surge-sec-chip">
+    <a href="{{ sc_url }}?tab=surge&amp;sector={{ ss.sector | urlencode }}" class="surge-sec-chip">
       <span>{{ ss.sector }}</span>
       <b class="mono up">{{ ss.count }}</b>
       <span class="surge-sec-avg mono">+{{ "%.0f"|format(ss.avg_1w) }}%</span>
@@ -189,7 +238,6 @@
 
   <div class="surge-grid" id="home-surge-grid">
     {% for x in surge_list[:10] %}
-    {% set tv_eok = x.get('median_tval20_eok') if x.get('median_tval20_eok') is not none else ((x.get('median_tval20') or 0) / 100000000) %}
     <article class="surge-card" data-surge-code="{{ x.code }}">
       <div class="surge-card-left">
         <span class="surge-rank mono">{{ x.rank }}</span>
@@ -199,14 +247,20 @@
             {% if x.is_confirmed %}<span title="기술 조건 5/5 충족">⭐</span>{% endif %}
             {% if x.rsi14 is not none and x.rsi14 >= 70 %}<span class="surge-hot-tag" title="일봉 RSI 70 이상 단기 과열">과열</span>{% endif %}
           </div>
+          {% if is_us %}
+          {% set tv_m = x.get('median_tval20_m') if x.get('median_tval20_m') is not none else ((x.get('median_tval20') or 0) / 1000000) %}
+          <div class="st-sub">{{ x.code }} · {{ x.market }} · {{ x.sector }} · 대금 ${{ "{:,.0f}".format(tv_m) }}M</div>
+          {% else %}
+          {% set tv_eok = x.get('median_tval20_eok') if x.get('median_tval20_eok') is not none else ((x.get('median_tval20') or 0) / 100000000) %}
           <div class="st-sub">{{ x.market }} · {{ x.sector }} · 대금 {{ "{:,.0f}".format(tv_eok) }}억</div>
+          {% endif %}
         </div>
       </div>
       <div class="surge-card-right">
         <span class="surge-ret-pill mono up">{{ x.ret_1w | fmt_pct(true, 1) }}</span>
         <div class="surge-sub-num mono">
-          <span>{{ x.close | fmt_int }}원</span>
-          <span class="{% if x.change_1d > 0 %}up{% elif x.change_1d < 0 %}down{% else %}muted{% endif %}">{{ x.change_1d | fmt_pct(true, 1) }}</span>
+          <span>{{ x.close | fmt_price(desk_currency, true) }}</span>
+          <span class="{% if x.change_1d is not none and x.change_1d > 0 %}up{% elif x.change_1d is not none and x.change_1d < 0 %}down{% else %}muted{% endif %}">{{ x.change_1d | fmt_pct(true, 1) }}</span>
         </div>
       </div>
     </article>
@@ -215,7 +269,7 @@
 </section>
 {% endif %}
 
-{# ── 전종목 스크리너 집계 토글 (기본 접힘 · 클릭 시 4타일 상세 및 바로가기 펼침) ── #}
+{# ── 전종목 스크리너 집계 토글 ── #}
 <details class="kpi-fold" aria-label="전종목 스크리너 집계 요약">
   <summary class="kpi-fold-bar">
     <span class="kpi-fold-title">전종목 스크리너 집계</span>
@@ -228,26 +282,33 @@
     <span class="kpi-fold-caret" aria-hidden="true"></span>
   </summary>
   <section class="kpi-grid kpi-fold-body" aria-label="전종목 스크리너 세부 집계">
-    <a href="/screener?tab=all" class="kpi-card kpi-link">
+    <a href="{{ sc_url }}?tab=all" class="kpi-card kpi-link">
       <div class="kpi-label">분석 완료 종목 수</div>
       <div class="kpi-val">{{ S.meta.analyzed_count | fmt_int }}</div>
       <div class="kpi-note">
+        {% if is_us %}
+        NASDAQ {{ S.meta.market_counts.get('NASDAQ', 0) | fmt_int }} ·
+        NYSE {{ S.meta.market_counts.get('NYSE', 0) | fmt_int }} ·
+        AMEX {{ S.meta.market_counts.get('AMEX', 0) | fmt_int }} ·
+        ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}
+        {% else %}
         KOSPI {{ S.meta.market_counts.get('KOSPI', 0) | fmt_int }} ·
         KOSDAQ {{ S.meta.market_counts.get('KOSDAQ', 0) | fmt_int }} ·
         ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}{% if S.meta.market_counts.get('ETN', 0) %} · ETN {{ S.meta.market_counts.get('ETN', 0) | fmt_int }}{% endif %}
+        {% endif %}
       </div>
     </a>
-    <a href="/screener?tab=all&amp;confirmed=1&amp;eligible=1" class="kpi-card kpi-link">
+    <a href="{{ sc_url }}?tab=all&amp;confirmed=1&amp;eligible=1" class="kpi-card kpi-link">
       <div class="kpi-label">⭐ 기술 조건 5/5 충족</div>
       <div class="kpi-val gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</div>
       <div class="kpi-note">유동·당일거래 법인주 중 5/5 통과 (저유동성 종목은 상세서 별도 경고)</div>
     </a>
-    <a href="/screener?tab=top30" class="kpi-card kpi-link">
+    <a href="{{ sc_url }}?tab=top30" class="kpi-card kpi-link">
       <div class="kpi-label">재무 3/4+ &amp; 기술 5/5</div>
       <div class="kpi-val ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</div>
       <div class="kpi-note">재무 4/4 · 기술 5/5 동시 {{ S.meta.fin4_and_rebound5_exact | default(0) | fmt_int }}종목</div>
     </a>
-    <a href="/screener?tab=surge" class="kpi-card kpi-link">
+    <a href="{{ sc_url }}?tab=surge" class="kpi-card kpi-link">
       <div class="kpi-label">🔥 단기 급등 주의</div>
       <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
       <div class="kpi-note">1주 +15%↑·3일 급등 전체 · 유동성 통과 1주 급등 {{ S.meta.get('weekly_surge_count', 0) | fmt_int }}종목 →</div>
@@ -255,15 +316,15 @@
   </section>
 </details>
 
-{# ── 3) 재무·기술 조건 상위 TOP 10 + 4) 💬 오늘의 국장 만화·핫이슈 ── #}
+{# ── 3) 재무·기술 상위 TOP 10 + 4) 오늘의 만화·핫이슈 ── #}
 <section class="home-bottom-grid">
   <div class="panel">
     <div class="panel-head">
       <div>
         <h2 class="panel-title">오늘의 재무·기술 상위 TOP 10</h2>
-        <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">종목을 클릭하면 차트·재무 4/4·기술 5/5·유동성 위험 체크가 열립니다.</div>
+        <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">{{ '종목을 클릭하면 차트·월가 컨센서스·SEC 재무 4/4·기술 5/5가 열립니다.' if is_us else '종목을 클릭하면 차트·재무 4/4·기술 5/5·유동성 위험 체크가 열립니다.' }}</div>
       </div>
-      <a href="/screener" class="panel-more">TOP 30 · 100 전체 →</a>
+      <a href="{{ sc_url }}" class="panel-more">TOP 30 · 100 전체 →</a>
     </div>
 
     <div class="table-wrap" style="border:0;box-shadow:none;">
@@ -292,7 +353,7 @@
               </div>
               <div class="st-sub">{{ x.code }} · {{ x.market }} · {{ x.sector }}</div>
             </td>
-            <td class="num" style="font-weight:650;">{{ x.close | fmt_int }}</td>
+            <td class="num" style="font-weight:650;">{{ x.close | fmt_price(desk_currency, false) }}</td>
             <td class="num {% if x.dd_1y <= -40 %}dd-deep{% else %}dd-mid{% endif %}">{{ x.dd_1y | fmt_pct }}</td>
             <td class="num {% if x.dd_1m >= -1 %}dd-zero{% else %}dd-mid{% endif %}">{{ x.dd_1m | fmt_pct }}</td>
             <td class="num {% if x.ret_1w > 0 %}up{% elif x.ret_1w < 0 %}down{% else %}muted{% endif %}" style="font-weight:620;">{{ x.ret_1w | fmt_pct(true) }}</td>
@@ -309,35 +370,37 @@
 
   <div class="panel">
     <div class="panel-head">
-      <h2 class="panel-title">💬 오늘의 국장 · 핫이슈 · 유튜브</h2>
-      <a href="/comic" class="panel-more">전체 {{ (B.comic.panel_count or 6) if B.comic else 6 }}컷 보기 →</a>
+      <h2 class="panel-title">{{ '💬 오늘의 미장 · 핫이슈 · 유튜브' if is_us else '💬 오늘의 국장 · 핫이슈 · 유튜브' }}</h2>
+      <a href="{{ cm_url }}" class="panel-more">전체 {{ (B.comic.panel_count or 6) if B.comic else 6 }}컷 보기 →</a>
     </div>
 
     {% if B.comic and B.comic.sheet_image %}
-    <a href="/comic" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:8px;background:#ffffff;">
+    <a href="{{ cm_url }}" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:8px;background:#ffffff;">
       <img src="{{ B.comic.sheet_image }}{% if B.comic.sheet_v %}?v={{ B.comic.sheet_v }}{% endif %}" alt="{{ B.comic.title }}" style="width:100%;max-height:380px;object-fit:contain;display:block;">
     </a>
     <div class="muted" style="font-size:12.5px;margin-bottom:8px;">※ 공부용 시황 만화 · 투자 권유가 아닙니다</div>
-    <div style="font-weight:660;font-size:var(--fs-md);margin-bottom:6px;">{{ B.comic.title }}</div>
+    {% else %}
+    <div class="muted" style="padding:18px 12px;border:1px dashed var(--line);border-radius:var(--r-sm);text-align:center;margin-bottom:10px;font-size:var(--fs-xs);">
+      {{ '오늘의 6컷 미장 시황 만화 준비 중입니다.' if is_us else '오늘의 6컷 시황 만화 준비 중입니다.' }}
+    </div>
     {% endif %}
 
     {% if B.hot_topics %}
-    <ul class="news-list">
-      {% for tp in B.hot_topics[:3] %}
-      <li class="news-item">
-        <a href="/comic#topic-{{ loop.index0 }}">
-          <span class="tag-pill tag-mkt" style="margin-right:6px;">{{ tp.topic }}</span>
-          {{ tp.headline }}
-        </a>
-        <div class="news-meta">
-          <span>뉴스 {{ tp.news_count }}건 · 유튜브 {{ tp.video_count }}편</span>
-          <span>{{ ('신빙성 ' ~ tp.credibility) if tp.credibility else '미검수' }}</span>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      {% for tp in B.hot_topics[:5] %}
+      <a href="{{ cm_url }}#topic-{{ loop.index0 }}" class="home-topic-link">
+        <div class="topic-top" style="margin-bottom:4px;">
+          <span class="topic-badge">{{ tp.topic }}</span>
+          {% if tp.credibility %}
+          <span class="cred-pill cred-{{ 'high' if tp.credibility == '높음' else ('warn' if tp.credibility == '주의' else 'mid') }}">신빙성 {{ tp.credibility }}</span>
+          {% else %}
+          <span class="cred-pill cred-unreviewed">미검수</span>
+          {% endif %}
         </div>
-      </li>
+        <div style="font-size:var(--fs-xs);font-weight:620;color:var(--ink);line-height:1.4;">{{ tp.headline }}</div>
+      </a>
       {% endfor %}
-    </ul>
-    {% else %}
-    <p class="muted" style="font-size:var(--fs-xs);">오늘 뉴스·유튜브 브리핑을 아직 수집하지 않았습니다.</p>
+    </div>
     {% endif %}
   </div>
 </section>

@@ -38,6 +38,13 @@ from krx_desk.config import (  # noqa: E402
     TIMEZONE,
 )
 import content as C  # noqa: E402
+import us_content as UC  # noqa: E402
+from us_desk.config import (  # noqa: E402
+    COMICS_DIR as US_COMICS_DIR,
+    DB_PATH as US_DB_PATH,
+    SCHEDULE_HOUR as US_SCHEDULE_HOUR,
+    SCHEDULE_MINUTE as US_SCHEDULE_MINUTE,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -53,9 +60,49 @@ app.jinja_env.trim_blocks = True
 app.jinja_env.lstrip_blocks = True
 app.jinja_env.filters.update(C.FILTERS)
 
+
+def _fmt_price_filter(val: Any, currency: str = "KRW", with_unit: bool = False) -> str:
+    if val is None:
+        return "—"
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return "—"
+    if str(currency or "KRW").upper() == "USD":
+        if abs(v) < 1.0 and v != 0:
+            return f"${v:,.4f}"
+        return f"${v:,.2f}"
+    s = f"{int(round(v)):,}"
+    return f"{s}원" if with_unit else s
+
+
+def _fmt_macro_val_filter(val: Any, unit: str = "pt", with_krw_suffix: bool = False) -> str:
+    if val is None:
+        return "—"
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return "—"
+    u = str(unit or "pt")
+    if u == "%":
+        return f"{v:,.2f}%"
+    if u == "$":
+        return f"${v:,.2f}"
+    if u == "pt":
+        return f"{v:,.2f}"
+    return f"{v:,.1f}원" if with_krw_suffix else f"{v:,.1f}"
+
+
+app.jinja_env.filters["fmt_price"] = _fmt_price_filter
+app.jinja_env.filters["fmt_macro_val"] = _fmt_macro_val_filter
+
 _job_lock = threading.Lock()
 _job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
+_us_job_lock = threading.Lock()
+_us_job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
 _live_macro_cache: dict = {"ts": 0.0, "data": None}
+_us_live_macro_cache: dict = {"ts": 0.0, "data": None}
+_us_live_macro_lock = threading.Lock()
 _scheduler = None
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _FAQ_HIDDEN_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
@@ -115,6 +162,30 @@ def _run_background_refresh(fast: bool = False) -> bool:
     return True
 
 
+def _run_us_background_refresh(fast: bool = False) -> bool:
+    if not _us_job_lock.acquire(blocking=False):
+        return False
+    _us_job_state["running"] = True
+    _us_job_state["last_started"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    _us_job_state["last_error"] = None
+
+    def _worker():
+        try:
+            from us_desk import run_daily as us_run_daily  # Lazy import
+            us_run_daily.run_pipeline(fast=fast)
+            _us_job_state["last_finished"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        except Exception as exc:
+            logger.exception("미장 백그라운드 갱신 오류: %s", exc)
+            _us_job_state["last_error"] = str(exc)
+        finally:
+            _us_job_state["running"] = False
+            _us_job_lock.release()
+
+    t = threading.Thread(target=_worker, name="us-daily-refresh", daemon=True)
+    t.start()
+    return True
+
+
 def _start_scheduler() -> None:
     global _scheduler
     if not ENABLE_SCHEDULER or _scheduler is not None:
@@ -133,9 +204,21 @@ def _start_scheduler() -> None:
             coalesce=True,
             misfire_grace_time=300,
         )
+        sched.add_job(
+            lambda: _run_us_background_refresh(fast=False),
+            trigger=CronTrigger(hour=US_SCHEDULE_HOUR, minute=US_SCHEDULE_MINUTE, timezone=TIMEZONE),
+            id="daily_us_0730",
+            replace_existing=True,
+            max_instances=1,
+            coalesce=True,
+            misfire_grace_time=300,
+        )
         sched.start()
         _scheduler = sched
-        logger.info("예약 스케줄러 활성화: 매일 %02d:%02d (%s)", SCHEDULE_HOUR, SCHEDULE_MINUTE, TIMEZONE)
+        logger.info(
+            "예약 스케줄러 활성화: 국장 %02d:%02d · 미장 %02d:%02d (%s)",
+            SCHEDULE_HOUR, SCHEDULE_MINUTE, US_SCHEDULE_HOUR, US_SCHEDULE_MINUTE, TIMEZONE,
+        )
     except Exception as exc:
         logger.warning("APScheduler 시작 실패: %s", exc)
 
@@ -233,27 +316,60 @@ def _og_image_version() -> str:
 
 @app.context_processor
 def _inject():
+    req_path = request.path or "/"
+    is_us = req_path == "/us" or req_path.startswith("/us/")
     snap = getattr(g, "_page_snapshot", None)
     if snap is None:
-        snap = C.load_snapshot()
+        snap = UC.load_snapshot() if is_us else C.load_snapshot()
     next_run = None
     if _scheduler is not None:
-        job = _scheduler.get_job("daily_krx_0900")
+        job = _scheduler.get_job("daily_us_0730" if is_us else "daily_krx_0900")
         if job and job.next_run_time:
             next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
     meta = snap.get("meta") if isinstance(snap.get("meta"), dict) else {}
     macro_obj = snap.get("macro") if isinstance(snap.get("macro"), dict) else {}
     og_v = _og_image_version()
-    req_path = request.path or "/"
     og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
-    # 카카오톡 PC/모바일 미리보기 폭에 맞춰 제목 1줄 · 소개글 2줄 어절 단위로 딱 떨어지게 작성
-    default_desc = "매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에"
+
+    # Preserve sub-section when toggling between 국장 and 미장 desks
+    if is_us:
+        sub = req_path[3:] or "/"
+        if sub.startswith("/comic/"):
+            kr_switch_url, us_switch_url = "/comic", "/us/comic"
+        elif sub in ("/screener", "/comic", "/guide"):
+            kr_switch_url, us_switch_url = sub, f"/us{sub}"
+        else:
+            kr_switch_url, us_switch_url = "/", "/us/"
+    else:
+        if req_path.startswith("/comic/"):
+            kr_switch_url, us_switch_url = "/comic", "/us/comic"
+        elif req_path in ("/screener", "/comic", "/guide"):
+            kr_switch_url, us_switch_url = req_path, f"/us{req_path}"
+        else:
+            kr_switch_url, us_switch_url = "/", "/us/"
+
+    default_desc = (
+        "매일 아침 미장 마감 후, S&P500·나스닥 반등 신호·6컷 웹툰 한눈에"
+        if is_us
+        else "매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에"
+    )
     return {
         "asset_version": _asset_version(),
-        "nav": C.NAV_ITEMS,
+        "market_desk": "us" if is_us else "kr",
+        "api_prefix": "/api/us" if is_us else "/api",
+        "desk_currency": "USD" if is_us else "KRW",
+        "desk_brand_title": "미장 반등 데스크" if is_us else "국장 반등 데스크",
+        "desk_og_alt": (
+            "미장 반등 데스크 — S&P500·나스닥 지수, CNN 공포·탐욕, 업종 히트맵 및 6컷 미국증시 시황 웹툰"
+            if is_us
+            else "국장 반등 데스크 — 코스피·코스닥 지수, 업종 히트맵, AI 핫이슈 및 6컷 시황 웹툰 모닝 브리핑"
+        ),
+        "kr_switch_url": kr_switch_url,
+        "us_switch_url": us_switch_url,
+        "nav": UC.US_NAV_ITEMS if is_us else C.NAV_ITEMS,
         "macro_indices": macro_obj.get("indices", []),
         "meta": meta,
-        "schedule_text": C.schedule_summary(),
+        "schedule_text": UC.schedule_summary() if is_us else C.schedule_summary(),
         "next_run": next_run,
         "is_static_build": bool(app.config.get("STATIC_FREEZE", False)),
         "og_url": og_url,
@@ -1027,6 +1143,269 @@ def serve_comic_asset(filename: str):
     if not re.match(r"^\d{4}-\d{2}-\d{2}/sheet\.(jpg|jpeg|png|webp)$", filename):
         abort(404)
     return send_from_directory(COMICS_DIR, filename)
+
+
+# ── 미장 반등 데스크 (US Market Desk) HTML & API 라우트 ────────────────────
+_US_TICKER_RE = re.compile(r"^[0-9A-Za-z._-]{1,12}$")
+
+
+@app.route("/us")
+@app.route("/us/")
+def us_home():
+    snap = UC.load_snapshot()
+    g._page_snapshot = snap
+    briefing = _sanitize_public_briefing(UC.load_briefing())
+    return render_template(
+        "home.html",
+        active="home",
+        title="미장 모닝 브리핑",
+        og_title="미장 반등 데스크 — 모닝 브리핑",
+        og_description="S&P500·나스닥·CNN 공포탐욕, 미국주 반등 신호와 6컷 미장 웹툰 한눈에",
+        S=snap,
+        B=briefing,
+    )
+
+
+@app.route("/us/screener")
+def us_screener():
+    snap = UC.load_snapshot()
+    g._page_snapshot = snap
+    sectors = [s["sector"] for s in snap.get("sectors", [])]
+    return render_template(
+        "screener.html",
+        active="screener",
+        title="미장 반등 신호 스크리너",
+        og_title="미장 반등 데스크 — 반등 스크리너",
+        og_description="NASDAQ·NYSE·AMEX·미국 ETF 전종목 반등 신호, SEC 재무·기술 한눈에",
+        S=snap,
+        sectors=sectors,
+    )
+
+
+def _render_us_comic_for_date(req_date: str | None):
+    snap = UC.load_snapshot()
+    g._page_snapshot = snap
+    if req_date and not _DATE_RE.match(req_date):
+        abort(400)
+    raw_briefing = UC.load_briefing(target_date=req_date)
+    if raw_briefing is None:
+        abort(404)
+    briefing = _sanitize_public_briefing(raw_briefing)
+    selected_comic = briefing.get("comic")
+    active_date = briefing.get("date")
+    api_url = (
+        f"/api/us/briefing/{active_date}.json"
+        if (active_date and _DATE_RE.match(str(active_date)))
+        else "/api/us/briefing.json"
+    )
+    return render_template(
+        "comic.html",
+        active="comic",
+        title="오늘의 미장 · 핫이슈 · 유튜브",
+        og_title="미장 반등 데스크 — 6컷 미국증시 웹툰",
+        og_description="월가 주요 뉴스·유튜브 팩트체크, 6컷 미장 시황 웹툰 1분 요약",
+        S=snap,
+        B=briefing,
+        comic=selected_comic,
+        briefing_api_url=api_url,
+    )
+
+
+@app.route("/us/comic")
+def us_comic():
+    req_date = request.args.get("date", "").strip() or None
+    return _render_us_comic_for_date(req_date)
+
+
+@app.route("/us/comic/<date_str>/")
+def us_comic_by_date(date_str: str):
+    return _render_us_comic_for_date(date_str.strip())
+
+
+@app.route("/us/guide")
+def us_guide():
+    snap = UC.load_snapshot()
+    g._page_snapshot = snap
+    runs = [] if app.config.get("STATIC_FREEZE") else UC.recent_run_logs()
+    return render_template(
+        "guide.html",
+        active="guide",
+        title="미장 초보자 가이드 · 분석 기준",
+        S=snap,
+        glossary=UC.US_BEGINNER_GLOSSARY,
+        runs=runs,
+        job_state=_us_job_state,
+    )
+
+
+@app.route("/us/comics/<path:filename>")
+def serve_us_comic_asset(filename: str):
+    if not re.match(r"^\d{4}-\d{2}-\d{2}/sheet\.(jpg|jpeg|png|webp)$", filename):
+        abort(404)
+    return send_from_directory(US_COMICS_DIR, filename)
+
+
+@app.route("/api/us/snapshot.json")
+def api_us_snapshot():
+    return jsonify(UC.load_snapshot())
+
+
+@app.route("/api/us/stocks.json")
+def api_us_stocks():
+    return jsonify(UC.load_stocks_index())
+
+
+@app.route("/api/us/featured_details.json")
+def api_us_featured_details():
+    return jsonify(UC.load_featured_details())
+
+
+@app.route("/api/us/details/<bucket>.json")
+def api_us_detail_shard(bucket: str):
+    if not re.match(r"^\d{2}$", bucket):
+        abort(404)
+    return jsonify(UC.load_detail_shard(bucket))
+
+
+@app.route("/api/us/briefing.json")
+def api_us_briefing():
+    return jsonify(_sanitize_public_briefing(UC.load_briefing()))
+
+
+@app.route("/api/us/briefing/<date_str>.json")
+def api_us_briefing_by_date(date_str: str):
+    if not _DATE_RE.match(date_str):
+        abort(404)
+    raw = UC.load_briefing(target_date=date_str)
+    if raw is None:
+        abort(404)
+    return jsonify(_sanitize_public_briefing(raw))
+
+
+@app.route("/api/us/release.json")
+def api_us_release():
+    return jsonify(UC.load_release_meta())
+
+
+@app.route("/api/us/palette.json")
+def api_us_palette():
+    return jsonify({"items": UC.palette_items(UC.load_snapshot(), UC.load_stocks_index())})
+
+
+@app.route("/api/us/live-macro")
+def api_us_live_macro():
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}, "fear_greed": {}})
+    now = time.time()
+    if _us_live_macro_cache["data"] is not None and (now - _us_live_macro_cache["ts"]) < 60.0:
+        return jsonify(_us_live_macro_cache["data"])
+    with _us_live_macro_lock:
+        now = time.time()
+        if _us_live_macro_cache["data"] is not None and (now - _us_live_macro_cache["ts"]) < 60.0:
+            return jsonify(_us_live_macro_cache["data"])
+        from us_desk import collector as us_collector
+        if not _EXTERNAL_FETCH_SEM.acquire(timeout=6.0):
+            if _us_live_macro_cache["data"] is not None:
+                return jsonify(_us_live_macro_cache["data"])
+            return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}, "throttled": True}), 429
+        try:
+            data = us_collector.fetch_us_macro_and_sentiment(db_path=US_DB_PATH)
+        finally:
+            _EXTERNAL_FETCH_SEM.release()
+        data["cache_ttl_sec"] = 60
+        _us_live_macro_cache["ts"] = time.time()
+        _us_live_macro_cache["data"] = data
+        return jsonify(data)
+
+
+def _lookup_us_detail(code: str) -> dict[str, Any] | None:
+    featured = UC.load_featured_details()
+    if code in featured:
+        return featured[code]
+    acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
+    shard = UC.load_detail_shard(f"{acc:02d}")
+    return shard.get(code)
+
+
+@app.route("/api/us/stock/<code>")
+def api_us_stock_detail(code: str):
+    c = code.strip().upper()
+    if not c or not _US_TICKER_RE.match(c):
+        abort(400)
+    detail = _lookup_us_detail(c)
+    if not detail:
+        abort(404)
+    return jsonify(detail)
+
+
+@app.route("/api/us/stock/<code>/chart")
+def api_us_stock_chart(code: str):
+    c = code.strip().upper()
+    if not c or not _US_TICKER_RE.match(c):
+        abort(400)
+    tf = request.args.get("tf", "day").strip().lower()
+    tf_map = {"1m": "1m", "5m": "5m", "15m": "15m", "60m": "60m", "day": "1d", "week": "1wk"}
+    if tf not in tf_map:
+        abort(400)
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"code": c, "timeframe": tf, "bars": []})
+    if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
+        abort(403)
+    if _lookup_us_detail(c) is None:
+        abort(404)
+    if not _allow_external_fetch("us_chart", max_per_min=45):
+        return jsonify({"code": c, "timeframe": tf, "bars": [], "throttled": True}), 429
+    from us_desk import collector as us_collector
+    if not _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+        return jsonify({"code": c, "timeframe": tf, "bars": [], "throttled": True}), 429
+    try:
+        res = us_collector.fetch_us_intraday_chart(c, interval=tf_map[tf])
+        bars = res.get("bars") or []
+    finally:
+        _EXTERNAL_FETCH_SEM.release()
+    return jsonify({
+        "code": c,
+        "timeframe": tf,
+        "bars": bars,
+        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    })
+
+
+@app.route("/api/us/stock/<code>/news")
+def api_us_stock_news(code: str):
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"items": []})
+    c = code.strip().upper()
+    if not c or not _US_TICKER_RE.match(c):
+        abort(400)
+    if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
+        return jsonify({"items": []})
+    detail = _lookup_us_detail(c)
+    if detail is None:
+        abort(404)
+    if not _allow_external_fetch("us_news", max_per_min=30):
+        return jsonify({"items": [], "throttled": True}), 429
+    from us_desk import collector as us_collector
+    if not _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+        return jsonify({"items": [], "throttled": True}), 429
+    try:
+        items = us_collector.fetch_us_stock_news(c, reuters_code=str(detail.get("reuters_code") or c), max_items=6)
+    finally:
+        _EXTERNAL_FETCH_SEM.release()
+    return jsonify({"items": items})
+
+
+@app.route("/api/us/refresh", methods=["POST"])
+def api_us_refresh():
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"error": "정적 배포 환경에서는 서버 갱신을 지원하지 않습니다."}), 405
+    if not _is_authorized_refresh():
+        return jsonify({"error": "로컬 관리자 권한이 필요합니다."}), 403
+    fast = bool((request.get_json(silent=True) or {}).get("fast", False))
+    started = _run_us_background_refresh(fast=fast)
+    if not started:
+        return jsonify({"status": "already_running", "job": _us_job_state}), 202
+    return jsonify({"status": "started", "fast": fast, "job": _us_job_state}), 202
 
 
 @app.route("/favicon.svg")

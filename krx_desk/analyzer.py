@@ -209,6 +209,7 @@ def analyze_ohlcv_series(
     volumes: np.ndarray,
     official_chg_1d: float | None = None,
     price_label: str = "종가",
+    currency: str = "KRW",
 ) -> dict[str, Any] | None:
     """단일 종목의 일봉 시계열에서 낙폭 · 1주 수익률 · 반등신호 5/5 · 차트 스냅샷 계산.
 
@@ -314,12 +315,22 @@ def analyze_ohlcv_series(
     # ── 5가지 기술적 조건 체크 (수익률 보장이 아닌 스크리닝 기준) ────────────
     # 1) 단기 추세 회복: 종가(장중 시 장중가) > MA20 AND (MA5 >= MA20*0.995 OR MA20 상승 전환)
     r1 = (close_now > ma20) and (ma5 >= ma20 * 0.995 or ma20 >= ma20_prev5)
-    r1_detail = f"{price_label} {int(close_now):,}원 · 5일선 {int(ma5):,}원 · 20일선 {int(ma20):,}원"
+    is_usd = str(currency or "KRW").upper() == "USD"
+    if is_usd:
+        def _fmt_usd_px(v: float) -> str:
+            return f"${v:,.4f}" if abs(v) < 1.0 else f"${v:,.2f}"
+        r1_detail = f"{price_label} {_fmt_usd_px(close_now)} · 5일선 {_fmt_usd_px(ma5)} · 20일선 {_fmt_usd_px(ma20)}"
+    else:
+        r1_detail = f"{price_label} {int(close_now):,}원 · 5일선 {int(ma5):,}원 · 20일선 {int(ma20):,}원"
 
     # 2) MACD 모멘텀: 히스토그램 > 0 OR 3거래일 전 대비 개선되며 MACD선 상승
     r2 = (hist_now > 0) or (hist_now > hist_prev and macd_line[-1] > macd_line[-5])
     r2_tag = "양수 유지" if hist_now > 0 else ("음수 구간 개선" if r2 else "약세")
-    r2_detail = f"MACD 히스토그램 {hist_now:+.1f} (3일 전 {hist_prev:+.1f} · {r2_tag})"
+    r2_detail = (
+        f"MACD 히스토그램 {hist_now:+.2f} (3일 전 {hist_prev:+.2f} · {r2_tag})"
+        if is_usd
+        else f"MACD 히스토그램 {hist_now:+.1f} (3일 전 {hist_prev:+.1f} · {r2_tag})"
+    )
 
     # 3) RSI 중립~강세 구간: RSI 38~74 구간이면서 5일 전 대비 상승 또는 50 상회
     r3 = (38.0 <= rsi_now <= 74.0) and (rsi_now >= rsi_prev5 or rsi_now >= 50.0)
@@ -333,10 +344,24 @@ def analyze_ohlcv_series(
     else:
         vol_ratio_txt = f"{vol_ratio:.2f}배"
     r4_fail_note = " · 주간·당일 상승 미충족" if (vol_ratio_raw >= 1.05 and not price_dir_ok) else ""
-    r4_detail = (
-        f"최근 5일 거래량 = 20일 평균 대비 {vol_ratio_txt} "
-        f"(20일 추정 거래대금 중앙값 {int(median_tval20 // 100_000_000):,}억{r4_fail_note})"
-    )
+    if is_usd:
+        if median_tval20 >= 1_000_000_000:
+            tval_txt = f"${median_tval20 / 1_000_000_000:.2f}B"
+        elif median_tval20 >= 1_000_000:
+            tval_txt = f"${median_tval20 / 1_000_000:.1f}M"
+        elif median_tval20 >= 1_000:
+            tval_txt = f"${median_tval20 / 1_000:.0f}K"
+        else:
+            tval_txt = f"${median_tval20:,.0f}"
+        r4_detail = (
+            f"최근 5일 거래량 = 20일 평균 대비 {vol_ratio_txt} "
+            f"(20일 추정 거래대금 중앙값 {tval_txt}{r4_fail_note})"
+        )
+    else:
+        r4_detail = (
+            f"최근 5일 거래량 = 20일 평균 대비 {vol_ratio_txt} "
+            f"(20일 추정 거래대금 중앙값 {int(median_tval20 // 100_000_000):,}억{r4_fail_note})"
+        )
 
     # 5) 저점 높이기(Higher Low) 또는 1M 고점 재접근(-5% 이내) — 어떤 경로로 충족됐는지 구분 표시
     r5 = higher_low_ok or near_1m_high_ok
@@ -389,28 +414,37 @@ def analyze_ohlcv_series(
     tail = min(60, n)
     chart_series = []
     start_idx = n - tail
+
+    def _px_out(v: float) -> int | float:
+        if not is_usd:
+            return int(v)
+        fv = float(v)
+        return round(fv, 4 if abs(fv) < 1.0 else 2)
+
+    ma_dec = 4 if (is_usd and abs(float(closes[-1])) < 1.0) else (2 if is_usd else 1)
+
     for i in range(start_idx, n):
         pt: dict[str, Any] = {
             "d": dates[i],
-            "o": int(opens[i]),
-            "h": int(highs[i]),
-            "l": int(lows[i]),
-            "c": int(closes[i]),
+            "o": _px_out(opens[i]),
+            "h": _px_out(highs[i]),
+            "l": _px_out(lows[i]),
+            "c": _px_out(closes[i]),
             "v": int(volumes[i]),
         }
         # Codex 6.3 R3/R6 P0-C & P1-2: Suppress distorted MA/RSI series on recent discontinuities AND never average across historical discontinuities!
         ma_seed = last_disc_idx if last_disc_idx > 0 else 0
         if not has_price_discontinuity:
             if i >= ma_seed + 4:
-                pt["m5"] = round(float(np.mean(closes[i - 4: i + 1])), 1)
+                pt["m5"] = round(float(np.mean(closes[i - 4: i + 1])), ma_dec)
             elif ma_seed == 0:
-                pt["m5"] = round(float(np.mean(closes[0: i + 1])), 1)
+                pt["m5"] = round(float(np.mean(closes[0: i + 1])), ma_dec)
             if i >= ma_seed + 19:
-                pt["m20"] = round(float(np.mean(closes[i - 19: i + 1])), 1)
+                pt["m20"] = round(float(np.mean(closes[i - 19: i + 1])), ma_dec)
             elif ma_seed == 0:
-                pt["m20"] = round(float(np.mean(closes[0: i + 1])), 1)
+                pt["m20"] = round(float(np.mean(closes[0: i + 1])), ma_dec)
             if i >= ma_seed + 59:
-                pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), 1)
+                pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), ma_dec)
             if i >= ma_seed + 14:
                 pt["r"] = round(float(rsi_arr[i]), 1)
         chart_series.append(pt)

@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COMICS_DIR = ROOT / "data" / "comics"
+US_COMICS_DIR = ROOT / "data" / "us" / "comics"
 DRIVE_ROOT_CANDIDATES = [
     Path(r"G:\내 드라이브\국장-반등데스크"),
     Path(r"G:\My Drive\국장-반등데스크"),
@@ -30,11 +31,13 @@ def _find_local_drive_root() -> Path | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="국장-반등데스크 Google Drive 동기화")
+    parser = argparse.ArgumentParser(description="국장·미장 반등데스크 Google Drive 동기화")
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
+    parser.add_argument("--market", choices=("kr", "us"), default="kr", help="kr 또는 us")
     args = parser.parse_args()
 
-    day_dir = COMICS_DIR / args.date
+    base_comics = US_COMICS_DIR if args.market == "us" else COMICS_DIR
+    day_dir = base_comics / args.date
     if not day_dir.is_dir():
         print(f"오류: 날짜 폴더가 없습니다: {day_dir}", file=sys.stderr)
         return 1
@@ -51,14 +54,14 @@ def main() -> int:
 
     drive_root = _find_local_drive_root()
     if drive_root is not None:
-        dst_dir = drive_root / args.date
+        dst_dir = (drive_root / "US" / args.date) if args.market == "us" else (drive_root / args.date)
         dst_dir.mkdir(parents=True, exist_ok=True)
         synced = []
         for src in existing:
             dst = dst_dir / src.name
             shutil.copy2(src, dst)
             synced.append({"file": src.name, "bytes": dst.stat().st_size, "target": str(dst)})
-        print(json.dumps({"mode": "google_drive_desktop", "date": args.date, "synced": synced}, ensure_ascii=False))
+        print(json.dumps({"mode": "google_drive_desktop", "market": args.market, "date": args.date, "synced": synced}, ensure_ascii=False))
         return 0
 
     # Fallback: gdrive CLI

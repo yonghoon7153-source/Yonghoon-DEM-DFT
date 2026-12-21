@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
+{% set is_us = (market_desk == 'us') %}
 <div id="screener-root">
   <div class="page-head">
     <div>
-      <h1 class="page-title">국장 반등 신호 스크리너</h1>
+      <h1 class="page-title">{{ '미장 반등 신호 스크리너' if is_us else '국장 반등 신호 스크리너' }}</h1>
       <p class="page-sub">기준일 {{ S.meta.as_of_date }}{% if S.meta.get('is_intraday_snapshot') %} 장중 잠정{% endif %}{% if S.meta.quotes_updated_at %} (종목 시세 {{ S.meta.quotes_updated_at }}){% endif %} · 전종목 {{ S.meta.analyzed_count | fmt_int }}개의 고점 대비 낙폭, 재무 4/4, 기술 조건 5/5를 정리합니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
     </div>
     <div id="sc-result-count" class="mono muted" role="status" aria-live="polite" style="font-size:var(--fs-xs);"></div>
@@ -41,7 +42,7 @@
   {# ── 검색 + 모바일 필터 토글 + 표/카드 전환 (UI 3: 모바일 1줄 컴팩트) ── #}
   <div class="filter-bar" id="filter-bar">
     <div class="search-row">
-      <input type="search" id="f-search" placeholder="종목명 · 코드 · 업종 검색" aria-label="종목 검색">
+      <input type="search" id="f-search" placeholder="{{ '종목명 · 티커 · 업종 검색 (예: NVDA, 엔비디아)' if is_us else '종목명 · 코드 · 업종 검색' }}" aria-label="종목 검색">
       <button type="button" class="filter-toggle-btn" id="f-toggle-btn" aria-expanded="false" aria-controls="f-selects">
         필터<span id="f-active-cnt" class="f-cnt-badge" hidden></span>
       </button>
@@ -53,11 +54,18 @@
     <div class="filter-selects" id="f-selects">
       <select id="f-market" aria-label="시장 선택">
         <option value="ALL">전체 시장</option>
+        {% if is_us %}
+        <option value="NASDAQ">NASDAQ</option>
+        <option value="NYSE">NYSE</option>
+        <option value="AMEX">AMEX</option>
+        <option value="ETF">US ETF</option>
+        {% else %}
         <option value="KOSPI">KOSPI</option>
         <option value="KOSDAQ">KOSDAQ</option>
         <option value="ETF">ETF</option>
         <option value="ETN">ETN</option>
         <option value="KONEX">KONEX</option>
+        {% endif %}
       </select>
       <select id="f-sector" aria-label="업종 선택">
         <option value="ALL">전체 업종</option>

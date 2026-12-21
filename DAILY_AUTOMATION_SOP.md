@@ -1,6 +1,20 @@
-# 국장 반등 데스크 — 매일 09:00 KST 자동 발행 표준 절차 (SOP)
+# 국장 · 미장 반등 데스크 — 매일 자동 발행 표준 절차 (SOP)
 
-매일 평일 오전 **09:00 KST** 자동화 실행 시 본 문서와 [COMIC_QUALITY_RULES.md](data/comics/COMIC_QUALITY_RULES.md)를 최우선 기준으로 따릅니다.
+매일 평일 **07:30 KST (미장)** 및 **09:00 KST (국장)** 병렬 자동화 실행 시 본 문서와 [COMIC_QUALITY_RULES.md](data/comics/COMIC_QUALITY_RULES.md)를 최우선 기준으로 따릅니다.
+
+---
+
+## 0. 국장 · 미장 병렬 자동화 아키텍처
+- **독립 DB·릴리스·스케줄러 격리**:
+  - **국장 (`krx_desk`)**: `data/krx_market.db`, `data/releases/run_*`, `data/comics/YYYY-MM-DD/`, Windows 작업 스케줄러 `KRXReboundDesk_Daily0900` (`09:03 KST`), Flask APScheduler `daily_0900`.
+  - **미장 (`us_desk`)**: `data/us/us_market.db`, `data/us/releases/run_*`, `data/us/comics/YYYY-MM-DD/`, Windows 작업 스케줄러 `KRXReboundDesk_US_Daily0730` (`07:30 KST`, `wscript.exe //B //NoLogo scripts\run_hidden.vbs` 무팝업 실행), Flask APScheduler `daily_us_0730`.
+- **병렬 감시·동기화·배포 워커 (`KRXReboundDesk_AutoSyncPublish`, 5분 주기)**:
+  - `scripts/auto_sync_and_publish_ready.ps1`가 **국장과 미장을 독립적으로 병렬 점검**합니다:
+    1. 당일 07:30 이후 미장 활성 릴리스가 미갱신이면 `scripts\run_us_daily.ps1` 자동 실행.
+    2. 당일 `data/comics/YYYY-MM-DD/ready_for_codex.json`(국장) 및 `data/us/comics/YYYY-MM-DD/ready_for_codex.json`(미장)의 SHA-256 변경을 각각 감지하여 불변 릴리스 승격(`run_daily.ps1 -Fast` / `run_us_daily.ps1 -Fast`) → Google Drive 동기화(`sync_drive.py --market kr|us --date YYYY-MM-DD`) → `publish_todaykospi.ps1` 통합 배포를 자동 수행합니다.
+- **미장 6컷 웹툰·AI 브리핑 5건 병렬 제작 규칙**:
+  - 국장 만화(`data/comics/YYYY-MM-DD/`)와 동일한 2단계 프로 제작 워크플로우(빈 화면 원화 + PCA 정렬 벡터 UI 합성 + 메이플스토리 Bold 19~24px 대형 말풍선 + 유명인사 시사만평 카메오·훈계 금지)로 `data/us/comics/YYYY-MM-DD/`에 **미장 중심** 6컷 만화(`sheet.jpg`, `2026-MM-DD_6cut_comic.jpg`, `manifest.json`, `briefing_YYYY-MM-DD.json`, `ready_for_codex.json`)를 제작합니다.
+  - 미장 데이터 원천: Naver 해외주식(`NASDAQ/NYSE/AMEX/ETF` 1,990+ 종목 & 5년 일봉·재무·월가 컨센서스·기업개요), SEC EDGAR 공식 CIK·10-K XBRL, Yahoo Finance 10대 거시 지표(`S&P 500·나스닥·다우·SOX·러셀2000·VIX·미10년·달러·WTI·원/달러`) & 장중 분봉, CNN Fear & Greed 지수, CNBC·MarketWatch·매일경제 국제·연합인포맥스·서학개미 유튜브 RSS.
 
 ---
 

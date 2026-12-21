@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
+{% set is_us = (market_desk == 'us') %}
 <div class="page-head">
   <div>
-    <h1 class="page-title">초보자 가이드 · 분석 기준</h1>
-    <p class="page-sub">국장 데이터를 처음 보실 때도 숫자 하나하나의 의미와 한계를 투명하게 확인하고, 추격 매수 없이 스스로 검증할 수 있도록 기준을 공개합니다.</p>
+    <h1 class="page-title">{{ '미장 초보자 가이드 · 분석 기준' if is_us else '초보자 가이드 · 분석 기준' }}</h1>
+    <p class="page-sub">{{ '미국 주식·ETF 데이터를 처음 보실 때도 달러 시세, SEC 재무 4/4, 기술 5/5, 공포·탐욕 지수의 의미와 한계를 투명하게 확인할 수 있습니다.' if is_us else '국장 데이터를 처음 보실 때도 숫자 하나하나의 의미와 한계를 투명하게 확인하고, 추격 매수 없이 스스로 검증할 수 있도록 기준을 공개합니다.' }}</p>
   </div>
 </div>
 
@@ -22,6 +23,16 @@
     <h2 class="panel-title">데이터 출처 · 한계 · 이용 안내</h2>
   </div>
   <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:var(--lh-prose);max-width:82ch;word-break:keep-all;">
+    {% if is_us %}
+    <p style="margin-top:0;">
+      <b>1) 스크리닝 조건의 한계:</b> ‘기술 조건 5/5 충족’과 ‘재무 4/4’는 과거 수정주가 일봉·연간 재무제표(Naver 해외주식 + SEC EDGAR 10-K XBRL) 기반의 규칙 충족 개수일 뿐,
+      향후 수익률이나 바닥 반등을 보장하지 않습니다. 실적 발표(어닝 서프라이즈/쇼크), 유상증자, 상장폐지 위험 등은 반드시 SEC EDGAR 공시 원문에서 확인하세요.
+    </p>
+    <p>
+      <b>2) 시세·재무 기준 시각:</b> 미국 지수·거시·분봉은 Yahoo Finance, 전종목 일봉·월가 컨센서스·기업개요는 Naver 해외주식, 공포·탐욕은 CNN Fear &amp; Greed, GAAP 재무비율은 SEC EDGAR 공식 API를 기준으로 합니다.
+      정기 모닝 브리핑은 매일 <code>{{ schedule_text }}</code>에 자동 갱신됩니다.
+    </p>
+    {% else %}
     <p style="margin-top:0;">
       <b>1) 스크리닝 조건의 한계:</b> ‘기술 조건 5/5 충족’과 ‘재무 4/4’는 과거 일봉·연간 재무제표 기반의 규칙 충족 개수일 뿐,
       향후 수익률이나 바닥 반등을 보장하지 않습니다. 거래정지·관리종목·유상증자·권리락·분기 적자전환 등 개별 기업 공시는 반드시 DART·증권사 원문에서 확인하세요.
@@ -31,6 +42,7 @@
       정기 모닝 브리핑은 매일 <code>{{ schedule_text }}</code>에 갱신됩니다. 장중(15:35 이전) 수집 시 당일 일봉은
       <b>장중가(잠정 일봉)</b>로 표기되며, 정규장 마감(15:35 이후) 수집 시 최종 종가로 확정됩니다.
     </p>
+    {% endif %}
     <p style="margin-bottom:0;">
       <b>3) 교육·참고 목적:</b> 본 사이트(<code>todaykospi.bmlwork.kr</code>)의 모든 지표·요약·시황 만화는 개인 학습과 정보 정리용이며 투자 권유나 매매 자문이 아닙니다.
     </p>

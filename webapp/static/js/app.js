@@ -3,7 +3,10 @@
   "use strict";
 
   var IS_STATIC = Boolean(document.body && document.body.getAttribute("data-static-build") === "1");
-  var WATCH_KEY = "krx_watchlist_v1";
+  var MARKET_DESK = (document.body && document.body.getAttribute("data-market")) || "kr";
+  var IS_US = MARKET_DESK === "us";
+  var API_PREFIX = (document.body && document.body.getAttribute("data-api-prefix")) || (IS_US ? "/api/us" : "/api");
+  var WATCH_KEY = IS_US ? "us_watchlist_v1" : "krx_watchlist_v1";
   var state = {
     snapshot: null,
     releaseTag: "",
@@ -56,6 +59,61 @@
   function fmtInt(n) {
     if (n === null || n === undefined || isNaN(n)) return "—";
     return Math.round(Number(n)).toLocaleString("ko-KR");
+  }
+
+  function fmtPrice(n, withUnit) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    var v = Number(n);
+    if (IS_US) {
+      var dec = (Math.abs(v) < 1 && v !== 0) ? 4 : 2;
+      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    return fmtInt(v) + (withUnit ? "원" : "");
+  }
+
+  function fmtMcap(v) {
+    if (v === null || v === undefined || isNaN(v) || Number(v) <= 0) return "";
+    var n = Number(v);
+    if (IS_US) {
+      if (n >= 1e12) return "$" + (n / 1e12).toFixed(2) + "T";
+      if (n >= 1e9) return "$" + (n / 1e9).toFixed(1) + "B";
+      if (n >= 1e6) return "$" + Math.round(n / 1e6).toLocaleString("en-US") + "M";
+      return "$" + fmtInt(n);
+    }
+    return fmtInt(Math.round(n / 1e8)) + "억";
+  }
+
+  function fmtTval(v) {
+    if (v === null || v === undefined || isNaN(v)) return "미집계";
+    var n = Number(v);
+    if (IS_US) {
+      if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return "$" + Math.round(n / 1e6).toLocaleString("en-US") + "M";
+      return "$" + fmtInt(n);
+    }
+    return fmtInt(Math.round(n / 1e8)) + "억";
+  }
+
+  function fmtMacroNum(val, unit, withKrwSuffix) {
+    if (val === null || val === undefined || isNaN(val)) return "—";
+    var n = Number(val);
+    if (unit === "%") return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+    if (unit === "$") return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (unit === "pt") return n.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var base = n.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return withKrwSuffix ? (base + "원") : base;
+  }
+
+  function tvSymbolFor(d) {
+    if (!IS_US) return "KRX:" + encodeURIComponent(d.code);
+    var m = String(d.market || "").toUpperCase();
+    var rc = String(d.reuters_code || "").toUpperCase();
+    var ex = "NASDAQ";
+    if (m === "NYSE") ex = "NYSE";
+    else if (m === "AMEX") ex = "AMEX";
+    else if (m === "ETF") ex = rc.slice(-2) === ".O" ? "NASDAQ" : "AMEX";
+    var sym = String(d.code || "").toUpperCase().replace(/-/g, ".");
+    return ex + ":" + encodeURIComponent(sym);
   }
 
   function fmtPct(n, showSign, dec) {
@@ -292,7 +350,7 @@
     if (state.snapshot && state.releaseTag) return Promise.resolve(state.snapshot);
     if (snapshotPromise) return snapshotPromise;
     var myEpoch = refreshEpoch;
-    var p = fetchJson("/api/snapshot.json").then(function (d) {
+    var p = fetchJson(API_PREFIX + "/snapshot.json").then(function (d) {
       if (snapshotPromise === p) snapshotPromise = null;
       if (myEpoch !== refreshEpoch) return state.snapshot || d;
       // Codex 6.3 R8 P0-2: Reject corrupt/placeholder snapshot (analyzed_count=0, as_of='-', missing tag) instead of allowing tagless follow-up fetches!
@@ -370,7 +428,7 @@
       state.allStocksStatus = "loading";
     }
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
-    var url = "/api/stocks.json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
+    var url = API_PREFIX + "/stocks.json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
     allStocksInFlightCount += 1;
     var p = fetchJson(url, opts).then(function (d) {
       allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
@@ -421,7 +479,7 @@
     if (state.featuredDetails) return Promise.resolve(state.featuredDetails);
     var reqEpoch = refreshEpoch;
     var reqTag = state.releaseTag;
-    return fetchJson("/api/featured_details.json" + releaseQueryFor(reqTag, 0))
+    return fetchJson(API_PREFIX + "/featured_details.json" + releaseQueryFor(reqTag, 0))
       .then(function (d) {
         if (reqEpoch !== refreshEpoch || (reqTag && state.releaseTag && reqTag !== state.releaseTag)) {
           return state.featuredDetails || {};
@@ -459,7 +517,7 @@
     var reqEpoch = refreshEpoch;
     var reqTag = state.releaseTag;
     var opts = forceRefresh ? { cache: "no-store" } : undefined;
-    var url = "/api/details/" + bucket + ".json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
+    var url = API_PREFIX + "/details/" + bucket + ".json" + releaseQueryFor(reqTag, forceRefresh ? Date.now() : 0);
     return fetchJson(url, opts)
       .then(function (map) {
         if (reqEpoch !== refreshEpoch || (reqTag && state.releaseTag && reqTag !== state.releaseTag)) {
@@ -749,7 +807,7 @@
         });
       }
       return fetchJson(
-        "/api/stock/" + encodeURIComponent(code) + releaseQueryFor(state.releaseTag, forceNoStore ? Date.now() : 0),
+        API_PREFIX + "/stock/" + encodeURIComponent(code) + releaseQueryFor(state.releaseTag, forceNoStore ? Date.now() : 0),
         forceNoStore ? { cache: "no-store" } : undefined
       ).then(function (d) {
         if (d && !isPayloadTagCompatible(d.release_tag, state.releaseTag)) {
@@ -779,7 +837,8 @@
         subEl.innerHTML =
           '<span class="mono">' + escapeHtml(d.code) + "</span> · " +
           escapeHtml(d.market) + " · " + escapeHtml(d.sector || "기타") +
-          (d.market_cap ? " · 시총 " + fmtInt(Math.round(d.market_cap / 1e8)) + "억" : "");
+          (d.market_cap ? " · 시총 " + fmtMcap(d.market_cap) : "") +
+          (IS_US && d.name_en && d.name_en !== d.name ? " · " + escapeHtml(d.name_en) : "");
 
         if (watchBtn) {
           watchBtn.textContent = watched ? "★ 관심" : "☆ 관심";
@@ -798,7 +857,7 @@
         var html = "";
         html += '<div class="drawer-price-row">';
         var isHeld1w = Boolean(d.has_price_discontinuity || d.ret_1w === null || d.ret_1w === undefined);
-        html += '<span class="drawer-price" id="drawer-price-val">' + fmtInt(d.close) + "원</span>";
+        html += '<span class="drawer-price" id="drawer-price-val">' + fmtPrice(d.close, true) + "</span>";
         html += isHeld1d
           ? '<span class="mono muted" id="drawer-chg1d-val" style="font-weight:650;" title="공식 등락률 누락·당일 급변동 감지로 보류">1일 보류</span>'
           : '<span class="mono ' + chg1dCls + '" id="drawer-chg1d-val" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
@@ -808,10 +867,11 @@
         html += "</div>";
         var chgSrcTxt = isHeld1d
           ? "당일 등락 보류(급변동)"
-          : (d.change_source === "official" ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산");
+          : (d.change_source === "official" ? (IS_US ? "미국 정규장 공식" : "당일 등락 KRX 공식") : "당일 등락 일봉 계산");
         var isIntraSnap = Boolean(state.snapshot && state.snapshot.meta && state.snapshot.meta.is_intraday_snapshot);
         var intraTxt = isIntraSnap ? "장중 잠정 일봉 · " : "";
-        html += '<div class="muted mono" id="drawer-price-meta" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
+        var feedSrcTxt = IS_US ? "일봉 차트 Naver·Yahoo 수정주가 · 교육·참고용" : "일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용";
+        html += '<div class="muted mono" id="drawer-price-meta" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · " + feedSrcTxt + "</div>";
 
         // P2 보강 ①·②: 유동성·거래 위험 & 전제 체크 패널 (가격 바로 아래)
         var riskNotes = [];
@@ -837,16 +897,16 @@
         } else if (d.op_profit_declined) {
           riskNotes.push("⚠ 연간 영업이익 전년 대비 감소: 실적 추이·분기 공시 확인 필요");
         }
-        if (d.is_low_liquidity) riskNotes.push("⚠ 저유동성/저가 주의: 최근 20일 추정 거래대금 중앙값 " + fmtInt(Math.round((d.median_tval20 || 0) / 1e8)) + "억 · 거래량 0일 " + (d.zero_vol_days_20d || 0) + "일");
+        if (d.is_low_liquidity) riskNotes.push("⚠ 저유동성/저가 주의: 최근 20일 추정 거래대금 중앙값 " + fmtTval(d.median_tval20 || 0) + " · 거래량 0일 " + (d.zero_vol_days_20d || 0) + "일");
         if (d.fin_status === "uncollected") riskNotes.push("ℹ 재무 데이터 미수집 종목 (0점 불합격이 아님)");
         var hasRiskWarn = riskNotes.length > 0;
-        var medTv = d.median_tval20 !== undefined ? fmtInt(Math.round(d.median_tval20 / 1e8)) + "억" : "미집계";
+        var medTv = d.median_tval20 !== undefined ? fmtTval(d.median_tval20) : "미집계";
         html += '<div class="risk-panel' + (hasRiskWarn ? " risk-warn" : "") + '">';
         html += "<div><b>유동성 · 위험 체크</b> · 20일 추정 거래대금 중앙값 <span class=\"mono\">" + medTv + "</span> · 최종 거래량 <span class=\"mono\">" + fmtInt(d.last_vol) + "</span>주</div>";
         if (hasRiskWarn) {
           html += '<div style="margin-top:4px;">' + riskNotes.map(escapeHtml).join("<br>") + "</div>";
         } else {
-          html += '<div style="margin-top:3px;">기술 ' + Number(d.rebound_score || 0) + '/5 충족은 수익률 보장이 아닙니다. 거래정지·관리·유상증자·권리락은 하단 DART 공시에서 직접 확인하세요.</div>';
+          html += '<div style="margin-top:3px;">기술 ' + Number(d.rebound_score || 0) + '/5 충족은 수익률 보장이 아닙니다. ' + (IS_US ? "실적 발표·유상증자·상장폐지 위험은 하단 SEC EDGAR 공시에서 직접 확인하세요." : "거래정지·관리·유상증자·권리락은 하단 DART 공시에서 직접 확인하세요.") + "</div>";
         }
         html += "</div>";
 
@@ -879,7 +939,7 @@
           html += '<div class="surge-diag-head"><span>' + escapeHtml(surgeHeadTxt) + '</span><span class="mono muted" style="font-size:11px;font-weight:500;">이격·RSI·유동성 체크</span></div>';
           html += '<div class="surge-diag-grid">';
           html += '<div class="surge-diag-tile"><span>1주 수익률</span><b class="' + ret1wCls + '">' + fmtPct(d.ret_1w, true, 1) + '</b><em class="' + chg1dCls + '">' + (isHeld1d ? "당일 보류" : ("당일 " + fmtPct(d.change_1d, true, 1))) + "</em></div>";
-          html += '<div class="surge-diag-tile"><span>20일선 이격</span><b class="' + (ma20Gap !== null && ma20Gap >= 15 ? "up" : "") + '">' + (ma20Gap !== null ? fmtPct(ma20Gap, true, 1) : "—") + '</b><em class="muted">' + (ma20Num > 0 ? ("MA20 " + fmtInt(ma20Num)) : "MA20 미집계") + "</em></div>";
+          html += '<div class="surge-diag-tile"><span>20일선 이격</span><b class="' + (ma20Gap !== null && ma20Gap >= 15 ? "up" : "") + '">' + (ma20Gap !== null ? fmtPct(ma20Gap, true, 1) : "—") + '</b><em class="muted">' + (ma20Num > 0 ? ("MA20 " + fmtPrice(ma20Num, false)) : "MA20 미집계") + "</em></div>";
           html += '<div class="surge-diag-tile surge-diag-tip" tabindex="0" role="button" aria-expanded="false" aria-describedby="drawer-rsi-tip">' +
             '<span>일봉 RSI(14) <i class="rsi-q-dot" aria-hidden="true">?</i></span>' +
             '<b class="' + rsiCls + '">' + (rsiNum !== null ? rsiNum.toFixed(1) : "—") + "</b>" +
@@ -891,7 +951,7 @@
               '· <b class="down">30 이하</b>: 과매도 침체(반등 관찰)' +
             "</span>" +
           "</div>";
-          html += '<div class="surge-diag-tile" title="최근 20거래일 (종가×거래량) 추정 거래대금 중앙값"><span>20일 추정대금</span><b>' + (tvEokVal !== null ? (fmtInt(Math.round(tvEokVal)) + "억") : "—") + '</b><em class="muted">' + volRatioTxt + "</em></div>";
+          html += '<div class="surge-diag-tile" title="최근 20거래일 (종가×거래량) 추정 거래대금 중앙값"><span>20일 추정대금</span><b>' + (d.median_tval20 !== undefined ? fmtTval(d.median_tval20) : (tvEokVal !== null ? (fmtInt(Math.round(tvEokVal)) + "억") : "—")) + '</b><em class="muted">' + volRatioTxt + "</em></div>";
           html += "</div></div>";
         }
 
@@ -966,6 +1026,26 @@
           html += "</div></div>";
         }
 
+        // 🏦 월가 애널리스트 컨센서스 (미장 전용)
+        var consObj = d.consensus || (prof && prof.consensus) || null;
+        if (IS_US && consObj && (consObj.target_mean || consObj.rating)) {
+          var upsideHtml = "";
+          if (consObj.target_mean && d.close > 0) {
+            var upP = ((Number(consObj.target_mean) - Number(d.close)) / Number(d.close)) * 100;
+            upsideHtml = ' <span class="mono ' + (upP >= 0 ? "up" : "down") + '" style="font-size:11.5px;">(' + fmtPct(upP, true, 1) + ")</span>";
+          }
+          var rangeStr = (consObj.target_low && consObj.target_high)
+            ? (fmtPrice(consObj.target_low, false) + " ~ " + fmtPrice(consObj.target_high, false))
+            : "—";
+          html += '<div class="consensus-box">';
+          html += '<div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:var(--fs-xs);">🏦 월가 애널리스트 컨센서스</b><span class="mono muted" style="font-size:11px;">' + escapeHtml(consObj.as_of || "") + "</span></div>";
+          html += '<div class="consensus-grid">';
+          html += '<div class="consensus-cell"><span>평균 목표가</span><b>' + (consObj.target_mean ? fmtPrice(consObj.target_mean, false) : "—") + upsideHtml + "</b></div>";
+          html += '<div class="consensus-cell"><span>목표가 범위</span><b style="font-size:var(--fs-2xs);">' + escapeHtml(rangeStr) + "</b></div>";
+          html += '<div class="consensus-cell"><span>투자의견 (5점)</span><b>' + (consObj.rating ? Number(consObj.rating).toFixed(2) + " / 5" : "—") + "</b></div>";
+          html += "</div></div>";
+        }
+
         // 📊 요약 재무제표 (현재 밸류 KPI + 항목별 설명 + 연간/분기 4기 실적 표)
         if (!isEtp) {
           var finStmt = d.fin_statement || null;
@@ -1029,7 +1109,7 @@
             html += '<div class="fin-gloss-panel" id="drawer-fin-glossary" hidden></div>';
             if (hasAnn || hasQtr) {
               html += '<div class="fin-stmt-wrap" id="drawer-fin-stmt-body"></div>';
-              html += '<div class="fin-stmt-foot">단위: 매출·영업이익·순이익(억원), 이익률·ROE·부채비율(%), PER·PBR(배) · (E)는 컨센서스 추정</div>';
+              html += '<div class="fin-stmt-foot">' + (IS_US ? "단위: 매출·영업이익·순이익(백만 달러 $M), 이익률·ROE·부채비율(%), PER·PBR(배) · SEC EDGAR 10-K + Naver 해외주식" : "단위: 매출·영업이익·순이익(억원), 이익률·ROE·부채비율(%), PER·PBR(배) · (E)는 컨센서스 추정") + "</div>";
             }
             html += "</div>";
           }
@@ -1046,9 +1126,14 @@
           html += '<div class="check-sec"><h3><span>재무 건전성 근거' + finSub + "</span>" + finBadgeHtml(d) + "</h3>" + renderChecklist(d.fin_checks) + "</div>";
         }
 
-        // 관련 시황·종목 뉴스 (정적 공개판 & 로컬 모두 동작: 브리핑 이슈·기사 대조 + 네이버 종목 뉴스 직결)
+        // 관련 시황·종목 뉴스
+        var usRc = encodeURIComponent(d.reuters_code || d.code);
+        var usYahooSym = encodeURIComponent(String(d.code || "").replace(".", "-"));
+        var newsMoreHref = IS_US
+          ? ("https://m.stock.naver.com/worldstock/stock/" + usRc + "/news")
+          : ("https://finance.naver.com/item/news.naver?code=" + encodeURIComponent(d.code));
         html += '<div class="check-sec" id="drawer-briefing-sec">';
-        html += '<h3><span>📰 관련 시황 · 종목 뉴스</span><a class="drawer-news-more" href="https://finance.naver.com/item/news.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버 종목 뉴스 ↗</a></h3>';
+        html += '<h3><span>📰 관련 시황 · 종목 뉴스</span><a class="drawer-news-more" href="' + newsMoreHref + '" target="_blank" rel="noopener noreferrer">' + (IS_US ? "네이버 해외뉴스 ↗" : "네이버 종목 뉴스 ↗") + "</a></h3>";
         html += '<div id="drawer-briefing-match" class="muted" style="font-size:var(--fs-xs);">오늘 브리핑·이슈 연관 기사 대조 중…</div>';
         html += "</div>";
 
@@ -1057,13 +1142,26 @@
           html += '<div class="check-sec"><h3><span>실시간 종목 최신 뉴스</span></h3><div id="drawer-news" class="muted" style="font-size:var(--fs-xs);">조회 중…</div></div>';
         }
 
-        // P0-9: Replace /order deeplink with stock info (/overview) link + TradingView direct chart link
+        // P0-9: External links (KR vs US)
         html += '<div class="ext-links">';
-        html += '<a href="https://kr.tradingview.com/chart/?symbol=KRX:' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">트레이딩뷰 차트 ↗</a>';
-        html += '<a href="https://finance.naver.com/item/news.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버 뉴스 ↗</a>';
-        html += '<a href="https://tossinvest.com/stocks/A' + encodeURIComponent(d.code) + '/overview" target="_blank" rel="noopener noreferrer">토스증권 종목정보 ↗</a>';
-        html += '<a href="https://finance.naver.com/item/main.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버증권 ↗</a>';
-        html += '<a href="https://dart.fss.or.kr/dsab007/main.do?option=corp" target="_blank" rel="noopener noreferrer">DART 공시 ↗</a>';
+        var tvUrl = IS_US
+          ? ("https://kr.tradingview.com/chart/?symbol=" + tvSymbolFor(d))
+          : ("https://kr.tradingview.com/chart/?symbol=KRX:" + encodeURIComponent(d.code));
+        html += '<a href="' + tvUrl + '" target="_blank" rel="noopener noreferrer">트레이딩뷰 차트 ↗</a>';
+        if (IS_US) {
+          var secUrl = d.cik
+            ? ("https://www.sec.gov/edgar/browse/?CIK=" + encodeURIComponent(d.cik))
+            : ("https://www.sec.gov/edgar/searchedgar/companysearch");
+          html += '<a href="' + secUrl + '" target="_blank" rel="noopener noreferrer">SEC 공시 ↗</a>';
+          html += '<a href="https://finance.yahoo.com/quote/' + usYahooSym + '" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a>';
+          html += '<a href="https://finviz.com/quote.ashx?t=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">Finviz ↗</a>';
+          html += '<a href="https://m.stock.naver.com/worldstock/stock/' + usRc + '/total" target="_blank" rel="noopener noreferrer">네이버 해외주식 ↗</a>';
+        } else {
+          html += '<a href="https://finance.naver.com/item/news.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버 뉴스 ↗</a>';
+          html += '<a href="https://tossinvest.com/stocks/A' + encodeURIComponent(d.code) + '/overview" target="_blank" rel="noopener noreferrer">토스증권 종목정보 ↗</a>';
+          html += '<a href="https://finance.naver.com/item/main.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버증권 ↗</a>';
+          html += '<a href="https://dart.fss.or.kr/dsab007/main.do?option=corp" target="_blank" rel="noopener noreferrer">DART 공시 ↗</a>';
+        }
         html += "</div>";
 
         html += '<p class="muted" style="margin-top:16px;font-size:var(--fs-3xs);">기준일: ' + escapeHtml(d.as_of || "-") + " · 관측 봉 수: " + fmtInt(d.bars_count) + "봉 · 본 화면은 교육·참고 정보이며 <b>투자 권유가 아닙니다.</b></p>";
@@ -1140,8 +1238,8 @@
             "부채비율": { title: "부채비율 (총부채 ÷ 자기자본)", desc: "자기자본 대비 차입금·매입채무 등 총부채의 비율(%)입니다.", tip: "업종 평균 대비 과도한지 확인하세요. 200% 초과는 부담 주의, 음수(-)는 자본잠식 신호입니다." },
             "PER": { title: "PER (주가수익비율)", desc: "현재 주가가 주당순이익(EPS)의 몇 배인지 나타내는 대표적인 상대가치 지표입니다.", tip: "업종 평균·과거 추이와 비교해 주가 수준을 가늠하며, 최근 적자(EPS 음수) 기업은 미산출입니다." },
             "PBR": { title: "PBR (주가순자산비율)", desc: "현재 주가가 주당 장부상 순자산(BPS)의 몇 배인지 나타냅니다.", tip: "장부 가치는 실제 청산가치와 다를 수 있으므로, 1배 미만이라도 ROE·수익성과 함께 판단하세요." },
-            "EPS": { title: "EPS (주당순이익)", desc: "최근 결산(또는 직전 4분기 합산) 지배주주 귀속 순이익을 가중평균주식수로 나눈 1주당 이익(원)입니다.", tip: "음수(-)면 최근 적자 상태이며, 꾸준히 증가할수록 이익 체력이 개선됨을 뜻합니다." },
-            "BPS": { title: "BPS (주당순자산)", desc: "지배주주 지분 순자산을 자기주식 제외 유통주식수로 나눈 1주당 장부상 자산 가치(원)입니다.", tip: "현재 주가와 비교해 자산 대비 주가 수준(PBR = 주가 ÷ BPS)을 판단하는 기준이 됩니다." },
+            "EPS": { title: "EPS (주당순이익)", desc: "최근 결산(또는 직전 4분기 합산) 지배주주 귀속 순이익을 가중평균주식수로 나눈 1주당 이익(" + (IS_US ? "달러 $" : "원") + ")입니다.", tip: "음수(-)면 최근 적자 상태이며, 꾸준히 증가할수록 이익 체력이 개선됨을 뜻합니다." },
+            "BPS": { title: "BPS (주당순자산)", desc: "지배주주 지분 순자산을 자기주식 제외 유통주식수로 나눈 1주당 장부상 자산 가치(" + (IS_US ? "달러 $" : "원") + ")입니다.", tip: "현재 주가와 비교해 자산 대비 주가 수준(PBR = 주가 ÷ BPS)을 판단하는 기준이 됩니다." },
             "배당률": { title: "배당수익률", desc: "현재 주가 기준 예상 시가배당률(현재 밸류) 또는 결산기 말 주가 기준 배당수익률(연간 지표)입니다.", tip: "0.00%는 무배당이거나 소수점 반올림으로 0%에 가까운 경우이며, 배당 지속성을 함께 보세요." },
             "외인비율": { title: "외국인 지분율", desc: "전체 상장주식 중 외국인 투자자가 보유한 비중(%)입니다.", tip: "외국인 수급이 중요한 대형·주도주에서 보유 비중 추이를 참고합니다." },
           };
@@ -1296,7 +1394,7 @@
           if (!IS_STATIC) {
             delete chartCache[tf];
             var pChart = fetchJson(
-              "/api/stock/" + encodeURIComponent(d.code) + "/chart?tf=" + encodeURIComponent(tf) + "&t=" + ts,
+              API_PREFIX + "/stock/" + encodeURIComponent(d.code) + "/chart?tf=" + encodeURIComponent(tf) + "&t=" + ts,
               Object.assign({ cache: "no-store" }, ctrl ? { signal: ctrl.signal } : {})
             ).then(function (cr) {
               if (reqId !== chartReqSeq || activeDrawerCode !== d.code) return null;
@@ -1314,7 +1412,7 @@
                   var pEl = document.getElementById("drawer-price-val");
                   var cEl = document.getElementById("drawer-chg1d-val");
                   var mEl = document.getElementById("drawer-price-meta");
-                  if (pEl && lb.c) pEl.textContent = fmtInt(lb.c) + "원";
+                  if (pEl && lb.c) pEl.textContent = fmtPrice(lb.c, true);
                   if (cEl) {
                     if (isJumpHold) {
                       cEl.textContent = "1일 보류";
@@ -1343,7 +1441,7 @@
               return null;
             }).catch(function () { return null; });
 
-            var pNews = fetchJson("/api/stock/" + encodeURIComponent(d.code) + "/news?t=" + ts, { cache: "no-store" })
+            var pNews = fetchJson(API_PREFIX + "/stock/" + encodeURIComponent(d.code) + "/news?t=" + ts, { cache: "no-store" })
               .then(function (nr) {
                 if (activeDrawerCode !== d.code) return;
                 var box = document.getElementById("drawer-news");
@@ -1351,12 +1449,12 @@
                 var items = (nr && nr.items) || [];
                 if (!items.length) return;
                 box.innerHTML = '<ul class="news-list">' + items.map(function (n) {
-                  return '<li class="news-item"><a href="' + escapeHtml(safeHttpUrl(n.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.title) + '</a><div class="news-meta"><span>' + escapeHtml(n.press) + "</span><span>" + escapeHtml(n.published) + "</span></div></li>";
+                  return '<li class="news-item"><a href="' + escapeHtml(safeHttpUrl(n.url || n.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.title) + '</a><div class="news-meta"><span>' + escapeHtml(n.press || n.source || "") + "</span><span>" + escapeHtml(n.published || "") + "</span></div></li>";
                 }).join("") + "</ul>";
               })
               .catch(function () {});
 
-            var pMacro = fetchJson("/api/live-macro?t=" + ts, { cache: "no-store" })
+            var pMacro = fetchJson(API_PREFIX + "/live-macro?t=" + ts, { cache: "no-store" })
               .then(function (m) {
                 if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
                   applyLiveMacroDom(m);
@@ -1376,7 +1474,7 @@
             manualRefreshInFlight += 1;
             var bkt = detailBucket(d.code);
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
-            var pFresh = fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
+            var pFresh = fetchJson(API_PREFIX + "/snapshot.json?t=" + ts, { cache: "no-store" })
               .then(function (snap) {
                 if (!hasValidSnapshotTag(snap)) throw new Error("invalid snapshot");
                 var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
@@ -1385,9 +1483,9 @@
                 var cmdkOpen0 = Boolean(cmdkEl && !cmdkEl.hidden);
                 // Codex 6.3 R8 P1-1: Always include list-dependent screener tabs (all/watchlist/surge-ETF/ETN) even if an earlier initial list load was aborted mid-flight!
                 var needIdx0 = Boolean(state.allStocks || allStocksInFlightCount > 0 || cmdkOpen0 || screenerTabNeedsAllStocks());
-                var pShard = fetchJson("/api/details/" + bkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" });
+                var pShard = fetchJson(API_PREFIX + "/details/" + bkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" });
                 var pIdx = needIdx0
-                  ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
+                  ? fetchJson(API_PREFIX + "/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
                   : Promise.resolve(null);
                 return Promise.all([pShard, pIdx]).then(function (pair) {
                   var map = pair[0];
@@ -1404,7 +1502,7 @@
                     screenerTabNeedsAllStocks()
                   );
                   var pFinalIdx = needLateIdx
-                    ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
+                    ? fetchJson(API_PREFIX + "/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" })
                     : Promise.resolve(idxRes);
                   return pFinalIdx.then(function (finalIdx) {
                     if (myEpoch !== refreshEpoch || activeDrawerCode !== d.code) return null;
@@ -1529,7 +1627,7 @@
             var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
             chartAbort = ctrl;
             fetchJson(
-              "/api/stock/" + encodeURIComponent(d.code) + "/chart?tf=" + encodeURIComponent(tf),
+              API_PREFIX + "/stock/" + encodeURIComponent(d.code) + "/chart?tf=" + encodeURIComponent(tf),
               ctrl ? { signal: ctrl.signal } : undefined
             )
               .then(function (cr) {
@@ -1630,7 +1728,9 @@
               mBox.innerHTML =
                 '<div class="drawer-match-empty">오늘 아침 전체 시황 브리핑(거시·5대 주요 이슈)에는 <b>' +
                 escapeHtml(nm) +
-                "</b> 개별 기사가 수록되지 않았습니다. 개별 공시·급등 사유는 위 <b>네이버 종목 뉴스 ↗</b> 또는 하단 DART 공시에서 바로 확인하세요.</div>";
+                (IS_US
+                  ? "</b> 개별 기사가 수록되지 않았습니다. 개별 실적·공시·급등 사유는 하단 <b>Yahoo Finance ↗</b> 또는 <b>SEC 공시 ↗</b>에서 바로 확인하세요.</div>"
+                  : "</b> 개별 기사가 수록되지 않았습니다. 개별 공시·급등 사유는 위 <b>네이버 종목 뉴스 ↗</b> 또는 하단 DART 공시에서 바로 확인하세요.</div>");
               return;
             }
 
@@ -1665,23 +1765,25 @@
             if (thisDrawerReq !== drawerReqSeq) return;
             var mBox = document.getElementById("drawer-briefing-match");
             if (mBox) {
-              mBox.innerHTML = '<div class="drawer-match-empty">개별 종목 기사와 공시는 위 <b>네이버 종목 뉴스 ↗</b> 또는 하단 DART 링크에서 바로 확인하세요.</div>';
+              mBox.innerHTML = IS_US
+                ? '<div class="drawer-match-empty">개별 종목 기사와 공시는 하단 <b>Yahoo Finance ↗</b> 또는 <b>SEC 공시 ↗</b>에서 바로 확인하세요.</div>'
+                : '<div class="drawer-match-empty">개별 종목 기사와 공시는 위 <b>네이버 종목 뉴스 ↗</b> 또는 하단 DART 링크에서 바로 확인하세요.</div>';
             }
           });
 
         if (!IS_STATIC) {
-          fetchJson("/api/stock/" + encodeURIComponent(d.code) + "/news")
+          fetchJson(API_PREFIX + "/stock/" + encodeURIComponent(d.code) + "/news")
             .then(function (nr) {
               if (thisDrawerReq !== drawerReqSeq) return;
               var box = document.getElementById("drawer-news");
               if (!box) return;
               var items = nr.items || [];
               if (!items.length) {
-                box.textContent = "최근 종목 뉴스가 없습니다. 위 네이버증권·토스증권 링크에서 확인하세요.";
+                box.textContent = IS_US ? "최근 종목 뉴스가 없습니다. 위 네이버 해외뉴스·Yahoo Finance 링크에서 확인하세요." : "최근 종목 뉴스가 없습니다. 위 네이버증권·토스증권 링크에서 확인하세요.";
                 return;
               }
               box.innerHTML = '<ul class="news-list">' + items.map(function (n) {
-                return '<li class="news-item"><a href="' + escapeHtml(safeHttpUrl(n.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.title) + '</a><div class="news-meta"><span>' + escapeHtml(n.press) + "</span><span>" + escapeHtml(n.published) + "</span></div></li>";
+                return '<li class="news-item"><a href="' + escapeHtml(safeHttpUrl(n.url || n.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.title) + '</a><div class="news-meta"><span>' + escapeHtml(n.press || n.source || "") + "</span><span>" + escapeHtml(n.published || "") + "</span></div></li>";
               }).join("") + "</ul>";
             })
             .catch(function () {
@@ -1760,7 +1862,7 @@
   var briefingCache = {};
   function getBriefingUrl() {
     var root = document.getElementById("comic-root");
-    return (root && root.getAttribute("data-briefing-url")) || "/api/briefing.json";
+    return (root && root.getAttribute("data-briefing-url")) || (API_PREFIX + "/briefing.json");
   }
 
   function ensureBriefing() {
@@ -1931,7 +2033,7 @@
       if (state.minRebound > 0 && Number(x.rebound_score || 0) < state.minRebound) return false;
       if (state.minFin > 0 && Number(x.fin_score || 0) < state.minFin) return false;
       if (q) {
-        var hay = (x.name + " " + x.code + " " + (x.sector || "") + " " + (x.products || "")).toLowerCase();
+        var hay = (x.name + " " + (x.name_en || "") + " " + x.code + " " + (x.sector || "") + " " + (x.products || "")).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -1948,8 +2050,12 @@
       }
       var va = a[k], vb = b[k];
       if (k === "median_tval20_eok") {
-        va = (a.median_tval20_eok !== undefined && a.median_tval20_eok !== null) ? Number(a.median_tval20_eok) : ((Number(a.median_tval20) || 0) / 1e8);
-        vb = (b.median_tval20_eok !== undefined && b.median_tval20_eok !== null) ? Number(b.median_tval20_eok) : ((Number(b.median_tval20) || 0) / 1e8);
+        va = IS_US
+          ? ((a.median_tval20_m !== undefined && a.median_tval20_m !== null) ? Number(a.median_tval20_m) : ((Number(a.median_tval20) || 0) / 1e6))
+          : ((a.median_tval20_eok !== undefined && a.median_tval20_eok !== null) ? Number(a.median_tval20_eok) : ((Number(a.median_tval20) || 0) / 1e8));
+        vb = IS_US
+          ? ((b.median_tval20_m !== undefined && b.median_tval20_m !== null) ? Number(b.median_tval20_m) : ((Number(b.median_tval20) || 0) / 1e6))
+          : ((b.median_tval20_eok !== undefined && b.median_tval20_eok !== null) ? Number(b.median_tval20_eok) : ((Number(b.median_tval20) || 0) / 1e8));
         return (va - vb) * dir;
       }
       // Push held/missing numeric metrics (e.g. ret_1w=null on price-discontinuity stocks) cleanly to the bottom
@@ -2078,11 +2184,12 @@
           ? surgeAllRows
           : surgeAllRows.filter(function (x) { return x.market === state.market; });
         var sCnt = fmtInt(surgeMktRows.length);
-        var mktLbl = state.market === "ALL" ? "코스피·코스닥" : state.market;
+        var mktLbl = state.market === "ALL" ? (IS_US ? "NASDAQ·NYSE" : "코스피·코스닥") : state.market;
         var isEtpMkt = state.market === "ETF" || state.market === "ETN";
+        var minTvLbl = IS_US ? "$5M↑" : "5억↑";
         var noteTxt = isEtpMkt
-          ? ("🔥 추정 거래대금 5억↑ " + state.market + " 중 1주 +8%↑ 강세 종목 · 클릭 시 과열 진단·차트 확인")
-          : ("🔥 추정 거래대금 5억↑ " + mktLbl + " 중 1주 +" + thr + "%↑ (전체 " + sCnt + "종목) · 급등 제외 자동 해제");
+          ? ("🔥 추정 거래대금 " + minTvLbl + " " + state.market + " 중 1주 +8%↑ 강세 종목 · 클릭 시 과열 진단·차트 확인")
+          : ("🔥 추정 거래대금 " + minTvLbl + " " + mktLbl + " 중 1주 +" + thr + "%↑ (전체 " + sCnt + "종목) · 급등 제외 자동 해제");
         var sortOpts = [
           ["ret_1w", "1주 수익률순"],
           ["median_tval20_eok", "거래대금순"],
@@ -2266,8 +2373,13 @@
           var r1wDisp = isHeldRow ? "보류" : fmtPct(x.ret_1w, true, 0);
           var surgeExtra = "";
           if (state.tab === "surge") {
-            var tvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
-            surgeExtra = " · 대금 " + fmtInt(Math.round(tvE)) + "억";
+            if (IS_US) {
+              var tvM = x.median_tval20_m !== undefined ? Number(x.median_tval20_m) : ((Number(x.median_tval20) || 0) / 1e6);
+              surgeExtra = " · 대금 $" + fmtInt(Math.round(tvM)) + "M";
+            } else {
+              var tvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
+              surgeExtra = " · 대금 " + fmtInt(Math.round(tvE)) + "억";
+            }
             if (x.rsi14 !== null && x.rsi14 !== undefined && Number(x.rsi14) >= 70) {
               surgeExtra += " · RSI " + Math.round(Number(x.rsi14));
             }
@@ -2291,7 +2403,7 @@
               "</td>" +
               '<td class="num col-score">' + finBadgeHtml(x) + "</td>" +
               '<td class="num col-score">' + rebBadgeHtml(x) + "</td>" +
-              '<td class="num" style="font-weight:650;">' + fmtInt(x.close) + "</td>" +
+              '<td class="num" style="font-weight:650;">' + fmtPrice(x.close, false) + "</td>" +
               '<td class="num ' + ddClass(x.dd_5y) + '">' + fmtPct(x.dd_5y, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_1y) + '">' + fmtPct(x.dd_1y, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_6m) + '">' + fmtPct(x.dd_6m, false, 0) + "</td>" +
@@ -2312,8 +2424,13 @@
           var cardR1wDisp = cardHeld ? "보류" : fmtPct(x.ret_1w, true, 1);
           var cardSurgeExtra = "";
           if (state.tab === "surge") {
-            var cTvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
-            cardSurgeExtra = " · 대금 " + fmtInt(Math.round(cTvE)) + "억";
+            if (IS_US) {
+              var cTvM = x.median_tval20_m !== undefined ? Number(x.median_tval20_m) : ((Number(x.median_tval20) || 0) / 1e6);
+              cardSurgeExtra = " · 대금 $" + fmtInt(Math.round(cTvM)) + "M";
+            } else {
+              var cTvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
+              cardSurgeExtra = " · 대금 " + fmtInt(Math.round(cTvE)) + "억";
+            }
             if (x.rsi14 !== null && x.rsi14 !== undefined && Number(x.rsi14) >= 70) {
               cardSurgeExtra += " · RSI " + Math.round(Number(x.rsi14));
             }
@@ -2336,7 +2453,7 @@
                   cardProdHtml +
                 "</div>" +
                 '<div class="sc-price-box">' +
-                  '<div class="sc-close">' + fmtInt(x.close) + "원</div>" +
+                  '<div class="sc-close">' + fmtPrice(x.close, true) + "</div>" +
                   '<div class="mono ' + r1wCls + '" style="font-size:12px;font-weight:650;">1주 ' + cardR1wDisp + "</div>" +
                 "</div>" +
               "</div>" +
@@ -2721,7 +2838,7 @@
       ensureSnapshot().then(function () {
         if (!state.releaseTag) throw new Error("snapshot-generation-unavailable");
         return Promise.all([
-          state.palette ? Promise.resolve(state.palette) : fetchJson("/api/palette.json" + releaseQuery(0)).then(function (d) { state.palette = d.items || []; return state.palette; }).catch(function () { return state.palette || []; }),
+          state.palette ? Promise.resolve(state.palette) : fetchJson(API_PREFIX + "/palette.json" + releaseQuery(0)).then(function (d) { state.palette = d.items || []; return state.palette; }).catch(function () { return state.palette || []; }),
           ensureAllStocks(),
         ]);
       }).then(function () {
@@ -2759,7 +2876,7 @@
         var hits = [];
         (state.allStocks || []).forEach(function (st) {
           if (hits.length >= 16) return;
-          if (st.name.toLowerCase().indexOf(q) >= 0 || st.code.toLowerCase().indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0 || (st.products || "").toLowerCase().indexOf(q) >= 0) {
+          if (st.name.toLowerCase().indexOf(q) >= 0 || (st.name_en || "").toLowerCase().indexOf(q) >= 0 || st.code.toLowerCase().indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0 || (st.products || "").toLowerCase().indexOf(q) >= 0) {
             hits.push(st);
           }
         });
@@ -2771,7 +2888,7 @@
               '<li><button type="button" data-open-code="' + escapeHtml(st.code) + '">' +
                 '<span><b>' + escapeHtml(st.name) + "</b> " + badgesHtml(st) +
                 ' <span class="mono muted" style="font-size:12px;">' + escapeHtml(st.code) + " · " + escapeHtml(st.market) + "</span></span>" +
-                '<span class="mono" style="font-size:12.5px;">' + fmtInt(st.close) + "원 · " + (st.has_price_discontinuity ? "기술 보류" : ("기술 " + st.rebound_score + "/5")) + "</span>" +
+                '<span class="mono" style="font-size:12.5px;">' + fmtPrice(st.close, true) + " · " + (st.has_price_discontinuity ? "기술 보류" : ("기술 " + st.rebound_score + "/5")) + "</span>" +
               "</button></li>"
             );
           }).join("");
@@ -2941,7 +3058,7 @@
         refBtn.disabled = true;
         var lab = refBtn.querySelector(".refresh-label");
         if (lab) lab.textContent = "수집 중…";
-        fetch("/api/refresh", {
+        fetch(API_PREFIX + "/refresh", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ fast: false }),
@@ -2993,12 +3110,8 @@
     if (updEl && macro.updated_at) updEl.textContent = macro.updated_at;
 
     macro.indices.forEach(function (idx) {
-      var valStr = "—";
-      if (idx.close !== null && idx.close !== undefined) {
-        valStr = idx.unit === "pt"
-          ? Number(idx.close).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-          : Number(idx.close).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      }
+      var valStr = fmtMacroNum(idx.close, idx.unit, false);
+      var miniValStr = fmtMacroNum(idx.close, idx.unit, true);
       var chgStr = fmtPct(idx.change_pct, true, 2);
 
       // 1) Top ticker strip (all 4 pages)
@@ -3031,7 +3144,7 @@
         var mchEl = mini.querySelector("[data-live-chg]");
         var msEl = mini.querySelector("[data-live-sess]");
         var moEl = mini.querySelector("[data-live-obs]");
-        if (mcEl) mcEl.textContent = idx.close !== null && idx.close !== undefined ? (idx.unit === "pt" ? valStr : valStr + "원") : "—";
+        if (mcEl) mcEl.textContent = miniValStr;
         if (mchEl) { mchEl.textContent = chgStr; applyDirectionClass(mchEl, idx.change_pct); }
         if (msEl && idx.session) msEl.textContent = idx.session;
         if (moEl && idx.observed_at) moEl.textContent = idx.observed_at;
@@ -3129,7 +3242,7 @@
     }
     var ts = Date.now();
     // 1) Fetch 60s edge-cached 1-minute live macro/breadth (never overwrite UI on 503/0-valid outage!)
-    var pMacro = fetchJson("/api/live-macro?t=" + ts, { cache: "no-store" })
+    var pMacro = fetchJson(API_PREFIX + "/live-macro?t=" + ts, { cache: "no-store" })
       .then(function (m) {
         if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
           applyLiveMacroDom(m);
@@ -3144,7 +3257,7 @@
       ? (function () {
           var myEpoch = ++refreshEpoch;
           manualRefreshInFlight += 1;
-          return fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
+          return fetchJson(API_PREFIX + "/snapshot.json?t=" + ts, { cache: "no-store" })
             .then(function (snap) {
               if (!hasValidSnapshotTag(snap)) throw new Error("invalid snapshot");
               var nextStrict = Boolean(snap && snap.meta && snap.meta.release_tag);
@@ -3157,7 +3270,7 @@
               var openBkt = (openCode && IS_STATIC) ? detailBucket(openCode) : null;
 
               var pIdx = needAll
-                ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idxData) {
+                ? fetchJson(API_PREFIX + "/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idxData) {
                     if (!isValidStocksPayload(idxData, snap, nextTag)) {
                       throw new Error("stocks generation or completeness mismatch");
                     }
@@ -3166,7 +3279,7 @@
                 : Promise.resolve(null);
 
               var pDrawerShard = openBkt
-                ? fetchJson("/api/details/" + openBkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (map) {
+                ? fetchJson(API_PREFIX + "/details/" + openBkt + ".json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (map) {
                     var item = map && map[openCode];
                     if (!item || !isPayloadTagCompatible(item.release_tag, nextTag)) {
                       throw new Error("detail generation mismatch");
@@ -3187,7 +3300,7 @@
                   screenerTabNeedsAllStocks()
                 );
                 var pFinalIdx = needLateIdx
-                  ? fetchJson("/api/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idx2) {
+                  ? fetchJson(API_PREFIX + "/stocks.json" + releaseQueryFor(nextTag, ts), { cache: "no-store" }).then(function (idx2) {
                       if (!isValidStocksPayload(idx2, snap, nextTag)) {
                         throw new Error("stocks late generation or completeness mismatch");
                       }
@@ -3987,8 +4100,12 @@
           if (!list.length) return;
           if (mode === "tval") {
             list.sort(function (a, b) {
-              var va = a.median_tval20_eok !== undefined ? Number(a.median_tval20_eok) : ((Number(a.median_tval20) || 0) / 1e8);
-              var vb = b.median_tval20_eok !== undefined ? Number(b.median_tval20_eok) : ((Number(b.median_tval20) || 0) / 1e8);
+              var va = IS_US
+                ? (a.median_tval20_m !== undefined ? Number(a.median_tval20_m) : ((Number(a.median_tval20) || 0) / 1e6))
+                : (a.median_tval20_eok !== undefined ? Number(a.median_tval20_eok) : ((Number(a.median_tval20) || 0) / 1e8));
+              var vb = IS_US
+                ? (b.median_tval20_m !== undefined ? Number(b.median_tval20_m) : ((Number(b.median_tval20) || 0) / 1e6))
+                : (b.median_tval20_eok !== undefined ? Number(b.median_tval20_eok) : ((Number(b.median_tval20) || 0) / 1e8));
               return (vb - va) || (Number(b.ret_1w || 0) - Number(a.ret_1w || 0));
             });
           } else {
@@ -3997,7 +4114,9 @@
             });
           }
           grid.innerHTML = list.slice(0, 10).map(function (x, i) {
-            var tvEok = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
+            var tvTxt = IS_US
+              ? ("$" + fmtInt(Math.round(x.median_tval20_m !== undefined ? Number(x.median_tval20_m) : ((Number(x.median_tval20) || 0) / 1e6))) + "M")
+              : (fmtInt(Math.round(x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8))) + "억");
             var chgCls = x.change_1d > 0 ? "up" : (x.change_1d < 0 ? "down" : "muted");
             var tags = "";
             if (x.is_confirmed) tags += '<span title="기술 조건 5/5 충족">⭐</span>';
@@ -4013,13 +4132,13 @@
                       '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button>" +
                       tags +
                     "</div>" +
-                    '<div class="st-sub">' + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + " · 대금 " + fmtInt(Math.round(tvEok)) + "억</div>" +
+                    '<div class="st-sub">' + (IS_US ? (escapeHtml(x.code) + " · ") : "") + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + " · 대금 " + tvTxt + "</div>" +
                   "</div>" +
                 "</div>" +
                 '<div class="surge-card-right">' +
                   '<span class="surge-ret-pill mono up">' + fmtPct(x.ret_1w, true, 1) + "</span>" +
                   '<div class="surge-sub-num mono">' +
-                    "<span>" + fmtInt(x.close) + "원</span>" +
+                    "<span>" + fmtPrice(x.close, true) + "</span>" +
                     '<span class="' + chgCls + '">' + fmtPct(x.change_1d, true, 1) + "</span>" +
                   "</div>" +
                 "</div>" +
@@ -4052,7 +4171,7 @@
       runPublicRefresh(false);
     } else if (document.getElementById("macro-updated-at")) {
       // Local Flask server (127.0.0.1:5380) also serves 60s-cached /api/live-macro: refresh once on load
-      fetchJson("/api/live-macro?t=" + Date.now(), { cache: "no-store" })
+      fetchJson(API_PREFIX + "/live-macro?t=" + Date.now(), { cache: "no-store" })
         .then(function (m) {
           if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
             applyLiveMacroDom(m);

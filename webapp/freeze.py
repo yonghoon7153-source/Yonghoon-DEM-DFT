@@ -26,8 +26,10 @@ if str(HERE) not in sys.path:
 
 import app as A  # noqa: E402
 import content as C  # noqa: E402
+import us_content as UC  # noqa: E402
 from krx_desk import news_youtube  # noqa: E402
 from krx_desk.config import COMICS_DIR, LATEST_DIR  # noqa: E402
+from us_desk.config import COMICS_DIR as US_COMICS_DIR  # noqa: E402
 
 DIST = HERE / "dist"
 STAGING = HERE / ".dist_staging"
@@ -39,6 +41,13 @@ ROUTES = {
     "/comic": "comic.html",
     "/guide": "guide.html",
     "/faq": "faq.html",
+}
+
+US_ROUTES = {
+    "/us/": "us/index.html",
+    "/us/screener": "us/screener.html",
+    "/us/comic": "us/comic.html",
+    "/us/guide": "us/guide.html",
 }
 
 API_EXPORTS = (
@@ -79,6 +88,9 @@ def headers_file(csp: str) -> str:
         "  Cache-Control: public, max-age=300\n"
         "  Cross-Origin-Resource-Policy: same-origin\n"
         "/comics/*\n"
+        "  Cache-Control: public, max-age=300, must-revalidate\n"
+        "  Cross-Origin-Resource-Policy: same-origin\n"
+        "/us/comics/*\n"
         "  Cache-Control: public, max-age=300, must-revalidate\n"
         "  Cross-Origin-Resource-Policy: same-origin\n"
     )
@@ -291,6 +303,63 @@ def build_dist() -> Path:
                         (dst_comics / item.name).mkdir(parents=True, exist_ok=True)
                         shutil.copy2(src_img, dst_comics / item.name / ext)
 
+        # ── US Market Desk (/us/* + /api/us/* + 64 shards + /us/comics/*) ──
+        for us_route, us_rel_out in US_ROUTES.items():
+            r_us = client.get(us_route)
+            if r_us.status_code != 200:
+                raise SystemExit(f"{us_route} -> HTTP {r_us.status_code}")
+            out_p = STAGING / us_rel_out
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_bytes(r_us.data)
+
+        us_api_dir = api_dir / "us"
+        us_api_dir.mkdir(parents=True, exist_ok=True)
+        for name in API_EXPORTS:
+            r_uapi = client.get(f"/api/us/{name}")
+            if r_uapi.status_code != 200:
+                raise SystemExit(f"/api/us/{name} -> HTTP {r_uapi.status_code}")
+            (us_api_dir / name).write_bytes(r_uapi.data)
+
+        us_rel_dir = UC.active_release_dir()
+        us_src_details = us_rel_dir / "details"
+        us_dst_details = us_api_dir / "details"
+        us_dst_details.mkdir(parents=True, exist_ok=True)
+        if us_src_details.is_dir():
+            for b_idx in range(64):
+                bname = f"{b_idx:02d}.json"
+                sf = us_src_details / bname
+                if sf.exists():
+                    shutil.copy2(sf, us_dst_details / bname)
+
+        us_brief_meta = UC.load_briefing() or {}
+        us_archive = us_brief_meta.get("archive") or []
+        us_brief_dir = us_api_dir / "briefing"
+        us_brief_dir.mkdir(exist_ok=True)
+        for ar in us_archive:
+            dt = str(ar.get("date", "")).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", dt):
+                continue
+            r_uh = client.get(f"/us/comic/{dt}/")
+            if r_uh.status_code == 200:
+                dp = STAGING / "us" / "comic" / dt
+                dp.mkdir(parents=True, exist_ok=True)
+                (dp / "index.html").write_bytes(r_uh.data)
+            r_uj = client.get(f"/api/us/briefing/{dt}.json")
+            if r_uj.status_code == 200:
+                (us_brief_dir / f"{dt}.json").write_bytes(r_uj.data)
+
+        if US_COMICS_DIR.exists():
+            dst_us_comics = STAGING / "us" / "comics"
+            dst_us_comics.mkdir(parents=True, exist_ok=True)
+            for item in US_COMICS_DIR.iterdir():
+                if not item.is_dir() or not re.match(r"^\d{4}-\d{2}-\d{2}$", item.name):
+                    continue
+                for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+                    src_img = item / ext
+                    if src_img.exists():
+                        (dst_us_comics / item.name).mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src_img, dst_us_comics / item.name / ext)
+
         (STAGING / "_headers").write_text(headers_file(csp or "default-src 'self'"), encoding="utf-8")
         (STAGING / "robots.txt").write_text(robots_file(), encoding="utf-8")
 
@@ -306,10 +375,12 @@ def build_dist() -> Path:
             if list(STAGING.rglob(leaked)):
                 raise SystemExit(f"내부 파일 {leaked}이(가) 공개 산출물에 포함되었습니다")
 
-        # Public briefing JSON leak, future-timestamp, & card-source consistency guards!
-        briefing_jsons = [api_dir / "briefing.json"]
+        # Public briefing JSON leak, future-timestamp, & card-source consistency guards (KR + US)!
+        briefing_jsons = [api_dir / "briefing.json", us_api_dir / "briefing.json"]
         if (api_dir / "briefing").is_dir():
             briefing_jsons.extend(sorted((api_dir / "briefing").glob("*.json")))
+        if (us_api_dir / "briefing").is_dir():
+            briefing_jsons.extend(sorted((us_api_dir / "briefing").glob("*.json")))
         for bjson in briefing_jsons:
             if not bjson.exists():
                 continue

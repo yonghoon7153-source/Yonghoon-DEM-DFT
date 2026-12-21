@@ -25,6 +25,7 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Py = Join-Path $Root ".venv\Scripts\python.exe"
 $ComicsDir = Join-Path $Root "data\comics"
+$UsComicsDir = Join-Path $Root "data\us\comics"
 $StatePath = Join-Path $Root "data\auto_sync_publish_state.json"
 $LogDir = Join-Path $Root "data\logs"
 $LogPath = Join-Path $LogDir "auto_sync_publish.log"
@@ -66,6 +67,22 @@ function Get-ActiveReleaseDir {
   return (Join-Path $Root "data\latest")
 }
 
+function Get-UsActiveReleaseDir {
+  $ptrPath = Join-Path $Root "data\us\current_release.json"
+  if (Test-Path $ptrPath -PathType Leaf) {
+    try {
+      $ptr = Get-Content -Path $ptrPath -Raw -Encoding UTF8 | ConvertFrom-Json
+      if (-not [string]::IsNullOrWhiteSpace([string]$ptr.release_dir)) {
+        $cand = Join-Path (Join-Path $Root "data\us\releases") ([string]$ptr.release_dir)
+        if (Test-Path $cand -PathType Container) {
+          return $cand
+        }
+      }
+    } catch {}
+  }
+  return (Join-Path $Root "data\us\latest")
+}
+
 function Load-State {
   $def = [pscustomobject]@{
     synced_fingerprint = ""
@@ -74,6 +91,11 @@ function Load-State {
     published_fingerprint = ""
     published_date = ""
     published_at = ""
+    us_synced_fingerprint = ""
+    us_synced_date = ""
+    us_published_fingerprint = ""
+    us_published_date = ""
+    us_refresh_date = ""
     stale_macro_date = ""
     stale_macro_attempts = 0
     stale_macro_last_epoch = 0
@@ -260,6 +282,55 @@ try {
     }
   }
 
+  # ── 미장(US) ready_for_codex.json & 07:30+ 일일 미장 갱신 감지 (국장과 병렬) ──
+  $usDateStr = $todayStr
+  $usRev = 0
+  $usFp = ""
+  $usReadyValid = $false
+  $needUsPromoteBriefing = $false
+  if (Test-Path $UsComicsDir) {
+    $usTargetReady = $null
+    $usDayDirs = Get-ChildItem -Path $UsComicsDir -Directory |
+      Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}$' } |
+      Sort-Object Name -Descending
+    foreach ($ud in $usDayDirs) {
+      $ucand = Join-Path $ud.FullName "ready_for_codex.json"
+      if (Test-Path $ucand -PathType Leaf) {
+        $usTargetReady = Get-Item $ucand
+        break
+      }
+    }
+    if ($null -ne $usTargetReady) {
+      $uDayDir = $usTargetReady.DirectoryName
+      $uReady = Get-Content -Path $usTargetReady.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+      $usDateStr = [string]$uReady.date
+      $usRev = [int]$uReady.revision
+      $uComicP = Join-Path $uDayDir ([string]$uReady.comic_file)
+      $uBriefP = Join-Path $uDayDir ([string]$uReady.briefing_file)
+      $uExpC = ([string]$uReady.comic_sha256).Trim().ToLower()
+      $uExpB = ([string]$uReady.briefing_sha256).Trim().ToLower()
+      if ($usDateStr -match '^\d{4}-\d{2}-\d{2}$' -and $uExpC -and $uExpB -and (Test-Path $uComicP -PathType Leaf) -and (Test-Path $uBriefP -PathType Leaf)) {
+        $uActC = Get-FileSha256Lower $uComicP
+        $uActB = Get-FileSha256Lower $uBriefP
+        if ($uActC -eq $uExpC -and $uActB -eq $uExpB) {
+          $usFp = "US|$usDateStr|rev$usRev|$uActC|$uActB"
+          $usReadyValid = $true
+          if ($usDateStr -eq $todayStr) {
+            $uActiveBrief = Join-Path (Get-UsActiveReleaseDir) "briefing.json"
+            if ((Test-BriefingAudited $uBriefP $todayStr) -and -not (Test-BriefingAudited $uActiveBrief $todayStr)) {
+              $needUsPromoteBriefing = $true
+            }
+          }
+        }
+      }
+    }
+  }
+
+  $isUsCloseDay = ($now.DayOfWeek -ge [DayOfWeek]::Tuesday -and $now.DayOfWeek -le [DayOfWeek]::Saturday)
+  $needUsDailyRefresh = $isUsCloseDay -and ($hhmm -ge 730) -and ($st.us_refresh_date -ne $todayStr)
+  $needUsSync = $usReadyValid -and ($Force -or ($st.us_synced_fingerprint -ne $usFp))
+  $needUsPublish = ($usReadyValid -and ($Force -or ($st.us_published_fingerprint -ne $usFp))) -or $needUsPromoteBriefing -or $needUsDailyRefresh
+
   $attemptsToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_attempts } else { 0 }
   $minsSinceStale = if ($st.stale_macro_last_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.stale_macro_last_epoch) / 60) } else { 999 }
   $isStaleOpening = Test-StaleOpeningSnapshot
@@ -271,21 +342,64 @@ try {
   $needUnpushedPush = ($unpushedCount -gt 0)
 
   $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
-  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush
+  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush -or $needUsPublish
   $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh
 
-  if (-not $needSync -and -not $needPublish) {
+  if (-not $needSync -and -not $needUsSync -and -not $needPublish) {
     exit 0
   }
 
-  Write-AutoLog "INFO" "실행 조건 감지: date=$dateStr rev=$rev sync=$needSync publish=$needPublish staleMacro=$needStaleMacroRefresh closeRefresh=$needCloseRefresh promoteBriefing=$needPromoteBriefing unpushed=$unpushedCount"
+  Write-AutoLog "INFO" "실행 조건 감지: KR(date=$dateStr rev=$rev sync=$needSync stale=$needStaleMacroRefresh close=$needCloseRefresh) US(date=$usDateStr rev=$usRev sync=$needUsSync daily=$needUsDailyRefresh promote=$needUsPromoteBriefing) unpushed=$unpushedCount"
 
   if ($DryRun) {
-    Write-AutoLog "DRYRUN" "검증 통과. 실행 예정: staleMacro=$needStaleMacroRefresh, closeRefresh=$needCloseRefresh, promoteBriefing=$needPromoteBriefing, sync_drive=$needSync, publish_todaykospi=$needPublish"
+    Write-AutoLog "DRYRUN" "검증 통과. 실행 예정: KR_sync=$needSync, US_sync=$needUsSync, US_daily=$needUsDailyRefresh, publish=$needPublish"
     exit 0
   }
 
   $hadError = $false
+  $usRefreshSucceeded = $false
+
+  # ── 미장(US) 독립 데이터 갱신·검수 브리핑 승격 (국장과 독립 락으로 병렬 안전 실행) ──
+  if ($needUsDailyRefresh -or $needUsPromoteBriefing) {
+    $usFastArg = if ($needUsDailyRefresh) { @() } else { @("-Fast") }
+    Write-AutoLog "INFO" "미장 배치 실행: scripts\run_us_daily.ps1 $($usFastArg -join ' ')"
+    $usExit = 1
+    try {
+      & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_us_daily.ps1") @usFastArg
+      $usExit = $LASTEXITCODE
+    } catch {
+      Write-AutoLog "ERROR" "run_us_daily.ps1 예외: $($_.Exception.Message)"
+      $usExit = 1
+    }
+    if ($usExit -eq 0) {
+      $usRefreshSucceeded = $true
+      if ($needUsDailyRefresh) { $st.us_refresh_date = $todayStr }
+      Save-State $st
+      Write-AutoLog "OK" "미장 배치 완료"
+    } elseif ($usExit -ne 2) {
+      $hadError = $true
+      Write-AutoLog "ERROR" "run_us_daily.ps1 실패 (exit $usExit) — 다음 주기에 자동 재시도"
+    }
+  }
+
+  if ($needUsSync) {
+    Write-AutoLog "INFO" "미장 Google Drive 동기화 시작: scripts\sync_drive.py --market us --date $usDateStr"
+    try {
+      & $Py (Join-Path $PSScriptRoot "sync_drive.py") --market us --date $usDateStr
+      if ($LASTEXITCODE -eq 0) {
+        $st.us_synced_fingerprint = $usFp
+        $st.us_synced_date = $usDateStr
+        Save-State $st
+        Write-AutoLog "OK" "미장 Google Drive 동기화 완료 ($usDateStr rev=$usRev)"
+      } else {
+        $hadError = $true
+        Write-AutoLog "ERROR" "미장 Google Drive 동기화 실패 (exit $LASTEXITCODE)"
+      }
+    } catch {
+      $hadError = $true
+      Write-AutoLog "ERROR" "미장 sync_drive.py 예외: $($_.Exception.Message)"
+    }
+  }
 
   $refreshSucceeded = $false
   # Full incremental run_daily for opening-second zero snapshot OR after-close official closing snapshot
@@ -377,7 +491,7 @@ try {
   }
 
   # run_daily가 실패했을 때는 기존 구버전을 마감 확정본으로 오배포하지 않도록 중단 (별도 미전송/만화 배포 조건만 있으면 유지)
-  $shouldPublishNow = $refreshSucceeded -or ($needContentPublish -and (-not $needPromoteBriefing))
+  $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or ($needContentPublish -and (-not $needPromoteBriefing) -and (-not $needUsPromoteBriefing))
   if ($shouldPublishNow) {
     $msg = if ($needCloseRefresh -and $refreshSucceeded) {
       "deploy(todaykospi): market close snapshot ($todayStr)"
@@ -399,6 +513,10 @@ try {
       if ($readyValid) {
         $st.published_fingerprint = $fp
         $st.published_date = $dateStr
+      }
+      if ($usReadyValid) {
+        $st.us_published_fingerprint = $usFp
+        $st.us_published_date = $usDateStr
       }
       if (($st.close_refresh_date -eq $todayStr) -and ($needCloseRefresh -or $needClosePublish)) {
         $st.close_published_date = $todayStr

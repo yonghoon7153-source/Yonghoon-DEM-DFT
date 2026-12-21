@@ -6,29 +6,29 @@
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="same-origin">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>{% if title %}{{ title }} — {% endif %}국장 반등 데스크</title>
+<title>{% if title %}{{ title }} — {% endif %}{{ desk_brand_title }}</title>
 <meta name="description" content="{{ og_description or og_default_description }}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="국장 반등 데스크">
+<meta property="og:site_name" content="{{ desk_brand_title }}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="{{ og_title or ((title ~ ' — 국장 반등 데스크') if title else '국장 반등 데스크') }}">
+<meta property="og:title" content="{{ og_title or ((title ~ ' — ' ~ desk_brand_title) if title else desk_brand_title) }}">
 <meta property="og:description" content="{{ og_description or og_default_description }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:image" content="{{ og_image_url }}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="국장 반등 데스크 — 코스피·코스닥 지수, 업종 히트맵, AI 핫이슈 및 6컷 시황 웹툰 모닝 브리핑">
+<meta property="og:image:alt" content="{{ desk_og_alt }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ og_title or ((title ~ ' — 국장 반등 데스크') if title else '국장 반등 데스크') }}">
+<meta name="twitter:title" content="{{ og_title or ((title ~ ' — ' ~ desk_brand_title) if title else desk_brand_title) }}">
 <meta name="twitter:description" content="{{ og_description or og_default_description }}">
 <meta name="twitter:image" content="{{ og_image_url }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ asset_version }}">
 <script src="{{ url_for('static', filename='js/boot.js') }}?v={{ asset_version }}"></script>
 </head>
-<body data-static-build="{{ '1' if is_static_build else '0' }}">
-{# 인라인 SVG 스프라이트 (외부 아이콘 CDN 없음 — lottery-site 패턴) #}
+<body data-static-build="{{ '1' if is_static_build else '0' }}" data-market="{{ market_desk }}" data-api-prefix="{{ api_prefix }}" data-currency="{{ desk_currency }}">
+{# 인라인 SVG 스프라이트 (외부 아이콘 CDN 없음 — strict CSP 준수) #}
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15l3.5-4.5 3 2.5 4-6"/></symbol>
@@ -42,41 +42,43 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 
-{# ── 상단 글로벌·국내 시황 티커 스트립 ── #}
+{# ── 상단 시장 시황 티커 스트립 ── #}
 <div class="ticker-bar" aria-label="주요 시장 지수">
   <div class="ticker-inner">
+    {% set ticker_ids = ('SPX', 'IXIC', 'DJI', 'VIX', 'US10Y') if market_desk == 'us' else none %}
     {% for idx in macro_indices %}
+    {% if not ticker_ids or idx.id in ticker_ids %}
     <div class="tk-pill" data-live-tk="{{ idx.id }}" title="{{ idx.source or '' }} · {{ idx.observed_at or '' }} ({{ idx.session or '' }})">
       <span class="tk-name">{{ idx.name }}</span>
-      <span class="tk-val" data-tk-val>{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}".format(idx.close) }}{% else %}—{% endif %}</span>
+      <span class="tk-val" data-tk-val>{{ idx.close | fmt_macro_val(idx.unit, false) }}</span>
       <span class="tk-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-tk-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</span>
     </div>
+    {% endif %}
     {% endfor %}
     <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · 교육·참고용(지연시세) · 분석 {{ meta.analyzed_count | fmt_int }}종목</span>
   </div>
 </div>
 
-{# ── 토스증권 WTS 스타일 상단 헤더 ── #}
+{# ── 1단: 국장·미장 데스크 전환 헤더 + 유틸리티 바 ── #}
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="/" class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-text">국장<span class="brand-sep" aria-hidden="true">·</span><span class="brand-accent">반등데스크</span></span>
-    </a>
-
-    <nav class="topnav" aria-label="주 메뉴">
-      {% for key, path, label, icon in nav %}
-      <a href="{{ path }}"{% if active == key %} class="active" aria-current="page"{% endif %}>
-        <svg class="ic" aria-hidden="true"><use href="#{{ icon }}"></use></svg>
-        {{ label }}
+    <nav class="desk-switcher" aria-label="시장 데스크 전환">
+      <a href="{{ kr_switch_url }}" class="desk-tab{% if market_desk == 'kr' %} active{% endif %}"{% if market_desk == 'kr' %} aria-current="true"{% endif %}>
+        <span class="desk-dot" aria-hidden="true"></span>
+        <span class="desk-full">국장<span class="brand-sep" aria-hidden="true">·</span><span class="desk-accent">반등데스크</span></span>
+        <span class="desk-short">국장</span>
       </a>
-      {% endfor %}
+      <a href="{{ us_switch_url }}" class="desk-tab{% if market_desk == 'us' %} active{% endif %}"{% if market_desk == 'us' %} aria-current="true"{% endif %}>
+        <span class="desk-dot desk-dot-us" aria-hidden="true"></span>
+        <span class="desk-full">미장<span class="brand-sep" aria-hidden="true">·</span><span class="desk-accent">반등데스크</span></span>
+        <span class="desk-short">미장</span>
+      </a>
     </nav>
 
     <div class="top-actions">
       <button type="button" class="search-trigger" data-open-cmdk aria-label="전종목 검색">
         <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
-        <span>종목·업종 빠른 검색…</span>
+        <span>{{ '티커·종목·업종 빠른 검색…' if market_desk == 'us' else '종목·업종 빠른 검색…' }}</span>
         <kbd class="kbd">⌘K</kbd>
       </button>
 
@@ -108,6 +110,18 @@
         <span class="tt-label">다크</span>
       </button>
     </div>
+  </div>
+
+  {# ── 2단: 데스크 하위 페이지 내비게이션 바 (데스크톱 1줄 · 모바일은 하단 네이티브 탭바 사용) ── #}
+  <div class="subnav-bar">
+    <nav class="subnav-inner" aria-label="주 메뉴">
+      {% for key, path, label, icon in nav %}
+      <a href="{{ path }}"{% if active == key %} class="active" aria-current="page"{% endif %}>
+        <svg class="ic" aria-hidden="true"><use href="#{{ icon }}"></use></svg>
+        {{ label }}
+      </a>
+      {% endfor %}
+    </nav>
   </div>
 </header>
 
@@ -171,7 +185,7 @@
   <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="전종목 빠른 검색">
     <div class="cmdk-field">
       <svg class="ic muted" aria-hidden="true"><use href="#i-search"></use></svg>
-      <input type="text" id="cmdk-q" autocomplete="off" spellcheck="false" placeholder="종목명 · 종목코드 · 업종 (예: 삼성전자, 005930, 반도체)">
+      <input type="text" id="cmdk-q" autocomplete="off" spellcheck="false" placeholder="{{ '종목명 · 티커 · 업종 (예: 엔비디아, NVDA, 반도체)' if market_desk == 'us' else '종목명 · 종목코드 · 업종 (예: 삼성전자, 005930, 반도체)' }}">
       <button type="button" class="icon-btn" data-cmdk-close aria-label="닫기" style="height:30px;padding:0 8px;">
         <svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg>
       </button>

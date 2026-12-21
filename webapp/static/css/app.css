@@ -91,11 +91,121 @@ button, input, select { font-family: inherit; }
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
-  height: 56px;
+  height: 54px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 }
+
+/* 1단 데스크 전환 바: 국장 · 반등데스크 | 미장 · 반등데스크 (활성 블루 필 · 비활성 뮤트) */
+.desk-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.desk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-sm);
+  color: var(--ink-3);
+  font-size: .96rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--t), color var(--t), box-shadow var(--t);
+}
+.desk-tab:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.desk-tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 740;
+  box-shadow: inset 0 0 0 1px rgba(23, 93, 141, .16);
+}
+.desk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: .32;
+  display: inline-block;
+  flex: none;
+  transition: background var(--t), opacity var(--t);
+}
+.desk-tab.active .desk-dot {
+  background: var(--accent);
+  opacity: 1;
+}
+.desk-accent { font-weight: inherit; }
+.desk-short { display: none; }
+
+/* 2단 데스크 하위 메뉴 바 (모닝 브리핑 · 반등 스크리너 · 오늘의 국장/미장 · 초보자 가이드) */
+.subnav-bar {
+  border-top: 1px solid var(--line-2);
+  background: var(--surface);
+}
+.subnav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 5px 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subnav-inner::-webkit-scrollbar { display: none; }
+.subnav-inner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: 540;
+  transition: background var(--t), color var(--t);
+  white-space: nowrap;
+  flex: none;
+}
+.subnav-inner a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.subnav-inner a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 660;
+}
+
+/* 미장 월가 애널리스트 컨센서스 카드 */
+.consensus-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.consensus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.consensus-cell {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.consensus-cell span { display: block; font-size: var(--fs-3xs); color: var(--ink-3); }
+.consensus-cell b { display: block; font-family: var(--mono); font-size: var(--fs-sm); font-weight: 700; margin-top: 3px; color: var(--ink); }
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1091,7 +1201,7 @@ table.stbl tbody td {
 
 .pager-top {
   position: sticky;
-  top: 56px;
+  top: 98px;
   z-index: 25;
   display: flex;
   align-items: center;
@@ -2113,7 +2223,31 @@ table.stbl tbody td {
   .ticker-inner { padding: 6px 12px; }
   .topbar-inner { padding: 0 12px; height: 52px; gap: 8px; }
   .pager-top { top: 52px; padding: 6px 10px; gap: 6px; }
-  .topnav { display: none; }
+  .topnav, .subnav-bar { display: none; }
+  .desk-switcher {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .desk-tab {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 13px;
+    font-weight: 640;
+    gap: 5px;
+    border-radius: 6px;
+  }
+  .desk-tab.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .07);
+  }
+  .desk-full { display: none; }
+  .desk-short { display: inline; }
+  .desk-dot { width: 6px; height: 6px; }
   .search-trigger { display: none; }
   .tt-label, .refresh-label { display: none; }
   .font-btn { padding: 0 9px; gap: 3px; height: 36px; font-size: 12.5px; font-weight: 700; }
@@ -2239,7 +2373,10 @@ table.stbl tbody td {
 :root[data-font="large"] .tk-meta { font-size: var(--fs-2xs); }
 
 /* 데스크톱 상단 고정 바: 1줄 유지 + 검색 버튼 줄바꿈 차단 */
-:root[data-font="large"] .topbar-inner { height: 60px; gap: 12px; }
+:root[data-font="large"] .topbar-inner { height: 58px; gap: 12px; }
+:root[data-font="large"] .desk-tab { font-size: 1.04rem; padding: 7px 14px; }
+:root[data-font="large"] .subnav-inner a { font-size: .96rem; padding: 7px 12px; }
+:root[data-font="large"] .pager-top { top: 106px; }
 :root[data-font="large"] .brand { font-size: 1.12rem; }
 :root[data-font="large"] .topnav a { font-size: .95rem; padding: 7px 10px; }
 :root[data-font="large"] .icon-btn { height: 38px; font-size: .88rem; white-space: nowrap; }
@@ -2287,6 +2424,7 @@ table.stbl tbody td {
 /* 스마트폰(<=768px) 큰글자 모드 전용 레이아웃: 가로 넘침 0건 · 큰 터치 영역 · 쾌적한 카드/드로어 */
 @media (max-width: 768px) {
   :root[data-font="large"] .topbar-inner { height: 54px; gap: 6px; padding: 0 10px; }
+  :root[data-font="large"] .desk-tab { min-height: 36px; padding: 0 9px; font-size: 13.5px; gap: 4px; }
   :root[data-font="large"] .brand { font-size: .98rem; gap: 6px; }
   :root[data-font="large"] .top-actions { gap: 4px; }
   :root[data-font="large"] .search-trigger { display: none; min-width: 0; }
@@ -2352,6 +2490,8 @@ table.stbl tbody td {
 
 @media (max-width: 390px) {
   .brand { font-size: .92rem; gap: 5px; }
+  .desk-tab { min-height: 34px; padding: 0 8px; font-size: 12.5px; gap: 4px; }
+  :root[data-font="large"] .desk-tab { min-height: 36px; padding: 0 8px; font-size: 13px; }
   .topbar-inner { padding: 0 9px; gap: 5px; }
   .icon-btn { padding: 0 7px; }
   .font-btn { padding: 0 8px; font-size: 12px; }
@@ -2362,6 +2502,9 @@ table.stbl tbody td {
 @media (max-width: 359px) {
   .topbar-inner,
   :root[data-font="large"] .topbar-inner { padding: 0 6px; gap: 4px; }
+  .desk-tab,
+  :root[data-font="large"] .desk-tab { min-height: 32px; padding: 0 7px; font-size: 12px; gap: 3px; }
+  .desk-dot { display: none; }
   .brand,
   :root[data-font="large"] .brand { font-size: .86rem; gap: 4px; letter-spacing: -.035em; min-width: 0; }
   .brand-dot { display: none; }

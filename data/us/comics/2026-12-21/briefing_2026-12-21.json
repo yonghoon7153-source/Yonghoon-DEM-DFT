@@ -1,0 +1,709 @@
+{
+  "date": "2026-12-21",
+  "as_of_date": "2026-12-18",
+  "generated_at": "2026-12-21 09:41 KST",
+  "market_line": "S&P500 7,301.33 (+1.46%) · 나스닥 24,888.18 (+1.92%) · SOX 10,194.41 (+0.14%) · 미10년 4.98% (+0.18%) · VIX 17.39 (-14.67%) · 공포·탐욕 40(공포) · 기술 5/5 충족 244종목",
+  "market_flow": {
+    "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
+    "as_of_date": "2026-12-18",
+    "updated_at": "2026-12-21 09:41 KST",
+    "indices": [
+      {
+        "id": "SPX",
+        "name": "S&P 500",
+        "close": 7301.33,
+        "change_pct": 1.46,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 06:40 KST",
+        "session": "마감"
+      },
+      {
+        "id": "IXIC",
+        "name": "나스닥",
+        "close": 24888.18,
+        "change_pct": 1.92,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 07:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "DJI",
+        "name": "다우존스",
+        "close": 49574.63,
+        "change_pct": 1.23,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 06:40 KST",
+        "session": "마감"
+      },
+      {
+        "id": "SOX",
+        "name": "반도체 SOX",
+        "close": 10194.41,
+        "change_pct": 0.14,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 07:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "RUT",
+        "name": "러셀 2000",
+        "close": 2687.17,
+        "change_pct": 0.72,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 06:32 KST",
+        "session": "마감"
+      },
+      {
+        "id": "VIX",
+        "name": "VIX 공포",
+        "close": 17.39,
+        "change_pct": -14.67,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 06:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "US10Y",
+        "name": "미 10년 국채",
+        "close": 4.98,
+        "change_pct": 0.18,
+        "trade_date": "2026-12-18",
+        "observed_at": "12-19 04:59 KST",
+        "session": "마감"
+      },
+      {
+        "id": "DXY",
+        "name": "달러 인덱스",
+        "close": 106.29,
+        "change_pct": -0.0,
+        "trade_date": "2026-12-20",
+        "observed_at": "12-21 09:31 KST",
+        "session": "마감"
+      },
+      {
+        "id": "WTI",
+        "name": "WTI 유가",
+        "close": 81.24,
+        "change_pct": -0.01,
+        "trade_date": "2026-12-20",
+        "observed_at": "12-21 09:31 KST",
+        "session": "마감"
+      },
+      {
+        "id": "USDKRW",
+        "name": "원/달러",
+        "close": 1338.88,
+        "change_pct": 0.01,
+        "trade_date": "2026-12-20",
+        "observed_at": "12-21 09:41 KST",
+        "session": "마감"
+      }
+    ],
+    "breadth": {
+      "IXIC": {
+        "exchange": "NASDAQ",
+        "rise": 574,
+        "upper": 0,
+        "steady": 9,
+        "fall": 317,
+        "lower": 0,
+        "total": 900,
+        "source": "Naver 해외주식 (NASDAQ 상위 900종목)"
+      },
+      "SPX": {
+        "exchange": "NYSE",
+        "rise": 665,
+        "upper": 0,
+        "steady": 8,
+        "fall": 227,
+        "lower": 0,
+        "total": 900,
+        "source": "Naver 해외주식 (NYSE 상위 900종목)"
+      }
+    },
+    "fear_greed": {
+      "score": 40.4,
+      "rating": "fear",
+      "rating_ko": "공포",
+      "previous_close": 32.0,
+      "previous_1_week": 27.8,
+      "previous_1_month": 29.9,
+      "timestamp": "2026-12-18T23:59:51",
+      "source": "CNN Fear & Greed"
+    }
+  },
+  "hot_topics": [
+    {
+      "topic": "AI·반도체·빅테크",
+      "headline": "미 상원, 엔비디아 사태 속 AI 칩 수출통제법 통과·하원 송부",
+      "summary": "미국 상원이 중국향 첨단 AI 반도체 접근을 규제하는 수출통제 법안을 통과시켜 하원으로 넘겼습니다. 엔비디아(NVDA) 관련 논란을 둘러싸고 미 행정부 내부 책임 공방도 불거지며 반도체 업종 규제 불확실성이 다시 부각됐습니다.",
+      "credibility": "높음",
+      "credibility_reason": "CNBC 원문 보도와 매일경제·Yahoo Finance 영상이 상원 통과 및 하원 송부 사실을 동일하게 교차 확인했습니다.",
+      "points": [
+        "미 상원이 AI 칩 수출통제 법안을 가결하고 하원 심의로 이관(CNBC Tech, 12/21 05:06 KST).",
+        "엔비디아 관련 논란을 계기로 대중 첨단 반도체 규제 강화 압박이 커지며 미 내각 내부 갈등도 보도됨.",
+        "필라델피아 반도체(SOX)는 직전 거래일 10,194.41(+0.14%)로 강보합 마감해 나스닥(+1.92%) 대비 상승폭이 제한적이었음."
+      ],
+      "fact_check": "하원 표결·최종 서명 절차가 남아 있어 실제 수출 제한 범위는 후속 법안 원문을 확인해야 합니다.",
+      "news_urls": [
+        "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+        "https://www.mk.co.kr/news/world/12238734",
+        "https://www.mk.co.kr/news/world/12238732"
+      ],
+      "video_ids": [
+        "s6bx0hQoE10"
+      ],
+      "news_count": 3,
+      "video_count": 1
+    },
+    {
+      "topic": "AI·반도체·빅테크",
+      "headline": "앤트로픽 시총 2조 달러 돌파·나스닥100 편입 기대감에 AI 수급 집중",
+      "summary": "앤트로픽(Anthropic)이 상장 후 급등하며 시총 2조 달러 선을 돌파한 가운데, 나스닥100 편입 기대감이 패시브 수급 변수로 떠올랐습니다. 동시에 앤트로픽은 경쟁 AI 모델의 사전학습에 클로드(Claude) 활용을 차단하기로 했습니다.",
+      "credibility": "높음",
+      "credibility_reason": "CNBC Tech 2건·매일경제 국제·삼프로TV 월가 뉴스레터가 시총 2조 달러 돌파 및 나스닥100 편입 논의, 클로드 학습 차단 정책을 교차 확인했습니다.",
+      "points": [
+        "앤트로픽 주가가 직전 거래일 12%대 급등하며 시가총액 2조 달러를 처음으로 상회 마감(CNBC Tech).",
+        "나스닥100 지수 편입 기대감이 커지며 연말 미국 기술주 패시브 자금 유입·리밸런싱 변수로 부상.",
+        "앤트로픽은 자사 클로드 모델을 신규 경쟁 AI 모델 사전학습에 활용하지 못하도록 차단 조치 발표."
+      ],
+      "fact_check": "지수 편입 여부는 나스닥 공식 정기·수시 발표 공지를 통해 최종 확정 시점과 비중을 확인해야 합니다.",
+      "news_urls": [
+        "https://www.mk.co.kr/news/world/12238581",
+        "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+        "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+      ],
+      "video_ids": [
+        "V39zaXTXGWU",
+        "4YLC4b9_K5g"
+      ],
+      "news_count": 3,
+      "video_count": 2
+    },
+    {
+      "topic": "뉴욕증시·지수",
+      "headline": "나스닥 +1.92%·S&P500 +1.46% 급반등…VIX -14.67%·공포지수 40 회복",
+      "summary": "직전 뉴욕증시는 조정 구간에서 강하게 반등하며 S&P 500 7,301.33(+1.46%), 나스닥 24,888.18(+1.92%), 다우 49,574.63(+1.23%)로 마감했습니다. VIX가 17.39(-14.67%)로 급락하고 CNN 공포·탐욕 지수도 32점에서 40.4점(공포)으로 올라섰습니다.",
+      "credibility": "높음",
+      "credibility_reason": "Yahoo Finance 공식 지수 원장·CNN Fear & Greed API·Naver NYSE/NASDAQ 등락 종목 수(NYSE 665상승/227하락, NASDAQ 574상승/317하락)와 외신 보도가 100% 일치합니다.",
+      "points": [
+        "S&P 500 7,301.33(+1.46%) · 나스닥 24,888.18(+1.92%) · 다우 49,574.63(+1.23%) · 러셀2000 2,687.17(+0.72%) 동반 상승.",
+        "VIX 변동성 지수 17.39(-14.67%) 급락, CNN 공포·탐욕 지수 40.4(직전 32.0 · 1주 전 27.8 대비 반등).",
+        "다만 미 10년물 국채금리가 4.98%(+0.18%)로 높은 수준을 유지해 산타랠리 지속 여부는 이번 주 물가 지표에 좌우될 전망."
+      ],
+      "fact_check": "최근 3거래일 급반등에도 월가 일각에서는 조정 구간 이탈 직후 단기 변동성 확대 가능성을 경계하고 있습니다.",
+      "news_urls": [
+        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNmZJOXdWQmZPQnViVUJrcDZqWGRlMUlsVGNCdGdDdTBuR3R1ZlAtLUZuWEd5NldRTm5BNTlZbkFpM19sTHgtbl9kVkc3N2dPZ3JKcXdxT3lyVVHSAWBBVV95cUxORGFiS1ZSRF8xRWFvWkthbUE1X2lkNUNlc29rbDk0NmJLS2R5MF9EN3lzTWUzZEhaV0p1UXV2U3pVRGk0ZVdpWGF3ZzlzZjQtQjJqTEM2dm91M2VRMk9JNEs?oc=5",
+        "https://news.google.com/rss/articles/CBMickFVX3lxTE9fWUJBRWZjNGpmd2ZORF9LR2Z1bWg5NzNOdXlvMVp4VzR2WVJNVnVEY3dpb3BrdFlPV0NBamJNam9Qb1pzLTh3Nm1TVExZc3M3a0x0Qm0xTkJVcWp5TVh5cEFQMDVaQ0U3RnEwX3BBWXhHUQ?oc=5",
+        "https://www.marketwatch.com/story/can-stocks-pull-off-a-christmas-miracle-like-we-havent-seen-in-18-years-a3384e74?mod=mw_rss_topstories",
+        "https://www.marketwatch.com/story/stocks-just-surged-out-of-correction-territory-why-thats-actually-bad-news-for-the-bulls-fb09e4c4?mod=mw_rss_topstories",
+        "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html"
+      ],
+      "video_ids": [
+        "YrNo9j9v32E",
+        "6s4FUSK50lM",
+        "p4CXauBdyyc"
+      ],
+      "news_count": 5,
+      "video_count": 3
+    },
+    {
+      "topic": "테슬라·모빌리티·우주",
+      "headline": "스페이스X, 스타십 시험발사 연료 누출로 중단…SMR·양자보안은 속도전",
+      "summary": "스페이스X가 연료 누출을 감지하며 스타십(Starship) 시험발사를 중단했습니다. 한편 글로벌 빅테크와 각국은 소형모듈원전(SMR) 자금 조달과 마이크로소프트의 2027년 양자내성암호(PQC) 전환 가속 등 차세대 인프라 투자에 속도를 내고 있습니다.",
+      "credibility": "높음",
+      "credibility_reason": "CNBC Tech 단독·공식 보도 3건(스타십 중단, SMR 자금 경쟁, MS 2027 PQC 전환)으로 출처가 명확합니다.",
+      "points": [
+        "스페이스X가 발사 직전 연료 누출 문제로 스타십 시험비행을 중단(CNBC Tech, 12/21 07:39 KST).",
+        "AI 전력 수요 대응을 위한 각국의 SMR(소형모듈원전) 건설 경쟁과 재원 조달 논의 심화.",
+        "마이크로소프트(MSFT)가 양자컴퓨팅 보안 위협에 대비해 2027년까지 양자내성암호 준비 일정을 앞당김."
+      ],
+      "fact_check": "스페이스X는 비상장사이나 관련 우주·방산 테마주와 MSFT·원전/양자보안 ETF(ITA, URA 등) 심리 변수로 작용합니다.",
+      "news_urls": [
+        "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+        "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html",
+        "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+      ],
+      "video_ids": [],
+      "news_count": 3,
+      "video_count": 0
+    },
+    {
+      "topic": "AI·반도체·빅테크",
+      "headline": "마이크론, 미국 대표 수익 창출 기업으로 부상…메모리 업황 재조명",
+      "summary": "MarketWatch는 마이크론(MU)이 AI 데이터센터용 고대역폭메모리(HBM)·D램 수요 급증에 힘입어 미국 내 핵심 수익 기업으로 탈바꿈했다고 조명했습니다. 국내 유튜브에서도 내년 D램 가격 전망과 AI 2차 투자 사이클 변화가 핵심 화두로 다뤄졌습니다.",
+      "credibility": "보통",
+      "credibility_reason": "MarketWatch 기획 분석과 국내 경제 유튜브 해설을 교차 확인했으나, 내년 D램 가격 전망치는 기관별 편차가 존재해 단일 전망 과신을 경계해야 합니다.",
+      "points": [
+        "MarketWatch가 3개 핵심 차트로 마이크론의 수익성 급변과 AI 메모리 수혜 구조를 분석(12/21 00:01 KST).",
+        "미장 반등 스크리너 기준 AI·클라우드·사이버보안 ETF(CIBR·HACK·CLOU)가 기술 5/5 강세 흐름을 기록 중.",
+        "내년 AI 투자가 인프라 구축에서 소프트웨어·활용 기업으로 확산되는 2차 사이클 여부가 핵심 관전 포인트."
+      ],
+      "fact_check": "메모리 반도체 업황은 공급 증설 속도와 하이퍼스케일러 설비투자(CapEx) 가이던스에 따라 변동성이 큽니다.",
+      "news_urls": [
+        "https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories",
+        "https://www.mk.co.kr/news/world/12238703"
+      ],
+      "video_ids": [
+        "Wek2-4tleOc",
+        "XTtMuqJ4_W0"
+      ],
+      "news_count": 2,
+      "video_count": 2
+    }
+  ],
+  "news": [
+    {
+      "title": "[가상자산 10대 뉴스] 제도화 더디고 악재 겹치고…길어진 '크립토 윈터'",
+      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450525",
+      "source": "연합인포맥스",
+      "published": "2026-12-21 09:41",
+      "summary": "올해 가상자산 업계는 한마디로 바람 잘 날이 없었다.연초 빗썸의 비트코인 62만개 오지급 사태로 한바탕 홍역을 치르더니 하반기에는 국내외 거래소들이 해킹으로 몸살을 앓았다.거래소가 뚫리더니 급기야 연말엔 비트코인 자체가 뚫릴 수 있다는 공포가 시장을 덮쳤다. 양자컴퓨터의 발달로 암호 체계가 무력화할 수 있다는 우려에 비트",
+      "topic": "에너지·원자재·크립토",
+      "lang": "ko"
+    },
+    {
+      "title": "\"미국 대형주 내년 13% 오르지만 가는 길 순탄찮다\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNmZJOXdWQmZPQnViVUJrcDZqWGRlMUlsVGNCdGdDdTBuR3R1ZlAtLUZuWEd5NldRTm5BNTlZbkFpM19sTHgtbl9kVkc3N2dPZ3JKcXdxT3lyVVHSAWBBVV95cUxORGFiS1ZSRF8xRWFvWkthbUE1X2lkNUNlc29rbDk0NmJLS2R5MF9EN3lzTWUzZEhaV0p1UXV2U3pVRGk0ZVdpWGF3ZzlzZjQtQjJqTEM2dm91M2VRMk9JNEs?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-21 09:21",
+      "summary": "\"미국 대형주 내년 13% 오르지만 가는 길 순탄찮다\" 연합뉴스",
+      "topic": "미국증시·글로벌",
+      "lang": "ko"
+    },
+    {
+      "title": "12월 21일(월) 오전 브리핑(미국 증시)",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQTJWdmZFSGhvSldNQ2JWY3BZOUNqMzVCUVRxWFFQNk5WTDFBNmt2N0ZIaU9uMWhwckMwTi1LdGxjT09PcVlFRFBGMmVnSm96cVc1VVA3bzY4S3daWUJQZFNHUmdzUTBENTB0NTdSYXJyeWRlQUxKSDktMExFSy1WWUJB?oc=5",
+      "source": "데일리바이트",
+      "published": "2026-12-21 09:21",
+      "summary": "12월 21일(월) 오전 브리핑(미국 증시) 데일리바이트",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "삼성액티브운용, ‘KoAct 미국S&P500액티브’ 신규 상장",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ObU1zRXpUcVRidUtMOUwtWVFjdG14NHpCcVZpZndTMHcxSGI1M0pNOE00U1VQdldoc2FCTGQzS25CaWc1SkZCWmFZTEtYS00wS0RWWkcwLUROcW5kdHdWNw?oc=5",
+      "source": "메트로신문",
+      "published": "2026-12-21 09:03",
+      "summary": "삼성액티브운용, ‘KoAct 미국S&P500액티브’ 신규 상장 메트로신문",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "美 S&P500, 8개월 내리고도 연간 상승하나…사상 첫 기록 눈앞",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9fWUJBRWZjNGpmd2ZORF9LR2Z1bWg5NzNOdXlvMVp4VzR2WVJNVnVEY3dpb3BrdFlPV0NBamJNam9Qb1pzLTh3Nm1TVExZc3M3a0x0Qm0xTkJVcWp5TVh5cEFQMDVaQ0U3RnEwX3BBWXhHUQ?oc=5",
+      "source": "KB Think",
+      "published": "2026-12-21 09:02",
+      "summary": "美 S&P500, 8개월 내리고도 연간 상승하나…사상 첫 기록 눈앞 KB Think",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "삼성액티브운용, 'KoAct 미국S&P500액티브' 22일 상장",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9rSFhrcHQxdTdVSHI3bjVxcFZYUmZncHR1OXNJY0lDMjA3elZKNFNWbEpva1I5M09WUWo1enB3Yl9Yb2hjSlFCeExRMWN3c1Nmc25ERkEzeVFRTUlDMDctZNIBeEFVX3lxTFBXQzlkUFBscHc1MER1WldHdXpfd0NFZF9YTTJqZ2xxNkFJTUstUVJobEp6VGR3OXlza2NRSEpRSmxlVDZWaHEteHo1Y1NfQkFoaHU0QjBwcHlOd2FWTXZydlhCWG03OWpEUGo5ei1aTlZiUFV1Rm9DMw?oc=5",
+      "source": "뉴시스",
+      "published": "2026-12-21 08:51",
+      "summary": "삼성액티브운용, 'KoAct 미국S&P500액티브' 22일 상장 뉴시스",
+      "topic": "뉴욕증시·지수",
+      "lang": "ko"
+    },
+    {
+      "title": "SpaceX aborts Starship test flight due to fuel leak",
+      "url": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-21 07:39",
+      "summary": "SpaceX aborted the launch attempt after finding a leak in the rocket's ground-side propellant system, a company representative said.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-21 05:06",
+      "summary": "The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "수급 좌우할 앤트로픽 나스닥100 편입 … 산타랠리 운명 쥔 미국 물가",
+      "url": "https://www.mk.co.kr/news/world/12238581",
+      "source": "매일경제 국제",
+      "published": "2026-12-21 05:00",
+      "summary": "이번 주 글로벌 자본시장 핵심 이슈올해 크리스마스에는 산타랠리가 올까요. 인공지능(AI) 산업을 둘러싼 각종 논란과 미국의 기준금리 인상으로 유독 마음고생이 심했던 투자자들에게는 ..",
+      "topic": "AI·반도체·빅테크",
+      "lang": "ko"
+    },
+    {
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-21 04:30",
+      "summary": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-21 02:05",
+      "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+      "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-21 01:45",
+      "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "How Micron morphed into one of America’s biggest moneymakers — in three charts",
+      "url": "https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-21 00:01",
+      "summary": "Within the S&P 500, only Nvidia is set to deliver more operating profit than Micron next year.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "Can stocks pull off the sort of Christmas miracle we haven’t seen in 18 years?",
+      "url": "https://www.marketwatch.com/story/can-stocks-pull-off-a-christmas-miracle-like-we-havent-seen-in-18-years-a3384e74?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-20 23:59",
+      "summary": "All investors want for Christmas is to break even in December.",
+      "topic": "테슬라·모빌리티·우주",
+      "lang": "en"
+    },
+    {
+      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+      "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-20 23:00",
+      "summary": "“I cannot get my head around spending.”",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "Stocks just surged out of correction territory — why that’s actually bad news for the bulls",
+      "url": "https://www.marketwatch.com/story/stocks-just-surged-out-of-correction-territory-why-thats-actually-bad-news-for-the-bulls-fb09e4c4?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-20 22:00",
+      "summary": "Contrarian analysts continue to believe the market’s trend is down",
+      "topic": "테슬라·모빌리티·우주",
+      "lang": "en"
+    },
+    {
+      "title": "일본 군비증강 천명하자…미국은 ‘환영’ 중국은 ‘발끈’",
+      "url": "https://www.mk.co.kr/news/world/12238837",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 21:49",
+      "summary": "美 “미일동맹에 긍정적 진전” 中 “80년 지나 군국주의 부활”일본이 안보 3문서를 개정해 군사력 강화를 천명하자 미국과 중국이 엇갈린 반응을 보였다. 미국은 미·일 동맹과 인도·..",
+      "topic": "관세·정책·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "美 해병대, 관타나모서 훈련 추진…쿠바 대통령 \"침략땐 생지옥될것\"",
+      "url": "https://www.mk.co.kr/news/world/12238816",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 19:06",
+      "summary": "도널드 트럼프 미국 행정부가 특수부대 투입을 포함해 대(對)쿠바 군사작전을 검토 중인 것으로 알려졌다. 쿠바도 미군의 공격 가능성에 대비해 방위계획을 수정하고 예비군과 민병대를 대..",
+      "topic": "관세·정책·지정학",
+      "lang": "ko"
+    },
+    {
+      "title": "“100만달러에 팔렸으면”…9세 소년의 조던 카드, 28년 뒤 555만달러에 낙찰",
+      "url": "https://www.mk.co.kr/news/world/12238814",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 18:56",
+      "summary": "1998년 아버지가 사준 50달러 카드 상자서 발견 전 세계 단 23장…친필 사인·유니폼 조각 담겨1998년 당시 9세 소년이 아버지가 사준 카드 상자에서 우연히 발견한 마이클 조..",
+      "topic": "연준·금리·국채",
+      "lang": "ko"
+    },
+    {
+      "title": "미국 AI패권 견제나선 中…29國 결집 국제기구 가동",
+      "url": "https://www.mk.co.kr/news/world/12238734",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 17:30",
+      "summary": "중국이 주도해 지난 7월 설립한 세계인공지능협력기구(WAICO)가 공식 가동했다고 중국 관영 신화통신이 19일 보도했다. 기사에 따르면 WAICO 이사회는 이날 상하이 국가컨벤션센..",
+      "topic": "AI·반도체·빅테크",
+      "lang": "ko"
+    },
+    {
+      "title": "\"엔비디아 사태는 네탓\"… 갈라진 美 내각",
+      "url": "https://www.mk.co.kr/news/world/12238732",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 17:30",
+      "summary": "엔비디아 첨단 인공지능(AI) 반도체의 중국 밀반출 의혹을 놓고 도널드 트럼프 미국 행정부의 경제 수장들이 충돌했다. 하워드 러트닉 상무장관이 의회 청문회에서 대중국 반도체 수출 ..",
+      "topic": "AI·반도체·빅테크",
+      "lang": "ko"
+    },
+    {
+      "title": "“시카고서 낸 주차비, 돈 버는 사람 따로 있네”…월가가 노린 인프라 투자 [언팩 아메리카]",
+      "url": "https://www.mk.co.kr/news/world/12238704",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 17:25",
+      "summary": "월가에서 수조원에 거래되는 인프라 투자자산미국 시카고 도심. 고층빌딩 사이로 난 도로 곳곳에 유료 주차공간이 마련돼 있습니다. 도심 중심부인 ‘루프(Loop)’에서는 자동차를 한 ..",
+      "topic": "실적·어닝·월가",
+      "lang": "ko"
+    },
+    {
+      "title": "“美 AI 큰손과 캡틴 아메리카 뭉쳤다”…베팅한 곳은 데이터센터 아닌 ‘이것’ [오찬종의 매일뉴욕]",
+      "url": "https://www.mk.co.kr/news/world/12238703",
+      "source": "매일경제 국제",
+      "published": "2026-12-20 17:25",
+      "summary": "스매시 키친(Smash Kitchen) 편오픈AI와 앤트로픽, 데이터브릭스 같은 인공지능 대장주에만 돈을 쏟아붓던 뉴욕의 초대형 소프트웨어 투자사 인사이트 파트너스가 이번 주인 1..",
+      "topic": "AI·반도체·빅테크",
+      "lang": "ko"
+    },
+    {
+      "title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
+      "url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-20 08:00",
+      "summary": "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "‘My wife thinks I’d be foolish to give him money’: My brother needs $2,000 to buy his kids Christmas gifts. Do I say yes?",
+      "url": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "published": "2026-12-20 07:00",
+      "summary": "“He’s promised to pay me back in full by the end of March.”",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+      "url": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-20 03:19",
+      "summary": "Last week's volatility reinforced the value of maintaining ample cash and having the discipline to deploy it when others are selling.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
+      "url": "https://www.cnbc.com/2026/12/19/gta-6-ai-pc-builds.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-19 23:59",
+      "summary": "Fans are using AI to get GTA VI running on PCs in the absence of an official release, but analysts expect little impact on future sales on the platform.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    },
+    {
+      "title": "Countries are racing to build small nuclear reactors. They disagree on who should pay",
+      "url": "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-19 15:00",
+      "summary": "Nuclear is back in fashion — and governments are turning to cheaper, quicker small modular reactors.",
+      "topic": "미국증시·글로벌",
+      "lang": "en"
+    },
+    {
+      "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+      "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-19 07:13",
+      "summary": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+      "topic": "실적·어닝·월가",
+      "lang": "en"
+    },
+    {
+      "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+      "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+      "source": "CNBC Tech",
+      "published": "2026-12-19 04:58",
+      "summary": "The National Security Agency flagged AI discoveries as it urged vendors to speed up adoption of quantum-hardened encryption systems.",
+      "topic": "AI·반도체·빅테크",
+      "lang": "en"
+    }
+  ],
+  "youtube": [
+    {
+      "title": "삼성전자·SK하이닉스, 내년에도 상승할까? 엇갈리는 반도체 전망과 시장의 진짜 변수 | 박병창 MP파트너스 대표 [마켓 인사이드]",
+      "url": "https://www.youtube.com/watch?v=Wek2-4tleOc",
+      "video_id": "Wek2-4tleOc",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-21 09:15",
+      "thumbnail": "https://i.ytimg.com/vi/Wek2-4tleOc/hqdefault.jpg",
+      "topic": "AI·반도체·빅테크"
+    },
+    {
+      "title": "12월 21일 이슈인사이드⭐ #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
+      "url": "https://www.youtube.com/shorts/YrNo9j9v32E",
+      "video_id": "YrNo9j9v32E",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-21 08:35",
+      "thumbnail": "https://i.ytimg.com/vi/YrNo9j9v32E/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "12월 21일 글로벌 1분 시황✅ #당잠사 #굿모닝한경글로벌마켓 #1분시황",
+      "url": "https://www.youtube.com/shorts/6s4FUSK50lM",
+      "video_id": "6s4FUSK50lM",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-21 08:30",
+      "thumbnail": "https://i.ytimg.com/vi/6s4FUSK50lM/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "한국·미국 안보 협의는 진전, 역대급 무역흑자는 부담 | 내년 D램 가격 41% 상승 전망…가격 내린다고 하지 않았나? | 권순우 삼프로TV 취재팀장 [뉴스3]",
+      "url": "https://www.youtube.com/watch?v=XTtMuqJ4_W0",
+      "video_id": "XTtMuqJ4_W0",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-21 08:27",
+      "thumbnail": "https://i.ytimg.com/vi/XTtMuqJ4_W0/hqdefault.jpg",
+      "topic": "관세·정책·지정학"
+    },
+    {
+      "title": "美 빅테크 강세에 산타랠리 기대감 커지나…이번주 살펴볼 섹터는? #기술주반등 #ai반도체관련주 #삼성전자",
+      "url": "https://www.youtube.com/watch?v=p4CXauBdyyc",
+      "video_id": "p4CXauBdyyc",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-21 08:16",
+      "thumbnail": "https://i.ytimg.com/vi/p4CXauBdyyc/hqdefault.jpg",
+      "topic": "AI·반도체·빅테크"
+    },
+    {
+      "title": "12월 21일 이슈인사이드🌠 #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
+      "url": "https://www.youtube.com/shorts/IrksTOfWxeA",
+      "video_id": "IrksTOfWxeA",
+      "channel": "한국경제TV",
+      "tag": "한글해설",
+      "published": "2026-12-21 08:14",
+      "thumbnail": "https://i.ytimg.com/vi/IrksTOfWxeA/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "AI 투자 2차 사이클 시작된다…짓는 기업에서 쓰는 기업으로, 2027년 주도주 바뀔까? | 여도은,성상현 ABP자산운용 전무 [글로벌 인터뷰]",
+      "url": "https://www.youtube.com/watch?v=V39zaXTXGWU",
+      "video_id": "V39zaXTXGWU",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-21 08:04",
+      "thumbnail": "https://i.ytimg.com/vi/V39zaXTXGWU/hqdefault.jpg",
+      "topic": "AI·반도체·빅테크"
+    },
+    {
+      "title": "S&P500, 2025년 4월 이후 3일간 최대 상승 6%↑...앤트로픽, 나스닥100 편입 기대감에 13%↑ | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
+      "url": "https://www.youtube.com/watch?v=4YLC4b9_K5g",
+      "video_id": "4YLC4b9_K5g",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "published": "2026-12-21 07:14",
+      "thumbnail": "https://i.ytimg.com/vi/4YLC4b9_K5g/hqdefault.jpg",
+      "topic": "실적·어닝·월가"
+    },
+    {
+      "title": "GOP Unity Tested After Trump’s Epstein Veto",
+      "url": "https://www.youtube.com/watch?v=yHOvJPbnCis",
+      "video_id": "yHOvJPbnCis",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-21 02:09",
+      "thumbnail": "https://i.ytimg.com/vi/yHOvJPbnCis/hqdefault.jpg",
+      "topic": "관세·정책·지정학"
+    },
+    {
+      "title": "Bookmarked: News Stories On Our Reading List",
+      "url": "https://www.youtube.com/watch?v=4aQkz_C2Xrc",
+      "video_id": "4aQkz_C2Xrc",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-21 02:04",
+      "thumbnail": "https://i.ytimg.com/vi/4aQkz_C2Xrc/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "JD Vance Criticized for Midterm Losses, Market Looking Ahead for 2027",
+      "url": "https://www.youtube.com/watch?v=FaUnR3r_WG8",
+      "video_id": "FaUnR3r_WG8",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-21 02:02",
+      "thumbnail": "https://i.ytimg.com/vi/FaUnR3r_WG8/hqdefault.jpg",
+      "topic": "뉴욕증시·지수"
+    },
+    {
+      "title": "Lutnick ‘Needs to Go,’ Treasury Needs Better Leadership, says Rep. Ivey",
+      "url": "https://www.youtube.com/watch?v=wsJU_rx_mno",
+      "video_id": "wsJU_rx_mno",
+      "channel": "Bloomberg Television",
+      "tag": "글로벌매크로",
+      "published": "2026-12-21 01:41",
+      "thumbnail": "https://i.ytimg.com/vi/wsJU_rx_mno/hqdefault.jpg",
+      "topic": "연준·금리·국채"
+    },
+    {
+      "title": "Creating the silver lining after a rare diagnosis",
+      "url": "https://www.youtube.com/shorts/SNuaiU8ToTw",
+      "video_id": "SNuaiU8ToTw",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-20 23:00",
+      "thumbnail": "https://i.ytimg.com/vi/SNuaiU8ToTw/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "This bucket became the internet’s obsession of the week.",
+      "url": "https://www.youtube.com/shorts/zQ6Y9CVXgQI",
+      "video_id": "zQ6Y9CVXgQI",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-20 00:01",
+      "thumbnail": "https://i.ytimg.com/vi/zQ6Y9CVXgQI/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Should resale ticket prices be capped? | The 8:30",
+      "url": "https://www.youtube.com/watch?v=JKpwh_oWNpg",
+      "video_id": "JKpwh_oWNpg",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-20 00:00",
+      "thumbnail": "https://i.ytimg.com/vi/JKpwh_oWNpg/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "The Nvidia Saga Isn't Over",
+      "url": "https://www.youtube.com/watch?v=s6bx0hQoE10",
+      "video_id": "s6bx0hQoE10",
+      "channel": "Yahoo Finance",
+      "tag": "미국시황",
+      "published": "2026-12-19 23:00",
+      "thumbnail": "https://i.ytimg.com/vi/s6bx0hQoE10/hqdefault.jpg",
+      "topic": "AI·반도체·빅테크"
+    },
+    {
+      "title": "DOJ reacts to Luigi Mangione being sentenced to more than 35 years in prison",
+      "url": "https://www.youtube.com/shorts/jxIt6NzrE_g",
+      "video_id": "jxIt6NzrE_g",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-19 11:00",
+      "thumbnail": "https://i.ytimg.com/vi/jxIt6NzrE_g/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "Luigi Mangione sentenced to more than 35 years for killing health insurance CEO",
+      "url": "https://www.youtube.com/shorts/oycNAZWE7H0",
+      "video_id": "oycNAZWE7H0",
+      "channel": "CNBC Television",
+      "tag": "월가속보",
+      "published": "2026-12-19 10:37",
+      "thumbnail": "https://i.ytimg.com/vi/oycNAZWE7H0/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    }
+  ]
+}

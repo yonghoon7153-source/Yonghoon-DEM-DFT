@@ -91,11 +91,25 @@
     return r.toLocaleString("ko-KR");
   }
 
+  function isUsdCurrency() {
+    return Boolean(document.body && document.body.getAttribute("data-currency") === "USD");
+  }
+
+  function fmtStockPx(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    var v = Number(n);
+    if (isUsdCurrency()) {
+      var dec = (Math.abs(v) < 1 && v !== 0) ? 4 : 2;
+      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    return fmtInt(v);
+  }
+
   function fmtPrice(n, isIndex) {
     if (n === null || n === undefined || !isFinite(n)) return "—";
     var v = Number(n);
     if (isIndex) return v.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return fmtInt(v);
+    return fmtStockPx(v);
   }
 
   function fmtDec(n, dec) {
@@ -464,8 +478,8 @@
       chgStr = "(" + sign + chgPct.toFixed(2) + "%)";
     }
     var ohlc =
-      d.d + "  시 " + fmtInt(d.o) + " · 고 " + fmtInt(d.h) + " · 저 " + fmtInt(d.l) +
-      " · 종 " + fmtInt(d.c) + " " + chgStr + " · 량 " + fmtVol(d.v);
+      d.d + "  시 " + fmtStockPx(d.o) + " · 고 " + fmtStockPx(d.h) + " · 저 " + fmtStockPx(d.l) +
+      " · 종 " + fmtStockPx(d.c) + " " + chgStr + " · 량 " + fmtVol(d.v);
 
     if (ind && ind.discontinuity) {
       return { ohlc: ohlc, ind: "기준가 급변동 감지 — 이평선·보조지표 보류" };
@@ -473,12 +487,12 @@
 
     var parts = [];
     if (opts.ma) {
-      if (ind.ma5[absIdx] !== null) parts.push("MA5 " + fmtInt(ind.ma5[absIdx]));
-      if (ind.ma20[absIdx] !== null) parts.push("MA20 " + fmtInt(ind.ma20[absIdx]));
-      if (hasMa60 && ind.ma60[absIdx] !== null) parts.push("MA60 " + fmtInt(ind.ma60[absIdx]));
+      if (ind.ma5[absIdx] !== null) parts.push("MA5 " + fmtStockPx(ind.ma5[absIdx]));
+      if (ind.ma20[absIdx] !== null) parts.push("MA20 " + fmtStockPx(ind.ma20[absIdx]));
+      if (hasMa60 && ind.ma60[absIdx] !== null) parts.push("MA60 " + fmtStockPx(ind.ma60[absIdx]));
     }
     if (opts.bb && ind.bb.upper[absIdx] !== null) {
-      parts.push("BB " + fmtInt(ind.bb.upper[absIdx]) + "/" + fmtInt(ind.bb.lower[absIdx]));
+      parts.push("BB " + fmtStockPx(ind.bb.upper[absIdx]) + "/" + fmtStockPx(ind.bb.lower[absIdx]));
     }
     if (opts.rsi && ind.rsi[absIdx] !== null) {
       parts.push("RSI " + fmtDec(ind.rsi[absIdx], 1));
@@ -1166,7 +1180,7 @@
         wickUpColor: theme.up,
         wickDownColor: theme.down,
         priceLineColor: theme.accent,
-        priceFormat: { type: "custom", minMove: 1, formatter: function (p) { return fmtInt(p); } },
+        priceFormat: { type: "custom", minMove: isUsdCurrency() ? 0.01 : 1, formatter: function (p) { return fmtStockPx(p); } },
       }, 0);
       candleSeries.setData(series.map(function (b) {
         return { time: b.tvTime, open: b.o, high: b.h, low: b.l, close: b.c };
