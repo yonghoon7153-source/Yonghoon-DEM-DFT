@@ -28871,12 +28871,19 @@
   {
    "id": "SELF-255",
    "severity": "P1",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "1저자 12-21 (*\"지난주부터 계속 연구의 목적을 놓치고 있다.\"* · *\"그런데 왜 계속 균일 하중을 가정한 결합부 평균 응력과 결합 강도만 비교하면서 안 깨진다는 결론으로 돌아가는가?\"*)",
    "opened_in": "docs/reviews/w_ad_purpose_correction_20261221.md",
    "title": "W_ad 요청문 03 · 04 목적 해석 사슬 — 12-15 목적 문서 (세션 해석) 가 1저자 '그때 걸리는 압력' 의 '그때' 를 방전 중 보이드 위가 아니라 다이 안 재가압 (S4 · 전면 지지) 으로 옮기고, '입계 평균 인장 = 구동압' 가정 산술 (결합부 3.5–8.5 MPa · 필요 배수 10–54 배) 을 '버팀 여유' 로 불렀다 → CLAUDE.md W_ad 줄 · 펠릿 등록 v3–v5 주 산출 (S4 · M_f) · 12-14 · 12-21 주간보고 · 12-14 phase-field 답 ('경계조건 고정') 으로 번져, 방전 중 지지 손실 · 보이드 주변 국부 응력 · 입계 손상 저감이라는 목적이 빠지고 '구동압에서 안 깨진다' 쪽 결론으로 되돌아감",
-   "note": "E4 (펠릿 재가압 사전 예상) 를 방전 셀 파손 판정에 그대로 옮긴 기록 = 0 건 (검토 범위) · 같은 산술이 결론이 된 길 = 12-09 회신 §1 · §5 제목 · 한 줄 답 → 12-14 주간보고 7쪽 '열리기 어려움' → 12-15 목적 문서 '버팀 여유' → CLAUDE.md → 등록 v3–v5 S4 '버팀 여유 M_f' → 12-21 주간보고 6쪽 · 함께 빠진 것 = 방전 메모 (초안 · 결정 안 됨) · R03DC-P103 처방이 회신 .docx 안에서만 고쳐져 다른 기록으로 안 번짐 · 원인 = 우리 DEM 이 계산할 수 있는 상태 (전면 지지) 로 질문을 옮겨 읽음 + 가정 산술에 판단 이름을 붙임 · 처방 (12-21 · 1저자 '정정안 반영') = 정정 기록 §1 (목적 정본 · 역할 나눔 · 잇는 규칙) · CLAUDE.md W_ad 줄 · 목적 문서 취소선 + 12-21 블록 · 면적 문서 §7-4 · 답 기록 §8 · 메모 §9 · v5 배너 · 남은 것 = 펠릿 등록 v6 (주 산출 재지정 · 팔마다 몫 · D1 승격 권고 · 정정 기록 §6) · 요청자 회신 · 주간보고 정오 발송 (1저자 · 문안 = 정정 기록 §5) · ✅ 12-21 밤 펠릿 등록 v6 반입 (`8005a515f` · 조수 커밋 cherry-pick -x) = 정정 기록 §6 일곱 항목 반영 (자리 = v6 지도 §1-1 · v6 §11-6 · 주 산출 = S4 유지 끝 결합망의 약한 입계 분포 · 주 팔 a_c 27 런 · 비교 팔 0.25 µm 9 런 · 합 40 · '버팀 여유 M_f' → '지지 상태 결합 하중비 λ_f' (보고 전용)) · 두 창 재확인 요청서 `docs/reviews/rebuttal_req04p_v6_request_20261221.md` (REQ04P-V6-1221) · 정정 기록 L20 한정 = `SELF-256` · 남은 것 = 두 창 · 1저자 봉인 (v6 Q1–Q4) · 요청자 회신 · 정오 발송 (1저자 · 문안 = 정정 기록 §5) · 12-22 REQ04P-V6-1221 두 창 = 목적 정정 · 주 산출 결정 자체는 심사 밖 (요청서 L61 · agy 판정문 L9 · L194) · 옛 문구 잔존 0 만 확인 → open 유지 (같은 날 7f360ef00 에서 verified 로 잘못 올렸다가 되돌림 = SELF-259) · 닫힘 = 1저자가 v6 머리 '몫' 문장을 확인할 때 · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md"
+   "note": "E4 (펠릿 재가압 사전 예상) 를 방전 셀 파손 판정에 그대로 옮긴 기록 = 0 건 (검토 범위) · 같은 산술이 결론이 된 길 = 12-09 회신 §1 · §5 제목 · 한 줄 답 → 12-14 주간보고 7쪽 '열리기 어려움' → 12-15 목적 문서 '버팀 여유' → CLAUDE.md → 등록 v3–v5 S4 '버팀 여유 M_f' → 12-21 주간보고 6쪽 · 함께 빠진 것 = 방전 메모 (초안 · 결정 안 됨) · R03DC-P103 처방이 회신 .docx 안에서만 고쳐져 다른 기록으로 안 번짐 · 원인 = 우리 DEM 이 계산할 수 있는 상태 (전면 지지) 로 질문을 옮겨 읽음 + 가정 산술에 판단 이름을 붙임 · 처방 (12-21 · 1저자 '정정안 반영') = 정정 기록 §1 (목적 정본 · 역할 나눔 · 잇는 규칙) · CLAUDE.md W_ad 줄 · 목적 문서 취소선 + 12-21 블록 · 면적 문서 §7-4 · 답 기록 §8 · 메모 §9 · v5 배너 · 남은 것 = 펠릿 등록 v6 (주 산출 재지정 · 팔마다 몫 · D1 승격 권고 · 정정 기록 §6) · 요청자 회신 · 주간보고 정오 발송 (1저자 · 문안 = 정정 기록 §5) · ✅ 12-21 밤 펠릿 등록 v6 반입 (`8005a515f` · 조수 커밋 cherry-pick -x) = 정정 기록 §6 일곱 항목 반영 (자리 = v6 지도 §1-1 · v6 §11-6 · 주 산출 = S4 유지 끝 결합망의 약한 입계 분포 · 주 팔 a_c 27 런 · 비교 팔 0.25 µm 9 런 · 합 40 · '버팀 여유 M_f' → '지지 상태 결합 하중비 λ_f' (보고 전용)) · 두 창 재확인 요청서 `docs/reviews/rebuttal_req04p_v6_request_20261221.md` (REQ04P-V6-1221) · 정정 기록 L20 한정 = `SELF-256` · 남은 것 = 두 창 · 1저자 봉인 (v6 Q1–Q4) · 요청자 회신 · 정오 발송 (1저자 · 문안 = 정정 기록 §5) · 12-22 REQ04P-V6-1221 두 창 = 목적 정정 · 주 산출 결정 자체는 심사 밖 (요청서 L61 · agy 판정문 L9 · L194) · 옛 문구 잔존 0 만 확인 → open 유지 (같은 날 7f360ef00 에서 verified 로 잘못 올렸다가 되돌림 = SELF-259) · 닫힘 = 1저자가 v6 머리 '몫' 문장을 확인할 때 · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 1저자 12-22 *\"문장 맞음\"* (v6 머리 '몫 (v6)' 문장을 보고) → verified (범위 = 몫 문장 · 등록 자체는 HOLD → v7 · 요청자 회신 정오 문안은 다음 회신 초안에 세션이 넣음 = 인계 §6-1)",
+   "claimed_fixed_sha": "8005a515f",
+   "verified_sha": "7bfaeabc2",
+   "verified_by": "user",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_purpose_correction_20261221.md"
+   ]
   },
   {
    "id": "SELF-256",
@@ -29657,7 +29664,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "위반 수 칸 하나 (n_viol_b 1→0) 로 HOLD → PASS — 위반 행 · 양수 행이 남아도 평가 · 검증 · 정식 묶음 rc 0 (history · records)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29670,7 +29677,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "핀 경계에서 재실행 금지가 사라짐 — 옛 핀 R1 의 RERUN_ENV_DIFFERS · CLOSED_TECH_HOLD 뒤 새 핀 B 기록으로 PASS (history)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29683,7 +29690,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "기록기가 쓸 수 없는 예외 기록 (추가 관측 0 · 단계 호출 전부 PINCH · 사유 누락 · 목록 · 상태 KeyError 등) 두 번이 결정론적 FAIL 로 확정 (records · edges · summary)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29696,7 +29703,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "무한대 부호가 식과 반대여도 (K_after=+inf) TECH_ARM 반복 → FAIL (records)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29709,7 +29716,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "총 버림 수 nonfinite_dropped 하나 (0 → TECH_TOOL · 1 → FAIL) 로 이미 있는 비유한 모순을 무시 (records)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29722,7 +29729,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "교체와 반복이 서로 다른 환경 증거를 인정 — 전각 숫자 판 · CPython 판 '.' 이 첫 9 팔 일치 · 교체 사전 허가 · 사후 PASS 까지 (keys · edges)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29735,7 +29742,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "직전 TIMEOUT 상태가 새 조회 (오타 · rc 1 · RUNNING) 를 덮어 TECH_RESOURCE · RERUN_ALLOWED (실행기 · edges)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29748,7 +29755,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "DWELL 앞쪽 표본 하나 (append MemoryError) 누락이 뒤 절반을 밀어 자리마다 TECH_TOOL / TECH_RESOURCE 가 갈림 (dwell)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29761,7 +29768,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "전팔 교체 둘째 R1 영수증 input_pin 이 목록 · 객체면 make_summary TypeError (구조화 TECH_HOLD 아님 · keys)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29774,7 +29781,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "정식 요약의 표지 형식 (physics_result 0) · 도구 해시 · code_sha256 누락을 검증이 못 잡음 (자동 판정 변경 없음 · summary)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29787,7 +29794,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 7244c184 · stable patch-id 2702656e2b1f · 반입 282f0416a)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v26_20261221.md",
    "title": "폭 없는 결합 글자 (U+200C · U+200D) 원인 이름이 Python 판마다 다르게 판독 (3.13 TECH_ARM · 3.10 TECH_TOOL · keys)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29800,7 +29807,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "classify_exception 이 wrapped_cause type MemoryError 를 출처 · 꼴 · 잠금 대조 없이 믿음 → TECH_RESOURCE 뒤 같은 핀 둘째 시도로 PASS · 비 dict 반복은 결정론적 FAIL",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29813,7 +29820,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "예외 type 칸이 RECORD_FORM_RULES 에 없음 — 공백 · 띄어쓴 이름 · 줄바꿈 · ZWSP · 전각 · 숫자 · 'P_bar_W 500 PASS' 가 PASS / FAIL 로 통과 · TECH 요약에 원문 노출",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29826,7 +29833,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "dict 아닌 core_result_raw 를 None 으로 묵인 · core None 예외 영수증의 상위 칸 (pinch_dwell_completed · steps_done · sim_time) 무검사 → PASS / FAIL",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29839,7 +29846,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "software_key_change_problems 가 공백 정규화 뒤 꼴 검사 — 줄바꿈 · 탭 · U+2028 · U+3000 든 열쇠도 교체 허가 · 첫 판 R3 과학 FAIL 을 덮고 PASS",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29852,7 +29859,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "POST_LOOP postloop_derived 가 r2 L593–612 의 TypeError · 함수명 · calls > 0 을 대조하지 않음 (→ TECH_ARM)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29865,7 +29872,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "core None 예외 영수증의 관측기 전역 상한 (calls ≤ planned_steps · extra ≤ 2 calls + 2 · 단계 키) 공백 → PASS",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29878,7 +29885,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "Python ≥ 3.14 PEP 649 __annotate__ 이름이 잠긴 코어 6 파일 module_code_names() 에서 빠짐 (서버 3.10.20 무영향)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29891,7 +29898,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "_name_form 이 Python 예약어 (None 등) 를 이름으로 허용",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29904,7 +29911,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-TOOL-V26-1221 · 리뷰 핀 721925b66 · ZIP 20511bdd · stable patch-id a252de1b52f6 · 반입 c5f191f55 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v26_20261221.md",
    "title": "r3_run.sh exact_state 가 + 접미사 상태 (CANCELLED+ 등) 를 거부 (fail-closed · 실제 sacct 꼴 [미확인])",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29917,7 +29924,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "(ii) 같은 강체 기하에서도 접촉 신호 — 표현만 바뀐 입력에서 조성 ΔS · ν 가 문턱을 넘음 (N_flip = 0 · Q-A)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29930,7 +29937,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "(i) 1/3 · 2/3 두 시각의 차 (−0.077 · +0.077) 가 상쇄돼 Δ_mid = 0 으로 충족 → '끝 행만' 으로 읽음 (Q-D)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29943,7 +29950,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "동시에 걸린 칼날 (문턱 거리 10⁻⁹ 안의 여러 비교) 처리 순서가 없어 (ii) · (iii) 부류가 구현마다 갈림 (Q-B · Q-D)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29956,7 +29963,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "선형 표류 정확 소거는 4 자리 저장 전 — 분류는 저장 뒤 값 · F4 정의 문장 (평균의 비 ≠ 비의 평균)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29969,7 +29976,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "(iii) 교차 분해 rep 의 상판 위상 고정 조건 — 상판 · 구름 공통 이동으로 충족 ↔ 미충족 (위상 한정 문구)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29982,7 +29989,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "정본 목록 ↔ 결속 쪽지 — 각 목록이 자기 영수증과만 맞으면 다른 H2 통과 · 행 시각 증가 조건만",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -29995,7 +30002,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "공개 요약의 두 계약 충돌 (L342 주 측정값 ↔ L127 · 310 상태 · 고정 코드만)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30008,7 +30015,7 @@
    "found_by": "Codex 반박 창 (W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP 13bfbc10 · stable patch-id e17a8506fc5a · 반입 413526d06 · 결과 눈가림)",
    "opened_in": "docs/reviews/codex_review_w1h_famdiag_v1_20261221.md",
    "title": "미열람 진술 범위 (L37 · 341 '전부 모른다' ↔ L148 · 152 이미 아는 끝 값 · 차)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30021,7 +30028,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "(iii) 교차 분해 S_R0(v; p) 가 격자 v 가 아닌 구름 p 의 상판 위상 (z_lid(p)/dx_v) 을 써 geo · rep 가 섞임 — 같은 깊이 오판 · 실제 기하 차 은폐 (PAFD-03 재개방)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30034,7 +30041,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "§4-1 · §4-2 가 고정 관측 도약 Δ_end(s202) = +0.0581 의 부호를 무시 — Δ_mid 부호 반전을 '지속 이동' 으로 · 반대 방향 rep 를 (iii) 충족으로",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30047,7 +30054,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "L165 {g ≤ b} ↔ L166 φ_b > 0 지원 집합 모순 · S 보조 0/0 TECH_ERROR · 균일 SE 배경에서 닿은 AM 4 → 16 도 발화 안 함 (검출력)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30060,7 +30067,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "(iii) s101 비대칭 대조 연쇄 — 깨끗한 s202 충족이 '대조 기준 아님' 표지 없이 판단 불가로 강등",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30073,7 +30080,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "§4-4 L268 이 칼날 양쪽 모두 분리 불가인 불변 분기를 판단 불가로 덮음 · N_flip 칼날 · 복수 칼날 조합 미명시 (PAFD-05 잔여)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30086,7 +30093,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "TRACE L124 step 배열 · steps_hold 검사 누락 (끝 행 혼입) · STRUCT L122 에 T2 필수 칸 se_fids 누락",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30099,7 +30106,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "ARM 이 BIND 전에 진단량 든 팔 JSON 을 회수 묶음에 넣음 (절차 규율 의존) · 본 세션 열람 [미확인] 은 승인 기록 · 독립 반박과 함께",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30112,7 +30119,7 @@
    "found_by": "agy 반박 창 (Antigravity · W1HFD-V1-1221 · 리뷰 핀 fc803cb2e · ZIP ac39160c · stable patch-id d61785bd5bac · 반입 84d4b462a · 결과 눈가림 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1h_famdiag_v1_20261221.md",
    "title": "L185 SE 단독 수치는 float64 근사 — 잠긴 생산자식 (float32 · 구 부피) 으로 ΔS −0.0163 / −0.0169 / −0.0139 (F8 [미확인] 해소)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_w1hfdv1_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30125,7 +30132,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "면별 강도 복원 불가 — 같은 φ · 생존 수 · 파단 수에서 다중 결합 용량 19.52 ↔ 22.36 (24 열 후보 · 마지막 생존 결합 기준)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30138,7 +30145,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "런 단위 파일이 세 상태를 한 파일에 담아 압력별 넘김 자격 (GO 만) · 두 근거 열 · 한정 문장을 지키지 못함",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30151,7 +30158,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "넓이 가중 분위의 등호 · 부동소수 · 내보낸 정밀도 (28.999… < 29 → p10 1 · %.15g 뒤 p50 0 · 동률 묶음 표지)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30164,7 +30171,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "무파단 W 짝에서 법선만 N/A 면 four · normal_only 어느 쪽도 아님 · τ_t 까지 N/A 면 법선 미검사인데 normal_only",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30177,7 +30184,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "압축 환산 (바) 뒷식 k_SC P_op/t_f 가 보고 부호를 뒤집음 (정의식 +1 ↔ −1)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30190,7 +30197,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "필수 문장 틀에 누적 파단 수와 구간 진입 수가 섞임 (2/1 · 두 분모 구분)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30203,7 +30210,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "요청 반경과 실제 계수 반경 (80 구간 양자화) 을 같다고 둔 비교 — 무파단 비 25 → 23.80 · 11.18 → 10.77",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30216,7 +30223,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'실질 최소 하중비 ≤ 1' (1/B) 표지만 떼면 법선 λ 도 ≤ 1 로 읽힘",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30229,7 +30236,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "상대 차 상한 표기 (0.0002311 > 0.00023) · E4 · E6 중간 반올림 (0.40 ↔ 0.39)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30242,7 +30249,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "유효 결합 0 방위 행이 약한 꼬리 0 을 N/A 로 지움 · ③ 넓이 몫 분모 (전체 ↔ 방위 안) 표기",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30255,7 +30262,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'H13 만 변함' 요약 ↔ 출현 수 (H4 18 → 19 · 포함 줄 수 불변)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30268,7 +30275,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'한 런 파단으로 점검 0 회' 는 v5 예 — v6 주 팔은 무파단 런 둘 미만이면 0 회 · 비교 팔은 짝 없음",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30281,7 +30288,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "약한 입계 넘김 표 (L412) 가 G-S4-5 · G-S4-6 · L426 · L391 필수 열 10 개를 빠뜨림 · G-S4-5 가 주 산출 §6-3-6 틀을 요구하지 않음 (PA4-05 · R04VA-P102 · P202 부분 회귀)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30294,7 +30301,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "본문 '같은 값은 넓이를 합친다' ↔ 지도 q_area 코드 (동률 미합산) 불일치 · 100 c ≥ k tot 부동소수 경계 · qa_flags 정의 부재",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30307,7 +30314,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "방위 구간 ub_*_frac 분모 (구간 안 ↔ 전체 S3 안쪽 면 · 7.46 ×) · bonded_faces phi_area_total 분모 · 24 열 face_list 다중 결합 σ_face 재구성 불가 (64.27 ↔ 68.18 MPa)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30320,7 +30327,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "O18 · G-S4-3 이 a_c ≥ R 상한을 막지 않음 · 미등록 80 구간 선형 양자화 · 클램프 [1e-3, 0.495] 가 약한 입계 하단에서 φ_f 1.47–2.05 × · F_rc 1.34–1.71 × 왜곡",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30333,7 +30340,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "φ_f > 1 무절삭 시 G_face = 1.96–3.33 W · 비대칭 2 결합 병렬 피크 대비 ΣF_rc 25.3–30.0 % 과대",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30346,7 +30353,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "G-S4-4 normal_only ↔ G-S4-2 비대칭 · 10 MPa W 점검 0 회 위험 · S2 분기 a_c 비트 일치 확인 미명시",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30359,7 +30366,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "§5-1 · Q4 줄일 후보 ②–⑤ 의 교차 의존",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
@@ -30372,7 +30379,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "L408 구 명칭 '위 넘김 표' · L504 E6 G_face (W 0.56) 누락 · L412 S3 행 표기 · 핀 트리 밖 문헌 카드 3 편 [미확인]",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 비준 전)",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\")",
    "claimed_fixed_sha": null,
    "evidence_tests": []
   },
