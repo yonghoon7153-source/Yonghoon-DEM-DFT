@@ -631,7 +631,8 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  /* 작은 폰에서 글자를 200%로 키워도 화면이 68px 밑으로 눌리지 않는다. 모자라면 안내 칸이 줄어 스크롤된다. */
+  grid-template-rows: minmax(68px, 1fr) minmax(0, auto);
   gap: 10px;
 }
 .camera-panel {
