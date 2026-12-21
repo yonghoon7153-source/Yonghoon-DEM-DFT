@@ -1,4 +1,4 @@
-/* One window for the conversation and its next action. No fixed-height copy. */
+/* Home only. The main action stays beside the stage on wide screens, below on phones. */
 body:has(.screen-home) {
   background:
     radial-gradient(circle at 3px 3px, #ffffff8c 1.45px, transparent 1.65px) 0 0 / 28px 28px,
@@ -13,6 +13,8 @@ body:has(.screen-home) {
   margin-inline:auto;
   padding-block:calc(16px + var(--safe-t)) 4px;
 }
+/* The bottom tabs already occupy their own row. Keep focused controls inside the scrollport. */
+.app .screen-home :is(a,button) {scroll-margin-block:10px}
 .app .screen-home .top {
   align-items:center;
   flex-wrap:wrap;
@@ -40,92 +42,176 @@ body:has(.screen-home) {
   align-items:stretch;
   margin-block:auto 0;
   background:#fffef7;
-  border:2px solid #386370;
+  border:2.5px solid var(--stroke);
   border-radius:30px;
-  box-shadow:0 4px 0 #80b4ad,0 20px 36px -14px #2b686129;
+  box-shadow:0 5px 0 var(--stroke),0 20px 36px -14px #2b686129;
 }
-.screen-home .home-window .stage-cast {
-  position:relative;
+/* The scene uses the original lab and speech bubbles. The canvas keeps its own pose, crop and timing. */
+.home-scene {
   display:flex;
   flex-direction:column;
-  flex-wrap:nowrap;
-  justify-content:flex-end;
-  align-items:center;
   min-width:0;
-  min-height:0;
-  padding-top:clamp(16px,2.6vh,26px);
-  background:#c6f1ed url("../art/practice-window.svg") center / 100% 100% no-repeat;
-  border-bottom:2px solid #7ca59f;
+  container:scene / inline-size;
+  border-bottom:2px solid var(--stroke);
 }
-.screen-home .home-window .stage-cast .mascot {
-  width:min(74%,33vh,370px) !important;
-  width:min(74%,33dvh,370px) !important;
-  max-width:none;
-  margin:7px 2% 0 0;
-  filter:drop-shadow(0 2px 1px #3a7b7b33);
-}
-.screen-home .home-window .stage-cast .stage-talk {
-  flex:0 0 auto;
-  position:relative;
+.home-habit {
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:1.1fr 1fr .9fr;
   align-items:center;
-  align-self:center;
-  margin-block:auto 0;
-  max-width:calc(100% - 28px);
-  padding:11px 10px 11px 17px;
-  gap:3px 11px;
-  color:var(--ink);
-  background:#fffef9;
-  border:1.6px solid #49717a;
-  border-radius:22px;
-  box-shadow:0 4px 0 #3b737425;
+  margin:0;
+  padding:14px 4px;
+  border-bottom:2px solid var(--stroke);
+  background:var(--paper);
 }
-.home-window .stage-talk::after {
-  content:"";
-  position:absolute;
-  box-sizing:border-box;
-  width:16px;height:16px;
-  background:#fffef9;
-  border:solid #49717a;
-  border-width:0 1.6px 1.6px 0;
-  border-bottom-right-radius:4px;
-  bottom:-9px;
-  left:46%;
-  transform:rotate(45deg);
+.home-habit > div {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:3px;
+  padding:0 4px;
+  text-align:center;
 }
-.screen-home .home-window .bubbles {
-  align-items:stretch;
-  gap:0;
+.home-habit > div + div {border-left:2px dashed #bfd9d4}
+.home-habit dt {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-weight:750;
+  font-size:.93rem;
+  line-height:1.25;
+}
+.home-habit .lab-icon {width:1.38rem;height:1.38rem}
+.home-habit dd {margin:0;font:1.34rem/1.06 var(--title)}
+.home-habit .streak-short {display:none}
+.home-habit dd small {
+  font:720 .81rem/1.35 SUIT,sans-serif;
+  color:#46616a;
+  margin-inline-start:5px;
+  white-space:nowrap;
+}
+.home-scene .stage-cast {
+  flex:auto;
+  display:grid;
+  grid-template-columns:50% minmax(0,1fr);
+  align-items:end;
+  min-height:0;
+  padding-top:clamp(12px,3.6vh,36px);
+  background-position:48% bottom;
+}
+.home-scene .stage-cast .mascot {
+  grid-area:1 / 1;
+  width:121% !important;
+  max-width:none;
+  margin:0 0 0 -6%;
+}
+.home-scene .stage-cast .stage-talk {
+  grid-area:1 / 2;
+  align-items:flex-start;
   min-width:0;
-}
-.screen-home .home-window :is(.bubble,.bubble-measure) {
-  font-size:1rem;
-  letter-spacing:-.02em;
-  background:transparent;
-  border:none;
-  box-shadow:none;
-  border-radius:0;
-  font-weight:690;
-  padding:0;
-  line-height:1.44;
+  padding:0 12px clamp(12px,3.6vh,36px) 3px;
+  gap:13px;
   overflow-wrap:anywhere;
 }
-.home-window .bubble.typing {height:100%;align-items:center}
-.coach-sound {
-  display:grid;
-  place-items:center;
-  border:none;
-  border-radius:50%;
-  min-width:44px;
-  width:44px;height:44px;
-  padding:0;
-  color:#11685d;
-  background:#dff6ee;
+.home-scene .bubbles {max-width:100%;gap:10px}
+.home-scene :is(.bubble,.bubble-measure) {
+  font-size:1rem;
+  padding:10px 11px;
+  line-height:1.42;
+  margin:0;
+  border-radius:19px 19px 19px 4px;
+  border:1.6px solid var(--stroke);
+  box-shadow:0 3px 0 #3156673d;
+  overflow-wrap:anywhere;
 }
-.coach-sound:hover {background:#c9f1e5}
-.coach-sound:active {background:#b2ebdd}
-.home-window .stage-talk [data-voice-source] {grid-column:1/-1;text-align:right;color:var(--mut);font-size:.84rem}
+.home-scene .bubble.typing {padding:12px 14px}
+.home-voice {width:min(100%,8.55rem);position:relative}
+.home-voice:empty {display:none}
+.home-scene .coach-sound {
+  width:100%;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  background:#fff7cd;
+  padding:7px 13px;
+  min-height:48px;
+  border:2px solid var(--stroke);
+  border-radius:24px;
+  color:var(--ink);
+  font-size:.94rem;
+  font-weight:800;
+  line-height:1.25;
+  box-shadow:0 3px 0 var(--stroke);
+}
+.home-scene .coach-sound:hover {background:#ffefaa}
+.home-scene .coach-sound:active {background:#ffe697;box-shadow:none}
+.home-scene .home-voice:has([data-voice-source]) .coach-sound {padding-block:3px 19px;min-height:48px}
+.home-scene .home-voice .coach-sound + [data-voice-source] {
+  position:absolute;
+  inset:auto 0 4px;
+  text-align:center;
+  font-size:.79rem;
+  font-weight:740;
+  line-height:1.25;
+  color:#495e61;
+  pointer-events:none;
+}
+.home-bond {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  flex-wrap:wrap;
+  background:#beefdf;
+  border-top:2px solid var(--stroke);
+  font-size:.91rem;
+  font-weight:760;
+  text-align:center;
+  line-height:1.4;
+  padding:9px 14px;
+}
+.home-bond .bar {flex:1;min-width:50px;max-width:14rem;height:11px;border:2px solid var(--stroke)}
+@container scene (min-width:450px) {
+  .home-habit {padding-block:19px}
+  .home-habit dt {font-size:1.05rem}
+  .home-habit dd {font-size:1.56rem}
+  .home-scene .stage-cast .stage-talk {padding-right:20px;gap:18px}
+  .home-scene .bubbles {gap:14px}
+  .home-scene :is(.bubble,.bubble-measure) {font-size:1.14rem;padding:13px 17px}
+  .home-scene .home-voice {width:min(100%,9.5rem)}
+  .home-scene .coach-sound {font-size:1.02rem;padding:10px 18px}
+  .home-bond {font-size:1rem;padding:13px 25px;gap:18px}
+}
+@container scene (max-width:365px) {
+  .home-habit {padding-block:11px}
+  .home-scene .stage-cast {padding-top:16px}
+  .home-scene .stage-cast .stage-talk {padding-right:10px;padding-bottom:16px}
+  .home-scene :is(.bubble,.bubble-measure) {font-size:.96rem;padding:9px}
+}
+@container scene (max-width:20rem) {
+  .home-habit {padding:10px 2px}
+  .home-habit dt {font-size:.85rem;gap:3px}
+  .home-habit dd {font-size:1.16rem}
+  .home-habit .lab-icon {width:1.25rem;height:1.25rem}
+  .home-scene .stage-cast .stage-talk {padding-right:8px;gap:10px}
+  .home-scene :is(.bubble,.bubble-measure) {font-size:.91rem;padding:7px 8px}
+  .home-scene .coach-sound {font-size:.86rem;padding:5px 8px;gap:4px}
+  .home-bond {font-size:.86rem;gap:7px;padding:6px 11px}
+}
+/* Larger text can wrap above the character, never behind it. */
+@container scene (max-width:15.5rem) {
+  .home-habit dt {flex-direction:column}
+  .home-habit dd small {display:block;margin-inline-start:0}
+  .home-scene .home-voice:has([data-voice-source]) .coach-sound {padding-block:5px}
+  .home-scene .home-voice .coach-sound + [data-voice-source] {display:block;position:static;background:var(--paper);border-radius:8px;margin-top:7px}
+  .home-scene .stage-cast {display:flex;flex-flow:column;align-items:center;padding-top:12px}
+  .home-scene .stage-cast .stage-talk {flex-basis:auto;align-items:center;padding:0 12px 10px}
+  .home-scene .stage-cast .mascot {margin:0;width:min(78%,280px) !important}
+  .home-bond {flex-direction:column-reverse}
+  .home-bond .bar {flex:auto;width:90%}
+}
 
 .today-practice {
   display:flex;
@@ -148,7 +234,6 @@ body:has(.screen-home) {
   color:#197067;
   gap:0 6px;
 }
-.practice-length span {color:#679c8d}
 .today-practice h2 {
   margin:9px 0 0;
   font-size:1.83rem;
@@ -199,12 +284,12 @@ body:has(.screen-home) {
 }
 .screen-home .legal-links :is(a,button):hover {text-decoration:underline;text-underline-offset:3px}
 .screen-home+.tabbar {
-  border:1.5px solid #80afa6;
-  box-shadow:0 3px 0 #86b3a9,0 5px 16px #32586c12;
+  border:2px solid var(--stroke);
+  box-shadow:0 4px 0 var(--stroke),0 5px 16px #32586c12;
   background:#fffef8;
 }
 .screen-home+.tabbar button.on {
-  background:#c8f2e5;
+  background:#b2efdf;
   box-shadow:none;
   border:1px solid transparent;
 }
@@ -254,22 +339,10 @@ body:has(.screen-home) {
   .screen-home .top .lab-mark {width:46px;height:46px}
   .screen-home .top .day-mark {font-size:1.04rem}
   .screen-home .home-window.stage {
-    grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+    grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);
     border-radius:36px;
   }
-  .screen-home .home-window .stage-cast {
-    padding-top:clamp(21px,4vh,38px);
-    border:0;
-    border-right:2px solid #9ac2b7;
-  }
-  .screen-home .home-window .stage-cast .mascot {width:min(80%,47vh,415px) !important}
-  .screen-home .home-window .stage-cast .stage-talk {
-    padding:13px 13px 13px 22px;
-    max-width:calc(100% - 48px);
-    gap:4px 18px;
-    border-radius:25px;
-  }
-  .screen-home .home-window :is(.bubble,.bubble-measure) {font-size:1.12rem}
+  .home-scene {border-bottom:0;border-right:2px solid var(--stroke)}
   .today-practice {padding:40px clamp(22px,3.4vw,48px)}
   .today-practice h2 {font-size:clamp(1.9rem,3.3vw,2.55rem);margin-top:18px}
   .today-practice .practice-length {font-size:1.15rem}
@@ -280,16 +353,21 @@ body:has(.screen-home) {
   .screen-home+.tabbar {max-width:620px}
   .screen-home+.tabbar button {gap:7px;flex-direction:row;flex-wrap:wrap;font-size:1rem;min-height:51px}
 }
-@media(max-width:759px) and (max-height:730px), (max-width:350px) {
+@media (max-width:759px) and (max-height:850px) {
+  .today-practice {padding-block:18px 23px}
+  .today-practice .begin-today.btn.big {margin-top:18px}
+}
+@media (min-width:430px) and (max-width:759px) and (min-height:541px) {
+  .app:has(.screen-home) {max-width:clamp(420px,60vh,620px)}
+}
+@media (max-width:759px) and (max-height:780px), (max-width:350px) {
   .app:has(>.tabbar) .screen-home {padding-top:calc(8px + var(--safe-t))}
   .app .screen-home .top {margin-bottom:12px}
   .screen-home .top h1 {font-size:1.35rem;gap:6px}
   .screen-home .top .lab-mark {width:32px;height:32px}
   .screen-home .top .day-mark {font-size:.83rem}
-  .screen-home .home-window .stage-cast {padding-top:12px}
-  .screen-home .home-window .stage-cast .stage-talk {padding:8px 8px 8px 12px;gap:4px;max-width:calc(100% - 16px)}
-  .screen-home .home-window :is(.bubble,.bubble-measure) {font-size:.96rem}
-  .screen-home .home-window .stage-cast .mascot {width:min(74%,30vh) !important;width:min(74%,30dvh) !important}
+  .home-scene .stage-cast {padding-top:10px}
+  .home-scene .stage-cast .stage-talk {padding-bottom:10px}
   .today-practice {padding:14px 12px 19px}
   .today-practice h2 {margin-top:6px;font-size:1.55rem}
   .today-practice .practice-length {font-size:.93rem}
@@ -297,10 +375,15 @@ body:has(.screen-home) {
   .today-practice .begin-today.btn.big {min-height:52px;margin-top:14px}
   .screen-home .legal-links {margin-top:8px;column-gap:16px}
 }
-@media (max-width:759px) and (max-height:600px) {
-  .screen-home .home-window .stage-cast .mascot {width:min(70%,28vh) !important}
+@media (max-width:549px) and (max-height:630px) {
+  .today-practice .practice-length {display:none}
+  .home-scene .bubbles {gap:7px}
+  .home-scene .stage-cast .stage-talk {gap:9px}
+  .home-scene :is(.bubble,.bubble-measure) {padding:6px 8px;line-height:1.36}
+  .today-practice {padding-block:11px 14px}
+  .today-practice h2 {margin-top:0}
+  .today-practice .begin-today.btn.big {margin-top:11px}
   .screen-home .home-window.stage {border-radius:23px}
-  .screen-home .home-window .stage-cast .stage-talk {padding-block:6px}
   .screen-home .legal-links {margin-top:10px}
   .today-practice .begin-today.btn.big {min-height:50px}
 }
@@ -311,10 +394,9 @@ body:has(.screen-home) {
   .app .screen-home .top h1 {font-size:1.25rem}
   .app .screen-home .top .lab-mark {width:30px;height:30px}
   .screen-home .home-window.stage {grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:20px}
-  .screen-home .home-window .stage-cast {padding:8px 0 0;border:none;border-right:2px solid #9ac2b7}
-  .screen-home .home-window .stage-cast .stage-talk {max-width:calc(100% - 16px);padding:5px 8px 5px 10px;gap:6px;border-radius:18px}
-  .screen-home .home-window :is(.bubble,.bubble-measure) {font-size:.94rem}
-  .screen-home .home-window .stage-cast .mascot {width:min(64%,40vh) !important}
+  .home-scene {border:0;border-right:2px solid var(--stroke)}
+  .home-scene .stage-cast {padding-top:6px}
+  .home-scene .stage-cast .stage-talk {padding-bottom:6px}
   .today-practice {padding:10px 14px 16px}
   .today-practice h2 {font-size:1.45rem;margin-top:6px}
   .today-practice .practice-length,.practice-line {font-size:.95rem}
@@ -323,9 +405,25 @@ body:has(.screen-home) {
 }
 @media (min-width:550px) and (max-height:360px) {
   .app .screen-home .top {margin-bottom:4px}
-  .screen-home .home-window .stage-cast {padding-top:4px}
-  .screen-home .home-window .stage-cast .mascot {width:min(64%,34dvh) !important;margin-top:4px}
   .today-practice {padding-block:7px 10px}
+}
+/* Short screens keep the icon and reading together. The label remains available to screen readers. */
+@media (max-width:759px) and (max-height:700px), (max-height:540px) {
+  .home-habit {padding-block:9px}
+  .home-habit > div {flex-direction:row;flex-wrap:wrap;gap:5px}
+  .home-habit dt span,.home-habit dd small {
+    position:absolute;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+  }
+  .home-habit dd {font-size:1.06rem}
+  .home-habit .streak-short {display:inline;font:700 .83rem SUIT,sans-serif}
+}
+@media (min-width:550px) and (max-height:540px) {
+  .today-practice {align-self:start;padding-top:clamp(10px,5vh,22px)}
 }
 @media(prefers-contrast:more) {
   .screen-home .home-window.stage,.screen-home+.tabbar {border-color:var(--ink)}

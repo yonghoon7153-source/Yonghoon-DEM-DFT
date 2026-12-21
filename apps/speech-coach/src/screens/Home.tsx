@@ -16,7 +16,7 @@ import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
 import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
-import { speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, temperature } from "../lib/habit.ts";
+import { STAGES, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, temperature } from "../lib/habit.ts";
 
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -27,6 +27,10 @@ export default function Home({ app }: { app: AppApi }) {
   const days = useMemo(() => practiceDays(data.sessions,data.manualLog), [data.sessions,data.manualLog]);
   const streak = currentStreak(days, today);
   const stage = stageFor(data.habit.affinity);
+  const next = STAGES.find(step => step.min > data.habit.affinity);
+  const remaining = next ? next.min - data.habit.affinity : 0;
+  const progress = next ? Math.round(100 * (data.habit.affinity - stage.min) / (next.min - stage.min)) : 100;
+  const bondHint = next ? `‘${next.name}’까지 ${remaining}점` : "가장 가까운 사이예요";
   const temp = temperature(days, today);
   const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
   const doneToday = days.has(today);
@@ -96,32 +100,59 @@ export default function Home({ app }: { app: AppApi }) {
       </header>
 
       <section className="stage home-window" aria-labelledby="today-title">
-        <div className="stage-cast" role="group" aria-label="용순이">
-          {utt && <div className="stage-talk">
-            <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"}
-              onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />
-            {(!s.voiceOn || s.voiceVolume > 0) &&
-              <button type="button" className="coach-sound" aria-label={listenLabel} title={listenLabel}
-                aria-haspopup={s.voiceOn ? undefined : "dialog"}
-                aria-describedby={sourceLabel ? "home-voice-source" : undefined} onClick={listen}>
-                {v.pending || v.speaking
-                  ? <svg width="22" height="22" aria-hidden="true" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="3" fill="currentColor"/></svg>
-                  : <LabIcon name="sound" size={23}/>}
-                <span className="visually-off">{listenLabel}</span>
-              </button>}
-            {sourceLabel && <span id="home-voice-source" role="status" data-voice-source={source}>{sourceLabel}</span>}
-          </div>}
-          <Mascot immediateOutfit entryFront outfit={forHome(stage.level, doneToday)}
-            emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
-            afterLine={dialogueEnded(v, talking, utt?.lines.length ?? 0)}
-            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined}
-            talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
+        <div className="home-scene">
+          <dl className="home-habit" aria-label="용순이와 나의 연습">
+            <div>
+              <dt><LabIcon name="heart" size={28}/><span>친밀도</span></dt>
+              <dd>{stage.name}</dd>
+            </div>
+            <div>
+              <dt><LabIcon name="streak" size={28}/><span>연속 연습</span></dt>
+              <dd>
+                {streak}일<span aria-hidden="true" className="streak-short"> 연속</span>
+                {data.habit.bestStreak > 0 && <small>최고 {data.habit.bestStreak}일</small>}
+              </dd>
+            </div>
+            <div>
+              <dt><LabIcon name="clock" size={28}/><span>오늘</span></dt>
+              <dd>{doneToday ? "완료" : mission.minutes + "분"}</dd>
+            </div>
+          </dl>
+          <div className="stage-cast" role="group" aria-label="용순이">
+            {utt && <div className="stage-talk">
+              <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"}
+                onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />
+              <div className="home-voice">
+                {(!s.voiceOn || s.voiceVolume > 0) &&
+                  <button type="button" className="coach-sound" aria-label={listenLabel} title={listenLabel}
+                    aria-haspopup={s.voiceOn ? undefined : "dialog"}
+                    aria-describedby={sourceLabel ? "home-voice-source" : undefined} onClick={listen}>
+                    {v.pending || v.speaking
+                      ? <svg width="22" height="22" aria-hidden="true" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="3" fill="currentColor"/></svg>
+                      : <LabIcon name="sound" size={23}/>}
+                    <span>{listenLabel}</span>
+                  </button>}
+                {sourceLabel && <span id="home-voice-source" role="status" data-voice-source={source}>{sourceLabel}</span>}
+              </div>
+            </div>}
+            <Mascot immediateOutfit entryFront outfit={forHome(stage.level, doneToday)}
+              emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+              afterLine={dialogueEnded(v, talking, utt?.lines.length ?? 0)}
+              nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined}
+              talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
+          </div>
+          <div className="home-bond">
+            <div className="bar" role="progressbar" aria-label="친밀도 단계 진행률" aria-valuetext={bondHint}
+              aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+              <span style={{width: progress + "%"}}/>
+            </div>
+            <span>{bondHint}</span>
+          </div>
         </div>
         <div className="today-practice">
           <p className="practice-length">
-            <LabIcon name={doneToday ? "star" : "clock"} size={22}/>
+            <LabIcon name={doneToday ? "star" : "mission"} size={26}/>
             {doneToday ? "오늘 연습 완료" : data.habit.pendingComeback ? "다시 만난 날" : "오늘의 미션"}
-            <span aria-hidden="true">·</span> {mission.minutes}분
           </p>
           <h2 id="today-title"><span>{title}</span></h2>
           <p className="practice-line">{first ? "말속도와 군말, 시선을 점검할 수 있어요." : hint}</p>
