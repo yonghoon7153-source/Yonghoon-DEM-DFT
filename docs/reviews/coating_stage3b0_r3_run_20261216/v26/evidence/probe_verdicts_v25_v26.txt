@@ -1,0 +1,348 @@
+# coating r3 v2.6 evidence - probe rows, v2.5 tool (git archive 44bd559f3, tool 4002af75c3b0c448) vs v2.6 tool (git archive ee12d6b08, tool cd40cfbb2a60b910)
+# probes = docs/reviews/coating_stage3b0_r3_run_20261216/v25/recheck_20261221/scripts/<script>.py run with its run_in.sh at each copy root; raw outputs = probes/<probe>_v2{5,6}.txt (v2.5 outputs = the recheck's out/ files, byte for byte)
+# columns: attempt-1 / attempt-2 / final class · deterministic FAIL · verdict · verify rc  [attempt-1 tool reasons]; key probe: pre-check [allowed, reasons] · post [verdict, reasons, verified] · run guard
+# a row 'class' = a class / verdict / verify rc changed; 'reasons only' = the same classes and verdict, other reason codes
+
+## summary
+  counter_attacks     22 /   22 lines  changed rows: class 12 · reasons only 0 · '#' comment / text lines 5
+  place_attacks      154 /  154 lines  changed rows: class 9 · reasons only 4 · '#' comment / text lines 7
+  key_attacks         43 /   43 lines  changed rows: class 13 · reasons only 0 · '#' comment / text lines 0
+  exc_place_probe     25 /   25 lines  byte-identical
+  exc_place_probe2    10 /   10 lines  byte-identical
+  exc_place_probe3     7 /    7 lines  changed rows: class 1 · reasons only 2 · '#' comment / text lines 0
+  exc_place_probe4     5 /    5 lines  byte-identical
+  env_key_probe        7 /    7 lines  byte-identical
+  honest_runs         10 /   10 lines  byte-identical
+  honest_inf2          7 /    7 lines  byte-identical
+  cuts_any            22 /   22 lines  byte-identical
+  cuts_pos            22 /   22 lines  byte-identical
+  probes_items        46 /   46 lines  changed rows: class 0 · reasons only 1 · '#' comment / text lines 0
+  mem_honest          18 /   18 lines  byte-identical
+  total: probes 14 · byte-identical 9 · rows class changed 35 · rows reasons only 7 · comment / text lines changed 12
+
+== counter_attacks  (22 / 22 lines; class changed 12 · reasons only 0 · comment / text lines changed 5) - RC5-01 counter probe (recheck 12-21); script counter_attacks_v25.py
+   SAME    Q01 PRE_STEP calls 0 (honest) | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   TEXT    # Q02 PRE_STEP calls -1 codes []
+       ->  # Q02 PRE_STEP calls -1 codes ['PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) Q02 PRE_STEP calls -1 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   CHANGED (class) Q02 PRE_STEP calls -1 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   TEXT    # Q03 PRE_STEP calls 10**12+1 codes []
+       ->  # Q03 PRE_STEP calls 10**12+1 codes ['PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) Q03 PRE_STEP calls 10**12+1 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   CHANGED (class) Q03 PRE_STEP calls 10**12+1 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   TEXT    # Q04 PRE_STEP calls 0, extra -2 codes []
+       ->  # Q04 PRE_STEP calls 0, extra -2 codes ['PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) Q04 PRE_STEP calls 0, extra -2 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:extra_observation_calls']
+   CHANGED (class) Q04 PRE_STEP calls 0, extra -2 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:extra_observation_calls']
+   TEXT    # Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 codes []
+       ->  # Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 codes ['PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:calls_by_phase']
+   CHANGED (class) Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:calls_by_phase']
+   TEXT    # Q06 PRE_STEP calls -1, extra -2, PINCH -1 codes []
+       ->  # Q06 PRE_STEP calls -1, extra -2, PINCH -1 codes ['PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) Q06 PRE_STEP calls -1, extra -2, PINCH -1 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls', 'OBSERVER_COUNTERS_INVALID:extra_observation_calls']
+   CHANGED (class) Q06 PRE_STEP calls -1, extra -2, PINCH -1 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls', 'OBSERVER_COUNTERS_INVALID:extra_observation_calls']
+   CHANGED (class) Q07 IN_STEP kernel calls -1 | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['NONFINITE_RECORD_IDENTITY:OBSERVER_COUNTERS_INVALID:real_projection_calls', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   CHANGED (class) Q07 IN_STEP kernel calls -1 | twice   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['NONFINITE_RECORD_IDENTITY:OBSERVER_COUNTERS_INVALID:real_projection_calls', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   SAME    Q08 IN_STEP kernel calls 61645 (honest) | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+
+== place_attacks  (154 / 154 lines; class changed 9 · reasons only 4 · comment / text lines changed 7) - RC5-02 place probe (recheck 12-21; L06-L08 = the P3 note); script place_attacks_v25.py
+   SAME    K01 form1 (PINCH,1)@0 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K01 form1 (PINCH,1)@0 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K02 form2 (PINCH,1)@1 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K02 form2 (PINCH,1)@1 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K03 form2 (PINCH,54962)@54962 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K03 form2 (PINCH,54962)@54962 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K04 form1 (DWELL,1)@54962 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K04 form1 (DWELL,1)@54962 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K05 form3 (DWELL,54962)@54962 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K05 form3 (DWELL,54962)@54962 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K06 form3 (RELEASE,6678)@61640 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K06 form3 (RELEASE,6678)@61640 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K07 form1 (RELEASE,1)@61640 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K07 form1 (RELEASE,1)@61640 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K08 form3 (HOLD_FREE,30324)@91964 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K08 form3 (HOLD_FREE,30324)@91964 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K09 form2 last (HOLD_FREE,13355)@105319 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K09 form2 last (HOLD_FREE,13355)@105319 | twice  | TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD rc=0
+   SAME    K10 form4 (PINCH,None)@0 | then clean  | TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    K10 form4 (PINCH,None)@0 | twice  | TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=0
+   SAME    F01 (PINCH,54963)@54962 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F02 (DWELL,6679)@61640 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F03 (RELEASE,6678)@61641 prep form one step late | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F04 (RELEASE,6677)@61640 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F05 (HOLD_FREE,13356)@105319 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F06 (HOLD_FREE,13355)@105320 beyond total | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F07 (None,None)@0 TECH-arm (async-only form) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F08 (DWELL,100)@99 TECH-arm (async-only form 5) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F09 (PINCH,None)@1 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    F10 (HOLD_FREE,None)@91964 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    S01 signal (None,None)@0 | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    S02 signal (DWELL,100)@99 next phase before early-stop break | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    S03 signal (DWELL,100)@100 after-increment break | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    S04 signal (HOLD_FREE,5)@61645 next phase of RELEASE 5 | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    S05 signal (PINCH,5)@61645 (no form) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    S06 signal (HOLD_FREE,13356)@105319 (no form) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    N01 phase ' RELEASE' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    N02 phase 'release' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    N03 phase 'RELEASE'+ZWSP | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    N04 phase fullwidth | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    N05 phase 5 (int) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    N06 phase '' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    P01 phase_step 5.0 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    P02 phase_step '5' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    P03 phase_step False | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    P04 phase_step 10**13 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    D01 steps_done None | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    D02 steps_done 61645.0 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    D03 steps_done '61645' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   SAME    D04 steps_done 10**12+1 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   TEXT    # L01 first_repo_line None (locked module) codes [] class TECH_ARM
+       ->  # L01 first_repo_line None (locked module) codes ['FIRST_REPO_FRAME'] class TECH_ARM
+   CHANGED (class) L01 first_repo_line None (locked module) | then clean   [brief §1 R3RC5-P102 (exception frame / cause)]
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME']
+   CHANGED (class) L01 first_repo_line None (locked module) | twice   [brief §1 R3RC5-P102 (exception frame / cause)]
+          v25: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=0
+          v26: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME']
+   SAME    L02 first_repo_line True | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   SAME    L03 first_repo_line 1400.0 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   SAME    L04 first_repo_line '1400' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   SAME    L05 first_repo_line 10**12+1 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   TEXT    # L06 first_repo_function None codes [] class TECH_ARM
+       ->  # L06 first_repo_function None codes ['FIRST_REPO_FRAME'] class TECH_ARM
+   CHANGED (class) L06 first_repo_function None | then clean   [brief §1 P3 note (function None / 'other' · locked_core)]
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME']
+   TEXT    # L07 first_repo_function 'other' codes [] class TECH_ARM
+       ->  # L07 first_repo_function 'other' codes ['FIRST_REPO_FUNCTION'] class TECH_ARM
+   CHANGED (class) L07 first_repo_function 'other' | then clean   [brief §1 P3 note (function None / 'other' · locked_core)]
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FUNCTION']
+   TEXT    # L08 locked_core False (locked module) codes [] class TECH_ARM
+       ->  # L08 locked_core False (locked module) codes ['LOCKED_CORE'] class TECH_ARM
+   CHANGED (class) L08 locked_core False (locked module) | then clean   [brief §1 P3 note (function None / 'other' · locked_core)]
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:LOCKED_CORE']
+   SAME    T01 timing 'in_step' | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    T02 timing None | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    O01 PRE_STEP calls 0 honest | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   CHANGED (reasons only) O02 PRE_STEP calls 61645.0 | then clean   [already TECH_TOOL on v2.5; v2.6 adds the reason code PRE_STEP_OBSERVER_CALLS]
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED (reasons only) O03 PRE_STEP calls '61645' | then clean   [already TECH_TOOL on v2.5; v2.6 adds the reason code PRE_STEP_OBSERVER_CALLS]
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED (reasons only) O04 PRE_STEP calls True | then clean   [already TECH_TOOL on v2.5; v2.6 adds the reason code PRE_STEP_OBSERVER_CALLS]
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) O05 PRE_STEP calls -1 | then clean   [RC5-01 form: PRE_STEP calls -1 (the same input as Q02; not named in brief §1)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   SAME    O06 PRE_STEP calls 0, extra KE 2 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED (class) O07 PRE_STEP calls 0, calls_by_phase list | then clean   [brief §1 R3RC5-P101 (observer counters)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   SAME    O08 PRE_STEP calls 0, calls_by_phase PINCH 5 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   TEXT    # C01 PRE_STEP calls 61645 + python_cause_type '' codes [] class TECH_RESOURCE
+       ->  # C01 PRE_STEP calls 61645 + python_cause_type '' codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+   CHANGED (class) C01 PRE_STEP calls 61645 + python_cause_type '' | then clean   [brief §1 R3RC5-P102 (exception frame / cause)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE']
+   TEXT    # C02 PRE_STEP calls 61645 + python_cause_type '   ' codes [] class TECH_RESOURCE
+       ->  # C02 PRE_STEP calls 61645 + python_cause_type '   ' codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+   CHANGED (class) C02 PRE_STEP calls 61645 + python_cause_type '   ' | then clean   [brief §1 R3RC5-P102 (exception frame / cause)]
+          v25: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE']
+   SAME    C03 PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   TEXT    # C04 PRE_STEP calls 61645 + python_cause_type 5 (int) codes [] class TECH_RESOURCE
+       ->  # C04 PRE_STEP calls 61645 + python_cause_type 5 (int) codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+   CHANGED (reasons only) C04 PRE_STEP calls 61645 + python_cause_type 5 (int) | then clean   [already TECH_TOOL on v2.5 (int cause); v2.6 adds the reason code PYTHON_CAUSE_TYPE]
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+          v26: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE', 'EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   SAME    R01 bare MemoryError, cause MEMORY (honest) | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    R02 bare MemoryError, cause EXCEPTION | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    R03 bare MemoryError + phase RELEASE | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    R04 bare MemoryError + first_repo_line 1400 | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    R05 MemoryError timing None, module locked | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    R06 KeyError timing None (not MemoryError) | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING']
+   SAME    R07 signal PRE_STEP run record (honest) | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    R08 signal IN_STEP (RELEASE,5)@61645 run record | then clean  | TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS rc=0
+   SAME    R09 signal IN_STEP (RELEASE,5)@61650 run record | then clean  | TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+
+== key_attacks  (43 / 43 lines; class changed 13 · reasons only 0 · comment / text lines changed 0) - RC5-03 key probe (recheck 12-21); script key_attacks_v25.py
+   SAME    C1 genuine new environment (python 3.11.0)  | pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+   SAME    C2 same environment  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + TAB  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + LF  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + VT  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + FF  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + FS  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + US  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + NEL  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + NBSP  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + IDEOGRAPHIC_SPACE  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + LINE_SEP  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + THIN_SPACE  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python + OGHAM  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python interior space '3.10 .0'  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new python interior tab '3.10\t.0'  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new blas part '1 ' (trailing space)  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    A new blas name 'syn thetic'  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   CHANGED (class) B new python + ZWSP U+200B   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + BOM U+FEFF   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + WJ U+2060   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + ZWNJ U+200C   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + ZWJ U+200D   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + SHY U+00AD   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new python + MVS U+180E   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) B new blas part '1'+ZWSP   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.blas_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.blas_version']
+   CHANGED (class) C new python fullwidth '\uff13.\uff11\uff10.\uff10'   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) C new python arabic-indic digits   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.python_version']
+   CHANGED (class) C new blas name case 'Synthetic'   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    C new blas parts ['1','']  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    C new blas parts ['1','0'] (a real change)  | pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+   CHANGED (class) C new blas parts ['1.0'] (env_record splits on '.')   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:new.blas_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:new.blas_version']
+   SAME    D new python None  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    D new python float 3.11  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    D new numpy list  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    D new blas parts str '1'  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    D new blas parts [1] (int)  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    E old python '   ' + genuine new  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    E old python '미기록' + genuine new  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   SAME    E old python trailing space + genuine new  | pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+   SAME    E old python None + genuine new  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+   CHANGED (class) F old python +ZWSP, new = honest old   [brief §1 R3RC5-P103 (software key characters)]
+          v25: pre=[True, []] post=['3B0_R3_PASS', [], True] guard=[]
+          v26: pre=[False, ['SOFTWARE_KEY_FORM:old.python_version']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_FORM:old.python_version']
+   SAME    F old python +NBSP, new = honest old  | pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] post=['3B0_R3_TECH_HOLD', ['TECH_TOOL'], True] guard=['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']
+
+== exc_place_probe  (25 / 25 lines; byte-identical) - v2.4 recheck exception-place rows; script v24rc_exc_place_probe.py
+
+== exc_place_probe2  (10 / 10 lines; byte-identical) - v2.4 recheck place forms; script v24rc_exc_place_probe2.py
+
+== exc_place_probe3  (7 / 7 lines; class changed 1 · reasons only 2 · comment / text lines changed 0) - v2.4 recheck PRE_STEP signal receipts; script v24rc_exc_place_probe3.py
+   SAME    REF tool-class defect (return record in IN_STEP) | then clean  | TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['NONFINITE_RECORD_IDENTITY:RETURN_RECORD_BEFORE_RETURN']
+   CHANGED (class) PRE_STEP signal, honest | then clean   [receipt with NO observer counters (test helper calls=None): a form the writer cannot give (R3Observer.report L1259-L1263 always writes the three counters; run_r3_arm L1924) - the v2.4 recheck called the signal place honest, not the observer]
+          v25: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS rc=0
+          v26: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls']
+   CHANGED (reasons only) PRE_STEP signal + phase RELEASE / phase_step 5 / steps_done 61645 | then clean   [already TECH_TOOL on v2.5 (PLACE_OUTSIDE_STEP); v2.6 adds PRE_STEP_OBSERVER_CALLS (same calls=None form)]
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP']
+          v26: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP', 'EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED (reasons only) PRE_STEP signal + phase_step -1 | then clean   [already TECH_TOOL on v2.5 (PLACE_OUTSIDE_STEP); v2.6 adds PRE_STEP_OBSERVER_CALLS (same calls=None form)]
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP']
+          v26: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP', 'EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   SAME    PRE_STEP signal + observer calls 61645, no record | then clean  | TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   SAME    PRE_STEP signal + observer calls 61645, no record | twice  | TECH_TOOL/TECH_TOOL/TECH_TOOL det=None 3B0_R3_TECH_HOLD rc=2  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+
+== exc_place_probe4  (5 / 5 lines; byte-identical) - v2.4 recheck phase preparation lines (5 lines); script v24rc_exc_place_probe4.py
+
+== env_key_probe  (7 / 7 lines; byte-identical) - v2.4 recheck environment-change keys (7); script v24rc_env_key_probe.py
+
+== honest_runs  (10 / 10 lines; byte-identical) - honest in-process runs, real 12-cell smoke (10); script v24rc_honest_runs.py
+
+== honest_inf2  (7 / 7 lines; byte-identical) - honest in-process runs, inf without log (7); script v24rc_honest_inf2.py
+
+== cuts_any  (22 / 22 lines; byte-identical) - honest in-process cuts, real 12-cell smoke (22); script v24rc_cuts_any.py
+
+== cuts_pos  (22 / 22 lines; byte-identical) - honest in-process cuts with positive rows (22); script v24rc_cuts_pos.py
+
+== probes_items  (46 / 46 lines; class changed 0 · reasons only 1 · comment / text lines changed 0) - v2.4 recheck record-item probes (46); script v24rc_probes_items.py
+   SAME    P102 PINCH calls -1  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:blade_steps_match_r2_diag']
+   SAME    P102 PINCH n_jbn_positive -5  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:blade_steps_match_r2_diag']
+   SAME    P102 PINCH n_w_blade_positive -1  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_PER_PHASE_COUNT_INVALID']
+   SAME    P102 pos_rows_dropped -1  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_DROPPED_INVALID']
+   SAME    P102 n_viol_b -1  | TECH_TOOL FIX_TOOL_NEW_PIN ['LA_B_COUNTER_INVALID']
+   CHANGED (reasons only) P102 real_projection_calls -1   [RC5-01 input (calls -1): already TECH_TOOL on v2.5; v2.6 names OBSERVER_COUNTERS_INVALID first]
+          v25: TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:calls_match_expected']
+          v26: TECH_TOOL FIX_TOOL_NEW_PIN ['OBSERVER_COUNTERS_INVALID:real_projection_calls', 'CROSSCHECK:calls_match_expected']
+   SAME    P102 PINCH n_jbn_positive > calls  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:blade_steps_match_r2_diag']
+   SAME    P102 PINCH n_w_blade_positive True  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_PER_PHASE_COUNT_INVALID']
+   SAME    P102 n_viol_b 2.0  | TECH_TOOL FIX_TOOL_NEW_PIN ['LA_B_COUNTER_INVALID']
+   SAME    P102 R3 max_at_step None  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISMATCH', 'CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH']
+   SAME    P102 R3 max_at_phase_step None  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISSING', 'CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISMATCH']
+   SAME    P102 R3 k_before_at_max None  | TECH_TOOL FIX_TOOL_NEW_PIN ['CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH']
+   SAME    P102 R3 control  | OK None []
+   SAME    P105 rr arm_id other  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_ARM_ID', 'RUN_RECORD_RECEIPT_CONTRADICTION']
+   SAME    P105 rr attempt 2  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_RECEIPT_CONTRADICTION']
+   SAME    P105 rr attempt True  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_ATTEMPT', 'RUN_RECORD_RECEIPT_CONTRADICTION']
+   SAME    P105 rr cause EXCEPTION  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_CAUSE_EXCEPTION', 'RUN_RECORD_RECEIPT_CONTRADICTION']
+   SAME    P105 rr env_key other  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_RECEIPT_ENV_KEY']
+   SAME    P105 rr input_pin other  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_RECEIPT_CONTRADICTION']
+   SAME    P105 rr registration other  | TECH_TOOL FIX_TOOL_NEW_PIN ['RUN_RECORD_KEYS']
+   SAME    P106 two attempts no receipt no run record  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NO_RECEIPT_NO_RUN_RECORD"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+   SAME    P106 run-record locked-core IN_STEP exception twice  | {"det": true, "final": "FAIL", "first": "TECH_ARM", "reasons": [], "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+   SAME    PA101 unknown phase  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PHASE"], "verdict": "3B0_R3_TECH_HOLD", "verif
+   SAME    PA101 unknown field  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_FIELD"], "verdict": "3B0_R3_TECH_HOLD", "verif
+   SAME    PA101 step mismatch  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PLACE"], "verdict": "3B0_R3_TECH_HOLD", "verif
+   SAME    PA101 step out of range  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PLACE"], "verdict": "3B0_R3_TECH_HOLD", "verif
+   SAME    PA101 return record, stored finite  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:CORE_RETURN_VALUE_NOT_NULL"], "verdict": "3B0_R3_TE
+   SAME    RC101 B1a w_blade nan, sums finite  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFIN
+   SAME    RC101 B1b w_blade +inf, sums finite  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFIN
+   SAME    RC101 B1c K_before nan alone  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "verdict": "3B0_R3_TECH_HO
+   SAME    RC101 B2a j_bn nan alone  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:PINCH_IMPULSE_BUT_I_PINCH_FINITE", "NONFINITE_RECOR
+   SAME    RC101 B2b j_bt nan alone  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_R
+   SAME    RC101 B4 observer record at a null leaf  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "verdict": "3B
+   SAME    RC101 B3 float record at domain_exit_info  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_NON_FLOAT_LEAF"], "verdict": "3B0_
+   SAME    R2P201 lone j_bn  | TECH_RESOURCE RERUN_ONCE []
+   SAME    R2P201 j_bn + W_b  | TECH_RESOURCE RERUN_ONCE []
+   SAME    R2P201 chain, observed sum finite  | TECH_RESOURCE RERUN_ONCE []
+   SAME    R2P201 lone K_before +inf  | TECH_RESOURCE RERUN_ONCE []
+   SAME    R2P203 (ga) observed sum NaN, no step record  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_IDENTITY:OBSERVER_RECORD_DUPLICATE", "STORED_VALUES_CONTRADICT:SUM_POS_
+   SAME    R2P203 (na) kernel sum NaN, no step record  | {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_IDENTITY:RETURN_RECORD_DUPLICATE", "LA_A_PARTIAL_NONFINITE_BUT_SUM_FINI
+   SAME    R2P203 (da) lone w_blade NaN + null sums  | {"det": true, "final": "FAIL", "first": "TECH_ARM", "reasons": [], "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+   SAME    Q701 complete synthetic key  | {"errors": [], "rc": 0, "status": "CHECK_R3_OK"}
+   SAME    Q701 blas_core None  | {"errors": ["ENV_KEY_INCOMPLETE:blas_core"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+   SAME    Q701 cpu_model blank  | {"errors": ["ENV_KEY_INCOMPLETE:cpu_model"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+   SAME    Q701 blas version empty  | {"errors": ["ENV_KEY_INCOMPLETE:blas_version"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+   SAME    guard  | {"blocked": 0}
+
+== mem_honest  (18 / 18 lines; byte-identical) - honest MemoryError forms M01-M06 (recheck 12-21); script mem_honest_v25.py

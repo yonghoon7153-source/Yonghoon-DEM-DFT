@@ -1,0 +1,22 @@
+# Q01 PRE_STEP calls 0 (honest) codes []
+Q01 PRE_STEP calls 0 (honest) | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# Q02 PRE_STEP calls -1 codes []
+Q02 PRE_STEP calls -1 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q02 PRE_STEP calls -1 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# Q03 PRE_STEP calls 10**12+1 codes []
+Q03 PRE_STEP calls 10**12+1 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q03 PRE_STEP calls 10**12+1 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# Q04 PRE_STEP calls 0, extra -2 codes []
+Q04 PRE_STEP calls 0, extra -2 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q04 PRE_STEP calls 0, extra -2 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 codes []
+Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q05 PRE_STEP calls 0, calls_by_phase PINCH -1 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# Q06 PRE_STEP calls -1, extra -2, PINCH -1 codes []
+Q06 PRE_STEP calls -1, extra -2, PINCH -1 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q06 PRE_STEP calls -1, extra -2, PINCH -1 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# Q07 IN_STEP kernel calls -1 codes []
+Q07 IN_STEP kernel calls -1 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+Q07 IN_STEP kernel calls -1 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# Q08 IN_STEP kernel calls 61645 (honest) codes []
+Q08 IN_STEP kernel calls 61645 (honest) | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}

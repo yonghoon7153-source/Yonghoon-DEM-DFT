@@ -1,0 +1,46 @@
+P102 PINCH calls -1 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:blade_steps_match_r2_diag"]}
+P102 PINCH n_jbn_positive -5 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:blade_steps_match_r2_diag"]}
+P102 PINCH n_w_blade_positive -1 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_PER_PHASE_COUNT_INVALID"]}
+P102 pos_rows_dropped -1 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_DROPPED_INVALID"]}
+P102 n_viol_b -1 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["LA_B_COUNTER_INVALID"]}
+P102 real_projection_calls -1 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["OBSERVER_COUNTERS_INVALID:real_projection_calls", "CROSSCHECK:calls_match_expected"]}
+P102 PINCH n_jbn_positive > calls {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:blade_steps_match_r2_diag"]}
+P102 PINCH n_w_blade_positive True {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_PER_PHASE_COUNT_INVALID"]}
+P102 n_viol_b 2.0 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["LA_B_COUNTER_INVALID"]}
+P102 R3 max_at_step None {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISMATCH", "CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH"]}
+P102 R3 max_at_phase_step None {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISSING", "CROSSCHECK:positive_rows_consistent:ROW_MAX_POSITION_MISMATCH"]}
+P102 R3 k_before_at_max None {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH"]}
+P102 R3 control {"action": null, "cls": "OK", "tool": []}
+P105 rr arm_id other {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_ARM_ID", "RUN_RECORD_RECEIPT_CONTRADICTION"]}
+P105 rr attempt 2 {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_RECEIPT_CONTRADICTION"]}
+P105 rr attempt True {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_ATTEMPT", "RUN_RECORD_RECEIPT_CONTRADICTION"]}
+P105 rr cause EXCEPTION {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_CAUSE_EXCEPTION", "RUN_RECORD_RECEIPT_CONTRADICTION"]}
+P105 rr env_key other {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_RECEIPT_ENV_KEY"]}
+P105 rr input_pin other {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_RECEIPT_CONTRADICTION"]}
+P105 rr registration other {"action": "FIX_TOOL_NEW_PIN", "cls": "TECH_TOOL", "tool": ["RUN_RECORD_KEYS"]}
+P106 two attempts no receipt no run record {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NO_RECEIPT_NO_RUN_RECORD"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+P106 run-record locked-core IN_STEP exception twice {"det": true, "final": "FAIL", "first": "TECH_ARM", "reasons": [], "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+PA101 unknown phase {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PHASE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+PA101 unknown field {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_FIELD"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+PA101 step mismatch {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PLACE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+PA101 step out of range {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_PLACE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+PA101 return record, stored finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:CORE_RETURN_VALUE_NOT_NULL"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B1a w_blade nan, sums finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B1b w_blade +inf, sums finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B1c K_before nan alone {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B2a j_bn nan alone {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:PINCH_IMPULSE_BUT_I_PINCH_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B2b j_bt nan alone {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_B", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B4 observer record at a null leaf {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+RC101 B3 float record at domain_exit_info {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:RETURN_RECORD_AT_NON_FLOAT_LEAF"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+R2P201 lone j_bn {"action": "RERUN_ONCE", "cls": "TECH_RESOURCE", "tool": []}
+R2P201 j_bn + W_b {"action": "RERUN_ONCE", "cls": "TECH_RESOURCE", "tool": []}
+R2P201 chain, observed sum finite {"action": "RERUN_ONCE", "cls": "TECH_RESOURCE", "tool": []}
+R2P201 lone K_before +inf {"action": "RERUN_ONCE", "cls": "TECH_RESOURCE", "tool": []}
+R2P203 (ga) observed sum NaN, no step record {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_IDENTITY:OBSERVER_RECORD_DUPLICATE", "STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+R2P203 (na) kernel sum NaN, no step record {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "reasons": ["NONFINITE_RECORD_IDENTITY:RETURN_RECORD_DUPLICATE", "LA_A_PARTIAL_NONFINITE_BUT_SUM_FINITE:sum_pos_blade"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+R2P203 (da) lone w_blade NaN + null sums {"det": true, "final": "FAIL", "first": "TECH_ARM", "reasons": [], "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+Q701 complete synthetic key {"errors": [], "rc": 0, "status": "CHECK_R3_OK"}
+Q701 blas_core None {"errors": ["ENV_KEY_INCOMPLETE:blas_core"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+Q701 cpu_model blank {"errors": ["ENV_KEY_INCOMPLETE:cpu_model"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+Q701 blas version empty {"errors": ["ENV_KEY_INCOMPLETE:blas_version"], "rc": 2, "status": "CHECK_R3_STOP_ENV_KEY"}
+guard {"blocked": 0}

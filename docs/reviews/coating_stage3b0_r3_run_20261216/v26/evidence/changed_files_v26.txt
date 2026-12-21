@@ -1,0 +1,38 @@
+# coating r3 v2.6 - files changed by the tests-first, red-record, fix and test-input commits (git diff 44bd559f3 b7f7b40c2); the records commit after b7f7b40c2 adds only files under v26/
+$ git diff --stat 44bd559f3 b7f7b40c2
+ .../coating_stage3b0_r3_run_20261216/r3_block.txt  |   4 +-
+ .../coating_stage3b0_r3_run_20261216/r3_run.sh     |   2 +-
+ .../v26/tests_first_red_20261221.md                |  48 ++
+ scripts/coating_mpm_stage3b0_r3.py                 | 266 ++++++-
+ scripts/test_coating_mpm_stage3b0_r3.py            | 785 ++++++++++++++++++++-
+ 5 files changed, 1092 insertions(+), 13 deletions(-)
+$ git diff --name-status 44bd559f3 b7f7b40c2
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+A	docs/reviews/coating_stage3b0_r3_run_20261216/v26/tests_first_red_20261221.md
+M	scripts/coating_mpm_stage3b0_r3.py
+M	scripts/test_coating_mpm_stage3b0_r3.py
+$ git log --oneline 44bd559f3..b7f7b40c2
+b7f7b40c2 coating r3 v2.6: two more test inputs after the first mutation run (K03 · W28; tests only, tool unchanged)
+ee12d6b08 coating r3 v2.6: one record-form check (field -> rule table citing writer lines) at classify stage 4, the IN_STEP calls binding and the PRE_STEP observer-call guard; exception frame / function / locked_core / cause type forms; software-key characters and BLAS-name case for the environment change; regenerated runner and block
+7a5837417 coating r3 v2.6: tests-first red record (v2.5 tool on the tests-first tree: 127 ran, 114 sub-failures + 3 errors, 32 controls green)
+8a95fd50c coating r3 v2.6: tests first for RC5-01 (observer counters), RC5-02 (exception frame and cause) and RC5-03 (environment key characters)
+$ git diff --stat ee12d6b08 b7f7b40c2   (the last commit: test inputs only, tool / runner / block unchanged)
+ scripts/test_coating_mpm_stage3b0_r3.py | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+# runner and block: the only changed lines (tool pin line · md5 gate line)
+-4002af75c3b0c448afa3faba6a3c660bdbb6b37bde60233ba7b908179d1a0aa2  scripts/coating_mpm_stage3b0_r3.py
++cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  scripts/coating_mpm_stage3b0_r3.py
+-if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 044b1a2e255ed696dc9cd1a3738f79ca ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
++if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 7467fae41dd19ff84f52952da505466f ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
+-4002af75c3b0c448afa3faba6a3c660bdbb6b37bde60233ba7b908179d1a0aa2  scripts/coating_mpm_stage3b0_r3.py
++cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  scripts/coating_mpm_stage3b0_r3.py
+# sha256 (v2.5 = 44bd559f3 · v2.6 = b7f7b40c2)
+scripts/coating_mpm_stage3b0_r3.py  v2.5 4002af75c3b0c448afa3faba6a3c660bdbb6b37bde60233ba7b908179d1a0aa2 (5345 lines)  v2.6 cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27 (5599 lines)
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh  v2.5 92256764075572c3d43988672332bd799b421a4494eadecb2cc9fc2f8b735cfd (815 lines)  v2.6 0f6c693d2e644334608fd17b1d7e9ded0e22bd74833d16b8970be497134f1bee (815 lines)
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt  v2.5 30e9a2b2da2b8dafb6727823be7565c61481af35271d323a5361e8fce7f3c8a5 (823 lines)  v2.6 09b728b0b0455335ca1b770a88bb83914cf6342d29f1378bbf37d91b7462428c (823 lines)
+scripts/make_coating_stage3b0_r3_block.py  v2.5 0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe (195 lines)  v2.6 0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe (195 lines)
+scripts/test_coating_mpm_stage3b0_r3.py  v2.5 ab2c43daa0b4fca21c3e35171d0223d8445ca916311a31dc607e5cc20451cf5f (7593 lines)  v2.6 e69fb6dab460acca1437c69b964e34566a5bbb6d69d4f2e6a7cbb03f81bb7eda (8370 lines)
+# runner md5: v2.5 044b1a2e255ed696dc9cd1a3738f79ca · v2.6 7467fae41dd19ff84f52952da505466f
+# test file at the tests-first commit 8a95fd50c: 26ce0704d2cb09cc53436f401b2219b284d837a858d930aa1b248a5f4bbefd90 (8353 lines; ee12d6b08 the same: yes); b7f7b40c2 adds 17 lines (test_123 · test_126)
+# tool at ee12d6b08 = tool at b7f7b40c2: yes · runner: yes · block: yes

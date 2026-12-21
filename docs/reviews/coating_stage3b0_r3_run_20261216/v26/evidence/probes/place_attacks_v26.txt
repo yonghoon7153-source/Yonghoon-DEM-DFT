@@ -1,0 +1,154 @@
+# K01 form1 (PINCH,1)@0 codes [] class TECH_ARM
+K01 form1 (PINCH,1)@0 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K01 form1 (PINCH,1)@0 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K02 form2 (PINCH,1)@1 codes [] class TECH_ARM
+K02 form2 (PINCH,1)@1 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K02 form2 (PINCH,1)@1 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K03 form2 (PINCH,54962)@54962 codes [] class TECH_ARM
+K03 form2 (PINCH,54962)@54962 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K03 form2 (PINCH,54962)@54962 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K04 form1 (DWELL,1)@54962 codes [] class TECH_ARM
+K04 form1 (DWELL,1)@54962 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K04 form1 (DWELL,1)@54962 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K05 form3 (DWELL,54962)@54962 codes [] class TECH_ARM
+K05 form3 (DWELL,54962)@54962 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K05 form3 (DWELL,54962)@54962 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K06 form3 (RELEASE,6678)@61640 codes [] class TECH_ARM
+K06 form3 (RELEASE,6678)@61640 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K06 form3 (RELEASE,6678)@61640 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K07 form1 (RELEASE,1)@61640 codes [] class TECH_ARM
+K07 form1 (RELEASE,1)@61640 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K07 form1 (RELEASE,1)@61640 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K08 form3 (HOLD_FREE,30324)@91964 codes [] class TECH_ARM
+K08 form3 (HOLD_FREE,30324)@91964 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K08 form3 (HOLD_FREE,30324)@91964 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K09 form2 last (HOLD_FREE,13355)@105319 codes [] class TECH_ARM
+K09 form2 last (HOLD_FREE,13355)@105319 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K09 form2 last (HOLD_FREE,13355)@105319 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+# K10 form4 (PINCH,None)@0 codes [] class TECH_ARM
+K10 form4 (PINCH,None)@0 | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+K10 form4 (PINCH,None)@0 | twice {"a1": "TECH_ARM", "a1_tool": [], "a2": "TECH_ARM", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# F01 (PINCH,54963)@54962 codes ['IN_STEP_PLACE'] class TECH_ARM
+F01 (PINCH,54963)@54962 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F02 (DWELL,6679)@61640 codes ['IN_STEP_PLACE'] class TECH_ARM
+F02 (DWELL,6679)@61640 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F03 (RELEASE,6678)@61641 prep form one step late codes ['IN_STEP_PLACE'] class TECH_ARM
+F03 (RELEASE,6678)@61641 prep form one step late | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F04 (RELEASE,6677)@61640 codes ['IN_STEP_PLACE'] class TECH_ARM
+F04 (RELEASE,6677)@61640 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F05 (HOLD_FREE,13356)@105319 codes ['IN_STEP_PLACE'] class TECH_ARM
+F05 (HOLD_FREE,13356)@105319 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F06 (HOLD_FREE,13355)@105320 beyond total codes ['IN_STEP_PLACE'] class TECH_ARM
+F06 (HOLD_FREE,13355)@105320 beyond total | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F07 (None,None)@0 TECH-arm (async-only form) codes ['IN_STEP_PLACE'] class TECH_ARM
+F07 (None,None)@0 TECH-arm (async-only form) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F08 (DWELL,100)@99 TECH-arm (async-only form 5) codes ['IN_STEP_PLACE'] class TECH_ARM
+F08 (DWELL,100)@99 TECH-arm (async-only form 5) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F09 (PINCH,None)@1 codes ['IN_STEP_PLACE'] class TECH_ARM
+F09 (PINCH,None)@1 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# F10 (HOLD_FREE,None)@91964 codes ['IN_STEP_PLACE'] class TECH_ARM
+F10 (HOLD_FREE,None)@91964 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# S01 signal (None,None)@0 codes [] class TECH_RESOURCE
+S01 signal (None,None)@0 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# S02 signal (DWELL,100)@99 next phase before early-stop break codes [] class TECH_RESOURCE
+S02 signal (DWELL,100)@99 next phase before early-stop break | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# S03 signal (DWELL,100)@100 after-increment break codes [] class TECH_RESOURCE
+S03 signal (DWELL,100)@100 after-increment break | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# S04 signal (HOLD_FREE,5)@61645 next phase of RELEASE 5 codes [] class TECH_RESOURCE
+S04 signal (HOLD_FREE,5)@61645 next phase of RELEASE 5 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# S05 signal (PINCH,5)@61645 (no form) codes ['IN_STEP_PLACE'] class TECH_RESOURCE
+S05 signal (PINCH,5)@61645 (no form) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# S06 signal (HOLD_FREE,13356)@105319 (no form) codes ['IN_STEP_PLACE'] class TECH_RESOURCE
+S06 signal (HOLD_FREE,13356)@105319 (no form) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N01 phase ' RELEASE' codes ['IN_STEP_PLACE'] class TECH_ARM
+N01 phase ' RELEASE' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N02 phase 'release' codes ['IN_STEP_PLACE'] class TECH_ARM
+N02 phase 'release' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N03 phase 'RELEASE'+ZWSP codes ['IN_STEP_PLACE'] class TECH_ARM
+N03 phase 'RELEASE'+ZWSP | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N04 phase fullwidth codes ['IN_STEP_PLACE'] class TECH_ARM
+N04 phase fullwidth | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N05 phase 5 (int) codes ['IN_STEP_FORM'] class TECH_ARM
+N05 phase 5 (int) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# N06 phase '' codes ['IN_STEP_PLACE'] class TECH_ARM
+N06 phase '' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# P01 phase_step 5.0 codes ['IN_STEP_FORM'] class TECH_ARM
+P01 phase_step 5.0 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# P02 phase_step '5' codes ['IN_STEP_FORM'] class TECH_ARM
+P02 phase_step '5' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# P03 phase_step False codes ['IN_STEP_FORM'] class TECH_ARM
+P03 phase_step False | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# P04 phase_step 10**13 codes ['IN_STEP_FORM'] class TECH_ARM
+P04 phase_step 10**13 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# D01 steps_done None codes ['IN_STEP_FORM'] class TECH_ARM
+D01 steps_done None | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# D02 steps_done 61645.0 codes ['IN_STEP_FORM'] class TECH_ARM
+D02 steps_done 61645.0 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# D03 steps_done '61645' codes ['IN_STEP_FORM'] class TECH_ARM
+D03 steps_done '61645' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# D04 steps_done 10**12+1 codes ['IN_STEP_FORM'] class TECH_ARM
+D04 steps_done 10**12+1 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L01 first_repo_line None (locked module) codes ['FIRST_REPO_FRAME'] class TECH_ARM
+L01 first_repo_line None (locked module) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+L01 first_repo_line None (locked module) | twice {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME"], "a2": "TECH_TOOL", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L02 first_repo_line True codes ['FIRST_REPO_LINE'] class TECH_ARM
+L02 first_repo_line True | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L03 first_repo_line 1400.0 codes ['FIRST_REPO_LINE'] class TECH_ARM
+L03 first_repo_line 1400.0 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L04 first_repo_line '1400' codes ['FIRST_REPO_LINE'] class TECH_ARM
+L04 first_repo_line '1400' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L05 first_repo_line 10**12+1 codes ['FIRST_REPO_LINE'] class TECH_ARM
+L05 first_repo_line 10**12+1 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L06 first_repo_function None codes ['FIRST_REPO_FRAME'] class TECH_ARM
+L06 first_repo_function None | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L07 first_repo_function 'other' codes ['FIRST_REPO_FUNCTION'] class TECH_ARM
+L07 first_repo_function 'other' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FUNCTION"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# L08 locked_core False (locked module) codes ['LOCKED_CORE'] class TECH_ARM
+L08 locked_core False (locked module) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:LOCKED_CORE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# T01 timing 'in_step' codes ['TIMING'] class TECH_TOOL
+T01 timing 'in_step' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# T02 timing None codes ['TIMING'] class TECH_TOOL
+T02 timing None | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# pre record PRE_STEP None None None None
+# O01 PRE_STEP calls 0 honest codes [] class TECH_RESOURCE
+O01 PRE_STEP calls 0 honest | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# O02 PRE_STEP calls 61645.0 codes [] class TECH_RESOURCE
+O02 PRE_STEP calls 61645.0 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O03 PRE_STEP calls '61645' codes [] class TECH_RESOURCE
+O03 PRE_STEP calls '61645' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O04 PRE_STEP calls True codes [] class TECH_RESOURCE
+O04 PRE_STEP calls True | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O05 PRE_STEP calls -1 codes [] class TECH_RESOURCE
+O05 PRE_STEP calls -1 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O06 PRE_STEP calls 0, extra KE 2 codes [] class TECH_RESOURCE
+O06 PRE_STEP calls 0, extra KE 2 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O07 PRE_STEP calls 0, calls_by_phase list codes [] class TECH_RESOURCE
+O07 PRE_STEP calls 0, calls_by_phase list | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# O08 PRE_STEP calls 0, calls_by_phase PINCH 5 codes [] class TECH_RESOURCE
+O08 PRE_STEP calls 0, calls_by_phase PINCH 5 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# C01 PRE_STEP calls 61645 + python_cause_type '' codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+C01 PRE_STEP calls 61645 + python_cause_type '' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# C02 PRE_STEP calls 61645 + python_cause_type '   ' codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+C02 PRE_STEP calls 61645 + python_cause_type '   ' | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# C03 PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' codes [] class TECH_RESOURCE
+C03 PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# C04 PRE_STEP calls 61645 + python_cause_type 5 (int) codes ['PYTHON_CAUSE_TYPE'] class TECH_RESOURCE
+C04 PRE_STEP calls 61645 + python_cause_type 5 (int) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:PYTHON_CAUSE_TYPE", "EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R01 bare MemoryError, cause MEMORY (honest) codes ['TIMING']
+R01 bare MemoryError, cause MEMORY (honest) | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# R02 bare MemoryError, cause EXCEPTION codes ['TIMING']
+R02 bare MemoryError, cause EXCEPTION | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R03 bare MemoryError + phase RELEASE codes ['TIMING']
+R03 bare MemoryError + phase RELEASE | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R04 bare MemoryError + first_repo_line 1400 codes ['TIMING']
+R04 bare MemoryError + first_repo_line 1400 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R05 MemoryError timing None, module locked codes ['TIMING']
+R05 MemoryError timing None, module locked | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R06 KeyError timing None (not MemoryError) codes ['TIMING']
+R06 KeyError timing None (not MemoryError) | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:TIMING"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+# R07 signal PRE_STEP run record (honest) codes []
+R07 signal PRE_STEP run record (honest) | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# R08 signal IN_STEP (RELEASE,5)@61645 run record codes []
+R08 signal IN_STEP (RELEASE,5)@61645 run record | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+# R09 signal IN_STEP (RELEASE,5)@61650 run record codes ['IN_STEP_PLACE']
+R09 signal IN_STEP (RELEASE,5)@61650 run record | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}

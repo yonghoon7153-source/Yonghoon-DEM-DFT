@@ -1,0 +1,120 @@
+# tests-first red run: the v2.5 tool (4002af75c3b0c448) with the tests-first test file (8a95fd50c, 26ce0704d2cb09cc) - one line per failing / erroring sub-test with its first exception line
+# copy = git archive 8a95fd50c (the work tree already held the v2.6 tool edits); full table = ../tests_first_red_20261221.md
+ERROR test_122 [once + clean attempt 2: first_repo_module ['x'] (not a str; v2.5 TypeError in classify_exception)] :: TypeError: unhashable type: 'list'
+ERROR test_125 [] :: AttributeError: module 'coating_mpm_stage3b0_r3' has no attribute 'RECORD_WRITER_LINES'
+ERROR test_126 [] :: AttributeError: module 'coating_mpm_stage3b0_r3' has no attribute 'record_form_problems'. Did you mean: 'receipt_row_problems'?
+FAIL  test_117 [once + clean attempt 2: PRE_STEP signal, calls not reported (v2.6, R3RC5-P101: report() writes the three counters on every receipt)] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_117 [twice: PRE_STEP signal, calls not reported (v2.6, R3RC5-P101: report() writes the three counters on every receipt)] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: Q02 PRE_STEP calls -1] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q02 PRE_STEP calls -1] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: Q03 PRE_STEP calls 10**12+1] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q03 PRE_STEP calls 10**12+1] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: Q04 PRE_STEP calls 0, extra -2] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q04 PRE_STEP calls 0, extra -2] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: Q05 PRE_STEP calls 0, calls_by_phase PINCH -1] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q05 PRE_STEP calls 0, calls_by_phase PINCH -1] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: Q06 PRE_STEP calls -1, extra -2, PINCH -1] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q06 PRE_STEP calls -1, extra -2, PINCH -1] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: O07 PRE_STEP calls 0, calls_by_phase a list] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [twice: O07 PRE_STEP calls 0, calls_by_phase a list] :: AssertionError: Lists differ: ['TECH_RESOURCE', 'TECH_RESOURCE'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls 0, calls_by_phase PINCH 10**12+1] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls 0, calls_by_phase PINCH True] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:calls_by_phase' not found in ['OBSERVER_INT_TYPE:calls_by_phase.PINCH'] : ['OBSERVER_INT_TYPE:calls_by_phase.PINCH']
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls 0.0] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in ['OBSERVER_INT_TYPE:real_projection_calls'] : ['OBSERVER_INT_TYPE:real_projection_calls']
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls False] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in ['OBSERVER_INT_TYPE:real_projection_calls'] : ['OBSERVER_INT_TYPE:real_projection_calls']
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls not reported (no counter at all)] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [once + clean attempt 2: PRE_STEP real_projection_calls absent] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [once + clean attempt 2: PRE_STEP extra_observation_calls absent] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [once + clean attempt 2: PRE_STEP calls_by_phase absent] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_120 [once + clean attempt 2: Q07 IN_STEP kernel calls -1] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: Q07 IN_STEP kernel calls -1] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls 10**12+1] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls 10**12+1] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls not reported] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls not reported] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel real_projection_calls absent] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel real_projection_calls absent] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls 61645, calls_by_phase a list] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls 61645, calls_by_phase a list] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls 61645, extra -1] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls 61645, extra -1] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls 61645, calls_by_phase RELEASE -1] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls 61645, calls_by_phase RELEASE -1] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_120 [once + clean attempt 2: IN_STEP kernel calls 61645, extra_observation_calls absent] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_120 [twice: IN_STEP kernel calls 61645, extra_observation_calls absent] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_121 [IN_STEP binding, calls -1] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [IN_STEP binding, calls COUNTER_CAP + 1] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [IN_STEP binding, calls 7.0] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [IN_STEP binding, calls '7'] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [IN_STEP binding, calls True] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [IN_STEP binding, calls absent] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in []
+FAIL  test_121 [PRE_STEP guard: real -1] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: real COUNTER_CAP + 1] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: real 0.0] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: real False] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: real '0'] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: real absent] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: extra -2] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: extra absent] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: calls_by_phase a list] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: calls_by_phase PINCH -1] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: calls_by_phase PINCH 0.0] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: calls_by_phase key 5 (in memory)] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [PRE_STEP guard: calls_by_phase absent] :: AssertionError: Lists differ: [] != ['PRE_STEP_OBSERVER_CALLS']
+FAIL  test_121 [classify stage 4 (complete receipt): real -1] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in ['CROSSCHECK:calls_match_expected']
+FAIL  test_121 [classify stage 4 (complete receipt): extra COUNTER_CAP + 1] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_121 [classify stage 4 (complete receipt): calls_by_phase PINCH True] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:calls_by_phase' not found in ['OBSERVER_INT_TYPE:calls_by_phase.PINCH', 'CROSSCHECK:calls_by_phase_match_expected']
+FAIL  test_121 [classify stage 4 (complete receipt): calls_by_phase a list] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:calls_by_phase' not found in ['CROSSCHECK:calls_by_phase_match_expected']
+FAIL  test_121 [classify stage 4 (complete receipt): real absent] :: AssertionError: 'OBSERVER_COUNTERS_INVALID:real_projection_calls' not found in ['CROSSCHECK:calls_match_expected']
+FAIL  test_122 [once + clean attempt 2: L01 first_repo_line None (locked module)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [twice: L01 first_repo_line None (locked module)] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_122 [once + clean attempt 2: L06 first_repo_function None] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [twice: L06 first_repo_function None] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_122 [once + clean attempt 2: L07 first_repo_function 'other'] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [twice: L07 first_repo_function 'other'] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_122 [once + clean attempt 2: first_repo_function ''] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: first_repo_function with a leading space] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: first_repo_function + ZWSP] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: first_repo_function 5 (int)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: first_repo_function 'grid_ke' (a 3A name, no code object of 3B)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: first_repo_module None with line and function] :: AssertionError: 'EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME' not found in ['EXCEPTION:ArithmeticError:IN_STEP'] : ['EXCEPTION:ArithmeticError:IN_STEP']
+FAIL  test_122 [once + clean attempt 2: L08 locked_core False (locked module)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [twice: L08 locked_core False (locked module)] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_122 [once + clean attempt 2: locked_core 1 (int)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: locked_core absent (module present)] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: python_cause_type '' on the IN_STEP kernel record] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_122 [twice: python_cause_type '' on the IN_STEP kernel record] :: AssertionError: Lists differ: ['TECH_ARM', 'TECH_ARM'] != ['TECH_TOOL', 'TECH_TOOL']
+FAIL  test_122 [once + clean attempt 2: C01 PRE_STEP calls 61645 + python_cause_type ''] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: C02 PRE_STEP calls 61645 + python_cause_type '   '] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: PRE_STEP calls 61645 + python_cause_type 'Arithmetic Error'] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' + ZWSP] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: PRE_STEP calls 61645 + python_cause_type fullwidth 'Ａrithmetic...'] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: PRE_STEP calls 0 + locked_core True on a non-locked module] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: bare MemoryError run record + first_repo_function 'x'] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: bare MemoryError run record + locked_core True] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_122 [once + clean attempt 2: bare MemoryError run record + python_cause_type ''] :: AssertionError: 'TECH_RESOURCE' != 'TECH_TOOL'
+FAIL  test_123 [not eligible: B new python + ZWSP (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [not eligible: F old python + ZWSP, new = the honest old key (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [not eligible: C new python fullwidth digits (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [not eligible: C new python arabic-indic digits (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [not eligible: C new BLAS parts ['1.0'] (env_record splits on '.') (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [not eligible: C new BLAS name 'Synthetic' (case only) (recheck)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + BOM U+FEFF] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + WJ U+2060] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + ZWNJ U+200C] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + ZWJ U+200D] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + SHY U+00AD] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new python + MVS U+180E] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: B new BLAS part '1' + ZWSP] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new python superscript three] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new BLAS parts ['1+0'] (env_record splits on '+')] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new BLAS parts ['1-0'] (env_record splits on '-')] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new numpy + ZWSP] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new BLAS name + ZWSP] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission refused: new BLAS name fullwidth] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission, old key: old BLAS name 'SYNTHETIC', new = the honest old key (case only)] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_123 [permission, old key: old numpy fullwidth digits + a genuine new python] :: AssertionError: True is not False : {'allowed': True, 'errors': [], 'max_attempts_in_pin': 1}
+FAIL  test_124 [--run --env-change-reason, old key + ZWSP: refused before any worker starts] :: AssertionError: Tuples differ: (0, ['S3B0R3_C48_MU50_DT48H_S404', 'S3B0R3[231 chars], []) != (2, [], [])
+FAIL  test_124 [--env-change-check, old key + ZWSP: refused] :: AssertionError: 0 != 2 : ENV_CHANGE_ALLOWED max_attempts_in_pin=1
+FAIL  test_124 [--run --env-change-reason, old BLAS name in upper case: refused (same environment)] :: AssertionError: Tuples differ: (0, ['S3B0R3_C48_MU50_DT48H_S404', 'S3B0R3[231 chars], []) != (2, [], [])
+FAIL  test_124 [--env-change-check, old BLAS name in upper case: refused] :: AssertionError: 0 != 2 : ENV_CHANGE_ALLOWED max_attempts_in_pin=1
+# 117 failing / erroring sub-tests (FAIL 114 · ERROR 3)

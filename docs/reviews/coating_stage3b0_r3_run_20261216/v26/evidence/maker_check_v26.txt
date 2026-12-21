@@ -1,0 +1,3 @@
+# python3 -B scripts/make_coating_stage3b0_r3_block.py --check   (work tree at HEAD b7f7b40c2; tool, runner and block = ee12d6b08)
+CHECK_OK r3_block.txt md5=7467fae41dd19ff84f52952da505466f pins=20
+# rc=0

@@ -1,0 +1,18 @@
+# M01 form1 (RELEASE,6)@61645 class TECH_RESOURCE codes []
+M01 form1 (RELEASE,6)@61645 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+M01 form1 (RELEASE,6)@61645 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# M02 form2 (RELEASE,5)@61645 class TECH_RESOURCE codes []
+M02 form2 (RELEASE,5)@61645 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+M02 form2 (RELEASE,5)@61645 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# M03 form3 (RELEASE,6678)@61640 class TECH_RESOURCE codes []
+M03 form3 (RELEASE,6678)@61640 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+M03 form3 (RELEASE,6678)@61640 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# M04 form5 (None,None)@0 class TECH_RESOURCE codes []
+M04 form5 (None,None)@0 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+M04 form5 (None,None)@0 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# M05 form5 (HOLD_FREE,5)@61644 class TECH_RESOURCE codes []
+M05 form5 (HOLD_FREE,5)@61644 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+M05 form5 (HOLD_FREE,5)@61644 | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "det": false, "final": "TECH_RESOURCE", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}
+# M06 impossible (RELEASE,30325)@61645 class TECH_RESOURCE codes ['IN_STEP_PLACE']
+M06 impossible (RELEASE,30325)@61645 | then clean {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "OK", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
+M06 impossible (RELEASE,30325)@61645 | twice {"a1": "TECH_TOOL", "a1_tool": ["EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE"], "a2": "TECH_TOOL", "det": false, "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2}
