@@ -1020,6 +1020,14 @@ body[data-market="re"] .desk-tab.active {
 .re-map-tooltip[hidden] { display: none; }
 
 /* ── 구·시 상세 드로어 & 동 확장 + 주요 아파트 단지 핀 미니맵 ── */
+@keyframes reDrawerIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes reSheetIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .re-drawer {
   position: fixed;
   top: 0;
@@ -1032,11 +1040,16 @@ body[data-market="re"] .desk-tab.active {
   box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
   display: flex;
   flex-direction: column;
-  transform: translateX(100%);
-  transition: transform .22s ease;
+  transform: none;
 }
-.re-drawer.open { transform: translateX(0); }
-.re-drawer[hidden] { display: none; }
+.re-drawer.open {
+  transform: none;
+  animation: reDrawerIn .15s ease-out both;
+}
+.re-drawer[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .re-drawer.open { animation: none; }
+}
 .re-drawer-handle {
   display: none;
   width: 40px;
@@ -1086,22 +1099,133 @@ body[data-market="re"] .desk-tab.active {
 }
 .re-drawer-body > * { flex: 0 0 auto; }
 .re-dong-minimap-box {
+  position: relative;
   background: var(--re-mm-bg);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 8px;
+  padding: 6px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
 }
 .re-dong-minimap-svg {
   width: 100%;
   height: 248px;
   display: block;
+  overflow: hidden;
+}
+.re-dong-minimap-box.is-expanded .re-dong-minimap-svg {
+  height: 430px;
 }
 .re-dong-poly {
   fill: var(--re-dong-fill);
   stroke: var(--re-dong-stroke);
   stroke-width: 1;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
   transition: fill .14s;
+}
+.re-mm-dong-lbl {
+  font-size: 12px;
+  font-weight: 660;
+  fill: #6B5E54;
+  paint-order: stroke;
+  stroke: var(--re-label-halo);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.re-mm-dong-lbl.is-cat {
+  fill: #473D36;
+  font-weight: 720;
+}
+.re-mm-dong-lbl.is-active {
+  fill: #14532D;
+  font-weight: 800;
+}
+:root[data-theme="dark"] .re-mm-dong-lbl { fill: #94A3B8; }
+:root[data-theme="dark"] .re-mm-dong-lbl.is-cat { fill: #CBD5E1; }
+:root[data-theme="dark"] .re-mm-dong-lbl.is-active { fill: #6EE7B7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .re-mm-dong-lbl { fill: #94A3B8; }
+  :root:not([data-theme="light"]) .re-mm-dong-lbl.is-cat { fill: #CBD5E1; }
+  :root:not([data-theme="light"]) .re-mm-dong-lbl.is-active { fill: #6EE7B7; }
+}
+.re-mm-hint {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--re-float-bg);
+  border: 1px solid var(--re-float-border);
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 640;
+  pointer-events: none;
+  z-index: 4;
+}
+.re-mm-expand-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 6;
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--re-float-border);
+  background: var(--re-float-bg);
+  color: var(--re-float-ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+.re-mm-expand-btn:hover { background: var(--surface); color: var(--ink); border-color: #166549; }
+.re-mm-expand-btn[aria-pressed="true"] {
+  background: #166549;
+  color: #fff;
+  border-color: #166549;
+}
+.re-mm-zoom-stack {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--re-float-bg);
+  border: 1px solid var(--re-float-border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+}
+.re-mm-zbtn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.re-mm-zbtn:hover { background: var(--surface-2); }
+.re-mm-zbtn:focus-visible,
+.re-mm-expand-btn:focus-visible { outline: 2px solid #166549; outline-offset: 1px; }
+.re-mm-zval {
+  font-size: 9.5px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  line-height: 1.1;
+  user-select: none;
 }
 .re-dong-poly:hover { fill: #D1FAE5; }
 .re-dong-poly.active { fill: #6EE7B7; stroke: #065F46; stroke-width: 1.8; }
@@ -1740,9 +1864,12 @@ body[data-market="re"] .desk-tab.active {
     border-left: 0;
     border-top: 1px solid var(--line);
     border-radius: 18px 18px 0 0;
-    transform: translateY(100%);
+    transform: none;
   }
-  .re-drawer.open { transform: translateY(0); }
+  .re-drawer.open {
+    transform: none;
+    animation: reSheetIn .15s ease-out both;
+  }
   .re-drawer-handle { display: block; }
   .re-drawer-head { padding: 10px 14px; }
   .re-drawer-reg-note { display: none; }
@@ -1750,6 +1877,9 @@ body[data-market="re"] .desk-tab.active {
   .re-drawer-close-btn { min-height: 40px; height: 40px; }
   .re-drawer-close-btn { min-width: 40px; width: 40px; }
   .re-drawer-body { padding: 12px 14px 28px; }
+  .re-dong-minimap-box.is-expanded .re-dong-minimap-svg { height: 360px; }
+  .re-mm-expand-btn { min-height: 36px; padding: 4px 11px; font-size: 12px; }
+  .re-mm-zbtn { width: 36px; height: 36px; font-size: 17px; }
 
   /* 스크리너: 모바일 세부필터 접기 + 0px 가로스크롤 카드 뷰 */
   .re-scr-primary-row { grid-template-columns: 1fr; }
