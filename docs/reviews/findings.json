@@ -18079,72 +18079,128 @@
   {
    "id": "MGN-01",
    "severity": "P1",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 §3 ① (b) 의 '잰 힘 비 0.316' 은 내부 리뷰 R05 의 접착일 비를 힘 비로 바꿨다 — 같은 탐침이어도 기판별 R* 가 다르고 등록 자체가 반경 계수를 쓴다",
-   "note": "고친 꼴 = '예시의 0.316 은 가정한 접착일 비다. 측정 힘 비에서 γ 비를 유일하게 환산할 수 없다.' (공백 문서 v2 §3 ① (b) · §5) · 내 잘못 = SELF-189 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '예시의 0.316 은 가정한 접착일 비다. 측정 힘 비에서 γ 비를 유일하게 환산할 수 없다.' (공백 문서 v2 §3 ① (b) · §5) · 내 잘못 = SELF-189 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님) · 잔여 = 유효반경 문구는 MGN2C-P203 (Codex M2-203)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-02",
    "severity": "P1",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 §4 P-a · 판정 지표가 피복 면적을 주지표로 승격 — 등록 초안은 이 열이 미측정이어도 두 주지표 (군집 · 순간 AM 접촉) 를 판독한다",
-   "note": "고친 꼴 = '공동 판정은 군집과 순간 AM 접촉으로 한다. 자유 표면 피복 면적은 별도 보조 결과다.' (v2 §4) · Codex 실무 쪽지 a5af8ffe8 이 사다리 문구를 같게 기록 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '공동 판정은 군집과 순간 AM 접촉으로 한다. 자유 표면 피복 면적은 별도 보조 결과다.' (v2 §4) · Codex 실무 쪽지 a5af8ffe8 이 사다리 문구를 같게 기록 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-03",
    "severity": "P1",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 §4 P-b 가 거시 혼합 상의 부재와 국소 지표의 비 민감성을 동일시 — 군집을 유지하면서 국소 접촉만 늘어도 된다",
-   "note": "고친 꼴 = '해당 이론의 혼합 상과 두 국소 지표의 비 의존성을 별도로 시험한다.' (v2 §4 P-b · §5 금지 문장) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '해당 이론의 혼합 상과 두 국소 지표의 비 의존성을 별도로 시험한다.' (v2 §4 P-b · §5 금지 문장) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님) · 잔여 = '대립' 표제는 MGN2C-P301 (Codex M2-301)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-04",
    "severity": "P2",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 의 '처음' · '보이고' · '시험된 적 없는' · '잇는다' 가 검색 범위 · 측정 수준 · 실행 상태를 넘어 읽힌다 ('0.5 아래 시험된 적 없음' 의 주어 = 이 자료군의 Figueroa 건식 상태도)",
-   "note": "고친 꼴 = '이 자료군에서 해당 조합을 확인하지 못했다. 지정 모델에서 시험할 계획이다.' (v2 §1-3 · §2 · §5) · 외부 확인용 검색어 넷 = v2 §1-3 (아직 안 찾음) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '이 자료군에서 해당 조합을 확인하지 못했다. 지정 모델에서 시험할 계획이다.' (v2 §1-3 · §2 · §5) · 외부 확인용 검색어 넷 = v2 §1-3 (아직 안 찾음) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-05",
    "severity": "P2",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 의 동일 양식 세 rpm 벽 체류 차이가 자동으로 내부 최적이나 실험적 손실량을 주는 것처럼 읽힌다",
-   "note": "고친 꼴 = 목표 지표 · 벽 체류 제약 · 두 사전 대조 · 시드 불확실성을 먼저 고정 · 없으면 맞교환만 보고 (v2 §3 ③ (e) · §4 P-c · §5) · Codex 실무 쪽지 a5af8ffe8 = 연속 세 프레임 부착 = 체류 지표 · 회수 손실 질량 별도 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = 목표 지표 · 벽 체류 제약 · 두 사전 대조 · 시드 불확실성을 먼저 고정 · 없으면 맞교환만 보고 (v2 §3 ③ (e) · §4 P-c · §5) · Codex 실무 쪽지 a5af8ffe8 = 연속 세 프레임 부착 = 체류 지표 · 회수 손실 질량 별도 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-06",
    "severity": "P2",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 의 혼합 지표 → 실크기 전도 · 청정 면에너지 → 실제 덮임이 추가 가정에 의존한다는 표지가 없다",
-   "note": "고친 꼴 = '재구성군에 대한 조건부 예측' · '청정 계면 모형의 경향' (v2 §3 ④ · §6-2 · §5) · 고리 ④ = 중심 새로움에서 내림 (후속 가설) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '재구성군에 대한 조건부 예측' · '청정 계면 모형의 경향' (v2 §3 ④ · §6-2 · §5) · 고리 ④ = 중심 새로움에서 내림 (후속 가설) · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "MGN-07",
    "severity": "P1",
-   "status": "open",
+   "status": "verified",
    "owner": "claude",
    "found_by": "codex 반박 리뷰 창 11-24 믹서 공백 · 새로움 v1 독립 반박 (검토 핀 = 요청 ZIP MANIFEST 64264fcd… · ZIP 3155d670… · 대응 커밋 a3c58a739 · 지정 표 · 정본 카드 c32e89830 범위 · 새 연구 계산 · B2-C 열람 0 건)",
    "opened_in": "docs/reviews/codex_review_mixer_gap_novelty_20261124.md",
    "title": "v1 G1 · G2 가 Yeokyung Lee 2026 을 'W_ad 가 건식 코팅 품질을 정함' 으로 요약 — 다섯 조성에서 접착일 · 탄성 · 항복이 함께 변했고 관찰 종점은 잔류 SE 라 독립 인과효과를 식별할 수 없다",
-   "note": "고친 꼴 = '다섯 조성에서 실리콘 탐침–SE 접착일을 포함한 역학 특성이 잔류 SE 분율과 함께 변했다. 저자들은 부착의 역할을 제안했다.' (v2 §2 · §5) · 내 잘못 = SELF-190 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지"
+   "note": "고친 꼴 = '다섯 조성에서 실리콘 탐침–SE 접착일을 포함한 역학 특성이 잔류 SE 분율과 함께 변했다. 저자들은 부착의 역할을 제안했다.' (v2 §2 · §5) · 내 잘못 = SELF-190 · v2 고침 적용 (문서 · 시험 없음 → open 유지) · 닫는 조건 = Codex 짧은 재확인 또는 1저자 처분 · 11-16 규칙 = P2 · P3 는 알려진 한계로 적고 계속 · 12-21 agy MGN-V2-RECHECK-1221 (docs/reviews/agy_review_mgn_v2_recheck_20261221.md · 반입 dd0466dff) = 닫힘 (Antigravity 판정 · Codex verified 아님) · 같은 요청의 Codex 판정 대기 → open 유지 · 12-21 Codex MGN-V2-RECHECK-1221 (docs/reviews/codex_review_mgn_v2_recheck_20261221.md · 리뷰 핀 c56802b8e · 반입 5799c38cd) = 닫힘 → verified (두 창 모두 닫힘 · agy dd0466dff 와 같음) · 닫은 범위 = 공백 문서 v2 의 문구 (물리 검증 · 실행 승인 아님)",
+   "claimed_fixed_sha": "729f2fff7",
+   "evidence_tests": [
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/claims.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/sources.txt",
+    "docs/reviews/codex_mgn_v2_recheck_evidence_20261221/history.txt"
+   ],
+   "verified_sha": "c56802b8e",
+   "verified_by": "codex"
   },
   {
    "id": "SBD-01",
@@ -28251,7 +28307,7 @@
    "found_by": "agy 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 ef8af83f7616 · stable patch-id afc7a9f92277 · 반입 dd0466dff) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mgn_v2_recheck_20261221.md",
    "title": "공백 문서 v2 §1-3 L54 의 B2-C P-0 '형식 사전 등록 (봉인 · 결과 0 건)' 과표기 — 실제는 개발 자료 · 제출 뒤 반환 판독 전 등록 · 4721f770b 이후 L5 · L54 상태 표지 미동기화",
-   "note": "판정문 §2-2 · MGN-Q1 부분의 잔여 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기"
+   "note": "판정문 §2-2 · MGN-Q1 부분의 잔여 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기 · 12-21 같은 요청의 Codex 판정 = GO (5799c38cd) · Codex 대응 = MGN2C-P302 (M2-302)"
   },
   {
    "id": "MGN2A-P301",
@@ -28262,7 +28318,7 @@
    "found_by": "agy 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 ef8af83f7616 · stable patch-id afc7a9f92277 · 반입 dd0466dff) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mgn_v2_recheck_20261221.md",
    "title": "추적 참조 정밀화 (영수증 SHA · 맨 파일명) · L61 이름 없는 Lee 2026 표기",
-   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기"
+   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기 · 12-21 같은 요청의 Codex 판정 = GO (5799c38cd) · Codex 대응 = MGN2C-P302 (추적 참조) · MGN2C-P303 (L61 Lee 2026)"
   },
   {
    "id": "MGN2A-P302",
@@ -28273,7 +28329,7 @@
    "found_by": "agy 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 ef8af83f7616 · stable patch-id afc7a9f92277 · 반입 dd0466dff) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mgn_v2_recheck_20261221.md",
    "title": "§4 P-b L89 '대립 둘:' 표현의 논리 정밀화",
-   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기"
+   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기 · 12-21 같은 요청의 Codex 판정 = GO (5799c38cd) · Codex 대응 = MGN2C-P301 (M2-301)"
   },
   {
    "id": "MGN2A-P303",
@@ -28284,7 +28340,7 @@
    "found_by": "agy 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 ef8af83f7616 · stable patch-id afc7a9f92277 · 반입 dd0466dff) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mgn_v2_recheck_20261221.md",
    "title": "v1 승계 밀도 세대 (gen1) 와 실제 B1 · B2 덱 (lab20261014) 표기 주의",
-   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기"
+   "note": "판정문 §2-3 · 비차단 · 공백 문서 v3 에서 고침 · 대상 = 믹서 공백 · 새로움 문서 v2 · agy 판정 GO (새 P1 0) · 같은 요청의 Codex 판정 대기 · 12-21 같은 요청의 Codex 판정 = GO (5799c38cd) · Codex 대응 없음 (agy 단독)"
   },
   {
    "id": "SELF-252",
@@ -28294,7 +28350,73 @@
    "found_by": "D3 탐색 팔 등록 초안 조수 (12-21 · 읽기만) · 본 세션이 원문과 대조해 확인",
    "opened_in": "docs/session_20260923_progress.md",
    "title": "믹서 B2 기록 어긋남 셋 — ① 12-14 B2 요약 §8 길 2 의 '이미 연 0.50 한 팔과 0.20 짝 결측 = [S] L1609 · L1611' 은 낡은 문장: 0.20 팔 (L020) 재실행 잡 376319 가 11-30 에 회수 · 짝 판독됐다 (docs/reviews/mixer_ladder_readback_20261130/README.md · 쪽지 docs/collab/agy_to_claude/20261130-0816_mixer-l020-376319-paired-readback.md) — 진행 기록에는 376319 줄이 없다 ② 11-24 시드 짝 등록 (docs/reviews/mixer_b2_seed_pairs_20261124/registration.md · 시드 49979687 · 67867967 · 결과 전 고정 · 11-25 반입 ㊴) 은 실제로 돌았다 — 잡 374214 · 374215 · 375677 · 375678 (runner_rc 0 · 234 장) · agy 맹검 판독 (11-29 반입 · docs/reviews/agy_dem_moose_bulk37_evidence_20261129/reviews/MIXER_B2_SEEDS_L020_20261129/tables/blind_final_verdicts.txt) = 세 시드 (32452843 포함) 군집 C − U −1.769 %p [−1.933, −1.605] 2.0 %p 기준 NOT_MET · 접촉 +4.236 %p [+3.715, +4.757] MET · 함께 NOT_JOINTLY_MET — 그런데 12-02 B2 다중 시드 등록 · 400600 판독 README · 12-14 요약 어디에도 이 반복이 없다 (세 파일 검색 0 건) · 12-02 등록은 이 결과가 나온 뒤에 쓰였고 다른 시드 (예약 확인 시드 셋) 를 썼다 · 대체 · 처분 기록 없음 ③ 예약 확인 시드 15485863 · 86028121 · 104395301 은 12-02 B2 다중 시드가 확인 시드로 이미 썼는데 11-04 지도 초안 L50 · 10-13 파이프라인 초안 L165 은 '배정 안 함 · 미사용' 으로 읽힌다 (쓸 때는 맞았다) — 다음 등록이 같은 셋을 다시 '미사용 확인 시드' 로 쓸 위험",
-   "note": "영향 = 판정 · 숫자 바뀜 없음 (B2 판정 both_practical_directions = false 그대로 · 11-24 반복도 같은 꼴 = 군집 미달 · 접촉 넘음 · '이미 본 팔은 미사용 확인 자료로 세지 않는다' 결론도 같다 · 사다리 두 팔 다 이미 본 자료가 될 뿐).  ② 는 요약 · 원고가 '사전 고정 확인 시드 n = 3' 만 적으면 앞선 같은 기준 반복 (개발 자료) 과 '그 결과가 나온 뒤에 12-02 를 등록했다' 는 순서가 빠지는 공개 누락이다 → B2 요약에 날짜 표지 공개 줄 · 원고 · SI 에 어떻게 적을지는 1저자 결정.  12-02 가 다시 등록한 이유 [추정] = 11-24 짝 시드 둘이 9 월 DEV 런 (LH · E0_ref) 에 이미 쓴 시드라 11-04 L50 규칙 ('이미 쓴 DEV seed 는 독립 확인 seed 로 재표시하지 않는다') 상 확인 시드가 못 됨 — 기록으로는 [미확인].  원인 [추정] = 믹서 실무가 Codex · agy 였던 기간 (11-24 ~ 12-02) 의 반입 일부가 쪽지 · README 로만 남고 진행 기록에 줄이 없음 · 새 등록이 앞 등록을 대체할 때 대체 사실을 적는 규칙 없음.  처분 (12-21) = ① · ② B2 요약 §8 길 2 바로 아래에 날짜 표지 정정 · 공개 줄 (본문 안 지움) · ③ D3 탐색 팔 초안 v2 가 'D3 확인 시드 = 등록 때 새로 고정' (조수 Q5) 으로 받는다 · 11-04 · 10-13 초안은 고치지 않음 (그때 기록).  닫는 조건 = ② 를 원고 · SI · 믹서 공백 문서 v3 에 어떻게 적을지 1저자가 정하고, D3 등록에 새 확인 시드가 고정될 때."
+   "note": "영향 = 판정 · 숫자 바뀜 없음 (B2 판정 both_practical_directions = false 그대로 · 11-24 반복도 같은 꼴 = 군집 미달 · 접촉 넘음 · '이미 본 팔은 미사용 확인 자료로 세지 않는다' 결론도 같다 · 사다리 두 팔 다 이미 본 자료가 될 뿐).  ② 는 요약 · 원고가 '사전 고정 확인 시드 n = 3' 만 적으면 앞선 같은 기준 반복 (개발 자료) 과 '그 결과가 나온 뒤에 12-02 를 등록했다' 는 순서가 빠지는 공개 누락이다 → B2 요약에 날짜 표지 공개 줄 · 원고 · SI 에 어떻게 적을지는 1저자 결정.  12-02 가 다시 등록한 이유 [추정] = 11-24 짝 시드 둘이 9 월 DEV 런 (LH · E0_ref) 에 이미 쓴 시드라 11-04 L50 규칙 ('이미 쓴 DEV seed 는 독립 확인 seed 로 재표시하지 않는다') 상 확인 시드가 못 됨 — 기록으로는 [미확인].  원인 [추정] = 믹서 실무가 Codex · agy 였던 기간 (11-24 ~ 12-02) 의 반입 일부가 쪽지 · README 로만 남고 진행 기록에 줄이 없음 · 새 등록이 앞 등록을 대체할 때 대체 사실을 적는 규칙 없음.  처분 (12-21) = ① · ② B2 요약 §8 길 2 바로 아래에 날짜 표지 정정 · 공개 줄 (본문 안 지움) · ③ D3 탐색 팔 초안 v2 가 'D3 확인 시드 = 등록 때 새로 고정' (조수 Q5) 으로 받는다 · 11-04 · 10-13 초안은 고치지 않음 (그때 기록).  닫는 조건 = ② 를 원고 · SI · 믹서 공백 문서 v3 에 어떻게 적을지 1저자가 정하고, D3 등록에 새 확인 시드가 고정될 때. · 12-21 13:31 1저자 \"모두 권고대로\" = ② 공개 방식 정함 (원고 · SI 에 '앞선 개발 반복 (같은 문턱 · 같은 꼴)' + 등록 순서 한 줄 · 판정 = 12-02 n = 3 그대로 · B2 요약 공개 줄 끝에 표지) · D3 Q5 비준 (확인 시드 = D3 S3/S6 등록 때 새로 고정 · 지도 manifest 교집합 검사에 B2 계열 시드 다섯) · 남은 닫는 조건 = 원고 · SI · 공백 문서 v3 에 실제로 적힘 + D3 등록에 새 확인 시드 고정"
+  },
+  {
+   "id": "MGN2C-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "M2-201 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "공백 문서 v2 L80 · L115 '서로 배타적이라는 가정의 직접 반례' 비약 — 두 몫 (군집 · 순간 AM 접촉) 이 함께 늘어도 두 범주가 겹칠 필요는 없다 (정의상 중복 허용 ≠ 이 자료에서 중복 관측) · L72(a) 에 v1 의 '군집을 못 바꿈' 이 남음",
+   "note": "고칠 문장 (Codex 제안) = '두 몫이 함께 늘어 한쪽이 늘면 다른 쪽이 반드시 줄어든다는 해석은 성립하지 않는다. 같은 SE 의 중복 소속은 두 몫만으로 판정하지 않는다.' · L72(a) = 'B1 한 시드에서 비 효과를 가리지 못했다' · Codex 지난 판정 L45 에도 같은 비약 (Codex 자기 정정) · MGN-Q7 부분의 잔여 · 공백 문서 v3 에서 고침 · 11-16 규칙 = 알려진 한계 · 비차단"
+  },
+  {
+   "id": "MGN2C-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "M2-202 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "공백 문서 v2 L88 P-a 의 '시드별 구간' 이 각 시드 안 프레임으로 구간을 만든다는 뜻으로도 읽힌다 — 사다리 원문 (시드 간 대응 차이) 은 명확",
+   "note": "고칠 문장 (Codex 제안) = '0.20→0.50 에서 같은 시드의 높은 비−낮은 비 차이를 구한다. 유효 독립 시드가 3 쌍 이상이면 시드별 차이의 평균과 양측 95 % 대응 t 구간을 낸다. 군집 구간 상단 ≤ −2.0 %p 와 접촉 구간 하단 ≥ +2.0 %p 를 함께 요구한다. P-0 는 한 쌍의 부호만 본다.' · MGN-Q3 부분의 잔여 · 공백 문서 v3 에서 고침 · 비차단"
+  },
+  {
+   "id": "MGN2C-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "M2-203 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "공백 문서 v2 L127 · L72(b) 가 '기판마다 유효반경이 다르다' 고 단정 — 같은 탐침만으로 R* 약분을 보장할 수 없다는 것이 맞는 범위 (국소 곡률이 같은 매끈한 두 평면이면 기하 유효반경이 같을 수 있다)",
+   "note": "고칠 문장 (Codex 제안) = '같은 탐침을 써도 두 기판에서 쌍별 유효반경이 같다는 보장은 없다. 상대 곡률과 접촉 모형을 확인한 경우에만 약분한다.' · Codex 지난 판정 L35 · L51 도 같은 단정 (Codex 자기 정정) · MGN-01 · MGN-Q5 부분의 잔여 · 공백 문서 v3 에서 고침 · 비차단"
+  },
+  {
+   "id": "MGN2C-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "M2-301 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "공백 문서 v2 L89 P-b 표제 '대립 둘' 과 본문 '따로 시험' 공존 — 거시 혼합 상이 없으면서 국소 지표가 비에 따라 변하면 두 명제가 함께 참",
+   "note": "고칠 꼴 = '따로 시험할 질문 둘' · '가설을 가르려면' → '각 질문을 판정하려면' · 같은 지적 = agy MGN2A-P302 · MGN-03 판정 오류는 닫힘 · 공백 문서 v3"
+  },
+  {
+   "id": "MGN2C-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "M2-302 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "등록 시점과 덱 쪽지의 위치 — v2 만 펼치면 쪽지의 원 커밋 약호가 보이나 그 트리에 쪽지가 없고, 현재 핀 머리 '결과 0 건' 만 읽으면 뒤의 결과 추가 시점을 놓친다",
+   "note": "고칠 꼴 (Codex 제안) = 'v2 작성 시 결과 0 건 · 새 계산 0 건. v2.1 에 P-0 한 쌍 판독 추가. 판독 전 덱 쪽지는 5a0cc92d4 의 20261124-1648_mixer-b2-preread-scope.md 참조' · 원 등록 b24da798b · 쪽지 5a0cc92d4 반입 · 겹침 = agy MGN2A-P201 (상태 표지 미동기화) · MGN2A-P301 (추적 참조 정밀화) · 공백 문서 v3"
+  },
+  {
+   "id": "MGN2C-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "M2-303 (codex)",
+   "owner": "claude",
+   "found_by": "codex 반박 창 (MGN-V2-RECHECK-1221 · 리뷰 핀 c56802b8e · 원커밋 9e57cba1f441 · stable patch-id 7682f095c882 · 반입 5799c38cd) — 판정 GO (닫힘 10 · 부분 3 · 열림 0 · 새 P1 0)",
+   "opened_in": "docs/reviews/codex_review_mgn_v2_recheck_20261221.md",
+   "title": "공백 문서 v2 G2 끝 (L61 · L110) 에 v1 의 'Lee 2026' 표기가 남음 — 떼어 읽으면 PTFE 재구성 논문도 후보가 된다",
+   "note": "고칠 꼴 = 'Begat · Hayakawa · Yeokyung Lee 2026' 으로 좁힘 · 공저 판정 회귀 없음 (18c0a7ce5 L110 교체 확인) · 같은 지적 = agy MGN2A-P301 의 L61 부분 · 공백 문서 v3"
   }
  ]
 }
