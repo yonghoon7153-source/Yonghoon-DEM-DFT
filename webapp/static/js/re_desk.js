@@ -509,19 +509,53 @@
     const regEl = document.getElementById("re-f-reg");
     const maxPriceEl = document.getElementById("re-f-max-price");
     const minJrEl = document.getElementById("re-f-min-jr");
+    const maxGbdEl = document.getElementById("re-f-max-gbd");
+    const trendEl = document.getElementById("re-f-trend");
     const qEl = document.getElementById("re-f-q");
     const sortEl = document.getElementById("re-f-sort");
     const countEl = document.getElementById("re-screener-count");
 
-    let quickMaxGbd = 999;
-    let quickRisingOnly = false;
-    let activeChip = "all";
     const resetBtn = document.getElementById("re-scr-reset");
     const moreBtn = document.getElementById("re-scr-more-toggle");
     const advBox = document.getElementById("re-scr-adv-filters");
     const tableEl = document.getElementById("re-screener-table");
 
-    const syncQuickChipUi = () => {
+    const SORT_META = {
+      wow_desc: { col: "wow", dir: "descending" },
+      wow_asc: { col: "wow", dir: "ascending" },
+      y1_desc: { col: "y1", dir: "descending" },
+      y1_asc: { col: "y1", dir: "ascending" },
+      price_asc: { col: "price", dir: "ascending" },
+      price_desc: { col: "price", dir: "descending" },
+      jr_desc: { col: "jr", dir: "descending" },
+      jr_asc: { col: "jr", dir: "ascending" },
+      gap_asc: { col: "gap", dir: "ascending" },
+      gap_desc: { col: "gap", dir: "descending" },
+      gbd_asc: { col: "gbd", dir: "ascending" },
+      gbd_desc: { col: "gbd", dir: "descending" },
+    };
+    const COL_TOGGLE = {
+      price: ["price_asc", "price_desc"],
+      jr: ["jr_desc", "jr_asc"],
+      gap: ["gap_asc", "gap_desc"],
+      wow: ["wow_desc", "wow_asc"],
+      y1: ["y1_desc", "y1_asc"],
+      gbd: ["gbd_asc", "gbd_desc"],
+    };
+
+    function deriveActiveChip(f) {
+      const noQ = !f.q;
+      const noBase = !f.sido && !f.zone && noQ;
+      if (noBase && !f.regF && !f.maxPStr && !f.minJrStr && !f.maxGbdStr && !f.trend) return "all";
+      if (noBase && f.regF === "non_regulated" && !f.maxPStr && !f.minJrStr && !f.maxGbdStr && !f.trend) return "non_reg";
+      if (noBase && !f.regF && f.maxPStr === "10" && !f.minJrStr && !f.maxGbdStr && !f.trend) return "under10";
+      if (noBase && !f.regF && !f.maxPStr && !f.minJrStr && f.maxGbdStr === "30" && !f.trend) return "gbd30";
+      if (noBase && !f.regF && !f.maxPStr && f.minJrStr === "60" && !f.maxGbdStr && !f.trend) return "jr60";
+      if (noBase && !f.regF && !f.maxPStr && !f.minJrStr && !f.maxGbdStr && f.trend === "rising") return "rising";
+      return "";
+    }
+
+    const syncQuickChipUi = (activeChip) => {
       document.querySelectorAll("[data-scr-chip]").forEach((btn) => {
         const on = btn.getAttribute("data-scr-chip") === activeChip;
         btn.classList.toggle("active", on);
@@ -531,16 +565,7 @@
 
     const syncSortHeaders = (sortKey) => {
       if (!tableEl) return;
-      const map = {
-        price_asc: { col: "price", dir: "ascending" },
-        price_desc: { col: "price", dir: "descending" },
-        jr_desc: { col: "jr", dir: "descending" },
-        gap_asc: { col: "gap", dir: "ascending" },
-        wow_desc: { col: "wow", dir: "descending" },
-        y1_desc: { col: "y1", dir: "descending" },
-        gbd_asc: { col: "gbd", dir: "ascending" },
-      };
-      const cur = map[sortKey] || { col: "wow", dir: "descending" };
+      const cur = SORT_META[sortKey] || SORT_META.wow_desc;
       tableEl.querySelectorAll("th").forEach((th) => {
         const btn = th.querySelector("[data-sort-col]");
         if (!btn) return;
@@ -553,55 +578,78 @@
       });
     };
 
+    function readFilters() {
+      return {
+        sido: sidoEl ? sidoEl.value : "",
+        zone: zoneEl ? zoneEl.value : "",
+        regF: regEl ? regEl.value : "",
+        maxPStr: maxPriceEl ? maxPriceEl.value : "",
+        minJrStr: minJrEl ? minJrEl.value : "",
+        maxGbdStr: maxGbdEl ? maxGbdEl.value : "",
+        trend: trendEl ? trendEl.value : "",
+        q: (qEl ? qEl.value : "").trim().toLowerCase().replace(/\s+/g, ""),
+        sortKey: sortEl ? sortEl.value : "wow_desc",
+      };
+    }
+
     function render() {
+      const f = readFilters();
+      const activeChip = deriveActiveChip(f);
+      syncQuickChipUi(activeChip);
+      syncSortHeaders(f.sortKey);
+      const hasAnyFilter = activeChip !== "all" || f.sortKey !== "wow_desc";
+      if (resetBtn) resetBtn.hidden = !hasAnyFilter;
+
       if (loadError) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
+        if (countEl) countEl.textContent = "불러오기 실패";
+        tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
         const rb = document.getElementById("re-scr-retry");
-        if (rb) rb.addEventListener("click", loadRows);
+        if (rb) rb.addEventListener("click", retryRows);
         return;
       }
-      const sido = sidoEl ? sidoEl.value : "";
-      const zone = zoneEl ? zoneEl.value : "";
-      const regF = regEl ? regEl.value : "";
-      const maxP = maxPriceEl && maxPriceEl.value ? Number(maxPriceEl.value) : 999;
-      const minJr = minJrEl && minJrEl.value ? Number(minJrEl.value) : 0;
-      const q = (qEl ? qEl.value : "").trim().toLowerCase().replace(/\s+/g, "");
-      const sortKey = sortEl ? sortEl.value : "wow_desc";
-      const hasAnyFilter = Boolean(sido || zone || regF || maxP < 999 || minJr > 0 || q || quickMaxGbd < 999 || quickRisingOnly);
-      if (resetBtn) resetBtn.hidden = !hasAnyFilter;
-      syncSortHeaders(sortKey);
+
+      const maxP = f.maxPStr ? Number(f.maxPStr) : 999;
+      const minJr = f.minJrStr ? Number(f.minJrStr) : 0;
+      const maxGbd = f.maxGbdStr ? Number(f.maxGbdStr) : 999;
 
       let filtered = rows.filter((r) => {
-        if (sido && r.sido !== sido) return false;
-        if (zone && r.zone !== zone) return false;
-        if (regF && r.reg_status !== regF) return false;
+        if (f.sido && r.sido !== f.sido) return false;
+        if (f.zone && r.zone !== f.zone) return false;
+        if (f.regF && r.reg_status !== f.regF) return false;
         if (Number(r.sale_eok) > maxP) return false;
         if (Number(r.jeonse_ratio) < minJr) return false;
-        if (Number(r.commute_gbd || 999) > quickMaxGbd) return false;
-        if (quickRisingOnly && !(r.wow_sale_pct != null && Number(r.wow_sale_pct) > 0)) return false;
-        if (q) {
+        if (Number(r.commute_gbd == null ? 999 : r.commute_gbd) > maxGbd) return false;
+        if (f.trend === "rising" && !(r.wow_sale_pct != null && Number(r.wow_sale_pct) > 0)) return false;
+        if (f.trend === "falling" && !(r.wow_sale_pct != null && Number(r.wow_sale_pct) < 0)) return false;
+        if (f.q) {
           // R2-P1-08: 67개 구·시뿐 아니라 regions.json search_entries의 117개 전체 동 + 212개 전체 단지명까지 329/329 검색!
           const extra = extraSearchByKb[r.kb_code] || "";
           const hay = `${r.name} ${r.zone} ${r.top_dong} ${r.top_complex} ${(r.lines || []).join(" ")} ${extra}`.toLowerCase().replace(/\s+/g, "");
-          if (!hay.includes(q)) return false;
+          if (!hay.includes(f.q)) return false;
         }
         return true;
       });
 
+      const numOr = (v, fallback) => (v == null || !Number.isFinite(Number(v)) ? fallback : Number(v));
       const sorters = {
-        wow_desc: (a, b) => (b.wow_sale_pct == null ? -999 : b.wow_sale_pct) - (a.wow_sale_pct == null ? -999 : a.wow_sale_pct),
-        price_desc: (a, b) => (b.sale_eok || 0) - (a.sale_eok || 0),
-        price_asc: (a, b) => (a.sale_eok || 0) - (b.sale_eok || 0),
-        jr_desc: (a, b) => (b.jeonse_ratio || 0) - (a.jeonse_ratio || 0),
-        gap_asc: (a, b) => (a.gap_eok || 0) - (b.gap_eok || 0),
-        y1_desc: (a, b) => (b.y1_sale_pct == null ? -999 : b.y1_sale_pct) - (a.y1_sale_pct == null ? -999 : a.y1_sale_pct),
-        gbd_asc: (a, b) => (a.commute_gbd || 999) - (b.commute_gbd || 999),
+        wow_desc: (a, b) => numOr(b.wow_sale_pct, -999) - numOr(a.wow_sale_pct, -999),
+        wow_asc: (a, b) => numOr(a.wow_sale_pct, 999) - numOr(b.wow_sale_pct, 999),
+        price_desc: (a, b) => numOr(b.sale_eok, -999) - numOr(a.sale_eok, -999),
+        price_asc: (a, b) => numOr(a.sale_eok, 999) - numOr(b.sale_eok, 999),
+        jr_desc: (a, b) => numOr(b.jeonse_ratio, -999) - numOr(a.jeonse_ratio, -999),
+        jr_asc: (a, b) => numOr(a.jeonse_ratio, 999) - numOr(b.jeonse_ratio, 999),
+        gap_asc: (a, b) => numOr(a.gap_eok, 999) - numOr(b.gap_eok, 999),
+        gap_desc: (a, b) => numOr(b.gap_eok, -999) - numOr(a.gap_eok, -999),
+        y1_desc: (a, b) => numOr(b.y1_sale_pct, -999) - numOr(a.y1_sale_pct, -999),
+        y1_asc: (a, b) => numOr(a.y1_sale_pct, 999) - numOr(b.y1_sale_pct, 999),
+        gbd_asc: (a, b) => numOr(a.commute_gbd, 999) - numOr(b.commute_gbd, 999),
+        gbd_desc: (a, b) => numOr(b.commute_gbd, -999) - numOr(a.commute_gbd, -999),
       };
-      filtered.sort(sorters[sortKey] || sorters.wow_desc);
+      filtered.sort(sorters[f.sortKey] || sorters.wow_desc);
       if (countEl) countEl.textContent = `${filtered.length}개 지역`;
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.</td></tr>';
         return;
       }
 
@@ -616,69 +664,65 @@
           const regMark = r.reg_status === "regulated" ? "규제" : r.reg_status === "partial" ? "일부규제" : "비규제";
           const regCls = r.reg_status === "non_regulated" ? "re-badge-live" : "re-badge-inbox";
           return `
-            <tr data-open-re-region="${esc(r.kb_code)}" tabindex="0" style="cursor:pointer;">
+            <tr data-open-re-region="${esc(r.kb_code)}" style="cursor:pointer;">
               <td class="mono muted re-scr-rank" data-label="순위">${i + 1}</td>
               <td class="re-scr-name" data-label="지역">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:740;">
-                  <span>${esc(r.name)}</span>
+                <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} 동·단지 상세 열기">
+                  <span style="font-weight:740;">${esc(r.name)}</span>
                   <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
-                </div>
+                </button>
                 <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(r.zone)} · 대표: ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
               </td>
-              <td class="num" data-label="84㎡ 추정가"><strong>${Number(r.sale_eok).toFixed(1)}억</strong><div class="muted" style="font-size:11px;">평당 ${Number(r.pyeong_man).toLocaleString()}만</div></td>
-              <td class="num" data-label="전세 참고">${Number(r.jeonse_eok).toFixed(1)}억</td>
-              <td class="num" data-label="전세가율"><strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong></td>
-              <td class="num" data-label="갭">${Number(r.gap_eok).toFixed(1)}억</td>
-              <td class="num ${wCls}" data-label="KB 주간"><strong>${esc(wTxt)}</strong></td>
-              <td class="num ${yCls}" data-label="1년 변동">${esc(yTxt)}</td>
-              <td class="num muted" data-label="강남역">${esc(r.commute_gbd)}분</td>
+              <td class="num" data-label="84㎡ 추정가"><span class="re-mob-lbl">84㎡ 추정가</span><strong>${Number(r.sale_eok).toFixed(1)}억</strong><div class="muted" style="font-size:11px;">평당 ${Number(r.pyeong_man).toLocaleString()}만</div></td>
+              <td class="num" data-label="전세 참고"><span class="re-mob-lbl">전세 참고</span><span>${Number(r.jeonse_eok).toFixed(1)}억</span></td>
+              <td class="num" data-label="전세가율"><span class="re-mob-lbl">전세가율</span><strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong></td>
+              <td class="num" data-label="갭"><span class="re-mob-lbl">갭</span><span>${Number(r.gap_eok).toFixed(1)}억</span></td>
+              <td class="num ${wCls}" data-label="KB 주간"><span class="re-mob-lbl">KB 주간</span><strong>${esc(wTxt)}</strong></td>
+              <td class="num ${yCls}" data-label="1년 변동"><span class="re-mob-lbl">1년 변동</span><span>${esc(yTxt)}</span></td>
+              <td class="num muted" data-label="강남역"><span class="re-mob-lbl">강남역</span><span>${esc(r.commute_gbd)}분</span></td>
             </tr>
           `;
         })
         .join("");
-
-      tbody.querySelectorAll("tr[data-open-re-region]").forEach((tr) => {
-        tr.addEventListener("keydown", (ev) => {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            const kb = tr.getAttribute("data-open-re-region");
-            if (kb && typeof window.openReRegionDrawer === "function") window.openReRegionDrawer(kb, null, null, tr);
-          }
-        });
-      });
     }
 
-    function resetAllFilters() {
+    function clearFilterControls() {
       if (sidoEl) sidoEl.value = "";
       if (zoneEl) zoneEl.value = "";
       if (regEl) regEl.value = "";
       if (maxPriceEl) maxPriceEl.value = "";
       if (minJrEl) minJrEl.value = "";
+      if (maxGbdEl) maxGbdEl.value = "";
+      if (trendEl) trendEl.value = "";
       if (qEl) qEl.value = "";
-      quickMaxGbd = 999;
-      quickRisingOnly = false;
-      activeChip = "all";
-      syncQuickChipUi();
+    }
+
+    function resetAllFilters() {
+      clearFilterControls();
+      if (sortEl) sortEl.value = "wow_desc";
       render();
     }
 
     document.querySelectorAll("[data-scr-chip]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-scr-chip") || "all";
-        if (sidoEl) sidoEl.value = "";
-        if (zoneEl) zoneEl.value = "";
-        if (regEl) regEl.value = "";
-        if (maxPriceEl) maxPriceEl.value = "";
-        if (minJrEl) minJrEl.value = "";
-        quickMaxGbd = 999;
-        quickRisingOnly = false;
-        activeChip = key;
+        if (key === "all") {
+          resetAllFilters();
+          return;
+        }
+        clearFilterControls();
         if (key === "non_reg" && regEl) regEl.value = "non_regulated";
         else if (key === "under10" && maxPriceEl) maxPriceEl.value = "10";
-        else if (key === "gbd30") { quickMaxGbd = 30; if (sortEl) sortEl.value = "gbd_asc"; }
-        else if (key === "jr60" && minJrEl) { minJrEl.value = "60"; if (sortEl) sortEl.value = "jr_desc"; }
-        else if (key === "rising") { quickRisingOnly = true; if (sortEl) sortEl.value = "wow_desc"; }
-        syncQuickChipUi();
+        else if (key === "gbd30") {
+          if (maxGbdEl) maxGbdEl.value = "30";
+          if (sortEl) sortEl.value = "gbd_asc";
+        } else if (key === "jr60") {
+          if (minJrEl) minJrEl.value = "60";
+          if (sortEl) sortEl.value = "jr_desc";
+        } else if (key === "rising") {
+          if (trendEl) trendEl.value = "rising";
+          if (sortEl) sortEl.value = "wow_desc";
+        }
         render();
       });
     });
@@ -697,25 +741,42 @@
       tableEl.querySelectorAll("[data-sort-col]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const col = btn.getAttribute("data-sort-col");
-          if (col === "price") {
-            sortEl.value = sortEl.value === "price_asc" ? "price_desc" : "price_asc";
-          } else if (col === "jr") {
-            sortEl.value = "jr_desc";
-          } else if (col === "gap") {
-            sortEl.value = "gap_asc";
-          } else if (col === "wow") {
-            sortEl.value = "wow_desc";
-          } else if (col === "y1") {
-            sortEl.value = "y1_desc";
-          } else if (col === "gbd") {
-            sortEl.value = "gbd_asc";
-          }
+          const pair = COL_TOGGLE[col];
+          if (!pair) return;
+          sortEl.value = sortEl.value === pair[0] ? pair[1] : pair[0];
           render();
         });
       });
     }
 
-    function loadRows() {
+    function applyRegionsPayload(items, entries) {
+      rows = Array.isArray(items) ? items : [];
+      extraSearchByKb = {};
+      (Array.isArray(entries) ? entries : []).forEach((e) => {
+        if (!e || !e.kb) return;
+        const parts = [e.label || "", e.dong || "", e.complex || ""].filter(Boolean).join(" ");
+        extraSearchByKb[e.kb] = (extraSearchByKb[e.kb] ? extraSearchByKb[e.kb] + " " : "") + parts;
+      });
+      loadError = false;
+      render();
+    }
+
+    function syncFromSharedState() {
+      const st = window.__RE_STATE;
+      if (!st) return false;
+      if (st.regionsReady && Array.isArray(st.regionsList)) {
+        applyRegionsPayload(st.regionsList, st.searchEntriesFromApi);
+        return true;
+      }
+      if (st.regionsError) {
+        loadError = true;
+        render();
+        return true;
+      }
+      return false;
+    }
+
+    function fetchStandalone() {
       loadError = false;
       fetch("/api/re/regions.json")
         .then((r) => {
@@ -723,15 +784,9 @@
           return r.json();
         })
         .then((d) => {
-          rows = Array.isArray(d) ? d : (d.items || []);
-          extraSearchByKb = {};
+          const items = Array.isArray(d) ? d : (d.items || []);
           const entries = (!Array.isArray(d) && Array.isArray(d.search_entries)) ? d.search_entries : [];
-          entries.forEach((e) => {
-            if (!e || !e.kb) return;
-            const parts = [e.label || "", e.dong || "", e.complex || ""].filter(Boolean).join(" ");
-            extraSearchByKb[e.kb] = (extraSearchByKb[e.kb] ? extraSearchByKb[e.kb] + " " : "") + parts;
-          });
-          render();
+          applyRegionsPayload(items, entries);
         })
         .catch(() => {
           loadError = true;
@@ -739,18 +794,24 @@
         });
     }
 
-    loadRows();
+    function retryRows() {
+      if (typeof window.retryLoadReRegions === "function") {
+        window.retryLoadReRegions();
+      } else {
+        fetchStandalone();
+      }
+    }
 
-    [sidoEl, zoneEl, regEl, maxPriceEl, minJrEl, qEl, sortEl].forEach((el) => {
+    // re_map.js의 단일 regions.json 요청 결과를 공유해 중복 요청 및 초기 클릭 유실 0건!
+    window.addEventListener("re-regions-loaded", () => { syncFromSharedState(); });
+    if (!syncFromSharedState() && !window.__RE_STATE) {
+      fetchStandalone();
+    }
+
+    [sidoEl, zoneEl, regEl, maxPriceEl, minJrEl, maxGbdEl, trendEl, qEl, sortEl].forEach((el) => {
       if (el) {
-        el.addEventListener("input", () => {
-          if (el !== sortEl) { activeChip = ""; syncQuickChipUi(); }
-          render();
-        });
-        el.addEventListener("change", () => {
-          if (el !== sortEl) { activeChip = ""; syncQuickChipUi(); }
-          render();
-        });
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
       }
     });
   }
@@ -761,15 +822,27 @@
     const boxes = Array.from(list.querySelectorAll("[data-re-guide-check]"));
     const progEl = document.getElementById("re-guide-progress");
     const resetEl = document.getElementById("re-guide-check-reset");
+    const saveNoteEl = document.getElementById("re-guide-save-note");
     const STORAGE_KEY = "re_guide_checks_v1";
 
     let saved = {};
+    let storageBlocked = false;
+    let raw = null;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saved = JSON.parse(raw) || {};
-    } catch (_) {}
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch (_) {
+      storageBlocked = true;
+    }
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+      } catch (_) {
+        saved = {};
+      }
+    }
 
-    const syncUi = () => {
+    const syncUi = (persist) => {
       let done = 0;
       const stateMap = {};
       boxes.forEach((cb) => {
@@ -786,21 +859,36 @@
           : `완료 ${done}/${boxes.length}`;
       }
       if (resetEl) resetEl.hidden = done === 0;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stateMap)); } catch (_) {}
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stateMap));
+          storageBlocked = false;
+        } catch (_) {
+          storageBlocked = true;
+        }
+      }
+      if (saveNoteEl) {
+        saveNoteEl.textContent = storageBlocked
+          ? "임장·계약 직전 하나씩 체크해 보세요. (브라우저 저장 공간 제한으로 체크 상태가 임시로만 유지됩니다.)"
+          : "임장·계약 직전 하나씩 체크해 보세요. 체크 상태는 이 기기에 자동 저장됩니다.";
+      }
     };
 
     boxes.forEach((cb) => {
       const key = cb.getAttribute("data-re-guide-check");
-      if (saved[key]) cb.checked = true;
-      cb.addEventListener("change", syncUi);
+      if (saved[key] === true) cb.checked = true;
+      cb.addEventListener("change", () => syncUi(true));
     });
     if (resetEl) {
       resetEl.addEventListener("click", () => {
         boxes.forEach((cb) => { cb.checked = false; });
-        syncUi();
+        syncUi(true);
+        if (boxes[0] && typeof boxes[0].focus === "function") {
+          try { boxes[0].focus(); } catch (_) {}
+        }
       });
     }
-    syncUi();
+    syncUi(false);
   }
 
   async function refreshLiveRates() {

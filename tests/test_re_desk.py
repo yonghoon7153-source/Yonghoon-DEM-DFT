@@ -1703,10 +1703,11 @@ def test_r7_p1_3_freeze_real_pre_snap_sheet_tamper_aborts(tmp_path, monkeypatch)
     # 실제 RE_COMICS_DIR를 tmp로 복제한 뒤 sheet.jpg 바이트만 교체(mtime 동일 유지!)
     com_copy = tmp_path / "re_comics"
     shutil.copytree(freeze_mod.RE_COMICS_DIR, com_copy)
-    man = json.loads((ROOT / "data" / "re" / "latest" / "release.json").read_text(encoding="utf-8"))
+    man = json.loads((RC.active_release_dir() / "release.json").read_text(encoding="utf-8"))
     cc = man.get("comic_checksums") or {}
     dt = sorted(cc.keys())[-1] if cc else man["as_of_date"]
-    sheet_p = com_copy / dt / "sheet.jpg"
+    sheet_fname = (cc.get(dt) or {}).get("file") or "sheet.jpg"
+    sheet_p = com_copy / dt / sheet_fname
     orig_st = sheet_p.stat()
     sheet_p.write_bytes(b"\xff\xd8\xff\xd9TAMPERED_SHEET_BYTES")
     os.utime(sheet_p, (orig_st.st_atime, orig_st.st_mtime))
@@ -2180,18 +2181,20 @@ def test_r8_p1_4_git_manifest_comic_checksums_blocks_clean_ci_tamper_and_missing
     cc = man.get("comic_checksums")
     assert isinstance(cc, dict) and len(cc) >= 1
     dt = sorted(cc.keys())[-1]
+    dt_file = (cc.get(dt) or {}).get("file") or "sheet.jpg"
 
-    # 클린 CI 복제: ready_for_codex.json과 *_6cut_comic.jpg 전부 제거 (확정된 모든 날짜의 sheet.jpg만 복제)!
+    # 클린 CI 복제: ready_for_codex.json과 *_6cut_comic.jpg 전부 제거 (확정된 모든 날짜의 시트 파일만 복제)!
     def _mk_clean_comics(tag: str) -> Path:
         c = tmp_path / f"clean_ci_{tag}"
         for d_key in sorted(cc.keys()):
+            fn = (cc.get(d_key) or {}).get("file") or "sheet.jpg"
             (c / d_key).mkdir(parents=True)
-            shutil.copy2(freeze_mod.RE_COMICS_DIR / d_key / "sheet.jpg", c / d_key / "sheet.jpg")
+            shutil.copy2(freeze_mod.RE_COMICS_DIR / d_key / fn, c / d_key / fn)
         return c
 
     # 1) 동일 mtime·크기 1바이트 변조 (ready/동기화 만화 부재) → SystemExit 차단!
     c_tamper = _mk_clean_comics("tamper")
-    sp = c_tamper / dt / "sheet.jpg"
+    sp = c_tamper / dt / dt_file
     raw = bytearray(sp.read_bytes())
     orig_st = sp.stat()
     raw[-1] ^= 0xFF
@@ -2205,9 +2208,9 @@ def test_r8_p1_4_git_manifest_comic_checksums_blocks_clean_ci_tamper_and_missing
     with pytest.raises(SystemExit, match="해시"):
         freeze_mod.build_dist()
 
-    # 2) 최초 스냅샷 직전 sheet.jpg 누락 → SystemExit 차단!
+    # 2) 최초 스냅샷 직전 시트 누락 → SystemExit 차단!
     c_miss = _mk_clean_comics("missing")
-    (c_miss / dt / "sheet.jpg").unlink()
+    (c_miss / dt / dt_file).unlink()
     monkeypatch.setattr(freeze_mod, "RE_COMICS_DIR", c_miss)
     monkeypatch.setattr(freeze_mod.RC, "COMICS_DIR", c_miss)
     monkeypatch.setattr(freeze_mod.A, "RE_COMICS_DIR", c_miss)
@@ -2412,3 +2415,174 @@ def test_r8_p1_6_ranking_bool_vs_int_48_cases_blocked(tmp_path):
             atomic_write_json(sh_p, sh_orig)
 
     assert total == 48 and blocked == 48
+
+
+def test_ui_r2_css_and_template_accessibility_contracts():
+    """UI Round 2: P1-04·P1-09·P1-11·P1-12·P1-13·P1-14·P2-10·P2-12·P2-13·P2-15·P2-17 CSS·템플릿 정합성."""
+    re_css = (ROOT / "webapp" / "static" / "css" / "re.css").read_text(encoding="utf-8")
+    app_css = (ROOT / "webapp" / "static" / "css" / "app.css").read_text(encoding="utf-8")
+    re_home = (ROOT / "webapp" / "templates" / "re_home.html").read_text(encoding="utf-8")
+    re_scr = (ROOT / "webapp" / "templates" / "re_screener.html").read_text(encoding="utf-8")
+    re_guide = (ROOT / "webapp" / "templates" / "re_guide.html").read_text(encoding="utf-8")
+    base_html = (ROOT / "webapp" / "templates" / "base.html").read_text(encoding="utf-8")
+
+    # P1-14: 명시적 다크와 시스템 자동 다크 변수 블록이 단일 1쌍으로 100% 동일해야 함
+    m_exp = re.search(r':root\[data-theme="dark"\]\s*\{([^}]+)\}', re_css)
+    m_auto = re.search(r'@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]+)\}\s*\}', re_css)
+    assert len(re.findall(r':root\[data-theme="dark"\]', re_css)) == 1
+    assert m_exp and m_auto
+    norm_block = lambda s: [ln.strip() for ln in s.splitlines() if ln.strip()]
+    assert norm_block(m_exp.group(1)) == norm_block(m_auto.group(1))
+
+    # P1-04: 대교 앵커·역 점 CSS 덮어쓰기 제거 확인
+    m_bridge = re.search(r"\.re-bridge-tag\s*\{([^}]+)\}", re_css)
+    m_dot = re.search(r"\.re-station-dot\s*\{([^}]+)\}", re_css)
+    assert m_bridge and "text-anchor" not in m_bridge.group(1)
+    assert m_dot and "stroke-width" not in m_dot.group(1) and "pointer-events: none" in m_dot.group(1)
+
+    # P2-10: prefers-reduced-motion 이 @media (max-width: 640px) 뒤에 선언되어 모바일 reSheetIn도 비활성화
+    assert re_css.rfind("@media (prefers-reduced-motion: reduce)") > re_css.rfind("@media (max-width: 640px)")
+
+    # P2-12/P2-13: 모바일 colspan 전체 폭 + 실제 DOM 레이블 + 접근성 헤더 유지
+    assert "td[colspan]" in re_css and "grid-column: 1 / -1" in re_css
+    assert 'class="re-mob-lbl"' in re_guide
+
+    # P1-09 & P2-17: 메인 SVG role="group" 및 주요 섹션 scroll-margin-top
+    assert 'id="re-map-svg" class="re-map-svg" viewBox="0 0 1000 740" role="group"' in re_home
+    assert 'id="re-sim-section"' in re_home and "re-anchor-sec" in re_home
+
+    # P1-11 & P1-12: 6개 열 양방향 12개 정렬 옵션 + 명시적 강남역·주간흐름 필터
+    for opt in ("wow_desc", "wow_asc", "y1_desc", "y1_asc", "price_asc", "price_desc", "jr_desc", "jr_asc", "gap_asc", "gap_desc", "gbd_asc", "gbd_desc"):
+        assert f'value="{opt}"' in re_scr
+    assert 'id="re-f-max-gbd"' in re_scr and 'id="re-f-trend"' in re_scr
+
+    # P1-13 & P2-15: 공용 라이트박스 확대 토글·스크롤 스테이지·max-height 축소 제거
+    assert 'id="lightbox-zoom"' in base_html and 'id="lightbox-stage"' in base_html and 'id="lightbox-close"' in base_html
+    m_lb_img = re.search(r"\.lightbox img\s*\{([^}]+)\}", app_css)
+    assert m_lb_img and "max-height" not in m_lb_img.group(1)
+
+
+def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
+    """UI Round 2: P1-01(단일 리스너)·P1-05(선택 단지 충돌 0)·P1-06(정확 일치 1위)·P1-07/08(IME·ARIA)·P2-08/09 Node 실측 회귀."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node runtime unavailable")
+
+    js_probe = r"""
+    const fs = require("fs");
+    const path = require("path");
+    const vm = require("vm");
+    const ROOT = process.cwd();
+    const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+    const geoMain = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/capital_re.json"), "utf8"));
+    const seoulDongs = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/seoul_dongs.json"), "utf8"));
+    const regionsIdx = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/dist/api/re/regions.json"), "utf8"));
+    const detailsByBkt = {};
+    for (let i = 0; i < 16; i++) {
+      const b = String(i).padStart(2, "0");
+      detailsByBkt[b] = JSON.parse(fs.readFileSync(path.join(ROOT, `webapp/dist/api/re/details/${b}.json`), "utf8"));
+    }
+
+    function runEnv(failGeoFirst) {
+      const winL = new Map();
+      class N {
+        constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
+        get innerHTML(){ return this._ih; }
+        set innerHTML(v){
+          this._ih=String(v); this.children=[];
+          const re=/<button([^>]*)>([\s\S]*?)<\/button>/g; let m;
+          while((m=re.exec(this._ih))){ const b=new N("button"); for(const am of m[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]); b.textContent=m[2].replace(/<[^>]+>/g,""); this.appendChild(b); }
+        }
+        setAttribute(k,v){ this.attrs[k]=String(v); if(k==="id") this.id=String(v); if(k==="class") this._c=new Set(String(v).split(/\s+/).filter(Boolean)); }
+        getAttribute(k){ return k in this.attrs ? this.attrs[k] : null; }
+        hasAttribute(k){ return k in this.attrs; }
+        removeAttribute(k){ delete this.attrs[k]; }
+        appendChild(c){ c.parentNode=this; this.children.push(c); return c; }
+        remove(){ if(this.parentNode) this.parentNode.children=this.parentNode.children.filter(x=>x!==this); }
+        focus(){}
+        scrollIntoView(){}
+        contains(o){ let c=o; while(c){ if(c===this) return true; c=c.parentNode; } return false; }
+        closest(s){ let c=this; while(c){ if(matches(c,s)) return c; c=c.parentNode; } return null; }
+        addEventListener(t,f){ if(!this.listeners.has(t)) this.listeners.set(t,new Set()); this.listeners.get(t).add(f); }
+        removeEventListener(t,f){ this.listeners.get(t)?.delete(f); }
+        dispatch(t,ev={}){ ev.target=ev.target||this; ev.preventDefault=ev.preventDefault||(()=>{ev.defaultPrevented=true;}); ev.stopPropagation=ev.stopPropagation||(()=>{}); for(const f of Array.from(this.listeners.get(t)||[])) f(ev); }
+        querySelectorAll(s){ const o=[]; const w=n=>{ for(const c of n.children){ if(matches(c,s)) o.push(c); w(c); } }; w(this); return o; }
+        querySelector(s){ return this.querySelectorAll(s)[0]||null; }
+        getBoundingClientRect(){ return {left:0,top:0,width:1100,height:620}; }
+        get offsetWidth(){ return 1100; }
+      }
+      const m1=(el,s)=>{ s=s.trim(); if(!s) return false; if(s.startsWith("#")) return el.id===s.slice(1); let r=s; const tm=r.match(/^([a-zA-Z0-9_-]+)/); if(tm){ if(el.tagName.toLowerCase()!==tm[1].toLowerCase()) return false; r=r.slice(tm[1].length); } for(const m of r.matchAll(/\.([a-zA-Z0-9_-]+)/g)) if(!el.classList.contains(m[1])) return false; for(const m of r.matchAll(/\[([a-zA-Z0-9_-]+)(?:="([^"]*)")?\]/g)){ if(m[2]!==undefined){ if(el.getAttribute(m[1])!==m[2]) return false; } else if(!el.hasAttribute(m[1])) return false; } return true; };
+      const matches=(el,s)=>s.split(",").some(p=>m1(el,p));
+      const root=new N("html"), body=new N("body"); body.setAttribute("data-static-build","1"); root.appendChild(body);
+      const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"); stage.appendChild(svg);
+      const sw=new N("div"); sw.setAttribute("class","re-map-search-wrap");
+      const si=new N("input","re-map-search"), sr=new N("div","re-map-search-results"), sc=new N("button","re-map-search-clear");
+      sr.hidden=true; sc.hidden=true; sw.appendChild(si); sw.appendChild(sc); sw.appendChild(sr);
+      const hwBar=new N("div","re-highway-bar"), subBar=new N("div","re-subway-bar");
+      const drawer=new N("aside","re-drawer"), dh=new N("div","re-drawer-head"), db=new N("div","re-drawer-body"), veil=new N("div","re-drawer-veil");
+      drawer.hidden=true; veil.hidden=true; drawer.appendChild(dh); drawer.appendChild(db);
+      body.appendChild(sw); body.appendChild(hwBar); body.appendChild(subBar); body.appendChild(stage); body.appendChild(drawer); body.appendChild(veil);
+      const doc={readyState:"complete",documentElement:root,body,getElementById:id=>root.querySelector("#"+id),querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelector(s),createElement:t=>new N(t),createElementNS:(ns,t)=>new N(t),addEventListener(){},removeEventListener(){}};
+      const win={innerWidth:1366,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:false,addEventListener(){}})};
+      let geoHits=0, dongsHits=0, failDongs=false;
+      const fetch=async(u)=>{
+        if(u.includes("capital_re.json")){ geoHits++; if(failGeoFirst && geoHits===1) return {ok:false,status:503}; return {ok:true,status:200,json:async()=>geoMain}; }
+        if(u.includes("seoul_dongs.json")){ dongsHits++; if(failDongs && dongsHits===1) throw new Error("NET"); return {ok:true,status:200,json:async()=>seoulDongs}; }
+        if(u.includes("/api/re/regions.json")) return {ok:true,status:200,json:async()=>regionsIdx};
+        const dm=u.match(/\/api\/re\/details\/(\d\d)\.json/);
+        if(dm) return {ok:true,status:200,json:async()=>detailsByBkt[dm[1]]};
+        return {ok:false,status:404};
+      };
+      vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},setTimeout,clearTimeout});
+      return {win,doc,svg,si,sr,winL,setFailDongs:v=>{failDongs=v;},getDongsHits:()=>dongsHits};
+    }
+
+    (async()=>{
+      const e1 = runEnv(false);
+      await new Promise(r=>setTimeout(r,30));
+      const initCounts = { wheel: e1.svg.listeners.get("wheel")?.size||0, dblclick: e1.svg.listeners.get("dblclick")?.size||0, pm: e1.winL.get("pointermove")?.size||0 };
+
+      const e503 = runEnv(true);
+      await new Promise(r=>setTimeout(r,30));
+      await Promise.all([e503.win.retryLoadReRegions(), e503.win.retryLoadReRegions(), e503.win.retryLoadReRegions()]);
+      const retryCounts = { wheel: e503.svg.listeners.get("wheel")?.size||0, dblclick: e503.svg.listeners.get("dblclick")?.size||0, pm: e503.winL.get("pointermove")?.size||0 };
+
+      // P1-06 exact #1 matches
+      const exactTop = {};
+      for (const q of ["양주시", "서울역", "발산역", "강남구 대치동"]) {
+        e1.si.value = q; e1.si.dispatch("input");
+        const firstOpt = e1.sr.querySelector('[role="option"]');
+        exactTop[q] = firstOpt ? firstOpt.textContent : "";
+      }
+
+      // P1-07 IME + P1-08 ARIA hygiene
+      e1.si.value = "강"; e1.si.dispatch("input");
+      e1.si.dispatch("keydown", { key: "ArrowUp" });
+      e1.si.value = "zzzz"; e1.si.dispatch("input");
+      const danglingAfterZzzz = e1.si.getAttribute("aria-activedescendant");
+      e1.si.value = "강남구"; e1.si.dispatch("input");
+      const imeEv = { key: "Enter", isComposing: true };
+      e1.si.dispatch("keydown", imeEv);
+      const imeBlocked = !imeEv.defaultPrevented && !e1.sr.hidden;
+
+      // P2-09 seoul_dongs failure not permanently cached
+      e1.setFailDongs(true);
+      await e1.win.openReRegionDrawer("1168000000", null, null, null);
+      const nullAfterFail = e1.win.__RE_STATE.seoulDongs === null;
+      await e1.win.openReRegionDrawer("1165000000", null, null, null);
+      const recoveredDongs = e1.getDongsHits() >= 2 && e1.win.__RE_STATE.seoulDongs !== null;
+
+      console.log(JSON.stringify({ initCounts, retryCounts, exactTop, danglingAfterZzzz, imeBlocked, nullAfterFail, recoveredDongs }));
+    })();
+    """
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout)
+    assert res["initCounts"] == {"wheel": 1, "dblclick": 1, "pm": 1}
+    assert res["retryCounts"] == {"wheel": 1, "dblclick": 1, "pm": 1}
+    assert res["exactTop"]["양주시"].startswith("양주시")
+    assert res["exactTop"]["서울역"].startswith("서울역") and "센트럴자이" not in res["exactTop"]["서울역"]
+    assert res["exactTop"]["발산역"].startswith("발산역") and "정발산" not in res["exactTop"]["발산역"]
+    assert res["exactTop"]["강남구 대치동"].startswith("강남구 대치동")
+    assert res["danglingAfterZzzz"] is None
+    assert res["imeBlocked"] is True
+    assert res["nullAfterFail"] is True and res["recoveredDongs"] is True

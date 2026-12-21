@@ -2975,6 +2975,8 @@
       b.addEventListener("click", function () { closeCmdk(true); });
     });
     document.addEventListener("keydown", function (e) {
+      var lb = document.getElementById("lightbox");
+      if (lb && !lb.hidden) return;
       trapDrawerFocus(e);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -2990,8 +2992,6 @@
           closeStockDrawer();
           return;
         }
-        var lb = document.getElementById("lightbox");
-        if (lb && !lb.hidden) lb.hidden = true;
       }
     });
   }
@@ -3101,16 +3101,47 @@
     var lb = document.getElementById("lightbox");
     var lbImg = document.getElementById("lightbox-img");
     var lbCloseBtn = document.getElementById("lightbox-close");
+    var lbZoomBtn = document.getElementById("lightbox-zoom");
+    var lbStage = document.getElementById("lightbox-stage");
     if (lb && lbImg) {
       var lbTrigger = null;
+      var setLightboxInert = function (active) {
+        if (!document.body || !document.body.children) return;
+        Array.from(document.body.children).forEach(function (el) {
+          if (el === lb || (typeof el.contains === "function" && el.contains(lb))) return;
+          if (active) {
+            if (!el.hasAttribute("data-lb-prev-aria-hidden")) {
+              el.setAttribute("data-lb-prev-aria-hidden", el.getAttribute("aria-hidden") || "");
+            }
+            el.setAttribute("aria-hidden", "true");
+            try { el.inert = true; } catch (e) {}
+          } else if (el.hasAttribute("data-lb-prev-aria-hidden")) {
+            var prev = el.getAttribute("data-lb-prev-aria-hidden");
+            el.removeAttribute("data-lb-prev-aria-hidden");
+            if (prev) el.setAttribute("aria-hidden", prev);
+            else el.removeAttribute("aria-hidden");
+            try { el.inert = false; } catch (e) {}
+          }
+        });
+      };
+      var syncLightboxZoomUi = function (full) {
+        lb.classList.toggle("is-zoom-full", Boolean(full));
+        if (lbZoomBtn) {
+          lbZoomBtn.setAttribute("aria-pressed", full ? "true" : "false");
+          lbZoomBtn.textContent = full ? "🔍 화면 맞춤" : "🔍 원본 크게";
+        }
+      };
       var closeLightbox = function () {
         if (lb.hidden) return;
         lb.hidden = true;
+        syncLightboxZoomUi(false);
+        setLightboxInert(false);
         if (lbTrigger && typeof lbTrigger.focus === "function") {
           try { lbTrigger.focus(); } catch (e) {}
         }
         lbTrigger = null;
       };
+      window.__krxCloseLightbox = closeLightbox;
       document.querySelectorAll(".zoomable-comic, .comic-img-wrap img, .comic-sheet-full img, [data-lightbox]").forEach(function (img) {
         if (!img.hasAttribute("tabindex")) img.setAttribute("tabindex", "0");
         if (!img.hasAttribute("role")) img.setAttribute("role", "button");
@@ -3118,7 +3149,10 @@
           lbTrigger = img;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
+          syncLightboxZoomUi(false);
+          if (lbStage) { lbStage.scrollTop = 0; lbStage.scrollLeft = 0; }
           lb.hidden = false;
+          setLightboxInert(true);
           if (lbCloseBtn) {
             try { lbCloseBtn.focus(); } catch (e) {}
           }
@@ -3131,19 +3165,63 @@
           }
         });
       });
+      if (lbZoomBtn) {
+        lbZoomBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          syncLightboxZoomUi(!lb.classList.contains("is-zoom-full"));
+        });
+      }
       if (lbCloseBtn) {
+        var lbCloseHadKeyDown = false;
+        lbCloseBtn.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") lbCloseHadKeyDown = true;
+        });
+        lbCloseBtn.addEventListener("keypress", function (ev) {
+          if ((ev.key === "Enter" || ev.key === " ") && !lbCloseHadKeyDown) ev.preventDefault();
+        });
+        lbCloseBtn.addEventListener("keyup", function (ev) {
+          if ((ev.key === "Enter" || ev.key === " ") && !lbCloseHadKeyDown) ev.preventDefault();
+          lbCloseHadKeyDown = false;
+        });
         lbCloseBtn.addEventListener("click", function (ev) {
           ev.stopPropagation();
           closeLightbox();
         });
       }
+      if (lbImg) {
+        lbImg.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          syncLightboxZoomUi(!lb.classList.contains("is-zoom-full"));
+        });
+      }
       lb.addEventListener("click", function (ev) {
-        if (ev.target === lb || ev.target === lbCloseBtn) closeLightbox();
+        if (ev.target === lb || ev.target === lbStage) closeLightbox();
       });
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && !lb.hidden) {
+        if (lb.hidden) return;
+        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
           ev.preventDefault();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+          return;
+        }
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
           closeLightbox();
+          return;
+        }
+        if (ev.key === "Tab") {
+          var focusables = Array.from(
+            lb.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+          ).filter(function (el) { return !el.hidden; });
+          if (!focusables.length) return;
+          ev.preventDefault();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+          var curIdx = focusables.indexOf(document.activeElement);
+          var nextIdx;
+          if (curIdx < 0) nextIdx = ev.shiftKey ? focusables.length - 1 : 0;
+          else nextIdx = (curIdx + (ev.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+          focusables[nextIdx].focus();
         }
       });
     }

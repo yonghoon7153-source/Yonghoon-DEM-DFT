@@ -32,12 +32,17 @@
       <label for="re-f-sort">정렬 기준</label>
       <select id="re-f-sort">
         <option value="wow_desc" selected>주간 매매 상승순</option>
-        <option value="y1_desc">1년 상승률순</option>
+        <option value="wow_asc">주간 매매 하락순</option>
+        <option value="y1_desc">1년 상승률 높은순</option>
+        <option value="y1_asc">1년 상승률 낮은순</option>
         <option value="price_asc">매매가 낮은순</option>
         <option value="price_desc">매매가 높은순</option>
         <option value="jr_desc">전세가율 높은순</option>
+        <option value="jr_asc">전세가율 낮은순</option>
         <option value="gap_asc">갭(매매-전세) 적은순</option>
+        <option value="gap_desc">갭(매매-전세) 큰순</option>
         <option value="gbd_asc">강남 출퇴근 빠른순</option>
+        <option value="gbd_desc">강남 출퇴근 긴순</option>
       </select>
     </div>
     <button type="button" class="re-pill re-scr-more-btn" id="re-scr-more-toggle" aria-expanded="false" aria-controls="re-scr-adv-filters">🎛️ 세부 필터</button>
@@ -97,6 +102,23 @@
         <option value="50">50% 이상</option>
         <option value="55">55% 이상</option>
         <option value="60">60% 이상</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-max-gbd">강남역 출퇴근 상한</label>
+      <select id="re-f-max-gbd">
+        <option value="">제한 없음</option>
+        <option value="30">30분 이내</option>
+        <option value="45">45분 이내</option>
+        <option value="60">60분 이내</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-trend">KB 주간 흐름</label>
+      <select id="re-f-trend">
+        <option value="">전체</option>
+        <option value="rising">주간 상승만</option>
+        <option value="falling">주간 하락만</option>
       </select>
     </div>
   </div>

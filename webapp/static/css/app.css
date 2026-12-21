@@ -2010,32 +2010,59 @@ table.stbl tbody td {
   font-size: var(--fs-3xs); color: var(--ink-3); display: flex; gap: 12px;
 }
 
-/* ── 라이트박스 (만화 확대) ── */
+/* ── 라이트박스 (만화 확대 · 원본 배율 스크롤 확대 지원) ── */
 .lightbox {
   position: fixed; inset: 0; z-index: 140;
-  background: rgba(10, 12, 16, .88);
-  display: grid; place-items: center;
-  padding: 56px 16px 20px;
+  background: rgba(10, 12, 16, .90);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
 }
-.lightbox[hidden] { display: none; }
+.lightbox[hidden] { display: none !important; }
+.lightbox-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(10, 12, 16, .72);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.lightbox-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
 .lightbox img {
-  max-width: min(920px, calc(100vw - 32px));
-  max-height: calc(100dvh - 80px);
-  width: auto;
+  width: min(1040px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
   height: auto;
   border-radius: var(--r);
   box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  display: block;
+  cursor: zoom-in;
 }
-.lightbox-close {
-  position: fixed;
-  top: 12px;
-  right: 14px;
-  z-index: 145;
+.lightbox.is-zoom-full .lightbox-stage {
+  justify-content: safe center;
+}
+.lightbox.is-zoom-full img {
+  width: auto;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.lightbox-btn {
   min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .28);
-  background: rgba(15, 23, 42, .88);
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(15, 23, 42, .92);
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -2044,8 +2071,12 @@ table.stbl tbody td {
   align-items: center;
   gap: 5px;
 }
-.lightbox-close:hover { background: rgba(30, 41, 59, .96); }
-.lightbox-close:focus-visible { outline: 2.5px solid #6EE7B7; outline-offset: 2px; }
+.lightbox-btn:hover { background: rgba(30, 41, 59, .98); }
+.lightbox-btn[aria-pressed="true"] {
+  background: #166549;
+  border-color: #6EE7B7;
+}
+.lightbox-btn:focus-visible { outline: 2.5px solid #6EE7B7; outline-offset: 2px; }
 
 /* ── 하단 고지 (투자 권유가 아닙니다.) ── */
 .site-footer {

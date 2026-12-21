@@ -51,11 +51,11 @@
             <strong>{{ pl.name }}</strong>
             {% if pl.url %}<div style="font-size:12px;margin-top:3px;"><a class="re-ext-inline" href="{{ pl.url }}" target="_blank" rel="noopener noreferrer">{{ pl.source or '공식 안내' }} ↗</a></div>{% endif %}
           </td>
-          <td data-label="지원 대상">{{ pl.target }}</td>
-          <td data-label="소득 기준">{{ pl.income }}</td>
-          <td data-label="주택가액">{{ pl.house_cap }}</td>
-          <td data-label="최대 한도"><strong>{{ pl.limit }}</strong></td>
-          <td data-label="금리 밴드" class="mono" style="font-weight:700;white-space:nowrap;">{{ pl.rate }}</td>
+          <td data-label="지원 대상"><span class="re-mob-lbl">지원 대상</span><span>{{ pl.target }}</span></td>
+          <td data-label="소득 기준"><span class="re-mob-lbl">소득 기준</span><span>{{ pl.income }}</span></td>
+          <td data-label="주택가액"><span class="re-mob-lbl">주택가액</span><span>{{ pl.house_cap }}</span></td>
+          <td data-label="최대 한도"><span class="re-mob-lbl">최대 한도</span><strong>{{ pl.limit }}</strong></td>
+          <td data-label="금리 밴드" class="mono" style="font-weight:700;white-space:nowrap;"><span class="re-mob-lbl">금리 밴드</span><span>{{ pl.rate }}</span></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -72,7 +72,7 @@
       <button type="button" class="re-pill" id="re-guide-check-reset" style="min-height:32px;padding:3px 10px;font-size:12px;" hidden>↺ 초기화</button>
     </div>
   </div>
-  <p class="muted" style="margin:0 0 12px;font-size:var(--fs-xs);">임장·계약 직전 하나씩 체크해 보세요. 체크 상태는 이 기기에 자동 저장됩니다.</p>
+  <p class="muted" id="re-guide-save-note" style="margin:0 0 12px;font-size:var(--fs-xs);">임장·계약 직전 하나씩 체크해 보세요. 체크 상태는 이 기기에 자동 저장됩니다.</p>
   <div class="re-check-list" id="re-guide-check-list">
     {% for ck in checklists %}
     <label class="re-check-card">
