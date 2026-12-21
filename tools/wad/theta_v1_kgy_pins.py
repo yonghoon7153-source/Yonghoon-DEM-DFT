@@ -13,7 +13,8 @@
   판정 블록: 코드 핀 여섯의 경로 · 차례 (PIN_PATHS — 판정 블록이 실행 판 PIN_CODE 가 꼭 이 여섯 · 이 차례 · 중복 없음인지 보고 그 판에서 판정 사본을 꺼낸다 · GP P2-4).
   무효 런 (GR-B · 사용자 12-18 · 카드 ⏩ 개정 5): 세 블록의 VOID ('<폴더 이름> <봉인 sha256>' 줄마다) = 카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 (status 첫 낱말이 꼭 active ·
   그 개정의 '결정' 이 원장에 꼭 하나 · decision_state 꼭 active · 결정당 한 쌍 — statement 의 런 이름 꼴 (gbthv1_…) 과 64 자 16 진이 꼭 하나씩이고 카드의 이름 · 봉인 sha256 과 같다 ·
-  GS-B · Codex GR P2-3) — 정본은 카드 한 곳 · 이 도구가 블록에 써 넣고 실행기 VOID_RUNS 는 같은지 맞대기만 한다. 원장 · 카드는 같은 키 두 번이면 거부 (_nodup).
+  GS-B · Codex GR P2-3 · 토큰 경계 (앞뒤에 글자 · 숫자가 붙은 더 긴 16 진 · 이름은 그 꼴이 아니다) · 대소문자 무시로 센다 (대문자 64 자 16 진도 둘째 해시) · '무효_런' 은 꼭 한 줄 (빈 목록 · 둘 거부) ·
+  statement 가 글이 아니면 거부 · GT-B · Codex GS P2-2 · agy P2-7) — 정본은 카드 한 곳 · 이 도구가 블록에 써 넣고 실행기 VOID_RUNS 는 같은지 맞대기만 한다. 결정 원장 · 카드 · 체크포인트 원장은 같은 키 두 번이면 거부 (_nodup).
 대조 (하나라도 어긋나면 쓰지 않고 2): 드라이버 STAGE1_MANIFEST_SHA256 · STAGE1_SUMS_SHA256 = 지금 manifest · SHA256SUMS ·
   SHA256SUMS 의 줄 = 입력 17 개 (이름 · sha256) · 실행기 CK · CK_BYTES = 원장 기준_체크포인트 ·
   실행기 WANT_* (판 다섯) = 결정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ⑤ 문장의 판 · 그 결정 active ·
@@ -127,6 +128,10 @@ def _nodup(pairs):
     return d
 
 
+RUN_TOK = re.compile(r"(?<![0-9A-Za-z_])gbthv1_[0-9]{8}_[0-9]{6}(?![0-9A-Za-z_])", re.I)   # 런 이름 토큰 (앞뒤에 글자 · 숫자 · _ 가 붙으면 다른 이름)
+HEX_TOK = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{64}(?![0-9A-Za-z])")   # 64 자 16 진 토큰 (더 긴 16 진 · 이름 안은 아니다 · 대문자도)
+
+
 def void_runs(repo, decs):
     """카드의 ⏩_개정_* 가운데 '무효_런' 이 든 개정 → [(폴더 이름, 봉인 sha256)] (이름 차례) — 개정 status 첫 낱말이 꼭 active ('active_pending' 같은 꼴 거부) ·
     '결정' 이 원장에 꼭 하나 · decision_state 꼭 active · 결정당 한 쌍 (GS-B · Codex GR P2-3): 그 statement 에 런 이름 꼴 (gbthv1_YYYYmmdd_HHMMSS) 과
@@ -145,10 +150,14 @@ def void_runs(repo, decs):
         hit = [d for d in decs if isinstance(d, dict) and d.get("id") == did]
         if not isinstance(did, str) or len(hit) != 1 or hit[0].get("decision_state") != "active":
             raise Refuse(f"무효 런 결정 {did} 이 원장에 꼭 하나 · active 가 아니다")
-        stmt = hit[0].get("statement") or ""
-        names = sorted(set(re.findall(r"gbthv1_[0-9]{8}_[0-9]{6}", stmt)))
-        shas = sorted(set(re.findall(r"[0-9a-f]{64}", stmt)))
+        stmt = hit[0].get("statement")
+        if not isinstance(stmt, str):
+            raise Refuse(f"무효 런 결정 {did} 의 statement 가 글이 아니다")
+        names = sorted({x.lower() for x in RUN_TOK.findall(stmt)})   # GT-B (Codex GS P2-2 · agy P2-7): 토큰 경계 · 대소문자 무시로 센다
+        shas = sorted({x.lower() for x in HEX_TOK.findall(stmt)})
         rows = v["무효_런"] if isinstance(v["무효_런"], list) else [v["무효_런"]]
+        if len(rows) != 1:   # GT-B: 빈 목록 ('무효_런': []) 은 무효 런 요구를 조용히 지우고 · 둘은 결정당 한 쌍이 아니다 — 결정당 꼭 한 줄
+            raise Refuse(f"카드 {k[:20]}… 의 무효_런 이 꼭 한 줄이 아니다 ({len(rows)} 줄 — 결정당 무효 런 하나)")
         for r in rows:
             n, h = (r.get("id"), r.get("봉인_sha256")) if isinstance(r, dict) else (None, None)
             if not (isinstance(n, str) and re.fullmatch(r"gbthv1_[0-9]{8}_[0-9]{6}", n) and isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h)):
@@ -193,7 +202,10 @@ def build(repo):
         raise Refuse("드라이버 STAGE1_SUMS_SHA256 ≠ 지금 SHA256SUMS")
     run_text = open(p(RUNNER_REL), encoding="utf-8").read()
     ck, ck_bytes = _const(run_text, "CK", r"[0-9a-f]{64}"), int(_const(run_text, "CK_BYTES", r"[0-9]+"))
-    led = json.load(open(p(LEDGER_REL), encoding="utf-8")).get("기준_체크포인트") or {}
+    led = json.load(open(p(LEDGER_REL), encoding="utf-8"), object_pairs_hook=_nodup)   # GT-B (agy P2-7): 체크포인트 원장도 같은 키 두 번 거부
+    led = led.get("기준_체크포인트") if isinstance(led, dict) else None
+    if not isinstance(led, dict):
+        raise Refuse("원장 기준_체크포인트 를 못 읽었다 (꼴)")
     if led.get("sha256") != ck or led.get("bytes") != ck_bytes:
         raise Refuse("실행기 CK · CK_BYTES ≠ 원장 기준_체크포인트")
     want = {k: _const(run_text, v, r"[0-9][0-9.]*") for k, v in VERSION_KEYS}
@@ -201,7 +213,9 @@ def build(repo):
     hit = [d for d in decs if isinstance(d, dict) and d.get("id") == WEIGHT_DECISION]
     if len(hit) != 1 or hit[0].get("decision_state") != "active":
         raise Refuse(f"결정 {WEIGHT_DECISION} 이 꼭 하나 · active 가 아니다")
-    st = hit[0].get("statement") or ""
+    st = hit[0].get("statement")
+    if not isinstance(st, str):
+        raise Refuse(f"결정 {WEIGHT_DECISION} 의 statement 가 글이 아니다")
     five = st[st.find("⑤"):] if "⑤" in st else ""
     for k, _ in VERSION_KEYS:
         got = re.findall(rf"(?<![\w-]){re.escape(k)} ([0-9]+(?:\.[0-9]+)+)", five)
@@ -576,6 +590,61 @@ def selftest():
         R = fresh()
         stmt_add(R, " (시험: 다른 sha256 " + "c" * 64 + ")")
         ck("N35 무효 런 결정 statement 에 64 자 16 진이 둘 (런 이름은 하나) → 2 (결정당 한 쌍)", check(R, quiet=True) == 2)
+
+        # ── GT-B (Codex GS P2-2 · agy P2-7 · J/void_audit · gsb/probe_05): 토큰 경계 · 대소문자 · '무효_런' 한 줄 · 체크포인트 원장 같은 키 · 글 아닌 statement
+        def stmt_set(R, fn, did=None):
+            dj = os.path.join(R, DECISIONS_REL)
+            d = json.load(open(dj, encoding="utf-8"))
+            hit = [x for x in d["decisions"] if x.get("id") == (did or vdid)]
+            assert len(hit) == 1, len(hit)
+            hit[0]["statement"] = fn(hit[0]["statement"])
+            json.dump(d, open(dj, "w", encoding="utf-8"), ensure_ascii=False)
+        for name, fn in (("N36 statement 의 봉인 sha256 뒤에 16 진 한 자 더 (65 자 — Codex seal_extra_char · agy G02 · 옛 꼴은 앞 64 자를 받음)", lambda st: st.replace(sl, sl + "f")),
+                         ("N36b statement 의 봉인 sha256 앞에 16 진 한 자 더 (65 자)", lambda st: st.replace(sl, "0" + sl)),
+                         ("N36c statement 의 봉인 sha256 뒤에 글자가 붙음 (토큰이 아님 — sha256…x)", lambda st: st.replace(sl, sl + "x")),
+                         ("N37 statement 의 런 이름 뒤에 숫자 하나 더 (Codex name_extra_digit · agy G03 · 옛 꼴은 앞부분을 받음)", lambda st: st.replace(nm, nm + "9")),
+                         ("N37b statement 의 런 이름 앞에 글자가 붙음 (xgbthv1_… — 다른 이름)", lambda st: st.replace(nm, "x" + nm)),
+                         ("N38 statement 에 대문자 64 자 16 진이 하나 더 (Codex second_uppercase · agy G04 — 둘째 해시로 센다)", lambda st: st + " (시험: " + "C" * 64 + ")"),
+                         ("N38b statement 에 대소문자 섞인 64 자 16 진이 하나 더 (agy G05)", lambda st: st + " (시험: " + "aB" * 32 + ")"),
+                         ("N38c statement 에 대문자 런 이름 꼴이 하나 더 (다른 이름 — 대소문자 무시로 둘째 이름으로 센다)", lambda st: st + " (시험: GBTHV1_20000101_000009)")):
+            R = fresh()
+            stmt_set(R, fn)
+            ck(name + " → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_set(R, lambda st: st + " (시험: 같은 해시 대문자 " + sl.upper() + " · 같은 이름 대문자 " + nm.upper() + ")")
+        ck("P13 statement 에 같은 봉인 sha256 · 같은 런 이름의 대문자 꼴이 더 (대소문자 무시로 센다 — 한 쌍 그대로) → 1 (낡음 · 거부 아님)", check(R, quiet=True) == 1)
+        R = fresh()
+        card_edit(R, lambda v: v.update({"무효_런": []}))
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", "VOID_RUNS=''")
+        ck("N39 카드 '무효_런': [] · 실행기 VOID_RUNS 도 비움 (Codex empty_both · agy G01 — 옛 꼴은 0 건으로 통과) → 2 (결정당 꼭 한 줄)", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
+        R = fresh()
+        card_edit(R, lambda v: v.update({"무효_런": [v["무효_런"]]}))
+        ck("P14 카드 '무효_런' 이 한 줄짜리 목록 (꼴만 다름) → 1 (낡음 · 거부 아님)", check(R, quiet=True) == 1)
+        R = fresh()
+        card_edit(R, lambda v: v.update({"무효_런": [v["무효_런"], v["무효_런"]]}))
+        ck("N39b 카드 '무효_런' 에 같은 줄 둘 (결정당 한 쌍이 아님) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        lj = os.path.join(R, LEDGER_REL)
+        s_ = open(lj, encoding="utf-8").read()
+        a_ = '"기준_체크포인트": {'
+        assert s_.count(a_) == 1, s_.count(a_)
+        open(lj, "w", encoding="utf-8").write(s_.replace(a_, a_ + ' "sha256": "' + "1" * 64 + '",'))
+        ck("N40 체크포인트 원장 기준_체크포인트 에 sha256 키 두 번 (앞 값은 다름 — agy G06 · 옛 꼴은 마지막 값만 읽어 통과) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        lj = os.path.join(R, LEDGER_REL)
+        d = json.load(open(lj, encoding="utf-8"))
+        d["기준_체크포인트"] = "x"
+        json.dump(d, open(lj, "w", encoding="utf-8"), ensure_ascii=False)
+        ck("N40b 체크포인트 원장 기준_체크포인트 가 사전이 아님 → 2 (AttributeError 로 죽지 않는다)", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_set(R, lambda st: [st])
+        ck("N41 무효 런 결정 statement 가 글이 아님 (목록 — agy G07 · 옛 꼴은 TypeError) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_set(R, lambda st: 5, did=WEIGHT_DECISION)
+        ck("N41b 판 결정 ⑤ statement 가 글이 아님 (수 — 옛 꼴은 '⑤' in 5 에서 TypeError) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        stmt_set(R, lambda st: {"ko": st}, did=WEIGHT_DECISION)
+        ck("N41c 판 결정 ⑤ statement 가 글이 아님 (사전) → 2", check(R, quiet=True) == 2)
     except Exception as e:   # 시험 도중 예외 = 실패로 센다 (집계 없이 죽지 않게 · 변이 시험이 FAIL 줄로 읽는다)
         bad += 1
         print("FAIL 예외", type(e).__name__, str(e)[:120])
