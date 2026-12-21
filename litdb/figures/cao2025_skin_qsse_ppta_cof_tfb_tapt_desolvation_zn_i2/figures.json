@@ -1127,7 +1127,7 @@
    "label": "txt_p1_abstract_barrier_0p66_vs_7p09_ev",
    "page": 1,
    "file": "txt_p1_abstract_barrier_0p66_vs_7p09_ev.png",
-   "caption": "본문 p.1 초록: '탈용매화 에너지 장벽 0.66 eV vs 7.09 eV (LE)' · 0.0018%/45 000 사이클",
+   "caption": "본문 p.1 초록: '탈용매화 에너지 장벽 0.66 eV vs 7.09 eV (LE)' · 0.0018‰/회 · 45 000 사이클 (글 층은 ‰ 를 % 로 떨어뜨림)",
    "rotated_deg": 0,
    "bbox": [
     150.0,
