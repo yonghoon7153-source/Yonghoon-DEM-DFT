@@ -80,6 +80,8 @@
   --re-done-bg: rgba(22, 101, 73, .08);
   --re-done-border: rgba(22, 101, 73, .36);
   --re-search-hover: rgba(22, 101, 73, .12);
+  --re-trend-sale: #B91C1C;
+  --re-trend-jeonse: #1D4ED8;
 }
 :root[data-theme="dark"] {
   --re-stage-bg: #131922;
@@ -157,6 +159,8 @@
   --re-done-bg: rgba(52, 211, 153, .12);
   --re-done-border: rgba(52, 211, 153, .38);
   --re-search-hover: rgba(52, 211, 153, .16);
+  --re-trend-sale: #FCA5A5;
+  --re-trend-jeonse: #93C5FD;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -235,6 +239,8 @@
     --re-done-bg: rgba(52, 211, 153, .12);
     --re-done-border: rgba(52, 211, 153, .38);
     --re-search-hover: rgba(52, 211, 153, .16);
+    --re-trend-sale: #FCA5A5;
+    --re-trend-jeonse: #93C5FD;
   }
 }
 
@@ -548,9 +554,9 @@ body[data-market="re"] .desk-tab.active {
   font-size: var(--fs-xs);
 }
 .re-map-search:focus-visible {
-  outline: 2.5px solid #166549;
+  outline: 2.5px solid var(--re-focus-ring);
   outline-offset: 1px;
-  border-color: #166549;
+  border-color: var(--re-focus-ring);
 }
 .re-search-clear {
   position: absolute;
@@ -671,7 +677,7 @@ body[data-market="re"] .desk-tab.active {
   user-select: none;
 }
 .re-map-stage:focus-visible {
-  outline: 2.5px solid #166549;
+  outline: 2.5px solid var(--re-focus-ring);
   outline-offset: -3px;
 }
 .re-map-wheel-hint {
@@ -885,7 +891,7 @@ body[data-market="re"] .desk-tab.active {
 }
 .re-station-ring {
   fill: none;
-  stroke: #DC2626;
+  stroke: var(--re-sel-station-ink);
   pointer-events: none;
 }
 .re-station-label {
@@ -1360,8 +1366,8 @@ body[data-market="re"] .desk-tab.active {
   gap: 7px;
 }
 .re-complex-card.highlighted {
-  border-color: #166549;
-  box-shadow: 0 0 0 2px rgba(22, 101, 73, .18);
+  border-color: var(--re-focus-ring);
+  box-shadow: 0 0 0 2px var(--re-accent-bg);
 }
 .re-complex-top {
   display: flex;
@@ -1385,7 +1391,7 @@ body[data-market="re"] .desk-tab.active {
   cursor: pointer;
 }
 .re-complex-pick-btn:hover .re-complex-name { text-decoration: underline; }
-.re-complex-pick-btn:focus-visible { outline: 2.5px solid #166549; outline-offset: 2px; }
+.re-complex-pick-btn:focus-visible { outline: 2.5px solid var(--re-focus-ring); outline-offset: 2px; }
 .re-complex-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1406,7 +1412,7 @@ body[data-market="re"] .desk-tab.active {
   font-weight: 680;
   white-space: nowrap;
 }
-.re-complex-naver-link:hover { border-color: #166549; text-decoration: none; }
+.re-complex-naver-link:hover { border-color: var(--re-focus-ring); text-decoration: none; }
 .re-complex-name {
   font-weight: 760;
   font-size: var(--fs-md);
@@ -1556,7 +1562,7 @@ body[data-market="re"] .desk-tab.active {
   transition: background .14s, color .14s, border-color .14s;
 }
 .re-preset-chip:hover {
-  border-color: #166549;
+  border-color: var(--re-focus-ring);
   color: var(--ink);
 }
 .re-preset-chip.active {
@@ -1616,7 +1622,7 @@ body[data-market="re"] .desk-tab.active {
 }
 .re-home-comic-banner:hover,
 .re-home-comic-banner:focus-visible {
-  border-color: #166549;
+  border-color: var(--re-focus-ring);
   transform: translateY(-1px);
 }
 .re-home-comic-banner img {
@@ -1667,7 +1673,7 @@ body[data-market="re"] .desk-tab.active {
 .re-zone-card.is-down { border-left-color: #60A5FA; }
 .re-zone-card:hover {
   transform: translateY(-2px);
-  border-color: #166549;
+  border-color: var(--re-focus-ring);
   box-shadow: var(--shadow-sm);
 }
 .re-zone-sido {
@@ -1791,15 +1797,15 @@ body[data-market="re"] .desk-tab.active {
   width: 20px;
   height: 20px;
   margin: 8px 0 0;
-  accent-color: #166549;
+  accent-color: var(--re-accent-solid);
   cursor: pointer;
 }
 .re-check-step {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: #166549;
-  color: #fff;
+  background: var(--re-accent-solid);
+  color: var(--re-accent-solid-ink);
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -1818,10 +1824,57 @@ body[data-market="re"] .desk-tab.active {
   font-size: 12.5px;
 }
 
-/* ── 52주 KB 추이 차트 ── */
+.re-story-stage {
+  color: var(--re-accent);
+}
+.re-story-tip {
+  background: var(--re-accent-bg);
+  color: var(--ink);
+}
+.re-trend-leg-sale {
+  color: var(--re-trend-sale);
+  font-weight: 700;
+}
+.re-trend-leg-jeonse {
+  color: var(--re-trend-jeonse);
+  font-weight: 700;
+}
+/* ── 52주 KB 추이 차트 (HTML 축 레이블로 모바일 360px에서도 정확히 12px 유지!) ── */
+.re-trend-wrap {
+  display: grid;
+  gap: 4px;
+}
+.re-trend-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+.re-trend-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  padding: 2px 0;
+}
+.re-trend-x {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 38px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
 .re-trend-svg {
   width: 100%;
-  height: 155px;
+  height: 126px;
   display: block;
 }
 

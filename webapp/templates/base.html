@@ -216,10 +216,10 @@
 {# ── 만화 확대 라이트박스 ── #}
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
   <div class="lightbox-bar">
-    <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-pressed="false" aria-label="원본 크기로 확대 전환">🔍 원본 크게</button>
-    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="크게 보기 닫기">✕ 닫기</button>
+    <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-pressed="false"><span aria-hidden="true">🔍</span> <span class="lb-zoom-lbl">확대 보기</span></button>
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="닫기"><span aria-hidden="true">✕</span> 닫기</button>
   </div>
-  <div class="lightbox-stage" id="lightbox-stage">
+  <div class="lightbox-stage" id="lightbox-stage" tabindex="0" role="region" aria-label="확대 만화 스크롤 보기">
     <img id="lightbox-img" src="" alt="">
   </div>
 </div>

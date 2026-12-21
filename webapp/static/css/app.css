@@ -1656,6 +1656,38 @@ table.stbl tbody td {
 :root[data-theme="dark"] .speech-row.right .speech-bubble {
   background: #1a2634;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .comic-sheet {
+    background: #1b1e24;
+    border-color: #3a414d;
+    color: var(--ink);
+  }
+  :root:not([data-theme="light"]) .comic-sheet-head {
+    border-bottom-color: #3a414d;
+  }
+  :root:not([data-theme="light"]) .comic-panel {
+    background: #14171c;
+    border-color: #3f4754;
+  }
+  :root:not([data-theme="light"]) .comic-dialogue-strip {
+    border-top-color: #3f4754;
+    background: #181c22;
+    color: var(--ink);
+  }
+  :root:not([data-theme="light"]) .comic-narration {
+    background: #2b2214;
+    color: #e6bf7d;
+    border-color: #5a4622;
+  }
+  :root:not([data-theme="light"]) .speech-bubble {
+    border-color: #4b5565;
+    background: #222730;
+    color: #eef0f3;
+  }
+  :root:not([data-theme="light"]) .speech-row.right .speech-bubble {
+    background: #1a2634;
+  }
+}
 
 .topic-grid {
   display: grid;
@@ -2052,6 +2084,7 @@ table.stbl tbody td {
   justify-content: safe center;
 }
 .lightbox.is-zoom-full img {
+  flex: 0 0 auto;
   width: auto;
   max-width: none;
   max-height: none;
@@ -2071,12 +2104,19 @@ table.stbl tbody td {
   align-items: center;
   gap: 5px;
 }
+.lightbox-stage:focus-visible {
+  outline: 2.5px solid #6EE7B7;
+  outline-offset: -3px;
+}
+.lightbox-btn:focus-visible {
+  outline: 2.5px solid #6EE7B7;
+  outline-offset: 2px;
+}
 .lightbox-btn:hover { background: rgba(30, 41, 59, .98); }
 .lightbox-btn[aria-pressed="true"] {
   background: #166549;
   border-color: #6EE7B7;
 }
-.lightbox-btn:focus-visible { outline: 2.5px solid #6EE7B7; outline-offset: 2px; }
 
 /* ── 하단 고지 (투자 권유가 아닙니다.) ── */
 .site-footer {

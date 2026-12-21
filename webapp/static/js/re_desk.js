@@ -578,6 +578,24 @@
       });
     };
 
+    // N-01 (WCAG 2.4.7): 모바일(<=640px)에서 시각 숨김된 thead 정렬 버튼이 키보드 Tab 순서에 남지 않도록 제외!
+    const syncMobileSortTabOrder = () => {
+      if (!tableEl) return;
+      const isMob = (typeof window !== "undefined" && Number(window.innerWidth || 1280) <= 640);
+      tableEl.querySelectorAll("thead [data-sort-col]").forEach((btn) => {
+        if (isMob) btn.setAttribute("tabindex", "-1");
+        else btn.removeAttribute("tabindex");
+      });
+    };
+    syncMobileSortTabOrder();
+    window.addEventListener("resize", syncMobileSortTabOrder);
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      const mqMob = window.matchMedia("(max-width: 640px)");
+      if (mqMob && typeof mqMob.addEventListener === "function") {
+        mqMob.addEventListener("change", syncMobileSortTabOrder);
+      }
+    }
+
     function readFilters() {
       return {
         sido: sidoEl ? sidoEl.value : "",
@@ -667,7 +685,7 @@
             <tr data-open-re-region="${esc(r.kb_code)}" style="cursor:pointer;">
               <td class="mono muted re-scr-rank" data-label="순위">${i + 1}</td>
               <td class="re-scr-name" data-label="지역">
-                <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} 동·단지 상세 열기">
+                <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기">
                   <span style="font-weight:740;">${esc(r.name)}</span>
                   <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
                 </button>

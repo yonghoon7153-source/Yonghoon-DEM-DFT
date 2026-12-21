@@ -100,6 +100,7 @@
     delegatedOpenWired: false,
     mapCleanup: null,
     retryPromise: null,
+    regionsPromise: null,
     regionSvgGeom: {},
     selectedStationName: null,
     mmView: null,
@@ -271,6 +272,133 @@
       }
     }
     return bestPt || [fallbackX, fallbackY];
+  }
+
+  /** P1-03: 폴리곤 내부에서 수평 폭이 가장 넓은 안전 후보 중심점 최대 6개 산출 */
+  function computeInteriorAnchors(polys, bb, primaryPt) {
+    const out = [primaryPt];
+    if (!polys || !polys.length) return out;
+    const wSpan = bb.maxX - bb.minX;
+    const hSpan = bb.maxY - bb.minY;
+    if (wSpan <= 0.5 || hSpan <= 0.5) return out;
+    const chords = [];
+    const rows = 9;
+    const cols = 24;
+    for (let r = 1; r < rows; r++) {
+      const y = bb.minY + (hSpan * r) / rows;
+      let runStart = -1;
+      for (let c = 0; c <= cols; c++) {
+        const x = bb.minX + (wSpan * c) / cols;
+        const inside = c < cols && pipPolys(x, y, polys);
+        if (inside && runStart < 0) runStart = c;
+        if (!inside && runStart >= 0) {
+          const midX = bb.minX + (wSpan * (runStart + c - 1) * 0.5) / cols;
+          const runW = ((c - runStart) * wSpan) / cols;
+          if (pipPolys(midX, y, polys)) chords.push({ x: midX, y, w: runW });
+          runStart = -1;
+        }
+      }
+    }
+    chords.sort((a, b) => b.w - a.w);
+    for (let i = 0; i < chords.length && out.length < 6; i++) {
+      const ch = chords[i];
+      if (!out.some((p) => Math.hypot(p[0] - ch.x, p[1] - ch.y) < Math.min(wSpan, hSpan) * 0.14)) {
+        out.push([ch.x, ch.y]);
+      }
+    }
+    return out;
+  }
+
+  /** P1-03: 라벨 전체 글리프 폭(7×3=21개 표본점)이 자기 폴리곤 내부에 엄격히 포함되는지 검사 */
+  function rectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys) {
+    if (!polys || !polys.length) return true;
+    const halfW = wWorld * 0.52;
+    const xs = [
+      wx - halfW,
+      wx - halfW * 0.66,
+      wx - halfW * 0.33,
+      wx,
+      wx + halfW * 0.33,
+      wx + halfW * 0.66,
+      wx + halfW,
+    ];
+    const ys = [wyBaseline - fsWorld * 0.88, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.12];
+    for (let yi = 0; yi < ys.length; yi++) {
+      for (let xi = 0; xi < xs.length; xi++) {
+        if (!pipPolys(xs[xi], ys[yi], polys)) return false;
+      }
+    }
+    return true;
+  }
+
+  /** P1-09: SVG 2 preserveAspectRatio="xMidYMid meet" 기준 실제 가시 viewBox 사각형 역산 */
+  function getVisibleViewBoxRect(svgNode, vbW, vbH) {
+    const rect = svgNode && typeof svgNode.getBoundingClientRect === "function" ? svgNode.getBoundingClientRect() : null;
+    if (rect && rect.width > 10 && rect.height > 10) {
+      const s = Math.min(rect.width / vbW, rect.height / vbH);
+      if (s > 0.01) {
+        const visW = rect.width / s;
+        const visH = rect.height / s;
+        return {
+          minX: (vbW - visW) / 2,
+          maxX: (vbW + visW) / 2,
+          minY: (vbH - visH) / 2,
+          maxY: (vbH + visH) / 2,
+        };
+      }
+    }
+    return { minX: 0, maxX: vbW, minY: 0, maxY: vbH };
+  }
+
+  function segIntersectsRect(x1, y1, x2, y2, r) {
+    let t0 = 0, t1 = 1;
+    const dx = x2 - x1, dy = y2 - y1;
+    const p = [-dx, dx, -dy, dy];
+    const q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
+    for (let i = 0; i < 4; i++) {
+      if (Math.abs(p[i]) < 1e-12) {
+        if (q[i] < 0) return false;
+      } else {
+        const t = q[i] / p[i];
+        if (p[i] < 0) {
+          if (t > t1) return false;
+          if (t > t0) t0 = t;
+        } else {
+          if (t < t0) return false;
+          if (t < t1) t1 = t;
+        }
+      }
+    }
+    return t0 <= t1;
+  }
+
+  function polysIntersectRect(polys, bbox, r) {
+    if (!polys || !polys.length) return false;
+    if (bbox && (bbox.maxX < r.minX || bbox.minX > r.maxX || bbox.maxY < r.minY || bbox.minY > r.maxY)) {
+      return false;
+    }
+    for (let pi = 0; pi < polys.length; pi++) {
+      const ring = polys[pi];
+      for (let i = 0; i < ring.length; i++) {
+        const pt = ring[i];
+        if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
+      }
+    }
+    if (
+      pipPolys(r.minX, r.minY, polys) ||
+      pipPolys(r.maxX, r.minY, polys) ||
+      pipPolys(r.minX, r.maxY, polys) ||
+      pipPolys(r.maxX, r.maxY, polys)
+    ) {
+      return true;
+    }
+    for (let pi = 0; pi < polys.length; pi++) {
+      const ring = polys[pi];
+      for (let i = 0; i < ring.length - 1; i++) {
+        if (segIntersectsRect(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
+      }
+    }
+    return false;
   }
 
   function getSvgRenderScale(svgNode, vbW, vbH) {
@@ -523,10 +651,17 @@
 
   function updateProgressiveDetails() {
     const k = state.k;
-    // P1-02: preserveAspectRatio="xMidYMid meet" 실제 배율 min(w/vbW, h/vbH) + 큰글자 모드(fontBoost) 반영!
+    // P1-02 + P1-09: preserveAspectRatio="xMidYMid meet" 실제 축척 및 실제 가시 영역(visRect) 역산!
     const svgNode = document.getElementById("re-map-svg");
     const pxRatio = getSvgRenderScale(svgNode, STAGE_W, STAGE_H);
     const invPx = 1 / pxRatio;
+    const visRect = getVisibleViewBoxRect(svgNode, STAGE_W, STAGE_H);
+    const worldVisRect = {
+      minX: (visRect.minX - state.tx) / k,
+      maxX: (visRect.maxX - state.tx) / k,
+      minY: (visRect.minY - state.ty) / k,
+      maxY: (visRect.maxY - state.ty) / k,
+    };
     const fontBoost = getFontBoost();
     const isNarrow = typeof window !== "undefined" && window.innerWidth <= 640;
     const denseFactor = k <= 2.2
@@ -551,15 +686,11 @@
         const kb = p.getAttribute("data-kb");
         const visibleBySido = s === "서울" ? showSeoul : showGg;
         p.style.display = visibleBySido ? "" : "none";
-        // P1-09: 화면 밖·숨김 지역은 키보드 Tab 순서에서 제외!
+        // P1-09: 실제 가시 화면(worldVisRect)과 폴리곤 정밀 교차 검사 → 화면 밖 Tab 0건 & 화면 안 누락 0건!
         let inViewport = visibleBySido;
         if (visibleBySido && kb && state.regionSvgGeom && state.regionSvgGeom[kb]) {
-          const bb = state.regionSvgGeom[kb].bbox;
-          const sx0 = bb.minX * k + state.tx;
-          const sx1 = bb.maxX * k + state.tx;
-          const sy0 = bb.minY * k + state.ty;
-          const sy1 = bb.maxY * k + state.ty;
-          inViewport = sx1 >= 0 && sx0 <= STAGE_W && sy1 >= 0 && sy0 <= STAGE_H;
+          const geom = state.regionSvgGeom[kb];
+          inViewport = polysIntersectRect(geom.polys, geom.bbox, worldVisRect);
         }
         p.setAttribute("tabindex", inViewport ? "0" : "-1");
         if (inViewport) p.removeAttribute("aria-hidden");
@@ -573,6 +704,199 @@
           const s = p.getAttribute("data-sido");
           p.style.display = (s === "서울" ? showSeoul : showGg) ? "" : "none";
         });
+      }
+    }
+
+    // P1-04: 레이어 간 마커 충돌 0건을 위해 활성 지하철 역 점·선택 역 링·선택 역 라벨을 최우선 계산 및 예약!
+    const allStationDotBoxes = [];
+    const bridgeDotBoxesForSel = [];
+    const placedStationNames = new Set();
+    const selStName = state.selectedStationName || null;
+    if (gSubway) {
+      gSubway.style.display = state.layers.subway ? "" : "none";
+      if (state.layers.subway) {
+        gSubway.querySelectorAll("[data-line-id]").forEach((el) => {
+          const lid = el.getAttribute("data-line-id");
+          el.style.display = state.activeLines.has(lid) ? "" : "none";
+        });
+        gSubway.querySelectorAll("path.re-sub-casing").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(5.4, 3.8 + k * 0.25).toFixed(2));
+        });
+        gSubway.querySelectorAll("path.re-sub-line").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(2.8, 2.0 + k * 0.15).toFixed(2));
+        });
+        if (gSubMarks) {
+          const stScale = (subCssPx * invPx) / 12;
+          const stFsScreen = 12 * stScale;
+          const dotRStage = 2.4 * invPx;
+          const dotStrokeStage = 1.25 * invPx;
+          let selRingEl = gSubMarks.querySelector(".re-station-ring");
+          if (!selRingEl) {
+            selRingEl = svgEl("circle", { class: "re-station-ring", cx: "0", cy: "0", r: "0", style: "display:none;" });
+            gSubMarks.appendChild(selRingEl);
+          }
+          let selLeaderEl = gSubMarks.querySelector(".re-station-leader");
+          if (!selLeaderEl) {
+            selLeaderEl = svgEl("line", { class: "re-station-leader", stroke: "var(--re-sel-station-ink)", "pointer-events": "none", style: "display:none;" });
+            gSubMarks.appendChild(selLeaderEl);
+          }
+          selLeaderEl.style.display = "none";
+          let selRingPlaced = false;
+
+          gSubMarks.querySelectorAll("circle.re-station-dot").forEach((c) => {
+            const lid = c.parentNode && c.parentNode.getAttribute("data-line-id");
+            const cSido = c.getAttribute("data-sido") || "서울";
+            const stName = c.getAttribute("data-station") || "";
+            const inScope = (!lid || state.activeLines.has(lid)) && ((cSido === "서울" && showSeoul) || (cSido !== "서울" && showGg));
+            const isSelDot = Boolean(selStName && stName === selStName);
+            const showDot = inScope && (k >= 1.25 || isSelDot);
+            c.setAttribute("r", ((isSelDot ? dotRStage * 1.45 : dotRStage) / k).toFixed(2));
+            c.setAttribute("stroke-width", (dotStrokeStage / k).toFixed(2));
+            c.style.display = showDot ? "" : "none";
+            if (showDot) {
+              const cx = Number(c.getAttribute("cx") || 0);
+              const cy = Number(c.getAttribute("cy") || 0);
+              const [sx, sy] = toScreenPt(cx, cy);
+              const dotMargin = 220 * invPx;
+              if (sx >= visRect.minX - dotMargin && sx <= visRect.maxX + dotMargin && sy >= visRect.minY - dotMargin && sy <= visRect.maxY + dotMargin) {
+                const padR = (isSelDot ? dotRStage * 2.9 : dotRStage) + dotStrokeStage * 0.7 + 3.2 * invPx;
+                allStationDotBoxes.push({ x: sx - padR, y: sy - padR, w: padR * 2, h: padR * 2 });
+              }
+              if (isSelDot && !selRingPlaced) {
+                selRingEl.setAttribute("cx", cx.toFixed(2));
+                selRingEl.setAttribute("cy", cy.toFixed(2));
+                selRingEl.setAttribute("r", ((dotRStage * 2.8) / k).toFixed(2));
+                selRingEl.setAttribute("stroke-width", ((2.2 * invPx) / k).toFixed(2));
+                selRingEl.style.display = "";
+                selRingPlaced = true;
+              }
+            }
+          });
+          if (!selRingPlaced) selRingEl.style.display = "none";
+
+          // 검색 선택 역을 지역명·대교·타 역보다 먼저 충돌 0건 자리에 배치 (강제 겹침 폴백 0건!)
+          gSubMarks.querySelectorAll("text.re-station-label").forEach((t) => t.classList.remove("is-selected"));
+          if (gBridges && state.layers.bridges) {
+            const brScalePre = (subCssPx * invPx) / 12;
+            const brDotR = 4.2 * brScalePre;
+            const brDotMargin = 220 * invPx;
+            gBridges.querySelectorAll("[data-tier]").forEach((b) => {
+              const brSido = b.getAttribute("data-sido") || "서울";
+              if ((brSido === "서울" && !showSeoul) || (brSido !== "서울" && !showGg)) return;
+              const tier = Number(b.getAttribute("data-tier") || 2);
+              if (!(tier === 1 ? k >= 1.7 : k >= 2.6)) return;
+              const [bsx, bsy] = toScreenPt(Number(b.getAttribute("data-bx") || 0), Number(b.getAttribute("data-by") || 0));
+              if (bsx < visRect.minX - brDotMargin || bsx > visRect.maxX + brDotMargin || bsy < visRect.minY - brDotMargin || bsy > visRect.maxY + brDotMargin) return;
+              bridgeDotBoxesForSel.push({ x: bsx - brDotR, y: bsy - brDotR, w: brDotR * 2, h: brDotR * 2 });
+            });
+          }
+          if (selStName) {
+            const selNodes = Array.from(gSubMarks.querySelectorAll("text.re-station-label")).filter((t) => {
+              const lid = t.parentNode && t.parentNode.getAttribute("data-line-id");
+              const tSido = t.getAttribute("data-sido") || "서울";
+              return (t.textContent || "").trim() === selStName &&
+                (!lid || state.activeLines.has(lid)) &&
+                ((tSido === "서울" && showSeoul) || (tSido !== "서울" && showGg));
+            });
+            const primarySel = selNodes[0];
+            if (primarySel) {
+              const tx = Number(primarySel.getAttribute("data-sx") || 0);
+              const ty = Number(primarySel.getAttribute("data-sy") || 0);
+              const [sx, sy] = toScreenPt(tx, ty);
+              const sw = estimateTextW(primarySel.textContent, stFsScreen) * 1.12 + 16;
+              const sh = stFsScreen * 1.28 + 8;
+              const minBx = visRect.minX + 4;
+              const maxBx = visRect.maxX - sw - 4;
+              const minBy = visRect.minY + 4;
+              const maxBy = visRect.maxY - sh - 4;
+              const makeSelSlot = (ox, oy, anchor) => {
+                const bx = anchor === "start" ? sx + ox * stScale - 3 : anchor === "end" ? sx + ox * stScale - sw + 3 : sx + ox * stScale - sw / 2;
+                const by = sy + oy * stScale - stFsScreen * 1.0 - 3;
+                return { ox, oy, anchor, box: { x: bx, y: by, w: sw, h: sh } };
+              };
+              const selSlots = [
+                makeSelSlot(12, 4, "start"),
+                makeSelSlot(-12, 4, "end"),
+                makeSelSlot(0, -13, "middle"),
+                makeSelSlot(0, 21, "middle"),
+                makeSelSlot(14, -14, "start"),
+                makeSelSlot(-14, -14, "end"),
+                makeSelSlot(14, 22, "start"),
+                makeSelSlot(-14, 22, "end"),
+                makeSelSlot(0, -26, "middle"),
+                makeSelSlot(0, 34, "middle"),
+                makeSelSlot(24, 4, "start"),
+                makeSelSlot(-24, 4, "end"),
+                makeSelSlot(24, -22, "start"),
+                makeSelSlot(-24, -22, "end"),
+                makeSelSlot(24, 30, "start"),
+                makeSelSlot(-24, 30, "end"),
+                makeSelSlot(0, -40, "middle"),
+                makeSelSlot(0, 48, "middle"),
+                makeSelSlot(38, -14, "start"),
+                makeSelSlot(-38, -14, "end"),
+                makeSelSlot(38, 24, "start"),
+                makeSelSlot(-38, 24, "end"),
+                makeSelSlot(0, -56, "middle"),
+                makeSelSlot(0, 64, "middle"),
+              ];
+              let chosenSel = null;
+              for (let si = 0; si < selSlots.length; si++) {
+                const b = selSlots[si].box;
+                if (b.x < minBx || b.x > maxBx || b.y < minBy || b.y > maxBy) continue;
+                if (!allStationDotBoxes.some((d) => rectsOverlap(d, b)) && !bridgeDotBoxesForSel.some((d) => rectsOverlap(d, b))) {
+                  chosenSel = selSlots[si];
+                  break;
+                }
+              }
+              // 근거리 링 전체가 밀집 역 점에 걸린 경우 주변 격자에서 가장 가까운 100% 충돌 없는 자리 탐색
+              if (!chosenSel && maxBx > minBx && maxBy > minBy) {
+                let bestFree = null;
+                let bestDist = 1e9;
+                const radX = Math.min(180 * invPx, (visRect.maxX - visRect.minX) * 0.45);
+                const radY = Math.min(140 * invPx, (visRect.maxY - visRect.minY) * 0.45);
+                for (let gx = -6; gx <= 6; gx++) {
+                  for (let gy = -5; gy <= 5; gy++) {
+                    if (gx === 0 && gy === 0) continue;
+                    const ox = (gx * radX) / (6 * stScale);
+                    const oy = (gy * radY) / (5 * stScale);
+                    const cand = makeSelSlot(ox, oy, "middle");
+                    const b = cand.box;
+                    if (b.x < minBx || b.x > maxBx || b.y < minBy || b.y > maxBy) continue;
+                    if (allStationDotBoxes.some((d) => rectsOverlap(d, b)) || bridgeDotBoxesForSel.some((d) => rectsOverlap(d, b))) continue;
+                    const d_ = Math.hypot(b.x + b.w / 2 - sx, b.y + b.h / 2 - sy);
+                    if (d_ < bestDist) {
+                      bestDist = d_;
+                      bestFree = cand;
+                    }
+                  }
+                }
+                chosenSel = bestFree;
+              }
+              if (chosenSel) {
+                placed.push(chosenSel.box);
+                placedStationNames.add(selStName);
+                primarySel.classList.add("is-selected");
+                primarySel.style.display = "";
+                primarySel.setAttribute("x", chosenSel.ox.toFixed(1));
+                primarySel.setAttribute("y", chosenSel.oy.toFixed(1));
+                primarySel.setAttribute("text-anchor", chosenSel.anchor);
+                primarySel.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${(stScale / k).toFixed(4)})`);
+                const lblCx = chosenSel.box.x + chosenSel.box.w / 2;
+                const lblCy = chosenSel.box.y + chosenSel.box.h / 2;
+                if (Math.hypot(lblCx - sx, lblCy - sy) > 22 * stScale) {
+                  selLeaderEl.setAttribute("x1", tx.toFixed(2));
+                  selLeaderEl.setAttribute("y1", ty.toFixed(2));
+                  selLeaderEl.setAttribute("x2", ((lblCx - state.tx) / k).toFixed(2));
+                  selLeaderEl.setAttribute("y2", ((lblCy - state.ty) / k).toFixed(2));
+                  selLeaderEl.setAttribute("stroke-width", ((1.3 * invPx) / k).toFixed(2));
+                  selLeaderEl.setAttribute("stroke-dasharray", `${(2.6 * invPx / k).toFixed(2)} ${(2.2 * invPx / k).toFixed(2)}`);
+                  selLeaderEl.style.display = "";
+                }
+              }
+            }
+          }
+        }
       }
     }
 
@@ -599,8 +923,6 @@
         [14, 0],
         [0, -18],
         [0, 18],
-        [-20, 0],
-        [20, 0],
       ];
 
       gLabels.querySelectorAll("[data-sido]").forEach((n) => {
@@ -611,65 +933,70 @@
           return;
         }
         const kb = n.getAttribute("data-kb");
-        const mx = Number(n.getAttribute("data-mx") || 0);
-        const my = Number(n.getAttribute("data-my") || 0);
+        const mx0 = Number(n.getAttribute("data-mx") || 0);
+        const my0 = Number(n.getAttribute("data-my") || 0);
         const show = isSeoul ? (seoulOnly || k >= 1.45) : true;
         if (!show) {
           n.style.display = "none";
           return;
         }
-        const [sx0, sy0] = toScreenPt(mx, my);
-        if (sx0 < -80 || sx0 > STAGE_W + 80 || sy0 < -60 || sy0 > STAGE_H + 60) {
+        const geom = kb && state.regionSvgGeom ? state.regionSvgGeom[kb] : null;
+        if (geom && !polysIntersectRect(geom.polys, geom.bbox, worldVisRect)) {
           n.style.display = "none";
           return;
         }
         const t1 = n.querySelector(".re-label-region");
         const t2 = n.querySelector(".re-label-val");
+        const nameTxt = t1 ? t1.textContent : "";
+        const valTxt = t2 ? t2.textContent : "";
         const wantVal = isSeoul ? (seoulOnly || k >= 1.95) : k >= 1.15;
-        const nameW = estimateTextW(t1 ? t1.textContent : "", nameScreenFs) + 7;
-        const valW = wantVal ? estimateTextW(t2 ? t2.textContent : "", valScreenFs) + 7 : 0;
-        const geom = kb && state.regionSvgGeom ? state.regionSvgGeom[kb] : null;
+        const nameW = estimateTextW(nameTxt, nameScreenFs) * 1.08 + 8;
+        const valW = wantVal ? estimateTextW(valTxt, valScreenFs) * 1.08 + 8 : 0;
         const ownPolys = geom && geom.polys ? geom.polys : null;
+        const baseAnchors = geom && geom.anchors && geom.anchors.length ? geom.anchors : [[mx0, my0]];
+        const nameWWorld = nameW / k;
+        const valWWorld = valW / k;
+        const fsNameWorld = nameScreenFs / k;
+        const fsValWorld = valScreenFs / k;
 
-        let placedOffset = null;
+        let chosenPos = null;
         let placedWithVal = false;
         const attempts = wantVal ? [true, false] : [false];
-        for (let ai = 0; ai < attempts.length && !placedOffset; ai++) {
+        for (let ai = 0; ai < attempts.length && !chosenPos; ai++) {
           const withV = attempts[ai];
           const w = Math.max(nameW, withV ? valW : 0) + 5;
           const topOff = nameScreenFs * 1.02 + 3.5;
           const botOff = withV ? valDyLocal * regScale + valScreenFs * 0.42 + 3.5 : nameScreenFs * 0.36 + 3.5;
           const h = topOff + botOff;
-          for (let ni = 0; ni < nudges.length; ni++) {
-            const dx = nudges[ni][0];
-            const dy = nudges[ni][1];
-            // P1-03: 라벨 글리프 중심이 반드시 자기 행정구역 폴리곤 내부에 위치하도록 엄격 검증!
-            if (ownPolys) {
-              const wx = mx + dx / k;
-              const wy = my + dy / k;
-              const wyNameCenter = wy - (nameScreenFs * 0.36) / k;
-              if (!pipPolys(wx, wyNameCenter, ownPolys) || !pipPolys(wx, wy, ownPolys)) continue;
-              const halfSpan = (nameW * 0.18) / k;
-              if (halfSpan > 0.4 && !pipPolys(wx - halfSpan, wyNameCenter, ownPolys) && !pipPolys(wx + halfSpan, wyNameCenter, ownPolys)) {
-                continue;
+          for (let bi = 0; bi < baseAnchors.length && !chosenPos; bi++) {
+            const bx = baseAnchors[bi][0];
+            const by = baseAnchors[bi][1];
+            const [asx, asy] = toScreenPt(bx, by);
+            const nList = bi === 0 ? nudges : [[0, 0], [0, -6], [0, 6], [-8, 0], [8, 0]];
+            for (let ni = 0; ni < nList.length; ni++) {
+              const dx = nList[ni][0];
+              const dy = nList[ni][1];
+              const wx = bx + dx / k;
+              const wy = by + dy / k;
+              // P1-03: 라벨 전체 글리프 폭(7×3 표본점)이 자기 행정구역 폴리곤 안에 엄격히 들어올 때만 배치!
+              if (ownPolys) {
+                if (!rectInsidePolys(wx, wy, nameWWorld, fsNameWorld, ownPolys)) continue;
+                if (withV && !rectInsidePolys(wx, wy + (valDyLocal * regScale) / k, valWWorld, fsValWorld, ownPolys)) continue;
               }
-              if (withV) {
-                const wyValCenter = wy + (valDyLocal * regScale - valScreenFs * 0.36) / k;
-                if (!pipPolys(wx, wyValCenter, ownPolys)) continue;
+              const sx = asx + dx;
+              const sy = asy + dy;
+              if (sx - w / 2 < visRect.minX - 6 || sx + w / 2 > visRect.maxX + 6 || sy - topOff < visRect.minY - 6 || sy + botOff > visRect.maxY + 6) continue;
+              const box = { x: sx - w / 2, y: sy - topOff, w, h };
+              if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
+                placed.push(box);
+                chosenPos = [wx, wy];
+                placedWithVal = withV;
+                break;
               }
-            }
-            const sx = sx0 + dx;
-            const sy = sy0 + dy;
-            const box = { x: sx - w / 2, y: sy - topOff, w, h };
-            if (!placed.some((p) => rectsOverlap(p, box))) {
-              placed.push(box);
-              placedOffset = [dx, dy];
-              placedWithVal = withV;
-              break;
             }
           }
         }
-        if (!placedOffset) {
+        if (!chosenPos) {
           n.style.display = "none";
           return;
         }
@@ -677,7 +1004,7 @@
         const sc = regScale / k;
         n.setAttribute(
           "transform",
-          `translate(${(mx + placedOffset[0] / k).toFixed(2)},${(my + placedOffset[1] / k).toFixed(2)}) scale(${sc.toFixed(4)})`
+          `translate(${chosenPos[0].toFixed(2)},${chosenPos[1].toFixed(2)}) scale(${sc.toFixed(4)})`
         );
         if (t2) {
           t2.setAttribute("dy", String(valDyLocal));
@@ -717,7 +1044,7 @@
                 const pt = state.proj(cands[ci][0], cands[ci][1]);
                 const [sx, sy] = toScreenPt(pt[0], pt[1]);
                 const box = { x: sx - rW / 2, y: sy - rH / 2, w: rW, h: rH };
-                if (!placed.some((p) => rectsOverlap(p, box))) {
+                if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
                   placed.push(box);
                   hanLbl.setAttribute(
                     "transform",
@@ -763,14 +1090,14 @@
             return;
           }
           const [sx, sy] = toScreenPt(cx, cy);
-          if (sx < -12 || sx > STAGE_W + 12 || sy < -12 || sy > STAGE_H + 12) {
+          if (sx < visRect.minX || sx > visRect.maxX || sy < visRect.minY || sy > visRect.maxY) {
             hideLm(lg);
             return;
           }
           const lbl = lg.querySelector(".re-lm-label");
-          const lw = Math.max(24, estimateTextW(lbl ? lbl.textContent : "", lmFs) + 12);
+          const lw = Math.max(24, estimateTextW(lbl ? lbl.textContent : "", lmFs) * 1.08 + 12);
           const box = { x: sx - lw / 2, y: sy - 13 * lmScale - lmFs - 4, w: lw, h: lmFs + 22 * lmScale + 8 };
-          if (placed.some((p) => rectsOverlap(p, box))) {
+          if (placed.some((p) => rectsOverlap(p, box)) || allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
             hideLm(lg);
             return;
           }
@@ -799,7 +1126,7 @@
           const tier = Number(b.getAttribute("data-tier") || 2);
           if (!(tier === 1 ? k >= 1.7 : k >= 2.6)) return;
           const [sx, sy] = toScreenPt(Number(b.getAttribute("data-bx") || 0), Number(b.getAttribute("data-by") || 0));
-          if (sx < -20 || sx > STAGE_W + 20 || sy < -20 || sy > STAGE_H + 20) return;
+          if (sx < visRect.minX - 20 || sx > visRect.maxX + 20 || sy < visRect.minY - 20 || sy > visRect.maxY + 20) return;
           bridgeDots.push({ el: b, box: { x: sx - dotR, y: sy - dotR, w: dotR * 2, h: dotR * 2 } });
         });
         bridgeNodes.forEach((b, brIdx) => {
@@ -817,23 +1144,28 @@
             return;
           }
           const [sx, sy] = toScreenPt(bx, by);
-          if (sx < -20 || sx > STAGE_W + 20 || sy < -20 || sy > STAGE_H + 20) {
+          if (sx < visRect.minX - 20 || sx > visRect.maxX + 20 || sy < visRect.minY - 20 || sy > visRect.maxY + 20) {
             b.style.display = "none";
             return;
           }
           const txt = b.querySelector("text");
-          const bw = estimateTextW(txt ? txt.textContent : "", brFs) + 12;
-          const bh = brFs + 7;
-          // P1-04: 측면(start/end) 및 상하 슬롯 모두 자체 표시점(dotR)과 충분한 여백 확보!
-          const topSlot = { tx: 0, ty: -10, anchor: "middle", box: { x: sx - bw / 2, y: sy - 10 * brScale - brFs * 1.02 - 2.5, w: bw, h: bh } };
-          const botSlot = { tx: 0, ty: 18, anchor: "middle", box: { x: sx - bw / 2, y: sy + 18 * brScale - brFs * 0.96 - 2, w: bw, h: bh } };
-          const rightSlot = { tx: 10, ty: 4, anchor: "start", box: { x: sx + 8 * brScale, y: sy - brFs * 0.78 - 2.5, w: bw, h: bh } };
-          const leftSlot = { tx: -10, ty: 4, anchor: "end", box: { x: sx - bw - 8 * brScale, y: sy - brFs * 0.78 - 2.5, w: bw, h: bh } };
+          const bw = estimateTextW(txt ? txt.textContent : "", brFs) * 1.12 + 16;
+          const bh = brFs * 1.28 + 8;
+          // P1-04: 대교 라벨이 자체 점·인접 대교 점·지하철 역 점(예: 미사대교↔덕소역) 모두 회피!
+          const topSlot = { tx: 0, ty: -10, anchor: "middle", box: { x: sx - bw / 2, y: sy - 10 * brScale - brFs * 1.0 - 3, w: bw, h: bh } };
+          const botSlot = { tx: 0, ty: 18, anchor: "middle", box: { x: sx - bw / 2, y: sy + 18 * brScale - brFs * 1.0 - 3, w: bw, h: bh } };
+          const rightSlot = { tx: 10, ty: 4, anchor: "start", box: { x: sx + 8 * brScale, y: sy + 4 * brScale - brFs * 1.0 - 3, w: bw, h: bh } };
+          const leftSlot = { tx: -10, ty: 4, anchor: "end", box: { x: sx - bw - 8 * brScale, y: sy + 4 * brScale - brFs * 1.0 - 3, w: bw, h: bh } };
           const slots = brIdx % 2 === 0 ? [topSlot, botSlot, rightSlot, leftSlot] : [botSlot, topSlot, leftSlot, rightSlot];
           let chosen = null;
           for (let si = 0; si < slots.length; si++) {
             const box = slots[si].box;
-            if (!placed.some((p) => rectsOverlap(p, box)) && !bridgeDots.some((d) => rectsOverlap(d.box, box))) {
+            if (box.x < visRect.minX || box.x + box.w > visRect.maxX || box.y < visRect.minY || box.y + box.h > visRect.maxY) continue;
+            if (
+              !placed.some((p) => rectsOverlap(p, box)) &&
+              !bridgeDots.some((d) => rectsOverlap(d.box, box)) &&
+              !allStationDotBoxes.some((d) => rectsOverlap(d, box))
+            ) {
               chosen = slots[si];
               break;
             }
@@ -882,13 +1214,13 @@
             const hx = Number(t.getAttribute("data-hx") || 0);
             const hy = Number(t.getAttribute("data-hy") || 0);
             const [sx, sy] = toScreenPt(hx, hy);
-            const hwW = estimateTextW(t.textContent, hwFsScreen) + 12;
-            if (sx - hwW / 2 < 4 || sx + hwW / 2 > STAGE_W - 4 || sy - hwFsScreen < 4 || sy > STAGE_H - 4) {
+            const hwW = estimateTextW(t.textContent, hwFsScreen) * 1.08 + 14;
+            if (sx - hwW / 2 < visRect.minX + 4 || sx + hwW / 2 > visRect.maxX - 4 || sy - hwFsScreen < visRect.minY + 4 || sy > visRect.maxY - 4) {
               t.style.display = "none";
               return;
             }
-            const box = { x: sx - hwW / 2, y: sy - hwFsScreen - 4, w: hwW, h: hwFsScreen + 8 };
-            if (placed.some((p) => rectsOverlap(p, box))) {
+            const box = { x: sx - hwW / 2, y: sy - hwFsScreen * 1.0 - 3, w: hwW, h: hwFsScreen * 1.28 + 8 };
+            if (placed.some((p) => rectsOverlap(p, box)) || allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
               t.style.display = "none";
               return;
             }
@@ -900,148 +1232,67 @@
       }
     }
 
-    if (gSubway) {
-      gSubway.style.display = state.layers.subway ? "" : "none";
-      if (state.layers.subway) {
-        gSubway.querySelectorAll("[data-line-id]").forEach((el) => {
-          const lid = el.getAttribute("data-line-id");
-          el.style.display = state.activeLines.has(lid) ? "" : "none";
-        });
-        gSubway.querySelectorAll("path.re-sub-casing").forEach((p) => {
-          p.setAttribute("stroke-width", Math.min(5.4, 3.8 + k * 0.25).toFixed(2));
-        });
-        gSubway.querySelectorAll("path.re-sub-line").forEach((p) => {
-          p.setAttribute("stroke-width", Math.min(2.8, 2.0 + k * 0.15).toFixed(2));
-        });
-        if (gSubMarks) {
-          const stScale = (subCssPx * invPx) / 12;
-          const stFsScreen = 12 * stScale;
-          const dotRStage = 2.4 * invPx;
-          const dotStrokeStage = 1.25 * invPx;
-          const placedStationNames = new Set();
-          const stationDotBoxes = [];
-          const selStName = state.selectedStationName || null;
-          let selRingEl = gSubMarks.querySelector(".re-station-ring");
-          if (!selRingEl) {
-            selRingEl = svgEl("circle", { class: "re-station-ring", cx: "0", cy: "0", r: "0", style: "display:none;" });
-            gSubMarks.appendChild(selRingEl);
-          }
-          let selRingPlaced = false;
-
-          gSubMarks.querySelectorAll("circle.re-station-dot").forEach((c) => {
-            const lid = c.parentNode && c.parentNode.getAttribute("data-line-id");
-            const cSido = c.getAttribute("data-sido") || "서울";
-            const stName = c.getAttribute("data-station") || "";
-            const inScope = (!lid || state.activeLines.has(lid)) && ((cSido === "서울" && showSeoul) || (cSido !== "서울" && showGg));
-            const isSelDot = Boolean(selStName && stName === selStName);
-            const showDot = inScope && (k >= 1.25 || isSelDot);
-            c.setAttribute("r", ((isSelDot ? dotRStage * 1.45 : dotRStage) / k).toFixed(2));
-            c.setAttribute("stroke-width", (dotStrokeStage / k).toFixed(2));
-            c.style.display = showDot ? "" : "none";
-            if (showDot) {
-              const cx = Number(c.getAttribute("cx") || 0);
-              const cy = Number(c.getAttribute("cy") || 0);
-              const [sx, sy] = toScreenPt(cx, cy);
-              if (sx >= -12 && sx <= STAGE_W + 12 && sy >= -12 && sy <= STAGE_H + 12) {
-                const padR = (isSelDot ? dotRStage * 1.6 : dotRStage) + dotStrokeStage * 0.5 + 1.5;
-                stationDotBoxes.push({ x: sx - padR, y: sy - padR, w: padR * 2, h: padR * 2 });
-              }
-              if (isSelDot && !selRingPlaced) {
-                selRingEl.setAttribute("cx", cx.toFixed(2));
-                selRingEl.setAttribute("cy", cy.toFixed(2));
-                selRingEl.setAttribute("r", ((dotRStage * 2.8) / k).toFixed(2));
-                selRingEl.setAttribute("stroke-width", ((2.2 * invPx) / k).toFixed(2));
-                selRingEl.style.display = "";
-                selRingPlaced = true;
-              }
-            }
-          });
-          if (!selRingPlaced) selRingEl.style.display = "none";
-
-          // P2-03: 검색으로 선택한 역은 최우선 배치(+ 전용 선택 링 강조)해 183/183 역 항상 식별!
-          const allStLabels = Array.from(gSubMarks.querySelectorAll("text.re-station-label"));
-          if (selStName) {
-            allStLabels.sort((a, b) => {
-              const aSel = (a.textContent || "").trim() === selStName ? 0 : 1;
-              const bSel = (b.textContent || "").trim() === selStName ? 0 : 1;
-              return aSel - bSel;
-            });
-          }
-
-          allStLabels.forEach((t) => {
-            const lid = t.parentNode && t.parentNode.getAttribute("data-line-id");
-            const tSido = t.getAttribute("data-sido") || "서울";
-            const stKey = (t.textContent || "").trim();
-            const isSelSt = Boolean(selStName && stKey === selStName);
-            t.classList.toggle("is-selected", isSelSt);
-            if ((lid && !state.activeLines.has(lid)) || (tSido === "서울" && !showSeoul) || (tSido !== "서울" && !showGg) || placedStationNames.has(stKey)) {
-              t.style.display = "none";
-              return;
-            }
-            const isMajor = t.getAttribute("data-major") === "1";
-            if (!isSelSt && !((isMajor && k >= 1.9) || k >= 3.0)) {
-              t.style.display = "none";
-              return;
-            }
-            const tx = Number(t.getAttribute("data-sx") || 0);
-            const ty = Number(t.getAttribute("data-sy") || 0);
-            const [sx, sy] = toScreenPt(tx, ty);
-            if (sx < -24 || sx > STAGE_W + 24 || sy < -24 || sy > STAGE_H + 24) {
-              t.style.display = "none";
-              return;
-            }
-            const sw = estimateTextW(t.textContent, stFsScreen) + 10;
-            const sh = stFsScreen + 6;
-            const slots = [
-              { ox: 9, oy: 4, anchor: "start", box: { x: sx + 7.5 * stScale, y: sy - stFsScreen * 0.78 - 2.5, w: sw, h: sh } },
-              { ox: -9, oy: 4, anchor: "end", box: { x: sx - sw - 7.5 * stScale, y: sy - stFsScreen * 0.78 - 2.5, w: sw, h: sh } },
-              { ox: 0, oy: -10, anchor: "middle", box: { x: sx - sw / 2, y: sy - 10 * stScale - stFsScreen * 1.02 - 2.5, w: sw, h: sh } },
-              { ox: 0, oy: 18, anchor: "middle", box: { x: sx - sw / 2, y: sy + 18 * stScale - stFsScreen * 0.96 - 2, w: sw, h: sh } },
-            ];
-            if (isSelSt) {
-              slots.push(
-                { ox: 11, oy: -11, anchor: "start", box: { x: sx + 9 * stScale, y: sy - 11 * stScale - stFsScreen * 1.0 - 2.5, w: sw, h: sh } },
-                { ox: -11, oy: -11, anchor: "end", box: { x: sx - sw - 9 * stScale, y: sy - 11 * stScale - stFsScreen * 1.0 - 2.5, w: sw, h: sh } },
-                { ox: 11, oy: 19, anchor: "start", box: { x: sx + 9 * stScale, y: sy + 19 * stScale - stFsScreen * 0.96 - 2, w: sw, h: sh } },
-                { ox: -11, oy: 19, anchor: "end", box: { x: sx - sw - 9 * stScale, y: sy + 19 * stScale - stFsScreen * 0.96 - 2, w: sw, h: sh } },
-                { ox: 0, oy: -24, anchor: "middle", box: { x: sx - sw / 2, y: sy - 24 * stScale - stFsScreen * 1.02 - 2.5, w: sw, h: sh } },
-                { ox: 0, oy: 31, anchor: "middle", box: { x: sx - sw / 2, y: sy + 31 * stScale - stFsScreen * 0.96 - 2, w: sw, h: sh } }
-              );
-            }
-            let chosen = null;
-            for (let si = 0; si < slots.length; si++) {
-              const box = slots[si].box;
-              const hitsDot = stationDotBoxes.some((d) => rectsOverlap(d, box));
-              const hitsPlaced = placed.some((p) => rectsOverlap(p, box));
-              if (!hitsPlaced && !hitsDot) {
-                chosen = slots[si];
-                break;
-              }
-            }
-            if (!chosen && isSelSt) {
-              // 검색 선택 역은 점과의 겹침만 회피하는 최선 슬롯으로 항상 표시!
-              for (let si = 0; si < slots.length; si++) {
-                if (!stationDotBoxes.some((d) => rectsOverlap(d, slots[si].box))) {
-                  chosen = slots[si];
-                  break;
-                }
-              }
-              if (!chosen) chosen = slots[2];
-            }
-            if (!chosen) {
-              t.style.display = "none";
-              return;
-            }
-            placed.push(chosen.box);
-            placedStationNames.add(stKey);
-            t.style.display = "";
-            t.setAttribute("x", String(chosen.ox));
-            t.setAttribute("y", String(chosen.oy));
-            t.setAttribute("text-anchor", chosen.anchor);
-            t.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${(stScale / k).toFixed(4)})`);
-          });
+    if (gSubway && state.layers.subway && gSubMarks) {
+      const stScale = (subCssPx * invPx) / 12;
+      const stFsScreen = 12 * stScale;
+      const allStLabels = Array.from(gSubMarks.querySelectorAll("text.re-station-label"));
+      allStLabels.forEach((t) => {
+        const lid = t.parentNode && t.parentNode.getAttribute("data-line-id");
+        const tSido = t.getAttribute("data-sido") || "서울";
+        const stKey = (t.textContent || "").trim();
+        // 이미 최우선 배치된 검색 선택 역 첫 노드는 유지, 중복 노선은 숨김
+        if (selStName && stKey === selStName) {
+          if (t.classList.contains("is-selected") && t.style.display !== "none") return;
+          t.classList.remove("is-selected");
+          t.style.display = "none";
+          return;
         }
-      }
+        t.classList.remove("is-selected");
+        if ((lid && !state.activeLines.has(lid)) || (tSido === "서울" && !showSeoul) || (tSido !== "서울" && !showGg) || placedStationNames.has(stKey)) {
+          t.style.display = "none";
+          return;
+        }
+        const isMajor = t.getAttribute("data-major") === "1";
+        if (!((isMajor && k >= 1.9) || k >= 3.0)) {
+          t.style.display = "none";
+          return;
+        }
+        const tx = Number(t.getAttribute("data-sx") || 0);
+        const ty = Number(t.getAttribute("data-sy") || 0);
+        const [sx, sy] = toScreenPt(tx, ty);
+        if (sx < visRect.minX - 24 || sx > visRect.maxX + 24 || sy < visRect.minY - 24 || sy > visRect.maxY + 24) {
+          t.style.display = "none";
+          return;
+        }
+        const sw = estimateTextW(t.textContent, stFsScreen) * 1.12 + 16;
+        const sh = stFsScreen * 1.28 + 8;
+        const slots = [
+          { ox: 10, oy: 4, anchor: "start", box: { x: sx + 8 * stScale, y: sy + 4 * stScale - stFsScreen * 1.0 - 3, w: sw, h: sh } },
+          { ox: -10, oy: 4, anchor: "end", box: { x: sx - sw - 8 * stScale, y: sy + 4 * stScale - stFsScreen * 1.0 - 3, w: sw, h: sh } },
+          { ox: 0, oy: -11, anchor: "middle", box: { x: sx - sw / 2, y: sy - 11 * stScale - stFsScreen * 1.0 - 3, w: sw, h: sh } },
+          { ox: 0, oy: 19, anchor: "middle", box: { x: sx - sw / 2, y: sy + 19 * stScale - stFsScreen * 1.0 - 3, w: sw, h: sh } },
+        ];
+        let chosen = null;
+        for (let si = 0; si < slots.length; si++) {
+          const box = slots[si].box;
+          if (box.x < visRect.minX || box.x + box.w > visRect.maxX || box.y < visRect.minY || box.y + box.h > visRect.maxY) continue;
+          if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box)) && !bridgeDotBoxesForSel.some((d) => rectsOverlap(d, box))) {
+            chosen = slots[si];
+            break;
+          }
+        }
+        if (!chosen) {
+          t.style.display = "none";
+          return;
+        }
+        placed.push(chosen.box);
+        placedStationNames.add(stKey);
+        t.style.display = "";
+        t.setAttribute("x", String(chosen.ox));
+        t.setAttribute("y", String(chosen.oy));
+        t.setAttribute("text-anchor", chosen.anchor);
+        t.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${(stScale / k).toFixed(4)})`);
+      });
     }
   }
 
@@ -1420,20 +1671,32 @@
     return detail;
   }
 
-  async function ensureSeoulDongs(signal) {
-    if (state.seoulDongs) return state.seoulDongs;
+  async function ensureSeoulDongs(signal, expectKb) {
+    const needSeoulKb = typeof expectKb === "string" && expectKb.startsWith("11") ? expectKb : null;
+    const isValidByGu = (obj) => {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
+      const keys = Object.keys(obj);
+      if (!keys.length) return false;
+      if (needSeoulKb) {
+        return Array.isArray(obj[needSeoulKb]) && obj[needSeoulKb].length > 0;
+      }
+      return keys.some((k) => Array.isArray(obj[k]) && obj[k].length > 0);
+    };
+    if (isValidByGu(state.seoulDongs)) {
+      return state.seoulDongs;
+    }
     try {
       const r = await fetch("/static/geo/seoul_dongs.json", { signal });
       if (!r.ok) return null;
       const d = await r.json();
-      if (d && d.by_gu && typeof d.by_gu === "object") {
+      // P2-09: 빈 by_gu({}/[])·대상 구 누락 객체는 절대 영구 캐시하지 않아 재시도 시 정상 복구 보장!
+      if (d && isValidByGu(d.by_gu)) {
         state.seoulDongs = d.by_gu;
         return state.seoulDongs;
       }
       return null;
     } catch (err) {
       if (err && err.name === "AbortError") throw err;
-      // P2-09: 네트워크·JSON 실패는 영구 캐시하지 않아 다음 진입·재시도 시 정상 복구!
       return null;
     }
   }
@@ -1451,7 +1714,7 @@
     const mn = Math.min.apply(null, valid);
     const mx = Math.max.apply(null, valid);
     const span = Math.max(0.5, mx - mn);
-    const W = 480, H = 152, padL = 42, padR = 14, padT = 14, padB = 26;
+    const W = 440, H = 126, padL = 6, padR = 6, padT = 8, padB = 8;
     const xAt = (i, len) => padL + (i / Math.max(1, len - 1)) * (W - padL - padR);
     const yAt = (v) => padT + (1 - (v - mn) / span) * (H - padT - padB);
     function pathFor(arr) {
@@ -1485,21 +1748,30 @@
       `매매 ${fmtDelta(sNums) || "집계 중"}, 전세 ${fmtDelta(jNums) || "집계 중"}, ` +
       `기간 최저 ${mn.toFixed(1)}, 최고 ${mx.toFixed(1)}.`;
 
+    // P2-11 + P1-14: HTML 12px 축 레이블로 모바일 360px에서도 축소 없는 실효 12px 유지 + 시맨틱 다크 색상!
     return `
-      <svg class="re-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summaryText)}">
-        <desc>${esc(summaryText)}</desc>
-        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3"/>
-        <line x1="${padL}" y1="${((padT + H - padB) / 2).toFixed(1)}" x2="${W - padR}" y2="${((padT + H - padB) / 2).toFixed(1)}" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3"/>
-        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="currentColor" stroke-opacity=".2"/>
-        <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".68">${mx.toFixed(1)}</text>
-        <text x="${padL - 5}" y="${H - padB}" text-anchor="end" font-size="12" fill="currentColor" opacity=".68">${mn.toFixed(1)}</text>
-        <text x="${padL}" y="${H - 6}" font-size="12" fill="currentColor" opacity=".68">${esc(firstDate)}</text>
-        <text x="${(W / 2).toFixed(0)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".68">${esc(midDate)}</text>
-        <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="12" fill="currentColor" opacity=".68">${esc(lastDate)}</text>
-        <path d="${pathFor(jSeries)}" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 2"/>
-        <path d="${pathFor(sSeries)}" fill="none" stroke="#DC2626" stroke-width="2.4"/>
-      </svg>
-      <p class="re-sr-only">${esc(summaryText)}</p>
+      <div class="re-trend-wrap">
+        <div class="re-trend-main">
+          <div class="re-trend-y" aria-hidden="true">
+            <span>${mx.toFixed(1)}</span>
+            <span>${mn.toFixed(1)}</span>
+          </div>
+          <svg class="re-trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(summaryText)}">
+            <desc>${esc(summaryText)}</desc>
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 3"/>
+            <line x1="${padL}" y1="${((padT + H - padB) / 2).toFixed(1)}" x2="${W - padR}" y2="${((padT + H - padB) / 2).toFixed(1)}" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 3"/>
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="currentColor" stroke-opacity=".24"/>
+            <path d="${pathFor(jSeries)}" fill="none" stroke="var(--re-trend-jeonse)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="4 2"/>
+            <path d="${pathFor(sSeries)}" fill="none" stroke="var(--re-trend-sale)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+        <div class="re-trend-x" aria-hidden="true">
+          <span>${esc(firstDate)}</span>
+          <span>${esc(midDate)}</span>
+          <span>${esc(lastDate)}</span>
+        </div>
+        <p class="re-sr-only">${esc(summaryText)}</p>
+      </div>
     `;
   }
 
@@ -1674,6 +1946,111 @@
       return best || [fx, fy];
     }
 
+    function mmInteriorAnchors(polys, bb, primaryPt) {
+      const out = [primaryPt];
+      if (!polys || !polys.length || bb.w <= 0.5 || bb.h <= 0.5) return out;
+      const chords = [];
+      const rows = 7, cols = 20;
+      for (let r = 1; r < rows; r++) {
+        const y = bb.minY + (bb.h * r) / rows;
+        let runStart = -1;
+        for (let c = 0; c <= cols; c++) {
+          const x = bb.minX + (bb.w * c) / cols;
+          const inside = c < cols && svgPipPolys(x, y, polys);
+          if (inside && runStart < 0) runStart = c;
+          if (!inside && runStart >= 0) {
+            const midX = bb.minX + (bb.w * (runStart + c - 1) * 0.5) / cols;
+            const runW = ((c - runStart) * bb.w) / cols;
+            if (svgPipPolys(midX, y, polys)) chords.push({ x: midX, y, w: runW });
+            runStart = -1;
+          }
+        }
+      }
+      chords.sort((a, b) => b.w - a.w);
+      for (let i = 0; i < chords.length && out.length < 5; i++) {
+        const ch = chords[i];
+        if (!out.some((p) => Math.hypot(p[0] - ch.x, p[1] - ch.y) < Math.min(bb.w, bb.h) * 0.16)) {
+          out.push([ch.x, ch.y]);
+        }
+      }
+      return out;
+    }
+
+    function mmRectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys) {
+      if (!polys || !polys.length) return true;
+      const halfW = wWorld * 0.54;
+      const xs = [wx - halfW, wx - halfW * 0.66, wx - halfW * 0.33, wx, wx + halfW * 0.33, wx + halfW * 0.66, wx + halfW];
+      const ys = [wyBaseline - fsWorld * 0.88, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.12];
+      for (let yi = 0; yi < ys.length; yi++) {
+        for (let xi = 0; xi < xs.length; xi++) {
+          if (!svgPipPolys(xs[xi], ys[yi], polys)) return false;
+        }
+      }
+      return true;
+    }
+
+    function mmSegIntersectsRect(x1, y1, x2, y2, r) {
+      let t0 = 0, t1 = 1;
+      const dx = x2 - x1, dy = y2 - y1;
+      const p = [-dx, dx, -dy, dy];
+      const q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
+      for (let i = 0; i < 4; i++) {
+        if (Math.abs(p[i]) < 1e-12) {
+          if (q[i] < 0) return false;
+        } else {
+          const t = q[i] / p[i];
+          if (p[i] < 0) {
+            if (t > t1) return false;
+            if (t > t0) t0 = t;
+          } else {
+            if (t < t0) return false;
+            if (t < t1) t1 = t;
+          }
+        }
+      }
+      return t0 <= t1;
+    }
+
+    function mmPolysIntersectRect(polys, bbox, r) {
+      if (!polys || !polys.length) return false;
+      if (bbox && (bbox.maxX < r.minX || bbox.minX > r.maxX || bbox.maxY < r.minY || bbox.minY > r.maxY)) return false;
+      for (let pi = 0; pi < polys.length; pi++) {
+        const ring = polys[pi];
+        for (let i = 0; i < ring.length; i++) {
+          const pt = ring[i];
+          if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
+        }
+      }
+      if (
+        svgPipPolys(r.minX, r.minY, polys) ||
+        svgPipPolys(r.maxX, r.minY, polys) ||
+        svgPipPolys(r.minX, r.maxY, polys) ||
+        svgPipPolys(r.maxX, r.maxY, polys)
+      ) {
+        return true;
+      }
+      for (let pi = 0; pi < polys.length; pi++) {
+        const ring = polys[pi];
+        for (let i = 0; i < ring.length - 1; i++) {
+          if (mmSegIntersectsRect(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
+        }
+      }
+      return false;
+    }
+
+    function mmVisibleViewBoxRect() {
+      const rect = typeof svg.getBoundingClientRect === "function" ? svg.getBoundingClientRect() : null;
+      if (rect && rect.width > 10 && rect.height > 10) {
+        const s = Math.min(rect.width / W, rect.height / H);
+        if (s > 0.01) {
+          const visW = rect.width / s;
+          const visH = rect.height / s;
+          return { minX: (W - visW) / 2, maxX: (W + visW) / 2, minY: (H - visH) / 2, maxY: (H + visH) / 2 };
+        }
+      }
+      return { minX: 0, maxX: W, minY: 0, maxY: H };
+    }
+
     // 1. Dong polygons (Seoul) or Region polygon (Gyeonggi) + SVG-space polygon capture for containment-safe pin repulsion!
     const svgDongPolys = [];
     const dongPathItems = [];
@@ -1698,7 +2075,8 @@
           }
         }
         const [lx, ly] = mmInteriorPoint(projPolys, bb, initX, initY);
-        svgDongPolys.push({ name: dp.name, matchedName, polys: projPolys, rawPolys: dp.polys || [], lx, ly, area: bb.area });
+        const anchors = mmInteriorAnchors(projPolys, bb, [lx, ly]);
+        svgDongPolys.push({ name: dp.name, matchedName, polys: projPolys, rawPolys: dp.polys || [], lx, ly, anchors, area: bb.area });
         const isAct = Boolean(activeDongName && matchedName === activeDongName);
         const p = svgEl("path", {
           d: mmPolyToD(dp.polys),
@@ -1716,7 +2094,7 @@
           };
           p.addEventListener("click", onPick);
           p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(); } });
-          dongPathItems.push({ el: p, bbox: bb });
+          dongPathItems.push({ el: p, bbox: bb, polys: projPolys });
         }
         gInner.appendChild(p);
       });
@@ -1906,6 +2284,7 @@
           polys: dp.polys,
           x: dp.lx,
           y: dp.ly,
+          anchors: dp.anchors || [[dp.lx, dp.ly]],
           isAct,
           isCat,
           priority: (isAct ? 3000 : isCat ? 1500 : 0) + Math.min(1000, dp.area || 0),
@@ -1985,14 +2364,15 @@
         anchorDots.push(dt);
       }
       const g = svgEl("g", {
-        style: `cursor:pointer;opacity:${isActiveDong ? 1 : 0.24}`,
+        style: "cursor:pointer;opacity:1",
         transform: `translate(${px.toFixed(1)},${py.toFixed(1)})`,
         "data-pin-complex": cx.name,
         tabindex: "0",
         role: "button",
         "aria-label": `${cx.name} (${item.dongName}, 참고 ${cx.sale_eok}억)`,
       });
-      const fillCol = isSelectedCx ? "#DC2626" : isActiveDong ? "#166549" : "#64748B";
+      // P1-14: 클릭 가능한 비활성 동 핀도 고대비 슬레이트(#475569 + #fff = 7.58:1) 유지!
+      const fillCol = isSelectedCx ? "#B91C1C" : isActiveDong ? "#166549" : "#475569";
       g.appendChild(svgEl("circle", { r: isSelectedCx ? "7.4" : "5.8", fill: fillCol, stroke: "#fff", "stroke-width": "1.6" }));
       // Chrome 최소 글꼴(10px) 클램프 회피: font-size="12" + scale(0.66)로 핀 숫자가 원 중앙에 깔끔히 정착!
       g.appendChild(svgEl("text", { y: "4.2", "text-anchor": "middle", fill: "#fff", "font-size": "12", "font-weight": "700", transform: "scale(0.66)" }, String(item.idx + 1)));
@@ -2082,18 +2462,31 @@
       const pxRatio = mmRenderScale();
       const invPx = 1 / pxRatio;
       const fBoost = mmFontBoost();
-      const toScr = (x, y) => [x * mmK + mmTx, y * mmK + mmTy];
+      const rMmK = mmK === 1 && mmTx === 0 && mmTy === 0 ? 1 : Number(mmK.toFixed(3));
+      const rMmTx = mmK === 1 && mmTx === 0 && mmTy === 0 ? 0 : Number(mmTx.toFixed(2));
+      const rMmTy = mmK === 1 && mmTx === 0 && mmTy === 0 ? 0 : Number(mmTy.toFixed(2));
+      const mmVis = mmVisibleViewBoxRect();
+      const mmWorldVis = {
+        minX: (mmVis.minX - rMmTx) / rMmK,
+        maxX: (mmVis.maxX - rMmTx) / rMmK,
+        minY: (mmVis.minY - rMmTy) / rMmK,
+        maxY: (mmVis.maxY - rMmTy) / rMmK,
+      };
+      const toScr = (x, y) => [x * rMmK + rMmTx, y * rMmK + rMmTy];
 
-      // 1) 핀 역스케일 + P1-09: 화면 밖 핀·동 폴리곤은 키보드 Tab 순서에서 제외!
+      // 1) 핀 역스케일 + P1-09: 실제 가시 화면(mmVis / mmWorldVis) 기준 정확한 Tab 순서 동기화!
       const pinVisualScale = mmK <= 1.01 ? 1.0 : Math.min(1.18, 1.0 + 0.12 * Math.log2(mmK));
       pinGroups.forEach(({ g, item }) => {
+        const rPx = Number(item.px.toFixed(1));
+        const rPy = Number(item.py.toFixed(1));
         if (mmK <= 1.01) {
           g.setAttribute("transform", `translate(${item.px.toFixed(1)},${item.py.toFixed(1)})`);
         } else {
           g.setAttribute("transform", `translate(${item.px.toFixed(1)},${item.py.toFixed(1)}) scale(${(pinVisualScale / mmK).toFixed(4)})`);
         }
-        const [sx, sy] = toScr(item.px, item.py);
-        const inView = sx >= 0 && sx <= W && sy >= 0 && sy <= H;
+        const [sx, sy] = toScr(rPx, rPy);
+        const pinR = (item.isSelectedCx ? 7.4 : 5.8) * pinVisualScale;
+        const inView = sx + pinR >= mmVis.minX && sx - pinR <= mmVis.maxX && sy + pinR >= mmVis.minY && sy - pinR <= mmVis.maxY;
         g.setAttribute("tabindex", inView ? "0" : "-1");
         if (inView) {
           if (typeof g.removeAttribute === "function") g.removeAttribute("aria-hidden");
@@ -2101,12 +2494,8 @@
           g.setAttribute("aria-hidden", "true");
         }
       });
-      dongPathItems.forEach(({ el, bbox }) => {
-        const sx0 = bbox.minX * mmK + mmTx;
-        const sx1 = bbox.maxX * mmK + mmTx;
-        const sy0 = bbox.minY * mmK + mmTy;
-        const sy1 = bbox.maxY * mmK + mmTy;
-        const inView = sx1 >= 0 && sx0 <= W && sy1 >= 0 && sy0 <= H;
+      dongPathItems.forEach(({ el, bbox, polys }) => {
+        const inView = mmPolysIntersectRect(polys, bbox, mmWorldVis);
         el.setAttribute("tabindex", inView ? "0" : "-1");
         if (inView) {
           if (typeof el.removeAttribute === "function") el.removeAttribute("aria-hidden");
@@ -2121,7 +2510,7 @@
       // 1-b) 모든 핀 원의 실제 화면 점유 영역을 먼저 등록 → 단지명·동이름 모두 핀과 겹침 0건!
       ordered.forEach((item) => {
         const [sx, sy] = toScr(item.px, item.py);
-        if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) return;
+        if (sx < mmVis.minX - 20 || sx > mmVis.maxX + 20 || sy < mmVis.minY - 20 || sy > mmVis.maxY + 20) return;
         const baseR = item.isSelectedCx ? 12.5 : item.isActiveDong ? 10.5 : 9.0;
         const r = baseR * pinVisualScale;
         placed.push({ x: sx - r, y: sy - r, w: r * 2, h: r * 2 });
@@ -2143,7 +2532,7 @@
       calloutQueue.forEach((item) => {
         const cx = item.cx;
         const [sx, sy] = toScr(item.px, item.py);
-        if (sx < -16 || sx > W + 16 || sy < -16 || sy > H + 16) return;
+        if (sx < mmVis.minX - 16 || sx > mmVis.maxX + 16 || sy < mmVis.minY - 16 || sy > mmVis.maxY + 16) return;
         const showAllAtZoom = mmK >= 1.55 && item.isActiveDong;
         const wantLabel = item.isSelectedCx || showAllAtZoom || (activeDongName ? item.isActiveDong : item.isFlagship);
         if (!wantLabel) return;
@@ -2302,25 +2691,31 @@
       ];
 
       dongLabelCands.forEach((dc) => {
-        const [sx0, sy0] = toScr(dc.x, dc.y);
-        if (sx0 < 6 || sx0 > W - 6 || sy0 < 8 || sy0 > H - 6) return;
-        const dw = mmTextW(dc.text, dStageFs) + 8;
+        const dw = mmTextW(dc.text, dStageFs) * 1.08 + 8;
+        const dwWorld = dw / mmK;
+        const dFsWorld = dStageFs / mmK;
         const nudges = dc.isGgCluster ? dongNudgesGg : dongNudgesSeoul;
+        const anchorList = !dc.isGgCluster && dc.anchors && dc.anchors.length ? dc.anchors : [[dc.x, dc.y]];
         let chosen = null;
-        for (let ni = 0; ni < nudges.length; ni++) {
-          const sx = sx0 + nudges[ni][0];
-          const sy = sy0 + nudges[ni][1];
-          if (sx - dw / 2 < 3 || sx + dw / 2 > W - 3 || sy - dStageFs < 3 || sy + 4 > H - 3) continue;
-          const wx = (sx - mmTx) / mmK;
-          const wy = (sy - mmTy) / mmK;
-          if (!dc.isGgCluster && dc.polys && dc.polys.length) {
-            const wyCenter = wy - (dStageFs * 0.35) / mmK;
-            if (!svgPipPolys(wx, wy, dc.polys) || !svgPipPolys(wx, wyCenter, dc.polys)) continue;
-          }
-          const box = { x: sx - dw / 2, y: sy - dStageFs * 0.92 - 2, w: dw, h: dH };
-          if (!placed.some((b) => rectsOverlap(b, box))) {
-            chosen = { sx, sy, wx, wy, box };
-            break;
+        for (let ai = 0; ai < anchorList.length && !chosen; ai++) {
+          const [sx0, sy0] = toScr(anchorList[ai][0], anchorList[ai][1]);
+          if (sx0 < mmVis.minX + 4 || sx0 > mmVis.maxX - 4 || sy0 < mmVis.minY + 6 || sy0 > mmVis.maxY - 4) continue;
+          const nList = ai === 0 ? nudges : [[0, 0], [0, -5], [0, 5], [-6, 0], [6, 0]];
+          for (let ni = 0; ni < nList.length; ni++) {
+            const sx = sx0 + nList[ni][0];
+            const sy = sy0 + nList[ni][1];
+            if (sx - dw / 2 < mmVis.minX + 3 || sx + dw / 2 > mmVis.maxX - 3 || sy - dStageFs < mmVis.minY + 3 || sy + 4 > mmVis.maxY - 3) continue;
+            const wx = (sx - mmTx) / mmK;
+            const wy = (sy - mmTy) / mmK;
+            // P1-03: 서울 동 이름 전체 글리프 폭(7×3 표본점)이 자기 행정동 폴리곤 내부일 때만 배치!
+            if (!dc.isGgCluster && dc.polys && dc.polys.length) {
+              if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys)) continue;
+            }
+            const box = { x: sx - dw / 2, y: sy - dStageFs * 0.92 - 2, w: dw, h: dH };
+            if (!placed.some((b) => rectsOverlap(b, box))) {
+              chosen = { sx, sy, wx, wy, box };
+              break;
+            }
           }
         }
         if (!chosen) return;
@@ -2758,11 +3153,17 @@
     }
     body.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">구·동 및 대표 아파트 단지 데이터를 불러오는 중…</div>';
 
+    // P2-14: 초기 색인 로딩 중 지역 버튼 클릭 시 진행 중인 regionsPromise를 공유 대기해 경합 오류·중복 요청 0건!
+    if (!state.regionsReady && state.regionsPromise) {
+      try { await state.regionsPromise; } catch (_) {}
+      if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
+    }
+
     let detail = null, seoulDongsMap = null;
     try {
       const res = await Promise.all([
         loadRegionDetail(kbCode, ctrl.signal),
-        ensureSeoulDongs(ctrl.signal),
+        ensureSeoulDongs(ctrl.signal, kbCode),
         ensureGeoLoaded(),
       ]);
       detail = res[0];
@@ -2795,7 +3196,7 @@
       return;
     }
 
-    const seoulPolys = seoulDongsMap ? seoulDongsMap[kbCode] || null : null;
+    const seoulPolys = seoulDongsMap && Array.isArray(seoulDongsMap[kbCode]) && seoulDongsMap[kbCode].length ? seoulDongsMap[kbCode] : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
     const jWowVal = detail.wow_jeonse_pct;
@@ -2890,9 +3291,9 @@
       </div>
 
       <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px;">
           <strong style="font-size:.92rem;">📈 KB부동산 실측 52주 매매·전세 지수</strong>
-          <span style="font-size:11.5px;"><span style="color:#DC2626;font-weight:700;">— 매매</span> · <span style="color:#2563EB;font-weight:700;">-- 전세</span></span>
+          <span style="font-size:12px;white-space:nowrap;"><span class="re-trend-leg-sale">— 매매</span> · <span class="re-trend-leg-jeonse">-- 전세</span></span>
         </div>
         ${render52wTrendSvg(detail)}
       </div>
@@ -2914,17 +3315,20 @@
       </div>
     `;
 
+    // P2-09: 재시도로 복구된 서울 행정동 경계를 가변 activeSeoulPolys에 반영해 동 탭 전환 후에도 영구 유지!
+    let activeSeoulPolys = seoulPolys;
     const dongsRetryBtn = document.getElementById("re-dongs-retry-btn");
     if (dongsRetryBtn) {
       dongsRetryBtn.addEventListener("click", async () => {
         dongsRetryBtn.disabled = true;
-        const reloaded = await ensureSeoulDongs(ctrl.signal);
+        const reloaded = await ensureSeoulDongs(ctrl.signal, kbCode);
         if (mySeq !== state.drawerReqSeq) return;
-        const nextPolys = reloaded ? reloaded[kbCode] || null : null;
+        const nextPolys = reloaded && Array.isArray(reloaded[kbCode]) && reloaded[kbCode].length ? reloaded[kbCode] : null;
         if (nextPolys) {
+          activeSeoulPolys = nextPolys;
           const noteEl = dongsRetryBtn.closest(".re-dongs-fallback-note");
           if (noteEl) noteEl.remove();
-          selectDongInDrawer(detail, nextPolys, state.selectedDongName, state.selectedComplexName, false, null);
+          selectDongInDrawer(detail, activeSeoulPolys, state.selectedDongName, state.selectedComplexName, false, null);
         } else {
           dongsRetryBtn.disabled = false;
         }
@@ -2936,12 +3340,13 @@
       tabsBox.querySelectorAll(".re-dong-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const dn = btn.getAttribute("data-dong") || null;
-          selectDongInDrawer(detail, seoulPolys, dn, null, false, { type: "dongTab", name: dn || "" });
+          const curPolys = activeSeoulPolys || (state.seoulDongs && state.seoulDongs[kbCode]) || null;
+          selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
         });
       });
     }
 
-    selectDongInDrawer(detail, seoulPolys, presetDong || null, presetComplex || null, Boolean(presetComplex));
+    selectDongInDrawer(detail, activeSeoulPolys, presetDong || null, presetComplex || null, Boolean(presetComplex));
 
     // P0-03: 지역 선택 시 시뮬레이터 규제지역 LTV 안내 동기화 이벤트 발송
     window.dispatchEvent(new CustomEvent("re-region-selected", { detail }));
@@ -3266,7 +3671,8 @@
       const svgBbox = polyBBox(svgPolys);
       const rawC = proj(r.centroid[0], r.centroid[1]);
       const anchor = findInteriorPoint(svgPolys, rawC[0], rawC[1]);
-      state.regionSvgGeom[r.kb_code] = { polys: svgPolys, bbox: svgBbox, anchor };
+      const anchors = computeInteriorAnchors(svgPolys, svgBbox, anchor);
+      state.regionSvgGeom[r.kb_code] = { polys: svgPolys, bbox: svgBbox, anchor, anchors };
       const dStr = polyToD(r.polys, proj);
       const p = svgEl("path", {
         d: dStr,
@@ -4084,10 +4490,16 @@
   }
 
   function retryLoadReRegions() {
-    // P1-01: 동시 다중 재시도 호출을 단일 Promise로 합쳐 이벤트 중복 등록 원천 차단!
+    // P1-01 + P2-14: 동시 다중 재시도 호출을 단일 Promise로 합치고 regionsPromise도 공유!
     if (state.retryPromise) return state.retryPromise;
     state.retryPromise = (async () => {
-      await loadRegionsIndex(true);
+      const pIdx = loadRegionsIndex(true);
+      state.regionsPromise = pIdx;
+      try {
+        await pIdx;
+      } finally {
+        if (state.regionsPromise === pIdx) state.regionsPromise = null;
+      }
       window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
       const mapSvg = document.getElementById("re-map-svg");
       if (mapSvg) {
@@ -4127,7 +4539,13 @@
       state.delegatedOpenWired = true;
     }
 
-    await loadRegionsIndex(false);
+    const pIdx = loadRegionsIndex(false);
+    state.regionsPromise = pIdx;
+    try {
+      await pIdx;
+    } finally {
+      if (state.regionsPromise === pIdx) state.regionsPromise = null;
+    }
     window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
 
     const mapSvg = document.getElementById("re-map-svg");

@@ -94,7 +94,7 @@
       <div style="display:grid;gap:6px;padding:9px 11px;border-radius:10px;background:var(--surface-2);">
         {% for arc in st.story_arc %}
         <div style="font-size:12.5px;line-height:1.48;">
-          <strong style="color:#166549;">[{{ arc.step }}]</strong> {{ arc.text }}
+          <strong class="re-story-stage">[{{ arc.step }}]</strong> {{ arc.text }}
         </div>
         {% endfor %}
       </div>
@@ -102,7 +102,7 @@
       <div style="font-size:12px;color:var(--ink-2);line-height:1.45;"><strong>양면 시각:</strong> {{ st.bull_vs_bear }}</div>
       {% endif %}
       {% if st.beginner_tip %}
-      <div style="font-size:12px;padding:7px 10px;border-radius:8px;background:rgba(22,101,73,.08);color:var(--ink);">💡 {{ st.beginner_tip }}</div>
+      <div class="re-story-tip" style="font-size:12px;padding:7px 10px;border-radius:8px;">💡 {{ st.beginner_tip }}</div>
       {% endif %}
       {% if st.watch_areas %}
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;">

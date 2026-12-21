@@ -3125,10 +3125,24 @@
         });
       };
       var syncLightboxZoomUi = function (full) {
-        lb.classList.toggle("is-zoom-full", Boolean(full));
+        var on = Boolean(full);
+        lb.classList.toggle("is-zoom-full", on);
+        if (lbImg) {
+          if (on) {
+            var vw = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 1280;
+            var fitW = Math.min(1040, Math.max(280, vw - 32));
+            var natW = Number(lbImg.naturalWidth || 0);
+            var targetW = Math.max(natW, Math.round(fitW * 1.55), vw <= 640 ? 900 : 1440);
+            lbImg.style.width = targetW + "px";
+          } else {
+            lbImg.style.width = "";
+          }
+        }
         if (lbZoomBtn) {
-          lbZoomBtn.setAttribute("aria-pressed", full ? "true" : "false");
-          lbZoomBtn.textContent = full ? "🔍 화면 맞춤" : "🔍 원본 크게";
+          lbZoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          var lblSpan = lbZoomBtn.querySelector(".lb-zoom-lbl");
+          if (lblSpan) lblSpan.textContent = on ? "화면 맞춤" : "확대 보기";
+          else lbZoomBtn.textContent = on ? "🔍 화면 맞춤" : "🔍 확대 보기";
         }
       };
       var closeLightbox = function () {
@@ -3222,6 +3236,36 @@
           if (curIdx < 0) nextIdx = ev.shiftKey ? focusables.length - 1 : 0;
           else nextIdx = (curIdx + (ev.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
           focusables[nextIdx].focus();
+          return;
+        }
+        if (lbStage) {
+          var scrollKeys = {
+            ArrowDown: [0, 80],
+            ArrowUp: [0, -80],
+            ArrowRight: [80, 0],
+            ArrowLeft: [-80, 0],
+            PageDown: [0, 360],
+            PageUp: [0, -360],
+          };
+          if (Object.prototype.hasOwnProperty.call(scrollKeys, ev.key)) {
+            ev.preventDefault();
+            if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+            var d = scrollKeys[ev.key];
+            if (typeof lbStage.scrollBy === "function") lbStage.scrollBy(d[0], d[1]);
+            else {
+              lbStage.scrollLeft = Math.max(0, (lbStage.scrollLeft || 0) + d[0]);
+              lbStage.scrollTop = Math.max(0, (lbStage.scrollTop || 0) + d[1]);
+            }
+          } else if (ev.key === "Home") {
+            ev.preventDefault();
+            if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+            lbStage.scrollTop = 0;
+            lbStage.scrollLeft = 0;
+          } else if (ev.key === "End") {
+            ev.preventDefault();
+            if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+            lbStage.scrollTop = lbStage.scrollHeight || 99999;
+          }
         }
       });
     }

@@ -180,9 +180,9 @@ def test_re_release_logical_integrity_and_ready_hash():
     ready_p = day_dir / "ready_for_codex.json"
     if ready_p.is_file():
         ready = json.loads(ready_p.read_text(encoding="utf-8"))
-        b_latest = re_cfg.LATEST_DIR / "briefing.json"
+        b_active = rel_dir / "briefing.json"
         b_day = day_dir / f"briefing_{day}.json"
-        assert hashlib.sha256(b_latest.read_bytes()).hexdigest() == ready["briefing_sha256"]
+        assert hashlib.sha256(b_active.read_bytes()).hexdigest() == ready["briefing_sha256"]
         assert hashlib.sha256(b_day.read_bytes()).hexdigest() == ready["briefing_sha256"]
         assert ready["run_id"] == rid
         comic_p = day_dir / ready["comic_file"]
@@ -1098,9 +1098,10 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
     // 2) re_map.js: 실제 renderDongMinimap()으로 서울 130/130 개별 행정동 경계·최소거리·연결선 전수 검증!
     const geoMain = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/capital_re.json"), "utf8"));
     const seoulDongsAll = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/seoul_dongs.json"), "utf8")).by_gu;
+    const activeDir = process.env.RE_ACTIVE_DIR;
     const details = {};
     for (let i = 0; i < 16; i++) {
-      Object.assign(details, JSON.parse(fs.readFileSync(path.join(ROOT, `data/re/latest/details/${String(i).padStart(2, "0")}.json`), "utf8")));
+      Object.assign(details, JSON.parse(fs.readFileSync(path.join(activeDir, `details/${String(i).padStart(2, "0")}.json`), "utf8")));
     }
     class FakeEl {
       constructor(tag) { this.tagName = tag; this.attrs = {}; this.children = []; this.textContent = ""; this.innerHTML = ""; }
@@ -1206,7 +1207,8 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    env = {**os.environ, "RE_ACTIVE_DIR": str(RC.active_release_dir())}
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, check=True)
     res = json.loads(proc.stdout)
     assert res["wrongKbErr"] == "REGION_CODE_MISMATCH"
     assert res["arrayRunIdParsed"] is None
@@ -2463,35 +2465,103 @@ def test_ui_r2_css_and_template_accessibility_contracts():
 
 
 def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
-    """UI Round 2: P1-01(단일 리스너)·P1-05(선택 단지 충돌 0)·P1-06(정확 일치 1위)·P1-07/08(IME·ARIA)·P2-08/09 Node 실측 회귀."""
+    """UI Round 2~3: 리스너 5종·검색 579/579·역 183/183·단지 212/212·P1-09·P2-09·P2-14·P2-15·N-01~N-04 Node 실측 회귀."""
     node = shutil.which("node")
     if not node:
         pytest.skip("node runtime unavailable")
+
+    active_dir = RC.active_release_dir()
+    assert active_dir is not None, "active RE release directory must exist"
 
     js_probe = r"""
     const fs = require("fs");
     const path = require("path");
     const vm = require("vm");
     const ROOT = process.cwd();
+    const ACTIVE = process.env.RE_ACTIVE_DIR;
     const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+    const deskSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_desk.js"), "utf8");
+    const appSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/app.js"), "utf8");
+    const baseHtml = fs.readFileSync(path.join(ROOT, "webapp/templates/base.html"), "utf8");
     const geoMain = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/capital_re.json"), "utf8"));
     const seoulDongs = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/seoul_dongs.json"), "utf8"));
-    const regionsIdx = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/dist/api/re/regions.json"), "utf8"));
+    const regionsIdx = JSON.parse(fs.readFileSync(path.join(ACTIVE, "regions_index.json"), "utf8"));
     const detailsByBkt = {};
+    const allDetails = {};
     for (let i = 0; i < 16; i++) {
       const b = String(i).padStart(2, "0");
-      detailsByBkt[b] = JSON.parse(fs.readFileSync(path.join(ROOT, `webapp/dist/api/re/details/${b}.json`), "utf8"));
+      const d = JSON.parse(fs.readFileSync(path.join(ACTIVE, `details/${b}.json`), "utf8"));
+      detailsByBkt[b] = d;
+      Object.assign(allDetails, d);
     }
 
-    function runEnv(failGeoFirst) {
+    const realTextW = (str, fsPx) => {
+      let w = 0;
+      for (const ch of String(str || "")) {
+        const c = ch.charCodeAt(0);
+        w += c > 0x2e80 ? fsPx * 0.96 : ch === " " ? fsPx * 0.3 : fsPx * 0.60;
+      }
+      return w;
+    };
+    const rectsOverlap = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+    const parseTS = (tr) => {
+      if (!tr) return { tx: 0, ty: 0, sx: 1, sy: 1 };
+      const mt = tr.match(/translate\(\s*([^,\s)]+)[,\s]+([^)]+)\)/);
+      const ms = tr.match(/scale\(\s*([^,\s)]+)(?:[,\s]+([^)]+))?\)/);
+      const sx = ms ? parseFloat(ms[1]) : 1;
+      return { tx: mt ? parseFloat(mt[1]) : 0, ty: mt ? parseFloat(mt[2]) : 0, sx, sy: ms && ms[2] ? parseFloat(ms[2]) : sx };
+    };
+    const pipRing = (x, y, ring) => {
+      let ins = false;
+      for (let i = 0; i < ring.length - 1; i++) {
+        const [x1, y1] = ring[i], [x2, y2] = ring[i + 1];
+        if (((y1 > y) !== (y2 > y)) && (x < ((x2 - x1) * (y - y1)) / (y2 - y1 + 1e-18) + x1)) ins = !ins;
+      }
+      return ins;
+    };
+    const pipPolys = (x, y, polys) => polys.some((r) => pipRing(x, y, r));
+    const segHitR = (x1, y1, x2, y2, r) => {
+      let t0 = 0, t1 = 1;
+      const dx = x2 - x1, dy = y2 - y1;
+      const p = [-dx, dx, -dy, dy], q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
+      for (let i = 0; i < 4; i++) {
+        if (Math.abs(p[i]) < 1e-12) { if (q[i] < 0) return false; }
+        else {
+          const t = q[i] / p[i];
+          if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+          else { if (t < t0) return false; if (t < t1) t1 = t; }
+        }
+      }
+      return t0 <= t1;
+    };
+    const polysHitR = (polys, r) => {
+      for (const ring of polys) for (const pt of ring) if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
+      if (pipPolys(r.minX, r.minY, polys) || pipPolys(r.maxX, r.minY, polys) || pipPolys(r.minX, r.maxY, polys) || pipPolys(r.maxX, r.maxY, polys)) return true;
+      for (const ring of polys) for (let i = 0; i < ring.length - 1; i++) if (segHitR(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
+      return false;
+    };
+
+    function runEnv(opts = {}) {
+      const failGeoFirst = Boolean(opts.failGeoFirst);
+      const viewW = opts.viewW || 1366;
+      const stageW = viewW >= 1200 ? viewW - 246 : viewW - 26;
+      const stageH = viewW <= 640 ? 430 : 620;
+      const mmW = viewW >= 1200 ? 490 : Math.max(290, viewW - 58);
       const winL = new Map();
       class N {
-        constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
+        constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.disabled=false; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
         get innerHTML(){ return this._ih; }
         set innerHTML(v){
           this._ih=String(v); this.children=[];
-          const re=/<button([^>]*)>([\s\S]*?)<\/button>/g; let m;
-          while((m=re.exec(this._ih))){ const b=new N("button"); for(const am of m[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]); b.textContent=m[2].replace(/<[^>]+>/g,""); this.appendChild(b); }
+          for(const bm of this._ih.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)){
+            const b=new N("button");
+            for(const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]);
+            b.textContent=bm[2].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
+            this.appendChild(b);
+          }
+          for(const dm of this._ih.matchAll(/<div([^>]*id="(re-drawer-minimap|re-drawer-dong-tabs|re-drawer-complex-cards)"[^>]*)>/g)){
+            if(!this.querySelector("#"+dm[2])){ const d=new N("div",dm[2]); for(const am of dm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) d.setAttribute(am[1],am[2]); this.appendChild(d); }
+          }
         }
         setAttribute(k,v){ this.attrs[k]=String(v); if(k==="id") this.id=String(v); if(k==="class") this._c=new Set(String(v).split(/\s+/).filter(Boolean)); }
         getAttribute(k){ return k in this.attrs ? this.attrs[k] : null; }
@@ -2505,16 +2575,31 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         closest(s){ let c=this; while(c){ if(matches(c,s)) return c; c=c.parentNode; } return null; }
         addEventListener(t,f){ if(!this.listeners.has(t)) this.listeners.set(t,new Set()); this.listeners.get(t).add(f); }
         removeEventListener(t,f){ this.listeners.get(t)?.delete(f); }
-        dispatch(t,ev={}){ ev.target=ev.target||this; ev.preventDefault=ev.preventDefault||(()=>{ev.defaultPrevented=true;}); ev.stopPropagation=ev.stopPropagation||(()=>{}); for(const f of Array.from(this.listeners.get(t)||[])) f(ev); }
+        dispatch(t,ev={}){
+          ev.target=ev.target||this; let stopped=false;
+          ev.preventDefault=ev.preventDefault||(()=>{ev.defaultPrevented=true;});
+          ev.stopPropagation=()=>{stopped=true;};
+          let cur=this; while(cur && !stopped){ for(const f of Array.from(cur.listeners.get(t)||[])) f(ev); cur=cur.parentNode; }
+        }
         querySelectorAll(s){ const o=[]; const w=n=>{ for(const c of n.children){ if(matches(c,s)) o.push(c); w(c); } }; w(this); return o; }
         querySelector(s){ return this.querySelectorAll(s)[0]||null; }
-        getBoundingClientRect(){ return {left:0,top:0,width:1100,height:620}; }
-        get offsetWidth(){ return 1100; }
+        getBoundingClientRect(){
+          if(this.id==="re-map-svg"||this.id==="re-map-stage") return {left:0,top:0,width:stageW,height:stageH};
+          if(this.classList.contains("re-dong-minimap-svg")) return {left:0,top:0,width:mmW,height:248};
+          return {left:0,top:0,width:stageW,height:stageH};
+        }
+        getScreenCTM(){
+          const r=this.getBoundingClientRect();
+          const vb=(this.getAttribute("viewBox")||"0 0 1000 740").split(/\s+/).map(Number);
+          const s=Math.min(r.width/vb[2],r.height/vb[3]);
+          return {a:s,d:s,e:r.left+(r.width-vb[2]*s)/2,f:r.top+(r.height-vb[3]*s)/2};
+        }
+        get offsetWidth(){ return this.getBoundingClientRect().width; }
       }
       const m1=(el,s)=>{ s=s.trim(); if(!s) return false; if(s.startsWith("#")) return el.id===s.slice(1); let r=s; const tm=r.match(/^([a-zA-Z0-9_-]+)/); if(tm){ if(el.tagName.toLowerCase()!==tm[1].toLowerCase()) return false; r=r.slice(tm[1].length); } for(const m of r.matchAll(/\.([a-zA-Z0-9_-]+)/g)) if(!el.classList.contains(m[1])) return false; for(const m of r.matchAll(/\[([a-zA-Z0-9_-]+)(?:="([^"]*)")?\]/g)){ if(m[2]!==undefined){ if(el.getAttribute(m[1])!==m[2]) return false; } else if(!el.hasAttribute(m[1])) return false; } return true; };
       const matches=(el,s)=>s.split(",").some(p=>m1(el,p));
       const root=new N("html"), body=new N("body"); body.setAttribute("data-static-build","1"); root.appendChild(body);
-      const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"); stage.appendChild(svg);
+      const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"); svg.setAttribute("viewBox","0 0 1000 740"); stage.appendChild(svg);
       const sw=new N("div"); sw.setAttribute("class","re-map-search-wrap");
       const si=new N("input","re-map-search"), sr=new N("div","re-map-search-results"), sc=new N("button","re-map-search-clear");
       sr.hidden=true; sc.hidden=true; sw.appendChild(si); sw.appendChild(sc); sw.appendChild(sr);
@@ -2523,39 +2608,56 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       drawer.hidden=true; veil.hidden=true; drawer.appendChild(dh); drawer.appendChild(db);
       body.appendChild(sw); body.appendChild(hwBar); body.appendChild(subBar); body.appendChild(stage); body.appendChild(drawer); body.appendChild(veil);
       const doc={readyState:"complete",documentElement:root,body,getElementById:id=>root.querySelector("#"+id),querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelector(s),createElement:t=>new N(t),createElementNS:(ns,t)=>new N(t),addEventListener(){},removeEventListener(){}};
-      const win={innerWidth:1366,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:false,addEventListener(){}})};
-      let geoHits=0, dongsHits=0, failDongs=false;
-      const fetch=async(u)=>{
+      const win={innerWidth:viewW,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
+      let geoHits=0, dongsHits=0;
+      const customFetch = opts.fetch || null;
+      const fetch=async(u, init)=>{
+        if(customFetch){ const r=await customFetch(u, init); if(r!==undefined) return r; }
         if(u.includes("capital_re.json")){ geoHits++; if(failGeoFirst && geoHits===1) return {ok:false,status:503}; return {ok:true,status:200,json:async()=>geoMain}; }
-        if(u.includes("seoul_dongs.json")){ dongsHits++; if(failDongs && dongsHits===1) throw new Error("NET"); return {ok:true,status:200,json:async()=>seoulDongs}; }
+        if(u.includes("seoul_dongs.json")){ dongsHits++; return {ok:true,status:200,json:async()=>seoulDongs}; }
         if(u.includes("/api/re/regions.json")) return {ok:true,status:200,json:async()=>regionsIdx};
         const dm=u.match(/\/api\/re\/details\/(\d\d)\.json/);
         if(dm) return {ok:true,status:200,json:async()=>detailsByBkt[dm[1]]};
         return {ok:false,status:404};
       };
       vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},setTimeout,clearTimeout});
-      return {win,doc,svg,si,sr,winL,setFailDongs:v=>{failDongs=v;},getDongsHits:()=>dongsHits};
+      return {win,doc,svg,si,sr,winL,getDongsHits:()=>dongsHits};
     }
 
     (async()=>{
-      const e1 = runEnv(false);
+      // 1) P1-01: ALL 5 listeners (wheel, dblclick, pointermove, pointerup, pointercancel) === 1
+      const listenerTuple = (e) => [
+        e.svg.listeners.get("wheel")?.size||0,
+        e.svg.listeners.get("dblclick")?.size||0,
+        e.winL.get("pointermove")?.size||0,
+        e.winL.get("pointerup")?.size||0,
+        e.winL.get("pointercancel")?.size||0,
+      ];
+      const e1 = runEnv({ failGeoFirst: false, viewW: 1366 });
       await new Promise(r=>setTimeout(r,30));
-      const initCounts = { wheel: e1.svg.listeners.get("wheel")?.size||0, dblclick: e1.svg.listeners.get("dblclick")?.size||0, pm: e1.winL.get("pointermove")?.size||0 };
+      const initCounts = listenerTuple(e1);
 
-      const e503 = runEnv(true);
+      const e503 = runEnv({ failGeoFirst: true, viewW: 1366 });
       await new Promise(r=>setTimeout(r,30));
       await Promise.all([e503.win.retryLoadReRegions(), e503.win.retryLoadReRegions(), e503.win.retryLoadReRegions()]);
-      const retryCounts = { wheel: e503.svg.listeners.get("wheel")?.size||0, dblclick: e503.svg.listeners.get("dblclick")?.size||0, pm: e503.winL.get("pointermove")?.size||0 };
+      const retryCounts = listenerTuple(e503);
 
-      // P1-06 exact #1 matches
-      const exactTop = {};
-      for (const q of ["양주시", "서울역", "발산역", "강남구 대치동"]) {
+      // 2) P1-06: ALL 579/579 unique display names rank #1!
+      const allNames = new Set();
+      for (const r of regionsIdx.items) allNames.add(r.name);
+      for (const e of regionsIdx.search_entries) if (e.label) allNames.add(e.label);
+      const stationsAll = Array.from(new Set(
+        (geoMain.subway_lines || []).flatMap(l => (l.stations || []).map(s => { const n = s[0]; return (n.endsWith("역") || n.includes("(")) ? n : n + "역"; }))
+      ));
+      stationsAll.forEach(n => allNames.add(n));
+      let exact579Ok = 0;
+      for (const q of allNames) {
         e1.si.value = q; e1.si.dispatch("input");
         const firstOpt = e1.sr.querySelector('[role="option"]');
-        exactTop[q] = firstOpt ? firstOpt.textContent : "";
+        if (firstOpt && firstOpt.textContent.startsWith(q)) exact579Ok++;
       }
 
-      // P1-07 IME + P1-08 ARIA hygiene
+      // 3) P1-07 IME + P1-08 ARIA hygiene
       e1.si.value = "강"; e1.si.dispatch("input");
       e1.si.dispatch("keydown", { key: "ArrowUp" });
       e1.si.value = "zzzz"; e1.si.dispatch("input");
@@ -2565,24 +2667,184 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       e1.si.dispatch("keydown", imeEv);
       const imeBlocked = !imeEv.defaultPrevented && !e1.sr.hidden;
 
-      // P2-09 seoul_dongs failure not permanently cached
-      e1.setFailDongs(true);
-      await e1.win.openReRegionDrawer("1168000000", null, null, null);
-      const nullAfterFail = e1.win.__RE_STATE.seoulDongs === null;
-      await e1.win.openReRegionDrawer("1165000000", null, null, null);
-      const recoveredDongs = e1.getDongsHits() >= 2 && e1.win.__RE_STATE.seoulDongs !== null;
+      // 4) P1-04 + P1-09: ALL 183/183 searched stations on 360px (strictest width!) — 0 dot/label collisions, 0 off-screen focus!
+      const e360 = runEnv({ viewW: 360 });
+      await new Promise(r=>setTimeout(r,30));
+      const st360 = e360.win.__RE_STATE;
+      st360.layers.subway = true; st360.layers.bridges = true; st360.layers.landmarks = true;
+      const svgR360 = e360.svg.getBoundingClientRect();
+      const sc360 = Math.min(svgR360.width / 1000, svgR360.height / 740);
+      const vis360 = { minX: (1000 - svgR360.width / sc360) / 2, maxX: (1000 + svgR360.width / sc360) / 2, minY: (740 - svgR360.height / sc360) / 2, maxY: (740 + svgR360.height / sc360) / 2 };
+      let stShown = 0, stDotHits = 0, brDotHits = 0, offTab360 = 0, exclTab360 = 0;
+      for (const stName of stationsAll) {
+        e360.si.value = stName; e360.si.dispatch("input");
+        const opt = e360.sr.querySelector('[role="option"]');
+        if (opt) opt.dispatch("click");
+        const k = st360.k, tx = st360.tx, ty = st360.ty;
+        const wVis = { minX: (vis360.minX - tx) / k, maxX: (vis360.maxX - tx) / k, minY: (vis360.minY - ty) / k, maxY: (vis360.maxY - ty) / k };
+        for (const p of e360.svg.querySelector("#re-g-regions").querySelectorAll("path.re-region-path")) {
+          const g = st360.regionSvgGeom[p.getAttribute("data-kb")];
+          const inV = g ? polysHitR(g.polys, wVis) : false;
+          const tabOn = p.getAttribute("tabindex") === "0";
+          if (tabOn && !inV) offTab360++;
+          if (!tabOn && inV) exclTab360++;
+        }
+        const gSub = e360.svg.querySelector("#re-g-subway");
+        const dots = gSub.querySelectorAll("circle.re-station-dot").filter(c => c.style.display !== "none").map(c => {
+          const cx = Number(c.getAttribute("cx")) * k + tx, cy = Number(c.getAttribute("cy")) * k + ty;
+          const r = Number(c.getAttribute("r")) * k + Number(c.getAttribute("stroke-width") || "1") * k * 0.5;
+          return { x: cx - r, y: cy - r, w: r * 2, h: r * 2 };
+        });
+        const selL = gSub.querySelectorAll("text.re-station-label.is-selected").filter(t => t.style.display !== "none");
+        if (selL.length === 1) {
+          stShown++;
+          const t = selL[0], tr = parseTS(t.getAttribute("transform"));
+          const ox = Number(t.getAttribute("x") || 0), oy = Number(t.getAttribute("y") || 0);
+          const anc = t.getAttribute("text-anchor") || "start";
+          const fs = 12 * tr.sx * k, tw = realTextW(t.textContent, fs);
+          const sx = (tr.tx + ox * tr.sx) * k + tx, sy = (tr.ty + oy * tr.sy) * k + ty;
+          const bx = anc === "start" ? sx : anc === "end" ? sx - tw : sx - tw / 2;
+          if (dots.some(d => rectsOverlap({ x: bx, y: sy - fs * 0.85, w: tw, h: fs }, d))) stDotHits++;
+        }
+        for (const b of e360.svg.querySelector("#re-g-bridges").querySelectorAll("[data-tier]")) {
+          if (b.style.display === "none") continue;
+          const t = b.querySelector("text"); if (!t) continue;
+          const tr = parseTS(b.getAttribute("transform"));
+          const ox = Number(t.getAttribute("x") || 0), oy = Number(t.getAttribute("y") || 0);
+          const anc = t.getAttribute("text-anchor") || "middle";
+          const fs = 12 * tr.sx * k, tw = realTextW(t.textContent, fs);
+          const sx = (tr.tx + ox * tr.sx) * k + tx, sy = (tr.ty + oy * tr.sy) * k + ty;
+          const bx = anc === "start" ? sx : anc === "end" ? sx - tw : sx - tw / 2;
+          if (dots.some(d => rectsOverlap({ x: bx, y: sy - fs * 0.85, w: tw, h: fs }, d))) brDotHits++;
+        }
+      }
 
-      console.log(JSON.stringify({ initCounts, retryCounts, exactTop, danglingAfterZzzz, imeBlocked, nullAfterFail, recoveredDongs }));
+      // 5) P1-05: ALL 212/212 selected complexes — 0 callout-callout & 0 callout-pin collisions!
+      let cxTotal = 0, cxLblHits = 0, cxPinHits = 0;
+      for (const det of Object.values(allDetails)) {
+        for (const d of det.dongs || []) {
+          for (const cx of d.complexes || []) {
+            cxTotal++;
+            await e360.win.openReRegionDrawer(det.kb_code, d.name, cx.name, null);
+            const mmSvg = e360.doc.getElementById("re-drawer-minimap")?.querySelector("svg");
+            if (!mmSvg) continue;
+            const gIn = mmSvg.children[1];
+            const pins = gIn.children[gIn.children.length - 2].children.map(g => {
+              const tr = parseTS(g.getAttribute("transform"));
+              const r = parseFloat(g.children[0]?.getAttribute("r") || "5.8");
+              return { x: tr.tx - r, y: tr.ty - r, w: r * 2, h: r * 2 };
+            });
+            const boxes = gIn.children[gIn.children.length - 1].children.filter(c => c.tagName === "text").map(t => {
+              const tr = parseTS(t.getAttribute("transform"));
+              const fs = 12 * tr.sx, tw = realTextW(t.textContent, fs);
+              return { x: tr.tx - tw / 2, y: tr.ty - fs * 0.85, w: tw, h: fs };
+            });
+            for (let i = 0; i < boxes.length; i++) {
+              for (let j = i + 1; j < boxes.length; j++) if (rectsOverlap(boxes[i], boxes[j])) cxLblHits++;
+              for (const pb of pins) if (rectsOverlap(boxes[i], pb)) cxPinHits++;
+            }
+          }
+        }
+      }
+
+      // 6) P2-09: seoul_dongs empty/503/missingGu never cached + retry persists across dong tab clicks!
+      const p209Ok = {};
+      for (const mode of ["503", "emptyObj", "missingGu"]) {
+        let calls = 0;
+        const em = runEnv({
+          fetch: async (u) => {
+            if (!u.includes("seoul_dongs.json")) return undefined;
+            calls++;
+            if (calls === 1) {
+              if (mode === "503") return { ok: false, status: 503 };
+              if (mode === "emptyObj") return { ok: true, status: 200, json: async () => ({ by_gu: {} }) };
+              return { ok: true, status: 200, json: async () => ({ by_gu: { "1111000000": [{ name: "사직동", polys: [] }] } }) };
+            }
+            return { ok: true, status: 200, json: async () => seoulDongs };
+          },
+        });
+        await new Promise(r => setTimeout(r, 25));
+        await em.win.openReRegionDrawer("1168000000", null, null, null);
+        const before = em.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+        const rbtn = em.doc.getElementById("re-dongs-retry-btn");
+        if (rbtn) { rbtn.dispatch("click"); await new Promise(r => setTimeout(r, 25)); }
+        const afterRetry = em.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+        const dTab = em.doc.getElementById("re-drawer-dong-tabs")?.querySelector(".re-dong-tab[data-dong]");
+        if (dTab) dTab.dispatch("click");
+        const afterTab = em.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+        p209Ok[mode] = (calls === 2 && before === 0 && afterRetry === 22 && afterTab === 22);
+      }
+
+      // 7) P2-14: initial SSR click while regions.json is pending (both orders -> 1 idx, 1 det, 0 errors!)
+      const p214Ok = {};
+      for (const ord of ["indexFirst", "detailFirst"]) {
+        let idxC = 0, detC = 0, resIdx, resDet;
+        const pi = new Promise(r => { resIdx = r; }), pd = new Promise(r => { resDet = r; });
+        const er = runEnv({
+          fetch: async (u) => {
+            if (u.includes("/api/re/regions.json")) { idxC++; await pi; return { ok: true, status: 200, json: async () => regionsIdx }; }
+            const dm = u.match(/\/api\/re\/details\/(\d\d)\.json/);
+            if (dm) { detC++; await pd; return { ok: true, status: 200, json: async () => detailsByBkt[dm[1]] }; }
+            return undefined;
+          },
+        });
+        const op = er.win.openReRegionDrawer("1168000000", null, null, null);
+        await new Promise(r => setTimeout(r, 10));
+        if (ord === "indexFirst") { resIdx(); await new Promise(r => setTimeout(r, 10)); resDet(); }
+        else { resDet(); await new Promise(r => setTimeout(r, 10)); resIdx(); }
+        await op;
+        p214Ok[ord] = (idxC === 1 && detC === 1 && !er.doc.getElementById("re-drawer-retry"));
+      }
+
+      // 8) N-01/N-02/N-03/N-04/P2-15 static & runtime contract checks
+      const mMob = deskSrc.match(/const syncMobileSortTabOrder = \(\) => \{[\s\S]*?\n    \};/)[0];
+      const chkMob = (vw) => {
+        const bs = Array.from({ length: 6 }, () => ({ a: {}, setAttribute(k, v) { this.a[k] = v; }, removeAttribute(k) { delete this.a[k]; } }));
+        new Function("window", "tableEl", mMob + "\nsyncMobileSortTabOrder();")({ innerWidth: vw }, { querySelectorAll: () => bs });
+        return bs.every(b => (vw <= 640 ? b.a.tabindex === "-1" : b.a.tabindex === undefined));
+      };
+      const n01Ok = chkMob(360) && chkMob(640) && chkMob(641) && chkMob(1366);
+      const lbZoomTag = baseHtml.match(/<button[^>]*id="lightbox-zoom"[^>]*>[\s\S]*?<\/button>/)[0];
+      const lbStageTag = baseHtml.match(/<div[^>]*id="lightbox-stage"[^>]*>/)[0];
+      const n02Ok = /tabindex="0"/.test(lbStageTag);
+      const n03Ok = !/aria-label=/.test(lbZoomTag);
+      const n04Ok = deskSrc.includes('aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기"');
+      const mZoom = appSrc.match(/var syncLightboxZoomUi = function \(full\) \{[\s\S]*?\n      \};/)[0];
+      const chkZoom = (vw, natW) => {
+        const lbl = { textContent: "" }, img = { naturalWidth: natW, style: {} };
+        const fn = new Function("window", "lb", "lbZoomBtn", "lbImg", mZoom + "\nreturn syncLightboxZoomUi;")(
+          { innerWidth: vw }, { classList: { toggle() {} } },
+          { setAttribute() {}, querySelector: () => lbl }, img
+        );
+        fn(true);
+        const w = parseInt(img.style.width, 10);
+        const fitW = Math.min(1040, Math.max(280, vw - 32));
+        return w > fitW && w >= natW && lbl.textContent === "화면 맞춤";
+      };
+      const p215Ok = chkZoom(1366, 832) && chkZoom(1366, 1728) && chkZoom(360, 832);
+
+      console.log(JSON.stringify({
+        initCounts, retryCounts,
+        totalUniqueNames: allNames.size, exact579Ok,
+        danglingAfterZzzz, imeBlocked,
+        stTotal: stationsAll.length, stShown, stDotHits, brDotHits, offTab360, exclTab360,
+        cxTotal, cxLblHits, cxPinHits,
+        p209Ok, p214Ok, n01Ok, n02Ok, n03Ok, n04Ok, p215Ok,
+      }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    env = {**os.environ, "RE_ACTIVE_DIR": str(active_dir)}
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, check=True)
     res = json.loads(proc.stdout)
-    assert res["initCounts"] == {"wheel": 1, "dblclick": 1, "pm": 1}
-    assert res["retryCounts"] == {"wheel": 1, "dblclick": 1, "pm": 1}
-    assert res["exactTop"]["양주시"].startswith("양주시")
-    assert res["exactTop"]["서울역"].startswith("서울역") and "센트럴자이" not in res["exactTop"]["서울역"]
-    assert res["exactTop"]["발산역"].startswith("발산역") and "정발산" not in res["exactTop"]["발산역"]
-    assert res["exactTop"]["강남구 대치동"].startswith("강남구 대치동")
+    assert res["initCounts"] == [1, 1, 1, 1, 1]
+    assert res["retryCounts"] == [1, 1, 1, 1, 1]
+    assert res["totalUniqueNames"] == 579 and res["exact579Ok"] == 579
     assert res["danglingAfterZzzz"] is None
     assert res["imeBlocked"] is True
-    assert res["nullAfterFail"] is True and res["recoveredDongs"] is True
+    assert res["stTotal"] == 183 and res["stShown"] == 183
+    assert res["stDotHits"] == 0 and res["brDotHits"] == 0
+    assert res["offTab360"] == 0 and res["exclTab360"] == 0
+    assert res["cxTotal"] == 212 and res["cxLblHits"] == 0 and res["cxPinHits"] == 0
+    assert res["p209Ok"] == {"503": True, "emptyObj": True, "missingGu": True}
+    assert res["p214Ok"] == {"indexFirst": True, "detailFirst": True}
+    assert res["n01Ok"] is True and res["n02Ok"] is True and res["n03Ok"] is True and res["n04Ok"] is True and res["p215Ok"] is True
