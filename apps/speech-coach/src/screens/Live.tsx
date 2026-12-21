@@ -14,7 +14,7 @@ import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
 import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
-import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionHow, missionMet } from "../lib/habit.ts";
+import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, RULES, stageFor, missionHow, missionMet } from "../lib/habit.ts";
 import { paceState } from "../lib/pace.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { coach, COACHING, type Cue } from "../data/coaching.ts";
@@ -626,6 +626,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const t = snap?.t ?? sensor.current?.now() ?? 0;
   const mm = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const pace = paceState(snap?.pace20s, paceGoal);
+  const counted = countsAsPracticeDay(t);
   const mode = manual ? "수동 연습" : !hasMic ? "카메라만" : !hasCamera ? "마이크만" : "카메라와 마이크";
 
   const mascot = !s.mascotHidden && (
@@ -638,10 +639,20 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   return (
     <div className="live">
       <h1 className="visually-off">발표 연습 중</h1>
-      <div className="live-top">
-        <span className={sensor.current?.recording ? "rec recording" : "rec"}>{sensor.current?.recording ? "● " : ""}{mm}</span>
-        <span className="muted">{mode} · {sensor.current?.recording ? hasCamera ? "녹화 중" : "녹음 중" : "연습 중"} <span className="time-goal">목표 {plannedMinutes}분</span></span>
-        {hasCamera && mascot}
+      <div className="live-head">
+        <div className="live-top">
+          <span className={sensor.current?.recording ? "rec recording" : "rec"}>{sensor.current?.recording ? "● " : ""}{mm}</span>
+          <span className="muted">{mode} · {sensor.current?.recording ? hasCamera ? "녹화 중" : "녹음 중" : "연습 중"} <span className="time-goal">목표 {plannedMinutes}분</span></span>
+          {hasCamera && mascot}
+        </div>
+        {/* 오늘 이미 채웠으면 띄우지 않는다. 채운 뒤에도 자리를 지켜 화면이 움직이지 않게 한다. */}
+        {!practiceDays(data.sessions, data.manualLog).has(today) && <div className="live-credit">
+          <div className="bar" role="progressbar" aria-label="연속 기록에 들어가는 2분" aria-valuemin={0} aria-valuemax={RULES.minPracticeSec}
+            aria-valuenow={Math.min(RULES.minPracticeSec, Math.floor(t))} aria-valuetext={counted ? "2분을 채웠어요" : `${mm}, 2:00부터 들어가요`}>
+            <span style={{ width: `${Math.min(100, 100 * Math.floor(t) / RULES.minPracticeSec)}%` }} />
+          </div>
+          <span>{counted ? "2분 채웠어요" : "2:00부터 연속 기록"}</span>
+        </div>}
       </div>
       <div className="live-stage">
         <div className={`camera-panel${hasCamera ? "" : " audio-mode"}`}>

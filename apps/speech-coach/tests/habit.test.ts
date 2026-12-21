@@ -1,7 +1,7 @@
 // 습관 점수와 오늘의 상태 — 날짜는 주입한다.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applySession, initialHabit, missionMet, MISSIONS, pickMission, todayState } from "../src/lib/habit.ts";
+import { applySession, initialHabit, missionMet, MISSIONS, pickMission, shortNote, todayState } from "../src/lib/habit.ts";
 import type { MetricSummary, QAAnswer, SessionRecord } from "../src/lib/types.ts";
 
 const today = "2026-12-22";
@@ -59,4 +59,14 @@ test("오늘의 미션은 연습한 뒤에도 바뀌지 않는다", () => {
   // 어제까지의 약한 항목은 계속 본다.
   const past = ["2026-12-20", "2026-12-21"].map((date) => session({ date, missionId: "m-qa", qa: [answer(40), answer(40)], summary: summary({ pitchStdSemitones: 0.4 }) }));
   assert.equal(pickMission(past, today, false).id, "m-mono");
+});
+
+test("2분을 못 채운 연습에는 이유를 한 줄로 알려 준다", () => {
+  assert.equal(shortNote(105, false), "2분부터 달력과 연속 기록에 들어가요(이번 1분 45초).");
+  assert.equal(shortNote(60, false), "2분부터 달력과 연속 기록에 들어가요(이번 1분).");
+  assert.equal(shortNote(45, false), "2분부터 달력과 연속 기록에 들어가요(이번 45초).");
+  assert.equal(shortNote(0, false), "2분부터 달력과 연속 기록에 들어가요(이번 0초).");
+  assert.ok(shortNote(119, false));
+  assert.equal(shortNote(120, false), null); // 들어간 연습
+  assert.equal(shortNote(105, true), null); // 그날 다른 연습으로 이미 채움
 });

@@ -106,6 +106,12 @@ export function manualCredit(seconds: number) {
   return countsAsPracticeDay(seconds) ? "달력과 연속 일수에 포함돼요." : `${RULES.minPracticeSec / 60}분 미만이라 횟수에만 포함돼요. 달력과 연속 일수에는 들어가지 않아요.`;
 }
 
+const clock = (sec: number) => [sec >= 60 ? `${Math.floor(sec / 60)}분` : "", sec % 60 ? `${sec % 60}초` : ""].filter(Boolean).join(" ") || "0초";
+/** 2분을 못 채운 연습에 붙이는 한 줄. 그날을 다른 연습으로 이미 채웠으면 붙이지 않는다. */
+export function shortNote(seconds: number, dayCounted: boolean): string | null {
+  return dayCounted || countsAsPracticeDay(seconds) ? null : `${RULES.minPracticeSec / 60}분부터 달력과 연속 기록에 들어가요(이번 ${clock(seconds)}).`;
+}
+
 /** 연습한 날 집합 */
 export function practiceDays(sessions: SessionRecord[], manual: {date:string;seconds:number}[] = []): Set<string> {
   const s = new Set<string>();

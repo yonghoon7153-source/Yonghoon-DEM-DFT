@@ -18,7 +18,7 @@ import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { dialogueTurn, joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues, missingLabel } from "../lib/score.ts";
-import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
+import { MISSIONS, COMEBACK_MISSION, shortNote, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
 import { pickEvents } from "../lib/events.ts";
 import { GENERAL } from "../data/talks.ts";
 import { personaById } from "../data/personas.ts";
@@ -116,6 +116,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
   const original = personaById(rec.personaId);
+  const short = shortNote(rec.summary.durationSec, practiceDays(data.sessions, data.manualLog).has(rec.date));
   const persona = rec.difficulty && rec.talkId!=="research" ? {...original,...GENERAL[original.id],style:""} : original;
   let frames: string[] = [];
   try { frames = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]"); } catch { /* 사설 모드 */ }
@@ -187,6 +188,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           ))}
         </ul>
       </section>
+      {short && <p className="gain short">{short}</p>}
       {unavailable(rec).length>0 && <section className="card missing-metrics">
         <h2>왜 미측정인가요?</h2>
         {unavailable(rec).map(reason=><p key={reason}>{reason}</p>)}
