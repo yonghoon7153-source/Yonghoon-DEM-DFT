@@ -1,0 +1,30 @@
+version v23 other tool hash 18dbea2e7f9e
+control: clean {"a1": "OK", "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0, "why": []}
+receipt schema = arm_receipt_v1 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record schema = run_record_v0 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+tool hash = other version {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+locked core hash one hex changed {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+tool hash entry removed {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+frozen_pins_ok False {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt input_pin changed only {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt + run_record input_pin changed together {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record arm_id = R1 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt arm_id = R1 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt core_result_raw arm_id = R1 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt arm.arm_id = R1 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record attempt 2 (receipt 1) {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt attempt 2 (entry 1) {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt registration other {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt core_result_raw registration other {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt registration_doc other {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt label PHYSICS {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt physics_result True {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record env_key cpu_model other {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt env python 3.11.0 (env_key 3.10.0) {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record cause EXCEPTION (receipt none) {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record missing {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+run_record None {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt study_scope other {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt arm.seed 203 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt core_result_raw seed 203 {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
+receipt smoke_test True {"a1": "TECH_TOOL", "final": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 2, "why": []}
