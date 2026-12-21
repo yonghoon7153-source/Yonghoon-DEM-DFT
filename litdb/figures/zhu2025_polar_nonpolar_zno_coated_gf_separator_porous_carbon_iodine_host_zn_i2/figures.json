@@ -1,0 +1,1004 @@
+{
+ "slug": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+  "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. a) Synthesis procedure of the ZnO nanoparticles. SEM images of b) ZIF8 precursor and c) ZnO nanoparticles. TEM images of d,e) ZnO nanoparticles. f) HRTEM image and g) the elemental mapping of the ZnO nanoparticles.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.0,
+    71.1,
+    482.0,
+    376.7
+   ],
+   "w": 1551,
+   "h": 1274,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "blank": 0.085,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. a) Digital photo of I3",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.7,
+    540.6,
+    483.3
+   ],
+   "w": 2079,
+   "h": 1720,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "blank": 0.379,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. a) Schematic diagram of the battery with PC host and ZnO@GF modiﬁed separator. b) Rate performance at diﬀerent current densities of PC-I2// ZnO@GF battery and PC-I2//GF battery. c) Polarization potential (ΔE) values at with diﬀerent current densities obtained from galvanostatic charge-discharge curves of both batteries. d) Comparison of the rate capability with reported AZIBs’s works; e) Cycling performance of PC-I2//ZnO@GF battery at 0.5 A g−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    112.8,
+    70.5,
+    484.8,
+    479.7
+   ],
+   "w": 1551,
+   "h": 1706,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "blank": 0.783,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. CV curves of the cells with a) GF and b) ZnO@GF modiﬁed separators at 5 mV s−1. c) Summary bar chart of the peak current and polar- ization voltage of batteries with GF and ZnO@GF modiﬁed separators. Tafel slopes of d) GF and e) ZnO@GF modiﬁed separators from CV curves at 5 mV s−1. f) EIS curves of the batteries with GF and ZnO@GF modiﬁed separators. Contour maps of CV curves for batteries with g) GF and h) ZnO@GF modiﬁed separators at diﬀerent scan rates. f) Relationship between CV peak current and the square root of scan rate of batteries with ZnO@GF modiﬁed separators.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.0,
+    550.1,
+    424.4
+   ],
+   "w": 2118,
+   "h": 1473,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "blank": 0.766,
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Visualization experiments showing the suppression of the polyiodide shuttle eﬀect by a) ZnO@GF and b) GF separator. The UV–vis curves represent the change in I3 −concentration over time in the right chambers of H-type cells using c) ZnO@GF and d) GF separators. SEM images of anode after cycles by e) GF and f) ZnO@GF modiﬁed separators. g,h) Schematic diagram of the detailed regulation mechanism of polar-nonpolar strategy on iodine conversion.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    71.0,
+    552.9,
+    395.0
+   ],
+   "w": 2118,
+   "h": 1351,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "blank": 0.129,
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. SEM image of ZIF-8 precursors.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    331.4,
+    431.2,
+    563.9
+   ],
+   "w": 1114,
+   "h": 969,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.101,
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. SEM image of ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    84.3,
+    431.2,
+    316.8
+   ],
+   "w": 1114,
+   "h": 969,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.101,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XRD patterns of ZIF-8 precursor.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    340.6,
+    456.4,
+    678.5
+   ],
+   "w": 1544,
+   "h": 1408,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 x 축 제목 · 캡션이 잘려 다시 자름"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. XRD patterns of ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.7,
+    93.2,
+    456.3,
+    351.9
+   ],
+   "w": 1212,
+   "h": 1079,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.954,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. XPS survey spectrum of the ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    350.9,
+    477.4,
+    692.7
+   ],
+   "w": 1632,
+   "h": 1425,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.941,
+   "weak_gfx": {
+    "ink": 0.041,
+    "thin": 19,
+    "dots": 0,
+    "items": 21,
+    "side": "up",
+    "order": "up→down"
+   },
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 y 축 제목 (Intensity) 이 잘려 다시 자름"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. High-resolution XPS spectra of a) Zn 2p and b) O 1s of ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    80.0,
+    516.3,
+    297.3
+   ],
+   "w": 1794,
+   "h": 906,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.935,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Digital photo of I3- solution before absorbed by ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    414.8,
+    431.2,
+    604.6
+   ],
+   "w": 1114,
+   "h": 792,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.109,
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. XPS survey spectrum of the ZnO-I3-.",
+   "rotated_deg": 0,
+   "bbox": [
+    174.8,
+    92.1,
+    456.4,
+    336.6
+   ],
+   "w": 1174,
+   "h": 1020,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.957,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. The adsorption configuration with adsorption energy of I2 on the surface of (a) PC and (b) ZnO. The adsorption configuration with adsorption energy of I3-on the surface of (c) PC and (d) ZnO.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    80.9,
+    512.4,
+    609.5
+   ],
+   "w": 1778,
+   "h": 2204,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.907,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10 Elemental mapping images of GF separator.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    82.4,
+    512.3,
+    240.9
+   ],
+   "w": 1777,
+   "h": 661,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.452,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 10,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Photos of the thickness measurements of (a) GF and (b) ZnO@GF separator.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    294.4,
+    514.5,
+    515.6
+   ],
+   "w": 1794,
+   "h": 923,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.138,
+   "viewed": true
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 11,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Contact angle of GF separator.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    82.1,
+    512.5,
+    281.7
+   ],
+   "w": 1778,
+   "h": 832,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.728,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 11,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. (a) N2 adsorption-desorption isotherm and (b) pore size distribution curves of PC and PC/I2.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    338.8,
+    511.3,
+    509.3
+   ],
+   "w": 1781,
+   "h": 712,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.929,
+   "viewed": true
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 12,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. (a,b) SEM image and (c) Corresponding elemental mapping images of PC.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.9,
+    76.0,
+    512.2,
+    491.0
+   ],
+   "w": 1744,
+   "h": 1730,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.207,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 머리 로고 (WILEY-VCH) 가 섞이고 캡션 둘째 줄 (PC.) 이 잘려 다시 자름"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 12,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. (a) TEM and (b) HTEM images of PC. 12",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    506.0,
+    512.5,
+    751.2
+   ],
+   "w": 1778,
+   "h": 1022,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.332,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭 위에 그림 S14 캡션 둘째 줄 (PC.) 이 섞여 다시 자름"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 13,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. XRD patterns of PC.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    82.2,
+    456.4,
+    406.7
+   ],
+   "w": 1544,
+   "h": 1353,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.923,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 y 축 제목 · 캡션이 잘리고 머리 로고가 섞여 다시 자름"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 13,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. (a) XPS survey spectrum of PC.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    410.0,
+    456.4,
+    708.6
+   ],
+   "w": 1544,
+   "h": 1245,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.943,
+   "weak_gfx": {
+    "ink": 0.0406,
+    "thin": 14,
+    "dots": 0,
+    "items": 16,
+    "side": "up",
+    "order": "up→down"
+   },
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 y 축 제목이 반쯤 잘려 다시 자름"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 14,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Schematic illustration of the preparation of the PC/I2.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    86.7,
+    512.5,
+    315.9
+   ],
+   "w": 1778,
+   "h": 956,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.748,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 14,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. TG curve of PC/I2 cathode under an N2 atmosphere.",
+   "rotated_deg": 0,
+   "bbox": [
+    125.1,
+    371.2,
+    470.2,
+    639.1
+   ],
+   "w": 1439,
+   "h": 1117,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.951,
+   "viewed": true
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 15,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. (a) SEM image and (b) corresponding elemental mapping images of PC/I2 cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    76.0,
+    518.3,
+    492.3
+   ],
+   "w": 1802,
+   "h": 1736,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.26,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 15,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Relationship between CV peak current and the square root of scan rate of cells with GF separators.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    497.6,
+    512.1,
+    741.9
+   ],
+   "w": 1776,
+   "h": 1019,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.947,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 x 축 제목이 잘려 다시 자름"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 16,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. The slope of oxide/reduce peaks form CV curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    82.2,
+    456.4,
+    380.7
+   ],
+   "w": 1544,
+   "h": 1245,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 SI 쪽 머리 로고 (WILEY-VCH) 가 섞여 그림 + 캡션으로 다시 자름"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 16,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Summary of the SSA and pore characterization of PC and PC/I2",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    441.7,
+    453.0,
+    560.7
+   ],
+   "w": 1534,
+   "h": 497,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "blank": 0.797,
+   "viewed": true
+  },
+  {
+   "key": "tp3_dft_adsorption_energy_i2_i3",
+   "kind": "text",
+   "label": "txt_p3_dft_adsorption_energy_i2_i3",
+   "page": 3,
+   "file": "txt_p3_dft_adsorption_energy_i2_i3.png",
+   "caption": "DFT 흡착 에너지 문단 — I₂ ZnO −0.63 · PC −0.61 · I₃⁻ ZnO −1.09 · PC +2.50 eV · 그림 S9 (PDF p.3)",
+   "bbox": [
+    [
+     46.8,
+     700.2,
+     295.8,
+     722.3
+    ],
+    [
+     301.9,
+     75.6,
+     550.9,
+     216.7
+    ]
+   ],
+   "w": 1038,
+   "h": 693,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · DFT 흡착 에너지 문단 — I₂ ZnO −0.63 · PC −0.61 · I₃⁻ ZnO −1.09 · PC +2.50 eV · 그림 S9 (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tSI_p4_computational_details_cp2k",
+   "kind": "text",
+   "label": "txt_SI_p4_computational_details_cp2k",
+   "page": 4,
+   "file": "txt_SI_p4_computational_details_cp2k.png",
+   "caption": "계산 방법 전부 — CP2K 2024.1 · PBE · DZVP-MOLOPT-SR-GTH · D3(BJ) (\"DFT3\") · VESTA (SI p.4)",
+   "bbox": [
+    86.0,
+    88.4,
+    512.3,
+    242.7
+   ],
+   "w": 1777,
+   "h": 644,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 계산 방법 전부 — CP2K 2024.1 · PBE · DZVP-MOLOPT-SR-GTH · D3(BJ) (\"DFT3\") · VESTA (SI p.4)",
+   "viewed": true
+  },
+  {
+   "key": "tp3_zno_i3_adsorption_uvvis_xps",
+   "kind": "text",
+   "label": "txt_p3_zno_i3_adsorption_uvvis_xps",
+   "page": 3,
+   "file": "txt_p3_zno_i3_adsorption_uvvis_xps.png",
+   "caption": "ZnO 의 I₃⁻ 흡착 — 탈색 · UV–vis · XPS I 신호 · Zn 2p 1021.5/1044.6 eV 이동 (PDF p.3)",
+   "bbox": [
+    46.8,
+    481.1,
+    295.8,
+    698.9
+   ],
+   "w": 1038,
+   "h": 909,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · ZnO 의 I₃⁻ 흡착 — 탈색 · UV–vis · XPS I 신호 · Zn 2p 1021.5/1044.6 eV 이동 (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp3_separator_thickness",
+   "kind": "text",
+   "label": "txt_p3_separator_thickness",
+   "page": 3,
+   "file": "txt_p3_separator_thickness.png",
+   "caption": "GF · ZnO@GF 분리막 — 지름 ≈19 mm · 두께 82 ↔ 128 µm (PDF p.3)",
+   "bbox": [
+    301.9,
+    218.0,
+    550.9,
+    392.1
+   ],
+   "w": 1038,
+   "h": 726,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · GF · ZnO@GF 분리막 — 지름 ≈19 mm · 두께 82 ↔ 128 µm (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp3_pc_bet_ssa",
+   "kind": "text",
+   "label": "txt_p3_pc_bet_ssa",
+   "page": 3,
+   "file": "txt_p3_pc_bet_ssa.png",
+   "caption": "PC BET — type-IV 라고 씀 · 1174.3 m² g⁻¹ · 0.24 cm³ g⁻¹ (PDF p.3)",
+   "bbox": [
+    301.9,
+    535.9,
+    550.9,
+    633.2
+   ],
+   "w": 1038,
+   "h": 407,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · PC BET — type-IV 라고 씀 · 1174.3 m² g⁻¹ · 0.24 cm³ g⁻¹ (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp4_iodine_loading_66wt",
+   "kind": "text",
+   "label": "txt_p4_iodine_loading_66wt",
+   "page": 4,
+   "file": "txt_p4_iodine_loading_66wt.png",
+   "caption": "용융 확산 요오드 담지 66 wt% (TGA) · SSA 감소를 그림 S14a,b 로 잘못 가리킴 (PDF p.4)",
+   "bbox": [
+    44.0,
+    590.5,
+    292.9,
+    665.9
+   ],
+   "w": 1038,
+   "h": 315,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 용융 확산 요오드 담지 66 wt% (TGA) · SSA 감소를 그림 S14a,b 로 잘못 가리킴 (PDF p.4)",
+   "viewed": true
+  },
+  {
+   "key": "tp4_rate_capacity",
+   "kind": "text",
+   "label": "txt_p4_rate_capacity",
+   "page": 4,
+   "file": "txt_p4_rate_capacity.png",
+   "caption": "율속 — ZnO@GF 209.9 → 102.9 · GF 178.1 → 58.3 mAh g⁻¹ (0.1–5.0 A g⁻¹) (PDF p.4)",
+   "bbox": [
+    299.1,
+    579.6,
+    548.0,
+    698.8
+   ],
+   "w": 1038,
+   "h": 498,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 율속 — ZnO@GF 209.9 → 102.9 · GF 178.1 → 58.3 mAh g⁻¹ (0.1–5.0 A g⁻¹) (PDF p.4)",
+   "viewed": true
+  },
+  {
+   "key": "tp5_long_cycling_2600",
+   "kind": "text",
+   "label": "txt_p5_long_cycling_2600",
+   "page": 5,
+   "file": "txt_p5_long_cycling_2600.png",
+   "caption": "장기 0.5 A g⁻¹ 2600 회 97.5 mAh g⁻¹ · CE ≈100 % (PDF p.5)",
+   "bbox": [
+    46.8,
+    579.6,
+    295.8,
+    687.9
+   ],
+   "w": 1038,
+   "h": 453,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 장기 0.5 A g⁻¹ 2600 회 97.5 mAh g⁻¹ · CE ≈100 % (PDF p.5)",
+   "viewed": true
+  },
+  {
+   "key": "tp5_cv_peaks_polarization",
+   "kind": "text",
+   "label": "txt_p5_cv_peaks_polarization",
+   "page": 5,
+   "file": "txt_p5_cv_peaks_polarization.png",
+   "caption": "CV — 봉우리 ≈1.1 · 1.2 V 를 산화 · 환원 순으로 씀 (그림과 반대) · ΔE 0.11 ↔ 0.06 V · 봉우리 전류 2.78 / −5.32 mA (PDF p.5)",
+   "bbox": [
+    301.9,
+    534.8,
+    550.9,
+    689.3
+   ],
+   "w": 1038,
+   "h": 645,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · CV — 봉우리 ≈1.1 · 1.2 V 를 산화 · 환원 순으로 씀 (그림과 반대) · ΔE 0.11 ↔ 0.06 V · 봉우리 전류 2.78 / −5.32 mA (PDF p.5)",
+   "viewed": true
+  },
+  {
+   "key": "tp6_tafel_eis_randles_sevcik",
+   "kind": "text",
+   "label": "txt_p6_tafel_eis_randles_sevcik",
+   "page": 6,
+   "file": "txt_p6_tafel_eis_randles_sevcik.png",
+   "caption": "Tafel 279 / 386 mV dec⁻¹ · Rct 58.0 ↔ 90.0 Ω · Randles–Sevcik 기울기 해석 앞뒤 모순 (PDF p.6)",
+   "bbox": [
+    [
+     44.0,
+     502.9,
+     292.9,
+     722.2
+    ],
+    [
+     299.1,
+     488.8,
+     548.0,
+     523.5
+    ]
+   ],
+   "w": 1038,
+   "h": 1071,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · Tafel 279 / 386 mV dec⁻¹ · Rct 58.0 ↔ 90.0 Ω · Randles–Sevcik 기울기 해석 앞뒤 모순 (PDF p.6)",
+   "viewed": true
+  },
+  {
+   "key": "tp6_hcell_uvvis",
+   "kind": "text",
+   "label": "txt_p6_hcell_uvvis",
+   "page": 6,
+   "file": "txt_p6_hcell_uvvis.png",
+   "caption": "H 셀 — I₃⁻ 용액 ↔ 증류수 · 120 min · UV–vis (PDF p.6)",
+   "bbox": [
+    299.1,
+    557.7,
+    548.1,
+    720.7
+   ],
+   "w": 1038,
+   "h": 681,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · H 셀 — I₃⁻ 용액 ↔ 증류수 · 120 min · UV–vis (PDF p.6)",
+   "viewed": true
+  },
+  {
+   "key": "tp7_mechanism_summary",
+   "kind": "text",
+   "label": "txt_p7_mechanism_summary",
+   "page": 7,
+   "file": "txt_p7_mechanism_summary.png",
+   "caption": "극성-비극성 시너지 기구 요약 (그림 5g,h) (PDF p.7)",
+   "bbox": [
+    46.8,
+    513.8,
+    295.8,
+    655.0
+   ],
+   "w": 1038,
+   "h": 590,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 극성-비극성 시너지 기구 요약 (그림 5g,h) (PDF p.7)",
+   "viewed": true
+  },
+  {
+   "key": "tSI_p2_zif8_synthesis_co_nitrate",
+   "kind": "text",
+   "label": "txt_SI_p2_zif8_synthesis_co_nitrate",
+   "page": 2,
+   "file": "txt_SI_p2_zif8_synthesis_co_nitrate.png",
+   "caption": "ZIF-8 합성 — Co(NO₃)₂ 1.0 mmol + Zn(NO₃)₂ 1.0 mmol + CTAB (본문은 Zn 질산염만) (SI p.2)",
+   "bbox": [
+    86.0,
+    119.6,
+    512.4,
+    320.7
+   ],
+   "w": 1778,
+   "h": 839,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · ZIF-8 합성 — Co(NO₃)₂ 1.0 mmol + Zn(NO₃)₂ 1.0 mmol + CTAB (본문은 Zn 질산염만) (SI p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tSI_p2_pci2_separator_coating",
+   "kind": "text",
+   "label": "txt_SI_p2_pci2_separator_coating",
+   "page": 2,
+   "file": "txt_SI_p2_pci2_separator_coating.png",
+   "caption": "PC/I₂ 1:2 · 90 °C 8 h · ZnO:Super P:CMC 7:2:1 담금 코팅 · 80 °C 12 h · 19 mm (SI p.2)",
+   "bbox": [
+    86.0,
+    400.4,
+    512.4,
+    679.6
+   ],
+   "w": 1778,
+   "h": 1164,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · PC/I₂ 1:2 · 90 °C 8 h · ZnO:Super P:CMC 7:2:1 담금 코팅 · 80 °C 12 h · 19 mm (SI p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tSI_p3_adsorption_test_zni3",
+   "kind": "text",
+   "label": "txt_SI_p3_adsorption_test_zni3",
+   "page": 3,
+   "file": "txt_SI_p3_adsorption_test_zni3.png",
+   "caption": "흡착 시험 — ZnI₂:I₂ 1:2 Zn(I₃)₂ 용액 · ZnO 5 mg 밤새 (농도 · 부피 없음) (SI p.3)",
+   "bbox": [
+    86.0,
+    322.4,
+    512.4,
+    429.9
+   ],
+   "w": 1778,
+   "h": 449,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 흡착 시험 — ZnI₂:I₂ 1:2 Zn(I₃)₂ 용액 · ZnO 5 mg 밤새 (농도 · 부피 없음) (SI p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tSI_p3_electrochem_methods",
+   "kind": "text",
+   "label": "txt_SI_p3_electrochem_methods",
+   "page": 3,
+   "file": "txt_SI_p3_electrochem_methods.png",
+   "caption": "전기화학 — 양극 70:20:10 · 1.0 mg cm⁻² · 2 M ZnSO₄ · CR2032 · EIS 0.01–10⁶ Hz · CV 0.2–1.0 mV s⁻¹ (SI p.3)",
+   "bbox": [
+    86.0,
+    462.9,
+    512.4,
+    734.2
+   ],
+   "w": 1778,
+   "h": 1132,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 전기화학 — 양극 70:20:10 · 1.0 mg cm⁻² · 2 M ZnSO₄ · CR2032 · EIS 0.01–10⁶ Hz · CV 0.2–1.0 mV s⁻¹ (SI p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp2_polar_nonpolar_rationale",
+   "kind": "text",
+   "label": "txt_p2_polar_nonpolar_rationale",
+   "page": 2,
+   "file": "txt_p2_polar_nonpolar_rationale.png",
+   "caption": "설계 근거 — 비극성 탄소 ↔ 극성 폴리요오드 약한 상호작용 · Li–S 극성 호스트 유추 (PDF p.2)",
+   "bbox": [
+    44.0,
+    437.1,
+    292.9,
+    611.2
+   ],
+   "w": 1038,
+   "h": 726,
+   "dpi": 300,
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-6): 수동 크롭 (PyMuPDF clip, 300 dpi) · 설계 근거 — 비극성 탄소 ↔ 극성 폴리요오드 약한 상호작용 · Li–S 극성 호스트 유추 (PDF p.2)",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

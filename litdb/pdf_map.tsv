@@ -818,3 +818,5 @@ kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_visco
 wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2	zn5_wei2026
 # ── 2026-12-21 듀엣 세션 (대피) · Zn-7 · inbox 파일 "Zn7_Kim2026_MOF808_main.pdf" (원 이름 "7. Multi-electron zinc-iodine batteries stabilized by acid-durable selective framework membranes.pdf" · 본문 9 쪽) + "Zn7_Kim2026_MOF808_SI.pdf" (원 이름 "7. Sup …" · 23 쪽) · 크롭 = 도구 27 + 표 S1 · 문단 20 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
 kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2	zn7_kim2026_mof808
+# ── 2026-12-21 듀엣 세션 (대피) · Zn-6 · inbox 파일 "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf" (원 이름 "6. Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc-Iodine Batteries.pdf" · 본문 8 쪽) + "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf" (원 이름 "6. Sup …" · 16 쪽) · 크롭 = 도구 28 (SI 16 장 다시 자름) + 문단 17 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
+zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2	zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2
