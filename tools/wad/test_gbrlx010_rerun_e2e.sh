@@ -31,7 +31,8 @@
 #      음성 (사본마다 증명을 먼저 내고 폴더를 바꾼다): 고친 증명 · 잡 번호 · 봉인 줄 · 봉인 · PSEUDO_NOW=bad · VERDICT · collect 없음 · sacct 없음 ·
 #      모듈 파일 없음 → 증명 거부 · prepare rc 2 · 쓴 것 없음 · (12-17 리뷰 GM P2-g) 공식 prepare 에 GB_RELAX_LEDGER (시험 스위치 없음) → rc 2 · 쓴 것 없음
 #      (이 시험의 다른 GB_RELAX_LEDGER 는 다 GB_RELAX_LEDGER_TEST_ONLY=1 과 같이 준다).
-#   ⑥ 사슬 A (오늘 밤 길): ⑤ 의 r1 을 push → 현행 실행기 (지금 판) 가 gbrlx010r1 을 가짜 홈에서 → 회수 블록 v2 (문서 원문 · r1 봉인 칸만 채움) →
+#   ⑥ 사슬 A (오늘 밤 길): ⑤ 의 r1 을 push → 현행 실행기 (지금 판) 가 gbrlx010r1 을 가짜 홈에서 → 회수 블록 v2 (문서 원문 · r1 봉인 칸만 채움 · 12-21 GT 부터 push 안 함 —
+#      로컬 회수 ref · 내용 지문 D) → push 블록 (문서 둘째 bash 울타리 · D) →
 #      read --relax: 영수증 (가린 회수 증명) · 옮겨 온 01 (구 러너 부모 증명) · first_scf_from 통과 ·
 #      음성: 부모 증명 없음 · 고친 증명 · 부모에 손 영수증 (--legacy_proof /dev/null 을 줘도 · 2026-12-16 R8) · 자식 가린 회수 증명 없음 · raw · red 틀림 ·
 #      손 영수증 (PP ~/work/pseudo) · 부모를 현행 실행기인 척 · ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 (STOPPED 빼고 RC=0 · 2026-12-16 R8) ·
@@ -101,6 +102,8 @@ BLOCK=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC"); [ -
 #   (블록 글 자체의 시험은 test_gbrlx010_fetch_block.sh 몫 · 회수 v2 (DOC2) 는 글 그대로 $BR 을 쓴다)
 BLOCK=${BLOCK//claude\/friendly-meitner-lldvar/$BR}; grep -q "^B=$BR;" <<< "$BLOCK" || die "402147 회수 블록의 가지를 $BR 로 못 맞췄다"
 BLOCK2=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC2"); [ -n "$BLOCK2" ] || die "회수 블록 v2 를 못 찾았다: $DOC2"
+NJD0='N=FILL_JOB_NAME; J=FILL_JOBID; D=FILL_DIGEST'   # 12-21 GT — push 블록 (회수 블록은 push 안 함 · 로컬 회수 ref · 내용 지문 D)
+PBLOCK2=$(awk '/^```bash$/ {n++; if (n == 2) {b=1; next}} b && /^```$/ {exit} b {print}' "$DOC2"); grep -qxF "$NJD0" <<< "$PBLOCK2" || die "push 블록 (둘째 bash 울타리 · '$NJD0') 을 못 찾았다: $DOC2"
 grep -qxF "$NJ0" <<< "$BLOCK2" && grep -qF "gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=$REAL_R1_SUMS;;" <<< "$BLOCK2" \
   && grep -qF '*) I=; EXP=;;' <<< "$BLOCK2" || die "회수 블록 v2 의 칸 (N/J 줄 · gbrlx010r1 봉인 035ad112… (12-17 GM P3) · 나머지 칸) 이 예상 꼴이 아니다"
 [ "$(sha "$REPO/$INP/SHA256SUMS")" = "$EXP" ] || die "저장소 $INP/SHA256SUMS ≠ 봉인 efee2118…"
@@ -302,10 +305,14 @@ run_cur() {  # $1 잡 이름 · $2 잡 번호 · $3 입력 폴더 (절대) — �
       SRC="$Sx" REPO="$H/work/wt_gbsep" PW="$T/bin/pw.x" EXPECTED_SUMS_SHA256="$(sha "$Sx/SHA256SUMS")" EXPECTED_PP_SUMS_SHA256="$(sha "$Sx/PSEUDO_SHA256")" \
       ${PRIV[@]+"${PRIV[@]}"} bash "$H/work/wt_gbsep/tools/wad/run_gb_relax_ibb.sbatch" ) > "$T/runner_$2.log" 2>&1
 }
-run_v2() {  # $1 잡 이름 · $2 잡 번호 · $3 블록 (칸 바꿔 끼운 것) — 회수 블록 v2 → $T/v2_$2.log · push 되면 C 를 당긴다
-  local b=${3/"$NJ0"/"N=$1; J=$2"}
+run_v2() {  # $1 잡 이름 · $2 잡 번호 · $3 블록 (칸 바꿔 끼운 것) · $4 push 블록 (빈칸 = 문서 원문) — 회수 블록 v2 (push 안 함) → push 블록 (회수 블록이 찍은 D) → $T/v2_$2.log · push 되면 C 를 당긴다
+  local b=${3/"$NJ0"/"N=$1; J=$2"} d pb
   ( cd "$H" && env -i HOME="$H" USER=$TUSER PATH="$T/binlogin:$T/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
       bash --norc --noprofile -c "$b" ) > "$T/v2_$2.log" 2>&1
+  grep -q "✅ 회수 커밋 끝 (push 안 함" "$T/v2_$2.log" && [ "$(git --git-dir="$T/origin.git" rev-parse "refs/heads/$BR")" = "$(git -C "$C" rev-parse HEAD)" ] || return 1   # 회수 블록은 origin 을 안 바꾼다
+  d=$(sed -n 's/^  push 블록 셋째 줄: N=[^;]*; J=[^;]*; D=\([0-9a-f]\{64\}\)$/\1/p' "$T/v2_$2.log"); pb=${4:-$PBLOCK2}; pb=${pb/"$NJD0"/"N=$1; J=$2; D=$d"}
+  ( cd "$H" && env -i HOME="$H" USER=$TUSER PATH="$T/binlogin:$T/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+      bash --norc --noprofile -c "$pb" ) >> "$T/v2_$2.log" 2>&1
   grep -q "✅ 회수 push 끝" "$T/v2_$2.log" && git -C "$C" pull -q --ff-only origin "$BR"
 }
 r1tpl() {  # $1 = r1 입력 (절대) — 자식 출력 꼴 (수렴 · 쌍극자 줄 · PP 줄 @PP@)
@@ -347,7 +354,7 @@ run_cur gbrlx010 510002 "$REPO/$INP"; RB=$?
 JB=$H/work/ibb_jobs/gbrlx010_510002
 [ "$RB" = 4 ] && [ -f "$JB/01_gb_relax.receipt" ] && [ -f "$JB/02_open_relax.postcheck" ] && canon "$JB" || { tail -n 5 "$T/runner_510002.log"; die "사슬 B: 현행 실행기 rc=$RB (4 이어야 · 01 영수증 · 02 사후 검사)"; }
 BLOCKB=${BLOCK2/'*) I=; EXP=;;'/"gbrlx010) I=$INP; EXP=$EXP;; *) I=; EXP=;;"}
-run_v2 gbrlx010 510002 "$BLOCKB" || { tail -n 8 "$T/v2_510002.log"; die "사슬 B: 회수 블록 v2 실패"; }
+run_v2 gbrlx010 510002 "$BLOCKB" "${PBLOCK2/'gbrlx111|gbrlx110|gbrlx010r1)'/'gbrlx111|gbrlx110|gbrlx010r1|gbrlx010)'}" || { tail -n 8 "$T/v2_510002.log"; die "사슬 B: 회수 블록 v2 실패"; }
 cp -a "$C/$PB" "$T/snap/PB"   # 현행 실행기 부모 회수 (prepare 전)
 ( cd "$C" && GB_RELAX_LEDGER_TEST_ONLY=1 GB_RELAX_LEDGER=$T/ledger_fxb.json python3 "$GT" prepare --rerun --from "$PB" --tag 02_open_relax --out "$R1B" ) > "$T/fx_prepb.log" 2>&1 \
   || { tail -n 5 "$T/fx_prepb.log"; die "사슬 B: 가린 회수 증명이 있는데 prepare --rerun 이 거부"; }
