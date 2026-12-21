@@ -1,0 +1,69 @@
+=== [1] TARGET FILES, HASHES, ARITHMETIC REPRO, & HYGIENE ===
+v6:     lines=836 bytes=216560 sha256=278e8835545590255dca7601691a233e861d2709e16b3e822e069813c14971b4
+v5:     lines=679 bytes=165858 sha256=75bb931226c36141bb9a818071d5d8705df97db7d2964a106296e118a7d693f0
+v6_map: lines=336 bytes=38483 sha256=d6832c8cd631cbd024cf78f933a29f4a5cf770749016ca694b1c60d621db5b5b
+v6_map_sec4_py:  sha256=363e52a3494e87df95040bab1597952a37784a28d1bd6e4c895938b0de883ad2 match_claimed=True
+v6_map_sec4_out: sha256=db1ffe0509ef3b724e65278889881e164590e2ec19d7032617eb9eac115199ba run1_eq_run2=True eq_printed=True match_claimed=True
+hygiene_v6: crlf=0 bom=False priv_hits=0
+hygiene_v6_map: crlf=0 bom=False priv_hits=0
+
+=== [2] PART A2/A3: v5 -> v6 MAPPED LINES (116 PLACES) & WONTFIX CHECKS ===
+mapped_116: eq_ok=75 eq_bad=0 S=38 R=3 total=116
+PA4-06_wontfix_L669_has_wcheck_no_pair=True
+R04VA-P302_wontfix_L478_eq_v5_L392=True
+
+=== [3] P1-01: WEAK-GB HANDOVER TABLE (L412) vs G-S4-5 (L421) / G-S4-6 (L422) / L426 / L391 ===
+  col omitted_repulsion_class         : in_L412=False (G-S4-5 L421 & L426 & L391)
+  col force_source                    : in_L412=False (G-S4-5 L421)
+  col force_sign_test                 : in_L412=False (G-S4-5 L421)
+  col pressure_history                : in_L412=False (sec7-2 L391)
+  col n_excluded_source               : in_L412=False (G-S4-6 L422 & PA4-05)
+  col n_excluded_geom                 : in_L412=False (G-S4-6 L422 & PA4-05)
+  col frac_excluded_geom_S3           : in_L412=False (G-S4-6 L422)
+  col frac_excluded_geom_S4_increment : in_L412=False (G-S4-6 L422 & PA4-12)
+  col exclusion_reasons               : in_L412=False (G-S4-6 L422 & PA4-05)
+  col n_break_S4                      : in_L412=False (G-S4-5 L421 & L426)
+  col n_break_cum_since_S3            : in_L412=True  (L412 present (cumulative only))
+  missing_required_cols=10
+  G-S4-5_L421_mentions_6-3-5_load_ratio_template=True | mentions_6-3-6_primary_weak_gb_template=False
+
+=== [4] P1-02: AREA-WEIGHTED QUANTILE TIES, FLOAT64 VALUE FLIP, & qa_flags ===
+  4a_toy_k10: map_ungrouped=(0.0, False, False) (m=2) vs text_grouped=(0.0, True, False) (g=1)
+  4b_perm_k10: A=[0.05,0.15,0.80]->q_eq_min=False (m=2) vs A=[0.15,0.05,0.80]->q_eq_min=True (m=1)
+  4c_knife k=10 A=[0.011,0.011,0.198]: exact_val=0.0 (g=1) vs float64_val=0.5 (m=3)
+  4c_knife k=50 A=[0.009,0.009,0.009,0.027]: exact_val=0.0 (g=1) vs float64_val=0.5 (m=4)
+  4c_knife k=90 A=[0.1]*10: exact_val=0.0 (g=1) vs float64_val=0.5 (m=10)
+  4d_qa_flags_lines_in_v6=[412] (defined_in_L362_or_L544=False)
+
+=== [5] P1-03: DENOMINATOR SPLITS (orient_bin & bonded_faces) & 24-COL FACE_LIST RECONSTRUCTION ===
+  5a_orient_bin |n_z|>=0.866 (isotropic share 0.1340): bin_denom ub_count=0.3000 ub_area=0.0900 vs global_denom ub_count=0.0402 ub_area=0.0121 (ratio=7.46x)
+  5b_bonded_faces_phi_area_total (unbonded_area=0.09): bonded_denom/all_denom=1.0989 (+9.89%)
+  5b_bonded_faces_phi_area_total (unbonded_area=0.50): bonded_denom/all_denom=2.0000 (+100.00%)
+  5c_faceA a=[0.1, 0.25]: phi=0.707346 sigma_face=64.2710 MPa
+  5c_faceB a=[0.190394,0.190394]: phi=0.707346 sigma_face=68.1823 MPa (diff=+6.09%)
+
+=== [6] P1-04: O18 a_c >= R CRASH & RUNNER 80-BIN LINEAR QUANTIZATION / CLAMP ===
+  6a_map_bpm_bond(a=0.50, R=0.50): MappingValidationError: a_um (0.5) must be strictly < R_um (0.5) so z0 > 0
+  6b_overlap d/R=0.90 at R=0.50um: a_geo=0.4975um (>0.495 clamp=True)
+  6b_overlap d/R=0.95 at R=0.50um: a_geo=0.4994um (>0.495 clamp=True)
+  6c_runner_clamps_present: a_lo_1e-3=True a_hi_0.495=True n_a_bins_80=True
+  6d_quant(min=0.0001, max=0.35, test=0.0001): a_bin=0.00318 | a_ratio=31.813 phi_ratio=1012.035 Frc_ratio=179.431
+  6d_quant(min=0.005, max=0.35, test=0.005): a_bin=0.00716 | a_ratio=1.431 phi_ratio=2.048 Frc_ratio=1.712
+  6d_quant(min=0.01, max=0.35, test=0.01): a_bin=0.01213 | a_ratio=1.213 phi_ratio=1.470 Frc_ratio=1.335
+  6d_quant(min=0.05, max=0.52, test=0.52): a_bin=0.49222 | a_ratio=0.947 phi_ratio=0.896 Frc_ratio=0.921
+
+=== [7] P2-01, C3 WORD-SCAN, E4/E6 ARITHMETIC, & P3-01 CHECKS ===
+  7a_parallel(a1=0.05,a2=0.25): sum_Frc=17.9941uN F_first=8.8639(49.3%) F_peak=16.5168(91.8%) overestimate=8.9%
+  7a_parallel(a1=0.1,a2=0.25): sum_Frc=20.6953uN F_first=14.6246(70.7%) F_peak=16.5168(79.8%) overestimate=25.3%
+  7a_parallel(a1=0.12,a2=0.25): sum_Frc=22.0095uN F_first=16.9359(76.9%) F_peak=16.9359(76.9%) overestimate=30.0%
+  7b_uncapped_phi(a=0.25, A_GB=0.1): phi=1.963 G_face=1.963*W sigma_face=165.2 MPa
+  7b_uncapped_phi(a=0.25, A_GB=0.059): phi=3.328 G_face=3.328*W sigma_face=279.9 MPa
+  7c_word '버팀': non_hist_count=6
+  7c_word '여유': non_hist_count=17
+  7c_word 'M_f': non_hist_count=5
+  7c_word '판단': non_hist_count=30
+  7c_tags_bracket: purpose=64 d1=41 name=36
+  7d_L408_has_stale_phrase_위_넘김_표=True
+  7d_litdb_in_pin_tree(perera2024_fracture_toughening_solid_electrolytes_thesis.md): False
+  7d_litdb_in_pin_tree(ning2023_dendrite_initiation_propagation_li_ssb.md): False
+  7d_litdb_in_pin_tree(song2025_porous_argyrodite_modulus_fracture_toughness.md): False
