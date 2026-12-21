@@ -4,10 +4,12 @@
 #
 #   bash tools/wad/test_theta_v1_kgy_block.sh            # 구조 + 제출 · 회수 · 판정 양성 · 음성 + 끝-끝 (제출 → 가짜 tmux 안 실제 실행기 (LJ · CPU) → 감시 → 회수 → 판정)
 #   bash tools/wad/test_theta_v1_kgy_block.sh --mutate   # 블록 · 실행기 · 핀 생성기의 검사를 한 자리씩 깨서 빨개지는지 → '변이 k/K 빨강'
-#   KEEP=1 · ONLY="k01 f03" · VERBOSE=1 · SCREENS=<폴더> (끝-끝 감시 화면 두 장) · MUT_ONLY="block runner gen" · DOC=<다른 md>
+#   KEEP=1 · ONLY="k01 f03" · VERBOSE=1 · SCREENS=<폴더> (끝-끝 감시 화면 두 장) · MUT_ONLY="block runner gen" · DOC=<다른 md> · S2DOC=<다른 2 단계 회수 문서>
 #
 # 블록 원문은 kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md 의 세 절
 # ('## 2. 제출 블록' · '## 4. 회수 블록' · '## 5. 판정 블록') 첫 ```bash 울타리에서 그대로 읽는다 (고치지 않는다).
+# x03 · x03b (GU-C) 는 2 단계 회수 문서 (kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md) 회수 블록의 rd.py 와
+# GT 반례 증거 두 폴더 (kb/reviews/{agy,codex}_GT_reply_evidence_2026_12_21 · 77 파일) 도 읽는다 — §4 서식 목록 규칙이 2 단계 flines 와 같은지 (θ ⊇ 2 단계 · 같은 AST).
 #
 # 가짜: HOME (메인 클론 ~/Yonghoon-DEM-DFT · 그 linked worktree ~/lldvar (다른 잡이 쓰는 판 · 표지) · bare origin ·
 #   tmux (세션 표지 · has-session -t =이름 은 정확히 · = 없으면 앞자리 맞춤 · new-session 은 명령을 서버 환경 (다른 HOME · 짧은 PATH) 의 sh -c 로 뒤에서 돌림) ·
@@ -2160,6 +2162,160 @@ x02() {
   [ "$(grep -m1 -E "^  서식 [^ ]+:[^ ]+$" <<< "$o2")" = "  서식 a·y.txt:이름" ] && [ "$(grep -c "^  서식 big.txt:" <<< "$o2")" = 199 ] && grep -qx "  서식 big.txt:199" <<< "$o2" && ! grep -qx "  서식 big.txt:200" <<< "$o2" && grep -qx "  서식 … +51 more" <<< "$o2" && grep -qF "  서식 목록 — 251 줄 (a·y.txt 1 · big.txt 250)" <<< "$o2" || miss="$miss [이름 · 200 줄 한도 — $(head -1 <<< "$o2")]"
   chk "x02 이 회수기 몫 (규칙 여덟이 못 보는 줄) — 한 줄 사본의 제어 글자 (&#-->x81;) · 글자로 적은 제어 글자 (\\u001b) · 못 읽는 링크 ([a]*(b) · JSON 문자열에서만 다 못 푼 서식 (\\u003cb …) · JSON 문자열의 글 방향 제어 글자 (\\u202e) · 짝 없는 대리 글자 (\\udc80) · JSON 문자열 가드 갈래 여덟 (IPv4 창 셋 넘음 · 둘 + 점 · IPv6 · 별칭 조각 · 빈칸 바꿈 · 태그 끝 · ESC · 폭 없는 글자) · 여는 꼴 없는 ]( · 2,000 자 넘는 괄호 제목 (1,990 자는 아님) · 33 겹 링크 (빈칸 든 꼴 · CommonMark 꼴 — 32 겹 · 읽히는 링크는 아님) 은 안 멈추고 서식 목록에${miss:+ — 어긋남:$miss}" eval '[ -z "$miss" ]'
 }
+# GU-C (사용자 12-21 'θ 맞추고 GU') — 서식 목록 규칙 = 2 단계 회수 rd.py 의 flines (코드 그대로) + 이 회수기 몫 (lodd · hz · json · 전체):
+#   x03 = 2 단계 문서 (S2DOC) 의 rd.py flines 와 이 문서 §4 의 RX fmt (진짜 main — 보기 명령 자리 viewcmd 에서 파일마다 목록을 받음 · 200 줄 한도 앞) 를
+#     GT 반례 증거 (agy · Codex) 77 파일과 꾸민 사례에 같이 돌려 파일마다 θ ⊇ 2 단계 (줄 · 파일 이름) · 꾸민 사례는 그 규칙만 띄우는 줄 (2 단계 목록 = 정한 값) + 진짜 fmt 화면의 파일:줄 · 음성 둘
+#   x03b = RX 의 서식 규칙 정의 15 개가 rd.py 와 같은 AST (다른 점은 dest 의 PUN → PCT 하나 · 작은따옴표 \x27 · 주석은 AST 밖) · import bisect
+#   (하네스는 출력 끝에 END · OK 를 찍는다 — 파이썬이 중간에 죽어 빈 출력이 되면 통과로 안 읽는다)
+S2DOC=${S2DOC:-$REPO/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md}
+GTC=("$REPO/kb/reviews/agy_GT_reply_evidence_2026_12_21" "$REPO/kb/reviews/codex_GT_reply_evidence_2026_12_21")
+x03() {
+  local RX="" F=$T/x03 o cli e sum miss="" neg="" GTN=77
+  eval "$(sed -n "/^RX='/,/'\$/p" <<< "$FET")"
+  rm -rf "$F"; mkdir -p "$F/home" "$F/syn"; printf '%s' "$RX" > "$F/rx.py"
+  local PVX=("$F/home" "$F/home" "$F/home" "acctb $TUSER" "synth-node-07.lab.invalid synth-node-07" "192.0.2.77 2001:db8::77")
+  o=$("$PY3" -I - "$S2DOC" "$F/rx.py" "$F/syn" "$GTN" "${PVX[@]}" "${GTC[@]}" <<'X03'
+import contextlib, io, os, sys
+doc, rxp, syn, gtn, home, hp, gh, names, hosts, ips, *gts = sys.argv[1:]
+d = open(doc, encoding="utf-8").read().split("\n")
+a = [i for i, x in enumerate(d) if x.endswith("<<'PY' &&") and "rd.py" in x]
+b = [i for i in range(a[0] + 1, len(d)) if d[i] == "PY"] if len(a) == 1 else []
+if not b:
+    print("ERR 2 단계 문서에서 rd.py 를 못 찾았다 (머리 줄 %d 개)" % len(a)); sys.exit(0)
+s2 = "\n".join(d[a[0] + 1:b[0]]) + "\n"
+k = s2.find("\nmd, a = sys.argv")
+if k < 0 or "\ndef flines(" not in s2[:k]:
+    print("ERR rd.py 에 flines 가 없다"); sys.exit(0)
+N2 = {"__name__": "rd"}
+exec(compile(s2[:k], "rd.py", "exec"), N2)
+rx = open(rxp, encoding="utf-8").read()
+k = rx.rfind("\ntry:\n    sys.exit(main(")
+if k < 0:
+    print("ERR RX 끝 (try · sys.exit(main(…))) 을 못 찾았다"); sys.exit(0)
+NT = {"__name__": "rx"}
+exec(compile(rx[:k], "RX", "exec"), NT)
+cap = []
+NT["viewcmd"] = lambda labs, c, dd: cap.append(dict(labs)) or "true"
+def theta(p):
+    del cap[:]
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = NT["main"]("fmt", home, hp, gh, names, hosts, ips, p, "0" * 40, "db/raw/x")
+    if rc != 0:
+        raise RuntimeError("fmt 종료 %s" % rc)
+    return cap[0].get(os.path.basename(p), []) if cap else []
+def one(kind, p, rel):
+    t = open(p, "rb").read().decode("utf-8", "surrogateescape")
+    S, nm = set(N2["flines"](t)), bool(N2["flines"](os.path.basename(p)))
+    try:
+        l = theta(p)
+    except Exception as e:
+        print("%sERR %s %s" % (kind.upper(), rel, type(e).__name__))
+        return None
+    T = set(x for x in l if isinstance(x, int))
+    if S - T:
+        print("ONLY2 %s %s %s" % (kind, rel, sorted(S - T)[:8]))
+    if nm and "이름" not in l:
+        print("NAME2 %s %s" % (kind, rel))
+    return t, S, T, l
+files = sorted((os.path.join(r, f), g) for g in gts for r, _, fs in os.walk(g) for f in fs)
+if len(files) != int(gtn) or len(set(g for _, g in files)) != len(gts):
+    print("ERR GT 증거 파일 %d 개 (기대 %s · 폴더 %d 곳 다)" % (len(files), gtn, len(gts)))
+c = dict(files=0, lines=0, both=0, only2=0, onlyt=0, miss=0, n2=0)
+for p, g in files:
+    r = one("gt", p, os.path.relpath(p, os.path.dirname(g)))
+    if r is None:
+        continue
+    t, S, T, l = r
+    ls = t.split("\n")
+    c["files"] += 1; c["lines"] += len(ls) - (ls[-1] == ""); c["both"] += len(S & T); c["only2"] += len(S - T); c["onlyt"] += len(T - S)
+    c["n2"] += bool(S); c["miss"] += bool(S and not l)
+CLEAN = ["     Program PWSCF v.7.4.1 starts on 21Dec2026 at  6:30:48", "     convergence has been achieved in  12 iterations", "     iteration #  1     ecut=    70.00 Ry     beta= 0.30",
+         "bfgs converged in  17 scf cycles and  16 bfgs steps", "[gpu03:12345:0]: UCX WARN transport rc_mlx5 not available", "[0000:3b:00.0]: NVIDIA A100-PCIE-40GB initialized",
+         "[2026-12-21 06:30:48]: job step started", "INFO:root:loaded checkpoint uma-s-1p1.pt (fairchem 2.21.0)",
+         "RC=0 WALL_S=52 START=2026-12-21T06:30:48+0900 END=2026-12-21T06:31:40+0900 PREFLIGHT_RC=0 DRIVER_RC=0", "0, 3812", "step 3/15 wall 27.3 s", "snake_case_10_20 x_1.2.3 a_b", "x**2 + 1"]
+SYN = [("ml_dest.txt", "peer [x](\nhttps://example.invalid/v\n) tail\n", [1, 2, 3], False),            # 여러 줄 목적지 (2 · 3 은 lspan 만)
+       ("ml_title.txt", "see [x](/u \"title\nstill title\nend\") done\n", [1, 2, 3], False),          # 여러 줄 제목 (2 · 3 은 lspan 만)
+       ("html_span.txt", "start <span\ntitle=\"x\"\ndata-k=\"y\">\nafter\n", [1, 2, 3], False),      # 줄 넘는 태그 (2 · 3 은 hspan 만)
+       ("html_comment.txt", "<!-- note\nmiddle line\n-->\nafter\n", [1, 2, 3], False),              # 줄 넘는 주석 (2 · 3 은 hspan 만)
+       ("html_open.txt", "note <b class=x\nmore words\n\nafter\n", [1, 2], False),                   # 안 닫힌 태그 — 빈 줄까지 (2 는 hspan 만)
+       ("em_star.txt", "alpha *beta\ngamma* delta\n", [1, 2], False),                                 # 줄 넘는 짝 강조 (empair 만)
+       ("em_under.txt", "alpha _beta\ngamma_ delta\n", [1, 2], False),
+       ("refdef.txt", "[ref]: https://example.invalid/x\n\nplain [bracket] text\nanother ] line\nopen [ only\nno brackets here\n", [1, 3, 4, 5], False),   # 3 · 4 · 5 는 대괄호 줄 규칙만
+       ("entity.txt", "x &amp; y\n", [1], False), ("backtick.txt", "run `cmd` now\n", [1], False),
+       ("eol_backslash.txt", "path C:\\dir\\\n", [1], False),                                         # 줄 끝 역슬래시 (FXB 의 $ 만)
+       ("t]:", "plain\n", [], True),                                                                  # 파일 이름만 (]: 뒤 줄 끝)
+       ("brackets_noref.txt", "plain [bracket] text\nanother ] line\nopen [ only\n", [], False),     # 음성 — 참조 정의가 없는 파일
+       ("clean.txt", "\n".join(CLEAN) + "\n", [], False)]                                           # 음성 — x02 의 깨끗한 줄을 한 파일에 (여러 줄 규칙)
+NEGS = ("brackets_noref.txt", "clean.txt")
+for n, t, want, nm in SYN:
+    with open(os.path.join(syn, n), "w", encoding="utf-8") as fh:
+        fh.write(t)
+for n, t, want, nm in SYN:
+    r = one("syn", os.path.join(syn, n), n)
+    if r is None:
+        continue
+    if r[1] != set(want) or bool(N2["flines"](n)) != nm:
+        print("SYNBAD %s 2 단계 %s · 이름 %s (정한 값 %s · %s)" % (n, sorted(r[1]), bool(N2["flines"](n)), want, nm))
+    if n in NEGS and r[3]:
+        print("NEG %s %s" % (n, r[3][:8]))
+    for x in want + (["이름"] if nm else []):
+        print("EXP %s:%s" % (n, x))
+print("SUM files=%(files)d lines=%(lines)d both=%(both)d only2=%(only2)d onlyt=%(onlyt)d miss=%(miss)d n2=%(n2)d" % c)
+print("END")
+X03
+)
+  printf '%s\n' "$o" > "$T/x03_out.txt"
+  cli=$("$PY3" -I -c "$RX" fmt "${PVX[@]}" "$F/syn" 0123456789abcdef0123456789abcdef01234567 db/raw/x)
+  while read -r _ e; do grep -qxF "  서식 $e" <<< "$cli" || miss="$miss [$e]"; done < <(grep '^EXP ' <<< "$o")
+  for e in brackets_noref.txt clean.txt; do ! grep -qF "  서식 $e:" <<< "$cli" || neg="$neg [$e]"; done
+  sum=$(grep '^SUM ' <<< "$o"); sum=${sum#SUM }
+  chk "x03 GT 반례 증거 $GTN 파일 (agy · Codex GT) — 파일마다 θ 서식 목록 ⊇ 2 단계 flines (줄 · 파일 이름 · 2 단계만 0 · 오류 0) · $sum" eval 'grep -qx END <<< "$o" && ! grep -qE "^(ERR|GTERR|ONLY2 gt|NAME2 gt) " <<< "$o" && [[ $sum == *" only2=0 "* ]]'
+  chk "x03 꾸민 사례 — 2 단계가 그 규칙으로만 띄우는 줄 (여러 줄 링크 목적지 · 제목 · 줄 넘는 태그 · 주석 · 안 닫힌 태그 · 줄 넘는 짝 강조 * · _ · 참조 정의가 있는 파일의 대괄호 줄 · &amp; · 백틱 · 줄 끝 역슬래시 · 파일 이름 t]:) 을 θ 도 띄움 — 진짜 fmt 화면의 파일:줄 26 칸까지${miss:+ — 빠짐:$miss}" eval 'grep -qx END <<< "$o" && ! grep -qE "^(ERR|SYNERR|SYNBAD|ONLY2 syn|NAME2 syn) " <<< "$o" && [ "$(grep -c "^EXP " <<< "$o")" = 26 ] && [ -z "$miss" ]'
+  chk "x03 음성 — 참조 정의가 없는 파일의 대괄호 줄 · 깨끗한 QE · UCX [gpu03:12345:0]: · PCIe · 시각 · UMA · 실행기 줄 (x02) 을 한 파일에 — 2 단계 · θ 다 안 띄움 (fmt 화면에도 없음)${neg:+ — 뜸:$neg}" eval 'grep -qx END <<< "$o" && ! grep -qE "^(ERR|NEG) " <<< "$o" && [ -z "$neg" ]'
+}
+x03b() {
+  local RX="" F=$T/x03b o
+  eval "$(sed -n "/^RX='/,/'\$/p" <<< "$FET")"
+  rm -rf "$F"; mkdir -p "$F"; printf '%s' "$RX" > "$F/rx.py"
+  o=$("$PY3" -I - "$S2DOC" "$F/rx.py" <<'X03B'
+import ast, sys
+doc, rxp = sys.argv[1:3]
+d = open(doc, encoding="utf-8").read().split("\n")
+a = [i for i, x in enumerate(d) if x.endswith("<<'PY' &&") and "rd.py" in x]
+b = [i for i in range(a[0] + 1, len(d)) if d[i] == "PY"] if len(a) == 1 else []
+s2 = "\n".join(d[a[0] + 1:b[0]]) if b else ""
+k = s2.find("\nmd, a = sys.argv")
+if k < 0:
+    print("2 단계 문서에서 rd.py 를 못 찾았다"); sys.exit(0)
+def top(src):
+    o = {}
+    for n in ast.parse(src).body:
+        if isinstance(n, ast.FunctionDef):
+            o.setdefault(n.name, []).append(n)
+        elif isinstance(n, ast.Assign):
+            for t in n.targets:
+                if isinstance(t, ast.Name):
+                    o.setdefault(t.id, []).append(n)
+    return o
+class Ren(ast.NodeTransformer):   # rd.py dest 의 PUN → PCT (rd.py 에서 PUN 과 PCT 는 같은 글 — 아래에서 봄 · RX 의 PUN 은 cm 이 쓰는 집합)
+    def visit_Name(self, n):
+        return ast.copy_location(ast.Name(id="PCT", ctx=n.ctx), n) if n.id == "PUN" else n
+rx = open(rxp, encoding="utf-8").read()
+A, B, bad = top(s2[:k]), top(rx), []
+if [ast.literal_eval(A[w][0].value) for w in ("PUN", "PCT") if len(A.get(w, [])) == 1] != [ast.literal_eval(A["PCT"][0].value)] * 2:
+    bad.append("rd.py 의 PUN · PCT 가 같은 글이 아니다")
+for w in ("FXN", "FXT", "FXB", "FXL", "FXD", "PCT", "EMR", "LCAP", "cws", "cpu", "dest", "empair", "hspan", "lspan", "flines"):
+    if len(A.get(w, [])) != 1 or len(B.get(w, [])) != 1:
+        bad.append("%s 정의 rd.py %d · RX %d" % (w, len(A.get(w, [])), len(B.get(w, []))))
+    elif ast.dump(Ren().visit(A[w][0]) if w == "dest" else A[w][0]) != ast.dump(B[w][0]):
+        bad.append("%s 다름" % w)
+if not any(isinstance(n, ast.Import) and "bisect" in [m.name for m in n.names] for n in ast.parse(rx).body):
+    bad.append("import bisect 없음")
+print(" · ".join(bad) or "OK")
+X03B
+)
+  chk "x03b 서식 규칙 코드 = 2 단계 rd.py 그대로 (AST — FXN · FXT · FXB · FXL · FXD · PCT · EMR · LCAP · cws · cpu · dest · empair · hspan · lspan · flines 가 RX 에 꼭 하나씩 · 다른 점은 dest 의 PUN → PCT 하나 (rd.py 의 PUN = PCT 같은 글) · 작은따옴표 \\x27 · 주석은 AST 밖) · import bisect${o:+ — $o}" eval '[ "$o" = OK ]'
+}
 CASES="k01 k02 k03 k04 k05 k06 k07 k08 k09 k10 k10b k10c k10d k11 k11b k12 k13 k13b k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 k40 k41 k42
 k43 k44 k44b k44c k44d k45 k46
 e01 e02 e03 e04 f01 f02 f02b f03 f03b f04 f05 f06 f07 f08 f09 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f21b f22 f23 f24 f25 f26 f27 f28 f29
@@ -2173,7 +2329,7 @@ k49 k49b k49c k49d k49e k49f k49g f80 f80b f80c f80d f80e f80f f80g f80h f81 f81
 k50 k50b k50c k50d k50e k50f k50g k51 f84 f84b f84c f84d f84e f84f f84h f84i f85 f85b f85c f85d f86 f87 f87b f87c f88 f88b f88c f89 f89b f90 f90b f90c f90d f90e f90f f90g f90h f90i f90j j38 j38b j38c s01
 f91 f91b f91c f91d f91e f91f f91g f91h f91i f91j f91k f91l f91m f92 f92b f92c f92c2 f92d f92d2 f92e f92f f92g f92h f92i f92j f92k k52 k52b k52c k52c2 k52d k52d3 k52d4 k52e k52f k52g k52h k52i k52j f93 f93b g01 g02
 f94 f94b f95 f95b f95c f95d f95e f95f f96 f96b f96c f96d f96e f96f k53 k53b k53c k53d f97 f97b f97c f97d f98 f98b k54 j39 p08 p01 p01b p01c p01d p01e p02 p02b p02c p03 p04 p04b p05 p05b p06 p07 p09
-j40 j40b j40c j40d j40e j40f j40g f93c f93d x02"
+j40 j40b j40c j40d j40e j40f j40g f93c f93d x02 x03 x03b"
 
 # ───────────────────────────── 변이 — 블록 (사례 함수) · 실행기 (FAILFAST selftest) · 핀 생성기 (selftest)
 grp() { [ -z "${MUT_ONLY:-}" ] || grep -qw -- "$1" <<< "$MUT_ONLY"; }
@@ -2650,21 +2806,34 @@ if [ "$MODE" = --mutate ]; then
     mut f94 FET '&& echo "→ push 블록 (§4-1) 앞에: ID=$ID DG=$DG" )' '&& git -C "$W" push -q --no-follow-tags origin "$V:refs/heads/$B" && echo "→ push 블록 (§4-1) 앞에: ID=$ID DG=$DG" )'
     mut f94 FET ' && { git -C "$W" update-ref "refs/gbthv1/collect/$ID" "$V" "" ||' ' && { true ||'
     mut f94 FET '        if b.endswith(".json"):' '        if False:'
-    mut x02 FET '    if FNA.search(t) or ' '    if '
-    mut x02 FET ' or FLT.search(t) or ' ' or '
-    mut x02 FET ' or "`" in t or ' ' or '
-    mut x02 FET ' or FBS.search(t) or ' ' or '
-    mut x02 FET ' or FLK.search(t) or ' ' or '
-    mut x02 FET ' or FDEF.fullmatch(t) or ' ' or '
-    mut x02 FET ' or html.unescape(t) != t:' ':'
-    mut x02 FET '    return max(n.values()) > 1' '    return False'
-    mut x02 FET '        if t[a] != "_" or not (0 < a and b < len(t) and t[a - 1].isalnum() and t[b].isalnum()):' '        if True:'
-    mut x02 FET ')))?[ \t]*")' ')))?.*")'
-    mut x02 FET 'FDEF = re.compile(r"(?:[ \t]*(?:>|[-+*][ \t]|[0-9]{1,9}[.)][ \t]))*' 'FDEF = re.compile(r"'
+    # GU-C (사용자 12-21 'θ 맞추고 GU'): 한 줄 규칙 변이는 옛 fl 대신 rd.py 그대로의 flines 를 겨눈다 — FXT 만 끄면 꺾쇠 걸침 (hspan) 이 · FXD 한 줄 자리만 끄면 정의 파일의 대괄호 줄 규칙이 같은 줄을 담아 같은 뜻이라 둘을 같이 끈다 (FXT 는 hspan 의 찾기까지 · FXD 는 정규식 자체) · 옛 FDEF 컨테이너 머리 변이는 규칙이 없어져 뺌 (FXD 는 줄 안 어디서나 찾는다 · 문서 §8)
+    mut x02 FET ' if FXN.search(x) or FXT.search(x) or ' ' if FXT.search(x) or '
+    mut x02 FET ' or FXT.search(x) or ' ' or ' '        m = FXT.search(t, i)' '        m = None'
+    mut x02 FET ' or "`" in x or ' ' or '
+    mut x02 FET ' or FXB.search(x) or ' ' or '
+    mut x02 FET ' or FXL.search(x) or ' ' or '
+    mut x02 FET 'FXD = re.compile("' 'FXD = re.compile("(?!)'
+    mut x02 FET ' or ("&" in x and html.unescape(x) != x))' ')'
+    mut x02 FET '    r |= empair(ls) | hspan(t) | lspan(ls)' '    r |= hspan(t) | lspan(ls)'
+    mut x02 FET 'rs.append((i,) + ((lf and (not rf or cpu(a)), rf and (not lf or cpu(b))) if k == "_" else (lf, rf)))' 'rs.append((i,) + (lf, rf))'
+    mut x02 FET '(?:$|(?:\"[^\"]*\"?|\x27[^\x27]*\x27?|\\([^()]*\\)?)[ \t]*$))")' '.*)")'
     mut x02 FET '    return ("\\" in t or "&" in t or ("]" in t and "(" in t)) and any(odd(s) for s in views(t))' '    return False'
-    mut x02 FET ' if n in hl or fl(ln) or lodd(ln)]' ' if n in hl or fl(ln)]'
-    mut x02 FET ' if n in hl or fl(ln) or lodd(ln)]' ' if n in hl or lodd(ln)]'
-    mut x02 FET '            l = ["이름"] if fl(b) or hz(b, pcs) else []' '            l = []'
+    mut x02 FET ' if n in hl or lodd(ln)]' ' if n in hl]'
+    mut x02 FET '            hl = set(flines(raw)) | set(hz(raw, pcs))' '            hl = set(hz(raw, pcs))'
+    mut x02 FET '            l = ["이름"] if flines(b) or hz(b, pcs) else []' '            l = []'
+    # GU-C: 2 단계 규칙을 옮긴 코드 — x03 (동작: 여러 줄 규칙 셋 · 참조 정의 파일의 대괄호 줄 (끔 · 늘 켬) · 안 닫힌 태그 · fmt 의 flines 부름 · 이름 · 줄 끝 역슬래시) · x03b (rd.py 와 같은 AST)
+    mut x03 FET '    r |= empair(ls) | hspan(t) | lspan(ls)' '    r |= hspan(t) | lspan(ls)'
+    mut x03 FET '    r |= empair(ls) | hspan(t) | lspan(ls)' '    r |= empair(ls) | lspan(ls)'
+    mut x03 FET '    r |= empair(ls) | hspan(t) | lspan(ls)' '    r |= empair(ls) | hspan(t)'
+    mut x03 FET '    if any(FXD.search(x) for x in ls):' '    if False:'
+    mut x03 FET '    if any(FXD.search(x) for x in ls):' '    if True:'
+    mut x03 FET '        e = pe if e < 0 else e' '        e = j + 1 if e < 0 else e'
+    mut x03 FET '            hl = set(flines(raw)) | set(hz(raw, pcs))' '            hl = set(hz(raw, pcs))'
+    mut x03 FET '            l = ["이름"] if flines(b) or hz(b, pcs) else []' '            l = ["이름"] if hz(b, pcs) else []'
+    mut x03 FET '|$)")' ')")'
+    mut x03b FET 'elif t[k] in "\"\x27":' 'elif t[k] in "\"":'
+    mut x03b FET 'x[i + 1] in PCT:' 'x[i + 1] in PUN:'
+    mut x03b FET '|\x27[^\x27]*\x27?|' '|'
     mut x02 FET '        for e in flat[:200]:' '        for e in flat:'
     mut f96 FET 'reg() { { [ ! -e "$1" ] && [ ! -L "$1" ]; } || { [ -f "$1" ] && [ ! -L "$1" ] && [ -r "$1" ]; }; }' 'reg() { { [ ! -e "$1" ] && [ ! -L "$1" ]; } || { [ ! -L "$1" ] && [ -r "$1" ]; }; }'
     mut f96b FET 'reg() { { [ ! -e "$1" ] && [ ! -L "$1" ]; } || { [ -f "$1" ] && [ ! -L "$1" ] && [ -r "$1" ]; }; }' 'reg() { { [ ! -e "$1" ] && [ ! -L "$1" ]; } || { [ -f "$1" ] && [ -r "$1" ]; }; }'
@@ -2907,7 +3076,7 @@ g29 제출 블록에 VOID 안 씀 ‖ PIN_CODE='{pin_code}'\n{void}\n{MARKS['sub
 g30 회수 블록에 VOID 안 씀 ‖ CK={b['ck']}\n{void}\n{MARKS['collect'][1]}") ‖ CK={b['ck']}\n{MARKS['collect'][1]}")
 g31 판정 블록에 VOID 안 씀 ‖ PIN_PATHS='{' '.join(b['code'])}'\n{void}\n{MARKS['judge'][1]}" ‖ PIN_PATHS='{' '.join(b['code'])}'\n{MARKS['judge'][1]}"
 g32 핀표에 무효 런 줄 안 씀 ‖ rows.append(f"| 무효 런 `{n}` | ‖ (f"| 무효 런 `{n}` |
-g33 결정 원장을 같은 키 검사 없이 읽음 (GS-B · GR P2-3 — proposed 다음 active 를 마지막 값으로) ‖ decs = json.load(open(p(DECISIONS_REL), encoding="utf-8"), object_pairs_hook=_nodup).get("decisions") or [] ‖ decs = json.load(open(p(DECISIONS_REL), encoding="utf-8")).get("decisions") or []
+g33 결정 원장을 같은 키 검사 없이 읽음 (GS-B · GR P2-3 — proposed 다음 active 를 마지막 값으로 · GU-C: GU-B V7 뒤 읽는 줄 dj = … 로 옮김) ‖ dj = json.load(open(p(DECISIONS_REL), encoding="utf-8"), object_pairs_hook=_nodup) ‖ dj = json.load(open(p(DECISIONS_REL), encoding="utf-8"))
 g34 무효 런 개정 status 를 앞자리로 (active_pending 받음) ‖ st.split(None, 1)[:1] == ["active"] ‖ st.startswith("active")
 g35 결정 statement 의 런 이름 개수 · 같음 안 봄 ‖ if names != [n] or shas != [h]: ‖ if shas != [h]:
 g36 결정 statement 의 64 자 16 진 개수 · 같음 안 봄 ‖ if names != [n] or shas != [h]: ‖ if names != [n]:
@@ -2915,9 +3084,9 @@ g37 결정당 한 쌍 대신 옛 '문장 어딘가에 있다' (짝 맞바꿈 받
 g38 런 이름 토큰 뒤 경계 끔 (GT-B · 이름 뒤 숫자 · 글자 받음) ‖ [0-9]{6}(?![0-9A-Za-z_])", re.I) ‖ [0-9]{6}", re.I)
 g39 런 이름 토큰 앞 경계 끔 (xgbthv1_… 받음) ‖ RUN_TOK = re.compile(r"(?<![0-9A-Za-z_])gbthv1_ ‖ RUN_TOK = re.compile(r"gbthv1_
 g40 런 이름 대소문자 무시 끔 (대문자 다른 이름을 안 셈) ‖ [0-9]{6}(?![0-9A-Za-z_])", re.I) ‖ [0-9]{6}(?![0-9A-Za-z_])")
-g41 64 자 16 진 토큰 앞 경계 끔 (65 자의 뒤 64 자 받음) ‖ HEX_TOK = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{64} ‖ HEX_TOK = re.compile(r"[0-9A-Fa-f]{64}
-g42 64 자 16 진 토큰 뒤 경계 끔 (65 자의 앞 64 자 받음) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z])") ‖ [0-9A-Fa-f]{64}")
-g43 대문자 64 자 16 진을 안 셈 (둘째 해시 놓침) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z])") ‖ [0-9a-f]{64}(?![0-9A-Za-z])")
+g41 64 자 16 진 토큰 앞 경계 끔 (65 자의 뒤 64 자 받음 · 경계 = 글자 · 숫자 · _ — GU-C: GU-B V7 뒤 글로 옮김) ‖ HEX_TOK = re.compile(r"(?<![0-9A-Za-z_])[0-9A-Fa-f]{64} ‖ HEX_TOK = re.compile(r"[0-9A-Fa-f]{64}
+g42 64 자 16 진 토큰 뒤 경계 끔 (65 자의 앞 64 자 받음 · 경계 = 글자 · 숫자 · _ — GU-C: GU-B V7 뒤 글로 옮김) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z_])") ‖ [0-9A-Fa-f]{64}")
+g43 대문자 64 자 16 진을 안 셈 (둘째 해시 놓침 · GU-C: GU-B V7 뒤 글로 옮김) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z_])") ‖ [0-9a-f]{64}(?![0-9A-Za-z_])")
 g44 런 이름을 소문자로 모아 세지 않음 (같은 이름 대문자 = 둘) ‖ names = sorted({x.lower() for x in RUN_TOK.findall(stmt)}) ‖ names = sorted(set(RUN_TOK.findall(stmt)))
 g45 봉인 sha256 을 소문자로 모아 세지 않음 (같은 해시 대문자 = 둘) ‖ shas = sorted({x.lower() for x in HEX_TOK.findall(stmt)}) ‖ shas = sorted(set(HEX_TOK.findall(stmt)))
 g46 '무효_런' 빈 목록 받음 (무효 런 요구가 조용히 사라짐) ‖ if len(rows) != 1: ‖ if len(rows) > 1:
