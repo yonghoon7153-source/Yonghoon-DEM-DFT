@@ -57,9 +57,13 @@ with sync_playwright() as w:
  p.locator('.quick input').fill('지역 공원 개선')
  assert not p.locator('.quick .seg button').count()
  tap('다음 · 청중 고르기')
- assert '준비를 닫으면 초기화' in p.locator('.quick').inner_text()
+ assert '이번 연습에만 적용' in p.locator('.quick').inner_text()
  tap('학회 리뷰어')
+ p.locator('dialog').get_by_text('어떻게 연습할까요?',exact=True).wait_for()
+ tap('취소')
  p.locator('.opening-cue .mascot[data-wardrobe="jacket"]').wait_for()
+ assert '지역 공원 개선' in p.locator('.picked').inner_text() and not p.locator('.scenario').count()
+ tap('바꾸기')
  assert not p.locator('#device-choices').is_checked()
  assert p.locator('.scenario input').input_value()=='지역 공원 개선'
  minutes=p.locator('.mission .meta').inner_text().split()[-1]

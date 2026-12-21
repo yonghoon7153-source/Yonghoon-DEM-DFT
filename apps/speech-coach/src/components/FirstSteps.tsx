@@ -38,8 +38,10 @@ export function FirstSteps({app, missionId, close}:{app:AppApi; missionId:string
   useEffect(()=>{if(next)heading.current?.focus()},[next]);
   function prepare(personaId?:string) {
     app.update(d=>({...d,flags:{...d.flags,"welcome:v2":true}}));
-    app.go({name:"live",missionId,reprise:personaId
-      ? {personaId,talkId:"topic",topic:topic.trim()} : undefined});
+    // 여기서 고른 주제와 청중은 다시 묻지 않는다. 연습 준비를 건너뛰고 측정 방식 창을 연다.
+    app.go(personaId
+      ? {name:"live",missionId,reprise:{personaId,talkId:"topic",topic:topic.trim()},devices:true}
+      : {name:"live",missionId});
   }
   return <ReviewDialog title="첫 연습" cancel={close} closeLabel="닫기">
     <div className="quick">
@@ -50,7 +52,7 @@ export function FirstSteps({app, missionId, close}:{app:AppApi; missionId:string
           setNext(false);
           requestAnimationFrame(()=>input.current?.focus());
         }}>주제 수정</button>
-        <p className="muted">청중을 고르면 연습 준비로 이어져요. 주제와 청중은 이번 연습에만 적용되고 준비를 닫으면 초기화돼요.</p>
+        <p className="muted">청중을 고르면 측정 방식만 정하고 바로 시작해요. 주제와 청중은 이번 연습에만 적용돼요.</p>
         <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
           <button key={personaId} onClick={()=>prepare(personaId)}>{a.name}</button>)}</div>
       </> : <>

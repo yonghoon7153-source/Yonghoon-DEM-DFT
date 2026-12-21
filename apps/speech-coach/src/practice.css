@@ -22,6 +22,8 @@
 }
 .screen-live .seg button { padding-inline:4px; word-break:keep-all; overflow-wrap:anywhere; }
 .audience .muted, .talk-options .muted { margin-top: 8px; }
+.picked { display: grid; gap: 2px; margin: 2px 0 0; overflow-wrap: anywhere; }
+.picked b { font-size: 1.05rem; }
 .opening-cue { margin: 8px 0 -4px; padding: 8px 9px 0; gap: 8px; border-radius: 15px; background: #e0f6f0; }
 .opening-cue .mascot { align-self: end; max-width: 33%; }
 .cue-copy { min-width:0; padding-bottom:8px; }

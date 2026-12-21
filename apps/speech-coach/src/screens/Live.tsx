@@ -34,6 +34,8 @@ type Phase = "setup" | "starting" | "failed" | "live" | "saving" | "manualDone" 
 export default function Live({ app, missionId, reprise, script, devices }: { app: AppApi; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean; devices?:boolean }) {
   const { data, update, go, today, reduced } = app;
   const [choosing,setChoosing]=useState(!!devices);
+  // 이미 고르고 온 주제와 청중은 한 줄로 보여 주고, ‘바꾸기’를 눌러야 고르는 칸을 편다.
+  const [picked,setPicked]=useState(!!devices && !!reprise);
   const [localOnly,setLocalOnly]=useState(false);
   const s = localOnly ? {...data.settings,voiceOn:false,sendFrames:false} : data.settings;
   const [phase, setPhase] = useState<Phase>("setup");
@@ -76,6 +78,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const attempt = useRef(0);
   const info = useRef<HTMLDivElement>(null);
   const setup = useRef<HTMLDivElement>(null);
+  const audience = useRef<HTMLHeadingElement>(null);
   const [manual, setManual] = useState(false);
   const [pauseReason, setPauseReason] = useState("");
   const [manualSeconds, setManualSeconds] = useState(0);
@@ -465,14 +468,21 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           </section>
         )}
         <section className="card audience">
-          <h2>들어 줄 사람</h2>
-          <div className="seg" role="group" aria-label="청중 선택">
+          <div className="audience-head">
+            <h2 tabIndex={-1} ref={audience}>들어 줄 사람</h2>
+            {picked && <button type="button" className="link" aria-label="주제와 청중 바꾸기" onClick={()=>{
+              setPicked(false);
+              requestAnimationFrame(()=>audience.current?.focus());
+            }}>바꾸기</button>}
+          </div>
+          {picked ? <p className="picked"><b>{persona.name}</b>{topic.trim() && <span>{topic.trim()}</span>}</p>
+          : <div className="seg" role="group" aria-label="청중 선택">
             {PERSONAS.map((p) => (
               <button key={p.id} className={p.id === personaId ? "on" : ""} aria-pressed={p.id === personaId} onClick={() => {if(personaId!==p.id)preparation.stop();setPersonaId(p.id)}}>
                 {research?p.name:GENERAL[p.id].name}
               </button>
             ))}
-          </div>
+          </div>}
           <p className="muted small">{persona.role}. {persona.style}</p>
           <div className="opening-cue">
             {!s.mascotHidden && <Mascot immediateOutfit afterLine={preparation.visible !== null && !preparation.pending && !preparation.speaking} outfit={prepOutfit} emotion={prepFace} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced} />}
@@ -488,7 +498,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             </div>
           </div>
         </section>
-        <section className="card scenario">
+        {!picked && <section className="card scenario">
           <h2>발표 상황</h2>
           <div className="seg" role="group" aria-label="발표 주제">
             {BUILTIN_TALKS.map((t) => (
@@ -506,7 +516,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             {LEVELS.map(x=><button className={level.id===x.id?"on":""} aria-pressed={level.id===x.id} key={x.id} onClick={()=>setDifficulty(x.id)}>{x.title}</button>)}
           </div>
           <p className="small muted" role="status">{level.note} · 발화가 쉴 때만 자동으로 질문해요. 수동 연습에서는 직접 질문을 받으세요.</p>
-        </section>
+        </section>}
         <section className="card talk-options" id="talk-options">
           <h2>대본과 핵심어</h2>
           <ScriptPad app={app} beginOpen={script} />
@@ -562,6 +572,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             <p id="local-note">카메라와 받아쓰기 없이 기기에서 측정해요. 미션도 이 방식으로 이룰 수 있는 것만 나와요. 이번 연습과 결과는 자막만 제공해요.</p>
             <button className="btn" aria-describedby="local-note" onClick={()=>choose(false,false)}>마이크만으로 시작</button>
           </section>
+          <button type="button" className="link" onClick={()=>{setChoosing(false);start(true)}}>수동 연습 · 기기 없이 시간과 질문만</button>
           {cam!==stt && <button className="btn" onClick={()=>choose(cam,stt)}>현재 선택으로 시작 · {cam?"카메라 통계":"받아쓰기 음성"} 전송 동의</button>}
           <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
         </ReviewDialog>}

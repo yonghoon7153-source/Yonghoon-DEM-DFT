@@ -16,7 +16,7 @@ with sync_playwright() as w:
  tap('오늘 연습 시작')
  p.locator('.quick input').fill('도서관 좌석 개선');p.locator('.quick').screenshot(path='step.png')
  tap("다음 · 청중 고르기")
- tap('학회 리뷰어');tap('수동 연습');p.locator('.live').wait_for();tap('끝내기');tap('저장하지 않고 홈으로')
+ tap('학회 리뷰어');tap('수동 연습 · 기기 없이 시간과 질문만');p.locator('.live').wait_for();tap('끝내기');tap('저장하지 않고 홈으로')
  print('first PASS')
  tap('연습');p.get_by_placeholder('예: 동네',exact=False).fill('도서관 좌석 개선')
  p.get_by_placeholder('예: 운영',exact=False).fill('좌석,개선')

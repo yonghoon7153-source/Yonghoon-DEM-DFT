@@ -312,7 +312,7 @@ body:has(.screen-home) {
 .prep-notes textarea {font:inherit;color:var(--ink);width:100%}
 .screen-live .mission-tools {grid-column:1/-1}
 .screen-live .mission-tools ul {margin:0;padding-left:1.3em}
-.screen-live .mission-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}
+.screen-live :is(.mission-head,.audience-head) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}
 .screen-live .mission .to-free {margin:0;font-size:.9rem}
 /* A sealed memory occupies the date slot, so it never pushes the start button down. */
 .screen-home .top .memory-notice {
