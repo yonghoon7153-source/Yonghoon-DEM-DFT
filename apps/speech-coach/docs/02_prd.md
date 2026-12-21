@@ -163,6 +163,7 @@
 | 화면 꺼짐 | 모바일 절전 | Screen Wake Lock API (`navigator.wakeLock`) 로 리허설 중 화면 유지 · 미지원 브라우저면 안내 문구 |
 | 백그라운드 / 다른 앱으로 전환 → 카메라 · 마이크 · 음성 인식 멈춤 | iOS · Android 공통 | `visibilitychange` 로 감지 → 세션 **일시정지** + 경과 시간 멈춤 + 돌아오면 '이어서' 버튼 · 멈춘 구간은 지표에서 뺌 |
 | iOS Safari 음성 인식 (webkitSpeechRecognition) 이 마이크 스트림과 동시에 불안정할 수 있음 · 홈 화면 PWA (standalone) 에서 동작 미확인 | 알려진 제약 (실기기 미검증) | 인식 끊김 → 자동 재시작 (최대 1 초 간격) · 계속 실패하면 '음성 인식 없음' 표기 후 나머지 지표 계속 · 권장 환경 = Android Chrome / 데스크톱 Chrome |
+| iPhone · iPad 에서 인식이 시작되면 다른 마이크 트랙이 꺼지거나, 첫 인식 뒤로는 결과가 안 옴 | [WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436) (열려 있음 · 우리 앱에서는 실기기 시험 T3 · T4 전) | 지금은 받아쓰기를 연 채로 둔다. T3 · T4 에서 재현되면 `src/lib/deviceGates.ts` 의 `liveSpeech` 를 false 로 바꾼다 → iPhone · iPad 는 마이크와 카메라로만 재고 안내 · 미션 · 설정 문구가 함께 바뀐다. 연습 뒤 녹음 파일로 받아쓰는 길은 아직 없다 (PC 리뷰 서버나 외부 API 중 무엇으로 할지는 재현된 뒤 정한다) |
 | 연속 인식이 일정 시간 뒤 스스로 끝남 (Chrome) | 브라우저 동작 | `onend` 에서 재시작 |
 | 브라우저가 기록을 지울 수 있음 (공간 부족 · iOS 는 7 일 넘게 안 연 사이트) | [MDN 저장소 정책](https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) · [WebKit](https://webkit.org/?p=14403) | 기록을 저장하는 버튼에서 `persist()` 요청 (처음 · 홈 화면 앱으로 처음 · 거절 7 일 뒤) → 답을 보고서와 기록 탭 '기록 지키기'에 표시 · JSON 내보내기 · 홈 화면 앱 안내 (`src/lib/keepRecords.ts`) |
 | iPhone 홈 화면 앱은 Safari 와 저장소가 따로 · 받아쓰기가 안 되거나 멈출 수 있음 · 내려받기 화면에서 못 돌아옴 | [WebKit 181849](https://bugs.webkit.org/show_bug.cgi?id=181849) · [321436](https://bugs.webkit.org/show_bug.cgi?id=321436) · [290847](https://bugs.webkit.org/show_bug.cgi?id=290847) (실기기 미검증) | 안내에 그대로 적음 · 내보내기는 공유 창을 먼저 씀 |

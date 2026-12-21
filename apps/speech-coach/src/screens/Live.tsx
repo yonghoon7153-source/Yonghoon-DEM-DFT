@@ -2,7 +2,7 @@ import { critiqueById } from "../data/kb.ts";
 import { practiceCopy } from "../data/homePractice.ts";
 import { PrepNotes } from "../components/PrepNotes.tsx";
 import ReviewDialog from "../components/ReviewDialog.tsx";
-import { missingNotice, usable, type Measurement } from "../lib/coachingChoice.ts";
+import { missingNotice, NO_SPEECH, speechCopy, speechOpen, usable, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 import { dialogueTurn, say, speaksCasually } from "../lib/dialogue.ts";
@@ -48,7 +48,8 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const [ownKw, setOwnKw] = useState<string>(() => {
     try { return localStorage.getItem("rehearsal-lab/own-kw") ?? ""; } catch { return ""; }
   });
-  const [stt,setStt]=useState(s.useStt);
+  const canHear = speechOpen(), words = speechCopy(canHear);
+  const [stt,setStt]=useState(s.useStt && canHear);
   const [cam, setCam] = useState(s.useCamera);
   const measures = usable({camera:cam, speech:stt});
   // 고른 방식으로 잴 수 없는 미션이면 준비 화면에서 바로 바꾼다. 기기를 다시 켜면 처음 미션으로 돌아온다.
@@ -213,7 +214,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
     const sn: Sensor = sensor.current ?? new Sensor({
       manual: withoutDevices,
       useCamera: options.camera,
-      useStt: options.speech,
+      useStt: options.speech && canHear,
       record: s.saveVideo,
       keywords,
       onTick: setSnap,
@@ -580,18 +581,20 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             {s.saveVideo ? " 허용한 영상이나 소리는 이 기기에 저장돼요. 설정에서 저장을 끌 수 있어요." : " 녹화와 녹음 저장은 꺼져 있어요."}
           </p>
           <p className="muted small">연습 흐름을 지키기 위해 설정은 연습을 닫은 뒤에 바꿀 수 있어요.</p>
-          <label className="switch"><input type="checkbox" checked={stt} aria-describedby="stt-info" onChange={e=>setStt(e.target.checked)}/><span>이번 연습에서 받아쓰기 사용</span></label>
-          <p id="stt-info" className="muted small">속도·군말·핵심어 분석에 사용해요. 브라우저가 Google·Apple 등으로 음성을 보낼 수 있어요.</p>
+          {canHear ? <>
+            <label className="switch"><input type="checkbox" checked={stt} aria-describedby="stt-info" onChange={e=>setStt(e.target.checked)}/><span>이번 연습에서 받아쓰기 사용</span></label>
+            <p id="stt-info" className="muted small">속도·군말·핵심어 분석에 사용해요. 브라우저가 Google·Apple 등으로 음성을 보낼 수 있어요.</p>
+          </> : <p className="muted small">{NO_SPEECH}</p>}
           <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="/terms/" target="_blank" rel="noopener">이용약관</a>
         </section>
         </div>
         {choosing && <ReviewDialog title="어떻게 연습할까요?" cancel={()=>setChoosing(false)}>
-          <p>처음 한 번 선택하면 카메라와 받아쓰기 기본값으로 기억해요. 설정의 녹화·권한에서 바꿀 수 있어요.</p>
+          <p>{words.remember} 설정의 녹화·권한에서 바꿀 수 있어요.</p>
           <p className="small">마이크를 사용해요. {s.saveVideo?"녹음·녹화는 기기에 저장돼요.":"녹음·녹화 파일은 저장하지 않아요."} 코치 목소리는 별도 선택이에요.</p>
           <section>
-            <h3>시선·말속도·군말까지 확인</h3>
-            <p id="full-note">카메라는 기기에서 분석해요. MediaPipe 사용·성능 통계는 Google로, 받아쓰기 음성은 브라우저에 따라 Google·Apple 등으로 전송될 수 있어요. 권한을 허용해도 인식 상태에 따라 결과가 달라져요.</p>
-            <button className="btn primary" aria-describedby="full-note" onClick={()=>choose(true,true)}>전체 코칭으로 시작 · 외부 전송 동의</button>
+            <h3>{words.full}</h3>
+            <p id="full-note">{words.fullNote}</p>
+            <button className="btn primary" aria-describedby="full-note" onClick={()=>choose(true,canHear)}>{words.fullStart}</button>
           </section>
           <section>
             <h3>소리 크기·멈춤·시간만 확인</h3>
@@ -599,7 +602,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             <button className="btn" aria-describedby="local-note" onClick={()=>choose(false,false)}>마이크만으로 시작</button>
           </section>
           <button type="button" className="link" onClick={()=>{setChoosing(false);start(true)}}>수동 연습 · 기기 없이 시간과 질문만</button>
-          {cam!==stt && <button className="btn" onClick={()=>choose(cam,stt)}>현재 선택으로 시작 · {cam?"카메라 통계":"받아쓰기 음성"} 전송 동의</button>}
+          {canHear && cam!==stt && <button className="btn" onClick={()=>choose(cam,stt)}>현재 선택으로 시작 · {cam?"카메라 통계":"받아쓰기 음성"} 전송 동의</button>}
           <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
         </ReviewDialog>}
         <section className="start-bar" aria-label="연습 시작">

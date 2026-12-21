@@ -13,6 +13,7 @@ import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
 import { load, wipe, type Settings as S, type AppData } from "../lib/store.ts";
 import { BACKUP, saveBackup } from "../lib/keepRecords.ts";
+import { NO_SPEECH, speechOpen } from "../lib/coachingChoice.ts";
 import DrivePanel from "../components/DrivePanel.tsx";
 import { resetDrive } from "../lib/drive.ts";
 import { clearVideos } from "../lib/videoStore.ts";
@@ -302,7 +303,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
 
       {sw("saveVideo",s.saveVideo?undefined:"새 녹화·녹음 파일은 남기지 않아요. 기존 파일은 유지돼요.")}
       {sw("useCamera")}
-      {sw("useStt")}
+      {speechOpen()?sw("useStt"):row("useStt",<><Caption k="useStt"/><Info k="useStt" help={NO_SPEECH}/></>)}
       {visible("useCamera")&&<p className="pref-explain small">측정을 시작할 때 마이크 권한을 요청해요. 카메라는 선택한 경우에만 요청해요. ‘수동 연습’은 권한이 필요 없어요.</p>}
 
       {row("speech",<>

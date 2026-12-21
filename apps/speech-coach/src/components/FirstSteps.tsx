@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ReviewDialog from "./ReviewDialog.tsx";
 import { GENERAL } from "../data/talks.ts";
+import { speechCopy } from "../lib/coachingChoice.ts";
 import type { AppApi } from "../App.tsx";
 
 export function SampleReport(){
@@ -24,7 +25,7 @@ function StorageNote() {
 export function PracticeGuide({close}:{close:()=>void}) {
   return <ReviewDialog title="연습 안내" cancel={close} closeLabel="닫기">
     <p>오늘의 미션은 ‘오늘 연습 시작’에서, 자유 연습은 아래 ‘연습’ 탭에서 시작해요.</p>
-    <p>말속도와 군말은 받아쓰기로, 시선은 카메라로 확인해요. 마이크와 카메라 없이 시간과 질문만 연습하려면 ‘수동 연습’을 눌러 주세요.</p>
+    <p>{speechCopy().guide} 마이크와 카메라 없이 시간과 질문만 연습하려면 ‘수동 연습’을 눌러 주세요.</p>
     <SampleReport/>
     <StorageNote/>
   </ReviewDialog>;

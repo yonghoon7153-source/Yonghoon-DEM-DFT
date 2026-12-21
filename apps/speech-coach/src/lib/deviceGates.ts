@@ -5,6 +5,9 @@
 export const IOS_OPEN = {
   /** 질문을 하은 목소리로 읽기. 멈춘 뒤 다시 이어지고(T1) 목소리 뒤에도 받아쓰기가 계속되면(T4) true. */
   spokenQuestions: false,
+  /** 연습 중 받아쓰기. 3분 동안 받아쓰기 · 음량 · 녹화가 함께 되고(T3) 코칭 목소리 뒤에도 이어지면(T4) 그대로 둔다.
+   *  둘 중 하나라도 끊기면 false. 그러면 iPhone · iPad 는 마이크와 카메라로만 연습하고, 안내 문구도 함께 바뀐다. */
+  liveSpeech: true,
 };
 
 type Device = { userAgent?: string; maxTouchPoints?: number };

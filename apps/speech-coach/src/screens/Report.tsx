@@ -75,7 +75,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   return joinLines(parts);
 }
 
-import { relatedTips, unavailable } from "../lib/coachingChoice.ts";
+import { relatedTips, speechCopy, speechOpen, unavailable } from "../lib/coachingChoice.ts";
 import { keepText } from "../lib/keepRecords.ts";
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
@@ -193,8 +193,10 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       {unavailable(rec).length>0 && <section className="card missing-metrics">
         <h2>왜 미측정인가요?</h2>
         {unavailable(rec).map(reason=><p key={reason}>{reason}</p>)}
-        <p>다음 연습 준비에서 카메라와 받아쓰기를 켜고 권한을 확인해 주세요. 설정의 녹화·권한에서 기본값도 바꿀 수 있어요.</p>
-        <button className="btn" onClick={()=>go({name:"live",reprise:{personaId:rec.personaId,talkId:rec.talkId,topic:rec.topic,difficulty:rec.difficulty},devices:true})}>다음 연습 측정 선택</button>
+        {(speechOpen() || !rec.measurement?.camera) && <>
+          <p>{speechCopy().retry} 설정의 녹화·권한에서 기본값도 바꿀 수 있어요.</p>
+          <button className="btn" onClick={()=>go({name:"live",reprise:{personaId:rec.personaId,talkId:rec.talkId,topic:rec.topic,difficulty:rec.difficulty},devices:true})}>다음 연습 측정 선택</button>
+        </>}
       </section>}
       <Comparison current={rec} history={data.sessions.slice(0,idx)} />
 
