@@ -184,6 +184,7 @@ _HEX64_RE = re.compile(r"^[0-9a-f]{64}\Z")
 _JOB_ID_RE = re.compile(r"^[0-9]{1,12}\Z")
 _REASON_RE = re.compile(r"^[A-Za-z0-9_.-]{1,80}\Z")
 _SITE_RE = re.compile(r"^(step|core_return|r2_return|observer|other:\w{1,80})\Z")
+EXCEPTION_TIMINGS = ("IN_STEP", "PRE_STEP", "POST_LOOP")   # v2.4 bundle 2: the arm runner's three exception places
 
 # Registration section 4-1 (dt = dt_CFL(c) x nu; nu is a power of two, so the product is exact).
 ARMS: tuple[dict[str, Any], ...] = (
@@ -771,8 +772,11 @@ def env_key(env: Any) -> dict[str, Any]:
 
 
 def _key_complete(k: Any) -> bool:
-    return isinstance(k, dict) and all(k.get(f) not in (None, "", []) for f in
-                                       ("python_version", "numpy_version", "blas_name", "blas_version", "blas_core", "cpu_model"))
+    """v2.4 bundle 2 (R3V23-P104, reopened R3T-P106): an environment key is complete only in its written form - exactly
+    the six fields, each a non-empty recorded string (the BLAS version a non-empty list of them), the same rule as the
+    --check stop line (env_key_problems).  A bool, a number, a list where a string belongs or an extra key is not the
+    record the arm writes, so two such keys are not 'the same environment twice' (Codex cpu_model=False)."""
+    return env_key_wellformed(k) and not env_key_problems(k)
 
 
 def r3_phases(dt: float) -> list[tuple[str, int, float, float, float]]:
@@ -1780,7 +1784,13 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
     v2.1: a row's step, phase step and node count are native ints (R3PA-P303).  An on_step failure recorded with its
     place (R3PA-P201) came after its phase's count and sum went up, so it loses at most the row of its own step:
     `lost_by_phase[p]` records explain at most that many missing rows of phase p (that phase's row sum is not
-    compared), and a phase with a kept row - or a dropped one - still has its maximum position."""
+    compared), and a phase with a kept row - or a dropped one - still has its maximum position.
+    v2.4 bundle 2 (R3V23-P105): each phase maximum is its own rows' - max_at_step = phase start + max_at_phase_step - 1,
+    and the first row of the largest w (strict >) holds the maximum, its phase step and step, K_before, W_b, node count
+    and ULP ratio (w / ulp(K_before) for a finite K_before > 0, else null; an overflow is null too).  Rows cut at the cap
+    bind what they still show (the maximum at a kept row = that row; at a later step = above every kept row of its
+    phase); a phase with a located on_step failure binds only 'not below any kept row'; a phase with a non-finite step
+    record (its row is not read) is not compared."""
     probs: list[str] = []
     rows = obs.get("positive_rows")
     if not isinstance(rows, list):
@@ -1799,6 +1809,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
     sums: dict[str, float] = {}
     counts: dict[str, int] = {}
     total = 0.0
+    prow: dict[str, list[tuple[Any, Any, dict[str, Any], list[float]]]] = {}   # v2.4 bundle 2: the rows read per phase
+    unread_ph: set[str] = set()
     for r in rows:
         if not isinstance(r, dict) or r.get("phase") not in bounds:
             probs.append("ROW_PHASE")
@@ -1816,10 +1828,12 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
         elif s is not None and s != lo + sp - 1:
             probs.append("ROW_STEP_PHASE_MISMATCH")
         if s in skip:
+            unread_ph.add(r["phase"])
             continue
         vals = [_fin(r.get(k)) for k in ("j_bn", "j_bt", "k_before", "k_after", "w_b", "w_blade")]
         if any(v is None for v in vals):
             probs.append("ROW_VALUE_TYPE")
+            unread_ph.add(r["phase"])
             continue
         j_bn, j_bt, kb, ka, wb, wv = vals
         w_b2 = cm.blade_work_step(j_bn, j_bt, vx, vy)
@@ -1833,6 +1847,8 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
         sums[r["phase"]] = sums.get(r["phase"], 0.0) + wv
         counts[r["phase"]] = counts.get(r["phase"], 0) + 1
         total += wv
+        prow.setdefault(r["phase"], []).append((s, sp, r, vals))
+    last_kept = max((x for x in (_int(r.get("step")) for r in rows if isinstance(r, dict)) if x is not None), default=None)
     per_counts: dict[str, int] = {}
     for name, st in per.items():
         if not isinstance(st, dict):
@@ -1875,7 +1891,54 @@ def row_problems(obs: dict[str, Any], phases: list[Any], *, skip_steps: set[int]
                 probs.append("ROW_MAX_POSITION_MISSING")
         elif _int(at) is None or not 1 <= int(at) <= n:
             probs.append("ROW_MAX_POSITION_RANGE")
+        probs.extend(_row_max_problems(st, k, bounds[name][0], prow.get(name, []), last_kept, dropped,
+                                       lost=name in lost_ph, unread=name in skp or name in unread_ph))
     return sorted(set(probs), key=probs.index)
+
+
+def _row_is_max(st: dict[str, Any], x: tuple[Any, Any, dict[str, Any], list[float]]) -> bool:
+    """v2.4 bundle 2 (R3V23-P105): the phase maximum's fields = this row's (the observer writes both in one pass)."""
+    s, sp, r, vals = x
+    kb, wb, w = vals[2], vals[4], vals[5]
+    ulp = None
+    if math.isfinite(kb) and kb > 0.0:
+        u = w / math.ulp(kb)
+        ulp = u if math.isfinite(u) else None   # an overflowed ratio is stored null (with its observer record)
+    nm = _counter(st.get("n_mass_nodes_at_max"))
+    return bool(_bit_eq(st.get("max_w_blade_positive"), w) and _int(st.get("max_at_phase_step")) == sp
+                and _int(st.get("max_at_step")) == s and _bit_eq(st.get("k_before_at_max"), kb)
+                and _bit_eq(st.get("w_b_at_max"), wb) and nm is not None and nm == _counter(r.get("n_mass_nodes"))
+                and _bit_eq(st.get("ulp_ratio_at_max"), ulp))
+
+
+def _row_max_problems(st: dict[str, Any], k: int, lo: int, mine: list[Any], last_kept: int | None, dropped: int | None,
+                      *, lost: bool, unread: bool) -> list[str]:
+    """v2.4 bundle 2 (R3V23-P105): one phase's maximum <-> its position and its own positive rows (row_problems)."""
+    out: list[str] = []
+    at, ms = st.get("max_at_phase_step"), st.get("max_at_step")
+    if not lost and ((at is None) != (ms is None) or (at is not None and (
+            _int(at) is None or _int(ms) is None or _int(ms) != lo + _int(at) - 1))):
+        out.append("ROW_MAX_POSITION_MISMATCH")
+    if k < 1 or at is None or unread or dropped is None:
+        return out
+    mx = _fin(st.get("max_w_blade_positive"))
+    if lost:
+        if st.get("max_w_blade_positive") is not None and not (mx is not None and all(mx >= x[3][5] for x in mine)):
+            out.append("ROW_MAX_ROW_MISMATCH")
+        return out
+    best = None
+    for x in mine:
+        if best is None or x[3][5] > best[3][5]:
+            best = x
+    if dropped == 0:
+        if len(mine) == k and not (best is not None and _row_is_max(st, best)):
+            out.append("ROW_MAX_ROW_MISMATCH")
+    elif _int(ms) is not None and last_kept is not None and _int(ms) <= last_kept:
+        if not (best is not None and _row_is_max(st, best)):   # the maximum's row was kept: it is the first largest
+            out.append("ROW_MAX_ROW_MISMATCH")
+    elif not (mx is not None and all(mx > x[3][5] for x in mine)):   # a dropped later row replaced every kept one
+        out.append("ROW_MAX_ROW_MISMATCH")
+    return out
 
 
 def receipt_row_problems(receipt: dict[str, Any], derived: Any = frozenset()) -> list[str]:
@@ -2036,11 +2099,17 @@ def identity_complete(ident: Any) -> bool:
             return False
         if nf.get("kind") not in NONFINITE_KINDS:
             return False
-        if nf.get("site") == "step":
-            if not (isinstance(nf.get("phase"), str) and nf.get("phase") and _int(nf.get("phase_step")) is not None
-                    and _int(nf.get("step")) is not None):
+        # v2.4 bundle 2 (R3V23-P104): only the written forms - a site of the pattern, the source's own reason, a step
+        # place of native ints >= 1 (never a bool, 0 or an integral float)
+        site = nf.get("site")
+        if not _SITE_RE.match(site):
+            return False
+        if site == "step":
+            if not (nf.get("reason") == "NONFINITE_STEP_VALUE" and isinstance(nf.get("phase"), str) and nf.get("phase")
+                    and _counter(nf.get("phase_step")) not in (None, 0) and _counter(nf.get("step")) not in (None, 0)):
                 return False
-        elif nf.get("phase") != "AT_RETURN":
+        elif not (nf.get("phase") == "AT_RETURN" and nf.get("phase_step") is None and nf.get("step") is None
+                  and nf.get("reason") == _source_reason(site)):
             return False
     ex = ident.get("exception")
     if ex is not None:
@@ -2048,11 +2117,15 @@ def identity_complete(ident: Any) -> bool:
             return False
         if not all(isinstance(ex.get(k), str) and ex.get(k) for k in ("type", "first_repo_module", "timing")):
             return False
-        if _int(ex.get("first_repo_line")) is None:
+        # v2.4 bundle 2 (R3V23-P104): a repo line is a native int >= 1; the timing one of the three the arm runner
+        # writes; inside a step: a phase name, a phase step >= 1 and steps done >= 0 as native ints
+        if _counter(ex.get("first_repo_line")) in (None, 0):
+            return False
+        if ex.get("timing") not in EXCEPTION_TIMINGS:
             return False
         if ex.get("timing") == "IN_STEP" and not (isinstance(ex.get("phase"), str) and ex.get("phase")
-                                                  and _int(ex.get("phase_step")) is not None
-                                                  and _int(ex.get("steps_done")) is not None):
+                                                  and _counter(ex.get("phase_step")) not in (None, 0)
+                                                  and _counter(ex.get("steps_done")) is not None):
             return False
     return nf is not None or ex is not None
 
@@ -2076,8 +2149,16 @@ def identity_gate(ident: Any) -> str:
     return "L"
 
 
+def _source_reason(site: Any) -> str:
+    """v2.4 bundle 2 (R3V23-P104): the reason each source writes - the observer's report walk NONFINITE_OBSERVER (run_r3_arm),
+    every sanitizer site (core · r2 · other) NONFINITE_AT_RETURN (SanitizeRecorder; step values: NONFINITE_STEP_VALUE)."""
+    return "NONFINITE_OBSERVER" if site == "observer" else "NONFINITE_AT_RETURN"
+
+
 def nonfinite_record_ok(r: Any) -> bool:
-    """Pre-sanitize record form (R3T-P106: a record without its kind / place is not repeat evidence)."""
+    """Pre-sanitize record form (R3T-P106: a record without its kind / place is not repeat evidence).
+    v2.4 bundle 2 (R3V23-P104): each source with its own reason (an observer record with the return reason, or a return
+    record with the observer's, is not a record the arm writes)."""
     if not isinstance(r, dict) or set(r) != {"reason", "site", "path", "phase", "phase_step", "step", "kind"}:
         return False
     site = r.get("site")
@@ -2088,12 +2169,123 @@ def nonfinite_record_ok(r: Any) -> bool:
     if site == "step":
         return bool(r.get("reason") == "NONFINITE_STEP_VALUE" and isinstance(r.get("phase"), str) and r.get("phase")
                     and _counter(r.get("phase_step")) not in (None, 0) and _counter(r.get("step")) not in (None, 0))
-    return bool(r.get("reason") in ("NONFINITE_AT_RETURN", "NONFINITE_OBSERVER") and r.get("phase") == "AT_RETURN"
+    return bool(r.get("reason") == _source_reason(site) and r.get("phase") == "AT_RETURN"
                 and r.get("phase_step") is None and r.get("step") is None)
 
 
 # v2.1 (R3PA-P101): the six places the observer reads in one projection call (registration section 6-4 '읽는 자리')
 STEP_RECORD_FIELDS = ("K_before", "K_after", "j_bn", "j_bt", "W_b", "w_blade")
+# v2.4 bundle 2 (R3V23-P104): the order the observer writes one call's records (on_step: j_bn · j_bt · K_before · K_after
+# in its record loop, then W_b, then w_blade)
+_STEP_FIELD_ORDER = {"j_bn": 0, "j_bt": 1, "K_before": 2, "K_after": 3, "W_b": 4, "w_blade": 5}
+# v2.4 bundle 2 (R3V23-P104): r2's own top-level return keys = the frozen r2 module's res_out.update(...) keys and the keys
+# of compute_pinched_subset_and_lambdas' returned dict (run_stage3b_r2_cluster_arm L604-629).  r2's sanitizer call
+# (site r2_return) re-sanitizes a copy of the core's already sanitized result, so it can find a non-finite value only
+# there; every other top-level key is the core's (site core_return).  The test module derives the same set by AST.
+R2_OWN_TOP_KEYS = frozenset({
+    "posthoc_amendment", "amendment_id", "y_blade0", "y_b_end_r2", "y_rel_end_r2", "L_c_jn_per_disk_raw",
+    "L_c_jn_total_raw", "n_pos_am_nodes_dwell_end_per_disk", "n_distinct_am_dir_dwell_end_per_disk",
+    "L_c_jn_corrected_per_disk", "ke_apic_release_start_per_disk", "ke_release_start_sum_consistent",
+    "blade_projection_diag", "dwell_second_half_diag", "L_c_jn_corrected_total", "pinched_disk_ids_dwell_end",
+    "n_pinched_dwell_end", "u_el_total_release_start_cluster", "u_el_pinched_release_start", "ke_pinched_release_start",
+    "ke_over_e_tot_pinched_release_start", "Lambda_jn_pinched_el", "Lambda_theta_pinched_el",
+})
+
+
+def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]) -> list[str]:
+    """v2.4 bundle 2 (R3V23-P104; reopened R3T-P105 · P106, the rest of R3PA-P101 · R3RC-P101): well-formed records in the
+    arm's real write form only (run_r3_arm: observer step records, then the sanitizer's, then the report walk).
+
+    Step records: each (step, field) once, in the observer's order (steps ascending; one call j_bn · j_bt · K_before ·
+    K_after · W_b · w_blade).  Return records: each path once; the core's sanitizer before r2's (r2 runs after the core
+    returned); the core's only at the core's top-level keys, r2's only at its own (R2_OWN_TOP_KEYS).  Observer records:
+    each leaf once.  An exception inside a step (IN_STEP) ends the core before its return sanitizer (no core / r2 return
+    record), after at most steps_done projection calls (observer calls <= steps_done; no step record after it).  A
+    POST_LOOP / PRE_STEP receipt may carry return records (the core can return before a late exception).  The exception
+    place itself is not checked against the schedule here (identity_complete decides whether it is repeat evidence)."""
+    probs: list[str] = []
+    ex = receipt.get("exception") if isinstance(receipt.get("exception"), dict) else None
+    in_step = ex is not None and ex.get("timing") == "IN_STEP"
+    sd = _counter(ex.get("steps_done")) if in_step else None
+    prev_key: tuple[int, int] | None = None
+    seen_step: set[tuple[int, int]] = set()
+    seen_obs: set[Any] = set()
+    seen_ret: set[Any] = set()
+    r2_seen = False
+    for r in recs:
+        site, path = r.get("site"), r.get("path")
+        if site == "step":
+            st, idx = _counter(r.get("step")), _STEP_FIELD_ORDER.get(path)
+            if st is None or idx is None:
+                continue   # STEP_FIELD / STEP_PLACE report these
+            key = (st, idx)
+            if key in seen_step:
+                probs.append("STEP_RECORD_DUPLICATE")
+            elif prev_key is not None and key < prev_key:
+                probs.append("STEP_RECORD_ORDER")
+            seen_step.add(key)
+            prev_key = key
+            if sd is not None and st > sd:
+                probs.append("STEP_RECORD_AFTER_STEPS_DONE")
+        elif site == "observer":
+            if path in seen_obs:
+                probs.append("OBSERVER_RECORD_DUPLICATE")
+            seen_obs.add(path)
+        elif site in ("core_return", "r2_return"):
+            if path in seen_ret:
+                probs.append("RETURN_RECORD_DUPLICATE")
+            seen_ret.add(path)
+            if site == "r2_return":
+                r2_seen = True
+            elif r2_seen:
+                probs.append("RETURN_RECORD_ORDER")
+            own = _top(str(path)) in R2_OWN_TOP_KEYS
+            if site == "core_return" and own:
+                probs.append("CORE_RETURN_RECORD_AT_R2_KEY")
+            elif site == "r2_return" and not own:
+                probs.append("R2_RETURN_RECORD_AT_CORE_KEY")
+            if in_step:
+                probs.append("RETURN_RECORD_BEFORE_RETURN")
+    obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else None
+    calls = _counter(obs.get("real_projection_calls")) if obs is not None else None
+    if sd is not None and calls is not None and calls > sd:
+        probs.append("EXCEPTION_STEPS_DONE_BELOW_OBSERVER_CALLS")
+    return sorted(set(probs), key=probs.index)
+
+
+def step_kind_problems(placed: list[tuple[int, str, Any]]) -> list[str]:
+    """v2.4 bundle 2 (R3V23-P103): one call's non-finite values keep their arithmetic - W_b = j_bt vx - j_bn vy is NaN when
+    a j is NaN, and w_blade = (K_after - K_before) - W_b is NaN when any operand is NaN (a NaN operand never gives
+    +-inf).  Read on every placed step (also a cut or failed call: the records it did write are real values)."""
+    by_step: dict[int, dict[str, set[Any]]] = {}
+    for st, path, kind in placed:
+        by_step.setdefault(st, {}).setdefault(path, set()).add(kind)
+    probs: list[str] = []
+    for kinds in by_step.values():
+        j_nan = any("nan" in kinds.get(f, ()) for f in ("j_bn", "j_bt"))
+        if j_nan and kinds.get("W_b", set()) - {"nan"}:
+            probs.append("STEP_CHAIN_KIND")
+        if any("nan" in kinds.get(f, ()) for f in ("j_bn", "j_bt", "K_before", "K_after", "W_b")) \
+                and kinds.get("w_blade", set()) - {"nan"}:
+            probs.append("STEP_CHAIN_KIND")
+    return probs
+
+
+# v2.4 bundle 2 (R3V23-P103): the kinds the observer's own arithmetic can leave at a report leaf.  A maximum, a positive
+# sum, the ULP ratio and the L-B ratio only grow from finite starts by a strict > or a += of positive values (never NaN,
+# never -inf: NaN > x is false, la_b_ratio returns NaN only for a w it does not compare); K_before / W_b at a maximum are
+# operands of a w > 0 (w = (K_after - K_before) - W_b is +inf only for K_before = -inf or W_b = -inf); the observed
+# positive sum adds max(w, 0) (max(NaN, 0) = NaN, max(-inf, 0) = 0).  Other leaves (loads, windows, series, rows): any.
+_OBS_KIND_PHASE = {"max_jbn": ("+inf",), "sum_w_blade_positive": ("+inf",), "max_w_blade_positive": ("+inf",),
+                   "ulp_ratio_at_max": ("+inf",), "k_before_at_max": ("-inf",), "w_b_at_max": ("-inf",)}
+_OBS_KIND_TOP = {"sum_pos_blade_observed": ("nan", "+inf"), "ratio_max_b": ("+inf",)}
+
+
+def observer_kind_possible(path: Any, kind: Any) -> bool:
+    if path in _OBS_KIND_TOP:
+        return kind in _OBS_KIND_TOP[path]
+    m = _OBS_PHASE_LEAF_RE.fullmatch(path) if isinstance(path, str) else None
+    return kind in _OBS_KIND_PHASE[m.group(2)] if m else True
 
 
 def _null_leaves(obj: Any) -> set[str]:
@@ -2245,6 +2437,11 @@ def step_chain_problems(placed: list[tuple[int, str, Any]], cut: int | None, obs
     ls = core.get("ledger_summary") if (core is not None and isinstance(core.get("ledger_summary"), dict)) else None
     if hits and ls is not None and any(ls.get(k) is not None for k in KERNEL_BLADE_SUMS):
         probs.append("W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE")
+    # v2.4 bundle 2 (R3V23-P103): a w_blade -inf leaves the positive sums finite (max(-inf, 0) = 0), but the kernel's
+    # w_proj = w_se_se + w_st1 + w_blade + w_st2 is then -inf or NaN and cum_D_c += -w_proj stays non-finite from that
+    # step on (3B L1460-1462 · L1493; a later finite step never brings it back)
+    if ls is not None and ls.get("cum_D_c") is not None and any(p == "w_blade" and k == "-inf" for _s, p, k in placed):
+        probs.append("W_BLADE_NEG_INF_BUT_CUM_D_C_FINITE")
     return probs
 
 
@@ -2358,14 +2555,17 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
             elif unseparated_disk_leaf(core, path):
                 probs.append("RETURN_RECORD_AT_UNSEPARATED_DISK_LEAF")   # v2.3 (R3R2-P202 i)
         elif site == "observer":
+            # v2.3 (R3R2-P201): the cut call's own maximum update may stop after K_before_at_max
+            cut_ok = path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False)
             if path not in obs_nulls:
                 probs.append("OBSERVER_VALUE_NOT_NULL")
-            elif path in cut_leaves and observer_leaf_can_be_nonfinite(obs, path, phases, False):
-                pass   # v2.3 (R3R2-P201): the cut call's own maximum update may stop after K_before_at_max
-            elif not observer_leaf_can_be_nonfinite(obs, path, phases, clean):   # v2.2 (N1 iii)
+            elif not (cut_ok or observer_leaf_can_be_nonfinite(obs, path, phases, clean)):   # v2.2 (N1 iii)
                 probs.append("OBSERVER_RECORD_AT_NON_VALUE_LEAF")
+            elif not observer_kind_possible(path, r.get("kind")):   # v2.4 bundle 2 (R3V23-P103)
+                probs.append("OBSERVER_RECORD_KIND_IMPOSSIBLE")
         else:
             probs.append("SITE_NOT_AN_ARM_SANITIZER")
+    probs.extend(step_kind_problems(placed))   # v2.4 bundle 2 (R3V23-P103): before any waiver
     if sig_step is not None:
         # v2.3 (R3R2-P201): the call a signal cut may hold any prefix of its chain - never j with w_blade and no W_b
         at = {p for st, p, _k in placed if st == sig_step}
@@ -2641,6 +2841,41 @@ def observer_int_problems(obs: dict[str, Any]) -> list[str]:
     return out
 
 
+# v2.4 bundle 2 (R3V23-P105): the window loads the observer writes twice from one dict (report: loads_observed P_bar_* and
+# pinch_window.*.max_mean both read max_p_blade_window_mean_over_sy of the same window stats)
+_TWIN_WINDOWS = (("W", "P_bar_W"), ("W_half", "P_bar_W_half"), ("W_double", "P_bar_W_double"))
+
+
+def observer_twin_problems(obs: dict[str, Any], recs: list[dict[str, Any]], receipt: dict[str, Any]) -> list[str]:
+    """v2.4 bundle 2 (R3V23-P105, Codex records.py): the two copies of one window's maximum mean are one value - both
+    numbers and bit-equal, or both null with records of the same kinds (one null copy, a value one ulp apart, or two
+    null copies with different record kinds is not a report the observer writes).  The kind comparison needs the whole
+    record list (nonfinite_dropped = 0: the report's records come last and the cap may cut between the copies).  A
+    report without the window block (older stand-in reports) is not compared."""
+    pw = obs.get("pinch_window")
+    if not isinstance(pw, dict):
+        return []
+    lo = obs.get("loads_observed") if isinstance(obs.get("loads_observed"), dict) else {}
+    kinds: dict[str, set[Any]] = {}
+    for r in recs:
+        if r.get("site") == "observer":
+            kinds.setdefault(str(r.get("path")), set()).add(r.get("kind"))
+    whole = _counter(receipt.get("nonfinite_dropped", 0)) == 0
+    out: list[str] = []
+    for w, q in _TWIN_WINDOWS:
+        ent = pw.get(w)
+        if not isinstance(ent, dict) or "max_mean" not in ent:
+            continue
+        a, b = lo.get(q), ent.get("max_mean")
+        if a is None and b is None:
+            ka, kb = kinds.get(f"loads_observed.{q}", set()), kinds.get(f"pinch_window.{w}.max_mean", set())
+            if whole and (ka or kb) and ka != kb:
+                out.append(f"OBSERVER_DUPLICATE_FIELD:{w}")
+        elif not (_is_num(a) and _is_num(b) and _bit_eq(a, b)):
+            out.append(f"OBSERVER_DUPLICATE_FIELD:{w}")
+    return out
+
+
 def _load_value_ok(core: dict[str, Any], lo: dict[str, Any], q: str, nf_top: set[str], obs_nf: set[str], early: Any) -> bool:
     """A load cell may be excused as derived only when it is present and a number, or null with its cause on record
     (pre-sanitize record or a confirmed early stop) - a missing key, a string or a bool is a record defect (R3T-P101)."""
@@ -2747,9 +2982,14 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     recs = [r for r in raw_recs if isinstance(r, dict)] if isinstance(raw_recs, list) else []
     if not isinstance(raw_recs, list) or len(recs) != len(raw_recs) or not all(nonfinite_record_ok(r) for r in recs):
         tool.append("NONFINITE_RECORD_INVALID")
+    ok_recs = [r for r in recs if nonfinite_record_ok(r)]
     # v2.1 (R3PA-P101): a well-formed record must also agree with this receipt (step place · stored null · site)
-    for code in record_receipt_problems(rec, [r for r in recs if nonfinite_record_ok(r)], phases):
+    for code in record_receipt_problems(rec, ok_recs, phases):
         tool.append(f"NONFINITE_RECORD_CONTRADICTS_RECEIPT:{code}")
+    # v2.4 bundle 2 (R3V23-P104 · R3T-P105 · P106): the list in the arm's real write form (each record once, in the
+    # observer's / sanitizers' order, each return source at its own keys, nothing after the step an exception cut)
+    for code in record_identity_problems(rec, ok_recs):
+        tool.append(f"NONFINITE_RECORD_IDENTITY:{code}")
     if _counter(rec.get("nonfinite_dropped", 0)) is None:
         tool.append("NONFINITE_DROPPED_INVALID")
     if recs:
@@ -2806,6 +3046,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         if not xf_ok:
             tool.append("EXTRA_CALL_FAILURES_INVALID")
         tool.extend(observer_int_problems(obs))   # v2.2 (N5)
+        tool.extend(observer_twin_problems(obs, ok_recs, rec))   # v2.4 bundle 2 (R3V23-P105)
 
     if core is None:
         if ex is None and not (isinstance(status, str) and status.startswith("EXCEPTION:")):
