@@ -1,0 +1,48 @@
+== claim (v4 sec 14-1 last line): same text as v3 for
+   sec 3 (except 3-1 rho line), 4-2, 4-3, 6-1, 8-4, 9 table, 11-1, 11-2
+v3 vs v4 sec 3-2 body: SAME  (a 12 lines 9914f31c6424 | b 12 lines 9914f31c6424)
+v3 vs v4 sec 3-3 body: SAME  (a 10 lines 999dd60d603f | b 10 lines 999dd60d603f)
+v3 vs v4 sec 4-2 body: SAME  (a 3 lines f09c0d6befd5 | b 3 lines f09c0d6befd5)
+v3 vs v4 sec 4-3 body: SAME  (a 3 lines 4c2e25926555 | b 3 lines 4c2e25926555)
+v3 vs v4 sec 6-1 body: SAME  (a 5 lines 44cb16fa769f | b 5 lines 44cb16fa769f)
+v3 vs v4 sec 8-4 body: SAME  (a 11 lines d0d12288ecda | b 11 lines d0d12288ecda)
+v3 vs v4 sec 11-1 body: SAME  (a 20 lines b23fca9f587b | b 20 lines b23fca9f587b)
+v3 vs v4 sec 11-2 body: SAME  (a 16 lines 4154b0af1328 | b 16 lines 4154b0af1328)
+v3 vs v4 sec 3 own body: SAME  (a 1 lines e3b0c44298fc | b 1 lines e3b0c44298fc)
+v3 vs v4 sec 3-1 body (rho line expected to differ): DIFF  (a 5 lines 7005e83ec690 | b 5 lines ed3fbca3da35)
+   @@ -1 +1 @@
+   -- 결정 탄성 E 22.06 GPa · ν 0.356 (우리 DFT 정본 · 연화 0) · R 0.5 µm 단분산 · ρ 1.64 (랩 표준 · 관성 · dt 에만).
+   +- 결정 탄성 E 22.06 GPa · ν 0.356 (우리 DFT 정본 · 연화 0) · R 0.5 µm 단분산 · ρ 1.64 (랩 표준 · 관성 · dt · 법선 감쇠 η_n (§8-1) 에만 [v4 · H11]).
+v3 vs v4 sec 9 table rows: SAME  (a 7 lines f8a96663a67c | b 7 lines f8a96663a67c)
+
+== claim (v4 sec 14-2 title): '14-2 = v3 sec 14 as is'
+v3 sec 14 body vs v4 sec 14-2 body: SAME  (a 26 lines 3052c2382d13 | b 26 lines 3052c2382d13)
+
+== claim (v4 sec 6-2 role line): table / area-basis / ledger / E_eff lines
+   same text as v2; v4 adds only the cut-plane reference-set line
+v2 sec 6-2 body vs v4 sec 6-2 body (v4 role line dropped): DIFF  (a 18 lines 2da5f0d65b5c | b 20 lines 236e2c6e4db1)
+   @@ -0,0 +1 @@
+   +
+   @@ -15,0 +17 @@
+   +  - [v4 · Codex P203 · O7 권고] 절단면의 참조 집합 = S6 시작 생존 결합 (G7 의 손상 분모와 같은 집합) 가운데 그 경계를 가로지르는 원래 결합 · 경계를 가로지르는 미결합 이웃 면 (S4 · S5 에서 끊긴 면 포함) = F_n = 0 행으로 넣고 수를 따로 · 투영 중첩 (Σ A \|n_z\| > A_proj) = 표지만 달고 빼지 않는다.
+
+== claim (v4 sec 11-1 title): v2 sec 11 as is, only Q12 machine name dropped
+v2 sec 11 own body vs v4 sec 11-1 body: DIFF  (a 20 lines 30cf55beb0cb | b 20 lines b23fca9f587b)
+   @@ -15 +15 @@
+   -| Q12 | 기계 | hit2 (빌드 확인 뒤) · 대안 ibb cpu-60 |
+   +| Q12 | 기계 | v2 §11 Q12 그대로 (기계 이름은 이 판에 옮기지 않는다 · 서버 이름 규칙) |
+
+== claim (v4 sec 6-3-1 title): v2 as is + compression-sign line + v4 lines
+v2 sec 6-3 own body vs v4 sec 6-3-1 body: DIFF  (a 8 lines ba549b6f3b2f | b 6 lines a4d1e19b76cc)
+   @@ -1,2 +1,2 @@
+   -- 구간: 2.5 · 3.0 MPa 각각 '직전 단계 끝 직후 → 이번 유지 끝' 을 한 구간으로 둔다.  진입 때 생존 ID 를 분모로 B ≥ 0.5 · B ≥ 1 을 한 번이라도 넘은 고유 쌍을 센다 (진입 때 이미 넘은 쌍과 새로 넘은 쌍을 나눈다 · 정착 뒤 생존 분포는 따로).
+   -- 재는 길: B ≥ 1 (= 파단) 은 store/local 사건으로 정확히 센다.  B ≥ 0.5 는 bond/local 이 B 를 내지 않으므로 덤프 (위치 + 쿼터니언 · 최소영상) 에서 다시 만들어 등록 간격 (100 걸음 · §2 L3 · L5) 마다 본다 — 간격 사이에 잠깐 넘은 쌍은 놓칠 수 있다는 한정을 붙인다 (§12).
+   +- 구간: 2.5 · 3.0 MPa 각각 '직전 단계 끝 직후 → 이번 유지 끝' 을 한 구간으로 둔다.  진입 때 생존 ID 를 분모로 센다 — B ≥ 1 = 구간 파단 ID (store/local 사건 · 정확) · B ≥ 0.5 = (진입 시점 · 정기 덤프 · 유지 끝에서 B ≥ 0.5 인 ID) ∪ (구간 파단 ID) = **관측 하한** [v4 · H3 · Codex 교체 문장] · 진입 때 이미 넘은 것과 새로 넘은 것은 배타적으로 센다 · 분모 
+   +- 재는 길: B ≥ 1 (= 파단) 은 store/local 사건으로 정확히 센다.  B ≥ 0.5 는 bond/local 이 B 를 내지 않으므로 덤프 (위치 + 쿼터니언 · 최소영상) 에서 다시 만들어 등록 간격 (100 걸음 · §2 L3 · L5) 마다 본다 — 간격 사이에 잠깐 넘은 쌍은 놓칠 수 있다는 한정을 붙인다 (§12).  [v4 · H3] 끊기지 않고 간격 사이에만 넘은 쌍 (예: 0.4 → 0.6 → 0.4) 은 정기 덤프로 못 잡는 결
+   @@ -4,4 +4,2 @@
+   -- 결합 법선 힘 F_n,f: bond/local `force` 는 F0-1 의 0 걸음 engpot 시험을 넘을 때만 쓴다 (주기 경계 결함이 force 도 오염시킨다 · agy `REQ04P-P1-01`) · 못 넘으면 덤프 재구성 (§6-4).
+   -- t_f = 같은 시점 침대 부피 응력텐서 (σ̄ · 분모 = §6-5) 의 면 법선 성분 n_f · σ̄ · n_f (인장 = 양) [G6].  k_SC,f = F_n,f / (t_f A_GB,f) · σ*_f = T_n,max,f / (k_SC,f m_f) (면적 방법 §6).  분모 0 · 압축 · 전단 지배로 인장 해석이 서지 않는 쌍은 인장 문턱 통계에서 빼고 사유별 수를 보고한다.
+   -- 압축 · 혼합 파단은 따로 남긴다 — agy 안의 두 분포 (인장 결합 k_SC,tens = F_n/(P_op A_GB) · 압축 결합 \|F_n\|/(P_op A_GB)) 를 그 '따로' 칸으로 쓴다.  σ* 에는 '고정 하중분담을 가정한 면 법선 견인 척도' 표지를 단다 [G6].
+   -- 분포 (p01 · p10 · 중앙) · 2.5 · 3.0 MPa 따로.
+   +- 결합 법선 힘 F_n,f [v4 · H2 · Codex 교체 문장]: bond/local `force` (직접 경로) 는 F0-1 의 두 시험 — '주기 경계를 건너는 결합의 0 걸음 engpot = 0' (v3 · 주기 경계 결함이 force 도 오염시킨다 · agy 12-14 `REQ04P-P1-01`) 과 **힘 부호 시험** (주기 경계를 가로지르는 비영 인장 · 압축 결합과, 상대속도만 다른 짝에서 판독한 법선력을 인장 양의 k_r (r − r₀)
+   +- [v3] 압축 아래 부호: 다이 안 (x, y 주기 상자 고정 = 측방 변형 0) 재가압이면 침대 응력 σ̄ 의 주응력이 모두 0 이하일 것으로 보인다 [추정 · 유효 포아송비 ≥ 0 일 때] → 거의 모든 면에서 t_f = n_f · σ̄ · n_f ≤ 0 이고, 측방 응력이 작으면 수평 법선 쪽에서 t_f → 0 이다.  t_f 기준 k_SC,f = F_n,f / (t_f A_GB,f) 는 그때 인장 결합에서 음수이고 t_f → 0 에서 발산한다 (ag

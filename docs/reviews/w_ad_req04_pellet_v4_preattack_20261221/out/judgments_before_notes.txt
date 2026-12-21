@@ -1,0 +1,52 @@
+2026-12-21T06:56:15Z
+PA4 judgments before reading the fixer's change map / v4 commit body / ledger R04VC-* R04PC-* notes.
+(read so far: brief · CLAUDE.md · v4 · v3 · v2 (sections) · fix plan · Codex v3 verdict + cases.py · agy summary · purpose · zunker2025 card · runner lines)
+
+[A] P1 closure (fix plan sec 6 mapping) — 13 = Codex 8 + agy 5
+ R04VC-P101 settle formula (ends vs range · tension-positive denominator)  -> 닫힘 (v4 L142 L316: one formula, compression-positive, (ㄱ) > 0) · but new P1 PA4-01 on the same rule
+ R04VC-P102 reversed force reader passes engpot=0                          -> 닫힘 (L222 force sign test, tension/compression pairs, k_r(r-r0) sign+size)
+ R04VC-P103 pair broken between dumps missing from B>=0.5                   -> 닫힘 (L219 union with interval breaks · L246)
+ R04VC-P104 quantile 2<->3 · (가′) population · D1 T_n,max · 0.5/0.866      -> 닫힘 (L255 ceil(nk/100) integer · L309 T_n_max_{p01,p10,p50} · L254 numeric half-open bins)
+ R04VC-P105 D3 bond-only frame                                              -> 닫힘 (L309/L311 D3 out of handover, internal table _bond/_mdr/_total) · P3 note: run summary table still lists D3 n_break_S4
+ R04VC-P106 W check normal only · median denominator 0 · +-0.001 flip       -> 닫힘 (L319 four terms · max denominator · n_sign_flip record · tech hold) · new P2 PA4-06/07
+ R04VC-P107 S6 ratio timing                                                 -> 닫힘 (L194 'each event just before deletion' · N/A if unavailable or denominator <= 0)
+ R04VC-P108 3 rows vs 3 steps                                               -> 닫힘 (L280 L281 distinct steps = runner L554 min_lat_steps)
+ agy P1-01 settle: sign · window · plate vs virial · KE · plate balance     -> 부분 (sign/window/both pressures closed; KE and plate balance left as record-only -> sustained oscillation passes, PA4-01)
+ agy P1-02 exclusion cap · n_break_S4 · small-sample quantile · n_tension=0 -> 닫힘 by ratified Q4 (source = HOLD, geometric = no cap + fraction) · L265 n_break_S4 · L255 · new P1 PA4-05 (two reasons, one field)
+ agy P1-03 t_f near zero · compression shear · F_n=0                        -> 닫힘 (L245 |t_f| >= 0.01 P_op both rows, shear excluded, zero bonds reason 1, ratio <= 100) · P2 PA4-08 units/sign
+ agy P1-04 blanks · median denominator · exe/MPI mismatch                   -> 닫힘 (sec 13 L524-L533 seven rows + sensitivity · max denominator · wcheck_tech_hold)
+ agy P1-05 reconstruction inputs · accuracy test                            -> 부분 (inputs listed L144 L140; accuracy test 'same pair' can have known F_s = tau_b = tau_t = 0 -> rotation-dropping reconstruction passes, PA4-04)
+ tally: 닫힘 11 · 부분 2 · 안 닫힘 0
+
+[B] counterexamples (scripts/pa4_cases.py -> out/pa4_cases.txt) and tentative grades
+ PA4-01 P1  S4 settle does not gate the dumped hold-end step: last record -4.9 % passes (k_SC x0.951 · M_f x1.05);
+            oscillation A=0.20 T=1740 passes with hold-end P_plate = 1.20 P_op (A=0.75 T=2600 -> 1.61); k_SC divides by P_op.
+            Faithful to ratified Q1 (its '틀리면' line accepted one-step spikes) -> the dumped state IS that step. 1저자 decision.
+ PA4-02 P2  settle membership: step-5000 record front/back/both/none -> 1.06 mid record N/A vs settled; record mean vs step mean
+            (100-step ringing A 1.5 % -> 1.015 fails (ㄴ) vs 1.000 passes); expected record count for (ㄱ) not written.
+ PA4-03 P2  false N/A / pre-result slot: first-entry start + fixed 1e4 hold, retry 0, Q2 cascade: exp approach tau >= 453 steps -> N/A;
+            iid record noise 0.5 % -> 31.5 % per hold, 53 % for 2.5-or-3.0; no bonded S4 hold in F0; O1 gain set in F0-3 (unbonded 400 MPa).
+ PA4-04 P2  reconstruction accuracy test can be trivial for F_s · tau_b · tau_t (sign-test pair); rotation-dropping reader passes;
+            production B 0.3 vs >= 0.7, 1/B 3.33 vs 1.43; G-S4-4 blind (same reader). O5 zero-component rule: honest 1e-21 residue
+            fails under a bond-level reading (two answers on qualification).
+ PA4-05 P1  G-S4-6 one exclusion_reason per bond, no precedence: bond with no force source AND no face -> HOLD if recorded as source,
+            count-only if recorded as geometric (reopens Codex V5 'not rescued by recording').
+ PA4-06 P2  G-S4-4 break escape: D1 = 2 W runs = 1 pair -> one S4 break in either run removes the check ('GO 를 막지도 않는다');
+            main needs breaks in 2 of 3 runs. Disclosed in sec 12 L517, new arithmetic for D1. (+ P3: numerator inner+boundary vs inner-only D_c)
+ PA4-07 P2  s4_wcheck_components has two states (four / normal_only); tau_t N/A only (D_c = 0) -> (사) B>=0.5 handover undefined.
+ PA4-08 P2  t_f units/sign unguarded: units micro stress = kPa; t_f left in kPa passes |t_f| >= 0.01 P_op and P_op/|t_f| = 0.001 <= 100,
+            k_SC,f x1000 off; pressure-convention tensor flips all t_f to reason 3; no check dump sigma_zz = -p_vir.
+ PA4-09 P2  F0-2 eta_n two values '결과가 다르면 표지 + 1저자' has no criterion for 'different' (post-result slot).
+ PA4-10 P3  Q2: both holds unsettled -> two labels for one field; v4 '2.5 MPa 유지가 N/A 면' broader than ratified '2.5 미정착'.
+ PA4-11 P3  seed-level median n=2 (one seed N/A): quantile rule 12 vs usual 14 (sec 7-2 silent).
+ PA4-12 P3  Q4 'S4 증가분' vacuous with S3-fixed faces; boundary bonds both 'geometric exclusion' and a reported population row.
+ PA4-13 P3  quantile flags at n = 0: ceil form and inequality form disagree (harmless under N/A; say flags blank).
+ PA4-14 P3  v4 header 'base = v3 (3075e5f14)' while the reviewed v3 pin is c56802b8e (differs at L7).
+ withstands: drift (0.19 % passes / 0.21 % N/A), p_vir <= 0, NaN, one side only, +-1 % edge float = exact at 2.5/3.0,
+            t_f exactly 0.01 P_op (float = exact at 2.5/3.0), quantile float ceil = integer for n <= 200000 (k 1,10,50,90,99),
+            ties (position-defined), n = 1 both flags, 100 % geometric exclusion -> N/A, 2.5 without records -> cascade.
+
+[C] Q3 extra point — coordinator note (1저자 ratified 12-21 15:45: q_eq_min = n <= 1/p, + q_eq_max). Not re-asked.
+ v4 L255 L489 L519 + L309 q_flags: ceil(nk/100)=1 <=> nk <= 100 and ceil(nk/100)=n <=> n(100-k) < 100 hold for every n >= 1;
+ knife edges (100,1) (10,10) (2,50) -> q_eq_min on; (2,50) (10,90) (100,99) -> q_eq_max off (strict) = ratified rule. Only n = 0 (PA4-13).
+ Before the note my reading was: literal 'n < 1/p' = 'quantile unresolved' (x_(1) is the exact p-quantile at n = 1/p) -> v4 changed it.

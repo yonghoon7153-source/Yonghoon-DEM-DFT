@@ -1,0 +1,200 @@
+
+==============================================================================
+Q1-a  control: constant P_op
+==============================================================================
+  const: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=0.000e+00 d_pv=0.000e+00 -> settled=True | hold-end P_plate/P_op = 1.0000
+
+==============================================================================
+Q1-b  bond-break burst in the last record (dumped state = hold-end step)
+==============================================================================
+  last record -3.0 %: (ㄱ)=True (ㄴ)=True mean/P_op=0.999703 d_pp=5.884e-04 d_pv=5.884e-04 -> settled=True | hold-end P_plate/P_op = 0.9700
+  last record -4.9 %: (ㄱ)=True (ㄴ)=True mean/P_op=0.999515 d_pp=9.613e-04 d_pv=9.613e-04 -> settled=True | hold-end P_plate/P_op = 0.9510
+  last record -5.1 %: (ㄱ)=True (ㄴ)=True mean/P_op=0.999495 d_pp=1.001e-03 d_pv=1.001e-03 -> settled=False | hold-end P_plate/P_op = 0.9490
+  -> a drop of up to ~4.9 % confined to the hold-end record passes (ㄱ)(ㄴ)(ㄷ); the dump that
+     feeds sec 6-3-2 is taken at that step, k_SC = F_n/(P_op A_GB) still divides by P_op.
+     linear-elastic bed: all F_n scale ~(1-drop) -> k_SC x(1-drop), margins x1/(1-drop).
+     drop 3.0 % -> k_SC x0.970, M_f x1.0309
+     drop 4.9 % -> k_SC x0.951, M_f x1.0515
+
+==============================================================================
+Q1-c  sustained oscillation P = P_op (1 + A sin(2 pi t / T + phi)), p_vir = P_plate
+==============================================================================
+  search (any A < 0.95): T = 2600 steps, phi = -3.1329 rad, A = 0.7513
+      re-judged exactly as the rule (any A < 0.95): (ㄱ)=True (ㄴ)=True mean/P_op=0.990000 d_pp=6.696e-04 d_pv=6.696e-04 -> settled=True | hold-end P_plate/P_op = 1.6145
+    hold-start record P/P_op = 0.9934 (in band = True); records min/max = 0.253/1.747
+  search (A <= 0.20): T = 1740 steps, phi = -3.1241 rad, A = 0.2000
+      re-judged exactly as the rule (A <= 0.20): (ㄱ)=True (ㄴ)=True mean/P_op=0.995546 d_pp=2.505e-04 d_pv=2.505e-04 -> settled=True | hold-end P_plate/P_op = 1.2000
+    hold-start record P/P_op = 0.9965 (in band = True); records min/max = 0.800/1.200
+  -> a sustained oscillation of tens of % passes; nothing in S4 gates the hold-end record,
+     the amplitude, or KE (KE/W_S4 and plate balance are record-only columns).
+  aligned period (T divides 5000): exact cancellation for any A < 1, e.g. A = 0.5, T = 5000:
+      A=0.5 T=5000: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=0.000e+00 d_pv=0.000e+00 -> settled=True | hold-end P_plate/P_op = 1.0000
+      A=0.9 T=2500: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=1.110e-16 d_pv=1.110e-16 -> settled=True | hold-end P_plate/P_op = 1.0000
+
+==============================================================================
+Q1-d  slow linear drift over the hold (caught = rule withstands)
+==============================================================================
+  drift 0.19 % over hold: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=9.595e-04 d_pv=9.595e-04 -> settled=True | hold-end P_plate/P_op = 1.0010
+  drift 0.21 % over hold: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=1.061e-03 d_pv=1.061e-03 -> settled=False | hold-end P_plate/P_op = 1.0010
+
+==============================================================================
+Q1-e  p_vir <= 0 / NaN / missing record / one side settled (rule withstands)
+==============================================================================
+  p_vir record = 0: (ㄱ)=False (ㄴ)=None mean/P_op=nan d_pp=None d_pv=None -> settled=False | hold-end P_plate/P_op = 1.0000
+  p_vir record = -1e-9: (ㄱ)=False (ㄴ)=None mean/P_op=nan d_pp=None d_pv=None -> settled=False | hold-end P_plate/P_op = 1.0000
+  NaN record: (ㄱ)=False (ㄴ)=None mean/P_op=nan d_pp=None d_pv=None -> settled=False | hold-end P_plate/P_op = 1.0000
+  P_plate settled, p_vir drifts 0.4 %: (ㄱ)=True (ㄴ)=True mean/P_op=1.000000 d_pp=0.000e+00 d_pv=2.020e-03 -> settled=False | hold-end P_plate/P_op = 1.0000
+  run stopped at step 5900 (60 records): '결측 없음' must be judged against the expected list (derivable: 1e4 hold);
+    judged on what exists -> settled=True (front 50 / back 10 records) -> must be N/A by (ㄱ);
+    a judge that averages only what exists would pass it; the expected count (101 or 100+1) is not written - see Q1-g.
+
+==============================================================================
+Q1-f  +-1 % knife edge in float vs exact (P_op = 2.5 and 3.0 MPa)
+==============================================================================
+  P_op=2.5 edge 0.99: float 0.99*2.5 = 2.475; records all 2.475: (ㄴ) float=True exact=True
+  P_op=2.5 edge 1.01: float 1.01*2.5 = 2.525; records all 2.525: (ㄴ) float=True exact=True
+  P_op=3.0 edge 0.99: float 0.99*3.0 = 2.9699999999999998; records all 2.97: (ㄴ) float=True exact=True
+  P_op=3.0 edge 1.01: float 1.01*3.0 = 3.0300000000000002; records all 3.03: (ㄴ) float=True exact=True
+  -> closed band, but v4 gives no comparison arithmetic for (ㄴ) (it does for quantiles: integer).
+
+==============================================================================
+Q1-g  record membership: where does the step-5000 record go? (same trace, two answers)
+==============================================================================
+  mid record 1.06 -> back : (ㄱ)=True (ㄴ)=True mean/P_op=1.000594 d_pp=1.176e-03 d_pv=1.176e-03 -> settled=False | hold-end P_plate/P_op = 1.0000
+  mid record 1.06 -> front: (ㄱ)=True (ㄴ)=True mean/P_op=1.000594 d_pp=1.176e-03 d_pv=1.176e-03 -> settled=False | hold-end P_plate/P_op = 1.0000
+  mid record 1.06 -> both : (ㄱ)=True (ㄴ)=True mean/P_op=1.000594 d_pp=0.000e+00 d_pv=0.000e+00 -> settled=True | hold-end P_plate/P_op = 1.0000
+  mid record 1.06 -> none : (ㄱ)=True (ㄴ)=True mean/P_op=1.000594 d_pp=0.000e+00 d_pv=0.000e+00 -> settled=True | hold-end P_plate/P_op = 1.0000
+  v4: 'p̄₁ · p̄₂ = 창 앞 · 뒤 5 × 10³ 걸음 평균' + '기록 = 100 걸음마다 + 유지 끝 걸음' -
+  inclusive/exclusive ends, record origin (global multiples of 100 vs s0-relative) and
+  whether the hold-end record is extra when s0 is not a multiple of 100 are not fixed.
+  example s0 = 123456: global-multiple records inside [s0, s0+1e4] = 100 (+ hold-end extra = True); front 50 / back 51
+
+==============================================================================
+Q1-h  record mean vs step mean (aliasing at the record period)
+==============================================================================
+  period 100 steps, A=0.015, phase=0.00: record mean = 1.01500 (ㄴ False) vs step mean = 1.00000 (ㄴ True)
+  period 100 steps, A=0.015, phase=3.14: record mean = 0.98500 (ㄴ False) vs step mean = 1.00000 (ㄴ True)
+  bond period estimate for context [추정]: dt = T_b,min/200 -> a 100-step record interval is T_b/2
+  (v4 sec 12 [v4 · H3] line), so a coherent bond-scale ringing sits near the record frequency.
+
+==============================================================================
+Q1-i  first-entry start + fixed 1e4 hold: exponential approach and record noise (false N/A)
+==============================================================================
+  enter band at 0.9901 P_op, exp approach: settled for tau < 453 steps, N/A above
+    tau=  300: d_pp=6.987e-04 settled=True
+    tau=  600: d_pp=1.290e-03 settled=False
+    tau= 1000: d_pp=2.055e-03 settled=False
+    tau= 3000: d_pp=3.996e-03 settled=False
+  iid record noise sigma_r (fraction of P_op): sd(d) = sigma_r*0.1990
+    sigma_r=0.25 %: P(one hold N/A by (ㄷ) on P_plate alone) analytic 0.044 / MC 0.047; P(2.5 or 3.0 N/A, independent) 0.087
+    sigma_r=0.50 %: P(one hold N/A by (ㄷ) on P_plate alone) analytic 0.315 / MC 0.317; P(2.5 or 3.0 N/A, independent) 0.531
+    sigma_r=1.00 %: P(one hold N/A by (ㄷ) on P_plate alone) analytic 0.615 / MC 0.613; P(2.5 or 3.0 N/A, independent) 0.852
+  -> no hold extension, retry 0 (sec 4-1 L152), Q2 cascade; F0 has no bonded S4 hold trial
+     (F0-3 = unbonded 400 MPa; F0-6 expected-step table = S0 · S2 · S3 · S5).
+
+==============================================================================
+Q2  labels (2.5 -> 3.0 cascade)
+==============================================================================
+  2.5 settled=True  3.0 settled=True  -> ('yes', 'yes', '')
+  2.5 settled=True  3.0 settled=False -> ('yes', 'S4_not_settled', '')
+  2.5 settled=False 3.0 settled=True  -> ('S4_not_settled', 'prior_hold_unsettled', '')
+  2.5 settled=False 3.0 settled=False -> ('S4_not_settled', 'prior_hold_unsettled/S4_not_settled', 'two labels fit one field')
+  2.5 hold without records -> (ㄱ) missing -> S4_not_settled -> 3.0 prior_hold_unsettled (consistent)
+  v4 condition reads '2.5 MPa 유지가 N/A 면' (any N/A?) while ratified Q2 reads '2.5 미정착'
+
+==============================================================================
+Q3  quantile rule: integer vs float ceil, n = 1/p boundary, ties, n = 1, seed median
+==============================================================================
+  float ceil(n*p) != integer ceil(n*k/100) for n<=200000, k in (1,10,50,90,99): 0 cases, first: []
+  e.g. 30*0.1 = 3.0 -> float ceil 3 vs integer 3 (v4 mandates integer: withstands)
+  ratified Q3 flag 'n < 1/p' vs v4 q_eq_min (ceil(nk/100) = 1  <=>  n*k <= 100):
+    differ exactly at [(100, 1), (10, 10), (2, 50)]  (n*k = 100)
+    n=100 p=1%: position ceil = 1 (= min); empirical CDF at x_(1) = 1/n = 1/100 = p -> x_(1) is the exact type-1 p-quantile (resolved); literal ratified flag = off, v4 = on
+    n=10 p=10%: position ceil = 1 (= min); empirical CDF at x_(1) = 1/n = 1/10 = p -> x_(1) is the exact type-1 p-quantile (resolved); literal ratified flag = off, v4 = on
+    n=2 p=50%: position ceil = 1 (= min); empirical CDF at x_(1) = 1/n = 1/2 = p -> x_(1) is the exact type-1 p-quantile (resolved); literal ratified flag = off, v4 = on
+  v4 q_eq_max (ceil = n <=> n < 100/(100-k)) - not in ratified Q3 nor fix plan H4:
+    k= 1: n in [1]..1 (1 values)
+    k=10: n in [1]..1 (1 values)
+    k=50: n in [1]..1 (1 values)
+    k=90: n in [1, 2, 3]..9 (9 values)
+    k=99: n in [1, 2, 3]..99 (99 values)
+  ties: n=20 values (two equal minima), p10 -> position 2, value 3.0 = min value 3.0: ratified '= 최소값' (value) -> flag; v4 '최소값 자리 (ceil = 1)' (position) -> no flag
+  n=1: every quantile column = the single value; q_eq_min and q_eq_max both on (withstands)
+  seed-level median with one seed N/A (n=2 beds, sec 7-2 '중앙값'): v4 quantile rule -> 12.0 (lower) vs usual median 14.0 (sec 7-2 does not say which)
+
+==============================================================================
+Q4  exclusions: one reason field with two reasons; 100 % excluded; S3/S4 counting
+==============================================================================
+  bond with both reasons, field records 'no_force_source' -> HOLD (exclusion_source)
+  bond with both reasons, field records 'no_face' -> report count/fraction (no cap)
+  -> same bond, two cell verdicts (HOLD / not); v4 fixes no precedence ('사유는 하나씩').
+  all bonds geometric-excluded -> valid = 0 -> N/A (withstands)
+  S4 increment: faces (A_GB, n_f) are fixed at S3 (sec 6-3-2/6-3-3), so 'no face' and 'zero denominator'
+  cannot newly appear at S4 unless geometry is re-evaluated -> 'S4 증가분' is vacuous or undefined;
+  boundary-straddling bonds are a geometric 'exclusion' and also a reported population row (inner/boundary).
+
+==============================================================================
+Q5  t_f threshold: exact 0.01, units, sign
+==============================================================================
+  P_op=2.5: 0.01*P_op in float = 0.025; a record t_f printed as 0.025 -> float test t_f >= 0.01*P_op: True (tension row) / exact: True / against the literal 0.025: True
+  P_op=3.0: 0.01*P_op in float = 0.03; a record t_f printed as 0.03 -> float test t_f >= 0.01*P_op: True (tension row) / exact: True / against the literal 0.03: True
+  units: LAMMPS 'units micro' stress = pg/(um us^2) = 1e-15 kg / (1e-6 m * 1e-12 s^2) = 1000 Pa (kPa; runner L907 comment '~12 GPa in micro kPa')
+  t_f left in kPa (2500.0) vs P_op in MPa (2.5): |t_f| >= 0.01 P_op -> True; ratio P_op/|t_f| = 0.001 <= 100 -> True; k_SC,f off by x1000 (no guard ties t_f to P_plate or p_vir)
+  sign: pressure-convention tensor (compression +) -> every t_f flips sign; tension bonds fall to reason (3)
+  'sign mismatch', compression bonds to (3) too -> both rows empty, counts only; no check that dump
+  sigma_zz equals -p_vir of the same step.
+
+==============================================================================
+G-S4-4  W-independence check: break escape, 3-of-4 terms, denominators
+==============================================================================
+  main: 3 W runs -> 3 pairs; check disappears when >= 2 run(s) have one S4 break -> 'wcheck_na_breaks', '통과 수에 넣지 않고 GO 를 막지도 않는다' (no check at all, GO not blocked)
+  D1: 2 W runs -> 1 pairs; check disappears when >= 1 run(s) have one S4 break -> 'wcheck_na_breaks', '통과 수에 넣지 않고 GO 를 막지도 않는다' (no check at all, GO not blocked)
+  a W-leak defect (W into stiffness/damping/dt) that breaks one bond in a D1 run therefore removes the
+  only check meant to catch it; its breaks are handed as n_break_S4 (with a flag).
+  terms: s4_wcheck_components has two named states (four / normal_only); with tau_t N/A (D_c = 0, e.g.
+  no twist in the pair) and F_n, F_s, tau_b checked, neither state applies -> (라) 1/B and (사) B>=0.5
+  handover undefined (two answers).
+  numerator max over inner+boundary, denominator inner only: boundary diff 0.006 vs D_c 1.0 -> 0.6 % > 0.5 % HOLD even if the boundary bond carries 10x the inner max (own relative diff 0.0006 = 0.06 %)
+
+==============================================================================
+O5 / reconstruction test: zero known components and a reconstruction that drops rotation
+==============================================================================
+  drops rotation  zero-rule=component: {'F_n': 'pass', 'F_s': 'excluded', 'tau_b': 'excluded', 'tau_t': 'excluded'}
+  drops rotation  zero-rule=bond     : {'F_n': 'pass', 'F_s': 'pass', 'tau_b': 'pass', 'tau_t': 'pass'}
+  honest residue  zero-rule=component: {'F_n': 'pass', 'F_s': 'excluded', 'tau_b': 'excluded', 'tau_t': 'excluded'}
+  honest residue  zero-rule=bond     : {'F_n': 'pass', 'F_s': 'fail (rel = inf)', 'tau_b': 'pass', 'tau_t': 'pass'}
+  production bond F_n/F_rc=0.3, F_s/F_sc=0.4: true B >= 0.7 vs rotation-dropped B = 0.3; 1/B 1.43 vs 3.33; B >= 0.5 counted: True vs False
+  G-S4-4 compares two W runs read by the same reconstruction -> both zero -> passes.
+
+==============================================================================
+Arithmetic cross-checks (v4 numbers)
+==============================================================================
+  acos(0.866) = 30.0029 deg; sqrt(3)/2 = 0.8660254
+  eta_n(v_p=0.2) = 8.200e-07 kg/s = 820 pg/us
+  eta_n(v_p=0.5) = 2.050e-06 kg/s = 2050 pg/us
+  m=8.5870e-16 kg; kappa(E=22.06,nu=0.356)=25.53 GPa; k=12766 N/m; dt=20.75 ps; zeta(0.2,0.5)=0.124,0.310
+  sec 13 diff-denominator line: d/mean=0.004988 d/a=0.005000 relative change 0.250 %
+
+==============================================================================
+Q3 (ratified 12-21 15:45: q_eq_min = n <= 1/p incl. equality + upper-tail q_eq_max) - does v4 L255 implement it?
+==============================================================================
+  n = 1..100000, k in (1, 10, 50, 90, 99): mismatches (float ceil / two forms / ratified) = 0 []
+  n = 0, k =  1: position 0 (no element); ceil-form min False / ineq-form min True; ceil-form max True / ineq-form max True -> cell N/A (L255), flags at n = 0 not written
+  n = 0, k = 10: position 0 (no element); ceil-form min False / ineq-form min True; ceil-form max True / ineq-form max True -> cell N/A (L255), flags at n = 0 not written
+  n = 0, k = 50: position 0 (no element); ceil-form min False / ineq-form min True; ceil-form max True / ineq-form max True -> cell N/A (L255), flags at n = 0 not written
+  n = 0, k = 90: position 0 (no element); ceil-form min False / ineq-form min True; ceil-form max True / ineq-form max True -> cell N/A (L255), flags at n = 0 not written
+  n = 0, k = 99: position 0 (no element); ceil-form min False / ineq-form min True; ceil-form max True / ineq-form max True -> cell N/A (L255), flags at n = 0 not written
+  edge n=100 k= 1: n*k/100 = 1 -> position 1; q_eq_min True; q_eq_max False
+  edge n= 10 k=10: n*k/100 = 1 -> position 1; q_eq_min True; q_eq_max False
+  edge n=  2 k=50: n*k/100 = 1 -> position 1; q_eq_min True; q_eq_max False
+  edge n=  2 k=50: n*k/100 = 1 -> position 1; q_eq_min True; q_eq_max False
+  edge n= 10 k=90: n*k/100 = 9 -> position 9; q_eq_min False; q_eq_max False
+  edge n=100 k=99: n*k/100 = 99 -> position 99; q_eq_min False; q_eq_max False
+  edge n=  1 k=50: n*k/100 = 1/2 -> position 1; q_eq_min True; q_eq_max True
+  edge n=  1 k=99: n*k/100 = 99/100 -> position 1; q_eq_min True; q_eq_max True
+  edge n= 99 k=99: n*k/100 = 9801/100 -> position 99; q_eq_min False; q_eq_max True
+  edge n=  9 k=90: n*k/100 = 81/10 -> position 9; q_eq_min False; q_eq_max True
+  median k=50, even n=2: position 1 = lower middle 1 -> True
+  median k=50, even n=4: position 2 = lower middle 2 -> True
+  median k=50, even n=6: position 3 = lower middle 3 -> True
+  median k=50, even n=100: position 50 = lower middle 50 -> True
