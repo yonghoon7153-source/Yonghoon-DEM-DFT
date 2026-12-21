@@ -8,6 +8,8 @@
 // 규칙: 칭찬 틀은 반드시 {value} 를 쓴다 (근거 없는 칭찬 금지) · 금지 낱말은 tests/core.test.ts 가 막는다.
 
 import type { Emotion } from "../lib/types.ts";
+import { onPages } from "../lib/deployment.ts";
+import { PERSONAL_LINES } from "./personal.ts";
 
 export type Situation =
   | "greet_0" // 쉰 날 0–1
@@ -45,11 +47,13 @@ export interface LineSet {
 
 type Table = Partial<Record<Situation, LineSet>>;
 
-/** 단계별 대사. 없는 상황은 낮은 단계 것을 물려받는다. */
-export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
+type Dialogue = Record<1 | 2 | 3 | 4 | 5, Table>;
+
+/** 누구에게나 쓰는 단계별 대사. 없는 상황은 낮은 단계 것을 물려받는다. */
+export const COMMON_DIALOGUE: Dialogue = {
   1: {
     greet_first: { emotion: "idle", lines: ["안녕하세요, 발표 코치 용순이예요.|{name} 님, 제가 첫 청중이 될게요.", "반가워요, 용순이예요.|첫 문장부터 편하게 들려주세요."] },
-    greet_0: { emotion: "idle", lines: ["{name} 님, 결론 한 문장부터 시작해 볼까요?", "안녕하세요. 오늘은 한 가지만 같이 봐요.", "지난번엔 {lastIssue}{~을} 짚었죠.|오늘은 거기부터 들어 볼게요.", "발표까지 {dday}일 남았네요.|첫 문장부터 맞춰 볼까요?", "{topic} 이야기, 첫 줄은 어떻게 여실 건가요?", "데이너스 첫 모임까지 {meetDays}일이에요.|첫 장부터 볼까요?"] },
+    greet_0: { emotion: "idle", lines: ["{name} 님, 결론 한 문장부터 시작해 볼까요?", "안녕하세요. 오늘은 한 가지만 같이 봐요.", "지난번엔 {lastIssue}{~을} 짚었죠.|오늘은 거기부터 들어 볼게요.", "발표까지 {dday}일 남았네요.|첫 문장부터 맞춰 볼까요?", "{topic} 이야기, 첫 줄은 어떻게 여실 건가요?"] },
     greet_2: { emotion: "listening", lines: ["반가워요. 오늘은 한 줄부터 해 볼까요?"] },
     greet_4: { emotion: "worried", lines: ["{name} 님, 오랜만이에요.|무리 없이 2분만 해요."] },
     greet_8: { emotion: "idle", lines: ["다시 와 주셔서 반가워요.|처음처럼 천천히 해요."] },
@@ -74,7 +78,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     remind_4: { emotion: "idle", lines: ["다시 시작할 땐 첫 줄만으로도 충분해요."] },
   },
   2: {
-    greet_0: { emotion: "praise", lines: ["오늘은 어떤 부분을 들어 볼까요?", "첫 문장, 소리 내서 맞춰 봐요.", "{topic} 이야기, 한 문장으로 시작해 볼까요?", "REIL이나 검사기처럼 낯선 말은 예시를 먼저 들면 어때요?", "데이너스 모임까지 {meetDays}일 남았어요.|도입부부터 볼까요?"] },
+    greet_0: { emotion: "praise", lines: ["오늘은 어떤 부분을 들어 볼까요?", "첫 문장, 소리 내서 맞춰 봐요.", "{topic} 이야기, 한 문장으로 시작해 볼까요?"] },
     greet_2: { emotion: "listening", lines: ["반가워요. 오늘은 가볍게 한 줄 어때요?"] },
     greet_4: { emotion: "worried", lines: ["{name} 님, 오랜만이에요.|괜찮아요, 2분만 같이 해요."] },
     mission_intro: { emotion: "nod", lines: ["오늘은 '{mission}'.|이것만 보면 돼요."] },
@@ -90,7 +94,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     remind_4: { emotion: "encourage", lines: ["편할 때 다시 시작해요. 질문은 제가 맡을게요."] },
   },
   3: {
-    greet_0: { emotion: "cheer", lines: ["저도 발표 전에는 첫 줄을 세 번쯤 고쳐요.", "오늘은 제가 먼저 질문을 골라 볼까요?", "주간보고라면 요약 한 줄부터 시작해 봐요.", "지난번에 짚은 {lastIssue}, 오늘은 같이 확인해 봐요.", "데이너스 모임까지 {meetDays}일 남았네요.|첫 장을 소리 내 읽어 봐요."] },
+    greet_0: { emotion: "cheer", lines: ["저도 발표 전에는 첫 줄을 세 번쯤 고쳐요.", "오늘은 제가 먼저 질문을 골라 볼까요?", "지난번에 짚은 {lastIssue}, 오늘은 같이 확인해 봐요."] },
     greet_2: { emotion: "listening", lines: ["저도 옆에서 들을게요. 편하게 시작해요."] },
     greet_4: { emotion: "worried", lines: ["반가워요. 오늘은 첫 줄만 해도 좋아요."] },
     greet_drift: { emotion: "encourage", lines: ["첫 문장부터 천천히 맞춰 봐요.|저도 준비됐어요."] },
@@ -125,7 +129,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     remind_4: { emotion: "encourage", lines: ["오늘은 부담 없이 핵심어 하나만 떠올려 봐."] },
   },
   5: {
-    greet_0: { emotion: "cheer", lines: ["{nameV}, 오늘 하나만 같이 하자.", "오늘은 첫 줄이 궁금해.", "발표까지 {dday}일 남았지.|첫 1분만 다듬자.", "주간보고라면 결론부터 들려줘.", "데이너스 첫 모임, {meetDays}일 남았어.|첫 장만 같이 보자."] },
+    greet_0: { emotion: "cheer", lines: ["{nameV}, 오늘 하나만 같이 하자.", "오늘은 첫 줄이 궁금해.", "발표까지 {dday}일 남았지.|첫 1분만 다듬자."] },
     greet_2: { emotion: "listening", lines: ["다시 들으니 좋다. 한 줄부터 시작할까?"] },
     greet_4: { emotion: "worried", lines: ["다시 들으니 반가워.|오늘은 어디부터 해 볼까?"] },
     greet_8: { emotion: "encourage", lines: ["진짜 반가워.|처음처럼 천천히 하자."] },
@@ -134,7 +138,7 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     praise_met: { emotion: "cheer", lines: ["{title}{~은} {value}{unit}{~이야}.|아까 그 느낌이 딱 좋아."] },
     praise_effort: { emotion: "encourage", lines: ["끝까지 잘 들었어.|이제 잠깐 숨 돌리자."] },
     critique: { emotion: "professor", lines: ["하나만 더 볼까? {title}{~은} {value}{unit}{~이야}.|{fix}"] },
-    before_question: { emotion: "professor", lines: ["교수님 모드 들어간다.|질문."] },
+    before_question: { emotion: "professor", lines: ["질문은 내가 할게.|생각나는 것부터 답해 봐."] },
     comeback_done: { emotion: "cheer", lines: ["다시 시작했네.|오늘은 여기까지 해도 좋아."] },
     levelup: { emotion: "cheer", lines: ["아까 그 첫 줄 한 번 더 듣고 싶어.|…그냥, 목소리가 좋아서."] },
     farewell: { emotion: "praise", lines: ["오늘도 수고했어.|내일 봐."] },
@@ -143,6 +147,20 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     remind_4: { emotion: "encourage", lines: ["여유가 생기면 그때 같이 연습하자."] },
   },
 };
+
+function withPersonal(common: Dialogue): Dialogue {
+  const all = { ...common };
+  for (const level of [1, 2, 3, 4, 5] as const)
+    for (const [key, lines] of Object.entries(PERSONAL_LINES[level] ?? {})) {
+      const sit = key as Situation;
+      const set = all[level][sit];
+      if (set) all[level] = { ...all[level], [sit]: { ...set, lines: [...set.lines, ...lines] } };
+    }
+  return all;
+}
+
+/** 앱이 쓰는 대사. 개인 판에서만 내 연구·모임 이야기를 더한다. */
+export const DIALOGUE: Dialogue = onPages ? COMMON_DIALOGUE : withPersonal(COMMON_DIALOGUE);
 
 // 말 놓기를 거절해도 관계는 똑같이 깊어진다. 존댓말의 문법은 3단계와 공유한다.
 export const CLOSE_POLITE: Record<4 | 5, Table> = {
@@ -168,7 +186,7 @@ export const MISSION_CUES: Record<string, string> = {
   "m-mono": "중요한 단어 하나만 살짝 높여",
   "m-hook": "첫 문장에 결론을 담아",
   "m-pause": "막히면 한 줄로 요약하고 넘어가",
-  "m-qa": "교수님 질문 두 개에 답해",
+  "m-qa": "질문 두 개에 답해",
   "m-qa-first": "질문을 듣고 한 박자 쉬었다가 답해",
   "m-comeback": "딱 2분만 같이 해",
 };
@@ -195,8 +213,4 @@ export const EMOTION_FALLBACK: Partial<Record<Emotion, Emotion[]>> = {
 };
 
 /** 금지 낱말 — 조작적 · 죄책감 문장 (설계서 §7) */
-
-/** 가까운 실제 발표 연습 소재 — 그날 전 1–7일에만 {meetDays} 가 채워진다 (지나면 그 줄은 안 나온다 · {dday} 기준 발표일과 다르다) */
-export const MEETUP_DATE = "2026-12-20";
-
 export const FORBIDDEN = ["왜 이제 와", "실망", "나만 두고", "나만 봐", "가지 마", "후회", "버린", "질투", "다른 사람", "벌써 가", "놓칠", "탓", "이럴 거면", "섭섭하게 하면"];
