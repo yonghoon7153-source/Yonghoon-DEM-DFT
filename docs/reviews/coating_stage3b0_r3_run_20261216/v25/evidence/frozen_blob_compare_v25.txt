@@ -1,0 +1,21 @@
+# v2.5 frozen / dependency files of v23/checks/frozen_blob_compare_v23.txt (registration draft included): git blob at 7aa3fb519 (v2.3) vs HEAD (v2.5) vs the working file vs the blob listed in the v2.3
+# HEAD = d99f579a8 (branch tmp/coat-r3-v25-1221; the records commit after it adds only files under v25/)
+SAME 0af260b1f719ab68e9b03f1bb2f15422ae2cbdc8 sha256:d2824f1260900082 scripts/coating_mpm_cluster_stage2c.py
+SAME 189b55431d7fd5d562d028220f1006f191c26fd7 sha256:95036c52c76fd468 docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
+SAME 2056c395e8e3033a0871767b066bda2daf40b33f sha256:55a8a084b67f3cc7 scripts/coating_mpm_cluster_stage2b.py
+SAME 23ce0877515103109e66784e4c9b4a48de30bcdb sha256:793931b45c6ba1d7 scripts/coating_mpm_impact_pilot.py
+SAME 4155caeb8c67e2d1ee2f73a7b400cc051b51befb sha256:b31cb64b7c203875 scripts/coating_mpm_stage3b.py
+SAME 5084718ffd0edebf97883856557e9a7821d095c4 sha256:ab689901ba368029 scripts/coating_mpm_stage3b_r2.py
+SAME 60fbe86f5910d387679afe0e530b506381ccb6fa sha256:6e8073230f14142f scripts/dem_suyoung_sf2d_dev.py
+SAME 928ee5ee52cb3ff7039da332e5f1bbd7170c1ed7 sha256:5db0f1bda90c824a scripts/suyoung_u6_first_dev.py
+SAME 9e40833394a019518beb93af5f1c439bf400aeb9 sha256:50f1a3aec71b7501 scripts/suyoung_u6b_dev.py
+SAME b5a491b034aba5339c5b08cdda52fbe77aa5e6c5 sha256:b11b4d57306b8f59 scripts/coating_mpm_cluster_pilot.py
+SAME bb46babd1aa935f8e4895852217c2bb209e88f01 sha256:acf5c061032672ad scripts/suyoung_multicontact_dev.py
+SAME c5234982248e5ef10b1757c2b9daea2c5e779a87 sha256:4b64bcfe6d0975e3 docs/reviews/suyoung_floor_contact_20261123/material_floor.py
+SAME cc260cf50877563f3783797bf1caf228e28a6a80 sha256:8b25718d07a8e3dd docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py
+SAME e140e348aa38ac8809edd8f7a8db7034956c034d sha256:d45c53f5d8dd43e6 docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
+SAME e2aaeb1f98c5f92d64eb1be091190991e1f99116 sha256:4a06dcd79bce0d3c scripts/coating_mpm_stage3a.py
+SAME f29abe8d949809b762120fd2a8ee9e00e7933ba5 sha256:d3bd6cedc796262d scripts/coating_mpm_stage3b0_c0_diag.py
+SAME 889bb4a6050bb74862a2267bd629852c67a9417d sha256:e75a0ef7306ec8a6 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+# result: 17 / 17 SAME
+# also: git diff --stat 7aa3fb519 HEAD over these 17 paths = 0 lines

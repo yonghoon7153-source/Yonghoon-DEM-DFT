@@ -1,0 +1,174 @@
+# v2.5 recheck probes - v24 copy = git archive 048b80800 (tool 18dbea2e7f9ee336) · v25 copy = git archive 2debf1cfa (tool 4002af75c3b0c448)
+# probes = docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/scripts/<probe>.py, run with its run_in.sh
+# (RC_COPIES=<scratch>/v25_work/rc_copies RC_TMP=<scratch>/v25_work/rc_tmp); raw outputs = probes/<probe>_v2{4,5}.txt
+# columns: attempt-1 class / attempt-2 class / final class · deterministic FAIL · verdict  [v25 attempt-1 first tool reason]
+
+== exc_place_probe  (25 / 25 lines; differs)
+   SAME    honest | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+   SAME    honest | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+   CHANGED phase_step=-1 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase_step=-1 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase_step=0 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase_step=0 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase_step=True | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase_step=True | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED phase=NOPE | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   CHANGED phase=NOPE | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   CHANGED phase=PINCH (other phase) | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   CHANGED phase=PINCH (other phase) | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_PLACE']
+   SAME    phase_step=6 (not steps_done's place) | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+   SAME    phase_step=6 (not steps_done's place) | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+   CHANGED steps_done=-1 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED steps_done=-1 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED steps_done=True | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED steps_done=True | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED steps_done=10**13 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED steps_done=10**13 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM']
+   CHANGED first_repo_line=0 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   CHANGED first_repo_line=0 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   CHANGED first_repo_line=-5 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   CHANGED first_repo_line=-5 | twice
+          v24: TECH_ARM/TECH_ARM/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_LINE']
+   CHANGED REF signal phase_step=-1 | then clean
+          v24: TECH_RESOURCE/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP']
+
+== exc_place_probe2  (10 / 10 lines; differs)
+   locate(R5) = ('RELEASE', 5) | locate(R5-1) = ('RELEASE', 4) | locate(R5+1) = ('RELEASE', 6)
+   RELEASE length = 30324
+   SAME    control: place = locate(steps_done+1) (exception before the increment) | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+   SAME    control: place = locate(steps_done+1) (exception before the increment) | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+   CHANGED place 5 steps after steps_done | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+   CHANGED place 5 steps after steps_done | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+   CHANGED place 5 steps before steps_done | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+   CHANGED place 5 steps before steps_done | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+   CHANGED phase_step = RELEASE length + 1 | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+   CHANGED phase_step = RELEASE length + 1 | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=False 3B0_R3_TECH_HOLD
+
+== exc_place_probe3  (7 / 7 lines; differs)
+   SAME    REF tool-class defect (return record in IN_STEP) | then clean
+          v24: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD  ['NONFINITE_RECORD_IDENTITY:RETURN_RECORD_BEFORE_RETURN']
+   signal record timing/place: PRE_STEP None None None
+   SAME    PRE_STEP signal, honest | then clean
+          v24: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS
+          v25: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS
+   CHANGED PRE_STEP signal + phase RELEASE / phase_step 5 / steps_done 61645 | then clean
+          v24: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP']
+   CHANGED PRE_STEP signal + phase_step -1 | then clean
+          v24: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PLACE_OUTSIDE_STEP']
+   CHANGED PRE_STEP signal + observer calls 61645, no record | then clean
+          v24: TECH_RESOURCE/OK/OK det=None 3B0_R3_PASS
+          v25: TECH_TOOL/OK/TECH_TOOL det=None 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+   CHANGED PRE_STEP signal + observer calls 61645, no record | twice
+          v24: TECH_RESOURCE/TECH_RESOURCE/TECH_RESOURCE det=None 3B0_R3_TECH_HOLD
+          v25: TECH_TOOL/TECH_TOOL/TECH_TOOL det=None 3B0_R3_TECH_HOLD  ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS']
+
+== exc_place_probe4  (5 / 5 lines; byte-identical)
+   phases = [('PINCH', 54962), ('DWELL', 6678), ('RELEASE', 30324), ('HOLD_FREE', 13355)]
+   SAME    prep-line control: (RELEASE, DWELL length) at the DWELL end | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+   SAME    prep-line control: (RELEASE, DWELL length) at the DWELL end | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+   SAME    prep-line control: (HOLD_FREE, RELEASE length) at the RELEASE end | twice
+          v24: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+          v25: TECH_ARM/TECH_ARM/FAIL det=True 3B0_R3_HOLD
+   SAME    prep-line control: (HOLD_FREE, RELEASE length) at the RELEASE end | then clean
+          v24: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+          v25: TECH_ARM/OK/OK det=False 3B0_R3_PASS
+
+== env_key_probe  (7 / 7 lines; differs)
+   SAME    genuine new environment
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[True, []] verdict=3B0_R3_PASS verified=True
+   SAME    same environment (no change)
+          v24: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+   CHANGED old key, python_version + trailing space
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+   CHANGED old key, python_version leading space
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+   CHANGED old key, python_version blank '   '
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+   CHANGED old key, python_version '미기록'
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+   CHANGED old key, numpy_version + trailing space
+          v24: pre=[True, []] verdict=3B0_R3_PASS verified=True
+          v25: pre=[False, ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE']] verdict=3B0_R3_TECH_HOLD verified=True
+
+== cuts_any  (22 / 22 lines; byte-identical)
+   (honest in-process cuts in real 12-cell smoke runs - every line equal on v24 and v25)
+
+== cuts_pos  (22 / 22 lines; byte-identical)
+   (honest in-process cuts in real 12-cell smoke runs - every line equal on v24 and v25)
