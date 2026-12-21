@@ -1,0 +1,4 @@
+# 생성기 --check — 2026-12-21 08:22 UTC · 짐 = <scratch>/d3_launch_out/d3_r1b3_pack.tar (리포 밖)
+# 명령: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/make_mixer_d3_r1b3_launch.py --check --out <scratch>/d3_launch_out  (python 3.11 · 3.12 · 3.13 모두 같은 줄)
+CHECK OK · pack sha256 5cdaa072794e78d9e9c5547bbd6b59f2061c50a62fe82c5ac0658ed2ff82a064 · block md5 e6d8f659ec9ed4fae957f2455dd8504e · executor md5 b6d5c2e9e4f3813fe083564e6ee629f0
+rc=0

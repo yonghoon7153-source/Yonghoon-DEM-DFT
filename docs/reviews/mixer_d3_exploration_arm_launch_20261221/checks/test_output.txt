@@ -1,0 +1,38 @@
+# 시험 — 2026-12-21 08:22 UTC · 작업 트리 (HEAD d25228086 + 이 묶음) · python 3.13.18
+# 명령: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 -B -m unittest -v scripts/test_mixer_d3_r1b3_launch.py
+test_crash_is_technical_missing (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_crash_is_technical_missing) ... ok
+test_happy_path (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_happy_path) ... ok
+test_not_terminal (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_not_terminal) ... ok
+test_sbatch_failure_holds_without_retry (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_sbatch_failure_holds_without_retry) ... ok
+test_short_log_is_technical_missing (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_short_log_is_technical_missing) ... ok
+test_timeout_is_technical_missing (scripts.test_mixer_d3_r1b3_launch.EndToEndTests.test_timeout_is_technical_missing) ... ok
+test_block_md5_broken (scripts.test_mixer_d3_r1b3_launch.GateTests.test_block_md5_broken) ... ok
+test_cpu_sum (scripts.test_mixer_d3_r1b3_launch.GateTests.test_cpu_sum) ... ok
+test_deck_byte_changed (scripts.test_mixer_d3_r1b3_launch.GateTests.test_deck_byte_changed) ... ok
+test_disk_floor (scripts.test_mixer_d3_r1b3_launch.GateTests.test_disk_floor) ... ok
+test_libraries_not_found (scripts.test_mixer_d3_r1b3_launch.GateTests.test_libraries_not_found) ... ok
+test_live_time_limits (scripts.test_mixer_d3_r1b3_launch.GateTests.test_live_time_limits) ... ok
+test_output_folder_exists (scripts.test_mixer_d3_r1b3_launch.GateTests.test_output_folder_exists) ... ok
+test_pack_sha_mismatch (scripts.test_mixer_d3_r1b3_launch.GateTests.test_pack_sha_mismatch) ... ok
+test_registration_commit_unset (scripts.test_mixer_d3_r1b3_launch.GateTests.test_registration_commit_unset) ... ok
+test_registration_sha (scripts.test_mixer_d3_r1b3_launch.GateTests.test_registration_sha) ... ok
+test_root_override_refused (scripts.test_mixer_d3_r1b3_launch.GateTests.test_root_override_refused) ... ok
+test_runtime_identity (scripts.test_mixer_d3_r1b3_launch.GateTests.test_runtime_identity) ... ok
+test_same_name_job (scripts.test_mixer_d3_r1b3_launch.GateTests.test_same_name_job) ... ok
+test_scheduler_env_present (scripts.test_mixer_d3_r1b3_launch.GateTests.test_scheduler_env_present) ... ok
+test_unpack_refuses_foreign_root (scripts.test_mixer_d3_r1b3_launch.GateTests.test_unpack_refuses_foreign_root) ... ok
+test_check_committed_outputs (scripts.test_mixer_d3_r1b3_launch.GeneratorTests.test_check_committed_outputs) ... ok
+test_check_detects_drift (scripts.test_mixer_d3_r1b3_launch.GeneratorTests.test_check_detects_drift) ... ok
+test_committed_block_is_paste_safe_and_public_safe (scripts.test_mixer_d3_r1b3_launch.GeneratorTests.test_committed_block_is_paste_safe_and_public_safe) ... ok
+test_pins_equal_g3_and_g2 (scripts.test_mixer_d3_r1b3_launch.GeneratorTests.test_pins_equal_g3_and_g2) ... ok
+test_no_resume (scripts.test_mixer_d3_r1b3_launch.LintTests.test_no_resume) ... ok
+test_np_mismatch (scripts.test_mixer_d3_r1b3_launch.LintTests.test_np_mismatch) ... ok
+test_other_directives (scripts.test_mixer_d3_r1b3_launch.LintTests.test_other_directives) ... ok
+test_runner_ok (scripts.test_mixer_d3_r1b3_launch.LintTests.test_runner_ok) ... ok
+test_time_not_72h (scripts.test_mixer_d3_r1b3_launch.LintTests.test_time_not_72h) ... ok
+test_wall_seconds (scripts.test_mixer_d3_r1b3_launch.LintTests.test_wall_seconds) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in <초>s
+
+OK

@@ -1,0 +1,16 @@
+# 공개 리포 위생 훑기 — 새 파일 전부 (주소 · 홈 절대 경로 · 스크래치 절대 경로 · 이메일 · 모델 이름 · 노드 이름) · 계정 · 사람 이름은 낱말을 이 파일에 적지 않으려 따로 훑음 = 0 건
+# 붙여넣기 블록: 줄 최대 바이트 · ! · 탭 · CR · 끝말 줄 수
+hit scripts/make_mixer_d3_r1b3_launch.py {'home_abs': 1}
+ok  scripts/mixer_d3_r1b3_executor.py
+hit scripts/test_mixer_d3_r1b3_launch.py {'home_abs': 1}
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/LAUNCH.md
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/checks/check_g3_rerun.txt
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/checks/check_output.txt
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/checks/q11_contact_validity.txt
+hit docs/reviews/mixer_d3_exploration_arm_launch_20261221/checks/red_record.txt {'home_abs': 1}
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/checks/test_output.txt
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/d3_r1b3.py
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/d3_r1b3_block.txt
+ok  docs/reviews/mixer_d3_exploration_arm_launch_20261221/launch_manifest.json
+# hit 설명: make_mixer_d3_r1b3_launch.py · test = "/home/" 를 찾는 검사 코드 자신 · red_record = 가짜 홈 <tmp>/home/elsewhere (시험 폴더)
+block: bytes 42691 · lines 923 · max line bytes 239 (tty 한 줄 한도 4095 아래) · ! 0 · tab 0 · CR 0 · first line 'set +H' · delimiter lines 1

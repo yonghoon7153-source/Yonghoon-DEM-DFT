@@ -1,0 +1,75 @@
+{
+ "block": {
+  "file": "d3_r1b3_block.txt",
+  "lines": 923,
+  "md5": "e6d8f659ec9ed4fae957f2455dd8504e"
+ },
+ "block_md5_body": "b6d5c2e9e4f3813fe083564e6ee629f0",
+ "executor_sha256": "92f064e029238727df304a92d52a67b772a38bc3f4dcd67ba0c7516498012455",
+ "expect": {
+  "cpu_cap": 60,
+  "disk_floor_per_arm": 32193231348,
+  "dump_every": 32976,
+  "end_step": 7716595,
+  "n_frames": 234,
+  "n_runs": 4,
+  "np": 20,
+  "partition": "cpu",
+  "qos": "cpu-60",
+  "time": "72:00:00",
+  "time_seconds": 259200
+ },
+ "generator": {
+  "path": "scripts/make_mixer_d3_r1b3_launch.py",
+  "sha256": "c10fc33709348e400c761f564cc4639a7a522786d785f94654d9a8ec74a4f2ce",
+  "template": "scripts/mixer_d3_r1b3_executor.py",
+  "template_sha256": "54da8ab0fd7b1ac12e957798a306403b5e380813b862a4caf44317105ef86d28"
+ },
+ "labels": [
+  "DEVELOPMENT_DATA_ONLY",
+  "PRECAL_MAP",
+  "NOT_A_VERDICT"
+ ],
+ "map_id": "precal-map-1104",
+ "name": "보정 전 탐색 — 미보정 · 개발 자료 · 판정 아님",
+ "pack": {
+  "bytes": 399360,
+  "files": {
+   "PACK.json": "5549c6a59f48325c1c9420ec734d0bf8ec9bdb187453e63f89da0a711a34bf88",
+   "SHA256SUMS": "c77fc4d9c9ebc1f7da7af02fbba4806808a1ba8f47de5d396f5a9dae4cb8350a",
+   "cases/PRECAL_R1_B3_C/Back.stl": "2e7b962d14ced968d8178456feaf2f6a4856edd4b151070c23a8ac1588a461e5",
+   "cases/PRECAL_R1_B3_C/Drum.stl": "fe821a8ab6db0d94151e9d84bf19cc1fad77abb417cd640bf4577c2f87279730",
+   "cases/PRECAL_R1_B3_C/Front.stl": "443f9c3c859b2562dc041cde2af712fdfc4ab0225032ebb9420267c781843c81",
+   "cases/PRECAL_R1_B3_C/deck_meta.json": "755215549c0288d9c2770bcd313fd388b8111733d139c8c6025fbcf9da32777c",
+   "cases/PRECAL_R1_B3_C/in.mixer": "26bf0b8c9f90225be813025650678b8e16697cbab415981201e07f1259431d62",
+   "cases/PRECAL_R1_B3_C/run.sbatch": "d247ba8ff0ef450a6a34862d516fc566e3db88e6c1ab26ce85c0752a7b926f4f",
+   "cases/PRECAL_R1_B3_U/Back.stl": "2e7b962d14ced968d8178456feaf2f6a4856edd4b151070c23a8ac1588a461e5",
+   "cases/PRECAL_R1_B3_U/Drum.stl": "fe821a8ab6db0d94151e9d84bf19cc1fad77abb417cd640bf4577c2f87279730",
+   "cases/PRECAL_R1_B3_U/Front.stl": "443f9c3c859b2562dc041cde2af712fdfc4ab0225032ebb9420267c781843c81",
+   "cases/PRECAL_R1_B3_U/deck_meta.json": "d0135c16fd7372c0d5e7a9ad56d198cd097434cba6a0da24c88561c8eb1ed5fd",
+   "cases/PRECAL_R1_B3_U/in.mixer": "caa3cda3179602a16215295ac170737124919e42d43aa58ad5a31670c7576745",
+   "cases/PRECAL_R1_B3_U/run.sbatch": "7e81a9dbd506b9946cedd0a0b8d1254f368ec930aebe3d58e98bedd4a36354dc",
+   "registration/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md": "741c8537993f7f5ad6e57fc6e7c9e82932938e50f1f1d9aa23cd0e186e71eb6e",
+   "runtime/runtime_reference.json": "c30eeb8b6b52a7276e292421f37ce213a950f273f67ea14e2fba802e8efd82da"
+  },
+  "name": "d3_r1b3_pack.tar",
+  "sha256": "5cdaa072794e78d9e9c5547bbd6b59f2061c50a62fe82c5ac0658ed2ff82a064"
+ },
+ "registration": {
+  "commit": null,
+  "commit_note": "세션이 반입 때 적는다 (Q8 · 첫 제출 전 그 시점 커밋)",
+  "label": "개발 자료 · 결과 전 등록",
+  "pack_path": "registration/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",
+  "repo_path": "docs/reviews/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",
+  "sha256": "741c8537993f7f5ad6e57fc6e7c9e82932938e50f1f1d9aa23cd0e186e71eb6e"
+ },
+ "runtime_reference": {
+  "binary_sha256": "ee2d77261bac9e7fa4e9311c8709e74bf7583a13225a5bc35a791bef9be60a3f",
+  "mpi_sha256": "407990f94f9d3863be273b44e6e8fc96b9a015a3b14763ae0aab60857d1ee72d",
+  "path": "docs/reviews/mixer_e0_pilot_launch_20261116/runtime_reference.json",
+  "sha256": "c30eeb8b6b52a7276e292421f37ce213a950f273f67ea14e2fba802e8efd82da"
+ },
+ "schema": "mixer_d3_r1b3_launch/1",
+ "status": "개발 자료 · 판정 아님 · 실행 = 1저자 승인 뒤만 (등록판 v3 §8-2)",
+ "test_bundle": false
+}

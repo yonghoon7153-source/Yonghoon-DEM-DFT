@@ -1,0 +1,43 @@
+# check_g3.py 다시 돌림 — 2026-12-21 · 작업 트리 HEAD d25228086 (+ 이 묶음의 새 파일 · G3 대상 바이트 무변경)
+# 명령: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 -B docs/reviews/mixer_d3_exploration_arm_g3_20261221/check_g3.py
+# rc 0 · 출력 40 줄 = 커밋된 check_g3_output.txt 와 바이트 같음 (diff 0) · 끝 줄 27/27 PASS
+DEVELOPMENT_DATA_ONLY NOT_A_VERDICT — mixer precal map D3 · G3 static contract · R1_B3 pair (11-09 candidate assets)
+python 3.13.18 · modules = scripts/ · assets = docs/reviews/mixer_inactive_preparation_20261109/candidate/candidate_assets
+  module make_mixer_deck.py sha256 dc253bc8319077bc1e41635ae30ec588eb4a14c899db075e064192c4ef9cf6f7 · from modules folder True
+  module mixer_deck_readback.py sha256 791f72e96bd72d1ad118d347e5dbfdc5fd67e8b30e2ee602c6fbf7109f37091a · from modules folder True
+  module mixer_deck_diff.py sha256 3642fd8bec56c6d55fbb602950338be248792bb4ea5d25ab95b981bc2fe335b3 · from modules folder True
+  module mixer_precal_prepare.py sha256 6e2eb695b702f71c4bfb1bc32c6bf8643e7f0b0a93df59ec6f4310aeca5514c6 · from modules folder True
+  module make_mixer_resume.py sha256 0505c5035f080b438bfc912a7853a23735304cdb9d36368125f3a6bcd67022bf · from modules folder True
+  asset PRECAL_R1_B3_U/in.mixer sha256 caa3cda3179602a16215295ac170737124919e42d43aa58ad5a31670c7576745 (14112 B) · deck_meta.json sha256 d0135c16fd7372c0d5e7a9ad56d198cd097434cba6a0da24c88561c8eb1ed5fd (6562 B)
+  asset PRECAL_R1_B3_C/in.mixer sha256 26bf0b8c9f90225be813025650678b8e16697cbab415981201e07f1259431d62 (14122 B) · deck_meta.json sha256 755215549c0288d9c2770bcd313fd388b8111733d139c8c6025fbcf9da32777c (6566 B)
+--- PRECAL_R1_B3_U
+[U-A1] PASS · dens_table lab20261014 → {'AM': 4.85, 'SE': 1.64, 'VGCF': 2.0, 'PTFE': 2.2}
+[U-A2] PASS · gm_arm γ {'AM_P': 0.1, 'AM_S': 0.1, 'SE': 1.0} · γ_W/γ_SE 0.00256 (= 0.0256 × ρ 0.1 · 규칙과 정확히 같음) · bo_se 212.44 · wall_rule hare2026_x_rho_uncoated_ncm
+[U-A3] PASS · register_arm (이름 꼴 · 덮어쓰기 없음 · gm_arm 사전) OK
+[U-A4] PASS · stiffened_e(20) SE 영률 200000000.0 Pa · 덱 인쇄 .4g = 2e+08 (정확히 같아야)
+[U-A5] PASS · soft (E SE 1e+07) δ0/min r ≤ OVL_CEILING 0.01×(1+1e-9) · 최대 SE-SE 0.352415 % · AM_P-AM_P 0.000811 % · AM_P-AM_S 0.001552 % · AM_P-SE 0.126179 % · AM_P-WALL 0.000268 % · AM_S-AM_S 0.001392 % · AM_S-SE 0.121321 % · AM_S-WALL 0.000460 % · SE-SE 0.352415 % · SE-WALL 0.038436 %
+[U-A6] PASS · 경화 (E SE 2e+08 · hold_bo_pairwise) δ0/min r 최대 SE-SE 0.047830 % · AM_P-AM_P 0.000811 % · AM_P-AM_S 0.001552 % · AM_P-SE 0.019197 % · AM_P-WALL 0.000268 % · AM_S-AM_S 0.001392 % · AM_S-SE 0.018458 % · AM_S-WALL 0.000460 % · SE-SE 0.047830 % · SE-WALL 0.005651 % · 쌍별 F0 비 (경화/soft) 0.999999999999999–1.000000000000000
+[U-A7] PASS · _insert_seed insA 32452843 · insB = _next_prime(seed+2) 32452867 (1…2³¹−1 · 소수)
+[U-A8] PASS · _require_dens_gen (dens_gen lab20261014 · wall_rule · ρ 다시 검사) OK
+[U-A9] PASS · _dt_k(dt_factor 1) → k 1
+[U-A10] PASS · 층상 SE 층 높이 z_hi−z_lo 15.096349 mm > 4·d_SE 0.605600 mm (비 24.928) · 덱 region 토큰 ['-0.00528143', '0.00981492'] 와 같음 True
+[U-A11] PASS · resolve_rpm(fr 0.0827) = 유도 rpm 76.67653377936789 (= 메타 rpm) · Fr 0.082700 · 밴드 검사는 rpm 을 줄 때만 돈다 (이 레시피는 안 돈다 · 참고 FR_BAND (0.055, 0.086) 안 = True)
+[U-B] PASS · validate_case → STATIC_VALID (덱 · 메타 = 오늘 재생성 · read_d2 PASS · registered null · execution_authorized false)
+[U-C] PASS · read_d2 PASS · 인쇄 SE Bo 212.43987014429692 vs bo_se 212.44 (상대 2e-05) · 쌍별 정적 겹침 ≤ 0.01×(1+2e-05) 최대 SE-SE 0.047830 % · AM_P-AM_P 0.000811 % · AM_P-AM_S 0.001552 % · AM_P-SE 0.019197 % · AM_P-WALL 0.000268 % · AM_S-AM_S 0.001392 % · AM_S-SE 0.018458 % · AM_S-WALL 0.000460 % · SE-SE 0.047830 % · SE-WALL 0.005651 %
+--- PRECAL_R1_B3_C
+[C-A1] PASS · dens_table lab20261014 → {'AM': 4.85, 'SE': 1.64, 'VGCF': 2.0, 'PTFE': 2.2}
+[C-A2] PASS · gm_arm γ {'AM_P': 1.0, 'AM_S': 1.0, 'SE': 1.0} · γ_W/γ_SE 0.00256 (= 0.0256 × ρ 0.1 · 규칙과 정확히 같음) · bo_se 212.44 · wall_rule hare2026_x_rho_uncoated_ncm
+[C-A3] PASS · register_arm (이름 꼴 · 덮어쓰기 없음 · gm_arm 사전) OK
+[C-A4] PASS · stiffened_e(20) SE 영률 200000000.0 Pa · 덱 인쇄 .4g = 2e+08 (정확히 같아야)
+[C-A5] PASS · soft (E SE 1e+07) δ0/min r ≤ OVL_CEILING 0.01×(1+1e-9) · 최대 SE-SE 0.352415 % · AM_P-AM_P 0.003764 % · AM_P-AM_S 0.007204 % · AM_P-SE 0.271844 % · AM_P-WALL 0.000578 % · AM_S-AM_S 0.006463 % · AM_S-SE 0.261378 % · AM_S-WALL 0.000992 % · SE-SE 0.352415 % · SE-WALL 0.038436 %
+[C-A6] PASS · 경화 (E SE 2e+08 · hold_bo_pairwise) δ0/min r 최대 SE-SE 0.047830 % · AM_P-AM_P 0.003764 % · AM_P-AM_S 0.007204 % · AM_P-SE 0.041360 % · AM_P-WALL 0.000578 % · AM_S-AM_S 0.006463 % · AM_S-SE 0.039767 % · AM_S-WALL 0.000992 % · SE-SE 0.047830 % · SE-WALL 0.005651 % · 쌍별 F0 비 (경화/soft) 0.999999999999999–1.000000000000000
+[C-A7] PASS · _insert_seed insA 32452843 · insB = _next_prime(seed+2) 32452867 (1…2³¹−1 · 소수)
+[C-A8] PASS · _require_dens_gen (dens_gen lab20261014 · wall_rule · ρ 다시 검사) OK
+[C-A9] PASS · _dt_k(dt_factor 1) → k 1
+[C-A10] PASS · 층상 SE 층 높이 z_hi−z_lo 15.096349 mm > 4·d_SE 0.605600 mm (비 24.928) · 덱 region 토큰 ['-0.00528143', '0.00981492'] 와 같음 True
+[C-A11] PASS · resolve_rpm(fr 0.0827) = 유도 rpm 76.67653377936789 (= 메타 rpm) · Fr 0.082700 · 밴드 검사는 rpm 을 줄 때만 돈다 (이 레시피는 안 돈다 · 참고 FR_BAND (0.055, 0.086) 안 = True)
+[C-B] PASS · validate_case → STATIC_VALID (덱 · 메타 = 오늘 재생성 · read_d2 PASS · registered null · execution_authorized false)
+[C-C] PASS · read_d2 PASS · 인쇄 SE Bo 212.43987014429692 vs bo_se 212.44 (상대 2e-05) · 쌍별 정적 겹침 ≤ 0.01×(1+2e-05) 최대 SE-SE 0.047830 % · AM_P-AM_P 0.003764 % · AM_P-AM_S 0.007204 % · AM_P-SE 0.041360 % · AM_P-WALL 0.000578 % · AM_S-AM_S 0.006463 % · AM_S-SE 0.039767 % · AM_S-WALL 0.000992 % · SE-SE 0.047830 % · SE-WALL 0.005651 %
+--- pair
+[P-D] PASS · diff_d2_decks PASS · F0 비 C/U vs 규칙 √(γ비 곱) (상대 3e-05) 최대 상대 차 8.679e-06 · AM_P-AM_P 9.999913205/10.000000000 · AM_P-AM_S 10.000054805/10.000000000 · AM_P-SE 3.162273092/3.162277660 · AM_P-WALL 3.162265752/3.162277660 · AM_S-AM_S 10.000033382/10.000000000 · AM_S-SE 3.162280874/3.162277660 · AM_S-WALL 3.162284093/3.162277660 · SE-SE 1.000000000/1.000000000 · SE-WALL 1.000000000/1.000000000
+G3 static checks: 27/27 PASS (개발 자료 · 판정 아님 · 동적 계약은 런 뒤 · 이 도구 밖)

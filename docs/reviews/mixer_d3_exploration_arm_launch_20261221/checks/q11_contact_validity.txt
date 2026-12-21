@@ -1,0 +1,39 @@
+# Q11 (가) — scripts/check_contact_validity.py 가 lab20261014 · D2 덱 (in.mixer + 메타 · 런 출력 없음) 을 정적으로 읽나
+# 2026-12-21 · HEAD d25228086 · 읽기만 (도구를 고치거나 새로 만들지 않음) · 개발 자료 · 판정 아님
+판정 = 도구 없음
+근거 1 (명령 줄) — scripts/check_contact_validity.py L2217–2266: 위치 인자 dirs (nargs='*') 가 비면 ap.error ·
+  기본 길 = check(<덤프 폴더>) · --contract 길 = check_window(<런 폴더>) 가 <런>/post 프레임을 읽는다 (L888 frames(os.path.join(run_dir, 'post'))).
+  --expect-deck 은 --contract 안의 정지 벽 기대 덱 (런 폴더 필요) — 덱 + 메타만 주는 정적 길이 없다.
+근거 2 (낱말 수 · 원문 그대로 셈) — 아래 tokens 줄: lab20261014 0 · dens_gen 0 · geomean 0 · mixer_deck_meta 0 · deck_meta 0 = 메타를 읽는 자리 없음.
+관찰 (판정 아님 · 도구 길이 아님) — 도구 안 함수 (deck_walls · motion_clock · count_tolerance · motion_signature) 를 R1_B3 두 덱에 직접 부르면 읽힌다:
+  벽 셋 (Drum · Front · Back · scale 0.0251665) · 회전 주기 0.782508 · 회전 시작 step 1,121,213 · dt 2.373e-07 · 끝 step 7,716,595 ·
+  motion_signature 55772f30f934aa17022b15daa243f78baac18df797012104523a04f9ce0ef2eb (U = C) — 메타는 안 읽음.
+  ⇒ 정적 덱 검사가 필요하면 = 새 명령 줄 길 (만들지 않음 · 세션 · 1저자 몫).
+# 탐침 (스크래치 · 리포 밖 · 런 출력 없음 · __pycache__ 없음 확인)
+# 명령: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 -B <scratch>/q11_probe/probe.py <scratch>/wt_d3_launch
+--- probe.py
+import sys, json
+W = sys.argv[1]
+sys.path.insert(0, W + '/scripts')
+import check_contact_validity as c
+A = W + '/docs/reviews/mixer_inactive_preparation_20261109/candidate/candidate_assets'
+for case in ('PRECAL_R1_B3_U', 'PRECAL_R1_B3_C'):
+    t = open(A + '/' + case + '/in.mixer').read()
+    out = {}
+    for name, fn in (('deck_walls', lambda: c.deck_walls(t)), ('motion_clock', lambda: c.motion_clock(t)),
+                     ('count_tolerance', lambda: c.count_tolerance(t, 20)),
+                     ('motion_signature', lambda: c.motion_signature(t, A + '/' + case))):
+        try:
+            v = fn()
+            if name == 'deck_walls':
+                v = dict(meshes=v['meshes'], used=v['used'], moves={k: dict(period=m['period'], start_step=m['start_step']) for k, m in v['moves'].items()}, dt=v['dt'])
+            out[name] = ('OK', v)
+        except Exception as e:
+            out[name] = ('ERR', type(e).__name__ + ': ' + str(e))
+    print(case, json.dumps(out, ensure_ascii=False, default=str))
+src = open(W + '/scripts/check_contact_validity.py').read()
+print('tokens', {k: src.count(k) for k in ('lab20261014', 'dens_gen', 'geomean', 'mixer_deck_meta', 'deck_meta')})
+--- 출력
+PRECAL_R1_B3_U {"deck_walls": ["OK", {"meshes": {"Drum": ["Drum.stl", 0.0251665], "Front": ["Front.stl", 0.0251665], "Back": ["Back.stl", 0.0251665]}, "used": ["Drum", "Front", "Back"], "moves": {"Drum": {"period": 0.782508, "start_step": 1121213}, "Front": {"period": 0.782508, "start_step": 1121213}, "Back": {"period": 0.782508, "start_step": 1121213}}, "dt": 2.373e-07}], "motion_clock": ["OK", [["move", "mvD", "Drum", 1121213], ["move", "mvF", "Front", 1121213], ["move", "mvB", "Back", 1121213], ["end", 7716595]]], "count_tolerance": ["OK", [{"1": 20, "2": 20, "3": 0}, [[[1, 2], 842], [[3], 99158]], ""]], "motion_signature": ["OK", "55772f30f934aa17022b15daa243f78baac18df797012104523a04f9ce0ef2eb"]}
+PRECAL_R1_B3_C {"deck_walls": ["OK", {"meshes": {"Drum": ["Drum.stl", 0.0251665], "Front": ["Front.stl", 0.0251665], "Back": ["Back.stl", 0.0251665]}, "used": ["Drum", "Front", "Back"], "moves": {"Drum": {"period": 0.782508, "start_step": 1121213}, "Front": {"period": 0.782508, "start_step": 1121213}, "Back": {"period": 0.782508, "start_step": 1121213}}, "dt": 2.373e-07}], "motion_clock": ["OK", [["move", "mvD", "Drum", 1121213], ["move", "mvF", "Front", 1121213], ["move", "mvB", "Back", 1121213], ["end", 7716595]]], "count_tolerance": ["OK", [{"1": 20, "2": 20, "3": 0}, [[[1, 2], 842], [[3], 99158]], ""]], "motion_signature": ["OK", "55772f30f934aa17022b15daa243f78baac18df797012104523a04f9ce0ef2eb"]}
+tokens {'lab20261014': 0, 'dens_gen': 0, 'geomean': 0, 'mixer_deck_meta': 0, 'deck_meta': 0}
