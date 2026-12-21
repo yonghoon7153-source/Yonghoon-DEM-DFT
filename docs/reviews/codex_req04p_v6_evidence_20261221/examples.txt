@@ -1,0 +1,42 @@
+101 normalized (area, live, broken), capacity (50, 2, 2) 19.520259177452136 (50, 2, 2) 22.360679774997898
+101 swap on identical-area faces; same summary True
+102 GO projection [1] unfiltered file [0, 1, 2]
+102 listed columns, spare basis columns 24 0
+102 bond-free bin: areas [1,1] vs active bin [2], broken share bin/global 1/2 1/4
+103 decimal p10 vs map (0, True, False) (1, False, True) compare 28.999999999999996 29.0
+103 exact p50 pre/post 15g [0.9999999999999999, 1.0] ['1', '1'] (1, False, True) (0, True, False)
+103 grouped p10 flag vs map (0.0, True, False) (0.0, False, False)
+104 paired components checked (n,s,b,t) [False, True, True, True] unassigned
+104 paired components checked (n,s,b,t) [False, True, True, False] normal_only
+104 paired components checked (n,s,b,t) [True, True, True, False] normal_only
+104 paired components checked (n,s,b,t) [True, True, True, True] four
+104 inner normals (0,0), boundary (+1,-1) abs diff 2 D_n 0
+104 main eligible pairs vs number of runs with breaks [3, 1, 0, 0]
+105 direct, printed conversion, sign-consistent 1.0 -1.0 1.0
+106 interval, cumulative, mixed (0, 1) (2, 3) (2, 1)
+106 one of two lost: live, unbonded 1 False
+107 main radius, fixed comparison at .25: area ratio and capacity ratio 0.05 25.0 11.180339887498949
+107 main radius, fixed comparison at .25: area ratio and capacity ratio 0.05125000000625 23.795359899014812 10.77380741996543
+201 normal inverse vs mixed inverse at B=1 5/3 1
+202 T, relative difference, ≤ 0.00023 84.1194404835183 0.0002311057159506227 False
+E4/E6 a W load_ratio phi sigma G 0.05 0.11 0.6538918 0.02439125 4.587915 0.002683037
+E4/E6 a W load_ratio phi sigma G 0.05 0.56 0.2898065 0.02439125 10.35173 0.0136591
+E4/E6 a W load_ratio phi sigma G 0.07 0.11 0.3947424 0.04780684 7.599892 0.005258753
+E4/E6 a W load_ratio phi sigma G 0.07 0.56 0.1749509 0.04780684 17.14767 0.02677183
+E4/E6 a W load_ratio phi sigma G 0.14 0.11 0.1395625 0.1912274 21.49574 0.02103501
+E4/E6 a W load_ratio phi sigma G 0.14 0.56 0.06185448 0.1912274 48.50093 0.1070873
+E4/E6 a W load_ratio phi sigma G 0.2 0.11 0.08173647 0.39026 36.70332 0.0429286
+E4/E6 a W load_ratio phi sigma G 0.2 0.56 0.03622582 0.39026 82.81386 0.2185456
+E4/E6 a W load_ratio phi sigma G 0.24 0.11 0.06217904 0.5619743 48.24777 0.06181718
+E4/E6 a W load_ratio phi sigma G 0.24 0.56 0.02755791 0.5619743 108.8617 0.3147056
+E4/E6 a W load_ratio phi sigma G 0.3 0.11 0.0444917 0.8780849 67.42831 0.09658934
+E4/E6 a W load_ratio phi sigma G 0.3 0.56 0.01971884 0.8780849 152.1388 0.4917275
+PA4 final outlier: mean, relative half difference, last 1.0001980198019802 0.00039207922329494063 1.02
+PA4 0..100 shared midpoint 101 {50}
+H3 entry {a} sample {a,b} event {b,c} observed union ['a', 'b', 'c']
+H4 orientation test [(0.499, 'lo'), (0.5, 'middle'), (0.865, 'middle'), (0.866, 'hi')]
+PA4 two values lower median (2, True, False)
+PA4 duplicated step numbers 4 2
+H2 force and sign reversed, energy-like squares (1, -1) (1, 1)
+O16 unbonded plus surviving, count p50 all vs bonded 0 1
+per arm 27 9 3 1 total 40

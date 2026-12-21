@@ -1,0 +1,35 @@
+Python 3.13.17
+map arithmetic x2 equals printed output 35 db1ffe0509ef3b724e65278889881e164590e2ec19d7032617eb9eac115199ba
+v 3 c56802b8e 3eafd6f48a9117d69a1b3e79c8c5e899521b762e same as review copy True
+v 4 33ae9d963 07e3fa23b5980cfc83eee6d3e4caae2e5c36a282 same as review copy False
+local text without annotations matches original tree ID True
+v 4 ca4d1ec89 e816146066c89e38c193537a4345639dacc74fb1 same as review copy True
+v 5 33d462f53 d373bfce2d61941e9588e9387e13c6f7de85d1a0 same as review copy False
+local text without annotations matches original tree ID True
+v 5 ca28522fa 08b2fc9e4d61e52f6e5db265128e40ece69e3465 same as review copy True
+v 6 8005a515f 869ec1e28f6d5a072f24a58a336e1ee82bafadf0 same as review copy True
+v3 approval history hunks [b'@@ -7 +7 @@']
+4 610 6c7515adabf798555ccff467cf5798308dc43eb31781385ab4f30abedf526f36 H1..13 [24, 28, 19, 18, 8, 8, 18, 20, 4, 5, 32, 41, 18]
+H4 lines [235, 239, 240, 241, 242, 254, 255, 308, 309, 477, 519, 546, 566, 579]
+5 679 75bb931226c36141bb9a818071d5d8705df97db7d2964a106296e118a7d693f0 H1..13 [24, 28, 19, 19, 8, 8, 18, 20, 4, 5, 32, 41, 18]
+H4 lines [251, 255, 256, 257, 258, 270, 271, 324, 325, 500, 558, 588, 635, 648]
+6 836 278e8835545590255dca7601691a233e861d2709e16b3e822e069813c14971b4 H1..13 [24, 28, 19, 19, 8, 8, 18, 20, 4, 5, 32, 41, 14]
+H4 lines [313, 319, 320, 321, 322, 334, 335, 405, 406, 592, 673, 713, 792, 805]
+map 336 d6832c8cd631cbd024cf78f933a29f4a5cf770749016ca694b1c60d621db5b5b
+line mappings 116 Counter({'=': 75, 'S': 38, 'R': 3})
+S smallest [(0.6875, '626', '783'), (0.8108, '636', '793'), (0.8482, '554', '669'), (0.8776, '135', '160'), (0.8881, '270', '334')]
+버팀 8 [7, 8, 9, 41, 322, 345, 816, 828]
+M_f 6 [7, 9, 41, 322, 697, 748]
+여유 25 [7, 8, 9, 41, 44, 54, 90, 111, 218, 322, 323, 332, 333, 345, 349, 397, 699, 746, 748, 763, 783, 817, 824]
+버티 3 [8, 21, 70]
+버틴 3 [346, 366, 395]
+안전 9 [90, 331, 342, 346, 395, 397, 713, 746, 783]
+열리기 0 []
+10–54 2 [746, 783]
+9.91–53.46 4 [713, 746, 783, 793]
+phase-field 0 []
+v6 · 목적 정정 64 68
+v6 · D1 주 팔 41 47
+v6 · 이름 36 44
+w_ad_req04_pellet_prereg_draft_v6_20261221.md IPv4/email/home-path/CR [0, 0, 0, 0]
+w_ad_req04_pellet_v6_changes_20261221.md IPv4/email/home-path/CR [0, 0, 0, 0]
