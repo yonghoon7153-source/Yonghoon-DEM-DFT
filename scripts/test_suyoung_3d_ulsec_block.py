@@ -242,7 +242,7 @@ if [ "${1:-}" = "-c" ]; then
   case "${2:-}" in
     *ULSEC_VERSION_PROBE*)
       echo "[Taichi] version banner line"
-      echo "ULSEC_VERSION_PROBE ${FAKE_PYVER:-3.10.20 1.26.4 1.7.3}"
+      echo "ULSEC_VERSION_PROBE ${FAKE_PYVER-3.10.20 1.26.4 1.7.3}"
       exit 0
       ;;
   esac
@@ -272,6 +272,9 @@ class _Rig:
             d.mkdir(parents=True, exist_ok=True)
         self.run_dir = tmp / run_name
         self.run_dir.mkdir(parents=True, exist_ok=True)
+        # A RUN_DIR left in the shell by another paste block (e.g. a Wave 1H folder) must never be used.
+        self.decoy = tmp / "decoy_other_block_run"
+        self.decoy.mkdir(parents=True, exist_ok=True)
         shutil.copy2(RUN_SH, self.run_dir / "ulsec_run.sh")
         shutil.copy2(code_tgz, self.run_dir / "ulsec_code.tgz")
         stub = tmp / "stub_prod.py"
@@ -290,7 +293,7 @@ class _Rig:
         self.env.update(
             PATH=f"{self.fbin}:{os.environ.get('PATH', '/usr/bin:/bin')}",
             HOME=str(self.home),
-            RUN_DIR=str(self.run_dir),
+            RUN_DIR=str(self.decoy),
             USER="fakeacct",
             STUB_REC_DIR=str(self.rec),
             STUB_BASE_RECEIPT=str(BASE_RECEIPT),
@@ -462,15 +465,27 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
             paste.mkdir()
             shutil.copy2(self._code_tgz_path(), paste / "ulsec_code.tgz")
             run_dir = paste / "ulsec_run_test"
-            e = dict(rig.env, RUN_DIR=str(run_dir))
+            e = dict(rig.env, ULSEC_RUN_DIR=str(run_dir))
             r = subprocess.run(["bash", str(BLOCK_TXT)], env=e, cwd=str(paste), capture_output=True, text=True, timeout=600)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("UNPACK_OK", r.stdout)
             self.assertIn("CHECK_OK", r.stdout)
             self.assertNotIn("PASTE_CORRUPTED", r.stdout)
             self.assertEqual((run_dir / "ulsec_run.sh").read_bytes(), RUN_SH.read_bytes())
+            for fn in CODE_FILES:
+                self.assertTrue((run_dir / "code" / "scripts" / fn).is_file(), fn)
             self.assertEqual(rig.calls("sbatch"), [], "paste block must not submit")
+            self.assertEqual(list(rig.decoy.iterdir()), [], "a RUN_DIR from another block must stay untouched")
             self._assert_clean_text(r.stdout + r.stderr, "paste output", rig)
+
+            # default folder = <paste folder>/ulsec_run_20261221, still ignoring the stale RUN_DIR
+            e_def = dict(rig.env)
+            e_def.pop("ULSEC_RUN_DIR", None)
+            r_def = subprocess.run(["bash", str(BLOCK_TXT)], env=e_def, cwd=str(paste), capture_output=True, text=True, timeout=600)
+            self.assertEqual(r_def.returncode, 0, r_def.stdout + r_def.stderr)
+            self.assertIn("CHECK_OK", r_def.stdout)
+            self.assertTrue((paste / "ulsec_run_20261221" / "ulsec_run.sh").is_file())
+            self.assertEqual(list(rig.decoy.iterdir()), [], "a RUN_DIR from another block must stay untouched")
 
             blk = BLOCK_TXT.read_text(encoding="utf-8")
             body_start = blk.index("<<'ULSEC_RUNNER_EOF'\n") + len("<<'ULSEC_RUNNER_EOF'\n")
@@ -479,7 +494,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
             bad_path = Path(td) / "bad_block.txt"
             bad_path.write_text(bad_blk, encoding="utf-8", newline="\n")
             run_bad = paste / "ulsec_run_bad"
-            e2 = dict(rig.env, RUN_DIR=str(run_bad))
+            e2 = dict(rig.env, ULSEC_RUN_DIR=str(run_bad))
             r2 = subprocess.run(["bash", str(bad_path)], env=e2, cwd=str(paste), capture_output=True, text=True, timeout=600)
             self.assertIn("PASTE_CORRUPTED", r2.stdout)
             self.assertNotIn("UNPACK_OK", r2.stdout)
@@ -694,6 +709,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
             st2 = rig.runner("stop", "--confirm-first-author-stop", extra={"FAKE_SQUEUE_OURJOB": JOBID})
             self.assertEqual(st2.returncode, 0, st2.stdout + st2.stderr)
             self.assertEqual(rig.calls("scancel"), [JOBID], "scancel must receive exactly our job id")
+            self.assertEqual(list(rig.decoy.iterdir()), [], "the runner and the job must ignore an inherited RUN_DIR")
 
     # ------------------------------------------------------------------ 06
     def test_06_collect_hygiene_and_identity_refusals(self):
@@ -718,6 +734,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
                 self.assertEqual(list(rig.run_dir.glob("ulsec_return_*.tgz")), [], tag)
                 self.assertFalse((rig.run_dir / f"collect_{JOBID}").exists(), f"{tag}: staging folder left behind")
                 self.assertNotIn(inj, r.stdout + r.stderr, f"{tag}: refusal must not echo the matched text")
+                self.assertIn("ulsec_job.log", r.stdout, f"{tag}: refusal must name the offending file")
                 self._assert_clean_text(r.stdout + r.stderr, f"{tag} refusal output", rig)
             jlog.write_bytes(orig)
             ok = rig.runner("collect")
@@ -727,6 +744,15 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
             bad = rig.runner("collect", extra={"FAKE_PYVER": "3.11.18 2.4.6 1.6.0"})
             self.assertNotEqual(bad.returncode, 0)
             self.assertNotIn("COLLECTED_OK", bad.stdout)
+            # collect runs the pinned hygiene tool only: a drifted tool refuses before packing
+            tool = rig.run_dir / "code" / "scripts" / "suyoung_3d_wave1g.py"
+            tool_orig = tool.read_bytes()
+            tool.write_bytes(tool_orig + b"\n# drift\n")
+            drift = rig.runner("collect")
+            self.assertEqual(drift.returncode, 2, drift.stdout + drift.stderr)
+            self.assertIn("COLLECT_STOP", drift.stdout)
+            self.assertNotIn("COLLECTED_OK", drift.stdout)
+            tool.write_bytes(tool_orig)
 
     # ------------------------------------------------------------------ 07
     def test_07_recontact_fail_timeout_gates_and_no_resubmit(self):
@@ -880,6 +906,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
                 r = run_end()
                 self.assertNotEqual(r.returncode, 0, f"{tag}: must not pass\n{r.stdout}{r.stderr}")
                 self.assertNotIn("END_CLASS=PASS", r.stdout, tag)
+                self.assertIn("END_CLASS=TECH_ERROR", r.stdout, tag)
 
             marker_breaks = [
                 ("rc_1", lambda m: m.__setitem__("rc", "1")),
@@ -896,6 +923,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
                 r = run_end()
                 self.assertNotEqual(r.returncode, 0, f"{tag}: must not pass\n{r.stdout}{r.stderr}")
                 self.assertNotIn("END_CLASS=PASS", r.stdout, tag)
+                self.assertIn("END_CLASS=TECH_ERROR", r.stdout, tag)
 
             def flip(p: Path) -> None:
                 b = bytearray(p.read_bytes())
@@ -933,6 +961,7 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
             self.assertIn("END_CLASS=UNLOAD_RECONTACT_HOLD", rr.stdout)
             for tag, extra_mut, rc in (
                 ("recontact_rc0", None, "0"),
+                ("recontact_rc2", None, "2"),
                 ("recontact_count0", lambda r: r.__setitem__("recontact_event_count", 0), "1"),
                 ("recontact_nonfinite", lambda r: r.__setitem__("nonfinite_count", 3), "1"),
                 ("recontact_not_detached", lambda r: r.__setitem__("detached", False), "1"),
@@ -945,6 +974,21 @@ class TestUlsecOneGpuBlock(unittest.TestCase):
                         _e(rec)
 
                 write_valid(rec_mut=mut, rc=rc)
+                r = run_end()
+                self.assertNotIn(r.returncode, (0, 10), f"{tag}\n{r.stdout}{r.stderr}")
+                self.assertIn("END_CLASS=TECH_ERROR", r.stdout, tag)
+
+            # self-consistent INCOMPLETE records whose failure is NOT recontact -> TECH_ERROR, never HOLD
+            def incomplete(verdict_key):
+                def _m(rec):
+                    rec["status"] = "AM_3WAY_INCOMPLETE"
+                    rec["verdict"][verdict_key] = False
+                    rec["verdict"]["u4_real_load_verified"] = False
+                return _m
+
+            for tag, vk in (("incomplete_unload_not_clean", "u4_unload_clean"),
+                            ("incomplete_real_load_not_reached", "real_load_reached")):
+                write_valid(rec_mut=incomplete(vk), rc="1")
                 r = run_end()
                 self.assertNotIn(r.returncode, (0, 10), f"{tag}\n{r.stdout}{r.stderr}")
                 self.assertIn("END_CLASS=TECH_ERROR", r.stdout, tag)
