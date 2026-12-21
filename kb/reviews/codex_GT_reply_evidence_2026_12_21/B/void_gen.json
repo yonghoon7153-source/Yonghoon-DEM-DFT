@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "void_count": 1,
+    "blocks_equal": true,
+    "decision": "D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run",
+    "key": "⏩_개정_5_2026_12_18_결과_전 (kgy V1 런 하나 무효 · 사용자)",
+    "no_duplicate_json_keys": true
+  },
+  "generator": {
+    "non_string": "refused",
+    "second_lowercase": "refused",
+    "dupe_hash": "accepted: 1",
+    "dupe_name": "accepted: 1",
+    "second_name": "refused",
+    "second_name_upper": "refused",
+    "name_attached": "refused",
+    "sha_attached": "refused",
+    "same_rows": "refused",
+    "uppercase_primary": "accepted: 1",
+    "empty_both": "refused",
+    "empty_card": "refused",
+    "seal_extra_char": "refused",
+    "name_extra_digit": "refused",
+    "second_uppercase": "refused",
+    "clean": "accepted: 1",
+    "proposed": "refused",
+    "other_proposed": "refused",
+    "void_id_missing": "refused",
+    "runner_changed": "refused",
+    "hash_mismatch_together": "refused",
+    "duplicate_id": "refused",
+    "duplicate_decision_field": "refused",
+    "active_prefix": "refused",
+    "list_swapped": "refused",
+    "inactive_card": "refused"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "fp4": "f126e98aca496fec",
+  "fp5": "9a5819908f2797a4",
+  "steps": {
+    "origin_setup": {
+      "real_repo_4a09_ancestor_of_bd8e": true,
+      "sim_sc_4a09": "e56ba5cad067d47f36a410623958a26fde40e919",
+      "sim_gt_bd8e": "38b1bc6b5c6de8350fbf2680fff27b5e15dc245b",
+      "sc_sec2_fp": "c382d2de11c1db4e",
+      "gt_sec2_fp": "781839b5a3a2d80c",
+      "files_in_snapshot": 51
+    },
+    "sec4_dangling_stopped": {
+      "rc": 1,
+      "stopped": true,
+      "origin_head_unchanged": true
+    },
+    "sec4_caller_set_u_no_user": {
+      "rc": 1,
+      "unbound_user": true,
+      "snippet": "다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\n  사본 12 파일 — 이 뒤 검사 · 가림 · 커밋은 이 사본만\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)\nbash: line 406: USER: unbound variable\n",
+      "origin_head_unchanged": true
+    },
+    "sec4_collect": {
+      "rc": 0,
+      "pushed_new_commit": true,
+      "collected_commit": "a3f75e163a45cc280f41070ed685672e71b9f999",
+      "parent_is_gt": true,
+      "home_redacted_in_chain_log": true,
+      "leftover_session_refs": "",
+      "sec4_lines": [
+        "== ① V1 런 끝 확인 — ~/work/runs · gbthv1 폴더 · out 을 다 읽을 수 있음 (못 읽음 ≠ 없음) · 무효 런 (VOID) 먼저 — 폴더 · out · 봉인 (링크 아님 · 일반 파일 · 전체 sha256 = 기록) 이 그대로 · 봉인된 gbthv1 폴더 하나 (무효 런은 빼고 세고 회수하지 않는다 · 이 봉인이 무효 봉인이면 멈춤) · 봉인 없이 성공 기록만 남은 폴더 없음 · tmux · 실행기 없음 · STOPPED.txt 없음 (깨진 링크도) · 사본 한 번 (이 뒤 검사 · 가림 · 커밋은 사본만) · done.txt = RC=0 한 줄 · 봉인 = 옆 .sha256 = progress · 입력 · 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로",
+        "  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 a574dc3a9fa1f7ee… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다",
+        "  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048",
+        "  ✓ 봉인 sha256 e00e341da33e97bb… · RC=0 · 입력 · 드라이버 · 실행기 · 코드 사본 · 체크포인트 = 핀 · 봉인 칸 · 이름 조회 · 봉인 안 홈 경로 · 계정 · 호스트 · IP 없음",
+        "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · claude/evac-2026-12-16 끝으로 (이 세션 전용 ref · 받은 SHA 로만 · 남으면 끝날 때 그 값일 때만 지움) · node.txt 의 판 = origin 의 조상 · 목적 폴더 없음",
+        "== ③ 가림 — 봉인 · 옆 .sha256 은 바이트 그대로 (사본 = S1) · 실행 기록은 홈 별칭 (HOME · pwd -P · 링크 단계 · getent 홈) 을 ~ 로 · 누출 검사 (홈 경로 · 계정 · 호스트 · IP — IPv4 · IPv6 · 확장형 · 대소문자) · RAW_SHA256SUMS",
+        "  ✓ 13 파일 · 가림 · 누출 0 · RAW_SHA256SUMS",
+        "== ④ 커밋 (claude/evac-2026-12-16) — 올린 목록 = 사본 · 올린 봉인 · progress = S1 · 커밋 대조 (부모 = 받은 판 · 커밋 하나 · 목록 · 바이트 = 사본 · 모드 100644 · 이름 gbthv1 · 메시지 전체)",
+        "== ⑤ 올리기 준비 — 다시 받기 (이 세션 전용 ref) · 그새 앞섰으면 그 위로 (rebase · 이름 gbthv1 · 목적 폴더가 거기 없을 때만) · 올릴 커밋 다시 대조 (부모 = 받은 판 · 커밋 하나 · 목적 폴더 = 사본 · 바이트 · 모드 · 이름 · 메시지 전체)",
+        "== ⑥ push — 대조한 커밋 a3f75e163a45 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+      ]
+    },
+    "sec5_judge": {
+      "rc": 0,
+      "judge_done_banner": true,
+      "v1_judge_rc_0_or_1": true,
+      "judge_dir_count": 1,
+      "judge_files": [
+        "SHA256SUMS",
+        "v1_gates.json",
+        "v1_judge.log"
+      ],
+      "leftover_session_refs": "",
+      "sec5_lines": [
+        "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)",
+        "== ② 기록 먼저 (카드 §9 ③) — 이 sha256 이 HEAD 의 kb/open_items.md 와 카드에 있다 · 게이트 표 폴더 없음",
+        "== ③ v1-judge (실행 판 e56ba5cad067 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만",
+        "V1 ① 못 넘음 · ② 못 넘음 → V1 못 넘음 · 게이트 표 → db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048_judge_2026_12_21/v1_gates.json",
+        "  v1-judge 종료 1 (0 통과 · 1 못 넘음)",
+        "✅ 판정 끝 — db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048_judge_2026_12_21 (위 한 줄을 open_items · 카드에 적는다 · 못 넘음이면 카드 §6 · 값은 v1_gates.json 에만)"
+      ]
+    }
+  }
+}

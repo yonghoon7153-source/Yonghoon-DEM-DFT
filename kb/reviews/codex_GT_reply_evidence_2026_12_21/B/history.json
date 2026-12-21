@@ -1,0 +1,503 @@
+{
+  "stop_2": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "paused": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "ended": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "phase_running": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "qe_visible": {
+    "checkmark": false,
+    "qe_claim_zero": false,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "tmux_visible": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "qe_during_samples": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "fixture_qe_visible_after": true,
+    "collect_history_pass": true
+  },
+  "pgrep_error": {
+    "checkmark": false,
+    "qe_claim_zero": false,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "pgrep_unavailable": {
+    "checkmark": false,
+    "qe_claim_zero": false,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "id_error": {
+    "checkmark": false,
+    "qe_claim_zero": false,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "tmux_error": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "pgrep_error_pipefail": {
+    "checkmark": false,
+    "qe_claim_zero": false,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "caller_ifs": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "caller_errexit_pipefail": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "display_101": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "advisory_warning": true,
+    "collect_history_pass": true
+  },
+  "void_missing": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_seal_missing": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_changed": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_seal_link": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_out_link": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_dir_link": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_noglob": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_globignore": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_unlistable": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_out_inaccessible": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_progress": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sidecar": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sidecar_dangling": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_noglob": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_globignore": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_second_line": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "progress_unreadable": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "tmux_rc1_unknown": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "tmux_conn_error": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "tmux_session_error": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "two_gpu": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "advisory_warning": true,
+    "collect_history_pass": true
+  },
+  "nul_gpu": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "advisory_warning": true,
+    "collect_history_pass": true
+  },
+  "gpu_error": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "advisory_warning": true,
+    "collect_history_pass": true
+  },
+  "gpu_one_end": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "advisory_warning": true,
+    "collect_history_pass": true
+  },
+  "progress_dangling": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "progress_dir": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "done_dir": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "grep_error_done": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "grep_error_progress": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "sum_error": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "other_sealed_readonly_globignore": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": true,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_ifs": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_failglob": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_nullglob": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_globignorefail": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_broken_dir": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_broken_out": {
+    "checkmark": false,
+    "qe_claim_zero": true,
+    "stop_message": true,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_failure_padded_rc": {
+    "checkmark": true,
+    "qe_claim_zero": true,
+    "stop_message": false,
+    "stderr": false,
+    "rc": 0,
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  }
+}

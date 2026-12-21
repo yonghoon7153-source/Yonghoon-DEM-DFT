@@ -1,0 +1,80 @@
+{
+  "clean": {
+    "rc": 0,
+    "enumeration_stub_calls": 0,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 4,
+    "rejected": 0,
+    "proposed_exact_list_matches": true
+  },
+  "ifs": {
+    "rc": 0,
+    "enumeration_stub_calls": 0,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 4,
+    "rejected": 0,
+    "proposed_exact_list_matches": true
+  },
+  "error": {
+    "rc": 0,
+    "enumeration_stub_calls": 1,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 0,
+    "rejected": 4,
+    "proposed_exact_list_matches": false
+  },
+  "partial": {
+    "rc": 0,
+    "enumeration_stub_calls": 1,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 1,
+    "rejected": 3,
+    "proposed_exact_list_matches": false
+  },
+  "zero": {
+    "rc": 0,
+    "enumeration_stub_calls": 1,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 0,
+    "rejected": 4,
+    "proposed_exact_list_matches": false
+  },
+  "fix_clean": {
+    "rc": 0,
+    "enumeration_stub_calls": 1,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 4,
+    "rejected": 0,
+    "proposed_exact_list_matches": true
+  },
+  "fix_ifs": {
+    "rc": 0,
+    "enumeration_stub_calls": 1,
+    "pushed": true,
+    "receipts_or_postchecks": 4,
+    "bound_rows": 4,
+    "rejected": 0,
+    "proposed_exact_list_matches": true
+  },
+  "fix_error": {
+    "rc": 1,
+    "enumeration_stub_calls": 1,
+    "pushed": false
+  },
+  "fix_partial": {
+    "rc": 1,
+    "enumeration_stub_calls": 1,
+    "pushed": false
+  },
+  "fix_zero": {
+    "rc": 1,
+    "enumeration_stub_calls": 1,
+    "pushed": false
+  }
+}

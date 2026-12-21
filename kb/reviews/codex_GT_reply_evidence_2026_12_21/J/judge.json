@@ -1,0 +1,122 @@
+{
+  "matching_card": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": true,
+    "at_push_sha_matches_prereg": true,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "same_id_wrong_sha": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": true,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 1,
+    "judge_reached": false,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "prereg_only": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 1,
+    "judge_reached": false,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "registered_elsewhere": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "clean": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "strictifs": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "gate_miss": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": false,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "dirty_all": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 0,
+    "judge_reached": true,
+    "synth_gate": true,
+    "table_count": 1,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  },
+  "missing_ref": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 1,
+    "judge_reached": true,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": true,
+    "refs_left": 0
+  },
+  "ledger_mismatch": {
+    "mock_collection_pushed": true,
+    "at_push_id_matches_prereg": false,
+    "at_push_sha_matches_prereg": false,
+    "collected_digest_matched": true,
+    "rc": 1,
+    "judge_reached": false,
+    "synth_gate": null,
+    "table_count": 0,
+    "missing_ref_stopped_by_driver": false,
+    "refs_left": 0
+  }
+}

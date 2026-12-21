@@ -1,0 +1,815 @@
+{
+  "stage2_guard_snippet": [
+    [
+      595,
+      "    out, tp, km, i, n = [], [], [], 0, 0"
+    ],
+    [
+      596,
+      "    for a, b, r, h in sorted(sp):"
+    ],
+    [
+      597,
+      "        if b <= i:"
+    ],
+    [
+      598,
+      "            continue"
+    ],
+    [
+      599,
+      "        if a < i:"
+    ],
+    [
+      600,
+      "            a, r = i, \"\""
+    ],
+    [
+      601,
+      "        if a > i:"
+    ],
+    [
+      602,
+      "            km.append((i, a, n))"
+    ],
+    [
+      603,
+      "            out.append(x[i:a])"
+    ],
+    [
+      604,
+      "            n += a - i"
+    ],
+    [
+      605,
+      "        tp.append((n, h))"
+    ],
+    [
+      606,
+      "        out.append(r)"
+    ],
+    [
+      607,
+      "        n += len(r)"
+    ],
+    [
+      608,
+      "        tp.append((n, h))"
+    ],
+    [
+      609,
+      "        i = b"
+    ],
+    [
+      610,
+      "    km.append((i, len(x), n))"
+    ],
+    [
+      611,
+      "    out.append(x[i:])"
+    ],
+    [
+      612,
+      "    return \"\".join(out), tp, km"
+    ],
+    [
+      613,
+      "def remap(p, km):  # 옛 자리 → 새 자리 (지운 자리 안이면 그 자리)"
+    ],
+    [
+      614,
+      "    k = bisect.bisect_right([a for a, _, _ in km], p) - 1"
+    ],
+    [
+      615,
+      "    return 0 if k < 0 else km[k][2] + min(p, km[k][1]) - km[k][0]"
+    ],
+    [
+      616,
+      "def oct3(z):"
+    ],
+    [
+      617,
+      "    return 0 < len(z) <= 3 and int(z) <= 255"
+    ],
+    [
+      618,
+      "def ghit(c, tp, g3):  # 닿는 자리가 주소 꼴 조각 안 (굳은 서식 — 꺾쇠 · 링크 꼴 — 은 앞뒤 끝도) · 이름 세 글자 조각 (낱말 가운데) 에 있나"
+    ],
+    [
+      619,
+      "    if not tp:"
+    ],
+    [
+      620,
+      "        return False"
+    ],
+    [
+      621,
+      "    hd = sorted(set(p for p, h in tp if h))"
+    ],
+    [
+      622,
+      "    tp = sorted(set(p for p, h in tp))"
+    ],
+    [
+      623,
+      "    def near(a, b, soft=2):   # soft = 1 무른 자리 (조각 안) 만 · 0 굳은 자리 (끝 포함) 만 · 2 둘 다"
+    ],
+    [
+      624,
+      "        k = bisect.bisect_right(tp, a)"
+    ],
+    [
+      625,
+      "        if soft and k < len(tp) and tp[k] < b:"
+    ],
+    [
+      626,
+      "            return True"
+    ],
+    [
+      627,
+      "        k = bisect.bisect_left(hd, a)"
+    ],
+    [
+      628,
+      "        return soft != 1 and k < len(hd) and hd[k] <= b"
+    ],
+    [
+      629,
+      "    for m in re.finditer(\"[0-9.]+\", c):   # IPv4 조각 — 이어진 0–255 토막 수 r · 무른 서식이 안에 들면 셋 넘게 (라벨이 붙어도 주소면 셋은 남는다 · '1.0*2 + 0.5*2' 꼴 곱셈은 둘) · 굳은 서식은 둘 넘게 (끝도)"
+    ],
+    [
+      630,
+      "        r = k = 0"
+    ],
+    [
+      631,
+      "        for z in m.group(0).split(\".\"):"
+    ],
+    [
+      632,
+      "            k = k + 1 if oct3(z) else 0"
+    ],
+    [
+      633,
+      "            r = max(r, k)"
+    ],
+    [
+      634,
+      "        if (r > 2 and near(m.start(), m.end(), 1)) or (r > 1 and near(m.start(), m.end(), 0)):"
+    ],
+    [
+      635,
+      "            return True"
+    ],
+    [
+      636,
+      "    for m in re.finditer(\"[0-9A-Fa-f:]+\", c):"
+    ],
+    [
+      637,
+      "        z = m.group(0)"
+    ],
+    [
+      638,
+      "        if z.count(\":\") >= 2 and len([y for y in z.split(\":\") if y]) >= 2 and not (z.count(\":\") == 2 and m.start() and c[m.start() - 1].isalnum()) and near(m.start(), m.end()):"
+    ],
+    [
+      639,
+      "            return True"
+    ],
+    [
+      640,
+      "    return any(0 < p < len(c) and (c[max(0, p - 2):p + 1].lower() in g3 or c[p - 1:p + 2].lower() in g3) for p in tp)"
+    ],
+    [
+      641,
+      "def gline(x, g3):  # 한 줄 가드 (원문 줄 · NFKC 줄)"
+    ],
+    [
+      642,
+      "    ys = [x]"
+    ],
+    [
+      643,
+      "    if re.search(\"[^\\x00-\\x7f]\", x) and unicodedata.normalize(\"NFKC\", x) != x:"
+    ],
+    [
+      644,
+      "        ys.append(unicodedata.normalize(\"NFKC\", x))"
+    ],
+    [
+      645,
+      "    for y in ys:"
+    ],
+    [
+      646,
+      "        c, tp, km = squash(y, gtok(y))"
+    ],
+    [
+      647,
+      "        for f in (lambda z: [(m.start(1), m.end(1), \"\", False) for m in GLE.finditer(z)], gtok2):"
+    ],
+    [
+      648,
+      "            sp = f(c)"
+    ],
+    [
+      649,
+      "            if sp:"
+    ],
+    [
+      650,
+      "                c, tp2, km = squash(c, sp)"
+    ],
+    [
+      651,
+      "                tp = tp2 + [(remap(p, km), h) for p, h in tp]"
+    ],
+    [
+      652,
+      "        if ghit(c, tp, g3):"
+    ],
+    [
+      653,
+      "            return True"
+    ],
+    [
+      654,
+      "    return False"
+    ],
+    [
+      655,
+      "def guard(x, g3):  # 가드에 걸린 줄 번호 (처음 셋)"
+    ],
+    [
+      656,
+      "    r = []"
+    ],
+    [
+      657,
+      "    for k, ln in enumerate(x.split(\"\\n\")):"
+    ],
+    [
+      658,
+      "        if GTR.search(ln) and gline(ln, g3):"
+    ],
+    [
+      659,
+      "            r.append(k + 1)"
+    ],
+    [
+      660,
+      "            if len(r) == 3:"
+    ],
+    [
+      661,
+      "                break"
+    ],
+    [
+      662,
+      "    return r"
+    ],
+    [
+      663,
+      "def grams(ss):  # 이름 조각 — 홈 경로 · 계정 · 호스트 이름 (소문자) 의 영문자 · 숫자 세 글자 (숫자만인 조각 빼고)"
+    ],
+    [
+      664,
+      "    return set(w for z in ss for w in (z.lower()[i:i + 3] for i in range(len(z) - 2)) if re.match(\"[a-z0-9]{3}\\\\Z\", w) and not w.isdigit())"
+    ],
+    [
+      665,
+      "NAMEOK = re.compile(\"[A-Za-z0-9_.][A-Za-z0-9_.-]*\\\\Z\")   # 회수 파일 이름 = 인계 규약 꼴 (판독 RAW_SHA256SUMS 줄 · 앞 '-' 아님 — 12-21 리뷰 GS Codex P2-3 'notes(1).log' · agy P3-1 '-note.txt')"
+    ],
+    [
+      666,
+      "def vw(b0, fb):  # (붙일 말, 검사본) — 글자 그대로 먼저 · 그다음 서식 벗긴 검사본을 한 벌씩 (목록으로 안 모은다)"
+    ],
+    [
+      667,
+      "    yield \"\", b0"
+    ],
+    [
+      668,
+      "    for x in fb:"
+    ],
+    [
+      669,
+      "        yield \"(서식 벗김)\", x"
+    ],
+    [
+      670,
+      "def shown(n):  # 화면에 찍는 파일 이름 — 제어 글자 · 못 푼 바이트 · 안 보이는 글자 (CTL) 는 '?' (터미널을 안 건드린다 · 숨은 자리가 보인다 — 12-18 리뷰 GQ)"
+    ],
+    [
+      671,
+      "    return CTL.sub(\"?\", re.sub(\"[\\t\\n\\r]\", \"?\", n))"
+    ],
+    [
+      672,
+      "def v6(c):"
+    ],
+    [
+      673,
+      "    try:"
+    ],
+    [
+      674,
+      "        ipaddress.IPv6Address(c.decode(\"ascii\"))"
+    ],
+    [
+      675,
+      "    except ValueError:"
+    ],
+    [
+      676,
+      "        return False"
+    ],
+    [
+      677,
+      "    return True"
+    ],
+    [
+      678,
+      "def v6_in(t):  # t 를 ':' · '.' 경계 (처음 · 그 뒤 / 그 앞 · 끝) 로 자른 조각 가운데 IPv6 가 있나 — 조각은 45 자 안 (IPv6 글의 최대) ·"
+    ],
+    [
+      679,
+      "    cut = [k for k in range(len(t)) if t[k:k + 1] in (b\":\", b\".\")]   # 45 자 안에 콜론 둘이 없는 자리와 ':::' 가 든 조각은 건너뛴다 (IPv6 일 수 없다 · 긴 토막도 금방 끝난다)"
+    ],
+    [
+      680,
+      "    col = [k for k in cut if t[k:k + 1] == b\":\"]"
+    ],
+    [
+      681,
+      "    en = cut + [len(t)]"
+    ],
+    [
+      682,
+      "    e0 = 0"
+    ],
+    [
+      683,
+      "    for i in [0] + [k + 1 for k in cut]:"
+    ],
+    [
+      684,
+      "        while e0 < len(en) and en[e0] <= i:"
+    ],
+    [
+      685,
+      "            e0 += 1"
+    ]
+  ],
+  "extra_cases": {
+    "JSON1b_3span_singlequote_in_json": {
+      "input": "{\"msg\": \"`[x](u` '[y](( [192.0.](https://example.invalid/v(1))2.8') ))\"}",
+      "filename": "run.json",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.1,
+      "timeout": false
+    },
+    "RFL2b_outer_swallows_shortcut_v6_8grp": {
+      "input": "peer [x [2001:db8:0:0:0:0:0:]7]\n\n[2001:db8:0:0:0:0:0:]: https://example.invalid",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 79.22,
+      "timeout": false
+    },
+    "RFL8_nested_ref_with_tab_ws_in_def": {
+      "input": "peer [a [b] 192.0.][r]2.8\n\n\t[r]: https://example.invalid",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.96,
+      "timeout": false
+    },
+    "RFL9_shortcut_in_ul_star": {
+      "input": "peer [192.0.]2.8\n\n* [192.0.]: https://example.invalid",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 76.77,
+      "timeout": false
+    },
+    "RFL10_shortcut_in_ul_plus": {
+      "input": "peer [192.0.]2.8\n\n+ [192.0.]: https://example.invalid",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.42,
+      "timeout": false
+    },
+    "RFL11_shortcut_in_ol_paren": {
+      "input": "peer [192.0.]2.8\n\n1) [192.0.]: https://example.invalid",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.57,
+      "timeout": false
+    },
+    "D9_3span_singlequote_singleline": {
+      "input": "`[x](u` '[y](( [192.0.](https://example.invalid/v(1))2.8') ))",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.45,
+      "timeout": false
+    },
+    "D10_3span_no_codespan_autolink_fail": {
+      "input": "<a href=\"x\"> [x](u \"[y](( [192.0.](https://example.invalid/v(1))2.8\") ))",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 79.24,
+      "timeout": false
+    },
+    "C18_hz_unquoted_squote_plus_bold": {
+      "input": "peer 192.0.**<b title=a'b>**2.8</b>",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.51,
+      "timeout": false
+    },
+    "C19_hz_multiline_comment_prefix_br": {
+      "input": "111<br>192.<style\n>x</style>0.2.8",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 78.62,
+      "timeout": false
+    },
+    "C20_hz_multiline_style_slash_end": {
+      "input": "111<style>\n9\n</style/><b>192.0.</b>2.8",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 78.21,
+      "timeout": false
+    },
+    "C21_hz_fullwidth_lt_newline_tag": {
+      "input": "111<br>192.0.＜b\nclass=x>2.8</b>",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.01,
+      "timeout": false
+    },
+    "A20_style_endtag_tab_attr": {
+      "input": "192.0.<style>x</style\ta>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.49,
+      "timeout": false
+    },
+    "A21_style_endtag_newline_attr": {
+      "input": "192.0.<style>x</style\na>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.05,
+      "timeout": false
+    },
+    "A22_script_endtag_attr_eq": {
+      "input": "192.0.<script>x</script a=\"1\">2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.82,
+      "timeout": false
+    },
+    "A23_template_nested_3deep": {
+      "input": "192.0.<template><template><template></template></template>x</template>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.22,
+      "timeout": false
+    },
+    "B12_bogus_end_underscore": {
+      "input": "peer 192.0.</_>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.66,
+      "timeout": false
+    },
+    "B13_bogus_end_colon": {
+      "input": "peer 192.0.</:>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.67,
+      "timeout": false
+    },
+    "B14_bogus_end_lt": {
+      "input": "peer 192.0.</<>2.8",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.8,
+      "timeout": false
+    },
+    "H1_html5_slash_attr": {
+      "input": "peer 192.0.<b/class=x>2.8</b>",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 77.22,
+      "timeout": false
+    },
+    "H2_html5_unquoted_gt_inside_comment": {
+      "input": "peer 192.0.<!--a>b-->2.8",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 77.43,
+      "timeout": false
+    },
+    "H3_unclosed_style_hides_prefix": {
+      "input": "<style>111\n192.0.2.8",
+      "filename": "run.log",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 79.2,
+      "timeout": false
+    },
+    "H4_2char_acct_multiline": {
+      "input": "111<br>a<b\nclass=x>b</b>",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.98,
+      "timeout": false
+    },
+    "EXT_512_nested": {
+      "input": "[a0](u \"[b0]((\n[c0](v(1)) \") )) [a1](u \"[b1]((\n[c1](v(1)) \") )) [a2](u \"[b2]((\n[c2](v(1)) \") )) [a3](u \"[b3]((\n[c3](v(1)) \") )) [a4](u \"[b4]((\n[c4](v(1)) \") )) [a5](u \"[b5]((\n[c5](v(1)) \") )) [a6](u \"[b6]((\n[c6](v(1)) \") )) [a7](u \"[b7]((\n[c7](v(1)) \") )) [a8](u \"[b8]((\n[c8](v(1)) \") )) [a9](u \"[b9]((\n[c9](v(1)) \") ))",
+      "filename": "run.log",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 79.07,
+      "timeout": false
+    }
+  },
+  "quadratic_scaling": [
+    {
+      "n": 1000,
+      "len": 7000,
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 151.46,
+      "timeout": false
+    },
+    {
+      "n": 2000,
+      "len": 14000,
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 371.06,
+      "timeout": false
+    },
+    {
+      "n": 4000,
+      "len": 28000,
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 1254.13,
+      "timeout": false
+    },
+    {
+      "n": 8000,
+      "len": 56000,
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 4763.04,
+      "timeout": false
+    }
+  ],
+  "synthetic_files": {
+    "node.txt": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.76,
+      "timeout": false
+    },
+    "gates.txt": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.47,
+      "timeout": false
+    },
+    "chain.log": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 93.67,
+      "timeout": false
+    },
+    "run.log": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 79.57,
+      "timeout": false
+    },
+    "preflight.log": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.39,
+      "timeout": false
+    },
+    "gpumem.csv": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.19,
+      "timeout": false
+    },
+    "gpu_ours.csv": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.99,
+      "timeout": false
+    },
+    "done.txt": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.81,
+      "timeout": false
+    },
+    "progress.txt": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.43,
+      "timeout": false
+    },
+    "v1_uma_energies.json": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 75.69,
+      "timeout": false
+    }
+  },
+  "warn_fp_cases": {
+    "W1_hostname_gpu_in_log": {
+      "input": "if gpu<n_gpus: break",
+      "hosts": "gpu-node-01 gpu-node-01",
+      "rc": 1,
+      "out": "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:1)",
+      "err": "",
+      "dt_ms": 76.48,
+      "timeout": false
+    },
+    "W2_hostname_node_in_log": {
+      "input": "assert node<max_nodes",
+      "hosts": "gpu-node-01 gpu-node-01",
+      "rc": 1,
+      "out": "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:1)",
+      "err": "",
+      "dt_ms": 77.28,
+      "timeout": false
+    },
+    "W3_home_ome_in_log": {
+      "input": "if some<limit: warn()",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 1,
+      "out": "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:1)",
+      "err": "",
+      "dt_ms": 78.14,
+      "timeout": false
+    },
+    "W4_home_ome_outcome": {
+      "input": "outcome<threshold",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 1,
+      "out": "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:1)",
+      "err": "",
+      "dt_ms": 77.84,
+      "timeout": false
+    },
+    "W5_home_ome_isomer": {
+      "input": "isomer<cutoff",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.96,
+      "timeout": false
+    },
+    "W6_version_lt_pkg": {
+      "input": "packaging: torch==2.8.0<3.0",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.39,
+      "timeout": false
+    },
+    "W7_version_lt_str": {
+      "input": "packaging: fairchem>=2.0.0,<next",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 79.98,
+      "timeout": false
+    },
+    "W8_ase_repr_multiline": {
+      "input": "<Atoms(symbols='Li6PS5Cl',\n  pbc=True)>",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.25,
+      "timeout": false
+    },
+    "W9_torch_repr_multiline": {
+      "input": "<class 'torch.Tensor'\n  device='cuda:0'>",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.92,
+      "timeout": false
+    },
+    "W10_python_dict_getitem_call": {
+      "input": "val = d[k[0]][m](x)",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.58,
+      "timeout": false
+    },
+    "W11_python_3level_bracket_call": {
+      "input": "val = a[b[c[0]]](x)",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 1,
+      "out": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+      "err": "",
+      "dt_ms": 76.8,
+      "timeout": false
+    },
+    "W12_cpp_stacktrace_unclosed": {
+      "input": "c10::Error: std::vector<c10::IValue",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.49,
+      "timeout": false
+    },
+    "W13_timestamp_colon_lt": {
+      "input": "06:30:48<INFO starting",
+      "hosts": "synth-node-07 synth-node-07",
+      "rc": 1,
+      "out": "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:1)",
+      "err": "",
+      "dt_ms": 76.19,
+      "timeout": false
+    }
+  }
+}

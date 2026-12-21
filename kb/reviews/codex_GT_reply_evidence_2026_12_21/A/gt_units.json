@@ -1,0 +1,150 @@
+{
+  "wrapped": {
+    "input": "192.0.` 2.8 `",
+    "rendered_inline_text": "192.0.2.8",
+    "actual_original_stop": false,
+    "if_also_examining_rendered_text": true,
+    "lk": [
+      "192.0.` 2.8 `",
+      []
+    ]
+  },
+  "one_side": {
+    "input": "192.0.` 2.8`",
+    "rendered_inline_text": "192.0. 2.8",
+    "actual_original_stop": false,
+    "if_also_examining_rendered_text": false,
+    "lk": [
+      "192.0.` 2.8`",
+      []
+    ]
+  },
+  "two_spaces": {
+    "input": "192.0.`  2.8  `",
+    "rendered_inline_text": "192.0. 2.8 ",
+    "actual_original_stop": false,
+    "if_also_examining_rendered_text": false,
+    "lk": [
+      "192.0.`  2.8  `",
+      []
+    ]
+  },
+  "double_tick": {
+    "input": "IBB`` TEST ``USER",
+    "rendered_inline_text": "IBBTESTUSER",
+    "actual_original_stop": false,
+    "if_also_examining_rendered_text": true,
+    "lk": [
+      "IBB`` TEST ``USER",
+      []
+    ]
+  },
+  "brackets": {
+    "input": "peer [192.0.][a\\]]2.8\n\n[a\\]]: v",
+    "rendered_inline_text": "peer 192.0.2.8",
+    "actual_original_stop": true,
+    "if_also_examining_rendered_text": true,
+    "lk": [
+      "peer 192.0.]2.8\n\na\\]: v",
+      []
+    ]
+  },
+  "timing_cpu_s": {
+    "nested": [
+      {
+        "n": 128,
+        "chars": 260,
+        "lnk": 0.000211,
+        "guard": 9.5e-05
+      },
+      {
+        "n": 256,
+        "chars": 516,
+        "lnk": 0.00034,
+        "guard": 0.000157
+      },
+      {
+        "n": 512,
+        "chars": 1028,
+        "lnk": 0.001124,
+        "guard": 0.000303
+      },
+      {
+        "n": 1024,
+        "chars": 2052,
+        "lnk": 0.004134,
+        "guard": 0.000737
+      },
+      {
+        "n": 2048,
+        "chars": 4100,
+        "lnk": 0.015765,
+        "guard": 0.001444
+      }
+    ],
+    "mixed": [
+      {
+        "n": 128,
+        "chars": 1280,
+        "lnk": 0.000132,
+        "guard": 0.001088
+      },
+      {
+        "n": 256,
+        "chars": 2560,
+        "lnk": 0.000277,
+        "guard": 0.003313
+      },
+      {
+        "n": 512,
+        "chars": 5120,
+        "lnk": 0.000563,
+        "guard": 0.011955
+      },
+      {
+        "n": 1024,
+        "chars": 10240,
+        "lnk": 0.001142,
+        "guard": 0.043401
+      },
+      {
+        "n": 2048,
+        "chars": 20480,
+        "lnk": 0.002274,
+        "guard": 0.166289
+      }
+    ],
+    "control": [
+      {
+        "n": 128,
+        "chars": 768,
+        "lnk": 0.000102,
+        "guard": 0.000239
+      },
+      {
+        "n": 256,
+        "chars": 1536,
+        "lnk": 0.000203,
+        "guard": 0.000462
+      },
+      {
+        "n": 512,
+        "chars": 3072,
+        "lnk": 0.000459,
+        "guard": 0.001231
+      },
+      {
+        "n": 1024,
+        "chars": 6144,
+        "lnk": 0.000885,
+        "guard": 0.002224
+      },
+      {
+        "n": 2048,
+        "chars": 12288,
+        "lnk": 0.001798,
+        "guard": 0.004642
+      }
+    ]
+  }
+}

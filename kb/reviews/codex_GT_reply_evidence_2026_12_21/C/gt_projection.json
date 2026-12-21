@@ -1,0 +1,28 @@
+{
+  "new_stops": [
+    "code_pad",
+    "code_pad6",
+    "code_pad_host",
+    "code_pad_user",
+    "reference_quote",
+    "reference_list",
+    "reference_host",
+    "hidden",
+    "hidden6",
+    "hidden_host",
+    "hidden_name",
+    "hidden_button",
+    "hidden_noscript",
+    "hidden_noscript2",
+    "try1",
+    "try4"
+  ],
+  "new_clean_stops": [],
+  "lost_if_only_rendered": [
+    "try3"
+  ],
+  "controls_stopped_before": [
+    "clean_time",
+    "clean_module"
+  ]
+}

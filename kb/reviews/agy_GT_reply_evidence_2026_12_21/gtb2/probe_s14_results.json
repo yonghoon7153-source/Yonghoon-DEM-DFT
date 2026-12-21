@@ -1,0 +1,229 @@
+{
+  "cases": [
+    {
+      "id": "S14_00_baseline",
+      "desc": "Real repo baseline",
+      "expect_rc": 0,
+      "check_rc": 0,
+      "write_rc": null,
+      "traceback": false,
+      "out": "✓ 핀 신선 (코드 6 · 입력 19 · 체크포인트 07068e9c76702ca1…)"
+    },
+    {
+      "id": "S14_01_empty_void_list",
+      "desc": "Card 무효_런: [] and runner VOID_RUNS=''",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 카드 ⏩_개정_5_2026_12_18_결과… 의 무효_런 이 꼭 한 줄이 아니다 (0 줄 — 결정당 무효 런 하나)"
+    },
+    {
+      "id": "S14_02_two_rows_one_dec",
+      "desc": "2 rows under 1 decision (matching statement)",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 카드 ⏩_개정_5_2026_12_18_결과… 의 무효_런 이 꼭 한 줄이 아니다 (2 줄 — 결정당 무효 런 하나)"
+    },
+    {
+      "id": "S14_03_two_dec_swapped",
+      "desc": "2 separate decisions with swapped seal hashes",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · bbbbbbbbbbbbbbbb…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_04_two_dec_valid",
+      "desc": "2 separate valid active decisions -> rc=1 (stale, accepted)",
+      "expect_rc": 1,
+      "check_rc": 1,
+      "write_rc": null,
+      "traceback": false,
+      "out": "⚠ 핀 낡음: submit, collect, judge, table — python3 tools/wad/theta_v1_kgy_pins.py --write"
+    },
+    {
+      "id": "S14_05_hex_65f",
+      "desc": "65-hex token (<64hex>f) in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_06_hex_underscore_suffix",
+      "desc": "ADVERSARIAL: <64hex>_extra in statement (HEX_TOK allows _ boundary!)",
+      "expect_rc": 2,
+      "check_rc": 0,
+      "write_rc": 0,
+      "traceback": false,
+      "out": "✓ 핀 신선 (코드 6 · 입력 19 · 체크포인트 07068e9c76702ca1…)"
+    },
+    {
+      "id": "S14_07_hex_2nd_upper",
+      "desc": "2nd uppercase 64-hex in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_08_hex_2nd_mixed",
+      "desc": "2nd mixed-case 64-hex in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_09_name_extra_digit",
+      "desc": "gbthv1_20261218_0911549 in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_10_name_prefix_x",
+      "desc": "xgbthv1_20261218_091154 in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_11_name_underscore_suffix",
+      "desc": "gbthv1_20261218_091154_copy in statement",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run statement 의 런 이름 · 64 자 16 진이 꼭 한 쌍 (gbthv1_20261218_091154 · a574dc3a9fa1f7ee…) 이 아니다 — 결정당 무효 런 하나 (짝을 맞바꾸지 못하게)"
+    },
+    {
+      "id": "S14_12_ledger_dup_key",
+      "desc": "Duplicate sha256 key in checkpoint ledger",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: JSON 같은 키 두 번 (sha256)"
+    },
+    {
+      "id": "S14_13_stmt_none",
+      "desc": "Void decision statement is none",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 무효 런 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run 의 statement 가 글이 아니다"
+    },
+    {
+      "id": "S14_13_stmt_list",
+      "desc": "Void decision statement is list",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 무효 런 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run 의 statement 가 글이 아니다"
+    },
+    {
+      "id": "S14_13_stmt_dict",
+      "desc": "Void decision statement is dict",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 무효 런 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run 의 statement 가 글이 아니다"
+    },
+    {
+      "id": "S14_14_dec_state_proposed",
+      "desc": "Void decision decision_state=proposed",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 무효 런 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run 이 원장에 꼭 하나 · active 가 아니다"
+    },
+    {
+      "id": "S14_15_status_active_pending",
+      "desc": "Card amendment status='active_pending'",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 카드 ⏩_개정_5_2026_12_18_결과… (무효 런) status 첫 낱말이 active 가 아니다"
+    },
+    {
+      "id": "S14_16_dup_dec_id",
+      "desc": "Duplicate decision ID in decisions.json",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 무효 런 결정 D-2026-12-18-dem-req03-gb-theta-uma-amend5-v1-void-run 이 원장에 꼭 하나 · active 가 아니다"
+    },
+    {
+      "id": "S14_17_card_upper_sha",
+      "desc": "Card row with uppercase 봉인_sha256",
+      "expect_rc": 2,
+      "check_rc": 2,
+      "write_rc": 2,
+      "traceback": false,
+      "out": "⛔ 거부: 카드 ⏩_개정_5_2026_12_18_결과… 의 무효_런 꼴 (id = gbthv1_YYYYmmdd_HHMMSS · 봉인_sha256 = 64 자 16 진)"
+    },
+    {
+      "id": "S14_BUG01_card_json_list",
+      "desc": "ADVERSARIAL: card JSON top-level is [] -> should be rc=2, not AttributeError!",
+      "expect_rc": 2,
+      "check_rc": 1,
+      "write_rc": 1,
+      "traceback": true,
+      "out": "Traceback (most recent call last):\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 671, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 667, in main\n    return c"
+    },
+    {
+      "id": "S14_BUG02_decs_json_list",
+      "desc": "ADVERSARIAL: decisions.json top-level is [] -> should be rc=2, not AttributeError!",
+      "expect_rc": 2,
+      "check_rc": 1,
+      "write_rc": 1,
+      "traceback": true,
+      "out": "Traceback (most recent call last):\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 671, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 667, in main\n    return c"
+    },
+    {
+      "id": "S14_BUG03_decs_field_int",
+      "desc": "ADVERSARIAL: decisions.json decisions=123 -> should be rc=2, not TypeError!",
+      "expect_rc": 2,
+      "check_rc": 1,
+      "write_rc": 1,
+      "traceback": true,
+      "out": "Traceback (most recent call last):\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 671, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 667, in main\n    return c"
+    },
+    {
+      "id": "S14_BUG04_gk_json_list",
+      "desc": "ADVERSARIAL: GK pins.json top-level is [] -> should not crash!",
+      "expect_rc": 0,
+      "check_rc": 1,
+      "write_rc": null,
+      "traceback": true,
+      "out": "Traceback (most recent call last):\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 671, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/gt_review_bd8e7d0cf/tools/wad/theta_v1_kgy_pins.py\", line 667, in main\n    return c"
+    },
+    {
+      "id": "S14_BUG05_runner_void_semicolon",
+      "desc": "ADVERSARIAL: runner VOID_RUNS='...'; VOID_RUNS='evil' on same line",
+      "expect_rc": 2,
+      "check_rc": 1,
+      "write_rc": 0,
+      "traceback": false,
+      "out": "⚠ 핀 낡음: submit, collect, table — python3 tools/wad/theta_v1_kgy_pins.py --write"
+    }
+  ]
+}

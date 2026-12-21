@@ -1,0 +1,31 @@
+=== 1. File SHA-256 pins at bd8e7d0cf ===
+OK   tools/wad/test_stage2_fetch_block_v2.sh      8f98a0ee3f02c47b (want 8f98a0ee3f02c47b)
+OK   tools/wad/test_theta_v1_kgy_block.sh         a9c556f410a1c6ed (want a9c556f410a1c6ed)
+OK   tools/wad/test_theta_v1_kgy_precheck.sh      fdeeca2d681aefb1 (want fdeeca2d681aefb1)
+OK   tools/wad/theta_v1_kgy_pins.py               8422ba98d73decd0 (want 8422ba98d73decd0)
+OK   tools/wad/run_gb_theta_uma_kgy.sh            e26c1da775374e9c (want e26c1da775374e9c)
+OK   tools/wad/gb_theta_uma.py                    453321564222ef76 (want 453321564222ef76)
+OK   tools/wad/gb_rigid_separation.py             03c1f8d5ef7ef907 (want 03c1f8d5ef7ef907)
+OK   tools/wad/gb_relax_mutations.py              01765c97ef59f6f4 (want 01765c97ef59f6f4)
+OK   tools/wad/gb_relax_parent_proofs.py          46d9eb58d1e2a730 (want 46d9eb58d1e2a730)
+OK   tools/wad/relax_uma_d3.py                    93e14c8bd9a4d5c4 (want 93e14c8bd9a4d5c4)
+OK   tools/wad/watch_gb_theta_uma_ibb.sh          cc692b017050b64a (want cc692b017050b64a)
+OK   tools/wad/stage2_submit_testkit.sh           aab823f638d21103 (want aab823f638d21103)
+OK   tools/wad/run_gb_relax_ibb.sbatch            a2c302fdae8c3c43 (want a2c302fdae8c3c43)
+OK   tools/electronic/watch_qe_chain_ibb.sh       6050a57238c227f5 (want 6050a57238c227f5)
+FILE_PINS: 14/14
+
+=== 2. Block bash-fence SHA-256 at bd8e7d0cf ===
+OK   collection v2   7564d9a086718064 (want 7564d9a086718064)
+OK   111 submit      cfc1197b98d7784b (want cfc1197b98d7784b)
+OK   110 submit      6a5695e56e9ca49c (want 6a5695e56e9ca49c)
+OK   010r1 submit    48255005215b2b79 (want 48255005215b2b79)
+OK   111 preserve    845c7f4960b92b87 (want 845c7f4960b92b87)
+OK   theta §2        781839b5a3a2d80c (want 781839b5a3a2d80c)
+OK   theta §4        f126e98aca496fec (want f126e98aca496fec)
+OK   theta §5        9a5819908f2797a4 (want 9a5819908f2797a4)
+OK   precheck        899dd027ce9b9245 (want 899dd027ce9b9245)
+BLOCK_PINS: 9/9
+
+=== 3. Verify diff 4a09b2d70..bd8e7d0cf on supposedly unchanged files ===
+UNCHANGED_DIFF: ''

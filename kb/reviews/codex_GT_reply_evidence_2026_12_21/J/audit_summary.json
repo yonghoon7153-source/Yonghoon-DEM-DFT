@@ -1,0 +1,37 @@
+{
+  "stage2_cases": 45,
+  "stage2_cases_at_local_origin_including_controls": [
+    "table_clean",
+    "break_clean",
+    "padded_code",
+    "padded_code_110",
+    "padded_code_r1",
+    "padded_login",
+    "padded_v6",
+    "visible_spacer",
+    "hidden_user",
+    "hidden_host",
+    "hidden_v4",
+    "normal_qe",
+    "normal_iso",
+    "normal_warn",
+    "normal_footer",
+    "normal_ansi",
+    "valid_filename"
+  ],
+  "history_cases": 55,
+  "theta_format_cases": 48,
+  "theta_format_full_cases": 27,
+  "extra_detected_in_static_projection": 16,
+  "theta_gs_cases_pushed": [
+    "clean_table",
+    "home_clean"
+  ],
+  "proof_cases": 10,
+  "judge_cases": 10,
+  "matched_code_inputs": [
+    6,
+    19
+  ],
+  "ordered_code_digest": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418"
+}

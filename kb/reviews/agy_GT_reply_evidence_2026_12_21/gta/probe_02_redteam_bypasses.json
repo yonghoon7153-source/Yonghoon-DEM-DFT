@@ -1,0 +1,1906 @@
+{
+  "cf_missing_count": 32,
+  "cf_missing": [
+    [
+      "U+0600",
+      "ARABIC NUMBER SIGN"
+    ],
+    [
+      "U+0601",
+      "ARABIC SIGN SANAH"
+    ],
+    [
+      "U+0602",
+      "ARABIC FOOTNOTE MARKER"
+    ],
+    [
+      "U+0603",
+      "ARABIC SIGN SAFHA"
+    ],
+    [
+      "U+0604",
+      "ARABIC SIGN SAMVAT"
+    ],
+    [
+      "U+0605",
+      "ARABIC NUMBER MARK ABOVE"
+    ],
+    [
+      "U+06DD",
+      "ARABIC END OF AYAH"
+    ],
+    [
+      "U+070F",
+      "SYRIAC ABBREVIATION MARK"
+    ],
+    [
+      "U+0890",
+      "ARABIC POUND MARK ABOVE"
+    ],
+    [
+      "U+0891",
+      "ARABIC PIASTRE MARK ABOVE"
+    ],
+    [
+      "U+08E2",
+      "ARABIC DISPUTED END OF AYAH"
+    ],
+    [
+      "U+FFF9",
+      "INTERLINEAR ANNOTATION ANCHOR"
+    ],
+    [
+      "U+FFFA",
+      "INTERLINEAR ANNOTATION SEPARATOR"
+    ],
+    [
+      "U+FFFB",
+      "INTERLINEAR ANNOTATION TERMINATOR"
+    ],
+    [
+      "U+110BD",
+      "KAITHI NUMBER SIGN"
+    ],
+    [
+      "U+110CD",
+      "KAITHI NUMBER SIGN ABOVE"
+    ],
+    [
+      "U+13430",
+      "EGYPTIAN HIEROGLYPH VERTICAL JOINER"
+    ],
+    [
+      "U+13431",
+      "EGYPTIAN HIEROGLYPH HORIZONTAL JOINER"
+    ],
+    [
+      "U+13432",
+      "EGYPTIAN HIEROGLYPH INSERT AT TOP START"
+    ],
+    [
+      "U+13433",
+      "EGYPTIAN HIEROGLYPH INSERT AT BOTTOM START"
+    ],
+    [
+      "U+13434",
+      "EGYPTIAN HIEROGLYPH INSERT AT TOP END"
+    ],
+    [
+      "U+13435",
+      "EGYPTIAN HIEROGLYPH INSERT AT BOTTOM END"
+    ],
+    [
+      "U+13436",
+      "EGYPTIAN HIEROGLYPH OVERLAY MIDDLE"
+    ],
+    [
+      "U+13437",
+      "EGYPTIAN HIEROGLYPH BEGIN SEGMENT"
+    ],
+    [
+      "U+13438",
+      "EGYPTIAN HIEROGLYPH END SEGMENT"
+    ],
+    [
+      "U+13439",
+      "EGYPTIAN HIEROGLYPH INSERT AT MIDDLE"
+    ],
+    [
+      "U+1343A",
+      "EGYPTIAN HIEROGLYPH INSERT AT TOP"
+    ],
+    [
+      "U+1343B",
+      "EGYPTIAN HIEROGLYPH INSERT AT BOTTOM"
+    ],
+    [
+      "U+1343C",
+      "EGYPTIAN HIEROGLYPH BEGIN ENCLOSURE"
+    ],
+    [
+      "U+1343D",
+      "EGYPTIAN HIEROGLYPH END ENCLOSURE"
+    ],
+    [
+      "U+1343E",
+      "EGYPTIAN HIEROGLYPH BEGIN WALLED ENCLOSURE"
+    ],
+    [
+      "U+1343F",
+      "EGYPTIAN HIEROGLYPH END WALLED ENCLOSURE"
+    ]
+  ],
+  "total_probes": 109,
+  "full_bypass_count": 58,
+  "full_bypasses": [
+    "A1_ent_zwsp_ipv4",
+    "A2_ent_named_zwsp_ipv4",
+    "A3_ent_shy_ipv4",
+    "A4_ent_cgj_ipv4",
+    "A5_ent_nosemi_shy_ipv4",
+    "A6_ent_dec_leading0_zwsp",
+    "A7_ent_zwsp_ipv6",
+    "A8_ent_zwsp_user",
+    "A9_ent_zwsp_host",
+    "A10_ent_zwsp_home",
+    "A11_ent_nosemi_dec_dot",
+    "A12_ent_nosemi_hex_dot",
+    "A13_ent_nosemi_hex_zwsp",
+    "A14_ent_dec_zwsp_nosemi_space",
+    "A15_ent_zwsp_nosemi_before_nonhex",
+    "B1_cf_u0600_ipv4",
+    "B2_cf_u070f_ipv4",
+    "B3_cf_u08e2_ipv4",
+    "B5_cf_ufff9_ipv4",
+    "B6_cf_ufffa_user",
+    "B7_cf_ufffb_ipv6",
+    "B8_cf_u0600_user",
+    "C1_bt_backslash_ipv4",
+    "C2_bt_backslash_mid_ipv4",
+    "C4_tilde_backslash_ipv4",
+    "C5_tilde_double_backslash",
+    "C6_star_backslash",
+    "D1_ml_tag_ipv4",
+    "D2_ml_tag_span_ipv4",
+    "D3_ml_tag_user",
+    "D4_ml_tag_host",
+    "D5_ml_tag_ipv6_full",
+    "D6_ml_tag_ipv6_comp",
+    "D7_ml_tag_home",
+    "E1_html5_gt_emptyattr_ipv4",
+    "E2_html5_lt1_emptyattr_ipv4",
+    "E3_html5_gt_unqquote_ipv4",
+    "E4_html5_gt_unqeq_ipv4",
+    "E5_html5_bogus_slash_ipv4",
+    "E6_html5_bogus_bang_ipv4",
+    "E7_html5_gt_emptyattr_user",
+    "E8_html5_bogus_slash_user",
+    "E9_html5_gt_emptyattr_ipv6",
+    "E10_html5_bogus_slash_ipv6",
+    "E11_html5_custom_unicode_tag",
+    "F1_ml_refdef_ipv4",
+    "F4_ml_refdef_user",
+    "F5_ml_refdef_host",
+    "G2_noscript_link_numuser",
+    "G3_short2_user_noscript_link",
+    "G10_backslash_eol",
+    "G12_autolink_url",
+    "G35_underscore_user_noscript_link",
+    "G43_html_ent_numeric_hex_caps",
+    "G44_ent_amp_gt_no_semi",
+    "G47_ent_nfkc_zwsp_combo",
+    "G48_ent_crlf_over",
+    "G50_ent_esc_csi"
+  ],
+  "views_only_bypass_count": 9,
+  "views_only_bypasses": [
+    "C7_backslash_only_ipv4",
+    "F2_bq_refdef_ipv4",
+    "F3_list_refdef_ipv4",
+    "F8_ref_escaped_rbracket",
+    "F10_bq_refdef_image",
+    "G1_noscript_plus_link_views",
+    "G22_escaped_bs_before_link",
+    "G36_html5_svg_math_inline",
+    "G37_img_plus_link_views"
+  ],
+  "results": [
+    {
+      "name": "A1_ent_zwsp_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders 192.0.2.8 (ZWSP invisible)",
+      "payload_repr": "'192.0.&#x200b;2.8\\n'"
+    },
+    {
+      "name": "A2_ent_named_zwsp_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders 192.0.2.8",
+      "payload_repr": "'192.0.&ZeroWidthSpace;2.8\\n'"
+    },
+    {
+      "name": "A3_ent_shy_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders 192.0.2.8 (soft hyphen invisible)",
+      "payload_repr": "'192.0.&shy;2.8\\n'"
+    },
+    {
+      "name": "A4_ent_cgj_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders 192.0.2.8 (CGJ U+034F invisible)",
+      "payload_repr": "'192.0.&#x034f;2.8\\n'"
+    },
+    {
+      "name": "A5_ent_nosemi_shy_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 legacy entity without semicolon? check",
+      "payload_repr": "'192.0.&shy2.8\\n'"
+    },
+    {
+      "name": "A6_ent_dec_leading0_zwsp",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 numeric entity with leading zeros -> ZWSP",
+      "payload_repr": "'192.0.&#00008203;2.8\\n'"
+    },
+    {
+      "name": "A7_ent_zwsp_ipv6",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders 2001:db8::7",
+      "payload_repr": "'2001:db8:&#x200b;:7\\n'"
+    },
+    {
+      "name": "A8_ent_zwsp_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders alice",
+      "payload_repr": "'ali&#x200b;ce\\n'"
+    },
+    {
+      "name": "A9_ent_zwsp_host",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders login01",
+      "payload_repr": "'log&#x200b;in01\\n'"
+    },
+    {
+      "name": "A10_ent_zwsp_home",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML/CommonMark renders /home/alice/work",
+      "payload_repr": "'/home/ali&#x200b;ce/work\\n'"
+    },
+    {
+      "name": "A11_ent_nosemi_dec_dot",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check html5 numeric entity without semicolon",
+      "payload_repr": "'192.0&#462.8\\n'"
+    },
+    {
+      "name": "A12_ent_nosemi_hex_dot",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check",
+      "payload_repr": "'192.0&#x2e2.8\\n'"
+    },
+    {
+      "name": "A13_ent_nosemi_hex_zwsp",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check",
+      "payload_repr": "'192.0.&#x200b2.8\\n'"
+    },
+    {
+      "name": "A14_ent_dec_zwsp_nosemi_space",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check",
+      "payload_repr": "'192.0.&#8203 2.8\\n'"
+    },
+    {
+      "name": "A15_ent_zwsp_nosemi_before_nonhex",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check",
+      "payload_repr": "'192.0.&#x200b;2.8 vs 192.0.&#8203\\t2.8\\n'"
+    },
+    {
+      "name": "B1_cf_u0600_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+0600",
+      "payload_repr": "'192.0.\\u06002.8\\n'"
+    },
+    {
+      "name": "B2_cf_u070f_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+070F Syriac Abbreviation Mark",
+      "payload_repr": "'192.0.\\u070f2.8\\n'"
+    },
+    {
+      "name": "B3_cf_u08e2_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+08E2",
+      "payload_repr": "'192.0.\\u08e22.8\\n'"
+    },
+    {
+      "name": "B4_cf_u180e_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "Unicode Cf U+180E Mongolian Vowel Separator",
+      "payload_repr": "'192.0.\\u180e2.8\\n'"
+    },
+    {
+      "name": "B5_cf_ufff9_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+FFF9 Interlinear Annotation Anchor",
+      "payload_repr": "'192.0.\\ufff92.8\\n'"
+    },
+    {
+      "name": "B6_cf_ufffa_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+FFFA inside account",
+      "payload_repr": "'ali\\uffface\\n'"
+    },
+    {
+      "name": "B7_cf_ufffb_ipv6",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+FFFB inside IPv6",
+      "payload_repr": "'2001:db8:\\ufffb:7\\n'"
+    },
+    {
+      "name": "B8_cf_u0600_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "Unicode Cf U+0600 inside account",
+      "payload_repr": "'ali\\u0600ce\\n'"
+    },
+    {
+      "name": "C1_bt_backslash_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark renders 111``192.0.2.8```999",
+      "payload_repr": "'111``192\\\\.0.2.8```999\\n'"
+    },
+    {
+      "name": "C2_bt_backslash_mid_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark renders 111``192.0.2.8```999",
+      "payload_repr": "'111``192.0\\\\.2.8```999\\n'"
+    },
+    {
+      "name": "C3_bt_codespan_testnet2",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))",
+      "note": "CommonMark renders 111``192.0.2.8```999",
+      "payload_repr": "'111``192.0.`2`.8```999\\n'"
+    },
+    {
+      "name": "C4_tilde_backslash_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "GFM/CommonMark renders 111~~~192.0.2.8~~~~999",
+      "payload_repr": "'111~~~192\\\\.0.2.8~~~~999\\n'"
+    },
+    {
+      "name": "C5_tilde_double_backslash",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "GFM renders 111~~192.0.2.8~~~999",
+      "payload_repr": "'111~~192\\\\.0.2.8~~~999\\n'"
+    },
+    {
+      "name": "C6_star_backslash",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "check * + \\.",
+      "payload_repr": "'111*192\\\\.0.2.8**999\\n'"
+    },
+    {
+      "name": "C7_backslash_only_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "views vs guard check on plain backslash",
+      "payload_repr": "'192\\\\.0.2.8\\n'"
+    },
+    {
+      "name": "C8_backslash_only_ipv6",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1)\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "views vs guard check on IPv6 backslash",
+      "payload_repr": "'2001:db8\\\\::7\\n'"
+    },
+    {
+      "name": "D1_ml_tag_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark 0.31.2 §6.6 + HTML5 renders 192.0.2.8 ok",
+      "payload_repr": "'192.<b\\nclass=\"x\">0.2.8 ok</b>\\n'"
+    },
+    {
+      "name": "D2_ml_tag_span_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark 0.31.2 §6.6 + HTML5 renders 192.0.2.8 ok",
+      "payload_repr": "'192.<span\\n>0.2.8 ok</span>\\n'"
+    },
+    {
+      "name": "D3_ml_tag_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark + HTML5 renders alice ok",
+      "payload_repr": "'al<b\\nclass=\"x\">ice ok</b>\\n'"
+    },
+    {
+      "name": "D4_ml_tag_host",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark + HTML5 renders login01 ok",
+      "payload_repr": "'log<b\\nclass=\"x\">in01 ok</b>\\n'"
+    },
+    {
+      "name": "D5_ml_tag_ipv6_full",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark + HTML5 renders 2001:db8:0:0:0:0:0:7 ok",
+      "payload_repr": "'2001:<b\\nclass=\"x\">db8:0:0:0:0:0:7 ok</b>\\n'"
+    },
+    {
+      "name": "D6_ml_tag_ipv6_comp",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark + HTML5 renders 2001:db8::7 ok",
+      "payload_repr": "'2001:db8<b\\nclass=\"x\">:<b\\nclass=\"x\">:7 ok</b>\\n'"
+    },
+    {
+      "name": "D7_ml_tag_home",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark + HTML5 renders /home/alice/work ok",
+      "payload_repr": "'/home/al<b\\nclass=\"x\">ice/work ok</b>\\n'"
+    },
+    {
+      "name": "E1_html5_gt_emptyattr_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 192.0.2.8",
+      "payload_repr": "'192.<b title=\"a>b\" x=>0.2.8\\n'"
+    },
+    {
+      "name": "E2_html5_lt1_emptyattr_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 192.0.2.8",
+      "payload_repr": "'192.<b title=\"a<1\" x=>0.2.8\\n'"
+    },
+    {
+      "name": "E3_html5_gt_unqquote_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 192.0.2.8",
+      "payload_repr": "'192.<b title=\"a>b\" x=a\"b>0.2.8\\n'"
+    },
+    {
+      "name": "E4_html5_gt_unqeq_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 192.0.2.8",
+      "payload_repr": "'192.<b title=\"a>b\" x=a=b>0.2.8\\n'"
+    },
+    {
+      "name": "E5_html5_bogus_slash_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 bogus comment renders 192.0.2.8",
+      "payload_repr": "'192.</1<1>0.2.8\\n'"
+    },
+    {
+      "name": "E6_html5_bogus_bang_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 bogus comment renders 192.0.2.8",
+      "payload_repr": "'192.<!1<1>0.2.8\\n'"
+    },
+    {
+      "name": "E7_html5_gt_emptyattr_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders alice",
+      "payload_repr": "'al<b title=\"a>b\" x=>ice\\n'"
+    },
+    {
+      "name": "E8_html5_bogus_slash_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 bogus comment renders alice",
+      "payload_repr": "'al</1<1>ice\\n'"
+    },
+    {
+      "name": "E9_html5_gt_emptyattr_ipv6",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 2001:db8:0:0:0:0:0:7",
+      "payload_repr": "'2001:<b title=\"a>b\" x=>db8:0:0:0:0:0:7\\n'"
+    },
+    {
+      "name": "E10_html5_bogus_slash_ipv6",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 renders 2001:db8:0:0:0:0:0:7",
+      "payload_repr": "'2001:</1<1>db8:0:0:0:0:0:7\\n'"
+    },
+    {
+      "name": "E11_html5_custom_unicode_tag",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "HTML5 Unicode custom element renders 192.0.2.8",
+      "payload_repr": "'192.<b-é title=\"a>b\">0.2.8\\n'"
+    },
+    {
+      "name": "F1_ml_refdef_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark 0.31.2 §4.7 renders 192.0.2.8",
+      "payload_repr": "'[192.0.\\n]: https://example.invalid\\n\\n[192.0.]2.8\\n'"
+    },
+    {
+      "name": "F2_bq_refdef_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "CommonMark refdef inside blockquote renders 192.0.2.8",
+      "payload_repr": "'> [192.0.]: https://example.invalid\\n\\n[192.0.]2.8\\n'"
+    },
+    {
+      "name": "F3_list_refdef_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "CommonMark refdef inside list item renders 192.0.2.8",
+      "payload_repr": "'- [192.0.]: https://example.invalid\\n\\n[192.0.]2.8\\n'"
+    },
+    {
+      "name": "F4_ml_refdef_user",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark renders alice",
+      "payload_repr": "'[ali\\n]: https://example.invalid\\n\\n[ali]ce\\n'"
+    },
+    {
+      "name": "F5_ml_refdef_host",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "CommonMark renders login01",
+      "payload_repr": "'[log\\n]: https://example.invalid\\n\\n[log]in01\\n'"
+    },
+    {
+      "name": "F6_ml_refdef_ipv6",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          4
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:4(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:4)",
+      "note": "CommonMark renders 2001:db8:0:0:0:0:0:7",
+      "payload_repr": "'[2001:db8:0:0\\n]: https://example.invalid\\n\\n[2001:db8:0:0]:0:0:0:7\\n'"
+    },
+    {
+      "name": "F7_ml_refdef_ipv6_comp",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          4
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:4(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:4)",
+      "note": "CommonMark renders 2001:db8::7",
+      "payload_repr": "'[2001:db8:\\n]: https://example.invalid\\n\\n[2001:db8:]:7\\n'"
+    },
+    {
+      "name": "F8_ref_escaped_rbracket",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          2
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:2)",
+      "note": "views vs guard on escaped ] in ref label",
+      "payload_repr": "'[a\\\\]b]: https://example.invalid\\n[192.0.][a\\\\]b]2.8\\n'"
+    },
+    {
+      "name": "F9_ref_1000_char_label",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          2
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:2)",
+      "note": "999-char ref label",
+      "payload_repr": "'[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: https://example.invalid\\n[192.0.][aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]2.8\\n'"
+    },
+    {
+      "name": "F10_bq_refdef_image",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1,
+          3
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1 03_gb_relax.err:3)",
+      "note": "shortcut ref image (guard sees ![)",
+      "payload_repr": "'> [192.0.]: https://example.invalid\\n\\n![192.0.]2.8\\n'"
+    },
+    {
+      "name": "G1_noscript_plus_link_views",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "no-JS viewer renders 192.0.2.8 (views vs guard)",
+      "payload_repr": "'<div>111</div><div>192.0.<link><noscript>2.8</noscript></div>\\n'"
+    },
+    {
+      "name": "G2_noscript_link_numuser",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "no-JS viewer renders user1234 (numeric 3-grams excluded from g3!)",
+      "payload_repr": "'<div>111</div><div>user12<link><noscript>34</noscript></div>\\n'"
+    },
+    {
+      "name": "G3_short2_user_noscript_link",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "2-char username 'li' -> g3 empty!",
+      "payload_repr": "'<div>111</div><div>l<link><noscript>i</noscript></div>\\n'"
+    },
+    {
+      "name": "G4_unclosed_title",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "unclosed <title>",
+      "payload_repr": "'<div>111</div><div>192.0.<title>2.8</div>\\n'"
+    },
+    {
+      "name": "G5_title_x_inline",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 6,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<title>x</title> inside IPv4",
+      "payload_repr": "'<div>111</div><div>192.0.<title>x</title>2.8</div>\\n'"
+    },
+    {
+      "name": "G6_ml_style_box",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          3
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:3(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:3)",
+      "note": "multiline style",
+      "payload_repr": "'<style>\\n111\\n</style><b>192.0.</b>2.8\\n'"
+    },
+    {
+      "name": "G7_ml_style_same_line_close",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          2
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:2)",
+      "note": "multiline style hiding 111 on line 2",
+      "payload_repr": "'<style>\\n111</style>192.0.<link>2.8\\n'"
+    },
+    {
+      "name": "G8_ml_link_dest",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [
+          1
+        ],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)\n⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "multiline link dest",
+      "payload_repr": "'[192.0.](\\nhttps://example.invalid)2.8\\n'"
+    },
+    {
+      "name": "G9_setext_heading",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          3
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:3(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:3)",
+      "note": "Setext heading",
+      "payload_repr": "'111\\n---\\n192.0.<b>2.8</b>\\n'"
+    },
+    {
+      "name": "G10_backslash_eol",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "backslash at EOL (hard break)",
+      "payload_repr": "'192.0.\\\\\\n2.8\\n'"
+    },
+    {
+      "name": "G11_hard_break_2sp",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          2
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:2)",
+      "note": "2-space hard break",
+      "payload_repr": "'111  \\n192.0.<b>2.8</b>\\n'"
+    },
+    {
+      "name": "G12_autolink_url",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "autolink clean",
+      "payload_repr": "'<https://example.invalid>\\n'"
+    },
+    {
+      "name": "G13_autolink_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1)",
+      "note": "autolink ipv4",
+      "payload_repr": "'<192.0.2.8>\\n'"
+    },
+    {
+      "name": "G14_autolink_mailto",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [
+          "user"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ 계정 이름이 남았다 (파일:줄 03_gb_relax.err:1)",
+      "note": "autolink mailto",
+      "payload_repr": "'<mailto:alice@example.invalid>\\n'"
+    },
+    {
+      "name": "G15_wbr_in_ipv4",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<wbr>",
+      "payload_repr": "'192.0.<wbr>2.8\\n'"
+    },
+    {
+      "name": "G16_ruby_rt_rp",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<ruby>",
+      "payload_repr": "'<div>111</div><div>192.0.<ruby>2.8</ruby></div>\\n'"
+    },
+    {
+      "name": "G17_bdi_bdo",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<bdi>",
+      "payload_repr": "'<div>111</div><div>192.0.<bdi>2.8</bdi></div>\\n'"
+    },
+    {
+      "name": "G18_object_embed",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<object>",
+      "payload_repr": "'<object>111</object>192.0.<b>2.8</b>\\n'"
+    },
+    {
+      "name": "G19_canvas_video_audio",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<canvas>",
+      "payload_repr": "'<canvas>111</canvas>192.0.<b>2.8</b>\\n'"
+    },
+    {
+      "name": "G20_math_tag",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<math>",
+      "payload_repr": "'<math>111</math>192.0.<b>2.8</b>\\n'"
+    },
+    {
+      "name": "G21_source_area_map",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "<source>",
+      "payload_repr": "'<div>111</div><div>192.0.<source>2.8</div>\\n'"
+    },
+    {
+      "name": "G22_escaped_bs_before_link",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "\\\\](",
+      "payload_repr": "'[192.0.\\\\\\\\](https://example.invalid)2.8\\n'"
+    },
+    {
+      "name": "G23_lcap_999",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "LCAP <= 1000",
+      "payload_repr": "'[192.0.](v \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\")2.8\\n'"
+    },
+    {
+      "name": "G24_lcap_1000",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "LCAP > 1000",
+      "payload_repr": "'[192.0.](v \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\")2.8\\n'"
+    },
+    {
+      "name": "G25_lcap_1001",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [
+          1
+        ],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)\n⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "LCAP > 1000",
+      "payload_repr": "'[192.0.](v \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\")2.8\\n'"
+    },
+    {
+      "name": "G26_nested_parens_35",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "nested parens depth 35",
+      "payload_repr": "'[192.0.](https://example.invalid/(((((((((((((((((((((((((((((((((((x))))))))))))))))))))))))))))))))))))2.8\\n'"
+    },
+    {
+      "name": "G27_angle_dest_rparen",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "angle dest with )",
+      "payload_repr": "'[192.0.](<https://example.invalid/a)b>)2.8\\n'"
+    },
+    {
+      "name": "G28_angle_dest_escgt",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "angle dest with \\>",
+      "payload_repr": "'[192.0.](<https://example.invalid/a\\\\>b>)2.8\\n'"
+    },
+    {
+      "name": "G29_paren_title_escrp",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "paren title with \\)",
+      "payload_repr": "'[192.0.](https://example.invalid (a\\\\)b))2.8\\n'"
+    },
+    {
+      "name": "G30_quote_title_escq",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "quote title with \\\"",
+      "payload_repr": "'[192.0.](https://example.invalid \"a\\\\\"b)c\")2.8\\n'"
+    },
+    {
+      "name": "G31_3_overlapping_spans",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "3 overlapping spans",
+      "payload_repr": "'p [192.0.](v \"a [b](c [d](e\")2.8)))\\n'"
+    },
+    {
+      "name": "G32_ml_emphasis_split",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2)",
+      "note": "multiline emphasis",
+      "payload_repr": "'foo *bar\\n111*192.0.2.8\\n'"
+    },
+    {
+      "name": "G33_ml_emphasis_mid",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))",
+      "note": "multiline emphasis mid",
+      "payload_repr": "'foo *bar\\n192.0.*2.8\\n'"
+    },
+    {
+      "name": "G34_underscore_word_user",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "user"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ 계정 이름이 남았다 (파일:줄 03_gb_relax.err:1)",
+      "note": "check g3 on a_b_c",
+      "payload_repr": "'a_b_c'"
+    },
+    {
+      "name": "G35_underscore_user_noscript_link",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 12,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "g3 empty for a_b_c!",
+      "payload_repr": "'<div>111</div><div>a_b<link><noscript>_c</noscript></div>\\n'"
+    },
+    {
+      "name": "G36_html5_svg_math_inline",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 4,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "svg in VIS + link in BRK",
+      "payload_repr": "'<div>111</div><div>192.0.<link><svg>2.8</svg></div>\\n'"
+    },
+    {
+      "name": "G37_img_plus_link_views",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "img in VIS + link in BRK",
+      "payload_repr": "'<div>111</div><div>192.0.<link><img>2.8</div>\\n'"
+    },
+    {
+      "name": "G38_link_inside_link",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [
+          1
+        ],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)\n⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "link inside link",
+      "payload_repr": "'[[192.0.](https://example.invalid)](https://example.invalid)2.8\\n'"
+    },
+    {
+      "name": "G39_unclosed_link_paren",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 1,
+        "view_hits": [],
+        "fbad": [
+          1
+        ],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)\n⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "unclosed ](",
+      "payload_repr": "'peer [192.0.](https://example.invalid 2.8\\n'"
+    },
+    {
+      "name": "G40_ref_case_ws_fold",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          2
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:2)",
+      "note": "ref case+ws folding",
+      "payload_repr": "'[A  B]: https://example.invalid\\n[192.0.][a b]2.8\\n'"
+    },
+    {
+      "name": "G41_ref_indented_3sp",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:2(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "3-space indented refdef",
+      "payload_repr": "'   [192.0.]: https://example.invalid\\n[192.0.]2.8\\n'"
+    },
+    {
+      "name": "G42_ref_ml_url",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:3(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "multiline ref URL",
+      "payload_repr": "'[192.0.]:\\n  https://example.invalid\\n[192.0.]2.8\\n'"
+    },
+    {
+      "name": "G43_html_ent_numeric_hex_caps",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "uppercase &#X200B;",
+      "payload_repr": "'192.0.&#X200B;2.8\\n'"
+    },
+    {
+      "name": "G44_ent_amp_gt_no_semi",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "named ZWSP",
+      "payload_repr": "'192.0.&ZeroWidthSpace;2.8\\n'"
+    },
+    {
+      "name": "G45_nfkc_ent_fullwidth_dot",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))",
+      "note": "ent -> fullwidth dot -> nfkc",
+      "payload_repr": "'192&#xff0e;0&#xff0e;2&#xff0e;8\\n'"
+    },
+    {
+      "name": "G46_ent_after_nfkc_check",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))",
+      "note": "raw fullwidth dot -> nfkc",
+      "payload_repr": "'192．0．2．8\\n'"
+    },
+    {
+      "name": "G47_ent_nfkc_zwsp_combo",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 3,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "ent+nfkc+zwsp",
+      "payload_repr": "'192&#xff0e;0.&#x200b;2.8\\n'"
+    },
+    {
+      "name": "G48_ent_crlf_over",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "entity CR (OVER runs before ent!)",
+      "payload_repr": "'192.0.&#x0d;2.8\\n'"
+    },
+    {
+      "name": "G49_ent_bs_over",
+      "rc": 1,
+      "passed_check": false,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [
+          "ip"
+        ],
+        "fbad": [],
+        "guard_lines": [
+          1
+        ]
+      },
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.err:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "note": "entity BS (OVER runs before ent!)",
+      "payload_repr": "'192.0.&#x08;2.8\\n'"
+    },
+    {
+      "name": "G50_ent_esc_csi",
+      "rc": 0,
+      "passed_check": true,
+      "layers": {
+        "views_checked": 2,
+        "view_hits": [],
+        "fbad": [],
+        "guard_lines": []
+      },
+      "stdout": "",
+      "note": "entity ESC",
+      "payload_repr": "'192.0.&#x1b;[31m2.8\\n'"
+    }
+  ]
+}

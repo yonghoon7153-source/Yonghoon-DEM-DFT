@@ -1,0 +1,188 @@
+{
+  "results": [
+    {
+      "rc": 1,
+      "elapsed_s": 0.0897,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "link_open_500",
+      "bytes": 2001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0356,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "cmt_open_500",
+      "bytes": 2001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0281,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "pi_open_500",
+      "bytes": 1001
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.0345,
+      "timeout": false,
+      "stdout": "",
+      "name": "style_open_500",
+      "bytes": 3501
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.0234,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_unq_slash_500",
+      "bytes": 1006
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.0252,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_attr_repeat_500",
+      "bytes": 1503
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0254,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "deep_parens_500",
+      "bytes": 1007
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.338,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "link_open_2000",
+      "bytes": 8001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.1706,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "cmt_open_2000",
+      "bytes": 8001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0584,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "pi_open_2000",
+      "bytes": 4001
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.1554,
+      "timeout": false,
+      "stdout": "",
+      "name": "style_open_2000",
+      "bytes": 14001
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.025,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_unq_slash_2000",
+      "bytes": 4006
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.0273,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_attr_repeat_2000",
+      "bytes": 6003
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0257,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "deep_parens_2000",
+      "bytes": 4007
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.8121,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "link_open_5000",
+      "bytes": 20001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.8992,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "cmt_open_5000",
+      "bytes": 20001
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.217,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "pi_open_5000",
+      "bytes": 10001
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.8039,
+      "timeout": false,
+      "stdout": "",
+      "name": "style_open_5000",
+      "bytes": 35001
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.0236,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_unq_slash_5000",
+      "bytes": 10006
+    },
+    {
+      "rc": 0,
+      "elapsed_s": 0.027,
+      "timeout": false,
+      "stdout": "",
+      "name": "tag_attr_repeat_5000",
+      "bytes": 15003
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0237,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err:1)",
+      "name": "deep_parens_5000",
+      "bytes": 10007
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0308,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err(검사본 512 넘음))",
+      "name": "vcap_512_synthetic",
+      "bytes": 104
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0356,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err(검사본 512 넘음))",
+      "name": "vcap_512_combo2",
+      "bytes": 168
+    }
+  ]
+}

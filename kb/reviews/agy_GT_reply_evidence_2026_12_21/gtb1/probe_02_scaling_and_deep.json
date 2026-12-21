@@ -1,0 +1,406 @@
+{
+  "deep_attacks": {
+    "RFL1_outer_swallows_shortcut_v4": {
+      "input": "peer [x [192.0.]2.8]\n\n[192.0.]: https://example.invalid",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.98,
+      "timeout": false
+    },
+    "RFL2_outer_swallows_shortcut_v6": {
+      "input": "peer [x [2001:db8:]:7]\n\n[2001:db8:]: https://example.invalid",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 79.0,
+      "timeout": false
+    },
+    "RFL3_outer_swallows_shortcut_acct": {
+      "input": "peer [x [al]gy]\n\n[al]: https://example.invalid",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.71,
+      "timeout": false
+    },
+    "RFL4_outer_swallows_shortcut_host": {
+      "input": "peer [x [synth-]node-07]\n\n[synth-]: https://example.invalid",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.95,
+      "timeout": false
+    },
+    "RFL5_outer_swallows_shortcut_home": {
+      "input": "path [x [/home/al]gy]\n\n[/home/al]: https://example.invalid",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.51,
+      "timeout": false
+    },
+    "RFL6_outer_swallows_collapsed_v4": {
+      "input": "peer [x [192.0.][]2.8]\n\n[192.0.]: https://example.invalid",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 77.74,
+      "timeout": false
+    },
+    "RFL7_outer_swallows_full_nested_v4": {
+      "input": "peer [x [a [b] 192.0.][r]2.8]\n\n[r]: https://example.invalid",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.log)",
+      "err": "",
+      "dt_ms": 77.48,
+      "timeout": false
+    },
+    "HTML1_unquoted_lt_attr_v4": {
+      "input": "peer 192.<b title=a<c>0.2.8</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.9,
+      "timeout": false
+    },
+    "HTML2_unquoted_lt_attr_v6": {
+      "input": "peer 2001:<b title=a<c>db8:0:0:0:0:0:7</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.23,
+      "timeout": false
+    },
+    "HTML3_unquoted_lt_attr_acct": {
+      "input": "peer al<b title=a<c>ice</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.0,
+      "timeout": false
+    },
+    "HTML4_unquoted_lt_attr_host": {
+      "input": "peer sy<b title=a<c>nth-node-07</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.52,
+      "timeout": false
+    },
+    "HTML5_unquoted_lt_attr_home": {
+      "input": "path /h<b title=a<c>ome/kgy</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.92,
+      "timeout": false
+    },
+    "HTML6_audio_hidden_v4": {
+      "input": "192.0.<audio>x</audio>2.8",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.56,
+      "timeout": false
+    },
+    "HTML7_audio_hidden_acct": {
+      "input": "peer k<audio>x</audio>gy",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.47,
+      "timeout": false
+    },
+    "HZ1_multiline_v6_8group": {
+      "input": "111<br>2001:<b\nclass=x>db8:0:0:0:0:0:7</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.02,
+      "timeout": false
+    },
+    "HZ2_gt_in_attr_v6_8group": {
+      "input": "peer 2001:<b title=\">\" x=a\"b>db8:0:0:0:0:0:7</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.22,
+      "timeout": false
+    },
+    "HZ3_home_split_inside_acct_style": {
+      "input": "path /home/al<style>x</style/>gy/work",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.04,
+      "timeout": false
+    },
+    "HZ4_home_split_inside_acct_bogus": {
+      "input": "path /home/al</>gy/work",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.17,
+      "timeout": false
+    },
+    "HZ5_home_split_inside_acct_bold": {
+      "input": "path /home/al**<b title=a\"b>**gy/work",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.78,
+      "timeout": false
+    },
+    "HZ6_home_split_inside_acct_3span": {
+      "input": "`[x](u` \"[y](( [/home/al](https://example.invalid/v(1))ice\") ))",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 80.9,
+      "timeout": false
+    },
+    "HZ7_2char_account_short_pcs": {
+      "input": "peer a<b title=a\"b>b",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.47,
+      "timeout": false
+    },
+    "HZ8_multiline_quoted_attr_v4": {
+      "input": "111<br>192.<b title=\"x\ny\">0.2.8</b>",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.81,
+      "timeout": false
+    },
+    "JSON1_3span_in_json": {
+      "input": "{\"msg\": \"`[x](u` \\\"[y](( [192.0.](https://example.invalid/v(1))2.8\\\") ))\"}",
+      "rc": 1,
+      "out": "⛔ IP 주소 남음 (run.json)",
+      "err": "",
+      "dt_ms": 78.42,
+      "timeout": false
+    },
+    "JSON2_rfl_in_json": {
+      "input": "{\"msg\": \"peer [x [192.0.]2.8]\\n\\n[192.0.]: https://example.invalid\"}",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 75.67,
+      "timeout": false
+    },
+    "JSON3_bogus_end_in_json": {
+      "input": "{\"msg\": \"peer 192.0.</>2.8\"}",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.75,
+      "timeout": false
+    },
+    "JSON4_style_slash_in_json": {
+      "input": "{\"msg\": \"192.0.<style>x</style/>2.8\"}",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 76.58,
+      "timeout": false
+    },
+    "FNAME1_bogus_end_in_filename": {
+      "input": "clean body",
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.85,
+      "timeout": false
+    },
+    "HZ7b_2char_acct_no_home_overlap": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 77.78,
+      "timeout": false
+    }
+  },
+  "scaling": {
+    "TAG_redos_spaces": [
+      {
+        "n_spaces": 14,
+        "len": 16,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 77.0,
+        "timeout": false
+      },
+      {
+        "n_spaces": 16,
+        "len": 18,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 76.58,
+        "timeout": false
+      },
+      {
+        "n_spaces": 18,
+        "len": 20,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 75.78,
+        "timeout": false
+      },
+      {
+        "n_spaces": 20,
+        "len": 22,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 76.6,
+        "timeout": false
+      },
+      {
+        "n_spaces": 22,
+        "len": 24,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 77.19,
+        "timeout": false
+      },
+      {
+        "n_spaces": 24,
+        "len": 26,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 78.67,
+        "timeout": false
+      },
+      {
+        "n_spaces": 26,
+        "len": 28,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 77.08,
+        "timeout": false
+      }
+    ],
+    "TAG_redos_realistic_25spaces": {
+      "rc": 0,
+      "out": "",
+      "err": "",
+      "dt_ms": 78.13,
+      "timeout": false
+    },
+    "other": {
+      "OPEN_many_lbrack_2000": {
+        "len": 2002,
+        "rc": 1,
+        "out": "⛔ 해석 못 한 서식 · 제어 글자 남음 (run.log)",
+        "err": "",
+        "dt_ms": 78.57,
+        "timeout": false
+      },
+      "RFL_many_lbrack_2000": {
+        "len": 2030,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 76.89,
+        "timeout": false
+      },
+      "CMT_many_open_2000": {
+        "len": 8000,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 227.9,
+        "timeout": false
+      },
+      "CMT_many_style_2000": {
+        "len": 14000,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 365.25,
+        "timeout": false
+      },
+      "HID_many_style_2000": {
+        "len": 14001,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 357.12,
+        "timeout": false
+      },
+      "HZ_long_line_2000_lt": {
+        "len": 1500,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 80.71,
+        "timeout": false
+      },
+      "VIEWS_512_cap_hit": {
+        "len": 62,
+        "rc": 2,
+        "out": "⛔ 가림 · 누출 검사 오류 (ValueError)",
+        "err": "",
+        "dt_ms": 83.14,
+        "timeout": false
+      },
+      "EXT_512_cap_hit": {
+        "len": 159,
+        "rc": 0,
+        "out": "",
+        "err": "",
+        "dt_ms": 77.58,
+        "timeout": false
+      }
+    }
+  },
+  "stage2_guard_line_numbers": [
+    6,
+    104,
+    118,
+    174,
+    194,
+    196,
+    206,
+    207,
+    213,
+    215,
+    216,
+    303,
+    305,
+    306,
+    307,
+    309,
+    310,
+    311,
+    313,
+    315,
+    317,
+    319,
+    320,
+    321,
+    337
+  ],
+  "stage2_hz_block": "",
+  "parsers": {
+    "markdown_it": false,
+    "commonmark": false,
+    "cmarkgfm": false,
+    "mistune": false,
+    "markdown": false,
+    "bs4": false,
+    "html5lib": false,
+    "lxml": false,
+    "bleach": false
+  }
+}

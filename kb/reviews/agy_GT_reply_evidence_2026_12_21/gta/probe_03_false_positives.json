@@ -1,0 +1,648 @@
+{
+  "real_402147": {
+    "rc": 0,
+    "elapsed_s": 9.9351,
+    "stdout": "",
+    "stderr": "",
+    "files": [
+      {
+        "file": "01_gb_relax.err",
+        "bytes": 402,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "01_gb_relax.in",
+        "bytes": 8400,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "01_gb_relax.out",
+        "bytes": 8856458,
+        "nameok": true,
+        "views": 6,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "02_open_relax.err",
+        "bytes": 402,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "02_open_relax.in",
+        "bytes": 8550,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "02_open_relax.out",
+        "bytes": 6050615,
+        "nameok": true,
+        "views": 6,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "PSEUDO_SHA256",
+        "bytes": 361,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "R0.txt",
+        "bytes": 1422,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "RAW_SHA256SUMS",
+        "bytes": 1513,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "SHA256SUMS",
+        "bytes": 317,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "STOPPED.txt",
+        "bytes": 93,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "chain.log",
+        "bytes": 234,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "collect_402147.txt",
+        "bytes": 428,
+        "nameok": true,
+        "views": 4,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "done.txt",
+        "bytes": 19,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "exit_stop.log",
+        "bytes": 598,
+        "nameok": true,
+        "views": 4,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "gpumem.csv",
+        "bytes": 2785782,
+        "nameok": true,
+        "views": 1,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "legacy_parent_proof.json",
+        "bytes": 4494,
+        "nameok": true,
+        "views": 8,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "manifest.json",
+        "bytes": 8916,
+        "nameok": true,
+        "views": 6,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "node.txt",
+        "bytes": 292,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "r0_gate.txt",
+        "bytes": 230,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "rerun_ledger.json",
+        "bytes": 412,
+        "nameok": true,
+        "views": 2,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      },
+      {
+        "file": "sacct_402147.txt",
+        "bytes": 206,
+        "nameok": true,
+        "views": 1,
+        "fbad_count": 0,
+        "guard_hit_count": 0
+      }
+    ]
+  },
+  "synthetic_clean_total": 43,
+  "synthetic_triggered_count": 14,
+  "synthetic_triggered": [
+    {
+      "name": "fp_openmpi_ucx_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[gpu03:12345:0]: UCX WARN transport rc_mlx5 not available\\n'"
+    },
+    {
+      "name": "fp_openmpi_ucx_short_ts",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[12.34][gpu03:12345:0] UCX INFO initialized\\n'"
+    },
+    {
+      "name": "fp_bracket_timestamp_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[2026-12-21 06:30:48]: job step started\\n'"
+    },
+    {
+      "name": "fp_bracket_timestamp_and_call",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[2026-12-21 06:30:48] step[0](ok)\\n'"
+    },
+    {
+      "name": "fp_pci_bus_bracket_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[0000:3b:00.0]: NVIDIA A100-PCIE-40GB initialized\\n'"
+    },
+    {
+      "name": "fp_qe_xml_version_tag",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<qe_version>7.4.1</qe_version>\\n'"
+    },
+    {
+      "name": "fp_qe_xml_decimal",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<etot>0.25</etot>\\n'"
+    },
+    {
+      "name": "fp_bash_heredoc_ver",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'version=7.4.1<eof>\\n'"
+    },
+    {
+      "name": "fp_qe_star_two_decimals",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     scale = 0.25*0.50 + 1.0*2.0\\n'"
+    },
+    {
+      "name": "fp_openmpi_bracket_paren",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[1,0]<stderr>: Warning: something](else)\\n'"
+    },
+    {
+      "name": "fp_qe_upf_tag_num",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<PP_INFO>Generated using ld1.x 7.4.1</PP_INFO>\\n'"
+    },
+    {
+      "name": "fp_qe_star_math",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     scale = 1.0*2 + 0.5*2 + 3.14*1.0\\n'"
+    },
+    {
+      "name": "fp_qe_star_3part_inner",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 01_gb_relax.out:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     7.4*1.0*2.0\\n'"
+    },
+    {
+      "name": "fp_qe_bracket_mpi_num",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[01]<stdout>7.4.1\\n'"
+    }
+  ],
+  "synthetic_all": [
+    {
+      "name": "qe_header_step",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'     Program PWSCF v.7.4.1 starts on 21Dec2026 at  6:30:48 \\n'"
+    },
+    {
+      "name": "qe_namelist_control",
+      "file": "01_gb_relax.in",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "\"&CONTROL\\n  calculation = 'relax'\\n  outdir = './tmp_01_gb_relax'\\n/\\n\""
+    },
+    {
+      "name": "qe_species",
+      "file": "01_gb_relax.in",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'ATOMIC_SPECIES\\nCl 35.453 cl_pbe_v1.4.uspp.F.UPF\\nLi 6.941 li_pbe_v1.4.uspp.F.UPF\\nP 30.973762 P.pbe-n-rrkjus_psl.1.0.0.UPF\\nS 32.065 s_pbe_v1.4.uspp.F.UPF\\n'"
+    },
+    {
+      "name": "qe_stdin_stars",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'     Reading input from <stdin>\\n     *** convergence threshold 1.0d-6 ***\\n     a__b = 0.00001234 Ry  eV/A  010_0.25 111_0.45 110_0.47\\n'"
+    },
+    {
+      "name": "qe_job_tag",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'slurmstepd: error: *** JOB 510111 ON gpu03 CANCELLED AT 2026-12-21T06:30:48+0900 ***\\n'"
+    },
+    {
+      "name": "mpi_lib_version",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'mpirun (Open MPI) 4.1.6 libmpi.so.40.30.7 cuda 12.4.1 slurm 23.02.7\\n'"
+    },
+    {
+      "name": "cpp_std_vec",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "\"terminate called after throwing an instance of 'std::bad_alloc' in std::vector<double>\\n\""
+    },
+    {
+      "name": "chain_log_normal",
+      "file": "chain.log",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[2026-12-21 06:30:48] 시작 01_gb_relax (gpumem 줄 0)\\n[2026-12-21 08:12:40] 끝 01_gb_relax (relax · gpumem 줄 9)\\n'"
+    },
+    {
+      "name": "sacct_normal",
+      "file": "sacct_510111.txt",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'JobID|JobName|State|ExitCode|Elapsed|Start|End\\n510111|gbrlx111|COMPLETED|0:0|01:23:45|2026-12-21T06:30:48|2026-12-21T07:54:33\\n'"
+    },
+    {
+      "name": "node_txt_normal",
+      "file": "node.txt",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'gpu03\\nNVIDIA A100-PCIE-40GB, 550.54.15, 40960 MiB\\n'"
+    },
+    {
+      "name": "redaction_proof_normal",
+      "file": "redaction_proof.txt",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'SCHEMA=gb_relax redaction-proof v1\\nJOB=510111 gbrlx111\\nBOUND 01_gb_relax.receipt OUT_SHA256 01_gb_relax.out raw=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa red=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\n'"
+    },
+    {
+      "name": "fp_openmpi_ucx_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[gpu03:12345:0]: UCX WARN transport rc_mlx5 not available\\n'"
+    },
+    {
+      "name": "fp_openmpi_ucx_double_bracket",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[1703123456.123456][gpu03:12345:0] UCX WARN ib0: link down\\n'"
+    },
+    {
+      "name": "fp_openmpi_ucx_short_ts",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[12.34][gpu03:12345:0] UCX INFO initialized\\n'"
+    },
+    {
+      "name": "fp_bracket_timestamp_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[2026-12-21 06:30:48]: job step started\\n'"
+    },
+    {
+      "name": "fp_bracket_timestamp_and_call",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[2026-12-21 06:30:48] step[0](ok)\\n'"
+    },
+    {
+      "name": "fp_pci_bus_bracket_colon",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[0000:3b:00.0]: NVIDIA A100-PCIE-40GB initialized\\n'"
+    },
+    {
+      "name": "fp_cuda_pci_ucx",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[gpu03:0000:3b:00.0] CUDA device 0 ready\\n'"
+    },
+    {
+      "name": "fp_openmpi_rank_paren",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[gpu03:12345] [0] mpirun: rank [0](gpu03) exited\\n'"
+    },
+    {
+      "name": "fp_fortran_amp_param",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'namelist &param=1.2.3\\n'"
+    },
+    {
+      "name": "fp_qe_xml_version_tag",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<qe_version>7.4.1</qe_version>\\n'"
+    },
+    {
+      "name": "fp_qe_xml_decimal",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<etot>0.25</etot>\\n'"
+    },
+    {
+      "name": "fp_python_tb_angle",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'  File \"<stdin>\", line 12, in <module>\\n'"
+    },
+    {
+      "name": "fp_bash_heredoc_ver",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'version=7.4.1<eof>\\n'"
+    },
+    {
+      "name": "fp_cpp_template_num",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'std::array<double, 3> v = {1.0, 2.0, 3.0}\\n'"
+    },
+    {
+      "name": "fp_cpp_template_user_gram",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'error in std::map<int, int> (malice<int>)\\n'"
+    },
+    {
+      "name": "fp_qe_star_two_decimals",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     scale = 0.25*0.50 + 1.0*2.0\\n'"
+    },
+    {
+      "name": "fp_openmpi_bracket_paren",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[1,0]<stderr>: Warning: something](else)\\n'"
+    },
+    {
+      "name": "fp_regex_charclass_paren",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'sed: pattern [0-9](foo) matched\\n'"
+    },
+    {
+      "name": "fp_slurm_nodelist_paren",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'NodeList=gpu[01-04](alloc)\\n'"
+    },
+    {
+      "name": "fp_qe_pseudo_upf_header",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'<UPF version=\"2.0.1\">\\n'"
+    },
+    {
+      "name": "fp_qe_upf_tag_num",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'<PP_INFO>Generated using ld1.x 7.4.1</PP_INFO>\\n'"
+    },
+    {
+      "name": "fp_qe_star_math",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     scale = 1.0*2 + 0.5*2 + 3.14*1.0\\n'"
+    },
+    {
+      "name": "fp_qe_star_3part_ver",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'     *** QE 7.4.1 ***\\n'"
+    },
+    {
+      "name": "fp_qe_star_3part_touch",
+      "file": "01_gb_relax.out",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'     *7.4.1*\\n'"
+    },
+    {
+      "name": "fp_qe_star_3part_inner",
+      "file": "01_gb_relax.out",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ IP 주소 꼴이 있다 (파일:줄 01_gb_relax.out:1(서식 벗김))\n⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.out:1)",
+      "payload_repr": "'     7.4*1.0*2.0\\n'"
+    },
+    {
+      "name": "fp_libmpi_so_4part",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'libmpi.so.40.30.7\\n'"
+    },
+    {
+      "name": "fp_libcuda_4part_ver",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'libcuda.so.550.54.15.0\\n'"
+    },
+    {
+      "name": "fp_sbatch_version_4part",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'GCC 11.4.0 loaded\\n'"
+    },
+    {
+      "name": "fp_qe_c_colon_time_bold",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'Elapsed *01:23:45* done\\n'"
+    },
+    {
+      "name": "fp_qe_bracket_mpi_stderr",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[1,0]<stderr>: 0.25\\n'"
+    },
+    {
+      "name": "fp_qe_bracket_mpi_stderr_nospace",
+      "file": "01_gb_relax.err",
+      "rc": 0,
+      "triggered": false,
+      "stdout": "",
+      "payload_repr": "'[1,0]<stderr>:0.25\\n'"
+    },
+    {
+      "name": "fp_qe_bracket_mpi_num",
+      "file": "01_gb_relax.err",
+      "rc": 1,
+      "triggered": true,
+      "stdout": "⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 01_gb_relax.err:1)",
+      "payload_repr": "'[01]<stdout>7.4.1\\n'"
+    }
+  ]
+}

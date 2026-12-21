@@ -1,0 +1,101 @@
+{
+  "html_unescape_check": {
+    "192.0.&#x200b;2.8": "'192.0.\\u200b2.8'",
+    "192.0.&ZeroWidthSpace;2.8": "'192.0.\\u200b2.8'",
+    "192.0.&shy;2.8": "'192.0.\\xad2.8'",
+    "192.0.&shy2.8": "'192.0.\\xad2.8'",
+    "192.0.&#x034f;2.8": "'192.0.͏2.8'",
+    "192.0.&#00008203;2.8": "'192.0.\\u200b2.8'",
+    "192.0&#000000000046;2.8": "'192.0.2.8'",
+    "192.0&#46;2.8": "'192.0.2.8'",
+    "192.0&#462.8": "'192.0ǎ.8'",
+    "192.0.&zwnj;2.8": "'192.0.\\u200c2.8'",
+    "192.0.&zwj;2.8": "'192.0.\\u200d2.8'",
+    "192.0.&#xfeff;2.8": "'192.0.\\ufeff2.8'",
+    "192.0.&#x2060;2.8": "'192.0.\\u20602.8'",
+    "192.0.&#xfe0f;2.8": "'192.0.️2.8'",
+    "192.0.&#xe0100;2.8": "'192.0.󠄀2.8'",
+    "foo&param=1.2.3": "'foo¶m=1.2.3'"
+  },
+  "available_parsers": {
+    "markdown_it": false,
+    "cmarkgfm": false,
+    "mistune": false,
+    "commonmark": false,
+    "markdown": false,
+    "bs4": false,
+    "lxml": false,
+    "html5lib": false
+  },
+  "rendered_md": {},
+  "h64_nocasematch_upperhex": {
+    "rc": 0,
+    "stdout": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "redos_extra": {
+    "tag_quoted_nospace_5000": {
+      "rc": 0,
+      "elapsed_s": 0.0678
+    },
+    "tag_kv_slash_5000": {
+      "rc": 0,
+      "elapsed_s": 0.0437
+    },
+    "tag_slash_only_5000": {
+      "rc": 0,
+      "elapsed_s": 0.0275
+    },
+    "tag_eq_repeat_5000": {
+      "rc": 0,
+      "elapsed_s": 0.0755
+    }
+  },
+  "vcap_512_exact": [
+    {
+      "rc": 1,
+      "elapsed_s": 0.0308,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err(검사본 512 넘음))",
+      "name": "vcap_512_synthetic",
+      "bytes": 104
+    },
+    {
+      "rc": 1,
+      "elapsed_s": 0.0356,
+      "timeout": false,
+      "stdout": "⛔ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 03_gb_relax.err(검사본 512 넘음))",
+      "name": "vcap_512_combo2",
+      "bytes": 168
+    }
+  ],
+  "e2e_step2_early_crash_exact": [
+    {
+      "variant": "e2e_step2_early_crash_raw_eq_red",
+      "rc": 1,
+      "pushed": false,
+      "stdout_tail": "== ④ 새 worktree ~/work/wt_fetch510999 (있으면 멈춤 · 파일은 안 풂 · 색인만) ← claude/evac-2026-12-16 끝 (이 세션 전용 ref (임시 폴더 이름) 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) · origin 봉인 대조 · 목적 폴더 없음\n  판 7648c85 init\n== ⑤ 가린 회수 증명 (다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6 · 서식 가드) · 파일 이름 꼴 · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)\n  뺀 것 (d = 폴더): pseudo_local(d) \n⛔ 가린 회수 증명 raw = red (04_open_relax.out) — push 안 함\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510999 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+      "stderr_tail": ""
+    },
+    {
+      "variant": "caller_shopt_nocasematch",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 dc712ef DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 b670f29e7132 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpb7vzoefc/origin.git\n   b670f29..dc712ef  dc712ef3cb9be717a385e560359583a37ffda70c -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nocasematch_upperN",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 fae78d2 DEM 03 stage 2: 510999 GBRLX111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 b670f29e7132 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 GBRLX111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp4zj660zc/origin.git\n   b670f29..fae78d2  fae78d27b67a91002a143a8b39dddf5810c6fa57 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nullglob_glob_receipt",
+      "rc": 1,
+      "pushed": false,
+      "stdout_tail": "== ④ 새 worktree ~/work/wt_fetch510999 (있으면 멈춤 · 파일은 안 풂 · 색인만) ← claude/evac-2026-12-16 끝 (이 세션 전용 ref (임시 폴더 이름) 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) · origin 봉인 대조 · 목적 폴더 없음\n  판 512284c init\n== ⑤ 가린 회수 증명 (다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6 · 서식 가드) · 파일 이름 꼴 · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)\n  뺀 것 (d = 폴더): pseudo_local(d) \n⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 [a].receipt(파일 이름))\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510999 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+      "stderr_tail": ""
+    }
+  ]
+}

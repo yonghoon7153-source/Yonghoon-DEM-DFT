@@ -1,0 +1,241 @@
+{
+  "markdown_it": "3.0.0",
+  "collection": {
+    "clean_table": {
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "home_clean": {
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "br": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "hidden_between": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "td": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "p": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "div": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "div6": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "comment_between": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "br_ansi": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "tilde": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "tilde6": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "tilde_home": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "balanced": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "angle": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "quoted_title": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "unbalanced": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": false,
+      "format_stopped": true,
+      "commonmark_text": "peer [text](https://example.invalid",
+      "ansi_then_commonmark_text": "peer [text](https://example.invalid"
+    },
+    "deep": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": false,
+      "format_stopped": true
+    },
+    "simple_nested_title": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "nested_title": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "nested_title6": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 2001:db8::7",
+      "ansi_then_commonmark_text": "peer 2001:db8::7"
+    },
+    "nested_closed_title": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "nested_parentheses": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "long_title": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": false,
+      "format_stopped": true,
+      "commonmark_text": "peer 192.0.2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "ansi_in_opener": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer [192.0.]\u001b[0m(https://example.invalid/v(1))2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    },
+    "zw_in_opener": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer [192.0.]\u200b(https://example.invalid/v(1))2.8",
+      "ansi_then_commonmark_text": "peer [192.0.]\u200b(https://example.invalid/v(1))2.8"
+    },
+    "fullwidth_tilde": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "encoded_tilde": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "encoded_br": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "home_only": {
+      "rc": 1,
+      "mock_push": false,
+      "extra_in_blob": false,
+      "ip_stopped": true,
+      "format_stopped": false,
+      "commonmark_text": "peer [192.0.]\u001b[0m(~/v(1))2.8",
+      "ansi_then_commonmark_text": "peer 192.0.2.8"
+    }
+  }
+}

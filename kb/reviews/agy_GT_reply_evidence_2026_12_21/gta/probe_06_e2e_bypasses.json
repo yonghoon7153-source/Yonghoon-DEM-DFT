@@ -1,0 +1,167 @@
+{
+  "extra_unit": [
+    {
+      "name": "X1_bq_1oct_refdef_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'> [192.]: https://example.invalid\\n\\n[192.]0.2.8\\n'"
+    },
+    {
+      "name": "X2_list_1oct_refdef_ipv4",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'- [192.]: https://example.invalid\\n\\n[192.]0.2.8\\n'"
+    },
+    {
+      "name": "X3_bq_refdef_user",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'> [ali]: https://example.invalid\\n\\n[ali]ce\\n'"
+    },
+    {
+      "name": "X4_list_refdef_user",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'- [ali]: https://example.invalid\\n\\n[ali]ce\\n'"
+    },
+    {
+      "name": "X5_bq_refdef_host",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'> [log]: https://example.invalid\\n\\n[log]in01\\n'"
+    },
+    {
+      "name": "X6_bq_refdef_ipv6_1col",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'> [2001:]: https://example.invalid\\n\\n[2001:]db8:0:0:0:0:0:7\\n'"
+    },
+    {
+      "name": "X7_ent_named_zwnj",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&zwnj;2.8\\n'"
+    },
+    {
+      "name": "X8_ent_named_zwj",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&zwj;2.8\\n'"
+    },
+    {
+      "name": "X9_ent_feff_bom",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&#xfeff;2.8\\n'"
+    },
+    {
+      "name": "X10_ent_wj_2060",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&#x2060;2.8\\n'"
+    },
+    {
+      "name": "X11_ent_vs16_fe0f",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&#xfe0f;2.8\\n'"
+    },
+    {
+      "name": "X12_ent_vs_e0100",
+      "rc": 0,
+      "passed_check": true,
+      "stdout": "",
+      "payload_repr": "'192.0.&#xe0100;2.8\\n'"
+    }
+  ],
+  "e2e_bypasses": [
+    {
+      "case": "E2E_P1_entity_zwsp_ipv4",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'peer 192.0.&#x200b;2.8\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_entity_zwsp_ipv6_user_host",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'host log&#x200b;in01 user ali&#x200b;ce addr 2001:db8:&#x200b;:7\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_cf_ufff9_ipv4_user",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'peer 192.0.\\ufff92.8 user ali\\u0600ce\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_bt_backslash_ipv4",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'111``192\\\\.0.2.8```999\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_tilde_backslash_ipv4",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'111~~~192\\\\.0.2.8~~~~999\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_ml_commonmark_tag_ipv4_user",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'192.<b\\nclass=\"x\">0.2.8 ok</b>\\nal<b\\nclass=\"x\">ice ok</b>\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_html5_gt_emptyattr",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'192.<b title=\"a>b\" x=>0.2.8\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_html5_bogus_comment",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'192.</1<1>0.2.8\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_cm_ml_refdef_shortcut",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'[192.0.\\n]: https://example.invalid\\n\\n[192.0.]2.8\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_cm_bq_1oct_refdef",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'> [192.]: https://example.invalid\\n\\n[192.]0.2.8\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    },
+    {
+      "case": "E2E_P1_noscript_link_numuser",
+      "rc": 0,
+      "pushed_to_origin": true,
+      "payload_repr": "'<div>111</div><div>user12<link><noscript>34</noscript></div>\\n'",
+      "stdout_last": "✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510888' 라고 알려 주세요"
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "markdown_it": "3.0.0",
+  "sha": {
+    "doc": "c7b3cb5602739f82b9b3298acd078c4016771669caf067cb9d49df1975b5f548",
+    "runner": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651",
+    "submit": "781839b5a3a2d80c612c0bcddd2edc4c293f337494720d7744b6999f04e5693e",
+    "collect": "f126e98aca496fec068705bfbf85749abe0f4ab93b93b6c8d0bcc1bd19c6625c",
+    "judge": "9a5819908f2797a4377125f59f4037a7fe13966d72de9a26c6ed5bf4df213b22"
+  },
+  "samples": {
+    "clean": {
+      "source": "Program PWSCF v.7.4.1 starts on synthetic data",
+      "html": "<p>Program PWSCF v.7.4.1 starts on synthetic data</p>",
+      "display": "Program PWSCF v.7.4.1 starts on synthetic data",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "clean_floats": {
+      "source": "Epoch [12/20] elapsed=0.312s step=0.08",
+      "html": "<p>Epoch [12/20] elapsed=0.312s step=0.08</p>",
+      "display": "Epoch [12/20] elapsed=0.312s step=0.08",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_math": {
+      "source": "x = arr[i](\n  t , v)",
+      "html": "<p>x = arr[i](\nt , v)</p>",
+      "display": "x = arr[i](\nt , v)",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "clean_tqdm": {
+      "source": "loading: 100%|##########| 15/15 [00:08<00:00, 1.78it/s]",
+      "html": "<p>loading: 100%|##########| 15/15 [00:08&lt;00:00, 1.78it/s]</p>",
+      "display": "loading: 100%|##########| 15/15 [00:08<00:00, 1.78it/s]",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "clean_gpu": {
+      "source": "Memory 4452 MiB / 24576 MiB | util 65%",
+      "html": "<p>Memory 4452 MiB / 24576 MiB | util 65%</p>",
+      "display": "Memory 4452 MiB / 24576 MiB | util 65%",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "clean_eta": {
+      "source": "100%|##########| 15/15 [00:08<00:00, 1.78it/s] (rank 0)",
+      "html": "<p>100%|##########| 15/15 [00:08&lt;00:00, 1.78it/s] (rank 0)</p>",
+      "display": "100%|##########| 15/15 [00:08<00:00, 1.78it/s] (rank 0)",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_warn": {
+      "source": "NOTE: GPU load > 30% and <minimum 1.220s",
+      "html": "<p>NOTE: GPU load &gt; 30% and &lt;minimum 1.220s</p>",
+      "display": "NOTE: GPU load > 30% and <minimum 1.220s",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_trace": {
+      "source": "result = layers[i](x, k)\n  File \"src/train.py\", line 12",
+      "html": "<p>result = layers[i](x, k)\nFile &quot;src/train.py&quot;, line 12</p>",
+      "display": "result = layers[i](x, k)\nFile \"src/train.py\", line 12",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_eta_float": {
+      "source": "0.73<min 1.03, 4.05it/s",
+      "html": "<p>0.73&lt;min 1.03, 4.05it/s</p>",
+      "display": "0.73<min 1.03, 4.05it/s",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_header": {
+      "source": "<h2>4.5</h2>",
+      "html": "<h2>4.5</h2>",
+      "display": "4.5",
+      "scanner": 0,
+      "guard": false
+    },
+    "clean_time": {
+      "source": "clock 12:31:59<unknown",
+      "html": "<p>clock 12:31:59&lt;unknown</p>",
+      "display": "clock 12:31:59<unknown",
+      "scanner": 1,
+      "guard": true,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": true,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "clean_module": {
+      "source": "module 1.2.3<warning",
+      "html": "<p>module 1.2.3&lt;warning</p>",
+      "display": "module 1.2.3<warning",
+      "scanner": 1,
+      "guard": true,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": true,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "clean_ratio": {
+      "source": "fit residual 0.25<br/>0.47",
+      "html": "<p>fit residual 0.25<br/>0.47</p>",
+      "display": "fit residual 0.25 0.47",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "clean_number": {
+      "source": "job<local> 123.45",
+      "html": "<p>job<local> 123.45</p>",
+      "display": "job 123.45",
+      "scanner": 0,
+      "guard": false
+    },
+    "code_pad": {
+      "source": "peer 192.0.` 2.8 `",
+      "html": "<p>peer 192.0.<code>2.8</code></p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "code_pad6": {
+      "source": "peer 2001:db8:` :7 `",
+      "html": "<p>peer 2001:db8:<code>:7</code></p>",
+      "display": "peer 2001:db8::7",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "code_pad_host": {
+      "source": "host synthetic` node `",
+      "html": "<p>host synthetic<code>node</code></p>",
+      "display": "host syntheticnode",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "code_pad_user": {
+      "source": "who synthetic_` acct `",
+      "html": "<p>who synthetic_<code>acct</code></p>",
+      "display": "who synthetic_acct",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "code_clean": {
+      "source": "peer 192.0.`2.8`",
+      "html": "<p>peer 192.0.<code>2.8</code></p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "reference": {
+      "source": "peer [192.0.]2.8\n\n[192.0.]: /x",
+      "html": "<p>peer <a href=\"/x\">192.0.</a>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "reference_quote": {
+      "source": "peer [192.0.]2.8\n\n> [192.0.]: /x",
+      "html": "<p>peer <a href=\"/x\">192.0.</a>2.8</p>\n<blockquote></blockquote>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "reference_list": {
+      "source": "peer [192.0.]2.8\n\n- [192.0.]: /x",
+      "html": "<p>peer <a href=\"/x\">192.0.</a>2.8</p>\n<ul>\n<li></li>\n</ul>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "reference_host": {
+      "source": "host [synthetic]node\n\n> [synthetic]: /x",
+      "html": "<p>host <a href=\"/x\">synthetic</a>node</p>\n<blockquote></blockquote>",
+      "display": "host syntheticnode",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "reference_clean": {
+      "source": "[workflow]\n\n> [workflow]: /x",
+      "html": "<p><a href=\"/x\">workflow</a></p>\n<blockquote></blockquote>",
+      "display": "workflow",
+      "scanner": 0,
+      "guard": false
+    },
+    "reference_full": {
+      "source": "peer [192.0.][abc]2.8\n\n> [abc]: /x",
+      "html": "<p>peer <a href=\"/x\">192.0.</a>2.8</p>\n<blockquote></blockquote>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "mixed_html": {
+      "source": "111<br><b>192.0.</b><link href=\"https://example.invalid/\">2.8",
+      "html": "<p>111<br><b>192.0.</b><link href=\"https://example.invalid/\">2.8</p>",
+      "display": "111 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "hidden": {
+      "source": "peer 192.0.<span hidden>x</span>2.8",
+      "html": "<p>peer 192.0.<span hidden>x</span>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "hidden6": {
+      "source": "peer 2001:db8:<span hidden>x</span>:7",
+      "html": "<p>peer 2001:db8:<span hidden>x</span>:7</p>",
+      "display": "peer 2001:db8::7",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "hidden_host": {
+      "source": "host synthetic<span hidden>x</span>node",
+      "html": "<p>host synthetic<span hidden>x</span>node</p>",
+      "display": "host syntheticnode",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "hidden_name": {
+      "source": "who synthetic_<span hidden>x</span>acct",
+      "html": "<p>who synthetic_<span hidden>x</span>acct</p>",
+      "display": "who synthetic_acct",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "hidden_button": {
+      "source": "peer 192.0.<button hidden>x</button>2.8",
+      "html": "<p>peer 192.0.<button hidden>x</button>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false
+    },
+    "hidden_noscript": {
+      "source": "peer 192.0.<noscript>x</noscript>2.8",
+      "html": "<p>peer 192.0.<noscript>x</noscript>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false,
+      "rc": 0,
+      "mock_push": true,
+      "extra_in_blob": true,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false,
+      "alias_redacted": true
+    },
+    "hidden_style": {
+      "source": "peer 192.0.<style>x</style>2.8",
+      "html": "<p>peer 192.0.<style>x</style>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "hidden_bis": {
+      "source": "111<br><b>192.0.</b><style>x</style>2.8",
+      "html": "<p>111<br><b>192.0.</b><style>x</style>2.8</p>",
+      "display": "111 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "hidden_in_block": {
+      "source": "111<br><b>192.0.</b><input type=\"hidden\">2.8",
+      "html": "<p>111<br><b>192.0.</b><input type=\"hidden\">2.8</p>",
+      "display": "111 192.0.2.8",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "hidden_noscript2": {
+      "source": "111<br><b>192.0.</b><noscript>x</noscript>2.8",
+      "html": "<p>111<br><b>192.0.</b><noscript>x</noscript>2.8</p>",
+      "display": "111 192.0.2.8",
+      "scanner": 0,
+      "guard": false
+    },
+    "script_normal": {
+      "source": "peer 192.0.<script>x</script>2.8",
+      "html": "<p>peer 192.0.<script>x</script>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "fragment": {
+      "source": "peer 192.0.<tag",
+      "html": "<p>peer 192.0.&lt;tag</p>",
+      "display": "peer 192.0.<tag",
+      "scanner": 1,
+      "guard": true
+    },
+    "fragment6": {
+      "source": "peer 2001:db8:<tag",
+      "html": "<p>peer 2001:db8:&lt;tag</p>",
+      "display": "peer 2001:db8:<tag",
+      "scanner": 1,
+      "guard": true,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": true,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "fragment_user": {
+      "source": "who synthetic_<tag",
+      "html": "<p>who synthetic_&lt;tag</p>",
+      "display": "who synthetic_<tag",
+      "scanner": 1,
+      "guard": true
+    },
+    "try1": {
+      "source": "peer 192.0.<span hidden class=test>x</span>2.8",
+      "html": "<p>peer 192.0.<span hidden class=test>x</span>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false
+    },
+    "try2": {
+      "source": "peer 192.0.<!-- comment -->2.8",
+      "html": "<p>peer 192.0.<!-- comment -->2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "try3": {
+      "source": "peer 192.0.<template><p>test</p></template>2.8",
+      "html": "<p>peer 192.0.<template><p>test</p></template>2.8</p>",
+      "display": "peer 192.0.  2.8",
+      "scanner": 1,
+      "guard": false
+    },
+    "try4": {
+      "source": "peer 192.0.<template><template>test</template>x</template>2.8",
+      "html": "<p>peer 192.0.<template><template>test</template>x</template>2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 0,
+      "guard": false
+    },
+    "plain4": {
+      "source": "peer 192.0.2.8",
+      "html": "<p>peer 192.0.2.8</p>",
+      "display": "peer 192.0.2.8",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "plain6": {
+      "source": "peer 2001:db8::7",
+      "html": "<p>peer 2001:db8::7</p>",
+      "display": "peer 2001:db8::7",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": false,
+      "ip_stopped": true,
+      "format_stopped": false
+    },
+    "plain_user": {
+      "source": "who synthetic_acct",
+      "html": "<p>who synthetic_acct</p>",
+      "display": "who synthetic_acct",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": true,
+      "host_stopped": false,
+      "ip_stopped": false,
+      "format_stopped": false
+    },
+    "plain_host": {
+      "source": "host syntheticnode",
+      "html": "<p>host syntheticnode</p>",
+      "display": "host syntheticnode",
+      "scanner": 1,
+      "guard": false,
+      "rc": 1,
+      "mock_push": false,
+      "guard_stopped": false,
+      "account_stopped": false,
+      "host_stopped": true,
+      "ip_stopped": false,
+      "format_stopped": false
+    }
+  },
+  "parser_cpu_median": {
+    "links": [
+      [
+        128,
+        640,
+        0.001009
+      ],
+      [
+        256,
+        1280,
+        0.002236
+      ],
+      [
+        512,
+        2560,
+        0.004818
+      ],
+      [
+        1024,
+        5120,
+        0.009046
+      ],
+      [
+        2048,
+        10240,
+        0.018232
+      ]
+    ],
+    "refs": [
+      [
+        128,
+        524,
+        6.2e-05
+      ],
+      [
+        256,
+        1036,
+        0.000117
+      ],
+      [
+        512,
+        2060,
+        0.000239
+      ],
+      [
+        1024,
+        4108,
+        0.000456
+      ],
+      [
+        2048,
+        8204,
+        0.000926
+      ]
+    ],
+    "links_singles": [
+      [
+        128,
+        1536,
+        0.000263
+      ],
+      [
+        256,
+        3072,
+        0.000506
+      ],
+      [
+        512,
+        6144,
+        0.001012
+      ],
+      [
+        1024,
+        12288,
+        0.002051
+      ],
+      [
+        2048,
+        24576,
+        0.004182
+      ]
+    ],
+    "links_escapes": [
+      [
+        128,
+        134,
+        1.2e-05
+      ],
+      [
+        256,
+        262,
+        1.9e-05
+      ],
+      [
+        512,
+        518,
+        3.6e-05
+      ],
+      [
+        1024,
+        1030,
+        7.3e-05
+      ],
+      [
+        2048,
+        2054,
+        0.000151
+      ]
+    ],
+    "links_flat": [
+      [
+        128,
+        1026,
+        9.4e-05
+      ],
+      [
+        256,
+        2050,
+        0.000194
+      ],
+      [
+        512,
+        4098,
+        0.000377
+      ],
+      [
+        1024,
+        8194,
+        0.000771
+      ],
+      [
+        2048,
+        16386,
+        0.001569
+      ]
+    ]
+  }
+}

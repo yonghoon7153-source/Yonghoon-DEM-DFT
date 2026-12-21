@@ -1,0 +1,284 @@
+{
+  "proof_tests": [
+    {
+      "case": "legit_step2_early_crash_raw_eq_red",
+      "rd_proof_rc": 3,
+      "rd_proof_stdout": "⛔ 가린 회수 증명 raw = red (02_open_relax.out) — push 안 함",
+      "parent_proofs_rc": 0,
+      "parent_proofs_stdout": "01_gb_relax.receipt: 가림 증명\n  02_open_relax.postcheck: 직접 일치\n✅ 영수증 · 사후 검사 2 개 · 거부 0",
+      "note": "Step 01 redacted (raw!=red), Step 02 crashed before PseudoPot so no $HOME in 02_open_relax.out (raw==red). gb_relax_parent_proofs ACCEPTS (rc=0: 01 가림 증명, 02 직접 일치), while rd.py proof ABORTS (rc=3) blocking collection of a real failed job!"
+    },
+    {
+      "case": "legit_step1_immediate_crash_empty_out",
+      "rd_proof_rc": 3,
+      "rd_proof_stdout": "⛔ 가린 회수 증명 raw = red (01_gb_relax.out) — push 안 함",
+      "parent_proofs_rc": 0,
+      "parent_proofs_stdout": "01_gb_relax.postcheck: 직접 일치\n✅ 영수증 · 사후 검사 1 개 · 거부 0"
+    },
+    {
+      "case": "zero_bound_no_proof_file",
+      "rd_proof_rc": 0,
+      "rd_proof_stdout": ""
+    },
+    {
+      "case": "duplicate_bound_row_differential",
+      "rd_proof_rc": 0,
+      "rd_proof_stdout": "",
+      "parent_proofs_rc": 2,
+      "parent_proofs_stdout": "01_gb_relax.receipt: 거부: redaction_proof.txt 줄 꼴 오류 또는 중복 (BOUND 01_gb_relax.receipt OUT_SHA256 01_gb_relax.out raw=aaa)\n⛔ 영수증 · 사후 검사 1 개 · 거부 1"
+    },
+    {
+      "case": "mismatched_stem_in_bound",
+      "rd_proof_rc": 0,
+      "rd_proof_stdout": ""
+    },
+    {
+      "case": "leading_dash_in_rd_proof_only",
+      "rd_proof_rc": 0,
+      "rd_proof_stdout": "",
+      "note": "rd.py proof allows leading '-' in receipt/.out regex, though rd.py check NAMEOK later rejects leading '-'"
+    }
+  ],
+  "nameok_tests": [
+    {
+      "filename": ".hidden",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": "..double",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": "a..b",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": "01_gb_relax.out",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": "-note.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 -note.txt(파일 이름))",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": "notes(1).log",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 notes(1).log(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "has space.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 has space.txt(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "a+b.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 a+b.txt(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "foo@bar.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 foo@bar.txt(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "foo:bar.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 foo:bar.txt(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "a\tb.txt",
+      "rd_check_rc": 1,
+      "rd_check_stdout": "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 a?b.txt(파일 이름))",
+      "raw_sums_accepts": false
+    },
+    {
+      "filename": "foo",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": ".git",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    },
+    {
+      "filename": ".env",
+      "rd_check_rc": 0,
+      "rd_check_stdout": "",
+      "raw_sums_accepts": true
+    }
+  ],
+  "e2e_shell_tests": [
+    {
+      "variant": "baseline_clean",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 f2100c0 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 2d6647b63af4 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpm3ciwefa/origin.git\n   2d6647b..f2100c0  f2100c0d72736be7282525971f09432ec3d7a933 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "e2e_step2_early_crash_raw_eq_red",
+      "rc": 1,
+      "pushed": false,
+      "stdout_tail": "== ④ 새 worktree ~/work/wt_fetch510999 (있으면 멈춤 · 파일은 안 풂 · 색인만) ← claude/evac-2026-12-16 끝 (이 세션 전용 ref (임시 폴더 이름) 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) · origin 봉인 대조 · 목적 폴더 없음\n  판 7648c85 init\n== ⑤ 가린 회수 증명 (다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6 · 서식 가드) · 파일 이름 꼴 · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)\n  뺀 것 (d = 폴더): pseudo_local(d) \n⛔ 가린 회수 증명 raw = red (04_open_relax.out) — push 안 함\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510999 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+      "stderr_tail": ""
+    },
+    {
+      "variant": "caller_IFS_nl_tab",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 24af411 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 7648c855a420 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpdtyyw8_q/origin.git\n   7648c85..24af411  24af411d2769ab941e8b8b417b2d0d505b6efbbe -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_IFS_colon",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 49b107a DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 7648c855a420 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpyqjkle6q/origin.git\n   7648c85..49b107a  49b107a2f0d94567984b5c0f12527776647b7d56 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_IFS_empty",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 3911563 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 d9e6645c0dee + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmprnfjgeks/origin.git\n   d9e6645..3911563  39115636d9bed295f4d98e6c76cc15dd45a8c678 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_IFS_slash",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 5ba0dab DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 d9e6645c0dee + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp245g9dlg/origin.git\n   d9e6645..5ba0dab  5ba0dabd67f864e9358d324a9bc30ef681db4f42 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_IFS_zero",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 d5bbf06 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 d9e6645c0dee + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp6p4zo3pm/origin.git\n   d9e6645..d5bbf06  d5bbf0649282d7a7bd6019f4bae6214c544c2b12 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_f_noglob",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 09308f5 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 d9e6645c0dee + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmprx3fy8h0/origin.git\n   d9e6645..09308f5  09308f5038ed67a15b3e735853f9070e1af8ba90 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nullglob",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 632bd8e DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 8e43bae28450 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmplys56xry/origin.git\n   8e43bae..632bd8e  632bd8e5fb156b34640f6af36d9191844687525d -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_failglob",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 eeeb386 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 8e43bae28450 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpmei7w1y1/origin.git\n   8e43bae..eeeb386  eeeb386d82bade0df1fe175fc228ce3945c5358a -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nocaseglob",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 6baaf84 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 8e43bae28450 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp40tpzlrm/origin.git\n   8e43bae..6baaf84  6baaf84cec7c35ab49446293939dbe581a83e8bf -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nocasematch",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 dc712ef DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 b670f29e7132 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpb7vzoefc/origin.git\n   b670f29..dc712ef  dc712ef3cb9be717a385e560359583a37ffda70c -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nocasematch_upperN",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 fae78d2 DEM 03 stage 2: 510999 GBRLX111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 b670f29e7132 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 GBRLX111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp4zj660zc/origin.git\n   b670f29..fae78d2  fae78d27b67a91002a143a8b39dddf5810c6fa57 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_GLOBIGNORE_star",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 c6ed78f DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 b670f29e7132 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmp9r_08xbg/origin.git\n   b670f29..c6ed78f  c6ed78f6ee1c89ce352a6692420791ceac3a6e0b -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_u_nounset",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 f27446f DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 02f09e7f2f02 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpi7h6fhuy/origin.git\n   02f09e7..f27446f  f27446f5aa35fb4fc8c137baf3850a794461650e -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_e_errexit",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 568f94a DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 02f09e7f2f02 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpi3okzg9r/origin.git\n   02f09e7..568f94a  568f94a6d5eb4748a41c817c9b7ed9bafaaf9835 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_o_pipefail",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 0bf47d5 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 02f09e7f2f02 + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpfqq2mbow/origin.git\n   02f09e7..0bf47d5  0bf47d5fa50022af2e0fed80d5128d73bb2de080 -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_euo_pipefail",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 019f71c DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 512284c9e98d + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpwbt7617r/origin.git\n   512284c..019f71c  019f71cee51b315455c1faec23b449e37b36cb7b -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_set_e_plus_sacct_fail",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 11 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 4cc5249 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 512284c9e98d + 커밋 하나 · 메시지 · 작성자 · 파일 15 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmpxvg2z35o/origin.git\n   512284c..4cc5249  4cc5249959401dd8306fb54549b705596a64f1fb -> claude/evac-2026-12-16"
+    },
+    {
+      "variant": "caller_shopt_nullglob_glob_receipt",
+      "rc": 1,
+      "pushed": false,
+      "stdout_tail": "== ④ 새 worktree ~/work/wt_fetch510999 (있으면 멈춤 · 파일은 안 풂 · 색인만) ← claude/evac-2026-12-16 끝 (이 세션 전용 ref (임시 폴더 이름) 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) · origin 봉인 대조 · 목적 폴더 없음\n  판 512284c init\n== ⑤ 가린 회수 증명 (다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6 · 서식 가드) · 파일 이름 꼴 · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)\n  뺀 것 (d = 폴더): pseudo_local(d) \n⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 [a].receipt(파일 이름))\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510999 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+      "stderr_tail": ""
+    },
+    {
+      "variant": "caller_shopt_failglob_glob_receipt",
+      "rc": 1,
+      "pushed": false,
+      "stdout_tail": "  ✓ 큐에 없음 · 스냅숏 파일 12 개 (홈 경로 가린 파일 1 개) · done RC=0 · STOPPED 없음 · 봉인 42f4aa1e… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음\n== ② 요약 — 영수증 · 사후 검사 · 오염 표지 · 남은 EXIT · 재개 거부 · 출력의 PP 를 이 잡의 pseudo_local 에서 읽었나 (가리기 전 원래 경로 · 원소별 파일 · 가린 뒤 꼴 — 아니면 멈춤)\n  영수증 2 · 사후 검사 0 · 오염 표지 없음\n  ✓ 출력 PP 줄 4 개 다 이 잡의 pseudo_local (가린 뒤 현행 실행기 꼴 · 가리기 전 원래 경로 = 잡 폴더 실제 경로 · 원소별 파일 = 입력 · PP 목록)\n== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 (아니면 멈춤 · 회수 안 함)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 push 가 안 됐으면 대조한 커밋은 ~/work/wt_fetch510999 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)",
+      "stderr_tail": "/tmp/gt_probe_A/tmpxwu0igbr/run.sh: line 659: no match: [a].receipt"
+    },
+    {
+      "variant": "caller_dotfile_hidden",
+      "rc": 0,
+      "pushed": true,
+      "stdout_tail": "  뺀 것 (d = 폴더): pseudo_local(d) \n  ✓ 파일 12 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 1 개 · 가린 회수 증명 1 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok\n== ⑥ 커밋 (claude/evac-2026-12-16 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)\n  커밋 0452c56 DEM 03 stage 2: 510999 gbrlx111 job folder raw (RC=0, home path redacted, redaction proof 1)\n  ✓ 보낼 커밋 = 대조한 커밋 (받은 판 dce68a36aa8b + 커밋 하나 · 메시지 · 작성자 · 파일 16 개 · blob = 가린 사본) — 그 SHA 를 push\n✅ 회수 push 끝 · 임시 worktree 지움 — 이 세션에 '회수 끝 gbrlx111 510999' 라고 알려 주세요",
+      "stderr_tail": "To /tmp/gt_probe_A/tmplf68_npy/origin.git\n   dce68a3..0452c56  0452c5627ae6718e692d411d97f78349054ac365 -> claude/evac-2026-12-16"
+    }
+  ]
+}

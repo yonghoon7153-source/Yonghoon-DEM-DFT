@@ -7,7 +7,7 @@ letter: GT
 track: wad
 channel: codex
 kind: prompt
-status: 보냄 (12-21 · 사용자 *'두 곳에 보냄'* — Codex · agy 반박창에 같은 글) · 회신 대기 · 합친 트리 시험 · 변이 전수 다 채움 (2 단계 385/385 · θ 블록 424/424 · 생성기 49/49 · 확인 블록 55/55)
+status: 회신 둘 수령 12-21 (codex_GT_reply_dem03_gs_fix_bundle_2026_12_21.md · agy_GT_reply_dem03_gs_fix_bundle_2026_12_21.md ⚑보조 · 대조표 claude_GT_reconcile_dem03_gs_fix_bundle_2026_12_21.md — 자동 push 둘 다 NO-GO · §5 엇갈림 · 두 곳 다 '자동 push 떼고 확인 뒤 회수' 조건부 GO · 질문 셋) · 보냄 (12-21 · 사용자 *'두 곳에 보냄'* — Codex · agy 반박창에 같은 글) · 합친 트리 시험 · 변이 전수 다 채움 (2 단계 385/385 · θ 블록 424/424 · 생성기 49/49 · 확인 블록 55/55)
 confidence: medium
 verificationStatus: unverified
 explored: false

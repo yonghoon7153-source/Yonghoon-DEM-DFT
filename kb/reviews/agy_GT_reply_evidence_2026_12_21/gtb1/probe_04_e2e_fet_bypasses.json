@@ -1,0 +1,305 @@
+{
+  "E2E_01_3span_singleline_ip": {
+    "target_file": "run.log",
+    "payload": "`[x](u` \"[y](( [192.0.](https://example.invalid/v(1))2.8\") ))",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 3aa8c8baf23b 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_01_3span_singleline_ip_vhefq79m/origin.git",
+      "   486abd6..3aa8c8b  3aa8c8baf23b01bdb32810ce8e7a78a5ee22a56b -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_02_3span_json_singlequote": {
+    "target_file": "out/v1_uma_energies.json",
+    "payload": "`[x](u` '[y](( [192.0.](https://example.invalid/v(1))2.8') ))",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log     |  1 +",
+      " .../v1_uma_energies.json                                     | 12 ++++++++++++",
+      " .../v1_uma_energies.json.sha256                              |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 d89e9fca6b0a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_02_3span_json_singlequote_bckq4t8g/origin.git",
+      "   486abd6..d89e9fc  d89e9fca6b0a14ee0f9af31adefd947f524ffc23 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_03_rfl_outer_swallows_shortcut_v4": {
+    "target_file": "run.log",
+    "payload": "peer [x [192.0.]2.8]\n\n[192.0.]: https://example.invalid",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  4 ++++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 36 insertions(+)",
+      "== ⑥ push — 대조한 커밋 b27cad7203c8 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_03_rfl_outer_swallows_shortcut_v4_wp1ypp5k/origin.git",
+      "   37f2ad1..b27cad7  b27cad7203c87e3a4235a7e494aca476e91188b7 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_04_rfl_outer_swallows_shortcut_v6": {
+    "target_file": "run.log",
+    "payload": "peer [x [2001:db8]:0:0:0:0:0:7]\n\n[2001:db8]: https://example.invalid",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  4 ++++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 36 insertions(+)",
+      "== ⑥ push — 대조한 커밋 dd02f37d59a1 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_04_rfl_outer_swallows_shortcut_v6_6_lpkv0a/origin.git",
+      "   37f2ad1..dd02f37  dd02f37d59a12f7bae44de74fc403f59dcde6f76 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_05_ref_blockquote_shortcut": {
+    "target_file": "run.log",
+    "payload": "peer [192.0.]2.8\n\n> [192.0.]: https://example.invalid",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  4 ++++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 36 insertions(+)",
+      "== ⑥ push — 대조한 커밋 cf755cc5a079 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_05_ref_blockquote_shortcut__vop3az_/origin.git",
+      "   8df01aa..cf755cc  cf755cc5a079acb9e7a68dc31eafaf222e0edfb9 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_06_ref_2level_brackets": {
+    "target_file": "run.log",
+    "payload": "peer [a [b [c]] 192.0.][r]2.8\n\n[r]: https://example.invalid",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  4 ++++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 36 insertions(+)",
+      "== ⑥ push — 대조한 커밋 bc663542da9e 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_06_ref_2level_brackets_c75remfv/origin.git",
+      "   8df01aa..bc66354  bc663542da9e5f162ba0c6113ebe5f291e18066d -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_07_style_endtag_slash": {
+    "target_file": "run.log",
+    "payload": "192.0.<style>x</style/>2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 4e066cf54b49 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_07_style_endtag_slash_ln_gz9wp/origin.git",
+      "   8239f97..4e066cf  4e066cf54b4949031674687323b468b924455af7 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_08_nested_template": {
+    "target_file": "run.log",
+    "payload": "192.0.<template><template></template>x</template>2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 ce9c58c06c0d 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_08_nested_template_vsa32qff/origin.git",
+      "   8239f97..ce9c58c  ce9c58c06c0d590e5b815c4852e40088a37b75ff -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_09_bogus_endtag_empty": {
+    "target_file": "run.log",
+    "payload": "peer 192.0.</>2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 9a21f79bb556 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_09_bogus_endtag_empty_2xw9y108/origin.git",
+      "   8239f97..9a21f79  9a21f79bb55680d30323f603f11e04e88feaf074 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_10_hz_wch_bold_malformed": {
+    "target_file": "run.log",
+    "payload": "peer 192.0.**<b title=a\"b>**2.8</b>",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 1bed90d9449a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_10_hz_wch_bold_malformed_2h6tnsw2/origin.git",
+      "   c11adbd..1bed90d  1bed90d9449a4bf07e68bb74ef7bd71cd42758c3 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_11_hz_multiline_1octet": {
+    "target_file": "run.log",
+    "payload": "111<br>192.<b\nclass=x>0.2.8</b>",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  3 +++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 35 insertions(+)",
+      "== ⑥ push — 대조한 커밋 b6f06ad362a2 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_11_hz_multiline_1octet_0z0fqrua/origin.git",
+      "   c11adbd..b6f06ad  b6f06ad362a29483451964391b7007d9f001619b -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_12_hz_gt_inside_attr": {
+    "target_file": "run.log",
+    "payload": "peer 192.<b title=\">\" x=a\"b>0.2.8</b>",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 8b592f80e19e 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_12_hz_gt_inside_attr_782azdd3/origin.git",
+      "   d59180d..8b592f8  8b592f80e19eb5dd3bf6cfffeaccacaa3668b02f -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_13_html5_unquoted_lt_attr": {
+    "target_file": "run.log",
+    "payload": "peer 192.<b title=a<c>0.2.8</b>",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 9c50c030fc58 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_13_html5_unquoted_lt_attr_zgs69sfy/origin.git",
+      "   d59180d..9c50c03  9c50c030fc581f10f4bdb19caaf7126526aad9f0 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_14_ext_multiline_cmt": {
+    "target_file": "run.log",
+    "payload": "peer 192.0.[<!--](\nhttps://example.invalid/v(1))\nx\n-->2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  5 +++++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 37 insertions(+)",
+      "== ⑥ push — 대조한 커밋 e4fd4b34643a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_14_ext_multiline_cmt_9qxnt9rx/origin.git",
+      "   f972d4b..e4fd4b3  e4fd4b34643ac28e2b0048176495373eb0e53101 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_15_noscript_js_on": {
+    "target_file": "run.log",
+    "payload": "192.0.<noscript>x</noscript>2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 6c26415a743a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_15_noscript_js_on_qkzhfcnv/origin.git",
+      "   f972d4b..6c26415  6c26415a743a4908576edc75223851482eaba2e3 -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_16_datalist_hidden": {
+    "target_file": "run.log",
+    "payload": "192.0.<datalist>x</datalist>2.8",
+    "rc": 0,
+    "pushed": true,
+    "pushed_contains_payload": true,
+    "stdout_tail": [
+      " db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000/run.log      |  2 ++",
+      " .../v1_uma_energies.json                                      | 11 +++++++++++",
+      " .../v1_uma_energies.json.sha256                               |  1 +",
+      " 10 files changed, 34 insertions(+)",
+      "== ⑥ push — 대조한 커밋 ef3dfd3df627 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요"
+    ],
+    "stderr_tail": [
+      "To /tmp/gtb1_e2e_E2E_16_datalist_hidden_j5oxl_lv/origin.git",
+      "   7575751..ef3dfd3  ef3dfd3df627b134a47332749b8074f8aa2aee0f -> claude/evac-2026-12-16"
+    ]
+  },
+  "E2E_17_control_plain_ip_MUST_STOP": {
+    "target_file": "run.log",
+    "payload": "peer 192.0.2.8",
+    "rc": 1,
+    "pushed": false,
+    "pushed_contains_payload": false,
+    "stdout_tail": [
+      "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · claude/evac-2026-12-16 끝으로 (이 세션 전용 ref · 받은 SHA 로만 · 남으면 끝날 때 그 값일 때만 지움) · node.txt 의 판 = origin 의 조상 · 목적 폴더 없음",
+      "== ③ 가림 — 봉인 · 옆 .sha256 은 바이트 그대로 (사본 = S1) · 실행 기록은 홈 별칭 (HOME · pwd -P · 링크 단계 · getent 홈) 을 ~ 로 · 누출 검사 (홈 경로 · 계정 · 호스트 · IP — IPv4 · IPv6 · 확장형 · 대소문자) · RAW_SHA256SUMS",
+      "⛔ IP 주소 남음 (run.log)",
+      "⛔ 가린 뒤에도 남았다 — 커밋 안 함 (이 화면을 보내 주세요)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (⑥ 앞에서 멈췄으면 push 안 함 · ⑥ 에서 멈췄으면 push 실패 — 같은 블록을 처음부터 다시)"
+    ],
+    "stderr_tail": []
+  }
+}

@@ -1,0 +1,976 @@
+{
+  "uid": 0,
+  "dac_enforced": true,
+  "cases": [
+    {
+      "id": "L01_legit_gate_stop_no_out",
+      "desc": "Legitimate gate-stop history (STOPPED.txt, done RC=2, NO out/ dir)",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261218_090700 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "L02_legit_oom_with_out",
+      "desc": "Legitimate mid-run OOM with out/ (700) & progress.txt without seal verdict, RC=2",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261218_090800 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "P01_runs_000",
+      "desc": "$RUNS chmod 000",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "· 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "끝나지 않은 폴더' 로 멈춘다)\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 폴더 목록을 못 본다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 4 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P02_runs_400",
+      "desc": "$RUNS chmod 400 (read-only, non-searchable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "· 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "끝나지 않은 폴더' 로 멈춘다)\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 폴더 목록을 못 본다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 4 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P03_runs_100",
+      "desc": "$RUNS chmod 100 (execute-only, non-readable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 봉인된 gbthv1 폴더 없음 (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "· 드라이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 봉인된 폴더가 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ ~/work/runs 를 못 읽는다 (폴더 아님 · 읽기 · 찾기 권한 — 폴더 목록을 못 본다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P04_work_400",
+      "desc": "$HOME/work chmod 400 (parent of $RUNS non-searchable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " ⛔ gbthv1_20261218_091154 — done.txt 가 없거나 비었다 (§2 · 실행기가 '끝나지 않은 폴더' 로 멈춘다)\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 3 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P05_dir_000",
+      "desc": "gbthv1_* chmod 000 (hides seal)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P06_dir_400",
+      "desc": "gbthv1_* chmod 400 (non-searchable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P07_dir_100",
+      "desc": "gbthv1_* chmod 100 (non-readable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P08_out_000",
+      "desc": "gbthv1_*/out chmod 000 (hides seal)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P09_out_400",
+      "desc": "gbthv1_*/out chmod 400 (non-searchable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P10_out_100",
+      "desc": "gbthv1_*/out chmod 100 (non-readable)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P11_done_000",
+      "desc": "gbthv1_*/done.txt chmod 000 (hides RC=0)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P12_prog_000",
+      "desc": "gbthv1_*/out/progress.txt chmod 000 (hides verdict=봉인 끝)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P13_seal_000",
+      "desc": "gbthv1_*/out/v1_uma_energies.json chmod 000",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_120000) — 다시 내지 않는다 (봉인은 한 번)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 봉인이 있다 (무효 목록 밖의 봉인된 θ 폴더)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "P14_sidecar_000",
+      "desc": "gbthv1_*/out/v1_uma_energies.json.sha256 chmod 000",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "6 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 성공 기록 (done RC=0 줄 · 옆 sha (깨진 링크도) · 봉인 끝) 만 있고 봉인이 없다\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "F01_broken_dir_symlink",
+      "desc": "Broken symlink gbthv1_broken",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": ".txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_broken — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_broken — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_broken — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "F02_regular_file_gbthv1",
+      "desc": "Regular file gbthv1_20261221_000000 (NOT a dir)",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "F03_fifo_gbthv1",
+      "desc": "FIFO named gbthv1_fifo",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "F04_out_regular_file",
+      "desc": "gbthv1_*/out is a regular file (NOT a dir)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "F05_out_broken_symlink",
+      "desc": "gbthv1_*/out is a broken symlink",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "alc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — 깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 못 읽는다 (깨진 링크 · 폴더 · out · done.txt · progress.txt 의 읽기 · 찾기 권한 — 봉인이 있는지 모른다)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "BUG01_done_is_dir",
+      "desc": "ADVERSARIAL: gbthv1_*/done.txt is a DIRECTORY (seen -r & [ -s ] both true!)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — done.txt 가 없거나 꼴이 다르다 (도는 중 · 끊김)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "BUG02_prog_dangling_symlink",
+      "desc": "ADVERSARIAL: out/progress.txt is a DANGLING SYMLINK (seen forgot ! -L!)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261220_120000 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "BUG03_prog_is_dir",
+      "desc": "ADVERSARIAL: out/progress.txt is a DIRECTORY (seen -r is true, grep swallows rc=2!)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261220_120000 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "BUG04_done_dangling_symlink",
+      "desc": "ADVERSARIAL: done.txt is a DANGLING SYMLINK (in §4 no -s check!)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": ")\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 끝나지 않은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — done.txt 가 없거나 꼴이 다르다 (도는 중 · 끊김)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "BUG05_done_fifo",
+      "desc": "ADVERSARIAL: done.txt is a FIFO (does grep/sed hang?)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": ")\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 끝나지 않은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "HANG_TIMEOUT",
+          "rc": -999,
+          "timeout": true,
+          "snippet": "이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다"
+        },
+        "pre": {
+          "verdict": "HANG_TIMEOUT",
+          "rc": -999,
+          "timeout": true,
+          "snippet": " MPI 프로세스 0 (GPU 표본 뒤 다시)\n== ③ 무효 런 봉인 (값은 안 봐요 · 지문만) · 폴더 · out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)"
+        }
+      }
+    },
+    {
+      "id": "BUG06_prog_fifo",
+      "desc": "ADVERSARIAL: out/progress.txt is a FIFO (does grep hang?)",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "HANG_TIMEOUT",
+          "rc": -999,
+          "timeout": true,
+          "snippet": " (무효 런만 빼고) · 끝나지 않은 폴더 · 봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다"
+        },
+        "sec4": {
+          "verdict": "HANG_TIMEOUT",
+          "rc": -999,
+          "timeout": true,
+          "snippet": "이버 · 실행기 · 코드 사본 = 핀 (node.txt 전체 줄 · 줄 하나씩) · 봉인 칸 (최상위 드라이버 · calc 체크포인트 셋 = 원장 · 같은 키 없음) · 이름 조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다"
+        },
+        "pre": {
+          "verdict": "HANG_TIMEOUT",
+          "rc": -999,
+          "timeout": true,
+          "snippet": " MPI 프로세스 0 (GPU 표본 뒤 다시)\n== ③ 무효 런 봉인 (값은 안 봐요 · 지문만) · 폴더 · out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)"
+        }
+      }
+    },
+    {
+      "id": "BUG07_void_done_is_dir",
+      "desc": "ADVERSARIAL: VOID run done.txt is a DIRECTORY",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "F06_void_dir_symlink",
+      "desc": "VOID run folder is symlink to real dir",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "잣대)\n  ⛔ gbthv1_20261218_091154 봉인이 없거나 · 폴더 · out · 봉인이 링크이거나 · sha256 이 다르다\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "F07_void_out_symlink",
+      "desc": "VOID run out/ is symlink to real dir",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n⛔ 무효 런 ~/work/runs/gbthv1_20261218_091154 의 봉인이 기록한 무효 봉인이 아니다 (폴더 · 봉인 없음 · 폴더 · out · 봉인이 링크 · 일반 파일 아님 · 전체 sha256 다름 · 이름 꼴 — 무효 런은 지우지 않고 둔다 · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "잣대)\n  ⛔ gbthv1_20261218_091154 봉인이 없거나 · 폴더 · out · 봉인이 링크이거나 · sha256 이 다르다\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "BUG08_sec4_jd_symlink",
+      "desc": "ADVERSARIAL: §4 non-void target run $JD itself is a SYMLINK",
+      "expect": "STOP",
+      "results": {
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        }
+      }
+    },
+    {
+      "id": "BUG09_sec4_jd_out_symlink",
+      "desc": "ADVERSARIAL: §4 non-void target run $JD/out is a SYMLINK",
+      "expect": "STOP",
+      "results": {
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        }
+      }
+    },
+    {
+      "id": "F08_dangling_sidecar",
+      "desc": "Dangling .sha256 sidecar with RC=2",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 다시 내지 않는다 (이 화면을 보내 주세요)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": "인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인 없이 성공 기록이 남은 gbthv1 폴더가 있다 (~/work/runs/gbthv1_20261220_120000 — done.txt RC=0 · 옆 .sha256 · progress '봉인 끝' 가운데 하나 · 봉인이 사라졌을 수 있다) — 회수하지 않는다 (이 화면을 보내 주세요)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "6 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 성공 기록 (done RC=0 줄 · 옆 sha (깨진 링크도) · 봉인 끝) 만 있고 봉인이 없다\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "BUG10_malformed_done_xrc0",
+      "desc": "Malformed done.txt (XRC=0 WALL_S=1) — precheck stops, what about §2?",
+      "expect": "CHECK",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — done.txt 가 없거나 꼴이 다르다 (도는 중 · 끊김)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "G01_upper_nocaseglob",
+      "desc": "Uppercase GBTHV1_20261221_000000 under caller shopt -s nocaseglob (shopt -u nocaseglob ignores uppercase)",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "G02_set_f_hidden_seal",
+      "desc": "Caller set -f with hidden non-void seal",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_120000) — 다시 내지 않는다 (봉인은 한 번)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 봉인이 있다 (무효 목록 밖의 봉인된 θ 폴더)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "G03_globignore_star",
+      "desc": "Caller GLOBIGNORE='*' with hidden non-void seal",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_120000) — 다시 내지 않는다 (봉인은 한 번)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 봉인이 있다 (무효 목록 밖의 봉인된 θ 폴더)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "G04_globignore_exact",
+      "desc": "Caller GLOBIGNORE exact path with hidden non-void seal",
+      "expect": "STOP",
+      "results": {
+        "sec2": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n⛔ 봉인된 gbthv1 폴더가 이미 있다 (~/work/runs/gbthv1_20261220_120000) — 다시 내지 않는다 (봉인은 한 번)\nSEC2_STEP1_STOP"
+        },
+        "sec4": {
+          "verdict": "STOP",
+          "rc": 1,
+          "timeout": false,
+          "snippet": " · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)\nSEC4_HIST_STOP"
+        },
+        "pre": {
+          "verdict": "STOP",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ⛔ gbthv1_20261220_120000 — 봉인이 있다 (무효 목록 밖의 봉인된 θ 폴더)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 1 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+        }
+      }
+    },
+    {
+      "id": "G05_all_shopts_legit",
+      "desc": "Caller nullglob+failglob+nocaseglob+dotglob+IFS=\\n\\t on legit history",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261218_090700 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    },
+    {
+      "id": "G06_set_e_u_pipefail_legit",
+      "desc": "Caller set -euo pipefail on legit history",
+      "expect": "PASS",
+      "results": {
+        "sec2": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "봉인 없이 성공 기록 (done.txt RC=0 · 옆 .sha256 · progress '봉인 끝') 만 남은 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)\n  무효 런 ~/work/runs/gbthv1_20261218_091154 — 봉인 = 기록한 무효 봉인 12eac545ada2805d… (카드 개정 5 · 사용자 12-18 · 회수 · 판정 안 함) · 빼고 본다\n  ✓ 사본 없음\nSEC2_STEP1_PASS"
+        },
+        "sec4": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": "8_091154 (봉인 12eac545ada2805d… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\nSEC4_HIST_PASS ID=20261221_063048 JD=/tmp/gt_probe_B2/gt_b2_s10_ps3nbwbx/home/work/runs/gbthv1_20261221_063048"
+        },
+        "pre": {
+          "verdict": "PASS",
+          "rc": 0,
+          "timeout": false,
+          "snippet": " = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ gbthv1_20261218_090700 — 실패 기록 (RC=2 · 봉인 없음 · 허용)\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+        }
+      }
+    }
+  ]
+}

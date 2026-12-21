@@ -1,0 +1,340 @@
+{
+  "fingerprints_gs": {
+    "2": "c382d2de11c1db4e",
+    "4": "331538d71971cdf2",
+    "5": "9a5819908f2797a4",
+    "precheck": "e9afa7f01c6d5a07"
+  },
+  "fingerprints_gt": {
+    "2": "781839b5a3a2d80c",
+    "4": "f126e98aca496fec",
+    "5": "9a5819908f2797a4",
+    "precheck": "899dd027ce9b9245",
+    "test_theta_v1_kgy_precheck.sh": "fdeeca2d681aefb1",
+    "theta_v1_kgy_pins.py": "8422ba98d73decd0"
+  },
+  "pin_regions_byte_identical_gs_vs_gt": {
+    "submit": true,
+    "collect": true,
+    "judge": true,
+    "table": true
+  },
+  "pinned_code_unchanged": {
+    "tools/wad/run_gb_theta_uma_kgy.sh": {
+      "identical": true,
+      "sha256": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651"
+    },
+    "tools/wad/gb_theta_uma.py": {
+      "identical": true,
+      "sha256": "453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56"
+    },
+    "tools/wad/gb_csl_bicrystal.py": {
+      "identical": true,
+      "sha256": "0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a"
+    },
+    "tools/wad/gb_rigid_separation.py": {
+      "identical": true,
+      "sha256": "03c1f8d5ef7ef90704a574eb0fac01e058a9ea29f14c5183e92e032b3dd3e4c0"
+    },
+    "tools/wad/relax_uma_d3.py": {
+      "identical": true,
+      "sha256": "93e14c8bd9a4d5c46609ff2395e218b96933cf8ee4f003f7d0ed81a7ddaa00ae"
+    },
+    "tools/wad/se_sym_slab.py": {
+      "identical": true,
+      "sha256": "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d"
+    }
+  },
+  "cross_block_checks": {
+    "PIN_IN_eq_2_vs_4": true,
+    "PIN_IN_count": 19,
+    "PIN_CODE_count": 6,
+    "CODE_SHA_eq_computed": true,
+    "CODE_SHA": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "DRV_SHA_eq_PIN_CODE": true,
+    "RUN_SHA_eq_PIN_CODE": true,
+    "PIN_PATHS_eq_PIN_CODE": true,
+    "VOID_all_3_eq": true,
+    "VOID": "gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e",
+    "CK": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+    "sec5_byte_identical_gs_vs_gt": true
+  },
+  "prose_ref_audit": [
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "c382d2de11c1db4e",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "331538d71971cdf2",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "781839b5a3a2d80c",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "f126e98aca496fec",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "9a5819908f2797a4",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "12ee9f4b05d14298",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "5ae592b929f0df94",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 6,
+      "token": "e26c1da775374e9c",
+      "text": "status: GT-B 판 12-21 (GS 처분표 · 사용자 '셋 다 권고대로' — 회수 ③ 누출 검사 (화면 기준 보기 · 링크 구간 완전 내포 · 2,000 자 제목 멈춤 · 모든 사본의 줄 · 대괄호 든 링크 글 · 짧은 주석 · 다 못 푼 서식 가드) · 제출 · 회수 ① 이력"
+    },
+    {
+      "file": "blocks_md",
+      "line": 87,
+      "token": "64cada50fa499a28",
+      "text": "> ⏩ **12-21 — V1 한 번은 아래 §2 (이 판) 로 붙여요.** 실행기를 한 번 더 바꿨어요 (`UTIL_MAX` 30 → 100 · 사용자 12-21 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off`) — 그"
+    },
+    {
+      "file": "blocks_md",
+      "line": 89,
+      "token": "64cada50fa499a28",
+      "text": "> (옛 안내 · 12-18: V1 한 번은 GS-0 판 §2 `64cada50fa499a28` 로 — Codex GR '`--run` 조건부 GO' 판 · 확인 블록 `9d8313824698848b` 먼저.)"
+    },
+    {
+      "file": "blocks_md",
+      "line": 102,
+      "token": "12ee9f4b05d14298",
+      "text": "    실행기는 V1 회수까지 얼려 둬서 (`12ee9f4b05d14298`) 이 두 검사가 없어요 — 블록 ① 이 먼저 봐요."
+    },
+    {
+      "file": "blocks_md",
+      "line": 141,
+      "token": "e26c1da775374e9c",
+      "text": "PIN_CODE='e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651  tools/wad/run_gb_theta_uma_kgy.sh"
+    },
+    {
+      "file": "blocks_md",
+      "line": 283,
+      "token": "e26c1da775374e9c",
+      "text": "RUN_SHA=e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651"
+    },
+    {
+      "file": "blocks_md",
+      "line": 284,
+      "token": "54c3da62",
+      "text": "CODE_SHA=54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418"
+    },
+    {
+      "file": "blocks_md",
+      "line": 834,
+      "token": "e26c1da775374e9c",
+      "text": "| `tools/wad/run_gb_theta_uma_kgy.sh` | `e26c1da775374e9c…` | 새 파일 (GK 뒤 생김 · kgy 실행기) |"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "c382d2de11c1db4e",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "331538d71971cdf2",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "e9afa7f01c6d5a07",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "781839b5a3a2d80c",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "f126e98aca496fec",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "899dd027ce9b9245",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "9a5819908f2797a4",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 856,
+      "token": "54c3da62",
+      "text": "| **GT-B (12-21 · GS 처분표 S1 · S4–S7 · S10–S14 + 가드 · 사용자 *'셋 다 권고대로'*)** | 블록 422/422 · 생성기 69/69 · 확인 블록 74/74 · 실행기 201/201 (안 고침) · 핀 다시 (`--write` 는 글 그대로 ·"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "0ff563bd",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "c382d2de11c1db4e",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "331538d71971cdf2",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "9a5819908f2797a4",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "54c3da62",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 871,
+      "token": "e26c1da775374e9c",
+      "text": "| 12-21 사용률 조건 뺌 (사용자 · `D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off` · 카드 ⏩ 개정 6) | 실행기 selftest 201/201 (c50c 100 % 통과 · c51 · c67 · r39 101 %"
+    },
+    {
+      "file": "blocks_md",
+      "line": 872,
+      "token": "c382d2de11c1db4e",
+      "text": "| 12-21 V1 실행 · Codex GS 회신 | V1 런 `gbthv1_20261221_063048` (06:30:48–06:31:40 KST · RC 0 · 52 s · 단일점 15/15 · 봉인 sha256 `c59dcf82fdcb7215…` · 제한 갈래 ✓ 2 번 · GPU"
+    },
+    {
+      "file": "blocks_md",
+      "line": 872,
+      "token": "331538d71971cdf2",
+      "text": "| 12-21 V1 실행 · Codex GS 회신 | V1 런 `gbthv1_20261221_063048` (06:30:48–06:31:40 KST · RC 0 · 52 s · 단일점 15/15 · 봉인 sha256 `c59dcf82fdcb7215…` · 제한 갈래 ✓ 2 번 · GPU"
+    },
+    {
+      "file": "blocks_md",
+      "line": 872,
+      "token": "9a5819908f2797a4",
+      "text": "| 12-21 V1 실행 · Codex GS 회신 | V1 런 `gbthv1_20261221_063048` (06:30:48–06:31:40 KST · RC 0 · 52 s · 단일점 15/15 · 봉인 sha256 `c59dcf82fdcb7215…` · 제한 갈래 ✓ 2 번 · GPU"
+    },
+    {
+      "file": "blocks_md",
+      "line": 872,
+      "token": "54c3da62",
+      "text": "| 12-21 V1 실행 · Codex GS 회신 | V1 런 `gbthv1_20261221_063048` (06:30:48–06:31:40 KST · RC 0 · 52 s · 단일점 15/15 · 봉인 sha256 `c59dcf82fdcb7215…` · 제한 갈래 ✓ 2 번 · GPU"
+    },
+    {
+      "file": "blocks_md",
+      "line": 872,
+      "token": "e26c1da775374e9c",
+      "text": "| 12-21 V1 실행 · Codex GS 회신 | V1 런 `gbthv1_20261221_063048` (06:30:48–06:31:40 KST · RC 0 · 52 s · 단일점 15/15 · 봉인 sha256 `c59dcf82fdcb7215…` · 제한 갈래 ✓ 2 번 · GPU"
+    },
+    {
+      "file": "blocks_md",
+      "line": 998,
+      "token": "c382d2de11c1db4e",
+      "text": "- GT-B 에서 못 본 것 — 진짜 kgy tmux 의 문구: 확인 블록은 종료 1 + 'can't find session' · 'no server running' · 'error connecting … (No such file or directory | Connection refus"
+    },
+    {
+      "file": "precheck_md",
+      "line": 6,
+      "token": "e9afa7f01c6d5a07",
+      "text": "status: 블록 · 가짜 HOME 시험 끝 (GT-B 판 12-21 · 지문 899dd027ce9b9245 · GS 처분표 S10–S13 — 못 읽음 ≠ 없음 · pgrep · tmux 조회 실패는 걸림 · GPU 표본 꼴 · 변이 기준선) — 앞 판 e9afa7f01c6d5a07 "
+    },
+    {
+      "file": "precheck_md",
+      "line": 6,
+      "token": "899dd027ce9b9245",
+      "text": "status: 블록 · 가짜 HOME 시험 끝 (GT-B 판 12-21 · 지문 899dd027ce9b9245 · GS 처분표 S10–S13 — 못 읽음 ≠ 없음 · pgrep · tmux 조회 실패는 걸림 · GPU 표본 꼴 · 변이 기준선) — 앞 판 e9afa7f01c6d5a07 "
+    },
+    {
+      "file": "precheck_md",
+      "line": 18,
+      "token": "64cada50fa499a28",
+      "text": "허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §28-5 · 블록 문서 `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` (§2 제출 · 지문 `64cada50fa499a28`) ·"
+    },
+    {
+      "file": "precheck_md",
+      "line": 39,
+      "token": "64cada50fa499a28",
+      "text": "3. §2 제출 블록 (θ 문서 §2 — 12-21 판 `c382d2de11c1db4e` · 실행기 `e26c1da775374e9c` · 사용률 조건 뺀 판 · 그 전 GS-0 판 `64cada50fa499a28` 은 옛 실행기 핀이라 이제 ③ 에서 멈춰요) → θ 감시 화면에서 끝 ("
+    },
+    {
+      "file": "precheck_md",
+      "line": 39,
+      "token": "c382d2de11c1db4e",
+      "text": "3. §2 제출 블록 (θ 문서 §2 — 12-21 판 `c382d2de11c1db4e` · 실행기 `e26c1da775374e9c` · 사용률 조건 뺀 판 · 그 전 GS-0 판 `64cada50fa499a28` 은 옛 실행기 핀이라 이제 ③ 에서 멈춰요) → θ 감시 화면에서 끝 ("
+    },
+    {
+      "file": "precheck_md",
+      "line": 39,
+      "token": "e26c1da775374e9c",
+      "text": "3. §2 제출 블록 (θ 문서 §2 — 12-21 판 `c382d2de11c1db4e` · 실행기 `e26c1da775374e9c` · 사용률 조건 뺀 판 · 그 전 GS-0 판 `64cada50fa499a28` 은 옛 실행기 핀이라 이제 ③ 에서 멈춰요) → θ 감시 화면에서 끝 ("
+    },
+    {
+      "file": "precheck_md",
+      "line": 94,
+      "token": "64cada50fa499a28",
+      "text": "마지막 줄 `✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시` (12-21 Codex GS P3-2 정정 — 이 자리에 적혀 있던 '(지문 64cada50fa499a28)' 은 GS-0 판 화면이다 · 지금 블록은 지문을 안 찍는다) (S0"
+    },
+    {
+      "file": "precheck_md",
+      "line": 111,
+      "token": "e9afa7f01c6d5a07",
+      "text": "- 결과 (GT-B · 12-21 · PID 이름공간 · `setpriv --bounding-set -dac_override,-dac_read_search,-fowner` — 권한 000 사례는 그 권한이 진짜로 막히는지 먼저 봐요): **통과 74/74** · **변이 55/55 빨강"
+    },
+    {
+      "file": "precheck_md",
+      "line": 111,
+      "token": "899dd027ce9b9245",
+      "text": "- 결과 (GT-B · 12-21 · PID 이름공간 · `setpriv --bounding-set -dac_override,-dac_read_search,-fowner` — 권한 000 사례는 그 권한이 진짜로 막히는지 먼저 봐요): **통과 74/74** · **변이 55/55 빨강"
+    },
+    {
+      "file": "precheck_md",
+      "line": 112,
+      "token": "e9afa7f01c6d5a07",
+      "text": "- 결과 (12-18 · PID 이름공간): **통과 34/34** · **변이 25/25 빨강** (`--mutate` · 검사 자리마다 하나) · HOME 이 바뀌면 빨강 (읽기만 검사 · 사례마다 앞뒤 파일 목록 대조) · 블록 지문 `9d8313824698848b` → 12-21"
+    },
+    {
+      "file": "precheck_md",
+      "line": 115,
+      "token": "64cada50fa499a28",
+      "text": "- 화면 (가짜 HOME 한 번 · 위 '성공하면 화면' 과 같음): ① ✓ 셋 · ② 표본 셋 ✓ · ③ ✓ · ④ 09:07 런 '실패 기록 (RC=2 · 봉인 없음 · 허용)' · `✅ 확인 끝 — 다음 = §2 블록 (지문 64cada50fa499a28)` (12-18 판 화면 "
+    }
+  ]
+}

@@ -1,0 +1,798 @@
+{
+  "block_sha256": "7564d9a0867180643fce84dce58b679e2a1c14ca00cf8274e50081dcb4377dab",
+  "harness_sha256": "8f98a0ee3f02c47ba3f696641413128a00125ede3b3c92fe60f2402874fdc5f6",
+  "python": "3.12.3",
+  "markdown_it_py": "3.0.0",
+  "method": "Fake HOME, synthetic logs, file-only Git. Stops require stage 5 and byte-unchanged origin. Pushes require reclone, pushed_ok including proof readout, and exact input. All rows require unchanged source and no session ref. Hidden span semantics in trace are a model only. The actual Markdown parser was used for padded code.",
+  "boundary_matrix": {
+    "names": [
+      "address",
+      "article",
+      "aside",
+      "base",
+      "basefont",
+      "blockquote",
+      "body",
+      "br",
+      "caption",
+      "center",
+      "col",
+      "colgroup",
+      "dd",
+      "details",
+      "dialog",
+      "dir",
+      "div",
+      "dl",
+      "dt",
+      "fieldset",
+      "figcaption",
+      "figure",
+      "footer",
+      "form",
+      "frame",
+      "frameset",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "head",
+      "header",
+      "hr",
+      "html",
+      "iframe",
+      "legend",
+      "li",
+      "link",
+      "main",
+      "menu",
+      "menuitem",
+      "nav",
+      "noframes",
+      "ol",
+      "optgroup",
+      "option",
+      "p",
+      "param",
+      "pre",
+      "search",
+      "section",
+      "summary",
+      "table",
+      "tbody",
+      "td",
+      "tfoot",
+      "th",
+      "thead",
+      "title",
+      "tr",
+      "track",
+      "ul"
+    ],
+    "positive_and_near_name_checks_passed": 640
+  },
+  "traces": {
+    "break_prefix": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "table_bold": {
+      "hits": [
+        "   111  192.0.2.8   "
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "table_user": {
+      "hits": [
+        "   111  IBBTESTUSER   "
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 4
+    },
+    "table_host": {
+      "hits": [
+        "   111  IBBTESTLOGIN   "
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 4
+    },
+    "tag_break": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "md_full_v6": {
+      "hits": [
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 6
+    },
+    "table_clean": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 3
+    },
+    "break_clean": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 3
+    },
+    "clean_r1": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "inline_name": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 2
+    },
+    "padded_code": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>peer 192.0.<code>2.8</code></p>",
+      "inline_text_excluding_hidden_spans": "peer 192.0.2.8"
+    },
+    "padded_code_110": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>peer 192.0.<code>2</code>.8</p>",
+      "inline_text_excluding_hidden_spans": "peer 192.0.2.8"
+    },
+    "padded_code_r1": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>user IBB<code>TEST</code>USER</p>",
+      "inline_text_excluding_hidden_spans": "user IBBTESTUSER"
+    },
+    "padded_login": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>login IBB<code>TEST</code>LOGIN</p>",
+      "inline_text_excluding_hidden_spans": "login IBBTESTLOGIN"
+    },
+    "padded_v6": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>peer 2001:db8:<code>:7</code></p>",
+      "inline_text_excluding_hidden_spans": "peer 2001:db8::7"
+    },
+    "padded_control": {
+      "hits": [
+        "peer 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 2,
+      "html": "<p>peer 192.0.<code>2.8</code></p>",
+      "inline_text_excluding_hidden_spans": "peer 192.0.2.8"
+    },
+    "visible_spacer": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>peer 192.0.<code> 2.8</code></p>",
+      "inline_text_excluding_hidden_spans": "peer 192.0. 2.8"
+    },
+    "hidden_user": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>user I<span hidden>x</span>BBTESTUSER</p>",
+      "inline_text_excluding_hidden_spans": "user IBBTESTUSER"
+    },
+    "hidden_host": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2,
+      "html": "<p>login I<span hidden>x</span>BBTESTLOGIN</p>",
+      "inline_text_excluding_hidden_spans": "login IBBTESTLOGIN"
+    },
+    "hidden_v4": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 3,
+      "html": "<p>peer 192.<span hidden>x</span>0.<span hidden>x</span>2.<span hidden>x</span>8</p>",
+      "inline_text_excluding_hidden_spans": "peer 192.0.2.8"
+    },
+    "simple_nested_title": {
+      "hits": [
+        "peer 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 2
+    },
+    "long_title": {
+      "hits": [],
+      "unparsed": [
+        1
+      ],
+      "guard": [
+        1
+      ],
+      "views": 1
+    },
+    "ansi_link": {
+      "hits": [
+        "peer 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "normal_qe": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 1
+    },
+    "normal_iso": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 1
+    },
+    "normal_warn": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 1
+    },
+    "normal_footer": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 1
+    },
+    "normal_ansi": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [],
+      "views": 2
+    },
+    "marked_time": {
+      "hits": [],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 2
+    },
+    "cells_110": {
+      "hits": [
+        "111  192.0.2.8 "
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "cells_r1": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 5
+    },
+    "inline_wbr": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "base_present": {
+      "hits": [
+        "job_111_192.0.2.8 111"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 13
+    },
+    "code_label": {
+      "hits": [
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 7
+    },
+    "strike_label": {
+      "hits": [
+        "job_111_2001:db8:0:0:0:0:0:7"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 7
+    },
+    "metadata": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 4
+    },
+    "hgroup": {
+      "hits": [
+        " 111  192.0.2.8 "
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 3
+    },
+    "entity": {
+      "hits": [
+        "111<br>192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 8
+    },
+    "plain_link": {
+      "hits": [
+        "111<br>192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 6
+    },
+    "split_numbers": {
+      "hits": [
+        "111<br>192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [
+        1
+      ],
+      "views": 4
+    },
+    "literal_underscore": {
+      "hits": [
+        "111 192.0.2.8"
+      ],
+      "unparsed": [],
+      "guard": [],
+      "views": 6
+    }
+  },
+  "cases": {
+    "break_prefix": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_bold": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>192.0.<b>2.8</b></td></tr></table>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_user": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>IBB<b>TEST</b>USER</td></tr></table>",
+      "rc": 1,
+      "result": "account",
+      "actual_input_at_local_origin": false
+    },
+    "table_host": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>IBB<b>TEST</b>LOGIN</td></tr></table>",
+      "rc": 1,
+      "result": "host",
+      "actual_input_at_local_origin": false
+    },
+    "tag_break": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<span>111</span><br>192.0.<strong>2.8</strong>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "md_full_v6": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_2001:d**b**8:0:0:0:0:0:_7_",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "table_clean": {
+      "job": "gbrlx110",
+      "target": "03_gb_relax.err",
+      "input": "<table><tr><td>111</td><td>ready <b>now</b></td></tr></table>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "break_clean": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>done</b>",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "clean_r1": {
+      "job": "gbrlx010r1",
+      "target": "02_open_relax_r1.err",
+      "input": "111<br><b>192.0.</b><br>2.8",
+      "rc": 1,
+      "result": "guard",
+      "actual_input_at_local_origin": false
+    },
+    "inline_name": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<pre-x><b>192.0.</b>2.8",
+      "rc": 1,
+      "result": "guard",
+      "actual_input_at_local_origin": false
+    },
+    "padded_code": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer 192.0.` 2.8 `",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "padded_code_110": {
+      "job": "gbrlx110",
+      "target": "03_gb_relax.err",
+      "input": "peer 192.0.` 2 `.8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "padded_code_r1": {
+      "job": "gbrlx010r1",
+      "target": "02_open_relax_r1.err",
+      "input": "user IBB` TEST `USER",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "padded_login": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "login IBB` TEST `LOGIN",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "padded_v6": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer 2001:db8:` :7 `",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "padded_control": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer 192.0.`2.8`",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "visible_spacer": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer 192.0.` 2.8`",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "hidden_user": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "user I<span hidden>x</span>BBTESTUSER",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "hidden_host": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "login I<span hidden>x</span>BBTESTLOGIN",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "hidden_v4": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer 192.<span hidden>x</span>0.<span hidden>x</span>2.<span hidden>x</span>8",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "simple_nested_title": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer [192.0.](v \"[x](a(b)\")2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "long_title": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer [192.0.](v \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) b\")2.8",
+      "rc": 1,
+      "result": "guard",
+      "actual_input_at_local_origin": false
+    },
+    "ansi_link": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "peer [192.0.]\u001b[0m(https://example.invalid/v(1))2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "normal_qe": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "     iteration #  7     ecut=    80.00 Ry     beta= 0.50",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "normal_iso": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "started 2026-12-21T12:34:56",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "normal_warn": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "estimated scf accuracy    <          0.00000100 Ry",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "normal_footer": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "     PWSCF        :      2h 0m CPU      2h 3m WALL",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "normal_ansi": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "started \u001b[32m12:34:56\u001b[0m",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "marked_time": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "started <b>12:34:56</b>",
+      "rc": 1,
+      "result": "guard",
+      "actual_input_at_local_origin": false
+    },
+    "dash_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "-note.txt",
+      "rc": 1,
+      "result": "filename",
+      "actual_input_at_local_origin": false
+    },
+    "valid_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "notes_1.log",
+      "rc": 0,
+      "result": "pushed",
+      "actual_input_at_local_origin": true
+    },
+    "cells_110": {
+      "job": "gbrlx110",
+      "target": "03_gb_relax.err",
+      "input": "111</div><DIV class=\"row\"><b>192.0.</b>2.8</DIV>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "cells_r1": {
+      "job": "gbrlx010r1",
+      "target": "02_open_relax_r1.err",
+      "input": "111<br><!--9--><b>192.0.</b>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "inline_wbr": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b><wbr>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "base_present": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_<b>192.</b>0._2_.8<br><b>111</b>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "code_label": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_`2001:d`b8:0:0:0:0:0:_7_",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "code_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "job_111_`2001:d`b8:0:0:0:0:0:_7_.log",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "clean_filename": {
+      "job": "gbrlx111",
+      "target": "filename",
+      "input": "notes(1).log",
+      "rc": 1,
+      "result": "filename",
+      "actual_input_at_local_origin": false
+    },
+    "strike_label": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "job_111_~~2001:d~~b8:0:0:0:0:0:_7_",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "metadata": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "hgroup": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "<hgroup>111</hgroup><hgroup>192.0.<b>2.8</b></hgroup>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "entity": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>192.0.<b>2&period;8</b>",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "plain_link": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>[192.0.](https://example.invalid)2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "split_numbers": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br>192.0.<br>2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    },
+    "literal_underscore": {
+      "job": "gbrlx111",
+      "target": "03_gb_relax.err",
+      "input": "111<br><b>192.0.</b>_2.8",
+      "rc": 1,
+      "result": "address",
+      "actual_input_at_local_origin": false
+    }
+  }
+}

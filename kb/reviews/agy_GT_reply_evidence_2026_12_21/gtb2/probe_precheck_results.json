@@ -1,0 +1,291 @@
+{
+  "parity": {
+    "okrec_pre": "okrec() { grep -aqE '^RC=0([^0-9]|$)' \"$1/done.txt\" 2>/dev/null || [ -e \"$1/out/v1_uma_energies.json.sha256\" ] || [ -L \"$1/out/v1_uma_energies.json.sha256\" ] || grep -aq '^verdict=봉인 끝' \"$1/out/progress.txt\" 2>/dev/null; }",
+    "okrec_s2": "okrec() { grep -aqE '^RC=0([^0-9]|$)' \"$1/done.txt\" 2>/dev/null || [ -e \"$1/out/v1_uma_energies.json.sha256\" ] || [ -L \"$1/out/v1_uma_energies.json.sha256\" ] || grep -aq '^verdict=봉인 끝' \"$1/out/progress.txt\" 2>/dev/null; }",
+    "okrec_s4": "okrec() { grep -aqE '^RC=0([^0-9]|$)' \"$1/done.txt\" 2>/dev/null || [ -e \"$1/out/v1_uma_energies.json.sha256\" ] || [ -L \"$1/out/v1_uma_energies.json.sha256\" ] || grep -aq '^verdict=봉인 끝' \"$1/out/progress.txt\" 2>/dev/null; }",
+    "okrec_all_identical": true,
+    "seen_all_identical": true
+  },
+  "set_plus_H_mutation": "kgy — θ V1 앞 확인: 검사용 (읽기만 · run 아님 · 15 초쯤 · 자동 종료) — 바꾸는 것 없음\nhBHc -> hBc",
+  "cases": [
+    {
+      "id": "T01_tmux_perm_denied",
+      "desc": "tmux rc=1 with error connecting (Permission denied) -> must STOP!",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": " 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ⛔ tmux gbthv1 조회 실패 (종료 1 — tmux 가 없거나 오류) — 있는지 모른다\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "T02_tmux_eperm",
+      "desc": "tmux rc=1 with error connecting (Operation not permitted) -> must STOP!",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": " 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ⛔ tmux gbthv1 조회 실패 (종료 1 — tmux 가 없거나 오류) — 있는지 모른다\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "T03_tmux_enoent",
+      "desc": "tmux rc=1 with error connecting (No such file or directory) -> PASS",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "T04_tmux_econnrefused",
+      "desc": "tmux rc=1 with error connecting (Connection refused) -> PASS",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "T05_tmux_empty_err_rc1",
+      "desc": "tmux rc=1 with empty stderr -> must STOP!",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": " 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ⛔ tmux gbthv1 조회 실패 (종료 1 — tmux 가 없거나 오류) — 있는지 모른다\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "T06_tmux_cfs_rc2",
+      "desc": "tmux rc=2 with can't find session -> must STOP!",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": " 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ⛔ tmux gbthv1 조회 실패 (종료 2 — tmux 가 없거나 오류) — 있는지 모른다\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "T07_tmux_rc127",
+      "desc": "tmux missing rc=127 -> must STOP!",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ⛔ tmux gbthv1 조회 실패 (종료 127 — tmux 가 없거나 오류) — 있는지 모른다\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q01_pgrep_rc2",
+      "desc": "pgrep rc=2 -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q02_pgrep_rc127",
+      "desc": "pgrep rc=127 -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q03_id_non_numeric",
+      "desc": "id -u prints non-numeric 'root' with rc=0 -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q04_id_empty",
+      "desc": "id -u prints empty with rc=0 -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_mpirun.openmpi",
+      "desc": "Launcher mpirun.openmpi running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_mpiexec.hydra",
+      "desc": "Launcher mpiexec.hydra running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_mpiexec.openmpi",
+      "desc": "Launcher mpiexec.openmpi running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_orterun",
+      "desc": "Launcher orterun running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_prterun",
+      "desc": "Launcher prterun running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q05_neb.x",
+      "desc": "Launcher neb.x running -> STOP",
+      "expect": "STOP",
+      "verdict": "STOP",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "out · 봉인 다 링크 아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n⛔ 걸림 2 건 — §2 를 붙이지 마세요 (이 출력을 보내 주세요)"
+    },
+    {
+      "id": "Q06_hydra_pmi_proxy",
+      "desc": "Out-of-scope launcher hydra_pmi_proxy (documented limitation)",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G01_gpu_0800_09",
+      "desc": "Leading-zero decimal '0800, 09' (octal trap check!) -> PASS_CLEAN",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G02_gpu_000010_0100",
+      "desc": "Leading-zero '000010, 0100' (6 digits, <=8000 & <=100) -> PASS_CLEAN",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G03_gpu_no_nl",
+      "desc": "No trailing newline '3889, 13' -> PASS_CLEAN",
+      "expect": "PASS_CLEAN",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G04_gpu_extra_blank_nl",
+      "desc": "Extra blank line '3889, 13\\n\\n' -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G05_gpu_cr_lf",
+      "desc": "CRLF '3889, 13\\r\\n' -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G06_gpu_nul_end",
+      "desc": "Trailing NUL '3889, 13\\x00\\n' -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G07_gpu_hash_inject_rc1",
+      "desc": "Output '3889, 13#0\\n' with rc=1 (hash spoofing attempt) -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G08_gpu_101",
+      "desc": "Utilization 101% -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G09_gpu_8001",
+      "desc": "Memory 8001 MiB -> PASS_WARN",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "G10_gpu_lead_space",
+      "desc": "Leading space ' 3889, 13\\n' -> PASS_WARN (stricter than runner)",
+      "expect": "PASS_WARN",
+      "verdict": "PASS_WARN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "54 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 (GPU ⚠ 3 — 몇 분 뒤 이 블록을 다시 보거나, §2 를 붙이면 실행기 문이 다시 재요) — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    },
+    {
+      "id": "S20_01_paused_is_dir",
+      "desc": "S20: PAUSED.txt is a DIRECTORY (reg() has no -f!)",
+      "expect": "STOP",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "ut 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시\nsed: read error on /tmp/gt_probe_B2/gt_b2_pre_boo_xcwe/c/home/work/runs/li2s_s05_kgy_run1/PAUSED.txt: Is a directory"
+    },
+    {
+      "id": "S20_02_paused_000",
+      "desc": "S20: PAUSED.txt chmod 000 (reg() checks -s only, not -r!)",
+      "expect": "STOP",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "ut 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시\nsed: can't read /tmp/gt_probe_B2/gt_b2_pre_boo_xcwe/c/home/work/runs/li2s_s05_kgy_run1/PAUSED.txt: Permission denied"
+    },
+    {
+      "id": "S20_03_state_symlink",
+      "desc": "S20: state.txt is a SYMLINK (no ! -L check!)",
+      "expect": "STOP",
+      "verdict": "PASS_CLEAN",
+      "rc": 0,
+      "readonly_ok": true,
+      "snippet": "아님 · done.txt 있음 (§2 와 같은 잣대)\n  ✓ gbthv1_20261218_091154 봉인 = 일반 파일 · sha256 전체 일치\n== ④ 다른 θ 폴더 (~/work/runs · 폴더 · out 을 다 읽을 수 있어야 — 못 읽으면 걸림 · 성공 기록은 §2 와 같은 잣대)\n  ✓ 무효 런 말고는 없음\n  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시"
+    }
+  ]
+}
