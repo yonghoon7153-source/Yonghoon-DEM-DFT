@@ -73,13 +73,14 @@ with_void() { local b=$1; b=${b/"$VOIDL"/"$VOIDE"}; printf '%s' "${b/"$VOIDE"/"V
 SUB=$(with_void "$SUB0" ""); FET=$(with_void "$FET0" "")
 [ "$(grep -cxF "$VOIDE" <<< "$SUB")" = 1 ] && [ "$(grep -cxF "$VOIDE" <<< "$FET")" = 1 ] && [ "$(grep -c . <<< "$VOIDC")" = 1 ] || { echo "⛔ 블록 VOID 줄 · 카드 무효 런을 못 읽었다"; exit 2; }
 RVN=${VOIDC%% *}; RVS=${VOIDC#* }   # 진짜 무효 런 (카드 · 하나) — 이름 · 봉인 sha256
+GLR='set +f && shopt -u nullglob failglob nocaseglob && unset GLOBIGNORE && '   # GT-B (GS S10): 제출 · 회수 서브셸 첫머리 glob 설정 초기화 (붙여 넣는 셸의 set -f · failglob · nullglob · nocaseglob · GLOBIGNORE — 서브셸 안에서만)
 
 T=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/thv1k.XXXXXX")" && pwd -P)
 reap() {  # 앞 사례가 남긴 프로세스 (실행기 · 드라이버 · 가짜 실행기) 를 이 시험 폴더 글자로만 끈다 (공용 이름으로 안 잡는다)
   local i; pkill -f -- "$T/case/" 2>/dev/null
   for i in $(seq 50); do pgrep -f -- "$T/case/" > /dev/null || return 0; sleep 0.1; done
 }
-trap 'reap; [ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
+trap 'reap; [ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+rwx "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
 G() { "$GITR" -c user.name=t -c user.email=t@t "$@"; }
 
 # ── 가짜 origin: 블록 · 실행기 · 드라이버 · 감시 · v1-judge 가 읽는 저장소 파일만 (그대로 복사 · 코드 = 블록 PIN_CODE 의 파일 + 감시)
@@ -109,7 +110,7 @@ chk() {
 origin_sha() { "$GITR" --git-dir="$CUR/origin.git" rev-parse "refs/heads/$BR" 2>/dev/null; }
 # mk_case <이름> [wt] — 가짜 HOME 은 늘 같은 경로 ($T/case/home · 템플릿 잡 폴더 안 경로와 같게) · 메인 클론 + ~/lldvar (linked worktree · 다른 잡 표지) · [wt] 면 ~/work/wt_gbth
 mk_case() {
-  CASE=$1; CUR=$T/case; reap; rm -rf "$CUR"; local H=$CUR/home M C
+  CASE=$1; CUR=$T/case; reap; [ -d "$CUR" ] && chmod -R u+rwx "$CUR" 2>/dev/null; rm -rf "$CUR"; local H=$CUR/home M C   # GT-B: 권한 000 사례가 남긴 폴더도 지운다
   mkdir -p "$CUR/bin" "$CUR/mock" "$CUR/kbin" "$H/work" "$H/apps/miniforge3/envs/uma/bin"
   cp -r "$T/origin.git" "$CUR/origin.git"
   M=$H/Yonghoon-DEM-DFT
@@ -937,6 +938,51 @@ x01() {
     안 닫힌 CSI · OSC · DCS · SOS · PM · APC ·
     GS-B (GR P1-1 · P1-2) = 줄 · 셀 · 블록 경계 태그 (br · td · p · 목록 안 접두 이름 param · colgroup · col · 대문자 · 닫는 태그 · 속성 · 폭 없는 공백과 같이) · 경계 태그 안 주소 (TAG 사본만) · 참조 링크 · ESC 뒤 링크 (옛 링크 사본만) · 목적지 짝괄호 링크 (한 겹 · 두 겹 · 따옴표 제목 안 괄호 · <…> 목적지 (태그 꼴이 아닌 <./…> 도) · 바깥 링크에 안 삼켜짐 · 안 닫힌 제목) · 물결표 하나 (IPv4 · 조회 IPv6) ·
     해석 못 함 = 링크 괄호 짝이 안 맞음 · 33 겹)${miss:+ — 못 잡음:$miss}" eval '[ -z "$miss" ]'
+  # ── GT-B (GS S1 · S4–S7 · 가드 · Codex GS P1-1 · P1-2 · agy GS P1-1 · P1-5–P1-8 · 사용자 12-21 '셋 다 권고대로') — 화면 기준 보기 · 링크 · 줄마다 사본 · 주석 · 가드
+  local NL=$'\n' FWB=$'\xef\xbc\xbd\xef\xbc\x88' FWP=$'\xef\xbc\x89' FWT=$'\xef\xbd\x9e' LT t
+  LT=$(printf 'a%.0s' $(seq 2005)); miss=""
+  for w in "111<br><b>192.0.</b><link rel=\"preload\" href=\"https://example.invalid/\">2.8|IP" "<div>111</div><div>192.0.<link>2.8</div>|IP" \
+           "<table><tr><td>111</td><td>192.0.<param name=\"x\">2.8</td></tr></table>|IP" "<table><tr><td>111</td><td>2001:db8:0:0:0:0:0:<link>7</td></tr></table>|IP" \
+           "<table><tr><td>111</td><td>k<link>gy</td></tr></table>|계정" "<table><tr><td>111</td><td>synth-<link>node-07</td></tr></table>|호스트" \
+           "111<style>9</style><b>192.0.</b>2.8|IP" "192.0.<style>x</style>2.8|IP" "<STYLE type=x>111</STYLE><b>192.0.</b>2.8|IP" \
+           "peer [192.0.](https://example.invalid \"a [b]((c\")2.8))|IP" "peer [192.0.](https://example.invalid 'a [b]((c')2.8))|IP" "peer [192.0.](https://example.invalid \"a [b](<c\")2.8>))|IP" \
+           "peer [2001:db8:](https://example.invalid \"a [b]((c\"):77))|IP" "peer [k](https://example.invalid \"a [b]((c\")gy))|계정" "peer [192.0.](v \"[x](a(b)\")2.8|IP" \
+           "x [x](u(y) b [192.0.](https://x \"a [b]((c\")2.8)))|IP" "peer [192.0.](https://example.invalid \"<$LT>)b\")2.8|해석 못 한" \
+           "peer [192.0.]${E}[0m(https://example.invalid/v(1))2.8|IP" "peer [192.0.]${ZW}(https://example.invalid/v(1))2.8|IP" "peer [192.0.]${CGJ}(https://example.invalid/v(1))2.8|IP" \
+           "peer [192.0.]**(https://example.invalid/v(1))**2.8|IP" "peer [192.0.]__(https://example.invalid/v(1))__2.8|IP" "peer [192.0.]\`(https://example.invalid/v(1))\`2.8|IP" \
+           "peer [192.0.]${CR}(https://example.invalid/v(1))2.8|IP" "peer [192.0.${FWB}https://example.invalid/v(1)${FWP}2.8|IP" "peer 192.0.${FWT}2.8${FWT}|IP" "peer 192.0.&#126;2.8&#126;|IP" \
+           "peer [192.0.](${NL}https://example.invalid/v(1))2.8|IP" "peer [192.0.](https://example.invalid \"a${NL}b)c\")2.8|IP" \
+           "peer [a [b] 192.0.](https://example.invalid/v(1))2.8|IP" "peer [\\[x\\] 192.0.](https://example.invalid/v(1))2.8|IP" "peer [\`]\` 192.0.](https://example.invalid)2.8|IP" \
+           "peer [a [b] 192.0.][r]2.8${NL}${NL}[r]: https://example.invalid|IP" "peer [192.0.]2.8${NL}${NL}[192.0.]: https://example.invalid|IP" "peer [192.0.][]2.8${NL}${NL}[192.0.]: https://example.invalid|IP" \
+           "peer [a [b [c]] 192.0.](https://example.invalid)2.8|해석 못 한" \
+           "peer 192.0.<!-->2.8|IP" "peer 192.0.<!--->2.8|IP" "peer 192.0.<!--x--!>2.8|IP" "peer 192.0.<?x?>2.8|IP" "peer 192.0.<?x>2.8?>|IP" "peer 192.0.<!DOCTYPE x>2.8|IP" "peer 192.0.<![CDATA[2.8]]>|IP" "peer 192.0.<!x>2.8|IP" \
+           "111<br>192.0.<b${NL}class=x>2.8</b>|다 못 푼" "peer 192.0.<b title=a\"b>2.8</b>|다 못 푼" "peer 192.0.<b title=\"x>2.8|다 못 푼" "peer 2001:db8:<b title=a\"b>:77|다 못 푼" \
+           "peer k<b title=a\"b>gy|다 못 푼" "peer synth-<b title=a\"b>node-07|다 못 푼" "peer 192.0.<${E}[0mb title=a\"b>2.8|다 못 푼" \
+           "peer 192.0.2<b title=a\"b>8|다 못 푼" "peer 192.0.<${ZW}b title=a\"b>2.8|다 못 푼"; do
+    sc "${w%|*}"; [ $rc = 1 ] && grep -q "^⛔ ${w##*|}" <<< "$o" || miss="$miss [${w%|*}]"
+  done
+  for t in base basefont body col colgroup frame frameset head html link menuitem noframes param title track option optgroup; do   # 안 보이는 태그 17 — 화면 기준 보기는 지움
+    sc "<div>111</div><div>192.0.<$t>2.8</div>"; [ $rc = 1 ] && grep -q "^⛔ IP" <<< "$o" || miss="$miss [안 보이는 $t]"
+  done
+  for t in hgroup xmp listing textarea select button input img svg noscript; do   # 화면 블록 · 대체 태그 10 — 화면 기준 보기는 빈칸
+    sc "111<$t><b>192.0.</b>2.8"; [ $rc = 1 ] && grep -q "^⛔ IP" <<< "$o" || miss="$miss [화면 블록 $t]"
+  done
+  for t in style script template title; do   # 숨김 상자 4 — 내용째 (화면 기준 보기 빈칸 · 주석 단계 지움)
+    sc "<$t>111</$t><b>192.0.</b>2.8"; [ $rc = 1 ] && grep -q "^⛔ IP" <<< "$o" || miss="$miss [숨김 $t]"
+  done
+  sc "ok line${NL}2.8.0${NL}peer 192.0.<b title=a\"b>2.8"; [ $rc = 1 ] && [ "$o" = "⛔ 다 못 푼 서식 (주소 꼴에 닿음) 남음 (t.txt:3)" ] || miss="$miss [가드 파일:줄 꼴 — $o]"
+  chk "x01 GT-B 누출 잡음 (종료 1) — S1 화면 기준 보기 (안 보이는 태그 17 은 지움 · 화면 블록 10 은 빈칸 · 숨김 상자 4 는 내용째 · Codex link · agy div/td · 계정 · 호스트 · IPv6) ·
+    S4 링크 구간 (완전 내포만 먼저 · 교차 구간 · 바깥 거짓 링크 안 교차) · 바깥 먼저 보기 (Codex 제목 속 링크) · S5 2,000 자 제목 (해석 못 함) ·
+    S6 ] ( 사이 ANSI · ZWSP · CGJ · ** · __ · 백틱 · CR · 전각 · 전각 물결 · 엔티티 물결 · 줄을 넘는 목적지 · 제목 ·
+    S7 대괄호 든 링크 글 (중첩 · 역슬래시 · 코드) · 정의가 있는 참조 · 줄임 · 빈 참조 · 깊은 중첩은 여는 꼴이 안 잡힌 ]( 로 해석 못 함 · 짧은 주석 · --!> · PI · 선언 · CDATA ·
+    가드 (다 못 푼 서식이 주소 꼴에 닿음 — 줄 넘는 태그 · 따옴표 꼬인 태그 · 안 닫힌 따옴표 · IPv6 · 계정 · 호스트 · ESC 섞임 · 폭 없는 공백 섞임 · 점 셋 조각 (경계에 점 없음) · 파일:줄만)${miss:+ — 못 잡음:$miss}" eval '[ -z "$miss" ]'
+  miss=""
+  for w in "0.2<G/B<1.0 · 0.4<x<0.6 · 0.3<d<dmax · 2.19<Br–Cl 2.32 · if a<b: pass · x<y and z>w · List<String" "HAADF \\[100\\](e) · x = a[b[0]](y) · arr[i](j)" \
+           "step [1/3] · [x]: y · [12:00:00] ok" "x = arr[i](${NL}    y) · out = self.blocks[i](${NL}  x, mask=m)" "<b>2.8</b> · v <i>1.2</i> · in <module> · <class 'x'>" \
+           "peer 10.0.<1>0.1 · a < 1.2.3 > b"; do
+    sc "$w"; [ $rc = 0 ] && [ -z "$o" ] || miss="$miss [$w → $o]"
+  done
+  chk "x01 GT-B 누출 아님 (종료 0) — 수식 꼴 부등호 (가드 IPv4 조각은 점 셋 · 또는 경계에 점) · 역슬래시로 막은 ] ( · 중첩 호출 · 링크 꼴 정규식 · 정의 없는 대괄호 · 여러 줄 호출 · 닫힌 태그 · 태그 아닌 꺾쇠${miss:+ — 잘못 잡음:$miss}" eval '[ -z "$miss" ]'
   miss=""
   for w in "${TUSER}2 x${TUSER} ${TUSER}x" "~/w/run_gb_theta_uma_kgy.sh" "synth-node-070" "256.1.1.1" "v 2.8.0+cu128 · 550.54.15" \
            "[12:00:00] c10::Error · std::vector · at::Tensor · 10:15:00.123 · 2.21.0 · aa:bb:cc:dd:ee:ff · 0.0512 J/m²" "sha 07068e9c76702ca1… · RC=0 · 2026-12-17T10:15:00+0900" "std::1 · cub::0" \
@@ -1175,7 +1221,7 @@ k47d() { mk_case k47d; mk_git_fault fer_fail; run_block "$SUB"; local L
   L=$(sess_left)
   chk "k47d 음성 (세션 ref 읽기 실패) — '⚠ … 못 읽었다 — 남았는지 모른다' 알림" eval '[ "$LAST_RC" = 0 ] && has "⚠ 이 세션 전용 ref refs/gbthv1/fetch-sub-" && has "를 못 읽었다 — 남았는지 모른다"'
   wait_session; [ -z "$L" ] || "$GITR" -C "$CUR/home/Yonghoon-DEM-DFT" update-ref -d "${L#* }" 2>/dev/null; }
-k48() { chk "k48 구조 (GN P2-2) — 제출 블록 세션 ref 이름 = 괄호 안 mktemp 폴더 이름 (\$\$ · 초 단위 시각 아님) · 끝날 때 덫 (srx)" eval 'grep -qF "( IFS=\$'"'"' \t\n'"'"' && ST=\$(mktemp -d) && readonly ST && FR=refs/gbthv1/fetch-sub-\${ST##*/} && srx() {" <<< "$SUB" &&
+k48() { chk "k48 구조 (GN P2-2) — 제출 블록 세션 ref 이름 = 괄호 안 mktemp 폴더 이름 (\$\$ · 초 단위 시각 아님) · 끝날 때 덫 (srx)" eval 'grep -qF "( IFS=\$'"'"' \t\n'"'"' && $GLR""ST=\$(mktemp -d) && readonly ST && FR=refs/gbthv1/fetch-sub-\${ST##*/} && srx() {" <<< "$SUB" &&
     grep -qF "trap '"'"'srx \"\${GF:-}\" \"\$FR\" \"\${XF:-}\"; rm -rf -- \"\$ST\"'"'"' EXIT" <<< "$SUB" && ! grep -qE "refs/gbthv1/[^ \";]*(\\\$\\\$|date )" <<< "$SUB"'; }
 
 # 회수 — GN P1-1 주소 (전송 전 멈춤 · 원격 그대로): 조회한 IPv6 가 라벨 쌍점 뒤 (f66) · 남의 IPv6 + 영역 꼬리 + 라벨 (f66b) · 밑줄 + 확장자 (f66c) · ANSI 로 갈림 (f66d) ·
@@ -1261,7 +1307,7 @@ f71e() { mk_case f71e wt; put_job; mk_git_fault fer_fail; run_block "$FET"; loca
   [ -z "$L" ] || "$GITR" -C "$CUR/home/Yonghoon-DEM-DFT" update-ref -d "${L#* }" 2>/dev/null; }
 f71f() { mk_case f71f wt; put_job; "$GITR" --git-dir="$CUR/origin.git" branch -q -m "$BR" other-br; BASE=$(origin_sha); run_block "$FET"
   chk "f71f 음성 (origin 에 판 없음 — 받기가 ref 없이 실패) — ② 멈춤 · 세션 ref 없음 · 정리 경고 없음" eval 'fet_stop "②" && has "⛔ origin $BR 를 못 받았다"'; }
-f72() { chk "f72 구조 (GN P2-2) — 회수 블록 세션 ref 이름 = 괄호 첫 줄 mktemp 폴더 이름 · 끝날 때 덫 (srx) · 옛 VR 없음" eval 'grep -qF "{ ( IFS=\$'"'"' \t\n'"'"' && TD=\$(mktemp -d) && readonly TD && FR=refs/gbthv1/fetch-col-\${TD##*/} && srx() {" <<< "$FET" &&
+f72() { chk "f72 구조 (GN P2-2) — 회수 블록 세션 ref 이름 = 괄호 첫 줄 mktemp 폴더 이름 · 끝날 때 덫 (srx) · 옛 VR 없음" eval 'grep -qF "{ ( IFS=\$'"'"' \t\n'"'"' && $GLR""TD=\$(mktemp -d) && readonly TD && FR=refs/gbthv1/fetch-col-\${TD##*/} && srx() {" <<< "$FET" &&
     grep -qF "trap '"'"'srx \"\${GF:-}\" \"\$FR\" \"\${XF:-}\"; rm -rf -- \"\$TD\"'"'"' EXIT" <<< "$FET" && ! grep -qE "refs/gbthv1/[^ \";]*(\\\$\\\$|date )|VR=" <<< "$FET"'; }
 
 # 판정 — GN P2-6 실행 당시 핀 (node.txt 의 판 · 그 판의 PIN_CODE · 그 판의 원장 blob) · P2-2 세션 ref
@@ -1617,13 +1663,149 @@ j38c() { mk_case j38c; mk_cloud both; mk_judge_stub; run_cloud "$PRE"$'\n'"$JUD"
 ifs_ok() {  # 서브셸 첫머리가 IFS 표준 (IFS=$' \t\n' &&) · VOID 를 읽는 곳 (<<< "$VOID") 마다 while IFS=' ' read -r a b · 맨 while read 없음
   local b n
   for b in "$@"; do
-    [ "$(grep -cE '^(\{ )?\( IFS=\$'"'"' \\t\\n'"'"' && (ST|TD|JT)=\$\(mktemp -d\) && readonly (ST|TD|JT) && ' <<< "$b")" = 1 ] || { echo "서브셸 첫머리 IFS"; return 1; }
+    [ "$(grep -cE '^(\{ )?\( IFS=\$'"'"' \\t\\n'"'"' && (set \+f && shopt -u nullglob failglob nocaseglob && unset GLOBIGNORE && )?(ST|TD|JT)=\$\(mktemp -d\) && readonly (ST|TD|JT) && ' <<< "$b")" = 1 ] || { echo "서브셸 첫머리 IFS"; return 1; }
     n=$(grep -o '<<< "$VOID"' <<< "$b" | wc -l)
     [ "$n" -ge 1 ] && [ "$(grep -o "while IFS=' ' read -r a b; do" <<< "$b" | wc -l)" = "$n" ] && ! grep -qE 'while read( |$)' <<< "$b" || { echo "VOID 읽기 IFS"; return 1; }
   done
 }
 s01() { chk "s01 구조 (GS-B · Codex GR P2-1) — 세 블록 서브셸 첫머리 IFS=\$' \\t\\n' · VOID 를 읽는 곳마다 while IFS=' ' read -r a b (맨 read 없음 · 붙여 넣는 셸의 IFS 와 상관없이)" ifs_ok "$SUB" "$FET" "$JUD"; }
 
+# ───────────────────────────── GT-B (GS 처분표 · Codex · agy GS 회신 · 사용자 12-21 '셋 다 권고대로') — 회수 ③ 누출 끝-끝 (S1 · S4–S7 · 가드) ·
+#   회수 ① · 제출 ① 이력 (S10 — 못 읽음 ≠ 없음 · 붙여 넣는 셸의 glob 설정 · 무효 런 폴더 · out 링크 · 끊긴 옆 .sha256 · 끊긴 링크 폴더) · V1 회수 가능 (§2 지문과 무관)
+dac_blocks() {   # 권한 000 이 진짜로 막는가 (root 의 DAC override 가 빠졌나) — 권한 사례의 전제 · 아니면 그 사례는 '준비 오류' 로 빨강 (거짓 초록 대신)
+  local d=$T/dacprobe; rm -rf "$d"; mkdir -p "$d/x" && chmod 000 "$d/x"; local r=0; [ -r "$d/x" ] && r=1; chmod 700 "$d/x"; return $r; }
+nodac() { chk "$1 준비 오류 — 권한 000 이 안 막는다 (root 의 DAC override · setpriv --bounding-set -dac_override,-dac_read_search,-fowner 로 돌려야)" false; }
+OSEAL=gbthv1_20000101_000006   # 다른 폴더 (봉인 · 성공 기록 · 권한 사례)
+mk_other() {  # mk_other <seal | rc0 | rc2> — 다른 gbthv1 폴더 $OSEAL: seal = 템플릿 봉인 사본 + done RC=2 · rc0 = done RC=0 (봉인 없음) · rc2 = STOPPED + done RC=2 (봉인 없음)
+  local d=$CUR/home/work/runs/$OSEAL; mkdir -p "$d/out"
+  case $1 in
+    seal) cp "$T/tmpl_job/out/v1_uma_energies.json" "$d/out/" && echo "RC=2 WALL_S=1" > "$d/done.txt";;
+    rc0) echo "RC=0 WALL_S=46 START=2026-12-18T09:11:54+0900 END=2026-12-18T09:12:40+0900 PREFLIGHT_RC=0 DRIVER_RC=0" > "$d/done.txt";;
+    rc2) echo "STOP: x" > "$d/STOPPED.txt"; echo "RC=2 WALL_S=1" > "$d/done.txt";;
+  esac
+}
+SEEN="⛔ 못 읽는 gbthv1 폴더가 있다 (~/work/runs/$OSEAL"; RUNSM="⛔ ~/work/runs 를 못 읽는다"
+# 회수 §4 ③ — 화면 기준 보기 (S1) · 링크 (S4 · S5 · S7) · 줄마다 사본 (S6) · 주석 (S7) · 가드 — 커밋 전 멈춤 · 원격 그대로
+f91() { mk_case f91 wt; put_job; echo '111<br><b>192.0.</b><link rel="preload" href="https://example.invalid/">2.8' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91 음성 (Codex GS P1-1 — 안 보이는 link 태그가 주소 가운데 · 옛 경계 태그 사본은 빈칸으로 끊어 push) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91b() { mk_case f91b wt; put_job; echo '<div>111</div><div>192.0.<link>2.8</div>' >> "$(jdir)/chain.log"; run_block "$FET"
+  chk "f91b 음성 (agy GS P1-1 — 블록 칸 안 주소 가운데 link) — ③ 멈춤 'IP 주소 남음 (chain.log)'" fet_kind "③" "IP 주소" chain.log; }
+f91c() { mk_case f91c wt; put_job; echo '<style>111</style><b>192.0.</b>2.8' >> "$(jdir)/gates.txt"; run_block "$FET"
+  chk "f91c 음성 (agy GS P1-1 — 숨김 상자 style 이 숫자 라벨을 숨김) — ③ 멈춤 'IP 주소 남음 (gates.txt)'" fet_kind "③" "IP 주소" gates.txt; }
+f91d() { mk_case f91d wt; put_job; echo 'peer [192.0.](https://example.invalid "a [b]((c")2.8))' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91d 음성 (agy GS P1-5 — 링크 제목 속 미끼 [b]( 가 교차 구간 · 옛 꼴은 주소 뒤를 지움) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91e() { mk_case f91e wt; put_job; printf 'peer [192.0.](https://example.invalid "<%s>)b")2.8\n' "$(printf 'a%.0s' $(seq 2005))" >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91e 음성 (agy GS P1-6 · Codex P1-2 — 2,000 자 넘는 제목 · 옛 꼴은 짝괄호 대체로 주소를 가림) — ③ 멈춤 '해석 못 한 서식 · 제어 글자 남음 (run.log)'" fet_kind "③" "해석 못 한 서식 · 제어 글자" run.log; }
+f91f() { mk_case f91f wt; put_job; printf 'peer [192.0.]\033[0m(https://example.invalid/v(1))2.8\n' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91f 음성 (Codex GS P1-2 · agy P1-7 — ] ( 사이 ANSI · 원문 줄만 보던 옛 줄 사본은 놓침) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91g() { mk_case f91g wt; put_job; printf 'peer [192.0.](\nhttps://example.invalid/v(1))2.8\n' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91g 음성 (agy GS P1-7 — 줄을 넘는 링크 목적지 · 옛 꼴은 글 전체 링크를 '읽음' 으로 두고 줄 사본은 못 벗김) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91h() { mk_case f91h wt; put_job; echo 'peer [a [b] 192.0.](https://example.invalid/v(1))2.8' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91h 음성 (agy GS P1-8 — 대괄호 든 링크 글) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91i() { mk_case f91i wt; put_job; echo 'peer 192.0.<!-->2.8' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91i 음성 (agy GS P1-8 — CommonMark 짧은 주석 <!-->) — ③ 멈춤 'IP 주소 남음 (run.log)'" fet_kind "③" "IP 주소" run.log; }
+f91j() { mk_case f91j wt; put_job; local n; echo 'peer 192.0.<b title=a"b>2.8</b>' >> "$(jdir)/run.log"; n=$(wc -l < "$(jdir)/run.log" | tr -d ' '); run_block "$FET"
+  chk "f91j 음성 (가드 — 따옴표가 꼬인 태그는 다 못 푼다 · 주소 꼴에 닿음 · 사용자 12-21 ③) — ③ 멈춤 '다 못 푼 서식 (주소 꼴에 닿음) 남음 (run.log:$n)' (파일:줄만)" fet_kind "③" "다 못 푼 서식 (주소 꼴에 닿음)" "run.log:$n"; }
+f91k() { mk_case f91k wt; put_job; printf '%s\n' 'cut 0.2<G/B<1.0 · 0.3<d<dmax · in <module> · <class '"'"'torch.Tensor'"'"'>' 'x = self.blocks[i](' '    y, mask=m) · HAADF \[100\](e) · step [1/3]' >> "$(jdir)/run.log"; run_block "$FET"
+  chk "f91k 양성 (수식 부등호 · 닫힌 태그 · 여러 줄 호출 · 역슬래시로 막은 대괄호 — 새 사본 · 가드가 안 막음) — push · 그 줄 그대로" eval '[ "$LAST_RC" = 0 ] && verify_pushed && grep -qF "cut 0.2<G/B<1.0" "$CUR/verify/$DSTR/run.log"'; }
+f91l() { mk_case f91l wt; put_job; printf 'peer 192.0.\xef\xbd\x9e2.8\xef\xbd\x9e\n' >> "$(jdir)/node.txt"; run_block "$FET"
+  chk "f91l 음성 (agy GS P1-7 — 전각 물결 · NFKC 사본의 줄에서 물결 사본) — ③ 멈춤 'IP 주소 남음 (node.txt)'" fet_kind "③" "IP 주소" node.txt; }
+# 회수 §4 ① — 못 읽음 ≠ 없음 · glob 설정 · 링크 · 끊긴 옆 .sha256 (S10)
+f92() { mk_case f92 wt; dac_blocks || { nodac f92; return; }; put_job; mk_other seal; chmod 000 "$CUR/home/work/runs/$OSEAL/out"; run_block "$FET"; chmod 755 "$CUR/home/work/runs/$OSEAL/out"
+  chk "f92 음성 (다른 폴더 out 권한 000 — 그 안 봉인이 안 보인다 · Codex GS P1-3 · 옛 꼴은 봉인 폴더 하나로 세어 push) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'fet_stop "①" && has "$SEEN"'; }
+f92b() { mk_case f92b wt; dac_blocks || { nodac f92b; return; }; put_job; mk_other seal; chmod 000 "$CUR/home/work/runs/$OSEAL"; run_block "$FET"; chmod 755 "$CUR/home/work/runs/$OSEAL"
+  chk "f92b 음성 (다른 폴더 통째로 권한 000) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'fet_stop "①" && has "$SEEN"'; }
+f92c() { mk_case f92c wt; dac_blocks || { nodac f92c; return; }; put_job; chmod 0311 "$CUR/home/work/runs"; run_block "$FET"; chmod 755 "$CUR/home/work/runs"
+  chk "f92c 음성 (~/work/runs 찾기만 0311 — 목록이 안 보인다 · 옛 꼴은 '하나가 아니다' 로만) — ① 멈춤 '~/work/runs 를 못 읽는다'" eval 'fet_stop "①" && has "$RUNSM"'; }
+f92d() { mk_case f92d wt; dac_blocks || { nodac f92d; return; }; put_job; mk_other rc0; chmod 000 "$CUR/home/work/runs/$OSEAL/done.txt"; run_block "$FET"; chmod 644 "$CUR/home/work/runs/$OSEAL/done.txt"
+  chk "f92d 음성 (다른 폴더 done.txt 권한 000 — RC=0 성공 기록일 수 있다 · 옛 꼴은 grep 실패를 '기록 없음' 으로 push) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'fet_stop "①" && has "$SEEN"'; }
+f92e() { mk_case f92e wt; put_job; run_block 'set -f'$'\n'"$FET"
+  chk "f92e 양성 (붙여 넣는 셸이 set -f — 서브셸 첫머리에서 set +f · 옛 꼴은 glob 이 안 퍼져 '하나가 아니다' 로 멈춤) — push" eval '[ "$LAST_RC" = 0 ] && verify_pushed'; }
+GIG() { printf 'GLOBIGNORE="$HOME/work/runs/%s:$HOME/work/runs/%s/:$HOME/work/runs/%s/out/v1_uma_energies.json"' "$1" "$1" "$1"; }   # GIG <폴더 이름> — 붙여 넣는 셸의 GLOBIGNORE 가 그 폴더를 세 꼴 (폴더 · 폴더/ · 봉인) 다 숨김 (bash 의 GLOBIGNORE 는 * 가 / 를 못 넘어 정확한 경로로)
+f92f() { mk_case f92f wt; put_job; mk_other seal; run_block "$(GIG "$OSEAL")"$'\n'"$FET"
+  chk "f92f 음성 (붙여 넣는 셸의 GLOBIGNORE 가 다른 봉인 폴더 · 봉인을 숨김 — Codex GS P1-3 · 옛 꼴은 봉인 하나로 세어 push) — ① 멈춤 '하나가 아니다'" eval 'fet_stop "①" && has "⛔ 봉인된 gbthv1 폴더가 하나가 아니다"'; }
+f92g() { mk_case f92g wt; put_job; mk_void; mv "$CUR/home/work/runs/$VNAME" "$CUR/vdir"; ln -s "$CUR/vdir" "$CUR/home/work/runs/$VNAME"; run_block "$(with_void "$FET" "$VNAME $VSHA")"
+  chk "f92g 음성 (무효 런 폴더가 링크 — 봉인 바이트는 기록과 같음 · agy GS P3-3 · Codex void_dir_link · 옛 꼴은 빼고 세어 push) — ① 멈춤 (무효 런 먼저)" eval 'fet_stop "①" && has "⛔ 무효 런 ~/work/runs/$VNAME $VFM"'; }
+f92h() { mk_case f92h wt; put_job; mk_void; mv "$CUR/home/work/runs/$VNAME/out" "$CUR/vout"; ln -s "$CUR/vout" "$CUR/home/work/runs/$VNAME/out"; run_block "$(with_void "$FET" "$VNAME $VSHA")"
+  chk "f92h 음성 (무효 런 out 이 링크 — Codex void_out_link) — ① 멈춤 (무효 런 먼저)" eval 'fet_stop "①" && has "⛔ 무효 런 ~/work/runs/$VNAME $VFM"'; }
+f92i() { mk_case f92i wt; put_job; mk_other rc2; ln -s "$CUR/nowhere.sha256" "$CUR/home/work/runs/$OSEAL/out/v1_uma_energies.json.sha256"; run_block "$FET"
+  chk "f92i 음성 (다른 폴더의 옆 .sha256 이 끊긴 링크 — Codex history_broken_sha · agy P3-3 · 옛 꼴은 -e 만 봐 push) — ① 멈춤 '봉인 없이 성공 기록'" eval 'fet_stop "①" && has "$SOK (~/work/runs/$OSEAL"'; }
+f92j() { mk_case f92j wt; put_job; ln -s "$CUR/nowhere_dir" "$CUR/home/work/runs/$OSEAL"; run_block "$FET"
+  chk "f92j 음성 (gbthv1 이름의 끊긴 링크 — 옛 gbthv1_*/ 는 안 잡아 건너뜀) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'fet_stop "①" && has "$SEEN"'; }
+f92k() { mk_case f92k wt; put_job; put_gs; run_block 'shopt -s failglob nullglob nocaseglob dotglob'$'\n'"$FET"
+  chk "f92k 양성 (붙여 넣는 셸이 failglob · nullglob · nocaseglob · dotglob + GPU 문턱에서 멈춘 폴더 — 서브셸 첫머리에서 되돌림) — push" eval '[ "$LAST_RC" = 0 ] && verify_pushed'; }
+f92c2() { mk_case f92c2 wt; dac_blocks || { nodac f92c2; return; }; put_job; chmod 0644 "$CUR/home/work/runs"; run_block "$FET"; chmod 755 "$CUR/home/work/runs"
+  chk "f92c2 음성 (~/work/runs 읽기만 0644 — 이름은 보이나 안을 못 본다) — ① 멈춤 '~/work/runs 를 못 읽는다'" eval 'fet_stop "①" && has "$RUNSM"'; }
+f92d2() { mk_case f92d2 wt; dac_blocks || { nodac f92d2; return; }; put_job; mk_other rc2; printf 'sealed_sha256=%064d\nverdict=봉인 끝\n' 6 > "$CUR/home/work/runs/$OSEAL/out/progress.txt"; chmod 000 "$CUR/home/work/runs/$OSEAL/out/progress.txt"; run_block "$FET"; chmod 644 "$CUR/home/work/runs/$OSEAL/out/progress.txt"
+  chk "f92d2 음성 (다른 폴더 progress.txt 권한 000 — '봉인 끝' 기록일 수 있다 · 옛 꼴은 grep 실패를 '기록 없음' 으로 push) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'fet_stop "①" && has "$SEEN"'; }
+# 제출 §2 ① — 같은 이력 검사 (S10)
+k52() { mk_case k52; dac_blocks || { nodac k52; return; }; mk_other seal; chmod 000 "$CUR/home/work/runs/$OSEAL/out"; run_block "$SUB"; chmod 755 "$CUR/home/work/runs/$OSEAL/out"
+  chk "k52 음성 (다른 폴더 out 권한 000 — 봉인이 안 보인다 · Codex GS P1-3 · 옛 꼴은 ① 을 넘고 실행기 사본 검사도 못 봐 시작) — ① 멈춤 '못 읽는 gbthv1 폴더' · 시작 안 함" eval 'sub_stop "①" && has "$SEEN"'; }
+k52b() { mk_case k52b; dac_blocks || { nodac k52b; return; }; mk_other seal; chmod 000 "$CUR/home/work/runs/$OSEAL"; run_block "$SUB"; chmod 755 "$CUR/home/work/runs/$OSEAL"
+  chk "k52b 음성 (다른 폴더 통째로 권한 000) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'sub_stop "①" && has "$SEEN"'; }
+k52c() { mk_case k52c; dac_blocks || { nodac k52c; return; }; mk_other rc2; chmod 0311 "$CUR/home/work/runs"; run_block "$SUB"; chmod 755 "$CUR/home/work/runs"
+  chk "k52c 음성 (~/work/runs 찾기만 0311 — 목록이 안 보인다) — ① 멈춤 '~/work/runs 를 못 읽는다'" eval 'sub_stop "①" && has "$RUNSM"'; }
+k52c2() { mk_case k52c2; dac_blocks || { nodac k52c2; return; }; mk_other rc2; chmod 0644 "$CUR/home/work/runs"; run_block "$SUB"; chmod 755 "$CUR/home/work/runs"
+  chk "k52c2 음성 (~/work/runs 읽기만 0644 — 이름은 보이나 안을 못 본다 · 옛 꼴은 glob 이 아무것도 못 찾아 ① 을 넘음) — ① 멈춤 '~/work/runs 를 못 읽는다'" eval 'sub_stop "①" && has "$RUNSM"'; }
+k52d3() { mk_case k52d3; dac_blocks || { nodac k52d3; return; }; mk_other rc0; chmod 000 "$CUR/home/work/runs/$OSEAL/done.txt"; run_block "$SUB"; chmod 644 "$CUR/home/work/runs/$OSEAL/done.txt"
+  chk "k52d3 음성 (다른 폴더 done.txt 권한 000 — RC=0 성공 기록일 수 있다 · 옛 꼴은 -s 만 보고 grep 실패를 '기록 없음' 으로 시작) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'sub_stop "①" && has "$SEEN"'; }
+k52d4() { mk_case k52d4; dac_blocks || { nodac k52d4; return; }; mk_other rc2; printf 'sealed_sha256=%064d\nverdict=봉인 끝\n' 6 > "$CUR/home/work/runs/$OSEAL/out/progress.txt"; chmod 000 "$CUR/home/work/runs/$OSEAL/out/progress.txt"; run_block "$SUB"; chmod 644 "$CUR/home/work/runs/$OSEAL/out/progress.txt"
+  chk "k52d4 음성 (다른 폴더 progress.txt 권한 000 — '봉인 끝' 기록일 수 있다) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'sub_stop "①" && has "$SEEN"'; }
+k52d() { mk_case k52d; okdir done; run_block 'set -f'$'\n'"$SUB"
+  chk "k52d 음성 (붙여 넣는 셸이 set -f + 봉인 없이 done.txt RC=0 — agy GS d1 · 옛 꼴은 glob 이 안 퍼져 ① 을 넘고 실행기는 성공 기록을 안 봐 시작) — ① 멈춤 '봉인 없이 성공 기록'" eval 'sub_stop "①" && has "$SOK (~/work/runs/gbthv1_20000101_000005"'; }
+k52e() { mk_case k52e; run_block 'shopt -s failglob'$'\n'"$SUB"; local id; id=$(rid)
+  chk "k52e 양성 (붙여 넣는 셸이 failglob · gbthv1 폴더 없음 — agy GS d3 · 옛 꼴은 맞는 것 없는 glob 에서 멈춤) — ✅ 시작 · RC 0" eval 'started "$id" && wait_session && run_ok "$id"'; }
+k52f() { mk_case k52f; okdir done; run_block "$(GIG gbthv1_20000101_000005)"$'\n'"$SUB"
+  chk "k52f 음성 (붙여 넣는 셸의 GLOBIGNORE 가 성공 기록 폴더를 숨김 — Codex GS P1-3 · 옛 꼴은 시작) — ① 멈춤 '봉인 없이 성공 기록'" eval 'sub_stop "①" && has "$SOK (~/work/runs/gbthv1_20000101_000005"'; }
+k52g() { mk_case k52g; mk_void; mv "$CUR/home/work/runs/$VNAME" "$CUR/vdir"; ln -s "$CUR/vdir" "$CUR/home/work/runs/$VNAME"; run_block "$(with_void "$SUB" "$VNAME $VSHA")"
+  chk "k52g 음성 (무효 런 폴더가 링크 — agy GS P3-3 · Codex void_dir_link) — ① 멈춤 (무효 런 먼저)" eval 'sub_stop "①" && has "⛔ 무효 런 ~/work/runs/$VNAME $VFM"'; }
+k52h() { mk_case k52h; mk_void; mv "$CUR/home/work/runs/$VNAME/out" "$CUR/vout"; ln -s "$CUR/vout" "$CUR/home/work/runs/$VNAME/out"; run_block "$(with_void "$SUB" "$VNAME $VSHA")"
+  chk "k52h 음성 (무효 런 out 이 링크 — Codex void_out_link) — ① 멈춤 (무효 런 먼저)" eval 'sub_stop "①" && has "⛔ 무효 런 ~/work/runs/$VNAME $VFM"'; }
+k52i() { mk_case k52i; mk_other rc2; ln -s "$CUR/nowhere.sha256" "$CUR/home/work/runs/$OSEAL/out/v1_uma_energies.json.sha256"; run_block "$SUB"
+  chk "k52i 음성 (다른 폴더의 옆 .sha256 이 끊긴 링크 — agy GS P3-3 · Codex rc2_dangling_sidecar · 옛 꼴은 시작) — ① 멈춤 '봉인 없이 성공 기록'" eval 'sub_stop "①" && has "$SOK (~/work/runs/$OSEAL"'; }
+k52j() { mk_case k52j; mkdir -p "$CUR/home/work/runs"; ln -s "$CUR/nowhere_dir" "$CUR/home/work/runs/$OSEAL"; run_block "$SUB"
+  chk "k52j 음성 (gbthv1 이름의 끊긴 링크 — 옛 gbthv1_*/ 는 건너뜀) — ① 멈춤 '못 읽는 gbthv1 폴더'" eval 'sub_stop "①" && has "$SEEN"'; }
+# V1 회수 가능 — 실행 판 문서의 §2 글 (지문) 이 지금 §2 와 달라도 지금 §4 가 회수하고 지금 §5 가 그 판의 PIN_CODE 로 판정 (§4 는 §2 지문을 안 본다)
+DOCREL=kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md
+fp2() { awk -v h='## 2.' 'BEGIN{t="``" "`"} index($0,h)==1{a=1} a&&$0==t"bash"{f=1;next} f&&$0==t{exit} f' | sha256sum | cut -c1-16; }
+o_doc_now() { cp "$DOC" "$1/$DOCREL"; }
+o_sec2_mod() { "$PY3" -I - "$1/$DOCREL" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+i = s.index("\n## 2. "); j = s.index("\n```bash\nset +H\n", i) + len("\n```bash\nset +H\n")
+open(p, "w", encoding="utf-8").write(s[:j] + "# (시험: 실행 판의 §2 — 글 한 줄 더 · 지문만 다름)\n" + s[j:])
+PY
+}
+v1doc() {   # V1 (gbthv1_20261221_063048) 을 낸 §2 (지문 c382d2de11c1db4e) 가 든 문서의 커밋 — 이 클론 히스토리에서 (없으면 1)
+  local c
+  for c in $("$GITR" -C "$REPO" log --format=%H -n 80 -- "$DOCREL" 2>/dev/null); do
+    [ "$("$GITR" -C "$REPO" show "$c:$DOCREL" 2>/dev/null | fp2)" = c382d2de11c1db4e ] && { echo "$c"; return 0; }
+  done; return 1; }
+o_sec2_v1() { "$GITR" -C "$REPO" show "$V1C:$DOCREL" > "$1/$DOCREL"; }
+f93_run() {   # f93_run <id> <문서 고치기 함수> <설명> — 실행 판 X (그 문서 §2 지문 ≠ 지금 §2) 에서 낸 런 → 지금 판 Y (지금 문서) · 지금 §4 회수 · 지금 §5 판정 (가짜 v1-judge)
+  local id=$1 X f2x f2now; mk_case "$id" wt
+  push_origin "run commit (old §2)" "$2" || { chk "$id 시험 준비 오류 (실행 판)" false; return; }; X=$(origin_sha)
+  push_origin "now (current doc)" o_doc_now || { chk "$id 시험 준비 오류 (지금 판)" false; return; }
+  f2x=$("$GITR" --git-dir="$CUR/origin.git" show "$X:$DOCREL" | fp2); f2now=$(printf '%s\n' "$SUB0" | sha256sum | cut -c1-16)
+  put_job; sed -i "s/^commit [0-9a-f]\{40\} · /commit $X · /" "$(jdir)/node.txt"; run_block "$FET"
+  chk "$id 양성 ($3 — 실행 판 §2 지문 $f2x ≠ 지금 §2 $f2now · 회수는 실행기 · 드라이버 · 코드 목록 · 입력 핀과 node.txt 판 = origin 조상만 본다) — push (커밋 셋 = 실행 판 · 지금 판 · 회수)" eval '[ -n "$f2x" ] && [ "$f2x" != "$f2now" ] && [ "$LAST_RC" = 0 ] && verify_pushed 3'
+  rm -rf "$CUR/cloud"; "$GITR" clone -q -b "$BR" "$CUR/origin.git" "$CUR/cloud" || { chk "$id 시험 준비 오류 (클라우드)" false; return; }
+  JSHA=$(sha256sum < "$CUR/cloud/$DSTR/v1_uma_energies.json" | cut -c1-64); rec_sha "$CUR/cloud" "$JSHA" both; mk_judge_stub; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
+  chk "$id 판정 (지금 §5 — 실행 판 X 의 PIN_CODE · 코드로 판정 사본) — 판정 끝 · v1-judge 한 번 · 실행 당시 핀 둘" eval '[ "$LAST_RC" = 0 ] && has "✅ 판정 끝" && [ "$(jcalls)" = 1 ] && grep -qF -- "--driver_sha256 $DRV_SHA --ckpt_sha256 $CK" "$CUR/mock/judge_calls" && judge_from_sc'; }
+f93() { f93_run f93 o_sec2_mod "실행 판 문서 §2 에 한 줄을 더한 합성 판"; }
+f93b() { V1C=$(v1doc) || { mk_case f93b; chk "f93b 준비 오류 — 이 클론 히스토리에 V1 을 낸 §2 (지문 c382d2de11c1db4e) 문서가 없다 (얕은 클론이면 fetch --deepen)" false; return; }
+  f93_run f93b o_sec2_v1 "V1 을 낸 그 §2 문서 (지문 c382d2de11c1db4e · 히스토리 ${V1C:0:9}) — 실제 V1 회수 꼴"; }
+glr_ok() {  # GT-B (GS S10): 제출 · 회수 서브셸 첫머리에 glob 설정 초기화 — 괄호 밖 (붙여 넣는 셸) 은 안 건드림
+  local b n
+  for b in "$SUB0" "$FET0"; do
+    n=$(grep -nE '^(\{ )?\( IFS=' <<< "$b" | head -1 | cut -d: -f1)
+    [ -n "$n" ] && sed -n "${n}p" <<< "$b" | grep -qF "( IFS=\$' \\t\\n' && $GLR" || { echo "서브셸 첫머리 glob 초기화"; return 1; }
+    ! head -n "$((n - 1))" <<< "$b" | grep -qE 'set \+f|shopt|GLOBIGNORE' || { echo "괄호 밖에서 glob 설정을 건드림"; return 1; }
+  done
+}
+g01() { chk "g01 구조 (GT-B · GS S10) — 제출 · 회수 서브셸 첫머리 set +f · shopt -u nullglob failglob nocaseglob · unset GLOBIGNORE (괄호 안에서만 · 붙여 넣는 셸은 그대로)" glr_ok; }
+g02() { chk "g02 구조 (GT-B · V1 회수) — 회수 블록은 제출 블록 글 · 지문을 안 본다 (§2 지문 · '## 2.' 없음 — V1 은 그 판 §2 로 돌았다)" eval '! grep -qF "$(printf "%s\n" "$SUB0" | sha256sum | cut -c1-16)" <<< "$FET0" && ! grep -q c382d2de11c1db4e <<< "$FET0" && ! grep -qF "## 2." <<< "$FET0"'; }
 CASES="k01 k02 k03 k04 k05 k06 k07 k08 k09 k10 k10b k10c k10d k11 k11b k12 k13 k13b k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31 k32 k33 k34 k35 k36 k37 k38 k39 k40 k41 k42
 k43 k44 k44b k44c k44d k45 k46
 e01 e02 e03 e04 f01 f02 f02b f03 f03b f04 f05 f06 f07 f08 f09 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f21b f22 f23 f24 f25 f26 f27 f28 f29
@@ -1634,7 +1816,8 @@ k47 k47b k47c k47d k48 f66 f66b f66c f66d f66e f66f f66g f66h f67 f68 f68b f68c 
 j25 j26 j27 j27b j28 j29 j30 j31 j31b j31c j31d j32 j32b j32c j33
 f76 f76b f76c f76d f76e f76f f76g f76h f76i f76j f76k f76l f76m f76n f76o f77 f78 f78b f78c f78d f79 f79b j34 j34b j34c j34d j35 j36
 k49 k49b k49c k49d k49e k49f k49g f80 f80b f80c f80d f80e f80f f80g f80h f81 f81b f81c f81d f81e f81f f81g f81h f82 f82b f82c f82d f83 f83b f83c f83d j37 j37b j37c
-k50 k50b k50c k50d k50e k50f k50g k51 f84 f84b f84c f84d f84e f84f f84h f84i f85 f85b f85c f85d f86 f87 f87b f87c f88 f88b f88c f89 f89b f90 f90b f90c f90d f90e f90f f90g f90h f90i f90j j38 j38b j38c s01"
+k50 k50b k50c k50d k50e k50f k50g k51 f84 f84b f84c f84d f84e f84f f84h f84i f85 f85b f85c f85d f86 f87 f87b f87c f88 f88b f88c f89 f89b f90 f90b f90c f90d f90e f90f f90g f90h f90i f90j j38 j38b j38c s01
+f91 f91b f91c f91d f91e f91f f91g f91h f91i f91j f91k f91l f92 f92b f92c f92c2 f92d f92d2 f92e f92f f92g f92h f92i f92j f92k k52 k52b k52c k52c2 k52d k52d3 k52d4 k52e k52f k52g k52h k52i k52j f93 f93b g01 g02"
 
 # ───────────────────────────── 변이 — 블록 (사례 함수) · 실행기 (FAILFAST selftest) · 핀 생성기 (selftest)
 grp() { [ -z "${MUT_ONLY:-}" ] || grep -qw -- "$1" <<< "$MUT_ONLY"; }
@@ -1749,7 +1932,7 @@ if [ "$MODE" = --mutate ]; then
     mut f27 FET 'python3 -I -c "$RX" red "${PV[@]}" "$TD/raw/log" "$TD/out"' 'cp -- "$TD"/raw/log/* "$TD/out/"'
     mut f23 FET 'python3 -I -c "$RX" scan "${PV[@]}" "$TD/out" ||' 'true ||'
     mut f37 FET '"$TD/out" || { [ $? = 1 ] && echo "⛔ 가린 뒤에도 남았다 — 커밋 안 함 (이 화면을 보내 주세요)"; false; }; }' '"$TD/out" || { [ $? != 1 ] || { echo "⛔ 가린 뒤에도 남았다"; false; }; }; }'
-    mut f23 FET 'return 1 if hit else 0' 'return 0'
+    mut f23 FET 'return 1 if hit or gz else 0' 'return 0'
     mut f39 FET 't = ok_name.sub(" ", s)' 't = s'
     mut f52 FET 'run_gb_theta_uma_kgy\.sh(?![A-Za-z0-9_.-])")' 'run_gb_theta_uma_kgy\.sh")'
     mut x01 FET 'ok_name = re.compile(r"(?<![A-Za-z0-9_.-])run_gb' 'ok_name = re.compile(r"run_gb'
@@ -1890,8 +2073,8 @@ if [ "$MODE" = --mutate ]; then
     mut f78d FET 'T = rb"[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][+-](0[0-9]|1[0-4])[0-5][0-9]"' 'T = rb"[^ ]+"'
     mut f79b FET "grep -qxE 'MODE=v1-run PLANE=-" "grep -qE 'MODE=v1-run PLANE=-"
     mut x01 FET '            vs = views(x)' '            vs = {x}'   # GS-B: 과녁을 f76 → x01 (f76 줄에는 '<' 가 있어 줄마다 사본이 잡아서 · x01 의 그 글자 없는 줄)
-    mut x01 FET 'TAG = re.compile(r"</?[A-Za-z][^\s/<>]*(?:[\s/](?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^<>\x22\x27])*)?>|<!--|-->")' 'TAG = re.compile(r"<[^<>\n]{0,200}>")'
-    mut x01 FET '|[^<>\x22\x27])*)?>|<!--|-->")' '|[^<>\x22\x27])*)?>")'
+    mut x01 FET 'TAG = re.compile(r"</?[A-Za-z][^\s/<>]*(?:[\s/](?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|[^<>\x22\x27])*)?>|<!--->|<!-->|<!--|--!?>|<!\[CDATA\[|\]\]>|<[!?][^>]*>")' 'TAG = re.compile(r"<[^<>\n]{0,200}>")'
+    mut x01 FET '|[^<>\x22\x27])*)?>|<!--->|<!-->|<!--|--!?>|<!\[CDATA\[|\]\]>|<[!?][^>]*>")' '|[^<>\x22\x27])*)?>")'
     mut x01 FET '[A-Za-z][^\s/<>]*(?:[\s/]' '[A-Za-z][A-Za-z0-9-]*(?:[\s/]'
     mut x01 FET '(?:[\s/](?:' '(?:\s(?:'
     mut x01 FET '(?:\x22[^\x22]*\x22|\x27[^\x27]*\x27|' '(?:'
@@ -1914,14 +2097,13 @@ if [ "$MODE" = --mutate ]; then
     mut x01 FET '                if len(seen) >= 512:' '                if False:'
     mut f76m FET 'any(CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'any(TXT.search(s) for s in vs)'
     mut x01 FET 'any(CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'bool(CTRL.search(STEPS[0](x))) or any(TXT.search(s) for s in vs)'
-    mut x01 FET 'HIDE.sub("", unicodedata.normalize("NFKC", t))' 'unicodedata.normalize("NFKC", t)'
+    mut x01 FET '    return zw(unicodedata.normalize("NFKC", t))' '    return unicodedata.normalize("NFKC", t)'
     mut x01 FET 'HIDE = re.compile(r"[\u115f\u1160' 'HIDE = re.compile(r"[\u1160'
     mut x01 FET 'HIDE = re.compile(r"[\u115f\u1160' 'HIDE = re.compile(r"[\u115f'
     mut x01 FET 'MDK.sub("", LNK.sub(r"\1", t))' 'MDK.sub("", t)'
     mut x01 FET '\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069' ''
     mut x01 FET 'LNK = re.compile(r"!?\[' 'LNK = re.compile(r"\['
     mut x01 FET '(?:\([^()]*\)|\[[^\[\]]*\])")' '(?:\([^()]*\))")'
-    mut x01 FET '(?:\([^()]*\)|\[[^\[\]]*\])")' '(?:\[[^\[\]]*\])")'
     mut f76o FET '\x7f-\x9f\ud800-\udfff]")' '\x7f-\x9f]")'
     mut x01 FET '\x0e-\x1f\x7f-\x9f' '\x0e-\x1f\x7f'
     mut f76n FET 'CTRL.search(STEPS[0](s)) or TXT.search(s) for s in vs)' 'CTRL.search(STEPS[0](s)) for s in vs)'
@@ -1938,7 +2120,7 @@ if [ "$MODE" = --mutate ]; then
     mut j35 JUD 'git cat-file blob "$SC:$f" > "$JC/$f"' 'cat -- "$f" > "$JC/$f"'
     mut j36 JUD 'CKH=$(python3 -I -c "$LG" "$LEDGER")' 'CKH=$(git cat-file blob "$SC:$LEDGER" | cmp -s - "$LEDGER" && echo "$CK")'
     # ── GR-B (Codex GQ · 사용자 12-18) — 무효 런 (§2 · §4 · §5) · 밑줄 강조 사본 · 안 닫힌 CSI · OSC · done.txt 시각 꼴
-    mut k49 SUB 'if [ -n "$v" ] && [ -f "$f" ] && [ ! -L "$f" ]' 'if false && [ -f "$f" ] && [ ! -L "$f" ]'
+    mut k49 SUB 'if [ -n "$v" ] && [ ! -L "$HOME/work/runs/$n" ]' 'if false && [ ! -L "$HOME/work/runs/$n" ]'
     mut k49b SUB '[ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; } || { echo "⛔ 무효 런' 'true; } || { echo "⛔ 무효 런'   # GS-B: 무효 런 먼저 (첫 고리) 의 sha256 — 둘째 고리의 같은 대조는 뒷받침 (§8)
     mut k49d SUB '[ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }' '[ -f "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }'
     mut k49f SUB '[ "$c" = 1 ] && [[ $v =~' '[ "$c" -ge 1 ] && [[ $v =~'
@@ -1954,10 +2136,10 @@ if [ "$MODE" = --mutate ]; then
     mut j37 JUD '{ [ -n "$a" ] && [ "$a" = "gbthv1_$ID" ]; } ||' '{ false; } ||'
     mut j37b JUD '{ [ -n "$b" ] && [ "$b" = "$SHA" ]; } && exit 0' '{ false; } && exit 0'
     mut j37c JUD "VOID='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda3f7bf0260c08e'" "VOID=''"
-    mut f81 FET ', us1)' ')'
+    mut f81 FET ', us1, refs)' ', refs)'
     mut f81d FET 'return USR.sub(lambda m: m.group(0) if 0 < m.start() and m.end() < len(t) and t[m.start() - 1].isalnum() and t[m.end()].isalnum() else "", t)' 'return USR.sub("", t)'
     mut f81 FET 't[m.start() - 1].isalnum() and t[m.end()].isalnum()' 't[m.start() - 1].isalnum() or t[m.end()].isalnum()'
-    mut f81e FET 'lambda t: MDK.sub("", LNK.sub(r"\1", t)), us1)' 'lambda t: t, us1)'
+    mut f81e FET 'lambda t: MDK.sub("", LNK.sub(r"\1", t)), us1, refs)' 'lambda t: t, us1, refs)'
     mut f82 FET '|[ -/]+[0-~]|[0-OQ-WYZ\\`-~])")' '|[ -/]+[0-~]|[0-~])")'
     mut f82c FET '|[PX^_][^\x1b]*\x1b\\|[ -/]+[0-~]|[0-OQ-WYZ\\`-~])")' '|[ -/]+[0-~]|[0-OQ-WYZ\\`-~]|P)")'
     mut f83 FET 'T = rb"[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][+-](0[0-9]|1[0-4])[0-5][0-9]"' 'T = rb"[0-9T:+-]+"'
@@ -1965,8 +2147,8 @@ if [ "$MODE" = --mutate ]; then
     mut f83c FET 'T = rb"[0-9]{4}-(0[1-9]|1[0-2])-' 'T = rb"[0-9]{4}-[0-9]{2}-'
     # ── GS-B (Codex GR) — 무효 런 먼저 · 성공 기록만 남은 폴더 (P2-2) · IFS (P2-1) · STOPPED.txt 링크 (P3) · 경계 태그 (P1-1) · 링크 짝괄호 · 물결표 (P1-2)
     mut k50b SUB '[ -n "$a" ] || continue; f=$HOME' 'continue; f=$HOME'
-    mut k50c SUB '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; } ||' '{ [ ! -e "$f" ] || { [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }; } ||'
-    mut k50g SUB '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ]' '{ [ -f "$f" ]'
+    mut k50c SUB '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; } ||' '{ [ ! -e "$f" ] || { [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }; } ||'
+    mut k50g SUB '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ]' '{ [ ! -L "$HOME/work/runs/$a" ]'
     mut k50d SUB "okrec() { grep -aqE '^RC=0([^0-9]|\$)' \"\$1/done.txt\" 2>/dev/null || " 'okrec() { '
     mut k50e SUB ' || [ -e "$1/out/v1_uma_energies.json.sha256" ]' ''
     mut k50f SUB " || grep -aq '^verdict=봉인 끝' \"\$1/out/progress.txt\" 2>/dev/null; }" '; }'
@@ -1974,8 +2156,8 @@ if [ "$MODE" = --mutate ]; then
     mut k49 SUB '[ ! -d "$d" ] || [ -e "$d/out/v1_uma_energies.json" ] || [ -L "$d/out/v1_uma_energies.json" ] || ! okrec' '[ ! -d "$d" ] || ! okrec'
     mut k50 SUB0 '[ ! -d "$d" ] || [ -e "$d/out/v1_uma_energies.json" ] || [ -L "$d/out/v1_uma_energies.json" ] || ! okrec' '[ ! -d "$d" ] || ! okrec'
     mut f84 FET '[ -n "$a" ] || continue; f=$HOME' 'continue; f=$HOME'
-    mut f84b FET '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; } ||' '{ [ ! -e "$f" ] || { [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }; } ||'
-    mut f84h FET '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ -f "$f" ]' '{ [ -f "$f" ]'
+    mut f84b FET '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; } ||' '{ [ ! -e "$f" ] || { [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && [ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }; } ||'
+    mut f84h FET '{ [[ $a =~ ^gbthv1_[0-9]{8}_[0-9]{6}$ ]] && [ ! -L "$HOME/work/runs/$a" ]' '{ [ ! -L "$HOME/work/runs/$a" ]'
     mut f84i FET '[ -f "$f" ] && [ ! -L "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }' '[ -f "$f" ] && [ "$(sha256sum < "$f" | cut -c1-64)" = "$b" ]; }'
     mut f84c FET "okrec() { grep -aqE '^RC=0([^0-9]|\$)' \"\$1/done.txt\" 2>/dev/null || " 'okrec() { '
     mut f84d FET ' || [ -e "$1/out/v1_uma_energies.json.sha256" ]' ''
@@ -1984,8 +2166,8 @@ if [ "$MODE" = --mutate ]; then
     mut f84f FET0 '[ ! -d "$d" ] || [ -e "$d/out/v1_uma_energies.json" ] || [ -L "$d/out/v1_uma_energies.json" ] || ! okrec' '[ ! -d "$d" ] || ! okrec'
     mut f80 FET '[ ! -d "$d" ] || [ -e "$d/out/v1_uma_energies.json" ] || [ -L "$d/out/v1_uma_energies.json" ] || ! okrec' '[ ! -d "$d" ] || ! okrec'
     mut f86 FET ' && [ ! -L "$JD/STOPPED.txt" ]; }' '; }'
-    mut s01 SUB "( IFS=\$' \\t\\n' && ST=" '( ST='
-    mut s01 FET "{ ( IFS=\$' \\t\\n' && TD=" '{ ( TD='
+    mut s01 SUB "( IFS=\$' \\t\\n' && set +f" '( set +f'
+    mut s01 FET "{ ( IFS=\$' \\t\\n' && set +f" '{ ( set +f'
     mut s01 JUD "( IFS=\$' \\t\\n' && JT=" '( JT='
     mut j38c JUD "( IFS=\$' \\t\\n' && JT=" '( JT='
     mut s01 SUB "while IFS=' ' read -r a b; do [ -n \"\$a\" ] || continue;" "while read -r a b; do [ -n \"\$a\" ] || continue;"
@@ -1995,9 +2177,7 @@ if [ "$MODE" = --mutate ]; then
     mut s01 FET "while IFS=' ' read -r a b; do [ \"\$a\" = \"gbthv1_\$ID\" ]" "while read -r a b; do [ \"\$a\" = \"gbthv1_\$ID\" ]"
     mut s01 FET "while IFS=' ' read -r a b; do [ -n \"\$b\" ] && [ \"\$b\" = \"\$S1\" ]" "while read -r a b; do [ -n \"\$b\" ] && [ \"\$b\" = \"\$S1\" ]"
     mut s01 JUD "while IFS=' ' read -r a b; do { [ -n \"\$a\" ]" "while read -r a b; do { [ -n \"\$a\" ]"
-    mut f87 FET 'lambda t: html.unescape(TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", t)), lnk,' 'lnk,'
-    mut f87 FET 'lambda m: " " if BRK.match(m.group(0)) else ""' 'lambda m: ""'
-    mut f87 FET '(?:br|pre|address|' '(?:pre|address|'
+    mut f87 FET 'BRK = re.compile(r"</?(?:br|pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?![A-Za-z0-9:._-])", re.I)'$'\n''HID = re.compile(r"<(style|script|template|title)(?![A-Za-z0-9:._-])[^\n>]*>.*?</\1[ \t]*>", re.I)'$'\n''VIS = re.compile(r"</?(?:br|pre|' 'BRK = re.compile(r"</?(?:pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?![A-Za-z0-9:._-])", re.I)'$'\n''HID = re.compile(r"<(style|script|template|title)(?![A-Za-z0-9:._-])[^\n>]*>.*?</\1[ \t]*>", re.I)'$'\n''VIS = re.compile(r"</?(?:pre|'
     mut f87b FET '|tbody|td|tfoot|' '|tbody|tfoot|'
     mut f87b FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
     mut f90i FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
@@ -2007,7 +2187,7 @@ if [ "$MODE" = --mutate ]; then
     mut f90c FET '|legend|li|link|' '|legend|link|'
     mut f90f FET '(?:br|pre|address|' '(?:br|address|'
     mut x01 FET '|track|ul)(?![A-Za-z0-9:._-])' '|track|ul)'
-    mut f88 FET ', lnk, lambda t: TLD.sub("", t))' ', lambda t: TLD.sub("", t))'
+    mut f88 FET ', lnk, lno, lambda t: TLD.sub("", t))' ', lambda t: TLD.sub("", t))'
     mut f88b FET '            odd = odd or any(links(s)[1] for s in vs)' '            pass'
     mut f88b FET '        if e == -1 and p in end and end[p][1] <= PD:' '        if e == -1:'
     mut x01 FET '        if e == -1 and p in end and end[p][1] <= PD:' '        if e == -1 and p in end:'
@@ -2015,7 +2195,7 @@ if [ "$MODE" = --mutate ]; then
     mut x01 FET '                if d > PD:' '                if d >= PD:'
     mut x01 FET '    if i < n and t[i] == "<":' '    if False:'
     mut x01 FET '    if j < i < n and t[i] in "\"\x27(":' '    if False:'
-    mut x01 FET '        if k + 1 < len(sp) and sp[k + 1][0] < e:' '        if k:'
+    mut x01 FET '        if a < j or (k + 1 < len(sp) and sp[k + 1][0] < e and sp[k + 1][1] <= e):' '        if k:'
     mut x01 FET '            if t[i] == "\\" and i + 1 < n and t[i + 1] in PUN:' '            if False:'
     mut x01 FET 'PEV = re.compile(r"\\[!-/:-@\[-`{-~]|[()]")' 'PEV = re.compile(r"[()]")'
     mut f87 FET '                if "<" in ln or "](" in ln or TLD.search(ln):' '                if "](" in ln or TLD.search(ln):'
@@ -2024,8 +2204,88 @@ if [ "$MODE" = --mutate ]; then
     mut f87 FET '            for s in vs | lv:' '            for s in vs:'
     mut f88 FET '                    lv |= views(ln, ALL)' '                    lv |= views(ln)'
     mut x01 FET '            elif q == ")" and t[i] == "(":' '            elif False:'
-    mut f89 FET ', lnk, lambda t: TLD.sub("", t))' ', lnk)'
+    mut f89 FET ', lnk, lno, lambda t: TLD.sub("", t))' ', lnk, lno)'
     mut f89b FET 'TLD = re.compile(r"~(?!/)")' 'TLD = re.compile(r"~~")'
+    # ── GT-B (GS S1 · S4–S7 · S10 · 가드) — 화면 기준 보기 · 경계 태그 보기 (둘 다 둔다) · 링크 구간 · 줄마다 사본 · 주석 · 가드 · 이력 (못 읽음 ≠ 없음 · glob 설정 · 링크) · V1 회수 (§2 지문을 안 본다)
+    mut f91j FET 'return 1 if hit or gz else 0' 'return 1 if hit else 0'
+    mut x01 FET '|\]\]>|<[!?][^>]*>")' '|\]\]>")'
+    mut x01 FET '|<!\[CDATA\[|\]\]>|<[!?]' '|<[!?]'
+    mut x01 FET '|<!--->|<!-->|<!--|--!?>|<!\[CDATA\[|\]\]>|<[!?][^>]*>")'$'\n''CMT = re.compile(r"<!--->|<!-->|<!--.*?' '|<!--|--!?>|<!\[CDATA\[|\]\]>|<[!?][^>]*>")'$'\n''CMT = re.compile(r"<!--.*?'
+    mut x01 FET '|<!--.*?--!?>|' '|<!--.*?-->|'
+    mut x01 FET '|<(style|script|template|title)(?![A-Za-z0-9:._-])[^>]*>.*?</\1[ \t\n]*>", re.S | re.I)' '", re.S | re.I)'
+    mut f91 FET '), REN, lnk, lno,' '), lnk, lno,'
+    mut x01 FET 'ALL = STEPS + (lambda t: html.unescape(TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", t)), REN,' 'ALL = STEPS + (REN,'
+    mut x01 FET 'lambda m: " " if BRK.match(m.group(0)) else ""' 'lambda m: ""'
+    mut f87 FET 'lambda t: html.unescape(TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", t)), REN, lnk,' 'lnk,'
+    mut f91b FET '" " if VIS.match(m.group(0)) else ""' '""'
+    mut x01 FET '|ul|hgroup|xmp|listing|textarea|select|button|input|img|svg|noscript)' '|ul)'
+    mut f91 FET '|ul|hgroup|xmp' '|ul|link|hgroup|xmp'
+    mut x01 FET 'HID.sub(" ", t)' 't'
+    mut x01 FET 'HID.sub(" ", t)' 'HID.sub("", t)'
+    mut x01 FET ' and sp[k + 1][1] <= e):' '):'
+    mut x01 FET 'if a < j or (k + 1' 'if (k + 1'
+    mut x01 FET '        if a < j or (k + 1 < len(sp) and sp[k + 1][0] < e and sp[k + 1][1] <= e):' '        if a < j:'
+    mut x01 FET '        if a >= j:' '        if False:'
+    mut x01 FET ', lnk, lno, lambda t: TLD' ', lno, lambda t: TLD'
+    mut x01 FET ', lnk, lno, lambda t: TLD' ', lnk, lambda t: TLD'
+    mut f91g FET '            vs |= ext' '            pass'
+    mut f91g FET 'ext, todo = set(), [s for s in vs if ml(s)]' 'ext, todo = set(), []'
+    mut f91e FET '            if i - k > 2000:'$'\n''                return -2' '            if i - k > 2000:'$'\n''                return -1'
+    mut f91f FET '            for s in [x] + sorted(vs - {x}):' '            for s in [x]:'
+    mut f91l FET '            for s in [x] + sorted(vs - {x}):' '            for s in [x]:'
+    mut f91h FET 'OPEN = re.compile(r"!?\[(" + BT + r")\]\(")' 'OPEN = re.compile(r"!?\[([^\[\]]*)\]\(")'
+    mut x01 FET '|`[^`]*`|\[(?:[^\[\]\\]|\\.)*\])*"' '|`[^`]*`)*"'
+    mut x01 FET 'CLS = re.compile(r"(?<!\\)(?:\\\\)*\]\(")' 'CLS = re.compile(r"\]\(")'
+    mut f91k FET 'CLS = re.compile(r"(?<!\\)(?:\\\\)*\]\(")' 'CLS = re.compile(r"\]\(")'
+    mut x01 FET '    return out, odd or any(m.end() - 2 not in cov for m in CLS.finditer(t))' '    return out, odd'
+    mut x01 FET '        cov.add(p - 1)' '        pass'
+    mut x01 FET ', us1, refs)' ', us1)'
+    mut x01 FET 'return RFL.sub(lambda m: m.group(1) if' 'return RFL.sub(lambda m: m.group(0) if'
+    mut x01 FET 'c == 13 or unicodedata.category' 'unicodedata.category'
+    mut x01 FET 'in ("Cf", "Mn", "Me"))' 'in ("Mn", "Me"))'
+    mut x01 FET 'in ("Cf", "Mn", "Me"))' 'in ("Cf", "Me"))'
+    mut f91j FET '            for n in hz(x, pcs):' '            for n in []:'
+    mut x01 FET '(c >= 3 or (c >= 2 and' '(c >= 9 or (c >= 2 and'
+    mut x01 FET '(c >= 3 or (c >= 2 and ((k > 0 and w[k - 1] == ".") or (k < len(w) and w[k] == "."))))' '(c >= 3)'
+    mut x01 FET '    if any(m.start() <= k <= m.end() for m in V6F.finditer(w)):' '    if False:'
+    mut x01 FET '    return any(lo[s:e] in pcs for s in range' '    return False and any(lo[s:e] in pcs for s in range'
+    mut x01 FET '        for rep in ("", " "):' '        for rep in ("",):'
+    mut x01 FET 'len(r) if r.find(">", m.end()) < 0 else r.find(">", m.end()) + 1' 'm.end()'
+    mut x01 FET '        z = zw(ESC.sub("", ln))' '        z = zw(ln)'
+    mut x01 FET '        z = zw(ESC.sub("", ln))' '        z = ESC.sub("", ln)'
+    mut f91j FET 'w = "%s:%s" % (b, n if ti == 0 else ("이름" if ti == 1 else "json"))' 'w = b'
+    mut k52d SUB '&& set +f && shopt' '&& shopt'
+    mut k52e SUB 'shopt -u nullglob failglob nocaseglob' 'shopt -u nullglob nocaseglob'
+    mut k52f SUB ' && unset GLOBIGNORE' ''
+    mut k52c SUB '{ [ -d "$HOME/work/runs" ] && [ -r "$HOME/work/runs" ] && [ -x "$HOME/work/runs" ]; } ||' 'true ||'
+    mut k52c SUB '[ -d "$HOME/work/runs" ] && [ -r "$HOME/work/runs" ] && ' '[ -d "$HOME/work/runs" ] && '
+    mut k52c2 SUB '[ -r "$HOME/work/runs" ] && [ -x "$HOME/work/runs" ]; }' '[ -r "$HOME/work/runs" ]; }'
+    mut k52b SUB 'seen() { [ -d "$1" ] && [ -r "$1" ] && [ -x "$1" ] &&' 'seen() { [ -d "$1" ] &&'
+    mut k52 SUB '{ [ -d "$1/out" ] && [ -r "$1/out" ] && [ -x "$1/out" ]; }' '{ [ -d "$1/out" ]; }'
+    mut k52d3 SUB '{ [ ! -e "$1/done.txt" ] || [ -r "$1/done.txt" ]; }' 'true'
+    mut k52d4 SUB '{ [ ! -e "$1/out/progress.txt" ] || [ -r "$1/out/progress.txt" ]; }' 'true'
+    mut k52 SUB 'seen "$d" || { echo "⛔ 못 읽는 gbthv1 폴더가 있다' 'true || { echo "⛔ 못 읽는 gbthv1 폴더가 있다'
+    mut k52j SUB '{ [ -d "$d" ] || [ -L "$d" ]; } || continue; seen' '[ -d "$d" ] || continue; seen'
+    mut k52g SUB '[ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && ' '[ ! -L "$HOME/work/runs/$a/out" ] && '
+    mut k52h SUB '[ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && ' '[ ! -L "$HOME/work/runs/$a" ] && '
+    mut k52i SUB '|| [ -L "$1/out/v1_uma_energies.json.sha256" ] ||' '||'
+    mut f92e FET '&& set +f && shopt' '&& shopt'
+    mut f92f FET ' && unset GLOBIGNORE' ''
+    mut f92c FET '{ [ -d "$HOME/work/runs" ] && [ -r "$HOME/work/runs" ] && [ -x "$HOME/work/runs" ]; } ||' 'true ||'
+    mut f92c FET '[ -d "$HOME/work/runs" ] && [ -r "$HOME/work/runs" ] && ' '[ -d "$HOME/work/runs" ] && '
+    mut f92c2 FET '[ -r "$HOME/work/runs" ] && [ -x "$HOME/work/runs" ]; }' '[ -r "$HOME/work/runs" ]; }'
+    mut f92b FET 'seen() { [ -d "$1" ] && [ -r "$1" ] && [ -x "$1" ] &&' 'seen() { [ -d "$1" ] &&'
+    mut f92 FET '{ [ -d "$1/out" ] && [ -r "$1/out" ] && [ -x "$1/out" ]; }' '{ [ -d "$1/out" ]; }'
+    mut f92d FET '{ [ ! -e "$1/done.txt" ] || [ -r "$1/done.txt" ]; }' 'true'
+    mut f92d2 FET '{ [ ! -e "$1/out/progress.txt" ] || [ -r "$1/out/progress.txt" ]; }' 'true'
+    mut f92 FET 'seen "$d" || { echo "⛔ 못 읽는 gbthv1 폴더가 있다' 'true || { echo "⛔ 못 읽는 gbthv1 폴더가 있다'
+    mut f92j FET '{ [ -d "$d" ] || [ -L "$d" ]; } || continue; seen' '[ -d "$d" ] || continue; seen'
+    mut f92g FET '[ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && ' '[ ! -L "$HOME/work/runs/$a/out" ] && '
+    mut f92h FET '[ ! -L "$HOME/work/runs/$a" ] && [ ! -L "$HOME/work/runs/$a/out" ] && ' '[ ! -L "$HOME/work/runs/$a" ] && '
+    mut f92i FET '|| [ -L "$1/out/v1_uma_energies.json.sha256" ] ||' '||'
+    mut g01 SUB0 '&& set +f && shopt' '&& shopt'
+    mut g01 FET0 ' && unset GLOBIGNORE' ''
+    mut g02 FET0 'DRV_SHA=' '# 제출 블록 (## 2.) 지문 대조'$'\n''DRV_SHA='
     red=0; tot=0
     for i in "${!MT[@]}"; do
       tgt=${MT[$i]}; var=${MV[$i]}; old=${MO[$i]}; new=${MN[$i]}
@@ -2235,6 +2495,19 @@ g34 무효 런 개정 status 를 앞자리로 (active_pending 받음) ‖ st.spl
 g35 결정 statement 의 런 이름 개수 · 같음 안 봄 ‖ if names != [n] or shas != [h]: ‖ if shas != [h]:
 g36 결정 statement 의 64 자 16 진 개수 · 같음 안 봄 ‖ if names != [n] or shas != [h]: ‖ if names != [n]:
 g37 결정당 한 쌍 대신 옛 '문장 어딘가에 있다' (짝 맞바꿈 받음) ‖ if names != [n] or shas != [h]: ‖ if n not in stmt or h not in stmt:
+g38 런 이름 토큰 뒤 경계 끔 (GT-B · 이름 뒤 숫자 · 글자 받음) ‖ [0-9]{6}(?![0-9A-Za-z_])", re.I) ‖ [0-9]{6}", re.I)
+g39 런 이름 토큰 앞 경계 끔 (xgbthv1_… 받음) ‖ RUN_TOK = re.compile(r"(?<![0-9A-Za-z_])gbthv1_ ‖ RUN_TOK = re.compile(r"gbthv1_
+g40 런 이름 대소문자 무시 끔 (대문자 다른 이름을 안 셈) ‖ [0-9]{6}(?![0-9A-Za-z_])", re.I) ‖ [0-9]{6}(?![0-9A-Za-z_])")
+g41 64 자 16 진 토큰 앞 경계 끔 (65 자의 뒤 64 자 받음) ‖ HEX_TOK = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{64} ‖ HEX_TOK = re.compile(r"[0-9A-Fa-f]{64}
+g42 64 자 16 진 토큰 뒤 경계 끔 (65 자의 앞 64 자 받음) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z])") ‖ [0-9A-Fa-f]{64}")
+g43 대문자 64 자 16 진을 안 셈 (둘째 해시 놓침) ‖ [0-9A-Fa-f]{64}(?![0-9A-Za-z])") ‖ [0-9a-f]{64}(?![0-9A-Za-z])")
+g44 런 이름을 소문자로 모아 세지 않음 (같은 이름 대문자 = 둘) ‖ names = sorted({x.lower() for x in RUN_TOK.findall(stmt)}) ‖ names = sorted(set(RUN_TOK.findall(stmt)))
+g45 봉인 sha256 을 소문자로 모아 세지 않음 (같은 해시 대문자 = 둘) ‖ shas = sorted({x.lower() for x in HEX_TOK.findall(stmt)}) ‖ shas = sorted(set(HEX_TOK.findall(stmt)))
+g46 '무효_런' 빈 목록 받음 (무효 런 요구가 조용히 사라짐) ‖ if len(rows) != 1: ‖ if len(rows) > 1:
+g47 체크포인트 원장을 같은 키 검사 없이 읽음 ‖ led = json.load(open(p(LEDGER_REL), encoding="utf-8"), object_pairs_hook=_nodup) ‖ led = json.load(open(p(LEDGER_REL), encoding="utf-8"))
+g48 기준_체크포인트 꼴 검사 끔 (사전 아님 → AttributeError) ‖ if not isinstance(led, dict): ‖ if False:
+g49 무효 런 결정 statement 글 검사 끔 (TypeError) ‖         if not isinstance(stmt, str): ‖         if False:
+g50 판 결정 statement 글 검사 끔 (TypeError) ‖     if not isinstance(st, str): ‖     if False:
 TAB
   fi
   echo "θ V1 kgy 변이 $MRED/$MTOT 빨강 (블록 · 실행기 · 생성기)"; [ "$MRED" = "$MTOT" ]; exit $?
@@ -2304,8 +2577,8 @@ fet_struct_ok() {  # 회수 블록 꼴 (GL R2 · R3 · R4 · R16) — 글자로 
   first=$(grep -n '^{ ( IFS=' <<< "$FET0" | cut -d: -f1)
   [ "$(grep -c '^{ ( IFS=' <<< "$FET0")" = 1 ] || { echo "부분 셸 첫 줄이 하나가 아니다"; return 1; }
   # R4: 임시 폴더 · trap 은 부분 셸 첫 줄 (IFS 표준 → mktemp → readonly → trap EXIT · GS-B P2-1) · 그 앞 (윗단 셸) 에 mktemp · trap · TMP 없음 · 블록 어디에도 $TMP 없음
-  local srx1; srx1=$(sed -n 's/^{ ( IFS=\$'"'"' \\t\\n'"'"' \&\& TD=\$(mktemp -d) \&\& readonly TD \&\& FR=refs\/gbthv1\/fetch-col-\${TD##\*\/} \&\& \(srx() {.*}\) \&\& trap .*/\1/p' <<< "$FET0")
-  [ -n "$srx1" ] && grep -qxF '{ ( IFS=$'"'"' \t\n'"'"' && TD=$(mktemp -d) && readonly TD && FR=refs/gbthv1/fetch-col-${TD##*/} && '"$srx1"' && trap '"'"'srx "${GF:-}" "$FR" "${XF:-}"; rm -rf -- "$TD"'"'"' EXIT && mkdir "$TD/raw" "$TD/raw/seal" "$TD/raw/log" "$TD/out" \' <<< "$FET0" || { echo "첫 줄 꼴 (임시 폴더 · 세션 ref 이름 · srx · 덫 · GN P2-2)"; return 1; }
+  local srx1; srx1=$(sed -n 's/^{ ( IFS=\$'"'"' \\t\\n'"'"' \&\& set +f \&\& shopt -u nullglob failglob nocaseglob \&\& unset GLOBIGNORE \&\& TD=\$(mktemp -d) \&\& readonly TD \&\& FR=refs\/gbthv1\/fetch-col-\${TD##\*\/} \&\& \(srx() {.*}\) \&\& trap .*/\1/p' <<< "$FET0")
+  [ -n "$srx1" ] && grep -qxF '{ ( IFS=$'"'"' \t\n'"'"' && '"$GLR"'TD=$(mktemp -d) && readonly TD && FR=refs/gbthv1/fetch-col-${TD##*/} && '"$srx1"' && trap '"'"'srx "${GF:-}" "$FR" "${XF:-}"; rm -rf -- "$TD"'"'"' EXIT && mkdir "$TD/raw" "$TD/raw/seal" "$TD/raw/log" "$TD/out" \' <<< "$FET0" || { echo "첫 줄 꼴 (임시 폴더 · 세션 ref 이름 · srx · 덫 · GN P2-2)"; return 1; }
   ! head -n "$((first - 1))" <<< "$FET0" | grep -qE '(^|[;&|({ ])(trap|mktemp)( |$)|(^|[^A-Za-z0-9_])TMP=' || { echo "윗단에 trap · mktemp · TMP"; return 1; }
   ! grep -qF '$TMP' <<< "$FET0" || { echo "\$TMP 남음"; return 1; }
   # R2: 런 폴더는 사본 고리에서 한 번만 읽는다 — 고리 뒤에 "$JD/…" 는 입력 사본 대조 (cd "$JD/in") 뿐
