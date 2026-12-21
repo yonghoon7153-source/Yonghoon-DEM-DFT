@@ -4,6 +4,8 @@
 // 규칙: 자동으로 재는 항목(auto)은 모두 "대리 측정"이다 — measures 칸에 무엇을 실제로 재는지 적는다.
 // 점수는 threshold 로만 계산한다 (src/lib/score.ts). 여기 없는 기준으로 점수를 매기지 않는다.
 
+import { PACE, paceThreshold } from "../lib/pace.ts";
+
 export type Axis = "delivery" | "nonverbal" | "content" | "qa";
 
 export interface Critique {
@@ -35,11 +37,11 @@ export const CRITIQUES: Critique[] = [
     id: "D-PACE",
     axis: "delivery",
     title: "말 속도",
-    measures: "음성 인식 전사의 한글 음절 수를 최근 20초 창으로 세어 분당으로 환산 (인식 누락·오인식이 섞인 근사값)",
+    measures: "받아쓴 글자의 음절 수를 말한 시간으로 나눠 분당으로 환산해요. 연습 중에는 최근 20초, 결과에서는 질문에 답한 구간을 뺀 발표 전체예요. 말한 시간이 전체의 10%보다 짧거나 분당 600음절을 넘으면 측정 부족으로 비워요.",
     heard: "너무 빨라서 그림을 볼 시간이 없었어요.",
     why: "청중은 말을 들으며 동시에 그림을 읽는다. 속도가 빠르면 둘 중 하나를 포기한다.",
     fix: ["그림이 바뀌는 장에서 첫 문장 전에 1초 쉰다.", "숫자를 말할 때 한 박자 늦춘다.", "한 장의 대본을 3문장 이하로 줄인다 (줄이면 저절로 느려진다)."],
-    threshold: { unit: "음절/분", goodMin: 260, goodMax: 340, zeroAt: 460, zeroAtLow: 160 },
+    threshold: paceThreshold(PACE),
     auto: true,
     source: "일반 발표 코칭 · 기본 창은 앱의 시작값 (설정에서 바꿈 · 문헌 확정값 아님)",
   },

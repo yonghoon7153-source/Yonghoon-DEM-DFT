@@ -5,6 +5,7 @@
 
 import type { SessionRecord } from "./types.ts";
 import type { Snapshot } from "./sense.ts";
+import { paceState, type PaceRange } from "./pace.ts";
 import { generalQuestions } from "../data/talks.ts";
 import { PERSONAS } from "../data/personas.ts";
 import { critiqueById } from "../data/kb.ts";
@@ -35,12 +36,12 @@ export interface DailyPrep {
 
 /** 발표 중 가벼운 판단 — 태도(시선) · 끊김(침묵·군말) · 흐름(속도). 깊은 분석은 하지 않는다. */
 export type Lamp = "ok" | "warn" | "na";
-export function liveJudge(s: Snapshot | null, pace: { min: number; max: number }): { attitude: Lamp; breaks: Lamp; flow: Lamp } {
+export function liveJudge(s: Snapshot | null, goal: PaceRange): { attitude: Lamp; breaks: Lamp; flow: Lamp } {
   if (!s) return { attitude: "na", breaks: "na", flow: "na" };
   const attitude: Lamp = s.facing === null ? "na" : s.facing && s.facePresent !== false ? "ok" : "warn";
   const breaks: Lamp = s.rmsDb === null && s.fillersLastMin === null ? "na" : s.silenceSec > 6 || (s.fillersLastMin !== null && s.fillersLastMin >= 8) ? "warn" : "ok";
-  const flow: Lamp = s.pace20s === null ? "na" : s.pace20s > pace.max + 40 || s.pace20s < pace.min - 60 ? "warn" : "ok";
-  return { attitude, breaks, flow };
+  const pace = paceState(s.pace20s, goal);
+  return { attitude, breaks, flow: pace === "na" || pace === "ok" ? pace : "warn" };
 }
 
 /** 기기에서 만드는 준비 (밤 준비가 없거나 다리 서버가 없을 때) — 기록·설정에 있는 것만 쓴다 */

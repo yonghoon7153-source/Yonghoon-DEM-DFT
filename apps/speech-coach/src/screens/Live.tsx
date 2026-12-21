@@ -14,7 +14,8 @@ import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
 import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
-import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionMet } from "../lib/habit.ts";
+import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionHow, missionMet } from "../lib/habit.ts";
+import { paceState } from "../lib/pace.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { coach, COACHING, type Cue } from "../data/coaching.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
@@ -95,6 +96,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const persona=research?specialist:{...specialist,...GENERAL[personaId],style:"",questions:generalQuestions(personaId)};
   const plannedMinutes = mission?.minutes ?? talk.minutes;
   const plannedSec = plannedMinutes * 60;
+  const paceGoal = { min: s.paceMin, max: s.paceMax };
   const stage = stageFor(data.habit.affinity).level;
   const prepOutfit = wardrobeFor(stage, forAudience(personaId));
   const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
@@ -325,7 +327,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       if (f) frames.current.push(f);
     }
     const sn = sensor.current;
-    const summary = sn.stop(qaRanges.current);
+    const summary = { ...sn.stop(qaRanges.current), paceGoal };
     sensor.current = null;
     releaseWake();
     attempt.current++;
@@ -444,7 +446,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
               <button className="link to-free" onClick={()=>go({name:"live"})}>자유 연습으로 전환</button>
             </div>
             <h2>{practiceCopy(mission).title}</h2>
-            <p>{mission.how}</p>
+            <p>{missionHow(mission, paceGoal)}</p>
             {tip && <details className="mission-tools">
               <summary>오늘의 미션 팁</summary>
               <ul>{tip.fix.map(line=><li key={line}>{line}</li>)}</ul>
@@ -623,7 +625,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const hasMic = !!sensor.current?.micOk;
   const t = snap?.t ?? sensor.current?.now() ?? 0;
   const mm = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-  const paceState = snap?.pace20s == null ? "na" : snap.pace20s > s.paceMax || snap.pace20s < s.paceMin ? "warn" : "ok";
+  const pace = paceState(snap?.pace20s, paceGoal);
   const mode = manual ? "수동 연습" : !hasMic ? "카메라만" : !hasCamera ? "마이크만" : "카메라와 마이크";
 
   const mascot = !s.mascotHidden && (
@@ -669,7 +671,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           {snap?.interim && <p className="interim">{snap.interim}</p>}
           {!manual && <>
           {(() => {
-            const j = liveJudge(snap, { min: s.paceMin, max: s.paceMax });
+            const j = liveJudge(snap, paceGoal);
             const L = (k: string, v: string) => (
               <li className={v} key={k}>
                 {k} <b>{v === "ok" ? "좋아요" : v === "warn" ? "살펴요" : "—"}</b>
@@ -678,7 +680,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             return <ul className="lamps" aria-label="가벼운 판단">{[L("태도", j.attitude), L("끊김", j.breaks), L("흐름", j.flow)]}</ul>;
           })()}
           <ul className="chips" aria-label="실시간 지표">
-            <li className={paceState}>속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b><small>음절/분</small></li>
+            <li className={pace === "na" || pace === "ok" ? pace : "warn"}>속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b><small>음절/분</small></li>
             <li className={snap?.fillersLastMin == null ? "na" : snap.fillersLastMin >= 6 ? "warn" : "ok"}>군말 <b>{snap?.fillersLastMin ?? "—"}</b><small>/1분</small></li>
             <li className={snap?.facing == null ? "na" : snap.facing ? "ok" : "warn"}>카메라 쪽 <b>{snap?.facing == null ? "—" : snap.facing ? "봄" : "안 봄"}</b></li>
             <li className={snap?.rmsDb == null ? "na" : snap.speaking ? "ok" : ""}>소리 <b>{snap?.rmsDb == null ? "—" : snap.speaking ? "말함" : "조용"}</b></li>

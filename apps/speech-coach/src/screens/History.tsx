@@ -6,7 +6,7 @@ import type { AppApi } from "../App.tsx";
 import { OPENING_BEATS } from "../lib/relationship.ts";
 import LabIcon from "../components/LabIcon.tsx";
 import { currentStreak, stageFor, STAGES, practiceDays, addDays, manualCredit } from "../lib/habit.ts";
-import { fmt } from "../lib/score.ts";
+import { fmt, missingLabel } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
 import ReviewDialog from "../components/ReviewDialog.tsx";
 import type { SessionRecord } from "../lib/types.ts";
@@ -101,7 +101,7 @@ export default function History({ app }: { app: AppApi }) {
             <li key={r.id}>
               <button className="link" onClick={() => go({ name: "report", id: r.id })}>
                 <b>{r.topic && r.topic+" · "}{r.date} <span className="link-more">결과 보기 ›</span></b>
-                <span className="muted small">{Math.floor(r.summary.durationSec / 60)}분 {Math.round(r.summary.durationSec % 60)}초 · 속도 {fmt(r.summary.syllablesPerMin)} · 질문 {r.qa.length}개</span>
+                <span className="muted small">{Math.floor(r.summary.durationSec / 60)}분 {Math.round(r.summary.durationSec % 60)}초 · 속도 {r.summary.syllablesPerMin==null ? missingLabel(r.summary) : fmt(r.summary.syllablesPerMin)} · 질문 {r.qa.length}개</span>
               </button>
               {r.video && <RecordingPlayer media={r.video} />}
               <button

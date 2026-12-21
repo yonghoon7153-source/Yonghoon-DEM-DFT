@@ -1,5 +1,6 @@
 import type { Emotion } from "../lib/types.ts";
 import type { Snapshot } from "../lib/sense.ts";
+import { paceState } from "../lib/pace.ts";
 
 export const COACHING={
  pause:{tip:"D-PAUSE",face:"encourage",text:"천천히 숨을 쉬고, 다음 한 문장만 이어 볼까요?"},
@@ -17,13 +18,14 @@ export function coach(){
  return (sample:Snapshot, goal:number, min:number,max:number, mic:boolean, missing?:string):Cue|null=>{
   const {t,speaking,silenceSec,pace20s:pace,fillersLastMin:count,sttOk}=sample;
   if(t<12 || t-last<30) return null;
+  const speed=paceState(pace,{min,max});
   const closing=t>=goal-Math.min(20,goal*.15);
   const kind=closing ? "close" :
     mic&&!speaking&&silenceSec>=7 ? "pause" :
-    mic&&pace!=null&&pace>max+20 ? "fast" :
+    mic&&speed==="fast" ? "fast" :
     mic&&count!=null&&count>=6 ? "filler" :
     mic&&sttOk&&missing&&t>=goal*.6 ? "keyword" :
-    mic&&speaking&&t>=20&&pace!=null&&pace>=min&&pace<=max&&count!=null&&count<=2 ? "good" : null;
+    mic&&speaking&&t>=20&&speed==="ok"&&count!=null&&count<=2 ? "good" : null;
   if(!kind || (kind!=="close"&&goal-t<=50)) return null;
   const before=seen.get(kind);
   if(before!==undefined && (kind==="close"||kind==="keyword"||t-before<75)) return null;

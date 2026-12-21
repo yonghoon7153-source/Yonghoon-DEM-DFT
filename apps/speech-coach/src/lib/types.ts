@@ -34,6 +34,8 @@ export interface MetricSummary {
   camAvailable: boolean;
   syllablesPerMin: Measured;
   fillersPerMin: Measured;
+  rateCheck?: import("./pace.ts").RateCheck; // 'ok' 가 아니면 측정 부족. 예전 기록에는 없다.
+  paceGoal?: import("./pace.ts").PaceRange; // 이 연습을 채점한 말속도 목표
   fillerCounts: Record<string, number>;
   longPausesPer3Min: Measured;
   meanVolumeDb: Measured;

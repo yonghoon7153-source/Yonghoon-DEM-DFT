@@ -1,4 +1,5 @@
 import { fmt } from "./score.ts";
+import { PACE, paceState, type PaceRange } from "./pace.ts";
 
 // 분석표의 단위와 설명체 지시문을 그대로 읽지 않는다. 점수·판정·원본 팁은 바꾸지 않는다.
 const speech: Record<string, [string, string, string, string]> = {
@@ -14,11 +15,11 @@ const speech: Record<string, [string, string, string, string]> = {
   "Q-LEN": ["답변 시간", "", "초", "결론부터 말하고 근거를 한 가지 덧붙여"],
   "Q-FILLER": ["답변 첫머리의 군말", "", "번", "질문을 받으면 잠깐 쉬고 결론부터 말해"],
 };
-export function spokenMetric(id: string, value: number, casual: boolean) {
+export function spokenMetric(id: string, value: number, casual: boolean, goal: PaceRange = PACE) {
   const item = speech[id];
   if (!item) return null;
   const [title, prefix, unit, tip] = item;
-  const action = id === "D-PACE" && value < 260 ? "짧은 단어끼리는 한 호흡에 이어 말해" : tip;
+  const action = id === "D-PACE" && paceState(value, goal) === "slow" ? "짧은 단어끼리는 한 호흡에 이어 말해" : tip;
   return {
     title,
     value: prefix + fmt(value).replace(/^-/, "마이너스 "),

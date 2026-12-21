@@ -17,7 +17,7 @@ import { ReportFiles } from "../components/DrivePanel.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { dialogueTurn, joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
-import { fmt, itemScore, itemValues } from "../lib/score.ts";
+import { fmt, itemScore, itemValues, missingLabel } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
 import { pickEvents } from "../lib/events.ts";
 import { GENERAL } from "../data/talks.ts";
@@ -30,7 +30,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   const vals = itemValues(rec.summary, rec.qa);
   const parts: Utterance[] = [];
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === rec.missionId);
-  const metric = (id: string, v: number) => spokenMetric(id, v, casual) ??
+  const metric = (id: string, v: number) => spokenMetric(id, v, casual, rec.summary.paceGoal) ??
     { title: critiqueById(id)?.title ?? id, value: fmt(v), unit: critiqueById(id)?.threshold?.unit ?? "", fix: critiqueById(id)?.fix[0] ?? "" };
   // 칭찬 — 근거가 있는 값으로만
   let praised = false;
@@ -44,7 +44,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
     const v = vals[id];
     const last = [...prev].reverse().find((p) => itemValues(p.summary, p.qa)[id] != null);
     const lv = last ? itemValues(last.summary, last.qa)[id] : null;
-    if (v != null && lv != null && (itemScore(id, v) ?? 0) > (itemScore(id, lv) ?? 0)) {
+    if (v != null && lv != null && (itemScore(id, v, rec.summary.paceGoal) ?? 0) > (itemScore(id, lv, last!.summary.paceGoal) ?? 0)) {
       const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, ...metric(id, v), before: metric(id, lv).value } });
       if (u) parts.push(u);
       praised = true;
@@ -75,7 +75,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   return joinLines(parts);
 }
 
-import { unavailable } from "../lib/coachingChoice.ts";
+import { relatedTips, unavailable } from "../lib/coachingChoice.ts";
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
   const { data, update, go, today, reduced, events, playEvent, eventContext } = app;
@@ -195,8 +195,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       </section>}
       <Comparison current={rec} history={data.sessions.slice(0,idx)} />
 
-          {Array.from(new Set((rec.timeline??[]).filter(x=>x.kind==="nudge"&&x.ref).map(x=>x.ref!))).map(id=>
-            <button key={id} className="link" onClick={()=>go({name:"tips",focus:id})}>관련 팁 · {rec.timeline.find(x=>x.kind==="nudge"&&x.ref===id)?.text}</button>)}
+          {relatedTips(rec).map(tip=>
+            <button key={tip.ref} className="link" onClick={()=>go({name:"tips",focus:tip.ref})}>관련 팁 · {tip.text}</button>)}
 
       {fresh && (rec.affinityGained ?? 0) > 0 && (
         <p className="gain">
@@ -253,7 +253,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
                         </button>
                       </th>
                       <td>
-                        {fmt(it.value)} <small>{it.value != null ? c.threshold?.unit : ""}</small>
+                        {it.value == null ? missingLabel(rec.summary, it.id) : fmt(it.value)} <small>{it.value != null ? c.threshold?.unit : ""}</small>
                       </td>
                       <td className={it.score == null ? "na" : it.score >= 100 ? "ok" : it.score >= 60 ? "mid" : "bad"}>{it.score ?? "—"}</td>
                     </tr>
@@ -417,8 +417,10 @@ function Comparison({current,history}:{current:SessionRecord;history:SessionReco
       <tbody>{compareRows.map(([key,label,unit])=>{
         const a=previous?.summary[key],b=current.summary[key];
         const diff=a==null||b==null?null:Math.round((b-a)*10)/10;
+        const rate=key==="syllablesPerMin"||key==="fillersPerMin";
+        const blank=(r:SessionRecord)=>rate&&missingLabel(r.summary)!=="못 잼"?"측정 부족":"미측정";
         return <tr key={key}><th scope="row">{label}<small>{unit}</small></th>
-          <td>{a??(previous?"미측정":"없음")}</td><td>{b??"미측정"}</td>
+          <td>{a??(previous?blank(previous):"없음")}</td><td>{b??blank(current)}</td>
           <td>{diff==null?"—":(diff>0?"+":"")+diff+(key==="keywordHitPct"?"%p":"")}</td></tr>
       })}</tbody>
     </table>

@@ -4,6 +4,7 @@
 // 못 하는 것: 알림을 보내지 않는다 (P0 는 푸시 없음 · 앱을 열었을 때만 계산).
 
 import type { SessionRecord } from "./types.ts";
+import { PACE, type PaceRange } from "./pace.ts";
 import { itemScore, itemValues } from "./score.ts";
 
 export interface Stage {
@@ -240,10 +241,10 @@ function improved(r: SessionRecord, recent: SessionRecord[]): boolean {
   if (!r.missionId) return false;
   const id = MISSIONS.find((m) => m.id === r.missionId)?.critique;
   if (!id) return false;
-  const now = itemScore(id, itemValues(r.summary, r.qa)[id] ?? null);
+  const now = itemScore(id, itemValues(r.summary, r.qa)[id] ?? null, r.summary.paceGoal);
   const past = recent
     .slice(-5)
-    .map((x) => itemScore(id, itemValues(x.summary, x.qa)[id] ?? null))
+    .map((x) => itemScore(id, itemValues(x.summary, x.qa)[id] ?? null, x.summary.paceGoal))
     .filter((v): v is number => v !== null)
     .sort((a, b) => a - b);
   if (now === null || past.length === 0) return false;
@@ -260,10 +261,14 @@ export interface Mission {
   audience: boolean; // 청중 미션 (질문 답하기)
 }
 
+const paceHow = (goal: PaceRange) => `숫자 앞에서 한 박자 쉬기. 목표: 분당 ${goal.min}–${goal.max}음절.`;
+/** 미션 설명. 말속도 목표는 설정에서 바꾼 값으로 보여 준다. */
+export const missionHow = (m: Mission, goal: PaceRange) => m.id === "m-pace" ? paceHow(goal) : m.how;
+
 export const MISSIONS: Mission[] = [
   { id: "m-filler", critique: "D-FILLER", title: "오늘은 군말 줄이기 하나만", how: "3분 동안 '음·어·이제' 대신 입을 닫고 쉬어 보기. 목표: 분당 4번 이하.", minutes: 3, audience: false },
   { id: "m-gaze", critique: "N-GAZE", title: "오늘은 카메라 쪽 보기 하나만", how: "문장을 시작할 때마다 카메라(맨 뒷줄 청중)를 보기. 목표: 60% 이상.", minutes: 3, audience: false },
-  { id: "m-pace", critique: "D-PACE", title: "오늘은 말 속도 하나만", how: "숫자 앞에서 한 박자 쉬기. 목표: 분당 260–340 음절.", minutes: 3, audience: false },
+  { id: "m-pace", critique: "D-PACE", title: "오늘은 말 속도 하나만", how: paceHow(PACE), minutes: 3, audience: false },
   { id: "m-mono", critique: "D-MONO", title: "오늘은 강조 낱말 하나만", how: "장마다 낱말 하나를 높고 느리게. 목표: 높낮이 변화 2반음 이상.", minutes: 3, audience: false },
   { id: "m-hook", critique: "C-HOOK", title: "오늘은 첫 1분 결론 하나만", how: "'오늘 보여드릴 것은 한 가지입니다'로 시작해 결론을 먼저.", minutes: 2, audience: false },
   { id: "m-pause", critique: "D-PAUSE", title: "오늘은 막힘 없이 잇기 하나만", how: "막히면 그 장의 한 줄 요약을 말하고 넘어가기. 목표: 긴 멈춤 3분에 1번 이하.", minutes: 3, audience: false },
@@ -300,7 +305,7 @@ export function pickMission(sessions: SessionRecord[], today: string, pendingCom
   let bestScore = Infinity;
   for (const m of pool) {
     const scores = recent
-      .map((r) => itemScore(m.critique, itemValues(r.summary, r.qa)[m.critique] ?? null))
+      .map((r) => itemScore(m.critique, itemValues(r.summary, r.qa)[m.critique] ?? null, r.summary.paceGoal))
       .filter((v): v is number => v !== null);
     if (!scores.length) continue;
     const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
@@ -325,5 +330,5 @@ function hash(s: string): number {
 export function missionMet(m: Mission, r: SessionRecord): boolean {
   if (m.id === "m-comeback") return r.summary.durationSec >= RULES.minPracticeSec && r.qa.length >= 1;
   if (m.audience && r.qa.length < (m.id === "m-qa" ? 2 : 1)) return false;
-  return itemScore(m.critique, itemValues(r.summary, r.qa)[m.critique] ?? null) === 100;
+  return itemScore(m.critique, itemValues(r.summary, r.qa)[m.critique] ?? null, r.summary.paceGoal) === 100;
 }

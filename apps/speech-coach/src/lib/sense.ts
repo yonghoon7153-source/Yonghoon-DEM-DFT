@@ -8,6 +8,7 @@ import type { MetricSummary, TimelineEvent } from "./types.ts";
 
 import { acquireMedia, createAudioContext, live, stopTracks } from "./media.ts";
 import { beginRecording, type Recorder } from "./recording.ts";
+import { PACE, speechRate } from "./pace.ts";
 export { mediaErrorMessage } from "./media.ts";
 
 export const FILLERS = ["음", "어", "아", "저", "그", "이제", "약간", "뭐", "그러니까", "막", "좀"];
@@ -35,9 +36,19 @@ export function reliable(value:unknown){
 
 interface Seg {
   trusted:boolean;
-  t: number; // 시작 기준 초
+  t: number; // 받아쓴 글자가 도착한 때 (시작 기준 초)
+  at: number; // 이 토막을 말한 가운데 때. 글자는 말보다 늦게 와서 답변 구간은 이 값으로 가른다.
+  spokenSec: number; // 이 토막을 말한 시간. 글자와 같이 넣고 같이 뺀다.
   text: string;
 }
+const spokenOf = (segs: { spokenSec: number }[]) => segs.reduce((sum, s) => sum + s.spokenSec, 0);
+/** 말한 시간의 절반이 지난 때. 말소리로 잡힌 게 없으면 글자가 도착한 때를 쓴다. */
+function middleOf(ticks: { t: number; spokenSec: number }[], arrived: number) {
+  let left = spokenOf(ticks) / 2;
+  for (const tick of ticks) if ((left -= tick.spokenSec) <= 0) return tick.t;
+  return arrived;
+}
+const total = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
 
 export interface Snapshot {
   uncertain?:boolean;
@@ -109,6 +120,8 @@ export class Sensor {
   private volSum = 0;
   private volN = 0;
   private speakingSec = 0;
+  private lastTick = 0;
+  private unheard: { t: number; spokenSec: number }[] = []; // 말했지만 아직 글자로 오지 않은 구간
   private recentLevels: number[] = [];
   private silenceStart: number | null = null;
   private longPauses = 0;
@@ -220,6 +233,7 @@ export class Sensor {
     this.everStarted = true;
     this.recentLevels.length = 0; // 재연결하면 다른 마이크일 수 있다.
     this.activeSince = performance.now();
+    this.lastTick = this.elapsed;
     this.interim = "";
     this.sttOk = false;
     if (this.camOk && this.opts.video) this.attachPreview(this.opts.video);
@@ -314,8 +328,11 @@ export class Sensor {
       let interim = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
-        if (res.isFinal) this.segs.push({ t: this.now(), text: res[0].transcript.trim(), trusted:reliable(res[0].confidence) });
-        else interim += res[0].transcript;
+        if (res.isFinal) {
+          const t = this.now();
+          const spoken = this.unheard.splice(0);
+          this.segs.push({ t, at: middleOf(spoken, t), spokenSec: spokenOf(spoken), text: res[0].transcript.trim(), trusted:reliable(res[0].confidence) });
+        } else interim += res[0].transcript;
       }
       this.interim = interim;
       this.sttOk = true;
@@ -386,12 +403,16 @@ export class Sensor {
     this.vision = this.lastFace = null;
     this.visuals.resetMovement();
     this.silenceStart = null;
+    this.unheard.length = 0; // 멈추면 이 말의 글자는 오지 않는다.
     this.micOk = this.camOk = false;
   }
 
   private tick() {
     if (!this.running) return;
     const t = this.now();
+    // 느린 기기는 타이머가 밀린다. 횟수 대신 실제로 지난 시간을 더한다.
+    const dt = Math.min(0.5, Math.max(0, t - this.lastTick));
+    this.lastTick = t;
     let rmsDb: number | null = null;
     let level = 0;
     let speaking = false;
@@ -423,7 +444,8 @@ export class Sensor {
       speaking = rmsDb > th;
       level = Math.max(0, Math.min(1, (rmsDb - th) / 25));
       if (speaking) {
-        this.speakingSec += 0.1;
+        this.speakingSec += dt;
+        this.unheard.push({ t, spokenSec: dt });
         this.volSum += rmsDb;
         this.volN++;
         if (this.silenceStart !== null && t - this.silenceStart >= 2.5 && this.speakingSec > 3) {
@@ -437,11 +459,15 @@ export class Sensor {
         }
       } else if (this.silenceStart === null) this.silenceStart = t;
     }
-    const recent = this.segs.filter((x) => x.t > t - 20);
+    const recent = this.segs.filter((x) => x.t > t - PACE.windowSec);
     const uncertain=this.segs.some(x=>!x.trusted && x.t>t-60);
-    const pace20s = !uncertain && recent.length && this.sttOk && t > 10 ? (countSyllables(recent.map((x) => x.text).join(" ")) / Math.min(20, t)) * 60 : null;
+    const rate = !uncertain && this.sttOk && t > PACE.warmupSec ? speechRate({
+      syllables: countSyllables(recent.map((x) => x.text).join(" ")),
+      spokenSec: spokenOf(recent), totalSec: Math.min(PACE.windowSec, t),
+    }) : null;
+    const pace20s = rate?.pace ?? null;
     const lastMin = this.segs.filter((x) => x.t > t - 60).map((x) => x.text).join(" ");
-    const fillersLastMin = this.sttOk && !uncertain && lastMin ? Object.values(countFillers(lastMin)).reduce((a, b) => a + b, 0) : null;
+    const fillersLastMin = this.sttOk && !uncertain && lastMin ? total(countFillers(lastMin)) : null;
     this.opts.onTick({
       t,
       rmsDb,
@@ -459,7 +485,7 @@ export class Sensor {
 
   /** from 초 이후 받아쓰기 */
   textSince(from: number): { text: string; first5s: string; trusted:boolean } {
-    const xs = this.segs.filter((s) => s.t >= from);
+    const xs = this.segs.filter((s) => s.at >= from);
     return { text: xs.map((s) => s.text).join(" "), trusted: xs.every(x=>x.trusted), first5s: xs.filter((s) => s.t < from + 7).map((s) => s.text).join(" ") };
   }
 
@@ -494,17 +520,16 @@ export class Sensor {
     return this.clips[0] ?? Promise.resolve(null);
   }
 
-  stop(excludeFrom?: { from: number; to: number }[]): MetricSummary {
+  /** answers = 질문에 답한 구간. 발표 지표에서는 그 구간의 글자와 말한 시간을 같이 뺀다. */
+  stop(answers: { from: number; to: number }[] = []): MetricSummary {
     if (this.result) return this.result;
     this.stopped = true;
     this.disconnect();
     const dur = this.elapsed;
     const visual = this.visualSummary();
-    const talkSegs = this.segs.filter((s) => !(excludeFrom ?? []).some((r) => s.t >= r.from && s.t <= r.to));
+    const talkSegs = this.segs.filter((s) => !answers.some((r) => s.at >= r.from && s.at <= r.to));
     const text = talkSegs.map((s) => s.text).join(" ");
-    const speakMin = Math.max(this.speakingSec, 1) / 60;
     const fillerCounts = countFillers(text);
-    const fillers = Object.values(fillerCounts).reduce((a, b) => a + b, 0);
     const lower = text.toLowerCase();
     const kws = this.opts.keywords.filter(Boolean);
     const hits = kws.filter((k) => lower.includes(k.toLowerCase()));
@@ -514,7 +539,10 @@ export class Sensor {
     const std = Math.sqrt(semis.reduce((a, b) => a + (b - mean) ** 2, 0) / (semis.length || 1));
     const uncertain=talkSegs.some(s=>!s.trusted);
     const stt = text.length > 0 && !uncertain;
-    const timedSpeech = stt && this.speakingSec >= 1;
+    const rate = stt && this.analyserWorked ? speechRate({
+      syllables: countSyllables(text), fillers: total(fillerCounts), spokenSec: spokenOf(talkSegs),
+      totalSec: dur - answers.reduce((sum, r) => sum + Math.max(0, r.to - r.from), 0),
+    }) : null;
     return (this.result = {
       durationSec: Math.round(dur),
       speakingSec: Math.round(this.speakingSec),
@@ -522,8 +550,9 @@ export class Sensor {
       micAvailable: this.hadAudio,
       volumeAvailable: this.analyserWorked,
       camAvailable: visual.samples > 0,
-      syllablesPerMin: timedSpeech ? Math.round(countSyllables(text) / speakMin) : null,
-      fillersPerMin: timedSpeech ? +(fillers / speakMin).toFixed(1) : null,
+      syllablesPerMin: rate?.pace == null ? null : Math.round(rate.pace),
+      fillersPerMin: rate?.fillers == null ? null : +rate.fillers.toFixed(1),
+      ...(rate ? { rateCheck: rate.check } : {}),
       fillerCounts,
       longPausesPer3Min: this.micElapsed > 20 && this.speakingSec > 3 ? +((this.longPauses / this.micElapsed) * 180).toFixed(1) : null,
       meanVolumeDb: this.volN ? +(this.volSum / this.volN).toFixed(1) : null,

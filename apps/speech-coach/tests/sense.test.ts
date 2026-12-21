@@ -166,3 +166,101 @@ test("20초 넘게 배경 소리만 있으면 긴 멈춤을 0회로 채점하지
   assert.equal(rec.longPausesPer3Min, null);
   assert.equal(rec.meanVolumeDb, null);
 });
+
+// 말하는 구간마다 소리와 받아쓴 글자를 넣는다. 글자는 말이 끝나고 lag초 뒤에 온다.
+type Said = { from: number; to: number; text: string; lag?: number };
+async function rehearse(t: import("node:test").TestContext, seconds: number, said: Said[], o: { step?: number; noise?: number[]; quiet?: boolean; pauseAt?: number } = {}) {
+  const step = o.step ?? 0.1;
+  const sn = sensor(() => stream);
+  const ticks: import("../src/lib/sense.ts").Snapshot[] = [];
+  (sn as any).opts.onTick = (s: typeof ticks[number]) => ticks.push(s);
+  let ms = 0, db = -70, heard: any;
+  t.mock.method(performance, "now", () => ms);
+  env.window.SpeechRecognition = class { start() { heard = this; } stop() {} };
+  env.AudioContext.prototype.createAnalyser = () => ({
+    getFloatTimeDomainData(buf: Float32Array) { buf.fill(10 ** (db / 20)); },
+  });
+  assert.equal((await sn.start()).status, "audioOnly");
+  const late = said.map(x => ({ at: x.to + (x.lag ?? 0.8), text: x.text })).sort((a, b) => a.at - b.at);
+  for (let i = 1; i * step <= seconds + 1e-9; i++) {
+    const now = i * step;
+    ms = now * 1000;
+    if (o.pauseAt !== undefined && Math.abs(now - o.pauseAt) < step / 2) {
+      sn.disconnect(); // 멈춘 뒤에는 그 말의 글자가 오지 않는다.
+      late.splice(0, late.findIndex(x => x.at > now + 5));
+      assert.equal((await sn.start()).status, "audioOnly");
+    }
+    // 말하는 중에도 음절 사이에는 소리가 잠깐 끊긴다. 배경 소리 추정이 이 틈을 쓴다.
+    const talking = said.some(x => now > x.from + 1e-9 && now <= x.to + 1e-9) && i % 8 !== 0;
+    const bump = (o.noise ?? []).some(n => Math.abs(now - n) < step / 2);
+    db = !o.quiet && (talking || bump) ? -30 : -70;
+    for (const tick of tickers) tick();
+    while (late.length && late[0].at <= now) {
+      const r: any = [{ transcript: late.shift()!.text, confidence: 0.9 }];
+      r.isFinal = true;
+      heard.onresult({ resultIndex: 0, results: [r] });
+    }
+  }
+  return { sn, ticks };
+}
+const words = (n: number) => "가".repeat(n);
+// 4초 말하고 1초 쉬기를 되풀이한다.
+const talk = (from: number, to: number, perSentence: number) =>
+  Array.from({ length: Math.floor((to - from) / 5) }, (_, i) => ({ from: from + i * 5, to: from + i * 5 + 4, text: words(perSentence) }));
+
+test("질문에 답한 구간은 글자와 말한 시간을 같이 빼서 발표 빠르기가 그대로다", async t => {
+  const speech = talk(0, 120, 18);
+  const alone = (await rehearse(t, 120, speech)).sn.stop();
+  assert.equal(alone.rateCheck, "ok");
+  assert.ok(alone.syllablesPerMin! > 260 && alone.syllablesPerMin! < 340, String(alone.syllablesPerMin));
+  // 답은 느리게, 군말을 섞어 말한다.
+  const answer = talk(121, 181, 8).map(x => ({ ...x, text: "음 " + x.text }));
+  const both = (await rehearse(t, 181, [...speech, ...answer])).sn.stop([{ from: 120.4, to: 181 }]);
+  assert.ok(Math.abs(both.syllablesPerMin! - alone.syllablesPerMin!) <= 6, both.syllablesPerMin + " / " + alone.syllablesPerMin);
+  assert.equal(both.fillersPerMin, 0);
+  assert.ok(both.speakingSec > alone.speakingSec + 40); // 말한 시간 표시는 답변까지 포함한다.
+});
+
+test("말보다 늦게 온 글자와 질문 직전의 잡음도 제 구간에 들어간다", async t => {
+  const speech = talk(0, 60, 18); // 마지막 발표 문장은 55–59초, 글자는 59.8초에 온다.
+  for (const [asked, noise] of [[59.5, []], [61.5, [60.6]]] as const) {
+    const { sn } = await rehearse(t, 90, [...speech, { from: 66, to: 76, text: "음 답변입니다", lag: 3 }], { noise: [...noise] });
+    assert.equal(sn.textSince(asked).text, "음 답변입니다");
+    const rec = sn.stop([{ from: asked, to: 77 }]); // 답의 글자는 답변 끝(77초)보다 늦은 79초에 온다.
+    assert.equal(rec.fillersPerMin, 0);
+    assert.ok(rec.syllablesPerMin! > 260 && rec.syllablesPerMin! < 340, String(rec.syllablesPerMin));
+  }
+});
+
+test("답변이 길거나 말하다 멈춰도 발표 빠르기는 남은 글자와 그 말한 시간으로만 잰다", async t => {
+  // 발표 40초 중 8초를 말하고 100초 동안 답을 생각한다. 10%는 답변을 뺀 발표 시간으로 본다.
+  const pondering = (await rehearse(t, 140, talk(0, 10, 18))).sn.stop([{ from: 40, to: 140 }]);
+  assert.equal(pondering.rateCheck, "ok");
+  // 10–14초에 말한 문장은 글자가 오기 전에 멈춰서 사라진다. 그 시간도 같이 빠져야 느려지지 않는다.
+  const steady = (await rehearse(t, 60, talk(0, 60, 18))).sn.stop();
+  const cut = (await rehearse(t, 60, talk(0, 60, 18), { pauseAt: 14.2 })).sn.stop();
+  assert.ok(Math.abs(cut.syllablesPerMin! - steady.syllablesPerMin!) <= 4, cut.syllablesPerMin + " / " + steady.syllablesPerMin);
+});
+
+test("말한 시간이 10%보다 짧거나 분당 600음절을 넘으면 숫자 대신 측정 부족으로 둔다", async t => {
+  // 1분 45초 중 3초만 말소리로 잡히고 글자는 다 온 경우. 예전에는 분당 약 7천 음절로 남았다.
+  const short = (await rehearse(t, 105, [{ from: 1, to: 4, text: words(350) }])).sn.stop();
+  assert.deepEqual([short.rateCheck, short.syllablesPerMin, short.fillersPerMin], ["short", null, null]);
+  const over = (await rehearse(t, 60, [{ from: 1, to: 21, text: words(300) }])).sn.stop();
+  assert.deepEqual([over.rateCheck, over.syllablesPerMin, over.fillersPerMin], ["over", null, null]);
+  const quiet = (await rehearse(t, 60, talk(0, 60, 18), { quiet: true })).sn.stop();
+  assert.deepEqual([quiet.rateCheck, quiet.syllablesPerMin], ["short", null]);
+  const none = (await rehearse(t, 60, [])).sn.stop();
+  assert.equal("rateCheck" in none, false); // 받아쓴 말이 없으면 부족이 아니라 미측정이다.
+});
+
+test("연습 중 값과 결과가 같은 식을 쓰고, 타이머가 밀려도 빠르기가 부풀지 않는다", async t => {
+  for (const step of [0.1, 0.25]) {
+    const { sn, ticks } = await rehearse(t, 100, talk(0, 100, 18), { step });
+    const live = ticks.filter(s => s.t > 30 && s.pace20s !== null).map(s => s.pace20s!);
+    const rec = sn.stop();
+    assert.ok(live.length > 200);
+    assert.ok(live.every(v => Math.abs(v - rec.syllablesPerMin!) < 25), step + ": " + Math.min(...live) + "–" + Math.max(...live) + " / " + rec.syllablesPerMin);
+    assert.ok(rec.speakingSec > 60 && rec.speakingSec < 82, String(rec.speakingSec));
+  }
+});

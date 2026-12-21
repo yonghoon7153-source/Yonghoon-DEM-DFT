@@ -4,6 +4,8 @@ import { LIVE_SIZES, toOutfit, type Outfit } from "./mascotKeys.ts";
 import { onPages } from "./deployment.ts";
 import type { SessionRecord } from "./types.ts";
 import { initialHabit, type HabitState } from "./habit.ts";
+import { PACE } from "./pace.ts";
+import { recheckRates } from "./score.ts";
 
 export interface Settings {
   name: string;
@@ -38,8 +40,8 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   name: onPages ? "발표자" : "용훈",
-  paceMin: 260,
-  paceMax: 340,
+  paceMin: PACE.min,
+  paceMax: PACE.max,
   useStt: false,
   useCamera: false,
   sendFrames: false,
@@ -116,6 +118,7 @@ export function load(): AppData {
     if (!raw) return base;
     const d = JSON.parse(raw);
     return { ...base, ...d,
+      sessions: Array.isArray(d.sessions) ? d.sessions.map(recheckRates) : [],
       eventQueue: Array.isArray(d.eventQueue) ? d.eventQueue.filter((v: {id?:string; queuedAt?:string}) =>
         v && typeof v.id === "string" && typeof v.queuedAt === "string") : [],
       settings: mergeSettings(d.settings), habit: { ...initialHabit(), ...(d.habit ?? {}) } };
