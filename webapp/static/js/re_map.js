@@ -161,7 +161,19 @@
       const ring = polys[i];
       for (let j = 0; j < ring.length; j++) {
         const pt = proj(ring[j][0], ring[j][1]);
-        d += (j === 0 ? "M" : "L") + pt[0].toFixed(1) + "," + pt[1].toFixed(1);
+        d += (j === 0 ? "M" : "L") + pt[0].toFixed(2) + "," + pt[1].toFixed(2);
+      }
+      d += "Z";
+    }
+    return d;
+  }
+
+  function svgPolysToD(svgPolys) {
+    let d = "";
+    for (let i = 0; i < svgPolys.length; i++) {
+      const ring = svgPolys[i];
+      for (let j = 0; j < ring.length; j++) {
+        d += (j === 0 ? "M" : "L") + ring[j][0].toFixed(2) + "," + ring[j][1].toFixed(2);
       }
       d += "Z";
     }
@@ -309,10 +321,13 @@
     return out;
   }
 
-  /** P1-03: 라벨 전체 글리프 폭(7×3=21개 표본점)이 자기 폴리곤 내부에 엄격히 포함되는지 검사 */
-  function rectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys) {
+  /** P1-03 + P2-A: 전체 글리프 폭 + 개별 글자별 좌·중·우 표본점 + 경계 안전 여백이 자기 폴리곤 내부에 엄격히 포함되는지 검사 */
+  function rectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys, txt, zoomK) {
     if (!polys || !polys.length) return true;
-    const halfW = wWorld * 0.52;
+    const minClear = Math.max(1.2 / Math.max(0.5, zoomK || 1), fsWorld * 0.10);
+    const minClearSq = minClear * minClear;
+    const ys = [wyBaseline - fsWorld * 0.90, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.16];
+    const halfW = wWorld * 0.54;
     const xs = [
       wx - halfW,
       wx - halfW * 0.66,
@@ -322,10 +337,41 @@
       wx + halfW * 0.66,
       wx + halfW,
     ];
-    const ys = [wyBaseline - fsWorld * 0.88, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.12];
     for (let yi = 0; yi < ys.length; yi++) {
       for (let xi = 0; xi < xs.length; xi++) {
         if (!pipPolys(xs[xi], ys[yi], polys)) return false;
+      }
+    }
+    if (txt) {
+      const chars = Array.from(String(txt));
+      const advs = chars.map((ch) => {
+        const c = ch.charCodeAt(0);
+        return c > 0x2e80 ? fsWorld * 1.04 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.68;
+      });
+      let totW = 0;
+      for (let i = 0; i < advs.length; i++) totW += advs[i];
+      let curX = wx - totW / 2;
+      const midY = wyBaseline - fsWorld * 0.44;
+      for (let i = 0; i < chars.length; i++) {
+        const cw = advs[i];
+        const ch = chars[i];
+        const leftX = curX + cw * 0.04;
+        const midX = curX + cw * 0.5;
+        const rightX = curX + cw * 0.96;
+        curX += cw;
+        if (!ch.trim()) continue;
+        for (let yi = 0; yi < ys.length; yi++) {
+          if (!pipPolys(leftX, ys[yi], polys) || !pipPolys(midX, ys[yi], polys) || !pipPolys(rightX, ys[yi], polys)) {
+            return false;
+          }
+        }
+        if (
+          minEdgeDistSq(leftX, midY, polys) < minClearSq ||
+          minEdgeDistSq(midX, midY, polys) < minClearSq ||
+          minEdgeDistSq(rightX, midY, polys) < minClearSq
+        ) {
+          return false;
+        }
       }
     }
     return true;
@@ -350,53 +396,72 @@
     return { minX: 0, maxX: vbW, minY: 0, maxY: vbH };
   }
 
-  function segIntersectsRect(x1, y1, x2, y2, r) {
-    let t0 = 0, t1 = 1;
-    const dx = x2 - x1, dy = y2 - y1;
-    const p = [-dx, dx, -dy, dy];
-    const q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
-    for (let i = 0; i < 4; i++) {
-      if (Math.abs(p[i]) < 1e-12) {
-        if (q[i] < 0) return false;
-      } else {
-        const t = q[i] / p[i];
-        if (p[i] < 0) {
-          if (t > t1) return false;
-          if (t > t0) t0 = t;
-        } else {
-          if (t < t0) return false;
-          if (t < t1) t1 = t;
-        }
+  /** P1-A: Sutherland-Hodgman 사각형 클리핑으로 실제 채움 교차 면적 > 0 여부 정밀 판정 */
+  function clipRingAgainstEdge(pts, isInside, intersect) {
+    const out = [];
+    const n = pts.length;
+    if (!n) return out;
+    let prev = pts[n - 1];
+    let prevIn = isInside(prev);
+    for (let i = 0; i < n; i++) {
+      const cur = pts[i];
+      const curIn = isInside(cur);
+      if (curIn) {
+        if (!prevIn) out.push(intersect(prev, cur));
+        out.push(cur);
+      } else if (prevIn) {
+        out.push(intersect(prev, cur));
       }
+      prev = cur;
+      prevIn = curIn;
     }
-    return t0 <= t1;
+    return out;
+  }
+
+  function clippedRingArea(ring, r) {
+    if (!ring || ring.length < 3) return 0;
+    let pts = ring;
+    if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) {
+      pts = pts.slice(0, -1);
+    }
+    if (pts.length < 3) return 0;
+    pts = clipRingAgainstEdge(pts, (p) => p[0] >= r.minX, (a, b) => {
+      const t = (r.minX - a[0]) / (b[0] - a[0] || 1e-18);
+      return [r.minX, a[1] + t * (b[1] - a[1])];
+    });
+    if (pts.length < 3) return 0;
+    pts = clipRingAgainstEdge(pts, (p) => p[0] <= r.maxX, (a, b) => {
+      const t = (r.maxX - a[0]) / (b[0] - a[0] || 1e-18);
+      return [r.maxX, a[1] + t * (b[1] - a[1])];
+    });
+    if (pts.length < 3) return 0;
+    pts = clipRingAgainstEdge(pts, (p) => p[1] >= r.minY, (a, b) => {
+      const t = (r.minY - a[1]) / (b[1] - a[1] || 1e-18);
+      return [a[0] + t * (b[0] - a[0]), r.minY];
+    });
+    if (pts.length < 3) return 0;
+    pts = clipRingAgainstEdge(pts, (p) => p[1] <= r.maxY, (a, b) => {
+      const t = (r.maxY - a[1]) / (b[1] - a[1] || 1e-18);
+      return [a[0] + t * (b[0] - a[0]), r.maxY];
+    });
+    if (pts.length < 3) return 0;
+    let area2 = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const nxt = pts[(i + 1) % pts.length];
+      area2 += pts[i][0] * nxt[1] - nxt[0] * pts[i][1];
+    }
+    return Math.abs(area2) * 0.5;
   }
 
   function polysIntersectRect(polys, bbox, r) {
     if (!polys || !polys.length) return false;
-    if (bbox && (bbox.maxX < r.minX || bbox.minX > r.maxX || bbox.maxY < r.minY || bbox.minY > r.maxY)) {
+    if (bbox && (bbox.maxX <= r.minX || bbox.minX >= r.maxX || bbox.maxY <= r.minY || bbox.minY >= r.maxY)) {
       return false;
     }
+    let totalArea = 0;
     for (let pi = 0; pi < polys.length; pi++) {
-      const ring = polys[pi];
-      for (let i = 0; i < ring.length; i++) {
-        const pt = ring[i];
-        if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
-      }
-    }
-    if (
-      pipPolys(r.minX, r.minY, polys) ||
-      pipPolys(r.maxX, r.minY, polys) ||
-      pipPolys(r.minX, r.maxY, polys) ||
-      pipPolys(r.maxX, r.maxY, polys)
-    ) {
-      return true;
-    }
-    for (let pi = 0; pi < polys.length; pi++) {
-      const ring = polys[pi];
-      for (let i = 0; i < ring.length - 1; i++) {
-        if (segIntersectsRect(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
-      }
+      totalArea += clippedRingArea(polys[pi], r);
+      if (totalArea > 1e-6) return true;
     }
     return false;
   }
@@ -587,10 +652,10 @@
     const bw = Math.max(10, Math.abs(p2[0] - p1[0]));
     const bh = Math.max(10, Math.abs(p2[1] - p1[1]));
     const narrow = window.innerWidth <= 640;
-    const insL = narrow ? 16 : 24;
-    const insR = narrow ? 48 : 132;
-    const insT = narrow ? 18 : 26;
-    const insB = narrow ? 62 : 84;
+    const insL = narrow ? 14 : 22;
+    const insR = narrow ? 14 : 22;
+    const insT = narrow ? 16 : 22;
+    const insB = narrow ? 16 : 22;
     const availW = STAGE_W - insL - insR;
     const availH = STAGE_H - insT - insB;
     const pad = padRatio || 0.9;
@@ -623,7 +688,10 @@
   }
 
   function toScreenPt(mx, my) {
-    return [mx * state.k + state.tx, my * state.k + state.ty];
+    const rK = Number(state.k.toFixed(3));
+    const rTx = Number(state.tx.toFixed(2));
+    const rTy = Number(state.ty.toFixed(2));
+    return [mx * rK + rTx, my * rK + rTy];
   }
 
   function announceMap(msg) {
@@ -633,7 +701,10 @@
 
   function applyTransform() {
     if (!gViewport) return;
-    gViewport.setAttribute("transform", `translate(${state.tx.toFixed(1)},${state.ty.toFixed(1)}) scale(${state.k.toFixed(3)})`);
+    const rTx = Number(state.tx.toFixed(2));
+    const rTy = Number(state.ty.toFixed(2));
+    const rK = Number(state.k.toFixed(3));
+    gViewport.setAttribute("transform", `translate(${rTx.toFixed(2)},${rTy.toFixed(2)}) scale(${rK.toFixed(3)})`);
     const zLbl = document.getElementById("re-zoom-level");
     if (zLbl) zLbl.textContent = `${state.k.toFixed(1)}×`;
     updateProgressiveDetails();
@@ -650,18 +721,22 @@
   }
 
   function updateProgressiveDetails() {
-    const k = state.k;
-    // P1-02 + P1-09: preserveAspectRatio="xMidYMid meet" 실제 축척 및 실제 가시 영역(visRect) 역산!
+    const k = Number(state.k.toFixed(3));
+    const txR = Number(state.tx.toFixed(2));
+    const tyR = Number(state.ty.toFixed(2));
+    // P1-02 + P1-09 + P1-A: 실제 SVG transform 반올림 좌표와 동일한 정밀도로 가시 영역(visRect/worldVisRect) 계산!
     const svgNode = document.getElementById("re-map-svg");
+    const mapStageNode = document.getElementById("re-map-stage");
     const pxRatio = getSvgRenderScale(svgNode, STAGE_W, STAGE_H);
     const invPx = 1 / pxRatio;
     const visRect = getVisibleViewBoxRect(svgNode, STAGE_W, STAGE_H);
     const worldVisRect = {
-      minX: (visRect.minX - state.tx) / k,
-      maxX: (visRect.maxX - state.tx) / k,
-      minY: (visRect.minY - state.ty) / k,
-      maxY: (visRect.maxY - state.ty) / k,
+      minX: (visRect.minX - txR) / k,
+      maxX: (visRect.maxX - txR) / k,
+      minY: (visRect.minY - tyR) / k,
+      maxY: (visRect.maxY - tyR) / k,
     };
+    let focusedLostToOffscreen = false;
     const fontBoost = getFontBoost();
     const isNarrow = typeof window !== "undefined" && window.innerWidth <= 640;
     const denseFactor = k <= 2.2
@@ -686,7 +761,7 @@
         const kb = p.getAttribute("data-kb");
         const visibleBySido = s === "서울" ? showSeoul : showGg;
         p.style.display = visibleBySido ? "" : "none";
-        // P1-09: 실제 가시 화면(worldVisRect)과 폴리곤 정밀 교차 검사 → 화면 밖 Tab 0건 & 화면 안 누락 0건!
+        // P1-A (WCAG 2.4.11): 실제 렌더링 경로·반올림 변환 기준 채움 영역 교차 면적 > 0 일 때만 포커스 허용!
         let inViewport = visibleBySido;
         if (visibleBySido && kb && state.regionSvgGeom && state.regionSvgGeom[kb]) {
           const geom = state.regionSvgGeom[kb];
@@ -694,7 +769,10 @@
         }
         p.setAttribute("tabindex", inViewport ? "0" : "-1");
         if (inViewport) p.removeAttribute("aria-hidden");
-        else p.setAttribute("aria-hidden", "true");
+        else {
+          p.setAttribute("aria-hidden", "true");
+          if (document.activeElement === p) focusedLostToOffscreen = true;
+        }
       });
     }
     if (gRegulation) {
@@ -978,10 +1056,10 @@
               const dy = nList[ni][1];
               const wx = bx + dx / k;
               const wy = by + dy / k;
-              // P1-03: 라벨 전체 글리프 폭(7×3 표본점)이 자기 행정구역 폴리곤 안에 엄격히 들어올 때만 배치!
+              // P1-03 + P2-A: 라벨 전체 글리프 폭 + 개별 글자별 경계 안전 여백이 자기 행정구역 폴리곤 안에 엄격히 들어올 때만 배치!
               if (ownPolys) {
-                if (!rectInsidePolys(wx, wy, nameWWorld, fsNameWorld, ownPolys)) continue;
-                if (withV && !rectInsidePolys(wx, wy + (valDyLocal * regScale) / k, valWWorld, fsValWorld, ownPolys)) continue;
+                if (!rectInsidePolys(wx, wy, nameWWorld, fsNameWorld, ownPolys, nameTxt, k)) continue;
+                if (withV && !rectInsidePolys(wx, wy + (valDyLocal * regScale) / k, valWWorld, fsValWorld, ownPolys, valTxt, k)) continue;
               }
               const sx = asx + dx;
               const sy = asy + dy;
@@ -1071,6 +1149,7 @@
         lg.style.display = "none";
         lg.setAttribute("tabindex", "-1");
         lg.setAttribute("aria-hidden", "true");
+        if (document.activeElement === lg) focusedLostToOffscreen = true;
       };
       if (state.layers.landmarks) {
         const lmScale = ((subCssPx + 0.5) * invPx) / 12;
@@ -1293,6 +1372,12 @@
         t.setAttribute("text-anchor", chosen.anchor);
         t.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${(stScale / k).toFixed(4)})`);
       });
+    }
+    // P1-A: 현재 포커스된 지역/랜드마크가 팬·줌으로 화면 밖으로 이동하면 즉시 가시 지도 컨테이너로 포커스 이전!
+    if (focusedLostToOffscreen && mapStageNode && typeof mapStageNode.focus === "function") {
+      try { mapStageNode.focus({ preventScroll: true }); } catch (_) { try { mapStageNode.focus(); } catch (__) {} }
+      const tipEl = document.getElementById("re-map-tooltip");
+      if (tipEl) tipEl.hidden = true;
     }
   }
 
@@ -1671,25 +1756,47 @@
     return detail;
   }
 
-  async function ensureSeoulDongs(signal, expectKb) {
+  function isValidSeoulDongList(arr) {
+    if (!Array.isArray(arr) || !arr.length) return false;
+    for (let i = 0; i < arr.length; i++) {
+      const dp = arr[i];
+      if (!dp || typeof dp !== "object") return false;
+      if (typeof dp.name !== "string" || !dp.name.trim()) return false;
+      if (!Array.isArray(dp.polys) || !dp.polys.length) return false;
+      for (let ri = 0; ri < dp.polys.length; ri++) {
+        const ring = dp.polys[ri];
+        if (!Array.isArray(ring) || ring.length < 3) return false;
+        for (let pi = 0; pi < ring.length; pi++) {
+          const pt = ring[pi];
+          if (!Array.isArray(pt) || pt.length < 2 || !Number.isFinite(Number(pt[0])) || !Number.isFinite(Number(pt[1]))) {
+            return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  async function ensureSeoulDongs(signal, expectKb, forceReload) {
     const needSeoulKb = typeof expectKb === "string" && expectKb.startsWith("11") ? expectKb : null;
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
       const keys = Object.keys(obj);
       if (!keys.length) return false;
       if (needSeoulKb) {
-        return Array.isArray(obj[needSeoulKb]) && obj[needSeoulKb].length > 0;
+        return isValidSeoulDongList(obj[needSeoulKb]);
       }
-      return keys.some((k) => Array.isArray(obj[k]) && obj[k].length > 0);
+      return keys.some((k) => isValidSeoulDongList(obj[k]));
     };
-    if (isValidByGu(state.seoulDongs)) {
+    if (!forceReload && isValidByGu(state.seoulDongs)) {
       return state.seoulDongs;
     }
     try {
-      const r = await fetch("/static/geo/seoul_dongs.json", { signal });
+      const fetchOpts = forceReload ? { signal, cache: "reload" } : { signal };
+      const r = await fetch("/static/geo/seoul_dongs.json", fetchOpts);
       if (!r.ok) return null;
       const d = await r.json();
-      // P2-09: 빈 by_gu({}/[])·대상 구 누락 객체는 절대 영구 캐시하지 않아 재시도 시 정상 복구 보장!
+      // P2-09 + P2-B: 빈 by_gu·손상 배열([{}]/[null])·대상 구 누락 객체는 절대 캐시하지 않고 재시도 시 cache:"reload" 적용!
       if (d && isValidByGu(d.by_gu)) {
         state.seoulDongs = d.by_gu;
         return state.seoulDongs;
@@ -1976,64 +2083,116 @@
       return out;
     }
 
-    function mmRectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys) {
+    function mmRectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys, txt, zoomK) {
       if (!polys || !polys.length) return true;
+      const minClear = Math.max(1.2 / Math.max(0.5, zoomK || 1), fsWorld * 0.10);
+      const minClearSq = minClear * minClear;
       const halfW = wWorld * 0.54;
       const xs = [wx - halfW, wx - halfW * 0.66, wx - halfW * 0.33, wx, wx + halfW * 0.33, wx + halfW * 0.66, wx + halfW];
-      const ys = [wyBaseline - fsWorld * 0.88, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.12];
+      const ys = [wyBaseline - fsWorld * 0.90, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.16];
       for (let yi = 0; yi < ys.length; yi++) {
         for (let xi = 0; xi < xs.length; xi++) {
           if (!svgPipPolys(xs[xi], ys[yi], polys)) return false;
         }
       }
-      return true;
-    }
-
-    function mmSegIntersectsRect(x1, y1, x2, y2, r) {
-      let t0 = 0, t1 = 1;
-      const dx = x2 - x1, dy = y2 - y1;
-      const p = [-dx, dx, -dy, dy];
-      const q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
-      for (let i = 0; i < 4; i++) {
-        if (Math.abs(p[i]) < 1e-12) {
-          if (q[i] < 0) return false;
-        } else {
-          const t = q[i] / p[i];
-          if (p[i] < 0) {
-            if (t > t1) return false;
-            if (t > t0) t0 = t;
-          } else {
-            if (t < t0) return false;
-            if (t < t1) t1 = t;
+      if (txt) {
+        const chars = Array.from(String(txt));
+        const advs = chars.map((ch) => {
+          const c = ch.charCodeAt(0);
+          return c > 0x2e80 ? fsWorld * 1.04 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.68;
+        });
+        let totW = 0;
+        for (let i = 0; i < advs.length; i++) totW += advs[i];
+        let curX = wx - totW / 2;
+        const midY = wyBaseline - fsWorld * 0.44;
+        for (let i = 0; i < chars.length; i++) {
+          const cw = advs[i];
+          const ch = chars[i];
+          const leftX = curX + cw * 0.04;
+          const midX = curX + cw * 0.5;
+          const rightX = curX + cw * 0.96;
+          curX += cw;
+          if (!ch.trim()) continue;
+          for (let yi = 0; yi < ys.length; yi++) {
+            if (!svgPipPolys(leftX, ys[yi], polys) || !svgPipPolys(midX, ys[yi], polys) || !svgPipPolys(rightX, ys[yi], polys)) {
+              return false;
+            }
+          }
+          if (
+            mmEdgeDistSq(leftX, midY, polys) < minClearSq ||
+            mmEdgeDistSq(midX, midY, polys) < minClearSq ||
+            mmEdgeDistSq(rightX, midY, polys) < minClearSq
+          ) {
+            return false;
           }
         }
       }
-      return t0 <= t1;
+      return true;
+    }
+
+    function mmClipEdge(pts, isIn, xsect) {
+      const out = [];
+      const n = pts.length;
+      if (!n) return out;
+      let prev = pts[n - 1];
+      let prevIn = isIn(prev);
+      for (let i = 0; i < n; i++) {
+        const cur = pts[i];
+        const curIn = isIn(cur);
+        if (curIn) {
+          if (!prevIn) out.push(xsect(prev, cur));
+          out.push(cur);
+        } else if (prevIn) {
+          out.push(xsect(prev, cur));
+        }
+        prev = cur;
+        prevIn = curIn;
+      }
+      return out;
+    }
+
+    function mmClippedArea(ring, r) {
+      if (!ring || ring.length < 3) return 0;
+      let pts = ring;
+      if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) {
+        pts = pts.slice(0, -1);
+      }
+      if (pts.length < 3) return 0;
+      pts = mmClipEdge(pts, (p) => p[0] >= r.minX, (a, b) => {
+        const t = (r.minX - a[0]) / (b[0] - a[0] || 1e-18);
+        return [r.minX, a[1] + t * (b[1] - a[1])];
+      });
+      if (pts.length < 3) return 0;
+      pts = mmClipEdge(pts, (p) => p[0] <= r.maxX, (a, b) => {
+        const t = (r.maxX - a[0]) / (b[0] - a[0] || 1e-18);
+        return [r.maxX, a[1] + t * (b[1] - a[1])];
+      });
+      if (pts.length < 3) return 0;
+      pts = mmClipEdge(pts, (p) => p[1] >= r.minY, (a, b) => {
+        const t = (r.minY - a[1]) / (b[1] - a[1] || 1e-18);
+        return [a[0] + t * (b[0] - a[0]), r.minY];
+      });
+      if (pts.length < 3) return 0;
+      pts = mmClipEdge(pts, (p) => p[1] <= r.maxY, (a, b) => {
+        const t = (r.maxY - a[1]) / (b[1] - a[1] || 1e-18);
+        return [a[0] + t * (b[0] - a[0]), r.maxY];
+      });
+      if (pts.length < 3) return 0;
+      let area2 = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const nxt = pts[(i + 1) % pts.length];
+        area2 += pts[i][0] * nxt[1] - nxt[0] * pts[i][1];
+      }
+      return Math.abs(area2) * 0.5;
     }
 
     function mmPolysIntersectRect(polys, bbox, r) {
       if (!polys || !polys.length) return false;
-      if (bbox && (bbox.maxX < r.minX || bbox.minX > r.maxX || bbox.maxY < r.minY || bbox.minY > r.maxY)) return false;
+      if (bbox && (bbox.maxX <= r.minX || bbox.minX >= r.maxX || bbox.maxY <= r.minY || bbox.minY >= r.maxY)) return false;
+      let totalArea = 0;
       for (let pi = 0; pi < polys.length; pi++) {
-        const ring = polys[pi];
-        for (let i = 0; i < ring.length; i++) {
-          const pt = ring[i];
-          if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
-        }
-      }
-      if (
-        svgPipPolys(r.minX, r.minY, polys) ||
-        svgPipPolys(r.maxX, r.minY, polys) ||
-        svgPipPolys(r.minX, r.maxY, polys) ||
-        svgPipPolys(r.maxX, r.maxY, polys)
-      ) {
-        return true;
-      }
-      for (let pi = 0; pi < polys.length; pi++) {
-        const ring = polys[pi];
-        for (let i = 0; i < ring.length - 1; i++) {
-          if (mmSegIntersectsRect(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
-        }
+        totalArea += mmClippedArea(polys[pi], r);
+        if (totalArea > 1e-6) return true;
       }
       return false;
     }
@@ -2397,7 +2556,7 @@
     svg.appendChild(gInner);
     container.appendChild(svg);
 
-    // P1-10: 동일 지역에서는 동·핀 선택 및 크게 보기 전환 시 줌·이동 상태 유지!
+    // P1-10 + P2-D: 동일 지역에서는 줌 배율(mmK)을 유지하되, 선택된 단지 핀이 확대 뷰 밖이면 최소 이동으로 가시 영역에 표시!
     let mmK = 1;
     let mmTx = 0;
     let mmTy = 0;
@@ -2406,6 +2565,29 @@
       const prevH = state.mmView.h || H;
       mmTx = Number.isFinite(state.mmView.tx) ? state.mmView.tx : 0;
       mmTy = Number.isFinite(state.mmView.ty) ? (state.mmView.ty * H) / prevH : 0;
+      if (mmK > 1.01) {
+        const initVis = mmVisibleViewBoxRect();
+        const padX = Math.min(36, (initVis.maxX - initVis.minX) * 0.2);
+        const padY = Math.min(36, (initVis.maxY - initVis.minY) * 0.2);
+        let focusPin = pinItems.find((p) => p.isSelectedCx) || null;
+        if (!focusPin && activeDongName) {
+          const dongPins = pinItems.filter((p) => p.isActiveDong);
+          const anyDongPinVis = dongPins.some((p) => {
+            const sx = p.px * mmK + mmTx;
+            const sy = p.py * mmK + mmTy;
+            return sx >= initVis.minX + 12 && sx <= initVis.maxX - 12 && sy >= initVis.minY + 12 && sy <= initVis.maxY - 12;
+          });
+          if (!anyDongPinVis && dongPins.length) focusPin = dongPins[0];
+        }
+        if (focusPin) {
+          const fx = focusPin.px * mmK + mmTx;
+          const fy = focusPin.py * mmK + mmTy;
+          if (fx < initVis.minX + padX) mmTx += initVis.minX + padX - fx;
+          else if (fx > initVis.maxX - padX) mmTx -= fx - (initVis.maxX - padX);
+          if (fy < initVis.minY + padY) mmTy += initVis.minY + padY - fy;
+          else if (fy > initVis.maxY - padY) mmTy -= fy - (initVis.maxY - padY);
+        }
+      }
     }
     let zLblEl = null;
 
@@ -2474,8 +2656,9 @@
       };
       const toScr = (x, y) => [x * rMmK + rMmTx, y * rMmK + rMmTy];
 
-      // 1) 핀 역스케일 + P1-09: 실제 가시 화면(mmVis / mmWorldVis) 기준 정확한 Tab 순서 동기화!
+      // 1) 핀 역스케일 + P1-A: 원형 핀-사각형 정밀 교차 + 화면 밖 이탈 시 포커스 안전 이전!
       const pinVisualScale = mmK <= 1.01 ? 1.0 : Math.min(1.18, 1.0 + 0.12 * Math.log2(mmK));
+      let mmFocusLost = false;
       pinGroups.forEach(({ g, item }) => {
         const rPx = Number(item.px.toFixed(1));
         const rPy = Number(item.py.toFixed(1));
@@ -2486,12 +2669,15 @@
         }
         const [sx, sy] = toScr(rPx, rPy);
         const pinR = (item.isSelectedCx ? 7.4 : 5.8) * pinVisualScale;
-        const inView = sx + pinR >= mmVis.minX && sx - pinR <= mmVis.maxX && sy + pinR >= mmVis.minY && sy - pinR <= mmVis.maxY;
+        const nearX = Math.max(mmVis.minX, Math.min(mmVis.maxX, sx));
+        const nearY = Math.max(mmVis.minY, Math.min(mmVis.maxY, sy));
+        const inView = Math.hypot(sx - nearX, sy - nearY) <= pinR;
         g.setAttribute("tabindex", inView ? "0" : "-1");
         if (inView) {
           if (typeof g.removeAttribute === "function") g.removeAttribute("aria-hidden");
         } else {
           g.setAttribute("aria-hidden", "true");
+          if (document && document.activeElement === g) mmFocusLost = true;
         }
       });
       dongPathItems.forEach(({ el, bbox, polys }) => {
@@ -2501,8 +2687,12 @@
           if (typeof el.removeAttribute === "function") el.removeAttribute("aria-hidden");
         } else {
           el.setAttribute("aria-hidden", "true");
+          if (document && document.activeElement === el) mmFocusLost = true;
         }
       });
+      if (mmFocusLost && container && typeof container.focus === "function") {
+        try { container.focus({ preventScroll: true }); } catch (_) { try { container.focus(); } catch (__) {} }
+      }
       anchorLines.forEach((ln) => ln.setAttribute("stroke-width", (1 / mmK).toFixed(2)));
       anchorDots.forEach((dt) => dt.setAttribute("r", (1.8 / mmK).toFixed(2)));
 
@@ -2707,9 +2897,9 @@
             if (sx - dw / 2 < mmVis.minX + 3 || sx + dw / 2 > mmVis.maxX - 3 || sy - dStageFs < mmVis.minY + 3 || sy + 4 > mmVis.maxY - 3) continue;
             const wx = (sx - mmTx) / mmK;
             const wy = (sy - mmTy) / mmK;
-            // P1-03: 서울 동 이름 전체 글리프 폭(7×3 표본점)이 자기 행정동 폴리곤 내부일 때만 배치!
+            // P1-03 + P2-A: 서울 동 이름 개별 글자·경계 안전 여백이 자기 행정동 폴리곤 내부일 때만 배치!
             if (!dc.isGgCluster && dc.polys && dc.polys.length) {
-              if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys)) continue;
+              if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys, dc.text, mmK)) continue;
             }
             const box = { x: sx - dw / 2, y: sy - dStageFs * 0.92 - 2, w: dw, h: dH };
             if (!placed.some((b) => rectsOverlap(b, box))) {
@@ -2762,19 +2952,62 @@
         renderDynamicLabelsAndZoom();
       };
 
-      container.classList.toggle("is-expanded", isExp);
+      // P1-D (WCAG 2.5.7 + 2.1.1): 미니맵 단일 클릭 방향 이동 및 키보드 방향키·확대·초기화 지원!
+      const panMm = (dx, dy) => {
+        if (mmK <= 1.01) {
+          const nk = 1.45;
+          mmTx = W / 2 - (W / 2) * nk;
+          mmTy = H / 2 - (H / 2) * nk;
+          mmK = nk;
+        }
+        mmTx += dx;
+        mmTy += dy;
+        renderDynamicLabelsAndZoom();
+      };
+      const resetMm = () => {
+        mmK = 1;
+        mmTx = 0;
+        mmTy = 0;
+        renderDynamicLabelsAndZoom();
+      };
 
-      // P2-07 + P2-08: 지도 위가 아닌 하단 비겹침 툴바에 배치 → 핀·라벨 가림 0건 + 서울/경기 문구 일치!
+      container.classList.toggle("is-expanded", isExp);
+      container.setAttribute("tabindex", "0");
+      container.setAttribute("role", "region");
+      container.setAttribute("aria-label", `${detail.name} 동별 확장 지도 (방향키 이동, +/− 확대, 0 초기화)`);
+
+      // P2-07 + P2-08 + P1-D: 지도 위가 아닌 하단 비겹침 툴바에 이동·줌·크게보기 배치!
       const toolbar = document.createElement("div");
       toolbar.className = "re-mm-toolbar";
 
       const hint = document.createElement("div");
       hint.className = "re-mm-hint";
-      hint.textContent = seoulDongPolys && seoulDongPolys.length ? "동 클릭 · 드래그 · +/− 확대" : "핀 클릭 · 드래그 · +/− 확대";
+      hint.textContent = seoulDongPolys && seoulDongPolys.length ? "동 클릭 · 방향키·드래그 · +/− 확대" : "핀 클릭 · 방향키·드래그 · +/− 확대";
       toolbar.appendChild(hint);
 
       const ctrlRow = document.createElement("div");
       ctrlRow.className = "re-mm-ctrl-row";
+
+      const pStack = document.createElement("div");
+      pStack.className = "re-mm-zoom-stack re-mm-pan-stack";
+      pStack.setAttribute("role", "group");
+      pStack.setAttribute("aria-label", "동 지도 방향 이동");
+      [
+        { lbl: "←", title: "왼쪽 이동", aria: "동 지도 왼쪽으로 이동", dx: 48, dy: 0 },
+        { lbl: "↑", title: "위로 이동", aria: "동 지도 위로 이동", dx: 0, dy: 48 },
+        { lbl: "↓", title: "아래로 이동", aria: "동 지도 아래로 이동", dx: 0, dy: -48 },
+        { lbl: "→", title: "오른쪽 이동", aria: "동 지도 오른쪽으로 이동", dx: -48, dy: 0 },
+      ].forEach((pd) => {
+        const pb = document.createElement("button");
+        pb.type = "button";
+        pb.className = "re-mm-zbtn";
+        pb.setAttribute("aria-label", pd.aria);
+        pb.title = pd.title;
+        pb.textContent = pd.lbl;
+        pb.addEventListener("click", () => panMm(pd.dx, pd.dy));
+        pStack.appendChild(pb);
+      });
+      ctrlRow.appendChild(pStack);
 
       const zStack = document.createElement("div");
       zStack.className = "re-mm-zoom-stack";
@@ -2806,18 +3039,28 @@
       btnReset.setAttribute("aria-label", "동 지도 기본 크기");
       btnReset.title = "기본 위치";
       btnReset.textContent = "⌂";
-      btnReset.addEventListener("click", () => {
-        mmK = 1;
-        mmTx = 0;
-        mmTy = 0;
-        renderDynamicLabelsAndZoom();
-      });
+      btnReset.addEventListener("click", resetMm);
 
       zStack.appendChild(btnOut);
       zStack.appendChild(zLblEl);
       zStack.appendChild(btnIn);
       zStack.appendChild(btnReset);
       ctrlRow.appendChild(zStack);
+
+      const onMmKeyDown = (ev) => {
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        const t = ev.target;
+        const onCanvas = !t || t === container || t === svg || (typeof svg.contains === "function" && svg.contains(t));
+        if (!onCanvas) return;
+        if (ev.key === "ArrowLeft") { ev.preventDefault(); panMm(48, 0); }
+        else if (ev.key === "ArrowRight") { ev.preventDefault(); panMm(-48, 0); }
+        else if (ev.key === "ArrowUp") { ev.preventDefault(); panMm(0, 48); }
+        else if (ev.key === "ArrowDown") { ev.preventDefault(); panMm(0, -48); }
+        else if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomAt(1.35, W / 2, H / 2); }
+        else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomAt(1 / 1.35, W / 2, H / 2); }
+        else if (ev.key === "0") { ev.preventDefault(); resetMm(); }
+      };
+      container.addEventListener("keydown", onMmKeyDown);
 
       // P1-02: 크게 보기 전환 시 viewBox 높이(248 <-> 380)와 컨테이너 크기 모두 확장해 실제 지도 영역 확대!
       const expBtn = document.createElement("button");
@@ -2956,6 +3199,7 @@
       if (state) {
         state.mmCleanup = () => {
           if (dragResetTimer) clearTimeout(dragResetTimer);
+          container.removeEventListener("keydown", onMmKeyDown);
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
           window.removeEventListener("pointercancel", onUp);
@@ -3196,7 +3440,7 @@
       return;
     }
 
-    const seoulPolys = seoulDongsMap && Array.isArray(seoulDongsMap[kbCode]) && seoulDongsMap[kbCode].length ? seoulDongsMap[kbCode] : null;
+    const seoulPolys = seoulDongsMap && isValidSeoulDongList(seoulDongsMap[kbCode]) ? seoulDongsMap[kbCode] : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
     const jWowVal = detail.wow_jeonse_pct;
@@ -3321,9 +3565,9 @@
     if (dongsRetryBtn) {
       dongsRetryBtn.addEventListener("click", async () => {
         dongsRetryBtn.disabled = true;
-        const reloaded = await ensureSeoulDongs(ctrl.signal, kbCode);
+        const reloaded = await ensureSeoulDongs(ctrl.signal, kbCode, true);
         if (mySeq !== state.drawerReqSeq) return;
-        const nextPolys = reloaded && Array.isArray(reloaded[kbCode]) && reloaded[kbCode].length ? reloaded[kbCode] : null;
+        const nextPolys = reloaded && isValidSeoulDongList(reloaded[kbCode]) ? reloaded[kbCode] : null;
         if (nextPolys) {
           activeSeoulPolys = nextPolys;
           const noteEl = dongsRetryBtn.closest(".re-dongs-fallback-note");
@@ -3340,7 +3584,7 @@
       tabsBox.querySelectorAll(".re-dong-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const dn = btn.getAttribute("data-dong") || null;
-          const curPolys = activeSeoulPolys || (state.seoulDongs && state.seoulDongs[kbCode]) || null;
+          const curPolys = activeSeoulPolys || (state.seoulDongs && isValidSeoulDongList(state.seoulDongs[kbCode]) ? state.seoulDongs[kbCode] : null);
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
         });
       });
@@ -3431,10 +3675,26 @@
       drawer.hidden = true;
     }
     if (veil) veil.hidden = true;
-    if (state.lastFocusTrigger && typeof state.lastFocusTrigger.focus === "function") {
-      try { state.lastFocusTrigger.focus(); } catch (_) {}
-    }
+    const trig = state.lastFocusTrigger;
     state.lastFocusTrigger = null;
+    const isTrigFocusable = (el) => {
+      if (!el || typeof el.focus !== "function") return false;
+      if (el.isConnected === false) return false;
+      if (typeof el.getAttribute === "function") {
+        if (el.getAttribute("aria-hidden") === "true") return false;
+        if (el.getAttribute("tabindex") === "-1") return false;
+      }
+      if (el.style && el.style.display === "none") return false;
+      return true;
+    };
+    if (isTrigFocusable(trig)) {
+      try { trig.focus(); } catch (_) {}
+    } else {
+      const fallbackEl = document.getElementById("re-map-stage") || document.getElementById("re-map-search");
+      if (fallbackEl && typeof fallbackEl.focus === "function") {
+        try { fallbackEl.focus(); } catch (_) {}
+      }
+    }
   }
 
   window.openReRegionDrawer = openRegionDrawer;
@@ -3665,15 +3925,94 @@
       gWash.appendChild(wg);
     });
 
+    // P1-E (WCAG 1.4.13): 호버 유지(pointer-events:auto + 지연 숨김)·키보드 포커스 표시·Escape 즉시 해제!
+    let tipHideTimer = null;
+    const cancelTipHide = () => {
+      if (tipHideTimer) {
+        clearTimeout(tipHideTimer);
+        tipHideTimer = null;
+      }
+    };
+    const hideTipImmediate = () => {
+      cancelTipHide();
+      if (tooltip) tooltip.hidden = true;
+    };
+    const scheduleTipHide = () => {
+      cancelTipHide();
+      tipHideTimer = setTimeout(() => {
+        if (tooltip) tooltip.hidden = true;
+        tipHideTimer = null;
+      }, 180);
+    };
+    const positionTipAtClient = (clientX, clientY) => {
+      if (!tooltip || !stage) return;
+      const rect = stage.getBoundingClientRect();
+      let lx = clientX - rect.left + 16;
+      let ly = clientY - rect.top + 14;
+      if (lx + 235 > rect.width) lx = Math.max(8, clientX - rect.left - 240);
+      if (ly + 112 > rect.height) ly = Math.max(8, clientY - rect.top - 118);
+      tooltip.style.left = Math.max(6, lx) + "px";
+      tooltip.style.top = Math.max(6, ly) + "px";
+    };
+    const showTipForRegion = (kbCode, clientPt) => {
+      const liveReg = state.regionsByCode[kbCode];
+      if (!tooltip || !liveReg) return;
+      cancelTipHide();
+      const hasW = liveReg.wow_sale_pct != null && Number.isFinite(Number(liveReg.wow_sale_pct));
+      const w = hasW ? Number(liveReg.wow_sale_pct) : null;
+      const wTxt = hasW ? `${w > 0 ? "+" : ""}${w.toFixed(2)}%` : "—";
+      const rTag = liveReg.reg_status === "regulated" ? "규제" : liveReg.reg_status === "partial" ? "일부규제" : "비규제";
+      tooltip.innerHTML = `
+        <div style="font-weight:760;margin-bottom:3px;">${esc(liveReg.name)} <span class="muted" style="font-weight:500;">(${esc(liveReg.zone)} · ${esc(rTag)})</span></div>
+        <div>추정 <strong>${Number(liveReg.sale_eok).toFixed(1)}억</strong> · 전세 <strong>${Number(liveReg.jeonse_eok).toFixed(1)}억</strong> (${Number(liveReg.jeonse_ratio).toFixed(0)}%)</div>
+        <div>KB 주간 <strong class="${hasW ? (w > 0 ? "up" : w < 0 ? "down" : "") : "muted"}">${esc(wTxt)}</strong> · 대표 동 ${esc(liveReg.dong_count)} · 단지 ${esc(liveReg.complex_count)}</div>
+        <div class="muted" style="font-size:11px;margin-top:3px;">클릭·Enter 시 동별·대표 아파트 단지 확장 (Esc 닫기)</div>
+      `;
+      tooltip.hidden = false;
+      if (clientPt) {
+        positionTipAtClient(clientPt[0], clientPt[1]);
+      } else if (stage && state.regionSvgGeom && state.regionSvgGeom[kbCode]) {
+        const anc = state.regionSvgGeom[kbCode].anchor;
+        const rect = stage.getBoundingClientRect();
+        const rK = Number(state.k.toFixed(3));
+        const rTx = Number(state.tx.toFixed(2));
+        const rTy = Number(state.ty.toFixed(2));
+        const sx = anc[0] * rK + rTx;
+        const sy = anc[1] * rK + rTy;
+        const s = Math.min(rect.width / STAGE_W, rect.height / STAGE_H);
+        const offX = (rect.width - STAGE_W * s) / 2;
+        const offY = (rect.height - STAGE_H * s) / 2;
+        positionTipAtClient(rect.left + offX + sx * s, rect.top + offY + sy * s);
+      }
+    };
+    const onTipEnter = () => cancelTipHide();
+    const onTipLeave = () => scheduleTipHide();
+    const onDocTipEsc = (ev) => {
+      if (ev.key === "Escape" && tooltip && !tooltip.hidden) {
+        hideTipImmediate();
+      }
+    };
+    if (tooltip) {
+      tooltip.addEventListener("mouseenter", onTipEnter);
+      tooltip.addEventListener("mouseleave", onTipLeave);
+    }
+    document.addEventListener("keydown", onDocTipEsc);
+
     sortedRegions.forEach((r) => {
       const regData = state.regionsByCode[r.kb_code];
-      const svgPolys = (r.polys || []).map((ring) => ring.map((pt) => proj(pt[0], pt[1])));
+      // P1-A: 실제 SVG <path d> 문자열(소수점 2자리)과 100% 동일한 좌표로 regionSvgGeom 구성!
+      const svgPolys = (r.polys || []).map((ring) =>
+        ring.map((pt) => {
+          const p_ = proj(pt[0], pt[1]);
+          return [Number(p_[0].toFixed(2)), Number(p_[1].toFixed(2))];
+        })
+      );
       const svgBbox = polyBBox(svgPolys);
       const rawC = proj(r.centroid[0], r.centroid[1]);
       const anchor = findInteriorPoint(svgPolys, rawC[0], rawC[1]);
       const anchors = computeInteriorAnchors(svgPolys, svgBbox, anchor);
       state.regionSvgGeom[r.kb_code] = { polys: svgPolys, bbox: svgBbox, anchor, anchors };
-      const dStr = polyToD(r.polys, proj);
+      const dStr = svgPolysToD(svgPolys);
       const p = svgEl("path", {
         d: dStr,
         class: "re-region-path",
@@ -3684,42 +4023,29 @@
         role: "button",
         "aria-label": `${r.name} 상세 보기`,
       });
-      p.addEventListener("mouseenter", () => {
-        // R2-P2-06 (R3): 최초 503 후 재시도로 regions가 도착해도 툴팁이 즉시 동작하도록 동적 조회!
-        const liveReg = state.regionsByCode[r.kb_code];
-        if (!tooltip || !liveReg) return;
-        const hasW = liveReg.wow_sale_pct != null && Number.isFinite(Number(liveReg.wow_sale_pct));
-        const w = hasW ? Number(liveReg.wow_sale_pct) : null;
-        const wTxt = hasW ? `${w > 0 ? "+" : ""}${w.toFixed(2)}%` : "—";
-        const rTag = liveReg.reg_status === "regulated" ? "규제" : liveReg.reg_status === "partial" ? "일부규제" : "비규제";
-        tooltip.innerHTML = `
-          <div style="font-weight:760;margin-bottom:3px;">${esc(liveReg.name)} <span class="muted" style="font-weight:500;">(${esc(liveReg.zone)} · ${esc(rTag)})</span></div>
-          <div>추정 <strong>${Number(liveReg.sale_eok).toFixed(1)}억</strong> · 전세 <strong>${Number(liveReg.jeonse_eok).toFixed(1)}억</strong> (${Number(liveReg.jeonse_ratio).toFixed(0)}%)</div>
-          <div>KB 주간 <strong class="${hasW ? (w > 0 ? "up" : w < 0 ? "down" : "") : "muted"}">${esc(wTxt)}</strong> · 대표 동 ${esc(liveReg.dong_count)} · 단지 ${esc(liveReg.complex_count)}</div>
-          <div class="muted" style="font-size:11px;margin-top:3px;">클릭 시 동별·대표 아파트 단지 확장 ↗</div>
-        `;
-        tooltip.hidden = false;
+      p.addEventListener("mouseenter", (ev) => {
+        showTipForRegion(r.kb_code, ev && Number.isFinite(ev.clientX) ? [ev.clientX, ev.clientY] : null);
       });
       p.addEventListener("mousemove", (ev) => {
         if (!tooltip || !stage || tooltip.hidden) return;
-        const rect = stage.getBoundingClientRect();
-        let lx = ev.clientX - rect.left + 20;
-        let ly = ev.clientY - rect.top + 18;
-        if (lx + 235 > rect.width) lx = Math.max(8, ev.clientX - rect.left - 240);
-        if (ly + 112 > rect.height) ly = Math.max(8, ev.clientY - rect.top - 118);
-        tooltip.style.left = lx + "px";
-        tooltip.style.top = ly + "px";
+        positionTipAtClient(ev.clientX, ev.clientY);
       });
-      p.addEventListener("mouseleave", () => { if (tooltip) tooltip.hidden = true; });
+      p.addEventListener("mouseleave", () => scheduleTipHide());
+      p.addEventListener("focus", () => showTipForRegion(r.kb_code, null));
+      p.addEventListener("blur", () => scheduleTipHide());
       p.addEventListener("click", (ev) => {
         if (svg.getAttribute("data-dragging") === "1") return;
         ev.stopPropagation();
+        hideTipImmediate();
         openRegionDrawer(r.kb_code, null, null, p);
       });
       p.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
+          hideTipImmediate();
           openRegionDrawer(r.kb_code, null, null, p);
+        } else if (ev.key === "Escape") {
+          hideTipImmediate();
         }
       });
       gRegions.appendChild(p);
@@ -4025,6 +4351,12 @@
     state.mapCleanup = () => {
       if (dragResetTimer) clearTimeout(dragResetTimer);
       if (wheelHintTimer) clearTimeout(wheelHintTimer);
+      cancelTipHide();
+      if (tooltip) {
+        tooltip.removeEventListener("mouseenter", onTipEnter);
+        tooltip.removeEventListener("mouseleave", onTipLeave);
+      }
+      document.removeEventListener("keydown", onDocTipEsc);
       svg.removeEventListener("pointerdown", onSvgPointerDown);
       window.removeEventListener("pointermove", onWinPointerMove);
       window.removeEventListener("pointerup", onWinPointerEnd);
@@ -4226,11 +4558,24 @@
       fitBounds(PRESETS.capital, 0.92);
       announceMap("수도권 기본 화면으로 초기화되었습니다.");
     }
+    const panMap = (dx, dy) => {
+      state.tx += dx;
+      state.ty += dy;
+      applyTransform();
+    };
+    const pLeft = document.getElementById("re-pan-left");
+    const pRight = document.getElementById("re-pan-right");
+    const pUp = document.getElementById("re-pan-up");
+    const pDown = document.getElementById("re-pan-down");
+    if (pLeft) pLeft.addEventListener("click", () => panMap(42, 0));
+    if (pRight) pRight.addEventListener("click", () => panMap(-42, 0));
+    if (pUp) pUp.addEventListener("click", () => panMap(0, 42));
+    if (pDown) pDown.addEventListener("click", () => panMap(0, -42));
     if (zIn) zIn.addEventListener("click", () => zoomBy(1.32));
     if (zOut) zOut.addEventListener("click", () => zoomBy(1 / 1.32));
     if (zHome) zHome.addEventListener("click", resetMapView);
 
-    // P1-09 + P2-04: 지도 본체·내부 SVG 지역/랜드마크 포커스에서도 +/−/0/방향키 지원 + 보조키(Ctrl/Cmd/Alt) 충돌 차단!
+    // P1-09 + P2-04 + P1-D: 지도 본체·내부 SVG 지역/랜드마크 포커스에서도 +/−/0/방향키 지원 + 보조키(Ctrl/Cmd/Alt) 충돌 차단!
     const mapStage = document.getElementById("re-map-stage");
     const mapSvgEl = document.getElementById("re-map-svg");
     if (mapStage) {
@@ -4242,10 +4587,10 @@
         if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomBy(1.28); }
         else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomBy(1 / 1.28); }
         else if (ev.key === "0") { ev.preventDefault(); resetMapView(); }
-        else if (ev.key === "ArrowLeft") { ev.preventDefault(); state.tx += 42; applyTransform(); }
-        else if (ev.key === "ArrowRight") { ev.preventDefault(); state.tx -= 42; applyTransform(); }
-        else if (ev.key === "ArrowUp") { ev.preventDefault(); state.ty += 42; applyTransform(); }
-        else if (ev.key === "ArrowDown") { ev.preventDefault(); state.ty -= 42; applyTransform(); }
+        else if (ev.key === "ArrowLeft") { ev.preventDefault(); panMap(42, 0); }
+        else if (ev.key === "ArrowRight") { ev.preventDefault(); panMap(-42, 0); }
+        else if (ev.key === "ArrowUp") { ev.preventDefault(); panMap(0, 42); }
+        else if (ev.key === "ArrowDown") { ev.preventDefault(); panMap(0, -42); }
       });
     }
 

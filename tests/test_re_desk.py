@@ -2520,24 +2520,32 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       return ins;
     };
     const pipPolys = (x, y, polys) => polys.some((r) => pipRing(x, y, r));
-    const segHitR = (x1, y1, x2, y2, r) => {
-      let t0 = 0, t1 = 1;
-      const dx = x2 - x1, dy = y2 - y1;
-      const p = [-dx, dx, -dy, dy], q = [x1 - r.minX, r.maxX - x1, y1 - r.minY, r.maxY - y1];
-      for (let i = 0; i < 4; i++) {
-        if (Math.abs(p[i]) < 1e-12) { if (q[i] < 0) return false; }
-        else {
-          const t = q[i] / p[i];
-          if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
-          else { if (t < t0) return false; if (t < t1) t1 = t; }
-        }
+    const clipEdge = (pts, isIn, xsect) => {
+      const out = []; if (!pts.length) return out;
+      let prev = pts[pts.length - 1], prevIn = isIn(prev);
+      for (const cur of pts) {
+        const curIn = isIn(cur);
+        if (curIn) { if (!prevIn) out.push(xsect(prev, cur)); out.push(cur); }
+        else if (prevIn) out.push(xsect(prev, cur));
+        prev = cur; prevIn = curIn;
       }
-      return t0 <= t1;
+      return out;
     };
     const polysHitR = (polys, r) => {
-      for (const ring of polys) for (const pt of ring) if (pt[0] >= r.minX && pt[0] <= r.maxX && pt[1] >= r.minY && pt[1] <= r.maxY) return true;
-      if (pipPolys(r.minX, r.minY, polys) || pipPolys(r.maxX, r.minY, polys) || pipPolys(r.minX, r.maxY, polys) || pipPolys(r.maxX, r.maxY, polys)) return true;
-      for (const ring of polys) for (let i = 0; i < ring.length - 1; i++) if (segHitR(ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], r)) return true;
+      let area = 0;
+      for (const ring of polys) {
+        let pts = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? ring.slice(0, -1) : ring;
+        if (pts.length < 3) continue;
+        pts = clipEdge(pts, p => p[0] >= r.minX, (a, b) => [r.minX, a[1] + ((r.minX - a[0]) / (b[0] - a[0] || 1e-18)) * (b[1] - a[1])]);
+        pts = clipEdge(pts, p => p[0] <= r.maxX, (a, b) => [r.maxX, a[1] + ((r.maxX - a[0]) / (b[0] - a[0] || 1e-18)) * (b[1] - a[1])]);
+        pts = clipEdge(pts, p => p[1] >= r.minY, (a, b) => [a[0] + ((r.minY - a[1]) / (b[1] - a[1] || 1e-18)) * (b[0] - a[0]), r.minY]);
+        pts = clipEdge(pts, p => p[1] <= r.maxY, (a, b) => [a[0] + ((r.maxY - a[1]) / (b[1] - a[1] || 1e-18)) * (b[0] - a[0]), r.maxY]);
+        if (pts.length < 3) continue;
+        let a2 = 0;
+        for (let i = 0; i < pts.length; i++) { const n = pts[(i + 1) % pts.length]; a2 += pts[i][0] * n[1] - n[0] * pts[i][1]; }
+        area += Math.abs(a2) * 0.5;
+        if (area > 1e-6) return true;
+      }
       return false;
     };
 
@@ -2548,20 +2556,34 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const stageH = viewW <= 640 ? 430 : 620;
       const mmW = viewW >= 1200 ? 490 : Math.max(290, viewW - 58);
       const winL = new Map();
+      const docL = new Map();
+      let docRef = null;
       class N {
-        constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.disabled=false; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
+        constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.disabled=false; this.scrollTop=0; this.scrollLeft=0; this.scrollHeight=1600; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
         get innerHTML(){ return this._ih; }
         set innerHTML(v){
           this._ih=String(v); this.children=[];
-          for(const bm of this._ih.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)){
-            const b=new N("button");
-            for(const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]);
-            b.textContent=bm[2].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
-            this.appendChild(b);
+          // P2-C: 실제 중첩 컨테이너(#re-drawer-dong-tabs 등) 내부에 자식 버튼을 정확히 배치!
+          const parseBtns = (html, parent) => {
+            for(const bm of html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)){
+              const b=new N("button");
+              for(const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]);
+              b.textContent=bm[2].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
+              parent.appendChild(b);
+            }
+          };
+          const tabsM = this._ih.match(/<div([^>]*id="re-drawer-dong-tabs"[^>]*)>([\s\S]*?)<\/div>/);
+          if (tabsM) {
+            const dTabs = new N("div", "re-drawer-dong-tabs");
+            for(const am of tabsM[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) dTabs.setAttribute(am[1], am[2]);
+            parseBtns(tabsM[2], dTabs);
+            this.appendChild(dTabs);
           }
-          for(const dm of this._ih.matchAll(/<div([^>]*id="(re-drawer-minimap|re-drawer-dong-tabs|re-drawer-complex-cards)"[^>]*)>/g)){
+          for(const dm of this._ih.matchAll(/<div([^>]*id="(re-drawer-minimap|re-drawer-complex-cards)"[^>]*)>/g)){
             if(!this.querySelector("#"+dm[2])){ const d=new N("div",dm[2]); for(const am of dm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) d.setAttribute(am[1],am[2]); this.appendChild(d); }
           }
+          const stripped = tabsM ? this._ih.replace(tabsM[0], "") : this._ih;
+          parseBtns(stripped, this);
         }
         setAttribute(k,v){ this.attrs[k]=String(v); if(k==="id") this.id=String(v); if(k==="class") this._c=new Set(String(v).split(/\s+/).filter(Boolean)); }
         getAttribute(k){ return k in this.attrs ? this.attrs[k] : null; }
@@ -2569,8 +2591,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         removeAttribute(k){ delete this.attrs[k]; }
         appendChild(c){ c.parentNode=this; this.children.push(c); return c; }
         remove(){ if(this.parentNode) this.parentNode.children=this.parentNode.children.filter(x=>x!==this); }
-        focus(){}
+        focus(){ if(docRef) docRef.activeElement = this; }
         scrollIntoView(){}
+        scrollBy(dx,dy){ this.scrollLeft=Math.max(0,(this.scrollLeft||0)+dx); this.scrollTop=Math.max(0,(this.scrollTop||0)+dy); }
         contains(o){ let c=o; while(c){ if(c===this) return true; c=c.parentNode; } return false; }
         closest(s){ let c=this; while(c){ if(matches(c,s)) return c; c=c.parentNode; } return null; }
         addEventListener(t,f){ if(!this.listeners.has(t)) this.listeners.set(t,new Set()); this.listeners.get(t).add(f); }
@@ -2579,7 +2602,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           ev.target=ev.target||this; let stopped=false;
           ev.preventDefault=ev.preventDefault||(()=>{ev.defaultPrevented=true;});
           ev.stopPropagation=()=>{stopped=true;};
+          ev.stopImmediatePropagation=()=>{stopped=true;};
           let cur=this; while(cur && !stopped){ for(const f of Array.from(cur.listeners.get(t)||[])) f(ev); cur=cur.parentNode; }
+          if(!stopped && docRef){ for(const f of Array.from(docL.get(t)||[])) f(ev); }
         }
         querySelectorAll(s){ const o=[]; const w=n=>{ for(const c of n.children){ if(matches(c,s)) o.push(c); w(c); } }; w(this); return o; }
         querySelector(s){ return this.querySelectorAll(s)[0]||null; }
@@ -2599,7 +2624,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const m1=(el,s)=>{ s=s.trim(); if(!s) return false; if(s.startsWith("#")) return el.id===s.slice(1); let r=s; const tm=r.match(/^([a-zA-Z0-9_-]+)/); if(tm){ if(el.tagName.toLowerCase()!==tm[1].toLowerCase()) return false; r=r.slice(tm[1].length); } for(const m of r.matchAll(/\.([a-zA-Z0-9_-]+)/g)) if(!el.classList.contains(m[1])) return false; for(const m of r.matchAll(/\[([a-zA-Z0-9_-]+)(?:="([^"]*)")?\]/g)){ if(m[2]!==undefined){ if(el.getAttribute(m[1])!==m[2]) return false; } else if(!el.hasAttribute(m[1])) return false; } return true; };
       const matches=(el,s)=>s.split(",").some(p=>m1(el,p));
       const root=new N("html"), body=new N("body"); body.setAttribute("data-static-build","1"); root.appendChild(body);
-      const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"); svg.setAttribute("viewBox","0 0 1000 740"); stage.appendChild(svg);
+      const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"), tip=new N("div","re-map-tooltip");
+      svg.setAttribute("viewBox","0 0 1000 740"); tip.hidden=true; stage.appendChild(svg); stage.appendChild(tip);
+      const panBtns = ["re-pan-left","re-pan-up","re-pan-down","re-pan-right"].map(id => { const b=new N("button",id); body.appendChild(b); return b; });
       const sw=new N("div"); sw.setAttribute("class","re-map-search-wrap");
       const si=new N("input","re-map-search"), sr=new N("div","re-map-search-results"), sc=new N("button","re-map-search-clear");
       sr.hidden=true; sc.hidden=true; sw.appendChild(si); sw.appendChild(sc); sw.appendChild(sr);
@@ -2607,7 +2634,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const drawer=new N("aside","re-drawer"), dh=new N("div","re-drawer-head"), db=new N("div","re-drawer-body"), veil=new N("div","re-drawer-veil");
       drawer.hidden=true; veil.hidden=true; drawer.appendChild(dh); drawer.appendChild(db);
       body.appendChild(sw); body.appendChild(hwBar); body.appendChild(subBar); body.appendChild(stage); body.appendChild(drawer); body.appendChild(veil);
-      const doc={readyState:"complete",documentElement:root,body,getElementById:id=>root.querySelector("#"+id),querySelectorAll:s=>root.querySelectorAll(s),querySelector:s=>root.querySelector(s),createElement:t=>new N(t),createElementNS:(ns,t)=>new N(t),addEventListener(){},removeEventListener(){}};
+      const doc={
+        readyState:"complete",documentElement:root,body,activeElement:body,
+        getElementById:id=>root.querySelector("#"+id),
+        querySelectorAll:s=>root.querySelectorAll(s),
+        querySelector:s=>root.querySelector(s),
+        createElement:t=>new N(t),createElementNS:(ns,t)=>new N(t),
+        addEventListener:(t,f)=>{ if(!docL.has(t)) docL.set(t,new Set()); docL.get(t).add(f); },
+        removeEventListener:(t,f)=>{ docL.get(t)?.delete(f); },
+      };
+      docRef = doc;
       const win={innerWidth:viewW,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
       let geoHits=0, dongsHits=0;
       const customFetch = opts.fetch || null;
@@ -2621,7 +2657,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         return {ok:false,status:404};
       };
       vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},setTimeout,clearTimeout});
-      return {win,doc,svg,si,sr,winL,getDongsHits:()=>dongsHits};
+      return {win,doc,svg,stage,tip,panBtns,si,sr,winL,getDongsHits:()=>dongsHits};
     }
 
     (async()=>{
@@ -2667,7 +2703,24 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       e1.si.dispatch("keydown", imeEv);
       const imeBlocked = !imeEv.defaultPrevented && !e1.sr.hidden;
 
-      // 4) P1-04 + P1-09: ALL 183/183 searched stations on 360px (strictest width!) — 0 dot/label collisions, 0 off-screen focus!
+      // 3b) P1-D main pan buttons & P1-E tooltip WCAG 1.4.13 (hover persist + focus + Escape dismiss)
+      const txBeforePan = e1.win.__RE_STATE.tx;
+      e1.doc.getElementById("re-pan-right").dispatch("click");
+      const mainPanBtnMoved = e1.win.__RE_STATE.tx < txBeforePan;
+      const gangnamPath = e1.svg.querySelector('path[data-kb="1168000000"]');
+      gangnamPath.dispatch("mouseenter", { clientX: 400, clientY: 300 });
+      const tipShownHover = !e1.tip.hidden;
+      gangnamPath.dispatch("mouseleave");
+      e1.tip.dispatch("mouseenter");
+      await new Promise(r => setTimeout(r, 210));
+      const tipPersistedOnTipHover = !e1.tip.hidden;
+      e1.stage.dispatch("keydown", { key: "Escape" });
+      const tipDismissedEsc = e1.tip.hidden;
+      gangnamPath.dispatch("focus");
+      const tipShownFocus = !e1.tip.hidden;
+      e1.stage.dispatch("keydown", { key: "Escape" });
+
+      // 4) P1-04 + P1-A: ALL 183/183 searched stations on 360px — 0 dot/label collisions, 0 off-screen focus + off-screen active focus migration!
       const e360 = runEnv({ viewW: 360 });
       await new Promise(r=>setTimeout(r,30));
       const st360 = e360.win.__RE_STATE;
@@ -2680,7 +2733,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         e360.si.value = stName; e360.si.dispatch("input");
         const opt = e360.sr.querySelector('[role="option"]');
         if (opt) opt.dispatch("click");
-        const k = st360.k, tx = st360.tx, ty = st360.ty;
+        const k = Number(st360.k.toFixed(3)), tx = Number(st360.tx.toFixed(2)), ty = Number(st360.ty.toFixed(2));
         const wVis = { minX: (vis360.minX - tx) / k, maxX: (vis360.maxX - tx) / k, minY: (vis360.minY - ty) / k, maxY: (vis360.maxY - ty) / k };
         for (const p of e360.svg.querySelector("#re-g-regions").querySelectorAll("path.re-region-path")) {
           const g = st360.regionSvgGeom[p.getAttribute("data-kb")];
@@ -2718,9 +2771,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           if (dots.some(d => rectsOverlap({ x: bx, y: sy - fs * 0.85, w: tw, h: fs }, d))) brDotHits++;
         }
       }
+      // P1-A: 포커스된 강동구가 방향키 이동으로 화면 밖으로 나가면 즉시 포커스가 mapStage로 이전!
+      const gdPath = e360.svg.querySelector('path[data-kb="1174000000"]');
+      gdPath.focus();
+      for (let i = 0; i < 35; i++) e360.stage.dispatch("keydown", { key: "ArrowRight", target: gdPath });
+      const offscreenFocusMigrated = gdPath.getAttribute("tabindex") === "-1" && e360.doc.activeElement === e360.stage;
 
-      // 5) P1-05: ALL 212/212 selected complexes — 0 callout-callout & 0 callout-pin collisions!
-      let cxTotal = 0, cxLblHits = 0, cxPinHits = 0;
+      // 5) P1-05 + P2-C + P2-D + P1-D(미니맵 방향키·버튼): ALL 212/212 selected complexes (SVG & 선택 라벨 필수 검증!)
+      let cxTotal = 0, cxSvgOk = 0, cxSelOk = 0, cxLblHits = 0, cxPinHits = 0;
       for (const det of Object.values(allDetails)) {
         for (const d of det.dongs || []) {
           for (const cx of d.complexes || []) {
@@ -2728,13 +2786,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
             await e360.win.openReRegionDrawer(det.kb_code, d.name, cx.name, null);
             const mmSvg = e360.doc.getElementById("re-drawer-minimap")?.querySelector("svg");
             if (!mmSvg) continue;
+            cxSvgOk++;
             const gIn = mmSvg.children[1];
             const pins = gIn.children[gIn.children.length - 2].children.map(g => {
               const tr = parseTS(g.getAttribute("transform"));
               const r = parseFloat(g.children[0]?.getAttribute("r") || "5.8");
               return { x: tr.tx - r, y: tr.ty - r, w: r * 2, h: r * 2 };
             });
-            const boxes = gIn.children[gIn.children.length - 1].children.filter(c => c.tagName === "text").map(t => {
+            const lblNodes = gIn.children[gIn.children.length - 1].children.filter(c => c.tagName === "text");
+            if (lblNodes.some(t => t.classList.contains("is-selected"))) cxSelOk++;
+            const boxes = lblNodes.map(t => {
               const tr = parseTS(t.getAttribute("transform"));
               const fs = 12 * tr.sx, tw = realTextW(t.textContent, fs);
               return { x: tr.tx - tw / 2, y: tr.ty - fs * 0.85, w: tw, h: fs };
@@ -2746,18 +2807,43 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           }
         }
       }
+      // P2-D + P1-D minimap: 종로구 5배 확대 후 경희궁 자이 선택 → 5배 유지 + 핀 가시(tabindex="0") + 방향키/버튼 이동!
+      await e1.win.openReRegionDrawer("1111000000", null, null, null);
+      const mmBoxJ = e1.doc.getElementById("re-drawer-minimap");
+      const mmZoomIn = mmBoxJ.querySelector('[aria-label="동 지도 확대"]');
+      for (let i = 0; i < 6; i++) mmZoomIn.dispatch("click");
+      const kBeforePick = e1.win.__RE_STATE.mmView.k;
+      const txBeforeMmKey = e1.win.__RE_STATE.mmView.tx;
+      mmBoxJ.dispatch("keydown", { key: "ArrowRight", target: mmBoxJ });
+      const mmArrowMoved = e1.win.__RE_STATE.mmView.tx < txBeforeMmKey;
+      const txBeforeMmBtn = e1.win.__RE_STATE.mmView.tx;
+      mmBoxJ.querySelector('[aria-label="동 지도 왼쪽으로 이동"]').dispatch("click");
+      const mmPanBtnMoved = e1.win.__RE_STATE.mmView.tx > txBeforeMmBtn;
+      await e1.win.openReRegionDrawer("1111000000", null, null, null);
+      const mmBoxJ2 = e1.doc.getElementById("re-drawer-minimap");
+      for (let i = 0; i < 6; i++) mmBoxJ2.querySelector('[aria-label="동 지도 확대"]').dispatch("click");
+      const jDet = allDetails["1111000000"];
+      const khgDong = jDet.dongs.find(d => d.complexes.some(c => c.name.includes("경희궁")));
+      const khgCx = khgDong.complexes.find(c => c.name.includes("경희궁"));
+      const khgTab = e1.doc.getElementById("re-drawer-dong-tabs").querySelector(`.re-dong-tab[data-dong="${khgDong.name}"]`);
+      khgTab.dispatch("click");
+      const khgPin = e1.doc.getElementById("re-drawer-minimap").querySelector(`[data-pin-complex="${khgCx.name}"]`);
+      const p2dOk = (kBeforePick >= 4.9 && e1.win.__RE_STATE.mmView.k >= 4.9 && khgPin && khgPin.getAttribute("tabindex") === "0");
 
-      // 6) P2-09: seoul_dongs empty/503/missingGu never cached + retry persists across dong tab clicks!
+      // 6) P2-09 + P2-B + P2-C: 503/emptyObj/missingGu/corruptObj/corruptNull 비캐시 + cache:"reload" + 실제 동 탭 클릭 검증!
       const p209Ok = {};
-      for (const mode of ["503", "emptyObj", "missingGu"]) {
-        let calls = 0;
+      for (const mode of ["503", "emptyObj", "missingGu", "corruptObj", "corruptNull"]) {
+        let calls = 0, sawReload = false;
         const em = runEnv({
-          fetch: async (u) => {
+          fetch: async (u, init) => {
             if (!u.includes("seoul_dongs.json")) return undefined;
             calls++;
+            if (calls === 2 && init && init.cache === "reload") sawReload = true;
             if (calls === 1) {
               if (mode === "503") return { ok: false, status: 503 };
               if (mode === "emptyObj") return { ok: true, status: 200, json: async () => ({ by_gu: {} }) };
+              if (mode === "corruptObj") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{}] } }) };
+              if (mode === "corruptNull") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [null] } }) };
               return { ok: true, status: 200, json: async () => ({ by_gu: { "1111000000": [{ name: "사직동", polys: [] }] } }) };
             }
             return { ok: true, status: 200, json: async () => seoulDongs };
@@ -2769,10 +2855,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const rbtn = em.doc.getElementById("re-dongs-retry-btn");
         if (rbtn) { rbtn.dispatch("click"); await new Promise(r => setTimeout(r, 25)); }
         const afterRetry = em.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
-        const dTab = em.doc.getElementById("re-drawer-dong-tabs")?.querySelector(".re-dong-tab[data-dong]");
-        if (dTab) dTab.dispatch("click");
+        const dTabs = em.doc.getElementById("re-drawer-dong-tabs").querySelectorAll(".re-dong-tab");
+        const realDongTab = dTabs.find(b => (b.getAttribute("data-dong") || "").length > 0);
+        const tabFound = Boolean(realDongTab);
+        if (realDongTab) realDongTab.dispatch("click");
+        const selectedChanged = em.win.__RE_STATE.selectedDongName === (realDongTab ? realDongTab.getAttribute("data-dong") : "__FAIL__");
         const afterTab = em.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
-        p209Ok[mode] = (calls === 2 && before === 0 && afterRetry === 22 && afterTab === 22);
+        p209Ok[mode] = (calls === 2 && sawReload && before === 0 && afterRetry === 22 && tabFound && selectedChanged && afterTab === 22);
       }
 
       // 7) P2-14: initial SSR click while regions.json is pending (both orders -> 1 idx, 1 det, 0 errors!)
@@ -2796,40 +2885,160 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         p214Ok[ord] = (idxC === 1 && detC === 1 && !er.doc.getElementById("re-drawer-retry"));
       }
 
-      // 8) N-01/N-02/N-03/N-04/P2-15 static & runtime contract checks
-      const mMob = deskSrc.match(/const syncMobileSortTabOrder = \(\) => \{[\s\S]*?\n    \};/)[0];
-      const chkMob = (vw) => {
-        const bs = Array.from({ length: 6 }, () => ({ a: {}, setAttribute(k, v) { this.a[k] = v; }, removeAttribute(k) { delete this.a[k]; } }));
-        new Function("window", "tableEl", mMob + "\nsyncMobileSortTabOrder();")({ innerWidth: vw }, { querySelectorAll: () => bs });
-        return bs.every(b => (vw <= 640 ? b.a.tabindex === "-1" : b.a.tabindex === undefined));
-      };
-      const n01Ok = chkMob(360) && chkMob(640) && chkMob(641) && chkMob(1366);
-      const lbZoomTag = baseHtml.match(/<button[^>]*id="lightbox-zoom"[^>]*>[\s\S]*?<\/button>/)[0];
-      const lbStageTag = baseHtml.match(/<div[^>]*id="lightbox-stage"[^>]*>/)[0];
-      const n02Ok = /tabindex="0"/.test(lbStageTag);
-      const n03Ok = !/aria-label=/.test(lbZoomTag);
-      const n04Ok = deskSrc.includes('aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기"');
-      const mZoom = appSrc.match(/var syncLightboxZoomUi = function \(full\) \{[\s\S]*?\n      \};/)[0];
-      const chkZoom = (vw, natW) => {
-        const lbl = { textContent: "" }, img = { naturalWidth: natW, style: {} };
-        const fn = new Function("window", "lb", "lbZoomBtn", "lbImg", mZoom + "\nreturn syncLightboxZoomUi;")(
-          { innerWidth: vw }, { classList: { toggle() {} } },
-          { setAttribute() {}, querySelector: () => lbl }, img
-        );
-        fn(true);
-        const w = parseInt(img.style.width, 10);
-        const fitW = Math.min(1040, Math.max(280, vw - 32));
-        return w > fitW && w >= natW && lbl.textContent === "화면 맞춤";
-      };
-      const p215Ok = chkZoom(1366, 832) && chkZoom(1366, 1728) && chkZoom(360, 832);
+      // 8) P2-C 실동작 검증: 실제 app.js 라이트박스 Tab 순환·스크롤·확대 + 실제 re_desk.js 스크리너 67/67 aria-label & 모바일 tabindex!
+      let lbTabOk = false, lbScrollOk = false, lbZoomOk = false, lbEscOk = false;
+      {
+        const lbL = new Map();
+        const mk = (t, id="") => {
+          const o = {
+            tagName: t, id, attrs: id ? { id } : {}, children: [], parentNode: null, hidden: false,
+            style: {}, textContent: "", naturalWidth: 832, scrollTop: 0, scrollLeft: 0, scrollHeight: 1600,
+            listeners: new Map(), _c: new Set(),
+            classList: { toggle(k, f){ const on = f === undefined ? !o._c.has(k) : Boolean(f); on ? o._c.add(k) : o._c.delete(k); return on; }, contains: k => o._c.has(k) },
+            setAttribute(k, v){ o.attrs[k] = String(v); }, getAttribute(k){ return k in o.attrs ? o.attrs[k] : null; },
+            hasAttribute(k){ return k in o.attrs; }, removeAttribute(k){ delete o.attrs[k]; },
+            appendChild(c){ c.parentNode = o; o.children.push(c); return c; },
+            addEventListener(ev, fn){ if (!o.listeners.has(ev)) o.listeners.set(ev, new Set()); o.listeners.get(ev).add(fn); },
+            dispatch(ev, e={}){ e.target=e.target||o; e.preventDefault=e.preventDefault||(()=>{}); e.stopPropagation=e.stopPropagation||(()=>{}); e.stopImmediatePropagation=e.stopImmediatePropagation||(()=>{}); for(const f of o.listeners.get(ev)||[]) f(e); },
+            focus(){ lbDoc.activeElement = o; },
+            scrollBy(dx, dy){ o.scrollLeft=Math.max(0,o.scrollLeft+dx); o.scrollTop=Math.max(0,o.scrollTop+dy); },
+            querySelector(s){ return o.querySelectorAll(s)[0] || null; },
+            querySelectorAll(s){
+              const res = [];
+              const walk = (n) => {
+                for (const c of n.children) {
+                  if (s === ".lb-zoom-lbl" && c._c.has("lb-zoom-lbl")) res.push(c);
+                  else if (s.includes("button:not([disabled])") && (c.tagName === "button" || c.getAttribute("tabindex") === "0")) res.push(c);
+                  walk(c);
+                }
+              };
+              walk(o); return res;
+            },
+          };
+          return o;
+        };
+        const lbRoot = mk("html"), lbBody = mk("body"); lbRoot.appendChild(lbBody);
+        const lb = mk("div", "lightbox"); lb.hidden = true;
+        const lbZoom = mk("button", "lightbox-zoom"); const lbZoomLbl = mk("span"); lbZoomLbl._c.add("lb-zoom-lbl"); lbZoomLbl.textContent = "확대 보기"; lbZoom.appendChild(lbZoomLbl);
+        const lbClose = mk("button", "lightbox-close");
+        const lbStage = mk("div", "lightbox-stage"); lbStage.setAttribute("tabindex", "0");
+        const lbImg = mk("img", "lightbox-img"); lbStage.appendChild(lbImg);
+        lb.appendChild(lbZoom); lb.appendChild(lbClose); lb.appendChild(lbStage);
+        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "test";
+        lbBody.appendChild(comicImg); lbBody.appendChild(lb);
+        const lbDoc = {
+          readyState: "complete", documentElement: lbRoot, body: lbBody, activeElement: lbBody,
+          getElementById: id => [lb, lbZoom, lbClose, lbStage, lbImg].find(x => x.id === id) || null,
+          querySelectorAll: s => s.includes(".zoomable-comic") ? [comicImg] : [],
+          querySelector: () => null,
+          addEventListener: (t, f) => { if (!lbL.has(t)) lbL.set(t, new Set()); lbL.get(t).add(f); },
+        };
+        const lbWin = { innerWidth: 1366, location: { pathname: "/comic", search: "", hash: "" }, addEventListener(){}, matchMedia: () => ({ matches: false, addEventListener(){} }), requestAnimationFrame: fn => fn() };
+        vm.runInNewContext(appSrc, { window: lbWin, document: lbDoc, console, localStorage: { getItem(){ return null; }, setItem(){} }, sessionStorage: { getItem(){ return null; }, setItem(){} }, navigator: { userAgent: "" }, fetch: async()=>({ok:false}), setTimeout, clearTimeout, URLSearchParams, CustomEvent: class {}, Array, Object, Number, String, Math, Boolean, Set, Map, Date });
+        for (const f of lbL.get("DOMContentLoaded") || []) f();
+        comicImg.dispatch("click");
+        const fireDocKey = (key, extra={}) => { const ev = { key, preventDefault(){}, stopImmediatePropagation(){}, ...extra }; for (const f of lbL.get("keydown") || []) f(ev); };
+        const visited = [lbDoc.activeElement.id];
+        fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
+        fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
+        fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
+        lbTabOk = visited.includes("lightbox-stage") && visited.includes("lightbox-zoom") && visited.includes("lightbox-close");
+        lbZoom.dispatch("click");
+        const w832 = parseInt(lbImg.style.width, 10);
+        const lblAfter = lbZoomLbl.textContent;
+        lbImg.naturalWidth = 1728;
+        lbZoom.dispatch("click"); lbZoom.dispatch("click");
+        const w1728 = parseInt(lbImg.style.width, 10);
+        lbZoomOk = (w832 > 1040 && w1728 >= 1728 && lblAfter === "화면 맞춤" && lbZoom.getAttribute("aria-label") === null);
+        fireDocKey("ArrowDown"); fireDocKey("PageDown");
+        lbScrollOk = lbStage.scrollTop >= 440;
+        fireDocKey("Escape");
+        lbEscOk = lb.hidden && lbDoc.activeElement === comicImg;
+      }
+
+      // 실제 re_desk.js 스크리너 VM 실행: 67/67 aria-label + 모바일/데스크톱 리사이즈 6정렬 버튼 tabindex 실동작 검증!
+      const scrRowsHtml = await (async () => {
+        const sWinL = new Map();
+        const mkEl = (tag, id = "") => {
+          const e = {
+            tagName: tag, id, attrs: id ? { id } : {}, children: [], parentNode: null, value: "", hidden: false,
+            textContent: "", innerHTML: "", listeners: new Map(), _c: new Set(),
+            classList: { toggle(k, f){ const on = f === undefined ? !e._c.has(k) : Boolean(f); on ? e._c.add(k) : e._c.delete(k); return on; } },
+            setAttribute(k, v){ e.attrs[k] = String(v); }, getAttribute(k){ return k in e.attrs ? e.attrs[k] : null; },
+            removeAttribute(k){ delete e.attrs[k]; },
+            appendChild(c){ c.parentNode = e; e.children.push(c); return c; },
+            addEventListener(t, f){ if (!e.listeners.has(t)) e.listeners.set(t, new Set()); e.listeners.get(t).add(f); },
+            querySelector(s){ return e.querySelectorAll(s)[0] || null; },
+            querySelectorAll(s){
+              const out = [];
+              const w = (n) => {
+                for (const c of n.children) {
+                  if (s === "th" && c.tagName === "th") out.push(c);
+                  else if ((s === "[data-sort-col]" || s === "thead [data-sort-col]") && "data-sort-col" in c.attrs) out.push(c);
+                  else if (s === ".re-sort-ic" && c._c.has("re-sort-ic")) out.push(c);
+                  w(c);
+                }
+              };
+              w(e); return out;
+            },
+          };
+          return e;
+        };
+        const tbody = mkEl("tbody", "re-screener-tbody");
+        const countEl = mkEl("span", "re-screener-count");
+        const tableEl = mkEl("table", "re-screener-table");
+        const thead = mkEl("thead");
+        const sortBtns = ["price", "jr", "gap", "wow", "y1", "gbd"].map(col => {
+          const th = mkEl("th"), b = mkEl("button");
+          b.setAttribute("data-sort-col", col);
+          th.appendChild(b); thead.appendChild(th); return b;
+        });
+        tableEl.appendChild(thead); tableEl.appendChild(tbody);
+        const byId = { "re-screener-tbody": tbody, "re-screener-count": countEl, "re-screener-table": tableEl };
+        const sDoc = {
+          readyState: "complete", body: mkEl("body"),
+          getElementById: id => byId[id] || null,
+          querySelector: s => (s === "#re-screener-tbody" ? tbody : null),
+          querySelectorAll: () => [],
+          addEventListener(){},
+        };
+        sDoc.body.setAttribute("data-static-build", "1");
+        tbody.closest = (s) => (s === "table" ? tableEl : null);
+        const sWin = {
+          innerWidth: 360,
+          __RE_STATE: { regionsList: regionsIdx.items, regionsReady: true },
+          addEventListener: (t, f) => { if (!sWinL.has(t)) sWinL.set(t, new Set()); sWinL.get(t).add(f); },
+          matchMedia: () => ({ matches: sWin.innerWidth <= 640, addEventListener(){} }),
+        };
+        vm.runInNewContext(deskSrc, {
+          window: sWin, document: sDoc, console, fetch: async () => ({ ok: true, status: 200, json: async () => regionsIdx }),
+          localStorage: { getItem(){ return null; }, setItem(){} }, URLSearchParams, CustomEvent: class {},
+          setTimeout, clearTimeout, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
+        });
+        await new Promise(r => setTimeout(r, 30));
+        const mob360 = sortBtns.every(b => b.getAttribute("tabindex") === "-1");
+        sWin.innerWidth = 640; (sWinL.get("resize") || []).forEach(f => f());
+        const mob640 = sortBtns.every(b => b.getAttribute("tabindex") === "-1");
+        sWin.innerWidth = 641; (sWinL.get("resize") || []).forEach(f => f());
+        const desk641 = sortBtns.every(b => b.getAttribute("tabindex") === null);
+        sWin.innerWidth = 1366; (sWinL.get("resize") || []).forEach(f => f());
+        const desk1366 = sortBtns.every(b => b.getAttribute("tabindex") === null);
+        const ariaMatches = Array.from(tbody.innerHTML.matchAll(/class="re-scr-open-btn"[^>]*aria-label="([^"]+)"/g)).map(m => m[1]);
+        const all67HaveReg = ariaMatches.length === 67 && ariaMatches.every(a => /(규제|부분규제|비규제)/.test(a));
+        return { n01Ok: mob360 && mob640 && desk641 && desk1366, all67HaveReg };
+      })();
 
       console.log(JSON.stringify({
         initCounts, retryCounts,
         totalUniqueNames: allNames.size, exact579Ok,
         danglingAfterZzzz, imeBlocked,
-        stTotal: stationsAll.length, stShown, stDotHits, brDotHits, offTab360, exclTab360,
-        cxTotal, cxLblHits, cxPinHits,
-        p209Ok, p214Ok, n01Ok, n02Ok, n03Ok, n04Ok, p215Ok,
+        mainPanBtnMoved, tipShownHover, tipPersistedOnTipHover, tipDismissedEsc, tipShownFocus,
+        stTotal: stationsAll.length, stShown, stDotHits, brDotHits, offTab360, exclTab360, offscreenFocusMigrated,
+        cxTotal, cxSvgOk, cxSelOk, cxLblHits, cxPinHits,
+        mmArrowMoved, mmPanBtnMoved, p2dOk,
+        p209Ok, p214Ok,
+        lbTabOk, lbScrollOk, lbZoomOk, lbEscOk,
+        n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg,
       }));
     })();
     """
@@ -2841,10 +3050,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["totalUniqueNames"] == 579 and res["exact579Ok"] == 579
     assert res["danglingAfterZzzz"] is None
     assert res["imeBlocked"] is True
+    assert res["mainPanBtnMoved"] is True
+    assert res["tipShownHover"] is True and res["tipPersistedOnTipHover"] is True and res["tipDismissedEsc"] is True and res["tipShownFocus"] is True
     assert res["stTotal"] == 183 and res["stShown"] == 183
     assert res["stDotHits"] == 0 and res["brDotHits"] == 0
     assert res["offTab360"] == 0 and res["exclTab360"] == 0
-    assert res["cxTotal"] == 212 and res["cxLblHits"] == 0 and res["cxPinHits"] == 0
-    assert res["p209Ok"] == {"503": True, "emptyObj": True, "missingGu": True}
+    assert res["offscreenFocusMigrated"] is True
+    assert res["cxTotal"] == 212 and res["cxSvgOk"] == 212 and res["cxSelOk"] == 212
+    assert res["cxLblHits"] == 0 and res["cxPinHits"] == 0
+    assert res["mmArrowMoved"] is True and res["mmPanBtnMoved"] is True and res["p2dOk"] is True
+    assert res["p209Ok"] == {"503": True, "emptyObj": True, "missingGu": True, "corruptObj": True, "corruptNull": True}
     assert res["p214Ok"] == {"indexFirst": True, "detailFirst": True}
-    assert res["n01Ok"] is True and res["n02Ok"] is True and res["n03Ok"] is True and res["n04Ok"] is True and res["p215Ok"] is True
+    assert res["lbTabOk"] is True and res["lbScrollOk"] is True and res["lbZoomOk"] is True and res["lbEscOk"] is True
+    assert res["n01Ok"] is True and res["n04All67Ok"] is True

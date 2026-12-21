@@ -32,6 +32,8 @@
   --re-accent-solid-ink: #ffffff;
   --re-accent-solid-border: #166549;
   --re-focus-ring: #166549;
+  --re-focus-ring-inner: #FFFFFF;
+  --re-focus-ring-outer: #166549;
   --re-warn-ink: #92400E;
   --re-warn-bg: rgba(217, 119, 6, .12);
   --re-warn-border: rgba(217, 119, 6, .28);
@@ -44,7 +46,7 @@
   --re-tooltip-bg: rgba(255, 253, 249, .97);
   --re-tooltip-border: rgba(74, 63, 58, .16);
   --re-tooltip-accent: #1E7E5C;
-  --re-layer-bg: rgba(255, 253, 249, .96);
+  --re-layer-bg: #FFFDF9;
   --re-layer-ink: #332B26;
   --re-layer-border: rgba(74, 63, 58, .22);
   --re-layer-act-bg: #FFFFFF;
@@ -111,6 +113,8 @@
   --re-accent-solid-ink: #ECFDF5;
   --re-accent-solid-border: #10B981;
   --re-focus-ring: #34D399;
+  --re-focus-ring-inner: #0F172A;
+  --re-focus-ring-outer: #FEF08A;
   --re-warn-ink: #FCD34D;
   --re-warn-bg: rgba(251, 191, 36, .16);
   --re-warn-border: rgba(251, 191, 36, .34);
@@ -123,19 +127,19 @@
   --re-tooltip-bg: rgba(20, 27, 39, .97);
   --re-tooltip-border: rgba(148, 163, 184, .24);
   --re-tooltip-accent: #34D399;
-  --re-layer-bg: rgba(20, 27, 39, .90);
+  --re-layer-bg: #161E2E;
   --re-layer-ink: #CBD5E1;
-  --re-layer-border: rgba(148, 163, 184, .26);
-  --re-layer-act-bg: rgba(16, 185, 129, .22);
-  --re-layer-act-ink: #ECFDF5;
+  --re-layer-border: rgba(148, 163, 184, .34);
+  --re-layer-act-bg: #065F46;
+  --re-layer-act-ink: #FFFFFF;
   --re-layer-act-border: #34D399;
-  --re-layer-rivers-bg: rgba(56, 189, 248, .22);
+  --re-layer-rivers-bg: #075985;
   --re-layer-rivers-border: #38BDF8;
-  --re-layer-hw-bg: rgba(245, 158, 11, .22);
+  --re-layer-hw-bg: #78350F;
   --re-layer-hw-border: #FBBF24;
-  --re-layer-sub-bg: rgba(16, 185, 129, .22);
+  --re-layer-sub-bg: #065F46;
   --re-layer-sub-border: #34D399;
-  --re-layer-reg-bg: rgba(251, 191, 36, .20);
+  --re-layer-reg-bg: #713F12;
   --re-layer-reg-border: #FBBF24;
   --re-layer-sep: rgba(148, 163, 184, .22);
   --re-land-shadow: rgba(0, 0, 0, .35);
@@ -191,6 +195,8 @@
     --re-accent-solid-ink: #ECFDF5;
     --re-accent-solid-border: #10B981;
     --re-focus-ring: #34D399;
+    --re-focus-ring-inner: #0F172A;
+    --re-focus-ring-outer: #FEF08A;
     --re-warn-ink: #FCD34D;
     --re-warn-bg: rgba(251, 191, 36, .16);
     --re-warn-border: rgba(251, 191, 36, .34);
@@ -203,19 +209,19 @@
     --re-tooltip-bg: rgba(20, 27, 39, .97);
     --re-tooltip-border: rgba(148, 163, 184, .24);
     --re-tooltip-accent: #34D399;
-    --re-layer-bg: rgba(20, 27, 39, .90);
+    --re-layer-bg: #161E2E;
     --re-layer-ink: #CBD5E1;
-    --re-layer-border: rgba(148, 163, 184, .26);
-    --re-layer-act-bg: rgba(16, 185, 129, .22);
-    --re-layer-act-ink: #ECFDF5;
+    --re-layer-border: rgba(148, 163, 184, .34);
+    --re-layer-act-bg: #065F46;
+    --re-layer-act-ink: #FFFFFF;
     --re-layer-act-border: #34D399;
-    --re-layer-rivers-bg: rgba(56, 189, 248, .22);
+    --re-layer-rivers-bg: #075985;
     --re-layer-rivers-border: #38BDF8;
-    --re-layer-hw-bg: rgba(245, 158, 11, .22);
+    --re-layer-hw-bg: #78350F;
     --re-layer-hw-border: #FBBF24;
-    --re-layer-sub-bg: rgba(16, 185, 129, .22);
+    --re-layer-sub-bg: #065F46;
     --re-layer-sub-border: #34D399;
-    --re-layer-reg-bg: rgba(251, 191, 36, .20);
+    --re-layer-reg-bg: #713F12;
     --re-layer-reg-border: #FBBF24;
     --re-layer-sep: rgba(148, 163, 184, .22);
     --re-land-shadow: rgba(0, 0, 0, .35);
@@ -749,8 +755,7 @@ body[data-market="re"] .desk-tab.active {
   cursor: pointer;
   outline: none;
 }
-.re-region-path:hover,
-.re-region-path:focus-visible {
+.re-region-path:hover {
   filter: brightness(1.06) saturate(1.08);
   stroke: var(--re-region-hover-stroke);
   stroke-width: 2px;
@@ -759,6 +764,16 @@ body[data-market="re"] .desk-tab.active {
   stroke: var(--re-region-sel-stroke);
   stroke-width: 2.6px;
   filter: brightness(1.03) saturate(1.1);
+}
+/* P1-C (WCAG 2.4.7): 선택된 지역 포함 키보드 포커스 시 명확한 이중/점선 포커스 표시 유지 */
+.re-region-path:focus-visible,
+.re-region-path.selected:focus-visible {
+  stroke: var(--re-focus-ring-outer);
+  stroke-width: 3.6px;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 3px var(--re-focus-ring-inner)) brightness(1.08);
+  outline: 2.5px solid var(--re-focus-ring-outer);
+  outline-offset: 1px;
 }
 .re-region-path.is-dim {
   opacity: .26;
@@ -921,40 +936,25 @@ body[data-market="re"] .desk-tab.active {
   pointer-events: none;
 }
 
-/* nihonchizu 영감 플로팅 우측 레이어 개별 ON/OFF 필 스택 */
-.re-layers-mobile-btn {
-  display: none;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 16;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--re-float-border);
-  background: var(--re-float-bg);
-  backdrop-filter: blur(8px);
-  color: var(--re-float-ink);
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(74, 63, 58, .16);
-  cursor: pointer;
+/* 비겹침 상단 레이어 바 — 지도 폴리곤 가림·배경 혼색 0건 (WCAG 1.4.3 / 2.4.11) */
+.re-map-layers-bar {
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .re-layers-stack {
-  position: absolute;
-  z-index: 15;
-  right: 14px;
-  top: 14px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .re-layer-sep {
-  width: 56px;
-  height: 1px;
+  width: 1px;
+  height: 18px;
   background: var(--re-layer-sep);
-  margin: 2px 4px;
+  margin: 0 2px;
 }
 .re-layer-pill {
   display: inline-flex;
@@ -965,19 +965,17 @@ body[data-market="re"] .desk-tab.active {
   border-radius: 999px;
   border: 1px solid var(--re-layer-border);
   background: var(--re-layer-bg);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 6px rgba(74, 63, 58, .12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
   color: var(--re-layer-ink);
   font-size: 12px;
   font-weight: 680;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 .re-layer-pill:hover {
-  transform: translateX(-2px);
   color: var(--ink);
-  background: var(--surface);
+  border-color: var(--re-focus-ring-outer);
 }
 .re-layer-pill[aria-pressed="false"] .re-layer-ico {
   filter: grayscale(1);
@@ -987,55 +985,67 @@ body[data-market="re"] .desk-tab.active {
   background: var(--re-layer-act-bg);
   color: var(--re-layer-act-ink);
   border-color: var(--re-layer-act-border);
-  box-shadow: inset 0 0 0 1.2px var(--re-layer-act-border), 0 2px 8px rgba(0, 0, 0, .14);
+  box-shadow: inset 0 0 0 1.2px var(--re-layer-act-border), 0 1px 4px rgba(0, 0, 0, .14);
 }
 .re-layer-pill[data-re-layer="rivers"][aria-pressed="true"] {
   background: var(--re-layer-rivers-bg);
   border-color: var(--re-layer-rivers-border);
-  box-shadow: inset 0 0 0 1px var(--re-layer-rivers-border), 0 2px 8px rgba(0, 0, 0, .12);
+  box-shadow: inset 0 0 0 1px var(--re-layer-rivers-border), 0 1px 4px rgba(0, 0, 0, .12);
 }
 .re-layer-pill[data-re-layer="highways"][aria-pressed="true"] {
   background: var(--re-layer-hw-bg);
   border-color: var(--re-layer-hw-border);
-  box-shadow: inset 0 0 0 1px var(--re-layer-hw-border), 0 2px 8px rgba(0, 0, 0, .12);
+  box-shadow: inset 0 0 0 1px var(--re-layer-hw-border), 0 1px 4px rgba(0, 0, 0, .12);
 }
 .re-layer-pill[data-re-layer="subway"][aria-pressed="true"] {
   background: var(--re-layer-sub-bg);
   border-color: var(--re-layer-sub-border);
-  box-shadow: inset 0 0 0 1px var(--re-layer-sub-border), 0 2px 8px rgba(0, 0, 0, .12);
+  box-shadow: inset 0 0 0 1px var(--re-layer-sub-border), 0 1px 4px rgba(0, 0, 0, .12);
 }
 .re-layer-pill[data-re-layer="regulation"][aria-pressed="true"] {
   background: var(--re-layer-reg-bg);
   border-color: var(--re-layer-reg-border);
-  box-shadow: inset 0 0 0 1px var(--re-layer-reg-border), 0 2px 8px rgba(0, 0, 0, .12);
+  box-shadow: inset 0 0 0 1px var(--re-layer-reg-border), 0 1px 4px rgba(0, 0, 0, .12);
 }
 .re-layer-ico { font-size: 13px; line-height: 1; }
 
-/* 플로팅 줌 컨트롤 (nihonchizu 원형 캡슐) & 범례 & 호버 툴팁 */
-.re-zoom-stack {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
+/* 비겹침 하단 범례 + 단일 클릭 방향 이동(WCAG 2.5.7) + 줌 바 */
+.re-map-footer {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.re-map-controls-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.re-pan-pad,
+.re-zoom-stack {
+  display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
-  background: var(--re-float-bg);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--re-float-border);
+  padding: 3px 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 6px 20px -6px rgba(74, 63, 58, .22);
-  z-index: 15;
 }
+.re-pan-btn,
 .re-zoom-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   display: grid;
@@ -1043,34 +1053,27 @@ body[data-market="re"] .desk-tab.active {
   transition: background .15s ease, color .15s ease;
 }
 .re-zoom-level {
-  font-size: 10.5px;
+  min-width: 36px;
+  text-align: center;
+  font-size: 11px;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
   line-height: 1.1;
-  padding: 1px 0;
+  padding: 1px 2px;
   user-select: none;
 }
-.re-zoom-btn:hover { background: var(--surface-2); color: var(--ink); }
+.re-pan-btn:hover,
+.re-zoom-btn:hover { background: var(--surface); color: var(--ink); }
 
 .re-map-legend {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 12;
-  background: var(--re-float-bg);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--re-float-border);
-  border-radius: 14px;
-  box-shadow: 0 4px 14px -4px rgba(74, 63, 58, .16);
-  padding: 7px 12px;
-  font-size: 11.5px;
+  flex: 1 1 280px;
+  min-width: 0;
+  font-size: 12px;
   color: var(--ink-2);
-  max-width: calc(100% - 148px);
-  box-sizing: border-box;
 }
 .re-legend-cta {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 720;
   color: var(--re-accent);
   white-space: nowrap;
@@ -1095,9 +1098,10 @@ body[data-market="re"] .desk-tab.active {
   flex-shrink: 0;
 }
 
+/* P1-E (WCAG 1.4.13): 포인터 진입 유지 가능(pointer-events: auto), Escape 해제 지원 */
 .re-map-tooltip {
   position: absolute;
-  pointer-events: none;
+  pointer-events: auto;
   z-index: 25;
   background: var(--re-tooltip-bg);
   color: var(--ink);
@@ -1326,9 +1330,24 @@ body[data-market="re"] .desk-tab.active {
   border-color: var(--re-accent-solid-border);
 }
 .re-mm-zbtn:focus-visible,
-.re-mm-expand-btn:focus-visible { outline: 2px solid var(--re-focus-ring); outline-offset: 1px; }
+.re-mm-expand-btn:focus-visible {
+  outline: 2.5px solid var(--re-focus-ring-outer);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--re-focus-ring-inner), 0 0 0 4.5px var(--re-focus-ring-outer);
+}
+.re-dong-minimap-box:focus-visible {
+  outline: 2.5px solid var(--re-focus-ring-outer);
+  outline-offset: -3px;
+}
 .re-dong-poly:hover { fill: var(--re-dong-hover-fill); }
 .re-dong-poly.active { fill: var(--re-dong-active-fill); stroke: var(--re-dong-active-stroke); stroke-width: 1.8; }
+.re-dong-poly:focus-visible,
+.re-dong-poly.active:focus-visible {
+  stroke: var(--re-focus-ring-outer);
+  stroke-width: 3px;
+  stroke-dasharray: 5 2.5;
+  outline: 2px solid var(--re-focus-ring-outer);
+}
 
 .re-dong-tabs {
   display: flex;
@@ -1526,14 +1545,16 @@ body[data-market="re"] .desk-tab.active {
 .re-pill:focus-visible,
 .re-scope-btn:focus-visible,
 .re-layer-pill:focus-visible,
+.re-pan-btn:focus-visible,
 .re-zoom-btn:focus-visible,
 .re-preset-chip:focus-visible,
 .re-zone-card:focus-visible,
 .re-dong-tab:focus-visible,
 .re-complex-card:focus-visible,
 .re-scr-open-btn:focus-visible {
-  outline: 2.5px solid var(--re-focus-ring);
+  outline: 2.5px solid var(--re-focus-ring-outer);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--re-focus-ring-inner), 0 0 0 4.5px var(--re-focus-ring-outer);
 }
 
 /* ── 초보자 빠른 프로필 & 자금 구성 바 ── */
@@ -1925,48 +1946,29 @@ body[data-market="re"] .desk-tab.active {
   .re-field input,
   .re-field select { min-height: 42px; }
   .re-ext-inline { min-height: 36px; padding: 4px 6px; }
-  .re-layers-mobile-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 40px;
-    padding: 0 13px;
-    font-size: 12.5px;
+  .re-map-layers-bar {
+    padding: 6px 10px;
   }
   .re-layers-stack {
-    display: none;
-    top: 58px;
-    right: 10px;
-    z-index: 24;
-    padding: 8px;
-    border-radius: 14px;
-    background: var(--re-float-bg);
-    border: 1px solid var(--re-float-border);
-    box-shadow: 0 10px 26px rgba(74, 63, 58, .26);
+    flex-wrap: nowrap;
+    width: max-content;
   }
-  .re-layers-stack.is-open {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-items: stretch;
-    gap: 6px;
-  }
-  .re-layers-stack.is-open .re-layer-sep { display: none; }
-  .re-layers-stack.is-open .re-layer-pill {
-    height: 40px;
+  .re-layer-pill {
+    height: 36px;
     padding: 0 11px;
     font-size: 12px;
-    justify-content: center;
   }
-  .re-map-legend {
-    left: 10px;
-    bottom: 10px;
-    padding: 6px 9px;
-    font-size: 10.5px;
-    max-width: calc(100% - 72px);
+  .re-map-footer {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .re-map-controls-row {
+    width: 100%;
+    justify-content: space-between;
   }
   .re-legend-scale { gap: 4px 7px; margin-top: 2px; }
-  .re-zoom-stack { right: 10px; bottom: 10px; }
-  .re-zoom-btn { width: 40px; height: 40px; }
+  .re-pan-btn,
+  .re-zoom-btn { width: 38px; height: 38px; }
   .re-sim-grid,
   .re-sim-result,
   .re-kpi-grid { grid-template-columns: 1fr; }
