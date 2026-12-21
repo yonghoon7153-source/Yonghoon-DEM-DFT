@@ -6,7 +6,7 @@ with sync_playwright() as w:
  p.set_default_timeout(18000)
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{voiceOn:true,useStt:false,saveVideo:false}}));
+ p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:true,voiceOn:true,useStt:false,saveVideo:false}}));
  navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('denied','NotAllowedError')};""")
  p.route('**/api/tts*',lambda r:r.fulfill(status=503,body='unavailable'))
  p.route('**/*.mp3*',lambda r:r.abort())

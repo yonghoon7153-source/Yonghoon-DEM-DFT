@@ -136,7 +136,7 @@ export function SaveButton({
     </div>
   );
 }
-export function ScriptPad({ app, beginOpen }: { app: AppApi; beginOpen?: boolean }) {
+export function ScriptPad({ app, beginOpen, inSettings }: { app: AppApi; beginOpen?: boolean; inSettings?: boolean }) {
   const { connected } = useDrive();
   const text = app.data.draft || "";
   return (
@@ -158,7 +158,7 @@ export function ScriptPad({ app, beginOpen }: { app: AppApi; beginOpen?: boolean
       </label>
       <p className="muted small">
         이 기기에서 이어 쓸 수 있어요.{" "}
-        {connected ? "저장 버튼을 눌러야 Drive에 올라가요." : "Drive 연결과 불러오기는 설정에서 할 수 있어요."}
+        {connected ? "저장 버튼을 눌러야 Drive에 올라가요." : inSettings ? "위에서 Drive를 연결할 수 있어요." : "Drive 연결과 불러오기는 설정에서 할 수 있어요."}
       </p>
       {text.trim() && (
         <div className="row">
@@ -414,7 +414,7 @@ export default function DrivePanel({ app }: { app: AppApi }) {
           Drive 설정 다시 확인
         </button>
       )}
-      <ScriptPad app={app} />
+      <ScriptPad app={app} inSettings />
     </section>
   );
 }

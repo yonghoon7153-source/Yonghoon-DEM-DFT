@@ -7,7 +7,7 @@ export function bridgeBase(address: string, pages = onPages): string {
   if (!pages) return address || "";
   const url = /^https:\/\//i.test(address) ? new URL(address) : null;
   if (!url || url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
-    throw new Error("설정에서 본인 다리 서버의 HTTPS 주소를 입력해 주세요.");
+    throw new Error("설정에서 본인 PC 리뷰 서버의 HTTPS 주소를 입력해 주세요.");
   }
   return url.href.replace(/\/+$/, "");
 }

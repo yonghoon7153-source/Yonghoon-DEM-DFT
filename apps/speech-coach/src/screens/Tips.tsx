@@ -42,7 +42,11 @@ export default function Tips({ focus }: { focus?: string }) {
         <section className="plain" key={ax}>
           <h2>{AXIS_LABEL[ax]}에서 듣는 지적</h2>
           {results.filter((c) => c.axis === ax).map((c) => (
-            <details key={c.id} id={`c-${c.id}`} open={focus === c.id}>
+            <details key={c.id} id={`c-${c.id}`} open={focus === c.id} onToggle={e=>{
+              if(!e.currentTarget.isConnected)return;
+              if(e.currentTarget.open)history.replaceState(null,"","#tips/"+c.id);
+              else if(location.hash==="#tips/"+c.id)history.replaceState(null,"","#tips");
+            }}>
               <summary>
                 {c.title} {c.auto ? <small className="tag">자동 측정</small> : <small className="tag soft">직접 확인</small>}
               </summary>
@@ -56,7 +60,9 @@ export default function Tips({ focus }: { focus?: string }) {
               {c.measures && <p className="muted small">앱이 실제로 재는 것: {c.measures}</p>}
               {c.threshold && (
                 <p className="muted small">
-                  문턱: {c.threshold.goodMin ?? "—"} – {c.threshold.goodMax ?? "—"} {c.threshold.unit}
+                  권장 기준 · {c.id==="C-HOOK" ? "첫 1분 안에 결론을 알려 주세요" : c.threshold.goodMin == null ? `${c.threshold.goodMax}${c.threshold.unit} 이하` :
+                    c.threshold.goodMax == null ? `${c.threshold.goodMin}${c.threshold.unit} 이상` :
+                    `${c.threshold.goodMin}~${c.threshold.goodMax}${c.threshold.unit}`}
                 </p>
               )}
 

@@ -99,8 +99,9 @@ export function addDays(a: string, n: number): string {
 }
 
 /** 연습한 날 집합 */
-export function practiceDays(sessions: SessionRecord[]): Set<string> {
+export function practiceDays(sessions: SessionRecord[], manual: {date:string;seconds:number}[] = []): Set<string> {
   const s = new Set<string>();
+  for (const r of manual) if (r.seconds >= RULES.minPracticeSec) s.add(r.date);
   for (const r of sessions) if (r.summary.durationSec >= RULES.minPracticeSec) s.add(r.date);
   return s;
 }

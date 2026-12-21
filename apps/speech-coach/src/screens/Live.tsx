@@ -9,7 +9,7 @@ import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
 import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
-import { COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionMet } from "../lib/habit.ts";
+import { RULES, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionMet } from "../lib/habit.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { coach, COACHING, type Cue } from "../data/coaching.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
@@ -35,6 +35,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
   const [ownKw, setOwnKw] = useState<string>(() => {
     try { return localStorage.getItem("rehearsal-lab/own-kw") ?? ""; } catch { return ""; }
   });
+  const [stt,setStt]=useState(s.useStt);
   const [cam, setCam] = useState(s.useCamera);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -160,7 +161,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     const sn: Sensor = sensor.current ?? new Sensor({
       manual: withoutDevices,
       useCamera: cam,
-      useStt: s.useStt,
+      useStt: stt,
       record: s.saveVideo,
       keywords,
       onTick: setSnap,
@@ -319,7 +320,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     }
     update((d) => {
       const before = d.sessions.filter((x) => x.date === today);
-      const days = practiceDays([...d.sessions, rec]);
+      const days = practiceDays([...d.sessions, rec],d.manualLog);
       const g = applySession(d.habit, { session: rec, sessionsToday: before, streakAfter: currentStreak(days, today), recent: d.sessions }, today);
       rec.affinityGained = g.gained;
       return {
@@ -361,6 +362,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
   if (phase === "setup")
     return (
       <>
+        <div className="setup-content">
         <header className="top">
           <button className="btn ghost" onClick={() => go({ name: "home" })}>
             닫기
@@ -375,25 +377,6 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
             <p>{mission.how}</p>
           </section>
         )}
-        <section className="card scenario">
-          <h2>발표 상황</h2>
-          <div className="seg" role="group" aria-label="발표 주제">
-            {BUILTIN_TALKS.map((t) => (
-              <button key={t.id} className={t.id === talkId ? "on" : ""} aria-pressed={t.id === talkId} onClick={() => {preparation.stop();setTalkId(t.id)}}>
-                {t.title} · {mission?.minutes??t.minutes}분
-              </button>
-            ))}
-          </div>
-          <p className="muted small">{talk.note}</p>
-          <label className="field"><span>발표 주제 (선택)</span>
-            <input maxLength={80} placeholder="예: 동네 도서관을 더 편하게 쓰는 법" value={topic} onChange={e=>setTopic(e.target.value)} />
-          </label>
-          <h3>질문 난이도</h3>
-          <div className="seg" role="group" aria-label="질문 난이도">
-            {LEVELS.map(x=><button className={level.id===x.id?"on":""} aria-pressed={level.id===x.id} key={x.id} onClick={()=>setDifficulty(x.id)}>{x.title}</button>)}
-          </div>
-          <p className="small muted" role="status">{level.note} · 발화가 쉴 때만 자동으로 질문해요. 기기 없이 할 때는 직접 질문을 받으세요.</p>
-        </section>
         <section className="card audience">
           <h2>들어 줄 사람</h2>
           <div className="seg" role="group" aria-label="청중 선택">
@@ -417,6 +400,25 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
               <p className="small" role="status">{preparation.unavailable || preparation.source==="text" ? "자막만 표시 · 설정에서 목소리 연결을 확인해 주세요." : "기기 음성으로 재생"}</p>}
             </div>
           </div>
+        </section>
+        <section className="card scenario">
+          <h2>발표 상황</h2>
+          <div className="seg" role="group" aria-label="발표 주제">
+            {BUILTIN_TALKS.map((t) => (
+              <button key={t.id} className={t.id === talkId ? "on" : ""} aria-pressed={t.id === talkId} onClick={() => {preparation.stop();setTalkId(t.id)}}>
+                {t.title} · {mission?.minutes??t.minutes}분
+              </button>
+            ))}
+          </div>
+          <p className="muted small">{talk.note}</p>
+          <label className="field"><span>발표 주제 (선택)</span>
+            <input maxLength={80} placeholder="예: 동네 도서관을 더 편하게 쓰는 법" value={topic} onChange={e=>setTopic(e.target.value)} />
+          </label>
+          <h3>질문 난이도</h3>
+          <div className="seg" role="group" aria-label="질문 난이도">
+            {LEVELS.map(x=><button className={level.id===x.id?"on":""} aria-pressed={level.id===x.id} key={x.id} onClick={()=>setDifficulty(x.id)}>{x.title}</button>)}
+          </div>
+          <p className="small muted" role="status">{level.note} · 발화가 쉴 때만 자동으로 질문해요. 기기 없이 할 때는 직접 질문을 받으세요.</p>
         </section>
         <section className="card talk-options" id="talk-options">
           <h2>대본과 핵심어</h2>
@@ -454,14 +456,17 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
             {s.saveVideo ? " 허용한 영상이나 소리는 이 기기에 저장돼요. 설정에서 저장을 끌 수 있어요." : " 녹화와 녹음 저장은 꺼져 있어요."}
           </p>
           <p className="muted small">연습 흐름을 지키기 위해 설정은 연습을 닫은 뒤에 바꿀 수 있어요.</p>
-          {s.useStt && <p className="muted small">받아쓰기가 켜져 있어요. 브라우저가 음성을 인식 서버로 보낼 수 있어요. 설정에서 끌 수 있어요.</p>}
+          <label className="switch"><input type="checkbox" checked={stt} aria-describedby="stt-info" onChange={e=>setStt(e.target.checked)}/><span>이번 연습에서 받아쓰기 사용</span></label>
+          <p id="stt-info" className="muted small">속도·군말·핵심어 분석에 사용해요. 브라우저가 Google·Apple 등으로 음성을 보낼 수 있어요.</p>
+          <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="/terms/" target="_blank" rel="noopener">이용약관</a>
         </section>
+        </div>
         <section className="start-bar" aria-label="연습 시작">
           <button type="button" className="preflight" onClick={() => {
             document.getElementById("device-choices")?.focus({preventScroll:true});
             document.querySelector(".device-notes")?.scrollIntoView({block:"center"});
           }} aria-controls="device-choices">
-            <span>{cam ? "카메라 + 마이크" : "마이크"} · {s.saveVideo ? "기기 저장" : "저장 안 함"}{s.useStt&&<span className="stt-hint"> · 받아쓰기(외부 전송 가능)</span>}</span>
+            <span>{cam ? "카메라 + 마이크" : "마이크"} · {s.saveVideo ? "기기 저장" : "저장 안 함"}{stt&&<span className="stt-hint"> · 받아쓰기(외부 전송 가능)</span>}</span>
             <span aria-hidden="true">⌄</span><span className="visually-off">기기와 권한 확인</span>
           </button>
           <button className="btn ghost" aria-label="기기 없이 시간과 질문만 연습" onClick={() => start(true)}>기기 없이</button>
@@ -476,7 +481,15 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     return <section className="card session-status">
       <h1>수동 연습을 마쳤어요</h1>
       <p>{Math.floor(manualSeconds / 60)}분 {manualSeconds % 60}초 · 답한 질문 {qa.current.length}개</p>
-      <p className="muted small">기기를 사용하지 않아 녹화와 측정 기록은 남기지 않았어요.</p>
+      <p className="muted small">녹화나 분석 없이 시간과 답변 수만 저장할 수 있어요. 2분 이상이면 연속 일수에도 반영돼요.</p>
+      <button className="btn" onClick={()=>{
+        update(d=>{
+          const manualLog=[...(d.manualLog??[]),{date:today,seconds:manualSeconds,questions:qa.current.length}];
+          const days=practiceDays(d.sessions,manualLog);
+          return {...d,manualLog,habit:manualSeconds<RULES.minPracticeSec?d.habit:{...d.habit,lastPracticeDate:today,decayAppliedThrough:today,absenceDecay:0,pendingComeback:false,bestStreak:Math.max(d.habit.bestStreak,currentStreak(days,today))}};
+        });
+        go({name:"history"});
+      }}>수동 기록 저장</button>
       <button className="btn primary" onClick={() => go({ name: "home" })}>홈으로</button>
     </section>;
 

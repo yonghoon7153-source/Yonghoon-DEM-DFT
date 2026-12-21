@@ -100,7 +100,7 @@ function Draft({value,commit,k,max}:{value:string;commit:(v:string)=>void;k:"nam
 }
 const modes={polite:"계속 존댓말",ask:"한 번 물어보기",casual:"4단계부터 반말 허용"};
 const consentHelp:Partial<Record<Pref,string>>={
- voiceOn:"켜면 인사와 코칭을 읽고, 끄면 재생을 멈추고 자막만 보여요.",
+ voiceOn:"켜면 이름·주제·연습 수치가 포함될 수 있는 코칭 문장을 Typecast로 보내요. 끄면 자막만 보여요.",
  rememberPractice:"끄면 지난 연습 내용을 다음 대사에 반영하지 않아요.",
  voiceBrowserFallback:"하은 연결이 안 될 때 기기 음성을 허용할지 정해요.",
  bridgeUrl:"다음 리뷰 요청이 이 주소로 전달돼요. 주소를 되돌려도 이미 보낸 데이터는 회수할 수 없어요.",
@@ -110,7 +110,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
   const { data, update }=app;
   const s=data.settings;
   const stage=stageFor(data.habit.affinity);
-  const outfit=forHome(stage.level,practiceDays(data.sessions).has(app.today));
+  const outfit=forHome(stage.level,practiceDays(data.sessions,data.manualLog).has(app.today));
   const [preview,setPreview]=useState<Emotion>("idle");
   const [eraseError,setEraseError]=useState("");
   const [group,groupBy]=useState<Group>(initialGroup);

@@ -31,7 +31,7 @@ export default function ServerVoice({ settings,children }: { settings: Settings;
               void voice.play("안녕하세요. [[pause 0.25]] 용순이예요. 같이 연습해 볼까요?", "encourage", 1);
             }}
           >
-            {voice.pending ? "준비 중 · 취소" : voice.speaking ? "멈추기" : "하은 목소리 듣기"}
+            {voice.pending ? "준비 중 · 취소" : voice.speaking ? "멈추기" : "용순이 목소리 듣기"}
           </button>
         )}
         <button type="button" className="btn small" disabled={busy || status.phase==="checking"}

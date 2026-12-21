@@ -40,8 +40,8 @@ export const DEFAULT_SETTINGS: Settings = {
   name: onPages ? "발표자" : "용훈",
   paceMin: 260,
   paceMax: 340,
-  useStt: true,
-  useCamera: true,
+  useStt: false,
+  useCamera: false,
   sendFrames: false,
   engine: "off",
   bridgeUrl: "",
@@ -58,12 +58,14 @@ export const DEFAULT_SETTINGS: Settings = {
   saveVideo: true,
   remindOn: true,
   remindHour: 20,
-  voiceOn: true,
+  voiceOn: false,
   voiceVolume: 0.8,
   voiceBrowserFallback: false,
 };
 
 export interface AppData {
+  prepMemo?: string;
+  manualLog?: {date:string; seconds:number; questions:number}[];
   visualReports?: { id: string; date: string; visual: import("./types.ts").VisualSummary }[];
   draft?: string; // 발표 대본은 기기에 보관하고 명시적으로 저장할 때만 Drive로 보낸다.
   openingMemory?: { kind: import("./relationship.ts").Opening; sessionId: string };

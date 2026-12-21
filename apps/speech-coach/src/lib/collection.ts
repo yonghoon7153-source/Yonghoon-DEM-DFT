@@ -16,7 +16,7 @@ export function milestones(records: SessionRecord[]) {
 }
 
 // Remember only the date and an opaque story id. Never import GPS or fetch a weather service.
-export function collectionContext(d: AppData, now: Date, days = practiceDays(d.sessions)):
+export function collectionContext(d: AppData, now: Date, days = practiceDays(d.sessions,d.manualLog)):
   Pick<EventContext,"practiceDays"|"sinceFirstPractice"|"reserved"|"sky"|"collectionOpen"|"milestones"> {
   const today = ymd(now);
   const sky = d.settings.skyToday;

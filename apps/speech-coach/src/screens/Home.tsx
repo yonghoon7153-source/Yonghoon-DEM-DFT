@@ -1,4 +1,4 @@
-import { GENERAL } from "../data/talks.ts";
+import { FirstSteps } from "../components/FirstSteps.tsx";
 import { dialogueEnded } from "../mascot/smile.ts";
 import { forHome } from "../lib/wardrobe.ts";
 import { OPENING_BEATS, speechOptions } from "../lib/relationship.ts";
@@ -20,15 +20,16 @@ const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
 export default function Home({ app }: { app: AppApi }) {
   const { data, today, update, go, reduced } = app;
-  const [firstTopic,setFirstTopic]=useState("");
+
   const s = data.settings;
-  const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
+  const days = useMemo(() => practiceDays(data.sessions,data.manualLog), [data.sessions,data.manualLog]);
   const streak = currentStreak(days, today);
   const stage = stageFor(data.habit.affinity);
   const next = STAGES.find((x) => x.min > data.habit.affinity);
   const temp = temperature(days, today);
   const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
   const doneToday = days.has(today);
+  const [voicePrompt,showVoicePrompt]=useState(false);
   const [talking, setTalking] = useState(false);
   const lastDeep = [...data.sessions].reverse().find((x) => x.deep)?.deep ?? null;
   const prep = pickPrep(data.prep ?? null, localPrep({ today, topic: s.researchTopic, sessions: data.sessions, feedback: lastDeep }), today);
@@ -59,6 +60,15 @@ export default function Home({ app }: { app: AppApi }) {
     update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5), lastRemindDate: utt.key.startsWith("remind_") ? today : d.lastRemindDate }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(()=>{
+    if(voicePrompt && !s.voiceOn) document.getElementById("voice-choice")?.focus();
+    if(voicePrompt && s.voiceOn){
+      showVoicePrompt(false);
+      document.querySelector<HTMLButtonElement>(".stage-talk button")?.focus();
+      if(utt && s.voiceVolume>0) void v.playLines(utt.lines,stage.level);
+    }
+  },[voicePrompt,s.voiceOn]);
+
   const voiceAction = v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기";
   const source = v.unavailable ? "text" : v.source;
   const sourceLabel = source === "recorded" ? "하은 녹음" : source === "browser" ? "기기 음성"
@@ -69,10 +79,16 @@ export default function Home({ app }: { app: AppApi }) {
   return (
     <>
       <header className="top">
-        <h1><img className="lab-mark" src="icons/icon.svg" width="40" height="40" alt="" />오늘의 연습</h1>
+        <h1><img className="lab-mark" src="icons/icon.svg" width="40" height="40" alt="" />리허설 랩</h1>
         <time className="day-mark" dateTime={today}>{Number(today.slice(5,7))}월 {Number(today.slice(-2))}일 {WD[new Date(today + "T12:00:00").getDay()]}요일</time>
       </header>
 
+      <div className="home-main">
+      {!data.sessions.length && !data.manualLog?.length && <section className="intro">
+        <h2>오늘의 연습</h2>
+        <p>기기에서 말속도·군말·시선을 점검하고 질의응답을 연습해요.</p>
+        <p className="small">녹화는 직접 공유하기 전까지 이 기기에만 남아요. <a href="/privacy/" target="_blank" rel="noopener">외부 전송 안내</a></p>
+      </section>}
       <section className="stage" aria-label="용순이">
         <div className="stage-stats">
           <div className="stat">
@@ -102,6 +118,7 @@ export default function Home({ app }: { app: AppApi }) {
             nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={176} reduced={reduced} />
           <div className="stage-talk">
             {utt && <Bubbles bubbles={utt.bubbles} speed={reduced ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
+            {utt && !s.voiceOn && <button className="btn chip-btn" aria-expanded={voicePrompt} onClick={()=>showVoicePrompt(!voicePrompt)}><LabIcon name="sound" size={19}/>목소리 듣기</button>}
             {utt && s.voiceOn && s.voiceVolume > 0 && (
               <button
                 className="btn chip-btn"
@@ -128,22 +145,27 @@ export default function Home({ app }: { app: AppApi }) {
 
       {source==="text" && s.voiceOn && <p role="status" className="muted small">자막으로 안내 중이에요. 연결을 확인한 뒤 다시 듣기를 눌러 주세요.</p>}
       <MemoryNotice app={app} onOpen={v.halt} />
-      {!data.sessions.length&&!data.flags["welcome:v2"] && <section className="card quick" aria-labelledby="first-title">
-        <h2 id="first-title">첫 연습을 시작해 볼까요?</h2>
-        <label className="field"><span>1단계 · 한 문장으로 주제 정하기</span>
-          <input maxLength={80} placeholder="예: 우리 팀의 새 아이디어" value={firstTopic} onChange={e=>setFirstTopic(e.target.value)}/>
-        </label>
-        <div hidden={!firstTopic.trim()}>
-          <h3>2단계 · 누구에게 말할까요?</h3>
-          <p className="small">청중을 고르면 연습 준비로 이동해요. ‘기기 없이’로 바로 말하거나 ‘시작하기’로 측정해 보세요.</p>
-          <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
-            <button key={personaId} onClick={()=>go({name:"live",reprise:{personaId,talkId:"topic",topic:firstTopic.trim()}})}>{a.name}</button>)}</div>
-        </div>
-        <div className="row between">
-          <button className="link" onClick={()=>go({name:"live"})}>건너뛰기</button>
-          <button className="link" onClick={()=>update(d=>({...d,flags:{...d.flags,"welcome:v2":true}}))}>안내 닫기</button>
-        </div>
+      {voicePrompt && !s.voiceOn && <section className="voice-choice" tabIndex={-1} id="voice-choice" aria-label="목소리 사용 선택">
+        <h2>용순이 목소리로 듣기</h2>
+        <p className="small">켜면 이름·주제·연습 수치가 담길 수 있는 코칭 문장을 Typecast로 보내요. 설정에서 언제든 끌 수 있어요.</p>
+        <div className="row"><button className="btn" onClick={()=>{showVoicePrompt(false);document.querySelector<HTMLButtonElement>(".stage-talk button")?.focus()}}>자막만 보기</button>
+        <button className="btn primary" onClick={()=>{unlockAudio();update(d=>({...d,settings:{...d.settings,voiceOn:true}}))}}>동의하고 켜기</button></div>
       </section>}
+      <section className="plain weekly">
+        <h2><LabIcon name="star" size={27} />이번 주</h2>
+        <ol className="week">
+          {week.map((d) => (
+            <li key={d} className={`${days.has(d) ? "done" : ""}${d === today ? " today" : ""}`}>
+              <span>{WD[new Date(d + "T00:00:00").getDay()]}</span>
+              <i role="img" aria-label={days.has(d) ? "연습함" : "안 함"} />
+            </li>
+          ))}
+        </ol>
+        <p className="muted small">하루 빠져도 괜찮아요. 이틀까지는 아무것도 줄지 않아요.</p>
+      </section>
+      </div>
+      <div className="home-side">
+      {!data.sessions.length&&!data.manualLog?.length&&!data.flags["welcome:v2"] && <FirstSteps app={app}/>}
       <section className="card mission">
         <h2><LabIcon name="mission" size={31} /><span>{mission.title}</span></h2>
         <p>{mission.how}</p>
@@ -161,6 +183,9 @@ export default function Home({ app }: { app: AppApi }) {
         <p>{prep.summaryMission}</p>
         <details className="prep-notes">
           <summary>예상 질문 {prep.questions.length}개와 준비 메모</summary>
+        <label className="field"><span>준비 메모 · 이 기기에 자동 저장</span>
+          <textarea rows={3} maxLength={1200} placeholder="답변에 넣을 근거를 적어 보세요" value={data.prepMemo??""} onChange={e=>{const prepMemo=e.target.value;update(d=>({...d,prepMemo}))}}/>
+        </label>
         <ol className="prep-q">
           {prep.questions.map((q) => (
             <li key={q}>{q}</li>
@@ -171,18 +196,7 @@ export default function Home({ app }: { app: AppApi }) {
         </details>
       </section>
 
-      <section className="plain">
-        <h2><LabIcon name="star" size={27} />이번 주</h2>
-        <ol className="week">
-          {week.map((d) => (
-            <li key={d} className={`${days.has(d) ? "done" : ""}${d === today ? " today" : ""}`}>
-              <span>{WD[new Date(d + "T00:00:00").getDay()]}</span>
-              <i role="img" aria-label={days.has(d) ? "연습함" : "안 함"} />
-            </li>
-          ))}
-        </ol>
-        <p className="muted small">하루 빠져도 괜찮아요. 이틀까지는 아무것도 줄지 않아요.</p>
-      </section>
+      </div>
     </>
   );
 }

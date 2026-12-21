@@ -24,11 +24,11 @@ export const PERSONAS: Persona[] = [
   {
     id: "advisor",
     name: "지도교수",
-    role: "노블티와 논리를 끝까지 묻는 사람",
+    role: "독창성과 논리를 끝까지 묻는 사람",
     style: "짧고 직설적. 방법보다 아이디어·목적의 차별점을 묻는다.",
     emotion: "professor",
     questions: [
-      { id: "adv-novelty", text: "계산을 한 것 자체는 노블티가 아니잖아요. 이 연구의 차별점이 아이디어 쪽에서 뭐예요?", triggers: ["dft", "계산", "시뮬레이션", "mlip", "md"], links: ["C-NOVELTY"] },
+      { id: "adv-novelty", text: "계산을 한 것 자체는 독창성이 아니잖아요. 이 연구의 차별점이 아이디어 쪽에서 뭐예요?", triggers: ["dft", "계산", "시뮬레이션", "mlip", "md"], links: ["C-NOVELTY"] },
       { id: "adv-why", text: "수많은 후보 중에 왜 하필 그걸 골랐어요? 어떤 성질 때문에?", triggers: ["도핑", "도펀트", "nd", "선택", "후보", "원소"], links: ["C-WHY-THIS"] },
       { id: "adv-dup", text: "비슷한 조성으로 이미 나온 논문이 있지 않아요? 그거랑 뭐가 달라요?", triggers: ["향상", "개선", "안정성", "전도도"], links: ["C-DUPLICATE"] },
       { id: "adv-title", text: "그래서 이걸로 논문 제목을 뭘로 뽑을 거예요?", triggers: ["결론", "정리", "요약"], links: ["C-TITLE"] },

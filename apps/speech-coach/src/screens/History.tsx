@@ -1,3 +1,4 @@
+import { SampleReport } from "../components/FirstSteps.tsx";
 import { VideoLibrary } from "../components/VisualReport.tsx";
 import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
 import { useMemo, useState } from "react";
@@ -15,7 +16,7 @@ export default function History({ app }: { app: AppApi }) {
   const [fileMsg, setFileMsg] = useState<{id:string; text:string}|null>(null);
   const [sendMsg, setSendMsg] = useState<string | null>(null);
   const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
-  const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
+  const days = useMemo(() => practiceDays(data.sessions,data.manualLog), [data.sessions,data.manualLog]);
   const [showAll, setShowAll]=useState(false);
   const [month, setMonth] = useState(today.slice(0, 7));
   const first = new Date(month + "-01T00:00:00");
@@ -35,11 +36,14 @@ export default function History({ app }: { app: AppApi }) {
         <h1>기록</h1>
       </header>
       <section className="card ledger">
-        <div className="row between"><h2>최근 연습</h2><span className="ledger-count">총 {data.sessions.length}회</span></div>
+        <div className="row between"><h2>최근 연습</h2><span className="ledger-count">측정 {data.sessions.length}회</span></div>
         {data.sessions.length === 0 && <div className="empty">
-          <p>카메라나 마이크를 켜고 연습하면 결과가 여기에 남아요. 기기 없이 잰 시간은 저장되지 않아요.</p>
+          <p>카메라나 마이크를 켜고 연습하면 결과가 여기에 남아요. 수동 기록은 아래에서 따로 확인할 수 있어요.</p><SampleReport/>
           <button className="btn primary empty-start" onClick={() => go({ name:"live" })}>첫 연습 준비하기</button>
         </div>}
+        {!!data.manualLog?.length && <details><summary>수동 연습 {data.manualLog.length}회</summary>
+          <ul>{[...data.manualLog].reverse().map((r,i)=><li key={i}>{r.date} · {Math.floor(r.seconds/60)}분 {r.seconds%60}초 · 답변 {r.questions}개</li>)}</ul>
+        </details>}
         <ul className="list" id="practice-ledger">
           {[...data.sessions].reverse().slice(0,showAll?undefined:3).map((r) => (
             <li key={r.id}>
@@ -118,8 +122,8 @@ export default function History({ app }: { app: AppApi }) {
       <section className="card">
         <h2>다음날 피드백</h2>
         <p className="muted small">{canSend
-          ? "‘피드백 받기’를 누르면 받아쓰기·지표·질문답과 영상이 연결된 다리 서버로 전송돼요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
-          : "녹화는 이 기기에 저장돼요. 다음날 피드백은 설정에서 다리 서버를 연결하면 요청할 수 있어요."}</p>
+          ? "‘피드백 받기’를 누르면 받아쓰기·지표·질문답과 영상이 연결된 PC 리뷰 서버로 전송돼요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
+          : "녹화는 이 기기에 저장돼요. 다음날 피드백은 설정에서 PC 리뷰 서버를 연결하면 요청할 수 있어요."}</p>
 
         <ul className="list">
           {withMedia.map((r) => (

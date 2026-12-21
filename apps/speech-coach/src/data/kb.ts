@@ -131,9 +131,9 @@ export const CRITIQUES: Critique[] = [
   {
     id: "C-NOVELTY",
     axis: "content",
-    title: "노블티가 방법에 있다고 말함",
-    heard: "DFT 자체는 노블티가 아니에요. 너 연구의 차별점이 뭐야?",
-    why: "계산을 '추가했다' 는 차별점이 아니다. 계산이 그 선택을 만들어냈을 때만 노블티다.",
+    title: "독창성이 방법에 있다고 말함",
+    heard: "DFT 자체는 독창성이 아니에요. 너 연구의 차별점이 뭐야?",
+    why: "계산을 '추가했다' 는 차별점이 아니다. 계산이 그 선택을 만들어냈을 때만 독창성다.",
     fix: ["'우리는 X 도 했다' 문장을 찾아 '그래서 Y 를 골랐다 / 버렸다' 로 바꾼다.", "첫 장에 아이디어·목적의 차별점을 한 문장으로 쓴다 (방법 이름 없이)."],
     auto: false,
     source: "그룹미팅 2026-09-03 지도교수 지침 D-1 (kb/seminars/group_meeting_2026_09_03_nd_professor_directives.md)",

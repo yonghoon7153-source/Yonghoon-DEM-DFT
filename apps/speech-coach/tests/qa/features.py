@@ -14,6 +14,7 @@ with sync_playwright() as w:
  print(p.goto('http://127.0.0.1:4173/').headers.get('x-rehearsal-build'))
  def tap(t):p.get_by_text(t,exact=True).first.tap()
  p.locator('.quick input').fill('도서관 좌석 개선');p.locator('.quick').screenshot(path='step.png')
+ tap("다음 · 청중 고르기")
  tap('학회 리뷰어');tap('기기 없이');p.locator('.live').wait_for();tap('끝내기');tap('홈으로')
  print('first PASS 4')
  tap('연습');p.get_by_placeholder('예: 동네',exact=False).fill('도서관 좌석 개선')

@@ -88,7 +88,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions,data.manualLog), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );
@@ -138,7 +138,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === id ? { ...x, review: r } : x)) }));
       setReview({ state: "done" });
     } catch (e) {
-      setReview({ state: "error", msg: `다리 서버에 닿지 못했어요 (${(e as Error).message}). 아래 규칙 기반 결과는 그대로 쓸 수 있어요.` });
+      setReview({ state: "error", msg: `PC 리뷰 서버에 닿지 못했어요 (${(e as Error).message}). 아래 규칙 기반 결과는 그대로 쓸 수 있어요.` });
     }
   };
 
@@ -224,7 +224,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
       )}
       <details className="card score-sheet">
         <summary>무엇을 쟀나 · 항목별 점수</summary>
-        <p className="muted small">총점은 내지 않아요. 항목마다 문턱 안이면 100이고, 못 잰 항목은 빼요.</p>
+        <p className="muted small">총점은 내지 않아요. 항목마다 권장 범위에 들면 100이고, 못 잰 항목은 빼요.</p>
         {rec.axes.map((a) => (
           <div key={a.axis} className="axis">
             <div className="row between">
@@ -278,13 +278,13 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         {rec.review ? (
           <ReviewView r={rec.review} />
         ) : !hasBridge(s.bridgeUrl) ? (
-          <p className="muted small">기기에서 분석한 결과는 그대로 볼 수 있어요. 심층 리뷰는 설정에서 다리 서버를 연결하면 쓸 수 있어요.</p>
+          <p className="muted small">기기에서 분석한 결과는 그대로 볼 수 있어요. 심층 리뷰는 설정에서 PC 리뷰 서버를 연결하면 쓸 수 있어요.</p>
         ) : s.engine === "off" ? (
           <p className="muted small">설정에서 리뷰 엔진(Codex · Claude · 모의)을 고르면 받을 수 있어요.</p>
         ) : review.state === "preview" ? (
           <>
             <p className="small">보내는 것: 위 지표 숫자 · 받아쓰기 {rec.transcript.length}자 · 질문과 답 {rec.qa.length}개 · 사진 {s.sendFrames ? `${frames.length}장` : "없음"}.</p>
-            <p className="muted small">원본 영상·음성은 보내지 않아요. 다리 서버는 응답 뒤 임시 파일을 지워요.</p>
+            <p className="muted small">원본 영상·음성은 보내지 않아요. PC 리뷰 서버는 응답 뒤 임시 파일을 지워요.</p>
             <div className="row">
               <button className="btn primary" onClick={sendReview}>
                 보내기

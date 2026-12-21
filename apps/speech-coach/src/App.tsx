@@ -21,6 +21,16 @@ import Settings from "./screens/Settings.tsx";
 import type { Group } from "./lib/preferenceIndex.ts";
 import { unlockAudio } from "./lib/voice.ts";
 
+import { Notices } from "./components/FirstSteps.tsx";
+import { CRITIQUES } from "./data/kb.ts";
+
+function linkedRoute(): Route {
+  const [name,id] = location.hash.slice(1).split("/");
+  if(name==="tips") return {name,focus:CRITIQUES.find(c=>c.id===id)?.id};
+  if(name==="settings" || name==="history" || name==="live") return {name};
+  return {name:"home"};
+}
+
 export type Route =
   | { name: "home" }
   | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }
@@ -64,7 +74,7 @@ export default function App() {
     window.addEventListener("online",sync);window.addEventListener("offline",sync);
     return ()=>{window.removeEventListener("online",sync);window.removeEventListener("offline",sync)};
   },[]);
-  const [route, setRoute] = useState<Route>({ name: "home" });
+  const [route, setRoute] = useState<Route>(linkedRoute);
   const currentRoute = useRef(route);
   // Remember only the open section for this tab. Never retain searches, drafts or expanded actions.
   const prefGroup = useRef<Group>("sound");
@@ -112,7 +122,7 @@ export default function App() {
       if (!document.hidden) return;
       setData((d) => {
         const t = ymd(new Date());
-        const r = reminderDue({ now: new Date(), today: t, on: d.settings.remindOn, hour: d.settings.remindHour, practicedToday: practiceDays(d.sessions).has(t), lastPracticeDate: d.habit.lastPracticeDate, lastRemindDate: d.lastRemindDate ?? null });
+        const r = reminderDue({ now: new Date(), today: t, on: d.settings.remindOn, hour: d.settings.remindHour, practicedToday: practiceDays(d.sessions,d.manualLog).has(t), lastPracticeDate: d.habit.lastPracticeDate, lastRemindDate: d.lastRemindDate ?? null });
         if (!r.due || !d.sessions.length) return d;
         const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, ...speechOptions(d), recent: d.recentLines, vars: { ...contextVars({ topic: d.settings.researchTopic.trim() ? d.prep?.topic || d.settings.researchTopic : undefined, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
         if (!u) return d;
@@ -125,15 +135,30 @@ export default function App() {
 
   const update = useCallback((fn: (d: AppData) => AppData) => setData((d) => fn(d)), []);
   const go = useCallback((r: Route) => {
+    const hash = r.name==="tips" && r.focus ? "tips/"+r.focus : r.name==="report" ? "history" : r.name;
+    history.replaceState(null,"","#"+hash);
     currentRoute.current = r;
     setPlaying(null);
     setRoute(r);
+    document.querySelector("main")?.scrollTo(0,0);
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(()=>{
+    const navigate=()=>{
+      if(currentRoute.current.name==="live"){
+        history.replaceState(null,"","#live");
+        return;
+      }
+      go(linkedRoute());
+    };
+    window.addEventListener("hashchange",navigate);
+    return ()=>window.removeEventListener("hashchange",navigate);
+  },[go]);
+
   const eventContext = useCallback(
     (point: "home" | "report", extra?: Partial<EventContext>): EventContext => {
-      const days = practiceDays(data.sessions);
+      const days = practiceDays(data.sessions,data.manualLog);
       const now = new Date();
       return {
         now,
@@ -237,8 +262,9 @@ export default function App() {
         {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}
         {route.name === "history" && <History app={api} />}
-        {route.name === "tips" && <Tips focus={route.focus} />}
+        {route.name === "tips" && <Tips key={route.focus} focus={route.focus} />}
         {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
+        {route.name!=="live" && <Notices/>}
       </main>
       </WardrobeHandoff.Provider>
       {route.name !== "live" && (
