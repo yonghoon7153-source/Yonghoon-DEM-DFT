@@ -2,7 +2,7 @@
 
 # 코팅 3B-0 r3 도구 v2.4 — 독립 짧은 재확인 (2026-12-21 · DEVELOPMENT_DATA_ONLY · 판정 아님)
 
-- 검토자 = 고친 사람이 아니다.  판정은 고친 쪽 기록을 열기 전에 적었다 — `out/judgments_before_notes.txt` (첫 줄 `2026-12-21T04:33:30Z` · 커밋 `0a66803ce`).  노트를 읽은 뒤 생각은 §9 에만 적는다.
+- 검토자 = 고친 사람이 아니다.  판정은 고친 쪽 기록을 열기 전에 적었다 — `out/judgments_before_notes.txt` (첫 줄 `2026-12-21T04:33:30Z` · 커밋 = 세션 가지 `43d204142` — 임시 가지 원본을 cherry-pick -x 로 옮긴 판).  노트를 읽은 뒤 생각은 §9 에만 적는다.
 - 대상 = HEAD `756d334c4` (도구 sha256 `18dbea2e…` 확인).  기준 = v2.3 `7aa3fb519`.
 - 같은 탐침을 두 사본 (v23 · v24 · 리포 밖) 에 돌렸다.  사본 = 두 커밋의 git blob 과 같다 (v23 1,380 / 1,380 · v24 1,384 / 1,384 · v24 사본은 고친 쪽 기록 폴더 `v24/` 를 일부러 뺐다).  재현 = `README.md`.
 - 지위: 등록 런 0 · 서버 0 · GPU 0 · 망 0 · OS 신호 0 (신호 = 같은 프로세스 안 `TerminationSignal` · 추적 훅).  MPM 적분 = 12 칸 · 씨앗 202 · PINCH 5 걸음 연기 시험만 (등록 팔 아님).
@@ -108,7 +108,7 @@ v2.3 → v2.4 판정 경로 변화 (모두 위 반례로 확인 · §6-4 대조)
 
 ## 5. 변이 시험
 
-- 틀: 공식 하네스 `mutation/run_mutations.py` 의 도우미 (`_copy_tree` · `_env` · `_clear_pyc` · `_maker`) 를 리포 밖 사본에서 썼다.  변이마다 생성기로 핀을 다시 쓴다 → 도구 sha256 핀 시험 실패는 잡음으로 세지 않는다.  대조 N00 (주석 한 줄) = 전체 116 OK (핀 실패 0).
+- 틀: 공식 하네스 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` 의 도우미 (`_copy_tree` · `_env` · `_clear_pyc` · `_maker`) 를 리포 밖 사본에서 썼다.  변이마다 생성기로 핀을 다시 쓴다 → 도구 sha256 핀 시험 실패는 잡음으로 세지 않는다.  대조 N00 (주석 한 줄) = 전체 116 OK (핀 실패 0).
 - 결과: **29 / 29 바른 이유로 잡힘 · 생존 0**.  잡은 단언 = 부류 · 판정 · 표지 (G18 은 옛 `TypeError` 가 돌아옴).
 
 | 변이 | 항목 | 지운 · 약하게 한 가드 | 잡은 시험 |
@@ -145,13 +145,13 @@ v2.3 → v2.4 판정 경로 변화 (모두 위 반례로 확인 · §6-4 대조)
 
 ## 8. 커밋 · 결과 폴더
 
-- 결과 폴더 = `docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/` (이 작업 트리 · 가지 `tmp/coat-r3-v24-rc-1221` · push 없음).
-- `0a66803ce` = 탐침 · 변이 · 판정 (노트 읽기 전).
-- 둘째 커밋 = 이 보고 · `README.md` · `scripts/exc_place_probe4.py` · `scripts/bind_probe.py` · `scripts/frozen17.sh` · 그 출력.
+- 결과 폴더 = `docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/` (검토 조수의 작업 트리 임시 가지에서 만들고 세션 가지로 cherry-pick -x 로 옮김 · 12-21).
+- `43d204142` = 탐침 · 변이 · 판정 (노트 읽기 전).
+- `6cfb32200` (둘째 커밋) = 이 보고 · `README.md` · `scripts/exc_place_probe4.py` · `scripts/bind_probe.py` · `scripts/frozen17.sh` · 그 출력.
 
 ## 9. 판정 변경 (노트 읽은 뒤 · 2026-12-21T04:34Z 부터)
 
-읽은 것: `v24/b1_notes.md` (§0 – §3 앞부분 · 나머지는 핵심어로 훑음) · `v24/b2_notes.md` (전부) · README '지금 (12-21)' 줄 ('대체됨 12-21' 표지는 수만 셈 = 15 줄 · 상태 줄 1 + 14) · v2.4 커밋 본문 (`7aa3fb519..756d334c4` · 핵심어로 훑음) · 원장의 22 항목 끝 메모.  적색 기록 (`tests_first_red_*`) · 증거 폴더 (`b1_evidence/` · `b2_evidence/`) 는 열지 않았다 (노트 본문의 인용만).
+읽은 것: `docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_notes.md` (§0 – §3 앞부분 · 나머지는 핵심어로 훑음) · `docs/reviews/coating_stage3b0_r3_run_20261216/v24/b2_notes.md` (전부) · README '지금 (12-21)' 줄 ('대체됨 12-21' 표지는 수만 셈 = 15 줄 · 상태 줄 1 + 14) · v2.4 커밋 본문 (`7aa3fb519..756d334c4` · 핵심어로 훑음) · 원장의 22 항목 끝 메모.  적색 기록 (`tests_first_red_*`) · 증거 폴더 (`b1_evidence/` · `b2_evidence/`) 는 열지 않았다 (노트 본문의 인용만).
 
 **판정 변경 = 없음.**  수는 그대로다 (닫힘 19 · 부분 3 · 안 닫힘 0 · P1 2).  이유:
 

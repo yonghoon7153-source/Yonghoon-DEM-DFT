@@ -2,9 +2,11 @@
 
 보고 = `REPORT.md`.  판정 (노트 읽기 전) = `out/judgments_before_notes.txt`.
 
+> 반입 12-21 (세션): 검토 조수의 임시 가지 두 커밋을 세션 가지로 cherry-pick -x (`43d204142` · `6cfb32200`) · 보고의 임시 가지 커밋 번호를 이 가지 번호로 바꾸고 상대 경로 셋을 리포 경로로 고침 (내용 · 판정 무변경).  정정 (조수 보고 · 원 출력은 고치지 않음): `out/mutants_v24.jsonl` 의 G24 item 칸 `R3V23-P102` = 맞는 항목 `R3T-P102` · `scripts/exc_place_probe.py` 의 phase_step=6 꼬리표는 틀림 (근거로 쓰지 않음).
+
 ## 자리 표기
 
-- `<wt>` = 이 작업 트리의 루트 (가지 `tmp/coat-r3-v24-rc-1221` · 대상 HEAD `756d334c4`).
+- `<wt>` = 리포 루트 (검토 때 = 조수 작업 트리 · 대상 HEAD `756d334c4` · 지금은 세션 가지에서 같은 명령).
 - `<scratch>` = 리포 밖 스크래치 폴더.
 - `R` = `<wt>/docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221`.
 - 모든 Python = `python3 -B` · `PYTHONDONTWRITEBYTECODE=1` · 수치 스레드 1 (`scripts/run_in.sh` 가 넣는다).  무거운 일은 한 번에 하나.
@@ -73,7 +75,7 @@ PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREA
 #   ... python3 -B scripts/mutants_v24.py <scratch>/coat_v24_rc_mut P05 > out/mutants_v24_p05.jsonl 2> out/mutants_v24_p05.err
 ```
 
-- 하네스 = 사본 안의 공식 `mutation/run_mutations.py` 도우미 (`_copy_tree` · `_env` · `_clear_pyc` · `_maker`).  변이마다 생성기로 핀을 다시 쓴다.  N00 = 주석 한 줄 대조.
+- 하네스 = 사본 안의 공식 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` 도우미 (`_copy_tree` · `_env` · `_clear_pyc` · `_maker`).  변이마다 생성기로 핀을 다시 쓴다.  N00 = 주석 한 줄 대조.
 - 끝나면 사본의 바이트를 되돌리고 `.pyc` 를 지운다.  12-21 확인: 사본의 도구 · 시험 · 실행기 · 블록 sha256 = HEAD 와 같음.
 
 ## 4. 동결 17
