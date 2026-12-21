@@ -1,0 +1,2 @@
+⛔ docs/reviews/doc_refs_sha_exceptions.tsv: 없는 문서를 가리킨다 — docs/reviews/coating_mpm_cluster_stage2b_20261203/results.md
+rc=1 (sparse: the one expected line only)

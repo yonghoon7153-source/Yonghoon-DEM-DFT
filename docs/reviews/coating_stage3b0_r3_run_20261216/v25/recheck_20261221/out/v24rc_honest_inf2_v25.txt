@@ -1,0 +1,7 @@
+inf at 3 (no log) {"att": 1, "cls": "TECH_ARM", "recs": [["observer", "per_phase.PINCH.max_w_blade_positive", "+inf"], ["observer", "per_phase.PINCH.sum_w_blade_positive", "+inf"], ["observer", "positive_rows[0].k_after", "+inf"], ["observer", "positive_rows[0].w_blade", "+inf"], ["observer", "sum_pos_blade_observed", "+inf"], ["step", "K_after", "+inf"], ["step", "w_blade", "+inf"]], "status": "EXCEPTION:ValueError", "tool": []}
+inf at 3 (no log) {"att": 2, "cls": "TECH_ARM", "recs": [["observer", "per_phase.PINCH.max_w_blade_positive", "+inf"], ["observer", "per_phase.PINCH.sum_w_blade_positive", "+inf"], ["observer", "positive_rows[0].k_after", "+inf"], ["observer", "positive_rows[0].w_blade", "+inf"], ["observer", "sum_pos_blade_observed", "+inf"], ["step", "K_after", "+inf"], ["step", "w_blade", "+inf"]], "status": "EXCEPTION:ValueError", "tool": []}
+inf at 3 (no log) final {"cls": "FAIL", "det": true, "gate": "L"}
+1e300 at 3 {"att": 1, "cls": "TECH_ARM", "recs": [["observer", "ratio_max_b", "+inf"]], "status": "EXCEPTION:ValueError", "tool": []}
+1e300 at 3 {"att": 2, "cls": "TECH_ARM", "recs": [["observer", "ratio_max_b", "+inf"]], "status": "EXCEPTION:ValueError", "tool": []}
+1e300 at 3 final {"cls": "FAIL", "det": true, "gate": "L"}
+guard {"blocked": 0}

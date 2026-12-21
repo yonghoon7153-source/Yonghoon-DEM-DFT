@@ -1,0 +1,5 @@
+phases = [('PINCH', 54962), ('DWELL', 6678), ('RELEASE', 30324), ('HOLD_FREE', 13355)]
+prep-line control: (RELEASE, DWELL length) at the DWELL end | twice {"a1": "TECH_ARM", "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+prep-line control: (RELEASE, DWELL length) at the DWELL end | then clean {"a1": "TECH_ARM", "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}
+prep-line control: (HOLD_FREE, RELEASE length) at the RELEASE end | twice {"a1": "TECH_ARM", "a2": "TECH_ARM", "det": true, "final": "FAIL", "verdict": "3B0_R3_HOLD", "verify_rc": 0}
+prep-line control: (HOLD_FREE, RELEASE length) at the RELEASE end | then clean {"a1": "TECH_ARM", "a2": "OK", "det": false, "final": "OK", "verdict": "3B0_R3_PASS", "verify_rc": 0}

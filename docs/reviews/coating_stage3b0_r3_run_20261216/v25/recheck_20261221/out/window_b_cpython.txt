@@ -1,0 +1,6 @@
+3.13.18 plain 200000 [('inside core', 98697), ('inside leaf', 26865), ('inside main', 66055), ('wrapper other (k=0, returned=False)', 6742), ('wrapper other (k=2, returned=True)', 1641)]
+3.13.18 plain 200000 [('inside core', 98864), ('inside leaf', 25712), ('inside main', 68672), ('wrapper other (k=0, returned=False)', 5204), ('wrapper other (k=2, returned=True)', 1548)]
+3.13.18 plain 200000 [('inside core', 103364), ('inside leaf', 27923), ('inside main', 59972), ('wrapper other (k=0, returned=False)', 6955), ('wrapper other (k=2, returned=True)', 1786)]
+3.13.18 ex 200000 [('inside core', 100730), ('inside leaf', 25453), ('inside main', 65013), ('wrapper other (k=0, returned=False)', 6891), ('wrapper other (k=2, returned=True)', 1913)]
+3.13.18 ex 200000 [('inside core', 101244), ('inside leaf', 24568), ('inside main', 68024), ('wrapper other (k=0, returned=False)', 4491), ('wrapper other (k=2, returned=True)', 1673)]
+3.13.18 ex 200000 [('inside core', 84306), ('inside leaf', 20695), ('inside main', 87627), ('wrapper other (k=0, returned=False)', 5888), ('wrapper other (k=2, returned=True)', 1484)]

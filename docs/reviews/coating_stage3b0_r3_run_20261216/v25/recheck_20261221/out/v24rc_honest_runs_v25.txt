@@ -1,0 +1,10 @@
+nan at 3 {"att": 1, "cls": "TECH_ARM", "kinds": [["K_after", "nan", 3], ["w_blade", "nan", 3]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": []}
+nan at 3 {"att": 2, "cls": "TECH_ARM", "kinds": [["K_after", "nan", 3], ["w_blade", "nan", 3]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": []}
+nan at 3 final {"cls": "FAIL", "det": true, "gate": "L", "same_id": true}
+inf at 3 {"att": 1, "cls": "TECH_TOOL", "kinds": [["K_after", "+inf", 3], ["w_blade", "+inf", 3]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"]}
+inf at 3 {"att": 2, "cls": "TECH_TOOL", "kinds": [["K_after", "+inf", 3], ["w_blade", "+inf", 3]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_AT_NON_VALUE_LEAF"]}
+inf at 3 final {"cls": "TECH_TOOL", "det": false, "gate": null, "same_id": true}
+nan at 5 of 5 {"att": 1, "cls": "TECH_ARM", "kinds": [["K_after", "nan", 5], ["w_blade", "nan", 5]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": []}
+nan at 5 of 5 {"att": 2, "cls": "TECH_ARM", "kinds": [["K_after", "nan", 5], ["w_blade", "nan", 5]], "status": "EXCEPTION:ValueError", "timing": "IN_STEP", "tool": []}
+nan at 5 of 5 final {"cls": "FAIL", "det": true, "gate": "L", "same_id": true}
+guard {"blocked": 0}
