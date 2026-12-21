@@ -94,7 +94,7 @@
 ### 2-1. 시계 (CLI 가 넘기지 않는 기본값)
 
 - [코드] `run_am_3way_benchmark(…, substeps_per_frame=20, …, trace_every_frames=15, …)` (L3978 · L3985).  CLI `RUN_3WAY` 호출 (L5484–5498) 은 둘을 넘기지 않는다 ⇒ 모든 W1H · W1G 런 = 프레임당 20 걸음 · 추적 15 프레임마다.
-- [코드] `hold_steps_eff = max(1, int(round(hold_time_phys_target / dt)))` (L3924).  등록 값: 10c `825` · 12c `990` · 14c `1155` (같은 물리 유지 시간 `0.10945819` · W1G 등록 L88 · W1H 등록 L90).
+- [코드] `hold_steps_eff = max(1, int(round(hold_time_phys_target / dt)))` (L3924).  등록 값: 10c `825` · 12c `990` · 14c `1155` (같은 실효 유지 시간 `0.10945819` (= `hold·dt` · 목표 `0.10948748`) · W1G 등록 L88 · W1H 등록 L90). (12-21 v1 고침 · PAFD-15)
 - [산술] 유지 프레임 수 = ⌈hold/20⌉ · 마지막 (부분) 프레임 하위 걸음 수 = hold − 20·(프레임−1):
 
 | 격자 | `hold_steps_eff` | 프레임 수 | 마지막 프레임 걸음 | 추적 `hold_servo` 행 (유지 프레임 번호) | `p_top_hold_last25` 프레임 수 ⌈0.25·n⌉ |
@@ -130,7 +130,7 @@
 | `p_top_at_target_gpa` (5) · `f_am_top_at_target` (4) | 목표 도달 프레임 값 | L5267 · L5270 |
 | `p_top_hold_end_gpa` (5) · **`f_am_top_hold_end` (4)** | 유지 마지막 프레임 값 (등록 추정량) | L5272 · L5274 |
 | `ke_decomp_load` | 유지 끝 AM 운동에너지 분해 (병진 · 회전 · 내부) | L5299 (dict 키 L4786–4788) |
-| `save_state_path` · **`state_npz_sha256`** | 상태 파일 경로 · 지문 (`_sha256_file_hex(saved_npz_p)` L5171) | L5301–5302 |
+| `save_state_path` · **`state_npz_sha256`** | 상태 파일 경로 · 지문 (`_sha256_file_hex(saved_npz_p)` L5170) | L5301–5302 (12-21 v1 고침 · PAFD-12) |
 | `am_centers_load_um` (5) | 유지 끝 AM 중심 [µm] | L5315 |
 | `trace` | 위 2-2 행 목록 | L5325 |
 | `bc_fix_generation` · `floor_bc` · `lid_bc` · (경사 때만 `lid_ramp_cells` · `lid_ramp_shape`) · (두 단계 서보 때 `lid_control` · `lid_slow_trigger_frac` · `lid_slow_factor` · `lid_servo_kp`) | BC 세대 (`make_bc_fix_meta` L254–291) | L5333–5334 (`receipt.update(bc_fix_meta)`) |
