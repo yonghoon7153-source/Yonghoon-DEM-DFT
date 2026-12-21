@@ -1,0 +1,37 @@
+suyoung_3d_am_benchmark hash checked digits 64
+suyoung_3d_stage4_dev hash checked digits 64
+additives hash checked digits 64
+suyoung_3d_wave1g hash checked digits 8
+suyoung_3d_wave1h hash checked digits 0
+G0 receipt_sha256 match 64
+G0 npz_bytes match 520283381
+G0 npz_sha256 match 64
+G1 raw_receipt_sha256 match 8
+G1 repo_masked_receipt_sha256 match 8
+G1 npz_sha256 match 64
+G1 npz_bytes match 895260353
+G3 raw_receipt_sha256 match 8
+G3 repo_masked_receipt_sha256 match 8
+G3 npz_sha256 match 64
+G3 npz_bytes match 895010808
+producer 3491 + 0.5
+producer 3504 n_pts_am
+producer 3638 se_fids=
+producer 3672 am_gids
+producer 3696 is not None
+producer 4328 floor
+producer 4330 0.75
+producer 4443 0.5 - z_lid
+producer 4444 gv[2] > v_plate_z
+producer 4965 float(n_sub_h)
+producer 4968 pt_am / max(p_top_hold, 1e-12)
+producer 4976 steps_load_done + steps_hold_done
+producer 4979 round(f_am_top_hold, 4)
+producer 5170 _sha256_file_hex(saved_npz_p)
+producer 5249 steps_load=
+producer 5250 steps_hold=
+producer 5274 f_am_top_hold_end
+target 0.10948748245504925
+cells 10 hold 825 0.10945818762819973 SE count 4169 top gap 0.0 AM nominal setback 0.025 total pts 25131155
+cells 12 hold 990 0.10945818762819971 SE count 7145 top gap 0.0 AM nominal setback 0.020833333333333332 total pts 43276147
+cells 14 hold 1155 0.10945818762819971 SE count 11465 top gap 0.0 AM nominal setback 0.017857142857142856 total pts 69020179

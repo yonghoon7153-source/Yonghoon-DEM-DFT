@@ -1,0 +1,33 @@
+825 trace [20, 300, 600, 825] tail 5
+990 trace [20, 300, 600, 900, 990] tail 10
+mid weights ['9/20', '9/20', '1/10']
+1155 trace [20, 300, 600, 900, 1155] tail 15
+mid weights ['43/120', '43/120', '17/60']
+first weight u=.30 3/280
+boundary [('249/10000', 'met'), ('1/40', 'uncertain'), ('1/20', 'not_met'), ('-1/40', 'uncertain'), ('-1/20', 'not_met')]
+cx04b
+differences [0.04251, 0.00694] mean 989/40000 0.024725 met row 0.025 uncertain
+cx04c stored vs ideal
+ideal 0.02 met ticks [5088, 4876, 4664] [5318, 5136, 4955]
+differences [0.019963333333333333, 0.019983333333333332] mean 749/37500 0.019973333333333333 met row 0.026033333333333332 uncertain
+ideal 0.03 uncertain ticks [5512, 5724, 5936] [5782, 5964, 6145]
+differences [0.030036666666666666, 0.030016666666666667] mean 563/18750 0.030026666666666667 uncertain row 0.023966666666666667 met
+ideal 0.045 uncertain ticks [5088, 4876, 4664] [5568, 5386, 5205]
+differences [0.044963333333333334, 0.044983333333333334] mean 3373/75000 0.04497333333333333 uncertain row 0.05103333333333333 not_met
+ideal 0.025 uncertain ticks [5088, 4876, 4664] [5368, 5186, 5005]
+differences [0.024963333333333334, 0.024983333333333333] mean 1873/75000 0.024973333333333333 met row 0.031033333333333333 uncertain
+ideal 0.05 not_met ticks [5088, 4876, 4664] [5618, 5436, 5255]
+differences [0.04996333333333333, 0.04998333333333333] mean 937/18750 0.049973333333333335 uncertain row 0.05603333333333333 not_met
+cx04d
+differences [0.028366666666666665, 0.027633333333333333] mean 7/250 0.028 uncertain row 0.028 uncertain
+control uncertain:control
+cancellation: control .8100 in both interiors, 12c and 14c end .5300/.5881
+differences [-0.077, 0.077] mean 0 0.0 met row 0.009 met
+irregular but increasing t14, nominal count and tail unchanged
+differences [-0.08833333333333333, 0.025] mean -19/600 -0.03166666666666667 uncertain row 0.009 met
+frame ratio example 0.25 mean of ratios 0.5
+binding model: two internally consistent copies, one canonical
+k 5300 state True local True registered True absent -> pending -> bind True
+differences [0.0, 0.0] mean 0 0.0 met row 0.0 met
+k 5900 state True local True registered False absent -> pending -> bind False
+differences [0.06, 0.06] mean 3/50 0.06 not_met row 0.06 not_met
