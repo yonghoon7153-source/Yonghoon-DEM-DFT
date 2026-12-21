@@ -1,0 +1,7 @@
+REF tool-class defect (return record in IN_STEP) | then clean {"a1": "TECH_ARM", "a1_tool": [], "a2": "OK", "final": "OK", "final_reasons": [], "verdict": "3B0_R3_PASS", "verify_rc": 0}
+signal record timing/place: PRE_STEP None None None
+PRE_STEP signal, honest | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "final": "OK", "final_reasons": [], "verdict": "3B0_R3_PASS", "verify_rc": 0}
+PRE_STEP signal + phase RELEASE / phase_step 5 / steps_done 61645 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "final": "OK", "final_reasons": [], "verdict": "3B0_R3_PASS", "verify_rc": 0}
+PRE_STEP signal + phase_step -1 | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "final": "OK", "final_reasons": [], "verdict": "3B0_R3_PASS", "verify_rc": 0}
+PRE_STEP signal + observer calls 61645, no record | then clean {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "OK", "final": "OK", "final_reasons": [], "verdict": "3B0_R3_PASS", "verify_rc": 0}
+PRE_STEP signal + observer calls 61645, no record | twice {"a1": "TECH_RESOURCE", "a1_tool": [], "a2": "TECH_RESOURCE", "final": "TECH_RESOURCE", "final_reasons": ["EXCEPTION:TerminationSignal:PRE_STEP", "SECOND_ATTEMPT_TECH"], "verdict": "3B0_R3_TECH_HOLD", "verify_rc": 0}

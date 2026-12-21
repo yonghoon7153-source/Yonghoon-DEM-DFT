@@ -1,0 +1,22 @@
+'TIMEOUT|' {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "TIMEOUT", "shown": "state=LEFT_QUEUE_ACCOUNTING_TIMEOUT", "status_rc": 0, "submitted": 0}
+'TIMEOUT' {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "TIMEOUT", "shown": "state=LEFT_QUEUE_ACCOUNTING_TIMEOUT", "status_rc": 0, "submitted": 0}
+'CANCELLED by 123' {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "CANCELLED", "shown": "state=LEFT_QUEUE_ACCOUNTING_CANCELLED", "status_rc": 0, "submitted": 0}
+'CANCELLED by 123|' {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "CANCELLED", "shown": "state=LEFT_QUEUE_ACCOUNTING_CANCELLED", "status_rc": 0, "submitted": 0}
+'CANCELLED by ١٢٣' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'CANCELLED by 12 3' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'CANCELLED by ' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'CANCELLED by 123||' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'TIMEOUT||' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+' TIMEOUT|' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'TIMEOUT |' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'timeout|' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'OUT_OF_MEMORY|' {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "OUT_OF_MEMORY", "shown": "state=LEFT_QUEUE_ACCOUNTING_OUT_OF_MEMORY", "status_rc": 0, "submitted": 0}
+'OUT_OF_MEMORY+' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+'COMPLETED|' {"allowed": false, "cls": "TECH_TOOL", "recorded": "COMPLETED", "shown": "state=LEFT_QUEUE_ACCOUNTING_COMPLETED", "status_rc": 0, "submitted": 0}
+'TIMEOUT|\r' {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+two lines TIMEOUT| {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=ACCOUNTING_AMBIGUOUS_LINES_2", "status_rc": 0, "submitted": 0}
+blank line then TIMEOUT| {"allowed": true, "cls": "TECH_RESOURCE", "recorded": "TIMEOUT", "shown": "state=LEFT_QUEUE_ACCOUNTING_TIMEOUT", "status_rc": 0, "submitted": 0}
+squeue RUNNING2 (sacct TIMEOUT|) {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=SQUEUE_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+squeue two lines (sacct TIMEOUT|) {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=SQUEUE_UNKNOWN_STATE", "status_rc": 0, "submitted": 0}
+squeue TIMEOUT| (sacct TIMEOUT|) {"allowed": false, "cls": "TECH_TOOL", "recorded": null, "shown": "state=TIMEOUT", "status_rc": 0, "submitted": 0}
+guard {"blocked": 0}

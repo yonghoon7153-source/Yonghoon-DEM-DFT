@@ -1,0 +1,26 @@
+K_before=+inf w=-inf cum_D_c=finite {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+K_before=nan w=-inf cum_D_c=inf {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+K_before=+inf w=-inf cum_D_c=inf {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+K_before=nan w=nan cum_D_c=finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_OBSERVED_SUM_FINITE", "NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NONFINITE_BUT_KERNEL_SUM_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+H7 test_79 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+in step {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+in step core_return {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+in step r2_return {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+in step -1 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+correct_site {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+wrong_site {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+conflict {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+reason {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+finite load but NaN W {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+finite load but NaN W_half {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+finite load but NaN W_double {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+max None {"det": false, "final": "OK", "first": "OK", "gates": true, "reasons": [], "verdict": "3B0_R3_PASS", "verified": true, "verify_rc": 0}
+published {"count": 1, "maximum": 1.6905358295497317e-22, "total": 1.6905358295497317e-22}
+max -1.0 {"det": false, "final": "OK", "first": "OK", "gates": true, "reasons": [], "verdict": "3B0_R3_PASS", "verified": true, "verify_rc": 0}
+published {"count": 1, "maximum": -1.0, "total": 1.6905358295497317e-22}
+max 1.0 {"det": false, "final": "OK", "first": "OK", "gates": true, "reasons": [], "verdict": "3B0_R3_PASS", "verified": true, "verify_rc": 0}
+published {"count": 1, "maximum": 1.0, "total": 1.6905358295497317e-22}
+max nan {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+cpu_model=False {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+cpu_model=None {"det": false, "final": "TECH_TOOL", "first": "TECH_ARM", "gates": false, "reasons": [], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 0}
+cpu_model=SYNTH_CPU {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}

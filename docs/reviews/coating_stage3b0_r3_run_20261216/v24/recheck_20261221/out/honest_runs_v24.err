@@ -1,0 +1,4 @@
+<scratch>/coat_v24_rc_copies/v24/scripts/coating_mpm_stage3b.py:401: RuntimeWarning: invalid value encountered in subtract
+  dv = gv - gv_before
+<scratch>/coat_v24_rc_copies/v24/scripts/coating_mpm_stage3b.py:1395: RuntimeWarning: invalid value encountered in matmul
+  f_trial = (np.eye(2) + dt_ph * affine) @ elastic

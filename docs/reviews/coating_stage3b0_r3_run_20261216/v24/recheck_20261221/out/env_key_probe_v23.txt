@@ -1,0 +1,7 @@
+genuine new environment {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
+same environment (no change) {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [false, ["SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE"]], "reasons": ["TECH_TOOL"], "verdict": "3B0_R3_TECH_HOLD", "verified": true}
+old key, python_version + trailing space {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
+old key, python_version leading space {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
+old key, python_version blank '   ' {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
+old key, python_version '미기록' {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
+old key, numpy_version + trailing space {"first_run": "3B0_R3_TECH_HOLD", "pre_check": [true, []], "reasons": ["GATE_FAIL_C"], "verdict": "3B0_R3_HOLD", "verified": true}
