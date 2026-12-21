@@ -16,7 +16,7 @@ import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
 import { checkVoice, unlockAudio } from "../lib/voice.ts";
-import { STAGES, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, temperature } from "../lib/habit.ts";
+import { STAGES, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, temperature, todayState } from "../lib/habit.ts";
 
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -33,7 +33,8 @@ export default function Home({ app }: { app: AppApi }) {
   const bondHint = next ? `‘${next.name}’까지 ${remaining}점` : "가장 가까운 사이예요";
   const temp = temperature(days, today);
   const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
-  const doneToday = days.has(today);
+  const state = todayState(data.sessions, data.manualLog, today, mission.id);
+  const doneToday = state !== "open";
   const [voicePrompt,showVoicePrompt]=useState(false);
   const [talking, setTalking] = useState(false);
   const [overlay, setOverlay] = useState<"first" | "guide" | null>(null);
@@ -118,7 +119,7 @@ export default function Home({ app }: { app: AppApi }) {
             </div>
             <div>
               <dt><LabIcon name="clock" size={28}/><span>오늘</span></dt>
-              <dd>{doneToday ? "완료" : mission.minutes + "분"}</dd>
+              <dd>{{ open: mission.minutes + "분", practiced: "연습 완료", met: "미션 완료" }[state]}</dd>
             </div>
           </dl>
           <div className="stage-cast" role="group" aria-label="용순이">
@@ -155,7 +156,7 @@ export default function Home({ app }: { app: AppApi }) {
         <div className="today-practice">
           <p className="practice-length">
             <LabIcon name={doneToday ? "star" : "mission"} size={26}/>
-            {doneToday ? "오늘 연습 완료" : data.habit.pendingComeback ? "다시 만난 날" : "오늘의 미션"}
+            {state === "met" ? "오늘 미션 완료" : state === "practiced" ? "오늘 연습 완료 · 더 해 볼 미션" : data.habit.pendingComeback ? "다시 만난 날" : "오늘의 미션"}
           </p>
           <h2 id="today-title"><span>{title}</span></h2>
           <p className="practice-line">{first ? "말속도와 군말, 시선을 점검할 수 있어요." : hint}</p>

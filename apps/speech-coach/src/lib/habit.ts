@@ -24,8 +24,8 @@ export const STAGES: Stage[] = [
 export const RULES = {
   dailyCap: 40,
   comebackDailyCap: 60,
-  missionDone: 10,
-  missionMet: 5,
+  missionDone: 10, // 미션에서 시작해 2분을 채움
+  missionMet: 5, // 미션 목표까지 이룸
   perAnswer: 4,
   answersPerDay: 3,
   session3min: 3,
@@ -114,6 +114,13 @@ export function practiceDays(sessions: SessionRecord[], manual: {date:string;sec
   return s;
 }
 
+/** 오늘의 상태. 2분을 채우면 practiced, 보여 준 미션의 목표까지 이루면 met. '미션 완료'는 met 일 때만 쓴다. */
+export type TodayState = "open" | "practiced" | "met";
+export function todayState(sessions: SessionRecord[], manual: {date:string;seconds:number}[] | undefined, today: string, missionId: string): TodayState {
+  if (!practiceDays(sessions, manual).has(today)) return "open";
+  return sessions.some((r) => r.date === today && r.missionId === missionId && r.missionMet) ? "met" : "practiced";
+}
+
 /** 오늘 기준 스트릭 (오늘 안 했어도 어제까지 이어졌으면 유지) */
 export function currentStreak(days: Set<string>, today: string): number {
   let d = days.has(today) ? today : addDays(today, -1);
@@ -199,7 +206,7 @@ export function applySession(state: HabitState, g: GainInput, today: string): Ga
   const isComeback = s.pendingComeback && practiced;
   const cap = isComeback || r.isComebackMission ? RULES.comebackDailyCap : RULES.dailyCap;
 
-  if (r.missionId && practiced) parts.push({ reason: "오늘의 미션 완료", points: RULES.missionDone });
+  if (r.missionId && practiced) parts.push({ reason: "오늘 연습 완료", points: RULES.missionDone }); // 미션 목표와는 별개다
   if (r.missionId && r.missionMet) parts.push({ reason: "미션 목표 달성", points: RULES.missionMet });
   const answersToday = g.sessionsToday.reduce((a, x) => a + x.qa.length, 0);
   const answerSlots = Math.max(0, RULES.answersPerDay - answersToday);
@@ -299,8 +306,8 @@ export function pickMission(sessions: SessionRecord[], today: string, pendingCom
     const d2 = sessions.some((s) => s.missionId === m.id && s.date === addDays(today, -2));
     return !(d1 && d2);
   });
-  // 약한 항목: 최근 5세션 평균 점수가 가장 낮은 것
-  const recent = sessions.slice(-5);
+  // 약한 항목: 최근 5세션 평균 점수가 가장 낮은 것. 오늘 기록은 빼야 연습한 뒤에도 오늘의 미션이 그대로다.
+  const recent = sessions.filter((s) => s.date < today).slice(-5);
   let best: Mission | null = null;
   let bestScore = Infinity;
   for (const m of pool) {
