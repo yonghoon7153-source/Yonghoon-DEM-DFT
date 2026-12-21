@@ -292,16 +292,17 @@ def _promote_us_release(
                 f"미장 릴리스 검증 실패: 거래소별 커버리지 부족 (전체 {analyzed_cnt} · NASDAQ {p_nas} · NYSE {p_nys} · AMEX {p_amx} · ETF {p_etf})"
             )
         fresh_cnts = snapshot.get("meta", {}).get("fresh_market_counts")
-        if isinstance(fresh_cnts, dict):
-            f_tot = sum(int(v or 0) for v in fresh_cnts.values())
-            f_nas = int(fresh_cnts.get("NASDAQ") or 0)
-            f_nys = int(fresh_cnts.get("NYSE") or 0)
-            f_amx = int(fresh_cnts.get("AMEX") or 0)
-            f_etf = int(fresh_cnts.get("ETF") or 0)
-            if f_tot < 500 or f_nas < 100 or f_nys < 100 or f_amx < 20 or f_etf < 20:
-                raise RuntimeError(
-                    f"미장 릴리스 검증 실패: 스테일 제외 최신 거래소 커버리지 부족 (전체 {f_tot} · NASDAQ {f_nas} · NYSE {f_nys} · AMEX {f_amx} · ETF {f_etf})"
-                )
+        if not isinstance(fresh_cnts, dict):
+            raise RuntimeError("미장 릴리스 검증 실패: fresh_market_counts 누락")
+        f_tot = sum(int(v or 0) for v in fresh_cnts.values())
+        f_nas = int(fresh_cnts.get("NASDAQ") or 0)
+        f_nys = int(fresh_cnts.get("NYSE") or 0)
+        f_amx = int(fresh_cnts.get("AMEX") or 0)
+        f_etf = int(fresh_cnts.get("ETF") or 0)
+        if f_tot < 500 or f_nas < 100 or f_nys < 100 or f_amx < 20 or f_etf < 20:
+            raise RuntimeError(
+                f"미장 릴리스 검증 실패: 스테일 제외 최신 거래소 커버리지 부족 (전체 {f_tot} · NASDAQ {f_nas} · NYSE {f_nys} · AMEX {f_amx} · ETF {f_etf})"
+            )
 
     parent = latest_dir.parent
     # P0-E: Prevent date regression AND depleted universe promotion against BOTH current_release.json AND latest/release.json!
@@ -440,7 +441,8 @@ def run_pipeline(
             logger.info("  미장 OHLCV 통계: succeeded=%d failed=%d rows=%d", ohlcv_stats["succeeded"], ohlcv_stats["failed"], ohlcv_stats["rows"])
             succ_codes = set(ohlcv_stats.get("succeeded_codes") or [])
             if not allow_small_universe:
-                min_ok = max(200, int(len(universe) * 0.70))
+                # P0-E: Use math.ceil for strict >= 70.0% OHLCV success rate (1393/1991=69.96% rejected, 1394/1991=70.02% accepted)
+                min_ok = max(200, math.ceil(len(universe) * 0.70))
                 nas_ok = sum(1 for u in universe if u.get("market") == "NASDAQ" and u.get("code") in succ_codes)
                 nys_ok = sum(1 for u in universe if u.get("market") == "NYSE" and u.get("code") in succ_codes)
                 amx_ok = sum(1 for u in universe if u.get("market") == "AMEX" and u.get("code") in succ_codes)

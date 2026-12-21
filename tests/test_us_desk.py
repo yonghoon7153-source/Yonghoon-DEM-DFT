@@ -953,35 +953,69 @@ def test_us_r4_generation_isolation_threads_briefing_html_and_ps1(tmp_path):
     assert "stale_macro_last_failed = $false" in code_lines
     assert "publish_pending = $false" in code_lines
     assert "$needUsRunPublish" in code_lines
-    # Execute REAL condition expressions extracted from scripts/auto_sync_and_publish_ready.ps1 in PowerShell 5.1!
+    # Execute REAL contiguous guard block from scripts/auto_sync_and_publish_ready.ps1 in PowerShell 5.1
+    # (testing BOTH blocked cases AND a positive control case where $shouldPublishNow MUST be $true!)
     ps_script = f"""
 $ErrorActionPreference = 'Stop'
 $src = Get-Content -Path '{ps1_path}' -Raw -Encoding UTF8
 $tokens = $null; $errs = $null
 [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$tokens, [ref]$errs) | Out-Null
 if ($errs -and $errs.Count -gt 0) {{ throw ("PS1 parse error: " + ($errs -join '; ')) }}
-# Extract exact $krStalePending & $krBlocked lines from actual script and execute them!
 $lines = $src -split "`r?`n"
-$exprLines = @($lines | Where-Object {{ $_ -match '^\\s*\\$(needStaleMacroRefresh|usBlocked|stillStaleOpening|krStalePending|krBlocked|nonUsContentPublish|shouldPublishNow)\\s*=' }})
-if ($exprLines.Count -lt 7) {{ throw ("Missing expected guard expressions: " + $exprLines.Count) }}
-$evalBlock = [scriptblock]::Create(($exprLines -join "`n"))
-function Test-StaleOpeningSnapshot {{ return $true }}
+$needLines = @($lines | Where-Object {{ $_ -match '^\\s*\\$(needUsRunPublish|needRetryPublish|needStaleMacroRefresh)\\s*=' }})
+$startIdx = -1; $endIdx = -1
+for ($i = 0; $i -lt $lines.Count; $i++) {{
+  if ($lines[$i] -match '^  \\$usBlocked\\s*=') {{ $startIdx = $i }}
+  if ($startIdx -ge 0 -and $lines[$i] -match '^  if \\(\\$shouldPublishNow\\)') {{ $endIdx = $i - 1; break }}
+}}
+if ($startIdx -lt 0 -or $endIdx -le $startIdx) {{ throw "Failed to locate publish guard block" }}
+$blockSrc = (($needLines -join "`n") + "`n" + (($lines[$startIdx..$endIdx]) -join "`n"))
+$evalBlock = [scriptblock]::Create($blockSrc)
+function Write-AutoLog($lvl, $msg) {{}}
+function Test-StaleOpeningSnapshot {{ return $script:mockStillStale }}
+
+# Case A (Blocked): 5min & 10min cooldown after failure, even if KR -Fast promoted briefing ($refreshSucceeded=$true, $krMacroRefreshed=$false)
+$script:mockStillStale = $true
 foreach ($mins in @(5, 10)) {{
   $Force = $false; $isStaleOpening = $true; $attemptsToday = 1; $minsSinceStale = $mins
   $staleLastFailedToday = $true; $needPromoteBriefing = $true; $needCloseRefresh = $false
   $needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
   $usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
-  $needUsContentPublish = $true; $needRetryPublish = $false; $fp = ""; $st = [pscustomobject]@{{ published_fingerprint = "" }}
-  # Simulate KR -Fast succeeding ($refreshSucceeded=$true) while macro was NOT refreshed ($krMacroRefreshed=$false)
+  $needUsContentPublish = $true; $fp = ""; $usActiveRunId = 13
+  $st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 0; publish_pending = $true }}
   $refreshSucceeded = $true; $krMacroRefreshed = $false
   . $evalBlock
-  if (-not $krBlocked) {{ throw "Expected krBlocked=True at $mins min cooldown even after KR -Fast" }}
-  if ($shouldPublishNow) {{ throw "Expected shouldPublishNow=False at $mins min cooldown" }}
+  if (-not $krBlocked) {{ throw "Case A: expected krBlocked=True at $mins min" }}
+  if ($shouldPublishNow) {{ throw "Case A: expected shouldPublishNow=False at $mins min" }}
 }}
-# Verify failed publish state (publish_pending=$true, us_published_run_id=0 vs run 12) forces retry!
-$needRetryPublish = $true; $usActiveRunId = 12; $usPubId = 0
-$needUsRunPublish = ($usActiveRunId -gt 0) -and ($usActiveRunId -ne $usPubId)
-if (-not ($needRetryPublish -and $needUsRunPublish)) {{ throw "Expected retry flags true" }}
+
+# Case B (Blocked): Full refresh succeeded ($krMacroRefreshed=$true) on attempt 1, BUT Test-StaleOpeningSnapshot is STILL true!
+$script:mockStillStale = $true
+$Force = $false; $isStaleOpening = $true; $attemptsToday = 0; $minsSinceStale = 999
+$staleLastFailedToday = $false; $needPromoteBriefing = $false; $needCloseRefresh = $false
+$needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
+$usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
+$needUsContentPublish = $true; $fp = ""; $usActiveRunId = 13
+$st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 13; publish_pending = $false }}
+$refreshSucceeded = $true; $krMacroRefreshed = $true
+. $evalBlock
+if (-not $krBlocked) {{ throw "Case B: expected krBlocked=True when snapshot is still stale after attempt 1" }}
+if ($shouldPublishNow) {{ throw "Case B: expected shouldPublishNow=False when still stale" }}
+
+# Case C (Positive control — MUST allow deploy!): Healthy snapshot + failed prior publish OR unpublished US run 13
+$script:mockStillStale = $false
+$Force = $false; $isStaleOpening = $false; $attemptsToday = 0; $minsSinceStale = 999
+$staleLastFailedToday = $false; $needPromoteBriefing = $false; $needCloseRefresh = $false
+$needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
+$usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
+$needUsContentPublish = $false; $fp = ""; $usActiveRunId = 13
+$st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 0; publish_pending = $true }}
+$refreshSucceeded = $false; $krMacroRefreshed = $false
+. $evalBlock
+if ($krBlocked) {{ throw "Case C: expected krBlocked=False on healthy snapshot" }}
+if (-not $needUsRunPublish) {{ throw "Case C: expected needUsRunPublish=True" }}
+if (-not $needRetryPublish) {{ throw "Case C: expected needRetryPublish=True" }}
+if (-not $shouldPublishNow) {{ throw "Case C: expected shouldPublishNow=True on healthy retry" }}
 Write-Output 'PS1_REAL_OK'
 """
     pr = subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps_script], capture_output=True, text=True, timeout=20)
@@ -1097,6 +1131,36 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
         assert False, "Expected stale-only AMEX fresh_market_counts to be rejected!"
     except RuntimeError as exc:
         assert "스테일 제외 최신 거래소 커버리지 부족" in str(exc)
+    # Also verify missing/None fresh_market_counts is strictly rejected AND strict ceil(1991*0.70)=1394 rejects 1393/1991 (69.96%)!
+    bad_snap_missing = dict(bad_snap)
+    bad_snap_missing["meta"] = {k: v for k, v in bad_snap["meta"].items() if k != "fresh_market_counts"}
+    us_db.atomic_write_json(st_p / "snapshot.json", bad_snap_missing)
+    try:
+        us_run_daily._promote_us_release(st_p, tmp_path / "latest_p", 99, "2026-12-18", bad_snap_missing, db_path=tdb_e, allow_small_universe=False)
+        assert False, "Expected missing fresh_market_counts to be rejected!"
+    except RuntimeError as exc:
+        assert "fresh_market_counts 누락" in str(exc)
+    u_1991 = (
+        [{"code": f"QN{i}", "market": "NASDAQ", "close": 50.0, "change_pct": 1.0, "is_etf": False} for i in range(900)]
+        + [{"code": f"NY{i}", "market": "NYSE", "close": 50.0, "change_pct": 1.0, "is_etf": False} for i in range(900)]
+        + [{"code": f"AM{i}", "market": "AMEX", "close": 50.0, "change_pct": 1.0, "is_etf": False} for i in range(120)]
+        + [{"code": f"EF{i}", "market": "ETF", "close": 50.0, "change_pct": 1.0, "is_etf": True} for i in range(71)]
+    )
+    ok_1393 = {u["code"] for u in (u_1991[:600] + u_1991[900:1502] + u_1991[1800:])}
+    assert len(u_1991) == 1991 and len(ok_1393) == 1393
+    with (
+        patch.object(us_run_daily, "DATA_DIR", tmp_path),
+        patch.object(us_run_daily, "RELEASES_DIR", rel_root),
+        patch.object(us_run_daily, "LATEST_DIR", tmp_path / "latest"),
+        patch.object(us_run_daily, "LOCK_PATH", tmp_path / ".pipeline.lock"),
+        patch.object(us_collector, "collect_universe", return_value=u_1991),
+        patch.object(us_collector, "collect_ohlcv_incremental", return_value={"succeeded": 1393, "failed": 598, "rows": 1000, "succeeded_codes": ok_1393}),
+    ):
+        try:
+            us_run_daily.run_pipeline(fast=False, db_path=tdb_e, allow_small_universe=False)
+            assert False, "Expected 1393/1991 (69.96%) to be rejected by strict ceil 70% floor!"
+        except RuntimeError as exc:
+            assert "OHLCV 거래소별" in str(exc)
 
     # 3. P0-H: (a) Real incremental overlap branch (230 bars -> days_back < 500) detects 2-bar split overlap!
     #          (b) Real WWB 24-bar entry to 25 bars rejects 3-bar truncated split response (preserves 24 bars)!
@@ -1172,7 +1236,26 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
         body_h = resp_h.get_data(as_text=True)
         assert "LINE_R11" in body_h and "LINE_R12" not in body_h
 
-    # 5. P1-E: Strict >= 25.0% breadth floor (449/1798 = 24.97% rejected; 450/1798 = 25.03% accepted)
+    # 4b. P0-G: During promotion window (current_release.json -> r12 with r12/.uncommitted still present),
+    #     resolve_active_release_dir MUST return immutable r11 (NEVER mutable latest/) and ?r=run11 MUST return r11!
+    prom_dir = tmp_path / "prom_race"
+    prom_rels = prom_dir / "releases"
+    pr11 = prom_rels / "run_11_20261221_100000"
+    pr12 = prom_rels / "run_12_20261221_100500"
+    pr_lat = prom_dir / "latest"
+    for d_p, rid_p, tag_p in ((pr11, 11, "run11_20261221100000"), (pr12, 12, "run12_20261221100500"), (pr_lat, 11, "run11_20261221100000")):
+        d_p.mkdir(parents=True, exist_ok=True)
+        us_db.atomic_write_json(d_p / "snapshot.json", {"meta": {"run_id": rid_p, "release_tag": tag_p, "as_of_date": "2026-12-18"}, "macro": {"indices": [], "breadth": {}, "fear_greed": {}}, "sectors": [], "tabs": {}})
+        us_db.atomic_write_json(d_p / "release.json", {"run_id": rid_p, "release_dir": f"run_{rid_p}_20261221_{'100000' if rid_p == 11 else '100500'}", "as_of_date": "2026-12-18", "analyzed_count": 1})
+    (pr12 / ".uncommitted").write_text("12\n", encoding="utf-8")
+    us_db.atomic_write_json(prom_dir / "current_release.json", {"run_id": 12, "release_dir": pr12.name, "as_of_date": "2026-12-18", "analyzed_count": 1})
+    resolved_during_race = us_db.resolve_active_release_dir(prom_dir, pr_lat)
+    assert resolved_during_race == pr11, f"Expected immutable pr11 during promotion window, got {resolved_during_race}"
+    with patch.object(UC, "RELEASES_DIR", prom_rels), patch.object(UC, "DATA_DIR", prom_dir), patch.object(UC, "LATEST_DIR", pr_lat):
+        assert UC.resolve_release_dir_for_tag("run11_20261221100000") == pr11
+        assert UC.resolve_release_dir_for_tag("run12_20261221100500") is None
+
+    # 5. P1-E: Strict >= 25.0% breadth floor (449/1798 = 24.97% rejected; AND ALL-dates <25% [338,337,337,337,449] -> empty breadth!)
     bdb_pct = tmp_path / "breadth_25pct.db"
     us_db.init_db(bdb_pct)
     rows_25 = (
@@ -1183,10 +1266,23 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
     br_25 = us_collector.compute_us_breadth_from_db(db_path=bdb_pct)
     assert br_25["IXIC"]["total"] == 1349, f"Expected 24.97% (449/1798) date to be rejected, got {br_25}"
 
-    # 6. P1-G: Precision parity with Edge live-macro.js on [4.974, 4.971, None] and [4.96, 4.974, None] + 4.973!
-    for closes_in, live_px, exp_pct in (
-        ([4.974, 4.971, None], None, -0.06),
-        ([4.96, 4.974, None], 4.973, -0.02),
+    bdb_frag = tmp_path / "breadth_frag.db"
+    us_db.init_db(bdb_frag)
+    frag_rows = []
+    for dt_s, cnt_s in (("2026-12-14", 338), ("2026-12-15", 337), ("2026-12-16", 337), ("2026-12-17", 337), ("2026-12-18", 449)):
+        for i in range(cnt_s):
+            frag_rows.append({"code": f"{dt_s[-2:]}_{i}", "market": "NASDAQ", "close": 10.0, "change_pct": 1.0, "is_etf": False, "updated_at": f"{dt_s}T16:00:00", "last_seen_date": "2026-12-21"})
+    us_db.upsert_symbols(frag_rows, db_path=bdb_frag)
+    assert us_collector.compute_us_breadth_from_db(db_path=bdb_frag) == {}
+
+    # 6. P1-G: Precision + ECMA-262 Math.round parity with functions/api/us/live-macro.js ([4.00, 4.125, null] -> 4.13/0.13/3.13)!
+    edge_src = (ROOT / "functions" / "api" / "us" / "live-macro.js").read_text(encoding="utf-8")
+    assert "Math.round(price * 100) / 100" in edge_src
+    assert "Math.round(((price - prev) / prev) * 10000) / 100" in edge_src
+    for closes_in, live_px, exp_close, exp_chg, exp_pct in (
+        ([4.00, 4.125, None], None, 4.13, 0.13, 3.13),
+        ([4.974, 4.971, None], None, 4.97, 0.0, -0.06),
+        ([4.96, 4.974, None], 4.973, 4.97, 0.0, -0.02),
     ):
         meta_y = {"chartPreviousClose": 4.9, "marketState": "CLOSED", "gmtoffset": -18000}
         if live_px is not None:
@@ -1199,7 +1295,8 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
             def get(self, url, timeout=10, _r=_R2()): return _r
         with patch.object(us_collector, "_session", return_value=_S2()):
             it = us_collector._fetch_yahoo_macro_item("US10Y", "^TNX", "미 10년 국채", "%")
-        assert it is not None and it["change_pct"] == exp_pct, f"Expected {exp_pct}, got {it}"
+        assert it is not None
+        assert it["close"] == exp_close and it["change"] == exp_chg and it["change_pct"] == exp_pct, f"Expected ({exp_close},{exp_chg},{exp_pct}), got {it}"
 
     # 7. P1-H: Verify DOM contract (every mini-card emits span.mm-sess[data-live-sess], hidden when empty) + JS restore block!
     import shutil
@@ -1225,11 +1322,22 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
     assert '<div class="mm-obs mono" data-live-obs hidden></div>' in h_empty
     node_bin = shutil.which("node")
     if node_bin:
+        # Execute REAL applyLiveMacroDom snippet extracted from webapp/static/js/app.js (not a hand-written mock!)
+        start_m = app_js.index("var mini = document.querySelector('[data-live-mini=\"'")
+        end_m = app_js.index("var sumEl = document.querySelector", start_m)
+        real_mini_js = app_js[start_m:end_m]
         node_code = (
-            "const msEl = { textContent: '', hidden: true };"
-            "function applySess(idx){ if (msEl && idx.session !== undefined && idx.session !== null) { msEl.textContent = idx.session; msEl.hidden = !String(idx.session).trim(); } }"
-            "applySess({ session: '마감' }); if (msEl.hidden !== false || msEl.textContent !== '마감') process.exit(1);"
-            "applySess({ session: '' }); if (msEl.hidden !== true || msEl.textContent !== '') process.exit(2);"
+            "const msEl = { textContent: '', hidden: true }; const moEl = { textContent: '', hidden: true };"
+            "const mcEl = { textContent: '' }; const mchEl = { textContent: '' };"
+            "const miniNode = { querySelector: (s) => s.includes('close') ? mcEl : (s.includes('chg') ? mchEl : (s.includes('sess') ? msEl : moEl)) };"
+            "global.document = { querySelector: () => miniNode };"
+            "function applyDirectionClass() {}"
+            "const miniValStr = '17.39', chgStr = '-14.67%';"
+            f"function runReal(idx) {{ {real_mini_js} }}"
+            "runReal({ id: 'VIX', change_pct: -14.67, session: '마감', observed_at: '12-21 06:00 KST' });"
+            "if (msEl.hidden !== false || msEl.textContent !== '마감' || moEl.hidden !== false) process.exit(1);"
+            "runReal({ id: 'VIX', change_pct: -14.67, session: '', observed_at: '' });"
+            "if (msEl.hidden !== true || msEl.textContent !== '' || moEl.hidden !== true) process.exit(2);"
         )
         nr = subprocess.run([node_bin, "-e", node_code], capture_output=True, text=True, timeout=10)
         assert nr.returncode == 0

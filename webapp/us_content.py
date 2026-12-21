@@ -137,11 +137,7 @@ def resolve_release_dir_for_tag(tag: str | None) -> Path | None:
         return active_release_dir()
     if not _REL_TAG_RE.match(raw):
         return None
-    cur_dir = active_release_dir()
-    if not (cur_dir / ".uncommitted").exists() and (cur_dir / "release.json").is_file():
-        cur_snap = _load_json(cur_dir / "snapshot.json", None)
-        if isinstance(cur_snap, dict) and str((cur_snap.get("meta") or {}).get("release_tag") or "") == raw:
-            return cur_dir
+    # P0-G: Search immutable RELEASES_DIR FIRST so ?r= never binds to mutable LATEST_DIR during promotion swap!
     m = re.match(r"^run(\d+)_", raw)
     if m and RELEASES_DIR.is_dir():
         rid_prefix = f"run_{int(m.group(1))}_"
@@ -155,6 +151,11 @@ def resolve_release_dir_for_tag(tag: str | None) -> Path | None:
                 s = _load_json(d / "snapshot.json", None)
                 if isinstance(s, dict) and str((s.get("meta") or {}).get("release_tag") or "") == raw:
                     return d
+    cur_dir = active_release_dir()
+    if not (cur_dir / ".uncommitted").exists() and (cur_dir / "release.json").is_file():
+        cur_snap = _load_json(cur_dir / "snapshot.json", None)
+        if isinstance(cur_snap, dict) and str((cur_snap.get("meta") or {}).get("release_tag") or "") == raw:
+            return cur_dir
     return None
 
 

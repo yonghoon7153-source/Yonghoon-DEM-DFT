@@ -645,10 +645,28 @@ def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path = LAT
                 m_dir = _REL_DIR_RE.match(rel_name)
                 if (not m_dir) or int(m_dir.group(1)) == rid:
                     cand = data_dir / "releases" / rel_name
-                    if cand.is_dir() and not (cand / ".uncommitted").exists():
+                    if cand.is_dir() and not (cand / ".uncommitted").exists() and (cand / "release.json").is_file():
                         return cand
         except Exception:
             pass
+    # P0-G: During the brief pointer-commit -> .uncommitted-unlink window, NEVER fall back to mutable latest_dir
+    # when an immutable prior committed release exists in releases/!
+    lat_rel = latest_dir / "release.json"
+    if lat_rel.is_file():
+        try:
+            lobj = json.loads(lat_rel.read_text(encoding="utf-8"))
+            l_name = str(lobj.get("release_dir") or "").strip()
+            if l_name and re.match(r"^[A-Za-z0-9_.-]+\Z", l_name):
+                l_cand = data_dir / "releases" / l_name
+                if l_cand.is_dir() and not (l_cand / ".uncommitted").exists() and (l_cand / "release.json").is_file():
+                    return l_cand
+        except Exception:
+            pass
+    rel_root = data_dir / "releases"
+    if rel_root.is_dir():
+        for d in sorted(rel_root.iterdir(), reverse=True):
+            if d.is_dir() and not (d / ".uncommitted").exists() and (d / "release.json").is_file():
+                return d
     return latest_dir
 
 

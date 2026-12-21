@@ -528,11 +528,11 @@ try {
     }
   }
 
-  # P0-F: run_daily / run_us_daily 실패·락 대기·스테일 재시도 쿨다운 중에는 통합 배포(KR+US 공용 freeze/git add -A)를 전면 보류
-  # KR -Fast(브리핑 승격) 성공만으로는 스테일 매크로가 해소되지 않으므로 $krMacroRefreshed 및 실제 Test-StaleOpeningSnapshot으로 별도 판정!
+  # P0-F: run_daily / run_us_daily 실패·락 대기·스테일 재시도 쿨다운·전체 재수집 후에도 스테일이 해소되지 않은 경우 통합 배포 보류!
   $usBlocked = ($needUsDailyRefresh -or $needUsPromoteBriefing) -and (-not $usRefreshSucceeded)
+  $effStaleAttempts = if ($needStaleMacroRefresh) { $attemptsToday + 1 } else { $attemptsToday }
   $stillStaleOpening = if ($krMacroRefreshed) { Test-StaleOpeningSnapshot } else { $isStaleOpening }
-  $krStalePending = $stillStaleOpening -and (-not $krMacroRefreshed) -and (($attemptsToday -lt 2) -or $staleLastFailedToday)
+  $krStalePending = $stillStaleOpening -and (($effStaleAttempts -lt 2) -or $staleLastFailedToday)
   $krBlocked = (($needPromoteBriefing -or $needCloseRefresh -or $needStaleMacroRefresh) -and (-not $refreshSucceeded)) -or $krStalePending
   $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish
   $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $nonUsContentPublish -or $needUsContentPublish

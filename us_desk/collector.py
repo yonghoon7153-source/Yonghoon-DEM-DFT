@@ -1057,8 +1057,12 @@ def _fetch_yahoo_macro_item(
         elif meta_prev is not None and meta_prev > 0:
             prev_close = meta_prev
 
-        chg = round(reg_price - prev_close, 2) if (reg_price is not None and prev_close) else None
-        chg_pct = round(((reg_price - prev_close) / prev_close) * 100.0, 2) if (reg_price is not None and prev_close and prev_close > 0) else None
+        # P1-G: Use exact ECMA-262 Math.round(v * 100) / 100 (ties toward +infinity) for 1:1 parity with live-macro.js!
+        def _js_round2(v: float) -> float:
+            return math.floor(v * 100.0 + 0.5) / 100.0
+
+        chg = _js_round2(reg_price - prev_close) if (reg_price is not None and prev_close) else None
+        chg_pct = _js_round2(((reg_price - prev_close) / prev_close) * 100.0) if (reg_price is not None and prev_close and prev_close > 0) else None
 
         mkt_time = meta.get("regularMarketTime")
         obs_str = ""
@@ -1084,7 +1088,7 @@ def _fetch_yahoo_macro_item(
             "id": idx_id,
             "name": name,
             "unit": unit,
-            "close": round(reg_price, 2) if reg_price is not None else None,
+            "close": _js_round2(reg_price) if reg_price is not None else None,
             "change": chg,
             "change_pct": chg_pct,
             "trade_date": trade_date,
@@ -1150,8 +1154,9 @@ def compute_us_breadth_from_db(db_path: Path = DB_PATH) -> dict[str, dict[str, A
             max_seen_row = conn.execute("SELECT MAX(last_seen_date) FROM symbols").fetchone()
             max_seen = str(max_seen_row[0] or "") if max_seen_row else ""
             # P1-E: Determine dominant latest trade date within the ACTIVE universe (last_seen_date = max_seen)
-            # so a single outlier/weekend timestamp or inactive symbol cannot wipe out exchange breadth!
+            # Strict >= 25.0% floor with NO <25% fallback so fragmented stale quotes honestly report empty breadth!
             max_upd = ""
+            has_dated_rows = False
             if max_seen:
                 date_rows = conn.execute(
                     """
@@ -1166,13 +1171,14 @@ def compute_us_breadth_from_db(db_path: Path = DB_PATH) -> dict[str, dict[str, A
                     (max_seen,),
                 ).fetchall()
                 if date_rows:
+                    has_dated_rows = True
                     total_dated = sum(int(r["cnt"]) for r in date_rows)
-                    # P1-E: Use math.ceil so strict >= 25.0% threshold is enforced (449/1798=24.97% rejected, 450/1798=25.03% accepted)
+                    # P1-E: Strict >= 25.0% threshold — if NO date meets >=25%, return empty breadth (never pick <25%!)
                     min_dominant = max(1, math.ceil(total_dated * 0.25))
                     dom = next((str(r["d"]) for r in date_rows if int(r["cnt"]) >= min_dominant), None)
-                    if dom is None:
-                        dom = str(max(date_rows, key=lambda r: (int(r["cnt"]), str(r["d"])))["d"])
-                    max_upd = dom
+                    max_upd = dom or ""
+            if max_seen and has_dated_rows and not max_upd:
+                return out
             if max_seen and len(max_upd) == 10:
                 rows = conn.execute(
                     """

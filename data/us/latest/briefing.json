@@ -6,7 +6,7 @@
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
     "as_of_date": "2026-12-18",
-    "updated_at": "2026-12-21 12:08 KST",
+    "updated_at": "2026-12-21 12:29 KST",
     "indices": [
       {
         "id": "SPX",
@@ -74,28 +74,28 @@
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 106.33,
-        "change_pct": 0.04,
+        "close": 106.34,
+        "change_pct": 0.05,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 11:58 KST",
+        "observed_at": "12-21 12:19 KST",
         "session": ""
       },
       {
         "id": "WTI",
         "name": "WTI 유가",
-        "close": 81.23,
-        "change_pct": -0.02,
+        "close": 80.96,
+        "change_pct": -0.36,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 11:58 KST",
+        "observed_at": "12-21 12:19 KST",
         "session": ""
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1337.68,
-        "change_pct": -0.08,
+        "close": 1336.59,
+        "change_pct": -0.17,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 12:08 KST",
+        "observed_at": "12-21 12:29 KST",
         "session": ""
       }
     ],
