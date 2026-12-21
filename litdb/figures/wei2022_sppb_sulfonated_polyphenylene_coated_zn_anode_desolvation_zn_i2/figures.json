@@ -1,0 +1,915 @@
+{
+ "slug": "wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+  "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) Scheme of the sPPB coating process on Zn metal; (b) mechanism of Zn–I2 batteries with bare Zn and sPPB protected Zn as anodes. SEM images of (c) the bare Zn, (d) top-view of sPPB protected Zn, and (e) cross-section-view of sPPB coated Zn.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.7,
+    346.4,
+    484.6,
+    696.4
+   ],
+   "w": 1559,
+   "h": 1459,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.448,
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a) The cycling performance of bare Zn, Zn-Nafion, Zn-sPPB at 1 mA cm\u00032 with areal capacity of 1 mA h cm\u00032; (b and c) the comparison of Zn plating/stripping profiles and the polarization voltage values for bare Zn, Zn-Nafion, and Zn-sPPB electrodes between 15–19 h. (d–i) SEM, and height mapping images of (d, f and h) bare Zn after 40 h cycling and (e, g and i) Zn-sPPB after 80 h cycling in the symmetrical cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.7,
+    43.8,
+    484.6,
+    267.8
+   ],
+   "w": 1559,
+   "h": 934,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.603,
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) Crossover of triiodide anions crossover through a glass fibre (GF) and glass fibre/sPPB composite) (GF + sPPB) separator with time. (b) Coulombic eﬃciency of the Zn//I2 battery with 2 h holding after each full charge state. (c) Coulombic eﬃciency of the Zn//I2 battery with 8 h holding after each full charge state. (d) Galvanostatic discharge–charge profiles of the bare Zn//I2 battery and Zn-sPPB//I2 battery obtained in the 2nd cycle at 1C. (e) Schematic illustration of the coordination environment in water and DFT-optimized geometry with sPPB. (f) Desolvation energy of Zn2+ in water and sPPB.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.7,
+    43.8,
+    484.6,
+    257.8
+   ],
+   "w": 1559,
+   "h": 893,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.879,
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) CV curves of Zn-sPPB//I2 batteries at diﬀerent scan rates. (b) log i and log v plots at anodic/cathodic peak currents. (c) CV curve with the pseudocapacitive (blue-shaded) contribution at 1 mV s\u00031. (d) Rate performance of the Zn-sPPB//I2 battery. (e) Galvanostatic discharge–charge profiles of the Zn-sPPB//I2 battery at different current densities. (f) Galvanostatic discharge–charge profiles of the Zn-sPPB//I2 obtained in the first 2000 cycles at 5C. (g) Comparison of long-term cycling performance at 5C (1055 mA g\u00031) with bare Zn and Zn-sPPB anodes (coulombic efficiency corresponds to the Zn-sPPB//I2 cell).",
+   "rotated_deg": 0,
+   "bbox": [
+    88.8,
+    43.8,
+    506.6,
+    386.7
+   ],
+   "w": 1742,
+   "h": 1430,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.845,
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. SEM images of sPPB coated Zn foil.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    397.0,
+    510.8,
+    596.5
+   ],
+   "w": 1779,
+   "h": 832,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.102,
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Top-view of Zn-sPPB for EDX.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.0,
+    420.8,
+    311.4
+   ],
+   "w": 1404,
+   "h": 1023,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.083,
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XRD patterns of bare Zn and Zn-sPPB.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    326.0,
+    420.0,
+    553.0
+   ],
+   "w": 1432,
+   "h": 987,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.662,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 표 S1 의 p.6 부분이 섞여 그림만 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 7,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. ATR spectra of sPPB, bare Zn, and Zn-sPPB.",
+   "rotated_deg": 0,
+   "bbox": [
+    166.2,
+    99.1,
+    427.5,
+    278.3
+   ],
+   "w": 1090,
+   "h": 748,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.925,
+   "viewed": true
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Cycling performance of a Zn-sPPB based symmetric cell at 2 mA cm-2 with",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    328.6,
+    514.3,
+    510.5
+   ],
+   "w": 1793,
+   "h": 759,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.879,
+   "viewed": true
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Surface intercept profile and the 2D mapping curve of the bare Zn electrode",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.0,
+    514.3,
+    278.0
+   ],
+   "w": 1793,
+   "h": 884,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.78,
+   "viewed": true
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Surface profile and the 2D mapping curve of a Zn-sPPB electrode after 80",
+   "rotated_deg": 0,
+   "bbox": [
+    77.0,
+    101.0,
+    557.0,
+    398.0
+   ],
+   "w": 2041,
+   "h": 1279,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.777,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 캡션 (p.9 위) 까지 넣어 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. CVs for Zn nucleation on bare Ti foil and sPPB coated Ti.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    420.0,
+    520.0,
+    684.0
+   ],
+   "w": 1857,
+   "h": 1140,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.956,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭 맨 위에 그림 S7 캡션 끝 줄이 섞여 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Chronoamperometry of bare Zn growth on bare Ti foil and sPPB coated Ti.",
+   "rotated_deg": 0,
+   "bbox": [
+    157.9,
+    84.6,
+    426.4,
+    276.6
+   ],
+   "w": 1120,
+   "h": 801,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.928,
+   "viewed": true
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Optical images of H-type glass with anolyte (left: 1M KI and 0.1M I2) and catholyte (right: 0.5M K2SO4) with glass fiber separator (top) and glass fiber/sPPB (GF+sPPB) composite separator (bottom).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    391.3,
+    514.3,
+    592.0
+   ],
+   "w": 1793,
+   "h": 837,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.395,
+   "viewed": true
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. The charge-discharge protocol used to examine the crossover of iodide",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.0,
+    514.3,
+    310.5
+   ],
+   "w": 1793,
+   "h": 1019,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.817,
+   "viewed": true
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 11,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. The charge-discharge protocol used to examine the crossover of iodide",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    383.5,
+    514.3,
+    608.3
+   ],
+   "w": 1793,
+   "h": 938,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.808,
+   "viewed": true
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 12,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Desolvation energy of Zn2+ with Nafion and sPPB.",
+   "rotated_deg": 0,
+   "bbox": [
+    128.1,
+    66.0,
+    466.2,
+    247.9
+   ],
+   "w": 1410,
+   "h": 758,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.847,
+   "viewed": true
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 12,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Galvanostatic discharge–charge profiles of a bare Zn//I2 battery obtained in the first 2000 cycles at 5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    330.0,
+    514.3,
+    604.1
+   ],
+   "w": 1793,
+   "h": 1142,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.914,
+   "viewed": true
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 13,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. (a) Charge–discharge profile of a Zn-sPPB//I2 battery. (b) S 2s and (c) Zn 2p regions of the high resolution XPS spectra in different discharge/charge states as",
+   "rotated_deg": 0,
+   "bbox": [
+    118.0,
+    66.0,
+    477.3,
+    497.3
+   ],
+   "w": 1498,
+   "h": 1798,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.914,
+   "viewed": true
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 5,
+   "file": "tab_S1.png",
+   "caption": "Table S1. EDX spectrum of Zn-sPPB.",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     85.0,
+     465.0,
+     577.0,
+     540.0
+    ],
+    [
+     100.0,
+     86.0,
+     540.0,
+     272.0
+    ]
+   ],
+   "w": 2091,
+   "h": 1149,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "blank": 0.928,
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [5, 6]) · 표 S1 이 ESI p.5 (머리) 와 p.6 (원소 표) 에 나뉘어 도구 크롭에 값이 없었다 → 두 쪽 이음",
+   "viewed": true,
+   "pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "e01_power_law_log_b_v",
+   "kind": "equation",
+   "label": "eq_01_power_law_log_b_value",
+   "page": 4,
+   "file": "eq_01_power_law_log_b_value.png",
+   "caption": "Eq. (1) log i = log a + b log v — CV 봉우리 전류의 멱법칙 b 값 (본문 PDF p.4 = 인쇄 609)",
+   "bbox": [
+    300.0,
+    466.0,
+    556.0,
+    571.0
+   ],
+   "w": 1107,
+   "h": 479,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · Eq. (1) log i = log a + b log v — CV 봉우리 전류의 멱법칙 b 값 (본문 PDF p.4 = 인쇄 609)",
+   "viewed": true
+  },
+  {
+   "key": "e02_capacitive_diffus",
+   "kind": "equation",
+   "label": "eq_02_capacitive_diffusive_split",
+   "page": 5,
+   "file": "eq_02_capacitive_diffusive_split.png",
+   "caption": "Eq. (2) i = k1·v + k2·v^1/2 — 용량성 / 확산 몫 분리 (본문 PDF p.5 = 인쇄 610)",
+   "bbox": [
+    40.0,
+    466.0,
+    295.0,
+    512.0
+   ],
+   "w": 1104,
+   "h": 233,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · Eq. (2) i = k1·v + k2·v^1/2 — 용량성 / 확산 몫 분리 (본문 PDF p.5 = 인쇄 610)",
+   "viewed": true
+  },
+  {
+   "key": "eS01_desolvation_ener",
+   "kind": "equation",
+   "label": "eq_S01_desolvation_energy_definition",
+   "page": 3,
+   "file": "eq_S01_desolvation_energy_definition.png",
+   "caption": "ESI DFT 방법 절 전체 + 탈용매화 에너지 정의 E = E_wet − E_dry − n·E_water (B3LYP/6-311G(2d,2p) · Gaussian 16 · ESI p.3–4 이음)",
+   "bbox": [
+    [
+     86.0,
+     748.0,
+     512.0,
+     767.0
+    ],
+    [
+     86.0,
+     70.0,
+     512.0,
+     349.0
+    ]
+   ],
+   "w": 1816,
+   "h": 1304,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [3, 4]) · ESI DFT 방법 절 전체 + 탈용매화 에너지 정의 E = E_wet − E_dry − n·E_water (B3LYP/6-311G(2d,2p) · Gaussian 16 · ESI p.3–4 이음)",
+   "viewed": true,
+   "pages": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "eS02_theoretical_capa",
+   "kind": "equation",
+   "label": "eq_S02_theoretical_capacity_faraday",
+   "page": 2,
+   "file": "eq_S02_theoretical_capacity_faraday.png",
+   "caption": "ESI 이론 용량 Q = nF/(3600·M_w) = 211 mAh g⁻¹ (요오드화물 질량 기준 · 1C = 211 mA g⁻¹ · ESI p.2)",
+   "bbox": [
+    86.0,
+    618.0,
+    512.0,
+    720.0
+   ],
+   "w": 1816,
+   "h": 465,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · ESI 이론 용량 Q = nF/(3600·M_w) = 211 mAh g⁻¹ (요오드화물 질량 기준 · 1C = 211 mA g⁻¹ · ESI p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tp1_abstract_lifetime",
+   "kind": "text",
+   "label": "txt_p1_abstract_lifetime_capacity_dft",
+   "page": 1,
+   "file": "txt_p1_abstract_lifetime_capacity_dft.png",
+   "caption": "초록 — '>10×' 수명 · 5C 174 → 4000 회 131 mAh g⁻¹ · 탈용매화 장벽을 DFT 가 뒷받침한다는 주장 (PDF p.1)",
+   "bbox": [
+    40.0,
+    263.0,
+    295.0,
+    432.0
+   ],
+   "w": 1104,
+   "h": 745,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 초록 — '>10×' 수명 · 5C 174 → 4000 회 131 mAh g⁻¹ · 탈용매화 장벽을 DFT 가 뒷받침한다는 주장 (PDF p.1)",
+   "viewed": true
+  },
+  {
+   "key": "tp2_thickness_edx_xrd",
+   "kind": "text",
+   "label": "txt_p2_thickness_edx_xrd_atr",
+   "page": 2,
+   "file": "txt_p2_thickness_edx_xrd_atr.png",
+   "caption": "sPPB 두께 ≈2.7 µm (FIB) · Zn ≈1 at% (EDX) · ATR ≈1000–1030 cm⁻¹ = R–SO3⁻ 배정 (PDF p.2)",
+   "bbox": [
+    300.0,
+    165.0,
+    556.0,
+    301.0
+   ],
+   "w": 1107,
+   "h": 608,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · sPPB 두께 ≈2.7 µm (FIB) · Zn ≈1 at% (EDX) · ATR ≈1000–1030 cm⁻¹ = R–SO3⁻ 배정 (PDF p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tp3_symmetric_cell_li",
+   "kind": "text",
+   "label": "txt_p3_symmetric_cell_lifetime_polarization",
+   "page": 3,
+   "file": "txt_p3_symmetric_cell_lifetime_polarization.png",
+   "caption": "대칭 전지 단락 40 h (맨 Zn) · 130 h (Nafion) · >400 h (sPPB) · 분극 60 / 47 / 37 mV (PDF p.3)",
+   "bbox": [
+    40.0,
+    322.0,
+    295.0,
+    528.0
+   ],
+   "w": 1104,
+   "h": 899,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 대칭 전지 단락 40 h (맨 Zn) · 130 h (Nafion) · >400 h (sPPB) · 분극 60 / 47 / 37 mV (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp3_nucleation_overpo",
+   "kind": "text",
+   "label": "txt_p3_nucleation_overpotential_ca",
+   "page": 3,
+   "file": "txt_p3_nucleation_overpotential_ca.png",
+   "caption": "Ti 위 핵생성 과전압 24 mV 낮음 · CA ≈55 s 뒤 ≈18 mA cm⁻² 안정 (PDF p.3)",
+   "bbox": [
+    300.0,
+    347.0,
+    556.0,
+    540.0
+   ],
+   "w": 1107,
+   "h": 845,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · Ti 위 핵생성 과전압 24 mV 낮음 · CA ≈55 s 뒤 ≈18 mA cm⁻² 안정 (PDF p.3)",
+   "viewed": true
+  },
+  {
+   "key": "tp3p4_triiodide_cross",
+   "kind": "text",
+   "label": "txt_p3p4_triiodide_crossover_rate",
+   "page": 3,
+   "file": "txt_p3p4_triiodide_crossover_rate.png",
+   "caption": "H-cell I3⁻ 투과 '속도' 37.8 (GF) ↔ 1.8 (GF+sPPB) mol L⁻¹ min⁻¹ — 인쇄 단위 그대로 (PDF p.3 끝 + p.4 이음)",
+   "bbox": [
+    [
+     300.0,
+     706.0,
+     556.0,
+     720.0
+    ],
+    [
+     40.0,
+     330.0,
+     295.0,
+     371.0
+    ]
+   ],
+   "w": 1107,
+   "h": 290,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [3, 4]) · H-cell I3⁻ 투과 '속도' 37.8 (GF) ↔ 1.8 (GF+sPPB) mol L⁻¹ min⁻¹ — 인쇄 단위 그대로 (PDF p.3 끝 + p.4 이음)",
+   "viewed": true,
+   "pages": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "tp4_ce_protocol_a_b",
+   "kind": "text",
+   "label": "txt_p4_ce_protocol_a_b",
+   "page": 4,
+   "file": "txt_p4_ce_protocol_a_b.png",
+   "caption": "쿨롱 효율 프로토콜 A (2 h 휴지) ≈99 % ↔ 95–97 % · B (8 h) ≈96 % ↔ <80 % (PDF p.4)",
+   "bbox": [
+    40.0,
+    370.0,
+    295.0,
+    575.0
+   ],
+   "w": 1104,
+   "h": 895,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 쿨롱 효율 프로토콜 A (2 h 휴지) ≈99 % ↔ 95–97 % · B (8 h) ≈96 % ↔ <80 % (PDF p.4)",
+   "viewed": true
+  },
+  {
+   "key": "tp4_desolvation_19p1_",
+   "kind": "text",
+   "label": "txt_p4_desolvation_19p1_vs_2p5_ev_nafion",
+   "page": 4,
+   "file": "txt_p4_desolvation_19p1_vs_2p5_ev_nafion.png",
+   "caption": "탈용매화 에너지 — 물 6 배위 19.1 eV ↔ –SO3⁻ 2 + 물 4 배위 2.5 eV · Nafion 비교 Fig. S13 (PDF p.4 왼쪽 끝 + 오른쪽 위)",
+   "bbox": [
+    [
+     40.0,
+     585.0,
+     295.0,
+     720.0
+    ],
+    [
+     300.0,
+     330.0,
+     556.0,
+     419.0
+    ]
+   ],
+   "w": 1107,
+   "h": 994,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [4, 4]) · 탈용매화 에너지 — 물 6 배위 19.1 eV ↔ –SO3⁻ 2 + 물 4 배위 2.5 eV · Nafion 비교 Fig. S13 (PDF p.4 왼쪽 끝 + 오른쪽 위)",
+   "viewed": true
+  },
+  {
+   "key": "tp4_cv_peaks_b_values",
+   "kind": "text",
+   "label": "txt_p4_cv_peaks_b_values",
+   "page": 4,
+   "file": "txt_p4_cv_peaks_b_values.png",
+   "caption": "CV 봉우리 위치 문장 ('anodic ≈1.2 · cathodic ≈1.3 V') · b = 0.837 / 0.820 (PDF p.4)",
+   "bbox": [
+    [
+     300.0,
+     418.0,
+     556.0,
+     468.0
+    ],
+    [
+     300.0,
+     573.0,
+     556.0,
+     624.0
+    ]
+   ],
+   "w": 1107,
+   "h": 482,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [4, 4]) · CV 봉우리 위치 문장 ('anodic ≈1.2 · cathodic ≈1.3 V') · b = 0.837 / 0.820 (PDF p.4)",
+   "viewed": true
+  },
+  {
+   "key": "tp5_capacitive_71p6_r",
+   "kind": "text",
+   "label": "txt_p5_capacitive_71p6_rate_capacities",
+   "page": 5,
+   "file": "txt_p5_capacitive_71p6_rate_capacities.png",
+   "caption": "1 mV s⁻¹ 용량성 몫 71.6 % · 율속 195 / 182 / 167 / 145 / 102 → 1C 복귀 190 mAh g⁻¹ (PDF p.5)",
+   "bbox": [
+    40.0,
+    513.0,
+    295.0,
+    720.0
+   ],
+   "w": 1104,
+   "h": 903,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 1 mV s⁻¹ 용량성 몫 71.6 % · 율속 195 / 182 / 167 / 145 / 102 → 1C 복귀 190 mAh g⁻¹ (PDF p.5)",
+   "viewed": true
+  },
+  {
+   "key": "tp5_4000_cycles_reten",
+   "kind": "text",
+   "label": "txt_p5_4000_cycles_retention_bare_fail",
+   "page": 5,
+   "file": "txt_p5_4000_cycles_retention_bare_fail.png",
+   "caption": "5C 4000 회 131 mAh g⁻¹ · 유지율 75.3 % · 맨 Zn 2600 회 무렵 실패 · 셀 부풂 (PDF p.5)",
+   "bbox": [
+    300.0,
+    466.0,
+    556.0,
+    660.0
+   ],
+   "w": 1107,
+   "h": 849,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 5C 4000 회 131 mAh g⁻¹ · 유지율 75.3 % · 맨 Zn 2600 회 무렵 실패 · 셀 부풂 (PDF p.5)",
+   "viewed": true
+  },
+  {
+   "key": "tp5p6_xps_s2s_zn2p_su",
+   "kind": "text",
+   "label": "txt_p5p6_xps_s2s_zn2p_sulfonate_sheath",
+   "page": 5,
+   "file": "txt_p5p6_xps_s2s_zn2p_sulfonate_sheath.png",
+   "caption": "XPS S 2s 232.3 → 233.4 eV · Zn 2p 갈라짐 = –SO3⁻–Zn²⁺–SO3⁻ 배위로 해석 · ATR 이동 없음 (PDF p.5 끝 + p.6 이음)",
+   "bbox": [
+    [
+     300.0,
+     657.0,
+     556.0,
+     720.0
+    ],
+    [
+     40.0,
+     43.0,
+     295.0,
+     218.0
+    ]
+   ],
+   "w": 1107,
+   "h": 1053,
+   "dpi": 300,
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 2 조각 세로 이음 (쪽 [5, 6]) · XPS S 2s 232.3 → 233.4 eV · Zn 2p 갈라짐 = –SO3⁻–Zn²⁺–SO3⁻ 배위로 해석 · ATR 이동 없음 (PDF p.5 끝 + p.6 이음)",
+   "viewed": true,
+   "pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "tsi_p1_anode_coating_",
+   "kind": "text",
+   "label": "txt_si_p1_anode_coating_preparation",
+   "page": 1,
+   "file": "txt_si_p1_anode_coating_preparation.png",
+   "caption": "보호막 만들기 — sPPB 를 1 M KOH 에 2 일 (K⁺ 꼴) · DMSO 10 mg mL⁻¹ · 50 µL 를 12 mm Zn 에 · 80 °C (ESI p.1)",
+   "bbox": [
+    86.0,
+    498.0,
+    512.0,
+    683.0
+   ],
+   "w": 1816,
+   "h": 811,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 보호막 만들기 — sPPB 를 1 M KOH 에 2 일 (K⁺ 꼴) · DMSO 10 mg mL⁻¹ · 50 µL 를 12 mm Zn 에 · 80 °C (ESI p.1)",
+   "viewed": true
+  },
+  {
+   "key": "tsi_p2_electrolytes_i",
+   "kind": "text",
+   "label": "txt_si_p2_electrolytes_iodometric_titration",
+   "page": 2,
+   "file": "txt_si_p2_electrolytes_iodometric_titration.png",
+   "caption": "전해질 (대칭 1 M ZnSO4 · 양극액 0.5 M ZnSO4 + 1 M KI + 0.1 M I2 · 음극액 0.5 M ZnSO4 + 0.5 M K2SO4) · 요오드 적정법 (ESI p.2)",
+   "bbox": [
+    86.0,
+    70.0,
+    512.0,
+    381.0
+   ],
+   "w": 1816,
+   "h": 1337,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 전해질 (대칭 1 M ZnSO4 · 양극액 0.5 M ZnSO4 + 1 M KI + 0.1 M I2 · 음극액 0.5 M ZnSO4 + 0.5 M K2SO4) · 요오드 적정법 (ESI p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tsi_p2_electrochem_me",
+   "kind": "text",
+   "label": "txt_si_p2_electrochem_methods_1c_211",
+   "page": 2,
+   "file": "txt_si_p2_electrochem_methods_1c_211.png",
+   "caption": "전기화학 측정 조건 — 2032 코인 · 1 / 2 mA cm⁻² · 30 µL 양극액 · 0.6–1.6 V · CV 0.2–3.0 mV s⁻¹ · 1C = 211 mA g⁻¹ (ESI p.2)",
+   "bbox": [
+    86.0,
+    397.0,
+    512.0,
+    720.0
+   ],
+   "w": 1816,
+   "h": 1386,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 전기화학 측정 조건 — 2032 코인 · 1 / 2 mA cm⁻² · 30 µL 양극액 · 0.6–1.6 V · CV 0.2–3.0 mV s⁻¹ · 1C = 211 mA g⁻¹ (ESI p.2)",
+   "viewed": true
+  },
+  {
+   "key": "tsi_p3_zn_deposition_",
+   "kind": "text",
+   "label": "txt_si_p3_zn_deposition_xps_reference",
+   "page": 2,
+   "file": "txt_si_p3_zn_deposition_xps_reference.png",
+   "caption": "Ti 3 전극 CV (5 mV s⁻¹ · −1.3 → −0.6 V vs SCE) · CA −1.19 V 300 s · XPS C 1s 284.6 eV 기준 (ESI p.2 끝 · p.3 이음)",
+   "bbox": [
+    [
+     86.0,
+     736.0,
+     512.0,
+     756.0
+    ],
+    [
+     86.0,
+     70.0,
+     512.0,
+     172.0
+    ],
+    [
+     86.0,
+     575.0,
+     512.0,
+     732.0
+    ]
+   ],
+   "w": 1816,
+   "h": 1245,
+   "dpi": 300,
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "manual_crop": "recrop · 2026-12-21 litdb-curator (듀엣 Zn-3): 수동 크롭 (PyMuPDF clip, 300 dpi) · 3 조각 세로 이음 (쪽 [2, 3, 3]) · Ti 3 전극 CV (5 mV s⁻¹ · −1.3 → −0.6 V vs SCE) · CA −1.19 V 300 s · XPS C 1s 284.6 eV 기준 (ESI p.2 끝 · p.3 이음)",
+   "viewed": true,
+   "pages": [
+    2,
+    3,
+    3
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "Zn3. Sup Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

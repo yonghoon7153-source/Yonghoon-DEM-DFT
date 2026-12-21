@@ -170,5 +170,12 @@
     ],
     "gloss": "Zn–I₂ 양극 바인더 셋 (CMC −1 · CTS 0 · HTCC 4 차 암모늄 +1) 의 ESP 극값과 I₂ · I⁻ · I₃⁻ · I₅⁻ 흡착 에너지를 Gaussian16 B3LYP-D3(BJ)/def2-SVP // M06-2X-D3/def2-TZVP 기체상 단량체 덩어리로 냈다 (용매 없음 · 정의식 · BSSE · E/G 없음). 측정 Raman I₃⁻ 107 · I₅⁻ 169 cm⁻¹ · 흡착 뒤 102 · 149. 우리 계획 §2 ③ ESP · ④ 요오드종 결합의 반면교사 (전하 차이 지배 · 분자마다 다른 색 눈금) 와 분광 칸 문헌 측정값에 쓴다.",
     "caution": "흡착 에너지 (HTCC −3.1 ~ −3.4 eV) 는 기체상 전하–전하 쿨롱 항이 대부분이라 물 속 결합 세기로 인용 금지 · 중성 I₂ 는 세 바인더 −0.15 ~ −0.30 eV 로 비슷 · ESP 그림은 분자마다 색 끝값이 다르고 HTCC 색 막대 표지가 거꾸로 · Zn²⁺ 계산 0."
+  },
+  "wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① 술폰산 방향족 이오노머 sPPB 로 덮은 Zn 음극 (Zn–I₂) 에서 Zn²⁺ 탈용매화 에너지를 Gaussian 16 B3LYP/6-311G(2d,2p) 기체상 덩어리로 계산 ② E = E_wet − E_dry − n·E_water (부호 뒤집어 양수) — 물만 [Zn(H₂O)₆]²⁺ 물 6 개 19.1 eV ↔ SO₃⁻ 둘 + 물 넷에서 물 4 개 2.5 eV · Nafion figure-read ≈ 3.1–3.3 eV ③ 우리 계획 §2 ② 탈용매화 (같은 축에 놓지 말아야 할 '기체 총합' 의 실례 · 문헌 곁값 재현 후보) · ⑤ H-cell 실험 꼴 · ⑥ ATR R–SO₃⁻",
+    "caution": "19.1 ↔ 2.5 eV 는 n (6 ↔ 4) · 끝 상태 (Zn²⁺ 2+ ↔ 중성 Zn(RSO₃)₂) 가 다른 반응 · 용매 · 분산 · BSSE · E/G 미기재 · 좌표 없음 · I₃⁻ 투과 축 단위 mol L⁻¹ 의심 → 값 인용 금지, 정의 · 함정만."
   }
 }

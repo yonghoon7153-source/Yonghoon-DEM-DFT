@@ -29,6 +29,7 @@
 |---|---|---|---|---|---|
 | `cho2026_eipc_zn_anode_azib` | [Zn(H₂O)ₙ]²⁺ (n = 6 · 5 · 4 · 3) ORCA B3LYP/def2-TZVP 최적화 → VASP (PBE-D3(BJ) · VASPsol) 재이완 | Zn(002) 슬랩 (bare · EIPC 막) 위 수화 Zn²⁺ | 단계 ΔE (6→5 · 5→4 · 4→3) · E (G 아님) · 뗀 물의 기준 상태는 카드에 없음 | bare 0.324 / 0.405 / 0.032 eV · EIPC −0.094 / 0.584 / 0.058 eV (Fig. 4g) · 실험 Arrhenius E_a 28.23 → 9.44 kJ/mol (R_ct · Fig. 4c — DFT 아님) | 우리 계획 ② 와 같은 '단계 · 첫 물' 꼴 · 다른 점 = 슬랩 표면 위 · E 만 → 우리는 용매 안 클러스터 ΔG 로 내고 E 를 곁에 · 실험 E_a 와 DFT 단계 ΔE 는 같은 축에 안 놓는다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `wu2026_dilute_electrolyte_zn_calendar_aging` | VASP · PBE + D3 · PAW · 400 eV · VASPsol (ε 78.4 · Debye 3.0 Å) · CI-NEB + dimer · COHP | Zn 슬랩 + 명시 Zn²⁺ 1 개 + 물 (이완 뒤 CN 4) | Volmer (H₂O* → H* + OH⁻) 장벽 · 탈용매화가 아니라 용매화 물의 반응성 | 장벽 자유수 1.207 · 첫 껍질 0.601 · 둘째 껍질 0.700 eV (Fig. 2a Source Data) · −ICOHP(O–H) 3.94 → 2.30 eV (Fig. S1c,d) · ⚠ Table S1 ΔG −0.724 kcal/mol 은 인용값 (ref 7) — 계산값 아님 | 명시 Zn²⁺ 가 이완 뒤 CN 4 로 떨어졌는데 서술은 CN 6 전제 → 우리 첫 검증 계산 (허브 §4) 에서 이완 뒤 첫 껍질 CN 을 세어 선언한다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | Gaussian 16 · B3LYP/6-311G(2d,2p) (중간 6-31G(d)) · tight Opt + freq · 분산 · 용매 모형 · ECP · BSSE 없음 (기체상으로 읽힘) | 물만 [Zn(H₂O)₆]²⁺ · sPPB = 바이페닐-SO₃⁻ 토막 둘 + 물 넷 + Zn (figure-read ≈ Fig. 3e · 좌표 없음) · Nafion 모형 미기재 | E = E_wet − E_dry − n·E_water (ESI p.4) · 보고는 양수 = 부호 뒤집음 · 물만: n 6 · 끝 = 맨 Zn²⁺ (2+) ↔ sPPB: n 4 · 끝 = 중성 [Zn(RSO₃)₂] → **다른 반응** · E/G 미기재 | 19.1 eV (물 6 총합) ↔ 2.5 eV (물 4) · Nafion figure-read ≈ 3.1–3.3 eV · Nafion − sPPB figure-read ≈ 0.63 eV (Fig. S13 벡터 좌표) | 허브 ② 의 '기체에서 여럿 다 떼는 합' 그 사례 → 같은 축에 안 놓는다 · 우리 표는 같은 n · 같은 끝 상태 계열 · 부호 (떼는 쪽 +) · E/G 를 머리에 · 리간드가 남은 종은 리간드 떼는 단계까지 따로 · 문헌 곁값이 필요하면 같은 수준 (B3LYP/6-311G(2d,2p) · 기체) 으로 19.1 eV 재현 한 번 (2026-12-21 Zn-3) |
 
 ### ③ ESP (정전 퍼텐셜 지도)
 
@@ -37,6 +38,7 @@
 | `cho2026_eipc_zn_anode_azib` | ORCA B3LYP/def2-TZVP (분자 MEP) | PVDF · CMC · PAA (토막 길이 카드에 없음) | 등치면 · 색 눈금 단위 카드에 없음 (Fig. S24) | V_s,min · V_s,max 값 카드에 없음 | 같은 세 바인더 (PVDF · PAA · 셀룰로스계 CMC) 의 MEP 선례 · 우리 계획 ③ 은 같은 등치면 · 같은 눈금 · 값을 같이 싣는다 (원문 Fig. S24 를 보고 확인 필요) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 B3LYP-D3(BJ) · RESP (Multiwfn) · VMD | PVP 단량체 · PVP–I₂ (Fig. S2 — 카드가 안 본 그림) | 등치면 · 색 눈금 단위 카드에 없음 | ESP 양의 −CH₂ 자리에 I₃⁻ 결합 −0.18 eV (Fig. 3a) | ESP 로 I₃⁻ 자리를 고르고 결합을 낸 꼴 = 우리 계획 ③ → ④ 순서와 같다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Gaussian16 · B3LYP-D3(BJ)/def2-SVP 최적화 · ESP 극값 = Multiwfn (파동함수 수준 미기술) · **용매 없음** (원문 SI p.5 명시) | CMC (–CH₂COO⁻ · 전하 −1) · CTS (–NH₂ 중성 · 양성자화 꼴 없음) · HTCC (–N⁺(CH₃)₃ · +1) — 단량체 (n = 1) 로 보임 · 짝이온 없음 (그림 1a 구조식 판독 · 글로는 없음) | 등치면 값 없음 · 색 눈금 a.u. · **분자마다 자기 극값을 끝으로** (공통 눈금 아님) · HTCC 색 막대 표지 위아래 거꾸로 | ESPmax / min (a.u.) CMC −0.017 / −0.199 · CTS +0.069 / −0.046 (min 은 그림 안만) · HTCC +0.156 / +0.035 (Fig. 1a · p.2) = (kcal/mol · 카드 산술 ×627.51) −10.7 / −124.9 · +43.3 / −28.9 · +97.9 / +22.0 | 반면교사 — 분자마다 색 끝값이 달라 그림 색으로는 못 견준다 · 전하 다른 덩어리 (−1 / 0 / +1) 의 ESP 는 전하가 색을 다 덮는다 → 우리 ③ 은 한 눈금 · 끝값 고정 · 등치면 값 캡션 · a.u. + kcal/mol 병기 · COOH 꼴끼리 · COO⁻ 꼴끼리 따로 견준다 |
+| `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | Gaussian 16 B3LYP/6-311G(2d,2p) | 바이페닐-SO₃⁻ 토막 둘 + Zn²⁺ + 물 넷 (Fig. 3e) | **없음** — 반투명 색칠 면만 · 등치면 · 색 눈금 · 단위 없음 | 없음 | 비교 대상 못 됨 · 우리 ③ 은 등치면 · 같은 눈금 · V_s,min/max 수치를 같이 (2026-12-21 Zn-3) |
 
 ### ④ 요오드종 (I₂ · I₃⁻ · I₅⁻) 결합 · 흡착
 
@@ -50,6 +52,7 @@
 | slug | 방법 | 투과 모형 (NEB · 창 · 전하 배척 · MD) | 정의 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | GROMACS 2018.8 고전 MD (⑦ 행 참조) | 2 층 탄소 슬랩 + PVP 삼량체 90 개 + 전해질 · I₃⁻ 개수 미기술 (그림 ≈12) | 장벽 계산 없음 · I₃⁻ 분포 · MSD 로 '가둠' 을 보임 | D(I₃⁻) 본문 3.83×10⁻⁴ (298 K) · 9.50×10⁻⁵ cm² s⁻¹ (253 K) ↔ 자기 MSD 그림 끝점 ≈6.6×10⁻⁶ · ≈1.5×10⁻⁶ (카드 산수 · figure-read ≈) · PVP 층 안 I₃⁻ figure-read ≈ 6/12 | 투과를 장벽이 아니라 MD 분포 · 확산으로 본 사례 — 우리 ⑤ 는 모형을 정하기 전 계산하지 않는다는 계획 그대로 · MD 로 갈 경우 I₃⁻ 힘장 출처 · MSD 창을 먼저 적는다 (이 논문의 빈칸) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | 계산 없음 · 실험 (H-cell + 요오드 적정 · Fig. 3a · S10) | 2.7 µm sPPB (K⁺ 꼴 술폰산 이오노머) 를 유리섬유에 · 'Donnan 효과' 그림 설명뿐 (고정 전하 · IEC 없음) | 왼쪽 1 M KI + 0.1 M I₂ → 오른쪽 0.5 M K₂SO₄ · 적정 농도의 시간 곡선 · ⚠ 축 mol L⁻¹ (원천 0.1 M 보다 큼 → mmol L⁻¹ 오기로 보임) · '속도' 수 = 60 min 누적 농도 | 37.8 (GF) ↔ 1.8 (GF+sPPB) "mol L⁻¹ min⁻¹" (인쇄 그대로) · 비 ≈20 배 | 채정 H-cell (Fig 4) 과 같은 실험 꼴 · 단위 · 누적 ↔ 기울기 정의를 맞춘 뒤 비율만 · 전하 배척 모형을 고를 때 이 논문은 정량 근거를 안 준다 (2026-12-21 Zn-3) |
 
 ### ⑥ 분광 배정 (IR · Raman)
 
@@ -58,6 +61,7 @@
 | `cho2026_eipc_zn_anode_azib` | 측정 (FT-IR · Raman) | PAA–GO · PVDF–GO · CMC–GO | FT-IR O–H 신축 2800–3800 cm⁻¹ 청색 이동 (PAA–GO 수소결합) · Raman I_D/I_G PVDF 0.99 · CMC 0.96 · PAA 1.04 | Fig. 2a · 2b | COO⁻ · Zn 배위 띠 배정은 카드에 없음 → 우리 계획의 COO⁻ Δν 판정은 다른 문헌이 필요 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 측정 (Raman · UV–vis) | 3 m ZnI₂ 전해질 · 충방전 양극 | Raman O–H 띠 중심 figure-read ≈ 3400 → 3510 cm⁻¹ (0 → 5 m) · 3 성분 ≈3280 · 3450 · 3550 · UV–vis I₃⁻ figure-read ≈ 292 · 362 nm · I₂ ≈447 nm | Fig. 4a,b · Fig. 5 (ex situ UV–vis) | I₃⁻ · I₅⁻ 저파수 Raman (≈110 · 160 cm⁻¹) 배정은 카드에 없음 → 우리 계획의 띠 근거는 다른 문헌 (발견 후보 E) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | 측정 (Raman 532 nm · UV–vis · ATR FT-IR · XPS) · 계산 진동 0 | KI₃ 기준 · HTCC/Ix⁻ · CTS/Ix⁻ 침전 · in situ 셀 분리막 쪽 · CTS · HTCC 고분자 | Raman I₃⁻ 107 · I₅⁻ 169 (KI₃) → HTCC 102 · 149 · CTS 103 cm⁻¹ · in situ 점선 figure-read ≈ 110 · 165 · UV–vis I₃⁻ 290 · 350 nm · FT-IR HTCC C–N 1365 → 1335 · O–H 3465 → 3442 · CTS 아마이드 II 1590 → 1540 cm⁻¹ · XPS N 1s –N(CH₃)₃⁺ 402.52 → 402.01 eV | Fig. 2b · 2c · 2g · 5d · S4 · 표 S1 · S2 · p.3–5 | 우리 계획의 I₃⁻ ≈110 · I₅⁻ ≈160 자리와 같은 범위 · I₅⁻ 를 169 로 둔 문헌 기준과 흡착 뒤 −20 cm⁻¹ 이동 예 → 계산은 '자유 대 결합' 이동 방향만 받친다 (계획 그대로) · COO⁻ Δν 배정은 이 논문에 없음 |
+| `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | 측정 (ATR-FTIR · XPS) · 계산 진동수 없음 | sPPB 막 · Zn-sPPB (충방전 A–E) | ATR ≈1000–1030 cm⁻¹ = R–SO₃⁻ (충방전 중 이동 없음) · XPS S 2s 232.3 → 233.4 eV (충전) · Zn 2p 갈라짐 → –SO₃⁻–Zn²⁺–SO₃⁻ 로 해석 | p.2 · p.6 · Fig. S4 · S15 · ⚠ A 상태 Zn 2p₃/₂ figure-read ≈ 1030 eV (흔한 자리보다 ≈8 eV 높음 → 표면 대전 의심) | 술폰산 ↔ 카복실 차이로 띠 전이 0 · XPS 를 배위 증거로 쓰는 꼴은 채정에 전할 주의 (절연막 대전 보정) (2026-12-21 Zn-3) |
 
 ### ⑦ MD (용액 · 고분자 계면)
 
@@ -76,6 +80,8 @@
 | MD 를 싣는다면 역장 · 물 모델 · 이온 전하 배율 · RDF 쌍 · CN 자름 거리 · MSD 창을 결과 전에 적는다 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` · `zhu2026_zhs_precoverage_quasi_anode_free_zn` | §2 MD 길 (가) — 고를 때 |
 | 전하가 다른 덩어리 (−1 / 0 / +1) 를 기체상에서 음이온과 붙이면 결합 순서 · 크기가 알짜 전하 쿨롱 항으로 정해진다 — 같은 그림의 중성 I₂ 는 바인더 차이가 작다 · 원문도 '흡착 에너지만으로 가둠을 보장 못 한다' | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | §2 ④ (연속 용매 안 · 흡착과 전하 배척을 갈라서) · §2 ① ('진공 결합은 전하 정전기가 거의 다') |
 | ESP 를 분자마다 다른 색 끝값으로 그리면 그림끼리 못 견준다 (색 막대 표지 뒤바뀜도 생긴다) — 한 눈금 · 끝값 고정 · 등치면 값 · 단위 병기 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | §2 ③ (같은 등치면 · 같은 색 눈금) |
+| '탈용매화 에너지' 이름이 같아도 떼는 물 개수 n · 뗀 뒤 남는 종 · 전하 · 부호가 다르면 다른 반응이다 (19.1 ↔ 2.5 eV) — 반응식 · n · 끝 상태 · 부호 · E/G 를 표 머리에 | `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | §2 ② 탈용매화 · ① 교환 (교환 단계를 건너뛰지 않는다) |
+| 같은 작용기 (–SO₃⁻) 라도 등뼈 · 토막만 바꿔 ≈0.6 eV 가 움직인다 (Nafion ↔ sPPB · figure-read ≈) — 토막 크기 · 꼴을 고정하고 n 수렴부터 | `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | §2 사슬 길이 n |
 
 ## 3. INDEX.md (SE 축) 에서 옮긴 정리 문장 — 원문 그대로 (2026-12-21)
 
