@@ -1552,13 +1552,242 @@ def classify_exception(ex: Any) -> str:
     if t in ("MemoryError", "TerminationSignal", "KeyboardInterrupt") or wc.get("type") == "MemoryError":
         return CLASS_TECH_RESOURCE
     mod = ex.get("first_repo_module")
-    if mod in LOCKED_CORE_FILES:
+    if isinstance(mod, str) and mod in LOCKED_CORE_FILES:   # v2.6: a non-str module = no file
         timing = ex.get("timing")
         if timing == "IN_STEP":
             return CLASS_TECH_ARM
         if timing == "POST_LOOP" and ex.get("derived_from_nonfinite") is True:
             return CLASS_TECH_ARM
     return CLASS_TECH_TOOL
+
+
+# ---------------------------------------------------------------------------
+# 4b. v2.6 record-form check (R3RC5-P101 · P102 · P103 and the P3 note of the v2.5 recheck)
+# ---------------------------------------------------------------------------
+# A record field that a guard or the verdict code reads takes only the forms, ranges and characters its writer gives.
+# Any other form is record damage (registration L350) = TECH-tool, with a reason that names the field.  The writer code
+# is canonical: every rule names its writer lines below (line in this file, the innermost function holding it, the
+# line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
+
+RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
+    "observer.real.init": (1002, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1074, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1003, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1055, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1097, "R3Observer._stats",
+                            'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
+                            '"sum_w_blade_positive": 0.0,'),
+    "observer.phase.count": (1126, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1259, "R3Observer.report",
+                             'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
+    "observer.report.real": (1261, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1262, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1263, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (1924, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1841, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5353, "_run_one_worker",
+                           "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
+                           "code=code_sha256_record(),"),
+    "exception.frame": (1407, "_first_repo_frame",
+                        'return {"first_repo_module": rel, "first_repo_line": int(ln), '
+                        '"first_repo_function": fr.f_code.co_name}'),
+    "exception.no_frame": (1408, "_first_repo_frame",
+                           'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
+    "exception.locked_core": (1536, "attribute_exception",
+                              '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
+    "exception.cause_type": (1537, "attribute_exception",
+                             '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
+    "exception.bare_memory": (5349, "_run_one_worker",
+                              'exc_rec = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
+    "key.blas_version": (753, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (754, "env_record",
+                 'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
+                 'if p]}'),
+    "key.python": (759, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (761, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (781, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (782, "env_key",
+                                 '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
+                                 'list) and b.get("version_parts") else None,'),
+}
+
+# (record, field, rule, writer lines).  record = 'observer' (the receipt's observer report), 'exception' (an exception
+# record of a receipt or a run record), 'software_key' (one software key after software_key_norm, as
+# env_change_eligibility (6) reads it).
+RECORD_FORM_RULES: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    ("observer", "real_projection_calls", "counter",
+     ("observer.real.init", "observer.real.count", "observer.report.real", "observer.report.call", "observer.receipt",
+      "observer.no_report")),
+    ("observer", "extra_observation_calls", "counter",
+     ("observer.extra.init", "observer.extra.count", "observer.report.extra", "observer.report.call",
+      "observer.receipt", "observer.no_report")),
+    ("observer", "calls_by_phase", "counter_table",
+     ("observer.phase.init", "observer.phase.count", "observer.phase.table", "observer.report.phase",
+      "observer.report.call", "observer.receipt", "observer.no_report")),
+    ("exception", "first_repo_frame", "frame", ("exception.frame", "exception.no_frame", "exception.bare_memory")),
+    ("exception", "first_repo_function", "code_name", ("exception.frame",)),
+    ("exception", "locked_core", "locked_core", ("exception.locked_core", "exception.bare_memory")),
+    ("exception", "python_cause_type", "type_name", ("exception.cause_type",)),
+    ("software_key", "python_version", "python_version", ("key.python",)),
+    ("software_key", "numpy_version", "numpy_version", ("key.numpy",)),
+    ("software_key", "blas_name", "blas_name", ("key.blas", "key.env_key.blas_name")),
+    ("software_key", "blas_version", "blas_parts", ("key.blas_version", "key.blas", "key.env_key.blas_version")),
+)
+
+SOFTWARE_KEY_FORM = "SOFTWARE_KEY_FORM"   # v2.6 (R3RC5-P103): env_change_eligibility error prefix
+_SYNTHETIC_CODE_NAMES = frozenset({"<module>", "<lambda>", "<genexpr>", "<listcomp>", "<setcomp>", "<dictcomp>"})
+# ASCII classes written out (never \d or \w: those take other digit systems and letters)
+_PYTHON_VERSION_RE = re.compile(r"[0-9A-Za-z_.+]+")      # CPython platform._sys_version: r'([\w.+]+)' under re.ASCII
+_NUMPY_VERSION_RE = re.compile(r"[0-9A-Za-z.+!_-]+")     # [추정] PEP 440 version text
+_BLAS_NAME_RE = re.compile(r"[0-9A-Za-z._+-]+")          # [추정] numpy build-dependency names (meson)
+_BLAS_PART_RE = re.compile(r"[\x21-\x2a\x2c\x2f-\x7e]+")  # visible ASCII without the split characters '.', '+', '-'
+_MODULE_CODE_NAMES: dict[str, frozenset[str]] = {}
+
+
+def module_code_names(rel: str) -> frozenset[str]:
+    """v2.6 (P3 note): the names `fr.f_code.co_name` can have for a frame of one repo file (_first_repo_frame) - the
+    file's code objects: '<module>', every def / async def / class name, and the synthetic names of its lambdas,
+    generator expressions and comprehensions.  An unreadable file has no name (fail-closed)."""
+    if rel not in _MODULE_CODE_NAMES:
+        names: set[str] = set()
+        try:
+            tree = ast.parse((REPO / rel).read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, ValueError):
+            tree = None
+        if tree is not None:
+            names.add("<module>")
+            synthetic = {ast.Lambda: "<lambda>", ast.GeneratorExp: "<genexpr>", ast.ListComp: "<listcomp>",
+                         ast.SetComp: "<setcomp>", ast.DictComp: "<dictcomp>"}
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    names.add(node.name)
+                elif type(node) in synthetic:
+                    names.add(synthetic[type(node)])
+        _MODULE_CODE_NAMES[rel] = frozenset(names)
+    return _MODULE_CODE_NAMES[rel]
+
+
+def _name_form(v: Any) -> bool:
+    """A Python name as the compiler stores it: an identifier in NFKC form (PEP 3131) - not empty, no blank, no
+    whitespace or format character inside, no fullwidth letter."""
+    import unicodedata   # local: only the v2.6 form rules need it
+    return isinstance(v, str) and v.isidentifier() and unicodedata.normalize("NFKC", v) == v
+
+
+def _rf_counter(rec: dict[str, Any], field: str) -> bool:
+    return field in rec and _counter(rec[field]) is not None
+
+
+def _rf_counter_table(rec: dict[str, Any], field: str) -> bool:
+    t = rec.get(field)
+    return isinstance(t, dict) and all(isinstance(k, str) and _counter(v) is not None for k, v in t.items())
+
+
+def _rf_frame(rec: dict[str, Any], _field: str) -> bool:
+    mod, line, fn = rec.get("first_repo_module"), rec.get("first_repo_line"), rec.get("first_repo_function")
+    if mod is None and line is None and fn is None:
+        return True
+    return isinstance(mod, str) and mod != "" and line is not None and fn is not None
+
+
+def _rf_code_name(rec: dict[str, Any], field: str) -> bool:
+    fn, mod = rec.get(field), rec.get("first_repo_module")
+    if fn is None:
+        return True   # the frame rule decides a missing function (all three filled or all None)
+    if isinstance(mod, str) and mod in LOCKED_CORE_FILES:
+        return isinstance(fn, str) and fn in module_code_names(mod)
+    return isinstance(fn, str) and (fn in _SYNTHETIC_CODE_NAMES or _name_form(fn))
+
+
+def _rf_locked_core(rec: dict[str, Any], field: str) -> bool:
+    mod = rec.get("first_repo_module")
+    if field not in rec:
+        return mod is None   # only the worker's bare MemoryError record has no locked_core (and no module)
+    return rec[field] is (isinstance(mod, str) and mod in LOCKED_CORE_FILES)
+
+
+def _rf_type_name(rec: dict[str, Any], field: str) -> bool:
+    v = rec.get(field)
+    return v is None or _name_form(v)
+
+
+def _rf_text(pattern: Any) -> Any:
+    def check(rec: dict[str, Any], field: str) -> bool:
+        v = rec.get(field)
+        return isinstance(v, str) and pattern.fullmatch(v) is not None
+    return check
+
+
+def _rf_parts(rec: dict[str, Any], field: str) -> bool:
+    v = rec.get(field)
+    return isinstance(v, (list, tuple)) and bool(v) and all(isinstance(p, str) and _BLAS_PART_RE.fullmatch(p) is not None
+                                                            for p in v)
+
+
+_RECORD_FORM_CHECKS: dict[str, Any] = {
+    "counter": _rf_counter,
+    "counter_table": _rf_counter_table,
+    "frame": _rf_frame,
+    "code_name": _rf_code_name,
+    "locked_core": _rf_locked_core,
+    "type_name": _rf_type_name,
+    "python_version": _rf_text(_PYTHON_VERSION_RE),
+    "numpy_version": _rf_text(_NUMPY_VERSION_RE),
+    "blas_name": _rf_text(_BLAS_NAME_RE),
+    "blas_parts": _rf_parts,
+}
+
+
+def record_form_problems(kind: str, rec: Any) -> list[str]:
+    """v2.6 (R3RC5-P101 · P102 · P103, P3 note): the fields of one record whose form is not one its writer gives, in
+    RECORD_FORM_RULES order (a record that is not a table: every field).  Field -> rule (writer lines: RECORD_WRITER_LINES):
+      observer   real_projection_calls    present, a native int 0 <= v <= COUNTER_CAP (R3Observer: 0 at __init__, += 1
+                 extra_observation_calls  per projection / per KE read; report() writes both and calls_by_phase on
+                 calls_by_phase           every receipt that has a report) / a dict of phase name (str) -> such a count.
+                                          The callers: classify stage 4 (OBSERVER_COUNTERS_INVALID:<field>), the IN_STEP
+                                          binding calls <= steps done (record_identity_problems) and PRE_STEP_OBSERVER_CALLS.
+      exception  first_repo_frame         module · line · function all filled (module a non-empty str; the line's own
+                                          form = FIRST_REPO_LINE) or all None (_first_repo_frame; the worker's bare
+                                          MemoryError record has none of the three).
+                 first_repo_function      a code-object name of the module: for a locked-core file one of
+                                          module_code_names(file); otherwise a name in NFKC identifier form or a
+                                          synthetic name ('<module>', '<lambda>', '<genexpr>', comprehensions).
+                 locked_core              exactly `first_repo_module in LOCKED_CORE_FILES` (a bool); absent only with no
+                                          module (the bare MemoryError record).
+                 python_cause_type        None or type(cause).__name__ = a name in NFKC identifier form (not empty, no
+                                          blank, no whitespace or format character inside).
+                                          The caller: exception_place_problems (EXCEPTION_PLACE_NOT_ON_SCHEDULE:<FIELD>).
+      software_key python_version         platform.python_version(): ASCII letters, digits, '_', '.', '+' only.
+                 numpy_version            str(np.__version__): ASCII letters, digits, '.', '+', '!', '_', '-' only.
+                 blas_name                numpy's build-dependency name: ASCII letters, digits, '.', '_', '+', '-' only.
+                 blas_version             the parts of re.split(r"[.+-]", version): a non-empty list of non-empty parts,
+                                          visible ASCII without '.', '+', '-'.
+                                          The caller: software_key_change_problems (env_change_eligibility (6))."""
+    rows = [r for r in RECORD_FORM_RULES if r[0] == kind]
+    if not isinstance(rec, dict):
+        return [field for _kind, field, _rule, _w in rows]
+    return [field for _kind, field, rule, _w in rows if not _RECORD_FORM_CHECKS[rule](rec, field)]
+
+
+def software_key_change_problems(k_old: Any, k_new: Any) -> list[str]:
+    """v2.6 (R3RC5-P103): the environment-change key check after the v2.5 one (both software keys complete and different
+    after whitespace removal).  Each key, whitespace removed (software_key_norm), must have the four software fields in
+    a form env_record writes (record_form_problems 'software_key'): a character the writer cannot give (a zero-width or
+    format character, a fullwidth letter or digit, another digit system, a '.' inside a BLAS version part) is record
+    damage, not a changed environment -> SOFTWARE_KEY_FORM:<old|new>.<field>.  Keys equal with the BLAS name compared
+    without case are one environment -> SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE.  A forged version of the writer's own
+    form ('3.10.1') still passes (registration limit)."""
+    errs: list[str] = []
+    folded: list[tuple[Any, ...]] = []
+    for side, k in (("old", k_old), ("new", k_new)):
+        n = software_key_norm(k)
+        rec = dict(zip(SOFTWARE_KEY_FIELDS, n)) if isinstance(n, tuple) and len(n) == len(SOFTWARE_KEY_FIELDS) else None
+        errs.extend(f"{SOFTWARE_KEY_FORM}:{side}.{f}" for f in record_form_problems("software_key", rec))
+        if rec is not None:
+            folded.append(tuple(v.lower() if f == "blas_name" and isinstance(v, str) else v for f, v in rec.items()))
+    if not errs and len(folded) == 2 and folded[0] == folded[1]:
+        errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
+    return errs
 
 
 # ---------------------------------------------------------------------------
@@ -2334,11 +2563,17 @@ def exception_place_problems(ex: Any, phases: Any, *, observer: Any = None, recs
     Writers: attribute_exception (run_r3_arm; the worker's signal / tool-side catch) and the worker's bare MemoryError
     run record {type MemoryError, first_repo_module None, timing None} (bare_memory_ok: run record only, cause MEMORY).
       FIRST_REPO_LINE        a repo line other than None or a native int >= 1 (tb_lineno).
+      FIRST_REPO_FRAME · FIRST_REPO_FUNCTION · LOCKED_CORE · PYTHON_CAUSE_TYPE
+                             v2.6 (R3RC5-P102 · P3 note): the record's own form (record_form_problems 'exception':
+                             module · line · function all filled or all None, a code-object name of the module,
+                             locked_core = module in LOCKED_CORE_FILES, a cause type in name form or None) -
+                             checked for every record with a valid timing and for the bare MemoryError record.
       TIMING                 a timing other than IN_STEP / PRE_STEP / POST_LOOP (except the bare MemoryError form).
       PLACE_OUTSIDE_STEP     PRE_STEP / POST_LOOP with a phase, phase step or steps done (only IN_STEP reads them).
       PRE_STEP_OBSERVER_CALLS
                              PRE_STEP (the core's frame before its loop, or no core frame before the core tracker saw
-                             the return) with observer calls (real, extra KE reads, per phase) other than 0, without end
+                             the return) with observer calls (real, extra KE reads, per phase) other than 0 - v2.6: or
+                             not of the writer's form (record_form_problems 'observer') - without end
                              evidence: no core return record (the core's sanitizer ran at its return; then the signal fell
                              between that return and the tracker mark) and no chained cause (python_cause_type - raised
                              while another exception was handled outside the core's frame).
@@ -2346,7 +2581,9 @@ def exception_place_problems(ex: Any, phases: Any, *, observer: Any = None, recs
                              done not a native counter.
       IN_STEP_PLACE          IN_STEP whose (phase, phase step) is not in exception_place_set for its steps done (TECH-arm
                              class: forms 1-4; any other class: forms 1-5).
-    Observer counters of an IN_STEP record are bound by record_identity_problems (calls <= steps done)."""
+    Observer counters of an IN_STEP record are bound by record_identity_problems (calls <= steps done).  The
+    chained-cause end evidence takes a cause type of the writer's form only (v2.6); a name the writer can give
+    ('ArithmeticError') cannot be told from an honest chained cause (registration addendum v25 section 3 limit)."""
     if not isinstance(ex, dict):
         return []
     probs: list[str] = []
@@ -2360,7 +2597,10 @@ def exception_place_problems(ex: Any, phases: Any, *, observer: Any = None, recs
         if not (bare_memory_ok and ex.get("type") == "MemoryError" and ex.get("first_repo_module") is None
                 and timing is None and line is None and no_place):
             probs.append("TIMING")
+        else:
+            probs.extend(f.upper() for f in record_form_problems("exception", ex))   # v2.6: the bare record's form
         return probs
+    probs.extend(f.upper() for f in record_form_problems("exception", ex))   # v2.6 (R3RC5-P102 · P3 note)
     if timing != "IN_STEP":
         if not no_place:
             probs.append("PLACE_OUTSIDE_STEP")
@@ -2369,7 +2609,8 @@ def exception_place_problems(ex: Any, phases: Any, *, observer: Any = None, recs
             cbp = observer.get("calls_by_phase")
             vals = [observer.get("real_projection_calls"), observer.get("extra_observation_calls")]
             vals.extend(cbp.values() if isinstance(cbp, dict) else ())
-            if any(_counter(v) not in (None, 0) for v in vals):
+            # v2.6 (R3RC5-P101): a counter of another form is no 0 (v2.5 let -1, 10**12+1 and a list pass as 0)
+            if record_form_problems("observer", observer) or any(v != 0 for v in vals):
                 probs.append("PRE_STEP_OBSERVER_CALLS")
         return probs
     if not (phase is None or isinstance(phase, str)) or not (ps is None or _counter(ps) not in (None, 0)) \
@@ -2393,7 +2634,9 @@ def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]
     POST_LOOP / PRE_STEP receipt may carry return records (the core can return before a late exception).  v2.5
     (R3RC4-P101): the exception place itself (timing, phase, phase step, steps done, repo line) is checked against the
     writer and the arm's phase schedule by exception_place_problems (a place the runner cannot write = TECH-tool);
-    identity_complete then decides whether a well-placed record is repeat evidence."""
+    identity_complete then decides whether a well-placed record is repeat evidence.  v2.6 (R3RC5-P101): an IN_STEP
+    receipt whose calls counter is not of the observer's form (record_form_problems 'observer') has no binding to
+    skip - OBSERVER_COUNTERS_INVALID:real_projection_calls."""
     probs: list[str] = []
     ex = receipt.get("exception") if isinstance(receipt.get("exception"), dict) else None
     in_step = ex is not None and ex.get("timing") == "IN_STEP"
@@ -2441,6 +2684,9 @@ def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]
     calls = _counter(obs.get("real_projection_calls")) if obs is not None else None
     if sd is not None and calls is not None and calls > sd:
         probs.append("EXCEPTION_STEPS_DONE_BELOW_OBSERVER_CALLS")
+    # v2.6 (R3RC5-P101): a calls counter of another form is no binding to skip (v2.5 read it as nothing to compare)
+    if sd is not None and obs is not None and "real_projection_calls" in record_form_problems("observer", obs):
+        probs.append("OBSERVER_COUNTERS_INVALID:real_projection_calls")
     return sorted(set(probs), key=probs.index)
 
 
@@ -3299,6 +3545,9 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
         um = _counter(obs.get("unmapped_calls"), calls)
         if me is None or ie is None or um is None:
             tool.append("OBSERVER_COUNTERS_INVALID")
+        # v2.6 (R3RC5-P101): calls · extra calls · calls per phase of the writer's form, each named (v2.5: a calls
+        # counter that _counter rejected only switched the error caps off)
+        tool.extend(f"OBSERVER_COUNTERS_INVALID:{f}" for f in record_form_problems("observer", obs))
         if me:
             resource.append("OBSERVER_EXTRA_CALL_MEMORY_ERROR")
         if ie:
@@ -3727,7 +3976,9 @@ def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None
       (6) one software key on the old run and one software key on the new run (before: the current key), both complete
           by the tool's own key rule (env_key_problems on the four software fields) and different after whitespace
           normalisation (v2.5, R3RC4-P102: software_key_complete · software_key_norm) - SOFTWARE_KEYS_NOT_ONE /
-          SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE;
+          SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE; v2.6 (R3RC5-P103): then both keys of a form env_record writes and
+          different with the BLAS name compared without case (software_key_change_problems) -
+          SOFTWARE_KEY_FORM:<old|new>.<field> / SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE;
       (7) the old run alone (the nine attempts 1, evaluated as if nothing else existed) is TECH - an unresolved TECH,
           never after a PASS / HOLD (OLD_RUN_NOT_TECH) - and has no TECH-tool (OLD_RUN_TECH_TOOL: a TECH-tool at the
           current pin is fixed in a new pin first, ENV_CHANGE_TOOL_GUIDE - Codex Q5 (e)).
@@ -3797,6 +4048,9 @@ def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None
         if not software_key_complete(k_new) or not software_key_complete(k_old) \
                 or software_key_norm(k_new) == software_key_norm(k_old):
             errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
+        else:
+            # v2.6 (R3RC5-P103): both keys of a form env_record writes; a BLAS name changed only in case = no change
+            errs.extend(software_key_change_problems(k_old, k_new))
     old_carries = any(_att_rr(a).get("env_change_reason") not in (None, "") for a in first.values() if a is not None)
     if all(a is not None for a in first.values()) and not old_carries:
         # the old run alone; no record of it carries a reason, so its evaluation never asks this function again
