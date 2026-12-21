@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zn 분리막 계산 설계</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1f2937; --mut: #6b7280; --rule: #e5e7eb;
+  --head-bg: #f3f4f6; --accent: #0d9488; --fig-bg: #ffffff; --note-bg: #f0fdfa;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111827; --fg: #e5e7eb; --mut: #9ca3af; --rule: #374151;
+    --head-bg: #1f2937; --accent: #2dd4bf; --fig-bg: #ffffff; --note-bg: #13302d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111827; --fg: #e5e7eb; --mut: #9ca3af; --rule: #374151;
+  --head-bg: #1f2937; --accent: #2dd4bf; --fig-bg: #ffffff; --note-bg: #13302d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere;
+}
+main {
+  max-width: 48rem; margin: 0 auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1 { font-size: 1.75rem; line-height: 1.35; margin: 0 0 .4rem; text-wrap: balance; }
+h2 {
+  font-size: 1.3rem; line-height: 1.4; margin: 2.6rem 0 .8rem; padding-bottom: .35rem;
+  border-bottom: 2px solid var(--accent); text-wrap: balance;
+}
+h3 { font-size: 1.08rem; margin: 2rem 0 .6rem; color: var(--mut); text-wrap: balance; }
+p { margin: .7rem 0; }
+ul, ol { margin: .6rem 0; padding-left: 1.4rem; }
+li { margin: .35rem 0; }
+.byline { color: var(--mut); font-size: .95rem; margin: 0; }
+.status { color: var(--mut); font-size: .95rem; margin: .5rem 0 0; }
+figure { margin: 1.6rem 0; break-inside: avoid; }
+.fig-wide { position: relative; }
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.fig-card { background: var(--fig-bg); padding: 8px 6px; min-width: 540px; }
+.fig-card svg { display: block; width: 100%; height: auto; }
+.fig-panels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; background: var(--fig-bg); padding: 10px 6px; }
+.fig-panels svg { display: block; flex: 1 1 var(--pw, 300px); max-width: var(--pmax, 400px); width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .fig-wide::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--fig-bg) 85%); }
+}
+figcaption { margin-top: .45rem; font-size: .85rem; line-height: 1.5; color: var(--mut); }
+.eq { font-size: 1.05rem; margin: .9rem 0; padding: .15rem 0 .15rem 1rem; border-left: 3px solid var(--accent); }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; break-inside: avoid; }
+th, td { border: 1px solid var(--rule); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--head-bg); font-weight: 600; }
+td:first-child { min-width: 9.5rem; }
+@media (max-width: 600px) {
+  table.lit thead { display: none; }
+  table.lit, table.lit tbody, table.lit tr, table.lit td { display: block; width: 100%; }
+  table.lit tr { border-top: 1px solid var(--rule); padding: .7rem 0 .5rem; }
+  table.lit tr:last-child { border-bottom: 1px solid var(--rule); }
+  table.lit td { border: none; padding: .15rem 0; min-width: 0; }
+  table.lit td:first-child { font-weight: 600; }
+  table.lit td[data-k]::before { content: attr(data-k) " — "; color: var(--mut); font-weight: 600; }
+}
+strong { font-weight: 650; }
+.summary { margin: 1.6rem 0 0; padding: .9rem 1.1rem; border-left: 4px solid var(--accent); background: var(--note-bg); border-radius: 0 8px 8px 0; }
+.summary h2 { margin: 0 0 .4rem; border-bottom: none; padding-bottom: 0; }
+ol.concepts li { margin: .7rem 0; }
+dl.glossary { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: .8rem 0; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 0; min-width: 0; }
+@media (max-width: 480px) {
+  dl.glossary { grid-template-columns: 1fr; }
+  dl.glossary dd { margin-bottom: .4rem; }
+  h1 { font-size: 1.5rem; }
+}
+@media print {
+  body { font-size: 11pt; }
+  main { padding: 0; max-width: none; }
+  h2 { break-after: avoid; }
+  .fig-card { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Zn–I₂ 전지 분리막 바인더 (PVDF · PAA) — 계산 설계 안내</h1>
+<p class="byline"><time datetime="2026-12-21">2026-12-21</time> · 안용훈</p>
+<p class="status">계산을 시작하기 전의 설계안이다. 실험 쪽 지침을 받으면 바뀔 수 있다. 이 페이지의 숫자는 모두 문헌 값 (각 논문의 방법으로 낸 값) 이고, 우리 계산값은 아직 없다.</p>
+
+<section class="summary" aria-label="요약">
+<h2 id="summary">요약</h2>
+<p>MOF-808 을 입힌 셀룰로스 분리막에서 코팅 바인더를 PVDF 에서 PAA 로 바꾸면 무엇이 달라지는지, 분자 수준 계산으로 비교하려고 한다.</p>
+<ul>
+<li><strong>무엇을 비교하나.</strong> 바인더 사슬 한 토막 (PAA 의 –COOH · –COO⁻, PVDF 의 –CF₂–) 이 물속의 Zn²⁺ 와 요오드종 (I₂ · I₃⁻) 을 어떻게 다르게 대하는지 본다.</li>
+<li><strong>어떻게 계산하나.</strong> 바인더 토막 · 이온 · 이온에 붙은 물 분자만 원자 단위로 계산하고, 나머지 물은 전하를 가려 주는 연속 매질로 둔다 (분자 덩어리 + 연속 용매 모형). 프로그램은 ORCA, 방법은 r2SCAN-3c 다.</li>
+<li><strong>주 지표는 교환 에너지다.</strong> 맨 Zn²⁺ 와의 결합 에너지가 아니라, Zn²⁺ 를 둘러싼 물 하나를 바인더 작용기가 밀어내는 에너지를 본다. 전해질 안에서 실제로 일어나는 반응이 이쪽이다.</li>
+<li><strong>보조 지표</strong>는 단계별 탈용매화 에너지, 정전 퍼텐셜 (ESP) 지도, 요오드종 결합 에너지, IR · Raman 진동이다.</li>
+<li><strong>아직 하지 않는 것.</strong> 폴리요오드 투과 장벽과 분자동역학 (MD) 은 무엇을 어떻게 잴지 정해진 뒤에 한다.</li>
+</ul>
+</section>
+
+<h2 id="background">배경</h2>
+<h3>무엇을 보고 있나</h3>
+<ul>
+<li><strong>수계 Zn–I₂ 전지</strong> — 음극은 아연 금속, 양극은 탄소에 담은 요오드 (I₂), 전해질은 황산아연 수용액 (2 M ZnSO₄) 이다. 충전 · 방전 때 Zn²⁺ 가 분리막을 지나 음극에 쌓이거나 녹아 나오고, 양극에서는 I₂ 와 I⁻ 가 서로 바뀐다.</li>
+<li><strong>풀어야 할 문제 둘</strong> — 첫째, 아연이 고르지 않게 쌓이면 바늘 모양 (수지상) 으로 자라 분리막을 뚫을 수 있다. 둘째, 양극 반응 중간에 생기는 폴리요오드 (I₃⁻ · I₅⁻) 가 물에 녹아 음극 쪽으로 건너가면 (셔틀) 아연과 반응해 저절로 방전되고 용량이 준다.</li>
+<li><strong>분리막</strong> — 셀룰로스 분리막 (두께 45 µm) 양면에 MOF-808 입자와 바인더를 섞어 10 µm 씩 입힌다. MOF-808 은 지르코늄 (Zr) 산화물 덩어리를 유기 링커 (트라이메세이트) 가 이어 만든 구멍 많은 결정이고, 바인더는 입자를 서로 · 분리막에 붙여 주는 고분자다.</li>
+<li><strong>바꾸는 것</strong> — 바인더를 PVDF (–CH₂–CF₂– 반복) 에서 PAA (–CH₂–CH(COOH)– 반복) 로 바꾼다. PAA 의 카복실기 (–COOH, 수소가 떨어지면 –COO⁻) 가 Zn²⁺ 를 붙잡아 이온 흐름을 고르게 하고, 음전하로 I₃⁻ 를 밀어낸다는 것이 가설이다.</li>
+</ul>
+
+<figure>
+<div class="fig-wide"><div class="fig-scroll"><div class="fig-card">
+<svg viewBox="0 0 680 290" role="img" aria-labelledby="f1t f1d" font-family="Arial, Helvetica, sans-serif">
+<title id="f1t">Aqueous Zn–I2 cell with a coated cellulose separator</title>
+<desc id="f1d">Zn anode on the left, iodine cathode on the right, and a separator in the middle made of a cellulose core with a MOF-808 plus binder coating on both sides. A blue arrow shows Zn2+ passing through the separator; a purple arrow shows I3- stopped at the coating.</desc>
+<defs>
+<marker id="f1zn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="f1i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="104" y="50" width="452" height="170" fill="#e0f2fe"/>
+<rect x="24" y="50" width="80" height="170" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+<rect x="556" y="50" width="100" height="170" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="296" y="50" width="14" height="170" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="310" y="50" width="52" height="170" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+<rect x="362" y="50" width="14" height="170" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2"/>
+<g fill="#0f766e">
+<circle cx="303" cy="66" r="2.6"/><circle cx="302" cy="92" r="2.6"/><circle cx="304" cy="124" r="2.6"/><circle cx="302" cy="150" r="2.6"/><circle cx="303" cy="182" r="2.6"/><circle cx="304" cy="206" r="2.6"/>
+<circle cx="369" cy="72" r="2.6"/><circle cx="368" cy="100" r="2.6"/><circle cx="370" cy="132" r="2.6"/><circle cx="368" cy="158" r="2.6"/><circle cx="369" cy="190" r="2.6"/><circle cx="370" cy="212" r="2.6"/>
+</g>
+<g fill="none" stroke="#d97706" stroke-width="1.4">
+<path d="M322 52 Q328 80 320 108 T324 164 T320 218"/>
+<path d="M336 52 Q342 84 334 114 T338 170 T334 218"/>
+<path d="M350 52 Q356 78 348 106 T352 160 T348 218"/>
+</g>
+<text x="64" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Zn anode</text>
+<text x="336" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Separator</text>
+<text x="606" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">I₂ cathode</text>
+<line x1="540" y1="100" x2="114" y2="100" stroke="#2563eb" stroke-width="3" marker-end="url(#f1zn)"/>
+<text x="470" y="88" text-anchor="middle" font-size="13" fill="#1e40af">Zn²⁺ should pass</text>
+<line x1="540" y1="170" x2="394" y2="170" stroke="#7c3aed" stroke-width="3" marker-end="url(#f1i)"/>
+<g stroke="#b91c1c" stroke-width="3"><line x1="378" y1="162" x2="390" y2="178"/><line x1="378" y1="178" x2="390" y2="162"/></g>
+<text x="470" y="158" text-anchor="middle" font-size="13" fill="#5b21b6">I₃⁻ should be blocked</text>
+<text x="200" y="204" text-anchor="middle" font-size="13" fill="#0c4a6e">2 M ZnSO₄ in water</text>
+<text x="336" y="248" text-anchor="middle" font-size="13" fill="#1f2937">Coating: MOF-808 particles + binder (PVDF → PAA), about 10 µm per side</text>
+<text x="336" y="270" text-anchor="middle" font-size="13" fill="#4b5563">Cellulose core: 45 µm · not to scale</text>
+</svg>
+</div></div></div>
+<figcaption>Figure 1. Aqueous Zn–I₂ cell with a coated cellulose separator (not to scale). Zn²⁺ has to pass through the separator, while dissolved polyiodide (I₃⁻) should stay on the cathode side. The coating binder is changed from PVDF to PAA.</figcaption>
+</figure>
+
+<h3>실험에서 보는 것</h3>
+<p>막의 구조와 성분 (AFM · SEM · XRD · FT-IR · Raman), Zn²⁺ 가 얼마나 잘 지나가나 (이온전도도 · 활성화 에너지 · 수송수), 아연이 얼마나 고르게 쌓이나 (과전압 · 쿨롱 효율 · 수명), 폴리요오드가 얼마나 덜 건너가나 (H 셀 확산 시험 · UV-vis · Raman · 자가방전) 를 잰다.</p>
+
+<h3>이 계산이 답하려는 질문</h3>
+<ol>
+<li>PAA 의 –COO⁻ · –COOH 와 PVDF 는 Zn²⁺ 의 첫 껍질 물을 얼마나 쉽게 밀어내나? (교환 에너지)</li>
+<li>바인더 작용기가 붙은 Zn²⁺ 는 물을 벗기가 쉬워지나? (단계별 탈용매화)</li>
+<li>바인더 표면의 전기적 성격은 어떻게 다른가? (ESP 지도)</li>
+<li>I₂ 와 I₃⁻ 는 각 바인더에 붙나, 밀려나나? (요오드종 결합)</li>
+<li>측정한 띠 (FT-IR 의 COO⁻ 신축, Raman 의 I₃⁻ · I₅⁻) 를 계산한 진동으로 뒷받침할 수 있나? (분광)</li>
+</ol>
+
+<h2 id="concepts">읽기 전에 — 핵심 개념 열 가지</h2>
+<ol class="concepts">
+<li><strong>분자 덩어리 + 연속 용매</strong> — 전지 전체는 원자가 너무 많아 양자역학으로 다 계산할 수 없다. 그래서 일이 벌어지는 곳 (바인더 한 토막 · Zn²⁺ · 이온에 붙은 물) 만 원자로 계산하고, 그 바깥의 물은 전하를 가려 주는 연속 매질 (유전 상수 약 78) 로 바꿔 놓는다 (그림 2). 이 매질을 빼고 진공에서 계산하면 전하끼리의 힘이 크게 과장된다.</li>
+<li><strong>물에 싸인 Zn²⁺</strong> — 물속의 Zn²⁺ 는 맨 이온이 아니라 물 여섯 개가 팔면체로 둘러싼 [Zn(H₂O)₆]²⁺ 로 있다. 바인더가 Zn²⁺ 에 닿으려면 이 물 중 하나를 밀어내야 한다.</li>
+<li><strong>결합 에너지와 교환 에너지</strong> — 결합 에너지는 맨 Zn²⁺ 와 작용기가 붙을 때의 에너지이고, 교환 에너지는 [Zn(H₂O)₆]²⁺ 의 물 하나가 작용기로 바뀔 때의 에너지다 (그림 3). 결합 에너지는 맨 +2 전하가 끄는 힘이 거의 다라서 작용기 사이의 차이를 부풀린다. 한 문헌이 같은 방법으로 낸 카복실레이트 (–COO⁻) 값은 결합 −4.83 eV, 교환 −0.44 eV 로 한 자릿수가 다르다. 부호가 음수면 저절로 일어나는 쪽이다.</li>
+<li><strong>단계별 탈용매화</strong> — 아연이 음극에 쌓이려면 Zn²⁺ 가 물을 벗어야 한다. 물을 하나씩 뗄 때마다 드는 에너지를 따로 보고, 그중 첫 물이 가장 중요하다. 문헌에 나오는 '물 여섯을 기체 속에서 다 떼는 합' (20 eV 가까운 값) 은 끝 상태가 다른 반응이라 같은 눈금에 놓지 않는다.</li>
+<li><strong>–COOH 와 –COO⁻</strong> — PAA 의 카복실기는 산성도 (pKa 약 4.5, 이온화 정도에 따라 달라진다) 가 전해질의 pH (선행 연구가 잰 2 M ZnSO₄ 는 4.3) 와 비슷하다. 그래서 수소가 붙은 중성 꼴 (–COOH) 과 수소가 떨어진 음전하 꼴 (–COO⁻) 이 함께 있다. 두 꼴은 성질이 크게 달라 따로 계산하고, 평균내지 않는다.</li>
+<li><strong>사슬 길이 n</strong> — 고분자는 길지만 계산은 반복 단위 몇 개짜리 토막 (올리고머) 으로 한다. PAA 는 반복 단위 셋 (n = 3) 을 기본으로 하고, n = 1 · 2 · 3 · 4 로 늘려 가며 결과가 0.05 eV 안에서 멈추는지 보고 길이를 정한다. 비교는 같은 길이끼리만 한다 (PVDF 도 탄소 여섯 개 등뼈).</li>
+<li><strong>자유 에너지 G 와 기준 상태</strong> — 계산으로 바로 나오는 에너지 E 에 분자의 진동 · 회전 · 이동에서 오는 열 효과를 더하면 실온 (298 K) 의 자유 에너지 G 가 된다. 교환 반응에서는 물 하나가 풀려나는데, 그 물을 '1 M 용질' 로 셀지 '순수한 물 (55.3 M)' 로 셀지에 따라 G 가 물 하나당 약 0.10 eV 달라진다. 작용기 사이의 순서는 그대로지만 0 근처 값의 부호는 바뀔 수 있어, 어느 쪽으로 셀지 계산 전에 정해 둔다.</li>
+<li><strong>ESP 지도</strong> — 분자 표면의 각 점에 양전하 하나를 놓았을 때 느끼는 전기 퍼텐셜을 색으로 칠한 그림이다. 빨강은 음 (양이온이 끌려온다), 파랑은 양이다. 분자끼리 비교하려면 같은 색 눈금과 같은 표면 (전자 밀도 0.001 e/bohr³ 등치면) 을 써야 한다. 색만으로는 비교가 흐려지므로 표면의 최솟값 · 최댓값 (V<sub>s,min</sub> · V<sub>s,max</sub>) 을 숫자로 같이 싣는다.</li>
+<li><strong>요오드종</strong> — I₂ 는 중성 분자라 산소 쪽 (C=O · O–H) 에 '할로겐 결합' 으로 약하게 붙는다. I₃⁻ · I₅⁻ 는 음이온이라 음전하를 띤 –COO⁻ 와 서로 밀어낸다 (그림 5). 그래서 I₃⁻ 결과는 '붙는다' 와 '밀려난다' 를 갈라 읽는다.</li>
+<li><strong>진동과 분광</strong> — 계산으로 분자의 진동수를 구하면 IR · Raman 띠의 자리를 예측할 수 있다. –COO⁻ 의 두 신축 띠 (비대칭 · 대칭) 사이 간격 Δν 는 Zn 에 어떻게 붙었는지 (그림 4) 에 따라 달라진다. 계산은 절대 진동수를 맞히기보다 '어느 쪽으로 얼마나 움직이나' 를 보는 데 쓴다.</li>
+</ol>
+
+<figure>
+<div class="fig-wide"><div class="fig-scroll"><div class="fig-card">
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="f2t f2d" font-family="Arial, Helvetica, sans-serif">
+<title id="f2t">Cluster–continuum model</title>
+<desc id="f2d">A Zn2+ ion with five water molecules and one carboxylate oxygen from a three-unit PAA fragment sits inside a dashed cavity. Everything outside the cavity is shaded as a polarizable continuum standing in for bulk water.</desc>
+<rect x="10" y="10" width="660" height="280" rx="14" fill="#e0f2fe"/>
+<text x="28" y="40" font-size="13" fill="#0c4a6e">Implicit water: a polarizable continuum (dielectric constant ≈ 78)</text>
+<ellipse cx="360" cy="165" rx="230" ry="100" fill="#ffffff" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="360" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Explicit atoms (quantum chemistry)</text>
+<g stroke="#94a3b8" stroke-width="2">
+<line x1="420" y1="170" x2="466" y2="170"/><line x1="420" y1="170" x2="443" y2="209.8"/><line x1="420" y1="170" x2="397" y2="209.8"/>
+<line x1="420" y1="170" x2="397" y2="130.2"/><line x1="420" y1="170" x2="443" y2="130.2"/><line x1="420" y1="170" x2="374" y2="170"/>
+</g>
+<g stroke="#9ca3af" stroke-width="2">
+<line x1="466" y1="170" x2="474.4" y2="195.4"/><line x1="466" y1="170" x2="474.4" y2="144.6"/>
+<line x1="443" y1="209.8" x2="425.2" y2="229.8"/><line x1="443" y1="209.8" x2="469.1" y2="204.4"/>
+<line x1="397" y1="209.8" x2="370.9" y2="204.4"/><line x1="397" y1="209.8" x2="414.8" y2="229.8"/>
+<line x1="397" y1="130.2" x2="414.8" y2="110.2"/><line x1="397" y1="130.2" x2="370.9" y2="135.6"/>
+<line x1="443" y1="130.2" x2="469.1" y2="135.6"/><line x1="443" y1="130.2" x2="425.2" y2="110.2"/>
+</g>
+<g fill="#9ca3af">
+<circle cx="474.4" cy="195.4" r="4.5"/><circle cx="474.4" cy="144.6" r="4.5"/><circle cx="425.2" cy="229.8" r="4.5"/><circle cx="469.1" cy="204.4" r="4.5"/>
+<circle cx="370.9" cy="204.4" r="4.5"/><circle cx="414.8" cy="229.8" r="4.5"/><circle cx="414.8" cy="110.2" r="4.5"/><circle cx="370.9" cy="135.6" r="4.5"/>
+<circle cx="469.1" cy="135.6" r="4.5"/><circle cx="425.2" cy="110.2" r="4.5"/>
+</g>
+<g fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round">
+<polyline points="170,198 200,214 230,198 260,214 290,198 320,214"/>
+<line x1="170" y1="198" x2="170" y2="166"/><line x1="230" y1="198" x2="230" y2="166"/><line x1="290" y1="198" x2="340" y2="170"/>
+<line x1="170" y1="166" x2="154" y2="146"/><line x1="170" y1="166" x2="187" y2="150"/>
+<line x1="230" y1="166" x2="214" y2="146"/><line x1="230" y1="166" x2="247" y2="150"/>
+<line x1="340" y1="170" x2="374" y2="170"/><line x1="340" y1="170" x2="326" y2="143"/>
+</g>
+<g fill="#1f2937"><circle cx="170" cy="166" r="7"/><circle cx="230" cy="166" r="7"/><circle cx="340" cy="170" r="8"/></g>
+<g fill="#be123c">
+<circle cx="154" cy="146" r="8"/><circle cx="187" cy="150" r="8"/><circle cx="214" cy="146" r="8"/><circle cx="247" cy="150" r="8"/>
+<circle cx="326" cy="143" r="9"/><circle cx="374" cy="170" r="9"/>
+<circle cx="466" cy="170" r="9"/><circle cx="443" cy="209.8" r="9"/><circle cx="397" cy="209.8" r="9"/><circle cx="397" cy="130.2" r="9"/><circle cx="443" cy="130.2" r="9"/>
+</g>
+<circle cx="420" cy="170" r="17" fill="#64748b"/>
+<text x="420" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Zn</text>
+<line x1="112" y1="252" x2="178" y2="216" stroke="#6b7280" stroke-width="1.2"/>
+<text x="28" y="266" font-size="13" fill="#1f2937">Binder fragment (PAA, n = 3)</text>
+<text x="484" y="174" font-size="13" fill="#1f2937">First-shell water</text>
+<g font-size="12" fill="#1f2937">
+<circle cx="474" cy="272" r="6" fill="#64748b"/><text x="484" y="276">Zn</text>
+<circle cx="520" cy="272" r="6" fill="#be123c"/><text x="530" y="276">O</text>
+<circle cx="560" cy="272" r="6" fill="#1f2937"/><text x="570" y="276">C</text>
+<circle cx="600" cy="272" r="5" fill="#9ca3af"/><text x="610" y="276">H</text>
+</g>
+</svg>
+</div></div></div>
+<figcaption>Figure 2. Cluster–continuum model. The binder fragment, Zn²⁺ and its first water shell are treated atom by atom; the rest of the water is a polarizable continuum. Here one carboxylate oxygen has taken the place of one of the six water molecules.</figcaption>
+</figure>
+
+<figure>
+<div class="fig-panels" style="--pw: 320px; --pmax: 420px">
+<svg viewBox="0 0 400 150" role="img" aria-labelledby="f3at" font-family="Arial, Helvetica, sans-serif">
+<title id="f3at">Binding: a bare Zn2+ ion plus a binder group L gives a Zn–L pair</title>
+<defs><marker id="f3m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="16" y="26" font-size="16" font-weight="bold" fill="#1f2937">Binding</text>
+<text x="16" y="47" font-size="13" fill="#4b5563">the bare +2 charge dominates the value</text>
+<circle cx="62" cy="94" r="16" fill="#64748b"/><text x="62" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="62" y="136" text-anchor="middle" font-size="13" fill="#1f2937">Zn²⁺ (bare)</text>
+<text x="104" y="100" text-anchor="middle" font-size="18" fill="#1f2937">+</text>
+<circle cx="134" cy="94" r="12" fill="#0d9488"/><text x="134" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">L</text>
+<line x1="160" y1="94" x2="214" y2="94" stroke="#6b7280" stroke-width="2.5" marker-end="url(#f3m1)"/>
+<line x1="256" y1="94" x2="286" y2="94" stroke="#64748b" stroke-width="3"/>
+<circle cx="256" cy="94" r="16" fill="#64748b"/><text x="256" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Zn</text>
+<circle cx="286" cy="94" r="12" fill="#0d9488"/><text x="286" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">L</text>
+<text x="271" y="136" text-anchor="middle" font-size="13" fill="#1f2937">Zn–L</text>
+</svg>
+<svg viewBox="0 0 400 150" role="img" aria-labelledby="f3bt" font-family="Arial, Helvetica, sans-serif">
+<title id="f3bt">Exchange: Zn2+ with six waters plus a binder group L gives Zn2+ with five waters and L, plus one free water molecule</title>
+<defs><marker id="f3m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="16" y="26" font-size="16" font-weight="bold" fill="#1f2937">Exchange (used here)</text>
+<text x="16" y="47" font-size="13" fill="#4b5563">one water is replaced, as in the electrolyte</text>
+<g fill="#be123c"><circle cx="78" cy="94" r="6"/><circle cx="65" cy="116.5" r="6"/><circle cx="39" cy="116.5" r="6"/><circle cx="26" cy="94" r="6"/><circle cx="39" cy="71.5" r="6"/><circle cx="65" cy="71.5" r="6"/></g>
+<circle cx="52" cy="94" r="14" fill="#64748b"/><text x="52" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="52" y="142" text-anchor="middle" font-size="13" fill="#1f2937">[Zn(H₂O)₆]²⁺</text>
+<text x="100" y="100" text-anchor="middle" font-size="18" fill="#1f2937">+</text>
+<circle cx="128" cy="94" r="12" fill="#0d9488"/><text x="128" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">L</text>
+<line x1="152" y1="94" x2="204" y2="94" stroke="#6b7280" stroke-width="2.5" marker-end="url(#f3m2)"/>
+<g fill="#be123c"><circle cx="278" cy="94" r="6"/><circle cx="265" cy="116.5" r="6"/><circle cx="239" cy="116.5" r="6"/><circle cx="239" cy="71.5" r="6"/><circle cx="265" cy="71.5" r="6"/></g>
+<circle cx="224" cy="94" r="8" fill="#0d9488"/>
+<circle cx="252" cy="94" r="14" fill="#64748b"/><text x="252" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="252" y="142" text-anchor="middle" font-size="13" fill="#1f2937">[Zn(H₂O)₅L]</text>
+<text x="304" y="100" text-anchor="middle" font-size="18" fill="#1f2937">+</text>
+<circle cx="330" cy="91" r="7" fill="#be123c"/><circle cx="320" cy="103" r="3.5" fill="#9ca3af"/><circle cx="340" cy="103" r="3.5" fill="#9ca3af"/>
+<text x="330" y="142" text-anchor="middle" font-size="13" fill="#1f2937">H₂O</text>
+</svg>
+</div>
+<figcaption>Figure 3. Binding energy versus exchange energy. Binding starts from a bare Zn²⁺; exchange replaces one of the six water molecules around Zn²⁺, which is what actually happens in the electrolyte. Red dots are water oxygens; L is a binder group.</figcaption>
+</figure>
+
+<h2 id="plan">계산 계획</h2>
+<h3>순서</h3>
+<ol>
+<li><strong>점검</strong> — [Zn(H₂O)₆]²⁺ 를 물 연속 매질 안에서 구조 최적화하고 진동을 계산해, Zn–O 거리 · 배위수 · 진동이 알려진 범위에 드는지 본다. 연속 용매 모형 둘 (SMD · CPCM) 을 같이 돌려 차이를 적는다.</li>
+<li><strong>문헌 대조</strong> — 아래 교환 에너지와 같은 정의로 계산한 문헌 값이 하나 있다 ([Zn(H₂O)₆]²⁺ + 프로판산 음이온, −0.44 eV). 그 논문의 방법 그대로 한 번 다시 계산해 ±0.10 eV 안에서 맞는지 본다. 계산 설정이 맞는지 확인하는 용도이고, 우리 값을 맞추는 데 쓰지 않는다.</li>
+<li><strong>사슬 길이 시험</strong> — PAA 를 n = 1–4 로 늘려 교환 에너지가 멈추는 길이를 정한다.</li>
+<li><strong>주 계산</strong> — 교환 에너지와 단계별 탈용매화 (PAA –COO⁻ · –COOH, PVDF, 셀룰로스).</li>
+<li><strong>보조 계산</strong> — ESP 지도, I₂ · I₃⁻ 결합, IR · Raman 진동.</li>
+<li><strong>보류</strong> — 폴리요오드 투과와 MD (아래 '아직 정하지 않은 것').</li>
+</ol>
+
+<h3 id="exchange">교환 에너지 — 주 지표</h3>
+<p class="eq">[Zn(H₂O)₆]²⁺ + L → [Zn(H₂O)₅L] + H₂O</p>
+<ul>
+<li>L 자리에 바인더 토막을 넣는다. PAA 의 –COO⁻ 와 –COOH, PVDF 의 –CF₂–, 셀룰로스의 –OH 다. 셀룰로스는 두 막에 똑같이 들어 있어 기준으로 한 줄만 싣는다.</li>
+<li>–COO⁻ 는 붙는 모양이 여럿이다. 산소 하나로 붙는 꼴, 한 카복실기의 산소 둘로 붙는 꼴, 이웃한 카복실기 둘이 한 Zn 을 같이 잡는 꼴이다 (그림 4). 모양마다 시작 구조를 여러 개 만들고, 모든 종에 같은 규칙으로 가장 낮은 에너지를 고른다.</li>
+<li>읽는 법 — 음수가 클수록 그 작용기가 물을 잘 밀어내고 Zn²⁺ 를 잘 붙잡는다. 0 근처 값 (–COOH · –OH 로 예상) 은 숫자와 오차 (시작 구조 · 사슬 길이에 따른 흔들림) 를 같이 싣는다.</li>
+<li>맨 Zn²⁺ 결합 에너지는 문헌과 견줄 때만 곁에 싣는다. 결합 · 교환 · 탈용매화는 같은 방법 · 같은 구조에서 내서 서로 검산한다 (교환 = 물 하나 떼기 + 그 자리에 L 붙이기).</li>
+</ul>
+
+<figure>
+<div class="fig-panels" style="--pw: 190px; --pmax: 240px">
+<svg viewBox="0 0 220 210" role="img" aria-labelledby="f4at" font-family="Arial, Helvetica, sans-serif">
+<title id="f4at">Monodentate: one oxygen of a carboxylate group binds Zn</title>
+<line x1="88" y1="90" x2="72" y2="138" stroke="#64748b" stroke-width="2.5"/><g stroke="#1f2937" stroke-width="2.2"><line x1="110" y1="62" x2="110" y2="38"/><line x1="110" y1="62" x2="88" y2="90"/><line x1="110" y1="62" x2="132" y2="90"/></g><text x="110" y="30" text-anchor="middle" font-size="13" fill="#1f2937">R</text><circle cx="110" cy="62" r="8" fill="#1f2937"/><circle cx="88" cy="90" r="9" fill="#be123c"/><circle cx="132" cy="90" r="9" fill="#be123c"/><circle cx="72" cy="138" r="16" fill="#64748b"/><text x="72" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="110" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Monodentate</text>
+<text x="110" y="200" text-anchor="middle" font-size="12" fill="#4b5563">one O binds</text>
+</svg>
+<svg viewBox="0 0 220 210" role="img" aria-labelledby="f4bt" font-family="Arial, Helvetica, sans-serif">
+<title id="f4bt">Bidentate chelate: both oxygens of one carboxylate group bind the same Zn</title>
+<line x1="88" y1="90" x2="110" y2="138" stroke="#64748b" stroke-width="2.5"/><line x1="132" y1="90" x2="110" y2="138" stroke="#64748b" stroke-width="2.5"/><g stroke="#1f2937" stroke-width="2.2"><line x1="110" y1="62" x2="110" y2="38"/><line x1="110" y1="62" x2="88" y2="90"/><line x1="110" y1="62" x2="132" y2="90"/></g><text x="110" y="30" text-anchor="middle" font-size="13" fill="#1f2937">R</text><circle cx="110" cy="62" r="8" fill="#1f2937"/><circle cx="88" cy="90" r="9" fill="#be123c"/><circle cx="132" cy="90" r="9" fill="#be123c"/><circle cx="110" cy="138" r="16" fill="#64748b"/><text x="110" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="110" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Bidentate chelate</text>
+<text x="110" y="200" text-anchor="middle" font-size="12" fill="#4b5563">both O of one group</text>
+</svg>
+<svg viewBox="0 0 220 210" role="img" aria-labelledby="f4ct" font-family="Arial, Helvetica, sans-serif">
+<title id="f4ct">Two carboxylate groups on neighboring units of a chain each bind one oxygen to the same Zn</title>
+<g stroke="#64748b" stroke-width="2.5"><line x1="83" y1="90" x2="105" y2="138"/><line x1="127" y1="90" x2="105" y2="138"/></g>
+<g fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round">
+<polyline points="35,24 65,39 95,24 125,39 155,24 185,39"/>
+<line x1="65" y1="39" x2="65" y2="64"/><line x1="125" y1="39" x2="145" y2="64"/>
+<line x1="65" y1="64" x2="47" y2="90"/><line x1="65" y1="64" x2="83" y2="90"/>
+<line x1="145" y1="64" x2="127" y2="90"/><line x1="145" y1="64" x2="163" y2="90"/>
+</g>
+<circle cx="65" cy="64" r="7" fill="#1f2937"/><circle cx="145" cy="64" r="7" fill="#1f2937"/>
+<g fill="#be123c"><circle cx="47" cy="90" r="8"/><circle cx="83" cy="90" r="8"/><circle cx="127" cy="90" r="8"/><circle cx="163" cy="90" r="8"/></g>
+<circle cx="105" cy="138" r="16" fill="#64748b"/><text x="105" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Zn</text>
+<text x="110" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Two neighboring groups</text>
+<text x="110" y="200" text-anchor="middle" font-size="12" fill="#4b5563">one O each, same Zn</text>
+</svg>
+</div>
+<figcaption>Figure 4. Carboxylate–Zn²⁺ binding modes used as starting geometries (remaining water around Zn²⁺ omitted). Each mode gets several starting structures, and the lowest-energy result is kept by the same rule for every species.</figcaption>
+</figure>
+
+<h3 id="desolvation">단계별 탈용매화</h3>
+<p class="eq">[Zn(H₂O)<sub>k</sub>]²⁺ → [Zn(H₂O)<sub>k−1</sub>]²⁺ + H₂O &nbsp;(k = 6, 5, …)</p>
+<ul>
+<li>출발점 둘을 비교한다. 물만 붙은 [Zn(H₂O)₆]²⁺ 와 카복실레이트 하나가 붙은 [Zn(H₂O)₅(RCOO)]⁺ 다. 바인더가 붙은 쪽에서 물 떼기가 쉬워지는지 본다.</li>
+<li>표에는 반응식 · 뗀 물의 수 · 끝에 남는 종 · 전하 · 부호 (떼는 데 드는 쪽을 +) · E 인지 G 인지를 함께 적는다. 이름이 같은 '탈용매화 에너지' 라도 이것들이 다르면 다른 반응이다.</li>
+<li>실험의 '활성화 에너지' (임피던스로 잰 전하 이동 저항이 온도에 따라 변하는 기울기) 는 이 계산값과 다른 양이다. 같은 그림이나 같은 문장에 놓으면 정의를 함께 밝힌다.</li>
+</ul>
+
+<h3 id="esp">ESP 지도</h3>
+<ul>
+<li>대상은 PAA (–COOH 꼴 · –COO⁻ 꼴), PVDF, 셀룰로스 토막이다. MOF-808 의 Zr 덩어리는 표면에 무엇이 붙어 있는지 (마감) 가 정해진 뒤에 넣는다.</li>
+<li>모든 그림에 같은 색 눈금 · 같은 끝값을 쓰고, 등치면 값을 캡션에 적는다. V<sub>s,min</sub> · V<sub>s,max</sub> 는 숫자표로 싣는다 (a.u. 와 kcal/mol).</li>
+<li>중성 토막끼리 (PVDF · PAA –COOH · 셀룰로스) 와 음전하 토막 (PAA –COO⁻) 을 따로 비교한다. 알짜 전하가 있으면 그 전하가 색을 다 덮기 때문이다.</li>
+</ul>
+
+<h3 id="iodine">요오드종 결합</h3>
+<ul>
+<li>I₂ (중성) · I₃⁻ (와 필요하면 I₅⁻) 가 각 바인더 토막에 붙는 에너지를 연속 용매 안에서 계산한다. 표에는 요오드종의 전하 · 복합체 전체의 전하 · 용매 모형 · 구조 최적화 여부를 적는다.</li>
+<li>I₃⁻ 와 –COO⁻ 처럼 같은 부호끼리는 결합 에너지가 양수 (밀어냄) 로 나올 수 있다. 양수가 나오면 먼저 계산이 제대로 끝났는지 (안정한 자리에 섰는지 · 조각이 떨어져 나가지 않았는지 · 수렴했는지) 확인하고, 그다음에 '밀어냄' 으로 읽는다.</li>
+<li>중성 I₂ 는 바인더 사이 차이가 작을 것으로 본다 (문헌의 기체 계산에서 세 바인더가 −0.15 ~ −0.30 eV). 그래서 시작 구조에 따른 흔들림보다 작은 차이로는 순서를 말하지 않는다.</li>
+</ul>
+
+<figure>
+<div class="fig-panels" style="--pw: 300px; --pmax: 380px">
+<svg viewBox="0 0 340 200" role="img" aria-labelledby="f5at" font-family="Arial, Helvetica, sans-serif">
+<title id="f5at">Neutral I2 points at a carbonyl oxygen: a weak halogen bond</title>
+<text x="170" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">I₂ (neutral)</text>
+<line x1="80" y1="95" x2="118" y2="95" stroke="#5b21b6" stroke-width="3"/>
+<circle cx="80" cy="95" r="16" fill="#7c3aed"/><text x="80" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text><circle cx="118" cy="95" r="16" fill="#7c3aed"/><text x="118" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text>
+<line x1="136" y1="95" x2="188" y2="95" stroke="#374151" stroke-width="2" stroke-dasharray="4 4"/>
+<g stroke="#1f2937" stroke-width="2.2"><line x1="208" y1="91" x2="226" y2="91"/><line x1="208" y1="99" x2="226" y2="99"/><line x1="234" y1="95" x2="262" y2="95"/></g>
+<circle cx="200" cy="95" r="10" fill="#be123c"/><circle cx="234" cy="95" r="9" fill="#1f2937"/>
+<text x="272" y="100" font-size="13" fill="#1f2937">R</text>
+<text x="170" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Halogen bond</text>
+<text x="170" y="168" text-anchor="middle" font-size="12" fill="#4b5563">weak attraction to O</text>
+</svg>
+<svg viewBox="0 0 340 200" role="img" aria-labelledby="f5bt" font-family="Arial, Helvetica, sans-serif">
+<title id="f5bt">The I3- anion and a carboxylate group are both negative and repel each other</title>
+<defs><marker id="f5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker><marker id="f5b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b91c1c"/></marker></defs>
+<text x="170" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">I₃⁻ (anion)</text>
+<line x1="56" y1="95" x2="128" y2="95" stroke="#5b21b6" stroke-width="3"/>
+<circle cx="56" cy="95" r="15" fill="#7c3aed"/><text x="56" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text><circle cx="92" cy="95" r="15" fill="#7c3aed"/><text x="92" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text><circle cx="128" cy="95" r="15" fill="#7c3aed"/><text x="128" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">I</text>
+<text x="92" y="68" text-anchor="middle" font-size="16" font-weight="bold" fill="#5b21b6">−</text>
+<line x1="153" y1="95" x2="227" y2="95" stroke="#b91c1c" stroke-width="2.5" marker-start="url(#f5b)" marker-end="url(#f5a)"/>
+<g stroke="#1f2937" stroke-width="2.2"><line x1="273" y1="95" x2="253" y2="75"/><line x1="273" y1="95" x2="253" y2="115"/><line x1="273" y1="95" x2="300" y2="95"/></g>
+<circle cx="251" cy="75" r="10" fill="#be123c"/><circle cx="251" cy="115" r="10" fill="#be123c"/><circle cx="273" cy="95" r="9" fill="#1f2937"/>
+<text x="234" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#be123c">−</text>
+<text x="310" y="100" font-size="13" fill="#1f2937">R</text>
+<text x="190" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Repulsion</text>
+<text x="190" y="168" text-anchor="middle" font-size="12" fill="#4b5563">both are negative</text>
+</svg>
+</div>
+<figcaption>Figure 5. Neutral I₂ versus the I₃⁻ anion. I₂ forms a weak halogen bond to an oxygen; I₃⁻ and a carboxylate (COO⁻) repel each other because both are negative. I₃⁻ can still bind to the O–H of COOH or to C–H sites, so both outcomes are calculated.</figcaption>
+</figure>
+
+<h3 id="spectra">IR · Raman 진동</h3>
+<ul>
+<li>–COO⁻ 의 두 신축 띠 간격 Δν 를 자유 상태 · 산소 하나로 붙은 꼴 · 산소 둘로 붙은 꼴 · 이웃 둘이 같이 잡은 꼴에서 계산해, 측정에서 Δν 가 어느 쪽으로 움직였는지와 견준다. 문헌 측정값으로는 Zn 이 붙기 전 약 194 cm⁻¹ (1600 · 1406 cm⁻¹), Zn 전해질에 적신 막 약 123 cm⁻¹ (1550 · 1427 cm⁻¹) 가 있다.</li>
+<li>Raman 의 I₃⁻ 띠 (문헌 측정 107 cm⁻¹) 와 I₅⁻ 띠 (169 cm⁻¹) 는 자유 상태와 바인더에 붙은 상태의 진동을 계산해 띠가 움직이는 방향을 뒷받침한다.</li>
+<li>Cl⁻ 를 넣어 I⁺ 까지 쓰는 고전압 조건이면, 선행 연구의 Raman 그림에서 읽은 I⁺ 착물 띠 (약 172 cm⁻¹) 와 I₅⁻ 띠 (약 164 cm⁻¹) 가 8 cm⁻¹ 쯤밖에 안 떨어져 있다 (그림 판독). 이 차이는 계산 진동의 오차보다 작아 계산으로 가르지 않는다.</li>
+</ul>
+
+<h3 id="pending">아직 정하지 않은 것 — 투과와 MD</h3>
+<ul>
+<li><strong>폴리요오드 투과 장벽</strong> — 읽은 문헌 11 편 가운데 투과 장벽을 계산한 논문은 없었다. 투과를 막는다는 근거는 모두 H 셀 확산 시험 (UV-vis) 이거나 MD 속 분포였다. 장벽을 계산하려면 'I₃⁻ 가 어디를 지나가나' 라는 모형이 먼저 있어야 한다.</li>
+<li><strong>MOF 구멍을 지나는 모형이라면</strong> 구멍 (창) 크기를 결정 구조에서 직접 잰다. MOF-808 + PVDF 선행 연구는 구멍 크기를 0.48 nm 로 적었고, 같은 연구의 질소 흡착 평균 기공 지름은 0.77 nm 였다 (I₃⁻ · I₅⁻ 크기는 그 연구가 인용한 값으로 0.6–1.1 nm). 창이 I₃⁻ 보다 넓다면 창을 지나는 장벽은 차단을 설명하지 못하고, 바인더 층의 전하 배척이나 입자 사이 틈이 후보가 된다.</li>
+<li><strong>바인더만 입힌 대조 막</strong>이 있으면 MOF 와 바인더의 몫을 실험으로 가를 수 있다 (읽은 코팅 분리막 연구 두 편에는 없었다).</li>
+<li><strong>MD</strong> — 문헌의 MD 는 모두 고전 역장이었다. 쓰게 되면 결과를 보기 전에 정해 둘 것은 종마다 역장 출처 (특히 I₃⁻), 물 모델, 이온 전하 배율, 상자 전체 전하가 0 인지, 평형 과정, 확산계수를 문헌의 bulk 값과 대 보기, 배위수를 세는 거리 기준이다. 기계학습 퍼텐셜 (UMA) 은 이 계에서 검증한 적이 없어 검증부터 한다.</li>
+</ul>
+
+<h2 id="literature">문헌에서 배운 것</h2>
+<p>수계 Zn 전지의 분리막 · 바인더 · 전해질 계산을 다룬 논문 11 편을 읽었다. 방법이 제각각이라 (B3LYP 계열 6 편 · PBE 주기 상자 5 편 · BP86 1 편 — 한 논문이 둘 이상 쓴 경우 포함, 계산 없는 논문 1 편) 숫자를 서로 또는 우리 값과 바로 견줄 수 없다. 대신 무엇을 조심해야 하는지를 배웠다. 표의 숫자는 각 논문의 방법으로 낸 문헌 값이다.</p>
+<div class="table-wrap">
+<table class="lit">
+<thead><tr><th>논문 (주제)</th><th>무엇을 계산 · 측정했나</th><th>설계에 반영한 것</th></tr></thead>
+<tbody>
+<tr><td><em>Adv. Energy Mater.</em> (2026) — PAA 껍질 셀룰로스 분리막</td><td data-k="계산 · 측정">Zn²⁺ 와 –OH · –COOH · –COO⁻ 의 결합 · 물 교환 에너지 (B3LYP · SMD 분자 덩어리) · MD 로 Zn²⁺ 첫 껍질 조성</td><td data-k="반영">주 지표와 같은 정의다. 같은 논문에서 –COO⁻ 결합 −4.83 eV, 교환 −0.44 eV. 이 교환 값을 문헌 대조 기준으로 쓴다. 산소 둘로 붙는 꼴은 없어서 우리가 더한다.</td></tr>
+<tr><td><em>Nano-Micro Lett.</em>, 18, 59 (2026) — 음이온 나노셀룰로스 분리막</td><td data-k="계산 · 측정">셀룰로스 · 고분자 조각과 맨 Zn²⁺ · SO₄²⁻ 의 결합 (진공 주기 상자)</td><td data-k="반영">맨 Zn²⁺ 결합이 −0.05 eV 처럼 작게 나오면 전하 처리부터 의심한다. 계산 조각은 실험 막과 같은 화학 상태여야 한다.</td></tr>
+<tr><td><em>Energy Adv.</em>, 1, 606 (2022) — 술폰화 고분자로 보호한 Zn 음극</td><td data-k="계산 · 측정">물 여섯 · 넷을 떼는 탈용매화 (기체)</td><td data-k="반영">19.1 eV 와 2.5 eV 는 떼는 물의 수와 끝 상태가 다른 반응이다. 그래서 표 머리에 반응식 · 끝 종을 적는다.</td></tr>
+<tr><td><em>Energy Environ. Sci.</em>, 18, 3395 (2025) — 고분자 + COF 준고체 전해질</td><td data-k="계산 · 측정">단계별 탈용매화 · 첫 교환 (ORCA · C-PCM) · COF 를 지나는 고전 MD</td><td data-k="반영">교환 누적 (−0.66 eV) 과 탈용매화 합 (7.09 eV) 은 끝점이 달라 표를 가른다. MD 상자 전하가 0 이 아니었다 — MD 를 쓰면 결과 전 점검 목록을 둔다.</td></tr>
+<tr><td><em>ChemSusChem</em>, 19, e71068 (2026) — 양이온 키토산 바인더</td><td data-k="계산 · 측정">바인더 단량체 셋 (전하 −1 · 0 · +1) 의 ESP · 요오드종 결합 (기체)</td><td data-k="반영">전하가 다른 덩어리를 기체에서 견주면 알짜 전하가 결과를 정한다 (I₃⁻ 결합이 −1 덩어리에서 +0.94 eV, +1 덩어리에서 −3.24 eV). 연속 용매 안에서, 같은 전하끼리 견준다. ESP 눈금은 하나로.</td></tr>
+<tr><td><em>Small</em>, 21, 2500223 (2025) — ZnO 코팅 유리섬유 분리막</td><td data-k="계산 · 측정">탄소 · ZnO 위 I₂ · I₃⁻ 흡착 (진공 주기 상자)</td><td data-k="반영">전하 · 기준을 밝히지 않은 I₃⁻ 흡착 값 (탄소 위 +2.50 eV) 은 해석할 수 없다. 요오드종 전하 · 용매 · 구조 최적화 여부를 적는다.</td></tr>
+<tr><td><em>Chem. Eng. J.</em>, 527, 171654 (2026) — MOF-808 + PVDF 코팅 유리섬유 분리막</td><td data-k="계산 · 측정">실험만 (계산 없음) — 폴리요오드 투과 · Raman · pH</td><td data-k="반영">맞출 실험 조건 (pH 4.3 · 투과 시험 · Raman 띠). 구멍 크기로 0.48 nm 와 0.77 nm 두 값이 나와, 결정 구조에서 직접 잰다.</td></tr>
+<tr><td><em>Adv. Mater.</em> (2026) — 상전환 후막 양극 · PVP 바인더</td><td data-k="계산 · 측정">단량체 · 사슬의 Zn²⁺ · 요오드종 결합 (B3LYP-D3 · SMD) · 고전 MD</td><td data-k="반영">사슬이 길어지면 결합 하나는 크게 변해도 종 사이 차이는 거의 그대로다. 사슬 길이 시험은 보고하는 양에 건다.</td></tr>
+<tr><td><em>Energy Storage Mater.</em>, 89, 105186 (2026) — GO + PAA 복합막 Zn 음극</td><td data-k="계산 · 측정">PAA · PVDF · CMC 의 결합 · ESP · 표면 위 탈용매화 (VASP)</td><td data-k="반영">같은 PVDF · PAA 비교의 선례. 붙는 자세에 따라 순서가 뒤집혔다 — 시작 구조 여러 개 중 최저를 고르는 규칙을 먼저 정한다.</td></tr>
+<tr><td><em>Nat. Commun.</em> (2026) — 묽은 전해질 · Zn 부식</td><td data-k="계산 · 측정">Zn 표면 위 물에 싸인 Zn²⁺ · 물 분해 장벽 (VASP)</td><td data-k="반영">구조 최적화 뒤 배위수가 6 에서 4 로 바뀐 사례. 첫 점검에서 배위수를 센다.</td></tr>
+<tr><td><em>Adv. Funct. Mater.</em>, 36, e23442 (2026) — 부반응 자리를 먼저 덮은 Zn 음극</td><td data-k="계산 · 측정">보조 MD (방법이 적혀 있지 않음)</td><td data-k="반영">MD 를 실으면 역장 · 동경 분포 함수 · 배위수 정의를 함께 적는다.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="match">실험과 맞출 조건 · 확인할 것</h2>
+<h3>맞출 조건</h3>
+<ul>
+<li>전해질 2 M ZnSO₄ (선행 연구가 잰 pH 4.3) — –COOH 와 –COO⁻ 를 둘 다 계산하는 근거다.</li>
+<li>분리막 셀룰로스 45 µm · MOF-808 층 양면 10 µm. 요청서의 배합으로 셈한 MOF : 바인더 무게비는 약 4 : 1 이다 (선행 연구는 8 : 1 이라 바인더 몫이 두 배다).</li>
+<li>투과 시험 조건 (선행 연구는 0.1 M ZnI₂ + 0.5 M I₂ 원액과 물 사이 · UV-vis 288 · 351 nm) — 계산 해석을 실험과 맞출 때 쓴다.</li>
+</ul>
+<h3>실험 쪽에 확인할 것</h3>
+<ol>
+<li>전해질에 트라이메틸아민 염산염 (Cl⁻ 를 주어 I⁺ 까지 쓰는 고전압 조건) 을 넣나? 넣으면 pH 가 약 3.8 로 내려가 –COOH 쪽이 많아지고, 계산할 요오드종이 늘며, 분광 비교 범위가 바뀐다.</li>
+<li>셀룰로스 분리막이 산화 처리된 것 (카복실기가 붙은 것) 인가? 계산할 셀룰로스 토막의 꼴이 달라진다.</li>
+<li>바인더만 입힌 대조 막 (PVDF 만 · PAA 만) 이 있나? 투과 계산을 어디에 맞출지 정하는 데 쓴다.</li>
+<li>어느 그림에 어느 계산을 싣나? 요청서의 그림 2 (교환) · 그림 3 (탈용매화) · 그림 4 (ESP · 요오드종 · 투과) 그대로인지 확인한다.</li>
+</ol>
+
+<h2 id="limits">한계</h2>
+<ul>
+<li>계산은 0 K 전자 에너지에 진동 근사로 실온 효과를 더한 값이다. 반응이 얼마나 빠른지 (속도) 는 다루지 않는다.</li>
+<li>연속 용매는 수소결합 그물이나 SO₄²⁻ 와의 이온쌍 같은 구체적인 구조를 담지 못한다. 첫 껍질 물만 원자로 넣는다.</li>
+<li>바인더 토막은 실제 막 (사슬 얽힘 · 결정성 · 물에 부푸는 정도) 이 아니다. 막 전체의 성질이 아니라 작용기 수준의 경향을 본다.</li>
+<li>MOF-808 결정 · 입자 사이 틈 · 바인더가 덮은 정도는 다루지 않는다 (투과는 보류).</li>
+<li>결과는 작용기 사이의 비교 (상대 차이) 로 쓴다. 절대 크기는 방법에 따라 달라진다.</li>
+<li>문헌 값은 각 논문의 방법으로 낸 값이라 서로, 또 우리 값과 같은 칸에 놓지 않는다.</li>
+</ul>
+
+<h2 id="method">부록 A. 계산 방법 (예정)</h2>
+<ul>
+<li><strong>프로그램</strong> — ORCA 6.1.1.</li>
+<li><strong>방법</strong> — r2SCAN-3c (부록 B). 요오드는 안쪽 전자를 퍼텐셜로 대신하는 def2 유효 핵 퍼텐셜을 쓴다.</li>
+<li><strong>용매</strong> — SMD (물) 를 우선하고, CPCM 과의 차이를 적는다.</li>
+<li><strong>계산 종류</strong> — 구조 최적화 + 진동 계산. 자유 에너지는 298.15 K 값이고, 풀려나는 물을 세는 기준 (1 M · 순수한 물) 은 계산 전에 정한다 (핵심 개념 7).</li>
+<li><strong>문헌 대조</strong> — B3LYP/def2-TZVPP · SMD (그 문헌의 방법) 로 한 번.</li>
+<li><strong>사슬 길이</strong> — n 을 하나 늘렸을 때 결과가 0.05 eV 안이면 멈춘다.</li>
+<li><strong>시작 구조</strong> — 종마다 여러 개를 만들고, 모든 종에 같은 규칙으로 가장 낮은 에너지를 고른다.</li>
+<li><strong>기저 겹침 오차</strong> — r2SCAN-3c 에 들어 있는 gCP 보정으로 줄인다.</li>
+</ul>
+
+<h2 id="glossary">부록 B. 용어</h2>
+<dl class="glossary">
+<dt>MOF-808</dt><dd>지르코늄 산화물 덩어리 (Zr₆) 와 트라이메세이트 링커로 된 구멍 많은 결정 (금속-유기 골격체).</dd>
+<dt>바인더</dt><dd>입자를 서로, 또 기재에 붙여 주는 고분자.</dd>
+<dt>PVDF</dt><dd>폴리비닐리덴 플루오라이드. –CH₂–CF₂– 반복이고 전하가 없다.</dd>
+<dt>PAA</dt><dd>폴리아크릴산. –CH₂–CH(COOH)– 반복이고, 카복실기가 수소 이온을 내놓으면 음전하 (–COO⁻) 를 띤다.</dd>
+<dt>폴리요오드</dt><dd>I₃⁻ · I₅⁻ 처럼 요오드 원자가 여럿 이어진 음이온.</dd>
+<dt>셔틀</dt><dd>양극에서 녹아 나온 종이 음극으로 건너가 부반응을 일으키는 현상.</dd>
+<dt>수지상</dt><dd>금속이 바늘이나 나뭇가지 모양으로 자라는 것.</dd>
+<dt>탈용매화</dt><dd>이온을 둘러싼 용매 (여기서는 물) 분자가 떨어져 나가는 것.</dd>
+<dt>연속 용매 모형</dt><dd>용매 분자를 하나하나 넣는 대신 분극되는 연속 매질로 용매 효과를 넣는 방법. SMD 는 정전기 몫 밖의 효과까지 맞춰 둔 판이고, CPCM 은 정전기 몫이 중심이다.</dd>
+<dt>r2SCAN-3c</dt><dd>밀도범함수 (DFT) 계산의 한 묶음. r2SCAN 범함수 + 정해진 기저 (def2-mTZVPP) + 분산 보정 (D4) + 기저 겹침 보정 (gCP).</dd>
+<dt>eV</dt><dd>에너지 단위. 1 eV 는 약 96.5 kJ/mol, 약 23.1 kcal/mol.</dd>
+<dt>ΔE · ΔG</dt><dd>반응 전후의 에너지 차 · 자유 에너지 차. 음수면 저절로 일어나는 쪽.</dd>
+<dt>pKa</dt><dd>산의 절반이 수소 이온을 내놓는 pH.</dd>
+<dt>ESP · V<sub>s</sub></dt><dd>정전 퍼텐셜과, 분자 표면 위에서의 그 값 (V<sub>s,min</sub> 최솟값 · V<sub>s,max</sub> 최댓값).</dd>
+<dt>할로겐 결합</dt><dd>할로겐 원자 (여기서는 I) 의 양으로 치우친 끝이 산소 · 질소의 전자쌍에 끌리는 약한 결합.</dd>
+<dt>Δν</dt><dd>–COO⁻ 의 비대칭 신축과 대칭 신축 진동수의 차.</dd>
+<dt>올리고머</dt><dd>반복 단위 몇 개로 된 짧은 고분자 토막.</dd>
+<dt>투과 장벽</dt><dd>이온이 어떤 틈을 지나갈 때 넘어야 하는 에너지 언덕. 보통 두 구조 사이의 가장 낮은 길을 찾는 계산 (NEB) 으로 구한다.</dd>
+<dt>MD</dt><dd>원자들의 움직임을 시간에 따라 푸는 시뮬레이션 (분자동역학).</dd>
+</dl>
+
+</main>
+</body>
+</html>

@@ -110,10 +110,11 @@ SECTIONS: list[dict] = [
         # 같이 보는 HTML 보고서 + 캠페인 페이지 목록 (표 = data.COLLAB_REPORTS + 통합 보고). 회의록 바탕 문서는 기업 이름 없이 (시험이 본다).
         #   also = 보고서 보기 화면 (/reports/<slug>) 에 있을 때 이 줄이 켜진다 — 그 화면들은 사이드바 줄이 따로 없다.
         {"url": "/reports", "label": "공유 보고서", "icon": "📑", "active": "reports",
-         "also": ["report-agc-crack", "report-lzo", "report-wad-dem", "report-cei", "report-cei-nd"],   # ⚠ 표 (data.COLLAB_REPORTS) 에 넣을 때 같이 — test_nav_has_the_reports_item 이 본다
-         "sub": "캠페인 페이지와 같이 보는 HTML 보고서를 한 화면에 — 통합 보고 · 사례 A · LZO 코팅 NCA · 점착 W (DEM)",
+         "also": ["report-agc-crack", "report-lzo", "report-wad-dem", "report-cei", "report-cei-nd",
+                  "report-zn-separator"],   # ⚠ 표 (data.COLLAB_REPORTS) 에 넣을 때 같이 — test_nav_has_the_reports_item 이 본다
+         "sub": "캠페인 페이지와 같이 보는 HTML 보고서를 한 화면에 — 통합 보고 · 사례 A · LZO 코팅 NCA · 점착 W (DEM) · Zn 분리막",
          "kw": "reports report 공유 보고서 html collab 캠페인 campaign 사례 a ag-c agc crack 인터레이어 lzo 혁주 hyeokju nca 코팅 "
-               "wad w_ad 점착 dem dem-dft 박리"},
+               "wad w_ad 점착 dem dem-dft 박리 zn 아연 분리막 separator mof-808 paa"},
         {"url": "/composition/lpsocl", "label": "LPSOCl 3×3×1", "icon": "🧪",
          "sub": "O-doped LPSCl · 마감 조건 비준 캠페인",
          "camp": "lpsocl", "kw": "lpsocl 마감 closure box331"},
@@ -144,6 +145,12 @@ SECTIONS: list[dict] = [
         {"url": "/composition/modelc_nd_doped", "label": "Nd/O 공치환", "icon": "🧬",
          "sub": "Nd₂O₃-LPSCl · DFT 재채점 중",
          "camp": "nd", "kw": "nd ndo 공치환 neodymium"},
+        # 2026-12-21 — Zn 배터리 (수계 Zn–I₂ · 분리막 바인더 PVDF → PAA · 계산 설계 단계). 공유 보고서 'zn-separator' 의 캠페인 줄.
+        #   배지 (camp) 는 안 단다 — 이 트랙의 결정 · 카드가 아직 없다 (생기면 원장 id 토큰을 정해 단다).
+        {"url": "/zn", "label": "Zn 배터리 (MOF-808 · PAA)", "icon": "💧", "active": "zn",
+         "sub": "수계 Zn–I₂ · 분리막 바인더 PVDF → PAA · 계산 설계 단계 (값 없음)",
+         "kw": "zn zinc 아연 수계 aqueous zn-i2 iodine 요오드 폴리요오드 polyiodide mof-808 paa pvdf 바인더 binder "
+               "분리막 separator orca 채정"},
     ]},
     # ── 문헌 ────────────────────────────────────────────────────────────
     {"id": "nav-lit", "label": "문헌", "items": [

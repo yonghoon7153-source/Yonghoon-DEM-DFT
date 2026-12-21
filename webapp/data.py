@@ -7891,6 +7891,12 @@ COLLAB_REPORTS = (
     {"slug": "cei-nd", "nav_parent": "/composition/modelc_nd_doped", "rel": "db/properties/cei_figs/cei_nd_electronegativity.html",
      "title": "Nd 를 넣으면 무엇이 달라지나", "date": "2026-10-26",
      "track": "CEI · Nd 계면", "note": "Nd 를 넣었을 때 달라지는 것 — 실험 쪽 1저자용 설명 페이지", "earlier": ()},
+    # 2026-12-21 (사용자 '나는 이걸 처음해보는거니까 처음 보는사람도 이해할 수 있게 html 을 만들면 좋겠어 · 예전 Ag2s 같이') —
+    #   Zn 배터리 트랙 (수계 Zn–I₂ · 분리막 바인더 PVDF → PAA) 의 계산 설계 안내. 계산 전이라 숫자는 문헌 값뿐이다.
+    #   캠페인 줄 = /zn (같은 작업에서 새로 단 줄 · nav.py).
+    {"slug": "zn-separator", "nav_parent": "/zn", "rel": "docs/collab/zn_separator_binder_calc_design_2026_12_21.html",
+     "title": "Zn–I₂ 전지 분리막 바인더 (PVDF · PAA) — 계산 설계 안내", "date": "2026-12-21",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "처음 보는 사람용 계산 설계 안내 — 계산 전 · 숫자는 문헌 값만", "earlier": ()},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 

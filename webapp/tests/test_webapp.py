@@ -4585,12 +4585,14 @@ def test_recent_digests_are_on_every_litdb_surface():
     newest = max(p["digested"] for p in ps)
     targets = [p["id"] for p in ps if p["digested"] == newest]
     idx = ""
-    for name in ("INDEX.md", "INDEX_DEM.md"):
+    # 2026-12-21 — litdb 에 세 번째 축 (Zn 배터리 · INDEX_ZN.md · comparison_vs_ours_Zn.md) 이 생겼다.
+    #   Zn 카드는 SE · DEM 표에 안 들어가는 것이 정상이라 (build_index.py 가 축을 섞지 않는다) 그 축 파일도 같이 읽는다.
+    for name in ("INDEX.md", "INDEX_DEM.md", "INDEX_ZN.md"):
         f = _P(D.LITDB) / name
         if f.exists():
             idx += f.read_text(encoding="utf-8", errors="ignore")
     cmp_ = ""
-    for name in ("comparison_vs_ours.md", "comparison_vs_ours_DEM.md"):
+    for name in ("comparison_vs_ours.md", "comparison_vs_ours_DEM.md", "comparison_vs_ours_Zn.md"):
         f = _P(D.LITDB) / name
         if f.exists():
             cmp_ += f.read_text(encoding="utf-8", errors="ignore")
