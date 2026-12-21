@@ -616,7 +616,7 @@
       var y = padT + t * priceH;
       var price = hi - t * (hi - lo);
       parts.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-dasharray="2 3" stroke-width="1"/>');
-      parts.push('<text x="' + (W - padR + 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">' + escapeHtml(fmtInt(price)) + "</text>");
+      parts.push('<text x="' + (W - padR + 5) + '" y="' + (y + 3.5).toFixed(1) + '" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">' + escapeHtml(fmtPrice(price, false)) + "</text>");
     });
 
     var m5Pts = [], m20Pts = [];
@@ -686,7 +686,7 @@
         xhair.setAttribute("x1", x.toFixed(1));
         xhair.setAttribute("x2", x.toFixed(1));
       }
-      readout.textContent = d.d + "  시 " + fmtInt(d.o) + " · 고 " + fmtInt(d.h) + " · 저 " + fmtInt(d.l) + " · 종 " + fmtInt(d.c) + " · 량 " + fmtInt(d.v);
+      readout.textContent = d.d + "  시 " + fmtPrice(d.o, false) + " · 고 " + fmtPrice(d.h, false) + " · 저 " + fmtPrice(d.l, false) + " · 종 " + fmtPrice(d.c, false) + " · 량 " + fmtInt(d.v);
     }
 
     function idxFromClientX(clientX) {
@@ -1070,7 +1070,10 @@
             if (fm.div_yield !== null && fm.div_yield !== undefined) kpiItems.push(["배당률", shortPeriod ? ("배당 (" + shortPeriod + ")") : "연간 배당", Number(fm.div_yield).toFixed(2) + "%"]);
           }
           if (fm.roe !== null && fm.roe !== undefined) kpiItems.push(["ROE", shortPeriod ? ("ROE (" + shortPeriod + ")") : "ROE", Number(fm.roe).toFixed(1) + "%"]);
-          if (fm.debt_ratio !== null && fm.debt_ratio !== undefined) kpiItems.push(["부채비율", shortPeriod ? ("부채 (" + shortPeriod + ")") : "부채비율", Math.round(Number(fm.debt_ratio)) + "%"]);
+          if (fm.debt_ratio !== null && fm.debt_ratio !== undefined) {
+            var drNum = Number(fm.debt_ratio);
+            kpiItems.push(["부채비율", shortPeriod ? ("부채 (" + shortPeriod + ")") : "부채비율", drNum < 0 ? "자본잠식" : (Math.round(drNum) + "%")]);
+          }
 
           if (hasAnn || hasQtr || kpiItems.length) {
             html += '<div class="check-sec fin-stmt-sec" id="drawer-fin-stmt-sec">';
@@ -1097,7 +1100,7 @@
             if (kpiItems.length) {
               html += '<div class="fin-kpi-strip">' + kpiItems.map(function (kv) {
                 var isEmptyVal = kv[2] === "미산출";
-                var isNegVal = (kv[0] === "부채비율" || kv[0] === "ROE" || kv[0] === "EPS") && String(kv[2]).charAt(0) === "-";
+                var isNegVal = (kv[0] === "부채비율" && kv[2] === "자본잠식") || ((kv[0] === "부채비율" || kv[0] === "ROE" || kv[0] === "EPS") && String(kv[2]).charAt(0) === "-");
                 var valCls = isEmptyVal ? " muted" : (isNegVal ? " down" : "");
                 return '<button type="button" class="fin-kpi-chip" data-fin-term="' + escapeHtml(kv[0]) + '">' +
                   '<span>' + escapeHtml(kv[1]) + '</span>' +
@@ -1235,12 +1238,14 @@
             "당기순이익": { title: "당기순이익 (회계상 순이익)", desc: "영업이익에 이자·환율·법인세·영업외손익을 모두 반영한 회계상 최종 순이익입니다.", tip: "실제 현금흐름과는 다를 수 있으며, 파란색(-) 적자 지속 시 영업외 요인도 함께 보세요." },
             "영업이익률": { title: "영업이익률 (영업이익 ÷ 매출액)", desc: "매출 대비 본업에서 남는 이익 비중(%)입니다.", tip: "같은 업종 평균보다 높고 안정적으로 유지될수록 본업 마진과 경쟁력이 높습니다." },
             "ROE": { title: "ROE (자기자본이익률)", desc: "평균 자기자본 대비 당기순이익 비율(%)로 주주 자본의 수익 효율을 보여줍니다.", tip: "업종 특성과 부채 수준을 함께 비교해야 하며, 본 데스크 기본 재무 기준은 5% 이상입니다." },
-            "부채비율": { title: "부채비율 (총부채 ÷ 자기자본)", desc: "자기자본 대비 차입금·매입채무 등 총부채의 비율(%)입니다.", tip: "업종 평균 대비 과도한지 확인하세요. 200% 초과는 부담 주의, 음수(-)는 자본잠식 신호입니다." },
+            "ROA": { title: "ROA (총자산순이익률)", desc: "총자산 대비 당기순이익 비율(%)로 부채를 포함한 전체 자산의 수익 창출 효율을 나타냅니다.", tip: "자기자본 변동이 큰 기업에서 ROE의 보조 지표로 활용하며, 5% 이상을 양호한 수준으로 봅니다." },
+            "부채비율": { title: "부채비율 (총부채 ÷ 자기자본)", desc: "자기자본 대비 차입금·매입채무 등 총부채의 비율(%)입니다.", tip: "업종 평균 대비 과도한지 확인하세요. 200% 초과는 부담 주의, 음수(-) 또는 '자본잠식'은 자기자본 음수 신호입니다." },
             "PER": { title: "PER (주가수익비율)", desc: "현재 주가가 주당순이익(EPS)의 몇 배인지 나타내는 대표적인 상대가치 지표입니다.", tip: "업종 평균·과거 추이와 비교해 주가 수준을 가늠하며, 최근 적자(EPS 음수) 기업은 미산출입니다." },
             "PBR": { title: "PBR (주가순자산비율)", desc: "현재 주가가 주당 장부상 순자산(BPS)의 몇 배인지 나타냅니다.", tip: "장부 가치는 실제 청산가치와 다를 수 있으므로, 1배 미만이라도 ROE·수익성과 함께 판단하세요." },
             "EPS": { title: "EPS (주당순이익)", desc: "최근 결산(또는 직전 4분기 합산) 지배주주 귀속 순이익을 가중평균주식수로 나눈 1주당 이익(" + (IS_US ? "달러 $" : "원") + ")입니다.", tip: "음수(-)면 최근 적자 상태이며, 꾸준히 증가할수록 이익 체력이 개선됨을 뜻합니다." },
             "BPS": { title: "BPS (주당순자산)", desc: "지배주주 지분 순자산을 자기주식 제외 유통주식수로 나눈 1주당 장부상 자산 가치(" + (IS_US ? "달러 $" : "원") + ")입니다.", tip: "현재 주가와 비교해 자산 대비 주가 수준(PBR = 주가 ÷ BPS)을 판단하는 기준이 됩니다." },
             "배당률": { title: "배당수익률", desc: "현재 주가 기준 예상 시가배당률(현재 밸류) 또는 결산기 말 주가 기준 배당수익률(연간 지표)입니다.", tip: "0.00%는 무배당이거나 소수점 반올림으로 0%에 가까운 경우이며, 배당 지속성을 함께 보세요." },
+            "배당수익률": { title: "배당수익률", desc: "현재 주가 기준 예상 시가배당률(현재 밸류) 또는 결산기 말 주가 기준 배당수익률(연간 지표)입니다.", tip: "0.00%는 무배당이거나 소수점 반올림으로 0%에 가까운 경우이며, 배당 지속성을 함께 보세요." },
             "외인비율": { title: "외국인 지분율", desc: "전체 상장주식 중 외국인 투자자가 보유한 비중(%)입니다.", tip: "외국인 수급이 중요한 대형·주도주에서 보유 비중 추이를 참고합니다." },
           };
 
@@ -1261,7 +1266,9 @@
           }
 
           if (glossBtn && glossPanel) {
-            var termOrder = ["매출액", "영업이익", "당기순이익", "영업이익률", "ROE", "부채비율", "PER", "PBR", "EPS", "BPS", "배당률", "외인비율"];
+            var termOrder = IS_US
+              ? ["매출액", "영업이익", "당기순이익", "영업이익률", "ROE", "ROA", "부채비율", "PER", "PBR", "배당률"]
+              : ["매출액", "영업이익", "당기순이익", "영업이익률", "ROE", "ROA", "부채비율", "PER", "PBR", "EPS", "BPS", "배당률", "외인비율"];
             glossPanel.innerHTML = termOrder.map(function (k) {
               var g = FIN_TERM_GUIDE[k];
               return '<div class="fin-gloss-item"><b>' + escapeHtml(g.title) + "</b><span>" + escapeHtml(g.desc) + " " + escapeHtml(g.tip) + "</span></div>";
@@ -1293,9 +1300,11 @@
             ["당기순이익", "당기순이익", "int", true],
             ["영업이익률", "영업이익률", "pct", true],
             ["ROE", "ROE", "pct", true],
+            ["ROA", "ROA", "pct", true],
             ["부채비율", "부채비율", "pct", true],
             ["PER", "PER", "mul", false],
             ["PBR", "PBR", "mul", false],
+            ["배당수익률", "배당률", "pct", false],
           ];
           function fmtFinCell(val, kind) {
             if (val === null || val === undefined || isNaN(val)) return '<span class="muted">—</span>';
@@ -1858,11 +1867,15 @@
     lastDrawerCode = null;
   }
 
-  /* ── 핫이슈 클릭 → 날짜 일치 브리핑 + 미검수 정직 표기 드로어 (P0-6, UI 4) ── */
+  /* ── 핫이슈 클릭 → 날짜·세대 일치 브리핑 + 미검수 정직 표기 드로어 (P0-6, P0-G, UI 4) ── */
   var briefingCache = {};
   function getBriefingUrl() {
     var root = document.getElementById("comic-root");
-    return (root && root.getAttribute("data-briefing-url")) || (API_PREFIX + "/briefing.json");
+    var base = (root && root.getAttribute("data-briefing-url")) || (API_PREFIX + "/briefing.json");
+    if (!IS_STATIC && base.indexOf("r=") < 0 && isStrictReleaseTag(state.releaseTag)) {
+      base += (base.indexOf("?") >= 0 ? "&" : "?") + "r=" + encodeURIComponent(state.releaseTag);
+    }
+    return base;
   }
 
   function ensureBriefing() {
@@ -2024,6 +2037,7 @@
     }
 
     var q = state.search.trim().toLowerCase();
+    var qCanon = q.replace(/[\s\-_/]+/g, ".");
     return rows.filter(function (x) {
       if (state.onlyEligible && state.tab === "all" && !x.is_corp_eligible) return false;
       if (state.onlyConfirmed && !x.is_confirmed) return false;
@@ -2033,8 +2047,10 @@
       if (state.minRebound > 0 && Number(x.rebound_score || 0) < state.minRebound) return false;
       if (state.minFin > 0 && Number(x.fin_score || 0) < state.minFin) return false;
       if (q) {
-        var hay = (x.name + " " + (x.name_en || "") + " " + x.code + " " + (x.sector || "") + " " + (x.products || "")).toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
+        var codeLow = String(x.code || "").toLowerCase();
+        var rcLow = String(x.reuters_code || "").toLowerCase();
+        var hay = (x.name + " " + (x.name_en || "") + " " + codeLow + " " + rcLow + " " + (x.sector || "") + " " + (x.products || "")).toLowerCase();
+        if (hay.indexOf(q) < 0 && codeLow.indexOf(qCanon) < 0) return false;
       }
       return true;
     });
@@ -2873,10 +2889,13 @@
           return '<li><button type="button" data-href="' + escapeHtml(it.href) + '"><span><b>' + escapeHtml(it.title) + '</b> <span class="muted" style="font-size:12px;">' + escapeHtml(it.sub) + '</span></span><span class="tag-pill tag-mkt">' + escapeHtml(it.kind) + "</span></button></li>";
         }).join("");
       } else {
+        var qCanon = q.replace(/[\s\-_/]+/g, ".");
         var hits = [];
         (state.allStocks || []).forEach(function (st) {
           if (hits.length >= 16) return;
-          if (st.name.toLowerCase().indexOf(q) >= 0 || (st.name_en || "").toLowerCase().indexOf(q) >= 0 || st.code.toLowerCase().indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0 || (st.products || "").toLowerCase().indexOf(q) >= 0) {
+          var cLow = String(st.code || "").toLowerCase();
+          var rLow = String(st.reuters_code || "").toLowerCase();
+          if (st.name.toLowerCase().indexOf(q) >= 0 || (st.name_en || "").toLowerCase().indexOf(q) >= 0 || cLow.indexOf(q) >= 0 || cLow.indexOf(qCanon) >= 0 || rLow.indexOf(q) >= 0 || (st.sector || "").toLowerCase().indexOf(q) >= 0 || (st.products || "").toLowerCase().indexOf(q) >= 0) {
             hits.push(st);
           }
         });
@@ -3110,6 +3129,8 @@
     if (updEl && macro.updated_at) updEl.textContent = macro.updated_at;
 
     macro.indices.forEach(function (idx) {
+      // P1-02: Preserve last valid static/live readout on partial upstream null failure
+      if (!idx || idx.close === null || idx.close === undefined || isNaN(Number(idx.close))) return;
       var valStr = fmtMacroNum(idx.close, idx.unit, false);
       var miniValStr = fmtMacroNum(idx.close, idx.unit, true);
       var chgStr = fmtPct(idx.change_pct, true, 2);
@@ -3133,11 +3154,17 @@
         var oEl = box.querySelector("[data-live-obs]");
         if (cEl) cEl.textContent = valStr;
         if (chEl) { chEl.textContent = chgStr; applyDirectionClass(chEl, idx.change_pct); }
-        if (sEl && idx.session) sEl.textContent = idx.session;
-        if (oEl && idx.observed_at) oEl.textContent = idx.observed_at;
+        if (sEl && idx.session !== undefined && idx.session !== null) {
+          sEl.textContent = idx.session;
+          sEl.hidden = !String(idx.session).trim();
+        }
+        if (oEl && idx.observed_at !== undefined && idx.observed_at !== null) {
+          oEl.textContent = idx.observed_at;
+          oEl.hidden = !String(idx.observed_at).trim();
+        }
       }
 
-      // 3) Home global 4-col mini cards
+      // 3) Home global 4-col mini cards + US hero summary cells (VIX/US10Y/DXY)
       var mini = document.querySelector('[data-live-mini="' + idx.id + '"]');
       if (mini) {
         var mcEl = mini.querySelector("[data-live-close]");
@@ -3146,8 +3173,23 @@
         var moEl = mini.querySelector("[data-live-obs]");
         if (mcEl) mcEl.textContent = miniValStr;
         if (mchEl) { mchEl.textContent = chgStr; applyDirectionClass(mchEl, idx.change_pct); }
-        if (msEl && idx.session) msEl.textContent = idx.session;
-        if (moEl && idx.observed_at) moEl.textContent = idx.observed_at;
+        if (msEl && idx.session !== undefined && idx.session !== null) {
+          msEl.textContent = idx.session;
+          msEl.hidden = !String(idx.session).trim();
+        }
+        if (moEl && idx.observed_at !== undefined && idx.observed_at !== null) {
+          moEl.textContent = idx.observed_at;
+          moEl.hidden = !String(idx.observed_at).trim();
+        }
+      }
+      var sumEl = document.querySelector('[data-live-summary="' + idx.id + '"]');
+      if (sumEl) {
+        sumEl.textContent = idx.unit === "%" ? (Number(idx.close).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%") : Number(idx.close).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (idx.id === "VIX" && idx.change_pct !== null && idx.change_pct !== undefined) {
+          sumEl.classList.remove("up", "down");
+          if (Number(idx.change_pct) < 0) sumEl.classList.add("up");
+          else if (Number(idx.change_pct) > 0) sumEl.classList.add("down");
+        }
       }
     });
 
@@ -3231,6 +3273,28 @@
         if (fPers) { fPers.textContent = fmtEok(b.personal_eok); applyDirectionClass(fPers, b.personal_eok); }
       }
     });
+
+    // P1-04: Live-update CNN Fear & Greed strip on US home dashboard when valid score is present
+    var fg = macro.fear_greed;
+    var fgBox = document.querySelector("[data-us-fg]");
+    if (fgBox && fg && fg.score !== null && fg.score !== undefined && isFinite(Number(fg.score))) {
+      var sVal = Number(fg.score);
+      var elSc = fgBox.querySelector("[data-fg-score]");
+      var elPr = fgBox.querySelector("[data-fg-prev]");
+      var elWk = fgBox.querySelector("[data-fg-week]");
+      if (elSc) {
+        elSc.textContent = Math.round(sVal) + (fg.rating_ko ? (" " + fg.rating_ko) : "");
+        elSc.classList.remove("up", "down");
+        if (sVal >= 55) elSc.classList.add("up");
+        else if (sVal <= 45) elSc.classList.add("down");
+      }
+      if (elPr && fg.previous_close !== null && fg.previous_close !== undefined && isFinite(Number(fg.previous_close))) {
+        elPr.textContent = Math.round(Number(fg.previous_close)) + "점";
+      }
+      if (elWk && fg.previous_1_week !== null && fg.previous_1_week !== undefined && isFinite(Number(fg.previous_1_week))) {
+        elWk.textContent = Math.round(Number(fg.previous_1_week)) + "점";
+      }
+    }
   }
 
   function runPublicRefresh(manual) {
@@ -3354,10 +3418,12 @@
         })()
       : Promise.resolve(null);
 
-    // 3) Traffic-driven visitor sensor: ping /api/refresh-signal (server enforces 30-min cooldown)
-    var pSignal = fetch("/api/refresh-signal", { method: "POST" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; });
+    // 3) Traffic-driven visitor sensor: ping /api/refresh-signal ONLY on KR pages (P1-03: US visits must not trigger KR batch)
+    var pSignal = IS_US
+      ? Promise.resolve(null)
+      : fetch("/api/refresh-signal", { method: "POST" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
 
     Promise.all([pMacro, pSnap, pSignal]).then(function (res) {
       if (!manual || !btn) return;

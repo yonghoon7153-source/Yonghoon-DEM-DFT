@@ -135,7 +135,8 @@ def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
             except Exception:
                 dt_kst = None
     if dt_kst is not None:
-        if dt_kst > ref_now + timedelta(minutes=15):
+        # P1-13: Strict future-timestamp cap aligned with freeze.py (tolerance_minutes=0)
+        if dt_kst > ref_now:
             dt_kst = ref_now
         return dt_kst.strftime("%Y-%m-%d %H:%M")
     return raw[:16]
@@ -327,37 +328,44 @@ def _build_us_hot_topics(news: list[dict[str, Any]], videos: list[dict[str, Any]
     return hot
 
 
-def collect_us_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str, Any]:
+def _build_us_market_flow(snapshot: dict[str, Any] | None) -> dict[str, Any]:
     now_kst = datetime.now(KST)
+    macro = (snapshot or {}).get("macro") or {}
+    as_of = ((snapshot or {}).get("meta") or {}).get("as_of_date", now_kst.strftime("%Y-%m-%d"))
+    return {
+        "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
+        "as_of_date": as_of,
+        "updated_at": macro.get("updated_at", ""),
+        "indices": [
+            {
+                "id": i.get("id"),
+                "name": i.get("name"),
+                "close": i.get("close"),
+                "change_pct": i.get("change_pct"),
+                "trade_date": i.get("trade_date", ""),
+                "observed_at": i.get("observed_at", ""),
+                "session": i.get("session", ""),
+            }
+            for i in (macro.get("indices") or [])
+        ],
+        "breadth": macro.get("breadth") or {},
+        "fear_greed": macro.get("fear_greed") or {},
+    }
+
+
+def collect_us_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str, Any]:
     news = fetch_us_market_news(max_items=30)
     videos = fetch_us_youtube_videos(max_per_channel=4, max_total=18)
+    # P1-13: Record generated_at AFTER RSS collection finishes so fresh articles are never > generated_at
+    now_kst = datetime.now(KST)
     hot_topics = _build_us_hot_topics(news, videos)
-    macro = (snapshot or {}).get("macro") or {}
     as_of = ((snapshot or {}).get("meta") or {}).get("as_of_date", now_kst.strftime("%Y-%m-%d"))
     return {
         "date": now_kst.strftime("%Y-%m-%d"),
         "as_of_date": as_of,
         "generated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "market_line": _format_us_market_line(snapshot),
-        "market_flow": {
-            "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
-            "as_of_date": as_of,
-            "updated_at": macro.get("updated_at", ""),
-            "indices": [
-                {
-                    "id": i.get("id"),
-                    "name": i.get("name"),
-                    "close": i.get("close"),
-                    "change_pct": i.get("change_pct"),
-                    "trade_date": i.get("trade_date", ""),
-                    "observed_at": i.get("observed_at", ""),
-                    "session": i.get("session", ""),
-                }
-                for i in (macro.get("indices") or [])
-            ],
-            "breadth": macro.get("breadth") or {},
-            "fear_greed": macro.get("fear_greed") or {},
-        },
+        "market_flow": _build_us_market_flow(snapshot),
         "hot_topics": hot_topics,
         "news": news,
         "youtube": videos,

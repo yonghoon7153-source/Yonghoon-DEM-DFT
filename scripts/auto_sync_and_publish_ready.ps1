@@ -83,6 +83,17 @@ function Get-UsActiveReleaseDir {
   return (Join-Path $Root "data\us\latest")
 }
 
+function Get-UsActiveRunId {
+  $ptrPath = Join-Path $Root "data\us\current_release.json"
+  if (Test-Path $ptrPath -PathType Leaf) {
+    try {
+      $ptr = Get-Content -Path $ptrPath -Raw -Encoding UTF8 | ConvertFrom-Json
+      if ($null -ne $ptr.run_id) { return [int]$ptr.run_id }
+    } catch {}
+  }
+  return 0
+}
+
 function Load-State {
   $def = [pscustomobject]@{
     synced_fingerprint = ""
@@ -95,10 +106,15 @@ function Load-State {
     us_synced_date = ""
     us_published_fingerprint = ""
     us_published_date = ""
+    us_published_run_id = 0
     us_refresh_date = ""
+    us_daily_published_date = ""
+    us_promoted_briefing_sha = ""
+    publish_pending = $false
     stale_macro_date = ""
     stale_macro_attempts = 0
     stale_macro_last_epoch = 0
+    stale_macro_last_failed = $false
     close_refresh_date = ""
     close_refresh_at = ""
     close_published_date = ""
@@ -317,7 +333,7 @@ try {
           $usReadyValid = $true
           if ($usDateStr -eq $todayStr) {
             $uActiveBrief = Join-Path (Get-UsActiveReleaseDir) "briefing.json"
-            if ((Test-BriefingAudited $uBriefP $todayStr) -and -not (Test-BriefingAudited $uActiveBrief $todayStr)) {
+            if ((Test-BriefingAudited $uBriefP $todayStr) -and ((-not (Test-BriefingAudited $uActiveBrief $todayStr)) -or ($st.us_promoted_briefing_sha -ne $uActB))) {
               $needUsPromoteBriefing = $true
             }
           }
@@ -328,12 +344,18 @@ try {
 
   $isUsCloseDay = ($now.DayOfWeek -ge [DayOfWeek]::Tuesday -and $now.DayOfWeek -le [DayOfWeek]::Saturday)
   $needUsDailyRefresh = $isUsCloseDay -and ($hhmm -ge 730) -and ($st.us_refresh_date -ne $todayStr)
+  $needUsDailyPublishPending = $isUsCloseDay -and ($hhmm -ge 730) -and ($st.us_refresh_date -eq $todayStr) -and ($st.us_daily_published_date -ne $todayStr)
+  $usActiveRunId = Get-UsActiveRunId
+  $needUsRunPublish = ($usActiveRunId -gt 0) -and ($usActiveRunId -ne [int]$st.us_published_run_id)
+  $needRetryPublish = [bool]$st.publish_pending
   $needUsSync = $usReadyValid -and ($Force -or ($st.us_synced_fingerprint -ne $usFp))
-  $needUsPublish = ($usReadyValid -and ($Force -or ($st.us_published_fingerprint -ne $usFp))) -or $needUsPromoteBriefing -or $needUsDailyRefresh
+  # P0-09 & P0-F: Never include $needUsDailyRefresh in $needUsContentPublish; ALWAYS retry unpublished US run_id or prior failed publish!
+  $needUsContentPublish = ($usReadyValid -and ($Force -or ($st.us_published_fingerprint -ne $usFp))) -or $needUsPromoteBriefing -or $needUsDailyPublishPending -or $needUsRunPublish
 
   $attemptsToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_attempts } else { 0 }
   $minsSinceStale = if ($st.stale_macro_last_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.stale_macro_last_epoch) / 60) } else { 999 }
   $isStaleOpening = Test-StaleOpeningSnapshot
+  $staleLastFailedToday = ($st.stale_macro_date -eq $todayStr) -and [bool]$st.stale_macro_last_failed
   $needStaleMacroRefresh = $isStaleOpening -and ($Force -or ($attemptsToday -lt 2 -and $minsSinceStale -ge 15))
 
   $needCloseRefresh = $isWeekday -and ($hhmm -ge 1545) -and ($st.close_refresh_date -ne $todayStr)
@@ -342,8 +364,8 @@ try {
   $needUnpushedPush = ($unpushedCount -gt 0)
 
   $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
-  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush -or $needUsPublish
-  $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh
+  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush -or $needUsContentPublish -or $needRetryPublish
+  $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh -or $needUsDailyRefresh
 
   if (-not $needSync -and -not $needUsSync -and -not $needPublish) {
     exit 0
@@ -358,14 +380,20 @@ try {
 
   $hadError = $false
   $usRefreshSucceeded = $false
+  $usLockedWait = $false
 
   # ── 미장(US) 독립 데이터 갱신·검수 브리핑 승격 (국장과 독립 락으로 병렬 안전 실행) ──
   if ($needUsDailyRefresh -or $needUsPromoteBriefing) {
-    $usFastArg = if ($needUsDailyRefresh) { @() } else { @("-Fast") }
-    Write-AutoLog "INFO" "미장 배치 실행: scripts\run_us_daily.ps1 $($usFastArg -join ' ')"
+    $usModeLabel = if ($needUsDailyRefresh) { "" } else { " -Fast" }
+    Write-AutoLog "INFO" "미장 배치 실행: scripts\run_us_daily.ps1$usModeLabel"
     $usExit = 1
     try {
-      & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_us_daily.ps1") @usFastArg
+      # P0-F: PowerShell 5.1 단일 원소 배열 문자열 풀림(@usFastArg -> '-' 'F' 'a' 's' 't') 방지를 위해 분기 직접 호출
+      if ($needUsDailyRefresh) {
+        & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_us_daily.ps1")
+      } else {
+        & powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_us_daily.ps1") -Fast
+      }
       $usExit = $LASTEXITCODE
     } catch {
       Write-AutoLog "ERROR" "run_us_daily.ps1 예외: $($_.Exception.Message)"
@@ -374,9 +402,13 @@ try {
     if ($usExit -eq 0) {
       $usRefreshSucceeded = $true
       if ($needUsDailyRefresh) { $st.us_refresh_date = $todayStr }
+      if ($needUsPromoteBriefing -and $uActB) { $st.us_promoted_briefing_sha = $uActB }
       Save-State $st
       Write-AutoLog "OK" "미장 배치 완료"
-    } elseif ($usExit -ne 2) {
+    } elseif ($usExit -eq 2) {
+      $usLockedWait = $true
+      Write-AutoLog "WAIT" "다른 미장 배치 실행 중(exit 2) — 구버전 오배포 없이 다음 주기에 재시도"
+    } else {
       $hadError = $true
       Write-AutoLog "ERROR" "run_us_daily.ps1 실패 (exit $usExit) — 다음 주기에 자동 재시도"
     }
@@ -402,6 +434,7 @@ try {
   }
 
   $refreshSucceeded = $false
+  $krMacroRefreshed = $false
   # Full incremental run_daily for opening-second zero snapshot OR after-close official closing snapshot
   if ($needStaleMacroRefresh -or $needCloseRefresh) {
     $reason = if ($needCloseRefresh) { "평일 장 마감(15:45+) 공식 종가·수급 확정 재수집" } else { "09:00 개장 직후 미집계(0억/등락 0) 스냅샷 자동 재수집" }
@@ -419,10 +452,13 @@ try {
       exit 0
     } elseif ($runExit -eq 0) {
       $refreshSucceeded = $true
+      $krMacroRefreshed = $true
       if ($needStaleMacroRefresh) {
         $st.stale_macro_date = $todayStr
         $st.stale_macro_attempts = $attemptsToday + 1
         $st.stale_macro_last_epoch = $nowEpoch
+        $st.stale_macro_last_failed = $false
+        $staleLastFailedToday = $false
       }
       if ($needCloseRefresh) {
         $st.close_refresh_date = $todayStr
@@ -436,6 +472,8 @@ try {
         $st.stale_macro_date = $todayStr
         $st.stale_macro_attempts = $attemptsToday + 1
         $st.stale_macro_last_epoch = $nowEpoch
+        $st.stale_macro_last_failed = $true
+        $staleLastFailedToday = $true
       }
       $st.last_error = "run_daily failed (exit $runExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
       Save-State $st
@@ -490,13 +528,27 @@ try {
     }
   }
 
-  # run_daily가 실패했을 때는 기존 구버전을 마감 확정본으로 오배포하지 않도록 중단 (별도 미전송/만화 배포 조건만 있으면 유지)
-  $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or ($needContentPublish -and (-not $needPromoteBriefing) -and (-not $needUsPromoteBriefing))
+  # P0-F: run_daily / run_us_daily 실패·락 대기·스테일 재시도 쿨다운 중에는 통합 배포(KR+US 공용 freeze/git add -A)를 전면 보류
+  # KR -Fast(브리핑 승격) 성공만으로는 스테일 매크로가 해소되지 않으므로 $krMacroRefreshed 및 실제 Test-StaleOpeningSnapshot으로 별도 판정!
+  $usBlocked = ($needUsDailyRefresh -or $needUsPromoteBriefing) -and (-not $usRefreshSucceeded)
+  $stillStaleOpening = if ($krMacroRefreshed) { Test-StaleOpeningSnapshot } else { $isStaleOpening }
+  $krStalePending = $stillStaleOpening -and (-not $krMacroRefreshed) -and (($attemptsToday -lt 2) -or $staleLastFailedToday)
+  $krBlocked = (($needPromoteBriefing -or $needCloseRefresh -or $needStaleMacroRefresh) -and (-not $refreshSucceeded)) -or $krStalePending
+  $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish
+  $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $nonUsContentPublish -or $needUsContentPublish
+  if ($usBlocked -or $usLockedWait -or $krBlocked) {
+    if ($shouldPublishNow) {
+      Write-AutoLog "WAIT" "갱신 미완료/락 대기 상태(usBlocked=$usBlocked usLocked=$usLockedWait krBlocked=$krBlocked) — 구버전 오배포 차단을 위해 통합 배포 보류"
+    }
+    $shouldPublishNow = $false
+  }
   if ($shouldPublishNow) {
     $msg = if ($needCloseRefresh -and $refreshSucceeded) {
       "deploy(todaykospi): market close snapshot ($todayStr)"
     } elseif ($needStaleMacroRefresh -and $refreshSucceeded) {
       "deploy(todaykospi): intraday market refresh & daily comic ($dateStr rev $rev)"
+    } elseif ($usRefreshSucceeded -and (-not $refreshSucceeded)) {
+      "deploy(todaykospi): US market briefing & comic ($todayStr)"
     } else {
       "deploy(todaykospi): daily comic & briefing ($dateStr rev $rev)"
     }
@@ -510,23 +562,37 @@ try {
       $pubExit = 1
     }
     if ($pubExit -eq 0) {
-      if ($readyValid) {
+      if ($readyValid -and (-not $krBlocked)) {
         $st.published_fingerprint = $fp
         $st.published_date = $dateStr
       }
-      if ($usReadyValid) {
+      if ($usReadyValid -and (-not $usBlocked)) {
         $st.us_published_fingerprint = $usFp
         $st.us_published_date = $usDateStr
+      }
+      if (($st.us_refresh_date -eq $todayStr) -and (-not $usBlocked)) {
+        $st.us_daily_published_date = $todayStr
+      }
+      # P0-F: Read actually published US run_id from the frozen dist/ artifact (not mutable current_release.json)
+      if (-not $usBlocked) {
+        try {
+          $uDistRel = Join-Path $Root "webapp\dist\api\us\release.json"
+          if (Test-Path $uDistRel -PathType Leaf) {
+            $st.us_published_run_id = [int](Get-Content $uDistRel -Raw -Encoding UTF8 | ConvertFrom-Json).run_id
+          }
+        } catch {}
       }
       if (($st.close_refresh_date -eq $todayStr) -and ($needCloseRefresh -or $needClosePublish)) {
         $st.close_published_date = $todayStr
       }
+      $st.publish_pending = $false
       $st.published_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
       if (-not $hadError) { $st.last_error = "" }
       Save-State $st
       Write-AutoLog "OK" "todaykospi 배포 완료 ($dateStr rev=$rev)"
     } else {
       $hadError = $true
+      $st.publish_pending = $true
       $st.last_error = "publish_todaykospi failed (exit $pubExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
       Save-State $st
       Write-AutoLog "ERROR" "todaykospi 배포 실패 (exit $pubExit) — 다음 주기에 자동 재시도"

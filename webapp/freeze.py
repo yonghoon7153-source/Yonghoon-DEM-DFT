@@ -9,7 +9,10 @@
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
+import math
+import os
 import re
 import shutil
 import subprocess
@@ -32,7 +35,7 @@ from krx_desk.config import COMICS_DIR, LATEST_DIR  # noqa: E402
 from us_desk.config import COMICS_DIR as US_COMICS_DIR  # noqa: E402
 
 DIST = HERE / "dist"
-STAGING = HERE / ".dist_staging"
+STAGING = HERE / f".dist_staging_{os.getpid()}"
 STATIC = HERE / "static"
 
 ROUTES = {
@@ -120,7 +123,51 @@ def _git_head_sha() -> str:
         return ""
 
 
+@contextmanager
+def _freeze_file_lock(timeout_sec: float = 60.0):
+    """P1-L: 직접 실행되는 freeze / --freeze 호출 간 dist/ 교체 경합을 막는 크로스-프로세스 파일 락."""
+    lock_path = HERE / ".freeze.lock"
+    fh = open(lock_path, "a+b")
+    acquired = False
+    deadline = time.monotonic() + timeout_sec
+    try:
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True
+                break
+            except OSError:
+                if time.monotonic() >= deadline:
+                    raise SystemExit("정적 빌드 실패: 다른 freeze 빌드가 60초 이상 진행 중입니다 (.freeze.lock)")
+                time.sleep(0.25)
+        yield
+    finally:
+        if acquired:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        fh.close()
+
+
 def build_dist() -> Path:
+    with _freeze_file_lock():
+        return _build_dist_unlocked()
+
+
+def _build_dist_unlocked() -> Path:
     A.app.config["STATIC_FREEZE"] = True
     try:
         # Codex 6.3 R11/R12/R15 P0-1: When external pointer is absent, block build during active promotion
@@ -303,50 +350,160 @@ def build_dist() -> Path:
                         (dst_comics / item.name).mkdir(parents=True, exist_ok=True)
                         shutil.copy2(src_img, dst_comics / item.name / ext)
 
-        # ── US Market Desk (/us/* + /api/us/* + 64 shards + /us/comics/*) ──
-        for us_route, us_rel_out in US_ROUTES.items():
-            r_us = client.get(us_route)
-            if r_us.status_code != 200:
-                raise SystemExit(f"{us_route} -> HTTP {r_us.status_code}")
-            out_p = STAGING / us_rel_out
-            out_p.parent.mkdir(parents=True, exist_ok=True)
-            out_p.write_bytes(r_us.data)
-
-        us_api_dir = api_dir / "us"
-        us_api_dir.mkdir(parents=True, exist_ok=True)
-        for name in API_EXPORTS:
-            r_uapi = client.get(f"/api/us/{name}")
-            if r_uapi.status_code != 200:
-                raise SystemExit(f"/api/us/{name} -> HTTP {r_uapi.status_code}")
-            (us_api_dir / name).write_bytes(r_uapi.data)
-
+        # ── US Market Desk (/us/* + /api/us/* + STRICT manifest/64-shard/precision/pinning validation + /us/comics/*) ──
+        us_has_rel = UC.has_release_artifacts()
         us_rel_dir = UC.active_release_dir()
-        us_src_details = us_rel_dir / "details"
-        us_dst_details = us_api_dir / "details"
-        us_dst_details.mkdir(parents=True, exist_ok=True)
-        if us_src_details.is_dir():
-            for b_idx in range(64):
-                bname = f"{b_idx:02d}.json"
-                sf = us_src_details / bname
-                if sf.exists():
-                    shutil.copy2(sf, us_dst_details / bname)
+        if us_has_rel:
+            if (UC.DATA_DIR / ".release_promoting").exists():
+                raise SystemExit("정적 빌드 실패: 미장 릴리스 승격 진행 중(.release_promoting)으로 빌드 중단")
+            ok_uman, us_man_rid, us_man_msg = UC.verify_release_manifest(us_rel_dir, check_hashes=True)
+            if not ok_uman:
+                raise SystemExit(f"정적 빌드 실패: 미장 릴리스 매니페스트/SHA-256 무결성 검증 실패 ({us_man_msg})")
+            us_snap_strict = UC.load_snapshot(rel_dir=us_rel_dir)
+            us_smeta = us_snap_strict.get("meta") or {}
+            us_exp_rid = us_smeta.get("run_id")
+            us_exp_tag = us_smeta.get("release_tag")
+            if us_man_rid is not None and us_exp_rid != us_man_rid:
+                raise SystemExit(f"정적 빌드 실패: 미장 매니페스트 세대({us_man_rid}) != 스냅샷 세대({us_exp_rid})")
+            if not isinstance(us_exp_tag, str) or not us_exp_tag or us_exp_tag != us_exp_tag.strip() or not UC._REL_TAG_RE.match(us_exp_tag):
+                raise SystemExit(f"정적 빌드 실패: 미장 snapshot.meta.release_tag 오류 ({us_exp_tag!r})")
+            us_exp_analyzed = int(us_smeta.get("analyzed_count") or 0)
+            if us_exp_analyzed <= 0:
+                raise SystemExit(f"정적 빌드 실패: 미장 analyzed_count 비정상 ({us_exp_analyzed})")
 
-        us_brief_meta = UC.load_briefing() or {}
-        us_archive = us_brief_meta.get("archive") or []
-        us_brief_dir = us_api_dir / "briefing"
-        us_brief_dir.mkdir(exist_ok=True)
-        for ar in us_archive:
-            dt = str(ar.get("date", "")).strip()
-            if not re.match(r"^\d{4}-\d{2}-\d{2}$", dt):
-                continue
-            r_uh = client.get(f"/us/comic/{dt}/")
-            if r_uh.status_code == 200:
-                dp = STAGING / "us" / "comic" / dt
-                dp.mkdir(parents=True, exist_ok=True)
-                (dp / "index.html").write_bytes(r_uh.data)
-            r_uj = client.get(f"/api/us/briefing/{dt}.json")
-            if r_uj.status_code == 200:
-                (us_brief_dir / f"{dt}.json").write_bytes(r_uj.data)
+        # P0-G: Pin ONE immutable US release directory across ALL Flask HTML + API exports + shard validations!
+        with UC.pin_release_dir(us_rel_dir):
+            for us_route, us_rel_out in US_ROUTES.items():
+                r_us = client.get(us_route)
+                if r_us.status_code != 200:
+                    raise SystemExit(f"{us_route} -> HTTP {r_us.status_code}")
+                out_p = STAGING / us_rel_out
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_bytes(r_us.data)
+
+            us_api_dir = api_dir / "us"
+            us_api_dir.mkdir(parents=True, exist_ok=True)
+            for name in API_EXPORTS:
+                r_uapi = client.get(f"/api/us/{name}")
+                if r_uapi.status_code != 200:
+                    raise SystemExit(f"/api/us/{name} -> HTTP {r_uapi.status_code}")
+                if name == "release.json" and us_has_rel:
+                    u_rel_obj = json.loads(r_uapi.data.decode("utf-8"))
+                    if u_rel_obj.get("run_id") != us_exp_rid:
+                        raise SystemExit(
+                            f"정적 빌드 실패: 미장 release.json run_id({u_rel_obj.get('run_id')}) != snapshot({us_exp_rid})"
+                        )
+                    base_sha = _git_head_sha()
+                    if base_sha:
+                        u_rel_obj["base_commit"] = base_sha
+                    (us_api_dir / name).write_bytes(
+                        (json.dumps(u_rel_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                    )
+                else:
+                    (us_api_dir / name).write_bytes(r_uapi.data)
+
+            us_src_details = us_rel_dir / "details"
+            us_dst_details = us_api_dir / "details"
+            us_dst_details.mkdir(parents=True, exist_ok=True)
+            if us_has_rel:
+                if not us_src_details.is_dir():
+                    raise SystemExit(f"정적 빌드 실패: 미장 상세 샤드 디렉터리 없음 ({us_src_details})")
+                us_st_payload = json.loads((us_api_dir / "stocks.json").read_text(encoding="utf-8"))
+                if us_st_payload.get("release_tag") != us_exp_tag:
+                    raise SystemExit(f"정적 빌드 실패: 미장 stocks.json 세대 태그 불일치 ({us_st_payload.get('release_tag')!r} != {us_exp_tag!r})")
+                us_st_items = us_st_payload.get("items")
+                if not isinstance(us_st_items, list) or len(us_st_items) != us_exp_analyzed or us_st_payload.get("count") != us_exp_analyzed:
+                    raise SystemExit(f"정적 빌드 실패: 미장 stocks.json 종목 수 불일치 ({len(us_st_items) if isinstance(us_st_items, list) else -1} != {us_exp_analyzed})")
+                us_idx_close: dict[str, float] = {}
+                for it in us_st_items:
+                    cd_u = it.get("code") if isinstance(it, dict) else None
+                    cl_u = it.get("close") if isinstance(it, dict) else None
+                    if not isinstance(cd_u, str) or not cd_u or cd_u != cd_u.strip() or cd_u in us_idx_close:
+                        raise SystemExit(f"정적 빌드 실패: 미장 stocks.json 코드 누락/공백/중복 ({cd_u!r})")
+                    if cl_u is None or not math.isfinite(float(cl_u)) or float(cl_u) <= 0:
+                        raise SystemExit(f"정적 빌드 실패: 미장 stocks.json 종가 비정상 ({cd_u}: {cl_u!r})")
+                    us_idx_close[cd_u] = float(cl_u)
+                us_exp_codes = set(us_idx_close.keys())
+
+                us_feat_payload = json.loads((us_api_dir / "featured_details.json").read_text(encoding="utf-8"))
+                if not isinstance(us_feat_payload, dict):
+                    raise SystemExit("정적 빌드 실패: 미장 featured_details.json 형식 오류")
+                for fc_u, fo_u in us_feat_payload.items():
+                    if not isinstance(fo_u, dict):
+                        raise SystemExit(f"정적 빌드 실패: 미장 featured_details({fc_u}) 객체 비정상")
+                    ft_u = fo_u.get("release_tag")
+                    if ft_u != us_exp_tag:
+                        raise SystemExit(f"정적 빌드 실패: 미장 featured_details({fc_u}) 세대 태그 불일치 ({ft_u!r} != {us_exp_tag!r})")
+
+                us_shard_codes: set[str] = set()
+                for b_idx in range(64):
+                    bkey = f"{b_idx:02d}"
+                    bname = f"{bkey}.json"
+                    sf = us_src_details / bname
+                    if not sf.exists():
+                        raise SystemExit(f"정적 빌드 실패: 미장 필수 상세 샤드 누락 details/{bname}")
+                    shutil.copy2(sf, us_dst_details / bname)
+                    sdata_u = json.loads(sf.read_text(encoding="utf-8"))
+                    if not isinstance(sdata_u, dict):
+                        raise SystemExit(f"정적 빌드 실패: 미장 샤드 형식 오류 details/{bname}")
+                    for ck_u, dv_u in sdata_u.items():
+                        if _detail_bucket(str(ck_u)) != bkey:
+                            raise SystemExit(f"정적 빌드 실패: 미장 샤드 버킷 불일치 code={ck_u} actual={bkey}")
+                        if not isinstance(dv_u, dict):
+                            raise SystemExit(f"정적 빌드 실패: 미장 샤드({bname}/{ck_u}) 상세 객체 null/비정상")
+                        if dv_u.get("code") and str(dv_u["code"]) != str(ck_u):
+                            raise SystemExit(f"정적 빌드 실패: 미장 샤드 코드 불일치 key={ck_u} body={dv_u.get('code')}")
+                        if dv_u.get("release_tag") != us_exp_tag:
+                            raise SystemExit(f"정적 빌드 실패: 미장 샤드({bname}/{ck_u}) 세대 태그 불일치")
+                        cl_u = dv_u.get("close")
+                        if cl_u is None or not math.isfinite(float(cl_u)) or float(cl_u) <= 0:
+                            raise SystemExit(f"정적 빌드 실패: 미장 상세 종가 누락/0 이하 ({ck_u}: {cl_u!r})")
+                        ch_u = dv_u.get("chart")
+                        if not isinstance(ch_u, list) or len(ch_u) == 0:
+                            raise SystemExit(f"정적 빌드 실패: 미장 상세 차트 비어 있음 ({ck_u})")
+                        lc_u = ch_u[-1].get("c") if isinstance(ch_u[-1], dict) else None
+                        if lc_u is None or not math.isfinite(float(lc_u)) or float(lc_u) <= 0 or abs(float(lc_u) - float(cl_u)) > 1e-6:
+                            raise SystemExit(f"정적 빌드 실패: 미장 차트 종가 정밀도 불일치 ({ck_u}: close={cl_u}, chart={lc_u})")
+                        if ck_u in us_idx_close and abs(us_idx_close[ck_u] - float(cl_u)) > 1e-6:
+                            raise SystemExit(f"정적 빌드 실패: 미장 색인↔샤드 종가 불일치 ({ck_u}: idx={us_idx_close[ck_u]}, shard={cl_u})")
+                        if ck_u in us_feat_payload:
+                            # P0-G: Enforce 100% equality between featured_details and detail shard (blocks empty chart / mutated close!)
+                            if us_feat_payload[ck_u] != dv_u:
+                                raise SystemExit(f"정적 빌드 실패: 미장 대표상세↔샤드 불일치 ({ck_u})")
+                    dup_u = us_shard_codes.intersection(sdata_u.keys())
+                    if dup_u:
+                        raise SystemExit(f"정적 빌드 실패: 미장 샤드 코드 중복 {sorted(dup_u)[:5]}")
+                    us_shard_codes.update(sdata_u.keys())
+                if us_shard_codes != us_exp_codes:
+                    raise SystemExit(
+                        f"정적 빌드 실패: 미장 샤드↔색인 코드 불일치 missing={sorted(us_exp_codes - us_shard_codes)[:5]}"
+                    )
+                extra_feat_u = set(us_feat_payload.keys()) - us_shard_codes
+                if extra_feat_u:
+                    raise SystemExit(f"정적 빌드 실패: 미장 샤드에 없는 대표상세 코드 {sorted(extra_feat_u)[:5]}")
+
+            us_brief_meta = UC.load_briefing() or {}
+            us_archive = us_brief_meta.get("archive") or []
+            us_brief_dir = us_api_dir / "briefing"
+            us_brief_dir.mkdir(exist_ok=True)
+            # P1-10: Export active briefing date JSON even if today's US comic is not published yet
+            us_dates_to_export: set[str] = set()
+            act_ud = str(us_brief_meta.get("date") or "").strip()
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", act_ud):
+                us_dates_to_export.add(act_ud)
+            for ar in us_archive:
+                dt = str(ar.get("date", "")).strip()
+                if re.match(r"^\d{4}-\d{2}-\d{2}$", dt):
+                    us_dates_to_export.add(dt)
+            for dt in sorted(us_dates_to_export):
+                r_uh = client.get(f"/us/comic/{dt}/")
+                if r_uh.status_code == 200:
+                    dp = STAGING / "us" / "comic" / dt
+                    dp.mkdir(parents=True, exist_ok=True)
+                    (dp / "index.html").write_bytes(r_uh.data)
+                r_uj = client.get(f"/api/us/briefing/{dt}.json")
+                if r_uj.status_code == 200:
+                    (us_brief_dir / f"{dt}.json").write_bytes(r_uj.data)
 
         if US_COMICS_DIR.exists():
             dst_us_comics = STAGING / "us" / "comics"
@@ -366,8 +523,10 @@ def build_dist() -> Path:
         # Security & integrity guards BEFORE swapping into dist/
         for html_file in STAGING.rglob("*.html"):
             txt = html_file.read_text(encoding="utf-8")
-            if re.search(r"<script(?![^>]*\bsrc=)[^>]*>", txt):
+            if re.search(r"<script(?![^>]*\bsrc=)[^>]*>", txt, re.I):
                 raise SystemExit(f"{html_file} 안에 인라인 <script>가 발견되었습니다 (CSP 위반)")
+            if re.search(r"\son[a-z]{2,20}\s*=", txt, re.I):
+                raise SystemExit(f"{html_file} 안에 인라인 이벤트 핸들러(on*=)가 발견되었습니다 (CSP 위반)")
             if "C:\\Users\\" in txt or "Codex 독립 교차검수" in txt:
                 raise SystemExit(f"{html_file} 안에 내부 메타/로컬 경로가 포함되었습니다")
 
@@ -415,7 +574,7 @@ def build_dist() -> Path:
                         raise
                     time.sleep(0.25 * (i + 1))
 
-        backup = HERE / ".dist_old"
+        backup = HERE / f".dist_old_{os.getpid()}"
         if backup.exists():
             shutil.rmtree(backup)
         had_dist = DIST.exists()

@@ -37,7 +37,7 @@
     {% set raw_tot = (up_n + dn_n + fl_n) if b_all_present else 0 %}
     <div class="idx-box" data-live-box="{{ idx.id }}">
       <div class="idx-top">
-        <span class="idx-name">{{ idx.name }} <span class="idx-sess" data-live-sess>{{ idx.session or '' }}</span></span>
+        <span class="idx-name">{{ idx.name }} <span class="idx-sess" data-live-sess{% if not idx.session %} hidden{% endif %}>{{ idx.session or '' }}</span></span>
         <span class="idx-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-live-chg>
           {{ idx.change_pct | fmt_pct(true, 2) }}
         </span>
@@ -45,9 +45,7 @@
       <div class="idx-close" data-live-close>
         {% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) }}{% else %}—{% endif %}
       </div>
-      {% if idx.observed_at %}
-      <div class="idx-obs mono muted" data-live-obs>{{ idx.observed_at }}</div>
-      {% endif %}
+      <div class="idx-obs mono muted" data-live-obs{% if not idx.observed_at %} hidden{% endif %}>{{ idx.observed_at or '' }}</div>
       {% if idx.chart %}
       <div class="idx-tv-wrap" data-idx-chart="{{ idx.id }}">
         <div class="idx-tv-head">
@@ -102,17 +100,17 @@
         <div class="flow-grid" data-us-fg>
           <div class="flow-cell" title="CNN Fear & Greed Index (0 극도공포 ~ 100 극도탐욕)">
             <span class="flow-lbl">CNN 공포·탐욕</span>
-            <b class="flow-val {% if fg.get('score') is not none and fg.get('score') >= 55 %}up{% elif fg.get('score') is not none and fg.get('score') <= 45 %}down{% endif %}">
+            <b class="flow-val {% if fg.get('score') is not none and fg.get('score') >= 55 %}up{% elif fg.get('score') is not none and fg.get('score') <= 45 %}down{% endif %}" data-fg-score>
               {% if fg.get('score') is not none %}{{ "%.0f"|format(fg.score) }} {{ fg.get('rating_ko', '') }}{% else %}—{% endif %}
             </b>
           </div>
           <div class="flow-cell">
             <span class="flow-lbl">직전 마감</span>
-            <b class="flow-val">{% if fg.get('previous_close') is not none %}{{ "%.0f"|format(fg.previous_close) }}점{% else %}—{% endif %}</b>
+            <b class="flow-val" data-fg-prev>{% if fg.get('previous_close') is not none %}{{ "%.0f"|format(fg.previous_close) }}점{% else %}—{% endif %}</b>
           </div>
           <div class="flow-cell">
             <span class="flow-lbl">1주 전</span>
-            <b class="flow-val">{% if fg.get('previous_1_week') is not none %}{{ "%.0f"|format(fg.previous_1_week) }}점{% else %}—{% endif %}</b>
+            <b class="flow-val" data-fg-week>{% if fg.get('previous_1_week') is not none %}{{ "%.0f"|format(fg.previous_1_week) }}점{% else %}—{% endif %}</b>
           </div>
         </div>
         {% else %}
@@ -122,17 +120,17 @@
         <div class="flow-grid">
           <div class="flow-cell">
             <span class="flow-lbl">VIX 변동성</span>
-            <b class="flow-val {% if vix_i.get('change_pct') is not none and vix_i.change_pct < 0 %}up{% elif vix_i.get('change_pct') is not none and vix_i.change_pct > 0 %}down{% endif %}">
+            <b class="flow-val {% if vix_i.get('change_pct') is not none and vix_i.change_pct < 0 %}up{% elif vix_i.get('change_pct') is not none and vix_i.change_pct > 0 %}down{% endif %}" data-live-summary="VIX">
               {% if vix_i.get('close') is not none %}{{ "{:,.2f}".format(vix_i.close) }}{% else %}—{% endif %}
             </b>
           </div>
           <div class="flow-cell">
             <span class="flow-lbl">미 10년 국채</span>
-            <b class="flow-val">{% if tn_i.get('close') is not none %}{{ "{:,.2f}%".format(tn_i.close) }}{% else %}—{% endif %}</b>
+            <b class="flow-val" data-live-summary="US10Y">{% if tn_i.get('close') is not none %}{{ "{:,.2f}%".format(tn_i.close) }}{% else %}—{% endif %}</b>
           </div>
           <div class="flow-cell">
             <span class="flow-lbl">달러 인덱스</span>
-            <b class="flow-val">{% if dxy_i.get('close') is not none %}{{ "{:,.2f}".format(dxy_i.close) }}{% else %}—{% endif %}</b>
+            <b class="flow-val" data-live-summary="DXY">{% if dxy_i.get('close') is not none %}{{ "{:,.2f}".format(dxy_i.close) }}{% else %}—{% endif %}</b>
           </div>
         </div>
         {% endif %}
@@ -163,11 +161,11 @@
     <div class="macro-mini-card" data-live-mini="{{ idx.id }}">
       <div class="mm-head">
         <span class="mm-name">{{ idx.name.replace('필라델피아 반도체', '반도체 SOX') }}</span>
-        {% if idx.session %}<span class="mm-sess" data-live-sess>{{ idx.session }}</span>{% endif %}
+        <span class="mm-sess" data-live-sess{% if not idx.session %} hidden{% endif %}>{{ idx.session or '' }}</span>
       </div>
       <div class="mm-val" data-live-close>{{ idx.close | fmt_macro_val(idx.unit, true) }}</div>
       <div class="mm-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-live-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</div>
-      {% if idx.observed_at %}<div class="mm-obs mono" data-live-obs>{{ idx.observed_at }}</div>{% endif %}
+      <div class="mm-obs mono" data-live-obs{% if not idx.observed_at %} hidden{% endif %}>{{ idx.observed_at or '' }}</div>
     </div>
     {% endfor %}
   </div>

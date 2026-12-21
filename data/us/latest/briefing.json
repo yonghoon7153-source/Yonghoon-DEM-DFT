@@ -2,11 +2,11 @@
   "date": "2026-12-21",
   "as_of_date": "2026-12-18",
   "generated_at": "2026-12-21 09:41 KST",
-  "market_line": "S&P500 7,301.33 (+1.46%) · 나스닥 24,888.18 (+1.92%) · SOX 10,194.41 (+0.14%) · 미10년 4.98% (+0.18%) · VIX 17.39 (-14.67%) · 공포·탐욕 40(공포) · 기술 5/5 충족 244종목",
+  "market_line": "S&P500 7,301.33 (+1.46%) · 나스닥 24,888.18 (+1.92%) · SOX 10,194.41 (+0.14%) · 미10년 4.98% (+0.16%) · VIX 17.39 (-14.67%) · 공포·탐욕 40(공포) · 기술 5/5 충족 244종목",
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
     "as_of_date": "2026-12-18",
-    "updated_at": "2026-12-21 09:41 KST",
+    "updated_at": "2026-12-21 12:08 KST",
     "indices": [
       {
         "id": "SPX",
@@ -15,7 +15,7 @@
         "change_pct": 1.46,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 06:40 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "IXIC",
@@ -24,7 +24,7 @@
         "change_pct": 1.92,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 07:15 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "DJI",
@@ -33,7 +33,7 @@
         "change_pct": 1.23,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 06:40 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "SOX",
@@ -42,7 +42,7 @@
         "change_pct": 0.14,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 07:15 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "RUT",
@@ -51,7 +51,7 @@
         "change_pct": 0.72,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 06:32 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "VIX",
@@ -60,43 +60,43 @@
         "change_pct": -14.67,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 06:15 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "US10Y",
         "name": "미 10년 국채",
         "close": 4.98,
-        "change_pct": 0.18,
+        "change_pct": 0.16,
         "trade_date": "2026-12-18",
         "observed_at": "12-19 04:59 KST",
-        "session": "마감"
+        "session": ""
       },
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 106.29,
-        "change_pct": -0.0,
+        "close": 106.33,
+        "change_pct": 0.04,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 09:31 KST",
-        "session": "마감"
+        "observed_at": "12-21 11:58 KST",
+        "session": ""
       },
       {
         "id": "WTI",
         "name": "WTI 유가",
-        "close": 81.24,
-        "change_pct": -0.01,
+        "close": 81.23,
+        "change_pct": -0.02,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 09:31 KST",
-        "session": "마감"
+        "observed_at": "12-21 11:58 KST",
+        "session": ""
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1338.88,
-        "change_pct": 0.01,
+        "close": 1337.68,
+        "change_pct": -0.08,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 09:41 KST",
-        "session": "마감"
+        "observed_at": "12-21 12:08 KST",
+        "session": ""
       }
     ],
     "breadth": {
@@ -105,20 +105,20 @@
         "rise": 574,
         "upper": 0,
         "steady": 9,
-        "fall": 317,
+        "fall": 316,
         "lower": 0,
-        "total": 900,
-        "source": "Naver 해외주식 (NASDAQ 상위 900종목)"
+        "total": 899,
+        "source": "Naver 해외주식 (NASDAQ 상위 899종목)"
       },
       "SPX": {
         "exchange": "NYSE",
         "rise": 665,
         "upper": 0,
-        "steady": 8,
+        "steady": 7,
         "fall": 227,
         "lower": 0,
-        "total": 900,
-        "source": "Naver 해외주식 (NYSE 상위 900종목)"
+        "total": 899,
+        "source": "Naver 해외주식 (NYSE 상위 899종목)"
       }
     },
     "fear_greed": {

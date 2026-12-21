@@ -1,0 +1,6 @@
+# Enforce LF line endings for all immutable release JSON artifacts so SHA-256 manifests match
+# identically across Windows working trees, Git blobs, and Linux Cloudflare Pages clean checkouts.
+data/latest/*.json text eol=lf
+data/latest/**/*.json text eol=lf
+data/us/latest/*.json text eol=lf
+data/us/latest/**/*.json text eol=lf

@@ -77,6 +77,22 @@ async function fetchJsonSafe(url, headers, timeoutMs = 6000) {
   }
 }
 
+function parseFiniteNum(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function sessionFromMarketState(state) {
+  const s = String(state || "").trim().toUpperCase();
+  if (!s) return "";
+  if (s === "REGULAR") return "정규장";
+  if (s === "PRE" || s === "PREPRE") return "프리장";
+  if (s === "POST" || s === "POSTPOST") return "애프터";
+  if (s === "CLOSED") return "마감";
+  return "";
+}
+
 async function fetchYahooOne(target) {
   const enc = encodeURIComponent(target.symbol);
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${enc}?range=10d&interval=1d`;
@@ -88,7 +104,7 @@ async function fetchYahooOne(target) {
     change: null,
     change_pct: null,
     observed_at: "",
-    session: "마감",
+    session: "",
     source: "Yahoo Finance",
   };
   try {
@@ -96,22 +112,35 @@ async function fetchYahooOne(target) {
     const res = data && data.chart && data.chart.result && data.chart.result[0];
     if (!res) return entry;
     const meta = res.meta || {};
-    const closes = ((res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close) || [])
-      .filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) > 0)
-      .map(Number);
-    const price = Number.isFinite(Number(meta.regularMarketPrice))
-      ? Number(meta.regularMarketPrice)
+    const rawCloses = (res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close) || [];
+    const lastRawVal = rawCloses.length ? parseFiniteNum(rawCloses[rawCloses.length - 1]) : null;
+    const lastRawIsNull = rawCloses.length > 0 && (lastRawVal === null || lastRawVal <= 0);
+    const closes = rawCloses
+      .map(parseFiniteNum)
+      .filter((v) => v !== null && v > 0);
+    const regPrice = parseFiniteNum(meta.regularMarketPrice);
+    const price = (regPrice !== null && regPrice > 0)
+      ? regPrice
       : (closes.length ? closes[closes.length - 1] : null);
-    const prev = closes.length >= 2
-      ? closes[closes.length - 2]
-      : (Number.isFinite(Number(meta.chartPreviousClose)) ? Number(meta.chartPreviousClose) : null);
+    // P1-G: When the latest bar slot is null ([95, 100, null]) and regularMarketPrice is live (105),
+    // closes[closes.length - 1] (100) IS yesterday's prior close — NOT closes[closes.length - 2] (95)!
+    const metaPrev = parseFiniteNum(meta.previousClose) ?? parseFiniteNum(meta.chartPreviousClose);
+    let prev = null;
+    if (lastRawIsNull && regPrice !== null && regPrice > 0 && closes.length >= 1) {
+      prev = closes[closes.length - 1];
+    } else if (closes.length >= 2) {
+      prev = closes[closes.length - 2];
+    } else if (metaPrev !== null && metaPrev > 0) {
+      prev = metaPrev;
+    }
     if (price !== null) {
       entry.close = Math.round(price * 100) / 100;
-      if (prev && prev > 0) {
+      if (prev !== null && prev > 0) {
         entry.change = Math.round((price - prev) * 100) / 100;
         entry.change_pct = Math.round(((price - prev) / prev) * 10000) / 100;
       }
     }
+    entry.session = sessionFromMarketState(meta.marketState);
     entry.observed_at = fmtKstEpoch(meta.regularMarketTime);
   } catch {
     // keep null entry
@@ -135,15 +164,19 @@ async function fetchFearGreed() {
       Referer: "https://edition.cnn.com/markets/fear-and-greed",
     });
     const fg = data && data.fear_and_greed;
-    if (!fg || !Number.isFinite(Number(fg.score))) return {};
+    const score = fg ? parseFiniteNum(fg.score) : null;
+    if (score === null) return {};
+    const prevClose = parseFiniteNum(fg.previous_close);
+    const prev1w = parseFiniteNum(fg.previous_1_week);
+    const prev1m = parseFiniteNum(fg.previous_1_month);
     const rEn = String(fg.rating || "").toLowerCase();
     return {
-      score: Math.round(Number(fg.score) * 10) / 10,
+      score: Math.round(score * 10) / 10,
       rating: rEn,
       rating_ko: ratingMap[rEn] || rEn || "중립",
-      previous_close: Math.round(Number(fg.previous_close || fg.score) * 10) / 10,
-      previous_1_week: Math.round(Number(fg.previous_1_week || fg.score) * 10) / 10,
-      previous_1_month: Math.round(Number(fg.previous_1_month || fg.score) * 10) / 10,
+      previous_close: prevClose !== null ? Math.round(prevClose * 10) / 10 : null,
+      previous_1_week: prev1w !== null ? Math.round(prev1w * 10) / 10 : null,
+      previous_1_month: prev1m !== null ? Math.round(prev1m * 10) / 10 : null,
       source: "CNN Fear & Greed",
     };
   } catch {

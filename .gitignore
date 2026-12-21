@@ -9,6 +9,7 @@ data/cache/
 data/releases/
 data/current_release.json
 data/run_daily.lock
+data/.release_promoting
 data/sensor_state.json
 data/last_auto_publish.txt
 data/auto_sync_publish_state.json
@@ -24,6 +25,10 @@ data/comics/*/panel_*.svg
 data/us/*.db
 data/us/*.db-*
 data/us/*.lock
+data/us/.release_promoting
+data/us/.latest_staging_*
+data/us/.latest_backup_*
+data/us/.current_release.json.*.tmp
 data/us/cache/
 data/us/releases/
 data/us/current_release.json
@@ -38,5 +43,6 @@ data/us/comics/*/raw_banana.*
 webapp/dist/
 webapp/.dist_staging*
 webapp/.dist_old*
+webapp/.freeze.lock
 webapp/export/
 *.log

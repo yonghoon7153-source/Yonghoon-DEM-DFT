@@ -1146,69 +1146,83 @@ def serve_comic_asset(filename: str):
 
 
 # ── 미장 반등 데스크 (US Market Desk) HTML & API 라우트 ────────────────────
-_US_TICKER_RE = re.compile(r"^[0-9A-Za-z._-]{1,12}$")
+_US_TICKER_RE = re.compile(r"^[0-9A-Za-z._ -]{1,12}$")
+
+
+def _canon_us_code(raw: str) -> str:
+    from us_desk.config import canonical_us_ticker
+    return canonical_us_ticker(raw)
 
 
 @app.route("/us")
 @app.route("/us/")
 def us_home():
-    snap = UC.load_snapshot()
-    g._page_snapshot = snap
-    briefing = _sanitize_public_briefing(UC.load_briefing())
-    return render_template(
-        "home.html",
-        active="home",
-        title="미장 모닝 브리핑",
-        og_title="미장 반등 데스크 — 모닝 브리핑",
-        og_description="S&P500·나스닥·CNN 공포탐욕, 미국주 반등 신호와 6컷 미장 웹툰 한눈에",
-        S=snap,
-        B=briefing,
-    )
+    # P0-G: Pin a single US release directory for the entire HTML request so snapshot + briefing + base.html never mix generations!
+    rd = UC.active_release_dir()
+    with UC.pin_release_dir(rd):
+        snap = UC.load_snapshot(rel_dir=rd)
+        g._page_snapshot = snap
+        briefing = _sanitize_public_briefing(UC.load_briefing(rel_dir=rd, strict_release=True))
+        return render_template(
+            "home.html",
+            active="home",
+            title="미장 모닝 브리핑",
+            og_title="미장 반등 데스크 — 모닝 브리핑",
+            og_description="S&P500·나스닥·CNN 공포탐욕, 미국주 반등 신호와 6컷 미장 웹툰 한눈에",
+            S=snap,
+            B=briefing,
+        )
 
 
 @app.route("/us/screener")
 def us_screener():
-    snap = UC.load_snapshot()
-    g._page_snapshot = snap
-    sectors = [s["sector"] for s in snap.get("sectors", [])]
-    return render_template(
-        "screener.html",
-        active="screener",
-        title="미장 반등 신호 스크리너",
-        og_title="미장 반등 데스크 — 반등 스크리너",
-        og_description="NASDAQ·NYSE·AMEX·미국 ETF 전종목 반등 신호, SEC 재무·기술 한눈에",
-        S=snap,
-        sectors=sectors,
-    )
+    rd = UC.active_release_dir()
+    with UC.pin_release_dir(rd):
+        snap = UC.load_snapshot(rel_dir=rd)
+        g._page_snapshot = snap
+        sectors = [s["sector"] for s in snap.get("sectors", [])]
+        return render_template(
+            "screener.html",
+            active="screener",
+            title="미장 반등 신호 스크리너",
+            og_title="미장 반등 데스크 — 반등 스크리너",
+            og_description="NASDAQ·NYSE·AMEX·미국 ETF 전종목 반등 신호, SEC 재무·기술 한눈에",
+            S=snap,
+            sectors=sectors,
+        )
 
 
 def _render_us_comic_for_date(req_date: str | None):
-    snap = UC.load_snapshot()
-    g._page_snapshot = snap
     if req_date and not _DATE_RE.match(req_date):
         abort(400)
-    raw_briefing = UC.load_briefing(target_date=req_date)
-    if raw_briefing is None:
-        abort(404)
-    briefing = _sanitize_public_briefing(raw_briefing)
-    selected_comic = briefing.get("comic")
-    active_date = briefing.get("date")
-    api_url = (
-        f"/api/us/briefing/{active_date}.json"
-        if (active_date and _DATE_RE.match(str(active_date)))
-        else "/api/us/briefing.json"
-    )
-    return render_template(
-        "comic.html",
-        active="comic",
-        title="오늘의 미장 · 핫이슈 · 유튜브",
-        og_title="미장 반등 데스크 — 6컷 미국증시 웹툰",
-        og_description="월가 주요 뉴스·유튜브 팩트체크, 6컷 미장 시황 웹툰 1분 요약",
-        S=snap,
-        B=briefing,
-        comic=selected_comic,
-        briefing_api_url=api_url,
-    )
+    rd = UC.active_release_dir()
+    with UC.pin_release_dir(rd):
+        snap = UC.load_snapshot(rel_dir=rd)
+        g._page_snapshot = snap
+        raw_briefing = UC.load_briefing(target_date=req_date, rel_dir=rd, strict_release=True)
+        if raw_briefing is None:
+            abort(404)
+        briefing = _sanitize_public_briefing(raw_briefing)
+        selected_comic = briefing.get("comic")
+        active_date = briefing.get("date")
+        base_api = (
+            f"/api/us/briefing/{active_date}.json"
+            if (active_date and _DATE_RE.match(str(active_date)))
+            else "/api/us/briefing.json"
+        )
+        rel_tag = str((snap.get("meta") or {}).get("release_tag") or "").strip()
+        api_url = f"{base_api}?r={rel_tag}" if (rel_tag and not app.config.get("STATIC_FREEZE")) else base_api
+        return render_template(
+            "comic.html",
+            active="comic",
+            title="오늘의 미장 · 핫이슈 · 유튜브",
+            og_title="미장 반등 데스크 — 6컷 미국증시 웹툰",
+            og_description="월가 주요 뉴스·유튜브 팩트체크, 6컷 미장 시황 웹툰 1분 요약",
+            S=snap,
+            B=briefing,
+            comic=selected_comic,
+            briefing_api_url=api_url,
+        )
 
 
 @app.route("/us/comic")
@@ -1224,18 +1238,20 @@ def us_comic_by_date(date_str: str):
 
 @app.route("/us/guide")
 def us_guide():
-    snap = UC.load_snapshot()
-    g._page_snapshot = snap
-    runs = [] if app.config.get("STATIC_FREEZE") else UC.recent_run_logs()
-    return render_template(
-        "guide.html",
-        active="guide",
-        title="미장 초보자 가이드 · 분석 기준",
-        S=snap,
-        glossary=UC.US_BEGINNER_GLOSSARY,
-        runs=runs,
-        job_state=_us_job_state,
-    )
+    rd = UC.active_release_dir()
+    with UC.pin_release_dir(rd):
+        snap = UC.load_snapshot(rel_dir=rd)
+        g._page_snapshot = snap
+        runs = [] if app.config.get("STATIC_FREEZE") else UC.recent_run_logs()
+        return render_template(
+            "guide.html",
+            active="guide",
+            title="미장 초보자 가이드 · 분석 기준",
+            S=snap,
+            glossary=UC.US_BEGINNER_GLOSSARY,
+            runs=runs,
+            job_state=_us_job_state,
+        )
 
 
 @app.route("/us/comics/<path:filename>")
@@ -1245,38 +1261,55 @@ def serve_us_comic_asset(filename: str):
     return send_from_directory(US_COMICS_DIR, filename)
 
 
+def _us_req_rel_dir() -> Path:
+    """P0-G: ?r=<release_tag> 파라미터가 지정된 경우 해당 세대만 엄격 반환(불일치 시 409 Conflict)."""
+    req_tag = request.args.get("r", "").strip()
+    if req_tag:
+        rd = UC.resolve_release_dir_for_tag(req_tag)
+        if rd is None:
+            abort(409)
+        return rd
+    return UC.active_release_dir()
+
+
 @app.route("/api/us/snapshot.json")
 def api_us_snapshot():
-    return jsonify(UC.load_snapshot())
+    return jsonify(UC.load_snapshot(rel_dir=_us_req_rel_dir()))
 
 
 @app.route("/api/us/stocks.json")
 def api_us_stocks():
-    return jsonify(UC.load_stocks_index())
+    return jsonify(UC.load_stocks_index(rel_dir=_us_req_rel_dir()))
 
 
 @app.route("/api/us/featured_details.json")
 def api_us_featured_details():
-    return jsonify(UC.load_featured_details())
+    return jsonify(UC.load_featured_details(rel_dir=_us_req_rel_dir()))
 
 
 @app.route("/api/us/details/<bucket>.json")
 def api_us_detail_shard(bucket: str):
     if not re.match(r"^\d{2}$", bucket):
         abort(404)
-    return jsonify(UC.load_detail_shard(bucket))
+    return jsonify(UC.load_detail_shard(bucket, rel_dir=_us_req_rel_dir()))
 
 
 @app.route("/api/us/briefing.json")
 def api_us_briefing():
-    return jsonify(_sanitize_public_briefing(UC.load_briefing()))
+    rd = _us_req_rel_dir()
+    return jsonify(_sanitize_public_briefing(UC.load_briefing(rel_dir=rd, strict_release=bool(request.args.get("r", "").strip()))))
 
 
 @app.route("/api/us/briefing/<date_str>.json")
 def api_us_briefing_by_date(date_str: str):
     if not _DATE_RE.match(date_str):
         abort(404)
-    raw = UC.load_briefing(target_date=date_str)
+    rd = _us_req_rel_dir()
+    raw = UC.load_briefing(
+        target_date=date_str,
+        rel_dir=rd,
+        strict_release=bool(request.args.get("r", "").strip()),
+    )
     if raw is None:
         abort(404)
     return jsonify(_sanitize_public_briefing(raw))
@@ -1284,18 +1317,20 @@ def api_us_briefing_by_date(date_str: str):
 
 @app.route("/api/us/release.json")
 def api_us_release():
-    return jsonify(UC.load_release_meta())
+    return jsonify(UC.load_release_meta(rel_dir=_us_req_rel_dir()))
 
 
 @app.route("/api/us/palette.json")
 def api_us_palette():
-    return jsonify({"items": UC.palette_items(UC.load_snapshot(), UC.load_stocks_index())})
+    rd = _us_req_rel_dir()
+    return jsonify({"items": UC.palette_items(UC.load_snapshot(rel_dir=rd), UC.load_stocks_index(rel_dir=rd))})
 
 
 @app.route("/api/us/live-macro")
 def api_us_live_macro():
     if app.config.get("STATIC_FREEZE"):
         return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}, "fear_greed": {}})
+    _us_req_rel_dir()
     now = time.time()
     if _us_live_macro_cache["data"] is not None and (now - _us_live_macro_cache["ts"]) < 60.0:
         return jsonify(_us_live_macro_cache["data"])
@@ -1318,21 +1353,30 @@ def api_us_live_macro():
         return jsonify(data)
 
 
-def _lookup_us_detail(code: str) -> dict[str, Any] | None:
-    featured = UC.load_featured_details()
-    if code in featured:
-        return featured[code]
-    acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
-    shard = UC.load_detail_shard(f"{acc:02d}")
-    return shard.get(code)
+def _lookup_us_detail(code: str, rel_dir: Path | None = None) -> dict[str, Any] | None:
+    canon = _canon_us_code(code)
+    if not canon:
+        return None
+    rd = rel_dir if rel_dir is not None else UC.active_release_dir()
+    featured = UC.load_featured_details(rel_dir=rd)
+    for cand in (canon, code.strip().upper(), canon.replace(".", " ")):
+        if cand in featured:
+            return featured[cand]
+    for cand in (canon, code.strip().upper(), canon.replace(".", " ")):
+        acc = sum((i + 1) * ord(ch) for i, ch in enumerate(cand)) % 64
+        shard = UC.load_detail_shard(f"{acc:02d}", rel_dir=rd)
+        if cand in shard:
+            return shard[cand]
+    return None
 
 
 @app.route("/api/us/stock/<code>")
 def api_us_stock_detail(code: str):
-    c = code.strip().upper()
-    if not c or not _US_TICKER_RE.match(c):
+    raw_c = code.strip().upper()
+    if not raw_c or not _US_TICKER_RE.match(raw_c):
         abort(400)
-    detail = _lookup_us_detail(c)
+    rd = _us_req_rel_dir()
+    detail = _lookup_us_detail(raw_c, rel_dir=rd)
     if not detail:
         abort(404)
     return jsonify(detail)
@@ -1340,9 +1384,10 @@ def api_us_stock_detail(code: str):
 
 @app.route("/api/us/stock/<code>/chart")
 def api_us_stock_chart(code: str):
-    c = code.strip().upper()
-    if not c or not _US_TICKER_RE.match(c):
+    raw_c = code.strip().upper()
+    if not raw_c or not _US_TICKER_RE.match(raw_c):
         abort(400)
+    c = _canon_us_code(raw_c)
     tf = request.args.get("tf", "day").strip().lower()
     tf_map = {"1m": "1m", "5m": "5m", "15m": "15m", "60m": "60m", "day": "1d", "week": "1wk"}
     if tf not in tf_map:
@@ -1351,7 +1396,8 @@ def api_us_stock_chart(code: str):
         return jsonify({"code": c, "timeframe": tf, "bars": []})
     if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
         abort(403)
-    if _lookup_us_detail(c) is None:
+    rd = _us_req_rel_dir()
+    if _lookup_us_detail(c, rel_dir=rd) is None:
         abort(404)
     if not _allow_external_fetch("us_chart", max_per_min=45):
         return jsonify({"code": c, "timeframe": tf, "bars": [], "throttled": True}), 429
@@ -1380,7 +1426,8 @@ def api_us_stock_news(code: str):
         abort(400)
     if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
         return jsonify({"items": []})
-    detail = _lookup_us_detail(c)
+    rd = _us_req_rel_dir()
+    detail = _lookup_us_detail(c, rel_dir=rd)
     if detail is None:
         abort(404)
     if not _allow_external_fetch("us_news", max_per_min=30):

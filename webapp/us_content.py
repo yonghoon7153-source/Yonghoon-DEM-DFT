@@ -1,6 +1,8 @@
 """us_content.py — 미장 반등 데스크 웹앱 뷰 모델 · 스냅샷/샤드/만화 아카이브 로더 · 초보자 가이드 (stdlib only)."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import json
 import re
@@ -8,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from us_desk import db as us_db
-from us_desk.config import COMICS_DIR, DATA_DIR, DB_PATH, LATEST_DIR, SCHEDULE_HOUR, SCHEDULE_MINUTE
+from us_desk.config import COMICS_DIR, DATA_DIR, DB_PATH, LATEST_DIR, RELEASES_DIR, SCHEDULE_HOUR, SCHEDULE_MINUTE
 
 US_NAV_ITEMS = [
     ("home", "/us/", "모닝 브리핑", "i-home"),
@@ -26,12 +28,12 @@ US_BEGINNER_GLOSSARY = [
     {
         "term": "미장 재무 점수 (0/4 ~ 4/4 · SEC EDGAR 결합)",
         "badge": "기업 체력",
-        "desc": "① 흑자 경영(EBIT·순이익 흑자), ② 실적 성장(매출 YoY 증가 또는 영업이익 증가), ③ 자본 효율(SEC 10-K GAAP ROE ≥ 5% 또는 ROA ≥ 5%), ④ 안정·밸류(부채비율 ≤ 250% & 적정 PER/PBR) 4가지 기준입니다. 재무 미수집 종목은 '미수집'으로 분리 표기합니다.",
+        "desc": "① 흑자 경영(EBIT·순이익 흑자), ② 실적 성장(매출 YoY 증가 또는 영업이익 증가), ③ 자본 효율(SEC 10-K GAAP ROE ≥ 5% 또는 ROA ≥ 5%, 자본잠식 제외), ④ 안정·밸류(검증된 SEC 부채비율 0~250% & 적정 PER/PBR) 4가지 기준입니다. 부채비율 미수집 종목은 4/4 만점을 부여하지 않고 미확인으로 분리 표기합니다.",
     },
     {
         "term": "기술 조건 (0/5 ~ 5/5 충족 · 유동성 $5M 기준)",
         "badge": "스크리닝 체크",
-        "desc": "① 20일 이평선 상회, ② MACD 모멘텀 개선, ③ 일봉 RSI(14) 38~74 구간, ④ 5일/20일 평균 거래량 비율 1.05배 이상, ⑤ 저점 높이기 또는 1M 고점 근접 5가지 조건입니다. 유동성 기준은 20일 중앙 거래대금 $5M(약 67억 원) 이상·주가 $2 이상입니다.",
+        "desc": "① 20일 이평선 상회, ② MACD 모멘텀 개선, ③ 일봉 RSI(14) 38~74 구간, ④ 5일/20일 평균 거래량 비율 1.05배 이상, ⑤ 저점 높이기 또는 1M 고점 근접 5가지 조건입니다. 유동성 기준은 20일 중앙 거래대금 $5M 이상·주가 $2 이상입니다.",
     },
     {
         "term": "월가 애널리스트 컨센서스 & SEC 공시",
@@ -44,13 +46,57 @@ US_BEGINNER_GLOSSARY = [
         "desc": "S&P 500·나스닥·SOX 반도체 지수와 함께 CNN Fear & Greed(0~100), VIX 변동성 지수, 미 10년물 국채금리(US10Y), 달러 인덱스(DXY), NYSE·NASDAQ 등락 종목 수를 한눈에 확인합니다.",
     },
     {
-        "term": "미국장 거래시간 (한국시간 KST 기준)",
+        "term": "미국장 거래시간 & 차트 제공 범위 (KST 기준)",
         "badge": "거래 시간",
-        "desc": "미국 정규장은 서머타임(3~11월) 22:30~05:00 KST, 동절기(11~3월) 23:30~06:00 KST입니다. 분봉 차트(1분·5분·15분·60분)는 프리마켓과 애프터마켓 체결까지 함께 표시합니다.",
+        "desc": "미국 정규장은 서머타임(3~11월) 22:30~05:00 KST, 동절기(11~3월) 23:30~06:00 KST입니다. 정적 공개 웹은 60일 일봉·주봉 차트를 제공하며, 로컬 데스크 실행 시 프리마켓·애프터마켓 포함 1분~60분 분봉 차트를 함께 조회합니다.",
     },
 ]
 
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+_REL_TAG_RE = re.compile(r"^[A-Za-z0-9_.-]+\Z")
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_release_manifest(rel_dir: Path, check_hashes: bool = True) -> tuple[bool, int | None, str]:
+    """P0-07: US 릴리스 매니페스트(release.json)·4대 JSON·64개 샤드 SHA-256 무결성 검증."""
+    man_path = rel_dir / "release.json"
+    if not man_path.is_file():
+        return False, None, f"missing_release_json:{man_path}"
+    if (rel_dir / ".uncommitted").exists():
+        return False, None, f"uncommitted_release:{rel_dir.name}"
+    man = _load_json(man_path, None)
+    if not isinstance(man, dict):
+        return False, None, "release_json_not_dict"
+    rid = man.get("run_id")
+    if type(rid) is not int or rid <= 0:
+        return False, None, f"invalid_run_id:{rid!r}"
+    checksums = man.get("checksums")
+    shard_checksums = man.get("shard_checksums")
+    if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
+        return False, rid, "missing_checksum_maps"
+    for fname in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
+        p = rel_dir / fname
+        if not p.is_file():
+            return False, rid, f"missing_core_file:{fname}"
+        exp_h = checksums.get(fname)
+        if check_hashes and (not isinstance(exp_h, str) or _sha256_file(p) != exp_h):
+            return False, rid, f"checksum_mismatch:{fname}"
+    for b_idx in range(64):
+        bk = f"{b_idx:02d}"
+        sp = rel_dir / "details" / f"{bk}.json"
+        if not sp.is_file():
+            return False, rid, f"missing_shard:{bk}"
+        exp_sh = shard_checksums.get(bk)
+        if check_hashes and (not isinstance(exp_sh, str) or _sha256_file(sp) != exp_sh):
+            return False, rid, f"shard_checksum_mismatch:{bk}"
+    return True, rid, "ok"
 
 
 def schedule_summary() -> str:
@@ -64,8 +110,52 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+_PINNED_RELEASE_DIR: ContextVar[Path | None] = ContextVar("us_pinned_release_dir", default=None)
+
+
+@contextmanager
+def pin_release_dir(rel_dir: Path | None):
+    """P0-G: 빌드·요청 단위 단일 US 릴리스 디렉터리 스레드 안전 고정 컨텍스트(ContextVar)."""
+    token = _PINNED_RELEASE_DIR.set(rel_dir)
+    try:
+        yield rel_dir
+    finally:
+        _PINNED_RELEASE_DIR.reset(token)
+
+
 def active_release_dir() -> Path:
+    pinned = _PINNED_RELEASE_DIR.get()
+    if pinned is not None:
+        return pinned
     return us_db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
+
+
+def resolve_release_dir_for_tag(tag: str | None) -> Path | None:
+    """P0-G & P0-D: ?r=<release_tag> 요청 시 승격 완료(release.json 존재 & .uncommitted 없음) 불변 릴리스만 반환."""
+    raw = str(tag or "").strip()
+    if not raw:
+        return active_release_dir()
+    if not _REL_TAG_RE.match(raw):
+        return None
+    cur_dir = active_release_dir()
+    if not (cur_dir / ".uncommitted").exists() and (cur_dir / "release.json").is_file():
+        cur_snap = _load_json(cur_dir / "snapshot.json", None)
+        if isinstance(cur_snap, dict) and str((cur_snap.get("meta") or {}).get("release_tag") or "") == raw:
+            return cur_dir
+    m = re.match(r"^run(\d+)_", raw)
+    if m and RELEASES_DIR.is_dir():
+        rid_prefix = f"run_{int(m.group(1))}_"
+        for d in sorted(RELEASES_DIR.iterdir(), reverse=True):
+            if (
+                d.is_dir()
+                and d.name.startswith(rid_prefix)
+                and not (d / ".uncommitted").exists()
+                and (d / "release.json").is_file()
+            ):
+                s = _load_json(d / "snapshot.json", None)
+                if isinstance(s, dict) and str((s.get("meta") or {}).get("release_tag") or "") == raw:
+                    return d
+    return None
 
 
 def _empty_snapshot() -> dict[str, Any]:
@@ -104,45 +194,35 @@ def has_release_artifacts() -> bool:
     return False
 
 
-def load_snapshot() -> dict[str, Any]:
-    rel = active_release_dir()
+def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
+    rel = rel_dir if rel_dir is not None else active_release_dir()
     obj = _load_json(rel / "snapshot.json", None)
-    if not isinstance(obj, dict):
-        obj = _load_json(LATEST_DIR / "snapshot.json", None)
     return obj if isinstance(obj, dict) else _empty_snapshot()
 
 
-def load_stocks_index() -> dict[str, Any]:
-    rel = active_release_dir()
+def load_stocks_index(rel_dir: Path | None = None) -> dict[str, Any]:
+    rel = rel_dir if rel_dir is not None else active_release_dir()
     obj = _load_json(rel / "stocks_index.json", None)
-    if not isinstance(obj, dict):
-        obj = _load_json(LATEST_DIR / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
-    return obj
+    return obj if isinstance(obj, dict) else {"as_of_date": "-", "count": 0, "items": []}
 
 
-def load_featured_details() -> dict[str, Any]:
-    rel = active_release_dir()
+def load_featured_details(rel_dir: Path | None = None) -> dict[str, Any]:
+    rel = rel_dir if rel_dir is not None else active_release_dir()
     obj = _load_json(rel / "featured_details.json", None)
-    if not isinstance(obj, dict):
-        obj = _load_json(LATEST_DIR / "featured_details.json", {})
-    return obj
-
-
-def load_detail_shard(bucket: str) -> dict[str, Any]:
-    if not re.match(r"^\d{2}\Z", bucket):
-        return {}
-    rel = active_release_dir()
-    obj = _load_json(rel / "details" / f"{bucket}.json", None)
-    if not isinstance(obj, dict):
-        obj = _load_json(LATEST_DIR / "details" / f"{bucket}.json", {})
     return obj if isinstance(obj, dict) else {}
 
 
-def load_release_meta() -> dict[str, Any]:
-    rel = active_release_dir()
+def load_detail_shard(bucket: str, rel_dir: Path | None = None) -> dict[str, Any]:
+    if not re.match(r"^\d{2}\Z", bucket):
+        return {}
+    rel = rel_dir if rel_dir is not None else active_release_dir()
+    obj = _load_json(rel / "details" / f"{bucket}.json", None)
+    return obj if isinstance(obj, dict) else {}
+
+
+def load_release_meta(rel_dir: Path | None = None) -> dict[str, Any]:
+    rel = rel_dir if rel_dir is not None else active_release_dir()
     obj = _load_json(rel / "release.json", None)
-    if not isinstance(obj, dict):
-        obj = _load_json(LATEST_DIR / "release.json", {})
     if not isinstance(obj, dict):
         obj = {}
     return {
@@ -188,18 +268,29 @@ def list_comic_archive() -> list[dict[str, Any]]:
     return out
 
 
-def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
+def load_briefing(
+    target_date: str | None = None,
+    rel_dir: Path | None = None,
+    strict_release: bool = False,
+) -> dict[str, Any] | None:
     archive = list_comic_archive()
-    rel = active_release_dir()
+    rel = rel_dir if rel_dir is not None else active_release_dir()
     raw = None
     if target_date:
         if not _ISO_DATE_RE.match(target_date):
             return None
-        for cand in (
-            COMICS_DIR / target_date / f"briefing_{target_date}.json",
-            rel / "briefing.json",
-            LATEST_DIR / "briefing.json",
-        ):
+        # P0-G: ALWAYS prioritize the pinned/active release's immutable briefing.json when its date matches target_date
+        # so HTML cards and /api/us/briefing/<date>.json NEVER mix generations even if shared comic archive changes!
+        cands = (
+            (rel / "briefing.json", COMICS_DIR / target_date / f"briefing_{target_date}.json")
+            if strict_release
+            else (
+                rel / "briefing.json",
+                COMICS_DIR / target_date / f"briefing_{target_date}.json",
+                LATEST_DIR / "briefing.json",
+            )
+        )
+        for cand in cands:
             obj = _load_json(cand, None)
             if isinstance(obj, dict) and str(obj.get("date") or "") == target_date:
                 raw = obj
@@ -212,17 +303,8 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
     else:
         raw = _load_json(rel / "briefing.json", None)
         if not isinstance(raw, dict):
-            raw = _load_json(LATEST_DIR / "briefing.json", None)
-        if not isinstance(raw, dict):
             raw = {"date": "-", "generated_at": "", "market_line": "", "hot_topics": [], "news": [], "youtube": []}
-        # Prefer audited briefing from comics dir if matching today's date
         bdate = str(raw.get("date") or "")
-        if _ISO_DATE_RE.match(bdate):
-            c_bp = _load_json(COMICS_DIR / bdate / f"briefing_{bdate}.json", None)
-            if isinstance(c_bp, dict) and c_bp.get("date") == bdate:
-                topics = c_bp.get("hot_topics") or []
-                if topics and all(bool(t.get("credibility")) for t in topics):
-                    raw = c_bp
         selected_comic = next((a for a in archive if a["date"] == bdate), None) or (archive[0] if archive else None)
 
     out = dict(raw)

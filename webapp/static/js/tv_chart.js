@@ -873,8 +873,13 @@
         if (series[k].l < lo2) lo2 = series[k].l;
       }
       if (isFinite(hi) && isFinite(lo2)) {
-        if (Math.abs(hi - lo2) < 1e-6) return "구간 전 봉 동일 가격 (보합 " + fmtInt(hi) + "원)";
-        return "구간 고점 " + fmtInt(hi) + "원 · 저점 " + fmtInt(lo2) + "원";
+        var isUsd = document.body && document.body.getAttribute("data-currency") === "USD";
+        var fmtSr = function (v) {
+          if (isUsd) return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: Math.abs(v) < 1 ? 4 : 2, maximumFractionDigits: Math.abs(v) < 1 ? 4 : 2 });
+          return fmtInt(v) + "원";
+        };
+        if (Math.abs(hi - lo2) < 1e-6) return "구간 전 봉 동일 가격 (보합 " + fmtSr(hi) + ")";
+        return "구간 고점 " + fmtSr(hi) + " · 저점 " + fmtSr(lo2);
       }
       return "";
     }
@@ -1133,8 +1138,8 @@
           attributionLogo: true,
         },
         localization: {
-          locale: "ko-KR",
-          priceFormatter: function (p) { return fmtInt(p); },
+          locale: isUsdCurrency() ? "en-US" : "ko-KR",
+          priceFormatter: function (p) { return fmtStockPx(p); },
         },
         grid: {
           vertLines: { color: theme.grid },
@@ -1172,6 +1177,8 @@
       activeChart = chart;
 
       // ── Pane 0: Candlesticks + Overlays ──
+      var lastPxVal = series.length ? Math.abs(Number(series[series.length - 1].c || 0)) : 0;
+      var usdMinMove = (lastPxVal > 0 && lastPxVal < 1) ? 0.0001 : 0.01;
       var candleSeries = chart.addSeries(LWC.CandlestickSeries, {
         upColor: theme.up,
         downColor: theme.down,
@@ -1180,7 +1187,7 @@
         wickUpColor: theme.up,
         wickDownColor: theme.down,
         priceLineColor: theme.accent,
-        priceFormat: { type: "custom", minMove: isUsdCurrency() ? 0.01 : 1, formatter: function (p) { return fmtStockPx(p); } },
+        priceFormat: { type: "custom", minMove: isUsdCurrency() ? usdMinMove : 1, formatter: function (p) { return fmtStockPx(p); } },
       }, 0);
       candleSeries.setData(series.map(function (b) {
         return { time: b.tvTime, open: b.o, high: b.h, low: b.l, close: b.c };

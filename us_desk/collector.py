@@ -16,7 +16,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -35,11 +35,17 @@ from .config import (
     NYSE_TOP_LIMIT,
     SEC_HEADERS,
     US_MAJOR_ETFS,
+    canonical_us_ticker,
     map_us_sector,
 )
 
+try:
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
+except Exception:
+    ET = timezone(timedelta(hours=-5))
+
 KST = timezone(timedelta(hours=9))
-ET = timezone(timedelta(hours=-5))
 logger = logging.getLogger(__name__)
 
 _thread_local = threading.local()
@@ -82,12 +88,12 @@ def _parse_int(raw: Any) -> int:
 
 
 def _yahoo_ticker(code: str) -> str:
-    """Convert KRX/Naver ticker (e.g. BRK.B or BRK_B) to Yahoo Finance symbol (BRK-B)."""
-    return str(code or "").strip().upper().replace(".", "-").replace("_", "-")
+    """Convert canonical US ticker (e.g. BRK.B / BRK B / BRK_B) to Yahoo Finance symbol (BRK-B)."""
+    return canonical_us_ticker(code).replace(".", "-")
 
 
 def fetch_sec_cik_map() -> dict[str, str]:
-    """SEC EDGAR 공식 company_tickers.json에서 티커 -> 10자리 0패딩 CIK 매핑 로드."""
+    """SEC EDGAR 공식 company_tickers.json에서 표준 티커 -> 10자리 0패딩 CIK 매핑 로드."""
     out: dict[str, str] = {}
     try:
         r = _session().get(
@@ -101,13 +107,15 @@ def fetch_sec_cik_map() -> dict[str, str]:
             for rec in data.values():
                 if not isinstance(rec, dict):
                     continue
-                tk = str(rec.get("ticker") or "").strip().upper()
+                tk_raw = str(rec.get("ticker") or "").strip().upper()
                 cik_i = rec.get("cik_str")
-                if tk and cik_i is not None:
+                if tk_raw and cik_i is not None:
                     cik_str = f"{int(cik_i):010d}"
-                    out[tk] = cik_str
-                    if "-" in tk:
-                        out[tk.replace("-", ".")] = cik_str
+                    canon = canonical_us_ticker(tk_raw)
+                    out[canon] = cik_str
+                    out[tk_raw] = cik_str
+                    if "-" in tk_raw:
+                        out[tk_raw.replace("-", ".")] = cik_str
         logger.info("SEC EDGAR 공식 CIK 매핑 %d개 로드 완료", len(out))
     except Exception as exc:
         logger.warning("SEC EDGAR CIK 매핑 로드 실패(계속 진행): %s", exc)
@@ -161,7 +169,8 @@ def _fetch_naver_etf_item(rc_hint: str, ticker: str, alias_ko: str, etf_cat: str
             tval = _parse_float(d.get("accumulatedTradingValueRaw")) or (cl * vol)
             mcap = _parse_float(d.get("marketValueRaw")) or 0.0
             local_at = str(d.get("localTradedAt") or "").strip()
-            upd = local_at[:19] if len(local_at) >= 10 else datetime.now(KST).isoformat(timespec="seconds")
+            # P1-E: Never fabricate current wall-clock timestamp when localTradedAt is missing
+            upd = local_at[:19] if len(local_at) >= 10 else ""
             return {
                 "code": ticker.upper(),
                 "reuters_code": str(d.get("reutersCode") or rc).strip(),
@@ -185,7 +194,7 @@ def _fetch_naver_etf_item(rc_hint: str, ticker: str, alias_ko: str, etf_cat: str
     return None
 
 
-def collect_universe(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
+def collect_universe(db_path: Path = DB_PATH, persist: bool = True) -> list[dict[str, Any]]:
     """NASDAQ·NYSE·AMEX 시총 상위 미국 주식 + 주요 미국 ETF ~2,000종목 수집 및 SEC CIK 매핑."""
     cik_map = fetch_sec_cik_map()
 
@@ -207,8 +216,8 @@ def collect_universe(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
     by_code: dict[str, dict[str, Any]] = {}
     for mkt in ("NASDAQ", "NYSE", "AMEX"):
         for s in raw_by_ex.get(mkt, []):
-            code = str(s.get("symbolCode") or "").strip().upper()
-            if not code or len(code) > 10:
+            code = canonical_us_ticker(str(s.get("symbolCode") or ""))
+            if not code or len(code) > 12:
                 continue
             cl = _parse_float(s.get("closePriceRaw") or s.get("closePrice")) or 0.0
             if cl <= 0:
@@ -220,13 +229,19 @@ def collect_universe(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
             ind_raw = str(ind_obj.get("industryGroupKor") or "").strip() if isinstance(ind_obj, dict) else ""
             is_etf = str(s.get("stockEndType") or "").lower() == "etf"
             sec = map_us_sector(ind_raw, is_etf=is_etf)
-            chg = _parse_float(s.get("fluctuationsRatioRaw") or s.get("fluctuationsRatio")) or 0.0
+            chg = _parse_float(s.get("fluctuationsRatioRaw") or s.get("fluctuationsRatio"))
             vol = _parse_int(s.get("accumulatedTradingVolumeRaw") or s.get("accumulatedTradingVolume"))
             tval = _parse_float(s.get("accumulatedTradingValueRaw")) or (cl * vol)
             mcap = _parse_float(s.get("marketValueRaw")) or 0.0
             local_at = str(s.get("localTradedAt") or "").strip()
-            upd = local_at[:19] if len(local_at) >= 10 else datetime.now(KST).isoformat(timespec="seconds")
-            cik = cik_map.get(code) or cik_map.get(code.replace(".", "-")) or ""
+            # P1-E: Never fabricate current ET date when localTradedAt is missing (prevents Sunday/future date poisoning breadth)
+            upd = local_at[:19] if len(local_at) >= 10 else ""
+            cik = (
+                cik_map.get(code)
+                or cik_map.get(code.replace(".", "-"))
+                or cik_map.get(code.replace(".", ""))
+                or ""
+            )
             rec = {
                 "code": code,
                 "reuters_code": rc,
@@ -266,7 +281,8 @@ def collect_universe(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
                 continue
 
     universe = list(by_code.values())
-    db.upsert_symbols(universe, db_path=db_path)
+    if persist:
+        db.upsert_symbols(universe, db_path=db_path)
     logger.info(
         "미장 유니버스 %d종목 확보 완료 (NASDAQ %d · NYSE %d · AMEX %d · ETF %d)",
         len(universe),
@@ -377,61 +393,110 @@ def collect_ohlcv_incremental(
     stats = db.get_ohlcv_stats(db_path)
     recent_tails = db.get_recent_ohlcv_tail(db_path, tail_n=8)
 
-    tasks: list[tuple[str, str, int, int]] = []  # (code, reuters_code, days_back, old_cnt)
+    tasks: list[tuple[str, str, int, int, str]] = []  # (code, reuters_code, days_back, old_cnt, old_max_d)
+    today_dt = datetime.now(ET).date()
     full_cnt_n = 0
     inc_cnt_n = 0
     for s in symbols:
-        cd = str(s["code"])
+        cd = canonical_us_ticker(str(s["code"]))
         rc = str(s.get("reuters_code") or cd)
-        cnt, _max_d = stats.get(cd, (0, ""))
-        if cnt < 220:
-            tasks.append((cd, rc, 1900, cnt))
+        cnt, max_d = stats.get(cd, (0, ""))
+        if cnt < 220 or not max_d:
+            tasks.append((cd, rc, 1900, cnt, max_d))
             full_cnt_n += 1
         else:
-            tasks.append((cd, rc, 45, cnt))
+            gap_days = 45
+            try:
+                d_last = datetime.strptime(max_d[:10], "%Y-%m-%d").date()
+                elapsed = max(0, (today_dt - d_last).days)
+                if elapsed > 180:
+                    tasks.append((cd, rc, 1900, cnt, max_d))
+                    full_cnt_n += 1
+                    continue
+                gap_days = max(45, elapsed + 20)
+            except ValueError:
+                pass
+            tasks.append((cd, rc, gap_days, cnt, max_d))
             inc_cnt_n += 1
 
     logger.info("미장 OHLCV 수집 시작: 대상 %d개 (5년 전체 %d / 증분 %d)", len(tasks), full_cnt_n, inc_cnt_n)
 
-    def _fetch_one(item: tuple[str, str, int, int]):
-        cd, rc, days_back, old_cnt = item
+    def _fetch_one(item: tuple[str, str, int, int, str]):
+        cd, rc, days_back, old_cnt, old_max_d = item
         rows = fetch_naver_us_ohlcv(cd, rc, days_back=days_back)
         if not rows or (days_back > 500 and len(rows) < 25):
-            y_rows = fetch_yahoo_us_ohlcv(cd, range_str="5y" if days_back > 500 else "3mo")
+            y_rng = "5y" if days_back > 500 else ("1y" if days_back > 90 else "3mo")
+            y_rows = fetch_yahoo_us_ohlcv(cd, range_str=y_rng)
             if len(y_rows) > len(rows):
                 rows = y_rows
-        return cd, rc, days_back, old_cnt, rows
+        return cd, rc, days_back, old_cnt, old_max_d, rows
 
     buf: list[tuple[str, str, float, float, float, float, int]] = []
-    rebase_targets: list[tuple[str, str, int]] = []
+    rebase_targets: list[tuple[str, str, int, str]] = []
+    rebase_failed: list[str] = []
     succeeded = 0
     failed = 0
     total_rows = 0
     done = 0
+    succeeded_codes: set[str] = set()
+    latest_bar_by_code: dict[str, str] = {}
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(_fetch_one, t) for t in tasks]
         for fut in as_completed(futs):
             done += 1
             try:
-                cd, rc, days_back, old_cnt, rows = fut.result()
+                cd, rc, days_back, old_cnt, old_max_d, rows = fut.result()
                 if not rows:
                     failed += 1
                 else:
-                    # Detect split/rebase on incremental runs (prior close shifted > 3%)
-                    rebased = False
-                    if days_back < 500 and old_cnt >= 220 and cd in recent_tails:
-                        tail = recent_tails[cd]
-                        overlaps = [(r[1], r[5], tail[r[1]]) for r in rows if r[1] in tail and tail[r[1]] > 0]
-                        if len(overlaps) >= 3:
-                            shifted = sum(1 for _, new_c, old_c in overlaps[:-1] if abs(new_c - old_c) / old_c > 0.03)
-                            if shifted >= 2:
-                                rebased = True
-                    if rebased:
-                        rebase_targets.append((cd, rc, old_cnt))
+                    row_max_d = max(str(r[1]) for r in rows)
+                    # P0-H: Protect ALL existing histories (old_cnt >= 1, including <25 bars like WWB!) against split-mixing or truncation!
+                    if old_cnt >= 1 and days_back >= 500:
+                        req_min = max(25, math.ceil(old_cnt * 0.70)) if old_cnt >= 25 else max(1, math.ceil(old_cnt * 0.70))
+                        if old_cnt >= 300:
+                            req_min = max(req_min, min(old_cnt, 250))
+                        try:
+                            total_rows += db.replace_ohlcv_for_code(
+                                cd, rows, db_path=db_path, min_rows=req_min, min_max_date=old_max_d
+                            )
+                            succeeded += 1
+                            succeeded_codes.add(cd)
+                            latest_bar_by_code[cd] = row_max_d
+                        except Exception as exc:
+                            logger.warning("미장 기존이력 안전교체 거부(%s, 기존 %d봉 보존): %s", cd, old_cnt, exc)
+                            failed += 1
+                            rebase_failed.append(cd)
                     else:
-                        buf.extend(rows)
-                        succeeded += 1
+                        rebased = False
+                        if old_cnt >= 1 and cd in recent_tails:
+                            tail = recent_tails[cd]
+                            overlaps = [(r[1], r[5], tail[r[1]]) for r in rows if r[1] in tail and tail[r[1]] > 0]
+                            # P0-H: Catch split-adjusted rebasing on ALL overlap counts (0, 1~2, and >=3 bars!)
+                            if len(overlaps) == 0:
+                                rebased = True
+                            elif len(overlaps) <= 2:
+                                if any(abs(new_c - old_c) / old_c > 0.03 for _, new_c, old_c in overlaps):
+                                    rebased = True
+                            else:
+                                prior_shifted = sum(1 for _, new_c, old_c in overlaps[:-1] if abs(new_c - old_c) / old_c > 0.03)
+                                all_shifted = sum(1 for _, new_c, old_c in overlaps if abs(new_c - old_c) / old_c > 0.03)
+                                big_prior_shift = any(abs(new_c - old_c) / old_c > 0.15 for _, new_c, old_c in overlaps[:-1])
+                                if prior_shifted >= 2 or all_shifted >= 2 or big_prior_shift:
+                                    rebased = True
+                        elif old_cnt >= 1 and old_max_d:
+                            # Existing history without tail cache -> verify overlap via safe replace
+                            rebased = True
+                        if rebased:
+                            rebase_targets.append((cd, rc, old_cnt, old_max_d))
+                        elif old_max_d and row_max_d < old_max_d:
+                            # Stale response older than existing DB -> do NOT count as fresh success
+                            failed += 1
+                        else:
+                            buf.extend(rows)
+                            succeeded += 1
+                            succeeded_codes.add(cd)
+                            latest_bar_by_code[cd] = row_max_d
             except Exception:
                 failed += 1
 
@@ -445,19 +510,32 @@ def collect_ohlcv_incremental(
         total_rows += db.upsert_ohlcv_batch(buf, db_path)
         buf.clear()
 
-    # Re-fetch full 5Y history for split-rebased tickers
-    rebase_failed: list[str] = []
+    # Re-fetch full 5Y history for split-rebased / long-gap tickers (P0-H: strict ceiling >=70% AND >=250 when old_cnt>=300)
     if rebase_targets:
-        logger.info("미장 액면분할·수정주가 감지 %d종목 → 5년 전체 재수집", len(rebase_targets))
-        for cd, rc, old_cnt in rebase_targets:
+        logger.info("미장 액면분할·장기공백 감지 %d종목 → 5년 전체 안전 교체", len(rebase_targets))
+        for cd, rc, old_cnt, old_max_d in rebase_targets:
             full_rows = fetch_naver_us_ohlcv(cd, rc, days_back=1900)
-            if len(full_rows) < 25:
-                full_rows = fetch_yahoo_us_ohlcv(cd, range_str="5y")
+            req_min = max(25, math.ceil(old_cnt * 0.70)) if old_cnt >= 25 else max(1, math.ceil(old_cnt * 0.70))
+            if old_cnt >= 300:
+                req_min = max(req_min, min(old_cnt, 250))
+            if len(full_rows) < req_min:
+                y_full = fetch_yahoo_us_ohlcv(cd, range_str="5y")
+                if len(y_full) > len(full_rows):
+                    full_rows = y_full
             try:
-                total_rows += db.replace_ohlcv_for_code(cd, full_rows, db_path=db_path, min_rows=min(25, old_cnt))
+                total_rows += db.replace_ohlcv_for_code(
+                    cd,
+                    full_rows,
+                    db_path=db_path,
+                    min_rows=req_min,
+                    min_max_date=old_max_d,
+                )
                 succeeded += 1
+                succeeded_codes.add(cd)
+                if full_rows:
+                    latest_bar_by_code[cd] = max(str(r[1]) for r in full_rows)
             except Exception as exc:
-                logger.warning("미장 리베이스 실패(%s): %s", cd, exc)
+                logger.warning("미장 리베이스 실패(%s, 기존 이력 보존): %s", cd, exc)
                 failed += 1
                 rebase_failed.append(cd)
 
@@ -468,6 +546,8 @@ def collect_ohlcv_incremental(
         "failed": failed,
         "rows": total_rows,
         "rebase_failed": rebase_failed,
+        "succeeded_codes": sorted(succeeded_codes),
+        "latest_bar_by_code": latest_bar_by_code,
     }
 
 
@@ -548,49 +628,84 @@ def _fetch_sec_xbrl_ratios(cik: str) -> dict[str, Any]:
     except Exception:
         return {}
 
-    def _latest_annual(tags: tuple[str, ...]) -> tuple[float | None, str]:
-        best_val = None
-        best_end = ""
+    def _annual_by_end(tags: tuple[str, ...], is_flow: bool = False) -> dict[str, tuple[float, str]]:
+        """P0-03: 10-K/20-F/10-K/A + fp=FY 동시 충족 + (손익항목 300~400일 기간 검증) + 정정공시(filed) 최신 우선."""
+        by_end: dict[str, tuple[float, str]] = {}
         for tag in tags:
             units = (us_gaap.get(tag) or {}).get("units") or {}
             entries = units.get("USD") or []
             for e in entries:
-                form = str(e.get("form") or "")
-                fp = str(e.get("fp") or "")
-                if form not in ("10-K", "20-F", "10-K/A") and fp != "FY":
+                form = str(e.get("form") or "").upper()
+                fp = str(e.get("fp") or "").upper()
+                if form not in ("10-K", "20-F", "10-K/A") or fp != "FY":
                     continue
                 val = _parse_float(e.get("val"))
-                end = str(e.get("end") or "")
+                end = str(e.get("end") or "")[:10]
+                filed = str(e.get("filed") or "")[:10]
                 if val is None or len(end) < 10:
                     continue
-                if end > best_end:
-                    best_end = end
-                    best_val = val
-            if best_val is not None:
+                if is_flow:
+                    start = str(e.get("start") or "")[:10]
+                    if len(start) < 10:
+                        continue
+                    try:
+                        d_s = datetime.strptime(start, "%Y-%m-%d").date()
+                        d_e = datetime.strptime(end, "%Y-%m-%d").date()
+                        span = (d_e - d_s).days
+                        if not (300 <= span <= 400):
+                            continue
+                    except ValueError:
+                        continue
+                prev = by_end.get(end)
+                if prev is None or filed >= prev[1]:
+                    by_end[end] = (val, filed)
+            if by_end:
                 break
-        return best_val, best_end
+        return by_end
 
-    net_inc, end_ni = _latest_annual(("NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"))
-    equity, end_eq = _latest_annual((
+    ni_map = _annual_by_end(("NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"), is_flow=True)
+    eq_map = _annual_by_end((
         "StockholdersEquity",
         "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
-    ))
-    liab, _ = _latest_annual(("Liabilities",))
-    assets, _ = _latest_annual(("Assets",))
+    ), is_flow=False)
+    liab_map = _annual_by_end(("Liabilities",), is_flow=False)
+    assets_map = _annual_by_end(("Assets",), is_flow=False)
+
+    if not eq_map:
+        return {}
+
+    # Choose the latest equity fiscal-year end and ONLY combine metrics from the SAME fiscal year-end (±7d for 52/53w calendars)
+    def _match_end(m: dict[str, tuple[float, str]], target_end: str) -> float | None:
+        if target_end in m:
+            return m[target_end][0]
+        try:
+            dt_t = datetime.strptime(target_end, "%Y-%m-%d").date()
+            for k, (v, _) in sorted(m.items(), reverse=True):
+                dt_k = datetime.strptime(k, "%Y-%m-%d").date()
+                if abs((dt_t - dt_k).days) <= 7:
+                    return v
+        except ValueError:
+            pass
+        return None
+
+    best_end = max(eq_map.keys())
+    equity = eq_map[best_end][0]
+    net_inc = _match_end(ni_map, best_end)
+    liab = _match_end(liab_map, best_end)
+    assets = _match_end(assets_map, best_end)
     if liab is None and assets is not None and equity is not None:
         liab = assets - equity
 
     out: dict[str, Any] = {}
     if equity is not None and equity != 0:
-        if net_inc is not None and equity > 0:
-            out["roe"] = round((net_inc / equity) * 100.0, 1)
-        elif equity < 0:
-            # Negative equity (capital impairment / heavy buyback)
+        if equity < 0:
             out["debt_ratio"] = -1.0
-        if liab is not None and equity > 0:
-            out["debt_ratio"] = round((liab / equity) * 100.0, 1)
-    if end_ni or end_eq:
-        out["sec_period"] = (end_ni or end_eq)[:7].replace("-", ".")
+        else:
+            if net_inc is not None:
+                out["roe"] = round((net_inc / equity) * 100.0, 1)
+            if liab is not None:
+                out["debt_ratio"] = round((liab / equity) * 100.0, 1)
+    out["sec_period"] = best_end[:7].replace("-", ".")
     return out
 
 
@@ -658,80 +773,138 @@ def fetch_us_financial_and_profile(
     if qtr_tbl:
         stmt_obj["quarter"] = qtr_tbl
 
+    def _parse_col_date(col_obj: dict[str, Any]) -> date | None:
+        # P0-B: Always inspect full 8-digit key (e.g. '20251231') BEFORE month-truncated title ('2025.12')!
+        raw_k = str(col_obj.get("key") or "").strip()
+        raw_t = str(col_obj.get("title") or "").strip()
+        for cand in (raw_k, raw_t):
+            digits = re.sub(r"[^0-9]", "", cand)
+            if len(digits) >= 8:
+                try:
+                    return date(int(digits[:4]), int(digits[4:6]), int(digits[6:8]))
+                except ValueError:
+                    pass
+        for cand in (raw_k, raw_t):
+            digits = re.sub(r"[^0-9]", "", cand)
+            if len(digits) >= 6:
+                try:
+                    return date(int(digits[:4]), int(digits[4:6]), 15)
+                except ValueError:
+                    pass
+        return None
+
+    def _periods_match_month(p_a: str, p_b: str) -> bool:
+        """P0-A: Exact YYYY.MM match (or ±1 month for 52/53-week fiscal calendars crossing month-end, NEVER different fiscal year!)."""
+        da = re.sub(r"[^0-9]", "", str(p_a or ""))
+        db_s = re.sub(r"[^0-9]", "", str(p_b or ""))
+        if len(da) < 6 or len(db_s) < 6:
+            return False
+        ya, ma = int(da[:4]), int(da[4:6])
+        yb, mb = int(db_s[:4]), int(db_s[4:6])
+        return abs((ya * 12 + ma) - (yb * 12 + mb)) <= 1
+
     fin_rec: dict[str, Any] | None = None
     if isinstance(fin_a, dict) and fin_a.get("trTitleList") and fin_a.get("rowList"):
         cols = [c for c in fin_a["trTitleList"] if isinstance(c, dict) and c.get("key")]
         by_t = {str(r.get("title") or "").strip(): (r.get("columns") or {}) for r in fin_a["rowList"] if isinstance(r, dict)}
 
-        def _row_series(title: str) -> list[tuple[str, float, bool]]:
+        def _val_in_col(title: str, col_obj: dict[str, Any]) -> float | None:
             cmap = by_t.get(title) or {}
-            res = []
-            for c in cols:
-                cell = cmap.get(c["key"])
-                v = _parse_float(cell.get("value") if isinstance(cell, dict) else cell)
-                if v is not None:
-                    res.append((str(c.get("title") or c["key"]).strip()[:7], v, c.get("isConsensus") == "Y"))
-            return res
+            cell = cmap.get(col_obj["key"])
+            return _parse_float(cell.get("value") if isinstance(cell, dict) else cell)
 
-        rev_s = _row_series("매출액")
-        ebit_s = _row_series("EBIT")
-        ni_s = _row_series("당기순이익")
-        per_s = _row_series("PER")
-        pbr_s = _row_series("PBR")
-        roa_s = _row_series("ROA")
-        div_s = _row_series("배당수익률")
+        # P0-A: Pick ONE canonical latest actual (non-consensus) annual column that has EBIT/NI/Rev
+        actual_cols = [c for c in cols if c.get("isConsensus") != "Y"]
+        cand_cols = actual_cols if actual_cols else cols
+        target_col = None
+        for c in reversed(cand_cols):
+            if any(_val_in_col(t, c) is not None for t in ("EBIT", "당기순이익", "매출액")):
+                target_col = c
+                break
 
-        # Prefer latest actual (non-consensus) annual period
-        def _latest_actual(ser: list[tuple[str, float, bool]]) -> tuple[str, float | None, float | None, str]:
-            actuals = [x for x in ser if not x[2]]
-            use = actuals if actuals else ser
-            if not use:
-                return "", None, None, ""
-            cur_p, cur_v, is_est = use[-1]
-            prev_v = use[-2][1] if len(use) >= 2 else None
-            return cur_p, cur_v, prev_v, ("추정" if is_est else "확정")
+        if target_col is not None:
+            target_period = str(target_col.get("title") or target_col["key"]).strip()[:7]
+            target_basis = "추정" if target_col.get("isConsensus") == "Y" else "확정"
+            target_dt = _parse_col_date(target_col)
 
-        p_rev, rev_cur, rev_prev, b_rev = _latest_actual(rev_s)
-        p_eb, eb_cur, eb_prev, b_eb = _latest_actual(ebit_s)
-        p_ni, ni_cur, _, b_ni = _latest_actual(ni_s)
-        _, per_cur, _, _ = _latest_actual(per_s)
-        _, pbr_cur, _, _ = _latest_actual(pbr_s)
-        _, roa_cur, _, _ = _latest_actual(roa_s)
-        _, div_cur, _, _ = _latest_actual(div_s)
+            # P0-B: Find prior annual column whose fiscal-end date is strictly 300..400 days earlier (rejects 2-day TTMI duplicates!)
+            prev_col = None
+            if target_dt is not None:
+                for c in reversed(cand_cols):
+                    if c["key"] == target_col["key"]:
+                        continue
+                    c_dt = _parse_col_date(c)
+                    if c_dt is None:
+                        continue
+                    gap = (target_dt - c_dt).days
+                    if 300 <= gap <= 400:
+                        prev_col = c
+                        break
 
-        rev_yoy = None
-        if rev_cur is not None and rev_prev is not None and rev_prev > 0:
-            rev_yoy = round(((rev_cur - rev_prev) / abs(rev_prev)) * 100.0, 1)
+            # Extract ALL Naver annual metrics strictly from target_col (zero cross-period mixing!)
+            rev_cur = _val_in_col("매출액", target_col)
+            eb_cur = _val_in_col("EBIT", target_col)
+            ni_cur = _val_in_col("당기순이익", target_col)
+            per_cur = _val_in_col("PER", target_col)
+            pbr_cur = _val_in_col("PBR", target_col)
+            roa_cur = _val_in_col("ROA", target_col)
+            div_cur = _val_in_col("배당수익률", target_col)
 
-        # Pull official SEC EDGAR XBRL ROE & Debt Ratio for accurate 4/4 scoring
-        sec_r = _fetch_sec_xbrl_ratios(cik) if (use_sec_xbrl and cik) else {}
-        roe_val = sec_r.get("roe")
-        debt_val = sec_r.get("debt_ratio")
-        # Append SEC ROE / Debt Ratio rows to annual statement summary if available
-        if ann_tbl and (roe_val is not None or debt_val is not None):
-            n_cols = len(ann_tbl["cols"])
-            if roe_val is not None:
-                ann_tbl["rows"]["ROE"] = [None] * (n_cols - 1) + [roe_val]
-            if debt_val is not None and debt_val >= 0:
-                ann_tbl["rows"]["부채비율"] = [None] * (n_cols - 1) + [debt_val]
+            rev_prev = _val_in_col("매출액", prev_col) if prev_col is not None else None
+            eb_prev = _val_in_col("EBIT", prev_col) if prev_col is not None else None
 
-        fin_rec = {
-            "per": per_cur if (per_cur is not None and per_cur > 0) else None,
-            "pbr": pbr_cur if (pbr_cur is not None and pbr_cur > 0) else None,
-            "roe": roe_val,
-            "roa": roa_cur,
-            "debt_ratio": debt_val,
-            "revenue_yoy": rev_yoy,
-            "op_income": round(eb_cur, 1) if eb_cur is not None else None,
-            "op_income_prev": round(eb_prev, 1) if eb_prev is not None else None,
-            "net_income": round(ni_cur, 1) if ni_cur is not None else None,
-            "div_yield": div_cur,
-            "fin_period": p_eb or p_ni or p_rev or sec_r.get("sec_period", ""),
-            "fin_basis": b_eb or b_ni or b_rev or "확정",
-            "statement_json": json.dumps(stmt_obj, ensure_ascii=False) if stmt_obj else "",
-            "consensus_json": json.dumps(consensus_obj, ensure_ascii=False) if consensus_obj else "",
-            "source": "naver_sec" if sec_r else "naver",
-        }
+            rev_yoy = None
+            if rev_cur is not None and rev_prev is not None and rev_prev > 0:
+                rev_yoy = round(((rev_cur - rev_prev) / abs(rev_prev)) * 100.0, 1)
+
+            # Pull official SEC EDGAR XBRL ROE & Debt Ratio
+            sec_r = _fetch_sec_xbrl_ratios(cik) if (use_sec_xbrl and cik) else {}
+            sec_roe = sec_r.get("roe")
+            sec_debt = sec_r.get("debt_ratio")
+            sec_period = str(sec_r.get("sec_period") or "").strip()
+
+            # P0-A: Attach SEC ROE / Debt Ratio to ann_tbl ONLY in the exact matching month column (NEVER year-only!)
+            if ann_tbl and sec_period and (sec_roe is not None or (sec_debt is not None and sec_debt >= 0)):
+                n_cols = len(ann_tbl["cols"])
+                match_idx = None
+                for idx_c, col_obj in enumerate(ann_tbl["cols"]):
+                    if col_obj.get("est"):
+                        continue
+                    ct = str(col_obj.get("title") or "").strip()
+                    if _periods_match_month(ct, sec_period):
+                        match_idx = idx_c
+                if match_idx is not None:
+                    if sec_roe is not None:
+                        row_r = [None] * n_cols
+                        row_r[match_idx] = sec_roe
+                        ann_tbl["rows"]["ROE"] = row_r
+                    if sec_debt is not None and sec_debt >= 0:
+                        row_d = [None] * n_cols
+                        row_d[match_idx] = sec_debt
+                        ann_tbl["rows"]["부채비율"] = row_d
+
+            # P0-A: Use SEC ROE / Debt Ratio for current scoring ONLY when sec_period matches target_period (±1 month)!
+            sec_matches_target = bool(sec_period and _periods_match_month(target_period, sec_period))
+            roe_val = sec_roe if sec_matches_target else None
+            debt_val = sec_debt if sec_matches_target else None
+
+            fin_rec = {
+                "per": per_cur if (per_cur is not None and per_cur > 0) else None,
+                "pbr": pbr_cur if (pbr_cur is not None and pbr_cur > 0) else None,
+                "roe": roe_val,
+                "roa": roa_cur,
+                "debt_ratio": debt_val,
+                "revenue_yoy": rev_yoy,
+                "op_income": round(eb_cur, 1) if eb_cur is not None else None,
+                "op_income_prev": round(eb_prev, 1) if eb_prev is not None else None,
+                "net_income": round(ni_cur, 1) if ni_cur is not None else None,
+                "div_yield": div_cur,
+                "fin_period": target_period,
+                "fin_basis": target_basis,
+                "statement_json": json.dumps(stmt_obj, ensure_ascii=False) if stmt_obj else "",
+                "consensus_json": json.dumps(consensus_obj, ensure_ascii=False) if consensus_obj else "",
+                "source": "naver_sec" if sec_matches_target else "naver",
+            }
 
     # Build company profile (Korean overview + live valuation + consensus + CIK)
     prof_rec: dict[str, Any] | None = None
@@ -777,7 +950,7 @@ def collect_financials_and_profiles_smart(
     targets: list[dict[str, Any]],
     max_age_days: int = 14,
     workers: int = 8,
-    sec_limit: int = 180,
+    sec_limit: int = 450,
     db_path: Path = DB_PATH,
 ) -> dict[str, int]:
     """우선순위 종목(TOP 후보 + 시총 상위)의 재무·컨센서스·기업개요 캐시 기반 수집."""
@@ -847,7 +1020,8 @@ def _fetch_yahoo_macro_item(
         gmtoff = int(meta.get("gmtoffset") or -18000)
         tz_ex = timezone(timedelta(seconds=gmtoff))
 
-        bars: list[dict[str, Any]] = []
+        bars_by_date: dict[str, dict[str, Any]] = {}
+        raw_c_by_date: dict[str, float] = {}
         for i, ts in enumerate(ts_list):
             if i >= len(closes) or closes[i] is None:
                 continue
@@ -858,21 +1032,30 @@ def _fetch_yahoo_macro_item(
             hi = float(highs[i]) if (i < len(highs) and highs[i] is not None and math.isfinite(highs[i])) else max(op, cl)
             lo = float(lows[i]) if (i < len(lows) and lows[i] is not None and math.isfinite(lows[i])) else min(op, cl)
             td = datetime.fromtimestamp(int(ts), tz=tz_ex).strftime("%Y-%m-%d")
-            bars.append({"d": td, "o": round(op, 2), "h": round(hi, 2), "l": round(lo, 2), "c": round(cl, 2)})
+            bars_by_date[td] = {"d": td, "o": round(op, 2), "h": round(hi, 2), "l": round(lo, 2), "c": round(cl, 2)}
+            raw_c_by_date[td] = cl
 
-        # Deduplicate by date keeping last
-        dedup_map = {b["d"]: b for b in bars}
-        bars = [dedup_map[k] for k in sorted(dedup_map.keys())]
+        sorted_dates = sorted(bars_by_date.keys())
+        bars = [bars_by_date[k] for k in sorted_dates]
+        # P1-G: Use unrounded raw closes for exact 1:1 parity with functions/api/us/live-macro.js (round ONLY final outputs)!
+        raw_closes = [raw_c_by_date[k] for k in sorted_dates]
 
-        reg_price = _parse_float(meta.get("regularMarketPrice"))
-        prev_close = _parse_float(meta.get("chartPreviousClose") or meta.get("previousClose"))
-        if reg_price is None and bars:
-            reg_price = bars[-1]["c"]
-        if len(bars) >= 2:
-            # Prefer exact prior trading bar close for reliable 1D % change
-            prev_bar_c = bars[-2]["c"]
-            if prev_bar_c > 0:
-                prev_close = prev_bar_c
+        last_raw_val = _parse_float(closes[-1]) if closes else None
+        last_raw_is_null = bool(closes) and (last_raw_val is None or last_raw_val <= 0)
+        live_reg_price = _parse_float(meta.get("regularMarketPrice"))
+        reg_price = (
+            live_reg_price
+            if (live_reg_price is not None and live_reg_price > 0)
+            else (raw_closes[-1] if raw_closes else None)
+        )
+        meta_prev = _parse_float(meta.get("previousClose")) or _parse_float(meta.get("chartPreviousClose"))
+        prev_close: float | None = None
+        if last_raw_is_null and live_reg_price is not None and live_reg_price > 0 and len(raw_closes) >= 1:
+            prev_close = raw_closes[-1]
+        elif len(raw_closes) >= 2 and raw_closes[-2] > 0:
+            prev_close = raw_closes[-2]
+        elif meta_prev is not None and meta_prev > 0:
+            prev_close = meta_prev
 
         chg = round(reg_price - prev_close, 2) if (reg_price is not None and prev_close) else None
         chg_pct = round(((reg_price - prev_close) / prev_close) * 100.0, 2) if (reg_price is not None and prev_close and prev_close > 0) else None
@@ -884,14 +1067,18 @@ def _fetch_yahoo_macro_item(
             dt_kst = datetime.fromtimestamp(int(mkt_time), tz=timezone.utc).astimezone(KST)
             obs_str = dt_kst.strftime("%m-%d %H:%M KST")
 
-        # Determine US market session (ET regular 09:30~16:00 Mon-Fri)
-        now_et = datetime.now(ET)
-        is_us_open = (
-            now_et.weekday() < 5
-            and (9, 30) <= (now_et.hour, now_et.minute) < (16, 0)
-            and idx_id in ("SPX", "IXIC", "DJI", "SOX", "RUT", "VIX")
-        )
-        session = "장중" if is_us_open else "마감"
+        # P1-H: Exact 1:1 marketState mapping with Edge API (unknown/empty -> "", CLOSED -> "마감")
+        mstate = str(meta.get("marketState") or "").strip().upper()
+        if mstate == "REGULAR":
+            session = "정규장"
+        elif mstate in ("PRE", "PREPRE"):
+            session = "프리장"
+        elif mstate in ("POST", "POSTPOST"):
+            session = "애프터"
+        elif mstate == "CLOSED":
+            session = "마감"
+        else:
+            session = ""
 
         item: dict[str, Any] = {
             "id": idx_id,
@@ -935,13 +1122,16 @@ def fetch_cnn_fear_greed() -> dict[str, Any]:
         if score is None:
             return {}
         rating_en = str(fg.get("rating") or "").strip().lower()
+        p_close = _parse_float(fg.get("previous_close"))
+        p_1w = _parse_float(fg.get("previous_1_week"))
+        p_1m = _parse_float(fg.get("previous_1_month"))
         return {
             "score": round(score, 1),
             "rating": rating_en,
             "rating_ko": rating_ko_map.get(rating_en, rating_en or "중립"),
-            "previous_close": round(_parse_float(fg.get("previous_close")) or score, 1),
-            "previous_1_week": round(_parse_float(fg.get("previous_1_week")) or score, 1),
-            "previous_1_month": round(_parse_float(fg.get("previous_1_month")) or score, 1),
+            "previous_close": round(p_close, 1) if p_close is not None else None,
+            "previous_1_week": round(p_1w, 1) if p_1w is not None else None,
+            "previous_1_month": round(p_1m, 1) if p_1m is not None else None,
             "timestamp": str(fg.get("timestamp") or "")[:19],
             "source": "CNN Fear & Greed",
         }
@@ -951,24 +1141,83 @@ def fetch_cnn_fear_greed() -> dict[str, Any]:
 
 
 def compute_us_breadth_from_db(db_path: Path = DB_PATH) -> dict[str, dict[str, Any]]:
-    """us_market.db 시총 상위 NASDAQ·NYSE 전종목 기준 등락 종목 수(상승·보합·하락) 산출."""
+    """us_market.db 최신 활성 유니버스(last_seen_date 기준) NASDAQ·NYSE 전종목 등락 종목 수 산출."""
     out: dict[str, dict[str, Any]] = {}
     if not db_path.exists():
         return out
     try:
         with db.get_conn(db_path) as conn:
-            rows = conn.execute(
-                """
-                SELECT market,
-                       SUM(CASE WHEN change_pct > 0.0001 THEN 1 ELSE 0 END) AS rise,
-                       SUM(CASE WHEN ABS(change_pct) <= 0.0001 THEN 1 ELSE 0 END) AS steady,
-                       SUM(CASE WHEN change_pct < -0.0001 THEN 1 ELSE 0 END) AS fall,
-                       COUNT(*) AS total
-                FROM symbols
-                WHERE is_etf = 0 AND close > 0 AND market IN ('NYSE', 'NASDAQ')
-                GROUP BY market
-                """
-            ).fetchall()
+            max_seen_row = conn.execute("SELECT MAX(last_seen_date) FROM symbols").fetchone()
+            max_seen = str(max_seen_row[0] or "") if max_seen_row else ""
+            # P1-E: Determine dominant latest trade date within the ACTIVE universe (last_seen_date = max_seen)
+            # so a single outlier/weekend timestamp or inactive symbol cannot wipe out exchange breadth!
+            max_upd = ""
+            if max_seen:
+                date_rows = conn.execute(
+                    """
+                    SELECT substr(updated_at, 1, 10) AS d, COUNT(*) AS cnt
+                    FROM symbols
+                    WHERE is_etf = 0 AND close > 0 AND change_pct IS NOT NULL
+                      AND market IN ('NYSE', 'NASDAQ') AND last_seen_date = ?
+                      AND length(updated_at) >= 10
+                    GROUP BY d
+                    ORDER BY d DESC
+                    """,
+                    (max_seen,),
+                ).fetchall()
+                if date_rows:
+                    total_dated = sum(int(r["cnt"]) for r in date_rows)
+                    # P1-E: Use math.ceil so strict >= 25.0% threshold is enforced (449/1798=24.97% rejected, 450/1798=25.03% accepted)
+                    min_dominant = max(1, math.ceil(total_dated * 0.25))
+                    dom = next((str(r["d"]) for r in date_rows if int(r["cnt"]) >= min_dominant), None)
+                    if dom is None:
+                        dom = str(max(date_rows, key=lambda r: (int(r["cnt"]), str(r["d"])))["d"])
+                    max_upd = dom
+            if max_seen and len(max_upd) == 10:
+                rows = conn.execute(
+                    """
+                    SELECT market,
+                           SUM(CASE WHEN change_pct > 0.0001 THEN 1 ELSE 0 END) AS rise,
+                           SUM(CASE WHEN ABS(change_pct) <= 0.0001 THEN 1 ELSE 0 END) AS steady,
+                           SUM(CASE WHEN change_pct < -0.0001 THEN 1 ELSE 0 END) AS fall,
+                           COUNT(*) AS total
+                    FROM symbols
+                    WHERE is_etf = 0 AND close > 0 AND change_pct IS NOT NULL
+                      AND market IN ('NYSE', 'NASDAQ') AND last_seen_date = ?
+                      AND substr(updated_at, 1, 10) = ?
+                    GROUP BY market
+                    """,
+                    (max_seen, max_upd),
+                ).fetchall()
+            elif max_seen:
+                rows = conn.execute(
+                    """
+                    SELECT market,
+                           SUM(CASE WHEN change_pct > 0.0001 THEN 1 ELSE 0 END) AS rise,
+                           SUM(CASE WHEN ABS(change_pct) <= 0.0001 THEN 1 ELSE 0 END) AS steady,
+                           SUM(CASE WHEN change_pct < -0.0001 THEN 1 ELSE 0 END) AS fall,
+                           COUNT(*) AS total
+                    FROM symbols
+                    WHERE is_etf = 0 AND close > 0 AND change_pct IS NOT NULL
+                      AND market IN ('NYSE', 'NASDAQ') AND last_seen_date = ?
+                    GROUP BY market
+                    """,
+                    (max_seen,),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT market,
+                           SUM(CASE WHEN change_pct > 0.0001 THEN 1 ELSE 0 END) AS rise,
+                           SUM(CASE WHEN ABS(change_pct) <= 0.0001 THEN 1 ELSE 0 END) AS steady,
+                           SUM(CASE WHEN change_pct < -0.0001 THEN 1 ELSE 0 END) AS fall,
+                           COUNT(*) AS total
+                    FROM symbols
+                    WHERE is_etf = 0 AND close > 0 AND change_pct IS NOT NULL
+                      AND market IN ('NYSE', 'NASDAQ')
+                    GROUP BY market
+                    """
+                ).fetchall()
         for r in rows:
             mkt = str(r["market"])
             # Map NYSE -> SPX hero card, NASDAQ -> IXIC hero card
@@ -1061,8 +1310,12 @@ def fetch_us_intraday_chart(code: str, interval: str = "5m") -> dict[str, Any]:
                 lows = q0.get("low") or []
                 closes = q0.get("close") or []
                 vols = q0.get("volume") or []
-                gmtoff = int(meta.get("gmtoffset") or -18000)
-                tz_ex = timezone(timedelta(seconds=gmtoff))
+                # P1-F: Use IANA DST-aware ZoneInfo (America/New_York) so DST transitions never shift intraday timestamps by 1h!
+                tz_name = str(meta.get("exchangeTimezoneName") or "America/New_York").strip()
+                try:
+                    tz_ex = ZoneInfo(tz_name)
+                except Exception:
+                    tz_ex = ET
                 is_intra = iv in ("1m", "5m", "15m", "60m")
                 for i, ts in enumerate(ts_list):
                     if i >= len(closes) or closes[i] is None:

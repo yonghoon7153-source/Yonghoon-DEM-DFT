@@ -47,10 +47,11 @@ def main() -> int:
         day_dir / f"briefing_{args.date}.json",
         day_dir / "ready_for_codex.json",
     ]
-    existing = [p for p in files if p.exists()]
-    if not existing:
-        print(f"오류: 동기화할 파일이 없습니다: {day_dir}", file=sys.stderr)
+    missing = [p.name for p in files if not p.is_file() or p.stat().st_size == 0]
+    if missing:
+        print(f"오류: 필수 동기화 파일 누락 ({day_dir}): {', '.join(missing)}", file=sys.stderr)
         return 1
+    existing = files
 
     drive_root = _find_local_drive_root()
     if drive_root is not None:
@@ -64,15 +65,13 @@ def main() -> int:
         print(json.dumps({"mode": "google_drive_desktop", "market": args.market, "date": args.date, "synced": synced}, ensure_ascii=False))
         return 0
 
-    # Fallback: gdrive CLI
-    parent_id = "1dmyHu39L3v58nKftmhZpOVsflXP5NDxY"
-    res = subprocess.run(
-        ["gdrive", "readonly", "search", f"'{parent_id}' in parents and name='{args.date}' and trashed=false"],
-        capture_output=True,
-        text=True,
+    # P1-08: Never fake-succeed without actually uploading when local Drive mount is missing!
+    print(
+        f"오류: 로컬 Google Drive 마운트(G:\\내 드라이브\\국장-반등데스크)를 찾을 수 없어 "
+        f"{args.market.upper()} {args.date} 파일을 동기화하지 못했습니다.",
+        file=sys.stderr,
     )
-    print(res.stdout or res.stderr)
-    return res.returncode
+    return 2
 
 
 if __name__ == "__main__":

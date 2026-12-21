@@ -167,6 +167,10 @@ def get_conn(db_path: Path = DB_PATH):
 def init_db(db_path: Path = DB_PATH) -> None:
     with get_conn(db_path) as conn:
         conn.executescript(SCHEMA_SQL)
+        # Safe online migration for P1-06 active universe tracking
+        cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(symbols)").fetchall()}
+        if "last_seen_date" not in cols:
+            conn.execute("ALTER TABLE symbols ADD COLUMN last_seen_date TEXT DEFAULT ''")
 
 
 def is_us_quote_date_compatible(bar_date: str, updated_at: str) -> bool:
@@ -191,9 +195,13 @@ def is_us_quote_date_compatible(bar_date: str, updated_at: str) -> bool:
 
 
 def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> int:
-    now_iso = datetime.now().isoformat(timespec="seconds")
+    now_dt = datetime.now()
+    now_iso = now_dt.isoformat(timespec="seconds")
+    today_iso = now_dt.strftime("%Y-%m-%d")
     payload = []
     for r in rows:
+        raw_chg = r.get("change_pct")
+        chg_val = float(raw_chg) if raw_chg is not None else None
         payload.append((
             str(r["code"]).strip().upper(),
             str(r.get("reuters_code") or "").strip(),
@@ -203,14 +211,15 @@ def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> i
             str(r.get("sector") or "기타").strip(),
             str(r.get("industry_raw") or "").strip(),
             float(r.get("close") or 0.0),
-            float(r.get("change_pct") or 0.0),
+            chg_val,
             float(r.get("market_cap") or 0.0),
             int(r.get("volume") or 0),
             float(r.get("trading_value") or 0.0),
             1 if r.get("is_etf") else 0,
             str(r.get("cik") or "").strip(),
             (float(r["dividend_yield"]) if r.get("dividend_yield") is not None else None),
-            str(r.get("updated_at") or now_iso),
+            (str(r["updated_at"]) if ("updated_at" in r and r["updated_at"] is not None) else now_iso),
+            str(r.get("last_seen_date") or today_iso),
         ))
     if not payload:
         return 0
@@ -220,8 +229,8 @@ def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> i
             INSERT INTO symbols (
                 code, reuters_code, name, name_en, market, sector, industry_raw,
                 close, change_pct, market_cap, volume, trading_value, is_etf,
-                cik, dividend_yield, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                cik, dividend_yield, updated_at, last_seen_date
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(code) DO UPDATE SET
                 reuters_code = CASE WHEN excluded.reuters_code != '' THEN excluded.reuters_code ELSE symbols.reuters_code END,
                 name = excluded.name,
@@ -237,7 +246,8 @@ def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> i
                 is_etf = excluded.is_etf,
                 cik = CASE WHEN excluded.cik != '' THEN excluded.cik ELSE symbols.cik END,
                 dividend_yield = COALESCE(excluded.dividend_yield, symbols.dividend_yield),
-                updated_at = excluded.updated_at
+                updated_at = excluded.updated_at,
+                last_seen_date = excluded.last_seen_date
             """,
             payload,
         )
@@ -270,6 +280,7 @@ def replace_ohlcv_for_code(
     rows: Iterable[tuple[str, str, float, float, float, float, int]],
     db_path: Path = DB_PATH,
     min_rows: int = 25,
+    min_max_date: str = "",
 ) -> int:
     dedup: dict[str, tuple[str, str, float, float, float, float, int]] = {}
     for row in rows:
@@ -283,7 +294,10 @@ def replace_ohlcv_for_code(
     clean = [dedup[k] for k in sorted(dedup.keys())]
     if len(clean) < min_rows:
         raise RuntimeError(f"US OHLCV 교체 거부({code}): {len(clean)}봉 < 최소 {min_rows}봉")
+    if min_max_date and clean[-1][1] < min_max_date:
+        raise RuntimeError(f"US OHLCV 교체 거부({code}): 최신일 {clean[-1][1]} < 기존 {min_max_date}")
     with get_conn(db_path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
         conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
         conn.executemany(
             "INSERT INTO daily_ohlcv (code, trade_date, open, high, low, close, volume) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -293,6 +307,7 @@ def replace_ohlcv_for_code(
 
 
 def upsert_financial(code: str, fin: dict[str, Any], db_path: Path = DB_PATH) -> None:
+    """재무 레코드 업서트 (P0-A: 동일 회계월 재수집 포함, 완전한 기간 스냅샷 저장 시 과거 COALESCE 잔존 전면 차단)."""
     now_iso = datetime.now().isoformat(timespec="seconds")
     with get_conn(db_path) as conn:
         conn.execute(
@@ -304,19 +319,19 @@ def upsert_financial(code: str, fin: dict[str, Any], db_path: Path = DB_PATH) ->
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(code) DO UPDATE SET
                 sector = CASE WHEN excluded.sector != '' THEN excluded.sector ELSE financials.sector END,
-                per = COALESCE(excluded.per, financials.per),
-                pbr = COALESCE(excluded.pbr, financials.pbr),
-                roe = COALESCE(excluded.roe, financials.roe),
-                roa = COALESCE(excluded.roa, financials.roa),
-                debt_ratio = COALESCE(excluded.debt_ratio, financials.debt_ratio),
-                revenue_yoy = COALESCE(excluded.revenue_yoy, financials.revenue_yoy),
-                op_income = COALESCE(excluded.op_income, financials.op_income),
-                op_income_prev = COALESCE(excluded.op_income_prev, financials.op_income_prev),
-                net_income = COALESCE(excluded.net_income, financials.net_income),
-                div_yield = COALESCE(excluded.div_yield, financials.div_yield),
+                per = CASE WHEN excluded.fin_period != '' THEN excluded.per ELSE COALESCE(excluded.per, financials.per) END,
+                pbr = CASE WHEN excluded.fin_period != '' THEN excluded.pbr ELSE COALESCE(excluded.pbr, financials.pbr) END,
+                roe = CASE WHEN excluded.fin_period != '' THEN excluded.roe ELSE COALESCE(excluded.roe, financials.roe) END,
+                roa = CASE WHEN excluded.fin_period != '' THEN excluded.roa ELSE COALESCE(excluded.roa, financials.roa) END,
+                debt_ratio = CASE WHEN excluded.fin_period != '' THEN excluded.debt_ratio ELSE COALESCE(excluded.debt_ratio, financials.debt_ratio) END,
+                revenue_yoy = CASE WHEN excluded.fin_period != '' THEN excluded.revenue_yoy ELSE COALESCE(excluded.revenue_yoy, financials.revenue_yoy) END,
+                op_income = CASE WHEN excluded.fin_period != '' THEN excluded.op_income ELSE COALESCE(excluded.op_income, financials.op_income) END,
+                op_income_prev = CASE WHEN excluded.fin_period != '' THEN excluded.op_income_prev ELSE COALESCE(excluded.op_income_prev, financials.op_income_prev) END,
+                net_income = CASE WHEN excluded.fin_period != '' THEN excluded.net_income ELSE COALESCE(excluded.net_income, financials.net_income) END,
+                div_yield = CASE WHEN excluded.fin_period != '' THEN excluded.div_yield ELSE COALESCE(excluded.div_yield, financials.div_yield) END,
                 fin_period = CASE WHEN excluded.fin_period != '' THEN excluded.fin_period ELSE financials.fin_period END,
-                fin_basis = CASE WHEN excluded.fin_basis != '' THEN excluded.fin_basis ELSE financials.fin_basis END,
-                statement_json = CASE WHEN excluded.statement_json != '' THEN excluded.statement_json ELSE financials.statement_json END,
+                fin_basis = CASE WHEN excluded.fin_period != '' THEN excluded.fin_basis ELSE financials.fin_basis END,
+                statement_json = CASE WHEN excluded.fin_period != '' THEN excluded.statement_json WHEN excluded.statement_json != '' THEN excluded.statement_json ELSE financials.statement_json END,
                 consensus_json = CASE WHEN excluded.consensus_json != '' THEN excluded.consensus_json ELSE financials.consensus_json END,
                 source = excluded.source,
                 updated_at = excluded.updated_at
@@ -437,31 +452,26 @@ def get_fresh_profile_codes(max_age_days: int = 30, db_path: Path = DB_PATH) -> 
     return {r["code"] for r in rows}
 
 
-def commit_ranking_version_and_activate(
+def stage_ranking_version(
     run_id: int,
     as_of_date: str,
-    release_dir: str,
     tab_bundles: dict[str, list[dict[str, Any]]],
     db_path: Path = DB_PATH,
 ) -> None:
-    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    """P0-D: 포인터 승격 전에 비활성 ranking_versions만 안전하게 스테이징(기존 active_releases·daily_rankings 불변)."""
     with get_conn(db_path) as conn:
         conn.execute("BEGIN IMMEDIATE")
         for tab, rows in tab_bundles.items():
             conn.execute("DELETE FROM ranking_versions WHERE run_id = ? AND tab = ?", (run_id, tab))
-            conn.execute("DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?", (as_of_date, tab))
             payload_v = []
-            payload_d = []
             for idx, r in enumerate(rows, start=1):
                 rank_pos = int(r.get("rank") or idx)
-                rec = (
-                    as_of_date, tab, str(r["code"]), rank_pos,
+                payload_v.append((
+                    run_id, as_of_date, tab, str(r["code"]), rank_pos,
                     int(r.get("fin_score") or 0), int(r.get("rebound_score") or 0),
                     float(r.get("close") or 0.0), str(r.get("name") or ""),
                     str(r.get("market") or ""), str(r.get("sector") or ""),
-                )
-                payload_v.append((run_id,) + rec)
-                payload_d.append(rec)
+                ))
             if payload_v:
                 conn.executemany(
                     """
@@ -471,14 +481,6 @@ def commit_ranking_version_and_activate(
                     """,
                     payload_v,
                 )
-                conn.executemany(
-                    """
-                    INSERT INTO daily_rankings
-                    (as_of_date, tab, code, rank_pos, fin_score, rebound_score, close, name, market, sector)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    payload_d,
-                )
             conn.execute(
                 """
                 INSERT INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
@@ -486,6 +488,34 @@ def commit_ranking_version_and_activate(
                 ON CONFLICT(run_id, tab) DO UPDATE SET as_of_date = excluded.as_of_date, row_count = excluded.row_count
                 """,
                 (run_id, as_of_date, tab, len(payload_v)),
+            )
+
+
+def activate_ranking_release(
+    run_id: int,
+    as_of_date: str,
+    release_dir: str,
+    db_path: Path = DB_PATH,
+) -> None:
+    """P0-D: 포인터 커밋 이후 스테이징된 ranking_versions를 daily_rankings·active_releases에 반영."""
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with get_conn(db_path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        tabs = [
+            str(r["tab"])
+            for r in conn.execute("SELECT DISTINCT tab FROM ranking_version_tabs WHERE run_id = ?", (run_id,)).fetchall()
+        ]
+        for tab in tabs:
+            conn.execute("DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?", (as_of_date, tab))
+            conn.execute(
+                """
+                INSERT INTO daily_rankings
+                (as_of_date, tab, code, rank_pos, fin_score, rebound_score, close, name, market, sector)
+                SELECT as_of_date, tab, code, rank_pos, fin_score, rebound_score, close, name, market, sector
+                FROM ranking_versions
+                WHERE run_id = ? AND tab = ?
+                """,
+                (run_id, tab),
             )
         conn.execute(
             """
@@ -498,6 +528,17 @@ def commit_ranking_version_and_activate(
             """,
             (as_of_date, run_id, release_dir, now_iso),
         )
+
+
+def commit_ranking_version_and_activate(
+    run_id: int,
+    as_of_date: str,
+    release_dir: str,
+    tab_bundles: dict[str, list[dict[str, Any]]],
+    db_path: Path = DB_PATH,
+) -> None:
+    stage_ranking_version(run_id, as_of_date, tab_bundles, db_path=db_path)
+    activate_ranking_release(run_id, as_of_date, release_dir, db_path=db_path)
 
 
 def get_previous_rankings(
@@ -571,11 +612,12 @@ _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 
 def atomic_write_json(path: Path, payload: Any) -> None:
+    """P0-C: UTF-8 LF 바이트로 직접 기록해 Windows 작업 트리·Git blob·Linux CI 체크아웃 SHA-256을 100% 일치."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.parent / f".{path.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    payload_bytes = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     try:
-        tmp.write_text(text, encoding="utf-8")
+        tmp.write_bytes(payload_bytes)
         os.replace(tmp, path)
     finally:
         if tmp.exists():

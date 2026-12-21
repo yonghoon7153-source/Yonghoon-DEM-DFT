@@ -116,14 +116,15 @@ def score_us_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tup
         parts2.append("⚠ 매출 증가·영업이익 감소")
     c2_detail = " · ".join(parts2) if parts2 else "전년 비교 실적 부족"
 
-    # 3. 자본 효율 (SEC 10-K ROE >= 5%, ROE 미확보 시 Naver ROA >= 5% 폴백)
+    # 3. 자본 효율 (P0-02: 음수 자기자본을 ROE/ROA보다 먼저 판정 — 자본잠식 기업 ROA 우회 차단)
     debt_negative = bool(debt is not None and debt < 0)
     net_loss = bool(net is not None and net <= 0)
-    if roe is not None:
-        if debt_negative:
-            c3 = False
-            c3_detail = f"ROE {roe:.1f}% (⚠ 자본잠식·음수 자기자본으로 제외){period_tag}"
-        elif net_loss:
+    if debt_negative:
+        c3: bool | None = False
+        eff_txt = f"ROE {roe:.1f}%" if roe is not None else (f"ROA {roa:.1f}%" if roa is not None else "ROE/ROA")
+        c3_detail = f"{eff_txt} (⚠ 자기자본 음수·자본잠식으로 자본 효율 제외){period_tag}"
+    elif roe is not None:
+        if net_loss:
             c3 = False
             c3_detail = f"ROE {roe:.1f}% (비흑자로 제외){period_tag}"
         else:
@@ -136,21 +137,23 @@ def score_us_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tup
         c3 = False
         c3_detail = "ROE·ROA 정보 부족"
 
-    # 4. 안정·밸류 (미국 대형주 평균 멀티플 반영: 0<=부채비율<=250% AND (PER<=35 OR PBR<=6))
+    # 4. 안정·밸류 (P0-02: 검증된 부채비율 0~250% + 밸류 충족 시에만 통과; 부채비율 미수집은 None으로 분리)
     per_valid = per if (per is not None and per > 0) else None
     pbr_valid = pbr if (pbr is not None and pbr > 0) else None
     val_ok = (per_valid is not None and per_valid <= 35.0) or (pbr_valid is not None and pbr_valid <= 6.0)
     if debt_negative:
-        c4 = False
+        c4: bool | None = False
     elif debt is None:
-        c4 = (per_valid is not None and per_valid <= 30.0) or (pbr_valid is not None and pbr_valid <= 4.5)
+        c4 = None
     else:
         c4 = bool(0.0 <= debt <= 250.0 and val_ok)
 
     parts4 = []
     if debt_negative:
         parts4.append("자기자본 음수 (⚠ 자본잠식·자사주 소각 확인)")
-    elif debt is not None:
+    elif debt is None:
+        parts4.append("부채비율 미수집 (SEC 10-K 확인 필요 · 4/4 미부여)")
+    else:
         parts4.append(f"부채비율 {debt:.0f}%")
     if pbr_valid is not None:
         parts4.append(f"PBR {pbr_valid:.2f}x")
@@ -166,7 +169,7 @@ def score_us_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tup
         {"key": "roe", "label": "자본 효율(ROE/ROA)", "passed": c3, "detail": c3_detail},
         {"key": "health", "label": "안정·밸류", "passed": c4, "detail": c4_detail},
     ]
-    return sum(1 for c in checks if c["passed"]), checks
+    return sum(1 for c in checks if c["passed"] is True), checks
 
 
 def _parse_json_safe(raw: Any, default: Any) -> Any:
@@ -187,7 +190,8 @@ def _resolve_us_official_chg(sym: dict[str, Any], close_now: float, bar_date: st
         return None
     if bar_date and sym_upd and not db.is_us_quote_date_compatible(bar_date, sym_upd):
         return None
-    if abs(sym_cl - close_now) / max(sym_cl, close_now) > 0.005:
+    # P1-01: Tight 0.05% match (cents rounding only) so prior-day quotes never attach to moved bars
+    if abs(sym_cl - close_now) / max(sym_cl, close_now) > 0.0005:
         return None
     return round(float(sym_chg), 2)
 
@@ -199,10 +203,13 @@ def run_full_analysis(
     output_dir: Path | None = None,
     commit_rankings: bool = True,
     run_id: int | None = None,
+    active_codes: set[str] | None = None,
 ) -> dict[str, Any]:
     """us_market.db 전체 미장 종목 일괄 분석 → 스냅샷·색인·64샤드 JSON 생성."""
     with db.get_conn(db_path) as conn:
         sym_rows = [dict(r) for r in conn.execute("SELECT * FROM symbols").fetchall()]
+        if active_codes is not None:
+            sym_rows = [s for s in sym_rows if str(s["code"]) in active_codes]
         fin_rows = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM financials").fetchall()}
         prof_rows = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM company_profiles").fetchall()}
         cur = conn.execute(
@@ -249,9 +256,8 @@ def run_full_analysis(
         if tech is None:
             continue
 
-        # Preserve USD decimal precision (analyze_ohlcv_series rounds close to 2 decimals already!)
-        close_usd = round(float(closes[-1]), 2 if closes[-1] >= 1.0 else 4)
-        tech["close"] = close_usd
+        # Preserve exact ROUND_HALF_UP USD decimal precision from analyze_ohlcv_series (guarantees close == chart[-1].c!)
+        close_usd = float(tech["close"])
         # Override KRW liquidity flag with USD liquidity thresholds ($5M median 20d dollar volume & $2+ price)
         med20 = float(tech.get("median_tval20") or 0.0)
         is_low_liq = bool(
@@ -506,10 +512,13 @@ def run_full_analysis(
     )[:25]
     etf_rebound = [{**_compact_tab_row(x), "rank": i, "delta_badge": "—"} for i, x in enumerate(etf_rebound_raw, start=1)]
 
-    # Summary stats
+    # Summary stats (P0-E: separate fresh_market_counts excluding is_stale=True so stale-only exchange cannot pass promotion!)
     market_counts: dict[str, int] = defaultdict(int)
+    fresh_market_counts: dict[str, int] = defaultdict(int)
     for x in analyzed_all:
         market_counts[x["market"]] += 1
+        if not x.get("is_stale"):
+            fresh_market_counts[x["market"]] += 1
     confirmed_total = sum(1 for x in corp_stocks if x["is_confirmed"])
     surge_total = sum(1 for x in corp_stocks if x["is_surge"])
     fin3_reb5 = sum(1 for x in corp_stocks if x["fin_score"] >= 3 and x["rebound_score"] == 5)
@@ -595,6 +604,7 @@ def run_full_analysis(
             "analyzed_count": len(analyzed_all),
             "corp_liquid_count": len(corp_stocks),
             "market_counts": dict(market_counts),
+            "fresh_market_counts": dict(fresh_market_counts),
             "market_sector_counts": {k: dict(v) for k, v in mkt_sec_counts.items()},
             "confirmed_5_5_count": confirmed_total,
             "fin_and_rebound_count": fin3_reb5,

@@ -26,7 +26,7 @@
       <h2 class="comic-sheet-title">{{ comic.title }}</h2>
       {% if comic.subtitle %}<div class="muted" style="font-size:var(--fs-xs);margin-top:4px;">{{ comic.subtitle }}</div>{% endif %}
     </div>
-    <span class="tag-pill tag-mkt mono">{{ comic.panel_count or 6 }}컷 만화 · {{ comic.date }}</span>
+    <span class="tag-pill tag-mkt mono">{% if not B.date_consistent and comic.date != B.date %}오늘 만화 준비 중 · 직전 {% endif %}{{ comic.panel_count or 6 }}컷 만화 · {{ comic.date }}</span>
   </div>
   <figure class="comic-sheet-full">
     <img src="{{ comic.sheet_image }}{% if comic.sheet_v %}?v={{ comic.sheet_v }}{% endif %}" alt="{{ comic.title }}" width="848" height="1264" class="zoomable-comic">

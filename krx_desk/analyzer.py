@@ -313,13 +313,39 @@ def analyze_ohlcv_series(
     near_1m_high_ok = bool(dd_1m >= -5.0 and ret_1w > 0)
 
     # ── 5가지 기술적 조건 체크 (수익률 보장이 아닌 스크리닝 기준) ────────────
+    from decimal import Decimal, ROUND_HALF_UP
+
+    is_usd = str(currency or "KRW").upper() == "USD"
+    ma_dec = 4 if (is_usd and abs(float(closes[-1])) < 1.0) else (2 if is_usd else 1)
+
+    def _px_out(v: float) -> int | float:
+        if not is_usd:
+            return int(v)
+        fv = float(v)
+        q = Decimal("0.0001") if abs(fv) < 1.0 else Decimal("0.01")
+        return float(Decimal(str(fv)).quantize(q, rounding=ROUND_HALF_UP))
+
+    def _ma_out_window(arr_slice: np.ndarray) -> float:
+        if not is_usd:
+            return round(float(np.mean(arr_slice)), 1)
+        # P1-A: Exact Decimal mean + ROUND_HALF_UP so 259.665 -> 259.67 (no binary-float midpoint drift!)
+        s_dec = sum((Decimal(str(float(x))) for x in arr_slice), Decimal("0"))
+        avg_dec = s_dec / Decimal(len(arr_slice))
+        q = Decimal("0.0001") if ma_dec == 4 else Decimal("0.01")
+        return float(avg_dec.quantize(q, rounding=ROUND_HALF_UP))
+
+    ma5_disp = _ma_out_window(closes[-5:])
+    ma20_disp = _ma_out_window(closes[-20:])
+    ma60_disp = _ma_out_window(closes[-60:]) if n >= 60 else None
+    close_disp = _px_out(close_now)
+
     # 1) 단기 추세 회복: 종가(장중 시 장중가) > MA20 AND (MA5 >= MA20*0.995 OR MA20 상승 전환)
     r1 = (close_now > ma20) and (ma5 >= ma20 * 0.995 or ma20 >= ma20_prev5)
-    is_usd = str(currency or "KRW").upper() == "USD"
     if is_usd:
         def _fmt_usd_px(v: float) -> str:
-            return f"${v:,.4f}" if abs(v) < 1.0 else f"${v:,.2f}"
-        r1_detail = f"{price_label} {_fmt_usd_px(close_now)} · 5일선 {_fmt_usd_px(ma5)} · 20일선 {_fmt_usd_px(ma20)}"
+            return f"${v:,.4f}" if ma_dec == 4 else f"${v:,.2f}"
+        # P1-B: Format r1_detail using exact ROUND_HALF_UP display values matching close & chart[-1]!
+        r1_detail = f"{price_label} {_fmt_usd_px(float(close_disp))} · 5일선 {_fmt_usd_px(ma5_disp)} · 20일선 {_fmt_usd_px(ma20_disp)}"
     else:
         r1_detail = f"{price_label} {int(close_now):,}원 · 5일선 {int(ma5):,}원 · 20일선 {int(ma20):,}원"
 
@@ -415,14 +441,6 @@ def analyze_ohlcv_series(
     chart_series = []
     start_idx = n - tail
 
-    def _px_out(v: float) -> int | float:
-        if not is_usd:
-            return int(v)
-        fv = float(v)
-        return round(fv, 4 if abs(fv) < 1.0 else 2)
-
-    ma_dec = 4 if (is_usd and abs(float(closes[-1])) < 1.0) else (2 if is_usd else 1)
-
     for i in range(start_idx, n):
         pt: dict[str, Any] = {
             "d": dates[i],
@@ -432,36 +450,35 @@ def analyze_ohlcv_series(
             "c": _px_out(closes[i]),
             "v": int(volumes[i]),
         }
-        # Codex 6.3 R3/R6 P0-C & P1-2: Suppress distorted MA/RSI series on recent discontinuities AND never average across historical discontinuities!
+        # Codex 6.3 R3/R6/R7 & US P1-A: Compute post-jump MAs strictly after ma_seed so chart[-1] and top-level ma5/20/60 match 100%!
         ma_seed = last_disc_idx if last_disc_idx > 0 else 0
-        if not has_price_discontinuity:
-            if i >= ma_seed + 4:
-                pt["m5"] = round(float(np.mean(closes[i - 4: i + 1])), ma_dec)
-            elif ma_seed == 0:
-                pt["m5"] = round(float(np.mean(closes[0: i + 1])), ma_dec)
-            if i >= ma_seed + 19:
-                pt["m20"] = round(float(np.mean(closes[i - 19: i + 1])), ma_dec)
-            elif ma_seed == 0:
-                pt["m20"] = round(float(np.mean(closes[0: i + 1])), ma_dec)
-            if i >= ma_seed + 59:
-                pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), ma_dec)
-            if i >= ma_seed + 14:
-                pt["r"] = round(float(rsi_arr[i]), 1)
+        if i >= ma_seed + 4:
+            pt["m5"] = _ma_out_window(closes[i - 4: i + 1])
+        elif ma_seed == 0:
+            pt["m5"] = _ma_out_window(closes[0: i + 1])
+        if i >= ma_seed + 19:
+            pt["m20"] = _ma_out_window(closes[i - 19: i + 1])
+        elif ma_seed == 0:
+            pt["m20"] = _ma_out_window(closes[0: i + 1])
+        if i >= ma_seed + 59:
+            pt["m60"] = _ma_out_window(closes[i - 59: i + 1])
+        if (not has_price_discontinuity) and i >= ma_seed + 14:
+            pt["r"] = round(float(rsi_arr[i]), 1)
         chart_series.append(pt)
     # Codex 6.3 R2 P0-1: Embed reconciled official KRX daily % on the latest bar so chart readout matches header exactly
     if chart_series and official_chg_1d is not None:
         chart_series[-1]["chg"] = chg_1d
 
-    # Codex 6.3 R7/R8 P2-2: Null out top-level scalar MA5/MA20/MA60 whenever rolling window crosses a discontinuity OR lacks 60 bars
+    # Codex 6.3 R7/R8 P2-2 & US P1-A: Top-level MA5/MA20/MA60 use exact same post-discontinuity bar thresholds as chart[-1]!
     if last_disc_idx > 0:
         post_disc_bars = n - last_disc_idx
-        out_ma5 = round(ma5, 1) if post_disc_bars >= 5 else None
-        out_ma20 = round(ma20, 1) if post_disc_bars >= 20 else None
-        out_ma60 = round(ma60, 1) if (ma60 is not None and not has_price_discontinuity and post_disc_bars >= 60) else None
+        out_ma5 = ma5_disp if post_disc_bars >= 5 else None
+        out_ma20 = ma20_disp if post_disc_bars >= 20 else None
+        out_ma60 = ma60_disp if (ma60_disp is not None and post_disc_bars >= 60) else None
     else:
-        out_ma5 = round(ma5, 1)
-        out_ma20 = round(ma20, 1)
-        out_ma60 = round(ma60, 1) if ma60 is not None else None
+        out_ma5 = ma5_disp
+        out_ma20 = ma20_disp
+        out_ma60 = ma60_disp
 
     return {
         "as_of": dates[-1],
@@ -471,7 +488,7 @@ def analyze_ohlcv_series(
         "has_1y": n >= 250,
         "has_6m": n >= 125,
         "has_3m": n >= 63,
-        "close": int(close_now),
+        "close": _px_out(close_now),
         "change_1d": chg_1d,
         "change_source": change_source,
         "ret_1w": out_ret_1w,

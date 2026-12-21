@@ -177,6 +177,22 @@ def map_us_sector(raw_industry: str, is_etf: bool = False, etf_cat: str = "") ->
     return "기타"
 
 
+def canonical_us_ticker(raw: str) -> str:
+    """미국 주식·ETF 티커를 내부 표준 코드로 정규화 (예: 'BRK B', 'BRK-B', 'BRK.B' -> 'BRK.B').
+
+    Reuters 거래소 접미사(.O/.K/.N 등)는 표시용 코드가 아닌 reuters_code 필드에 별도 보존합니다.
+    """
+    s = str(raw or "").strip().upper()
+    if not s:
+        return ""
+    # Replace whitespace, hyphens, slashes, underscores with a single dot (BRK B / BRK-B / BRK/B -> BRK.B)
+    parts = [p for p in s.replace("-", ".").replace("_", ".").replace("/", ".").split() if p]
+    s = ".".join(parts)
+    while ".." in s:
+        s = s.replace("..", ".")
+    return s.strip(".")
+
+
 def ensure_dirs() -> None:
     for d in (DATA_DIR, LATEST_DIR, RELEASES_DIR, COMICS_DIR, ARCHIVE_DIR, LOG_DIR):
         d.mkdir(parents=True, exist_ok=True)
