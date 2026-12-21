@@ -641,9 +641,9 @@ def k_sc_tf_from_abs(k_sc_abs: float, P_op: float, t_f: float) -> float:
 
 
 if __name__ == "__main__":
-    if "--selftest" not in sys.argv:
-        sys.exit("쓰는 법: --selftest (시험 = scripts/test_req04_weak_boundary.py)")
-    import unittest
+    if "--selftest" in sys.argv:
+        import unittest
 
-    import test_req04_weak_boundary as _t
-    sys.exit(0 if unittest.main(module=_t, argv=[sys.argv[0]], exit=False).result.wasSuccessful() else 1)
+        import test_req04_weak_boundary as _t
+        sys.exit(0 if unittest.main(module=_t, argv=[sys.argv[0]], exit=False).result.wasSuccessful() else 1)
+    sys.exit("쓰는 법: --selftest (시험 = scripts/test_req04_weak_boundary.py)")
