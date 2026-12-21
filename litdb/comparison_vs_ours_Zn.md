@@ -36,12 +36,14 @@
 |---|---|---|---|---|---|
 | `cho2026_eipc_zn_anode_azib` | ORCA B3LYP/def2-TZVP (분자 MEP) | PVDF · CMC · PAA (토막 길이 카드에 없음) | 등치면 · 색 눈금 단위 카드에 없음 (Fig. S24) | V_s,min · V_s,max 값 카드에 없음 | 같은 세 바인더 (PVDF · PAA · 셀룰로스계 CMC) 의 MEP 선례 · 우리 계획 ③ 은 같은 등치면 · 같은 눈금 · 값을 같이 싣는다 (원문 Fig. S24 를 보고 확인 필요) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 B3LYP-D3(BJ) · RESP (Multiwfn) · VMD | PVP 단량체 · PVP–I₂ (Fig. S2 — 카드가 안 본 그림) | 등치면 · 색 눈금 단위 카드에 없음 | ESP 양의 −CH₂ 자리에 I₃⁻ 결합 −0.18 eV (Fig. 3a) | ESP 로 I₃⁻ 자리를 고르고 결합을 낸 꼴 = 우리 계획 ③ → ④ 순서와 같다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Gaussian16 · B3LYP-D3(BJ)/def2-SVP 최적화 · ESP 극값 = Multiwfn (파동함수 수준 미기술) · **용매 없음** (원문 SI p.5 명시) | CMC (–CH₂COO⁻ · 전하 −1) · CTS (–NH₂ 중성 · 양성자화 꼴 없음) · HTCC (–N⁺(CH₃)₃ · +1) — 단량체 (n = 1) 로 보임 · 짝이온 없음 (그림 1a 구조식 판독 · 글로는 없음) | 등치면 값 없음 · 색 눈금 a.u. · **분자마다 자기 극값을 끝으로** (공통 눈금 아님) · HTCC 색 막대 표지 위아래 거꾸로 | ESPmax / min (a.u.) CMC −0.017 / −0.199 · CTS +0.069 / −0.046 (min 은 그림 안만) · HTCC +0.156 / +0.035 (Fig. 1a · p.2) = (kcal/mol · 카드 산술 ×627.51) −10.7 / −124.9 · +43.3 / −28.9 · +97.9 / +22.0 | 반면교사 — 분자마다 색 끝값이 달라 그림 색으로는 못 견준다 · 전하 다른 덩어리 (−1 / 0 / +1) 의 ESP 는 전하가 색을 다 덮는다 → 우리 ③ 은 한 눈금 · 끝값 고정 · 등치면 값 캡션 · a.u. + kcal/mol 병기 · COOH 꼴끼리 · COO⁻ 꼴끼리 따로 견준다 |
 
 ### ④ 요오드종 (I₂ · I₃⁻ · I₅⁻) 결합 · 흡착
 
 | slug | 방법 | 모형 (기판 · 덩어리 · 주기 슬랩) | 반응식 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 B3LYP-D3(BJ)/def2-TZVPP//def2-SVP · I def2 ECP · SMD 물 · Shermo G | PVP 단량체 (NVP) · 단일 사슬 (단량체 3 개) · 이중 사슬 (그 2 개) · 중성 | 결합 = E(복합체) − E(조각) (BSSE 미기술) · ΔG₁: I⁻ + I₂ → I₃⁻ · ΔG₂: I⁻ + PVP–I₂ → PVP–I₃⁻ (표준상태 보정 미기술) | 결합 I⁻ / I₂ / I₃⁻ = 단량체 −0.066 / −0.226 / −0.177 · 단일 사슬 −0.130 / −0.393 / −0.389 · 이중 사슬 −0.657 / −0.879 / −0.843 eV (Fig. S3) · ΔG₁ −0.13 · ΔG₂ −0.09 eV (SI p.4) | 사슬을 늘리면 I₂ · I₃⁻ 결합이 같이 커져 차이 (ΔΔG) 는 +0.05 · +0.004 · +0.04 eV 로 거의 안 변한다 (카드 산수) → 우리 n 수렴 시험은 한 종 결합이 아니라 **보고량 (교환 · ΔG) 자체**에 건다 (허브 §2 n 줄과 같음) · 중성 I₂ 와 음이온 I₃⁻ 를 갈라 보고하는 계획과도 맞다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Gaussian16 · B3LYP-D3(BJ)/def2-SVP 최적화 + 진동 // M06-2X-D3/def2-TZVP 한 점 · I 의 ECP 미기술 (def2 기저면 def2-ECP) · **기체상** | 같은 세 단량체 덩어리 (CMC −1 · CTS 0 · HTCC +1) × I₂ · I⁻ · I₃⁻ · I₅⁻ · 결합 자세 하나씩 (배좌 탐색 미기술) | 정의식 · 기준 · E/G · BSSE · 복합체 전하 모두 없음 · 부호만 (음수 = 유리) | (eV) I₂ / I⁻ / I₃⁻ / I₅⁻ — CMC −0.30 / +1.11 / +0.94 / +0.87 · CTS −0.15 / −1.09 / −0.69 / −0.42 · HTCC −0.23 / −3.38 / −3.24 / −3.14 (Fig. 1b · I₂ 값은 그림 안에만) | **가장 직접 쓰이는 반례** — 전하 띤 요오드종 값은 덩어리 알짜 전하가 정한다 (기체상 쿨롱 · 카드 해석) · 중성 I₂ 는 세 바인더가 −0.15 ~ −0.30 eV 로 비슷 → 우리 ④ 는 연속 용매 안 · I₃⁻ 는 '흡착' 과 '전하 배척' 을 갈라 보고 · PAA-COO⁻ + I₃⁻ 기체상 값은 CMC 처럼 양수 (밀어냄) 가 나올 수 있으니 '흡착 없음' 으로 읽지 않는다 · 원문도 'adsorption energy alone is insufficient' (p.3) |
 
 ### ⑤ 폴리요오드 투과 장벽 · 차단 모형
 
@@ -55,6 +57,7 @@
 |---|---|---|---|---|---|
 | `cho2026_eipc_zn_anode_azib` | 측정 (FT-IR · Raman) | PAA–GO · PVDF–GO · CMC–GO | FT-IR O–H 신축 2800–3800 cm⁻¹ 청색 이동 (PAA–GO 수소결합) · Raman I_D/I_G PVDF 0.99 · CMC 0.96 · PAA 1.04 | Fig. 2a · 2b | COO⁻ · Zn 배위 띠 배정은 카드에 없음 → 우리 계획의 COO⁻ Δν 판정은 다른 문헌이 필요 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 측정 (Raman · UV–vis) | 3 m ZnI₂ 전해질 · 충방전 양극 | Raman O–H 띠 중심 figure-read ≈ 3400 → 3510 cm⁻¹ (0 → 5 m) · 3 성분 ≈3280 · 3450 · 3550 · UV–vis I₃⁻ figure-read ≈ 292 · 362 nm · I₂ ≈447 nm | Fig. 4a,b · Fig. 5 (ex situ UV–vis) | I₃⁻ · I₅⁻ 저파수 Raman (≈110 · 160 cm⁻¹) 배정은 카드에 없음 → 우리 계획의 띠 근거는 다른 문헌 (발견 후보 E) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | 측정 (Raman 532 nm · UV–vis · ATR FT-IR · XPS) · 계산 진동 0 | KI₃ 기준 · HTCC/Ix⁻ · CTS/Ix⁻ 침전 · in situ 셀 분리막 쪽 · CTS · HTCC 고분자 | Raman I₃⁻ 107 · I₅⁻ 169 (KI₃) → HTCC 102 · 149 · CTS 103 cm⁻¹ · in situ 점선 figure-read ≈ 110 · 165 · UV–vis I₃⁻ 290 · 350 nm · FT-IR HTCC C–N 1365 → 1335 · O–H 3465 → 3442 · CTS 아마이드 II 1590 → 1540 cm⁻¹ · XPS N 1s –N(CH₃)₃⁺ 402.52 → 402.01 eV | Fig. 2b · 2c · 2g · 5d · S4 · 표 S1 · S2 · p.3–5 | 우리 계획의 I₃⁻ ≈110 · I₅⁻ ≈160 자리와 같은 범위 · I₅⁻ 를 169 로 둔 문헌 기준과 흡착 뒤 −20 cm⁻¹ 이동 예 → 계산은 '자유 대 결합' 이동 방향만 받친다 (계획 그대로) · COO⁻ Δν 배정은 이 논문에 없음 |
 
 ### ⑦ MD (용액 · 고분자 계면)
 
@@ -71,6 +74,8 @@
 | 같은 고분자 쌍의 결합 순서가 자세 (monolayer · bilayer) 에 따라 뒤집힌다 — 자세 고르는 규칙을 결과 전에 | `cho2026_eipc_zn_anode_azib` | §2 '고르는 규칙 (시작 구조 K 개 중 최저 · 같은 규칙을 모든 종에)' |
 | 명시 Zn²⁺ 를 넣고 이완하면 첫 껍질 CN 이 6 에서 4 로 떨어질 수 있다 — 이완 뒤 CN 을 세어 선언 | `wu2026_dilute_electrolyte_zn_calendar_aging` | §4 첫 계산 검증 ([Zn(H₂O)₆]²⁺ 연속 용매 이완) |
 | MD 를 싣는다면 역장 · 물 모델 · 이온 전하 배율 · RDF 쌍 · CN 자름 거리 · MSD 창을 결과 전에 적는다 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` · `zhu2026_zhs_precoverage_quasi_anode_free_zn` | §2 MD 길 (가) — 고를 때 |
+| 전하가 다른 덩어리 (−1 / 0 / +1) 를 기체상에서 음이온과 붙이면 결합 순서 · 크기가 알짜 전하 쿨롱 항으로 정해진다 — 같은 그림의 중성 I₂ 는 바인더 차이가 작다 · 원문도 '흡착 에너지만으로 가둠을 보장 못 한다' | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | §2 ④ (연속 용매 안 · 흡착과 전하 배척을 갈라서) · §2 ① ('진공 결합은 전하 정전기가 거의 다') |
+| ESP 를 분자마다 다른 색 끝값으로 그리면 그림끼리 못 견준다 (색 막대 표지 뒤바뀜도 생긴다) — 한 눈금 · 끝값 고정 · 등치면 값 · 단위 병기 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | §2 ③ (같은 등치면 · 같은 색 눈금) |
 
 ## 3. INDEX.md (SE 축) 에서 옮긴 정리 문장 — 원문 그대로 (2026-12-21)
 
