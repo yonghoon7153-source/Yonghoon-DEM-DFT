@@ -100,7 +100,7 @@
 | 같은 논문 안에서도 덩어리 (프로판산 음이온) 와 슬랩 (아세트산 음이온) 의 리간드 대리 크기가 달랐다 — 조각 크기가 다른 값은 한 표 · 한 결론에 섞지 않는다 | `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` | §3 '조각 크기 · 표본 셈' (PTFE 교훈) · §2 사슬 길이 n |
 | 교환을 ΔE 로만 내고 –COOH · –OH 를 '±0.1 eV 안' 으로 뭉뚱그리면 0 근처 작용기끼리의 순서 (셀룰로스 OH 대 PAA COOH) 를 못 가른다 — 0 근처 값은 숫자로 싣고 ΔG · 오차 (배좌 · n) 를 같이 | `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` | §2 ① (교환 ΔE · ΔG 를 주 보고량) |
 | 물을 리간드로 바꾸는 **교환** 누적과 물을 다 떼는 **탈용매화** 합을 한 쌍으로 견주면 끝점이 달라진다 (−0.66 eV = Zn(PPTA)₄²⁺ 끝 ↔ 7.09 eV = 맨 Zn²⁺) · '장벽' 이라는 이름 (TS 없음) 도 같이 따라온다 — 표마다 끝 종을 적고 교환 · 탈용매화를 갈라 낸다 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | §2 ① 교환 · ② 탈용매화 (표를 가른다) |
-| 한 논문 안에서 ESP 구조 (B3LYP/TZVP) 와 PES (BP86/SVP) 수준을 섞고 결합 에너지의 수준은 적지 않으면, 결합 (−0.21 eV) 과 교환 (−0.15 eV) 이 서로 검산되지 않는다 (+0.53 eV 로 나와야 할 꼴) — 한 수준으로 결합 · 교환을 같이 내고 서로 맞춰 본다 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | §2 공통 틀 · §3 'Opt 값 · SP 값' |
+| 한 논문 안에서 ESP 구조 (B3LYP/TZVP) 와 PES (BP86/SVP) 수준을 섞고 결합 에너지의 수준은 적지 않으면, 결합 (−0.21 eV) 과 교환 (−0.15 eV) 이 서로 검산되지 않는다 (같은 수준 · 같은 자세라면 ≈ +0.53 eV — LE 첫 단계 판독값 ≈ 0.74 eV 로 셈) — 한 수준으로 결합 · 교환을 같이 내고 서로 맞춰 본다 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | §2 공통 틀 · §3 'Opt 값 · SP 값' |
 | MD 확산 계수는 bulk 문헌 값과 크기를 대 보고 상자 전하 중성 · MSD 길이 (상자 대비) 를 확인한다 — D(Zn²⁺) 1.19 Å²/ps (물 자기확산의 ≈5 배) · 알짜 −32 e 상자 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | §2 MD 길 (가) · ⑤ 투과 |
 
 ## 3. INDEX.md (SE 축) 에서 옮긴 정리 문장 — 원문 그대로 (2026-12-21)
