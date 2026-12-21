@@ -20,17 +20,17 @@
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
-| `kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2` | Multi-electron zinc–iodine batteries stabilized by acid-durable selective framework membranes — Kim (Chaejeong), Do (Kyungrok), Jung (Kyu-Nam)\, Lee (Jong-Won)\ (Chem. Eng. J. 2026 | exp | 2026-12-21 | 🖼 48 |
+| `kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2` | Multi-electron zinc–iodine batteries stabilized by acid-durable selective framework membranes — Kim (Chaejeong), Do (Kyungrok), Jung (Kyu-Nam), Lee (Jong-Won) (Chem. Eng. J. 2026 · | exp | 2026-12-21 | 🖼 48 |
 | `liu2025_tocn_apam_anionic_nanocellulose_separator_zn_i2` | Anionically-Reinforced Nanocellulose Separator Enables Dual Suppression of Zinc Dendrites and Polyiodide Shuttle for Long-Cycle Zn-I₂ Batteries — Liu (Wenhui), Ma, Zhao, Qian, Liu  | exp (+ 보조 DFT — VASP PBE-D2 결합 에너지 4 개 · 진공 · MD 0) | 2026-12-21 | 🖼 50 |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Electrostatic Confinement of Polyiodides by Cationic Biomass-Binder Toward High-Performance and Sustainable Aqueous Zinc–Iodine Batteries — Wei, Zhang, Liu, Liang, Hou, Du, Huang,  | mixed · exp + 분자 DFT (기체상 덩어리 · Gaussian16 · ESP · 흡착 에너지 ·  | 2026-12-21 | 🖼 52 |
-| `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` | Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma\, Sun\ (Small 2025) | mixed | 2026-12-21 | 🖼 45 |
+| `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` | Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma, Sun (Small 2025) | mixed | 2026-12-21 | 🖼 45 |
 
 ## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (2편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
-| `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | DEM | 2026-07-28 | — |
+| `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | mixed | 2026-07-28 | — |
 | `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` | 3D Interconnected Zn-Ion Pathways Through Anionic Nanochannels Surrounding Bacterial Cellulose Nanofibers by Repetitive Interfacial Assembly for Aqueous Zn-Ion Battery Separators — | mixed | 2026-12-21 | 🖼 53 |
 
 ## 기타 (2편)

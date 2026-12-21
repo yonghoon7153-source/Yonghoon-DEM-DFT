@@ -81,7 +81,7 @@
    이 태그 하나가 축을 정한다 — 낱말로 추측하지 않는다. 태그가 붙으면 `INDEX_DEM.md` 생성 표 · SE/DEM 비교 분모에서 자동으로 빠진다.
 3. **인덱스** — `INDEX.md` 에 적지 않는다. `python3 tools/litdb/build_index.py` 로 `INDEX_ZN.md` 를 재생성 (같이 재생성되는 `INDEX_DEM.md` 도 그대로 커밋) → `python3 tools/litdb/build_index.py --check` 가 rc 0 이고 "Zn 배터리 축 … ✅" 줄이 나와야 한다. `INDEX_ZN.md` 는 손편집 금지 · rebase 충돌이 나면 도구로 다시 만든다. `SIZE_EFFECT_SLUGS` 에는 더하지 않는다.
 4. **비교** — `comparison_vs_ours_Zn.md` §1 의 해당 보고량 표 (① 결합 · 교환 ② 탈용매화 ③ ESP ④ 요오드종 ⑤ 투과 ⑥ 분광 ⑦ MD) 에 slug 를 백틱으로 단 행을 **덧붙인다** (한 논문이 여러 표에 들 수 있다 · 칸 6 개 · 칸 안 `|` 는 `\|`). '우리 계획과 비교' 칸 = 허브 §2 의 그 줄과 같은 점 / 다른 점 → 설계에 반영할 것. 방법 선택 교훈은 §2 표에 한 줄. `--check` 의 '비교문서 편입' ZN 줄이 그 slug 를 센다.
-5. **status.tsv 열쇠** — `Zn-1` … `Zn-6` = 1 순위 6 편 (요청 순서: Liu 2025 NML · Choi 2026 AEM · Wei 2022 Energy Adv. · Cao 2025 EES · Yang 2026 ChemSusChem · Zhu 2025 Small) · 발견 검색에서 고른 것은 `Zn-7` 부터 (`N-` 번호와 섞지 않는다).
+5. **status.tsv 열쇠** — `Zn-1` … `Zn-6` = 1 순위 6 편 (요청 순서: Liu 2025 NML · Choi 2026 AEM · Wei 2022 Energy Adv. · Cao 2025 EES · Wei 2026 ChemSusChem · Zhu 2025 Small) · 발견 검색에서 고른 것은 `Zn-7` 부터 (`N-` 번호와 섞지 않는다).
 6. **값 규율** — 문헌 수치는 소환값 · 우리 db 값과 섞지 않는다. Zn 트랙에는 우리 계산값이 아직 없다 — '우리 값' 칸을 만들지 않는다.
 
 ## 통합 대상 (흩어져 있던 기존 DB → 점진 흡수)
