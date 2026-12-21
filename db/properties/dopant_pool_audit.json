@@ -1,0 +1,4683 @@
+{
+ "what": "S6 후보 나열 재현성 감사 — cascade 명단 대 MP 규칙 기반 안정 이원 화합물",
+ "card": "db/properties/dopant_pool_audit_card_2026_12_16.json",
+ "decision": {
+  "id": "D-2026-12-16-s6-dopant-pool-audit",
+  "state": "active",
+  "card_sha256": "e7a9937875e416c12c739bf1275e2bcfce97f4a2c31f2a120a339acd1392431c"
+ },
+ "snapshot": {
+  "dir": "db/raw/dopant_pool_audit_2026_12_16/gabia",
+  "SHA256SUMS_sha256": "678ab6b6b11f729f29e073ef0201a9b0dedd6b857e87e4ec46656ae73e27769f",
+  "mp_database_version": "2026.09.28"
+ },
+ "rosters": {
+  "91": {
+   "path": "db/properties/cascade_all_302_2026_08_25.csv",
+   "sha256": "0d9a839e2dc208d8b020ab73087f068bf91a4c1d6fefa81090b762667f265c30",
+   "n": 91
+  },
+  "47": {
+   "path": "db/properties/cascade_v23_all_20260629_47species.csv",
+   "sha256": "15be321fb779e0629b96dda60bc2686ed9a8ee85c2fcdd7547c20f76253d04f8",
+   "n": 47
+  }
+ },
+ "tool_sha256": "2566b067f54eeba7f5c2ffad6563f1c624668a741941acb120f7b7c0e2aecca6",
+ "date": "2026-12-21T19:41:36Z",
+ "verdict": {
+  "code": "gap",
+  "label": "누락이 열 이상 — §2c(b) 를 1 순위로 올릴 근거 (라벨 · 풀을 넓히는 것은 사용자가 따로 정한다)",
+  "level": "pair",
+  "roster": "91",
+  "auto_only_n": 305,
+  "threshold_equiv_max": 9,
+  "N_auto": 387,
+  "scale": "10²–10³ 확인"
+ },
+ "primary_config": {
+  "anions": [
+   "O",
+   "F",
+   "Cl",
+   "Br",
+   "I",
+   "N",
+   "S"
+  ],
+  "toxic": [
+   "Be",
+   "Cd",
+   "Hg",
+   "Tl",
+   "Pb",
+   "As"
+  ],
+  "stability": "E_hull ≤ 1e-06 eV/atom",
+  "roster": "91",
+  "level": "pair"
+ },
+ "primary_lists": {
+  "compound": {
+   "overlap": [
+    "Ag2O",
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN",
+    "B2O3",
+    "BaCl2",
+    "BaO",
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "CoO",
+    "Cr2O3",
+    "CrCl3",
+    "Cu2O",
+    "Fe2O3",
+    "FeCl3",
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN",
+    "Gd2O3",
+    "GeO2",
+    "GeS2",
+    "HfCl4",
+    "HfO2",
+    "In2O3",
+    "La2O3",
+    "LaCl3",
+    "LaF3",
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS",
+    "MnO",
+    "MoO3",
+    "Na2O",
+    "Na2S",
+    "NaI",
+    "Nb2O5",
+    "NbCl5",
+    "Nd2O3",
+    "NdCl3",
+    "NdF3",
+    "NiO",
+    "Sb2O5",
+    "Sb2S3",
+    "Sc2O3",
+    "ScCl3",
+    "ScF3",
+    "SiO2",
+    "SiS2",
+    "Sm2O3",
+    "SmCl3",
+    "SnO2",
+    "SnS2",
+    "SrCl2",
+    "SrO",
+    "Ta2O5",
+    "TaCl5",
+    "TiCl4",
+    "TiF4",
+    "TiO2",
+    "V2O5",
+    "WO3",
+    "Y2O3",
+    "YCl3",
+    "YF3",
+    "ZnO",
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrO2"
+   ],
+   "auto_only": [
+    "Ag2Br3",
+    "Ag2Cl3",
+    "Ag2F",
+    "Ag2F5",
+    "Ag2S",
+    "Ag3O4",
+    "AgBr",
+    "AgCl",
+    "AgF",
+    "AgF2",
+    "AgF3",
+    "AgI",
+    "AgO",
+    "Au2O3",
+    "Au2S",
+    "Au3F8",
+    "AuBr",
+    "AuBr3",
+    "AuCl",
+    "AuCl2",
+    "AuCl3",
+    "AuF3",
+    "AuF5",
+    "AuI",
+    "AuI2",
+    "B2S3",
+    "B6O",
+    "BBr3",
+    "BCl3",
+    "BF3",
+    "BI3",
+    "BN",
+    "BS2",
+    "Ba2N",
+    "BaBr2",
+    "BaF2",
+    "BaF3",
+    "BaI2",
+    "BaN2",
+    "BaO10",
+    "BaO2",
+    "BaS",
+    "BaS2",
+    "BaS3",
+    "Bi2O3",
+    "Bi2S3",
+    "Bi4O7",
+    "BiBr3",
+    "BiCl3",
+    "BiF3",
+    "BiF5",
+    "BiI3",
+    "BiO2",
+    "Ca2N",
+    "CaI2",
+    "CaN2",
+    "CaO2",
+    "Ce2Br5",
+    "Ce2O3",
+    "Ce2S3",
+    "Ce5O9",
+    "Ce7O12",
+    "CeBr3",
+    "CeCl3",
+    "CeF3",
+    "CeF4",
+    "CeI3",
+    "CeN",
+    "CeO",
+    "CeO2",
+    "CeS",
+    "CeS2",
+    "Co23O32",
+    "Co3O4",
+    "Co3S4",
+    "Co9S8",
+    "CoBr2",
+    "CoCl2",
+    "CoF2",
+    "CoF3",
+    "CoI2",
+    "CoO2",
+    "CoS2",
+    "Cr2S3",
+    "Cr3S4",
+    "Cr5O12",
+    "CrBr3",
+    "CrF2",
+    "CrF3",
+    "CrF4",
+    "CrF5",
+    "CrF6",
+    "CrI3",
+    "CrN",
+    "CrO2",
+    "Cs2O",
+    "Cs2S",
+    "Cs2S3",
+    "Cs2S5",
+    "Cs3O",
+    "CsBr",
+    "CsBr3",
+    "CsCl",
+    "CsF",
+    "CsI",
+    "CsI3",
+    "CsI4",
+    "CsN3",
+    "CsO",
+    "CsO2",
+    "CsS",
+    "CsS3",
+    "Cu13I15",
+    "Cu2O3",
+    "Cu7S4",
+    "CuBr",
+    "CuBr2",
+    "CuCl2",
+    "CuF2",
+    "CuI",
+    "CuI4",
+    "CuO",
+    "CuS",
+    "Dy2O3",
+    "Dy2S3",
+    "Dy5S7",
+    "DyBr3",
+    "DyCl3",
+    "DyF3",
+    "DyI3",
+    "DyN",
+    "DyS",
+    "Er2O3",
+    "Er2S3",
+    "Er5S7",
+    "ErCl3",
+    "ErF3",
+    "ErI3",
+    "ErN",
+    "ErS",
+    "Eu2N",
+    "Eu2O3",
+    "Eu3S4",
+    "EuBr2",
+    "EuBr3",
+    "EuCl2",
+    "EuCl3",
+    "EuF2",
+    "EuF3",
+    "EuI2",
+    "EuN",
+    "EuO",
+    "EuS",
+    "Fe8N",
+    "FeBr2",
+    "FeBr3",
+    "FeCl2",
+    "FeCl4",
+    "FeF2",
+    "FeF3",
+    "FeF6",
+    "FeI2",
+    "FeN",
+    "FeO",
+    "FeS2",
+    "Ga2I3",
+    "GaBr2",
+    "GaBr3",
+    "GaCl2",
+    "GaF3",
+    "GaI2",
+    "GaI3",
+    "GaS",
+    "Gd10S19",
+    "Gd2Cl3",
+    "Gd2S3",
+    "Gd3I",
+    "GdBr3",
+    "GdCl3",
+    "GdF3",
+    "GdN",
+    "GdS",
+    "Ge3F8",
+    "Ge3N4",
+    "Ge5F12",
+    "GeBr2",
+    "GeBr4",
+    "GeCl4",
+    "GeF2",
+    "GeF4",
+    "GeI2",
+    "GeI4",
+    "GeS",
+    "Hf2N",
+    "Hf2S",
+    "Hf3N2",
+    "Hf3N4",
+    "HfBr4",
+    "HfF4",
+    "HfI3",
+    "HfI4",
+    "HfN",
+    "HfS",
+    "HfS2",
+    "HfS3",
+    "Ho2O3",
+    "Ho2S3",
+    "Ho5S7",
+    "HoBr3",
+    "HoCl3",
+    "HoF3",
+    "HoI3",
+    "HoN",
+    "HoS",
+    "In2Br3",
+    "In2S3",
+    "In7Cl9",
+    "InBr",
+    "InBr2",
+    "InBr3",
+    "InCl",
+    "InCl2",
+    "InCl3",
+    "InF3",
+    "InI",
+    "InI2",
+    "InI3",
+    "InN",
+    "InS",
+    "Ir2S3",
+    "Ir3S8",
+    "IrBr3",
+    "IrCl3",
+    "IrF3",
+    "IrF4",
+    "IrF6",
+    "IrI3",
+    "IrO2",
+    "IrO3",
+    "IrS2",
+    "K2O",
+    "K2S",
+    "K2S3",
+    "K2S5",
+    "KBr",
+    "KBr3",
+    "KCl",
+    "KF",
+    "KF2",
+    "KF3",
+    "KI",
+    "KN3",
+    "KO",
+    "KO2",
+    "KS",
+    "KS3",
+    "La10S19",
+    "La2Br5",
+    "La2I5",
+    "La2S3",
+    "LaBr3",
+    "LaI",
+    "LaI2",
+    "LaI3",
+    "LaN",
+    "LaS",
+    "LaS2",
+    "Lu2O3",
+    "Lu2S3",
+    "LuBr3",
+    "LuCl3",
+    "LuF3",
+    "LuI3",
+    "LuN",
+    "LuS",
+    "Mn2N",
+    "Mn2O3",
+    "Mn3O4",
+    "Mn4N",
+    "MnBr2",
+    "MnCl2",
+    "MnF2",
+    "MnF3",
+    "MnF4",
+    "MnI2",
+    "MnO2",
+    "MnS",
+    "MnS2",
+    "Mo15N16",
+    "MoBr2",
+    "MoBr3",
+    "MoCl2",
+    "MoCl5",
+    "MoCl6",
+    "MoF3",
+    "MoF5",
+    "MoF6",
+    "MoI2",
+    "MoN",
+    "MoO2",
+    "MoS2",
+    "Na2S5",
+    "NaBr",
+    "NaCl",
+    "NaCl3",
+    "NaCl7",
+    "NaF",
+    "NaN3",
+    "NaO",
+    "NaO2",
+    "NaS",
+    "NaS2",
+    "Nb12O29",
+    "Nb14S5",
+    "Nb25S48",
+    "Nb2F5",
+    "Nb2N",
+    "Nb3Br8",
+    "Nb3Cl7",
+    "Nb3Cl8",
+    "Nb3I8",
+    "Nb3S4",
+    "Nb3S5",
+    "Nb5N6",
+    "NbBr4",
+    "NbBr5",
+    "NbCl4",
+    "NbF5",
+    "NbI4",
+    "NbI5",
+    "NbN",
+    "NbO",
+    "NbO2",
+    "NbS2",
+    "NbS3",
+    "Nd10S19",
+    "Nd2S3",
+    "NdBr3",
+    "NdI2",
+    "NdI3",
+    "NdN",
+    "NdO2",
+    "NdS",
+    "NdS2",
+    "Ni3O4",
+    "Ni3S2",
+    "Ni3S4",
+    "Ni9S8",
+    "NiBr2",
+    "NiCl2",
+    "NiF2",
+    "NiF3",
+    "NiI2",
+    "NiS2",
+    "OsBr4",
+    "OsCl4",
+    "OsF5",
+    "OsF6",
+    "OsO2",
+    "OsO4",
+    "OsS2",
+    "Pd16S7",
+    "Pd3S",
+    "PdBr2",
+    "PdCl2",
+    "PdF3",
+    "PdF4",
+    "PdI2",
+    "PdO",
+    "PdO2",
+    "PdS",
+    "PdS2",
+    "Pr10S19",
+    "Pr2Br5",
+    "Pr2I5",
+    "Pr2O3",
+    "Pr2S3",
+    "PrBr3",
+    "PrCl3",
+    "PrF3",
+    "PrI2",
+    "PrI3",
+    "PrN",
+    "PrS",
+    "PrS2",
+    "Pt3I8",
+    "Pt3O4",
+    "PtBr3",
+    "PtCl2",
+    "PtCl3",
+    "PtF4",
+    "PtF5",
+    "PtF6",
+    "PtI2",
+    "PtI3",
+    "PtI4",
+    "PtO2",
+    "PtS",
+    "PtS2",
+    "Rb2O",
+    "Rb2S",
+    "Rb2S3",
+    "Rb2S5",
+    "Rb9O2",
+    "RbBr",
+    "RbBr3",
+    "RbCl",
+    "RbF",
+    "RbF3",
+    "RbI",
+    "RbI3",
+    "RbN3",
+    "RbO",
+    "RbO2",
+    "RbS",
+    "Re2O7",
+    "Re3Br7",
+    "Re3N",
+    "ReCl3",
+    "ReCl6",
+    "ReF6",
+    "ReF7",
+    "ReI3",
+    "ReO3",
+    "ReS2",
+    "Rh17S15",
+    "Rh2S3",
+    "Rh3S4",
+    "RhBr3",
+    "RhCl3",
+    "RhF3",
+    "RhF5",
+    "RhF6",
+    "RhI3",
+    "RhO2",
+    "RuBr3",
+    "RuCl3",
+    "RuF3",
+    "RuF4",
+    "RuF5",
+    "RuF6",
+    "RuO2",
+    "RuO4",
+    "RuS2",
+    "Sb2Br9",
+    "Sb2F13",
+    "Sb2F7",
+    "Sb2O3",
+    "Sb7F29",
+    "SbBr3",
+    "SbCl3",
+    "SbCl5",
+    "SbF3",
+    "SbF4",
+    "SbF5",
+    "SbI3",
+    "SbO2",
+    "Sc12I25",
+    "Sc2S3",
+    "Sc39N34",
+    "Sc5Cl8",
+    "Sc7Cl10",
+    "ScBr3",
+    "ScI3",
+    "ScN",
+    "ScS",
+    "Si3N4",
+    "SiBr4",
+    "SiCl4",
+    "SiF4",
+    "SiI3",
+    "SiI4",
+    "Sm10S19",
+    "Sm2S3",
+    "SmBr3",
+    "SmF3",
+    "SmI3",
+    "SmN",
+    "SmS",
+    "SmS2",
+    "Sn2S3",
+    "Sn3F8",
+    "Sn5O6",
+    "SnBr2",
+    "SnBr4",
+    "SnCl2",
+    "SnCl4",
+    "SnF2",
+    "SnF3",
+    "SnF4",
+    "SnI2",
+    "SnI4",
+    "SnO",
+    "SnS",
+    "Sr2N",
+    "SrBr2",
+    "SrF2",
+    "SrF3",
+    "SrI2",
+    "SrN",
+    "SrN2",
+    "SrO2",
+    "SrS",
+    "Ta27S50",
+    "Ta2Br5",
+    "Ta2Cl5",
+    "Ta2N",
+    "Ta3Br7",
+    "Ta3I7",
+    "Ta3N5",
+    "Ta3S2",
+    "Ta5S8",
+    "Ta7S12",
+    "TaBr5",
+    "TaF5",
+    "TaI5",
+    "TaN",
+    "TaS2",
+    "TaS3",
+    "Tb2Cl3",
+    "Tb2O3",
+    "Tb2S3",
+    "Tb5S7",
+    "TbBr3",
+    "TbCl3",
+    "TbF3",
+    "TbI3",
+    "TbN",
+    "TbS",
+    "TbS2",
+    "Te2Br",
+    "Te2I",
+    "TeBr4",
+    "TeCl4",
+    "TeF4",
+    "TeF6",
+    "TeI",
+    "TeI4",
+    "TeI7",
+    "TeO2",
+    "TeO3",
+    "Ti13S24",
+    "Ti2N",
+    "Ti2O",
+    "Ti2O3",
+    "Ti2S",
+    "Ti2S3",
+    "Ti3O",
+    "Ti3O5",
+    "Ti5S8",
+    "Ti6O",
+    "Ti7Br16",
+    "Ti7S12",
+    "TiBr3",
+    "TiBr4",
+    "TiCl3",
+    "TiF3",
+    "TiI3",
+    "TiI4",
+    "TiN",
+    "TiO",
+    "TiS",
+    "TiS2",
+    "TiS3",
+    "Tm2O3",
+    "Tm2S3",
+    "TmBr3",
+    "TmCl3",
+    "TmF3",
+    "TmI3",
+    "TmN",
+    "TmS",
+    "V2N",
+    "V2O3",
+    "V3S",
+    "V3S4",
+    "V5S4",
+    "V5S8",
+    "V8N",
+    "VBr2",
+    "VBr3",
+    "VCl2",
+    "VCl3",
+    "VCl4",
+    "VCl5",
+    "VF2",
+    "VF3",
+    "VF4",
+    "VF5",
+    "VI2",
+    "VI3",
+    "VN",
+    "VO2",
+    "VS2",
+    "VS4",
+    "W2N3",
+    "W5I16",
+    "WBr2",
+    "WBr6",
+    "WCl2",
+    "WCl4",
+    "WCl6",
+    "WF4",
+    "WF6",
+    "WI2",
+    "WI4",
+    "WO2",
+    "WS2",
+    "Y2Cl3",
+    "Y2S3",
+    "Y5S7",
+    "YBr3",
+    "YI3",
+    "YN",
+    "YS",
+    "Yb2O3",
+    "Yb2S3",
+    "Yb3N2",
+    "YbBr3",
+    "YbCl3",
+    "YbF3",
+    "YbI2",
+    "YbN2",
+    "YbS",
+    "Zn3N2",
+    "ZnBr2",
+    "ZnCl2",
+    "ZnF2",
+    "ZnI2",
+    "ZnS",
+    "Zr2N",
+    "Zr2S",
+    "Zr3N4",
+    "Zr3O",
+    "Zr3S4",
+    "Zr4O",
+    "Zr9S2",
+    "ZrBr",
+    "ZrBr3",
+    "ZrCl",
+    "ZrCl2",
+    "ZrCl3",
+    "ZrI2",
+    "ZrI3",
+    "ZrI4",
+    "ZrN",
+    "ZrS",
+    "ZrS2",
+    "ZrS3"
+   ],
+   "roster_only": [
+    {
+     "key": "As2S3",
+     "species": [
+      "As2S3"
+     ],
+     "why": "독성 목록 (As)"
+    },
+    {
+     "key": "CrO3",
+     "species": [
+      "CrO3"
+     ],
+     "why": "MP 에서 hull 위가 아님 (최저 E_hull 0.046 eV/atom · mp-aaabdbbp · 같은 조성 11 문서)"
+    },
+    {
+     "key": "Li2O",
+     "species": [
+      "Li2O"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li2S",
+     "species": [
+      "Li2S"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li3N",
+     "species": [
+      "Li3N"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "LiBr",
+     "species": [
+      "LiBr"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "LiCl",
+     "species": [
+      "LiCl"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "LiF",
+     "species": [
+      "LiF"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "LiI",
+     "species": [
+      "LiI"
+     ],
+     "why": "호스트 원소 (Li)"
+    }
+   ],
+   "auto_material_ids": {
+    "AgBr": [
+     "mp-aaaabijn"
+    ],
+    "AgCl": [
+     "mp-aaaabhxq"
+    ],
+    "AgF": [
+     "mp-aaaaalga"
+    ],
+    "AgF2": [
+     "mp-aaaaadjw"
+    ],
+    "AgF3": [
+     "mp-aaaabbky"
+    ],
+    "AgI": [
+     "mp-aaabhbjx"
+    ],
+    "AgO": [
+     "mp-aaagdntk"
+    ],
+    "Ag2Br3": [
+     "mp-aaabxcpq"
+    ],
+    "Ag2Cl3": [
+     "mp-aaabxfbf"
+    ],
+    "Ag2F": [
+     "mp-aaaaacbn"
+    ],
+    "Ag2F5": [
+     "mp-aaabewfq"
+    ],
+    "Ag2O": [
+     "mp-aaaaaanp"
+    ],
+    "Ag2S": [
+     "mp-aaadjmyx"
+    ],
+    "Ag3O4": [
+     "mp-aaaaacjt"
+    ],
+    "AlBr3": [
+     "mp-aaaabils"
+    ],
+    "AlCl3": [
+     "mp-aaaablrp"
+    ],
+    "AlF3": [
+     "mp-aaaaaasa"
+    ],
+    "AlI3": [
+     "mp-aaaabttq"
+    ],
+    "AlN": [
+     "mp-aaaaaazl"
+    ],
+    "Al2O3": [
+     "mp-aaaaabrz"
+    ],
+    "Al2S3": [
+     "mp-aaacrxhr"
+    ],
+    "AuBr": [
+     "mp-aaabctpe"
+    ],
+    "AuBr3": [
+     "mp-aaaabogr"
+    ],
+    "AuCl": [
+     "mp-aaaabwmu"
+    ],
+    "AuCl2": [
+     "mp-aaabevgy"
+    ],
+    "AuCl3": [
+     "mp-aaaaboxj"
+    ],
+    "AuF3": [
+     "mp-aaaaabkg"
+    ],
+    "AuF5": [
+     "mp-aaaabsnv"
+    ],
+    "AuI": [
+     "mp-aaaabpaj"
+    ],
+    "AuI2": [
+     "mp-aaacrczo"
+    ],
+    "Au2O3": [
+     "mp-aaaaboif"
+    ],
+    "Au2S": [
+     "mp-aaaaabkl"
+    ],
+    "Au3F8": [
+     "mp-aaaaaztn"
+    ],
+    "BBr3": [
+     "mp-aaaabijh"
+    ],
+    "BCl3": [
+     "mp-aaaabihs"
+    ],
+    "BF3": [
+     "mp-aaaabpgy"
+    ],
+    "BI3": [
+     "mp-aaaabihx"
+    ],
+    "BN": [
+     "mp-aaabikuu"
+    ],
+    "BS2": [
+     "mp-aaabetuy"
+    ],
+    "B2O3": [
+     "mp-aaaaaalu"
+    ],
+    "B2S3": [
+     "mp-aaacqgit"
+    ],
+    "B6O": [
+     "mp-aaaaabzu"
+    ],
+    "BaBr2": [
+     "mp-aaaaboqa"
+    ],
+    "BaCl2": [
+     "mp-aaabgjfq"
+    ],
+    "BaF2": [
+     "mp-aaaaabnp"
+    ],
+    "BaF3": [
+     "mp-aaacjmwb"
+    ],
+    "BaI2": [
+     "mp-aaaabikq"
+    ],
+    "BaN2": [
+     "mp-aaaaabmn"
+    ],
+    "BaO": [
+     "mp-aaaaabzq"
+    ],
+    "BaO2": [
+     "mp-aaaaabqn"
+    ],
+    "BaO10": [
+     "mp-aaacphjs"
+    ],
+    "BaS": [
+     "mp-aaaaacfs"
+    ],
+    "BaS2": [
+     "mp-aaaaabai"
+    ],
+    "BaS3": [
+     "mp-aaaaaajf"
+    ],
+    "Ba2N": [
+     "mp-aaaaacuu"
+    ],
+    "BiBr3": [
+     "mp-aaagjtho"
+    ],
+    "BiCl3": [
+     "mp-aaaabhxc"
+    ],
+    "BiF3": [
+     "mp-aaaabijt"
+    ],
+    "BiF5": [
+     "mp-aaaabpbb"
+    ],
+    "BiI3": [
+     "mp-aaaabhuv"
+    ],
+    "BiO2": [
+     "mp-aaabftlh"
+    ],
+    "Bi2O3": [
+     "mp-aaaabiks"
+    ],
+    "Bi2S3": [
+     "mp-aaaabhvc"
+    ],
+    "Bi4O7": [
+     "mp-aaaabsvn"
+    ],
+    "CsBr": [
+     "mp-aaaabhxa"
+    ],
+    "CuBr": [
+     "mp-aaaabhxh"
+    ],
+    "InBr": [
+     "mp-aaaabhvq"
+    ],
+    "KBr": [
+     "mp-aaaabikh"
+    ],
+    "NaBr": [
+     "mp-aaaabhxk"
+    ],
+    "RbBr": [
+     "mp-aaaabhvn"
+    ],
+    "Te2Br": [
+     "mp-aaaaboxk"
+    ],
+    "ZrBr": [
+     "mp-aaabcslm"
+    ],
+    "CaBr2": [
+     "mp-aaaabhwi"
+    ],
+    "CoBr2": [
+     "mp-aaaabsld"
+    ],
+    "CuBr2": [
+     "mp-aaafehfz"
+    ],
+    "EuBr2": [
+     "mp-aaaabimp"
+    ],
+    "FeBr2": [
+     "mp-aaaabhwa"
+    ],
+    "GaBr2": [
+     "mp-aaaabpzs"
+    ],
+    "GeBr2": [
+     "mp-aaabevfe"
+    ],
+    "InBr2": [
+     "mp-aaabgiki"
+    ],
+    "MgBr2": [
+     "mp-aaaabsle"
+    ],
+    "MnBr2": [
+     "mp-aaaabpws"
+    ],
+    "MoBr2": [
+     "mp-aaaabrst"
+    ],
+    "NiBr2": [
+     "mp-aaaabowz"
+    ],
+    "PdBr2": [
+     "mp-aaaabpfl"
+    ],
+    "SnBr2": [
+     "mp-aaaabseo"
+    ],
+    "SrBr2": [
+     "mp-aaaabwkd"
+    ],
+    "VBr2": [
+     "mp-aaacdhol"
+    ],
+    "WBr2": [
+     "mp-aaaabrqo"
+    ],
+    "ZnBr2": [
+     "mp-aaabkvyx"
+    ],
+    "CeBr3": [
+     "mp-aaabgkzi"
+    ],
+    "CrBr3": [
+     "mp-aaaabpas"
+    ],
+    "CsBr3": [
+     "mp-aaaaboxd"
+    ],
+    "DyBr3": [
+     "mp-aaabxfoo"
+    ],
+    "EuBr3": [
+     "mp-aaacqpti"
+    ],
+    "FeBr3": [
+     "mp-aaaabijo"
+    ],
+    "GaBr3": [
+     "mp-aaaabtun"
+    ],
+    "GdBr3": [
+     "mp-aaaabofm"
+    ],
+    "HoBr3": [
+     "mp-aaacdpvj"
+    ],
+    "InBr3": [
+     "mp-aaabglnn"
+    ],
+    "In2Br3": [
+     "mp-aaabmzis"
+    ],
+    "IrBr3": [
+     "mp-aaaabont"
+    ],
+    "KBr3": [
+     "mp-aaacpled"
+    ],
+    "LaBr3": [
+     "mp-aaaabikt"
+    ],
+    "LuBr3": [
+     "mp-aaabxhjy"
+    ],
+    "MoBr3": [
+     "mp-aaaabimq"
+    ],
+    "NdBr3": [
+     "mp-aaaabpjz"
+    ],
+    "PrBr3": [
+     "mp-aaaabijd"
+    ],
+    "PtBr3": [
+     "mp-aaaabigz"
+    ],
+    "RbBr3": [
+     "mp-aaacdmxv"
+    ],
+    "RhBr3": [
+     "mp-aaaabpfz"
+    ],
+    "RuBr3": [
+     "mp-aaaabhwm"
+    ],
+    "SbBr3": [
+     "mp-aaabglfh"
+    ],
+    "ScBr3": [
+     "mp-aaacpnxg"
+    ],
+    "SmBr3": [
+     "mp-aaaabpka"
+    ],
+    "TbBr3": [
+     "mp-aaabxdta"
+    ],
+    "TiBr3": [
+     "mp-aaaabpte"
+    ],
+    "TmBr3": [
+     "mp-aaabxgav"
+    ],
+    "VBr3": [
+     "mp-aaabxghl",
+     "mp-aaagawwi"
+    ],
+    "YBr3": [
+     "mp-aaabqypj"
+    ],
+    "YbBr3": [
+     "mp-aaabmzku"
+    ],
+    "ZrBr3": [
+     "mp-aaaabikd"
+    ],
+    "GeBr4": [
+     "mp-aaabgnba"
+    ],
+    "HfBr4": [
+     "mp-aaacqzrh"
+    ],
+    "NbBr4": [
+     "mp-aaacjmgy"
+    ],
+    "OsBr4": [
+     "mp-aaaabpwn"
+    ],
+    "SiBr4": [
+     "mp-aaabglqb"
+    ],
+    "SnBr4": [
+     "mp-aaaabiiy"
+    ],
+    "TeBr4": [
+     "mp-aaacqtpw"
+    ],
+    "TiBr4": [
+     "mp-aaabgkxy"
+    ],
+    "ZrBr4": [
+     "mp-aaacqsfu"
+    ],
+    "Ce2Br5": [
+     "mp-aaackwat"
+    ],
+    "La2Br5": [
+     "mp-aaaabqgx"
+    ],
+    "NbBr5": [
+     "mp-aaaabqib"
+    ],
+    "Pr2Br5": [
+     "mp-aaaabihd"
+    ],
+    "TaBr5": [
+     "mp-aaabgjms"
+    ],
+    "Ta2Br5": [
+     "mp-aaabmsav"
+    ],
+    "WBr6": [
+     "mp-aaaabqdn"
+    ],
+    "Re3Br7": [
+     "mp-aaacqwmn"
+    ],
+    "Ta3Br7": [
+     "mp-aaaabrng"
+    ],
+    "Nb3Br8": [
+     "mp-aaaabpcd"
+    ],
+    "Sb2Br9": [
+     "mp-aaackttx"
+    ],
+    "Ti7Br16": [
+     "mp-aaabetvc"
+    ],
+    "CaCl2": [
+     "mp-aaabgnqg"
+    ],
+    "CaF2": [
+     "mp-aaaaaebl"
+    ],
+    "CaI2": [
+     "mp-aaaabslb"
+    ],
+    "CaN2": [
+     "mp-aaacfloz"
+    ],
+    "CaO": [
+     "mp-aaaaadwf"
+    ],
+    "CaO2": [
+     "mp-aaabkddr"
+    ],
+    "CaS": [
+     "mp-aaaaacmi"
+    ],
+    "Ca2N": [
+     "mp-aaaaadzi"
+    ],
+    "Ca3N2": [
+     "mp-aaaaabgm"
+    ],
+    "CeCl3": [
+     "mp-aaabhczb"
+    ],
+    "CeF3": [
+     "mp-aaabdbgy",
+     "mp-aaaelzqx"
+    ],
+    "CeF4": [
+     "mp-aaabevuf"
+    ],
+    "CeI3": [
+     "mp-aaadjydd"
+    ],
+    "CeN": [
+     "mp-aaaaadrx"
+    ],
+    "CeO": [
+     "mp-aaaaapvc"
+    ],
+    "CeO2": [
+     "mp-aaaabdws"
+    ],
+    "CeS": [
+     "mp-aaaaabqe"
+    ],
+    "CeS2": [
+     "mp-aaaabemc"
+    ],
+    "Ce2O3": [
+     "mp-aaabewgf"
+    ],
+    "Ce2S3": [
+     "mp-aaaabfar"
+    ],
+    "Ce5O9": [
+     "mp-aaaabwgj"
+    ],
+    "Ce7O12": [
+     "mp-aaaaadxd"
+    ],
+    "CsCl": [
+     "mp-aaaabhvl"
+    ],
+    "InCl": [
+     "mp-aaaabilg"
+    ],
+    "KCl": [
+     "mp-aaaabiib"
+    ],
+    "NaCl": [
+     "mp-aaaabhvi"
+    ],
+    "RbCl": [
+     "mp-aaaabilz"
+    ],
+    "ZrCl": [
+     "mp-aaaabopk"
+    ],
+    "CoCl2": [
+     "mp-aaaabijw"
+    ],
+    "CuCl2": [
+     "mp-aaaabtwh"
+    ],
+    "EuCl2": [
+     "mp-aaaabhwh"
+    ],
+    "FeCl2": [
+     "mp-aaabgmvg"
+    ],
+    "GaCl2": [
+     "mp-aaabgjmu"
+    ],
+    "InCl2": [
+     "mp-aaacqzcc"
+    ],
+    "MgCl2": [
+     "mp-aaaabiis"
+    ],
+    "MnCl2": [
+     "mp-aaaabptx"
+    ],
+    "MoCl2": [
+     "mp-aaabjhfh"
+    ],
+    "NiCl2": [
+     "mp-aaaabons"
+    ],
+    "PdCl2": [
+     "mp-aaaabrqd"
+    ],
+    "PtCl2": [
+     "mp-aaaabilu"
+    ],
+    "SnCl2": [
+     "mp-aaaabreh"
+    ],
+    "SrCl2": [
+     "mp-aaaabiir"
+    ],
+    "VCl2": [
+     "mp-aaaabhvx"
+    ],
+    "WCl2": [
+     "mp-aaacqssy"
+    ],
+    "ZnCl2": [
+     "mp-aaaabhxd"
+    ],
+    "ZrCl2": [
+     "mp-aaaabigw"
+    ],
+    "CrCl3": [
+     "mp-aaabghnc"
+    ],
+    "DyCl3": [
+     "mp-aaaabqce"
+    ],
+    "ErCl3": [
+     "mp-aaabxcrl"
+    ],
+    "EuCl3": [
+     "mp-aaabglbb"
+    ],
+    "FeCl3": [
+     "mp-aaabhfcx"
+    ],
+    "GaCl3": [
+     "mp-aaaabtum"
+    ],
+    "GdCl3": [
+     "mp-aaaabikv"
+    ],
+    "Gd2Cl3": [
+     "mp-aaacjjxl"
+    ],
+    "HoCl3": [
+     "mp-aaabxfcg"
+    ],
+    "InCl3": [
+     "mp-aaabxcpr"
+    ],
+    "IrCl3": [
+     "mp-aaabgioe"
+    ],
+    "LaCl3": [
+     "mp-aaaabhwq"
+    ],
+    "LuCl3": [
+     "mp-aaabxgbs"
+    ],
+    "NaCl3": [
+     "mp-aaacprgz"
+    ],
+    "NdCl3": [
+     "mp-aaaabihr"
+    ],
+    "PrCl3": [
+     "mp-aaaabiit"
+    ],
+    "PtCl3": [
+     "mp-aaaabubm"
+    ],
+    "ReCl3": [
+     "mp-aaaabihi"
+    ],
+    "RhCl3": [
+     "mp-aaaabpcc"
+    ],
+    "RuCl3": [
+     "mp-aaabgmmy"
+    ],
+    "SbCl3": [
+     "mp-aaaabhvs"
+    ],
+    "ScCl3": [
+     "mp-aaaabimn"
+    ],
+    "SmCl3": [
+     "mp-aaabxcri"
+    ],
+    "TbCl3": [
+     "mp-aaaabilx"
+    ],
+    "Tb2Cl3": [
+     "mp-aaacqpuy"
+    ],
+    "TiCl3": [
+     "mp-aaaekvbp"
+    ],
+    "TmCl3": [
+     "mp-aaaabpmq"
+    ],
+    "VCl3": [
+     "mp-aaaabppl"
+    ],
+    "YCl3": [
+     "mp-aaaabopz"
+    ],
+    "Y2Cl3": [
+     "mp-aaaaboyo"
+    ],
+    "YbCl3": [
+     "mp-aaacgiwm"
+    ],
+    "ZrCl3": [
+     "mp-aaackqkh"
+    ],
+    "FeCl4": [
+     "mp-aaacrsfr"
+    ],
+    "GeCl4": [
+     "mp-aaaabsne"
+    ],
+    "HfCl4": [
+     "mp-aaaabrnq"
+    ],
+    "NbCl4": [
+     "mp-aaaabtxw"
+    ],
+    "OsCl4": [
+     "mp-aaabgmsx"
+    ],
+    "SiCl4": [
+     "mp-aaaabpzz"
+    ],
+    "SnCl4": [
+     "mp-aaaabses"
+    ],
+    "TeCl4": [
+     "mp-aaabgkof"
+    ],
+    "TiCl4": [
+     "mp-aaaabsnk"
+    ],
+    "VCl4": [
+     "mp-aaacqpcm"
+    ],
+    "WCl4": [
+     "mp-aaacdvcv"
+    ],
+    "ZrCl4": [
+     "mp-aaabgjzj"
+    ],
+    "MoCl5": [
+     "mp-aaabgkjk"
+    ],
+    "NbCl5": [
+     "mp-aaaabiml"
+    ],
+    "SbCl5": [
+     "mp-aaabgmjs"
+    ],
+    "TaCl5": [
+     "mp-aaaabsdj"
+    ],
+    "Ta2Cl5": [
+     "mp-aaaabile"
+    ],
+    "VCl5": [
+     "mp-aaacksbd"
+    ],
+    "MoCl6": [
+     "mp-aaacrmwi"
+    ],
+    "ReCl6": [
+     "mp-aaacjivy"
+    ],
+    "WCl6": [
+     "mp-aaabgnlm"
+    ],
+    "NaCl7": [
+     "mp-aaacjmud"
+    ],
+    "Nb3Cl7": [
+     "mp-aaaabpgi"
+    ],
+    "Nb3Cl8": [
+     "mp-aaaabshy"
+    ],
+    "Sc5Cl8": [
+     "mp-aaabewll"
+    ],
+    "In7Cl9": [
+     "mp-aaaabqna"
+    ],
+    "Sc7Cl10": [
+     "mp-aaaabosf"
+    ],
+    "CoF2": [
+     "mp-aaabfqjc"
+    ],
+    "CoF3": [
+     "mp-aaacuihr"
+    ],
+    "CoI2": [
+     "mp-aaabgkqc"
+    ],
+    "CoO": [
+     "mp-aaaabhdw"
+    ],
+    "CoO2": [
+     "mp-aaadbsja"
+    ],
+    "CoS2": [
+     "mp-aaaaadbq"
+    ],
+    "Co3O4": [
+     "mp-aaacujjd"
+    ],
+    "Co3S4": [
+     "mp-aaaaabkh"
+    ],
+    "Co9S8": [
+     "mp-aaaaacgf"
+    ],
+    "Co23O32": [
+     "mp-aaabodtc"
+    ],
+    "CrF2": [
+     "mp-aaabfoau"
+    ],
+    "CrF3": [
+     "mp-aaabfwxm"
+    ],
+    "CrF4": [
+     "mp-aaabfoup"
+    ],
+    "CrF5": [
+     "mp-aaabkkgk"
+    ],
+    "CrF6": [
+     "mp-aaadbeyq"
+    ],
+    "CrI3": [
+     "mp-aaacrbov"
+    ],
+    "CrN": [
+     "mp-aaaaadea"
+    ],
+    "CrO2": [
+     "mp-aaaabcjp"
+    ],
+    "Cr2O3": [
+     "mp-aaaabcsd"
+    ],
+    "Cr2S3": [
+     "mp-aaabfpwb"
+    ],
+    "Cr3S4": [
+     "mp-aaaaablc"
+    ],
+    "Cr5O12": [
+     "mp-aaabsawe"
+    ],
+    "CsF": [
+     "mp-aaaaacqq"
+    ],
+    "CsI": [
+     "mp-aaabizep"
+    ],
+    "CsI3": [
+     "mp-aaaabhvw"
+    ],
+    "CsI4": [
+     "mp-aaabgmrz"
+    ],
+    "CsN3": [
+     "mp-aaabdbgv"
+    ],
+    "CsO": [
+     "mp-aaaaalrs"
+    ],
+    "CsO2": [
+     "mp-aaaelyij"
+    ],
+    "CsS": [
+     "mp-aaaabrhq"
+    ],
+    "CsS3": [
+     "mp-aaacpqtl"
+    ],
+    "Cs2O": [
+     "mp-aaaaalvg"
+    ],
+    "Cs2S": [
+     "mp-aaabetwh"
+    ],
+    "Cs2S3": [
+     "mp-aaacjlbc"
+    ],
+    "Cs2S5": [
+     "mp-aaacpxaa"
+    ],
+    "Cs3O": [
+     "mp-aaabdavm"
+    ],
+    "CuF2": [
+     "mp-aaaaabvh"
+    ],
+    "CuI": [
+     "mp-aaabglif"
+    ],
+    "CuI4": [
+     "mp-aaaabxdq"
+    ],
+    "CuO": [
+     "mp-aaaaacnc"
+    ],
+    "CuS": [
+     "mp-aaabfpxf"
+    ],
+    "Cu2O": [
+     "mp-aaaaaanx"
+    ],
+    "Cu2O3": [
+     "mp-aaabrgxk"
+    ],
+    "Cu7S4": [
+     "mp-aaabjnnn"
+    ],
+    "Cu13I15": [
+     "mp-aaabmytp"
+    ],
+    "DyF3": [
+     "mp-aaacradv"
+    ],
+    "DyI3": [
+     "mp-aaabxfpl"
+    ],
+    "DyN": [
+     "mp-aaaaaccg"
+    ],
+    "DyS": [
+     "mp-aaaaadra"
+    ],
+    "Dy2O3": [
+     "mp-aaaaadmf"
+    ],
+    "Dy2S3": [
+     "mp-aaaaabww"
+    ],
+    "Dy5S7": [
+     "mp-aaacktvx"
+    ],
+    "ErF3": [
+     "mp-aaaaanwl"
+    ],
+    "ErI3": [
+     "mp-aaabxhbv"
+    ],
+    "ErN": [
+     "mp-aaaabdis"
+    ],
+    "ErS": [
+     "mp-aaaaackl"
+    ],
+    "Er2O3": [
+     "mp-aaaaabad"
+    ],
+    "Er2S3": [
+     "mp-aaaaadhy"
+    ],
+    "Er5S7": [
+     "mp-aaackioy"
+    ],
+    "EuF2": [
+     "mp-aaabcsqt"
+    ],
+    "EuF3": [
+     "mp-aaaabdls"
+    ],
+    "EuI2": [
+     "mp-aaacksif"
+    ],
+    "EuN": [
+     "mp-aaaabeci"
+    ],
+    "EuO": [
+     "mp-aaaabfqw"
+    ],
+    "EuS": [
+     "mp-aaaabelv"
+    ],
+    "Eu2N": [
+     "mp-aaacraij"
+    ],
+    "Eu2O3": [
+     "mp-aaacfxhc"
+    ],
+    "Eu3S4": [
+     "mp-aaackutm"
+    ],
+    "KF": [
+     "mp-aaaaaarv"
+    ],
+    "NaF": [
+     "mp-aaaaabag"
+    ],
+    "RbF": [
+     "mp-aaaaaris"
+    ],
+    "FeF2": [
+     "mp-aaabfrvr"
+    ],
+    "GeF2": [
+     "mp-aaaaalgd"
+    ],
+    "KF2": [
+     "mp-aaacdozi"
+    ],
+    "MgF2": [
+     "mp-aaaaabwb"
+    ],
+    "MnF2": [
+     "mp-aaabfrjd"
+    ],
+    "NiF2": [
+     "mp-aaabfwcs"
+    ],
+    "SnF2": [
+     "mp-aaaaaefj"
+    ],
+    "SrF2": [
+     "mp-aaaaablt"
+    ],
+    "VF2": [
+     "mp-aaabfqkc"
+    ],
+    "ZnF2": [
+     "mp-aaaaacub"
+    ],
+    "FeF3": [
+     "mp-aaaabhdm"
+    ],
+    "GaF3": [
+     "mp-aaaaaawq"
+    ],
+    "GdF3": [
+     "mp-aaacdjht"
+    ],
+    "HoF3": [
+     "mp-aaabfzer"
+    ],
+    "InF3": [
+     "mp-aaaaakhh"
+    ],
+    "IrF3": [
+     "mp-aaaaadpt"
+    ],
+    "KF3": [
+     "mp-aaabxjyc"
+    ],
+    "LaF3": [
+     "mp-aaaaabiv"
+    ],
+    "LuF3": [
+     "mp-aaacqxdy"
+    ],
+    "MnF3": [
+     "mp-aaabfrie"
+    ],
+    "MoF3": [
+     "mp-aaabfstv"
+    ],
+    "NdF3": [
+     "mp-aaaaaaju"
+    ],
+    "NiF3": [
+     "mp-aaabizlh"
+    ],
+    "PdF3": [
+     "mp-aaaditco"
+    ],
+    "PrF3": [
+     "mp-aaaaadxz"
+    ],
+    "RbF3": [
+     "mp-aaabpifq"
+    ],
+    "RhF3": [
+     "mp-aaaaadbo"
+    ],
+    "RuF3": [
+     "mp-aaaaalfe"
+    ],
+    "SbF3": [
+     "mp-aaaaacui"
+    ],
+    "ScF3": [
+     "mp-aaacjjdc"
+    ],
+    "SmF3": [
+     "mp-aaaaakya"
+    ],
+    "SnF3": [
+     "mp-aaaaamgv"
+    ],
+    "SrF3": [
+     "mp-aaabpjxn"
+    ],
+    "TbF3": [
+     "mp-aaaaaqul"
+    ],
+    "TiF3": [
+     "mp-aaabgabk"
+    ],
+    "TmF3": [
+     "mp-aaabxfws"
+    ],
+    "VF3": [
+     "mp-aaabfwhv"
+    ],
+    "YF3": [
+     "mp-aaaaadoy"
+    ],
+    "YbF3": [
+     "mp-aaaabgqy"
+    ],
+    "GeF4": [
+     "mp-aaaaaono"
+    ],
+    "HfF4": [
+     "mp-aaaabtxp"
+    ],
+    "IrF4": [
+     "mp-aaaaaumj"
+    ],
+    "MnF4": [
+     "mp-aaabeulr"
+    ],
+    "PdF4": [
+     "mp-aaaaaunk"
+    ],
+    "PtF4": [
+     "mp-aaaaanfz"
+    ],
+    "RuF4": [
+     "mp-aaacdlmg"
+    ],
+    "SbF4": [
+     "mp-aaabfrcz"
+    ],
+    "SiF4": [
+     "mp-aaaaacry"
+    ],
+    "SnF4": [
+     "mp-aaaaaeac"
+    ],
+    "TeF4": [
+     "mp-aaabfywm"
+    ],
+    "TiF4": [
+     "mp-aaaabqwk"
+    ],
+    "VF4": [
+     "mp-aaabfosl"
+    ],
+    "WF4": [
+     "mp-aaadbvfk"
+    ],
+    "ZrF4": [
+     "mp-aaackwyp"
+    ],
+    "MoF5": [
+     "mp-aaabcsrv"
+    ],
+    "NbF5": [
+     "mp-aaaabbqt"
+    ],
+    "Nb2F5": [
+     "mp-aaaaaary"
+    ],
+    "OsF5": [
+     "mp-aaabeube"
+    ],
+    "PtF5": [
+     "mp-aaabeuuv"
+    ],
+    "RhF5": [
+     "mp-aaabette"
+    ],
+    "RuF5": [
+     "mp-aaabeubd"
+    ],
+    "SbF5": [
+     "mp-aaacyjcx"
+    ],
+    "TaF5": [
+     "mp-aaabfyen"
+    ],
+    "VF5": [
+     "mp-aaaabokj"
+    ],
+    "FeF6": [
+     "mp-aaacrbhu"
+    ],
+    "IrF6": [
+     "mp-aaabfxft"
+    ],
+    "MoF6": [
+     "mp-aaabfsjb"
+    ],
+    "OsF6": [
+     "mp-aaaabhmg"
+    ],
+    "PtF6": [
+     "mp-aaabctnj"
+    ],
+    "ReF6": [
+     "mp-aaacgivm"
+    ],
+    "RhF6": [
+     "mp-aaacquqf"
+    ],
+    "RuF6": [
+     "mp-aaacquqr"
+    ],
+    "TeF6": [
+     "mp-aaaaacud"
+    ],
+    "WF6": [
+     "mp-aaabfpah"
+    ],
+    "ReF7": [
+     "mp-aaabkpoz"
+    ],
+    "Sb2F7": [
+     "mp-aaaabpni"
+    ],
+    "Ge3F8": [
+     "mp-aaacptid"
+    ],
+    "Sn3F8": [
+     "mp-aaaaacdn"
+    ],
+    "Ge5F12": [
+     "mp-aaaabolq"
+    ],
+    "Sb2F13": [
+     "mp-aaackvnj"
+    ],
+    "Sb7F29": [
+     "mp-aaaabrlp"
+    ],
+    "FeI2": [
+     "mp-aaabgmwg"
+    ],
+    "FeN": [
+     "mp-aaaaakiu"
+    ],
+    "FeO": [
+     "mp-aaacunat"
+    ],
+    "FeS2": [
+     "mp-aaaaacgo"
+    ],
+    "Fe2O3": [
+     "mp-aaaabdgk"
+    ],
+    "Fe8N": [
+     "mp-aaaaaavj"
+    ],
+    "GaI2": [
+     "mp-aaabgmhm"
+    ],
+    "GaI3": [
+     "mp-aaaabtuo"
+    ],
+    "GaN": [
+     "mp-aaaaabey"
+    ],
+    "GaS": [
+     "mp-aaaaadsl"
+    ],
+    "Ga2I3": [
+     "mp-aaabkfvn"
+    ],
+    "Ga2O3": [
+     "mp-aaaaabic"
+    ],
+    "Ga2S3": [
+     "mp-aaaaaaut"
+    ],
+    "GdN": [
+     "mp-aaaaabke"
+    ],
+    "GdS": [
+     "mp-aaabdbaw"
+    ],
+    "Gd2O3": [
+     "mp-aaabcsws"
+    ],
+    "Gd2S3": [
+     "mp-aaabmckj"
+    ],
+    "Gd3I": [
+     "mp-aaacpkct"
+    ],
+    "Gd10S19": [
+     "mp-aaabktqm"
+    ],
+    "GeI2": [
+     "mp-aaaabphy"
+    ],
+    "GeI4": [
+     "mp-aaaabikw"
+    ],
+    "GeO2": [
+     "mp-aaaaaasc"
+    ],
+    "GeS": [
+     "mp-aaaaadig"
+    ],
+    "GeS2": [
+     "mp-aaabgpmi"
+    ],
+    "Ge3N4": [
+     "mp-aaabmgnh"
+    ],
+    "HfI3": [
+     "mp-aaabgigg"
+    ],
+    "HfI4": [
+     "mp-aaabgjux"
+    ],
+    "HfN": [
+     "mp-aaaaaeeu"
+    ],
+    "HfO2": [
+     "mp-aaaaaano"
+    ],
+    "HfS": [
+     "mp-aaacqrdf"
+    ],
+    "HfS2": [
+     "mp-aaacecin"
+    ],
+    "HfS3": [
+     "mp-aaaaaorq"
+    ],
+    "Hf2N": [
+     "mp-aaabxfbr"
+    ],
+    "Hf2S": [
+     "mp-aaaaaouq"
+    ],
+    "Hf3N2": [
+     "mp-aaacrrfw"
+    ],
+    "Hf3N4": [
+     "mp-aaabseqg"
+    ],
+    "HoI3": [
+     "mp-aaabxfcb"
+    ],
+    "HoN": [
+     "mp-aaaaabhz"
+    ],
+    "HoS": [
+     "mp-aaaaabvs"
+    ],
+    "Ho2O3": [
+     "mp-aaaaabfg"
+    ],
+    "Ho2S3": [
+     "mp-aaaaabhu"
+    ],
+    "Ho5S7": [
+     "mp-aaacksyg"
+    ],
+    "InI": [
+     "mp-aaaabiik"
+    ],
+    "KI": [
+     "mp-aaaabhws"
+    ],
+    "LaI": [
+     "mp-aaaabhvg"
+    ],
+    "NaI": [
+     "mp-aaaabiky"
+    ],
+    "RbI": [
+     "mp-aaaabhwx"
+    ],
+    "TeI": [
+     "mp-aaabgkwc"
+    ],
+    "Te2I": [
+     "mp-aaaaboxr"
+    ],
+    "InI2": [
+     "mp-aaaabrjk"
+    ],
+    "LaI2": [
+     "mp-aaaabiic"
+    ],
+    "MgI2": [
+     "mp-aaaabiin"
+    ],
+    "MnI2": [
+     "mp-aaaabpll"
+    ],
+    "MoI2": [
+     "mp-aaacqffm"
+    ],
+    "NdI2": [
+     "mp-aaaabqnx"
+    ],
+    "NiI2": [
+     "mp-aaaaboxa"
+    ],
+    "PdI2": [
+     "mp-aaaabpbf"
+    ],
+    "PrI2": [
+     "mp-aaabgksn"
+    ],
+    "PtI2": [
+     "mp-aaaabpxf"
+    ],
+    "SnI2": [
+     "mp-aaaabofy"
+    ],
+    "SrI2": [
+     "mp-aaabgirc"
+    ],
+    "VI2": [
+     "mp-aaacfyde"
+    ],
+    "WI2": [
+     "mp-aaacqsvh"
+    ],
+    "YbI2": [
+     "mp-aaabglve"
+    ],
+    "ZnI2": [
+     "mp-aaaaboer"
+    ],
+    "ZrI2": [
+     "mp-aaabglyo"
+    ],
+    "InI3": [
+     "mp-aaabghyb"
+    ],
+    "IrI3": [
+     "mp-aaacgiyc"
+    ],
+    "LaI3": [
+     "mp-aaaabpkd"
+    ],
+    "LuI3": [
+     "mp-aaabxgjh"
+    ],
+    "NdI3": [
+     "mp-aaabxfan"
+    ],
+    "PrI3": [
+     "mp-aaabxciq"
+    ],
+    "PtI3": [
+     "mp-aaaabpvg"
+    ],
+    "RbI3": [
+     "mp-aaaabpxo"
+    ],
+    "ReI3": [
+     "mp-aaabgqvv"
+    ],
+    "RhI3": [
+     "mp-aaacqrix"
+    ],
+    "SbI3": [
+     "mp-aaaabill"
+    ],
+    "ScI3": [
+     "mp-aaacpnxn"
+    ],
+    "SiI3": [
+     "mp-aaacjizb"
+    ],
+    "SmI3": [
+     "mp-aaabxcrk"
+    ],
+    "TbI3": [
+     "mp-aaabxdam"
+    ],
+    "TiI3": [
+     "mp-aaaabiku"
+    ],
+    "TmI3": [
+     "mp-aaabxgcv"
+    ],
+    "VI3": [
+     "mp-aaabxgif"
+    ],
+    "YI3": [
+     "mp-aaabgnio"
+    ],
+    "ZrI3": [
+     "mp-aaabglmi"
+    ],
+    "NbI4": [
+     "mp-aaabglgu"
+    ],
+    "PtI4": [
+     "mp-aaabmcjw"
+    ],
+    "SiI4": [
+     "mp-aaabkeab"
+    ],
+    "SnI4": [
+     "mp-aaaabihq"
+    ],
+    "TeI4": [
+     "mp-aaabgmnc"
+    ],
+    "TiI4": [
+     "mp-aaabeuif"
+    ],
+    "WI4": [
+     "mp-aaacpzvh"
+    ],
+    "ZrI4": [
+     "mp-aaabgnap"
+    ],
+    "La2I5": [
+     "mp-aaaabsus"
+    ],
+    "NbI5": [
+     "mp-aaabgkow"
+    ],
+    "Pr2I5": [
+     "mp-aaaabhva"
+    ],
+    "TaI5": [
+     "mp-aaabgmff"
+    ],
+    "Ta3I7": [
+     "mp-aaaabiju"
+    ],
+    "TeI7": [
+     "mp-aaabpgxy"
+    ],
+    "Nb3I8": [
+     "mp-aaaabpce"
+    ],
+    "Pt3I8": [
+     "mp-aaaabpxg"
+    ],
+    "W5I16": [
+     "mp-aaacpzoy"
+    ],
+    "Sc12I25": [
+     "mp-aaabmzlo"
+    ],
+    "InN": [
+     "mp-aaaabgwb"
+    ],
+    "InS": [
+     "mp-aaaabdhj"
+    ],
+    "In2O3": [
+     "mp-aaaabhle"
+    ],
+    "In2S3": [
+     "mp-aaaabgwm"
+    ],
+    "IrO2": [
+     "mp-aaaaaeat"
+    ],
+    "IrO3": [
+     "mp-aaackkvx"
+    ],
+    "IrS2": [
+     "mp-aaaaaeez"
+    ],
+    "Ir2S3": [
+     "mp-aaacpqjn"
+    ],
+    "Ir3S8": [
+     "mp-aaackrxy"
+    ],
+    "KN3": [
+     "mp-aaaaabfv"
+    ],
+    "KO": [
+     "mp-aaaaadyu"
+    ],
+    "KO2": [
+     "mp-aaaelukg"
+    ],
+    "KS": [
+     "mp-aaaaabxn"
+    ],
+    "KS3": [
+     "mp-aaacqbzu"
+    ],
+    "K2O": [
+     "mp-aaaaablj"
+    ],
+    "K2S": [
+     "mp-aaaaabni"
+    ],
+    "K2S3": [
+     "mp-aaaaalix"
+    ],
+    "K2S5": [
+     "mp-aaaaazjm"
+    ],
+    "LaN": [
+     "mp-aaaaaajw"
+    ],
+    "LaS": [
+     "mp-aaaaadmk"
+    ],
+    "LaS2": [
+     "mp-aaaaacga"
+    ],
+    "La2O3": [
+     "mp-aaaaacxs"
+    ],
+    "La2S3": [
+     "mp-aaaaalbn"
+    ],
+    "La10S19": [
+     "mp-aaabftuj"
+    ],
+    "LuN": [
+     "mp-aaaaabqk"
+    ],
+    "LuS": [
+     "mp-aaaaaazg"
+    ],
+    "Lu2O3": [
+     "mp-aaaaaccx"
+    ],
+    "Lu2S3": [
+     "mp-aaaaaees"
+    ],
+    "MgO": [
+     "mp-aaaaabwr"
+    ],
+    "MgS": [
+     "mp-aaaaabyp"
+    ],
+    "Mg3N2": [
+     "mp-aaaaachz"
+    ],
+    "MnO": [
+     "mp-aaacsdlz"
+    ],
+    "MnO2": [
+     "mp-aaabkrla"
+    ],
+    "MnS": [
+     "mp-aaaaadbl"
+    ],
+    "MnS2": [
+     "mp-aaadcxpl"
+    ],
+    "Mn2N": [
+     "mp-aaaaaotx"
+    ],
+    "Mn2O3": [
+     "mp-aaacotap"
+    ],
+    "Mn3O4": [
+     "mp-aaaabbtn"
+    ],
+    "Mn4N": [
+     "mp-aaabctza"
+    ],
+    "MoN": [
+     "mp-aaaaaeed"
+    ],
+    "MoO2": [
+     "mp-aaabfvdk"
+    ],
+    "MoO3": [
+     "mp-aaabosom"
+    ],
+    "MoS2": [
+     "mp-aaaaacde"
+    ],
+    "Mo15N16": [
+     "mp-aaabeedt",
+     "mp-aaadjzyd"
+    ],
+    "NbN": [
+     "mp-aaaaadxi"
+    ],
+    "Nb2N": [
+     "mp-aaacjlan"
+    ],
+    "NdN": [
+     "mp-aaaaadvz"
+    ],
+    "PrN": [
+     "mp-aaaaaanf"
+    ],
+    "Re3N": [
+     "mp-aaacdlmh"
+    ],
+    "ScN": [
+     "mp-aaaaaefx"
+    ],
+    "SmN": [
+     "mp-aaaaabcv"
+    ],
+    "SrN": [
+     "mp-aaaabsiv"
+    ],
+    "Sr2N": [
+     "mp-aaaaabvx"
+    ],
+    "TaN": [
+     "mp-aaaaabxf"
+    ],
+    "Ta2N": [
+     "mp-aaacjkuw"
+    ],
+    "TbN": [
+     "mp-aaaaaddl"
+    ],
+    "TiN": [
+     "mp-aaaaaasy"
+    ],
+    "Ti2N": [
+     "mp-aaaaamgo"
+    ],
+    "TmN": [
+     "mp-aaaaacxz"
+    ],
+    "VN": [
+     "mp-aaacfxyx"
+    ],
+    "V2N": [
+     "mp-aaaabwys"
+    ],
+    "V8N": [
+     "mp-aaacppvf"
+    ],
+    "YN": [
+     "mp-aaaaaddi"
+    ],
+    "ZrN": [
+     "mp-aaaaacaa"
+    ],
+    "Zr2N": [
+     "mp-aaacfskf"
+    ],
+    "SrN2": [
+     "mp-aaaaapqi"
+    ],
+    "YbN2": [
+     "mp-aaabxffx"
+    ],
+    "Yb3N2": [
+     "mp-aaabxfct"
+    ],
+    "Zn3N2": [
+     "mp-aaaaanzw"
+    ],
+    "NaN3": [
+     "mp-aaabglzu"
+    ],
+    "RbN3": [
+     "mp-aaaaabcp"
+    ],
+    "W2N3": [
+     "mp-aaacrfeo"
+    ],
+    "Si3N4": [
+     "mp-aaaaabma"
+    ],
+    "Zr3N4": [
+     "mp-aaaaaakr"
+    ],
+    "Ta3N5": [
+     "mp-aaaaborg"
+    ],
+    "Nb5N6": [
+     "mp-aaaaaksg"
+    ],
+    "Sc39N34": [
+     "mp-aaabmzqf"
+    ],
+    "NaO": [
+     "mp-aaaaadma"
+    ],
+    "NaO2": [
+     "mp-aaadjxvk"
+    ],
+    "NaS": [
+     "mp-aaaaadoi"
+    ],
+    "NaS2": [
+     "mp-aaaaasam"
+    ],
+    "Na2O": [
+     "mp-aaaaadmm"
+    ],
+    "Na2S": [
+     "mp-aaaaaayy"
+    ],
+    "Na2S5": [
+     "mp-aaaabppv"
+    ],
+    "NbO": [
+     "mp-aaaaadkx"
+    ],
+    "NbO2": [
+     "mp-aaabfsbh"
+    ],
+    "NbS2": [
+     "mp-aaaaaovx"
+    ],
+    "NbS3": [
+     "mp-aaacptfr"
+    ],
+    "Nb2O5": [
+     "mp-aaabhcxj"
+    ],
+    "Nb3S4": [
+     "mp-aaaaasrr"
+    ],
+    "Nb3S5": [
+     "mp-aaaabwup"
+    ],
+    "Nb12O29": [
+     "mp-aaaaaceo"
+    ],
+    "Nb14S5": [
+     "mp-aaabmxtl"
+    ],
+    "Nb25S48": [
+     "mp-aaabmyto"
+    ],
+    "NdO2": [
+     "mp-aaaabtyf"
+    ],
+    "NdS": [
+     "mp-aaaaacpg"
+    ],
+    "NdS2": [
+     "mp-aaaaaubw"
+    ],
+    "Nd2O3": [
+     "mp-aaaaabof"
+    ],
+    "Nd2S3": [
+     "mp-aaaaaaqw"
+    ],
+    "Nd10S19": [
+     "mp-aaabfxos"
+    ],
+    "NiO": [
+     "mp-aaaabcdd"
+    ],
+    "NiS2": [
+     "mp-aaacpdqk"
+    ],
+    "Ni3O4": [
+     "mp-aaabljsx"
+    ],
+    "Ni3S2": [
+     "mp-aaaaaany"
+    ],
+    "Ni3S4": [
+     "mp-aaaaabok"
+    ],
+    "Ni9S8": [
+     "mp-aaacdpdw"
+    ],
+    "PdO": [
+     "mp-aaaaabzk"
+    ],
+    "RbO": [
+     "mp-aaaaalrr"
+    ],
+    "Rb2O": [
+     "mp-aaabqxag"
+    ],
+    "SnO": [
+     "mp-aaaaadcr"
+    ],
+    "SrO": [
+     "mp-aaaaadrc"
+    ],
+    "TiO": [
+     "mp-aaaciyop"
+    ],
+    "Ti2O": [
+     "mp-aaaaabut"
+    ],
+    "Ti3O": [
+     "mp-aaaaadvr"
+    ],
+    "Ti6O": [
+     "mp-aaabfnrm"
+    ],
+    "ZnO": [
+     "mp-aaaaadeb"
+    ],
+    "Zr3O": [
+     "mp-aaaaautk"
+    ],
+    "Zr4O": [
+     "mp-aaacrdxh"
+    ],
+    "OsO2": [
+     "mp-aaaaabmi"
+    ],
+    "PdO2": [
+     "mp-aaacfzfy"
+    ],
+    "PtO2": [
+     "mp-aaaaabxl"
+    ],
+    "RbO2": [
+     "mp-aaaaarxp"
+    ],
+    "Rb9O2": [
+     "mp-aaaaboub"
+    ],
+    "RhO2": [
+     "mp-aaaaabbx"
+    ],
+    "RuO2": [
+     "mp-aaaaabft"
+    ],
+    "SbO2": [
+     "mp-aaaaacrz"
+    ],
+    "SiO2": [
+     "mp-aaaaakjg"
+    ],
+    "SnO2": [
+     "mp-aaaaabgy"
+    ],
+    "SrO2": [
+     "mp-aaaaadzt"
+    ],
+    "TeO2": [
+     "mp-aaaaamkf"
+    ],
+    "TiO2": [
+     "mp-aaaaaapa"
+    ],
+    "VO2": [
+     "mp-aaabeuxg"
+    ],
+    "WO2": [
+     "mp-aaaabcrc",
+     "mp-aaaditao"
+    ],
+    "ZrO2": [
+     "mp-aaaaaefy"
+    ],
+    "Pr2O3": [
+     "mp-aaaaaysn"
+    ],
+    "ReO3": [
+     "mp-aaaaaahi"
+    ],
+    "Sb2O3": [
+     "mp-aaaaadee"
+    ],
+    "Sc2O3": [
+     "mp-aaaaaaii"
+    ],
+    "Sm2O3": [
+     "mp-aaaaaaik"
+    ],
+    "Tb2O3": [
+     "mp-aaaaaboq"
+    ],
+    "TeO3": [
+     "mp-aaaaadue"
+    ],
+    "Ti2O3": [
+     "mp-aaaaaarq"
+    ],
+    "Tm2O3": [
+     "mp-aaaaacpz"
+    ],
+    "V2O3": [
+     "mp-aaaabfxz"
+    ],
+    "WO3": [
+     "mp-aaaffpkb"
+    ],
+    "Y2O3": [
+     "mp-aaaaadya"
+    ],
+    "Yb2O3": [
+     "mp-aaaaaeeg"
+    ],
+    "OsO4": [
+     "mp-aaaditda"
+    ],
+    "Pt3O4": [
+     "mp-aaaaacjs"
+    ],
+    "RuO4": [
+     "mp-aaabfosd"
+    ],
+    "Sb2O5": [
+     "mp-aaaaacnp"
+    ],
+    "Ta2O5": [
+     "mp-aaaaapjq"
+    ],
+    "Ti3O5": [
+     "mp-aaaaalxx"
+    ],
+    "V2O5": [
+     "mp-aaaablkh"
+    ],
+    "Sn5O6": [
+     "mp-aaacdqxu"
+    ],
+    "Re2O7": [
+     "mp-aaacfvcm"
+    ],
+    "OsS2": [
+     "mp-aaaabeyb"
+    ],
+    "PdS": [
+     "mp-aaaabdyw"
+    ],
+    "PdS2": [
+     "mp-aaaaaugg"
+    ],
+    "Pd3S": [
+     "mp-aaabfuac"
+    ],
+    "Pd16S7": [
+     "mp-aaaaaapd"
+    ],
+    "PrS": [
+     "mp-aaaaadrz"
+    ],
+    "PrS2": [
+     "mp-aaabfpdw"
+    ],
+    "Pr2S3": [
+     "mp-aaaaawlv"
+    ],
+    "Pr10S19": [
+     "mp-aaabfylj"
+    ],
+    "PtS": [
+     "mp-aaaaaalc"
+    ],
+    "PtS2": [
+     "mp-aaaaabdi"
+    ],
+    "RbS": [
+     "mp-aaaaanko"
+    ],
+    "Rb2S": [
+     "mp-aaaaalxh"
+    ],
+    "Rb2S3": [
+     "mp-aaaaalak"
+    ],
+    "Rb2S5": [
+     "mp-aaaaazal"
+    ],
+    "ReS2": [
+     "mp-aaabgphe"
+    ],
+    "Rh2S3": [
+     "mp-aaacdlkf"
+    ],
+    "Rh3S4": [
+     "mp-aaaabsdt"
+    ],
+    "Rh17S15": [
+     "mp-aaaabgnv"
+    ],
+    "RuS2": [
+     "mp-aaaaadac"
+    ],
+    "ScS": [
+     "mp-aaaaaceu"
+    ],
+    "SmS": [
+     "mp-aaaaabwv"
+    ],
+    "SnS": [
+     "mp-aaaaadhv"
+    ],
+    "SrS": [
+     "mp-aaaaabpv"
+    ],
+    "TbS": [
+     "mp-aaaaacjy"
+    ],
+    "TiS": [
+     "mp-aaacfxyy"
+    ],
+    "Ti2S": [
+     "mp-aaabjcbv"
+    ],
+    "TmS": [
+     "mp-aaaaacpy"
+    ],
+    "V3S": [
+     "mp-aaabfplb"
+    ],
+    "YS": [
+     "mp-aaaaacha"
+    ],
+    "YbS": [
+     "mp-aaaaacsa"
+    ],
+    "ZnS": [
+     "mp-aaabfotg"
+    ],
+    "ZrS": [
+     "mp-aaaaalqh"
+    ],
+    "Zr2S": [
+     "mp-aaacqdgw"
+    ],
+    "SiS2": [
+     "mp-aaaaacjq"
+    ],
+    "SmS2": [
+     "mp-aaacscxk"
+    ],
+    "SnS2": [
+     "mp-aaaaabta"
+    ],
+    "TaS2": [
+     "mp-aaaaaove"
+    ],
+    "Ta3S2": [
+     "mp-aaaaacsg"
+    ],
+    "TbS2": [
+     "mp-aaacktzu"
+    ],
+    "TiS2": [
+     "mp-aaaaadey"
+    ],
+    "VS2": [
+     "mp-aaacfrht"
+    ],
+    "WS2": [
+     "mp-aaaaaaiq"
+    ],
+    "ZrS2": [
+     "mp-aaaaabtq"
+    ],
+    "Zr9S2": [
+     "mp-aaaabofv"
+    ],
+    "Sb2S3": [
+     "mp-aaaaaeeb"
+    ],
+    "Sc2S3": [
+     "mp-aaaaaapl"
+    ],
+    "Sm2S3": [
+     "mp-aaaaacbz"
+    ],
+    "Sn2S3": [
+     "mp-aaaaacgb"
+    ],
+    "TaS3": [
+     "mp-aaaabted"
+    ],
+    "Tb2S3": [
+     "mp-aaaaanup"
+    ],
+    "TiS3": [
+     "mp-aaaaaoro"
+    ],
+    "Ti2S3": [
+     "mp-aaackqvz"
+    ],
+    "Tm2S3": [
+     "mp-aaaabbkr"
+    ],
+    "Y2S3": [
+     "mp-aaabeusv"
+    ],
+    "Yb2S3": [
+     "mp-aaahbalk"
+    ],
+    "ZrS3": [
+     "mp-aaaaaorp"
+    ],
+    "VS4": [
+     "mp-aaabeunr"
+    ],
+    "V3S4": [
+     "mp-aaaaabpp"
+    ],
+    "V5S4": [
+     "mp-aaaaabrp"
+    ],
+    "Zr3S4": [
+     "mp-aaabmyyn"
+    ],
+    "Tb5S7": [
+     "mp-aaackiub"
+    ],
+    "Y5S7": [
+     "mp-aaaaaxes"
+    ],
+    "Ta5S8": [
+     "mp-aaadjxwi"
+    ],
+    "Ti5S8": [
+     "mp-aaacqtid"
+    ],
+    "V5S8": [
+     "mp-aaabnhwe"
+    ],
+    "Ta7S12": [
+     "mp-aaacrhwh"
+    ],
+    "Ti7S12": [
+     "mp-aaabminx"
+    ],
+    "Sm10S19": [
+     "mp-aaaaappe"
+    ],
+    "Ti13S24": [
+     "mp-aaabmyxv"
+    ],
+    "Ta27S50": [
+     "mp-aaabeebi"
+    ]
+   },
+   "tally": {
+    "deprecated": 0,
+    "ehull_none": 0,
+    "theoretical_none": 0
+   }
+  },
+  "pair": {
+   "overlap": [
+    "Ag–O",
+    "Al–Br",
+    "Al–Cl",
+    "Al–F",
+    "Al–I",
+    "Al–N",
+    "Al–O",
+    "Al–S",
+    "Ba–Cl",
+    "Ba–O",
+    "B–O",
+    "Ca–Br",
+    "Ca–Cl",
+    "Ca–F",
+    "Ca–N",
+    "Ca–O",
+    "Ca–S",
+    "Co–O",
+    "Cr–Cl",
+    "Cr–O",
+    "Cu–O",
+    "Fe–Cl",
+    "Fe–O",
+    "Ga–Cl",
+    "Ga–N",
+    "Ga–O",
+    "Ga–S",
+    "Gd–O",
+    "Ge–O",
+    "Ge–S",
+    "Hf–Cl",
+    "Hf–O",
+    "In–O",
+    "La–Cl",
+    "La–F",
+    "La–O",
+    "Mg–Br",
+    "Mg–Cl",
+    "Mg–F",
+    "Mg–I",
+    "Mg–N",
+    "Mg–O",
+    "Mg–S",
+    "Mn–O",
+    "Mo–O",
+    "Na–I",
+    "Na–O",
+    "Na–S",
+    "Nb–Cl",
+    "Nb–O",
+    "Nd–Cl",
+    "Nd–F",
+    "Nd–O",
+    "Ni–O",
+    "Sb–O",
+    "Sb–S",
+    "Sc–Cl",
+    "Sc–F",
+    "Sc–O",
+    "Si–O",
+    "Si–S",
+    "Sm–Cl",
+    "Sm–O",
+    "Sn–O",
+    "Sn–S",
+    "Sr–Cl",
+    "Sr–O",
+    "Ta–Cl",
+    "Ta–O",
+    "Ti–Cl",
+    "Ti–F",
+    "Ti–O",
+    "V–O",
+    "W–O",
+    "Y–Cl",
+    "Y–F",
+    "Y–O",
+    "Zn–O",
+    "Zr–Br",
+    "Zr–Cl",
+    "Zr–F",
+    "Zr–O"
+   ],
+   "auto_only": [
+    "Ag–Br",
+    "Ag–Cl",
+    "Ag–F",
+    "Ag–I",
+    "Ag–S",
+    "Au–Br",
+    "Au–Cl",
+    "Au–F",
+    "Au–I",
+    "Au–O",
+    "Au–S",
+    "Ba–Br",
+    "Ba–F",
+    "Ba–I",
+    "Ba–N",
+    "Ba–S",
+    "Bi–Br",
+    "Bi–Cl",
+    "Bi–F",
+    "Bi–I",
+    "Bi–O",
+    "Bi–S",
+    "B–Br",
+    "B–Cl",
+    "B–F",
+    "B–I",
+    "B–N",
+    "B–S",
+    "Ca–I",
+    "Ce–Br",
+    "Ce–Cl",
+    "Ce–F",
+    "Ce–I",
+    "Ce–N",
+    "Ce–O",
+    "Ce–S",
+    "Co–Br",
+    "Co–Cl",
+    "Co–F",
+    "Co–I",
+    "Co–S",
+    "Cr–Br",
+    "Cr–F",
+    "Cr–I",
+    "Cr–N",
+    "Cr–S",
+    "Cs–Br",
+    "Cs–Cl",
+    "Cs–F",
+    "Cs–I",
+    "Cs–N",
+    "Cs–O",
+    "Cs–S",
+    "Cu–Br",
+    "Cu–Cl",
+    "Cu–F",
+    "Cu–I",
+    "Cu–S",
+    "Dy–Br",
+    "Dy–Cl",
+    "Dy–F",
+    "Dy–I",
+    "Dy–N",
+    "Dy–O",
+    "Dy–S",
+    "Er–Cl",
+    "Er–F",
+    "Er–I",
+    "Er–N",
+    "Er–O",
+    "Er–S",
+    "Eu–Br",
+    "Eu–Cl",
+    "Eu–F",
+    "Eu–I",
+    "Eu–N",
+    "Eu–O",
+    "Eu–S",
+    "Fe–Br",
+    "Fe–F",
+    "Fe–I",
+    "Fe–N",
+    "Fe–S",
+    "Ga–Br",
+    "Ga–F",
+    "Ga–I",
+    "Gd–Br",
+    "Gd–Cl",
+    "Gd–F",
+    "Gd–I",
+    "Gd–N",
+    "Gd–S",
+    "Ge–Br",
+    "Ge–Cl",
+    "Ge–F",
+    "Ge–I",
+    "Ge–N",
+    "Hf–Br",
+    "Hf–F",
+    "Hf–I",
+    "Hf–N",
+    "Hf–S",
+    "Ho–Br",
+    "Ho–Cl",
+    "Ho–F",
+    "Ho–I",
+    "Ho–N",
+    "Ho–O",
+    "Ho–S",
+    "In–Br",
+    "In–Cl",
+    "In–F",
+    "In–I",
+    "In–N",
+    "In–S",
+    "Ir–Br",
+    "Ir–Cl",
+    "Ir–F",
+    "Ir–I",
+    "Ir–O",
+    "Ir–S",
+    "K–Br",
+    "K–Cl",
+    "K–F",
+    "K–I",
+    "K–N",
+    "K–O",
+    "K–S",
+    "La–Br",
+    "La–I",
+    "La–N",
+    "La–S",
+    "Lu–Br",
+    "Lu–Cl",
+    "Lu–F",
+    "Lu–I",
+    "Lu–N",
+    "Lu–O",
+    "Lu–S",
+    "Mn–Br",
+    "Mn–Cl",
+    "Mn–F",
+    "Mn–I",
+    "Mn–N",
+    "Mn–S",
+    "Mo–Br",
+    "Mo–Cl",
+    "Mo–F",
+    "Mo–I",
+    "Mo–N",
+    "Mo–S",
+    "Na–Br",
+    "Na–Cl",
+    "Na–F",
+    "Na–N",
+    "Nb–Br",
+    "Nb–F",
+    "Nb–I",
+    "Nb–N",
+    "Nb–S",
+    "Nd–Br",
+    "Nd–I",
+    "Nd–N",
+    "Nd–S",
+    "Ni–Br",
+    "Ni–Cl",
+    "Ni–F",
+    "Ni–I",
+    "Ni–S",
+    "Os–Br",
+    "Os–Cl",
+    "Os–F",
+    "Os–O",
+    "Os–S",
+    "Pd–Br",
+    "Pd–Cl",
+    "Pd–F",
+    "Pd–I",
+    "Pd–O",
+    "Pd–S",
+    "Pr–Br",
+    "Pr–Cl",
+    "Pr–F",
+    "Pr–I",
+    "Pr–N",
+    "Pr–O",
+    "Pr–S",
+    "Pt–Br",
+    "Pt–Cl",
+    "Pt–F",
+    "Pt–I",
+    "Pt–O",
+    "Pt–S",
+    "Rb–Br",
+    "Rb–Cl",
+    "Rb–F",
+    "Rb–I",
+    "Rb–N",
+    "Rb–O",
+    "Rb–S",
+    "Re–Br",
+    "Re–Cl",
+    "Re–F",
+    "Re–I",
+    "Re–N",
+    "Re–O",
+    "Re–S",
+    "Rh–Br",
+    "Rh–Cl",
+    "Rh–F",
+    "Rh–I",
+    "Rh–O",
+    "Rh–S",
+    "Ru–Br",
+    "Ru–Cl",
+    "Ru–F",
+    "Ru–O",
+    "Ru–S",
+    "Sb–Br",
+    "Sb–Cl",
+    "Sb–F",
+    "Sb–I",
+    "Sc–Br",
+    "Sc–I",
+    "Sc–N",
+    "Sc–S",
+    "Si–Br",
+    "Si–Cl",
+    "Si–F",
+    "Si–I",
+    "Si–N",
+    "Sm–Br",
+    "Sm–F",
+    "Sm–I",
+    "Sm–N",
+    "Sm–S",
+    "Sn–Br",
+    "Sn–Cl",
+    "Sn–F",
+    "Sn–I",
+    "Sr–Br",
+    "Sr–F",
+    "Sr–I",
+    "Sr–N",
+    "Sr–S",
+    "Ta–Br",
+    "Ta–F",
+    "Ta–I",
+    "Ta–N",
+    "Ta–S",
+    "Tb–Br",
+    "Tb–Cl",
+    "Tb–F",
+    "Tb–I",
+    "Tb–N",
+    "Tb–O",
+    "Tb–S",
+    "Te–Br",
+    "Te–Cl",
+    "Te–F",
+    "Te–I",
+    "Te–O",
+    "Ti–Br",
+    "Ti–I",
+    "Ti–N",
+    "Ti–S",
+    "Tm–Br",
+    "Tm–Cl",
+    "Tm–F",
+    "Tm–I",
+    "Tm–N",
+    "Tm–O",
+    "Tm–S",
+    "V–Br",
+    "V–Cl",
+    "V–F",
+    "V–I",
+    "V–N",
+    "V–S",
+    "W–Br",
+    "W–Cl",
+    "W–F",
+    "W–I",
+    "W–N",
+    "W–S",
+    "Yb–Br",
+    "Yb–Cl",
+    "Yb–F",
+    "Yb–I",
+    "Yb–N",
+    "Yb–O",
+    "Yb–S",
+    "Y–Br",
+    "Y–I",
+    "Y–N",
+    "Y–S",
+    "Zn–Br",
+    "Zn–Cl",
+    "Zn–F",
+    "Zn–I",
+    "Zn–N",
+    "Zn–S",
+    "Zr–I",
+    "Zr–N",
+    "Zr–S"
+   ],
+   "roster_only": [
+    {
+     "key": "As–S",
+     "species": [
+      "As2S3"
+     ],
+     "why": "독성 목록 (As)"
+    },
+    {
+     "key": "Li–Br",
+     "species": [
+      "LiBr"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–Cl",
+     "species": [
+      "LiCl"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–F",
+     "species": [
+      "LiF"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–I",
+     "species": [
+      "LiI"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–N",
+     "species": [
+      "Li3N"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–O",
+     "species": [
+      "Li2O"
+     ],
+     "why": "호스트 원소 (Li)"
+    },
+    {
+     "key": "Li–S",
+     "species": [
+      "Li2S"
+     ],
+     "why": "호스트 원소 (Li)"
+    }
+   ],
+   "tally": {
+    "deprecated": 0,
+    "ehull_none": 0,
+    "theoretical_none": 0
+   }
+  },
+  "element": {
+   "overlap": [
+    "Ag",
+    "Al",
+    "B",
+    "Ba",
+    "Ca",
+    "Co",
+    "Cr",
+    "Cu",
+    "Fe",
+    "Ga",
+    "Gd",
+    "Ge",
+    "Hf",
+    "In",
+    "La",
+    "Mg",
+    "Mn",
+    "Mo",
+    "Na",
+    "Nb",
+    "Nd",
+    "Ni",
+    "Sb",
+    "Sc",
+    "Si",
+    "Sm",
+    "Sn",
+    "Sr",
+    "Ta",
+    "Ti",
+    "V",
+    "W",
+    "Y",
+    "Zn",
+    "Zr"
+   ],
+   "auto_only": [
+    "Au",
+    "Bi",
+    "Ce",
+    "Cs",
+    "Dy",
+    "Er",
+    "Eu",
+    "Ho",
+    "Ir",
+    "K",
+    "Lu",
+    "Os",
+    "Pd",
+    "Pr",
+    "Pt",
+    "Rb",
+    "Re",
+    "Rh",
+    "Ru",
+    "Tb",
+    "Te",
+    "Tm",
+    "Yb"
+   ],
+   "roster_only": [
+    {
+     "key": "As",
+     "species": [
+      "As2S3"
+     ],
+     "why": "독성 목록 (As)"
+    },
+    {
+     "key": "Li",
+     "species": [
+      "Li2O",
+      "Li2S",
+      "Li3N",
+      "LiBr",
+      "LiCl",
+      "LiF",
+      "LiI"
+     ],
+     "why": "호스트 원소 (Li)"
+    }
+   ],
+   "tally": {
+    "deprecated": 0,
+    "ehull_none": 0,
+    "theoretical_none": 0
+   }
+  }
+ },
+ "variants": [
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 731,
+   "overlap": 82,
+   "auto_only": 649,
+   "roster_only": 9
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 387,
+   "overlap": 82,
+   "auto_only": 305,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 731,
+   "overlap": 44,
+   "auto_only": 687,
+   "roster_only": 3
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 387,
+   "overlap": 44,
+   "auto_only": 343,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 874,
+   "overlap": 82,
+   "auto_only": 792,
+   "roster_only": 9
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 388,
+   "overlap": 82,
+   "auto_only": 306,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 874,
+   "overlap": 44,
+   "auto_only": 830,
+   "roster_only": 3
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 388,
+   "overlap": 44,
+   "auto_only": 344,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 982,
+   "overlap": 83,
+   "auto_only": 899,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 388,
+   "overlap": 82,
+   "auto_only": 306,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 982,
+   "overlap": 45,
+   "auto_only": 937,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 388,
+   "overlap": 44,
+   "auto_only": 344,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 596,
+   "overlap": 75,
+   "auto_only": 521,
+   "roster_only": 16
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 346,
+   "overlap": 80,
+   "auto_only": 266,
+   "roster_only": 10
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 596,
+   "overlap": 41,
+   "auto_only": 555,
+   "roster_only": 6
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 346,
+   "overlap": 44,
+   "auto_only": 302,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 792,
+   "overlap": 83,
+   "auto_only": 709,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 424,
+   "overlap": 83,
+   "auto_only": 341,
+   "roster_only": 7
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 792,
+   "overlap": 44,
+   "auto_only": 748,
+   "roster_only": 3
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 424,
+   "overlap": 44,
+   "auto_only": 380,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 945,
+   "overlap": 83,
+   "auto_only": 862,
+   "roster_only": 8
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 425,
+   "overlap": 83,
+   "auto_only": 342,
+   "roster_only": 7
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 945,
+   "overlap": 44,
+   "auto_only": 901,
+   "roster_only": 3
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 425,
+   "overlap": 44,
+   "auto_only": 381,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 1057,
+   "overlap": 84,
+   "auto_only": 973,
+   "roster_only": 7
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 425,
+   "overlap": 83,
+   "auto_only": 342,
+   "roster_only": 7
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 1057,
+   "overlap": 45,
+   "auto_only": 1012,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 425,
+   "overlap": 44,
+   "auto_only": 381,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 652,
+   "overlap": 76,
+   "auto_only": 576,
+   "roster_only": 15
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 380,
+   "overlap": 81,
+   "auto_only": 299,
+   "roster_only": 9
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 652,
+   "overlap": 41,
+   "auto_only": 611,
+   "roster_only": 6
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 380,
+   "overlap": 44,
+   "auto_only": 336,
+   "roster_only": 2
+  },
+  {
+   "anions": "7",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 329,
+   "overlap": 62,
+   "auto_only": 267,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 62,
+   "auto_only": 112,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 329,
+   "overlap": 44,
+   "auto_only": 285,
+   "roster_only": 3
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 44,
+   "auto_only": 130,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 411,
+   "overlap": 62,
+   "auto_only": 349,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 62,
+   "auto_only": 112,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 411,
+   "overlap": 44,
+   "auto_only": 367,
+   "roster_only": 3
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 44,
+   "auto_only": 130,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 467,
+   "overlap": 63,
+   "auto_only": 404,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 62,
+   "auto_only": 112,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 467,
+   "overlap": 45,
+   "auto_only": 422,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 174,
+   "overlap": 44,
+   "auto_only": 130,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 271,
+   "overlap": 57,
+   "auto_only": 214,
+   "roster_only": 34
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 163,
+   "overlap": 61,
+   "auto_only": 102,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 271,
+   "overlap": 41,
+   "auto_only": 230,
+   "roster_only": 6
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 163,
+   "overlap": 44,
+   "auto_only": 119,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": true,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 58,
+   "overlap": 35,
+   "auto_only": 23,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 363,
+   "overlap": 62,
+   "auto_only": 301,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 62,
+   "auto_only": 130,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 363,
+   "overlap": 44,
+   "auto_only": 319,
+   "roster_only": 3
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 44,
+   "auto_only": 148,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 448,
+   "overlap": 62,
+   "auto_only": 386,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 62,
+   "auto_only": 130,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 448,
+   "overlap": 44,
+   "auto_only": 404,
+   "roster_only": 3
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 44,
+   "auto_only": 148,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.025",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 505,
+   "overlap": 63,
+   "auto_only": 442,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 62,
+   "auto_only": 130,
+   "roster_only": 28
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 505,
+   "overlap": 45,
+   "auto_only": 460,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 192,
+   "overlap": 44,
+   "auto_only": 148,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "≤0.05",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "compound",
+   "N_auto": 303,
+   "overlap": 57,
+   "auto_only": 246,
+   "roster_only": 34
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "pair",
+   "N_auto": 181,
+   "overlap": 61,
+   "auto_only": 120,
+   "roster_only": 29
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "91",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 36,
+   "auto_only": 28,
+   "roster_only": 1
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "compound",
+   "N_auto": 303,
+   "overlap": 41,
+   "auto_only": 262,
+   "roster_only": 6
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "pair",
+   "N_auto": 181,
+   "overlap": 44,
+   "auto_only": 137,
+   "roster_only": 2
+  },
+  {
+   "anions": "3",
+   "toxic_excluded": false,
+   "stability": "hull+ICSD",
+   "roster": "47",
+   "level": "element",
+   "N_auto": 64,
+   "overlap": 35,
+   "auto_only": 29,
+   "roster_only": 1
+  }
+ ],
+ "mp_database_version": "2026.09.28",
+ "금지 (카드 5b 그대로)": [
+  "N_auto 를 '우리가 스크리닝한 후보 수' 로 쓰지 않는다 (로드맵 S6 금지 — 감사 결과이지 실행 결과가 아니다).",
+  "③ 을 '좋은 도펀트를 놓쳤다' 로 쓰지 않는다 — 성능 주장이 아니다.",
+  "MP hull 위 = 합성 가능 · 살 수 있음 · 무독성으로 쓰지 않는다.",
+  "MP DB 판 없이 수를 인용하지 않는다.",
+  "91 계획 명단을 '큐레이션 47' 로 부르지 않는다 (47 은 06-29 완주 부분집합).",
+  "이 감사를 발견 · 신물질 주장으로 쓰지 않는다."
+ ],
+ "citable": false
+}
