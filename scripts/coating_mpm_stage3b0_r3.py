@@ -2260,6 +2260,113 @@ def locate_step(phases: Any, k: Any) -> tuple[str, int] | None:
     return None
 
 
+EXCEPTION_PLACE_PREFIX = "EXCEPTION_PLACE_NOT_ON_SCHEDULE"   # v2.5 (R3RC4-P101): registration L350 record damage
+
+
+def exception_place_set(phases: Any, steps_done: Any, *, asynchronous: bool) -> set[tuple[Any, Any]]:
+    """v2.5 (R3RC4-P101): the (phase, phase step) pairs the arm runner can write for an IN_STEP exception with this
+    steps_done.  attribute_exception reads pname · ph_step · steps_done from the locked core's frame inside its phase
+    loop (3B L1209-L1644); the for variables keep their last values.
+
+    (1) step n before its increment (3B L1226 ... L1235 / L1268: the time-limit check, the all-exited branch, the
+        pre-step stencil and its re-raise L1266): locate(steps_done + 1).
+    (2) step n after the increment (L1235 / L1268 ... the end of the step, e.g. the projection L1364, the non-finite
+        raise L1400): locate(steps_done).
+    (3) a later phase's preparation lines (L1210-L1224): the new phase with the previous phase's last ph_step (it may
+        exceed the new phase's own length) at the boundary - (RELEASE, 6678) at 61640 and (HOLD_FREE, 30324) at 91964
+        for R7.
+    (4) the first phase's preparation lines: (first phase, None) at 0 (ph_step not bound yet).
+    An asynchronous exception (a signal, MemoryError, any exception not of the TECH-arm class) may also stop where
+    nothing raises synchronously:
+    (5) the loop head L1209 before the first unpack: (None, None) at 0; after a time-limit / domain-exit break, between
+        the next phase's unpack (L1209) and `if stopped_early: break` (L1210-L1211): the next phase with the stopped
+        step's ph_step (steps_done = that step - 1 when the break came before the increment, that step after it).
+    A phase table that is not a list of (name, length >= 0) gives no place (fail-closed)."""
+    sd = _counter(steps_done)
+    table: list[tuple[str, int]] = []
+    for p in phases if isinstance(phases, (list, tuple)) else []:
+        n = _int(p[1]) if isinstance(p, (list, tuple)) and len(p) >= 2 else None
+        if n is None or n < 0:
+            return set()
+        table.append((str(p[0]), n))
+    if sd is None or not table:
+        return set()
+    out: set[tuple[Any, Any]] = {loc for loc in (locate_step(phases, sd + 1), locate_step(phases, sd)) if loc is not None}
+    lo, last = 0, None
+    for name, n in table:
+        if lo == sd:
+            out.add((name, last))                       # (3) and (4)
+        lo += n
+        if n >= 1:
+            last = n
+    if asynchronous:
+        if sd == 0:
+            out.add((None, None))                       # (5) loop head
+        lo = 0
+        for i, (_name, n) in enumerate(table[:-1]):
+            for st in (sd + 1, sd):
+                if lo + 1 <= st <= lo + n:
+                    out.add((table[i + 1][0], st - lo))  # (5) next phase unpacked before the early-stop break
+            lo += n
+    return out
+
+
+def exception_place_problems(ex: Any, phases: Any, *, observer: Any = None, recs: Any = (),
+                             bare_memory_ok: bool = False) -> list[str]:
+    """v2.5 (R3RC4-P101; closes the reopened rest of R3T-P105 and R3V23-P104): an exception record whose place the arm
+    runner cannot write is independent record damage (registration L350) - each code becomes the tool reason
+    EXCEPTION_PLACE_NOT_ON_SCHEDULE:<code> (TECH-tool), whatever class the exception itself has.
+
+    Writers: attribute_exception (run_r3_arm; the worker's signal / tool-side catch) and the worker's bare MemoryError
+    run record {type MemoryError, first_repo_module None, timing None} (bare_memory_ok: run record only, cause MEMORY).
+      FIRST_REPO_LINE        a repo line other than None or a native int >= 1 (tb_lineno).
+      TIMING                 a timing other than IN_STEP / PRE_STEP / POST_LOOP (except the bare MemoryError form).
+      PLACE_OUTSIDE_STEP     PRE_STEP / POST_LOOP with a phase, phase step or steps done (only IN_STEP reads them).
+      PRE_STEP_OBSERVER_CALLS
+                             PRE_STEP (the core's frame before its loop, or no core frame before the core tracker saw
+                             the return) with observer calls (real, extra KE reads, per phase) other than 0, without end
+                             evidence: no core return record (the core's sanitizer ran at its return; then the signal fell
+                             between that return and the tracker mark) and no chained cause (python_cause_type - raised
+                             while another exception was handled outside the core's frame).
+      IN_STEP_FORM           IN_STEP with a phase not a str / None, a phase step not a native int >= 1 / None, or steps
+                             done not a native counter.
+      IN_STEP_PLACE          IN_STEP whose (phase, phase step) is not in exception_place_set for its steps done (TECH-arm
+                             class: forms 1-4; any other class: forms 1-5).
+    Observer counters of an IN_STEP record are bound by record_identity_problems (calls <= steps done)."""
+    if not isinstance(ex, dict):
+        return []
+    probs: list[str] = []
+    line = ex.get("first_repo_line")
+    if line is not None and _counter(line) in (None, 0):
+        probs.append("FIRST_REPO_LINE")
+    timing = ex.get("timing")
+    phase, ps, sd = ex.get("phase"), ex.get("phase_step"), ex.get("steps_done")
+    no_place = phase is None and ps is None and sd is None
+    if timing not in EXCEPTION_TIMINGS:
+        if not (bare_memory_ok and ex.get("type") == "MemoryError" and ex.get("first_repo_module") is None
+                and timing is None and line is None and no_place):
+            probs.append("TIMING")
+        return probs
+    if timing != "IN_STEP":
+        if not no_place:
+            probs.append("PLACE_OUTSIDE_STEP")
+        if timing == "PRE_STEP" and isinstance(observer, dict) and not isinstance(ex.get("python_cause_type"), str) \
+                and not any(isinstance(r, dict) and r.get("site") == "core_return" for r in recs or ()):
+            cbp = observer.get("calls_by_phase")
+            vals = [observer.get("real_projection_calls"), observer.get("extra_observation_calls")]
+            vals.extend(cbp.values() if isinstance(cbp, dict) else ())
+            if any(_counter(v) not in (None, 0) for v in vals):
+                probs.append("PRE_STEP_OBSERVER_CALLS")
+        return probs
+    if not (phase is None or isinstance(phase, str)) or not (ps is None or _counter(ps) not in (None, 0)) \
+            or _counter(sd) is None:
+        probs.append("IN_STEP_FORM")
+        return probs
+    if (phase, ps) not in exception_place_set(phases, sd, asynchronous=classify_exception(ex) != CLASS_TECH_ARM):
+        probs.append("IN_STEP_PLACE")
+    return probs
+
+
 def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]) -> list[str]:
     """v2.4 bundle 2 (R3V23-P104; reopened R3T-P105 · P106, the rest of R3PA-P101 · R3RC-P101): well-formed records in the
     arm's real write form only (run_r3_arm: observer step records, then the sanitizer's, then the report walk).
@@ -2269,8 +2376,10 @@ def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]
     returned); the core's only at the core's top-level keys, r2's only at its own (R2_OWN_TOP_KEYS).  Observer records:
     each leaf once.  An exception inside a step (IN_STEP) ends the core before its return sanitizer (no core / r2 return
     record), after at most steps_done projection calls (observer calls <= steps_done; no step record after it).  A
-    POST_LOOP / PRE_STEP receipt may carry return records (the core can return before a late exception).  The exception
-    place itself is not checked against the schedule here (identity_complete decides whether it is repeat evidence)."""
+    POST_LOOP / PRE_STEP receipt may carry return records (the core can return before a late exception).  v2.5
+    (R3RC4-P101): the exception place itself (timing, phase, phase step, steps done, repo line) is checked against the
+    writer and the arm's phase schedule by exception_place_problems (a place the runner cannot write = TECH-tool);
+    identity_complete then decides whether a well-placed record is repeat evidence."""
     probs: list[str] = []
     ex = receipt.get("exception") if isinstance(receipt.get("exception"), dict) else None
     in_step = ex is not None and ex.get("timing") == "IN_STEP"
@@ -3057,6 +3166,10 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
             return _finish(res, tool, resource, arm, fail, fail_gates, gates, None)
         if check_identity:
             tool.extend(run_record_problems(rr, arm_id=spec_arm_id, folder_attempt=folder_attempt))
+        # v2.5 (R3RC4-P101): the run record's exception place must be one the worker can write (any cause)
+        for code in exception_place_problems(rr.get("exception"), spec.get("phases") if isinstance(spec, dict) else None,
+                                             bare_memory_ok=rr.get("cause") == "MEMORY"):
+            tool.append(f"{EXCEPTION_PLACE_PREFIX}:{code}")
         ident = None
         cause = rr.get("cause")
         if cause in RESOURCE_CAUSES:
@@ -3145,6 +3258,10 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     # 3. exception (attribution recorded with the receipt; the derivation flag must be re-derivable, R3T-P104)
     if ex is not None:
         _add_class(classify_exception(ex), f"EXCEPTION:{ex.get('type')}:{ex.get('timing')}", tool, resource, arm)
+        # v2.5 (R3RC4-P101): a place the arm runner cannot write (writer form, phase schedule, PRE_STEP observer calls)
+        # is independent record damage - TECH-tool on top of the exception's own class
+        for code in exception_place_problems(ex, phases, observer=rec.get("observer"), recs=ok_recs):
+            tool.append(f"{EXCEPTION_PLACE_PREFIX}:{code}")
         want_derived = postloop_derived(ex.get("first_repo_module"), ex.get("first_repo_line"), ex.get("first_repo_function"),
                                         ex.get("message"), ex.get("timing"), rec.get("postloop_inputs"),
                                         [r for r in recs if r.get("site") in ("core_return", "r2_return")])
