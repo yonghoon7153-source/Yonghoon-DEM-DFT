@@ -1,0 +1,77 @@
+REQ04P-V3-1221 — 붙일 글 (1저자가 앱에 붙여넣는 것 · 리뷰 핀 c56802b8e24f7470d256a01879f57329bfc89094 · 요청서 docs/reviews/rebuttal_req04p_v3_request_20261221.md 의 끝 절을 채운 것)
+<폴더> = 새 폴더 이름 (1저자가 고른다)
+
+===== Codex 반박 창 =====
+너는 1저자의 GitHub 리포 (https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT) 에서 일한다.
+1. 처음 한 번, 새 폴더에 clone 한다 (줄끝을 바꾸지 않게 · 다음부터는 git fetch 로 받기만):
+   git clone --config core.autocrlf=false https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT <폴더>
+   git fetch origin claude/sdcp-dem-manuscript-si-pqwtv8
+   그리고 claude/sdcp-dem-manuscript-si-pqwtv8 의 c56802b8e24f7470d256a01879f57329bfc89094 에서 네 가지 codex/review-req04p-v3-1221 을 만든다.
+2. 시작 전에 CLAUDE.md 와 .claude/skills/relay/SKILL.md 를 읽는다. CLAUDE.md 가 앞선다.
+3. 가지: Claude 작업 가지 = claude/sdcp-dem-manuscript-si-pqwtv8 (리뷰 핀 c56802b8e24f7470d256a01879f57329bfc89094) · 동결 가지 = claude/stoic-knuth-NObVQ (= d4c18ecea) · 최신 인계 = docs/handoff_to_subsession_20261217.md.
+   이 가지들과 claude/stoic-knuth-NObVQ-backup · claude/rint2-seal-20261118 에는 쓰지 않는다. 네 가지에만 로컬 커밋하고, GitHub 에 push 하지 않는다.
+   넘긴 커밋은 rebase · amend 로 고치지 않는다 (고칠 것은 새 커밋). 결과는 Claude 인계 ZIP 으로 만들고, 1저자가 Claude 세션에 올려 반입시킨다.
+4. 리포는 공개다: 서버 주소 · 포트 · 계정 · 홈 경로 · 동료 이름 · 메일을 리포에 쓰지 않는다.
+5. 계산 서버 (CPU 큐 · GPU) 에 접속하지 않고, 잡을 발사 · 취소하지 않는다. Rint σ (verdict_results.json) 를 열어 보지 않는다.
+6. 답은 한국어로 짧게. 확인 안 된 것은 [미확인], 추정은 [추정] 으로 적는다.
+
+할 일 = 반박 리뷰 (Codex 반박 창 · agy 반박 창과 같은 요청서). 요청서 docs/reviews/rebuttal_req04p_v3_request_20261221.md
+(요청 ID REQ04P-V3-1221 · 리뷰 핀 = claude/sdcp-dem-manuscript-si-pqwtv8 의 c56802b8e24f7470d256a01879f57329bfc89094) 를 읽고,
+고친 사람의 설명이 아니라 diff · 리포 파일 · 네가 직접 손으로 푼 작은 반례로 판정한다.
+대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md (주 산출 = S4 구동압 판독) · v2 · v1 (둘 다 바이트 그대로).
+범위 = 요청서 §0 — ① 지난 회차 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49) 네 지적 R04PC-… 이 v1 → v2 고침으로 닫혔는가 (FIX3-RECHECK-1215 의 펠릿 몫 · 그 회차 판정은 오지 않았다)
+② v2 → v3 (S4 주 산출) 가 결과 전에 닫혀 있는가 (요청서 §5 V1 – V8)
+③ v3 가 다시 건드린 자리에서 v2 고침이 되돌려지거나 한정어가 빠졌는가 (요청서 §1-1)
+④ 남은 ⬜ 과 v2 · v3 가 새로 채운 칸이 봉인 전 상태로 받아들일 만한가.
+지난 회차 네 판정문 docs/reviews/codex_review_req04p_prereg_20261214.md 는 배경으로 읽어도 된다. 이번 회차 agy 판정문은 리포에 있어도 열어 보지 않는다.
+판정문 하나 = docs/reviews/codex_review_req04p_v3_20261221.md
+  - 맨 위: 결론 (GO / 조건부 GO / HOLD) 과 그 범위
+  - 네 지적마다 닫힘 · 부분 · 열림
+  - 새 P1 · P2 · P3 (번호 · 반례 · 재현 명령 · 기대값과 실제값)
+  - 요청서 X1 – X5 · V1 – V8 답 · 고칠 문장 제안 · 닫지 않은 것 · 네가 돌린 명령
+증거는 docs/reviews/codex_req04p_v3_evidence_20261221/ 에 바이트 그대로 둔다.
+열지 말 것 = 요청서 머리 '지킬 것' 의 제한 자료 — 검색 명령 안에서 경로를 뺀다.
+ZIP 이름 = CODEX_REQ04P-V3-1221_review.zip · 그 안 REVIEW.md 첫 줄 = [CODEX 독립 리뷰] REQ04P-V3-1221 — <판정> · 둘째 줄 = 요청: docs/reviews/rebuttal_req04p_v3_request_20261221.md.
+근거마다 표지: 직접 재현 · 원자료 대조 · 요청자 보고 · 추론 · 미확인.
+시작 전에 1저자에게 추론 강도를 묻는다. 요청서가 정한 범위만 본다.
+HOLD = 등록의 정의 · 문턱 · 한정 · 산술 숫자 · 넘김 자격을 바꾸는 새 P1 만 (P2 · P3 = 알려진 한계로 적는다).
+끝나면 네 가지에 커밋하고 Claude 인계 ZIP 을 만든다 — 반입할 커밋의 패치 (git format-patch c56802b8e24f7470d256a01879f57329bfc89094..codex/review-req04p-v3-1221) · stable patch-id · 바꾼 파일 사본 · sha256 목록 · 쪽지 (바탕 커밋 · 가지 · 반입할 커밋).
+그리고 1저자에게 ZIP 이름 · 판정 한 줄을 알린다.
+
+===== agy 반박 창 (Antigravity) =====
+너는 1저자의 GitHub 리포 (https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT) 에서 일한다.
+1. 처음 한 번, 새 폴더에 clone 한다 (줄끝을 바꾸지 않게 · 다음부터는 git fetch 로 받기만):
+   git clone --config core.autocrlf=false https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT <폴더>
+   git fetch origin claude/sdcp-dem-manuscript-si-pqwtv8
+   그리고 claude/sdcp-dem-manuscript-si-pqwtv8 의 c56802b8e24f7470d256a01879f57329bfc89094 에서 네 가지 agy/review-req04p-v3-1221 을 만든다.
+2. 시작 전에 CLAUDE.md 와 .claude/skills/relay/SKILL.md 를 읽는다. CLAUDE.md 가 앞선다.
+3. 가지: Claude 작업 가지 = claude/sdcp-dem-manuscript-si-pqwtv8 (리뷰 핀 c56802b8e24f7470d256a01879f57329bfc89094) · 동결 가지 = claude/stoic-knuth-NObVQ (= d4c18ecea) · 최신 인계 = docs/handoff_to_subsession_20261217.md.
+   이 가지들과 claude/stoic-knuth-NObVQ-backup · claude/rint2-seal-20261118 에는 쓰지 않는다. 네 가지에만 로컬 커밋하고, GitHub 에 push 하지 않는다.
+   넘긴 커밋은 rebase · amend 로 고치지 않는다 (고칠 것은 새 커밋). 결과는 Claude 인계 ZIP 으로 만들고, 1저자가 Claude 세션에 올려 반입시킨다.
+4. 리포는 공개다: 서버 주소 · 포트 · 계정 · 홈 경로 · 동료 이름 · 메일을 리포에 쓰지 않는다.
+5. 계산 서버 (CPU 큐 · GPU) 에 접속하지 않고, 잡을 발사 · 취소하지 않는다. Rint σ (verdict_results.json) 를 열어 보지 않는다.
+6. 답은 한국어로 짧게. 확인 안 된 것은 [미확인], 추정은 [추정] 으로 적는다.
+
+할 일 = 반박 리뷰 (agy 반박 창 · Codex 반박 창과 같은 요청서). 요청서 docs/reviews/rebuttal_req04p_v3_request_20261221.md
+(요청 ID REQ04P-V3-1221 · 리뷰 핀 = claude/sdcp-dem-manuscript-si-pqwtv8 의 c56802b8e24f7470d256a01879f57329bfc89094) 를 읽고,
+고친 사람의 설명이 아니라 diff · 리포 파일 · 네가 직접 손으로 푼 작은 반례로 판정한다.
+네 판정에는 Antigravity 표지를 단다 (Codex verified 아님).
+대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md (주 산출 = S4 구동압 판독) · v2 · v1 (둘 다 바이트 그대로).
+범위 = 요청서 §0 — ① 지난 회차 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49) 네 지적 R04PA-… 이 v1 → v2 고침으로 닫혔는가 (FIX3-RECHECK-1215 의 펠릿 몫 · 그 회차 판정은 오지 않았다)
+② v2 → v3 (S4 주 산출) 가 결과 전에 닫혀 있는가 (요청서 §5 V1 – V8)
+③ v3 가 다시 건드린 자리에서 v2 고침이 되돌려지거나 한정어가 빠졌는가 (요청서 §1-1)
+④ 남은 ⬜ 과 v2 · v3 가 새로 채운 칸이 봉인 전 상태로 받아들일 만한가.
+지난 회차 네 판정문 docs/reviews/agy_review_req04_pellet_prereg_20261214.md 는 배경으로 읽어도 된다. 이번 회차 Codex 판정문은 리포에 있어도 열어 보지 않는다.
+판정문 하나 = docs/reviews/agy_review_req04p_v3_20261221.md (맨 위에 Antigravity 표지)
+  - 맨 위: 결론 (GO / 조건부 GO / HOLD) 과 그 범위
+  - 네 지적마다 닫힘 · 부분 · 열림
+  - 새 P1 · P2 · P3 (번호 · 반례 · 재현 명령 · 기대값과 실제값)
+  - 요청서 X1 – X5 · V1 – V8 답 · 고칠 문장 제안 · 닫지 않은 것 · 네가 돌린 명령
+증거는 docs/reviews/agy_req04p_v3_evidence_20261221/ 에 바이트 그대로 둔다.
+열지 말 것 = 요청서 머리 '지킬 것' 의 제한 자료 — 검색 명령 안에서 경로를 뺀다.
+ZIP 이름 = AGY_REQ04P-V3-1221_review.zip · 그 안 REVIEW.md 첫 줄 = [AGY 독립 리뷰] REQ04P-V3-1221 — <판정> · 둘째 줄 = 요청: docs/reviews/rebuttal_req04p_v3_request_20261221.md.
+근거마다 표지: 직접 재현 · 원자료 대조 · 요청자 보고 · 추론 · 미확인.
+시작 전에 1저자에게 추론 강도를 묻는다. 요청서가 정한 범위만 본다.
+HOLD = 등록의 정의 · 문턱 · 한정 · 산술 숫자 · 넘김 자격을 바꾸는 새 P1 만 (P2 · P3 = 알려진 한계로 적는다).
+끝나면 네 가지에 커밋하고 Claude 인계 ZIP 을 만든다 — 반입할 커밋의 패치 (git format-patch c56802b8e24f7470d256a01879f57329bfc89094..agy/review-req04p-v3-1221) · stable patch-id · 바꾼 파일 사본 · sha256 목록 · 쪽지 (바탕 커밋 · 가지 · 반입할 커밋).
+그리고 1저자에게 ZIP 이름 · 판정 한 줄을 알린다.
