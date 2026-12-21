@@ -1,0 +1,155 @@
+test_01_maker_check_block_shape_and_hygiene (__main__.TestUlsecSectionCpuBlock.test_01_maker_check_block_shape_and_hygiene) ... FAIL
+test_02_pins_equal_repo_return_record_and_reproducible_bundle (__main__.TestUlsecSectionCpuBlock.test_02_pins_equal_repo_return_record_and_reproducible_bundle) ... FAIL
+test_03_paste_block_gate_runs_unpack_check_or_nothing (__main__.TestUlsecSectionCpuBlock.test_03_paste_block_gate_runs_unpack_check_or_nothing) ... FAIL
+test_04_unpack_reverifies_producers_bundle_and_never_overwrites (__main__.TestUlsecSectionCpuBlock.test_04_unpack_reverifies_producers_bundle_and_never_overwrites) ... FAIL
+test_05_check_gates_fail_closed (__main__.TestUlsecSectionCpuBlock.test_05_check_gates_fail_closed) ... FAIL
+test_06_start_job_pass_status_collect_watch_stop (__main__.TestUlsecSectionCpuBlock.test_06_start_job_pass_status_collect_watch_stop) ... FAIL
+test_07_end_criteria_reject_each_broken_key_one_at_a_time (__main__.TestUlsecSectionCpuBlock.test_07_end_criteria_reject_each_broken_key_one_at_a_time) ... FAIL
+test_08_in_job_gates_tool_failures_and_no_rerun (__main__.TestUlsecSectionCpuBlock.test_08_in_job_gates_tool_failures_and_no_rerun) ... FAIL
+test_09_collect_hygiene_identity_and_npz_refusals (__main__.TestUlsecSectionCpuBlock.test_09_collect_hygiene_identity_and_npz_refusals) ... FAIL
+test_10_static_rules (__main__.TestUlsecSectionCpuBlock.test_10_static_rules) ... FAIL
+
+======================================================================
+FAIL: test_01_maker_check_block_shape_and_hygiene (__main__.TestUlsecSectionCpuBlock.test_01_maker_check_block_shape_and_hygiene)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 365, in test_01_maker_check_block_shape_and_hygiene
+    self.assertTrue(fp.is_file(), f"{fp.name} missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_02_pins_equal_repo_return_record_and_reproducible_bundle (__main__.TestUlsecSectionCpuBlock.test_02_pins_equal_repo_return_record_and_reproducible_bundle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 407, in test_02_pins_equal_repo_return_record_and_reproducible_bundle
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_03_paste_block_gate_runs_unpack_check_or_nothing (__main__.TestUlsecSectionCpuBlock.test_03_paste_block_gate_runs_unpack_check_or_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 456, in test_03_paste_block_gate_runs_unpack_check_or_nothing
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_04_unpack_reverifies_producers_bundle_and_never_overwrites (__main__.TestUlsecSectionCpuBlock.test_04_unpack_reverifies_producers_bundle_and_never_overwrites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 533, in test_04_unpack_reverifies_producers_bundle_and_never_overwrites
+    rig = self._rig(base / "u")
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_05_check_gates_fail_closed (__main__.TestUlsecSectionCpuBlock.test_05_check_gates_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 593, in test_05_check_gates_fail_closed
+    rig = self._rig(Path(td))
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_06_start_job_pass_status_collect_watch_stop (__main__.TestUlsecSectionCpuBlock.test_06_start_job_pass_status_collect_watch_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 692, in test_06_start_job_pass_status_collect_watch_stop
+    rig = self._rig(Path(td))
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_07_end_criteria_reject_each_broken_key_one_at_a_time (__main__.TestUlsecSectionCpuBlock.test_07_end_criteria_reject_each_broken_key_one_at_a_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 836, in test_07_end_criteria_reject_each_broken_key_one_at_a_time
+    rig = self._pass_rig(Path(td))
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 349, in _pass_rig
+    rig = self._submitted_rig(td)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 341, in _submitted_rig
+    rig = self._rig(td, receipt_b=receipt_b)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_08_in_job_gates_tool_failures_and_no_rerun (__main__.TestUlsecSectionCpuBlock.test_08_in_job_gates_tool_failures_and_no_rerun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 961, in test_08_in_job_gates_tool_failures_and_no_rerun
+    rig = self._submitted_rig(base / ("g_" + tag))
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 341, in _submitted_rig
+    rig = self._rig(td, receipt_b=receipt_b)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_09_collect_hygiene_identity_and_npz_refusals (__main__.TestUlsecSectionCpuBlock.test_09_collect_hygiene_identity_and_npz_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 1028, in test_09_collect_hygiene_identity_and_npz_refusals
+    rig = self._pass_rig(Path(td))
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 349, in _pass_rig
+    rig = self._submitted_rig(td)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 341, in _submitted_rig
+    rig = self._rig(td, receipt_b=receipt_b)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 334, in _rig
+    text = self._pinned_text(receipt_b=rb)
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 323, in _pinned_text
+    mk = self._mk()
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 306, in _mk
+    self.assertTrue(MAKER.is_file(), "make_suyoung_3d_ulsec_section_block.py missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : make_suyoung_3d_ulsec_section_block.py missing
+
+======================================================================
+FAIL: test_10_static_rules (__main__.TestUlsecSectionCpuBlock.test_10_static_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<작업 트리>/scripts/test_suyoung_3d_ulsec_section_block.py", line 1089, in test_10_static_rules
+    self.assertTrue(RUN_SH.is_file(), "section_run.sh missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : section_run.sh missing
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.936s
+
+FAILED (failures=10)

@@ -1,3 +1,4 @@
 # check_doc_refs — 2026-12-21 08:24 UTC · 작업 트리 커밋 0b59df231 (sparse 판)
 # 명령: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_doc_refs.py → rc 1 · 줄 하나 = 지시서 §0 의 sparse 예외 줄 (그 파일은 열지 않음) → 통과로 셈
 ⛔ docs/reviews/doc_refs_sha_exceptions.tsv: 없는 문서를 가리킨다 — docs/reviews/coating_mpm_cluster_stage2b_20261203/results.md
+세션 본 트리 (반입 뒤 · 12-21 17:4x) = 깨진 참조 1 건 (LAUNCH.md 의 서버 쪽 receipts 시작 기록 경로를 리포 경로로 읽음) → 서버 홈 경로로 고쳐 다시 돌림 = 깨진 참조 없음.

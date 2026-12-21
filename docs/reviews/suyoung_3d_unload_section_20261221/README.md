@@ -94,3 +94,12 @@ watch = 30 초마다 status (큐 · sacct · 단계 · 끝 판정) · collect = 
 | `scripts/test_suyoung_3d_ulsec_block.py` | 시험 (가짜 Slurm · 가짜 생산자) |
 
 공통 인자의 근거 = `scripts/suyoung_3d_wave1f.py` 의 팔 인자 빌더 · Wave 1F ① 영수증 `docs/data/suyoung_3d_wave1f_20261211/return_402802/out/w1f_m3_mu25_v0025_8c_s101.json` · 러너 꼴 = `docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh` 를 GPU 팔 하나로 줄인 것.
+
+## 단면 CPU 블록 (12-21 · 반입 `f6c141f5a` · `96e5584c6`)
+
+| 파일 | 무엇 |
+|---|---|
+| `section_run.sh` | 실행기 (unpack · check · start · status · watch · endcheck · collect · stop) · md5 `240099d227810314d5456e22e518955e` |
+| `section_block.txt` | 붙여 넣기 블록 (첫 줄 `set +H`) · md5 `741c5596a172381b6ea6676727bbf0bb` — `scripts/make_suyoung_3d_ulsec_section_block.py` 가 만든다 (`--check` · `--make-code-tgz <경로>` = 단면 도구 하나 · sha256 `6ee39696…34ee`) |
+| `SECTION_RUN.md` | 실행 안내 · 끝 판정 기준 (런 전에 적음) · [미확인] · [추정] |
+| `scripts/test_suyoung_3d_ulsec_section_block.py` | 시험 10 (가짜 Slurm) · 빨간 기록 = `section_red_record.txt` (조수 스크래치 사본 · 경로 가림 · 10/10 실패 → 구현 뒤 10/10 · 빨간 기록 뒤 시험 하나 더 = 도구가 신호로 죽으면 TECH_ERROR) |

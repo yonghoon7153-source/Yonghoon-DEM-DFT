@@ -39,8 +39,8 @@ PINS = json.loads(r"""
   "time_seconds": 259200
  },
  "files": {
-  "PACK.json": "5549c6a59f48325c1c9420ec734d0bf8ec9bdb187453e63f89da0a711a34bf88",
-  "SHA256SUMS": "c77fc4d9c9ebc1f7da7af02fbba4806808a1ba8f47de5d396f5a9dae4cb8350a",
+  "PACK.json": "eb2fceca9f18923f61f70c1a12a457e0ce6a47cb4e08acfc89487cac87d6824c",
+  "SHA256SUMS": "e0ad08b8a88701e4340058e0fad789d73165ecae6ba3446c658dca7cc8993c10",
   "cases/PRECAL_R1_B3_C/Back.stl": "2e7b962d14ced968d8178456feaf2f6a4856edd4b151070c23a8ac1588a461e5",
   "cases/PRECAL_R1_B3_C/Drum.stl": "fe821a8ab6db0d94151e9d84bf19cc1fad77abb417cd640bf4577c2f87279730",
   "cases/PRECAL_R1_B3_C/Front.stl": "443f9c3c859b2562dc041cde2af712fdfc4ab0225032ebb9420267c781843c81",
@@ -64,10 +64,10 @@ PINS = json.loads(r"""
  "map_id": "precal-map-1104",
  "name": "보정 전 탐색 — 미보정 · 개발 자료 · 판정 아님",
  "pack_name": "d3_r1b3_pack.tar",
- "pack_sha256": "5cdaa072794e78d9e9c5547bbd6b59f2061c50a62fe82c5ac0658ed2ff82a064",
+ "pack_sha256": "63f87bcb2207e92c47422418d8555c0d1550e37425fe9f549796b356fa6e8495",
  "pack_top": "mixer_d3_r1b3",
  "registration": {
-  "commit": null,
+  "commit": "96e5584c618ffaec41f99d6104be07af40273276",
   "commit_note": "세션이 반입 때 적는다 (Q8 · 첫 제출 전 그 시점 커밋)",
   "label": "개발 자료 · 결과 전 등록",
   "pack_path": "registration/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",

@@ -2,10 +2,10 @@
 
 > **지위** — 보정 전 탐색 — 미보정 · 개발 자료 · 판정 아님 (`precal-map-1104`) · 결과 0 건 · 실제 제출 · 서버 접속 0 (가짜 Slurm 시험만).
 > **실행 = 1저자 승인 뒤만** (등록판 v3 `docs/reviews/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md` L245 §8-2).
-> **이 판 = 등록 커밋 핀 빈칸** — 세션이 반입 때 생성기에 `--reg-commit <커밋>` 을 주고 다시 만들어 커밋해야 `start` 가 열린다 (그 전엔 `check` 의 `reg_commit` 관문이 HOLD).  다시 만들면 **짐 sha256 · 블록 md5 · 실행기 md5 가 모두 바뀐다** — 1저자는 그 커밋의 `launch_manifest.json` 값을 쓴다.
-> 만든 날 2026-12-21 · 기준 커밋 `d25228086` · 작업 트리 조수 (세션 반입 전).
+> **이 판 = 등록 핀 찍음 (세션 반입 12-21)** — 등록 핀 커밋 = `96e5584c618ffaec41f99d6104be07af40273276` (v3 §8-1 Q8 · 첫 제출 전 그 시점 커밋 · 등록판 v3 sha256 `741c8537…6eb6e` 그대로) · 표지 *"개발 자료 · 결과 전 등록"* · 다시 만든 지문 = 짐 sha256 `63f87bcb2207e92c47422418d8555c0d1550e37425fe9f549796b356fa6e8495` (399,360 B) · 블록 md5 `5a951b19930e612ea4fc11eaf5c7cb9a` · 실행기 md5 `cf1ddfb284e463d9fddd78f798b4ead4` (`launch_manifest.json` 이 정본 · 핀 빈칸 판 = 짐 `5cdaa072…a064` · 블록 `e6d8f659…` 은 폐기).
+> 만든 날 2026-12-21 · 기준 커밋 `d25228086` · 작업 트리 조수 → 세션 반입 (cherry-pick `31ab2606d` · `dd480b732` · `c19c41740` · 본 트리 시험 31/31 · 핀 찍은 뒤 다시 31/31 · `--check --out` = CHECK OK).
 
-## 0. 무엇 · 지문 (이 판 = 등록 커밋 빈칸)
+## 0. 무엇 · 지문 (이 판 = 등록 핀 찍음)
 
 | 것 | 자리 | 지문 |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 실행기 원본 (틀) | `scripts/mixer_d3_r1b3_executor.py` | 핀 (`PINS`) 은 생성기가 채운다 |
 | 실행기 (핀 채운 판) | `d3_r1b3.py` (이 폴더) | `launch_manifest.json` `executor_sha256` · `block_md5_body` |
 | 붙여넣기 블록 | `d3_r1b3_block.txt` (이 폴더 · 첫 줄 `set +H`) | `launch_manifest.json` `block.md5` |
-| 배포 짐 | **리포 밖** — `d3_r1b3_pack.tar` (압축 없는 결정적 tar · 같은 커밋 · 같은 `--reg-commit` 이면 같은 바이트 · Python 3.11 · 3.12 · 3.13 에서 같음) | `launch_manifest.json` `pack.sha256` (이 판 `5cdaa072…a064` · 399,360 B) |
+| 배포 짐 | **리포 밖** — `d3_r1b3_pack.tar` (압축 없는 결정적 tar · 같은 커밋 · 같은 `--reg-commit` 이면 같은 바이트 · Python 3.11 · 3.12 · 3.13 에서 같음) | `launch_manifest.json` `pack.sha256` (이 판 `63f87bcb…8495` · 399,360 B) |
 
 짐 안 (16 파일): 팔마다 `in.mixer` · `deck_meta.json` (11-09 후보 = G3 27/27 핀 · `docs/reviews/mixer_d3_exploration_arm_g3_20261221/check_g3_output.txt` L8–L9) · `Drum.stl` · `Front.stl` · `Back.stl` (11-06 `planned_assets/SHA256SUMS` L23–25 · L28–30 과 같은 바이트) · `run.sbatch` · 빈 `logs/` + 등록판 v3 사본 (sha256 `741c8537…6eb6e`) + 런타임 기준 (`docs/reviews/mixer_e0_pilot_launch_20261116/runtime_reference.json`) + `PACK.json` · `SHA256SUMS`.
 
@@ -34,7 +34,7 @@
 
 ## 2. 1저자 명령 (차례 · `<주소>` `<포트>` `<계정>` `<커밋>` 은 채워서)
 
-**전제** — 세션이 이 묶음을 반입하고 등록 커밋 핀을 채운 커밋을 알려 준 뒤 · 1저자 승인 뒤.
+**전제** — 세션이 이 묶음을 반입하고 등록 커밋 핀을 채운 커밋을 알려 준 뒤 · 1저자 승인 뒤.  (가) 대신 세션이 건넨 짐 (`d3_r1b3_pack.tar`) 을 받아 `sha256sum` 이 `launch_manifest.json` `pack.sha256` 과 같을 때 그대로 보내도 된다 (같은 바이트).
 
 **(가) PC (WSL) — 짐 만들기 · 보내기**
 
@@ -102,7 +102,7 @@ cd ~ && sha256sum -c d3_r1b3_return.tar.gz.sha256
 | `pack` | 짐 sha256 = 핀 (짐이 없으면 풀린 파일로만 본다) |
 | `files` | 풀린 16 파일 sha256 = 핀 (덱 · 메타 = G3 · STL = 11-06 · 러너 · 등록판 · 런타임 기준) |
 | `registration` | 짐 안 등록판 v3 sha256 = `741c8537…6eb6e` · 표지 *"개발 자료 · 결과 전 등록"* |
-| `reg_commit` | 등록 핀 커밋이 채워졌나 (이 판 = 빈칸 → HOLD · 세션 반입 때 채움 · v3 §8-1 Q8) |
+| `reg_commit` | 등록 핀 커밋이 채워졌나 (이 판 = `96e5584c6…` 채움 · 빈칸이면 HOLD · v3 §8-1 Q8) |
 | `runner` | 지시문 = `--partition=cpu` · `--qos=cpu-60` · `--nodes=1` · `--ntasks=20` · `--cpus-per-task=1` · `--no-requeue` · `--time` = 259,200 s (72 h) 정확히 · `--output` · `--error` = `logs/` · 다른 지시문 없음 · `-n 20` ↔ `-np 20` 짝 · 재개 낱말 없음 |
 | `deck` | `read_restart` 없음 · `run` 넷 합 = 7,716,595 · dump 간격 32,976 |
 | `fresh` | 두 팔에 `post` · `restart` · `log.liggghts` · 잡 · 제출 기록 없음 · `logs/` 빈 폴더 |
@@ -114,7 +114,7 @@ cd ~ && sha256sum -c d3_r1b3_return.tar.gz.sha256
 | `cpu_sum` | 사용자 CPU 합 + 40 ≤ 60 |
 | `disk` | 남은 바이트 ≥ 32,193,231,348 × 2 = 64,386,462,696 B (v3 L172) |
 
-`start` 는 관문 통과 뒤 `receipts/start.json` → 팔마다 `submission.claim.json` → `sbatch` (재시도 없음) → `submission.receipt.json` 차례로 쓴다.  잡 안 `_jobstart` 는 할당 (`SLURM_NTASKS=20` · 파티션 · QoS · 노드 1) · 작업 폴더 · 실행기 sha256 (= claim) · 팔 파일 핀 · 새 폴더 · 바이너리 · mpirun sha256 을 다시 보고 어긋나면 LIGGGHTS 를 띄우지 않는다.
+`start` 는 관문 통과 뒤 서버 `~/mixer_d3_r1b3/receipts/start.json` → 팔마다 `submission.claim.json` → `sbatch` (재시도 없음) → `submission.receipt.json` 차례로 쓴다.  잡 안 `_jobstart` 는 할당 (`SLURM_NTASKS=20` · 파티션 · QoS · 노드 1) · 작업 폴더 · 실행기 sha256 (= claim) · 팔 파일 핀 · 새 폴더 · 바이너리 · mpirun sha256 을 다시 보고 어긋나면 LIGGGHTS 를 띄우지 않는다.
 
 ## 4. 끝 판정 (먼저 적고 그대로 구현 · `endcheck`)
 
