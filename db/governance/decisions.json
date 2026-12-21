@@ -18482,7 +18482,7 @@
       "title": "S6 후보 나열 재현성 감사 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — cascade 명단 대 MP 규칙 기반 안정 이원 화합물 · 결과 전 규칙",
       "statement": "카드 db/properties/dopant_pool_audit_card_2026_12_16.json 이 내용이다 — 규칙 R1–R7 (이원 {M, X} · 계열 일곱 기본 / 셋 변형 · M = 금속 · 준금속 67 에서 Li · Tc · Pm · 독성 여섯 뺀 58 · MP 기본 hull 위 ≤ 1e-6 eV/atom (값 없음은 안정 아님) · deprecated 뺌 · 단계 = 화합물 · 쌍 · 원소) · 비교 명단 91 (기본) / 47 · 보고량 ①–④ (로드맵 S6) · 판정 = 기본 설정 쌍 단계 ③ ≤ 9 '실질 동치' / ≥ 10 '누락 열 이상' (라벨 · 넓히기는 사용자가 따로) · 규모 100–1000 확인 · 민감도 (0.025 · 0.05 · ICSD 대응만 · 독성 끔 · 셋 계열 · 47) 는 보고만 · 판독 도구 tools/cascade/dopant_pool_audit.py audit 는 이 결정이 active 이고 card_sha256 이 같을 때만 돈다.",
       "rationale": "사용자 2026-12-16 's6을 먼저해보고' (HTCS 요소 1 = 규칙 기반 후보 목록을 재는 일 · 로드맵 S6) · 'htcs를 우주배터리 하위로 용훈 포메이션 조정해줘'. 규칙을 결과 전에 박는다 (CLAUDE.md 계산 규율 · 마감 규율). 명단은 파일 확인으로 47 이 아니라 91 계획 명단이 큐레이션이다 (47 = 06-29 완주 부분집합).",
-      "decision_state": "proposed",
+      "decision_state": "active",
       "results_seen": false,
       "results_seen_note": "MP 조회 0 건 · 우리 명단 두 파일과 로드맵 문구만 봤다 · 결과 전 예상 (판정은 거의 확실히 '③ ≥ 10') 을 카드 §4 에 적었다",
       "card": "db/properties/dopant_pool_audit_card_2026_12_16.json",
@@ -18510,16 +18510,39 @@
           "session": "본 세션 claude/friendly-meitner-lldvar"
         }
       ],
-      "status": "proposed",
+      "status": "active",
       "status_history": [
         {
           "at": "2026-12-16",
           "state": "proposed",
           "by": "claude",
           "note": "초안 · MP 조회 0 건 · 사용자 결정 다섯 칸 (카드 §10 · 음이온 계열 · 비교 명단 · 판정 단계 · 독성 목록 · 안정) 비준 대기 · 받기 (gabia) 는 규칙과 무관해 비준 전에 돌려도 된다 · 판독은 비준 뒤"
+        },
+        {
+          "at": "2026-12-21",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "다 권고대로 · 카드 §10 Q1–Q5 를 권고 그대로 (카드 글은 안 고침 · card_sha256 그대로) · 근거: 사용자 2026-12-21 '사용자가 정할 것들 다 권고대로 진행하고' — 용훈 포메이션 (12-21) [우주배터리] 'HTCS Q1–Q5. 권고: 음이온 7 계열 · 명단 91 · 쌍 단위 · 독성 6 뺌 · hull ≤ 1e-6.'"
         }
       ],
-      "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다 (판독 도구가 대조한다)."
+      "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다 (판독 도구가 대조한다).",
+      "비준_선택 (2026-12-21 · 권고대로)": {
+        "Q1_음이온_계열": "일곱 {O, F, Cl, Br, I, N, S} (권고) — 셋 {O, F, Cl} 은 보고만",
+        "Q2_비교_명단": "91 계획 명단 (권고) — 47 완주 부분집합은 보고만",
+        "Q3_판정_단계": "쌍 (M, X) (권고) — 화합물 · 원소도 보고",
+        "Q4_독성_목록": "Be · Cd · Hg · Tl · Pb · As (권고) — '독성 제외 없음' 은 늘 같이 보고",
+        "Q5_안정": "MP 기본 hull 위 ≤ 1e-6 eV/atom (권고) — 0.025 · 0.05 · ICSD 대응만 은 보고만"
+      },
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-21T15:30:05Z",
+        "commit": "ebfc22a8af5d719e3b3e6e54714ec6f60b1a287f",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-21 '사용자가 정할 것들 다 권고대로 진행하고' — 용훈 포메이션 (12-21) [우주배터리] 'HTCS Q1–Q5. 권고: 음이온 7 계열 · 명단 91 · 쌍 단위 · 독성 6 뺌 · hull ≤ 1e-6.'",
+        "decision_digest": "sha256:8bbe9ec501707e69e5dacf08edb215efe1079b550c1ff35902aec8d66a03d804"
+      }
     },
     {
       "id": "D-2026-12-16-dem-req03-gbrlx010-rerun-r1-amend2-legacy-parent",

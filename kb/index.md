@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-21 · managed-files: 851
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-21 · managed-files: 852
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 642건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 643건)
 - 2026-12-21 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-21 · `kb/reviews/agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` — agy GS 회신 (⚑보조) — DEM 요청문 03 GR 고친 묶음 재확인 (4a09b2d70) — (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 GO · (iv-c) V1 에 쓴 §2 · 실행기 · 개정 6 GO · P0 없음 · P1 8 · P2 7 · P3 6 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-21 · `kb/reviews/agy_GT_reply_dem03_gs_fix_bundle_2026_12_21.md` — agy GT 회신 (⚑보조) — DEM 요청문 03 GS 고친 묶음 재확인 (bd8e7d0cf) — (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 GO · (iv-c) V1 런 GO · P1 13 계열 (2 단계 7 · θ 6) · P2 9 · P3 7 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
@@ -20,13 +20,13 @@
 - 2026-12-21 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · …
 - 2026-12-21 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · GU-C 판 12-21 (서식 목록 규칙을 2 단계 회수와 맞춤 · …
 - 2026-12-21 · `kb/projects/dem_req03_theta_v1_kgy_precheck_2026_12_18.md` — DEM 요청문 03 θ V1 (kgy) — 다시 돌리기 전 확인 블록 (리뷰 GR 실행 조건 · 읽기만) · 블록 · 가짜 HOME 시험 끝 (GT-B 판 12-21 · 지문 8…
+- 2026-12-21 · `kb/projects/handoff_2026_12_21_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-16 을 friendly 로 (2026-12-21 · DEM 03 회수 길 GL→GU · θ V1 봉인 · Li₂S S0 · Zn 트랙 · litdb Zn 축 · S6 감사 비준) · 준비 끝 — friendly 끝 (d30d637c4 · 12-17–1…
 - 2026-12-21 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · 개설 (12-21) — 요청 PPT 4 장 판독 · 계산 설계 초안 …
 - 2026-12-18 · `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` — GQ 처분표 — DEM 요청문 03 GP 고친 묶음 재확인 (Codex 한 곳 · 048f7bfec): M6 (i) 회수 자동 push NO-GO (111 현장 보존 GO) · (iv) §2 --check GO · 현재 판 --run NO-GO · §4 NO-GO · §5 GO · P1 셋 (GPU 판독 실패 = 깨끗 · 2 단계 숫자 라벨 + 강조 · θ 단일 밑줄) · ⚠ 회신 전에 돈 θ V1 런 하나 · 처분 — 다음 고친 묶음 GR · 09:11 θ V1 런 처분 · k…
 - 2026-12-18 · `kb/reviews/claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` — GR 처분표 — DEM 요청문 03 GQ 고친 묶음 재확인 (Codex 한 곳 · 7aa627448): M6 (i) 회수 자동 push NO-GO · (iv) §2 --check GO · --run 조건부 GO (판독기 두 줄 + 재핀 + 무효 봉인 보존 확인 + GPU 반납 확인 뒤 한 번) · §4 NO-GO · §5 GO · P1 셋 (줄 · 셀 경계 태그 · θ 링크 괄호 + 단일 물결표 · 셸 내부 실패 = 빈 표) · 처분 — ✅ 사용자 12-18 '둘 다 권고대로' → GS-0 (실행…
 - 2026-12-18 · `kb/reviews/codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md` — Codex GQ 회신 — DEM 요청문 03 GP 고친 묶음 재확인 (048f7bfec) — M6 (i) 회수 자동 push NO-GO (111 현장 보존 GO) · (iv) §2 --check GO · 현재 판 --run NO-GO · §4 NO-GO · §5 GO (정상 회수 + 사전 기록 봉인) · P1 셋 (GPU 판독 실패 = 정상 · 2 단계 숫자 라벨 + 강조 · θ 단일 밑줄) · 수령 2026-12-18 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-18 · `kb/reviews/codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` — GR 프롬프트 — DEM 요청문 03 GQ 고친 묶음 재확인: GR-A (회수 v2 강조 갈래별 사본 · 안 보이는 글자 · ls-remote 종료 코드) · GR-B (θ V1 실행기 판독기 하나 · §4 단일 밑줄 · 안 닫힌 CSI/OSC · done 시각 꼴 · 무효 런 목록) — Codex 한 곳 (사용자 12-18) · 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋…
 - 2026-12-18 · `kb/reviews/codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` — Codex GR 회신 — DEM 요청문 03 GQ 고친 묶음 재확인 (7aa627448) — M6 (i) 회수 자동 push NO-GO · (iv) §2 --check GO · --run 조건부 GO (판독기 두 줄 고침 + 재핀 + 무효 봉인 보존 확인 + GPU 반납 확인 뒤 한 번) · §4 NO-GO · §5 GO (표준 IFS · 적법 회수 새 봉인) · P1 셋 (줄 · 셀 경계 태그 · θ 링크 괄호 + 단일 물결표 · 셸 내부 실패 = 빈 표) · 수령 2026-12-18 (사용자 붙여 넣음 · 전체 회신서 + 증거…
-- 2026-12-18 · `kb/reviews/codex_GS_prompt_dem03_gr_fix_bundle_2026_12_18.md` — GS 프롬프트 — DEM 요청문 03 GR 고친 묶음 재확인: GS-0 (θ 실행기 판독기 두 줄 · V1 앞 확인 블록) · GS-A (회수 v2 줄 · 셀 · 블록 경계 태그 · EMS (1,2,1,1)) · GS-B (θ §4 경계 · 괄호 링크 · 물결표 하나 · 표준 IFS · 무효 런 먼저 · 생성기 쌍) — Codex · agy 두 곳 (사용자 12-21 \'agy 돌아와서 반박에 agy 써도 돼\') · Codex 회신 수령 12-21 (kb/reviews/codex_GS…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -690,7 +690,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (107)
+## projects/ (108)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -752,6 +752,7 @@
 - `kb/projects/handoff_2026_12_15_return_review.md` — 복귀 검수 기록 — agy 대피 작업 반입 (서브 claude/evac-2026-12-09 · 2026-12-15) + friendly 복귀 프롬프트  (2026-12-15 · 검수 끝 — agy 82 커밋 fast-forward 반입 · 점검 …)
 - `kb/projects/handoff_2026_12_15_return_to_origin.md` — 복귀 카드 — 대피 브랜치 agy/evac-2026-12-09 (claude/evac-2026-12-09 포함) 를 friendly 로 (2026-12-15 · 3대 DFT 트랙 GF·GI·GK 전원 최종 GO · W_ad 10차 완결 · K1 정식 보류 마감)  (2026-12-15 · 준비 끝 — origin/claude/friendly-meitner-…)
 - `kb/projects/handoff_2026_12_16_evacuation.md` — 대피 인계 — 2026-12-16 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · GL 고친 묶음 둘 검토 · 합침 · θ V1 핀 다시 · 402147 바이트 대조 · kgy V1 블록 · 111 감시)  (2026-12-16 · 준비 끝 — 에이전트 A · B 패치 · 보고 반입 (검토 전) · …)
+- `kb/projects/handoff_2026_12_21_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-16 을 friendly 로 (2026-12-21 · DEM 03 회수 길 GL→GU · θ V1 봉인 · Li₂S S0 · Zn 트랙 · litdb Zn 축 · S6 감사 비준)  (2026-12-21 · 준비 끝 — friendly 끝 (d30d637c4 · 12-17–1…)
 - `kb/projects/handoff_cei_2026_09_30.md` — CEI (Nd 계면) 인계 카드 — 실험 쪽 1저자에게 작업 양도 (2026-09-30)  (2026-09-30 · 발송 대기 — 외부 리뷰 회신 CM(NO-GO) 이행판 · 사용자가 …)
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
