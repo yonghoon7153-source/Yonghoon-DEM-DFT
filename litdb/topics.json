@@ -135,5 +135,33 @@
     "topics": ["descriptor"],
     "gloss": "황화물 전해질의 **열 안정성**을 값싼 이론 기술자로 예측한다. 스크리닝 깔때기에 '열적으로도 버티나' 라는 단을 하나 더 붙일 때 쓰는 잣대다.",
     "caution": null
+  },
+  "cho2026_eipc_zn_anode_azib": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "Zn 음극 위 GO + PAA 복합막 (EIPC) 에서 PAA–GO 결합 · Zn²⁺ 흡착 · 단계 탈용매화 · 양성자 이동 에너지를 VASP (PBE-D3(BJ) · VASPsol) 슬랩과 ORCA B3LYP 클러스터로 냈다. 결합은 진공 · 슬랩 E (반응식 · BSSE 는 카드에 없음) 이고 단계 탈용매화는 Zn(002) 위 [Zn(H₂O)ₙ]²⁺ (n 6→3) 의 E 다. 우리 계획 §2 의 ① (PVDF 대 PAA 결합 비교) · ② (단계 탈용매화) · ③ (MEP) 의 직계 선례다.",
+    "caution": "PAA–GO 결합은 자세에 따라 순서가 뒤집힌다 (monolayer −1.498 · bilayer −1.850 eV · CMC −0.602 → −2.411 eV) — 자세 고르는 규칙 없이 한 값을 인용하지 않는다."
+  },
+  "meng2026_phase_inversion_binder_ultrathick_zn_iodine": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "Zn–I₂ 후막 양극의 PVP 바인더가 I⁻ · I₂ · I₃⁻ 를 잡는 결합 에너지와 I⁻ + I₂ → I₃⁻ ΔG 를 Gaussian09 B3LYP-D3(BJ)/def2-TZVPP//def2-SVP + SMD 물로 냈고, GROMACS 고전 MD (SPC/E · GAFF · 이온 전하 ×0.70 · 3 m ZnI₂ + 0.5 M ZnSO₄) 로 I₃⁻ 분포 · 확산을 봤다. PVP 를 단량체 · 단일 사슬 · 이중 사슬로 바꿔 계산해 사슬 길이 효과가 보인다. 우리 계획 §2 의 ④ (요오드종 결합) · n 수렴 시험 · MD (가) 의 가장 가까운 방법 선례다.",
+    "caution": "보고된 ΔG₂ 는 단량체 모형이고, 사슬을 늘리면 I₂ 와 I₃⁻ 결합이 같이 커져 본문 논리를 계산이 지지하지 않는다 (카드 §3b Hess 검산) · MD 의 I₃⁻ 힘장 출처 미기술 · 본문 D(I₃⁻) 는 자기 MSD 그림과 두 자릿수 어긋난다 (카드 산수)."
+  },
+  "wu2026_dilute_electrolyte_zn_calendar_aging": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "희석 ZnSO₄ 전해질의 Zn 부식을 'Zn²⁺ 에 배위된 물이 HER (Volmer) 장벽을 낮춘다' 로 설명하며 VASP PBE-D3 · VASPsol (ε 78.4 · Debye 3.0 Å) · CI-NEB · COHP 정적 DFT 만 썼다 (MD 0 건). 자유수 1.207 대 첫 껍질 물 0.601 eV 장벽. 우리 계획에는 용매화 물의 반응성 · 명시 Zn²⁺ + 암시 용매 모형의 함정으로 닿는다.",
+    "caution": "용매층에 넣은 Zn²⁺ 가 이완 뒤 물 4 개 배위 (CN 4) 인데 서술은 [Zn(H₂O)₆]²⁺ (CN 6) 전제 · Table S1 ΔG 는 인용값 (ref 7) 이라 계산값으로 인용 금지."
+  },
+  "zhu2026_zhs_precoverage_quasi_anode_free_zn": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "ZHS (Zn₄SO₄(OH)₆·xH₂O) 를 미리 덮은 준무음극 수계 Zn 전지 — H 흡착 ΔG (HER) DFT 와 ZHS 표면 Zn(H₂O)₆²⁺ 의 RDF · 배위수 MD 를 보조로 실었지만 계산 방법 (code · 범함수 · 역장) 이 하나도 적혀 있지 않다. 우리 계획에는 'MD 를 쓸 때 RDF 쌍 · 자름 거리 · 역장을 적어야 한다' 는 반면교사로만 닿는다.",
+    "caution": "DFT · MD 방법 미기재 · RDF 원자쌍 라벨 없음 → 수치 인용 금지 (순서만)."
   }
 }

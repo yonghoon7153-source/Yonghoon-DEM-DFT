@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 466편 · 생성 2026-12-21
+> digest 464편 · 생성 2026-12-21
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -264,7 +264,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (99편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (98편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -331,7 +331,6 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `lyu2025_3d_dem_drying_calendering_lib` | LIB 전극 구조진화를 건조+압연 한 번에 — 3D RVE DEM(AM + carbon-binder domain + 용매 + 입자접촉), 3-stage 건조법 + 압연→σ_e·두께방향 응력 — Lyu (Int. J. Electrical Power & Energy Systems 2025) | DEM (3D RVE, 건조+압연 연속; exp 검증) | 2026-06-26 | 🖼 68 |
 | `lyu2026_two_layer_gradient_electrode_calendering_dem_fem` | 이중층 경사 양극 (NCM + 탄소-바인더 CBD 92 : 8 · 큰 입자 반지름 6 µm / 작은 입자 3 µm 를 두 층으로) 의 캘린더링을 3D DEM (PFC3D · 단단한 구 · 평판 0–250 MPa · 50 × 50 × 150 µm) 으로 누르고 AM 중심 · 반지름만 COMSOL 반쪽 전지 FEM (20 × | DEM (PFC3D, 3D RVE 50 x 50 x 150 um periodic x-y, rigid sphe | 2026-11-12 | 🖼 64 |
 | `mellmann2001_transverse_bed_motion_rotating_cylinders_slumping_rolling_cascading_froude` | 회전 원통 속 자유유동 단분산 층의 가로 운동 일곱 꼴 (미끄럼 · 출렁 · 무너짐 · 구름 · 폭포 · 던짐 · 원심) 과 전이 기준식 · Bed Behavior Diagram — 벽 마찰 모멘트 μ_W,c = 2sin³ε sinΘ/[3πf(1+Fr)] (식 23) · 들어올림 ↔ 무너짐 시간 Fr_c = (3/2)[π | theory + experiment (analytical force / moment balances on t | 2026-11-24 | 🖼 92 |
-| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
 | `meyer2017_calendering_compaction_resistance_line_load_exponential_model` | 압연 선하중 → 코팅 밀도 · 기공률의 지수 포화 식 ρ_C = ρ_C,max − (ρ_C,max − ρ_C,0)·exp(−q_L/γ_C) 와 'compaction resistance' γ_C 의 원전 — 액체 LIB NCM 양극 γ_C 292 ± 9 / 309 ± 45 N/mm (2 / 5 m/min) ↔ 흑연 음극 1 | experiment (파일럿 2 롤 캘린더 · 롤 힘 추적 → 선하중 · 다이얼 게이지 두께 + 질량 → 코 | 2026-11-12 | 🖼 48 |
 | `meyer2018_calendering_process_model_active_material_mass_loading` | 압연 공정 모형 — 선하중 → 압연 뒤 코팅 기공률을 Heckel 꼴 지수 식 ε_C = ε_C,0·(p + (1 − p)·exp(−q_L/γ_C)) 한 줄로: 끝값 (최소 기공률) 을 압연 전 값의 0.4 배로 미리 정해 (같은 크기 구의 단순 입방 47.64 % ↔ 입방 조밀 25.95 % 충전의 비 0.54 에서 출 | experiment + empirical process model (파일럿 2 롤 캘린더 GKL 400 ·  | 2026-11-12 | 🖼 57 |
 | `mun2025_dry_electrode_technology_assb_review` | 차세대 ASSB를 위한 건식전극(dry electrode) 기술 — 무용매 제조(dry-mixing·PTFE 섬유화·calendering·co-rolling) 종합 리뷰 — Mun (Advanced Materials 2025) | review (exp/process; no DEM/MPM/FEM) | 2026-06-26 | 🖼 8 |
@@ -425,7 +424,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `suharno2026_planetary_ballmill_dem_fea_nd2o3_nmc811_hybrid_supercapacitor` | Morphological optimization and discrete element method simulation of kinetic energy during Li₁.₁Ni₀.₈Mn₀.₁Co₀.₁O₂ particle bonding with Nd₂O₃ additives: toward hybrid supercapacito | mixed — DEM (Altair EDEM 2022.3 · 분쇄 매체 (알루미나 공) 만 · 분체 없음 · | 2026-11-26 | 🖼 88 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (87편)
+## 기타 (86편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -439,7 +438,6 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `buslik1973_universal_homogeneity_mixing_index` | 혼합물의 균질성을 “조성 표준편차 1%p를 얻는 데 몇 g이 필요한가”로 읽는다 — 필요한 질량 \(W_1\)이 절반이면 균질도 \(H\)는 두 배, 지수 \(H_i\)의 차는 \(\log_{10}2\); 작은 고정 시료가 놓치는 편석 크기를 구별하지만 Lacey 지수와의 직접 비교는 없다 — D. Buslik (Powd | 이론 — 연속된 공간 시료의 조성 통계 · 이항 무작위 혼합 · 등가 편석 덩어리 사고실험 | 2026-11-29 | 🖼 3 |
 | `chandratilleke2012_particle_scale_mixing_index` | 배위수로 정의한 입자 스케일 혼합지수 (PSMI) — 각 입자 + 그와 닿은 이웃 (≈ 7 개) 을 "표본" 으로 삼아 Lacey 꼴로 정규화 · 기준 분산 둘을 이론값 (완전 분리 p(1−p) · 완전 혼합 p(1−p)/7) 으로 고정해 칸 크기 · 표본 수 의존을 없앤다 · 2 날개 수직 믹서 DEM (17,500 개 | DEM (bladed vertical mixer · in-house DEM, elastic + damping | 2026-10-13 | 🖼 21 |
 | `chibwe2020_nnsi_segregation_index` | 근접이웃 분리지수 (NNSI) — 입상물질 분리(segregation)의 정량화 — Chibwe (Powder Technology 2020) | DEM (LIGGGHTS) — 혼합·분리 지표 제안 + DEM 검증 | 2026-09-19 | 🖼 19 |
-| `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | DEM | 2026-07-28 | — |
 | `choi2024_black_zirconia_cathode_coating_charge_diffusion` | NMC811에 건식 전단 피복한 black ZrO₂−x — white ZrO₂도 가스와 균열을 줄이지만, 흑색층은 광학 갭이 작고 코팅 내부 Li 이동 장벽이 낮아 액계 Li 반쪽전지에서 분극과 용량 손실까지 줄인다; 황화물 복합양극 압밀의 근거는 아니다 — Yoo Jung Choi et al. (J. Mater. Che | 코팅 실험·액계 NMC811∥Li 금속 반쪽전지·ex situ 구조/가스 분석·DFT+U/CI-NEB (DE | 2026-11-29 | 🖼 13 |
 | `choi2026_elastomeric_li_metal_anode` | Choi 2026 (Advanced Energy Materials, DOI 10.1002/aenm.71104) — 친리튬(lithiophilic) 단분자층 + 나노-크럼플/마이크로-오목 탄성 Li metal anode | DEM | 2026-07-28 | — |
 | `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` | Li₆PS₅Cl 을 PBE0 (CRYSTAL · TZVP) 로 — 입방 F-43m 은 Γ 허수 진동 두 모드 (F1 · F2) 를 가진 준안정 구조 (P1 의사 입방 24 개가 0.831 eV/f.u. 낮다) · QHA 열팽창 (부피 α 6.55 × 10⁻⁵ K⁻¹ · 298 K) · VRH 탄성 (B 18.71 · G  | DFT (CRYSTAL periodic code · PBE0 global hybrid · Ahlrichs T | 2026-11-24 | 🖼 40 |

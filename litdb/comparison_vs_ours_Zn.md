@@ -20,40 +20,56 @@
 
 | slug | 방법 | 모형 | 반응식 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `cho2026_eipc_zn_anode_azib` | VASP 6.2.0 · PAW-PBE + D3(BJ) · 450 eV · VASPsol (ε 78.4) | 고분자–GO 흡착 (monolayer · bilayer) · Zn(002) 4 층 슬랩 (아래 2 층 고정) · 고분자 토막 길이 · COOH/COO⁻ 상태는 카드에 없음 | 결합 = 슬랩 E (반응식 · BSSE · 부호 약속 카드에 없음) · Zn²⁺ 흡착 = Zn 표면 위 (Zn²⁺ 맨 이온인지 수화인지 카드에 없음) | PAA–GO −1.498 · PVDF–GO −0.412 · CMC–GO −0.602 eV (Fig. 3a · monolayer) · bilayer PAA −1.850 · CMC −2.411 (Fig. S26) · Zn²⁺ 흡착 bare Zn −6.23 → EIPC −7.42 eV (Fig. 4h) | 같은 PVDF ↔ PAA 비교지만 GO 위 진공 · 슬랩 결합이라 우리 주 보고량 (용매 안 교환 ΔG) 과 다른 양 → 문헌 비교 곁 칸에만 · 자세 따라 순서가 뒤집히므로 (CMC) 우리도 '시작 구조 K 개 중 최저' 규칙을 먼저 적는다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 E.01 · B3LYP-D3(BJ) · def2-SVP (opt · freq) // def2-TZVPP (SP) · I = def2 ECP · SMD 물 · Shermo G (298.15 K) | PES · PVP 단량체 (중성) · Zn²⁺ 은 맨 이온 | 결합 = E(복합체) − E(조각) (BSSE · 형태 탐색 미기술) | PES 단량체–Zn²⁺ −0.49 · PES–H₂O −0.26 eV (Fig. 2e) · H₂O–Zn²⁺ figure-read ≈ −19.4 kcal/mol (Fig. S26 · 수준 · 용매화 미기술) | 범함수 · 기저 · ECP · SMD 조합이 우리 ORCA 설정의 대조 후보 · Zn²⁺ 맨 이온 결합은 정전기가 거의 다라 우리 계획대로 교환 ΔG 로 옮겨 낸다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ② 탈용매화 (단계별 · 전체)
 
 | slug | 방법 | 모형 | 반응식 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `cho2026_eipc_zn_anode_azib` | [Zn(H₂O)ₙ]²⁺ (n = 6 · 5 · 4 · 3) ORCA B3LYP/def2-TZVP 최적화 → VASP (PBE-D3(BJ) · VASPsol) 재이완 | Zn(002) 슬랩 (bare · EIPC 막) 위 수화 Zn²⁺ | 단계 ΔE (6→5 · 5→4 · 4→3) · E (G 아님) · 뗀 물의 기준 상태는 카드에 없음 | bare 0.324 / 0.405 / 0.032 eV · EIPC −0.094 / 0.584 / 0.058 eV (Fig. 4g) · 실험 Arrhenius E_a 28.23 → 9.44 kJ/mol (R_ct · Fig. 4c — DFT 아님) | 우리 계획 ② 와 같은 '단계 · 첫 물' 꼴 · 다른 점 = 슬랩 표면 위 · E 만 → 우리는 용매 안 클러스터 ΔG 로 내고 E 를 곁에 · 실험 E_a 와 DFT 단계 ΔE 는 같은 축에 안 놓는다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `wu2026_dilute_electrolyte_zn_calendar_aging` | VASP · PBE + D3 · PAW · 400 eV · VASPsol (ε 78.4 · Debye 3.0 Å) · CI-NEB + dimer · COHP | Zn 슬랩 + 명시 Zn²⁺ 1 개 + 물 (이완 뒤 CN 4) | Volmer (H₂O* → H* + OH⁻) 장벽 · 탈용매화가 아니라 용매화 물의 반응성 | 장벽 자유수 1.207 · 첫 껍질 0.601 · 둘째 껍질 0.700 eV (Fig. 2a Source Data) · −ICOHP(O–H) 3.94 → 2.30 eV (Fig. S1c,d) · ⚠ Table S1 ΔG −0.724 kcal/mol 은 인용값 (ref 7) — 계산값 아님 | 명시 Zn²⁺ 가 이완 뒤 CN 4 로 떨어졌는데 서술은 CN 6 전제 → 우리 첫 검증 계산 (허브 §4) 에서 이완 뒤 첫 껍질 CN 을 세어 선언한다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ③ ESP (정전 퍼텐셜 지도)
 
 | slug | 방법 | 모형 | 등치면 · 색 눈금 (단위) | 값 (V_s,min · V_s,max · 소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `cho2026_eipc_zn_anode_azib` | ORCA B3LYP/def2-TZVP (분자 MEP) | PVDF · CMC · PAA (토막 길이 카드에 없음) | 등치면 · 색 눈금 단위 카드에 없음 (Fig. S24) | V_s,min · V_s,max 값 카드에 없음 | 같은 세 바인더 (PVDF · PAA · 셀룰로스계 CMC) 의 MEP 선례 · 우리 계획 ③ 은 같은 등치면 · 같은 눈금 · 값을 같이 싣는다 (원문 Fig. S24 를 보고 확인 필요) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 B3LYP-D3(BJ) · RESP (Multiwfn) · VMD | PVP 단량체 · PVP–I₂ (Fig. S2 — 카드가 안 본 그림) | 등치면 · 색 눈금 단위 카드에 없음 | ESP 양의 −CH₂ 자리에 I₃⁻ 결합 −0.18 eV (Fig. 3a) | ESP 로 I₃⁻ 자리를 고르고 결합을 낸 꼴 = 우리 계획 ③ → ④ 순서와 같다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ④ 요오드종 (I₂ · I₃⁻ · I₅⁻) 결합 · 흡착
 
 | slug | 방법 | 모형 (기판 · 덩어리 · 주기 슬랩) | 반응식 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Gaussian09 B3LYP-D3(BJ)/def2-TZVPP//def2-SVP · I def2 ECP · SMD 물 · Shermo G | PVP 단량체 (NVP) · 단일 사슬 (단량체 3 개) · 이중 사슬 (그 2 개) · 중성 | 결합 = E(복합체) − E(조각) (BSSE 미기술) · ΔG₁: I⁻ + I₂ → I₃⁻ · ΔG₂: I⁻ + PVP–I₂ → PVP–I₃⁻ (표준상태 보정 미기술) | 결합 I⁻ / I₂ / I₃⁻ = 단량체 −0.066 / −0.226 / −0.177 · 단일 사슬 −0.130 / −0.393 / −0.389 · 이중 사슬 −0.657 / −0.879 / −0.843 eV (Fig. S3) · ΔG₁ −0.13 · ΔG₂ −0.09 eV (SI p.4) | 사슬을 늘리면 I₂ · I₃⁻ 결합이 같이 커져 차이 (ΔΔG) 는 +0.05 · +0.004 · +0.04 eV 로 거의 안 변한다 (카드 산수) → 우리 n 수렴 시험은 한 종 결합이 아니라 **보고량 (교환 · ΔG) 자체**에 건다 (허브 §2 n 줄과 같음) · 중성 I₂ 와 음이온 I₃⁻ 를 갈라 보고하는 계획과도 맞다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ⑤ 폴리요오드 투과 장벽 · 차단 모형
 
 | slug | 방법 | 투과 모형 (NEB · 창 · 전하 배척 · MD) | 정의 · 기준 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | GROMACS 2018.8 고전 MD (⑦ 행 참조) | 2 층 탄소 슬랩 + PVP 삼량체 90 개 + 전해질 · I₃⁻ 개수 미기술 (그림 ≈12) | 장벽 계산 없음 · I₃⁻ 분포 · MSD 로 '가둠' 을 보임 | D(I₃⁻) 본문 3.83×10⁻⁴ (298 K) · 9.50×10⁻⁵ cm² s⁻¹ (253 K) ↔ 자기 MSD 그림 끝점 ≈6.6×10⁻⁶ · ≈1.5×10⁻⁶ (카드 산수 · figure-read ≈) · PVP 층 안 I₃⁻ figure-read ≈ 6/12 | 투과를 장벽이 아니라 MD 분포 · 확산으로 본 사례 — 우리 ⑤ 는 모형을 정하기 전 계산하지 않는다는 계획 그대로 · MD 로 갈 경우 I₃⁻ 힘장 출처 · MSD 창을 먼저 적는다 (이 논문의 빈칸) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ⑥ 분광 배정 (IR · Raman)
 
 | slug | 측정 / 계산 | 종 · 상태 | 띠 배정 (cm⁻¹) | 근거 (그림 · 표 · 계산) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `cho2026_eipc_zn_anode_azib` | 측정 (FT-IR · Raman) | PAA–GO · PVDF–GO · CMC–GO | FT-IR O–H 신축 2800–3800 cm⁻¹ 청색 이동 (PAA–GO 수소결합) · Raman I_D/I_G PVDF 0.99 · CMC 0.96 · PAA 1.04 | Fig. 2a · 2b | COO⁻ · Zn 배위 띠 배정은 카드에 없음 → 우리 계획의 COO⁻ Δν 판정은 다른 문헌이 필요 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 측정 (Raman · UV–vis) | 3 m ZnI₂ 전해질 · 충방전 양극 | Raman O–H 띠 중심 figure-read ≈ 3400 → 3510 cm⁻¹ (0 → 5 m) · 3 성분 ≈3280 · 3450 · 3550 · UV–vis I₃⁻ figure-read ≈ 292 · 362 nm · I₂ ≈447 nm | Fig. 4a,b · Fig. 5 (ex situ UV–vis) | I₃⁻ · I₅⁻ 저파수 Raman (≈110 · 160 cm⁻¹) 배정은 카드에 없음 → 우리 계획의 띠 근거는 다른 문헌 (발견 후보 E) (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ### ⑦ MD (용액 · 고분자 계면)
 
 | slug | 역장 · 코드 (고전 · AIMD · MLIP) | 상자 · 조성 · 농도 · 시간 | RDF · 배위수 정의 | 값 (소환값) | 우리 계획과 비교 → 설계에 반영 |
 |---|---|---|---|---|---|
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | GROMACS 2018.8 · Zn²⁺ · SPC/E = Amber99SB · PVP · SO₄²⁻ = GAFF (Sobtop) · 전하 RESP2(0.5) · 이온 전하 ×0.70 · I⁻ · I₃⁻ 힘장 출처 미기술 | 5 × 5 × 10 nm³ · 벌크 ZnI₂ 432 · ZnSO₄ 72 · H₂O 8000 (3 m · 0.5 M) · NPT 253.15 / 298.15 K · 평형 10 ns + 생산 10 ns · dt 2 fs · 컷오프 1 nm | RDF · MSD · 수밀도 (GROMACS) · 수소결합 (각 < 30° · < 3.5 Å) · 배위수 자름 거리 · MSD 창 미기술 | 카드 §3c (D 단위 문제 ⑤ 행) | 우리 계획 MD 길 (가) 고전 역장의 가장 가까운 설정 선례 · 전하 ×0.70 · 힘장 출처 · MSD 창 · CN 자름 거리를 결과 전에 적는 것이 이 논문의 빈칸을 피하는 길 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
+| `zhu2026_zhs_precoverage_quasi_anode_free_zn` | 방법 미기재 (code · 역장 · 물 모델 · 상자 · 시간 전부) | 벌크 · 그래핀 표면 · ZHS 표면의 Zn(H₂O)₆²⁺ | RDF 원자쌍 라벨 없음 · CN 정의 없음 | 순서만 (ZHS 표면이 더 느슨한 배위 · Fig. 2c–e — 카드가 못 본 그림) | 반면교사 — 우리 MD 보고에는 RDF 쌍 · 첫 극소 자름 거리 · 역장을 꼭 싣는다 (2026-12-21 기존 카드 태그 · 값은 카드에서 소환) |
 
 ## 2. 방법 선택에 주는 교훈 (카드가 쌓이면 한 줄씩 · 근거 slug 를 단다)
 
 | 교훈 | 근거 slug | 우리 계획 §2 의 어느 줄에 반영 |
 |---|---|---|
+| 사슬 길이를 늘리면 한 종의 결합은 크게 변해도 두 종의 차이 (ΔΔG) 는 거의 안 변할 수 있다 — 수렴 시험은 보고량 자체에 건다 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | §2 사슬 길이 n (n = 1–4 수렴 · 문턱 0.05 eV) |
+| 같은 고분자 쌍의 결합 순서가 자세 (monolayer · bilayer) 에 따라 뒤집힌다 — 자세 고르는 규칙을 결과 전에 | `cho2026_eipc_zn_anode_azib` | §2 '고르는 규칙 (시작 구조 K 개 중 최저 · 같은 규칙을 모든 종에)' |
+| 명시 Zn²⁺ 를 넣고 이완하면 첫 껍질 CN 이 6 에서 4 로 떨어질 수 있다 — 이완 뒤 CN 을 세어 선언 | `wu2026_dilute_electrolyte_zn_calendar_aging` | §4 첫 계산 검증 ([Zn(H₂O)₆]²⁺ 연속 용매 이완) |
+| MD 를 싣는다면 역장 · 물 모델 · 이온 전하 배율 · RDF 쌍 · CN 자름 거리 · MSD 창을 결과 전에 적는다 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` · `zhu2026_zhs_precoverage_quasi_anode_free_zn` | §2 MD 길 (가) — 고를 때 |
 
 ## 🗨️ Q&A 로그

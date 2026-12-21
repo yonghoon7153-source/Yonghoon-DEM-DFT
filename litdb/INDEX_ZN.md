@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 0편 · 생성 2026-12-21
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 4편 · 생성 2026-12-21
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -9,4 +9,21 @@
 용매화 · 폴리요오드 · 바인더 문헌은 두 축 어디의 분모에도 맞지 않는다 (사용자 2026-12-21 — 새 축).
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-_아직 카드가 없다 — 첫 카드가 태그를 달고 들어오면 여기에 표가 생긴다._
+## 폴리요오드 · 요오드종 흡착 · 투과 (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
+
+## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | DEM | 2026-07-28 | — |
+
+## 기타 (2편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `wu2026_dilute_electrolyte_zn_calendar_aging` | Dilute electrolytes for suppressing metal anode corrosion during calendar aging and cycling in aqueous zinc batteries — Wu et al. (Nat. Commun. 2026, Article in Press) | exp (+ 정적 DFT 보조 — MD 0건) | 2026-09-08 | 🖼 36 |
+| `zhu2026_zhs_precoverage_quasi_anode_free_zn` | Pre-Coverage of Side Reaction Sites Enables Quasi-Anode-Free Rechargeable Aqueous Zinc Batteries — Zhu et al. (Adv. Funct. Mater. 2026, 36, e23442) | exp (+ 보조 DFT/MD, 방법 미기재) | 2026-09-03 | 🖼 33 |
