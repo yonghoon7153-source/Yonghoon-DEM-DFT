@@ -83,6 +83,36 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
     `git reset -q HEAD -- <E2>` 를 적는다.
   - PC-1: precheck 의 대조 중 예외 (예: `source_sha` 의 파일 · interpreter 경로가 없거나 못 읽음) 는 traceback (rc 1) 이 아니라 통제된 거부 — stdout
     에 JSON 하나 (mode precheck · 이름 붙은 문제) · rc 2 · 쓰기 0. run 의 같은 예외는 전처럼 E2 소유 전 rc 2 이고, 그 stderr 줄에 원인을 적는다.
+- (v4 판 · 2026-12-21 · 원장 §193 · §194 — Codex 검토 CF-B1 · B2 · IF2 · IF3 · IF4 · N2 · 요청서 v4) 고친 것:
+  - CF-B1 묶음: precheck · S0 의 identity 에 작업트리 (toplevel · 절대 git 폴더 · 공통 폴더 · index 경로) · 가지 전체 이름 (`symbolic-ref -q HEAD` ·
+    `refs/heads/` 로 시작) · HEAD (40 자) 를 더한다 — precheck 뒤 하나라도 바뀌면 S0 이 거부한다 (rc 2 · 쓰기 0). S10 은 S10 시작 HEAD = 묶은 HEAD 일
+    때만 커밋을 만들고, 게시는 묶은 가지에만 한다 (가지를 다시 읽지 않는다). update-ref 바로 앞 (같은 시간 · 정체 대조 안) 에 한 번 읽어
+    (`rev-parse <묶은 가지> HEAD --symbolic-full-name HEAD`) 가지 = HEAD = 묶은 HEAD · HEAD 의 가지 = 묶은 가지일 때만 게시한다 (아니면 게시 0 · index
+    그대로). update-ref 뒤에는 (결과가 무엇이든) 같은 읽기 한 번 (`post_publish_timeout_s` · 바이트): 가지 = 새 커밋 → 게시됨 · = 기대 HEAD → 게시 0
+    (update-ref 가 실패했을 때만 — 성공인데 옛 값이면 미상) · 그 밖 · 못 읽음 → 미상. 게시됨이고 HEAD = 새 커밋 · HEAD 의 가지 = 묶은 가지일 때만
+    `reset -q <새> -- E2` → 관측 `diff --cached -z` (기본 index): E2 아래 스테이지가 하나라도 있으면 정상 아님 (첫 원인 '게시 뒤 기본 index 에 E2 차이') ·
+    남의 스테이지는 기록만 (실패 아님) · 관측을 못 하면 정상 아님. 게시됐지만 HEAD 가 움직였거나 가지가 바뀌었으면 reset 0 · sha · 가지 · 손 확인 안내로
+    멈춘다 (자동 복구 없음). 게시 뒤 git 은 어느 길에서도 셋 이하 (읽기 · reset · 관측).
+  - CF-B2 재지정: `REDIRECT_VARS` (GIT_DIR · GIT_WORK_TREE · GIT_INDEX_FILE · GIT_COMMON_DIR · GIT_OBJECT_DIRECTORY · GIT_ALTERNATE_OBJECT_DIRECTORIES ·
+    GIT_NAMESPACE) 가 하나라도 있으면 main 의 맨 앞 (git 호출 · 쓰기 전) 에서 거부한다 — 두 모드 모두 stdout 에 JSON 하나 (stage start · 이름만 · 값은
+    적지 않음) · rc 2. 다른 GIT_* (GIT_CONFIG_COUNT · KEY_n · VALUE_n · GIT_ASKPASS 등) 은 거부하지 않고 값은 어디에도 적지 않는다. `Run.git` 은 늘 env 를
+    밝혀 준다 (프로세스 env − REDIRECT_VARS · 격리 index 단계만 GIT_INDEX_FILE 을 더함). precheck · S0 는 실제 대상 (toplevel = 저장소 · git 폴더 =
+    공통 폴더 = 저장소/.git · index = 저장소/.git/index) 을 본다 — core.worktree 같은 설정 재지정 · gitfile 도 여기서 잡힌다.
+  - CF-IF2 공통 종료 시각: 하네스가 env `REIL_C4ENV_HARNESS_DEADLINE_MONO` (CLOCK_MONOTONIC · 하네스 시작 + 상한) 를 준다. 실행기는 그것을 요구한다 (없음 ·
+    수 아님 · 유한 아님 · 이미 지남 · 지금부터 하네스 상한 (`harness_limits`) 보다 멂 → precheck 문제 · S0 거부 rc 2). update-ref 앞에서 하네스 남은 몫 ≥
+    update-ref timeout (`update_ref_timeout_s` 10 s — update-ref 의 timeout 도 이것 · Run.left() 아님) + 3 × `post_publish_timeout_s` + du 몫
+    (`du_reserve_s`) + 쓰기 몫 (`write_reserve_s`) 일 때만 게시한다 (아니면 게시 0 · 이름 붙은 사유). 실행기 예산 대조 (10 s) 도 그대로다. du 는 하네스
+    종료 시각 − 쓰기 몫을 넘지 않는다 (마지막 du 포함 — 넘으면 부르지 않거나 끊고 미관측). 상수를 늘리는 것으로 대신하지 않는다.
+  - CF-IF3 미상: update-ref · 게시 뒤 읽기 · reset · 관측은 바이트로 받고 sha 는 ASCII 40 자 소문자 hex 로만 읽는다 (메시지는 errors=replace). 해석 실패 ·
+    그 밖 예외는 미상이다 (빠져나가는 예외가 아니다). update-ref 를 부르기 바로 앞에서 `Run.published` = 미상 (sha · 가지) · `new_commit` null 로 두고, 정해질
+    때만 바꾼다 (게시됨 → 참 · 게시 0 → 거짓). 미상이면 reset 0 · 손 확인 안내. rc 3 의 stderr 는 update-ref 를 시도한 뒤에는 '게시 전' 이라 적지 않는다.
+  - CF-IF4 du: 필수 세 경로 (R · E2 · outer) 가 모두 링크 아닌 폴더로 있고 각각 잰 때만 센다 — 하나라도 없거나 링크면 표본 = 멈춤 · 마지막 du = 미관측
+    (within null · 오류 기록 → ok 아님). 표본은 S0 가 R · E2 를 소유한 뒤에만 있다 (그 전 표본은 없다 — 부르면 오류 · 조용히 건너뛰지 않는다).
+  - CF-N2 승인 블록: 겹친 키 거부 (object_pairs_hook) · 최상위 칸 정확히 11 · request 정확히 {path, sha256} · 값은 비어 있지 않은 문자열 (request 는
+    객체) · user_text 가 공백뿐이 아님 · sha 칸 여섯 + request.sha256 = 64 자 소문자 hex · request_commit = 40 자 소문자 hex. 문제마다 이름을 붙인다.
+  - v3 3 차 D-a 의 길 B 표지 (`OBS_SKIPPED_PATH_B` — 관측 생략) 는 뺐다: 이제 모든 길에서 관측이 정상 판정의 일부다 (게시 뒤 git = 읽기 · reset · 관측).
+  - 검토 발견이 아닌 것 하나: S10 커밋의 TRAILER 첫 줄을 `Co-Authored-By: Claude Code <noreply@anthropic.com>` 로 (2026-12-21 세션의 커밋 귀속 규칙이
+    바뀜 · 주 세션 지시) — `Claude-Session:` 줄은 바이트 그대로.
 """
 from __future__ import annotations
 
@@ -92,6 +122,7 @@ import difflib
 import hashlib
 import io
 import json
+import math
 import os
 import platform
 import re
@@ -111,13 +142,17 @@ PROXY_NAMES = ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PR
 APPROVAL_FENCE = "```c4env-rebuild-approval"      # 재구축 §3-5 의 2 — 새 울타리만 센다 (11 월 ```c4env-reseal-approval 은 세지 않는다)
 APPROVAL_KIND = "C4ENV_REBUILD_EXECUTION"
 BLOCK_SHA_KEYS = ("runner_sha256", "harness_sha256", "checker_sha256", "profile_sha256", "gate_sha256", "env_profile_sha256")
-TRAILER = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+TRAILER = ("Co-Authored-By: Claude Code <noreply@anthropic.com>\n"          # v4 · 2026-12-21 — 세션의 커밋 귀속 규칙이 바뀜 (검토 발견 아님)
            "Claude-Session: https://claude.ai/code/session_0157zrP6GFu6cJF5x8CwZaEm\n")
 DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC                  # CE-B1 · B2 · B4 — 링크를 따라가지 않고 폴더를 연다
 NEW_FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC     # x 모드 (있으면 실패 · 링크 거부)
 READ_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC                  # CE-B3 · B4 — 링크 거부 · FIFO 에 매이지 않음
 PRECHECK_FILES = ("outer_return.json", "stderr.log", "stdout.log")                       # CE-B3 — precheck 폴더는 정확히 이 셋
-OBS_SKIPPED_PATH_B = "생략 — 길 B (게시 뒤 git 셋 이내 · T27c)"   # 3 차 D-a — 길 B 의 commit.real_index_staged_after (관측 diff --cached 를 부르지 않음)
+BLOCK_KEYS = ("kind", "decision", "request", "request_commit", *BLOCK_SHA_KEYS, "user_text")   # v4 · CF-N2 — 승인 블록의 최상위 칸 (정확히 이 11)
+REDIRECT_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE")     # v4 · CF-B2 — 하나라도 있으면 main 맨 앞에서 거부 (다른 GIT_* 은 거부하지 않음)
+DEADLINE_ENV = "REIL_C4ENV_HARNESS_DEADLINE_MONO"      # v4 · CF-IF2 — 하네스가 주는 절대 종료 시각 (CLOCK_MONOTONIC · 하네스 시작 + 상한)
+SHA40 = re.compile(rb"[0-9a-f]{40}")                   # v4 · CF-IF3 — 게시 뒤 읽기의 sha (ASCII 40 자 소문자 hex · 바이트)
 
 
 def production_plan() -> dict:
@@ -145,7 +180,7 @@ def production_plan() -> dict:
         "repo": repo, "sp": sp, "R": R, "PR": PR, "outer": sp / "c4env18r_outer", "E_rel": E, "NS_rel": NS, "NE_rel": NE,
         "py": "/usr/bin/python3.11",
         "ledger_rel": "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
-        "request_rel": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md",     # 승인될 요청서 (경로만 고정 · sha 는 승인 블록 · §189 v3)
+        "request_rel": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md",     # 승인될 요청서 (경로만 고정 · sha 는 승인 블록 · §194 v4)
         "runner_rel": "bms-balancing/scripts/reil_c4_env_rebuild_run.py",
         "harness_rel": "bms-balancing/scripts/reil_c4_env_rebuild_harness.py",
         "tools": {"checker_sha256": K, "profile_sha256": Pf, "gate_sha256": G,
@@ -153,7 +188,8 @@ def production_plan() -> dict:
         "base_runner_rel": "bms-balancing/scripts/reil_c4_env_reseal_run.py",              # S0 diff 의 바탕 = v3 실행기 (= NE/00_runner.py)
         "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",
                     "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215",    # 이 세대 근거 (그 tree 는 기록이 실행기 sha 를 담아 품을 수 없다 — v3 와 같은 까닭)
-                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261216"],   # v3 판 근거 (§189 — 같은 까닭 · _20261215 도 그대로)
+                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261216",    # v3 판 근거 (§189 — 같은 까닭 · _20261215 도 그대로)
+                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_v4_20261221"],   # v4 판 근거 (§194 — 같은 까닭 · 앞의 둘도 그대로)
         "protected_trees": {
             "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
             "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
@@ -194,6 +230,7 @@ def production_plan() -> dict:
             "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8",
             "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",  # 재구축 v1 (덧붙임 · v3 의 v1 · v2 보호와 같은 꼴)
             "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640",  # 재구축 v2 (§189 · 같은 꼴)
+            "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2",  # 재구축 v3 (§194 · 같은 꼴)
         },
         "interpreter": {"path": "/usr/bin/python3.11", "is_symlink": False, "size": 6644312,
                         "sha256": "ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4",
@@ -233,7 +270,13 @@ def production_plan() -> dict:
         ],
         "disk_after": ["S2", "S3", "S5", "S6", "S8", "S9"],
         "s10_allot": 90.0,
-        "post_publish_timeout_s": 15.0,   # S10-P2 — 게시 뒤 git (가지 읽기 · reset · HEAD 확인 · 관측) 의 timeout (Run.left() 아님) · 게시 뒤 git 은 길마다 셋 이하 (D-a) → 하네스 run 상한 − total_s (60 s) ≥ 3 × 이것 + 10 (T27c)
+        "post_publish_timeout_s": 15.0,   # S10-P2 — 게시 뒤 git (읽기 · reset · 관측 — 길마다 셋 이하) 의 timeout (Run.left() 아님)
+        "update_ref_timeout_s": 10.0,     # v4 · CF-IF2 — update-ref 의 timeout (Run.left() 아님)
+        "du_reserve_s": 3.0,              # v4 · CF-IF2 — 게시 뒤 마지막 du 의 몫
+        "write_reserve_s": 2.0,           # v4 · CF-IF2 — 11_after_commit.json 쓰기 · 반환 몫 (du 는 하네스 종료 시각 − 이것을 넘지 않는다)
+        #   → 게시 앞 하네스 남은 몫 ≥ 10 + 3 × 15 + 3 + 2 = 60 = 하네스 run 상한 − total_s (1,860 − 1,800) — 시작 지연 δ ≤ 10 s 면 실행기 예산 대조 (10 s) 가
+        #     먼저 걸린다 (T27c)
+        "harness_limits": {"precheck": 90.0, "run": 1860.0},   # v4 · CF-IF2 — 하네스 상한 (= 하네스 production · 종료 시각 env 가 지금 + 이것보다 멀면 거부)
         "check_ok_step": "08_check",
         "records_step": "09a_records",
         "seal_step": "09b_seal",
@@ -310,7 +353,8 @@ class CmdFailed(Exception):
 
 
 class GitTimeout(RuntimeError):
-    """S10 의 git 한 번이 timeout 으로 끊겼다. S10-P2b: update-ref 의 이것은 게시 여부를 가지 값으로 정하게 하고, 다른 단계의 이것은 전처럼 첫 원인이다."""
+    """S10 의 git 한 번 (commit_e2 의 step) 이 timeout 으로 끊겼다 — 첫 원인. v4 판: update-ref 는 step 을 거치지 않는다 (끊김 · 실패 · 성공 모두 게시 뒤
+    읽기 한 번으로 게시됨 · 게시 0 · 미상을 정한다 · CF-IF3)."""
 
 
 class NotOwned(Exception):
@@ -339,8 +383,10 @@ class Run:
         self.adoption_hold = None
         self.group = None                 # (이름, 배정, 시작 monotonic)
         self.owned, self.paths, self.fds = {}, {}, {}     # CE-B1 — "R" · "E" → (st_dev, st_ino) · 경로 · 연 fd
-        self.published = None             # S10-P3 — 게시 판정 {"state": "게시됨" | "알 수 없음", "sha", "branch", …} (None = 가지에 게시 0 · rc 3 안내)
+        self.published = None             # S10-P3 · v4 CF-IF3 — 게시 판정 {"state": "미상" | "게시 0" | "게시됨", "sha", "branch", …} (None = update-ref 를 부르지 않음)
         self.index_aligned = None         # S10-P3 · P4 — 게시 뒤 실제 index 의 E2 맞춤: None (안 함) · True (끝남) · False (실패 · 손 맞춤 안내)
+        self.deadline = None              # v4 · CF-IF2 — 하네스 종료 시각 (CLOCK_MONOTONIC 절대값 · checks() 가 env 에서 읽는다)
+        self.bound = None                 # v4 · CF-B1 — S0 가 묶은 {"branch", "head"} (precheck identity 와 같은 값 · S10 은 이것만 쓴다)
 
     def rel(self) -> float:
         return round(time.monotonic() - self.t0, 3)
@@ -348,12 +394,16 @@ class Run:
     def log(self, msg: str) -> None:
         print(f"[{utc()} +{self.rel():.1f}s] {msg}", flush=True)
 
-    def git(self, *args, timeout=None, text=True, **kw):
+    def git(self, *args, timeout=None, text=True, index=None, **kw):
         """timeout 을 안 주면 남은 몫 (v3 · min(단계, 전체) · 최소 1 s · agy V2-N1 · Codex V2-C1).
         재구축: `--no-optional-locks` — `git status` 가 index 의 stat 캐시를 다시 쓰지 않는다 (precheck · 거부 경로의 '쓰기 0' 이 저장소 안에서도 맞게 ·
-        add · commit 의 필수 잠금은 그대로). v3 판 (CE-IF1): 실행기의 git 은 모두 이것으로 (날 `git show` 0 · text=False 는 바이트)."""
+        add · commit 의 필수 잠금은 그대로). v3 판 (CE-IF1): 실행기의 git 은 모두 이것으로 (날 `git show` 0 · text=False 는 바이트).
+        v4 판 (CF-B2): env 를 늘 밝혀 준다 — 지금 프로세스 env 에서 REDIRECT_VARS 를 뺀 것 · `index` 를 주면 (격리 index 단계만) GIT_INDEX_FILE 을 더한다."""
+        env = {k: v for k, v in os.environ.items() if k not in REDIRECT_VARS}
+        if index is not None:
+            env["GIT_INDEX_FILE"] = str(index)
         return subprocess.run(["git", "-C", str(self.plan["repo"]), "--no-optional-locks", *args], capture_output=True, text=text,
-                              timeout=self.left() if timeout is None else timeout, **kw)
+                              timeout=self.left() if timeout is None else timeout, env=env, **kw)
 
     def git_ok(self, *args, what=None, **kw) -> str:
         """필수 git (CE-IF1) — rc 0 이 아니면 CmdFailed (명령 · rc · stderr 앞부분)."""
@@ -574,17 +624,34 @@ class Run:
 
     # ── 디스크 ──
     def du(self) -> dict:
-        """CE-IF1 — du 는 rc 0 과 완전한 출력 (`<수>\\t<경로>\\n` 한 줄) 둘 다일 때만 센다. 아니면 CmdFailed (부분 합계를 '한도 안' 으로 보지 않는다)."""
+        """CE-IF1 — du 는 rc 0 과 완전한 출력 (`<수>\\t<경로>\\n` 한 줄) 둘 다일 때만 센다. 아니면 CmdFailed (부분 합계를 '한도 안' 으로 보지 않는다).
+        v4 판 (CF-IF4): 필수 세 경로 (R · E2 · outer) 가 모두 링크 아닌 폴더로 있을 때만 잰다 — 하나라도 없거나 링크 · 폴더 아님이면 CmdFailed (조용히
+        건너뛰지 않는다 · 아무것도 재지 않는다). 표본은 S0 가 R · E2 를 소유한 뒤에만 있다 — 그 전에 부르면 CmdFailed. (CF-IF2) 하나하나의 timeout 은
+        하네스 종료 시각 − 쓰기 몫 (`write_reserve_s`) 을 넘지 않는다 (남은 것이 없으면 부르지 않고 CmdFailed · 넘으면 끊김 → 미관측)."""
+        if not {"R", "E"} <= set(self.owned):
+            raise CmdFailed("du", None, "R · E2 를 소유하기 전 표본 — 표본은 S0 가 R · E2 를 소유한 뒤에만 있다 (CF-IF4)")
+        if self.deadline is None:
+            raise CmdFailed("du", None, "하네스 종료 시각을 모른다 — du 를 부르지 않는다 (CF-IF2)")
+        need = (self.plan["R"], self.E, self.plan["outer"])          # 재구축: 봉인 폴더 없음 (PR 은 R 안) · v4: 셋 모두 필수
+        for p in need:
+            try:
+                st = os.lstat(p)
+            except OSError as exc:
+                raise CmdFailed(f"du 필수 경로 {p}", None, f"없음 · 읽지 못함 ({type(exc).__name__}) — 세지 않는다 (CF-IF4)") from exc
+            if not stat.S_ISDIR(st.st_mode):
+                raise CmdFailed(f"du 필수 경로 {p}", None, "링크 아닌 폴더가 아님 — 세지 않는다 (CF-IF4)")
         parts, total = {}, 0
-        for p in (self.plan["R"], self.E, self.plan["outer"]):       # 재구축: 봉인 폴더 없음 (PR 은 R 안)
-            if p.exists():
-                out = subprocess.run(["du", "-sb", str(p)], capture_output=True, text=True, timeout=max(1.0, min(60.0, self.left())))
-                m = re.fullmatch(r"(\d+)\t" + re.escape(str(p)) + r"\n", out.stdout)
-                if out.returncode != 0 or not m:
-                    raise CmdFailed(f"du -sb {p}", out.returncode, out.stderr or f"출력 {out.stdout[:120]!r}")
-                n = int(m.group(1))
-                parts[str(p)] = n
-                total += n
+        for p in need:
+            t = min(max(1.0, min(60.0, self.left())), self.deadline - self.plan["write_reserve_s"] - time.monotonic())
+            if t <= 0:
+                raise CmdFailed(f"du -sb {p}", None, f"하네스 종료 시각 − 쓰기 몫 {self.plan['write_reserve_s']:g} s 까지 남은 시간이 없다 — 부르지 않는다 (CF-IF2)")
+            out = subprocess.run(["du", "-sb", str(p)], capture_output=True, text=True, timeout=t)
+            m = re.fullmatch(r"(\d+)\t" + re.escape(str(p)) + r"\n", out.stdout)
+            if out.returncode != 0 or not m:
+                raise CmdFailed(f"du -sb {p}", out.returncode, out.stderr or f"출력 {out.stdout[:120]!r}")
+            n = int(m.group(1))
+            parts[str(p)] = n
+            total += n
         return {"du_sb_total": total, "du_sb_parts": parts, "free_bytes": shutil.disk_usage(str(self.plan["repo"])).free}
 
     def disk_sample(self, label: str) -> None:
@@ -627,6 +694,10 @@ class Stopped(Exception):
 # ── 승인 블록 · 사전 대조 ────────────────────────────────────────────────────────
 
 def find_approval(text: str) -> tuple[dict | None, list, str | None]:
+    """승인 블록 (울타리 하나 · 닫힘 · JSON 객체) 을 찾아 꼴을 본다 — 돌려줌 = (블록 또는 None, 문제, 울타리 안 원문).
+    v4 판 (CF-N2): 겹친 키 거부 (object_pairs_hook — 마지막 값으로 덮지 않는다) · 최상위 칸 정확히 BLOCK_KEYS (11) · request = 정확히 {path, sha256} ·
+    값은 비어 있지 않은 문자열 (request 는 객체) · user_text 가 공백뿐이 아님 · sha 칸 여섯 + request.sha256 = 64 자 소문자 hex · request_commit = 40 자
+    소문자 hex. 문제마다 이름을 붙인다."""
     lines = text.split("\n")
     starts = [i for i, ln in enumerate(lines) if ln.strip() == APPROVAL_FENCE]
     if len(starts) != 1:
@@ -636,22 +707,50 @@ def find_approval(text: str) -> tuple[dict | None, list, str | None]:
     if not ends:
         return None, ["승인 블록이 닫히지 않음"], None
     raw = "\n".join(lines[i + 1:ends[0]])
+    dups = []
+
+    def pairs(kv):                                                     # v4 · CF-N2 — 겹친 키를 모은다 (어느 깊이든)
+        d = {}
+        for k, v in kv:
+            if k in d:
+                dups.append(k)
+            d[k] = v
+        return d
     try:
-        blk = json.loads(raw)
+        blk = json.loads(raw, object_pairs_hook=pairs)
     except json.JSONDecodeError as exc:
         return None, [f"승인 블록 JSON 오류: {exc}"], raw
+    if dups:
+        return None, [f"승인 블록 JSON 에 겹친 키 {sorted(set(dups))} — 어느 값도 쓰지 않는다 (CF-N2)"], raw
     if not isinstance(blk, dict):
         return None, ["승인 블록이 JSON 객체가 아님"], raw
     P = []
     if blk.get("kind") != APPROVAL_KIND or blk.get("decision") != "APPROVED":
         P.append(f"승인 블록의 kind · decision 이 {APPROVAL_KIND} · APPROVED 가 아님")
-    for k in ("request", "request_commit", *BLOCK_SHA_KEYS, "user_text"):
-        if not blk.get(k):
+    extra = sorted(set(blk) - set(BLOCK_KEYS))
+    if extra:
+        P.append(f"승인 블록에 모르는 칸 {extra} — 최상위 칸은 정확히 {len(BLOCK_KEYS)} (CF-N2)")
+    for k in BLOCK_KEYS:
+        v = blk.get(k)
+        if not v:
             P.append(f"승인 블록에 {k} 없음")
-    if not isinstance(blk.get("request"), dict) or not {"path", "sha256"} <= set(blk["request"]):    # v3 · agy B3 (3)
-        P.append("승인 블록 request 가 path · sha256 을 가진 객체가 아님")
-    if blk.get("request_commit") and not re.fullmatch(r"[0-9a-f]{40}", str(blk["request_commit"])):
-        P.append("승인 블록 request_commit 이 40 자 sha 가 아님")
+        elif k == "request":                                                       # v3 · agy B3 (3) · v4 · CF-N2 — 정확히 두 칸
+            if not isinstance(v, dict) or set(v) != {"path", "sha256"}:
+                P.append("승인 블록 request 가 정확히 path · sha256 두 칸의 객체가 아님 (CF-N2)")
+                continue
+            for kk in ("path", "sha256"):
+                if not isinstance(v[kk], str) or not v[kk].strip():
+                    P.append(f"승인 블록 request.{kk} 가 비어 있지 않은 문자열이 아님 (CF-N2)")
+            if isinstance(v["sha256"], str) and not re.fullmatch(r"[0-9a-f]{64}", v["sha256"]):
+                P.append("승인 블록 request.sha256 이 64 자 소문자 hex 가 아님 (CF-N2)")
+        elif not isinstance(v, str):
+            P.append(f"승인 블록 {k} 가 비어 있지 않은 문자열이 아님 ({type(v).__name__} · CF-N2)")
+        elif k == "user_text" and not v.strip():
+            P.append("승인 블록 user_text 가 공백뿐 (CF-N2)")
+        elif k in BLOCK_SHA_KEYS and not re.fullmatch(r"[0-9a-f]{64}", v):
+            P.append(f"승인 블록 {k} 이 64 자 소문자 hex 가 아님 (CF-N2)")
+        elif k == "request_commit" and not re.fullmatch(r"[0-9a-f]{40}", v):
+            P.append("승인 블록 request_commit 이 40 자 sha 가 아님")
     return blk, P, raw
 
 
@@ -682,8 +781,64 @@ def sp_parent_problem(parent: Path, repo: Path) -> dict | None:
     return None
 
 
+def harness_deadline(plan: dict, mode: str) -> tuple[float | None, str | None]:
+    """v4 · CF-IF2 — 하네스가 준 종료 시각 (env DEADLINE_ENV · CLOCK_MONOTONIC 의 절대값). 돌려줌 = (시각, None) 또는 (None, 이름 붙은 문제):
+    없음 · 수로 못 읽음 · 유한한 수가 아님 · 이미 지남 · 지금부터 하네스 상한 (`harness_limits[mode]`) 보다 멂."""
+    raw = os.environ.get(DEADLINE_ENV)
+    if raw is None:
+        return None, f"하네스 종료 시각 env {DEADLINE_ENV} 가 없다 — 하네스 밖에서 부른 실행기는 시작하지 않는다 (CF-IF2)"
+    try:
+        v = float(raw)
+    except ValueError:
+        return None, f"하네스 종료 시각 env {DEADLINE_ENV} 를 수로 읽지 못함 (CF-IF2)"
+    if not math.isfinite(v):
+        return None, f"하네스 종료 시각 env {DEADLINE_ENV} 가 유한한 수가 아님 (CF-IF2)"
+    left = v - time.monotonic()
+    if left <= 0:
+        return None, f"하네스 종료 시각 env {DEADLINE_ENV} 가 이미 지났다 ({left:.3f} s · CF-IF2)"
+    lim = float(plan["harness_limits"][mode])
+    if left > lim:
+        return None, f"하네스 종료 시각 env {DEADLINE_ENV} 가 지금부터 하네스 상한 {lim:g} s 보다 멀다 ({left:.3f} s · CF-IF2)"
+    return v, None
+
+
+def git_target(run: "Run") -> tuple[dict | None, object]:
+    """v4 · CF-B1 · B2 — git 의 실제 대상: `rev-parse --show-toplevel --absolute-git-dir --path-format=absolute --git-common-dir --git-path index`
+    (바이트 · 정확히 네 줄). 저장소 · 저장소/.git · 저장소/.git · 저장소/.git/index 여야 한다 (core.worktree · gitfile · 연결 작업트리 · 다른 index 를
+    여기서 잡는다 · env 재지정은 main 이 먼저 거부). 돌려줌 = (읽은 값 {toplevel, git_dir, common_dir, index} 또는 None, 문제 또는 None)."""
+    repo = run.plan["repo"]
+    want = {"toplevel": str(repo), "git_dir": str(repo / ".git"), "common_dir": str(repo / ".git"), "index": str(repo / ".git" / "index")}
+    g = run.git("rev-parse", "--show-toplevel", "--absolute-git-dir", "--path-format=absolute", "--git-common-dir", "--git-path", "index", text=False)
+    try:
+        lines = g.stdout.decode("utf-8").split("\n")
+    except UnicodeDecodeError:
+        lines = None
+    if g.returncode != 0 or lines is None or len(lines) != 5 or lines[4] != "":
+        return None, f"git 대상을 읽지 못함 (rev-parse rc {g.returncode}) — 실제 대상을 확인하지 못함 (CF-B2)"
+    got = dict(zip(("toplevel", "git_dir", "common_dir", "index"), lines[:4]))
+    real = os.path.realpath(repo)
+    if got != want or real != str(repo):
+        return got, {"git 대상이 이 저장소가 아니다 (toplevel · git 폴더 · 공통 폴더 · index — core.worktree · gitfile · 재지정 · CF-B2)":
+                     {"want": want, "got": got, "repo_realpath": real}}
+    return got, None
+
+
+def bound_branch(run: "Run") -> tuple[str | None, str | None]:
+    """v4 · CF-B1 — 묶을 가지: `symbolic-ref -q HEAD` (바이트) 가 rc 0 · 한 줄 · `refs/heads/` 로 시작하는 전체 이름일 때만. 떨어진 HEAD · 그 밖 → 문제."""
+    g = run.git("symbolic-ref", "-q", "HEAD", text=False)
+    try:
+        out = g.stdout.decode("utf-8")
+    except UnicodeDecodeError:
+        out = None
+    if g.returncode != 0 or out is None or not re.fullmatch(r"refs/heads/[^\x00-\x20\x7f]+\n", out):
+        return None, (f"HEAD 가 refs/heads/ 가지를 가리키지 않는다 (symbolic-ref rc {g.returncode}) — 떨어진 HEAD 이거나 읽지 못함 · 묶을 가지가 없다 "
+                      "(CF-B1)")
+    return out[:-1], None
+
+
 def checks(run: Run) -> tuple[dict, list, str]:
-    """S0 와 precheck 가 같이 쓰는 읽기 전용 대조 — 만들거나 쓰지 않는다."""
+    """S0 와 precheck 가 같이 쓰는 읽기 전용 대조 — 만들거나 쓰지 않는다.
+    v4 판: 하네스 종료 시각 (CF-IF2) · git 의 실제 대상 (CF-B2) · 묶을 가지 · HEAD (CF-B1) 를 보고, identity 에 작업트리 · 가지 · HEAD 를 더한다."""
     plan, P, info = run.plan, [], {}
     t = time.monotonic()
     info["runner"] = {"sys_executable": sys.executable, "isolated": bool(sys.flags.isolated),
@@ -701,6 +856,19 @@ def checks(run: Run) -> tuple[dict, list, str]:
 
     head = (need("rev-parse", "HEAD", what="rev-parse HEAD") or "").strip()
     info["head"] = head
+    head_ok = bool(re.fullmatch(r"[0-9a-f]{40}", head))
+    if not head_ok:                                                                  # v4 · CF-B1 — 묶을 HEAD (40 자 소문자 hex)
+        P.append(f"HEAD 가 40 자 sha 가 아님 ({head[:60]!r}) — 묶을 HEAD 가 없다 (CF-B1)")
+    run.deadline, dlp = harness_deadline(plan, run.mode)                             # v4 · CF-IF2 — 하네스 종료 시각
+    info["deadline"] = {"env": DEADLINE_ENV, "left_s": None if run.deadline is None else round(run.deadline - time.monotonic(), 3)}
+    if dlp:
+        P.append(dlp)
+    worktree, wtp = git_target(run)                                                  # v4 · CF-B1 · B2 — 실제 대상 (작업트리 · git 폴더 · index)
+    if wtp:
+        P.append(wtp)
+    branch, brp = bound_branch(run)                                                  # v4 · CF-B1 — 묶을 가지 (전체 이름)
+    if brp:
+        P.append(brp)
     ledger = need("show", f"HEAD:{plan['ledger_rel']}", what="show HEAD:원장") or ""
     blk, bp, raw = find_approval(ledger)
     P += bp
@@ -816,7 +984,8 @@ def checks(run: Run) -> tuple[dict, list, str]:
                         "approval_commit": info.get("approval_commit"),
                         "approval_block_sha256": sha_bytes(raw.encode("utf-8")) if raw is not None else None,
                         "runner_sha256": info["runner"]["sha256"],
-                        "harness_sha256": sha_file(hp) if hp.is_file() and not hp.is_symlink() else None}
+                        "harness_sha256": sha_file(hp) if hp.is_file() and not hp.is_symlink() else None,
+                        "worktree": worktree, "branch": branch, "head": head if head_ok else None}    # v4 · CF-B1 — 묶음 (precheck ↔ S0 strict_same)
     info["elapsed_s"] = round(time.monotonic() - t, 3)
     limit = plan["precheck_s"] if run.mode == "precheck" else plan["s0"]["allot"]
     if info["elapsed_s"] > limit:
@@ -913,6 +1082,10 @@ def s0(run: Run) -> None:
         P.append(why)
     else:
         P += precheck_record_problems(run, info, data)
+    ident = info["identity"]
+    run.bound = {"branch": ident.get("branch"), "head": ident.get("head")}     # v4 · CF-B1 — precheck 와 같은 값 (위 strict_same) · S10 은 이것만 쓴다
+    if not run.bound["branch"] or not run.bound["head"]:
+        P.append("묶을 가지 · HEAD 가 없다 — 시작하지 않는다 (CF-B1)")
     if P:
         print(json.dumps({"mode": "run", "stage": "S0", "problems": P, "info": info}, ensure_ascii=False, indent=1, default=str))
         run.log("S0 사전 조건 실패 — 시작하지 않음 (기록 폴더를 만들지 않았다)")
@@ -1251,22 +1424,56 @@ def secret_scan(run: Run) -> list:
     return hits
 
 
+def read_refs(run: Run, branch: str, timeout=None) -> dict:
+    """v4 · CF-B1 · IF3 — 한 번의 읽기 `rev-parse <가지> HEAD --symbolic-full-name HEAD` (바이트 · timeout 을 안 주면 Run.left()). 예외를 올리지
+    않는다 (끊김 · 부르지 못함 · 해석 실패 = 못 읽음). 돌려줌 {rc, branch_value, head_value, head_symbolic, read}: read = "ok" 는 rc 0 · 정확히 세 줄 ·
+    앞의 둘이 ASCII 40 자 소문자 hex · 셋째가 refs/… 또는 HEAD (떨어진 HEAD) 일 때만 — 아니면 못 읽은 꼴을 적고 값 셋은 None."""
+    r = {"rc": None, "branch_value": None, "head_value": None, "head_symbolic": None, "read": None}
+    try:
+        g = run.git("rev-parse", branch, "HEAD", "--symbolic-full-name", "HEAD", text=False, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        r["read"] = f"timeout ({exc.timeout:g} s)"
+        return r
+    except Exception as exc:                                           # OSError 등 — 못 읽음 (미상 쪽 · 빠져나가는 예외가 아니다)
+        r["read"] = f"{type(exc).__name__}: {exc}"[:200]
+        return r
+    r["rc"] = g.returncode
+    parts = g.stdout.split(b"\n") if isinstance(g.stdout, bytes) else []
+    try:
+        ok = (g.returncode == 0 and len(parts) == 4 and parts[3] == b"" and SHA40.fullmatch(parts[0]) is not None
+              and SHA40.fullmatch(parts[1]) is not None and re.fullmatch(r"refs/[^\x00-\x20\x7f]+|HEAD", parts[2].decode("utf-8")) is not None)
+    except UnicodeDecodeError:
+        ok = False
+    if not ok:
+        err = g.stderr.decode("utf-8", "replace") if isinstance(g.stderr, bytes) else str(g.stderr)
+        r["read"] = f"rc {g.returncode} · 해석 실패 (stdout {bytes(g.stdout or b'')[:200]!r} · stderr {err.strip()[:120]!r})"
+        return r
+    r.update(branch_value=parts[0].decode("ascii"), head_value=parts[1].decode("ascii"), head_symbolic=parts[2].decode("utf-8"), read="ok")
+    return r
+
+
 def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: bool, end: dict) -> None:
-    """CE-B5 — E2 만 커밋한다. 격리 index (`R/tmp/s10_index` · `read-tree <기대 HEAD>`) 에 `add -f -- E2` → ls-files blob = 디스크 (`hash-object
-    --no-filters`) · 스테이지 집합 (`diff --cached --name-only --no-renames <기대 HEAD>`) = E2 파일 → `write-tree` → `commit-tree -p <기대 HEAD>` →
-    게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → `update-ref <가지> <새> <기대 HEAD>` (CAS — 그 사이 HEAD 가 움직였으면 거부) → 실제 index 는
-    E2 경로만 `reset -q <새> -- E2` (남의 스테이지는 그대로) → 게시 뒤 HEAD = 새 커밋. 게시 전의 git 은 부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유
-    정체를 다시 본다 — 게시 (update-ref) 는 10 s 가 남았을 때만. plumbing 이라 git 훅은 돌지 않는다. 서명: `commit.gpgsign` 이 true 면 `commit-tree -S`
-    (`git commit` 과 같은 설정 · 같은 서명 도구).
-    (S10-P2 · P3) 게시 뒤의 git (실제 index 맞춤 · HEAD 확인 · 관측 · 아래 가지 읽기) 은 timeout = `post_publish_timeout_s` (Run.left() 아님) · 시간으로
-    건너뛰지 않음 · 소유 정체로 막지 않음 (R · E2 에 쓰지 않는다 — 실제 index · ref 만). (S10-P2b) update-ref 가 timeout 이거나 rc ≠ 0 이면 게시 여부를
-    가지 값 (`rev-parse --verify -q <가지>`) 으로 정한다: = 새 커밋 → 게시됨 → 실제 index 를 맞춘 뒤 첫 원인 (검토 · 관측 생략) · = 기대 HEAD → 게시 0 ·
-    그 밖 · 못 읽음 (rc ≠ 0 · timeout · OSError — 3 차 D-c) → '알 수 없음' (reset 0). (3 차 · D-a) 게시 뒤 git 은 길마다 셋 이하 — A: reset · rev-parse
-    HEAD · 관측 / B: 가지 읽기 · reset · rev-parse HEAD / 알 수 없음 · 게시 0: 가지 읽기 / reset 실패: 거기서 멈춤 (하네스 여유 60 ≥ 3 × 15 + 10 · T27c).
-    (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>`."""
+    """CE-B5 — E2 만 커밋한다. 격리 index (`R/tmp/s10_index` · `read-tree <묶은 HEAD>`) 에 `add -f -- E2` → ls-files blob = 디스크 (`hash-object
+    --no-filters`) · 스테이지 집합 (`diff --cached --name-only --no-renames <묶은 HEAD>`) = E2 파일 → `write-tree` → `commit-tree -p <묶은 HEAD>` →
+    게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → 게시 직전 확인 → `update-ref <묶은 가지> <새> <묶은 HEAD>` (CAS) → 게시 뒤 읽기 → (게시됨 ·
+    HEAD = 새 커밋 · HEAD 의 가지 = 묶은 가지일 때만) 실제 index 는 E2 경로만 `reset -q <새> -- E2` (남의 스테이지는 그대로) → 관측. 게시 전의 git 은
+    부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유 정체를 다시 본다 — 게시 (update-ref) 는 10 s 가 남았을 때만. plumbing 이라 git 훅은 돌지 않는다.
+    서명: `commit.gpgsign` 이 true 면 `commit-tree -S` (`git commit` 과 같은 설정 · 같은 서명 도구).
+    (v4 · CF-B1) S10 시작 HEAD (`head_before`) = 묶은 HEAD (S0 · precheck 와 같은 값) 일 때만 만든다 · 가지는 다시 읽지 않는다 (묶은 가지). 게시 직전
+    읽기 한 번 (`read_refs` · 정체 · 시간 대조 안): 가지 = HEAD = 묶은 HEAD · HEAD 의 가지 = 묶은 가지가 아니면 게시 0 (index 그대로).
+    (v4 · CF-IF2) update-ref 앞: 하네스 남은 몫 ≥ update_ref_timeout_s + 3 × post_publish_timeout_s + du_reserve_s + write_reserve_s — 아니면 게시 0.
+    update-ref 의 timeout = update_ref_timeout_s (Run.left() 아님).
+    (v4 · CF-IF3) update-ref 바로 앞에서 Run.published = 미상 · new_commit null. update-ref 뒤 (결과가 무엇이든) 읽기 한 번 (`read_refs` ·
+    post_publish_timeout_s): 가지 = 새 커밋 → 게시됨 · = 묶은 HEAD 이고 update-ref 가 실패 → 게시 0 · 그 밖 · 못 읽음 · 성공인데 옛 값 → 미상 (reset 0 ·
+    손 확인). 게시됨이어도 HEAD ≠ 새 커밋 · HEAD 의 가지 ≠ 묶은 가지면 reset 0 · 손 확인 (자동 복구 없음). 게시 뒤 git (읽기 · reset · 관측) 은 바이트 ·
+    timeout = post_publish_timeout_s · 시간으로 건너뛰지 않음 · 소유 정체로 막지 않음 (R · E2 에 쓰지 않는다 — 실제 index · ref 만) · 어느 길에서도
+    셋 이하. 관측 (`diff --cached -z` · 기본 index): E2 아래 스테이지 = 정상 아님 (첫 원인) · 남의 스테이지는 기록만 · 관측 실패 = 정상 아님.
+    (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>` (HEAD = 그 커밋 · 가지를 확인한 뒤)."""
     plan, c = run.plan, after["commit"]
     E_rel = plan["E_rel"]
+    E_b = E_rel.encode("utf-8")
     t_post = plan["post_publish_timeout_s"]
+    t_ur = plan["update_ref_timeout_s"]
 
     def guard(name: str, need: float | None) -> None:
         left = min(run.group_left(), run.total_left())               # CE-B5 — 그 단계 바로 앞에서 다시 잰다
@@ -1278,7 +1485,7 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
 
     def step(name: str, *args, ok=(0,), need: float | None = 5.0, post: bool = False, **kw):
         """게시 전: need = 시작에 필요한 남은 몫 (s) · 소유 정체 대조 · timeout = Run.left(). post=True (게시 뒤 · S10-P2 · P3): 남은 시간 · 소유 정체를
-        보지 않고 timeout = post_publish_timeout_s."""
+        보지 않고 timeout = post_publish_timeout_s. stderr 가 바이트면 (v4 · CF-IF3) errors=replace 로 읽는다."""
         if not post:
             guard(name, need)
         else:
@@ -1291,41 +1498,41 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
             raise GitTimeout(f"git {name} timeout ({kw['timeout']:g} s 고정) — 끊음" if post else f"git {name} timeout — 끊음")
         c["steps"].append([name, g.returncode])
         if g.returncode not in ok:
-            c["rc"], c["stderr_tail"] = g.returncode, g.stderr[-400:]
-            raise CmdFailed(f"git {name}", g.returncode, g.stderr)
+            err = g.stderr.decode("utf-8", "replace") if isinstance(g.stderr, bytes) else g.stderr
+            c["rc"], c["stderr_tail"] = g.returncode, err[-400:]
+            raise CmdFailed(f"git {name}", g.returncode, err)
         return g
 
-    def branch_value(branch: str) -> tuple[str | None, str]:
-        """(S10-P2b) 가지 값 — `rev-parse --verify -q <가지>` (timeout = post_publish_timeout_s · 소유 정체로 막지 않음 · c["steps"] 밖 — publish_check
-        에 적는다). 돌려줌 = (40 자 sha 또는 None, 읽은 꼴). 끊김 (timeout) · 부르지 못함 (OSError — 3 차 D-c) 도 None (못 읽음 → '알 수 없음' 길 ·
-        Run.published 를 남긴다 — 예외로 올리면 Run.published 가 None 이라 rc 3 의 stderr 가 '게시 전' 이라고 잘못 적는다)."""
-        try:
-            g = run.git("rev-parse", "--verify", "-q", branch, timeout=t_post)
-        except subprocess.TimeoutExpired:
-            return None, f"timeout ({t_post:g} s 고정)"
-        except OSError as exc:                                         # 3 차 D-c
-            return None, f"OSError — {type(exc).__name__}: {exc}"[:200]
-        v = g.stdout.strip()
-        if g.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", v):
-            return None, f"rc {g.returncode} · {g.stderr.strip()[:120]!r}"
-        return v, "rc 0"
+    def deadline_guard() -> None:
+        """v4 · CF-IF2 — update-ref 바로 앞: 하네스 종료 시각까지 게시 뒤 몫 (update-ref + 게시 뒤 git 셋 + du + 쓰기) 이 남았을 때만 게시한다."""
+        need = t_ur + 3 * t_post + plan["du_reserve_s"] + plan["write_reserve_s"]
+        left = None if run.deadline is None else run.deadline - time.monotonic()
+        c["deadline_check"] = {"harness_left_s": None if left is None else round(left, 3), "need_s": need}
+        if left is None or left < need:
+            c["skipped_reason"] = (f"하네스 종료 시각까지 {'모름' if left is None else f'{left:.2f} s'} — 게시 뒤 몫 {need:g} s (update-ref {t_ur:g} + 3 × "
+                                   f"{t_post:g} + du {plan['du_reserve_s']:g} + 쓰기 {plan['write_reserve_s']:g}) 미만 · 게시하지 않음 (게시 0 · index 그대로 · "
+                                   "CF-IF2)")
+            raise RuntimeError(c["skipped_reason"])
 
+    bound = run.bound or {}
+    branch, bhead = bound.get("branch"), bound.get("head")
+    c.update({"branch": branch, "expected_head": bhead, "head_at_s10_start": head_before})
+    if not branch or not bhead:
+        raise RuntimeError("묶은 가지 · HEAD 가 없다 (S0 가 묶지 않음) — 커밋 · 게시하지 않는다 (게시 0 · CF-B1)")
+    if head_before != bhead:
+        raise RuntimeError(f"S10 시작 HEAD {head_before} 가 묶은 HEAD {bhead} 와 다르다 — 커밋 · 게시하지 않는다 (게시 0 · index 그대로 · CF-B1)")
     pre_staged = [x for x in step("diff --cached", "diff", "--cached", "--name-only", "-z").stdout.split("\0") if x]
     if pre_staged:                                                     # v3 · 실행 중 범위 밖 스테이지 — 사용자 스테이지는 건드리지 않는다
         after["staged_before_add"] = pre_staged
         raise RuntimeError(f"git add 전 index 에 범위 밖 스테이지가 있다 — 커밋하지 않는다: {pre_staged[:5]}")
-    branch = step("symbolic-ref", "symbolic-ref", "-q", "HEAD").stdout.strip()
-    if not branch.startswith("refs/heads/"):
-        raise RuntimeError(f"HEAD 가 가지를 가리키지 않는다 ({branch!r}) — 커밋하지 않는다")
-    c.update({"branch": branch, "expected_head": head_before})
     index = plan["R"] / "tmp" / "s10_index"
     if os.path.lexists(index):
         raise RuntimeError(f"격리 index 가 이미 있다 — 커밋하지 않는다: {index}")
-    iso = dict(os.environ, GIT_INDEX_FILE=str(index))                  # 격리 index — 실제 index 의 남의 스테이지가 커밋에 들지 않는다
-    step("read-tree", "read-tree", head_before, env=iso)
-    step("add", "add", "-f", "--", E_rel, env=iso)
+    # 격리 index — 실제 index 의 남의 스테이지가 커밋에 들지 않는다 (v4 · CF-B2: Run.git 이 env 를 밝혀 주고 이 단계만 GIT_INDEX_FILE 을 더한다)
+    step("read-tree", "read-tree", bhead, index=index)
+    step("add", "add", "-f", "--", E_rel, index=index)
     staged = {}
-    for ent in step("ls-files", "ls-files", "-s", "-z", "--", E_rel, env=iso).stdout.split("\0"):
+    for ent in step("ls-files", "ls-files", "-s", "-z", "--", E_rel, index=index).stdout.split("\0"):
         if ent:
             meta, path = ent.split("\t", 1)
             staged[path] = meta.split()[1]
@@ -1335,12 +1542,12 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     on_disk = sorted(str(p.relative_to(plan["repo"])) for p in (plan["repo"] / E_rel).rglob("*") if p.is_file())
     if [staged[f] for f in files] != hashed or files != on_disk:
         raise RuntimeError("스테이지 blob ↔ 디스크 바이트 대조 실패")
-    staged_all = sorted(x for x in step("diff --cached (격리)", "diff", "--cached", "--name-only", "--no-renames", "-z", head_before,
-                                         env=iso).stdout.split("\0") if x)
+    staged_all = sorted(x for x in step("diff --cached (격리)", "diff", "--cached", "--name-only", "--no-renames", "-z", bhead,
+                                         index=index).stdout.split("\0") if x)
     if staged_all != on_disk:                                          # v3 · 스테이지 집합 = 기록 파일 (E2)
         raise RuntimeError(f"스테이지 집합이 기록 파일과 다르다 ({len(staged_all)} ≠ {len(on_disk)})")
     after["files"]["staged"] = len(files)
-    tree = step("write-tree", "write-tree", env=iso).stdout.strip()
+    tree = step("write-tree", "write-tree", index=index).stdout.strip()
     gs = step("config commit.gpgsign", "config", "--bool", "commit.gpgsign", ok=(0, 1))     # rc 1 = 설정 없음 (서명 안 함)
     sign = ["-S"] if gs.returncode == 0 and gs.stdout.strip() == "true" else []
     c["signed"] = bool(sign)
@@ -1357,11 +1564,11 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
             f"- t0 {run.t0_utc} · 커밋 전 기록 +{end['written_rel']} s · S10 결과 · 한도 판정은 커밋 밖 11_after_commit.json\n"
             f"- 파일 {len(files)} · 스테이지 blob = 디스크 바이트 (전수) · 비밀값 검사 0 건\n\n{TRAILER}")
     c.update({"attempted": True, "new_commit": False})                # 시도한 뒤에는 참 · 거짓 (게시 = update-ref 성공일 때만 참)
-    new = step("commit-tree", "commit-tree", tree, "-p", head_before, *sign, "-F", "-", input=body).stdout.strip()
+    new = step("commit-tree", "commit-tree", tree, "-p", bhead, *sign, "-F", "-", input=body).stdout.strip()
     if not re.fullmatch(r"[0-9a-f]{40}", new):
         raise RuntimeError(f"commit-tree 가 커밋 sha 를 내지 않았다 ({new[:60]!r})")
     c["new_sha"] = new
-    changed = sorted(x for x in step("diff-tree", "diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", head_before, new)
+    changed = sorted(x for x in step("diff-tree", "diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", bhead, new)
                      .stdout.split("\0") if x)
     c["changed_files_match"] = changed == files                        # v3 · 커밋의 변경 집합 (게시 전에 본다)
     if changed != files:
@@ -1376,62 +1583,100 @@ def commit_e2(run: Run, after: dict, head_before: str, problems: list, stopped: 
     # 자체 검토 (v3 판 · 2026-12-16): 게시는 10 s 가 남았을 때만 한다 (게시 뒤 단계가 보통 배정 안에서 끝나게). 게시한 뒤의 단계는 남은 시간으로
     # 건너뛰지 않는다 — 건너뛰면 가지에는 E2 가 있는데 실제 index 에는 없어 'E2 삭제' 가 스테이지된 채 남는다 (다음 `git commit` 이 E2 를 지운다).
     # S10-P2 · P3 (본 세션 검토): 게시 뒤 git 의 timeout 은 정해진 값 (Run.left() 의 최소 1 s 가 아님) · 소유 정체로 막지 않는다 (쓰기가 아니다).
-    # 배정을 넘기면 within 거짓 → ok 아님 → rc 1 (11_after_commit.json). 3 차 (D-a): 게시 뒤 git 은 길마다 셋 이하 (A: reset · rev-parse HEAD · 관측 /
-    # B: 가지 읽기 · reset · rev-parse HEAD — 관측 생략 / 알 수 없음 · 게시 0: 가지 읽기 / reset 실패: 거기서 멈춤) → 넘는 몫 ≤ 3 × 15 s + du ≤ 하네스
-    # 여유 60 s (T27c).
-    ur_fail = None
+    # 배정을 넘기면 within 거짓 → ok 아님 → rc 1 (11_after_commit.json). v4 (CF-B1 · IF2 · IF3): 게시 직전 확인 → 하네스 몫 대조 → 미상 → update-ref →
+    # 게시 뒤 git 은 길마다 셋 이하 (읽기 · reset · 관측) → 게시 앞 하네스 남은 몫 ≥ update-ref + 3 × 게시 뒤 timeout + du + 쓰기 (T27c).
+    guard("게시 직전 확인", 5.0)
+    pre = c["pre_publish_check"] = read_refs(run, branch)               # v4 · CF-B1 — update-ref 바로 앞의 읽기 한 번 (이 뒤 · update-ref 앞에 git 0)
+    c["steps"].append(["rev-parse (게시 직전)", pre["rc"]])
+    if (pre["read"], pre["branch_value"], pre["head_value"], pre["head_symbolic"]) != ("ok", bhead, bhead, branch):
+        raise RuntimeError(f"게시 직전 확인: 가지 {branch} = {pre['branch_value']} · HEAD = {pre['head_value']} · HEAD 의 가지 = {pre['head_symbolic']} "
+                           f"(읽기 {pre['read']}) — 묶은 (가지 {branch} · HEAD {bhead}) 와 다르다 · 게시하지 않는다 (게시 0 · index 그대로 · CF-B1)")
+    guard("update-ref", 10.0)
+    deadline_guard()
+    run.published = {"state": "미상", "sha": new, "branch": branch}       # v4 · CF-IF3 — update-ref 를 부르기 바로 앞 (정해질 때만 바꾼다)
+    c.update({"publish_state": "미상", "new_commit": None})
+    ur_rc, ur_detail = None, None
     try:
-        step("update-ref", "update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, head_before, need=10.0)
-    except CmdFailed as exc:
-        ur_fail, ur_detail = f"rc {exc.rc}", str(exc)[:160]
-    except GitTimeout as exc:
-        ur_fail, ur_detail = "timeout", str(exc)[:160]
-    if ur_fail is not None:                       # S10-P2b — 게시 여부는 update-ref 의 rc 만이 아니라 가지 값으로 정한다
-        val, read = branch_value(branch)
-        pc = c["publish_check"] = {"update_ref": ur_fail, "branch_value": val, "read": read, "published": None}
-        if val == head_before:
-            pc["published"] = False
-            raise RuntimeError(f"git commit 게시 실패 (update-ref {ur_fail} · 가지 = 기대 HEAD {head_before[:12]} · 잠김 또는 기대 HEAD 대조 거부) — 새 커밋은 "
-                               f"가지에 없다: {ur_detail}")
-        if val != new:
-            run.published = {"state": "알 수 없음", "sha": new, "branch": branch, "branch_value": val}
-            raise RuntimeError(f"게시 여부를 알 수 없다 — update-ref {ur_fail} 뒤 가지 {branch} 가 기대 HEAD 도 새 커밋 {new[:12]} 도 아니다 "
-                               f"({val or '읽지 못함 · ' + read}) · 가지가 움직였거나 읽지 못함 — 실제 index 를 맞추지 않는다 (reset 0)")
-        pc["published"] = True
+        g = run.git("update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, bhead, text=False, timeout=t_ur)
+        ur_rc = g.returncode
+        if ur_rc != 0:
+            ur_detail = g.stderr.decode("utf-8", "replace").strip()[-400:] if isinstance(g.stderr, bytes) else str(g.stderr)[-400:]
+    except subprocess.TimeoutExpired:
+        ur_detail = f"timeout ({t_ur:g} s 고정) — 끊음"
+        c["timed_out"] = True
+    except Exception as exc:                                           # 부르지 못함 등 — 게시 여부는 아래 읽기로 정한다 (빠져나가지 않는다)
+        ur_detail = f"{type(exc).__name__}: {exc}"[:200]
+    c["steps"].append(["update-ref", ur_rc])
+    ur_ok = ur_rc == 0
+    ur_txt = "rc 0" if ur_ok else (f"rc {ur_rc}" if ur_rc is not None else str(ur_detail))
+    if not ur_ok:
+        c["rc"], c["stderr_tail"] = ur_rc, ur_detail
+    post = read_refs(run, branch, t_post)                               # 게시 뒤 git 1 / 3 — 결과가 무엇이든 한 번
+    c["steps"].append(["rev-parse (게시 뒤)", post["rc"]])
+    bv, hv, hs = post["branch_value"], post["head_value"], post["head_symbolic"]
+    state = "게시됨" if bv == new else ("게시 0" if bv == bhead and not ur_ok else "미상")
+    c["publish_state"] = state
+    c["publish_check"] = {"update_ref": ur_txt, "branch_value": bv, "head_value": hv, "head_symbolic": hs, "read": post["read"],
+                          "published": {"게시됨": True, "게시 0": False}.get(state)}
+    if state == "게시 0":
+        c["new_commit"] = False
+        run.published = {"state": "게시 0", "sha": new, "branch": branch}
+        raise RuntimeError(f"git commit 게시 실패 (update-ref {ur_txt} · 가지 {branch} = 기대 HEAD {bhead[:12]} · 잠김 또는 기대 HEAD 대조 거부) — 새 커밋 "
+                           f"{new} 은 가지에 없다 (게시 0 · reset 0): {ur_detail}")
+    if state == "미상":
+        run.published = {"state": "미상", "sha": new, "branch": branch, "branch_value": bv}
+        raise RuntimeError(f"게시 여부를 알 수 없다 (미상) — update-ref {ur_txt} 뒤 가지 {branch} = {bv or '읽지 못함 · ' + str(post['read'])} (새 커밋 "
+                           f"{new} · 기대 HEAD {bhead}) — 실제 index 를 맞추지 않는다 (reset 0) · 손으로 확인: 가지 {branch} 의 값 · HEAD · 기본 index 의 "
+                           f"{E_rel}")
     c["new_commit"] = True
     run.published = {"state": "게시됨", "sha": new, "branch": branch}
-    try:                                                               # 실제 index 의 E2 경로만 새 커밋에 맞춘다 (남의 스테이지는 그대로)
-        step("reset", "reset", "-q", new, "--", E_rel, post=True)
+    if hv != new or hs != branch:                                       # v4 · CF-B1 — 게시됐지만 HEAD 가 움직였거나 가지가 바뀜: reset 0 · 자동 복구 없음
+        raise RuntimeError(f"게시됐지만 HEAD 가 새 커밋 · 묶은 가지가 아니다 (HEAD {hv} · HEAD 의 가지 {hs}) — 실제 index 를 맞추지 않는다 (reset 0 · "
+                           f"자동 복구 없음) · 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 확인: HEAD · 가지 · 기본 index 의 {E_rel}")
+    try:                                                               # 게시 뒤 git 2 / 3 — 실제 index 의 E2 경로만 새 커밋에 맞춘다 (남의 스테이지는 그대로)
+        step("reset", "reset", "-q", new, "--", E_rel, post=True, text=False)
     except Exception as exc:                                           # S10-P4 — 실패 · 끊김 · 그 밖 예외 모두: 게시됐다 · 손 맞춤 안내 (첫 원인 · stderr 둘 다 · 안내를 앞에)
         run.index_aligned = False
-        msg = (f"게시 뒤 실제 index 맞춤 실패 — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로: git reset -q HEAD -- {E_rel} "
-               f"(실제 index 에 E2 가 'D ' 로 스테이지된 채 남았을 수 있다) · 원인: {exc}")
+        msg = (f"게시 뒤 실제 index 맞춤 실패 — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- "
+               f"{E_rel} (실제 index 에 E2 가 'D ' 로 스테이지된 채 남았을 수 있다) · 원인: {exc}")
         print(msg, file=sys.stderr, flush=True)
         raise RuntimeError(msg) from exc
     run.index_aligned = True
-    try:
-        head_after = step("rev-parse HEAD", "rev-parse", "HEAD", post=True).stdout.strip()
-    except Exception as exc:
-        raise RuntimeError(f"게시 뒤 HEAD 를 확인하지 못함 — 커밋 {new} 은 가지에 게시됐고 실제 index 맞춤은 끝났다 · 원인: {exc}") from exc
-    c["head_after"] = head_after or None
-    if head_after != new:
-        raise RuntimeError(f"게시 뒤 HEAD 가 새 커밋이 아니다 ({head_after[:12]} ≠ {new[:12]}) — 다른 쓰기가 끼어듦 (새 커밋은 남긴다)")
-    if ur_fail is not None:                       # S10-P2b — 게시됨 · 맞춤 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토 · fail-closed)
-        c["real_index_staged_after"] = OBS_SKIPPED_PATH_B             # 3 차 D-a — 길 B 는 관측 생략 (게시 뒤 git = 가지 읽기 · reset · rev-parse HEAD 셋)
-        raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_fail}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
-                           "(게시됨 · 맞춤 끝 · 검토)")
-    try:                                                               # 관측만 (길 A · update-ref rc 0) — 실제 index 에 남은 스테이지 (남의 것 · 실패 아님)
-        rest = run.git("diff", "--cached", "--name-only", "-z", timeout=t_post)
-        c["real_index_staged_after"] = sorted(x for x in rest.stdout.split("\0") if x) if rest.returncode == 0 else f"rc {rest.returncode}"
+    c["head_after"] = hv
+    why = None
+    try:                                                               # 게시 뒤 git 3 / 3 — 관측 (기본 index · 바이트)
+        obs = run.git("diff", "--cached", "--name-only", "-z", text=False, timeout=t_post)
+        c["steps"].append(["diff --cached (관측)", obs.returncode])
+        if obs.returncode != 0:
+            why = f"rc {obs.returncode}"
     except subprocess.TimeoutExpired:
-        c["real_index_staged_after"] = f"timeout ({t_post:g} s 고정)"
+        c["steps"].append(["diff --cached (관측)", None])
+        why = f"timeout ({t_post:g} s 고정)"
+    except Exception as exc:
+        c["steps"].append(["diff --cached (관측)", None])
+        why = f"{type(exc).__name__}: {exc}"[:200]
+    if why is not None:
+        c["real_index_staged_after"] = None
+        raise RuntimeError(f"게시 뒤 기본 index 를 관측하지 못함 ({why}) — 정상으로 보지 않는다 · 커밋 {new} 은 가지 {branch} 에 게시됐고 실제 index 맞춤은 "
+                           f"끝났다 · 손으로 확인: git diff --cached -- {E_rel}")
+    paths = [x for x in obs.stdout.split(b"\0") if x]
+    c["real_index_staged_after"] = sorted(x.decode("utf-8", "replace") for x in paths)    # 남의 스테이지 (기록만 · 실패 아님)
+    e2_left = sorted(x.decode("utf-8", "replace") for x in paths if x == E_b or x.startswith(E_b + b"/"))
+    if e2_left:
+        c["real_index_e2_after"] = e2_left
+        raise RuntimeError(f"게시 뒤 기본 index 에 E2 차이 ({len(e2_left)} · {e2_left[:3]}) — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 확인: "
+                           f"git diff --cached -- {E_rel}" + ("" if ur_ok else f" · update-ref 도 성공을 알리지 않았다 ({ur_txt})"))
+    if not ur_ok:                                                      # 게시됨 · 맞춤 끝 · 관측 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토)
+        raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_txt}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
+                           "(게시됨 · 맞춤 끝 · 관측 끝 · 검토)")
     c.update({"rc": 0, "timed_out": False})
 
 
 def s10(run: Run, stopped: bool) -> int:
     """커밋 전 기록 → 비밀값 검사 → E2 만 커밋 (`commit_e2` · CE-B5) → (커밋 밖) 11_after_commit.json. 커밋 전 기록은 S10 결과를 담지 않는다.
-    소유한 R · E2 의 정체를 잃으면 IdentityLost 가 그대로 올라간다 (더 쓰지 않는다 · rc 3 · CE-B1). 게시 뒤 단계 (가지 읽기 · 실제 index 맞춤 · HEAD
-    확인 · 관측) 는 쓰기가 아니라 정체로 막지 않고, 그 뒤의 쓰기 (STOP.json · 11_after_commit.json) 에서 막는다 (S10-P3)."""
+    소유한 R · E2 의 정체를 잃으면 IdentityLost 가 그대로 올라간다 (더 쓰지 않는다 · rc 3 · CE-B1). 게시 뒤 단계 (읽기 · 실제 index 맞춤 · 관측) 는
+    쓰기가 아니라 정체로 막지 않고, 그 뒤의 쓰기 (STOP.json · 11_after_commit.json) 에서 막는다 (S10-P3). 마지막 du 는 하네스 종료 시각 − 쓰기 몫을
+    넘지 않는다 (v4 · CF-IF2 · 못 재면 within null · 오류 기록 · ok 아님)."""
     plan = run.plan
     run.require_owned("S10 시작")                                       # CE-B1
     run.group = ("S10", plan["s10_allot"], time.monotonic())
@@ -1440,7 +1685,9 @@ def s10(run: Run, stopped: bool) -> int:
              "commit": {"attempted": False, "method": "격리 index · commit-tree · update-ref 기대 HEAD 대조 (CE-B5)", "steps": [], "rc": None,
                         "timed_out": None, "stderr_tail": None, "branch": None, "expected_head": None, "new_sha": None, "head_after": None,
                         "new_commit": None, "changed_files_match": None,
-                        "post_publish_timeout_s": plan["post_publish_timeout_s"], "publish_check": None},     # S10-P2 · P2b
+                        "post_publish_timeout_s": plan["post_publish_timeout_s"], "publish_check": None,      # S10-P2 · P2b
+                        "head_at_s10_start": None, "publish_state": None, "update_ref_timeout_s": plan["update_ref_timeout_s"],
+                        "pre_publish_check": None, "deadline_check": None},                                   # v4 · CF-B1 · IF2 · IF3
              "s10": {"start_rel": s10_start, "end_rel": None, "elapsed_s": None, "allot_s": plan["s10_allot"], "within": None},
              "total": {"end_rel": None, "limit_s": plan["total_s"], "within": None},
              "disk": {"after_commit": None, "limit": plan["disk_limit"], "within": None},
@@ -1508,15 +1755,21 @@ def s10(run: Run, stopped: bool) -> int:
 
 
 def rc3_message(run: Run, exc) -> str:
-    """S10-P3 — rc 3 의 stderr 한 줄: 소유 정체를 잃어 더 쓰지 않았다 + 게시 여부 · 게시한 sha · 실제 index 맞춤 여부 (게시 뒤 단계는 정체와 무관하게 한다)."""
+    """S10-P3 — rc 3 의 stderr 한 줄: 소유 정체를 잃어 더 쓰지 않았다 + 게시 상태 · 게시한 sha · 실제 index 맞춤 여부 (게시 뒤 단계는 정체와 무관하게
+    한다). v4 판 (CF-IF3): 상태는 넷 — update-ref 를 부르지 않음 (None · '게시 전') · 게시 0 · 미상 · 게시됨. update-ref 를 부른 뒤에는 '게시 전' 이라
+    적지 않는다 (부르기 바로 앞에서 미상이 된다)."""
     pub, E_rel = run.published, run.plan["E_rel"]
     head = "소유한 폴더의 정체가 바뀌었다 — 더 쓰지 않고 멈춘다 (rc 3 · STOP.json · 11_after_commit.json 을 쓰지 않음)"
     if pub is None:
-        return f"{head} · 가지에 게시한 커밋 0 (게시 전): {exc}"
-    if pub["state"] != "게시됨":
-        return (f"{head} · 게시 여부를 알 수 없다 (새 커밋 {pub['sha']} · 가지 {pub['branch']} = {pub.get('branch_value')}) · 실제 index 는 맞추지 않았다: "
+        return f"{head} · 가지에 게시한 커밋 0 (게시 전 — update-ref 를 부르지 않았다): {exc}"
+    if pub["state"] == "게시 0":
+        return (f"{head} · 가지에 게시한 커밋 0 (update-ref 실패 · 가지 {pub['branch']} = 기대 HEAD · 새 커밋 {pub['sha']} 은 가지에 없다 · reset 0): "
                 f"{exc}")
-    aligned = {True: "끝남", False: f"실패 — 손으로: git reset -q HEAD -- {E_rel}", None: "하지 않음"}[run.index_aligned]
+    if pub["state"] != "게시됨":
+        return (f"{head} · 게시 여부를 알 수 없다 (미상 · 새 커밋 {pub['sha']} · 가지 {pub['branch']} = {pub.get('branch_value')}) · 실제 index 는 "
+                f"맞추지 않았다 (reset 0) · 손으로 확인: 가지 · HEAD · 기본 index 의 {E_rel}: {exc}")
+    aligned = {True: "끝남", False: f"실패 — 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- {E_rel}",
+               None: "하지 않음 (HEAD 가 움직였거나 가지가 바뀜 · 또는 맞춤 앞에서 멈춤 — 손으로 확인)"}[run.index_aligned]
     return f"{head} · 커밋 {pub['sha']} 은 가지 {pub['branch']} 에 게시됐다 · 실제 index 의 E2 맞춤 {aligned}: {exc}"
 
 
@@ -1524,12 +1777,25 @@ def main(argv=None, plan=None) -> int:
     """rc: 0 = 정상 · 1 = 멈춤 (STOP.json + S10 기록 — 게시한 뒤의 멈춤도 여기: 커밋은 가지에 남고 첫 원인에 sha · 필요하면 손 맞춤 안내) · 2 = 시작
     거부 · E2 소유 전 실패 (생성 충돌 · 대조 중 예외 포함 · 쓰기 · 커밋 0 · stderr 한 줄에 원인 — PC-1: precheck 의 예외는 stdout JSON 하나 · rc 2) ·
     3 = 소유한 R · E2 의 정체를 잃음 (그 뒤 쓰기 0 · stderr 만 · CE-B1). 게시 전이면 가지에 커밋 0, 게시한 뒤면 (S10-P3) 커밋은 가지에 있고 게시 뒤
-    단계 (실제 index 맞춤 등) 는 정체와 무관하게 했다 — stderr 가 게시 여부 · sha · 맞춤 여부를 적는다."""
+    단계 (실제 index 맞춤 등) 는 정체와 무관하게 했다 — stderr 가 게시 상태 · sha · 맞춤 여부를 적는다.
+    v4 판 (CF-B2): git 재지정 env (REDIRECT_VARS) 가 하나라도 있으면 맨 앞 (git 호출 · 쓰기 전) 에서 두 모드 모두 stdout 에 JSON 하나 (stage start ·
+    이름만 · 값은 적지 않음) 를 내고 rc 2."""
     argv = sys.argv[1:] if argv is None else argv
     if argv not in (["precheck"], ["run"]):
         print(__doc__, file=sys.stderr)
         return 2
     plan = plan or production_plan()
+    bad = sorted(k for k in REDIRECT_VARS if k in os.environ or k in (plan.get("environ") or {}))
+    if bad:                                          # v4 · CF-B2 — git 호출 · 쓰기 전 (두 모드 같은 꼴 · 이름만 · 값은 적지 않음)
+        try:
+            me = sha_file(__file__)
+        except OSError:
+            me = None
+        print(json.dumps({"mode": argv[0], "stage": "start",
+                          "problems": [f"git 재지정 env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (git 호출 · 쓰기 0 · rc 2 · 값은 적지 않음 · CF-B2)"],
+                          "redirect_vars_present": bad, "info": None, "runner_sha256": me, "identity": None, "t0_utc": utc()},
+                         ensure_ascii=False, indent=1))
+        return 2
     run = Run(plan, argv[0])
     if argv[0] == "precheck":
         run.group = ("precheck", plan["precheck_s"], run.t0)            # v3: 호출마다 남은 몫 (precheck 한도)
