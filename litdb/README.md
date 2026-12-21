@@ -23,6 +23,8 @@
 | `our_dem_baseline.md` | DEM·MPM | ⛔ **아직 값이 없다**(자리표시). 그 파일 §2–3 참조 |
 | `comparison_vs_ours.md` | SE·DFT | 문헌 물성 ↔ 우리 DFT **차이 + 적용 인사이트** (축 A–L) |
 | `comparison_vs_ours_DEM.md` | DEM·MPM | 같은 것의 DEM 판 (축 A–G) |
+| `INDEX_ZN.md` | Zn 배터리 | `tools/litdb/build_index.py` **생성물** (2026-12-21 · topics.json 태그 `Zn-battery`) — 손편집 금지 |
+| `comparison_vs_ours_Zn.md` | Zn 배터리 | 문헌 ↔ **우리 계획** (우리 계산은 아직 없다 · 계획 = Zn 트랙 허브 §2) · 보고량 ①–⑦ 표 |
 | `talks/` | 공통 | 학회 **발표덱** digest + `README.md`(3단 인용 등급). ⚠ 논문 수에 합산하지 않는다 |
 | `surveys/` | 공통 | 주제 서베이 2편 (Nd 치환 54편 · halogen-rich MD 셋업) |
 | `concepts/` | 공통 | 논문이 아닌 개념 정리 (예: `dos_vbm_efermi_methods.md`) |
@@ -56,6 +58,31 @@
    실물(PDF)을 아직 못 봤으면 어느 INDEX 도 아니고 `_INDEX_proposals.md` 대기열이다.
    (⛔ `properties/` 는 없다 — 물성 원장은 `db/properties/`)
 4. 사용자와 인사이트 공유 → 합의된 결론만 deck/paper로
+
+## 🔋 Zn 배터리 축 — 카드 더하는 법 (2026-12-21 · 논문 스레드가 이대로 따른다)
+
+> 세 번째 축. 채정 트랙 (수계 Zn–I₂ · ZnSO₄ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA) 의 DFT · MD 계산 설계용.
+> 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (계획 §2 · 요청 = §5 의 프롬프트). **SE 축 (`INDEX.md`) · DEM 축 (`INDEX_DEM.md`) 에 섞지 않는다.**
+> 그 밖의 규칙 (가지 · push · 크롭 · status.tsv · 커밋 꼴) 은 `_curation/README.md` 와 같다 — 여기는 Zn 축에서 **다른 것만** 적는다.
+
+1. **카드** — `papers/<slug>.md` (`_TEMPLATE.md` 양식 · slug = `<1저자성><년>_<주제 낱말>` · type = `DFT` · `MD` · `DFT+MD` · `exp` · `mixed` · `review` 중 하나).
+   Zn 축 카드에는 **§ '계산 설계용 방법' 절**을 꼭 넣고 아래 칸을 다 채운다 — 원문에 없으면 `없음` 이라고 적는다 (지어내지 않는다):
+   - code · 판 / 범함수 · 기저 · ECP (Zn · I) / 분산 보정 / 용매 모형 (implicit · explicit · 무엇 · 유전율)
+   - 덩어리 모형 — 고분자 토막 길이 n · 끝 마감 · 전하 · COOH 대 COO⁻ 상태 · Zn²⁺ 첫 껍질 물 개수
+   - 'binding · exchange · desolvation · adsorption energy' 의 **정확한 반응식과 기준 상태** (Zn 원자 대 Zn²⁺ · 수화 대 맨 이온 · E 대 G · BSSE · 부호 약속)
+   - ESP 등치면 (au · e/bohr³) · 색 눈금 단위 (kcal/mol · eV · au) / NEB · 투과 모형 / MD (역장 · 상자 · 농도 · 시간 · RDF · 배위수 정의 · 첫 극소 자름 거리)
+   - IR · Raman 띠 배정 (cm⁻¹ · 측정인지 계산인지)
+   - 보고 값 — 그림에서만 읽은 값은 `figure-read ≈` (CURATOR_BRIEF 의 [판독] 표지와 같은 뜻 · 둘 다 써도 된다)
+   그림은 크롭 PNG 를 Read 로 보고 쓰고, **본 그림 / 안 본 그림을 나눠 적는다**.
+2. **태그 (축 소속)** — `topics.json` 맨 아래 slug 항목을 **덧붙인다** (남의 항목은 안 건드린다 · 충돌하면 두 쪽 다 살리고 `python3 -m json.tool litdb/topics.json` 로 확인):
+   ```json
+   "<slug>": {"topics": ["Zn-battery"], "gloss": "① 무엇을 계산했나 ② 어떤 정의 · 기준으로 ③ 우리 계획 §2 의 어느 보고량에 쓰나", "caution": "우리 문맥으로 옮길 때 걸리는 것 (없으면 뺀다)"}
+   ```
+   이 태그 하나가 축을 정한다 — 낱말로 추측하지 않는다. 태그가 붙으면 `INDEX_DEM.md` 생성 표 · SE/DEM 비교 분모에서 자동으로 빠진다.
+3. **인덱스** — `INDEX.md` 에 적지 않는다. `python3 tools/litdb/build_index.py` 로 `INDEX_ZN.md` 를 재생성 (같이 재생성되는 `INDEX_DEM.md` 도 그대로 커밋) → `python3 tools/litdb/build_index.py --check` 가 rc 0 이고 "Zn 배터리 축 … ✅" 줄이 나와야 한다. `INDEX_ZN.md` 는 손편집 금지 · rebase 충돌이 나면 도구로 다시 만든다. `SIZE_EFFECT_SLUGS` 에는 더하지 않는다.
+4. **비교** — `comparison_vs_ours_Zn.md` §1 의 해당 보고량 표 (① 결합 · 교환 ② 탈용매화 ③ ESP ④ 요오드종 ⑤ 투과 ⑥ 분광 ⑦ MD) 에 slug 를 백틱으로 단 행을 **덧붙인다** (한 논문이 여러 표에 들 수 있다 · 칸 6 개 · 칸 안 `|` 는 `\|`). '우리 계획과 비교' 칸 = 허브 §2 의 그 줄과 같은 점 / 다른 점 → 설계에 반영할 것. 방법 선택 교훈은 §2 표에 한 줄. `--check` 의 '비교문서 편입' ZN 줄이 그 slug 를 센다.
+5. **status.tsv 열쇠** — `Zn-1` … `Zn-6` = 1 순위 6 편 (요청 순서: Liu 2025 NML · Choi 2026 AEM · Wei 2022 Energy Adv. · Cao 2025 EES · Yang 2026 ChemSusChem · Zhu 2025 Small) · 발견 검색에서 고른 것은 `Zn-7` 부터 (`N-` 번호와 섞지 않는다).
+6. **값 규율** — 문헌 수치는 소환값 · 우리 db 값과 섞지 않는다. Zn 트랙에는 우리 계산값이 아직 없다 — '우리 값' 칸을 만들지 않는다.
 
 ## 통합 대상 (흩어져 있던 기존 DB → 점진 흡수)
 - `db/literature/` : argyrodite_computational_littable.csv, argyrodite_dft_littable.csv, refs.json, 개별 MD 7편(damore/fadillah/lee/li/pustorino/sundar/zhao)

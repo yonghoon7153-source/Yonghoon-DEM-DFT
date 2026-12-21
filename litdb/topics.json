@@ -6,6 +6,7 @@
     "gloss = 대학원생 1년차가 처음 봐도 따라오게 쓴 설명. 세 문장 규칙:",
     "  ① 무엇을 몇 개 중에서 걸렀나  ② 무슨 잣대(descriptor/gate)로 걸렀나  ③ 우리에게 왜 중요한가.",
     "caution = 이 논문 값을 우리 문맥으로 옮길 때 걸리는 것 (없으면 생략).",
+    "Zn-battery (Zn 배터리 · 2026-12-21) 는 축 태그다 — 붙은 slug 는 build_index.py 가 INDEX_ZN.md 로 보내고 SE · DEM 인덱스와 비교 문서의 분모에서 뺀다. slug 항목에 topics: [\"Zn-battery\"] 를 사람이 붙인다 (낱말로 추측하지 않는다).",
     "space-* 세 주제 (우주배터리 · 2026-11-29) 는 여기에 이름 · 색 · 설명만 있다 — 논문 소속은 _curation/space_reading_list.json 의 slug 가 정하고 웹앱이 합쳐 읽는다 (두 곳에 적지 않는다)."
   ],
   "_topics": {
@@ -38,6 +39,11 @@
       "label": "🚀 우주 실적 · 표준",
       "color": "#15803d",
       "desc": "우주배터리 — 우주 배터리 실적 · 표준 (NASA · JAXA · ESA · SpaceX · 인증 · 안전). 소속은 _curation/space_reading_list.json."
+    },
+    "Zn-battery": {
+      "label": "Zn 배터리",
+      "color": "#0f766e",
+      "desc": "수계 Zn 전지 (채정 트랙 · 2026-12-21) — Zn–I₂ · ZnSO₄ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA 의 DFT · MD 계산 설계용 문헌 (Zn²⁺ 결합 · 리간드 교환 · 탈용매화 · ESP · 폴리요오드 흡착 · 투과 · 분광 · MD). 이 태그가 붙은 slug 는 INDEX.md · INDEX_DEM.md 가 아니라 INDEX_ZN.md (build_index.py 생성) 와 comparison_vs_ours_Zn.md 에만 실린다. 허브 = kb/projects/zn_battery_mof808_paa_track_2026_12_21.md."
     }
   },
   "_primer": {
