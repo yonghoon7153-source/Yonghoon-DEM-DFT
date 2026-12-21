@@ -1007,6 +1007,13 @@ body[data-market="re"] .desk-tab.active {
   border-color: var(--re-layer-reg-border);
   box-shadow: inset 0 0 0 1px var(--re-layer-reg-border), 0 1px 4px rgba(0, 0, 0, .12);
 }
+/* P2-01 (Round 5): 활성 레이어 4종(0,3,0)을 상회하는 명시도(0,4,0)로 이중 포커스 링 보존! */
+.re-layer-pill[aria-pressed="true"]:focus-visible,
+.re-layer-pill[data-re-layer][aria-pressed="true"]:focus-visible {
+  outline: 2.5px solid var(--re-focus-ring-outer);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--re-focus-ring-inner), 0 0 0 4.5px var(--re-focus-ring-outer);
+}
 .re-layer-ico { font-size: 13px; line-height: 1; }
 
 /* 비겹침 하단 범례 + 단일 클릭 방향 이동(WCAG 2.5.7) + 줌 바 */
@@ -1112,6 +1119,7 @@ body[data-market="re"] .desk-tab.active {
   padding: 9px 12px;
   font-size: var(--fs-xs);
   min-width: 185px;
+  max-width: min(260px, calc(100% - 12px));
 }
 .re-map-tooltip[hidden] { display: none; }
 

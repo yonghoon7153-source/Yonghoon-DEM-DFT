@@ -2710,6 +2710,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const gangnamPath = e1.svg.querySelector('path[data-kb="1168000000"]');
       gangnamPath.dispatch("mouseenter", { clientX: 400, clientY: 300 });
       const tipShownHover = !e1.tip.hidden;
+      const tipLeftInit = e1.tip.style.left, tipTopInit = e1.tip.style.top;
+      gangnamPath.dispatch("mousemove", { clientX: 420, clientY: 315 });
+      const tipStationaryOnMove = (e1.tip.style.left === tipLeftInit && e1.tip.style.top === tipTopInit);
       gangnamPath.dispatch("mouseleave");
       e1.tip.dispatch("mouseenter");
       await new Promise(r => setTimeout(r, 210));
@@ -2718,6 +2721,12 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const tipDismissedEsc = e1.tip.hidden;
       gangnamPath.dispatch("focus");
       const tipShownFocus = !e1.tip.hidden;
+      // P1-02: 포커스가 유지된 상태에서 다른 지역 mouseleave가 지나가도 툴팁 유지!
+      const seochoPath = e1.svg.querySelector('path[data-kb="1165000000"]');
+      seochoPath.dispatch("mouseenter", { clientX: 350, clientY: 340 });
+      seochoPath.dispatch("mouseleave");
+      await new Promise(r => setTimeout(r, 210));
+      const tipKeptWhileFocused = !e1.tip.hidden;
       e1.stage.dispatch("keydown", { key: "Escape" });
 
       // 4) P1-04 + P1-A: ALL 183/183 searched stations on 360px — 0 dot/label collisions, 0 off-screen focus + off-screen active focus migration!
@@ -2830,9 +2839,30 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const khgPin = e1.doc.getElementById("re-drawer-minimap").querySelector(`[data-pin-complex="${khgCx.name}"]`);
       const p2dOk = (kBeforePick >= 4.9 && e1.win.__RE_STATE.mmView.k >= 4.9 && khgPin && khgPin.getAttribute("tabindex") === "0");
 
-      // 6) P2-09 + P2-B + P2-C: 503/emptyObj/missingGu/corruptObj/corruptNull 비캐시 + cache:"reload" + 실제 동 탭 클릭 검증!
+      // P1-01 (Round 5): 360px 노원구 5배 확대 후 상계1동 선택 시 비가시 동 폴리곤에 포커스가 복귀하지 않는지 검증!
+      await e360.win.openReRegionDrawer("1135000000", null, null, null);
+      const mmBoxN = e360.doc.getElementById("re-drawer-minimap");
+      for (let i = 0; i < 6; i++) mmBoxN.querySelector('[aria-label="동 지도 확대"]').dispatch("click");
+      for (let i = 0; i < 7; i++) mmBoxN.querySelector('[aria-label="동 지도 위로 이동"]').dispatch("click");
+      for (let i = 0; i < 2; i++) mmBoxN.querySelector('[aria-label="동 지도 왼쪽으로 이동"]').dispatch("click");
+      const sg1 = mmBoxN.querySelector('[data-admin-dong="상계1동"]');
+      if (sg1) { sg1.focus(); sg1.dispatch("keydown", { key: "Enter" }); }
+      const aeAfterSg1 = e360.doc.activeElement;
+      const p101FocusVisible = Boolean(aeAfterSg1 && aeAfterSg1.getAttribute("tabindex") !== "-1" && aeAfterSg1.getAttribute("aria-hidden") !== "true");
+
+      // P1-02 (Round 5): 360px 광운대역 검색 후 광주시 포커스 시 툴팁이 스테이지(430px) 내부에 엄격 클램핑!
+      e360.si.value = "광운대역"; e360.si.dispatch("input");
+      const kwOpt = e360.sr.querySelector('[role="option"]');
+      if (kwOpt) kwOpt.dispatch("click");
+      const gjPath = e360.svg.querySelector('path[data-kb="4161000000"]');
+      if (gjPath) gjPath.dispatch("focus");
+      const tipTop360 = parseFloat(e360.tip.style.top || "999");
+      const tipLeft360 = parseFloat(e360.tip.style.left || "999");
+      const tipClampedInStage360 = !e360.tip.hidden && tipTop360 >= 6 && (tipTop360 + 118) <= 430 && tipLeft360 >= 6 && (tipLeft360 + 235) <= 334;
+
+      // 6) P2-09 + P2-B + P2-03: 503/emptyObj/missingGu/corruptObj/corruptNull/corruptCoordNull/corruptCoordZero 비캐시 + cache:"reload" + 실제 동 탭 클릭 검증!
       const p209Ok = {};
-      for (const mode of ["503", "emptyObj", "missingGu", "corruptObj", "corruptNull"]) {
+      for (const mode of ["503", "emptyObj", "missingGu", "corruptObj", "corruptNull", "corruptCoordNull", "corruptCoordEmpty", "corruptCoordFalse"]) {
         let calls = 0, sawReload = false;
         const em = runEnv({
           fetch: async (u, init) => {
@@ -2844,6 +2874,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
               if (mode === "emptyObj") return { ok: true, status: 200, json: async () => ({ by_gu: {} }) };
               if (mode === "corruptObj") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{}] } }) };
               if (mode === "corruptNull") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [null] } }) };
+              if (mode === "corruptCoordNull") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[null, 37.5], [127.03, 37.5], [127.04, 37.51]]] }] } }) };
+              if (mode === "corruptCoordEmpty") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[["", 37.5], [127.03, 37.5], [127.04, 37.51]]] }] } }) };
+              if (mode === "corruptCoordFalse") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[false, 37.5], [127.03, 37.5], [127.04, 37.51]]] }] } }) };
               return { ok: true, status: 200, json: async () => ({ by_gu: { "1111000000": [{ name: "사직동", polys: [] }] } }) };
             }
             return { ok: true, status: 200, json: async () => seoulDongs };
@@ -2987,6 +3020,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const tbody = mkEl("tbody", "re-screener-tbody");
         const countEl = mkEl("span", "re-screener-count");
         const tableEl = mkEl("table", "re-screener-table");
+        const sortEl = mkEl("select", "re-f-sort"); sortEl.value = "wow_desc";
         const thead = mkEl("thead");
         const sortBtns = ["price", "jr", "gap", "wow", "y1", "gbd"].map(col => {
           const th = mkEl("th"), b = mkEl("button");
@@ -2994,14 +3028,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           th.appendChild(b); thead.appendChild(th); return b;
         });
         tableEl.appendChild(thead); tableEl.appendChild(tbody);
-        const byId = { "re-screener-tbody": tbody, "re-screener-count": countEl, "re-screener-table": tableEl };
+        const byId = { "re-screener-tbody": tbody, "re-screener-count": countEl, "re-screener-table": tableEl, "re-f-sort": sortEl };
         const sDoc = {
-          readyState: "complete", body: mkEl("body"),
+          readyState: "complete", body: mkEl("body"), activeElement: null,
           getElementById: id => byId[id] || null,
           querySelector: s => (s === "#re-screener-tbody" ? tbody : null),
           querySelectorAll: () => [],
           addEventListener(){},
         };
+        sortBtns.forEach(b => { b.focus = () => { sDoc.activeElement = b; }; });
+        sortEl.focus = () => { sDoc.activeElement = sortEl; };
         sDoc.body.setAttribute("data-static-build", "1");
         tbody.closest = (s) => (s === "table" ? tableEl : null);
         const sWin = {
@@ -3021,21 +3057,25 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const mob640 = sortBtns.every(b => b.getAttribute("tabindex") === "-1");
         sWin.innerWidth = 641; (sWinL.get("resize") || []).forEach(f => f());
         const desk641 = sortBtns.every(b => b.getAttribute("tabindex") === null);
+        // P1-03 (Round 5): 641px에서 정렬 버튼에 포커스를 둔 채 640px로 축소하면 즉시 #re-f-sort로 포커스 이전!
+        sortBtns[0].focus();
+        sWin.innerWidth = 640; (sWinL.get("resize") || []).forEach(f => f());
+        const focusMigratedOnResize = sDoc.activeElement === sortEl && sortBtns[0].getAttribute("tabindex") === "-1";
         sWin.innerWidth = 1366; (sWinL.get("resize") || []).forEach(f => f());
         const desk1366 = sortBtns.every(b => b.getAttribute("tabindex") === null);
         const ariaMatches = Array.from(tbody.innerHTML.matchAll(/class="re-scr-open-btn"[^>]*aria-label="([^"]+)"/g)).map(m => m[1]);
         const all67HaveReg = ariaMatches.length === 67 && ariaMatches.every(a => /(규제|부분규제|비규제)/.test(a));
-        return { n01Ok: mob360 && mob640 && desk641 && desk1366, all67HaveReg };
+        return { n01Ok: mob360 && mob640 && desk641 && desk1366 && focusMigratedOnResize, all67HaveReg };
       })();
 
       console.log(JSON.stringify({
         initCounts, retryCounts,
         totalUniqueNames: allNames.size, exact579Ok,
         danglingAfterZzzz, imeBlocked,
-        mainPanBtnMoved, tipShownHover, tipPersistedOnTipHover, tipDismissedEsc, tipShownFocus,
+        mainPanBtnMoved, tipShownHover, tipStationaryOnMove, tipPersistedOnTipHover, tipDismissedEsc, tipShownFocus, tipKeptWhileFocused, tipClampedInStage360,
         stTotal: stationsAll.length, stShown, stDotHits, brDotHits, offTab360, exclTab360, offscreenFocusMigrated,
         cxTotal, cxSvgOk, cxSelOk, cxLblHits, cxPinHits,
-        mmArrowMoved, mmPanBtnMoved, p2dOk,
+        mmArrowMoved, mmPanBtnMoved, p2dOk, p101FocusVisible,
         p209Ok, p214Ok,
         lbTabOk, lbScrollOk, lbZoomOk, lbEscOk,
         n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg,
@@ -3051,15 +3091,32 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["danglingAfterZzzz"] is None
     assert res["imeBlocked"] is True
     assert res["mainPanBtnMoved"] is True
-    assert res["tipShownHover"] is True and res["tipPersistedOnTipHover"] is True and res["tipDismissedEsc"] is True and res["tipShownFocus"] is True
+    assert (
+        res["tipShownHover"] is True
+        and res["tipStationaryOnMove"] is True
+        and res["tipPersistedOnTipHover"] is True
+        and res["tipDismissedEsc"] is True
+        and res["tipShownFocus"] is True
+        and res["tipKeptWhileFocused"] is True
+        and res["tipClampedInStage360"] is True
+    )
     assert res["stTotal"] == 183 and res["stShown"] == 183
     assert res["stDotHits"] == 0 and res["brDotHits"] == 0
     assert res["offTab360"] == 0 and res["exclTab360"] == 0
     assert res["offscreenFocusMigrated"] is True
     assert res["cxTotal"] == 212 and res["cxSvgOk"] == 212 and res["cxSelOk"] == 212
     assert res["cxLblHits"] == 0 and res["cxPinHits"] == 0
-    assert res["mmArrowMoved"] is True and res["mmPanBtnMoved"] is True and res["p2dOk"] is True
-    assert res["p209Ok"] == {"503": True, "emptyObj": True, "missingGu": True, "corruptObj": True, "corruptNull": True}
+    assert res["mmArrowMoved"] is True and res["mmPanBtnMoved"] is True and res["p2dOk"] is True and res["p101FocusVisible"] is True
+    assert res["p209Ok"] == {
+        "503": True,
+        "emptyObj": True,
+        "missingGu": True,
+        "corruptObj": True,
+        "corruptNull": True,
+        "corruptCoordNull": True,
+        "corruptCoordEmpty": True,
+        "corruptCoordFalse": True,
+    }
     assert res["p214Ok"] == {"indexFirst": True, "detailFirst": True}
     assert res["lbTabOk"] is True and res["lbScrollOk"] is True and res["lbZoomOk"] is True and res["lbEscOk"] is True
     assert res["n01Ok"] is True and res["n04All67Ok"] is True

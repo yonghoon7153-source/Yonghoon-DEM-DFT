@@ -321,12 +321,12 @@
     return out;
   }
 
-  /** P1-03 + P2-A: 전체 글리프 폭 + 개별 글자별 좌·중·우 표본점 + 경계 안전 여백이 자기 폴리곤 내부에 엄격히 포함되는지 검사 */
+  /** P1-03 + P2-A + P2-02: 글자 상·중·하 3단 전체에 걸쳐 개별 글리프 외곽과 경계 여백을 엄격 검증 (잉크 경계 이탈 0건!) */
   function rectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys, txt, zoomK) {
     if (!polys || !polys.length) return true;
-    const minClear = Math.max(1.2 / Math.max(0.5, zoomK || 1), fsWorld * 0.10);
+    const minClear = Math.max(1.5 / Math.max(0.5, zoomK || 1), fsWorld * 0.14);
     const minClearSq = minClear * minClear;
-    const ys = [wyBaseline - fsWorld * 0.90, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.16];
+    const ys = [wyBaseline - fsWorld * 0.94, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.18];
     const halfW = wWorld * 0.54;
     const xs = [
       wx - halfW,
@@ -340,37 +340,38 @@
     for (let yi = 0; yi < ys.length; yi++) {
       for (let xi = 0; xi < xs.length; xi++) {
         if (!pipPolys(xs[xi], ys[yi], polys)) return false;
+        if (minEdgeDistSq(xs[xi], ys[yi], polys) < minClearSq) return false;
       }
     }
     if (txt) {
       const chars = Array.from(String(txt));
       const advs = chars.map((ch) => {
         const c = ch.charCodeAt(0);
-        return c > 0x2e80 ? fsWorld * 1.04 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.68;
+        return c > 0x2e80 ? fsWorld * 1.08 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.70;
       });
       let totW = 0;
       for (let i = 0; i < advs.length; i++) totW += advs[i];
       let curX = wx - totW / 2;
-      const midY = wyBaseline - fsWorld * 0.44;
       for (let i = 0; i < chars.length; i++) {
         const cw = advs[i];
         const ch = chars[i];
-        const leftX = curX + cw * 0.04;
+        const leftX = curX + cw * 0.02;
         const midX = curX + cw * 0.5;
-        const rightX = curX + cw * 0.96;
+        const rightX = curX + cw * 0.98;
         curX += cw;
         if (!ch.trim()) continue;
         for (let yi = 0; yi < ys.length; yi++) {
-          if (!pipPolys(leftX, ys[yi], polys) || !pipPolys(midX, ys[yi], polys) || !pipPolys(rightX, ys[yi], polys)) {
+          const y = ys[yi];
+          if (!pipPolys(leftX, y, polys) || !pipPolys(midX, y, polys) || !pipPolys(rightX, y, polys)) {
             return false;
           }
-        }
-        if (
-          minEdgeDistSq(leftX, midY, polys) < minClearSq ||
-          minEdgeDistSq(midX, midY, polys) < minClearSq ||
-          minEdgeDistSq(rightX, midY, polys) < minClearSq
-        ) {
-          return false;
+          if (
+            minEdgeDistSq(leftX, y, polys) < minClearSq ||
+            minEdgeDistSq(midX, y, polys) < minClearSq ||
+            minEdgeDistSq(rightX, y, polys) < minClearSq
+          ) {
+            return false;
+          }
         }
       }
     }
@@ -418,32 +419,37 @@
     return out;
   }
 
-  function clippedRingArea(ring, r) {
-    if (!ring || ring.length < 3) return 0;
+  function clippedRingPoints(ring, r) {
+    if (!ring || ring.length < 3) return [];
     let pts = ring;
     if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) {
       pts = pts.slice(0, -1);
     }
-    if (pts.length < 3) return 0;
+    if (pts.length < 3) return [];
     pts = clipRingAgainstEdge(pts, (p) => p[0] >= r.minX, (a, b) => {
       const t = (r.minX - a[0]) / (b[0] - a[0] || 1e-18);
       return [r.minX, a[1] + t * (b[1] - a[1])];
     });
-    if (pts.length < 3) return 0;
+    if (pts.length < 3) return [];
     pts = clipRingAgainstEdge(pts, (p) => p[0] <= r.maxX, (a, b) => {
       const t = (r.maxX - a[0]) / (b[0] - a[0] || 1e-18);
       return [r.maxX, a[1] + t * (b[1] - a[1])];
     });
-    if (pts.length < 3) return 0;
+    if (pts.length < 3) return [];
     pts = clipRingAgainstEdge(pts, (p) => p[1] >= r.minY, (a, b) => {
       const t = (r.minY - a[1]) / (b[1] - a[1] || 1e-18);
       return [a[0] + t * (b[0] - a[0]), r.minY];
     });
-    if (pts.length < 3) return 0;
+    if (pts.length < 3) return [];
     pts = clipRingAgainstEdge(pts, (p) => p[1] <= r.maxY, (a, b) => {
       const t = (r.maxY - a[1]) / (b[1] - a[1] || 1e-18);
       return [a[0] + t * (b[0] - a[0]), r.maxY];
     });
+    return pts.length >= 3 ? pts : [];
+  }
+
+  function clippedRingArea(ring, r) {
+    const pts = clippedRingPoints(ring, r);
     if (pts.length < 3) return 0;
     let area2 = 0;
     for (let i = 0; i < pts.length; i++) {
@@ -451,6 +457,32 @@
       area2 += pts[i][0] * nxt[1] - nxt[0] * pts[i][1];
     }
     return Math.abs(area2) * 0.5;
+  }
+
+  function clippedPolysCentroid(polys, r) {
+    let bestPts = null;
+    let bestArea = 0;
+    for (let pi = 0; pi < (polys || []).length; pi++) {
+      const pts = clippedRingPoints(polys[pi], r);
+      if (pts.length < 3) continue;
+      let a2 = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const nxt = pts[(i + 1) % pts.length];
+        a2 += pts[i][0] * nxt[1] - nxt[0] * pts[i][1];
+      }
+      const area = Math.abs(a2) * 0.5;
+      if (area > bestArea) {
+        bestArea = area;
+        bestPts = pts;
+      }
+    }
+    if (!bestPts) return null;
+    let sx = 0, sy = 0;
+    for (let i = 0; i < bestPts.length; i++) {
+      sx += bestPts[i][0];
+      sy += bestPts[i][1];
+    }
+    return [sx / bestPts.length, sy / bestPts.length];
   }
 
   function polysIntersectRect(polys, bbox, r) {
@@ -1768,7 +1800,19 @@
         if (!Array.isArray(ring) || ring.length < 3) return false;
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
-          if (!Array.isArray(pt) || pt.length < 2 || !Number.isFinite(Number(pt[0])) || !Number.isFinite(Number(pt[1]))) {
+          // P2-03: null/""/false/[]의 Number()=0 강제 변환 차단 — 순수 유한 number + 한반도 좌표 범위 엄격 검증!
+          if (
+            !Array.isArray(pt) ||
+            pt.length < 2 ||
+            typeof pt[0] !== "number" ||
+            typeof pt[1] !== "number" ||
+            !Number.isFinite(pt[0]) ||
+            !Number.isFinite(pt[1]) ||
+            pt[0] < 124 ||
+            pt[0] > 132 ||
+            pt[1] < 33 ||
+            pt[1] > 40
+          ) {
             return false;
           }
         }
@@ -2085,45 +2129,46 @@
 
     function mmRectInsidePolys(wx, wyBaseline, wWorld, fsWorld, polys, txt, zoomK) {
       if (!polys || !polys.length) return true;
-      const minClear = Math.max(1.2 / Math.max(0.5, zoomK || 1), fsWorld * 0.10);
+      const minClear = Math.max(1.5 / Math.max(0.5, zoomK || 1), fsWorld * 0.14);
       const minClearSq = minClear * minClear;
       const halfW = wWorld * 0.54;
       const xs = [wx - halfW, wx - halfW * 0.66, wx - halfW * 0.33, wx, wx + halfW * 0.33, wx + halfW * 0.66, wx + halfW];
-      const ys = [wyBaseline - fsWorld * 0.90, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.16];
+      const ys = [wyBaseline - fsWorld * 0.94, wyBaseline - fsWorld * 0.44, wyBaseline + fsWorld * 0.18];
       for (let yi = 0; yi < ys.length; yi++) {
         for (let xi = 0; xi < xs.length; xi++) {
           if (!svgPipPolys(xs[xi], ys[yi], polys)) return false;
+          if (mmEdgeDistSq(xs[xi], ys[yi], polys) < minClearSq) return false;
         }
       }
       if (txt) {
         const chars = Array.from(String(txt));
         const advs = chars.map((ch) => {
           const c = ch.charCodeAt(0);
-          return c > 0x2e80 ? fsWorld * 1.04 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.68;
+          return c > 0x2e80 ? fsWorld * 1.08 : ch === " " ? fsWorld * 0.32 : fsWorld * 0.70;
         });
         let totW = 0;
         for (let i = 0; i < advs.length; i++) totW += advs[i];
         let curX = wx - totW / 2;
-        const midY = wyBaseline - fsWorld * 0.44;
         for (let i = 0; i < chars.length; i++) {
           const cw = advs[i];
           const ch = chars[i];
-          const leftX = curX + cw * 0.04;
+          const leftX = curX + cw * 0.02;
           const midX = curX + cw * 0.5;
-          const rightX = curX + cw * 0.96;
+          const rightX = curX + cw * 0.98;
           curX += cw;
           if (!ch.trim()) continue;
           for (let yi = 0; yi < ys.length; yi++) {
-            if (!svgPipPolys(leftX, ys[yi], polys) || !svgPipPolys(midX, ys[yi], polys) || !svgPipPolys(rightX, ys[yi], polys)) {
+            const y = ys[yi];
+            if (!svgPipPolys(leftX, y, polys) || !svgPipPolys(midX, y, polys) || !svgPipPolys(rightX, y, polys)) {
               return false;
             }
-          }
-          if (
-            mmEdgeDistSq(leftX, midY, polys) < minClearSq ||
-            mmEdgeDistSq(midX, midY, polys) < minClearSq ||
-            mmEdgeDistSq(rightX, midY, polys) < minClearSq
-          ) {
-            return false;
+            if (
+              mmEdgeDistSq(leftX, y, polys) < minClearSq ||
+              mmEdgeDistSq(midX, y, polys) < minClearSq ||
+              mmEdgeDistSq(rightX, y, polys) < minClearSq
+            ) {
+              return false;
+            }
           }
         }
       }
@@ -3305,11 +3350,20 @@
     const cardsBox = document.getElementById("re-drawer-complex-cards");
     if (cardsBox) renderDongComplexCards(cardsBox, detail, seoulDongPolys, dongName, complexName, Boolean(scrollToCard));
 
-    // P1-10: DOM 갱신 직후 선택한 핀·카드·동 폴리곤·동 탭으로 키보드 포커스 복원! (Node 합성 DOM 포함 CSS.escape 폴백 안전)
+    // P1-10 + P1-01 (WCAG 2.4.11): DOM 갱신 직후 가시성(tabindex!=" -1" & aria-hidden!="true")을 확인해 비가시 요소 복귀 원천 차단!
     if (focusTarget) {
       const cssEsc = (s) => (typeof CSS !== "undefined" && typeof CSS.escape === "function"
         ? CSS.escape(String(s))
         : String(s).replace(/["\\]/g, "\\$&"));
+      const isVisibleFocusable = (el) => {
+        if (!el || typeof el.focus !== "function") return false;
+        if (el.isConnected === false) return false;
+        if (typeof el.getAttribute === "function") {
+          if (el.getAttribute("aria-hidden") === "true") return false;
+          if (el.getAttribute("tabindex") === "-1") return false;
+        }
+        return true;
+      };
       let restoreEl = null;
       if (focusTarget.type === "pin" && mmBox && focusTarget.name) {
         restoreEl = mmBox.querySelector(`[data-pin-complex="${cssEsc(focusTarget.name)}"]`);
@@ -3320,10 +3374,24 @@
       } else if (focusTarget.type === "dongTab" && tabsBox) {
         restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(focusTarget.name || "")}"]`);
       }
-      if (!restoreEl && cardsBox && complexName) {
+      if (!isVisibleFocusable(restoreEl) && cardsBox && complexName) {
         restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(complexName)}"] .re-complex-pick-btn`);
       }
-      if (restoreEl && typeof restoreEl.focus === "function") {
+      if (!isVisibleFocusable(restoreEl) && mmBox) {
+        // 자동 팬으로 동 폴리곤이 화면 밖으로 밀린 경우 가시화된 대표 단지 핀 → 동 탭 → 미니맵 컨테이너 순으로 안전 이전!
+        const visPins = Array.from(mmBox.querySelectorAll('[data-pin-complex][tabindex="0"]'));
+        const dongPin = dongName
+          ? visPins.find((el) => (el.getAttribute("aria-label") || "").includes(`(${dongName},`))
+          : null;
+        restoreEl = dongPin || visPins[0] || null;
+      }
+      if (!isVisibleFocusable(restoreEl) && tabsBox && dongName) {
+        restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(dongName)}"]`);
+      }
+      if (!isVisibleFocusable(restoreEl) && mmBox) {
+        restoreEl = mmBox;
+      }
+      if (isVisibleFocusable(restoreEl)) {
         try { restoreEl.focus(); } catch (_) {}
       }
     }
@@ -3925,8 +3993,11 @@
       gWash.appendChild(wg);
     });
 
-    // P1-E (WCAG 1.4.13): 호버 유지(pointer-events:auto + 지연 숨김)·키보드 포커스 표시·Escape 즉시 해제!
+    // P1-E + P1-02 (WCAG 1.4.13): 호버 고정(포인터 도주 금지)·호버/포커스 독립 상태 유지·실측 크기 스테이지 내부 엄격 클램핑·Escape 즉시 해제!
     let tipHideTimer = null;
+    let tipHoverRegionKb = null;
+    let tipHoverPopup = false;
+    let tipFocusRegionKb = null;
     const cancelTipHide = () => {
       if (tipHideTimer) {
         clearTimeout(tipHideTimer);
@@ -3935,24 +4006,40 @@
     };
     const hideTipImmediate = () => {
       cancelTipHide();
+      tipHoverRegionKb = null;
+      tipHoverPopup = false;
+      tipFocusRegionKb = null;
       if (tooltip) tooltip.hidden = true;
     };
     const scheduleTipHide = () => {
       cancelTipHide();
       tipHideTimer = setTimeout(() => {
-        if (tooltip) tooltip.hidden = true;
         tipHideTimer = null;
+        if (tipHoverPopup || tipHoverRegionKb) return;
+        if (tipFocusRegionKb) {
+          showTipForRegion(tipFocusRegionKb, null);
+          return;
+        }
+        if (tooltip) tooltip.hidden = true;
       }, 180);
     };
     const positionTipAtClient = (clientX, clientY) => {
       if (!tooltip || !stage) return;
       const rect = stage.getBoundingClientRect();
-      let lx = clientX - rect.left + 16;
-      let ly = clientY - rect.top + 14;
-      if (lx + 235 > rect.width) lx = Math.max(8, clientX - rect.left - 240);
-      if (ly + 112 > rect.height) ly = Math.max(8, clientY - rect.top - 118);
-      tooltip.style.left = Math.max(6, lx) + "px";
-      tooltip.style.top = Math.max(6, ly) + "px";
+      const measuredW = tooltip.offsetWidth || 0;
+      const measuredH = tooltip.offsetHeight || 0;
+      const maxTipW = Math.max(120, rect.width - 12);
+      const maxTipH = Math.max(80, rect.height - 12);
+      const tipW = Math.min(maxTipW, measuredW > 0 ? measuredW : 235);
+      const tipH = Math.min(maxTipH, measuredH > 0 ? measuredH : 118);
+      const maxLx = Math.max(6, rect.width - tipW - 6);
+      const maxLy = Math.max(6, rect.height - tipH - 6);
+      let lx = clientX - rect.left + 8;
+      let ly = clientY - rect.top + 8;
+      if (lx > maxLx) lx = clientX - rect.left - tipW - 8;
+      if (ly > maxLy) ly = clientY - rect.top - tipH - 8;
+      tooltip.style.left = Math.max(6, Math.min(maxLx, lx)).toFixed(2) + "px";
+      tooltip.style.top = Math.max(6, Math.min(maxLy, ly)).toFixed(2) + "px";
     };
     const showTipForRegion = (kbCode, clientPt) => {
       const liveReg = state.regionsByCode[kbCode];
@@ -3972,11 +4059,20 @@
       if (clientPt) {
         positionTipAtClient(clientPt[0], clientPt[1]);
       } else if (stage && state.regionSvgGeom && state.regionSvgGeom[kbCode]) {
-        const anc = state.regionSvgGeom[kbCode].anchor;
+        const geom = state.regionSvgGeom[kbCode];
         const rect = stage.getBoundingClientRect();
         const rK = Number(state.k.toFixed(3));
         const rTx = Number(state.tx.toFixed(2));
         const rTy = Number(state.ty.toFixed(2));
+        const visRect = getVisibleViewBoxRect(svg, STAGE_W, STAGE_H);
+        const wVis = {
+          minX: (visRect.minX - rTx) / rK,
+          maxX: (visRect.maxX - rTx) / rK,
+          minY: (visRect.minY - rTy) / rK,
+          maxY: (visRect.maxY - rTy) / rK,
+        };
+        const visCen = clippedPolysCentroid(geom.polys, wVis);
+        const anc = visCen || geom.anchor;
         const sx = anc[0] * rK + rTx;
         const sy = anc[1] * rK + rTy;
         const s = Math.min(rect.width / STAGE_W, rect.height / STAGE_H);
@@ -3985,8 +4081,8 @@
         positionTipAtClient(rect.left + offX + sx * s, rect.top + offY + sy * s);
       }
     };
-    const onTipEnter = () => cancelTipHide();
-    const onTipLeave = () => scheduleTipHide();
+    const onTipEnter = () => { tipHoverPopup = true; cancelTipHide(); };
+    const onTipLeave = () => { tipHoverPopup = false; scheduleTipHide(); };
     const onDocTipEsc = (ev) => {
       if (ev.key === "Escape" && tooltip && !tooltip.hidden) {
         hideTipImmediate();
@@ -4024,15 +4120,21 @@
         "aria-label": `${r.name} 상세 보기`,
       });
       p.addEventListener("mouseenter", (ev) => {
+        tipHoverRegionKb = r.kb_code;
         showTipForRegion(r.kb_code, ev && Number.isFinite(ev.clientX) ? [ev.clientX, ev.clientY] : null);
       });
-      p.addEventListener("mousemove", (ev) => {
-        if (!tooltip || !stage || tooltip.hidden) return;
-        positionTipAtClient(ev.clientX, ev.clientY);
+      p.addEventListener("mouseleave", () => {
+        if (tipHoverRegionKb === r.kb_code) tipHoverRegionKb = null;
+        scheduleTipHide();
       });
-      p.addEventListener("mouseleave", () => scheduleTipHide());
-      p.addEventListener("focus", () => showTipForRegion(r.kb_code, null));
-      p.addEventListener("blur", () => scheduleTipHide());
+      p.addEventListener("focus", () => {
+        tipFocusRegionKb = r.kb_code;
+        showTipForRegion(r.kb_code, null);
+      });
+      p.addEventListener("blur", () => {
+        if (tipFocusRegionKb === r.kb_code) tipFocusRegionKb = null;
+        scheduleTipHide();
+      });
       p.addEventListener("click", (ev) => {
         if (svg.getAttribute("data-dragging") === "1") return;
         ev.stopPropagation();

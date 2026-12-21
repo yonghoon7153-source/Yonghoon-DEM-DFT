@@ -578,14 +578,27 @@
       });
     };
 
-    // N-01 (WCAG 2.4.7): 모바일(<=640px)에서 시각 숨김된 thead 정렬 버튼이 키보드 Tab 순서에 남지 않도록 제외!
+    // N-01 + P1-03 (WCAG 2.4.7): 모바일(<=640px)에서 숨겨진 thead 정렬 버튼 Tab 제외 + 리사이즈 시 활성 포커스를 가시 정렬 드롭다운으로 안전 이전!
     const syncMobileSortTabOrder = () => {
       if (!tableEl) return;
       const isMob = (typeof window !== "undefined" && Number(window.innerWidth || 1280) <= 640);
+      let focusedHiddenSort = false;
       tableEl.querySelectorAll("thead [data-sort-col]").forEach((btn) => {
-        if (isMob) btn.setAttribute("tabindex", "-1");
-        else btn.removeAttribute("tabindex");
+        if (isMob) {
+          if (typeof document !== "undefined" && document.activeElement === btn) {
+            focusedHiddenSort = true;
+          }
+          btn.setAttribute("tabindex", "-1");
+        } else {
+          btn.removeAttribute("tabindex");
+        }
       });
+      if (focusedHiddenSort) {
+        const safeTarget = sortEl || qEl || sidoEl || document.getElementById("re-scr-reset");
+        if (safeTarget && typeof safeTarget.focus === "function") {
+          try { safeTarget.focus({ preventScroll: true }); } catch (_) { try { safeTarget.focus(); } catch (__) {} }
+        }
+      }
     };
     syncMobileSortTabOrder();
     window.addEventListener("resize", syncMobileSortTabOrder);
