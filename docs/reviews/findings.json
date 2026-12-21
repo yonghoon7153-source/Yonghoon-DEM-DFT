@@ -28277,145 +28277,236 @@
   {
    "id": "R04VC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "정착 판정의 부호와 창 — 같은 압력 이력 (양 끝 1 · 중간 1.005 · 0.995) 이 양 끝 차이 기준이면 GO · 범위 기준 (0.1 % 미만) 이면 미정착 · 인장 양의 비리얼을 그대로 분모로 쓰면 −0.01 도 통과",
-   "note": "판정문 §B R04V3-101 · 교체 문장 = 압축 양의 판압 p = −σ_zz,virial > 0 · 같은 연속 10⁴ 걸음의 (최대−최소)/평균 < 10⁻³ · 판압 ↔ 비리얼 · 창은 결과 전에 비준 · 앞 단계 미정착 뒤 3.0 단독값 자격 명시 · agy 같은 부류 = REQ04P-V3-P1-01 (G-S4-1 음수 분모) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-101 · 교체 문장 = 압축 양의 판압 p = −σ_zz,virial > 0 · 같은 연속 10⁴ 걸음의 (최대−최소)/평균 < 10⁻³ · 판압 ↔ 비리얼 · 창은 결과 전에 비준 · 앞 단계 미정착 뒤 3.0 단독값 자격 명시 · agy 같은 부류 = REQ04P-V3-P1-01 (G-S4-1 음수 분모) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-102 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "힘 자격 시험이 탄성력의 부호를 구별하지 못함 — 기준 길이에서 힘을 반대로 읽는 판독기도 engpot = 0 · 세 W 동일 부호 오류 대조도 통과 · 감쇠 포함 여부만 적어서는 탄성 성분을 확인하지 못함",
-   "note": "판정문 §B R04V3-102 · 교체 문장 = 주기 경계를 가로지르는 비영 인장 · 압축과 상대속도만 다른 짝에서 인장 양의 k_r(r−r₀) 와 부호 · 크기 대조 · 감쇠 제거 확인값만 · 둘 다 실패 = N/A · G-S4-6 의 제외 수 기록이 G-S4-2 출처 실패를 구제하지 않음 · [미확인] 실제 바이너리 오류 여부 · agy 같은 부류 = REQ04P-V3-P1-05 (부호 · 비감쇠 · 재구성 정확도 시험 부재) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-102 · 교체 문장 = 주기 경계를 가로지르는 비영 인장 · 압축과 상대속도만 다른 짝에서 인장 양의 k_r(r−r₀) 와 부호 · 크기 대조 · 감쇠 제거 확인값만 · 둘 다 실패 = N/A · G-S4-6 의 제외 수 기록이 G-S4-2 출처 실패를 구제하지 않음 · [미확인] 실제 바이너리 오류 여부 · agy 같은 부류 = REQ04P-V3-P1-05 (부호 · 비감쇠 · 재구성 정확도 시험 부재) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-103 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "사건으로 확정한 0.5 통과 누락 — 진입 때 B = 0.4 인 쌍이 다음 덤프 전에 B ≥ 1 로 삭제되면 정기 덤프만 세어 n_cross_B05 = 0 < n_cross_B1 = 1",
-   "note": "판정문 §B R04V3-103 · 교체 문장 = 진입 생존 ID 중 진입 · 정기 · 유지 끝 B ≥ 0.5 집합과 구간 파단 ID 의 합집합을 관측 하한으로 · 진입 기초과와 신규는 배타 · 분모 · 구간 파단 · S3 이후 누적 파단 병기 · 비파단 순간 초과의 불가피한 결측 (X5) 과 구별 · agy 이웃 = P1-02 (n_break_S4 생존 편향) · P2 (100 걸음 앨리어싱) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-103 · 교체 문장 = 진입 생존 ID 중 진입 · 정기 · 유지 끝 B ≥ 0.5 집합과 구간 파단 ID 의 합집합을 관측 하한으로 · 진입 기초과와 신규는 배타 · 분모 · 구간 파단 · S3 이후 누적 파단 병기 · 비파단 순간 초과의 불가피한 결측 (X5) 과 구별 · agy 이웃 = P1-02 (n_break_S4 생존 편향) · P2 (100 걸음 앨리어싱) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-104 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "하위 꼬리 분위 추정법과 강도 모집단 미정 — 같은 두 값 (2 · 102) 에서 경험분포 역함수 2 · 선형 보간 3 · (가′) S3 입력표인지 생존표인지 미정 · D1 T_n,max 가 결합마다 다른데 단일 열",
-   "note": "판정문 §B R04V3-104 · 교체 문장 예 = 쌍별 동일 가중 · 오름차순 ceil(np) 번째 · 유효 수 0 = N/A · (가′) = S3 유효 결합 전부 · (가)(나)(다) = 해당 유지 끝 생존 부호별 집합 · D1 T_n,max 도 분포 · 방위 = S3 면 법선 고정 · 0.5 · 0.866 귀속 명시 · agy 같은 부류 = P1-02 (소표본 분위 · n_tension = 0) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-104 · 교체 문장 예 = 쌍별 동일 가중 · 오름차순 ceil(np) 번째 · 유효 수 0 = N/A · (가′) = S3 유효 결합 전부 · (가)(나)(다) = 해당 유지 끝 생존 부호별 집합 · D1 T_n,max 도 분포 · 방위 = S3 면 법선 고정 · 0.5 · 0.866 귀속 명시 · agy 같은 부류 = P1-02 (소표본 분위 · n_tension = 0) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P105",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-105 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "D3 문장과 실제 하중 경로 충돌 — 결합이 끊긴 뒤 MDR 압축 반발이 남으면 공통 틀 ('결합만 하중' · '힘을 못 지는 면') 이 틀린 설명을 강제하거나 G-S4-5 와 충돌",
-   "note": "판정문 §B R04V3-105 · 교체 문장 = D3 는 MDR 접촉과 결합이 함께 하중을 지는 진단 · M 은 결합 성분만 · 미결합 = BPM 결합 부재 (총 접촉력 0 아님) · D3 전용 문구 · ρ 적용 여부 검사 · 대안 = D3 를 넘김에서 빼고 내부 진단으로만 · agy 이웃 = P2 (D3 이중 강성 표지) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-105 · 교체 문장 = D3 는 MDR 접촉과 결합이 함께 하중을 지는 진단 · M 은 결합 성분만 · 미결합 = BPM 결합 부재 (총 접촉력 0 아님) · D3 전용 문구 · ρ 적용 여부 검사 · 대안 = D3 를 넘김에서 빼고 내부 진단으로만 · agy 이웃 = P2 (D3 이중 강성 표지) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P106",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-106 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "법선 일치만으로 보조 여유의 모순이 남음 — 법선 차 0 인데 전단 기록만 0 · 1/2 이면 1/B 강약 비 r → r/3 · 전단 지배 표시 뒤집힘 · 중앙값 분모 후보 [0,0,1] = 0 · ±0.001 부호 바뀜이 차 0.2 % 로 통과",
-   "note": "판정문 §B R04V3-106 · 교체 문장 = 동일 시작 상태 · 쌍 · 반경 · 시간격자 · 이력에서 파단 없는 모든 W 짝의 법선과 전단 · 모멘트 (또는 비례 환산 네 항) 일치 검사 · 법선만 검사하면 나머지 파생 열은 별도 검증 전 넘기지 않음 · 실행본 · 분할 · 짝 ID · 비교 수 · 못 한 이유 · 0 · 빈 집합 · 비유한 · 다른 dt 처분과 공통 분모 봉인 · 부호 변화 수 · agy 같은 부류 = P1-04 (Q7 중앙값 거짓 HOLD · G-S4-4 wcheck_na 통과) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-106 · 교체 문장 = 동일 시작 상태 · 쌍 · 반경 · 시간격자 · 이력에서 파단 없는 모든 W 짝의 법선과 전단 · 모멘트 (또는 비례 환산 네 항) 일치 검사 · 법선만 검사하면 나머지 파생 열은 별도 검증 전 넘기지 않음 · 실행본 · 분할 · 짝 ID · 비교 수 · 못 한 이유 · 0 · 빈 집합 · 비유한 · 다른 dt 처분과 공통 분모 봉인 · 부호 변화 수 · agy 같은 부류 = P1-04 (Q7 중앙값 거짓 HOLD · G-S4-4 wcheck_na 통과) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P107",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-107 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "S6 확인 비의 사건 시점 미정 — 첫 파단 걸음의 삭제 전 1 · 삭제 뒤 0 이면 σ_peak/σ_first = 1 또는 분모 0 · S4 최소 M 의 ID 와 S6 첫 파단 ID 가 같다는 보장 없음",
-   "note": "판정문 §B R04V3-107 · 교체 문장 = S6 첫 파단과 최초 연결 소실 응력은 각각 사건 직전 같은 시점 · 못 얻거나 분모 ≤ 0 · 미도달 = N/A · 두 비는 S6 첫 파단과 후속 판독의 간격만 나타냄 · Codex 만의 지적 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-107 · 교체 문장 = S6 첫 파단과 최초 연결 소실 응력은 각각 사건 직전 같은 시점 · 못 얻거나 분모 ≤ 0 · 미도달 = N/A · 두 비는 S6 첫 파단과 후속 판독의 간격만 나타냄 · Codex 만의 지적 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P108",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-108 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "'최소 행 3' 과 인용한 러너 min_lat_steps = 3 (서로 다른 걸음 3) 의 혼동 — 두 걸음 × 전후 두 행 = 네 행이면 행 기준은 통과 · 러너 기준은 N/A",
-   "note": "판정문 §B R04V3-108 · 교체 문장 = 검사 행은 전후 모두 남기되 문턱 이상인 서로 다른 걸음 < 3 이면 N/A · 행 수 · 걸음 수 따로 기록 · 3 행을 의도했다면 러너와 다른 신규 기준임을 밝히고 비준 · 0.5 MPa 채택과는 별개 · Codex 만의 지적 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B R04V3-108 · 교체 문장 = 검사 행은 전후 모두 남기되 문턱 이상인 서로 다른 걸음 < 3 이면 N/A · 행 수 · 걸음 수 따로 기록 · 3 행을 의도했다면 러너와 다른 신규 기준임을 밝히고 비준 · 0.5 MPa 채택과는 별개 · Codex 만의 지적 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "겹침 · dt 기록 — 접촉마다 두 쪽의 캡 전 최대 기하 겹침과 반경 · S1 속도 기준 (목표압별 · 순간압별) · 10–100 사이와 0 압의 I 적용 · D2 가 결합 없는 S2 의 dt 를 자동 승계하지 않게",
-   "note": "판정문 §B P2 R04V3-201 · 알려진 한계 (비차단) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B P2 R04V3-201 · 알려진 한계 (비차단) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-202 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "에너지 장부 = 같은 구간 총량 (축 · 횡 일 전체 · 회전 포함 ΔK) · 구현 비교는 망 · 시작 상태까지 같을 때만",
-   "note": "판정문 §B P2 R04V3-202 · 회전분 0.03 을 빠뜨리면 잔차 3 % 를 0 처럼 읽는 예 · 알려진 한계 (비차단) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B P2 R04V3-202 · 회전분 0.03 을 빠뜨리면 잔차 3 % 를 0 처럼 읽는 예 · 알려진 한계 (비차단) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-203 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "다시 셀 수 있는 원자료 — σ_zz 만으로는 t_f 복원 불가 (σ_xx 0 · −1 이면 t_f −1/2 · −1) · 행마다 텐서 또는 참조 키 · 네 항과 F_rc · 사건 · 진입 ID · 미결합 세 부류 분자 · 분모 · S6 절단면 참조 집합",
-   "note": "판정문 §B P2 R04V3-203 · 부가 원자료가 이미 담는지 [미확인] · agy 이웃 = P1-05 (S3 기준 덤프 · 상자 경계 · 강성 누락) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B P2 R04V3-203 · 부가 원자료가 이미 담는지 [미확인] · agy 이웃 = P1-05 (S3 기준 덤프 · 상자 경계 · 강성 누락) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-301 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "'회신의 거친 범위 약 10–54 배' 와 '인쇄 m 양 끝 약 9.91–53.46 배' 의 정밀도 구분",
-   "note": "판정문 §B P3 R04V3-301 · agy 같은 부류 = P3 (53.46 → 54 반올림) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B P3 R04V3-301 · agy 같은 부류 = P3 (53.46 → 54 반올림) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "R04VC-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-V3-1221 R04V3-302 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "'쌍 힘 두 번' 이 빠졌다는 문장 — 옛 어림에도 적혀 있음 → '언급은 했으나 실측 반영 정도 미확인' 으로",
-   "note": "판정문 §B P3 R04V3-302 · L430 기계 식별자 삭제는 유지 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md)"
+   "note": "판정문 §B P3 R04V3-302 · L430 기계 식별자 삭제는 유지 · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고)",
+   "claimed_fixed_sha": "8005a515f",
+   "evidence_tests": [
+    "docs/reviews/fixplan_req04p_v4_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v4_changes_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md",
+    "docs/reviews/w_ad_req04_pellet_v6_changes_20261221.md"
+   ]
   },
   {
    "id": "MGN2A-P201",
