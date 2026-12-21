@@ -889,6 +889,7 @@ class TestUlsecSectionCpuBlock(unittest.TestCase):
 
             cases = [
                 ("done_rc_1", marker_set("rc", "1")),
+                ("tool_killed_by_signal", marker_set("rc", "-9")),
                 ("done_missing", lambda: (jobd / "done.txt").unlink()),
                 ("failed_marker_too", lambda: (jobd / "failed.txt").write_text("reason=x\n", encoding="utf-8")),
                 ("ru_maxrss_invalid", marker_set("ru_maxrss_kb", "0")),
