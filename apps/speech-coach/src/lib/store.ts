@@ -66,7 +66,11 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceBrowserFallback: false,
 };
 
+/** 브라우저에 기록을 지우지 말라고 부탁한 마지막 답. record 는 그때 저장한 측정 연습. */
+export interface KeepAnswer { at: string; kept: boolean; app: boolean; record?: string }
+
 export interface AppData {
+  keep?: KeepAnswer;
   prepMemo?: string;
   manualLog?: {date:string; seconds:number; questions:number}[];
   visualReports?: { id: string; date: string; visual: import("./types.ts").VisualSummary }[];

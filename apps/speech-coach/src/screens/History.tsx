@@ -1,6 +1,7 @@
 import { SampleReport } from "../components/FirstSteps.tsx";
 import { VideoLibrary } from "../components/VisualReport.tsx";
 import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
+import KeepRecords from "../components/KeepRecords.tsx";
 import { useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { OPENING_BEATS } from "../lib/relationship.ts";
@@ -15,7 +16,7 @@ import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { cancelSources } from "../lib/drive.ts";
 import { deleteVideo, getClips } from "../lib/videoStore.ts";
 
-export default function History({ app }: { app: AppApi }) {
+export default function History({ app, keep }: { app: AppApi; keep?: boolean }) {
   const { data, go, today, update } = app;
   const [fileMsg, setFileMsg] = useState<{id:string; text:string}|null>(null);
   const [sendMsg, setSendMsg] = useState<string | null>(null);
@@ -127,6 +128,7 @@ export default function History({ app }: { app: AppApi }) {
           onClick={()=>setShowAll(!showAll)}>{showAll?"최근 3개만 보기":"이전 기록 "+(data.sessions.length-3)+"개 더 보기"}</button>}
         {sendMsg&&<p role="status" className="small">{sendMsg}</p>}
       </section>
+      <KeepRecords app={app} saved={total > 0} focus={keep} />
       <details className="card history-panel">
         <summary>영상 파일 분석</summary>
       <VideoLibrary app={app} />

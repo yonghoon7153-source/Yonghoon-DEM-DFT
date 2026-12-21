@@ -63,6 +63,7 @@
 .ledger .btn.ghost { grid-column:2;grid-row:1; }
 .ledger .empty { padding:3px 0; }
 .empty-start { margin-top:12px; width:100%; }
+.keep-records > .btn { margin-block:8px 13px; }
 .history-panel > .card { margin:0; border:0; padding:3px; box-shadow:none; }
 .history-panel > .card > h2:first-child { display:none; }
 .history-panel > summary,.score-sheet > summary { font-family:var(--title); font-size:1.14rem; font-weight:400; }

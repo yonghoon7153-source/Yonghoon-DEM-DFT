@@ -36,7 +36,7 @@ export type Route =
   | { name: "home" }
   | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean; devices?: boolean }
   | { name: "report"; id: string; fresh?: boolean }
-  | { name: "history" }
+  | { name: "history"; keep?: boolean }
   | { name: "tips"; focus?: string }
   | { name: "settings" };
 
@@ -89,7 +89,7 @@ export default function App() {
     const name=route.name==="report"?"history":route.name;
     const hash=route.name==="tips"&&route.focus?"tips/"+route.focus:name;
     if(location.hash && location.hash!=="#"+hash)history.replaceState(null,"","#"+hash);
-    if(route.name==="tips" && route.focus)return;
+    if(route.name==="tips" && route.focus || route.name==="history" && route.keep)return;
     const main=document.querySelector("main");
     main?.scrollTo(0,0);
     const heading=main?.querySelector("h1");
@@ -276,7 +276,7 @@ export default function App() {
         {route.name === "home" && <Home app={api} />}
         {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} devices={route.devices} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}
-        {route.name === "history" && <History app={api} />}
+        {route.name === "history" && <History app={api} keep={route.keep} />}
         {route.name === "tips" && <Tips key={route.focus} focus={route.focus} />}
         {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
         {route.name!=="live" && route.name!=="home" && route.name!=="settings" && <Notices/>}

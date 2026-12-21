@@ -76,6 +76,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
 }
 
 import { relatedTips, unavailable } from "../lib/coachingChoice.ts";
+import { keepText } from "../lib/keepRecords.ts";
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
   const { data, update, go, today, reduced, events, playEvent, eventContext } = app;
@@ -213,6 +214,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.micAvailable && rec.summary.volumeAvailable !== false ? `${rec.summary.speakingSec}초` : "못 잼"} · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
         </p>
         <ReportFiles rec={rec} />
+        {fresh && data.keep?.record === id && <p className="small" role="status">{keepText(data.keep.kept).title}.{" "}
+          <button type="button" className="link" onClick={() => go({ name: "history", keep: true })}>기록 지키기</button></p>}
       </section>
       {rec.findings.length > 0 && (
         <section className="card">

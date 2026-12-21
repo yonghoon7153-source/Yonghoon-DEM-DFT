@@ -11,7 +11,8 @@ import { practiceDays, stageFor } from "../lib/habit.ts";
 import { OUTFIT_LABELS } from "../lib/mascotKeys.ts";
 import { EMOTIONS, type Emotion } from "../lib/types.ts";
 import type { AppApi } from "../App.tsx";
-import { exportJson, load, wipe, type Settings as S, type AppData } from "../lib/store.ts";
+import { load, wipe, type Settings as S, type AppData } from "../lib/store.ts";
+import { BACKUP, saveBackup } from "../lib/keepRecords.ts";
 import DrivePanel from "../components/DrivePanel.tsx";
 import { resetDrive } from "../lib/drive.ts";
 import { clearVideos } from "../lib/videoStore.ts";
@@ -353,13 +354,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       {row("drive",<DrivePanel app={app}/>)}
       {row("backup",<>
         <Caption k="backup"/><Info k="backup"/>
-        <button className="btn small" type="button" onClick={()=>ask({title:"백업을 내려받을까요?",high:true,detail:"기록·대본·설정이 파일로 저장돼요. 원본은 남고 사본은 직접 삭제해야 해요.",action:"내려받기",apply:()=>{
-          const a=document.createElement("a");
-          a.href=URL.createObjectURL(new Blob([exportJson(data)],{type:"application/json"}));
-          a.download="rehearsal-lab-backup.json";
-          a.click();
-          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-        }})}>기록과 설정 내보내기</button>
+        <button className="btn small" type="button" onClick={()=>ask({title:BACKUP.title,high:true,detail:BACKUP.detail,action:BACKUP.action,apply:()=>void saveBackup(data)})}>{BACKUP.button}</button>
       </>)}
       {visible("erase")&&<details key="wipe" className="pref-more pref-critical"><summary>기기 데이터 삭제</summary>
         {row("erase",<>

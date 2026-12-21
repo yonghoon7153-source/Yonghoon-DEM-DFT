@@ -7,6 +7,7 @@ import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 import { dialogueTurn, say, speaksCasually } from "../lib/dialogue.ts";
 import { opened } from "../lib/deviceGates.ts";
+import { keepAfterSave } from "../lib/keepRecords.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (30초에 1번 이하 · 질문 카드 중엔 숨김).
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -427,6 +428,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           : evicted.includes(x.id) ? { ...x, video: undefined } : x),
       }));
     });
+    void keepAfterSave(data, today, update, id);
     go({ name: "report", id, fresh: true });
   };
 
@@ -629,6 +631,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           const days=practiceDays(d.sessions,manualLog);
           return {...d,manualLog,habit:!countsAsPracticeDay(manualSeconds)?d.habit:{...d.habit,lastPracticeDate:today,decayAppliedThrough:today,absenceDecay:0,pendingComeback:false,bestStreak:Math.max(d.habit.bestStreak,currentStreak(days,today))}};
         });
+        void keepAfterSave(data, today, update);
         go({name:"history"});
       }}>수동 기록 저장</button>
       <button className="btn ghost" onClick={() => go({ name: "home" })}>저장하지 않고 홈으로</button>

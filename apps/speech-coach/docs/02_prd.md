@@ -164,6 +164,8 @@
 | 백그라운드 / 다른 앱으로 전환 → 카메라 · 마이크 · 음성 인식 멈춤 | iOS · Android 공통 | `visibilitychange` 로 감지 → 세션 **일시정지** + 경과 시간 멈춤 + 돌아오면 '이어서' 버튼 · 멈춘 구간은 지표에서 뺌 |
 | iOS Safari 음성 인식 (webkitSpeechRecognition) 이 마이크 스트림과 동시에 불안정할 수 있음 · 홈 화면 PWA (standalone) 에서 동작 미확인 | 알려진 제약 (실기기 미검증) | 인식 끊김 → 자동 재시작 (최대 1 초 간격) · 계속 실패하면 '음성 인식 없음' 표기 후 나머지 지표 계속 · 권장 환경 = Android Chrome / 데스크톱 Chrome |
 | 연속 인식이 일정 시간 뒤 스스로 끝남 (Chrome) | 브라우저 동작 | `onend` 에서 재시작 |
+| 브라우저가 기록을 지울 수 있음 (공간 부족 · iOS 는 7 일 넘게 안 연 사이트) | [MDN 저장소 정책](https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) · [WebKit](https://webkit.org/?p=14403) | 기록을 저장하는 버튼에서 `persist()` 요청 (처음 · 홈 화면 앱으로 처음 · 거절 7 일 뒤) → 답을 보고서와 기록 탭 '기록 지키기'에 표시 · JSON 내보내기 · 홈 화면 앱 안내 (`src/lib/keepRecords.ts`) |
+| iPhone 홈 화면 앱은 Safari 와 저장소가 따로 · 받아쓰기가 안 되거나 멈출 수 있음 · 내려받기 화면에서 못 돌아옴 | [WebKit 181849](https://bugs.webkit.org/show_bug.cgi?id=181849) · [321436](https://bugs.webkit.org/show_bug.cgi?id=321436) · [290847](https://bugs.webkit.org/show_bug.cgi?id=290847) (실기기 미검증) | 안내에 그대로 적음 · 내보내기는 공유 창을 먼저 씀 |
 | 발열 · 배터리 | 얼굴 추적 30 fps | 얼굴 추적 10–15 fps 로 제한 · 저사양이면 5 fps |
 | 세로 화면 · 노치 | — | `viewport-fit=cover` + `env(safe-area-inset-*)` · 가로 넘침 0 검사 |
 
@@ -172,7 +174,8 @@
 
 - **모바일 우선**: 360–430 px 폭 기준 · 엄지 영역에 주 버튼 · 터치 목표 ≥ 44 px · 안전 영역 (노치) · 가로 넘침 0.
 - 다크 모드 (시스템 따름). 글자 대비 WCAG AA.
-- 개인정보: 모든 기록 기기 저장 (localStorage). 내보내기 = JSON.
+- 개인정보: 모든 기록 기기 저장 (localStorage). 내보내기 = JSON (설정 · 기록 탭 · 녹음/녹화 제외 · 다시 불러오기는 아직 없음).
+- 홈 화면 그림: `public/icons/*.png` 는 `icon.svg` 를 그대로 뽑은 것. iPhone 용(180)과 maskable(512)은 바깥 테두리를 빼고 노란 바탕을 끝까지 채웠다.
 - 브라우저: 데스크톱 Chrome · Android Chrome 완전 · iOS Safari (음성 인식 부분 지원 — 화면에 표기).
 
 ## 8. P0 에서 안 하는 것
