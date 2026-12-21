@@ -28960,6 +28960,196 @@
    ]
   },
   {
+   "id": "PAFD-01",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§3-2 띠 소속: 상판 위 점 (g<0) 포함 여부 · 경계 ≤/< 가 없어 같은 입력에서 (iii) 충족 ↔ (ii) 충족 · (iii) 분리 불가로 갈린다",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-02",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§4-2 (ii) |ΔS_0.10| ≥ 0.025: AM 점 격자 탓에 같은 강체 기하에서도 띠 안 AM 부피가 12c 0.695배 · 14c 1.140배 — 스캔 24 경우 중 15 경우가 표현만으로 (ii) 신호 [크기 = 추정]",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-03",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§4-2 (iii) ΔS_R0 = 점 구름 차와 무게 함수 차를 섞는다 — SE 만 상판 쪽으로 몰린 입력이 (iii) 충족 (격자 귀속) 으로 나옴 · 교차 분해 rep(p) · geo(v) 필요",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-04",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§3-2 · §3-5 분모 0 (띠 안 점 0) → NaN → (ii) · (iii) 조용히 미충족 → (iv) · 비유한 진단량 = TECH_ERROR 규칙 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-05",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§4-4 칼날: 십진 Δ_mid 정확히 0.0250 이 평균−평균 (판단 불가) ↔ (합−합)/3 (충족) 으로 갈린다 · 저장 자릿수 정수 · Fraction 비교 규칙 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-06",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§3-1 f_mid 행 시각이 12c 0.303/0.606/0.909 ↔ 14c 0.260/0.519/0.779 로 달라 유지 중 표류 ∓0.07 이면 충족 ↔ 판단 불가가 뒤집힌다 · 같은 유지 비율 보간 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-07",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§4-3 (i) 대조가 다른 양 (s101 |ε_end|) — s101 중간 행이 격자 사이 0.028 벌어져도 s202 (i) 가 표지 없이 충족",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-08",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§0-1 정직성: W1H 등록 §5 Δf_AM 사다리 (s101 6c→8c +0.0893 등) 누락 · 본 세션의 12c 영수증 열람 (W1H README L26 · 진행 기록 12-14) 기재 누락",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-09",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§2-1 · §2-3 · §9: \"G0 = 대조 값 없음 · 위치 [미확인]\" 은 틀림 (끝 값 0.7915 [산술] · WAVE1G_G0_PIN 에 receipt_sha256 · 경로) · G2 (10c s202) 묶기 규칙 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-10",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§2-2 규칙 3 · §5-6: 서버에 14c SHA256SUMS 가 없을 때 잡 안 RECEIPT 관문 상태가 정의되지 않아 PASS 로 찍힐 수 있음 · PENDING_BINDING 상태 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-11",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§2-3 · §5-4 · §5-6: 관문 실패 사유를 고정 코드로 묶는 규칙 없음 — 행 값이 공개 요약보다 먼저 화면에 나올 수 있음 (W1H 등록 §8-A A-6 선례)",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-12",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "조사 §2-3 줄 번호: _sha256_file_hex(saved_npz_p) 는 L5171 이 아니라 L5170",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-13",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§2-3 RECEIPT \"W1H README 표의 값\" — 끝 값은 README 표가 아니라 §2 글머리 L27–28 · L32",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-14",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "F8 · §3-3 · §3-6 2 · Q3: 점 치우침 \"< dx/2\" 는 느슨 — 처음 배치 AM 맨 위 점 간격 = dx/4 · SE = 0",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-15",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "조사: \"같은 물리 유지 시간 0.10945819\" = 실효값 (목표 0.10948748 · W1G 등록 L88)",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-16",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§3-5 R3 정의가 둘 (노드 무게 ↔ 점 지시 S_0.10) — 정의 하나로",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-17",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§2-3 T2 입력 = \"영수증 입력으로\" — 선례 t2_inputs 는 am_wt_frac 을 고정 사양에서 가져온다 → \"영수증 + 고정 사양\"",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-18",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§4-5 · §8: (ii) · (iv) 다음 후보 16c · 셋째 시드 = W1H 등록 §3-3 HOLD 의 \"하지 않는 것\" — 새 1저자 결정 · 새 등록이 필요하다는 문장 없음",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
+   "id": "PAFD-19",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "수영 W1H s202 f_AM 진단 등록 초안 v0 내부 사전 공격 (독립 조수 · 12-21 · 결과 눈가림 · 반입 d64df53b3)",
+   "opened_in": "docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md",
+   "title": "§3-1 · §3-2 · §3-3 곁 보고 가운데 분류에 쓰이지 않는 양 (상대 띠 0.5 · 1.0 dx · D3 SE 도수 · R1/R2 · 전체 행 표준편차 등) 에 몫 문장 없음 → 몫 한 줄 또는 줄이기",
+   "note": "결과 0 건 문서 공격 · 반례 = 합성 입력 (cx/ · out/) · 고칠 문장 후보 = 보고 §1 · 처분 = 초안 v1 (조수 · 세션 반입) → Codex · agy 두 창 (같은 요청서) → 1저자 GO · 닫힘 확인 = 두 창"
+  },
+  {
    "id": "R04VA-P101",
    "severity": "P1",
    "status": "claimed_fixed",
