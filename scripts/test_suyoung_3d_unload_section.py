@@ -82,6 +82,20 @@ def _vox_dict(v):
     return {k: val for k, val in v.items() if not k.startswith("_")}
 
 
+def _hangul_font_available():
+    try:
+        from matplotlib import font_manager as fm
+    except Exception:  # noqa: BLE001
+        return False
+    for fam in ("Malgun Gothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR", "WenQuanYi Zen Hei"):
+        try:
+            fm.findfont(fm.FontProperties(family=fam), fallback_to_default=False)
+            return True
+        except Exception:  # noqa: BLE001
+            continue
+    return False
+
+
 def _make_receipt(state_sha, *, recontact=False):
     f = FIX
     init = f["init"]
@@ -294,11 +308,51 @@ class T1Repaint(_Base):
             init["se_pts_box"], init["am_c_box_init"], init["am_r_box"], init["nx"], init["ny"], init["z_floor_box"],
             init["z_lid_init"], 20.0, 20.0, am_pts_box=init["pts_all"][:n_am], se_grain_ids_pts=init["se_gid_pts"],
             pvol_se_box=init["pvol_se"], pvol_am_box=init["pvol_am"], return_vox=True)
-        self.assertTrue(np.array_equal(full["vox"], ref["_vox"]))
+        self.assertTrue(np.array_equal(full["vox"], ref["_vox"]))           # (a) painting = producer on (a)
         self.assertTrue(np.array_equal(full["gid"], ref["_vox_se_gid"]))
-        self.assertGreater(full["n_missing_gid"], 0, "vacuous: no voxel needed the B-spline gid fill")
         for iy in planes:
             self.assertTrue(np.array_equal(part["gid"][:, iy, :], full["gid"][:, iy, :]), iy)
+        # the cells-2 initial state needs no B-spline gid fill (n_missing 0) -> a cloud that does:
+        rng = np.random.default_rng(11)
+        nx = ny = 16
+        zf = 2.0 / nx
+        n = 5000
+        se = np.column_stack([rng.random(n), rng.random(n), zf + 0.45 * rng.random(n)]).astype(np.float32)
+        gid = rng.integers(0, 60, size=n).astype(np.int32)
+        pv = 0.45 * (1.0 / nx) ** 3
+        kw2 = dict(am_centers=np.zeros((0, 3)), am_radii=np.zeros(0), nx=nx, ny=ny, z_floor_box=zf,
+                   z_top_box=zf + 0.45, am_pts=None, se_gids=gid, pvol_se=pv, pvol_am=None)
+        full2 = us.paint_phase_map(se, **kw2, gid_fill="all")
+        self.assertGreater(full2["n_missing_gid"], 0, "vacuous: no voxel needed the B-spline gid fill")
+        ref2 = bm.compute_voxel_metrics_and_tau2(se, np.zeros((0, 3)), np.zeros(0), nx, ny, zf, zf + 0.45, 20.0,
+                                                 20.0, se_grain_ids_pts=gid, pvol_se_box=pv, return_vox=True)
+        self.assertTrue(np.array_equal(full2["gid"], ref2["_vox_se_gid"]))
+        planes2 = [3, 8, 12]
+        part2 = us.paint_phase_map(se, **kw2, gid_fill=planes2)
+        filled_on_planes = 0
+        for iy in planes2:
+            self.assertTrue(np.array_equal(part2["gid"][:, iy, :], full2["gid"][:, iy, :]), iy)
+            filled_on_planes += int(np.count_nonzero((full2["gid_assigned"][:, iy, :] < 0)
+                                                     & (full2["vox"][:, iy, :] == 6)))
+        self.assertGreater(filled_on_planes, 0, "vacuous: no filled cell on the compared planes")
+        off = np.ones(ny, bool)
+        off[planes2] = False
+        self.assertTrue(np.all(part2["gid"][:, off, :][part2["vox"][:, off, :] == 6]
+                               == full2["gid_assigned"][:, off, :][part2["vox"][:, off, :] == 6]))
+
+    def test_t1_plane_fill_lonely_voxel_uses_all_points(self):
+        nx = ny = 8
+        vox = np.zeros((nx, ny, 6), dtype=np.uint8)
+        vox[2, 4, 3] = 6
+        gid = np.full(vox.shape, -1, dtype=np.int64)
+        dx = 1.0 / nx
+        se = np.array([[0.30, 0.05, 0.40], [0.90, 0.95, 0.10], [0.31, 0.06, 0.41]], dtype=np.float64)
+        g = np.array([7, 3, 5], dtype=np.int64)
+        ref = gid.copy()
+        bm._fill_missing_se_voxel_grain_ids_bspline_invariant(vox, ref, se, g, nx, ny, 6, dx, 2, 0.0)
+        got, _n = us._fill_gid_planes(vox, gid.copy(), se, g, nx, ny, 6, dx, 2, 0.0, [4])
+        self.assertGreaterEqual(int(ref[2, 4, 3]), 0)
+        self.assertEqual(int(got[2, 4, 3]), int(ref[2, 4, 3]))
 
 
 # ---------------------------------------------------------------- T2 — pre-press state (a) rebuilt from the run inputs
@@ -375,7 +429,7 @@ class T4Section(_Base):
         zf = 2.0 / nx
         x0, y0, z0, r = 0.30, 0.5625, zf + 0.20, 0.10
         res = us.paint_phase_map(np.zeros((0, 3), np.float32), np.array([[x0, y0, z0]]), np.array([r]), nx, ny,
-                                 zf, zf + 0.5, am_pts=None, se_gids=None, pvol_se=None, pvol_am=None, gid_fill=None)
+                                 zf, zf + 0.7, am_pts=None, se_gids=None, pvol_se=None, pvol_am=None, gid_fill=None)
         iy = int(math.floor(y0 * nx)) % ny
         sec = us.section_slice(res["vox"], iy)
         nz = res["vox"].shape[2]
@@ -562,6 +616,22 @@ class FullRun(_Base):
         self.assertGreaterEqual(si.count(FIG_LABEL), 2)
         for k in ("$z$", "$\\varepsilon$"):
             self.assertTrue(any(k in t for t in rep["axis_labels"]), k)
+        # no tofu: a Hangul string that also carries $..$ math is laid out by mathtext with ONE font (no per-glyph
+        # fallback) -> it must get a Hangul-capable family first (seen in the first render: '¤' boxes in titles)
+        if _hangul_font_available():
+            self.assertTrue(rep.get("hangul_font"))
+            for r in (rep, s["figure_report_si"]):
+                self.assertEqual(r["missing_glyphs"], [], r["missing_glyphs"])
+            self.assertNotIn("\u00a4", svg)      # mathtext writes its dummy glyph '¤' for a missing one
+            self.assertNotIn("\u00a4", si)
+
+    def test_t6_mixed_math_hangul_strings_get_hangul_family(self):
+        fonts = {"families": ["Aptos", "Malgun Gothic", "Liberation Sans"],
+                 "families_ko": ["Malgun Gothic", "WenQuanYi Zen Hei", "Aptos", "Liberation Sans"]}
+        self.assertEqual(us._family_for_text(r"$x$ (µm)", fonts), None)
+        self.assertEqual(us._family_for_text("빈틈 몫", fonts), None)
+        self.assertEqual(us._family_for_text(r"$\varepsilon$ (빈틈 몫)", fonts), fonts["families_ko"])
+        self.assertEqual(us._family_for_text(r"가격 \$5", fonts), None)       # escaped dollar = no math
 
     def test_t6_tick_formatter(self):
         f = us.tick_formatter()
@@ -624,6 +694,21 @@ class Env(_Base):
                            env=env, timeout=120)
         self.assertEqual(h.returncode, 0, h.stderr)
         self.assertIn("--expect-sha256", h.stdout)
+
+    def test_no_matplotlib_refuses_before_writing_unless_no_render(self):
+        # server venv may lack matplotlib: without --no-render the tool must refuse up front (nothing written)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "o"
+            code = ("import sys; sys.path.insert(0, %r); sys.modules['matplotlib'] = None; "
+                    "import suyoung_3d_unload_section as u; sys.exit(u.main(sys.argv[1:]))") % str(SCRIPTS)
+            argv = ["--receipt", str(FIX["receipt_path"]), "--state", str(FIX["state_path"]), "--expect-sha256",
+                    FIX["state_sha"], "--expect-cells", str(CELLS), "--out-dir", str(out)]
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            p = subprocess.run([sys.executable, "-B", "-c", code] + argv, capture_output=True, text=True, env=env,
+                               timeout=300)
+            self.assertEqual(p.returncode, 1, p.stderr)
+            self.assertIn("--no-render", p.stderr)
+            self.assertFalse(out.exists() and any(out.iterdir()))
 
 
 if __name__ == "__main__":
