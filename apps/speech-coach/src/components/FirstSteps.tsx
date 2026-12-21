@@ -24,7 +24,7 @@ function StorageNote() {
 export function PracticeGuide({close}:{close:()=>void}) {
   return <ReviewDialog title="연습 안내" cancel={close} closeLabel="닫기">
     <p>오늘의 미션은 ‘오늘 연습 시작’에서, 자유 연습은 아래 ‘연습’ 탭에서 시작해요.</p>
-    <p>말속도와 군말은 받아쓰기로, 시선은 카메라로 확인해요. 시작 전에 선택할 수 있고, 기기 없이도 연습할 수 있어요.</p>
+    <p>말속도와 군말은 받아쓰기로, 시선은 카메라로 확인해요. 마이크와 카메라 없이 시간과 질문만 연습하려면 ‘수동 연습’을 눌러 주세요.</p>
     <SampleReport/>
     <StorageNote/>
   </ReviewDialog>;
@@ -50,7 +50,7 @@ export function FirstSteps({app, missionId, close}:{app:AppApi; missionId:string
           setNext(false);
           requestAnimationFrame(()=>input.current?.focus());
         }}>주제 수정</button>
-        <p className="muted">청중을 고르면 연습 준비로 이어져요.</p>
+        <p className="muted">청중을 고르면 연습 준비로 이어져요. 주제와 청중은 이번 연습에만 적용되고 준비를 닫으면 초기화돼요.</p>
         <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
           <button key={personaId} onClick={()=>prepare(personaId)}>{a.name}</button>)}</div>
       </> : <>

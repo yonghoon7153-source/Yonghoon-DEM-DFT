@@ -1,3 +1,4 @@
+import { Notices } from "../components/FirstSteps.tsx";
 import {useGuard,Volume} from "../components/TouchSafety.tsx";
 import {impact} from "../lib/touchSafety.ts";
 import { useLayoutEffect, useEffect, useRef, useState, type ReactNode } from "react";
@@ -14,7 +15,7 @@ import { exportJson, load, wipe, type Settings as S, type AppData } from "../lib
 import DrivePanel from "../components/DrivePanel.tsx";
 import { resetDrive } from "../lib/drive.ts";
 import { clearVideos } from "../lib/videoStore.ts";
-import ServerVoice from "../components/ServerVoice.tsx";
+import ServerVoice, { useVoiceAvailability, voiceAvailable } from "../components/ServerVoice.tsx";
 import { forgetVoice } from "../lib/voice.ts";
 import { BANMAL_EVENT, changeSpeech, speechMode, type SpeechMode } from "../lib/relationship.ts";
 import { applyPref, GROUPS, paceValue, PREFS, reverseSpeech, searchPrefs, snapshot, validAddress, type Group, type Pref } from "../lib/preferenceIndex.ts";
@@ -100,7 +101,6 @@ function Draft({value,commit,k,max}:{value:string;commit:(v:string)=>void;k:"nam
 }
 const modes={polite:"계속 존댓말",ask:"한 번 물어보기",casual:"4단계부터 반말 허용"};
 const consentHelp:Partial<Record<Pref,string>>={
- voiceOn:"켜면 이름·주제·연습 수치가 포함될 수 있는 코칭 문장을 Typecast로 보내요. 끄면 자막만 보여요.",
  rememberPractice:"끄면 지난 연습 내용을 다음 대사에 반영하지 않아요.",
  voiceBrowserFallback:"하은 연결이 안 될 때 기기 음성을 허용할지 정해요.",
  bridgeUrl:"다음 리뷰 요청이 이 주소로 전달돼요. 주소를 되돌려도 이미 보낸 데이터는 회수할 수 없어요.",
@@ -109,6 +109,8 @@ const consentHelp:Partial<Record<Pref,string>>={
 export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;initialGroup?:Group;onGroup?:(g:Group)=>void}){
   const { data, update }=app;
   const s=data.settings;
+  const voice=useVoiceAvailability();
+  const voiceBlocked=!voice.ready || s.voiceVolume===0;
   const stage=stageFor(data.habit.affinity);
   const outfit=forHome(stage.level,practiceDays(data.sessions,data.manualLog).has(app.today));
   const [preview,setPreview]=useState<Emotion>("idle");
@@ -155,23 +157,26 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
     const high=level==="high", pref=PREFS[key];
     const old=display(key,s,app.today), next=display(key,{...s,...patch},app.today);
     const text=pref.label+" "+(old===next?"변경":old+" → "+next);
-    const privacy=key==="saveVideo"?"다음 연습부터 기기에 저장할지 정해요. 600MB를 넘으면 오래된 녹화·녹음이 삭제되며 복구할 수 없어요.":
+    const privacy=key==="voiceOn"?(patch.voiceOn ? voice.consent : "목소리를 끄고 자막만 보여 드려요."):
+      key==="saveVideo"?"다음 연습부터 기기에 저장할지 정해요. 600MB를 넘으면 오래된 녹화·녹음이 삭제되며 복구할 수 없어요.":
       key==="useStt"?"다음 연습부터 켜면 음성이 외부로 전송될 수 있어요. 이미 보낸 음성은 회수할 수 없어요. 끄면 속도와 군말 측정이 중단돼요.":
       key==="useCamera"?"다음 연습 준비부터 켜면 기기에서 자세를 분석하고 Google에 성능 통계가 전송될 수 있어요. 보낸 통계는 회수할 수 없어요.":null;
     const detail=destructive?"연습 내용 기억을 끄고 지난 도입 방식을 지워요. 연습 기록은 남지만 도입 방식은 복구할 수 없어요.":
       (privacy??pref.when+" · "+(consentHelp[key]||pref.help))+(high?" 설정은 다시 바꿀 수 있고 기존 기록은 유지돼요.":"");
+    const write=(d:AppData, values:Partial<S>)=>{
+      const applied=applyPref(d,values);
+      if(key!=="voiceOn")return applied;
+      return {...applied,flags:{...applied.flags,"voice-choice:v1":!!values.voiceOn}};
+    };
     const apply=()=>{
-      remember(destructive?null:{key,restore:x=>applyPref(x,before),high,
+      if(patch.voiceOn && !voiceAvailable())return say("목소리 연결을 다시 확인해 주세요.");
+      remember(destructive?null:{key,restore:x=>write(x,before),high,
         detail:level==="low"?undefined:pref.label+"을 "+old+" 상태로 되돌려요. "+detail});
-      update(d=>{
-        const applied=applyPref(d,patch);
-        if(key!=="voiceOn")return applied;
-        return {...applied,flags:{...applied.flags,"voice-choice:v1":!!patch.voiceOn}};
-      });
+      update(d=>write(d,patch));
       announce(destructive?"연습 기억 끔 · 도입 방식 삭제":text);
     };
     if(level==="low")apply();
-    else ask({title:text,detail,high,action:destructive?"끄고 삭제":"변경 적용",apply});
+    else ask({title:text,detail,high,action:destructive?"끄고 삭제":patch.voiceOn?"동의하고 켜기":"변경 적용",apply});
   }
   function setMode(next:SpeechMode){
     const prior=speechMode(data);
@@ -184,8 +189,15 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
   }
   const undo=()=>{
     if(!last)return;
-    const apply=()=>{update(last.restore);remember(null);show(null);say(PREFS[last.key].label+" 복원")};
-    if(last.detail)ask({title:"이전 설정으로 되돌릴까요?",detail:last.detail,high:last.high,action:"되돌리기",apply});
+    const reenable=last.key==="voiceOn" && !s.voiceOn;
+    if(reenable && voiceBlocked)return say(s.voiceVolume===0?"음량을 먼저 높여 주세요.":voice.message);
+    const apply=()=>{
+      if(reenable && !voiceAvailable())return say("목소리 연결을 다시 확인해 주세요.");
+      update(last.restore);remember(null);show(null);say(PREFS[last.key].label+" 복원");
+    };
+    if(last.detail)ask({title:"이전 설정으로 되돌릴까요?",
+      detail:last.key!=="voiceOn" ? last.detail : reenable ? voice.consent : "목소리를 끄고 자막만 보여 드려요.",
+      high:last.high,action:reenable?"동의하고 켜기":"되돌리기",apply});
     else apply();
   };
   const row=(k:Pref,body:ReactNode,extra=false)=>visible(k)||extra
@@ -200,8 +212,8 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       <div className="switch">
         <strong id={"label-"+k}>{PREFS[k].label}</strong>
         <span className={val?"switch-value on":"switch-value"} aria-hidden>{val?"켬":"끔"}</span>
-        <input type="checkbox" role="switch" aria-labelledby={"label-"+k} aria-describedby={noteId(k)}
-         checked={val} onChange={e=>setPref(k,{[k]:k==="mascotHidden"?!e.target.checked:e.target.checked})}/>
+        <input type="checkbox" role="switch" aria-labelledby={"label-"+k} aria-describedby={noteId(k)+(k==="voiceOn"?" voice-availability":"")}
+         disabled={k==="voiceOn" && !val && voiceBlocked} checked={val} onChange={e=>setPref(k,{[k]:k==="mascotHidden"?!e.target.checked:e.target.checked})}/>
       </div>
       <Info k={k} help={help}/>
       {k==="voiceOn"&&<ServerVoice settings={s}>{volume}</ServerVoice>}
@@ -243,13 +255,18 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       </div>
       {!searching&&<div className="pref-groups" role="group" aria-label="설정 분류">
         {GROUPS.map(([k,title])=><button type="button" key={k} data-group={k} aria-pressed={group===k} aria-controls="prefs"
-          onClick={()=>{
+          onClick={event=>{
+            const chip=event.currentTarget;
             groupBy(k);say("");onGroup?.(k);
             requestAnimationFrame(()=>{
               const box=scroller.current, panel=box?.querySelector<HTMLElement>("#prefs");
               if(!box || !panel)return;
-              const top=panel.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
-              box.scrollTop=box.clientHeight-top<175 ? Math.max(0,top-12) : 0;
+              if(!chip.isConnected)return;
+              // Leave the whole selected row in view even on short screens.
+              const origin=box.getBoundingClientRect().top-box.scrollTop;
+              const bodyTop=panel.getBoundingClientRect().top-origin;
+              box.scrollTop=box.clientHeight-bodyTop < 160
+                ? Math.max(0,chip.getBoundingClientRect().top-origin-6) : 0;
               panel.focus({preventScroll:true});
             });
           }}>{title}</button>)}
@@ -257,7 +274,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       {searching&&<p className="small search-report" role="status">{rows.length ? "찾은 설정을 아래에서 확인하세요." : "일치하는 설정이 없어요. ‘말투’나 ‘녹화’로 찾아보세요."}</p>}
     </div>
     <div id="prefs" tabIndex={-1} className="prefs" aria-label={searching?"찾은 설정":GROUPS.find(g=>g[0]===group)?.[1]} role="region">
-      {sw("voiceOn",!s.voiceOn?"자막만 보여요. 켜면 인사와 코칭을 들을 수 있어요.":undefined)}
+      {sw("voiceOn",s.voiceVolume===0?"음량을 높이면 목소리를 들을 수 있어요.":!voice.ready?"연결 상태를 아래에서 확인하세요.":!s.voiceOn?"켜면 인사와 코칭을 들을 수 있어요.":undefined)}
       {!visible("voiceOn")&&volume}
       {choose("reduceMotion",[["system","기기 설정"],["on","줄이기"],["off","움직이기"]])}
       {sw("mascotHidden","끄면 준비와 발표 화면에서 용순이를 숨겨요.",needMascot)}
@@ -285,7 +302,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       {sw("saveVideo",s.saveVideo?undefined:"새 녹화·녹음 파일은 남기지 않아요. 기존 파일은 유지돼요.")}
       {sw("useCamera")}
       {sw("useStt")}
-      {visible("useCamera")&&<p className="pref-explain small">권한은 연습 시작을 누를 때 요청해요. 거부했다면 브라우저의 사이트 설정에서 카메라와 마이크를 허용하거나 ‘기기 없이’로 연습하세요.</p>}
+      {visible("useCamera")&&<p className="pref-explain small">측정을 시작할 때 마이크 권한을 요청해요. 카메라는 선택한 경우에만 요청해요. ‘수동 연습’은 권한이 필요 없어요.</p>}
 
       {row("speech",<>
         <label className="field">
@@ -367,6 +384,7 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
           {row("bridgeUrl",<Address s={s} commit={v=>setPref("bridgeUrl",{bridgeUrl:v})}/>)}
         </details>)}
     </div>
+    <Notices/>
     </div>
     <div className="feedback" data-open={!!toast} onFocus={e=>{if(e.target.matches(":focus-visible"))hold(true)}} onBlur={()=>hold(false)}
       onPointerEnter={e=>{if(e.pointerType==="mouse")hold(true)}} onPointerLeave={e=>{if(e.pointerType==="mouse")hold(false)}}>

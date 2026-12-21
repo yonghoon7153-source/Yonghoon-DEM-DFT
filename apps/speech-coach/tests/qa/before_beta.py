@@ -26,10 +26,10 @@ with sync_playwright() as w:
   for t in ['기록','설정','연습']:
    tap(t);focus('연습 준비' if t=='연습' else t)
   print('fallback and focus PASS')
-  tap('시작하기');p.locator('dialog').wait_for();p.screenshot(path='choose.png')
+  tap('측정 방식 선택');p.locator('dialog').wait_for();p.screenshot(path='choose.png')
   tap('취소');assert not data()['flags'].get('measurement:v1')
   assert not tts
-  tap('시작하기');tap('기기 전용으로 시작');p.locator('.live').wait_for()
+  tap('측정 방식 선택');tap('마이크만으로 시작');p.locator('.live').wait_for()
   assert not data()['settings']['useCamera'] and not data()['settings']['useStt']
   dialogs=[]
   def answer(d):
@@ -47,7 +47,7 @@ with sync_playwright() as w:
   p.locator('.live').wait_for()
   assert data()['settings']['useStt'] and data()['settings']['useCamera']
   tap('끝내기');p.locator('.screen-report').wait_for()
-  tap('다시 연습');tap('시작하기');p.locator('.live').wait_for()
+  tap('다시 연습');tap('측정 시작');p.locator('.live').wait_for()
   assert not p.locator('dialog').count()
   tap('끝내기');p.locator('.screen-report').wait_for()
   print('full and remembered PASS')
@@ -71,8 +71,8 @@ with sync_playwright() as w:
   tap('피드백 받기');tap('원본 포함 전송');p.get_by_text('PC 리뷰 서버로 보냈어요.',exact=True).wait_for()
   assert len(posts)==3 and [n for u,n in posts[1:]]==[750,750],posts
   print('transfer PASS',len(posts))
-  tap('연습');tap('기기 없이');p.locator('.live').wait_for();tap('준비 메모');p.get_by_text('보관할 메모',exact=True).wait_for()
-  tap('끝내기');tap('홈으로');tap('설정');tap('저장·Drive');p.wait_for_timeout(600);p.get_by_text('기기 데이터 삭제',exact=True).scroll_into_view_if_needed();p.wait_for_timeout(400);tap('기기 데이터 삭제');p.get_by_text('모두 지우기',exact=True).scroll_into_view_if_needed();p.wait_for_timeout(600);tap('모두 지우기');p.wait_for_timeout(800);tap('영구 삭제')
+  tap('연습');tap('수동 연습');p.locator('.live').wait_for();tap('준비 메모');p.get_by_text('보관할 메모',exact=True).wait_for()
+  tap('끝내기');tap('저장하지 않고 홈으로');tap('설정');tap('저장·Drive');p.wait_for_timeout(600);p.get_by_text('기기 데이터 삭제',exact=True).scroll_into_view_if_needed();p.wait_for_timeout(400);tap('기기 데이터 삭제');p.get_by_text('모두 지우기',exact=True).scroll_into_view_if_needed();p.wait_for_timeout(600);tap('모두 지우기');p.wait_for_timeout(800);tap('영구 삭제')
   p.wait_for_function("()=>!JSON.parse(localStorage.getItem('rehearsal-lab/v1'))?.prepMemo")
   print('memo read and erase PASS')
  if sys.argv[1]=='dom':
@@ -107,6 +107,7 @@ with sync_playwright() as w:
      result=p.evaluate("""()=>{let box=document.querySelector('.settings-scroll'),panel=document.querySelector('#prefs'),s=box.getBoundingClientRect(),r=panel.getBoundingClientRect();return [Math.round(s.bottom-r.top),box.scrollWidth-box.clientWidth,document.activeElement===panel,panel.ariaLabel]}""")
      print(width,zoom,x,result)
      assert result[0]>100 and result[1]==0 and result[2],result
+     assert button.evaluate("""b=>{let r=b.getBoundingClientRect(),box=b.closest('.settings-scroll').getBoundingClientRect();return b.ariaPressed==='true'&&r.top>=box.top&&r.bottom<=box.bottom&&b.scrollWidth<=b.clientWidth+1}"""),(width,zoom,x)
      if x==6:p.screenshot(path=f'group{width}x{zoom}.png')
     for name in ['기록','팁북','설정']:
      tap(name)
@@ -114,6 +115,7 @@ with sync_playwright() as w:
      p.wait_for_timeout(180)
      gap=p.evaluate("""()=>document.querySelector('.tabbar').getBoundingClientRect().top-document.querySelector('.legal-links').getBoundingClientRect().bottom""")
      assert gap>=0,(name,width,gap)
+     assert p.locator('.legal-links a').evaluate_all("""links=>links.length===2&&links.every(a=>{let r=a.getBoundingClientRect();return r.top>0&&a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})"""),(name,width,zoom)
      print('bottom',name,width,zoom,gap)
  assert not errors,errors
  print('PASS')

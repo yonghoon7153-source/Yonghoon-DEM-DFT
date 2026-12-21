@@ -10,7 +10,7 @@ with sync_playwright() as w:
  def tap(t):p.get_by_text(t,exact=True).first.tap()
  tap('연습')
  p.get_by_placeholder('예: 동네',exact=False).fill('작은 도서관의 미래')
- tap('가볍게');tap('학회 리뷰어');tap('시작하기')
+ tap('가볍게');tap('학회 리뷰어');tap('측정 시작')
  cue=p.locator('.nudge')
  cue.wait_for()
  print('cue',cue.inner_text());p.screenshot(path='silent.png')

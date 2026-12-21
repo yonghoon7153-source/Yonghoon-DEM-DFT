@@ -5,7 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { OPENING_BEATS } from "../lib/relationship.ts";
 import LabIcon from "../components/LabIcon.tsx";
-import { currentStreak, stageFor, STAGES, practiceDays, addDays } from "../lib/habit.ts";
+import { currentStreak, stageFor, STAGES, practiceDays, addDays, manualCredit } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
 import ReviewDialog from "../components/ReviewDialog.tsx";
@@ -65,6 +65,8 @@ export default function History({ app }: { app: AppApi }) {
     const d = new Date(first.getFullYear(), first.getMonth() + n, 1);
     setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
   };
+  const manual = data.manualLog ?? [];
+  const total = data.sessions.length + manual.length;
   const recent = data.sessions.slice(-12);
   const canSend = hasBridge(data.settings.bridgeUrl);
 
@@ -74,14 +76,26 @@ export default function History({ app }: { app: AppApi }) {
         <h1>기록</h1>
       </header>
       <section className="card ledger">
-        <div className="row between"><h2>최근 연습</h2><span className="ledger-count">측정 {data.sessions.length}회</span></div>
-        {data.sessions.length === 0 && <div className="empty">
-          <p>카메라나 마이크를 켜고 연습하면 결과가 여기에 남아요. 수동 기록은 아래에서 따로 확인할 수 있어요.</p><SampleReport/>
+        <div className="row between"><h2>최근 연습</h2><span className="ledger-count">전체 {total}회</span></div>
+        {total === 0 && <div className="empty">
+          <p>수동 연습은 시간과 답변 수가 남고, 측정 연습은 결과 리포트도 볼 수 있어요.</p><SampleReport/>
           <button className="btn primary empty-start" onClick={() => go({ name:"live" })}>첫 연습 준비하기</button>
         </div>}
-        {!!data.manualLog?.length && <details><summary>수동 연습 {data.manualLog.length}회</summary>
-          <ul>{[...data.manualLog].reverse().map((r,i)=><li key={i}>{r.date} · {Math.floor(r.seconds/60)}분 {r.seconds%60}초 · 답변 {r.questions}개</li>)}</ul>
-        </details>}
+        {manual.length > 0 && <>
+          {data.sessions.length>0 && <p className="small">측정 {data.sessions.length}회 · 수동 {manual.length}회</p>}
+          <details open={data.sessions.length === 0}>
+            <summary>수동 연습 {manual.length}회</summary>
+            <p className="muted small">발표를 측정하지 않아 리포트와 친밀도 점수는 없어요.</p>
+            <ul>{[...manual].reverse().map((r,i)=><li key={i}>
+              {r.date} · {Math.floor(r.seconds/60)}분 {r.seconds%60}초 · 답변 {r.questions}개
+              <p className="muted small">{manualCredit(r.seconds)}</p>
+            </li>)}</ul>
+          </details>
+          {data.sessions.length===0 && <>
+            <SampleReport/>
+            <button className="btn empty-start" onClick={()=>go({name:"live"})}>측정 연습 준비하기</button>
+          </>}
+        </>}
         <ul className="list" id="practice-ledger">
           {[...data.sessions].reverse().slice(0,showAll?undefined:3).map((r) => (
             <li key={r.id}>

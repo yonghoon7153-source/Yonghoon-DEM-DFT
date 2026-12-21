@@ -98,11 +98,18 @@ export function addDays(a: string, n: number): string {
   return ymd(d);
 }
 
+/** 연습일은 한 번에 채운 시간으로 판정한다. 짧은 기록도 횟수에는 포함한다. */
+export const countsAsPracticeDay = (seconds: number) => seconds >= RULES.minPracticeSec;
+
+export function manualCredit(seconds: number) {
+  return countsAsPracticeDay(seconds) ? "달력과 연속 일수에 포함돼요." : `${RULES.minPracticeSec / 60}분 미만이라 횟수에만 포함돼요. 달력과 연속 일수에는 들어가지 않아요.`;
+}
+
 /** 연습한 날 집합 */
 export function practiceDays(sessions: SessionRecord[], manual: {date:string;seconds:number}[] = []): Set<string> {
   const s = new Set<string>();
-  for (const r of manual) if (r.seconds >= RULES.minPracticeSec) s.add(r.date);
-  for (const r of sessions) if (r.summary.durationSec >= RULES.minPracticeSec) s.add(r.date);
+  for (const r of manual) if (countsAsPracticeDay(r.seconds)) s.add(r.date);
+  for (const r of sessions) if (countsAsPracticeDay(r.summary.durationSec)) s.add(r.date);
   return s;
 }
 

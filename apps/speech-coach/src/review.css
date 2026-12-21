@@ -2,7 +2,7 @@ body,.screen {word-break:keep-all;overflow-wrap:break-word}
 .screen a {color:#075e59;text-underline-offset:.2em;font-weight:750}
 .screen a,.screen .legal-links a {display:inline-flex;align-items:center;min-height:44px}
 .legal-links {display:flex;justify-content:center;gap:0 18px;flex-wrap:wrap;font-size:.9rem;grid-column:1/-1}
-.setup-content {display:flex;flex-direction:column;min-width:0;gap:var(--sp-4)}
+.setup-content {position:relative;display:flex;flex-direction:column;min-width:0;gap:var(--sp-4)}
 .sample-report {border-radius:16px;padding:0 14px;background:#e4f7f2;border:1px solid #82b9ac;color:var(--ink)}
 .sample-report[open]{padding-bottom:14px}
 .sample-report summary{padding-block:10px;font-weight:800;cursor:pointer}
@@ -15,7 +15,17 @@ body,.screen {word-break:keep-all;overflow-wrap:break-word}
 .app:has(>.tabbar) .screen{overflow:auto;min-height:0;flex:1;width:100%;padding:0 calc(14px + var(--safe-r)) 12px calc(14px + var(--safe-l));scroll-padding-block:10px}
 .app .tabbar {position:static;transform:none;margin-inline:auto;flex:none}
 .app .screen:not(.screen-live)::after{display:none}
-.app:has(.start-bar){padding-bottom:0}
+.app:has(.start-bar){padding-bottom:0;container:prep / inline-size}
+.screen-live .time-goal{display:block;font-variant-numeric:tabular-nums}
+.screen-live .preflight>span:first-child{min-width:0}
+.screen-live .preflight>span:nth-child(2){flex:none;font-weight:800;border-left:1px solid #8db6ae;padding-inline-start:9px;margin-left:3px}
+.screen-settings .server-voice .voice-sample:disabled{background:#ecf1ef;color:#51636a;box-shadow:none;opacity:1;cursor:default}
+.screen-settings [data-pref=voiceOn] input:disabled{opacity:.65;cursor:default}
+.screen-live .setup-content :is(details,.device-notes,summary){scroll-margin-block:12px}
+@container prep (max-width:19rem) {
+ .app .screen-live:has(.start-bar){height:auto}
+ .screen-live .setup-content{overflow:visible}
+}
 .screen-live:has(.start-bar){height:100vh;height:100dvh;gap:10px;padding-bottom:calc(12px + var(--safe-b))}
 .setup-content{overflow:auto;min-height:0;flex:1;padding:0 5px 12px;margin-inline:-5px}
 .screen-live .start-bar{position:static;flex:none}
@@ -47,7 +57,13 @@ body,.screen {word-break:keep-all;overflow-wrap:break-word}
 .live-memo p{white-space:pre-wrap}
 .screen :is(.fb,.ledger,.drive-panel,.pref,.row,.grid,.list li)>*{min-width:0;max-width:100%}
 .app:has(>.tabbar) .screen{padding-bottom:calc(22px + var(--safe-b));scroll-padding-bottom:24px}
-.screen-settings .settings-scroll{padding-bottom:28px;scroll-padding-bottom:22px}
+.screen-settings .settings-scroll{position:relative;padding-bottom:calc(16px + var(--safe-b));scroll-padding-bottom:16px}
+.screen-settings .legal-links{margin-top:16px;gap:4px 18px}
+.screen-settings .guarded .pref-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+.screen-settings .guarded .pref-groups button{height:auto;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .screen-settings .guarded .pref-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .screen-settings #prefs:focus{outline:none}
 .screen-settings .guarded .pref-groups button{padding-block:3px;min-height:44px}
 .screen-settings .pref-groups{gap:6px}

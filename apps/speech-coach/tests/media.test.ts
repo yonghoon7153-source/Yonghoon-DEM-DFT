@@ -24,6 +24,24 @@ function device(getUserMedia: (c: MediaStreamConstraints) => unknown, permission
   });
 }
 
+test("마이크만 고르면 거부해도 카메라를 요청하거나 도와달라고 하지 않는다", async () => {
+  const requests: MediaStreamConstraints[]=[];
+  device(async opts=>{requests.push(opts);throw error("NotAllowedError")});
+  const {stream, warnings}=await acquireMedia(false, current);
+  assert.equal(stream,null);
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].video,false);
+  assert.match(warnings.join(" "),/마이크.*허용/);
+  assert.doesNotMatch(warnings.join(" "),/카메라/);
+});
+test("미지원 브라우저 안내는 실제 선택한 장치만 명시한다", async ()=>{
+  device(()=>{ throw Error("unreachable") });
+  Object.defineProperty(navigator,"mediaDevices",{configurable:true,value:undefined});
+  const mic=(await acquireMedia(false,current)).warnings.join(" ");
+  assert.match(mic,/마이크/);
+  assert.doesNotMatch(mic,/카메라/);
+  assert.match((await acquireMedia(true,current)).warnings.join(" "),/카메라와 마이크/);
+});
 test("보안 연결이 아니면 장치를 열지 않고 HTTPS로 안내한다", async () => {
   let count = 0;
   device(() => { count++; });

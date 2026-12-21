@@ -14,7 +14,7 @@ with sync_playwright() as w:
   def tap(t):p.get_by_text(t,exact=True).first.tap()
   tap('연습')
   p.get_by_placeholder('예: 운영',exact=False).fill('좌석')
-  tap('시작하기');p.locator('.live').wait_for()
+  tap('측정 시작');p.locator('.live').wait_for()
   p.evaluate("""([t,text])=>{window.offset=t*1000;let r=[{transcript:text,confidence:.95}];r.isFinal=true;window.mock.onresult({results:[r],resultIndex:0})}""",[sec,words])
   cue=p.locator('.nudge')
   try:

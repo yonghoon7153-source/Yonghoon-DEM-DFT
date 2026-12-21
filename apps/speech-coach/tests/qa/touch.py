@@ -73,7 +73,7 @@ async def main():
   if route=="prep":
    await p.get_by_text("연습",exact=True).first.tap()
    await p.get_by_text("학회 리뷰어",exact=True).first.tap()
-  else: await p.get_by_text("기기 없이",exact=True).first.tap()
+  else: await p.get_by_text("수동 연습",exact=True).first.tap()
   m=p.locator((".opening-cue" if route=="prep" else ".live-mascot")+" .mascot[data-wardrobe=jacket]")
   await m.locator(".mascot-rig canvas").wait_for()
   await m.scroll_into_view_if_needed()

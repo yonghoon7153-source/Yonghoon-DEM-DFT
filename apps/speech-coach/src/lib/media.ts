@@ -5,12 +5,15 @@ const denied = (e: unknown) => ["NotAllowedError", "PermissionDeniedError", "Sec
 const constraintsRejected = (e: unknown) =>
   ["OverconstrainedError", "ConstraintNotSatisfiedError", "TypeError", "NotSupportedError"].includes(errorName(e));
 
+const unsupportedInputs = (inputs: string) =>
+  `이 브라우저는 ${inputs}를 열 수 없어요. 앱 안의 창을 닫고 Safari나 Chrome에서 https:// 주소를 열어 주세요.`;
+
 export function mediaErrorMessage(e: unknown, kind: Input, partial = kind === "camera"): string {
   const name = errorName(e);
   const what = kind === "mic" ? "마이크" : "카메라";
   const rest = partial ? (kind === "camera" ? " 목소리만으로 연습할 수 있어요." : " 카메라만으로 연습할 수 있어요.") : "";
   if (name === "InsecureContext") return "보안 연결이 아니에요. https://로 시작하는 주소를 Safari나 Chrome에서 직접 열어 주세요.";
-  if (!e) return "이 브라우저는 카메라와 마이크를 열 수 없어요. 앱 안의 창을 닫고 Safari나 Chrome에서 https:// 주소를 열어 주세요.";
+  if (!e) return unsupportedInputs(what);
   if (denied(e)) return `${what} 권한이 꺼져 있어요. 사이트 설정에서 허용한 뒤 다시 시도해 주세요.` + rest;
   if (name === "NotFoundError" || name === "DevicesNotFoundError")
     return `${what}를 찾지 못했어요. 장치 연결을 확인하고 다시 시도해 주세요.` + rest;
@@ -51,7 +54,8 @@ export async function acquireMedia(useCamera: boolean, current: () => boolean): 
   let devices: MediaDevices;
   try {
     devices = navigator.mediaDevices;
-    if (typeof devices?.getUserMedia !== "function") return failed(mediaErrorMessage(null, "mic"));
+    if (typeof devices?.getUserMedia !== "function")
+      return failed(unsupportedInputs(useCamera ? "카메라와 마이크" : "마이크"));
   } catch (e) {
     return failed(mediaErrorMessage(e, "mic"));
   }

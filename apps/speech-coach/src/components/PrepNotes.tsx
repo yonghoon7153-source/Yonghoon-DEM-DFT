@@ -8,12 +8,12 @@ export function todaysPrep({ data, today }: AppApi) {
   }), today);
 }
 
-export function PrepNotes({ app }: { app: AppApi }) {
+export function PrepNotes({ app, minutes }: { app: AppApi; minutes: number }) {
   const prep = todaysPrep(app);
   return <details className="prep-notes">
     <summary>예상 질문 {prep.questions.length}개와 준비 메모</summary>
     {prep.why && <p className="muted small">{prep.why}</p>}
-    <p>{prep.summaryMission}</p>
+    <p><strong>전체 {minutes}분 중 요약 연습</strong><br/>{prep.summaryMission}</p>
     <ol className="prep-q">
       {prep.questions.map((q) => <li key={q}>{q}</li>)}
     </ol>

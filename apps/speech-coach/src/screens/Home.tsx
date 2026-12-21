@@ -4,7 +4,7 @@ import { forHome } from "../lib/wardrobe.ts";
 import { speechOptions } from "../lib/relationship.ts";
 import { practiceCopy } from "../data/homePractice.ts";
 import { todaysPrep } from "../components/PrepNotes.tsx";
-import ReviewDialog from "../components/ReviewDialog.tsx";
+import { VoicePrompt } from "../components/ServerVoice.tsx";
 import { reminderDue } from "../lib/reminder.ts";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
@@ -15,7 +15,7 @@ import { dialogueTurn, say, greetSituation, contextVars, type Utterance } from "
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
-import { audioUnlocked, unlockAudio } from "../lib/voice.ts";
+import { checkVoice, unlockAudio } from "../lib/voice.ts";
 import { STAGES, speechBlend, currentStreak, daysSinceLast, pickMission, practiceDays, stageFor, temperature } from "../lib/habit.ts";
 
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
@@ -71,7 +71,7 @@ export default function Home({ app }: { app: AppApi }) {
     }
   },[voicePrompt,s.voiceOn]);
 
-  const voiceAction = v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : audioUnlocked() ? "다시 듣기" : "목소리 듣기";
+  const voiceAction = v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : v.visible !== null ? "다시 듣기" : "목소리 듣기";
   const source = v.unavailable ? "text" : v.source;
   const sourceLabel = source === "recorded" ? "하은 녹음" : source === "browser" ? "기기 음성"
     : source === "text" ? "자막만 표시" : "";
@@ -79,7 +79,10 @@ export default function Home({ app }: { app: AppApi }) {
   const listenLabel = s.voiceOn ? voiceAction : "목소리 듣기";
 
   function listen() {
-    if (!s.voiceOn) return showVoicePrompt(true);
+    if (!s.voiceOn) {
+      if (s.voiceVolume>0) void checkVoice();
+      return showVoicePrompt(true);
+    }
     if (v.pending || v.speaking) return v.halt();
     unlockAudio();
     if (utt) void v.playLines(utt.lines, stage.level);
@@ -163,14 +166,10 @@ export default function Home({ app }: { app: AppApi }) {
         </div>
       </section>
       {source === "text" && s.voiceOn && <p role="status" className="muted">지금은 자막으로 안내하고 있어요. 연결을 확인한 뒤 다시 들어 보세요.</p>}
-      {voicePrompt && !s.voiceOn && <ReviewDialog title="용순이 목소리로 듣기" cancel={()=>showVoicePrompt(false)}>
-        <p>켜면 이름·주제·연습 수치가 담길 수 있는 코칭 문장을 Typecast로 보내요. 설정에서 언제든 끌 수 있어요.</p>
-        <button type="button" className="btn" onClick={()=>showVoicePrompt(false)}>자막만 보기</button>
-        <button type="button" className="btn primary" onClick={()=>{
-          unlockAudio();
-          update(d=>({...d,flags:{...d.flags,"voice-choice:v1":true},settings:{...d.settings,voiceOn:true}}));
-        }}>동의하고 켜기</button>
-      </ReviewDialog>}
+      {voicePrompt && !s.voiceOn && <VoicePrompt volume={s.voiceVolume} close={()=>showVoicePrompt(false)} enable={()=>{
+        unlockAudio();
+        update(d=>({...d,flags:{...d.flags,"voice-choice:v1":true},settings:{...d.settings,voiceOn:true}}));
+      }}/>}
       {overlay === "first" && <FirstSteps app={app} missionId={mission.id} close={()=>setOverlay(null)} />}
       {overlay === "guide" && <PracticeGuide close={()=>setOverlay(null)} />}
       <Notices onGuide={()=>{v.halt();setOverlay("guide")}} />

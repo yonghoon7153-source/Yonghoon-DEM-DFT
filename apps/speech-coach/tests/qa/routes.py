@@ -53,7 +53,7 @@ def prep(name,audience,wardrobe):
  tap('코칭 한마디 듣기')
  verify(name)
 def live(name,cam,wardrobe):
- tap('시작하기' if cam else '기기 없이')
+ tap('측정 시작' if cam else '수동 연습')
  p.locator('.live-mascot [data-wardrobe="'+wardrobe+'"]').wait_for()
  p.locator(".mascot-rig canvas").first.wait_for()
  record()
@@ -69,7 +69,7 @@ def live(name,cam,wardrobe):
   verify(name+'report')
   tap('홈')
  else:
-  tap('홈으로')
+  tap('저장하지 않고 홈으로')
  p.locator('.stage').wait_for()
 
 p.locator('.stage .mascot-rig canvas').wait_for()

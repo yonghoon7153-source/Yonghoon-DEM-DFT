@@ -18,7 +18,7 @@ with sync_playwright() as w:
  assert p.locator('.tips li').count()>0
  print('search PASS')
  tap('연습');p.get_by_placeholder('예: 동네',exact=False).fill('키보드 접근성')
- tap('집중');tap('시작하기');p.locator('.live').wait_for()
+ tap('집중');tap('측정 시작');p.locator('.live').wait_for()
  tap('끝내기');p.locator('.screen-report').wait_for()
  tap('기록');p.locator('#practice-ledger .link').first.tap()
  p.locator('.screen-report').wait_for()

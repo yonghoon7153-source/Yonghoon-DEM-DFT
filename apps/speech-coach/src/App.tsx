@@ -271,7 +271,7 @@ export default function App() {
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
       <WardrobeHandoff.Provider value={lastOutfit}>
       <main aria-label={({home:"오늘의 연습",live:"발표 연습",report:"연습 결과",history:"기록",tips:"팁북",settings:"설정"})[route.name]} tabIndex={-1} className={`screen screen-${route.name}`}>
-        {offline && <p role="status" className="card">네트워크가 끊겼어요. 기기 없이 연습할 수 있어요. 연결 후 음성을 다시 눌러 주세요.</p>}
+        {offline && <p role="status" className="card">네트워크가 끊겼어요. 수동 연습은 계속할 수 있어요. 연결 후 음성을 다시 눌러 주세요.</p>}
         {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
         {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} devices={route.devices} />}
@@ -279,7 +279,7 @@ export default function App() {
         {route.name === "history" && <History app={api} />}
         {route.name === "tips" && <Tips key={route.focus} focus={route.focus} />}
         {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
-        {route.name!=="live" && route.name!=="home" && <Notices/>}
+        {route.name!=="live" && route.name!=="home" && route.name!=="settings" && <Notices/>}
       </main>
       </WardrobeHandoff.Provider>
       {route.name !== "live" && (

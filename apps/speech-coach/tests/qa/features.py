@@ -16,13 +16,13 @@ with sync_playwright() as w:
  tap('오늘 연습 시작')
  p.locator('.quick input').fill('도서관 좌석 개선');p.locator('.quick').screenshot(path='step.png')
  tap("다음 · 청중 고르기")
- tap('학회 리뷰어');tap('기기 없이');p.locator('.live').wait_for();tap('끝내기');tap('홈으로')
+ tap('학회 리뷰어');tap('수동 연습');p.locator('.live').wait_for();tap('끝내기');tap('저장하지 않고 홈으로')
  print('first PASS')
  tap('연습');p.get_by_placeholder('예: 동네',exact=False).fill('도서관 좌석 개선')
  p.get_by_placeholder('예: 운영',exact=False).fill('좌석,개선')
  for i,(text,confidence) in enumerate([('음 좌석',.91),('좌석 개선',.98),('음 '*10,.35),('가'*200,None)]):
   if i:tap('다시 연습')
-  tap('시작하기');p.locator('.live').wait_for()
+  tap('측정 시작');p.locator('.live').wait_for()
   p.wait_for_function('()=>window.sampleCount>=16');p.evaluate('window.sampleCount=0')
   p.evaluate("""([t,text,c])=>{window.offset+=t*1000;let r=[c==null?{transcript:text}:{transcript:text,confidence:c}];r.isFinal=true;window.mock.onresult({results:[r],resultIndex:0})}""",[20-i*2,text,confidence])
   if i>1:

@@ -31,8 +31,8 @@ with sync_playwright() as w:
  check('home')
  for k,label in [('history','기록'),('tips','팁북'),('settings','설정'),('prep','연습')]:
   tap(label);check(k)
- tap('학회 리뷰어');tap('시작하기')
- p.locator('dialog').wait_for();check('measurement-choice');tap('기기 전용으로 시작')
+ tap('학회 리뷰어');tap('측정 방식 선택')
+ p.locator('dialog').wait_for();check('measurement-choice');tap('마이크만으로 시작')
  p.locator('.live').wait_for()
  check('live');tap('끝내기');p.locator('.screen-report').wait_for();check('report')
  b.close()
