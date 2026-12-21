@@ -177,5 +177,12 @@
     ],
     "gloss": "① 술폰산 방향족 이오노머 sPPB 로 덮은 Zn 음극 (Zn–I₂) 에서 Zn²⁺ 탈용매화 에너지를 Gaussian 16 B3LYP/6-311G(2d,2p) 기체상 덩어리로 계산 ② E = E_wet − E_dry − n·E_water (부호 뒤집어 양수) — 물만 [Zn(H₂O)₆]²⁺ 물 6 개 19.1 eV ↔ SO₃⁻ 둘 + 물 넷에서 물 4 개 2.5 eV · Nafion figure-read ≈ 3.1–3.3 eV ③ 우리 계획 §2 ② 탈용매화 (같은 축에 놓지 말아야 할 '기체 총합' 의 실례 · 문헌 곁값 재현 후보) · ⑤ H-cell 실험 꼴 · ⑥ ATR R–SO₃⁻",
     "caution": "19.1 ↔ 2.5 eV 는 n (6 ↔ 4) · 끝 상태 (Zn²⁺ 2+ ↔ 중성 Zn(RSO₃)₂) 가 다른 반응 · 용매 · 분산 · BSSE · E/G 미기재 · 좌표 없음 · I₃⁻ 투과 축 단위 mol L⁻¹ 의심 → 값 인용 금지, 정의 · 함정만."
+  },
+  "liu2025_tocn_apam_anionic_nanocellulose_separator_zn_i2": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① 밀짚 TEMPO 산화 셀룰로스 나노섬유 + APAM 1 wt% 음이온 분리막 (Zn–I₂ · 2 M ZnSO₄) 논문의 보조 DFT — 셀룰로스 · APAM 과 Zn²⁺ (−0.05 · −0.08 eV) · SO₄²⁻ (−4.72 · −1.37 eV) 결합 에너지 네 개 (VASP PBE-D2 · 진공) ② E = E_ab − E_a − E_b 한 줄 정의 · 맨 이온 · 용매 0 · 전하 처리 · 양성자 상태 · BSSE 미기술 · 셀룰로스 조각은 산화 전 꼴 (그림 판독) ③ 우리 계획 §2 ① '진공 결합은 문헌 비교용 곁 · 교환을 주 보고량으로' 의 반면교사 + 채정 Fig 2 · 4 (σ · t_Zn²⁺ · Rct Ea · H 셀 UV-vis) 의 실험 기준선",
+    "caution": "Zn²⁺ 결합 −0.05 · −0.08 eV 는 맨 +2 이온 결합으로는 물리흡착 크기라 전하 처리가 불명 — 'Zn²⁺ 결합 에너지' 로 인용 금지 · 계산쌍 (산화 전 셀룰로스 대 APAM) ≠ 실험쌍 (TOCN 대 TOCN-A) · 'desolvation activation energy' 는 Rct 아레니우스 (실험) · H 셀 수용 쪽 = 탈이온수"
   }
 }
