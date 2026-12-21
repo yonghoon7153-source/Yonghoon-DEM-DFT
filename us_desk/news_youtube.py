@@ -29,6 +29,16 @@ logger = logging.getLogger(__name__)
 NOISE_KEYWORDS = (
     "쇼핑", "특가", "맛집", "레시피", "쿠폰", "할인", "공동구매", "로또", "운세",
     "weather", "horoscope", "recipe", "celebrity", "sports", "nfl", "nba",
+    # MarketWatch personal-finance family drama / advice columns (non-market noise)
+    "my brother", "my sister", "my wife", "my husband", "my parents", "my son ", "my daughter",
+    "am i selfish", "do i say yes", "i retired at", "christmas gifts", "bookmarked: news stories",
+    "조던 카드", "낙찰", "신규 상장", "22일 상장",
+)
+
+_US_INDEX_RECAP_RE = re.compile(
+    r"(오전\s*브리핑|1분\s*시황|이슈인사이드|주요\s*3대\s*지수|s&p\s*500.*상승|나스닥\s*[0-9.]+%|"
+    r"christmas\s+miracle|correction\s+territory|wild\s+week\s+in\s+stocks|daily\s+briefing)",
+    re.I,
 )
 
 # 한국어 피드에서 국내 증시 전용 기사(코스피·코스닥·국내증권사 내부 등)가 미장 브리핑에 혼입되지 않도록 차단
@@ -46,36 +56,43 @@ KO_US_FILTER_KWS = (
 )
 
 US_TOPIC_RULES: list[tuple[str, tuple[str, ...]]] = [
-    ("AI·반도체·빅테크", (
-        "엔비디아", "nvidia", "nvda", "반도체", "chip", "semiconductor", "ai", "인공지능",
-        "빅테크", "애플", "apple", "마이크로소프트", "microsoft", "구글", "alphabet", "메타", "meta",
-        "아마존", "amazon", "브로드컴", "broadcom", "amd", "tsmc", "팔란티어", "palantir", "오픈ai", "openai",
+    ("워싱턴·AI 규제·지정학", (
+        "수출통제", "export control", "밀반출", "scandal", "waico", "내각", "상원", "senate",
+        "하원", "congress", "관세", "tariff", "트럼프", "trump", "제재", "군비", "해병대", "지정학",
+    )),
+    ("실리콘밸리·AI 빅테크", (
+        "앤트로픽", "anthropic", "클로드", "claude", "오픈ai", "openai", "애플", "apple",
+        "구글", "alphabet", "메타", "meta", "아마존", "amazon", "팔란티어", "palantir",
+        "gta", "빅테크", "ai 투자 2차",
+    )),
+    ("반도체·메모리·공급망", (
+        "마이크론", "micron", "엔비디아", "nvidia", "nvda", "반도체", "chip", "semiconductor",
+        "d램", "hbm", "브로드컴", "broadcom", "amd", "tsmc",
+    )),
+    ("보안·양자·크립토", (
+        "quantum", "양자", "cryptography", "암호", "nsa", "rogue ai", "해킹", "보안",
+        "비트코인", "bitcoin", "btc", "크립토", "crypto", "가상자산", "이더리움",
+    )),
+    ("원전·우주·월가 머니무브", (
+        "스페이스x", "spacex", "스타십", "starship", "로켓", "테슬라", "tesla", "tsla",
+        "nuclear", "smr", "원전", "우라늄", "주차비", "인프라 투자", "스매시 키친", "캡틴 아메리카",
+        "인수", "합병", "m&a", "보잉", "boeing", "유가", "oil", "wti", "gold",
     )),
     ("연준·금리·국채", (
         "연준", "fed", "fomc", "파월", "powell", "금리", "rate", "국채", "treasury", "yield",
-        "인플레", "inflation", "cpi", "pce", "고용", "jobs", "payroll", "gdp", "달러", "dollar",
-    )),
-    ("테슬라·모빌리티·우주", (
-        "테슬라", "tesla", "tsla", "전기차", "ev", "로보택시", "자율주행", "스페이스x", "spacex",
-        "우주", "로켓", "보잉", "boeing", "리비안", "rivian",
-    )),
-    ("관세·정책·지정학", (
-        "트럼프", "trump", "관세", "tariff", "무역", "trade", "중국", "china", "수출", "export",
-        "제재", "상원", "하원", "백악관", "senate", "congress", "지정학", "중동",
+        "인플레", "inflation", "cpi", "pce", "고용", "jobs", "payroll", "gdp", "달러",
     )),
     ("실적·어닝·월가", (
         "실적", "어닝", "earnings", "매출", "revenue", "가이던스", "guidance", "배당", "자사주",
-        "목표가", "투자의견", "월가", "wall street", "ipo", "인수", "합병", "m&a",
-    )),
-    ("에너지·원자재·크립토", (
-        "유가", "원유", "oil", "wti", "금값", "gold", "은", "구리", "비트코인", "bitcoin", "btc",
-        "크립토", "crypto", "이더리움", "에너지", "원전", "우라늄",
+        "목표가", "투자의견", "월가", "wall street", "ipo",
     )),
     ("뉴욕증시·지수", (
         "뉴욕증시", "나스닥", "nasdaq", "s&p", "다우", "dow", "러셀", "russell", "vix",
         "산타랠리", "랠리", "rally", "증시", "stocks", "market", "선물", "futures",
     )),
 ]
+
+_US_LOW_STORY_TOPICS = {"뉴욕증시·지수", "미국증시·글로벌"}
 
 US_NEWS_RSS_FEEDS: list[tuple[str, str, str]] = [
     ("연합인포맥스", "https://news.einfomax.co.kr/rss/S1N2.xml", "ko"),
@@ -295,26 +312,37 @@ def _build_us_hot_topics(news: list[dict[str, Any]], videos: list[dict[str, Any]
     for v in videos:
         v_by_topic.setdefault(v.get("topic") or "미국증시·글로벌", []).append(v)
 
-    ranked = sorted(
-        by_topic.items(),
-        key=lambda kv: (len(kv[1]) + len(v_by_topic.get(kv[0], [])), kv[1][0].get("published", "")),
-        reverse=True,
-    )
+    def _topic_weight(kv: tuple[str, list[dict[str, Any]]]) -> tuple[float, str]:
+        tp_k, items = kv
+        base = sum(0.6 if _US_INDEX_RECAP_RE.search(it.get("title", "")) else 2.2 for it in items)
+        base += sum(0.5 if _US_INDEX_RECAP_RE.search(v.get("title", "")) else 1.4 for v in v_by_topic.get(tp_k, []))
+        if tp_k in _US_LOW_STORY_TOPICS:
+            base *= 0.4
+        return (base, items[0].get("published", "") if items else "")
+
+    ranked = sorted(by_topic.items(), key=_topic_weight, reverse=True)
     hot: list[dict[str, Any]] = []
     for topic, items in ranked[:5]:
-        ko_items = [x for x in items if x.get("lang") == "ko"]
-        lead = ko_items[0] if ko_items else items[0]
+        items_sorted = sorted(
+            items,
+            key=lambda x: (0 if _US_INDEX_RECAP_RE.search(x.get("title", "")) else 1, 1 if x.get("lang") == "ko" else 0, x.get("published", "")),
+            reverse=True,
+        )
+        ko_items = [x for x in items_sorted if x.get("lang") == "ko"]
+        lead = items_sorted[0]
         rel_v = v_by_topic.get(topic, [])[:3]
-        news_urls = [str(it.get("url") or "").strip() for it in items if it.get("url")]
+        news_urls = [str(it.get("url") or "").strip() for it in items_sorted if it.get("url")]
         video_ids = [str(v.get("video_id") or "").strip() for v in rel_v if v.get("video_id")]
         sources = [
             {"source": it.get("source", ""), "title": it.get("title", ""), "url": it.get("url", "")}
-            for it in (ko_items[:2] + [x for x in items if x not in ko_items[:2]])[:3]
+            for it in (ko_items[:2] + [x for x in items_sorted if x not in ko_items[:2]])[:3]
         ]
+        summary_txt = lead.get("summary") or f"{topic} 관련 주요 외신·국내 보도 {len(news_urls)}건 집계"
         hot.append({
             "topic": topic,
             "headline": lead.get("title", ""),
-            "summary": lead.get("summary") or f"{topic} 관련 주요 외신·국내 보도 {len(news_urls)}건 집계",
+            "hook": summary_txt[:140],
+            "summary": summary_txt,
             "news_count": len(news_urls),
             "video_count": len(video_ids),
             "news_urls": news_urls,

@@ -40,30 +40,41 @@
 </section>
 {% endif %}
 
-{# ── 오늘의 핫이슈 Top 5 요약 카드 (카드·드로어 동일 객체, 미검수 정직 표기) ── #}
+{# ── 오늘의 핵심 뉴스 스토리 Top 5 카드 (발단·전개·관전포인트 스토리텔링) ── #}
 {% if B.hot_topics %}
 <section id="hot-topics" style="margin-bottom:22px;scroll-margin-top:96px;">
-  <div class="panel-head" style="margin-bottom:10px;">
+  <div class="panel-head" style="margin-bottom:12px;">
     <div>
-      <h2 class="panel-title">오늘 뉴스 · 유튜브 집중 핫이슈</h2>
-      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">기준일 {{ B.date }} · 카드를 클릭하면 원문 대조 요약본과 신빙성 검수 상세가 열립니다.</div>
+      <h2 class="panel-title">{{ '오늘의 미장 뉴스 스토리 TOP 5' if is_us else '오늘의 국장 뉴스 스토리 TOP 5' }}</h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">기준일 {{ B.date }} · 지수 나열 대신 오늘 시장을 움직인 사건·기업·정책 스토리를 발단→전개→관전 포인트로 읽습니다.</div>
     </div>
   </div>
   <div class="topic-grid">
     {% for tp in B.hot_topics %}
-    <button type="button" id="topic-{{ loop.index0 }}" class="topic-card topic-card-btn" data-topic-idx="{{ loop.index0 }}">
-      <div class="topic-top">
-        <span class="topic-badge">{{ tp.topic }}</span>
-        {% if tp.credibility %}
-        <span class="cred-pill cred-{{ 'high' if tp.credibility == '높음' else ('warn' if tp.credibility == '주의' else 'mid') }}">신빙성 {{ tp.credibility }}</span>
-        {% else %}
-        <span class="cred-pill cred-unreviewed">미검수</span>
+    {% set _hook = tp.hook or tp.summary or tp.overview %}
+    <button type="button" id="topic-{{ loop.index0 }}" class="topic-card topic-card-btn{% if loop.first %} is-lead{% endif %}" data-topic-idx="{{ loop.index0 }}">
+      <div>
+        <div class="topic-top">
+          <span class="topic-badge"><span class="story-num">0{{ loop.index }}</span> {{ tp.topic }}</span>
+          {% if tp.credibility %}
+          <span class="cred-pill cred-{{ 'high' if tp.credibility == '높음' else ('warn' if tp.credibility == '주의' else 'mid') }}">신빙성 {{ tp.credibility }}</span>
+          {% else %}
+          <span class="cred-pill cred-unreviewed">미검수</span>
+          {% endif %}
+        </div>
+        <div class="topic-hl">{{ tp.headline }}</div>
+        {% if _hook %}<div class="topic-hook">{{ _hook }}</div>{% endif %}
+        {% if tp.watch_tickers %}
+        <div class="story-tags">
+          {% for tk in tp.watch_tickers[:4] %}
+          <span class="story-tag">{{ tk.name or tk.code }}</span>
+          {% endfor %}
+        </div>
         {% endif %}
       </div>
-      <div class="topic-hl">{{ tp.headline }}</div>
       <div class="topic-foot">
-        <span class="topic-meta">뉴스 {{ tp.news_count }}건 · 유튜브 {{ tp.video_count }}편</span>
-        <span class="topic-cta">전체 요약 →</span>
+        <span class="topic-meta">원문 {{ tp.news_count }}건{% if tp.video_count %} · 유튜브 {{ tp.video_count }}편{% endif %}</span>
+        <span class="topic-cta">스토리 읽기 →</span>
       </div>
     </button>
     {% endfor %}

@@ -1949,25 +1949,57 @@
       subEl.textContent = "기준일 " + (b.date || "-") + " · 연결 원문 뉴스 " + relNews.length + "건 · 경제 유튜브 " + relYt.length + "편";
 
       var html = "";
-      if (hasCred && tp.credibility_note) {
+      var credNote = tp.credibility_note || tp.credibility_reason || "";
+      var leadSummary = tp.overview || tp.summary || "";
+      var factList = (Array.isArray(tp.facts) && tp.facts.length) ? tp.facts : ((Array.isArray(tp.points) && tp.points.length) ? tp.points : []);
+      var tipText = tp.beginner_tip || tp.fact_check || "";
+
+      if (tp.headline) {
+        html += '<div class="story-drawer-hl">' + escapeHtml(tp.headline) + "</div>";
+      }
+
+      if (hasCred && credNote) {
         html += '<div style="padding:10px 12px;margin-bottom:14px;border-radius:var(--r-sm);background:' +
           (tp.credibility === "주의" ? "var(--warn-soft);color:var(--warn)" : "var(--ok-soft);color:var(--ok)") +
-          ';font-size:var(--fs-xs);font-weight:600;line-height:1.5;word-break:keep-all;">🔍 팩트·신빙성 검수 메모: ' + escapeHtml(tp.credibility_note) + "</div>";
+          ';font-size:var(--fs-xs);font-weight:600;line-height:1.5;word-break:keep-all;">🔍 팩트·신빙성 검수 메모: ' + escapeHtml(credNote) + "</div>";
       } else if (!hasCred) {
         html += '<div class="risk-panel risk-warn">⚠ <b>미검수 원문:</b> 아직 내부·교차 팩트체크 요약이 완료되지 않은 수집 목록입니다. 아래 원문 링크를 직접 확인하세요.</div>';
       }
 
-      if (tp.overview) {
+      if (Array.isArray(tp.story_arc) && tp.story_arc.length) {
+        html += '<div class="check-sec"><h3><span>스토리 흐름</span></h3><ol class="story-arc">';
+        tp.story_arc.forEach(function (st, sIdx) {
+          if (!st || !st.text) return;
+          var lbl = st.label || (sIdx === 0 ? "발단" : (sIdx === 1 ? "전개" : "관전 포인트"));
+          html += '<li class="story-step"><span class="story-step-lbl">' + escapeHtml(lbl) + '</span><div class="story-step-txt">' + escapeHtml(st.text) + "</div></li>";
+        });
+        html += "</ol></div>";
+      } else if (leadSummary) {
         html += '<div class="check-sec"><h3><span>전체 핵심 요약</span></h3>';
-        html += '<div class="summary-box">' + escapeHtml(tp.overview) + "</div></div>";
-      } else {
-        html += '<div class="check-sec"><h3><span>대표 헤드라인 (원문)</span></h3>';
-        html += '<div class="summary-box">' + escapeHtml(tp.headline || "") + "</div></div>";
+        html += '<div class="summary-box">' + escapeHtml(leadSummary) + "</div></div>";
+      } else if (tp.hook) {
+        html += '<div class="check-sec"><h3><span>핵심 요약</span></h3>';
+        html += '<div class="summary-box">' + escapeHtml(tp.hook) + "</div></div>";
       }
 
-      if (tp.facts && tp.facts.length) {
+      if (Array.isArray(tp.watch_tickers) && tp.watch_tickers.length) {
+        html += '<div class="check-sec"><h3><span>관련 종목 차트 바로 보기</span></h3><div class="story-stock-chips">';
+        tp.watch_tickers.forEach(function (tk) {
+          if (!tk) return;
+          var code = String(tk.code || "").trim();
+          var name = String(tk.name || code).trim();
+          if (code && tk.clickable !== false) {
+            html += '<button type="button" class="story-stock-chip" data-story-stock="' + escapeHtml(code) + '">📈 ' + escapeHtml(name) + ' <span class="mono muted">' + escapeHtml(code) + "</span></button>";
+          } else if (name) {
+            html += '<span class="story-stock-chip is-static">' + escapeHtml(name) + "</span>";
+          }
+        });
+        html += "</div></div>";
+      }
+
+      if (factList.length) {
         html += '<div class="check-sec"><h3><span>원문 대조 팩트</span></h3><ul class="check-list">';
-        tp.facts.forEach(function (f) {
+        factList.forEach(function (f) {
           html += '<li class="check-item"><span class="chk-dot chk-ok">✓</span><div style="word-break:keep-all;">' + escapeHtml(f) + "</div></li>";
         });
         html += "</ul></div>";
@@ -1980,8 +2012,8 @@
         html += "</div></div>";
       }
 
-      if (tp.beginner_tip) {
-        html += '<div style="padding:10px 12px;margin-bottom:16px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-2);line-height:1.55;word-break:keep-all;">💡 <b>초보자 체크포인트:</b> ' + escapeHtml(tp.beginner_tip) + "</div>";
+      if (tipText) {
+        html += '<div style="padding:10px 12px;margin-bottom:16px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-2);line-height:1.55;word-break:keep-all;">💡 <b>투자자 체크포인트:</b> ' + escapeHtml(tipText) + "</div>";
       }
 
       if (relNews.length) {
@@ -2002,6 +2034,12 @@
 
       html += '<p class="muted" style="margin-top:14px;font-size:var(--fs-3xs);">본 요약은 수집된 공개 기사·영상 기반 참고 자료이며 <b>투자 권유가 아닙니다.</b></p>';
       body.innerHTML = html;
+      body.querySelectorAll("[data-story-stock]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var stCode = btn.getAttribute("data-story-stock");
+          if (stCode) openStockDrawer(stCode, lastDrawerTrigger);
+        });
+      });
     });
   }
 

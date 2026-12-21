@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "MNST": {
     "code": "MNST",
@@ -2022,7 +2022,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "DPZ": {
     "code": "DPZ",
@@ -2875,7 +2875,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "AEIS": {
     "code": "AEIS",
@@ -3728,7 +3728,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "ARWR": {
     "code": "ARWR",
@@ -4581,7 +4581,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "CRUS": {
     "code": "CRUS",
@@ -5434,7 +5434,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "ICUI": {
     "code": "ICUI",
@@ -6287,7 +6287,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "HTFL": {
     "code": "HTFL",
@@ -7110,7 +7110,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "IQMX": {
     "code": "IQMX",
@@ -8056,7 +8056,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "HAPN": {
     "code": "HAPN",
@@ -8909,7 +8909,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "BX": {
     "code": "BX",
@@ -9924,7 +9924,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "AEM": {
     "code": "AEM",
@@ -10929,7 +10929,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "CMG": {
     "code": "CMG",
@@ -11782,7 +11782,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "JBL": {
     "code": "JBL",
@@ -12797,7 +12797,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "OMC": {
     "code": "OMC",
@@ -13650,7 +13650,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "SNA": {
     "code": "SNA",
@@ -14503,7 +14503,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "CACI": {
     "code": "CACI",
@@ -15356,7 +15356,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "MAIR": {
     "code": "MAIR",
@@ -16307,7 +16307,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "SNAP": {
     "code": "SNAP",
@@ -17160,7 +17160,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "HRB": {
     "code": "HRB",
@@ -18013,7 +18013,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "PSLV": {
     "code": "PSLV",
@@ -18866,7 +18866,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "VZLA": {
     "code": "VZLA",
@@ -19719,7 +19719,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "VGZ": {
     "code": "VGZ",
@@ -20572,7 +20572,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "ERC": {
     "code": "ERC",
@@ -21425,7 +21425,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "ARKK": {
     "code": "ARKK",
@@ -22260,7 +22260,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   },
   "XLV": {
     "code": "XLV",
@@ -23095,6 +23095,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run16_20261221124934"
+    "release_tag": "run18_20261221134720"
   }
 }

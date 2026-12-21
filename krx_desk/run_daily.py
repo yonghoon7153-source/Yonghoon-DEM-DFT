@@ -1669,9 +1669,9 @@ def run_pipeline(
         prev_briefing = None
         prev_audited = False
         for cand_bp in (
+            COMICS_DIR / today_kst / f"briefing_{today_kst}.json",
             active_rel / "briefing.json",
             LATEST_DIR / "briefing.json",
-            COMICS_DIR / today_kst / f"briefing_{today_kst}.json",
         ):
             if not cand_bp.exists():
                 continue

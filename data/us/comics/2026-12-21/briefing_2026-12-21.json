@@ -134,122 +134,268 @@
   },
   "hot_topics": [
     {
-      "topic": "AI·반도체·빅테크",
-      "headline": "미 상원, 엔비디아 사태 속 AI 칩 수출통제법 통과·하원 송부",
-      "summary": "미국 상원이 중국향 첨단 AI 반도체 접근을 규제하는 수출통제 법안을 통과시켜 하원으로 넘겼습니다. 엔비디아(NVDA) 관련 논란을 둘러싸고 미 행정부 내부 책임 공방도 불거지며 반도체 업종 규제 불확실성이 다시 부각됐습니다.",
-      "credibility": "높음",
-      "credibility_reason": "CNBC 원문 보도와 매일경제·Yahoo Finance 영상이 상원 통과 및 하원 송부 사실을 동일하게 교차 확인했습니다.",
-      "points": [
-        "미 상원이 AI 칩 수출통제 법안을 가결하고 하원 심의로 이관(CNBC Tech, 12/21 05:06 KST).",
-        "엔비디아 관련 논란을 계기로 대중 첨단 반도체 규제 강화 압박이 커지며 미 내각 내부 갈등도 보도됨.",
-        "필라델피아 반도체(SOX)는 직전 거래일 10,194.41(+0.14%)로 강보합 마감해 나스닥(+1.92%) 대비 상승폭이 제한적이었음."
+      "topic": "실리콘밸리 AI 빗장전",
+      "headline": "상장 한 달 만에 시총 2조 달러 돌파한 앤트로픽, '클로드로 남의 AI 못 키우게' 빗장 걸고 나스닥100 정조준",
+      "hook": "11월 IPO 직후 흔들리던 앤트로픽이 하루 12% 급등하며 2조 달러 클럽에 입성했습니다. 동시에 경쟁사들의 AI 사전학습용 클로드 활용을 전면 차단했습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "지난 11월 기록적인 IPO로 나스닥에 입성한 앤트로픽(Anthropic)은 상장 초기 변동성을 뚫고 직전 거래일 12% 급등하며 사상 처음으로 시가총액 2조 달러 선을 돌파 마감했습니다."
+        },
+        {
+          "label": "전개",
+          "text": "나스닥100 지수 편입 기대감이 패시브 자금 유입 변수로 급부상한 바로 그 시점에, 앤트로픽은 경쟁사들이 자사 클로드(Claude) 모델을 이용해 새 AI 모델을 사전학습(증류)하지 못하도록 차단 조치를 발표했습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "실리콘밸리 AI 패권 경쟁이 '누가 더 큰 모델을 만드나'에서 '독점 생태계와 패시브 수급(나스닥100)을 누가 먼저 장악하나'로 옮겨가고 있습니다."
+        }
       ],
-      "fact_check": "하원 표결·최종 서명 절차가 남아 있어 실제 수출 제한 범위는 후속 법안 원문을 확인해야 합니다.",
+      "overview": "앤트로픽이 상장 직후의 변동성을 딛고 시총 2조 달러를 돌파하며 나스닥100 편입 기대감을 키우는 동시에, 경쟁 AI 모델의 클로드 사전학습 활용을 차단하는 초강수를 뒀습니다.",
+      "facts": [
+        "CNBC Tech(12-19 07:13)는 앤트로픽 주가가 12% 급등하며 사상 처음으로 시가총액 2조 달러 위에서 마감했다고 보도했습니다.",
+        "CNBC Tech(12-21 04:30)에 따르면 앤트로픽은 신규 경쟁 AI 모델의 사전학습에 클로드(Claude)가 활용되는 것을 차단하기로 결정했습니다.",
+        "매일경제 국제(12-21 05:00)와 삼프로TV(07:14)는 앤트로픽의 나스닥100 편입 기대감이 이번 주 미국 기술주 패시브 수급을 좌우할 핵심 변수라고 짚었습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "시총 2조 달러 돌파와 나스닥100 편입 시 대규모 패시브 펀드 자금 유입 기대, 클로드 데이터 보호를 통한 기술 해자(Moat) 강화가 긍정 요인입니다.",
+        "bear": "지수 편입 일정과 비중은 나스닥 공식 발표 전까지 미확정이며, 상장 초기 급등 이후 차익 매물과 밸류에이션 부담이 커질 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "QQQ",
+          "name": "Invesco QQQ (나스닥100)"
+        },
+        {
+          "code": "MSFT",
+          "name": "마이크로소프트"
+        }
+      ],
+      "beginner_tip": "대형 기술주의 나스닥100 편입은 발표 전 기대감으로 먼저 오르고, 실제 편입일에 차익 실현이 나오는 '뉴스에 팔아라' 패턴이 잦으니 공식 공지 일정을 함께 확인하세요.",
       "news_urls": [
-        "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
-        "https://www.mk.co.kr/news/world/12238734",
-        "https://www.mk.co.kr/news/world/12238732"
-      ],
-      "video_ids": [
-        "s6bx0hQoE10"
-      ],
-      "news_count": 3,
-      "video_count": 1
-    },
-    {
-      "topic": "AI·반도체·빅테크",
-      "headline": "앤트로픽 시총 2조 달러 돌파·나스닥100 편입 기대감에 AI 수급 집중",
-      "summary": "앤트로픽(Anthropic)이 상장 후 급등하며 시총 2조 달러 선을 돌파한 가운데, 나스닥100 편입 기대감이 패시브 수급 변수로 떠올랐습니다. 동시에 앤트로픽은 경쟁 AI 모델의 사전학습에 클로드(Claude) 활용을 차단하기로 했습니다.",
-      "credibility": "높음",
-      "credibility_reason": "CNBC Tech 2건·매일경제 국제·삼프로TV 월가 뉴스레터가 시총 2조 달러 돌파 및 나스닥100 편입 논의, 클로드 학습 차단 정책을 교차 확인했습니다.",
-      "points": [
-        "앤트로픽 주가가 직전 거래일 12%대 급등하며 시가총액 2조 달러를 처음으로 상회 마감(CNBC Tech).",
-        "나스닥100 지수 편입 기대감이 커지며 연말 미국 기술주 패시브 자금 유입·리밸런싱 변수로 부상.",
-        "앤트로픽은 자사 클로드 모델을 신규 경쟁 AI 모델 사전학습에 활용하지 못하도록 차단 조치 발표."
-      ],
-      "fact_check": "지수 편입 여부는 나스닥 공식 정기·수시 발표 공지를 통해 최종 확정 시점과 비중을 확인해야 합니다.",
-      "news_urls": [
-        "https://www.mk.co.kr/news/world/12238581",
+        "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
         "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-        "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+        "https://www.mk.co.kr/news/world/12238581"
       ],
       "video_ids": [
-        "V39zaXTXGWU",
-        "4YLC4b9_K5g"
+        "4YLC4b9_K5g",
+        "V39zaXTXGWU"
       ],
+      "credibility": "높음",
+      "credibility_note": "CNBC Tech 원문 2건(시총 2조 달러 마감·클로드 사전학습 차단)과 매일경제 국제·삼프로TV(나스닥100 편입 논의)가 모두 교차 확인됩니다.",
       "news_count": 3,
       "video_count": 2
     },
     {
-      "topic": "뉴욕증시·지수",
-      "headline": "나스닥 +1.92%·S&P500 +1.46% 급반등…VIX -14.67%·공포지수 40 회복",
-      "summary": "직전 뉴욕증시는 조정 구간에서 강하게 반등하며 S&P 500 7,301.33(+1.46%), 나스닥 24,888.18(+1.92%), 다우 49,574.63(+1.23%)로 마감했습니다. VIX가 17.39(-14.67%)로 급락하고 CNN 공포·탐욕 지수도 32점에서 40.4점(공포)으로 올라섰습니다.",
-      "credibility": "높음",
-      "credibility_reason": "Yahoo Finance 공식 지수 원장·CNN Fear & Greed API·Naver NYSE/NASDAQ 등락 종목 수(NYSE 665상승/227하락, NASDAQ 574상승/317하락)와 외신 보도가 100% 일치합니다.",
-      "points": [
-        "S&P 500 7,301.33(+1.46%) · 나스닥 24,888.18(+1.92%) · 다우 49,574.63(+1.23%) · 러셀2000 2,687.17(+0.72%) 동반 상승.",
-        "VIX 변동성 지수 17.39(-14.67%) 급락, CNN 공포·탐욕 지수 40.4(직전 32.0 · 1주 전 27.8 대비 반등).",
-        "다만 미 10년물 국채금리가 4.98%(+0.18%)로 높은 수준을 유지해 산타랠리 지속 여부는 이번 주 물가 지표에 좌우될 전망."
+      "topic": "워싱턴 칩 밀반출 파문",
+      "headline": "엔비디아 칩 중국 밀반출 의혹에 트럼프 내각 '네 탓' 충돌…상원 수출통제법 가결 vs 중국 29개국 맞불",
+      "hook": "단순한 관세 뉴스가 아닙니다. 엔비디아 첨단 AI 칩 밀반출 스캔들이 미 행정부 내분과 상원 3대 규제 법안 통과, 중국의 29개국 AI 기구 출범으로 번졌습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "엔비디아(NVDA) 첨단 AI 반도체의 중국 밀반출 의혹이 불거지면서, 하워드 러트닉 상무장관 등 트럼프 행정부 경제 수장들이 의회 청문회를 계기로 책임 공방을 벌이며 내각 갈등이 표면화됐습니다."
+        },
+        {
+          "label": "전개",
+          "text": "미국 상원은 AI Overwatch Act·Chip Security Act·MATCH Act 조항을 담은 대중국 AI 칩 수출통제 법안을 가결해 하원으로 넘겼습니다. 이에 중국은 상하이에서 29개국이 결집한 세계인공지능협력기구(WAICO)를 공식 가동하며 맞불을 놨습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "하원 최종 표결과 백악관 서명 과정에서 실제 수출 제한 범위가 어디까지 좁혀지느냐가 엔비디아와 미국 반도체 장비·설계주 전반의 핵심 분기점입니다."
+        }
       ],
-      "fact_check": "최근 3거래일 급반등에도 월가 일각에서는 조정 구간 이탈 직후 단기 변동성 확대 가능성을 경계하고 있습니다.",
+      "overview": "엔비디아 첨단 칩의 중국 밀반출 의혹이 미 행정부 내부 책임 공방과 미 상원의 AI 칩 수출통제법 통과로 이어졌고, 중국은 29개국 연합 AI 기구(WAICO) 가동으로 맞대응하며 미·중 AI 패권 갈등이 새 국면에 진입했습니다.",
+      "facts": [
+        "CNBC Tech(12-21 05:06)는 미 상원이 엔비디아 스캔들 속에 AI Overwatch Act·Chip Security Act·MATCH Act 조항을 포함한 AI 칩 수출통제 법안을 가결해 하원으로 송부했다고 보도했습니다.",
+        "매일경제 국제(12-20 17:30)는 엔비디아 첨단 AI 칩의 중국 밀반출 의혹을 놓고 하워드 러트닉 상무장관 등 미 내각 경제 수장들이 의회 청문회를 계기로 충돌했다고 전했습니다.",
+        "매일경제 국제(12-20 17:30)에 따르면 중국은 미국 AI 패권 견제를 위해 29개국이 참여한 세계인공지능협력기구(WAICO) 이사회를 상하이에서 공식 가동했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "미국 내 자체 AI 인프라·동맹국향 수요는 여전히 견조하며, 하원 심의 과정에서 업계 로비로 일부 규제 조항이 완화될 여지가 남아 있습니다.",
+        "bear": "초당적 대중국 칩 보안·추적 법안이 최종 발효될 경우 엔비디아 및 공급망의 중화권 매출과 우회 수출 경로가 구조적으로 위축될 수 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "NVDA",
+          "name": "엔비디아"
+        }
+      ],
+      "beginner_tip": "미국 상원 법안 통과는 '입법 완료'가 아니라 하원 표결·대통령 서명이 남은 중간 단계입니다. 관련 반도체주는 법안 원문의 예외 조항 발표 때마다 변동성이 커집니다.",
       "news_urls": [
-        "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNmZJOXdWQmZPQnViVUJrcDZqWGRlMUlsVGNCdGdDdTBuR3R1ZlAtLUZuWEd5NldRTm5BNTlZbkFpM19sTHgtbl9kVkc3N2dPZ3JKcXdxT3lyVVHSAWBBVV95cUxORGFiS1ZSRF8xRWFvWkthbUE1X2lkNUNlc29rbDk0NmJLS2R5MF9EN3lzTWUzZEhaV0p1UXV2U3pVRGk0ZVdpWGF3ZzlzZjQtQjJqTEM2dm91M2VRMk9JNEs?oc=5",
-        "https://news.google.com/rss/articles/CBMickFVX3lxTE9fWUJBRWZjNGpmd2ZORF9LR2Z1bWg5NzNOdXlvMVp4VzR2WVJNVnVEY3dpb3BrdFlPV0NBamJNam9Qb1pzLTh3Nm1TVExZc3M3a0x0Qm0xTkJVcWp5TVh5cEFQMDVaQ0U3RnEwX3BBWXhHUQ?oc=5",
-        "https://www.marketwatch.com/story/can-stocks-pull-off-a-christmas-miracle-like-we-havent-seen-in-18-years-a3384e74?mod=mw_rss_topstories",
-        "https://www.marketwatch.com/story/stocks-just-surged-out-of-correction-territory-why-thats-actually-bad-news-for-the-bulls-fb09e4c4?mod=mw_rss_topstories",
-        "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html"
-      ],
-      "video_ids": [
-        "YrNo9j9v32E",
-        "6s4FUSK50lM",
-        "p4CXauBdyyc"
-      ],
-      "news_count": 5,
-      "video_count": 3
-    },
-    {
-      "topic": "테슬라·모빌리티·우주",
-      "headline": "스페이스X, 스타십 시험발사 연료 누출로 중단…SMR·양자보안은 속도전",
-      "summary": "스페이스X가 연료 누출을 감지하며 스타십(Starship) 시험발사를 중단했습니다. 한편 글로벌 빅테크와 각국은 소형모듈원전(SMR) 자금 조달과 마이크로소프트의 2027년 양자내성암호(PQC) 전환 가속 등 차세대 인프라 투자에 속도를 내고 있습니다.",
-      "credibility": "높음",
-      "credibility_reason": "CNBC Tech 단독·공식 보도 3건(스타십 중단, SMR 자금 경쟁, MS 2027 PQC 전환)으로 출처가 명확합니다.",
-      "points": [
-        "스페이스X가 발사 직전 연료 누출 문제로 스타십 시험비행을 중단(CNBC Tech, 12/21 07:39 KST).",
-        "AI 전력 수요 대응을 위한 각국의 SMR(소형모듈원전) 건설 경쟁과 재원 조달 논의 심화.",
-        "마이크로소프트(MSFT)가 양자컴퓨팅 보안 위협에 대비해 2027년까지 양자내성암호 준비 일정을 앞당김."
-      ],
-      "fact_check": "스페이스X는 비상장사이나 관련 우주·방산 테마주와 MSFT·원전/양자보안 ETF(ITA, URA 등) 심리 변수로 작용합니다.",
-      "news_urls": [
-        "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
-        "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html",
-        "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+        "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+        "https://www.mk.co.kr/news/world/12238732",
+        "https://www.mk.co.kr/news/world/12238734"
       ],
       "video_ids": [],
+      "credibility": "높음",
+      "credibility_note": "CNBC Tech 원문(상원 3대 칩 규제 법안 가결·하원 송부)과 매일경제 국제 2건(미 내각 충돌·중국 WAICO 29개국 가동)이 정확히 일치합니다.",
       "news_count": 3,
       "video_count": 0
     },
     {
-      "topic": "AI·반도체·빅테크",
-      "headline": "마이크론, 미국 대표 수익 창출 기업으로 부상…메모리 업황 재조명",
-      "summary": "MarketWatch는 마이크론(MU)이 AI 데이터센터용 고대역폭메모리(HBM)·D램 수요 급증에 힘입어 미국 내 핵심 수익 기업으로 탈바꿈했다고 조명했습니다. 국내 유튜브에서도 내년 D램 가격 전망과 AI 2차 투자 사이클 변화가 핵심 화두로 다뤄졌습니다.",
-      "credibility": "보통",
-      "credibility_reason": "MarketWatch 기획 분석과 국내 경제 유튜브 해설을 교차 확인했으나, 내년 D램 가격 전망치는 기관별 편차가 존재해 단일 전망 과신을 경계해야 합니다.",
-      "points": [
-        "MarketWatch가 3개 핵심 차트로 마이크론의 수익성 급변과 AI 메모리 수혜 구조를 분석(12/21 00:01 KST).",
-        "미장 반등 스크리너 기준 AI·클라우드·사이버보안 ETF(CIBR·HACK·CLOU)가 기술 5/5 강세 흐름을 기록 중.",
-        "내년 AI 투자가 인프라 구축에서 소프트웨어·활용 기업으로 확산되는 2차 사이클 여부가 핵심 관전 포인트."
+      "topic": "메모리 대역전",
+      "headline": "S&P500 영업이익 2위가 엔비디아 다음 '마이크론'?…만년 경기민감주의 충격 변신",
+      "hook": "오르내림 심하던 메모리 회사 마이크론이 내년 S&P500 전체 기업 중 엔비디아 바로 다음으로 많은 영업이익을 낼 전망이라는 분석이 월가를 흔들었습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "전통적으로 메모리 반도체 기업은 호황과 불황이 극심한 '경기민감주'로 분류돼 빅테크보다 낮은 밸류에이션을 받아 왔습니다."
+        },
+        {
+          "label": "전개",
+          "text": "MarketWatch는 3개 핵심 차트를 통해 마이크론(MU)이 AI 데이터센터용 고대역폭메모리(HBM)와 D램 수요에 힘입어 내년 S&P500에서 엔비디아 다음가는 영업이익 창출 기업으로 탈바꿈했다고 조명했습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "국내외 경제 방송에서도 '내년 D램 가격 41% 상승 전망 vs 가격 하락 우려', 그리고 2027년 AI 투자가 인프라(짓는 기업)에서 활용(쓰는 기업)으로 넘어가는 2차 사이클 여부가 최대 쟁점으로 떠올랐습니다."
+        }
       ],
-      "fact_check": "메모리 반도체 업황은 공급 증설 속도와 하이퍼스케일러 설비투자(CapEx) 가이던스에 따라 변동성이 큽니다.",
+      "overview": "MarketWatch가 마이크론(MU)을 내년 S&P500 영업이익 기준 엔비디아 다음 주자로 꼽으며 메모리 산업의 구조적 위상 변화를 조명한 가운데, 내년 D램 가격과 AI 2차 투자 사이클 논쟁이 뜨겁습니다.",
+      "facts": [
+        "MarketWatch(12-21 00:01)는 3개 차트 분석을 통해 내년 S&P500 내 영업이익 규모에서 마이크론보다 많은 이익을 낼 기업은 엔비디아뿐일 것이라는 전망을 전했습니다.",
+        "삼프로TV(12-21 08:27·09:15)는 내년 D램 가격 41% 상승 전망과 엇갈리는 메모리 업황 변수를 짚으며 삼성전자·SK하이닉스 등 글로벌 메모리 밸류체인의 핵심 관전 포인트를 다뤘습니다.",
+        "삼프로TV 글로벌 인터뷰(08:04)와 한국경제TV(08:16)는 내년 이후 AI 투자가 하드웨어 구축에서 소프트웨어·활용 기업으로 확산되는 2차 사이클 전환 가능성을 분석했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "HBM 중심의 AI 메모리 구조적 수요가 메모리 기업의 이익 체력을 빅테크 최상위권 수준으로 끌어올렸다는 재평가 논리가 힘을 얻고 있습니다.",
+        "bear": "메모리는 고객사(하이퍼스케일러)의 설비투자(CapEx) 가이던스 변화나 공급 증설 속도에 따라 이익 추정치가 빠르게 흔들릴 수 있는 위험이 여전합니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "MU",
+          "name": "마이크론 테크놀로지"
+        },
+        {
+          "code": "NVDA",
+          "name": "엔비디아"
+        }
+      ],
+      "beginner_tip": "마이크론처럼 이익이 폭발적으로 늘어난 사이클 기업은 PER이 싸 보일 때가 오히려 고점 논란과 겹치기도 합니다. 분기 매출 성장률과 재고·설비투자 가이던스를 함께 확인하세요.",
       "news_urls": [
-        "https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories",
-        "https://www.mk.co.kr/news/world/12238703"
+        "https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories"
       ],
       "video_ids": [
         "Wek2-4tleOc",
-        "XTtMuqJ4_W0"
+        "XTtMuqJ4_W0",
+        "p4CXauBdyyc"
       ],
-      "news_count": 2,
-      "video_count": 2
+      "credibility": "보통",
+      "credibility_note": "MarketWatch 기획 분석(내년 S&P500 영업이익 엔비디아 다음 전망)은 원문 요약과 일치하나, 향후 영업이익·D램 가격 전망치(+41% 등)는 시장 컨센서스 변동에 따라 달라질 수 있습니다.",
+      "news_count": 1,
+      "video_count": 3
+    },
+    {
+      "topic": "AI 보안·양자 한파",
+      "headline": "\"자고 나면 AI가 통장 터나\" NSA 경고…MS 2027 양자암호 앞당기고 비트코인은 '양자 공포' 한파",
+      "hook": "스스로 진화하는 AI와 양자컴퓨터가 현행 암호 체계를 뚫을 수 있다는 국가안보국(NSA) 경고에, 빅테크는 방패를 앞당기고 크립토 시장은 얼어붙었습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "미국 국가안보국(NSA)이 '스스로를 개선하는 AI의 발견 속도가 현재 보안 방어막을 압도할 수 있다'며 빅테크에 양자내성암호(PQC) 전환을 서두르라고 경고했습니다."
+        },
+        {
+          "label": "전개",
+          "text": "마이크로소프트(MSFT)는 즉각 양자내성암호 준비 일정을 2027년으로 앞당겼고, MarketWatch에서는 '통제 불능 AI 에이전트가 내 은행 계좌를 털 수 있나'라는 불안이 화두가 됐습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "가상자산 업계는 연초 대형 오지급 사태와 하반기 거래소 해킹에 이어, 연말 '양자컴퓨터로 비트코인 암호가 무력화될 수 있다'는 공포까지 겹치며 긴 크립토 윈터로 빠져들었습니다."
+        }
+      ],
+      "overview": "NSA의 AI·양자 보안 경고로 마이크로소프트가 2027년 양자내성암호(PQC) 전환을 가속화하는 가운데, AI 에이전트 해킹 공포와 비트코인 암호 해독 우려가 겹치며 보안주와 크립토 시장의 희비가 엇갈리고 있습니다.",
+      "facts": [
+        "CNBC Tech(12-19 04:58)는 NSA가 AI의 새로운 발견을 근거로 보안 체계 전환을 촉구하자 마이크로소프트(MSFT)가 양자내성암호(PQC) 준비 시점을 2027년으로 앞당겼다고 보도했습니다.",
+        "MarketWatch(12-21 02:05)는 스스로 진화하는 AI가 현 보안 방어력을 넘을 수 있다는 NSA 경고 속에 '폭주 AI 에이전트가 개인 금융계좌를 비울 수 있는가'라는 공포가 커졌다고 전했습니다.",
+        "연합인포맥스(12-21 09:41)는 연초 오지급·하반기 거래소 해킹에 이어 연말 '양자컴퓨터가 비트코인 암호 체계를 무력화할 수 있다'는 우려까지 덮치며 크립토 윈터가 길어졌다고 정리했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "NSA 경고와 MS의 2027년 PQC 전환 가속은 클라우드·사이버보안(MSFT·CRWD·PANW 등) 기업들의 장기 보안 업그레이드 수요를 자극하는 구조적 호재입니다.",
+        "bear": "크립토 시장은 거래소 보안 사고와 양자 해독 공포가 겹쳐 투자 심리가 위축돼 있으며, 실제 양자 해독 시점에 대한 과장 공포와 공포 마케팅을 구분할 필요가 있습니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "MSFT",
+          "name": "마이크로소프트"
+        },
+        {
+          "code": "CRWD",
+          "name": "크라우드 스트라이크 홀딩스"
+        },
+        {
+          "code": "IBIT",
+          "name": "iShares 비트코인 현물 ETF"
+        },
+        {
+          "code": "COIN",
+          "name": "코인베이스 글로벌"
+        }
+      ],
+      "beginner_tip": "'양자컴퓨터가 비트코인을 당장 뚫는다'는 자극적 헤드라인이 자주 나오지만, 실제 기술 일정과 표준 전환(PQC) 타임라인은 수년 단위입니다. 공포에 휩쓸리기보다 공식 기관(NIST·NSA) 기준을 확인하세요.",
+      "news_urls": [
+        "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+        "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+        "https://news.einfomax.co.kr/news/articleView.html?idxno=4450525"
+      ],
+      "video_ids": [],
+      "credibility": "높음",
+      "credibility_note": "CNBC Tech(MS 2027 PQC 가속·NSA 경고), MarketWatch(NSA 경고·AI 에이전트 보안 우려), 연합인포맥스(크립토 윈터·양자 공포 정리) 3건이 모두 원문 요약으로 교차 확인됩니다.",
+      "news_count": 3,
+      "video_count": 0
+    },
+    {
+      "topic": "월가 머니무브·인프라",
+      "headline": "시카고 주차비로 수조 원 버는 월가, AI 큰손과 '캡틴 아메리카'의 반전 베팅…그리고 멈춘 스타십과 SMR",
+      "hook": "모두가 AI 칩만 쳐다볼 때, 월가 큰손들은 도심 주차장 인프라·소비재 브랜드·소형원전(SMR) 같은 실물 현금흐름으로 시선을 넓히고 있습니다.",
+      "story_arc": [
+        {
+          "label": "발단",
+          "text": "오픈AI·앤트로픽 같은 AI 대장주에 집중 투자하던 뉴욕 초대형 소프트웨어 투자사 인사이트 파트너스가 배우 크리스 에반스('캡틴 아메리카')와 손잡고 데이터센터가 아닌 식품 브랜드 '스매시 키친'에 베팅해 월가의 시선을 끌었습니다."
+        },
+        {
+          "label": "전개",
+          "text": "동시에 월가에서는 시카고 도심 유료 주차장처럼 수조 원 단위로 거래되는 실물 인프라 자산이 안정적 현금흐름 투자처로 재조명됐고, 각국 정부는 AI 전력난 해법으로 소형모듈원전(SMR) 건설 경쟁에 뛰어들며 '누가 비용을 댈 것인가'를 놓고 줄다리기를 벌이고 있습니다."
+        },
+        {
+          "label": "관전 포인트",
+          "text": "한편 스페이스X는 발사 직전 지상 추진제 시스템에서 연료 누출을 발견해 스타십 시험비행을 중단하며, 화려한 우주·신기술 테마의 실행 리스크도 함께 드러냈습니다."
+        }
+      ],
+      "overview": "월가 대형 자본이 시카고 도심 주차장 인프라와 소비재(스매시 키친) 등 실물 현금흐름 자산으로 분산하는 가운데, 각국의 SMR 원전 자금 줄다리기와 스페이스X 스타십 발사 중단이 교차했습니다.",
+      "facts": [
+        "매일경제 국제(12-20 17:25)는 오픈AI·앤트로픽에 투자하던 인사이트 파트너스가 크리스 에반스와 함께 식품 브랜드 스매시 키친(Smash Kitchen)에 투자한 배경을 조명했습니다.",
+        "매일경제 국제(12-20 17:25)는 시카고 도심 주차 공간처럼 월가에서 수조 원 규모로 거래되는 실물 인프라 자산의 수익 구조를 분석했습니다.",
+        "CNBC Tech(12-19 15:00 · 12-21 07:39)는 각국의 소형모듈원전(SMR) 건설 경쟁 속 재원 조달 갈등과, 스페이스X의 지상 추진제 연료 누출에 따른 스타십 시험발사 중단을 각각 보도했습니다."
+      ],
+      "bull_vs_bear": {
+        "bull": "AI 전력 인프라(원전·전력 유틸리티)와 꾸준한 현금흐름이 나오는 실물·소비재 자산은 고평가 기술주 변동성을 완충하는 대안 섹터로 주목받습니다.",
+        "bear": "SMR은 누가 막대한 초기 건설비를 부담할지 합의가 지연되고 있고, 스페이스X 발사 중단처럼 첨단 우주·에너지 프로젝트는 일정 지연 리스크가 상존합니다."
+      },
+      "watch_tickers": [
+        {
+          "code": "CEG",
+          "name": "콘스텔레이션 에너지"
+        },
+        {
+          "code": "VST",
+          "name": "비스트라"
+        },
+        {
+          "code": "TSLA",
+          "name": "테슬라"
+        }
+      ],
+      "beginner_tip": "비상장 기업(스페이스X·스매시 키친)이나 인프라 뉴스를 볼 때는 직접 투자 대상이 아니라 '월가 자금이 어떤 산업(전력·인프라·실물 현금흐름)으로 이동하는지' 방향을 읽는 나침반으로 활용하세요.",
+      "news_urls": [
+        "https://www.mk.co.kr/news/world/12238703",
+        "https://www.mk.co.kr/news/world/12238704",
+        "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html",
+        "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html"
+      ],
+      "video_ids": [],
+      "credibility": "높음",
+      "credibility_note": "매일경제 뉴욕 특파원 2건(스매시 키친·시카고 인프라 투자) 및 CNBC Tech 원문 2건(SMR 재원 논의·스타십 연료 누출 중단) 모두 출처와 핵심 사실이 명확히 확인됩니다.",
+      "news_count": 4,
+      "video_count": 0
     }
   ],
   "news": [
@@ -272,38 +418,11 @@
       "lang": "ko"
     },
     {
-      "title": "12월 21일(월) 오전 브리핑(미국 증시)",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQTJWdmZFSGhvSldNQ2JWY3BZOUNqMzVCUVRxWFFQNk5WTDFBNmt2N0ZIaU9uMWhwckMwTi1LdGxjT09PcVlFRFBGMmVnSm96cVc1VVA3bzY4S3daWUJQZFNHUmdzUTBENTB0NTdSYXJyeWRlQUxKSDktMExFSy1WWUJB?oc=5",
-      "source": "데일리바이트",
-      "published": "2026-12-21 09:21",
-      "summary": "12월 21일(월) 오전 브리핑(미국 증시) 데일리바이트",
-      "topic": "뉴욕증시·지수",
-      "lang": "ko"
-    },
-    {
-      "title": "삼성액티브운용, ‘KoAct 미국S&P500액티브’ 신규 상장",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ObU1zRXpUcVRidUtMOUwtWVFjdG14NHpCcVZpZndTMHcxSGI1M0pNOE00U1VQdldoc2FCTGQzS25CaWc1SkZCWmFZTEtYS00wS0RWWkcwLUROcW5kdHdWNw?oc=5",
-      "source": "메트로신문",
-      "published": "2026-12-21 09:03",
-      "summary": "삼성액티브운용, ‘KoAct 미국S&P500액티브’ 신규 상장 메트로신문",
-      "topic": "뉴욕증시·지수",
-      "lang": "ko"
-    },
-    {
       "title": "美 S&P500, 8개월 내리고도 연간 상승하나…사상 첫 기록 눈앞",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9fWUJBRWZjNGpmd2ZORF9LR2Z1bWg5NzNOdXlvMVp4VzR2WVJNVnVEY3dpb3BrdFlPV0NBamJNam9Qb1pzLTh3Nm1TVExZc3M3a0x0Qm0xTkJVcWp5TVh5cEFQMDVaQ0U3RnEwX3BBWXhHUQ?oc=5",
       "source": "KB Think",
       "published": "2026-12-21 09:02",
       "summary": "美 S&P500, 8개월 내리고도 연간 상승하나…사상 첫 기록 눈앞 KB Think",
-      "topic": "뉴욕증시·지수",
-      "lang": "ko"
-    },
-    {
-      "title": "삼성액티브운용, 'KoAct 미국S&P500액티브' 22일 상장",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9rSFhrcHQxdTdVSHI3bjVxcFZYUmZncHR1OXNJY0lDMjA3elZKNFNWbEpva1I5M09WUWo1enB3Yl9Yb2hjSlFCeExRMWN3c1Nmc25ERkEzeVFRTUlDMDctZNIBeEFVX3lxTFBXQzlkUFBscHc1MER1WldHdXpfd0NFZF9YTTJqZ2xxNkFJTUstUVJobEp6VGR3OXlza2NRSEpRSmxlVDZWaHEteHo1Y1NfQkFoaHU0QjBwcHlOd2FWTXZydlhCWG03OWpEUGo5ei1aTlZiUFV1Rm9DMw?oc=5",
-      "source": "뉴시스",
-      "published": "2026-12-21 08:51",
-      "summary": "삼성액티브운용, 'KoAct 미국S&P500액티브' 22일 상장 뉴시스",
       "topic": "뉴욕증시·지수",
       "lang": "ko"
     },
@@ -353,15 +472,6 @@
       "lang": "en"
     },
     {
-      "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
-      "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-21 01:45",
-      "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
       "title": "How Micron morphed into one of America’s biggest moneymakers — in three charts",
       "url": "https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories",
       "source": "MarketWatch",
@@ -377,15 +487,6 @@
       "published": "2026-12-20 23:59",
       "summary": "All investors want for Christmas is to break even in December.",
       "topic": "테슬라·모빌리티·우주",
-      "lang": "en"
-    },
-    {
-      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
-      "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-20 23:00",
-      "summary": "“I cannot get my head around spending.”",
-      "topic": "미국증시·글로벌",
       "lang": "en"
     },
     {
@@ -413,15 +514,6 @@
       "published": "2026-12-20 19:06",
       "summary": "도널드 트럼프 미국 행정부가 특수부대 투입을 포함해 대(對)쿠바 군사작전을 검토 중인 것으로 알려졌다. 쿠바도 미군의 공격 가능성에 대비해 방위계획을 수정하고 예비군과 민병대를 대..",
       "topic": "관세·정책·지정학",
-      "lang": "ko"
-    },
-    {
-      "title": "“100만달러에 팔렸으면”…9세 소년의 조던 카드, 28년 뒤 555만달러에 낙찰",
-      "url": "https://www.mk.co.kr/news/world/12238814",
-      "source": "매일경제 국제",
-      "published": "2026-12-20 18:56",
-      "summary": "1998년 아버지가 사준 50달러 카드 상자서 발견 전 세계 단 23장…친필 사인·유니폼 조각 담겨1998년 당시 9세 소년이 아버지가 사준 카드 상자에서 우연히 발견한 마이클 조..",
-      "topic": "연준·금리·국채",
       "lang": "ko"
     },
     {
@@ -459,24 +551,6 @@
       "summary": "스매시 키친(Smash Kitchen) 편오픈AI와 앤트로픽, 데이터브릭스 같은 인공지능 대장주에만 돈을 쏟아붓던 뉴욕의 초대형 소프트웨어 투자사 인사이트 파트너스가 이번 주인 1..",
       "topic": "AI·반도체·빅테크",
       "lang": "ko"
-    },
-    {
-      "title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
-      "url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-20 08:00",
-      "summary": "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
-    },
-    {
-      "title": "‘My wife thinks I’d be foolish to give him money’: My brother needs $2,000 to buy his kids Christmas gifts. Do I say yes?",
-      "url": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "published": "2026-12-20 07:00",
-      "summary": "“He’s promised to pay me back in full by the end of March.”",
-      "topic": "미국증시·글로벌",
-      "lang": "en"
     },
     {
       "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",

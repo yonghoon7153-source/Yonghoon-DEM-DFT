@@ -26,26 +26,35 @@ from .config import HTTP_HEADERS, YOUTUBE_CHANNELS
 KST = timezone(timedelta(hours=9))
 logger = logging.getLogger(__name__)
 
-# Noise filter so shopping promos / non-market clips don't pollute the briefing
+# Noise filter so shopping promos / non-market clips / TV promos don't pollute the briefing
 NOISE_KEYWORDS = (
     "mall", "쇼핑", "특가", "닭도리탕", "맛집", "레시피", "쿠폰", "할인", "공동구매",
     "구독자 이벤트", "경품", "로또", "운세", "날씨", "연예",
+    "가족 보험료", "보험료 줄이", "tv 신제품 예고", "차세대 tv 예고", "예고 영상 공개",
 )
 
-# Domain topic buckets for clustering & beginner-friendly theme tagging
-# Specific macro/global/sector rules run BEFORE broad tech/index terms so US market,
-# Bitcoin, FX, Power ETF, and Inverse ETF articles don't collapse into 반도체·AI.
+# Generic index-recap phrases demoted behind concrete corporate/policy/industry story headlines
+_INDEX_RECAP_RE = re.compile(
+    r"(1분\s*시황|이슈인사이드|굿모닝\s*(마켓|증시)|오전\s*브리핑|개장\s*시황|어제장\s*오늘장|"
+    r"코스피\s*[0-9,]+|코스닥\s*[0-9,]+|주요\s*3대\s*지수|신규\s*상장|22일\s*상장)",
+    re.I,
+)
+
+# Story-centric topic buckets (corporate events, M&A/governance, orders, security/bio, semis/AI)
+# Specific story buckets run BEFORE generic index/FX recaps so real stories surface first.
 TOPIC_RULES: list[tuple[str, tuple[str, ...]]] = [
-    ("AI 보안·양자컴·비트코인", ("양자컴", "양자암호", "양자내성", "보안주", "사이버 보안", "암호체계", "비트코인", "가상자산", "크립토", "라닉스", "엑스게이트")),
-    ("미국증시·글로벌", ("뉴욕증시", "나스닥", "S&P", "다우", "월가", "워런 버핏", "버핏", "트럼프", "관세", "앤트로픽")),
-    ("환율·금리·거시", ("환율", "원/달러", "금리", "연준", "FOMC", "Fed", "파월", "한은", "인플레", "CPI", "국채", "달러", "증안펀드", "증권사")),
-    ("조선·방산·전력", ("조선", "방산", "전력", "변압기", "해저케이블", "대한전선", "원전", "원자력", "효성중공업", "HD현대일렉트릭", "두산에너빌리티")),
-    ("2차전지·자동차", ("2차전지", "배터리", "전기차", "테슬라", "현대차", "기아", "에코프로", "LG에너지", "LG화학")),
-    ("바이오·헬스케어", ("바이오", "제약", "신약", "임상", "알테오젠", "셀트리온", "FDA", "기술수출")),
-    ("화장품·소비·실적", ("화장품", "뷰티", "실적", "어닝", "배당", "밸류업", "자사주", "상법")),
-    ("반도체·AI", ("반도체", "삼성전자", "삼전닉스", "하이닉스", "엔비디아", "AI", "HBM", "TSMC", "파운드리", "필라델피아")),
-    ("코스피·코스닥 지수", ("곱버스", "인버스", "코스피", "코스닥", "증시", "장중", "외국인", "기관", "수급", "신고가", "강세장")),
+    ("승계·지배구조·M&A", ("공개매수", "주가 누르기", "주가누르기", "상속세", "지주사", "물적분할", "주주총회", "주총", "상법", "중복상장", "pef", "사모펀드", "인수", "합병", "지분 전량", "밸류업", "자사주")),
+    ("조선·방산·전력", ("원전", "원자력", "두산에너빌리티", "공급계약", "수주", "잉곳", "조선", "방산", "전력", "변압기", "해저케이블", "대한전선", "효성중공업", "hd현대일렉트릭")),
+    ("AI 보안·양자컴·비트코인", ("안랩", "해킹", "보안주", "사이버보안", "사이버 보안", "양자컴", "양자암호", "양자내성", "암호체계", "비트코인", "가상자산", "크립토", "라닉스", "엑스게이트")),
+    ("바이오·헬스케어", ("바이오", "비만치료제", "제약", "신약", "임상", "알테오젠", "셀트리온", "fda", "기술수출", "기술이전")),
+    ("2차전지·자동차·금융", ("양극재", "2차전지", "배터리", "전기차", "현대모비스", "현대차", "기아", "에코프로", "lg에너지", "해약환급금", "준비금", "보험사", "각자대표", "ai 에이전트", "주식 맡겨")),
+    ("미국증시·글로벌", ("뉴욕증시", "나스닥", "s&p", "다우", "월가", "워런 버핏", "버핏", "트럼프", "관세", "주한미군")),
+    ("환율·금리·거시", ("환율", "원/달러", "금리", "연준", "fomc", "fed", "파월", "한은", "인플레", "cpi", "국채", "달러")),
+    ("반도체·AI", ("반도체", "삼성전자", "삼전닉스", "하이닉스", "엔비디아", "hbm", "d램", "마이크론", "tsmc", "파운드리", "앤트로픽", "오픈ai", "설비투자", "ai")),
+    ("코스피·코스닥 지수", ("곱버스", "인버스", "코스피", "코스닥", "산타랠리", "증시", "장중", "외국인", "기관", "수급")),
 ]
+
+_LOW_STORY_TOPICS = {"코스피·코스닥 지수", "환율·금리·거시", "미국증시·글로벌"}
 
 
 def _clean_text(text: str) -> str:
@@ -418,25 +427,38 @@ def collect_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str
     raw_videos = fetch_youtube_finance(session, per_channel=6)
     kept_videos = _dedupe_videos(raw_videos)[:20]
 
-    # Count hot topics STRICTLY from the exact included news & video lists (prevents ghost citations!)
-    topic_counter: Counter[str] = Counter()
+    # Story-first ranking: prioritize concrete corporate/policy/industry stories over generic index recaps
+    topic_scores: dict[str, float] = {}
     for n in kept_news:
-        if n["topic"] != "기타 증시":
-            topic_counter[n["topic"]] += 2
+        t = n["topic"]
+        if t == "기타 증시":
+            continue
+        w = 0.7 if _INDEX_RECAP_RE.search(n.get("title", "")) else 2.2
+        topic_scores[t] = topic_scores.get(t, 0.0) + w
     for v in kept_videos:
-        if v["topic"] != "기타 증시":
-            topic_counter[v["topic"]] += 2
+        t = v["topic"]
+        if t == "기타 증시":
+            continue
+        w = 0.5 if _INDEX_RECAP_RE.search(v.get("title", "")) else 1.5
+        topic_scores[t] = topic_scores.get(t, 0.0) + w
+    for lt in _LOW_STORY_TOPICS:
+        if lt in topic_scores:
+            topic_scores[lt] *= 0.45
 
+    ranked_topics = sorted(topic_scores.items(), key=lambda kv: kv[1], reverse=True)
     hot_topics: list[dict[str, Any]] = []
-    for topic, score in topic_counter.most_common(5):
+    for topic, score in ranked_topics[:5]:
         rel_news = [n for n in kept_news if n["topic"] == topic]
+        rel_news.sort(key=lambda x: (0 if _INDEX_RECAP_RE.search(x.get("title", "")) else 1, x.get("published", "")), reverse=True)
         rel_vids = [v for v in kept_videos if v["topic"] == topic]
         headline = rel_news[0]["title"] if rel_news else (rel_vids[0]["title"] if rel_vids else topic)
+        hook = (rel_news[0].get("summary") or "") if rel_news else ""
         bullets = [n["title"] for n in rel_news[:2]] + [f"[유튜브 · {v['channel']}] {v['title']}" for v in rel_vids[:1]]
         hot_topics.append({
             "topic": topic,
-            "heat": score,
+            "heat": int(round(score)),
             "headline": headline,
+            "hook": hook[:140],
             "bullets": bullets,
             "news_urls": [n["url"] for n in rel_news if n.get("url")],
             "video_ids": [v["video_id"] for v in rel_vids if v.get("video_id")],
