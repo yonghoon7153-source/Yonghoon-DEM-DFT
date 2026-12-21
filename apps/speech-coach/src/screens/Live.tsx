@@ -1,3 +1,6 @@
+import { critiqueById } from "../data/kb.ts";
+import { practiceCopy } from "../data/homePractice.ts";
+import { PrepNotes } from "../components/PrepNotes.tsx";
 import ReviewDialog from "../components/ReviewDialog.tsx";
 import { missingNotice, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
@@ -32,6 +35,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const [localOnly,setLocalOnly]=useState(false);
   const s = localOnly ? {...data.settings,voiceOn:false,sendFrames:false} : data.settings;
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
+  const tip = mission && critiqueById(mission.critique);
   const [phase, setPhase] = useState<Phase>("setup");
   const [opening, setOpening] = useState<Opening>();
   const [talkId, setTalkId] = useState(() => BUILTIN_TALKS.find(t => t.id === reprise?.talkId)?.id ?? (data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id));
@@ -418,9 +422,17 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
         </header>
         {mission && (
           <section className="card mission">
-            <h2>{mission.title}</h2>
-            <span className="meta">오늘의 미션 · {mission.minutes}분</span>
+            <div className="mission-head">
+              <span className="meta">오늘의 미션 · {mission.minutes}분</span>
+              <button className="link to-free" onClick={()=>go({name:"live"})}>자유 연습으로 전환</button>
+            </div>
+            <h2>{practiceCopy(mission).title}</h2>
             <p>{mission.how}</p>
+            {tip && <details className="mission-tools">
+              <summary>오늘의 미션 팁</summary>
+              <ul>{tip.fix.map(line=><li key={line}>{line}</li>)}</ul>
+              <a href={`/#tips/${tip.id}`} target="_blank" rel="noopener">팁북에서 자세히 보기<span className="visually-off"> 새 창</span></a>
+            </details>}
           </section>
         )}
         <section className="card audience">
@@ -469,6 +481,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
         <section className="card talk-options" id="talk-options">
           <h2>대본과 핵심어</h2>
           <ScriptPad app={app} beginOpen={script} />
+          <PrepNotes app={app} />
 
           <label className="field">
             <span>내 핵심어 (쉼표로)</span>

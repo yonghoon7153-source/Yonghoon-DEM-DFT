@@ -3,23 +3,19 @@
 .screen { gap: 12px; }
 .screen .top { padding-top: calc(8px + var(--safe-t)); min-height: calc(52px + var(--safe-t)); }
 .day-mark, .ledger-count { font-weight: 760; color: var(--mint-dark); font-size:.94rem }
-.screen .card, .screen-home .plain, .screen-settings .plain, .screen-history .plain {
+.screen .card, .screen-settings .plain, .screen-history .plain {
  border-radius: 20px; padding: 13px 14px 15px;
 }
 .screen .stage { border-radius: 23px; }
-.stage-stats { padding: 6px 4px; }
-.stage-next { padding: 5px 7px 7px; }
 .stage-talk { padding: 9px 10px 11px 0; gap: 7px; }
 .stage-cast { min-height: 165px; }
 .stage-cast .mascot { margin-right: -1.5%; }
 .mission { gap: 7px; }
-.screen-home .mission h2 { margin:0; }
 .prep-notes { margin-top: 8px; padding: 0; }
 .screen .card:has(>summary), .screen .history-panel, .screen .score-sheet { padding-block: 5px 8px; }
 .tabbar { grid-template-columns: repeat(5,minmax(0,1fr)); bottom: calc(8px + var(--safe-b)); }
 .tabbar button { min-width: 44px; padding-inline: 0; }
 .screen-live .mission { grid-template-columns: 1fr; gap: 4px; }
-.screen-live .mission .meta { grid-row: 1; }
 .screen-live .mission h2 { margin-bottom: 0; }
 .audience .seg, .talk-options .seg {
  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
@@ -85,7 +81,6 @@
  .screen {gap:10px;}
  .screen .card,.screen-settings .plain,.screen-history .plain { padding:11px 11px 13px; }
  .screen .history-panel,.screen .score-sheet { padding-block:4px 6px; }
- .screen-home .stage-cast {min-height:156px;}
  .screen .stage-talk {padding:6px 7px 8px 0;}
  .tip-cats {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
  .settings-body .field .small { min-width:0; }
@@ -96,13 +91,6 @@
 @media (prefers-reduced-motion:reduce) { .tabbar button { transition:none; } }
 
 
-/* Keep the home stage spacious. Reserve a thumb path for the actions that move practice on. */
-@media(min-width:361px) {
- .screen-home {gap:16px}
- .screen-home .stage-stats {padding:10px 6px}
- .screen-home .stage-talk {gap:9px;padding-block:12px}
- .screen-home .mission {gap:10px;padding:16px 18px 19px}
-}
 .visually-off {position:absolute; width:1px; height:1px; padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .preflight {
  grid-column:1/-1; background:#e6f6ed; border:1px solid #aacbc4; color:#23574f;

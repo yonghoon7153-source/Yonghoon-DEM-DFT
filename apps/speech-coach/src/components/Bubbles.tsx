@@ -44,6 +44,7 @@ export default function Bubbles({
       className={synced ? "bubbles voiced" : "bubbles"}
       aria-live="polite"
       role={canReveal ? "button" : undefined}
+      aria-label={canReveal ? "용순이 대사 모두 보기" : undefined}
       tabIndex={canReveal ? 0 : undefined}
       onKeyDown={(e) => {
         if (canReveal && (e.key === "Enter" || e.key === " ")) {

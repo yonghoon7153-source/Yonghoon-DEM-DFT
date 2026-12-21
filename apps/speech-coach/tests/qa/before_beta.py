@@ -82,9 +82,10 @@ with sync_playwright() as w:
    assert not empty,empty
    print(label,'empty 0')
   check('home')
+  tap('오늘 연습 시작')
   p.locator('.quick input').first.fill('테스트')
   tap('다음 · 청중 고르기');check('audiences')
-  tap('주제 수정');tap('안내 닫기');check('returning')
+  tap('주제 수정');tap('닫기');check('returning')
   tap('설정');tap('저장·Drive');p.wait_for_timeout(600);check('collapsed')
   tap('기기 데이터 삭제');check('open')
   p.set_viewport_size(dict(width=320,height=680))

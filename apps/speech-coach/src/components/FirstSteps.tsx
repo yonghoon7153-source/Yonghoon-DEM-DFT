@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ReviewDialog from "./ReviewDialog.tsx";
 import { GENERAL } from "../data/talks.ts";
 import type { AppApi } from "../App.tsx";
 
@@ -16,37 +17,60 @@ export function SampleReport(){
   </details>;
 }
 
-export function FirstSteps({app}:{app:AppApi}){
+function StorageNote() {
+  return <p className="small muted">녹화는 PC 리뷰 서버나 Google Drive로 직접 전송을 요청하기 전까지 이 기기에만 남아요. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침<span className="visually-off"> 새 창</span></a></p>;
+}
+
+export function PracticeGuide({close}:{close:()=>void}) {
+  return <ReviewDialog title="연습 안내" cancel={close} closeLabel="닫기">
+    <p>오늘의 미션은 ‘오늘 연습 시작’에서, 자유 연습은 아래 ‘연습’ 탭에서 시작해요.</p>
+    <p>말속도와 군말은 받아쓰기로, 시선은 카메라로 확인해요. 시작 전에 선택할 수 있고, 기기 없이도 연습할 수 있어요.</p>
+    <SampleReport/>
+    <StorageNote/>
+  </ReviewDialog>;
+}
+
+export function FirstSteps({app, missionId, close}:{app:AppApi; missionId:string; close:()=>void}){
   const [topic,setTopic]=useState("");
   const [next,setNext]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null);
+  const input=useRef<HTMLInputElement>(null);
   useEffect(()=>{if(next)heading.current?.focus()},[next]);
-  const {go,update}=app;
-  return <section className="card quick" aria-labelledby="first-title">
-    <h2 id="first-title">첫 연습을 시작해 볼까요?</h2>
-    {next ? <>
-      <h3 tabIndex={-1} ref={heading}>2단계 · 누구에게 말할까요?</h3>
-      <p>{topic.trim()}</p>
-      <button className="link" onClick={()=>setNext(false)}>주제 수정</button>
-      <p className="small">청중을 선택하면 연습 준비로 이동해요.</p>
-      <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
-        <button key={personaId} onClick={()=>go({name:"live",reprise:{personaId,talkId:"topic",topic:topic.trim()}})}>{a.name}</button>)}</div>
-    </> : <form onSubmit={e=>{e.preventDefault();if(topic.trim())setNext(true)}}>
-      <label className="field"><span>1단계 · 한 문장으로 주제 정하기</span>
-        <input maxLength={80} placeholder="예: 우리 팀의 새 아이디어" value={topic} onChange={e=>setTopic(e.target.value)}/>
-      </label>
-      <button type="submit" disabled={!topic.trim()} className="btn primary">다음 · 청중 고르기</button>
-    </form>}
-    <SampleReport/>
-    <div className="row between">
-      <button className="link" onClick={()=>go({name:"live"})}>건너뛰기</button>
-      <button className="link" onClick={()=>update(d=>({...d,flags:{...d.flags,"welcome:v2":true}}))}>안내 닫기</button>
+  function prepare(personaId?:string) {
+    app.update(d=>({...d,flags:{...d.flags,"welcome:v2":true}}));
+    app.go({name:"live",missionId,reprise:personaId
+      ? {personaId,talkId:"topic",topic:topic.trim()} : undefined});
+  }
+  return <ReviewDialog title="첫 연습" cancel={close} closeLabel="닫기">
+    <div className="quick">
+      {next ? <>
+        <h3 tabIndex={-1} ref={heading}>2단계 · 누구에게 말할까요?</h3>
+        <p>{topic.trim()}</p>
+        <button className="link" onClick={()=>{
+          setNext(false);
+          requestAnimationFrame(()=>input.current?.focus());
+        }}>주제 수정</button>
+        <p className="muted">청중을 고르면 연습 준비로 이어져요.</p>
+        <div className="seg">{Object.entries(GENERAL).map(([personaId,a])=>
+          <button key={personaId} onClick={()=>prepare(personaId)}>{a.name}</button>)}</div>
+      </> : <>
+        <form onSubmit={e=>{e.preventDefault();if(topic.trim())setNext(true)}}>
+          <label className="field"><span>1단계 · 한 문장으로 주제 정하기</span>
+            <input ref={input} maxLength={80} placeholder="예: 우리 팀의 새 아이디어" value={topic} onChange={e=>setTopic(e.target.value)}/>
+          </label>
+          <button type="submit" disabled={!topic.trim()} className="btn primary">다음 · 청중 고르기</button>
+        </form>
+        <button type="button" className="link skip-topic" onClick={()=>prepare()}>주제 없이 연습 준비로</button>
+        <SampleReport/>
+        <StorageNote/>
+      </>}
     </div>
-  </section>;
+  </ReviewDialog>;
 }
 
-export function Notices(){
+export function Notices({onGuide}:{onGuide?:()=>void}){
   return <footer className="legal-links">
+    {onGuide && <button type="button" aria-haspopup="dialog" onClick={onGuide}>연습 안내</button>}
     <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침<span className="visually-off"> 새 창</span></a>
     <a href="/terms/" target="_blank" rel="noopener">이용약관<span className="visually-off"> 새 창</span></a>
   </footer>;

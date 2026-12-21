@@ -19,17 +19,20 @@ with sync_playwright() as w:
  assert p.locator('.stage').bounding_box()['height']>250
  assert all(not data()['settings'][k] for k in ['useCamera','useStt','voiceOn'])
  assert p.locator('meta[name=description],meta[property="og:title"],meta[name="twitter:card"]').count()==3
- tap('목소리 듣기');tap('자막만 보기')
+ p.get_by_role('button',name='목소리 듣기',exact=True).tap();tap('자막만 보기')
+ tap('오늘 연습 시작')
  tap('예시 리포트 보기');p.locator('.sample-report dl').wait_for()
  p.locator('.quick').screenshot(path='sample.png')
  assert not data()['sessions'] and not requests,requests
  print('private start, decline and sample PASS')
+ tap('닫기');tap('연습')
  p.locator('details.prep-notes summary').tap()
  p.locator('.prep-notes textarea').fill('발표 준비 메모')
  p.reload()
  p.wait_for_function("JSON.parse(localStorage.getItem('rehearsal-lab/v1')).prepMemo==='발표 준비 메모'")
  assert p.locator('.prep-notes textarea').input_value()=='발표 준비 메모'
  print('memo PASS')
+ tap('닫기');tap('오늘 연습 시작')
  p.locator('.quick input').fill('지역 공원 개선')
  assert not p.locator('.quick .seg button').count()
  tap('다음 · 청중 고르기');tap('학회 리뷰어')
@@ -48,7 +51,7 @@ with sync_playwright() as w:
  p.locator('#c-D-FILLER[open]').wait_for()
  assert '분당 4회 이하' in p.locator('#c-D-FILLER').inner_text()
  print('tip link PASS')
- tap('홈');tap('목소리 듣기')
+ tap('홈');p.get_by_role('button',name='목소리 듣기',exact=True).tap()
  assert not requests,requests
  with p.expect_response(lambda r:'/api/tts' in r.url and r.request.method=='POST') as res:tap('동의하고 켜기')
  print('TTS after opt-in',res.value.status)

@@ -3,7 +3,9 @@ import { VideoLibrary } from "../components/VisualReport.tsx";
 import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
 import { useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
-import { practiceDays, addDays } from "../lib/habit.ts";
+import { OPENING_BEATS } from "../lib/relationship.ts";
+import LabIcon from "../components/LabIcon.tsx";
+import { currentStreak, stageFor, STAGES, practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
 import ReviewDialog from "../components/ReviewDialog.tsx";
@@ -49,6 +51,10 @@ export default function History({ app }: { app: AppApi }) {
   }
   const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
   const days = useMemo(() => practiceDays(data.sessions,data.manualLog), [data.sessions,data.manualLog]);
+  const stage = stageFor(data.habit.affinity);
+  const next = STAGES.find(x => x.min > data.habit.affinity);
+  const pct = next ? Math.round(100 * (data.habit.affinity-stage.min)/(next.min-stage.min)) : 100;
+  const week = Array.from({length:7}, (_,i)=>addDays(today,i-6));
   const [showAll, setShowAll]=useState(false);
   const [month, setMonth] = useState(today.slice(0, 7));
   const first = new Date(month + "-01T00:00:00");
@@ -112,7 +118,23 @@ export default function History({ app }: { app: AppApi }) {
       <VideoLibrary app={app} />
       </details>
       <details className="card history-panel">
-        <summary>연습 달력 · 이번 달 {[...days].filter(d=>d.startsWith(month)).length}일</summary>
+        <summary>연습 달력과 친밀도 · 이번 달 {[...days].filter(d=>d.startsWith(month)).length}일</summary>
+      <section className="practice-week">
+        <h2>최근 7일</h2>
+        <p><LabIcon name="streak" size={20}/> 연속 {currentStreak(days,today)}일 · 최고 {data.habit.bestStreak}일</p>
+        <ol className="week">
+          {week.map(d=><li key={d} className={`${days.has(d)?"done":""}${d===today?" today":""}`}>
+            <span>{["일","월","화","수","목","금","토"][new Date(d+"T12:00:00").getDay()]}</span>
+            <i role="img" aria-label={d+(days.has(d)?" 연습함":" 연습 안 함")}/>
+          </li>)}
+        </ol>
+        <p><LabIcon name="heart" size={20}/> 용순이와의 사이 · {OPENING_BEATS[stage.level].phase}</p>
+        <div className="bar" role="progressbar" aria-label="호감도" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{width:pct+"%"}}/>
+        </div>
+        <p className="muted small">{next ? `다음 단계 ‘${next.name}’까지 ${next.min-data.habit.affinity}점` : "가장 가까운 사이예요"}</p>
+        <p className="muted small">하루 빠져도 괜찮아요. 이틀까지는 아무것도 줄지 않아요.</p>
+      </section>
       <section className="card">
         <div className="row between">
           <button className="btn ghost" aria-label="이전 달" onClick={() => shift(-1)}>

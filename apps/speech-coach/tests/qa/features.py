@@ -13,10 +13,11 @@ with sync_playwright() as w:
   """)
  print(p.goto('http://127.0.0.1:4173/').headers.get('x-rehearsal-build'))
  def tap(t):p.get_by_text(t,exact=True).first.tap()
+ tap('오늘 연습 시작')
  p.locator('.quick input').fill('도서관 좌석 개선');p.locator('.quick').screenshot(path='step.png')
  tap("다음 · 청중 고르기")
  tap('학회 리뷰어');tap('기기 없이');p.locator('.live').wait_for();tap('끝내기');tap('홈으로')
- print('first PASS 4')
+ print('first PASS')
  tap('연습');p.get_by_placeholder('예: 동네',exact=False).fill('도서관 좌석 개선')
  p.get_by_placeholder('예: 운영',exact=False).fill('좌석,개선')
  for i,(text,confidence) in enumerate([('음 좌석',.91),('좌석 개선',.98),('음 '*10,.35),('가'*200,None)]):

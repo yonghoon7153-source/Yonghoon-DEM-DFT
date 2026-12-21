@@ -11,7 +11,6 @@
 }
 .screen :is(.row,.seg,.card,.cue-copy,.field)>* {min-width:0}
 .screen :is(input,textarea,select){max-width:100%}
-.mission-tip {grid-column:1/-1;justify-self:center}
 .screen :is(summary,button,input,textarea,select){scroll-margin-block:4rem 9rem}
 .screen .nudge button {display:block;margin-top:6px}
 @media(prefers-reduced-motion:reduce){
@@ -25,8 +24,6 @@
   .top{flex-wrap:wrap}
   .top h1,.top button{flex-shrink:0}
   .top h1{max-width:100%}
-  .screen-home .top{justify-content:flex-start}
-  .screen-home .top time{margin-left:auto}
 }
 .quick .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px}
 .quick h3{margin-top:16px}

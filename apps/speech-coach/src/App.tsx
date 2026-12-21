@@ -94,7 +94,9 @@ export default function App() {
     main?.scrollTo(0,0);
     const heading=main?.querySelector("h1");
     if(heading)heading.tabIndex=-1;
-    if(!document.querySelector("dialog[open]")) (heading??main)?.focus({preventScroll:true});
+    // No focus jump on the initial, unhashed home page. Deep links and
+    // in-app navigation still announce their destination heading.
+    if (location.hash && !document.querySelector("dialog[open]")) (heading??main)?.focus({preventScroll:true});
   },[route]);
   useEffect(() => { setSaveFailed(!save(data)); }, [data]);
   useEffect(() => {
@@ -277,7 +279,7 @@ export default function App() {
         {route.name === "history" && <History app={api} />}
         {route.name === "tips" && <Tips key={route.focus} focus={route.focus} />}
         {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
-        {route.name!=="live" && <Notices/>}
+        {route.name!=="live" && route.name!=="home" && <Notices/>}
       </main>
       </WardrobeHandoff.Provider>
       {route.name !== "live" && (
