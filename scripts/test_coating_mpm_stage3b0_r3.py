@@ -8717,6 +8717,12 @@ class TestR3V27PinBoundary(unittest.TestCase):
              drv.CLASS_TECH_TOOL, "NEW_PIN_AFTER_CLOSED_HOLD"),
             ("a wall limit, then a label defect in the same pin = the second TECH closes the arm (L357)",
              older([limit(1, B), label_defect(2, B)]), B, False, drv.CLASS_TECH_TOOL, "NEW_PIN_AFTER_CLOSED_HOLD"),
+            ("a new pin after a wall limit alone (the rerun belongs in the same pin)", older([limit(1, B)]), B, False,
+             drv.CLASS_TECH_TOOL, "NEW_PIN_WITHOUT_TECH_TOOL"),
+            ("a new pin after a clean run", older([new(1)]), B, False, drv.CLASS_TECH_TOOL, "NEW_PIN_WITHOUT_TECH_TOOL"),
+            ("an older run that left its run record only (nothing proves its pin)",
+             [{"attempt": 1, "receipt": None, "run_record": run_record(drv, "R1", env=B, cause="STARTED", pin="f" * 64)}], B,
+             False, drv.CLASS_TECH_TOOL, "OLDER_PIN_NOT_VERIFIED"),
         )
         for label, old, env, allowed, cls, code in cases:
             with self.subTest(label):
@@ -8762,11 +8768,33 @@ class TestR3V27PinBoundary(unittest.TestCase):
         def runs(classes, pins):
             return [(c, p, e, pv) for c in classes for p in pins for e in "AB"
                     for pv in ((True, False) if c == "TECH_TOOL" else (True,))]
+
+        def expected(h, pin, env) -> bool:
+            """The rule in words (L342 · L357 · L363), apart from the tool's code: a run in the last pin only as the one
+            rerun of a single TECH-arm / TECH-resource run in its environment; a run in a pin never used only when every
+            older pin's first run was TECH-tool (a second run there does not count), all its runs prove the pin and the
+            next run keeps their environment."""
+            blocks: list = []
+            for a in h:
+                if blocks and blocks[-1][0][1] == a[1]:
+                    blocks[-1].append(a)
+                else:
+                    blocks.append([a])
+
+            def fix_open(b, e) -> bool:
+                return len(b) < 3 and b[0][0] == "TECH_TOOL" and all(a[3] and a[2] == e for a in b)
+            pins = [b[0][1] for b in blocks]
+            if len(set(pins)) != len(pins) or not all(fix_open(b, nx[0][2]) for b, nx in zip(blocks, blocks[1:])):
+                return False
+            if pin == pins[-1]:
+                return len(blocks[-1]) == 1 and blocks[-1][0][0] in ("TECH_ARM", "TECH_RESOURCE") and blocks[-1][0][2] == env
+            return pin not in pins and fix_open(blocks[-1], env)
         hists = [[a] for a in runs(cls_all, "1")]
         hists += [[a, b] for a in runs(cls_all, "1") for b in runs(cls_all, "12")]
         hists += [[a, b, c] for a in runs(cls_tech, "1") for b in runs(cls_tech, "12") for c in runs(cls_all, "123")
                   if c[1] != "3" or b[1] == "2"]
         wrong: list = []
+        off: list = []
         n = n_allowed = 0
         with mock.patch.object(drv, "classify_attempt", _v27_canned), mock.patch.object(drv, "arm_specs", lambda **_k: specs), \
                 mock.patch.object(drv, "spec_by_id", lambda: by_id), \
@@ -8780,6 +8808,8 @@ class TestR3V27PinBoundary(unittest.TestCase):
                             nxt = _v27_hist([("OK", pin, e, True)], aid)[aid][0]
                             with mock.patch.object(drv, "env_record", lambda k=nxt["run_record"]["env_key"]: k):
                                 pre = drv.rerun_allowed(base, aid, pin=pin * 64)
+                            if others is None and bool(pre["allowed"]) is not expected(h, pin, e):
+                                off.append((h, pin, e, pre))
                             after = {**base, aid: [*base[aid], {**nxt, "attempt": len(h) + 1}]}
                             fin = drv.resolve_suite(after)["per_arm"][aid]
                             n += 1
@@ -8790,6 +8820,11 @@ class TestR3V27PinBoundary(unittest.TestCase):
             self.assertGreater(n, 10000)
             self.assertGreater(n_allowed, 100)
             self.assertEqual(wrong[:6], [], f"{len(wrong)} of {n} histories where the two disagree")
+            self.assertEqual(off[:6], [], f"{len(off)} histories where the permission is not the written rule")
+            with self.subTest("an older FAIL stands only with its pin proven"):
+                for pv, want in ((True, (drv.CLASS_FAIL, None)), (False, (drv.CLASS_TECH_TOOL, "OLDER_PIN_NOT_VERIFIED"))):
+                    fin = drv.resolve_suite(_v27_hist([("FAIL", "1", "A", pv), ("OK", "2", "A", True)], aid))["per_arm"][aid]
+                    self.assertEqual((fin["class"], (fin.get("tech_reasons") or [None])[0]), want, pv)
             with self.subTest("attempt numbers above --run's range (ATTEMPT_MAX): refused before and after"):
                 seq = [("TECH_TOOL", "123456789"[i], "A", True) for i in range(9)]
                 base = _v27_hist(seq, aid)
@@ -8863,6 +8898,19 @@ class TestR3V27Accounting(unittest.TestCase):
                 self.assertEqual(drv.load_accounting(out).get("999123"), None)
             with self.subTest("no half-written round is left behind"):
                 self.assertEqual([p.name for p in out.iterdir() if "new" in p.name], [])
+                self.assertEqual([p.name for p in out.iterdir() if p.name.startswith(".job_accounting_round")], [])
+                self.assertEqual([p.name for p in run.iterdir() if p.name.startswith((".s3r3_sacct_out", ".s3r3_squeue_err"))], [])
+            with self.subTest("a round that cannot take the file's name: the older state is set aside, no permission"):
+                self._sacct(fake, "TIMEOUT|")
+                fake.set("jrc", "1")
+                self.assertEqual(_rsh(env, "status").returncode, 0)
+                self.assertEqual(drv.load_accounting(out).get("999123"), "TIMEOUT")
+                self._sacct(fake, "TIMEOUT2|")
+                _mkexe(fake.bin / "mv", 'case "$*" in *job_accounting_round*) exit 1 ;; esac\nexec /bin/mv "$@"\n')
+                self.assertEqual(_rsh(env, "status").returncode, 0)
+                (fake.bin / "mv").unlink()
+                self.assertEqual(drv.load_accounting(out), {})
+                self.assertEqual(_v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", aid)[0], 2)
             self.assertEqual(fake.calls(), 0)
 
     def test_130_every_recorded_job_is_asked_and_the_rerun_asks_first(self) -> None:
@@ -9160,8 +9208,12 @@ class TestR3V27WriteBinding(unittest.TestCase):
                  ("the attempt folder removed", shutil.rmtree, "RECORD_MISSING_AFTER_WRITE:arm_receipt.json"),
                  ("the hash file removed", hash_file(Path.unlink), "RECORD_HASH_ABSENT:arm_receipt.json"),
                  ("the hash file cut", hash_file(lambda p: p.write_text("{", encoding="utf-8")), "RECORD_HASHES_INVALID"),
+                 ("the hash file's label changed", hash_file(lambda p: _v27_edit(p, lambda o: o.update(physics_result=0))),
+                  "RECORD_HASHES_INVALID"),
                  ("the last hash removed from its file", hash_file(lambda p: _v27_edit(p, lambda o: o["writes"].pop())),
-                  "RECORD_HASH_MISMATCH:run_record.json"))
+                  "RECORD_HASH_MISMATCH:run_record.json"),
+                 ("the receipt's hash removed from its file", hash_file(lambda p: _v27_edit(p, lambda o: o.update(
+                     writes=[w for w in o["writes"] if w["file"] != drv.RECEIPT_NAME]))), "RECORD_HASH_ABSENT:arm_receipt.json"))
         with tempfile.TemporaryDirectory() as td:
             base = Path(td) / "base"
             with _v27_arm(drv):
@@ -9301,6 +9353,14 @@ class TestR3V27HonestCuts(unittest.TestCase):
                                       (drv.RUN_RECORD_NAME, run_record(drv, "R4", cause="STARTED", job_id=_V27_JOB))])
                 st = _v27_state(drv, Path(td), "R4", {_V27_JOB: "TIMEOUT"})
                 self.assertEqual((st["cls"], st["reasons"]), (drv.CLASS_TECH_TOOL, ["RUN_RECORD_RECEIPT_CONTRADICTION"]))
+        with self.subTest("control: another cause than the start before a complete receipt contradicts it too"):
+            with tempfile.TemporaryDirectory() as td:
+                at = Path(td) / spec["arm_id"] / "attempt_1"
+                at.mkdir(parents=True)
+                _tool_write(drv, at, [(drv.RUN_RECORD_NAME, run_record(drv, "R4", cause="TIME_LIMIT", job_id=_V27_JOB)),
+                                      (drv.RECEIPT_NAME, make_receipt(drv, "R4", vals=s202_values()["R4"]))])
+                st = _v27_state(drv, Path(td), "R4")
+                self.assertEqual((st["cls"], st["reasons"]), (drv.CLASS_TECH_TOOL, ["RUN_RECORD_RECEIPT_CONTRADICTION"]))
         with self.subTest("nine arms, R4's worker cut right after its receipt landed: PASS through every path, the cut named"):
             with tempfile.TemporaryDirectory() as td:
                 root = Path(td)
@@ -9403,6 +9463,37 @@ class TestR3V27HonestCuts(unittest.TestCase):
             self.assertEqual(order[::2], ["sync"] * (len(order) // 2), order)
             self.assertEqual(order[1::2], ["name"] * (len(order) // 2), order)
             self.assertGreaterEqual(len(order), 6)
+        with self.subTest("a file system that knows no fsync is no storage error; a full disk reported by it is"):
+            for no, want in ((errno.EINVAL, (drv.CLASS_OK, "NORMAL")), (errno.ENOSPC, (drv.CLASS_TECH_RESOURCE, "STORAGE"))):
+                def sync(_out, no=no):
+                    real, big = os.fsync, []
+
+                    def fsync(fd):
+                        if no == errno.EINVAL:
+                            raise OSError(no, "synthetic")
+                        if not big and os.fstat(fd).st_size > 2000 and Path(f"/proc/self/fd/{fd}").resolve().name.startswith(
+                                f".{drv.RECEIPT_NAME}"):
+                            big.append(1)
+                            raise OSError(no, "synthetic")
+                        real(fd)
+                    return [mock.patch.object(os, "fsync", fsync)]
+                with tempfile.TemporaryDirectory() as td:
+                    code, st, left = run(td, sync)
+                    self.assertEqual((code, (st["cls"], st["cause"]), left), (0, want, []), (errno.errorcode[no], st))
+        with self.subTest("the start cannot be recorded: nothing computed, no trace of an attempt, the same attempt starts later"):
+            with tempfile.TemporaryDirectory() as td:
+                out, mark = Path(td) / "out", Path(td) / "returned"
+
+                def work():
+                    resource.setrlimit(resource.RLIMIT_FSIZE, (4096, resource.getrlimit(resource.RLIMIT_FSIZE)[1]))
+                    with _v27_arm(drv, returned=mark):
+                        return 0 if drv._run_one_worker((spec, str(out), 1, None))[1] == "NOT_STARTED" else 3
+                self.assertEqual(_v27_child(work), 0)
+                self.assertFalse(mark.is_file())
+                self.assertEqual(drv.load_out(out), {spec["arm_id"]: []})
+                with _v27_arm(drv):
+                    self.assertEqual(drv._run_one_worker((spec, str(out), 1, None))[1], "COMPLETE")
+                self.assertEqual(_v27_state(drv, out, "R4")["cls"], drv.CLASS_OK)
         with self.subTest("a disk without a free byte when the arm returns"):
             self.assertTrue(hasattr(drv, "AttemptWriter"), _V27_GONE)
 
@@ -9525,6 +9616,11 @@ class TestR3V27HonestCuts(unittest.TestCase):
             code, st, back = run(killed)
             self.assertEqual((back, st["receipt"], st["cause"], st["cls"], st["rerun"]),
                              (False, False, "SIGNAL", drv.CLASS_TECH_RESOURCE, True), (code, st))
+        with self.subTest("a second signal while the stopped arm's endings are written: SIGNAL is still recorded"):
+            for k in (4, 5, 6):   # the renames after the start's three
+                for when in ("before", "after"):
+                    code, st, _back = run(killed, k, when)
+                    self.assertEqual((code, st["cause"], st["cls"]), (0, "SIGNAL", drv.CLASS_TECH_RESOURCE), (k, when, st))
 
     def test_138_parallel_workers_a_finished_set_and_a_rerun(self) -> None:
         """Nine arms over a pool of three worker processes: every attempt has its own hash file and closes; a second
@@ -9578,6 +9674,66 @@ class TestR3V27HonestCuts(unittest.TestCase):
                     self.assertEqual(drv._run_one_worker((drv.spec_by_tag()["R1"], str(out), 1, None))[1], "REFUSED_EXISTS")
 
 
+    def test_143_an_error_or_a_signal_at_every_line_of_the_endings(self) -> None:
+        """The windows between the renames as well: a MemoryError, then a SIGTERM, at every line of the tool that runs from
+        the arm's return to the worker's return (the real worker in a forked child, one line per child).  MemoryError: an
+        arm whose receipt landed is judged by it, any other is TECH-resource (recorded as MEMORY, or the start record and
+        the accounting) - never a hash fault.  SIGTERM: both records are written, NORMAL."""
+        import signal
+        drv = _drv()
+        spec = drv.spec_by_tag()["R4"]
+        read: dict = {}   # one evaluation per distinct content of the arm folder
+
+        def run(n, act):
+            with tempfile.TemporaryDirectory() as td:
+                out, hit = Path(td) / "out", Path(td) / "hit"
+
+                def work():
+                    count = [None]   # None = the arm still computes, or the line was reached
+
+                    def at_line(frame, event, _arg):
+                        if event == "line" and count[0] is not None:
+                            count[0] += 1
+                            if count[0] == n:
+                                count[0] = None
+                                hit.write_text(frame.f_code.co_name, encoding="utf-8")
+                                act()
+                        return at_line
+
+                    def arm(sp, att):
+                        rec = make_receipt(drv, sp["tag"], vals=s202_values()[sp["tag"]], attempt=att)
+                        count[0] = 0
+                        return rec
+                    with _v27_arm(drv, arm):
+                        sys.settrace(lambda frame, _e, _a: at_line if frame.f_code.co_filename == drv.__file__ else None)
+                        try:
+                            drv._run_one_worker((spec, str(out), 1, None))
+                        finally:
+                            sys.settrace(None)
+                _v27_child(work)
+                key = tuple(sorted((p.name, p.read_bytes()) for p in out.rglob("*") if p.is_file() and not p.name.startswith(".")))
+                if key not in read:
+                    read[key] = _v27_state(drv, out, "R4", {_V27_JOB: "TIMEOUT"})
+                return (hit.read_text(encoding="utf-8") if hit.is_file() else None), read[key]
+
+        def no_memory():
+            raise MemoryError("synthetic")
+        for label, act in (("MemoryError", no_memory), ("SIGTERM", lambda: signal.raise_signal(signal.SIGTERM))):
+            seen: set = set()
+            for n in range(1, 1000):
+                where, st = run(n, act)
+                if where is None:
+                    break
+                seen.add(where)
+                want = (drv.CLASS_OK, "NORMAL") if label == "SIGTERM" else \
+                    (drv.CLASS_OK if st["receipt"] else drv.CLASS_TECH_RESOURCE, st["cause"])
+                with self.subTest(f"{label} at line event {n} ({where})"):
+                    self.assertEqual((st["cls"], st["cause"]), want, st)
+            with self.subTest(f"{label}: the lines of the writer were reached"):
+                self.assertGreater(n, 60)
+                self.assertLessEqual({"_run_one_worker", "write", "close", "_note", "_atomic_write_bytes"}, seen)
+
+
 class TestR3V27Bundle(unittest.TestCase):
     def test_139_the_return_bundle_carries_and_checks_the_hashes(self) -> None:
         """Formal: every attempt's hash file is in the archive, the restored set evaluates and verifies as the source.
@@ -9593,6 +9749,7 @@ class TestR3V27Bundle(unittest.TestCase):
             with _v27_arm(drv):
                 self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "1", "--arms", "all"]), 0)
             kw = {"out_dir": out, "run_dir": root, "extra_paths": [], "deny_tokens": []}
+            (out / "job_accounting_history.txt").write_text("2026-12-22T00:00:00Z 900001 TIMEOUT\n", encoding="utf-8")
             with self.subTest("formal bundle: nine hash files, restored = the same PASS"):
                 rc, line = drv.make_bundle(dest=root / "full.tgz", partial=False, **kw)
                 self.assertEqual(rc, 0, line)
@@ -9604,6 +9761,7 @@ class TestR3V27Bundle(unittest.TestCase):
                 self.assertEqual(_v27_cli(drv, "--verify-out", "--out", str(root / "back"))[0], 0)
                 host = json.loads((root / "back" / "env_host.json").read_text(encoding="utf-8"))
                 self.assertEqual(host.get("record_hashes"), {"attempts": 9, "closed": 9, "faults": 0})
+                self.assertIn("job_accounting_history.txt", names)
             edited = out / ids["R5"] / "attempt_1" / drv.RECEIPT_NAME
             keep = edited.read_bytes()
             _v27_edit(edited, _v27_set(("elapsed_s",), 1.0))
@@ -9618,6 +9776,9 @@ class TestR3V27Bundle(unittest.TestCase):
                 rc, line = drv.make_bundle(dest=root / "p.tgz", partial=True, **kw)
                 self.assertEqual(rc, 0, line)
                 self.assertIn("record_faults=1", line)
+                with tarfile.open(root / "p.tgz", "r:gz") as tf:
+                    host = json.loads(tf.extractfile("env_host.json").read())
+                self.assertEqual(host["record_hashes"], {"attempts": 9, "closed": 9, "faults": 1})
             edited.write_bytes(keep)
             with self.subTest("control: the original bytes back = PASS and a formal bundle again"):
                 self.assertEqual(drv.make_summary(out, wall_s=0)["verdict"], drv.VERDICT_PASS)
