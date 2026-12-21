@@ -1,0 +1,28 @@
+# light suite (S3R3_SKIP_HEAVY=1 python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3 · numeric threads 1 · PYTHONDONTWRITEBYTECODE=1)
+# 12-21 (Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 installed); one run at a time
+# modes: normal | shim = threadpoolctl hidden by a PYTHONPATH stand-in (threadpoolctl.py: raise ImportError("hidden for test"); children inherit it)
+#        | venv = a venv without system site-packages and without threadpoolctl (numpy from that venv)
+# states T / B / BC = the test file of be6bd7421 against the tool of each commit (scratch copies outside the repository);
+# v2.4 = the worktree at 93f981ee7 (bundle-2 tool head; its test file = be6bd7421's) · final = the worktree at 1f4271e51
+
+tests-first 311d70c5c (bundle-1 tool)  Ran 115 tests in 97.434s FAILED  (red record: 12 failing functions · 96 sub-failures + 3 errors)
+T  be6bd7421 (bundle-1 tool)            Ran 116 tests in 107.559s FAILED (failures=102, errors=11, skipped=1)
+B  cba8ec88f                            Ran 116 tests in 107.972s FAILED (failures=43, errors=11, skipped=1)
+BC c18d0eb94                            Ran 116 tests in 116.564s FAILED (failures=7, skipped=1)
+v2.4 93f981ee7 normal  rc=0             Ran 116 tests in 106.224s OK (skipped=1)
+v2.4 93f981ee7 shim    rc=0             Ran 116 tests in 117.358s OK (skipped=1)
+v2.4 93f981ee7 venv    rc=0             Ran 116 tests in 111.418s OK (skipped=1)
+final 1f4271e51 normal rc=0            Ran 116 tests in 109.288s OK (skipped=1)   wall 109.8 s
+final 1f4271e51 shim   rc=0            Ran 116 tests in 115.860s OK (skipped=1)   wall 116.5 s
+final 1f4271e51 venv   rc=0            Ran 116 tests in 121.486s OK (skipped=1)   wall 122.1 s
+  (final = the worktree at 1f4271e51 = the test file with the six mutant-gap inputs; tool / runner / block = 93f981ee7;
+   __pycache__ in the worktree after the three runs = 0 · git status clean)
+
+sub-failures per test function (FAIL / ERROR lines of each log):
+T : test_106 F13 · test_107 F19 · test_108 F21 · test_109 F24 E1 · test_110 F6 · test_111 F1 E2 · test_112 F1 E1 · test_113 F6 · test_115 F3 E7
+    · test_79 F1 · test_89 F2 · test_90 F4 · test_94 F1   (= the red record's 96 + 3, plus the 14 sub-tests be6bd7421 added: test_109 +3 F +1 E,
+    test_115 +3 F +7 E)
+B : test_109 F21 E1 · test_110 F5 · test_111 F1 E2 · test_112 F1 E1 · test_113 F6 · test_115 F3 E7 · test_89 F2 · test_90 F4   (B's own tests pass)
+BC: test_110 F1 ("record (E): this run's drop counts by source") · test_113 F6   (only E left)
+
+bundle-1 record of the same suite (v24/b1_evidence/checks/light_suites.txt): v2.4-b1 normal 106 OK 100.653s · shim 101.929s · venv 98.638s

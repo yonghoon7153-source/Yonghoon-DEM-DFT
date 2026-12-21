@@ -1,0 +1,11 @@
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1004, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1005, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1006, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1011, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1056, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1064, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1071, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 2, "line": 1064, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+MemoryError {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1056, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+MemoryError {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1064, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+guard {"blocked": 0}

@@ -1,0 +1,11 @@
+signal {"action": "RERUN_ONCE", "calls": 2, "cls": "TECH_RESOURCE", "core": false, "extra": 4, "k": 3, "line": 1004, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 2, "cls": "TECH_RESOURCE", "core": false, "extra": 5, "k": 3, "line": 1005, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 2, "cls": "TECH_RESOURCE", "core": false, "extra": 5, "k": 3, "line": 1006, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 5, "k": 3, "line": 1011, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 6, "k": 3, "line": 1056, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 6, "k": 3, "line": 1064, "ph": 3, "ph_calls": {"PINCH": 3}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 6, "k": 3, "line": 1071, "ph": 3, "ph_calls": {"PINCH": 3}, "steps": 3, "timing": "IN_STEP", "tool": []}
+signal {"action": "RERUN_ONCE", "calls": 2, "cls": "TECH_RESOURCE", "core": false, "extra": 4, "k": 2, "line": 1064, "ph": 2, "ph_calls": {"PINCH": 2}, "steps": 2, "timing": "IN_STEP", "tool": []}
+MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESOURCE", "core": true, "extra": 10, "k": 3, "line": 1056, "ph": null, "ph_calls": {"PINCH": 4}, "steps": null, "timing": null, "tool": []}
+MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESOURCE", "core": true, "extra": 10, "k": 3, "line": 1064, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+guard {"blocked": 0}

@@ -1,0 +1,11 @@
+records rc=0 t=2.747048518
+sums rc=0 t=1.680434154
+signals rc=0 t=.633755863
+cuts rc=0 t=2.611067159
+edges rc=1 t=.645861498
+environment rc=0 t=5.688630543
+surface rc=0 t=1.033203370
+reeval rc=0 t=2.365849847
+cuts_adapted rc=0 t=2.630806487
+edges_adapted rc=0 t=.937224470
+DONE

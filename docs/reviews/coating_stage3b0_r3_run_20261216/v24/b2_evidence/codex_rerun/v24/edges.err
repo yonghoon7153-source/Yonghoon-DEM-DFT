@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/edges.py", line 21, in <module>
+    show("adjacent_disk",actual=d.postloop_derived(*args),mutant=altered(d.postloop_derived,1407,'== d','in (d,d+1)')(*args))
+                                                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/wt_coat_v24/docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/edges.py", line 13, in altered
+    assert a in src[line-first]
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError

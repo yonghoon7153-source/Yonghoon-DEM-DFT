@@ -1,0 +1,102 @@
+# AST compare of scripts/coating_mpm_stage3b0_r3.py between git revisions (fn_compare_b2.py · read from git objects, no checkout) · 12-21
+
+## 51ca7f43f -> 1f4271e51
+# AST compare scripts/coating_mpm_stage3b0_r3.py: 51ca7f43f -> 1f4271e51 (lines = newer revision)
+ADDED    =EXCEPTION_TIMINGS                            L187-L187
+CHANGED  _key_complete                                 L774-L779 (old L773-L775)
+CHANGED  la_a_check                                    L931-L972 (old L927-L962)
+CHANGED  R3Observer                                    L979-L1289 (old L969-L1268)
+CHANGED  R3Observer.__init__                           L985-L1019 (old L975-L1005)
+CHANGED  R3Observer._nf                                L1089-L1096 (old L1075-L1080)
+CHANGED  R3Observer.on_step                            L1098-L1165 (old L1082-L1148)
+CHANGED  R3Observer.report                             L1229-L1289 (old L1212-L1268)
+CHANGED  SanitizeRecorder                              L1292-L1331 (old L1271-L1307)
+CHANGED  SanitizeRecorder.__init__                     L1295-L1300 (old L1274-L1278)
+CHANGED  SanitizeRecorder.wrap                         L1311-L1331 (old L1289-L1307)
+CHANGED  build_receipt                                 L1565-L1616 (old L1541-L1580)
+CHANGED  run_r3_arm                                    L1619-L1693 (old L1583-L1655)
+ADDED    _count_short_by                               L1776-L1782
+CHANGED  _blade_diag_match                             L1785-L1812 (old L1738-L1757)
+CHANGED  row_problems                                  L1827-L1947 (old L1772-L1878)
+ADDED    _row_is_max                                   L1950-L1962
+ADDED    _row_max_problems                             L1965-L1992
+CHANGED  crosscheck                                    L2015-L2045 (old L1901-L1930)
+CHANGED  identity_complete                             L2139-L2182 (old L2024-L2057)
+ADDED    _source_reason                                L2204-L2207
+CHANGED  nonfinite_record_ok                           L2210-L2225 (old L2079-L2092)
+ADDED    =_STEP_FIELD_ORDER                            L2232-L2232
+ADDED    =R2_OWN_TOP_KEYS                              L2237-L2244
+ADDED    locate_step                                   L2247-L2260
+ADDED    record_identity_problems                      L2263-L2321
+ADDED    step_kind_problems                            L2324-L2339
+ADDED    =_OBS_KIND_PHASE                              L2347-L2348
+ADDED    =_OBS_KIND_TOP                                L2349-L2349
+ADDED    observer_kind_possible                        L2352-L2356
+CHANGED  step_chain_problems                           L2474-L2513 (old L2214-L2248)
+ADDED    on_step_lost                                  L2516-L2525
+CHANGED  signal_cut_step                               L2528-L2572 (old L2251-L2268)
+CHANGED  record_receipt_problems                       L2587-L2688 (old L2283-L2376)
+ADDED    =_TWIN_WINDOWS                                L2958-L2958
+ADDED    observer_twin_problems                        L2961-L2988
+ADDED    stored_sum_problems                           L2991-L3011
+CHANGED  classify_attempt                              L3034-L3410 (old L2664-L3025)
+# same (AST-equal) entries: 314 · changed: 21 · added: 17 · removed: 0
+
+## 51ca7f43f -> cba8ec88f
+# AST compare scripts/coating_mpm_stage3b0_r3.py: 51ca7f43f -> cba8ec88f (lines = newer revision)
+ADDED    =EXCEPTION_TIMINGS                            L187-L187
+CHANGED  _key_complete                                 L774-L779 (old L773-L775)
+CHANGED  row_problems                                  L1776-L1896 (old L1772-L1878)
+ADDED    _row_is_max                                   L1899-L1911
+ADDED    _row_max_problems                             L1914-L1941
+CHANGED  identity_complete                             L2087-L2130 (old L2024-L2057)
+ADDED    _source_reason                                L2152-L2155
+CHANGED  nonfinite_record_ok                           L2158-L2173 (old L2079-L2092)
+ADDED    =_STEP_FIELD_ORDER                            L2180-L2180
+ADDED    =R2_OWN_TOP_KEYS                              L2185-L2192
+ADDED    record_identity_problems                      L2195-L2253
+ADDED    step_kind_problems                            L2256-L2271
+ADDED    =_OBS_KIND_PHASE                              L2279-L2280
+ADDED    =_OBS_KIND_TOP                                L2281-L2281
+ADDED    observer_kind_possible                        L2284-L2288
+CHANGED  step_chain_problems                           L2406-L2445 (old L2214-L2248)
+CHANGED  record_receipt_problems                       L2480-L2576 (old L2283-L2376)
+ADDED    =_TWIN_WINDOWS                                L2846-L2846
+ADDED    observer_twin_problems                        L2849-L2876
+CHANGED  classify_attempt                              L2899-L3266 (old L2664-L3025)
+# same (AST-equal) entries: 328 · changed: 7 · added: 13 · removed: 0
+
+## cba8ec88f -> c18d0eb94
+# AST compare scripts/coating_mpm_stage3b0_r3.py: cba8ec88f -> c18d0eb94 (lines = newer revision)
+CHANGED  R3Observer                                    L973-L1280 (old L973-L1272)
+CHANGED  R3Observer.__init__                           L979-L1012 (old L979-L1009)
+CHANGED  R3Observer.on_step                            L1089-L1156 (old L1086-L1152)
+CHANGED  R3Observer.report                             L1220-L1280 (old L1216-L1272)
+ADDED    _count_short_by                               L1750-L1756
+CHANGED  _blade_diag_match                             L1759-L1786 (old L1742-L1761)
+CHANGED  crosscheck                                    L1989-L2019 (old L1964-L1993)
+ADDED    locate_step                                   L2221-L2234
+ADDED    on_step_lost                                  L2490-L2499
+CHANGED  signal_cut_step                               L2502-L2546 (old L2448-L2465)
+CHANGED  record_receipt_problems                       L2561-L2662 (old L2480-L2576)
+CHANGED  classify_attempt                              L2985-L3360 (old L2899-L3266)
+# same (AST-equal) entries: 339 · changed: 9 · added: 3 · removed: 0
+
+## c18d0eb94 -> 93f981ee7
+# AST compare scripts/coating_mpm_stage3b0_r3.py: c18d0eb94 -> 93f981ee7 (lines = newer revision)
+CHANGED  la_a_check                                    L931-L972 (old L931-L966)
+CHANGED  R3Observer                                    L979-L1289 (old L973-L1280)
+CHANGED  R3Observer.__init__                           L985-L1019 (old L979-L1012)
+CHANGED  R3Observer._nf                                L1089-L1096 (old L1082-L1087)
+CHANGED  SanitizeRecorder                              L1292-L1331 (old L1283-L1319)
+CHANGED  SanitizeRecorder.__init__                     L1295-L1300 (old L1286-L1290)
+CHANGED  SanitizeRecorder.wrap                         L1311-L1331 (old L1301-L1319)
+CHANGED  build_receipt                                 L1565-L1616 (old L1553-L1592)
+CHANGED  run_r3_arm                                    L1619-L1693 (old L1595-L1667)
+ADDED    stored_sum_problems                           L2991-L3011
+CHANGED  classify_attempt                              L3034-L3410 (old L2985-L3360)
+# same (AST-equal) entries: 341 · changed: 10 · added: 1 · removed: 0
+
+## 93f981ee7 -> 1f4271e51
+# AST compare scripts/coating_mpm_stage3b0_r3.py: 93f981ee7 -> 1f4271e51 (lines = newer revision)
+# same (AST-equal) entries: 352 · changed: 0 · added: 0 · removed: 0

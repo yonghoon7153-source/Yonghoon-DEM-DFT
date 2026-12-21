@@ -1,0 +1,27 @@
+# R7 · cut step n = 61645 = RELEASE phase step 5 · signal = TerminationSignal IN_STEP steps_done n
+1 honest cut (lone j_bt NaN of the cut call): one attempt
+  attempt 1: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bt']
+  arm: class=TECH_RESOURCE next_action=RERUN_ONCE deterministic_fail=False fail_reasons=[] tool=[] tech_reasons_tail=['NONFINITE:step:j_bt']
+2 records written by hand inside the waiver (j_bn +inf, W_b NaN at the cut step - a form an honest cut can leave when vy = 0; the tool cannot tell): one attempt
+  attempt 1: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  arm: class=TECH_RESOURCE next_action=RERUN_ONCE deterministic_fail=False fail_reasons=[] tool=[] tech_reasons_tail=['NONFINITE:step:j_bn']
+3 the same forged receipt twice (attempts 1 and 2)
+  attempt 1: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  attempt 2: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  arm: class=TECH_RESOURCE next_action=CLOSED_TECH_HOLD deterministic_fail=False fail_reasons=[] tool=[] tech_reasons_tail=['SECOND_ATTEMPT_TECH']
+4 forged (TECH-resource) then a kernel ArithmeticError in RELEASE 5 (TECH-arm)
+  attempt 1: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  attempt 2: class=TECH_ARM tool=[] resource=[] arm=['EXCEPTION:ArithmeticError:IN_STEP']
+  arm: class=TECH_ARM next_action=CLOSED_TECH_HOLD deterministic_fail=False fail_reasons=[] tool=[] tech_reasons_tail=['SECOND_ATTEMPT_TECH']
+5 forged, forged, forged (a third run in the same pin)
+  attempt 1: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  attempt 2: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  attempt 3: class=TECH_RESOURCE tool=[] resource=['EXCEPTION:TerminationSignal:IN_STEP'] arm=['NONFINITE:step:j_bn']
+  arm: class=TECH_TOOL next_action=CLOSED_TECH_HOLD deterministic_fail=False fail_reasons=[] tool=['ATTEMPT_LIMIT_EXCEEDED'] tech_reasons_tail=['NONFINITE:step:j_bn']
+6 the forged records under a PRE_STEP signal (no cut call to waive)
+  attempt 1: class=TECH_TOOL tool=['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE'] resource=['EXCEPTION:TerminationSignal:PRE_STEP'] arm=['NONFINITE:step:j_bn']
+  arm: class=TECH_TOOL next_action=FIX_TOOL_NEW_PIN deterministic_fail=False fail_reasons=[] tool=['NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_NO_W_BLADE'] tech_reasons_tail=['NONFINITE:step:j_bn']
+7 control: the kernel ArithmeticError twice (the only TECH route to a FAIL = the same TECH-arm bits twice)
+  attempt 1: class=TECH_ARM tool=[] resource=[] arm=['EXCEPTION:ArithmeticError:IN_STEP']
+  attempt 2: class=TECH_ARM tool=[] resource=[] arm=['EXCEPTION:ArithmeticError:IN_STEP']
+  arm: class=FAIL next_action=None deterministic_fail=True fail_reasons=['DETERMINISTIC_TECH_ARM_REPEAT'] tool=[] tech_reasons_tail=['EXCEPTION:ArithmeticError:IN_STEP']

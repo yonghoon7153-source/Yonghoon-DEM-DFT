@@ -1,0 +1,24 @@
+# --plan / --check on the v2.4 copies (git archive 93f981ee7 = bundle-2 tool head · git archive 1f4271e51 = final head, same tool bytes), 12-21
+# python3 -B scripts/coating_mpm_stage3b0_r3.py --plan | --check at the copy root (rc = exit status); numeric threads 1
+# shim = PYTHONPATH stand-in threadpoolctl.py (raise ImportError("hidden for test")) · venv = a venv without system site-packages and without threadpoolctl (Python 3.13.18 · NumPy 2.5.3)
+# the full --check JSON carries this machine's CPU model and BLAS core, so only sizes, hashes and decision fields are kept here
+
+v2.4 plan.txt rc=0 bytes=3067 sha256=de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a
+v2.4 check.json rc=0 bytes=3437 sha256=54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342 status=CHECK_R3_OK env_key_complete=True errors=[] blas_core=recorded
+v2.4 check_shim.json rc=2 bytes=3480 sha256=4c4f51ac1e61a835001366c20c950cb087f51cee5f7a8af6cbb37753c75a17e5 status=CHECK_R3_STOP_ENV_KEY env_key_complete=False errors=['ENV_KEY_INCOMPLETE:blas_core'] blas_core=None
+v2.4 check_venv.json rc=2 bytes=3480 sha256=4c4f51ac1e61a835001366c20c950cb087f51cee5f7a8af6cbb37753c75a17e5 status=CHECK_R3_STOP_ENV_KEY env_key_complete=False errors=['ENV_KEY_INCOMPLETE:blas_core'] blas_core=None
+
+bundle-1 record (v24/b1_evidence/checks/plan_check.txt, 12-20; the complete-key check JSON carries the CPU model and BLAS core, so equal bytes = the same recorded machine fields):
+  plan 3,067 B de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a
+  check 3,437 B 54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342 CHECK_R3_OK
+  check shim = venv 3,480 B 4c4f51ac1e61a835001366c20c950cb087f51cee5f7a8af6cbb37753c75a17e5 rc 2 CHECK_R3_STOP_ENV_KEY [ENV_KEY_INCOMPLETE:blas_core]
+
+plan v2.4-b1 == v2.4: yes · check (complete key) v2.4-b1 == v2.4: yes · check shim v2.4-b1 == v2.4: yes · check venv v2.4-b1 == v2.4: yes
+(the same four files were written twice on 12-21 from the 93f981ee7 copy - after the E commit and again before these notes - byte-identical both times)
+
+final copy (git archive 1f4271e51 · tool sha256 18dbea2e7f9ee3362ea265b13f87981c3a841f4c4c2c4661823d942bbc85e21f · the tests-only commit after 93f981ee7), 12-21:
+final plan.txt rc=0 bytes=3067 sha256=de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a
+final check.json rc=0 bytes=3437 sha256=54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342 status=CHECK_R3_OK env_key_complete=True errors=[]
+final check_shim.json rc=2 bytes=3480 sha256=4c4f51ac1e61a835001366c20c950cb087f51cee5f7a8af6cbb37753c75a17e5 status=CHECK_R3_STOP_ENV_KEY env_key_complete=False errors=['ENV_KEY_INCOMPLETE:blas_core']
+final check_venv.json rc=2 bytes=3480 sha256=4c4f51ac1e61a835001366c20c950cb087f51cee5f7a8af6cbb37753c75a17e5 status=CHECK_R3_STOP_ENV_KEY env_key_complete=False errors=['ENV_KEY_INCOMPLETE:blas_core']
+final == 93f981ee7 copy (cmp, all four files): yes · __pycache__ left in the copy: 0

@@ -1,0 +1,3 @@
+{"id": "ANCHORS", "mutants": 91, "bad": []}
+{"id": "B03", "what": "step kinds read after the signal waiver (the cut call's kinds unread)", "maker_rc": 0, "tier": "b2_set", "rc": 1, "killed": true, "secs": 3.3, "fails": ["test_109_signal_waiver_only_for_a_cut_call_the_receipt_binds"], "tail": "Ran 18 tests in 2.782s | FAILED (failures=1)"}
+{"id": "B08", "what": "observer kinds: a NaN ULP ratio accepted (v2.3 test_81 kind)", "maker_rc": 0, "tier": "b2_set", "rc": 1, "killed": true, "secs": 3.7, "fails": ["test_106_step_chain_signs_and_kernel_cum_d_c"], "tail": "Ran 18 tests in 3.265s | FAILED (failures=1)"}

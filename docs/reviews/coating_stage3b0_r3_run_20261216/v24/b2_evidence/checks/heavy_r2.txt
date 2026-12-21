@@ -1,0 +1,89 @@
+....STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['sha256_mismatch:scripts/coating_mpm_stage3b.py:b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31!=0000000000000000000000000000000000000000000000000000000000000000']
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_HOLD published=3B0_R2_HOLD
+.FSTAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['read_error:scripts/coating_mpm_stage3b.py:PermissionError']
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_PASS published=3B0_R2_HOLD
+.FFFF
+======================================================================
+FAIL: test_06_T3B0R2_5_deidentified_runner_block_sync_hygiene_and_bundle_tamper (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_06_T3B0R2_5_deidentified_runner_block_sync_hygiene_and_bundle_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/scripts/test_coating_mpm_stage3b_r2.py", line 793, in test_06_T3B0R2_5_deidentified_runner_block_sync_hygiene_and_bundle_tamper
+    self.assertEqual(p_ok.returncode, 0, p_ok.stdout + p_ok.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : === Coating Stage 3B-0 r2 (7-Disk W_ad=0 Baseline v3.2 · 7 arms · mode=slurm · role=cpu_cluster) check ===
+  OK run_mode=slurm host_role=cpu_cluster
+  OK dry-bench marker: not yet recorded (run dry-bench before start)
+  OK workers=7 (limit_s=129600; 6 thread vars = 1)
+  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|100/508/0/608
+  FAIL squeue duplicate-job query failed (rc=1)
+  FAIL squeue qos quota query failed (rc=1)
+  OK PY_VENV runtime: python/numpy = 3.13.18 2.5.3
+  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)
+  OK OUT_DIR is outside CODE_ROOT
+CHECK_STOP failures=2 — did NOT launch
+<scratch>/wt_coat_v24/docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh: line 233: USER: unbound variable
+<scratch>/wt_coat_v24/docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh: line 249: USER: unbound variable
+
+
+======================================================================
+FAIL: test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/scripts/test_coating_mpm_stage3b_r2.py", line 1094, in test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening
+    self.assertIn("SLURM_CPUS", p_c1.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SLURM_CPUS' not found in '=== Coating Stage 3B-0 r2 (7-Disk W_ad=0 Baseline v3.2 · 7 arms · mode=slurm · role=cpu_cluster) check ===\n  OK run_mode=slurm host_role=cpu_cluster\n  FAIL dry-bench marker missing — run dry-bench per V2-B02 before start\n  OK workers=7 (limit_s=129600; 6 thread vars = 1)\n  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|100/508/0/608\n  FAIL squeue duplicate-job query failed (rc=1)\n  FAIL squeue qos quota query failed (rc=1)\n  OK PY_VENV runtime: python/numpy = 3.13.18 2.5.3\n  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)\n  OK OUT_DIR is outside CODE_ROOT\nCHECK_STOP failures=3 — did NOT launch\n'
+
+======================================================================
+FAIL: test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure)
+Codex COAT3B0-R2IMPL2-1213 residual 6 closures: RI-01, RI-02, RI-04, RI-05, RI-06, RI-09.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/scripts/test_coating_mpm_stage3b_r2.py", line 1390, in test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure
+    self.assertIn("invalid numeric cpu quota", p_oct.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid numeric cpu quota' not found in '=== Coating Stage 3B-0 r2 (7-Disk W_ad=0 Baseline v3.2 · 7 arms · mode=slurm · role=cpu_cluster) check ===\n  OK run_mode=slurm host_role=cpu_cluster\n  FAIL dry-bench marker missing — run dry-bench per V2-B02 before start\n  OK workers=7 (limit_s=129600; 6 thread vars = 1)\n  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|10/10/0/20\n  FAIL squeue duplicate-job query failed (rc=1)\n  FAIL squeue qos quota query failed (rc=1)\n  OK PY_VENV runtime: python/numpy = 3.13.18 2.5.3\n  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)\n  OK OUT_DIR is outside CODE_ROOT\nCHECK_STOP failures=3 — did NOT launch\n'
+
+======================================================================
+FAIL: test_10_R2IMPL3_RI01_RI02_RI09_final_closure (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_10_R2IMPL3_RI01_RI02_RI09_final_closure)
+Codex COAT3B0-R2IMPL3-1213 final 3 closures (RI-01, RI-02, RI-09) + window tolerance & partial payload check.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/scripts/test_coating_mpm_stage3b_r2.py", line 1610, in test_10_R2IMPL3_RI01_RI02_RI09_final_closure
+    self.assertEqual(_run("check").returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker (scripts.test_coating_mpm_stage3b_r2.TestStage3B0R2.test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker)
+Codex COAT3B0-R2IMPL4-1213 final P1 RI-02 (PINCH 3-window consistency + k=1 exact) & P2 I4-N01 (exact OK marker).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/wt_coat_v24/scripts/test_coating_mpm_stage3b_r2.py", line 1751, in test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker
+    self.assertEqual(p_ok.returncode, 0, p_ok.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : === Coating Stage 3B-0 r2 (7-Disk W_ad=0 Baseline v3.2 · 7 arms · mode=slurm · role=cpu_cluster) check ===
+  OK run_mode=slurm host_role=cpu_cluster
+  OK dry-bench marker: last dry-bench passed within 36h budget
+  OK workers=7 (limit_s=129600; 6 thread vars = 1)
+  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|10/10/0/20
+  FAIL squeue duplicate-job query failed (rc=1)
+  FAIL squeue qos quota query failed (rc=1)
+  OK PY_VENV runtime: python/numpy = 3.13.18 2.5.3
+  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)
+  OK OUT_DIR is outside CODE_ROOT
+CHECK_STOP failures=2 — did NOT launch
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 79.147s
+
+FAILED (failures=5)
+r2 rc=1 wall=79.5

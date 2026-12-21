@@ -1,0 +1,134 @@
+# Codex v2.3 evidence scripts on three copies (12-21 · this container: Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 · numeric threads 1)
+# copies (outside the repository): v2.3 = git archive 7aa3fb519 · v2.4-b1 = git archive 51ca7f43f (bundle-1 tool, = fbc310f89) · v2.4 = git archive 93f981ee7
+# command at each copy root: PYTHONPATH=. python3 -B -W default <script>  (scripts = docs/reviews/codex_coat3b0r3_tool_v23_evidence_20261217/*.py;
+#   cuts_adapted / edges_adapted = docs/reviews/coating_stage3b0_r3_run_20261216/v24/b1_evidence/codex_rerun/adapted/*.py, which find the v2.3 lines by text)
+# each copy imports its own test module helpers (make_receipt / make_obs ...): v2.4's helpers write the arm runner's record form
+#   (_auto_records) and the observer's ULP formula (tests-first commit 311d70c5c) - part of what the v2.4 column reads
+# final copy (git archive 1f4271e51 = the tests-only commit after 93f981ee7, same tool / runner / block bytes): all 20 output
+#   files (10 .out + 10 .err) byte-identical to the 93f981ee7 copy's (cmp) - the files in v24/ are from the 1f4271e51 copy
+#   (edges.out is empty: edges.py stops at its own assert, rc 1; v24/edges.err has the scratch path written as <scratch>)
+
+## exit status / output identity (sha256 first 12 hex · lines)
+records        | v2.3: rc=0 out=25cb6d4d3839 (26 lines) err=0 B | v2.4-b1: rc=0 out=25cb6d4d3839 (26 lines) err=0 B | v2.4: rc=0 out=bb762102ead6 (24 lines) err=0 B | v2.3==b1: yes · b1==v2.4: no
+sums           | v2.3: rc=0 out=c71c7332756d (11 lines) err=0 B | v2.4-b1: rc=0 out=c71c7332756d (11 lines) err=0 B | v2.4: rc=0 out=f03b301d5afd (11 lines) err=0 B | v2.3==b1: yes · b1==v2.4: no
+signals        | v2.3: rc=0 out=ab55300e9a6f (17 lines) err=0 B | v2.4-b1: rc=0 out=ab55300e9a6f (17 lines) err=0 B | v2.4: rc=0 out=d9d72f8e667d (17 lines) err=0 B | v2.3==b1: yes · b1==v2.4: no
+cuts           | v2.3: rc=0 out=832c1cdd4ba9 (11 lines) err=0 B | v2.4-b1: rc=0 out=72157b7c5449 (11 lines) err=0 B | v2.4: rc=0 out=23077550dabd (11 lines) err=0 B | v2.3==b1: no · b1==v2.4: no
+edges          | v2.3: rc=0 out=6d4100c26c2f (4 lines) err=0 B | v2.4-b1: rc=1 out=e3b0c44298fc (0 lines) err=653 B | v2.4: rc=1 out=e3b0c44298fc (0 lines) err=653 B | v2.3==b1: no · b1==v2.4: yes
+environment    | v2.3: rc=0 out=f555b0e678ee (8 lines) err=0 B | v2.4-b1: rc=0 out=e9078dfce2a7 (8 lines) err=0 B | v2.4: rc=0 out=e9078dfce2a7 (8 lines) err=0 B | v2.3==b1: no · b1==v2.4: yes
+surface        | v2.3: rc=0 out=cda8cc16f54e (11 lines) err=0 B | v2.4-b1: rc=0 out=a92695ccb24e (11 lines) err=0 B | v2.4: rc=0 out=a92695ccb24e (11 lines) err=0 B | v2.3==b1: no · b1==v2.4: yes
+reeval         | v2.3: rc=0 out=325bbcfd4aee (4 lines) err=0 B | v2.4-b1: rc=0 out=d99f60935c83 (4 lines) err=0 B | v2.4: rc=0 out=d99f60935c83 (4 lines) err=0 B | v2.3==b1: no · b1==v2.4: yes
+cuts_adapted   | v2.3: rc=0 out=832c1cdd4ba9 (11 lines) err=0 B | v2.4-b1: rc=0 out=832c1cdd4ba9 (11 lines) err=0 B | v2.4: rc=0 out=6d3cd92af8ba (11 lines) err=0 B | v2.3==b1: yes · b1==v2.4: no
+edges_adapted  | v2.3: rc=0 out=6d4100c26c2f (4 lines) err=0 B | v2.4-b1: rc=0 out=6d4100c26c2f (4 lines) err=0 B | v2.4: rc=0 out=6d4100c26c2f (4 lines) err=0 B | v2.3==b1: yes · b1==v2.4: yes
+
+The v2.3 and v2.4-b1 outputs above are byte-identical to the bundle-1 evidence files: v24/b1_evidence/codex_rerun/v23/*.out (all
+ten) and v24/b1_evidence/codex_rerun/v24/*.out (nine; b1's edges run writes only edges.err, which differs there only in the
+scratch path text).  The plain cuts.py / edges.py
+patch the tool by v2.3 line numbers: on b1 and v2.4 those lines moved (cuts traces other lines; edges stops at its own
+assert, rc 1) - the adapted scripts are the comparison.
+
+## records: v2.4-b1 -> v2.4 (unified diff, all lines)
+--- b1/records.out
++++ v2.4/records.out
+@@ -1,2 +1,2 @@
+-K_before=+inf w=-inf cum_D_c=finite {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-K_before=nan w=-inf cum_D_c=inf {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++K_before=+inf w=-inf cum_D_c=finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NEG_INF_BUT_CUM_D_C_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++K_before=nan w=-inf cum_D_c=inf {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:STEP_CHAIN_KIND"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+@@ -5 +5 @@
+-H7 test_79 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++H7 test_79 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NEG_INF_BUT_CUM_D_C_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+@@ -7,3 +7,3 @@
+-in step core_return {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-in step r2_return {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-in step -1 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++in step core_return {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_IDENTITY:RETURN_RECORD_BEFORE_RETURN"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++in step r2_return {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_IDENTITY:R2_RETURN_RECORD_AT_CORE_KEY", "NONFINITE_RECORD_IDENTITY:RETURN_RECORD_BEFORE_RETURN"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++in step -1 {"det": false, "final": "TECH_TOOL", "first": "TECH_ARM", "gates": false, "reasons": [], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 0}
+@@ -11,6 +11,6 @@
+-wrong_site {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-conflict {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-reason {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-finite load but NaN W {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-finite load but NaN W_half {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-finite load but NaN W_double {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++wrong_site {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_IDENTITY:R2_RETURN_RECORD_AT_CORE_KEY"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++conflict {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_IDENTITY:RETURN_RECORD_DUPLICATE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++reason {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_INVALID"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++finite load but NaN W {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["OBSERVER_DUPLICATE_FIELD:W"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++finite load but NaN W_half {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["OBSERVER_DUPLICATE_FIELD:W_half"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++finite load but NaN W_double {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["OBSERVER_DUPLICATE_FIELD:W_double"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+@@ -19,6 +19,4 @@
+-max -1.0 {"det": false, "final": "OK", "first": "OK", "gates": true, "reasons": [], "verdict": "3B0_R3_PASS", "verified": true, "verify_rc": 0}
+-published {"count": 1, "maximum": -1.0, "total": 1.6905358295497317e-22}
+-max 1.0 {"det": false, "final": "OK", "first": "OK", "gates": true, "reasons": [], "verdict": "3B0_R3_PASS", "verified": true, "verify_rc": 0}
+-published {"count": 1, "maximum": 1.0, "total": 1.6905358295497317e-22}
+-max nan {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-cpu_model=False {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++max -1.0 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++max 1.0 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++max nan {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:OBSERVER_RECORD_KIND_IMPOSSIBLE", "CROSSCHECK:positive_rows_consistent:ROW_MAX_ROW_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++cpu_model=False {"det": false, "final": "TECH_TOOL", "first": "TECH_ARM", "gates": false, "reasons": [], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 0}
+
+## sums: v2.4-b1 -> v2.4 (unified diff, all lines)
+--- b1/sums.out
++++ v2.4/sums.out
+@@ -2,6 +2,6 @@
+-explicit finite {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-F3 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-F4 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+-F4 with row {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+-F5 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+-F5 with row {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
++explicit finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NEG_INF_BUT_CUM_D_C_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++F3 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++F4 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL", "STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++F4 with row {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++F5 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL", "STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
++F5 with row {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH", "LA_A_PARTIAL_NONFINITE_BUT_SUM_FINITE:sum_pos_blade"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+
+## signals: v2.4-b1 -> v2.4 (unified diff, all lines)
+--- b1/signals.out
++++ v2.4/signals.out
+@@ -4,9 +4,9 @@
+-pre with late record {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": null, "timing": "PRE_STEP"}
+-bad step {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61644, "timing": "IN_STEP"}
+-bad phase {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+-late post {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "POST_LOOP"}
+-missing {"action": "RERUN_ONCE", "calls": null, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+-negative {"action": "RERUN_ONCE", "calls": -1, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+-malformed core {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
+-repeat {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["j_bt", "j_bt"], "step": 61645, "timing": "IN_STEP"}
+-ordering {"action": "RERUN_ONCE", "calls": 61645, "cls": "TECH_RESOURCE", "fields": ["W_b", "j_bt"], "step": 61645, "timing": "IN_STEP"}
++pre with late record {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": null, "timing": "PRE_STEP"}
++bad step {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61644, "timing": "IN_STEP"}
++bad phase {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
++late post {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "POST_LOOP"}
++missing {"action": "FIX_TOOL_NEW_PIN", "calls": null, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
++negative {"action": "FIX_TOOL_NEW_PIN", "calls": -1, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
++malformed core {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt"], "step": 61645, "timing": "IN_STEP"}
++repeat {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["j_bt", "j_bt"], "step": 61645, "timing": "IN_STEP"}
++ordering {"action": "FIX_TOOL_NEW_PIN", "calls": 61645, "cls": "TECH_TOOL", "fields": ["W_b", "j_bt"], "step": 61645, "timing": "IN_STEP"}
+@@ -16,2 +16,2 @@
+-cut2 {"I_pinch": 138.88888888888889, "lens": [2, 1], "paired": 69.44444444444444}
+-cut3 {"I_pinch": "ValueError", "lens": [3, 2], "paired": 138.88888888888889}
++cut2 {"I_pinch": 69.44444444444444, "lens": [2, 1], "paired": 69.44444444444444}
++cut3 {"I_pinch": 138.88888888888889, "lens": [3, 2], "paired": 138.88888888888889}
+
+## cuts: v2.4-b1 -> v2.4 (unified diff, all lines)
+--- b1/cuts.out
++++ v2.4/cuts.out
+@@ -4 +4 @@
+-signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 6, "k": 3, "line": 1011, "ph": 3, "ph_calls": {"PINCH": 2}, "steps": 3, "timing": "IN_STEP", "tool": []}
++signal {"action": null, "calls": 5, "cls": "FAIL", "core": true, "extra": 10, "k": 3, "line": 1011, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}
+
+## cuts_adapted: v2.4-b1 -> v2.4 (unified diff, all lines)
+--- b1/cuts_adapted.out
++++ v2.4/cuts_adapted.out
+@@ -6 +6 @@
+-signal {"classified_exception": "TECH_TOOL", "k": 3, "line": 1064, "report_error": "ValueError", "timing": "PRE_STEP"}
++signal {"action": "RERUN_ONCE", "calls": 3, "cls": "TECH_RESOURCE", "core": false, "extra": 6, "k": 3, "line": 1064, "ph": 3, "ph_calls": {"PINCH": 3}, "steps": 3, "timing": "IN_STEP", "tool": []}
+@@ -9,2 +9,2 @@
+-MemoryError {"action": "FIX_TOOL_NEW_PIN", "calls": 5, "cls": "TECH_TOOL", "core": true, "extra": 10, "k": 3, "line": 1056, "ph": null, "ph_calls": {"PINCH": 4}, "steps": null, "timing": null, "tool": ["CROSSCHECK:calls_by_phase_match_expected", "CROSSCHECK:blade_steps_match_r2_diag"]}
+-MemoryError {"classified_exception": "TECH_TOOL", "k": 3, "line": 1064, "report_error": "ValueError", "timing": "PRE_STEP"}
++MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESOURCE", "core": true, "extra": 10, "k": 3, "line": 1056, "ph": null, "ph_calls": {"PINCH": 4}, "steps": null, "timing": null, "tool": []}
++MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESOURCE", "core": true, "extra": 10, "k": 3, "line": 1064, "ph": null, "ph_calls": {"PINCH": 5}, "steps": null, "timing": null, "tool": []}

@@ -1,0 +1,11 @@
+TIMEOUT| {"allowed": true, "cls": "TECH_RESOURCE", "sacct_rc": 0, "state": "TIMEOUT", "status": 0, "submitted": 0}
+TIMEOUT| {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 1, "state": null, "status": 0, "submitted": 0}
+TIMEOUT2| {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
+TIMEOUT|9 {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
+T1IMEOUT {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
+TIMEOUT OTHER {"allowed": false, "cls": "TECH_TOOL", "sacct_rc": 0, "state": null, "status": 0, "submitted": 0}
+clean {"bundle": 0, "inside": false, "msg": "BUNDLED", "verdict": "3B0_R3_TECH_HOLD", "verified": true}
+gates {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
+wall_s {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
+env {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}
+code_sha256 {"bundle": 2, "inside": false, "msg": "STOP", "verdict": "3B0_R3_TECH_HOLD", "verified": false}

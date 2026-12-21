@@ -1,0 +1,11 @@
+baseline {"cum_D_c": 0.00045581728832517343, "cum_w_b": 7.707503014507051e-05, "sum_pos_blade": 1.6905358295497317e-22, "sum_pos_subproj": 1.6905358295497317e-22}
+explicit finite {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["NONFINITE_RECORD_CONTRADICTS_RECEIPT:W_BLADE_NEG_INF_BUT_CUM_D_C_FINITE"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F3 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F4 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL", "STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F4 with row {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F5 {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["CROSSCHECK:positive_rows_consistent:ROW_TOTAL", "STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F5 with row {"det": false, "final": "TECH_TOOL", "first": "TECH_TOOL", "gates": false, "reasons": ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH", "LA_A_PARTIAL_NONFINITE_BUT_SUM_FINITE:sum_pos_blade"], "verdict": "3B0_R3_TECH_HOLD", "verified": true, "verify_rc": 2}
+F6 {"det": true, "final": "FAIL", "first": "TECH_ARM", "gates": true, "reasons": [], "verdict": "3B0_R3_HOLD", "verified": true, "verify_rc": 0}
+arithmetic {"before": "inf", "cum_D_c": "inf", "positive": "0.0", "w": "-inf"}
+arithmetic {"before": "nan", "cum_D_c": "nan", "positive": "nan", "w": "nan"}
+finite_to_inf {"total": "inf"}

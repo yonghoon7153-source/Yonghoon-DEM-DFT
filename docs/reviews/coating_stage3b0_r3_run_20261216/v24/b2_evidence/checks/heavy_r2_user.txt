@@ -1,0 +1,21 @@
+....STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['sha256_mismatch:scripts/coating_mpm_stage3b.py:b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31!=0000000000000000000000000000000000000000000000000000000000000000']
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_HOLD published=3B0_R2_HOLD
+.STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+.STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+STOP TECH_HOLD locked upstream hash mismatch: ['read_error:scripts/coating_mpm_stage3b.py:PermissionError']
+STAGE3B0_R2_DONE verdict=3B0_R2_HOLD reason=EVALUATION_EXCEPTION:RuntimeError
+STOP Stage 3B-1 r2 launch refused: prerequisite Stage 3B-0 r2 verdict=3B0_R2_PASS published=3B0_R2_HOLD
+.STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+.STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+.STAGE3B0_R2_DONE verdict=3B0_R2_PASS wall_s=0.0
+..
+----------------------------------------------------------------------
+Ran 11 tests in 127.202s
+
+OK
+r2(USER=tester) rc=0 wall=127.5
