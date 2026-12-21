@@ -97,6 +97,8 @@ watch = 30 초마다 status (큐 · sacct · 단계 · 끝 판정) · collect = 
 
 ## 단면 CPU 블록 (12-21 · 반입 `f6c141f5a` · `96e5584c6`)
 
+> ✅ 12-21 18:4x — 실행 · 회수 · 반입: 잡 435128 COMPLETED (01:33 · 종료 0:0) · 끝 판정 **PASS** (end_rc 0) · 결과 넷 · 그림 초안 (이 컨테이너 · 랩 글꼴 없음 = '초안' 칩) = `docs/data/suyoung_3d_unload_section_20261221/README.md` §5.
+
 | 파일 | 무엇 |
 |---|---|
 | `section_run.sh` | 실행기 (unpack · check · start · status · watch · endcheck · collect · stop) · md5 `240099d227810314d5456e22e518955e` |

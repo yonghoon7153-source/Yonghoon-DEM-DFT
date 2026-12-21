@@ -1,0 +1,57 @@
+{
+  "gate": "ULSEC_SECTION_END_CHECK",
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_CPU_NO_RENDER_GRID_UNCONVERGED",
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "class": "PASS",
+  "mark": "통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님",
+  "end_rc": 0,
+  "mode": "collect",
+  "queue_state": "absent",
+  "accounting_state": "COMPLETED",
+  "accounting_exit_code": "0:0",
+  "slurm_job_id": "435128",
+  "files_class": "PASS",
+  "reasons": [],
+  "info": {
+    "tool_rc": 0,
+    "wall_s": 91,
+    "ru_maxrss_kb": 3368284,
+    "peak_rss_mb": 3289.3,
+    "timing_s": {
+      "gates_s": 3.19,
+      "t1_repaint_s": 44.8,
+      "t2_initial_s": 41.32,
+      "total_s": 89.51
+    }
+  },
+  "criteria": [
+    "job COMPLETED with exit code 0:0 (sacct -j <job id>)",
+    "tool rc 0 (done marker rc=0 and summary.json rc=0)",
+    "exactly the 4 results in ulsec_section: summary.json, section_data.npz, void_fraction_z.csv, caption.txt",
+    "summary.json input state sha256 == 546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57, receipt sha256 == cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df, state bytes == 267066228",
+    "summary.json section_data_sha256 == sha256 of section_data.npz",
+    "marks intact: receipt DEVELOPMENT_DATA_ONLY label and physics_result false; 개발 자료 · 격자 미수렴 label, chip and caption line",
+    "finished within 1 h (otherwise 시간 제한 끊김 = TIME_LIMIT_CUT, no resubmission)",
+    "no automatic resubmission on any outcome"
+  ],
+  "pins": {
+    "receipt_sha256": "cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df",
+    "state_bytes": "267066228",
+    "state_sha256": "546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57",
+    "expect_cells": "8",
+    "code": {
+      "suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+      "suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+      "additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+      "suyoung_3d_wave1g.py": "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a",
+      "suyoung_3d_unload_section.py": "f6aee854af120f2682b078864d513067d867d6b121984c2186d53d21408bd348"
+    }
+  },
+  "auto_resubmit": false,
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "utc_time": "2026-12-21T09:40:48Z"
+}

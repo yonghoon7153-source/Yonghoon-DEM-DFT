@@ -1,0 +1,1133 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="550.881398pt" height="325.9548pt" viewBox="0 0 550.881398 325.9548" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 325.9548 
+L 550.881398 325.9548 
+L 550.881398 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="legend_1">
+    <g id="patch_2">
+     <path d="M 444.847336 51.369437 
+L 456.047336 51.369437 
+L 456.047336 46.469437 
+L 444.847336 46.469437 
+z
+" style="fill: #7652c4"/>
+    </g>
+    <g id="text_1">
+     <text style="font-size: 7px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: start" x="461.647336" y="51.369437" transform="rotate(-0 461.647336 51.369437)">SE (알갱이마다 다른 보라)</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 444.847336 61.438773 
+L 456.047336 61.438773 
+L 456.047336 56.538773 
+L 444.847336 56.538773 
+z
+" style="fill: #ded6cf"/>
+    </g>
+    <g id="text_2">
+     <text style="font-size: 7px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: start" x="461.647336" y="61.438773" transform="rotate(-0 461.647336 61.438773)">AM</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 444.847336 71.655355 
+L 456.047336 71.655355 
+L 456.047336 66.755355 
+L 444.847336 66.755355 
+z
+" style="fill: #ffffff; stroke: #555555; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 7px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: start" x="461.647336" y="71.655355" transform="rotate(-0 461.647336 71.655355)">빈틈</text>
+    </g>
+    <g id="line2d_1">
+     <path d="M 444.847336 79.421937 
+L 450.447336 79.421937 
+L 456.047336 79.421937 
+" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.9"/>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 7px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: start" x="461.647336" y="81.871937" transform="rotate(-0 461.647336 81.871937)">(b) 층 높이 — (c) 위 점선</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 36.2592 145.197192 
+L 142.639626 145.197192 
+L 142.639626 49.454808 
+L 36.2592 49.454808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p3492aba365)">
+    <image xlink:href="data:image/png;base64,
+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" id="image925681ddf9" transform="scale(1 -1) translate(0 -95.76)" x="36.36" y="-49.4748" width="106.2" height="95.76"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <defs>
+       <path id="m214a41b2b4" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m214a41b2b4" x="36.2592" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="36.2592" y="157.657397" transform="rotate(-0 36.2592 157.657397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="62.854307" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="62.854307" y="157.657397" transform="rotate(-0 62.854307 157.657397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="89.449413" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="89.449413" y="157.657397" transform="rotate(-0 89.449413 157.657397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="116.04452" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="116.04452" y="157.657397" transform="rotate(-0 116.04452 157.657397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="142.639626" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="142.639626" y="157.657397" transform="rotate(-0 142.639626 157.657397)">20</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="m7dc672b4bd" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="147.927294" transform="rotate(-0 29.2592 147.927294)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="118.602085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="121.332188" transform="rotate(-0 29.2592 121.332188)">5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="92.006979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="94.737081" transform="rotate(-0 29.2592 94.737081)">10</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="65.411872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="68.141975" transform="rotate(-0 29.2592 68.141975)">15</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <!-- $z$ (µm) -->
+     <g transform="translate(15.339425 108.051) rotate(-90)">
+      <text>
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 7.5px; font-family: 'Liberation Sans'">z</tspan>
+       <tspan x="3.75" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'"> </tspan>
+       <tspan x="5.83374" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">(</tspan>
+       <tspan x="8.331299" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">µ</tspan>
+       <tspan x="12.652588" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">m</tspan>
+       <tspan x="18.900146" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 36.2592 145.197192 
+L 36.2592 49.454808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 36.2592 145.197192 
+L 142.639626 145.197192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <!-- (a) 가압 전 (재현) · $y$ = 5.0625 µm -->
+    <g transform="translate(36.2592 43.454808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">a</tspan>
+      <tspan x="5.701675" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.73941" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.777145" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">가</tspan>
+      <tspan x="16.57402" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+      <tspan x="23.370895" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="25.40863" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">전</tspan>
+      <tspan x="32.205505" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="34.24324" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="36.280975" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">재</tspan>
+      <tspan x="43.07785" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">현</tspan>
+      <tspan x="49.874725" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="51.91246" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="53.950195" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="55.576401" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="61.012573" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="63.050308" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="67.125778" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="69.163513" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="73.238983" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="75.276718" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="79.352188" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="83.427658" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="87.503128" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="91.578598" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="93.616333" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="97.280273" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="57.614136" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 171.521912 145.197192 
+L 277.902338 145.197192 
+L 277.902338 49.454808 
+L 171.521912 49.454808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pda27dbd84b)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagebe12d51c98" transform="scale(1 -1) translate(0 -57.24)" x="171.36" y="-87.9948" width="106.56" height="57.24"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="171.521912" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="171.521912" y="157.657397" transform="rotate(-0 171.521912 157.657397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="198.117018" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="198.117018" y="157.657397" transform="rotate(-0 198.117018 157.657397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="224.712125" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="224.712125" y="157.657397" transform="rotate(-0 224.712125 157.657397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="251.307232" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="251.307232" y="157.657397" transform="rotate(-0 251.307232 157.657397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="277.902338" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="277.902338" y="157.657397" transform="rotate(-0 277.902338 157.657397)">20</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="118.602085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="92.006979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="65.411872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 171.521912 145.197192 
+L 171.521912 49.454808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 171.521912 145.197192 
+L 277.902338 145.197192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <!-- (b) 0.30 GPa 유지 끝 · $y$ = 5.0625 µm -->
+    <g transform="translate(171.521912 43.454808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">b</tspan>
+      <tspan x="5.701675" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.73941" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.777145" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="13.852615" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="15.89035" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">3</tspan>
+      <tspan x="19.96582" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="24.04129" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="26.079025" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">G</tspan>
+      <tspan x="30.559387" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">P</tspan>
+      <tspan x="34.362717" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">a</tspan>
+      <tspan x="38.026657" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="40.064392" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">유</tspan>
+      <tspan x="46.861267" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">지</tspan>
+      <tspan x="53.658142" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="55.695877" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">끝</tspan>
+      <tspan x="62.492752" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="64.530487" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="66.156693" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="71.592865" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="73.6306" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="77.70607" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="79.743805" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="83.819275" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="85.85701" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="89.93248" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="94.00795" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="98.08342" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="102.15889" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="104.196625" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="107.860565" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="68.194427" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_11">
+    <path d="M 306.784624 145.197192 
+L 413.16505 145.197192 
+L 413.16505 49.454808 
+L 306.784624 49.454808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p0a5643c329)">
+    <image xlink:href="data:image/png;base64,
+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" id="image1723270fa3" transform="scale(1 -1) translate(0 -63.36)" x="306.72" y="-81.8748" width="106.56" height="63.36"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_11">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="306.784624" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="306.784624" y="157.657397" transform="rotate(-0 306.784624 157.657397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="333.37973" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="333.37973" y="157.657397" transform="rotate(-0 333.37973 157.657397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="359.974837" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="359.974837" y="157.657397" transform="rotate(-0 359.974837 157.657397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="386.569943" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="386.569943" y="157.657397" transform="rotate(-0 386.569943 157.657397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="413.16505" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="413.16505" y="157.657397" transform="rotate(-0 413.16505 157.657397)">20</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_9">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="145.197192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="118.602085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="92.006979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="65.411872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 306.784624 88.307067 
+L 413.16505 88.307067 
+" clip-path="url(#p0a5643c329)" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.9"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 306.784624 145.197192 
+L 306.784624 49.454808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 306.784624 145.197192 
+L 413.16505 145.197192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_27">
+    <!-- (c) 탈압 뒤 · $y$ = 5.0625 µm -->
+    <g transform="translate(306.784624 43.454808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">c</tspan>
+      <tspan x="5.296783" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.334518" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.372253" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">탈</tspan>
+      <tspan x="16.169128" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+      <tspan x="22.966003" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="25.003738" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">뒤</tspan>
+      <tspan x="31.800613" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="33.838348" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="35.464554" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="40.900726" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="42.938461" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="47.013931" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="49.051666" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="53.127136" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="55.164871" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="59.240341" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="63.315811" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="67.391281" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="71.466751" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="73.504486" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="77.168427" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="37.502289" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_14">
+    <path d="M 36.2592 285.597192 
+L 142.639626 285.597192 
+L 142.639626 189.854808 
+L 36.2592 189.854808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p0c85b6c8cd)">
+    <image xlink:href="data:image/png;base64,
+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" id="image1ae398bc5a" transform="scale(1 -1) translate(0 -95.76)" x="36.36" y="-189.8748" width="106.2" height="95.76"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_16">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="36.2592" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="36.2592" y="298.057397" transform="rotate(-0 36.2592 298.057397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="62.854307" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="62.854307" y="298.057397" transform="rotate(-0 62.854307 298.057397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="89.449413" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="89.449413" y="298.057397" transform="rotate(-0 89.449413 298.057397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="116.04452" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="116.04452" y="298.057397" transform="rotate(-0 116.04452 298.057397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="142.639626" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="142.639626" y="298.057397" transform="rotate(-0 142.639626 298.057397)">20</text>
+     </g>
+    </g>
+    <g id="text_33">
+     <!-- $x$ (µm) -->
+     <g transform="translate(78.724413 309.110766)">
+      <text>
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 7.5px; font-family: 'Liberation Sans'">x</tspan>
+       <tspan x="3.75" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'"> </tspan>
+       <tspan x="5.83374" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">(</tspan>
+       <tspan x="8.331299" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">µ</tspan>
+       <tspan x="12.652588" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">m</tspan>
+       <tspan x="18.900146" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_13">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="288.327294" transform="rotate(-0 29.2592 288.327294)">0</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="259.002085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="261.732188" transform="rotate(-0 29.2592 261.732188)">5</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="232.406979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="235.137081" transform="rotate(-0 29.2592 235.137081)">10</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="36.2592" y="205.811872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="29.2592" y="208.541975" transform="rotate(-0 29.2592 208.541975)">15</text>
+     </g>
+    </g>
+    <g id="text_38">
+     <!-- $z$ (µm) -->
+     <g transform="translate(15.339425 248.451) rotate(-90)">
+      <text>
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 7.5px; font-family: 'Liberation Sans'">z</tspan>
+       <tspan x="3.75" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'"> </tspan>
+       <tspan x="5.83374" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">(</tspan>
+       <tspan x="8.331299" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">µ</tspan>
+       <tspan x="12.652588" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">m</tspan>
+       <tspan x="18.900146" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_15">
+    <path d="M 36.2592 285.597192 
+L 36.2592 189.854808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 36.2592 285.597192 
+L 142.639626 285.597192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_39">
+    <!-- (a) 가압 전 (재현) · $y$ = 15.0625 µm -->
+    <g transform="translate(36.2592 183.854808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">a</tspan>
+      <tspan x="5.701675" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.73941" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.777145" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">가</tspan>
+      <tspan x="16.57402" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+      <tspan x="23.370895" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="25.40863" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">전</tspan>
+      <tspan x="32.205505" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="34.24324" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="36.280975" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">재</tspan>
+      <tspan x="43.07785" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">현</tspan>
+      <tspan x="49.874725" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="51.91246" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="53.950195" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="55.576401" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="61.012573" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="63.050308" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="67.125778" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="69.163513" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">1</tspan>
+      <tspan x="73.238983" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="77.314453" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="79.352188" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="83.427658" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="87.503128" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="91.578598" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="95.654068" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="97.691803" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="101.355743" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="57.614136" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="patch_17">
+    <path d="M 171.521912 285.597192 
+L 277.902338 285.597192 
+L 277.902338 189.854808 
+L 171.521912 189.854808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p5d8dd09ee1)">
+    <image xlink:href="data:image/png;base64,
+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" id="image337f8b89a5" transform="scale(1 -1) translate(0 -57.24)" x="171.36" y="-228.3948" width="106.56" height="57.24"/>
+   </g>
+   <g id="matplotlib.axis_9">
+    <g id="xtick_21">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="171.521912" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="171.521912" y="298.057397" transform="rotate(-0 171.521912 298.057397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="198.117018" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_41">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="198.117018" y="298.057397" transform="rotate(-0 198.117018 298.057397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="224.712125" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_42">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="224.712125" y="298.057397" transform="rotate(-0 224.712125 298.057397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="251.307232" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_43">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="251.307232" y="298.057397" transform="rotate(-0 251.307232 298.057397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="277.902338" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_44">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="277.902338" y="298.057397" transform="rotate(-0 277.902338 298.057397)">20</text>
+     </g>
+    </g>
+    <g id="text_45">
+     <!-- $x$ (µm) -->
+     <g transform="translate(213.987125 309.110766)">
+      <text>
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 7.5px; font-family: 'Liberation Sans'">x</tspan>
+       <tspan x="3.75" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'"> </tspan>
+       <tspan x="5.83374" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">(</tspan>
+       <tspan x="8.331299" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">µ</tspan>
+       <tspan x="12.652588" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">m</tspan>
+       <tspan x="18.900146" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_10">
+    <g id="ytick_17">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="259.002085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="232.406979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="171.521912" y="205.811872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_18">
+    <path d="M 171.521912 285.597192 
+L 171.521912 189.854808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 171.521912 285.597192 
+L 277.902338 285.597192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_46">
+    <!-- (b) 0.30 GPa 유지 끝 · $y$ = 15.0625 µm -->
+    <g transform="translate(171.521912 183.854808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">b</tspan>
+      <tspan x="5.701675" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.73941" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.777145" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="13.852615" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="15.89035" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">3</tspan>
+      <tspan x="19.96582" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="24.04129" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="26.079025" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">G</tspan>
+      <tspan x="30.559387" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">P</tspan>
+      <tspan x="34.362717" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">a</tspan>
+      <tspan x="38.026657" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="40.064392" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">유</tspan>
+      <tspan x="46.861267" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">지</tspan>
+      <tspan x="53.658142" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="55.695877" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">끝</tspan>
+      <tspan x="62.492752" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="64.530487" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="66.156693" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="71.592865" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="73.6306" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="77.70607" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="79.743805" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">1</tspan>
+      <tspan x="83.819275" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="87.894745" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="89.93248" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="94.00795" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="98.08342" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="102.15889" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="106.23436" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="108.272095" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="111.936035" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="68.194427" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_7">
+   <g id="patch_20">
+    <path d="M 306.784624 285.597192 
+L 413.16505 285.597192 
+L 413.16505 189.854808 
+L 306.784624 189.854808 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pfae723a4f6)">
+    <image xlink:href="data:image/png;base64,
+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" id="image2693679aa9" transform="scale(1 -1) translate(0 -63.36)" x="306.72" y="-222.2748" width="106.56" height="63.36"/>
+   </g>
+   <g id="matplotlib.axis_11">
+    <g id="xtick_26">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="306.784624" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_47">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="306.784624" y="298.057397" transform="rotate(-0 306.784624 298.057397)">0</text>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="333.37973" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_48">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="333.37973" y="298.057397" transform="rotate(-0 333.37973 298.057397)">5</text>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="359.974837" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_49">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="359.974837" y="298.057397" transform="rotate(-0 359.974837 298.057397)">10</text>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="386.569943" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_50">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="386.569943" y="298.057397" transform="rotate(-0 386.569943 298.057397)">15</text>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#m214a41b2b4" x="413.16505" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_51">
+      <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: middle" x="413.16505" y="298.057397" transform="rotate(-0 413.16505 298.057397)">20</text>
+     </g>
+    </g>
+    <g id="text_52">
+     <!-- $x$ (µm) -->
+     <g transform="translate(349.249837 309.110766)">
+      <text>
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 7.5px; font-family: 'Liberation Sans'">x</tspan>
+       <tspan x="3.75" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'"> </tspan>
+       <tspan x="5.83374" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">(</tspan>
+       <tspan x="8.331299" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">µ</tspan>
+       <tspan x="12.652588" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">m</tspan>
+       <tspan x="18.900146" y="-0.5625" style="font-size: 7.5px; font-family: 'Liberation Sans'">)</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_12">
+    <g id="ytick_21">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="285.597192" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="259.002085" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="232.406979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#m7dc672b4bd" x="306.784624" y="205.811872" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_57">
+    <path d="M 306.784624 228.707067 
+L 413.16505 228.707067 
+" clip-path="url(#pfae723a4f6)" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.9"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 306.784624 285.597192 
+L 306.784624 189.854808 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 306.784624 285.597192 
+L 413.16505 285.597192 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_53">
+    <!-- (c) 탈압 뒤 · $y$ = 15.0625 µm -->
+    <g transform="translate(306.784624 183.854808)">
+     <text>
+      <tspan x="0" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+      <tspan x="2.037735" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">c</tspan>
+      <tspan x="5.296783" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+      <tspan x="7.334518" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="9.372253" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">탈</tspan>
+      <tspan x="16.169128" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+      <tspan x="22.966003" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="25.003738" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">뒤</tspan>
+      <tspan x="31.800613" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="33.838348" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+      <tspan x="35.464554" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="40.900726" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="42.938461" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">=</tspan>
+      <tspan x="47.013931" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="49.051666" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">1</tspan>
+      <tspan x="53.127136" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="57.202606" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">.</tspan>
+      <tspan x="59.240341" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">0</tspan>
+      <tspan x="63.315811" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">6</tspan>
+      <tspan x="67.391281" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">2</tspan>
+      <tspan x="71.466751" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">5</tspan>
+      <tspan x="75.542221" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+      <tspan x="77.579956" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">µ</tspan>
+      <tspan x="81.243896" y="-0.90625" style="font-weight: 500; font-size: 6.8px; font-family: 'WenQuanYi Zen Hei'">m</tspan>
+      <tspan x="37.502289" y="-0.90625" style="font-style: italic; font-size: 6.8px; font-family: 'Liberation Sans'">y</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="text_54">
+   <!-- SI · 가압 → 탈압 단면 — 다른 $y$ 칸 (¼ · ¾) -->
+   <g transform="translate(3.6 10.39834)">
+    <text>
+     <tspan x="0" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">S</tspan>
+     <tspan x="5.262695" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">I</tspan>
+     <tspan x="7.470703" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="10.019043" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+     <tspan x="12.052734" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="14.601074" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">가</tspan>
+     <tspan x="23.101074" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+     <tspan x="31.601074" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="34.149414" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">→</tspan>
+     <tspan x="42.649414" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="45.197754" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">탈</tspan>
+     <tspan x="53.697754" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">압</tspan>
+     <tspan x="62.197754" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="64.746094" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">단</tspan>
+     <tspan x="73.246094" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">면</tspan>
+     <tspan x="81.746094" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="84.294434" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">—</tspan>
+     <tspan x="92.794434" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="95.342773" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">다</tspan>
+     <tspan x="103.842773" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">른</tspan>
+     <tspan x="112.342773" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="119.141113" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="121.689453" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">칸</tspan>
+     <tspan x="130.189453" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="132.737793" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">(</tspan>
+     <tspan x="135.286133" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">¼</tspan>
+     <tspan x="142.931152" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="145.479492" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">·</tspan>
+     <tspan x="147.513184" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'"> </tspan>
+     <tspan x="150.061523" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">¾</tspan>
+     <tspan x="157.706543" y="-0.640625" style="font-weight: 500; font-size: 8.5px; font-family: 'WenQuanYi Zen Hei'">)</tspan>
+     <tspan x="114.891113" y="-0.640625" style="font-style: italic; font-size: 8.5px; font-family: 'Liberation Sans'">y</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_55">
+   <g id="patch_23">
+    <path d="M 431.226759 12.896338 
+L 509.5584 12.896338 
+Q 511.6584 12.896338 511.6584 10.796338 
+L 511.6584 3.6 
+Q 511.6584 1.5 509.5584 1.5 
+L 431.226759 1.5 
+Q 429.126759 1.5 429.126759 3.6 
+L 429.126759 10.796338 
+Q 429.126759 12.896338 431.226759 12.896338 
+z
+" style="fill: #fff3d1; stroke: #b8860b; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <text style="font-size: 7.5px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end" x="509.5584" y="9.217969" transform="rotate(-0 509.5584 9.217969)">개발 자료 · 격자 미수렴</text>
+  </g>
+  <g id="text_56">
+   <g id="patch_24">
+    <path d="M 459.393556 28.656582 
+L 509.5584 28.656582 
+Q 511.5184 28.656582 511.5184 26.696582 
+L 511.5184 19.98 
+Q 511.5184 18.02 509.5584 18.02 
+L 459.393556 18.02 
+Q 457.433556 18.02 457.433556 19.98 
+L 457.433556 26.696582 
+Q 457.433556 28.656582 459.393556 28.656582 
+z
+" style="fill: #eeeeee; stroke: #999999; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <text style="font-size: 7px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: end; fill: #555555" x="509.5584" y="25.223437" transform="rotate(-0 509.5584 25.223437)">초안 · 대체 글꼴</text>
+  </g>
+  <g id="text_57">
+   <text style="font-size: 6.3px; font-family: 'Aptos', 'Malgun Gothic', 'Liberation Sans', 'DejaVu Sans', 'WenQuanYi Zen Hei', 'Unifont'; text-anchor: start; fill: #444444" x="3.6" y="321.02897" transform="rotate(-0 3.6 321.02897)">개발 자료 · 격자 미수렴 · 격자 8c (dx 0.125 µm) · 시드 101 · 생산자 76d0cf3a · Mach 0.0025 · μ(AM–SE) 0.25 · 목표 0.30 GPa · 상태 546de3e9 · 2026-12-21</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3492aba365">
+   <rect x="36.2592" y="49.454808" width="106.380426" height="95.742384"/>
+  </clipPath>
+  <clipPath id="pda27dbd84b">
+   <rect x="171.521912" y="49.454808" width="106.380426" height="95.742384"/>
+  </clipPath>
+  <clipPath id="p0a5643c329">
+   <rect x="306.784624" y="49.454808" width="106.380426" height="95.742384"/>
+  </clipPath>
+  <clipPath id="p0c85b6c8cd">
+   <rect x="36.2592" y="189.854808" width="106.380426" height="95.742384"/>
+  </clipPath>
+  <clipPath id="p5d8dd09ee1">
+   <rect x="171.521912" y="189.854808" width="106.380426" height="95.742384"/>
+  </clipPath>
+  <clipPath id="pfae723a4f6">
+   <rect x="306.784624" y="189.854808" width="106.380426" height="95.742384"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,5 @@
+arm=ulsec_m3_mu25_v0025_8c_s101
+rc=0
+wall_s=91
+ru_maxrss_kb=3368284
+slurm_job_id=435128

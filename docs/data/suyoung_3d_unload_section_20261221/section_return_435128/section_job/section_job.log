@@ -1,0 +1,10 @@
+[2026-12-21T09:18:51Z] === SECTION START job=435128 arm=ulsec_m3_mu25_v0025_8c_s101 tool --no-render expect-cells 8 (development data, grid not converged) ===
+[2026-12-21T09:18:51Z] G1 code pins 5/5 OK
+[2026-12-21T09:18:52Z] G2 interpreter fixed: python 3.10.20 numpy 1.26.4 (venv activate 1)
+[2026-12-21T09:18:53Z] G3 inputs = pins (receipt sha256, state 267066228 bytes + sha256)
+[2026-12-21T09:18:53Z] TOOL start (--no-render, expect-cells 8)
+[2026-12-21T09:20:24Z] TOOL done rc=0 wall_s=91 ru_maxrss_kb=3368284
+[2026-12-21T09:20:24Z] end check (files only; written before launch)
+END_CLASS=PASS end_rc=0 reasons=0 mode=files
+  mark: 통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님
+[2026-12-21T09:20:24Z] === SECTION END job=435128 end_rc=0 — no automatic resubmission ===

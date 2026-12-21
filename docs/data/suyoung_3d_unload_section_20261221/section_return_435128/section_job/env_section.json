@@ -1,0 +1,22 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_CPU_NO_RENDER_GRID_UNCONVERGED",
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "slurm_job_id": "435128",
+  "slurm_cpus_per_task": "2",
+  "utc_time": "2026-12-21T09:18:53Z",
+  "interpreter": "$HOME/gpu-venv/bin/python (fixed; shell interpreter variables ignored, SELF-237)",
+  "python_version": "3.10.20",
+  "numpy_version": "1.26.4",
+  "matplotlib_present": true,
+  "venv_activated": true,
+  "omp_num_threads": "1",
+  "openblas_num_threads": "1",
+  "mkl_num_threads": "1",
+  "numexpr_num_threads": "1",
+  "tool_mode": "--no-render (figures are drawn later on a PC with --render-from)"
+}

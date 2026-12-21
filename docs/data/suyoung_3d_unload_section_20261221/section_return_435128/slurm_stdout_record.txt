@@ -1,0 +1,5 @@
+slurm_stdout=logs/ulsec_sec_435128.out
+present=yes
+bytes=799
+sha256=9ad78540d9540d3c55c7fd9ce1b74726b0df18a186eca1b114736856032ee12c
+note=the Slurm stdout stays on the server; our stage lines are in section_job/section_job.log

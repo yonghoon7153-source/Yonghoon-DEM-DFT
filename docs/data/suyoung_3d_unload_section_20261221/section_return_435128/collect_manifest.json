@@ -1,0 +1,99 @@
+{
+  "gate": "ULSEC_SECTION_COLLECT",
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_CPU_NO_RENDER_GRID_UNCONVERGED",
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "slurm_job_id": "435128",
+  "class": "PASS",
+  "end_rc": 0,
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "state_npz_in_tarball": false,
+  "section_data_npz_in_tarball": true,
+  "auto_resubmit": false,
+  "files": [
+    {
+      "path": "sacct_435128.txt",
+      "bytes": 144,
+      "sha256": "d3eb2193161181f90d2a8476a5ea8a34fb85744becf74d087adfb027c46bd8c2"
+    },
+    {
+      "path": "section_job.sbatch",
+      "bytes": 7769,
+      "sha256": "7c44b9f5d6fe9ab7bafdc0fae054c735c3bf218269c5dbcdb05534e80d28bbbe"
+    },
+    {
+      "path": "section_job/code_check.txt",
+      "bytes": 200,
+      "sha256": "826e6766dd199626aacd42b28bd0f4009c4bfeb65cf79ba691ee9af3390c5397"
+    },
+    {
+      "path": "section_job/code_manifest.sha256",
+      "bytes": 510,
+      "sha256": "216ee6c27349b068546b458b62b54500294885e4cbce5cbdc9e048aeb1cf73a0"
+    },
+    {
+      "path": "section_job/done.txt",
+      "bytes": 88,
+      "sha256": "52001c06a8c13963d51cac6d7106cfd54edef65e09800b92013485e554cb5fd2"
+    },
+    {
+      "path": "section_job/end_check.json",
+      "bytes": 2516,
+      "sha256": "1c815f4e25e8397dd2fb8bde27783b3b70b6818a35dd9136aa8d8852df9195ac"
+    },
+    {
+      "path": "section_job/env_section.json",
+      "bytes": 790,
+      "sha256": "9337cbb9c6760f06075a98db0deb58235693363803b36f7771fd694fe28cf108"
+    },
+    {
+      "path": "section_job/input_check.txt",
+      "bytes": 463,
+      "sha256": "26743386642ad0f8f9d8ac7ea4677477a7c3636a136db928248adc443bfbc7c2"
+    },
+    {
+      "path": "section_job/section_job.log",
+      "bytes": 799,
+      "sha256": "9ad78540d9540d3c55c7fd9ce1b74726b0df18a186eca1b114736856032ee12c"
+    },
+    {
+      "path": "section_job/tool.log",
+      "bytes": 275,
+      "sha256": "cd0aa3cfd8ac38665c43b7e48e628aa0466d062c3dde08c6aa1ab5df5ad0e308"
+    },
+    {
+      "path": "section_jobid.txt",
+      "bytes": 28,
+      "sha256": "e776344f1dc7a808842f26ba82bfde5d8463261e75e0f5a32e8d3d74c6f8e481"
+    },
+    {
+      "path": "slurm_stdout_record.txt",
+      "bytes": 227,
+      "sha256": "2b194ff15b5710fd820de9588e39bc1f51ea2425bc95f15b971dd5d1f9fff80d"
+    },
+    {
+      "path": "ulsec_section/caption.txt",
+      "bytes": 1428,
+      "sha256": "67dbc6c5fb835f1342022f645dc454225f855268d5dad40ad45c7a8ea8130daa"
+    },
+    {
+      "path": "ulsec_section/section_data.npz",
+      "bytes": 1781686,
+      "sha256": "7ffc4970404e7de8ba19aee5742c048a56a73b314bc8b6f7a3c1095202e4ae27"
+    },
+    {
+      "path": "ulsec_section/summary.json",
+      "bytes": 3425,
+      "sha256": "2f795c53257d0c4f52ceb16f7421058dacb554c41337c38dea4ee92a01c1f2cb"
+    },
+    {
+      "path": "ulsec_section/void_fraction_z.csv",
+      "bytes": 7939,
+      "sha256": "430cae5a2ec182c5484d4aca9167915b0c90d54b2476ead033cd37de21ef4b89"
+    }
+  ],
+  "utc_time": "2026-12-21T09:40:51Z"
+}

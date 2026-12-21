@@ -1,0 +1,7 @@
+[ulsec] PRODUCER ok (benchmark 76d0cf3a)
+[ulsec] T7 ok (state 546de3e9)
+[ulsec] T8 ok (PASS)
+[ulsec] STRUCT ok
+[ulsec] T1 ok (2201600 + 2432000 cells bit identical)
+[ulsec] T2 ok · (a) painted (2 cells needed the gid fill)
+[ulsec] done rc=0 · 89.51 s · peak RSS 3289.3 MB
