@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import hashlib
 import json
 import math
@@ -35,6 +35,7 @@ import re_content as RC  # noqa: E402
 from krx_desk import news_youtube  # noqa: E402
 from krx_desk.config import COMICS_DIR, LATEST_DIR  # noqa: E402
 from us_desk.config import COMICS_DIR as US_COMICS_DIR  # noqa: E402
+from re_desk import db as re_db  # noqa: E402
 from re_desk.config import COMICS_DIR as RE_COMICS_DIR  # noqa: E402
 
 DIST = HERE / "dist"
@@ -192,6 +193,7 @@ def build_dist() -> Path:
 
 def _build_dist_unlocked() -> Path:
     A.app.config["STATIC_FREEZE"] = True
+    re_pub_stack = ExitStack()
     try:
         # Codex 6.3 R11/R12/R15 P0-1: When external pointer is absent, block build during active promotion
         # (.release_promoting) AND validate LATEST_DIR manifest & hashes FIRST!
@@ -541,21 +543,27 @@ def _build_dist_unlocked() -> Path:
                         shutil.copy2(src_img, dst_us_comics / item.name / ext)
 
         # ── Seoul & Gyeonggi Real Estate Desk (/re/* + /api/re/* + 16 shards + /re/comics/*) ──
+        # R8-P1-03: 릴리스 승격(promote_release)과 정적 빌드·DIST 최종 교체 간 공통 배타 잠금 유지!
+        pub_acquired = re_pub_stack.enter_context(
+            re_db.release_publish_lock(lock_path=RC.DATA_DIR / "release_publish.lock", blocking=False)
+        )
+        if not pub_acquired:
+            raise SystemExit("정적 빌드 실패: 부동산 릴리스 승격과 잠금 경합(release_publish.lock) — 승격 완료 후 재실행 필요")
+
         re_has_rel = RC.has_release_artifacts()
         re_rel_dir = RC.active_release_dir()
         if not re_has_rel:
             raise SystemExit("정적 빌드 실패: 부동산 활성 릴리스(current_release.json / latest/release.json)가 없습니다")
         if (RC.DATA_DIR / ".release_promoting").exists():
             raise SystemExit("정적 빌드 실패: 부동산 릴리스 승격 진행 중(.release_promoting)")
-        ok_rman, re_man_rid, re_man_msg = RC.verify_release_manifest(re_rel_dir, check_hashes=True)
-        if not ok_rman:
-            raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 매니페스트/SHA-256 검증 실패 ({re_man_msg})")
-        ok_rlog, re_log_msg = RC.verify_release_logical_integrity(re_rel_dir)
-        if not ok_rlog:
-            raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 논리/세대/샤드 정합성 검증 실패 ({re_log_msg})")
+        # R8-P0-01 + R8-P1-04: 20개 릴리스 파일을 단일 바이트 읽기로 검증하고, Git 추적 comic_checksums까지 함께 대조!
+        re_bundle, re_bun_err = RC.load_verified_release_bundle(re_rel_dir, check_pointer=True, check_comics=True)
+        if re_bundle is None:
+            raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 매니페스트/SHA-256/논리/시트 검증 실패 ({re_bun_err})")
 
-        # R2-P1-03 (R6): 정적 빌드 시작 시점의 확정 릴리스 날짜·포인터·만화 시트(dt <= as_of_date)를 선스냅샷!
-        src_re_man_pre = json.loads((re_rel_dir / "release.json").read_text(encoding="utf-8-sig"))
+        # R2-P1-03 + R8-P1-04: 검증 완료된 단일 읽기 매니페스트·날짜·만화 시트(dt <= as_of_date)를 선스냅샷!
+        src_re_man_pre = re_bundle["manifest"]
+        re_man_rid = src_re_man_pre["run_id"]
         re_as_of_pre = str(src_re_man_pre.get("as_of_date") or "").strip()
 
         def _snapshot_re_comics(max_date: str) -> dict[tuple[str, str], tuple[bytes, str, int]]:
@@ -577,9 +585,31 @@ def _build_dist_unlocked() -> Path:
         pre_comic_snap = _snapshot_re_comics(re_as_of_pre)
 
         def _verify_comic_snap_against_confirmed(snap_map: dict[tuple[str, str], tuple[bytes, str, int]]) -> None:
-            """R2-P1-03 (R7): 최초 시트 바이트가 확정 ready_for_codex.json·동기화 만화 해시와 일치하는지 필수 검증!"""
+            """R2-P1-03 + R8-P1-04: Git 추적 release.json[comic_checksums] 필수 양방향 대조 + 로컬 ready/동기화 시트 교차 검증!"""
             exp_brief_sha = str((src_re_man_pre.get("checksums") or {}).get("briefing.json") or "").strip().lower()
+            man_cc = src_re_man_pre.get("comic_checksums")
+            if not isinstance(man_cc, dict):
+                raise SystemExit("정적 빌드 실패: 부동산 릴리스 매니페스트에 확정 만화 시트 해시(comic_checksums) 누락")
+            # 1) Git 추적 매니페스트에 선언된 모든 확정 시트가 존재하고 해시가 일치해야 함 (누락·변조 원천 차단!)
+            for exp_dt, exp_meta in man_cc.items():
+                if not isinstance(exp_meta, dict):
+                    raise SystemExit(f"정적 빌드 실패: 매니페스트 comic_checksums({exp_dt}) 형식 오류")
+                exp_file = str(exp_meta.get("file") or "")
+                exp_csha = str(exp_meta.get("sha256") or "").strip().lower()
+                snap_entry = snap_map.get((exp_dt, exp_file))
+                if snap_entry is None:
+                    raise SystemExit(f"정적 빌드 실패: 매니페스트 확정 만화 시트 누락({exp_dt}/{exp_file})")
+                if snap_entry[1].lower() != exp_csha:
+                    raise SystemExit(
+                        f"정적 빌드 실패: 만화 시트({exp_dt}/{exp_file}) 해시({snap_entry[1][:12]}) != 매니페스트 확정 해시({exp_csha[:12]})"
+                    )
+            # 2) 스냅샷에 포함된 모든 시트가 매니페스트에 선언·일치해야 함 (미등록 시트 혼입 차단!) + 로컬 ready·동기화 파일 교차 검증!
             for (c_dt, c_ext), (_raw_b, c_sha, _mt) in snap_map.items():
+                exp_meta = man_cc.get(c_dt)
+                if not isinstance(exp_meta, dict) or exp_meta.get("file") != c_ext or str(exp_meta.get("sha256") or "").lower() != c_sha.lower():
+                    raise SystemExit(
+                        f"정적 빌드 실패: 만화 시트({c_dt}/{c_ext}) 해시({c_sha[:12]})가 매니페스트 확정 해시와 불일치 또는 미등록"
+                    )
                 c_dir = RE_COMICS_DIR / c_dt
                 ready_p = c_dir / "ready_for_codex.json"
                 if ready_p.is_file():
@@ -614,7 +644,8 @@ def _build_dist_unlocked() -> Path:
 
         _verify_comic_snap_against_confirmed(pre_comic_snap)
 
-        with RC.pin_release_dir(re_rel_dir):
+        # R8-P0-01: 단일 읽기 검증 번들(re_bundle)을 고정하여 디스크 재읽기·검증 후 재오염(TOCTOU)을 원천 차단!
+        with RC.pin_verified_bundle(re_rel_dir, re_bundle):
             for re_route, re_rel_out in RE_ROUTES.items():
                 r_re = client.get(re_route)
                 if r_re.status_code != 200:
@@ -630,34 +661,33 @@ def _build_dist_unlocked() -> Path:
                 r_rapi = client.get(f"/api/re/{name}")
                 if r_rapi.status_code != 200:
                     raise SystemExit(f"/api/re/{name} -> HTTP {r_rapi.status_code}")
-                # 정규화된 LF UTF-8 JSON으로 기록하고 실제 배포 바이트의 SHA-256을 산출 (P1-13 공개 매니페스트 3/3 일치!)
-                norm_bytes = (json.dumps(json.loads(r_rapi.data.decode("utf-8")), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                norm_bytes = A._re_canonical_json_bytes(json.loads(r_rapi.data.decode("utf-8")))
                 (re_api_dir / name).write_bytes(norm_bytes)
                 pub_checksums[name] = hashlib.sha256(norm_bytes).hexdigest()
 
-            re_src_details = re_rel_dir / "details"
             re_dst_details = re_api_dir / "details"
             re_dst_details.mkdir(parents=True, exist_ok=True)
             pub_shard_checksums: dict[str, str] = {}
             for b_idx in range(16):
                 bk = f"{b_idx:02d}"
                 bname = f"{bk}.json"
-                sf = re_src_details / bname
-                if not sf.exists():
-                    raise SystemExit(f"정적 빌드 실패: 부동산 상세 샤드 누락 details/{bname}")
-                shutil.copy2(sf, re_dst_details / bname)
-                pub_shard_checksums[bk] = hashlib.sha256((re_dst_details / bname).read_bytes()).hexdigest()
+                shard_obj = re_bundle["shards"].get(bk)
+                if not isinstance(shard_obj, dict):
+                    raise SystemExit(f"정적 빌드 실패: 부동산 검증 샤드 누락 details/{bname}")
+                shard_bytes = A._re_canonical_json_bytes(shard_obj)
+                (re_dst_details / bname).write_bytes(shard_bytes)
+                pub_shard_checksums[bk] = hashlib.sha256(shard_bytes).hexdigest()
 
-            # P1-13: 공개 배포 전용 매니페스트(dist/api/re/release.json) 생성 — 실제 공개 3핵심+16샤드 SHA-256 100% 일치!
-            src_re_man = json.loads((re_rel_dir / "release.json").read_text(encoding="utf-8-sig"))
+            # P1-13 + R8-P0-01: 검증된 메모리 번들에서만 공개 배포 전용 매니페스트(dist/api/re/release.json) 생성!
             pub_re_man = {
-                "run_id": src_re_man.get("run_id"),
-                "as_of_date": src_re_man.get("as_of_date"),
-                "release_tag": src_re_man.get("release_tag"),
-                "region_count": src_re_man.get("region_count"),
-                "generated_at": src_re_man.get("generated_at"),
+                "run_id": src_re_man_pre.get("run_id"),
+                "as_of_date": src_re_man_pre.get("as_of_date"),
+                "release_tag": src_re_man_pre.get("release_tag"),
+                "region_count": src_re_man_pre.get("region_count"),
+                "generated_at": src_re_man_pre.get("generated_at"),
                 "checksums": pub_checksums,
                 "shard_checksums": pub_shard_checksums,
+                "comic_checksums": src_re_man_pre.get("comic_checksums") or {},
             }
             base_sha = _git_head_sha()
             if base_sha:
@@ -684,7 +714,7 @@ def _build_dist_unlocked() -> Path:
                     (re_brief_dir / f"{dt}.json").write_bytes(r_rj.data)
 
             # R2-P1-04 (R5): 정적 빌드 중 날짜별 당일 브리핑과 최신 브리핑의 동일 세대 바이트 일치 검증!
-            re_as_of = str(src_re_man.get("as_of_date") or "").strip()
+            re_as_of = str(src_re_man_pre.get("as_of_date") or "").strip()
             re_dated_b = re_brief_dir / f"{re_as_of}.json"
             if re_dated_b.is_file():
                 dated_sha = hashlib.sha256(re_dated_b.read_bytes()).hexdigest()
@@ -702,7 +732,7 @@ def _build_dist_unlocked() -> Path:
                 (dst_re_comics / dt).mkdir(parents=True, exist_ok=True)
                 (dst_re_comics / dt / ext).write_bytes(raw_b)
 
-        # R2-P1-03 (R6/R7): 빌드 도중 동시 승격(세대 변경)·시트 교체·표식 발생 시 세대 혼합 방지 위해 빌드 전체 즉시 중단!
+        # R2-P1-03 + R8-P0-01: 빌드 도중 동시 승격·시트 교체·릴리스 파일 사후 변조 감지 시 즉시 중단!
         def _assert_re_freeze_consistent() -> None:
             if (RC.DATA_DIR / ".release_promoting").exists():
                 raise SystemExit("정적 빌드 실패: 빌드 종료 시점 부동산 승격 미완료(.release_promoting)")
@@ -716,6 +746,13 @@ def _build_dist_unlocked() -> Path:
                 raise SystemExit(
                     f"정적 빌드 실패: 빌드 도중 부동산 latest 릴리스 세대 변경 감지 ({re_man_rid} -> {post_lat.get('run_id')})"
                 )
+            for rel_name, exp_sha in re_bundle["file_sha256"].items():
+                fp = re_rel_dir / rel_name
+                cur_b = RC._safe_read_bytes(fp)
+                if cur_b is None or hashlib.sha256(cur_b).hexdigest() != exp_sha:
+                    raise SystemExit(
+                        f"정적 빌드 실패: 검증 이후 부동산 릴리스 파일 변조/소실 감지 ({rel_name}) — 배포 차단"
+                    )
             post_comic_snap = _snapshot_re_comics(re_as_of_pre)
             if {k: (v[1], v[2]) for k, v in post_comic_snap.items()} != {k: (v[1], v[2]) for k, v in pre_comic_snap.items()}:
                 raise SystemExit("정적 빌드 실패: 빌드 도중 부동산 만화 시트 변경 감지 — 세대 혼합 방지를 위해 중단")
@@ -831,6 +868,7 @@ def _build_dist_unlocked() -> Path:
         print(f"dist/ 빌드 완료 — 파일 {len(files)}개, 총 {total_mb:.2f} MB")
         return DIST
     finally:
+        re_pub_stack.close()
         A.app.config["STATIC_FREEZE"] = False
         if STAGING.exists():
             shutil.rmtree(STAGING, ignore_errors=True)

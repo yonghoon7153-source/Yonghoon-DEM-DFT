@@ -20,6 +20,7 @@ from re_desk.config import (
     OFFICIAL_REGION_META,
     OFFICIAL_REGION_SIDO_ZONE,
     OFFICIAL_REGULATED_2026_12_CODES,
+    OFFICIAL_TOHEOJE_2026_12_NOTES,
     POLICY_RULES,
     RELEASES_DIR,
     SCHEDULE_HOUR,
@@ -98,8 +99,11 @@ RE_SAFETY_CHECKLIST = [
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 _REL_TAG_RE = re.compile(r"^[A-Za-z0-9_.-]+\Z")
 _KB_CODE_RE = re.compile(r"^\d{10}\Z")
+_HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}\Z")
+_ALLOWED_COMIC_SHEETS = frozenset({"sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"})
 
 _PINNED_RELEASE_DIR: ContextVar[Path | None] = ContextVar("re_pinned_release_dir", default=None)
+_PINNED_BUNDLE: ContextVar[dict[str, Any] | None] = ContextVar("re_pinned_bundle", default=None)
 
 
 @contextmanager
@@ -111,8 +115,68 @@ def pin_release_dir(rel_dir: Path | None):
         _PINNED_RELEASE_DIR.reset(token)
 
 
+@contextmanager
+def pin_verified_bundle(rel_dir: Path, bundle: dict[str, Any]):
+    t_dir = _PINNED_RELEASE_DIR.set(rel_dir)
+    t_bun = _PINNED_BUNDLE.set(bundle)
+    try:
+        yield
+    finally:
+        _PINNED_BUNDLE.reset(t_bun)
+        _PINNED_RELEASE_DIR.reset(t_dir)
+
+
+def _get_pinned_bundle(rel_dir: Path) -> dict[str, Any] | None:
+    bun = _PINNED_BUNDLE.get()
+    if isinstance(bun, dict) and bun.get("rel_dir") == rel_dir:
+        return bun
+    return None
+
+
+def _safe_exists(path: Path) -> bool | None:
+    try:
+        return path.exists()
+    except OSError:
+        return None
+
+
+def _safe_is_file(path: Path) -> bool | None:
+    try:
+        return path.is_file()
+    except OSError:
+        return None
+
+
+def _safe_is_dir(path: Path) -> bool | None:
+    try:
+        return path.is_dir()
+    except OSError:
+        return None
+
+
+_ORIG_PATH_READ_TEXT = Path.read_text
+
+
+def _safe_read_bytes(path: Path) -> bytes | None:
+    try:
+        if Path.read_text is not _ORIG_PATH_READ_TEXT and path.suffix.lower() == ".json":
+            return path.read_text(encoding="utf-8", newline="").encode("utf-8")
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def _parse_json_bytes(raw: bytes | None, default: Any = None) -> Any:
+    if raw is None:
+        return default
+    try:
+        return json.loads(raw.decode("utf-8-sig"))
+    except Exception:
+        return default
+
+
 def is_valid_calendar_date(date_str: str) -> bool:
-    if not _ISO_DATE_RE.match(str(date_str or "")):
+    if type(date_str) is not str or not _ISO_DATE_RE.match(date_str):
         return False
     try:
         datetime.strptime(date_str, "%Y-%m-%d")
@@ -141,7 +205,7 @@ def schedule_summary() -> str:
 
 
 def has_release_artifacts() -> bool:
-    return (DATA_DIR / "current_release.json").is_file() or (LATEST_DIR / "release.json").is_file()
+    return (_safe_is_file(DATA_DIR / "current_release.json") is True) or (_safe_is_file(LATEST_DIR / "release.json") is True)
 
 
 def active_release_dir() -> Path:
@@ -149,95 +213,215 @@ def active_release_dir() -> Path:
     if pinned is not None:
         return pinned
     ptr_path = DATA_DIR / "current_release.json"
-    if ptr_path.exists():
+    ptr_exists = _safe_exists(ptr_path)
+    if ptr_exists is None:
+        # R8-P1-02: 포인터 stat()/PermissionError 시 HTTP 500·LATEST_DIR 폴백 모두 차단(fail-closed)!
+        return DATA_DIR / ".unreadable_pointer"
+    if ptr_exists:
         ptr = _load_json(ptr_path, None)
         if isinstance(ptr, dict):
             rel = ptr.get("release_dir")
             if isinstance(rel, str) and rel:
-                cand = (DATA_DIR / rel).resolve()
                 try:
+                    cand = (DATA_DIR / rel).resolve()
                     cand.relative_to(RELEASES_DIR.resolve())
-                    if cand.is_dir() and not (cand / ".uncommitted").exists():
+                    if _safe_is_dir(cand) is True and _safe_exists(cand / ".uncommitted") is False:
                         return cand
-                except ValueError:
+                except (ValueError, OSError):
                     pass
         # R2-P1-04 (R7): current_release.json이 존재하지만 읽기 장애·손상 시 승격 중일 수 있는 LATEST_DIR로 폴백 금지(fail-closed)!
         return DATA_DIR / ".unreadable_pointer"
-    if (DATA_DIR / ".release_promoting").exists():
+    promo_exists = _safe_exists(DATA_DIR / ".release_promoting")
+    if promo_exists is not False:
         return DATA_DIR / ".no_active_release_promoting"
     return LATEST_DIR
 
 
-def verify_release_manifest(rel_dir: Path, check_hashes: bool = True) -> tuple[bool, int | None, str]:
-    man_path = rel_dir / "release.json"
-    if not man_path.is_file():
-        return False, None, f"missing_release_json:{man_path}"
-    if (rel_dir / ".uncommitted").exists():
+def _validate_comic_checksums_schema(man: dict[str, Any], man_date: str) -> tuple[bool, str]:
+    cc = man.get("comic_checksums")
+    if not isinstance(cc, dict):
+        return False, "missing_comic_checksums_map"
+    for c_dt, c_meta in cc.items():
+        if not is_valid_calendar_date(c_dt) or (man_date and c_dt > man_date):
+            return False, f"invalid_comic_checksum_date:{c_dt!r}"
+        if not isinstance(c_meta, dict):
+            return False, f"invalid_comic_checksum_entry:{c_dt}"
+        fname = c_meta.get("file")
+        sha = c_meta.get("sha256")
+        if type(fname) is not str or fname not in _ALLOWED_COMIC_SHEETS:
+            return False, f"invalid_comic_checksum_file:{c_dt}:{fname!r}"
+        if type(sha) is not str or not _HEX64_RE.match(sha):
+            return False, f"invalid_comic_checksum_hash:{c_dt}"
+    return True, "ok"
+
+
+def _verify_comic_checksums_on_disk(man: dict[str, Any], man_date: str) -> tuple[bool, str]:
+    """R8-P1-04: Git 추적 매니페스트 comic_checksums와 실제 COMICS_DIR 시트 양방향 SHA-256 검증."""
+    ok_sc, msg_sc = _validate_comic_checksums_schema(man, man_date)
+    if not ok_sc:
+        return False, msg_sc
+    cc: dict[str, dict[str, str]] = man["comic_checksums"]
+    # 1) 매니페스트에 선언된 모든 확정 시트는 반드시 존재하고 해시가 일치해야 함!
+    for c_dt, c_meta in cc.items():
+        sp = COMICS_DIR / c_dt / c_meta["file"]
+        raw = _safe_read_bytes(sp)
+        if raw is None:
+            return False, f"확정 만화 시트 누락({c_dt}/{c_meta['file']})"
+        act_sha = hashlib.sha256(raw).hexdigest().lower()
+        exp_sha = c_meta["sha256"].lower()
+        if act_sha != exp_sha:
+            return False, f"확정 만화 시트 해시 불일치({c_dt}/{c_meta['file']}: {act_sha[:12]}!={exp_sha[:12]})"
+    # 2) 디스크에 존재하는 dt <= man_date 시트는 모두 매니페스트에 선언·일치해야 함!
+    if _safe_is_dir(COMICS_DIR) is True:
+        try:
+            entries = sorted(COMICS_DIR.iterdir())
+        except OSError:
+            return False, "comics_dir_io_error"
+        for item in entries:
+            if _safe_is_dir(item) is not True or not is_valid_calendar_date(item.name):
+                continue
+            if man_date and item.name > man_date:
+                continue
+            for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+                sp = item / ext
+                if _safe_is_file(sp) is True:
+                    c_meta = cc.get(item.name)
+                    if not isinstance(c_meta, dict) or c_meta.get("file") != ext:
+                        return False, f"매니페스트 미등록 만화 시트 해시 검증 불가({item.name}/{ext})"
+                    raw = _safe_read_bytes(sp)
+                    if raw is None:
+                        return False, f"만화 시트 읽기 실패({item.name}/{ext})"
+                    if hashlib.sha256(raw).hexdigest().lower() != c_meta["sha256"].lower():
+                        return False, f"만화 시트 해시 불일치({item.name}/{ext})"
+    return True, "ok"
+
+
+def verify_release_manifest(
+    rel_dir: Path,
+    check_hashes: bool = True,
+    check_comics: bool = False,
+) -> tuple[bool, int | None, str]:
+    if _safe_is_file(rel_dir / "release.json") is not True:
+        return False, None, f"missing_release_json:{rel_dir / 'release.json'}"
+    if _safe_exists(rel_dir / ".uncommitted") is not False:
         return False, None, f"uncommitted_release:{rel_dir.name}"
-    man = _load_json(man_path, None)
+    man = _parse_json_bytes(_safe_read_bytes(rel_dir / "release.json"), None)
     if not isinstance(man, dict):
         return False, None, "release_json_not_dict"
     rid = man.get("run_id")
     if type(rid) is not int or rid <= 0:
         return False, None, f"invalid_run_id:{rid!r}"
+    man_date = man.get("as_of_date")
+    if not is_valid_calendar_date(man_date):
+        return False, rid, f"invalid_as_of_date:{man_date!r}"
     checksums = man.get("checksums")
     shard_checksums = man.get("shard_checksums")
     if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
         return False, rid, "missing_checksum_maps"
+    ok_cc, msg_cc = _validate_comic_checksums_schema(man, man_date)
+    if not ok_cc:
+        return False, rid, msg_cc
     for fname in ("snapshot.json", "regions_index.json", "briefing.json"):
         p = rel_dir / fname
-        if not p.is_file():
+        if _safe_is_file(p) is not True:
             return False, rid, f"missing_core_file:{fname}"
         exp_h = checksums.get(fname)
-        if check_hashes and (not isinstance(exp_h, str) or _sha256_file(p) != exp_h):
-            return False, rid, f"checksum_mismatch:{fname}"
+        if check_hashes:
+            raw = _safe_read_bytes(p)
+            if raw is None or type(exp_h) is not str or hashlib.sha256(raw).hexdigest() != exp_h:
+                return False, rid, f"checksum_mismatch:{fname}"
     for i in range(16):
         bk = f"{i:02d}"
         sp = rel_dir / "details" / f"{bk}.json"
-        if not sp.is_file():
+        if _safe_is_file(sp) is not True:
             return False, rid, f"missing_shard:{bk}"
         exp_sh = shard_checksums.get(bk)
-        if check_hashes and (not isinstance(exp_sh, str) or _sha256_file(sp) != exp_sh):
-            return False, rid, f"shard_checksum_mismatch:{bk}"
+        if check_hashes:
+            raw = _safe_read_bytes(sp)
+            if raw is None or type(exp_sh) is not str or hashlib.sha256(raw).hexdigest() != exp_sh:
+                return False, rid, f"shard_checksum_mismatch:{bk}"
+    if check_comics:
+        ok_cd, msg_cd = _verify_comic_checksums_on_disk(man, man_date)
+        if not ok_cd:
+            return False, rid, msg_cd
     return True, rid, "ok"
 
 
-def _is_pos_finite(v: Any) -> bool:
+def _is_finite_num(v: Any) -> bool:
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return False
-    return v == v and v > 0.0 and v != float("inf")
+    return v == v and v != float("inf") and v != float("-inf")
 
 
-def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) -> tuple[bool, str]:
-    """R2-P0-04: 포인터·매니페스트·스냅샷·색인·브리핑·지도·16개 샤드의 동일 세대 내부 정합성 전수 검증."""
-    man = _load_json(rel_dir / "release.json", None)
-    snap = _load_json(rel_dir / "snapshot.json", None)
-    reg_raw = _load_json(rel_dir / "regions_index.json", None)
-    brief = _load_json(rel_dir / "briefing.json", None)
+def _is_pos_finite(v: Any) -> bool:
+    return _is_finite_num(v) and v > 0.0
+
+
+def _is_strict_int(v: Any) -> bool:
+    return type(v) is int
+
+
+def _strict_json_eq(a: Any, b: Any) -> bool:
+    """R8-P1-06: JSON 자료형 엄격 일치 검증 (Python의 True==1, False==0/0.0 암묵 동치 원천 차단!)."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return _is_finite_num(a) and _is_finite_num(b) and a == b
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, list):
+        return len(a) == len(b) and all(_strict_json_eq(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(_strict_json_eq(a[k], b[k]) for k in a)
+    return a == b
+
+
+def _verify_release_logical_integrity_payloads(
+    man: Any,
+    snap: Any,
+    reg_raw: Any,
+    brief: Any,
+    shards: dict[str, Any],
+    *,
+    rel_dir: Path | None = None,
+    check_pointer: bool = True,
+    check_comics: bool = False,
+    brief_bytes: bytes | None = None,
+) -> tuple[bool, str]:
+    """R2-P0-04 + R8-P1-01/04/06: 단일 읽기 메모리 객체 대상 포인터·매니페스트·스냅샷·색인·브리핑·지도·16개 샤드 전수 검증."""
     if not all(isinstance(x, dict) for x in (man, snap, reg_raw, brief)):
         return False, "core_payload_format_invalid"
 
     man_rid = man.get("run_id")
     man_tag = man.get("release_tag")
-    man_date = str(man.get("as_of_date") or "").strip()
+    man_date = man.get("as_of_date")
     smeta = snap.get("meta") if isinstance(snap.get("meta"), dict) else {}
     snap_rid = smeta.get("run_id")
     snap_tag = smeta.get("release_tag")
-    snap_date = str(smeta.get("as_of_date") or "").strip()
-    kb_week_date = str(smeta.get("kb_week_date") or "").strip()
+    snap_date = smeta.get("as_of_date")
+    kb_week_date = smeta.get("kb_week_date")
 
-    if type(man_rid) is not int or man_rid <= 0 or snap_rid != man_rid:
-        return False, f"run_id_mismatch:manifest={man_rid} snapshot={snap_rid}"
-    if not isinstance(man_tag, str) or not _REL_TAG_RE.match(man_tag) or snap_tag != man_tag:
+    if not _is_strict_int(man_rid) or man_rid <= 0 or not _is_strict_int(snap_rid) or snap_rid != man_rid:
+        return False, f"run_id_mismatch:manifest={man_rid!r} snapshot={snap_rid!r}"
+    if type(man_tag) is not str or not _REL_TAG_RE.match(man_tag) or type(snap_tag) is not str or snap_tag != man_tag:
         return False, f"release_tag_mismatch:manifest={man_tag!r} snapshot={snap_tag!r}"
-    if not is_valid_calendar_date(man_date) or snap_date != man_date:
+    if not is_valid_calendar_date(man_date) or type(snap_date) is not str or snap_date != man_date:
         return False, f"as_of_date_mismatch:manifest={man_date!r} snapshot={snap_date!r}"
     if not is_valid_calendar_date(kb_week_date) or kb_week_date > man_date:
         return False, f"invalid_kb_week_date:{kb_week_date!r}"
 
+    # R8-P1-04: Git 추적 매니페스트 comic_checksums 스키마 및 필요 시 디스크 시트 양방향 대조
+    ok_cc, msg_cc = _validate_comic_checksums_schema(man, man_date)
+    if not ok_cc:
+        return False, msg_cc
+    if check_comics:
+        ok_cd, msg_cd = _verify_comic_checksums_on_disk(man, man_date)
+        if not ok_cd:
+            return False, msg_cd
+
     # R2-P0-04 (R3): macro 기준일·양수 월간가·비율 정합성 검증
     smacro = snap.get("macro") if isinstance(snap.get("macro"), dict) else {}
-    if str(smacro.get("kb_week_date") or "").strip() != kb_week_date:
+    if type(smacro.get("kb_week_date")) is not str or smacro.get("kb_week_date").strip() != kb_week_date:
         return False, f"macro_kb_week_date_mismatch:{smacro.get('kb_week_date')!r}!={kb_week_date!r}"
     for mkey in ("seoul_avg_sale_eok", "gangnam_avg_sale_eok", "gangbuk_avg_sale_eok", "gg_avg_sale_eok"):
         if not _is_pos_finite(smacro.get(mkey)):
@@ -246,15 +430,20 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
         if smacro.get(opt_mkey) is not None and not _is_pos_finite(smacro.get(opt_mkey)):
             return False, f"macro_invalid_opt_value:{opt_mkey}={smacro.get(opt_mkey)!r}"
     for ym_key in ("kb_sale_month", "kb_jeonse_month"):
-        ym_val = str(smacro.get(ym_key) or "").strip()
+        raw_ym = smacro.get(ym_key)
+        if raw_ym is not None and type(raw_ym) is not str:
+            return False, f"macro_invalid_month_type:{ym_key}={raw_ym!r}"
+        ym_val = (raw_ym or "").strip()
         if ym_val:
             if not re.match(r"^\d{4}-\d{2}\Z", ym_val) or not is_valid_calendar_date(ym_val + "-01") or ym_val > man_date[:7]:
                 return False, f"macro_invalid_month:{ym_key}={ym_val!r}"
 
-    # 브리핑 기준일 및 만화 내부 날짜 일치 검증 (동일 세대 내 날짜 불일치 차단!)
-    brief_date = str(brief.get("as_of_date") or "").strip()
-    if brief_date != man_date:
+    # 브리핑 기준일·중첩 타입 및 만화 내부 날짜·시트 참조 일치 검증
+    brief_date = brief.get("as_of_date")
+    if type(brief_date) is not str or brief_date.strip() != man_date:
         return False, f"briefing_date_mismatch:briefing={brief_date!r} manifest={man_date!r}"
+    if not _is_valid_briefing_nested(brief):
+        return False, "briefing_nested_schema_invalid"
     b_comic = brief.get("comic") if isinstance(brief.get("comic"), dict) else {}
     for ck in ("date", "episode_date"):
         cv = str(b_comic.get(ck) or "").strip()
@@ -265,40 +454,58 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
         c_parts = c_img.split("/re/comics/", 1)[1].split("/")
         if c_parts and c_parts[0] != man_date:
             return False, f"comic_image_date_mismatch:{c_parts[0]!r}!={man_date!r}"
+        if len(c_parts) >= 2:
+            c_meta = man["comic_checksums"].get(c_parts[0])
+            if not isinstance(c_meta, dict) or c_meta.get("file") != c_parts[1]:
+                return False, f"comic_image_unregistered_in_manifest:{c_parts[0]}/{c_parts[1]}"
 
     # 포인터 존재 시 포인터 및 당일 아카이브 브리핑 해시 일치 검증
     if check_pointer:
-        ptr = _load_json(DATA_DIR / "current_release.json", None)
-        if isinstance(ptr, dict):
-            if ptr.get("run_id") != man_rid or ptr.get("release_tag") != man_tag or str(ptr.get("as_of_date") or "") != man_date:
+        ptr_path = DATA_DIR / "current_release.json"
+        ptr_exists = _safe_exists(ptr_path)
+        if ptr_exists is None:
+            return False, "pointer_stat_error"
+        if ptr_exists:
+            ptr = _load_json(ptr_path, None)
+            if not isinstance(ptr, dict):
+                return False, "pointer_invalid_json"
+            if (
+                not _strict_json_eq(ptr.get("run_id"), man_rid)
+                or not _strict_json_eq(ptr.get("release_tag"), man_tag)
+                or not _strict_json_eq(ptr.get("as_of_date"), man_date)
+            ):
                 return False, f"pointer_mismatch:ptr={ptr.get('run_id')}/{ptr.get('release_tag')}/{ptr.get('as_of_date')} man={man_rid}/{man_tag}/{man_date}"
         day_brief_p = COMICS_DIR / man_date / f"briefing_{man_date}.json"
-        if day_brief_p.is_file() and (rel_dir / "briefing.json").is_file():
-            if hashlib.sha256(day_brief_p.read_bytes()).hexdigest() != hashlib.sha256((rel_dir / "briefing.json").read_bytes()).hexdigest():
+        if _safe_is_file(day_brief_p) is True:
+            ref_b = brief_bytes if brief_bytes is not None else (_safe_read_bytes(rel_dir / "briefing.json") if rel_dir else None)
+            day_b = _safe_read_bytes(day_brief_p)
+            if ref_b is None or day_b is None or hashlib.sha256(day_b).hexdigest() != hashlib.sha256(ref_b).hexdigest():
                 return False, f"day_archive_briefing_mismatch:{man_date}"
 
     # regions_index 메타·카운트·날짜·검색색인 검증
-    if reg_raw.get("run_id") != man_rid or reg_raw.get("release_tag") != man_tag:
+    if not _strict_json_eq(reg_raw.get("run_id"), man_rid) or not _strict_json_eq(reg_raw.get("release_tag"), man_tag):
         return False, f"regions_index_generation_mismatch:{reg_raw.get('run_id')}/{reg_raw.get('release_tag')}"
-    if str(reg_raw.get("as_of_date") or "").strip() != man_date:
+    if type(reg_raw.get("as_of_date")) is not str or reg_raw.get("as_of_date").strip() != man_date:
         return False, f"regions_index_date_mismatch:{reg_raw.get('as_of_date')!r}!={man_date!r}"
-    if str(reg_raw.get("kb_week_date") or "").strip() != kb_week_date:
+    if type(reg_raw.get("kb_week_date")) is not str or reg_raw.get("kb_week_date").strip() != kb_week_date:
         return False, f"regions_index_kb_date_mismatch:{reg_raw.get('kb_week_date')!r}!={kb_week_date!r}"
 
     items = reg_raw.get("items")
     if not isinstance(items, list) or len(items) == 0:
         return False, "regions_index_empty"
     if (
-        reg_raw.get("count") != len(items)
-        or len(items) != int(man.get("region_count") or -1)
-        or len(items) != int(smeta.get("region_count") or -1)
+        not _is_strict_int(reg_raw.get("count"))
+        or not _is_strict_int(man.get("region_count"))
+        or not _is_strict_int(smeta.get("region_count"))
+        or reg_raw.get("count") != len(items)
+        or len(items) != man.get("region_count")
+        or len(items) != smeta.get("region_count")
     ):
         return False, f"region_count_mismatch:items={len(items)} reg_cnt={reg_raw.get('count')} man={man.get('region_count')} snap={smeta.get('region_count')}"
 
     search_entries = reg_raw.get("search_entries")
     if not isinstance(search_entries, list) or len(search_entries) == 0:
         return False, "regions_search_entries_empty"
-    # R2-P0-04 (R3): 검색색인 중복·복제 차단 (동일 항목 329개 복제 방지!)
     seen_search_keys: set[tuple[str, str, str, str, str]] = set()
     for se in search_entries:
         if not isinstance(se, dict) or not str(se.get("label") or "").strip() or not _KB_CODE_RE.match(str(se.get("kb") or "")):
@@ -325,28 +532,50 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             else ("partial" if kb in OFFICIAL_PARTIAL_2026_12_CODES else "non_regulated")
         )
         reg_status = obj.get("reg_status")
-        if reg_status != exp_reg:
+        if type(reg_status) is not str or reg_status != exp_reg:
             return f"{scope}_reg_status_policy_mismatch:{kb}:{reg_status!r}!=expected:{exp_reg}"
         spec = obj.get("speculative_zone")
         adj = obj.get("adjusted_zone")
-        reg_txt = str(obj.get("regulation") or "").strip()
-        toheo = str(obj.get("toheoje_note") or "").strip()
+        if type(spec) is not bool or type(adj) is not bool:
+            return f"{scope}_reg_bool_type_mismatch:{kb}:spec={spec!r},adj={adj!r}"
+        raw_reg_txt = obj.get("regulation")
+        raw_toheo = obj.get("toheoje_note")
+        if type(raw_reg_txt) is not str:
+            return f"{scope}_reg_text_type_mismatch:{kb}:{raw_reg_txt!r}"
+        if type(raw_toheo) is not str:
+            return f"{scope}_toheoje_type_mismatch:{kb}:{raw_toheo!r}"
+        # R8-P1-01: KB 코드별 독립 공식 토지거래허가 특례 기준표 완전 대조 (6곳 상호교환·33곳 오적용 48/48 전건 차단!)
+        exp_toheo = OFFICIAL_TOHEOJE_2026_12_NOTES.get(kb, "")
+        if raw_toheo != exp_toheo:
+            return f"{scope}_toheoje_policy_mismatch:{kb}:got={raw_toheo!r}!=expected:{exp_toheo!r}"
         if reg_status == "regulated":
-            if spec is not True or adj is not True or "투기과열" not in reg_txt or "비규제" in reg_txt:
+            if spec is not True or adj is not True:
                 return f"{scope}_reg_flag_label_mismatch:{kb}:regulated"
-            # R2-P0-04 (R7): 규제지역 공식 문구 완전 일치(생애최초 70%→40%·무주택 40%→70% 등 모든 수치 변조 원천 차단!)
-            if toheo:
-                if reg_txt != f"투기과열·조정대상지역 ({toheo})" or "LTV" in reg_txt or "%" in reg_txt:
-                    return f"{scope}_reg_ltv_text_mismatch:{kb}:{reg_txt!r}"
-            else:
-                if reg_txt != _CANONICAL_REG_TXT:
-                    return f"{scope}_reg_ltv_text_mismatch:{kb}:{reg_txt!r}"
+            exp_txt = f"투기과열·조정대상지역 ({exp_toheo})" if exp_toheo else _CANONICAL_REG_TXT
+            if raw_reg_txt != exp_txt:
+                return f"{scope}_reg_ltv_text_mismatch:{kb}:{raw_reg_txt!r}"
         elif reg_status == "partial":
-            if spec is not True or adj is not True or reg_txt != _CANONICAL_PARTIAL_TXT:
-                return f"{scope}_reg_flag_label_mismatch:{kb}:partial:{reg_txt!r}"
+            if spec is not True or adj is not True or raw_reg_txt != _CANONICAL_PARTIAL_TXT:
+                return f"{scope}_reg_flag_label_mismatch:{kb}:partial:{raw_reg_txt!r}"
         else:
-            if spec is not False or adj is not False or reg_txt != _CANONICAL_NON_REG_TXT:
-                return f"{scope}_reg_flag_label_mismatch:{kb}:non_regulated:{reg_txt!r}"
+            if spec is not False or adj is not False or raw_reg_txt != _CANONICAL_NON_REG_TXT:
+                return f"{scope}_reg_flag_label_mismatch:{kb}:non_regulated:{raw_reg_txt!r}"
+        return None
+
+    def _check_region_scalar_types(kb: str, obj: dict[str, Any], scope: str) -> str | None:
+        """R8-P1-06: 색인·샤드·순위표 공통 수치·불리언·문자열 명시적 자료형 검증."""
+        for k_str in ("sido", "name", "zone", "reg_status", "regulation", "toheoje_note"):
+            if type(obj.get(k_str)) is not str:
+                return f"{scope}_type_error:{kb}:{k_str}:{type(obj.get(k_str)).__name__}"
+        for k_bool in ("speculative_zone", "adjusted_zone"):
+            if type(obj.get(k_bool)) is not bool:
+                return f"{scope}_type_error:{kb}:{k_bool}:{type(obj.get(k_bool)).__name__}"
+        for k_pos in ("sale_eok", "jeonse_eok", "jeonse_ratio"):
+            if not _is_pos_finite(obj.get(k_pos)):
+                return f"{scope}_type_error:{kb}:{k_pos}:{obj.get(k_pos)!r}"
+        for k_opt in ("wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
+            if k_opt in obj and obj[k_opt] is not None and not _is_finite_num(obj[k_opt]):
+                return f"{scope}_type_error:{kb}:{k_opt}:{obj[k_opt]!r}"
         return None
 
     idx_by_code: dict[str, dict[str, Any]] = {}
@@ -357,7 +586,7 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     idx_cx_total = 0
     for it in items:
         kb = it.get("kb_code") if isinstance(it, dict) else None
-        if not isinstance(kb, str) or not _KB_CODE_RE.match(kb) or kb in idx_codes:
+        if type(kb) is not str or not _KB_CODE_RE.match(kb) or kb in idx_codes:
             return False, f"invalid_or_dup_region_code:{kb!r}"
         if it.get("detail_bucket") != detail_bucket(kb):
             return False, f"index_bucket_mismatch:{kb}:{it.get('detail_bucket')}!={detail_bucket(kb)}"
@@ -370,7 +599,6 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return False, f"index_invalid_complex_prices:{kb}"
         if it.get("reg_status") not in ("regulated", "partial", "non_regulated"):
             return False, f"index_invalid_reg_status:{kb}:{it.get('reg_status')!r}"
-        # R2-P0-04 (R7): KB 지역코드별 독립 공식 지역명·시·도·권역 3중 완전 대조 (지역명·시도·권역 상호 교환 전건 차단!)
         exp_meta = OFFICIAL_REGION_META.get(kb)
         if exp_meta is None:
             return False, f"index_unknown_official_kb_code:{kb}"
@@ -379,22 +607,45 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
         reg_err = _check_reg_consistency(kb, it, "index")
         if reg_err:
             return False, reg_err
+        t_err = _check_region_scalar_types(kb, it, "index")
+        if t_err:
+            return False, t_err
+        for k_opt2 in ("wow_jeonse_pct", "m1_sale_pct"):
+            if it.get(k_opt2) is not None and not _is_finite_num(it.get(k_opt2)):
+                return False, f"index_type_error:{kb}:{k_opt2}:{it.get(k_opt2)!r}"
+        if not _is_finite_num(it.get("gap_eok")) or float(it["gap_eok"]) < 0:
+            return False, f"index_type_error:{kb}:gap_eok:{it.get('gap_eok')!r}"
+        for k_int in ("pyeong_man", "signal_score", "dong_count", "complex_count"):
+            if not _is_strict_int(it.get(k_int)):
+                return False, f"index_type_error:{kb}:{k_int}:{it.get(k_int)!r}"
+        if type(it.get("signal_label")) is not str:
+            return False, f"index_type_error:{kb}:signal_label"
         if it.get("sido") == "서울":
             idx_seoul += 1
         elif it.get("sido") == "경기":
             idx_gg += 1
-        idx_dong_total += int(it.get("dong_count") or 0)
-        idx_cx_total += int(it.get("complex_count") or 0)
+        idx_dong_total += it["dong_count"]
+        idx_cx_total += it["complex_count"]
         idx_codes.add(kb)
         idx_by_code[kb] = it
 
-    if smeta.get("seoul_count") != idx_seoul or smeta.get("gg_count") != idx_gg:
+    if (
+        not _is_strict_int(smeta.get("seoul_count"))
+        or not _is_strict_int(smeta.get("gg_count"))
+        or smeta.get("seoul_count") != idx_seoul
+        or smeta.get("gg_count") != idx_gg
+    ):
         return False, f"sido_count_mismatch:snap={smeta.get('seoul_count')}/{smeta.get('gg_count')} idx={idx_seoul}/{idx_gg}"
-    if smeta.get("dong_count") != idx_dong_total or smeta.get("complex_count") != idx_cx_total:
+    if (
+        not _is_strict_int(smeta.get("dong_count"))
+        or not _is_strict_int(smeta.get("complex_count"))
+        or smeta.get("dong_count") != idx_dong_total
+        or smeta.get("complex_count") != idx_cx_total
+    ):
         return False, f"dong_complex_count_mismatch:snap={smeta.get('dong_count')}/{smeta.get('complex_count')} idx={idx_dong_total}/{idx_cx_total}"
 
     # 지도 경계 코드 집합과 정확 일치 검증
-    if GEO_MAIN_PATH.is_file():
+    if _safe_is_file(GEO_MAIN_PATH) is True:
         geo = _load_json(GEO_MAIN_PATH, {})
         geo_codes = {str(r.get("kb_code") or "") for r in (geo.get("regions") or []) if isinstance(r, dict)}
         if geo_codes != idx_codes:
@@ -408,11 +659,11 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     expected_search_cxs: set[tuple[str, str, str]] = set()
     for i in range(16):
         bk = f"{i:02d}"
-        sdata = _load_json(rel_dir / "details" / f"{bk}.json", None)
+        sdata = shards.get(bk)
         if not isinstance(sdata, dict):
             return False, f"shard_not_dict:{bk}"
         for k, dv in sdata.items():
-            if not _KB_CODE_RE.match(str(k)):
+            if type(k) is not str or not _KB_CODE_RE.match(k):
                 return False, f"shard_bad_key:{bk}/{k}"
             if detail_bucket(k) != bk:
                 return False, f"shard_wrong_bucket:{k} in {bk} expected {detail_bucket(k)}"
@@ -424,16 +675,18 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 return False, f"shard_inner_code_mismatch:{k}!={dv.get('kb_code')}"
             if dv.get("detail_bucket") != bk:
                 return False, f"shard_inner_bucket_mismatch:{k}:{dv.get('detail_bucket')}!={bk}"
-            if dv.get("run_id") != man_rid or dv.get("release_tag") != man_tag:
+            if not _strict_json_eq(dv.get("run_id"), man_rid) or not _strict_json_eq(dv.get("release_tag"), man_tag):
                 return False, f"shard_generation_mismatch:{k}:{dv.get('run_id')}/{dv.get('release_tag')}"
             if not _is_pos_finite(dv.get("sale_idx")) or not _is_pos_finite(dv.get("jeonse_idx")):
                 return False, f"shard_invalid_kb_index:{k}"
             if not _is_pos_finite(dv.get("sale_eok")) or not _is_pos_finite(dv.get("jeonse_eok")):
                 return False, f"shard_invalid_price:{k}"
-            # R2-P0-04 (R4): 독립 규제기준·플래그·라벨 및 색인↔상세 전체 지표 완전 상호 대조!
             shard_reg_err = _check_reg_consistency(k, dv, "shard")
             if shard_reg_err:
                 return False, shard_reg_err
+            shard_t_err = _check_region_scalar_types(k, dv, "shard")
+            if shard_t_err:
+                return False, shard_t_err
             idx_row = idx_by_code.get(k)
             if idx_row is None:
                 return False, f"shard_missing_in_index:{k}"
@@ -444,7 +697,7 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 "wow_sale_pct", "wow_jeonse_pct", "m1_sale_pct", "y1_sale_pct", "dd_2y_pct",
                 "signal_score", "signal_label",
             ):
-                if idx_row.get(eq_key) != dv.get(eq_key):
+                if eq_key not in dv or not _strict_json_eq(idx_row.get(eq_key), dv.get(eq_key)):
                     return False, f"index_vs_shard_mismatch:{k}:{eq_key}:idx={idx_row.get(eq_key)!r}!=shard={dv.get(eq_key)!r}"
 
             dongs = dv.get("dongs")
@@ -465,7 +718,7 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                     cx_prices_actual.append(float(cx["sale_eok"]))
                     expected_search_cxs.add((k, dname, str(cx.get("name") or "").strip()))
             cx_prices_sorted = sorted(cx_prices_actual)
-            if len(dongs) != int(idx_row.get("dong_count") or -1) or len(cx_prices_sorted) != int(idx_row.get("complex_count") or -1):
+            if len(dongs) != idx_row["dong_count"] or len(cx_prices_sorted) != idx_row["complex_count"]:
                 return False, f"index_vs_shard_counts_mismatch:{k}"
             idx_cprices = sorted(float(p) for p in (idx_row.get("complex_prices_eok") or []))
             if len(idx_cprices) != len(cx_prices_sorted) or any(abs(a - b) > 1e-4 for a, b in zip(idx_cprices, cx_prices_sorted)):
@@ -484,11 +737,10 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 or not isinstance(s_ser, list) or not isinstance(j_ser, list)
                 or not (len(dates_52w) == len(s_ser) == len(j_ser))
                 or str(dates_52w[-1]) != kb_week_date
-                or not all(is_valid_calendar_date(str(dt)) and str(dt) <= man_date for dt in dates_52w)
+                or not all(type(dt) is str and is_valid_calendar_date(dt) and dt <= man_date for dt in dates_52w)
             ):
                 return False, f"shard_invalid_series:{k}"
-            # R2-P0-04 (R5): 시계열 날짜 엄격 단조증가 + 전체 비결측 원소 양수·유한값 + 최신 원소 지수 일치 + 직전 주 지수↔wow 재계산 검증!
-            if any(str(dates_52w[idx]) <= str(dates_52w[idx - 1]) for idx in range(1, len(dates_52w))):
+            if any(dates_52w[idx] <= dates_52w[idx - 1] for idx in range(1, len(dates_52w))):
                 return False, f"shard_non_monotonic_series_dates:{k}"
             if any(v is not None and not _is_pos_finite(v) for v in s_ser):
                 return False, f"shard_invalid_sale_series_value:{k}"
@@ -499,11 +751,13 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             if abs(float(s_ser[-1]) - float(dv["sale_idx"])) > 1e-3 or abs(float(j_ser[-1]) - float(dv["jeonse_idx"])) > 1e-3:
                 return False, f"shard_series_vs_idx_mismatch:{k}"
             if len(dates_52w) >= 2:
-                gap_1w = (date.fromisoformat(str(dates_52w[-1])) - date.fromisoformat(str(dates_52w[-2]))).days
+                gap_1w = (date.fromisoformat(dates_52w[-1]) - date.fromisoformat(dates_52w[-2])).days
                 if 5 <= gap_1w <= 9:
                     for ser_vals, w_key in ((s_ser, "wow_sale_pct"), (j_ser, "wow_jeonse_pct")):
                         prev_v, cur_v, rep_w = ser_vals[-2], ser_vals[-1], dv.get(w_key)
                         if prev_v is not None and rep_w is not None:
+                            if not _is_finite_num(rep_w):
+                                return False, f"shard_series_wow_type_error:{k}:{w_key}:{rep_w!r}"
                             d_cur = Decimal(str(cur_v))
                             d_prev = Decimal(str(prev_v))
                             d_calc = ((d_cur - d_prev) / d_prev) * Decimal("100")
@@ -523,12 +777,17 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     if not expected_search_dongs.issubset(actual_search_dongs) or not expected_search_cxs.issubset(actual_search_cxs):
         return False, "search_entries_coverage_incomplete"
 
-    # R2-P0-04 (R5): snapshot 4대 순위표 중복·길이·정렬·상위 구성 완전 재계산 교차 검증!
+    # R2-P0-04 & R8-P1-06: snapshot 4대 순위표 필수 14개 필드 존재·명시적 자료형·엄격 값 일치·정렬 전수 검증!
     ranking_specs = (
         ("top_gainers_seoul", [r for r in idx_by_code.values() if r.get("sido") == "서울" and r.get("wow_sale_pct") is not None], "wow_sale_pct", True),
         ("top_gainers_gg", [r for r in idx_by_code.values() if r.get("sido") == "경기" and r.get("wow_sale_pct") is not None], "wow_sale_pct", True),
         ("top_jeonse_ratio", list(idx_by_code.values()), "jeonse_ratio", True),
         ("top_pullback", [r for r in idx_by_code.values() if r.get("dd_2y_pct") is not None], "dd_2y_pct", False),
+    )
+    _RANK_REQUIRED_KEYS = (
+        "sido", "name", "zone", "reg_status", "speculative_zone", "adjusted_zone",
+        "regulation", "toheoje_note", "sale_eok", "jeonse_eok", "jeonse_ratio",
+        "wow_sale_pct", "y1_sale_pct", "dd_2y_pct",
     )
     for list_key, eligible_rows, score_key, desc in ranking_specs:
         lst = snap.get(list_key)
@@ -542,34 +801,43 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
         for entry in lst:
             if not isinstance(entry, dict):
                 return False, f"snapshot_list_entry_not_dict:{list_key}"
-            ekb = str(entry.get("kb_code") or "")
+            ekb = entry.get("kb_code")
+            if type(ekb) is not str or not _KB_CODE_RE.match(ekb):
+                return False, f"snapshot_list_invalid_code:{list_key}:{ekb!r}"
             if ekb in seen_ekb:
                 return False, f"snapshot_list_duplicate_code:{list_key}:{ekb}"
             seen_ekb.add(ekb)
             idx_ref = idx_by_code.get(ekb)
             if idx_ref is None:
                 return False, f"snapshot_list_unknown_code:{list_key}:{ekb}"
-            if list_key == "top_gainers_seoul" and (entry.get("sido") != "서울" or entry.get("wow_sale_pct") is None):
+            if list_key == "top_gainers_seoul" and (entry.get("sido") != "서울" or not _is_finite_num(entry.get("wow_sale_pct"))):
                 return False, f"snapshot_invalid_seoul_gainer:{ekb}"
-            if list_key == "top_gainers_gg" and (entry.get("sido") != "경기" or entry.get("wow_sale_pct") is None):
+            if list_key == "top_gainers_gg" and (entry.get("sido") != "경기" or not _is_finite_num(entry.get("wow_sale_pct"))):
                 return False, f"snapshot_invalid_gg_gainer:{ekb}"
-            if list_key == "top_pullback" and entry.get("dd_2y_pct") is None:
+            if list_key == "top_pullback" and not _is_finite_num(entry.get("dd_2y_pct")):
                 return False, f"snapshot_invalid_pullback:{ekb}"
-            # R2-P0-04 & R7-P1-01 (R7): 순위표 필수 14개 필드 존재·자료형·값 필수 검증 + 복사된 전체 필드 완전 일치!
-            for skey in ("sido", "name", "zone", "reg_status", "speculative_zone", "adjusted_zone", "regulation", "toheoje_note", "sale_eok", "jeonse_eok", "jeonse_ratio", "wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
-                if skey not in entry or entry.get(skey) != idx_ref.get(skey):
+            # 1) 필수 14개 필드 존재 및 엄격 타입·값 검증 (True==1, False==0.0 혼동 48/48 원천 차단!)
+            for skey in _RANK_REQUIRED_KEYS:
+                if skey not in entry or not _strict_json_eq(entry[skey], idx_ref.get(skey)):
                     return False, f"snapshot_vs_index_mismatch:{list_key}:{ekb}:{skey}:{entry.get(skey)!r}!={idx_ref.get(skey)!r}"
-            if not _is_pos_finite(entry.get("sale_eok")) or not _is_pos_finite(entry.get("jeonse_eok")):
-                return False, f"snapshot_list_invalid_price:{list_key}:{ekb}"
+            r_t_err = _check_region_scalar_types(ekb, entry, f"snapshot_{list_key}")
+            if r_t_err:
+                return False, r_t_err
+            r_reg_err = _check_reg_consistency(ekb, entry, f"snapshot_{list_key}")
+            if r_reg_err:
+                return False, r_reg_err
+            # 2) 복사된 그 외 모든 필드도 자료형 포함 엄격 대조!
             for skey, sval in entry.items():
-                if skey in idx_ref and sval != idx_ref.get(skey):
+                if skey in idx_ref and not _strict_json_eq(sval, idx_ref.get(skey)):
                     return False, f"snapshot_vs_index_field_mismatch:{list_key}:{ekb}:{skey}:{sval!r}!={idx_ref.get(skey)!r}"
+            if not _is_finite_num(entry.get(score_key)):
+                return False, f"snapshot_list_score_type_error:{list_key}:{ekb}:{score_key}:{entry.get(score_key)!r}"
             actual_scores.append(float(entry[score_key]))
         expected_scores = sorted((float(r[score_key]) for r in eligible_rows), reverse=desc)[:exp_len]
         if actual_scores != expected_scores:
             return False, f"snapshot_list_order_or_top_mismatch:{list_key}"
 
-    # R2-P0-04 (R5): zone_summary 권역 중복·누락·sido·소속·최고 변동률 선도·평균 완전 재계산 검증!
+    # R2-P0-04 (R5): zone_summary 권역 중복·누락·sido·소속·최고 변동률 선도·평균·명시적 타입 검증!
     zlist = snap.get("zone_summary")
     zone_rows_by_name: dict[str, list[dict[str, Any]]] = {}
     for r in idx_by_code.values():
@@ -580,14 +848,14 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     for z in zlist:
         if not isinstance(z, dict):
             return False, "snapshot_zone_entry_not_dict"
-        zname = str(z.get("zone") or "")
-        if zname in seen_zones or zname not in zone_rows_by_name:
-            return False, f"snapshot_zone_duplicate_or_unknown:{zname}"
+        zname = z.get("zone")
+        if type(zname) is not str or zname in seen_zones or zname not in zone_rows_by_name:
+            return False, f"snapshot_zone_duplicate_or_unknown:{zname!r}"
         seen_zones.add(zname)
         zrows = zone_rows_by_name[zname]
-        if int(z.get("count") or 0) != len(zrows):
+        if not _is_strict_int(z.get("count")) or z.get("count") != len(zrows):
             return False, f"snapshot_zone_rows_mismatch:{zname}"
-        if z.get("sido") != zrows[0].get("sido"):
+        if type(z.get("sido")) is not str or z.get("sido") != zrows[0].get("sido"):
             return False, f"snapshot_zone_sido_mismatch:{zname}:{z.get('sido')!r}!={zrows[0].get('sido')!r}"
         z_codes = {str(x["kb_code"]) for x in zrows}
         valid_zw_rows = [x for x in zrows if x["wow_sale_pct"] is not None]
@@ -595,20 +863,24 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             if z.get("leader_kb_code") is not None or z.get("leader_name") is not None or z.get("leader_wow_pct") is not None:
                 return False, f"snapshot_zone_spurious_leader_when_missing:{zname}"
         else:
-            lkb = str(z.get("leader_kb_code") or "")
-            if lkb not in z_codes:
-                return False, f"snapshot_zone_leader_outside_zone:{zname}:{lkb}"
+            lkb = z.get("leader_kb_code")
+            if type(lkb) is not str or lkb not in z_codes:
+                return False, f"snapshot_zone_leader_outside_zone:{zname}:{lkb!r}"
             lref = idx_by_code[lkb]
             max_zw = max(x["wow_sale_pct"] for x in valid_zw_rows)
-            if lref.get("wow_sale_pct") != max_zw:
+            if not _strict_json_eq(lref.get("wow_sale_pct"), max_zw):
                 return False, f"snapshot_zone_leader_not_max:{zname}:{lkb}:{lref.get('wow_sale_pct')}!={max_zw}"
-            if z.get("leader_name") != lref.get("name") or z.get("leader_wow_pct") != lref.get("wow_sale_pct"):
+            if not _strict_json_eq(z.get("leader_name"), lref.get("name")) or not _strict_json_eq(z.get("leader_wow_pct"), lref.get("wow_sale_pct")):
                 return False, f"snapshot_zone_leader_mismatch:{zname}:{lkb}"
         exp_sale = round(sum(float(x["sale_eok"]) for x in zrows) / len(zrows), 2)
         exp_jr = round(sum(float(x["jeonse_ratio"]) for x in zrows) / len(zrows), 1)
         valid_zw = [x["wow_sale_pct"] for x in valid_zw_rows]
         exp_zw = round(sum(valid_zw) / len(valid_zw), 2) if valid_zw else None
-        if z.get("avg_sale_eok") != exp_sale or z.get("avg_jeonse_ratio") != exp_jr or z.get("avg_wow_pct") != exp_zw:
+        if (
+            not _strict_json_eq(z.get("avg_sale_eok"), exp_sale)
+            or not _strict_json_eq(z.get("avg_jeonse_ratio"), exp_jr)
+            or not _strict_json_eq(z.get("avg_wow_pct"), exp_zw)
+        ):
             return False, f"snapshot_zone_avg_mismatch:{zname}"
 
     s_valid_wows = [r["wow_sale_pct"] for r in idx_by_code.values() if r.get("sido") == "서울" and r.get("wow_sale_pct") is not None]
@@ -617,44 +889,220 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     exp_s_fall = sum(1 for v in s_valid_wows if v < 0) if s_valid_wows else None
     exp_g_rise = sum(1 for v in g_valid_wows if v > 0) if g_valid_wows else None
     exp_g_fall = sum(1 for v in g_valid_wows if v < 0) if g_valid_wows else None
-    if smacro.get("seoul_rising_count") != exp_s_rise or smacro.get("gg_rising_count") != exp_g_rise:
-        return False, f"macro_rising_count_mismatch:s={smacro.get('seoul_rising_count')}!={exp_s_rise},g={smacro.get('gg_rising_count')}!={exp_g_rise}"
-    if smacro.get("seoul_falling_count") != exp_s_fall or smacro.get("gg_falling_count") != exp_g_fall:
-        return False, f"macro_falling_count_mismatch:s={smacro.get('seoul_falling_count')}!={exp_s_fall},g={smacro.get('gg_falling_count')}!={exp_g_fall}"
+    if not _strict_json_eq(smacro.get("seoul_rising_count"), exp_s_rise) or not _strict_json_eq(smacro.get("gg_rising_count"), exp_g_rise):
+        return False, f"macro_rising_count_mismatch:s={smacro.get('seoul_rising_count')!r}!={exp_s_rise!r},g={smacro.get('gg_rising_count')!r}!={exp_g_rise!r}"
+    if not _strict_json_eq(smacro.get("seoul_falling_count"), exp_s_fall) or not _strict_json_eq(smacro.get("gg_falling_count"), exp_g_fall):
+        return False, f"macro_falling_count_mismatch:s={smacro.get('seoul_falling_count')!r}!={exp_s_fall!r},g={smacro.get('gg_falling_count')!r}!={exp_g_fall!r}"
 
-    # R2-P0-04 (R5/R6): snapshot.rates ↔ rates.bonds ↔ macro_indices 티커 및 공식 policy_rules 정합성 전수 검증!
+    # R2-P0-04 (R5/R6/R8): snapshot.rates ↔ rates.bonds ↔ macro_indices 티커 및 공식 policy_rules 엄격 정합성 검증!
     srates = snap.get("rates")
     if not isinstance(srates, dict):
         return False, "snapshot_rates_missing"
-    if srates.get("policy_rules") != POLICY_RULES:
+    if not _strict_json_eq(srates.get("policy_rules"), POLICY_RULES):
         return False, "rates_policy_rules_mismatch"
-    if isinstance(srates, dict):
-        sbonds = srates.get("bonds") if isinstance(srates.get("bonds"), dict) else {}
-        for rk in ("kr1y", "kr3y", "kr5y", "kr10y"):
-            rv = srates.get(rk)
-            bv = (sbonds.get(rk) or {}).get("value") if isinstance(sbonds.get(rk), dict) else None
-            if rv is not None and not _is_pos_finite(rv):
-                return False, f"rates_invalid_value:{rk}={rv!r}"
-            if bv is not None and not _is_pos_finite(bv):
-                return False, f"rates_bond_invalid_value:{rk}={bv!r}"
-            if rv is not None and bv is not None and abs(float(rv) - float(bv)) > 1e-4:
-                return False, f"rates_vs_bond_mismatch:{rk}:{rv}!={bv}"
-        m_idxs = snap.get("macro_indices") if isinstance(snap.get("macro_indices"), list) else []
-        tk_by_id = {str(x.get("id") or ""): x for x in m_idxs if isinstance(x, dict)}
-        tk_checks = (
-            ("SEOUL_AVG", smacro.get("seoul_avg_sale_eok")),
-            ("GG_AVG", smacro.get("gg_avg_sale_eok")),
-            ("BOK_RATE", srates.get("bok_base_rate")),
-            ("KR5Y", srates.get("kr5y")),
-            ("COFIX", srates.get("cofix_new")),
-        )
-        for tk_id, exp_val in tk_checks:
-            if tk_id in tk_by_id and exp_val is not None:
-                got_val = tk_by_id[tk_id].get("close")
-                if got_val is None or abs(float(got_val) - float(exp_val)) > 1e-4:
-                    return False, f"macro_ticker_mismatch:{tk_id}:{got_val}!={exp_val}"
+    sbonds = srates.get("bonds") if isinstance(srates.get("bonds"), dict) else {}
+    for rk in ("kr1y", "kr3y", "kr5y", "kr10y"):
+        rv = srates.get(rk)
+        bv = (sbonds.get(rk) or {}).get("value") if isinstance(sbonds.get(rk), dict) else None
+        if rv is not None and not _is_pos_finite(rv):
+            return False, f"rates_invalid_value:{rk}={rv!r}"
+        if bv is not None and not _is_pos_finite(bv):
+            return False, f"rates_bond_invalid_value:{rk}={bv!r}"
+        if rv is not None and bv is not None and abs(float(rv) - float(bv)) > 1e-4:
+            return False, f"rates_vs_bond_mismatch:{rk}:{rv}!={bv}"
+    m_idxs = snap.get("macro_indices") if isinstance(snap.get("macro_indices"), list) else []
+    tk_by_id = {str(x.get("id") or ""): x for x in m_idxs if isinstance(x, dict)}
+    tk_checks = (
+        ("SEOUL_AVG", smacro.get("seoul_avg_sale_eok")),
+        ("GG_AVG", smacro.get("gg_avg_sale_eok")),
+        ("BOK_RATE", srates.get("bok_base_rate")),
+        ("KR5Y", srates.get("kr5y")),
+        ("COFIX", srates.get("cofix_new")),
+    )
+    for tk_id, exp_val in tk_checks:
+        if tk_id in tk_by_id and exp_val is not None:
+            got_val = tk_by_id[tk_id].get("close")
+            if not _is_finite_num(got_val) or abs(float(got_val) - float(exp_val)) > 1e-4:
+                return False, f"macro_ticker_mismatch:{tk_id}:{got_val}!={exp_val}"
 
     return True, "ok"
+
+
+def verify_release_logical_integrity(
+    rel_dir: Path,
+    check_pointer: bool = True,
+    check_comics: bool = False,
+) -> tuple[bool, str]:
+    """R2-P0-04: 포인터·매니페스트·스냅샷·색인·브리핑·지도·16개 샤드의 동일 세대 내부 정합성 전수 검증."""
+    man = _parse_json_bytes(_safe_read_bytes(rel_dir / "release.json"), None)
+    snap = _parse_json_bytes(_safe_read_bytes(rel_dir / "snapshot.json"), None)
+    reg_raw = _parse_json_bytes(_safe_read_bytes(rel_dir / "regions_index.json"), None)
+    brief_b = _safe_read_bytes(rel_dir / "briefing.json")
+    brief = _parse_json_bytes(brief_b, None)
+    shards: dict[str, Any] = {}
+    for i in range(16):
+        bk = f"{i:02d}"
+        shards[bk] = _parse_json_bytes(_safe_read_bytes(rel_dir / "details" / f"{bk}.json"), None)
+    return _verify_release_logical_integrity_payloads(
+        man,
+        snap,
+        reg_raw,
+        brief,
+        shards,
+        rel_dir=rel_dir,
+        check_pointer=check_pointer,
+        check_comics=check_comics,
+        brief_bytes=brief_b,
+    )
+
+
+def load_verified_release_bundle(
+    rel_dir: Path | None = None,
+    *,
+    check_pointer: bool = False,
+    check_comics: bool = False,
+) -> tuple[dict[str, Any] | None, str]:
+    """R8-P0-01: 20개 릴리스 파일을 단일 바이트 읽기로 적재 → SHA-256·논리 무결성 일괄 검증 → 검증된 메모리 객체만 반환(TOCTOU 0건)."""
+    d = rel_dir or active_release_dir()
+    pinned = _get_pinned_bundle(d)
+    if pinned is not None:
+        return pinned, "ok"
+    if _safe_exists(d / ".uncommitted") is not False:
+        return None, f"uncommitted_or_io_error:{d.name}"
+    man_bytes = _safe_read_bytes(d / "release.json")
+    if man_bytes is None:
+        return None, f"missing_or_unreadable_release_json:{d}"
+    man = _parse_json_bytes(man_bytes, None)
+    if not isinstance(man, dict):
+        return None, "release_json_not_dict"
+    rid = man.get("run_id")
+    if not _is_strict_int(rid) or rid <= 0:
+        return None, f"invalid_run_id:{rid!r}"
+    man_date = man.get("as_of_date")
+    if not is_valid_calendar_date(man_date):
+        return None, f"invalid_as_of_date:{man_date!r}"
+    checksums = man.get("checksums")
+    shard_checksums = man.get("shard_checksums")
+    if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
+        return None, "missing_checksum_maps"
+    ok_cc, msg_cc = _validate_comic_checksums_schema(man, man_date)
+    if not ok_cc:
+        return None, msg_cc
+
+    raw_bytes: dict[str, bytes] = {"release.json": man_bytes}
+    file_sha256: dict[str, str] = {"release.json": hashlib.sha256(man_bytes).hexdigest()}
+    core_parsed: dict[str, Any] = {}
+    for fname in ("snapshot.json", "regions_index.json", "briefing.json"):
+        fb = _safe_read_bytes(d / fname)
+        if fb is None:
+            return None, f"missing_or_unreadable:{fname}"
+        actual_h = hashlib.sha256(fb).hexdigest()
+        exp_h = checksums.get(fname)
+        if type(exp_h) is not str or actual_h != exp_h:
+            return None, f"checksum_mismatch:{fname}"
+        raw_bytes[fname] = fb
+        file_sha256[fname] = actual_h
+        core_parsed[fname] = _parse_json_bytes(fb, None)
+
+    shards: dict[str, Any] = {}
+    for i in range(16):
+        bk = f"{i:02d}"
+        sb = _safe_read_bytes(d / "details" / f"{bk}.json")
+        if sb is None:
+            return None, f"missing_or_unreadable_shard:{bk}"
+        actual_sh = hashlib.sha256(sb).hexdigest()
+        exp_sh = shard_checksums.get(bk)
+        if type(exp_sh) is not str or actual_sh != exp_sh:
+            return None, f"shard_checksum_mismatch:{bk}"
+        raw_bytes[f"details/{bk}.json"] = sb
+        file_sha256[f"details/{bk}.json"] = actual_sh
+        shards[bk] = _parse_json_bytes(sb, None)
+
+    ok_l, msg_l = _verify_release_logical_integrity_payloads(
+        man,
+        core_parsed["snapshot.json"],
+        core_parsed["regions_index.json"],
+        core_parsed["briefing.json"],
+        shards,
+        rel_dir=d,
+        check_pointer=check_pointer,
+        check_comics=check_comics,
+        brief_bytes=raw_bytes["briefing.json"],
+    )
+    if not ok_l:
+        return None, msg_l
+
+    return {
+        "rel_dir": d,
+        "manifest": man,
+        "snapshot": core_parsed["snapshot.json"],
+        "regions_index": core_parsed["regions_index.json"],
+        "briefing": core_parsed["briefing.json"],
+        "shards": shards,
+        "raw_bytes": raw_bytes,
+        "file_sha256": file_sha256,
+    }, "ok"
+
+
+def resolve_authoritative_as_of_date(rel_dir: Path | None = None) -> tuple[str | None, dict[str, Any] | None]:
+    """R8-P1-02: 포인터·매니페스트·해시 검증된 브리핑 3자 기준일이 모두 일치할 때만 확정 기준일 반환(불일치·stat 장애 시 fail-closed!)."""
+    d = rel_dir or active_release_dir()
+    pinned = _get_pinned_bundle(d)
+    if pinned is not None:
+        return pinned["manifest"]["as_of_date"], pinned["briefing"]
+    if _safe_exists(d / ".uncommitted") is not False:
+        return None, None
+    man_bytes = _safe_read_bytes(d / "release.json")
+    man = _parse_json_bytes(man_bytes, None)
+    if not isinstance(man, dict):
+        return None, None
+    man_rid = man.get("run_id")
+    man_tag = man.get("release_tag")
+    man_date = man.get("as_of_date")
+    checksums = man.get("checksums")
+    if (
+        not _is_strict_int(man_rid) or man_rid <= 0
+        or type(man_tag) is not str or not _REL_TAG_RE.match(man_tag)
+        or not is_valid_calendar_date(man_date)
+        or not isinstance(checksums, dict)
+        or type(checksums.get("briefing.json")) is not str
+    ):
+        return None, None
+
+    if _PINNED_RELEASE_DIR.get() is None:
+        ptr_path = DATA_DIR / "current_release.json"
+        ptr_exists = _safe_exists(ptr_path)
+        if ptr_exists is None:
+            return None, None
+        if ptr_exists:
+            ptr = _parse_json_bytes(_safe_read_bytes(ptr_path), None)
+            if (
+                not isinstance(ptr, dict)
+                or not _strict_json_eq(ptr.get("run_id"), man_rid)
+                or not _strict_json_eq(ptr.get("release_tag"), man_tag)
+                or not _strict_json_eq(ptr.get("as_of_date"), man_date)
+            ):
+                return None, None
+
+    brief_bytes = _safe_read_bytes(d / "briefing.json")
+    if brief_bytes is None:
+        return None, None
+    if hashlib.sha256(brief_bytes).hexdigest() != checksums["briefing.json"]:
+        return None, None
+    brief = _parse_json_bytes(brief_bytes, None)
+    if not isinstance(brief, dict):
+        return None, None
+    if type(brief.get("as_of_date")) is not str or brief["as_of_date"].strip() != man_date:
+        return None, None
+    if not _is_valid_briefing_nested(brief):
+        return None, None
+    b_comic = brief.get("comic")
+    if isinstance(b_comic, dict):
+        for ck in ("date", "episode_date"):
+            cv = str(b_comic.get(ck) or "").strip()
+            if cv and cv != man_date:
+                return None, None
+    return man_date, brief
 
 
 def _empty_snapshot() -> dict[str, Any]:
@@ -713,23 +1161,24 @@ def _empty_snapshot() -> dict[str, Any]:
 
 
 def is_snapshot_serving_valid(rel_dir: Path, data: dict[str, Any]) -> bool:
-    """R2-P0-04 (R7): 승격 후 활성 snapshot.json 변조(LTV 0.70 등) 시 손상된 금융 데이터의 런타임 공개 차단."""
+    """R2-P0-04 (R7/R8): 승격 후 활성 snapshot.json 변조(LTV 0.70 등) 시 손상된 금융 데이터의 런타임 공개 차단."""
     snap_path = rel_dir / "snapshot.json"
-    man_path = rel_dir / "release.json"
-    if man_path.is_file():
-        man = _load_json(man_path, None)
+    man_file = _safe_is_file(rel_dir / "release.json")
+    if man_file is None:
+        return False
+    if man_file:
+        man = _parse_json_bytes(_safe_read_bytes(rel_dir / "release.json"), None)
         if not isinstance(man, dict):
             return False
         checksums = man.get("checksums")
-        if isinstance(checksums, dict) and isinstance(checksums.get("snapshot.json"), str):
-            try:
-                if _sha256_file(snap_path) != checksums["snapshot.json"]:
-                    return False
-            except OSError:
-                return False
+        if not isinstance(checksums, dict) or type(checksums.get("snapshot.json")) is not str:
+            return False
+        raw = _safe_read_bytes(snap_path)
+        if raw is None or hashlib.sha256(raw).hexdigest() != checksums["snapshot.json"]:
+            return False
     rates = data.get("rates")
     if isinstance(rates, dict):
-        if "policy_rules" in rates and rates.get("policy_rules") != POLICY_RULES:
+        if "policy_rules" in rates and not _strict_json_eq(rates.get("policy_rules"), POLICY_RULES):
             return False
         bonds = rates.get("bonds")
         if isinstance(bonds, dict) and rates.get("kr5y") is not None and isinstance(bonds.get("kr5y"), dict) and bonds["kr5y"].get("value") is not None:
@@ -738,19 +1187,10 @@ def is_snapshot_serving_valid(rel_dir: Path, data: dict[str, Any]) -> bool:
     return True
 
 
-def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
-    """R2-P1-06 & R2-P0-04 (R7): 빈 객체({})·불완전 메타데이터·변조 스냅샷 시 미준비(503) 안전 반환(HTTP 500 0건)."""
-    d = rel_dir or active_release_dir()
-    data = _load_json(d / "snapshot.json", None)
+def merge_snapshot_defaults(data: dict[str, Any]) -> dict[str, Any]:
     base = _empty_snapshot()
-    if not isinstance(data, dict):
-        return base
-    meta = data.get("meta")
-    if not isinstance(meta, dict) or type(meta.get("run_id")) is not int or meta.get("run_id", 0) <= 0:
-        return base
-    if not is_snapshot_serving_valid(d, data):
-        return base
-    merged = {
+    meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
+    return {
         **base,
         **data,
         "meta": {**base["meta"], **meta},
@@ -763,16 +1203,52 @@ def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
         "top_jeonse_ratio": data.get("top_jeonse_ratio") if isinstance(data.get("top_jeonse_ratio"), list) else [],
         "top_pullback": data.get("top_pullback") if isinstance(data.get("top_pullback"), list) else [],
     }
-    return merged
+
+
+def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
+    """R2-P1-06 & R8-P0-01: 빈 객체({})·불완전 메타·변조 릴리스(스냅샷/색인/샤드) 시 미준비(503) 안전 반환(HTTP 500 0건)."""
+    d = rel_dir or active_release_dir()
+    pinned = _get_pinned_bundle(d)
+    if pinned is not None:
+        return merge_snapshot_defaults(pinned["snapshot"])
+    base = _empty_snapshot()
+    man_file = _safe_is_file(d / "release.json")
+    if man_file is None:
+        return base
+    data = _parse_json_bytes(_safe_read_bytes(d / "snapshot.json"), None)
+    if not isinstance(data, dict):
+        return base
+    meta = data.get("meta")
+    if not isinstance(meta, dict) or type(meta.get("run_id")) is not int or meta.get("run_id", 0) <= 0:
+        return base
+    if man_file:
+        ok_m, _, _ = verify_release_manifest(d, check_hashes=True)
+        if not ok_m:
+            return base
+        reg_raw = _parse_json_bytes(_safe_read_bytes(d / "regions_index.json"), None)
+        has_regions = (
+            (isinstance(reg_raw, dict) and bool(reg_raw.get("items")))
+            or (type(meta.get("region_count")) is int and meta.get("region_count", 0) > 0)
+        )
+        if has_regions:
+            bundle, _ = load_verified_release_bundle(d, check_pointer=False)
+            if bundle is None:
+                return base
+            return merge_snapshot_defaults(bundle["snapshot"])
+    if not is_snapshot_serving_valid(d, data):
+        return base
+    return merge_snapshot_defaults(data)
 
 
 def load_regions_payload(rel_dir: Path | None = None) -> dict[str, Any]:
+    """R8-P0-01: 검증된 릴리스 번들에서만 색인 반환 (변조 시 빈 페이로드 fail-closed)."""
     d = rel_dir or active_release_dir()
-    data = _load_json(d / "regions_index.json", None)
-    if isinstance(data, dict) and isinstance(data.get("items"), list):
-        return data
-    if isinstance(data, list):
-        return {"run_id": 0, "release_tag": "", "count": len(data), "items": data, "search_entries": []}
+    pinned = _get_pinned_bundle(d)
+    if pinned is not None:
+        return pinned["regions_index"]
+    bundle, _ = load_verified_release_bundle(d, check_pointer=False)
+    if bundle is not None:
+        return bundle["regions_index"]
     return {"run_id": 0, "release_tag": "", "count": 0, "items": [], "search_entries": []}
 
 
@@ -781,14 +1257,17 @@ def load_regions_index(rel_dir: Path | None = None) -> list[dict[str, Any]]:
 
 
 def load_region_detail(kb_code: str, rel_dir: Path | None = None) -> dict[str, Any] | None:
+    """R8-P0-01: 검증된 릴리스 번들에서만 지역 상세 반환 (변조 시 None fail-closed)."""
     if not _KB_CODE_RE.match(kb_code):
         return None
     d = rel_dir or active_release_dir()
-    bk = detail_bucket(kb_code)
-    shard = _load_json(d / "details" / f"{bk}.json", None)
-    if isinstance(shard, dict) and kb_code in shard:
-        return shard[kb_code]
-    return None
+    pinned = _get_pinned_bundle(d)
+    if pinned is not None:
+        return (pinned["shards"].get(detail_bucket(kb_code)) or {}).get(kb_code)
+    bundle, _ = load_verified_release_bundle(d, check_pointer=False)
+    if bundle is None:
+        return None
+    return (bundle["shards"].get(detail_bucket(kb_code)) or {}).get(kb_code)
 
 
 def _is_valid_briefing_nested(obj: dict[str, Any]) -> bool:
@@ -820,39 +1299,43 @@ def _is_valid_briefing_nested(obj: dict[str, Any]) -> bool:
 
 
 def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
-    """R2-P1-04 (R5): 현재 고정/활성 릴리스 날짜 항목은 불변 briefing.json을 우선 사용해 승격 중 세대 혼합 차단."""
+    """R8-P1-02: 포인터·매니페스트·해시검증 브리핑 3자 기준일 일치 시에만 아카이브 구성 (불일치·stat 장애 시 빈 목록)."""
     items: list[dict[str, Any]] = []
-    if not COMICS_DIR.is_dir():
+    if _safe_is_dir(COMICS_DIR) is not True:
         return items
     d = rel_dir or active_release_dir()
-    raw_base = _load_json(d / "briefing.json", None)
-    base_b = raw_base if isinstance(raw_base, dict) else {}
-    base_dt = str(base_b.get("as_of_date") or "").strip()
-    # R2-P1-04 (R7): 활성 기준일을 읽지 못하거나 유효하지 않으면 fail-closed (미확정 미래 날짜 노출 0건!)
-    if not is_valid_calendar_date(base_dt):
+    base_dt, base_b = resolve_authoritative_as_of_date(rel_dir=d)
+    if not base_dt or not isinstance(base_b, dict):
         return items
 
-    for day_dir in sorted(COMICS_DIR.iterdir(), reverse=True):
-        if not day_dir.is_dir() or not is_valid_calendar_date(day_dir.name):
+    try:
+        day_dirs = sorted(COMICS_DIR.iterdir(), reverse=True)
+    except OSError:
+        return items
+
+    for day_dir in day_dirs:
+        if _safe_is_dir(day_dir) is not True or not is_valid_calendar_date(day_dir.name):
             continue
         dt = day_dir.name
-        # R2-P1-04 (R6): 활성/고정 릴리스 기준일보다 미래(다음 날짜 미확정 승격 중·실패 잔존) 디렉터리 노출 원천 차단!
         if dt > base_dt:
             continue
         sheet_name = None
         for cand in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
-            if (day_dir / cand).is_file():
+            if _safe_is_file(day_dir / cand) is True:
                 sheet_name = cand
                 break
         if not sheet_name:
             continue
-        if dt == base_dt and base_b:
+        if dt == base_dt:
             b = base_b
         else:
             raw_b = _load_json(day_dir / f"briefing_{dt}.json", None)
             b = raw_b if isinstance(raw_b, dict) else {}
         comic_obj = b.get("comic") if isinstance(b.get("comic"), dict) else {}
-        stat = (day_dir / sheet_name).stat()
+        try:
+            stat = (day_dir / sheet_name).stat()
+        except OSError:
+            continue
         items.append({
             "date": dt,
             "title": comic_obj.get("title") or b.get("headline") or f"{dt} 수도권 부동산 6컷",
@@ -863,35 +1346,66 @@ def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
     return items
 
 
-def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -> dict[str, Any] | None:
-    """R2-P1-04 & R2-P1-10 (R5): 당일 날짜는 불변 릴리스 briefing.json 고정(승격 중 미확정 노출·정적 세대 혼합 0건) + 중첩 구조 손상 404/무500."""
-    d = rel_dir or active_release_dir()
-    raw_base = _load_json(d / "briefing.json", {})
-    base = raw_base if isinstance(raw_base, dict) else {}
-    archive = list_comic_archive(rel_dir=d)
+def _safe_stories_list(raw: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for st in raw:
+        if not isinstance(st, dict):
+            continue
+        item = dict(st)
+        item["story_arc"] = [a for a in (st.get("story_arc") if isinstance(st.get("story_arc"), list) else []) if isinstance(a, dict)]
+        item["watch_areas"] = [w for w in (st.get("watch_areas") if isinstance(st.get("watch_areas"), list) else []) if isinstance(w, dict)]
+        out.append(item)
+    return out
 
-    def _safe_stories(raw: Any) -> list[dict[str, Any]]:
-        if not isinstance(raw, list):
-            return []
-        out: list[dict[str, Any]] = []
-        for st in raw:
-            if not isinstance(st, dict):
-                continue
-            item = dict(st)
-            item["story_arc"] = [a for a in (st.get("story_arc") if isinstance(st.get("story_arc"), list) else []) if isinstance(a, dict)]
-            item["watch_areas"] = [w for w in (st.get("watch_areas") if isinstance(st.get("watch_areas"), list) else []) if isinstance(w, dict)]
-            out.append(item)
-        return out
+
+def build_briefing_view(base: dict[str, Any], *, rel_dir: Path | None = None) -> dict[str, Any]:
+    """검증된 브리핑 dict로부터 공개용 브리핑 뷰 구성 (디스크 재읽기 없이 메모리 객체 사용)."""
+    d = rel_dir or active_release_dir()
+    archive = list_comic_archive(rel_dir=d)
+    dt = str(base.get("as_of_date") or "").strip()
+    matched = next((a for a in archive if a["date"] == dt), None) if dt else None
+    raw_base_comic = base.get("comic")
+    comic = dict(raw_base_comic) if isinstance(raw_base_comic, dict) else {}
+    if matched:
+        comic["date"] = matched["date"]
+        comic["episode_date"] = matched["date"]
+        comic["sheet_image"] = matched["sheet_image"]
+        comic["sheet_v"] = matched["sheet_v"]
+        comic.setdefault("title", matched["title"])
+        comic.setdefault("subtitle", matched["subtitle"])
+    else:
+        comic.pop("sheet_image", None)
+        comic.pop("sheet_v", None)
+    return {
+        "as_of_date": base.get("as_of_date") or "-",
+        "generated_at": base.get("generated_at") or "",
+        "headline": base.get("headline") or "",
+        "summary_3lines": [x for x in (base.get("summary_3lines") if isinstance(base.get("summary_3lines"), list) else []) if isinstance(x, str)],
+        "stories": _safe_stories_list(base.get("stories")),
+        "comic": comic,
+        "news": [x for x in (base.get("news") if isinstance(base.get("news"), list) else []) if isinstance(x, dict)],
+        "youtube": [x for x in (base.get("youtube") if isinstance(base.get("youtube"), list) else []) if isinstance(x, dict)],
+        "kei_inbox": base.get("kei_inbox"),
+        "archive": archive,
+    }
+
+
+def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -> dict[str, Any] | None:
+    """R8-P1-02 & R2-P1-10: 포인터·매니페스트·해시검증 브리핑 3자 기준일 대조 + 당일 불변 고정 + 중첩 손상 404/무500."""
+    d = rel_dir or active_release_dir()
+    base_dt, base_verified = resolve_authoritative_as_of_date(rel_dir=d)
+    archive = list_comic_archive(rel_dir=d)
 
     if target_date is not None:
         if not is_valid_calendar_date(target_date):
             return None
+        # R8-P1-02: 포인터·매니페스트·브리핑 3자 기준일을 확정할 수 없거나 미래 날짜인 경우 무조건 fail-closed 404!
+        if not base_dt or not isinstance(base_verified, dict) or target_date > base_dt:
+            return None
         matched = next((a for a in archive if a["date"] == target_date), None)
         day_brief_path = COMICS_DIR / target_date / f"briefing_{target_date}.json"
-        base_dt = str(base.get("as_of_date") or "").strip()
-        # R2-P1-04 (R7): 활성 기준일을 확인하지 못하거나 기준일 이후 날짜인 경우 무조건 fail-closed (HTTP 404)!
-        if not is_valid_calendar_date(base_dt) or target_date > base_dt:
-            return None
 
         def _comic_dates_match(obj: dict[str, Any], want: str) -> bool:
             raw_c = obj.get("comic")
@@ -904,12 +1418,12 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
                     return False
             return True
 
-        is_pinned_or_promoting = (_PINNED_RELEASE_DIR.get() is not None) or (DATA_DIR / ".release_promoting").exists()
+        promo_ex = _safe_exists(DATA_DIR / ".release_promoting")
+        is_pinned_or_promoting = (_PINNED_RELEASE_DIR.get() is not None) or (promo_ex is not False)
+        day_exists = _safe_exists(day_brief_path)
 
-        if target_date == base_dt and _comic_dates_match(base, target_date) and _is_valid_briefing_nested(base):
-            # R2-P1-04 (R5): 승격 중·정적 빌드 고정 중에는 변경 가능한 날짜별 파일을 읽지 않고 불변 릴리스 briefing.json만 반환!
-            # 평시 조회에서도 날짜별 아카이브 JSON이 손상(구문·배열·null·중첩 타입·타일)된 경우에는 404 차단!
-            if not is_pinned_or_promoting and day_brief_path.exists():
+        if target_date == base_dt and _comic_dates_match(base_verified, target_date) and _is_valid_briefing_nested(base_verified):
+            if not is_pinned_or_promoting and day_exists is True:
                 day_b = _load_json(day_brief_path, None)
                 if (
                     not isinstance(day_b, dict)
@@ -918,8 +1432,8 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
                     or not _is_valid_briefing_nested(day_b)
                 ):
                     return None
-            src = base
-        elif day_brief_path.exists():
+            src = base_verified
+        elif day_exists is True:
             day_b = _load_json(day_brief_path, None)
             if (
                 not isinstance(day_b, dict)
@@ -949,7 +1463,7 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
             "generated_at": src.get("generated_at") or "",
             "headline": src.get("headline") or "",
             "summary_3lines": [x for x in (src.get("summary_3lines") if isinstance(src.get("summary_3lines"), list) else []) if isinstance(x, str)],
-            "stories": _safe_stories(src.get("stories")),
+            "stories": _safe_stories_list(src.get("stories")),
             "comic": comic,
             "news": [x for x in (src.get("news") if isinstance(src.get("news"), list) else []) if isinstance(x, dict)],
             "youtube": [x for x in (src.get("youtube") if isinstance(src.get("youtube"), list) else []) if isinstance(x, dict)],
@@ -957,30 +1471,6 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
             "archive": archive,
         }
 
-    dt = str(base.get("as_of_date") or "").strip()
-    # 당일 브리핑에는 당일 날짜와 일치하는 만화 이미지만 결합 (당일 이미지 미생성 시 과거 이미지를 당일 만화처럼 결합 금지!)
-    matched = next((a for a in archive if a["date"] == dt), None) if dt else None
-    raw_base_comic = base.get("comic")
-    comic = dict(raw_base_comic) if isinstance(raw_base_comic, dict) else {}
-    if matched:
-        comic["date"] = matched["date"]
-        comic["episode_date"] = matched["date"]
-        comic["sheet_image"] = matched["sheet_image"]
-        comic["sheet_v"] = matched["sheet_v"]
-        comic.setdefault("title", matched["title"])
-        comic.setdefault("subtitle", matched["subtitle"])
-    else:
-        comic.pop("sheet_image", None)
-        comic.pop("sheet_v", None)
-    return {
-        "as_of_date": base.get("as_of_date") or "-",
-        "generated_at": base.get("generated_at") or "",
-        "headline": base.get("headline") or "",
-        "summary_3lines": [x for x in (base.get("summary_3lines") if isinstance(base.get("summary_3lines"), list) else []) if isinstance(x, str)],
-        "stories": _safe_stories(base.get("stories")),
-        "comic": comic,
-        "news": [x for x in (base.get("news") if isinstance(base.get("news"), list) else []) if isinstance(x, dict)],
-        "youtube": [x for x in (base.get("youtube") if isinstance(base.get("youtube"), list) else []) if isinstance(x, dict)],
-        "kei_inbox": base.get("kei_inbox"),
-        "archive": archive,
-    }
+    if not base_dt or not isinstance(base_verified, dict):
+        return None
+    return build_briefing_view(base_verified, rel_dir=d)

@@ -984,10 +984,35 @@ def test_r4_sync_drive_requires_active_release_files(tmp_path):
         assert sd.main() == 1
         # 4) 정상 매니페스트 + 일치 해시 → exit 0!
         (lat / "release.json").write_text(
-            json.dumps({"run_id": 7, "as_of_date": dt, "release_tag": "re_run_0007_20261221", "checksums": {"briefing.json": b_sha}}),
+            json.dumps({
+                "run_id": 7,
+                "as_of_date": dt,
+                "release_tag": "re_run_0007_20261221",
+                "checksums": {"briefing.json": b_sha},
+                "comic_checksums": {dt: {"file": "sheet.jpg", "sha256": c_sha}},
+            }),
             encoding="utf-8",
         )
         assert sd.main() == 0
+        # 4-b) 복사 후 동시 승격 감지 시 대상 파일 원복/정리!
+        dst_day = fake_drive / "RE" / dt
+        for f in list(dst_day.iterdir()):
+            f.unlink()
+        orig_loads = sd.json.loads
+        loads_seen = {"n": 0}
+        def _flip_post_lman(txt, *a, **kw):
+            obj = orig_loads(txt, *a, **kw)
+            if isinstance(obj, dict) and obj.get("run_id") == 7 and "checksums" in obj:
+                loads_seen["n"] += 1
+                if loads_seen["n"] >= 2:
+                    obj["run_id"] = 8
+            return obj
+        sd.json.loads = _flip_post_lman
+        try:
+            assert sd.main() == 1
+        finally:
+            sd.json.loads = orig_loads
+        assert list(dst_day.iterdir()) == [], "post-copy failure must clean up newly copied files"
         # 5) ready.date 타일 변조 → exit 1!
         bad_ready = json.loads((day_dir / "ready_for_codex.json").read_text(encoding="utf-8"))
         bad_ready["date"] = "2026-12-20"
@@ -1770,17 +1795,22 @@ def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
       const pMapo = loadRegionDetail("1144000000", null, false);
       let err1 = "";
       try { await pNowon; } catch (e) { err1 = e.message; }
-      // 서버 정상화 시점에 마포구 지연 응답 해제!
+      // 서버 정상화 시점에 마포구 지연 응답 해제 → 오염 샤드의 지연 마포구도 반드시 거절(CORRUPT_SHARD_PAYLOAD)되어 detailCache 오염 0건!
       releaseMapo();
-      const mapoRes = await pMapo;
+      let mapoErr = "";
+      try { await pMapo; } catch (e) { mapoErr = e.message; }
       const shardCachedAfterDelayedMapo = Object.prototype.hasOwnProperty.call(state.shardCache, "01");
+      const detailCachedAfterDelayedMapo = Object.prototype.hasOwnProperty.call(state.detailCache, "1144000000");
       // 노원구 첫 재시도: cache:'no-store' + _r= 로 즉시 복구!
       const nowonRec = await loadRegionDetail("1135000000", null, false);
+      const mapoRec = await loadRegionDetail("1144000000", null, false);
       console.log(JSON.stringify({
         err1,
-        mapoKb: mapoRes && mapoRes.kb_code,
+        mapoErr,
         shardCachedAfterDelayedMapo,
+        detailCachedAfterDelayedMapo,
         nowonKb: nowonRec && nowonRec.kb_code,
+        mapoKb: mapoRec && mapoRec.kb_code,
         retryUrl: calls[2] && calls[2].url,
         retryCache: calls[2] && calls[2].cache,
         totalCalls: calls.length,
@@ -1790,9 +1820,11 @@ def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
     proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
     res = json.loads(proc.stdout)
     assert res["err1"] == "REGION_CODE_MISMATCH"
-    assert res["mapoKb"] == "1144000000"
+    assert res["mapoErr"] == "CORRUPT_SHARD_PAYLOAD"
     assert res["shardCachedAfterDelayedMapo"] is False
+    assert res["detailCachedAfterDelayedMapo"] is False
     assert res["nowonKb"] == "1135000000"
+    assert res["mapoKb"] == "1144000000"
     assert res["retryCache"] == "no-store" and "_r=" in res["retryUrl"]
     assert res["totalCalls"] == 3
 
@@ -1821,3 +1853,558 @@ def test_r7_p1_5_ranking_missing_required_fields_16_of_16_blocked(tmp_path):
                 if not ok and req_field in reason:
                     blocked += 1
     assert total == 64 and blocked == 64
+
+
+def test_r8_p0_1_active_region_apis_503_and_freeze_blocks_post_verify_tamper(tmp_path, monkeypatch):
+    """R8-P0-01: 활성 색인·상세 변조 시 /api/re/regions·details·region 모두 503 차단 + freeze 검증 후 변조 배포/해시발급 차단."""
+    from re_desk.db import atomic_write_json, detail_bucket
+    import webapp.app as app_mod
+    import freeze as freeze_mod
+
+    rc = app_mod.RC
+    src_dir = rc.active_release_dir()
+    kb = "1135000000"  # 노원구 (규제지역)
+    bk = detail_bucket(kb)
+    client = app_mod.app.test_client()
+
+    for rehash in (False, True):
+        rel = tmp_path / f"tamper_reg_{int(rehash)}"
+        shutil.copytree(src_dir, rel)
+        idx_p = rel / "regions_index.json"
+        idx_obj = json.loads(idx_p.read_text(encoding="utf-8"))
+        for it in idx_obj["items"]:
+            if it["kb_code"] == kb:
+                it["reg_status"] = "non_regulated"
+                it["speculative_zone"] = False
+                it["adjusted_zone"] = False
+                it["regulation"] = "비규제지역 (수도권 스트레스 DSR 3.0%p · 무주택 LTV 70%)"
+        atomic_write_json(idx_p, idx_obj)
+        sh_p = rel / "details" / f"{bk}.json"
+        sh_obj = json.loads(sh_p.read_text(encoding="utf-8"))
+        sh_obj[kb]["reg_status"] = "non_regulated"
+        sh_obj[kb]["speculative_zone"] = False
+        sh_obj[kb]["adjusted_zone"] = False
+        sh_obj[kb]["regulation"] = "비규제지역 (수도권 스트레스 DSR 3.0%p · 무주택 LTV 70%)"
+        atomic_write_json(sh_p, sh_obj)
+        if rehash:
+            _rehash_manifest(rel)
+
+        monkeypatch.setattr(rc, "active_release_dir", lambda _r=rel: _r)
+        assert client.get("/api/re/regions.json").status_code == 503
+        assert client.get(f"/api/re/details/{bk}.json").status_code == 503
+        assert client.get(f"/api/re/region/{kb}").status_code == 503
+        assert client.get("/api/re/snapshot.json").status_code == 503
+        assert client.get("/api/re/briefing.json").status_code == 503
+        r_rel = client.get("/api/re/release.json")
+        assert r_rel.status_code == 503 and r_rel.get_json() == {}
+        assert client.get("/re/").status_code == 503
+        assert client.get("/re/screener").status_code == 503
+
+    # freeze.py: load_verified_release_bundle 통과 직후 디스크의 regions_index.json을 변조해도 SystemExit 차단!
+    data_tmp = tmp_path / "freeze_tamper_data"
+    rel_tmp = data_tmp / "releases" / "run_0011"
+    lat_tmp = data_tmp / "latest"
+    shutil.copytree(src_dir, rel_tmp)
+    shutil.copytree(src_dir, lat_tmp)
+    man_orig = json.loads((rel_tmp / "release.json").read_text(encoding="utf-8"))
+    (data_tmp / "current_release.json").write_text(
+        json.dumps({
+            "run_id": man_orig["run_id"],
+            "as_of_date": man_orig["as_of_date"],
+            "release_tag": man_orig["release_tag"],
+            "release_dir": "releases/run_0011",
+        }),
+        encoding="utf-8",
+    )
+    orig_loader = freeze_mod.RC.load_verified_release_bundle
+    tampered = {"done": False}
+
+    def _loader_then_tamper(rel_dir=None, **kw):
+        bun, err = orig_loader(rel_dir=rel_dir, **kw)
+        if bun is not None and not tampered["done"]:
+            tampered["done"] = True
+            p = rel_tmp / "regions_index.json"
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            for it in obj["items"]:
+                if it["kb_code"] == kb:
+                    it["reg_status"] = "non_regulated"
+            atomic_write_json(p, obj)
+        return bun, err
+
+    dist_tmp = tmp_path / "dist_t"
+    stage_tmp = tmp_path / "stage_t"
+    monkeypatch.setattr(freeze_mod.RC, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(freeze_mod.RC, "RELEASES_DIR", data_tmp / "releases")
+    monkeypatch.setattr(freeze_mod.RC, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(freeze_mod.RC, "active_release_dir", lambda: rel_tmp)
+    monkeypatch.setattr(freeze_mod.RC, "load_verified_release_bundle", _loader_then_tamper)
+    monkeypatch.setattr(freeze_mod, "DIST", dist_tmp)
+    monkeypatch.setattr(freeze_mod, "STAGING", stage_tmp)
+    with pytest.raises(SystemExit, match="변조"):
+        freeze_mod.build_dist()
+    assert not dist_tmp.exists()
+
+
+def test_r8_p1_1_toheoje_independent_48_cases_blocked(tmp_path):
+    """R8-P1-01: 토허제 특례 문구 6개 지역 간 상호교환(15건) + 일반 규제지역 33곳 오적용(33건) = 48/48 전건 차단."""
+    import copy
+    from re_desk.db import atomic_write_json, detail_bucket
+
+    src_dir = RC.active_release_dir()
+    base = tmp_path / "toheo48"
+    shutil.copytree(src_dir, base)
+    orig_idx = json.loads((base / "regions_index.json").read_text(encoding="utf-8"))
+    orig_shards = {
+        f"{i:02d}": json.loads((base / "details" / f"{i:02d}.json").read_text(encoding="utf-8"))
+        for i in range(16)
+    }
+
+    toheo_codes = sorted(re_cfg.OFFICIAL_TOHEOJE_2026_12_NOTES.keys())
+    other_reg_codes = sorted(re_cfg.OFFICIAL_REGULATED_2026_12_CODES - set(toheo_codes))
+    assert len(toheo_codes) == 6 and len(other_reg_codes) == 33
+
+    blocked = 0
+    total = 0
+
+    def _apply_and_check(mutations: dict[str, str]) -> bool:
+        idx_mut = copy.deepcopy(orig_idx)
+        touched_bkts: set[str] = set()
+        for it in idx_mut["items"]:
+            kb = it["kb_code"]
+            if kb in mutations:
+                note = mutations[kb]
+                it["toheoje_note"] = note
+                it["regulation"] = f"투기과열·조정대상지역 ({note})"
+                touched_bkts.add(detail_bucket(kb))
+        atomic_write_json(base / "regions_index.json", idx_mut)
+        for bk in touched_bkts:
+            sh_mut = copy.deepcopy(orig_shards[bk])
+            for kb, note in mutations.items():
+                if detail_bucket(kb) == bk:
+                    sh_mut[kb]["toheoje_note"] = note
+                    sh_mut[kb]["regulation"] = f"투기과열·조정대상지역 ({note})"
+            atomic_write_json(base / "details" / f"{bk}.json", sh_mut)
+        ok, reason = RC.verify_release_logical_integrity(base, check_pointer=False)
+        # 원복
+        for bk in touched_bkts:
+            atomic_write_json(base / "details" / f"{bk}.json", orig_shards[bk])
+        return (not ok) and ("toheoje_policy_mismatch" in reason)
+
+    # 1) 6개 토허제 지역 간 상호 교환 (6C2 = 15건)
+    for i in range(len(toheo_codes)):
+        for j in range(i + 1, len(toheo_codes)):
+            a, b = toheo_codes[i], toheo_codes[j]
+            total += 1
+            if _apply_and_check({
+                a: re_cfg.OFFICIAL_TOHEOJE_2026_12_NOTES[b],
+                b: re_cfg.OFFICIAL_TOHEOJE_2026_12_NOTES[a],
+            }):
+                blocked += 1
+
+    # 2) 일반 규제지역 33곳에 여의도동 특례 문구 오적용 (33건)
+    yeouido_note = re_cfg.OFFICIAL_TOHEOJE_2026_12_NOTES["1156000000"]
+    for kb in other_reg_codes:
+        total += 1
+        if _apply_and_check({kb: yeouido_note}):
+            blocked += 1
+
+    assert total == 48 and blocked == 48
+
+
+def test_r8_p1_2_briefing_date_mismatch_and_pointer_stat_error_fail_closed(tmp_path, monkeypatch):
+    """R8-P1-02: 활성 briefing.json as_of_date만 미래(22일) 변조 시 & 포인터 stat PermissionError 시 3경로 모두 404·빈 아카이브(500 0건)."""
+    import re_desk.db as rdb
+    import webapp.app as app_mod
+
+    rc = app_mod.RC
+    data_tmp = tmp_path / "re_r8_p1_2"
+    rel_tmp = data_tmp / "releases"
+    lat_tmp = data_tmp / "latest"
+    com_tmp = data_tmp / "comics"
+    rel_tmp.mkdir(parents=True)
+    (com_tmp / "2026-12-21").mkdir(parents=True)
+    (com_tmp / "2026-12-21" / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_tmp.mkdir(parents=True, exist_ok=True))
+    monkeypatch.setattr(rc, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rc, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rc, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rc, "COMICS_DIR", com_tmp)
+    monkeypatch.setattr(app_mod, "RE_COMICS_DIR", com_tmp)
+
+    rdb.promote_release(
+        run_id=1,
+        as_of_date="2026-12-21",
+        release_tag="re_run_0001_20261221",
+        snapshot={"meta": {"run_id": 1, "release_tag": "re_run_0001_20261221", "as_of_date": "2026-12-21"}},
+        regions_payload={"run_id": 1, "release_tag": "re_run_0001_20261221", "items": []},
+        region_details={},
+        briefing={"as_of_date": "2026-12-21", "headline": "DAY21", "stories": [], "comic": {"date": "2026-12-21"}},
+        validator=lambda _d: (True, "ok"),
+    )
+    # 22일 파일 배치
+    d22 = com_tmp / "2026-12-22"
+    d22.mkdir(parents=True)
+    (d22 / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9DAY22")
+    (d22 / "briefing_2026-12-22.json").write_text(
+        json.dumps({"as_of_date": "2026-12-22", "headline": "DAY22_SENTINEL", "stories": [], "comic": {"date": "2026-12-22"}}),
+        encoding="utf-8",
+    )
+
+    client = app_mod.app.test_client()
+    # 1) 포인터·매니페스트는 21일 유지, 활성 briefing.json as_of_date만 22일로 변조 → 3경로 모두 404 + 빈 아카이브!
+    act_b = rel_tmp / "run_0001" / "briefing.json"
+    orig_b_bytes = act_b.read_bytes()
+    act_b.write_text(json.dumps({"as_of_date": "2026-12-22", "headline": "TAMPERED", "stories": []}), encoding="utf-8")
+    assert client.get("/api/re/briefing/2026-12-22.json").status_code == 404
+    assert client.get("/re/comic/2026-12-22/").status_code == 404
+    assert client.get("/re/comics/2026-12-22/sheet.jpg").status_code == 404
+    assert rc.list_comic_archive() == []
+    act_b.write_bytes(orig_b_bytes)
+
+    # 2) current_release.json stat()에 PermissionError 주입 → 500이 아니라 3경로 모두 404 + 빈 아카이브!
+    orig_stat = Path.stat
+
+    def _deny_ptr_stat(self, *a, **kw):
+        if self.name == "current_release.json":
+            raise PermissionError("stat blocked")
+        return orig_stat(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "stat", _deny_ptr_stat)
+    assert client.get("/api/re/briefing/2026-12-22.json").status_code == 404
+    assert client.get("/re/comic/2026-12-22/").status_code == 404
+    assert client.get("/re/comics/2026-12-22/sheet.jpg").status_code == 404
+    assert rc.list_comic_archive() == []
+
+
+def test_r8_p1_3_shared_publish_lock_blocks_concurrent_promote_during_dist_swap(tmp_path, monkeypatch):
+    """R8-P1-03: 기존 DIST 백업 직후·STAGING rename 직전 별도 스레드 promote_release() 경합 시 잠금 차단(데드락·세대 불일치 0건)."""
+    import threading
+    import re_desk.db as rdb
+    import freeze as freeze_mod
+
+    src_dir = RC.active_release_dir()
+    data_tmp = tmp_path / "re_lock"
+    rel_root = data_tmp / "releases"
+    lat_dir = data_tmp / "latest"
+    com_dir = data_tmp / "comics"
+    man0 = json.loads((src_dir / "release.json").read_text(encoding="utf-8"))
+    rid0 = man0["run_id"]
+    shutil.copytree(src_dir, rel_root / f"run_{rid0:04d}")
+    shutil.copytree(src_dir, lat_dir)
+    shutil.copytree(freeze_mod.RE_COMICS_DIR, com_dir)
+    (data_tmp / "current_release.json").write_text(
+        json.dumps({
+            "run_id": rid0,
+            "as_of_date": man0["as_of_date"],
+            "release_tag": man0["release_tag"],
+            "release_dir": f"releases/run_{rid0:04d}",
+        }),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_root)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_dir)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_root.mkdir(parents=True, exist_ok=True))
+    monkeypatch.setattr(freeze_mod.RC, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(freeze_mod.RC, "RELEASES_DIR", rel_root)
+    monkeypatch.setattr(freeze_mod.RC, "LATEST_DIR", lat_dir)
+    monkeypatch.setattr(freeze_mod.RC, "COMICS_DIR", com_dir)
+    monkeypatch.setattr(freeze_mod, "RE_COMICS_DIR", com_dir)
+    monkeypatch.setattr(freeze_mod.A, "RE_COMICS_DIR", com_dir)
+
+    dist_tmp = tmp_path / "dist_lock"
+    dist_tmp.mkdir()
+    (dist_tmp / "old.txt").write_text("old", encoding="utf-8")
+    stage_tmp = tmp_path / "stage_lock"
+    monkeypatch.setattr(freeze_mod, "DIST", dist_tmp)
+    monkeypatch.setattr(freeze_mod, "STAGING", stage_tmp)
+
+    thread_errors: list[str] = []
+    orig_rename = Path.rename
+    hooked = {"count": 0}
+
+    def _try_concurrent_promote():
+        try:
+            rdb.promote_release(
+                run_id=rid0 + 1,
+                as_of_date=man0["as_of_date"],
+                release_tag=f"re_run_{rid0 + 1:04d}_{man0['as_of_date'].replace('-', '')}",
+                snapshot={"meta": {"run_id": rid0 + 1}},
+                regions_payload={"run_id": rid0 + 1, "items": []},
+                region_details={},
+                briefing={"as_of_date": man0["as_of_date"]},
+                validator=lambda _d: (True, "ok"),
+            )
+            thread_errors.append("UNEXPECTED_PROMOTE_SUCCESS")
+        except BlockingIOError:
+            thread_errors.append("BLOCKED_OK")
+        except Exception as exc:
+            thread_errors.append(f"OTHER:{type(exc).__name__}:{exc}")
+
+    def _rename_with_race(self, target):
+        res = orig_rename(self, target)
+        # 기존 DIST 백업 직후 & STAGING→DIST 교체 직전 각각 별도 스레드 승격 시도!
+        if self == dist_tmp or self == stage_tmp:
+            hooked["count"] += 1
+            t = threading.Thread(target=_try_concurrent_promote)
+            t.start()
+            t.join(timeout=5.0)
+            assert not t.is_alive(), "Deadlock detected in concurrent promote!"
+        return res
+
+    monkeypatch.setattr(Path, "rename", _rename_with_race)
+    freeze_mod.build_dist()
+    assert hooked["count"] >= 2
+    assert thread_errors == ["BLOCKED_OK"] * hooked["count"]
+    # DIST·포인터·latest 모두 동일 세대(rid0) 유지!
+    assert json.loads((dist_tmp / "api" / "re" / "release.json").read_text(encoding="utf-8"))["run_id"] == rid0
+    assert json.loads((data_tmp / "current_release.json").read_text(encoding="utf-8"))["run_id"] == rid0
+    assert json.loads((lat_dir / "release.json").read_text(encoding="utf-8"))["run_id"] == rid0
+
+
+def test_r8_p1_4_git_manifest_comic_checksums_blocks_clean_ci_tamper_and_missing(tmp_path, monkeypatch):
+    """R8-P1-04: ready_for_codex·동기화 파일이 없는 클린 CI에서도 Git 추적 release.json[comic_checksums]로 시트 변조·누락 차단."""
+    import freeze as freeze_mod
+
+    src_dir = RC.active_release_dir()
+    man = json.loads((src_dir / "release.json").read_text(encoding="utf-8"))
+    dt = man["as_of_date"]
+    assert isinstance(man.get("comic_checksums"), dict) and dt in man["comic_checksums"]
+
+    # 클린 CI 복제: ready_for_codex.json과 *_6cut_comic.jpg 전부 제거!
+    def _mk_clean_comics(tag: str) -> Path:
+        c = tmp_path / f"clean_ci_{tag}"
+        (c / dt).mkdir(parents=True)
+        shutil.copy2(freeze_mod.RE_COMICS_DIR / dt / "sheet.jpg", c / dt / "sheet.jpg")
+        return c
+
+    # 1) 동일 mtime·크기 1바이트 변조 (ready/동기화 만화 부재) → SystemExit 차단!
+    c_tamper = _mk_clean_comics("tamper")
+    sp = c_tamper / dt / "sheet.jpg"
+    raw = bytearray(sp.read_bytes())
+    orig_st = sp.stat()
+    raw[-1] ^= 0xFF
+    sp.write_bytes(bytes(raw))
+    os.utime(sp, (orig_st.st_atime, orig_st.st_mtime))
+    monkeypatch.setattr(freeze_mod, "RE_COMICS_DIR", c_tamper)
+    monkeypatch.setattr(freeze_mod.RC, "COMICS_DIR", c_tamper)
+    monkeypatch.setattr(freeze_mod.A, "RE_COMICS_DIR", c_tamper)
+    monkeypatch.setattr(freeze_mod, "DIST", tmp_path / "d1")
+    monkeypatch.setattr(freeze_mod, "STAGING", tmp_path / "s1")
+    with pytest.raises(SystemExit, match="해시"):
+        freeze_mod.build_dist()
+
+    # 2) 최초 스냅샷 직전 sheet.jpg 누락 → SystemExit 차단!
+    c_miss = _mk_clean_comics("missing")
+    (c_miss / dt / "sheet.jpg").unlink()
+    monkeypatch.setattr(freeze_mod, "RE_COMICS_DIR", c_miss)
+    monkeypatch.setattr(freeze_mod.RC, "COMICS_DIR", c_miss)
+    monkeypatch.setattr(freeze_mod.A, "RE_COMICS_DIR", c_miss)
+    monkeypatch.setattr(freeze_mod, "DIST", tmp_path / "d2")
+    monkeypatch.setattr(freeze_mod, "STAGING", tmp_path / "s2")
+    with pytest.raises(SystemExit, match="누락"):
+        freeze_mod.build_dist()
+
+
+def test_r8_p1_5_node_detail_cache_epoch_and_http_json_error_first_retry():
+    """R8-P1-05: 지연 마포구(18.6억) 복구 전·후 양쪽 도착순서에서 detailCache 오염 0건 + HTTP 404/503/JSON 구문오류 첫 재시도 즉시 복구."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+
+    js_probe = r"""
+    const fs = require("fs");
+    const path = require("path");
+    const mapSrc = fs.readFileSync(path.join(process.cwd(), "webapp/static/js/re_map.js"), "utf8");
+    const mParseRid = mapSrc.match(/function parseStrictRunId\([\s\S]*?\n  \}/)[0];
+    const mLoadIdx = mapSrc.match(/async function loadRegionsIndex\([\s\S]*?\n  \}/)[0];
+    const mLoadDet = mapSrc.match(/async function loadRegionDetail\([\s\S]*?\n  \}/)[0];
+
+    const mkState = () => ({
+      releaseTag: "re_run_0012_20261221", runId: 12,
+      shardCache: {}, detailCache: {},
+      regionsList: [
+        { kb_code: "1135000000", detail_bucket: "01" },
+        { kb_code: "1144000000", detail_bucket: "01" },
+      ],
+      regionsByCode: {
+        "1135000000": { kb_code: "1135000000", detail_bucket: "01" },
+        "1144000000": { kb_code: "1144000000", detail_bucket: "01" },
+      },
+      regionsReady: true, regionsError: false,
+    });
+    const fakeDoc = { body: { getAttribute: (k) => (k === "data-static-build" ? "1" : "") } };
+    const fakeWin = { dispatchEvent: () => {}, CustomEvent: function(){} };
+    const mkFn = (st, f) => new Function(
+      "state", "fetch", "document", "window", "md5Bucket16", "rebuildRegulationLayer", "repaintChoropleth",
+      mParseRid + "\n" + mLoadIdx + "\n" + mLoadDet + "\nreturn { loadRegionDetail };"
+    )(st, f, fakeDoc, fakeWin, () => "01", () => {}, () => {});
+
+    const poisoned186 = {
+      "1135000000": { kb_code: "4146100000", detail_bucket: "01", release_tag: "re_run_0012_20261221", run_id: 12, name: "용인시 처인구" },
+      "1144000000": { kb_code: "1144000000", detail_bucket: "01", release_tag: "re_run_0012_20261221", run_id: 12, name: "마포구", sale_eok: 18.6 },
+    };
+    const clean176 = {
+      "1135000000": { kb_code: "1135000000", detail_bucket: "01", release_tag: "re_run_0012_20261221", run_id: 12, name: "노원구", sale_eok: 9.27 },
+      "1144000000": { kb_code: "1144000000", detail_bucket: "01", release_tag: "re_run_0012_20261221", run_id: 12, name: "마포구", sale_eok: 17.6 },
+    };
+
+    (async () => {
+      // Case 1: 지연 마포구(18.6억)가 정상 복구 '전'에 도착 → 오염 차단, 복구 후 17.6억!
+      const st1 = mkState();
+      let rel1, c1 = 0;
+      const g1 = new Promise((r) => { rel1 = r; });
+      const { loadRegionDetail: l1 } = mkFn(st1, async () => {
+        c1++;
+        if (c1 === 1) return { ok: true, json: async () => JSON.parse(JSON.stringify(poisoned186)) };
+        if (c1 === 2) { await g1; return { ok: true, json: async () => JSON.parse(JSON.stringify(poisoned186)) }; }
+        return { ok: true, json: async () => JSON.parse(JSON.stringify(clean176)) };
+      });
+      const pN1 = l1("1135000000", null, false);
+      const pM1 = l1("1144000000", null, false);
+      try { await pN1; } catch (_) {}
+      rel1();
+      try { await pM1; } catch (_) {}
+      await l1("1135000000", null, false);
+      const mapoBeforeRec = await l1("1144000000", null, false);
+
+      // Case 2: 지연 마포구(18.6억)가 정상 복구 '후'에 도착 → detailCache 17.6억 보존!
+      const st2 = mkState();
+      let rel2, c2 = 0;
+      const g2 = new Promise((r) => { rel2 = r; });
+      const { loadRegionDetail: l2 } = mkFn(st2, async () => {
+        c2++;
+        if (c2 === 1) return { ok: true, json: async () => JSON.parse(JSON.stringify(poisoned186)) };
+        if (c2 === 2) { await g2; return { ok: true, json: async () => JSON.parse(JSON.stringify(poisoned186)) }; }
+        return { ok: true, json: async () => JSON.parse(JSON.stringify(clean176)) };
+      });
+      const pN2 = l2("1135000000", null, false);
+      const pM2 = l2("1144000000", null, false);
+      try { await pN2; } catch (_) {}
+      await l2("1135000000", null, false); // 정상 복구 완료!
+      rel2();
+      let mapoDelayedAfter = null;
+      try { mapoDelayedAfter = await pM2; } catch (_) {}
+      const mapoAfterRec = await l2("1144000000", null, false);
+
+      // Case 3: 캐시 가능한 HTTP 404, 503, JSON 구문 오류 → 첫 재시도에 cache:'no-store' + _r= 강제되어 즉시 복구!
+      const errResults = {};
+      for (const mode of ["http404", "http503", "badJson"]) {
+        const stE = mkState();
+        const httpCache = new Map();
+        const log = [];
+        let originFixed = false;
+        const { loadRegionDetail: lE } = mkFn(stE, async (url, opts) => {
+          const cacheMode = (opts && opts.cache) || "default";
+          log.push({ url, cache: cacheMode });
+          if (cacheMode !== "no-store" && httpCache.has(url)) return httpCache.get(url);
+          let resp;
+          if (!originFixed) {
+            if (mode === "http404") resp = { ok: false, status: 404, json: async () => ({}) };
+            else if (mode === "http503") resp = { ok: false, status: 503, json: async () => ({}) };
+            else resp = { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected end of JSON"); } };
+            httpCache.set(url, resp);
+          } else {
+            resp = { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(clean176)) };
+          }
+          return resp;
+        });
+        let firstErr = "";
+        try { await lE("1135000000", null, false); } catch (e) { firstErr = e.message; }
+        originFixed = true;
+        const rec = await lE("1135000000", null, false);
+        errResults[mode] = {
+          firstErr,
+          recoveredPrice: rec && rec.sale_eok,
+          retryCache: log[1] && log[1].cache,
+          retryHasBust: Boolean(log[1] && log[1].url.includes("_r=")),
+        };
+      }
+
+      console.log(JSON.stringify({
+        case1Price: mapoBeforeRec && mapoBeforeRec.sale_eok,
+        case1Cache: st1.detailCache["1144000000"] && st1.detailCache["1144000000"].sale_eok,
+        case2DelayedPrice: mapoDelayedAfter && mapoDelayedAfter.sale_eok,
+        case2Price: mapoAfterRec && mapoAfterRec.sale_eok,
+        case2Cache: st2.detailCache["1144000000"] && st2.detailCache["1144000000"].sale_eok,
+        errResults,
+      }));
+    })();
+    """
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout)
+    assert res["case1Price"] == 17.6 and res["case1Cache"] == 17.6
+    assert res["case2DelayedPrice"] == 17.6 and res["case2Price"] == 17.6 and res["case2Cache"] == 17.6
+    for mode in ("http404", "http503", "badJson"):
+        r = res["errResults"][mode]
+        assert r["firstErr"] != ""
+        assert r["recoveredPrice"] == 9.27
+        assert r["retryCache"] == "no-store" and r["retryHasBust"] is True
+
+
+def test_r8_p1_6_ranking_bool_vs_int_48_cases_blocked(tmp_path):
+    """R8-P1-06: 순위표 speculative_zone(16)·adjusted_zone(16)·dd_2y_pct(16)의 bool↔int/float 혼동 48/48 전건 차단."""
+    import copy
+    from re_desk.db import atomic_write_json, detail_bucket
+
+    src_dir = RC.active_release_dir()
+    base = tmp_path / "rank_types48"
+    shutil.copytree(src_dir, base)
+    orig_snap = json.loads((base / "snapshot.json").read_text(encoding="utf-8"))
+    orig_idx = json.loads((base / "regions_index.json").read_text(encoding="utf-8"))
+
+    # dd_2y_pct=0.0 케이스를 Python False==0.0 함정이 실제로 발동하도록 16개 대상 지역에 0.0 설정(top_pullback 정렬 영향 없는 상태에서 테스트!)
+    blocked = 0
+    total = 0
+    for list_key in ("top_gainers_seoul", "top_gainers_gg"):
+        for idx in range(len(orig_snap[list_key])):
+            # 1) speculative_zone: True -> 1
+            total += 1
+            mut = copy.deepcopy(orig_snap)
+            mut[list_key][idx]["speculative_zone"] = int(mut[list_key][idx]["speculative_zone"])
+            atomic_write_json(base / "snapshot.json", mut)
+            ok, _ = RC.verify_release_logical_integrity(base, check_pointer=False)
+            if not ok:
+                blocked += 1
+
+            # 2) adjusted_zone: True -> 1
+            total += 1
+            mut = copy.deepcopy(orig_snap)
+            mut[list_key][idx]["adjusted_zone"] = int(mut[list_key][idx]["adjusted_zone"])
+            atomic_write_json(base / "snapshot.json", mut)
+            ok, _ = RC.verify_release_logical_integrity(base, check_pointer=False)
+            if not ok:
+                blocked += 1
+
+            # 3) dd_2y_pct: 0.0 -> False (색인·샤드의 기준값이 0.0일 때에도 False는 반드시 차단!)
+            total += 1
+            kb = orig_snap[list_key][idx]["kb_code"]
+            bk = detail_bucket(kb)
+            idx_m = copy.deepcopy(orig_idx)
+            for it in idx_m["items"]:
+                if it["kb_code"] == kb:
+                    it["dd_2y_pct"] = 0.0
+            atomic_write_json(base / "regions_index.json", idx_m)
+            sh_p = base / "details" / f"{bk}.json"
+            sh_orig = json.loads(sh_p.read_text(encoding="utf-8"))
+            sh_m = copy.deepcopy(sh_orig)
+            sh_m[kb]["dd_2y_pct"] = 0.0
+            atomic_write_json(sh_p, sh_m)
+            mut = copy.deepcopy(orig_snap)
+            mut[list_key][idx]["dd_2y_pct"] = False
+            atomic_write_json(base / "snapshot.json", mut)
+            ok, _ = RC.verify_release_logical_integrity(base, check_pointer=False)
+            if not ok:
+                blocked += 1
+            # 원복
+            atomic_write_json(base / "regions_index.json", orig_idx)
+            atomic_write_json(sh_p, sh_orig)
+
+    assert total == 48 and blocked == 48

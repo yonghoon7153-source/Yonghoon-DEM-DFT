@@ -17,7 +17,16 @@ from typing import Any
 from re_desk.catalog import REGION_CATALOG, REGULATION_POLICY_META
 from re_desk.collector import fetch_kb_monthly_avg_prices, fetch_kb_weekly_index, fetch_korean_rates
 from re_desk.config import COMICS_DIR, GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, POLICY_RULES, ensure_dirs
-from re_desk.db import allocate_run_id, atomic_write_json, connect, detail_bucket, pipeline_lock, promote_release, sha256_file
+from re_desk.db import (
+    _collect_confirmed_comic_checksums,
+    allocate_run_id,
+    atomic_write_json,
+    connect,
+    detail_bucket,
+    pipeline_lock,
+    promote_release,
+    sha256_file,
+)
 from re_desk.news_youtube import (
     build_default_stories,
     fetch_re_news,
@@ -762,6 +771,11 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
                         raise RuntimeError(
                             f"공개 시트({sheet_p.name})와 동기화 만화({alt_comic_p.name}) SHA-256 불일치 — 승격 중단"
                         )
+                    man_c = (_manifest.get("comic_checksums") or {}).get(as_of_date)
+                    if not isinstance(man_c, dict) or man_c.get("sha256") != sheet_hash:
+                        raise RuntimeError(
+                            f"승격 중 만화 시트({sheet_p.name}) 해시 변경 감지 — 매니페스트 불일치로 승격 중단"
+                        )
                     b_hash = atomic_write_json(day_brief_p, briefing)
                     if has_ready:
                         ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
@@ -801,6 +815,7 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
             briefing=briefing,
             validator=lambda d: verify_release_logical_integrity(d, check_pointer=False),
             post_promote_sync=_sync_day_archive_and_ready,
+            comic_checksums=_collect_confirmed_comic_checksums(as_of_date, comics_dir=COMICS_DIR),
         )
     except Exception:
         _mark_run_failed()

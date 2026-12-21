@@ -879,6 +879,7 @@
       if (cacheBust || nextTag !== state.releaseTag || nextRunId !== state.runId) {
         state.shardCache = {};
         state.detailCache = {};
+        state.detailCacheMeta = {};
       }
       state.releaseTag = nextTag;
       state.runId = nextRunId;
@@ -894,6 +895,7 @@
       state.runId = null;
       state.shardCache = {};
       state.detailCache = {};
+      state.detailCacheMeta = {};
       state.searchEntriesFromApi = [];
       state.regionsList = [];
       state.regionsByCode = {};
@@ -904,91 +906,159 @@
   }
 
   async function loadRegionDetail(kbCode, signal, _retried) {
-    if (!_retried && state.detailCache[kbCode]) return state.detailCache[kbCode];
     const isStatic = document.body.getAttribute("data-static-build") === "1";
     const regMeta = state.regionsByCode[kbCode];
     const expectedBucket = (regMeta && typeof regMeta.detail_bucket === "string" && regMeta.detail_bucket) || md5Bucket16(kbCode);
     const shardEpochs = state.shardEpoch || (state.shardEpoch = {});
     const shardBusts = state.shardBust || (state.shardBust = {});
-    const fetchEpoch = shardEpochs[expectedBucket] || 0;
-    const isValidShardEntry = (keyCode, entry) => {
+    const detailMetaMap = state.detailCacheMeta || (state.detailCacheMeta = {});
+    const getBucketForCode = (code) => {
+      const m = state.regionsByCode && state.regionsByCode[code];
+      if (m && typeof m.detail_bucket === "string" && m.detail_bucket) return m.detail_bucket;
+      const dm = detailMetaMap[code];
+      if (dm && typeof dm.bucket === "string" && dm.bucket) return dm.bucket;
+      return md5Bucket16(code);
+    };
+    const isValidShardEntry = (keyCode, entry, bucketCheck, tagCheck, runIdCheck) => {
       if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
       const eKb = typeof entry.kb_code === "string" ? entry.kb_code.trim() : "";
       const eBkt = typeof entry.detail_bucket === "string" ? entry.detail_bucket.trim() : "";
       const eTag = typeof entry.release_tag === "string" ? entry.release_tag.trim() : "";
       const eRid = parseStrictRunId(entry.run_id);
+      const wantTag = tagCheck != null ? tagCheck : state.releaseTag;
+      const wantRid = runIdCheck != null ? runIdCheck : state.runId;
+      const wantBkt = bucketCheck != null ? bucketCheck : expectedBucket;
       return (
         eKb === String(keyCode) &&
-        eBkt === String(expectedBucket) &&
-        Boolean(state.releaseTag) &&
-        state.runId != null &&
-        eTag === String(state.releaseTag) &&
-        eRid === Number(state.runId)
+        eBkt === String(wantBkt) &&
+        Boolean(wantTag) &&
+        wantRid != null &&
+        eTag === String(wantTag) &&
+        eRid === Number(wantRid)
       );
     };
-    const invalidateBucket = () => {
-      delete state.shardCache[expectedBucket];
-      shardEpochs[expectedBucket] = (shardEpochs[expectedBucket] || 0) + 1;
-      shardBusts[expectedBucket] = Date.now();
+    const invalidateBucket = (bktToClear) => {
+      const targetBkt = bktToClear || expectedBucket;
+      delete state.shardCache[targetBkt];
+      // R8-P1-05: 버킷 오염·HTTP/JSON 오류 시 동일 버킷의 모든 detailCache 항목도 함께 무효화!
+      if (state.detailCache && typeof state.detailCache === "object") {
+        Object.keys(state.detailCache).forEach((k) => {
+          if (getBucketForCode(k) === targetBkt) {
+            delete state.detailCache[k];
+            delete detailMetaMap[k];
+          }
+        });
+      }
+      shardEpochs[targetBkt] = (shardEpochs[targetBkt] || 0) + 1;
+      shardBusts[targetBkt] = Date.now();
     };
+    const storeDetailCache = (code, entry, bkt, epochVal, tagVal, runIdVal) => {
+      state.detailCache[code] = entry;
+      detailMetaMap[code] = { bucket: bkt, epoch: epochVal, releaseTag: tagVal, runId: runIdVal };
+    };
+
+    // R8-P1-05: detailCache 히트 시 세대(releaseTag·runId)·에포크·버킷 무효화 여부 전수 검증!
+    if (!_retried && state.detailCache && state.detailCache[kbCode]) {
+      const cached = state.detailCache[kbCode];
+      const cMeta = detailMetaMap[kbCode];
+      const curEpoch = shardEpochs[expectedBucket] || 0;
+      const cacheOk =
+        !shardBusts[expectedBucket] &&
+        cMeta &&
+        cMeta.bucket === expectedBucket &&
+        cMeta.epoch === curEpoch &&
+        cMeta.releaseTag === state.releaseTag &&
+        cMeta.runId === state.runId &&
+        isValidShardEntry(kbCode, cached, expectedBucket, state.releaseTag, state.runId);
+      if (cacheOk) return cached;
+      delete state.detailCache[kbCode];
+      delete detailMetaMap[kbCode];
+    }
+
     let detail = null;
+    let fetchEpoch = shardEpochs[expectedBucket] || 0;
+    let reqTag = state.releaseTag;
+    let reqRunId = state.runId;
+    let fromDynamic = false;
     if (!isStatic) {
       try {
         const dynOpts = shardBusts[expectedBucket] ? { signal, cache: "no-store" } : { signal };
         const dynUrl = shardBusts[expectedBucket]
-          ? `/api/re/region/${encodeURIComponent(kbCode)}?_r=${Date.now()}`
+          ? `/api/re/region/${encodeURIComponent(kbCode)}?_r=${Date.now()}_${fetchEpoch}`
           : `/api/re/region/${encodeURIComponent(kbCode)}`;
         const r = await fetch(dynUrl, dynOpts);
-        if (r.ok) detail = await r.json();
+        if (r.ok) {
+          detail = await r.json();
+          fromDynamic = true;
+        } else {
+          invalidateBucket(expectedBucket);
+        }
       } catch (err) {
         if (err && err.name === "AbortError") throw err;
+        invalidateBucket(expectedBucket);
       }
     }
     let fetchedShard = null;
     if (!detail) {
-      // P0-01 + R2-P1-05 (R6/R7): 샤드 전체 항목 전수 검증 + 에포크 일치 시에만 캐시 저장(지연 응답 재오염·HTTP 캐시 재사용 0건!)
+      // P0-01 + R2-P1-05 + R8-P1-05: 샤드 전체 전수 검증 + HTTP 404/503·JSON 구문 오류 시 즉시 무효화 + 에포크 일치 시에만 캐시!
       const bkt = expectedBucket;
-      let shardObj = state.shardCache[bkt];
+      let shardObj = !shardBusts[bkt] ? state.shardCache[bkt] : null;
       if (!shardObj) {
+        fetchEpoch = shardEpochs[bkt] || 0;
+        reqTag = state.releaseTag;
+        reqRunId = state.runId;
         const params = [];
         if (state.releaseTag) params.push(`v=${encodeURIComponent(state.releaseTag)}`);
         const needBust = Boolean(_retried || shardBusts[bkt]);
-        if (needBust) params.push(`_r=${Date.now()}_${shardEpochs[bkt] || 0}`);
+        if (needBust) params.push(`_r=${Date.now()}_${fetchEpoch}`);
         const q = params.length ? `?${params.join("&")}` : "";
         const fetchOpts = needBust ? { signal, cache: "no-store" } : { signal };
-        const r = await fetch(`/api/re/details/${bkt}.json${q}`, fetchOpts);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        shardObj = await r.json();
-        fetchedShard = shardObj;
+        try {
+          const r = await fetch(`/api/re/details/${bkt}.json${q}`, fetchOpts);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          shardObj = await r.json();
+          if (!shardObj || typeof shardObj !== "object" || Array.isArray(shardObj)) {
+            throw new Error("INVALID_SHARD_JSON");
+          }
+          fetchedShard = shardObj;
+        } catch (err) {
+          if (err && err.name === "AbortError") throw err;
+          if ((shardEpochs[bkt] || 0) === fetchEpoch) {
+            invalidateBucket(bkt);
+          } else {
+            shardBusts[bkt] = Date.now();
+          }
+          throw err;
+        }
       }
       detail = shardObj && typeof shardObj === "object" && !Array.isArray(shardObj) ? shardObj[kbCode] : null;
       if (!detail) {
-        invalidateBucket();
+        if ((shardEpochs[bkt] || 0) === fetchEpoch) invalidateBucket(bkt);
+        throw new Error("MISSING_REGION_DETAIL");
       }
     }
     if (detail) {
-      // R2-P1-05 (R5/R6/R7): 상세 응답의 객체 타입·요청 지역코드(kb_code)·버킷 일치 필수 검증 (실패 시 에포크 증가 + HTTP 캐시 무효화!)
       if (typeof detail !== "object" || Array.isArray(detail)) {
-        invalidateBucket();
+        if ((shardEpochs[expectedBucket] || 0) === fetchEpoch) invalidateBucket(expectedBucket);
         throw new Error("INVALID_DETAIL_PAYLOAD");
       }
       const detKb = typeof detail.kb_code === "string" ? detail.kb_code.trim() : "";
       const detBucket = typeof detail.detail_bucket === "string" ? detail.detail_bucket.trim() : "";
       if (detKb !== String(kbCode) || detBucket !== String(expectedBucket)) {
-        invalidateBucket();
+        if ((shardEpochs[expectedBucket] || 0) === fetchEpoch) invalidateBucket(expectedBucket);
         throw new Error("REGION_CODE_MISMATCH");
       }
-      // R2-P1-05 (R4/R5/R6/R7): 색인·상세 양쪽의 필수 세대 정보 누락·비정상 타입·불일치 전건 차단!
       const detTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
       const detRunId = parseStrictRunId(detail.run_id);
       const missingGen = !state.releaseTag || state.runId == null || !detTag || detRunId == null;
       const tagMismatch = Boolean(state.releaseTag && detTag && detTag !== String(state.releaseTag));
       const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);
       if (missingGen || tagMismatch || runMismatch) {
-        invalidateBucket();
+        invalidateBucket(expectedBucket);
         if (!_retried) {
           state.shardCache = {};
           state.detailCache = {};
+          state.detailCacheMeta = {};
           const reloaded = await loadRegionsIndex(true);
           rebuildRegulationLayer();
           repaintChoropleth();
@@ -998,18 +1068,43 @@
         }
         throw new Error("RELEASE_MISMATCH");
       }
-      if (fetchedShard && typeof fetchedShard === "object" && !Array.isArray(fetchedShard)) {
-        // 지연 응답으로 인한 재오염 원천 차단: 현재 에포크와 일치하고 샤드 내 모든 지역 항목이 유효할 때만 샤드 전체 캐시!
+      const epochStale = (shardEpochs[expectedBucket] || 0) !== fetchEpoch;
+      const genStale = state.releaseTag !== reqTag || state.runId !== reqRunId;
+      if (fetchedShard) {
         const keys = Object.keys(fetchedShard);
-        const allValid = keys.length > 0 && keys.every((k) => isValidShardEntry(k, fetchedShard[k]));
-        if (allValid && (shardEpochs[expectedBucket] || 0) === fetchEpoch) {
-          state.shardCache[expectedBucket] = fetchedShard;
-          delete shardBusts[expectedBucket];
+        const allValid = keys.length > 0 && keys.every((k) => isValidShardEntry(k, fetchedShard[k], expectedBucket, state.releaseTag, state.runId));
+        if (!allValid) {
+          if (!epochStale) invalidateBucket(expectedBucket);
+          if (epochStale && state.shardCache[expectedBucket] && isValidShardEntry(kbCode, state.shardCache[expectedBucket][kbCode], expectedBucket, state.releaseTag, state.runId)) {
+            const cleanDet = state.shardCache[expectedBucket][kbCode];
+            storeDetailCache(kbCode, cleanDet, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
+            return cleanDet;
+          }
+          throw new Error("CORRUPT_SHARD_PAYLOAD");
         }
-      } else if (!fetchedShard) {
+        if (epochStale || genStale) {
+          if (state.shardCache[expectedBucket] && isValidShardEntry(kbCode, state.shardCache[expectedBucket][kbCode], expectedBucket, state.releaseTag, state.runId)) {
+            const cleanDet = state.shardCache[expectedBucket][kbCode];
+            storeDetailCache(kbCode, cleanDet, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
+            return cleanDet;
+          }
+          throw new Error("STALE_SHARD_RESPONSE");
+        }
+        state.shardCache[expectedBucket] = fetchedShard;
         delete shardBusts[expectedBucket];
+        storeDetailCache(kbCode, detail, expectedBucket, fetchEpoch, state.releaseTag, state.runId);
+      } else if (fromDynamic) {
+        if (epochStale || genStale) {
+          throw new Error("STALE_DETAIL_RESPONSE");
+        }
+        delete shardBusts[expectedBucket];
+        storeDetailCache(kbCode, detail, expectedBucket, fetchEpoch, state.releaseTag, state.runId);
+      } else {
+        if (epochStale || genStale) {
+          throw new Error("STALE_SHARD_RESPONSE");
+        }
+        storeDetailCache(kbCode, detail, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
       }
-      state.detailCache[kbCode] = detail;
     }
     return detail;
   }

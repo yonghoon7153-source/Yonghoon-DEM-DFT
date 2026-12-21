@@ -1603,7 +1603,8 @@ def re_screener():
     rel_dir = RC.active_release_dir()
     snap = RC.load_snapshot(rel_dir=rel_dir)
     g._page_snapshot = snap
-    return render_template(
+    re_ready = bool((snap.get("meta") or {}).get("run_id"))
+    html = render_template(
         "re_screener.html",
         active="screener",
         title="구·동 비교 스크리너",
@@ -1611,6 +1612,7 @@ def re_screener():
         og_title="수도권 구·동 비교 스크리너 — 서울 25구·경기 42시구",
         og_description="84㎡ 추정 매매·전세·전세가율·갭·KB 주간 상승률·강남 출퇴근 시간으로 수도권 지역을 한눈에 비교",
     )
+    return html, (200 if re_ready else 503)
 
 
 @app.route("/re/comic")
@@ -1643,7 +1645,8 @@ def re_guide():
     rel_dir = RC.active_release_dir()
     snap = RC.load_snapshot(rel_dir=rel_dir)
     g._page_snapshot = snap
-    return render_template(
+    re_ready = bool((snap.get("meta") or {}).get("run_id"))
+    html = render_template(
         "re_guide.html",
         active="guide",
         title="부동산·대출 가이드",
@@ -1653,6 +1656,7 @@ def re_guide():
         og_title="초보자 부동산·대출 가이드 — 스트레스 DSR·LTV·전세안전",
         og_description="수도권 3.0%p 스트레스 DSR, 시가별 6·4·2억 한도, 규제지역 LTV, 정책대출, HUG 전세보증 안전 가이드",
     )
+    return html, (200 if re_ready else 503)
 
 
 @app.route("/re/comics/<path:filename>")
@@ -1660,11 +1664,10 @@ def serve_re_comic_asset(filename: str):
     p = Path(filename)
     if len(p.parts) != 2 or not RC.is_valid_calendar_date(p.parts[0]) or p.parts[1] not in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
         abort(404)
-    # R2-P1-04 (R7): 활성 릴리스 기준일을 확인하지 못하거나 미래(미확정 다음 날짜) 시트인 경우 fail-closed 404 차단!
+    # R8-P1-02: 포인터·매니페스트·해시검증 브리핑 3자 기준일 대조 실패 또는 미래 날짜 시 fail-closed 404 차단!
     rel_dir = RC.active_release_dir()
-    base_b = RC._load_json(rel_dir / "briefing.json", None)
-    base_dt = str(base_b.get("as_of_date") or "").strip() if isinstance(base_b, dict) else ""
-    if not RC.is_valid_calendar_date(base_dt) or p.parts[0] > base_dt:
+    base_dt, _ = RC.resolve_authoritative_as_of_date(rel_dir=rel_dir)
+    if not base_dt or p.parts[0] > base_dt:
         abort(404)
     return send_from_directory(RE_COMICS_DIR, filename)
 
@@ -1672,15 +1675,20 @@ def serve_re_comic_asset(filename: str):
 @app.route("/api/re/snapshot.json")
 def api_re_snapshot():
     rel_dir = RC.active_release_dir()
-    snap = RC.load_snapshot(rel_dir=rel_dir)
-    if not (snap.get("meta") or {}).get("run_id"):
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
         return _re_json_response({"error": "snapshot_unavailable_or_invalid"}, status=503)
-    return _re_json_response(snap)
+    return _re_json_response(RC.merge_snapshot_defaults(bundle["snapshot"]))
 
 
 @app.route("/api/re/regions.json")
 def api_re_regions():
-    return _re_json_response(RC.load_regions_payload())
+    """R8-P0-01: 단일 읽기 SHA-256·논리 무결성 검증 통과 릴리스만 공개(변조 시 HTTP 503 차단!)."""
+    rel_dir = RC.active_release_dir()
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
+        return _re_json_response({"error": "regions_unavailable_or_invalid"}, status=503)
+    return _re_json_response(bundle["regions_index"])
 
 
 @app.route("/api/re/details/<bucket>.json")
@@ -1688,17 +1696,24 @@ def api_re_detail_shard(bucket: str):
     if not re.match(r"^\d{2}$", bucket):
         abort(404)
     rel_dir = RC.active_release_dir()
-    sp = rel_dir / "details" / f"{bucket}.json"
-    if not sp.is_file():
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
+        return _re_json_response({"error": "shard_unavailable_or_invalid"}, status=503)
+    shard = bundle["shards"].get(bucket)
+    if shard is None:
         abort(404)
-    return _re_json_response(json.loads(sp.read_text(encoding="utf-8-sig")))
+    return _re_json_response(shard)
 
 
 @app.route("/api/re/region/<kb_code>")
 def api_re_region_detail(kb_code: str):
     if not re.match(r"^\d{10}$", kb_code):
         abort(400)
-    detail = RC.load_region_detail(kb_code)
+    rel_dir = RC.active_release_dir()
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
+        return _re_json_response({"error": "region_unavailable_or_invalid"}, status=503)
+    detail = (bundle["shards"].get(RC.detail_bucket(kb_code)) or {}).get(kb_code)
     if not detail:
         abort(404)
     return _re_json_response(detail)
@@ -1706,7 +1721,11 @@ def api_re_region_detail(kb_code: str):
 
 @app.route("/api/re/briefing.json")
 def api_re_briefing():
-    return _re_json_response(_re_sanitize_briefing(RC.load_briefing()))
+    rel_dir = RC.active_release_dir()
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
+        return _re_json_response({"error": "briefing_unavailable_or_invalid"}, status=503)
+    return _re_json_response(_re_sanitize_briefing(RC.build_briefing_view(bundle["briefing"], rel_dir=rel_dir)))
 
 
 @app.route("/api/re/briefing/<date_str>.json")
@@ -1722,29 +1741,23 @@ def api_re_briefing_by_date(date_str: str):
 
 @app.route("/api/re/release.json")
 def api_re_release():
-    """R2-P1-05 & R2-P0-04 (R7): 매니페스트·논리 무결성 검증 통과 시에만 공개 19/19 SHA-256 매니페스트 발급(변조 시 503 차단!)."""
+    """R8-P0-01: 단일 읽기 검증 번들에서 직접 19/19 공개 해시 산출 (재읽기 TOCTOU·변조 해시 발급 0건!)."""
     rel_dir = RC.active_release_dir()
-    ok_m, _, _ = RC.verify_release_manifest(rel_dir, check_hashes=True)
-    if not ok_m:
+    bundle, _ = RC.load_verified_release_bundle(rel_dir=rel_dir, check_pointer=False)
+    if bundle is None:
         return _re_json_response({}, status=503)
-    ok_l, _ = RC.verify_release_logical_integrity(rel_dir, check_pointer=False)
-    if not ok_l:
-        return _re_json_response({}, status=503)
-    src_man = RC._load_json(rel_dir / "release.json", None)
-    if not isinstance(src_man, dict):
-        return _re_json_response({}, status=503)
+    src_man = bundle["manifest"]
     pub_checksums = {
-        "snapshot.json": hashlib.sha256(_re_canonical_json_bytes(RC.load_snapshot(rel_dir=rel_dir))).hexdigest(),
-        "regions.json": hashlib.sha256(_re_canonical_json_bytes(RC.load_regions_payload(rel_dir=rel_dir))).hexdigest(),
-        "briefing.json": hashlib.sha256(_re_canonical_json_bytes(_re_sanitize_briefing(RC.load_briefing(rel_dir=rel_dir)))).hexdigest(),
+        "snapshot.json": hashlib.sha256(_re_canonical_json_bytes(RC.merge_snapshot_defaults(bundle["snapshot"]))).hexdigest(),
+        "regions.json": hashlib.sha256(_re_canonical_json_bytes(bundle["regions_index"])).hexdigest(),
+        "briefing.json": hashlib.sha256(
+            _re_canonical_json_bytes(_re_sanitize_briefing(RC.build_briefing_view(bundle["briefing"], rel_dir=rel_dir)))
+        ).hexdigest(),
     }
-    pub_shards = {}
-    for i in range(16):
-        bk = f"{i:02d}"
-        sp = rel_dir / "details" / f"{bk}.json"
-        if sp.is_file():
-            raw_b = _re_canonical_json_bytes(json.loads(sp.read_text(encoding="utf-8-sig")))
-            pub_shards[bk] = hashlib.sha256(raw_b).hexdigest()
+    pub_shards = {
+        f"{i:02d}": hashlib.sha256(_re_canonical_json_bytes(bundle["shards"][f"{i:02d}"])).hexdigest()
+        for i in range(16)
+    }
     return _re_json_response({
         "run_id": src_man.get("run_id"),
         "as_of_date": src_man.get("as_of_date"),
@@ -1753,6 +1766,7 @@ def api_re_release():
         "generated_at": src_man.get("generated_at"),
         "checksums": pub_checksums,
         "shard_checksums": pub_shards,
+        "comic_checksums": src_man.get("comic_checksums") or {},
     })
 
 

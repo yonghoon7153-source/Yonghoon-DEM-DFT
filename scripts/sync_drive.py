@@ -162,6 +162,12 @@ def main() -> int:
         if man_b_sha != exp_b:
             print(f"오류: RE 매니페스트 checksums[briefing.json]({man_b_sha[:12]}) != ready({exp_b[:12]})", file=sys.stderr)
             return 1
+        man_cc = lman.get("comic_checksums")
+        if isinstance(man_cc, dict):
+            cc_entry = man_cc.get(args.date)
+            if not isinstance(cc_entry, dict) or str(cc_entry.get("sha256") or "").strip().lower() != exp_c:
+                print(f"오류: RE 매니페스트 comic_checksums[{args.date}] != ready({exp_c[:12]})", file=sys.stderr)
+                return 1
         latest_b_bytes = latest_b.read_bytes()
         latest_b_sha = hashlib.sha256(latest_b_bytes).hexdigest().lower()
         if latest_b_sha != exp_b:
@@ -217,43 +223,70 @@ def main() -> int:
             import hashlib
             import os
             import tempfile
-            for fname, raw_bytes in verified_payloads:
-                dst = dst_dir / fname
-                fd, tmp_p = tempfile.mkstemp(prefix=".re_sync_", suffix=".tmp", dir=str(dst_dir))
+            prev_dst_bytes: dict[str, bytes | None] = {}
+            for fname, _ in verified_payloads:
+                dp = dst_dir / fname
                 try:
-                    with os.fdopen(fd, "wb") as fh:
-                        fh.write(raw_bytes)
-                        fh.flush()
-                        os.fsync(fh.fileno())
-                    os.replace(tmp_p, str(dst))
-                except Exception:
+                    prev_dst_bytes[fname] = dp.read_bytes() if dp.is_file() else None
+                except OSError:
+                    prev_dst_bytes[fname] = None
+
+            def _rollback_dst_files() -> None:
+                for fname, prev_b in prev_dst_bytes.items():
+                    dp = dst_dir / fname
                     try:
-                        os.unlink(tmp_p)
+                        if prev_b is not None:
+                            fd_rb, tmp_rb = tempfile.mkstemp(prefix=".re_sync_rb_", suffix=".tmp", dir=str(dst_dir))
+                            with os.fdopen(fd_rb, "wb") as fh_rb:
+                                fh_rb.write(prev_b)
+                                fh_rb.flush()
+                                os.fsync(fh_rb.fileno())
+                            os.replace(tmp_rb, str(dp))
+                        elif dp.exists():
+                            dp.unlink()
                     except OSError:
                         pass
-                    raise
-                synced.append({"file": fname, "bytes": dst.stat().st_size, "target": str(dst)})
-            # 복사 완료 후 대상 파일 상호 해시 재검증 + 동시 승격 경쟁 상태 최종 확인!
-            dst_b_sha = hashlib.sha256((dst_dir / f"briefing_{args.date}.json").read_bytes()).hexdigest().lower()
-            dst_c_sha = hashlib.sha256((dst_dir / f"{args.date}_6cut_comic.jpg").read_bytes()).hexdigest().lower()
-            dst_ready = json.loads((dst_dir / "ready_for_codex.json").read_text(encoding="utf-8-sig"))
-            if (
-                dst_b_sha != re_expected_brief_sha
-                or dst_c_sha != re_expected_comic_sha
-                or str(dst_ready.get("briefing_sha256") or "").strip().lower() != dst_b_sha
-                or str(dst_ready.get("comic_sha256") or "").strip().lower() != dst_c_sha
-                or dst_ready.get("run_id") != re_expected_run_id
-            ):
-                print("오류: RE Drive 복사 후 대상 파일 해시/세대 상호 불일치", file=sys.stderr)
-                return 1
-            # 복사 도중 소스가 새 세대로 교체되었는지 최종 검증
+
             try:
+                for fname, raw_bytes in verified_payloads:
+                    dst = dst_dir / fname
+                    fd, tmp_p = tempfile.mkstemp(prefix=".re_sync_", suffix=".tmp", dir=str(dst_dir))
+                    try:
+                        with os.fdopen(fd, "wb") as fh:
+                            fh.write(raw_bytes)
+                            fh.flush()
+                            os.fsync(fh.fileno())
+                        os.replace(tmp_p, str(dst))
+                    except Exception:
+                        try:
+                            os.unlink(tmp_p)
+                        except OSError:
+                            pass
+                        raise
+                    synced.append({"file": fname, "bytes": dst.stat().st_size, "target": str(dst)})
+                # 복사 완료 후 대상 파일 상호 해시 재검증 + 동시 승격 경쟁 상태 최종 확인 (실패 시 대상 파일 원복/정리!)
+                dst_b_sha = hashlib.sha256((dst_dir / f"briefing_{args.date}.json").read_bytes()).hexdigest().lower()
+                dst_c_sha = hashlib.sha256((dst_dir / f"{args.date}_6cut_comic.jpg").read_bytes()).hexdigest().lower()
+                dst_ready = json.loads((dst_dir / "ready_for_codex.json").read_text(encoding="utf-8-sig"))
+                if (
+                    dst_b_sha != re_expected_brief_sha
+                    or dst_c_sha != re_expected_comic_sha
+                    or str(dst_ready.get("briefing_sha256") or "").strip().lower() != dst_b_sha
+                    or str(dst_ready.get("comic_sha256") or "").strip().lower() != dst_c_sha
+                    or dst_ready.get("run_id") != re_expected_run_id
+                ):
+                    _rollback_dst_files()
+                    print("오류: RE Drive 복사 후 대상 파일 해시/세대 상호 불일치(대상 파일 원복 완료)", file=sys.stderr)
+                    return 1
+                # 복사 도중 소스가 새 세대로 교체되었는지 최종 검증
                 post_lman = json.loads((ROOT / "data" / "re" / "latest" / "release.json").read_text(encoding="utf-8-sig"))
                 if (ROOT / "data" / "re" / ".release_promoting").exists() or not isinstance(post_lman, dict) or post_lman.get("run_id") != re_expected_run_id:
-                    print("오류: RE Drive 복사 중 신규 승격이 감지되어 동기화 무효화(재실행 필요)", file=sys.stderr)
+                    _rollback_dst_files()
+                    print("오류: RE Drive 복사 중 신규 승격이 감지되어 동기화 무효화(대상 파일 원복 완료)", file=sys.stderr)
                     return 1
             except Exception as exc:
-                print(f"오류: RE Drive 복사 후 활성 릴리스 재확인 실패: {exc}", file=sys.stderr)
+                _rollback_dst_files()
+                print(f"오류: RE Drive 복사/검증 실패(대상 파일 원복 완료): {exc}", file=sys.stderr)
                 return 1
         else:
             for src in existing:

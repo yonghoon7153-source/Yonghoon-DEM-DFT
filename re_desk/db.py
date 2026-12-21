@@ -5,14 +5,21 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 import shutil
 import sqlite3
 import tempfile
+import threading
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from re_desk.config import DATA_DIR, DB_PATH, LATEST_DIR, LOCK_PATH, RELEASES_DIR, ensure_dirs
+
+_PUBLISH_LOCKS_GUARD = threading.Lock()
+_PUBLISH_THREAD_LOCKS: dict[str, threading.Lock] = {}
+_ISO_DATE_RE_DB = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS re_runs (
@@ -114,6 +121,89 @@ def pipeline_lock(lock_path: Path | None = None):
         fh.close()
 
 
+def _get_thread_lock_for_path(lp: Path) -> threading.Lock:
+    key = str(lp.resolve())
+    with _PUBLISH_LOCKS_GUARD:
+        lk = _PUBLISH_THREAD_LOCKS.get(key)
+        if lk is None:
+            lk = threading.Lock()
+            _PUBLISH_THREAD_LOCKS[key] = lk
+        return lk
+
+
+@contextmanager
+def release_publish_lock(lock_path: Path | None = None, *, blocking: bool = False):
+    """R8-P1-03: 릴리스 승격(promote_release)과 정적 배포(freeze.py DIST 교체) 간 배타적 공통 잠금(스레드+프로세스 동시 보호)."""
+    lp = lock_path or (DATA_DIR / "release_publish.lock")
+    try:
+        lp.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        yield False
+        return
+    tlock = _get_thread_lock_for_path(lp)
+    if not tlock.acquire(blocking=blocking):
+        yield False
+        return
+    fh = None
+    file_locked = False
+    try:
+        try:
+            fh = open(lp, "a+b")
+            if os.name == "nt":
+                import msvcrt
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                flags = fcntl.LOCK_EX if blocking else (fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(fh.fileno(), flags)
+            file_locked = True
+        except OSError:
+            file_locked = False
+        yield file_locked
+    finally:
+        if file_locked and fh is not None:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        if fh is not None:
+            try:
+                fh.close()
+            except OSError:
+                pass
+        tlock.release()
+
+
+def _collect_confirmed_comic_checksums(as_of_date: str, comics_dir: Path | None = None) -> dict[str, dict[str, str]]:
+    """R8-P1-04: Git 추적 release.json에 기록할 확정 만화 시트(dt <= as_of_date) SHA-256 맵 수집."""
+    cdir = comics_dir or (DATA_DIR / "comics")
+    out: dict[str, dict[str, str]] = {}
+    if not cdir.is_dir():
+        return out
+    for item in sorted(cdir.iterdir()):
+        if not item.is_dir() or not _ISO_DATE_RE_DB.match(item.name):
+            continue
+        try:
+            datetime.strptime(item.name, "%Y-%m-%d")
+        except ValueError:
+            continue
+        if as_of_date and item.name > as_of_date:
+            continue
+        for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+            sp = item / ext
+            if sp.is_file():
+                out[item.name] = {"file": ext, "sha256": sha256_file(sp)}
+                break
+    return out
+
+
 def atomic_write_json(path: Path, payload: Any) -> str:
     """LF 정규화 + fsync 원자적 교체 후 SHA-256 hex 반환."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -200,6 +290,18 @@ def allocate_run_id(
     return next_id
 
 
+def _replace_dir_retry(src: Path, dst: Path) -> None:
+    """Windows Defender 실시간 스캔 직후 일시적 WinError 5(PermissionError) 재시도 보호."""
+    for i in range(6):
+        try:
+            os.replace(str(src), str(dst))
+            return
+        except PermissionError:
+            if i == 5:
+                raise
+            time.sleep(0.08 * (i + 1))
+
+
 def _restore_dir_from_backup(target: Path, backup: Path) -> bool:
     """백업에서 latest를 끝까지 복원 시도 (rename 실패 시 rmtree + copytree 폴백)."""
     if not backup.exists():
@@ -235,9 +337,39 @@ def promote_release(
     briefing: dict[str, Any],
     validator: Any = None,
     post_promote_sync: Any = None,
+    comic_checksums: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """불변 releases/run_<id> 생성 → 필수 논리 무결성 검증 → latest/·포인터·후속 동기화 원자적 롤백 보장 승격."""
     ensure_dirs()
+    with release_publish_lock(blocking=False) as pub_acquired:
+        if not pub_acquired:
+            raise BlockingIOError("정적 배포 또는 다른 릴리스 승격이 진행 중입니다(release_publish.lock 경합).")
+        return _promote_release_locked(
+            run_id=run_id,
+            as_of_date=as_of_date,
+            release_tag=release_tag,
+            snapshot=snapshot,
+            regions_payload=regions_payload,
+            region_details=region_details,
+            briefing=briefing,
+            validator=validator,
+            post_promote_sync=post_promote_sync,
+            comic_checksums=comic_checksums,
+        )
+
+
+def _promote_release_locked(
+    run_id: int,
+    as_of_date: str,
+    release_tag: str,
+    snapshot: dict[str, Any],
+    regions_payload: dict[str, Any],
+    region_details: dict[str, dict[str, Any]],
+    briefing: dict[str, Any],
+    validator: Any = None,
+    post_promote_sync: Any = None,
+    comic_checksums: dict[str, dict[str, str]] | None = None,
+) -> dict[str, Any]:
     promo_flag = DATA_DIR / ".release_promoting"
     if promo_flag.exists():
         raise RuntimeError("직전 승격 미복구 상태(.release_promoting 존재) — 복구 완료 전 신규 승격 차단")
@@ -283,6 +415,11 @@ def promote_release(
     }
 
     region_items = regions_payload.get("items") if isinstance(regions_payload, dict) else []
+    eff_comic_checksums = (
+        comic_checksums
+        if comic_checksums is not None
+        else _collect_confirmed_comic_checksums(as_of_date)
+    )
     manifest = {
         "run_id": run_id,
         "as_of_date": as_of_date,
@@ -291,6 +428,7 @@ def promote_release(
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "checksums": checksums,
         "shard_checksums": shard_checksums,
+        "comic_checksums": eff_comic_checksums,
     }
     atomic_write_json(rel_dir / "release.json", manifest)
 
@@ -358,7 +496,7 @@ def promote_release(
         try:
             shutil.copytree(rel_dir, stage_latest)
             if had_latest:
-                os.replace(str(LATEST_DIR), str(old_latest))
+                _replace_dir_retry(LATEST_DIR, old_latest)
                 moved_old = True
         except Exception:
             # LATEST_DIR이 아직 변경되지 않은 초기 스테이징/교체 실패 → 표식 즉시 정리!
@@ -374,7 +512,7 @@ def promote_release(
             raise
 
         try:
-            os.replace(str(stage_latest), str(LATEST_DIR))
+            _replace_dir_retry(stage_latest, LATEST_DIR)
             swapped = True
         except Exception:
             try:
