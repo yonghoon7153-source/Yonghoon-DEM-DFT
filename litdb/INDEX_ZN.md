@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 7편 · 생성 2026-12-21
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 8편 · 생성 2026-12-21
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -23,11 +23,12 @@
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Electrostatic Confinement of Polyiodides by Cationic Biomass-Binder Toward High-Performance and Sustainable Aqueous Zinc–Iodine Batteries — Wei, Zhang, Liu, Liang, Hou, Du, Huang,  | mixed · exp + 분자 DFT (기체상 덩어리 · Gaussian16 · ESP · 흡착 에너지 ·  | 2026-12-21 | 🖼 52 |
 
-## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (1편)
+## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (2편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | DEM | 2026-07-28 | — |
+| `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` | 3D Interconnected Zn-Ion Pathways Through Anionic Nanochannels Surrounding Bacterial Cellulose Nanofibers by Repetitive Interfacial Assembly for Aqueous Zn-Ion Battery Separators — | mixed | 2026-12-21 | 🖼 53 |
 
 ## 기타 (2편)
 
