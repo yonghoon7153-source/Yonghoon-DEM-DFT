@@ -7,7 +7,7 @@ letter: GU
 track: wad
 channel: codex
 kind: prompt
-status: 보낼 준비 (12-21 · GU-C 합친 뒤 채움 — 리뷰 대상 7c8400ae7 · θ §4 2f4e2bc8dea73e93 · 아직 안 보냄)
+status: 보냄 12-21 (사용자가 Codex · agy 두 곳에 같은 글 — 본문 sha256 2054b839920820497459bde61dec30dae0c6f16c07ee88794737f5f3377d4caa · 리뷰 대상 7c8400ae7 · θ §4 2f4e2bc8dea73e93 · 회신 둘 기다림)
 confidence: medium
 verificationStatus: unverified
 explored: false

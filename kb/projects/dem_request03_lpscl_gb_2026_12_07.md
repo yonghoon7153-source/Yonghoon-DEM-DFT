@@ -840,7 +840,7 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
     합친 트리 (이 세션): θ 블록 491/491 (3.11 · 3.12) · 확인 74/74 · 생성기 81/81 · 핀 `--check` rc 0 · `--write` 그대로 · **θ 블록 전수 변이 493/493 (첫 판 492 — f94 시험에 1 초 틈 뒤 7/7)** · 생성기 변이 56/56 (GU-C 가 옮긴 넷은 이 세션 4/4 · 나머지 52 는 `4edb1b047` 전수 — 생성기 · selftest 바이트 같음) ·
     맞대기 (GT 반례 77 파일 · 이 세션 재현): 둘 다 5,395 줄 · 2 단계만 0 · θ 만 7 (글자로 적은 제어 글자 — θ 몫) · 파일 통째 놓침 0/61 · `fl` 을 빼서 강조 여는 표지만 있는 7 줄이 빠짐 (2 단계도 안 띄움) ·
     실데이터 다시 셈 (값 안 읽음 · GU-B 와 같은 2,047 파일 · 옛 규칙 흉내가 21,382 / 92 를 그대로 냄): 36,108 항목 · 1,021 파일 — 새로 뜸 14,951 (pymatgen `.cif` 14,880 = 930 파일 × 16 줄 · `_태그` 줄과 `loop_` 사이 밑줄 강조) · 안 뜨게 됨 225 (QE BFGS `_new < energy _old` — 짝 안 됨) · QE `.in` · `.err` · UMA `.extxyz` 0 그대로 →
-    GU 요청서 채움 `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` (두 곳 · 같은 글) → ⏭ 사용자가 Codex · agy 에 보냄.
+    GU 요청서 채움 `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` (두 곳 · 같은 글) → ✅ 12-21 사용자가 Codex · agy 두 곳에 보냄 (본문 sha256 `2054b839…` · 리뷰 대상 `7c8400ae7`) → ⏭ 회신 둘 함께 반입 → 대조표 `claude_GU_reconcile_…` → 회수.
 - **GR 회신 (Codex · 12-18)** `kb/reviews/codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` · 증거 55 파일 · 처분표 `kb/reviews/claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` —
   M6 (i) 회수 v2 자동 push **NO-GO** · (iv) §2 `--check` GO · **`--run` 조건부 GO** (판독기 두 줄 + 재핀 + 무효 봉인 보존 확인 + 다른 과제 QE 의 GPU 반납 확인 → V1 한 번 → 그 과제 재개) · §4 NO-GO · §5 GO (표준 IFS · 적법 회수 새 봉인) ·
   P1 셋 = 줄 · 셀 경계 태그 (`111<br><b>192.0.</b>2.8` · 두 회수기 · A `EMS (1,2,1,1)` 빠짐) · θ 링크 목적지 괄호 + 단일 물결표 · `smi_read` 셸 내부 실패 = 빈 표 · P2 셋 (IFS · 무효 폴더 빠짐 · 생성기 쌍) · P3 끊긴 `STOPPED.txt` 링크 · ⏭ GS-0 · GS (사용자).
