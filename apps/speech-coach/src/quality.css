@@ -12,7 +12,7 @@
 .screen :is(.row,.seg,.card,.cue-copy,.field)>* {min-width:0}
 .screen :is(input,textarea,select){max-width:100%}
 .screen :is(summary,button,input,textarea,select){scroll-margin-block:4rem 9rem}
-.screen .nudge button {display:block;margin-top:6px}
+.screen .nudge {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }

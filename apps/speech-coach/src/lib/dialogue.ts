@@ -193,6 +193,9 @@ export function dialogueTurn(ctx: DialogueCtx): DialogueCtx {
   return { ...ctx, blendPrev: (ctx.blendPrev ?? 0) > Math.random() ? 1 : 0 };
 }
 
+/** 이번 대화의 말투가 반말인가. 말풍선 밖 문장(지적 뒤 조언, 멈추고 듣는 코칭)도 같은 높임말로 맞춘다. */
+export const speaksCasually = (ctx: DialogueCtx) => !!ctx.banmal && ctx.stage - (ctx.blendPrev ?? 0) >= 4;
+
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
   const kept = ctx.keep?.match(/^\w+:([1-5]):\d+(?:-p([45]))?$/);

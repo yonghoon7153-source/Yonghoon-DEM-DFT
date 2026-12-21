@@ -4,7 +4,8 @@ import { PrepNotes } from "../components/PrepNotes.tsx";
 import ReviewDialog from "../components/ReviewDialog.tsx";
 import { missingNotice, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
-import { reviewerCue, openingCue, type Opening } from "../lib/relationship.ts";
+import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
+import { dialogueTurn, speaksCasually } from "../lib/dialogue.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (30초에 1번 이하 · 질문 카드 중엔 숨김).
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -14,10 +15,10 @@ import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
 import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
-import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, RULES, stageFor, missionHow, missionMet } from "../lib/habit.ts";
+import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, RULES, stageFor, missionHow, missionMet, speechBlend } from "../lib/habit.ts";
 import { paceState } from "../lib/pace.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
-import { coach, COACHING, type Cue } from "../data/coaching.ts";
+import { coach, coachingText, liveLine, type Cue } from "../data/coaching.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { unlockAudio } from "../lib/voice.ts";
 import { liveJudge } from "../lib/loop.ts";
@@ -48,9 +49,10 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const [cam, setCam] = useState(s.useCamera);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [nudge, setNudge] = useState<Cue | null>(null);
+  const [nudge, setNudge] = useState<Cue & { line: string } | null>(null);
   const [lastCue,setLastCue]=useState<Cue|null>(null);
   const nextCue=useRef(coach());
+  const liveKeys=useRef<string[]>([]);
   const [autoVoice,setAutoVoice]=useState(false);
   const [topic,setTopic]=useState(reprise?.topic??"");
   const [difficulty,setDifficulty]=useState(reprise?.difficulty??"normal");
@@ -98,6 +100,9 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const plannedSec = plannedMinutes * 60;
   const paceGoal = { min: s.paceMin, max: s.paceMax };
   const stage = stageFor(data.habit.affinity).level;
+  // 말투는 연습마다 한 번만 정한다. 화면의 짧은 말과 멈추고 듣는 문장의 높임말이 어긋나지 않는다.
+  const [turn] = useState(() => dialogueTurn({ stage, blendPrev: speechBlend(data.habit.affinity), name: s.name, ...speechOptions(data) }));
+  const casual = speaksCasually(turn);
   const prepOutfit = wardrobeFor(stage, forAudience(personaId));
   const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
   const baseCue = (personaId==="reviewer"?reviewerCue:openingCue)(data,stage,opening);
@@ -232,7 +237,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
     setLastCue(cue);
     interrupt("코칭을 듣는 동안 측정을 멈췄어요. 준비되면 이어서 하기를 눌러 주세요.");
     unlockAudio();
-    preparation.play(COACHING[cue.kind].text,cue.face,stage);
+    preparation.play(coachingText(cue.kind,casual),cue.face,stage);
   };
   useEffect(()=>{
     if(autoVoice && s.voiceOn && s.voiceVolume>0 && phase==="live" && nudge && !question &&
@@ -283,7 +288,9 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
     const u=nextCue.current(snap,plannedSec,s.paceMin,s.paceMax,!manual && sensor.current.micOk,missing);
     if(u){
       lastNudge.current=t;
-      setNudge(u);
+      const short=liveLine(u.kind,{...turn,recent:liveKeys.current},missing);
+      if(short)liveKeys.current.push(short.key);
+      setNudge({...u,line:short?.bubbles[0]??u.text});
       timeline.current.push({ t:Math.round(t),kind:"nudge",text:u.text,ref:u.tip });
     }
   }, [snap?.t && Math.floor(snap.t)]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -596,11 +603,11 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
         {paused && <p role="status">{pauseReason}</p>}
         {paused && lastCue && <div className="opening-cue">
           {!s.mascotHidden && <Mascot immediateOutfit outfit={sessionOutfit} emotion={lastCue.face} afterLine={preparation.visible!==null&&!preparation.speaking&&!preparation.pending} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced}/>}
-          <div className="cue-copy"><p role="status">{COACHING[lastCue.kind].text}</p>
+          <div className="cue-copy"><p role="status">{coachingText(lastCue.kind,casual)}</p>
           {preparation.source==="text" && <p>음성 연결을 확인하거나 자막으로 이어 가세요.</p>}
           <button className="btn" onClick={()=>{
             if(preparation.pending||preparation.speaking)return preparation.halt();
-            unlockAudio();void preparation.play(COACHING[lastCue.kind].text,lastCue.face,stage);
+            unlockAudio();void preparation.play(coachingText(lastCue.kind,casual),lastCue.face,stage);
           }}>{preparation.pending||preparation.speaking?"읽기 멈추기":"다시 듣기"}</button></div></div>}
         {paused && !manual && s.saveVideo && <p className="muted small">이어서 녹화하면 같은 기록 안에 구간별로 저장돼요.</p>}
         {warnings.length > 0 && <p role="alert" className="warn-box">{warnings.join(" ")}</p>}
@@ -662,7 +669,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
         </div>
         <div className="live-info" ref={info} role="region" aria-label="연습 안내와 지표" tabIndex={0}>
           {data.prepMemo?.trim() && <details className="live-memo"><summary>준비 메모</summary><p>{data.prepMemo}</p></details>}
-          {nudge && !question && <p className="bubble nudge" role="status">{nudge.text}
+          {nudge && !question && <p className="bubble nudge" role="status">{nudge.line}
             {s.voiceOn && s.voiceVolume>0 && <button className="btn" onClick={()=>listenTo(nudge)}>멈추고 듣기</button>}</p>}
           {question && (
             <section className="qcard" role="region" aria-label="전문가 질문" aria-live="polite">

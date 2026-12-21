@@ -16,6 +16,7 @@ import { liveJudge, localPrep, pickPrep, recheckDelta, videosToEvict } from "../
 import { reminderDue } from "../src/lib/reminder.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
+import { LINE_VARS as ALL_VARS } from "./lineVars.ts";
 
 const sum = (o: Partial<MetricSummary> = {}): MetricSummary => ({
   durationSec: 200, speakingSec: 150, sttAvailable: true, micAvailable: true, camAvailable: true,
@@ -124,7 +125,6 @@ test("쉼: 대사 풀의 [[pause]] 는 0.3초 이하 · 쉼표 바로 뒤엔 쉼
       }
 });
 
-const ALL_VARS = { title: "말 속도", value: 300, before: 340, unit: "음절/분", fix: "한 박자 쉬기", topic: "황화물 전해질", lastIssue: "말 속도", dday: 5, mission: "결론 먼저", next: "시선 맞추기", done: "군말 줄이기" };
 const SITS = [...new Set(Object.values(DIALOGUE).flatMap((t) => Object.keys(t)))] as any[];
 
 test("호칭 뒤 쉼 금지: 대사 풀 표기 · 실제 나오는 음성 글 모두 '님/씨/이름' 바로 뒤에 [[pause]] 없음", () => {

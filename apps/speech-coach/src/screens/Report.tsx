@@ -15,7 +15,7 @@ import { spokenMetric } from "../lib/spokenFeedback.ts";
 import { unlockAudio } from "../lib/voice.ts";
 import { ReportFiles } from "../components/DrivePanel.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { dialogueTurn, joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
+import { dialogueTurn, joinLines, say, speaksCasually, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues, missingLabel } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, shortNote, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
@@ -26,7 +26,7 @@ import type { ExpertReview, SessionRecord } from "../lib/types.ts";
 
 function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typeof say>[1], leveled: boolean): Utterance | null {
   ctx = dialogueTurn(ctx);
-  const casual = !!ctx.banmal && ctx.stage - (ctx.blendPrev ?? 0) >= 4;
+  const casual = speaksCasually(ctx);
   const vals = itemValues(rec.summary, rec.qa);
   const parts: Utterance[] = [];
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === rec.missionId);

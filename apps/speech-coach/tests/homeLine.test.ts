@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { homeSituation, keptLine, noteHomeLine } from "../src/lib/homeLine.ts";
 import { say, type DialogueCtx } from "../src/lib/dialogue.ts";
 import { CLOSE_POLITE, DIALOGUE, type Situation } from "../src/data/yongsuni.ts";
+import { LINE_VARS as VARS } from "./lineVars.ts";
 
 const today = "2026-12-22", tomorrow = "2026-12-23";
-const VARS = { title: "말 속도", value: 300, before: 380, unit: "음절/분", fix: "숨 한 번", topic: "발표", lastIssue: "말 속도", dday: 5, meetDays: 3, mission: "결론 먼저", next: "시선 맞추기", done: "군말 줄이기", qn: 3, stage: "친구", streak: 2 };
 const SITUATIONS = [...new Set(Object.values(DIALOGUE).flatMap((t) => Object.keys(t)))] as Situation[];
 const open = { done: false, comeback: false, reminder: null, firstToday: false, drift: false, daysAway: 1 };
 

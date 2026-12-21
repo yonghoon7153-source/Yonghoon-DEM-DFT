@@ -7,6 +7,7 @@ import type { EventScript } from "../src/lib/events.ts";
 import { eventLines } from "../src/lib/eventSpeech.ts";
 import { addressIn, spokenText, stripMarkup } from "../src/lib/voicePacing.ts";
 import { locateAddress, renderAddress } from "../src/lib/voiceAddress.ts";
+import { everyLine, LINE_VARS as FILLED } from "./lineVars.ts";
 
 const greeting = { text: "용훈 님, 제가 첫 청중이 될게요.", emotion: "idle", address: "용훈 님" };
 
@@ -96,18 +97,7 @@ test("문장 안에서 호칭 전의 쉼은 그대로 두고 뒷말까지 억양
   assert.equal(plan.skip, 0);
 });
 
-const FILLED = { title: "말 속도", value: 300, before: 380, unit: "음절/분", fix: "숨 한 번", topic: "발표", lastIssue: "말 속도", dday: 5, meetDays: 3, mission: "결론 먼저", next: "시선 맞추기", done: "군말 줄이기", qn: 3, stage: "친구", streak: 2 };
 const SITUATIONS = [...new Set(Object.values(DIALOGUE).flatMap(t => Object.keys(t)))] as Situation[];
-
-/** 무작위로 고르는 say()를 '아직 안 쓴 줄 먼저' 규칙으로 돌려 그 상황의 줄을 빠짐없이 모은다. */
-function everyLine(sit: Situation, ctx: DialogueCtx) {
-  const seen = new Map<string, NonNullable<ReturnType<typeof say>>>();
-  for (;;) {
-    const line = say(sit, { ...ctx, recent: [...seen.keys()] });
-    if (!line || seen.has(line.key)) return seen;
-    seen.set(line.key, line);
-  }
-}
 
 test("이름이 없거나 기본값이면 모든 대사에서 부르는 말을 통째로 뺀다", () => {
   for (const name of [PLACEHOLDER_NAME, "발표자 님", "발표자님", " 발표자 ", "", "  "]) {
