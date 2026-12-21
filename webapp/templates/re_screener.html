@@ -4,12 +4,46 @@
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
     <div>
       <h1 style="margin:0;font-size:1.3rem;">📊 수도권 67개 구·시 비교 스크리너</h1>
-      <p class="muted" style="margin:4px 0 0;font-size:var(--fs-xs);">서울 25구 + 경기 42시·구를 예산·전세가율·주간 상승률·강남 출퇴근 시간으로 필터링하고, 행을 클릭하면 동별·주요 아파트 단지가 확장됩니다.</p>
+      <p class="muted" style="margin:4px 0 0;font-size:var(--fs-xs);">서울 25구 + 경기 42시·구를 예산·전세가율·주간 상승률·강남 출퇴근 시간으로 비교하고, 행(카드)을 클릭하면 동별 확장 지도와 주요 아파트 단지 상세 패널이 열립니다.</p>
     </div>
-    <span class="re-badge re-badge-live" id="re-screener-count">{{ snap.meta.region_count }}개 지역</span>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="re-badge re-badge-live" id="re-screener-count" role="status" aria-live="polite">{{ snap.meta.region_count }}개 지역</span>
+      <button type="button" class="re-pill re-scr-reset-btn" id="re-scr-reset" hidden>↺ 초기화</button>
+    </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+  {# 네이버 부동산·아실식 1클릭 빠른 필터 칩 #}
+  <div class="re-quick-chips" role="group" aria-label="빠른 조건 필터">
+    <button type="button" class="re-pill active" data-scr-chip="all" aria-pressed="true">✨ 전체</button>
+    <button type="button" class="re-pill" data-scr-chip="non_reg" aria-pressed="false">🟢 비규제 (LTV 70%)</button>
+    <button type="button" class="re-pill" data-scr-chip="under10" aria-pressed="false">💰 10억 이하</button>
+    <button type="button" class="re-pill" data-scr-chip="gbd30" aria-pressed="false">🚇 강남 30분 이내</button>
+    <button type="button" class="re-pill" data-scr-chip="jr60" aria-pressed="false">🛡️ 전세가율 60%↑</button>
+    <button type="button" class="re-pill" data-scr-chip="rising" aria-pressed="false">🔥 주간 상승만</button>
+  </div>
+
+  {# 항상 노출되는 검색 + 정렬 + 모바일 세부필터 토글 #}
+  <div class="re-scr-primary-row">
+    <div class="re-field re-scr-q-field">
+      <label for="re-f-q">구·동·단지·노선 검색</label>
+      <input type="search" id="re-f-q" placeholder="예: 분당, 9호선, 원베일리">
+    </div>
+    <div class="re-field">
+      <label for="re-f-sort">정렬 기준</label>
+      <select id="re-f-sort">
+        <option value="wow_desc" selected>주간 매매 상승순</option>
+        <option value="y1_desc">1년 상승률순</option>
+        <option value="price_asc">매매가 낮은순</option>
+        <option value="price_desc">매매가 높은순</option>
+        <option value="jr_desc">전세가율 높은순</option>
+        <option value="gap_asc">갭(매매-전세) 적은순</option>
+        <option value="gbd_asc">강남 출퇴근 빠른순</option>
+      </select>
+    </div>
+    <button type="button" class="re-pill re-scr-more-btn" id="re-scr-more-toggle" aria-expanded="false" aria-controls="re-scr-adv-filters">🎛️ 세부 필터</button>
+  </div>
+
+  <div class="re-scr-adv-grid" id="re-scr-adv-filters">
     <div class="re-field">
       <label for="re-f-sido">시·도</label>
       <select id="re-f-sido">
@@ -65,39 +99,23 @@
         <option value="60">60% 이상</option>
       </select>
     </div>
-    <div class="re-field">
-      <label for="re-f-sort">정렬 기준</label>
-      <select id="re-f-sort">
-        <option value="wow_desc" selected>주간 매매 상승순</option>
-        <option value="y1_desc">1년 상승률순</option>
-        <option value="price_asc">매매가 낮은순</option>
-        <option value="price_desc">매매가 높은순</option>
-        <option value="jr_desc">전세가율 높은순</option>
-        <option value="gap_asc">갭(매매-전세) 적은순</option>
-        <option value="gbd_asc">강남 출퇴근 빠른순</option>
-      </select>
-    </div>
-    <div class="re-field">
-      <label for="re-f-q">구·동·단지·노선 검색</label>
-      <input type="search" id="re-f-q" placeholder="예: 분당, 9호선, 원베일리">
-    </div>
   </div>
 </section>
 
-<section class="re-panel" style="padding:0;overflow:hidden;">
-  <div class="table-wrap" style="overflow-x:auto;">
-    <table class="data-table" style="width:100%;min-width:740px;">
+<section class="re-panel re-scr-table-panel" style="padding:0;overflow:hidden;">
+  <div class="table-wrap re-scr-table-wrap">
+    <table class="data-table re-screener-table" id="re-screener-table">
       <thead>
         <tr>
           <th style="width:38px;">#</th>
           <th>지역 · 대표 동 / 단지</th>
-          <th class="num">84㎡ 추정가</th>
+          <th class="num" aria-sort="none"><button type="button" class="re-th-sort" data-sort-col="price">84㎡ 추정가 <span class="re-sort-ic" aria-hidden="true">↕</span></button></th>
           <th class="num">전세 참고</th>
-          <th class="num">전세가율</th>
-          <th class="num">갭</th>
-          <th class="num">KB 주간</th>
-          <th class="num">1년 변동</th>
-          <th class="num">강남역</th>
+          <th class="num" aria-sort="none"><button type="button" class="re-th-sort" data-sort-col="jr">전세가율 <span class="re-sort-ic" aria-hidden="true">↕</span></button></th>
+          <th class="num" aria-sort="none"><button type="button" class="re-th-sort" data-sort-col="gap">갭 <span class="re-sort-ic" aria-hidden="true">↕</span></button></th>
+          <th class="num" aria-sort="descending"><button type="button" class="re-th-sort active" data-sort-col="wow">KB 주간 <span class="re-sort-ic" aria-hidden="true">▼</span></button></th>
+          <th class="num" aria-sort="none"><button type="button" class="re-th-sort" data-sort-col="y1">1년 변동 <span class="re-sort-ic" aria-hidden="true">↕</span></button></th>
+          <th class="num" aria-sort="none"><button type="button" class="re-th-sort" data-sort-col="gbd">강남역 <span class="re-sort-ic" aria-hidden="true">↕</span></button></th>
         </tr>
       </thead>
       <tbody id="re-screener-tbody">

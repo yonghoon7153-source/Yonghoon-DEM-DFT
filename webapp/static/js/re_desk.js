@@ -513,6 +513,46 @@
     const sortEl = document.getElementById("re-f-sort");
     const countEl = document.getElementById("re-screener-count");
 
+    let quickMaxGbd = 999;
+    let quickRisingOnly = false;
+    let activeChip = "all";
+    const resetBtn = document.getElementById("re-scr-reset");
+    const moreBtn = document.getElementById("re-scr-more-toggle");
+    const advBox = document.getElementById("re-scr-adv-filters");
+    const tableEl = document.getElementById("re-screener-table");
+
+    const syncQuickChipUi = () => {
+      document.querySelectorAll("[data-scr-chip]").forEach((btn) => {
+        const on = btn.getAttribute("data-scr-chip") === activeChip;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+
+    const syncSortHeaders = (sortKey) => {
+      if (!tableEl) return;
+      const map = {
+        price_asc: { col: "price", dir: "ascending" },
+        price_desc: { col: "price", dir: "descending" },
+        jr_desc: { col: "jr", dir: "descending" },
+        gap_asc: { col: "gap", dir: "ascending" },
+        wow_desc: { col: "wow", dir: "descending" },
+        y1_desc: { col: "y1", dir: "descending" },
+        gbd_asc: { col: "gbd", dir: "ascending" },
+      };
+      const cur = map[sortKey] || { col: "wow", dir: "descending" };
+      tableEl.querySelectorAll("th").forEach((th) => {
+        const btn = th.querySelector("[data-sort-col]");
+        if (!btn) return;
+        const col = btn.getAttribute("data-sort-col");
+        const isAct = col === cur.col;
+        th.setAttribute("aria-sort", isAct ? cur.dir : "none");
+        btn.classList.toggle("active", isAct);
+        const ic = btn.querySelector(".re-sort-ic");
+        if (ic) ic.textContent = isAct ? (cur.dir === "ascending" ? "▲" : "▼") : "↕";
+      });
+    };
+
     function render() {
       if (loadError) {
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
@@ -527,6 +567,9 @@
       const minJr = minJrEl && minJrEl.value ? Number(minJrEl.value) : 0;
       const q = (qEl ? qEl.value : "").trim().toLowerCase().replace(/\s+/g, "");
       const sortKey = sortEl ? sortEl.value : "wow_desc";
+      const hasAnyFilter = Boolean(sido || zone || regF || maxP < 999 || minJr > 0 || q || quickMaxGbd < 999 || quickRisingOnly);
+      if (resetBtn) resetBtn.hidden = !hasAnyFilter;
+      syncSortHeaders(sortKey);
 
       let filtered = rows.filter((r) => {
         if (sido && r.sido !== sido) return false;
@@ -534,6 +577,8 @@
         if (regF && r.reg_status !== regF) return false;
         if (Number(r.sale_eok) > maxP) return false;
         if (Number(r.jeonse_ratio) < minJr) return false;
+        if (Number(r.commute_gbd || 999) > quickMaxGbd) return false;
+        if (quickRisingOnly && !(r.wow_sale_pct != null && Number(r.wow_sale_pct) > 0)) return false;
         if (q) {
           // R2-P1-08: 67개 구·시뿐 아니라 regions.json search_entries의 117개 전체 동 + 212개 전체 단지명까지 329/329 검색!
           const extra = extraSearchByKb[r.kb_code] || "";
@@ -556,7 +601,7 @@
       if (countEl) countEl.textContent = `${filtered.length}개 지역`;
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓혀 보세요.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.</td></tr>';
         return;
       }
 
@@ -569,20 +614,24 @@
           const yCls = y1v == null ? "muted" : y1v > 0 ? "up" : y1v < 0 ? "down" : "muted";
           const yTxt = y1v == null ? "—" : `${y1v > 0 ? "+" : ""}${Number(y1v).toFixed(1)}%`;
           const regMark = r.reg_status === "regulated" ? "규제" : r.reg_status === "partial" ? "일부규제" : "비규제";
+          const regCls = r.reg_status === "non_regulated" ? "re-badge-live" : "re-badge-inbox";
           return `
             <tr data-open-re-region="${esc(r.kb_code)}" tabindex="0" style="cursor:pointer;">
-              <td class="mono muted">${i + 1}</td>
-              <td>
-                <div style="font-weight:720;">${esc(r.name)} <span class="muted" style="font-size:11px;font-weight:600;">[${esc(regMark)}]</span></div>
-                <div class="muted" style="font-size:11.5px;">${esc(r.zone)} · 대표: ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
+              <td class="mono muted re-scr-rank" data-label="순위">${i + 1}</td>
+              <td class="re-scr-name" data-label="지역">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:740;">
+                  <span>${esc(r.name)}</span>
+                  <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
+                </div>
+                <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(r.zone)} · 대표: ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
               </td>
-              <td class="num"><strong>${Number(r.sale_eok).toFixed(1)}억</strong><div class="muted" style="font-size:11px;">추정 평당 ${Number(r.pyeong_man).toLocaleString()}만</div></td>
-              <td class="num">${Number(r.jeonse_eok).toFixed(1)}억</td>
-              <td class="num"><strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong></td>
-              <td class="num">${Number(r.gap_eok).toFixed(1)}억</td>
-              <td class="num ${wCls}"><strong>${esc(wTxt)}</strong></td>
-              <td class="num ${yCls}">${esc(yTxt)}</td>
-              <td class="num muted">${esc(r.commute_gbd)}분</td>
+              <td class="num" data-label="84㎡ 추정가"><strong>${Number(r.sale_eok).toFixed(1)}억</strong><div class="muted" style="font-size:11px;">평당 ${Number(r.pyeong_man).toLocaleString()}만</div></td>
+              <td class="num" data-label="전세 참고">${Number(r.jeonse_eok).toFixed(1)}억</td>
+              <td class="num" data-label="전세가율"><strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong></td>
+              <td class="num" data-label="갭">${Number(r.gap_eok).toFixed(1)}억</td>
+              <td class="num ${wCls}" data-label="KB 주간"><strong>${esc(wTxt)}</strong></td>
+              <td class="num ${yCls}" data-label="1년 변동">${esc(yTxt)}</td>
+              <td class="num muted" data-label="강남역">${esc(r.commute_gbd)}분</td>
             </tr>
           `;
         })
@@ -595,6 +644,73 @@
             const kb = tr.getAttribute("data-open-re-region");
             if (kb && typeof window.openReRegionDrawer === "function") window.openReRegionDrawer(kb, null, null, tr);
           }
+        });
+      });
+    }
+
+    function resetAllFilters() {
+      if (sidoEl) sidoEl.value = "";
+      if (zoneEl) zoneEl.value = "";
+      if (regEl) regEl.value = "";
+      if (maxPriceEl) maxPriceEl.value = "";
+      if (minJrEl) minJrEl.value = "";
+      if (qEl) qEl.value = "";
+      quickMaxGbd = 999;
+      quickRisingOnly = false;
+      activeChip = "all";
+      syncQuickChipUi();
+      render();
+    }
+
+    document.querySelectorAll("[data-scr-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-scr-chip") || "all";
+        if (sidoEl) sidoEl.value = "";
+        if (zoneEl) zoneEl.value = "";
+        if (regEl) regEl.value = "";
+        if (maxPriceEl) maxPriceEl.value = "";
+        if (minJrEl) minJrEl.value = "";
+        quickMaxGbd = 999;
+        quickRisingOnly = false;
+        activeChip = key;
+        if (key === "non_reg" && regEl) regEl.value = "non_regulated";
+        else if (key === "under10" && maxPriceEl) maxPriceEl.value = "10";
+        else if (key === "gbd30") { quickMaxGbd = 30; if (sortEl) sortEl.value = "gbd_asc"; }
+        else if (key === "jr60" && minJrEl) { minJrEl.value = "60"; if (sortEl) sortEl.value = "jr_desc"; }
+        else if (key === "rising") { quickRisingOnly = true; if (sortEl) sortEl.value = "wow_desc"; }
+        syncQuickChipUi();
+        render();
+      });
+    });
+
+    if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
+
+    if (moreBtn && advBox) {
+      moreBtn.addEventListener("click", () => {
+        const open = advBox.classList.toggle("is-open");
+        moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        moreBtn.classList.toggle("active", open);
+      });
+    }
+
+    if (tableEl && sortEl) {
+      tableEl.querySelectorAll("[data-sort-col]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const col = btn.getAttribute("data-sort-col");
+          if (col === "price") {
+            sortEl.value = sortEl.value === "price_asc" ? "price_desc" : "price_asc";
+          } else if (col === "jr") {
+            sortEl.value = "jr_desc";
+          } else if (col === "gap") {
+            sortEl.value = "gap_asc";
+          } else if (col === "wow") {
+            sortEl.value = "wow_desc";
+          } else if (col === "y1") {
+            sortEl.value = "y1_desc";
+          } else if (col === "gbd") {
+            sortEl.value = "gbd_asc";
+          }
+          render();
         });
       });
     }
@@ -627,10 +743,64 @@
 
     [sidoEl, zoneEl, regEl, maxPriceEl, minJrEl, qEl, sortEl].forEach((el) => {
       if (el) {
-        el.addEventListener("input", render);
-        el.addEventListener("change", render);
+        el.addEventListener("input", () => {
+          if (el !== sortEl) { activeChip = ""; syncQuickChipUi(); }
+          render();
+        });
+        el.addEventListener("change", () => {
+          if (el !== sortEl) { activeChip = ""; syncQuickChipUi(); }
+          render();
+        });
       }
     });
+  }
+
+  function initGuideChecklist() {
+    const list = document.getElementById("re-guide-check-list");
+    if (!list) return;
+    const boxes = Array.from(list.querySelectorAll("[data-re-guide-check]"));
+    const progEl = document.getElementById("re-guide-progress");
+    const resetEl = document.getElementById("re-guide-check-reset");
+    const STORAGE_KEY = "re_guide_checks_v1";
+
+    let saved = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw) || {};
+    } catch (_) {}
+
+    const syncUi = () => {
+      let done = 0;
+      const stateMap = {};
+      boxes.forEach((cb) => {
+        const key = cb.getAttribute("data-re-guide-check");
+        const on = Boolean(cb.checked);
+        stateMap[key] = on;
+        if (on) done++;
+        const card = cb.closest(".re-check-card");
+        if (card) card.classList.toggle("is-done", on);
+      });
+      if (progEl) {
+        progEl.textContent = done === boxes.length && boxes.length > 0
+          ? `완료 ${done}/${boxes.length} 🎉`
+          : `완료 ${done}/${boxes.length}`;
+      }
+      if (resetEl) resetEl.hidden = done === 0;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stateMap)); } catch (_) {}
+    };
+
+    boxes.forEach((cb) => {
+      const key = cb.getAttribute("data-re-guide-check");
+      if (saved[key]) cb.checked = true;
+      cb.addEventListener("change", syncUi);
+    });
+    if (resetEl) {
+      resetEl.addEventListener("click", () => {
+        boxes.forEach((cb) => { cb.checked = false; });
+        syncUi();
+      });
+    }
+    syncUi();
   }
 
   async function refreshLiveRates() {
@@ -753,6 +923,7 @@
   function init() {
     initLoanSimulator();
     initScreener();
+    initGuideChecklist();
     refreshLiveRates();
     const pubBtn = document.getElementById("public-refresh-btn");
     if (pubBtn && document.body.getAttribute("data-market") === "re") {

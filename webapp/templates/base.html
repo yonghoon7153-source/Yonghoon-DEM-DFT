@@ -214,7 +214,8 @@
 </div>
 
 {# ── 만화 확대 라이트박스 ── #}
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="크게 보기 닫기">✕ 닫기</button>
   <img id="lightbox-img" src="" alt="">
 </div>
 {% block overlays %}{% endblock %}

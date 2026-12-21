@@ -77,13 +77,15 @@
   <div class="re-map-subbar">
     <div class="re-map-search-wrap">
       <svg class="re-map-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input type="search" id="re-map-search" class="re-map-search" autocomplete="off" aria-label="구·시·동·아파트 단지·지하철역 검색" placeholder="구·동·아파트 단지·역 검색 (예: 잠실, 은마, 판교역)">
-      <div class="re-map-search-results" id="re-map-search-results" hidden></div>
+      <input type="text" id="re-map-search" class="re-map-search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="re-map-search-results" aria-label="구·시·동·아파트 단지·지하철역 검색" placeholder="구·동·아파트 단지·역 검색 (예: 잠실, 은마, 판교역)">
+      <button type="button" class="re-search-clear" id="re-map-search-clear" aria-label="검색어 지우기" hidden>✕</button>
+      <div class="re-map-search-results" id="re-map-search-results" role="listbox" aria-label="검색 결과" hidden></div>
     </div>
 
-    <div class="re-map-tool-group" role="group" aria-label="권역 빠른 확대">
+    <div class="re-map-tool-group re-preset-strip" role="group" aria-label="권역 빠른 카메라 이동">
+      <span class="re-strip-lbl" aria-hidden="true">이동</span>
       <button type="button" class="re-pill active" data-re-preset="capital">수도권 핵심</button>
-      <button type="button" class="re-pill" data-re-preset="seoul">서울 25구</button>
+      <button type="button" class="re-pill" data-re-preset="seoul">한강·도심 확대</button>
       <button type="button" class="re-pill" data-re-preset="south">강남·판교·수원</button>
       <button type="button" class="re-pill" data-re-preset="north">강북·고양·구리</button>
       <button type="button" class="re-pill" data-re-preset="west">서남·광명·부천</button>
@@ -91,14 +93,16 @@
     </div>
   </div>
 
-  {# 고속도로 개별 노선 ON/OFF 바 (고속도로 토글 ON 시 표시) #}
+  {# 고속도로 개별 노선 ON/OFF 바 (고속도로 토글 ON 시 표시 · 단일 행 가로 스크롤) #}
   <div class="re-subway-bar" id="re-highway-bar" hidden></div>
-  {# 지하철 개별 노선 ON/OFF 바 (지하철 토글 ON 시 표시) #}
+  {# 지하철 개별 노선 ON/OFF 바 (지하철 토글 ON 시 표시 · 단일 행 가로 스크롤) #}
   <div class="re-subway-bar" id="re-subway-bar" hidden></div>
 
-  <div class="re-map-stage" id="re-map-stage">
+  <div class="re-map-stage" id="re-map-stage" tabindex="0" aria-label="수도권 인터랙티브 지도 영역 (키보드 +/− 확대축소, 방향키 이동, 0 초기화)">
     <svg id="re-map-svg" class="re-map-svg" viewBox="0 0 1000 740" role="img" aria-label="서울 25개구 및 경기도 42개 시·구 부동산 인터랙티브 지도"></svg>
     <div class="re-map-tooltip" id="re-map-tooltip" hidden></div>
+    <div class="re-map-wheel-hint" id="re-map-wheel-hint" role="status" aria-live="polite" hidden>Ctrl + 스크롤로 지도 확대·축소 (또는 우측 +/− 버튼)</div>
+    <div class="re-sr-only" id="re-map-live" role="status" aria-live="polite"></div>
 
     {# nihonchizu 영감 플로팅 우측 레이어 개별 ON/OFF 필 스택 #}
     <button type="button" class="re-layers-mobile-btn" id="re-layers-toggle" aria-expanded="false" aria-controls="re-layers-stack">🎛️ 레이어</button>
@@ -116,9 +120,10 @@
 
     <div class="re-map-legend" id="re-map-legend"></div>
     <div class="re-zoom-stack" aria-label="지도 확대 축소">
-      <button type="button" class="re-zoom-btn" id="re-zoom-in" title="확대" aria-label="지도 확대">+</button>
-      <button type="button" class="re-zoom-btn" id="re-zoom-out" title="축소" aria-label="지도 축소">−</button>
-      <button type="button" class="re-zoom-btn" id="re-zoom-home" title="기본 화면" aria-label="지도 기본 위치">⌂</button>
+      <button type="button" class="re-zoom-btn" id="re-zoom-in" title="확대 (+)" aria-label="지도 확대">+</button>
+      <span class="re-zoom-level" id="re-zoom-level" aria-label="현재 배율">2.3×</span>
+      <button type="button" class="re-zoom-btn" id="re-zoom-out" title="축소 (−)" aria-label="지도 축소">−</button>
+      <button type="button" class="re-zoom-btn" id="re-zoom-home" title="기본 화면 (0)" aria-label="지도 기본 위치">⌂</button>
     </div>
   </div>
 </section>
@@ -238,11 +243,11 @@
       <span class="muted" id="re-rates-status" style="font-size:11.5px;">국고채 {% if _latest_obs %}{{ _latest_obs }} 기준{% else %}스냅샷 참고{% endif %}{% if _ns.lag_notes %} ({{ _ns.lag_notes|join('·') }}){% endif %} · COFIX {{ r.cofix_month or '2026-11' }}</span>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px;">
+    <div class="re-bond-grid">
       {% for bid, blabel, bval in [('KR1Y','국고 1년',r.get('kr1y')),('KR3Y','국고 3년',r.get('kr3y')),('KR5Y','국고 5년',r.get('kr5y')),('KR10Y','국고 10년',r.get('kr10y'))] %}
-      <div class="re-kpi" style="padding:8px 9px;text-align:center;">
+      <div class="re-kpi re-bond-cell">
         <div class="re-kpi-label" style="margin-bottom:2px;">{{ blabel }}</div>
-        <div style="font-weight:760;font-size:1rem;font-variant-numeric:tabular-nums;" data-live-bond="{{ bid }}">{% if bval is not none %}{{ "%.2f"|format(bval) }}%{% else %}—{% endif %}</div>
+        <div class="re-bond-val" data-live-bond="{{ bid }}">{% if bval is not none %}{{ "%.2f"|format(bval) }}%{% else %}—{% endif %}</div>
       </div>
       {% endfor %}
     </div>

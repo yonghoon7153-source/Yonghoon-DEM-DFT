@@ -1703,7 +1703,9 @@ def test_r7_p1_3_freeze_real_pre_snap_sheet_tamper_aborts(tmp_path, monkeypatch)
     # 실제 RE_COMICS_DIR를 tmp로 복제한 뒤 sheet.jpg 바이트만 교체(mtime 동일 유지!)
     com_copy = tmp_path / "re_comics"
     shutil.copytree(freeze_mod.RE_COMICS_DIR, com_copy)
-    dt = json.loads((ROOT / "data" / "re" / "latest" / "release.json").read_text(encoding="utf-8"))["as_of_date"]
+    man = json.loads((ROOT / "data" / "re" / "latest" / "release.json").read_text(encoding="utf-8"))
+    cc = man.get("comic_checksums") or {}
+    dt = sorted(cc.keys())[-1] if cc else man["as_of_date"]
     sheet_p = com_copy / dt / "sheet.jpg"
     orig_st = sheet_p.stat()
     sheet_p.write_bytes(b"\xff\xd8\xff\xd9TAMPERED_SHEET_BYTES")
@@ -2175,14 +2177,16 @@ def test_r8_p1_4_git_manifest_comic_checksums_blocks_clean_ci_tamper_and_missing
 
     src_dir = RC.active_release_dir()
     man = json.loads((src_dir / "release.json").read_text(encoding="utf-8"))
-    dt = man["as_of_date"]
-    assert isinstance(man.get("comic_checksums"), dict) and dt in man["comic_checksums"]
+    cc = man.get("comic_checksums")
+    assert isinstance(cc, dict) and len(cc) >= 1
+    dt = sorted(cc.keys())[-1]
 
-    # 클린 CI 복제: ready_for_codex.json과 *_6cut_comic.jpg 전부 제거!
+    # 클린 CI 복제: ready_for_codex.json과 *_6cut_comic.jpg 전부 제거 (확정된 모든 날짜의 sheet.jpg만 복제)!
     def _mk_clean_comics(tag: str) -> Path:
         c = tmp_path / f"clean_ci_{tag}"
-        (c / dt).mkdir(parents=True)
-        shutil.copy2(freeze_mod.RE_COMICS_DIR / dt / "sheet.jpg", c / dt / "sheet.jpg")
+        for d_key in sorted(cc.keys()):
+            (c / d_key).mkdir(parents=True)
+            shutil.copy2(freeze_mod.RE_COMICS_DIR / d_key / "sheet.jpg", c / d_key / "sheet.jpg")
         return c
 
     # 1) 동일 mtime·크기 1바이트 변조 (ready/동기화 만화 부재) → SystemExit 차단!

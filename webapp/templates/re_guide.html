@@ -6,14 +6,20 @@
     <span class="re-badge">대출 · 금리 · 전세안전 · 입지 체크</span>
   </div>
   <h1 style="margin:0 0 8px;font-size:1.4rem;">🧭 수도권 부동산 · 대출 초보자 가이드</h1>
-  <p class="muted" style="margin:0;font-size:var(--fs-sm);line-height:1.55;">
+  <p class="muted" style="margin:0 0 12px;font-size:var(--fs-sm);line-height:1.55;">
     내 집 마련이나 첫 전세 계약을 준비하는 초보자를 위해 스트레스 DSR 3단계, LTV, 전세가율, 3대 업무지구 입지 원리, 정책대출, 그리고 전세사기 예방 체크리스트를 한 페이지에 정리했습니다.
   </p>
+  <nav class="re-quick-jump" aria-label="가이드 섹션 목차">
+    <a class="re-jump-chip" href="#guide-glossary">📚 핵심 개념 6가지</a>
+    <a class="re-jump-chip" href="#guide-loans">🏛️ 정책대출 비교표</a>
+    <a class="re-jump-chip" href="#guide-checklist">🛡️ 5단계 안전 체크리스트</a>
+    <a class="re-jump-chip" href="/re/#re-sim-section">🧮 내 예산 계산기 →</a>
+  </nav>
 </section>
 
-<section style="margin-bottom:20px;" aria-label="핵심 부동산 용어 사전">
+<section id="guide-glossary" class="re-anchor-sec" style="margin-bottom:20px;" aria-label="핵심 부동산 용어 사전">
   <h2 style="margin:0 0 10px;font-size:1.15rem;">📚 핵심 개념 6가지</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
     {% for g in glossary %}
     <article class="re-panel" style="padding:15px 17px;">
       <div class="re-badge re-badge-live" style="margin-bottom:6px;">{{ g.badge }}</div>
@@ -24,10 +30,10 @@
   </div>
 </section>
 
-<section class="re-panel" style="margin-bottom:20px;" aria-label="정책대출 비교표">
+<section id="guide-loans" class="re-panel re-anchor-sec" style="margin-bottom:20px;" aria-label="정책대출 비교표">
   <h2 style="margin:0 0 10px;font-size:1.15rem;">🏛️ 무주택자 정책대출 핵심 비교표 (참고)</h2>
-  <div style="overflow-x:auto;">
-    <table class="re-rate-table" style="min-width:640px;">
+  <div class="re-policy-table-wrap">
+    <table class="re-rate-table re-policy-table">
       <thead>
         <tr>
           <th>정책 상품</th>
@@ -41,34 +47,42 @@
       <tbody>
         {% for pl in snap.rates.policy_loans %}
         <tr>
-          <td>
+          <td data-label="정책 상품" class="re-policy-name-cell">
             <strong>{{ pl.name }}</strong>
-            {% if pl.url %}<div style="font-size:11px;margin-top:2px;"><a href="{{ pl.url }}" target="_blank" rel="noopener noreferrer">{{ pl.source or '공식 안내' }} ↗</a></div>{% endif %}
+            {% if pl.url %}<div style="font-size:12px;margin-top:3px;"><a class="re-ext-inline" href="{{ pl.url }}" target="_blank" rel="noopener noreferrer">{{ pl.source or '공식 안내' }} ↗</a></div>{% endif %}
           </td>
-          <td>{{ pl.target }}</td>
-          <td>{{ pl.income }}</td>
-          <td>{{ pl.house_cap }}</td>
-          <td>{{ pl.limit }}</td>
-          <td class="mono" style="font-weight:700;white-space:nowrap;">{{ pl.rate }}</td>
+          <td data-label="지원 대상">{{ pl.target }}</td>
+          <td data-label="소득 기준">{{ pl.income }}</td>
+          <td data-label="주택가액">{{ pl.house_cap }}</td>
+          <td data-label="최대 한도"><strong>{{ pl.limit }}</strong></td>
+          <td data-label="금리 밴드" class="mono" style="font-weight:700;white-space:nowrap;">{{ pl.rate }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-  <div class="muted" style="margin-top:8px;font-size:11.5px;">※ 정책대출 한도·금리는 2026년 12월 확인 기준(금융위 정책대출 조정표·주택금융공사 2026-12 공시)이며 신청 전 <a href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener noreferrer">주택도시기금 ↗</a>·<a href="https://www.hf.go.kr/" target="_blank" rel="noopener noreferrer">한국주택금융공사 ↗</a>·<a href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y" target="_blank" rel="noopener noreferrer">HUG 전세보증 ↗</a>에서 공식 최신 기준을 반드시 확인하세요.</div>
+  <div class="muted" style="margin-top:10px;font-size:12px;line-height:1.6;">※ 정책대출 한도·금리는 2026년 12월 확인 기준(금융위 정책대출 조정표·주택금융공사 2026-12 공시)이며 신청 전 <a class="re-ext-inline" href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener noreferrer">주택도시기금 ↗</a> · <a class="re-ext-inline" href="https://www.hf.go.kr/" target="_blank" rel="noopener noreferrer">한국주택금융공사 ↗</a> · <a class="re-ext-inline" href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y" target="_blank" rel="noopener noreferrer">HUG 전세보증 ↗</a>에서 공식 최신 기준을 반드시 확인하세요.</div>
 </section>
 
-<section class="re-panel" aria-label="계약 전 5단계 안전 체크리스트">
-  <h2 style="margin:0 0 12px;font-size:1.15rem;">🛡️ 내 집 마련 · 전세 계약 전 5단계 안전 체크리스트</h2>
-  <div style="display:grid;gap:10px;">
-    {% for ck in checklists %}
-    <div style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);">
-      <div style="width:42px;height:42px;border-radius:10px;background:#166549;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;">{{ ck.step }}</div>
-      <div>
-        <div style="font-weight:740;font-size:var(--fs-md);margin-bottom:4px;">{{ ck.title }}</div>
-        <div class="muted" style="font-size:var(--fs-xs);line-height:1.55;">{{ ck.detail }}</div>
-      </div>
+<section id="guide-checklist" class="re-panel re-anchor-sec" aria-label="계약 전 5단계 안전 체크리스트">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+    <h2 style="margin:0;font-size:1.15rem;">🛡️ 내 집 마련 · 전세 계약 전 5단계 안전 체크리스트</h2>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="re-badge re-badge-live" id="re-guide-progress" role="status" aria-live="polite">완료 0/{{ checklists|length }}</span>
+      <button type="button" class="re-pill" id="re-guide-check-reset" style="min-height:32px;padding:3px 10px;font-size:12px;" hidden>↺ 초기화</button>
     </div>
+  </div>
+  <p class="muted" style="margin:0 0 12px;font-size:var(--fs-xs);">임장·계약 직전 하나씩 체크해 보세요. 체크 상태는 이 기기에 자동 저장됩니다.</p>
+  <div class="re-check-list" id="re-guide-check-list">
+    {% for ck in checklists %}
+    <label class="re-check-card">
+      <input type="checkbox" class="re-check-input" data-re-guide-check="{{ ck.step }}">
+      <span class="re-check-step" aria-hidden="true">{{ ck.step }}</span>
+      <span class="re-check-body">
+        <span class="re-check-title">{{ ck.title }}</span>
+        <span class="re-check-detail muted">{{ ck.detail }}</span>
+      </span>
+    </label>
     {% endfor %}
   </div>
 </section>

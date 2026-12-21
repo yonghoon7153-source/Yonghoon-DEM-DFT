@@ -3100,15 +3100,52 @@
 
     var lb = document.getElementById("lightbox");
     var lbImg = document.getElementById("lightbox-img");
+    var lbCloseBtn = document.getElementById("lightbox-close");
     if (lb && lbImg) {
+      var lbTrigger = null;
+      var closeLightbox = function () {
+        if (lb.hidden) return;
+        lb.hidden = true;
+        if (lbTrigger && typeof lbTrigger.focus === "function") {
+          try { lbTrigger.focus(); } catch (e) {}
+        }
+        lbTrigger = null;
+      };
       document.querySelectorAll(".zoomable-comic, .comic-img-wrap img, .comic-sheet-full img, [data-lightbox]").forEach(function (img) {
-        img.addEventListener("click", function () {
+        if (!img.hasAttribute("tabindex")) img.setAttribute("tabindex", "0");
+        if (!img.hasAttribute("role")) img.setAttribute("role", "button");
+        var openLb = function () {
+          lbTrigger = img;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
           lb.hidden = false;
+          if (lbCloseBtn) {
+            try { lbCloseBtn.focus(); } catch (e) {}
+          }
+        };
+        img.addEventListener("click", openLb);
+        img.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openLb();
+          }
         });
       });
-      lb.addEventListener("click", function () { lb.hidden = true; });
+      if (lbCloseBtn) {
+        lbCloseBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          closeLightbox();
+        });
+      }
+      lb.addEventListener("click", function (ev) {
+        if (ev.target === lb || ev.target === lbCloseBtn) closeLightbox();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !lb.hidden) {
+          ev.preventDefault();
+          closeLightbox();
+        }
+      });
     }
 
     var refBtn = document.getElementById("refresh-btn");
