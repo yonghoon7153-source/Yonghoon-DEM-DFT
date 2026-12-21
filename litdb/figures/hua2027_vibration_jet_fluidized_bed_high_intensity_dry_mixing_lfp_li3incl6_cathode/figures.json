@@ -1,0 +1,1034 @@
+{
+ "slug": "hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "PT1_dry_processing_main.pdf",
+  "PT1_dry_processing_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. a) Schematic drawing of the assisted fluidized bed with high velocity jet assistance. b) Overview on the forces acting on the particles in the assisted fluidized bed.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    420.0,
+    530.6,
+    721.3
+   ],
+   "w": 1944,
+   "h": 1256,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.667,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. a) Schematic of the high intensity mixer. b) Stressing conditions and forces acting on the particles within the high intensity mixer.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    484.7,
+    530.3,
+    730.8
+   ],
+   "w": 1943,
+   "h": 1026,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.454,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. a) Schematic particle size distribution of LIC. b) SEM-Image of in-house synthesized LIC after the comminution step but before mixing with LFP and CB.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.7,
+    564.8,
+    542.6,
+    730.8
+   ],
+   "w": 2042,
+   "h": 692,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.573,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. SEM images of assisted fluidized bed mixing with a nozzle diameter of 0.4 mm, a distance of the nozzle to the distributor plate of 1 cm and a) 1 min processing time and b) 60 min processing time. SEM images of the mixtures from high-intensity mixing for 60 min at c) 4 m/s tip speed and d) 40 m/s tip speed.",
+   "rotated_deg": 0,
+   "bbox": [
+    121.2,
+    49.6,
+    474.0,
+    272.0
+   ],
+   "w": 1472,
+   "h": 928,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.427,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. a) SEM image segmentation workflow. LIC particle sizes obtained from image segmentation for b) of assisted fluidized bed mixing with a nozzle diameter of 0.4 mm and a distance of the nozzle to the distributor plate of 1 cm and different mixing times and c) high-intensity mixing for 60 min at different tip speeds.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    310.1,
+    566.0,
+    599.0
+   ],
+   "w": 2228,
+   "h": 1204,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.657,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. a) Temporal evolution of electronic powder conductivity for the assisted fluidized bed mixtures at different nozzle diameters and nozzle distances. Measurements were conducted in triplicate. b) Electronic powder conductivity of the SSB mixtures prepared via high-intensity mixing at different tip speeds. c) Temporal evolution of the powder bulk density for the assisted fluidized bed mixtures at different nozzle diameters and nozzle distances. d) Powder bulk density of the SSB mixtures prepared via high-intensity mixing at different tip speeds.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.8,
+    566.0,
+    452.0
+   ],
+   "w": 2228,
+   "h": 1677,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.826,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Dependence of LIC particle size on the electronic powder conductivity of the SSB mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    50.3,
+    566.0,
+    262.0
+   ],
+   "w": 1107,
+   "h": 883,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.893,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. a) Mean specific discharge capacity of 10 cycles at 0.1C for the SSB mixtures obtained from high-intensity mixing as well as assisted fluidized bed mixing at different mixing times. b) Mean specific discharge capacity as a function of the LIC median particle size obtained from SEM image analysis. c) Property-Property relationship between the electronic powder conductivity and the mean specific discharge capacity. d) Schematic representation of the main microstructural changes upon tip speed increase (high-intensity mixer) and mixing time increase (assisted fluidized bed).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.7,
+    50.0,
+    530.3,
+    436.0
+   ],
+   "w": 1941,
+   "h": 1609,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.825,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 10,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Mean specific discharge capacity as a function of the specific energy input by the high-intensity mixer and assisted fluidized bed.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    526.1,
+    274.3,
+    721.3
+   ],
+   "w": 929,
+   "h": 815,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.862,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Electrochemical performance of SSB cathode mixtures processed for 90 minutes: (a) Discharge capacities for mixture V1 (0.4 mm nozzle and 1 cm distance). (b) Discharge capacity for mixture V2 (0.8 mm nozzle and 1 cm distance) and (c) V3 (0.8 mm nozzle and 10 cm distance), showing significantly lower capacity.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    87.8,
+    570,
+    516.0
+   ],
+   "w": 2125,
+   "h": 1812,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.955,
+   "recrop": "2026-12-21 도구 크롭 위에 SI 머리글 'Supporting Information' 이 들어 있어 손으로 다시 자름",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 그림 S1 a–c",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: REM images of V1 (0.4 mm nozzle and 1 cm distance) over time: a) 1 min b) 10 min c) 30 min d) 60 min e) 90 min, showing that comminution of the LIC over process time.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    68.4,
+    533.3,
+    321.8
+   ],
+   "w": 1953,
+   "h": 1057,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.458,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: REM images of V1 (0.4 mm nozzle and 1 cm distance) over time: a) 1 min b) 10 min c) 30 min d) 60 min e) 90 min, showing that comminution of the LIC over process time.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    392.8,
+    533.3,
+    637.7
+   ],
+   "w": 1953,
+   "h": 1022,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.569,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Schematic of cell used for SSB half-cell assembly.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    442.5,
+    340.4
+   ],
+   "w": 1574,
+   "h": 1149,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.741,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: EIS measurement of in-house synthesized LIC and calculation of ionic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    383.0,
+    530.5,
+    710.9
+   ],
+   "w": 1941,
+   "h": 1368,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.89,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 4,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: XRD of in-house synthesized LIC",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    530.5,
+    348.5
+   ],
+   "w": 1941,
+   "h": 1183,
+   "dpi": 300,
+   "src": "PT1_dry_processing_SI.pdf",
+   "blank": 0.949,
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: Read 로 원 크롭을 열어 패널 · 축 · 표식 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Overview of LFP-LIC-CB mixing with the vibration assisted fluidized bed.",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    343.4,
+    563.5,
+    404.4
+   ],
+   "w": 1093,
+   "h": 282,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "blank": 0.806,
+   "recrop": "2026-12-21 도구 크롭이 쪽 전체 (본문 · 그림 1 · 머리글) 를 물어 손으로 다시 자름",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 표 1 (제목 + 표)",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p2_sulfide_transfer",
+   "kind": "text",
+   "label": "p2_sulfide_transfer",
+   "page": 2,
+   "file": "txt_p2_sulfide_transfer.png",
+   "caption": "본문 문장 크롭 — LIC · LFP 는 모델계 · 황화물은 연성 · 낮은 영률 · 산화물은 단단 · 할라이드 영률은 이론 연구 한 편 [45] 뿐 → 필요한 응력 세기는 재료마다 다르다",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    538.6,
+    563.5,
+    685.4
+   ],
+   "w": 1093,
+   "h": 640,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p3_materials_5843",
+   "kind": "text",
+   "label": "p3_materials_5843",
+   "page": 3,
+   "file": "txt_p3_materials_5843.png",
+   "caption": "본문 문장 크롭 — 2.1 재료: LFP : CB : LIC = 58 : 4 : 38 (질량) · LIC 수계 합성 뒤 유성 볼밀 600 rpm 4 min (5 mm)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    94.1,
+    294.5,
+    158.4
+   ],
+   "w": 1094,
+   "h": 296,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p3_bed_vibration_gas",
+   "kind": "text",
+   "label": "p3_bed_vibration_gas",
+   "page": 3,
+   "file": "txt_p3_bed_vibration_gas.png",
+   "caption": "본문 문장 크롭 — 2.2 유동층: 지름 5 → 10 cm · 진동 17.6 Hz · 진폭 1 mm · N2 15 L/min = 겉보기 기체 속도 3.18 cm/s",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    190.8,
+    294.5,
+    390.1
+   ],
+   "w": 1095,
+   "h": 831,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 듀엣: 다시 자른 뒤 Read 로 낱장 확인",
+   "recrop": "2026-12-22 되돌아보기: 끝 줄이 문장 중간에서 끊겨 아래로 늘려 다시 자름"
+  },
+  {
+   "key": "txt_p3_jet_batch",
+   "kind": "text",
+   "label": "p3_jet_batch",
+   "page": 3,
+   "file": "txt_p3_jet_batch.png",
+   "caption": "본문 문장 크롭 — 제트: N2 7 bar · 구멍 0.4 · 0.8 mm · 목에서 320 m/s · 노즐 높이 1 · 10 cm · 최대 90 min · 100 g 배치",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    390.7,
+    294.5,
+    412.1
+   ],
+   "w": 1094,
+   "h": 539,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     3,
+     "L",
+     390.7,
+     412.1
+    ],
+    [
+     3,
+     "R",
+     52.1,
+     146.6
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p4_mixer_stress",
+   "kind": "text",
+   "label": "p4_mixer_stress",
+   "page": 4,
+   "file": "txt_p4_mixer_stress.png",
+   "caption": "본문 문장 크롭 — 2.3 고강도 믹서: 15 g · 끝 속도 40 m/s 까지 · 60 min · 응력 세 곳 (틈 · 입자끼리 · 날개) 중 날개 충돌이 가장 세다 [26]",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    52.1,
+    294.5,
+    200.2
+   ],
+   "w": 1094,
+   "h": 645,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p4_powder_sigma",
+   "kind": "text",
+   "label": "p4_powder_sigma",
+   "page": 4,
+   "file": "txt_p4_powder_sigma.png",
+   "caption": "본문 문장 크롭 — 2.4.1 전자 분말 전도도: 1 g 시료 셋 · 10 mA 까지 · 3.45 MPa 에서의 값",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    251.5,
+    294.5,
+    367.4
+   ],
+   "w": 1094,
+   "h": 511,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p4_cell_380_80MPa",
+   "kind": "text",
+   "label": "p4_cell_380_80MPa",
+   "page": 4,
+   "file": "txt_p4_cell_380_80MPa.png",
+   "caption": "본문 문장 크롭 — 2.4.2 셀: LPSCl 40 mg + LIC 40 mg · 양극 ≈11 mg · 380 MPa 3 min · In/InLi · 10 Nm ≈80 MPa · 0.1C · 1.9–3.4 V",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    413.5,
+    294.5,
+    476.6
+   ],
+   "w": 1094,
+   "h": 846,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     4,
+     "L",
+     413.5,
+     476.6
+    ],
+    [
+     4,
+     "R",
+     52.1,
+     178.6
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p4_sem_pellet",
+   "kind": "text",
+   "label": "p4_sem_pellet",
+   "page": 4,
+   "file": "txt_p4_sem_pellet.png",
+   "caption": "본문 문장 크롭 — 2.5 SEM: 380 MPa 3 min 펠릿 · 후방산란 (LIC 밝음 · LFP 회색 · CB 와 공극은 둘 다 검정) — 단면 · 연마 말 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    212.4,
+    563.5,
+    307.7
+   ],
+   "w": 1093,
+   "h": 425,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p5_psd_limits",
+   "kind": "text",
+   "label": "p5_psd_limits",
+   "page": 5,
+   "file": "txt_p5_psd_limits.png",
+   "caption": "본문 문장 크롭 — 화상 입도의 한계: SEM 해상도 (가는 LIC 놓침) · 입자 수 적음 · 큰 LIC 추세는 믿을 만하다",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    472.6,
+    294.5,
+    556.6
+   ],
+   "w": 1094,
+   "h": 499,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     5,
+     "L",
+     472.6,
+     556.6
+    ],
+    [
+     5,
+     "R",
+     52.1,
+     74.4
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p5_x50_both",
+   "kind": "text",
+   "label": "p5_x50_both",
+   "page": 5,
+   "file": "txt_p5_x50_both.png",
+   "caption": "본문 문장 크롭 — LIC 중앙 입도: 유동층 10 → 2.5 µm (시간) · 믹서 ≈12 → ≈2.5 µm (끝 속도 4 → 40 m/s)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    74.4,
+    563.5,
+    314.2
+   ],
+   "w": 1094,
+   "h": 1000,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 듀엣: 다시 자른 뒤 Read 로 낱장 확인",
+   "recrop": "2026-12-22 되돌아보기: 끝 줄이 문장 중간에서 끊겨 아래로 늘려 다시 자름"
+  },
+  {
+   "key": "txt_p5_x10_limit",
+   "kind": "text",
+   "label": "p5_x10_limit",
+   "page": 5,
+   "file": "txt_p5_x10_limit.png",
+   "caption": "본문 문장 크롭 — x10 하한 ≈2 µm 의 두 해석 (SEM 해상도 · 작은 입자일수록 단단함) [47,48]",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    409.2,
+    563.5,
+    545.3
+   ],
+   "w": 1093,
+   "h": 595,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p6_sigma_blank_values",
+   "kind": "text",
+   "label": "p6_sigma_blank_values",
+   "page": 6,
+   "file": "txt_p6_sigma_blank_values.png",
+   "caption": "본문 문장 크롭 — 60 min 뒤 끝값 전도도 문장: 'σel = at 60 min' — 숫자가 빠진 채 인쇄된 곳 둘",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    676.1,
+    563.5,
+    739.2
+   ],
+   "w": 1094,
+   "h": 412,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     6,
+     "R",
+     676.1,
+     739.2
+    ],
+    [
+     7,
+     "L",
+     505.0,
+     527.3
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p7_nozzle_collision",
+   "kind": "text",
+   "label": "p7_nozzle_collision",
+   "page": 7,
+   "file": "txt_p7_nozzle_collision.png",
+   "caption": "본문 문장 크롭 — 노즐 0.8 mm 가 더 약한 까닭 (저자 해석): 유선이 넓어져 벽 충돌 속도가 떨어진다 · 입자–벽 충돌이 주 기전",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    652.8,
+    294.5,
+    736.8
+   ],
+   "w": 1094,
+   "h": 1109,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     7,
+     "L",
+     652.8,
+     736.8
+    ],
+    [
+     7,
+     "R",
+     505.0,
+     673.7
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p8_same_trend",
+   "kind": "text",
+   "label": "p8_same_trend",
+   "page": 8,
+   "file": "txt_p8_same_trend.png",
+   "caption": "본문 문장 크롭 — 두 장치가 '같은 추세 = 비슷한 미세구조' 이지만 같은 LIC 입도에서 유동층 전도도가 높다 (CB 해응집이 덜함 · 재응집)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    565.9,
+    294.5,
+    691.9
+   ],
+   "w": 1094,
+   "h": 553,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p8_electronic_not_limiting",
+   "kind": "text",
+   "label": "p8_electronic_not_limiting",
+   "page": 8,
+   "file": "txt_p8_electronic_not_limiting.png",
+   "caption": "본문 문장 크롭 — 0.1C 에서는 전자 망이 한계가 아니고 LIC 입도 · 균질 분포가 한계 · 고율에서는 전자가 중요해질 것",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    568.3,
+    563.5,
+    673.7
+   ],
+   "w": 1093,
+   "h": 467,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p9_time_batch",
+   "kind": "text",
+   "label": "p9_time_batch",
+   "page": 8,
+   "file": "txt_p9_time_batch.png",
+   "caption": "본문 문장 크롭 — 끝값 용량 ≈110 mAh/g 까지: 믹서 30 min · 15 g ↔ 유동층 60 min · 100 g",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    726.0,
+    563.5,
+    736.8
+   ],
+   "w": 1094,
+   "h": 498,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     8,
+     "R",
+     726.0,
+     736.8
+    ],
+    [
+     9,
+     "L",
+     489.1,
+     584.4
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p9_sigma_proxy",
+   "kind": "text",
+   "label": "p9_sigma_proxy",
+   "page": 9,
+   "file": "txt_p9_sigma_proxy.png",
+   "caption": "본문 문장 크롭 — 전자 분말 전도도를 용량의 빠른 대리 지표로 (같은 조성 · 이 재료계 한정)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    521.8,
+    563.5,
+    657.6
+   ],
+   "w": 1093,
+   "h": 594,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p10_energy_4to6",
+   "kind": "text",
+   "label": "p10_energy_4to6",
+   "page": 10,
+   "file": "txt_p10_energy_4to6.png",
+   "caption": "본문 문장 크롭 — 비에너지: 20 m/s 30 min ≈1000 kJ/kg → 60 mAh/g · 40 m/s 4000–6000 kJ/kg → 110 · 유동층 0.4 mm ≈1000 kJ/kg → 4–6 배 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    340.8,
+    294.5,
+    509.8
+   ],
+   "w": 1094,
+   "h": 809,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름 · 단 · 쪽에 걸친 것은 위에서 아래로 이어 붙임 (parts = [쪽, 단, y0, y1])",
+   "parts": [
+    [
+     10,
+     "L",
+     340.8,
+     509.8
+    ],
+    [
+     10,
+     "R",
+     52.1,
+     63.8
+    ]
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p10_compressor_excluded",
+   "kind": "text",
+   "label": "p10_compressor_excluded",
+   "page": 10,
+   "file": "txt_p10_compressor_excluded.png",
+   "caption": "본문 문장 크롭 — 유동층 비에너지에는 압축기 에너지가 들어 있지 않다 (전체 효율은 크게 낮아진다)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    367.2,
+    563.5,
+    409.4
+   ],
+   "w": 1093,
+   "h": 204,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "txt_p11_indirect_caveat",
+   "kind": "text",
+   "label": "p11_indirect_caveat",
+   "page": 11,
+   "file": "txt_p11_indirect_caveat.png",
+   "caption": "본문 문장 크롭 — 결론의 단서: 전도도는 간접 측정 · 3D FIB-SEM 필요 · 황화물 · 산화물로 옮기려면 응력 세기를 다시 보정",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    335.8,
+    294.5,
+    440.4
+   ],
+   "w": 1094,
+   "h": 464,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 카드 인용 문장 · 줄 사이 빈 화소 줄에서 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "eq_1_powder_sigma",
+   "kind": "equation",
+   "label": "1_powder_sigma",
+   "page": 4,
+   "file": "eq_1_powder_sigma.png",
+   "caption": "식 (1) 분말 비전도도 σ_spec = l/(R·A) · 3.45 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    366.5,
+    294.5,
+    396.5
+   ],
+   "w": 1094,
+   "h": 153,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "eq_2_area_diameter",
+   "kind": "equation",
+   "label": "2_area_diameter",
+   "page": 4,
+   "file": "eq_2_area_diameter.png",
+   "caption": "식 (2) 넓이 등가 지름 d = 2·√(A/π) — 분할된 LIC 영역 넓이 A",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    411.4,
+    563.5,
+    441.4
+   ],
+   "w": 1093,
+   "h": 153,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "eq_3_q3_weight",
+   "kind": "equation",
+   "label": "3_q3_weight",
+   "page": 5,
+   "file": "eq_3_q3_weight.png",
+   "caption": "식 (3) 부피 가중 q3,k = n_k·d_k³ / Σ n_i·d_i³ — 원문 표기 그대로 (칸 너비로 나누지 않음)",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    96.5,
+    294.5,
+    128.4
+   ],
+   "w": 1094,
+   "h": 161,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "eq_4_specific_energy_mixer",
+   "kind": "equation",
+   "label": "4_specific_energy_mixer",
+   "page": 10,
+   "file": "eq_4_specific_energy_mixer.png",
+   "caption": "식 (4) 믹서 비에너지 E_m,M = E_m,p/ν = ∫(P − P0)dt / m — P0 = 빈 믹서 동력",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    157.4,
+    294.5,
+    187.4
+   ],
+   "w": 1094,
+   "h": 153,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  },
+  {
+   "key": "eq_5_specific_energy_jet",
+   "kind": "equation",
+   "label": "5_specific_energy_jet",
+   "page": 10,
+   "file": "eq_5_specific_energy_jet.png",
+   "caption": "식 (5) 제트 에너지 E_M = ṁ·w_t = A·p0·√(κ/(Rs·T0)·(2/(κ+1))^((κ+1)/(κ−1)))·cp·T0·[1 − (p1/p0)^((κ−1)/κ)]",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    292.8,
+    294.5,
+    337.4
+   ],
+   "w": 1094,
+   "h": 214,
+   "dpi": 300,
+   "src": "PT1_dry_processing_main.pdf",
+   "manual_crop": "2026-12-21 litdb-curator (듀엣): 수동 크롭 (PyMuPDF 300 dpi) — 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-21 듀엣 litdb-curator: 자른 뒤 Read 로 열어 (모음판) 첫 줄 · 끝 줄 · 이웃 단 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "PT1_dry_processing_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "PT1_dry_processing_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
