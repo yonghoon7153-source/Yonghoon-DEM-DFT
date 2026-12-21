@@ -2,7 +2,7 @@ import { critiqueById } from "../data/kb.ts";
 import { practiceCopy } from "../data/homePractice.ts";
 import { PrepNotes } from "../components/PrepNotes.tsx";
 import ReviewDialog from "../components/ReviewDialog.tsx";
-import { missingNotice, type Measurement } from "../lib/coachingChoice.ts";
+import { missingNotice, usable, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
 import { dialogueTurn, speaksCasually } from "../lib/dialogue.ts";
@@ -15,13 +15,13 @@ import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
 import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
-import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, RULES, stageFor, missionHow, missionMet, speechBlend } from "../lib/habit.ts";
+import { countsAsPracticeDay, manualCredit, COMEBACK_MISSION, MISSIONS, applySession, currentStreak, measurable, pickMission, practiceDays, RULES, stageFor, missionHow, missionMet, speechBlend } from "../lib/habit.ts";
 import { paceState } from "../lib/pace.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { coach, coachingText, liveLine, type Cue } from "../data/coaching.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import { unlockAudio } from "../lib/voice.ts";
-import { liveJudge } from "../lib/loop.ts";
+import { liveJudge, liveMetrics, type ChipKey, type LampKey } from "../lib/loop.ts";
 import { requestScreenLock, releaseScreenLock } from "../lib/media.ts";
 import { RECORD_FAILED, RECORD_UNSUPPORTED, STORAGE_FAILED } from "../lib/recording.ts";
 import { ScriptPad } from "../components/DrivePanel.tsx";
@@ -36,8 +36,6 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const [choosing,setChoosing]=useState(!!devices);
   const [localOnly,setLocalOnly]=useState(false);
   const s = localOnly ? {...data.settings,voiceOn:false,sendFrames:false} : data.settings;
-  const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
-  const tip = mission && critiqueById(mission.critique);
   const [phase, setPhase] = useState<Phase>("setup");
   const [opening, setOpening] = useState<Opening>();
   const [talkId, setTalkId] = useState(() => BUILTIN_TALKS.find(t => t.id === reprise?.talkId)?.id ?? (data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id));
@@ -47,6 +45,11 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   });
   const [stt,setStt]=useState(s.useStt);
   const [cam, setCam] = useState(s.useCamera);
+  const measures = usable({camera:cam, speech:stt});
+  // 고른 방식으로 잴 수 없는 미션이면 준비 화면에서 바로 바꾼다. 기기를 다시 켜면 처음 미션으로 돌아온다.
+  const planned = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
+  const mission = planned && !measurable(planned, measures) ? pickMission(data.sessions, today, data.habit.pendingComeback, measures) : planned;
+  const tip = mission && critiqueById(mission.critique);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [nudge, setNudge] = useState<Cue & { line: string } | null>(null);
@@ -556,14 +559,14 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           </section>
           <section>
             <h3>소리 크기·멈춤·시간만 확인</h3>
-            <p id="local-note">카메라와 받아쓰기 없이 기기에서 측정해요. 이번 연습과 결과는 자막만 제공해요.</p>
+            <p id="local-note">카메라와 받아쓰기 없이 기기에서 측정해요. 미션도 이 방식으로 이룰 수 있는 것만 나와요. 이번 연습과 결과는 자막만 제공해요.</p>
             <button className="btn" aria-describedby="local-note" onClick={()=>choose(false,false)}>마이크만으로 시작</button>
           </section>
           {cam!==stt && <button className="btn" onClick={()=>choose(cam,stt)}>현재 선택으로 시작 · {cam?"카메라 통계":"받아쓰기 음성"} 전송 동의</button>}
           <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
         </ReviewDialog>}
         <section className="start-bar" aria-label="연습 시작">
-          <p className="small mode-note" id="mode-note">{missingNotice({camera:cam,speech:stt})}</p>
+          <p className="small mode-note" id="mode-note">{missingNotice({camera:cam,speech:stt})}{mission && mission !== planned && ` 미션은 ‘${practiceCopy(mission).title}’로 바꿨어요.`}</p>
           <button type="button" className="preflight" onClick={() => {
             document.getElementById("device-choices")?.focus({preventScroll:true});
             setup.current?.querySelector(".device-notes")?.scrollIntoView({block:"start"});
@@ -633,6 +636,15 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const t = snap?.t ?? sensor.current?.now() ?? 0;
   const mm = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const pace = paceState(snap?.pace20s, paceGoal);
+  const shown = liveMetrics({ mic: hasMic, camera: hasCamera, speech: measures.speech });
+  const judged = liveJudge(snap, paceGoal);
+  const lampNames: Record<LampKey, string> = { attitude: "태도", breaks: "끊김", flow: "흐름" };
+  const chips: Record<ChipKey, JSX.Element> = {
+    pace: <li key="pace" className={pace === "na" || pace === "ok" ? pace : "warn"}>속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b><small>음절/분</small></li>,
+    fillers: <li key="fillers" className={snap?.fillersLastMin == null ? "na" : snap.fillersLastMin >= 6 ? "warn" : "ok"}>군말 <b>{snap?.fillersLastMin ?? "—"}</b><small>/1분</small></li>,
+    facing: <li key="facing" className={snap?.facing == null ? "na" : snap.facing ? "ok" : "warn"}>카메라 쪽 <b>{snap?.facing == null ? "—" : snap.facing ? "봄" : "안 봄"}</b></li>,
+    volume: <li key="volume" className={snap?.rmsDb == null ? "na" : snap.speaking ? "ok" : ""}>소리 <b>{snap?.rmsDb == null ? "—" : snap.speaking ? "말함" : "조용"}</b></li>,
+  };
   const counted = countsAsPracticeDay(t);
   const mode = manual ? "수동 연습" : !hasMic ? "카메라만" : !hasCamera ? "마이크만" : "카메라와 마이크";
 
@@ -687,23 +699,12 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           {manual && !question && <p className="muted">‘질문 받기’로 직접 연습해 보세요. 녹화나 자동 분석 없이 시간만 재요.</p>}
           {snap?.uncertain && !question && <p className="small" role="status">받아쓰기가 맞나요? 신뢰도가 낮거나 확인되지 않아 속도와 군말 판단을 보류했어요.</p>}
           {snap?.interim && <p className="interim">{snap.interim}</p>}
-          {!manual && <>
-          {(() => {
-            const j = liveJudge(snap, paceGoal);
-            const L = (k: string, v: string) => (
-              <li className={v} key={k}>
-                {k} <b>{v === "ok" ? "좋아요" : v === "warn" ? "살펴요" : "—"}</b>
-              </li>
-            );
-            return <ul className="lamps" aria-label="가벼운 판단">{[L("태도", j.attitude), L("끊김", j.breaks), L("흐름", j.flow)]}</ul>;
-          })()}
-          <ul className="chips" aria-label="실시간 지표">
-            <li className={pace === "na" || pace === "ok" ? pace : "warn"}>속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b><small>음절/분</small></li>
-            <li className={snap?.fillersLastMin == null ? "na" : snap.fillersLastMin >= 6 ? "warn" : "ok"}>군말 <b>{snap?.fillersLastMin ?? "—"}</b><small>/1분</small></li>
-            <li className={snap?.facing == null ? "na" : snap.facing ? "ok" : "warn"}>카메라 쪽 <b>{snap?.facing == null ? "—" : snap.facing ? "봄" : "안 봄"}</b></li>
-            <li className={snap?.rmsDb == null ? "na" : snap.speaking ? "ok" : ""}>소리 <b>{snap?.rmsDb == null ? "—" : snap.speaking ? "말함" : "조용"}</b></li>
-          </ul>
-          </>}
+          {!manual && <div className={shown.lamps.length + shown.chips.length > 2 ? "live-metrics" : "live-metrics one-row"}>
+            <ul className="lamps" aria-label="가벼운 판단">{shown.lamps.map((key) => (
+              <li className={judged[key]} key={key}>{lampNames[key]} <b>{judged[key] === "ok" ? "좋아요" : judged[key] === "warn" ? "살펴요" : "—"}</b></li>
+            ))}</ul>
+            <ul className="chips" aria-label="실시간 지표">{shown.chips.map((key) => chips[key])}</ul>
+          </div>}
         </div>
       </div>
       <div className="live-actions">

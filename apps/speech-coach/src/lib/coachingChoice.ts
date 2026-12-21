@@ -1,6 +1,13 @@
 import type {SessionRecord} from "./types.ts";
+import type {AppData} from "./store.ts";
+import {sttSupported} from "./sense.ts";
 
 export type Measurement = {camera:boolean; speech:boolean; localOnly?:boolean};
+/** 이 기기에서 실제로 잴 수 있는 것. 받아쓰기가 없는 브라우저는 켜 두어도 말속도와 군말이 나오지 않는다. */
+export const usable = ({camera,speech}:Measurement):Measurement => ({camera, speech:speech && sttSupported()});
+/** 저장해 둔 측정 방식. 아직 고르지 않았으면 무엇을 골라도 미션이 그대로이도록 마이크만으로 본다. */
+export const savedMeasurement = ({flags,settings}:Pick<AppData,"flags"|"settings">):Measurement =>
+  usable(flags["measurement:v1"] ? {camera:settings.useCamera, speech:settings.useStt} : {camera:false, speech:false});
 export function missingNotice({camera,speech}:Measurement){
   if(camera && speech) return "카메라와 받아쓰기를 사용해요. 권한과 인식 상태에 따라 일부 결과가 빠질 수 있어요.";
   if(!camera && !speech) return "마이크로 소리 크기·멈춤·시간을 확인해요. 말속도·군말·시선은 측정하지 않아요.";

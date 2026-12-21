@@ -3,6 +3,7 @@
 // 순수 함수만 둔다 (저장은 store.ts) — 시험(tests/habit.test.ts)이 날짜를 주입해서 돌린다.
 // 못 하는 것: 알림을 보내지 않는다 (P0 는 푸시 없음 · 앱을 열었을 때만 계산).
 
+import type { Measurement } from "./coachingChoice.ts";
 import type { SessionRecord } from "./types.ts";
 import { PACE, type PaceRange } from "./pace.ts";
 import { itemScore, itemValues } from "./score.ts";
@@ -272,21 +273,25 @@ export interface Mission {
   how: string;
   minutes: number;
   audience: boolean; // 청중 미션 (질문 답하기)
+  needs?: "speech" | "camera"; // 목표를 재는 데 꼭 필요한 것. 없으면 마이크만으로 이룰 수 있다
 }
+
+/** 이 측정 방식으로 목표를 이뤘는지 알 수 있는 미션인가 */
+export const measurable = (m: Mission, by: Measurement) => !m.needs || by[m.needs];
 
 const paceHow = (goal: PaceRange) => `숫자 앞에서 한 박자 쉬기. 목표: 분당 ${goal.min}–${goal.max}음절.`;
 /** 미션 설명. 말속도 목표는 설정에서 바꾼 값으로 보여 준다. */
 export const missionHow = (m: Mission, goal: PaceRange) => m.id === "m-pace" ? paceHow(goal) : m.how;
 
 export const MISSIONS: Mission[] = [
-  { id: "m-filler", critique: "D-FILLER", title: "오늘은 군말 줄이기 하나만", how: "3분 동안 '음·어·이제' 대신 입을 닫고 쉬어 보기. 목표: 분당 4번 이하.", minutes: 3, audience: false },
-  { id: "m-gaze", critique: "N-GAZE", title: "오늘은 카메라 쪽 보기 하나만", how: "문장을 시작할 때마다 카메라(맨 뒷줄 청중)를 보기. 목표: 60% 이상.", minutes: 3, audience: false },
-  { id: "m-pace", critique: "D-PACE", title: "오늘은 말 속도 하나만", how: paceHow(PACE), minutes: 3, audience: false },
+  { id: "m-filler", critique: "D-FILLER", title: "오늘은 군말 줄이기 하나만", how: "3분 동안 '음·어·이제' 대신 입을 닫고 쉬어 보기. 목표: 분당 4번 이하.", minutes: 3, audience: false, needs: "speech" },
+  { id: "m-gaze", critique: "N-GAZE", title: "오늘은 카메라 쪽 보기 하나만", how: "문장을 시작할 때마다 카메라(맨 뒷줄 청중)를 보기. 목표: 60% 이상.", minutes: 3, audience: false, needs: "camera" },
+  { id: "m-pace", critique: "D-PACE", title: "오늘은 말 속도 하나만", how: paceHow(PACE), minutes: 3, audience: false, needs: "speech" },
   { id: "m-mono", critique: "D-MONO", title: "오늘은 강조 낱말 하나만", how: "장마다 낱말 하나를 높고 느리게. 목표: 높낮이 변화 2반음 이상.", minutes: 3, audience: false },
-  { id: "m-hook", critique: "C-HOOK", title: "오늘은 첫 1분 결론 하나만", how: "'오늘 보여드릴 것은 한 가지입니다'로 시작해 결론을 먼저.", minutes: 2, audience: false },
+  { id: "m-hook", critique: "C-HOOK", title: "오늘은 첫 1분 결론 하나만", how: "'오늘 보여드릴 것은 한 가지입니다'로 시작해 결론을 먼저.", minutes: 2, audience: false, needs: "speech" },
   { id: "m-pause", critique: "D-PAUSE", title: "오늘은 막힘 없이 잇기 하나만", how: "막히면 그 장의 한 줄 요약을 말하고 넘어가기. 목표: 긴 멈춤 3분에 1번 이하.", minutes: 3, audience: false },
   { id: "m-qa", critique: "Q-LEN", title: "오늘은 청중 질문 두 개", how: "질문 두 개에 결론 한 문장 → 근거 → 한계 순서로, 각 20–90초.", minutes: 4, audience: true },
-  { id: "m-qa-first", critique: "Q-FILLER", title: "오늘은 답변 첫마디 하나만", how: "질문을 듣고 1초 쉬고, 군말 없이 결론부터.", minutes: 3, audience: true },
+  { id: "m-qa-first", critique: "Q-FILLER", title: "오늘은 답변 첫마디 하나만", how: "질문을 듣고 1초 쉬고, 군말 없이 결론부터.", minutes: 3, audience: true, needs: "speech" },
 ];
 
 export const COMEBACK_MISSION: Mission = {
@@ -298,20 +303,25 @@ export const COMEBACK_MISSION: Mission = {
   audience: true,
 };
 
-/** 오늘의 미션 — 규칙: 약한 항목 우선 · 같은 항목 3일 연속 금지 · 7일 중 2일 이상 청중 미션 */
-export function pickMission(sessions: SessionRecord[], today: string, pendingComeback: boolean): Mission {
+/** 오늘의 미션 — 규칙: 지금 방식으로 잴 수 있는 것만 · 약한 항목 우선 · 같은 항목 3일 연속 금지 · 7일 중 2일 이상 청중 미션 */
+export function pickMission(sessions: SessionRecord[], today: string, pendingComeback: boolean, by: Measurement = { camera: true, speech: true }): Mission {
   if (pendingComeback) return COMEBACK_MISSION;
+  const missions = MISSIONS.filter((m) => measurable(m, by)); // 질문 미션은 늘 남아서 비지 않는다
+  // 오늘 이미 한 미션은 그대로 둔다. 연습하고 측정 방식을 바꿔도 홈의 미션이 바뀌지 않는다.
+  const started = sessions.filter((s) => s.date === today).map((s) => missions.find((m) => m.id === s.missionId)).filter((m) => !!m).at(-1);
+  if (started) return started;
   const last7 = sessions.filter((s) => s.missionId && daysBetween(s.date, today) < 7 && daysBetween(s.date, today) >= 1);
   const recentMissionIds = [...new Set(sessions.filter((s) => s.missionId && daysBetween(s.date, today) >= 1 && daysBetween(s.date, today) <= 2).map((s) => s.missionId!))];
   const audienceDays = new Set(last7.filter((s) => MISSIONS.find((m) => m.id === s.missionId)?.audience).map((s) => s.date)).size;
   const daysLeftInWindow = 7 - new Set(last7.map((s) => s.date)).size;
   const needAudience = audienceDays < 2 && (daysLeftInWindow <= 2 || audienceDays === 0);
-  const pool = MISSIONS.filter((m) => (needAudience ? m.audience : true)).filter((m) => {
+  const fresh = missions.filter((m) => (needAudience ? m.audience : true)).filter((m) => {
     // 같은 미션이 어제·그제 연속이면 제외
     const d1 = sessions.some((s) => s.missionId === m.id && s.date === addDays(today, -1));
     const d2 = sessions.some((s) => s.missionId === m.id && s.date === addDays(today, -2));
     return !(d1 && d2);
   });
+  const pool = fresh.length ? fresh : missions;
   // 약한 항목: 최근 5세션 평균 점수가 가장 낮은 것. 오늘 기록은 빼야 연습한 뒤에도 오늘의 미션이 그대로다.
   const recent = sessions.filter((s) => s.date < today).slice(-5);
   let best: Mission | null = null;
@@ -329,8 +339,7 @@ export function pickMission(sessions: SessionRecord[], today: string, pendingCom
   }
   if (best) return best;
   // 순환: 날짜로 결정 (같은 날 같은 미션)
-  const n = Math.abs(hash(today)) % pool.length;
-  return pool[n] ?? MISSIONS[0];
+  return pool[Math.abs(hash(today)) % pool.length];
 }
 
 function hash(s: string): number {

@@ -13,6 +13,7 @@ import { MemoryNotice } from "../components/MemoryAlbum.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { dialogueTurn, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { homeSituation, keptLine, noteHomeLine } from "../lib/homeLine.ts";
+import { savedMeasurement } from "../lib/coachingChoice.ts";
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
@@ -33,7 +34,8 @@ export default function Home({ app }: { app: AppApi }) {
   const progress = next ? Math.round(100 * (data.habit.affinity - stage.min) / (next.min - stage.min)) : 100;
   const bondHint = next ? `‘${next.name}’까지 ${remaining}점` : "가장 가까운 사이예요";
   const temp = temperature(days, today);
-  const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
+  const measured = savedMeasurement(data);
+  const mission = pickMission(data.sessions, today, data.habit.pendingComeback, measured);
   const state = todayState(data.sessions, data.manualLog, today, mission.id);
   const doneToday = state !== "open";
   const [voicePrompt,showVoicePrompt]=useState(false);
@@ -49,7 +51,7 @@ export default function Home({ app }: { app: AppApi }) {
     const drift = stage.level < data.habit.peakLevel && (away ?? 0) <= 1; // 식은 뒤 돌아와 연습 중 — 서운함만
     const rem = reminderDue({ now: new Date(), today, on: s.remindOn, hour: s.remindHour, practicedToday: doneToday, lastPracticeDate: data.habit.lastPracticeDate, lastRemindDate: data.lastRemindDate ?? null });
     const sit = homeSituation({ done: doneToday, comeback: data.habit.pendingComeback, reminder: rem.due && data.sessions.length ? rem.situation : null, firstToday, drift, daysAway: data.sessions.length ? away : null });
-    const tomorrow = pickMission(data.sessions, addDays(today, 1), false);
+    const tomorrow = pickMission(data.sessions, addDays(today, 1), false, measured);
     const ctx = dialogueTurn({ stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, ...speechOptions(data), recent: data.recentLines, keep: keptLine(data.homeLines, today, sit), vars: { ...contextVars({ topic: s.researchTopic.trim() ? prep.topic || s.researchTopic : undefined, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[data.sessions.length - 1]?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak: streak >= 2 ? streak : "", done: state === "met" ? title : "", next: practiceCopy(tomorrow).title } });
     // The mission is already beside the coach. Give the greeting its own turn.
     return say(sit, ctx);
@@ -159,7 +161,7 @@ export default function Home({ app }: { app: AppApi }) {
             {state === "met" ? "오늘 미션 완료" : state === "practiced" ? "오늘 연습 완료 · 더 해 볼 미션" : data.habit.pendingComeback ? "다시 만난 날" : "오늘의 미션"}
           </p>
           <h2 id="today-title"><span>{title}</span></h2>
-          <p className="practice-line">{first ? "말속도와 군말, 시선을 점검할 수 있어요." : hint}</p>
+          <p className="practice-line">{first ? "시작할 때 고르면 말속도와 군말, 시선도 재요." : hint}</p>
           <button type="button" className="btn big primary begin-today" aria-haspopup={first ? "dialog" : undefined}
             onClick={begin}>
             <LabIcon name="play" size={21}/>{doneToday ? "한 번 더 연습하기" : "오늘 연습 시작"}

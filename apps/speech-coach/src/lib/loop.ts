@@ -44,6 +44,18 @@ export function liveJudge(s: Snapshot | null, goal: PaceRange): { attitude: Lamp
   return { attitude, breaks, flow: pace === "na" || pace === "ok" ? pace : "warn" };
 }
 
+/** 이번 연습에서 값이 나올 자리만 화면에 둔다. ‘—’는 곧 값이 들어온다는 뜻으로만 쓴다. */
+export type LampKey = "attitude" | "breaks" | "flow";
+export type ChipKey = "pace" | "fillers" | "facing" | "volume";
+export function liveMetrics(by: { mic: boolean; camera: boolean; speech: boolean }): { lamps: LampKey[]; chips: ChipKey[] } {
+  const only = <K extends string>(all: [K, boolean][]) => all.filter(([, on]) => on).map(([key]) => key);
+  const speech = by.speech && by.mic; // 받아쓰기는 마이크 없이 돌지 않는다
+  return {
+    lamps: only([["attitude", by.camera], ["breaks", by.mic], ["flow", speech]]),
+    chips: only([["pace", speech], ["fillers", speech], ["facing", by.camera], ["volume", by.mic]]),
+  };
+}
+
 /** 기기에서 만드는 준비 (밤 준비가 없거나 다리 서버가 없을 때) — 기록·설정에 있는 것만 쓴다 */
 export function localPrep(o: { today: string; topic?: string; sessions: SessionRecord[]; feedback?: DeepFeedback | null }): DailyPrep {
   const last = o.sessions[o.sessions.length - 1];
