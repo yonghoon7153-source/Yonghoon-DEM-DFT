@@ -578,26 +578,59 @@
       });
     };
 
-    // N-01 + P1-03 (WCAG 2.4.7): 모바일(<=640px)에서 숨겨진 thead 정렬 버튼 Tab 제외 + 리사이즈 시 활성 포커스를 가시 정렬 드롭다운으로 안전 이전!
+    const focusSafely = (el) => {
+      if (!el || typeof el.focus !== "function") return false;
+      try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) { return false; } }
+      return true;
+    };
+    const advFilterEls = [sidoEl, zoneEl, regEl, maxPriceEl, minJrEl, maxGbdEl, trendEl].filter(Boolean);
+    const isAdvOpen = () => Boolean(advBox && advBox.classList && typeof advBox.classList.contains === "function" && advBox.classList.contains("is-open"));
+    const isInAdvBox = (el) => {
+      if (!el) return false;
+      if (advFilterEls.includes(el)) return true;
+      if (advBox && typeof advBox.contains === "function") {
+        try { return advBox.contains(el); } catch (_) {}
+      }
+      return false;
+    };
+
+    // N-01 + P1-03 (WCAG 2.4.7): <=640px↔>640px 리사이즈 시 숨겨지는 정렬 버튼(6)·세부 필터(7)·모바일 토글 버튼(1)의 활성 포커스를 가시 컨트롤로 안전 이전!
     const syncMobileSortTabOrder = () => {
-      if (!tableEl) return;
       const isMob = (typeof window !== "undefined" && Number(window.innerWidth || 1280) <= 640);
+      const ae = typeof document !== "undefined" ? document.activeElement : null;
       let focusedHiddenSort = false;
-      tableEl.querySelectorAll("thead [data-sort-col]").forEach((btn) => {
-        if (isMob) {
-          if (typeof document !== "undefined" && document.activeElement === btn) {
-            focusedHiddenSort = true;
+      if (tableEl) {
+        tableEl.querySelectorAll("thead [data-sort-col]").forEach((btn) => {
+          if (isMob) {
+            if (ae === btn) focusedHiddenSort = true;
+            btn.setAttribute("tabindex", "-1");
+          } else {
+            btn.removeAttribute("tabindex");
           }
-          btn.setAttribute("tabindex", "-1");
-        } else {
-          btn.removeAttribute("tabindex");
+        });
+      }
+      const focusedHiddenAdv = Boolean(isMob && !isAdvOpen() && isInAdvBox(ae));
+      const focusedHiddenMore = Boolean(!isMob && moreBtn && ae === moreBtn);
+      const pickVisible = (cands) => {
+        for (let i = 0; i < cands.length; i++) {
+          const c = cands[i];
+          if (!c || typeof c.focus !== "function") continue;
+          if (c.hidden) continue;
+          if (isMob && !isAdvOpen() && isInAdvBox(c)) continue;
+          if (!isMob && moreBtn && c === moreBtn) continue;
+          return c;
         }
-      });
+        return null;
+      };
       if (focusedHiddenSort) {
-        const safeTarget = sortEl || qEl || sidoEl || document.getElementById("re-scr-reset");
-        if (safeTarget && typeof safeTarget.focus === "function") {
-          try { safeTarget.focus({ preventScroll: true }); } catch (_) { try { safeTarget.focus(); } catch (__) {} }
-        }
+        const safeTarget = pickVisible([sortEl, qEl, moreBtn, sidoEl, resetBtn]) || sortEl || qEl || sidoEl || resetBtn;
+        focusSafely(safeTarget);
+      } else if (focusedHiddenAdv) {
+        const safeTarget = pickVisible([moreBtn, qEl, sortEl]) || moreBtn || qEl || sortEl;
+        focusSafely(safeTarget);
+      } else if (focusedHiddenMore) {
+        const safeTarget = pickVisible([sidoEl, qEl, sortEl]) || sidoEl || qEl || sortEl;
+        focusSafely(safeTarget);
       }
     };
     syncMobileSortTabOrder();
@@ -629,7 +662,13 @@
       syncQuickChipUi(activeChip);
       syncSortHeaders(f.sortKey);
       const hasAnyFilter = activeChip !== "all" || f.sortKey !== "wow_desc";
-      if (resetBtn) resetBtn.hidden = !hasAnyFilter;
+      if (resetBtn) {
+        const wasResetFocused = !hasAnyFilter && typeof document !== "undefined" && document.activeElement === resetBtn;
+        resetBtn.hidden = !hasAnyFilter;
+        if (wasResetFocused) {
+          focusSafely(qEl || sortEl || moreBtn || sidoEl);
+        }
+      }
 
       if (loadError) {
         if (countEl) countEl.textContent = "불러오기 실패";
@@ -765,6 +804,9 @@
         const open = advBox.classList.toggle("is-open");
         moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
         moreBtn.classList.toggle("active", open);
+        if (!open && typeof document !== "undefined" && isInAdvBox(document.activeElement)) {
+          focusSafely(moreBtn);
+        }
       });
     }
 

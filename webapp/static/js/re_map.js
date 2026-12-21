@@ -1148,12 +1148,25 @@
             if (showSeoul && k >= 2.0) {
               const rScale = ((subCssPx + 0.4) * invPx) / 12;
               const rFsScreen = 12 * rScale;
-              const rW = estimateTextW("한 강", rFsScreen) + 16;
-              const rH = rFsScreen + 10;
+              // P2-02 (Round 6): letter-spacing(0.16em)·stroke(3px)·y=3 베이스라인 포함 전체 잉크 박스를 visRect 내부로 엄격 제한!
+              const rW = estimateTextW("한 강", rFsScreen) * 1.26 + 4.5 * rScale + 12;
+              const rTop = rFsScreen * 0.98 + 2.5 * rScale + 2;
+              const rBot = rFsScreen * 0.28 + 2.5 * rScale + 2;
+              const rH = rTop + rBot;
+              const edgePad = 4 * invPx;
               for (let ci = 0; ci < cands.length; ci++) {
                 const pt = state.proj(cands[ci][0], cands[ci][1]);
                 const [sx, sy] = toScreenPt(pt[0], pt[1]);
-                const box = { x: sx - rW / 2, y: sy - rH / 2, w: rW, h: rH };
+                const baseSy = sy + 3 * rScale;
+                const box = { x: sx - rW / 2, y: baseSy - rTop, w: rW, h: rH };
+                if (
+                  box.x < visRect.minX + edgePad ||
+                  box.x + box.w > visRect.maxX - edgePad ||
+                  box.y < visRect.minY + edgePad ||
+                  box.y + box.h > visRect.maxY - edgePad
+                ) {
+                  continue;
+                }
                 if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
                   placed.push(box);
                   hanLbl.setAttribute(
@@ -1201,13 +1214,23 @@
             return;
           }
           const [sx, sy] = toScreenPt(cx, cy);
-          if (sx < visRect.minX || sx > visRect.maxX || sy < visRect.minY || sy > visRect.maxY) {
+          const lbl = lg.querySelector(".re-lm-label");
+          const lw = Math.max(24, estimateTextW(lbl ? lbl.textContent : "", lmFs) * 1.16 + 4.5 * lmScale + 10);
+          const halfW = Math.max(lw / 2, 8.8 * lmScale + 2);
+          const topY = sy - 13 * lmScale - lmFs * 0.98 - 2.6 * lmScale - 2;
+          const botY = sy + 8.8 * lmScale + 2;
+          const box = { x: sx - halfW, y: topY, w: halfW * 2, h: botY - topY };
+          const edgePad = 4 * invPx;
+          // P2-02 (Round 6): 랜드마크 마커·라벨 전체 잉크 박스가 visRect 내부에 완전히 들어올 때만 표시(가장자리 잘림 0건)!
+          if (
+            box.x < visRect.minX + edgePad ||
+            box.x + box.w > visRect.maxX - edgePad ||
+            box.y < visRect.minY + edgePad ||
+            box.y + box.h > visRect.maxY - edgePad
+          ) {
             hideLm(lg);
             return;
           }
-          const lbl = lg.querySelector(".re-lm-label");
-          const lw = Math.max(24, estimateTextW(lbl ? lbl.textContent : "", lmFs) * 1.08 + 12);
-          const box = { x: sx - lw / 2, y: sy - 13 * lmScale - lmFs - 4, w: lw, h: lmFs + 22 * lmScale + 8 };
           if (placed.some((p) => rectsOverlap(p, box)) || allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
             hideLm(lg);
             return;
@@ -1408,8 +1431,16 @@
     // P1-A: 현재 포커스된 지역/랜드마크가 팬·줌으로 화면 밖으로 이동하면 즉시 가시 지도 컨테이너로 포커스 이전!
     if (focusedLostToOffscreen && mapStageNode && typeof mapStageNode.focus === "function") {
       try { mapStageNode.focus({ preventScroll: true }); } catch (_) { try { mapStageNode.focus(); } catch (__) {} }
-      const tipEl = document.getElementById("re-map-tooltip");
-      if (tipEl) tipEl.hidden = true;
+      if (typeof state.hideActiveTooltip === "function") {
+        state.hideActiveTooltip();
+      } else {
+        const tipEl = document.getElementById("re-map-tooltip");
+        if (tipEl) tipEl.hidden = true;
+      }
+    }
+    // P1-02 (Round 6): 리사이즈·글꼴 확대·팬·줌 직후 활성 툴팁 재측정·재클램핑(스테이지 외부 이탈 0건)!
+    if (typeof state.syncActiveTooltip === "function") {
+      state.syncActiveTooltip();
     }
   }
 
@@ -1840,10 +1871,21 @@
       const r = await fetch("/static/geo/seoul_dongs.json", fetchOpts);
       if (!r.ok) return null;
       const d = await r.json();
-      // P2-09 + P2-B: 빈 by_gu·손상 배열([{}]/[null])·대상 구 누락 객체는 절대 캐시하지 않고 재시도 시 cache:"reload" 적용!
-      if (d && isValidByGu(d.by_gu)) {
-        state.seoulDongs = d.by_gu;
-        return state.seoulDongs;
+      // P2-09 + P2-B + P2-01 (Round 6): 구별 개별 검증 통과 항목만 선별 캐시 — 정상 구+손상 구 혼합 응답에서도 손상 좌표 캐시 유입 0건!
+      if (d && d.by_gu && typeof d.by_gu === "object" && !Array.isArray(d.by_gu)) {
+        const sanitized = {};
+        let validCount = 0;
+        Object.keys(d.by_gu).forEach((k) => {
+          if (isValidSeoulDongList(d.by_gu[k])) {
+            sanitized[k] = d.by_gu[k];
+            validCount += 1;
+          }
+        });
+        if (validCount > 0 && (!needSeoulKb || Boolean(sanitized[needSeoulKb]))) {
+          const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : {};
+          state.seoulDongs = Object.assign({}, prev, sanitized);
+          return state.seoulDongs;
+        }
       }
       return null;
     } catch (err) {
@@ -2750,13 +2792,25 @@
         const r = baseR * pinVisualScale;
         placed.push({ x: sx - r, y: sy - r, w: r * 2, h: r * 2 });
       });
+      // 1-c) P2-03 (Round 6): 이동된 핀의 원위치 표시점(anchorDot) 점유 영역도 placed에 선등록 → 단지명·동명 글리프 겹침 0건!
+      ordered.forEach((item) => {
+        const rOx = Number(item.origX.toFixed(1));
+        const rOy = Number(item.origY.toFixed(1));
+        const rPx = Number(item.px.toFixed(1));
+        const rPy = Number(item.py.toFixed(1));
+        if (Math.hypot(rPx - rOx, rPy - rOy) <= 0.5 && Math.hypot(item.px - item.origX, item.py - item.origY) <= 0.5) return;
+        const [ox, oy] = toScr(item.origX, item.origY);
+        if (ox < mmVis.minX - 10 || ox > mmVis.maxX + 10 || oy < mmVis.minY - 10 || oy > mmVis.maxY + 10) return;
+        const adr = Math.max(5.8, 2.8 + 2.6 * invPx);
+        placed.push({ x: ox - adr, y: oy - adr, w: adr * 2, h: adr * 2 });
+      });
 
       // 2) P1-05: 선택 단지(isSelectedCx) 최우선 배치 + 보정 좌표 기준 엄격 충돌 검사(강제 겹침 폴백 완전 제거!)
       gCallouts.innerHTML = "";
       const cxCssPx = (mmK >= 1.8 ? 11.0 : 10.4) * fBoost;
       const cxScale = (cxCssPx * invPx) / 12;
       const cxStageFs = 12 * cxScale;
-      const cxH = cxStageFs + 5;
+      const cxH = cxStageFs * 1.24 + 5;
 
       const calloutQueue = ordered.slice().sort((a, b) => {
         const pa = (a.isSelectedCx ? 4 : 0) + (a.isActiveDong ? 2 : 0) + (a.isFlagship ? 1 : 0);
@@ -2891,7 +2945,7 @@
       const dongCssPx = (mmK >= 2.2 ? 10.2 : mmK >= 1.4 ? 9.4 : 8.8) * fBoost;
       const dScale = (dongCssPx * invPx) / 12;
       const dStageFs = 12 * dScale;
-      const dH = dStageFs + 4;
+      const dH = dStageFs * 1.24 + 5;
       const dongNudgesSeoul = [
         [0, 0],
         [0, -5],
@@ -2946,7 +3000,7 @@
             if (!dc.isGgCluster && dc.polys && dc.polys.length) {
               if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys, dc.text, mmK)) continue;
             }
-            const box = { x: sx - dw / 2, y: sy - dStageFs * 0.92 - 2, w: dw, h: dH };
+            const box = { x: sx - dw / 2, y: sy - dStageFs * 0.96 - 2, w: dw, h: dH };
             if (!placed.some((b) => rectsOverlap(b, box))) {
               chosen = { sx, sy, wx, wy, box };
               break;
@@ -3993,37 +4047,104 @@
       gWash.appendChild(wg);
     });
 
-    // P1-E + P1-02 (WCAG 1.4.13): 호버 고정(포인터 도주 금지)·호버/포커스 독립 상태 유지·실측 크기 스테이지 내부 엄격 클램핑·Escape 즉시 해제!
+    // P1-E + P1-01 + P1-02 (WCAG 1.4.13): 호버 고정·인접 지역 안전 통로(safe corridor) 보호·리사이즈/글꼴/변환 시 실측 재클램핑·Escape 즉시 해제!
     let tipHideTimer = null;
+    let tipSwitchTimer = null;
+    let tipPendingSwitchKb = null;
+    let tipPendingSwitchPt = null;
     let tipHoverRegionKb = null;
     let tipHoverPopup = false;
     let tipFocusRegionKb = null;
+    let tipShownKb = null;
+    let tipShownByHover = false;
+    let tipBoxRel = null;
+    let tipOriginPt = null;
+    let tipCorridorStartMs = 0;
     const cancelTipHide = () => {
       if (tipHideTimer) {
         clearTimeout(tipHideTimer);
         tipHideTimer = null;
       }
     };
+    const cancelTipSwitch = () => {
+      if (tipSwitchTimer) {
+        clearTimeout(tipSwitchTimer);
+        tipSwitchTimer = null;
+      }
+      tipPendingSwitchKb = null;
+      tipPendingSwitchPt = null;
+    };
     const hideTipImmediate = () => {
       cancelTipHide();
+      cancelTipSwitch();
       tipHoverRegionKb = null;
       tipHoverPopup = false;
       tipFocusRegionKb = null;
+      tipShownKb = null;
+      tipShownByHover = false;
+      tipBoxRel = null;
+      tipOriginPt = null;
+      tipCorridorStartMs = 0;
       if (tooltip) tooltip.hidden = true;
     };
     const scheduleTipHide = () => {
       cancelTipHide();
       tipHideTimer = setTimeout(() => {
         tipHideTimer = null;
-        if (tipHoverPopup || tipHoverRegionKb) return;
+        if (tipHoverPopup || tipHoverRegionKb || tipPendingSwitchKb) return;
         if (tipFocusRegionKb) {
-          showTipForRegion(tipFocusRegionKb, null);
+          showTipForRegion(tipFocusRegionKb, null, false);
           return;
         }
+        tipShownKb = null;
+        tipShownByHover = false;
+        tipBoxRel = null;
+        tipOriginPt = null;
         if (tooltip) tooltip.hidden = true;
       }, 180);
     };
-    const positionTipAtClient = (clientX, clientY) => {
+    const isInTooltipCorridor = (rx, ry) => {
+      if (!tipBoxRel) return false;
+      const b = tipBoxRel;
+      if (rx >= b.left - 12 && rx <= b.right + 12 && ry >= b.top - 12 && ry <= b.bottom + 12) return true;
+      if (!tipOriginPt) return false;
+      const ox = tipOriginPt[0], oy = tipOriginPt[1];
+      const minX = Math.min(ox, b.left) - 14;
+      const maxX = Math.max(ox, b.right) + 14;
+      const minY = Math.min(oy, b.top) - 14;
+      const maxY = Math.max(oy, b.bottom) + 14;
+      if (rx < minX || rx > maxX || ry < minY || ry > maxY) return false;
+      // P0(호버/이탈 지점) → 툴팁 최근접점 선분 거리 또는 P0-툴팁 외곽 4꼭짓점 부채꼴(안전 삼각형) 내부 검사
+      const cx = Math.max(b.left, Math.min(b.right, ox));
+      const cy = Math.max(b.top, Math.min(b.bottom, oy));
+      const vx = cx - ox, vy = cy - oy;
+      const vLenSq = vx * vx + vy * vy;
+      const t = vLenSq > 1e-6 ? Math.max(0, Math.min(1, ((rx - ox) * vx + (ry - oy) * vy) / vLenSq)) : 0;
+      const px = ox + t * vx, py = oy + t * vy;
+      if (Math.hypot(rx - px, ry - py) <= 18) return true;
+      const corners = [
+        [b.left, b.top],
+        [b.right, b.top],
+        [b.right, b.bottom],
+        [b.left, b.bottom],
+      ];
+      let minAng = Infinity, maxAng = -Infinity;
+      const baseAng = Math.atan2(cy - oy, cx - ox);
+      const normDiff = (a) => {
+        let d = a - baseAng;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        return d;
+      };
+      for (let i = 0; i < corners.length; i++) {
+        const diff = normDiff(Math.atan2(corners[i][1] - oy, corners[i][0] - ox));
+        if (diff < minAng) minAng = diff;
+        if (diff > maxAng) maxAng = diff;
+      }
+      const pDiff = normDiff(Math.atan2(ry - oy, rx - ox));
+      return pDiff >= minAng - 0.12 && pDiff <= maxAng + 0.12;
+    };
+    const positionTipAtClient = (clientX, clientY, gapPx) => {
       if (!tooltip || !stage) return;
       const rect = stage.getBoundingClientRect();
       const measuredW = tooltip.offsetWidth || 0;
@@ -4034,17 +4155,22 @@
       const tipH = Math.min(maxTipH, measuredH > 0 ? measuredH : 118);
       const maxLx = Math.max(6, rect.width - tipW - 6);
       const maxLy = Math.max(6, rect.height - tipH - 6);
-      let lx = clientX - rect.left + 8;
-      let ly = clientY - rect.top + 8;
-      if (lx > maxLx) lx = clientX - rect.left - tipW - 8;
-      if (ly > maxLy) ly = clientY - rect.top - tipH - 8;
-      tooltip.style.left = Math.max(6, Math.min(maxLx, lx)).toFixed(2) + "px";
-      tooltip.style.top = Math.max(6, Math.min(maxLy, ly)).toFixed(2) + "px";
+      const gap = Number.isFinite(gapPx) ? gapPx : 2;
+      let lx = clientX - rect.left + gap;
+      let ly = clientY - rect.top + gap;
+      if (lx > maxLx) lx = clientX - rect.left - tipW - gap;
+      if (ly > maxLy) ly = clientY - rect.top - tipH - gap;
+      const finalLx = Math.max(6, Math.min(maxLx, lx));
+      const finalLy = Math.max(6, Math.min(maxLy, ly));
+      tooltip.style.left = finalLx.toFixed(2) + "px";
+      tooltip.style.top = finalLy.toFixed(2) + "px";
+      tipBoxRel = { left: finalLx, top: finalLy, right: finalLx + tipW, bottom: finalLy + tipH };
     };
-    const showTipForRegion = (kbCode, clientPt) => {
+    const showTipForRegion = (kbCode, clientPt, fromHover) => {
       const liveReg = state.regionsByCode[kbCode];
       if (!tooltip || !liveReg) return;
       cancelTipHide();
+      cancelTipSwitch();
       const hasW = liveReg.wow_sale_pct != null && Number.isFinite(Number(liveReg.wow_sale_pct));
       const w = hasW ? Number(liveReg.wow_sale_pct) : null;
       const wTxt = hasW ? `${w > 0 ? "+" : ""}${w.toFixed(2)}%` : "—";
@@ -4056,8 +4182,12 @@
         <div class="muted" style="font-size:11px;margin-top:3px;">클릭·Enter 시 동별·대표 아파트 단지 확장 (Esc 닫기)</div>
       `;
       tooltip.hidden = false;
+      tipShownKb = kbCode;
+      tipShownByHover = Boolean(fromHover);
       if (clientPt) {
-        positionTipAtClient(clientPt[0], clientPt[1]);
+        const rect = stage ? stage.getBoundingClientRect() : { left: 0, top: 0 };
+        tipOriginPt = [clientPt[0] - rect.left, clientPt[1] - rect.top];
+        positionTipAtClient(clientPt[0], clientPt[1], 2);
       } else if (stage && state.regionSvgGeom && state.regionSvgGeom[kbCode]) {
         const geom = state.regionSvgGeom[kbCode];
         const rect = stage.getBoundingClientRect();
@@ -4078,11 +4208,80 @@
         const s = Math.min(rect.width / STAGE_W, rect.height / STAGE_H);
         const offX = (rect.width - STAGE_W * s) / 2;
         const offY = (rect.height - STAGE_H * s) / 2;
-        positionTipAtClient(rect.left + offX + sx * s, rect.top + offY + sy * s);
+        tipOriginPt = [offX + sx * s, offY + sy * s];
+        positionTipAtClient(rect.left + offX + sx * s, rect.top + offY + sy * s, 8);
       }
     };
-    const onTipEnter = () => { tipHoverPopup = true; cancelTipHide(); };
+    const scheduleTipSwitch = (kbCode, clientPt, delayMs) => {
+      cancelTipSwitch();
+      tipPendingSwitchKb = kbCode;
+      tipPendingSwitchPt = clientPt;
+      tipSwitchTimer = setTimeout(() => {
+        const targetKb = tipPendingSwitchKb;
+        const targetPt = tipPendingSwitchPt;
+        tipSwitchTimer = null;
+        tipPendingSwitchKb = null;
+        tipPendingSwitchPt = null;
+        if (tipHoverPopup) return;
+        if (targetKb && tipHoverRegionKb === targetKb) {
+          showTipForRegion(targetKb, targetPt, true);
+        }
+      }, delayMs);
+    };
+    const syncActiveTooltip = () => {
+      if (!tooltip || tooltip.hidden || !stage) return;
+      const activeKb = tipFocusRegionKb || tipShownKb;
+      if (!activeKb) return;
+      const activePath = gRegions ? gRegions.querySelector(`path[data-kb="${activeKb}"]`) : null;
+      if (activePath && activePath.getAttribute("tabindex") === "-1") {
+        hideTipImmediate();
+        return;
+      }
+      if (tipFocusRegionKb && activeKb === tipFocusRegionKb && !tipHoverPopup && !tipHoverRegionKb) {
+        showTipForRegion(tipFocusRegionKb, null, false);
+        return;
+      }
+      const rect = stage.getBoundingClientRect();
+      const measuredW = tooltip.offsetWidth || 0;
+      const measuredH = tooltip.offsetHeight || 0;
+      const maxTipW = Math.max(120, rect.width - 12);
+      const maxTipH = Math.max(80, rect.height - 12);
+      const tipW = Math.min(maxTipW, measuredW > 0 ? measuredW : 235);
+      const tipH = Math.min(maxTipH, measuredH > 0 ? measuredH : 118);
+      const maxLx = Math.max(6, rect.width - tipW - 6);
+      const maxLy = Math.max(6, rect.height - tipH - 6);
+      const curL = parseFloat(tooltip.style.left);
+      const curT = parseFloat(tooltip.style.top);
+      if (Number.isFinite(curL) && Number.isFinite(curT)) {
+        const nl = Math.max(6, Math.min(maxLx, curL));
+        const nt = Math.max(6, Math.min(maxLy, curT));
+        tooltip.style.left = nl.toFixed(2) + "px";
+        tooltip.style.top = nt.toFixed(2) + "px";
+        tipBoxRel = { left: nl, top: nt, right: nl + tipW, bottom: nt + tipH };
+      } else {
+        showTipForRegion(activeKb, null, tipShownByHover);
+      }
+    };
+    state.syncActiveTooltip = syncActiveTooltip;
+    state.hideActiveTooltip = hideTipImmediate;
+    const onTipEnter = () => { tipHoverPopup = true; cancelTipHide(); cancelTipSwitch(); };
     const onTipLeave = () => { tipHoverPopup = false; scheduleTipHide(); };
+    const onStageTipMove = (ev) => {
+      if (!ev || ev.__reTipMoveHandled) return;
+      ev.__reTipMoveHandled = true;
+      if (!tipPendingSwitchKb || !tooltip || tooltip.hidden || tipHoverPopup || !stage) return;
+      if (!Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return;
+      const rect = stage.getBoundingClientRect();
+      const rx = ev.clientX - rect.left;
+      const ry = ev.clientY - rect.top;
+      if (isInTooltipCorridor(rx, ry)) {
+        if (Date.now() - tipCorridorStartMs < 700) {
+          scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 280);
+        }
+      } else {
+        tipPendingSwitchPt = [ev.clientX, ev.clientY];
+      }
+    };
     const onDocTipEsc = (ev) => {
       if (ev.key === "Escape" && tooltip && !tooltip.hidden) {
         hideTipImmediate();
@@ -4091,6 +4290,9 @@
     if (tooltip) {
       tooltip.addEventListener("mouseenter", onTipEnter);
       tooltip.addEventListener("mouseleave", onTipLeave);
+    }
+    if (stage) {
+      stage.addEventListener("mousemove", onStageTipMove);
     }
     document.addEventListener("keydown", onDocTipEsc);
 
@@ -4121,15 +4323,42 @@
       });
       p.addEventListener("mouseenter", (ev) => {
         tipHoverRegionKb = r.kb_code;
-        showTipForRegion(r.kb_code, ev && Number.isFinite(ev.clientX) ? [ev.clientX, ev.clientY] : null);
+        const pt = ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY) ? [ev.clientX, ev.clientY] : null;
+        if (tooltip && !tooltip.hidden && tipShownKb && tipShownKb !== r.kb_code) {
+          if (tipHoverPopup) return;
+          let inCorr = false;
+          if (pt && stage) {
+            const rect = stage.getBoundingClientRect();
+            inCorr = isInTooltipCorridor(pt[0] - rect.left, pt[1] - rect.top);
+          }
+          if (tipShownByHover || inCorr) {
+            cancelTipHide();
+            tipCorridorStartMs = Date.now();
+            scheduleTipSwitch(r.kb_code, pt, inCorr ? 320 : 180);
+            return;
+          }
+        }
+        cancelTipSwitch();
+        if (!tooltip || tooltip.hidden || tipShownKb !== r.kb_code) {
+          showTipForRegion(r.kb_code, pt, true);
+        } else {
+          cancelTipHide();
+        }
       });
-      p.addEventListener("mouseleave", () => {
+      p.addEventListener("mousemove", onStageTipMove);
+      p.addEventListener("mouseleave", (ev) => {
         if (tipHoverRegionKb === r.kb_code) tipHoverRegionKb = null;
+        if (tipPendingSwitchKb === r.kb_code) cancelTipSwitch();
+        if (tipShownKb === r.kb_code && stage && ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY)) {
+          const rect = stage.getBoundingClientRect();
+          tipOriginPt = [ev.clientX - rect.left, ev.clientY - rect.top];
+        }
         scheduleTipHide();
       });
       p.addEventListener("focus", () => {
+        cancelTipSwitch();
         tipFocusRegionKb = r.kb_code;
-        showTipForRegion(r.kb_code, null);
+        showTipForRegion(r.kb_code, null, false);
       });
       p.addEventListener("blur", () => {
         if (tipFocusRegionKb === r.kb_code) tipFocusRegionKb = null;
@@ -4454,9 +4683,15 @@
       if (dragResetTimer) clearTimeout(dragResetTimer);
       if (wheelHintTimer) clearTimeout(wheelHintTimer);
       cancelTipHide();
+      cancelTipSwitch();
+      state.syncActiveTooltip = null;
+      state.hideActiveTooltip = null;
       if (tooltip) {
         tooltip.removeEventListener("mouseenter", onTipEnter);
         tooltip.removeEventListener("mouseleave", onTipLeave);
+      }
+      if (stage) {
+        stage.removeEventListener("mousemove", onStageTipMove);
       }
       document.removeEventListener("keydown", onDocTipEsc);
       svg.removeEventListener("pointerdown", onSvgPointerDown);
