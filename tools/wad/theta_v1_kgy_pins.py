@@ -129,7 +129,7 @@ def _nodup(pairs):
 
 
 RUN_TOK = re.compile(r"(?<![0-9A-Za-z_])gbthv1_[0-9]{8}_[0-9]{6}(?![0-9A-Za-z_])", re.I)   # 런 이름 토큰 (앞뒤에 글자 · 숫자 · _ 가 붙으면 다른 이름)
-HEX_TOK = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{64}(?![0-9A-Za-z])")   # 64 자 16 진 토큰 (더 긴 16 진 · 이름 안은 아니다 · 대문자도)
+HEX_TOK = re.compile(r"(?<![0-9A-Za-z_])[0-9A-Fa-f]{64}(?![0-9A-Za-z_])")   # 64 자 16 진 토큰 (더 긴 16 진 · 이름 안 · 앞뒤 _ 는 아니다 (RUN_TOK 와 같은 경계 · GU V7 · agy GT P3-6) · 대문자도)
 
 
 def void_runs(repo, decs):
@@ -139,6 +139,8 @@ def void_runs(repo, decs):
     못 막는다 · 비준된 결정 항목은 봉인이라 구조 칸 (쌍 목록) 을 더하지 못해서 이 길을 골랐다 (무효 런을 더 두려면 결정을 따로 낸다) ·
     꼴 (gbthv1_YYYYmmdd_HHMMSS · 64 자 16 진) · 이름 겹침 없음 (GR-B · 사용자 12-18 · 어긋나면 Refuse)."""
     card = json.load(open(os.path.join(repo, CARD_REL), encoding="utf-8"), object_pairs_hook=_nodup)
+    if not isinstance(card, dict):   # GU V7 (agy GT P2-9): 최상위 꼴이 틀리면 거부 (2) — 트레이스백 (1 = 낡음과 같은 코드) 이 아니다
+        raise Refuse("카드 최상위가 사전이 아니다 (꼴)")
     out = []
     for k, v in card.items():
         if not (k.startswith("⏩_개정_") and isinstance(v, dict) and "무효_런" in v):
@@ -209,7 +211,10 @@ def build(repo):
     if led.get("sha256") != ck or led.get("bytes") != ck_bytes:
         raise Refuse("실행기 CK · CK_BYTES ≠ 원장 기준_체크포인트")
     want = {k: _const(run_text, v, r"[0-9][0-9.]*") for k, v in VERSION_KEYS}
-    decs = json.load(open(p(DECISIONS_REL), encoding="utf-8"), object_pairs_hook=_nodup).get("decisions") or []   # GS-B (GR P2-3): 같은 키 두 번 (proposed 다음 active) 거부
+    dj = json.load(open(p(DECISIONS_REL), encoding="utf-8"), object_pairs_hook=_nodup)   # GS-B (GR P2-3): 같은 키 두 번 (proposed 다음 active) 거부
+    decs = dj.get("decisions") if isinstance(dj, dict) else None
+    if not isinstance(decs, list):   # GU V7 (agy GT P2-9): 최상위가 사전 · decisions 가 목록이 아니면 거부 (2)
+        raise Refuse("결정 원장 꼴 (최상위 사전 · decisions 목록) 이 아니다")
     hit = [d for d in decs if isinstance(d, dict) and d.get("id") == WEIGHT_DECISION]
     if len(hit) != 1 or hit[0].get("decision_state") != "active":
         raise Refuse(f"결정 {WEIGHT_DECISION} 이 꼭 하나 · active 가 아니다")
@@ -230,17 +235,23 @@ def build(repo):
         raise Refuse(f"실행기 CODE_FILES ({' '.join(os.path.basename(x) for x in run_code)}) ≠ 코드 핀 목록 ({' '.join(os.path.basename(x) for x in code)}) "
                      f"— 차례까지 같아야 블록 PC 와 실행기 코드 사본 대조가 맞는다")
     voids = void_runs(repo, decs)   # GR-B: 무효 런 정본 = 카드 (결정 active · statement 대조)
-    rv = re.findall(r"^VOID_RUNS='([^']*)'", run_text, re.M)
+    rv = re.findall(r"^VOID_RUNS='([^']*)'[ \t]*(?:#[^\n]*)?$", run_text, re.M)   # GU V7 (agy GT P2-8): 줄 끝까지 — 뒤에 대입 (; VOID_RUNS=…) 이 붙은 줄은 못 찾음 = 거부
+    if len(re.findall(r"(?m)^[ \t]*VOID_RUNS=|;[ \t]*VOID_RUNS=", run_text)) != 1:
+        raise Refuse("실행기에 VOID_RUNS 대입이 꼭 한 번이 아니다 (한 줄 뒤 대입 · 다른 줄 포함)")
     if len(rv) != 1:
         raise Refuse(f"실행기 VOID_RUNS 를 꼭 한 번 못 찾았다 ({len(rv)} 번)")
     if rv[0] != void_text(voids):
         raise Refuse("실행기 VOID_RUNS ≠ 카드 무효 런 (이름 · 봉인 sha256 · 차례) — 실행기가 다른 봉인을 '무효' 로 뺄 수 있다")
     code_sha = {rel: sha(p(rel)) for rel in code}
     try:
-        gk = json.load(open(p(GK_PINS_REL), encoding="utf-8")).get("sha256")
-        gk = gk if isinstance(gk, dict) else None
+        gk = json.load(open(p(GK_PINS_REL), encoding="utf-8"))
     except (OSError, ValueError):
         gk = None
+    else:
+        if not isinstance(gk, dict):   # GU V7 (agy GT P2-9): 최상위가 사전이 아니면 거부 (2) — 없는 파일 · 못 읽는 JSON 은 옛 꼴대로 '확인 못 함'
+            raise Refuse("GK 핀 파일 최상위가 사전이 아니다 (꼴)")
+        gk = gk.get("sha256")
+        gk = gk if isinstance(gk, dict) else None
     return {"ins": ins, "in_sha": in_sha, "man": man, "sums": sm, "code": code, "code_sha": code_sha, "ck": ck, "ck_bytes": ck_bytes,
             "want": want, "lazy": lazy, "gk": gk, "voids": voids}
 
@@ -645,6 +656,35 @@ def selftest():
         R = fresh()
         stmt_set(R, lambda st: {"ko": st}, did=WEIGHT_DECISION)
         ck("N41c 판 결정 ⑤ statement 가 글이 아님 (사전) → 2", check(R, quiet=True) == 2)
+
+        # ── GU V7 (agy GT P2-8 · P2-9 · P3-6): VOID_RUNS 줄 끝까지 · 최상위 JSON 꼴 → 거부 (2 · 트레이스백 1 아님) · 64 자 16 진 토큰 경계에 _
+        R = fresh()
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", f"VOID_RUNS='{nm} {sl}'; VOID_RUNS='evil'")
+        ck("N42 실행기 VOID_RUNS 줄 뒤에 대입이 더 (agy P2-8 — 옛 꼴은 앞 글을 받아 0) → 2", check(R, quiet=True) == 2 and check(R, write=True, quiet=True) == 2)
+        R = fresh()
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", f"VOID_RUNS='{nm} {sl}'\nVOID_RUNS=''")
+        ck("N42b 실행기에 VOID_RUNS 대입이 둘 (둘째는 빈 목록 — 셸은 뒤 값을 쓴다) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        with open(os.path.join(R, RUNNER_REL), "a", encoding="utf-8") as fh:
+            fh.write("\ntrue; VOID_RUNS=''\n")
+        ck("N42c 실행기 다른 줄에 '; VOID_RUNS=' 대입 (줄 머리 꼴 검색은 못 봄) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", f"VOID_RUNS='{nm} {sl}'x")
+        ck("N42d 실행기 VOID_RUNS 닫는 따옴표 뒤에 글이 붙음 (셸 값은 sha256 + x — 대입은 하나라 세기는 못 봄 · 줄 끝 고정이 봄) → 2", check(R, quiet=True) == 2)
+        R = fresh()
+        edit(R, RUNNER_REL, f"VOID_RUNS='{nm} {sl}'", f"VOID_RUNS='{nm} {sl}'  ")
+        ck("P15 실행기 VOID_RUNS 줄 끝에 빈칸 · 주석 (지금 실행기 꼴) → 1 (낡음 · 거부 아님)", check(R, quiet=True) == 1)
+        for name, rel, val in (("N43 카드 최상위가 목록", CARD_REL, []), ("N43b 결정 원장 최상위가 목록", DECISIONS_REL, []),
+                               ("N43c 결정 원장 decisions 가 수", DECISIONS_REL, {"decisions": 123}), ("N43d GK 핀 파일 최상위가 목록", GK_PINS_REL, []),
+                               ("N43e 체크포인트 원장 최상위가 목록", LEDGER_REL, [])):
+            R = fresh()
+            json.dump(val, open(os.path.join(R, rel), "w", encoding="utf-8"))
+            ck(name + " (agy P2-9 — 옛 꼴은 AttributeError · TypeError 트레이스백 1) → 2", check(R, quiet=True) == 2)
+        for name, fn in (("N44 statement 의 봉인 sha256 뒤에 _ 꼬리 (agy P3-6 — 옛 꼴은 앞 64 자를 토큰으로)", lambda st: st.replace(sl, sl + "_x")),
+                         ("N44b statement 의 봉인 sha256 앞에 _ (x_<sha256>)", lambda st: st.replace(sl, "x_" + sl))):
+            R = fresh()
+            stmt_set(R, fn)
+            ck(name + " → 2", check(R, quiet=True) == 2)
     except Exception as e:   # 시험 도중 예외 = 실패로 센다 (집계 없이 죽지 않게 · 변이 시험이 FAIL 줄로 읽는다)
         bad += 1
         print("FAIL 예외", type(e).__name__, str(e)[:120])

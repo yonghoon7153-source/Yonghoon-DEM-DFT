@@ -118,10 +118,12 @@ pchk() {   # pchk <id> <설명> <준비 셸 글> <기대 eval> — 권한 000 �
   if dac_blocks; then mk_home; R=$H/work/runs; eval "$3"; run_block "$B"; chmod -R u+rwx "$CUR" 2>/dev/null; chk "$1" "$2" eval "$4"
   else OUT="준비 오류 — 권한 000 이 안 막는다 (root 의 DAC override · setpriv --bounding-set -dac_override,-dac_read_search,-fowner 로 돌려야)"; chk "$1" "$2" false; fi; }
 S2OK='okrec() { grep -aqE '"'"'^RC=0([^0-9]|$)'"'"' "$1/done.txt" 2>/dev/null || [ -e "$1/out/v1_uma_energies.json.sha256" ] || [ -L "$1/out/v1_uma_energies.json.sha256" ] || grep -aq '"'"'^verdict=봉인 끝'"'"' "$1/out/progress.txt" 2>/dev/null; }'
-s2_aligned() {   # 확인 블록의 성공 기록 잣대 = θ 문서 §2 의 okrec (글자 그대로 · GS S11 'align with §2')
-  local tdoc=$REPO/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md s2
+s2_aligned() {   # 확인 블록의 성공 기록 잣대 = θ 문서 §2 의 okrec (GS S11 'align with §2') — GU-B (GT V6) 뒤 §2 는 같은 세 잣대를 gq (grep 종료 2 = 읽기 오류 멈춤) 로 읽는다:
+  #   확인 블록 글 (다시 안 붙임 · 안 고침) 의 grep -aqE/-aq … 2>/dev/null 을 gq … 로 바꾼 글 = §2 okrec (잣대 셋 · 차례 · 파일 같음 · 읽기 오류 처리만 다름)
+  local tdoc=$REPO/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md s2 n
   s2=$(awk -v h='## 2.' 'BEGIN{t="``" "`"} index($0,h)==1{a=1} a&&$0==t"bash"{f=1;next} f&&$0==t{exit} f' "$tdoc")
-  grep -qF "$S2OK" <<< "$B" && grep -qF " && $S2OK" <<< "$s2"; }
+  n=${S2OK//"grep -aqE '"/"gq '"}; n=${n//"grep -aq '"/"gq '"}; n=${n//" 2>/dev/null"/}
+  grep -qF "$S2OK" <<< "$B" && grep -qF " && $n" <<< "$s2" && [ "$n" != "$S2OK" ]; }
 
 cases() {   # cases <블록 글>
   local B=$1 R
