@@ -7,24 +7,26 @@
 
 ## 0. 커밋 (차례대로 · 모두 이 가지)
 
+> **본 가지 반입 (12-21 · `cherry-pick -x`)**: 이 기록의 커밋 번호는 본 가지 번호로 바꿔 적었다 (임시 가지 번호는 각 커밋 메시지의 "cherry picked from commit" 줄에 남는다 · §3 의 `git archive <번호>` 사본은 임시 가지에서 만든 것이고 도구 · 시험 바이트는 본 가지 번호와 같다).  §11 의 md5 두 값은 내용 해시다.  내용은 바꾸지 않았다.
+
 | sha | 시각 (UTC) | 제목 | 내용 |
 |---|---|---|---|
-| `311d70c5c` | 12-21 00:47 | Coating r3 tool v2.4: bundle 2 tests first (record identity, signs, twins and maxima, signal waiver, pinch pairs, stored sums, G boundaries) | 시험 파일만 (+963 / −42) — test_106 – test_114 · 바꾼 옛 기대 (§4-1) · 시험 도우미 |
-| `c0fe4cc54` | 12-21 00:56 | Coating r3 tool v2.4: bundle 2 red record (tests first on the bundle 1 tool) | 적색 기록 [`tests_first_red_b2_20261221.md`](tests_first_red_b2_20261221.md) (§4-3) |
-| `be6bd7421` | 12-21 01:58 | Coating r3 tool v2.4: bundle 2 tests added while fixing - native-int cut place, cut maximum update, lost observer call (tests only) | 시험만 (+105 · 지움 0) — test_109 의 native int 자리 · 잘린 최대 셋 · 새 test_115 (자리 확인 on_step 실패) (§4-2) |
-| `cba8ec88f` | 12-21 02:01 | Coating r3 tool v2.4: non-finite records keep their written identity, signs and twin fields (bundle 2 B) | 도구 +257 / −16 · 실행기 · 블록 핀 줄 |
-| `c18d0eb94` | 12-21 02:03 | Coating r3 tool v2.4: the signal waiver binds the cut call; a located observer failure explains its own call (bundle 2 C) | 도구 +128 / −34 · 핀 줄 |
-| `93f981ee7` | 12-21 02:05 | Coating r3 tool v2.4: stored blade sums share null-ness; drop counts recorded per source (bundle 2 E) | 도구 +52 / −2 · 핀 줄 |
-| `1f4271e51` | 12-21 02:56 | Coating r3 tool v2.4: bundle 2 test inputs for six guards the targeted mutants passed (tests only) | 시험만 (+58 · 지움 0) — 1 회차 변이 생존 여섯 (B03 · B08 · C03 · E07 · E08 · E09) 을 잡는 입력 (§6) |
+| `59b26291f` | 12-21 00:47 | Coating r3 tool v2.4: bundle 2 tests first (record identity, signs, twins and maxima, signal waiver, pinch pairs, stored sums, G boundaries) | 시험 파일만 (+963 / −42) — test_106 – test_114 · 바꾼 옛 기대 (§4-1) · 시험 도우미 |
+| `19ebeb694` | 12-21 00:56 | Coating r3 tool v2.4: bundle 2 red record (tests first on the bundle 1 tool) | 적색 기록 [`tests_first_red_b2_20261221.md`](tests_first_red_b2_20261221.md) (§4-3) |
+| `a8718938d` | 12-21 01:58 | Coating r3 tool v2.4: bundle 2 tests added while fixing - native-int cut place, cut maximum update, lost observer call (tests only) | 시험만 (+105 · 지움 0) — test_109 의 native int 자리 · 잘린 최대 셋 · 새 test_115 (자리 확인 on_step 실패) (§4-2) |
+| `b6372caf4` | 12-21 02:01 | Coating r3 tool v2.4: non-finite records keep their written identity, signs and twin fields (bundle 2 B) | 도구 +257 / −16 · 실행기 · 블록 핀 줄 |
+| `15c4e0a93` | 12-21 02:03 | Coating r3 tool v2.4: the signal waiver binds the cut call; a located observer failure explains its own call (bundle 2 C) | 도구 +128 / −34 · 핀 줄 |
+| `d72e5a2d6` | 12-21 02:05 | Coating r3 tool v2.4: stored blade sums share null-ness; drop counts recorded per source (bundle 2 E) | 도구 +52 / −2 · 핀 줄 |
+| `3ab341c85` | 12-21 02:56 | Coating r3 tool v2.4: bundle 2 test inputs for six guards the targeted mutants passed (tests only) | 시험만 (+58 · 지움 0) — 1 회차 변이 생존 여섯 (B03 · B08 · C03 · E07 · E08 · E09) 을 잡는 입력 (§6) |
 | (이 커밋) | 12-21 | Coating r3 tool v2.4: bundle 2 notes and evidence | 이 기록 · `b2_evidence/` |
 
-- 도구 커밋 셋 (`cba8ec88f` · `c18d0eb94` · `93f981ee7`) 마다 생성기 `scripts/make_coating_stage3b0_r3_block.py` 를 인자 없이 돌려 실행기 `r3_run.sh` 의 핀 줄 (L54 · `PINNED_SHA256` 의 도구 줄) 과 블록 `r3_block.txt` 를 다시 썼다 (손으로 고친 핀 0 · 생성기 sha256 `0899f7bc…` 무변경).  실행기 본문 무변경 (815 줄 · 묶음 1 → v2.4 차이 = 그 한 줄).  마지막 사본 (`git archive 1f4271e51`) 에서 생성기 `--check` = `CHECK_OK r3_block.txt md5=a72d2c5a8df297bd9e1e1a34edf485bd pins=20` (rc 0).
-- 도구 커밋은 시험 파일을 건드리지 않았다.  `311d70c5c` 뒤의 시험 커밋 둘은 더하기만 (지움 0 · 새 하위 시험 · 새 test_115) — 바꾼 옛 기대는 전부 `311d70c5c` 에 있다 (§4-1).
+- 도구 커밋 셋 (`b6372caf4` · `15c4e0a93` · `d72e5a2d6`) 마다 생성기 `scripts/make_coating_stage3b0_r3_block.py` 를 인자 없이 돌려 실행기 `r3_run.sh` 의 핀 줄 (L54 · `PINNED_SHA256` 의 도구 줄) 과 블록 `r3_block.txt` 를 다시 썼다 (손으로 고친 핀 0 · 생성기 sha256 `0899f7bc…` 무변경).  실행기 본문 무변경 (815 줄 · 묶음 1 → v2.4 차이 = 그 한 줄).  마지막 사본 (`git archive 3ab341c85`) 에서 생성기 `--check` = `CHECK_OK r3_block.txt md5=a72d2c5a8df297bd9e1e1a34edf485bd pins=20` (rc 0).
+- 도구 커밋은 시험 파일을 건드리지 않았다.  `59b26291f` 뒤의 시험 커밋 둘은 더하기만 (지움 0 · 새 하위 시험 · 새 test_115) — 바꾼 옛 기대는 전부 `59b26291f` 에 있다 (§4-1).
 - 도구 묶음 1 → v2.4 = +437 / −52 줄 (4,822 → 5,207 줄) · 시험 = +1,126 / −42 (6,110 → 7,194 줄).
 
 ## 1. 고친 것 ↔ 등록 근거 ↔ 자리 ↔ 닫은 시험
 
-등록 근거 = 등록 초안 v0.4 §6-4 (sha256 `e75a0ef7…` · 바이트 그대로): L341 TECH-팔 ("그 팔만 같은 입력 · 같은 환경으로 한 번 다시") · L342 TECH-도구 · L343 TECH-자원 ("`MemoryError` 포함 — 어디서 났든" · 한 번 다시) · L345 – L350 먼저 가르기 (L348 = 원인에서 생긴 결측 · L350 = 독립 기록 훼손 = TECH-도구가 가장 앞섬) · L351 예외 귀속 · L352 – L355 정제 전 기록 · L356 '같은 비트' = 정제 전 기록끼리만 · L357 시도 한도 · L361 TECH 동안 비교 수치 없음.  자리 = v2.4 (`1f4271e51`) 의 줄.
+등록 근거 = 등록 초안 v0.4 §6-4 (sha256 `e75a0ef7…` · 바이트 그대로): L341 TECH-팔 ("그 팔만 같은 입력 · 같은 환경으로 한 번 다시") · L342 TECH-도구 · L343 TECH-자원 ("`MemoryError` 포함 — 어디서 났든" · 한 번 다시) · L345 – L350 먼저 가르기 (L348 = 원인에서 생긴 결측 · L350 = 독립 기록 훼손 = TECH-도구가 가장 앞섬) · L351 예외 귀속 · L352 – L355 정제 전 기록 · L356 '같은 비트' = 정제 전 기록끼리만 · L357 시도 한도 · L361 TECH 동안 비교 수치 없음.  자리 = v2.4 (`3ab341c85`) 의 줄.
 
 | 항목 | 고친 것 | 등록 근거 | 자리 (v2.4) | 닫은 시험 |
 |---|---|---|---|---|
@@ -77,7 +79,7 @@
 
 ## 3. 판정 경로가 바뀌는 곳 (v2.3 → v2.4-b1 → v2.4 · Codex 증거 스크립트 다시 돌리기)
 
-Codex 증거 스크립트를 세 사본 (`git archive 7aa3fb519` = v2.3 · `git archive 51ca7f43f` = v2.4-b1 (도구 = `fbc310f89`) · `git archive 93f981ee7` = v2.4 · 모두 리포 밖) 의 루트에서 `PYTHONPATH=. python3 -B -W default <스크립트>` (수치 스레드 1) 로 돌림.  `1f4271e51` 사본 (도구 바이트 같음 · 시험 파일만 다름) 에서 다시 돌린 스무 파일 (`.out` · `.err`) 은 `93f981ee7` 사본의 것과 바이트 같음.  각 사본은 자기 시험 모듈의 도우미를 쓴다 — v2.4 의 도우미는 팔 실행기의 기록 꼴 (`_auto_records`) 과 관측기 ULP 식을 쓴다 (`311d70c5c`) · v2.4 열이 읽는 것의 일부다.  출력 = `b2_evidence/codex_rerun/v24/` · 줄 차이 전부 = `b2_evidence/codex_rerun/diff_b1_v24.txt`.
+Codex 증거 스크립트를 세 사본 (`git archive 7aa3fb519` = v2.3 · `git archive 51ca7f43f` = v2.4-b1 (도구 = `fbc310f89`) · `git archive d72e5a2d6` = v2.4 · 모두 리포 밖) 의 루트에서 `PYTHONPATH=. python3 -B -W default <스크립트>` (수치 스레드 1) 로 돌림.  `3ab341c85` 사본 (도구 바이트 같음 · 시험 파일만 다름) 에서 다시 돌린 스무 파일 (`.out` · `.err`) 은 `d72e5a2d6` 사본의 것과 바이트 같음.  각 사본은 자기 시험 모듈의 도우미를 쓴다 — v2.4 의 도우미는 팔 실행기의 기록 꼴 (`_auto_records`) 과 관측기 ULP 식을 쓴다 (`59b26291f`) · v2.4 열이 읽는 것의 일부다.  출력 = `b2_evidence/codex_rerun/v24/` · 줄 차이 전부 = `b2_evidence/codex_rerun/diff_b1_v24.txt`.
 
 - **v2.3 · v2.4-b1 열 = 묶음 1 증거와 바이트 같음** (`b1_evidence/codex_rerun/v23/*.out` 열 · `b1_evidence/codex_rerun/v24/*.out` 아홉 · b1 의 `edges` 는 `edges.err` 만 — 리포 밖 경로 글자만 다름).  v2.3 → v2.4-b1 = 묶음 1 의 environment · surface · reeval (묶음 1 기록 §3) · v2.4-b1 → v2.4 에서 그 셋과 `edges_adapted` (L4188 · L4208) 는 **바이트 같음** (묶음 1 줄 그대로).
 - **v2.4-b1 → v2.4 에서 바뀐 스크립트** = records · sums · signals · cuts_adapted (+ 줄 옮김 산물인 plain `cuts`) — 아래 줄 말고는 바이트 같음.  plain `cuts.py` · `edges.py` 는 v2.3 줄 번호로 도구를 고친다: v2.4 에서 `cuts` 의 L1011 은 다른 줄을 추적하고 (줄 옮김 산물 · 신호가 그 줄에 닿지 않아 끝까지 돎 = FAIL `core` true) `edges` 는 자기 assert 에서 멈춘다 (rc 1 · stderr 653 B — 오늘 v2.4-b1 사본에서도 같은 653 B · 묶음 1 기록의 577 B 와의 차이는 리포 밖 경로 글자 길이 · `b2_evidence/codex_rerun/v24/edges.err` = 그 경로를 `<scratch>` 로 바꾼 사본).  비교는 글자로 줄을 찾는 `cuts_adapted` · `edges_adapted` (묶음 1 의 `b1_evidence/codex_rerun/adapted/`) 로 한다.
@@ -133,7 +135,7 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 ## 4. 바꾼 옛 시험 기대 · 고치며 더한 시험 · 적색
 
-### 4-1 바꾼 옛 기대 (모두 `311d70c5c` · 그 밖의 옛 기대는 하나도 바꾸지 않음)
+### 4-1 바꾼 옛 기대 (모두 `59b26291f` · 그 밖의 옛 기대는 하나도 바꾸지 않음)
 
 | 시험 · 하위 | v2.3 · 묶음 1 기대 | v2.4 기대 | 이유 (결정) |
 |---|---|---|---|
@@ -152,7 +154,7 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 시험 도우미 (값 아님 · 꼴): `make_obs` = 관측기 ULP 식 · `make_receipt` 자동 기록 = 팔 실행기 쓰기 꼴 (`_auto_records` · 관측기 보고 기록의 사유 = 생산자와 같은 `NONFINITE_OBSERVER` — 옛 L307 은 사유 없이 `nonfinite_walk(obs, site="observer")`) · `_v23_exc_receipt` = `calls` 개 호출의 정직한 계수 (KE 읽기 2n · 상별 호출 수).  묶음 1 도구에서 이 도우미 변경으로 깨진 옛 시험 0 (적색 기록 §3).
 
-### 4-2 고치며 더한 시험 (`be6bd7421` · 시험만)
+### 4-2 고치며 더한 시험 (`a8718938d` · 시험만)
 
 - test_109: 잘린 자리의 native int (단계 걸음 `3.0` · `True` = 면제 없음) · 잘린 최대 셋 (그 상의 첫 최대 = 면제 없음 · 단계 걸음 다름 · v2.3 꼴 = 다른 상의 `max_at_step` = n).
 - test_115 (새): 자리 확인 on_step 실패가 자기 호출을 설명 — `_blade_diag_match` 일곱 (모자람 k 까지 · k 넘음 · 최대 j · 관측기 최대 > 커널 · 안 들어간 상 · KE 읽기 실패는 셈 안 함 · …) + 부류 셋.
@@ -160,7 +162,7 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 ### 4-3 적색 (요약 · 전문 = [`tests_first_red_b2_20261221.md`](tests_first_red_b2_20261221.md))
 
-시험 먼저 (`311d70c5c`) 를 묶음 1 도구로: **115 개 돌림 · 건너뜀 1 · 실패 시험 함수 12 (새 8 + 바꾼 옛 4) · 하위 실패 96 · 하위 오류 3** · 97.434 s.  test_114 는 묶음 1 도구에서 통과 (G 는 코드가 맞고 시험이 없었다).  고치는 동안 (`be6bd7421` 시험 · 사본): 묶음 1 도구 = 실패 102 · 오류 11 → B (`cba8ec88f`) = 실패 43 · 오류 11 (B 의 시험 통과) → B + C (`c18d0eb94`) = 실패 7 (test_110 원천별 버림 칸 1 · test_113 6 = E 만) → `93f981ee7` = OK.
+시험 먼저 (`59b26291f`) 를 묶음 1 도구로: **115 개 돌림 · 건너뜀 1 · 실패 시험 함수 12 (새 8 + 바꾼 옛 4) · 하위 실패 96 · 하위 오류 3** · 97.434 s.  test_114 는 묶음 1 도구에서 통과 (G 는 코드가 맞고 시험이 없었다).  고치는 동안 (`a8718938d` 시험 · 사본): 묶음 1 도구 = 실패 102 · 오류 11 → B (`b6372caf4`) = 실패 43 · 오류 11 (B 의 시험 통과) → B + C (`15c4e0a93`) = 실패 7 (test_110 원천별 버림 칸 1 · test_113 6 = E 만) → `d72e5a2d6` = OK.
 
 ## 5. 확인 (이 컨테이너 12-21 · Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 · 수치 스레드 1 · `python3 -B`)
 
@@ -168,15 +170,15 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 | 상태 | 결과 |
 |---|---|
-| `93f981ee7` (작업 트리) 보통 · threadpoolctl 숨김 (PYTHONPATH 대역) · 숨김 (system site-packages 없는 venv) | 116 OK (건너뜀 1) · 106.224 s · 117.358 s · 111.418 s |
-| **`1f4271e51` (작업 트리 · 마지막)** 보통 · 대역 · venv | **116 OK (건너뜀 1)** · 109.288 s (벽시계 109.8) · 115.860 s (116.5) · 121.486 s (122.1) · 뒤에 남은 `__pycache__` 0 · 작업 트리 깨끗 |
+| `d72e5a2d6` (작업 트리) 보통 · threadpoolctl 숨김 (PYTHONPATH 대역) · 숨김 (system site-packages 없는 venv) | 116 OK (건너뜀 1) · 106.224 s · 117.358 s · 111.418 s |
+| **`3ab341c85` (작업 트리 · 마지막)** 보통 · 대역 · venv | **116 OK (건너뜀 1)** · 109.288 s (벽시계 109.8) · 115.860 s (116.5) · 121.486 s (122.1) · 뒤에 남은 `__pycache__` 0 · 작업 트리 깨끗 |
 | 묶음 1 기록 (같은 묶음 · `b1_evidence/checks/light_suites.txt`) | 106 OK · 100.653 s · 101.929 s · 98.638 s |
 
 숨김 두 길 = 묶음 1 의 방법 (대역 = `threadpoolctl.py` 가 `ImportError` 를 냄 · 자식 프로세스도 물려받음 · venv = threadpoolctl 없는 NumPy).
 
 ### 5-2 `--plan` · `--check` (사본 루트 · `b2_evidence/checks/plan_check.txt`)
 
-| 출력 | v2.4 (`93f981ee7` · `1f4271e51` 사본 — 네 파일 cmp 같음) | 묶음 1 기록 |
+| 출력 | v2.4 (`d72e5a2d6` · `3ab341c85` 사본 — 네 파일 cmp 같음) | 묶음 1 기록 |
 |---|---|---|
 | `--plan` | rc 0 · 3,067 B · sha256 `de21184edebca0b532ed352890885cc3b4633bc778eb0e48726315c6ea64899a` | 같음 |
 | `--check` (완전 열쇠) | rc 0 · 3,437 B · `54ef8bb34eb92d02a271d5a98a61fe0e730c846b3d0ef721278e67f814b6b342` · `CHECK_R3_OK` · `env_key_complete` true | 같음 |
@@ -184,15 +186,15 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 완전 열쇠 `--check` JSON 은 이 기계의 CPU 모델 · BLAS 코어를 담으므로 바이트 같음 = 같은 기록 기계 칸 (묶음 1 의 12-20 기록과 같은 기계 칸이다).
 
-### 5-3 무거운 시험 (도구의 `report` 를 바꿨으므로 · 작업 트리 `93f981ee7` · 도구 바이트 = 마지막과 같음)
+### 5-3 무거운 시험 (도구의 `report` 를 바꿨으므로 · 작업 트리 `d72e5a2d6` · 도구 바이트 = 마지막과 같음)
 
 - test_39 (`S3R3_SKIP_HEAVY` 없이 · 18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음): **1 개 OK · 265.981 s** (벽시계 266.6) · `b2_evidence/checks/heavy_test39.txt`.
 - 동결 r2 회귀 `python3 -B -m unittest scripts.test_coating_mpm_stage3b_r2`: 이 컨테이너에는 `USER` 환경 변수가 없어 처음엔 **11 개 중 실패 5** (test_06 · 08 · 09 · 10 · 11 · 79.147 s) — 동결 r2 실행기 `docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh` L233 · L249 가 `set -u` 아래 `$USER` 를 읽어 `USER: unbound variable` 로 멈춘다 (r3 실행기는 L41 `${USER:-$(id -un)}`).  `USER=tester` 로 다시: **11 개 OK · 127.202 s**.  r2 파일은 이 가지에서 바뀌지 않았다 (묶음 1 → v2.4 바뀐 파일 다섯 = 도구 · 시험 · 실행기 · 블록 · 적색 기록) — 환경 쪽 발견이다 [r2 실행기의 그 줄 = 파일 읽기 · 원인 단정은 출력 두 줄까지].  `b2_evidence/checks/heavy_r2.txt` · `heavy_r2_user.txt`.
 
 ### 5-4 동결 17 · 함수 대조 · 작업 트리
 
-- 동결 17 (목록 = v2.3 검증의 `frozen17.txt` · 등록 초안 포함): HEAD `1f4271e51` 의 git blob = `7aa3fb519` 의 blob · **17 / 17 SAME** (`b2_evidence/checks/frozen17.txt` · 스크립트 `frozen17.sh`).  생성기 `0899f7bc…` · 등록 초안 `e75a0ef7…` 무변경.
-- 함수 대조 (AST · git 객체만 읽음 · `b2_evidence/checks/fn_compare.txt` · 스크립트 `fn_compare_b2.py`): `51ca7f43f` → `1f4271e51` = 같음 314 · 바뀜 21 · 더함 17 · 지움 0.  커밋별: B 바뀜 7 · 더함 13 / C 바뀜 9 · 더함 3 / E 바뀜 10 · 더함 1 / `93f981ee7` → `1f4271e51` 바뀜 0.  **묶음 1 의 함수** (`env_change_eligibility` · `_resolve_pin_block` · `resolve_suite` · `resolve_arm` · `summary_run_field_problems` · `cmd_check` · `env_key_problems` · `env_key_wellformed` · `read_probe` · `replay_compare` · `make_summary` · `_finish`) **AST 같음**.
+- 동결 17 (목록 = v2.3 검증의 `frozen17.txt` · 등록 초안 포함): HEAD `3ab341c85` 의 git blob = `7aa3fb519` 의 blob · **17 / 17 SAME** (`b2_evidence/checks/frozen17.txt` · 스크립트 `frozen17.sh`).  생성기 `0899f7bc…` · 등록 초안 `e75a0ef7…` 무변경.
+- 함수 대조 (AST · git 객체만 읽음 · `b2_evidence/checks/fn_compare.txt` · 스크립트 `fn_compare_b2.py`): `51ca7f43f` → `3ab341c85` = 같음 314 · 바뀜 21 · 더함 17 · 지움 0.  커밋별: B 바뀜 7 · 더함 13 / C 바뀜 9 · 더함 3 / E 바뀜 10 · 더함 1 / `d72e5a2d6` → `3ab341c85` 바뀜 0.  **묶음 1 의 함수** (`env_change_eligibility` · `_resolve_pin_block` · `resolve_suite` · `resolve_arm` · `summary_run_field_problems` · `cmd_check` · `env_key_problems` · `env_key_wellformed` · `read_probe` · `replay_compare` · `make_summary` · `_finish`) **AST 같음**.
 - 작업 트리: 커밋 뒤 깨끗 · `__pycache__` 0 (러너 시험의 `-I` 자식이 만드는 것은 돌릴 때마다 지움).
 
 ## 6. 겨눈 변이 (작은 하네스 · 리포 밖 사본)
@@ -201,9 +203,9 @@ cuts_adapted +MemoryError {"action": "RERUN_ONCE", "calls": 5, "cls": "TECH_RESO
 
 | 회차 | 대상 | 결과 |
 |---|---|---|
-| 1 (12-21 · `93f981ee7` 의 시험 · 1,796 s) | 변이 91 · 기준 = 18 개 OK | **83 / 91** 잡힘 · 생존 여덟: B03 (종류를 면제 뒤에 읽음) · B08 (ULP 잎 NaN 받음) · C03 (`steps_done` ≠ 호출 받음) · E07 · E08 · E09 (첫 버림 대신 마지막) = 시험 입력이 없었다 · M56 · M57 = 같은 뜻 변이 (아래) |
-| 2 (12-21 · `1f4271e51` 의 시험) | 생존 여섯 | B03 · B08 먼저 (2 / 2) → 여섯 모두 **6 / 6** — test_109 (B03 · C03) · test_106 (B08 · `k_before_at_max` 1.0 인 ULP 종류 반복) · test_113 (E07 – E09 · 원천마다 버림 둘) |
-| **마지막 (12-21 · HEAD `1f4271e51` · 작업 트리를 사본에 복사 · 1,175 s)** | 변이 91 · 기준 = 18 개 OK | **89 / 91** 잡힘 · 생존 = M56 · M57 (같은 뜻 · 아래) 둘뿐 · 사본의 도구 · 실행기 · 블록이 끝난 뒤 HEAD 바이트로 돌아옴 (sha256 대조) |
+| 1 (12-21 · `d72e5a2d6` 의 시험 · 1,796 s) | 변이 91 · 기준 = 18 개 OK | **83 / 91** 잡힘 · 생존 여덟: B03 (종류를 면제 뒤에 읽음) · B08 (ULP 잎 NaN 받음) · C03 (`steps_done` ≠ 호출 받음) · E07 · E08 · E09 (첫 버림 대신 마지막) = 시험 입력이 없었다 · M56 · M57 = 같은 뜻 변이 (아래) |
+| 2 (12-21 · `3ab341c85` 의 시험) | 생존 여섯 | B03 · B08 먼저 (2 / 2) → 여섯 모두 **6 / 6** — test_109 (B03 · C03) · test_106 (B08 · `k_before_at_max` 1.0 인 ULP 종류 반복) · test_113 (E07 – E09 · 원천마다 버림 둘) |
+| **마지막 (12-21 · HEAD `3ab341c85` · 작업 트리를 사본에 복사 · 1,175 s)** | 변이 91 · 기준 = 18 개 OK | **89 / 91** 잡힘 · 생존 = M56 · M57 (같은 뜻 · 아래) 둘뿐 · 사본의 도구 · 실행기 · 블록이 끝난 뒤 HEAD 바이트로 돌아옴 (sha256 대조) |
 
 같은 뜻 (잡히면 안 되는) 생존 둘: **M56** (PRE_STEP 신호에서 면제를 끔) — v2.4 는 IN_STEP 만 면제하므로 같은 뜻 · **M57** (주석 한 줄 · 중립 대조).
 
@@ -235,7 +237,7 @@ Codex · 재확인 변이 (전체 묶음): **G1407** (이웃 원판 인자를 �
 
 - **잃은 표본의 창 하중 null** — 처음 구현은 PINCH 표본을 잃은 셈에도 비유한 값 규칙 (null 이면 기록 필요) 을 써서 test_111 의 MemoryError 사례가 `LOAD_FIELD_INVALID:P_bar_W*` 로 거짓 거부됐다 (표본이 창을 덮지 못하면 창 하중은 정상적으로 null).  비유한 원인에만 값 규칙을 쓰도록 고침 (§1 구현 결정).
 - **동결 r2 회귀의 `USER`** (§5-3) — 계산 서버에서는 보통 있지만 컨테이너 · `env -i` 실행에서는 r2 실행기가 멈춘다.  r3 실행기는 대비돼 있다.  [미확인] 계산 서버 쪽.
-- **1 회차 변이 생존 여섯 = 시험 입력 공백** (B03 · B08 · C03 · E07 · E08 · E09) — 도구 코드는 맞았다 (2 회차 6 / 6 · `1f4271e51`).
+- **1 회차 변이 생존 여섯 = 시험 입력 공백** (B03 · B08 · C03 · E07 · E08 · E09) — 도구 코드는 맞았다 (2 회차 6 / 6 · `3ab341c85`).
 - **plain `cuts.py` 의 줄 옮김** — v2.4 에서 `cuts` 의 L1011 줄은 다른 줄이라 신호가 닿지 않는다 (FAIL `core` true · 판정 경로 변화 아님).  묶음 1 과 같은 이유로 `cuts_adapted` 가 비교다.
 - **재확인의 L2225 (v2.3 대체) 변이** — v2.4 에서 그 대체 코드가 없어져 같은 글로 겨눌 수 없다 · 대신 C14 (대체를 되살림) 가 잡힌다.
 - **도구 밖 알림** — 기다리는 동안 한 번 `[agent-proxy]` 알림 (외부 패키지 호스트 403 거부) 이 보였다 · 내 명령이 낸 접속이 아니다 [출처 미확인].
@@ -256,16 +258,16 @@ Codex · 재확인 변이 (전체 묶음): **G1407** (이웃 원판 인자를 �
 ## 10. 증거 파일 (`b2_evidence/` · 작은 글 파일만 · 절대 경로 없음 = `<scratch>`)
 
 - `b2_evidence/checks/`: `plan_check.txt` · `light_suites.txt` · `frozen17.txt` + `frozen17.sh` · `fn_compare.txt` + `fn_compare_b2.py` · `waiver_boundary.txt` + `waiver_boundary.py` · `heavy_test39.txt` · `heavy_r2.txt` (`USER` 없음) · `heavy_r2_user.txt`.
-- `b2_evidence/codex_rerun/`: `diff_b1_v24.txt` (실행 요약 · 출력 같음 / 다름 · v2.4-b1 → v2.4 줄 차이 전부) · `v24/*.out` (+ `v24/edges.err` · `v24/_runs.txt` — 모두 `b2_evidence/codex_rerun/` 안) · `make_codex_diff.py` · `run_codex.sh`.  v2.3 · v2.4-b1 출력은 묶음 1 증거 (`b1_evidence/codex_rerun/v23/` · `v24/`) 와 바이트 같아 다시 넣지 않았다.
+- `b2_evidence/codex_rerun/`: `diff_b1_v24.txt` (실행 요약 · 출력 같음 / 다름 · v2.4-b1 → v2.4 줄 차이 전부) · `b2_evidence/codex_rerun/v24/*.out` (+ `b2_evidence/codex_rerun/v24/edges.err` · `b2_evidence/codex_rerun/v24/_runs.txt`) · `make_codex_diff.py` · `run_codex.sh`.  v2.3 · v2.4-b1 출력은 묶음 1 증거 (`b1_evidence/codex_rerun/v23/` · `v24/`) 와 바이트 같아 다시 넣지 않았다.
 - `b2_evidence/mutants/`: `mut_b2.py` · `summ.py` · `results_round1.jsonl` · `results_round2_b03_b08.jsonl` · `results_round2.jsonl` · `results_final.jsonl` · `summary_final.txt`.
 
-## 11. 지문 (v2.4-b1 `51ca7f43f` → v2.4 `1f4271e51`)
+## 11. 지문 (v2.4-b1 `51ca7f43f` → v2.4 `3ab341c85`)
 
 | 파일 | v2.4-b1 sha256 | v2.4 sha256 | 크기 |
 |---|---|---|---|
 | 도구 `scripts/coating_mpm_stage3b0_r3.py` | `f35ab0298a35e69ce859e3174fd0ac2d7c3a30fe87b69e85423404c5fc0a67cc` | `18dbea2e7f9ee3362ea265b13f87981c3a841f4c4c2c4661823d942bbc85e21f` | 4,822 → 5,207 줄 |
 | 시험 `scripts/test_coating_mpm_stage3b0_r3.py` | `25187311db208cdeaf83bc9821b856e78fdba0f1e305243c32591650b95f132d` | `c1860e9a0fd6b102b06468027084d0e91da13abbd7e5e3bc718ef60b91523b73` | 6,110 → 7,194 줄 |
-| 실행기 `r3_run.sh` | `8049cefda1256a8b9029a0de9109c84073c5eed1266a45ef558768b0e3096ea0` (md5 `5686cdb658aa88394cfa6f786d493ee2`) | `cfbca3fcc34cf61d75073f62e3cab969be21e4a74d205d81ffbf32c7d3584e1f` (md5 `a72d2c5a8df297bd9e1e1a34edf485bd`) | 815 줄 (핀 줄 하나) |
+| 실행기 `r3_run.sh` | `8049cefda1256a8b9029a0de9109c84073c5eed1266a45ef558768b0e3096ea0` (md5 digest `5686cdb658aa88394cfa6f786d493ee2`) | `cfbca3fcc34cf61d75073f62e3cab969be21e4a74d205d81ffbf32c7d3584e1f` (md5 digest `a72d2c5a8df297bd9e1e1a34edf485bd`) | 815 줄 (핀 줄 하나) |
 | 블록 `r3_block.txt` | `6e01f5808bf81565484c0350c31ff27a2f16f01c352914aeb41cc093afe5e72a` | `b3873df098ca759978ce9d00342ed6f6e580c2a6c7d3c944bf937bfa82c753bd` | 32,846 B → 32,846 B |
 | 생성기 `scripts/make_coating_stage3b0_r3_block.py` | `0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe` | 같음 | — |
 | 등록 초안 | `e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039` | 같음 | — |
