@@ -135,9 +135,21 @@ def _fmt_kb_date(raw: str) -> str:
             return dt.strftime("%Y-%m-%d") if 2000 <= dt.year <= 2100 else ""
         except ValueError:
             return ""
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        try:
+            dt = datetime.strptime(s, "%Y-%m-%d")
+            return dt.strftime("%Y-%m-%d") if 2000 <= dt.year <= 2100 else ""
+        except ValueError:
+            return ""
     if len(s) == 6 and s.isdigit():
         try:
             dt = datetime.strptime(s + "01", "%Y%m%d")
+            return dt.strftime("%Y-%m") if 2000 <= dt.year <= 2100 else ""
+        except ValueError:
+            return ""
+    if len(s) == 7 and s[4] == "-":
+        try:
+            dt = datetime.strptime(s + "-01", "%Y-%m-%d")
             return dt.strftime("%Y-%m") if 2000 <= dt.year <= 2100 else ""
         except ValueError:
             return ""
@@ -231,19 +243,25 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
     kb_g_jnse = fetch_kb_weekly_index("4100000000", "02")
     kb_avg = fetch_kb_monthly_avg_prices()
 
-    # R2-P0-03 (R3): 전체 기간 날짜축 일치·미래일 차단·0 초과 지수·월간 양수/기준월 검증!
+    # R2-P0-03 (R4): 전체 기간 날짜축(dates_all 및 dates_all_iso 모두) 일치·미래일 차단·0 초과 지수·월간 양수/기준월 검증!
     for label, ds in (("서울매매", kb_s_sale), ("서울전세", kb_s_jnse), ("경기매매", kb_g_sale), ("경기전세", kb_g_jnse)):
         if ds.get("error"):
             raise RuntimeError(f"KB {label} 파싱 실패({ds.get('error')}) — 승격 중단")
 
-    def _full_dates(ds: dict[str, Any]) -> list[str]:
+    def _full_dates(ds: dict[str, Any], label: str) -> list[str]:
         raw = ds.get("dates_all") if ds.get("dates_all") is not None else (ds.get("dates_52w") or [])
-        return [_fmt_kb_date(d) for d in raw]
+        norm = [_fmt_kb_date(d) for d in raw]
+        raw_iso = ds.get("dates_all_iso")
+        if raw_iso is not None:
+            norm_iso = [_fmt_kb_date(d) for d in raw_iso]
+            if norm_iso != norm:
+                raise RuntimeError(f"KB {label} dates_all vs dates_all_iso 내부 불일치 — 승격 중단")
+        return norm
 
-    all_s_sale = _full_dates(kb_s_sale)
-    all_s_jnse = _full_dates(kb_s_jnse)
-    all_g_sale = _full_dates(kb_g_sale)
-    all_g_jnse = _full_dates(kb_g_jnse)
+    all_s_sale = _full_dates(kb_s_sale, "서울매매")
+    all_s_jnse = _full_dates(kb_s_jnse, "서울전세")
+    all_g_sale = _full_dates(kb_g_sale, "경기매매")
+    all_g_jnse = _full_dates(kb_g_jnse, "경기전세")
     if not all_s_sale or not all(all_s_sale) or not (all_s_sale == all_s_jnse == all_g_sale == all_g_jnse):
         raise RuntimeError(
             f"KB 주간 전체 날짜배열 불일치/유효성 오류 (서울매매={len(all_s_sale)}/{all_s_sale[-1:]!r} "
@@ -467,6 +485,8 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         else None
     )
 
+    seoul_valid_wow = [r for r in seoul_rows if r["wow_sale_pct"] is not None]
+    gg_valid_wow = [r for r in gg_rows if r["wow_sale_pct"] is not None]
     macro_summary = {
         "kb_week_date": kb_week_date,
         "kb_month_date": kb_month_date,
@@ -489,10 +509,11 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         "gg_avg_jeonse_eok": kb_gg_jnse_avg.get("eok"),
         "gg_avg_jeonse_mom": kb_gg_jnse_avg.get("mom_pct"),
         "gg_simple_price_ratio": gg_simple_ratio,
-        "seoul_rising_count": sum(1 for r in seoul_rows if (r["wow_sale_pct"] or 0.0) > 0),
-        "seoul_falling_count": sum(1 for r in seoul_rows if (r["wow_sale_pct"] or 0.0) < 0),
-        "gg_rising_count": sum(1 for r in gg_rows if (r["wow_sale_pct"] or 0.0) > 0),
-        "gg_falling_count": sum(1 for r in gg_rows if (r["wow_sale_pct"] or 0.0) < 0),
+        # R2-P0-03 (R4): 전 지역 주간 변동률 결측 시 '0곳 상승'으로 위장하지 않고 None 보존!
+        "seoul_rising_count": sum(1 for r in seoul_valid_wow if r["wow_sale_pct"] > 0) if seoul_valid_wow else None,
+        "seoul_falling_count": sum(1 for r in seoul_valid_wow if r["wow_sale_pct"] < 0) if seoul_valid_wow else None,
+        "gg_rising_count": sum(1 for r in gg_valid_wow if r["wow_sale_pct"] > 0) if gg_valid_wow else None,
+        "gg_falling_count": sum(1 for r in gg_valid_wow if r["wow_sale_pct"] < 0) if gg_valid_wow else None,
     }
 
     # 티커 스트립용 (금리 변동은 %p 단위 명시!)
@@ -538,18 +559,25 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         conn.close()
 
     def _mark_run_failed() -> None:
-        conn_f = connect()
         try:
-            conn_f.execute("UPDATE re_runs SET status='failed' WHERE run_id=?", (run_id,))
-            conn_f.commit()
-        finally:
-            conn_f.close()
+            conn_f = connect()
+            try:
+                conn_f.execute("UPDATE re_runs SET status='failed' WHERE run_id=?", (run_id,))
+                conn_f.commit()
+            finally:
+                conn_f.close()
+        except Exception as fb_exc:
+            logger.warning("[re_desk] run_id=%d 실패 상태 DB 기록 중 오류: %s", run_id, fb_exc)
 
     try:
         release_tag = f"re_run_{run_id:04d}_{as_of_date.replace('-', '')}"
 
-        # 경기 상승 상위만 분리 전달 (P1-11 서울 관악구 혼입 차단, None 안전 정렬)
-        top_gainers_gg = sorted(gg_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8]
+        # R2-P0-03 (R4): 주간 변동률 결측(None) 지역은 상승 순위에서 완전 제외 (전 지역 결측 시 빈 리스트!)
+        top_gainers_seoul = sorted(seoul_valid_wow, key=lambda r: r["wow_sale_pct"], reverse=True)[:8]
+        top_gainers_gg = sorted(gg_valid_wow, key=lambda r: r["wow_sale_pct"], reverse=True)[:8]
+        pullback_valid = [r for r in regions_index if r["dd_2y_pct"] is not None]
+        top_pullback = sorted(pullback_valid, key=lambda r: r["dd_2y_pct"])[:8]
+
         curated = _load_curated_briefing(as_of_date)
         stories = build_default_stories(as_of_date, rates, macro_summary, top_gainers_gg, inbox_data, news_items)
 
@@ -565,13 +593,24 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         def _fmt_mom(v: Any) -> str:
             return f"({float(v):+.2f}%)" if isinstance(v, (int, float)) else ""
 
+        if macro_summary["seoul_rising_count"] is not None and macro_summary["gg_rising_count"] is not None:
+            weekly_summary_line = (
+                f"KB 주간({kb_week_date}) 서울 25구 중 {macro_summary['seoul_rising_count']}곳, "
+                f"경기 42시·구 중 {macro_summary['gg_rising_count']}곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18)."
+            )
+        else:
+            weekly_summary_line = (
+                f"KB 주간({kb_week_date}) 직전 주 비교 관측 결측으로 주간 상승 순위 집계 대기 — "
+                "서울 25구·경기 15개 규제지역 유지(2026-12-18)."
+            )
+
         briefing = {
             "as_of_date": as_of_date,
             "generated_at": generated_at,
             "headline": f"서울 평균 {macro_summary['seoul_avg_sale_eok']:.2f}억 · 국고채 5년 {rates['kr5y']:.2f}% — 수도권 입지·금리·규제 브리핑",
             "summary_3lines": [
                 f"KB 월간({kb_sale_month}) 아파트 평균 매매가 서울 {macro_summary['seoul_avg_sale_eok']:.2f}억{_fmt_mom(macro_summary.get('seoul_avg_sale_mom'))} · 경기 {macro_summary['gg_avg_sale_eok']:.2f}억{_fmt_mom(macro_summary.get('gg_avg_sale_mom'))}.",
-                f"KB 주간({kb_week_date}) 서울 25구 중 {macro_summary['seoul_rising_count']}곳, 경기 42시·구 중 {macro_summary['gg_rising_count']}곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
+                weekly_summary_line,
                 f"기준금리 {rates['bok_base_rate']:.2f}% · 신규 COFIX {rates['cofix_new']:.2f}% · 수도권 스트레스 DSR {POLICY_RULES['stress_dsr_capital_pp']:.2f}%p 및 시가별 6·4·2억 한도 적용 중.",
             ],
             "stories": stories,
@@ -631,10 +670,10 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
             "macro": macro_summary,
             "rates": rates,
             "zone_summary": zone_summary,
-            "top_gainers_seoul": sorted(seoul_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8],
+            "top_gainers_seoul": top_gainers_seoul,
             "top_gainers_gg": top_gainers_gg,
             "top_jeonse_ratio": sorted(regions_index, key=lambda r: r["jeonse_ratio"], reverse=True)[:8],
-            "top_pullback": sorted(regions_index, key=lambda r: r["dd_2y_pct"] if r["dd_2y_pct"] is not None else 0.0)[:8],
+            "top_pullback": top_pullback,
         }
 
         regions_payload = {
@@ -649,40 +688,92 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
 
         from webapp.re_content import verify_release_logical_integrity
 
-        # R2-P1-03 & R2-P1-04 (R3): 날짜별 브리핑·ready 동기화를 promote_release 내부 트랜잭션 훅으로 실행
-        # (어느 한 파일이라도 실패 시 브리핑/ready/latest/포인터 전부 직전 세대로 일괄 롤백!)
-        def _sync_day_archive_and_ready(_manifest: dict[str, Any]) -> None:
+        # R2-P1-03 & R2-P1-04 (R4): 포인터 최종 전환 직전 날짜별 브리핑·ready·DB 'done'을 원자 동기화!
+        # 어느 한 단계라도 실패하면 전체 롤백(롤백 실패 시 .release_promoting 유지), 중간 상태 노출 0건!
+        def _sync_day_archive_and_ready(_manifest: dict[str, Any]):
+            import os as _os
+            import tempfile as _tf
             day_dir = COMICS_DIR / as_of_date
             sheet_p = day_dir / "sheet.jpg"
-            if not sheet_p.is_file():
-                return
+            alt_comic_p = day_dir / f"{as_of_date}_6cut_comic.jpg"
             day_brief_p = day_dir / f"briefing_{as_of_date}.json"
             ready_path = day_dir / "ready_for_codex.json"
-            prev_brief_bytes = day_brief_p.read_bytes() if day_brief_p.is_file() else None
-            prev_ready_bytes = ready_path.read_bytes() if ready_path.is_file() else None
-            try:
-                b_hash = atomic_write_json(day_brief_p, briefing)
-                if ready_path.is_file():
-                    ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
-                    if not isinstance(ready_obj, dict):
-                        raise RuntimeError("ready_for_codex.json 구조가 dict가 아닙니다")
-                    ready_obj["run_id"] = run_id
-                    ready_obj["release_tag"] = release_tag
-                    ready_obj["briefing_sha256"] = b_hash
-                    ready_obj["comic_sha256"] = sha256_file(sheet_p)
-                    ready_obj["updated_at"] = generated_at
-                    atomic_write_json(ready_path, ready_obj)
-            except Exception:
-                # 부분 기록된 날짜별 브리핑·ready 원복 후 예외 재전파 -> promote_release가 latest/포인터도 동시 롤백!
-                for fp, prev_b in ((day_brief_p, prev_brief_bytes), (ready_path, prev_ready_bytes)):
+
+            has_sheet = sheet_p.is_file()
+            has_brief = day_brief_p.is_file()
+            has_ready = ready_path.is_file()
+
+            prev_brief_bytes = day_brief_p.read_bytes() if has_brief else None
+            prev_ready_bytes = ready_path.read_bytes() if has_ready else None
+            db_marked_done = False
+
+            def _restore_file_bytes(fp: Path, prev_b: bytes | None) -> bool:
+                try:
+                    if prev_b is not None:
+                        fd, tmp_p = _tf.mkstemp(prefix=".re_rb_", suffix=".tmp", dir=str(fp.parent))
+                        with _os.fdopen(fd, "wb") as fh:
+                            fh.write(prev_b)
+                            fh.flush()
+                            _os.fsync(fh.fileno())
+                        _os.replace(tmp_p, str(fp))
+                    elif fp.is_file():
+                        fp.unlink()
+                    return True
+                except OSError:
+                    return False
+
+            def _rollback_sync() -> bool:
+                ok = True
+                if has_sheet or has_brief or has_ready:
+                    if not _restore_file_bytes(day_brief_p, prev_brief_bytes):
+                        ok = False
+                    if not _restore_file_bytes(ready_path, prev_ready_bytes):
+                        ok = False
+                if db_marked_done:
                     try:
-                        if prev_b is not None:
-                            fp.write_bytes(prev_b)
-                        elif fp.is_file():
-                            fp.unlink()
-                    except OSError:
-                        pass
+                        conn_rb = connect()
+                        try:
+                            conn_rb.execute("UPDATE re_runs SET status='failed' WHERE run_id=?", (run_id,))
+                            conn_rb.commit()
+                        finally:
+                            conn_rb.close()
+                    except Exception:
+                        ok = False
+                return ok
+
+            try:
+                if has_sheet or has_brief or has_ready:
+                    comic_src = sheet_p if has_sheet else (alt_comic_p if alt_comic_p.is_file() else None)
+                    if has_ready and comic_src is None:
+                        raise RuntimeError(
+                            f"당일 만화 시트({sheet_p.name}) 누락 상태로 ready_for_codex.json/날짜별 브리핑 동기화 불가"
+                        )
+                    b_hash = atomic_write_json(day_brief_p, briefing)
+                    if has_ready:
+                        ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
+                        if not isinstance(ready_obj, dict):
+                            raise RuntimeError("ready_for_codex.json 구조가 dict가 아닙니다")
+                        ready_obj["run_id"] = run_id
+                        ready_obj["release_tag"] = release_tag
+                        ready_obj["briefing_sha256"] = b_hash
+                        ready_obj["comic_sha256"] = sha256_file(comic_src)
+                        ready_obj["updated_at"] = generated_at
+                        atomic_write_json(ready_path, ready_obj)
+
+                # 포인터 전환 직전에 DB status='done' 확정 (DB 연결 장애 시 전체 롤백되어 'running' 잔존 및 세대 불일치 차단!)
+                conn_done = connect()
+                try:
+                    conn_done.execute("UPDATE re_runs SET status='done' WHERE run_id=?", (run_id,))
+                    conn_done.commit()
+                    db_marked_done = True
+                finally:
+                    conn_done.close()
+            except Exception as sync_exc:
+                if not _rollback_sync():
+                    setattr(sync_exc, "_rollback_failed", True)
                 raise
+
+            return _rollback_sync
 
         logger.info("[re_desk] 5/5 불변 릴리스 승격 (run_id=%d, %d개 구·시)...", run_id, len(regions_index))
         manifest = promote_release(
@@ -699,14 +790,6 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
     except Exception:
         _mark_run_failed()
         raise
-
-    # P1-14: 승격·날짜별 브리핑·ready 전부 성공 후에만 DB status='done' 확정!
-    conn3 = connect()
-    try:
-        conn3.execute("UPDATE re_runs SET status='done' WHERE run_id=?", (run_id,))
-        conn3.commit()
-    finally:
-        conn3.close()
 
     logger.info(
         "[re_desk] 완료: run_id=%d, 서울 %d구 + 경기 %d시·구 (%d개 동 · %d개 주요 단지 · %d개 검색 항목), 뉴스 %d건, 유튜브 %d건",

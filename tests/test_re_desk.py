@@ -204,13 +204,13 @@ def test_re_release_logical_integrity_and_ready_hash():
         ("null_sale_idx", "shard_invalid_kb_index"),
         ("bad_bucket", "shard_inner_bucket_mismatch"),
         # R3 추가 10종 동일 세대 손상 전수 차단 검증!
-        ("index_reg_tamper", "index_vs_shard_mismatch"),
+        ("index_reg_tamper", "index_reg_status_policy_mismatch"),
         ("index_cx_price_01", "index_vs_shard_complex_prices_mismatch"),
         ("index_cx_price_zero", "index_invalid_complex_prices"),
         ("dup_search_entries", "regions_search_entry_duplicate"),
         ("shard_sale_idx_999", "index_vs_shard_mismatch"),
         ("dup_series_dates", "shard_non_monotonic_series_dates"),
-        ("series_last_zero", "shard_invalid_series_latest"),
+        ("series_last_zero", "shard_invalid_sale_series_value"),
         ("macro_kb_date", "macro_kb_week_date_mismatch"),
         ("comic_inner_date", "comic_date_mismatch"),
         ("neg_complex_price", "shard_invalid_complex_price"),
@@ -683,3 +683,365 @@ def test_node_js_re_rules_per_region_ltv_and_200_rounding_parity():
     assert res["hwaseongVerdict"]["tier"] == "verify" and res["hwaseongVerdict"]["fits"] is False
     assert res["firstNowon"]["fits"] is True
     assert res["seqDelta"] == 1
+
+
+def test_r4_kb_opposite_sign_wow_and_missing_rankings():
+    """R2-P0-03 (R4): 반대 방향 wow_api 즉시 차단 + 전 지역 결측 시 가짜 경기 상승 상위권 미생성."""
+    from re_desk.collector import parse_kb_weekly_payload
+    from re_desk.news_youtube import build_default_stories
+
+    payload = {
+        "dataBody": {
+            "data": {
+                "업데이트일자": "20261214",
+                "날짜리스트": ["20261207", "20261214"],
+                "데이터리스트": [
+                    {"지역코드": "1168000000", "지역명": "강남구", "dataList": [100.00, 100.07, -0.07]},
+                ],
+            }
+        }
+    }
+    parsed = parse_kb_weekly_payload(payload, max_date="2026-12-21")
+    assert parsed["error"] and "contradictory_wow_api" in parsed["error"]
+
+    stories = build_default_stories(
+        "2026-12-21",
+        {"bok_base_rate": 3.25, "cofix_new": 3.74, "kr5y": 3.60},
+        {"seoul_avg_sale_eok": 16.42, "gg_avg_sale_eok": 6.46},
+        [],
+        None,
+        [],
+    )
+    st3 = next(s for s in stories if s["id"] == "story-gg-semicon-gtx")
+    assert st3["watch_areas"] == []
+    assert "과천" not in st3["headline"] and "분당" not in st3["headline"]
+    assert "결측" in st3["story_arc"][0]["text"] or "미산출" in st3["story_arc"][0]["text"]
+
+
+def test_r4_logical_integrity_independent_reg_snapshot_and_past_series(tmp_path):
+    """R2-P0-04 (R4): 색인·상세 동시 규제 오분류, 색인 y1 손상, 스냅샷 가격 손상, 과거 시계열 음수 전건 차단."""
+    import copy
+    from re_desk.db import atomic_write_json, detail_bucket
+    from webapp.re_content import active_release_dir, verify_release_logical_integrity
+
+    src_dir = active_release_dir()
+
+    def _clone_rel(name: str) -> Path:
+        dst = tmp_path / name
+        shutil.copytree(src_dir, dst)
+        return dst
+
+    # 1) 노원구 색인+상세 동시 non_regulated 변조 (플래그 유지 & 플래그 동시 변조 모두 차단!)
+    for also_mutate_flags in (False, True):
+        rel = _clone_rel(f"reg_{int(also_mutate_flags)}")
+        reg_p = rel / "regions_index.json"
+        reg_obj = json.loads(reg_p.read_text(encoding="utf-8"))
+        for it in reg_obj["items"]:
+            if it["kb_code"] == "1135000000":
+                it["reg_status"] = "non_regulated"
+                if also_mutate_flags:
+                    it["speculative_zone"] = False
+                    it["adjusted_zone"] = False
+                    it["regulation"] = "비규제지역 (무주택 LTV 70%)"
+        atomic_write_json(reg_p, reg_obj)
+        bk = detail_bucket("1135000000")
+        sh_p = rel / "details" / f"{bk}.json"
+        sh_obj = json.loads(sh_p.read_text(encoding="utf-8"))
+        sh_obj["1135000000"]["reg_status"] = "non_regulated"
+        if also_mutate_flags:
+            sh_obj["1135000000"]["speculative_zone"] = False
+            sh_obj["1135000000"]["adjusted_zone"] = False
+            sh_obj["1135000000"]["regulation"] = "비규제지역 (무주택 LTV 70%)"
+        atomic_write_json(sh_p, sh_obj)
+        ok, reason = verify_release_logical_integrity(rel, check_pointer=False)
+        assert not ok and "reg_status_policy_mismatch" in reason
+
+    # 2) 색인 y1_sale_pct 단독 변조 (99.0%)
+    rel_y1 = _clone_rel("y1_bad")
+    reg_p = rel_y1 / "regions_index.json"
+    reg_obj = json.loads(reg_p.read_text(encoding="utf-8"))
+    reg_obj["items"][0]["y1_sale_pct"] = 99.0
+    atomic_write_json(reg_p, reg_obj)
+    ok, reason = verify_release_logical_integrity(rel_y1, check_pointer=False)
+    assert not ok and "y1_sale_pct" in reason
+
+    # 3) snapshot top_gainers_seoul 가격 변조 (0.1억)
+    rel_snap = _clone_rel("snap_bad")
+    snap_p = rel_snap / "snapshot.json"
+    snap_obj = json.loads(snap_p.read_text(encoding="utf-8"))
+    snap_obj["top_gainers_seoul"][0] = copy.deepcopy(snap_obj["top_gainers_seoul"][0])
+    snap_obj["top_gainers_seoul"][0]["sale_eok"] = 0.1
+    atomic_write_json(snap_p, snap_obj)
+    ok, reason = verify_release_logical_integrity(rel_snap, check_pointer=False)
+    assert not ok and "snapshot_vs_index_mismatch" in reason
+
+    # 4) 과거 시계열 원소 음수(-12.0)
+    rel_ser = _clone_rel("ser_bad")
+    bk = detail_bucket("1168000000")
+    sh_p = rel_ser / "details" / f"{bk}.json"
+    sh_obj = json.loads(sh_p.read_text(encoding="utf-8"))
+    sh_obj["1168000000"]["sale_series_52w"][0] = -12.0
+    atomic_write_json(sh_p, sh_obj)
+    ok, reason = verify_release_logical_integrity(rel_ser, check_pointer=False)
+    assert not ok and "shard_invalid_sale_series_value" in reason
+
+
+def test_r4_comic_archive_array_null_and_string_comic_no_500(tmp_path, monkeypatch):
+    """R2-P1-10 (R4): 날짜별 브리핑 JSON이 []·null·문자열 comic이어도 6개 경로 전체 HTTP 500 0건."""
+    import webapp.app as app_mod
+    import webapp.re_content as rc
+
+    comics_tmp = tmp_path / "comics"
+    dt = "2026-12-20"
+    day_dir = comics_tmp / dt
+    day_dir.mkdir(parents=True)
+    (day_dir / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+    monkeypatch.setattr(rc, "COMICS_DIR", comics_tmp)
+    client = app_mod.app.test_client()
+
+    for raw_text in ("[]", "null", json.dumps({"as_of_date": dt, "comic": "bad"})):
+        (day_dir / f"briefing_{dt}.json").write_text(raw_text, encoding="utf-8")
+        assert client.get("/re/").status_code == 200
+        assert client.get("/re/comic").status_code == 200
+        assert client.get("/api/re/briefing.json").status_code == 200
+        assert client.get("/api/re/release.json").status_code == 200
+        assert client.get(f"/re/comic/{dt}/").status_code == 404
+        assert client.get(f"/api/re/briefing/{dt}.json").status_code == 404
+
+
+def test_r4_promote_release_mid_tx_isolation_and_early_cleanup(tmp_path, monkeypatch):
+    """R2-P1-04 (R4): post_promote_sync 실행 중 외부 조회는 직전 세대 유지 + 초기 실패 표식 정리 + 롤백 실패 시 표식 보존."""
+    import re_desk.db as rdb
+    import webapp.re_content as rc
+
+    data_tmp = tmp_path / "re_data"
+    rel_tmp = data_tmp / "releases"
+    lat_tmp = data_tmp / "latest"
+    rel_tmp.mkdir(parents=True)
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_tmp.mkdir(parents=True, exist_ok=True))
+    monkeypatch.setattr(rc, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rc, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rc, "LATEST_DIR", lat_tmp)
+
+    def _mk_args(rid: int):
+        tag = f"re_run_{rid:04d}_20261221"
+        return {
+            "run_id": rid,
+            "as_of_date": "2026-12-21",
+            "release_tag": tag,
+            "snapshot": {"meta": {"run_id": rid, "release_tag": tag, "as_of_date": "2026-12-21"}},
+            "regions_payload": {"run_id": rid, "release_tag": tag, "items": []},
+            "region_details": {},
+            "briefing": {"as_of_date": "2026-12-21"},
+            "validator": lambda _d: (True, "ok"),
+        }
+
+    # 1) 초기 run_1 정상 승격
+    rdb.promote_release(**_mk_args(1))
+    assert rc.load_snapshot()["meta"]["run_id"] == 1
+
+    # 2) run_2의 post_promote_sync 실행 중에도 active_release_dir()은 run_1을 읽어야 함 (중간 상태 노출 0건!)
+    observed_mid_rid = []
+
+    def _hook_inspect(_man):
+        observed_mid_rid.append(rc.load_snapshot()["meta"]["run_id"])
+        return lambda: True
+
+    rdb.promote_release(**_mk_args(2), post_promote_sync=_hook_inspect)
+    assert observed_mid_rid == [1]
+    assert rc.load_snapshot()["meta"]["run_id"] == 2
+    assert not (data_tmp / ".release_promoting").exists()
+
+    # 3) post_promote_sync 예외 + _rollback_failed=True → .release_promoting 보존!
+    def _hook_fail_rb(_man):
+        e = RuntimeError("ready_fail_and_rb_fail")
+        setattr(e, "_rollback_failed", True)
+        raise e
+
+    try:
+        rdb.promote_release(**_mk_args(3), post_promote_sync=_hook_fail_rb)
+        assert False, "should have raised"
+    except RuntimeError:
+        pass
+    assert (data_tmp / ".release_promoting").exists()
+    (data_tmp / ".release_promoting").unlink()
+
+    # 4) 초기 copytree 실패 시 .release_promoting 즉시 정리!
+    orig_copytree = rdb.shutil.copytree
+    monkeypatch.setattr(rdb.shutil, "copytree", lambda *a, **kw: (_ for _ in ()).throw(OSError("disk full")))
+    try:
+        rdb.promote_release(**_mk_args(4))
+        assert False, "should have raised"
+    except OSError:
+        pass
+    monkeypatch.setattr(rdb.shutil, "copytree", orig_copytree)
+    assert not (data_tmp / ".release_promoting").exists()
+    assert rc.load_snapshot()["meta"]["run_id"] == 2
+
+
+def test_r4_sync_drive_requires_active_release_files(tmp_path):
+    """R2-P1-03 (R4): sync_drive.py는 latest/release.json·briefing.json 누락·null·불일치 시 동기화 차단."""
+    import hashlib
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location("sync_drive_mod", ROOT / "scripts" / "sync_drive.py")
+    sd = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(sd)
+
+    fake_root = tmp_path / "repo"
+    dt = "2026-12-21"
+    day_dir = fake_root / "data" / "re" / "comics" / dt
+    day_dir.mkdir(parents=True)
+    b_bytes = json.dumps({"as_of_date": dt}, ensure_ascii=False).encode("utf-8")
+    c_bytes = b"\xff\xd8\xff\xd9"
+    (day_dir / f"briefing_{dt}.json").write_bytes(b_bytes)
+    (day_dir / f"{dt}_6cut_comic.jpg").write_bytes(c_bytes)
+    (day_dir / "ready_for_codex.json").write_text(
+        json.dumps({
+            "run_id": 7,
+            "briefing_sha256": hashlib.sha256(b_bytes).hexdigest(),
+            "comic_sha256": hashlib.sha256(c_bytes).hexdigest(),
+        }),
+        encoding="utf-8",
+    )
+
+    fake_drive = tmp_path / "drive"
+    fake_drive.mkdir()
+    sd.ROOT = fake_root
+    sd.RE_COMICS_DIR = fake_root / "data" / "re" / "comics"
+    sd._find_local_drive_root = lambda: fake_drive
+    orig_argv = sys.argv[:]
+    try:
+        sys.argv = ["sync_drive.py", "--market", "re", "--date", dt]
+        # latest/release.json 누락 → exit 1!
+        assert sd.main() == 1
+        # latest/release.json이 null → exit 1!
+        lat = fake_root / "data" / "re" / "latest"
+        lat.mkdir(parents=True)
+        (lat / "release.json").write_text("null", encoding="utf-8")
+        (lat / "briefing.json").write_bytes(b_bytes)
+        assert sd.main() == 1
+        # 정상 매니페스트 + 일치 해시 → exit 0!
+        (lat / "release.json").write_text(json.dumps({"run_id": 7, "as_of_date": dt}), encoding="utf-8")
+        assert sd.main() == 0
+    finally:
+        sys.argv = orig_argv
+
+
+def test_r4_drawer_outside_main_and_ssr_bond_lag_notice():
+    """R3-P2-02 (R4) & R2-P1-11 (R4): 드로어가 <main> 외부에 렌더 + 초기 SSR 국고채 만기별 관측일 지연 구분."""
+    import webapp.app as app_mod
+
+    client = app_mod.app.test_client()
+    for url in ("/re/", "/re/screener", "/re/comic"):
+        resp = client.get(url)
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        main_end = html.index("</main>")
+        drawer_pos = html.index('id="re-drawer"')
+        veil_pos = html.index('id="re-drawer-veil"')
+        assert drawer_pos > main_end and veil_pos > main_end, f"{url} drawer must be outside <main>"
+
+    # SSR 초기 국고채 지연 안내 검증 (1년물 관측일이 5년물보다 과거일 경우 1년 MM-DD 기준 표시!)
+    home_html = client.get("/re/").get_data(as_text=True)
+    snap = json.loads((ROOT / "data" / "re" / "latest" / "snapshot.json").read_text(encoding="utf-8"))
+    bonds = (snap.get("rates") or {}).get("bonds") or {}
+    dates = [str(b.get("observed_at") or "")[:10] for b in bonds.values() if isinstance(b, dict) and b.get("observed_at")]
+    if dates and bonds.get("kr1y") and str(bonds["kr1y"].get("observed_at") or "")[:10] < max(dates):
+        exp_mmdd = str(bonds["kr1y"]["observed_at"])[5:10]
+        assert f"1년 {exp_mmdd} 기준" in home_html
+
+
+def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
+    """R2-P1-05/07/11 (R4): Node 실행 검증 — 색인 세대 누락 거부, 서울 130/130 개별 행정동 경계·연결선, 부분 금리 복원."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+
+    js_probe = r"""
+    const fs = require("fs");
+    const path = require("path");
+    const vm = require("vm");
+    const ROOT = process.cwd();
+    const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+    const deskSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_desk.js"), "utf8");
+
+    // 1) re_map.js: regions.json 세대 필드 누락 시 거부 확인
+    const mLoadIdx = mapSrc.match(/async function loadRegionsIndex\([\s\S]*?\n  \}/)[0];
+    const state = { releaseTag: "re_run_0007_20261221", runId: 7, shardCache: { "00": {} }, detailCache: { a: {} }, regionsList: [1], regionsByCode: {}, regionsReady: true, regionsError: false };
+    const fetchNoGen = async () => ({ ok: true, json: async () => ({ items: [{ kb_code: "1168000000" }] }) });
+    const loadIdx = new Function("state", "fetch", mLoadIdx + "\nreturn loadRegionsIndex;")(state, fetchNoGen);
+
+    // 2) re_desk.js: 부분 실시간 응답 시 미수신 만기(KR5Y) 스냅샷 수치 복원 확인
+    const mRates = deskSrc.match(/async function refreshLiveRates\([\s\S]*?\n  \}/)[0];
+    const mkNode = (initText) => ({
+      textContent: initText,
+      className: "tk-chg down",
+      attrs: {},
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      hasAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k); },
+    });
+    const el1y = mkNode("3.67%");
+    const el5y = mkNode("3.60%");
+    const tkVal = mkNode("3.60%");
+    const tkChg = mkNode("-0.01%p");
+    const tkPill = { querySelector: (s) => (s === "[data-tk-val]" ? tkVal : tkChg) };
+    const statusEl = mkNode("국고채 2026-12-21 15:49 기준 · COFIX 2026-11");
+    const fakeDoc = {
+      body: { getAttribute: (k) => (k === "data-market" ? "re" : "") },
+      getElementById: (id) => (id === "re-rates-status" ? statusEl : null),
+      querySelectorAll: (sel) => {
+        if (sel === "[data-live-bond]") return [el1y, el5y];
+        if (sel === '[data-live-bond="KR1Y"]') return [el1y];
+        if (sel === '[data-live-bond="KR5Y"]') return [el5y];
+        if (sel === '[data-live-tk="KR5Y"]') return [tkPill];
+        return [];
+      },
+    };
+    let step = 0;
+    const fakeFetchRates = async () => {
+      step++;
+      if (step === 1) {
+        return { ok: true, json: async () => ({ ok: true, observed_at: "2026-12-21 16:00", bonds: { KR1Y: { value: 3.70, observed_at: "2026-12-21 16:00" }, KR5Y: { value: 3.98, change: 0.12, observed_at: "2026-12-21 16:00" } } }) };
+      }
+      return { ok: true, json: async () => ({ ok: true, observed_at: "2026-12-21 16:05", bonds: { KR1Y: { value: 3.71, observed_at: "2026-12-21 16:05" } } }) };
+    };
+    const runRates = new Function("document", "fetch", mRates + "\nreturn refreshLiveRates;")(fakeDoc, fakeFetchRates);
+
+    (async () => {
+      const idxOk = await loadIdx(false);
+      await runRates();
+      const live5y = el5y.textContent;
+      await runRates();
+      const restored5y = el5y.textContent;
+      const restoredTk5y = tkVal.textContent;
+      console.log(JSON.stringify({
+        idxOk,
+        regionsReady: state.regionsReady,
+        releaseTag: state.releaseTag,
+        runId: state.runId,
+        live5y,
+        restored5y,
+        restoredTk5y,
+        status: statusEl.textContent,
+      }));
+    })();
+    """
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout)
+    assert res["idxOk"] is False
+    assert res["regionsReady"] is False
+    assert res["releaseTag"] == "" and res["runId"] is None
+    assert res["live5y"] == "3.98%"
+    assert res["restored5y"] == "3.60%"
+    assert res["restoredTk5y"] == "3.60%"
+    assert "5년 미수신" in res["status"]

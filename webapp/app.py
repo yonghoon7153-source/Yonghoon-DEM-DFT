@@ -1557,13 +1557,13 @@ def _re_sanitize_briefing(b: dict | None) -> dict:
         "as_of_date": b.get("as_of_date", "-"),
         "generated_at": b.get("generated_at", ""),
         "headline": b.get("headline", ""),
-        "summary_3lines": b.get("summary_3lines") or [],
-        "stories": b.get("stories") or [],
+        "summary_3lines": b.get("summary_3lines") if isinstance(b.get("summary_3lines"), list) else [],
+        "stories": b.get("stories") if isinstance(b.get("stories"), list) else [],
         "comic": safe_comic,
-        "news": b.get("news") or [],
-        "youtube": b.get("youtube") or [],
+        "news": b.get("news") if isinstance(b.get("news"), list) else [],
+        "youtube": b.get("youtube") if isinstance(b.get("youtube"), list) else [],
         "kei_inbox": sanitize_kei_inbox_public(b.get("kei_inbox")),
-        "archive": b.get("archive") or [],
+        "archive": b.get("archive") if isinstance(b.get("archive"), list) else [],
     }
 
 

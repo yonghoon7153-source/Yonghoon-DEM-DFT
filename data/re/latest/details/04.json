@@ -315,8 +315,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5746,126.9411,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=서대문구+아파트+시세+실거래가",
-    "run_id": 7,
-    "release_tag": "re_run_0007_20261221"
+    "run_id": 8,
+    "release_tag": "re_run_0008_20261221"
   },
   "1123000000": {
     "kb_code": "1123000000",
@@ -641,8 +641,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5792,127.0574,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동대문구+아파트+시세+실거래가",
-    "run_id": 7,
-    "release_tag": "re_run_0007_20261221"
+    "run_id": 8,
+    "release_tag": "re_run_0008_20261221"
   },
   "4183000000": {
     "kb_code": "4183000000",
@@ -894,7 +894,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5182,127.5791,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양평군+아파트+시세+실거래가",
-    "run_id": 7,
-    "release_tag": "re_run_0007_20261221"
+    "run_id": 8,
+    "release_tag": "re_run_0008_20261221"
   }
 }

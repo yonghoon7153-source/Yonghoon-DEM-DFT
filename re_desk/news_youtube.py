@@ -356,9 +356,9 @@ def build_default_stories(
     kr5y = rates.get("kr5y", 3.61)
     stress_cap = POLICY_RULES["stress_dsr_capital_pp"]
 
-    # 경기 상승 상위만 엄격 필터링 (서울 관악구 등 혼입 원천 차단!)
-    gg_only = [r for r in top_gainers_gg if r.get("sido") == "경기"]
-    top_areas = [r["name"] for r in gg_only[:3]] or ["수원시 영통구", "성남시 분당구", "화성시"]
+    # R2-P0-03 (R4): 주간 변동률이 실제 존재하는 경기 상승 상위만 사용 (결측 시 가짜 상위권 생성 금지!)
+    gg_only = [r for r in top_gainers_gg if r.get("sido") == "경기" and r.get("wow_sale_pct") is not None]
+    top_areas = [r["name"] for r in gg_only[:3]]
     top_codes = [{"kb_code": r["kb_code"], "name": r["name"]} for r in gg_only[:3]]
 
     # R2-P1-09: 정책 주제는 공식 발표 우선, 입지 주제는 지역+핵심사건 복합 일치 시에만 RSS 기사 연결!
@@ -461,10 +461,21 @@ def build_default_stories(
         {
             "id": "story-gg-semicon-gtx",
             "tag": "경기 남부·GTX",
-            "headline": f"경기 평균 {gg_avg_txt}인데 {', '.join(top_areas[:2])} 등 남부 핵심축만 강한 이유",
+            "headline": (
+                f"경기 평균 {gg_avg_txt}인데 {', '.join(top_areas[:2])} 등 남부 핵심축만 강한 이유"
+                if top_areas
+                else f"경기 평균 {gg_avg_txt} — 규제지역(남부 핵심축) vs 비규제 외곽 온도차"
+            ),
             "hook": "경기도 42개 시·구를 지도로 보면 규제지역(분당·영통·과천·동탄구·기흥·구리 등)과 비규제 외곽의 온도차가 극명합니다.",
             "story_arc": [
-                {"step": "발단", "text": f"이번 주 KB 주간 매매지수 기준 경기도 상위권은 {', '.join(top_areas)} 등 일자리·철도 직결 지역이 차지했습니다."},
+                {
+                    "step": "발단",
+                    "text": (
+                        f"이번 주 KB 주간 매매지수 기준 경기도 상위권은 {', '.join(top_areas)} 등 일자리·철도 직결 지역이 차지했습니다."
+                        if top_areas
+                        else "이번 주는 직전 주 비교 관측 결측으로 경기도 주간 상승 순위가 미산출되었으며, 규제지역과 비규제 외곽의 입지 격차를 중심으로 점검합니다."
+                    ),
+                },
                 {"step": "전개", "text": "판교 테크노밸리·삼성 반도체(수원·화성·기흥) 고소득 수요와 GTX-A·신분당선 체감이 맞물렸으며, 반대로 비규제 외곽(김포·파주·부천 등)은 LTV 70% 실속 수요를 흡수 중입니다."},
                 {"step": "관전 포인트", "text": "화성시는 동탄구만 규제지역으로 부분 지정돼 있어, 같은 시라도 동·주소에 따라 LTV와 대출 상한이 달라집니다."},
             ],

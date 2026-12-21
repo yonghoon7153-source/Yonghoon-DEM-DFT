@@ -169,11 +169,12 @@ def parse_kb_weekly_payload(payload: dict[str, Any], *, max_date: str | None = N
         prev4 = aligned[idx_4w] if idx_4w is not None else None
         prev52 = aligned[idx_52w] if idx_52w is not None else None
 
-        # 직전 주(7±2일)가 유효할 때만 주간 변동률 산출 + 공급 변동률(wow_api)과 원지수 변동률 모순 시 즉시 실패!
+        # 직전 주(7±2일)가 유효할 때만 주간 변동률 산출 + 공급 변동률(wow_api)과 원지수 변동률 부호 모순·과대 괴리 즉시 차단!
         if latest is not None and prev1 is not None and prev1 > 0:
             calc_wow = ((latest - prev1) / prev1) * 100.0
             if wow_api is not None:
-                if abs(wow_api - calc_wow) > 0.15:
+                opposite_sign = (wow_api > 0.005 and calc_wow < -0.005) or (wow_api < -0.005 and calc_wow > 0.005)
+                if opposite_sign or abs(wow_api - calc_wow) > 0.05:
                     return {
                         "updated": raw_updated,
                         "dates_all": raw_dates,

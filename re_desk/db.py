@@ -301,16 +301,19 @@ def promote_release(
     except OSError:
         pass
 
-    # P1-14 + R2-P1-03/04: latest + current_release.json + 후속 동기화(날짜별 브리핑·ready) 전체 원자적 롤백 보장!
+    # P1-14 + R2-P1-03/04 (R4): latest 교체 → post_promote_sync(브리핑·ready·DB확정) → 포인터 최종 원자 전환!
+    # Flask는 current_release.json이 최종 전환되기 전까지 직전 불변 releases/run_XXXX를 읽으므로 중간 세대 노출 0건!
     promo_flag = DATA_DIR / ".release_promoting"
     promo_flag.write_text(f"{run_id}\n", encoding="utf-8")
     stage_latest = DATA_DIR / f".latest_staging_{os.getpid()}"
     old_latest = DATA_DIR / f".latest_old_{os.getpid()}"
     ptr_path = DATA_DIR / "current_release.json"
     prev_ptr_bytes: bytes | None = ptr_path.read_bytes() if ptr_path.is_file() else None
+    moved_old = False
     swapped = False
     ptr_written = False
     had_latest = LATEST_DIR.exists()
+    sync_rollback_fn = None
 
     def _rollback_all() -> bool:
         restored_ok = True
@@ -327,7 +330,13 @@ def promote_release(
                     ptr_path.unlink()
             except OSError:
                 restored_ok = False
-        if swapped and had_latest:
+        if callable(sync_rollback_fn):
+            try:
+                if sync_rollback_fn() is False:
+                    restored_ok = False
+            except Exception:
+                restored_ok = False
+        if (swapped or moved_old) and had_latest:
             if not _restore_dir_from_backup(LATEST_DIR, old_latest):
                 restored_ok = False
             elif prev_rid > 0 and _read_run_id_from_json(LATEST_DIR / "release.json") != prev_rid:
@@ -341,15 +350,18 @@ def promote_release(
             shutil.rmtree(stage_latest, ignore_errors=True)
         if old_latest.exists():
             shutil.rmtree(old_latest, ignore_errors=True)
-        shutil.copytree(rel_dir, stage_latest)
-
-        if had_latest:
-            os.replace(str(LATEST_DIR), str(old_latest))
         try:
-            os.replace(str(stage_latest), str(LATEST_DIR))
-            swapped = True
+            shutil.copytree(rel_dir, stage_latest)
+            if had_latest:
+                os.replace(str(LATEST_DIR), str(old_latest))
+                moved_old = True
         except Exception:
-            if had_latest and _restore_dir_from_backup(LATEST_DIR, old_latest):
+            # LATEST_DIR이 아직 변경되지 않은 초기 스테이징/교체 실패 → 표식 즉시 정리!
+            try:
+                marker.write_text(f"{run_id}\n", encoding="utf-8")
+            except OSError:
+                pass
+            if not moved_old:
                 try:
                     promo_flag.unlink()
                 except OSError:
@@ -357,6 +369,27 @@ def promote_release(
             raise
 
         try:
+            os.replace(str(stage_latest), str(LATEST_DIR))
+            swapped = True
+        except Exception:
+            try:
+                marker.write_text(f"{run_id}\n", encoding="utf-8")
+            except OSError:
+                pass
+            if (not had_latest) or _restore_dir_from_backup(LATEST_DIR, old_latest):
+                try:
+                    promo_flag.unlink()
+                except OSError:
+                    pass
+            raise
+
+        try:
+            # 1) 포인터 전환 전에 날짜별 브리핑·ready·DB 완료 훅 실행 (중간 상태의 외부 노출 차단!)
+            if callable(post_promote_sync):
+                ret_rb = post_promote_sync(manifest)
+                if callable(ret_rb):
+                    sync_rollback_fn = ret_rb
+            # 2) 모든 파일·DB 동기화 완료 후 current_release.json 포인터를 마지막에 원자 전환!
             atomic_write_json(
                 ptr_path,
                 {
@@ -368,15 +401,15 @@ def promote_release(
                 },
             )
             ptr_written = True
-            if callable(post_promote_sync):
-                post_promote_sync(manifest)
-        except Exception:
-            # 포인터 저장 또는 날짜별 브리핑·ready 동기화 실패 시 latest+포인터를 일괄 원복하고 일관성 확인 후 표식 정리!
+        except Exception as exc:
+            # 동기화 또는 포인터 저장 실패 시 일괄 원복 — 원복 자체가 실패하면 .release_promoting 유지!
             try:
                 marker.write_text(f"{run_id}\n", encoding="utf-8")
             except OSError:
                 pass
-            if _rollback_all():
+            hook_rb_failed = bool(getattr(exc, "_rollback_failed", False))
+            rb_ok = _rollback_all() and not hook_rb_failed
+            if rb_ok:
                 if old_latest.exists():
                     shutil.rmtree(old_latest, ignore_errors=True)
                 try:

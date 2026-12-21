@@ -85,20 +85,45 @@ def main() -> int:
         if exp_c != act_c:
             print(f"오류: RE ready comic_sha256 불일치 (ready={exp_c[:12]} != actual={act_c[:12]})", file=sys.stderr)
             return 1
+        # R2-P1-03 (R4): 활성 릴리스 필수 파일(release.json·briefing.json)·승격 표식·날짜·run_id·SHA-256 필수 검증 (누락 시 생략 금지!)
+        if (ROOT / "data" / "re" / ".release_promoting").exists():
+            print("오류: RE 릴리스 승격 진행 중 또는 미복구 상태(.release_promoting 존재) — 동기화 차단", file=sys.stderr)
+            return 1
         latest_rel = ROOT / "data" / "re" / "latest" / "release.json"
-        if latest_rel.is_file():
+        latest_b = ROOT / "data" / "re" / "latest" / "briefing.json"
+        if not latest_rel.is_file() or latest_rel.stat().st_size == 0:
+            print(f"오류: RE 활성 릴리스 매니페스트 누락 ({latest_rel})", file=sys.stderr)
+            return 1
+        if not latest_b.is_file() or latest_b.stat().st_size == 0:
+            print(f"오류: RE 활성 릴리스 브리핑 누락 ({latest_b})", file=sys.stderr)
+            return 1
+        try:
+            lman = json.loads(latest_rel.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            print(f"오류: RE 활성 릴리스 매니페스트 파싱 실패: {exc}", file=sys.stderr)
+            return 1
+        if not isinstance(lman, dict):
+            print("오류: RE 활성 릴리스 매니페스트가 유효한 객체(dict)가 아닙니다.", file=sys.stderr)
+            return 1
+        if str(lman.get("as_of_date") or "").strip() != args.date:
+            print(f"오류: RE 활성 릴리스 날짜({lman.get('as_of_date')!r}) != 동기화 대상 날짜({args.date!r})", file=sys.stderr)
+            return 1
+        if lman.get("run_id") != ready_rid:
+            print(f"오류: RE ready run_id({ready_rid}) != 활성 릴리스 run_id({lman.get('run_id')})", file=sys.stderr)
+            return 1
+        latest_b_sha = hashlib.sha256(latest_b.read_bytes()).hexdigest().lower()
+        if latest_b_sha != exp_b:
+            print(f"오류: RE ready briefing_sha256({exp_b[:12]}) != latest/briefing.json({latest_b_sha[:12]})", file=sys.stderr)
+            return 1
+        ptr_path = ROOT / "data" / "re" / "current_release.json"
+        if ptr_path.is_file():
             try:
-                lman = json.loads(latest_rel.read_text(encoding="utf-8-sig"))
-                if isinstance(lman, dict) and str(lman.get("as_of_date") or "") == args.date:
-                    if lman.get("run_id") != ready_rid:
-                        print(f"오류: RE ready run_id({ready_rid}) != 활성 릴리스 run_id({lman.get('run_id')})", file=sys.stderr)
-                        return 1
-                    latest_b = ROOT / "data" / "re" / "latest" / "briefing.json"
-                    if latest_b.is_file() and hashlib.sha256(latest_b.read_bytes()).hexdigest().lower() != exp_b:
-                        print("오류: RE ready briefing_sha256 != latest/briefing.json", file=sys.stderr)
-                        return 1
+                ptr_obj = json.loads(ptr_path.read_text(encoding="utf-8-sig"))
             except Exception as exc:
-                print(f"오류: RE 활성 릴리스 확인 실패: {exc}", file=sys.stderr)
+                print(f"오류: RE current_release.json 파싱 실패: {exc}", file=sys.stderr)
+                return 1
+            if not isinstance(ptr_obj, dict) or ptr_obj.get("run_id") != ready_rid or str(ptr_obj.get("as_of_date") or "").strip() != args.date:
+                print(f"오류: RE current_release.json 불일치 ({ptr_obj!r})", file=sys.stderr)
                 return 1
     existing = files
 

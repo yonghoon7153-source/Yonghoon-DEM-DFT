@@ -437,7 +437,7 @@
     if (gLabels) {
       const seoulOnly = showSeoul && !showGg;
       // R3-P2-02: 모바일(<=480px)에서 SVG 축소 시에도 라벨 가독성을 확보하도록 적정 배율 보정
-      const mobBoost = typeof window !== "undefined" && window.innerWidth <= 480 ? 1.38 : 1.0;
+      const mobBoost = typeof window !== "undefined" && window.innerWidth <= 480 ? 1.48 : 1.0;
       const nameScreenFs = 11.2 * ts * mobBoost;
       const valScreenFs = 9.4 * ts * mobBoost;
       const nameSvgFs = nameScreenFs / k;
@@ -853,9 +853,19 @@
       const rIdx = await fetch(url);
       if (!rIdx.ok) throw new Error(`HTTP ${rIdx.status}`);
       const payload = await rIdx.json();
-      const list = Array.isArray(payload) ? payload : (payload.items || []);
-      const nextTag = (!Array.isArray(payload) && payload.release_tag) || "";
-      const nextRunId = (!Array.isArray(payload) && payload.run_id != null) ? Number(payload.run_id) : null;
+      if (!payload || Array.isArray(payload) || !Array.isArray(payload.items)) {
+        throw new Error("INVALID_REGIONS_PAYLOAD");
+      }
+      const list = payload.items;
+      const nextTag = typeof payload.release_tag === "string" ? payload.release_tag.trim() : "";
+      const nextRunNum = (payload.run_id !== null && payload.run_id !== "" && typeof payload.run_id !== "boolean")
+        ? Number(payload.run_id)
+        : NaN;
+      const nextRunId = Number.isInteger(nextRunNum) && nextRunNum > 0 ? nextRunNum : null;
+      // R2-P1-05 (R4): 색인 자체의 필수 세대 정보(release_tag·run_id) 누락 시 즉시 거부!
+      if (!nextTag || nextRunId == null) {
+        throw new Error("MISSING_INDEX_GENERATION");
+      }
       // R2-P1-05 (R3): 재조회 시 세대 혼합 방지를 위해 샤드·상세 캐시 즉시 무효화!
       if (cacheBust || nextTag !== state.releaseTag || nextRunId !== state.runId) {
         state.shardCache = {};
@@ -863,7 +873,7 @@
       }
       state.releaseTag = nextTag;
       state.runId = nextRunId;
-      state.searchEntriesFromApi = (!Array.isArray(payload) && payload.search_entries) || [];
+      state.searchEntriesFromApi = Array.isArray(payload.search_entries) ? payload.search_entries : [];
       state.regionsList = list;
       state.regionsByCode = {};
       list.forEach((r) => { state.regionsByCode[r.kb_code] = r; });
@@ -871,6 +881,13 @@
       state.regionsError = false;
       return true;
     } catch (_) {
+      state.releaseTag = "";
+      state.runId = null;
+      state.shardCache = {};
+      state.detailCache = {};
+      state.searchEntriesFromApi = [];
+      state.regionsList = [];
+      state.regionsByCode = {};
       state.regionsReady = false;
       state.regionsError = true;
       return false;
@@ -901,19 +918,25 @@
       }
       detail = state.shardCache[bkt] ? state.shardCache[bkt][kbCode] : null;
     }
-    // R2-P1-05 (R3): 세대 정보 누락·불일치 모두 차단 (1회 색인 재조회 + 추천/지도 동기화, 재실패 시 RELEASE_MISMATCH!)
+    // R2-P1-05 (R4): 색인·상세 양쪽의 필수 세대 정보 누락·불일치 전건 차단 (1회 재조회 + 지도/추천 동기화, 재실패 시 RELEASE_MISMATCH!)
     if (detail) {
-      const missingGen = Boolean((state.releaseTag && !detail.release_tag) || (state.runId != null && detail.run_id == null));
-      const tagMismatch = Boolean(state.releaseTag && detail.release_tag && String(detail.release_tag) !== String(state.releaseTag));
-      const runMismatch = state.runId != null && detail.run_id != null && Number(detail.run_id) !== Number(state.runId);
+      const detTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
+      const detRunNum = (detail.run_id !== null && detail.run_id !== "" && typeof detail.run_id !== "boolean")
+        ? Number(detail.run_id)
+        : NaN;
+      const detRunId = Number.isInteger(detRunNum) && detRunNum > 0 ? detRunNum : null;
+      const missingGen = !state.releaseTag || state.runId == null || !detTag || detRunId == null;
+      const tagMismatch = Boolean(state.releaseTag && detTag && detTag !== String(state.releaseTag));
+      const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);
       if (missingGen || tagMismatch || runMismatch) {
         if (!_retried) {
           state.shardCache = {};
           state.detailCache = {};
-          await loadRegionsIndex(true);
+          const reloaded = await loadRegionsIndex(true);
           rebuildRegulationLayer();
           repaintChoropleth();
           window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
+          if (!reloaded) throw new Error("RELEASE_MISMATCH");
           return loadRegionDetail(kbCode, signal, true);
         }
         throw new Error("RELEASE_MISMATCH");
@@ -1052,18 +1075,35 @@
 
     const gInner = svgEl("g", { "clip-path": "url(#re-mm-clip)" });
 
+    const mmPolyToD = (polys) => {
+      let d = "";
+      (polys || []).forEach((ring) => {
+        ring.forEach((pt, idx) => {
+          const [x, y] = proj(pt[0], pt[1]);
+          d += (idx === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2);
+        });
+        d += "Z";
+      });
+      return d;
+    };
+
     // 1. Dong polygons (Seoul) or Region polygon (Gyeonggi) + SVG-space polygon capture for containment-safe pin repulsion!
     const svgDongPolys = [];
     let svgRegPolys = null;
     if (seoulDongPolys && seoulDongPolys.length) {
       seoulDongPolys.forEach((dp) => {
-        // P1-03: 사전 계산된 admin_dong_map 우선 (100% 일치!)
+        // P1-03 + R2-P1-07 (R4): 실제 렌더되는 SVG path(소수점 2자리 정밀도)와 100% 동일한 정점으로 폴리곤 구성!
         const matchedName = adminMap[dp.name] || null;
-        const projPolys = (dp.polys || []).map((ring) => ring.map((pt) => proj(pt[0], pt[1])));
-        svgDongPolys.push({ name: dp.name, matchedName, polys: projPolys });
+        const projPolys = (dp.polys || []).map((ring) =>
+          ring.map((pt) => {
+            const p_ = proj(pt[0], pt[1]);
+            return [Number(p_[0].toFixed(2)), Number(p_[1].toFixed(2))];
+          })
+        );
+        svgDongPolys.push({ name: dp.name, matchedName, polys: projPolys, rawPolys: dp.polys || [] });
         const isAct = Boolean(activeDongName && matchedName === activeDongName);
         const p = svgEl("path", {
-          d: polyToD(dp.polys, proj),
+          d: mmPolyToD(dp.polys),
           class: "re-dong-poly" + (isAct ? " active" : ""),
           tabindex: matchedName ? "0" : null,
           role: matchedName ? "button" : null,
@@ -1119,34 +1159,45 @@
       return false;
     }
 
-    // 3. R2-P1-07 + R2-P2-04 (R3): 소속 행정동 폴리곤 내부 제약 + 전체 핀(활성·비활성) 반발 → 130/130 폴리곤 일치 & 0쌍 < 12!
+    // 3. R2-P1-07 + R2-P2-04 (R4): 개별 행정동 원경계(단일 폴리곤) 내부 엄격 제약 + 결정적 반발(동 선택 시 흔들림 0) → 130/130 개별 행정동 일치 & 0쌍 < 12!
     const placedLbls = [];
-    const ordered = allComplexes
-      .map((item, idx) => {
-        const pt = proj(item.cx.lon, item.cx.lat);
-        const origX = Math.max(14, Math.min(W - 14, pt[0]));
-        const origY = Math.max(16, Math.min(H - 14, pt[1]));
-        const isActiveDong = !activeDongName || item.dongName === activeDongName;
-        const isSelectedCx = Boolean(state.selectedComplexName && state.selectedComplexName === item.cx.name);
-        let allowed = null;
-        if (svgDongPolys.length) {
+    const pinItems = allComplexes.map((item, idx) => {
+      const pt = proj(item.cx.lon, item.cx.lat);
+      const origX = Math.max(14, Math.min(W - 14, pt[0]));
+      const origY = Math.max(16, Math.min(H - 14, pt[1]));
+      const isActiveDong = !activeDongName || item.dongName === activeDongName;
+      const isSelectedCx = Boolean(state.selectedComplexName && state.selectedComplexName === item.cx.name);
+      let allowed = null;
+      if (svgDongPolys.length) {
+        // 원좌표가 속한 정확한 단일 행정동 폴리곤 내부로 엄격 제한!
+        const homeDp = svgDongPolys.find((dp) => svgPipPolys(origX, origY, dp.polys));
+        if (homeDp) {
+          allowed = homeDp.polys;
+        } else {
           allowed = [];
           svgDongPolys.forEach((dp) => {
             if (dp.matchedName === item.dongName) {
               dp.polys.forEach((ring) => allowed.push(ring));
             }
           });
-        } else if (svgRegPolys) {
-          allowed = svgRegPolys;
         }
-        return { ...item, idx, origX, origY, px: origX, py: origY, allowed, isActiveDong, isSelectedCx };
-      })
-      .sort((a, b) => (a.isActiveDong ? 1 : 0) - (b.isActiveDong ? 1 : 0));
+      } else if (svgRegPolys) {
+        allowed = svgRegPolys;
+      }
+      return { ...item, idx, origX, origY, px: origX, py: origY, allowed, isActiveDong, isSelectedCx };
+    });
+
+    function fitsInsideAllowed(nx, ny, allowed) {
+      if (!allowed || !allowed.length) return true;
+      const rx = Number(nx.toFixed(1));
+      const ry = Number(ny.toFixed(1));
+      return svgPipPolys(nx, ny, allowed) && svgPipPolys(rx, ry, allowed);
+    }
 
     function tryMovePinInside(p, dx, dy, other) {
       const nx = Math.max(14, Math.min(W - 14, p.px + dx));
       const ny = Math.max(16, Math.min(H - 14, p.py + dy));
-      if (!p.allowed || !p.allowed.length || svgPipPolys(nx, ny, p.allowed)) {
+      if (fitsInsideAllowed(nx, ny, p.allowed)) {
         p.px = nx;
         p.py = ny;
         return true;
@@ -1155,14 +1206,14 @@
       const baseAng = Math.atan2(dy, dx);
       let best = null;
       let bestDist = Math.hypot(p.px - other.px, p.py - other.py);
-      const degs = [25, -25, 50, -50, 75, -75, 100, -100, 130, -130];
-      const fracs = [1.0, 0.6, 0.35];
+      const degs = [25, -25, 50, -50, 75, -75, 100, -100, 130, -130, 155, -155];
+      const fracs = [1.0, 0.7, 0.4];
       for (let di = 0; di < degs.length; di++) {
         for (let fi = 0; fi < fracs.length; fi++) {
           const ang = baseAng + (degs[di] * Math.PI) / 180;
           const cx_ = Math.max(14, Math.min(W - 14, p.px + Math.cos(ang) * step * fracs[fi]));
           const cy_ = Math.max(16, Math.min(H - 14, p.py + Math.sin(ang) * step * fracs[fi]));
-          if (svgPipPolys(cx_, cy_, p.allowed)) {
+          if (fitsInsideAllowed(cx_, cy_, p.allowed)) {
             const d_ = Math.hypot(cx_ - other.px, cy_ - other.py);
             if (d_ > bestDist) {
               bestDist = d_;
@@ -1180,12 +1231,12 @@
     }
 
     const MIN_PIN_DIST = 13.8;
-    for (let iter = 0; iter < 40; iter++) {
+    for (let iter = 0; iter < 50; iter++) {
       let movedAny = false;
-      for (let i = 0; i < ordered.length; i++) {
-        for (let j = i + 1; j < ordered.length; j++) {
-          const a = ordered[i];
-          const b = ordered[j];
+      for (let i = 0; i < pinItems.length; i++) {
+        for (let j = i + 1; j < pinItems.length; j++) {
+          const a = pinItems[i];
+          const b = pinItems[j];
           const dx = b.px - a.px;
           const dy = b.py - a.py;
           const dist = Math.hypot(dx, dy);
@@ -1205,6 +1256,61 @@
       if (!movedAny) break;
     }
 
+    // 좁은 단일 행정동 내 근접 쌍은 해당 단일 폴리곤 내부 격자 탐색으로 원경계 이탈 없이 안전 배치!
+    for (let i = 0; i < pinItems.length; i++) {
+      for (let j = i + 1; j < pinItems.length; j++) {
+        const a = pinItems[i];
+        const b = pinItems[j];
+        if (Math.hypot(a.px - b.px, a.py - b.py) < 13.2) {
+          const targets = [b, a];
+          for (let ti = 0; ti < targets.length; ti++) {
+            const target = targets[ti];
+            if (!target.allowed || !target.allowed.length) continue;
+            let bx0 = 9999, bx1 = -9999, by0 = 9999, by1 = -9999;
+            target.allowed.forEach((ring) => {
+              ring.forEach((pt) => {
+                if (pt[0] < bx0) bx0 = pt[0];
+                if (pt[0] > bx1) bx1 = pt[0];
+                if (pt[1] < by0) by0 = pt[1];
+                if (pt[1] > by1) by1 = pt[1];
+              });
+            });
+            let bestPt = null;
+            let bestCost = 1e9;
+            const steps = 18;
+            for (let sx = 0; sx <= steps; sx++) {
+              for (let sy = 0; sy <= steps; sy++) {
+                const cx_ = Math.max(14, Math.min(W - 14, bx0 + ((bx1 - bx0) * sx) / steps));
+                const cy_ = Math.max(16, Math.min(H - 14, by0 + ((by1 - by0) * sy) / steps));
+                if (!fitsInsideAllowed(cx_, cy_, target.allowed)) continue;
+                let md = 9999;
+                for (let k = 0; k < pinItems.length; k++) {
+                  if (pinItems[k] === target) continue;
+                  const dk = Math.hypot(cx_ - pinItems[k].px, cy_ - pinItems[k].py);
+                  if (dk < md) md = dk;
+                }
+                if (md >= 13.2) {
+                  const cost = Math.hypot(cx_ - target.origX, cy_ - target.origY);
+                  if (cost < bestCost) {
+                    bestCost = cost;
+                    bestPt = [cx_, cy_];
+                  }
+                }
+              }
+            }
+            if (bestPt) {
+              target.px = bestPt[0];
+              target.py = bestPt[1];
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // SVG 그리기 순서만 비활성→활성 순으로 정렬 (좌표는 동 선택 여부와 무관하게 100% 고정!)
+    const ordered = pinItems.slice().sort((a, b) => (a.isActiveDong ? 1 : 0) - (b.isActiveDong ? 1 : 0));
+
     // Pre-register every visible pin circle so NO complex label ever overlaps a numbered pin!
     ordered.forEach((item) => {
       if (item.isActiveDong) {
@@ -1220,14 +1326,19 @@
     ordered.forEach((item) => {
       const cx = item.cx;
       const { origX, origY, px, py, isActiveDong, isSelectedCx } = item;
-      if (isActiveDong && Math.hypot(px - origX, py - origY) > 0.5) {
+      const rOx = Number(origX.toFixed(1));
+      const rOy = Number(origY.toFixed(1));
+      const rPx = Number(px.toFixed(1));
+      const rPy = Number(py.toFixed(1));
+      // R2-P1-07 (R4): 활성·비활성 구분 없이 0.5 SVG 단위 초과 이동한 모든 핀에 원위치 연결선 표시!
+      if (Math.hypot(rPx - rOx, rPy - rOy) > 0.5 || Math.hypot(px - origX, py - origY) > 0.5) {
         gAnchors.appendChild(
           svgEl("line", {
             x1: origX.toFixed(1),
             y1: origY.toFixed(1),
             x2: px.toFixed(1),
             y2: py.toFixed(1),
-            stroke: "rgba(22, 101, 73, .55)",
+            stroke: isActiveDong ? "rgba(22, 101, 73, .55)" : "rgba(100, 116, 139, .32)",
             "stroke-width": "1",
             "stroke-dasharray": "2 1.5",
             "pointer-events": "none",
@@ -1238,8 +1349,8 @@
             cx: origX.toFixed(1),
             cy: origY.toFixed(1),
             r: "1.8",
-            fill: "#166549",
-            opacity: "0.78",
+            fill: isActiveDong ? "#166549" : "#64748B",
+            opacity: isActiveDong ? "0.78" : "0.35",
             "pointer-events": "none",
           })
         );
@@ -1636,7 +1747,15 @@
     const veil = document.getElementById("re-drawer-veil");
     if (!document.body || !document.body.children) return;
     Array.from(document.body.children).forEach((el) => {
-      if (el === drawer || el === veil) return;
+      // R3-P2-02 (R4): 드로어·배경막 본인 및 그 조상 요소는 절대 inert/aria-hidden 대상에서 제외!
+      if (
+        el === drawer ||
+        el === veil ||
+        (drawer && typeof el.contains === "function" && el.contains(drawer)) ||
+        (veil && typeof el.contains === "function" && el.contains(veil))
+      ) {
+        return;
+      }
       if (isOpen) {
         if (!el.hasAttribute("data-re-prev-aria-hidden")) {
           el.setAttribute("data-re-prev-aria-hidden", el.getAttribute("aria-hidden") || "");

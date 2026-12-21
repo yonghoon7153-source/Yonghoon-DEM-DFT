@@ -658,19 +658,25 @@
       }
     });
 
-    const markFallback = () => {
-      document.querySelectorAll("[data-live-bond]").forEach((el) => {
+    const restoreBondSnap = (id) => {
+      document.querySelectorAll(`[data-live-bond="${id}"]`).forEach((el) => {
         if (el.hasAttribute("data-snap-val")) el.textContent = el.getAttribute("data-snap-val");
       });
-      document.querySelectorAll('[data-live-tk="KR5Y"]').forEach((pill) => {
-        const v = pill.querySelector("[data-tk-val]");
-        const c = pill.querySelector("[data-tk-chg]");
-        if (v && v.hasAttribute("data-snap-val")) v.textContent = v.getAttribute("data-snap-val");
-        if (c && c.hasAttribute("data-snap-chg")) {
-          c.textContent = c.getAttribute("data-snap-chg");
-          c.className = c.getAttribute("data-snap-cls") || "tk-chg muted";
-        }
-      });
+      if (id === "KR5Y") {
+        document.querySelectorAll('[data-live-tk="KR5Y"]').forEach((pill) => {
+          const v = pill.querySelector("[data-tk-val]");
+          const c = pill.querySelector("[data-tk-chg]");
+          if (v && v.hasAttribute("data-snap-val")) v.textContent = v.getAttribute("data-snap-val");
+          if (c && c.hasAttribute("data-snap-chg")) {
+            c.textContent = c.getAttribute("data-snap-chg");
+            c.className = c.getAttribute("data-snap-cls") || "tk-chg muted";
+          }
+        });
+      }
+    };
+
+    const markFallback = () => {
+      ["KR1Y", "KR3Y", "KR5Y", "KR10Y"].forEach(restoreBondSnap);
       if (statusEl) {
         statusEl.textContent = `스냅샷 참고 (실시간 지연)${cofixTail}`;
         statusEl.setAttribute("data-live-state", "fallback");
@@ -688,7 +694,7 @@
         return;
       }
       const kr5 = d.bonds.KR5Y;
-      if (kr5) {
+      if (kr5 && kr5.value != null && Number.isFinite(Number(kr5.value))) {
         document.querySelectorAll('[data-live-tk="KR5Y"]').forEach((pill) => {
           const v = pill.querySelector("[data-tk-val]");
           const c = pill.querySelector("[data-tk-chg]");
@@ -704,13 +710,18 @@
             }
           }
         });
+      } else {
+        restoreBondSnap("KR5Y");
       }
-      // P1-10 + R2-P1-11 (R3): 모든 국고채 갱신 + 만기별 관측일 지연 여부 개별 구분 표기!
+      // P1-10 + R2-P1-11 (R4): 모든 국고채 만기별 갱신, 미수신 만기는 즉시 스냅샷 수치로 개별 복원 + 관측일 지연 구분 표기!
       const labels = { KR1Y: "1년", KR3Y: "3년", KR5Y: "5년", KR10Y: "10년" };
       const bondDates = [];
       ["KR1Y", "KR3Y", "KR5Y", "KR10Y"].forEach((id) => {
         const b = d.bonds[id];
-        if (!b) return;
+        if (!b || b.value == null || !Number.isFinite(Number(b.value))) {
+          restoreBondSnap(id);
+          return;
+        }
         document.querySelectorAll(`[data-live-bond="${id}"]`).forEach((el) => {
           el.textContent = Number(b.value).toFixed(2) + "%";
         });
@@ -722,8 +733,8 @@
         const lagNotes = [];
         ["KR1Y", "KR3Y", "KR5Y", "KR10Y"].forEach((id) => {
           const b = d.bonds[id];
-          if (!b) {
-            lagNotes.push(`${labels[id]} 미수신`);
+          if (!b || b.value == null || !Number.isFinite(Number(b.value))) {
+            lagNotes.push(`${labels[id]} 미수신·스냅샷`);
           } else if (maxDate && b.observed_at && String(b.observed_at).slice(0, 10) < maxDate) {
             lagNotes.push(`${labels[id]} ${String(b.observed_at).slice(5, 10)} 기준`);
           } else if (!b.observed_at) {

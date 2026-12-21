@@ -217,6 +217,7 @@
 <div class="lightbox" id="lightbox" hidden>
   <img id="lightbox-img" src="" alt="">
 </div>
+{% block overlays %}{% endblock %}
 
 {% if market_desk == 're' %}
 <script src="{{ url_for('static', filename='js/re_map.js') }}?v={{ asset_version }}" defer></script>
