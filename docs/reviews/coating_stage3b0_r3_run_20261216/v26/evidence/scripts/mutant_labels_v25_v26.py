@@ -4,7 +4,7 @@
 (1) For every V / K mutant whose failing labels are complete in both committed records (v25 keeps the first 12, v26 the
     first 16), print the label difference straight from v25/evidence/mutants_v25.jsonl and v26/evidence/mutants_v26.jsonl.
 (2) For the mutants cut in a record (V08 · V16), apply the same old / new text (the v26 list) to git-archive copies of
-    44bd559f3 (v2.5) and b7f7b40c2 (v2.6), regenerate the block in each copy, run the mutant's tests and keep every
+    44bd559f3 (v2.5) and 91e34a43f (v2.6), regenerate the block in each copy, run the mutant's tests and keep every
     failing label.
 
     python3 -B docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/mutant_labels_v25_v26.py \
@@ -47,11 +47,11 @@ for mid in A:
     ca, cb = Counter(a["failing"]), Counter(b["failing"])
     print(f"{mid}  v25 {a['n_fail']}  v26 {b['n_fail']}  only v25 {json.dumps(sorted((ca - cb).elements()), ensure_ascii=False)}"
           f"  only v26 {json.dumps(sorted((cb - ca).elements()), ensure_ascii=False)}")
-print(f"# (2) cut in a record: {' '.join(cut)} - re-run on copies of 44bd559f3 (v2.5) and b7f7b40c2 (v2.6), all labels kept")
+print(f"# (2) cut in a record: {' '.join(cut)} - re-run on copies of 44bd559f3 (v2.5) and 91e34a43f (v2.6), all labels kept")
 for mid in cut:
     _id, old, new, tests, _what = [m for m in M["MUTATIONS"] if m[0] == mid][0]
     got = {}
-    for tag, commit in (("v25", "44bd559f3"), ("v26", "b7f7b40c2")):
+    for tag, commit in (("v25", "44bd559f3"), ("v26", "91e34a43f")):
         dest = OUT / f"{mid}_{tag}"
         dest.mkdir(parents=True)
         arc = subprocess.run(["git", "-C", str(WT), "archive", commit, *PATHS], capture_output=True, check=True).stdout

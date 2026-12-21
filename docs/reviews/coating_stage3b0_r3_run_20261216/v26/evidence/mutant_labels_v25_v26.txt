@@ -25,12 +25,12 @@ K02  v25 1  v26 1  only v25 []  only v26 []
 K03  v25 9  v26 1  only v25 ["test_118 [not eligible: new key = old key with BLAS name + trailing space]", "test_118 [not eligible: new key = old key with a BLAS version part + trailing space]", "test_118 [not eligible: new key = old key with a space inside the python version]", "test_118 [not eligible: new key = old key with numpy + trailing space (recheck)]", "test_118 [not eligible: new key = old key with python + trailing space (recheck)]", "test_118 [not eligible: new key = old key with python leading space (recheck)]", "test_118 [not eligible: old key with python + trailing space, new = the stripped old key]", "test_119 [--run --env-change-reason: refused before any worker starts]", "test_119 [runner rerun-env (fake Slurm): refused, nothing submitted]"]  only v26 ["test_123 [permission, keys equal after whitespace removal, both with a ZWSP: the v2.5 reason alone]"]
 K04  v25 1  v26 1  only v25 []  only v26 []
 K05  v25 1  v26 1  only v25 []  only v26 []
-# (2) cut in a record: V08 V16 - re-run on copies of 44bd559f3 (v2.5) and b7f7b40c2 (v2.6), all labels kept
+# (2) cut in a record: V08 V16 - re-run on copies of 44bd559f3 (v2.5) and 91e34a43f (v2.6), all labels kept
 V08 v25 (44bd559f3): maker rc 0 · tests rc 1 · n_fail 20 · Ran 3 tests in 8.551s | FAILED (failures=20)
-V08 v26 (b7f7b40c2): maker rc 0 · tests rc 1 · n_fail 20 · Ran 3 tests in 8.822s | FAILED (failures=20)
+V08 v26 (91e34a43f): maker rc 0 · tests rc 1 · n_fail 20 · Ran 3 tests in 8.822s | FAILED (failures=20)
 V08  only v25 []
 V08  only v26 []
 V16 v25 (44bd559f3): maker rc 0 · tests rc 1 · n_fail 51 · Ran 3 tests in 8.879s | FAILED (failures=51)
-V16 v26 (b7f7b40c2): maker rc 0 · tests rc 1 · n_fail 49 · Ran 3 tests in 9.112s | FAILED (failures=49)
+V16 v26 (91e34a43f): maker rc 0 · tests rc 1 · n_fail 49 · Ran 3 tests in 9.112s | FAILED (failures=49)
 V16  only v25 ["test_117 [twice: PRE_STEP signal + phase step -1]", "test_117 [twice: PRE_STEP signal + place (RELEASE, 5) @ 61645 (recheck (나))]", "test_117 [twice: signal timing 'WHENEVER']"]
 V16  only v26 ["test_117 [once + clean attempt 2: PRE_STEP signal, calls not reported (v2.6, R3RC5-P101: report() writes the three counters on every receipt)]"]

@@ -1,5 +1,5 @@
-# coating r3 v2.6 evidence - the 14 probes on git archive b7f7b40c2 (final code commit: tool cd40cfbb2a60b910,
-# test e69fb6dab460acca) compared byte for byte with probes/<probe>_v26.txt (git archive ee12d6b08, test 26ce0704d2cb09cc)
+# coating r3 v2.6 evidence - the 14 probes on git archive 91e34a43f (final code commit: tool cd40cfbb2a60b910,
+# test e69fb6dab460acca) compared byte for byte with probes/<probe>_v26.txt (git archive 6f7d9692e, test 26ce0704d2cb09cc)
 SAME  rc=0  probes/exc_place_probe_v26.txt  (25 lines)
 SAME  rc=0  probes/exc_place_probe2_v26.txt  (10 lines)
 SAME  rc=0  probes/exc_place_probe3_v26.txt  (7 lines)

@@ -2,7 +2,7 @@
 """coating r3 v2.6 evidence: compare the 14 probe outputs of the v2.5 tool and the v2.6 tool row by row.
 
 Inputs = <evidence>/probes/<probe>_v25.txt and <probe>_v26.txt (the same probe script run at the root of two extracted
-copies: git archive 44bd559f3 = v2.5 tool, git archive ee12d6b08 = v2.6 tool; probe scripts =
+copies: git archive 44bd559f3 = v2.5 tool, git archive 6f7d9692e = v2.6 tool; probe scripts =
 docs/reviews/coating_stage3b0_r3_run_20261216/v25/recheck_20261221/scripts/<script>.py, run with its run_in.sh).
 Both outputs have the same rows in the same order, so rows are compared by position.  A row is 'tag {json}'; other
 lines ('# ...' comments with the place codes, info lines) are compared as text.  For a changed JSON row the class view
@@ -180,7 +180,7 @@ def main() -> int:
                     f"comment / text lines changed {n_txt}) - {what}; script {script}.py")
         body.extend(lines)
     print("# coating r3 v2.6 evidence - probe rows, v2.5 tool (git archive 44bd559f3, tool 4002af75c3b0c448) vs v2.6 tool "
-          "(git archive ee12d6b08, tool cd40cfbb2a60b910)")
+          "(git archive 6f7d9692e, tool cd40cfbb2a60b910)")
     print("# probes = docs/reviews/coating_stage3b0_r3_run_20261216/v25/recheck_20261221/scripts/<script>.py run with its "
           "run_in.sh at each copy root; raw outputs = probes/<probe>_v2{5,6}.txt (v2.5 outputs = the recheck's out/ files, "
           "byte for byte)")

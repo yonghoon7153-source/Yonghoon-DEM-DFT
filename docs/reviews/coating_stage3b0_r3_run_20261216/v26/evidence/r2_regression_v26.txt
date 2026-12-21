@@ -1,4 +1,4 @@
-# frozen r2 regression on the v2.6 work tree at HEAD b7f7b40c2 (tool cd40cfbb2a60b910 = ee12d6b08 · test e69fb6dab460acca)
+# frozen r2 regression on the v2.6 work tree at HEAD 91e34a43f (tool cd40cfbb2a60b910 = 6f7d9692e · test e69fb6dab460acca)
 # command: bash docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/run_evidence.sh <scratch> r2
 #   = ( time env USER=tester python3 -B -m unittest scripts.test_coating_mpm_stage3b_r2 ) at the work-tree root, env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 (run_evidence.sh exports them)
 # the STAGE3B0_R2_DONE / STOP lines are the stdout of the r2 tests (expected output)

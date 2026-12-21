@@ -1,5 +1,5 @@
 # v2.6 frozen / dependency files of v23/checks/frozen_blob_compare_v23.txt: git blob at 7aa3fb519 (v2.3) vs 44bd559f3 (v2.5 base) vs HEAD (v2.6) vs the working file vs the blob listed in the v2.3 file (sha256 prefix 16)
-# HEAD = b7f7b40c2
+# HEAD = 91e34a43f
 SAME 0af260b1f719ab68e9b03f1bb2f15422ae2cbdc8 sha256:d2824f1260900082 scripts/coating_mpm_cluster_stage2c.py
 SAME 189b55431d7fd5d562d028220f1006f191c26fd7 sha256:95036c52c76fd468 docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
 SAME 2056c395e8e3033a0871767b066bda2daf40b33f sha256:55a8a084b67f3cc7 scripts/coating_mpm_cluster_stage2b.py

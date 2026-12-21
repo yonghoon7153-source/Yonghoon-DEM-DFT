@@ -1,4 +1,4 @@
-# light tests on the v2.6 work tree at HEAD b7f7b40c2 (tool cd40cfbb2a60b910 = ee12d6b08 · test e69fb6dab460acca) - all classes; S3R3_SKIP_HEAVY=1 skips the heavy test_39
+# light tests on the v2.6 work tree at HEAD 91e34a43f (tool cd40cfbb2a60b910 = 6f7d9692e · test e69fb6dab460acca) - all classes; S3R3_SKIP_HEAVY=1 skips the heavy test_39
 # command: bash docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/run_evidence.sh <scratch> light
 #   = ( time env S3R3_SKIP_HEAVY=1 USER=tester python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3 ) at the work-tree root, env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 (run_evidence.sh exports them)
 # the two JSON blocks are the stdout of the verify tests (expected output; the same on v2.5)

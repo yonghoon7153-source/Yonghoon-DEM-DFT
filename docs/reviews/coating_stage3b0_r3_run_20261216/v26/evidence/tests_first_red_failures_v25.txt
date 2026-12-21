@@ -1,5 +1,5 @@
-# tests-first red run: the v2.5 tool (4002af75c3b0c448) with the tests-first test file (8a95fd50c, 26ce0704d2cb09cc) - one line per failing / erroring sub-test with its first exception line
-# copy = git archive 8a95fd50c (the work tree already held the v2.6 tool edits); full table = ../tests_first_red_20261221.md
+# tests-first red run: the v2.5 tool (4002af75c3b0c448) with the tests-first test file (ea9af8a7d, 26ce0704d2cb09cc) - one line per failing / erroring sub-test with its first exception line
+# copy = git archive ea9af8a7d (the work tree already held the v2.6 tool edits); full table = ../tests_first_red_20261221.md
 ERROR test_122 [once + clean attempt 2: first_repo_module ['x'] (not a str; v2.5 TypeError in classify_exception)] :: TypeError: unhashable type: 'list'
 ERROR test_125 [] :: AttributeError: module 'coating_mpm_stage3b0_r3' has no attribute 'RECORD_WRITER_LINES'
 ERROR test_126 [] :: AttributeError: module 'coating_mpm_stage3b0_r3' has no attribute 'record_form_problems'. Did you mean: 'receipt_row_problems'?

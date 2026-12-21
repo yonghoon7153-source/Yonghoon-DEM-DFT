@@ -1,4 +1,4 @@
-# coating r3 v2.6 evidence - probe rows, v2.5 tool (git archive 44bd559f3, tool 4002af75c3b0c448) vs v2.6 tool (git archive ee12d6b08, tool cd40cfbb2a60b910)
+# coating r3 v2.6 evidence - probe rows, v2.5 tool (git archive 44bd559f3, tool 4002af75c3b0c448) vs v2.6 tool (git archive 6f7d9692e, tool cd40cfbb2a60b910)
 # probes = docs/reviews/coating_stage3b0_r3_run_20261216/v25/recheck_20261221/scripts/<script>.py run with its run_in.sh at each copy root; raw outputs = probes/<probe>_v2{5,6}.txt (v2.5 outputs = the recheck's out/ files, byte for byte)
 # columns: attempt-1 / attempt-2 / final class · deterministic FAIL · verdict · verify rc  [attempt-1 tool reasons]; key probe: pre-check [allowed, reasons] · post [verdict, reasons, verified] · run guard
 # a row 'class' = a class / verdict / verify rc changed; 'reasons only' = the same classes and verdict, other reason codes

@@ -4,7 +4,7 @@
 - 원칙 (브리프 §0): 가드 · 판정 코드가 읽는 기록 칸은 기록기가 실제로 쓸 수 있는 꼴 · 범위 · 글자만 받는다.  그 밖 꼴은 어디서 읽든 TECH-도구 (등록 L350 = 독립 기록 훼손) 이고 사유가 칸 이름을 단다.  기록기 코드가 정본이다 — 규칙마다 쓰개 줄 (줄 번호 + 함수 + 줄 글) 을 표로 인용하고, 시험 test_125 가 그 인용을 도구 파일에서 다시 읽는다 (쓰개 줄이 움직이거나 바뀌면 시험이 실패한다).
 - 가지 `tmp/coat-r3-v26-1221` (기반 `44bd559f3`) · push 없음.  원장 · 클레임 · 진행 기록 · CLAUDE.md · README · 등록 초안 · 등록 보충 v25 · v25 기록 · 재확인 폴더 = 0 줄.
 - 환경: 이 컨테이너 Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 · 서버 0 · 실제 제출 0 (가짜 Slurm) · GPU 0 · 네트워크 0 · OS 신호 0 (신호 = 같은 프로세스 안의 `TerminationSignal`).  스레드 1 · `python3 -B` · `__pycache__` 지움.
-- 적색 기록 = `tests_first_red_20261221.md` (시험만 바꾼 커밋 `8a95fd50c` 를 v2.5 도구로 돌린 결과 · 줄마다 첫 예외 줄 = `evidence/tests_first_red_failures_v25.txt`).  그 기록의 '관찰기' = 이 노트의 '관측기' (`R3Observer`).
+- 적색 기록 = `tests_first_red_20261221.md` (시험만 바꾼 커밋 `ea9af8a7d` 를 v2.5 도구로 돌린 결과 · 줄마다 첫 예외 줄 = `evidence/tests_first_red_failures_v25.txt`).  그 기록의 '관찰기' = 이 노트의 '관측기' (`R3Observer`).
 - 브리프대로 내부 재확인 없이 바로 두 창 (Codex · agy) 에 간다.  그래서 `evidence/` 만으로 다시 돌릴 수 있게 했다 — 명령 = §8 · 한 번에 다시 만들기 = `evidence/scripts/run_evidence.sh` (출력과 커밋된 파일을 바이트 대조).
 
 ## 0. 한 줄 요약
@@ -25,20 +25,20 @@ RC5-01 · RC5-02 · RC5-03 · P3 = 기록 꼴 검사 하나 (`record_form_proble
 
 | # | 커밋 | 무엇 | 바뀐 줄 |
 |---|---|---|---|
-| 1 | `8a95fd50c` | 시험 먼저 — test_120 – test_126 (새 반 `TestR3V26RecordForm`) + 옛 시험 넷 (§5) | 시험 +764 / −4 |
-| 2 | `7a5837417` | 적색 기록 (v2.5 도구 · 127 개 돌림 · 하위 실패 114 + 오류 3 · 대조 32 통과) | 기록 +48 |
-| 3 | `ee12d6b08` | 도구 고침 (꼴 검사 하나 · 세는 칸 세 자리 · 예외 꼴 · 열쇠 글자) + 생성기 다시 돌림 (실행기 · 블록) | 도구 +260 / −6 · 실행기 1 줄 · 블록 2 줄 |
-| 4 | `b7f7b40c2` | 첫 변이 돌림 뒤 시험 입력 둘 더 (K03 · W28 · §7) — 도구 · 실행기 · 블록 0 줄 | 시험 +17 |
+| 1 | `ea9af8a7d` | 시험 먼저 — test_120 – test_126 (새 반 `TestR3V26RecordForm`) + 옛 시험 넷 (§5) | 시험 +764 / −4 |
+| 2 | `ac233fb5b` | 적색 기록 (v2.5 도구 · 127 개 돌림 · 하위 실패 114 + 오류 3 · 대조 32 통과) | 기록 +48 |
+| 3 | `6f7d9692e` | 도구 고침 (꼴 검사 하나 · 세는 칸 세 자리 · 예외 꼴 · 열쇠 글자) + 생성기 다시 돌림 (실행기 · 블록) | 도구 +260 / −6 · 실행기 1 줄 · 블록 2 줄 |
+| 4 | `91e34a43f` | 첫 변이 돌림 뒤 시험 입력 둘 더 (K03 · W28 · §7) — 도구 · 실행기 · 블록 0 줄 | 시험 +17 |
 | 5 | (이 기록 커밋) | 이 노트 · `evidence/` · `mutants_v26.py` | 기록만 |
 
 - 실행기 · 블록은 도구 커밋에서 생성기 (`python3 -B scripts/make_coating_stage3b0_r3_block.py` · 인자 없음) 로만 다시 썼다.  기반과의 차이 = 도구 sha256 핀 한 줄 + md5 관문 한 줄뿐 (`evidence/changed_files_v26.txt`).  시험 파일은 실행기 핀에 없다 → 커밋 4 뒤에 생성기를 다시 돌릴 일이 없다 (`--check` 그대로 · §8).
 
 ## 2. 지문 (v2.5 → v2.6)
 
-| 파일 | v2.5 (`44bd559f3`) | v2.6 (`b7f7b40c2`) |
+| 파일 | v2.5 (`44bd559f3`) | v2.6 (`91e34a43f`) |
 |---|---|---|
-| 도구 `scripts/coating_mpm_stage3b0_r3.py` | sha256 `4002af75c3b0c448…9d1a0aa2` · 5,345 줄 | sha256 `cd40cfbb2a60b910…c5375b27` · 5,599 줄 (`ee12d6b08` 와 같음) |
-| 시험 `scripts/test_coating_mpm_stage3b0_r3.py` | sha256 `ab2c43daa0b4fca2…0451cf5f` · 7,593 줄 | sha256 `e69fb6dab460acca…81bb7eda` · 8,370 줄 (`8a95fd50c` = `ee12d6b08` 은 `26ce0704d2cb09cc…4bbefd90` · 8,353 줄) |
+| 도구 `scripts/coating_mpm_stage3b0_r3.py` | sha256 `4002af75c3b0c448…9d1a0aa2` · 5,345 줄 | sha256 `cd40cfbb2a60b910…c5375b27` · 5,599 줄 (`6f7d9692e` 와 같음) |
+| 시험 `scripts/test_coating_mpm_stage3b0_r3.py` | sha256 `ab2c43daa0b4fca2…0451cf5f` · 7,593 줄 | sha256 `e69fb6dab460acca…81bb7eda` · 8,370 줄 (`ea9af8a7d` = `6f7d9692e` 은 `26ce0704d2cb09cc…4bbefd90` · 8,353 줄) |
 | 실행기 `r3_run.sh` | sha256 `92256764075572c3…8b735cfd` · md5 `044b1a2e255ed696dc9cd1a3738f79ca` | sha256 `0f6c693d2e644334…134f1bee` · md5 `7467fae41dd19ff84f52952da505466f` |
 | 블록 `r3_block.txt` | sha256 `30e9a2b2da2b8daf…e7f3c8a5` | sha256 `09b728b0b0455335…7462428c` |
 | 생성기 `scripts/make_coating_stage3b0_r3_block.py` | sha256 `0899f7bcb2d55c10…ebb955fe` | 같음 (0 줄) |
@@ -65,7 +65,7 @@ RC5-01 · RC5-02 · RC5-03 · P3 = 기록 꼴 검사 하나 (`record_form_proble
 |---|---|---|---|
 | 첫 리포 틀: 모듈 · 줄 · 함수 셋 다 채움 (모듈 = 빈 아닌 str) 또는 셋 다 None | L350 · L351 (예외 귀속 = 종류 · 첫 리포 모듈 · 단계 · 걸음) | `_rf_frame` L1686 → `EXCEPTION_PLACE_NOT_ON_SCHEDULE:FIRST_REPO_FRAME` | test_122 L01 · L06 (함수 None) · 모듈 None 인데 줄 · 함수 |
 | 이어진 원인 이름: None 또는 `type(cause).__name__` 꼴 (NFKC 식별자 · 빈 · 공백 · 서식 글자 · 전각 없음) | L350 · L351 | `_rf_type_name` L1709 · `_name_form` L1670 → `:PYTHON_CAUSE_TYPE` | test_122 C01 · C02 · IN_STEP 원인 '' · 'Arithmetic Error' · 'ArithmeticError' + ZWSP · 전각 'Ａrithmetic…' (대조 C03 'ArithmeticError' = TECH-자원 그대로) |
-| P3: 첫 리포 함수 = 그 모듈의 코드 객체 이름 (잠긴 파일 = 그 파일에 실제로 있는 이름 · 그 밖 = 이름 꼴 또는 합성 이름) | L350 ('어느 칸이든' 읽기 · 재확인 보고의 [해석]) | `_rf_code_name` L1693 · `module_code_names` L1647 → `:FIRST_REPO_FUNCTION` | test_122 L07 · 'grid_ke' (3A 이름) · test_126 (합성 이름 줄 · b7f7b40c2) |
+| P3: 첫 리포 함수 = 그 모듈의 코드 객체 이름 (잠긴 파일 = 그 파일에 실제로 있는 이름 · 그 밖 = 이름 꼴 또는 합성 이름) | L350 ('어느 칸이든' 읽기 · 재확인 보고의 [해석]) | `_rf_code_name` L1693 · `module_code_names` L1647 → `:FIRST_REPO_FUNCTION` | test_122 L07 · 'grid_ke' (3A 이름) · test_126 (합성 이름 줄 · 91e34a43f) |
 | P3: `locked_core` = 정확히 `first_repo_module in LOCKED_CORE_FILES` (칸 없음 = 모듈 없는 맨 MemoryError 기록뿐) | L350 | `_rf_locked_core` L1702 → `:LOCKED_CORE` | test_122 L08 · 칸 없음 · 잠금 아닌 모듈에 True |
 | 같은 꼴 검사를 일꾼의 맨 MemoryError 실행 기록에도 (그 기록에 함수 · locked_core True · 원인 '' 가 있으면 TECH-도구) | L346 (영수증 없으면 실행 기록) · L350 | `exception_place_problems` L2601 (맨 기록) · L2603 (그 밖 기록) | test_122 맨 기록 셋 |
 | `classify_exception`: 모듈이 str 가 아니면 잠긴 파일 아님 (v2.5 = `TypeError: unhashable type: 'list'`) | — | L1555 | test_122 모듈 `['x']` |
@@ -108,12 +108,12 @@ RC5-01 · RC5-02 · RC5-03 · P3 = 기록 꼴 검사 하나 (`record_form_proble
 | test_65 | 관측기 대역에 세는 칸 셋 (3 · 6 · `{"PINCH": 3}`) | `report` L1261 – L1263 | 3 하위 통과 |
 | test_79 | 같음 | 같음 | 15 하위 통과 |
 
-- 커밋 4 (`b7f7b40c2`) 는 새 시험 test_123 · test_126 에 입력만 더했다 (§7) — 옛 기대 0 줄.
+- 커밋 4 (`91e34a43f`) 는 새 시험 test_123 · test_126 에 입력만 더했다 (§7) — 옛 기대 0 줄.
 
 ## 6. 탐침 v2.5 → v2.6 (`evidence/probe_verdicts_v25_v26.txt` · 원 출력 `evidence/probes/`)
 
-- 사본: v2.5 = `git archive 44bd559f3` (도구 `4002af75…`) · v2.6 = `git archive ee12d6b08` (도구 `cd40cfbb…`).  탐침 = 재확인 폴더 `v25/recheck_20261221/scripts/` 의 14 개를 그 폴더 `run_in.sh` 로 (사본 경로 = 재확인 `copies_check.sh` 의 경로).  v2.5 출력 = 재확인 `out/` 파일과 바이트 같음.  stderr 차이 = 사본 경로가 든 RuntimeWarning 줄뿐 (경로를 지우면 같음).
-- 탐침은 시험 파일 (`scripts/test_coating_mpm_stage3b0_r3.py`) 의 도우미를 import 한다.  커밋 4 의 시험 파일로도 다시 돌려 14 개 출력이 `ee12d6b08` 사본 출력과 바이트 같음을 확인했다 (`evidence/probes_final_copy_v26.txt`).
+- 사본: v2.5 = `git archive 44bd559f3` (도구 `4002af75…`) · v2.6 = `git archive 6f7d9692e` (도구 `cd40cfbb…`).  탐침 = 재확인 폴더 `v25/recheck_20261221/scripts/` 의 14 개를 그 폴더 `run_in.sh` 로 (사본 경로 = 재확인 `copies_check.sh` 의 경로).  v2.5 출력 = 재확인 `out/` 파일과 바이트 같음.  stderr 차이 = 사본 경로가 든 RuntimeWarning 줄뿐 (경로를 지우면 같음).
+- 탐침은 시험 파일 (`scripts/test_coating_mpm_stage3b0_r3.py`) 의 도우미를 import 한다.  커밋 4 의 시험 파일로도 다시 돌려 14 개 출력이 `6f7d9692e` 사본 출력과 바이트 같음을 확인했다 (`evidence/probes_final_copy_v26.txt`).
 - `exc_place_probe3` 은 시도 1 도구 사유와 끝 사유를 앞 둘만 찍는다 (`res[0]["tech_reasons_tool"][:2]` · `[:2]`) — 그 탐침의 줄 대조는 앞 둘로만 한 것이다.  `key_attacks` 는 사후 판정 · 부류만 찍고 사후 사유는 찍지 않는다 (사후 사유 = test_123 이 단언).
 - 합계: 탐침 14 · 바이트 같음 9 · 부류가 바뀐 줄 35 · 사유만 바뀐 줄 7 · 주석 · 글 줄 12.
 
@@ -131,12 +131,12 @@ RC5-01 · RC5-02 · RC5-03 · P3 = 기록 꼴 검사 하나 (`record_form_proble
 ## 7. 변이 결과 (`evidence/mutants_v26.jsonl` · 스크립트 `mutants_v26.py` · 첫 돌림 `evidence/mutants_v26_run1.jsonl`)
 
 - 방법: r3 변이 도구 (`docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` 의 `_copy_tree` · `_env` · `_clear_pyc` · `_maker` · `_test_ids`) 로 스크래치 사본을 만들고, 변이마다 도구 한 곳을 바꾼 뒤 사본에서 생성기를 다시 돌린다 (실행기 핀이 변이 도구를 따라가므로 핀 검사가 판가름하지 않는다).  노린 시험만 돌리고 사본을 바이트 그대로 되돌린다.
-- 목록: V01 – V20 · K01 – K05 = v2.5 목록 그대로 (`v25/mutants_v25.py` 와 같은 옛 글 · 새 글 · v2.6 도구에서도 대상 글이 한 번씩 나온다) · N00 = 한 줄 중립 주석 (대조 · 살아남아야 함) · W01 – W33 = v2.6 꼴 검사 (규칙 · 세 자리 · 열쇠 검사를 하나씩 지우거나 약하게 · 또는 쓰개보다 엄격하게 = 정직 대조가 실패해야 함).  W 와 N 은 한 줄을 한 줄로 바꾼다 — 쓰개 줄 번호가 그대로라 인용 표류 시험 test_125 가 W 를 잡을 수 없다 (잡히면 따로 적게 했다 · 0 건).
+- 목록: V01 – V20 · K01 – K05 = v2.5 목록 그대로 (`docs/reviews/coating_stage3b0_r3_run_20261216/v25/mutants_v25.py` 와 같은 옛 글 · 새 글 · v2.6 도구에서도 대상 글이 한 번씩 나온다) · N00 = 한 줄 중립 주석 (대조 · 살아남아야 함) · W01 – W33 = v2.6 꼴 검사 (규칙 · 세 자리 · 열쇠 검사를 하나씩 지우거나 약하게 · 또는 쓰개보다 엄격하게 = 정직 대조가 실패해야 함).  W 와 N 은 한 줄을 한 줄로 바꾼다 — 쓰개 줄 번호가 그대로라 인용 표류 시험 test_125 가 W 를 잡을 수 없다 (잡히면 따로 적게 했다 · 0 건).
 - 기준 (변이 없음) = 12 개 OK.  **최종 = 59 개 중 58 잡힘** · 살아남음 = N00 하나 (대조) · 못 걸음 0 · 생성기 rc 0 (전부) · 핀 실패 줄 0 (전부) · W 의 실패에 test_125 0 건.
 - 첫 돌림 (커밋 3 도구 · 시험 = 커밋 3) = 56 잡힘 · 살아남음 K03 · N00 · W28.
   - K03 (v2.5 공백 정규화 지움 = 날 비교): v2.6 의 열쇠 꼴 검사가 같은 입력을 거부해서 판정이 같았다.  가르는 입력은 하나뿐 — 공백을 지우면 같고 둘 다 쓸 수 없는 글자를 가진 두 열쇠: v2.6 = v2.5 사유 `SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE` 하나 (v2.5 규칙이 먼저 · test_118 이 불완전 열쇠에 이미 박은 차례) · K03 = 꼴 사유.  test_123 에 그 하위를 더하고 (커밋 4) K 변이가 test_123 · test_124 도 돌게 했다 (`T02K`).
   - W28 (잠긴 파일의 lambda · 생성기 식 · 내포 이름을 버림): 잠긴 파일의 합성 이름을 쓰는 입력이 없었다.  test_126 에 '3B 의 `<genexpr>`' (받음) · '3A 의 `<lambda>`' (받음) · '3B 의 `<lambda>`' (3B 에 lambda 없음 → 거부) 줄과 `module_code_names` 단언을 더했다 (커밋 4).
-- 수 차이 (v25 기록 ↔ v26 기록 · 이름 대조 = `evidence/mutant_labels_v25_v26.txt` · 스크립트 `evidence/scripts/mutant_labels_v25_v26.py`).  기록은 실패 하위 이름을 앞 12 (v25) · 16 (v26) 개만 남겨, 잘린 V08 · V16 은 `git archive 44bd559f3` · `b7f7b40c2` 사본에서 같은 변이를 다시 돌려 이름을 모두 대조했다:
+- 수 차이 (v25 기록 ↔ v26 기록 · 이름 대조 = `evidence/mutant_labels_v25_v26.txt` · 스크립트 `evidence/scripts/mutant_labels_v25_v26.py`).  기록은 실패 하위 이름을 앞 12 (v25) · 16 (v26) 개만 남겨, 잘린 V08 · V16 은 `git archive 44bd559f3` · `91e34a43f` 사본에서 같은 변이를 다시 돌려 이름을 모두 대조했다:
   - V02 2 → 1: v25 에만 test_117 [twice: signal timing 'WHENEVER'] · V03 8 → 6: v25 에만 test_117 [twice: PRE_STEP signal + phase step -1] · [twice: PRE_STEP signal + place (RELEASE, 5) @ 61645 (recheck (나))].  이 'twice' 셋은 모두 시험 도우미 `calls=None` (세는 칸 없는 영수증) 이라 v2.6 에서는 노린 가드를 지워도 `PRE_STEP_OBSERVER_CALLS` · `OBSERVER_COUNTERS_INVALID` 로 두 시도가 TECH_TOOL 이고, 'twice' 하위는 부류만 단언한다 (`_rejected` L7263 – L7268).  사유를 단언하는 'once' 하위는 그대로 실패한다 = 변이는 여전히 잡힌다.
   - V04 6 → 7: v26 에만 test_117 의 옮긴 줄 [once + clean attempt 2: PRE_STEP signal, calls not reported …] (§5).
   - V16 51 → 49: v25 에만 위 'twice' 셋 · v26 에만 V04 의 옮긴 줄 하나 (−3 + 1).  V08 20 = 20: 이름까지 같음.
@@ -191,12 +191,12 @@ RC5-01 · RC5-02 · RC5-03 · P3 = 기록 꼴 검사 하나 (`record_form_proble
 
 | 검사 | 결과 |
 |---|---|
-| 가벼운 묶음 `S3R3_SKIP_HEAVY=1 USER=tester python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3` (최종 `b7f7b40c2`) | 127 개 돌림 · OK (건너뜀 1 = test_39) · 117.9 s (벽시계 1 m 58.3 s) · 시험 `e69fb6dab460acca…` · 도구 `cd40cfbb2a60b910…` (`light_tests_v26.txt`) |
+| 가벼운 묶음 `S3R3_SKIP_HEAVY=1 USER=tester python3 -B -m unittest scripts.test_coating_mpm_stage3b0_r3` (최종 `91e34a43f`) | 127 개 돌림 · OK (건너뜀 1 = test_39) · 117.9 s (벽시계 1 m 58.3 s) · 시험 `e69fb6dab460acca…` · 도구 `cd40cfbb2a60b910…` (`light_tests_v26.txt`) |
 | 무거운 test_39 (`TestR3WrapperBitEqual.test_39_wrapper_bit_equal_18_24_36_48c` · 최종 도구 · 한 번) | OK · 235.8 s (벽시계 3 m 56.1 s · `heavy_test39_v26.txt`) |
 | 동결 r2 회귀 `USER=tester python3 -B -m unittest scripts.test_coating_mpm_stage3b_r2` | 11 개 OK · 108.4 s (벽시계 1 m 48.5 s · `r2_regression_v26.txt`) |
 | 생성기 `--check` (최종 트리) | `CHECK_OK r3_block.txt md5=7467fae41dd19ff84f52952da505466f pins=20` · rc 0 (`maker_check_v26.txt`) |
 | 동결 17 (`7aa3fb519` = `44bd559f3` = HEAD = 작업 파일 = 목록 sha256 · `frozen_blob_compare_v26.txt`) | 17 / 17 같음 · `git diff --stat 44bd559f3 HEAD` (17 경로) = 0 줄 · 등록 보충 v25 같음 (blob `e4c85156…` · sha256 `b8978be7…`) · 등록 sha256 `e75a0ef7…` |
-| 탐침 14 (v2.5 사본 · v2.6 사본 · 최종 시험 파일 사본) | §6 · `run_evidence.sh` `probes` 다시 돌림 = 출력 28 / 28 바이트 같음 · 줄 대조표 같음 · stderr 14 / 14 같음 (사본 경로 바꾼 뒤) · `probes_final` = `b7f7b40c2` 사본 14 / 14 바이트 같음 (`probes_final_copy_v26.txt`) |
+| 탐침 14 (v2.5 사본 · v2.6 사본 · 최종 시험 파일 사본) | §6 · `run_evidence.sh` `probes` 다시 돌림 = 출력 28 / 28 바이트 같음 · 줄 대조표 같음 · stderr 14 / 14 같음 (사본 경로 바꾼 뒤) · `probes_final` = `91e34a43f` 사본 14 / 14 바이트 같음 (`probes_final_copy_v26.txt`) |
 | 변이 수 차이 (§7) | `labels` 다시 돌림 = `mutant_labels_v25_v26.txt` 와 같음 (시험 시간 빼고) |
 | 변이 | §7 (58 / 59 · 살아남음 = 대조 N00) |
 | 잠긴 코어 · r2 · 3A · 봉인 자료 | 0 바이트 (이 가지의 바뀐 파일 = 도구 · 시험 · 실행기 · 블록 · v26 기록뿐) |
@@ -209,8 +209,8 @@ bash docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/run_evid
 bash docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/run_evidence.sh <scratch> probes    # 단계 하나만
 ```
 
-- `probes` = 두 사본 (`git archive 44bd559f3` · `ee12d6b08`) 에서 탐침 14 개 → 출력마다 `evidence/probes/` 와 바이트 대조 → 줄 대조표를 `probe_verdicts_v25_v26.txt` 와 바이트 대조.
-- `probes_final` = 최종 커밋 `b7f7b40c2` 사본에서 같은 14 개 → `probes/<탐침>_v26.txt` 와 바이트 대조 → `probes_final_copy_v26.txt` 와 바이트 대조.
+- `probes` = 두 사본 (`git archive 44bd559f3` · `6f7d9692e`) 에서 탐침 14 개 → 출력마다 `evidence/probes/` 와 바이트 대조 → 줄 대조표를 `probe_verdicts_v25_v26.txt` 와 바이트 대조.
+- `probes_final` = 최종 커밋 `91e34a43f` 사본에서 같은 14 개 → `probes/<탐침>_v26.txt` 와 바이트 대조 → `probes_final_copy_v26.txt` 와 바이트 대조.
 - `mutation` = 59 개 (≈ 15 분) → 변이마다 (id · 결과 · 실패 시험 · 실패 하위 수) 를 `mutants_v26.jsonl` 과 대조 (초는 돌 때마다 다르다).
 - `labels` = §7 의 수 차이 (≈ 1 분) → `mutant_labels_v25_v26.txt` 와 대조 (시험 시간 빼고).
 - `light` · `r2` · `heavy` = 위 표의 명령 (출력 = `<scratch>/out/`) · `frozen` = `frozen17_v26.sh` 를 커밋된 파일과 대조 (`# HEAD` 줄 빼고) · `check` = 생성기 `--check`.
@@ -262,9 +262,9 @@ bash docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/scripts/run_evid
 ## 13. 다음 (세션 몫)
 
 - 원장 · 두 창 요청서 = 세션 (이 노트는 원장을 고치지 않는다).  제안 (모두 claimed_fixed = Codex · agy 재검증 전):
-  - `R3RC5-P101` (P1 · RC5-01) → claimed_fixed `ee12d6b08` (시험 핀 `b7f7b40c2` · test_120 · 121 · 126).
-  - `R3RC5-P102` (P1 · RC5-02) → claimed_fixed `ee12d6b08` (test_122) · 한정 = 기록기가 쓸 수 있는 이름 (예 'ArithmeticError') 은 정직한 이어진 원인과 가를 수 없다.
-  - `R3RC5-P103` (P1 · RC5-03) → claimed_fixed `ee12d6b08` (test_123 · 124) · 한정 = 그럴듯한 위조 판 ('3.10.1') 은 못 막는다.
+  - `R3RC5-P101` (P1 · RC5-01) → claimed_fixed `6f7d9692e` (시험 핀 `91e34a43f` · test_120 · 121 · 126).
+  - `R3RC5-P102` (P1 · RC5-02) → claimed_fixed `6f7d9692e` (test_122) · 한정 = 기록기가 쓸 수 있는 이름 (예 'ArithmeticError') 은 정직한 이어진 원인과 가를 수 없다.
+  - `R3RC5-P103` (P1 · RC5-03) → claimed_fixed `6f7d9692e` (test_123 · 124) · 한정 = 그럴듯한 위조 판 ('3.10.1') 은 못 막는다.
   - 번호 없는 P3 후보 (재확인 보고 '관찰' 첫 줄 · L06 – L08) → 같은 커밋 (test_122 · 126) · 원장 번호는 세션이 정한다.
   - `R3RC4-P101` (44bd559f3 에서 open 으로 되돌림) → 재확인 보고 §1 의 '남은 것' (a) · (b) · (c) = RC5-02 · RC5-01 이라 같은 커밋으로 claimed_fixed.
   - 재확인 보고 [해석] 줄 (RC5-01 = `R3V23-P104` (calls ≤ steps_done 결속) 또는 `R3T-P102` 의 남은 칸 · RC5-03 = `R3RC4-P102` 의 남은 칸) — 그렇게 읽기로 하면 같은 커밋이 그 남은 칸을 닫는다 (메모 한 줄).

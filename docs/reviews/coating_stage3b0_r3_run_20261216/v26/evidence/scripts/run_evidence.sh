@@ -30,8 +30,8 @@ same() { if cmp -s "$1" "$2"; then echo "SAME  $2"; else echo "DIFF  $2"; fi; }
 for step in $STEPS; do
   case "$step" in
   probes)
-    # v2.5 = git archive 44bd559f3 (tool 4002af75c3b0c448) · v2.6 = git archive ee12d6b08 (tool cd40cfbb2a60b910)
-    for pair in v25:44bd559f3 v26:ee12d6b08; do
+    # v2.5 = git archive 44bd559f3 (tool 4002af75c3b0c448) · v2.6 = git archive 6f7d9692e (tool cd40cfbb2a60b910)
+    for pair in v25:44bd559f3 v26:6f7d9692e; do
       V=${pair%%:*}; REV=${pair#*:}
       mkdir -p "$S/rc_copies/$V" "$S/rc_tmp"
       # shellcheck disable=SC2086
@@ -54,15 +54,15 @@ for step in $STEPS; do
     same "$S/out/probe_verdicts_v25_v26.txt" "$E/probe_verdicts_v25_v26.txt"
     ;;
   probes_final)
-    # the same 14 probes on a copy of the final code commit b7f7b40c2: tool, runner and block = ee12d6b08; the test file,
+    # the same 14 probes on a copy of the final code commit 91e34a43f: tool, runner and block = 6f7d9692e; the test file,
     # whose helpers the probes import, adds 17 lines inside test_123 / test_126 there.  Each output must be byte-identical
-    # to the committed probes/<probe>_v26.txt (the ee12d6b08 copy's output).
+    # to the committed probes/<probe>_v26.txt (the 6f7d9692e copy's output).
     V=v26f; mkdir -p "$S/rc_copies/$V" "$S/rc_tmp"
     # shellcheck disable=SC2086
-    [ -e "$S/rc_copies/$V/scripts" ] || git archive b7f7b40c2 $PATHS | tar -x -C "$S/rc_copies/$V"
+    [ -e "$S/rc_copies/$V/scripts" ] || git archive 91e34a43f $PATHS | tar -x -C "$S/rc_copies/$V"
     {
-      echo "# coating r3 v2.6 evidence - the 14 probes on git archive b7f7b40c2 (final code commit: tool cd40cfbb2a60b910,"
-      echo "# test e69fb6dab460acca) compared byte for byte with probes/<probe>_v26.txt (git archive ee12d6b08, test 26ce0704d2cb09cc)"
+      echo "# coating r3 v2.6 evidence - the 14 probes on git archive 91e34a43f (final code commit: tool cd40cfbb2a60b910,"
+      echo "# test e69fb6dab460acca) compared byte for byte with probes/<probe>_v26.txt (git archive 6f7d9692e, test 26ce0704d2cb09cc)"
       for s in $PROBES; do
         RC_COPIES="$S/rc_copies" RC_TMP="$S/rc_tmp" bash $R/scripts/run_in.sh "$V" "$R/scripts/$s.py" \
           > "$S/out/${s}_$V.txt" 2> "$S/out/${s}_$V.err"
@@ -94,7 +94,7 @@ EOF
     ;;
   labels)
     # why some v2.5-list mutant counts differ between the v25 and v26 records: label differences read from the two committed
-    # jsonl files, and V08 · V16 (labels cut in a record) re-run on copies of 44bd559f3 and b7f7b40c2 with every label kept
+    # jsonl files, and V08 · V16 (labels cut in a record) re-run on copies of 44bd559f3 and 91e34a43f with every label kept
     # (~1 min; the script stops if "$S/labels_copies" already holds files)
     python3 -B $E/scripts/mutant_labels_v25_v26.py "$(pwd)" "$S/labels_copies" > "$S/out/mutant_labels_v25_v26.body" \
       2> "$S/out/mutant_labels_v25_v26.err"
