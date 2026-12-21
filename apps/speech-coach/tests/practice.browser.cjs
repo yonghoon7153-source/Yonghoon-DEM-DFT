@@ -452,6 +452,9 @@ const tests = {
 
   /** 실기기 시험 T3 · T4 가 실패해 iPhone 받아쓰기를 닫을 때의 화면. 같은 빌드의 값만 바꿔 미리 확인한다. */
   async closed() {
+    const first = await open({ ua: IPHONE, closed: true });
+    assert.equal(await text(first, ".practice-line"), "시작할 때 고르면 시선도 재요.");
+    await first.context().close();
     const seed = saved({ settings: { useStt: true, useCamera: true } });
     delete seed.flags["measurement:v1"];
     for (const [ua, closed, starts] of [

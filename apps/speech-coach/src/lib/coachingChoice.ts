@@ -11,6 +11,7 @@ export const usable = ({camera,speech}:Measurement, open=speechOpen()):Measureme
 export const NO_SPEECH = "iPhone과 iPad에서는 연습 중 받아쓰기를 쓰지 않아 말속도·군말을 재지 않아요.";
 /** 받아쓰기를 연 기기와 닫은 기기의 안내. 닫힌 기기에는 켤 수 없는 것을 켜라고 하지 않는다. */
 export const speechCopy = (open=speechOpen()) => open ? {
+  first:"시작할 때 고르면 말속도와 군말, 시선도 재요.",
   guide:"말속도와 군말은 받아쓰기로, 시선은 카메라로 확인해요.",
   remember:"처음 한 번 선택하면 카메라와 받아쓰기 기본값으로 기억해요.",
   full:"시선·말속도·군말까지 확인",
@@ -19,6 +20,7 @@ export const speechCopy = (open=speechOpen()) => open ? {
   off:"받아쓰기가 꺼져 있었어요.",
   retry:"다음 연습 준비에서 카메라와 받아쓰기를 켜고 권한을 확인해 주세요.",
 } : {
+  first:"시작할 때 고르면 시선도 재요.",
   guide:"소리 크기와 멈춤은 마이크로, 시선은 카메라로 확인해요.",
   remember:"처음 한 번 선택하면 카메라 기본값으로 기억해요.",
   full:"시선·자세까지 확인",

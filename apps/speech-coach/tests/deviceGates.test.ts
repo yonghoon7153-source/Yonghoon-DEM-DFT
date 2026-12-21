@@ -67,6 +67,7 @@ test("받아쓰기를 닫은 기기의 안내는 켤 수 없는 것을 권하거
   const said = [...Object.values(closed), unavailable(rec, false).join(" "),
     ...[true, false].flatMap((camera) => [true, false].map((speech) => missingNotice({ camera, speech }, false)))];
   for (const text of said) assert.doesNotMatch(text, /받아쓰기를 (켜|사용)|받아쓰기와|받아쓰기로|받아쓰기 음성|꺼져|Apple/, text);
+  assert.doesNotMatch(closed.first + closed.full, /말속도|군말/);
   assert.equal(missingNotice({ camera: true, speech: true }, false), NO_SPEECH);
   assert.match(unavailable(rec, false).join(" "), new RegExp(NO_SPEECH));
   // 연 기기에서는 예전 안내 그대로

@@ -13,7 +13,7 @@ import { MemoryNotice } from "../components/MemoryAlbum.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { dialogueTurn, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { homeSituation, keptLine, noteHomeLine } from "../lib/homeLine.ts";
-import { savedMeasurement } from "../lib/coachingChoice.ts";
+import { savedMeasurement, speechCopy } from "../lib/coachingChoice.ts";
 import { critiqueById } from "../data/kb.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
 import LabIcon from "../components/LabIcon.tsx";
@@ -161,7 +161,7 @@ export default function Home({ app }: { app: AppApi }) {
             {state === "met" ? "오늘 미션 완료" : state === "practiced" ? "오늘 연습 완료 · 더 해 볼 미션" : data.habit.pendingComeback ? "다시 만난 날" : "오늘의 미션"}
           </p>
           <h2 id="today-title"><span>{title}</span></h2>
-          <p className="practice-line">{first ? "시작할 때 고르면 말속도와 군말, 시선도 재요." : hint}</p>
+          <p className="practice-line">{first ? speechCopy().first : hint}</p>
           <button type="button" className="btn big primary begin-today" aria-haspopup={first ? "dialog" : undefined}
             onClick={begin}>
             <LabIcon name="play" size={21}/>{doneToday ? "한 번 더 연습하기" : "오늘 연습 시작"}
