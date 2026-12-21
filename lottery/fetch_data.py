@@ -23,6 +23,8 @@ import hashlib
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -41,13 +43,28 @@ HEADERS = {"User-Agent": "lottery-stats/1.0", "Accept": "application/json",
 DATA_DIR = dataset.ROOT / "data"
 
 
+# 연결 단계의 끊김만 다시 시도한다 (2026-12-13 · 12-18 · 12-21 주간 갱신이 모두 첫 요청의 connection
+# reset 으로 멈췄고, 같은 요청을 다시 보내면 받아졌다). 응답을 받은 뒤의 검증 실패는 재시도하지 않는다.
+ATTEMPTS = 4
+BACKOFF_S = (5, 15, 30)
+
+
 def _get(url: str, referer: str) -> bytes:
     req = urllib.request.Request(url, headers={**HEADERS, "Referer": referer})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        ctype = r.headers.get("Content-Type", "")
-        if r.status != 200 or "json" not in ctype:
-            raise dataset.DataError(f"{url}: HTTP {r.status}, Content-Type {ctype!r}")
-        return r.read()
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                ctype = r.headers.get("Content-Type", "")
+                if r.status != 200 or "json" not in ctype:
+                    raise dataset.DataError(f"{url}: HTTP {r.status}, Content-Type {ctype!r}")
+                return r.read()
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            if isinstance(e, urllib.error.HTTPError) or attempt == ATTEMPTS:
+                raise
+            wait = BACKOFF_S[attempt - 1]
+            print(f"  접속 끊김 ({e}) — {wait}초 뒤 다시 시도 ({attempt + 1}/{ATTEMPTS})", file=sys.stderr)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
