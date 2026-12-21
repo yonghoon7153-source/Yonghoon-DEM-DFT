@@ -1,0 +1,86 @@
+[원자료 대조] 아래는 고정 줄에 포함되는 문자열이다. 공백과 강조 기호는 무시했다.
+c56802b8e info L4 정본 카드 67 | 제목만) 10
+c56802b8e internal L26 W_AS/W_SS = 0.316 | γ 비 0.10
+c56802b8e d3 L32 Bo_po = Bo_code / 6.75
+c56802b8e d3 L33 R\*_ij/R\*_SS
+c56802b8e d3 L148 보정 ≠ 검증
+c56802b8e d3 L221 T3 | T2 다른 속도
+c56802b8e pre L3 제출 후, 반환 판독 전
+c56802b8e pre L5 SE 군집 몫 < 0 | AM 접촉 몫 > 0 | 38.435%
+c56802b8e pre L9 21.2 > SE–AM_P 12.1 | 38.2 > SE–SE 21.2 | CGF 151.4
+c56802b8e pre L20 134–233 | 100장
+c56802b8e pre L21 두 부호 | 0이면 | 프레임 간 산포
+c56802b8e lad L7 21.244 | 0.20·0.31·0.50 | 0.00256
+c56802b8e lad L9 0.309 | [0.20, 0.50]
+c56802b8e lad L15 크기 ≥2
+c56802b8e lad L16 AM_P 또는 AM_S | 한 번
+c56802b8e lad L17 이 열만 미측정
+c56802b8e lad L18 같은 벽 부품 | 연속 3장 | 체류의 지표
+c56802b8e lad L23 한 시드 | 독립 초기배치는 한 쌍
+c56802b8e lad L25 2.0%p | 3쌍 이상 | 양측 95% 대응 t 구간 | 프레임을 표본 수에 더하지 않는다
+c56802b8e lad L27 0.20→0.50 | 사전 주대조 | 다시 고르지 않는다
+c56802b8e lad L31 F₀,ij | R*ij/R*SS
+c56802b8e lad L34 유효 곡률
+c56802b8e lad L33 허용 집합 | T3·다른 속도 T2
+c56802b8e fr L3 결과를 보고 회전수를 고르지 않는다
+c56802b8e fr L29 세 개 이상
+c56802b8e design L31 같은 SE 콜로이드 탐침
+c56802b8e note L9 0.1→1.0 | 0.00256
+c56802b8e note L17 F₀는 약 √10배 | 배제 못 함
+c56802b8e note L25 21.2·12.1·38.2 | Bo_code/6.75
+c56802b8e note L37 두 사전 대조 | 연속 세 프레임
+c56802b8e du L30 γ_W/γ_SE 0.00256
+c56802b8e du L37 AM_P–WALL | 106179 | 1.78862e-07
+c56802b8e du L40 AM_S–WALL | 139133 | 7.94942e-08
+c56802b8e du L42 SE–WALL | 143362 | 6.28457e-08
+c56802b8e du L91 106179
+c56802b8e du L92 139133
+c56802b8e du L94 106179 139133 143362 0
+c56802b8e dc L30 γ_W/γ_SE 0.00256
+c56802b8e dc L37 AM_P–WALL | 155849 | 5.65611e-07
+c56802b8e dc L40 AM_S–WALL | 204220 | 2.51383e-07
+c56802b8e dc L42 SE–WALL | 143362 | 6.28457e-08
+c56802b8e dc L91 155849
+c56802b8e dc L92 204220
+c56802b8e dc L94 155849 204220 143362 0
+c56802b8e b1 L27 43.148% | 43.484% | 38.435%
+c56802b8e b1 L31 겹친다
+c56802b8e flow L15 35.80°
+c56802b8e flow L16 0.291 | 85/100
+c56802b8e flow L17 3.66 mm
+c56802b8e flow L22 41.19°
+c56802b8e flow L32 43.15% | 74.08%
+c56802b8e flow L34 8.30% | 10.99%
+c56802b8e source L2 DEVELOPMENT_DATA_ONLY
+c56802b8e source L29 0.43147582645878285
+c56802b8e source L35 0.7407567720204119
+c56802b8e source L74 0.08297293208818247
+c56802b8e source L80 0.10993384295770388
+c56802b8e pair L7 −1.815%p | −1.856 ~ −1.773%p | 1.151%p
+c56802b8e pair L8 +4.004%p | +3.912 ~ +4.108%p | 0.952%p
+c56802b8e pair L10 한 쌍 | 시드 간 산포는 미측정
+c56802b8e pair L12 134–233번 100장
+c56802b8e pair L14 약 √10배
+c56802b8e gap L161 0.58–6.8 | 측정 아님
+c56802b8e matrix L13 압출 | 배치 | NCM 크기
+c56802b8e matrix L14 Lee, Y. | 5 조성
+c56802b8e matrix L17 Lee, J. | PTFE | FIB
+c56802b8e matrix L21 500 ± 100
+c56802b8e matrix L42 충돌 수
+c56802b8e matrix L64 표면장력 | 회전 속도
+c32e89830 fig L80 DEM | 농도 표준편차
+c32e89830 fig L172 0.24 | 0.14
+c32e89830 li3 L32 21.2 | 12.1 | 38.2
+c32e89830 li3 L328 판독 전에
+c32e89830 li3 L329 0.556 | 0.309 | 0.111 | 0.625 | 0.391 | 0.250
+c32e89830 li5 L29 크기비 0.25
+c32e89830 li5 L39 액체 다리
+c32e89830 li6 L360 0.34
+c32e89830 hay L255 14.5 → 27.1 %
+c32e89830 yl L3 our-lab
+c32e89830 yl L94 실리콘 프로브
+c32e89830 yl L95 후퇴곡선
+c32e89830 yl L135 잔류 SE 분율
+c32e89830 yl L505 공선성
+c32e89830 jl L8 FIB-SEM
+c32e89830 jl L14 Yonsei | Georgia Institute | Korea Institute of Science and Technology

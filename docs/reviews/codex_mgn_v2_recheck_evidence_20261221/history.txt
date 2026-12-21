@@ -1,0 +1,73 @@
+[직접 재현] 고정 파일과 변경 구간. 다음은 원문 Git blob의 SHA-256이다.
+c56802b8e pre 3c5a3f8e5c7a67aae91e1dc22b0454d016bbce079334f928432bc510def2720a docs/reviews/mixer_b2_prereg_20261124/registration.md
+c56802b8e lad a43cf2bf4ea3193133efa0def3e814397cd870dd20a0dd915088bf9bea3772e2 docs/reviews/mixer_b2_prereg_20261124/ladder.md
+c56802b8e pair a87fcebefc0e5d4895946a750eaae62e668330f1960b92364ecbef3c2c24594e docs/reviews/mixer_b2_pair_return_20261124/README.md
+c56802b8e flow 5d27889829cddc6582433ffb4fbb842b3d3d7ca25d4bd801636bcf59c181fa56 docs/reviews/mixer_b2_flow_20261124/README.md
+c56802b8e note 83067a9214478f98b09c6a6761d80448f40ace40ceed88df0bf52778160acd74 docs/collab/codex_to_claude/20261124-1648_mixer-b2-preread-scope.md
+c56802b8e gap 164ade37ea561b910d620c7dfbd6be72e269bd89296cf4471704ab5accb407fb docs/data/mixer_lit_matrix_20261123/gap_check.md
+c56802b8e matrix b3dabf8db64ff75903c7c3b21f2dbadc9ae5c17dd6798ce3f212e708dc5427b1 docs/data/mixer_lit_matrix_20261123/matrix.tsv
+c56802b8e info 72460e12a4c2058e030de2440dbaa26ab3061a06b16d9f7b1984c01b71e7353c docs/data/mixer_lit_matrix_20261123/README.md
+c56802b8e d3 9a6412362e33d0cfa933182758674f0bafbbb8fa5c755d25d40d2be770b02a02 docs/reviews/mixer_d3_se_flowability_anchor_design_20261015.md
+c56802b8e q 424b83026b34f131a4e74894f824223bfdd001017a1db073ece27dbd0cfaf7fe docs/reviews/codex_mixer_gap_novelty_request_20261124.md
+c56802b8e deck 8f567aeef70f3b5857c4fc6683ce3d34c889fa25ff21ad74b6700c294ec0df5b docs/reviews/mixer_b2_prereg_20261124/pair_readback.md
+c56802b8e fr 53f787cdb1ba8b9156ef7192f0b1487ef20bccbe29997dc3d5e155d9791b0a7a docs/reviews/mixer_b2_prereg_20261124/fr.md
+c56802b8e b1 7e01e5918e27e9341d94ceade6f7f72931636edc600554622313c821c26c68f5 docs/reviews/mixer_b1_pair_return_20261122/README.md
+c56802b8e design cc4c4537d9cc92ee91ff1f0dfc245545b3608acc8ae6bb7ea01233a9e35653ed docs/reviews/mixer_b2_flow_20261124/mixer_next_design.md
+c56802b8e du b37974e5c0674947912e932c55517e9e84243293f29257183f8f70cc032f2fd7 docs/reviews/mixer_first8_launch_preparation_20261106/planned_assets/PRECAL_R1_B2_U/in.mixer
+c56802b8e dc d36d199388243ccd630cbd346cbcdb6f37bf8bb92ae9c8f4e73e2e98597a6a3e docs/reviews/mixer_first8_launch_preparation_20261106/planned_assets/PRECAL_R1_B2_C/in.mixer
+c56802b8e internal 69a3ac09e63ac61ba8c8e4654d3a00284754aa7905115f2d434cd0812178bee2 docs/reviews/mixer_problem_gap_novelty_review1_20261124.md
+c56802b8e th 0cf24fd6eb6dc80ee29a5acd4d4f9ab2fee3dcce6c5a29546df770c8e37e57e0 docs/hetero_thesis.md
+c56802b8e source 64cd32e033f2959e79af4c963a66bd6369963af5716ea269d85d1223ba63e246 docs/reviews/mixer_b2_flow_20261124/b1_b2_u_contacts.json
+c56802b8e review 908452f38a9fd94c945b2b24112f781430887a54bd2f68fc9336f6fb1bdd2ab7 docs/reviews/codex_review_mixer_gap_novelty_20261124.md
+c56802b8e request f85097eeb8ddac3d8f16068702e35ec4798bb63097a0499696152aa755eaae25 docs/reviews/rebuttal_mgn_v2_recheck_request_20261221.md
+c56802b8e m f3963d96dd91fc2ee07e7e3a8aa452faa19b59c80bf376344fb37380e91880da docs/reviews/mixer_problem_gap_novelty_20261124.md
+c32e89830 fig c0f3a85904784cdbf4fae585968fa0de8ba5c483e7daca6ec397c93d7f3ca988 litdb/papers/figueroa2009_vdw_adhesion_mixing_segregation_bond_number_phase_diagram.md
+c32e89830 yl 8959a446815a754f8da80e7545654825078912a8321f24b007876cb3b6dcadb4 litdb/papers/lee2026_mechanical_halogen_argyrodite_drycoating.md
+c32e89830 jl 18898dacfc4a063d735d3b851b08e1e620a4416e0e44ec0078db1de2f8a8642f litdb/papers/lee2026_unveiling_ptfe_dry_electrode_digital_twin.md
+c32e89830 li5 7e3ba42e52c308b20264256e5b9c7e63b172192beef692beea9e40d628739f1a litdb/papers/li2005_cohesive_mixing_phase_diagrams_bond_ratio_dem_validation.md
+c32e89830 li6 9a55540c99905648340325dbb2f5f3de1f68d8410cf3a979a3cd1cf27c7301c3 litdb/papers/li2006_cohesive_mixing_shear_cell_collision_number_phase_diagram.md
+c32e89830 li3 4c5171ad0f4a86a1fbddc81d5057d2a08c11629dcf344751d3dd65ffc785854e litdb/papers/li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy.md
+c32e89830 hay f68315839facdc1ae8146a4bdcd7346ad367adba0128f7865a1310b827b03342 litdb/papers/hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode.md
+tree pointer docs/data/mixer_lit_matrix_20261123/
+tree pointer docs/data/mixer_lit_matrix_20261123/README.md
+tree pointer docs/data/mixer_lit_matrix_20261123/gap_check.md
+tree pointer docs/handoff_return_to_stoic_knuth_20261124.md
+tree pointer docs/hetero_thesis.md
+tree pointer docs/reviews/codex_review_mixer_gap_novelty_20261124.md
+tree pointer docs/reviews/mixer_b1_pair_return_20261122/README.md
+tree pointer docs/reviews/mixer_b2_flow_20261124/
+tree pointer docs/reviews/mixer_b2_flow_20261124/README.md
+tree pointer docs/reviews/mixer_b2_flow_20261124/b1_b2_u_contacts.json
+tree pointer docs/reviews/mixer_b2_flow_20261124/mixer_next_design.md
+tree pointer docs/reviews/mixer_b2_pair_return_20261124/README.md
+tree pointer docs/reviews/mixer_b2_prereg_20261124/ladder.md
+tree pointer docs/reviews/mixer_b2_prereg_20261124/registration.md
+tree pointer docs/reviews/mixer_d3_se_flowability_anchor_design_20261015.md
+tree pointer docs/reviews/mixer_direction_feedback_20261123.md
+tree pointer docs/reviews/mixer_problem_gap_novelty_review1_20261124.md
+a3c58a739 = 80dd72ded (target bytes)
+80dd72ded7432b86bde1324031d710767b2914e1 -> 729f2fff7b83212621ea6fd063e925fbbabcd0b5 768007e6df2a2babc6ce693475573e64f62fcab84061590c88a719dc8a13a251
+hunks -1 +1 -7,0 +8 -39 +40 -41,5 +42 -47,3 +44,10 -53 +57 -55,5 +59,5 -67,4 +71,4 -75 +79 -80,5 +84,6 -103 +108,10 -108 +122 -111 +125 -125 +139 -129,2 +143,2 -131,0 +146,17
+new decimal spellings 0.20 0.50 10.99 3.16 6.75 8.30
+removed spellings 0.11
+729f2fff7b83212621ea6fd063e925fbbabcd0b5 -> 4721f770b61b264eb0edf989bd6f5142e558e87b 980b53ea49c213fe8969c8a1c206c5b712b13bfc36b62a0b48dbf9d0290bf844
+hunks -8,0 +9 -21 +22 -73 +74 -80 +81 -85,0 +87 -144 +146
+new decimal spellings 1.773 1.815 1.856 3.912 4.004 4.108
+removed spellings
+4721f770b61b264eb0edf989bd6f5142e558e87b -> 18c0a7ce539aa1557b111bad9b8666323d72c583 f3963d96dd91fc2ee07e7e3a8aa452faa19b59c80bf376344fb37380e91880da
+hunks -110 +110
+new decimal spellings
+removed spellings
+18c0a7ce539aa1557b111bad9b8666323d72c583 -> c56802b8e24f7470d256a01879f57329bfc89094 f3963d96dd91fc2ee07e7e3a8aa452faa19b59c80bf376344fb37380e91880da
+hunks none
+new decimal spellings
+removed spellings
+pre 44f7edbd38957d08332d52111fc33db1ac013ab9 -> b24da798bf7d7433e182e2b8958d8f899114552b
+note a5af8ffe85441d863fa56b6658eb5ebf673163fb -> 5a0cc92d4a44ad3d198b3f678fa27952e3ae0bbb
+note not yet in V2 tree, present at review pin
+3.16 literal absent in note and pair. See square-root form in sources.
+pre unchanged V1..base
+lad unchanged V1..base
+Q1 replacement matches after whitespace normalization
+du raw deck SHA-256 matches note L21
+dc raw deck SHA-256 matches note L21
