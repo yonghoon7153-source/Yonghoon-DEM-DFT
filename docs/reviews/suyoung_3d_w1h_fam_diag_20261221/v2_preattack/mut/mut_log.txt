@@ -1,0 +1,88 @@
+i01 반대 큼 <= → <                                              | SURVIVED · output byte-identical
+i02 반대 중간 <= → <                                             | killed by ace (rc 1)
+i03 작음 < → <=                                                | killed by ace (rc 1)
+i04 큼 >= → >                                                 | killed by ace (rc 1)
+i05 대조 >= → >                                                | killed by ace (rc 1)
+i06 대조 any → all                                             | killed by ace (rc 1)
+i07 대조 부호만 +                                                 | killed by ace (rc 1)
+i08 대조가 부호 반전 표지를 지움                                         | killed by ace (rc 1)
+i09 u = 0.35 · 0.65                                          | SURVIVED · printed text differs in ace
+i10 u = 0.40 · 0.60                                          | killed by ace (rc 1)
+i11 u = 1/3 · 3/4                                            | killed by ace (rc 1)
+i12 보간 대신 가까운 행                                              | killed by ace (rc 1)
+i13 보간 무게 뒤집힘                                                | killed by ace (rc 1)
+i14 14c 걸음표 900 → 880                                        | SURVIVED · printed text differs in ace
+i15 12c 걸음표 300 → 320                                        | SURVIVED · printed text differs in ace
+i16 10c 걸음표 바뀜                                               | SURVIVED · output byte-identical
+i17 유지 걸음 14c 1155 → 1150                                    | killed by ace (rc 1)
+i18 걸음표 관문이 유지 걸음을 안 봄                                       | SURVIVED · output byte-identical
+i19 차의 부호 12 − 14                                            | killed by ace (rc 1)
+i20 사이 표지: 충족 쪽 없음                                           | killed by ace (rc 1)
+i21 사이 표지: 지속 이동 쪽 없음                                        | SURVIVED · output byte-identical
+i22 꺾임 시각 하나 빠짐 (600/1155)                                   | SURVIVED · output byte-identical
+i23 꺾임 시각 하나 빠짐 (600/990)                                    | SURVIVED · output byte-identical
+c01 가까움 <= → <                                               | SURVIVED · output byte-identical
+c02 멂 > → >=                                                 | SURVIVED · output byte-identical
+c03 칼날 창 0                                                   | killed by ace (rc 1)
+c04 칼날 창 1e-10                                               | killed by ace (rc 1)
+c05 칼날 창 1e-8                                                | SURVIVED · printed text differs in d
+c06 칼날 <= → <                                                | SURVIVED · output byte-identical
+c07 먼 쪽 칼날 없음                                                | SURVIVED · printed text differs in f
+c08 14c 에서 떨어진 것은 안 셈                                        | killed by ace (rc 1)
+c09 14c 에서 다가온 것은 안 셈                                        | killed by ace (rc 1)
+c10 n_in · n_out 뒤바뀜                                         | killed by ace (rc 1)
+c11 먼 띠 0.25 → 0.20                                          | killed by f (rc 1)
+c12 먼 띠 0.25 → 0.30                                          | killed by f (rc 1)
+c13 가까운 띠 0.10 → 0.11                                        | killed by ace (rc 1)
+c14 가까운 띠 0.10 → 0.09                                        | killed by ace (rc 1)
+c15 신호 = 둘 이상 넘음                                             | killed by ace (rc 1)
+c16 대조 신호 무시                                                 | killed by ace (rc 1)
+c17 떨어짐만 표지 조건 뒤집힘                                           | killed by ace (rc 1)
+c18 간격을 float 로 곱함                                           | SURVIVED · output byte-identical
+d01 무게를 구름의 상판으로 (v1)                                        | killed by ace (rc 1)
+d02 위상 없음 (늘 0)                                              | killed by ace (rc 1)
+d03 clamp + 0.5 빠짐                                           | killed by ace (rc 1)
+d04 계단 상판 (경사 없음)                                            | killed by ace (rc 1)
+d05 상판 위 점을 뺌                                                | killed by ace (rc 1)
+d06 질량 무시 (점 수)                                              | killed by ace (rc 1)
+d07 총차 = rep12                                               | killed by ace (rc 1)
+d08 총차 = rep14                                               | killed by ace (rc 1)
+d09 geo14 = geo12                                            | killed by ace (rc 1)
+d10 geo12 = geo14                                            | killed by ace (rc 1)
+d11 rep14 = rep12                                            | killed by f (rc 1)
+d12 0.025 경계 >= → >                                          | SURVIVED · output byte-identical
+d13 칼날 목록에 총차 없음                                             | killed by ace (rc 1)
+d14 칼날을 하나씩만 뒤집음                                             | killed by ace (rc 1)
+d15 모순 묶음도 넣음 (consistent 없음)                                | killed by d (rc 1)
+d16 칼날 <= → < (셀)                                            | SURVIVED · printed text differs in d
+o01 구름 몫을 하나만 봄                                              | killed by ace (rc 1)
+o02 구름 몫 둘 다일 때만                                             | killed by ace (rc 1)
+o03 구름 몫의 음수 무시                                              | killed by ace (rc 1)
+o04 총차 조건 없음                                                 | killed by ace (rc 1)
+o05 총차를 대조에도                                                 | killed by f (rc 1)
+o06 대조의 반대 부호는 신호 아님                                         | killed by ace (rc 1)
+o07 s202 반대 부호 = 판단 불가                                       | killed by ace (rc 1)
+o08 총차 작음 = 미충족                                              | killed by ace (rc 1)
+o09 불분명 = 미충족                                                | killed by f (rc 1)
+o10 대조 기준 아님 = 충족                                            | killed by ace (rc 1)
+o11 대조 불분명 = 충족                                              | killed by f (rc 1)
+o12 대조 접촉 신호를 안 봄                                            | killed by f (rc 1)
+o13 s202 접촉 신호를 안 봄                                          | killed by ace (rc 1)
+o14 읽기 [나]                                                   | killed by ace (rc 1)
+t01 위상 몫 any → all                                           | SURVIVED · printed text differs in b
+t02 위상 몫 늘 없음                                                | SURVIVED · printed text differs in b
+t03 같은 위상 몫이 한 상판만                                           | SURVIVED · output byte-identical
+t04 대조 기준 아님 표지: 접촉 신호 안 봄                                   | SURVIVED · output byte-identical
+t05 대조에만 신호 표지 없음                                            | killed by ace (rc 1)
+t06 모순 표지 = 늘 없음                                             | killed by ace (rc 1)
+t07 한 답이 아닐 때 충족 우선                                          | killed by ace (rc 1)
+t08 (iv) 가 (ii) 를 안 봄                                        | SURVIVED · output byte-identical
+t09 (iv) = 늘 해당                                              | SURVIVED · output byte-identical
+b01 결속: 줄 0 도 통과                                             | SURVIVED · output byte-identical
+b02 보류가 오류보다 앞섬                                              | killed by ace (rc 1)
+b03 10c 하나만 PASS 여도 표                                        | killed by ace (rc 1)
+b04 보류에서 결과 요약을 냄                                            | killed by ace (rc 1)
+s01 비유한 검사 없음                                                | killed by f (rc 1)
+s02 분모 0 검사 없음 → 0                                           | killed by f (rc 1)
+s03 곁 띠 값 없음 → 0                                             | killed by ace (rc 1)
+finished

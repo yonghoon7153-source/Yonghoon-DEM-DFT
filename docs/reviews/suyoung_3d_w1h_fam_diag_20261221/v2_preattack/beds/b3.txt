@@ -1,0 +1,22 @@
+(a) odds factor of the observed jump 1.26614
+   S(12c) 0.030 -> S(14c) 0.0377 · static change +0.0077 -> row 3 '미충족' although it reproduces the whole jump
+   S(12c) 0.050 -> S(14c) 0.0625 · static change +0.0125 -> row 3 '미충족' although it reproduces the whole jump
+   S(12c) 0.080 -> S(14c) 0.0992 · static change +0.0192 -> row 3 '미충족' although it reproduces the whole jump
+   S(12c) 0.100 -> S(14c) 0.1233 · static change +0.0233 -> row 3 '미충족' although it reproduces the whole jump
+   S(12c) 0.108 -> S(14c) 0.1329 · static change +0.0249 -> row 3 '미충족' although it reproduces the whole jump
+   S(12c) 0.120 -> S(14c) 0.1472 · static change +0.0272 
+   S(12c) 0.150 -> S(14c) 0.1826 · static change +0.0326 
+   S(12c) 0.200 -> S(14c) 0.2404 · static change +0.0404 
+   S(12c) 0.300 -> S(14c) 0.3518 · static change +0.0518 
+   S(12c) 0.500 -> S(14c) 0.5587 · static change +0.0587 
+   the two sizes cross at S(12c) = 0.1084
+   example: S .1080 -> .1329 (rep +0.0249): f 0.5300 -> 0.5881 = 99.9 % of the jump
+(b) geo of a common shift of all touching AM grains (both weights, worst of 20 phases of each grid); SE filling continuous
+   flattened tops                         AM  6 fill 0.8 S 0.102 | shift 5 10 15 20 30 50 nm -> 0.0109 0.0219 0.0330 0.0439 0.0677 0.1218
+   flattened tops                         AM  8 fill 0.8 S 0.174 | shift 5 10 15 20 30 50 nm -> 0.0144 0.0293 0.0449 0.0608 0.0929 0.1530
+   flattened tops                         AM 12 fill 0.8 S 0.240 | shift 5 10 15 20 30 50 nm -> 0.0182 0.0369 0.0560 0.0753 0.1134 0.1820
+   flattened tops                         AM  8 fill 0.5 S 0.252 | shift 5 10 15 20 30 50 nm -> 0.0188 0.0380 0.0577 0.0775 0.1164 0.1860
+   undeformed tops (mass above the lid)   AM  6 fill 0.8 S 0.136 | shift 5 10 15 20 30 50 nm -> 0.0196 0.0387 0.0571 0.0758 0.1152 0.1972
+   undeformed tops (mass above the lid)   AM  8 fill 0.8 S 0.235 | shift 5 10 15 20 30 50 nm -> 0.0220 0.0444 0.0670 0.0896 0.1336 0.2083
+   undeformed tops (mass above the lid)   AM 12 fill 0.8 S 0.316 | shift 5 10 15 20 30 50 nm -> 0.0248 0.0495 0.0739 0.0980 0.1434 0.2169
+   undeformed tops (mass above the lid)   AM  8 fill 0.5 S 0.330 | shift 5 10 15 20 30 50 nm -> 0.0251 0.0500 0.0745 0.0986 0.1439 0.2167

@@ -1,0 +1,11 @@
+start phase 0.94 end 0.07 | f_AM (2nd half) 0.7353 sd 0.0178 p 0.160 | S frozen cloud 0.6109 · after hold 0.6035 | AM top gap -0.0236 um · SE 0.2% gap +0.0009
+start phase 0.07 end 0.24 | f_AM (2nd half) 0.7422 sd 0.0163 p 0.168 | S frozen cloud 0.6109 · after hold 0.6043 | AM top gap -0.0231 um · SE 0.2% gap +0.0019
+start phase 0.19 end 0.41 | f_AM (2nd half) 0.7494 sd 0.0131 p 0.178 | S frozen cloud 0.6117 · after hold 0.6064 | AM top gap -0.0229 um · SE 0.2% gap +0.0022
+start phase 0.32 end 0.58 | f_AM (2nd half) 0.7546 sd 0.0209 p 0.192 | S frozen cloud 0.6133 · after hold 0.6061 | AM top gap -0.0231 um · SE 0.2% gap +0.0021
+start phase 0.44 end 0.66 | f_AM (2nd half) 0.7389 sd 0.0273 p 0.190 | S frozen cloud 0.6145 · after hold 0.6052 | AM top gap -0.0230 um · SE 0.2% gap +0.0024
+start phase 0.57 end 0.73 | f_AM (2nd half) 0.7324 sd 0.0227 p 0.177 | S frozen cloud 0.6137 · after hold 0.6059 | AM top gap -0.0228 um · SE 0.2% gap +0.0024
+start phase 0.69 end 0.81 | f_AM (2nd half) 0.7264 sd 0.0217 p 0.164 | S frozen cloud 0.6124 · after hold 0.6062 | AM top gap -0.0231 um · SE 0.2% gap +0.0016
+start phase 0.82 end 0.93 | f_AM (2nd half) 0.7304 sd 0.0205 p 0.157 | S frozen cloud 0.6117 · after hold 0.6053 | AM top gap -0.0235 um · SE 0.2% gap +0.0012
+frozen cloud: S range 0.0036 (all of it is 'rep', geo = 0)
+after the hold: |rep| max 0.0040 · |geo| max 0.0031 median 0.0013 · |total| max 0.0029 · |df_AM| max 0.0283 · corr(total, df_AM) 0.20 · corr(rep mean, df) 0.86
+registered (iii) rows over 56 ordered pairs: {'met': 0, 'geo': 0, 'small': 56, 'other': 0}

@@ -1,0 +1,4 @@
+c 6 seed 1 start moved by 1e-06 um, repeat 1 | f_end 0.5901 mean f 0.5810 | lid 9.7578 p 0.187 | 117 s
+c 7 seed 1 start moved by 1e-06 um, repeat 1 | f_end 0.6600 mean f 0.6450 | lid 9.5162 p 0.192 | 198 s
+c 6 seed 4 start moved by 1e-06 um, repeat 1 | f_end 0.6206 mean f 0.6453 | lid 9.4803 p 0.180 | 126 s
+c 7 seed 4 start moved by 1e-06 um, repeat 1 | f_end 0.6809 mean f 0.6980 | lid 9.2858 p 0.181 | 255 s

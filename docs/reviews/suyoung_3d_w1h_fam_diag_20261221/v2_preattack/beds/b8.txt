@@ -1,0 +1,17 @@
+free grains spread evenly over 0-2.5 um below the lid; per-grid scatter sd, common lid-height change of the free grains
+  common 0.00 um · scatter 0.02 um | (ii) 충족  0.0 % · 고유 아님  0.0 % · 미충족 100.0 %
+  common 0.00 um · scatter 0.05 um | (ii) 충족  0.2 % · 고유 아님  0.0 % · 미충족 99.8 %
+  common 0.00 um · scatter 0.10 um | (ii) 충족  7.7 % · 고유 아님  0.3 % · 미충족 92.0 %
+  common 0.10 um · scatter 0.02 um | (ii) 충족  0.2 % · 고유 아님  0.0 % · 미충족 99.8 %
+  common 0.10 um · scatter 0.05 um | (ii) 충족  3.4 % · 고유 아님  0.1 % · 미충족 96.5 %
+  common 0.10 um · scatter 0.10 um | (ii) 충족 10.5 % · 고유 아님  0.8 % · 미충족 88.7 %
+  common 0.15 um · scatter 0.02 um | (ii) 충족  4.4 % · 고유 아님  0.0 % · 미충족 95.6 %
+  common 0.15 um · scatter 0.05 um | (ii) 충족  9.2 % · 고유 아님  0.5 % · 미충족 90.2 %
+  common 0.15 um · scatter 0.10 um | (ii) 충족 13.8 % · 고유 아님  1.4 % · 미충족 84.8 %
+  common 0.20 um · scatter 0.02 um | (ii) 충족 15.8 % · 고유 아님  1.5 % · 미충족 82.7 %
+  common 0.20 um · scatter 0.05 um | (ii) 충족 17.0 % · 고유 아님  1.6 % · 미충족 81.4 %
+  common 0.20 um · scatter 0.10 um | (ii) 충족 18.2 % · 고유 아님  2.5 % · 미충족 79.2 %
+a grain that counts as 'near' but has no lid weight at all: 14c, gap 0.095 um
+  phase 0.5 weight 0.000000  phase 0.6 weight 0.000000  phase 0.7 weight 0.000000  phase 0.8 weight 0.000000  phase 0.9 weight 0.001470  phase 0.0 weight 0.007225  phase 0.1 weight 0.014580  phase 0.2 weight 0.020535  phase 0.3 weight 0.022090  phase 0.4 weight 0.016245
+weight share of a 0.095 um point relative to a point at the lid, 12c: ['0.0000', '0.0000', '0.0026', '0.0165', '0.0387', '0.0648', '0.0889', '0.1027', '0.0964', '0.0622']
+gap .26 (12c) / .095 (14c): 충족

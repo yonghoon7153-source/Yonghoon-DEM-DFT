@@ -1,0 +1,16 @@
+tops flat  SE fill 0.60–0.95 mismatch    2 nm | beds 111 (of 1200000 tried) S12 median 0.104 | 충족   0 · 미충족  79 · 판단 불가   0 · 분리 불가  21 %
+tops flat  SE fill 0.60–0.95 mismatch    5 nm | beds 400 (of 16000 tried) S12 median 0.124 | 충족   0 · 미충족  24 · 판단 불가   0 · 분리 불가  76 %
+tops flat  SE fill 0.60–0.95 mismatch   10 nm | beds 400 (of 12000 tried) S12 median 0.126 | 충족   0 · 미충족  19 · 판단 불가   0 · 분리 불가  81 %
+tops flat  SE fill 0.60–0.95 mismatch   20 nm | beds 400 (of 12000 tried) S12 median 0.132 | 충족   0 · 미충족  20 · 판단 불가   0 · 분리 불가  80 %
+tops flat  SE fill 0.20–0.50 mismatch    2 nm | beds 123 (of 1200000 tried) S12 median 0.200 | 충족   0 · 미충족  20 · 판단 불가   0 · 분리 불가  80 %
+tops flat  SE fill 0.20–0.50 mismatch    5 nm | beds 400 (of 20000 tried) S12 median 0.226 | 충족   0 · 미충족   1 · 판단 불가   0 · 분리 불가  99 %
+tops flat  SE fill 0.20–0.50 mismatch   10 nm | beds 400 (of 12000 tried) S12 median 0.243 | 충족   0 · 미충족   0 · 판단 불가   0 · 분리 불가 100 %
+tops flat  SE fill 0.20–0.50 mismatch   20 nm | beds 400 (of 16000 tried) S12 median 0.264 | 충족   0 · 미충족   1 · 판단 불가   0 · 분리 불가  99 %
+tops above SE fill 0.60–0.95 mismatch    2 nm | beds 400 (of 8000 tried) S12 median 0.190 | 충족  75 · 미충족  14 · 판단 불가   8 · 분리 불가   2 %
+tops above SE fill 0.60–0.95 mismatch    5 nm | beds 400 (of 8000 tried) S12 median 0.183 | 충족  29 · 미충족  29 · 판단 불가  11 · 분리 불가  31 %
+tops above SE fill 0.60–0.95 mismatch   10 nm | beds 400 (of 12000 tried) S12 median 0.186 | 충족  15 · 미충족  24 · 판단 불가  14 · 분리 불가  48 %
+tops above SE fill 0.60–0.95 mismatch   20 nm | beds 400 (of 16000 tried) S12 median 0.191 | 충족  12 · 미충족  23 · 판단 불가  10 · 분리 불가  54 %
+tops above SE fill 0.20–0.50 mismatch    2 nm | beds 400 (of 8000 tried) S12 median 0.330 | 충족  80 · 미충족   0 · 판단 불가  10 · 분리 불가   8 %
+tops above SE fill 0.20–0.50 mismatch    5 nm | beds 400 (of 8000 tried) S12 median 0.334 | 충족  28 · 미충족   0 · 판단 불가  19 · 분리 불가  52 %
+tops above SE fill 0.20–0.50 mismatch   10 nm | beds 400 (of 8000 tried) S12 median 0.335 | 충족  18 · 미충족   2 · 판단 불가  16 · 분리 불가  64 %
+tops above SE fill 0.20–0.50 mismatch   20 nm | beds 400 (of 16000 tried) S12 median 0.339 | 충족  12 · 미충족   2 · 판단 불가  20 · 분리 불가  66 %

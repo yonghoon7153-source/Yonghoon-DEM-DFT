@@ -1,0 +1,5 @@
+층 AM 위 SE 아래 | 충족 with tag 113 (grid-spacing part / rep: median 0.28, range 0.19 – 0.87; smallest same-phase part 0.0160) | without tag 916 (grid-spacing part / rep: median 0.64, range 0.22 – 2.83; smallest same-phase part 0.0273)
+내 침대 AM 16 · 간격 -0.10 · SE 0.95 | 충족 with tag 513 (grid-spacing part / rep: median 0.44, range 0.23 – 0.89; smallest same-phase part 0.0225) | without tag 225 (grid-spacing part / rep: median 0.58, range 0.29 – 1.02; smallest same-phase part 0.0251)
+내 침대 AM 12 · 간격 -0.10 · SE 0.80 | 충족 with tag 550 (grid-spacing part / rep: median 0.45, range 0.23 – 0.89; smallest same-phase part 0.0219) | without tag 185 (grid-spacing part / rep: median 0.59, range 0.29 – 1.02; smallest same-phase part 0.0250)
+내 침대 AM 8 · 간격 -0.10 · SE 0.60 | 충족 with tag 587 (grid-spacing part / rep: median 0.45, range 0.23 – 0.88; smallest same-phase part 0.0213) | without tag 135 (grid-spacing part / rep: median 0.64, range 0.31 – 1.02; smallest same-phase part 0.0251)
+내 침대 AM 12 · 간격 -0.05 · SE 0.40 | 충족 with tag 248 (grid-spacing part / rep: median 0.27, range 0.21 – 0.56; smallest same-phase part 0.0036) | without tag 0

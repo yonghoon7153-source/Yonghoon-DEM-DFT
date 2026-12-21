@@ -1,0 +1,2 @@
+c 12 seed 1 pts 48460 nf 5 | load 65920 steps 1131 s | por 0.143 lid 8.9954 um phase 0.945 | f_end 0.6801 p_end 0.1852 | hold f min 0.6613 max 0.8260 sd(last 40) 0.0360 | AM gaps [ 2.977 -0.022]
+c 14 seed 1 pts 66412 nf 5 | load 80000 steps 2394 s | por 0.134 lid 8.9095 um phase 0.732 | f_end 0.7769 p_end 0.1855 | hold f min 0.7629 max 0.9123 sd(last 40) 0.0269 | AM gaps [ 2.893 -0.022]

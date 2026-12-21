@@ -1,0 +1,2 @@
+inputs 1500 · rule set misses a reachable class: 0 · sets not fully reproduced by 260 random moves: 39 · (ii) and (iii) both undecided: 1063
+still not reproduced after 6000 moves: 0 · where the single answer would differ: 0
