@@ -1,0 +1,205 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [118, 179],
+      "text": "코스피 +1.13%!\n빨간불 떴어요!",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [355, 178],
+      "text": "난 이제 차트\n직접 안 봐",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [513, 183],
+      "text": "헉, AI 비서한테\n계좌 맡겼어요?",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [742, 184],
+      "text": "요즘 대세잖아\n알아서 다 사줘",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [116, 506],
+      "text": "선배, 이 기사…\nAI가 3분의 1을…",
+      "font_size": 21,
+      "min_size": 17,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85,
+      "spacing": 4
+    },
+    {
+      "seed": [349, 506],
+      "text": "에이 설마, 내 건\n유료 버전이야",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [508, 502],
+      "text": "선배? AI가\n뭐라고 떴어요?",
+      "font_size": 21,
+      "min_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [744, 508],
+      "text": "유료 버전인데\n아직 학습 중이래…",
+      "font_size": 21,
+      "min_size": 17,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85,
+      "spacing": 4
+    },
+    {
+      "seed": [117, 831],
+      "text": "수업료를 선배\n계좌로 내네요?",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [335, 869],
+      "text": "차라리 내가 직접\n잃는 게 덜 억울해",
+      "font_size": 21,
+      "min_size": 17,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85,
+      "spacing": 4
+    },
+    {
+      "seed": [510, 831],
+      "text": "당장 AI 비서\n삭제하시는 거죠?",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [742, 834],
+      "text": "아니, 내일부턴\nAI 반대로 살 거야",
+      "font_size": 21,
+      "min_size": 17,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85,
+      "spacing": 4
+    }
+  ],
+  "screens": [
+    {
+      "seed": [249, 412],
+      "white_thresh": 225,
+      "rectangular_walls": true,
+      "pad_x": 4,
+      "pad_y": 2,
+      "gap": 2,
+      "badge": {
+        "text": "12/21 09:02 장중",
+        "size": 5.8,
+        "px": 4,
+        "py": 1.2,
+        "bg": [200, 75, 49, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
+      },
+      "title": {
+        "text": "코스피 5,208.64",
+        "size": 8.4,
+        "weight": "bold",
+        "fill": [30, 36, 43, 255]
+      },
+      "subtitle": {
+        "text": "전일 대비 +1.13%",
+        "size": 7.6,
+        "weight": "bold",
+        "fill": [200, 75, 49, 255]
+      }
+    },
+    {
+      "seed": [238, 738],
+      "white_thresh": 225,
+      "rectangular_walls": true,
+      "pad_x": 4,
+      "pad_y": 2,
+      "gap": 2,
+      "badge": {
+        "text": "12/21 아침 뉴스",
+        "size": 5.8,
+        "px": 4,
+        "py": 1.2,
+        "bg": [44, 90, 138, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
+      },
+      "title": {
+        "text": "AI에 주식 맡겼더니",
+        "size": 7.6,
+        "weight": "bold",
+        "fill": [30, 36, 43, 255]
+      },
+      "subtitle": {
+        "text": "3분의 1 날려 먹었다",
+        "size": 7.2,
+        "weight": "bold",
+        "fill": [44, 90, 138, 255]
+      }
+    },
+    {
+      "seed": [626, 658],
+      "white_thresh": 225,
+      "rectangular_walls": true,
+      "pad_x": 4,
+      "pad_y": 2,
+      "gap": 2,
+      "badge": {
+        "text": "AI 비서 리포트",
+        "size": 5.8,
+        "px": 4,
+        "py": 1.2,
+        "bg": [44, 90, 138, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
+      },
+      "title": {
+        "text": "평가손실 -33.3%",
+        "size": 8.0,
+        "weight": "bold",
+        "fill": [44, 90, 138, 255]
+      },
+      "subtitle": {
+        "text": "아직 학습 중이에요 :)",
+        "size": 6.6,
+        "weight": "bold",
+        "fill": [30, 36, 43, 255]
+      }
+    }
+  ],
+  "footer": "2026-12-21 09:02 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13.0,
+  "footer_rgba": [92, 96, 104, 255]
+}
