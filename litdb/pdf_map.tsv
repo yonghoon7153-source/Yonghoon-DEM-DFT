@@ -820,3 +820,7 @@ wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2	zn5_wei2026
 kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2	zn7_kim2026_mof808
 # ── 2026-12-21 듀엣 세션 (대피) · Zn-6 · inbox 파일 "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf" (원 이름 "6. Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc-Iodine Batteries.pdf" · 본문 8 쪽) + "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf" (원 이름 "6. Sup …" · 16 쪽) · 크롭 = 도구 28 (SI 16 장 다시 자름) + 문단 17 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
 zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2	zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2
+# ── 2026-12-22 듀엣 세션 · N-213 · inbox 파일 "PC2_polymer_coating_main.pdf" (원 이름 "2. Multifunctional ion-conductive polymer coatings for high-performance sulfide solid-state batteries with Ni-rich cathodes.pdf" · 15 쪽 = 저장소 표지 1 + 논문 14) + "PC2_polymer_coating_SI.pdf" (원 이름 "2. Sup …" · 27 쪽) · 크롭 = 도구 33 (5 장 다시 자름) + 식 5 · 문단 20 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
+karanth2025_pil_li_pil_ion_conductive_polymer_coated_nmc82_sulfide_assb	pc2_polymer_coating
+# ── 2026-12-22 듀엣 세션 · N-212 · inbox 파일 "PT1_dry_processing_main.pdf" (원 이름 "1. Scalable dry processing of solid-state battery cathode composites via high-intensity mixing and assisted fluidized beds.pdf" · 12 쪽) + "PT1_dry_processing_SI.pdf" (4 쪽)
+hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode	pt1_dry_processing

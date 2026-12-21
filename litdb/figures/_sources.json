@@ -6214,5 +6214,21 @@
    "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf",
    "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2_SI.pdf"
   ]
+ },
+ "hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode": {
+  "figures": 16,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "PT1_dry_processing_main.pdf",
+   "PT1_dry_processing_SI.pdf"
+  ]
+ },
+ "karanth2025_pil_li_pil_ion_conductive_polymer_coated_nmc82_sulfide_assb": {
+  "figures": 33,
+  "generated": "2026-12-21",
+  "pdfs": [
+   "PC2_polymer_coating_main.pdf",
+   "PC2_polymer_coating_SI.pdf"
+  ]
  }
 }
