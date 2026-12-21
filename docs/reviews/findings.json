@@ -25578,7 +25578,7 @@
    "found_by": "본 세션 (12-16 코팅 r3 초안 조수 둘의 자기 보고)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
    "title": "조수의 넓은 검색이 제한 자료 경로를 검색 범위에 넣고 출력만 나중에 거름 (grep -l · 파일 이름만 화면에 · 내용 비표시) — 12-16 코팅 r3 초안 조수 둘 (트랙 B 12-07 폴더 · W_ad · 언로딩 파일 이름) · Stage 2B results 폴더 최상위 이름 목록 한 번",
-   "note": "지시서에는 \"검색에서 제외\" 라고 적었으나 검색 명령 자체에서 빼지 않음 · 제한 자료 내용 열람은 보고되지 않음 · 다음 지시서 = 검색 명령에서 --exclude-dir / pathspec 제외로 막고, 넓은 검색은 대상 폴더를 좁혀서 · 등록 초안 §12 에 공개 기록 · v0.2 반입 6fc4be09c"
+   "note": "지시서에는 \"검색에서 제외\" 라고 적었으나 검색 명령 자체에서 빼지 않음 · 제한 자료 내용 열람은 보고되지 않음 · 다음 지시서 = 검색 명령에서 --exclude-dir / pathspec 제외로 막고, 넓은 검색은 대상 폴더를 좁혀서 · 등록 초안 §12 에 공개 기록 · v0.2 반입 6fc4be09c · 12-21 재발 = SELF-253 (D3 조수 · 두 폴더 통째 재귀 검색 · 화면 = 제한 밖 이름 6 개) → 처방을 지시서 문구에서 sparse 작업 트리로 올림"
   },
   {
    "id": "W1HGC-P101",
@@ -28499,6 +28499,16 @@
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/REPORT.md",
    "title": "환경 교체 자격의 새 열쇠 완전성 검사 (software_key_complete L526 = None · \"\" · () 만 뺌 · L3661 글자 그대로 비교) 가 같은 도구의 열쇠 규칙 (_key_complete L774 · env_key_problems L495–510 = 공백 · '미기록' · 다른 형 거부) 보다 약하다 — 첫 판 R1 TECH_ARM · R3 FAIL, 둘째 판 아홉 팔 OK · 같은 핀 · 열쇠 = 옛 열쇠의 python 판 끝 공백 하나 → 사전 허가 true · 3B0_R3_PASS · verified true (옛 R3 FAIL 사라짐 · v2.3 = 3B0_R3_HOLD)",
    "note": "재현 = REPORT §2 (env_key_probe.py) · '미기록' · 앞 공백 · numpy 끝 공백도 같음 · 정직한 실행기 길 (L3853 → L3656 env_record()) 은 같은 열쇠면 거부 [코드 읽기 · 실행 안 함] → 손으로 고친 영수증에서 열리는 길 · 기대 = 공백만 다른 열쇠 = 같은 환경 · 빈 · '미기록' = 불완전 → 자격 없음 → TECH_TOOL → 3B0_R3_TECH_HOLD · 고칠 곳 = v2.5 (1저자 결정 전)"
+  },
+  {
+   "id": "SELF-253",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "D3 G2 · G4 · G7 조수 자기 보고 (12-21) · 본 세션이 조수 작업 기록에서 명령과 화면 출력을 확인",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "SELF-242 재발 — 조수가 해시 조각 하나로 docs/reviews · docs/data 두 폴더를 통째로 재귀 검색 (grep -rln · 제한 경로가 검색 범위에 들어감) 하고 출력만 grep -v 로 거름 · 화면 출력 = 제한 밖 믹서 파일 이름 6 개 · 내용 비표시",
+   "note": "세션 확인 12-21 = 조수 기록의 grep -rln 명령 여섯 가운데 하나만 두 폴더 전체 (나머지 다섯 = mixer_* 폴더 · scripts · 이름 지정 폴더로 좁힘) · 검색어 = 승인 B 배포 매니페스트 sha256 앞 16 자 · 화면 출력 = docs/reviews/mixer_b1_pair_20261120/README.md · docs/reviews/mixer_b1_pair_return_20261122/readback.json · docs/reviews/mixer_b2_pair_return_20261124/read_return.py · docs/reviews/mixer_b2_flow_20261124/read_b2_u.py · docs/reviews/mixer_b2_u_development_20261122/README.md · docs/data/mixer_b1_u_readback_20261121/b1_u_readback.json · grep -v 거름 목록 = 코팅 stage 2B results · W_ad 순서 어림 · req03_trackb (다른 제한 자료는 목록에 없었으나 출력에 이름이 없음 = 일치 없음) · 판정 · 숫자 영향 없음 · 지시서에는 '모든 검색에서 뺀다' 가 있었다 (SELF-242 처방 = 지시서 문구 · 지켜지지 않음).  두 번째라 규율 ⑦ (코드로 막기) 쪽 처방: ① 조수 작업 트리를 sparse-checkout (non-cone) 으로 만들어 리포 안 제한 경로를 작업 트리에 두지 않는다 — 12-21 시험 = 제한 파일 · 폴더가 작업 트리에 없음 · check_doc_refs 는 예외 표 docs/reviews/doc_refs_sha_exceptions.tsv 의 stage 2B results.md 한 줄에서 sparse 때문에 실패 (지시서에 '그 한 줄만이면 통과' 로 적음) ② 지시서 = docs/data · docs/reviews 를 통째로 재귀 검색하지 않는다 · 폴더 이름을 골라 검색 · ①을 도구 (작업 트리 만드는 스크립트 + 시험) 로 리포에 넣을지는 다음 판"
   }
  ]
 }
