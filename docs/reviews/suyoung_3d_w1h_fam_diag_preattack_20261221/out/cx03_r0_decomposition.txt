@@ -1,0 +1,6 @@
+S_0.10: G3 0.0769 · H2 0.0769 (identical in-band totals) · N_flip = 0
+lid phase 0.25/0.75: dS_R0 s202 -0.0239 s101 +0.0020 -> (iii) 미충족 | rep(cloud14) -0.0062 geo(dx12) -0.0177 | rep(cloud12) +0.0020 geo(dx14) -0.0260
+lid phase 0.50/0.50: dS_R0 s202 -0.0283 s101 +0.0000 -> (iii) 충족 | rep(cloud14) -0.0014 geo(dx12) -0.0269 | rep(cloud12) +0.0000 geo(dx14) -0.0283
+lid phase 0.00/0.00: dS_R0 s202 -0.0222 s101 +0.0006 -> (iii) 미충족 | rep(cloud14) -0.0027 geo(dx12) -0.0196 | rep(cloud12) +0.0006 geo(dx14) -0.0228
+lid phase 0.75/0.25: dS_R0 s202 -0.0213 s101 -0.0005 -> (iii) 미충족 | rep(cloud14) +0.0022 geo(dx12) -0.0235 | rep(cloud12) -0.0005 geo(dx14) -0.0208
+=> lid phase 0.50/0.50 row: (iii) 충족 ('격자 귀속 표현') is declared while the weight/grid term is ~0 and the whole difference is the cloud (depth profile) term; the other rows are the same mechanism just under 0.025.  cx02 reading A gives the same with dS_R0 0.11-0.18 (above-lid AM).

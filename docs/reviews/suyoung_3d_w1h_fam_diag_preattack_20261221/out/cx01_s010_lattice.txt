@@ -1,0 +1,68 @@
+one grain, rigid top at lid, band 0.10 um: continuous cap = 0.09320 um^3
+  producer lattice (no rotation): 10c 0.09300 (0.998x) · 12c 0.06481 (0.695x) · 14c 0.10623 (1.140x) · 14c/12c = 1.639
+  random lattice phase 12c: mean 0.09436 (1.012x) · sd 0.02199 (0.236x)
+  random lattice phase 14c: mean 0.09285 (0.996x) · sd 0.02006 (0.215x)
+
+S_0.10 (reading A) for identical rigid geometry; dS = S(14c) - S(12c); flag = |dS| >= 0.025
+n_touch fill | S_cont | SEcont: S12 S14 dS flag | SEplane: S12 S14 dS flag
+ 4 0.90 | 0.0300 | 0.0210 0.0340 +0.0130 - | 0.0251 0.0319 +0.0067 -
+ 4 0.60 | 0.0443 | 0.0312 0.0502 +0.0190 - | 0.0372 0.0470 +0.0098 -
+ 4 0.30 | 0.0849 | 0.0606 0.0956 +0.0350 SIGNAL | 0.0717 0.0899 +0.0181 -
+ 4 0.15 | 0.1565 | 0.1143 0.1745 +0.0603 SIGNAL | 0.1339 0.1649 +0.0310 SIGNAL
+ 8 0.90 | 0.0587 | 0.0416 0.0664 +0.0248 - | 0.0494 0.0623 +0.0130 -
+ 8 0.60 | 0.0856 | 0.0611 0.0964 +0.0353 SIGNAL | 0.0723 0.0907 +0.0184 -
+ 8 0.30 | 0.1577 | 0.1152 0.1759 +0.0607 SIGNAL | 0.1348 0.1663 +0.0315 SIGNAL
+ 8 0.15 | 0.2725 | 0.2066 0.2991 +0.0925 SIGNAL | 0.2375 0.2852 +0.0476 SIGNAL
+12 0.90 | 0.0864 | 0.0617 0.0973 +0.0356 SIGNAL | 0.0728 0.0915 +0.0187 -
+12 0.60 | 0.1242 | 0.0897 0.1391 +0.0494 SIGNAL | 0.1054 0.1313 +0.0259 SIGNAL
+12 0.30 | 0.2209 | 0.1647 0.2443 +0.0795 SIGNAL | 0.1906 0.2321 +0.0415 SIGNAL
+12 0.15 | 0.3619 | 0.2828 0.3926 +0.1098 SIGNAL | 0.3202 0.3768 +0.0566 SIGNAL
+cases with representation-only (ii) signal: 15/24
+random phase (rotation proxy), n_touch 8, fill 0.6, SE cont: P(|dS|>=0.025) = 1/300
+
+rigid gap t scan (unrotated lattice): AM band volume / continuous, 12c · 14c · ratio 14/12
+  t -0.020 um: 12c 1.118 · 14c 0.727 · 14/12 0.650
+  t -0.015 um: 12c 1.204 · 14c 0.878 · 14/12 0.730
+  t -0.010 um: 12c 1.303 · 14c 0.951 · 14/12 0.730
+  t -0.005 um: 12c 1.420 · 14c 1.037 · 14/12 0.730
+  t +0.000 um: 12c 0.695 · 14c 1.140 · 14/12 1.639
+  t +0.005 um: 12c 0.770 · 14c 1.262 · 14/12 1.639
+  t +0.010 um: 12c 0.858 · 14c 1.406 · 14/12 1.639
+  t +0.015 um: 12c 0.961 · 14c 0.705 · 14/12 0.734
+  t +0.020 um: 12c 1.084 · 14c 0.796 · 14/12 0.734
+  t +0.025 um: 12c 1.233 · 14c 0.905 · 14/12 0.734
+  t +0.030 um: 12c 1.414 · 14c 1.038 · 14/12 0.734
+  t +0.035 um: 12c 1.640 · 14c 1.203 · 14/12 0.734
+  t +0.040 um: 12c 0.464 · 14c 1.411 · 14/12 3.044
+  t +0.045 um: 12c 0.551 · 14c 1.678 · 14/12 3.044
+  t +0.050 um: 12c 0.667 · 14c 0.498 · 14/12 0.746
+  t +0.055 um: 12c 0.823 · 14c 0.614 · 14/12 0.746
+  t +0.060 um: 12c 1.041 · 14c 0.777 · 14/12 0.746
+
+fix candidate (fractional slab overlap) vs indicator, unrotated lattice: estimate / continuous
+  t +0.0000: 12c ind 0.695 frac 1.042 · 14c ind 1.140 frac 1.014
+  t +0.0025: 12c ind 0.731 frac 1.041 · 14c ind 1.199 frac 1.020
+  t +0.0050: 12c ind 0.770 frac 1.039 · 14c ind 1.262 frac 1.025
+  t +0.0075: 12c ind 0.812 frac 1.035 · 14c ind 1.331 frac 1.030
+  t +0.0100: 12c ind 0.858 frac 1.029 · 14c ind 1.406 frac 1.033
+  t +0.0125: 12c ind 0.907 frac 1.020 · 14c ind 0.666 frac 1.035
+  t +0.0150: 12c ind 0.961 frac 1.009 · 14c ind 0.705 frac 1.036
+  t +0.0175: 12c ind 1.020 frac 1.004 · 14c ind 0.748 frac 1.034
+  t +0.0200: 12c ind 1.084 frac 1.018 · 14c ind 0.796 frac 1.031
+  t +0.0225: 12c ind 1.155 frac 1.032 · 14c ind 0.847 frac 1.025
+  t +0.0250: 12c ind 1.233 frac 1.046 · 14c ind 0.905 frac 1.016
+  t +0.0275: 12c ind 1.319 frac 1.059 · 14c ind 0.968 frac 1.004
+  t +0.0300: 12c ind 1.414 frac 1.071 · 14c ind 1.038 frac 1.007
+  t +0.0325: 12c ind 1.521 frac 1.082 · 14c ind 1.116 frac 1.023
+  t +0.0350: 12c ind 1.640 frac 1.092 · 14c ind 1.203 frac 1.040
+  t +0.0375: 12c ind 0.427 frac 1.100 · 14c ind 1.301 frac 1.055
+  t +0.0400: 12c ind 0.464 frac 1.106 · 14c ind 1.411 frac 1.070
+  t +0.0425: 12c ind 0.505 frac 1.108 · 14c ind 1.536 frac 1.084
+  t +0.0450: 12c ind 0.551 frac 1.107 · 14c ind 1.678 frac 1.096
+  t +0.0475: 12c ind 0.605 frac 1.100 · 14c ind 0.452 frac 1.105
+  t +0.0500: 12c ind 0.667 frac 1.087 · 14c ind 0.498 frac 1.111
+  t +0.0525: 12c ind 0.739 frac 1.064 · 14c ind 0.551 frac 1.111
+  t +0.0550: 12c ind 0.823 frac 1.030 · 14c ind 0.614 frac 1.106
+  t +0.0575: 12c ind 0.922 frac 0.980 · 14c ind 0.688 frac 1.091
+  t +0.0600: 12c ind 1.041 frac 0.999 · 14c ind 0.777 frac 1.064
+  fractional range 12c [0.980, 1.108] · 14c [1.004, 1.111]

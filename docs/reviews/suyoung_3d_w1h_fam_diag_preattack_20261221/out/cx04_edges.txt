@@ -1,0 +1,25 @@
+[a] empty band / zero denominator
+  S_0.10 = 0/0 -> np.float64(nan); |dS| >= 0.025 -> False; |dS| < 0.025 -> False
+  coded as written -> (ii) 미충족 · (iii) 미충족 · (iv) 해당  (an undefined measure silently becomes '미충족' -> (iv); the draft names no 0/0 rule)
+  pure-python float: ZeroDivisionError (float division by zero) -> crash path instead; implementation decides
+
+[b] knife edge: three 4-decimal mid rows per grid, decimal Delta_mid exactly 0.0250
+  12c rows [0.53, 0.5312, 0.5291] · 14c rows [0.5553, 0.5559, 0.5541]
+    mean-mean 0.025000000000000022 -> 판단 불가 · (sum-sum)/3 0.024999999999999984 -> 충족 · np.mean diff 0.025000000000000022 -> 판단 불가 · mean of diffs 0.024999999999999984 -> 충족
+  12c rows [0.53, 0.5312, 0.5291] · 14c rows [0.5554, 0.5558, 0.5541]
+    mean-mean 0.025000000000000022 -> 판단 불가 · (sum-sum)/3 0.024999999999999984 -> 충족 · np.mean diff 0.025000000000000022 -> 판단 불가 · mean of diffs 0.024999999999999984 -> 충족
+  -> '문턱에 정확히 걸린 값은 위 부등호대로' does not fix one answer; fix = integer 1e-4 units (3*Delta_mid*1e4 vs 750) or Fraction/Decimal on the stored digits
+
+[c] D1 row times: 12c rows at hold fraction 0.303/0.606/0.909, 14c at 0.260/0.519/0.779
+  mean-time offset 14c - 12c = -0.0866 hold -> linear drift b adds -0.0866*b to Delta_mid
+  same drift b=-0.07/hold, aligned gap 0.020 (충족) -> measured Delta_mid 0.0261 (판단 불가)
+  same drift b=+0.07/hold, aligned gap 0.030 (판단 불가) -> measured Delta_mid 0.0239 (충족)
+  same drift b=-0.07/hold, aligned gap 0.045 (판단 불가) -> measured Delta_mid 0.0511 (미충족)
+  flip needs |b| >= 0.005/0.0866 = 0.058 per hold for a 0.020 gap (an f_AM change of ~0.06 over the hold = the size of the s202 jump itself)
+  window asymmetry: eps_end spans the last 9.1 % of the hold in 12c (row 45 -> 50) but 22.1 % in 14c (45 -> 58)
+
+[d] §4-3 control: s202 (i) uses Delta_mid (between grids); the s101 control uses |eps_end| (within arm)
+  synthetic s101: eps_end 12c +0.0200 · 14c -0.0100 (both |.| < 0.025) · Delta_mid(s101) +0.0280 (>= 0.025 while Delta_end(s101) = -0.0020)
+  s202 Delta_mid 0.010 -> (i) 충족 · tag (none)
+  same-definition control would say: in s101 the mid rows differ by 0.028 between grids although the end rows agree -> mid rows are not a stable cross-grid reference; the draft rule cannot see it
+  the control never asks the s202 question of s101 ('are mid rows a stable cross-grid reference?')

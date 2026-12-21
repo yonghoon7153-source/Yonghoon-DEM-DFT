@@ -1,0 +1,19 @@
+docs/reviews/suyoung_3d_w1h_fam_diag_20261221/preregistration_draft.md: 0 hits
+  lines containing '봉인' (reference to other records, judged by hand): 6
+  fixed labels missing: none
+docs/reviews/suyoung_3d_w1h_fam_diag_20261221/code_survey.md: 0 hits
+  lines containing '봉인' (reference to other records, judged by hand): 1
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/REPORT.md: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/judgments_before_notes.txt: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/fdcommon.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx01_s010_lattice.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx02_band_membership.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx03_r0_decomposition.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx04_edges.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx05_gates.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/cx/cx06_hygiene.py: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/cx01_s010_lattice.txt: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/cx02_band_membership.txt: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/cx03_r0_decomposition.txt: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/cx04_edges.txt: 0 hits
+docs/reviews/suyoung_3d_w1h_fam_diag_preattack_20261221/out/cx05_gates.txt: 0 hits

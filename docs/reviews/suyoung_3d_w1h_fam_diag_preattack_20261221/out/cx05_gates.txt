@@ -1,0 +1,27 @@
+[1] TRACE gate arithmetic (producer L4974 row rule, 20 sub-steps per frame)
+  10c: hold rows at frames [1, 15, 30, 42] -> 4 rows (draft 4) · last-frame steps 5
+  12c: hold rows at frames [1, 15, 30, 45, 50] -> 5 rows (draft 5) · last-frame steps 10
+  14c: hold rows at frames [1, 15, 30, 45, 58] -> 5 rows (draft 5) · last-frame steps 15
+  z_lid check: trace 4 dp (+-5e-5 um) vs receipt 6 dp box x lx 20 (+-2e-5 um) -> worst 7.0e-05 < tol 2e-04
+[2] receipt binding (§2-2 rule 3) on synthetic arms
+  sums-on-server=True  G3               -> PASS
+  sums-on-server=True  G3-other-version -> TECH_ERROR
+  sums-on-server=True  H2               -> PASS
+  sums-on-server=True  H2-other-version -> TECH_ERROR
+  sums-on-server=True  G2               -> UNWRITTEN (10c receipts: no binding rule in §2-2 rule 3; G0 pin exists in WAVE1G_G0_PIN)
+  sums-on-server=False G3               -> PASS
+  sums-on-server=False G3-other-version -> TECH_ERROR
+  sums-on-server=False H2               -> UNWRITTEN (in-job gate state not defined; session check 'before opening the public summary')
+  sums-on-server=False H2-other-version -> UNWRITTEN (in-job gate state not defined; session check 'before opening the public summary')
+  sums-on-server=False G2               -> UNWRITTEN (10c receipts: no binding rule in §2-2 rule 3; G0 pin exists in WAVE1G_G0_PIN)
+[3] cases and where the draft text leads
+  견딤           | same name, different state content | state sha != receipt state_npz_sha256 -> TECH_ERROR (rule 2/5)
+  견딤           | state from another producer version, same arm name | sha differs -> TECH_ERROR; STRUCT name/seed/grid/pack also
+  견딤           | 12c receipt read from the repo masked copy (save_state_path masked to the home prefix) | binding by sha pin set (server or masked copy) -> OK; path only locates the file, sha decides
+  깨짐 (P2)      | 14c, no SHA256SUMS copy on the server | in-job RECEIPT state not written; public summary prints '관문 PASS' before the binding is done
+  깨짐 (P3: report-only arm) | G2 (10c s202) receipt | no binding rule (rule 3 names 12c and 14c only)
+  틀린 사실 (P2)   | G0 receipt 'location [미확인]' | WAVE1G_G0_PIN carries receipt_sha256 + sealed_receipt_relpath in code (wave1g L140-155)
+  견딤           | receipt with NaN / duplicate keys | strict JSON gate -> TECH_ERROR
+  견딤           | receipt key lid_ramp_cells absent (producer writes it only when the ramp is on, L283-284) | '칸 없음' is the right test
+  깨짐 (P2)      | gate failure text | no fixed-code rule (W1H registration A-6 had one); a TRACE/RECEIPT mismatch message could print row values
+  깨짐 (P2)      | band / S denominator 0 | no gate; classification code sees NaN -> '미충족' (cx04 [a])

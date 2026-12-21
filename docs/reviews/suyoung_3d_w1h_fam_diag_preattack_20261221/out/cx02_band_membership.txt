@@ -1,0 +1,7 @@
+lid phase 12c 0.25 / 14c 0.75 · reading A: dS010 s202 +0.0000 s101 +0.0000 · dSR0 s202 +0.1351 s101 +0.0021 -> (ii) 미충족 · (iii) 충족 · (iv) 아님
+lid phase 12c 0.25 / 14c 0.75 · reading B: dS010 s202 +0.0407 s101 +0.0000 · dSR0 s202 +0.1351 s101 +0.0021 -> (ii) 충족 · (iii) 분리 불가 · (iv) 아님
+lid phase 12c 0.50 / 14c 0.50 · reading A: dS010 s202 +0.0000 s101 +0.0000 · dSR0 s202 +0.1805 s101 +0.0000 -> (ii) 미충족 · (iii) 충족 · (iv) 아님
+lid phase 12c 0.50 / 14c 0.50 · reading B: dS010 s202 +0.0407 s101 +0.0000 · dSR0 s202 +0.1805 s101 +0.0000 -> (ii) 충족 · (iii) 분리 불가 · (iv) 아님
+lid phase 12c 0.00 / 14c 0.00 · reading A: dS010 s202 +0.0000 s101 +0.0000 · dSR0 s202 +0.1111 s101 +0.0006 -> (ii) 미충족 · (iii) 충족 · (iv) 아님
+lid phase 12c 0.00 / 14c 0.00 · reading B: dS010 s202 +0.0407 s101 +0.0000 · dSR0 s202 +0.1111 s101 +0.0006 -> (ii) 충족 · (iii) 분리 불가 · (iv) 아님
+(dmid202 fixed at 0.03 = (i) 판단 불가, N_flip = 0 in all arms; only the band reading differs)
