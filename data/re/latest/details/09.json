@@ -25,7 +25,7 @@
     "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.07,
     "m1_sale_pct": 0.18,
-    "y1_sale_pct": 14.26,
+    "y1_sale_pct": 14.05,
     "dd_2y_pct": 0.0,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -50,7 +50,7 @@
     "top_dong": "흑석동",
     "top_complex": "아크로 리버하임",
     "m1_jeonse_pct": 0.52,
-    "y1_jeonse_pct": 10.16,
+    "y1_jeonse_pct": 10.03,
     "highways": [
       "올림픽대로"
     ],
@@ -324,8 +324,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4969,126.9543,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동작구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1121500000": {
     "kb_code": "1121500000",
@@ -353,7 +353,7 @@
     "wow_sale_pct": 0.06,
     "wow_jeonse_pct": 0.08,
     "m1_sale_pct": 0.3,
-    "y1_sale_pct": 11.38,
+    "y1_sale_pct": 11.14,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -377,7 +377,7 @@
     "top_dong": "광장동",
     "top_complex": "광장 힐스테이트",
     "m1_jeonse_pct": 0.52,
-    "y1_jeonse_pct": 11.56,
+    "y1_jeonse_pct": 11.35,
     "highways": [
       "강변북로"
     ],
@@ -654,8 +654,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5438,127.0888,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광진구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4157000000": {
     "kb_code": "4157000000",
@@ -682,7 +682,7 @@
     "wow_sale_pct": -0.03,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": -0.06,
-    "y1_sale_pct": -0.07,
+    "y1_sale_pct": -0.08,
     "dd_2y_pct": -0.92,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -704,7 +704,7 @@
     "top_dong": "풍무동·고촌읍",
     "top_complex": "풍무 센트럴 푸르지오",
     "m1_jeonse_pct": 0.13,
-    "y1_jeonse_pct": 3.79,
+    "y1_jeonse_pct": 3.78,
     "highways": [
       "올림픽대로(김포한강로)",
       "수도권제1순환고속도로"
@@ -952,7 +952,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6818,126.6261,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=김포시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

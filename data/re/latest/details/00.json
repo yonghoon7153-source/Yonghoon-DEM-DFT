@@ -25,7 +25,7 @@
     "wow_sale_pct": 0.0,
     "wow_jeonse_pct": 0.19,
     "m1_sale_pct": 0.0,
-    "y1_sale_pct": 2.7,
+    "y1_sale_pct": 2.63,
     "dd_2y_pct": 0.0,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -47,7 +47,7 @@
     "top_dong": "원문동·별양동",
     "top_complex": "과천 푸르지오 써밋",
     "m1_jeonse_pct": 0.77,
-    "y1_jeonse_pct": 1.75,
+    "y1_jeonse_pct": 2.41,
     "highways": [
       "제2경인고속도로",
       "과천봉담도시고속화도로"
@@ -307,8 +307,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4339,127.0024,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=과천시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4111700000": {
     "kb_code": "4111700000",
@@ -336,7 +336,7 @@
     "wow_sale_pct": 0.17,
     "wow_jeonse_pct": 0.22,
     "m1_sale_pct": 1.17,
-    "y1_sale_pct": 25.1,
+    "y1_sale_pct": 24.82,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -359,7 +359,7 @@
     "top_dong": "이의동·원천동(광교)",
     "top_complex": "광교 중흥S클래스",
     "m1_jeonse_pct": 0.74,
-    "y1_jeonse_pct": 15.27,
+    "y1_jeonse_pct": 14.93,
     "highways": [
       "영동고속도로",
       "용인서울고속도로"
@@ -622,8 +622,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2752,127.0568,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 영통구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4117100000": {
     "kb_code": "4117100000",
@@ -648,7 +648,7 @@
     "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.02,
     "m1_sale_pct": 0.37,
-    "y1_sale_pct": 10.84,
+    "y1_sale_pct": 10.71,
     "dd_2y_pct": 0.0,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -670,7 +670,7 @@
     "top_dong": "안양동(덕천)",
     "top_complex": "래미안 안양 메가트리아",
     "m1_jeonse_pct": 0.44,
-    "y1_jeonse_pct": 7.64,
+    "y1_jeonse_pct": 7.59,
     "highways": [
       "제2경인고속도로"
     ],
@@ -874,7 +874,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4042,126.9116,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 만안구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

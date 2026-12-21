@@ -402,6 +402,20 @@ def build_default_stories(
 
     seoul_avg_txt = f"{seoul_avg:.2f}억" if isinstance(seoul_avg, (int, float)) else "집계 중"
     gg_avg_txt = f"{gg_avg:.2f}억" if isinstance(gg_avg, (int, float)) else "집계 중"
+    gn_avg = macro.get("gangnam_avg_sale_eok")
+    gb_avg = macro.get("gangbuk_avg_sale_eok")
+    gn_gb_txt = (
+        f"(강남11구 {gn_avg:.2f}억 · 강북14구 {gb_avg:.2f}억)"
+        if isinstance(gn_avg, (int, float)) and isinstance(gb_avg, (int, float))
+        else "(권역별 월간 집계 참고)"
+    )
+    simple_jr = macro.get("seoul_simple_price_ratio")
+    simple_jr_txt = (
+        f"평균가격 단순비율({simple_jr:.1f}%)과 산식 차이를 구분해 읽어야 합니다."
+        if isinstance(simple_jr, (int, float))
+        else "평균가격 단순비율(동일 기준월 집계 시 산출)과 산식 차이를 구분해 읽어야 합니다."
+    )
+    kb_jr_month = macro.get("seoul_kb_official_jeonse_ratio_month") or POLICY_RULES["kb_official_seoul_jeonse_ratio_month"]
 
     stories: list[dict[str, Any]] = [
         {
@@ -430,7 +444,7 @@ def build_default_stories(
             "headline": f"서울 25구 전역 규제 유지 속 평균 {seoul_avg_txt} — 고가 관망 vs 실수요 키 맞추기",
             "hook": "국토부가 2026년 12월 18일 서울 전역과 경기 15개 규제지역 유지를 확정하면서, 15억 이하 대출 한도(최대 6억) 안쪽 대단지로 실거주 수요가 집중되고 있습니다.",
             "story_arc": [
-                {"step": "발단", "text": f"KB 월간 기준 서울 아파트 평균 매매가는 {seoul_avg_txt}(강남11구 20.23억 · 강북14구 12.11억)로 권역 격차가 큽니다."},
+                {"step": "발단", "text": f"KB 월간 기준 서울 아파트 평균 매매가는 {seoul_avg_txt}{gn_gb_txt}로 권역 격차가 큽니다."},
                 {"step": "전개", "text": "25억 초과 초고가 단지는 주담대 상한 2억 제한과 토허제 실거주 의무가 겹쳐 현금 부자 중심으로 재편되는 반면, 9억~14억 역세권 단지는 실수요 거래가 이어집니다."},
                 {"step": "관전 포인트", "text": "서울 25구 모두 규제지역(일반 무주택 LTV 40%, 생애최초 70%)이므로 본인 자금 여건에 맞는 동별 대표 단지를 먼저 추려야 합니다."},
             ],
@@ -467,7 +481,7 @@ def build_default_stories(
             "hook": "매수 관망 수요가 전세로 머물면서 서울·경기 핵심지 주간 전세지수가 꾸준히 오르고 있습니다. 계약 전 보증보험 산정 기준을 정확히 알아야 합니다.",
             "story_arc": [
                 {"step": "발단", "text": "대출 한도 축소로 매수를 미룬 무주택 실수요자들이 학군지·신축 대단지 전세로 몰리고 있습니다."},
-                {"step": "전개", "text": f"KB 세대수가중 공식 서울 전세가율은 약 {kb_jr_off:.1f}%(2026-11 기준)이며, 단순 평균비율(44.8%)과 산식 차이를 구분해 읽어야 합니다."},
+                {"step": "전개", "text": f"KB 세대수가중 공식 서울 전세가율은 약 {kb_jr_off:.1f}%({kb_jr_month} 기준)이며, {simple_jr_txt}"},
                 {"step": "관전 포인트", "text": "HUG 전세보증보험(아파트)은 KB·한국부동산원 시세 우선(시세 부재 시 공시가격×140%)으로 주택가격을 산정한 뒤, 보증한도(주택가격×90% − 선순위채권 = 공시가 기준 시 공시가×126% − 선순위채권)와 선순위채권 한도(주택가격 60% 이내)를 모두 충족해야 가입됩니다."},
             ],
             "watch_areas": [

@@ -18,18 +18,22 @@ $LogFile = Join-Path $LogDir ("re_daily_" + $Today + ".log")
 function Write-Log([string]$Msg) {
     $line = "[{0}] {1}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"), $Msg
     Add-Content -Path $LogFile -Value $line -Encoding UTF8
-    Write-Output $line
+    # R2-P1-02 (R3): Write-Output은 함수 반환 파이프라인을 오염시키므로 반드시 Write-Host 사용!
+    Write-Host $line
 }
 
 function Invoke-NativeLogged([string]$Exe, [string[]]$ArgList) {
-    # R2-P1-02: PowerShell 5.1에서 Python logging(stderr) 정상 출력이 $ErrorActionPreference=Stop + 2>&1에서
-    # NativeCommandError로 오인 중단되는 문제 차단 (종료 코드는 $LASTEXITCODE로 엄격 검증!)
+    # R2-P1-02 (R3): Python logging(stderr) 정상 출력은 로그로만 기록하고 순수 정수 [int]$LASTEXITCODE만 반환!
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
         $global:LASTEXITCODE = 0
-        & $Exe @ArgList 2>&1 | ForEach-Object { Write-Log ($_.ToString()) }
-        return [int]$LASTEXITCODE
+        $outLines = & $Exe @ArgList 2>&1
+        $code = [int]$LASTEXITCODE
+        foreach ($ln in $outLines) {
+            if ($null -ne $ln) { Write-Log ($ln.ToString()) }
+        }
+        return $code
     } finally {
         $ErrorActionPreference = $prevEap
     }

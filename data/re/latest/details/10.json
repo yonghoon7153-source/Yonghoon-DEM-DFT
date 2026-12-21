@@ -25,7 +25,7 @@
     "wow_sale_pct": 0.05,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.46,
-    "y1_sale_pct": 11.54,
+    "y1_sale_pct": 11.3,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -324,8 +324,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5572,126.9978,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4136000000": {
     "kb_code": "4136000000",
@@ -352,7 +352,7 @@
     "wow_sale_pct": 0.05,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.38,
-    "y1_sale_pct": 6.27,
+    "y1_sale_pct": 6.22,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -377,7 +377,7 @@
     "top_dong": "다산동(다산신도시)",
     "top_complex": "다산 자연앤롯데캐슬",
     "m1_jeonse_pct": 0.59,
-    "y1_jeonse_pct": 9.95,
+    "y1_jeonse_pct": 9.72,
     "highways": [
       "수도권제1순환고속도로",
       "서울양양고속도로",
@@ -629,8 +629,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6627,127.2434,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=남양주시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4127100000": {
     "kb_code": "4127100000",
@@ -655,7 +655,7 @@
     "wow_sale_pct": -0.03,
     "wow_jeonse_pct": 0.22,
     "m1_sale_pct": -0.09,
-    "y1_sale_pct": 0.09,
+    "y1_sale_pct": 0.08,
     "dd_2y_pct": -1.54,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -678,7 +678,7 @@
     "top_dong": "사동·본오동",
     "top_complex": "그랑시티자이 1·2차",
     "m1_jeonse_pct": 0.24,
-    "y1_jeonse_pct": 3.01,
+    "y1_jeonse_pct": 2.93,
     "highways": [
       "영동고속도로",
       "서해안고속도로"
@@ -883,8 +883,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3159,126.8704,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안산시 상록구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4139000000": {
     "kb_code": "4139000000",
@@ -909,7 +909,7 @@
     "wow_sale_pct": -0.01,
     "wow_jeonse_pct": 0.06,
     "m1_sale_pct": 0.01,
-    "y1_sale_pct": 0.05,
+    "y1_sale_pct": 0.1,
     "dd_2y_pct": -1.53,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -932,7 +932,7 @@
     "top_dong": "배곧동·장곡동(장현)",
     "top_complex": "배곧 SK뷰",
     "m1_jeonse_pct": 0.38,
-    "y1_jeonse_pct": 4.68,
+    "y1_jeonse_pct": 4.7,
     "highways": [
       "제3경인고속도로",
       "서해안고속도로"
@@ -1137,8 +1137,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3862,126.7838,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=시흥시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4161000000": {
     "kb_code": "4161000000",
@@ -1163,7 +1163,7 @@
     "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.17,
     "m1_sale_pct": 0.39,
-    "y1_sale_pct": 2.68,
+    "y1_sale_pct": 2.62,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -1185,7 +1185,7 @@
     "top_dong": "역동·태전동",
     "top_complex": "e편한세상 광주역 1~6단지",
     "m1_jeonse_pct": 0.84,
-    "y1_jeonse_pct": 4.82,
+    "y1_jeonse_pct": 4.62,
     "highways": [
       "중부고속도로",
       "세종포천고속도로"
@@ -1391,7 +1391,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4031,127.3012,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광주시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

@@ -176,6 +176,54 @@ def _current_pointer_run_id() -> int:
     return best
 
 
+def allocate_run_id(
+    conn: sqlite3.Connection,
+    *,
+    as_of_date: str,
+    kb_week_date: str,
+    kb_month_date: str,
+    region_count: int,
+    inbox_used: int,
+    created_at: str,
+) -> int:
+    """R2-P1-04 (R3): 빈 DB 초기 복구 시에도 활성 latest/releases 최댓값+1로 단번에 단조 증가 run_id 할당."""
+    prev_active = _current_pointer_run_id()
+    row = conn.execute("SELECT COALESCE(MAX(run_id), 0) FROM re_runs").fetchone()
+    db_max = int(row[0] or 0) if row else 0
+    next_id = max(prev_active, db_max) + 1
+    conn.execute(
+        "INSERT INTO re_runs (run_id, as_of_date, kb_week_date, kb_month_date, region_count, inbox_used, status, created_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, 'running', ?)",
+        (next_id, as_of_date, kb_week_date, kb_month_date, region_count, inbox_used, created_at),
+    )
+    return next_id
+
+
+def _restore_dir_from_backup(target: Path, backup: Path) -> bool:
+    """백업에서 latest를 끝까지 복원 시도 (rename 실패 시 rmtree + copytree 폴백)."""
+    if not backup.exists():
+        return False
+    failed_tmp = target.parent / f".latest_failed_{os.getpid()}"
+    if target.exists():
+        try:
+            if failed_tmp.exists():
+                shutil.rmtree(failed_tmp, ignore_errors=True)
+            os.replace(str(target), str(failed_tmp))
+        except OSError:
+            shutil.rmtree(target, ignore_errors=True)
+    if not target.exists():
+        try:
+            os.replace(str(backup), str(target))
+        except OSError:
+            try:
+                shutil.copytree(backup, target, dirs_exist_ok=True)
+            except OSError:
+                return False
+    if failed_tmp.exists():
+        shutil.rmtree(failed_tmp, ignore_errors=True)
+    return target.exists()
+
+
 def promote_release(
     run_id: int,
     as_of_date: str,
@@ -185,12 +233,19 @@ def promote_release(
     region_details: dict[str, dict[str, Any]],
     briefing: dict[str, Any],
     validator: Any = None,
+    post_promote_sync: Any = None,
 ) -> dict[str, Any]:
-    """불변 releases/run_<id> 생성 → 단조 증가·논리 무결성 검증 → latest/ 롤백 보장 교체 → current_release.json 교체."""
+    """불변 releases/run_<id> 생성 → 필수 논리 무결성 검증 → latest/·포인터·후속 동기화 원자적 롤백 보장 승격."""
     ensure_dirs()
     prev_rid = _current_pointer_run_id()
     if prev_rid > 0 and run_id <= prev_rid:
         raise RuntimeError(f"단조 증가 위반: 신규 run_id({run_id}) <= 현재 활성/이전 run_id({prev_rid})")
+
+    # R2-P0-04: validator 생략 시에도 기본 논리 무결성 검증기 자동 강제 (우회 승격 원천 차단!)
+    eff_validator = validator
+    if eff_validator is None:
+        from webapp.re_content import verify_release_logical_integrity
+        eff_validator = lambda d: verify_release_logical_integrity(d, check_pointer=False)
 
     rel_dir = RELEASES_DIR / f"run_{run_id:04d}"
     if rel_dir.exists():
@@ -236,8 +291,8 @@ def promote_release(
     atomic_write_json(rel_dir / "release.json", manifest)
 
     # R2-P0-04: latest 교체 직전 동일 세대 논리 무결성 검증 (실패 시 uncommitted 유지 및 승격 차단!)
-    if callable(validator):
-        ok_logic, logic_reason = validator(rel_dir)
+    if callable(eff_validator):
+        ok_logic, logic_reason = eff_validator(rel_dir)
         if not ok_logic:
             raise RuntimeError(f"승격 직전 논리 무결성 검증 실패: {logic_reason}")
 
@@ -246,13 +301,41 @@ def promote_release(
     except OSError:
         pass
 
-    # P1-14 + R2-P1-04: 롤백 가능한 latest 교체 + 복원 실패 시에도 latest 부재 방지
+    # P1-14 + R2-P1-03/04: latest + current_release.json + 후속 동기화(날짜별 브리핑·ready) 전체 원자적 롤백 보장!
     promo_flag = DATA_DIR / ".release_promoting"
     promo_flag.write_text(f"{run_id}\n", encoding="utf-8")
     stage_latest = DATA_DIR / f".latest_staging_{os.getpid()}"
     old_latest = DATA_DIR / f".latest_old_{os.getpid()}"
+    ptr_path = DATA_DIR / "current_release.json"
+    prev_ptr_bytes: bytes | None = ptr_path.read_bytes() if ptr_path.is_file() else None
     swapped = False
+    ptr_written = False
     had_latest = LATEST_DIR.exists()
+
+    def _rollback_all() -> bool:
+        restored_ok = True
+        if ptr_written:
+            try:
+                if prev_ptr_bytes is not None:
+                    fd, tmp_p = tempfile.mkstemp(prefix=".ptr_rb_", suffix=".tmp", dir=str(DATA_DIR))
+                    with os.fdopen(fd, "wb") as fh:
+                        fh.write(prev_ptr_bytes)
+                        fh.flush()
+                        os.fsync(fh.fileno())
+                    os.replace(tmp_p, str(ptr_path))
+                elif ptr_path.is_file():
+                    ptr_path.unlink()
+            except OSError:
+                restored_ok = False
+        if swapped and had_latest:
+            if not _restore_dir_from_backup(LATEST_DIR, old_latest):
+                restored_ok = False
+            elif prev_rid > 0 and _read_run_id_from_json(LATEST_DIR / "release.json") != prev_rid:
+                restored_ok = False
+        elif swapped and not had_latest and LATEST_DIR.exists():
+            shutil.rmtree(LATEST_DIR, ignore_errors=True)
+        return restored_ok
+
     try:
         if stage_latest.exists():
             shutil.rmtree(stage_latest, ignore_errors=True)
@@ -266,16 +349,16 @@ def promote_release(
             os.replace(str(stage_latest), str(LATEST_DIR))
             swapped = True
         except Exception:
-            if had_latest and old_latest.exists() and not LATEST_DIR.exists():
+            if had_latest and _restore_dir_from_backup(LATEST_DIR, old_latest):
                 try:
-                    os.replace(str(old_latest), str(LATEST_DIR))
+                    promo_flag.unlink()
                 except OSError:
-                    shutil.copytree(old_latest, LATEST_DIR, dirs_exist_ok=True)
+                    pass
             raise
 
         try:
             atomic_write_json(
-                DATA_DIR / "current_release.json",
+                ptr_path,
                 {
                     "run_id": run_id,
                     "as_of_date": as_of_date,
@@ -284,22 +367,22 @@ def promote_release(
                     "promoted_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 },
             )
+            ptr_written = True
+            if callable(post_promote_sync):
+                post_promote_sync(manifest)
         except Exception:
-            # 포인터 저장 실패 시 latest를 반드시 직전 세대로 복구 (os.replace 실패 시 copytree 폴백!)
-            if swapped and had_latest and old_latest.exists():
-                failed_new = DATA_DIR / f".latest_failed_{os.getpid()}"
+            # 포인터 저장 또는 날짜별 브리핑·ready 동기화 실패 시 latest+포인터를 일괄 원복하고 일관성 확인 후 표식 정리!
+            try:
+                marker.write_text(f"{run_id}\n", encoding="utf-8")
+            except OSError:
+                pass
+            if _rollback_all():
+                if old_latest.exists():
+                    shutil.rmtree(old_latest, ignore_errors=True)
                 try:
-                    if LATEST_DIR.exists():
-                        os.replace(str(LATEST_DIR), str(failed_new))
-                    os.replace(str(old_latest), str(LATEST_DIR))
-                    if failed_new.exists():
-                        shutil.rmtree(failed_new, ignore_errors=True)
+                    promo_flag.unlink()
                 except OSError:
-                    if not LATEST_DIR.exists() and old_latest.exists():
-                        try:
-                            shutil.copytree(old_latest, LATEST_DIR)
-                        except OSError:
-                            pass
+                    pass
             raise
 
         if old_latest.exists():

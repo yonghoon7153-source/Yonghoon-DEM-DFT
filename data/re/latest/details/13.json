@@ -25,7 +25,7 @@
     "wow_sale_pct": 0.07,
     "wow_jeonse_pct": 0.07,
     "m1_sale_pct": 0.64,
-    "y1_sale_pct": 21.63,
+    "y1_sale_pct": 21.35,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -49,7 +49,7 @@
     "top_dong": "길음동",
     "top_complex": "래미안 길음 센터피스",
     "m1_jeonse_pct": 0.37,
-    "y1_jeonse_pct": 18.08,
+    "y1_jeonse_pct": 17.84,
     "highways": [
       "내부순환로"
     ],
@@ -317,8 +317,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6030,127.0201,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성북구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4150000000": {
     "kb_code": "4150000000",
@@ -343,7 +343,7 @@
     "wow_sale_pct": -0.2,
     "wow_jeonse_pct": -0.09,
     "m1_sale_pct": -0.6,
-    "y1_sale_pct": -9.47,
+    "y1_sale_pct": -9.38,
     "dd_2y_pct": -15.3,
     "signal_score": 1,
     "signal_label": "조정·눌림",
@@ -365,7 +365,7 @@
     "top_dong": "안흥동·증포동",
     "top_complex": "이천 롯데캐슬 골드스카이",
     "m1_jeonse_pct": -0.27,
-    "y1_jeonse_pct": -7.6,
+    "y1_jeonse_pct": -7.37,
     "highways": [
       "영동고속도로",
       "중부고속도로"
@@ -568,7 +568,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2096,127.4809,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=이천시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

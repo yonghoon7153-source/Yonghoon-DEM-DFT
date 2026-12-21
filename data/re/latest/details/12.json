@@ -27,7 +27,7 @@
     "wow_sale_pct": 0.03,
     "wow_jeonse_pct": 0.22,
     "m1_sale_pct": 0.49,
-    "y1_sale_pct": 14.77,
+    "y1_sale_pct": 14.45,
     "dd_2y_pct": 0.0,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -54,7 +54,7 @@
     "top_dong": "여의도동",
     "top_complex": "여의도 시범아파트",
     "m1_jeonse_pct": 0.75,
-    "y1_jeonse_pct": 11.24,
+    "y1_jeonse_pct": 11.17,
     "highways": [
       "올림픽대로"
     ],
@@ -373,8 +373,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5174,126.9121,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=영등포구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1138000000": {
     "kb_code": "1138000000",
@@ -402,7 +402,7 @@
     "wow_sale_pct": 0.04,
     "wow_jeonse_pct": 0.05,
     "m1_sale_pct": 0.46,
-    "y1_sale_pct": 11.3,
+    "y1_sale_pct": 11.17,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -427,7 +427,7 @@
     "top_dong": "녹번동·응암동",
     "top_complex": "래미안 베라힐즈",
     "m1_jeonse_pct": 0.14,
-    "y1_jeonse_pct": 10.23,
+    "y1_jeonse_pct": 10.21,
     "highways": [
       "내부순환로"
     ],
@@ -696,8 +696,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6171,126.9310,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=은평구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4113100000": {
     "kb_code": "4113100000",
@@ -724,7 +724,7 @@
     "wow_sale_pct": 0.0,
     "wow_jeonse_pct": 0.01,
     "m1_sale_pct": 0.35,
-    "y1_sale_pct": 16.48,
+    "y1_sale_pct": 16.25,
     "dd_2y_pct": 0.0,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -747,7 +747,7 @@
     "top_dong": "창곡동(위례)",
     "top_complex": "위례 자연앤래미안 e편한세상",
     "m1_jeonse_pct": 0.14,
-    "y1_jeonse_pct": 11.63,
+    "y1_jeonse_pct": 11.33,
     "highways": [
       "수도권제1순환고속도로",
       "용인서울고속도로"
@@ -992,8 +992,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4348,127.1036,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 수정구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4145000000": {
     "kb_code": "4145000000",
@@ -1020,7 +1020,7 @@
     "wow_sale_pct": 0.09,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.41,
-    "y1_sale_pct": 19.6,
+    "y1_sale_pct": 19.14,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1042,7 +1042,7 @@
     "top_dong": "망월동(미사)",
     "top_complex": "미사강변 파밀리에·골든센트로",
     "m1_jeonse_pct": 0.34,
-    "y1_jeonse_pct": 15.29,
+    "y1_jeonse_pct": 14.61,
     "highways": [
       "올림픽대로",
       "수도권제1순환고속도로",
@@ -1296,8 +1296,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5226,127.2060,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=하남시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4143000000": {
     "kb_code": "4143000000",
@@ -1323,7 +1323,7 @@
     "wow_sale_pct": 0.15,
     "wow_jeonse_pct": 0.18,
     "m1_sale_pct": 1.01,
-    "y1_sale_pct": 12.34,
+    "y1_sale_pct": 12.33,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1568,8 +1568,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3625,126.9896,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의왕시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4146300000": {
     "kb_code": "4146300000",
@@ -1595,7 +1595,7 @@
     "wow_sale_pct": 0.21,
     "wow_jeonse_pct": 0.23,
     "m1_sale_pct": 1.09,
-    "y1_sale_pct": 14.48,
+    "y1_sale_pct": 14.36,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1619,7 +1619,7 @@
     "top_dong": "보정동·구갈동(구성역)",
     "top_complex": "힐스테이트 기흥",
     "m1_jeonse_pct": 1.13,
-    "y1_jeonse_pct": 13.49,
+    "y1_jeonse_pct": 13.39,
     "highways": [
       "경부고속도로",
       "영동고속도로"
@@ -1841,8 +1841,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2673,127.1213,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 기흥구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4155000000": {
     "kb_code": "4155000000",
@@ -1867,7 +1867,7 @@
     "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.0,
     "m1_sale_pct": -0.05,
-    "y1_sale_pct": -2.48,
+    "y1_sale_pct": -2.49,
     "dd_2y_pct": -6.4,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -1887,7 +1887,7 @@
     "top_dong": "공도읍·당왕동",
     "top_complex": "안성 공도 우방아이유쉘",
     "m1_jeonse_pct": -0.03,
-    "y1_jeonse_pct": 2.02,
+    "y1_jeonse_pct": 1.98,
     "highways": [
       "경부고속도로",
       "세종포천고속도로"
@@ -2091,7 +2091,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0352,127.3027,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안성시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

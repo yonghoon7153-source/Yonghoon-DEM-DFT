@@ -27,7 +27,7 @@
     "wow_sale_pct": -0.16,
     "wow_jeonse_pct": 0.02,
     "m1_sale_pct": -0.11,
-    "y1_sale_pct": 12.23,
+    "y1_sale_pct": 11.88,
     "dd_2y_pct": -0.25,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -51,7 +51,7 @@
     "top_dong": "둔촌동",
     "top_complex": "올림픽파크포레온",
     "m1_jeonse_pct": 0.76,
-    "y1_jeonse_pct": 14.65,
+    "y1_jeonse_pct": 14.39,
     "highways": [
       "올림픽대로",
       "수도권제1순환고속도로",
@@ -367,8 +367,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5484,127.1491,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강동구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4122000000": {
     "kb_code": "4122000000",
@@ -393,7 +393,7 @@
     "wow_sale_pct": -0.01,
     "wow_jeonse_pct": 0.23,
     "m1_sale_pct": -0.02,
-    "y1_sale_pct": -2.71,
+    "y1_sale_pct": -2.69,
     "dd_2y_pct": -9.44,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -416,7 +416,7 @@
     "top_dong": "고덕동(고덕신도시)·지제동",
     "top_complex": "고덕 자연앤자이",
     "m1_jeonse_pct": 0.78,
-    "y1_jeonse_pct": 4.4,
+    "y1_jeonse_pct": 4.41,
     "highways": [
       "경부고속도로",
       "평택제천고속도로"
@@ -620,7 +620,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0157,126.9938,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=평택시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

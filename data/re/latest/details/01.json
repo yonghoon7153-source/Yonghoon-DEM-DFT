@@ -34,7 +34,7 @@
     "wow_sale_pct": -0.28,
     "wow_jeonse_pct": 0.23,
     "m1_sale_pct": -0.85,
-    "y1_sale_pct": -0.61,
+    "y1_sale_pct": -0.72,
     "dd_2y_pct": -2.36,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -61,7 +61,7 @@
     "top_dong": "압구정동",
     "top_complex": "압구정 현대(1~7차)",
     "m1_jeonse_pct": 1.01,
-    "y1_jeonse_pct": 3.9,
+    "y1_jeonse_pct": 3.8,
     "highways": [
       "경부고속도로",
       "올림픽대로",
@@ -510,8 +510,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4945,127.0648,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강남구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1144000000": {
     "kb_code": "1144000000",
@@ -541,7 +541,7 @@
     "wow_sale_pct": -0.06,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.02,
-    "y1_sale_pct": 10.44,
+    "y1_sale_pct": 10.26,
     "dd_2y_pct": -0.07,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -567,7 +567,7 @@
     "top_dong": "아현동·염리동",
     "top_complex": "마포 래미안 푸르지오",
     "m1_jeonse_pct": 0.17,
-    "y1_jeonse_pct": 6.57,
+    "y1_jeonse_pct": 6.48,
     "highways": [
       "강변북로",
       "내부순환로"
@@ -884,8 +884,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5555,126.9119,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=마포구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1135000000": {
     "kb_code": "1135000000",
@@ -914,7 +914,7 @@
     "wow_sale_pct": 0.07,
     "wow_jeonse_pct": 0.14,
     "m1_sale_pct": 0.81,
-    "y1_sale_pct": 17.94,
+    "y1_sale_pct": 17.87,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -939,7 +939,7 @@
     "top_dong": "중계동",
     "top_complex": "중계 청구3차",
     "m1_jeonse_pct": 0.92,
-    "y1_jeonse_pct": 18.09,
+    "y1_jeonse_pct": 17.98,
     "highways": [
       "동부간선도로",
       "수도권제1순환고속도로"
@@ -1230,7 +1230,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6493,127.0774,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=노원구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

@@ -57,7 +57,7 @@ def main() -> int:
     if missing:
         print(f"오류: 필수 동기화 파일 누락 ({day_dir}): {', '.join(missing)}", file=sys.stderr)
         return 1
-    # R2-P1-03: ready_for_codex.json에 기록된 해시와 실제 동기화 대상 브리핑·만화 해시 일치 검증!
+    # R2-P1-03 (R3): ready_for_codex.json 필수 해시·run_id 존재 및 실제 파일·활성 릴리스 일치 엄격 검증!
     if args.market == "re":
         import hashlib
         try:
@@ -65,16 +65,41 @@ def main() -> int:
         except Exception as exc:
             print(f"오류: ready_for_codex.json 파싱 실패: {exc}", file=sys.stderr)
             return 1
+        if not isinstance(ready_obj, dict):
+            print("오류: ready_for_codex.json이 객체가 아닙니다.", file=sys.stderr)
+            return 1
         exp_b = str(ready_obj.get("briefing_sha256") or "").strip().lower()
         exp_c = str(ready_obj.get("comic_sha256") or "").strip().lower()
+        ready_rid = ready_obj.get("run_id")
+        if len(exp_b) != 64 or len(exp_c) != 64:
+            print("오류: RE ready_for_codex.json에 필수 SHA-256 필드(briefing_sha256/comic_sha256)가 누락되었습니다.", file=sys.stderr)
+            return 1
+        if type(ready_rid) is not int or ready_rid <= 0:
+            print(f"오류: RE ready_for_codex.json에 유효한 run_id가 누락되었습니다: {ready_rid!r}", file=sys.stderr)
+            return 1
         act_b = hashlib.sha256((day_dir / f"briefing_{args.date}.json").read_bytes()).hexdigest().lower()
         act_c = hashlib.sha256((day_dir / f"{args.date}_6cut_comic.jpg").read_bytes()).hexdigest().lower()
-        if exp_b and exp_b != act_b:
+        if exp_b != act_b:
             print(f"오류: RE ready briefing_sha256 불일치 (ready={exp_b[:12]} != actual={act_b[:12]})", file=sys.stderr)
             return 1
-        if exp_c and exp_c != act_c:
+        if exp_c != act_c:
             print(f"오류: RE ready comic_sha256 불일치 (ready={exp_c[:12]} != actual={act_c[:12]})", file=sys.stderr)
             return 1
+        latest_rel = ROOT / "data" / "re" / "latest" / "release.json"
+        if latest_rel.is_file():
+            try:
+                lman = json.loads(latest_rel.read_text(encoding="utf-8-sig"))
+                if isinstance(lman, dict) and str(lman.get("as_of_date") or "") == args.date:
+                    if lman.get("run_id") != ready_rid:
+                        print(f"오류: RE ready run_id({ready_rid}) != 활성 릴리스 run_id({lman.get('run_id')})", file=sys.stderr)
+                        return 1
+                    latest_b = ROOT / "data" / "re" / "latest" / "briefing.json"
+                    if latest_b.is_file() and hashlib.sha256(latest_b.read_bytes()).hexdigest().lower() != exp_b:
+                        print("오류: RE ready briefing_sha256 != latest/briefing.json", file=sys.stderr)
+                        return 1
+            except Exception as exc:
+                print(f"오류: RE 활성 릴리스 확인 실패: {exc}", file=sys.stderr)
+                return 1
     existing = files
 
     drive_root = _find_local_drive_root()

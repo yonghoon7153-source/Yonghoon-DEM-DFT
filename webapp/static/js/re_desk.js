@@ -269,6 +269,34 @@
     const closingEl = document.getElementById("sim-closing-pct");
     if (!cashEl || !incEl || !rateEl) return;
 
+    let lastSelectedRegionDetail = null;
+
+    function updateSelectedRegionHint() {
+      const hint = document.getElementById("sim-reg-hint");
+      const d = lastSelectedRegionDetail;
+      if (!hint || !d) return;
+      const bnd = window.__RE_BUDGET_BUNDLE;
+      const info = bnd && bnd.valid ? getReRegionBudget(d.reg_status, bnd) : null;
+      if (d.reg_status === "regulated") {
+        const budTxt = info && info.budgetEok != null
+          ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)`
+          : " (예산 입력 확인 필요)";
+        hint.textContent = `선택한 ${d.name}은(는) 2026-12 기준 규제지역(일반 무주택 LTV 40% · 생애최초 70%)입니다${budTxt}.`;
+      } else if (d.reg_status === "partial") {
+        const budTxt = info && info.uncertain
+          ? ` (일반 무주택: 동탄구 40% ${info.budgetEok.toFixed(2)}억 · 비동탄 70% ${info.nonRegBudgetEok.toFixed(2)}억 — 주소 확인 필요)`
+          : info && info.budgetEok != null
+            ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)`
+            : " (예산 입력 확인 필요)";
+        hint.textContent = `선택한 ${d.name}은(는) 동탄구만 규제지역입니다${budTxt}.`;
+      } else {
+        const budTxt = info && info.budgetEok != null
+          ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)`
+          : " (예산 입력 확인 필요)";
+        hint.textContent = `선택한 ${d.name}은(는) 2026-12 기준 비규제지역(무주택 LTV 70% · 수도권 DSR 3.0%p 적용)입니다${budTxt}.`;
+      }
+    }
+
     function recalc(applyToMapMode) {
       const rawCash = cashEl.value.trim();
       const rawInc = incEl.value.trim();
@@ -299,11 +327,13 @@
           matchBox.innerHTML = '<span class="muted" style="font-size:12px;">올바른 조건을 입력하면 지역별 LTV를 반영한 예산 내 추천 지역이 표시됩니다.</span>';
         }
         window.__RE_BUDGET_BUNDLE = null;
+        updateSelectedRegionHint();
         if (typeof window.updateReMapBudget === "function") window.updateReMapBudget(null, Boolean(applyToMapMode));
       };
 
-      if (rawCash === "" || rawInc === "" || rawRate === "") {
-        clearInvalid("입력 확인 필요", "보유 현금(0 이상), 연소득, 예상 금리를 모두 입력해 주세요.");
+      // R2-P1-01 (R3): 기존 부채·부대비용 공란도 0/3으로 묵시 대체하지 않고 입력 확인 필요로 처리!
+      if (rawCash === "" || rawInc === "" || rawRate === "" || (otherEl && rawOther === "") || (closingEl && rawClosing === "")) {
+        clearInvalid("입력 확인 필요", "보유 현금(0 이상)·연소득·금리·기존 부채(0 이상)·부대비용(%)을 모두 입력해 주세요.");
         return;
       }
 
@@ -314,8 +344,8 @@
         years: termEl ? Number(termEl.value) : 30,
         loanType: typeEl ? typeEl.value : "periodic",
         ltvMode: ltvEl ? ltvEl.value : "first",
-        otherAnnualMan: rawOther === "" ? 0 : Number(rawOther),
-        closingPct: rawClosing === "" ? 3.0 : Number(rawClosing),
+        otherAnnualMan: Number(rawOther),
+        closingPct: Number(rawClosing),
       });
 
       if (!bundle.valid) {
@@ -326,6 +356,7 @@
       const plan = bundle.primary;
       const regPlan = bundle.regPlan;
       window.__RE_BUDGET_BUNDLE = bundle;
+      updateSelectedRegionHint();
 
       if (bundle.perRegionDiff) {
         setTxt("sim-out-budget", `비규제 ${plan.maxBudgetEok.toFixed(2)}억 / 규제 ${regPlan.maxBudgetEok.toFixed(2)}억`);
@@ -459,25 +490,11 @@
     window.addEventListener("re-regions-loaded", () => recalc(false));
     recalc(false);
 
-    // P0-03 + R2-P0-01: 지도에서 특정 지역 선택 시 해당 지역의 실제 적용 LTV·예산 자동 안내
+    // P0-03 + R2-P0-01 + R2-P1-01 (R3): 지역 선택 및 조건 변경 시 선택 지역 LTV·예산 안내 실시간 동기화
     window.addEventListener("re-region-selected", (ev) => {
-      const d = ev.detail;
-      const hint = document.getElementById("sim-reg-hint");
-      if (!hint || !d) return;
-      const bnd = window.__RE_BUDGET_BUNDLE;
-      const info = bnd && bnd.valid ? getReRegionBudget(d.reg_status, bnd) : null;
-      if (d.reg_status === "regulated") {
-        const budTxt = info && info.budgetEok != null ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)` : "";
-        hint.textContent = `선택한 ${d.name}은(는) 2026-12 기준 규제지역(일반 무주택 LTV 40% · 생애최초 70%)입니다${budTxt}.`;
-      } else if (d.reg_status === "partial") {
-        const budTxt = info && info.uncertain
-          ? ` (일반 무주택: 동탄구 40% ${info.budgetEok.toFixed(2)}억 · 비동탄 70% ${info.nonRegBudgetEok.toFixed(2)}억 — 주소 확인 필요)`
-          : info && info.budgetEok != null ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)` : "";
-        hint.textContent = `선택한 ${d.name}은(는) 동탄구만 규제지역입니다${budTxt}.`;
-      } else {
-        const budTxt = info && info.budgetEok != null ? ` (현재 조건 적용 LTV ${info.ltvPct}% · 최대 ${info.budgetEok.toFixed(2)}억)` : "";
-        hint.textContent = `선택한 ${d.name}은(는) 2026-12 기준 비규제지역(무주택 LTV 70% · 수도권 DSR 3.0%p 적용)입니다${budTxt}.`;
-      }
+      if (!ev.detail) return;
+      lastSelectedRegionDetail = ev.detail;
+      updateSelectedRegionHint();
     });
   }
 
@@ -626,7 +643,34 @@
       const m = txt.match(/·\s*(COFIX.*)$/);
       return m ? ` · ${m[1].trim()}` : "";
     })();
+
+    // R2-P1-11 (R3): 최초 SSR 스냅샷 수치를 보존해, 추후 실시간 요청 실패 시 스냅샷 수치로 정확히 복원!
+    document.querySelectorAll("[data-live-bond]").forEach((el) => {
+      if (!el.hasAttribute("data-snap-val")) el.setAttribute("data-snap-val", el.textContent || "");
+    });
+    document.querySelectorAll('[data-live-tk="KR5Y"]').forEach((pill) => {
+      const v = pill.querySelector("[data-tk-val]");
+      const c = pill.querySelector("[data-tk-chg]");
+      if (v && !v.hasAttribute("data-snap-val")) v.setAttribute("data-snap-val", v.textContent || "");
+      if (c && !c.hasAttribute("data-snap-chg")) {
+        c.setAttribute("data-snap-chg", c.textContent || "");
+        c.setAttribute("data-snap-cls", c.className || "tk-chg muted");
+      }
+    });
+
     const markFallback = () => {
+      document.querySelectorAll("[data-live-bond]").forEach((el) => {
+        if (el.hasAttribute("data-snap-val")) el.textContent = el.getAttribute("data-snap-val");
+      });
+      document.querySelectorAll('[data-live-tk="KR5Y"]').forEach((pill) => {
+        const v = pill.querySelector("[data-tk-val]");
+        const c = pill.querySelector("[data-tk-chg]");
+        if (v && v.hasAttribute("data-snap-val")) v.textContent = v.getAttribute("data-snap-val");
+        if (c && c.hasAttribute("data-snap-chg")) {
+          c.textContent = c.getAttribute("data-snap-chg");
+          c.className = c.getAttribute("data-snap-cls") || "tk-chg muted";
+        }
+      });
       if (statusEl) {
         statusEl.textContent = `스냅샷 참고 (실시간 지연)${cofixTail}`;
         statusEl.setAttribute("data-live-state", "fallback");
@@ -661,18 +705,34 @@
           }
         });
       }
-      // P1-10 + R2-P1-11: querySelectorAll로 페이지 내 모든 국고채 표시 요소 동시 갱신 + 관측 시각·상태 표기!
+      // P1-10 + R2-P1-11 (R3): 모든 국고채 갱신 + 만기별 관측일 지연 여부 개별 구분 표기!
+      const labels = { KR1Y: "1년", KR3Y: "3년", KR5Y: "5년", KR10Y: "10년" };
+      const bondDates = [];
       ["KR1Y", "KR3Y", "KR5Y", "KR10Y"].forEach((id) => {
         const b = d.bonds[id];
         if (!b) return;
         document.querySelectorAll(`[data-live-bond="${id}"]`).forEach((el) => {
           el.textContent = Number(b.value).toFixed(2) + "%";
         });
+        if (b.observed_at) bondDates.push(String(b.observed_at).slice(0, 10));
       });
       if (statusEl) {
         const obs = d.observed_at ? String(d.observed_at) : "";
-        statusEl.textContent = (obs ? `국고채 실시간 (${obs})` : "국고채 실시간 갱신") + cofixTail;
-        statusEl.setAttribute("data-live-state", "live");
+        const maxDate = bondDates.length ? bondDates.slice().sort()[bondDates.length - 1] : "";
+        const lagNotes = [];
+        ["KR1Y", "KR3Y", "KR5Y", "KR10Y"].forEach((id) => {
+          const b = d.bonds[id];
+          if (!b) {
+            lagNotes.push(`${labels[id]} 미수신`);
+          } else if (maxDate && b.observed_at && String(b.observed_at).slice(0, 10) < maxDate) {
+            lagNotes.push(`${labels[id]} ${String(b.observed_at).slice(5, 10)} 기준`);
+          } else if (!b.observed_at) {
+            lagNotes.push(`${labels[id]} 시각미상`);
+          }
+        });
+        const lagTail = lagNotes.length ? ` (${lagNotes.join("·")})` : "";
+        statusEl.textContent = (obs ? `국고채 실시간 (${obs})` : "국고채 실시간 갱신") + lagTail + cofixTail;
+        statusEl.setAttribute("data-live-state", lagNotes.length ? "partial" : "live");
       }
     } catch (_) {
       markFallback();

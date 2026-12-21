@@ -30,7 +30,7 @@
     "wow_sale_pct": -0.14,
     "wow_jeonse_pct": -0.0,
     "m1_sale_pct": -0.27,
-    "y1_sale_pct": 3.67,
+    "y1_sale_pct": 3.41,
     "dd_2y_pct": -0.58,
     "signal_score": 1,
     "signal_label": "조정·눌림",
@@ -56,7 +56,7 @@
     "top_dong": "반포동",
     "top_complex": "래미안 원베일리",
     "m1_jeonse_pct": 0.15,
-    "y1_jeonse_pct": 4.65,
+    "y1_jeonse_pct": 4.58,
     "highways": [
       "경부고속도로",
       "올림픽대로"
@@ -432,8 +432,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4710,127.0332,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=서초구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1120000000": {
     "kb_code": "1120000000",
@@ -464,7 +464,7 @@
     "wow_sale_pct": 0.02,
     "wow_jeonse_pct": 0.02,
     "m1_sale_pct": 0.16,
-    "y1_sale_pct": 11.06,
+    "y1_sale_pct": 10.82,
     "dd_2y_pct": 0.0,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -490,7 +490,7 @@
     "top_dong": "성수동",
     "top_complex": "트리마제",
     "m1_jeonse_pct": 0.32,
-    "y1_jeonse_pct": 7.77,
+    "y1_jeonse_pct": 7.71,
     "highways": [
       "강변북로",
       "동부간선도로",
@@ -821,8 +821,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5484,127.0433,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성동구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4159000000": {
     "kb_code": "4159000000",
@@ -850,7 +850,7 @@
     "wow_sale_pct": 0.2,
     "wow_jeonse_pct": 0.18,
     "m1_sale_pct": 1.07,
-    "y1_sale_pct": 16.84,
+    "y1_sale_pct": 16.76,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -873,7 +873,7 @@
     "top_dong": "오산동·청계동(동탄역)",
     "top_complex": "동탄역 롯데캐슬",
     "m1_jeonse_pct": 0.98,
-    "y1_jeonse_pct": 14.64,
+    "y1_jeonse_pct": 14.52,
     "highways": [
       "경부고속도로",
       "서해안고속도로"
@@ -1147,8 +1147,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1642,126.8607,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=화성시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4128100000": {
     "kb_code": "4128100000",
@@ -1174,7 +1174,7 @@
     "wow_sale_pct": 0.04,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.19,
-    "y1_sale_pct": 3.5,
+    "y1_sale_pct": 3.47,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1198,7 +1198,7 @@
     "top_dong": "원흥동·삼송동",
     "top_complex": "삼송 아이파크 2차",
     "m1_jeonse_pct": 0.12,
-    "y1_jeonse_pct": 3.96,
+    "y1_jeonse_pct": 3.9,
     "highways": [
       "수도권제1순환고속도로",
       "자유로"
@@ -1423,8 +1423,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6555,126.8783,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 덕양구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4128700000": {
     "kb_code": "4128700000",
@@ -1450,7 +1450,7 @@
     "wow_sale_pct": -0.11,
     "wow_jeonse_pct": 0.08,
     "m1_sale_pct": -0.29,
-    "y1_sale_pct": -4.0,
+    "y1_sale_pct": -3.98,
     "dd_2y_pct": -6.48,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -1474,7 +1474,7 @@
     "top_dong": "대화동·일산동",
     "top_complex": "킨텍스 꿈에그린",
     "m1_jeonse_pct": 0.33,
-    "y1_jeonse_pct": 1.75,
+    "y1_jeonse_pct": 1.76,
     "highways": [
       "자유로"
     ],
@@ -1692,8 +1692,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6804,126.7284,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 일산서구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4119000000": {
     "kb_code": "4119000000",
@@ -1719,7 +1719,7 @@
     "wow_sale_pct": 0.15,
     "wow_jeonse_pct": 0.06,
     "m1_sale_pct": 0.62,
-    "y1_sale_pct": 6.71,
+    "y1_sale_pct": 6.68,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1743,7 +1743,7 @@
     "top_dong": "중동·상동",
     "top_complex": "힐스테이트 중동",
     "m1_jeonse_pct": 0.3,
-    "y1_jeonse_pct": 5.29,
+    "y1_jeonse_pct": 5.31,
     "highways": [
       "수도권제1순환고속도로",
       "경인고속도로"
@@ -1965,8 +1965,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5044,126.7887,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=부천시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4165000000": {
     "kb_code": "4165000000",
@@ -1991,7 +1991,7 @@
     "wow_sale_pct": 0.0,
     "wow_jeonse_pct": 0.09,
     "m1_sale_pct": -0.06,
-    "y1_sale_pct": 0.8,
+    "y1_sale_pct": 0.77,
     "dd_2y_pct": -2.44,
     "signal_score": 3,
     "signal_label": "회복·실수요",
@@ -2215,7 +2215,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9699,127.2506,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=포천시+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

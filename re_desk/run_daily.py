@@ -17,7 +17,7 @@ from typing import Any
 from re_desk.catalog import REGION_CATALOG, REGULATION_POLICY_META
 from re_desk.collector import fetch_kb_monthly_avg_prices, fetch_kb_weekly_index, fetch_korean_rates
 from re_desk.config import COMICS_DIR, GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, POLICY_RULES, ensure_dirs
-from re_desk.db import connect, detail_bucket, pipeline_lock, promote_release
+from re_desk.db import allocate_run_id, atomic_write_json, connect, detail_bucket, pipeline_lock, promote_release, sha256_file
 from re_desk.news_youtube import (
     build_default_stories,
     fetch_re_news,
@@ -184,14 +184,31 @@ def _compute_signal(
 
 
 def _load_curated_briefing(as_of_date: str) -> dict[str, Any] | None:
+    """R2-P1-10 (R3): 큐레이션 JSON의 내부 기준일과 comic 날짜가 모두 as_of_date와 일치할 때만 채택."""
     p = COMICS_DIR / as_of_date / f"briefing_{as_of_date}.json"
     if not p.is_file():
         return None
     try:
         d = json.loads(p.read_text(encoding="utf-8-sig"))
-        return d if isinstance(d, dict) else None
     except Exception:
         return None
+    if not isinstance(d, dict):
+        return None
+    inner_dt = str(d.get("as_of_date") or "").strip()
+    if inner_dt and inner_dt != as_of_date:
+        return None
+    comic = d.get("comic")
+    if isinstance(comic, dict):
+        for k in ("date", "episode_date"):
+            v = str(comic.get(k) or "").strip()
+            if v and v != as_of_date:
+                return None
+        simg = str(comic.get("sheet_image") or "").strip()
+        if "/re/comics/" in simg:
+            parts = simg.split("/re/comics/", 1)[1].split("/")
+            if parts and parts[0] != as_of_date:
+                return None
+    return d
 
 
 def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
@@ -214,24 +231,40 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
     kb_g_jnse = fetch_kb_weekly_index("4100000000", "02")
     kb_avg = fetch_kb_monthly_avg_prices()
 
-    # R2-P0-03: KB 주간 실측 엄격 검증 (오류·불가능 날짜·매매/전세 기준일 불일치·0 이하 지수·결측 지역 승격 차단!)
+    # R2-P0-03 (R3): 전체 기간 날짜축 일치·미래일 차단·0 초과 지수·월간 양수/기준월 검증!
     for label, ds in (("서울매매", kb_s_sale), ("서울전세", kb_s_jnse), ("경기매매", kb_g_sale), ("경기전세", kb_g_jnse)):
         if ds.get("error"):
             raise RuntimeError(f"KB {label} 파싱 실패({ds.get('error')}) — 승격 중단")
 
-    dates_s_sale = [_fmt_kb_date(d) for d in (kb_s_sale.get("dates_52w") or [])]
-    dates_s_jnse = [_fmt_kb_date(d) for d in (kb_s_jnse.get("dates_52w") or [])]
-    dates_g_sale = [_fmt_kb_date(d) for d in (kb_g_sale.get("dates_52w") or [])]
-    dates_g_jnse = [_fmt_kb_date(d) for d in (kb_g_jnse.get("dates_52w") or [])]
-    if not dates_s_sale or not all(dates_s_sale) or not (dates_s_sale == dates_s_jnse == dates_g_sale == dates_g_jnse):
+    def _full_dates(ds: dict[str, Any]) -> list[str]:
+        raw = ds.get("dates_all") if ds.get("dates_all") is not None else (ds.get("dates_52w") or [])
+        return [_fmt_kb_date(d) for d in raw]
+
+    all_s_sale = _full_dates(kb_s_sale)
+    all_s_jnse = _full_dates(kb_s_jnse)
+    all_g_sale = _full_dates(kb_g_sale)
+    all_g_jnse = _full_dates(kb_g_jnse)
+    if not all_s_sale or not all(all_s_sale) or not (all_s_sale == all_s_jnse == all_g_sale == all_g_jnse):
         raise RuntimeError(
-            f"KB 주간 매매·전세 날짜배열 불일치/유효성 오류 (서울매매={dates_s_sale[-1:]!r} 서울전세={dates_s_jnse[-1:]!r} 경기매매={dates_g_sale[-1:]!r} 경기전세={dates_g_jnse[-1:]!r}) — 승격 중단"
+            f"KB 주간 전체 날짜배열 불일치/유효성 오류 (서울매매={len(all_s_sale)}/{all_s_sale[-1:]!r} "
+            f"서울전세={len(all_s_jnse)}/{all_s_jnse[-1:]!r} 경기매매={len(all_g_sale)}/{all_g_sale[-1:]!r} "
+            f"경기전세={len(all_g_jnse)}/{all_g_jnse[-1:]!r}) — 승격 중단"
         )
-    kb_week_date = dates_s_sale[-1]
+    kb_week_date = all_s_sale[-1]
+    if kb_week_date > as_of_date:
+        raise RuntimeError(f"KB 주간 기준일이 미래 날짜({kb_week_date} > {as_of_date}) — 승격 중단")
+
+    if kb_avg.get("error"):
+        raise RuntimeError(f"KB 월간 평균가 파싱 실패({kb_avg.get('error')}) — 승격 중단")
     kb_sale_month = _fmt_kb_date(kb_avg.get("sale_month") or "")
     kb_jeonse_month = _fmt_kb_date(kb_avg.get("jeonse_month") or "")
+    today_ym = as_of_date[:7]
+    if not kb_sale_month or kb_sale_month > today_ym:
+        raise RuntimeError(f"KB 월간 매매 기준월 오류({kb_avg.get('sale_month')!r} / max {today_ym}) — 승격 중단")
+    if kb_avg.get("jeonse_month") and (not kb_jeonse_month or kb_jeonse_month > today_ym):
+        raise RuntimeError(f"KB 월간 전세 기준월 오류({kb_avg.get('jeonse_month')!r} / max {today_ym}) — 승격 중단")
     kb_month_date = kb_sale_month or kb_jeonse_month
-    dates_52w = dates_s_sale
+    dates_52w = all_s_sale[-52:]
 
     sale_map = {**kb_s_sale.get("by_code", {}), **kb_g_sale.get("by_code", {})}
     jnse_map = {**kb_s_jnse.get("by_code", {}), **kb_g_jnse.get("by_code", {})}
@@ -250,8 +283,16 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         raise RuntimeError(
             f"KB 주간 매매·전세 지수 필수 데이터 누락/0이하/기준일 불일치({len(missing_kb)}개 지역, 예: {missing_kb[:5]}) — 승격 중단"
         )
-    if not (kb_avg.get("sale") or {}).get("서울") or not (kb_avg.get("sale") or {}).get("경기"):
-        raise RuntimeError("KB 월간 평균 매매가(서울/경기) 누락 — 승격 중단")
+    sale_avg_map = kb_avg.get("sale") or {}
+    jnse_avg_map = kb_avg.get("jeonse") or {}
+    for req_name in ("서울", "경기", "강남11개구", "강북14개구"):
+        entry = sale_avg_map.get(req_name)
+        if not isinstance(entry, dict) or not _valid_idx(entry.get("eok")):
+            raise RuntimeError(f"KB 월간 평균 매매가({req_name}) 누락 또는 0 이하 — 승격 중단")
+    for opt_name in ("서울", "경기"):
+        j_entry = jnse_avg_map.get(opt_name)
+        if isinstance(j_entry, dict) and j_entry.get("eok") is not None and not _valid_idx(j_entry.get("eok")):
+            raise RuntimeError(f"KB 월간 평균 전세가({opt_name}) 0 이하 비정상 — 승격 중단")
 
     logger.info("[re_desk] 2/5 네이버금융 국고채 금리 및 2026-12 대출 규정 수집...")
     rates = fetch_korean_rates()
@@ -464,15 +505,18 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
         {"id": "COFIX", "name": "신규 COFIX", "close": rates["cofix_new"], "change_pct": rates["cofix_new_chg_pp"], "chg_unit": "%p", "unit": "%", "source": f"은행연합회({rates['cofix_month']})", "observed_at": rates["cofix_month"], "session": "월간"},
     ]
 
-    # DB 기록 (status='running' 으로 먼저 기록하고 promote_release 성공 후에만 'done' 처리!)
+    # DB 기록 (빈 DB 복구 시에도 최신 run_id+1 자동 할당; 이후 모든 단계 예외 시 status='failed' 보장!)
     conn = connect()
     try:
-        cur = conn.execute(
-            "INSERT INTO re_runs (as_of_date, kb_week_date, kb_month_date, region_count, inbox_used, status, created_at) "
-            "VALUES (?, ?, ?, ?, ?, 'running', ?)",
-            (as_of_date, kb_week_date, kb_month_date, len(regions_index), 1 if inbox_data else 0, generated_at),
+        run_id = allocate_run_id(
+            conn,
+            as_of_date=as_of_date,
+            kb_week_date=kb_week_date,
+            kb_month_date=kb_month_date,
+            region_count=len(regions_index),
+            inbox_used=1 if inbox_data else 0,
+            created_at=generated_at,
         )
-        run_id = int(cur.lastrowid)
         for r in regions_index:
             conn.execute(
                 "INSERT INTO re_regions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -493,107 +537,154 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
     finally:
         conn.close()
 
-    release_tag = f"re_run_{run_id:04d}_{as_of_date.replace('-', '')}"
+    def _mark_run_failed() -> None:
+        conn_f = connect()
+        try:
+            conn_f.execute("UPDATE re_runs SET status='failed' WHERE run_id=?", (run_id,))
+            conn_f.commit()
+        finally:
+            conn_f.close()
 
-    # 경기 상승 상위만 분리 전달 (P1-11 서울 관악구 혼입 차단, None 안전 정렬)
-    top_gainers_gg = sorted(gg_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8]
-    curated = _load_curated_briefing(as_of_date)
-    stories = build_default_stories(as_of_date, rates, macro_summary, top_gainers_gg, inbox_data, news_items)
+    try:
+        release_tag = f"re_run_{run_id:04d}_{as_of_date.replace('-', '')}"
 
-    comic_meta = (curated or {}).get("comic") or {
-        "date": as_of_date,
-        "episode_date": as_of_date,
-        "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
-        "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
-        "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
-        "panels": [],
-    }
+        # 경기 상승 상위만 분리 전달 (P1-11 서울 관악구 혼입 차단, None 안전 정렬)
+        top_gainers_gg = sorted(gg_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8]
+        curated = _load_curated_briefing(as_of_date)
+        stories = build_default_stories(as_of_date, rates, macro_summary, top_gainers_gg, inbox_data, news_items)
 
-    briefing = {
-        "as_of_date": as_of_date,
-        "generated_at": generated_at,
-        "headline": f"서울 평균 {macro_summary['seoul_avg_sale_eok']:.2f}억 · 국고채 5년 {rates['kr5y']:.2f}% — 수도권 입지·금리·규제 브리핑",
-        "summary_3lines": [
-            f"KB 월간({kb_sale_month}) 아파트 평균 매매가 서울 {macro_summary['seoul_avg_sale_eok']:.2f}억({macro_summary['seoul_avg_sale_mom']:+.2f}%) · 경기 {macro_summary['gg_avg_sale_eok']:.2f}억({macro_summary['gg_avg_sale_mom']:+.2f}%).",
-            f"KB 주간({kb_week_date}) 서울 25구 중 {macro_summary['seoul_rising_count']}곳, 경기 42시·구 중 {macro_summary['gg_rising_count']}곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
-            f"기준금리 {rates['bok_base_rate']:.2f}% · 신규 COFIX {rates['cofix_new']:.2f}% · 수도권 스트레스 DSR {POLICY_RULES['stress_dsr_capital_pp']:.2f}%p 및 시가별 6·4·2억 한도 적용 중.",
-        ],
-        "stories": stories,
-        "comic": comic_meta,
-        "news": news_items,
-        "youtube": yt_videos,
-        "kei_inbox": inbox_data,
-    }
+        comic_meta = (curated or {}).get("comic") or {
+            "date": as_of_date,
+            "episode_date": as_of_date,
+            "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
+            "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
+            "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
+            "panels": [],
+        }
 
-    # P1-15: 승격 전 독립 PII 누출 검사
-    leaks = find_pii_leaks(briefing)
-    if leaks:
-        raise RuntimeError(f"공개 브리핑 PII/로컬경로 검출로 승격 중단: {leaks[:5]}")
+        def _fmt_mom(v: Any) -> str:
+            return f"({float(v):+.2f}%)" if isinstance(v, (int, float)) else ""
 
-    zone_map: dict[str, list[dict[str, Any]]] = {}
-    for r in regions_index:
-        zone_map.setdefault(r["zone"], []).append(r)
-    zone_summary = []
-    for zname, rows in zone_map.items():
-        valid_wows = [x["wow_sale_pct"] for x in rows if x["wow_sale_pct"] is not None]
-        avg_wow = round(sum(valid_wows) / len(valid_wows), 2) if valid_wows else 0.0
-        avg_sale = round(sum(x["sale_eok"] for x in rows) / len(rows), 2)
-        avg_jr = round(sum(x["jeonse_ratio"] for x in rows) / len(rows), 1)
-        lead = max(rows, key=lambda x: x["wow_sale_pct"] if x["wow_sale_pct"] is not None else -999.0)
-        zone_summary.append({
-            "zone": zname,
-            "sido": rows[0]["sido"],
-            "count": len(rows),
-            "avg_wow_pct": avg_wow,
-            "avg_sale_eok": avg_sale,
-            "avg_jeonse_ratio": avg_jr,
-            "leader_name": lead["name"],
-            "leader_kb_code": lead["kb_code"],
-            "leader_wow_pct": lead["wow_sale_pct"] if lead["wow_sale_pct"] is not None else 0.0,
-        })
-    zone_summary.sort(key=lambda z: z["avg_wow_pct"], reverse=True)
+        briefing = {
+            "as_of_date": as_of_date,
+            "generated_at": generated_at,
+            "headline": f"서울 평균 {macro_summary['seoul_avg_sale_eok']:.2f}억 · 국고채 5년 {rates['kr5y']:.2f}% — 수도권 입지·금리·규제 브리핑",
+            "summary_3lines": [
+                f"KB 월간({kb_sale_month}) 아파트 평균 매매가 서울 {macro_summary['seoul_avg_sale_eok']:.2f}억{_fmt_mom(macro_summary.get('seoul_avg_sale_mom'))} · 경기 {macro_summary['gg_avg_sale_eok']:.2f}억{_fmt_mom(macro_summary.get('gg_avg_sale_mom'))}.",
+                f"KB 주간({kb_week_date}) 서울 25구 중 {macro_summary['seoul_rising_count']}곳, 경기 42시·구 중 {macro_summary['gg_rising_count']}곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
+                f"기준금리 {rates['bok_base_rate']:.2f}% · 신규 COFIX {rates['cofix_new']:.2f}% · 수도권 스트레스 DSR {POLICY_RULES['stress_dsr_capital_pp']:.2f}%p 및 시가별 6·4·2억 한도 적용 중.",
+            ],
+            "stories": stories,
+            "comic": comic_meta,
+            "news": news_items,
+            "youtube": yt_videos,
+            "kei_inbox": inbox_data,
+        }
 
-    snapshot = {
-        "meta": {
+        # P1-15: 승격 전 독립 PII 누출 검사
+        leaks = find_pii_leaks(briefing)
+        if leaks:
+            raise RuntimeError(f"공개 브리핑 PII/로컬경로 검출로 승격 중단: {leaks[:5]}")
+
+        zone_map: dict[str, list[dict[str, Any]]] = {}
+        for r in regions_index:
+            zone_map.setdefault(r["zone"], []).append(r)
+        zone_summary = []
+        for zname, rows in zone_map.items():
+            valid_wows = [x["wow_sale_pct"] for x in rows if x["wow_sale_pct"] is not None]
+            # R2-P0-03 (R3): 전 지역 주간 변동률이 결측이면 0.00%로 위장하지 않고 None 보존!
+            avg_wow: float | None = round(sum(valid_wows) / len(valid_wows), 2) if valid_wows else None
+            avg_sale = round(sum(x["sale_eok"] for x in rows) / len(rows), 2)
+            avg_jr = round(sum(x["jeonse_ratio"] for x in rows) / len(rows), 1)
+            lead = max(rows, key=lambda x: x["wow_sale_pct"] if x["wow_sale_pct"] is not None else -999.0)
+            zone_summary.append({
+                "zone": zname,
+                "sido": rows[0]["sido"],
+                "count": len(rows),
+                "avg_wow_pct": avg_wow,
+                "avg_sale_eok": avg_sale,
+                "avg_jeonse_ratio": avg_jr,
+                "leader_name": lead["name"],
+                "leader_kb_code": lead["kb_code"],
+                "leader_wow_pct": lead["wow_sale_pct"],
+            })
+        zone_summary.sort(key=lambda z: z["avg_wow_pct"] if z["avg_wow_pct"] is not None else -999.0, reverse=True)
+
+        snapshot = {
+            "meta": {
+                "run_id": run_id,
+                "as_of_date": as_of_date,
+                "kb_week_date": kb_week_date,
+                "kb_month_date": kb_month_date,
+                "release_tag": release_tag,
+                "generated_at": generated_at,
+                "region_count": len(regions_index),
+                "seoul_count": len(seoul_rows),
+                "gg_count": len(gg_rows),
+                "dong_count": sum(r["dong_count"] for r in regions_index),
+                "complex_count": sum(r["complex_count"] for r in regions_index),
+                "inbox_active": bool(inbox_data),
+                "regulation_policy": REGULATION_POLICY_META,
+                "policy_rules_version": POLICY_RULES["version"],
+            },
+            "macro_indices": macro_indices,
+            "macro": macro_summary,
+            "rates": rates,
+            "zone_summary": zone_summary,
+            "top_gainers_seoul": sorted(seoul_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8],
+            "top_gainers_gg": top_gainers_gg,
+            "top_jeonse_ratio": sorted(regions_index, key=lambda r: r["jeonse_ratio"], reverse=True)[:8],
+            "top_pullback": sorted(regions_index, key=lambda r: r["dd_2y_pct"] if r["dd_2y_pct"] is not None else 0.0)[:8],
+        }
+
+        regions_payload = {
             "run_id": run_id,
+            "release_tag": release_tag,
             "as_of_date": as_of_date,
             "kb_week_date": kb_week_date,
-            "kb_month_date": kb_month_date,
-            "release_tag": release_tag,
-            "generated_at": generated_at,
-            "region_count": len(regions_index),
-            "seoul_count": len(seoul_rows),
-            "gg_count": len(gg_rows),
-            "dong_count": sum(r["dong_count"] for r in regions_index),
-            "complex_count": sum(r["complex_count"] for r in regions_index),
-            "inbox_active": bool(inbox_data),
-            "regulation_policy": REGULATION_POLICY_META,
-            "policy_rules_version": POLICY_RULES["version"],
-        },
-        "macro_indices": macro_indices,
-        "macro": macro_summary,
-        "rates": rates,
-        "zone_summary": zone_summary,
-        "top_gainers_seoul": sorted(seoul_rows, key=lambda r: r["wow_sale_pct"] if r["wow_sale_pct"] is not None else -999.0, reverse=True)[:8],
-        "top_gainers_gg": top_gainers_gg,
-        "top_jeonse_ratio": sorted(regions_index, key=lambda r: r["jeonse_ratio"], reverse=True)[:8],
-        "top_pullback": sorted(regions_index, key=lambda r: r["dd_2y_pct"] if r["dd_2y_pct"] is not None else 0.0)[:8],
-    }
+            "count": len(regions_index),
+            "items": regions_index,
+            "search_entries": search_entries,
+        }
 
-    regions_payload = {
-        "run_id": run_id,
-        "release_tag": release_tag,
-        "as_of_date": as_of_date,
-        "kb_week_date": kb_week_date,
-        "count": len(regions_index),
-        "items": regions_index,
-        "search_entries": search_entries,
-    }
+        from webapp.re_content import verify_release_logical_integrity
 
-    from webapp.re_content import verify_release_logical_integrity
+        # R2-P1-03 & R2-P1-04 (R3): 날짜별 브리핑·ready 동기화를 promote_release 내부 트랜잭션 훅으로 실행
+        # (어느 한 파일이라도 실패 시 브리핑/ready/latest/포인터 전부 직전 세대로 일괄 롤백!)
+        def _sync_day_archive_and_ready(_manifest: dict[str, Any]) -> None:
+            day_dir = COMICS_DIR / as_of_date
+            sheet_p = day_dir / "sheet.jpg"
+            if not sheet_p.is_file():
+                return
+            day_brief_p = day_dir / f"briefing_{as_of_date}.json"
+            ready_path = day_dir / "ready_for_codex.json"
+            prev_brief_bytes = day_brief_p.read_bytes() if day_brief_p.is_file() else None
+            prev_ready_bytes = ready_path.read_bytes() if ready_path.is_file() else None
+            try:
+                b_hash = atomic_write_json(day_brief_p, briefing)
+                if ready_path.is_file():
+                    ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
+                    if not isinstance(ready_obj, dict):
+                        raise RuntimeError("ready_for_codex.json 구조가 dict가 아닙니다")
+                    ready_obj["run_id"] = run_id
+                    ready_obj["release_tag"] = release_tag
+                    ready_obj["briefing_sha256"] = b_hash
+                    ready_obj["comic_sha256"] = sha256_file(sheet_p)
+                    ready_obj["updated_at"] = generated_at
+                    atomic_write_json(ready_path, ready_obj)
+            except Exception:
+                # 부분 기록된 날짜별 브리핑·ready 원복 후 예외 재전파 -> promote_release가 latest/포인터도 동시 롤백!
+                for fp, prev_b in ((day_brief_p, prev_brief_bytes), (ready_path, prev_ready_bytes)):
+                    try:
+                        if prev_b is not None:
+                            fp.write_bytes(prev_b)
+                        elif fp.is_file():
+                            fp.unlink()
+                    except OSError:
+                        pass
+                raise
 
-    logger.info("[re_desk] 5/5 불변 릴리스 승격 (run_id=%d, %d개 구·시)...", run_id, len(regions_index))
-    try:
+        logger.info("[re_desk] 5/5 불변 릴리스 승격 (run_id=%d, %d개 구·시)...", run_id, len(regions_index))
         manifest = promote_release(
             run_id=run_id,
             as_of_date=as_of_date,
@@ -603,36 +694,13 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
             region_details=region_details,
             briefing=briefing,
             validator=lambda d: verify_release_logical_integrity(d, check_pointer=False),
+            post_promote_sync=_sync_day_archive_and_ready,
         )
     except Exception:
-        conn2 = connect()
-        try:
-            conn2.execute("UPDATE re_runs SET status='failed' WHERE run_id=?", (run_id,))
-            conn2.commit()
-        finally:
-            conn2.close()
+        _mark_run_failed()
         raise
 
-    # R2-P1-03 & R2-P1-04: 승격 성공 후에만 날짜별 브리핑 및 ready_for_codex.json 해시 원자적 동기화!
-    day_dir = COMICS_DIR / as_of_date
-    if (day_dir / "sheet.jpg").is_file():
-        from re_desk.db import atomic_write_json, sha256_file
-        b_hash = atomic_write_json(day_dir / f"briefing_{as_of_date}.json", briefing)
-        ready_path = day_dir / "ready_for_codex.json"
-        if ready_path.is_file():
-            try:
-                ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
-                if isinstance(ready_obj, dict):
-                    ready_obj["run_id"] = run_id
-                    ready_obj["release_tag"] = release_tag
-                    ready_obj["briefing_sha256"] = b_hash
-                    ready_obj["comic_sha256"] = sha256_file(day_dir / "sheet.jpg")
-                    ready_obj["updated_at"] = generated_at
-                    atomic_write_json(ready_path, ready_obj)
-            except Exception as exc:
-                logger.warning("ready_for_codex.json 해시 갱신 실패(무시): %s", exc)
-
-    # P1-14: 승격 성공 후에만 DB status='done' 확정!
+    # P1-14: 승격·날짜별 브리핑·ready 전부 성공 후에만 DB status='done' 확정!
     conn3 = connect()
     try:
         conn3.execute("UPDATE re_runs SET status='done' WHERE run_id=?", (run_id,))

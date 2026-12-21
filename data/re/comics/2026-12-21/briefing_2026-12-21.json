@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-21",
-  "generated_at": "2026-12-21 16:35:57",
+  "generated_at": "2026-12-21 18:16:20",
   "headline": "서울 평균 16.42억 · 국고채 5년 3.60% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-11) 아파트 평균 매매가 서울 16.42억(+0.40%) · 경기 6.46억(+1.34%).",
@@ -81,8 +81,8 @@
       ],
       "bull_vs_bear": "강세론: 입주 물량 감소와 직주근접 선호가 서울 역세권 하단을 지지 / 신중론: 규제지역 LTV 40%·DSR 3.0%p 이중 장벽으로 추격 매수 제한",
       "beginner_tip": "구 평균 추정가만 보지 말고, 상세 패널에서 동별 대표 단지의 실제 참고가격과 본인 예산의 차이를 꼭 대조하세요.",
-      "source_url": "https://www.mk.co.kr/news/economy/12239072",
-      "source_name": "매일경제 부동산"
+      "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794486",
+      "source_name": "국토교통부 규제지역 발표"
     },
     {
       "id": "story-gg-semicon-gtx",
@@ -119,8 +119,8 @@
       ],
       "bull_vs_bear": "강세론: 반도체 일자리·GTX-A 개통이 남부 핵심지 전세·매매를 동시 견인 / 신중론: 경기 15개 규제지역 확대 여파 및 일부 지역 공급 부담",
       "beginner_tip": "지도에서 '지하철 ON → 신분당선·GTX-A·수인분당선'을 켜고 규제/비규제 배지를 함께 비교해 보세요.",
-      "source_url": "https://data.kbland.kr/",
-      "source_name": "KB부동산 데이터허브 주간 시계열"
+      "source_url": "https://www.mk.co.kr/news/realestate/12239431",
+      "source_name": "매일경제 부동산"
     },
     {
       "id": "story-jeonse-squeeze",
@@ -134,7 +134,7 @@
         },
         {
           "step": "전개",
-          "text": "KB 세대수가중 공식 서울 전세가율은 약 50.4%(2026-11 기준)이며, 단순 평균비율(44.8%)과 산식 차이를 구분해 읽어야 합니다."
+          "text": "KB 세대수가중 공식 서울 전세가율은 약 50.4%(2026-11 기준)이며, 평균가격 단순비율(44.8%)과 산식 차이를 구분해 읽어야 합니다."
         },
         {
           "step": "관전 포인트",
@@ -216,6 +216,70 @@
   },
   "news": [
     {
+      "title": "내년 1기 신도시 10만가구 재건축 길 열린다",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239590",
+      "published": "Mon, 21 Dec 2026 17:43:59",
+      "summary": "정부가 내년 1기 신도시 특별정비구역 지정 가능 물량을 당초 계획의 4.4배인 10만가구 수준으로 확대한다. 선도지구에 이어 본격적인 재건축 절차에 돌입할 수 있는 단지가 대폭 늘..",
+      "origin": "rss"
+    },
+    {
+      "title": "빠르면 내년 5월 GTX-A 전구간 뚫린다",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239544",
+      "published": "Mon, 21 Dec 2026 17:36:31",
+      "summary": "철근 누락 사태로 개통이 지연된 수도권광역급행철도(GTX)-A 노선 서울역~수서 구간이 내년 5~6월에 연결될 전망이다. 정부는 삼성역 기둥을 철거하는 대신 보강해 열차를 무정차 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "서장훈, 450억 양재역 빌딩 이어 홍대 건물도 200억에 내놨다",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239483",
+      "published": "Mon, 21 Dec 2026 17:21:43",
+      "summary": "농구선수 출신 방송인 서장훈(52)이 서울 양재역 인근 빌딩에 이어 홍대 상권의 건물도 매각한다. 21일 한국경제TV에 따르면 서장훈은 서울 마포구 서교동에 있는 KJ빌딩을 200..",
+      "origin": "rss"
+    },
+    {
+      "title": "대우건설, 올 정비사업 누적 수주 8조원 돌파…창사 이래 최대",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239431",
+      "published": "Mon, 21 Dec 2026 16:40:10",
+      "summary": "대우건설은 경기 군포시 수도권광역급행철도(GTX) 금정역 역세권1구역 재개발사업 시공사로 선정돼 올해 도시정비사업 누적 수주액 8조원을 돌파했다고 21일 밝혔다. 금정역 역세권1구..",
+      "origin": "rss"
+    },
+    {
+      "title": "1년 밀린 GTX-A 전 구간 개통…내년 5~6월 삼성역 ‘무정차 통과’",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/society/12239426",
+      "published": "Mon, 21 Dec 2026 16:37:44",
+      "summary": "수도권광역급행철도(GTX)-A 노선이 내년 5∼6월쯤 삼성역을 무정차 통과하는 방식으로 전 구간 연결된다. 정부는 철근이 누락된 삼성역 기둥 80개를 철거 후 재시공하는 대신 보강..",
+      "origin": "rss"
+    },
+    {
+      "title": "방배 아크로도 '미리내집'으로 … 신혼부부 반값 입주",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239419",
+      "published": "Mon, 21 Dec 2026 16:35:50",
+      "summary": "서울시가 강서구 마곡동과 서초구 방배동 등 87개 아파트 단지에서 신혼부부를 위한 장기전세주택 '미리내집' 823가구를 공급한다. 2024년 첫선을 보인 이후 역대 최대 규모다. ..",
+      "origin": "rss"
+    },
+    {
+      "title": "GS건설 올 재건축 수주 11조 돌파",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239420",
+      "published": "Mon, 21 Dec 2026 16:35:50",
+      "summary": "GS건설이 올해 도시정비사업에서 11조원이 넘는 시공권을 확보하면서 창사 이래 최대 수주 실적을 달성했다. 2015년 세운 종전 기록 8조810억원을 11년 만에 넘었다. GS건설..",
+      "origin": "rss"
+    },
+    {
+      "title": "새해 첫달부터 입주 반토막 … 서울아파트는 465가구뿐",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239418",
+      "published": "Mon, 21 Dec 2026 16:35:49",
+      "summary": "내년 1월 전국 아파트 입주 물량이 1만가구 남짓으로 올해 1월의 절반에도 못 미칠 전망이다. 서울은 3개 단지, 465가구만 입주한다. 부동산 플랫폼 직방은 내년 1월 전국 아파..",
+      "origin": "rss"
+    },
+    {
       "title": "“영끌족 비명, 이제 시작일 뿐”…경매 넘어간 서울 집 두 달 새 57% 폭증",
       "source": "매일경제 부동산",
       "url": "https://www.mk.co.kr/news/realestate/12239415",
@@ -272,19 +336,19 @@
       "origin": "rss"
     },
     {
-      "title": "주택연금 들자 월수입 187만→263만원…41% 껑충",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12239172",
-      "published": "Mon, 21 Dec 2026 14:00:00",
-      "summary": "월수입 76만원 늘어…여가비 쑥 집주인 38% “주택연금 가입할 것” 자녀 76% “부모 가입 긍정적”주택연금에 가입한 고령층의 월평균 수입이 가입 전보다 40% 넘게 늘어난 것으..",
-      "origin": "rss"
-    },
-    {
       "title": "자녀에 매번 아쉬운 소리 하느니…주택연금 들고 월263만원씩 받는다",
       "source": "매일경제 부동산",
       "url": "https://www.mk.co.kr/news/economy/12239173",
       "published": "Mon, 21 Dec 2026 14:00:00",
       "summary": "주금공, 주택연금 수요 실태조사 가입후 월수입 187만→263만원 주택연금 비중, 절반가량 차지해 이유 1순위는 노후생활자금재원주택연금에 가입자들의 월평균 수입이 가입 전 187만..",
+      "origin": "rss"
+    },
+    {
+      "title": "주택연금 들자 월수입 187만→263만원…41% 껑충",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/economy/12239172",
+      "published": "Mon, 21 Dec 2026 14:00:00",
+      "summary": "월수입 76만원 늘어…여가비 쑥 집주인 38% “주택연금 가입할 것” 자녀 76% “부모 가입 긍정적”주택연금에 가입한 고령층의 월평균 수입이 가입 전보다 40% 넘게 늘어난 것으..",
       "origin": "rss"
     },
     {
@@ -342,73 +406,18 @@
       "published": "Mon, 21 Dec 2026 10:56:40",
       "summary": "서울 아파트 매매가격이 하락세로 돌아서는 등 수도권 주택 매매시장이 숨 고르기에 들어간 가운데 임대차시장은 정반대의 흐름을 보이고 있다. 특히 전세 매물이 연초 수준을 회복한 서울..",
       "origin": "rss"
-    },
-    {
-      "title": "“공공·민간 통계 모두 꺾였다”…강남부터 떨어진 서울 집값, 내년까지 이어질까",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12239072",
-      "published": "Mon, 21 Dec 2026 10:49:24",
-      "summary": "강남권 중심으로 낙폭 확대 송파구 최대 0.76% 떨어져 대출 규제·세제개편에 따른 매수심리 위축 등 원인 지목 “내년 초까지 조정 이어질 듯”서울 강남권을 중심으로 낙폭이 확대..",
-      "origin": "rss"
-    },
-    {
-      "title": "“서울 입주 465가구뿐” 내년 1월 아파트 입주 ‘반토막’…전세 대란 우려",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239019",
-      "published": "Mon, 21 Dec 2026 09:58:05",
-      "summary": "새해 첫 달 전국 아파트 입주물량이 1만가구 수준으로 급감할 전망이다. 21일 부동산 플랫폼 직방에 따르면 내년 1월 전국 아파트 입주물량은 19개 단지, 총 1만426가구로 집계..",
-      "origin": "rss"
-    },
-    {
-      "title": "영등포구 현대6차 50.55㎡ 10억원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238979",
-      "published": "Mon, 21 Dec 2026 09:15:29",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 영등포구 문래동6가 현대6차 전용 50.55㎡가 10억원(10층)에 거래되며 동일 단지·동일 전용..",
-      "origin": "rss"
-    },
-    {
-      "title": "도봉구 쌍문동 삼익세라믹 42.93㎡, 최근 3년 신고가 3억 8500만원 거래 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238974",
-      "published": "Mon, 21 Dec 2026 09:15:28",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 쌍문동 삼익세라믹 전용 42.93㎡가 3억 8,500만 원에 거래되며 최근 3년 신고가를 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "도봉구 창동 신창 49.77㎡ 4억 2천만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238975",
-      "published": "Mon, 21 Dec 2026 09:15:28",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 창동 신창 아파트 전용 49.77㎡ 거래가 4억 2천만원에 계약됐다. 항목 내용 항목 내용..",
-      "origin": "rss"
-    },
-    {
-      "title": "노원구 중계무지개 49.54㎡, 7억 4천만원 `최근 3년 신고가` [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238976",
-      "published": "Mon, 21 Dec 2026 09:15:28",
-      "summary": "MAI 부동산 서울 노원구 중계동 중계무지개아파트에서 전용 49.54㎡가 7억 4,000만 원에 거래되며 최근 3년 내 신고가를 기록했다. 항목 내용 항목 내용 준공 1991년 1..",
-      "origin": "rss"
-    },
-    {
-      "title": "노원구 하계동 학여울청구 59.4㎡ 8억 4300만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238977",
-      "published": "Mon, 21 Dec 2026 09:15:28",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 노원구 하계동 학여울청구 전용 59.4㎡ 거래가 8억 4,300만 원을 기록하며 동일 단지·동일 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "구로구 삼성래미안 56㎡ 9억 5천만원 거래… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238978",
-      "published": "Mon, 21 Dec 2026 09:15:28",
-      "summary": "MAI 부동산 2026년 12월 19일 국토교통부 실거래가 시스템에 신규 등록된 서울 구로구 구로동 삼성래미안 전용 56.036㎡가 9억 5천만원에 거래되며 동일 면적 기준 최근 ..",
-      "origin": "rss"
     }
   ],
   "youtube": [
+    {
+      "channel": "땅집고",
+      "focus": "조선일보 현장·임장",
+      "title": "\"청약 0.5대 1에 지하철·학교도 없다\" 3기 신도시 1등으로 짓고도 외면받는 계양ㅣ추PD가간다",
+      "video_id": "awp2CRGHRwM",
+      "url": "https://www.youtube.com/watch?v=awp2CRGHRwM",
+      "thumbnail": "https://i.ytimg.com/vi/awp2CRGHRwM/hqdefault.jpg",
+      "published": "2026-12-21"
+    },
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
@@ -437,31 +446,76 @@
       "published": "2026-12-20"
     },
     {
-      "channel": "땅집고",
-      "focus": "조선일보 현장·임장",
-      "title": "성남 8호선 초역세권 '한신더휴 아르크엘' 분양 #shorts",
-      "video_id": "YLyOAoM10fY",
-      "url": "https://www.youtube.com/watch?v=YLyOAoM10fY",
-      "thumbnail": "https://i.ytimg.com/vi/YLyOAoM10fY/hqdefault.jpg",
-      "published": "2026-12-17"
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "\"서울 전역 아파트에서 이미 급매 나오기 시작했다\" 결국 확정된 세제개편, 2027년 서울아파트 급매 늘어날까? (구해줘월부 기사)",
+      "video_id": "QY8_PnXw1Jw",
+      "url": "https://www.youtube.com/watch?v=QY8_PnXw1Jw",
+      "thumbnail": "https://i.ytimg.com/vi/QY8_PnXw1Jw/hqdefault.jpg",
+      "published": "2026-12-20"
+    },
+    {
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "집 살 때 집값만 보면 안 되는 이유",
+      "video_id": "dVHtAHB2qlA",
+      "url": "https://www.youtube.com/watch?v=dVHtAHB2qlA",
+      "thumbnail": "https://i.ytimg.com/vi/dVHtAHB2qlA/hqdefault.jpg",
+      "published": "2026-12-20"
     },
     {
       "channel": "땅집고",
       "focus": "조선일보 현장·임장",
-      "title": "\"옆 동네 20억 찍었다\" 8호선 역세권 신축 '남한산성입구역 한신더휴 아르크엘'ㅣ분양청문회",
-      "video_id": "e9xh-teJ1hI",
-      "url": "https://www.youtube.com/watch?v=e9xh-teJ1hI",
-      "thumbnail": "https://i.ytimg.com/vi/e9xh-teJ1hI/hqdefault.jpg",
-      "published": "2026-12-17"
+      "title": "하남 vs 성남, 위례신사선 연장 두고 벌어진 팽팽한 줄다리기#shorts",
+      "video_id": "R9rC1BOE224",
+      "url": "https://www.youtube.com/watch?v=R9rC1BOE224",
+      "thumbnail": "https://i.ytimg.com/vi/R9rC1BOE224/hqdefault.jpg",
+      "published": "2026-12-20"
+    },
+    {
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "요즘 청년주택 이렇게 짓습니다",
+      "video_id": "QiEJIe2i8NA",
+      "url": "https://www.youtube.com/watch?v=QiEJIe2i8NA",
+      "thumbnail": "https://i.ytimg.com/vi/QiEJIe2i8NA/hqdefault.jpg",
+      "published": "2026-12-19"
     },
     {
       "channel": "땅집고",
       "focus": "조선일보 현장·임장",
-      "title": "'예상 못한 악재' 줄줄이 올스톱...북아현·사당·평촌 정비사업이 멈춰 선 이유ㅣ추PD가간다 몰아보기",
-      "video_id": "2y3NzGp7QJI",
-      "url": "https://www.youtube.com/watch?v=2y3NzGp7QJI",
-      "thumbnail": "https://i.ytimg.com/vi/2y3NzGp7QJI/hqdefault.jpg",
-      "published": "2026-12-16"
+      "title": "\"이렇게 지으면 무조건 적자?\" 경기남부광역철도 살릴 유일한 조건 #shorts",
+      "video_id": "NyGHTDIYlKA",
+      "url": "https://www.youtube.com/watch?v=NyGHTDIYlKA",
+      "thumbnail": "https://i.ytimg.com/vi/NyGHTDIYlKA/hqdefault.jpg",
+      "published": "2026-12-19"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "\"2027년, 부동산 판도 확 바뀝니다\" 내년 서울 집값 전망부터 앞으로 주목해야 할 수도권 유망 지역까지 (서울대 김경민 교수 · 풀버전)",
+      "video_id": "r59BBOXyjM0",
+      "url": "https://www.youtube.com/watch?v=r59BBOXyjM0",
+      "thumbnail": "https://i.ytimg.com/vi/r59BBOXyjM0/hqdefault.jpg",
+      "published": "2026-12-18"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "시장에 기회가 왔을 때, 그 기회를 잡는 사람들의 공통점 딱 1가지!",
+      "video_id": "Q_5_rwniaPk",
+      "url": "https://www.youtube.com/watch?v=Q_5_rwniaPk",
+      "thumbnail": "https://i.ytimg.com/vi/Q_5_rwniaPk/hqdefault.jpg",
+      "published": "2026-12-18"
+    },
+    {
+      "channel": "집코노미",
+      "focus": "한국경제 부동산",
+      "title": "통근/통학 통계로 보는 지역별 역학관계 | 집코노미 타임즈",
+      "video_id": "JVPfuYJIWEk",
+      "url": "https://www.youtube.com/watch?v=JVPfuYJIWEk",
+      "thumbnail": "https://i.ytimg.com/vi/JVPfuYJIWEk/hqdefault.jpg",
+      "published": "2026-12-18"
     }
   ],
   "kei_inbox": null

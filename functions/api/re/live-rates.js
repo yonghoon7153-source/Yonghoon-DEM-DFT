@@ -33,15 +33,43 @@ function nowKst() {
   return `${k.getUTCFullYear()}-${p(k.getUTCMonth() + 1)}-${p(k.getUTCDate())} ${p(k.getUTCHours())}:${p(k.getUTCMinutes())} KST`;
 }
 
-function parseNum(v) {
-  if (v === null || v === undefined || v === "") return null;
-  const n = Number(String(v).replace(/,/g, "").replace(/%/g, "").trim());
-  return Number.isFinite(n) ? n : null;
+function cleanNumStr(v) {
+  if (v === null || v === undefined || v === "" || typeof v === "boolean") return null;
+  const s = String(v).replace(/,/g, "").replace(/%/g, "").trim();
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? s : null;
 }
 
-function roundHalfUp(val, digits) {
-  const factor = Math.pow(10, digits);
-  return Math.round((val + Number.EPSILON) * factor) / factor;
+/**
+ * R2-P1-11: IEEE-754 이진 부동소수점 오차(4.395, -0.0145 등) 없이
+ * Python Decimal(ROUND_HALF_UP)과 200/200 완전히 일치하는 10진 문자열 반올림.
+ */
+function roundHalfUpDecimal(rawVal, digits) {
+  const s = cleanNumStr(rawVal);
+  if (s === null) return null;
+  // 지수표기 포함 시 정규화
+  let norm = s;
+  if (/[eE]/.test(norm)) {
+    const n = Number(norm);
+    if (!Number.isFinite(n)) return null;
+    norm = n.toFixed(digits + 8);
+  }
+  const m = norm.match(/^([+-]?)(\d*)(?:\.(\d*))?$/);
+  if (!m) return null;
+  const neg = m[1] === "-";
+  const intPart = m[2] || "0";
+  const fracPart = m[3] || "";
+  const padded = fracPart.padEnd(digits + 1, "0");
+  const keepFrac = padded.slice(0, digits);
+  const nextDigit = Number(padded[digits] || "0");
+  let scaled = BigInt(intPart + keepFrac);
+  if (nextDigit >= 5) scaled += 1n;
+  const scaleStr = scaled.toString().padStart(digits + 1, "0");
+  const outInt = digits > 0 ? scaleStr.slice(0, -digits) : scaleStr;
+  const outFrac = digits > 0 ? "." + scaleStr.slice(-digits) : "";
+  const signed = (neg && scaled > 0n ? "-" : "") + outInt + outFrac;
+  return Number(signed);
 }
 
 async function fetchBond(item) {
@@ -58,15 +86,18 @@ async function fetchBond(item) {
     const d = await r.json();
     const res = d && d.result;
     if (!res) return null;
-    const val = parseNum(res.closePrice || res.calcPrice);
-    const chg = parseNum(res.fluctuations);
-    if (val === null || val < 0.5 || val > 15) return null;
+    const rawVal = res.closePrice !== undefined && res.closePrice !== null && res.closePrice !== "" ? res.closePrice : res.calcPrice;
+    const valStr = cleanNumStr(rawVal);
+    if (valStr === null) return null;
+    const valNum = Number(valStr);
+    if (valNum < 0.5 || valNum > 15) return null;
+    const chgVal = roundHalfUpDecimal(res.fluctuations, 3);
     const rawObs = String(res.localTradedAt || "").trim();
     return {
       id: item.id,
       name: item.name,
-      value: roundHalfUp(val, 2),
-      change: chg === null ? null : roundHalfUp(chg, 3),
+      value: roundHalfUpDecimal(valStr, 2),
+      change: chgVal,
       observed_at: rawObs ? rawObs.slice(0, 16).replace("T", " ") : "",
       source: "네이버금융 채권",
       is_fallback: false,

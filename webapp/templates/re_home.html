@@ -36,7 +36,7 @@
     <div class="re-kpi">
       <div class="re-kpi-label">서울 아파트 평균 (KB {{ m.get('kb_sale_month') or m.get('kb_month_date') or '-' }})</div>
       <div class="re-kpi-val">{% if re_ready and m.get('seoul_avg_sale_eok') is not none %}{{ "%.2f"|format(m.get('seoul_avg_sale_eok')) }}억{% else %}집계 중{% endif %}</div>
-      <div class="re-kpi-sub">{% if re_ready and m.get('gangnam_avg_sale_eok') is not none %}강남11구 {{ "%.2f"|format(m.get('gangnam_avg_sale_eok')) }}억 · 강북14구 {{ "%.2f"|format(m.get('gangbuk_avg_sale_eok')) }}억{% else %}KB 월간 데이터 대기 중{% endif %}</div>
+      <div class="re-kpi-sub">{% if re_ready and m.get('gangnam_avg_sale_eok') is not none and m.get('gangbuk_avg_sale_eok') is not none %}강남11구 {{ "%.2f"|format(m.get('gangnam_avg_sale_eok')) }}억 · 강북14구 {{ "%.2f"|format(m.get('gangbuk_avg_sale_eok')) }}억{% else %}KB 월간 데이터 대기 중{% endif %}</div>
     </div>
     <div class="re-kpi">
       <div class="re-kpi-label">경기 평균 · 서울 KB공식 전세가율</div>
@@ -243,7 +243,7 @@
     </table>
 
     <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:12px;color:var(--ink-2);line-height:1.5;">
-      <strong>정책대출 참고 (2026-12):</strong> 무주택 요건 충족 시 신생아 특례(최대 4억 · 연 1.8~4.5%, 소득 1.3억/맞벌이 2억 이하)·디딤돌(일반 2억·생애최초 2.4억·신혼 3.2억 · 연 2.85~4.15%)·아낌e 보금자리론(2026-12 공시 기본 연 5.00~5.30%, LTV·DTI 심사) 등을 주택도시기금·HF 공식 사이트에서 자격 대조 후 활용하세요.
+      <strong>정책대출 참고 (2026-12):</strong> 무주택 요건 충족 시 신생아 특례(최대 4억 · 연 1.8~4.5%, 부부합산 1.3억/맞벌이 2억·각자 1.3억 이하)·디딤돌(일반 2억·생애최초 2.4억·신혼/2자녀 3.2억 · 연 2.85~4.15%, 일반 6천·생애최초/2자녀 7천·신혼 8.5천 이하)·아낌e 보금자리론(2026-12 공시 기본 연 5.00~5.30%, 합산 7천·신혼 8.5천·1자녀 9천·다자녀 1억 이하, LTV·DTI 심사) 등을 주택도시기금·HF 공식 사이트에서 자격 대조 후 활용하세요.
     </div>
   </div>
 </section>
@@ -257,16 +257,18 @@
   <div class="re-zone-grid">
     {% for z in snap.zone_summary %}
     {% set is_seoul_zone = z.zone in ('동남권', '도심권', '서북권', '동북권', '서남권') %}
-    <button type="button" class="re-zone-card {% if z.avg_wow_pct > 0.01 %}is-up{% elif z.avg_wow_pct < -0.01 %}is-down{% else %}is-flat{% endif %}" data-open-re-region="{{ z.leader_kb_code }}">
+    {% set z_wow = z.get('avg_wow_pct') if z is mapping else z.avg_wow_pct %}
+    {% set l_wow = z.get('leader_wow_pct') if z is mapping else z.leader_wow_pct %}
+    <button type="button" class="re-zone-card {% if z_wow is not none and z_wow > 0.01 %}is-up{% elif z_wow is not none and z_wow < -0.01 %}is-down{% else %}is-flat{% endif %}" data-open-re-region="{{ z.leader_kb_code }}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;width:100%;">
         <span style="display:inline-flex;align-items:center;gap:5px;">
           <span class="re-zone-sido {% if is_seoul_zone %}is-seoul{% else %}is-gg{% endif %}">{{ '서울' if is_seoul_zone else '경기' }}</span>
           <strong style="font-size:.94rem;">{{ z.zone }}</strong>
         </span>
-        <span class="mono {% if z.avg_wow_pct > 0 %}up{% elif z.avg_wow_pct < 0 %}down{% else %}muted{% endif %}" style="font-weight:760;">{{ "%+.2f"|format(z.avg_wow_pct) }}%</span>
+        <span class="mono {% if z_wow is not none and z_wow > 0 %}up{% elif z_wow is not none and z_wow < 0 %}down{% else %}muted{% endif %}" style="font-weight:760;">{% if z_wow is not none %}{{ "%+.2f"|format(z_wow) }}%{% else %}—{% endif %}</span>
       </div>
       <div class="muted" style="font-size:12px;">평균 {{ "%.1f"|format(z.avg_sale_eok) }}억 · 전세가율 {{ "%.0f"|format(z.avg_jeonse_ratio) }}%</div>
-      <div style="margin-top:5px;font-size:12px;color:var(--ink-2);">선도: <strong style="color:var(--ink);">{{ z.leader_name }}</strong> ({{ "%+.2f"|format(z.leader_wow_pct) }}%)</div>
+      <div style="margin-top:5px;font-size:12px;color:var(--ink-2);">선도: <strong style="color:var(--ink);">{{ z.leader_name }}</strong> ({% if l_wow is not none %}{{ "%+.2f"|format(l_wow) }}%{% else %}—{% endif %})</div>
     </button>
     {% endfor %}
   </div>

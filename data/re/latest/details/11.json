@@ -27,7 +27,7 @@
     "wow_sale_pct": -0.0,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": -0.15,
-    "y1_sale_pct": 5.87,
+    "y1_sale_pct": 5.6,
     "dd_2y_pct": -0.15,
     "signal_score": 2,
     "signal_label": "보합·관망",
@@ -52,7 +52,7 @@
     "top_dong": "이촌동",
     "top_complex": "래미안 첼리투스",
     "m1_jeonse_pct": 0.45,
-    "y1_jeonse_pct": 5.3,
+    "y1_jeonse_pct": 5.16,
     "highways": [
       "강변북로"
     ],
@@ -363,8 +363,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5296,126.9823,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용산구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1111000000": {
     "kb_code": "1111000000",
@@ -392,7 +392,7 @@
     "wow_sale_pct": 0.07,
     "wow_jeonse_pct": 0.05,
     "m1_sale_pct": 0.53,
-    "y1_sale_pct": 12.64,
+    "y1_sale_pct": 12.52,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -685,8 +685,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5914,126.9799,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=종로구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1153000000": {
     "kb_code": "1153000000",
@@ -714,7 +714,7 @@
     "wow_sale_pct": 0.1,
     "wow_jeonse_pct": 0.06,
     "m1_sale_pct": 0.75,
-    "y1_sale_pct": 16.7,
+    "y1_sale_pct": 16.58,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -738,7 +738,7 @@
     "top_dong": "신도림동",
     "top_complex": "신도림 대림e편한세상 4차",
     "m1_jeonse_pct": 0.37,
-    "y1_jeonse_pct": 9.48,
+    "y1_jeonse_pct": 9.45,
     "highways": [
       "서부간선도로",
       "서해안고속도로"
@@ -1008,8 +1008,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4918,126.8589,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구로구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1154500000": {
     "kb_code": "1154500000",
@@ -1037,7 +1037,7 @@
     "wow_sale_pct": 0.12,
     "wow_jeonse_pct": 0.25,
     "m1_sale_pct": 0.45,
-    "y1_sale_pct": 8.11,
+    "y1_sale_pct": 8.1,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1333,8 +1333,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4576,126.9035,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=금천구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "1132000000": {
     "kb_code": "1132000000",
@@ -1361,7 +1361,7 @@
     "wow_sale_pct": 0.06,
     "wow_jeonse_pct": 0.04,
     "m1_sale_pct": 0.83,
-    "y1_sale_pct": 11.45,
+    "y1_sale_pct": 11.42,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -1385,7 +1385,7 @@
     "top_dong": "창동",
     "top_complex": "창동 주공19단지",
     "m1_jeonse_pct": 0.26,
-    "y1_jeonse_pct": 13.63,
+    "y1_jeonse_pct": 13.58,
     "highways": [
       "동부간선도로",
       "수도권제1순환고속도로"
@@ -1644,8 +1644,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6664,127.0345,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=도봉구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   },
   "4113500000": {
     "kb_code": "4113500000",
@@ -1675,7 +1675,7 @@
     "wow_sale_pct": 0.04,
     "wow_jeonse_pct": 0.13,
     "m1_sale_pct": 0.38,
-    "y1_sale_pct": 17.37,
+    "y1_sale_pct": 16.98,
     "dd_2y_pct": 0.0,
     "signal_score": 4,
     "signal_label": "상승·강세",
@@ -1700,7 +1700,7 @@
     "top_dong": "백현동·삼평동(판교)",
     "top_complex": "판교 푸르지오 그랑블",
     "m1_jeonse_pct": 0.64,
-    "y1_jeonse_pct": 9.92,
+    "y1_jeonse_pct": 9.78,
     "highways": [
       "경부고속도로",
       "수도권제1순환고속도로",
@@ -2004,7 +2004,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3793,127.1059,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 분당구+아파트+시세+실거래가",
-    "run_id": 6,
-    "release_tag": "re_run_0006_20261221"
+    "run_id": 7,
+    "release_tag": "re_run_0007_20261221"
   }
 }

@@ -609,7 +609,10 @@ try {
       Write-AutoLog "OK" "Google Drive RE 동기화 완료 ($todayStr)"
     } else {
       $hadError = $true
-      Write-AutoLog "ERROR" "Google Drive RE 동기화 실패 (exit $LASTEXITCODE)"
+      $reBlocked = $true
+      $st.last_error = "sync_drive --market re failed (exit $LASTEXITCODE) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+      Save-State $st
+      Write-AutoLog "ERROR" "Google Drive RE 동기화 실패 (exit $LASTEXITCODE) — 통합 배포 보류"
     }
   }
 

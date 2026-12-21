@@ -222,20 +222,24 @@
   }
 
   function evalBudget(priceEok, regStatus) {
-    if (state.budgetBundle && typeof window.evaluateReBudget === "function") {
-      return window.evaluateReBudget(priceEok, regStatus, state.budgetBundle);
+    if (typeof window.evaluateReBudget === "function") {
+      if (state.budgetBundle) {
+        return window.evaluateReBudget(priceEok, regStatus, state.budgetBundle);
+      }
+      if (state.budgetEok !== null && Number.isFinite(state.budgetEok)) {
+        const syntheticPlan = { maxBudgetEok: state.budgetEok, ltvPct: 70 };
+        const syntheticBundle = {
+          valid: true,
+          ltvMode: "first",
+          perRegionDiff: false,
+          primary: syntheticPlan,
+          nonRegPlan: syntheticPlan,
+          regPlan: syntheticPlan,
+        };
+        return window.evaluateReBudget(priceEok, regStatus, syntheticBundle);
+      }
     }
-    const bud = state.budgetEok;
-    const p = Number(priceEok || 0);
-    if (bud === null || !Number.isFinite(bud)) {
-      return { tier: "unset", cls: "re-budget-over", txt: "예산 입력 필요", budgetEok: null, fits: false, uncertain: false };
-    }
-    if (bud <= 0) {
-      return { tier: "zero", cls: "re-budget-over", txt: "예산 0억 (추가 자금 필요)", budgetEok: 0, fits: false, uncertain: false };
-    }
-    if (p <= bud) return { tier: "ok", cls: "re-budget-ok", txt: `✅ 예산(${bud.toFixed(1)}억) 내 참고가`, budgetEok: bud, fits: true, uncertain: false };
-    if (p <= bud * 1.12) return { tier: "stretch", cls: "re-budget-stretch", txt: `⚠️ 예산 +${(p - bud).toFixed(1)}억 검토`, budgetEok: bud, fits: false, uncertain: false };
-    return { tier: "over", cls: "re-budget-over", txt: `📌 예산 초과 (+${(p - bud).toFixed(1)}억)`, budgetEok: bud, fits: false, uncertain: false };
+    return { tier: "unset", cls: "re-budget-over", txt: "예산 입력 필요", budgetEok: null, fits: false, uncertain: false };
   }
 
   function colorForRegion(reg) {
@@ -432,8 +436,10 @@
 
     if (gLabels) {
       const seoulOnly = showSeoul && !showGg;
-      const nameScreenFs = 11.2 * ts;
-      const valScreenFs = 9.4 * ts;
+      // R3-P2-02: 모바일(<=480px)에서 SVG 축소 시에도 라벨 가독성을 확보하도록 적정 배율 보정
+      const mobBoost = typeof window !== "undefined" && window.innerWidth <= 480 ? 1.38 : 1.0;
+      const nameScreenFs = 11.2 * ts * mobBoost;
+      const valScreenFs = 9.4 * ts * mobBoost;
       const nameSvgFs = nameScreenFs / k;
       const valSvgFs = valScreenFs / k;
       const nudges = [
@@ -509,8 +515,11 @@
     }
 
     if (gRivers) {
-      gRivers.style.display = state.layers.rivers && (showSeoul || showGg) ? "" : "none";
-      if (state.layers.rivers) {
+      const showRivers = Boolean(state.layers.rivers && (showSeoul || showGg));
+      gRivers.style.display = showRivers ? "" : "none";
+      // R3-P2-01: 수계 레이어 OFF 시 외부 그룹의 "한 강" 라벨도 즉시 숨김!
+      if (gRiverLabels) gRiverLabels.style.display = showRivers ? "" : "none";
+      if (showRivers) {
         gRivers.querySelectorAll("path[data-river-kind]").forEach((p) => {
           const isMain = p.getAttribute("data-river-kind") === "main";
           const isHalo = p.classList.contains("re-river-halo");
@@ -550,6 +559,9 @@
             if (!shown) hanLbl.style.display = "none";
           }
         }
+      } else if (gRiverLabels) {
+        const hanLbl = gRiverLabels.querySelector(".re-river-name");
+        if (hanLbl) hanLbl.style.display = "none";
       }
     }
 
@@ -557,6 +569,12 @@
       gLandmarks.style.display = state.layers.landmarks ? "" : "none";
       if (state.layers.landmarks) {
         gLandmarks.querySelectorAll(".re-lm-group").forEach((lg) => {
+          // R3-P2-01: 서울/경기 범위 분리 시 숨겨진 시·도의 랜드마크도 함께 숨김!
+          const lmSido = lg.getAttribute("data-sido") || "서울";
+          if ((lmSido === "서울" && !showSeoul) || (lmSido !== "서울" && !showGg)) {
+            lg.style.display = "none";
+            return;
+          }
           const kind = lg.getAttribute("data-kind");
           const cx = Number(lg.getAttribute("data-x"));
           const cy = Number(lg.getAttribute("data-y"));
@@ -732,11 +750,14 @@
       const anyActive = state.activeHighways.size > 0;
       const allActive = state.activeHighways.size >= allIds.length;
       allBtn.classList.toggle("active", anyActive);
+      allBtn.setAttribute("aria-pressed", anyActive ? "true" : "false");
       allBtn.textContent = allActive ? "전체 끄기" : "전체 켜기";
     }
     hwBar.querySelectorAll("[data-hw-chip]").forEach((b) => {
       const hid = b.getAttribute("data-hw-chip");
-      b.classList.toggle("active", state.activeHighways.has(hid));
+      const on = state.activeHighways.has(hid);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
@@ -749,11 +770,31 @@
       const anyActive = state.activeLines.size > 0;
       const allActive = state.activeLines.size >= allIds.length;
       allBtn.classList.toggle("active", anyActive);
+      allBtn.setAttribute("aria-pressed", anyActive ? "true" : "false");
       allBtn.textContent = allActive ? "전체 끄기" : "전체 켜기";
     }
     subBar.querySelectorAll("[data-sub-line]").forEach((b) => {
       const lid = b.getAttribute("data-sub-line");
-      b.classList.toggle("active", state.activeLines.has(lid));
+      const on = state.activeLines.has(lid);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function rebuildRegulationLayer() {
+    if (!gRegulation || !state.geo || !state.proj) return;
+    gRegulation.innerHTML = "";
+    (state.geo.regions || []).forEach((r) => {
+      const regData = state.regionsByCode[r.kb_code];
+      if (regData && (regData.reg_status === "regulated" || regData.reg_status === "partial")) {
+        gRegulation.appendChild(
+          svgEl("path", {
+            d: polyToD(r.polys, state.proj),
+            class: "re-reg-outline" + (regData.reg_status === "partial" ? " re-reg-outline--partial" : ""),
+            "data-sido": r.sido,
+          })
+        );
+      }
     });
   }
 
@@ -787,6 +828,15 @@
         })
         .then((d) => {
           state.geo = d;
+          const errBox = document.getElementById("re-map-load-error");
+          if (errBox) errBox.remove();
+          if (document.getElementById("re-map-svg") && !gRegions) {
+            renderMap();
+            if (!state.controlsWired) {
+              wireControls();
+              state.controlsWired = true;
+            }
+          }
           return d;
         })
         .catch(() => {
@@ -804,8 +854,15 @@
       if (!rIdx.ok) throw new Error(`HTTP ${rIdx.status}`);
       const payload = await rIdx.json();
       const list = Array.isArray(payload) ? payload : (payload.items || []);
-      state.releaseTag = (!Array.isArray(payload) && payload.release_tag) || "";
-      state.runId = (!Array.isArray(payload) && payload.run_id != null) ? Number(payload.run_id) : null;
+      const nextTag = (!Array.isArray(payload) && payload.release_tag) || "";
+      const nextRunId = (!Array.isArray(payload) && payload.run_id != null) ? Number(payload.run_id) : null;
+      // R2-P1-05 (R3): 재조회 시 세대 혼합 방지를 위해 샤드·상세 캐시 즉시 무효화!
+      if (cacheBust || nextTag !== state.releaseTag || nextRunId !== state.runId) {
+        state.shardCache = {};
+        state.detailCache = {};
+      }
+      state.releaseTag = nextTag;
+      state.runId = nextRunId;
       state.searchEntriesFromApi = (!Array.isArray(payload) && payload.search_entries) || [];
       state.regionsList = list;
       state.regionsByCode = {};
@@ -844,15 +901,19 @@
       }
       detail = state.shardCache[bkt] ? state.shardCache[bkt][kbCode] : null;
     }
-    // R2-P1-05: 색인과 상세 응답 간 release_tag / run_id 세대 교차검증 (불일치 시 1회 색인 재조회 후 불일치면 오류 차단!)
+    // R2-P1-05 (R3): 세대 정보 누락·불일치 모두 차단 (1회 색인 재조회 + 추천/지도 동기화, 재실패 시 RELEASE_MISMATCH!)
     if (detail) {
+      const missingGen = Boolean((state.releaseTag && !detail.release_tag) || (state.runId != null && detail.run_id == null));
       const tagMismatch = Boolean(state.releaseTag && detail.release_tag && String(detail.release_tag) !== String(state.releaseTag));
       const runMismatch = state.runId != null && detail.run_id != null && Number(detail.run_id) !== Number(state.runId);
-      if (tagMismatch || runMismatch) {
+      if (missingGen || tagMismatch || runMismatch) {
         if (!_retried) {
           state.shardCache = {};
           state.detailCache = {};
           await loadRegionsIndex(true);
+          rebuildRegulationLayer();
+          repaintChoropleth();
+          window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
           return loadRegionDetail(kbCode, signal, true);
         }
         throw new Error("RELEASE_MISMATCH");
@@ -991,11 +1052,15 @@
 
     const gInner = svgEl("g", { "clip-path": "url(#re-mm-clip)" });
 
-    // 1. Dong polygons (Seoul) or Region polygon (Gyeonggi)
+    // 1. Dong polygons (Seoul) or Region polygon (Gyeonggi) + SVG-space polygon capture for containment-safe pin repulsion!
+    const svgDongPolys = [];
+    let svgRegPolys = null;
     if (seoulDongPolys && seoulDongPolys.length) {
       seoulDongPolys.forEach((dp) => {
         // P1-03: 사전 계산된 admin_dong_map 우선 (100% 일치!)
         const matchedName = adminMap[dp.name] || null;
+        const projPolys = (dp.polys || []).map((ring) => ring.map((pt) => proj(pt[0], pt[1])));
+        svgDongPolys.push({ name: dp.name, matchedName, polys: projPolys });
         const isAct = Boolean(activeDongName && matchedName === activeDongName);
         const p = svgEl("path", {
           d: polyToD(dp.polys, proj),
@@ -1013,6 +1078,7 @@
         gInner.appendChild(p);
       });
     } else if (geoRegion) {
+      svgRegPolys = (geoRegion.polys || []).map((ring) => ring.map((pt) => proj(pt[0], pt[1])));
       gInner.appendChild(
         svgEl("path", {
           d: polyToD(geoRegion.polys, proj),
@@ -1034,9 +1100,27 @@
       );
     }
 
-    // 3. Apartment Complex Pins with R2-P2-04 Min-Distance Repulsion (0겹침!) + Collision-Free Callouts!
+    function svgPipRing(x, y, ring) {
+      let inside = false;
+      for (let i = 0; i < ring.length - 1; i++) {
+        const x1 = ring[i][0], y1 = ring[i][1];
+        const x2 = ring[i + 1][0], y2 = ring[i + 1][1];
+        if (((y1 > y) !== (y2 > y)) && (x < ((x2 - x1) * (y - y1)) / (y2 - y1 + 1e-18) + x1)) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+    function svgPipPolys(x, y, polys) {
+      if (!polys || !polys.length) return true;
+      for (let i = 0; i < polys.length; i++) {
+        if (svgPipRing(x, y, polys[i])) return true;
+      }
+      return false;
+    }
+
+    // 3. R2-P1-07 + R2-P2-04 (R3): 소속 행정동 폴리곤 내부 제약 + 전체 핀(활성·비활성) 반발 → 130/130 폴리곤 일치 & 0쌍 < 12!
     const placedLbls = [];
-    // Draw inactive pins first, active pins on top
     const ordered = allComplexes
       .map((item, idx) => {
         const pt = proj(item.cx.lon, item.cx.lat);
@@ -1044,32 +1128,77 @@
         const origY = Math.max(16, Math.min(H - 14, pt[1]));
         const isActiveDong = !activeDongName || item.dongName === activeDongName;
         const isSelectedCx = Boolean(state.selectedComplexName && state.selectedComplexName === item.cx.name);
-        return { ...item, idx, origX, origY, px: origX, py: origY, isActiveDong, isSelectedCx };
+        let allowed = null;
+        if (svgDongPolys.length) {
+          allowed = [];
+          svgDongPolys.forEach((dp) => {
+            if (dp.matchedName === item.dongName) {
+              dp.polys.forEach((ring) => allowed.push(ring));
+            }
+          });
+        } else if (svgRegPolys) {
+          allowed = svgRegPolys;
+        }
+        return { ...item, idx, origX, origY, px: origX, py: origY, allowed, isActiveDong, isSelectedCx };
       })
       .sort((a, b) => (a.isActiveDong ? 1 : 0) - (b.isActiveDong ? 1 : 0));
 
-    // R2-P2-04: 근접 핀(13.5 SVG 단위 미만) 반복 반발 분산 → 반경 겹침 0쌍 보장!
-    const activePins = ordered.filter((it) => it.isActiveDong);
+    function tryMovePinInside(p, dx, dy, other) {
+      const nx = Math.max(14, Math.min(W - 14, p.px + dx));
+      const ny = Math.max(16, Math.min(H - 14, p.py + dy));
+      if (!p.allowed || !p.allowed.length || svgPipPolys(nx, ny, p.allowed)) {
+        p.px = nx;
+        p.py = ny;
+        return true;
+      }
+      const step = Math.hypot(dx, dy);
+      const baseAng = Math.atan2(dy, dx);
+      let best = null;
+      let bestDist = Math.hypot(p.px - other.px, p.py - other.py);
+      const degs = [25, -25, 50, -50, 75, -75, 100, -100, 130, -130];
+      const fracs = [1.0, 0.6, 0.35];
+      for (let di = 0; di < degs.length; di++) {
+        for (let fi = 0; fi < fracs.length; fi++) {
+          const ang = baseAng + (degs[di] * Math.PI) / 180;
+          const cx_ = Math.max(14, Math.min(W - 14, p.px + Math.cos(ang) * step * fracs[fi]));
+          const cy_ = Math.max(16, Math.min(H - 14, p.py + Math.sin(ang) * step * fracs[fi]));
+          if (svgPipPolys(cx_, cy_, p.allowed)) {
+            const d_ = Math.hypot(cx_ - other.px, cy_ - other.py);
+            if (d_ > bestDist) {
+              bestDist = d_;
+              best = [cx_, cy_];
+            }
+          }
+        }
+      }
+      if (best) {
+        p.px = best[0];
+        p.py = best[1];
+        return true;
+      }
+      return false;
+    }
+
     const MIN_PIN_DIST = 13.8;
-    for (let iter = 0; iter < 28; iter++) {
+    for (let iter = 0; iter < 40; iter++) {
       let movedAny = false;
-      for (let i = 0; i < activePins.length; i++) {
-        for (let j = i + 1; j < activePins.length; j++) {
-          const a = activePins[i];
-          const b = activePins[j];
+      for (let i = 0; i < ordered.length; i++) {
+        for (let j = i + 1; j < ordered.length; j++) {
+          const a = ordered[i];
+          const b = ordered[j];
           const dx = b.px - a.px;
           const dy = b.py - a.py;
           const dist = Math.hypot(dx, dy);
           if (dist < MIN_PIN_DIST) {
             const ang = dist > 0.05 ? Math.atan2(dy, dx) : ((a.idx + 1) * 2.39996);
-            const push = (MIN_PIN_DIST - dist) / 2 + 0.25;
-            const ox = Math.cos(ang) * push;
-            const oy = Math.sin(ang) * push;
-            a.px = Math.max(14, Math.min(W - 14, a.px - ox));
-            a.py = Math.max(16, Math.min(H - 14, a.py - oy));
-            b.px = Math.max(14, Math.min(W - 14, b.px + ox));
-            b.py = Math.max(16, Math.min(H - 14, b.py + oy));
-            movedAny = true;
+            const push = (MIN_PIN_DIST - dist) / 2 + 0.35;
+            const ux = Math.cos(ang) * push;
+            const uy = Math.sin(ang) * push;
+            const m1 = tryMovePinInside(a, -ux, -uy, b);
+            const m2 = tryMovePinInside(b, ux, uy, a);
+            if (!m1 && m2) tryMovePinInside(b, ux, uy, a);
+            else if (m1 && !m2) tryMovePinInside(a, -ux, -uy, b);
+            if (m1 || m2) movedAny = true;
           }
         }
       }
@@ -1091,14 +1220,14 @@
     ordered.forEach((item) => {
       const cx = item.cx;
       const { origX, origY, px, py, isActiveDong, isSelectedCx } = item;
-      if (isActiveDong && Math.hypot(px - origX, py - origY) > 3.5) {
+      if (isActiveDong && Math.hypot(px - origX, py - origY) > 0.5) {
         gAnchors.appendChild(
           svgEl("line", {
             x1: origX.toFixed(1),
             y1: origY.toFixed(1),
             x2: px.toFixed(1),
             y2: py.toFixed(1),
-            stroke: "rgba(22, 101, 73, .45)",
+            stroke: "rgba(22, 101, 73, .55)",
             "stroke-width": "1",
             "stroke-dasharray": "2 1.5",
             "pointer-events": "none",
@@ -1110,7 +1239,7 @@
             cy: origY.toFixed(1),
             r: "1.8",
             fill: "#166549",
-            opacity: "0.75",
+            opacity: "0.78",
             "pointer-events": "none",
           })
         );
@@ -1339,6 +1468,7 @@
 
     drawer.hidden = false;
     if (veil) veil.hidden = false;
+    setDrawerBackgroundInert(true);
     requestAnimationFrame(() => drawer.classList.add("open"));
     body.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">구·동 및 대표 아파트 단지 데이터를 불러오는 중…</div>';
 
@@ -1501,6 +1631,51 @@
     window.dispatchEvent(new CustomEvent("re-region-selected", { detail }));
   }
 
+  function setDrawerBackgroundInert(isOpen) {
+    const drawer = document.getElementById("re-drawer");
+    const veil = document.getElementById("re-drawer-veil");
+    if (!document.body || !document.body.children) return;
+    Array.from(document.body.children).forEach((el) => {
+      if (el === drawer || el === veil) return;
+      if (isOpen) {
+        if (!el.hasAttribute("data-re-prev-aria-hidden")) {
+          el.setAttribute("data-re-prev-aria-hidden", el.getAttribute("aria-hidden") || "");
+        }
+        el.setAttribute("aria-hidden", "true");
+        try { el.inert = true; } catch (_) {}
+      } else if (el.hasAttribute("data-re-prev-aria-hidden")) {
+        const prev = el.getAttribute("data-re-prev-aria-hidden");
+        el.removeAttribute("data-re-prev-aria-hidden");
+        if (prev) el.setAttribute("aria-hidden", prev);
+        else el.removeAttribute("aria-hidden");
+        try { el.inert = false; } catch (_) {}
+      }
+    });
+  }
+
+  function handleDrawerKeydownTrap(ev) {
+    const drawer = document.getElementById("re-drawer");
+    if (!drawer || drawer.hidden || !drawer.classList.contains("open")) return;
+    if (ev.key === "Escape") {
+      closeRegionDrawer();
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    const focusables = Array.from(
+      drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (ev.shiftKey && document.activeElement === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
   function closeRegionDrawer() {
     // R2-P2-05: 닫는 즉시 요청 순번 증가 → 지연된 Promise.all 응답이 닫힌 뒤 이벤트를 발송하지 못하게 원천 차단!
     state.drawerReqSeq += 1;
@@ -1510,6 +1685,7 @@
     }
     const drawer = document.getElementById("re-drawer");
     const veil = document.getElementById("re-drawer-veil");
+    setDrawerBackgroundInert(false);
     if (drawer) {
       drawer.classList.remove("open");
       if (state.drawerCloseTimer) clearTimeout(state.drawerCloseTimer);
@@ -1705,15 +1881,17 @@
         "aria-label": `${r.name} 상세 보기`,
       });
       p.addEventListener("mouseenter", () => {
-        if (!tooltip || !regData) return;
-        const hasW = regData.wow_sale_pct != null && Number.isFinite(Number(regData.wow_sale_pct));
-        const w = hasW ? Number(regData.wow_sale_pct) : null;
+        // R2-P2-06 (R3): 최초 503 후 재시도로 regions가 도착해도 툴팁이 즉시 동작하도록 동적 조회!
+        const liveReg = state.regionsByCode[r.kb_code];
+        if (!tooltip || !liveReg) return;
+        const hasW = liveReg.wow_sale_pct != null && Number.isFinite(Number(liveReg.wow_sale_pct));
+        const w = hasW ? Number(liveReg.wow_sale_pct) : null;
         const wTxt = hasW ? `${w > 0 ? "+" : ""}${w.toFixed(2)}%` : "—";
-        const rTag = regData.reg_status === "regulated" ? "규제" : regData.reg_status === "partial" ? "일부규제" : "비규제";
+        const rTag = liveReg.reg_status === "regulated" ? "규제" : liveReg.reg_status === "partial" ? "일부규제" : "비규제";
         tooltip.innerHTML = `
-          <div style="font-weight:760;margin-bottom:3px;">${esc(regData.name)} <span class="muted" style="font-weight:500;">(${esc(regData.zone)} · ${esc(rTag)})</span></div>
-          <div>추정 <strong>${Number(regData.sale_eok).toFixed(1)}억</strong> · 전세 <strong>${Number(regData.jeonse_eok).toFixed(1)}억</strong> (${Number(regData.jeonse_ratio).toFixed(0)}%)</div>
-          <div>KB 주간 <strong class="${hasW ? (w > 0 ? "up" : w < 0 ? "down" : "") : "muted"}">${esc(wTxt)}</strong> · 대표 동 ${esc(regData.dong_count)} · 단지 ${esc(regData.complex_count)}</div>
+          <div style="font-weight:760;margin-bottom:3px;">${esc(liveReg.name)} <span class="muted" style="font-weight:500;">(${esc(liveReg.zone)} · ${esc(rTag)})</span></div>
+          <div>추정 <strong>${Number(liveReg.sale_eok).toFixed(1)}억</strong> · 전세 <strong>${Number(liveReg.jeonse_eok).toFixed(1)}억</strong> (${Number(liveReg.jeonse_ratio).toFixed(0)}%)</div>
+          <div>KB 주간 <strong class="${hasW ? (w > 0 ? "up" : w < 0 ? "down" : "") : "muted"}">${esc(wTxt)}</strong> · 대표 동 ${esc(liveReg.dong_count)} · 단지 ${esc(liveReg.complex_count)}</div>
           <div class="muted" style="font-size:11px;margin-top:3px;">클릭 시 동별·대표 아파트 단지 확장 ↗</div>
         `;
         tooltip.hidden = false;
@@ -1850,9 +2028,11 @@
 
     (state.geo.landmarks || []).forEach((lm) => {
       const pt = proj(lm.lon, lm.lat);
+      const lmSido = String(lm.kb || "").startsWith("11") ? "서울" : "경기";
       const lg = svgEl("g", {
         class: "re-lm-group",
         "data-kind": lm.kind,
+        "data-sido": lmSido,
         "data-x": pt[0].toFixed(1),
         "data-y": pt[1].toFixed(1),
         tabindex: "0",
@@ -1885,6 +2065,9 @@
     gViewport.appendChild(gRiverLabels);
     svg.appendChild(gViewport);
 
+    const errBox = document.getElementById("re-map-load-error");
+    if (errBox) errBox.remove();
+    rebuildRegulationLayer();
     rebuildLandClip();
     fitBounds([126.68, 37.24, 127.32, 37.76], 0.92);
     repaintChoropleth();
@@ -2194,9 +2377,7 @@
 
     const veil = document.getElementById("re-drawer-veil");
     if (veil) veil.addEventListener("click", closeRegionDrawer);
-    document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape") closeRegionDrawer();
-    });
+    document.addEventListener("keydown", handleDrawerKeydownTrap);
 
     const obs = new MutationObserver(() => repaintChoropleth());
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -2219,7 +2400,19 @@
           }
         }
       } else {
-        repaintChoropleth();
+        const errBox = document.getElementById("re-map-load-error");
+        if (errBox) errBox.remove();
+        if (!gRegions) {
+          renderMap();
+          if (!state.controlsWired) {
+            wireControls();
+            state.controlsWired = true;
+          }
+        } else {
+          rebuildRegulationLayer();
+          repaintChoropleth();
+          updateProgressiveDetails();
+        }
       }
     }
     return state.regionsReady;
@@ -2254,9 +2447,7 @@
     } else {
       const veil = document.getElementById("re-drawer-veil");
       if (veil) veil.addEventListener("click", closeRegionDrawer);
-      document.addEventListener("keydown", (ev) => {
-        if (ev.key === "Escape") closeRegionDrawer();
-      });
+      document.addEventListener("keydown", handleDrawerKeydownTrap);
     }
 
     const params = new URLSearchParams(window.location.search);

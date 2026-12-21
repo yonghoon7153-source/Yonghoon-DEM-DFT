@@ -2475,10 +2475,11 @@ def test_codex63_r22_hardening_all_p0_p1_p2(tmp_path, monkeypatch):
         js_probe = (
             "const fs = require('fs');\n"
             f"const src = fs.readFileSync({json.dumps(str(app_js_path))}, 'utf8');\n"
+            "const m0 = src.match(/const STRICT_RELEASE_TAG_RE\\s*=[^;]+;/)[0];\n"
             "const m1 = src.match(/function isStrictReleaseTag\\([\\s\\S]*?\\n  \\}/)[0];\n"
             "const m2 = src.match(/function isPayloadTagCompatible\\([\\s\\S]*?\\n  \\}/)[0];\n"
             "const m3 = src.match(/function isValidStocksPayload\\([\\s\\S]*?\\n  \\}/)[0];\n"
-            "const fn = new Function(m1 + '\\n' + m2 + '\\n' + m3 + '\\nreturn isValidStocksPayload;')();\n"
+            "const fn = new Function(m0 + '\\n' + m1 + '\\n' + m2 + '\\n' + m3 + '\\nreturn isValidStocksPayload;')();\n"
             "const snap = { meta: { analyzed_count: 1, as_of_date: '2026-12-16', release_tag: 'run118_1' } };\n"
             "const good = { release_tag: 'run118_1', as_of_date: '2026-12-16', count: 1, items: [{ code: '012330' }] };\n"
             "const noCount = { release_tag: 'run118_1', as_of_date: '2026-12-16', items: [{ code: '012330' }] };\n"
