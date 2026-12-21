@@ -9,7 +9,7 @@
 # Enhanced lifetime of the zinc–iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes — Wei, Schibli, Chen, Holdcroft (*Energy Advances* 2022)
 
 > slug `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` · DOI `10.1039/d2ya00171c` · type `mixed` (실험 주 · DFT 한 그림) · PDF `litdb/inbox/Zn3. Enhanced lifetime of the zinc-iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes.pdf` (+ `Zn3. Sup …` ESI) · digested `2026-12-21` · status ✅
-> 축: **Zn 배터리** (topics.json 태그 `Zn-battery` · `INDEX_ZN.md` · `comparison_vs_ours_Zn.md`) · 트랙 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 1저자 = 채정)
+> 축: **Zn 배터리** (topics.json 태그 `Zn-battery` · `INDEX_ZN.md` · `comparison_vs_ours_Zn.md`) · 트랙 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 원고 · 그 원고의 1저자 = 채정 — 이 논문 1저자는 Qiliang Wei)
 > elements: Zn, S, O, C, H, I, K · methods: DFT (B3LYP 분자 덩어리 · 기체상), 전기화학 (대칭 · 전셀 · CV · CA), H-cell 투과 + 요오드 적정, SEM/FIB, EDX, XRD, ATR-FTIR, XPS, 표면 형상계
 > 작성: 듀엣 세션 (Zn-3) 2026-12-21 · 원문 PDF 직접 대조 · 문헌 수치는 소환값 — 우리 값 (아직 없음) 과 섞지 않는다
 
