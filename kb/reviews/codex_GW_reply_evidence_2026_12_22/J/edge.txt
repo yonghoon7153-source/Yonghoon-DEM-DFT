@@ -1,0 +1,19 @@
+Mock phases A, B, AB. Energies here are artificial algebra inputs only.
+window=0.10 selection [('low', 'within_window'), ('obs', 'lowest_observed')]
+null hull observation retained? True
+card literal 0.10 [{'name': 'low', 'alpha': 1.0}] artificial objective -1.0
+existing helper [{'name': 'obs', 'alpha': 1.0}] artificial objective -2.0
+A3 coefficient 0.333333333 reported balance residual -9.999999717180685e-10
+Rank 5 combinations for nominal pool sizes [(50, 2118760), (100, 75287520), (150, 591600030)]
+Mock FIRE returns True at limit, helper reports (False, 1500)
+Identifiers 76 elements 58 eligible 48
+Eligible M count 43 multiple-eligible-q only {'Ce': [3, 4], 'Eu': [2, 3], 'Ge': [2, 4], 'Sb': [3, 5], 'Sn': [2, 4]}
+Ni same element as in cathode [('Ni2', False)]
+qZ/20 toy all rows valid, G6, even w=.2: all 76 IQR>=2w? True SD>=w? True
+qZ/20 toy all rows valid, G6, even w=.2: stage3 only 60 IQR>=2w? True SD>=w? True
+qZ/20 toy all rows valid, G6, even w=.2: eligible only 48 IQR>=2w? True SD>=w? True
+one-column U=0 with b,c exactly 1/440
+ideal homogeneous entropy vs one-M finite fixed cell combinatorics, P5 and Li1 only, absolute difference in w_floor units
+4 0.6120779922407944
+24 0.6942217749913265
+All shortcut results are mathematical counterexamples only.

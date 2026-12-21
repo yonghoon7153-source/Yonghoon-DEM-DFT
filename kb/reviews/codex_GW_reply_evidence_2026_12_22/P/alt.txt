@@ -1,0 +1,4 @@
+Counterfactual: remove In3 ONLY, keep U<=3 and all remaining b and c pairs
+{'n': 11, 'all': 39916800, 'counts': {'a': 2328480, 'b': 3991680, 'c': 9979200, 'ab': 676704, 'abc': 545856}, 'fractions': {'a': '7/120', 'b': '1/10', 'c': '1/4', 'ab': '1007/59400', 'abc': '2843/207900'}}
+Then U<=3 applies to 21 pairs, b has 5 mandatory pairs and c still 3.
+all multipliers strictly above this artificial bound suffice; limiting pair: (0.022440564921967995, 'Ag1', 'Zn2')

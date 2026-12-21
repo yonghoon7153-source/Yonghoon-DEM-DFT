@@ -1,0 +1,11 @@
+regeneration via temporary --out, decoded equality True byte equality True
+unchanged 0 ✅ 카드 = 목록 = digest 인용
+control: bad quote 1 ✗ 인용문이 digest 에 없다: Ag1 «not in source GW-test!»
+control: corrupt G4 probability 1 ✗ 다 넘을 확률이 다르다: 계산 1501/166320 · 카드 [1, 2]
+T_mix_K=1, TS entries unchanged 0 ✅ 카드 = 목록 = digest 인용
+near=99, one start, 0 anneals, duplicate seed 0 ✅ 카드 = 목록 = digest 인용
+no thresholds, no caps 0 ✅ 카드 = 목록 = digest 인용
+no geometry/TS/shape/sealed_exact 0 ✅ 카드 = 목록 = digest 인용
+Ag control refers to Zn quote + Zn digest 0 ✅ 카드 = 목록 = digest 인용
+Ag count Li=999, formula unchanged 0 ✅ 카드 = 목록 = digest 인용
+Ag shortlist flag flipped 0 ✅ 카드 = 목록 = digest 인용

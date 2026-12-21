@@ -1,0 +1,13 @@
+Toy balanced input M2SO. The full M budget is 2, only elemental M is classified metal here.
+M2SO -> 0.01 M + 0.01 S + 0.99 MS + MO ['M', 'S', 'MS', 'MO'] 0.005 flag False
+M2SO -> 0.04 M + 0.04 S + 0.96 MS + MO ['M', 'S', 'MS', 'MO'] 0.02 flag True
+① shapes 45 singletons 28 expected split under random permutations 0.4888888888888889
+groups folded 8 exact compositions among those groups []
+widths exactly 0? True max abs width (meV/atom) 0.0
+G7 exact rows 14 unique physical inputs 12 duplicates [['CaCl2', 'CaS'], ['MgCl2', 'MgS']]
+folded with host only [['Li2S', 'LiBr', 'LiF', 'LiI']]
+③ shapes 45 singletons 28 expected split under random permutations 0.4888888888888889
+groups folded 8 exact compositions among those groups []
+widths exactly 0? True max abs width (meV/atom) 0.0
+G7 exact rows 14 unique physical inputs 12 duplicates [['CaCl2', 'CaS'], ['MgCl2', 'MgS']]
+folded with host only [['Li2S', 'LiBr', 'LiF', 'LiI']]

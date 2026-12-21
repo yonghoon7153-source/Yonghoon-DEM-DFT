@@ -1,0 +1,225 @@
+{
+  "scope": "Strict uniform order in ONE column. All numeric fixtures are synthetic.",
+  "exact": {
+    "n": 12,
+    "all": 479001600,
+    "counts": {
+      "a": 20321280,
+      "b": 39916800,
+      "c": 119750400,
+      "ab": 5243040,
+      "abc": 4322880
+    },
+    "fractions": {
+      "a": "7/165",
+      "b": "1/12",
+      "c": "1/4",
+      "ab": "331/30240",
+      "abc": "1501/166320"
+    }
+  },
+  "counterfactual_remove_Sb5_only_U_le_3": {
+    "n": 11,
+    "all": 39916800,
+    "counts": {
+      "a": 2328480,
+      "b": 3326400,
+      "c": 9979200,
+      "ab": 590640,
+      "abc": 467424
+    },
+    "fractions": {
+      "a": "7/120",
+      "b": "1/12",
+      "c": "1/4",
+      "ab": "2461/166320",
+      "abc": "541/46200"
+    }
+  },
+  "counterfactual_remove_Al3_only_U_le_3": {
+    "n": 11,
+    "all": 39916800,
+    "counts": {
+      "a": 1693440,
+      "b": 19958400,
+      "c": 9979200,
+      "ab": 1552320,
+      "abc": 1222560
+    },
+    "fractions": {
+      "a": "7/165",
+      "b": "1/2",
+      "c": "1/4",
+      "ab": "7/180",
+      "abc": "283/9240"
+    }
+  },
+  "controls": {
+    "best_charge_only_U": 0.5,
+    "min_charge_gap": {
+      "U": 6.0,
+      "strict_b": 0,
+      "strict_c": 3,
+      "passes": false
+    },
+    "Z": {
+      "U": 3.0,
+      "strict_b": 6,
+      "strict_c": 0,
+      "passes": false
+    }
+  },
+  "q_times_Z": {
+    "scores": {
+      "Ag1": 47,
+      "Mg2": 24,
+      "Si4": 56,
+      "Zn2": 60,
+      "Y3": 117,
+      "La3": 171,
+      "Nd3": 180,
+      "In3": 147,
+      "Ga3": 93,
+      "Sb5": 255,
+      "Ta5": 365,
+      "Al3": 39
+    },
+    "same_score_on_both_sites_divide_by_20_then_apply_TS": [
+      {
+        "U": 0.0,
+        "strict_b": 6,
+        "strict_c": 3,
+        "passes": true
+      },
+      {
+        "U": 0.0,
+        "strict_b": 6,
+        "strict_c": 3,
+        "passes": true
+      }
+    ],
+    "within_q_shuffle_both_columns": {
+      "hits": 240,
+      "total": 2880,
+      "fraction": "1/12"
+    },
+    "Al3_grade_soluble_both_after_any_single_deletion_w_0.10": true
+  },
+  "TS_from_formula": {
+    "Li1": 0.29481182,
+    "Li2": 0.58653917,
+    "Li3": 0.77672484,
+    "P3": 0.67050245,
+    "Li4": 0.92642295,
+    "P4": 0.46548567,
+    "P5": 0.1595247,
+    "P6": 0.45433652,
+    "P7": 0.64774697
+  },
+  "Ag_strict_0K_gap_needed_at_823_for_fixed_competing_site": {
+    "Li2": 0.29172734,
+    "P3": 0.37569063,
+    "Li3": 0.48191301
+  },
+  "synthetic_intermediate_mixing": {
+    "input_Li_then_P_if_tuple": {
+      "Zn2": 0.03,
+      "Y3": -0.1,
+      "La3": 1.0,
+      "Nd3": 1.0,
+      "In3": -0.1,
+      "Ga3": -0.1,
+      "Sb5": 1.0,
+      "Ta5": 1.0,
+      "Ag1": -1,
+      "Mg2": -0.9,
+      "Si4": [
+        0.23,
+        0.0
+      ],
+      "Al3": -0.8
+    },
+    "results": [
+      {
+        "lam": 0,
+        "U": 3.0,
+        "strict_b": 6,
+        "strict_c": 3,
+        "passes": true
+      },
+      {
+        "lam": 0.5,
+        "U": 4.0,
+        "strict_b": 6,
+        "strict_c": 3,
+        "passes": false
+      },
+      {
+        "lam": 1,
+        "U": 3.0,
+        "strict_b": 6,
+        "strict_c": 3,
+        "passes": true
+      }
+    ]
+  },
+  "synthetic_G1_and_grade": {
+    "median_abs_difference": 0.0,
+    "max_abs_difference": 0.8,
+    "w": 0.1,
+    "X3_synthetic": {
+      "draw1": [
+        {
+          "lam": 0,
+          "U": 2.0,
+          "G4_pass": true,
+          "grade": "undecided",
+          "deletions_changing_grade": [
+            "Y3"
+          ]
+        },
+        {
+          "lam": 1,
+          "U": 2.0,
+          "G4_pass": true,
+          "grade": "undecided",
+          "deletions_changing_grade": [
+            "Y3"
+          ]
+        }
+      ],
+      "draw2": [
+        {
+          "lam": 0,
+          "U": 0.0,
+          "G4_pass": true,
+          "grade": "soluble-side",
+          "deletions_changing_grade": []
+        },
+        {
+          "lam": 1,
+          "U": 1.0,
+          "G4_pass": true,
+          "grade": "soluble-side",
+          "deletions_changing_grade": []
+        }
+      ],
+      "mean": [
+        {
+          "lam": 0,
+          "U": 1.0,
+          "G4_pass": true,
+          "grade": "soluble-side",
+          "deletions_changing_grade": []
+        },
+        {
+          "lam": 1,
+          "U": 1.0,
+          "G4_pass": true,
+          "grade": "soluble-side",
+          "deletions_changing_grade": []
+        }
+      ]
+    }
+  }
+}

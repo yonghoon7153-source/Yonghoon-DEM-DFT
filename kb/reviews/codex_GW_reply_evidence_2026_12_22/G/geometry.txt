@@ -1,0 +1,32 @@
+structures/comp1_V0_k444.cif 1ef12658d2c64346485da32038caf6503b037faa9b1355c03ed1a5b7961b3aa1
+properties/space_htcs_designs.json a3b8f52e68b7064f37c1e5739276d6132c0516f321ed6510dcf2e944e50b5d1b
+properties/space_htcs_estimand_2026_12_22.json 74ce9d7a2443f55247d416d7f4743bf6baf9266350228f6a5d2264e11494592e
+cell counts {'gate': 19, 'map': 98, 'record': 5} atoms:frequency {49: 17, 50: 30, 51: 19, 52: 10, 53: 17, 54: 29}
+eligible [('gate', 12), ('map', 33), ('record', 3)] eligible record ids ['Ca2', 'Cu1', 'Ge4']
+G5 doubled-host sizes by site [('Ag1', 'Li', 104), ('Si4', 'Li', 101), ('Si4', 'P', 105), ('Y3', 'Li', 102), ('Y3', 'P', 106)]
+G2 P-S counts before [4, 4, 4, 4] and after swapping S17 with Cl1 [4, 4, 4, 4] volume ratio 1, S/Cl swaps passing both geometry tests 16
+empty-ball bound 3.255555 A holes 136 empty at 1.9/2.0/2.2 A [28, 28, 28]
+operations by host tolerance (A), fixed Cl anchoring [(0.0001, 2), (0.001, 8), (0.01, 16), (0.2, 16)]
+largest accepted host mismatch (A) 0.0032735
+type,designs,gate_cells,unsym,orbits,near_all,near_any,mixed_all_orbits,mixed_any_orbits,base_coverage_pct
+Li1,6,1,24,2,-,-,0,0,100.0
+Li2,15,2,552,36,13,13,0,0,100.0
+Li3,29,6,6072,386,44,225,0,0,10.363
+  all-near inclusion near=0.484352 far=0.054645
+  any-near inclusion near=0.138676 far=0.054645
+Li4,17,1,42504,2672,87,1986,0,0,1.497
+  all-near inclusion near=0.235693 far=0.007541
+  any-near inclusion near=0.017536 far=0.007541
+P3,29,6,1384,106,34,87,0,0,37.736
+  all-near inclusion near=0.683995 far=0.232558
+  any-near inclusion near=0.408982 far=0.232558
+P4,17,1,112,11,6,6,0,0,100.0
+P5,4,2,4,1,-,-,0,0,100.0
+P6,4,0,96,7,3,3,0,0,100.0
+P7,1,0,1104,79,21,57,0,0,50.633
+  all-near inclusion near=0.968523 far=0.338983
+  any-near inclusion near=0.570919 far=0.338983
+host,0,0,672,45,-,-,0,0,-
+doubled-host examples: integer rows, shortest starting M image (A)
+((2, 0, 0), (0, 1, 0), (0, 0, 1)) 10.055096
+((1, 1, 0), (1, 0, 1), (0, 1, 1)) 14.220053

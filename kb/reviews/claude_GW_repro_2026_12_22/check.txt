@@ -1,0 +1,12 @@
+기준     그대로 (기준) · ✅ 카드 = 목록 = digest 인용
+잡음     확률을 1/2 로 · ✗ 다 넘을 확률이 다르다: 계산 1501/166320 · 카드 [1, 2]
+⛔ 못 잡음 Ag 셀의 Li 수 999 · ✅ 카드 = 목록 = digest 인용
+⛔ 못 잡음 Ag 자격 뒤집기 · ✅ 카드 = 목록 = digest 인용
+⛔ 못 잡음 Ag 에 Zn 의 논문 · 인용문 · ✅ 카드 = 목록 = digest 인용
+⛔ 못 잡음 섞임 온도 1 K · ✅ 카드 = 목록 = digest 인용
+⛔ 못 잡음 문턱 · 상한 칸 삭제 · ✅ 카드 = 목록 = digest 인용
+⛔ 못 잡음 기하 · 엔트로피 칸 삭제 · ✅ 카드 = 목록 = digest 인용
+machine 칸 이름: ['counts', 'controls', 'G4', 'cells', 'geometry', 'TS_eV_per_M', 'sealed_exact', 'shape', 'thresholds', 'caps_gpu_h']
+
+창 0.10 인데 뽑힌 것: [('none', None, 'lowest_observed'), ('in', 0.02, 'within_window'), ('out', 0.15, 'lowest_observed')]
+금속 0.5 % 와 2 % 의 산물 목록: ['M', 'S', 'MS', 'MO'] ['M', 'S', 'MS', 'MO']

@@ -1,0 +1,17 @@
+Synthetic fixtures only. G4 output is U, failed same-q, failed heavy, pass.
+A: cross-over. Good 0, poor 1200 except Y3 600, Al3 Li=(300,1500), P=(1500,300).
+13 differences [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1200, 1200] median 0
+col 0 min_mean Al3/Y3 900.0 600.0 G4 (0.0, ['Al3<Y3'], [], False)
+col 0 mean_min Al3/Y3 300.0 600.0 G4 (0.0, [], [], True)
+col 1 min_mean Al3/Y3 120.0 -180.0 G4 (0.0, ['Al3<Y3'], [], False)
+col 1 mean_min Al3/Y3 -425.0 -180.0 G4 (0.0, [], [], True)
+B: Good 0 except Mg2, Si4-Li (0,1400), Si4-P (1500,1500). Al3 300, poor 1200.
+Toy candidate X has Li4 500 and P4 1500. LOO recomputes grade bands at fixed w.
+13 differences [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1400] median 0
+w 100 Mg2 excluded from the 13
+col 0 method/draw index min_mean G4 (0.0, [], [], True) X S LOO ['S']
+col 0 method/draw index 0 G4 (0.0, [], [], True) X ? LOO ['?']
+col 0 method/draw index 1 G4 (16.0, ['Mg2<Zn2'], [], False) X gate failed LOO []
+col 1 method/draw index min_mean G4 (0.0, [], [], True) X S LOO ['S']
+col 1 method/draw index 0 G4 (0.0, [], [], True) X S LOO ['?', 'S']
+col 1 method/draw index 1 G4 (11.0, ['Mg2<Zn2'], [], False) X gate failed LOO []
