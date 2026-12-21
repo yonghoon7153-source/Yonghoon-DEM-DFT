@@ -121,6 +121,7 @@ export function applyJosa(text: string): string {
 /** 받침 있으면 '아', 없으면 '야' */
 export function vocative(name: string): string {
   const last = name.trim().slice(-1);
+  if (!last) return "";
   const code = last.charCodeAt(0) - 0xac00;
   if (code < 0 || code > 11171) return name;
   return name + (code % 28 ? "아" : "야");
@@ -153,10 +154,35 @@ export function joinLines(parts: Utterance[]): Utterance {
 // 슬롯에 입력한 기호는 연기 지시·말풍선 경계로 해석하지 않는다.
 export const plainSlot = (s: string) => s.replace(/[\[\]{}|\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
 
+/** 공개판이 이름 칸에 미리 넣어 두는 말. 사용자가 정한 이름이 아니라서 부르지 않는다. */
+export const PLACEHOLDER_NAME = "발표자";
+
+/** 부를 수 있는 이름. 비어 있거나 기본값이면 "" */
+export function callName(name: string) {
+  const clean = plainSlot(name);
+  return clean.replace(/ ?님$/, "") === PLACEHOLDER_NAME ? "" : clean;
+}
+
 // 설정에 '용훈님'으로 적어 둔 경우도 자막과 발화에서 '님'을 한 번만 붙인다.
 export function nameForLine(template: string, name: string) {
-  const clean = plainSlot(name);
+  const clean = callName(name);
   return template.includes("{name} 님") ? clean.replace(/^([가-힣]{2,4}) ?님$/, "$1") : clean;
+}
+
+/** 부를 이름이 없으면 부르는 말을 통째로 뺀다.
+ *  '{name} 님, 제가' → '제가' · '요즘 {name} 님 발표' → '요즘 발표' · '왔네, {nameV}!' → '왔네!'
+ *  조사가 붙은 '{name} 님이'는 문장의 일부라 남긴다. say()는 이름 칸이 빈 줄을 후보에서 뺀다. */
+export function callable(template: string, name: string) {
+  if (callName(name)) return template;
+  return template
+    .replace(/[,，]?\s*\{name(?:V\}|\} ?[님씨])(?=[.!?…~|]|$)/g, "")
+    .replace(/\{name(?:V\}|\} ?[님씨])(?:[,，]\s*|\s+)/g, "");
+}
+
+/** 이벤트 글의 이름 칸. 대사와 같은 규칙으로 채운다. */
+export function fillName(template: string, name: string) {
+  const text = callable(template, name);
+  return applyJosa(text.replace(/\{name\}/g, () => nameForLine(text, name)));
 }
 
 /** 한 대화 안에서 칭찬과 조언이 서로 다른 높임말을 쓰지 않도록 한 번만 뽑는다. */
@@ -170,8 +196,9 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   const polite = lv >= 4 && ctx.banmal !== true ? lv as 4|5 : null;
   if (polite) lv=3;
   const recent = new Set((ctx.recent ?? []).flatMap(k=>k.split("+")));
-  const vars: Record<string, string | number> = { ...ctx.vars, name: ctx.name,
-    nameV: lv === 5 && ctx.banmal && ctx.allowVocative ? vocative(ctx.name) : "" };
+  const name = callName(ctx.name);
+  const vars: Record<string, string | number> = { ...ctx.vars, name,
+    nameV: lv === 5 && ctx.banmal && ctx.allowVocative ? vocative(name) : "" };
   const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";
   // 맥락 슬롯이 비어 있는 줄은 후보에서 뺀다 (없는 기억을 지어내지 않는다) · 다 빠지면 아래 단계 줄로
   let set: (typeof DIALOGUE)[1][Situation] | null = null;
@@ -181,7 +208,7 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
     const cand = variant ?? DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
     if (!cand) continue;
     options = cand.lines
-      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}${variant ? "-p"+polite : ""}` }))
+      .map((t, i) => ({ t: callable(t, name), v: cand.voice?.[i] ? callable(cand.voice[i]!, name) : null, key: `${sit}:${l}:${i}${variant ? "-p"+polite : ""}` }))
       .filter((o) => (o.t.match(/\{\w+\}/g) ?? []).every((m) => has(m.slice(1, -1)))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
@@ -192,7 +219,7 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
   const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => {
-    if (k === "name") return nameForLine(x, ctx.name);
+    if (k === "name") return nameForLine(x, name);
     return vars[k] !== undefined ? plainSlot(String(vars[k])) : "";
   }));
   let text = fill(o.t);
@@ -229,8 +256,8 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
       emotion: advice ? gateEmotion("encourage", ctx.stage)
         : i>0 && (sit==="praise_met"||sit==="praise_improved") && ctx.stage>=3 ? "proud"
         : i>0 && sit==="before_question" ? "question" : emotion,
-      linked: i > 0 && endsWithHonorific(bubbles[i - 1], ctx.name),
-      address: addressIn(template, phrase, nameForLine(template, ctx.name)),
+      linked: i > 0 && endsWithHonorific(bubbles[i - 1], name),
+      address: addressIn(template, phrase, nameForLine(template, name)),
     };
   });
   const body = lines.map((line, i) => {

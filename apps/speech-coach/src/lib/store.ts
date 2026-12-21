@@ -2,6 +2,7 @@
 
 import { LIVE_SIZES, toOutfit, type Outfit } from "./mascotKeys.ts";
 import { onPages } from "./deployment.ts";
+import { PLACEHOLDER_NAME } from "./dialogue.ts";
 import type { SessionRecord } from "./types.ts";
 import { initialHabit, type HabitState } from "./habit.ts";
 import { PACE } from "./pace.ts";
@@ -39,7 +40,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  name: onPages ? "발표자" : "용훈",
+  name: onPages ? PLACEHOLDER_NAME : "용훈",
   paceMin: PACE.min,
   paceMax: PACE.max,
   useStt: false,

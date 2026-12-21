@@ -1,5 +1,5 @@
 import type { EventScript } from "./events.ts";
-import { applyJosa, nameForLine } from "./dialogue.ts";
+import { fillName, nameForLine } from "./dialogue.ts";
 import { toEmotion } from "./mascotKeys.ts";
 import { addressIn, type VoiceLine } from "./voicePacing.ts";
 
@@ -13,9 +13,8 @@ export function eventLines(lines: EventScript["lines"], start: number, name: str
     if (line.type === "choice" || line.speaker !== "yongsuni") break;
     if (i > start && (line.label || (line.scene ?? 0) !== (first.scene ?? 0))) break;
     const template = line.voice ?? line.text;
-    const slot = nameForLine(template, name);
-    const text = applyJosa(template.replace(/\{name\}/g, () => slot));
-    queue.push({ text, emotion: toEmotion(line.emotion), address: addressIn(template, text, slot) });
+    const text = fillName(template, name);
+    queue.push({ text, emotion: toEmotion(line.emotion), address: addressIn(template, text, nameForLine(template, name)) });
     if (line.goto) break;
   }
   return queue;

@@ -81,6 +81,7 @@ test("용순이: 단계마다 인사·칭찬·지적·복귀 대사가 실제로
   }
   assert.equal(vocative("용훈"), "용훈아");
   assert.equal(vocative("지수"), "지수야");
+  assert.equal(vocative(" "), "", "이름이 없으면 '야'만 남기지 않는다");
   assert.equal(gateEmotion("cheer", 1) === "cheer", false); // 1단계엔 응원 표정 안 열림
 });
 
