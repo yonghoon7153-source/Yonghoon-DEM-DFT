@@ -445,7 +445,7 @@ class TestFaces(unittest.TestCase):
 
 class TestTable(unittest.TestCase):
     def row(self, recs, bin_="all", pop="inner", rows="all_faces"):
-        return wb.distribution_row(recs, bin_, pop, rows, "0.11")
+        return wb.distribution_row(recs, bin_, pop, rows)
 
     @staticmethod
     def codex_203():
@@ -492,7 +492,7 @@ class TestTable(unittest.TestCase):
         self.assertEqual((round(float(r["phi_area_total"]), 4), r["phi_area_total_cap1"]), (0.9817, "0.5"))
 
     def test_G_is_W_times_phi_and_two_bond_faces_are_counted(self):
-        r = wb.distribution_row(wb.face_records(make_run(W="0.28"), "hold_2p5"), "all", "inner", "bonded_faces", "0.28")
+        r = wb.distribution_row(wb.face_records(make_run(W="0.28"), "hold_2p5"), "all", "inner", "bonded_faces")
         for tag in ("p10", "p50", "p90", "aw_p10", "aw_p50", "aw_p90"):
             self.assertAlmostEqual(float(r[f"G_face_{tag}_Jm2"]) / float(r[f"phi_{tag}"]), 0.28, places=12)
         self.assertEqual((r["n_face"], r["n_face_multi_bond"]), ("2", "1"))
@@ -575,9 +575,37 @@ class TestHandover(unittest.TestCase):
                 back, here = wb.read_face_copy(c.faces_csv, c.faces_sha256), wb.face_records(run, state)
                 self.assertEqual(back, here)
                 for bin_, pop, rows in itertools.product(wb.ORIENT_BINS, ("inner", "boundary"), ("all_faces", "bonded_faces")):
-                    self.assertEqual(wb.distribution_row(back, bin_, pop, rows, W), wb.distribution_row(here, bin_, pop, rows, W))
+                    self.assertEqual(wb.distribution_row(back, bin_, pop, rows), wb.distribution_row(here, bin_, pop, rows))
         self.assertEqual([len(r.bonds) for r in wb.read_face_copy(*(lambda c: (c.faces_csv, c.faces_sha256))(wb.handover_copies(run)["hold_2p5"]))],
                          [0, 0, 2, 1, 0, 1])                   # face 3 keeps both of its bonds in the 2.5 MPa copy
+
+    def test_the_reader_rebuilds_the_table_without_our_module(self):
+        """Only the two files and the written definitions (own code, exact decimals): every distribution cell comes out the same."""
+        c = wb.handover_copies(make_run(W="0.28"))["hold_2p5"]
+        table, faces = [[dict(zip(x[0].split(","), y.split(","))) for y in x[1:-1]] for x in
+                        (b.decode("utf-8").split("\n") for b in (c.table_csv, c.faces_csv))]
+        for row in table:
+            sel = [f for f in faces if f["population"] == row["population"] and row["orient_bin"] in ("all", f["orient_bin"])
+                   and (row["rows"] == "all_faces" or f["face_class"] == "bonded")]
+            self.assertEqual(int(row["n_face"]), len(sel))
+            total = sum((F(f["A_GB_um2"]) for f in sel), F(0))
+            self.assertEqual(float(row["A_face_um2"]), float(total))
+            for name, col, unit in (("phi", "phi_f", ""), ("sigma_face", "sigma_face_MPa", "_MPa"), ("G_face", "G_face_Jm2", "_Jm2")):
+                xs = sorted(F(f[col]) for f in sel)
+                for k in (10, 50, 90):
+                    count, area = row[f"{name}_p{k}{unit}"], row[f"{name}_aw_p{k}{unit}"]
+                    if not sel:
+                        self.assertEqual((count, area), ("N/A", "N/A"))
+                        continue
+                    self.assertEqual(F(count), xs[-(-len(xs) * k // 100) - 1])
+                    self.assertEqual(F(area), min(x for x in xs if 100 * sum(F(f["A_GB_um2"]) for f in sel if F(f[col]) <= x) >= k * total))
+            for cls in ("pore_nbr", "geo_only", "broken"):
+                got = row[f"ub_{cls}_count_frac"], row[f"ub_{cls}_area_frac"]
+                if row["rows"] == "bonded_faces" or row["population"] == "boundary" or not sel:
+                    self.assertEqual(got, ("N/A", "N/A"))
+                else:
+                    mine = [F(f["A_GB_um2"]) for f in sel if f["face_class"] == cls]
+                    self.assertEqual(tuple(map(float, got)), (len(mine) / len(sel), float(sum(mine, F(0)) / total)))
 
     def test_C103_an_area_keeps_its_digits_through_the_file(self):
         run = make_run()
@@ -585,7 +613,7 @@ class TestHandover(unittest.TestCase):
         faces = tuple(run.faces[k]._replace(face_id=k + 1, A_GB_um2=wb.canon(A[k]), n=normal("0.9")) for k in range(2))
         run = run._replace(faces=faces, bonds=(run.bonds[1]._replace(face_id=2),))
         c = wb.handover_copies(run)["hold_2p5"]
-        row = wb.distribution_row(wb.read_face_copy(c.faces_csv, c.faces_sha256), "all", "inner", "all_faces", "0.11")
+        row = wb.distribution_row(wb.read_face_copy(c.faces_csv, c.faces_sha256), "all", "inner", "all_faces")
         self.assertNotEqual(row["phi_aw_p50"], "0.0")          # 0.9999999999999999 of 1.9999999999999999 is below one half
         self.assertIn(b",0.9999999999999999,", c.faces_csv)
 
@@ -597,7 +625,7 @@ class TestHandover(unittest.TestCase):
         other = run._replace(faces=tuple(f._replace(face_id=new[f.face_id]) for f in run.faces),
                              bonds=tuple(b._replace(face_id=new[b.face_id]) for b in run.bonds))
         for bin_, rows in itertools.product(wb.ORIENT_BINS, ("all_faces", "bonded_faces")):
-            self.assertEqual(*[wb.distribution_row(wb.face_records(r, "hold_2p5"), bin_, "inner", rows, "0.11") for r in (run, other)])
+            self.assertEqual(*[wb.distribution_row(wb.face_records(r, "hold_2p5"), bin_, "inner", rows) for r in (run, other)])
 
     def test_C101_shortened_bond_list_or_edited_value_is_refused(self):
         c = wb.handover_copies(make_run())["hold_2p5"]
@@ -704,6 +732,46 @@ class TestRegistrationText(unittest.TestCase):
                      "no_face", "zero_area", "qa_eq_min", "qa_eq_max", "no_bonded_face_in_bin", "no_face_in_bin", "bonded_only_row", "boundary_row",
                      "bond_list_sha256", "log_radius_bins", "linear80_radius_bins", "handover_copies", "read_face_copy", "area_quantiles"):
             self.assertIn(f"`{name}`", text)
+
+    def test_new_numbers_in_the_text_are_what_the_module_gives(self):
+        text = self.REG.read_text(encoding="utf-8")
+        want = []
+        rules = {r: wb.compare_radius_rules(r, "0.5") for r in ((0.005, 0.35), (0.01, 0.35), (0.05, 0.25))}
+        L = {r: (c["linear80"]["weakest_phi_ratio"], c["linear80"]["weakest_F_ratio"], c["log"]["n_bins"]) for r, c in rules.items()}
+        a, b, c = L.values()
+        want += [f"범위 0.005–0.35 µm 이면 선형 80 = {a[0]:.2f} · {a[1]:.2f} 배 ↔ 로그 {a[2]} 구간", f"0.01–0.35 이면 {b[0]:.2f} · {b[1]:.2f} ↔ 로그 {b[2]} 구간",
+                 f"0.05–0.25 이면 {c[0]:.2f} · {c[1]:.2f} ↔ 로그 {c[2]} 구간", " · ".join(str(math.ceil((hi - lo) / (0.04 * lo) - 1e-9)) for lo, hi in rules) + " 구간"]
+        u = float(wb.log_radius_bins([0.05, 0.25], "0.5").a_used[0])
+        want += [f"n = {c[2]} · 0.05 의 구간 값 {u:.7f} (+{(u / 0.05 - 1) * 100:.2f} %) → φ {(u / 0.05) ** 2:.3f} 배 · F_rc {(u / 0.05) ** 1.5:.3f} 배"]
+        lin = float(wb.linear80_radius_bins([0.05, 0.25]).a_used[0])
+        want += [f"계수 반경 {lin:.5f} 로는 {(0.25 / lin) ** 2:.2f} · {(0.25 / lin) ** 1.5:.2f}", f"{u:.6f} 로는 {(0.25 / u) ** 2:.2f} · {(0.25 / u) ** 1.5:.2f} 배"]
+        span = lambda a, p: f"{(0.25 / a / 1.02) ** p:.{2 if a < 0.25 else 3}f}–{(0.25 / a * 1.02) ** p:.{2 if a < 0.25 else 3}f}"      # noqa: E731
+        want += [f"{span(0.07, 2)} · {span(0.07, 1.5)} 와 {span(0.30, 2)} · {span(0.30, 1.5)} 안", f"{span(0.07, 2)} · {span(0.05, 2)} 배",
+                 f"{1.02 ** -2:.3f}–{1.02 ** 2:.3f} 배", f"{1.02 ** -1.5:.3f}–{1.02 ** 1.5:.3f} 배"]
+        small = [wb.face_record(*two_bond_face((0.25,), x), "S3", "0.11").phi for x in ("0.10", "0.059")]
+        want += [f"A_GB 0.10 µm² → φ {small[0]:.3f} · G_face {small[0]:.3f} W · A_GB 0.059 µm² → {small[1]:.3f} · {small[1]:.3f} W"]
+        Frc = lambda a, W: float(wb.critical_force_nN(a, W)) / 1000.0                             # noqa: E731
+        pair = [(Frc(x, 0.11) + Frc(0.25, 0.11), max(Frc(x, 0.11) * (x + 0.25) / x, Frc(0.25, 0.11))) for x in (0.10, 0.12)]
+        want += [f"합 {pair[0][0]:.2f} µN · 피크 {pair[0][1]:.2f} µN (합이 {(pair[0][0] / pair[0][1] - 1) * 100:.1f} % 크다)",
+                 f"{pair[1][0]:.2f} · {pair[1][1]:.2f} ({(pair[1][0] / pair[1][1] - 1) * 100:.1f} %)"]
+        a_eq = math.sqrt((0.10 ** 2 + 0.25 ** 2) / 2.0)
+        two = [wb.face_record(*two_bond_face(x, "0.322"), "S3", "0.11") for x in ((0.10, 0.25), (a_eq, a_eq))]
+        want += [f"({a_eq:.6f}, {a_eq:.6f}) µm", f"φ_f {two[0].phi:.6f} 이 같지만 σ_face 는 {two[0].sigma:.2f} ↔ {two[1].sigma:.2f} MPa",
+                 f"1 + 7√7 = {1 + 7 * math.sqrt(7):.2f} ↔ 10√5 = {10 * math.sqrt(5):.2f}", f"{1 / 0.134:.2f} 배 갈린다", f"1/0.91 = {1 / 0.91:.4f} 배"]
+        e4 = lambda lo, hi, W: f"{0.966 / Frc(hi, W):.2f}–{0.966 / Frc(lo, W):.2f}"                # noqa: E731   3.0 MPa x 0.322 um2
+        w = 1.02
+        want += [f"= {e4(.05, .07, .11)} (W 0.11) · {e4(.05, .07, .56)} (W 0.56) · 100 MPa = {e4(.14, .20, .11)} · {e4(.14, .20, .56)} · 400 MPa = {e4(.24, .30, .11)} · {e4(.24, .30, .56)}",
+                 f"10 MPa {e4(.05 / w, .07 * w, .11)} · {e4(.05 / w, .07 * w, .56)}"]
+        beds, phi, sig = ((.05, .07), (.14, .20), (.24, .30)), lambda a: math.pi * a * a / 0.322, lambda a, W: Frc(a, W) / 0.322
+        three = lambda f, w=1.0: [(f(lo / w), f(hi * w)) for lo, hi in beds]                      # noqa: E731
+        r2, r0 = lambda x: f"{x[0]:.2f}–{x[1]:.2f}", lambda x: f"{x[0]:.0f}–{x[1]:.0f}"
+        g = lambda W, w=1.0: [f"{W * x:.3f}–{W * y:.3f}" if k == 0 else f"{W * x:.2f}–{W * y:.2f}" for k, (x, y) in enumerate(three(phi, w))]        # noqa: E731
+        p0 = [r2(x) for x in three(phi)]
+        want += [f"10 MPa {p0[0]} · 100 MPa {p0[1]} · 400 MPa {p0[2]}", "φ_f " + " · ".join(r2(x) for x in three(phi, w))]
+        for W in (0.11, 0.56):
+            want += [f"(W {W}) ≈ " + " · ".join(r0(x) for x in three(lambda a: sig(a, W))) + " MPa", f"(W {W}) " + " · ".join(r0(x) for x in three(lambda a: sig(a, W), w)) + " MPa",
+                     f"(W {W}) ≈ " + " · ".join(g(W)) + " J/m²", f"(W {W}) " + " · ".join(g(W, w)) + " J/m²"]
+        self.assertEqual([x for x in want if x not in text], [])
 
     def test_printed_examples_are_the_output_of_this_file(self):
         blocks = [b.split("```")[0] for b in self.MAP.read_text(encoding="utf-8").split("```text\n")[1:]]

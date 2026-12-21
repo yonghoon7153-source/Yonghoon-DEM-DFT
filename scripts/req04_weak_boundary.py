@@ -403,10 +403,11 @@ TABLE_COLUMNS = (RUN_KEYS + ("state", "P_op_MPa", "orient_bin", "population", "r
                  + QUAL_COLUMNS + ("W_basis", "bonding_fraction_basis", "limit_statement", "handover", "na_reason", "face_list_ref"))
 
 
-def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, rows: str, W_Jm2) -> Dict[str, str]:
+def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, rows: str) -> Dict[str, str]:
     """표 한 줄의 분포 칸.  분모 = 그 줄의 면 (방위 구간 · 집단 안) — 전체 면이 아니다.
 
     all_faces = 결합 없는 면도 0 으로 남긴다 · bonded_faces = 결합 있는 면만 (ub 칸 = N/A · 면 0 이면 분포 칸만 N/A).
+    분위는 사본에 적히는 세 값 (φ_f · σ_face · G_face) 의 글자로 센다 → 사본의 세 열과 A_GB 만으로 같은 분위가 나온다.
     """
     if bin_ not in ORIENT_BINS or population not in ("inner", "boundary") or rows not in ("all_faces", "bonded_faces"):
         raise WeakBoundaryError("bad_row_key", f"{bin_} · {population} · {rows}")
@@ -419,13 +420,12 @@ def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, 
                q_flags="", qa_flags="")
     why = []
     if use:
-        W, areas, qf, qaf = exact(W_Jm2), [r.area for r in use], [], []
-        for name, unit, vals, val in (("phi", "", [r.key for r in use], lambda q: math.pi * float(q)),
-                                      ("sigma_face", "_MPa", [r.capacity for r in use], float),
-                                      ("G_face", "_Jm2", [r.key for r in use], lambda q: math.pi * float(W * q))):
+        areas, qf, qaf = [r.area for r in use], [], []
+        for name, unit, vals in (("phi", "", [r.phi for r in use]), ("sigma_face", "_MPa", [r.sigma for r in use]),
+                                 ("G_face", "_Jm2", [r.G for r in use])):
             for tag, qs, sink in (("", count_quantiles(vals), qf), ("_aw", area_quantiles(vals, areas), qaf)):
                 for k in QUANTILES:
-                    out[f"{name}{tag}_p{k}{unit}"] = canon(val(qs[k].exact))
+                    out[f"{name}{tag}_p{k}{unit}"] = canon(qs[k].value)
                     sink.extend(f"{name}{tag}_p{k}={f}" for f in qs[k].flags)
         out["q_flags"], out["qa_flags"] = ";".join(qf), ";".join(qaf)
         disks = [r.key * r.area for r in use]                  # Σ a_used² (면마다)
@@ -460,7 +460,7 @@ def table_rows(run: Run, state: str, face_list_ref: str = NA, recs: Optional[Lis
             for rows in ("all_faces", "bonded_faces"):
                 row = {c: run.keys.get(c, "") for c in RUN_KEYS}
                 row.update(state=state, P_op_MPa=P_OP_MPA[state], orient_bin=bin_, population=pop, rows=rows)
-                row.update(distribution_row(recs, bin_, pop, rows, run.keys["W_Jm2"]))
+                row.update(distribution_row(recs, bin_, pop, rows))
                 row.update(brk)
                 row.update({c: NA if state == "S3" else q.get(c, "") for c in QUAL_COLUMNS})
                 row.update(W_basis=W_BASIS, bonding_fraction_basis=BONDING_FRACTION_BASIS, limit_statement=LIMIT_STATEMENT,
