@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15"
 date: 2026-12-15
-updated: 2026-12-18
+updated: 2026-12-21
 tags: [dem, w_ad, grain-boundary, ibb, block, fetch]
-status: 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · agy) 반영 판 (12-16 · 스냅숏 한 번 · 별칭 가림 · 누출 검사 · worktree 있으면 멈춤) · 리뷰 GM (Codex) 반영 판 (12-17 · 주소 · 대소문자 누출 · 가리기 전 PP 신원 · 보낼 커밋 대조 · 세션 전용 ref · 010r1 봉인 채움) · 리뷰 GN (Codex) 반영 판 (12-17 · 주소 — 라벨 · 확장자 · 서식 · 머리 줄 칸 · 밑줄 · 태그 안 보냄 · 이 세션 ref 끝 정리) · 리뷰 GP (Codex) 반영 판 (12-17 · 서식 겹침 — 검사본 여럿 · 못 읽은 서식이면 멈춤 · QE 판 예외 = 이 잡 단계 출력 + 확인한 빌드 판 · 이 세션 ref 를 원격 가지와 대조) · 리뷰 GQ (Codex) 반영 판 (12-18 · 숫자 라벨 + 강조 — 강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 지움 검사본 일곱 꼴 + 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 안 보이는 글자 (Default_Ignorable 다) · 못 푼 바이트 · ls-remote 끝 코드 0 + 줄 꼴 하나 · 블록 지문 `a93de97bf362ce7f` (전 `8bc2dbb6ca3879dc`)) · 리뷰 GR (Codex) 반영 판 (12-18 · 줄 · 셀 · 블록 경계 태그 → 공백 검사본 (br · pre + CommonMark 0.31.2 HTML 블록 이름 62) · EMS (1,2,1,1) · 블록 지문 `ba381f6618699818` (전 `a93de97bf362ce7f` · 중간 `14894e28ec224b0a` = 경계 태그 br · td · th · tr 넷만)) · 아직 안 냄
+status: 블록 · 가짜 HOME 시험 준비 끝 · 리뷰 GL (Codex · agy) 반영 판 (12-16 · 스냅숏 한 번 · 별칭 가림 · 누출 검사 · worktree 있으면 멈춤) · 리뷰 GM (Codex) 반영 판 (12-17 · 주소 · 대소문자 누출 · 가리기 전 PP 신원 · 보낼 커밋 대조 · 세션 전용 ref · 010r1 봉인 채움) · 리뷰 GN (Codex) 반영 판 (12-17 · 주소 — 라벨 · 확장자 · 서식 · 머리 줄 칸 · 밑줄 · 태그 안 보냄 · 이 세션 ref 끝 정리) · 리뷰 GP (Codex) 반영 판 (12-17 · 서식 겹침 — 검사본 여럿 · 못 읽은 서식이면 멈춤 · QE 판 예외 = 이 잡 단계 출력 + 확인한 빌드 판 · 이 세션 ref 를 원격 가지와 대조) · 리뷰 GQ (Codex) 반영 판 (12-18 · 숫자 라벨 + 강조 — 강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 지움 검사본 일곱 꼴 + 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 안 보이는 글자 (Default_Ignorable 다) · 못 푼 바이트 · ls-remote 끝 코드 0 + 줄 꼴 하나 · 블록 지문 `a93de97bf362ce7f` (전 `8bc2dbb6ca3879dc`)) · 리뷰 GR (Codex) 반영 판 (12-18 · 줄 · 셀 · 블록 경계 태그 → 공백 검사본 (br · pre + CommonMark 0.31.2 HTML 블록 이름 62) · EMS (1,2,1,1) · 블록 지문 `ba381f6618699818` (전 `a93de97bf362ce7f` · 중간 `14894e28ec224b0a` = 경계 태그 br · td · th · tr 넷만)) · 리뷰 GS (Codex · agy ⚑보조 · 사용자 12-21 '셋 다 권고대로') 반영 판 (12-21 · 화면 기준 보기 하나 더 (숨김 상자 · 안 보이는 태그 17 · 화면 블록 57) · 강조 'o' · 짝 '__x__' · 링크 벗김 (CommonMark · 못 풀면 멈춤) · 문자 참조 · NFKC · 줄 · 쪽 넘김 빈칸 · 원시 HTML · HTML5 속성 꼴 · 서식 가드 (다 못 푸는 서식이 주소 꼴 · 이름 조각에 닿으면 멈춤) · 파일 이름 꼴 · 호출자 IFS · 검사한 sha256 · 증명 다시 대조 · 검사본 상한 512 · 블록 지문 `7564d9a086718064` (전 `ba381f6618699818`)) · 아직 안 냄
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -101,6 +101,28 @@ evidenceScope: multi-source-primary
    (확인한 판이 세 토막이라 지금은 이 예외가 실제로 빼는 것이 없어요 — 판이 바뀌면 블록을 새로 내요 · 전 판은 아무 `NN_….out` (`99_sample.out` 도) 맨 앞 머리 줄의 아무 판 수 (네 · 다섯 토막 · 태그 든 판) 를 믿어 `v.<주소>` 가 통과했다 ·
    12-17 리뷰 GN P1-1 — 그 전 판은 그 꼴이면 파일 어디의 줄이든 뺐다 · 전전 판은 대문자 호스트 이름 · IPv6 · 문장 끝 점 IPv4 · 파일 이름의 주소를 못 봤다) ·
    `a::b` 꼴 (콜론 둘) 은 영문자 · 숫자에 바로 붙으면 C++ · Fortran 이름 (`std::bad_alloc`) 으로 보고 빼고 · 밑줄 (`_`) · 점 · `=` 뒤면 주소로 본다 ·
+   **12-21 리뷰 GS (Codex · agy ⚑보조 · 처분표 `kb/reviews/claude_GS_reconcile_dem03_gr_fix_bundle_2026_12_21.md` · 사용자 12-21 '셋 다 권고대로') 로 더한 검사본 · 가드** —
+   · **화면 기준 보기 (S1 · 사용자 ②)** — 지금 BRK 64 보기는 그대로 두고 하나 더 만들어요: 한 줄 안 숨김 상자 (`style` · `script` · `template` · `title`) 는 내용째 빈칸 하나 · 빈 글 두 꼴 ·
+     화면에 칸을 안 만드는 17 개 (`base` · `basefont` · `body` · `col` · `colgroup` · `frame` · `frameset` · `head` · `html` · `link` · `menuitem` · `noframes` · `param` · `title` · `track` · `option` · `optgroup`) 와 인라인 · 모르는 이름은 빈 글 ·
+     화면 블록 · 바꿔 넣는 태그 57 개 (BRK 에서 위 17 개를 빼고 `hgroup` · `xmp` · `listing` · `textarea` · `select` · `button` · `input` · `img` · `svg` · `noscript` 를 더함) 는 빈칸 하나 —
+     어느 보기에서든 주소 · 이름이면 멈추니 두 리뷰어 안 어느 쪽보다도 느슨하지 않아요 (전 판은 BRK 가 `<link>` 를 띄워 `192.0.<link>…` 꼴 주소를 끊었고 · `<style>111</style>` 의 내용을 라벨처럼 주소에 붙였다) ·
+   · **강조 차례 (S2)** — `*` · `~` · `` ` `` 를 먼저 다 벗긴 뒤 낱말 안 `_` 를 판단하는 꼴 ('o') 과 짝 `__x__` → `x` 꼴 ('p') 을 더해요 (전 판은 백틱 · `__` 를 벗기기 전에 밑줄 경계를 봐서 ``job_111_`2001:d`b8…`` 의 라벨이 주소에 붙었다) ·
+   · **링크 벗김 (S3)** — 줄마다 왼쪽부터 읽어요 (CommonMark 처럼 바깥 링크가 먼저 닫히면 그 제목 · 목적지 안은 다시 안 읽음): 인라인 `[글](목적지 "제목")` (괄호 짝 목적지 · `"…"` · `'…'` · `(…)` 제목 · `<…>` 목적지) ·
+     그림 `![글](…)` · 이름 참조 `[글][이름]` · 접은 참조 `[글][]` · 정의 (`[이름]: …`) 가 있는 줄임 참조 `[글]` → 글 ·
+     **링크로 안 풀리는 `](` (여는 `[` 가 이 줄에 없음 · 목적지 · 제목이 안 닫힘 · 링크 글 안 링크) · `(` 뒤 1,000 자 (LCAP) 안에 안 닫히는 목적지 · 제목 · 여러 줄 링크는 못 읽은 서식으로 멈춰요**
+     (θ 판에서 나온 교차 구간 · 2,000 자 넘는 제목을 괄호 짝으로 대신 읽기를 안 옮김 — 대신 읽지 않고 멈춤) ·
+   · **바탕 더 (S8 · 문자 참조 · NFKC)** — FF · VT · NEL 은 `CTL` 이 지우는 꼴은 두고 빈칸 하나로 바꾼 바탕을 더해요 · 문자 참조 (`&period;` · `&#46;` · `&#x2e;`) 를 푼 바탕 · NFKC (전각 `～` → `~` …) 바탕 · 링크를 벗긴 바탕을 차례로 겹쳐
+     (다르면 다 · 최대 16) 그 바탕마다 태그 · 주석 · 경계 · 화면 기준 · 강조 꼴을 다 봐요 ·
+   · **원시 HTML (S15)** — 처리 지시 `<?…?>` · CDATA · 선언 `<!X …>` 는 지우고 (안 닫혔으면 못 읽은 서식) · 짧은 주석 `<!-->` · `<!--->` · HTML5 닫음 `--!>` · HTML5 속성 꼴 (`<b class="x"id="y">` · `<b/class=x>` · `<b/ >`) 을 읽어요 ·
+   · **검사본 상한** — 한 파일 512 벌을 넘으면 못 읽은 서식 (서식 조합이 너무 많음 · 실패로 닫힘) · 못 읽은 서식이 이미 있는 파일은 서식 벗긴 검사본을 안 만들어요 (글자 그대로만 — 멈추는 것은 같고 · 압축 파일 같은 바이너리가 검사본 수 × 크기로 느려지지 않게) ·
+   · **서식 가드 (사용자 ③ · 검사본과 따로)** — 서식 풀이는 GM 부터 GS 까지 차례마다 새 우회가 나왔어요. 그래서 **다 못 푸는 서식이 주소 꼴 조각 · 이름 조각에 닿은 줄이면 자동 전송을 멈춰요** (파일:줄만 찍음 · 내용은 안 찍음):
+     서식 자리 = ANSI · 제어 · 안 보이는 글자 · 겹쳐 쓰기 · 꺾쇠 (태그 · 주석 · CDATA · 처리 지시 · 선언 — 그 끝이나 줄 끝까지) · 풀리는 문자 참조 · 역슬래시 이스케이프 ·
+     짝이 있는 강조 묶음 (`*` · `~` · `` ` `` 는 한 줄에 둘 넘게 · `_` 는 낱말 밖 묶음이 둘 넘게) · `]` 와 `(` 사이 강조 · (그것을 지운 줄에) 링크 꼴이 있으면 대괄호 · `](` 뒤 (목적지 "제목") · `][` 뒤 [이름] (왼쪽부터 · 앞 링크 목적지 안 `](` 는 건너뜀) — 원문 줄과 NFKC 줄 둘 다 ·
+     닿음 = 서식 자리를 지운 (바꾼) 글에서 — 꺾쇠 · 링크 꼴 (굳은 서식) 은 IPv4 조각 (0–255 토막이 점으로 둘 넘게 이어짐) · IPv6 조각 (콜론 둘 넘게 · 16 진 토막 둘 넘게 · C++ `a::b` 빼고) 의 끝이나 안 ·
+     그 밖 (무른 서식) 은 조각 안 (IPv4 는 세 토막 넘게 — 곱셈 `1.0*2 + 0.5*2` 같은 두 토막은 아님) · 또는 낱말 가운데 서식 자리 앞뒤 세 글자가 홈 경로 · 계정 · 호스트 이름의 영문자 · 숫자 세 글자 조각 (숫자만인 조각 빼고) ·
+   · **파일 이름 인계 꼴 (S16)** — 회수 파일 이름이 `[A-Za-z0-9_.][A-Za-z0-9_.-]*` (앞 `-` 아님) 가 아니면 멈춰요 (전 판은 `notes(1).log` 를 push 한 뒤 판독이 거부했고 · `-note.txt` 는 `sha256sum` 옵션으로 읽혔다 · `RAW_SHA256SUMS` 는 `sha256sum --`) ·
+   · **부른 셸 IFS (S9)** — 서브셸 머리에서 `IFS=$' \t\n'` 로 되돌리고 `IFS=' ' read -r NF K` · `while IFS=' ' read -r r o h` 로 적어 둬요 · sha256 은 `h64` (보통 파일 · 링크 아님 · `sha256sum` 끝 코드 0 · 64 자 16 진 — 아니면 멈춤 · 전 판은 `| cut` 가 끝 코드를 삼켰다) ·
+     쓴 `redaction_proof.txt` 는 `rd.py proof` 가 결속 목록 · 가린 사본에서 바이트로 다시 만들어 같을 때만 다음으로 가요 (전 판은 `IFS=$'\n\t'` 셸에서 `… OUT_SHA256  raw= red=` 를 rc 0 으로 push 했다 · 그 뒤 재회수도 막혔다) ·
    collect 의 `PP_LOCAL=` 줄은 **회수 시각의 참고 기록**이다 (잡 폴더 `pseudo_local` 을 그때 `PSEUDO_SHA256` 으로 본 값 — 실행 당시 무엇을 읽었는지의 증거가 아니다 · 12-17 리뷰 GM M2) · 실행 당시 쪽 증거는 영수증 `PP_SHA256` 과 ② 의 가리기 전 PP 신원이다 ·
    `RAW_SHA256SUMS` 만들고 `sha256sum -c` · **마지막에 잡 폴더 (맨 위 보통 파일 · `*.EXIT` 빼고) 가 스냅숏과 이름 · 바이트까지 같은지 다시 본다** (회수 중에 바뀌었으면 멈춤 — 회수본은 스냅숏이라 섞이지는 않지만, 아직 쓰는 것이 있다는 뜻이다).
 6. **⑥ 커밋 → push (마지막 줄)** — 색인이 회수 폴더 밖을 건드리지 않는지 · 더한 파일 수 = 회수 파일 수 확인 뒤 커밋 ·
@@ -148,7 +170,8 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 멈추면 `⛔ …` 한 줄 (까닭) 과 `⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 …` 가 나와요. 그 두 줄을 이 세션에 붙여 주세요.
 ④ 에서 이 세션 ref 를 받은 뒤 멈추면 그 사이에 끝 정리 줄이 하나 더 나와요 — `✓ 이 세션 ref 지움 (…)` 이면 남은 것 없음, `⛔ 이 세션 ref 정리 실패 — <이름> 가 남았다 (…)` 면 그 줄도 같이 붙여 주세요.
 받은 SHA 가 원격 가지와 다르거나 원격 가지를 못 읽어 ④ 에서 멈추면 그 ref 는 일부러 남겨요 (같은 '정리 실패 — 남았다' 줄로 알려요 · 그 줄을 붙여 주세요).
-주소 · 이름이 서식 (ANSI 색 · 태그 · 주석 · 강조 · 안 보이는 글자) 으로 갈려 있던 자리는 `파일:줄(서식 벗김)` 으로 찍혀요. 못 읽은 서식은 `⛔ 못 읽은 서식이 있다 — … (파일:줄 …)` 로 찍혀요 (파일 이름의 제어 글자 · 못 푼 바이트 · 안 보이는 글자는 `?` 로 바꿔 찍어요).
+주소 · 이름이 서식 (ANSI 색 · 태그 · 주석 · 강조 · 안 보이는 글자 · 링크 · 문자 참조 …) 으로 갈려 있던 자리는 `파일:줄(서식 벗김)` 으로 찍혀요. 못 읽은 서식은 `⛔ 못 읽은 서식이 있다 — … (파일:줄 …)` 로 찍혀요 (파일 이름의 제어 글자 · 못 푼 바이트 · 안 보이는 글자는 `?` 로 바꿔 찍어요 · 검사본 상한은 `파일(검사본 512 넘음)`).
+서식 가드는 `⛔ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — … (파일:줄 …)` (줄 내용은 안 찍어요) · 파일 이름 꼴은 `⛔ 회수 파일 이름이 인계 규약 꼴 … 이 아니다` · 증명 다시 대조는 `⛔ 가린 회수 증명 (redaction_proof.txt) 이 결속 목록 · 가린 사본과 다르다` · sha256 검사는 `⛔ … 의 sha256 을 못 셌다` 로 찍혀요.
 원격 가지를 못 읽어 ④ 에서 멈춘 줄에는 `ls-remote 끝 코드 N` 이 같이 나와요 (0 인데 멈췄으면 줄 꼴이 `<SHA><탭>refs/heads/<가지>` 하나가 아니었다는 뜻이에요).
 
 ## 회수 뒤 (클라우드)
@@ -167,22 +190,34 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 - 주소 꼴은 꼴만 봐요 (조회하지 않아요) — 주소처럼 생긴 다른 글 (검증한 QE 머리 줄 밖의 네 토막 판 번호 · 밑줄 뒤 `ab::cd` 같은 이름 등) 도 멈춰요. 그때는 그 줄을 이 세션에 붙이면 버전 칸을 더할지 같이 봐요.
 - 확인한 빌드 판 (`QE_V` = `7.4.1`) 은 블록에 박은 값이에요 — 실행기가 QE 판을 따로 적지 않아서 잡 기록에서 읽지 못해요 (실행기 기본 `PW` 경로 `qe-7.4.1-gpu` · 402147 실물 머리 줄과 같은지는 구조 시험이 봐요 · 판이 바뀌면 블록을 새로 내요).
   세 토막이라 지금은 이 예외가 실제로 빼는 것이 없어요 (세 토막 수는 IPv4 꼴이 아니에요) — 남겨 둔 것은 길 자체이고, 네 토막 판으로 바꿔 끼운 블록으로만 시험해요 (c17).
-- 서식 벗김은 ANSI 이스케이프 (7 · 8 비트) · 제어 · 8 비트 제어 · 못 푼 바이트 · 안 보이는 글자 (Default_Ignorable) · 한 줄 안의 꺾쇠 태그 · HTML 주석 · 강조 (`*` · `_` · `~` · `` ` ``) 뿐이에요 — HTML 엔티티 (`&#46;`) · 퍼센트 인코딩 · 전각 숫자 · 마크다운 역슬래시 (`\.`) · JSON 이스케이프 (`\u002e`) 같은 다른 꼴로 갈린 주소 · 이름은 못 봐요.
-  줄을 넘는 꺾쇠 태그 (`<span` 다음 줄 `…>`) 는 안 벗겨서 그런 태그가 가른 주소는 못 봐요 (여러 줄 주석 · 겹쳐 쓰기 · 안 닫힌 이스케이프는 못 읽은 서식으로 멈춰요).
+- 서식 벗김은 ANSI 이스케이프 (7 · 8 비트) · 제어 · 8 비트 제어 · 못 푼 바이트 · 안 보이는 글자 (Default_Ignorable) · FF · VT · NEL (지움 · 띄움 두 꼴) · 문자 참조 (`&#46;` · `&period;` …) · NFKC 호환 꼴 (전각 숫자 · 물결 …) · 한 줄 안의 링크 · 꺾쇠 태그 · HTML 주석 · 원시 HTML · 강조 (`*` · `_` · `~` · `` ` ``) 뿐이에요 —
+  퍼센트 인코딩 · 마크다운 역슬래시 (`\.`) · JSON 이스케이프 (`\u002e`) 같은 다른 꼴로 갈린 주소 · 이름은 검사본이 못 봐요 (역슬래시 이스케이프는 서식 가드가 멈춰요 · 퍼센트 · JSON 꼴은 가드도 서식으로 안 봐요 · 12-21 리뷰 GS 전 판은 문자 참조 · 전각 꼴도 못 봤다).
+  줄을 넘는 꺾쇠 태그 (`<span` 다음 줄 `…>`) 는 안 벗겨서 그런 태그가 가른 주소는 검사본이 못 봐요 (여러 줄 주석 · 겹쳐 쓰기 · 안 닫힌 이스케이프 · 여러 줄 링크 · 안 닫힌 원시 HTML 은 못 읽은 서식으로 멈춰요 ·
+  12-21 부터 서식 가드는 줄 끝에 남은 안 닫힌 꺾쇠 (`192.0.<b`) 가 주소 꼴 조각 끝에 닿으면 멈춰요).
   못 읽은 서식으로 멈추는 것도 꼴만 봐요 — 진행 막대를 CR 로 그리는 로그가 잡 폴더 맨 위에 있으면 그 때문에 멈춰요 (저장소 실물 7,602 파일을 새 검사로 돌려 보니 새로 나온 주소 꼴은 0 개 · 못 읽은 서식은 다른 도구의 진행 막대 로그 50 개와 여러 줄 주석이 든 UPF 4 개뿐이었어요 —
   QE · 실행기 출력은 하나도 안 걸렸고 · UPF 는 `pseudo_local` 폴더라 회수가 안 봐요).
   영문자 · 숫자에 바로 붙은 콜론 둘 IPv6 (`addrfe80::7` 꼴 · 구분자 없음) 는 C++ 이름 (`std::bad_alloc`) 과 못 갈라서 안 멈춰요 (밑줄 · 점 · `=` · 공백 같은 구분자가 있으면 멈춰요) · `-` · `_` 로 이은 네 토막 (`ip-…` 꼴 호스트 이름) 은 주소 꼴로 안 봐요.
-- 강조 벗김 꼴은 갈래마다 같은 처리 (그대로 · 다 지움 · 낱말 밖만 지움) 를 고른 일곱 꼴과 CommonMark 꼴 (`_` 만 낱말 밖만 · 나머지 다 지움) 하나, 여덟뿐이에요 (12-18 리뷰 GQ P1-2 · GR P1-1) — **같은 갈래 글자가 낱말 안에서 숫자 라벨 경계와 주소 토막 안을 함께 가르는 꼴**
+- 강조 벗김 꼴은 갈래마다 같은 처리 (그대로 · 다 지움 · 낱말 밖만 지움) 를 고른 일곱 꼴과 CommonMark 꼴 (`_` 만 낱말 밖만 · 나머지 다 지움) 하나, 그리고 12-21 리뷰 GS 의 둘 ('o' — `*` · `~` · `` ` `` 를 먼저 다 벗긴 뒤 `_` 낱말 밖만 · 'p' — 짝 `__x__`) 해서 열뿐이에요 (12-18 리뷰 GQ P1-2 · GR P1-1) — **같은 갈래 글자가 낱말 안에서 숫자 라벨 경계와 주소 토막 안을 함께 가르는 꼴**
   (`*` 로 감싼 숫자 라벨 바로 뒤에 토막 안을 `**` 로 가른 주소) 은 못 봐요 (CommonMark 화면에서도 라벨과 주소 사이에 경계 글자가 안 남아요).
-  꺾쇠 태그는 '다 지움 · 낱말 밖만 지움 · 경계 태그만 빈칸' 셋이에요. **경계로 보는 태그는 `br` · `pre` 와 CommonMark 0.31.2 HTML 블록 시작 조건 6 의 이름 62 개, 모두 64 개예요** (12-18 리뷰 GR P1-1 —
+  꺾쇠 태그는 '다 지움 · 낱말 밖만 지움 · 경계 태그만 빈칸 · 화면 기준 (12-21 리뷰 GS — 숨김 상자 내용째 · 안 보이는 17 개 빈 글 · 화면 블록 57 개 빈칸)' 넷이에요. **경계로 보는 태그는 `br` · `pre` 와 CommonMark 0.31.2 HTML 블록 시작 조건 6 의 이름 62 개, 모두 64 개예요** (12-18 리뷰 GR P1-1 —
   `p` · `div` · `li` · `ul` · `ol` · `h1`–`h6` · `table` · `thead` · `tbody` · `tfoot` · `tr` · `td` · `th` · `caption` · `colgroup` · `col` · `blockquote` · `hr` · `dl` · `dt` · `dd` · `section` · `article` · `header` · `footer` · `nav` ·
   `details` · `summary` · `form` · `fieldset` · `option` · `param` · `title` … · 이름이 목록 그대로일 때만 — `<pre-x>` · `<para>` · `<colx>` · `<h7>` 는 아님).
-  그 밖 태그 (`b` · `i` · `em` · `strong` · `span` · `a` · `code` · `img` · `script` · `style` · `textarea` · 목록에 없는 이름 · 사용자 정의 이름) 는 인라인으로 보고 빈 글로 지워서,
-  그런 태그로만 라벨과 갈리고 토막 안이 인라인 태그로 갈린 주소 (`111<span><b>192.0.</b>…`) 는 못 봐요 (화면에서도 라벨과 주소가 붙어 보여요 · CSS 로 인라인 태그를 블록처럼 그리는 화면은 안 따져요).
-  낱말 사이 인라인 태그가 라벨을 가르고 같은 줄의 낱말 사이 태그가 토막 안을 가르는 꼴도 못 봐요.
+  그 밖 태그 (`b` · `i` · `em` · `strong` · `span` · `a` · `code` · 목록에 없는 이름 · 사용자 정의 이름) 는 두 보기 다 인라인으로 보고 빈 글로 지워서 (화면 기준 보기는 `img` · `textarea` · `button` … 은 블록 · `script` · `style` 은 내용째 지움),
+  그런 태그로만 라벨과 갈리고 토막 안이 인라인 태그로 갈린 주소 (`111<span><b>192.0.</b>…`) 는 검사본이 못 봐요 (화면에서도 라벨과 주소가 붙어 보여요 · CSS 로 인라인 태그를 블록처럼 그리는 화면은 안 따져요) — 12-21 부터는 서식 가드가 멈춰요 (꺾쇠가 주소 꼴 조각에 닿음).
+  낱말 사이 인라인 태그가 라벨을 가르고 같은 줄의 낱말 사이 태그가 토막 안을 가르는 꼴도 검사본은 못 봐요 (서식 가드가 멈춰요).
   태그 속성값 안의 태그 (`title="… <b> …"`) 는 속성째 지워서 안 봐요 (브라우저 화면에서도 글자 그대로라 주소로 안 보여요).
 - 검사본이 늘어 (파일마다 든 강조 갈래 · 태그만큼 — 실물 402147 `.out` 8.8 MB 는 원문 + 다섯 벌) 누출 검사가 전 판보다 느려요 (저장소 실물 7,643 파일 CPU 172 s → 333 s · 한 파일 최대 70 s — 33 MB 압축 파일). 50 MiB 한도 안 파일은 그래도 끝나요.
   12-18 GR 판은 경계 태그 (줄 · 셀 · 블록) 가 든 파일 · `_` 와 다른 강조 글자 (`*` · `~` · `` ` ``) 가 같이 든 파일만 검사본이 더 늘어요 (같은 7,643 파일 · 주소 꼴만 잰 CPU 168 s → 189 s · 검사본 18,191 → 18,524 벌).
+  12-21 GS 판은 바탕 (붙임 · 띄움 · 문자 참조 · NFKC · 링크 벗김 — 다르면 다) × 강조 열 꼴 × 화면 기준 보기라 서식이 많은 파일은 검사본이 크게 늘어요 — 한 파일 512 벌을 넘으면 못 읽은 서식으로 멈추고 (실패로 닫힘) ·
+  못 읽은 서식이 이미 있는 파일은 서식 벗긴 검사본을 안 만들어요. 저장소 실물 7,632 파일 (`db/raw` · `db/inputs`) 은 한 파일 최대 128 벌 · 상한에 닿은 파일 0 · 검사 CPU 346 s → 260 s (압축 파일이 못 읽은 서식에서 바로 멈춰 빨라짐 · 실물 402147 `.out` 은 전 판과 같은 벌 수).
+- **서식 가드는 한 줄씩 꼴만 봐요 (12-21 사용자 ③)** — 꺾쇠 · 링크 꼴 (굳은 서식) 이 두 토막 수 (`0.25` 같은 소수 · `7.4.1` 같은 판 번호) 에 닿기만 해도 멈춰요 (HTML 표 · 마크다운 링크가 든 보고서는 멈춤 · 현행 실행기 · QE 출력엔 그런 줄이 없어요 — 아래 '시험' 의 실물 재기).
+  무른 서식 (강조 · ANSI · 제어 · 문자 참조 · 역슬래시) 은 조각 안에 들 때만 보고 IPv4 는 세 토막부터라 곱셈 `1.0*2 + 0.5*2` 같은 두 토막 수는 안 멈춰요 (주소면 라벨이 붙어도 0–255 세 토막은 남아요 · 검사본은 따로 봐요) ·
+  이름 조각은 낱말 가운데 (앞뒤가 영문자 · 숫자) 서식 자리만 봐요 — 호스트 이름의 `.` · `-` 바로 옆 가름은 가드가 아니라 검사본이 봐요 · 퍼센트 인코딩 · JSON 이스케이프는 서식으로 안 봐요 · 줄을 넘는 서식은 줄 끝 · 줄 처음에 남은 꺾쇠가 조각 끝에 닿을 때만 봐요.
+  가드에 걸리면 이 세션에 붙여 주세요 (줄 내용은 사람이 잡 폴더에서 본 뒤 정해요).
+- 링크 벗김은 CommonMark 를 줄여 읽어요 — 글 표지 (`` ` ``) 안의 `[` · `]` 를 따로 안 봐서 그 안 `](` 는 여는 `[` 가 없는 꼴로 못 읽은 서식이 돼요 · 이름 정의 (`[이름]: …`) 는 같은 파일 안만 · 정의가 없는 `[글][이름]` 도 풀어 본 꼴을 하나 더 봐요 (화면보다 넓게 · 오탐은 멈춤 쪽).
+- 파일 이름 인계 꼴은 판독 (`RAW_SHA256SUMS` 줄) 이 받는 꼴이에요 — QE `projwfc` 의 `*.pdos_atm#…(…)` · 괄호 · `+` 든 이름은 멈춰요 (현행 실행기 잡 폴더엔 없음 · 아래 실물 재기).
+- 한 줄에 안 닫힌 여는 표지 (`<!--` · `<?` · `<style>` …) 가 수천 개면 검사가 줄 길이의 제곱만큼 느려져요 (끝은 나요 · 전 판 주석 꼴도 같았다 · 실물엔 없어요). 따옴표 없는 속성값은 되물리지 않게 읽어서 `<a x=y/y/…>` 꼴로는 안 느려져요.
+- `RAW_SHA256SUMS` 의 `sha256sum --` 와 `h64` 의 '보통 파일' 검사는 이름 꼴 · 끝 코드 검사 뒤의 겹 방어라 변이로 따로 빨갛게 못 해요 (이름 꼴 · 끝 코드 · 링크 변이가 대신 봐요) · 못 읽은 서식 파일의 검사본 건너뛰기 · 따옴표 없는 값 되물림 막기는 속도만 바꿔서 변이가 없어요.
 - 호스트 이름은 블록을 돌린 기계 (로그인 노드) 의 이름만 봐요. 계산 노드 이름 (`node.txt` 의 첫 줄) 은 그대로 올라가요 (옛 회수와 같아요) — **공개 예외**라 이 회수는 '완전 익명' 이 아니에요 (12-17 리뷰 GN N2 · 사용자 12-17 ③ — 가릴지는 다음 회수 묶음에서 정해요).
 - 이 세션 ref 끝 정리는 블록이 연 셸 안에서만 돌아요 — 셸을 강제로 끊으면 (창 닫기 · `kill -9`) `refs/gbfetch/w<잡 번호>-…` 가 남을 수 있어요 (`git -C ~/work/Yonghoon-DEM-DFT for-each-ref refs/gbfetch/` 로 이름 · SHA 를 본 뒤 지워요).
 - push 는 대상 가지 하나만 보내요 (`--no-follow-tags` · SHA 하나) — 보낼 곳을 바꾸는 git 설정 (`url.<…>.pushInsteadOf`) · 서버 훅 · 서버가 받은 뒤의 일은 못 봐요.
@@ -263,6 +298,27 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
   `S2_FETCH_DOC=<옛 판 문서>` 로 첫 GR 고침 판 블록 (`03e2496db` · 지문 `14894e28ec224b0a`) 에 새 칸을 돌리면 새 시험 13 개 중 12 개가 빨개요 (음성 n90 – n90l 다 · 양성 c30 은 옛 판에서도 초록).
   오탐 확인 — 같은 7,643 파일을 전 판 (`a93de97bf362ce7f`) · 첫 GR 고침 판 · 이 판으로 돌려 새로 걸린 파일 0 개 · 멈추는 파일 · 까닭이 같음 (검사본 18,191 → 18,424 → 18,524 벌 ·
   주소 꼴만 잰 CPU 168 s → 192 s → 189 s — 따로 잰 값이라 흔들림) · 실물 402147 폴더 누출 검사 끝 코드 0 · 끝-끝 79/79 · 보존 블록 16/16 (python 3.11 · 3.12).
+  12-21 (리뷰 GS · Codex · agy ⚑보조 · 처분표 `claude_GS_reconcile_…` · 사용자 '셋 다 권고대로') 에 더한 칸 (두 회신 반례 입력 그대로 + 우리 재현 꼴 · 시험 이름은 `GS · <처분표 S 번호> <리뷰어 칸 이름>`):
+  S1 화면 기준 보기 — Codex metadata · hgroup · agy brk_destroy (link · param · base · track · col · colgroup · head · basefont · IPv6 · 계정 · 호스트 이름 · br+link · option · title) · cond1 (style · script · textarea · 계정 · 호스트) ·
+  html5 (template · noscript · hgroup · xmp · listing · select · button · img · input · svg) · wbr (가드만) (n91 – n92f) / S2 강조 차례 — Codex code_label · code_filename · strike_label · agy ems_tag_under (IPv6 · 계정 · 호스트) (n93 – n93f) /
+  S3 링크 — agy md_link (simple · paren · ref · img · user · host · v6 · short_v6 · filename) · Codex plain_link · entity (링크 섞임 · 토막 안) · 줄임 · 접은 참조 · θ 판 반례 꼴 (Codex P1-2 제목 미끼 · agy P1-5 교차 구간 넷 + 계정 · 호스트 ·
+  LCAP 안 900 자 제목 · 넘는 2,005 자 (못 읽은 서식) · `]` `(` 사이 폭 없는 공백 · U+034F · ANSI · `**` (가드만) · CR · 전각 · 여러 줄 목적지 · 제목 · 대괄호 든 글 · 역슬래시 대괄호 · 글 표지 안 `]` · 참조 · 링크 글 안 링크) (n94 – n95v) /
+  S8 — agy ctl (FF · VT · NEL · 태그 안 FF) + 토막 안 FF · 토막 안 ANSI 색 · ANSI 커서 둘 (가드만) (n96 – n96k) / S15 — agy cm (처리 지시 · DOCTYPE · 짧은 선언 · CDATA · 계정 · 호스트 · 파일 이름) · 짧은 주석 둘 · `--!>` · HTML5 속성 셋 ·
+  줄 넘는 태그 (가드만) · 안 닫힌 처리 지시 (n97 – n97o) / S17 — agy P3-2 · Codex P3-1 (n98 · n98b · 변이 '`+ w` 뺌' 둘 다 빨강) / NFKC 전각 물결 · `&#46;` · 역슬래시 (가드만) (n99 – n99c) / S16 — `notes(1).log` · `-note.txt` (n99d · n99e) /
+  S9 — 부른 셸 `IFS=$'\n\t'` · `IFS=:` · `IFS=` (c31 – c33 · 양성 + ① 줄 숫자 칸) · 증명 다시 대조 (가짜 `sha256sum` 이 가린 사본에 꼴은 맞는 다른 값) · `h64` (63 자 · 끝 코드 1 · 16 진 밖 글자 · 가린 사본이 링크) (n99f – n99j) / 검사본 상한 (n99k) /
+  가드만 (보기 오탐 없음 · 가드는 꺾쇠가 조각에 닿아 멈춤) — c29 · c30 에서 옮긴 칸 (g02 · g03) / 양성 c35 (숫자 든 호스트 이름 · `4*5*6`) — c26 에 가드 오탐 막기 줄 셋 (낱말 안 `_` 수 · 짝 없는 `~1.5` · `3*0.5` · 끝에만 닿는 `**0.25**` · `std::<b>bad</b>_alloc`) 을 더함 ·
+  c29 · c30 은 가드에 닿는 칸만 g02 · g03 으로 옮김. **음성 칸은 보기 라벨과 가드 라벨을 따로 봐요** (보기를 끈 변이 · 가드를 끈 변이가 다 빨개지게 — 둘 다 멈추면 한쪽을 꺼도 '멈춤' 이라 변이가 초록으로 남는다).
+  (GS 판 수: 구조 20 + 양성 34 칸 + 가드만 2 칸 + 음성 316 칸 (시험 504 · python 3.11 · 3.12) · 변이 385 (다 빨강 · 새 112 — 화면 기준 보기 (끔 · 숨김 상자 · 빈 글 꼴 · 화면 블록 이름 열 · 안 보이는 이름 다섯을 블록으로) ·
+  'o' · 'p' · 'o' 차례 · 링크 (벗김 끔 · 괄호 짝 · 참조 · 줄임 · 제목 · LCAP 둘 · 못 읽은 줄 셋 · 링크 안 링크) · 띄움 · 문자 참조 · NFKC · 원시 HTML (지움 · CDATA · 선언 · 짧은 주석 둘 · `--!>` · 속성 꼴 셋 · 안 닫힌 꼴) · 이름 꼴 셋 · `+ w` 둘 ·
+  IFS (머리 · 머리+증명 read · 머리+NF K read · 셋 다) · 증명 대조 셋 · `h64` (전 판 꼴 넷 · 길이 · 16 진 · 끝 코드 · 링크) · 상한 둘 · 가드 (내용 · 파일 이름 · 꺾쇠 · ANSI · 제어 · 문자 참조 · 역슬래시 · 강조 · 낱말 안 `_` · 짝 · `]` `(` 사이 · 링크 꼴 · 앞 링크 건너뜀 ·
+  굳은 끝 · 굳은 세 토막 · 무른 두 토막 · 꺾쇠를 무른 서식으로 · 무른 안 · 강조를 굳게 · IPv4 · IPv6 · C++ · 이름 조각 · NFKC 줄 · 숫자 조각 · 링크 꼴을 무르게 둘) /
+  겹치는 보기 때문에 초록으로 남던 전 판 변이 52 개 (+ 같은 꼴 넷 미리 — n87w · n90j · n90k · n90l) 는 겹치는 쪽도 함께 끄게 고침 (첫 돌림 328/382 — 초록 54 = 전 판 52 + 새 가드 변이 둘 (다른 가드 길이 잡던 칸 → 칸을 옮김) → 385/385) — BRK 경계 · 이름 · 대소문자 · 속성 · 블록 이름 목록 변이 + `VIS` · 화면 기준 보기 · EMS 꼴 변이 + `EMX` · 'o' · 'p' · 변이 셋째 짝 지원).
+  `S2_FETCH_DOC=<옛 판 문서>` 로 12-18 GR 둘째 고침 판 (지문 `ba381f6618699818`) 에 새 칸 · 바꾼 칸을 돌리면 칸 시험 224 개 중 215 개가 빨개요 (구조 19 개 중 1 개 — rd.py 모드 목록 · 옛 판에서도 초록 = 양성 c26 · c29 · c30 · c35 와
+  옛 보기가 이미 잡던 보기 칸 다섯 (n96j 토막 안 FF · n96k 토막 안 ANSI · n97j `--!>` · n98 · n98b `+ w` 증인) — 그 다섯의 가드 칸은 옛 판에서 빨강).
+  실물 재기 (가짜 별칭 `/home/<가짜>` · `<가짜>` · `box.example.invalid` · 저장소 파일을 읽기만 · 값은 안 봄) — 대상 폴더 2,102 파일 (402147 회수본 · Li₂S 단계 0 회수 12-15 · 16 · 17 · 010 분리 398866 · θ 확인 셋):
+  새로 걸린 보기 · 가드 0 · 이름 꼴 18 (Li₂S 단계 0 의 MP 구조 파일 이름 괄호 `Li(…)…__mp-….cif/.extxyz` — 2 단계 잡 폴더 아님 · 판독이 거부하는 이름) · 한 파일 최대 검사본 20 벌 · 402147 `.out` 검사본 수 · 결과 전 판과 같음.
+  `db/raw` · `db/inputs` 7,632 파일: 새로 멈추는 파일 220 — 다 이름 꼴 (QE `projwfc` PDOS `*.pdos_atm#…(…)` 196 · MP 구조 18 · Nd PP `…+…` 6) · 가드로 새로 멈추는 파일 0 (이미 멈추던 압축 파일 6 · 보고서 `.md` 1 에 가드 줄이 더해짐) ·
+  잡던 파일이 안 잡히게 된 것 0 · 최대 128 벌 · 상한 0. 저장소 나머지 (문서 · 코드 7,082 파일 — 회수 대상이 아니고 서식이 많은 글 · 같은 가짜 별칭) 에서는 새로 멈추는 파일 198 (가드만 100 · 못 읽은 서식만 81 — 다 안 풀리는 링크 `](` (여러 줄 링크 글 같은 것) · 이름 꼴만 8 · 겹침 9 — 그중 새 보기가 잡은 것은 agy GS 회신의 반례 파일 하나) · 잡던 파일이 안 잡히게 된 것 0 · 상한 넘음 1 (웹앱 템플릿 하나) · CPU 380 s → 588 s — **마크다운 · HTML 이 많은 문서가 잡 폴더에 들어가면 자동 전송이 멈춰요** (실패로 닫힘 · 잡 폴더 꼴 파일에서는 0). 가드를 다듬은 기록 — 처음 꼴 (모든 서식이 조각 끝에 닿아도) 은 대상 폴더 README 의 글 표지 끝 소수에서 멈춰 무른 서식은 조각 안만 · `db/raw` 시험 로그의 곱셈 (`N.N*N + N.N*N`) 에서 멈춰 무른 서식은 세 토막부터로 고침 (반례는 그대로 다 멈춤).
 - 끝-끝: `tools/wad/test_gbrlx010_rerun_e2e.sh` — 402147 꼴 부모 → 구 러너 부모 증명 → `prepare --rerun` → 현행 실행기 r1 잡 → **이 블록** → `read --relax` 가 받는지,
   현행 실행기 부모 (실패) → 이 블록 → `prepare --rerun` 이 받는지 · 증명을 빼거나 틀리면 거부하는지. 이 블록은 로그인 노드 꼴 호스트 이름으로 돌려요 (계산 노드 `gpu03` 와 다르게 — ibb 와 같은 꼴).
 
@@ -274,9 +330,9 @@ set +H
 N=FILL_JOB_NAME; J=FILL_JOBID
 B=claude/evac-2026-12-16; MAIN=$HOME/work/Yonghoon-DEM-DFT; JD=$HOME/work/ibb_jobs/${N}_$J; W=$HOME/work/wt_fetch$J; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/${N}_$J; RT=de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53; CAP=52428800
 case $N in gbrlx111) I=db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45; EXP=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2;; gbrlx110) I=db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47; EXP=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5;; gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; EXP=035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835;; *) I=; EXP=;; esac
-{ ( FR= && FS= && FOK= && TMP=$(mktemp -d) && trap 'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then echo "  ✓ 이 세션 ref 지움 ($FR · 받은 ${FS:0:12} = 원격 가지 · 그대로였다)"; else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다 (받은 ${FS:-?} · 원격 가지 ${RS:-못 읽음} · 지금 $Y · 받은 SHA 가 원격 가지 (ls-remote) 와 같고 ref 가 그대로일 때만 지운다 · 이 세션에 붙여 주세요)"; fi' EXIT && S=$TMP/s && G=$TMP/g && mkdir "$S" "$G" && U=${USER:-$(id -un)} && HN=$(hostname 2>/dev/null || uname -n 2>/dev/null || true) && PH=$(getent passwd "$U" 2>/dev/null | cut -d: -f6) \
+{ ( IFS=$' \t\n' && FR= && FS= && FOK= && TMP=$(mktemp -d) && trap 'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then echo "  ✓ 이 세션 ref 지움 ($FR · 받은 ${FS:0:12} = 원격 가지 · 그대로였다)"; else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다 (받은 ${FS:-?} · 원격 가지 ${RS:-못 읽음} · 지금 $Y · 받은 SHA 가 원격 가지 (ls-remote) 와 같고 ref 가 그대로일 때만 지운다 · 이 세션에 붙여 주세요)"; fi' EXIT && h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '%s' "$x"; } && S=$TMP/s && G=$TMP/g && mkdir "$S" "$G" && U=${USER:-$(id -un)} && HN=$(hostname 2>/dev/null || uname -n 2>/dev/null || true) && PH=$(getent passwd "$U" 2>/dev/null | cut -d: -f6) \
  && cat > "$TMP/rd.py" <<'PY' &&
-import bisect, hashlib, ipaddress, os, re, subprocess, sys
+import bisect, hashlib, html, ipaddress, os, re, subprocess, sys, unicodedata
 NC = rb"A-Za-z0-9._-"
 WCH = re.compile(rb"[A-Za-z0-9]")   # 'a::b' 를 C++ · Fortran 이름으로 볼 앞 글자 — '_' 는 라벨 구분자라 안 든다 (12-17 리뷰 GN P1-1 · 'peer_fe80::7' · 전 판은 '_' 도 넣어 놓쳤다)
 QE_V = b"7.4.1"   # 확인한 QE 빌드 판 (12-17 리뷰 GP P1-1) — ibb 의 QE 7.4.1 GPU (실행기 기본 PW = ~/apps/qe-7.4.1-gpu · 402147 실물 머리 줄 'v.7.4.1') · 판이 바뀌면 블록을 새로 낸다
@@ -303,32 +359,150 @@ ESC_LEFT = re.compile("[\x1b\x9b\x9d\x90\x98\x9e\x9f\udc9b\udc9d\udc90\udc98\udc
 OVER = re.compile("\x08|\r(?!\n|\\Z)")   # 겹쳐 쓰기 (백스페이스 · 줄 가운데 CR) = 못 읽은 서식
 CTL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\udc80-\udcff\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufff8\U0001bca0-\U0001bca3\U0001d173-\U0001d17a\U000e0000-\U000e0fff]")   # 제어 글자 (탭 · 줄바꿈 · CR 빼고) · 8 비트 제어 · 못 푼 바이트 (그 바이트를 버리는 화면 · 12-18 리뷰 GQ) ·
 #   화면에 안 보이는 글자 = Default_Ignorable_Code_Point 다 (폭 없는 공백 · 결합 글자 이음 U+034F · 변이 선택자 U+FE00–FE0F · U+E0100–E01EF · 몽골 변이 선택자 U+180B–180F · 채움 글자 … — 12-18 리뷰 GQ P1-2 · 전 판은 U+034F · U+FE0F 로 갈린 주소를 못 봤다)
-CMT = re.compile("<!--(.*?)-->")   # HTML 주석 (한 줄 안)
+SPC = re.compile("[\x0b\x0c\x85]")   # 줄 · 쪽 넘김 (VT · FF · NEL) — CTL 은 지우고 (붙임 꼴) 이 표는 빈칸 하나로 둔다 (띄움 꼴 · 둘 다 본다 · 12-21 리뷰 GS agy P1-4 — 전 판은 지우기만 해서 '111<FF>192.0.<b>…' 처럼 앞 라벨이 주소에 붙었다)
+CMT = re.compile("<!--(?:-?>|(.*?)--!?>)")   # HTML 주석 (한 줄 안) — 짧은 꼴 '<!-->' · '<!--->' (CommonMark 0.31.2 · 12-21 리뷰 GS agy P1-8 · P2-1) · 닫는 '--!>' (HTML5) 까지
 CMT_OPEN = re.compile("<!--")   # 주석을 지운 뒤 남은 여는 표지 (안 닫힘 · 여러 줄) = 못 읽은 서식
-TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:[ \t]+[^ \t\"'<>/=\n]+(?:[ \t]*=[ \t]*(?:\"[^\"\n]*\"|'[^'\n]*'|[^ \t\"'=<>`\n]+))?)*[ \t]*/?>")   # 꺾쇠 태그 (따옴표 안 '>' 까지 · 한 줄 안)
+RAWH = re.compile("<\\?.*?\\?>|<!\\[CDATA\\[.*?\\]\\]>|<![A-Za-z][^>\n]*>")   # 원시 HTML (CommonMark 0.31.2 §6.6 · 한 줄 안) — 처리 지시 '<?…?>' · CDATA '<![CDATA[…]]>' · 선언 '<!X …>' 은 지운다 (12-21 리뷰 GS agy P2-1 — 전 판은 그대로 둬 '192.0.<?pi?>…' 가 통과)
+RAWH_OPEN = re.compile("<\\?|<!\\[CDATA\\[|<![A-Za-z]")   # 위를 지운 뒤 남은 여는 표지 (안 닫힘 · 여러 줄) = 못 읽은 서식
+TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:(?:[ \t/]+|(?<=[\"']))[^ \t\"'<>/=\n]+(?:[ \t]*=[ \t]*(?:\"[^\"\n]*\"|'[^'\n]*'|(?=([^ \t\"'=<>`\n]+))\\1))?)*[ \t/]*>")   # 꺾쇠 태그 (따옴표 안 '>' 까지 · 한 줄 안) — HTML5 속성 꼴 (따옴표 값 뒤 빈칸 없는 속성 '<b class="x"id="y">' · '/' 로 가른 '<b/class=x>' · '<b/ >' · 12-21 리뷰 GS agy P2-1 · 따옴표 없는 값은 되물리지 않게 (앞보기 + 되부름 — '/' 가 값과 가름 둘로 읽혀 줄 길이 제곱으로 느려지지 않게))
 BRK = re.compile("</?(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?![A-Za-z0-9:._-])", re.I)
 #   ↑ 줄 · 셀 · 블록 경계 태그 (12-18 리뷰 GR P1-1) — br · pre + CommonMark 0.31.2 HTML 블록 시작 조건 6 의 이름 62 개 (p · div · li · h1–h6 · table · tbody · td · th · tr · blockquote · hr …) ·
 #     여는 · 닫는 · 스스로 닫는 ('<br/>' · '<hr/>') 꼴 · 대소문자 · 속성 다 · 이름이 목록 그대로일 때만 (뒤에 이름 글자가 더 붙으면 아님 — '<pre-x>' · '<para>' · '<colx>') · 그 밖 ('<b>' · '<span>' · '<i>' …) 은 인라인
+VIS = re.compile("</?(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)(?![A-Za-z0-9:._-])", re.I)
+#   ↑ 화면 기준 보기의 블록 · 바꿔 넣는 태그 (12-21 리뷰 GS agy P1-1 · Codex P2 — 사용자 12-21 '지금 보기 유지 + 화면 기준 보기 하나 더') — BRK 64 에서 화면에 칸을 안 만드는 17 개
+#     (base · basefont · body · col · colgroup · frame · frameset · head · html · link · menuitem · noframes · param · title · track · option · optgroup) 를 빼고
+#     hgroup · xmp · listing · textarea · select · button · input · img · svg · noscript 열을 더한 57 개 → 빈칸 하나 · 그 밖 (안 보이는 17 개 · 인라인 · 모르는 이름) → 빈 글
+HID = re.compile("<(style|script|template|title)(?![A-Za-z0-9:._-])[^>\n]*>.*?</\\1[ \t]*>", re.I)   # 숨김 상자 (한 줄 안 · 내용째) — 화면 기준 보기에서 빈칸 하나 · 빈 글 두 꼴 (전 판은 내용 '111' 을 라벨처럼 주소에 붙였다)
 EMK = "*_~`"   # 강조 갈래 (12-18 리뷰 GQ P1-2) — '*' · '_' · '~' (지움줄 — '~~' · GFM 의 '~' 하나도) · '`'
 EMR = {"*": re.compile("\\*+"), "_": re.compile("_+"), "~": re.compile("~+"), "`": re.compile("`+")}   # 갈래마다 이어 쓴 묶음 하나 ('**' · '__' · '~~')
 EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]   # 강조 벗김 꼴 — 갈래 (EMK 차례) 마다 0 그대로 · 1 다 지움 · 2 낱말 밖만 지움:
 #   그대로 · 다 지움 (전 판) · 다 낱말 밖만 (라벨 경계 'job_111_' 는 두고 점 · 빈칸 · 줄 끝에 붙은 '_2.8_' 강조는 지움 — CommonMark 는 낱말 안 '_' 를 강조로 안 읽는다) ·
 #   한 갈래만 그대로 두고 나머지는 다 지움 ('_' 라벨 + '**' 강조 · '_' 라벨 + 토막 안 '**') (12-18 리뷰 GQ P1-2 — 전 판은 '_' 와 '*' 를 한 번에 지워 숫자 라벨이 주소 첫 토막에 붙었다) ·
 #   '_' 만 낱말 밖만 지우고 '*' · '~' · '`' 는 다 지움 = CommonMark 화면 꼴 (낱말 안 '**' 는 강조 · 낱말 안 '_' 는 글자 — 'job_111_2001:d**b**8:…:_7_') (12-18 리뷰 GR P1-1 — 전 판은 이 꼴이 없어 그 주소가 원격까지 갔다)
+EMX = ["o", "p"]   # 강조 벗김 꼴 둘 더 (12-21 리뷰 GS Codex P1-1 · agy P2-2) — 'o' = '*' · '~' · '`' 를 먼저 다 지운 뒤 '_' 를 낱말 밖만 지움 (낱말 안 '_' 를 판단할 때 백틱 · 물결이 없어야 'job_111_`2001:d`b8…' 의 라벨이 남는다) ·
+#   'p' = 짝 '__x__' → 'x' (태그 안 '<b>__TEST__</b>' — 전 판은 '__' 를 낱말 밖만 지우면서 라벨 '_' 도 지웠다)
+PAIR = re.compile("__([^_\n]+)__")
 def inner(x, m):  # m 자리 바로 앞뒤가 다 낱말 글자 (영문자 · 숫자 · 한글 … — '_' · 점 · 빈칸 · 줄 끝 아님) 인가 — 그러면 그 자리는 경계 (라벨 'job_111_' · 낱말 사이 태그)
     return 0 < m.start() and m.end() < len(x) and x[m.start() - 1].isalnum() and x[m.end()].isalnum()
 def outer(rx, x):  # rx 자리를 낱말 밖일 때만 지운다 (낱말 사이 자리는 경계로 그대로 둔다)
     return rx.sub(lambda m: m.group(0) if inner(m.string, m) else "", x)
-def em(x, sp):  # 강조 벗김 — sp = 갈래마다 0 그대로 · 1 다 지움 · 2 낱말 밖만 지움 (EMS)
+def em(x, sp):  # 강조 벗김 — sp = 갈래마다 0 그대로 · 1 다 지움 · 2 낱말 밖만 지움 (EMS) · 'o' · 'p' (EMX)
+    if sp == "o":
+        return outer(EMR["_"], EMR["`"].sub("", EMR["~"].sub("", EMR["*"].sub("", x))))
+    if sp == "p":
+        return PAIR.sub("\\1", x)
     for k, h in zip(EMK, sp):
         if h and k in x:
             x = EMR[k].sub("", x) if h == 1 else outer(EMR[k], x)
     return x
 def cells(x):  # 줄 · 셀 · 블록 경계 태그 (BRK) 는 빈칸 하나 · 그 밖 (인라인) 태그는 빈 글 — HTML · CommonMark 화면에서 줄 · 칸 · 블록이 갈리는 자리 (12-18 리뷰 GR P1-1 — 전 판은 태그를 다 지워 '111<br><b>192.0.</b>…' · 표 옆 칸의 주소가 숫자 라벨에 붙었다)
     return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)
+def rend(x, h):  # 화면 기준 보기 (12-21 리뷰 GS — 지금 보기와 함께) — 숨김 상자 (style · script · template · title · 내용째) → h · 블록 · 바꿔 넣는 태그 (VIS 57) → 빈칸 하나 · 그 밖 태그 → 빈 글
+    return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))
 def strips(x):  # 꺾쇠 태그 · HTML 주석 벗긴 셋 — 태그 + 주석 표지만 (본문 남김) · 태그 + 주석째 · 낱말 밖 태그 · 주석만 (낱말 사이 '111<br>192' 는 경계로 남김 · 12-18 리뷰 GQ) +
-    k, d = CMT.sub(lambda m: m.group(1), x), CMT.sub("", x)   #   경계 태그 (BRK) 가 있으면 주석 두 꼴 (본문 남김 · 주석째) 에서 경계 태그 → 빈칸 · 인라인 태그 → 빈 글 (cells · 12-18 리뷰 GR P1-1 — 경계 태그가 없으면 앞 둘과 같은 글이라 안 만든다)
-    return [TAG.sub("", k), TAG.sub("", d), outer(TAG, outer(CMT, x))] + [cells(z) for z in (k, d) if BRK.search(z)]
+    k, d = CMT.sub(lambda m: m.group(1) or "", x), CMT.sub("", x)
+    k, d = RAWH.sub("", k), RAWH.sub("", d)   #   원시 HTML (처리 지시 · CDATA · 선언) 은 지운다 (12-21 리뷰 GS agy P2-1) + 화면 기준 보기 (rend — 태그가 VIS 이거나 숨김 상자가 있을 때만)   #   경계 태그 (BRK) 가 있으면 주석 두 꼴 (본문 남김 · 주석째) 에서 경계 태그 → 빈칸 · 인라인 태그 → 빈 글 (cells · 12-18 리뷰 GR P1-1 — 경계 태그가 없으면 앞 둘과 같은 글이라 안 만든다)
+    return [TAG.sub("", k), TAG.sub("", d), outer(TAG, outer(CMT, x))] + [cells(z) for z in (k, d) if BRK.search(z)] + [rend(z, h) for z in (k, d) if VIS.search(z) or HID.search(z) for h in ((" ", "") if HID.search(z) else (" ",))]
+PUN = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"   # ASCII 구두점 — 그 앞 역슬래시는 문자 그대로 (CommonMark 역슬래시 이스케이프)
+LCAP = 1000   # 링크 목적지 + 제목은 '(' 뒤 이 글자 안에서 닫혀야 읽는다 — 넘으면 못 읽은 서식 (실패로 닫힘 · 다른 짝으로 대신 읽지 않는다 · 12-21 리뷰 GS agy P1-6 — θ 판은 2,000 자 넘는 제목을 괄호 짝으로 대신 읽어 주소를 놓쳤다)
+REFDEF = re.compile("^ {0,3}\\[((?:[^\\[\\]\\\\\n]|\\\\.){1,999})\\]:", re.M)   # 링크 참조 정의 '[이름]: …' (CommonMark)
+def norm(t):  # 링크 이름 맞춤 (CommonMark — 대소문자 접음 · 빈칸 묶음 하나로 · 앞뒤 뺌)
+    return " ".join(t.split()).casefold()
+def dest(x, k):  # 인라인 링크 '(목적지 "제목")' — '(' 바로 뒤 k 부터 · 닫는 ')' 바로 뒤 자리 · -1 = 이 줄 · LCAP 안에서 링크가 아님 (그러면 못 읽은 서식)
+    x = x[:k + LCAP]
+    n, i = len(x), k
+    while i < n and x[i] in " \t":
+        i += 1
+    if x[i:i + 1] == "<":   # <목적지> — 안에 '<' · '>' 없음 (역슬래시 뒤는 건넘)
+        i += 1
+        while i < n and x[i] not in "<>":
+            i += 2 if x[i] == "\\" else 1
+        if x[i:i + 1] != ">":
+            return -1
+        i += 1
+    else:   # 맨 목적지 — 괄호 짝이 맞고 빈칸 · 제어 글자 없음
+        d = 0
+        while i < n and not (x[i] in " \t" or x[i] < " " or x[i] == "\x7f" or (x[i] == ")" and not d)):
+            if x[i] == "\\" and i + 1 < n and x[i + 1] in PUN:
+                i += 1
+            elif x[i] == "(":
+                d += 1
+            elif x[i] == ")":
+                d -= 1
+            i += 1
+        if d:
+            return -1
+    j = i
+    while j < n and x[j] in " \t":
+        j += 1
+    if j > i and x[j:j + 1] in ("\"", "'", "("):   # 제목 (빈칸 뒤 · "…" · '…' · (…) — (…) 안에 '(' 없음)
+        q = ")" if x[j] == "(" else x[j]
+        j += 1
+        while j < n and x[j] != q:
+            if q == ")" and x[j] == "(":
+                return -1
+            j += 2 if x[j] == "\\" else 1
+        if j >= n:
+            return -1
+        j += 1
+        while j < n and x[j] in " \t":
+            j += 1
+    return j + 1 if x[j:j + 1] == ")" else -1
+def lnk1(x, refs):  # 한 줄의 링크 · 그림 → 그 글 ('[글](목적지 "제목")' · '![글](…)' · '[글][이름]' · '[글][]' · 정의가 있는 '[글]') — 왼쪽부터 (CommonMark 처럼 바깥 링크가 먼저 닫히면 그 안 제목 · 목적지는 다시 안 읽는다)
+    out, opn, i, n, odd = [], [], 0, len(x), False   #   odd = 링크로 안 풀리는 '](' (여는 '[' 가 이 줄에 없음 · 목적지 · 제목이 안 닫힘 · LCAP 넘음 · 링크 안 링크) = 못 읽은 서식
+    while i < n:
+        c = x[i]
+        if c == "\\" and i + 1 < n and x[i + 1] in PUN:
+            out.append(x[i:i + 2])
+            i += 2
+            continue
+        if c == "[" or (c == "!" and x[i + 1:i + 2] == "["):
+            w = 1 if c == "[" else 2
+            opn.append([len(out), w == 2, True])
+            out.append(x[i:i + w])
+            i += w
+            continue
+        if c == "]" and opn:
+            o, img, act = opn.pop()
+            t, nx, j = "".join(out[o + 1:]), x[i + 1:i + 2], -1
+            if nx == "(":
+                j = dest(x, i + 2) if act else -1
+                odd = odd or j < 0
+            elif nx == "[":
+                e = x.find("]", i + 2)
+                j = e + 1 if e >= 0 and act else -1   # 이름 · 접은 참조 (정의가 없어도 푼 꼴을 하나 더 본다)
+            elif act and norm(t) in refs:
+                j = i + 1   # 줄임 참조 (정의가 있을 때)
+            if j > 0:
+                del out[o:]
+                out.append(t)
+                if not img:
+                    for q in opn:
+                        q[2] = False   # 링크 글 안에 링크는 없다 (CommonMark) — 그 바깥 '](' 는 못 읽은 서식
+                i = j
+                continue
+        elif c == "]" and x[i + 1:i + 2] == "(":
+            odd = True
+        out.append(c)
+        i += 1
+    return "".join(out), odd
+def lnk(x):  # 링크 벗김 (12-21 리뷰 GS agy P1-3 · Codex P1-1 — 전 판은 링크를 안 벗겨 '[192.0.](…)2.8' 이 통과) — 줄마다 · (글, 못 읽은 줄 번호) — 링크는 줄을 안 넘는다 (여러 줄 링크는 '](' 가 안 풀려 못 읽은 서식)
+    if "](" not in x and "][" not in x and "]:" not in x:
+        return x, []
+    refs = set(norm(m.group(1)) for m in REFDEF.finditer(x))
+    out, bad = [], []
+    for k, ln in enumerate(x.split("\n")):
+        if "](" in ln or "][" in ln or (refs and "]" in ln):
+            ln, odd = lnk1(ln, refs)
+            if odd:
+                bad.append(k + 1)
+        out.append(ln)
+    return "\n".join(out), bad
+def ent(x):  # 문자 참조 → 글자 ('&period;' · '&#46;' · '&#x2e;' · ';' 없는 옛 이름 — HTML · CommonMark 화면 · 12-21 리뷰 GS Codex P1-1 entity)
+    return html.unescape(x) if "&" in x else x
+def nfk(x):  # NFKC 호환 꼴 (전각 '～' → '~' · '１' → '1' … — 12-21 처분표 §4 · 화면엔 넓은 꼴이지만 좁은 꼴로도 본다 · 실패로 닫힘)
+    return unicodedata.normalize("NFKC", x) if re.search("[^\x00-\x7f]", x) else x
+VCAP = 512   # 한 파일 검사본 상한 — 넘으면 못 읽은 서식 (서식 조합이 너무 많다 · 시간 상한 · 실패로 닫힘)
 def lines3(x, rx):  # rx 가 처음 맞는 셋의 줄 번호
     r = []
     for m in rx.finditer(x):
@@ -336,11 +510,12 @@ def lines3(x, rx):  # rx 가 처음 맞는 셋의 줄 번호
         if len(r) == 3:
             break
     return r
-def views(b, bs):  # 서식 벗긴 검사본을 한 벌씩 낸다 (생성기 — 한 번만 돈다 · 큰 파일도 한 벌씩만 메모리에) — 강조 벗김 꼴 (EMS) × 바탕 (bs) · 강조를 먼저 벗긴 ① 에서 태그 · 주석 · 줄 · 셀 · 블록 경계 (strips — 강조가 만든 태그 '<**b**>' · '<**td**>' · 12-18 리뷰 GR P1-1) ·
-    seen = set([hashlib.sha256(b).digest()])   #   원문 · 앞에 낸 것과 바이트가 같으면 뺀다 (sha256 — 같은 사본은 하나)
-    for sp in EMS:
+def views(b, bss):  # 서식 벗긴 검사본을 한 벌씩 낸다 (생성기 — 한 번만 돈다 · 큰 파일도 한 벌씩만 메모리에) — 강조 벗김 꼴 (EMS) × 바탕 (bs) · 강조를 먼저 벗긴 ① 에서 태그 · 주석 · 줄 · 셀 · 블록 경계 (strips — 강조가 만든 태그 '<**b**>' · '<**td**>' · 12-18 리뷰 GR P1-1) ·
+    seen = set([hashlib.sha256(b).digest()])   #   원문 · 앞에 낸 것과 바이트가 같으면 뺀다 (sha256 — 같은 사본은 하나) · bss = 바탕 묶음마다 (붙임 · 띄움 · 문자 참조 · NFKC · 링크 벗김 — 12-21 리뷰 GS)
+    for bs in bss:
+      for sp in EMS + EMX:
         x = em(bs[0], sp)
-        for u in [x] + [em(z, sp) for z in bs[1:]] + (strips(x) if any(sp) and "<" in x else []):
+        for u in [x] + [em(z, sp) for z in bs[1:]] + (strips(x) if any(sp) and "<" in x and x != bs[0] else []):   # 강조가 바꾼 글일 때만 (안 바꿨으면 그 벗김은 바탕과 같다 · 12-21 — 그래야 '+ w' 가 바탕에 경계 보기를 넣는 길이 하나로 남는다)
             y = u.encode("utf-8", "surrogateescape")
             d = hashlib.sha256(y).digest()
             if d not in seen:
@@ -350,13 +525,144 @@ def forms(b):  # 바이트 → (서식 벗긴 검사본 — 원문과 다른 것
     s = b.decode("utf-8", "surrogateescape")   #   12-18 리뷰 GQ P1-2 — 그 전 판은 강조를 한 꼴 (다 지움) 로만 벗겨 'job_111_' 같은 숫자 라벨이 주소 첫 토막에 붙었다 · 안 보이는 글자 U+034F · U+FE0F 도 못 봤다)
     e = ESC.sub("", s)
     a = CTL.sub("", e)   # ① ANSI · 제어 · 안 보이는 글자만 벗김
+    pre, odd = [a], []   #   바탕 더 (12-21 리뷰 GS) — FF · VT · NEL 을 빈칸 하나로 (CTL 은 지움 · agy P1-4) · 문자 참조 (Codex entity) · NFKC (전각 물결) · 링크 벗김 (agy P1-3 · Codex P1-1) 을 차례로 겹쳐 (다르면 다 · 최대 16)
+    if SPC.search(e):
+        pre.append(CTL.sub("", SPC.sub(" ", e)))
+    for f in (ent, nfk):
+        for z in list(pre):
+            y = f(z)
+            if y not in pre:
+                pre.append(y)
+    for z in list(pre):
+        y, k = lnk(z)
+        odd += k
+        if y not in pre:
+            pre.append(y)
     t, c, o, *w = strips(a)   # ② 태그 벗김 · 주석은 표지만 지우고 본문 남김 ③ 주석 통째로 · 태그 벗김 ④ 낱말 밖 태그 · 주석만 벗김 ⑤ (줄 · 셀 · 블록 경계 태그가 있으면) 경계 태그 → 빈칸 · 인라인 태그 → 빈 글 (② · ③ 의 주석 꼴 — 12-18 리뷰 GR P1-1)
-    bad = sorted(set(lines3(s, OVER) + lines3(e, ESC_LEFT) + lines3(c, CMT_OPEN)))
+    bad = sorted(set(lines3(s, OVER) + lines3(e, ESC_LEFT) + lines3(c, CMT_OPEN) + lines3(c, RAWH_OPEN) + sorted(set(odd))[:3]))
     bs = [a]
     for z in [t, c, o] + w:
         if z not in bs:
             bs.append(z)
-    return views(b, bs), bad
+    bss = [bs]
+    for z in pre[1:]:   # 다른 바탕도 같은 벗김 (태그 · 주석 · 경계 · 화면 기준)
+        q = [z]
+        for y in strips(z):
+            if y not in q:
+                q.append(y)
+        bss.append(q)
+    return views(b, bss), bad
+# 가드 (12-21 사용자 ③ '다 못 푸는 서식이면 자동 전송 멈춤' — 서식 풀이는 GM 부터 GS 까지 차례마다 새 우회가 나왔다) — 서식 자리가 주소 꼴 조각 · 이름 조각에 닿은 줄이면 멈춘다 (검사본과 따로 · 파일:줄만 찍음)
+#   서식 자리 = ANSI · 제어 · 안 보이는 글자 · 겹쳐 쓰기 · 꺾쇠 (태그 · 주석 · CDATA · 처리 지시 · 선언 — 그 끝이나 줄 끝까지) · 풀리는 문자 참조 · 역슬래시 이스케이프 ·
+#     짝이 있는 강조 묶음 ('*' · '~' · '`' 는 줄에 둘 넘게 · '_' 는 낱말 밖 묶음이 둘 넘게) · (그것을 지운 줄에) 링크 꼴이 있으면 대괄호 · '](' 뒤 (목적지 "제목") · '][' 뒤 [이름] — 원문 줄과 NFKC 줄 둘 다
+#   닿음 = 서식 자리를 지운 (바꾼) 글에서 그 자리가 주소 꼴 조각 (IPv4 — 점으로 이은 0–255 두 토막 넘게 · IPv6 — 콜론 둘 넘게 · 16 진 토막 둘 넘게 · C++ 'a::b' 빼고) 의 안이나 앞뒤 끝 ·
+#     또는 낱말 가운데이고 그 앞뒤 세 글자가 홈 경로 · 계정 · 호스트 이름의 영문자 · 숫자 세 글자 조각 (숫자만인 조각 빼고)
+GH = re.compile("<!--(?:-?>|.*?--!?>|.*)|<!\\[CDATA\\[(?:.*?\\]\\]>|.*)|<[A-Za-z/!?][^<>]*>?")   # 꺾쇠 서식 (한 줄 · 끝이 없으면 줄 끝까지)
+GE = re.compile("&(?:#[0-9]{1,10}|#[xX][0-9A-Fa-f]{1,8}|[A-Za-z][A-Za-z0-9]{0,31});?")   # 문자 참조 (풀릴 때만 — Fortran '&CONTROL' 은 안 풀려 서식 아님)
+GB = re.compile("\\\\[!-/:-@\\[-`{-~]")   # 역슬래시 이스케이프
+GLE = re.compile("\\]([*_~`]+)\\(")   # ']' 와 '(' 사이 강조 묶음 — 가드는 이을 글로 본다 (θ agy P1-7 '**' · '__' · '`')
+GTR = re.compile("[<&\\\\*~`_\\]]|[^\t -~]")   # 가드를 볼 줄 (이 글자가 없으면 서식 자리도 없다)
+def gtok(x):  # 가드 1 차 — 한 줄의 서식 자리 [(처음, 끝, 바꿀 글)]
+    sp = [(m.start(), m.end(), "", rx is GH) for rx in (ESC, ESC_LEFT, CTL, OVER, GH) for m in rx.finditer(x)]
+    for m in GE.finditer(x):
+        r = html.unescape(m.group(0))
+        if r != m.group(0):
+            sp.append((m.start(), m.end(), r, False))
+    sp += [(m.start(), m.end(), m.group(0)[1], False) for m in GB.finditer(x)]
+    for k in EMK:
+        rs = [m for m in EMR[k].finditer(x) if k != "_" or not inner(x, m)]
+        if len(rs) > 1:
+            sp += [(m.start(), m.end(), "", False) for m in rs]
+    return sp
+def gtok2(c):  # 가드 2 차 — 1 차를 지운 글에 링크 꼴이 있으면 대괄호 · '](' 뒤 (목적지 "제목") · '][' 뒤 [이름] — 왼쪽부터 · 앞 링크의 목적지 · 제목 안에 든 '](' 는 건너뜀 (완전히 든 것 · θ 판 교차 구간 버그를 안 옮김)
+    if "](" not in c and "][" not in c and "]:" not in c and "![" not in c:
+        return []
+    sp, e = [(m.start(), m.end(), "", True) for m in re.finditer("!?\\[|\\]", c)], 0
+    for m in re.finditer("\\][\\[(]", c):
+        if m.start() < e:
+            continue
+        if m.group(0) == "](":
+            j = dest(c, m.end())
+        else:
+            j = c.find("]", m.end()) + 1
+        if j > 0:
+            sp.append((m.end() - 1, j, "", True))
+            e = j
+        else:
+            sp.append((m.end() - 1, m.end(), "", True))
+    return sp
+def squash(x, sp):  # 서식 자리를 바꾼 글 · 닿는 자리 [(바꾼 글의 앞뒤, 굳음)] · 남긴 토막 [(옛 처음, 옛 끝, 새 처음)] — 겹친 자리는 하나로 (빈 글)
+    out, tp, km, i, n = [], [], [], 0, 0
+    for a, b, r, h in sorted(sp):
+        if b <= i:
+            continue
+        if a < i:
+            a, r = i, ""
+        if a > i:
+            km.append((i, a, n))
+            out.append(x[i:a])
+            n += a - i
+        tp.append((n, h))
+        out.append(r)
+        n += len(r)
+        tp.append((n, h))
+        i = b
+    km.append((i, len(x), n))
+    out.append(x[i:])
+    return "".join(out), tp, km
+def remap(p, km):  # 옛 자리 → 새 자리 (지운 자리 안이면 그 자리)
+    k = bisect.bisect_right([a for a, _, _ in km], p) - 1
+    return 0 if k < 0 else km[k][2] + min(p, km[k][1]) - km[k][0]
+def oct3(z):
+    return 0 < len(z) <= 3 and int(z) <= 255
+def ghit(c, tp, g3):  # 닿는 자리가 주소 꼴 조각 안 (굳은 서식 — 꺾쇠 · 링크 꼴 — 은 앞뒤 끝도) · 이름 세 글자 조각 (낱말 가운데) 에 있나
+    if not tp:
+        return False
+    hd = sorted(set(p for p, h in tp if h))
+    tp = sorted(set(p for p, h in tp))
+    def near(a, b, soft=2):   # soft = 1 무른 자리 (조각 안) 만 · 0 굳은 자리 (끝 포함) 만 · 2 둘 다
+        k = bisect.bisect_right(tp, a)
+        if soft and k < len(tp) and tp[k] < b:
+            return True
+        k = bisect.bisect_left(hd, a)
+        return soft != 1 and k < len(hd) and hd[k] <= b
+    for m in re.finditer("[0-9.]+", c):   # IPv4 조각 — 이어진 0–255 토막 수 r · 무른 서식이 안에 들면 셋 넘게 (라벨이 붙어도 주소면 셋은 남는다 · '1.0*2 + 0.5*2' 꼴 곱셈은 둘) · 굳은 서식은 둘 넘게 (끝도)
+        r = k = 0
+        for z in m.group(0).split("."):
+            k = k + 1 if oct3(z) else 0
+            r = max(r, k)
+        if (r > 2 and near(m.start(), m.end(), 1)) or (r > 1 and near(m.start(), m.end(), 0)):
+            return True
+    for m in re.finditer("[0-9A-Fa-f:]+", c):
+        z = m.group(0)
+        if z.count(":") >= 2 and len([y for y in z.split(":") if y]) >= 2 and not (z.count(":") == 2 and m.start() and c[m.start() - 1].isalnum()) and near(m.start(), m.end()):
+            return True
+    return any(0 < p < len(c) and (c[max(0, p - 2):p + 1].lower() in g3 or c[p - 1:p + 2].lower() in g3) for p in tp)
+def gline(x, g3):  # 한 줄 가드 (원문 줄 · NFKC 줄)
+    ys = [x]
+    if re.search("[^\x00-\x7f]", x) and unicodedata.normalize("NFKC", x) != x:
+        ys.append(unicodedata.normalize("NFKC", x))
+    for y in ys:
+        c, tp, km = squash(y, gtok(y))
+        for f in (lambda z: [(m.start(1), m.end(1), "", False) for m in GLE.finditer(z)], gtok2):
+            sp = f(c)
+            if sp:
+                c, tp2, km = squash(c, sp)
+                tp = tp2 + [(remap(p, km), h) for p, h in tp]
+        if ghit(c, tp, g3):
+            return True
+    return False
+def guard(x, g3):  # 가드에 걸린 줄 번호 (처음 셋)
+    r = []
+    for k, ln in enumerate(x.split("\n")):
+        if GTR.search(ln) and gline(ln, g3):
+            r.append(k + 1)
+            if len(r) == 3:
+                break
+    return r
+def grams(ss):  # 이름 조각 — 홈 경로 · 계정 · 호스트 이름 (소문자) 의 영문자 · 숫자 세 글자 (숫자만인 조각 빼고)
+    return set(w for z in ss for w in (z.lower()[i:i + 3] for i in range(len(z) - 2)) if re.match("[a-z0-9]{3}\\Z", w) and not w.isdigit())
+NAMEOK = re.compile("[A-Za-z0-9_.][A-Za-z0-9_.-]*\\Z")   # 회수 파일 이름 = 인계 규약 꼴 (판독 RAW_SHA256SUMS 줄 · 앞 '-' 아님 — 12-21 리뷰 GS Codex P2-3 'notes(1).log' · agy P3-1 '-note.txt')
 def vw(b0, fb):  # (붙일 말, 검사본) — 글자 그대로 먼저 · 그다음 서식 벗긴 검사본을 한 벌씩 (목록으로 안 모은다)
     yield "", b0
     for x in fb:
@@ -555,18 +861,34 @@ elif md == "check":  # 누출: 홈 경로 별칭 (글자 그대로 · 어디든)
         if (lab, w) not in seen:
             seen.add((lab, w))
             hit.append((lab, w + sfx))
-    unp = "못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 (자동 회수 안 함 · 원본은 잡 폴더에 그대로)"
+    unp = "못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로)"
+    gdl = "서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로)"   # 가드 (12-21 사용자 ③)
+    nml = "회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로)"
+    g3 = grams([u, hn, hn.split(".")[0]] + [k for k, v in t.items() if v == "~"])
     for n in sorted(os.listdir(g)):
         b0, n0, sn = open(os.path.join(g, n), "rb").read(), os.fsencode(n), shown(n)
         fb, fbad = forms(b0)
         nf, nbad = forms(n0)
+        if not NAMEOK.match(n):
+            add(nml, sn + "(파일 이름)", "")
+        if guard(n0.decode("utf-8", "surrogateescape"), g3):
+            add(gdl, sn + "(파일 이름)", "")
+        for k in guard(b0.decode("utf-8", "surrogateescape"), g3):
+            add(gdl, "%s:%d" % (sn, k), "")
         for sfx, nb in vw(n0, nf):   # 파일 이름 — 글자 그대로 + 서식 벗긴 검사본 다 (12-17 리뷰 GN · GP P1-1 · 12-18 GQ P1-2)
             for lab, x in pats:
                 if x.search(nb):
                     add(lab, sn + "(파일 이름)", sfx)
             if ip_hits(nb, []):
                 add("IP 주소 꼴이 있다", sn + "(파일 이름)", sfx)
+        nv = 0
         for sfx, b in vw(b0, fb):   # 내용 — 글자 그대로 + ANSI · 제어 · 안 보이는 글자만 벗김 · 태그 (주석 본문 남김) · 주석 지움 · 낱말 밖 태그 · 주석 × 강조 꼴 (12-17 리뷰 GP P1-1 · 12-18 GQ P1-2 — 한 벌씩)
+            nv += 1
+            if sfx and fbad:   # 못 읽은 서식이면 그것으로 멈춘다 — 서식 벗긴 검사본은 안 만든다 (글자 그대로만 · 압축 파일 같은 바이너리가 검사본 수 × 크기로 느려지지 않게)
+                break
+            if nv > VCAP:
+                add(unp, "%s(검사본 %d 넘음)" % (sn, VCAP), "")
+                break
             for lab, x in pats:
                 for k, m in enumerate(x.finditer(b)):
                     if k == 3:
@@ -578,9 +900,27 @@ elif md == "check":  # 누출: 홈 경로 별칭 (글자 그대로 · 어디든)
             add(unp, sn + "(파일 이름)", "")
         for k in fbad:
             add(unp, "%s:%d" % (sn, k), "")
-    for lab in sorted(set(l for l, _ in hit), key=([l for l, _ in pats] + ["IP 주소 꼴이 있다", unp]).index):
+    for lab in sorted(set(l for l, _ in hit), key=([l for l, _ in pats] + ["IP 주소 꼴이 있다", gdl, nml, unp]).index):
         say("⛔ %s (파일:줄 %s)" % (lab, " ".join([w for l, w in hit if l == lab][:5])))
     sys.exit(1 if hit else 0)
+elif md == "proof":  # 쓴 가린 회수 증명 다시 보기 (12-21 리뷰 GS agy P1-2 — 부른 셸의 IFS 로 깨진 증명 'OUT_SHA256  raw= red=' 이 push 됐다) — 결속 목록 · 가린 사본에서 바이트를 다시 만들어 같을 때만
+    g, bf, jb, nm = a   #   머리 두 줄 · BOUND 줄 = 결속 차례 그대로 · raw = 결속 sha256 (64 자 16 진) · red = 가린 사본 sha256 · raw ≠ red · 결속이 없으면 증명 파일도 없음
+    pf = os.path.join(g, "redaction_proof.txt")
+    rows = [x.split(" ") for x in open(bf, "rb").read().decode("utf-8", "replace").split("\n") if x]
+    if not rows:
+        if os.path.lexists(pf):
+            die("결속이 없는데 가린 회수 증명이 있다 — push 안 함")
+        sys.exit(0)
+    want = ["SCHEMA=gb_relax redaction-proof v1", "JOB=%s %s" % (jb, nm)]
+    for w in rows:
+        if len(w) != 3 or not re.fullmatch("[A-Za-z0-9_.-]+\\.(receipt|postcheck)", w[0]) or not re.fullmatch("[A-Za-z0-9_.-]+\\.out", w[1]) or not re.fullmatch("[0-9a-f]{64}", w[2]):
+            die("결속 목록 줄 꼴이 틀렸다 — push 안 함 (가린 회수 증명을 못 세운다)")
+        rd = hashlib.sha256(open(os.path.join(g, w[1]), "rb").read()).hexdigest()
+        if rd == w[2]:
+            die("가린 회수 증명 raw = red (%s) — push 안 함" % w[1])
+        want.append("BOUND %s OUT_SHA256 %s raw=%s red=%s" % (w[0], w[1], w[2], rd))
+    if os.path.islink(pf) or not os.path.isfile(pf) or open(pf, "rb").read() != ("\n".join(want) + "\n").encode("utf-8"):
+        die("가린 회수 증명 (redaction_proof.txt) 이 결속 목록 · 가린 사본과 다르다 — 줄 꼴 · 값이 깨졌다 (push 안 함 · 이 세션에 붙여 주세요)")
 elif md == "final":  # 보낼 커밋 다시 대조 (12-17 리뷰 GM P2-a) — 부모 = 받은 판 (BASE) 하나 · 메시지 · 작성자 · 커미터 · 바뀐 것 = 회수 폴더에 더한 파일 (가린 사본 이름 그대로) ·
     w, base, nc, dst, g, msg = a  # blob = 가린 사본 바이트 (git hash-object --no-filters — core.autocrlf · .gitattributes 가 바꾼 blob 을 잡는다) · 맞을 때만 그 SHA 를 push 한다
     def git(*x, **k):
@@ -620,14 +960,14 @@ PY
  && X=$(cd "$JD" && find . -maxdepth 2 -name '*.EXIT' -printf '%P ') && SK=$(cd "$JD" && find . -mindepth 1 -maxdepth 1 \( ! -type f -o -name '*.EXIT' \) -printf '%f(%y)\n' | LC_ALL=C sort | tr '\n' ' ') \
  && { ( cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -exec cp -P -t "$S" -- {} + ) && [ -z "$(find "$S" -mindepth 1 ! -type f)" ] || { echo "⛔ 잡 폴더를 스냅숏으로 복사하지 못했다 (회수 안 함)"; false; }; } \
  && { BIG=$(cd "$S" && find . -maxdepth 1 -type f -size +"$CAP"c -printf '%f(%s B) '); [ -z "$BIG" ] || { echo "⛔ $CAP B 를 넘는 파일 — 저장소에 안 올린다: $BIG"; false; }; } \
- && python3 -I "$TMP/rd.py" redact "${N}_$J" "$S" "$G" "$PH" && read -r NF K < "$TMP/nk" \
+ && python3 -I "$TMP/rd.py" redact "${N}_$J" "$S" "$G" "$PH" && IFS=' ' read -r NF K < "$TMP/nk" \
  && { [ -s "$S/done.txt" ] || { echo "⛔ done.txt 없음 — 실행기가 끝을 안 적었다"; false; }; } \
  && { DRC=$(sed -nE 's/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p' "$S/done.txt") || true; } \
  && { [ "$(grep -c . "$S/done.txt")" = 1 ] && [ -n "$DRC" ] || { echo "⛔ done.txt 가 'RC=N WALL_S=S' 한 줄이 아니다: $(head -c 80 "$G/done.txt")"; false; }; } \
  && { STL=$(head -1 "$G/STOPPED.txt" 2>/dev/null) || true; } \
  && if [ "$DRC" = 0 ]; then { [ ! -e "$S/STOPPED.txt" ] || { echo "⛔ done RC=0 인데 STOPPED.txt 가 있다 ($STL)"; false; }; }; else { [ "$(grep -c . "$S/STOPPED.txt" 2>/dev/null)" = 1 ] && grep -q '^STOP' "$S/STOPPED.txt" || { echo "⛔ done RC=$DRC 인데 STOPPED.txt 가 'STOP …' 한 줄이 아니다 (${STL:-없음})"; false; }; }; fi \
  && { ( cd "$S" && sha256sum -c --quiet SHA256SUMS ) || { echo "⛔ 잡 폴더 입력이 봉인 (SHA256SUMS) 과 다르다"; false; }; } \
- && { [ "$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)" = "$EXP" ] || { echo "⛔ 잡 폴더 SHA256SUMS ≠ $N 봉인 ${EXP:0:8}…"; false; }; } \
+ && { [ "$(h64 "$S/SHA256SUMS")" = "$EXP" ] || { echo "⛔ 잡 폴더 SHA256SUMS ≠ $N 봉인 ${EXP:0:8}…"; false; }; } \
  && { [ -s "$S/PSEUDO_SHA256" ] || { echo "⛔ PSEUDO_SHA256 없음 — 현행 실행기는 단계 전에 옮긴다 (잡 폴더 꼴이 아니다)"; false; }; } \
  && echo "  ✓ 큐에 없음 · 스냅숏 파일 $NF 개 (홈 경로 가린 파일 $K 개) · done RC=$DRC · STOPPED ${STL:-없음} · 봉인 ${EXP:0:8}… 일치 (sha256sum -c 통과) · PSEUDO_SHA256 있음" \
  && echo "== ② 요약 — 영수증 · 사후 검사 · 오염 표지 · 남은 EXIT · 재개 거부 · 출력의 PP 를 이 잡의 pseudo_local 에서 읽었나 (가리기 전 원래 경로 · 원소별 파일 · 가린 뒤 꼴 — 아니면 멈춤)" \
@@ -641,10 +981,10 @@ PY
  && python3 -I "$TMP/rd.py" ppid "$JD" "$S" && read -r NPI < "$TMP/nppid" \
  && echo "  ✓ 출력 PP 줄 $NPP 개 다 이 잡의 pseudo_local (가린 뒤 현행 실행기 꼴 · 가리기 전 원래 경로 = 잡 폴더 실제 경로 · 원소별 파일 = 입력 · PP 목록)" \
  && echo "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 (아니면 멈춤 · 회수 안 함)" \
- && HPP=$(sha256sum < "$S/PSEUDO_SHA256" | cut -c1-64) && : > "$TMP/bound" \
+ && { HPP=$(h64 "$S/PSEUDO_SHA256") || { echo "⛔ PSEUDO_SHA256 의 sha256 을 못 셌다 (보통 파일 · 64 자 16 진이 아님) — 회수 안 함"; false; }; } && : > "$TMP/bound" \
  && for r in $(cd "$S" && find . -maxdepth 1 -type f \( -name '*.receipt' -o -name '*.postcheck' \) -printf '%f\n' | LC_ALL=C sort); do
       n=${r%.*}; [ -f "$S/$n.in" ] && [ -f "$S/$n.out" ] || { echo "⛔ $r — $n.in 또는 $n.out 이 없다 (결속을 못 세운다 · 회수 안 함)"; exit 1; }
-      HI=$(sha256sum < "$S/$n.in" | cut -c1-64); HO=$(sha256sum < "$S/$n.out" | cut -c1-64)
+      HI=$(h64 "$S/$n.in") && HO=$(h64 "$S/$n.out") || { echo "⛔ $n.in · $n.out 의 sha256 을 못 셌다 (보통 파일 · 64 자 16 진이 아님) — 회수 안 함"; exit 1; }
       if [ "${r##*.}" = receipt ]; then printf 'STEP=%s\nRC=0\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$HI" "$HPP" "$HO" "$RT"
       else printf 'STEP=%s\nRC=%s\nPOSTCHECK=ok\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$DRC" "$HI" "$HPP" "$HO" "$RT"; fi > "$TMP/want"
       cmp -s "$TMP/want" "$S/$r" || { echo "⛔ $r 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른 줄: $(diff "$TMP/want" "$S/$r" | sed -nE 's/^> ([A-Z_0-9]+)=.*/\1/p' | tr '\n' ' ')) — 회수 안 함 · 이 세션에 붙여 주세요"; exit 1; }
@@ -659,16 +999,17 @@ PY
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' "$BASE" | cut -c1-90 \
  && { git -C "$W" show "$BASE:$I/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" || { echo "⛔ origin 의 $I/SHA256SUMS 가 잡 폴더 것과 다르다"; false; }; } \
  && { ! git -C "$W" cat-file -e "$BASE:$DST" 2>/dev/null || { echo "⛔ $DST 가 origin 에 이미 있다 — 덮지 않는다"; false; }; } \
- && echo "== ⑤ 가린 회수 증명 · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6) · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)" \
+ && echo "== ⑤ 가린 회수 증명 (다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6 · 서식 가드) · 파일 이름 꼴 · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)" \
  && echo "  뺀 것 (d = 폴더): ${SK:-없음}" \
- && if [ "$NB" -gt 0 ]; then { printf 'SCHEMA=gb_relax redaction-proof v1\nJOB=%s %s\n' "$J" "$N"; while read -r r o h; do printf 'BOUND %s OUT_SHA256 %s raw=%s red=%s\n' "$r" "$o" "$h" "$(sha256sum < "$G/$o" | cut -c1-64)"; done < "$TMP/bound"; } > "$G/redaction_proof.txt"; fi \
+ && if [ "$NB" -gt 0 ]; then { printf 'SCHEMA=gb_relax redaction-proof v1\nJOB=%s %s\n' "$J" "$N"; while IFS=' ' read -r r o h; do RH=$(h64 "$G/$o") || { echo "⛔ 가린 사본 $o 의 sha256 을 못 셌다 — 회수 안 함" >&2; exit 1; }; printf 'BOUND %s OUT_SHA256 %s raw=%s red=%s\n' "$r" "$o" "$h" "$RH"; done < "$TMP/bound"; } > "$G/redaction_proof.txt"; fi \
+ && python3 -I "$TMP/rd.py" proof "$G" "$TMP/bound" "$J" "$N" \
  && { sacct -j "$J" -P -o JobID,JobName,State,ExitCode,Elapsed,Start,End > "$G/sacct_$J.txt" 2>/dev/null && [ -s "$G/sacct_$J.txt" ] || { rm -f "$G/sacct_$J.txt"; echo "  ⚠ sacct 못 읽음 — 빼고 회수"; }; } \
  && { if [ -d "$JD/pseudo_local" ] && ( cd "$JD/pseudo_local" && sha256sum -c --quiet "$S/PSEUDO_SHA256" ) >/dev/null 2>&1; then PPL=ok; elif [ -d "$JD/pseudo_local" ]; then PPL=bad; else PPL=없음; fi; } \
  && printf '%s\n' "JOB=$J $N · 회수 $(date -u +%FT%TZ)" "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)" "DONE=$(head -1 "$S/done.txt")" "STOPPED=${STL:-없음}" "SEAL=SHA256SUMS sha256 $EXP · sha256sum -c 통과" "PP_LOCAL=$PPL (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)" "PP_SOURCE=가리기 전 확인 · PP 줄 $NPI 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록" "BOUND=$NB (영수증 $NR · 사후 검사 $NPC · 가리기 전 결속 확인 · redaction_proof.txt)" "TAINTED=${TN:-없음}" "EXIT_LEFT=${X:-없음}" "SKIPPED=${SK:-없음}" > "$G/collect_$J.txt" \
  && python3 -I "$TMP/rd.py" check "${N}_$J" "$G" "$U" "$PH" "$HN" \
- && ( cd "$G" && find . -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort | xargs -d '\n' sha256sum > "$TMP/RAW" && mv "$TMP/RAW" RAW_SHA256SUMS && sha256sum -c --quiet RAW_SHA256SUMS ) \
+ && ( cd "$G" && find . -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort | xargs -d '\n' sha256sum -- > "$TMP/RAW" && mv "$TMP/RAW" RAW_SHA256SUMS && sha256sum -c --quiet RAW_SHA256SUMS ) \
  && python3 -I "$TMP/rd.py" same "$JD" "$S" \
- && echo "  ✓ 파일 $NF 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 $(du -sk "$G" | awk '{printf "%.1f", $1/1024}') MB · 홈 경로 가린 파일 $K 개 · 가린 회수 증명 $NB 줄 · 누출 0 · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local $PPL" \
+ && echo "  ✓ 파일 $NF 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 $(du -sk "$G" | awk '{printf "%.1f", $1/1024}') MB · 홈 경로 가린 파일 $K 개 · 가린 회수 증명 $NB 줄 (다시 대조) · 누출 0 · 서식 가드 0 · 이름 꼴 ok · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local $PPL" \
  && echo "== ⑥ 커밋 ($B · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 그 SHA 만 git push (태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
  && mkdir -p "$W/$DST" && cp -r "$G/." "$W/$DST/" && git -C "$W" add -f -- "$DST" \
  && { [ -z "$(git -C "$W" diff --cached --name-status HEAD | awk -v d="$DST/" '!($1 == "A" && index($2, d) == 1)')" ] && [ "$(git -C "$W" diff --cached --name-only HEAD | wc -l)" = "$(find "$G" -type f | wc -l)" ] || { echo "⛔ 커밋이 회수 폴더 밖을 건드리거나 파일 수가 다르다 (색인 이상) — 멈춘다"; false; }; } \
