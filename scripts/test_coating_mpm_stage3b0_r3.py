@@ -8115,6 +8115,14 @@ class TestR3V26RecordForm(unittest.TestCase):
                 self.assertIs(pre["allowed"], ok, pre)
                 if err is not None:
                     self.assertIn(err, pre["errors"])
+        # the v2.5 rule decides first (as for an incomplete key in test_118): two keys equal after whitespace removal keep
+        # the v2.5 reason alone, even when both hold a character the writer cannot give - refused either way; the v2.6
+        # form check reads only keys the v2.5 rule lets through (added after the first v2.6 mutation run: K03)
+        with self.subTest("permission, keys equal after whitespace removal, both with a ZWSP: the v2.5 reason alone"):
+            pre = _v26_pre(drv, vals, dict(old, python_version=py + _V26_ZWSP),
+                           [dict(old, python_version=py + _V26_ZWSP + " ")])[0]
+            self.assertIs(pre["allowed"], False, pre)
+            self.assertEqual(pre["errors"], [_V25_KEY])
 
     def test_124_runner_guards_refuse_a_key_of_another_form(self) -> None:
         """R3RC5-P103 (RC5-03, the run path): the --run guard and --env-change-check (the runner's rerun-env asks it)
@@ -8271,6 +8279,12 @@ class TestR3V26RecordForm(unittest.TestCase):
                 ("function 'grid_ke' on 3A", dict(kx, first_repo_module="scripts/coating_mpm_stage3a.py",
                                                   first_repo_function="grid_ke"), []),
                 ("function '<module>' on 3B", dict(kx, first_repo_function="<module>"), []),
+                # a frame inside a locked file's generator expression or lambda (added after the first v2.6 mutation run: W28)
+                ("function '<genexpr>' on 3B (3B has generator expressions)", dict(kx, first_repo_function="<genexpr>"), []),
+                ("function '<lambda>' on 3A (3A has a lambda)", dict(kx, first_repo_module="scripts/coating_mpm_stage3a.py",
+                                                                 first_repo_function="<lambda>"), []),
+                ("function '<lambda>' on 3B (3B has no lambda)", dict(kx, first_repo_function="<lambda>"),
+                 ["first_repo_function"]),
                 ("function '<lambda>' on a file that is not locked",
                  dict(kx, first_repo_module=DRIVER_REL, first_repo_function="<lambda>", locked_core=False), []),
                 ("function '<nope>' on a file that is not locked",
@@ -8298,8 +8312,11 @@ class TestR3V26RecordForm(unittest.TestCase):
             names = drv.module_code_names("scripts/coating_mpm_stage3b.py")
             self.assertIn("_run_multifield_7disk_core", names)
             self.assertIn("<module>", names)
+            self.assertIn("<genexpr>", names)
+            self.assertNotIn("<lambda>", names)
             self.assertNotIn("grid_ke", names)
             self.assertIn("grid_ke", drv.module_code_names("scripts/coating_mpm_stage3a.py"))
+            self.assertIn("<lambda>", drv.module_code_names("scripts/coating_mpm_stage3a.py"))
             self.assertEqual(drv.module_code_names("scripts/no_such_file_v26.py"), frozenset())
         here = drv.software_key(drv.env_key(drv.env_record()))
         with self.subTest("software key: this machine's key (when complete) and test_123's two key forms are writer forms"):
