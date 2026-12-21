@@ -21,6 +21,7 @@ import tempfile
 import unittest
 from fractions import Fraction as F
 from pathlib import Path
+from unittest import mock
 
 _THIS_DIR = Path(__file__).resolve().parent
 ROOT = _THIS_DIR.parent
@@ -120,7 +121,8 @@ class TestNumbers(unittest.TestCase):
             self.refuse("not_a_number", wb.canon, x)
         for x in (float("nan"), float("inf")):
             self.refuse("nonfinite", wb.exact, x)
-        self.refuse("out_of_range", wb.exact, "1e999")
+        for t in ("1e999", "1e-999", "1e99999999999999999999999"):
+            self.refuse("out_of_range", wb.exact, t)
 
 
 class TestAreaQuantile(unittest.TestCase):
@@ -254,6 +256,7 @@ class TestRadius(unittest.TestCase):
         got = ratios(wb.log_radius_bins)
         self.assertTrue(25.0 / 1.02 ** 2 <= got[0] <= 25.0 * 1.02 ** 2, got)
         self.assertEqual(set(wb.log_radius_bins(["0.25"] * 5, "0.5").a_used), {"0.25"})           # comparison arm = exactly 0.25
+        self.assertEqual(wb.log_radius_bins([0.07123456789012345] * 2, "0.5").a_used, ("0.07123456789012345",) * 2)
 
     def test_log_rule_bound_holds_for_every_bond(self):
         rng = random.Random(11)
@@ -299,6 +302,18 @@ class TestRadius(unittest.TestCase):
 
 class TestFaces(unittest.TestCase):
     refuse = TestNumbers.refuse
+
+    def test_C107_phi_and_strength_use_the_same_radius_as_the_coefficients(self):
+        r = wb.face_records(make_run(), "S3")[1]
+        (b,), A = r.bonds, 1.0
+        self.assertNotEqual(wb.exact(b.a_req_um), wb.exact(b.a_used_um))
+        self.assertEqual(r.phi, math.pi * float(wb.exact(b.a_used_um) ** 2) / A)
+        p = map_bpm_bond(E_GPa=22.06, nu=0.356, R_um=0.5, a_um=float(b.a_used_um), W_Jm2=0.11)
+        self.assertAlmostEqual(r.sigma / (p.T_n_max_MPa * p.A_b_um2 / A), 1.0, places=11)        # one bond: T_n,max * phi
+
+    def test_orientation_edges_are_the_written_numbers(self):
+        self.assertEqual([wb.orient_bin(z) for z in ("0.499", "0.5", "0.865", "0.866", "-0.866", "-1", "0")],
+                         ["nz_lt_0.5", "nz_0.5_0.866", "nz_0.5_0.866", "nz_ge_0.866", "nz_ge_0.866", "nz_ge_0.866", "nz_lt_0.5"])
 
     def test_C101_radii_1_7_and_5_5_are_different_faces(self):
         rec = {}
@@ -392,6 +407,12 @@ class TestTable(unittest.TestCase):
         self.assertEqual((round(float(r["phi_p90"]), 3), r["n_face_phi_gt1"]), (1.963, "1"))
         self.assertEqual((round(float(r["phi_area_total"]), 4), r["phi_area_total_cap1"]), (0.9817, "0.5"))
 
+    def test_G_is_W_times_phi_and_two_bond_faces_are_counted(self):
+        r = wb.distribution_row(wb.face_records(make_run(W="0.28"), "hold_2p5"), "all", "inner", "bonded_faces", "0.28")
+        for tag in ("p10", "p50", "p90", "aw_p10", "aw_p50", "aw_p90"):
+            self.assertAlmostEqual(float(r[f"G_face_{tag}_Jm2"]) / float(r[f"phi_{tag}"]), 0.28, places=12)
+        self.assertEqual((r["n_face"], r["n_face_multi_bond"]), ("2", "1"))
+
     def test_boundary_and_empty_rows(self):
         recs = wb.face_records(make_run(), "hold_2p5")
         b = self.row(recs, pop="boundary")
@@ -450,6 +471,8 @@ class TestHandover(unittest.TestCase):
                 self.assertEqual([k for k in more if not row.get(k)], [])
                 self.assertEqual((row["W_basis"], row["bonding_fraction_basis"], row["limit_statement"]),
                                  ("crystalline_GB_upper_bound_Xie2024", "all_contacts_bonded_upper_bound", wb.LIMIT_STATEMENT))
+        self.assertEqual(wb.LIMIT_STATEMENT, "전 접촉 결합과 결정 입계 W 를 가정한 상한 쪽 시나리오다.  냉간 성형체 실측 보정과 펠릿 강도의 "
+                                             "엄밀한 상한은 확인하지 않았다.")
         self.assertEqual(len(c.table_csv.decode("utf-8").split("\n")), 1 + 16 + 1)
         self.assertEqual(len(c.faces_csv.decode("utf-8").split("\n")), 1 + 6 + 1)
 
@@ -513,6 +536,9 @@ class TestHandover(unittest.TestCase):
         self.refuse("go_contradicted", wb.handover_copies, make_run(arm="D3"))
         run = make_run()
         self.refuse("bad_run_id", wb.handover_copies, run._replace(keys=dict(run.keys, run_id="a,b")))
+        self.refuse("handover_column_missing", wb.handover_copies, run._replace(keys=dict(run.keys, seed="")))
+        with mock.patch.object(wb, "read_face_copy", return_value=[]):
+            self.refuse("copy_does_not_rebuild", wb.handover_copies, run)
         self.refuse("bad_cell", wb.handover_copies, run._replace(keys=dict(run.keys, a_b_rule='a"c')))
 
     def test_A202_three_W_runs_share_one_bond_list(self):
