@@ -1,0 +1,58 @@
+=== SECTION 1: FILE FINGERPRINTS, FROZEN PINS, MAKER --CHECK ===
+FILE scripts/coating_mpm_stage3b0_r3.py bytes=299810 sha256=cd40cfbb2a60b910 md5=9fd5c1fe7da76c087c7344f1f7260a55
+FILE scripts/test_coating_mpm_stage3b0_r3.py bytes=548575 sha256=e69fb6dab460acca md5=24414e604964ab56e070ad33323e85cb
+FILE scripts/make_coating_stage3b0_r3_block.py bytes=7941 sha256=0899f7bcb2d55c10 md5=86c09be493535434ac11c99ab2cdcb93
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh bytes=32147 sha256=0f6c693d2e644334 md5=7467fae41dd19ff84f52952da505466f
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt bytes=32846 sha256=09b728b0b0455335 md5=f5557d17e45a581e03c8a61430944274
+FILE docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md bytes=150765 sha256=e75a0ef7306ec8a6 md5=e5ed52b13312a6df6bebc42577ec5920
+FILE docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md bytes=4737 sha256=b8978be7bb61f85f md5=063d04fdcaf5b86c4899270b580025eb
+FROZEN_PINS ok=True count=17 errs=[]
+MAKER_CHECK rc=0 line=CHECK_OK r3_block.txt md5=7467fae41dd19ff84f52952da505466f pins=20
+
+=== SECTION 2: R3V26-P101 (wrapped_cause MemoryError FORGERY) ===
+P101_1a_tool_bug_wrapped_mem: {"a1_class": "TECH_RESOURCE", "a1_tool": [], "suite": {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}}
+P101_1b_instep_async_place_wrapped_mem: {"a1_class": "TECH_RESOURCE", "a1_tool": [], "suite": {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}}
+P101_1c_runrecord_only_tool_bug_wrapped_mem: {"a1_class": "TECH_RESOURCE", "a1_tool": [], "suite": {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}}
+P101_1d_malformed_wrapped_cause_twice: {"arm_class": "FAIL", "arm_det_fail": true, "arm_reasons": null, "reasons": ["GATE_FAIL_L"], "verdict": "3B0_R3_HOLD", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+
+=== SECTION 3: R3V26-P102 (UNVALIDATED ex['type']) ===
+P102_spaces_only: {"once_arm_reasons": ["EXCEPTION:   :IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_space_inside: {"once_arm_reasons": ["EXCEPTION:Value Error:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_newline: {"once_arm_reasons": ["EXCEPTION:Zero\nDivision:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_zwsp: {"once_arm_reasons": ["EXCEPTION:ArithmeticError​:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_fullwidth: {"once_arm_reasons": ["EXCEPTION:ＶａｌｕｅＥｒｒｏｒ:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_digit_start: {"once_arm_reasons": ["EXCEPTION:123:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_tech_summary_text: {"once_arm_reasons": ["EXCEPTION:P_bar_W 500 PASS:IN_STEP"], "once_ok_verdict": "3B0_R3_PASS", "once_ok_vrc": 0, "once_verdict": "3B0_R3_TECH_HOLD", "twice_det": true, "twice_verdict": "3B0_R3_HOLD", "twice_vrc": 0}
+P102_runrecord_only_twice: {"arm_class": "FAIL", "arm_det_fail": true, "arm_reasons": null, "reasons": ["GATE_FAIL_L"], "verdict": "3B0_R3_HOLD", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+
+=== SECTION 4: R3V26-P103 (NON-DICT core_result_raw & core-None TOP-LEVEL CORRUPTION) ===
+P103_corrupt_core_instep: {"once_ok": {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}, "twice": {"arm_class": "FAIL", "arm_det_fail": true, "arm_reasons": null, "reasons": ["GATE_FAIL_L"], "verdict": "3B0_R3_HOLD", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}}
+P103_corrupt_core_prestep_sig: {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+P103_corrupt_top_fields_core_none: {"once_ok": {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}, "twice": {"arm_class": "FAIL", "arm_det_fail": true, "arm_reasons": null, "reasons": ["GATE_FAIL_L"], "verdict": "3B0_R3_HOLD", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}}
+
+=== SECTION 5: R3V26-P104 (software_key_change_problems PRE-FORM WHITESPACE STRIP) ===
+P104_newline_new_python: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_tab_cr_u3000_new_python: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_u2028_new_numpy: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_newline_new_blas_name: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_ws_new_blas_parts: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_newline_old_python_honest_new: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+P104_control_honest_upgrade: {"final_verdict": "3B0_R3_PASS", "old_reasons": ["TECH_ARM"], "old_verdict": "3B0_R3_TECH_HOLD", "pre_allowed": true, "pre_errors": [], "verify_out_rc": 0, "verify_summary": true}
+
+=== SECTION 6: P2 / P3 FINDINGS (P201, P202, P301) ===
+P201_postloop_L593_ZeroDiv_calls0: {"arm": ["NONFINITE:core_return:u_el_release_start_per_disk[0]", "EXCEPTION:ZeroDivisionError:POST_LOOP"], "class": "TECH_ARM", "tool": []}
+P202_prestep_cause_1e12_calls: {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+P202_prestep_bogus_phase_zero: {"arm_class": "OK", "arm_det_fail": false, "arm_reasons": null, "reasons": [], "verdict": "3B0_R3_PASS", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+P202_instep_wild_obs_twice: {"arm_class": "FAIL", "arm_det_fail": true, "arm_reasons": null, "reasons": ["GATE_FAIL_L"], "verdict": "3B0_R3_HOLD", "verify_out_pass": true, "verify_out_rc": 0, "verify_summary": true}
+P301_keyword_None_name_form: True zwnj: True
+
+=== SECTION 7: LEDGER CLOSURES, Q1, Q4 SERVER ENV & AST, r3_run.sh exact_state ===
+CLOSURE_R3V23_P201_bundle: {"hidden": {"code_sha256": {"rc": 2, "stop": true}, "env": {"rc": 2, "stop": true}, "wall_s": {"rc": 2, "stop": true}}, "honest_rc": 0}
+CLOSURE_R3V23_P202: {"arm_class": "TECH_TOOL", "verdict": "3B0_R3_TECH_HOLD"}
+CLOSURE_R3V23_Q701: {"blank_cpu": ["cpu_model"], "complete": [], "none_blas_core": ["blas_core"], "unrec_blas_core": ["blas_core"]}
+CLOSURE_R3RC5_P101: {"absent": ["real_projection_calls"], "cap": ["real_projection_calls"], "list": ["calls_by_phase"], "neg": ["real_projection_calls"]}
+CLOSURE_R3RC5_P102: {"bad_fn": ["first_repo_function"], "cause_empty": ["python_cause_type"], "cause_zwsp": ["python_cause_type"], "line_none": ["first_repo_frame"], "locked_false": ["locked_core"]}
+CLOSURE_R3RC5_P103: {"case_blas": ["SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE"], "dot_part": ["SOFTWARE_KEY_FORM:new.blas_version"], "fullwidth": ["SOFTWARE_KEY_FORM:new.python_version"], "zwsp": ["SOFTWARE_KEY_FORM:new.python_version"]}
+Q1_PRE_STEP_OBSERVER: {"honest_zero_report": "TECH_RESOURCE", "observer_none": "TECH_TOOL", "partial_no_counters": "TECH_TOOL"}
+Q4_SERVER_C0_ENV: {"env_key": {"blas_core": null, "blas_name": "openblas64", "blas_version": ["0", "3", "23", "dev"], "cpu_model": null, "numpy_version": "1.26.4", "python_version": "3.10.20"}, "env_key_problems_raw": ["blas_core", "cpu_model"], "py311_plus_ast_nodes": [], "software_key_complete": true, "software_key_form_problems": []}
+CLOSURE_R3V23_P106_exact_state: {" TIMEOUT": "1|", "CANCELLED by ": "1|", "CANCELLED by 0": "0|CANCELLED", "CANCELLED by 12 3": "1|", "CANCELLED by 123": "0|CANCELLED", "CANCELLED by 123|": "0|CANCELLED", "CANCELLED by 123||": "1|", "CANCELLED+": "1|", "COMPLETED": "0|COMPLETED", "COMPLETED 0:0": "1|", "OUT_OF_MEMORY+": "1|", "RUNNING": "0|RUNNING", "RUNNING|": "0|RUNNING", "T1IMEOUT": "1|", "TIMEOUT": "0|TIMEOUT", "TIMEOUT ": "1|", "TIMEOUT OTHER": "1|", "TIMEOUT2|": "1|", "TIMEOUT|": "0|TIMEOUT", "TIMEOUT|9": "1|", "TIMEOUT||": "1|", "timeout": "1|"}
