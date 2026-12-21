@@ -1,9 +1,9 @@
 ---
 title: 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)
 date: 2026-11-29
-updated: 2026-12-16
+updated: 2026-12-22
 tags: [우주배터리, space-battery, lpscl, thermal-cycling, mission-model, track-hub]
-status: 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · HTCS 하위 가지 (12-16)
+status: 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · HTCS 하위 가지 (12-16) · 우주 HTCS 카드 초안 (12-22 · proposed)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -86,7 +86,8 @@ evidenceScope: single-source
   순서는 사용자 12-16 *"s6을 먼저해보고 … 이걸로 가볼까"* 그대로: ① **S6 도펀트 풀 감사** (로드맵 `kb/projects/screening_roadmap_2026_07.md` S6 —
   cascade 의 큐레이션이 'MP 규칙으로 뽑은 이원 화합물' 나열과 같은지 · 규칙 카드를 결과 전에 ·
   ⚠ 큐레이션은 47 이 아니라 **계획 91 종** (산화물 37 · 할로젠화물 38 · 황화물 11 · 질화물 5 — 47 은 06-29 에 끝난 O·F 부분집합) · 카드 §0) →
-  ② **우주 HTCS 카드** (MP 규칙으로 후보 수천 → 싼 거름 → UMA → DFT 몇 개 · 새 보고량 카드 · 1저자 = 사용자 · 묶음 3C 마감 · K1 보류 마감의 금지 문장을 먼저 본다).
+  ② **우주 HTCS 카드** — 초안 12-22 (proposed · `D-2026-12-22-space-htcs-solubility-map` · `db/properties/space_htcs_estimand_2026_12_22.json`) · MP 규칙 목록 → 싼 거름 → UMA → DFT 몇 개 · 1저자 = 사용자 · 묶음 3C 마감 · K1 보류 마감의 금지 문장을 지킨다
+  (⚠ 12-16 문구의 '후보 수천' 은 S6 실측으로 이원 화합물 731 → 규칙 뒤 원소 · 산화수 76 이다).
   용훈 포메이션에서는 따로 절을 만들지 않고 `우주배터리 (1저자 = 사용자)` 절 안의 행 (HTCS · S6 감사 / HTCS · 우주 카드) 으로 싣는다.
 - 가지들은 서로 독립 프로젝트다 (bms 가지의 BRANCHES.md) — **머지하지 않는다**.
 - 가지의 사실 (파일 · 커밋) 은 R5 도구 `tools/space/build_atlas.py` 가 `git show origin/<가지>:…` 로 **커밋 해시와 같이** 뽑는다. 이 문서에 손으로 옮겨 적지 않는다. 
@@ -112,7 +113,7 @@ evidenceScope: single-source
 | R3 문헌 표지 · 읽기 목록 · 에이전트 절 · 웹앱 우주 묶음 | 끝 (11-29) — 시험 `webapp/tests/test_space_literature.py` 11 |
 | R3b 기획 ZIP 문헌 16 편 digest | 끝 15/16 (11-29 · Codex · OpenAI API) — 남은 하나 Starlink ABW 덱은 공개 확인 전 보류 (12-01 다시 봄: 웹 검색 · NTRS 결과에 SpaceX · Starlink 발표 없음 · nasa.gov 는 이 환경에서 못 엶 → 그대로 보류 · 공개 확인은 사용자) · 읽기 목록 전체 39 중 digest 37 (나머지 = ESA ECSS 문서) · 옛 digest 넷 (§5) 표지는 복귀 뒤 (복귀 카드 `kb/projects/handoff_2026_12_01_return_to_origin.md` §0 ■6) |
 | HTCS · S6 도펀트 풀 감사 (하위 가지 · 12-16) | ✅ **12-22 판독 · 닫힘** (카드 §9) — 결정 `D-2026-12-16-s6-dopant-pool-audit` active (사용자 12-21 '다 권고대로') · MP 2026.09.28 · 쌍 N_auto 387 (10²–10³ 확인) · 91 명단과 겹침 82 · ③ 자동에만 **305** · ④ 명단에만 8 (Li 일곱 · As) → 라벨 '누락이 열 이상 — §2c(b) 1 순위 근거' (풀을 넓히는 계산은 사용자) · ③ 원소 23 · 민감도 96 변형 다 ③ ≥ 102 · citable false · `db/properties/dopant_pool_audit.json` · 도구 `tools/cascade/dopant_pool_audit.py` · 기록 `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` |
-| HTCS · 우주 카드 (하위 가지 · 12-16) | ⏭ 지금 — S6 목록 (MP 2026.09.28 · 쌍 387 · 화합물 731) 을 요소 1 재료로 카드 초안 (proposed) 부터 |
+| HTCS · 우주 카드 (하위 가지 · 12-16) | 🟡 **초안 12-22 (proposed · 계산 0 건)** — `db/properties/space_htcs_estimand_2026_12_22.json` · `D-2026-12-22-space-htcs-solubility-map` · 묻는 것 = 무엇이 Li₆PS₅Cl 격자에 들어가나 (새 축 ⑧ 녹는 에너지 · 등급만) · 차례 0 단 규칙 목록 ✅ (731 → 원소 · 산화수 76 · 아는 것 37 / 새것 39 · 셀 122 · 후보 자격 48) → 1 단 싼 거름 (MP 금속 석출) → 2 단 알려진 도펀트 시험 (뒤집힌 짝 ≤ 3/24 + 꼭 맞아야 하는 짝 아홉 — 산화수만 · 원자번호만 읽는 자를 거르려고 · 우연 통과 0.009) → 3 단 지도 → 후보 ≤ 5 → 4 단 DFT (개정으로만) · 상한 UMA 90 GPU-h · 도구 `tools/space/htcs_designs.py` (목록 · 기하 · 확률 · selftest 95) · ⏭ 사용자 결정 여덟 칸 (카드 §10) · 두 곳 반박 (Codex · agy) · 라벨 원 논문 둘 (Adeli 2021 · Zhang 2020 — PDF 는 사용자) |
 | R4–R6 우주 사이트 — **독립 웹앱 · 독립 호스트** (사용자 11-29) · 우주 느낌 + 기업 페이지 꼴 · `space/` + 데이터 `space/data/atlas.json` (도구 `tools/space/build_atlas.py`) · 기본 호스트 claude.ai 공유 페이지 · 연구실 PC 는 `space/serve.py` · DFT 웹앱에 끼우지 않는다 | 첫 판 (11-29) — 여섯 절 · 공유 페이지 https://claude.ai/artifact/Fw1PvpghUbKY19uhiJfmYR (비공개 시작 · 11-29 까지 13 판 · 'A 와 B' 는 `#ab`) · 실행법 `space/README.md` · 장면마다 다듬기 대기 (사용자 점수) |
 
 ## 7. 열린 것 · 사용자 결정
@@ -143,7 +144,7 @@ evidenceScope: single-source
 | K1–K2 C_ij(T) | **없음** | — |
 | K1–K2 D_Li(T) | MLIP-MD Ea (600 / 800 / 1000 K · modelc · lpsocl box331 gen2 canonical · 나머지 provisional · B₂O₃ 하나 철회) | 절대값 비인용 · Ea 도 계 간 상대 차이만 · 기획 창 (−20 … 60 °C) 은 잰 온도 밖 외삽 (기획 통제 ① 저온 희소 호핑) |
 | K3 DEM/FEM | dem 가지 (복합전극 다짐) · W_ad (점착) · bms 가지 MPM | 기획은 DOE B 접촉 손실 확인 뒤 착수 |
-| K4 소규모 최적화 | 후보 풀 = cascade (도핑) · B₂O₃ · Nd · LZO 코팅 | 기획은 지배 기전 확정 뒤 |
+| K4 소규모 최적화 | 후보 풀 = cascade (도핑) · B₂O₃ · Nd · LZO 코팅 | 기획은 지배 기전 확정 뒤 · 우주 HTCS 카드 (12-22 · proposed) 는 0–3 단만 앞서 준비하자는 제안 (카드 §10 Q3) |
 | K5 PKA 방사선 | 없음 | 장기 · 일반 MLIP 금지 · 가속기 협력 전 착수 금지 |
 
 - ⏭ 차례 (사용자 결정 · 2026-12-01 제안): ① cascade 를 어느 가설 · 시나리오에 붙일지 (§7) ② 첫 새 계산 = K1 α(T) 보고량 카드 §1–3 (LPSCl · UMA NPT · 기획 창 −20 … 60 °C) ③ 추출기 결함 셋 (도구 · 결정 불필요) ④ 사이트 장면 점수 (사용자).

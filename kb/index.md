@@ -7,6 +7,8 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 643건)
+- 2026-12-22 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
+- 2026-12-22 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…
 - 2026-12-21 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-21 · `kb/reviews/agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` — agy GS 회신 (⚑보조) — DEM 요청문 03 GR 고친 묶음 재확인 (4a09b2d70) — (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 GO · (iv-c) V1 에 쓴 §2 · 실행기 · 개정 6 GO · P0 없음 · P1 8 · P2 7 · P3 6 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-21 · `kb/reviews/agy_GT_reply_dem03_gs_fix_bundle_2026_12_21.md` — agy GT 회신 (⚑보조) — DEM 요청문 03 GS 고친 묶음 재확인 (bd8e7d0cf) — (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 GO · (iv-c) V1 런 GO · P1 13 계열 (2 단계 7 · θ 6) · P2 9 · P3 7 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
@@ -25,8 +27,6 @@
 - 2026-12-18 · `kb/reviews/claude_GQ_reconcile_dem03_gp_fix_bundle_2026_12_18.md` — GQ 처분표 — DEM 요청문 03 GP 고친 묶음 재확인 (Codex 한 곳 · 048f7bfec): M6 (i) 회수 자동 push NO-GO (111 현장 보존 GO) · (iv) §2 --check GO · 현재 판 --run NO-GO · §4 NO-GO · §5 GO · P1 셋 (GPU 판독 실패 = 깨끗 · 2 단계 숫자 라벨 + 강조 · θ 단일 밑줄) · ⚠ 회신 전에 돈 θ V1 런 하나 · 처분 — 다음 고친 묶음 GR · 09:11 θ V1 런 처분 · k…
 - 2026-12-18 · `kb/reviews/claude_GR_reconcile_dem03_gq_fix_bundle_2026_12_18.md` — GR 처분표 — DEM 요청문 03 GQ 고친 묶음 재확인 (Codex 한 곳 · 7aa627448): M6 (i) 회수 자동 push NO-GO · (iv) §2 --check GO · --run 조건부 GO (판독기 두 줄 + 재핀 + 무효 봉인 보존 확인 + GPU 반납 확인 뒤 한 번) · §4 NO-GO · §5 GO · P1 셋 (줄 · 셀 경계 태그 · θ 링크 괄호 + 단일 물결표 · 셸 내부 실패 = 빈 표) · 처분 — ✅ 사용자 12-18 '둘 다 권고대로' → GS-0 (실행…
 - 2026-12-18 · `kb/reviews/codex_GQ_reply_dem03_gp_fix_bundle_2026_12_18.md` — Codex GQ 회신 — DEM 요청문 03 GP 고친 묶음 재확인 (048f7bfec) — M6 (i) 회수 자동 push NO-GO (111 현장 보존 GO) · (iv) §2 --check GO · 현재 판 --run NO-GO · §4 NO-GO · §5 GO (정상 회수 + 사전 기록 봉인) · P1 셋 (GPU 판독 실패 = 정상 · 2 단계 숫자 라벨 + 강조 · θ 단일 밑줄) · 수령 2026-12-18 (사용자 붙여 넣음 · 전체 회신서 + 증거…
-- 2026-12-18 · `kb/reviews/codex_GR_prompt_dem03_gq_fix_bundle_2026_12_18.md` — GR 프롬프트 — DEM 요청문 03 GQ 고친 묶음 재확인: GR-A (회수 v2 강조 갈래별 사본 · 안 보이는 글자 · ls-remote 종료 코드) · GR-B (θ V1 실행기 판독기 하나 · §4 단일 밑줄 · 안 닫힌 CSI/OSC · done 시각 꼴 · 무효 런 목록) — Codex 한 곳 (사용자 12-18) · 준비 — 사용자가 Codex 반박창에 보냄 (사용자 12-18 *'셋…
-- 2026-12-18 · `kb/reviews/codex_GR_reply_dem03_gq_fix_bundle_2026_12_18.md` — Codex GR 회신 — DEM 요청문 03 GQ 고친 묶음 재확인 (7aa627448) — M6 (i) 회수 자동 push NO-GO · (iv) §2 --check GO · --run 조건부 GO (판독기 두 줄 고침 + 재핀 + 무효 봉인 보존 확인 + GPU 반납 확인 뒤 한 번) · §4 NO-GO · §5 GO (표준 IFS · 적법 회수 새 봉인) · P1 셋 (줄 · 셀 경계 태그 · θ 링크 괄호 + 단일 물결표 · 셸 내부 실패 = 빈 표) · 수령 2026-12-18 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -38,7 +38,7 @@
 - `kb/concepts/cv_vs_dqdv_and_two_windows.md` — CV · dQ/dV · 그리고 두 개의 "안정창" — 처음 보는 사람을 위한 정리  (2026-09-23 · 진행 — 개념 정리. 우리 수치 주장은 담지 않는다(경로만 가리킨다))
 - `kb/concepts/dft.md` — DFT — Density Functional Theory (밀도범함수이론)
 - `kb/concepts/elastic.md` — Elastic constants — 탄성상수 $C_{ij}$ 와 VRH 평균
-- `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조  (2026-12-16 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …)
+- `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조  (2026-12-22 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …)
 - `kb/concepts/md.md` — MD (MLIP) / MSD / Arrhenius — 분자동역학 이온수송
 - `kb/concepts/msd_reading.md` — MSD 그림을 읽는 법 — 창 · σ · Ea 는 서로 무엇인가  (2026-09-07 · 확정 (개념 카드))
 - `kb/concepts/neb.md` — NEB / CI-NEB — 최소에너지경로 (Nudged Elastic Band)
@@ -785,7 +785,7 @@
 - `kb/projects/sdcp_phaseB_direction_2026_08_06.md` — 🎯 SDCP Phase-B 방향 정리 (2026-08-06)
 - `kb/projects/sdcp_v7c_structure_spectroscopy_report_2026_07_10.md` — SDCP v7c — 구조·분광 판정 보고 (입문자용 완전판)
 - `kb/projects/sei_products_2026_08_06.md` — SEI 분해상 6종 캠페인 — 확산장벽 · 형성전위 · 밴드갭
-- `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-12-16 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…)
+- `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-12-22 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…)
 - `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)  (2026-12-09 · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …)
 - `kb/projects/symposium_2026_competitive_analysis.md` — 전지기술 심포지엄 2026 — 경쟁 좌표 분석 (이상욱 / 문장혁)
 - `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기)  (2026-12-02 · 도구 덧붙임 5 판 (결과 전 · W 0 건) · 지금 = kgy 블…)
@@ -915,4 +915,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 853개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 855개 (정본 목록: litdb/INDEX.md)

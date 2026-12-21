@@ -1,0 +1,3495 @@
+{
+ "schema": "space_htcs_designs/v1",
+ "what": "우주 HTCS 0 단 목록 — S6 이원 화합물에서 규칙으로 뽑은 (원소, 산화수) 와 셀 조성. 에너지 없음 · 좋다/들어간다는 뜻 아님",
+ "card": "db/properties/space_htcs_estimand_2026_12_22.json",
+ "tool": "tools/space/htcs_designs.py build",
+ "citable": false,
+ "inputs": {
+  "db/properties/dopant_pool_audit.json": "27d7dc9687ae623343ac5904c7273ff925183ffb1eec8179a94d8f3b7ffb01ae",
+  "db/external/pymatgen_oxidation_states/common_2026_12_15.json": "925dd25bb4fd64508d9dfb87519a0fae1c9252cea2249e43899cb84d0d5cbccb"
+ },
+ "mp_database_version": "2026.09.28",
+ "host_cell": {
+  "Li": 24,
+  "P": 4,
+  "S": 20,
+  "Cl": 4
+ },
+ "exceptions": {
+  "Cu1": "Cu¹⁺ — 흔한 산화수 표에는 2 만 있다 (ICSD 표에는 1 이 있다) · 91 명단의 Cu₂O 가 이 산화수다"
+ },
+ "차례_뜻": {
+  "1": "91 명단에 있던 원소 · 산화수",
+  "2": "새것",
+  "3": "q ≥ 6",
+  "4": "귀금속"
+ },
+ "designs": [
+  {
+   "id": "Ag1",
+   "M": "Ag",
+   "q": 1,
+   "compounds": [
+    "Ag2O",
+    "Ag2S",
+    "AgBr",
+    "AgCl",
+    "AgF",
+    "AgI"
+   ],
+   "in_91": [
+    "Ag2O"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "Ag": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23AgP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Al3",
+   "M": "Al",
+   "q": 3,
+   "compounds": [
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN"
+   ],
+   "in_91": [
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Al": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21AlP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Al": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3AlS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Au3",
+   "M": "Au",
+   "q": 3,
+   "compounds": [
+    "Au2O3",
+    "AuBr3",
+    "AuCl3",
+    "AuF3"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Au": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21AuP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Au": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3AuS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "M": "B",
+   "q": 3,
+   "compounds": [
+    "B2O3",
+    "B2S3",
+    "BBr3",
+    "BCl3",
+    "BF3",
+    "BI3",
+    "BN"
+   ],
+   "in_91": [
+    "B2O3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "B": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21BP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "B": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3BS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ba2",
+   "M": "Ba",
+   "q": 2,
+   "compounds": [
+    "BaBr2",
+    "BaCl2",
+    "BaF2",
+    "BaI2",
+    "BaO",
+    "BaS"
+   ],
+   "in_91": [
+    "BaCl2",
+    "BaO"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Ba": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22BaP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Bi3",
+   "M": "Bi",
+   "q": 3,
+   "compounds": [
+    "Bi2O3",
+    "Bi2S3",
+    "BiBr3",
+    "BiCl3",
+    "BiF3",
+    "BiI3"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Bi": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21BiP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Bi": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3BiS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ca2",
+   "M": "Ca",
+   "q": 2,
+   "compounds": [
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaI2",
+    "CaO",
+    "CaS"
+   ],
+   "in_91": [
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Ca": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22CaP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ce3",
+   "M": "Ce",
+   "q": 3,
+   "compounds": [
+    "Ce2O3",
+    "Ce2S3",
+    "CeBr3",
+    "CeCl3",
+    "CeF3",
+    "CeI3",
+    "CeN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Ce": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21CeP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Ce": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3CeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ce4",
+   "M": "Ce",
+   "q": 4,
+   "compounds": [
+    "CeF4",
+    "CeO2",
+    "CeS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Ce": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20CeP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Ce": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3CeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Co2",
+   "M": "Co",
+   "q": 2,
+   "compounds": [
+    "CoBr2",
+    "CoCl2",
+    "CoF2",
+    "CoI2",
+    "CoO"
+   ],
+   "in_91": [
+    "CoO"
+   ],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 1,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Co": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22CoP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Co3",
+   "M": "Co",
+   "q": 3,
+   "compounds": [
+    "CoF3"
+   ],
+   "in_91": [],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Co": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21CoP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Co": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3CoS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Cr3",
+   "M": "Cr",
+   "q": 3,
+   "compounds": [
+    "Cr2O3",
+    "Cr2S3",
+    "CrBr3",
+    "CrCl3",
+    "CrF3",
+    "CrI3",
+    "CrN"
+   ],
+   "in_91": [
+    "Cr2O3",
+    "CrCl3"
+   ],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 1,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Cr": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21CrP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Cr": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3CrS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Cr6",
+   "M": "Cr",
+   "q": 6,
+   "compounds": [
+    "CrF6"
+   ],
+   "in_91": [
+    "CrO3"
+   ],
+   "flags": [
+    "+U 원소",
+    "q ≥ 6"
+   ],
+   "order_group": 3,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 23,
+      "P": 3,
+      "Cr": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li23P3CrS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Cs1",
+   "M": "Cs",
+   "q": 1,
+   "compounds": [
+    "Cs2O",
+    "Cs2S",
+    "CsBr",
+    "CsCl",
+    "CsF",
+    "CsI"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "Cs": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23CsP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Cu1",
+   "M": "Cu",
+   "q": 1,
+   "compounds": [
+    "Cu2O",
+    "CuBr",
+    "CuI"
+   ],
+   "in_91": [
+    "Cu2O"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "Cu": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23CuP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Cu2",
+   "M": "Cu",
+   "q": 2,
+   "compounds": [
+    "CuBr2",
+    "CuCl2",
+    "CuF2",
+    "CuO",
+    "CuS"
+   ],
+   "in_91": [],
+   "flags": [
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Cu": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22CuP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Dy3",
+   "M": "Dy",
+   "q": 3,
+   "compounds": [
+    "Dy2O3",
+    "Dy2S3",
+    "DyBr3",
+    "DyCl3",
+    "DyF3",
+    "DyI3",
+    "DyN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Dy": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21DyP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Dy": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3DyS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Er3",
+   "M": "Er",
+   "q": 3,
+   "compounds": [
+    "Er2O3",
+    "Er2S3",
+    "ErCl3",
+    "ErF3",
+    "ErI3",
+    "ErN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Er": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21ErP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Er": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3ErS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Eu2",
+   "M": "Eu",
+   "q": 2,
+   "compounds": [
+    "EuBr2",
+    "EuCl2",
+    "EuF2",
+    "EuI2",
+    "EuO",
+    "EuS"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Eu": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22EuP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Eu3",
+   "M": "Eu",
+   "q": 3,
+   "compounds": [
+    "Eu2O3",
+    "EuBr3",
+    "EuCl3",
+    "EuF3",
+    "EuN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Eu": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21EuP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Eu": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3EuS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Fe2",
+   "M": "Fe",
+   "q": 2,
+   "compounds": [
+    "FeBr2",
+    "FeCl2",
+    "FeF2",
+    "FeI2",
+    "FeO"
+   ],
+   "in_91": [],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Fe": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22FeP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Fe3",
+   "M": "Fe",
+   "q": 3,
+   "compounds": [
+    "Fe2O3",
+    "FeBr3",
+    "FeCl3",
+    "FeF3",
+    "FeN"
+   ],
+   "in_91": [
+    "Fe2O3",
+    "FeCl3"
+   ],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 1,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Fe": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21FeP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Fe": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3FeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ga3",
+   "M": "Ga",
+   "q": 3,
+   "compounds": [
+    "Ga2O3",
+    "Ga2S3",
+    "GaBr3",
+    "GaCl3",
+    "GaF3",
+    "GaI3",
+    "GaN"
+   ],
+   "in_91": [
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Ga": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21GaP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Ga": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3GaS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Gd3",
+   "M": "Gd",
+   "q": 3,
+   "compounds": [
+    "Gd2O3",
+    "Gd2S3",
+    "GdBr3",
+    "GdCl3",
+    "GdF3",
+    "GdN"
+   ],
+   "in_91": [
+    "Gd2O3"
+   ],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Gd": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21GdP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Gd": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3GdS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ge2",
+   "M": "Ge",
+   "q": 2,
+   "compounds": [
+    "GeBr2",
+    "GeF2",
+    "GeI2",
+    "GeS"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Ge": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22GeP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ge4",
+   "M": "Ge",
+   "q": 4,
+   "compounds": [
+    "Ge3N4",
+    "GeBr4",
+    "GeCl4",
+    "GeF4",
+    "GeI4",
+    "GeO2",
+    "GeS2"
+   ],
+   "in_91": [
+    "GeO2",
+    "GeS2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Ge": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20GeP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Ge": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3GeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Hf4",
+   "M": "Hf",
+   "q": 4,
+   "compounds": [
+    "Hf3N4",
+    "HfBr4",
+    "HfCl4",
+    "HfF4",
+    "HfI4",
+    "HfO2",
+    "HfS2"
+   ],
+   "in_91": [
+    "HfCl4",
+    "HfO2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Hf": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20HfP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Hf": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3HfS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ho3",
+   "M": "Ho",
+   "q": 3,
+   "compounds": [
+    "Ho2O3",
+    "Ho2S3",
+    "HoBr3",
+    "HoCl3",
+    "HoF3",
+    "HoI3",
+    "HoN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Ho": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21HoP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Ho": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3HoS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "In3",
+   "M": "In",
+   "q": 3,
+   "compounds": [
+    "In2O3",
+    "In2S3",
+    "InBr3",
+    "InCl3",
+    "InF3",
+    "InI3",
+    "InN"
+   ],
+   "in_91": [
+    "In2O3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "In": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21InP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "In": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3InS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ir3",
+   "M": "Ir",
+   "q": 3,
+   "compounds": [
+    "Ir2S3",
+    "IrBr3",
+    "IrCl3",
+    "IrF3",
+    "IrI3"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Ir": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21IrP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Ir": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3IrS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ir4",
+   "M": "Ir",
+   "q": 4,
+   "compounds": [
+    "IrF4",
+    "IrO2",
+    "IrS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Ir": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20IrP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Ir": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3IrS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "M": "K",
+   "q": 1,
+   "compounds": [
+    "K2O",
+    "K2S",
+    "KBr",
+    "KCl",
+    "KF",
+    "KI"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "K": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23KP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "La3",
+   "M": "La",
+   "q": 3,
+   "compounds": [
+    "La2O3",
+    "La2S3",
+    "LaBr3",
+    "LaCl3",
+    "LaF3",
+    "LaI3",
+    "LaN"
+   ],
+   "in_91": [
+    "La2O3",
+    "LaCl3",
+    "LaF3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "La": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21LaP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "La": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3LaS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Lu3",
+   "M": "Lu",
+   "q": 3,
+   "compounds": [
+    "Lu2O3",
+    "Lu2S3",
+    "LuBr3",
+    "LuCl3",
+    "LuF3",
+    "LuI3",
+    "LuN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Lu": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21LuP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Lu": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3LuS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Mg2",
+   "M": "Mg",
+   "q": 2,
+   "compounds": [
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS"
+   ],
+   "in_91": [
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Mg": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22MgP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Mn2",
+   "M": "Mn",
+   "q": 2,
+   "compounds": [
+    "MnBr2",
+    "MnCl2",
+    "MnF2",
+    "MnI2",
+    "MnO",
+    "MnS"
+   ],
+   "in_91": [
+    "MnO"
+   ],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 1,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Mn": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22MnP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Mn4",
+   "M": "Mn",
+   "q": 4,
+   "compounds": [
+    "MnF4",
+    "MnO2",
+    "MnS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Mn": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20MnP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Mn": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3MnS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Mo4",
+   "M": "Mo",
+   "q": 4,
+   "compounds": [
+    "MoO2",
+    "MoS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Mo": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20MoP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Mo": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3MoS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Mo6",
+   "M": "Mo",
+   "q": 6,
+   "compounds": [
+    "MoCl6",
+    "MoF6",
+    "MoO3"
+   ],
+   "in_91": [
+    "MoO3"
+   ],
+   "flags": [
+    "+U 원소",
+    "q ≥ 6"
+   ],
+   "order_group": 3,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 23,
+      "P": 3,
+      "Mo": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li23P3MoS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Na1",
+   "M": "Na",
+   "q": 1,
+   "compounds": [
+    "Na2O",
+    "Na2S",
+    "NaBr",
+    "NaCl",
+    "NaF",
+    "NaI"
+   ],
+   "in_91": [
+    "Na2O",
+    "Na2S",
+    "NaI"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "Na": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23NaP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Nb5",
+   "M": "Nb",
+   "q": 5,
+   "compounds": [
+    "Nb2O5",
+    "NbBr5",
+    "NbCl5",
+    "NbF5",
+    "NbI5"
+   ],
+   "in_91": [
+    "Nb2O5",
+    "NbCl5"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 24,
+      "P": 3,
+      "Nb": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li24P3NbS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Nd3",
+   "M": "Nd",
+   "q": 3,
+   "compounds": [
+    "Nd2O3",
+    "Nd2S3",
+    "NdBr3",
+    "NdCl3",
+    "NdF3",
+    "NdI3",
+    "NdN"
+   ],
+   "in_91": [
+    "Nd2O3",
+    "NdCl3",
+    "NdF3"
+   ],
+   "flags": [
+    "4f"
+   ],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Nd": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21NdP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Nd": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3NdS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ni2",
+   "M": "Ni",
+   "q": 2,
+   "compounds": [
+    "NiBr2",
+    "NiCl2",
+    "NiF2",
+    "NiI2",
+    "NiO"
+   ],
+   "in_91": [
+    "NiO"
+   ],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 1,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Ni": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22NiP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Os4",
+   "M": "Os",
+   "q": 4,
+   "compounds": [
+    "OsBr4",
+    "OsCl4",
+    "OsO2",
+    "OsS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Os": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20OsP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Os": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3OsS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Pd2",
+   "M": "Pd",
+   "q": 2,
+   "compounds": [
+    "PdBr2",
+    "PdCl2",
+    "PdI2",
+    "PdO",
+    "PdS"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Pd": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22PdP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Pd4",
+   "M": "Pd",
+   "q": 4,
+   "compounds": [
+    "PdF4",
+    "PdO2",
+    "PdS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Pd": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20PdP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Pd": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3PdS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Pr3",
+   "M": "Pr",
+   "q": 3,
+   "compounds": [
+    "Pr2O3",
+    "Pr2S3",
+    "PrBr3",
+    "PrCl3",
+    "PrF3",
+    "PrI3",
+    "PrN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Pr": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21PrP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Pr": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3PrS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Pt2",
+   "M": "Pt",
+   "q": 2,
+   "compounds": [
+    "PtCl2",
+    "PtI2",
+    "PtS"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Pt": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22PtP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Pt4",
+   "M": "Pt",
+   "q": 4,
+   "compounds": [
+    "PtF4",
+    "PtI4",
+    "PtO2",
+    "PtS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Pt": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20PtP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Pt": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3PtS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Rb1",
+   "M": "Rb",
+   "q": 1,
+   "compounds": [
+    "Rb2O",
+    "Rb2S",
+    "RbBr",
+    "RbCl",
+    "RbF",
+    "RbI"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 23,
+      "Rb": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li23RbP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Re4",
+   "M": "Re",
+   "q": 4,
+   "compounds": [
+    "ReS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Re": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20ReP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Re": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3ReS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Re7",
+   "M": "Re",
+   "q": 7,
+   "compounds": [
+    "Re2O7",
+    "ReF7"
+   ],
+   "in_91": [],
+   "flags": [
+    "q ≥ 6"
+   ],
+   "order_group": 3,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 22,
+      "P": 3,
+      "Re": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li22P3ReS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Rh3",
+   "M": "Rh",
+   "q": 3,
+   "compounds": [
+    "Rh2S3",
+    "RhBr3",
+    "RhCl3",
+    "RhF3",
+    "RhI3"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Rh": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21RhP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Rh": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3RhS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ru3",
+   "M": "Ru",
+   "q": 3,
+   "compounds": [
+    "RuBr3",
+    "RuCl3",
+    "RuF3"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Ru": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21RuP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Ru": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3RuS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ru4",
+   "M": "Ru",
+   "q": 4,
+   "compounds": [
+    "RuF4",
+    "RuO2",
+    "RuS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "귀금속",
+    "d 껍질 열림"
+   ],
+   "order_group": 4,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Ru": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20RuP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Ru": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3RuS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sb3",
+   "M": "Sb",
+   "q": 3,
+   "compounds": [
+    "Sb2O3",
+    "Sb2S3",
+    "SbBr3",
+    "SbCl3",
+    "SbF3",
+    "SbI3"
+   ],
+   "in_91": [
+    "Sb2S3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Sb": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21SbP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Sb": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3SbS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sb5",
+   "M": "Sb",
+   "q": 5,
+   "compounds": [
+    "Sb2O5",
+    "SbCl5",
+    "SbF5"
+   ],
+   "in_91": [
+    "Sb2O5"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 24,
+      "P": 3,
+      "Sb": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li24P3SbS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sc3",
+   "M": "Sc",
+   "q": 3,
+   "compounds": [
+    "Sc2O3",
+    "Sc2S3",
+    "ScBr3",
+    "ScCl3",
+    "ScF3",
+    "ScI3",
+    "ScN"
+   ],
+   "in_91": [
+    "Sc2O3",
+    "ScCl3",
+    "ScF3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Sc": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21ScP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Sc": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3ScS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Si4",
+   "M": "Si",
+   "q": 4,
+   "compounds": [
+    "Si3N4",
+    "SiBr4",
+    "SiCl4",
+    "SiF4",
+    "SiI4",
+    "SiO2",
+    "SiS2"
+   ],
+   "in_91": [
+    "SiO2",
+    "SiS2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Si": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20SiP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Si": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3SiS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sm3",
+   "M": "Sm",
+   "q": 3,
+   "compounds": [
+    "Sm2O3",
+    "Sm2S3",
+    "SmBr3",
+    "SmCl3",
+    "SmF3",
+    "SmI3",
+    "SmN"
+   ],
+   "in_91": [
+    "Sm2O3",
+    "SmCl3"
+   ],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Sm": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21SmP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Sm": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3SmS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sn2",
+   "M": "Sn",
+   "q": 2,
+   "compounds": [
+    "SnBr2",
+    "SnCl2",
+    "SnF2",
+    "SnI2",
+    "SnO",
+    "SnS"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Sn": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22SnP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sn4",
+   "M": "Sn",
+   "q": 4,
+   "compounds": [
+    "SnBr4",
+    "SnCl4",
+    "SnF4",
+    "SnI4",
+    "SnO2",
+    "SnS2"
+   ],
+   "in_91": [
+    "SnO2",
+    "SnS2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Sn": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20SnP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Sn": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3SnS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Sr2",
+   "M": "Sr",
+   "q": 2,
+   "compounds": [
+    "SrBr2",
+    "SrCl2",
+    "SrF2",
+    "SrI2",
+    "SrO",
+    "SrS"
+   ],
+   "in_91": [
+    "SrCl2",
+    "SrO"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Sr": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22SrP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ta5",
+   "M": "Ta",
+   "q": 5,
+   "compounds": [
+    "Ta2O5",
+    "Ta3N5",
+    "TaBr5",
+    "TaCl5",
+    "TaF5",
+    "TaI5"
+   ],
+   "in_91": [
+    "Ta2O5",
+    "TaCl5"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 24,
+      "P": 3,
+      "Ta": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li24P3TaS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Tb3",
+   "M": "Tb",
+   "q": 3,
+   "compounds": [
+    "Tb2O3",
+    "Tb2S3",
+    "TbBr3",
+    "TbCl3",
+    "TbF3",
+    "TbI3",
+    "TbN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Tb": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21TbP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Tb": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3TbS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Te4",
+   "M": "Te",
+   "q": 4,
+   "compounds": [
+    "TeBr4",
+    "TeCl4",
+    "TeF4",
+    "TeI4",
+    "TeO2"
+   ],
+   "in_91": [],
+   "flags": [],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Te": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20TeP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Te": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3TeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Te6",
+   "M": "Te",
+   "q": 6,
+   "compounds": [
+    "TeF6",
+    "TeO3"
+   ],
+   "in_91": [],
+   "flags": [
+    "q ≥ 6"
+   ],
+   "order_group": 3,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 23,
+      "P": 3,
+      "Te": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li23P3TeS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Ti4",
+   "M": "Ti",
+   "q": 4,
+   "compounds": [
+    "TiBr4",
+    "TiCl4",
+    "TiF4",
+    "TiI4",
+    "TiO2",
+    "TiS2"
+   ],
+   "in_91": [
+    "TiCl4",
+    "TiF4",
+    "TiO2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Ti": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20TiP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Ti": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3TiS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Tm3",
+   "M": "Tm",
+   "q": 3,
+   "compounds": [
+    "Tm2O3",
+    "Tm2S3",
+    "TmBr3",
+    "TmCl3",
+    "TmF3",
+    "TmI3",
+    "TmN"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Tm": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21TmP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Tm": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3TmS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "M": "V",
+   "q": 5,
+   "compounds": [
+    "V2O5",
+    "VCl5",
+    "VF5"
+   ],
+   "in_91": [
+    "V2O5"
+   ],
+   "flags": [
+    "+U 원소"
+   ],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 24,
+      "P": 3,
+      "V": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 52,
+     "formula": "Li24P3VS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "W4",
+   "M": "W",
+   "q": 4,
+   "compounds": [
+    "WCl4",
+    "WF4",
+    "WI4",
+    "WO2",
+    "WS2"
+   ],
+   "in_91": [],
+   "flags": [
+    "+U 원소",
+    "d 껍질 열림"
+   ],
+   "order_group": 2,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "W": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20WP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "W": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3WS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "W6",
+   "M": "W",
+   "q": 6,
+   "compounds": [
+    "WBr6",
+    "WCl6",
+    "WF6",
+    "WO3"
+   ],
+   "in_91": [
+    "WO3"
+   ],
+   "flags": [
+    "+U 원소",
+    "q ≥ 6"
+   ],
+   "order_group": 3,
+   "shortlist_ok": false,
+   "cells": [
+    {
+     "site": "P",
+     "counts": {
+      "Li": 23,
+      "P": 3,
+      "W": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li23P3WS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Y3",
+   "M": "Y",
+   "q": 3,
+   "compounds": [
+    "Y2O3",
+    "Y2S3",
+    "YBr3",
+    "YCl3",
+    "YF3",
+    "YI3",
+    "YN"
+   ],
+   "in_91": [
+    "Y2O3",
+    "YCl3",
+    "YF3"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Y": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21YP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Y": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3YS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Yb3",
+   "M": "Yb",
+   "q": 3,
+   "compounds": [
+    "Yb2O3",
+    "Yb2S3",
+    "YbBr3",
+    "YbCl3",
+    "YbF3"
+   ],
+   "in_91": [],
+   "flags": [
+    "4f",
+    "4f 산화수 여럿"
+   ],
+   "order_group": 2,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 21,
+      "Yb": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 50,
+     "formula": "Li21YbP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 26,
+      "P": 3,
+      "Yb": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 54,
+     "formula": "Li26P3YbS20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Zn2",
+   "M": "Zn",
+   "q": 2,
+   "compounds": [
+    "Zn3N2",
+    "ZnBr2",
+    "ZnCl2",
+    "ZnF2",
+    "ZnI2",
+    "ZnO",
+    "ZnS"
+   ],
+   "in_91": [
+    "ZnO"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 22,
+      "Zn": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 51,
+     "formula": "Li22ZnP4S20Cl4"
+    }
+   ]
+  },
+  {
+   "id": "Zr4",
+   "M": "Zr",
+   "q": 4,
+   "compounds": [
+    "Zr3N4",
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrI4",
+    "ZrO2",
+    "ZrS2"
+   ],
+   "in_91": [
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrO2"
+   ],
+   "flags": [],
+   "order_group": 1,
+   "shortlist_ok": true,
+   "cells": [
+    {
+     "site": "Li",
+     "counts": {
+      "Li": 20,
+      "Zr": 1,
+      "P": 4,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 49,
+     "formula": "Li20ZrP4S20Cl4"
+    },
+    {
+     "site": "P",
+     "counts": {
+      "Li": 25,
+      "P": 3,
+      "Zr": 1,
+      "S": 20,
+      "Cl": 4
+     },
+     "n_atoms": 53,
+     "formula": "Li25P3ZrS20Cl4"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "S6_화합물": 731,
+  "상태별": {
+   "흔한": 394,
+   "예외": 3,
+   "비정수": 121,
+   "ICSD 만": 97,
+   "표 밖": 116
+  },
+  "규칙_통과_화합물": 397,
+  "통과_흔한": 394,
+  "통과_예외_Cu1": 3,
+  "원소_산화수": 76,
+  "원소": 58,
+  "91_에_있던_것": 37,
+  "91_에_없던_것": 39,
+  "셀": 122,
+  "후보_자격": 48,
+  "산화수별": {
+   "1": 6,
+   "2": 15,
+   "3": 29,
+   "4": 17,
+   "5": 4,
+   "6": 4,
+   "7": 1
+  },
+  "차례별": {
+   "1": 34,
+   "2": 26,
+   "3": 5,
+   "4": 11
+  }
+ },
+ "dropped": {
+  "비정수": [
+   "Ag2Br3",
+   "Ag2Cl3",
+   "Ag2F",
+   "Ag2F5",
+   "Ag3O4",
+   "Au3F8",
+   "B6O",
+   "Ba2N",
+   "Bi4O7",
+   "Ca2N",
+   "Ce2Br5",
+   "Ce5O9",
+   "Ce7O12",
+   "Co23O32",
+   "Co3O4",
+   "Co3S4",
+   "Co9S8",
+   "Cr3S4",
+   "Cr5O12",
+   "Cs3O",
+   "Cu13I15",
+   "Cu7S4",
+   "Dy5S7",
+   "Er5S7",
+   "Eu2N",
+   "Eu3S4",
+   "Fe8N",
+   "Ga2I3",
+   "Gd10S19",
+   "Gd2Cl3",
+   "Gd3I",
+   "Ge3F8",
+   "Ge5F12",
+   "Hf2N",
+   "Ho5S7",
+   "In2Br3",
+   "In7Cl9",
+   "Ir3S8",
+   "La10S19",
+   "La2Br5",
+   "La2I5",
+   "Mn2N",
+   "Mn3O4",
+   "Mn4N",
+   "Mo15N16",
+   "Nb12O29",
+   "Nb14S5",
+   "Nb25S48",
+   "Nb2F5",
+   "Nb2N",
+   "Nb3Br8",
+   "Nb3Cl7",
+   "Nb3Cl8",
+   "Nb3I8",
+   "Nb3S4",
+   "Nb3S5",
+   "Nb5N6",
+   "Nd10S19",
+   "Ni3O4",
+   "Ni3S2",
+   "Ni3S4",
+   "Ni9S8",
+   "Pd16S7",
+   "Pd3S",
+   "Pr10S19",
+   "Pr2Br5",
+   "Pr2I5",
+   "Pt3I8",
+   "Pt3O4",
+   "Rb9O2",
+   "Re3Br7",
+   "Rh17S15",
+   "Rh3S4",
+   "Sb2Br9",
+   "Sb2F13",
+   "Sb2F7",
+   "Sb7F29",
+   "Sc12I25",
+   "Sc39N34",
+   "Sc5Cl8",
+   "Sc7Cl10",
+   "Sm10S19",
+   "Sn3F8",
+   "Sn5O6",
+   "Sr2N",
+   "Ta27S50",
+   "Ta2Br5",
+   "Ta2Cl5",
+   "Ta2N",
+   "Ta3Br7",
+   "Ta3I7",
+   "Ta3S2",
+   "Ta5S8",
+   "Ta7S12",
+   "Tb2Cl3",
+   "Tb5S7",
+   "Te2Br",
+   "Te2I",
+   "Ti13S24",
+   "Ti2N",
+   "Ti3O",
+   "Ti3O5",
+   "Ti5S8",
+   "Ti6O",
+   "Ti7Br16",
+   "Ti7S12",
+   "V2N",
+   "V3S",
+   "V3S4",
+   "V5S4",
+   "V5S8",
+   "V8N",
+   "W2N3",
+   "W5I16",
+   "Y2Cl3",
+   "Y5S7",
+   "Zr2N",
+   "Zr3O",
+   "Zr3S4",
+   "Zr4O",
+   "Zr9S2"
+  ],
+  "ICSD 만": [
+   "AgF2",
+   "AgF3",
+   "AgO",
+   "BiF5",
+   "CoO2",
+   "CoS2",
+   "CrF2",
+   "CrF4",
+   "CrF5",
+   "CrO2",
+   "Cu2O3",
+   "GaBr2",
+   "GaCl2",
+   "GaI2",
+   "GaS",
+   "InBr",
+   "InBr2",
+   "InCl",
+   "InCl2",
+   "InI",
+   "InI2",
+   "InS",
+   "LaI2",
+   "LaS",
+   "Mn2O3",
+   "MnF3",
+   "MoBr2",
+   "MoBr3",
+   "MoCl2",
+   "MoCl5",
+   "MoF3",
+   "MoF5",
+   "MoI2",
+   "MoN",
+   "NbBr4",
+   "NbCl4",
+   "NbI4",
+   "NbN",
+   "NbO",
+   "NbO2",
+   "NbS2",
+   "NdI2",
+   "NdS",
+   "NiF3",
+   "NiS2",
+   "PrS2",
+   "ReCl3",
+   "ReCl6",
+   "ReF6",
+   "ReI3",
+   "ReO3",
+   "RhO2",
+   "RuF5",
+   "RuF6",
+   "ScS",
+   "SmS",
+   "Sn2S3",
+   "SnF3",
+   "TaN",
+   "TaS2",
+   "TbS2",
+   "Ti2O3",
+   "Ti2S3",
+   "TiBr3",
+   "TiCl3",
+   "TiF3",
+   "TiI3",
+   "TiN",
+   "TiO",
+   "TiS",
+   "V2O3",
+   "VBr2",
+   "VBr3",
+   "VCl2",
+   "VCl3",
+   "VCl4",
+   "VF2",
+   "VF3",
+   "VF4",
+   "VI2",
+   "VI3",
+   "VN",
+   "VO2",
+   "VS2",
+   "WBr2",
+   "WCl2",
+   "WI2",
+   "Yb3N2",
+   "YbI2",
+   "YbS",
+   "ZrBr3",
+   "ZrCl2",
+   "ZrCl3",
+   "ZrI2",
+   "ZrI3",
+   "ZrN",
+   "ZrS"
+  ],
+  "표 밖": [
+   "Au2S",
+   "AuBr",
+   "AuCl",
+   "AuCl2",
+   "AuF5",
+   "AuI",
+   "AuI2",
+   "BS2",
+   "BaF3",
+   "BaN2",
+   "BaO10",
+   "BaO2",
+   "BaS2",
+   "BaS3",
+   "BiO2",
+   "CaN2",
+   "CaO2",
+   "CeO",
+   "CeS",
+   "Cs2S3",
+   "Cs2S5",
+   "CsBr3",
+   "CsI3",
+   "CsI4",
+   "CsN3",
+   "CsO",
+   "CsO2",
+   "CsS",
+   "CsS3",
+   "CuI4",
+   "DyS",
+   "ErS",
+   "FeCl4",
+   "FeF6",
+   "FeS2",
+   "GdS",
+   "Hf2S",
+   "Hf3N2",
+   "HfI3",
+   "HfN",
+   "HfS",
+   "HfS3",
+   "HoS",
+   "IrF6",
+   "IrO3",
+   "K2S3",
+   "K2S5",
+   "KBr3",
+   "KF2",
+   "KF3",
+   "KN3",
+   "KO",
+   "KO2",
+   "KS",
+   "KS3",
+   "LaI",
+   "LaS2",
+   "LuS",
+   "Na2S5",
+   "NaCl3",
+   "NaCl7",
+   "NaN3",
+   "NaO",
+   "NaO2",
+   "NaS",
+   "NaS2",
+   "NbS3",
+   "NdO2",
+   "NdS2",
+   "OsF5",
+   "OsF6",
+   "OsO4",
+   "PdF3",
+   "PrI2",
+   "PrS",
+   "PtBr3",
+   "PtCl3",
+   "PtF5",
+   "PtF6",
+   "PtI3",
+   "Rb2S3",
+   "Rb2S5",
+   "RbBr3",
+   "RbF3",
+   "RbI3",
+   "RbN3",
+   "RbO",
+   "RbO2",
+   "RbS",
+   "Re3N",
+   "RhF5",
+   "RhF6",
+   "RuO4",
+   "SbF4",
+   "SbO2",
+   "SiI3",
+   "SmS2",
+   "SrF3",
+   "SrN",
+   "SrN2",
+   "SrO2",
+   "TaS3",
+   "TbS",
+   "TeI",
+   "TeI7",
+   "Ti2O",
+   "Ti2S",
+   "TiS3",
+   "TmS",
+   "VS4",
+   "YS",
+   "YbN2",
+   "Zr2S",
+   "ZrBr",
+   "ZrCl",
+   "ZrS3"
+  ]
+ }
+}

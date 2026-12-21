@@ -18953,6 +18953,77 @@
         "근거_발화": "사용자 2026-12-22 '그냥 놔두면 안되는거야?' (04:33:17 gabia 감시 화면과 함께 · 권고 (나) '상한을 r3 끝까지 올려요 (개정 6)' 와 같다 · 다른 안 (가) = 지금 세우고 r1 · r2 로 D 판독) — 본 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 걸음 수 · SCF 반복 수 · 수렴 표시 · GPU 메모리뿐)",
         "decision_digest": "sha256:d0be384cdf6e6b9f621548fe1c7505608e62244e32ae8020fe2f1731ac7db9b7"
       }
+    },
+    {
+      "id": "D-2026-12-22-space-htcs-solubility-map",
+      "schema_version": 2,
+      "kind": "estimand",
+      "record_kind": "prereg",
+      "scope": "space_battery.htcs.solubility_map",
+      "slot": "space_htcs_dopant_solubility_map",
+      "applies_to": {
+        "systems": [
+          "Li₆PS₅Cl (comp1_V0_k444 · 52 원자) 에 넣은 도펀트 (원소 · 산화수) 76 개 · 셀 122 개 (S6 규칙 목록 · MP 2026.09.28)"
+        ],
+        "tasks": [
+          "dopant_solubility_ranking",
+          "candidate_funnel"
+        ],
+        "methods": [
+          "UMA-s-1p1 omat 이완 · 600 K 어닐 (녹는 에너지 ⑧ · 등급만)",
+          "MP 계면 반응 (금속 석출 거름)",
+          "DFT 몇 개 (4 단 · 개정으로만)"
+        ],
+        "use_cases": [
+          "screening"
+        ]
+      },
+      "title": "우주 HTCS 1호 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — 무엇이 Li₆PS₅Cl 격자에 들어가나 · 실험 대조로 잰 녹는 에너지 등급 · 결과 전 규칙",
+      "statement": "카드 db/properties/space_htcs_estimand_2026_12_22.json 가 내용이다 — 차례: 0 단 규칙 목록 (끝 · 화합물 731 → (원소 · 산화수) 76 → 셀 122) → 1 단 싼 거름 (MP · Li0.5NiO₂ 산물에서 M 이 금속으로 석출하면 후보에서 뺌) → 2 단 도구 시험 (실험이 아는 원소 12 · 뒤집힌 짝 ≤ 3/24 · 산화수가 같은 짝 여섯과 원자번호가 라벨과 반대인 짝 셋이 모두 제 순서 · 우연히 통과 0.009 · 0 K 와 823 K 이상 섞임 두 열 모두) → 3 단 지도 (98 셀 · 녹는 쪽 / 애매 / 안 녹는 쪽 / 미판정 등급만 · eV 값 비인용) → 후보 ≤ 5 (전체 1등 없음) → 4 단 DFT 몇 개는 3 단 결과 전 개정 + 사용자 비준. 2 단이 떨어지면 지도 없이 닫는다. 상한 UMA 90 GPU-h (2 단 30 · 3 단 60) · 실행은 이 결정이 active 이고 card_sha256 이 같을 때만.",
+      "rationale": "사용자 2026-12-16 's6을 먼저해보고 … 이걸로 가볼까' (MP 규칙 목록 → 싼 거름 → UMA → DFT 몇 개) → S6 닫힘 (12-22) → 12-22 'HTCS 카드 초안 시작'. 지금까지 축 ① · ③ 은 도핑 조성을 상 섞임으로 넣어 계산해 도펀트가 격자에 들어가는지를 안 봤고, 봉인된 91 설계 값의 96 % · 94 % 는 조성 꼴이 정했다 (재분석) — 그래서 첫 거름을 녹는 에너지로 두고 실험 라벨에 먼저 댄다. 10-14 데모가 정의되지 않은 이유 (구성과 다른 호스트 · 배치 훑기 미확인) 는 카드 §3 · G1 로 받았다.",
+      "decision_state": "proposed",
+      "results_seen": false,
+      "results_seen_note": "녹는 에너지 ⑧ 0 건 (UMA 이완 0 · MP 새 조회 0). 본 것은 카드 results_seen_note 의 여섯 (후보 목록 · 봉인 91 설계 재분석 · 실험 라벨 · 10-14 데모 · muy2025 DFT · 호스트 기하) · 결과 전 예상은 카드 '솔직한_예상'",
+      "card": "db/properties/space_htcs_estimand_2026_12_22.json",
+      "card_sha256": "74ce9d7a2443f55247d416d7f4743bf6baf9266350228f6a5d2264e11494592e",
+      "evidence": [
+        "db/properties/space_htcs_designs.json",
+        "db/properties/dopant_pool_audit.json",
+        "db/properties/cascade_dissolution_energy_demo_readout_2026_10_14.json",
+        "db/properties/argyrodite_canonical_cif_4d_halide_2026_11_17.json",
+        "db/properties/cascade_axes_bundle2_closed_2026_11_11.json",
+        "db/properties/cascade_axes_bundle3c_closed_2026_12_01.json",
+        "kb/concepts/htcs.md",
+        "kb/projects/space_battery_track_2026_11_29.md",
+        "tools/space/htcs_designs.py"
+      ],
+      "reopen_criteria": [
+        "판독 도구나 러너의 결함 — 고친 도구로 카드 전체를 다시 재현한 뒤",
+        "4 단 DFT 가 대조 셋 (Ag · Si 가 Y 보다 낮다) 의 순서를 뒤집을 때",
+        "대조 원소 · 문턱 · 동률 폭 · 어닐 온도 · 모델을 바꿔 보는 것은 재개 사유가 아니다 — 새 카드"
+      ],
+      "track": {
+        "name": "우주배터리 · HTCS 하위 가지 (우주 HTCS 1호)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-22",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-22",
+          "state": "proposed",
+          "by": "claude",
+          "note": "초안 · 에너지 계산 0 건 · 사용자 결정 여덟 칸 (카드 §10) · 반박 (Codex · agy) 전 · 비준 대기 · 비준 전에 돌리는 것 없음"
+        }
+      ],
+      "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다."
     }
   ]
 }
