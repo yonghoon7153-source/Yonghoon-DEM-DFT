@@ -7,6 +7,7 @@ import ssl
 import urllib.parse
 import urllib.request
 from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
 from re_desk.config import (
@@ -43,11 +44,60 @@ def _parse_float(val: Any) -> float | None:
         return None
 
 
+def _round_half_up(val: float, digits: int = 2) -> float:
+    q = Decimal("1").scaleb(-digits)
+    return float(Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def _validate_kb_date(raw: str, *, allow_ym: bool = False) -> str | None:
+    s = str(raw or "").strip()
+    if len(s) == 8 and s.isdigit():
+        try:
+            dt = datetime.strptime(s, "%Y%m%d")
+            if 2000 <= dt.year <= 2100:
+                return dt.strftime("%Y-%m-%d")
+        except ValueError:
+            return None
+    if allow_ym and len(s) == 6 and s.isdigit():
+        try:
+            dt = datetime.strptime(s + "01", "%Y%m%d")
+            if 2000 <= dt.year <= 2100:
+                return dt.strftime("%Y-%m")
+        except ValueError:
+            return None
+    return None
+
+
+def _parse_positive_index(val: Any) -> float | None:
+    v = _parse_float(val)
+    if v is None or v <= 0.0:
+        return None
+    return v
+
+
 def parse_kb_weekly_payload(payload: dict[str, Any]) -> dict[str, Any]:
-    """P1-07: 날짜 정렬을 보존한 KB 주간 가격지수 파서 (결측값을 건너뛰어 잘못된 lag 계산하는 오류 원천 차단)."""
+    """R2-P0-03: 달력 날짜·순서·중복·0 초과 지수·최소 관측기간을 엄격 검증하는 KB 주간 파서."""
     body = (payload.get("dataBody") or {}).get("data") or {}
-    dates = [str(d).strip() for d in (body.get("날짜리스트") or [])]
-    n_dates = len(dates)
+    raw_dates = [str(d).strip() for d in (body.get("날짜리스트") or [])]
+    n_dates = len(raw_dates)
+    if n_dates == 0:
+        return {"updated": "", "dates_52w": [], "by_code": {}, "error": "empty_dates"}
+
+    # 모든 날짜가 실재 달력 날짜이고 중복 없이 엄격히 증가하는지 검증
+    parsed_dates: list[str] = []
+    for raw_d in raw_dates:
+        iso = _validate_kb_date(raw_d, allow_ym=False)
+        if not iso:
+            return {"updated": "", "dates_52w": [], "by_code": {}, "error": f"invalid_calendar_date:{raw_d}"}
+        if parsed_dates and iso <= parsed_dates[-1]:
+            return {"updated": "", "dates_52w": [], "by_code": {}, "error": f"non_monotonic_dates:{parsed_dates[-1]}>={iso}"}
+        parsed_dates.append(iso)
+
+    raw_updated = str(body.get("업데이트일자") or raw_dates[-1]).strip()
+    updated_iso = _validate_kb_date(raw_updated, allow_ym=False)
+    if not updated_iso:
+        return {"updated": "", "dates_52w": [], "by_code": {}, "error": f"invalid_updated_date:{raw_updated}"}
+
     by_code: dict[str, dict[str, Any]] = {}
 
     for row in body.get("데이터리스트") or []:
@@ -55,10 +105,10 @@ def parse_kb_weekly_payload(payload: dict[str, Any]) -> dict[str, Any]:
         if not kb_code:
             continue
         raw_vals = row.get("dataList") or []
-        if n_dates == 0:
-            continue
-        # 날짜리스트 길이와 정확히 정렬 (부족한 앞/뒤는 None 패딩)
-        aligned: list[float | None] = [_parse_float(raw_vals[i]) if i < len(raw_vals) else None for i in range(n_dates)]
+        # 날짜리스트 길이와 정확히 정렬 (0 이하 비정상 지수 및 결측은 None으로 격리!)
+        aligned: list[float | None] = [
+            _parse_positive_index(raw_vals[i]) if i < len(raw_vals) else None for i in range(n_dates)
+        ]
         # KB 주간 API는 len(dataList) == len(dates) + 1 일 때 마지막 원소가 공식 주간 변동률(%)
         wow_api = _parse_float(raw_vals[n_dates]) if len(raw_vals) == n_dates + 1 else None
 
@@ -67,7 +117,7 @@ def parse_kb_weekly_payload(payload: dict[str, Any]) -> dict[str, Any]:
         prev4 = aligned[-5] if n_dates >= 5 else None
         prev52 = aligned[-53] if n_dates >= 53 else None
 
-        # 정확히 직전 주·4주 전·52주 전 날짜가 유효할 때만 계산 (결측이면 None 유지!)
+        # 정확히 직전 주·4주 전·52주 전 날짜가 모두 0 초과 유효 지수일 때만 계산 (결측이면 None 보존!)
         if wow_api is not None and latest is not None and prev1 is not None:
             wow_pct: float | None = round(wow_api, 3)
         elif latest is not None and prev1 is not None and prev1 > 0:
@@ -78,14 +128,19 @@ def parse_kb_weekly_payload(payload: dict[str, Any]) -> dict[str, Any]:
         m1_pct = round(((latest - prev4) / prev4) * 100.0, 2) if (latest is not None and prev4 is not None and prev4 > 0) else None
         y1_pct = round(((latest - prev52) / prev52) * 100.0, 2) if (latest is not None and prev52 is not None and prev52 > 0) else None
 
-        # 2년 고점은 정확히 최근 104주 구간만 사용 (오래된 데이터 혼입 방지)
-        window_2y = [v for v in aligned[-104:] if v is not None]
-        peak_2y = max(window_2y) if window_2y else None
-        dd_2y = round(((latest - peak_2y) / peak_2y) * 100.0, 2) if (latest is not None and peak_2y is not None and peak_2y > 0) else None
+        # 2년 고점은 최소 26주 이상 유효 관측값이 있을 때만 산출 (1~2개 관측치로 가짜 신고가 산출 차단!)
+        window_2y = [v for v in aligned[-104:] if v is not None and v > 0]
+        if latest is not None and len(window_2y) >= 26:
+            peak_2y: float | None = max(window_2y)
+            dd_2y: float | None = round(((latest - peak_2y) / peak_2y) * 100.0, 2) if peak_2y > 0 else None
+        else:
+            peak_2y = None
+            dd_2y = None
 
         by_code[kb_code] = {
             "kb_code": kb_code,
             "kb_name": str(row.get("지역명") or "").strip(),
+            "latest_date": parsed_dates[-1],
             "latest": round(latest, 2) if latest is not None else None,
             "wow_pct": wow_pct,
             "m1_pct": m1_pct,
@@ -96,9 +151,13 @@ def parse_kb_weekly_payload(payload: dict[str, Any]) -> dict[str, Any]:
         }
 
     return {
-        "updated": str(body.get("업데이트일자") or (dates[-1] if dates else "")).strip(),
-        "dates_52w": dates[-52:],
+        "updated": raw_updated,
+        "updated_iso": updated_iso,
+        "latest_date_iso": parsed_dates[-1],
+        "dates_52w": raw_dates[-52:],
+        "dates_52w_iso": parsed_dates[-52:],
         "by_code": by_code,
+        "error": None,
     }
 
 
@@ -181,9 +240,10 @@ def fetch_korean_rates() -> dict[str, Any]:
             cp = _parse_float(res.get("closePrice") or res.get("calcPrice"))
             fl = _parse_float(res.get("fluctuations"))
             if cp is not None and 0.5 <= cp <= 15.0:
-                val = round(cp, 3)
-                chg = round(fl, 3) if fl is not None else 0.0
-                obs = str(res.get("localTradedAt") or now_str)[:16].replace("T", " ")
+                val = _round_half_up(cp, 3)
+                chg = _round_half_up(fl, 3) if fl is not None else None
+                raw_obs = str(res.get("localTradedAt") or "").strip()
+                obs = raw_obs[:16].replace("T", " ") if raw_obs else ""
                 src = "네이버금융 채권"
                 is_fb = False
                 valid_count += 1
@@ -193,9 +253,9 @@ def fetch_korean_rates() -> dict[str, Any]:
             "id": key.upper(),
             "name": label,
             "reuters": rcode,
-            "value": round(val, 2),
-            "change": round(chg, 3) if chg is not None else None,
-            "observed_at": obs or now_str,
+            "value": _round_half_up(val, 2),
+            "change": _round_half_up(chg, 3) if chg is not None else None,
+            "observed_at": obs,
             "source": src,
             "is_fallback": is_fb,
         }
@@ -262,17 +322,17 @@ def fetch_korean_rates() -> dict[str, Any]:
                 "note": "HUG·HF·SGI 보증기관별 가입 요건·한도 비교 필수",
             },
         ],
-        # P0-04: 금융위 2025.6/10 정책대출 한도 조정표 & 주택금융공사 2026-12 공시 기본금리 정합 반영
+        # R2-P0-02: 주택도시기금·금융위·HF 2026-12 공식 공시 금리·소득·한도·심사요건 정합 반영
         "policy_loans": [
             {
                 "name": "신생아 특례 디딤돌 (구입)",
                 "target": "신청일 기준 2년 내 출산·입양 무주택 가구",
-                "income": "부부합산 연 2억 원 이하 (요건별 차등)",
+                "income": "부부합산 연 1.3억 원 이하 (맞벌이 2억 원 이하)",
                 "house_cap": "9억 원 이하 · 전용 85㎡ 이하",
                 "limit": "최대 4억 원 (수도권 한도 조정 반영)",
-                "rate": "연 1.6% ~ 3.3% (5년 특례, 우대 별도)",
+                "rate": "연 1.8% ~ 4.5% (5년 특례 기본, 우대 별도)",
                 "source": "주택도시기금 · 금융위(2025.6 조정)",
-                "url": "https://www.fsc.go.kr/no010101/84824",
+                "url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030801.jsp",
             },
             {
                 "name": "내집마련 디딤돌대출",
@@ -280,29 +340,29 @@ def fetch_korean_rates() -> dict[str, Any]:
                 "income": "연 6,000만 (생애최초 7,000만 · 신혼 8,500만 이하)",
                 "house_cap": "5억 원 이하 (신혼·2자녀 6억 원 이하)",
                 "limit": "일반 2억 · 생애최초 2.4억 · 신혼/2자녀 3.2억",
-                "rate": "연 2.65% ~ 3.95% (소득·만기별 차등)",
+                "rate": "연 2.85% ~ 4.15% (소득·만기별 기본금리)",
                 "source": "주택도시기금 · 금융위(2025.6 조정)",
-                "url": "https://www.fsc.go.kr/no010101/84824",
+                "url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030103.jsp",
             },
             {
                 "name": "아낌e 보금자리론",
                 "target": "무주택자 또는 일시적 2주택 처분 조건",
                 "income": "부부합산 연 7,000만 원 이하 (신혼 8,500만)",
                 "house_cap": "6억 원 이하",
-                "limit": "최대 3.6억 원 (생애최초 4.2억 · LTV·DSR 한도 내)",
+                "limit": "최대 3.6억 원 (생애최초 4.2억 · LTV·DTI 요건 충족 시)",
                 "rate": "연 5.00% ~ 5.30% (2026-12 HF 공시 기본금리 · 우대 별도)",
                 "source": "한국주택금융공사 (2026-12 공시)",
-                "url": "https://corp.hf.go.kr/ko/sub05/KO5_0201_01S.do?article.offset=0&articleLimit=10&articleNo=600963&mode=view",
+                "url": "https://bank.hf.go.kr/IBPD01M001",
             },
             {
                 "name": "신생아 특례 버팀목 (전세)",
                 "target": "2년 내 출산·입양 무주택 임차 가구",
-                "income": "부부합산 연 2억 원 이하",
+                "income": "부부합산 연 1.3억 원 이하 (맞벌이 2억 원 이하)",
                 "house_cap": "수도권 보증금 5억 원 이하 · 85㎡ 이하",
                 "limit": "최대 2.4억 원 (보증금 80% 이내, 조정 반영)",
-                "rate": "연 1.1% ~ 3.0% (4년 특례, 우대 별도)",
+                "rate": "연 1.3% ~ 4.3% (4년 특례 기본, 우대 별도)",
                 "source": "주택도시기금 · 금융위(2025.6 조정)",
-                "url": "https://www.fsc.go.kr/no010101/84824",
+                "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05021401.jsp",
             },
         ],
     }

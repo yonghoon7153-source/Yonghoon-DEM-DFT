@@ -21,9 +21,22 @@ function Write-Log([string]$Msg) {
     Write-Output $line
 }
 
+function Invoke-NativeLogged([string]$Exe, [string[]]$ArgList) {
+    # R2-P1-02: PowerShell 5.1에서 Python logging(stderr) 정상 출력이 $ErrorActionPreference=Stop + 2>&1에서
+    # NativeCommandError로 오인 중단되는 문제 차단 (종료 코드는 $LASTEXITCODE로 엄격 검증!)
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $global:LASTEXITCODE = 0
+        & $Exe @ArgList 2>&1 | ForEach-Object { Write-Log ($_.ToString()) }
+        return [int]$LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+}
+
 Write-Log "=== 수도권 부동산 데스크 일일 파이프라인 시작 ($Today) ==="
-& $Py -m re_desk.run_daily 2>&1 | ForEach-Object { Write-Log $_ }
-$reExit = $LASTEXITCODE
+$reExit = Invoke-NativeLogged $Py @("-m", "re_desk.run_daily")
 if ($reExit -eq 2) {
     Write-Log "[WAIT] 다른 re_desk 배치가 실행 중(exit 2) — 정상 대기 종료"
     exit 2
@@ -37,22 +50,24 @@ if ($reExit -ne 0) {
 $ReReady = Join-Path $Root ("data\re\comics\" + $Today + "\ready_for_codex.json")
 if (Test-Path $ReReady) {
     Write-Log "Google Drive RE 동기화 실행..."
-    & $Py scripts\sync_drive.py --market re --date $Today 2>&1 | ForEach-Object { Write-Log $_ }
-    if ($LASTEXITCODE -ne 0) {
-        Write-Log "[ERROR] sync_drive.py --market re 실패 (exit $LASTEXITCODE)"
-        exit $LASTEXITCODE
+    $syncExit = Invoke-NativeLogged $Py @("scripts\sync_drive.py", "--market", "re", "--date", $Today)
+    if ($syncExit -ne 0) {
+        Write-Log "[ERROR] sync_drive.py --market re 실패 (exit $syncExit)"
+        exit $syncExit
     }
 }
 
-# 정적 빌드·테스트·Git 배포 (todaykospi)
+# 정적 빌드·테스트·Git 배포 (todaykospi) — 배포 스크립트 부재 시 실패 코드 반환
 $PublishScript = Join-Path $Root "scripts\publish_todaykospi.ps1"
-if (Test-Path $PublishScript) {
-    Write-Log "정적 빌드·배포 시작: scripts\publish_todaykospi.ps1"
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PublishScript 2>&1 | ForEach-Object { Write-Log $_ }
-    if ($LASTEXITCODE -ne 0) {
-        Write-Log "[ERROR] publish_todaykospi.ps1 실패 (exit $LASTEXITCODE)"
-        exit $LASTEXITCODE
-    }
+if (-not (Test-Path $PublishScript)) {
+    Write-Log "[ERROR] 배포 스크립트를 찾을 수 없습니다: $PublishScript"
+    exit 1
+}
+Write-Log "정적 빌드·배포 시작: scripts\publish_todaykospi.ps1"
+$pubExit = Invoke-NativeLogged "powershell.exe" @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PublishScript)
+if ($pubExit -ne 0) {
+    Write-Log "[ERROR] publish_todaykospi.ps1 실패 (exit $pubExit)"
+    exit $pubExit
 }
 Write-Log "=== 수도권 부동산 데스크 완료 ==="
 exit 0

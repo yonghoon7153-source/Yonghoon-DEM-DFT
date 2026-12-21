@@ -248,10 +248,15 @@ def load_kei_drive_inbox(as_of_date: str) -> dict[str, Any] | None:
     if not isinstance(raw, dict):
         return None
 
-    # P1-15: 파일 내부 as_of_date가 명시된 경우 요청 날짜와 정확히 일치해야만 채택!
+    # R2-P1-12: 파일 내부 as_of_date 필수(누락·공백·불일치 전부 거부!) + 수집일 불일치 거부!
     file_date = str(raw.get("as_of_date") or "").strip()
-    if file_date and file_date != as_of_date:
+    if not file_date or file_date != as_of_date:
         return None
+    collected_at_raw = str(raw.get("collected_at") or "").strip()
+    if collected_at_raw:
+        m_cd = re.match(r"^(\d{4}-\d{2}-\d{2})", collected_at_raw)
+        if m_cd and m_cd.group(1) != as_of_date:
+            return None
 
     norm_highlights: list[dict[str, Any]] = []
     for item in (raw.get("highlights") or raw.get("briefing_items") or [])[:8]:
@@ -260,9 +265,14 @@ def load_kei_drive_inbox(as_of_date: str) -> dict[str, Any] | None:
             if txt:
                 norm_highlights.append({"topic": "시장 메모", "summary": txt, "areas": [], "url": ""})
         elif isinstance(item, dict):
+            raw_topic = scrub_pii(item.get("topic") or item.get("title") or "", 80)
+            raw_summary = scrub_pii(item.get("summary") or item.get("body") or "", 240)
+            # R2-P1-12: 빈 객체({})가 기본 제목 "시장 포인트"로 채택되지 않도록 실질 텍스트 필수!
+            if not raw_topic and not raw_summary:
+                continue
             norm_highlights.append({
-                "topic": item.get("topic") or item.get("title") or "시장 포인트",
-                "summary": item.get("summary") or item.get("body") or "",
+                "topic": raw_topic or "시장 포인트",
+                "summary": raw_summary,
                 "areas": item.get("areas") or item.get("regions") or [],
                 "url": item.get("url") or item.get("link") or "",
             })
@@ -270,17 +280,25 @@ def load_kei_drive_inbox(as_of_date: str) -> dict[str, Any] | None:
     norm_links: list[dict[str, str]] = []
     for link in (raw.get("reference_urls") or raw.get("links") or raw.get("articles") or [])[:15]:
         if isinstance(link, str):
-            norm_links.append({"title": "참고 기사", "url": link, "source": "큐레이션 링크"})
+            u = safe_http_url(link)
+            if u:
+                norm_links.append({"title": "참고 기사", "url": u, "source": "큐레이션 링크"})
         elif isinstance(link, dict):
+            u = safe_http_url(link.get("url") or link.get("link") or "")
+            if not u:
+                continue
             norm_links.append({
                 "title": link.get("title") or "참고 기사",
-                "url": link.get("url") or link.get("link") or "",
+                "url": u,
                 "source": link.get("source") or "큐레이션 참고",
             })
 
+    if not norm_highlights and not norm_links:
+        return None
+
     return sanitize_kei_inbox_public({
-        "as_of_date": as_of_date,
-        "collected_at": raw.get("collected_at") or datetime.now().strftime("%Y-%m-%d 10:00"),
+        "as_of_date": file_date,
+        "collected_at": collected_at_raw or datetime.now().strftime("%Y-%m-%d 10:00"),
         "market_mood": raw.get("market_mood") or raw.get("summary") or "",
         "highlights": norm_highlights,
         "reference_urls": norm_links,
@@ -288,15 +306,37 @@ def load_kei_drive_inbox(as_of_date: str) -> dict[str, Any] | None:
     })
 
 
-def _match_news_for_topic(news_items: list[dict[str, Any]], keywords: tuple[str, ...]) -> tuple[str, str]:
-    """P1-11: 기사 제목/요약이 주제 키워드와 실제 일치할 때만 출처 링크를 연결 (무관 기사 오귀속 0건)."""
+def _match_news_for_topic(
+    news_items: list[dict[str, Any]],
+    strong_keywords: tuple[str, ...],
+    context_keywords: tuple[str, ...] = (),
+    exclude_keywords: tuple[str, ...] = (),
+    fallback_url: str = "",
+    fallback_source: str = "편집 데스크 해설",
+) -> tuple[str, str]:
+    """R2-P1-09: 일반 단어('서울','분당') 1건 우연 일치를 차단하고 구체적 주제·맥락 복합 점수(>=2)일 때만 기사 연결."""
+    best_score = 0
+    best_pair: tuple[str, str] | None = None
     for n in news_items:
-        hay = f"{n.get('title', '')} {n.get('summary', '')}"
-        if any(kw in hay for kw in keywords):
-            u = safe_http_url(n.get("url") or "")
-            if u:
-                return u, str(n.get("source") or "관련 기사")
-    return "", "편집 데스크 해설"
+        title = str(n.get("title") or "")
+        summary = str(n.get("summary") or "")
+        hay = f"{title} {summary}"
+        if exclude_keywords and any(ex in hay for ex in exclude_keywords):
+            continue
+        strong_hits = sum(1 for kw in strong_keywords if kw in title) * 2 + sum(1 for kw in strong_keywords if kw in summary)
+        if strong_hits <= 0:
+            continue
+        ctx_hits = sum(1 for kw in context_keywords if kw in hay) if context_keywords else 1
+        if context_keywords and ctx_hits <= 0:
+            continue
+        score = strong_hits + ctx_hits
+        u = safe_http_url(n.get("url") or "")
+        if u and score >= 2 and score > best_score:
+            best_score = score
+            best_pair = (u, str(n.get("source") or "관련 기사"))
+    if best_pair:
+        return best_pair
+    return fallback_url, fallback_source
 
 
 def build_default_stories(
@@ -321,11 +361,44 @@ def build_default_stories(
     top_areas = [r["name"] for r in gg_only[:3]] or ["수원시 영통구", "성남시 분당구", "화성시"]
     top_codes = [{"kb_code": r["kb_code"], "name": r["name"]} for r in gg_only[:3]]
 
-    s1_url, s1_src = _match_news_for_topic(news_items, ("주담대", "DSR", "금리", "대출", "코픽스", "COFIX", "LTV"))
-    s2_url, s2_src = _match_news_for_topic(news_items, ("서울", "강남", "강북", "집값", "매매", "규제지역", "토지거래"))
-    s3_url, s3_src = _match_news_for_topic(news_items, ("경기", "분당", "동탄", "수원", "용인", "광교", "GTX", "반도체"))
-    s4_url, s4_src = _match_news_for_topic(news_items, ("전세", "월세", "입주", "임대차", "보증보험"))
-    s5_url, s5_src = _match_news_for_topic(news_items, ("재건축", "선도지구", "분담금", "1기 신도시", "정비사업"))
+    # R2-P1-09: 정책 주제는 공식 발표 우선, 입지 주제는 지역+핵심사건 복합 일치 시에만 RSS 기사 연결!
+    s1_url, s1_src = _match_news_for_topic(
+        news_items,
+        strong_keywords=("스트레스 DSR", "DSR", "주담대", "주택담보대출", "코픽스", "COFIX", "보금자리론", "디딤돌"),
+        context_keywords=("금리", "대출", "한도", "금융위", "은행"),
+        fallback_url="https://www.fsc.go.kr/no010101/85432",
+        fallback_source="금융위원회 공식 발표",
+    )
+    s2_url, s2_src = _match_news_for_topic(
+        news_items,
+        strong_keywords=("집값", "규제지역", "투기과열", "조정대상", "토지거래허가", "양극화", "매매가"),
+        context_keywords=("서울", "강남", "강북", "아파트"),
+        exclude_keywords=("미리내집", "장기전세", "공공임대", "행복주택", "전세 비상", "전셋값", "전세 대란", "전세난"),
+        fallback_url="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794486",
+        fallback_source="국토교통부 규제지역 발표",
+    )
+    s3_url, s3_src = _match_news_for_topic(
+        news_items,
+        strong_keywords=("반도체", "GTX", "클러스터", "동탄", "판교", "광교"),
+        context_keywords=("경기", "용인", "화성", "수원", "성남"),
+        exclude_keywords=("1기 신도시", "선도지구", "특별정비구역"),
+        fallback_url="https://data.kbland.kr/",
+        fallback_source="KB부동산 데이터허브 주간 시계열",
+    )
+    s4_url, s4_src = _match_news_for_topic(
+        news_items,
+        strong_keywords=("전세가율", "전세보증", "HUG", "전셋값", "전세 가격", "전세난"),
+        context_keywords=("전세", "임대차", "보증", "서울", "수도권"),
+        fallback_url="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y",
+        fallback_source="HUG 전세보증 공식 안내",
+    )
+    s5_url, s5_src = _match_news_for_topic(
+        news_items,
+        strong_keywords=("1기 신도시", "선도지구", "특별정비구역", "재건축", "분담금"),
+        context_keywords=("분당", "평촌", "일산", "중동", "산본", "정비"),
+        fallback_url="",
+        fallback_source="편집 데스크 해설",
+    )
 
     seoul_avg_txt = f"{seoul_avg:.2f}억" if isinstance(seoul_avg, (int, float)) else "집계 중"
     gg_avg_txt = f"{gg_avg:.2f}억" if isinstance(gg_avg, (int, float)) else "집계 중"
@@ -395,7 +468,7 @@ def build_default_stories(
             "story_arc": [
                 {"step": "발단", "text": "대출 한도 축소로 매수를 미룬 무주택 실수요자들이 학군지·신축 대단지 전세로 몰리고 있습니다."},
                 {"step": "전개", "text": f"KB 세대수가중 공식 서울 전세가율은 약 {kb_jr_off:.1f}%(2026-11 기준)이며, 단순 평균비율(44.8%)과 산식 차이를 구분해 읽어야 합니다."},
-                {"step": "관전 포인트", "text": "HUG 전세보증보험은 KB시세·부동산테크·공시가×126% 등 유형별 주택가격 산정 순서와 선순위채권+보증금 ≤ 주택가격 90% 조건을 모두 충족해야 가입됩니다."},
+                {"step": "관전 포인트", "text": "HUG 전세보증보험(아파트)은 KB·한국부동산원 시세 우선(시세 부재 시 공시가격×140%)으로 주택가격을 산정한 뒤, 보증한도(주택가격×90% − 선순위채권 = 공시가 기준 시 공시가×126% − 선순위채권)와 선순위채권 한도(주택가격 60% 이내)를 모두 충족해야 가입됩니다."},
             ],
             "watch_areas": [
                 {"kb_code": "1174000000", "name": "강동구"},

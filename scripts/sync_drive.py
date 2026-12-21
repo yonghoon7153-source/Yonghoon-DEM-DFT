@@ -57,6 +57,24 @@ def main() -> int:
     if missing:
         print(f"오류: 필수 동기화 파일 누락 ({day_dir}): {', '.join(missing)}", file=sys.stderr)
         return 1
+    # R2-P1-03: ready_for_codex.json에 기록된 해시와 실제 동기화 대상 브리핑·만화 해시 일치 검증!
+    if args.market == "re":
+        import hashlib
+        try:
+            ready_obj = json.loads((day_dir / "ready_for_codex.json").read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            print(f"오류: ready_for_codex.json 파싱 실패: {exc}", file=sys.stderr)
+            return 1
+        exp_b = str(ready_obj.get("briefing_sha256") or "").strip().lower()
+        exp_c = str(ready_obj.get("comic_sha256") or "").strip().lower()
+        act_b = hashlib.sha256((day_dir / f"briefing_{args.date}.json").read_bytes()).hexdigest().lower()
+        act_c = hashlib.sha256((day_dir / f"{args.date}_6cut_comic.jpg").read_bytes()).hexdigest().lower()
+        if exp_b and exp_b != act_b:
+            print(f"오류: RE ready briefing_sha256 불일치 (ready={exp_b[:12]} != actual={act_b[:12]})", file=sys.stderr)
+            return 1
+        if exp_c and exp_c != act_c:
+            print(f"오류: RE ready comic_sha256 불일치 (ready={exp_c[:12]} != actual={act_c[:12]})", file=sys.stderr)
+            return 1
     existing = files
 
     drive_root = _find_local_drive_root()

@@ -1533,6 +1533,16 @@ def api_us_refresh():
 # 수도권 부동산 데스크 (/re/* · /api/re/*)
 # ═══════════════════════════════════════════════════════════════════════════
 
+def _re_canonical_json_bytes(payload) -> bytes:
+    """R2-P1-05: Flask 동적 응답과 freeze.py 정적 산출물이 바이트·SHA-256까지 100% 일치하는 정규 직렬화."""
+    return (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def _re_json_response(payload, status: int = 200):
+    resp = app.response_class(_re_canonical_json_bytes(payload), status=status, mimetype="application/json; charset=utf-8")
+    return resp
+
+
 def _re_sanitize_briefing(b: dict | None) -> dict:
     from re_desk.news_youtube import sanitize_kei_inbox_public
     if not isinstance(b, dict):
@@ -1563,17 +1573,19 @@ def re_home():
     rel_dir = RC.active_release_dir()
     snap = RC.load_snapshot(rel_dir=rel_dir)
     g._page_snapshot = snap
-    briefing = RC.load_briefing(rel_dir=rel_dir) or {}
-    return render_template(
+    re_ready = bool((snap.get("meta") or {}).get("run_id"))
+    briefing = _re_sanitize_briefing(RC.load_briefing(rel_dir=rel_dir) or {})
+    html = render_template(
         "re_home.html",
         active="home",
         title="수도권 지도·시황",
         snap=snap,
         briefing=briefing,
-        re_ready=bool((snap.get("meta") or {}).get("run_id")),
+        re_ready=re_ready,
         og_title="수도권 부동산 데스크 — 서울 25구·경기 42시구 인터랙티브 지도",
         og_description="한강·대교·고속도로·지하철 노선 ON/OFF, 동별 주요 아파트 단지, 수도권 3.0%p 스트레스 DSR 대출 시뮬레이터 한눈에",
     )
+    return html, (200 if re_ready else 503)
 
 
 @app.route("/re/screener")
@@ -1604,12 +1616,13 @@ def re_comic(date_str: str | None = None):
     briefing = RC.load_briefing(target_date=date_str, rel_dir=rel_dir)
     if briefing is None:
         abort(404)
+    safe_briefing = _re_sanitize_briefing(briefing)
     return render_template(
         "re_comic.html",
         active="comic",
         title="오늘의 부동산",
         snap=snap,
-        briefing=briefing,
+        briefing=safe_briefing,
         og_title="오늘의 부동산 — 6컷 웹툰 & 스토리 브리핑",
         og_description="금리·대출·규제·서울·경기 핵심 이슈 스토리 TOP 5와 6컷 부동산 만화, 주요 유튜브 요약",
     )
@@ -1643,12 +1656,12 @@ def serve_re_comic_asset(filename: str):
 
 @app.route("/api/re/snapshot.json")
 def api_re_snapshot():
-    return jsonify(RC.load_snapshot())
+    return _re_json_response(RC.load_snapshot())
 
 
 @app.route("/api/re/regions.json")
 def api_re_regions():
-    return jsonify(RC.load_regions_payload())
+    return _re_json_response(RC.load_regions_payload())
 
 
 @app.route("/api/re/details/<bucket>.json")
@@ -1659,7 +1672,7 @@ def api_re_detail_shard(bucket: str):
     sp = rel_dir / "details" / f"{bucket}.json"
     if not sp.is_file():
         abort(404)
-    return jsonify(json.loads(sp.read_text(encoding="utf-8-sig")))
+    return _re_json_response(json.loads(sp.read_text(encoding="utf-8-sig")))
 
 
 @app.route("/api/re/region/<kb_code>")
@@ -1669,12 +1682,12 @@ def api_re_region_detail(kb_code: str):
     detail = RC.load_region_detail(kb_code)
     if not detail:
         abort(404)
-    return jsonify(detail)
+    return _re_json_response(detail)
 
 
 @app.route("/api/re/briefing.json")
 def api_re_briefing():
-    return jsonify(_re_sanitize_briefing(RC.load_briefing()))
+    return _re_json_response(_re_sanitize_briefing(RC.load_briefing()))
 
 
 @app.route("/api/re/briefing/<date_str>.json")
@@ -1684,14 +1697,37 @@ def api_re_briefing_by_date(date_str: str):
     raw = RC.load_briefing(target_date=date_str)
     if raw is None:
         abort(404)
-    return jsonify(_re_sanitize_briefing(raw))
+    return _re_json_response(_re_sanitize_briefing(raw))
 
 
 @app.route("/api/re/release.json")
 def api_re_release():
+    """R2-P1-05: 공개 URL 3개 핵심 + 16개 상세 샤드의 실제 응답 바이트 SHA-256과 19/19 완전 일치하는 공개 매니페스트 반환."""
     rel_dir = RC.active_release_dir()
-    man = RC._load_json(rel_dir / "release.json", {})
-    return jsonify(man if isinstance(man, dict) else {})
+    src_man = RC._load_json(rel_dir / "release.json", None)
+    if not isinstance(src_man, dict):
+        return _re_json_response({}, status=503)
+    pub_checksums = {
+        "snapshot.json": hashlib.sha256(_re_canonical_json_bytes(RC.load_snapshot(rel_dir=rel_dir))).hexdigest(),
+        "regions.json": hashlib.sha256(_re_canonical_json_bytes(RC.load_regions_payload(rel_dir=rel_dir))).hexdigest(),
+        "briefing.json": hashlib.sha256(_re_canonical_json_bytes(_re_sanitize_briefing(RC.load_briefing(rel_dir=rel_dir)))).hexdigest(),
+    }
+    pub_shards = {}
+    for i in range(16):
+        bk = f"{i:02d}"
+        sp = rel_dir / "details" / f"{bk}.json"
+        if sp.is_file():
+            raw_b = _re_canonical_json_bytes(json.loads(sp.read_text(encoding="utf-8-sig")))
+            pub_shards[bk] = hashlib.sha256(raw_b).hexdigest()
+    return _re_json_response({
+        "run_id": src_man.get("run_id"),
+        "as_of_date": src_man.get("as_of_date"),
+        "release_tag": src_man.get("release_tag"),
+        "region_count": src_man.get("region_count"),
+        "generated_at": src_man.get("generated_at"),
+        "checksums": pub_checksums,
+        "shard_checksums": pub_shards,
+    })
 
 
 @app.route("/api/re/live-rates")
@@ -1725,11 +1761,13 @@ def api_re_live_rates():
         }
         valid_count = len(live_bonds)
         ok = valid_count > 0
+        obs_times = [b.get("observed_at") for b in live_bonds.values() if b.get("observed_at")]
+        latest_obs = max(obs_times) if obs_times else ""
         payload = {
             "ok": ok,
             "valid_count": valid_count,
             "is_fallback": not ok,
-            "observed_at": rates.get("as_of", ""),
+            "observed_at": latest_obs,
             "updated_at": rates.get("as_of", ""),
             "source": "네이버금융 채권" if ok else "수집 실패",
             "bonds": live_bonds,

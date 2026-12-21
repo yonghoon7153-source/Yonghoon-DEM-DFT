@@ -39,6 +39,11 @@ function parseNum(v) {
   return Number.isFinite(n) ? n : null;
 }
 
+function roundHalfUp(val, digits) {
+  const factor = Math.pow(10, digits);
+  return Math.round((val + Number.EPSILON) * factor) / factor;
+}
+
 async function fetchBond(item) {
   const url = `https://m.stock.naver.com/front-api/marketIndex/productDetail?category=bond&reutersCode=${encodeURIComponent(item.reuters)}`;
   const ctrl = new AbortController();
@@ -56,12 +61,13 @@ async function fetchBond(item) {
     const val = parseNum(res.closePrice || res.calcPrice);
     const chg = parseNum(res.fluctuations);
     if (val === null || val < 0.5 || val > 15) return null;
+    const rawObs = String(res.localTradedAt || "").trim();
     return {
       id: item.id,
       name: item.name,
-      value: Math.round(val * 100) / 100,
-      change: chg === null ? null : Math.round(chg * 1000) / 1000,
-      observed_at: String(res.localTradedAt || "").slice(0, 16).replace("T", " "),
+      value: roundHalfUp(val, 2),
+      change: chg === null ? null : roundHalfUp(chg, 3),
+      observed_at: rawObs ? rawObs.slice(0, 16).replace("T", " ") : "",
       source: "네이버금융 채권",
       is_fallback: false,
     };
@@ -75,17 +81,23 @@ async function fetchBond(item) {
 export async function onRequestGet() {
   const settled = await Promise.all(BONDS.map(fetchBond));
   const bonds = {};
+  const obsList = [];
   for (const b of settled) {
-    if (b) bonds[b.id] = b;
+    if (b) {
+      bonds[b.id] = b;
+      if (b.observed_at) obsList.push(b.observed_at);
+    }
   }
   const validCount = Object.keys(bonds).length;
   const ok = validCount > 0;
+  obsList.sort();
+  const latestObs = obsList.length ? obsList[obsList.length - 1] : "";
   return new Response(
     JSON.stringify({
       ok,
       valid_count: validCount,
       is_fallback: !ok,
-      observed_at: nowKst(),
+      observed_at: latestObs,
       updated_at: nowKst(),
       source: ok ? "네이버금융 채권" : "수집 실패",
       bonds,

@@ -144,15 +144,36 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _current_pointer_run_id() -> int:
-    ptr_path = DATA_DIR / "current_release.json"
-    if not ptr_path.is_file():
+def _read_run_id_from_json(path: Path) -> int:
+    if not path.is_file():
         return 0
     try:
-        obj = json.loads(ptr_path.read_text(encoding="utf-8-sig"))
+        obj = json.loads(path.read_text(encoding="utf-8-sig"))
         return int(obj.get("run_id") or 0) if isinstance(obj, dict) else 0
     except Exception:
         return 0
+
+
+def _current_pointer_run_id() -> int:
+    """R2-P1-04: 포인터 누락·손상 시에도 latest/release.json·유효 releases/run_*·DB done 이력 중 최댓값으로 역행 원천 차단."""
+    best = _read_run_id_from_json(DATA_DIR / "current_release.json")
+    best = max(best, _read_run_id_from_json(LATEST_DIR / "release.json"))
+    if RELEASES_DIR.is_dir():
+        for d in RELEASES_DIR.iterdir():
+            if d.is_dir() and d.name.startswith("run_") and not (d / ".uncommitted").exists():
+                best = max(best, _read_run_id_from_json(d / "release.json"))
+    if DB_PATH.is_file():
+        try:
+            conn = sqlite3.connect(str(DB_PATH), timeout=5)
+            try:
+                row = conn.execute("SELECT MAX(run_id) FROM re_runs WHERE status='done'").fetchone()
+                if row and row[0]:
+                    best = max(best, int(row[0]))
+            finally:
+                conn.close()
+        except Exception:
+            pass
+    return best
 
 
 def promote_release(
@@ -163,12 +184,13 @@ def promote_release(
     regions_payload: dict[str, Any],
     region_details: dict[str, dict[str, Any]],
     briefing: dict[str, Any],
+    validator: Any = None,
 ) -> dict[str, Any]:
-    """불변 releases/run_<id> 생성 → 단조 증가 검증 → latest/ 롤백 보장 교체 → current_release.json 교체."""
+    """불변 releases/run_<id> 생성 → 단조 증가·논리 무결성 검증 → latest/ 롤백 보장 교체 → current_release.json 교체."""
     ensure_dirs()
     prev_rid = _current_pointer_run_id()
     if prev_rid > 0 and run_id <= prev_rid:
-        raise RuntimeError(f"단조 증가 위반: 신규 run_id({run_id}) <= 현재 활성 run_id({prev_rid})")
+        raise RuntimeError(f"단조 증가 위반: 신규 run_id({run_id}) <= 현재 활성/이전 run_id({prev_rid})")
 
     rel_dir = RELEASES_DIR / f"run_{run_id:04d}"
     if rel_dir.exists():
@@ -212,12 +234,19 @@ def promote_release(
         "shard_checksums": shard_checksums,
     }
     atomic_write_json(rel_dir / "release.json", manifest)
+
+    # R2-P0-04: latest 교체 직전 동일 세대 논리 무결성 검증 (실패 시 uncommitted 유지 및 승격 차단!)
+    if callable(validator):
+        ok_logic, logic_reason = validator(rel_dir)
+        if not ok_logic:
+            raise RuntimeError(f"승격 직전 논리 무결성 검증 실패: {logic_reason}")
+
     try:
         marker.unlink()
     except OSError:
         pass
 
-    # P1-14: 롤백 가능한 latest 교체 + 실패 시 .release_promoting 유지 (깨진 latest 오빌드 차단!)
+    # P1-14 + R2-P1-04: 롤백 가능한 latest 교체 + 복원 실패 시에도 latest 부재 방지
     promo_flag = DATA_DIR / ".release_promoting"
     promo_flag.write_text(f"{run_id}\n", encoding="utf-8")
     stage_latest = DATA_DIR / f".latest_staging_{os.getpid()}"
@@ -238,7 +267,10 @@ def promote_release(
             swapped = True
         except Exception:
             if had_latest and old_latest.exists() and not LATEST_DIR.exists():
-                os.replace(str(old_latest), str(LATEST_DIR))
+                try:
+                    os.replace(str(old_latest), str(LATEST_DIR))
+                except OSError:
+                    shutil.copytree(old_latest, LATEST_DIR, dirs_exist_ok=True)
             raise
 
         try:
@@ -253,15 +285,21 @@ def promote_release(
                 },
             )
         except Exception:
-            # 포인터 저장 실패 시 latest도 직전 세대로 롤백!
+            # 포인터 저장 실패 시 latest를 반드시 직전 세대로 복구 (os.replace 실패 시 copytree 폴백!)
             if swapped and had_latest and old_latest.exists():
                 failed_new = DATA_DIR / f".latest_failed_{os.getpid()}"
                 try:
-                    os.replace(str(LATEST_DIR), str(failed_new))
+                    if LATEST_DIR.exists():
+                        os.replace(str(LATEST_DIR), str(failed_new))
                     os.replace(str(old_latest), str(LATEST_DIR))
-                    shutil.rmtree(failed_new, ignore_errors=True)
+                    if failed_new.exists():
+                        shutil.rmtree(failed_new, ignore_errors=True)
                 except OSError:
-                    pass
+                    if not LATEST_DIR.exists() and old_latest.exists():
+                        try:
+                            shutil.copytree(old_latest, LATEST_DIR)
+                        except OSError:
+                            pass
             raise
 
         if old_latest.exists():

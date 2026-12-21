@@ -1,11 +1,11 @@
 {
   "meta": {
-    "run_id": 4,
+    "run_id": 6,
     "as_of_date": "2026-12-21",
     "kb_week_date": "2026-12-14",
     "kb_month_date": "2026-11",
-    "release_tag": "re_run_0004_20261221",
-    "generated_at": "2026-12-21 15:41:05",
+    "release_tag": "re_run_0006_20261221",
+    "generated_at": "2026-12-21 16:35:57",
     "region_count": 67,
     "seoul_count": 25,
     "gg_count": 42,
@@ -68,12 +68,12 @@
     {
       "id": "KR5Y",
       "name": "국고채 5년",
-      "close": 3.61,
-      "change_pct": -0.008,
+      "close": 3.6,
+      "change_pct": -0.014,
       "chg_unit": "%p",
       "unit": "%",
       "source": "네이버금융 채권",
-      "observed_at": "2026-12-21 15:41",
+      "observed_at": "2026-12-21 15:49",
       "session": "실시간"
     },
     {
@@ -118,7 +118,7 @@
     "ok": true,
     "valid_count": 4,
     "is_fallback": false,
-    "as_of": "2026-12-21 15:41",
+    "as_of": "2026-12-21 16:36",
     "bok_base_rate": 3.25,
     "bok_rate_date": "2026-11-26",
     "cofix_new": 3.74,
@@ -166,9 +166,9 @@
       "kb_official_seoul_jeonse_ratio_month": "2026-11"
     },
     "kr1y": 3.67,
-    "kr3y": 3.53,
-    "kr5y": 3.61,
-    "kr10y": 3.68,
+    "kr3y": 3.52,
+    "kr5y": 3.6,
+    "kr10y": 3.66,
     "bonds": {
       "kr1y": {
         "id": "KR1Y",
@@ -184,9 +184,9 @@
         "id": "KR3Y",
         "name": "국고채 3년",
         "reuters": "KR3YT=RR",
-        "value": 3.53,
-        "change": -0.024,
-        "observed_at": "2026-12-21 15:40",
+        "value": 3.52,
+        "change": -0.04,
+        "observed_at": "2026-12-21 16:18",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -194,9 +194,9 @@
         "id": "KR5Y",
         "name": "국고채 5년",
         "reuters": "KR5YT=RR",
-        "value": 3.61,
-        "change": -0.008,
-        "observed_at": "2026-12-21 15:41",
+        "value": 3.6,
+        "change": -0.014,
+        "observed_at": "2026-12-21 15:49",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -204,9 +204,9 @@
         "id": "KR10Y",
         "name": "국고채 10년",
         "reuters": "KR10YT=RR",
-        "value": 3.68,
-        "change": -0.006,
-        "observed_at": "2026-12-21 15:40",
+        "value": 3.66,
+        "change": -0.022,
+        "observed_at": "2026-12-21 16:15",
         "source": "네이버금융 채권",
         "is_fallback": false
       }
@@ -214,17 +214,17 @@
     "mortgage_bands": [
       {
         "kind": "주담대 5년 주기형 (30년 기준)",
-        "benchmark": "금융채 5년 연동 추정 (국고 5년 3.61% + 가산폭 참고)",
-        "low": 4.26,
-        "high": 5.61,
+        "benchmark": "금융채 5년 연동 추정 (국고 5년 3.60% + 가산폭 참고)",
+        "low": 4.25,
+        "high": 5.6,
         "stress_ratio": "30년 만기 40% 반영 (+1.20%p)",
         "note": "수도권 3.00%p 스트레스 기준에서 한도 확보에 가장 유리"
       },
       {
         "kind": "주담대 5년 혼합형 (30년 기준)",
         "benchmark": "금융채 5년 연동 추정 (참고 밴드)",
-        "low": 4.36,
-        "high": 5.71,
+        "low": 4.35,
+        "high": 5.7,
         "stress_ratio": "30년 만기 80% 반영 (+2.40%p)",
         "note": "주기형 대비 스트레스 가산 비중이 2배 높아 한도 축소"
       },
@@ -249,12 +249,12 @@
       {
         "name": "신생아 특례 디딤돌 (구입)",
         "target": "신청일 기준 2년 내 출산·입양 무주택 가구",
-        "income": "부부합산 연 2억 원 이하 (요건별 차등)",
+        "income": "부부합산 연 1.3억 원 이하 (맞벌이 2억 원 이하)",
         "house_cap": "9억 원 이하 · 전용 85㎡ 이하",
         "limit": "최대 4억 원 (수도권 한도 조정 반영)",
-        "rate": "연 1.6% ~ 3.3% (5년 특례, 우대 별도)",
+        "rate": "연 1.8% ~ 4.5% (5년 특례 기본, 우대 별도)",
         "source": "주택도시기금 · 금융위(2025.6 조정)",
-        "url": "https://www.fsc.go.kr/no010101/84824"
+        "url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030801.jsp"
       },
       {
         "name": "내집마련 디딤돌대출",
@@ -262,29 +262,29 @@
         "income": "연 6,000만 (생애최초 7,000만 · 신혼 8,500만 이하)",
         "house_cap": "5억 원 이하 (신혼·2자녀 6억 원 이하)",
         "limit": "일반 2억 · 생애최초 2.4억 · 신혼/2자녀 3.2억",
-        "rate": "연 2.65% ~ 3.95% (소득·만기별 차등)",
+        "rate": "연 2.85% ~ 4.15% (소득·만기별 기본금리)",
         "source": "주택도시기금 · 금융위(2025.6 조정)",
-        "url": "https://www.fsc.go.kr/no010101/84824"
+        "url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030103.jsp"
       },
       {
         "name": "아낌e 보금자리론",
         "target": "무주택자 또는 일시적 2주택 처분 조건",
         "income": "부부합산 연 7,000만 원 이하 (신혼 8,500만)",
         "house_cap": "6억 원 이하",
-        "limit": "최대 3.6억 원 (생애최초 4.2억 · LTV·DSR 한도 내)",
+        "limit": "최대 3.6억 원 (생애최초 4.2억 · LTV·DTI 요건 충족 시)",
         "rate": "연 5.00% ~ 5.30% (2026-12 HF 공시 기본금리 · 우대 별도)",
         "source": "한국주택금융공사 (2026-12 공시)",
-        "url": "https://corp.hf.go.kr/ko/sub05/KO5_0201_01S.do?article.offset=0&articleLimit=10&articleNo=600963&mode=view"
+        "url": "https://bank.hf.go.kr/IBPD01M001"
       },
       {
         "name": "신생아 특례 버팀목 (전세)",
         "target": "2년 내 출산·입양 무주택 임차 가구",
-        "income": "부부합산 연 2억 원 이하",
+        "income": "부부합산 연 1.3억 원 이하 (맞벌이 2억 원 이하)",
         "house_cap": "수도권 보증금 5억 원 이하 · 85㎡ 이하",
         "limit": "최대 2.4억 원 (보증금 80% 이내, 조정 반영)",
-        "rate": "연 1.1% ~ 3.0% (4년 특례, 우대 별도)",
+        "rate": "연 1.3% ~ 4.3% (4년 특례 기본, 우대 별도)",
         "source": "주택도시기금 · 금융위(2025.6 조정)",
-        "url": "https://www.fsc.go.kr/no010101/84824"
+        "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05021401.jsp"
       }
     ]
   },

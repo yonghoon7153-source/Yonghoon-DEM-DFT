@@ -90,22 +90,29 @@
     geoPromise: null,
     seoulDongs: null,
     releaseTag: "",
+    runId: null,
     regionsByCode: {},
     regionsList: [],
     searchEntriesFromApi: [],
     regionsReady: false,
     regionsError: false,
+    controlsWired: false,
     shardCache: {},
     detailCache: {},
     colorMode: "wow",
+    scope: "both",
     layers: {
+      seoul: true,
+      gg: true,
       rivers: true,
-      bridges: true,
-      highways: true,
+      bridges: false,
+      highways: false,
       subway: false,
-      landmarks: true,
+      landmarks: false,
+      regulation: false,
     },
     activeLines: new Set(["L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "SBD", "SIBD", "GTXA"]),
+    activeHighways: new Set(),
     selectedKb: null,
     selectedDongName: null,
     selectedComplexName: null,
@@ -113,8 +120,9 @@
     ty: 0,
     k: 1,
     proj: null,
-    // P0-05: null = 계산 불가/미확정, 0 = 유효한 0억 원! (|| 9.5 금지)
-    budgetEok: 9.5,
+    // R2-P0-01 + R2-P1-01: 기본값은 null(미설정) — 비시뮬레이터 화면에서 임의 9.5억 적용 금지!
+    budgetEok: null,
+    budgetBundle: null,
     drawerReqSeq: 0,
     drawerAbort: null,
     drawerCloseTimer: null,
@@ -162,85 +170,160 @@
     return d;
   }
 
+  /** Smooth quadratic midpoint curve for rivers and highways (nihonchizu cartographic elegance). */
+  function smoothLineToD(coords, proj) {
+    if (!coords || coords.length === 0) return "";
+    const pts = coords.map((c) => proj(c[0], c[1]));
+    if (pts.length <= 2) {
+      return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+    }
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    return d;
+  }
+
   function isDark() {
     return document.documentElement.getAttribute("data-theme") === "dark";
   }
 
+  /** R2-P2-02: 지도 채색과 범례가 라이트/다크 모두 100% 동일한 팔레트 단일 소스 사용 */
+  const PALETTES = {
+    wow: {
+      light: ["#EA8C7D", "#F3B399", "#F9D8BD", "#F1ECE0", "#C9E0F7", "#9EC6F0"],
+      dark: ["#B91C1C", "#C2410C", "#92400E", "#334155", "#1D4ED8", "#1E3A8A"],
+    },
+    price: {
+      light: ["#E48D75", "#F2B58F", "#F6D99A", "#C3E4C5", "#C7E7E2", "#D4E5F5"],
+      dark: ["#7C2D12", "#9A3412", "#854D0E", "#166534", "#0F766E", "#1E3A5F"],
+    },
+    jeonse: {
+      light: ["#86DFBE", "#B5EED9", "#FBE8A6", "#FBC493", "#F4A4A4"],
+      dark: ["#065F46", "#047857", "#854D0E", "#9A3412", "#7F1D1D"],
+    },
+    dd: {
+      light: ["#EF9A91", "#F7CBA9", "#F1ECE0", "#A6CCF2"],
+      dark: ["#991B1B", "#9A3412", "#334155", "#1E40AF"],
+    },
+    budget: {
+      light: ["#86DFBE", "#FBE8A6", "#EFEAE0"],
+      dark: ["#059669", "#B45309", "#242F40"],
+    },
+  };
+
+  function getPalette(mode) {
+    const p = PALETTES[mode] || PALETTES.wow;
+    return isDark() ? p.dark : p.light;
+  }
+
+  function evalBudget(priceEok, regStatus) {
+    if (state.budgetBundle && typeof window.evaluateReBudget === "function") {
+      return window.evaluateReBudget(priceEok, regStatus, state.budgetBundle);
+    }
+    const bud = state.budgetEok;
+    const p = Number(priceEok || 0);
+    if (bud === null || !Number.isFinite(bud)) {
+      return { tier: "unset", cls: "re-budget-over", txt: "예산 입력 필요", budgetEok: null, fits: false, uncertain: false };
+    }
+    if (bud <= 0) {
+      return { tier: "zero", cls: "re-budget-over", txt: "예산 0억 (추가 자금 필요)", budgetEok: 0, fits: false, uncertain: false };
+    }
+    if (p <= bud) return { tier: "ok", cls: "re-budget-ok", txt: `✅ 예산(${bud.toFixed(1)}억) 내 참고가`, budgetEok: bud, fits: true, uncertain: false };
+    if (p <= bud * 1.12) return { tier: "stretch", cls: "re-budget-stretch", txt: `⚠️ 예산 +${(p - bud).toFixed(1)}억 검토`, budgetEok: bud, fits: false, uncertain: false };
+    return { tier: "over", cls: "re-budget-over", txt: `📌 예산 초과 (+${(p - bud).toFixed(1)}억)`, budgetEok: bud, fits: false, uncertain: false };
+  }
+
   function colorForRegion(reg) {
     const dark = isDark();
-    if (!reg) return dark ? "#273244" : "#E9E3D7";
+    if (!reg) return dark ? "#273244" : "#ECE6DA";
     const mode = state.colorMode;
+    const pal = getPalette(mode);
     if (mode === "wow") {
-      const v = Number(reg.wow_sale_pct || 0);
-      if (v >= 0.15) return dark ? "#B91C1C" : "#EF7A6C";
-      if (v >= 0.08) return dark ? "#C2410C" : "#F5A58A";
-      if (v > 0.01) return dark ? "#92400E" : "#FBD4B4";
-      if (v >= -0.01) return dark ? "#334155" : "#EFE9DC";
-      if (v > -0.08) return dark ? "#1D4ED8" : "#BFDBFE";
-      return dark ? "#1E3A8A" : "#93C5FD";
+      if (reg.wow_sale_pct == null || !Number.isFinite(Number(reg.wow_sale_pct))) return pal[3];
+      const v = Number(reg.wow_sale_pct);
+      if (v >= 0.15) return pal[0];
+      if (v >= 0.08) return pal[1];
+      if (v > 0.01) return pal[2];
+      if (v >= -0.01) return pal[3];
+      if (v > -0.08) return pal[4];
+      return pal[5];
     }
     if (mode === "price") {
       const p = Number(reg.sale_eok || 0);
-      if (p >= 22) return dark ? "#7C2D12" : "#E07A5F";
-      if (p >= 15) return dark ? "#9A3412" : "#F2A679";
-      if (p >= 11) return dark ? "#854D0E" : "#F6D186";
-      if (p >= 8) return dark ? "#166534" : "#B8DFB9";
-      if (p >= 5.5) return dark ? "#0F766E" : "#BFE4E0";
-      return dark ? "#1E3A5F" : "#CFE2F3";
+      if (p >= 22) return pal[0];
+      if (p >= 15) return pal[1];
+      if (p >= 11) return pal[2];
+      if (p >= 8) return pal[3];
+      if (p >= 5.5) return pal[4];
+      return pal[5];
     }
     if (mode === "jeonse") {
       const jr = Number(reg.jeonse_ratio || 0);
-      if (jr >= 62) return dark ? "#065F46" : "#6EE7B7";
-      if (jr >= 56) return dark ? "#047857" : "#A7F3D0";
-      if (jr >= 50) return dark ? "#854D0E" : "#FDE68A";
-      if (jr >= 44) return dark ? "#9A3412" : "#FDBA74";
-      return dark ? "#7F1D1D" : "#FCA5A5";
+      if (jr >= 62) return pal[0];
+      if (jr >= 56) return pal[1];
+      if (jr >= 50) return pal[2];
+      if (jr >= 44) return pal[3];
+      return pal[4];
     }
     if (mode === "dd") {
-      const dd = reg.dd_2y_pct == null ? 0 : Number(reg.dd_2y_pct);
-      if (dd >= -0.5) return dark ? "#991B1B" : "#F28B82";
-      if (dd >= -2.5) return dark ? "#9A3412" : "#F8C4A0";
-      if (dd >= -5.0) return dark ? "#334155" : "#EFE9DC";
-      return dark ? "#1E40AF" : "#93C5FD";
+      const dd = reg.dd_2y_pct == null ? null : Number(reg.dd_2y_pct);
+      if (dd === null) return pal[2];
+      if (dd >= -0.5) return pal[0];
+      if (dd >= -2.5) return pal[1];
+      if (dd >= -5.0) return pal[2];
+      return pal[3];
     }
     if (mode === "budget") {
-      const bud = state.budgetEok;
-      if (bud === null || !Number.isFinite(bud) || bud <= 0) {
-        return dark ? "#242F40" : "#EAE4D9";
-      }
-      const p = Number(reg.sale_eok || 0);
-      const minCx = Number(reg.complex_min_eok || p);
-      if (p <= bud && minCx <= bud) return dark ? "#059669" : "#6EE7B7";
-      if (p <= bud || minCx <= bud * 1.12) return dark ? "#B45309" : "#FDE68A";
-      return dark ? "#242F40" : "#EAE4D9";
+      const rs = reg.reg_status || "non_regulated";
+      const vAvg = evalBudget(reg.sale_eok, rs);
+      const vMin = evalBudget(reg.complex_min_eok != null ? reg.complex_min_eok : reg.sale_eok, rs);
+      if (vAvg.tier === "unset" || vAvg.tier === "zero") return pal[2];
+      if (vAvg.tier === "verify" || vMin.tier === "verify") return pal[1];
+      if (vAvg.fits && vMin.fits) return pal[0];
+      if (vAvg.fits || vMin.fits || vMin.tier === "stretch") return pal[1];
+      return pal[2];
     }
-    return dark ? "#273244" : "#E9E3D7";
+    return dark ? "#273244" : "#ECE6DA";
   }
 
   function legendHtml() {
     const mode = state.colorMode;
+    const pal = getPalette(mode);
     const item = (c, t) => `<span class="re-legend-item"><span class="re-legend-box" style="background:${c}"></span>${esc(t)}</span>`;
     if (mode === "wow") {
-      // P2-01: 6단계 색상과 6단계 범례 완전 일치
-      return `<strong>KB 주간 매매 변동률 (실측)</strong><div class="re-legend-scale">${item("#EF7A6C", "+0.15%↑")}${item("#F5A58A", "+0.08~0.15%")}${item("#FBD4B4", "+0.01~0.08%")}${item("#EFE9DC", "보합")}${item("#BFDBFE", "-0.01~-0.08%")}${item("#93C5FD", "-0.08%↓")}</div>`;
+      return `<strong>KB 주간 매매 변동률 (실측)</strong><div class="re-legend-scale">${item(pal[0], "+0.15%↑")}${item(pal[1], "+0.08~0.15%")}${item(pal[2], "+0.01~0.08%")}${item(pal[3], "보합")}${item(pal[4], "-0.01~-0.08%")}${item(pal[5], "-0.08%↓")}</div>`;
     }
     if (mode === "price") {
-      return `<strong>84㎡ 지역 추정 참고가</strong><div class="re-legend-scale">${item("#E07A5F", "22억↑")}${item("#F2A679", "15~22억")}${item("#F6D186", "11~15억")}${item("#B8DFB9", "8~11억")}${item("#BFE4E0", "5.5~8억")}${item("#CFE2F3", "5.5억↓")}</div>`;
+      return `<strong>84㎡ 지역 추정 참고가</strong><div class="re-legend-scale">${item(pal[0], "22억↑")}${item(pal[1], "15~22억")}${item(pal[2], "11~15억")}${item(pal[3], "8~11억")}${item(pal[4], "5.5~8억")}${item(pal[5], "5.5억↓")}</div>`;
     }
     if (mode === "jeonse") {
-      return `<strong>지역 참고 전세가율</strong><div class="re-legend-scale">${item("#6EE7B7", "62%↑")}${item("#A7F3D0", "56~62%")}${item("#FDE68A", "50~56%")}${item("#FDBA74", "44~50%")}${item("#FCA5A5", "44%↓")}</div>`;
+      return `<strong>지역 참고 전세가율</strong><div class="re-legend-scale">${item(pal[0], "62%↑")}${item(pal[1], "56~62%")}${item(pal[2], "50~56%")}${item(pal[3], "44~50%")}${item(pal[4], "44%↓")}</div>`;
     }
     if (mode === "dd") {
-      return `<strong>2년 고점 대비 위치 (KB 지수)</strong><div class="re-legend-scale">${item("#F28B82", "신고가권")}${item("#F8C4A0", "-2.5% 이내")}${item("#EFE9DC", "-2.5~-5%")}${item("#93C5FD", "-5%↓ 눌림")}</div>`;
+      return `<strong>2년 고점 대비 위치 (KB 지수)</strong><div class="re-legend-scale">${item(pal[0], "신고가권")}${item(pal[1], "-2.5% 이내")}${item(pal[2], "-2.5~-5%")}${item(pal[3], "-5%↓ 눌림")}</div>`;
     }
-    const bTxt = state.budgetEok !== null && Number.isFinite(state.budgetEok) ? `${Number(state.budgetEok).toFixed(1)}억` : "입력 필요";
-    return `<strong>내 예산(${esc(bTxt)}) 매수 가능 지도</strong><div class="re-legend-scale">${item("#6EE7B7", "지역·대표단지 가능")}${item("#FDE68A", "일부 단지/인접 검토")}${item("#EAE4D9", "예산 초과")}</div>`;
+    let bTxt = "입력 필요";
+    if (state.budgetBundle && state.budgetBundle.valid) {
+      bTxt = state.budgetBundle.perRegionDiff
+        ? `비규제 ${state.budgetBundle.nonRegPlan.maxBudgetEok.toFixed(1)}억·규제 ${state.budgetBundle.regPlan.maxBudgetEok.toFixed(1)}억`
+        : `${state.budgetBundle.primary.maxBudgetEok.toFixed(1)}억`;
+    } else if (state.budgetEok !== null && Number.isFinite(state.budgetEok)) {
+      bTxt = `${Number(state.budgetEok).toFixed(1)}억`;
+    }
+    const midLbl = state.budgetBundle && state.budgetBundle.perRegionDiff ? "일부 단지·주소 확인" : "일부 단지/인접 검토";
+    return `<strong>내 예산(${esc(bTxt)}) 매수 가능 지도</strong><div class="re-legend-scale">${item(pal[0], "지역·대표단지 가능")}${item(pal[1], midLbl)}${item(pal[2], "예산 초과")}</div>`;
   }
 
   function labelValueText(reg) {
     if (!reg) return "";
     if (state.colorMode === "wow") {
-      const v = Number(reg.wow_sale_pct || 0);
+      if (reg.wow_sale_pct == null || !Number.isFinite(Number(reg.wow_sale_pct))) return "—";
+      const v = Number(reg.wow_sale_pct);
       return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
     }
     if (state.colorMode === "price" || state.colorMode === "budget") {
@@ -252,26 +335,47 @@
     return reg.dd_2y_pct == null ? "—" : Number(reg.dd_2y_pct).toFixed(1) + "%";
   }
 
+  /** Safe-inset fitBounds so 연천/평택/범례/우측 레이어 스택과 절대 겹치거나 잘리지 않음 */
   function fitBounds(bounds, padRatio) {
     if (!state.proj) return;
     const p1 = state.proj(bounds[0], bounds[3]);
     const p2 = state.proj(bounds[2], bounds[1]);
     const bw = Math.max(10, Math.abs(p2[0] - p1[0]));
     const bh = Math.max(10, Math.abs(p2[1] - p1[1]));
-    const pad = padRatio || 0.88;
-    const k = Math.max(0.85, Math.min(9.0, Math.min((STAGE_W * pad) / bw, (STAGE_H * pad) / bh)));
+    const narrow = window.innerWidth <= 640;
+    const insL = narrow ? 16 : 24;
+    const insR = narrow ? 48 : 132;
+    const insT = narrow ? 18 : 26;
+    const insB = narrow ? 62 : 84;
+    const availW = STAGE_W - insL - insR;
+    const availH = STAGE_H - insT - insB;
+    const pad = padRatio || 0.9;
+    const k = Math.max(0.75, Math.min(9.5, Math.min((availW * pad) / bw, (availH * pad) / bh)));
     const cx = (p1[0] + p2[0]) / 2;
     const cy = (p1[1] + p2[1]) / 2;
+    const targetX = insL + availW / 2;
+    const targetY = insT + availH / 2;
     state.k = k;
-    state.tx = STAGE_W / 2 - cx * k;
-    state.ty = STAGE_H / 2 - cy * k;
+    state.tx = targetX - cx * k;
+    state.ty = targetY - cy * k;
     applyTransform();
   }
 
-  let gViewport, gRegions, gRivers, gHighways, gSubway, gBridges, gLandmarks, gLabels;
+  let gViewport, gWash, gRegions, gRegulation, gRivers, gRiverHalos, gRiverCores, gRiverLabels, gHighways, gHwCasings, gHwCores, gHwLabels, gSubway, gSubCasings, gSubCores, gSubMarks, gBridges, gLandmarks, gLabels, landClipPath;
 
   function rectsOverlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  /** Rough screen-space text width (Hangul/CJK ≈ 0.96em, ASCII/digits ≈ 0.58em — nihonchizu style). */
+  function estimateTextW(str, fsPx) {
+    let w = 0;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) {
+      const code = s.charCodeAt(i);
+      w += code > 0x2e80 ? fsPx * 0.96 : fsPx * 0.58;
+    }
+    return w;
   }
 
   function toScreenPt(mx, my) {
@@ -284,38 +388,169 @@
     updateProgressiveDetails();
   }
 
+  function rebuildLandClip() {
+    if (!landClipPath || !state.geo || !state.proj) return;
+    landClipPath.innerHTML = "";
+    (state.geo.regions || []).forEach((r) => {
+      const show = r.sido === "서울" ? state.layers.seoul : state.layers.gg;
+      if (!show) return;
+      landClipPath.appendChild(svgEl("path", { d: polyToD(r.polys, state.proj) }));
+    });
+  }
+
   function updateProgressiveDetails() {
     const k = state.k;
-    const placed = []; // nihonchizu 영감 screen-space 충돌 회피 박스!
+    // nihonchizu textScale: 줌인해도 글자/외곽선이 비대해지지 않고 화면상 11~13.5px + 2.6px 칼같은 헤일로 유지!
+    const ts = Math.min(1.22, Math.max(0.95, 1 + 0.1 * Math.log2(Math.max(1, k))));
+    const haloCss = (2.6 / k).toFixed(2) + "px";
+    const haloThinCss = (2.3 / k).toFixed(2) + "px";
+    const placed = []; // screen-space 충돌 회피 박스 (모든 줌 레벨에서 겹침 0!)
+    const showSeoul = Boolean(state.layers.seoul);
+    const showGg = Boolean(state.layers.gg);
+
+    if (gWash) {
+      gWash.querySelectorAll("[data-wash-sido]").forEach((el) => {
+        const s = el.getAttribute("data-wash-sido");
+        el.style.display = (s === "서울" ? showSeoul : showGg) ? "" : "none";
+      });
+    }
+    if (gRegions) {
+      gRegions.querySelectorAll("path[data-sido]").forEach((p) => {
+        const s = p.getAttribute("data-sido");
+        p.style.display = (s === "서울" ? showSeoul : showGg) ? "" : "none";
+      });
+    }
+    if (gRegulation) {
+      gRegulation.style.display = state.layers.regulation ? "" : "none";
+      if (state.layers.regulation) {
+        gRegulation.querySelectorAll("path[data-sido]").forEach((p) => {
+          const s = p.getAttribute("data-sido");
+          p.style.display = (s === "서울" ? showSeoul : showGg) ? "" : "none";
+        });
+      }
+    }
 
     if (gLabels) {
+      const seoulOnly = showSeoul && !showGg;
+      const nameScreenFs = 11.2 * ts;
+      const valScreenFs = 9.4 * ts;
+      const nameSvgFs = nameScreenFs / k;
+      const valSvgFs = valScreenFs / k;
+      const nudges = [
+        [0, 0],
+        [0, -10],
+        [0, 10],
+        [-14, 0],
+        [14, 0],
+        [0, -18],
+        [0, 18],
+      ];
+
       gLabels.querySelectorAll("[data-sido]").forEach((n) => {
         const isSeoul = n.getAttribute("data-sido") === "서울";
+        const visibleBySido = isSeoul ? showSeoul : showGg;
+        if (!visibleBySido) {
+          n.style.display = "none";
+          return;
+        }
         const mx = Number(n.getAttribute("data-mx") || 0);
         const my = Number(n.getAttribute("data-my") || 0);
-        const show = isSeoul ? k >= 1.55 : true;
+        const show = isSeoul ? (seoulOnly || k >= 1.45) : true;
         if (!show) {
           n.style.display = "none";
           return;
         }
-        const [sx, sy] = toScreenPt(mx, my);
-        const box = { x: sx - 26, y: sy - 11, w: 52, h: 24 };
-        if (placed.some((p) => rectsOverlap(p, box)) && k < 2.8) {
+        const t1 = n.querySelector(".re-label-region");
+        const t2 = n.querySelector(".re-label-val");
+        const wantVal = isSeoul ? (seoulOnly || k >= 1.95) : k >= 1.15;
+        const nameW = estimateTextW(t1 ? t1.textContent : "", nameScreenFs) + 6;
+        const valW = wantVal ? estimateTextW(t2 ? t2.textContent : "", valScreenFs) + 6 : 0;
+        const [sx0, sy0] = toScreenPt(mx, my);
+
+        // 먼저 이름+수치(2줄) 배치 시도 → 충돌 시 미세 이동(nudge) → 그래도 충돌 시 이름만(1줄) 시도!
+        let placedOffset = null;
+        let placedWithVal = false;
+        const attempts = wantVal ? [true, false] : [false];
+        for (let ai = 0; ai < attempts.length && !placedOffset; ai++) {
+          const withV = attempts[ai];
+          const w = Math.max(nameW, withV ? valW : 0);
+          const h = withV ? nameScreenFs + valScreenFs + 6 : nameScreenFs + 4;
+          for (let ni = 0; ni < nudges.length; ni++) {
+            const dx = nudges[ni][0];
+            const dy = nudges[ni][1];
+            const sx = sx0 + dx;
+            const sy = sy0 + dy;
+            const box = { x: sx - w / 2, y: sy - nameScreenFs * 0.85, w, h };
+            if (!placed.some((p) => rectsOverlap(p, box))) {
+              placed.push(box);
+              placedOffset = [dx, dy];
+              placedWithVal = withV;
+              break;
+            }
+          }
+        }
+        if (!placedOffset) {
           n.style.display = "none";
           return;
         }
-        placed.push(box);
         n.style.display = "";
-        const fs = isSeoul ? Math.max(5.5, 11.2 / Math.pow(k, 0.72)) : Math.max(6.4, 12.0 / Math.pow(k, 0.72));
-        const t1 = n.querySelector(".re-label-region");
-        const t2 = n.querySelector(".re-label-val");
-        if (t1) t1.style.fontSize = fs.toFixed(1) + "px";
+        n.setAttribute("transform", `translate(${(placedOffset[0] / k).toFixed(2)},${(placedOffset[1] / k).toFixed(2)})`);
+        if (t1) {
+          t1.style.fontSize = nameSvgFs.toFixed(2) + "px";
+          t1.style.strokeWidth = haloCss;
+        }
         if (t2) {
-          t2.style.fontSize = (fs * 0.85).toFixed(1) + "px";
-          t2.setAttribute("dy", (fs * 1.12).toFixed(1));
-          t2.style.display = (isSeoul ? k >= 2.2 : k >= 1.2) ? "" : "none";
+          t2.style.fontSize = valSvgFs.toFixed(2) + "px";
+          t2.style.strokeWidth = haloThinCss;
+          t2.setAttribute("dy", (nameSvgFs * 1.12).toFixed(2));
+          t2.style.display = placedWithVal ? "" : "none";
         }
       });
+    }
+
+    if (gRivers) {
+      gRivers.style.display = state.layers.rivers && (showSeoul || showGg) ? "" : "none";
+      if (state.layers.rivers) {
+        gRivers.querySelectorAll("path[data-river-kind]").forEach((p) => {
+          const isMain = p.getAttribute("data-river-kind") === "main";
+          const isHalo = p.classList.contains("re-river-halo");
+          const base = isMain ? Math.min(9.5, 4.4 + k * 0.95) : Math.min(4.0, 1.8 + k * 0.35);
+          p.setAttribute("stroke-width", (isHalo ? base + 2.4 : base).toFixed(2));
+        });
+        // "한 강" 수계 라벨: 3개 한강 명소 후보 중 지역 라벨과 절대 겹치지 않는 첫 위치에 배치 (반쪽 잘림 0!)
+        if (gRiverLabels && state.proj) {
+          const hanLbl = gRiverLabels.querySelector(".re-river-name");
+          if (hanLbl) {
+            const cands = [
+              [126.970, 37.513],
+              [127.080, 37.524],
+              [126.912, 37.541],
+            ];
+            let shown = false;
+            if (k >= 2.1) {
+              const rFsScreen = 10.2 * ts;
+              const rW = estimateTextW("한 강", rFsScreen) + 12;
+              const rH = rFsScreen + 8;
+              for (let ci = 0; ci < cands.length; ci++) {
+                const pt = state.proj(cands[ci][0], cands[ci][1]);
+                const [sx, sy] = toScreenPt(pt[0], pt[1]);
+                const box = { x: sx - rW / 2, y: sy - rH / 2, w: rW, h: rH };
+                if (!placed.some((p) => rectsOverlap(p, box))) {
+                  placed.push(box);
+                  hanLbl.setAttribute("x", pt[0].toFixed(1));
+                  hanLbl.setAttribute("y", (pt[1] + 2 / k).toFixed(1));
+                  hanLbl.style.fontSize = (rFsScreen / k).toFixed(2) + "px";
+                  hanLbl.style.strokeWidth = haloThinCss;
+                  hanLbl.style.display = "";
+                  shown = true;
+                  break;
+                }
+              }
+            }
+            if (!shown) hanLbl.style.display = "none";
+          }
+        }
+      }
     }
 
     if (gLandmarks) {
@@ -325,20 +560,20 @@
           const kind = lg.getAttribute("data-kind");
           const cx = Number(lg.getAttribute("data-x"));
           const cy = Number(lg.getAttribute("data-y"));
-          const show = kind === "job" ? k >= 1.25 : k >= 2.5;
+          const show = kind === "job" ? k >= 1.1 : k >= 2.1;
           if (!show) {
             lg.style.display = "none";
             return;
           }
           const [sx, sy] = toScreenPt(cx, cy);
           const box = { x: sx - 32, y: sy - 18, w: 64, h: 24 };
-          if (placed.some((p) => rectsOverlap(p, box)) && k < 3.6) {
+          if (placed.some((p) => rectsOverlap(p, box))) {
             lg.style.display = "none";
             return;
           }
           placed.push(box);
           lg.style.display = "";
-          const sc = 1 / Math.pow(k, 0.72);
+          const sc = ts / k;
           lg.setAttribute("transform", `translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${sc.toFixed(3)})`);
         });
       }
@@ -347,62 +582,162 @@
     if (gBridges) {
       gBridges.style.display = state.layers.bridges ? "" : "none";
       if (state.layers.bridges) {
+        const brScreenFs = 9.5 * ts;
         gBridges.querySelectorAll("[data-tier]").forEach((b) => {
           const tier = Number(b.getAttribute("data-tier") || 2);
           const bx = Number(b.getAttribute("data-bx") || 0);
           const by = Number(b.getAttribute("data-by") || 0);
-          const show = tier === 1 ? k >= 2.5 : k >= 3.8;
+          const show = tier === 1 ? k >= 1.8 : k >= 3.2;
           if (!show) {
             b.style.display = "none";
             return;
           }
+          const txt = b.querySelector("text");
+          const bw = estimateTextW(txt ? txt.textContent : "", brScreenFs) + 8;
           const [sx, sy] = toScreenPt(bx, by);
-          const box = { x: sx - 24, y: sy - 12, w: 48, h: 15 };
+          const box = { x: sx - bw / 2, y: sy - brScreenFs - 4, w: bw, h: brScreenFs + 6 };
           if (placed.some((p) => rectsOverlap(p, box))) {
             b.style.display = "none";
             return;
           }
           placed.push(box);
           b.style.display = "";
-          const txt = b.querySelector("text");
-          if (txt) txt.style.fontSize = Math.max(4.5, 9.8 / Math.pow(k, 0.78)).toFixed(1) + "px";
+          const dot = b.querySelector("circle");
+          if (dot) {
+            dot.setAttribute("r", (2.4 / k).toFixed(2));
+            dot.setAttribute("stroke-width", (1.1 / k).toFixed(2));
+          }
+          if (txt) {
+            txt.setAttribute("y", (by - 5 / k).toFixed(1));
+            txt.style.fontSize = (brScreenFs / k).toFixed(2) + "px";
+            txt.style.strokeWidth = haloThinCss;
+          }
         });
       }
     }
 
-    if (gRivers) gRivers.style.display = state.layers.rivers ? "" : "none";
-
     if (gHighways) {
       gHighways.style.display = state.layers.highways ? "" : "none";
-      gHighways.querySelectorAll("path").forEach((p) => {
-        p.setAttribute("stroke-width", (Math.max(1.1, 2.2 / Math.pow(k, 0.65))).toFixed(2));
-      });
-      gHighways.querySelectorAll("text").forEach((t) => {
-        t.style.display = k >= 1.85 ? "" : "none";
-        t.style.fontSize = Math.max(5.0, 10.2 / Math.pow(k, 0.76)).toFixed(1) + "px";
-      });
+      if (state.layers.highways) {
+        gHighways.querySelectorAll("[data-hw-id]").forEach((el) => {
+          const hid = el.getAttribute("data-hw-id");
+          el.style.display = state.activeHighways.has(hid) ? "" : "none";
+        });
+        gHighways.querySelectorAll("path.re-hw-casing").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(5.0, 3.5 + k * 0.22).toFixed(2));
+        });
+        gHighways.querySelectorAll("path.re-hw-line").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(2.6, 1.7 + k * 0.14).toFixed(2));
+        });
+        if (gHwLabels) {
+          const hwFsScreen = 9.8 * ts;
+          gHwLabels.querySelectorAll("text[data-hw-id]").forEach((t) => {
+            const hid = t.getAttribute("data-hw-id");
+            if (!state.activeHighways.has(hid) || k < 1.65) {
+              t.style.display = "none";
+              return;
+            }
+            const hx = Number(t.getAttribute("x") || 0);
+            const hy = Number(t.getAttribute("y") || 0);
+            const [sx, sy] = toScreenPt(hx, hy);
+            const hwW = estimateTextW(t.textContent, hwFsScreen) + 8;
+            const box = { x: sx - hwW / 2, y: sy - hwFsScreen, w: hwW, h: hwFsScreen + 4 };
+            if (placed.some((p) => rectsOverlap(p, box))) {
+              t.style.display = "none";
+              return;
+            }
+            placed.push(box);
+            t.style.display = "";
+            t.style.fontSize = (hwFsScreen / k).toFixed(2) + "px";
+            t.style.strokeWidth = haloThinCss;
+          });
+        }
+      }
     }
 
     if (gSubway) {
       gSubway.style.display = state.layers.subway ? "" : "none";
-      gSubway.querySelectorAll("[data-line-id]").forEach((lg) => {
-        const lid = lg.getAttribute("data-line-id");
-        lg.style.display = state.activeLines.has(lid) ? "" : "none";
-      });
-      gSubway.querySelectorAll("path.re-sub-line").forEach((p) => {
-        p.setAttribute("stroke-width", (Math.max(1.1, 2.5 / Math.pow(k, 0.62))).toFixed(2));
-      });
-      gSubway.querySelectorAll("circle.re-station-dot").forEach((c) => {
-        c.setAttribute("r", (Math.max(1.4, 3.3 / Math.pow(k, 0.68))).toFixed(2));
-        c.setAttribute("stroke-width", (Math.max(0.7, 1.6 / Math.pow(k, 0.68))).toFixed(2));
-        c.style.display = k >= 1.2 ? "" : "none";
-      });
-      gSubway.querySelectorAll("text.re-station-label").forEach((t) => {
-        const isMajor = t.getAttribute("data-major") === "1";
-        t.style.display = (isMajor && k >= 2.2) || k >= 3.6 ? "" : "none";
-        t.style.fontSize = Math.max(4.5, 9.6 / Math.pow(k, 0.78)).toFixed(1) + "px";
-      });
+      if (state.layers.subway) {
+        gSubway.querySelectorAll("[data-line-id]").forEach((el) => {
+          const lid = el.getAttribute("data-line-id");
+          el.style.display = state.activeLines.has(lid) ? "" : "none";
+        });
+        gSubway.querySelectorAll("path.re-sub-casing").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(5.4, 3.8 + k * 0.25).toFixed(2));
+        });
+        gSubway.querySelectorAll("path.re-sub-line").forEach((p) => {
+          p.setAttribute("stroke-width", Math.min(2.8, 2.0 + k * 0.15).toFixed(2));
+        });
+        if (gSubMarks) {
+          const stFsScreen = 9.4 * ts;
+          gSubMarks.querySelectorAll("circle.re-station-dot").forEach((c) => {
+            c.setAttribute("r", (2.7 / k).toFixed(2));
+            c.setAttribute("stroke-width", (1.4 / k).toFixed(2));
+            c.style.display = k >= 1.25 ? "" : "none";
+          });
+          gSubMarks.querySelectorAll("text.re-station-label").forEach((t) => {
+            const lid = t.parentNode && t.parentNode.getAttribute("data-line-id");
+            if (lid && !state.activeLines.has(lid)) {
+              t.style.display = "none";
+              return;
+            }
+            const isMajor = t.getAttribute("data-major") === "1";
+            if (!((isMajor && k >= 2.0) || k >= 3.4)) {
+              t.style.display = "none";
+              return;
+            }
+            const tx = Number(t.getAttribute("data-sx") || 0);
+            const ty = Number(t.getAttribute("data-sy") || 0);
+            const [sx, sy] = toScreenPt(tx, ty);
+            const sw = estimateTextW(t.textContent, stFsScreen) + 6;
+            const box = { x: sx + 3, y: sy - stFsScreen, w: sw, h: stFsScreen + 3 };
+            if (placed.some((p) => rectsOverlap(p, box))) {
+              t.style.display = "none";
+              return;
+            }
+            placed.push(box);
+            t.style.display = "";
+            t.setAttribute("x", (tx + 4 / k).toFixed(1));
+            t.setAttribute("y", (ty - 2.5 / k).toFixed(1));
+            t.style.fontSize = (stFsScreen / k).toFixed(2) + "px";
+            t.style.strokeWidth = haloThinCss;
+          });
+        }
+      }
     }
+  }
+
+  function syncScopeButtonsUi() {
+    const scope = state.layers.seoul && state.layers.gg ? "both" : state.layers.seoul ? "seoul" : state.layers.gg ? "gg" : "none";
+    state.scope = scope;
+    document.querySelectorAll("[data-re-scope]").forEach((btn) => {
+      const act = btn.getAttribute("data-re-scope") === scope;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-pressed", act ? "true" : "false");
+    });
+    document.querySelectorAll('[data-re-layer="seoul"], [data-re-layer="gg"]').forEach((btn) => {
+      const key = btn.getAttribute("data-re-layer");
+      const on = Boolean(state.layers[key]);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function syncHighwayButtonsUi() {
+    const hwBar = document.getElementById("re-highway-bar");
+    if (!hwBar || !state.geo) return;
+    const allIds = (state.geo.highways || []).map((h) => h.id);
+    const allBtn = hwBar.querySelector("[data-hw-all]");
+    if (allBtn) {
+      const anyActive = state.activeHighways.size > 0;
+      const allActive = state.activeHighways.size >= allIds.length;
+      allBtn.classList.toggle("active", anyActive);
+      allBtn.textContent = allActive ? "전체 끄기" : "전체 켜기";
+    }
+    hwBar.querySelectorAll("[data-hw-chip]").forEach((b) => {
+      const hid = b.getAttribute("data-hw-chip");
+      b.classList.toggle("active", state.activeHighways.has(hid));
+    });
   }
 
   function syncSubwayButtonsUi() {
@@ -444,19 +779,49 @@
   async function ensureGeoLoaded() {
     if (state.geo) return state.geo;
     if (!state.geoPromise) {
+      // R2-P2-06: 최초 실패 시 geoPromise 초기화해 재시도 요청이 실제로 발생하도록 보장!
       state.geoPromise = fetch("/static/geo/capital_re.json")
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
         .then((d) => {
           state.geo = d;
           return d;
         })
-        .catch(() => null);
+        .catch(() => {
+          state.geoPromise = null;
+          return null;
+        });
     }
     return state.geoPromise;
   }
 
-  async function loadRegionDetail(kbCode, signal) {
-    if (state.detailCache[kbCode]) return state.detailCache[kbCode];
+  async function loadRegionsIndex(cacheBust) {
+    try {
+      const url = cacheBust ? `/api/re/regions.json?_r=${Date.now()}` : "/api/re/regions.json";
+      const rIdx = await fetch(url);
+      if (!rIdx.ok) throw new Error(`HTTP ${rIdx.status}`);
+      const payload = await rIdx.json();
+      const list = Array.isArray(payload) ? payload : (payload.items || []);
+      state.releaseTag = (!Array.isArray(payload) && payload.release_tag) || "";
+      state.runId = (!Array.isArray(payload) && payload.run_id != null) ? Number(payload.run_id) : null;
+      state.searchEntriesFromApi = (!Array.isArray(payload) && payload.search_entries) || [];
+      state.regionsList = list;
+      state.regionsByCode = {};
+      list.forEach((r) => { state.regionsByCode[r.kb_code] = r; });
+      state.regionsReady = true;
+      state.regionsError = false;
+      return true;
+    } catch (_) {
+      state.regionsReady = false;
+      state.regionsError = true;
+      return false;
+    }
+  }
+
+  async function loadRegionDetail(kbCode, signal, _retried) {
+    if (!_retried && state.detailCache[kbCode]) return state.detailCache[kbCode];
     const isStatic = document.body.getAttribute("data-static-build") === "1";
     const regMeta = state.regionsByCode[kbCode];
     let detail = null;
@@ -479,7 +844,21 @@
       }
       detail = state.shardCache[bkt] ? state.shardCache[bkt][kbCode] : null;
     }
-    if (detail) state.detailCache[kbCode] = detail;
+    // R2-P1-05: 색인과 상세 응답 간 release_tag / run_id 세대 교차검증 (불일치 시 1회 색인 재조회 후 불일치면 오류 차단!)
+    if (detail) {
+      const tagMismatch = Boolean(state.releaseTag && detail.release_tag && String(detail.release_tag) !== String(state.releaseTag));
+      const runMismatch = state.runId != null && detail.run_id != null && Number(detail.run_id) !== Number(state.runId);
+      if (tagMismatch || runMismatch) {
+        if (!_retried) {
+          state.shardCache = {};
+          state.detailCache = {};
+          await loadRegionsIndex(true);
+          return loadRegionDetail(kbCode, signal, true);
+        }
+        throw new Error("RELEASE_MISMATCH");
+      }
+      state.detailCache[kbCode] = detail;
+    }
     return detail;
   }
 
@@ -498,18 +877,8 @@
     return state.seoulDongs;
   }
 
-  function budgetVerdict(priceEok) {
-    const bud = state.budgetEok;
-    const p = Number(priceEok || 0);
-    if (bud === null || !Number.isFinite(bud)) {
-      return { cls: "re-budget-over", txt: "예산 입력 필요" };
-    }
-    if (bud <= 0) {
-      return { cls: "re-budget-over", txt: "예산 0억 (추가 자금 필요)" };
-    }
-    if (p <= bud) return { cls: "re-budget-ok", txt: `✅ 예산(${bud.toFixed(1)}억) 내 참고가` };
-    if (p <= bud * 1.12) return { cls: "re-budget-stretch", txt: `⚠️ 예산 +${(p - bud).toFixed(1)}억 검토` };
-    return { cls: "re-budget-over", txt: `📌 예산 초과 (+${(p - bud).toFixed(1)}억)` };
+  function budgetVerdict(priceEok, regStatus) {
+    return evalBudget(priceEok, regStatus);
   }
 
   function render52wTrendSvg(detail) {
@@ -665,70 +1034,154 @@
       );
     }
 
-    // 3. Apartment Complex Pins with Collision-Free Label Placement (Browser QA #1 + P2-03!)
+    // 3. Apartment Complex Pins with R2-P2-04 Min-Distance Repulsion (0겹침!) + Collision-Free Callouts!
     const placedLbls = [];
     // Draw inactive pins first, active pins on top
     const ordered = allComplexes
-      .map((item, idx) => ({ ...item, idx }))
-      .sort((a, b) => {
-        const aAct = !activeDongName || a.dongName === activeDongName ? 1 : 0;
-        const bAct = !activeDongName || b.dongName === activeDongName ? 1 : 0;
-        return aAct - bAct;
-      });
+      .map((item, idx) => {
+        const pt = proj(item.cx.lon, item.cx.lat);
+        const origX = Math.max(14, Math.min(W - 14, pt[0]));
+        const origY = Math.max(16, Math.min(H - 14, pt[1]));
+        const isActiveDong = !activeDongName || item.dongName === activeDongName;
+        const isSelectedCx = Boolean(state.selectedComplexName && state.selectedComplexName === item.cx.name);
+        return { ...item, idx, origX, origY, px: origX, py: origY, isActiveDong, isSelectedCx };
+      })
+      .sort((a, b) => (a.isActiveDong ? 1 : 0) - (b.isActiveDong ? 1 : 0));
+
+    // R2-P2-04: 근접 핀(13.5 SVG 단위 미만) 반복 반발 분산 → 반경 겹침 0쌍 보장!
+    const activePins = ordered.filter((it) => it.isActiveDong);
+    const MIN_PIN_DIST = 13.8;
+    for (let iter = 0; iter < 28; iter++) {
+      let movedAny = false;
+      for (let i = 0; i < activePins.length; i++) {
+        for (let j = i + 1; j < activePins.length; j++) {
+          const a = activePins[i];
+          const b = activePins[j];
+          const dx = b.px - a.px;
+          const dy = b.py - a.py;
+          const dist = Math.hypot(dx, dy);
+          if (dist < MIN_PIN_DIST) {
+            const ang = dist > 0.05 ? Math.atan2(dy, dx) : ((a.idx + 1) * 2.39996);
+            const push = (MIN_PIN_DIST - dist) / 2 + 0.25;
+            const ox = Math.cos(ang) * push;
+            const oy = Math.sin(ang) * push;
+            a.px = Math.max(14, Math.min(W - 14, a.px - ox));
+            a.py = Math.max(16, Math.min(H - 14, a.py - oy));
+            b.px = Math.max(14, Math.min(W - 14, b.px + ox));
+            b.py = Math.max(16, Math.min(H - 14, b.py + oy));
+            movedAny = true;
+          }
+        }
+      }
+      if (!movedAny) break;
+    }
+
+    // Pre-register every visible pin circle so NO complex label ever overlaps a numbered pin!
+    ordered.forEach((item) => {
+      if (item.isActiveDong) {
+        const r = item.isSelectedCx ? 10 : 8;
+        placedLbls.push({ x: item.px - r, y: item.py - r, w: r * 2, h: r * 2 });
+      }
+    });
+
+    const gAnchors = svgEl("g");
+    const gPins = svgEl("g");
+    const gCallouts = svgEl("g");
 
     ordered.forEach((item) => {
       const cx = item.cx;
-      const pt = proj(cx.lon, cx.lat);
-      const px = Math.max(14, Math.min(W - 14, pt[0]));
-      const py = Math.max(16, Math.min(H - 14, pt[1]));
-      const isActiveDong = !activeDongName || item.dongName === activeDongName;
-      const isSelectedCx = state.selectedComplexName && state.selectedComplexName === cx.name;
+      const { origX, origY, px, py, isActiveDong, isSelectedCx } = item;
+      if (isActiveDong && Math.hypot(px - origX, py - origY) > 3.5) {
+        gAnchors.appendChild(
+          svgEl("line", {
+            x1: origX.toFixed(1),
+            y1: origY.toFixed(1),
+            x2: px.toFixed(1),
+            y2: py.toFixed(1),
+            stroke: "rgba(22, 101, 73, .45)",
+            "stroke-width": "1",
+            "stroke-dasharray": "2 1.5",
+            "pointer-events": "none",
+          })
+        );
+        gAnchors.appendChild(
+          svgEl("circle", {
+            cx: origX.toFixed(1),
+            cy: origY.toFixed(1),
+            r: "1.8",
+            fill: "#166549",
+            opacity: "0.75",
+            "pointer-events": "none",
+          })
+        );
+      }
       const g = svgEl("g", {
-        style: `cursor:pointer;opacity:${isActiveDong ? 1 : 0.28}`,
+        style: `cursor:pointer;opacity:${isActiveDong ? 1 : 0.24}`,
         transform: `translate(${px.toFixed(1)},${py.toFixed(1)})`,
         tabindex: "0",
         role: "button",
         "aria-label": `${cx.name} (${item.dongName}, 참고 ${cx.sale_eok}억)`,
       });
       const fillCol = isSelectedCx ? "#DC2626" : isActiveDong ? "#166549" : "#64748B";
-      g.appendChild(svgEl("circle", { r: isSelectedCx ? "8" : "6", fill: fillCol, stroke: "#fff", "stroke-width": "2" }));
+      g.appendChild(svgEl("circle", { r: isSelectedCx ? "8" : "6.2", fill: fillCol, stroke: "#fff", "stroke-width": "2" }));
       g.appendChild(svgEl("text", { y: "3", "text-anchor": "middle", fill: "#fff", "font-size": "8", "font-weight": "700" }, String(item.idx + 1)));
 
-      // Show text label ONLY when active AND (specific dong selected OR flagship complex OR selected) with collision check!
       const wantLabel = isSelectedCx || (activeDongName ? isActiveDong : item.isFlagship);
       if (wantLabel) {
         const shortName = cx.name.length > 9 ? cx.name.slice(0, 9) + "…" : cx.name;
         const lbl = `${shortName} ${Number(cx.sale_eok).toFixed(1)}억`;
-        const estW = lbl.length * 6.5 + 8;
+        const estW = lbl.length * 6.4 + 10;
         const candidates = [
-          { dx: 0, dy: -13 },
-          { dx: 0, dy: 19 },
-          { dx: 44, dy: -4 },
-          { dx: -44, dy: -4 },
-          { dx: 0, dy: -26 },
-          { dx: 0, dy: 31 },
+          { dx: 0, dy: -16 },
+          { dx: 0, dy: 21 },
+          { dx: estW / 2 + 12, dy: 3 },
+          { dx: -(estW / 2 + 12), dy: 3 },
+          { dx: estW / 2 + 12, dy: -16 },
+          { dx: -(estW / 2 + 12), dy: -16 },
+          { dx: estW / 2 + 12, dy: 20 },
+          { dx: -(estW / 2 + 12), dy: 20 },
+          { dx: 0, dy: -31 },
+          { dx: 0, dy: 35 },
+          { dx: estW / 2 + 26, dy: -28 },
+          { dx: -(estW / 2 + 26), dy: 28 },
         ];
         let chosen = null;
         for (let ci = 0; ci < candidates.length; ci++) {
           const cand = candidates[ci];
           const lx = Math.max(estW / 2 + 4, Math.min(W - estW / 2 - 4, px + cand.dx));
-          const ly = Math.max(12, Math.min(H - 6, py + cand.dy));
+          const ly = Math.max(13, Math.min(H - 6, py + cand.dy));
           const box = { x: lx - estW / 2, y: ly - 10, w: estW, h: 13 };
           if (!placedLbls.some((b) => rectsOverlap(b, box))) {
-            chosen = { dx: lx - px, dy: ly - py, box };
+            chosen = { lx, ly, box };
             break;
           }
         }
         if (chosen || isSelectedCx) {
-          const cPos = chosen || { dx: 0, dy: -13, box: { x: px - 30, y: py - 23, w: 60, h: 13 } };
+          const cPos = chosen || { lx: Math.max(estW / 2 + 4, Math.min(W - estW / 2 - 4, px)), ly: Math.max(13, py - 16), box: { x: px - estW / 2, y: py - 26, w: estW, h: 13 } };
           placedLbls.push(cPos.box);
-          g.appendChild(
+          const dist = Math.hypot(cPos.lx - px, cPos.ly - 3 - py);
+          if (dist > 19) {
+            gCallouts.appendChild(
+              svgEl("line", {
+                x1: px.toFixed(1),
+                y1: py.toFixed(1),
+                x2: cPos.lx.toFixed(1),
+                y2: (cPos.ly - 3).toFixed(1),
+                stroke: isSelectedCx ? "#DC2626" : "rgba(74, 63, 58, .38)",
+                "stroke-width": "1",
+                "stroke-dasharray": "2 2",
+                "pointer-events": "none",
+              })
+            );
+          }
+          gCallouts.appendChild(
             svgEl("text", {
-              x: cPos.dx.toFixed(1),
-              y: cPos.dy.toFixed(1),
+              x: cPos.lx.toFixed(1),
+              y: cPos.ly.toFixed(1),
               "text-anchor": "middle",
               class: "re-station-label",
               "font-size": "9.5",
+              "pointer-events": "none",
             }, lbl)
           );
         }
@@ -741,8 +1194,12 @@
       };
       g.addEventListener("click", onPickCx);
       g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickCx(ev); } });
-      gInner.appendChild(g);
+      gPins.appendChild(g);
     });
+
+    gInner.appendChild(gAnchors);
+    gInner.appendChild(gPins);
+    gInner.appendChild(gCallouts);
 
     svg.appendChild(gInner);
     container.appendChild(svg);
@@ -772,7 +1229,7 @@
           <div class="re-complex-grid">
       `;
       (d.complexes || []).forEach((cx) => {
-        const verd = budgetVerdict(cx.sale_eok);
+        const verd = budgetVerdict(cx.sale_eok, detail.reg_status);
         const isHi = highlightComplexName && cx.name === highlightComplexName;
         const naverQ = encodeURIComponent(`${detail.name} ${cx.name} 아파트 시세 실거래`);
         const yrBadge = cx.pre_completion ? `${esc(cx.year)}년 입주예정` : `${esc(cx.year)}년 준공`;
@@ -815,6 +1272,8 @@
       };
       card.addEventListener("click", onSelectCard);
       card.addEventListener("keydown", (ev) => {
+        // R2-P2-04: 외부 링크(<a>) 포커스 상태의 Enter/Space는 브라우저 기본 링크 탐색을 유지!
+        if (ev.target && ev.target.closest("[data-ext-link]")) return;
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
           onSelectCard(ev);
@@ -913,17 +1372,24 @@
     }
 
     const seoulPolys = seoulDongsMap ? seoulDongsMap[kbCode] || null : null;
-    const verd = budgetVerdict(detail.sale_eok);
-    const wowCls = detail.wow_sale_pct > 0 ? "up" : detail.wow_sale_pct < 0 ? "down" : "muted";
-    const jWowCls = detail.wow_jeonse_pct > 0 ? "up" : detail.wow_jeonse_pct < 0 ? "down" : "muted";
+    const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
+    const wowVal = detail.wow_sale_pct;
+    const jWowVal = detail.wow_jeonse_pct;
+    const wowCls = wowVal == null ? "muted" : wowVal > 0 ? "up" : wowVal < 0 ? "down" : "muted";
+    const jWowCls = jWowVal == null ? "muted" : jWowVal > 0 ? "up" : jWowVal < 0 ? "down" : "muted";
+    const wowTxt = wowVal == null ? "—" : `${wowVal > 0 ? "+" : ""}${Number(wowVal).toFixed(2)}%`;
+    const jWowTxt = jWowVal == null ? "—" : `${jWowVal > 0 ? "+" : ""}${Number(jWowVal).toFixed(2)}%`;
     const regBadgeCls = detail.reg_status === "non_regulated" ? "re-badge-live" : "re-badge-inbox";
     const regShort = detail.reg_status === "regulated" ? "규제지역(LTV 40%)" : detail.reg_status === "partial" ? "일부 규제(동탄구)" : "비규제(LTV 70%)";
 
-    // P1-09: 예산 내 등록 단지 개수 계산
+    // R2-P0-01 + R2-P1-01: 단일 판정 함수(evalBudget)로 지역 규제 반영 단지 수 계산 (미설정·부분규제 구분!)
     const allCxs = (detail.dongs || []).flatMap((d) => d.complexes || []);
-    const fitCount = (state.budgetEok !== null && state.budgetEok > 0)
-      ? allCxs.filter((c) => Number(c.sale_eok) <= state.budgetEok).length
-      : 0;
+    const fitCount = allCxs.filter((c) => evalBudget(c.sale_eok, detail.reg_status).fits).length;
+    const fitSummaryHtml = verd.tier === "unset"
+      ? "예산 미설정 · 홈 시뮬레이터에서 조건 입력 시 판정"
+      : verd.tier === "verify"
+        ? "일부규제(동탄구 40% · 비동탄 70%) 주소 확인 필요"
+        : `예산 내 대표 단지: <strong>${fitCount}/${allCxs.length}곳</strong>`;
 
     head.innerHTML = `
       <div>
@@ -969,12 +1435,12 @@
         <div class="re-kpi">
           <div class="re-kpi-label">84㎡ 지역 추정 참고가 (${esc(detail.price_ref_date || "2026-12")})</div>
           <div class="re-kpi-val">${Number(detail.sale_eok).toFixed(2)}억</div>
-          <div class="re-kpi-sub">평당 약 ${Number(detail.pyeong_man).toLocaleString()}만 · <span class="${wowCls}">KB 주간 ${detail.wow_sale_pct > 0 ? "+" : ""}${Number(detail.wow_sale_pct).toFixed(2)}%</span></div>
+          <div class="re-kpi-sub">평당 약 ${Number(detail.pyeong_man).toLocaleString()}만 · <span class="${wowCls}">KB 주간 ${esc(wowTxt)}</span></div>
         </div>
         <div class="re-kpi">
           <div class="re-kpi-label">전세 참고 · 비율 · 갭</div>
           <div class="re-kpi-val">${Number(detail.jeonse_eok).toFixed(2)}억 <span style="font-size:.88rem;font-weight:650;">(${Number(detail.jeonse_ratio).toFixed(1)}%)</span></div>
-          <div class="re-kpi-sub">갭 ${Number(detail.gap_eok).toFixed(1)}억 · <span class="${jWowCls}">KB 전세 ${detail.wow_jeonse_pct > 0 ? "+" : ""}${Number(detail.wow_jeonse_pct).toFixed(2)}%</span></div>
+          <div class="re-kpi-sub">갭 ${Number(detail.gap_eok).toFixed(1)}억 · <span class="${jWowCls}">KB 전세 ${esc(jWowTxt)}</span></div>
         </div>
         <div class="re-kpi">
           <div class="re-kpi-label">KB 실측 1년 · 2년 고점 대비</div>
@@ -985,7 +1451,7 @@
           <div class="re-kpi-label">업무지구 출퇴근 · 내 예산 매칭</div>
           <div class="re-kpi-sub" style="margin-top:0;margin-bottom:5px;">강남 ${esc(detail.commute_gbd)}분 · 광화문 ${esc(detail.commute_cbd)}분 · 여의도 ${esc(detail.commute_ybd)}분</div>
           <span class="re-budget-pill ${verd.cls}">${esc(verd.txt)}</span>
-          <div class="muted" style="font-size:11px;margin-top:4px;">예산 내 대표 단지: <strong>${fitCount}/${allCxs.length}곳</strong></div>
+          <div class="muted" style="font-size:11px;margin-top:4px;">${fitSummaryHtml}</div>
         </div>
       </div>
 
@@ -997,7 +1463,7 @@
 
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-          <strong style="font-size:.96rem;">🗺️ 대표 동·생활권 지도 &amp; 큐레이션 단지 (${allCxs.length}개)</strong>
+          <strong style="font-size:.96rem;">🗺️ 동별 확장 지도 &amp; 주요 아파트 단지 (${allCxs.length}개)</strong>
           <span class="muted" style="font-size:11.5px;">동·핀·카드 상호 연동</span>
         </div>
         <div class="re-dong-minimap-box" id="re-drawer-minimap"></div>
@@ -1036,6 +1502,8 @@
   }
 
   function closeRegionDrawer() {
+    // R2-P2-05: 닫는 즉시 요청 순번 증가 → 지연된 Promise.all 응답이 닫힌 뒤 이벤트를 발송하지 못하게 원천 차단!
+    state.drawerReqSeq += 1;
     if (state.drawerAbort) {
       try { state.drawerAbort.abort(); } catch (_) {}
       state.drawerAbort = null;
@@ -1059,12 +1527,22 @@
 
   window.openReRegionDrawer = openRegionDrawer;
   window.closeReRegionDrawer = closeRegionDrawer;
-  window.updateReMapBudget = function (budgetEok, switchToBudgetMode) {
-    // P0-05: 0원 및 null 정확 보존!
-    if (budgetEok === null || budgetEok === undefined || !Number.isFinite(Number(budgetEok))) {
+  window.updateReMapBudget = function (budgetOrBundle, switchToBudgetMode) {
+    // R2-P0-01 + R2-P1-01: 지역별 예산 번들 및 0원·null 정확 보존!
+    if (budgetOrBundle && typeof budgetOrBundle === "object") {
+      if (budgetOrBundle.valid && budgetOrBundle.primary) {
+        state.budgetBundle = budgetOrBundle;
+        state.budgetEok = Math.max(0, Number(budgetOrBundle.primary.maxBudgetEok));
+      } else {
+        state.budgetBundle = null;
+        state.budgetEok = null;
+      }
+    } else if (budgetOrBundle === null || budgetOrBundle === undefined || !Number.isFinite(Number(budgetOrBundle))) {
+      state.budgetBundle = null;
       state.budgetEok = null;
     } else {
-      state.budgetEok = Math.max(0, Number(budgetEok));
+      state.budgetBundle = null;
+      state.budgetEok = Math.max(0, Number(budgetOrBundle));
     }
     if (switchToBudgetMode) {
       state.colorMode = "budget";
@@ -1077,24 +1555,48 @@
     repaintChoropleth();
   };
 
+  function buildStationAliases(rawName, disp) {
+    const out = new Set([rawName, disp]);
+    const parenIdx = rawName.indexOf("(");
+    if (parenIdx >= 0) {
+      const base = rawName.slice(0, parenIdx).trim();
+      if (base) {
+        out.add(base);
+        out.add(base.endsWith("역") ? base : `${base}역`);
+      }
+      const m = rawName.match(/\(([^)]+)\)/);
+      if (m && m[1]) {
+        const inner = m[1].replace(/^구\s*/, "").trim();
+        if (inner) {
+          out.add(inner);
+          out.add(inner.endsWith("역") ? inner : `${inner}역`);
+        }
+      }
+    } else if (!rawName.endsWith("역")) {
+      out.add(`${rawName}역`);
+    }
+    return Array.from(out);
+  }
+
   function buildSearchEntries() {
     const entries = [];
     // 1. 67개 구·시
     (state.regionsList || []).forEach((r) => {
+      const wTxt = r.wow_sale_pct == null ? "—" : `${r.wow_sale_pct > 0 ? "+" : ""}${Number(r.wow_sale_pct).toFixed(2)}%`;
       entries.push({
         kind: r.sido === "서울" ? "서울 구" : "경기 시·구",
         label: r.name,
-        sub: `추정 ${Number(r.sale_eok).toFixed(1)}억 · 주간 ${r.wow_sale_pct > 0 ? "+" : ""}${Number(r.wow_sale_pct).toFixed(2)}%`,
+        sub: `추정 ${Number(r.sale_eok).toFixed(1)}억 · 주간 ${wTxt}`,
         kb: r.kb_code,
         dong: null,
         complex: null,
       });
     });
-    // 2. P1-05: 117개 전체 동 + 211개 전체 아파트 단지 (regions.json search_entries 사용!)
+    // 2. P1-05: 117개 전체 동 + 212개 전체 아파트 단지 (regions.json search_entries 사용!)
     (state.searchEntriesFromApi || []).forEach((e) => {
       entries.push(e);
     });
-    // 3. 14개 지하철·GTX 노선 역 ('서울역역' 중복 제거!)
+    // 3. 14개 지하철·GTX 노선 역 ('서울역역' 중복 제거 + R2-P1-08 괄호형 역명 불암산역·당고개역·중앙역·성남역 정규화!)
     if (state.geo && state.geo.subway_lines) {
       const seenSt = new Set();
       state.geo.subway_lines.forEach((line) => {
@@ -1107,6 +1609,7 @@
           entries.push({
             kind: line.name,
             label: disp,
+            aliases: buildStationAliases(rawName, disp),
             sub: "지하철·GTX 위치로 이동",
             lon: st[1],
             lat: st[2],
@@ -1143,11 +1646,31 @@
     state.proj = makeProjector(state.geo.meta.bounds_all);
     const proj = state.proj;
 
+    if (!state.activeHighways || state.activeHighways.size === 0) {
+      state.activeHighways = new Set((state.geo.highways || []).map((h) => h.id));
+    }
+
+    const defs = svgEl("defs");
+    landClipPath = svgEl("clipPath", { id: "re-land-clip" });
+    defs.appendChild(landClipPath);
+    svg.appendChild(defs);
+
     gViewport = svgEl("g", { id: "re-viewport" });
+    gWash = svgEl("g", { id: "re-g-wash" });
     gRegions = svgEl("g", { id: "re-g-regions" });
-    gRivers = svgEl("g", { id: "re-g-rivers" });
-    gHighways = svgEl("g", { id: "re-g-highways" });
+    gRegulation = svgEl("g", { id: "re-g-regulation" });
+    gRivers = svgEl("g", { id: "re-g-rivers", "clip-path": "url(#re-land-clip)" });
+    gRiverHalos = svgEl("g");
+    gRiverCores = svgEl("g");
+    gRiverLabels = svgEl("g");
+    gHighways = svgEl("g", { id: "re-g-highways", "clip-path": "url(#re-land-clip)" });
+    gHwCasings = svgEl("g");
+    gHwCores = svgEl("g");
+    gHwLabels = svgEl("g");
     gSubway = svgEl("g", { id: "re-g-subway" });
+    gSubCasings = svgEl("g");
+    gSubCores = svgEl("g");
+    gSubMarks = svgEl("g");
     gBridges = svgEl("g", { id: "re-g-bridges" });
     gLandmarks = svgEl("g", { id: "re-g-landmarks" });
     gLabels = svgEl("g", { id: "re-g-labels" });
@@ -1156,25 +1679,41 @@
     const tooltip = document.getElementById("re-map-tooltip");
     const stage = document.getElementById("re-map-stage");
 
+    // nihonchizu 영감 워시(외곽 후광 + 스티커 흰 테두리 + 그림자) — 내부 경계선 오염 없이 외곽만 부드럽게 감쌈!
+    ["경기", "서울"].forEach((sido) => {
+      const subset = sortedRegions.filter((r) => r.sido === sido);
+      const unionD = subset.map((r) => polyToD(r.polys, proj)).join(" ");
+      if (!unionD) return;
+      const wg = svgEl("g", { "data-wash-sido": sido });
+      wg.appendChild(svgEl("path", { d: unionD, class: "re-land-aura" }));
+      wg.appendChild(svgEl("path", { d: unionD, class: "re-land-shadow", transform: "translate(0, 3.2)" }));
+      wg.appendChild(svgEl("path", { d: unionD, class: "re-land-sticker" }));
+      gWash.appendChild(wg);
+    });
+
     sortedRegions.forEach((r) => {
       const regData = state.regionsByCode[r.kb_code];
+      const dStr = polyToD(r.polys, proj);
       const p = svgEl("path", {
-        d: polyToD(r.polys, proj),
+        d: dStr,
         class: "re-region-path",
         fill: colorForRegion(regData),
         "data-kb": r.kb_code,
+        "data-sido": r.sido,
         tabindex: "0",
         role: "button",
         "aria-label": `${r.name} 상세 보기`,
       });
       p.addEventListener("mouseenter", () => {
         if (!tooltip || !regData) return;
-        const w = Number(regData.wow_sale_pct || 0);
+        const hasW = regData.wow_sale_pct != null && Number.isFinite(Number(regData.wow_sale_pct));
+        const w = hasW ? Number(regData.wow_sale_pct) : null;
+        const wTxt = hasW ? `${w > 0 ? "+" : ""}${w.toFixed(2)}%` : "—";
         const rTag = regData.reg_status === "regulated" ? "규제" : regData.reg_status === "partial" ? "일부규제" : "비규제";
         tooltip.innerHTML = `
           <div style="font-weight:760;margin-bottom:3px;">${esc(regData.name)} <span class="muted" style="font-weight:500;">(${esc(regData.zone)} · ${esc(rTag)})</span></div>
           <div>추정 <strong>${Number(regData.sale_eok).toFixed(1)}억</strong> · 전세 <strong>${Number(regData.jeonse_eok).toFixed(1)}억</strong> (${Number(regData.jeonse_ratio).toFixed(0)}%)</div>
-          <div>KB 주간 <strong class="${w > 0 ? "up" : w < 0 ? "down" : ""}">${w > 0 ? "+" : ""}${w.toFixed(2)}%</strong> · 대표 동 ${esc(regData.dong_count)} · 단지 ${esc(regData.complex_count)}</div>
+          <div>KB 주간 <strong class="${hasW ? (w > 0 ? "up" : w < 0 ? "down" : "") : "muted"}">${esc(wTxt)}</strong> · 대표 동 ${esc(regData.dong_count)} · 단지 ${esc(regData.complex_count)}</div>
           <div class="muted" style="font-size:11px;margin-top:3px;">클릭 시 동별·대표 아파트 단지 확장 ↗</div>
         `;
         tooltip.hidden = false;
@@ -1182,10 +1721,10 @@
       p.addEventListener("mousemove", (ev) => {
         if (!tooltip || !stage || tooltip.hidden) return;
         const rect = stage.getBoundingClientRect();
-        let lx = ev.clientX - rect.left + 14;
-        let ly = ev.clientY - rect.top + 14;
-        if (lx + 225 > rect.width) lx = Math.max(8, ev.clientX - rect.left - 230);
-        if (ly + 105 > rect.height) ly = Math.max(8, ev.clientY - rect.top - 110);
+        let lx = ev.clientX - rect.left + 20;
+        let ly = ev.clientY - rect.top + 18;
+        if (lx + 235 > rect.width) lx = Math.max(8, ev.clientX - rect.left - 240);
+        if (ly + 112 > rect.height) ly = Math.max(8, ev.clientY - rect.top - 118);
         tooltip.style.left = lx + "px";
         tooltip.style.top = ly + "px";
       });
@@ -1203,6 +1742,17 @@
       });
       gRegions.appendChild(p);
 
+      // 규제지역 경계 오버레이 (ON 시 투기과열·조정대상 39+1곳 점선 강조)
+      if (regData && (regData.reg_status === "regulated" || regData.reg_status === "partial")) {
+        gRegulation.appendChild(
+          svgEl("path", {
+            d: dStr,
+            class: "re-reg-outline" + (regData.reg_status === "partial" ? " re-reg-outline--partial" : ""),
+            "data-sido": r.sido,
+          })
+        );
+      }
+
       const cPt = proj(r.centroid[0], r.centroid[1]);
       const lg = svgEl("g", {
         "data-kb": r.kb_code,
@@ -1215,66 +1765,86 @@
       gLabels.appendChild(lg);
     });
 
+    // 2패스 무이음 수계(한강·지천): 모든 흰 둑 케이싱 먼저 → 모든 푸른 수면 위에 그려 합류점 끊김 0!
     (state.geo.rivers || []).forEach((rv) => {
-      const d = lineToD(rv.coords, proj);
-      gRivers.appendChild(svgEl("path", { d, class: "re-river-halo", "stroke-width": String(rv.width * 1.9) }));
-      gRivers.appendChild(svgEl("path", { d, class: "re-river-core", "stroke-width": String(rv.width) }));
+      const d = smoothLineToD(rv.coords, proj);
+      const kind = rv.kind || "tributary";
+      gRiverHalos.appendChild(svgEl("path", { d, class: "re-river-halo", "data-river-kind": kind }));
+      gRiverCores.appendChild(svgEl("path", { d, class: "re-river-core", "data-river-kind": kind }));
     });
+    const hanPt = proj(126.970, 37.513);
+    gRiverLabels.appendChild(svgEl("text", { x: hanPt[0].toFixed(1), y: hanPt[1].toFixed(1), class: "re-river-name" }, "한 강"));
+    gRivers.appendChild(gRiverHalos);
+    gRivers.appendChild(gRiverCores);
 
+    // 2패스 무이음 고속도로(모든 케이싱 먼저 → 모든 컬러 노선 위 → 충돌 회피 라벨 위!)
     (state.geo.highways || []).forEach((hw) => {
-      const d = lineToD(hw.coords, proj);
-      gHighways.appendChild(svgEl("path", { d, class: "re-hw-line", stroke: hw.color, "stroke-width": "2" }));
+      const d = smoothLineToD(hw.coords, proj);
+      gHwCasings.appendChild(svgEl("path", { d, class: "re-hw-casing", "data-hw-id": hw.id, "stroke-width": "4.2" }));
+      gHwCores.appendChild(svgEl("path", { d, class: "re-hw-line", "data-hw-id": hw.id, stroke: hw.color, "stroke-width": "2.0" }));
       const mid = hw.coords[Math.floor(hw.coords.length / 2)];
       if (mid) {
         const pt = proj(mid[0], mid[1]);
-        gHighways.appendChild(
+        gHwLabels.appendChild(
           svgEl("text", {
             x: pt[0].toFixed(1),
-            y: (pt[1] - 3).toFixed(1),
+            y: pt[1].toFixed(1),
+            "data-hw-id": hw.id,
             fill: hw.color,
-            "font-weight": "700",
+            "font-weight": "720",
             "text-anchor": "middle",
             "paint-order": "stroke",
-            stroke: "#fff",
+            stroke: "#FFFDF9",
             "stroke-width": "2.5",
             "pointer-events": "none",
           }, hw.short)
         );
       }
     });
+    gHighways.appendChild(gHwCasings);
+    gHighways.appendChild(gHwCores);
+    gHighways.appendChild(gHwLabels);
 
     const MAJOR_STATIONS = new Set([
       "강남", "잠실", "여의도", "광화문", "서울역", "용산", "홍대입구", "왕십리", "신도림", "고속터미널",
       "삼성", "판교", "정자", "광교중앙", "동탄", "수원", "창동", "노원", "연신내", "킨텍스", "운정중앙",
       "미사", "구리", "다산", "별내", "철산", "부천시청", "정부과천청사", "인덕원", "평촌", "마곡나루", "김포공항",
     ]);
+    // 2패스 무이음 지하철·GTX (케이싱 → 노선 → 역 점·충돌회피 라벨)
     (state.geo.subway_lines || []).forEach((line) => {
-      const lg = svgEl("g", { "data-line-id": line.id });
       const coords = (line.stations || []).map((s) => [s[1], s[2]]);
-      lg.appendChild(svgEl("path", { d: lineToD(coords, proj), class: "re-sub-line", stroke: line.color, "stroke-width": "2.2" }));
+      const d = lineToD(coords, proj);
+      gSubCasings.appendChild(svgEl("path", { d, class: "re-sub-casing", "data-line-id": line.id, "stroke-width": "4.6" }));
+      gSubCores.appendChild(svgEl("path", { d, class: "re-sub-line", "data-line-id": line.id, stroke: line.color, "stroke-width": "2.4" }));
+      const mg = svgEl("g", { "data-line-id": line.id });
       (line.stations || []).forEach((st) => {
         const pt = proj(st[1], st[2]);
         const dot = svgEl("circle", { cx: pt[0].toFixed(1), cy: pt[1].toFixed(1), r: "2.8", class: "re-station-dot", stroke: line.color });
         const disp = String(st[0]).endsWith("역") ? st[0] : `${st[0]}역`;
         dot.appendChild(svgEl("title", null, `${line.name} ${disp}`));
-        lg.appendChild(dot);
-        lg.appendChild(
+        mg.appendChild(dot);
+        mg.appendChild(
           svgEl("text", {
             x: (pt[0] + 3.5).toFixed(1),
             y: (pt[1] - 2.5).toFixed(1),
+            "data-sx": pt[0].toFixed(1),
+            "data-sy": pt[1].toFixed(1),
             class: "re-station-label",
             "data-major": MAJOR_STATIONS.has(st[0]) ? "1" : "0",
           }, st[0])
         );
       });
-      gSubway.appendChild(lg);
+      gSubMarks.appendChild(mg);
     });
+    gSubway.appendChild(gSubCasings);
+    gSubway.appendChild(gSubCores);
+    gSubway.appendChild(gSubMarks);
 
     (state.geo.bridges || []).forEach((br) => {
       const pt = proj(br.lon, br.lat);
       const bg = svgEl("g", { "data-tier": String(br.tier || 2), "data-bx": pt[0].toFixed(1), "data-by": pt[1].toFixed(1) });
-      bg.appendChild(svgEl("circle", { cx: pt[0].toFixed(1), cy: pt[1].toFixed(1), r: "1.8", fill: "#1D4ED8", stroke: "#fff", "stroke-width": "0.8" }));
-      bg.appendChild(svgEl("text", { x: pt[0].toFixed(1), y: (pt[1] - 3.5).toFixed(1), class: "re-bridge-tag" }, br.name));
+      bg.appendChild(svgEl("circle", { cx: pt[0].toFixed(1), cy: pt[1].toFixed(1), r: "2.0", fill: "#1D4ED8", stroke: "#FFFDF9", "stroke-width": "1.1" }));
+      bg.appendChild(svgEl("text", { x: pt[0].toFixed(1), y: (pt[1] - 4).toFixed(1), class: "re-bridge-tag" }, br.name));
       gBridges.appendChild(bg);
     });
 
@@ -1290,9 +1860,9 @@
         "aria-label": `${lm.name} 지역 보기`,
       });
       const col = lm.kind === "job" ? "#B45309" : "#0F766E";
-      lg.appendChild(svgEl("circle", { r: "5.5", fill: col, stroke: "#FFFBEB", "stroke-width": "1.8" }));
+      lg.appendChild(svgEl("circle", { r: "5.8", fill: col, stroke: "#FFFDF9", "stroke-width": "2" }));
       lg.appendChild(svgEl("text", { y: "2.5", "text-anchor": "middle", fill: "#fff", "font-size": "6.5", "font-weight": "700" }, lm.kind === "job" ? "업" : "★"));
-      lg.appendChild(svgEl("text", { y: "-8", class: "re-lm-label" }, lm.name));
+      lg.appendChild(svgEl("text", { y: "-8.5", class: "re-lm-label" }, lm.name));
       lg.appendChild(svgEl("title", null, `${lm.name} — ${lm.desc}`));
       const onPickLm = (ev) => {
         if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -1303,22 +1873,28 @@
       gLandmarks.appendChild(lg);
     });
 
+    gViewport.appendChild(gWash);
     gViewport.appendChild(gRegions);
+    gViewport.appendChild(gRegulation);
     gViewport.appendChild(gRivers);
     gViewport.appendChild(gHighways);
     gViewport.appendChild(gSubway);
     gViewport.appendChild(gBridges);
     gViewport.appendChild(gLandmarks);
     gViewport.appendChild(gLabels);
+    gViewport.appendChild(gRiverLabels);
     svg.appendChild(gViewport);
 
-    fitBounds([126.68, 37.24, 127.32, 37.76], 0.94);
+    rebuildLandClip();
+    fitBounds([126.68, 37.24, 127.32, 37.76], 0.92);
     repaintChoropleth();
 
-    // P2-02: getScreenCTM().inverse() 기반 정밀 패닝/줌 + pointercancel 지원
-    let dragging = false, moved = false, startPt = [0, 0], stx = 0, sty = 0;
+    // P2-02 + R2-P2-03: getScreenCTM().inverse() 기반 정밀 패닝 + activePointerId 고정으로 멀티터치 튐 0!
+    let dragging = false, activePointerId = null, moved = false, startPt = [0, 0], stx = 0, sty = 0;
     svg.addEventListener("pointerdown", (ev) => {
       if (ev.button !== 0 && ev.pointerType === "mouse") return;
+      if (activePointerId !== null) return;
+      activePointerId = ev.pointerId;
       dragging = true;
       moved = false;
       startPt = svgPointFromClient(svg, ev.clientX, ev.clientY);
@@ -1327,7 +1903,7 @@
       svg.setAttribute("data-dragging", "0");
     });
     window.addEventListener("pointermove", (ev) => {
-      if (!dragging) return;
+      if (!dragging || ev.pointerId !== activePointerId) return;
       const curPt = svgPointFromClient(svg, ev.clientX, ev.clientY);
       const dx = curPt[0] - startPt[0];
       const dy = curPt[1] - startPt[1];
@@ -1339,7 +1915,10 @@
       state.ty = sty + dy;
       applyTransform();
     });
-    const endDrag = () => {
+    const endDrag = (ev) => {
+      if (activePointerId === null) return;
+      if (ev && ev.pointerId != null && ev.pointerId !== activePointerId) return;
+      activePointerId = null;
       dragging = false;
       if (moved) setTimeout(() => svg.setAttribute("data-dragging", "0"), 40);
     };
@@ -1371,26 +1950,116 @@
       });
     });
 
+    const PRESETS = {
+      capital: [126.68, 37.24, 127.32, 37.76],
+      all: state.geo ? state.geo.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
+      seoul: state.geo ? state.geo.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
+      south: [126.90, 37.16, 127.24, 37.55],
+      north: [126.72, 37.53, 127.20, 37.78],
+      west: [126.68, 37.36, 126.99, 37.65],
+    };
+
+    function setPresetActive(key) {
+      document.querySelectorAll("[data-re-preset]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-re-preset") === key);
+      });
+    }
+
+    // 서울·경기 영역 분리 스코프 전환 (nihonchizu 도쿄23구 분리 감성 + 프리셋 버튼 자동 동기화!)
+    document.querySelectorAll("[data-re-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sc = btn.getAttribute("data-re-scope") || "both";
+        state.layers.seoul = sc === "both" || sc === "seoul";
+        state.layers.gg = sc === "both" || sc === "gg";
+        rebuildLandClip();
+        syncScopeButtonsUi();
+        if (sc === "seoul") { setPresetActive("seoul"); fitBounds(PRESETS.seoul, 0.92); }
+        else if (sc === "gg") { setPresetActive("all"); fitBounds(PRESETS.all, 0.92); }
+        else { setPresetActive("capital"); fitBounds(PRESETS.capital, 0.92); }
+      });
+    });
+
+    // 우측 플로팅 레이어 개별 ON/OFF (서울/경기/한강/대교/고속도로/지하철/랜드마크/규제지역)
     document.querySelectorAll("[data-re-layer]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-re-layer");
         if (!key || !(key in state.layers)) return;
+        // 서울·경기 둘 다 끄면 빈 지도가 되므로 최소 1개 유지 (반대편 자동 ON)
+        if ((key === "seoul" || key === "gg") && state.layers[key]) {
+          const other = key === "seoul" ? "gg" : "seoul";
+          if (!state.layers[other]) state.layers[other] = true;
+        }
         state.layers[key] = !state.layers[key];
         btn.classList.toggle("active", state.layers[key]);
         btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
+        if (key === "seoul" || key === "gg") {
+          rebuildLandClip();
+          syncScopeButtonsUi();
+          if (state.layers.seoul && !state.layers.gg) { setPresetActive("seoul"); fitBounds(PRESETS.seoul, 0.92); }
+          else if (!state.layers.seoul && state.layers.gg) { setPresetActive("all"); fitBounds(PRESETS.all, 0.92); }
+        }
         if (key === "subway") {
           const sb = document.getElementById("re-subway-bar");
           if (sb) sb.hidden = !state.layers.subway;
           syncSubwayButtonsUi();
         }
+        if (key === "highways") {
+          const hb = document.getElementById("re-highway-bar");
+          if (hb) hb.hidden = !state.layers.highways;
+          syncHighwayButtonsUi();
+        }
         updateProgressiveDetails();
       });
     });
 
+    // 모바일 레이어 패널 토글
+    const layerToggleBtn = document.getElementById("re-layers-toggle");
+    const layerStack = document.getElementById("re-layers-stack");
+    if (layerToggleBtn && layerStack) {
+      layerToggleBtn.addEventListener("click", () => {
+        const open = layerStack.classList.toggle("is-open");
+        layerToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    // 고속도로 개별 노선 ON/OFF 바
+    const hwBar = document.getElementById("re-highway-bar");
+    if (hwBar && state.geo) {
+      hwBar.innerHTML =
+        '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
+        '<button type="button" class="re-line-chip active" data-hw-all="1">전체 끄기</button>' +
+        (state.geo.highways || [])
+          .map((h) => {
+            const act = state.activeHighways.has(h.id);
+            return `<button type="button" class="re-line-chip${act ? " active" : ""}" data-hw-chip="${esc(h.id)}"><span class="re-line-swatch" style="background:${esc(h.color)}"></span>${esc(h.short)}</button>`;
+          })
+          .join("");
+      hwBar.querySelectorAll("[data-hw-chip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hid = btn.getAttribute("data-hw-chip");
+          if (state.activeHighways.has(hid)) state.activeHighways.delete(hid);
+          else state.activeHighways.add(hid);
+          syncHighwayButtonsUi();
+          updateProgressiveDetails();
+        });
+      });
+      const allHwBtn = hwBar.querySelector("[data-hw-all]");
+      if (allHwBtn) {
+        allHwBtn.addEventListener("click", () => {
+          const allIds = (state.geo.highways || []).map((h) => h.id);
+          const turnOn = state.activeHighways.size < allIds.length;
+          state.activeHighways = new Set(turnOn ? allIds : []);
+          syncHighwayButtonsUi();
+          updateProgressiveDetails();
+        });
+      }
+      syncHighwayButtonsUi();
+    }
+
     const subBar = document.getElementById("re-subway-bar");
     if (subBar && state.geo) {
       subBar.innerHTML =
-        '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">노선 선택:</span>' +
+        '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">지하철·GTX 선택:</span>' +
         '<button type="button" class="re-line-chip active" data-sub-all="1">전체 켜기</button>' +
         (state.geo.subway_lines || [])
           .map((l) => {
@@ -1420,17 +2089,19 @@
       syncSubwayButtonsUi();
     }
 
-    const PRESETS = {
-      capital: [126.68, 37.24, 127.32, 37.76],
-      all: state.geo ? state.geo.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
-      seoul: state.geo ? state.geo.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
-      south: [126.90, 37.16, 127.24, 37.55],
-      north: [126.72, 37.53, 127.20, 37.78],
-      west: [126.68, 37.36, 126.99, 37.65],
-    };
     document.querySelectorAll("[data-re-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-re-preset");
+        document.querySelectorAll("[data-re-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (key === "seoul" && !state.layers.seoul) {
+          state.layers.seoul = true;
+          rebuildLandClip();
+          syncScopeButtonsUi();
+        } else if (key === "all" && !state.layers.gg) {
+          state.layers.gg = true;
+          rebuildLandClip();
+          syncScopeButtonsUi();
+        }
         if (PRESETS[key]) fitBounds(PRESETS[key], 0.92);
       });
     });
@@ -1439,7 +2110,7 @@
     const zOut = document.getElementById("re-zoom-out");
     const zHome = document.getElementById("re-zoom-home");
     function zoomBy(factor) {
-      const nk = Math.max(0.8, Math.min(9.5, state.k * factor));
+      const nk = Math.max(0.75, Math.min(9.5, state.k * factor));
       const cx = STAGE_W / 2, cy = STAGE_H / 2;
       state.tx = cx - ((cx - state.tx) / state.k) * nk;
       state.ty = cy - ((cy - state.ty) / state.k) * nk;
@@ -1448,12 +2119,19 @@
     }
     if (zIn) zIn.addEventListener("click", () => zoomBy(1.32));
     if (zOut) zOut.addEventListener("click", () => zoomBy(1 / 1.32));
-    if (zHome) zHome.addEventListener("click", () => fitBounds(PRESETS.capital, 0.94));
+    if (zHome) {
+      zHome.addEventListener("click", () => {
+        state.layers.seoul = true;
+        state.layers.gg = true;
+        rebuildLandClip();
+        syncScopeButtonsUi();
+        fitBounds(PRESETS.capital, 0.92);
+      });
+    }
 
     const searchInput = document.getElementById("re-map-search");
     const searchResults = document.getElementById("re-map-search-results");
     if (searchInput && searchResults) {
-      const entries = buildSearchEntries();
       const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
       searchInput.addEventListener("input", () => {
         const q = norm(searchInput.value);
@@ -1461,8 +2139,13 @@
           searchResults.hidden = true;
           return;
         }
+        const entries = buildSearchEntries();
         const hits = entries
-          .filter((e) => norm(e.label).includes(q) || norm(e.sub).includes(q))
+          .filter((e) =>
+            norm(e.label).includes(q) ||
+            norm(e.sub).includes(q) ||
+            (Array.isArray(e.aliases) && e.aliases.some((a) => norm(a).includes(q)))
+          )
           .slice(0, 14);
         if (!hits.length) {
           searchResults.innerHTML = '<div class="muted" style="padding:10px;font-size:12px;">일치하는 구·동·대표 단지·역이 없습니다.</div>';
@@ -1483,7 +2166,11 @@
             searchInput.value = h.label;
             if (h.kb) {
               const gr = state.geo.regions.find((x) => x.kb_code === h.kb);
-              if (gr) fitBounds(gr.bbox, 0.48);
+              if (gr) {
+                if (gr.sido === "서울" && !state.layers.seoul) { state.layers.seoul = true; rebuildLandClip(); syncScopeButtonsUi(); }
+                if (gr.sido !== "서울" && !state.layers.gg) { state.layers.gg = true; rebuildLandClip(); syncScopeButtonsUi(); }
+                fitBounds(gr.bbox, 0.48);
+              }
               openRegionDrawer(h.kb, h.dong, h.complex, searchInput);
             } else if (h.lon && h.lat) {
               state.layers.subway = true;
@@ -1515,23 +2202,32 @@
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
-  async function init() {
-    try {
-      const rIdx = await fetch("/api/re/regions.json");
-      if (!rIdx.ok) throw new Error(`HTTP ${rIdx.status}`);
-      const payload = await rIdx.json();
-      const list = Array.isArray(payload) ? payload : (payload.items || []);
-      state.releaseTag = (!Array.isArray(payload) && payload.release_tag) || "";
-      state.searchEntriesFromApi = (!Array.isArray(payload) && payload.search_entries) || [];
-      state.regionsList = list;
-      state.regionsByCode = {};
-      list.forEach((r) => { state.regionsByCode[r.kb_code] = r; });
-      state.regionsReady = true;
-      state.regionsError = false;
-    } catch (_) {
-      state.regionsReady = false;
-      state.regionsError = true;
+  async function retryLoadReRegions() {
+    await loadRegionsIndex(true);
+    window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
+    const mapSvg = document.getElementById("re-map-svg");
+    if (mapSvg) {
+      if (!state.geo) {
+        const geo = await ensureGeoLoaded();
+        if (geo) {
+          const errBox = document.getElementById("re-map-load-error");
+          if (errBox) errBox.remove();
+          renderMap();
+          if (!state.controlsWired) {
+            wireControls();
+            state.controlsWired = true;
+          }
+        }
+      } else {
+        repaintChoropleth();
+      }
     }
+    return state.regionsReady;
+  }
+  window.retryLoadReRegions = retryLoadReRegions;
+
+  async function init() {
+    await loadRegionsIndex(false);
     window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
 
     const mapSvg = document.getElementById("re-map-svg");
@@ -1539,7 +2235,21 @@
       const geo = await ensureGeoLoaded();
       if (geo) {
         renderMap();
-        wireControls();
+        if (!state.controlsWired) {
+          wireControls();
+          state.controlsWired = true;
+        }
+      } else {
+        const stage = document.getElementById("re-map-stage");
+        if (stage && !document.getElementById("re-map-load-error")) {
+          const box = document.createElement("div");
+          box.id = "re-map-load-error";
+          box.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;z-index:25;background:rgba(251,247,238,.92);padding:20px;text-align:center;";
+          box.innerHTML = '<div><div class="muted" style="margin-bottom:8px;">지도 경계 데이터를 불러오지 못했습니다.</div><button type="button" class="re-pill active" id="re-map-retry-btn">지도 다시 불러오기</button></div>';
+          stage.appendChild(box);
+          const btn = document.getElementById("re-map-retry-btn");
+          if (btn) btn.addEventListener("click", retryLoadReRegions);
+        }
       }
     } else {
       const veil = document.getElementById("re-drawer-veil");

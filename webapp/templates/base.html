@@ -58,7 +58,7 @@
     {% endif %}
     {% endfor %}
     {% if market_desk == 're' %}
-    <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · KB주간({{ meta.kb_week_date or '-' }}) · 서울 {{ meta.seoul_count or 25 }}구·경기 {{ meta.gg_count or 42 }}시·구</span>
+    <span class="tk-meta" id="tk-meta">KB주간 {{ meta.kb_week_date or meta.as_of_date }} · 서울25·경기42</span>
     {% else %}
     <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · 교육·참고용(지연시세) · 분석 {{ meta.analyzed_count | fmt_int }}종목</span>
     {% endif %}

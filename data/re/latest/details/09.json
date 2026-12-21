@@ -236,8 +236,7 @@
       "상도4동": "상도동·사당동",
       "상도3동": "상도동·사당동",
       "상도2동": "상도동·사당동",
-      "상도1동": "상도동·사당동",
-      "노량진1동": "상도동·사당동"
+      "상도1동": "상도동·사당동"
     },
     "dongs": [
       {
@@ -251,8 +250,8 @@
         "complexes": [
           {
             "name": "아크로 리버하임",
-            "lon": 126.9612,
-            "lat": 37.5092,
+            "lon": 126.9628,
+            "lat": 37.5072,
             "households": 1073,
             "year": 2018,
             "pre_completion": false,
@@ -292,8 +291,8 @@
         "complexes": [
           {
             "name": "상도 더샵 1차",
-            "lon": 126.9422,
-            "lat": 37.5055,
+            "lon": 126.9445,
+            "lat": 37.5025,
             "households": 1122,
             "year": 2007,
             "pre_completion": false,
@@ -325,8 +324,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4969,126.9543,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동작구+아파트+시세+실거래가",
-    "run_id": 4,
-    "release_tag": "re_run_0004_20261221"
+    "run_id": 6,
+    "release_tag": "re_run_0006_20261221"
   },
   "1121500000": {
     "kb_code": "1121500000",
@@ -655,8 +654,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5438,127.0888,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광진구+아파트+시세+실거래가",
-    "run_id": 4,
-    "release_tag": "re_run_0004_20261221"
+    "run_id": 6,
+    "release_tag": "re_run_0006_20261221"
   },
   "4157000000": {
     "kb_code": "4157000000",
@@ -953,7 +952,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6818,126.6261,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=김포시+아파트+시세+실거래가",
-    "run_id": 4,
-    "release_tag": "re_run_0004_20261221"
+    "run_id": 6,
+    "release_tag": "re_run_0006_20261221"
   }
 }

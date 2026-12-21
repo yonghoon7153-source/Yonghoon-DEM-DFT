@@ -1,7 +1,7 @@
 {
   "as_of_date": "2026-12-21",
-  "generated_at": "2026-12-21 15:41:05",
-  "headline": "서울 평균 16.42억 · 국고채 5년 3.61% — 수도권 입지·금리·규제 브리핑",
+  "generated_at": "2026-12-21 16:35:57",
+  "headline": "서울 평균 16.42억 · 국고채 5년 3.60% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-11) 아파트 평균 매매가 서울 16.42억(+0.40%) · 경기 6.46억(+1.34%).",
     "KB 주간(2026-12-14) 서울 25구 중 19곳, 경기 42시·구 중 24곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
@@ -12,7 +12,7 @@
       "id": "story-rates-dsr",
       "tag": "금리·대출 규제",
       "headline": "수도권 스트레스 DSR 3.0%p·시가별 6·4·2억 한도 — 주담대 계산기가 달라졌다",
-      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.61% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
+      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.60% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
       "story_arc": [
         {
           "step": "발단",
@@ -43,8 +43,8 @@
       ],
       "bull_vs_bear": "강세론: 5년 주기형·디딤돌(최대 2~3.2억)·신생아 특례(최대 4억) 등 실수요 자금이 중저가 단지를 지지 / 신중론: 15억·25억 대출 총액 상한으로 고가 갈아타기 속도 둔화",
       "beginner_tip": "수도권 30년 주담대는 변동형보다 '5년 주기형(가산 40%)'이 심사금리를 1.8%p 낮춰 한도 확보에 유리합니다.",
-      "source_url": "https://www.mk.co.kr/news/economy/12239072",
-      "source_name": "매일경제 부동산"
+      "source_url": "https://www.fsc.go.kr/no010101/85432",
+      "source_name": "금융위원회 공식 발표"
     },
     {
       "id": "story-seoul-bifurcation",
@@ -81,7 +81,7 @@
       ],
       "bull_vs_bear": "강세론: 입주 물량 감소와 직주근접 선호가 서울 역세권 하단을 지지 / 신중론: 규제지역 LTV 40%·DSR 3.0%p 이중 장벽으로 추격 매수 제한",
       "beginner_tip": "구 평균 추정가만 보지 말고, 상세 패널에서 동별 대표 단지의 실제 참고가격과 본인 예산의 차이를 꼭 대조하세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239122",
+      "source_url": "https://www.mk.co.kr/news/economy/12239072",
       "source_name": "매일경제 부동산"
     },
     {
@@ -119,8 +119,8 @@
       ],
       "bull_vs_bear": "강세론: 반도체 일자리·GTX-A 개통이 남부 핵심지 전세·매매를 동시 견인 / 신중론: 경기 15개 규제지역 확대 여파 및 일부 지역 공급 부담",
       "beginner_tip": "지도에서 '지하철 ON → 신분당선·GTX-A·수인분당선'을 켜고 규제/비규제 배지를 함께 비교해 보세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239131",
-      "source_name": "매일경제 부동산"
+      "source_url": "https://data.kbland.kr/",
+      "source_name": "KB부동산 데이터허브 주간 시계열"
     },
     {
       "id": "story-jeonse-squeeze",
@@ -138,7 +138,7 @@
         },
         {
           "step": "관전 포인트",
-          "text": "HUG 전세보증보험은 KB시세·부동산테크·공시가×126% 등 유형별 주택가격 산정 순서와 선순위채권+보증금 ≤ 주택가격 90% 조건을 모두 충족해야 가입됩니다."
+          "text": "HUG 전세보증보험(아파트)은 KB·한국부동산원 시세 우선(시세 부재 시 공시가격×140%)으로 주택가격을 산정한 뒤, 보증한도(주택가격×90% − 선순위채권 = 공시가 기준 시 공시가×126% − 선순위채권)와 선순위채권 한도(주택가격 60% 이내)를 모두 충족해야 가입됩니다."
         }
       ],
       "watch_areas": [
@@ -157,7 +157,7 @@
       ],
       "bull_vs_bear": "강세론: 전세 강세가 매매 하단을 받치는 전형적 흐름 / 신중론: 전세대출 DSR 확대 및 보증 심사 강화로 전세가 상단도 제약",
       "beginner_tip": "전세 계약 전 HUG 공식 기준(선순위채권·주택유형·KB시세/공시가 산정 순서)을 반드시 직접 조회하고 특약을 넣으세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239122",
+      "source_url": "https://www.mk.co.kr/news/realestate/12239081",
       "source_name": "매일경제 부동산"
     },
     {
@@ -195,7 +195,7 @@
       ],
       "bull_vs_bear": "강세론: 특별법 용적률 인센티브로 사업 속도 개선 / 신중론: 공사비·이주비 대출 규제·조합원 지위 양도 제한 변수",
       "beginner_tip": "재건축 초보 공식: (구축 매수가 + 예상 분담금 + 금융비용) < (입주 시점 인근 신축 예상가)인지 먼저 계산하세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239131",
+      "source_url": "https://www.mk.co.kr/news/realestate/12239379",
       "source_name": "매일경제 부동산"
     }
   ],
@@ -203,18 +203,42 @@
     "date": "2026-12-21",
     "episode_date": "2026-12-21",
     "title": "한강뷰 꿈꾸다 DSR 3단계에 한강 건넌 날",
-    "subtitle": "기준금리 3.25% · COFIX 3.74% · 5년 주기형 vs 변동형 내 집 마련 실전 편",
-    "storyline_summary": "한강변 신축을 꿈꾸던 신혼부부가 서울 평균 16.4억과 스트레스 DSR 3단계 벽 앞에서 5년 주기형 주담대와 수도권 역세권 지도로 현실적인 내 집을 찾는 유쾌한 6컷 스토리",
+    "subtitle": "기준금리 3.25% · COFIX 3.74% · 수도권 스트레스 DSR +3.00%p · 5년 주기형 실전 편",
+    "storyline_summary": "한강변 신축을 꿈꾸던 신혼부부가 서울 평균 16.42억과 수도권 스트레스 DSR +3.00%p 벽 앞에서 5년 주기형 주담대(생애최초 LTV 70%)와 수도권 역세권 지도로 현실적인 내 집을 찾는 유쾌한 6컷 스토리",
     "panels": [
       "1컷(민수): 소장님! 올해 드디어 한강 근처 신축 84㎡로 내 집 마련 하려고요!",
       "2컷(박 소장): 좋죠! 서울 평균 16.4억, 한강변은 20억대예요. 보유 현금은 얼마세요?",
-      "3컷(민수): 현금 4억에 연봉 1억인데 변동형 넣으니 DSR 3단계에 한도가 뚝 떨어졌어?!",
-      "4컷(박 소장): 잠깐! 변동형 말고 '5년 주기형' 넣으면 가산 40%라 한도 UP!",
-      "5컷(지연): 오! 9.5억 예산으로 노원·관악·광명·수지 역세권 대단지가 다 떠!",
-      "6컷(민수·지연): 집은 역세권 실속 대단지로 가고… / 한강뷰는 지하철 20분 타고 커피 들고 보러 오면 되지!"
+      "3컷(민수): 현금 4억에 연봉 1억인데 변동형 넣으니 스트레스 +3.00%p에 한도가 뚝 떨어졌어?!",
+      "4컷(박 소장): 잠깐! 30년 만기엔 '5년 주기형' 넣으면 가산 40%(+1.20%p)라 약 5.8억까지!",
+      "5컷(지연): 오! 부대비 빼고 9.5억 예산으로 노원·도봉·김포·파주 역세권 단지가 다 떠!",
+      "6컷(민수·지연): 집은 역세권 실속 단지로 가고… / 한강뷰는 지하철 20분 타고 커피 들고 보러 오면 되지!"
     ]
   },
   "news": [
+    {
+      "title": "“영끌족 비명, 이제 시작일 뿐”…경매 넘어간 서울 집 두 달 새 57% 폭증",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239415",
+      "published": "Mon, 21 Dec 2026 16:34:09",
+      "summary": "고금리로 대출 상환 부담 커져 대출비중 높은 외곽지역 경매↑ 금리 재산정 임박, 불안감 커져고금리 기조의 장기화와 대출 상환 부담이 맞물리면서 과거 저금리 시기에 대출을 최대로 끌..",
+      "origin": "rss"
+    },
+    {
+      "title": "일산·평촌·분당 등 9만9000가구…1기 신도시 특별정비구역 지정 가능 물량 늘어",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239379",
+      "published": "Mon, 21 Dec 2026 16:16:02",
+      "summary": "당초 계획보다 7만7000가구 증가 2029년 이후 입주 물량 증가 반영내년 1기 신도시에서 재건축을 위한 특별정비구역으로 지정할 수 있는 물량이 9만9000가구로 확정됐다. 당초..",
+      "origin": "rss"
+    },
+    {
+      "title": "하반기에만 11곳 싹쓸이…IPARK현대산업개발, 정비사업 ‘7조 클럽’ 육박",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239373",
+      "published": "Mon, 21 Dec 2026 16:12:56",
+      "summary": "IPARK현대산업개발이 올해 하반기 단 6개월 만에 11개 도시정비사업장의 시공권을 따내며 연간 수주액 7조원 고지를 눈앞에 두고 있다. 지난 7월 성남 태평3구역을 시작으로 서울..",
+      "origin": "rss"
+    },
     {
       "title": "“자식한테 노후 맡길 수 없어”…주택소유자 38% 주택연금 가입 의향",
       "source": "매일경제 부동산",
@@ -382,86 +406,35 @@
       "published": "Mon, 21 Dec 2026 09:15:28",
       "summary": "MAI 부동산 2026년 12월 19일 국토교통부 실거래가 시스템에 신규 등록된 서울 구로구 구로동 삼성래미안 전용 56.036㎡가 9억 5천만원에 거래되며 동일 면적 기준 최근 ..",
       "origin": "rss"
-    },
-    {
-      "title": "도봉구 방학동 삼익세라믹아파트 58.77㎡ 4억 4800만원 거래…최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238973",
-      "published": "Mon, 21 Dec 2026 09:15:18",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 방학동 삼익세라믹아파트 전용 58.77㎡가 4억 4,800만 원에 거래됐다. 항목 내용 항..",
-      "origin": "rss"
-    },
-    {
-      "title": "도봉구 도봉동 서원 49.77㎡ 4억 9500만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238972",
-      "published": "Mon, 21 Dec 2026 09:15:18",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 도봉구 도봉동 서원아파트 전용 49.77㎡ 거래가 4억 9,500만 원으로 최근 3년 내 신고가를..",
-      "origin": "rss"
-    },
-    {
-      "title": "동대문구 이문동 현대 59.92㎡ 10억 1500만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12238970",
-      "published": "Mon, 21 Dec 2026 09:15:18",
-      "summary": "MAI 부동산 2026년 12월 19일 국토부 실거래가 시스템에 신규 등록된 서울 동대문구 이문동 현대 아파트 전용 59.92㎡가 10억 1,500만 원에 거래돼 최근 3년 신고가..",
-      "origin": "rss"
     }
   ],
   "youtube": [
     {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "\"서울 전역 아파트에서 이미 급매 나오기 시작했다\" 결국 확정된 세제개편, 2027년 서울아파트 급매 늘어날까? (구해줘월부 기사)",
-      "video_id": "QY8_PnXw1Jw",
-      "url": "https://www.youtube.com/watch?v=QY8_PnXw1Jw",
-      "thumbnail": "https://i.ytimg.com/vi/QY8_PnXw1Jw/hqdefault.jpg",
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "서울 집값 꺾였습니다, 이제 하락장 시작된 건가요 [윤지해 평론가 1부]",
+      "video_id": "_o1aoIbK5aI",
+      "url": "https://www.youtube.com/watch?v=_o1aoIbK5aI",
+      "thumbnail": "https://i.ytimg.com/vi/_o1aoIbK5aI/hqdefault.jpg",
       "published": "2026-12-20"
     },
     {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "집 살 때 집값만 보면 안 되는 이유",
-      "video_id": "dVHtAHB2qlA",
-      "url": "https://www.youtube.com/watch?v=dVHtAHB2qlA",
-      "thumbnail": "https://i.ytimg.com/vi/dVHtAHB2qlA/hqdefault.jpg",
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "삼전 닉스 이젠 끝났다? 정말 솔직하게 말씀드립니다 [빈센트 위원]",
+      "video_id": "YmGnx0Y3r4g",
+      "url": "https://www.youtube.com/watch?v=YmGnx0Y3r4g",
+      "thumbnail": "https://i.ytimg.com/vi/YmGnx0Y3r4g/hqdefault.jpg",
       "published": "2026-12-20"
     },
     {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "요즘 청년주택 이렇게 짓습니다",
-      "video_id": "QiEJIe2i8NA",
-      "url": "https://www.youtube.com/watch?v=QiEJIe2i8NA",
-      "thumbnail": "https://i.ytimg.com/vi/QiEJIe2i8NA/hqdefault.jpg",
-      "published": "2026-12-19"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "\"2027년, 부동산 판도 확 바뀝니다\" 내년 서울 집값 전망부터 앞으로 주목해야 할 수도권 유망 지역까지 (서울대 김경민 교수 · 풀버전)",
-      "video_id": "r59BBOXyjM0",
-      "url": "https://www.youtube.com/watch?v=r59BBOXyjM0",
-      "thumbnail": "https://i.ytimg.com/vi/r59BBOXyjM0/hqdefault.jpg",
-      "published": "2026-12-18"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "시장에 기회가 왔을 때, 그 기회를 잡는 사람들의 공통점 딱 1가지!",
-      "video_id": "Q_5_rwniaPk",
-      "url": "https://www.youtube.com/watch?v=Q_5_rwniaPk",
-      "thumbnail": "https://i.ytimg.com/vi/Q_5_rwniaPk/hqdefault.jpg",
-      "published": "2026-12-18"
-    },
-    {
-      "channel": "집코노미",
-      "focus": "한국경제 부동산",
-      "title": "통근/통학 통계로 보는 지역별 역학관계 | 집코노미 타임즈",
-      "video_id": "JVPfuYJIWEk",
-      "url": "https://www.youtube.com/watch?v=JVPfuYJIWEk",
-      "thumbnail": "https://i.ytimg.com/vi/JVPfuYJIWEk/hqdefault.jpg",
-      "published": "2026-12-18"
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "또 금리 올린 미국, 앞으로 한국에 벌어질 일들 [빈센트 위원 2부]",
+      "video_id": "W-3j23i3NPk",
+      "url": "https://www.youtube.com/watch?v=W-3j23i3NPk",
+      "thumbnail": "https://i.ytimg.com/vi/W-3j23i3NPk/hqdefault.jpg",
+      "published": "2026-12-20"
     },
     {
       "channel": "땅집고",

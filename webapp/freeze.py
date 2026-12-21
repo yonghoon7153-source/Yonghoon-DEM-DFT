@@ -635,7 +635,7 @@ def _build_dist_unlocked() -> Path:
                         (dst_re_comics / item.name).mkdir(parents=True, exist_ok=True)
                         shutil.copy2(src_img, dst_re_comics / item.name / ext)
 
-        # P1-15: RE 공개 브리핑 JSON 및 HTML 개인정보·내부메타 독립 전수 검증
+        # R2-P1-12: RE 공개 브리핑 JSON AND 최종 RE HTML 개인정보·내부메타 독립 전수 검증
         from re_desk.news_youtube import find_pii_leaks
         re_check_jsons = [re_api_dir / "briefing.json", re_api_dir / "snapshot.json"]
         if (re_api_dir / "briefing").is_dir():
@@ -650,6 +650,14 @@ def _build_dist_unlocked() -> Path:
             rleaks = find_pii_leaks(json.loads(rtxt))
             if rleaks:
                 raise SystemExit(f"RE 공개 JSON({rj.relative_to(STAGING)})에 개인정보/안전위반 패턴 검출: {rleaks[:3]}")
+
+        re_html_root = STAGING / "re"
+        if re_html_root.is_dir():
+            for rh in sorted(re_html_root.rglob("*.html")):
+                htxt = rh.read_text(encoding="utf-8")
+                hleaks = find_pii_leaks(htxt)
+                if hleaks:
+                    raise SystemExit(f"RE 공개 HTML({rh.relative_to(STAGING)})에 개인정보/내부경로 패턴 검출: {hleaks[:3]}")
 
         (STAGING / "_headers").write_text(headers_file(csp or "default-src 'self'"), encoding="utf-8")
         (STAGING / "robots.txt").write_text(robots_file(), encoding="utf-8")

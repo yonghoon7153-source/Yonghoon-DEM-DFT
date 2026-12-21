@@ -582,6 +582,11 @@ try {
     }
     if ($reExit -eq 0) {
       $reRefreshed = $true
+      # R2-P1-03: run_daily 성공 후 갱신된 ready_for_codex.json 지문을 재계산해 최신 해시로 Drive 동기화!
+      if (Test-Path $reReadyFile -PathType Leaf) {
+        $reReadyFp = Get-FileSha256Lower $reReadyFile
+        $needReSync = (-not [string]::IsNullOrWhiteSpace($reReadyFp)) -and ($Force -or ($st.re_synced_fingerprint -ne $reReadyFp))
+      }
       Write-AutoLog "OK" "수도권 부동산 데스크 데이터 갱신 완료 ($todayStr)"
     } elseif ($reExit -eq 2) {
       $reLockedWait = $true
@@ -594,9 +599,11 @@ try {
       Write-AutoLog "ERROR" "re_desk.run_daily 실패 (exit $reExit) — 직전 정상 릴리스 보존 · 다음 주기 재시도"
     }
   }
+  $reSyncedNow = $false
   if ($needReSync -and (-not $reBlocked)) {
     & $Py (Join-Path $PSScriptRoot "sync_drive.py") --market re --date $todayStr
     if ($LASTEXITCODE -eq 0) {
+      $reSyncedNow = $true
       $st.re_synced_fingerprint = $reReadyFp
       Save-State $st
       Write-AutoLog "OK" "Google Drive RE 동기화 완료 ($todayStr)"
@@ -606,7 +613,7 @@ try {
     }
   }
 
-  $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish -or $needReRunPublish
+  $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish -or $needReRunPublish -or $reSyncedNow
   $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $reRefreshed -or $nonUsContentPublish -or $needUsContentPublish
   if ($usBlocked -or $usLockedWait -or $krBlocked -or $reBlocked -or $reLockedWait) {
     if ($shouldPublishNow) {
