@@ -42,7 +42,7 @@ def check(page, score, log_case):
     assert row.locator("dt").all_text_contents()==["친밀도","연속 연습","오늘"]
     values = row.locator("dd").all_inner_texts()
     assert values[0]==name and values[1].startswith(f"{streak}일"), (score,logs,values)
-    assert ("완료"==values[2]) if done else values[2].endswith("분")
+    assert ("연습 완료"==values[2]) if done else values[2].endswith("분")
     if logs:
         assert row.locator("small").inner_text()=="최고 7일"
     bar = page.get_by_role("progressbar",name="친밀도 단계 진행률")

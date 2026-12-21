@@ -24,7 +24,8 @@ with sync_playwright() as w:
   if i:tap('다시 연습')
   tap('측정 시작');p.locator('.live').wait_for()
   p.wait_for_function('()=>window.sampleCount>=16');p.evaluate('window.sampleCount=0')
-  p.evaluate("""([t,text,c])=>{window.offset+=t*1000;let r=[c==null?{transcript:text}:{transcript:text,confidence:c}];r.isFinal=true;window.mock.onresult({results:[r],resultIndex:0})}""",[20-i*2,text,confidence])
+  # 말속도는 말한 시간으로 나눈다. 시계를 한 번에 넘기면 '측정 부족'이 되므로 0.4초씩 보낸다.
+  p.evaluate("""async([t,text,c])=>{const start=performance.now();for(let s=.4;s<=t;s+=.4){let n=window.sampleCount;window.offset+=start+s*1000-performance.now();while(window.sampleCount===n)await new Promise(r=>setTimeout(r,20))}let r=[c==null?{transcript:text}:{transcript:text,confidence:c}];r.isFinal=true;window.mock.onresult({results:[r],resultIndex:0})}""",[20-i*2,text,confidence])
   if i>1:
    p.get_by_text('받아쓰기가 맞나요?',exact=False).first.wait_for()
    p.wait_for_timeout(1050)
