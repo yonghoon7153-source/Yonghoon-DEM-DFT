@@ -6307,6 +6307,16 @@ class TestR3B2SignPropagation(unittest.TestCase):
                 got = drv.record_receipt_problems(rec, [nf(path, kind, site="observer", reason="NONFINITE_OBSERVER")],
                                                   phases7)
                 self.assertEqual(got, want)
+        # added after the targeted mutants (b2_notes section 6, B08): the ULP ratio w / ulp(K_before) is written over a
+        # w > 0 and a finite K_before > 0 only - +inf, never NaN or -inf (the v2.3 test_81 NaN kind)
+        ulp_path = "per_phase.PINCH.ulp_ratio_at_max"
+        for kind, want in (("nan", [kind_code]), ("-inf", [kind_code]), ("+inf", [])):
+            with self.subTest(f"observer record kind: {ulp_path} {kind} (k_before_at_max 1.0)"):
+                rec = make_receipt(drv, "R7")
+                rec["observer"]["per_phase"]["PINCH"].update(k_before_at_max=1.0, ulp_ratio_at_max=None)
+                got = drv.record_receipt_problems(
+                    rec, [nf(ulp_path, kind, site="observer", reason="NONFINITE_OBSERVER")], phases7)
+                self.assertEqual(got, want)
 
 
 class TestR3B2RecordIdentity(unittest.TestCase):
@@ -6670,6 +6680,12 @@ class TestR3B2SignalWaiver(unittest.TestCase):
             ("Codex matching prefix (lone j_bt of the cut call)", {}, drv.CLASS_TECH_RESOURCE),
             ("Codex pre with late record (PRE_STEP never waives)", dict(ex=sig), drv.CLASS_TECH_TOOL),
             ("Codex bad step (steps_done n - 1 < calls n)", dict(ex=dict(ok, steps_done=n - 1)), drv.CLASS_TECH_TOOL),
+            # added after the targeted mutants (b2_notes section 6, C03): the core's place is that of step steps_done
+            # (after `steps_done += 1`, 3B L1268) or of the next step (its loop head L1226 ran first), never the one
+            # before - steps_done n + 1 next to step n's place binds no cut call (the calls <= steps_done identity
+            # rule passes, so only the waiver's own steps_done = calls comparison sees it)
+            ("steps_done n + 1 next to step n's place and n calls", dict(ex=dict(ok, steps_done=n + 1)),
+             drv.CLASS_TECH_TOOL),
             ("Codex bad phase (PINCH for step n)", dict(ex=dict(ok, phase="PINCH")), drv.CLASS_TECH_TOOL),
             ("Codex late post (POST_LOOP)", dict(ex=dict(ok, timing="POST_LOOP")), drv.CLASS_TECH_TOOL),
             ("Codex missing calls", dict(calls=None), drv.CLASS_TECH_TOOL),
@@ -6754,6 +6770,22 @@ class TestR3B2SignalWaiver(unittest.TestCase):
                 self.assertEqual(res["class"], want, (res["class"], res["tech_reasons"][:6]))
                 if want == drv.CLASS_TECH_TOOL:
                     self.assertIn(f"{_CONTRA}:OBSERVER_RECORD_AT_NON_VALUE_LEAF", res["tech_reasons_tool"])
+                else:
+                    self.assertEqual(_v21_contra(res), [])
+        # added after the targeted mutants (b2_notes section 6, B03): the waiver lifts the chain rules (a missing W_b /
+        # w_blade) and the observed-sum reading of the cut call, never the kinds of the records it did write
+        for label, kinds, want in (
+                ("control: j_bt NaN then W_b NaN (a prefix of the cut call's chain, possible kinds)", ("nan", "nan"),
+                 drv.CLASS_TECH_RESOURCE),
+                ("j_bt NaN then W_b +inf (W_b = j_bt vx - j_bn vy is NaN): a kind defect of the cut call itself",
+                 ("nan", "+inf"), drv.CLASS_TECH_TOOL)):
+            with self.subTest(f"cut call kinds: {label}"):
+                recs = [nf_step("j_bt", "RELEASE", 5, n, kinds[0]), nf_step("W_b", "RELEASE", 5, n, kinds[1])]
+                rec, rr = _v23_exc_receipt(drv, "R7", recs, calls=n, ex=ok)
+                res = drv.classify_attempt(rec, rr, spec7)
+                self.assertEqual(res["class"], want, (res["class"], res["tech_reasons"][:6]))
+                if want == drv.CLASS_TECH_TOOL:
+                    self.assertIn(f"{_CONTRA}:STEP_CHAIN_KIND", res["tech_reasons_tool"])
                 else:
                     self.assertEqual(_v21_contra(res), [])
 
@@ -7035,6 +7067,32 @@ class TestR3B2StoredSums(unittest.TestCase):
                                       smoke=False)
             self.assertEqual(plain["nonfinite_dropped_by_source"],
                              {"step": None, "sanitizer": None, "receipt_cap": {"dropped": 0, "first": None}})
+        # added after the targeted mutants (b2_notes section 6, E07 - E09): with two records past each cap the record
+        # keeps the first dropped one (where that source's cap began), not the last
+        with self.subTest("receipt record: two dropped records per source keep the first"):
+            fields4 = ("j_bn", "j_bt", "W_b", "w_blade")
+            with mock.patch.object(drv, "NONFINITE_CAP", 2):
+                obs = drv.R3Observer(_V23_PHASES, sigma_y=cm.SIGMA_Y)
+                for f in fields4:
+                    obs._nf(f, "PINCH", 1, 1, nan)
+                san = drv.SanitizeRecorder()
+                wrapped2 = san.wrap(lambda o: o)
+
+                def helper2(o):
+                    return wrapped2(o)
+
+                helper2({"a": nan, "b": nan, "c": nan, "d": nan})
+                by_src = {"step": {"dropped": obs.nonfinite_dropped, "first": obs.nonfinite_first_dropped},
+                          "sanitizer": {"dropped": san.dropped, "first": san.first_dropped}}
+                rec = drv.build_receipt(drv.spec_by_tag()["R7"], None, {"real_projection_calls": 1}, attempt=1,
+                                        env=_V2_OLD_ENV, code=drv.code_sha256_record(),
+                                        nonfinite_records=[nf_step(f, "PINCH", 1, 1) for f in fields4],
+                                        exception=_v23_signal_ex(drv), smoke=False, dropped_by_source=by_src)
+            self.assertEqual(rec["nonfinite_dropped"], 2)
+            self.assertEqual(rec["nonfinite_dropped_by_source"],
+                             {"step": {"dropped": 2, "first": {"phase": "PINCH", "phase_step": 1, "step": 1, "path": "W_b"}},
+                              "sanitizer": {"dropped": 2, "first": {"site": "other:helper2", "path": "c"}},
+                              "receipt_cap": {"dropped": 2, "first": {"site": "step", "path": "W_b", "step": 1}}})
 
 
 class TestR3B2RecordBoundaries(unittest.TestCase):
