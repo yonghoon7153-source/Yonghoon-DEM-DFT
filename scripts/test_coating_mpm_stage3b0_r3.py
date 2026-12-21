@@ -6715,6 +6715,47 @@ class TestR3B2SignalWaiver(unittest.TestCase):
                             (_R7_PLANNED, ("HOLD_FREE", 13355)), (0, None), (_R7_PLANNED + 1, None), (True, None),
                             (5.0, None)):
                 self.assertEqual(loc(ph, k), want, k)
+        # v2.4 bundle 2, added with the fix (b2_notes): the receipt binds the cut call only in native ints (a float place
+        # or count compares equal to the int one, so a class row cannot see it - read the waiver itself)
+        with self.subTest("signal_cut_step reads native ints only (phase step · calls per phase · steps_done)"):
+            recs = [nf_step("j_bt", "RELEASE", 5, n)]
+            rec, _rr = _v23_exc_receipt(drv, "R7", recs, calls=n, ex=ok)
+            self.assertEqual(drv.signal_cut_step(rec, None, n, recs, spec7["phases"]), n)
+            for label, mut in (("phase step 5.0", lambda r: r["exception"].update(phase_step=5.0)),
+                               ("PINCH calls 54962.0", lambda r: r["observer"]["calls_by_phase"].update(PINCH=54962.0)),
+                               ("steps_done float", lambda r: r["exception"].update(steps_done=float(n)))):
+                other = copy.deepcopy(rec)
+                mut(other)
+                self.assertIsNone(drv.signal_cut_step(other, None, n, recs, spec7["phases"]), label)
+        # v2.4 bundle 2, added with the fix (b2_notes): a cut maximum update only in the cut call's own phase, at its own
+        # step and phase step, over an earlier maximum of that phase (n_w_blade_positive counts the cut call too)
+        m = 54962
+
+        def ulp_rec(ph="PINCH"):
+            return [nf(f"per_phase.{ph}.ulp_ratio_at_max", "+inf", site="observer", reason="NONFINITE_OBSERVER")]
+
+        def pmax(ph="PINCH", phase_step=m, **upd):
+            d = _v23_phase_max(ph, m, phase_step=phase_step)
+            d["per_phase"][ph].update(upd)
+            return d
+
+        for label, recs, extra, want in (
+                ("control: the cut call's own maximum update (its phase · step · phase step, an earlier maximum)",
+                 ulp_rec(), pmax(), drv.CLASS_TECH_RESOURCE),
+                ("the cut call's maximum is its phase's first positive w (n_w_blade_positive 1: no earlier ratio left)",
+                 ulp_rec(), pmax(n_w_blade_positive=1), drv.CLASS_TECH_TOOL),
+                ("max_at_phase_step one before the cut call's own (54961 for step 54962)", ulp_rec(), pmax(phase_step=m - 1),
+                 drv.CLASS_TECH_TOOL),
+                ("another phase's maximum at the cut step (a DWELL entry with max_at_step 54962)", ulp_rec("DWELL"),
+                 pmax("DWELL", phase_step=1), drv.CLASS_TECH_TOOL)):
+            with self.subTest(f"cut maximum update: {label}"):
+                rec, rr = _v23_exc_receipt(drv, "R7", recs, calls=m, ex=_b2_sig(drv, "R7", m), obs_extra=extra)
+                res = drv.classify_attempt(rec, rr, spec7)
+                self.assertEqual(res["class"], want, (res["class"], res["tech_reasons"][:6]))
+                if want == drv.CLASS_TECH_TOOL:
+                    self.assertIn(f"{_CONTRA}:OBSERVER_RECORD_AT_NON_VALUE_LEAF", res["tech_reasons_tool"])
+                else:
+                    self.assertEqual(_v21_contra(res), [])
 
 
 class TestR3B2RealSignal(unittest.TestCase):
@@ -7015,6 +7056,70 @@ class TestR3B2RecordBoundaries(unittest.TestCase):
             res = drv.classify_attempt(att["receipt"], att["run_record"], drv.spec_by_tag()["R7"])
             self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res["tech_reasons"][:4])
             self.assertIn(f"{_CONTRA}:PINCH_IMPULSE_BUT_I_PINCH_FINITE", res["tech_reasons_tool"])
+
+
+class TestR3B2LostCall(unittest.TestCase):
+    def test_115_located_on_step_failure_explains_its_own_call(self) -> None:
+        """R3RC-P301, added with the fix (b2_notes): a MemoryError caught inside on_step of one call (located: step · phase
+        · phase step · which = on_step) may stop that call anywhere - before its phase count, its positive-j count, its
+        maximum j, its PINCH sample or its DWELL sample - so it explains at most one missing count of its own phase, a
+        maximum j at or below r2's, and a PINCH window load / a DWELL second-half P_dwell that differs from the kernel's
+        (TECH-resource, rerun once).  Two missing counts, another phase's count, a K-read failure (which = before / after,
+        the call's bookkeeping then never starts) or a DWELL sample before the second-half window stay TECH-tool."""
+        drv = _drv()
+        bdm = drv._blade_diag_match
+        bd = {"PINCH": {"steps": 5, "n_jbn_positive": 4, "max_jbn": 2.0}}
+        for label, per, lost, want in (
+                ("one call short of everything with one lost call", {"calls": 4, "n_jbn_positive": 3, "max_jbn": 1.5},
+                 {"PINCH": 1}, True),
+                ("the same without a lost call", {"calls": 4, "n_jbn_positive": 3, "max_jbn": 1.5}, None, False),
+                ("two calls short with one lost call", {"calls": 3, "n_jbn_positive": 3, "max_jbn": 1.5}, {"PINCH": 1}, False),
+                ("a maximum j above r2's", {"calls": 4, "n_jbn_positive": 4, "max_jbn": 2.5}, {"PINCH": 1}, False),
+                ("a count above r2's", {"calls": 6, "n_jbn_positive": 4, "max_jbn": 2.0}, {"PINCH": 1}, False),
+                ("bit-equal without a lost call", {"calls": 5, "n_jbn_positive": 4, "max_jbn": 2.0}, None, True)):
+            with self.subTest(f"_blade_diag_match: {label}"):
+                self.assertIs(bdm({"PINCH": per}, bd, lost), want)
+        with self.subTest("_blade_diag_match: a phase the observer never entered, all its steps lost"):
+            self.assertIs(bdm({}, {"PINCH": {"steps": 1, "n_jbn_positive": 0, "max_jbn": 0.0}}, {"PINCH": 1}), True)
+            self.assertIs(bdm({}, {"PINCH": {"steps": 2, "n_jbn_positive": 0, "max_jbn": 0.0}}, {"PINCH": 1}), False)
+        spec7 = drv.spec_by_tag()["R7"]
+        w0 = drv.dwell_window_first_step(6678)
+
+        def short(phase, by):
+            def mut(o):
+                o["calls_by_phase"][phase] -= by
+                o["per_phase"][phase]["calls"] -= by
+            return mut
+
+        def up(q):
+            return lambda o: o["loads_observed"].update({q: math.nextafter(o["loads_observed"][q], 1.0)})
+
+        def both(*muts):
+            def mut(o):
+                for f in muts:
+                    f(o)
+            return mut
+
+        for label, mut, want in (
+                ("a located on_step MemoryError at PINCH 7 and PINCH one call short", both(
+                    _v22_fail_at(7, "PINCH", 7, "on_step"), short("PINCH", 1)), drv.CLASS_TECH_RESOURCE),
+                ("the same, PINCH two calls short", both(_v22_fail_at(7, "PINCH", 7, "on_step"), short("PINCH", 2)),
+                 drv.CLASS_TECH_TOOL),
+                ("the same failure, DWELL one call short", both(_v22_fail_at(7, "PINCH", 7, "on_step"), short("DWELL", 1)),
+                 drv.CLASS_TECH_TOOL),
+                ("a located K-read failure (after) and PINCH one call short", both(
+                    _v22_fail_at(7, "PINCH", 7, "after"), short("PINCH", 1)), drv.CLASS_TECH_TOOL),
+                ("a located on_step MemoryError at PINCH 7: the observed P_bar_W one ulp off the kernel's", both(
+                    _v22_fail_at(7, "PINCH", 7, "on_step"), up("P_bar_W")), drv.CLASS_TECH_RESOURCE),
+                ("a located on_step MemoryError in the DWELL second-half window: the observed P_dwell one ulp off", both(
+                    _v22_fail_at(54962 + w0, "DWELL", w0, "on_step"), up("P_dwell")), drv.CLASS_TECH_RESOURCE),
+                ("a located on_step MemoryError before the DWELL window: the observed P_dwell one ulp off", both(
+                    _v22_fail_at(54962 + w0 - 1, "DWELL", w0 - 1, "on_step"), up("P_dwell")), drv.CLASS_TECH_TOOL),
+                ("control: no observer failure, the observed P_bar_W one ulp off", up("P_bar_W"), drv.CLASS_TECH_TOOL)):
+            with self.subTest(label):
+                att = _v2_att(drv, "R7", 1, obs_mut=mut)
+                res = drv.classify_attempt(att["receipt"], att["run_record"], spec7)
+                self.assertEqual(res["class"], want, (res["class"], res["tech_reasons"][:6]))
 
 
 class TestR3Readme(unittest.TestCase):
