@@ -98,6 +98,7 @@ watch = 30 초마다 status (큐 · sacct · 단계 · 끝 판정) · collect = 
 ## 단면 CPU 블록 (12-21 · 반입 `f6c141f5a` · `96e5584c6`)
 
 > ✅ 12-21 18:4x — 실행 · 회수 · 반입: 잡 435128 COMPLETED (01:33 · 종료 0:0) · 끝 판정 **PASS** (end_rc 0) · 결과 넷 · 그림 초안 (이 컨테이너 · 랩 글꼴 없음 = '초안' 칩) = `docs/data/suyoung_3d_unload_section_20261221/README.md` §5.
+> ✅ 12-21 19:2x — 마지막 그림 (1저자 PC · 랩 글꼴 · '초안' 칩 빠짐) = `docs/data/suyoung_3d_unload_section_20261221/section_render_final_20261221/` · 받은 묶음 sha256 `23956abd…54da` · 기록 = 그 데이터 README §5 의 '마지막 그림' 줄.
 
 | 파일 | 무엇 |
 |---|---|

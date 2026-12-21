@@ -138,3 +138,8 @@ v3 원문: L171 *"한도 (v3) — Q3 = 처음부터 72 h · 재개 없음 (§8-1
 - Q11 (가) `scripts/check_contact_validity.py` 정적 덱 + 메타 읽기 = **도구 없음** (`checks/q11_contact_validity.txt`).
 - **한정** — 라이브러리 30 · conda 패키지 7 sha256 대조 없음 (⑤) · 잡 안 conda 활성화 없음 (B1 제출기와 같은 제한 환경 · ⑧) · inode · OST · quota 바닥 = 정보 줄만 · 실제 Slurm · LIGGGHTS 로그 꼴은 가짜로만 시험 (`Step Atoms …` 머리 · `Loop time` 줄 · sacct 주 잡 줄) · `start` 가 첫 팔 제출 뒤 둘째 팔에서 실패하면 첫 팔은 혼자 돈다 (HOLD 표지 · 1저자 결정).
 - **[미확인]** — ① B 배포에 R1_B3 후보 줄 · ⑦ WSL PASTE 원문 · ⑧ B1 · B2 의 바이너리 · mpirun 경로와 셸 환경 · ibb 로그인 노드 python 판 (실행기는 3.6 문법 · 표준 라이브러리만 · 선례 제출기가 `capture_output` 을 써서 3.7 이상으로 보인다 = 추정).
+
+## 실행 기록 (세션 · 1저자 화면에서 옮김)
+
+- ✅ **12-21 10:13 UTC (19:13 KST) 제출** — 1저자가 ibb 에서 실행 (짐 풀기 · 관문 = 영수증 폴더 `check_20261221T100443Z_*` · `check_20261221T100444Z_*` 두 개 · `start.json` 없음을 확인한 뒤 → 실행 파일 두 개를 sha 앞 16 글자로 찾아 export → `check` → `start` 한 번).  `status` 첫 화면 = `PRECAL_R1_B3_U` job **435177** · `PRECAL_R1_B3_C` job **435178** · 둘 다 RUNNING 0:08 · 한도 `3-00:00:00` · step 아직 없음 (로그 전).  `START DONE` 줄 원문은 받지 못함 [미확인] — 두 job 번호 · RUNNING 은 `status` 화면으로 확인.  같은 때 1저자 계정의 다른 GPU 파티션 잡 하나 (D3 와 무관 · 이름 겹침 없음).
+- 다음 = 두 잡이 큐에서 빠진 뒤 §2 (마) `endcheck` → `collect` → (바) 가져오기 → 세션 반입 · 그 뒤 실험 승인 요청 붙일 글 (세션 몫 · `SELF-254`).  개발 자료 · 판정 아님 · 보정 전 탐색 (미보정) 그대로.
