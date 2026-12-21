@@ -16,6 +16,7 @@ import hashlib
 import itertools
 import math
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -95,6 +96,82 @@ def make_run(W="0.11", qual=None, arm="main", a_req=("0.05", "0.1", "0.25", "0.0
 def two_bond_face(radii, A_GB, W="0.11", broken=("", "")):
     f = wb.Face(1, 1, 2, A_GB, ("0", "0", "1"), ("0", "0", "0"), "inner", "bonded")
     return f, [wb.Bond(k + 1, 1, wb.canon(a), wb.canon(a), wb.critical_force_nN(a, W), broken[k]) for k, a in enumerate(radii)]
+
+
+# ───────────────────────── hand examples (`--examples`) = the output block in the v7 map, section 4 ─────────────────────────
+
+def examples():
+    """Every number the v7 text uses for the first time.  Same bytes on every Python version (checked against the map by a test)."""
+    out = []
+    say = lambda label, text: out.append(f"{label} {text}")    # noqa: E731
+    aq = lambda v, A, k: wb.area_quantiles(v, A, (k,))[k]      # noqa: E731
+    show = lambda q: f"{q.value:g} [{' '.join(q.flags) or '-'}]"                                  # noqa: E731
+    T = lambda a, W: map_bpm_bond(a_um=a, W_Jm2=W, E_GPa=22.06, nu=0.356).T_n_max_MPa             # noqa: E731
+    Frc = lambda a, W: float(wb.exact(wb.critical_force_nN(a, W))) / 1000.0                       # noqa: E731  [uN]
+
+    v, A = [0, 1], [0.29, 2.61]
+    say("01", f"area quantile 29/290 k=10: v7 {show(aq(v, A, 10))} | v6 function {v6_q_area(v, A, 10)[0]} (100*c {100.0 * A[0]!r} < {10 * (A[0] + A[1])!r})")
+    v, A = [0, 1], [0.9999999999999999, 1.0]
+    say("02", f"area quantile k=50, areas 0.9999999999999999 and 1: registered text {show(aq(v, A, 50))} | 15-digit text {show(aq(v, ['%.15g' % a for a in A], 50))}")
+    v, A = [0.0, 0.0, 0.3, 0.5, 0.6], [0.06, 0.06, 0.30, 0.30, 0.30]
+    say("03", "v6 map example k=10/50/90: " + " / ".join(show(aq(v, A, k)) for k in (10, 50, 90)))
+    say("04", "exact shares k=10/50/90: " + " / ".join(show(aq(v, A, k)) for k, v, A in (
+        (10, [0.0, 0.0, 0.5], [0.011, 0.011, 0.198]), (50, [0.0, 0.0, 0.0, 0.5], [0.009, 0.009, 0.009, 0.027]), (90, [0.0] * 9 + [0.5], [0.1] * 10))))
+    v, A = [0.0] * 30 + [0.4] * 70, [0.003] * 30 + [0.013] * 70
+    say("05", f"30 % of faces but 9 % of area at zero: count p10 {show(wb.count_quantiles(v)[10])} | area p10 {show(aq(v, A, 10))}")
+
+    for lo, hi in ((0.005, 0.35), (0.01, 0.35), (0.05, 0.25)):
+        c = wb.compare_radius_rules([lo, hi], "0.5")
+        g, n = c["log"], c["linear80"]
+        say("06", f"a_c {lo:g}-{hi:g} um: log bins {g['n_bins']}, weakest bond phi x{g['weakest_phi_ratio']:.4f} F x{g['weakest_F_ratio']:.4f}"
+                  f" | linear 80: phi x{n['weakest_phi_ratio']:.4f} F x{n['weakest_F_ratio']:.4f} | linear bins for the same 2 %: {math.ceil((hi - lo) / (2 * 0.02 * lo) - 1e-9)}")
+    say("07", "log bins at 2 %: " + ", ".join(f"{lo:g}-{hi:g} um {wb.log_radius_bins([lo, hi], '0.6').n_bins}" for lo, hi in (
+        (0.0001, 0.35), (0.001, 0.35), (0.02, 0.35), (0.05, 0.35), (0.001, 0.499))) + f" | at 1 %: 0.005-0.35 um {wb.log_radius_bins([0.005, 0.35], '0.5', '0.01').n_bins}")
+    say("08", f"radius within 2 %: phi and G x{1.02 ** -2:.4f}-{1.02 ** 2:.4f}, F_rc and sigma x{1.02 ** -1.5:.4f}-{1.02 ** 1.5:.4f}")
+    r = {name: (0.25 / float(b)) for name, b in (("requested", 0.05), ("linear 80", wb.linear80_radius_bins([0.05, 0.25]).a_used[0]), ("log", wb.log_radius_bins([0.05, 0.25], "0.5").a_used[0]))}
+    say("09", "comparison (0.25) / main (requested 0.05) phi and sigma ratio: " + " | ".join(f"{k} {x ** 2:.4f} {x ** 1.5:.4f}" for k, x in r.items()))
+    say("10", "comparison / main at the requested radius, then its range inside the log bins: " + " | ".join(
+        f"a_c {a:g}: phi {(0.25 / a) ** 2:.3f} ({(0.25 / a / 1.02) ** 2:.3f}-{(0.25 / a * 1.02) ** 2:.3f}) sigma {(0.25 / a) ** 1.5:.3f} ({(0.25 / a / 1.02) ** 1.5:.3f}-{(0.25 / a * 1.02) ** 1.5:.3f})"
+        for a in (0.05, 0.07, 0.30)))
+
+    say("11", f"radii (1,7) and (5,5): sum a^2 {1 + 49} and {25 + 25} | capacity {1 + 7 * math.sqrt(7):.4f} and {10 * math.sqrt(5):.4f}")
+    a_eq = math.sqrt((0.10 ** 2 + 0.25 ** 2) / 2.0)
+    p, q = [wb.face_record(*two_bond_face(x, "0.322"), "S3", "0.11") for x in ((0.10, 0.25), (a_eq, a_eq))]
+    say("12", f"radii (0.10,0.25) and ({a_eq:.6f} twice), A_GB 0.322, W 0.11: phi {p.phi:.6f} and {q.phi:.6f} | sigma_face {p.sigma:.4f} and {q.sigma:.4f} MPa ({(q.sigma / p.sigma - 1) * 100:+.2f} %)")
+    f, two = two_bond_face((0.10, 0.25), "0.322", broken=("hold_2p5", "hold_3p0"))
+    say("13", "two bonds, one lost, then both: " + " | ".join(f"{s} {x.face_class} phi {x.phi:.4f} sigma {x.sigma:.2f}" for s, x in ((s, wb.face_record(f, two, s, "0.11")) for s in wb.STATES)))
+    say("14", f"compression P_op 3, t_f -3, F_n -3, A_GB 1: definition {wb.k_sc_tf(-3.0, -3.0, 1.0):+g} | v7 1*3/|-3| = {wb.k_sc_tf_from_abs(1.0, 3.0, -3.0):+g} | v6 1*3/(-3) = {1.0 * 3.0 / -3.0:+g}"
+              f" ;; P_op 3.0, t_f -0.06, F_n -0.012, A_GB 0.3: definition {wb.k_sc_tf(-0.012, -0.06, 0.3):.4f} | v7 {0.012 / 0.9:.5f}*50 = {wb.k_sc_tf_from_abs(0.012 / 0.9, 3.0, -0.06):.4f}")
+    b = wb.break_counts([wb.Bond(k, k, "0.1", "0.1", "1", br) for k, br in enumerate(("hold_2p5", "hold_2p5", ""))], "hold_3p0")
+    say("15", "S3 3 bonds, 2 lost up to the 2.5 hold, 0 more up to 3.0: interval {n_break_S4_interval}/{n_entry_alive} | since S3 {n_break_cum_since_S3}/{n_bond_S3}".format(**b))
+    say("16", f"F_n/F_rc 0.6 + F_s/F_sc 0.4: B 1, 1/B 1 | normal ratio lambda {1 / 0.6:.4f}")
+    say("17", f"unbonded area share, one orientation (areas 1,1; one bond lost) next to another (area 2): in the row {0.5:g} | of all faces {0.25:g}"
+              f" | isotropic |n_z| >= 0.866 holds {1 - 0.866:.3f} of the faces -> x{1 / (1 - 0.866):.2f}")
+    say("18", f"sum A_bond / sum A_GB, bonded faces only over all faces: 9 % unbonded area x{1 / 0.91:.4f} | 50 % x{1 / 0.5:.4f}")
+    say("19", "one 0.25 um bond on a small face (W 0.11): " + " | ".join(
+        f"A_GB {A_GB}: phi {x.phi:.3f}, G_face {x.phi:.3f} W, sigma {x.sigma:.1f} MPa" for A_GB, x in ((A_GB, wb.face_record(*two_bond_face((0.25,), A_GB), "S3", "0.11")) for A_GB in ("0.10", "0.059"))))
+    par = []
+    for a1, a2 in ((0.10, 0.25), (0.12, 0.25)):
+        F1, F2 = Frc(a1, 0.11), Frc(a2, 0.11)
+        peak = max(F1 * (a1 + a2) / a1, F2)                    # same opening, k = 2 E* a: the weaker bond breaks first
+        par.append(f"{a1:.2f}+{a2:.2f} um: sum {F1 + F2:.3f} uN, peak {peak:.3f} uN, sum is {((F1 + F2) / peak - 1) * 100:.1f} % larger")
+    say("20", "two bonds pulled together (W 0.11): " + " | ".join(par))
+    say("21", f"short form 84.1*sqrt(0.25/a)*sqrt(W/0.11): relative difference {abs(T(0.25, 0.11) - 84.1) / T(0.25, 0.11):.4e}")
+    say("22", "W pairs for 3, 2, 1, 0 unbroken runs of a bed: " + ", ".join(str(n * (n - 1) // 2) for n in (3, 2, 1, 0)))
+
+    # E4 · E6: face area borrowed (0.322 um2), one bond, no break.  Rounded once, at the end, to the digits the text shows.
+    A_GB, beds = 0.322, (("10 MPa", 0.05, 0.07, 3), ("100 MPa", 0.14, 0.20, 2), ("400 MPa", 0.24, 0.30, 2))
+    for tag, w in (("requested radius", 1.0), ("used radius within 2 %", 1.02)):
+        say("23", f"E4 load/F_rc at 3.0 MPa, {tag}: " + " ; ".join(
+            f"{name} " + " | ".join(f"W {W} {3.0 * A_GB / Frc(hi * w, W):.2f}-{3.0 * A_GB / Frc(lo / w, W):.2f}" for W in (0.11, 0.56))
+            for name, lo, hi, _d in beds))
+    say("23", f"E4 load/F_rc at 3.0 MPa, comparison arm 0.25 um: W 0.11 {3.0 * A_GB / Frc(0.25, 0.11):.2f}")
+    for tag, w in (("requested radius", 1.0), ("used radius within 2 %", 1.02)):
+        for name, lo, hi, d in beds:
+            phi = [math.pi * a * a / A_GB for a in (lo / w, hi * w)]
+            say("24", f"E6 {name}, {tag}: phi {phi[0]:.2f}-{phi[1]:.2f} | " + " | ".join(
+                f"W {W} sigma {Frc(lo / w, W) / A_GB:.0f}-{Frc(hi * w, W) / A_GB:.0f} MPa, G {W * phi[0]:.{d}f}-{W * phi[1]:.{d}f} J/m2" for W in (0.11, 0.56)))
+    return out
 
 
 # ───────────────────────── tests ─────────────────────────
@@ -298,6 +375,13 @@ class TestRadius(unittest.TestCase):
         self.refuse("bad_rel_err", wb.log_radius_bins, [0.1, 0.2], "0.5", 0)
         with self.assertRaises(ValueError):                                                       # the mapping itself refuses too
             map_bpm_bond(a_um=0.5, R_um=0.5)
+
+    def test_A104_grown_radius_changes_nothing_when_mass_is_kept(self):
+        base = map_bpm_bond(a_um=0.2, W_Jm2=0.11, R_um=0.5, rho_g_cm3=1.64)
+        for R in (0.53, 0.61):                                 # R = min(R_i, R_j) after compaction, density 1.64 (R0/R)^3
+            p = map_bpm_bond(a_um=0.2, W_Jm2=0.11, R_um=R, rho_g_cm3=1.64 * (0.5 / R) ** 3)
+            self.assertEqual((p.k_r_micro, p.f_rc_micro), (base.k_r_micro, base.f_rc_micro))
+            self.assertAlmostEqual(p.T_b_ns / base.T_b_ns, 1.0, places=12)
 
 
 class TestFaces(unittest.TestCase):
@@ -584,7 +668,52 @@ class TestSmallRules(unittest.TestCase):
         self.assertEqual(tuple(wb.break_counts(bonds, "hold_3p0").values()), (0, 1, 2, 3))        # v6 wording gave 2 / 1
 
 
+class TestRegistrationText(unittest.TestCase):
+    """The registration (v7) and its map say exactly what the module does."""
+    REG = ROOT / "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md"
+    MAP = ROOT / "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
+    V6 = ROOT / "docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md"
+
+    @staticmethod
+    def names(line):
+        """`phi_{p10,p50}` -> phi_p10, phi_p50 (every back-quoted name of the line, in order)."""
+        out = []
+        for token in re.findall(r"`([^`]+)`", line):
+            parts = [p.split(",") if k % 2 else [p] for k, p in enumerate(re.split(r"\{([^}]*)\}", token))]
+            out += ["".join(x) for x in itertools.product(*parts)]
+        return tuple(out)
+
+    def line(self, start):
+        hits = [x for x in self.REG.read_text(encoding="utf-8").split("\n") if x.startswith(start)]
+        self.assertEqual(len(hits), 1, start)
+        return hits[0]
+
+    def test_column_lists_are_the_module_lists(self):
+        self.assertEqual(self.names(self.line("약한 입계 넘김 표의 열 (")), wb.TABLE_COLUMNS)
+        self.assertEqual(self.names(self.line("면 사본의 열 (")), wb.COPY_COLUMNS)
+
+    def test_limiting_sentence_and_share_sentence(self):
+        text, old = self.REG.read_text(encoding="utf-8"), self.V6.read_text(encoding="utf-8")
+        self.assertIn(f'"{wb.LIMIT_STATEMENT}"', text)
+        share = re.search(r"이 등록의 몫 = [^\n]*?손상 길이는 내지 않는다\.", old).group(0)
+        self.assertEqual((text.count(share), "문장 맞음" in text), (2, True))              # head and section 0, word for word
+
+    def test_every_named_reason_is_in_the_text(self):
+        text = self.REG.read_text(encoding="utf-8")
+        for name in ("ac_missing", "ac_nonfinite", "ac_nonpositive", "ac_ge_R", "ac_source_invalid", "wcheck_normal_na", "normal_na", "normal_only",
+                     "no_face", "zero_area", "qa_eq_min", "qa_eq_max", "no_bonded_face_in_bin", "no_face_in_bin", "bonded_only_row", "boundary_row",
+                     "bond_list_sha256", "log_radius_bins", "linear80_radius_bins", "handover_copies", "read_face_copy", "area_quantiles"):
+            self.assertIn(f"`{name}`", text)
+
+    def test_printed_examples_are_the_output_of_this_file(self):
+        blocks = [b.split("```")[0] for b in self.MAP.read_text(encoding="utf-8").split("```text\n")[1:]]
+        self.assertIn("\n".join(examples()) + "\n", blocks)
+
+
 if __name__ == "__main__":
+    if "--examples" in sys.argv:
+        sys.stdout.write("\n".join(examples()) + "\n")
+        sys.exit(0)
     if "--selftest" in sys.argv:
         sys.argv = [a for a in sys.argv if a != "--selftest"]
     unittest.main(verbosity=1)
