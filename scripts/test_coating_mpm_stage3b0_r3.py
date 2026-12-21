@@ -2909,6 +2909,7 @@ class TestR3V2Repeat(unittest.TestCase):
             r = _v2_suite(drv, {"R1": both})
             self.assertEqual((r["cls"]["R1"], r["verdict"]), (drv.CLASS_TECH_TOOL, T))
         same_ex = {"type": "ArithmeticError", "first_repo_module": "scripts/coating_mpm_stage3b.py", "first_repo_line": 1400,
+                   "first_repo_function": "_run_multifield_7disk_core",   # v2.6: the writer fills the frame together
                    "timing": "IN_STEP", "phase": "PINCH", "phase_step": 1, "steps_done": 0, "message": "synthetic test",
                    "locked_core": True, "derived_from_nonfinite": False}
         two = [{"attempt": i, "receipt": None,
@@ -3342,7 +3343,9 @@ class TestR3V2GateReport(unittest.TestCase):
             inp[spec["arm_id"]] = [
                 {"attempt": att,
                  "receipt": drv.build_receipt(spec, None, {"memory_errors": 0, "internal_errors": 0, "unmapped_calls": 0,
-                                                           "n_viol_b": 0},
+                                                           "n_viol_b": 0,   # v2.6: report() writes the three counters
+                                                           "real_projection_calls": 3, "extra_observation_calls": 6,
+                                                           "calls_by_phase": {"PINCH": 3}},
                                               attempt=att, env=drv.env_record(), code=drv.code_sha256_record(),
                                               nonfinite_records=chain_step("K_after", "PINCH", 3, 3),   # v2.2 (N1) chain
                                               exception=ex, smoke=False),
@@ -4303,7 +4306,9 @@ class TestR3V22StepChainSums(unittest.TestCase):
                 ("core exception receipt with an observed sum 0.0 next to the w_blade NaN", {"sum_pos_blade_observed": 0.0},
                  drv.CLASS_TECH_TOOL, (obs_c,))):
             with self.subTest(label):
-                obs = {"memory_errors": 0, "internal_errors": 0, "unmapped_calls": 0, "n_viol_b": 0, **extra}
+                obs = {"memory_errors": 0, "internal_errors": 0, "unmapped_calls": 0, "n_viol_b": 0,
+                       "real_projection_calls": 3, "extra_observation_calls": 6, "calls_by_phase": {"PINCH": 3},   # v2.6
+                       **extra}
                 rec = drv.build_receipt(spec3, None, obs, attempt=1, env=drv.env_record(), code=drv.code_sha256_record(),
                                         nonfinite_records=chain_step("K_after", "PINCH", 3, 3), exception=ex, smoke=False)
                 res = classify(drv, "R3", rec, run_record(drv, "R3", cause="EXCEPTION", exception=ex))
@@ -7352,7 +7357,8 @@ class TestR3V25PlaceAndKey(unittest.TestCase):
         loop-head places only an asynchronous exception can hold - (None, None) @ 0 before the first unpack and, after an
         early stop (TIME_LIMIT 3B L1227-L1231 · DOMAIN_EXIT L1252-L1266 / L1567-L1579), the next phase's name with the
         stopped phase step (3B L1209-L1211).  Anything else = TECH-tool (v2.4: TECH-resource, RERUN_ONCE, then PASS).
-        Honest cuts stay TECH-resource (RERUN_ONCE; once + clean attempt 2 = PASS)."""
+        Honest cuts stay TECH-resource (RERUN_ONCE; once + clean attempt 2 = PASS).  v2.6 (R3RC5-P101): an observer
+        without its call counters is no report (report() writes the three on every receipt) - a refused row now."""
         drv = _drv()
         n = _R7_R5
         sig = _v23_signal_ex(drv)
@@ -7370,6 +7376,8 @@ class TestR3V25PlaceAndKey(unittest.TestCase):
             ("PRE_STEP signal, 0 calls and 0 KE reads but 3 PINCH calls per phase",
              lambda att: _v25_exc_att(drv, sig, att, calls=0, obs_extra={"calls_by_phase": {"PINCH": 3}}),
              "PRE_STEP_OBSERVER_CALLS"),
+            ("PRE_STEP signal, calls not reported (v2.6, R3RC5-P101: report() writes the three counters on every receipt)",
+             lambda att: _v25_exc_att(drv, sig, att, calls=None), "PRE_STEP_OBSERVER_CALLS"),
             ("POST_LOOP signal + place (RELEASE, 5) @ 61645",
              lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "POST_LOOP", "phase": "RELEASE", "phase_step": 5,
                                                   "steps_done": n}), att, calls=_R7_PLANNED), "PLACE_OUTSIDE_STEP"),
@@ -7392,7 +7400,6 @@ class TestR3V25PlaceAndKey(unittest.TestCase):
             self._rejected(drv, label, make, code)
         honest = (
             ("PRE_STEP signal, 0 calls", lambda att: _v25_exc_att(drv, sig, att, calls=0)),
-            ("PRE_STEP signal, calls not reported", lambda att: _v25_exc_att(drv, sig, att, calls=None)),
             ("PRE_STEP signal after the core raised (python_cause_type), calls 61645",
              lambda att: _v25_exc_att(drv, dict(sig, **{"python_cause_type": "ArithmeticError"}), att, calls=n)),
             ("PRE_STEP signal after the core returned (core return record), all calls",
@@ -7577,6 +7584,759 @@ class TestR3V25PlaceAndKey(unittest.TestCase):
                 self.assertEqual(fake.calls(), 0)
                 self.assertIn(_V25_KEY, p.stdout)
                 self.assertFalse((run_dir / "rerun_env.jobid").exists())
+
+
+# ---------------------------------------------------------------------------
+# Tool v2.6 (2026-12-21): the independent recheck of v2.5 (recheck REPORT RC5-01 · RC5-02 · RC5-03 = ledger R3RC5-P101 ·
+# R3RC5-P102 · R3RC5-P103, and the P3 note of its first observation).  One record-form check: a record field that a
+# guard or the verdict code reads takes only the forms, ranges and characters its writer gives (the writer code is
+# canonical); any other form is independent record damage (registration L350) = TECH-tool, with a reason that names the
+# field.  RC5-01: the observer counters (real projection calls · KE reads · calls per phase) = native ints 0 ...
+# COUNTER_CAP in a dict - one check for classify stage 4, the IN_STEP binding calls <= steps done and the PRE_STEP
+# observer-call guard.  RC5-02: the first repo frame filled together or None together; python_cause_type None or a
+# type name.  RC5-03: the software key of the environment change in characters env_record writes; a BLAS name changed
+# only in case is the same environment.  P3: first repo function None / 'other' and the locked_core form.  Tests first.
+# ---------------------------------------------------------------------------
+
+_V26_OBS = "OBSERVER_COUNTERS_INVALID"
+_V26_FORM = "SOFTWARE_KEY_FORM"
+_V26_FORM_NOT_ELIGIBLE = "ENV_CHANGE_NOT_ELIGIBLE_" + _V26_FORM
+_V26_Z = {"extra_observation_calls": 0, "calls_by_phase": {}}
+_V26_IDENT_CODE = _V26_OBS + ":real_projection_calls"
+_V26_IDENT = "NONFINITE_RECORD_IDENTITY:" + _V26_IDENT_CODE
+_V26_PRE = _V25_PLACE + ":PRE_STEP_OBSERVER_CALLS"
+_V26_ZWSP = "\u200b"
+_V26_OBS_FIELDS = ("real_projection_calls", "extra_observation_calls", "calls_by_phase")
+# two software key forms of the writer (numpy meson build-dependency names): Python 3.10 / NumPy 1.26 / OpenBLAS-64
+# 0.3.23.dev and this kind of container's Python 3.13 / NumPy 2.5 / scipy-openblas
+_V26_KEY_A = {"python_version": "3.10.20", "numpy_version": "1.26.4", "name": "openblas64", "parts": ["0", "3", "23", "dev"]}
+_V26_KEY_B = {"python_version": "3.13.18", "numpy_version": "2.5.3", "name": "scipy-openblas", "parts": ["0", "3", "34", "106", "0"]}
+
+
+def _v26_obs(*fields) -> list:
+    """The stage-4 reasons that name these observer fields."""
+    return [f"{_V26_OBS}:{f}" for f in fields]
+
+
+def _v26_place(*codes) -> list:
+    return [f"{_V25_PLACE}:{c}" for c in codes]
+
+
+def _v26_exc_att(drv, ex: dict, attempt: int, *, calls, obs_extra=None, drop=()) -> dict:
+    """_v25_exc_att, then the observer keys in `drop` removed (an observer report without that counter)."""
+    a = _v25_exc_att(drv, ex, attempt, calls=calls, obs_extra=obs_extra)
+    for k in drop:
+        a["receipt"]["observer"].pop(k, None)
+    return a
+
+
+def _v26_env(env: dict, *, name=None, parts=None, **kw) -> dict:
+    """A copy of a synthetic environment record with software fields replaced (BLAS name / version parts too)."""
+    e = json.loads(json.dumps(env))
+    e.update(kw)
+    b = e["blas_lapack"]["blas"]
+    if name is not None:
+        b["name"] = name
+    if parts is not None:
+        b["version_parts"] = parts
+    return e
+
+
+def _v26_key_env(k: dict) -> dict:
+    return _v26_env(_V2_OLD_ENV, name=k["name"], parts=list(k["parts"]), python_version=k["python_version"],
+                    numpy_version=k["numpy_version"])
+
+
+def _v26_first_runs(drv, vals: dict, env1: dict) -> dict:
+    """The first runs of the environment-change tests (test_118): R1 TECH-arm (NaN load), R3 FAIL (P_dwell 0), seven OK."""
+    s = {u: [_v2_att(drv, u, 1, vals=vals, env=env1)] for u in TAGS}
+    s["R1"][0] = _v2_nan_load(drv, "R1", 1, env=env1)
+    s["R3"][0] = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": 0.0}}, env=env1)
+    return s
+
+
+def _v26_env_case(drv, vals: dict, env1: dict, env2: dict, seen: list | None = None) -> dict:
+    """test_118's case: the permission before the work (env_change_allowed_now, new key = env2) and, after nine clean
+    second runs in env2 with a reason, the verdict, per-arm classes and verification.  `seen` collects the `recorded`
+    argument of every env_change_eligibility call (the one function, v2.4 Q1)."""
+    real = drv.env_change_eligibility
+
+    def spy(*a, **k):
+        if seen is not None:
+            seen.append(k.get("recorded"))
+        return real(*a, **k)
+
+    s = _v26_first_runs(drv, vals, env1)
+    for u in TAGS:
+        s[u].append(_v2_att(drv, u, 2, vals=vals, env=env2, reason="synthetic_change"))
+    with tempfile.TemporaryDirectory() as td, mock.patch.object(drv, "env_change_eligibility", spy):
+        p = Path(td)
+        _v2_write(drv, p, {k: v[:1] for k, v in s.items()})
+        one = drv.load_out(p)
+        pre = drv.env_change_allowed_now(one, current_key=drv.env_key(env2))
+        _v2_write(drv, p, {k: v[1:] for k, v in s.items()})
+        two = drv.load_out(p)
+        summ = drv.make_summary(p, wall_s=0)
+        per = drv.resolve_suite(two)["per_arm"]
+        return {"pre": pre, "verdict": summ["verdict"], "per": {t: per[drv.spec_by_tag()[t]["arm_id"]] for t in TAGS},
+                "verified": drv.verify_summary(summ, two)["pass"]}
+
+
+def _v26_pre(drv, vals: dict, env1: dict, env2s: list) -> list:
+    """Only the permission before the work, for several new keys against one set of first runs in env1."""
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td)
+        _v2_write(drv, p, _v26_first_runs(drv, vals, env1))
+        one = drv.load_out(p)
+        return [drv.env_change_allowed_now(one, current_key=drv.env_key(e2)) for e2 in env2s]
+
+
+def _v26_qualname_at(tree, line: int) -> str | None:
+    """The innermost def / class holding `line`, dotted with its enclosing defs / classes (R3Observer.wrap.f)."""
+    best: list = []
+
+    def walk(node, stack):
+        nonlocal best
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                st = stack + [ch.name]
+                if ch.lineno <= line <= ch.end_lineno and len(st) > len(best):
+                    best = st
+                walk(ch, st)
+            else:
+                walk(ch, stack)
+
+    walk(tree, [])
+    return ".".join(best) if best else None
+
+
+class TestR3V26RecordForm(unittest.TestCase):
+    def _tool_rejected(self, drv, label: str, make, codes=(), *, twice: bool = True) -> None:
+        """make(attempt) -> attempt dict.  Once + clean attempt 2 (and twice): attempt 1 TECH-tool carrying every code in
+        `codes` among its tool reasons; never a deterministic FAIL, never a PASS (TECH_TOOL_RERUN_IN_SAME_PIN ->
+        3B0_R3_TECH_HOLD); --verify-out names the damaged attempt (rc 2)."""
+        with self.subTest(f"once + clean attempt 2: {label}"):
+            r = _v25_r7(drv, [make(1), _v2_att(drv, "R7", 2)])
+            a1 = r["att"][0]
+            self.assertEqual(a1["class"], drv.CLASS_TECH_TOOL, a1["tech_reasons"][:8])
+            for c in codes:
+                self.assertIn(c, a1["tech_reasons_tool"], a1["tech_reasons_tool"][:8])
+            self.assertEqual(r["att"][1]["class"], drv.CLASS_OK)
+            self.assertEqual(r["r7"]["class"], drv.CLASS_TECH_TOOL, r["r7"].get("tech_reasons"))
+            self.assertIn("TECH_TOOL_RERUN_IN_SAME_PIN", r["r7"]["tech_reasons"])
+            self.assertIs(r["r7"].get("deterministic_fail"), False)
+            self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+            self.assertTrue(r["verified"])
+            self.assertEqual(r["verify_rc"], 2)
+        if twice:
+            with self.subTest(f"twice: {label}"):
+                r = _v25_r7(drv, [make(1), make(2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_TOOL] * 2, r["att"][0]["tech_reasons"][:8])
+                for c in codes:
+                    self.assertIn(c, r["att"][1]["tech_reasons_tool"])
+                self.assertEqual(r["r7"]["class"], drv.CLASS_TECH_TOOL)
+                self.assertIs(r["r7"].get("deterministic_fail"), False)
+                self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+                self.assertTrue(r["verified"])
+
+    def test_120_observer_counters_of_the_writer_form(self) -> None:
+        """R3RC5-P101 (RC5-01; recheck counter_attacks Q02-Q07, place_attacks O05 · O07): R3Observer writes its three call
+        counters on every receipt that has a report - real_projection_calls and extra_observation_calls from 0 (L1002 ·
+        L1003) by += 1 (L1074 · L1055), calls_by_phase as a dict of phase name -> such a count (L1097 · L1126 · L1259);
+        report() writes all three (L1261-L1263) and run_r3_arm always asks it (rep = obs.report(core)); without a report
+        the receipt has no observer (OBSERVER_MISSING).  A counter that is absent, negative, above COUNTER_CAP or not a
+        native int, or a table that is not a dict, is not a record the arm writes = TECH-tool with the field named
+        (OBSERVER_COUNTERS_INVALID:<field>), wherever it is read: classify stage 4, the IN_STEP binding calls <= steps
+        done (v2.5 skipped the binding for such a counter) and the PRE_STEP observer-call guard (v2.5 read -1, 10**12+1
+        and a list as 0).  v2.5: PRE_STEP rows TECH-resource -> RERUN_ONCE -> PASS; IN_STEP rows TECH-arm -> twice a
+        deterministic FAIL.  The honest counters stay as they were."""
+        drv = _drv()
+        n = _R7_R5
+        sig = _v23_signal_ex(drv)
+        kern = _v23_kernel_ex()
+        pre_rows = (
+            ("Q02 PRE_STEP calls -1", -1, _V26_Z, (), ("real_projection_calls",)),
+            ("Q03 PRE_STEP calls 10**12+1", 10 ** 12 + 1, _V26_Z, (), ("real_projection_calls",)),
+            ("Q04 PRE_STEP calls 0, extra -2", 0, {"extra_observation_calls": -2}, (), ("extra_observation_calls",)),
+            ("Q05 PRE_STEP calls 0, calls_by_phase PINCH -1", 0, {"calls_by_phase": {"PINCH": -1}}, (), ("calls_by_phase",)),
+            ("Q06 PRE_STEP calls -1, extra -2, PINCH -1", -1, {"extra_observation_calls": -2, "calls_by_phase": {"PINCH": -1}},
+             (), _V26_OBS_FIELDS),
+            ("O07 PRE_STEP calls 0, calls_by_phase a list", 0, {"calls_by_phase": [["PINCH", 5]]}, (), ("calls_by_phase",)),
+            ("PRE_STEP calls 0, calls_by_phase PINCH 10**12+1", 0, {"calls_by_phase": {"PINCH": 10 ** 12 + 1}}, (),
+             ("calls_by_phase",)),
+            ("PRE_STEP calls 0, calls_by_phase PINCH True", 0, {"calls_by_phase": {"PINCH": True}}, (), ("calls_by_phase",)),
+            ("PRE_STEP calls 0.0", 0.0, _V26_Z, (), ("real_projection_calls",)),
+            ("PRE_STEP calls False", False, _V26_Z, (), ("real_projection_calls",)),
+            ("PRE_STEP calls not reported (no counter at all)", None, None, (), _V26_OBS_FIELDS),
+            ("PRE_STEP real_projection_calls absent", None, _V26_Z, (), ("real_projection_calls",)),
+            ("PRE_STEP extra_observation_calls absent", 0, None, ("extra_observation_calls",), ("extra_observation_calls",)),
+            ("PRE_STEP calls_by_phase absent", 0, None, ("calls_by_phase",), ("calls_by_phase",)),
+        )
+        for label, calls, extra, drop, fields in pre_rows:
+            self._tool_rejected(
+                drv, label, lambda att, calls=calls, extra=extra, drop=drop: _v26_exc_att(drv, sig, att, calls=calls,
+                                                                                          obs_extra=extra, drop=drop),
+                _v26_obs(*fields) + [_V26_PRE], twice=label.startswith(("Q0", "O07")))
+        in_rows = (
+            ("Q07 IN_STEP kernel calls -1", -1, _V26_Z, (), ("real_projection_calls",), True),
+            ("IN_STEP kernel calls 10**12+1", 10 ** 12 + 1, _V26_Z, (), ("real_projection_calls",), True),
+            ("IN_STEP kernel calls not reported", None, None, (), _V26_OBS_FIELDS, True),
+            ("IN_STEP kernel real_projection_calls absent", None, _V26_Z, (), ("real_projection_calls",), True),
+            ("IN_STEP kernel calls 61645, calls_by_phase a list", n, {"calls_by_phase": [["PINCH", 54962]]}, (),
+             ("calls_by_phase",), False),
+            ("IN_STEP kernel calls 61645, extra -1", n, {"extra_observation_calls": -1}, (), ("extra_observation_calls",),
+             False),
+            ("IN_STEP kernel calls 61645, calls_by_phase RELEASE -1", n, {"calls_by_phase": {"PINCH": 54962, "DWELL": 6678,
+                                                                                            "RELEASE": -1}}, (),
+             ("calls_by_phase",), False),
+            ("IN_STEP kernel calls 61645, extra_observation_calls absent", n, None, ("extra_observation_calls",),
+             ("extra_observation_calls",), False),
+        )
+        for label, calls, extra, drop, fields, ident in in_rows:
+            self._tool_rejected(
+                drv, label, lambda att, calls=calls, extra=extra, drop=drop: _v26_exc_att(drv, kern, att, calls=calls,
+                                                                                          obs_extra=extra, drop=drop),
+                _v26_obs(*fields) + ([_V26_IDENT] if ident else []))
+        honest_pre = (
+            ("Q01 PRE_STEP calls 0", lambda att: _v26_exc_att(drv, sig, att, calls=0)),
+            ("PRE_STEP after the core raised (python_cause_type 'ArithmeticError'), calls 61645",
+             lambda att: _v26_exc_att(drv, dict(sig, python_cause_type="ArithmeticError"), att, calls=n)),
+        )
+        for label, make in honest_pre:
+            with self.subTest(f"control once = TECH-resource RERUN_ONCE: {label}"):
+                r = _v25_r7(drv, [make(1)])
+                self.assertEqual(r["att"][0]["class"], drv.CLASS_TECH_RESOURCE, r["att"][0]["tech_reasons"][:6])
+                self.assertEqual([c for c in r["att"][0]["tech_reasons_tool"] if _V26_OBS in c], [])
+                self.assertEqual(r["r7"].get("next_action"), "RERUN_ONCE")
+            with self.subTest(f"control once + clean attempt 2 = PASS: {label}"):
+                r = _v25_r7(drv, [make(1), _v2_att(drv, "R7", 2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_RESOURCE, drv.CLASS_OK])
+                self.assertEqual((r["verdict"], r["verify_rc"]), (drv.VERDICT_PASS, 0))
+        for label, calls in (("Q08 IN_STEP kernel calls 61645 (= steps done)", n),
+                             ("IN_STEP kernel calls 61644 (one call short of steps done)", n - 1)):
+            with self.subTest(f"control twice = deterministic FAIL: {label}"):
+                r = _v25_r7(drv, [_v26_exc_att(drv, kern, 1, calls=calls), _v26_exc_att(drv, kern, 2, calls=calls)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_ARM] * 2, r["att"][0]["tech_reasons"][:6])
+                self.assertEqual((r["r7"]["class"], r["r7"].get("deterministic_fail")), (drv.CLASS_FAIL, True))
+                self.assertEqual(r["verdict"], drv.VERDICT_HOLD)
+            with self.subTest(f"control once + clean attempt 2 = PASS: {label}"):
+                r = _v25_r7(drv, [_v26_exc_att(drv, kern, 1, calls=calls), _v2_att(drv, "R7", 2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_ARM, drv.CLASS_OK])
+                self.assertEqual((r["verdict"], r["verify_rc"]), (drv.VERDICT_PASS, 0))
+
+    def test_121_one_counter_check_at_the_three_readers(self) -> None:
+        """R3RC5-P101 (RC5-01): the three readers of the observer counters ask the same form check - the IN_STEP binding
+        (record_identity_problems: no binding to skip for a calls counter of another form), the PRE_STEP guard
+        (exception_place_problems: a counter of another form is no 0) and classify stage 4 (each field named) - here on
+        the existing functions.  Honest counters: no such reason; calls above steps done keeps its v2.4 reason."""
+        drv = _drv()
+        n = _R7_R5
+        ph = drv.spec_by_tag()["R7"]["phases"]
+        rec0, _rr = _v23_exc_receipt(drv, "R7", [], calls=n, ex=_v23_kernel_ex())
+        bad_calls = (("-1", -1), ("COUNTER_CAP + 1", 10 ** 12 + 1), ("7.0", 7.0), ("'7'", "7"), ("True", True),
+                     ("absent", KeyError))
+        for label, v in bad_calls:
+            with self.subTest(f"IN_STEP binding, calls {label}"):
+                rec = copy.deepcopy(rec0)
+                if v is KeyError:
+                    del rec["observer"]["real_projection_calls"]
+                else:
+                    rec["observer"]["real_projection_calls"] = v
+                self.assertIn(_V26_IDENT_CODE, drv.record_identity_problems(rec, []))
+        with self.subTest("IN_STEP binding control: honest calls 61645 = steps done"):
+            got = drv.record_identity_problems(copy.deepcopy(rec0), [])
+            self.assertEqual([c for c in got if _V26_OBS in c or "BELOW_OBSERVER_CALLS" in c], [])
+        with self.subTest("IN_STEP binding control: calls 61646 above steps done keeps the v2.4 reason"):
+            rec = copy.deepcopy(rec0)
+            rec["observer"]["real_projection_calls"] = n + 1
+            got = drv.record_identity_problems(rec, [])
+            self.assertIn("EXCEPTION_STEPS_DONE_BELOW_OBSERVER_CALLS", got)
+            self.assertNotIn(_V26_IDENT_CODE, got)
+        with self.subTest("IN_STEP binding control: a PRE_STEP receipt has no binding (the guard reads it)"):
+            pre, _rr = _v23_exc_receipt(drv, "R7", [], calls=-1, ex=_v23_signal_ex(drv), obs_extra=_V26_Z)
+            self.assertNotIn(_V26_IDENT_CODE, drv.record_identity_problems(pre, []))
+        sig = _v23_signal_ex(drv)
+        good = {"real_projection_calls": 0, "extra_observation_calls": 0, "calls_by_phase": {}}
+        bad_obs = (
+            ("real -1", dict(good, real_projection_calls=-1)),
+            ("real COUNTER_CAP + 1", dict(good, real_projection_calls=10 ** 12 + 1)),
+            ("real 0.0", dict(good, real_projection_calls=0.0)),
+            ("real False", dict(good, real_projection_calls=False)),
+            ("real '0'", dict(good, real_projection_calls="0")),
+            ("real absent", {k: v for k, v in good.items() if k != "real_projection_calls"}),
+            ("extra -2", dict(good, extra_observation_calls=-2)),
+            ("extra absent", {k: v for k, v in good.items() if k != "extra_observation_calls"}),
+            ("calls_by_phase a list", dict(good, calls_by_phase=[["PINCH", 0]])),
+            ("calls_by_phase PINCH -1", dict(good, calls_by_phase={"PINCH": -1})),
+            ("calls_by_phase PINCH 0.0", dict(good, calls_by_phase={"PINCH": 0.0})),
+            ("calls_by_phase key 5 (in memory)", dict(good, calls_by_phase={5: 0})),
+            ("calls_by_phase absent", {k: v for k, v in good.items() if k != "calls_by_phase"}),
+        )
+        for label, obs in bad_obs:
+            with self.subTest(f"PRE_STEP guard: {label}"):
+                self.assertEqual(drv.exception_place_problems(sig, ph, observer=obs, recs=[]), ["PRE_STEP_OBSERVER_CALLS"])
+        with self.subTest("PRE_STEP guard control: zeros"):
+            self.assertEqual(drv.exception_place_problems(sig, ph, observer=dict(good), recs=[]), [])
+        with self.subTest("PRE_STEP guard control: after a chained cause ('ArithmeticError'), calls 61645"):
+            obs = dict(good, real_projection_calls=n, extra_observation_calls=2 * n)
+            self.assertEqual(drv.exception_place_problems(dict(sig, python_cause_type="ArithmeticError"), ph, observer=obs,
+                                                          recs=[]), [])
+        with self.subTest("PRE_STEP guard control: after the core returned (core return record), calls 61645"):
+            obs = dict(good, real_projection_calls=n, extra_observation_calls=2 * n)
+            self.assertEqual(drv.exception_place_problems(sig, ph, observer=obs,
+                                                          recs=[nf("per_disk_separation[0].separation_ke")]), [])
+        stage4 = (
+            ("real -1", lambda o: o.__setitem__("real_projection_calls", -1), ("real_projection_calls",)),
+            ("extra COUNTER_CAP + 1", lambda o: o.__setitem__("extra_observation_calls", 10 ** 12 + 1),
+             ("extra_observation_calls",)),
+            ("calls_by_phase PINCH True", lambda o: o["calls_by_phase"].__setitem__("PINCH", True), ("calls_by_phase",)),
+            ("calls_by_phase a list", lambda o: o.__setitem__("calls_by_phase", sorted(o["calls_by_phase"].items())),
+             ("calls_by_phase",)),
+            ("real absent", lambda o: o.pop("real_projection_calls"), ("real_projection_calls",)),
+        )
+        for label, mut, fields in stage4:
+            with self.subTest(f"classify stage 4 (complete receipt): {label}"):
+                res = classify(drv, "R7", make_receipt(drv, "R7", obs_mut=mut))
+                self.assertEqual(res["class"], drv.CLASS_TECH_TOOL, res["tech_reasons"][:6])
+                for c in _v26_obs(*fields):
+                    self.assertIn(c, res["tech_reasons_tool"])
+        with self.subTest("classify stage 4 control: the honest complete receipt"):
+            res = classify(drv, "R7", make_receipt(drv, "R7"))
+            self.assertEqual(res["class"], drv.CLASS_OK, res["tech_reasons"][:6])
+            self.assertEqual([c for c in res["tech_reasons_tool"] if _V26_OBS in c], [])
+
+    def test_122_exception_frame_cause_and_locked_core_forms(self) -> None:
+        """R3RC5-P102 (RC5-02; recheck place_attacks L01 · C01 · C02) and the P3 note (L06 - L08): attribute_exception
+        writes the first repo frame from _first_repo_frame - module · line · function all filled (L1407: rel, int(ln),
+        fr.f_code.co_name) or all None (L1408) - the cause type as type(cause).__name__ or None (L1537) and locked_core =
+        bool(module in LOCKED_CORE_FILES) (L1536); the worker's bare MemoryError record has none of them (L5349).  A frame
+        filled in part, a function that is no code object of the module (a locked file: one of its def / class names,
+        '<module>' or a synthetic name of its lambdas / comprehensions), a locked_core that is not the module's
+        membership, or a cause type that is not a type name (empty, blank, whitespace or a format character inside,
+        another type) is not a record the arm writes = TECH-tool (EXCEPTION_PLACE_NOT_ON_SCHEDULE:<FIELD>).  v2.5: the
+        kernel rows TECH-arm (once + clean = PASS, twice FAIL or the identity rule's TECH-tool), the PRE_STEP rows
+        TECH-resource (PASS); a module that is not a str crashed classify_exception (TypeError).  Limit (registration
+        addendum v25 section 3): a cause type the writer can give ('ArithmeticError') cannot be told from an honest
+        chained cause - it stays TECH-resource."""
+        drv = _drv()
+        n = _R7_R5
+        sig = _v23_signal_ex(drv)
+        no_lc = {k: v for k, v in _v23_kernel_ex().items() if k != "locked_core"}
+        kernel_bad = (
+            ("L01 first_repo_line None (locked module)", _v25_kx(first_repo_line=None), "FIRST_REPO_FRAME", True),
+            ("L06 first_repo_function None", _v25_kx(first_repo_function=None), "FIRST_REPO_FRAME", True),
+            ("L07 first_repo_function 'other'", _v25_kx(first_repo_function="other"), "FIRST_REPO_FUNCTION", True),
+            ("first_repo_function ''", _v25_kx(first_repo_function=""), "FIRST_REPO_FUNCTION", False),
+            ("first_repo_function with a leading space", _v25_kx(first_repo_function=" _run_multifield_7disk_core"),
+             "FIRST_REPO_FUNCTION", False),
+            ("first_repo_function + ZWSP", _v25_kx(first_repo_function="_run_multifield_7disk_core" + _V26_ZWSP),
+             "FIRST_REPO_FUNCTION", False),
+            ("first_repo_function 5 (int)", _v25_kx(first_repo_function=5), "FIRST_REPO_FUNCTION", False),
+            ("first_repo_function 'grid_ke' (a 3A name, no code object of 3B)", _v25_kx(first_repo_function="grid_ke"),
+             "FIRST_REPO_FUNCTION", False),
+            ("first_repo_module None with line and function", _v25_kx(first_repo_module=None), "FIRST_REPO_FRAME", False),
+            ("L08 locked_core False (locked module)", _v25_kx(locked_core=False), "LOCKED_CORE", True),
+            ("locked_core 1 (int)", _v25_kx(locked_core=1), "LOCKED_CORE", False),
+            ("locked_core absent (module present)", no_lc, "LOCKED_CORE", False),
+            ("python_cause_type '' on the IN_STEP kernel record", _v25_kx(python_cause_type=""), "PYTHON_CAUSE_TYPE", True),
+            ("first_repo_module ['x'] (not a str; v2.5 TypeError in classify_exception)",
+             _v25_kx(first_repo_module=["x"]), "FIRST_REPO_FRAME", False),
+        )
+        for label, ex, code, twice in kernel_bad:
+            self._tool_rejected(drv, label, lambda att, ex=ex: _v26_exc_att(drv, ex, att, calls=n), _v26_place(code),
+                                twice=twice)
+        pre_bad = (
+            ("C01 PRE_STEP calls 61645 + python_cause_type ''", dict(sig, python_cause_type=""), n),
+            ("C02 PRE_STEP calls 61645 + python_cause_type '   '", dict(sig, python_cause_type="   "), n),
+            ("PRE_STEP calls 61645 + python_cause_type 'Arithmetic Error'", dict(sig, python_cause_type="Arithmetic Error"),
+             n),
+            ("PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' + ZWSP",
+             dict(sig, python_cause_type="ArithmeticError" + _V26_ZWSP), n),
+            ("PRE_STEP calls 61645 + python_cause_type fullwidth 'Ａrithmetic...'",
+             dict(sig, python_cause_type="\uff21rithmeticError"), n),
+            ("PRE_STEP calls 0 + locked_core True on a non-locked module", dict(sig, locked_core=True), 0),
+        )
+        for label, ex, calls in pre_bad:
+            code = "LOCKED_CORE" if "locked_core" in label else "PYTHON_CAUSE_TYPE"
+            self._tool_rejected(drv, label, lambda att, ex=ex, calls=calls: _v26_exc_att(drv, ex, att, calls=calls),
+                                _v26_place(code), twice=False)
+        bare = {"type": "MemoryError", "first_repo_module": None, "timing": None}
+        for label, ex, code in (("bare MemoryError run record + first_repo_function 'x'", dict(bare, first_repo_function="x"),
+                                 "FIRST_REPO_FRAME"),
+                                ("bare MemoryError run record + locked_core True", dict(bare, locked_core=True), "LOCKED_CORE"),
+                                ("bare MemoryError run record + python_cause_type ''", dict(bare, python_cause_type=""),
+                                 "PYTHON_CAUSE_TYPE")):
+            self._tool_rejected(drv, label, lambda att, ex=ex: _v25_rr_att(drv, ex, att, "MEMORY"), _v26_place(code),
+                                twice=False)
+        with self.subTest("control: the kernel record twice = deterministic FAIL, once + clean = PASS"):
+            r = _v25_r7(drv, [_v26_exc_att(drv, _v23_kernel_ex(), 1, calls=n), _v26_exc_att(drv, _v23_kernel_ex(), 2, calls=n)])
+            self.assertEqual((r["r7"]["class"], r["r7"].get("deterministic_fail")), (drv.CLASS_FAIL, True))
+            r = _v25_r7(drv, [_v26_exc_att(drv, _v23_kernel_ex(), 1, calls=n), _v2_att(drv, "R7", 2)])
+            self.assertEqual(r["verdict"], drv.VERDICT_PASS)
+        honest_pre = (
+            ("C03 PRE_STEP calls 61645 + python_cause_type 'ArithmeticError' (the registration limit: a writer name)",
+             lambda att: _v26_exc_att(drv, dict(sig, python_cause_type="ArithmeticError"), att, calls=n)),
+            ("the worker's PRE_STEP signal record, calls 0", lambda att: _v26_exc_att(drv, sig, att, calls=0)),
+            ("MEMORY run record (no receipt), the worker's bare record", lambda att: _v25_rr_att(drv, bare, att, "MEMORY")),
+        )
+        for label, make in honest_pre:
+            with self.subTest(f"control once + clean attempt 2 = PASS: {label}"):
+                r = _v25_r7(drv, [make(1), _v2_att(drv, "R7", 2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_RESOURCE, drv.CLASS_OK],
+                                 r["att"][0]["tech_reasons"][:6])
+                self.assertEqual(_v25_place_reasons(r["att"][0]), [])
+                self.assertEqual((r["verdict"], r["verify_rc"]), (drv.VERDICT_PASS, 0))
+        ph = drv.spec_by_tag()["R7"]["phases"]
+        writer_records = []
+        try:
+            cm.grid_ke(None, None)   # raises inside the locked 3A module (a frame of a locked file, PRE_STEP)
+        except Exception as exc:  # noqa: BLE001 - attributed as the arm runner does
+            writer_records.append(("3A grid_ke", drv.attribute_exception(exc, core_returned=False)))
+        try:
+            (lambda: 1 // 0)()       # a lambda frame of a repo file that is not locked
+        except Exception as exc:  # noqa: BLE001
+            writer_records.append(("test-file lambda", drv.attribute_exception(exc, core_returned=False)))
+        try:
+            sum(1 // x for x in (0,))   # a generator-expression frame
+        except Exception as exc:  # noqa: BLE001
+            writer_records.append(("test-file generator expression", drv.attribute_exception(exc, core_returned=False)))
+        try:
+            try:
+                raise ArithmeticError("synthetic")
+            except ArithmeticError:
+                raise KeyError("during handling")
+        except Exception as exc:  # noqa: BLE001
+            writer_records.append(("chained cause", drv.attribute_exception(exc, core_returned=False)))
+        self.assertEqual(len(writer_records), 4)
+        for label, rec in writer_records:
+            with self.subTest(f"control: the writer's own record ({label}) has no place problem"):
+                self.assertEqual(drv.exception_place_problems(rec, ph), [], rec)
+        self.assertEqual(writer_records[0][1]["first_repo_function"], "grid_ke")
+        self.assertIs(writer_records[0][1]["locked_core"], True)
+        self.assertEqual(writer_records[1][1]["first_repo_function"], "<lambda>")
+        self.assertEqual(writer_records[2][1]["first_repo_function"], "<genexpr>")
+        self.assertEqual(writer_records[3][1]["python_cause_type"], "ArithmeticError")
+
+    def test_123_env_change_key_of_the_writer_form(self) -> None:
+        """R3RC5-P103 (RC5-03; recheck key_attacks B · C · F rows): env_record writes the software key from
+        platform.python_version() (CPython's own version text: ASCII letters, digits, '_', '.', '+'), str(np.__version__)
+        and numpy's build-dependency BLAS name and version, the version split on '.', '+', '-' (L753 · L754 · L759 ·
+        L761).  A key field with a character the writer cannot give - a zero-width or format character, a fullwidth or
+        other-script digit, a '.' / '+' / '-' inside a BLAS version part - is record damage, not a changed environment:
+        the permission refuses (SOFTWARE_KEY_FORM:<old|new>.<field>) and the evaluation after it makes every second-run
+        arm TECH-tool (ENV_CHANGE_NOT_ELIGIBLE_SOFTWARE_KEY_FORM) -> 3B0_R3_TECH_HOLD.  A BLAS name changed only in case
+        is the same environment (SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE).  v2.5: these new keys were 'different and
+        complete' -> PASS (the first run's FAIL dropped).  Limit (registration): a forged version of the writer's own form
+        ('3.10.1') still passes.  The whitespace rows of test_118 and the genuine changes stay as they were."""
+        drv = _drv()
+        vals = s202_values()
+        old = _V2_OLD_ENV
+        py = str(old["python_version"])
+        refused = (
+            ("B new python + ZWSP (recheck)", old, dict(old, python_version=py + _V26_ZWSP), f"{_V26_FORM}:new.python_version",
+             _V26_FORM_NOT_ELIGIBLE),
+            ("F old python + ZWSP, new = the honest old key (recheck)", dict(old, python_version=py + _V26_ZWSP), old,
+             f"{_V26_FORM}:old.python_version", _V26_FORM_NOT_ELIGIBLE),
+            ("C new python fullwidth digits (recheck)", old, dict(old, python_version="\uff13.\uff11\uff10.\uff10"),
+             f"{_V26_FORM}:new.python_version", _V26_FORM_NOT_ELIGIBLE),
+            ("C new python arabic-indic digits (recheck)", old, dict(old, python_version="\u0663.\u0661\u0660.\u0660"),
+             f"{_V26_FORM}:new.python_version", _V26_FORM_NOT_ELIGIBLE),
+            ("C new BLAS parts ['1.0'] (env_record splits on '.') (recheck)", old, _v26_env(old, parts=["1.0"]),
+             f"{_V26_FORM}:new.blas_version", _V26_FORM_NOT_ELIGIBLE),
+            ("C new BLAS name 'Synthetic' (case only) (recheck)", old, _v26_env(old, name="Synthetic"), _V25_KEY,
+             _V25_NOT_ELIGIBLE),
+        )
+        for label, env1, env2, err, first in refused:
+            with self.subTest(f"not eligible: {label}"):
+                seen: list = []
+                r = _v26_env_case(drv, vals, env1, env2, seen)
+                self.assertIs(r["pre"]["allowed"], False, r["pre"])
+                self.assertIn(err, r["pre"]["errors"])
+                self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+                for t in TAGS:
+                    self.assertEqual(r["per"][t]["class"], drv.CLASS_TECH_TOOL, (t, r["per"][t].get("tech_reasons")))
+                    self.assertEqual(r["per"][t]["tech_reasons"][0], first, t)
+                self.assertTrue(r["verified"])
+                self.assertIn(False, seen)
+                self.assertIn(True, seen)
+        allowed = (
+            ("a genuine new python 3.11.0", old, _V2_NEW_ENV),
+            ("a genuine new BLAS version parts ['1', '0'] (recheck C control)", old, _v26_env(old, parts=["1", "0"])),
+            ("a Python 3.10 / OpenBLAS-64 key form -> a Python 3.13 / scipy-openblas key form", _v26_key_env(_V26_KEY_A),
+             _v26_key_env(_V26_KEY_B)),
+        )
+        for label, env1, env2 in allowed:
+            with self.subTest(f"eligible (control): {label}"):
+                r = _v26_env_case(drv, vals, env1, env2)
+                self.assertIs(r["pre"]["allowed"], True, r["pre"])
+                self.assertEqual(r["verdict"], drv.VERDICT_PASS)
+                self.assertTrue(r["verified"])
+        new_refused = (
+            ("B new python + BOM U+FEFF", dict(old, python_version=py + "\ufeff"), "python_version"),
+            ("B new python + WJ U+2060", dict(old, python_version=py + "\u2060"), "python_version"),
+            ("B new python + ZWNJ U+200C", dict(old, python_version=py + "\u200c"), "python_version"),
+            ("B new python + ZWJ U+200D", dict(old, python_version=py + "\u200d"), "python_version"),
+            ("B new python + SHY U+00AD", dict(old, python_version=py + "\u00ad"), "python_version"),
+            ("B new python + MVS U+180E", dict(old, python_version=py + "\u180e"), "python_version"),
+            ("B new BLAS part '1' + ZWSP", _v26_env(old, parts=["1" + _V26_ZWSP]), "blas_version"),
+            ("new python superscript three", dict(old, python_version="\u00b3.10.0"), "python_version"),
+            ("new BLAS parts ['1+0'] (env_record splits on '+')", _v26_env(old, parts=["1+0"]), "blas_version"),
+            ("new BLAS parts ['1-0'] (env_record splits on '-')", _v26_env(old, parts=["1-0"]), "blas_version"),
+            ("new numpy + ZWSP", dict(old, numpy_version="1.26.0" + _V26_ZWSP), "numpy_version"),
+            ("new BLAS name + ZWSP", _v26_env(old, name="synthetic" + _V26_ZWSP), "blas_name"),
+            ("new BLAS name fullwidth", _v26_env(old, name="\uff53ynthetic"), "blas_name"),
+        )
+        got = _v26_pre(drv, vals, old, [e for _l, e, _f in new_refused])
+        for (label, _e, field), pre in zip(new_refused, got):
+            with self.subTest(f"permission refused: {label}"):
+                self.assertIs(pre["allowed"], False, pre)
+                self.assertIn(f"{_V26_FORM}:new.{field}", pre["errors"])
+        new_allowed = (
+            ("new numpy 1.26.1", dict(old, numpy_version="1.26.1")),
+            ("new BLAS name 'openblas64'", _v26_env(old, name="openblas64")),
+            ("new python '3.13.0+' (a CPython build from a branch)", dict(old, python_version="3.13.0+")),
+            ("new numpy '2.1.0.dev0+git20240101.abc1234'", dict(old, numpy_version="2.1.0.dev0+git20240101.abc1234")),
+        )
+        got = _v26_pre(drv, vals, old, [e for _l, e in new_allowed])
+        for (label, _e), pre in zip(new_allowed, got):
+            with self.subTest(f"permission given (control): {label}"):
+                self.assertIs(pre["allowed"], True, pre)
+        old_rows = (
+            ("old BLAS name 'SYNTHETIC', new = the honest old key (case only)", _v26_env(old, name="SYNTHETIC"), old,
+             False, _V25_KEY),
+            ("old numpy fullwidth digits + a genuine new python", dict(old, numpy_version="\uff11.26.0"), _V2_NEW_ENV, False,
+             f"{_V26_FORM}:old.numpy_version"),
+            ("old python + trailing space + a genuine new python (control)", dict(old, python_version=py + " "), _V2_NEW_ENV,
+             True, None),
+        )
+        for label, env1, env2, ok, err in old_rows:
+            with self.subTest(f"permission, old key: {label}"):
+                pre = _v26_pre(drv, vals, env1, [env2])[0]
+                self.assertIs(pre["allowed"], ok, pre)
+                if err is not None:
+                    self.assertIn(err, pre["errors"])
+
+    def test_124_runner_guards_refuse_a_key_of_another_form(self) -> None:
+        """R3RC5-P103 (RC5-03, the run path): the --run guard and --env-change-check (the runner's rerun-env asks it)
+        refuse before any work when the first runs' recorded key is this machine's key with a zero-width space after the
+        Python version (env_record never writes it; v2.5: --run went on to the nine workers) or with its BLAS name in
+        upper case (the same environment).  Control: a first run in another environment of the writer's form is
+        allowed."""
+        drv = _drv()
+        vals = s202_values()
+
+        def first_runs(out: Path, env: dict) -> None:
+            suite = {t: [_v2_att(drv, t, 1, vals=vals, env=env)] for t in TAGS}
+            suite["R1"] = [_v2_nan_load(drv, "R1", 1, env=env)]    # one TECH-arm -> the old run is TECH
+            _v2_write(drv, out, suite)
+
+        def run_guard(env: dict) -> tuple:
+            with tempfile.TemporaryDirectory() as td:
+                o = Path(td) / "out"
+                first_runs(o, env)
+                started: list = []
+
+                def stub(task):
+                    started.append(task[0]["arm_id"])
+                    return task[0]["arm_id"], "STUB_NOT_RUN"
+
+                err = io.StringIO()
+                with mock.patch.object(drv, "_run_one_worker", stub), \
+                        mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()), \
+                        contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                    rc = drv.main(["--run", "--out", str(o), "--workers", "1", "--limit-s", "1", "--attempt", "2",
+                                   "--arms", "all", "--env-change-reason", "synthetic_change"])
+                return rc, started, err.getvalue(), sorted(p.name for p in o.glob("*/attempt_2"))
+
+        def change_check(env: dict) -> tuple:
+            with tempfile.TemporaryDirectory() as td:
+                o = Path(td) / "out"
+                first_runs(o, env)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = drv.main(["--env-change-check", "--out", str(o)])
+                return rc, out.getvalue()
+
+        here = drv.env_record()
+        if not drv.software_key_complete(drv.software_key(drv.env_key(here))):
+            self.skipTest("this machine's software key is not complete (no environment change can be asked here)")
+        zw = dict(here, python_version=str(here["python_version"]) + _V26_ZWSP)
+        with self.subTest("--run --env-change-reason, old key + ZWSP: refused before any worker starts"):
+            rc, started, err, att2 = run_guard(zw)
+            self.assertEqual((rc, started, att2), (2, [], []), err[-600:])
+            self.assertIn(f"{_V26_FORM}:old.python_version", err)
+        with self.subTest("--env-change-check, old key + ZWSP: refused"):
+            rc, out = change_check(zw)
+            self.assertEqual(rc, 2, out[-600:])
+            self.assertIn(_V26_FORM, out)
+        name = ((here.get("blas_lapack") or {}).get("blas") or {}).get("name")
+        if isinstance(name, str) and name and name.upper() != name:
+            up = _v26_env(here, name=name.upper())
+            with self.subTest("--run --env-change-reason, old BLAS name in upper case: refused (same environment)"):
+                rc, started, err, att2 = run_guard(up)
+                self.assertEqual((rc, started, att2), (2, [], []), err[-600:])
+                self.assertIn(_V25_KEY, err)
+            with self.subTest("--env-change-check, old BLAS name in upper case: refused"):
+                rc, out = change_check(up)
+                self.assertEqual(rc, 2, out[-600:])
+                self.assertIn(_V25_KEY, out)
+        with self.subTest("control: --env-change-check with first runs in another environment of the writer's form"):
+            rc, out = change_check(_V2_OLD_ENV)
+            self.assertEqual(rc, 0, out[-600:])
+            self.assertIn("ENV_CHANGE_ALLOWED", out)
+
+    def test_125_record_form_rules_cite_their_writer_lines(self) -> None:
+        """v2.6: every rule of the record-form table names writer lines; each citation (line, innermost def / class,
+        the line's text) still reads so in the tool, the table covers exactly the fields its callers read, and every
+        rule has its check."""
+        drv = _drv()
+        src = Path(drv.__file__).read_text(encoding="utf-8")
+        lines = src.splitlines()
+        tree = ast.parse(src)
+        self.assertTrue(drv.RECORD_WRITER_LINES)
+        for key, (ln, fn, text) in drv.RECORD_WRITER_LINES.items():
+            with self.subTest(writer=key):
+                self.assertEqual(lines[ln - 1].strip(), text, (key, ln))
+                self.assertEqual(_v26_qualname_at(tree, ln), fn, (key, ln))
+                self.assertEqual(sum(1 for x in lines if x.strip() == text), 1, f"{key}: the cited text is not unique")
+        used = set()
+        for kind, field, rule, writers in drv.RECORD_FORM_RULES:
+            with self.subTest(rule=f"{kind}.{field}"):
+                self.assertIn(rule, drv._RECORD_FORM_CHECKS)
+                self.assertTrue(writers)
+                for w in writers:
+                    self.assertIn(w, drv.RECORD_WRITER_LINES)
+                used.update(writers)
+        self.assertEqual(used, set(drv.RECORD_WRITER_LINES), "a cited writer line no rule uses")
+        fields = {}
+        for kind, field, _rule, _w in drv.RECORD_FORM_RULES:
+            fields.setdefault(kind, []).append(field)
+        self.assertEqual(fields, {"observer": list(_V26_OBS_FIELDS),
+                                  "exception": ["first_repo_frame", "first_repo_function", "locked_core",
+                                                "python_cause_type"],
+                                  "software_key": list(drv.SOFTWARE_KEY_FIELDS)})
+        self.assertEqual(set(r for _k, _f, r, _w in drv.RECORD_FORM_RULES), set(drv._RECORD_FORM_CHECKS))
+
+    def test_126_record_form_problems_unit(self) -> None:
+        """v2.6: record_form_problems on each rule's edges and on the writers' own records (R3Observer.report, a stand-in
+        core's post-loop exception, attribute_exception), software_key_change_problems, and the three observer readers
+        asking it (spy)."""
+        import platform   # local: only this test reads the interpreter's version text
+        drv = _drv()
+        cap = drv.COUNTER_CAP
+        rfp = drv.record_form_problems
+        good = {"real_projection_calls": 0, "extra_observation_calls": 0, "calls_by_phase": {}}
+        for label, obs, want in (
+                ("zeros", good, []),
+                ("the cap", {"real_projection_calls": cap, "extra_observation_calls": cap, "calls_by_phase": {"PINCH": cap}},
+                 []),
+                ("real cap + 1", dict(good, real_projection_calls=cap + 1), ["real_projection_calls"]),
+                ("real -1", dict(good, real_projection_calls=-1), ["real_projection_calls"]),
+                ("real 1.0", dict(good, real_projection_calls=1.0), ["real_projection_calls"]),
+                ("real True", dict(good, real_projection_calls=True), ["real_projection_calls"]),
+                ("real None", dict(good, real_projection_calls=None), ["real_projection_calls"]),
+                ("extra '0'", dict(good, extra_observation_calls="0"), ["extra_observation_calls"]),
+                ("calls_by_phase None", dict(good, calls_by_phase=None), ["calls_by_phase"]),
+                ("calls_by_phase list", dict(good, calls_by_phase=[]), ["calls_by_phase"]),
+                ("calls_by_phase key 5", dict(good, calls_by_phase={5: 0}), ["calls_by_phase"]),
+                ("calls_by_phase PINCH cap + 1", dict(good, calls_by_phase={"PINCH": cap + 1}), ["calls_by_phase"]),
+                ("calls_by_phase PINCH 1.0", dict(good, calls_by_phase={"PINCH": 1.0}), ["calls_by_phase"]),
+                ("all absent", {}, list(_V26_OBS_FIELDS)),
+                ("not a table", [], list(_V26_OBS_FIELDS))):
+            with self.subTest(observer=label):
+                self.assertEqual(rfp("observer", obs), want)
+        with self.subTest("observer: the writer's own report"):
+            o = drv.R3Observer(drv.spec_by_tag()["R7"]["phases"], 0.3)
+            self.assertEqual(rfp("observer", o.report(None)), [])
+        drv2, rec_post = TestR3V04PostLoop()._run(_fake_core_factory(nan_field="u_el_release_start_per_disk"), attempt=1)
+        _d, rec_ok = TestR3V04PostLoop()._run(_fake_core_factory(), attempt=1)
+        with self.subTest("the arm runner's own receipts (stand-in core): observer and post-loop exception forms"):
+            self.assertIsNotNone(rec_post["exception"])
+            self.assertEqual(rfp("exception", rec_post["exception"]), [], rec_post["exception"])
+            self.assertEqual(rfp("observer", rec_post["observer"]), [])
+            self.assertEqual(rfp("observer", rec_ok["observer"]), [])
+        kx = _v23_kernel_ex()
+        for label, ex, want in (
+                ("kernel record", kx, []),
+                ("signal record", _v23_signal_ex(drv), []),
+                ("bare MemoryError record", {"type": "MemoryError", "first_repo_module": None, "timing": None}, []),
+                ("line None", dict(kx, first_repo_line=None), ["first_repo_frame"]),
+                ("function None", dict(kx, first_repo_function=None), ["first_repo_frame"]),
+                ("module None, line and function filled", dict(kx, first_repo_module=None),
+                 ["first_repo_frame", "locked_core"]),
+                ("module ''", dict(kx, first_repo_module=""), ["first_repo_frame", "locked_core"]),
+                ("module ['x']", dict(kx, first_repo_module=["x"]), ["first_repo_frame", "locked_core"]),
+                ("function 'other' (3B)", dict(kx, first_repo_function="other"), ["first_repo_function"]),
+                ("function 'grid_ke' on 3B", dict(kx, first_repo_function="grid_ke"), ["first_repo_function"]),
+                ("function 'grid_ke' on 3A", dict(kx, first_repo_module="scripts/coating_mpm_stage3a.py",
+                                                  first_repo_function="grid_ke"), []),
+                ("function '<module>' on 3B", dict(kx, first_repo_function="<module>"), []),
+                ("function '<lambda>' on a file that is not locked",
+                 dict(kx, first_repo_module=DRIVER_REL, first_repo_function="<lambda>", locked_core=False), []),
+                ("function '<nope>' on a file that is not locked",
+                 dict(kx, first_repo_module=DRIVER_REL, first_repo_function="<nope>", locked_core=False),
+                 ["first_repo_function"]),
+                ("function 'a b' on a file that is not locked",
+                 dict(kx, first_repo_module=DRIVER_REL, first_repo_function="a b", locked_core=False),
+                 ["first_repo_function"]),
+                ("locked_core False on 3B", dict(kx, locked_core=False), ["locked_core"]),
+                ("locked_core None on 3B", dict(kx, locked_core=None), ["locked_core"]),
+                ("locked_core True on the driver", dict(kx, first_repo_module=DRIVER_REL, locked_core=True), ["locked_core"]),
+                ("cause 'ArithmeticError'", dict(kx, python_cause_type="ArithmeticError"), []),
+                ("cause ''", dict(kx, python_cause_type=""), ["python_cause_type"]),
+                ("cause '   '", dict(kx, python_cause_type="   "), ["python_cause_type"]),
+                ("cause 'A B'", dict(kx, python_cause_type="A B"), ["python_cause_type"]),
+                ("cause 'A\\tB'", dict(kx, python_cause_type="A\tB"), ["python_cause_type"]),
+                ("cause + ZWSP", dict(kx, python_cause_type="KeyError" + _V26_ZWSP), ["python_cause_type"]),
+                ("cause + BOM", dict(kx, python_cause_type="KeyError\ufeff"), ["python_cause_type"]),
+                ("cause fullwidth", dict(kx, python_cause_type="\uff2beyError"), ["python_cause_type"]),
+                ("cause 5", dict(kx, python_cause_type=5), ["python_cause_type"]),
+                ("not a table", None, ["first_repo_frame", "first_repo_function", "locked_core", "python_cause_type"])):
+            with self.subTest(exception=label):
+                self.assertEqual(rfp("exception", ex), want)
+        with self.subTest("module_code_names: a locked file's code objects; a missing file has none"):
+            names = drv.module_code_names("scripts/coating_mpm_stage3b.py")
+            self.assertIn("_run_multifield_7disk_core", names)
+            self.assertIn("<module>", names)
+            self.assertNotIn("grid_ke", names)
+            self.assertIn("grid_ke", drv.module_code_names("scripts/coating_mpm_stage3a.py"))
+            self.assertEqual(drv.module_code_names("scripts/no_such_file_v26.py"), frozenset())
+        here = drv.software_key(drv.env_key(drv.env_record()))
+        with self.subTest("software key: this machine's key (when complete) and test_123's two key forms are writer forms"):
+            forms = [drv.software_key(drv.env_key(_v26_key_env(k))) for k in (_V26_KEY_A, _V26_KEY_B)]
+            for k in ([here] if drv.software_key_complete(here) else []) + forms:
+                self.assertEqual(rfp("software_key", dict(zip(drv.SOFTWARE_KEY_FIELDS, k))), [], k)
+            self.assertIsNotNone(drv._PYTHON_VERSION_RE.fullmatch(platform.python_version()))
+            self.assertIsNotNone(drv._NUMPY_VERSION_RE.fullmatch(str(np.__version__)))
+        old = drv.software_key(drv.env_key(_V2_OLD_ENV))
+        new = drv.software_key(drv.env_key(_V2_NEW_ENV))
+        zw = drv.software_key(drv.env_key(dict(_V2_OLD_ENV, python_version="3.11.0" + _V26_ZWSP)))
+        case = drv.software_key(drv.env_key(_v26_env(_V2_OLD_ENV, name="SYNTHETIC")))
+        for label, a, b, want in (
+                ("a genuine change", old, new, []),
+                ("new + ZWSP", old, zw, [f"{_V26_FORM}:new.python_version"]),
+                ("old + ZWSP", zw, new, [f"{_V26_FORM}:old.python_version"]),
+                ("BLAS name case only", old, case, [_V25_KEY]),
+                ("same key", old, old, [_V25_KEY]),
+                ("old not a key", None, new, [f"{_V26_FORM}:old.{f}" for f in drv.SOFTWARE_KEY_FIELDS])):
+            with self.subTest(software_key_change=label):
+                self.assertEqual(drv.software_key_change_problems(a, b), want)
+        seen: list = []
+        real = drv.record_form_problems
+
+        def spy(kind, rec):
+            seen.append((sys._getframe(1).f_code.co_name, kind))
+            return real(kind, rec)
+
+        with mock.patch.object(drv, "record_form_problems", spy):
+            a_pre = _v26_exc_att(drv, _v23_signal_ex(drv), 1, calls=0)
+            a_in = _v26_exc_att(drv, _v23_kernel_ex(), 1, calls=_R7_R5)
+            for a in (a_pre, a_in):
+                drv.classify_attempt(a["receipt"], a["run_record"], drv.spec_by_tag()["R7"])
+        with self.subTest("the observer counters are read through the one check at the three places"):
+            for want in (("classify_attempt", "observer"), ("record_identity_problems", "observer"),
+                         ("exception_place_problems", "observer"), ("exception_place_problems", "exception")):
+                self.assertIn(want, seen)
 
 
 class TestR3Readme(unittest.TestCase):
