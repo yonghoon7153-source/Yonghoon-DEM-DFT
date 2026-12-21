@@ -1,2 +1,3 @@
 ⛔ docs/reviews/doc_refs_sha_exceptions.tsv: 없는 문서를 가리킨다 — docs/reviews/coating_mpm_cluster_stage2b_20261203/results.md
 rc=1 (sparse: the one expected line only)
+main tree (세션 반입 12-21): REPORT.md 의 상대 경로 셋 (L5 `v25/notes.md` · `v25/tests_first_red_20261221.md` · L108 `v23/checks/frozen_blob_compare_v23.txt`) 이 본 트리 check_doc_refs 에서 없는 경로로 잡혀 리포 경로로 바꿈 (경로만 · 뜻 그대로)

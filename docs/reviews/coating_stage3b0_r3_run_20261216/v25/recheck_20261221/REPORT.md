@@ -2,7 +2,7 @@
 
 # 코팅 3B-0 r3 도구 v2.5 — 독립 짧은 재확인 (2026-12-21 · DEVELOPMENT_DATA_ONLY · 판정 아님)
 
-- 검토자는 고친 사람이 아니다.  판정은 고친 쪽 기록 (`v25/notes.md` · `v25/tests_first_red_20261221.md` · `v25/evidence/` · v2.5 커밋 본문 · 원장 note) 을 열기 전에 `out/judgments_before_notes.txt` 에 먼저 적었다 (첫 줄 `2026-12-21T08:17:14Z`).  노트를 읽은 뒤의 생각은 §9 에만 적는다.
+- 검토자는 고친 사람이 아니다.  판정은 고친 쪽 기록 (`docs/reviews/coating_stage3b0_r3_run_20261216/v25/notes.md` · `docs/reviews/coating_stage3b0_r3_run_20261216/v25/tests_first_red_20261221.md` · `v25/evidence/` · v2.5 커밋 본문 · 원장 note) 을 열기 전에 `out/judgments_before_notes.txt` 에 먼저 적었다 (첫 줄 `2026-12-21T08:17:14Z`).  노트를 읽은 뒤의 생각은 §9 에만 적는다.
 - 대상 = HEAD `d25228086` (도구 sha256 `4002af75c3b0c448…` 확인).  기준 = v2.4 `048b80800` (도구 sha256 `18dbea2e7f9ee336…`).
 - 같은 탐침을 리포 밖 두 사본 (v24 · v25) 에 돌렸다.  사본의 모든 파일 = 두 커밋의 git blob 과 같다 (v24 1,523 / 1,523 · v25 1,525 / 1,525 · `out/copies_check_v24.txt` · `out/copies_check_v25.txt`).  재현 = `README.md`.
 - 지위: 등록 런 0 · 서버 0 · GPU 0 · 망 0.  신호 = 같은 프로세스 안 `TerminationSignal` (추적 훅) · 실제 OS 신호는 `unshare -pf --mount-proc` 안 SIGALRM 실험 하나 (자기 프로세스만 · kill 없음).  MPM 적분 = 12 칸 · 씨앗 202 연기 런만 (등록 팔 아님).  Python 3.13.18.
@@ -105,7 +105,7 @@
 
 ## 7. 동결 17 · 핀
 
-- 동결 17 (`v23/checks/frozen_blob_compare_v23.txt` 목록): `7aa3fb519` blob = HEAD blob = 작업 파일 blob = 목록 blob → **17 / 17 같음** (`out/frozen17.txt`).
+- 동결 17 (`docs/reviews/coating_stage3b0_r3_run_20261216/v23/checks/frozen_blob_compare_v23.txt` 목록): `7aa3fb519` blob = HEAD blob = 작업 파일 blob = 목록 blob → **17 / 17 같음** (`out/frozen17.txt`).
 - 생성기 `python3 -B scripts/make_coating_stage3b0_r3_block.py --check` → `CHECK_OK r3_block.txt md5=044b1a2e255ed696dc9cd1a3738f79ca pins=20` (rc 0 · `out/maker_check.txt`).
 - `check_doc_refs` (이 폴더를 더한 작업 트리) = 지시서가 예고한 sparse 한 줄 (`doc_refs_sha_exceptions.tsv` → stage 2B `results.md`) 만 · 통과로 본다 (`out/check_doc_refs.txt`).
 - 지문 (HEAD): 도구 `4002af75c3b0c448…` · 시험 `ab2c43daa0b4fca2…` · 실행기 `92256764075572c3…` · 블록 `30e9a2b2da2b8daf…` · 생성기 `0899f7bcb2d55c10…` (v2.4 와 같음).
