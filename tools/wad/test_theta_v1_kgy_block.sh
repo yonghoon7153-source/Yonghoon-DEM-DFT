@@ -1894,6 +1894,7 @@ f94() { mk_case f94 wt; put_job; run_fet4 "$FET"; local R L
     [ "$L" = "$JID $(dgof "$R")" ] && has "== ⑤ 로컬 회수 ref" && has "  다이제스트 DG $(dgof "$R")" && has "  ✓ 로컬 회수 커밋 $R (부모 ${BASE:0:12}" && no_fetch_refs && no_srx_warn'
   chk "f94 서식 목록 — 파일:줄만 (내용 안 찍음 · 값 없음) · 파일마다 수 · 봉인 줄 · 보기 명령 (그 커밋 · 봉인은 따옴표 안 글만)" eval 'has "  서식 목록 — " && has "  서식 v1_uma_energies.json:1" &&
     grep -q "^  보기 (이 기계에서만 .*git -C ~/work/wt_gbth show $R:$DSTR/v1_uma_energies.json | grep -aoE " "$CUR/out4.txt" && ! grep -aqF "E_eV" "$CUR/out4.txt" && ! grep -aqE "[0-9]\.[0-9]{5,}" "$CUR/out4.txt"'
+  sleep 1   # 12-21 메인 세션 (GU 합친 트리 전수 변이 — f94 '그대로여도 다시 만듦' 초록): 회수 커밋과 같은 초에 다시 만든 커밋은 바이트까지 같아 SHA 대조가 못 가린다 — 사람이 목록을 보는 틈을 흉내
   run_psh ""
   chk "f94 push 블록 (§4 끝 줄의 ID · DG) — push 한 번 · 올린 커밋 = 로컬 회수 커밋 (origin 그대로라 그대로) · 로컬 회수 ref 지움 · 내용 = 사본" eval '[ "$LAST_RC" = 0 ] && [ "$(psh_pushed)" = 1 ] && [ "$(origin_sha)" = "$R" ] && [ -z "$(cref)" ] &&
     has "  origin 그대로 (${BASE:0:12})" && has "✅ 올렸다 — ${R:0:12}" && verify_pushed'; }
