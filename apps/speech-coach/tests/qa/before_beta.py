@@ -52,15 +52,18 @@ with sync_playwright() as w:
   tap('끝내기');p.locator('.screen-report').wait_for()
   print('full and remembered PASS')
  if sys.argv[1]=='pc':
-  goto('#home')
+  # Seed this disposable origin before the app starts. Its greeting also writes to storage.
+  assert p.goto(base+'privacy/').status==200
   p.evaluate("""async()=>{
-    const key='rehearsal-lab/v1', d=JSON.parse(localStorage.getItem(key));
+    const key='rehearsal-lab/v1', d={settings:{}};
     d.prepMemo='보관할 메모';d.settings.bridgeUrl='https://review.invalid/'+'a'.repeat(90);
     d.sessions=[{id:'demo',date:'2026-06-12',summary:{durationSec:180,syllablesPerMin:null},topic:'핵심어'.repeat(24),qa:[],timeline:[],findings:[],video:{key:'demo',mime:'video/webm',bytes:1500,parts:2}}];
     localStorage.setItem(key,JSON.stringify(d));
     await new Promise((ok,fail)=>{let r=indexedDB.open('rehearsal-lab-video',1);r.onupgradeneeded=()=>r.result.createObjectStore('videos');r.onsuccess=()=>{let db=r.result,t=db.transaction('videos','readwrite'),file=new Blob(['a'.repeat(750)],{type:'video/webm'});t.objectStore('videos').put({blob:file,more:[file],meta:d.sessions[0].video},'demo');t.oncomplete=()=>{db.close();ok()}};r.onerror=fail})
   }""")
-  p.reload();tap('기록');tap('다음날 피드백 · 파일 관리');tap('피드백 받기')
+  goto('#home');tap('기록')
+  assert data()['sessions'][0]['id']=='demo' and data()['settings']['bridgeUrl'].startswith('https://review.invalid/')
+  tap('다음날 피드백 · 파일 관리');tap('피드백 받기')
   d=p.locator('dialog');d.wait_for()
   assert '1,500' in d.inner_text() and '얼굴' in d.inner_text() and '목소리' in d.inner_text() and 'review.invalid' in d.inner_text()
   assert p.evaluate('document.activeElement.innerText')=='취소'
