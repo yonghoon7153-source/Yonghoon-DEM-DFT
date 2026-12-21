@@ -1,0 +1,21 @@
+MGN-V2-RECHECK-1221 INDEPENDENT VERIFICATION EVIDENCE (Antigravity)
+
+[S0. DIFF_AND_HISTORY]
+HISTORY_OK: commits=18c0a7ce5,4721f770b,729f2fff7 v1_to_v2=+63/-32 4721f770b=+6/-4 18c0a7ce5=+1/-1 tail_diff=0 sha16=f3963d96dd91fc2e
+
+[S1. NUMBERS_AND_DECK_REPRO]
+MGN01_ARITH: W_ratio=0.316 -> geom=0.09986(~0.10) min=0.316 arith=-0.368(impossible) R*_ratio=(AM_P:1.80,AM_S:1.60) thresh_P=(min:0.556,geom:0.309,arith:0.111) thresh_S=(min:0.625,geom:0.391,arith:0.250)
+DECK_BO_AND_WALL: Bo_code=(SE-SE:21.244,B2U_SE-AMP:12.09,B2C_SE-AMP:38.24) Bo_po_SS=3.147 AM_P_wall_ratio=3.16228 AM_S_wall_ratio=3.16228 sqrt10=3.16228 SE_wall_over_SS=0.1012
+JSON_NUMBERS_EXACT: B1U->B2U_cluster=(43.15%->74.08%) B1U->B2U_attach=(8.30%->10.99%) B2_CU_cluster=-1.815%p[-1.856,-1.773] B2_CU_attach=+4.004%p[+3.912,+4.108]
+
+[S2. LITDB_AND_MATRIX_CHECKS]
+LITDB_VERIFIED: matrix_rows=77(cards=67,titles=10) yeokyung_our_lab=True jongjun_our_lab=False figueroa_cap_exact=True
+
+[S3. NEW_P2_P3_CHECKS]
+P2-01 L54_PREREG_MISMATCH: L5_zero_res=True L48_post_submit=True L54_formal_sealed_P0=True L87_has_result=True reg_dev_post_submit=True
+P3-01 REFS_AND_NAMING: 44f7edbd_direct_revparse=False b24da798b_traces_44f=True L61_bare_Lee2026=True L164_bare_fr_md=True
+P3-02 L89_NON_EXCLUSIVE_PAIR: L89_says_daerip_dul_then_decouples=True
+P3-03 DENSITY_GEN_NOTE: gen1(alpha=0.417,BoSS/AA=194.4,ab3=5.72e-04) vs deck_lab20261014(alpha=0.338,BoSS/AA=239.5,ab3=4.64e-04) thresh_unaffected=True
+MGN04_CLOSURE_SCAN: unrestricted_first_hits=0
+
+SUMMARY: VERDICT=GO MGN_01_07(7_CLOSED,0_PARTIAL,0_OPEN) MGN_Q(Q3_Q7_CLOSED,Q1_PARTIAL_P2) NEW_P1=0 NEW_P2=1 NEW_P3=3 ALL_PASSED=True
