@@ -282,7 +282,10 @@
     {% set is_seoul_zone = z.zone in ('동남권', '도심권', '서북권', '동북권', '서남권') %}
     {% set z_wow = z.get('avg_wow_pct') if z is mapping else z.avg_wow_pct %}
     {% set l_wow = z.get('leader_wow_pct') if z is mapping else z.leader_wow_pct %}
-    <button type="button" class="re-zone-card {% if z_wow is not none and z_wow > 0.01 %}is-up{% elif z_wow is not none and z_wow < -0.01 %}is-down{% else %}is-flat{% endif %}" data-open-re-region="{{ z.leader_kb_code }}">
+    {% set l_kb = z.get('leader_kb_code') if z is mapping else z.leader_kb_code %}
+    {% set l_name = z.get('leader_name') if z is mapping else z.leader_name %}
+    {% if l_kb %}
+    <button type="button" class="re-zone-card {% if z_wow is not none and z_wow > 0.01 %}is-up{% elif z_wow is not none and z_wow < -0.01 %}is-down{% else %}is-flat{% endif %}" data-open-re-region="{{ l_kb }}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;width:100%;">
         <span style="display:inline-flex;align-items:center;gap:5px;">
           <span class="re-zone-sido {% if is_seoul_zone %}is-seoul{% else %}is-gg{% endif %}">{{ '서울' if is_seoul_zone else '경기' }}</span>
@@ -291,8 +294,21 @@
         <span class="mono {% if z_wow is not none and z_wow > 0 %}up{% elif z_wow is not none and z_wow < 0 %}down{% else %}muted{% endif %}" style="font-weight:760;">{% if z_wow is not none %}{{ "%+.2f"|format(z_wow) }}%{% else %}—{% endif %}</span>
       </div>
       <div class="muted" style="font-size:12px;">평균 {{ "%.1f"|format(z.avg_sale_eok) }}억 · 전세가율 {{ "%.0f"|format(z.avg_jeonse_ratio) }}%</div>
-      <div style="margin-top:5px;font-size:12px;color:var(--ink-2);">선도: <strong style="color:var(--ink);">{{ z.leader_name }}</strong> ({% if l_wow is not none %}{{ "%+.2f"|format(l_wow) }}%{% else %}—{% endif %})</div>
+      <div style="margin-top:5px;font-size:12px;color:var(--ink-2);">선도: <strong style="color:var(--ink);">{{ l_name }}</strong> ({% if l_wow is not none %}{{ "%+.2f"|format(l_wow) }}%{% else %}—{% endif %})</div>
     </button>
+    {% else %}
+    <div class="re-zone-card is-flat" aria-disabled="true">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;width:100%;">
+        <span style="display:inline-flex;align-items:center;gap:5px;">
+          <span class="re-zone-sido {% if is_seoul_zone %}is-seoul{% else %}is-gg{% endif %}">{{ '서울' if is_seoul_zone else '경기' }}</span>
+          <strong style="font-size:.94rem;">{{ z.zone }}</strong>
+        </span>
+        <span class="mono muted" style="font-weight:760;">—</span>
+      </div>
+      <div class="muted" style="font-size:12px;">평균 {{ "%.1f"|format(z.avg_sale_eok) }}억 · 전세가율 {{ "%.0f"|format(z.avg_jeonse_ratio) }}%</div>
+      <div style="margin-top:5px;font-size:12px;color:var(--ink-2);">선도: <span class="muted">주간 집계 대기</span> (—)</div>
+    </div>
+    {% endif %}
     {% endfor %}
   </div>
 </section>

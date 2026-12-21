@@ -630,12 +630,21 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
             zone_map.setdefault(r["zone"], []).append(r)
         zone_summary = []
         for zname, rows in zone_map.items():
-            valid_wows = [x["wow_sale_pct"] for x in rows if x["wow_sale_pct"] is not None]
-            # R2-P0-03 (R3): 전 지역 주간 변동률이 결측이면 0.00%로 위장하지 않고 None 보존!
+            valid_wow_rows = [x for x in rows if x["wow_sale_pct"] is not None]
+            valid_wows = [x["wow_sale_pct"] for x in valid_wow_rows]
+            # R2-P0-03 (R5): 전 지역 주간 변동률이 결측이면 평균·선도 지역·클릭 코드 모두 None 보존 (허위 선도 지역 미생성!)
             avg_wow: float | None = round(sum(valid_wows) / len(valid_wows), 2) if valid_wows else None
             avg_sale = round(sum(x["sale_eok"] for x in rows) / len(rows), 2)
             avg_jr = round(sum(x["jeonse_ratio"] for x in rows) / len(rows), 1)
-            lead = max(rows, key=lambda x: x["wow_sale_pct"] if x["wow_sale_pct"] is not None else -999.0)
+            if valid_wow_rows:
+                lead = max(valid_wow_rows, key=lambda x: (x["wow_sale_pct"], x["y1_sale_pct"] if x["y1_sale_pct"] is not None else -999.0))
+                leader_name: str | None = lead["name"]
+                leader_kb_code: str | None = lead["kb_code"]
+                leader_wow_pct: float | None = lead["wow_sale_pct"]
+            else:
+                leader_name = None
+                leader_kb_code = None
+                leader_wow_pct = None
             zone_summary.append({
                 "zone": zname,
                 "sido": rows[0]["sido"],
@@ -643,9 +652,9 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
                 "avg_wow_pct": avg_wow,
                 "avg_sale_eok": avg_sale,
                 "avg_jeonse_ratio": avg_jr,
-                "leader_name": lead["name"],
-                "leader_kb_code": lead["kb_code"],
-                "leader_wow_pct": lead["wow_sale_pct"],
+                "leader_name": leader_name,
+                "leader_kb_code": leader_kb_code,
+                "leader_wow_pct": leader_wow_pct,
             })
         zone_summary.sort(key=lambda z: z["avg_wow_pct"] if z["avg_wow_pct"] is not None else -999.0, reverse=True)
 
@@ -743,20 +752,26 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
 
             try:
                 if has_sheet or has_brief or has_ready:
-                    comic_src = sheet_p if has_sheet else (alt_comic_p if alt_comic_p.is_file() else None)
-                    if has_ready and comic_src is None:
+                    # R2-P1-04 (R5): 공개 만화 아카이브가 사용하는 sheet.jpg 필수 (대체 파일명으로 우회 승격 차단!)
+                    if not has_sheet:
                         raise RuntimeError(
-                            f"당일 만화 시트({sheet_p.name}) 누락 상태로 ready_for_codex.json/날짜별 브리핑 동기화 불가"
+                            f"공개 만화 시트({sheet_p.name}) 누락 — 아카이브·ready 세대 불일치 방지를 위해 승격 중단"
+                        )
+                    sheet_hash = sha256_file(sheet_p)
+                    if alt_comic_p.is_file() and sha256_file(alt_comic_p) != sheet_hash:
+                        raise RuntimeError(
+                            f"공개 시트({sheet_p.name})와 동기화 만화({alt_comic_p.name}) SHA-256 불일치 — 승격 중단"
                         )
                     b_hash = atomic_write_json(day_brief_p, briefing)
                     if has_ready:
                         ready_obj = json.loads(ready_path.read_text(encoding="utf-8-sig"))
                         if not isinstance(ready_obj, dict):
                             raise RuntimeError("ready_for_codex.json 구조가 dict가 아닙니다")
+                        ready_obj["date"] = as_of_date
                         ready_obj["run_id"] = run_id
                         ready_obj["release_tag"] = release_tag
                         ready_obj["briefing_sha256"] = b_hash
-                        ready_obj["comic_sha256"] = sha256_file(comic_src)
+                        ready_obj["comic_sha256"] = sheet_hash
                         ready_obj["updated_at"] = generated_at
                         atomic_write_json(ready_path, ready_obj)
 

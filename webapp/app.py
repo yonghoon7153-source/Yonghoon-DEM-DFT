@@ -1553,17 +1553,26 @@ def _re_sanitize_briefing(b: dict | None) -> dict:
         for k in ("date", "title", "subtitle", "storyline_summary", "sheet_image", "sheet_v", "episode_date")
         if k in raw_comic
     }
+    safe_stories = []
+    if isinstance(b.get("stories"), list):
+        for st in b["stories"]:
+            if not isinstance(st, dict):
+                continue
+            item = dict(st)
+            item["story_arc"] = [a for a in (st.get("story_arc") if isinstance(st.get("story_arc"), list) else []) if isinstance(a, dict)]
+            item["watch_areas"] = [w for w in (st.get("watch_areas") if isinstance(st.get("watch_areas"), list) else []) if isinstance(w, dict)]
+            safe_stories.append(item)
     return {
         "as_of_date": b.get("as_of_date", "-"),
         "generated_at": b.get("generated_at", ""),
         "headline": b.get("headline", ""),
-        "summary_3lines": b.get("summary_3lines") if isinstance(b.get("summary_3lines"), list) else [],
-        "stories": b.get("stories") if isinstance(b.get("stories"), list) else [],
+        "summary_3lines": [x for x in (b.get("summary_3lines") if isinstance(b.get("summary_3lines"), list) else []) if isinstance(x, str)],
+        "stories": safe_stories,
         "comic": safe_comic,
-        "news": b.get("news") if isinstance(b.get("news"), list) else [],
-        "youtube": b.get("youtube") if isinstance(b.get("youtube"), list) else [],
+        "news": [x for x in (b.get("news") if isinstance(b.get("news"), list) else []) if isinstance(x, dict)],
+        "youtube": [x for x in (b.get("youtube") if isinstance(b.get("youtube"), list) else []) if isinstance(x, dict)],
         "kei_inbox": sanitize_kei_inbox_public(b.get("kei_inbox")),
-        "archive": b.get("archive") if isinstance(b.get("archive"), list) else [],
+        "archive": [x for x in (b.get("archive") if isinstance(b.get("archive"), list) else []) if isinstance(x, dict)],
     }
 
 
@@ -1694,7 +1703,8 @@ def api_re_briefing():
 def api_re_briefing_by_date(date_str: str):
     if not RC.is_valid_calendar_date(date_str):
         abort(404)
-    raw = RC.load_briefing(target_date=date_str)
+    rel_dir = RC.active_release_dir()
+    raw = RC.load_briefing(target_date=date_str, rel_dir=rel_dir)
     if raw is None:
         abort(404)
     return _re_json_response(_re_sanitize_briefing(raw))

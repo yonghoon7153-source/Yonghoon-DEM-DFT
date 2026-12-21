@@ -310,8 +310,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3335,127.0714,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 수지구+아파트+시세+실거래가",
-    "run_id": 8,
-    "release_tag": "re_run_0008_20261221"
+    "run_id": 9,
+    "release_tag": "re_run_0009_20261221"
   },
   "4146100000": {
     "kb_code": "4146100000",
@@ -565,8 +565,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2036,127.2529,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 처인구+아파트+시세+실거래가",
-    "run_id": 8,
-    "release_tag": "re_run_0008_20261221"
+    "run_id": 9,
+    "release_tag": "re_run_0009_20261221"
   },
   "4125000000": {
     "kb_code": "4125000000",
@@ -816,7 +816,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9163,127.0779,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동두천시+아파트+시세+실거래가",
-    "run_id": 8,
-    "release_tag": "re_run_0008_20261221"
+    "run_id": 9,
+    "release_tag": "re_run_0009_20261221"
   }
 }

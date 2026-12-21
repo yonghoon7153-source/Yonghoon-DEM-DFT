@@ -186,7 +186,8 @@ def allocate_run_id(
     inbox_used: int,
     created_at: str,
 ) -> int:
-    """R2-P1-04 (R3): 빈 DB 초기 복구 시에도 활성 latest/releases 최댓값+1로 단번에 단조 증가 run_id 할당."""
+    """R2-P1-04 (R5): 빈 DB 복구 시 활성 최댓값+1 할당 + 직전 장애로 잔존한 running 이력 자동 failed 정리."""
+    conn.execute("UPDATE re_runs SET status='failed' WHERE status='running'")
     prev_active = _current_pointer_run_id()
     row = conn.execute("SELECT COALESCE(MAX(run_id), 0) FROM re_runs").fetchone()
     db_max = int(row[0] or 0) if row else 0
@@ -237,6 +238,9 @@ def promote_release(
 ) -> dict[str, Any]:
     """불변 releases/run_<id> 생성 → 필수 논리 무결성 검증 → latest/·포인터·후속 동기화 원자적 롤백 보장 승격."""
     ensure_dirs()
+    promo_flag = DATA_DIR / ".release_promoting"
+    if promo_flag.exists():
+        raise RuntimeError("직전 승격 미복구 상태(.release_promoting 존재) — 복구 완료 전 신규 승격 차단")
     prev_rid = _current_pointer_run_id()
     if prev_rid > 0 and run_id <= prev_rid:
         raise RuntimeError(f"단조 증가 위반: 신규 run_id({run_id}) <= 현재 활성/이전 run_id({prev_rid})")
@@ -296,19 +300,20 @@ def promote_release(
         if not ok_logic:
             raise RuntimeError(f"승격 직전 논리 무결성 검증 실패: {logic_reason}")
 
+    # R2-P1-04 (R5): 기존 포인터 백업을 먼저 확보한 뒤에만 .uncommitted 제거 및 .release_promoting 생성!
+    ptr_path = DATA_DIR / "current_release.json"
+    prev_ptr_bytes: bytes | None = ptr_path.read_bytes() if ptr_path.is_file() else None
+
     try:
         marker.unlink()
     except OSError:
         pass
 
-    # P1-14 + R2-P1-03/04 (R4): latest 교체 → post_promote_sync(브리핑·ready·DB확정) → 포인터 최종 원자 전환!
+    # P1-14 + R2-P1-03/04 (R5): latest 교체 → post_promote_sync(브리핑·ready·DB확정) → 포인터 최종 원자 전환!
     # Flask는 current_release.json이 최종 전환되기 전까지 직전 불변 releases/run_XXXX를 읽으므로 중간 세대 노출 0건!
-    promo_flag = DATA_DIR / ".release_promoting"
     promo_flag.write_text(f"{run_id}\n", encoding="utf-8")
     stage_latest = DATA_DIR / f".latest_staging_{os.getpid()}"
     old_latest = DATA_DIR / f".latest_old_{os.getpid()}"
-    ptr_path = DATA_DIR / "current_release.json"
-    prev_ptr_bytes: bytes | None = ptr_path.read_bytes() if ptr_path.is_file() else None
     moved_old = False
     swapped = False
     ptr_written = False

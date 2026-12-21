@@ -847,6 +847,18 @@
     return state.geoPromise;
   }
 
+  function parseStrictRunId(val) {
+    // R2-P1-05 (R5): [8]·boolean·객체 등 비원시 타입 수용 차단 — 양의 정수 또는 순수 숫자 문자열만 허용!
+    if (typeof val === "number") {
+      return Number.isSafeInteger(val) && val > 0 ? val : null;
+    }
+    if (typeof val === "string" && /^[1-9]\d*$/.test(val.trim())) {
+      const n = Number(val.trim());
+      return Number.isSafeInteger(n) && n > 0 ? n : null;
+    }
+    return null;
+  }
+
   async function loadRegionsIndex(cacheBust) {
     try {
       const url = cacheBust ? `/api/re/regions.json?_r=${Date.now()}` : "/api/re/regions.json";
@@ -858,11 +870,8 @@
       }
       const list = payload.items;
       const nextTag = typeof payload.release_tag === "string" ? payload.release_tag.trim() : "";
-      const nextRunNum = (payload.run_id !== null && payload.run_id !== "" && typeof payload.run_id !== "boolean")
-        ? Number(payload.run_id)
-        : NaN;
-      const nextRunId = Number.isInteger(nextRunNum) && nextRunNum > 0 ? nextRunNum : null;
-      // R2-P1-05 (R4): 색인 자체의 필수 세대 정보(release_tag·run_id) 누락 시 즉시 거부!
+      const nextRunId = parseStrictRunId(payload.run_id);
+      // R2-P1-05 (R4/R5): 색인 자체의 필수 세대 정보(release_tag·run_id) 누락·비정상 타입 시 즉시 거부!
       if (!nextTag || nextRunId == null) {
         throw new Error("MISSING_INDEX_GENERATION");
       }
@@ -898,6 +907,7 @@
     if (!_retried && state.detailCache[kbCode]) return state.detailCache[kbCode];
     const isStatic = document.body.getAttribute("data-static-build") === "1";
     const regMeta = state.regionsByCode[kbCode];
+    const expectedBucket = (regMeta && typeof regMeta.detail_bucket === "string" && regMeta.detail_bucket) || md5Bucket16(kbCode);
     let detail = null;
     if (!isStatic) {
       try {
@@ -909,7 +919,7 @@
     }
     if (!detail) {
       // P0-01: regions.json의 detail_bucket 우선 + 수정된 md5Bucket16 폴백 (67/67 100% 일치!)
-      const bkt = (regMeta && regMeta.detail_bucket) || md5Bucket16(kbCode);
+      const bkt = expectedBucket;
       if (!state.shardCache[bkt]) {
         const q = state.releaseTag ? `?v=${encodeURIComponent(state.releaseTag)}` : "";
         const r = await fetch(`/api/re/details/${bkt}.json${q}`, { signal });
@@ -918,13 +928,19 @@
       }
       detail = state.shardCache[bkt] ? state.shardCache[bkt][kbCode] : null;
     }
-    // R2-P1-05 (R4): 색인·상세 양쪽의 필수 세대 정보 누락·불일치 전건 차단 (1회 재조회 + 지도/추천 동기화, 재실패 시 RELEASE_MISMATCH!)
     if (detail) {
+      // R2-P1-05 (R5): 상세 응답의 객체 타입·요청 지역코드(kb_code)·버킷 일치 필수 검증 (타 지역 혼입 원천 차단!)
+      if (typeof detail !== "object" || Array.isArray(detail)) {
+        throw new Error("INVALID_DETAIL_PAYLOAD");
+      }
+      const detKb = typeof detail.kb_code === "string" ? detail.kb_code.trim() : "";
+      const detBucket = typeof detail.detail_bucket === "string" ? detail.detail_bucket.trim() : "";
+      if (detKb !== String(kbCode) || detBucket !== String(expectedBucket)) {
+        throw new Error("REGION_CODE_MISMATCH");
+      }
+      // R2-P1-05 (R4/R5): 색인·상세 양쪽의 필수 세대 정보 누락·비정상 타입·불일치 전건 차단!
       const detTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
-      const detRunNum = (detail.run_id !== null && detail.run_id !== "" && typeof detail.run_id !== "boolean")
-        ? Number(detail.run_id)
-        : NaN;
-      const detRunId = Number.isInteger(detRunNum) && detRunNum > 0 ? detRunNum : null;
+      const detRunId = parseStrictRunId(detail.run_id);
       const missingGen = !state.releaseTag || state.runId == null || !detTag || detRunId == null;
       const tagMismatch = Boolean(state.releaseTag && detTag && detTag !== String(state.releaseTag));
       const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);

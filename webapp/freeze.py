@@ -623,6 +623,20 @@ def _build_dist_unlocked() -> Path:
                 if r_rj.status_code == 200:
                     (re_brief_dir / f"{dt}.json").write_bytes(r_rj.data)
 
+            # R2-P1-04 (R5): 정적 빌드 중 날짜별 당일 브리핑과 최신 브리핑의 동일 세대 바이트 일치 검증!
+            re_as_of = str(src_re_man.get("as_of_date") or "").strip()
+            re_dated_b = re_brief_dir / f"{re_as_of}.json"
+            if re_dated_b.is_file():
+                dated_sha = hashlib.sha256(re_dated_b.read_bytes()).hexdigest()
+                if dated_sha != pub_checksums.get("briefing.json"):
+                    raise SystemExit(
+                        f"정적 빌드 실패: 부동산 당일 브리핑({re_as_of})과 briefing.json 세대 불일치 "
+                        f"({dated_sha[:12]} != {str(pub_checksums.get('briefing.json'))[:12]})"
+                    )
+
+        if (RC.DATA_DIR / ".release_promoting").exists():
+            raise SystemExit("정적 빌드 실패: 빌드 종료 시점 부동산 승격 미완료(.release_promoting)")
+
         if RE_COMICS_DIR.exists():
             dst_re_comics = STAGING / "re" / "comics"
             dst_re_comics.mkdir(parents=True, exist_ok=True)

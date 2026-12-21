@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 import hashlib
 import json
 import re
@@ -307,6 +308,8 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return False, f"regions_search_entry_duplicate:{sk[1]}"
         seen_search_keys.add(sk)
 
+    _BAD_REG_LTV_RE = re.compile(r"LTV\s*(?:50|60|70|80|90)\s*%")
+
     def _check_reg_consistency(kb: str, obj: dict[str, Any], scope: str) -> str | None:
         exp_reg = (
             "regulated"
@@ -322,11 +325,15 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
         if reg_status == "regulated":
             if spec is not True or adj is not True or "투기과열" not in reg_txt or "비규제" in reg_txt:
                 return f"{scope}_reg_flag_label_mismatch:{kb}:regulated"
+            # R2-P0-04 (R5): 규제지역 문구에 LTV가 표기된 경우 일반 무주택 LTV 40% 정확 표기 필수 (70% 등 오기 차단!)
+            if "LTV" in reg_txt:
+                if "무주택 LTV 40%" not in reg_txt or _BAD_REG_LTV_RE.search(reg_txt):
+                    return f"{scope}_reg_ltv_text_mismatch:{kb}:{reg_txt!r}"
         elif reg_status == "partial":
             if spec is not True or adj is not True or "일부" not in reg_txt:
                 return f"{scope}_reg_flag_label_mismatch:{kb}:partial"
         else:
-            if spec is not False or adj is not False or "비규제" not in reg_txt or "LTV 40%" in reg_txt:
+            if spec is not False or adj is not False or "비규제" not in reg_txt or "LTV 40%" in reg_txt or "LTV 70%" not in reg_txt:
                 return f"{scope}_reg_flag_label_mismatch:{kb}:non_regulated"
         return None
 
@@ -462,7 +469,7 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 or not all(is_valid_calendar_date(str(dt)) and str(dt) <= man_date for dt in dates_52w)
             ):
                 return False, f"shard_invalid_series:{k}"
-            # R2-P0-04 (R4): 시계열 날짜 엄격 단조증가(중복 금지) + 과거 포함 전체 비결측 원소 양수·유한값 + 최신 원소 지수 일치!
+            # R2-P0-04 (R5): 시계열 날짜 엄격 단조증가 + 전체 비결측 원소 양수·유한값 + 최신 원소 지수 일치 + 직전 주 지수↔wow 재계산 검증!
             if any(str(dates_52w[idx]) <= str(dates_52w[idx - 1]) for idx in range(1, len(dates_52w))):
                 return False, f"shard_non_monotonic_series_dates:{k}"
             if any(v is not None and not _is_pos_finite(v) for v in s_ser):
@@ -473,6 +480,20 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 return False, f"shard_invalid_series_latest:{k}"
             if abs(float(s_ser[-1]) - float(dv["sale_idx"])) > 1e-3 or abs(float(j_ser[-1]) - float(dv["jeonse_idx"])) > 1e-3:
                 return False, f"shard_series_vs_idx_mismatch:{k}"
+            if len(dates_52w) >= 2:
+                gap_1w = (date.fromisoformat(str(dates_52w[-1])) - date.fromisoformat(str(dates_52w[-2]))).days
+                if 5 <= gap_1w <= 9:
+                    for ser_vals, w_key in ((s_ser, "wow_sale_pct"), (j_ser, "wow_jeonse_pct")):
+                        prev_v, cur_v, rep_w = ser_vals[-2], ser_vals[-1], dv.get(w_key)
+                        if prev_v is not None and rep_w is not None:
+                            d_cur = Decimal(str(cur_v))
+                            d_prev = Decimal(str(prev_v))
+                            d_calc = ((d_cur - d_prev) / d_prev) * Decimal("100")
+                            d_rep = Decimal(str(rep_w))
+                            if (d_cur > d_prev and d_rep < 0) or (d_cur < d_prev and d_rep > 0):
+                                return False, f"shard_series_wow_sign_mismatch:{k}:{w_key}"
+                            if abs(d_rep - d_calc) > Decimal("0.06"):
+                                return False, f"shard_series_wow_mismatch:{k}:{w_key}:rep={rep_w}!=calc={float(d_calc):.3f}"
             shard_codes.add(k)
 
     if shard_codes != idx_codes:
@@ -484,15 +505,29 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     if not expected_search_dongs.issubset(actual_search_dongs) or not expected_search_cxs.issubset(actual_search_cxs):
         return False, "search_entries_coverage_incomplete"
 
-    # R2-P0-04 (R4): snapshot 순위표·권역 요약·상승 지역 수 ↔ regions_index 교차 검증!
-    for list_key in ("top_gainers_seoul", "top_gainers_gg", "top_jeonse_ratio", "top_pullback"):
+    # R2-P0-04 (R5): snapshot 4대 순위표 중복·길이·정렬·상위 구성 완전 재계산 교차 검증!
+    ranking_specs = (
+        ("top_gainers_seoul", [r for r in idx_by_code.values() if r.get("sido") == "서울" and r.get("wow_sale_pct") is not None], "wow_sale_pct", True),
+        ("top_gainers_gg", [r for r in idx_by_code.values() if r.get("sido") == "경기" and r.get("wow_sale_pct") is not None], "wow_sale_pct", True),
+        ("top_jeonse_ratio", list(idx_by_code.values()), "jeonse_ratio", True),
+        ("top_pullback", [r for r in idx_by_code.values() if r.get("dd_2y_pct") is not None], "dd_2y_pct", False),
+    )
+    for list_key, eligible_rows, score_key, desc in ranking_specs:
         lst = snap.get(list_key)
         if not isinstance(lst, list):
             return False, f"snapshot_list_invalid:{list_key}"
+        exp_len = min(8, len(eligible_rows))
+        if len(lst) != exp_len:
+            return False, f"snapshot_list_length_mismatch:{list_key}:got={len(lst)}!=expected={exp_len}"
+        seen_ekb: set[str] = set()
+        actual_scores: list[float] = []
         for entry in lst:
             if not isinstance(entry, dict):
                 return False, f"snapshot_list_entry_not_dict:{list_key}"
             ekb = str(entry.get("kb_code") or "")
+            if ekb in seen_ekb:
+                return False, f"snapshot_list_duplicate_code:{list_key}:{ekb}"
+            seen_ekb.add(ekb)
             idx_ref = idx_by_code.get(ekb)
             if idx_ref is None:
                 return False, f"snapshot_list_unknown_code:{list_key}:{ekb}"
@@ -505,27 +540,49 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             for skey in ("sido", "name", "zone", "reg_status", "sale_eok", "jeonse_eok", "jeonse_ratio", "wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
                 if entry.get(skey) != idx_ref.get(skey):
                     return False, f"snapshot_vs_index_mismatch:{list_key}:{ekb}:{skey}:{entry.get(skey)!r}!={idx_ref.get(skey)!r}"
+            actual_scores.append(float(entry[score_key]))
+        expected_scores = sorted((float(r[score_key]) for r in eligible_rows), reverse=desc)[:exp_len]
+        if actual_scores != expected_scores:
+            return False, f"snapshot_list_order_or_top_mismatch:{list_key}"
 
+    # R2-P0-04 (R5): zone_summary 권역 중복·누락·sido·소속·최고 변동률 선도·평균 완전 재계산 검증!
     zlist = snap.get("zone_summary")
-    if not isinstance(zlist, list) or sum(int(z.get("count") or 0) for z in zlist if isinstance(z, dict)) != len(idx_by_code):
-        return False, "snapshot_zone_summary_count_mismatch"
     zone_rows_by_name: dict[str, list[dict[str, Any]]] = {}
     for r in idx_by_code.values():
         zone_rows_by_name.setdefault(str(r.get("zone") or ""), []).append(r)
+    if not isinstance(zlist, list) or len(zlist) != len(zone_rows_by_name):
+        return False, "snapshot_zone_summary_count_mismatch"
+    seen_zones: set[str] = set()
     for z in zlist:
         if not isinstance(z, dict):
             return False, "snapshot_zone_entry_not_dict"
         zname = str(z.get("zone") or "")
-        zrows = zone_rows_by_name.get(zname) or []
-        if not zrows or int(z.get("count") or 0) != len(zrows):
+        if zname in seen_zones or zname not in zone_rows_by_name:
+            return False, f"snapshot_zone_duplicate_or_unknown:{zname}"
+        seen_zones.add(zname)
+        zrows = zone_rows_by_name[zname]
+        if int(z.get("count") or 0) != len(zrows):
             return False, f"snapshot_zone_rows_mismatch:{zname}"
-        lkb = str(z.get("leader_kb_code") or "")
-        lref = idx_by_code.get(lkb)
-        if lref is None or z.get("leader_name") != lref.get("name") or z.get("leader_wow_pct") != lref.get("wow_sale_pct"):
-            return False, f"snapshot_zone_leader_mismatch:{zname}:{lkb}"
+        if z.get("sido") != zrows[0].get("sido"):
+            return False, f"snapshot_zone_sido_mismatch:{zname}:{z.get('sido')!r}!={zrows[0].get('sido')!r}"
+        z_codes = {str(x["kb_code"]) for x in zrows}
+        valid_zw_rows = [x for x in zrows if x["wow_sale_pct"] is not None]
+        if not valid_zw_rows:
+            if z.get("leader_kb_code") is not None or z.get("leader_name") is not None or z.get("leader_wow_pct") is not None:
+                return False, f"snapshot_zone_spurious_leader_when_missing:{zname}"
+        else:
+            lkb = str(z.get("leader_kb_code") or "")
+            if lkb not in z_codes:
+                return False, f"snapshot_zone_leader_outside_zone:{zname}:{lkb}"
+            lref = idx_by_code[lkb]
+            max_zw = max(x["wow_sale_pct"] for x in valid_zw_rows)
+            if lref.get("wow_sale_pct") != max_zw:
+                return False, f"snapshot_zone_leader_not_max:{zname}:{lkb}:{lref.get('wow_sale_pct')}!={max_zw}"
+            if z.get("leader_name") != lref.get("name") or z.get("leader_wow_pct") != lref.get("wow_sale_pct"):
+                return False, f"snapshot_zone_leader_mismatch:{zname}:{lkb}"
         exp_sale = round(sum(float(x["sale_eok"]) for x in zrows) / len(zrows), 2)
         exp_jr = round(sum(float(x["jeonse_ratio"]) for x in zrows) / len(zrows), 1)
-        valid_zw = [x["wow_sale_pct"] for x in zrows if x["wow_sale_pct"] is not None]
+        valid_zw = [x["wow_sale_pct"] for x in valid_zw_rows]
         exp_zw = round(sum(valid_zw) / len(valid_zw), 2) if valid_zw else None
         if z.get("avg_sale_eok") != exp_sale or z.get("avg_jeonse_ratio") != exp_jr or z.get("avg_wow_pct") != exp_zw:
             return False, f"snapshot_zone_avg_mismatch:{zname}"
@@ -533,9 +590,41 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     s_valid_wows = [r["wow_sale_pct"] for r in idx_by_code.values() if r.get("sido") == "서울" and r.get("wow_sale_pct") is not None]
     g_valid_wows = [r["wow_sale_pct"] for r in idx_by_code.values() if r.get("sido") == "경기" and r.get("wow_sale_pct") is not None]
     exp_s_rise = sum(1 for v in s_valid_wows if v > 0) if s_valid_wows else None
+    exp_s_fall = sum(1 for v in s_valid_wows if v < 0) if s_valid_wows else None
     exp_g_rise = sum(1 for v in g_valid_wows if v > 0) if g_valid_wows else None
+    exp_g_fall = sum(1 for v in g_valid_wows if v < 0) if g_valid_wows else None
     if smacro.get("seoul_rising_count") != exp_s_rise or smacro.get("gg_rising_count") != exp_g_rise:
         return False, f"macro_rising_count_mismatch:s={smacro.get('seoul_rising_count')}!={exp_s_rise},g={smacro.get('gg_rising_count')}!={exp_g_rise}"
+    if smacro.get("seoul_falling_count") != exp_s_fall or smacro.get("gg_falling_count") != exp_g_fall:
+        return False, f"macro_falling_count_mismatch:s={smacro.get('seoul_falling_count')}!={exp_s_fall},g={smacro.get('gg_falling_count')}!={exp_g_fall}"
+
+    # R2-P0-04 (R5): snapshot.rates ↔ rates.bonds ↔ macro_indices 티커 정합성 교차 검증!
+    srates = snap.get("rates")
+    if isinstance(srates, dict):
+        sbonds = srates.get("bonds") if isinstance(srates.get("bonds"), dict) else {}
+        for rk in ("kr1y", "kr3y", "kr5y", "kr10y"):
+            rv = srates.get(rk)
+            bv = (sbonds.get(rk) or {}).get("value") if isinstance(sbonds.get(rk), dict) else None
+            if rv is not None and not _is_pos_finite(rv):
+                return False, f"rates_invalid_value:{rk}={rv!r}"
+            if bv is not None and not _is_pos_finite(bv):
+                return False, f"rates_bond_invalid_value:{rk}={bv!r}"
+            if rv is not None and bv is not None and abs(float(rv) - float(bv)) > 1e-4:
+                return False, f"rates_vs_bond_mismatch:{rk}:{rv}!={bv}"
+        m_idxs = snap.get("macro_indices") if isinstance(snap.get("macro_indices"), list) else []
+        tk_by_id = {str(x.get("id") or ""): x for x in m_idxs if isinstance(x, dict)}
+        tk_checks = (
+            ("SEOUL_AVG", smacro.get("seoul_avg_sale_eok")),
+            ("GG_AVG", smacro.get("gg_avg_sale_eok")),
+            ("BOK_RATE", srates.get("bok_base_rate")),
+            ("KR5Y", srates.get("kr5y")),
+            ("COFIX", srates.get("cofix_new")),
+        )
+        for tk_id, exp_val in tk_checks:
+            if tk_id in tk_by_id and exp_val is not None:
+                got_val = tk_by_id[tk_id].get("close")
+                if got_val is None or abs(float(got_val) - float(exp_val)) > 1e-4:
+                    return False, f"macro_ticker_mismatch:{tk_id}:{got_val}!={exp_val}"
 
     return True, "ok"
 
@@ -646,10 +735,44 @@ def load_region_detail(kb_code: str, rel_dir: Path | None = None) -> dict[str, A
     return None
 
 
-def list_comic_archive() -> list[dict[str, Any]]:
+def _is_valid_briefing_nested(obj: dict[str, Any]) -> bool:
+    """R2-P1-10 (R5): stories·story_arc·watch_areas·news·youtube·summary_3lines 중첩 자료형 검증."""
+    if not isinstance(obj, dict):
+        return False
+    if "comic" in obj and obj["comic"] is not None and not isinstance(obj["comic"], dict):
+        return False
+    if "summary_3lines" in obj and obj["summary_3lines"] is not None:
+        if not isinstance(obj["summary_3lines"], list) or not all(isinstance(x, str) for x in obj["summary_3lines"]):
+            return False
+    if "stories" in obj and obj["stories"] is not None:
+        if not isinstance(obj["stories"], list):
+            return False
+        for st in obj["stories"]:
+            if not isinstance(st, dict):
+                return False
+            if "story_arc" in st:
+                if not isinstance(st["story_arc"], list) or not all(isinstance(a, dict) for a in st["story_arc"]):
+                    return False
+            if "watch_areas" in st:
+                if not isinstance(st["watch_areas"], list) or not all(isinstance(w, dict) for w in st["watch_areas"]):
+                    return False
+    for list_k in ("news", "youtube"):
+        if list_k in obj and obj[list_k] is not None:
+            if not isinstance(obj[list_k], list) or not all(isinstance(x, dict) for x in obj[list_k]):
+                return False
+    return True
+
+
+def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
+    """R2-P1-04 (R5): 현재 고정/활성 릴리스 날짜 항목은 불변 briefing.json을 우선 사용해 승격 중 세대 혼합 차단."""
     items: list[dict[str, Any]] = []
     if not COMICS_DIR.is_dir():
         return items
+    d = rel_dir or active_release_dir()
+    raw_base = _load_json(d / "briefing.json", None)
+    base_b = raw_base if isinstance(raw_base, dict) else {}
+    base_dt = str(base_b.get("as_of_date") or "").strip()
+
     for day_dir in sorted(COMICS_DIR.iterdir(), reverse=True):
         if not day_dir.is_dir() or not is_valid_calendar_date(day_dir.name):
             continue
@@ -661,8 +784,11 @@ def list_comic_archive() -> list[dict[str, Any]]:
         if not sheet_name:
             continue
         dt = day_dir.name
-        raw_b = _load_json(day_dir / f"briefing_{dt}.json", None)
-        b = raw_b if isinstance(raw_b, dict) else {}
+        if dt == base_dt and base_b:
+            b = base_b
+        else:
+            raw_b = _load_json(day_dir / f"briefing_{dt}.json", None)
+            b = raw_b if isinstance(raw_b, dict) else {}
         comic_obj = b.get("comic") if isinstance(b.get("comic"), dict) else {}
         stat = (day_dir / sheet_name).stat()
         items.append({
@@ -676,18 +802,30 @@ def list_comic_archive() -> list[dict[str, Any]]:
 
 
 def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -> dict[str, Any] | None:
-    """R2-P1-10 (R4): 날짜별 아카이브는 dict·날짜·만화구조 정합성 엄격 검증([]/null/비객체 comic에서도 HTTP 500 0건!)."""
+    """R2-P1-04 & R2-P1-10 (R5): 당일 날짜는 불변 릴리스 briefing.json 고정(승격 중 미확정 노출·정적 세대 혼합 0건) + 중첩 구조 손상 404/무500."""
     d = rel_dir or active_release_dir()
     raw_base = _load_json(d / "briefing.json", {})
     base = raw_base if isinstance(raw_base, dict) else {}
-    archive = list_comic_archive()
+    archive = list_comic_archive(rel_dir=d)
+
+    def _safe_stories(raw: Any) -> list[dict[str, Any]]:
+        if not isinstance(raw, list):
+            return []
+        out: list[dict[str, Any]] = []
+        for st in raw:
+            if not isinstance(st, dict):
+                continue
+            item = dict(st)
+            item["story_arc"] = [a for a in (st.get("story_arc") if isinstance(st.get("story_arc"), list) else []) if isinstance(a, dict)]
+            item["watch_areas"] = [w for w in (st.get("watch_areas") if isinstance(st.get("watch_areas"), list) else []) if isinstance(w, dict)]
+            out.append(item)
+        return out
 
     if target_date is not None:
         if not is_valid_calendar_date(target_date):
             return None
         matched = next((a for a in archive if a["date"] == target_date), None)
         day_brief_path = COMICS_DIR / target_date / f"briefing_{target_date}.json"
-        day_b = _load_json(day_brief_path, None)
         base_dt = str(base.get("as_of_date") or "").strip()
 
         def _comic_dates_match(obj: dict[str, Any], want: str) -> bool:
@@ -701,13 +839,31 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
                     return False
             return True
 
-        # R2-P1-10 (R4): 날짜별 JSON 파일이 존재하면 반드시 dict 파싱·내부 날짜·만화 객체·날짜 일치해야 함 (손상 시 최신 대체/500 금지!)
-        if day_brief_path.exists():
-            if not isinstance(day_b, dict) or str(day_b.get("as_of_date") or "").strip() != target_date or not _comic_dates_match(day_b, target_date):
+        is_pinned_or_promoting = (_PINNED_RELEASE_DIR.get() is not None) or (DATA_DIR / ".release_promoting").exists()
+
+        if target_date == base_dt and _comic_dates_match(base, target_date) and _is_valid_briefing_nested(base):
+            # R2-P1-04 (R5): 승격 중·정적 빌드 고정 중에는 변경 가능한 날짜별 파일을 읽지 않고 불변 릴리스 briefing.json만 반환!
+            # 평시 조회에서도 날짜별 아카이브 JSON이 손상(구문·배열·null·중첩 타입·타일)된 경우에는 404 차단!
+            if not is_pinned_or_promoting and day_brief_path.exists():
+                day_b = _load_json(day_brief_path, None)
+                if (
+                    not isinstance(day_b, dict)
+                    or str(day_b.get("as_of_date") or "").strip() != target_date
+                    or not _comic_dates_match(day_b, target_date)
+                    or not _is_valid_briefing_nested(day_b)
+                ):
+                    return None
+            src = base
+        elif day_brief_path.exists():
+            day_b = _load_json(day_brief_path, None)
+            if (
+                not isinstance(day_b, dict)
+                or str(day_b.get("as_of_date") or "").strip() != target_date
+                or not _comic_dates_match(day_b, target_date)
+                or not _is_valid_briefing_nested(day_b)
+            ):
                 return None
             src = day_b
-        elif base_dt == target_date and _comic_dates_match(base, target_date):
-            src = base
         else:
             return None
 
@@ -727,11 +883,11 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
             "as_of_date": target_date,
             "generated_at": src.get("generated_at") or "",
             "headline": src.get("headline") or "",
-            "summary_3lines": src.get("summary_3lines") if isinstance(src.get("summary_3lines"), list) else [],
-            "stories": src.get("stories") if isinstance(src.get("stories"), list) else [],
+            "summary_3lines": [x for x in (src.get("summary_3lines") if isinstance(src.get("summary_3lines"), list) else []) if isinstance(x, str)],
+            "stories": _safe_stories(src.get("stories")),
             "comic": comic,
-            "news": src.get("news") if isinstance(src.get("news"), list) else [],
-            "youtube": src.get("youtube") if isinstance(src.get("youtube"), list) else [],
+            "news": [x for x in (src.get("news") if isinstance(src.get("news"), list) else []) if isinstance(x, dict)],
+            "youtube": [x for x in (src.get("youtube") if isinstance(src.get("youtube"), list) else []) if isinstance(x, dict)],
             "kei_inbox": src.get("kei_inbox"),
             "archive": archive,
         }
@@ -755,11 +911,11 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
         "as_of_date": base.get("as_of_date") or "-",
         "generated_at": base.get("generated_at") or "",
         "headline": base.get("headline") or "",
-        "summary_3lines": base.get("summary_3lines") if isinstance(base.get("summary_3lines"), list) else [],
-        "stories": base.get("stories") if isinstance(base.get("stories"), list) else [],
+        "summary_3lines": [x for x in (base.get("summary_3lines") if isinstance(base.get("summary_3lines"), list) else []) if isinstance(x, str)],
+        "stories": _safe_stories(base.get("stories")),
         "comic": comic,
-        "news": base.get("news") if isinstance(base.get("news"), list) else [],
-        "youtube": base.get("youtube") if isinstance(base.get("youtube"), list) else [],
+        "news": [x for x in (base.get("news") if isinstance(base.get("news"), list) else []) if isinstance(x, dict)],
+        "youtube": [x for x in (base.get("youtube") if isinstance(base.get("youtube"), list) else []) if isinstance(x, dict)],
         "kei_inbox": base.get("kei_inbox"),
         "archive": archive,
     }
