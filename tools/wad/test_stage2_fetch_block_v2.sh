@@ -2,7 +2,7 @@
 # =============================================================================
 # test_stage2_fetch_block_v2.sh — DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡 · 가린 회수 증명) 가짜 HOME 시험 (2026-12-15)
 #
-#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 30 칸 + 음성 203 칸 (시험 283)
+#   bash tools/wad/test_stage2_fetch_block_v2.sh           # 구조 20 + 양성 34 칸 + 가드만 2 칸 + 음성 316 칸 (시험 504)
 #   bash tools/wad/test_stage2_fetch_block_v2.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 n17" · VERBOSE=1 · S2_FETCH_DOC=<옛 판 문서> (새 칸이 옛 판에서 빨간지)
 #
@@ -46,9 +46,18 @@
 #   12-18 리뷰 GR 둘째 고침 칸 (블록 태그도 경계 — br · pre + CommonMark 0.31.2 HTML 블록 시작 조건 6 이름 62 개 · θ 회수기와 같은 목록 · 이름 그대로일 때만): '<div>' · '<p>' · '<ul><li>' ·
 #   '<h2>' · '<table><tbody>' · '<pre>' · '<blockquote>' · '<hr/>' · '<DIV CLASS=…>' · '<param …>' · '<colgroup>' · '<COL …/>' (n90 – n90l) / 양성 c30 (목록 태그로 갈린 보통 수 ·
 #   목록에 없는 '<span>' · '<pre-x>' · '<para>' · '<colx>' · '<h7>' 는 인라인).
+#   12-21 리뷰 GS 칸 (Codex · agy ⚑보조 반례 입력 그대로 + 우리 재현 꼴 · 처분표 claude_GS_reconcile_… · 칸마다 보기 라벨과 서식 가드를 따로 본다 — gs · n91 – n99k):
+#   S1 화면 기준 보기 — 안 보이는 태그 ('<link>' · '<param>' · '<base>' · '<track>' · '<col>' · '<colgroup>' · '<head>' · '<basefont>' · '<option>') · 숨김 상자 (style · script · template · title) ·
+#   화면 블록 (hgroup · textarea · noscript · xmp · listing · select · button · svg · img · input) · '<wbr>' (가드만) / S2 강조 순서 — 백틱 · '~~' 를 먼저 벗긴 '_' 라벨 (+ 파일 이름) · 태그 안 짝 '__b__' /
+#   S3 링크 — 보통 · 괄호 목적지 · 이름 · 줄임 · 접은 참조 · 그림 · IPv6 · 계정 · 호스트 · 파일 이름 · 문자 참조 섞임 · 제목 안 미끼 · 교차 구간 · 긴 제목 (900 자 읽음 · 2,005 자 못 읽음) ·
+#   ']' '(' 사이 글자 (폭 없는 공백 · U+034F · ANSI · '**' · CR · 전각) · 여러 줄 목적지 · 제목 · 대괄호 든 글 · 글 표지 안 ']' · 링크 안 링크 / S8 FF · VT · NEL (+ 주소 토막 안 FF · ANSI) ·
+#   커서 이동 ANSI (가드만) / S15 처리 지시 · 선언 · CDATA · 짧은 주석 '<!-->' · '<!--->' · '--!>' · HTML5 속성 꼴 · 줄 넘는 태그 (가드만) · 안 닫힌 '<?' / S17 '<b id=* class=_>' · base_present /
+#   NFKC 전각 물결 · 문자 참조 '&#46;' · 역슬래시 (가드만) / S16 파일 이름 'notes(1).log' · '-note.txt' / S9 호출자 IFS ($'\n\t' · ':' · 빈 값 — c31 – c33 · 양성) · sha256sum 이 꼴만 맞는
+#   다른 값 (증명 다시 대조) · 63 자 · 16 진 아닌 글자 · 끝 코드 1 · 가린 사본이 링크 (n99f – n99j) / 검사본 상한 512 (n99k) / 가드만 g02 · g03 (c29 · c30 에서 옮김 — 꺾쇠 태그에 닿은 두 토막 수 ·
+#   목록 밖 인라인 태그로 라벨이 붙은 주소 · 보기는 주소 꼴 아님 · 가드는 멈춤) / 양성 c26 줄 더 (보통 글의 수 · 강조 · 백틱 · 태그) · c35 (숫자 든 호스트 이름 + 강조로 가른 수 '4*5*6').
 #
 # 가짜: HOME · bare origin (claude/evac-2026-12-16) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
-#   git · python3 · cp 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 때만 끼어든다)
+#   git · python3 · cp · sha256sum 은 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 흉내 · sha256 이상 출력 (정한 파일이 표준 입력일 때만) 때만 끼어든다)
 # 진짜: bash · coreutils · git · sha256sum · awk · sed · find · python3 · 실행기 · 런타임 lib · gb_relax_parent_proofs.py (push 된 폴더 판독)
 #
 # ⛔ 못 하는 것: 진짜 ibb (Slurm squeue/sacct 출력 · 인증 · git 판) · 진짜 QE 출력 (PP 줄은 R0 탐침 실물 출력과 같은 꼴로 흉내) ·
@@ -66,8 +75,8 @@ BR=claude/evac-2026-12-16
 TUSER=ibbtestuser
 MODE=${1:-test}
 NJ0='N=FILL_JOB_NAME; J=FILL_JOBID'
-REAL_GIT=$(command -v git); REAL_PY=$(command -v python3); REAL_CP=$(command -v cp)
-[ -x "$REAL_GIT" ] && [ -x "$REAL_PY" ] && [ -x "$REAL_CP" ] || { echo "⛔ git · python3 · cp 를 못 찾는다"; exit 2; }
+REAL_GIT=$(command -v git); REAL_PY=$(command -v python3); REAL_CP=$(command -v cp); REAL_SHA=$(command -v sha256sum)
+[ -x "$REAL_GIT" ] && [ -x "$REAL_PY" ] && [ -x "$REAL_CP" ] && [ -x "$REAL_SHA" ] || { echo "⛔ git · python3 · cp · sha256sum 을 못 찾는다"; exit 2; }
 
 BLOCK0=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC")
 [ -n "$BLOCK0" ] || { echo "⛔ 블록을 못 찾았다: $DOC (첫 bash 울타리)"; exit 2; }
@@ -326,6 +335,7 @@ EOF
 #!/bin/bash
 "$REAL_PY" "\$@"; rc=\$?
 [ "\$3" = redact ] && [ -e "$CUR/mock/swap_on_redact" ] && bash "$CUR/mock/swap.sh"
+[ "\$3" = redact ] && [ -e "$CUR/mock/g_link" ] && "$REAL_CP" "\$6/01_rigid_d08p00.out" "$CUR/mock/gcopy" && ln -sfn "$CUR/mock/gcopy" "\$6/01_rigid_d08p00.out"
 [ "\$3" = check ] && [ -e "$CUR/mock/check_fail" ] && exit 2
 exit \$rc
 EOF
@@ -338,6 +348,15 @@ if [ "\$1" = -P ] && [ "\$2" = -t ]; then
   [ -e "$CUR/mock/cp_fail" ] && exit 1
 fi
 exit \$rc
+EOF
+  cat > "$CUR/bin/sha256sum" <<EOF
+#!/bin/bash
+# 12-21 GS S9 — 인자 없이 'sha256sum < 파일' 로 부를 때만 끼어든다: 그 파일 경로가 mock/sha_pat 꼴이면 mock/sha_out 을 찍고 (REAL = 진짜 값) mock/sha_rc 로 끝남
+if [ \$# = 0 ] && [ -s "$CUR/mock/sha_pat" ]; then
+  f=\$(readlink -f /proc/self/fd/0 2>/dev/null)
+  case "\$f" in \$(cat "$CUR/mock/sha_pat")) if [ "\$(cat "$CUR/mock/sha_out")" = REAL ]; then "$REAL_SHA"; else cat "$CUR/mock/sha_out"; fi; exit \$(cat "$CUR/mock/sha_rc" 2>/dev/null || echo 0);; esac
+fi
+exec "$REAL_SHA" "\$@"
 EOF
   chmod +x "$CUR/bin/"* "$CUR/mock/swap.sh"
 }
@@ -671,7 +690,7 @@ n70e() { mk_case n70e gbrlx111 510111; hook pre-commit "h=\$(git rev-parse :$RAW
 sref_struct() {  # $1 = 블록 — 이 세션 ref (12-17 GN · GP P2-2 · 12-18 GQ P2): 이름 = 임시 폴더 이름 ($$ · $RANDOM · 시각 아님) · 서브셸 처음에 FR · FS · FOK 비움 · 받은 SHA = 원격 가지 (ls-remote · 묻지 않음 · 끝 코드 0 · 이름이 같은 줄 하나 · 그 줄이 '<40 자 16 진><탭><ref>' 그대로) 일 때만 FOK ·
   local b=$1      #   끝 정리 (EXIT) 는 FOK 이고 받은 SHA 그대로일 때만 지움 · 실패 알림 · update-ref -d 둘 다 받은 SHA 조건 · BASE = 대조한 SHA
   grep -qF "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" <<< "$b" && ! grep -E 'FR=refs/gbfetch/[^ ]*(\$\$|\$RANDOM|date)' <<< "$b" > /dev/null \
-    && grep -qF '{ ( FR= && FS= && FOK= && TMP=$(mktemp -d) && trap '"'"'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' <<< "$b" \
+    && grep -qF '{ ( IFS=$'"'"' \t\n'"'"' && FR= && FS= && FOK= && TMP=$(mktemp -d) && trap '"'"'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' <<< "$b" \
     && grep -qF 'else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다' <<< "$b" && [ "$(grep -o 'update-ref -d "$FR" "$FS"' <<< "$b" | wc -l)" = 2 ] && [ "$(grep -o 'update-ref -d' <<< "$b" | wc -l)" = 2 ] \
     && grep -qF 'RS=; LR=$(GIT_TERMINAL_PROMPT=0 git -C "$MAIN" ls-remote origin "refs/heads/$B" 2>/dev/null); LRC=$?; [ "$LRC" = 0 ] && RS=$(printf '"'"'%s\n'"'"' "$LR" | awk -v r="refs/heads/$B" '"'"'$2 == r { n++; s = $1; if ($0 != s "\t" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'"'"'); [ -n "$FS" ] && [ "$FS" = "$RS" ] && FOK=1;' <<< "$b" \
     && [ "$(grep -o 'FOK=1' <<< "$b" | wc -l)" = 1 ] && [ "$(grep -o 'git -C "$MAIN" ls-remote' <<< "$b" | wc -l)" = 1 ] && grep -qF ' && BASE=$FS && { git -C "$MAIN" update-ref -d "$FR" "$FS" ||' <<< "$b"
@@ -727,7 +746,7 @@ n82() { mk_case n82 gbrlx111 510111; XENV=(FR="refs/heads/$BR" FS="$BASE_SHA" FO
 
 # ── 12-17 리뷰 GP (Codex 한 곳) — P1-1 서식 겹침 · 못 읽은 서식 · 파일 이름 · QE 판 예외 (이 잡 단계 · 확인한 빌드 판) / P2-2 이 세션 ref (원격 가지와 대조) ──
 #   음성은 다 ⑤ (P2-2 는 ④) 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0 (원격 가지와 다르면 그 ref 는 남기고 알림 — REF_LEFT)
-UNP='못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 '
+UNP='못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (자동 회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 '
 IPF='IP 주소 꼴이 있다 (파일:줄 '
 n83() { MB=${1:-} neg n83 gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GP P1-1 · 주석 안에서 태그로 갈린 IPv4 (Codex nested_comment — 전 판은 주석을 통째로 지워 검사본에서 주소가 사라졌다)" \
   eval 'echo "<!-- peer 192.0.<b>2.8</b> -->" >> "$(JDOF)/03_gb_relax.err"'; }
@@ -831,9 +850,10 @@ c26() { mk_case c26 gbrlx111 510111
   printf '%s\n' "rank_0_of_4 · job_111_510111 · tmp_04_open_relax/04_open_relax.save · var__init__ · a_b_c_1.2.3 · v_7.4.1" \
     "std::bad_alloc · std::__cxx11::basic_string<char> · integer :: n" \
     "**bold note** 12 · _under_ 3.14 · ~~old~~ 2.0 · ~new~ 1.5 · \`code\` 1.2.3 · *x* 255.255 · 1_2_3 · 4*5*6 · q~~7.8~~9" \
-    "<b>bold</b> 1.2.3 · 10<br>20 · <i>x</i>_7.4.1 · 한글 줄 · 완료 — 잡 510111" >> "$(JDOF)/03_gb_relax.err"
+    "<b>bold</b> 1.2.3 · 10<br>20 · <i>x</i>_7.4.1 · 한글 줄 · 완료 — 잡 510111" \
+    "run_1.5_2.0 · 111_0.45 · 010_0.25_r1 · std::<b>bad</b>_alloc" "~1.5 h · 3*0.5 est" "**0.25** · \`1.5\` · <i>x</i> 2.5" >> "$(JDOF)/03_gb_relax.err"   # 12-21 GS 가드 오탐 막기 — 낱말 안 '_' · 짝 없는 '~' · '*' · 조각 끝에만 닿는 강조 · C++ 이름 · 무른 서식이 든 두 토막 수 ('q~~7.8~~9')
   echo x > "$(JDOF)/run_1_of_4_v_7.4.1.log"; run_block "${1:-}"   # 파일 이름은 판독 도구가 받는 꼴 ([A-Za-z0-9_.-]) 안에서
-  chk "c26 양성 (GQ P1-2 오탐 막기 — '_' 라벨 · '__init__' · C++ 'std::bad_alloc' · 'std::__cxx11::…<char>' · 강조 · 지움줄 · 태그 · 한글이 든 보통 글 · 파일 이름 'run_1_of_4_v_7.4.1.log') — 회수" pushed_ok 4; }
+  chk "c26 양성 (GQ P1-2 오탐 막기 — '_' 라벨 · '__init__' · C++ 'std::bad_alloc' · 'std::__cxx11::…<char>' · 강조 · 지움줄 · 태그 · 한글이 든 보통 글 · 파일 이름 'run_1_of_4_v_7.4.1.log' · GS 가드 — 낱말 안 '_' 의 수 · 짝 없는 '~1.5' · '3*0.5' · 끝에만 닿는 '**0.25**' · '\`1.5\`' · 'std::<b>bad</b>_alloc' · 지움줄이 가른 두 토막 'q~~7.8~~9') — 회수" pushed_ok 4; }
 c27() { mk_case c27 gbrlx111 510111; touch "$CUR/mock/lsr_noprompt"; run_block "${1:-}"
   chk "c27 양성 (GQ P2 · Codex lsr_ok — ls-remote 를 묻지 않게 (GIT_TERMINAL_PROMPT=0) 부른다 · 아니면 가짜 git 이 끝 코드 47) — 회수" pushed_ok 4; }
 c28() { mk_case c28 gbrlx111 510111 under; run_block "${1:-}"
@@ -872,10 +892,10 @@ n89q() { MB=${1:-} neg n89q gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P
 n89r() { MB=${1:-} neg n89r gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GQ P1-2 갈래 · '*' 라벨 + 토막 안 '__' ('*' 만 남기고 다 지운 꼴로만 보인다 — CommonMark 꼴 (1,2,1,1) 은 '*' 를 다 지운다)" GRL 'job*111*192.1__0__0.2.8'; }
 c29() { mk_case c29 gbrlx111 510111
   printf '%s\n' '<table><tr><td>111</td><td>ready <b>now</b></td></tr></table>' '111<br><b>done</b>' \
-    '<TABLE><TR><TH>step</TH><Th class="e">E (Ry)</Th></TR><tr><td>1</td><td>-123.<b>457</b></td></tr><tr><td>2</td><td>0.25<br/>0.47</td></tr></TABLE>' \
+    '<TABLE><TR><TH>step</TH><Th class="e">E (Ry)</Th></TR><tr><td>1</td><td>-123.<b>457</b></td></tr></TABLE>' \
     'rank 0<BR/>rank 1<br class="x" />done · job_111_rank_**4**_of_8 · run_7_**ok**_ · a_b**c**_d 1.2.3 · std::<br>vector' >> "$(JDOF)/03_gb_relax.err"
   run_block "${1:-}"
-  chk "c29 양성 (GR P1-1 오탐 막기 — Codex table_clean · break_clean · 주소 없는 표 (머리 칸 · 대소문자 · 속성 · 수) · 줄 경계 태그 사이 보통 수 · '<BR/>' · '<br … />' · 밑줄 라벨 + '**' (CommonMark 꼴) · C++ 이름 + '<br>') — 회수" pushed_ok 4; }
+  chk "c29 양성 (GR P1-1 오탐 막기 — Codex table_clean · break_clean · 주소 없는 표 (머리 칸 · 대소문자 · 속성 · 수) · 줄 경계 태그 사이 보통 수 · '<BR/>' · '<br … />' · 밑줄 라벨 + '**' (CommonMark 꼴) · C++ 이름 + '<br>' · GS — 조각에 닿는 '0.25<br/>0.47' 칸은 g02 로) — 회수" pushed_ok 4; }
 
 # ── 12-18 리뷰 GR 둘째 고침 — 블록 태그도 경계 (br · pre + CommonMark 0.31.2 HTML 블록 시작 조건 6 의 이름 62 개 · θ 회수기와 같은 목록) · 이름이 그대로일 때만 · 그 밖은 인라인 ──
 #   음성은 라벨과 주소 사이에 그 블록 태그만 (낱말 밖 자리 — 낱말 밖 태그만 지운 꼴로는 안 보인다) · ⑤ 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0
@@ -892,17 +912,184 @@ n90j() { MB=${1:-} neg n90j gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P
 n90k() { MB=${1:-} neg n90k gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 이름 그대로 — '<colgroup>' (목록의 'col' 과 다른 이름 · 목록에 있다)" GRL '111<colgroup><b>192.0.</b>2.8'; }
 n90l() { MB=${1:-} neg n90l gbrlx111 510111 "⑤" "${IPF}03_gb_relax.err:" "GR P1-1 둘째 · 이름 그대로 — 대문자 · 속성 · 스스로 닫는 '<COL span=\"2\"/>'" GRL '111<COL span="2"/><b>192.0.</b>2.8'; }
 c30() { mk_case c30 gbrlx111 510111
+  printf '%s\n' '<p>1</p><p>2</p><ul><li>3</li></ul><h2>4</h2><hr/>6<pre>7</pre><blockquote>9</blockquote><div>10</div><table><tbody><tr><td>11</td></tr></tbody></table>' \
+    '<PARAM name="a"/>12<colgroup><col span="2"/></colgroup>13 · <dl><dt>14</dt><dd>15</dd></dl> · <section>v 7</section><footer>2026.12</footer>' >> "$(JDOF)/03_gb_relax.err"   # 12-21 GS — 조각 (두 토막 수) 에 닿는 칸 · 인라인 붙임 줄은 g03 (가드만) 으로
+  run_block "${1:-}"
+  chk "c30 양성 (GR P1-1 둘째 오탐 막기 — 목록의 블록 태그 (p · ul · li · h2 · hr · pre · blockquote · div · table · tbody · param · colgroup · col · dl · dt · dd · section · footer) 로 갈린 보통 수 (정수 · GS 가드에 안 닿는 꼴)) — 회수" pushed_ok 4; }
+
+
+# ── 12-21 리뷰 GS (Codex · agy ⚑보조 · 처분표 claude_GS_reconcile) — 사용자 12-21 '셋 다 권고대로' ──
+#   S1 화면 기준 보기 (지금 BRK 보기 유지 + 숨김 상자 · 안 보이는 17 · 화면 블록 57) · S2 강조 차례 ('o' · 짝 '__x__' 'p') · S3 링크 벗김 (괄호 짝 · 제목 · <목적지> · 그림 · 참조 · 줄임 —
+#   안 풀리는 '](' · 여러 줄 · LCAP 넘는 제목은 못 읽은 서식) · S8 FF · VT · NEL 띄움 꼴 · S15 원시 HTML · HTML5 속성 꼴 · S16 파일 이름 인계 꼴 · S17 '+ w' · NFKC · 문자 참조 ·
+#   S9 부른 셸 IFS (서브셸 머리 되돌림 · 명시 read · h64 · 증명 다시 대조) · 가드 (사용자 ③ — 서식 자리가 주소 꼴 조각 · 이름 조각에 닿으면 멈춤 · 파일:줄만)
+#   음성은 다 ⑤ (h64 S/… 는 ③) 에서 멈춤 · 원격 바이트 그대로 · 이 세션 ref 0 — 보기 라벨과 가드 라벨을 따로 본다 (보기를 끈 변이 · 가드를 끈 변이가 다 빨개지게)
+GDF='서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식이라 자동 전송 안 함 (원본은 잡 폴더에 그대로) (파일:줄 '
+NMF="회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' 아님) 이 아니다 — 판독이 거부한다 (자동 전송 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 "
+E='03_gb_relax.err:'
+gs() {  # $1 칸 · $2 보기 라벨 + 자리 (빈칸 = 안 봄) · $3 가드 자리 (빈칸 = 안 봄) · $4 설명 · 나머지 = 손댈 명령
+  local id=$1 vf=$2 gf=$3 msg=$4; shift 4
+  mk_case "$id" gbrlx111 510111; "$@"; run_block "${MB:-}"
+  [ -z "$vf" ] || chk "$id 음성 (GS · $msg) — ⑤ 에서 '$vf' 로 멈춤 · push 안 함 · 손대지 않음" stopped_at "⑤" "$vf"
+  [ -z "$gf" ] || chk "$id 가드 (GS · $msg) — 서식 가드도 '$gf' 로 멈춤" stopped_at "⑤" "${GDF}$gf"; }
+gonly() {  # 가드만 멈춤 — 보기 라벨 (IP · 계정 · 호스트 · 홈) 은 안 나옴 (보기 오탐 없음)
+  stopped_at "⑤" "${GDF}$1" || return 1
+  ! has "$IPF" && ! has "$ACF" && ! has "$HSF" && ! has "$HMF" || { echo "      보기 라벨이 같이 나왔다 (보기 오탐)"; return 1; }; }
+FW() { printf '%s\n' "$1" > "$(JDOF)/$2"; }   # 파일 하나 더 (이름 칸)
+# S1 — 경계 태그 · 화면 기준 보기 (Codex P1-1 둘째 · agy P1-1 — 반례 입력 그대로)
+n91() { MB=${1:-} gs n91 "${IPF}$E" "$E" "S1 Codex metadata — '<br>' + 토막 안 '<b>' + 안 보이는 '<link …>' (BRK 보기는 '<link>' 를 띄워 주소를 끊는다 · 화면 기준 보기는 지운다)" GRL '111<br><b>192.0.</b><link rel="preload" href="https://example.invalid/">2.8'; }
+n91b() { MB=${1:-} gs n91b "${IPF}$E" "$E" "S1 Codex hgroup (BRK 에 없는 화면 블록)" GRL '<hgroup>111</hgroup><hgroup>192.0.<b>2.8</b></hgroup>'; }
+n91c() { MB=${1:-} gs n91c "${IPF}$E" "$E" "S1 agy brk_destroy_link_v4" GRL '<div>111</div><div>192.0.<link>2.8</div>'; }
+n91d() { MB=${1:-} gs n91d "${IPF}$E" "$E" "S1 agy brk_destroy_param_v4" GRL '<table><tr><td>111</td><td>192.0.<param name="x">2.8</td></tr></table>'; }
+n91e() { MB=${1:-} gs n91e "${IPF}$E" "$E" "S1 agy brk_destroy_base_v4" GRL '<div>111</div><div>192.0.<base>2.8</div>'; }
+n91f() { MB=${1:-} gs n91f "${IPF}$E" "$E" "S1 agy brk_destroy_track_v4" GRL '<table><tr><td>111</td><td>192.0.<track>2.8</td></tr></table>'; }
+n91g() { MB=${1:-} gs n91g "${IPF}$E" "$E" "S1 agy brk_destroy_col_v4" GRL '<table><tr><td>111</td><td>192.0.<col>2.8</td></tr></table>'; }
+n91h() { MB=${1:-} gs n91h "${IPF}$E" "$E" "S1 agy brk_destroy_colgroup_v4" GRL '<table><tr><td>111</td><td>192.0.<colgroup>2.8</td></tr></table>'; }
+n91i() { MB=${1:-} gs n91i "${IPF}$E" "$E" "S1 agy brk_destroy_head_v4" GRL '<div>111</div><div>192.0.<head>2.8</div>'; }
+n91j() { MB=${1:-} gs n91j "${IPF}$E" "$E" "S1 agy brk_destroy_basefont_v4" GRL '<div>111</div><div>192.0.<basefont>2.8</div>'; }
+n91k() { MB=${1:-} gs n91k "${IPF}$E" "$E" "S1 agy brk_destroy_link_v6" GRL '<table><tr><td>111</td><td>2001:db8:0:0:0:0:0:<link>7</td></tr></table>'; }
+n91l() { MB=${1:-} gs n91l "${ACF}$E" "$E" "S1 agy brk_destroy_link_user (시험 계정)" GRL '<table><tr><td>111</td><td>IBB<link>TESTUSER</td></tr></table>'; }
+n91m() { MB=${1:-} gs n91m "${HSF}$E" "$E" "S1 agy brk_destroy_param_host (시험 호스트 이름)" GRL '<table><tr><td>111</td><td>IBB<param name="a">TESTLOGIN</td></tr></table>'; }
+n91n() { MB=${1:-} gs n91n "${IPF}$E" "$E" "S1 agy brk_destroy_br_link" GRL '111<br/><i>192.0.</i><link>2.8'; }
+n91o() { MB=${1:-} gs n91o "${IPF}$E" "$E" "S1 agy brk_destroy_opt_v4 ('<select>' 밖 option)" GRL '<div>111</div><div>192.0.<option>2.8</option></div>'; }
+n91p() { MB=${1:-} gs n91p "${IPF}$E" "$E" "S1 agy brk_destroy_title_v4 (숨김 상자 title — 빈 글 꼴)" GRL '<div>111</div><div>192.0.<title>x</title>2.8</div>'; }
+n91q() { MB=${1:-} gs n91q "${IPF}$E" "$E" "S1 agy cond1_style_v4 (숨김 상자 내용째)" GRL '<style>111</style><b>192.0.</b>2.8'; }
+n91r() { MB=${1:-} gs n91r "${IPF}$E" "$E" "S1 agy cond1_script_v4" GRL '<script>111</script><b>192.0.</b>2.8'; }
+n91s() { MB=${1:-} gs n91s "${IPF}$E" "$E" "S1 agy cond1_textarea_v4 (화면 블록)" GRL '<textarea>111</textarea><b>192.0.</b>2.8'; }
+n91t() { MB=${1:-} gs n91t "${ACF}$E" "$E" "S1 agy cond1_style_user" GRL '<style>111</style>IBB<b>TEST</b>USER'; }
+n91u() { MB=${1:-} gs n91u "${HSF}$E" "$E" "S1 agy cond1_script_host" GRL '<script>111</script>IBB<b>TEST</b>LOGIN'; }
+n91v() { MB=${1:-} gs n91v "${IPF}$E" "$E" "S1 agy html5_template_v4" GRL '<template>111</template><b>192.0.</b>2.8'; }
+n91w() { MB=${1:-} gs n91w "${IPF}$E" "$E" "S1 agy html5_noscript_v4" GRL '<noscript>111</noscript><b>192.0.</b>2.8'; }
+n91x() { MB=${1:-} gs n91x "${IPF}$E" "$E" "S1 agy html5_hgroup_v4" GRL '<hgroup>111</hgroup><b>192.0.</b>2.8'; }
+n91y() { MB=${1:-} gs n91y "${IPF}$E" "$E" "S1 agy html5_xmp_v4" GRL '<xmp>111</xmp><b>192.0.</b>2.8'; }
+n91z() { MB=${1:-} gs n91z "${IPF}$E" "$E" "S1 agy html5_listing_v4" GRL '<listing>111</listing><b>192.0.</b>2.8'; }
+n92() { MB=${1:-} gs n92 "${IPF}$E" "$E" "S1 agy html5_select_v4" GRL '<select>111</select><b>192.0.</b>2.8'; }
+n92b() { MB=${1:-} gs n92b "${IPF}$E" "$E" "S1 agy html5_button_v4" GRL '<button>111</button><b>192.0.</b>2.8'; }
+n92c() { MB=${1:-} gs n92c "${IPF}$E" "$E" "S1 agy html5_img_sep_v4" GRL '<span>111</span><img src="x"><b>192.0.</b>2.8'; }
+n92d() { MB=${1:-} gs n92d "${IPF}$E" "$E" "S1 agy html5_input_sep_v4" GRL '<span>111</span><input><b>192.0.</b>2.8'; }
+n92e() { MB=${1:-} gs n92e "${IPF}$E" "$E" "S1 agy html5_svg_v4" GRL '<svg>111</svg><b>192.0.</b>2.8'; }
+n92f() { MB=${1:-} gs n92f "" "$E" "S1 agy html5_wbr_v4 (줄바꿈 기회 — 보기는 붙여 봐서 못 봄 · 가드만)" GRL '<span>111</span><wbr><b>192.0.</b>2.8'; }
+# S2 — 강조 차례 (Codex P1-1 첫째 · agy P2-2)
+n93() { MB=${1:-} gs n93 "${IPF}$E" "$E" "S2 Codex code_label — 백틱을 먼저 벗긴 뒤 낱말 안 '_' ('o' 꼴)" GRL 'job_111_`2001:d`b8:0:0:0:0:0:_7_'; }
+n93b() { MB=${1:-} gs n93b "${IPF}job_111_\`2001:d\`b8:0:0:0:0:0:_7_.log(파일 이름)(서식 벗김)" "job_111_\`2001:d\`b8:0:0:0:0:0:_7_.log(파일 이름)" "S2 Codex code_filename (파일 이름)" \
+  eval 'echo x > "$(JDOF)/job_111_\`2001:d\`b8:0:0:0:0:0:_7_.log"'; }
+n93c() { MB=${1:-} gs n93c "${IPF}$E" "$E" "S2 Codex strike_label — '~~' 를 먼저 벗긴 뒤 낱말 안 '_'" GRL 'job_111_~~2001:d~~b8:0:0:0:0:0:_7_'; }
+n93d() { MB=${1:-} gs n93d "${IPF}$E" "$E" "S2 agy ems_tag_under_v6 — 태그 안 짝 '__b__' ('p' 꼴)" GRL '<b>111</b>_<i>2001</i>:d<b>__b__</b>8:0:0:0:0:0:7'; }
+n93e() { MB=${1:-} gs n93e "${ACF}$E" "$E" "S2 agy ems_tag_under_user — 짝 '__TEST__' + 라벨 '_'" GRL '<b>111</b>_<i>IBB</i><b>__TEST__</b>USER'; }
+n93f() { MB=${1:-} gs n93f "${HSF}$E" "$E" "S2 agy ems_tag_under_host" GRL '<b>111</b>_<i>IBB</i><b>__TEST__</b>LOGIN'; }
+# S3 — 링크 벗김 (agy P1-3 · Codex P1-1 plain_link · entity) + θ 판 반례 꼴 (Codex P1-2 · agy P1-5–P1-8 — 2 단계도 멈춰야)
+n94() { MB=${1:-} gs n94 "${IPF}$E" "$E" "S3 agy md_link_simple" GRL 'peer [192.0.](https://example.invalid)2.8'; }
+n94b() { MB=${1:-} gs n94b "${IPF}$E" "$E" "S3 agy md_link_paren (괄호 짝 목적지)" GRL 'peer [192.0.](https://example.invalid/v(1))2.8'; }
+n94c() { MB=${1:-} gs n94c "${IPF}$E" "$E" "S3 agy md_link_ref (이름 참조)" eval 'printf "peer [192.0.][r]2.8\n\n[r]: https://example.invalid\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n94d() { MB=${1:-} gs n94d "${IPF}$E" "$E" "S3 agy md_link_img (그림)" GRL 'peer ![192.0.](https://example.invalid/a.png)2.8'; }
+n94e() { MB=${1:-} gs n94e "${IPF}$E" "$E" "S3 Codex plain_link (줄 경계 + 링크)" GRL '111<br>[192.0.](https://example.invalid)2.8'; }
+n94f() { MB=${1:-} gs n94f "${ACF}$E" "$E" "S3 agy md_link_user" GRL 'peer [IBB](https://example.invalid)TESTUSER'; }
+n94g() { MB=${1:-} gs n94g "${HSF}$E" "$E" "S3 agy md_link_host" GRL 'peer [IBB](https://example.invalid)TESTLOGIN'; }
+n94h() { MB=${1:-} gs n94h "${IPF}$E" "$E" "S3 agy md_link_v6" GRL 'peer [2001:db8:](https://example.invalid)0:0:0:0:0:7'; }
+n94i() { MB=${1:-} gs n94i "${IPF}$E" "$E" "S3 agy md_link_short_v6" GRL 'peer [2001:db8:](https://example.invalid):7'; }
+n94j() { MB=${1:-} gs n94j "${IPF}peer_[192.0.](x)2.8.txt(파일 이름)(서식 벗김)" "peer_[192.0.](x)2.8.txt(파일 이름)" "S3 agy md_link_filename (파일 이름)" eval 'echo x > "$(JDOF)/peer_[192.0.](x)2.8.txt"'; }
+n94k() { MB=${1:-} gs n94k "${IPF}$E" "$E" "S3 줄임 참조 + 정의" eval 'printf "peer [192.0.]2.8\n\n[192.0.]: https://example.invalid\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n94l() { MB=${1:-} gs n94l "${IPF}$E" "$E" "S3 접은 참조 '[…][]' + 정의" eval 'printf "peer [192.0.][]2.8\n\n[192.0.]: https://example.invalid\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n94m() { MB=${1:-} gs n94m "${IPF}$E" "$E" "S3 Codex 문자 참조 섞인 링크 ('&period;')" GRL '111<br>[192.0.](https://example.invalid)2&period;8'; }
+n94n() { MB=${1:-} gs n94n "${IPF}$E" "$E" "Codex entity — 토막 안 '&period;'" GRL '111<br>192.0.<b>2&period;8</b>'; }
+n95() { MB=${1:-} gs n95 "${IPF}$E" "$E" "S3 Codex P1-2 — 제목 안 미끼 '[x](' (바깥 링크가 먼저 닫힌다)" GRL 'peer [192.0.](v "[x](a(b)")2.8'; }
+n95b() { MB=${1:-} gs n95b "${IPF}$E" "$E" "S3 agy P1-5 교차 구간 (큰따옴표 제목)" GRL 'peer [192.0.](https://example.invalid "a [b]((c")2.8))'; }
+n95c() { MB=${1:-} gs n95c "${IPF}$E" "$E" "S3 agy P1-5 (작은따옴표 제목)" GRL "peer [192.0.](https://example.invalid 'a [b]((c')2.8))"; }
+n95d() { MB=${1:-} gs n95d "${IPF}$E" "$E" "S3 agy P1-5 ('<' 미끼)" GRL 'peer [192.0.](https://example.invalid "a [b](<c")2.8>))'; }
+n95e() { MB=${1:-} gs n95e "${IPF}$E" "$E" "S3 agy P1-5 IPv6" GRL 'peer [2001:db8:](https://example.invalid "a [b]((c"):77))'; }
+n95f() { MB=${1:-} gs n95f "${ACF}$E" "$E" "S3 agy P1-5 계정 (가드도 앞 링크 목적지 안 '](' 는 건너뛴다)" GRL 'peer [IBB](https://example.invalid "a [b]((c")TESTUSER))'; }
+n95g() { MB=${1:-} gs n95g "${HSF}$E" "$E" "S3 agy P1-5 호스트 이름" GRL 'peer [IBB](https://example.invalid "a [b]((c")TESTLOGIN))'; }
+n95h() { MB=${1:-} gs n95h "${IPF}$E" "$E" "S3 LCAP 안 긴 제목 (900 자 · 안에 ')')" GRL "peer [192.0.](https://example.invalid \"$(printf 'a%.0s' $(seq 900)))b\")2.8"; }
+n95i() { MB=${1:-} gs n95i "${UNP}$E" "$E" "S3 agy P1-6 · Codex P1-2 — LCAP 넘는 제목 (2,005 자) 은 못 읽은 서식 (대신 읽지 않음)" GRL "peer [192.0.](https://example.invalid \"$(printf 'a%.0s' $(seq 2005)))b\")2.8"; }
+n95j() { MB=${1:-} gs n95j "${IPF}$E" "$E" "S3 agy P1-7 — ']' '(' 사이 폭 없는 공백" GRL "$(printf 'peer [192.0.]\342\200\213(https://example.invalid/v(1))2.8')"; }
+n95k() { MB=${1:-} gs n95k "${IPF}$E" "$E" "S3 agy P1-7 — 사이 U+034F" GRL "$(printf 'peer [192.0.]\315\217(https://example.invalid/v(1))2.8')"; }
+n95l() { MB=${1:-} gs n95l "${IPF}$E" "$E" "S3 Codex P1-2 — 사이 ANSI 색 초기화" GRL "$(printf 'peer [192.0.]\033[0m(https://example.invalid/v(1))2.8')"; }
+n95m() { MB=${1:-} gs n95m "" "$E" "S3 agy P1-7 — 사이 '**' (CommonMark 에선 링크 아님 · 가드만 이음)" GRL 'peer [192.0.]**(https://example.invalid/v(1))2.8'; }
+n95n() { MB=${1:-} gs n95n "${UNP}$E" "$E" "S3 agy P1-7 — 사이 CR (겹쳐 쓰기)" GRL "$(printf 'peer [192.0.]\r(https://example.invalid/v(1))2.8')"; }
+n95o() { MB=${1:-} gs n95o "${UNP}$E" "$E" "S3 agy P1-7 — 전각 '］（' (NFKC 뒤 안 풀리는 '](')" GRL "$(printf 'peer [192.0.]\357\274\275\357\274\210https://example.invalid/v(1))2.8')"; }
+n95p() { MB=${1:-} gs n95p "${UNP}$E" "$E" "S3 agy P1-7 — 여러 줄 목적지" eval 'printf "peer [192.0.](\nhttps://example.invalid/v(1))2.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n95q() { MB=${1:-} gs n95q "${UNP}$E" "$E" "S3 agy P1-7 — 여러 줄 제목" eval 'printf "peer [192.0.](https://example.invalid \"a\nb)c\")2.8\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n95r() { MB=${1:-} gs n95r "${IPF}$E" "$E" "S3 agy P1-8 — 대괄호 든 링크 글" GRL 'peer [a [b] 192.0.](https://example.invalid/v(1))2.8'; }
+n95s() { MB=${1:-} gs n95s "${IPF}$E" "$E" "S3 agy P1-8 — 역슬래시 대괄호" GRL 'peer [\[x\] 192.0.](https://example.invalid/v(1))2.8'; }
+n95t() { MB=${1:-} gs n95t "${UNP}$E" "$E" "S3 agy P1-8 — 글 표지 안 ']' (여는 '[' 없는 '](' 는 못 읽은 서식)" GRL 'peer [`]` 192.0.](https://example.invalid)2.8'; }
+n95u() { MB=${1:-} gs n95u "${IPF}$E" "$E" "S3 agy P1-8 — 대괄호 든 글 + 이름 참조" eval 'printf "peer [a [b] 192.0.][r]2.8\n\n[r]: https://example.invalid\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n95v() { MB=${1:-} gs n95v "${UNP}$E" "$E" "S3 링크 글 안 링크 (CommonMark — 바깥 '](' 는 링크가 아님 · 못 읽은 서식)" GRL 'peer [x [b](c) 192.0.](e)2.8'; }
+# S8 — FF · VT · NEL (agy P1-4) · ANSI 커서 (agy 보조 표 — 보기는 ANSI 를 지워 못 봄 · 가드만)
+n96() { MB=${1:-} gs n96 "${IPF}$E" "$E" "S8 agy ctl_ff_tag_v4" GRL "$(printf '111\014192.0.<b>2.8</b>')"; }
+n96b() { MB=${1:-} gs n96b "${IPF}$E" "$E" "S8 agy ctl_ff_em_v4" GRL "$(printf '111\014192.0.*2.8*')"; }
+n96c() { MB=${1:-} gs n96c "${ACF}$E" "$E" "S8 agy ctl_ff_user" GRL "$(printf '111\014IBB*TEST*USER')"; }
+n96d() { MB=${1:-} gs n96d "${HSF}$E" "$E" "S8 agy ctl_ff_host" GRL "$(printf '111\014IBB<b>TEST</b>LOGIN')"; }
+n96e() { MB=${1:-} gs n96e "${IPF}$E" "$E" "S8 agy ctl_vt_em_v4" GRL "$(printf '111\013192.0.*2.8*')"; }
+n96f() { MB=${1:-} gs n96f "${IPF}$E" "$E" "S8 agy ctl_nel_em_v4" GRL "$(printf '111\302\205192.0.*2.8*')"; }
+n96g() { MB=${1:-} gs n96g "${IPF}$E" "$E" "S8 agy ctl_ff_in_tag" GRL "$(printf '192.0.<b\014class="x">2.8</b>')"; }
+n96j() { MB=${1:-} gs n96j "${IPF}$E" "$E" "S8 FF 가 주소 토막 안 (지움 꼴 보기 · 가드는 제어 글자 자리만으로)" GRL "$(printf 'peer 192.0.\0142.8')"; }
+n96k() { MB=${1:-} gs n96k "${IPF}$E" "$E" "ANSI 색이 주소 토막 안 (가드는 ANSI 자리만으로)" GRL "$(printf 'peer 192.0.\033[1m2.8\033[0m')"; }
+n96h() { MB=${1:-} gs n96h "" "$E" "agy ansi_cuf_em_v4 (커서 앞으로)" GRL "$(printf '111\033[1C192.0.*2.8*')"; }
+n96i() { MB=${1:-} gs n96i "" "$E" "agy ansi_cud_tag_v4 (커서 아래로)" GRL "$(printf '111\033[1B192.0.<b>2.8</b>')"; }
+# S15 — 원시 HTML · HTML5 속성 꼴 (agy P2-1 · P1-8 짧은 주석)
+n97() { MB=${1:-} gs n97 "${IPF}$E" "$E" "S15 agy cm_pi_v4" GRL '192.0.<?pi?>2.8'; }
+n97b() { MB=${1:-} gs n97b "${IPF}$E" "$E" "S15 agy cm_decl_v4" GRL '192.0.<!DOCTYPE x>2.8'; }
+n97c() { MB=${1:-} gs n97c "${IPF}$E" "$E" "S15 agy cm_decl_short_v4" GRL '192.0.<!A x>2.8'; }
+n97d() { MB=${1:-} gs n97d "${IPF}$E" "$E" "S15 agy cm_cdata_v4" GRL '192.0.<![CDATA[]]>2.8'; }
+n97e() { MB=${1:-} gs n97e "${ACF}$E" "$E" "S15 agy cm_pi_user" GRL 'IBB<?pi?>TESTUSER'; }
+n97f() { MB=${1:-} gs n97f "${HSF}$E" "$E" "S15 agy cm_decl_host" GRL 'IBB<!A x>TESTLOGIN'; }
+n97g() { MB=${1:-} gs n97g "${IPF}192.0.<?pi?>2.8.txt(파일 이름)(서식 벗김)" "192.0.<?pi?>2.8.txt(파일 이름)" "S15 agy cm_pi_filename" eval 'echo x > "$(JDOF)/192.0.<?pi?>2.8.txt"'; }
+n97h() { MB=${1:-} gs n97h "${IPF}$E" "$E" "S15 짧은 주석 '<!-->' (전 판은 못 읽은 서식)" GRL 'peer 192.0.<!-->2.8'; }
+n97i() { MB=${1:-} gs n97i "${IPF}$E" "$E" "S15 짧은 주석 '<!--->'" GRL 'peer 192.0.<!--->2.8'; }
+n97j() { MB=${1:-} gs n97j "${IPF}$E" "$E" "S15 HTML5 '--!>' 닫음" GRL '111<!-- x --!>192.0.<b>2.8</b>'; }
+n97k() { MB=${1:-} gs n97k "${IPF}$E" "$E" "S15 agy html5_attr_nospace" GRL '192.0.<b class="x"id="y">2.8</b>'; }
+n97l() { MB=${1:-} gs n97l "${IPF}$E" "$E" "S15 agy html5_slash_attr" GRL '192.0.<b/class=x>2.8</b>'; }
+n97m() { MB=${1:-} gs n97m "${IPF}$E" "$E" "S15 agy html5_slash_space" GRL '192.0.<b/ >2.8</b>'; }
+n97n() { MB=${1:-} gs n97n "" "$E" "agy tag_multiline_inline (줄을 넘는 태그 — 보기는 못 봄 · 가드는 줄 끝 '<b' 가 조각 끝에 닿음)" eval 'printf "192.0.<b\nclass=x>2.8</b>\n" >> "$(JDOF)/03_gb_relax.err"'; }
+n97o() { MB=${1:-} gs n97o "${UNP}$E" "$E" "S15 안 닫힌 처리 지시 '<?' (못 읽은 서식)" GRL 'peer 192.0.<?pi 2.8'; }
+# S17 — 기본 목록 경계 '+ w' (Codex P3-1 · agy P3-2 — 변이 'w 뺌' 이 빨개져야)
+n98() { MB=${1:-} gs n98 "${IPF}$E" "$E" "S17 agy P3-2 — '<b id=* class=_>'" GRL '<td>111</td><td>192.0.<b id=* class=_>2.8</b></td>'; }
+n98b() { MB=${1:-} gs n98b "${IPF}$E" "$E" "S17 Codex P3-1 base_present" GRL 'job_111_<b>192.</b>0._2_.8<br><b>111</b>'; }
+# NFKC · 문자 참조 · 역슬래시 (처분표 §4 · agy 보조 표)
+n99() { MB=${1:-} gs n99 "${IPF}$E" "$E" "NFKC — 전각 물결 (처분표 §4)" GRL "$(printf 'peer 192.0.\357\275\2362.8\357\275\236')"; }
+n99b() { MB=${1:-} gs n99b "${IPF}$E" "$E" "문자 참조 '&#46;' (agy ems_entity_dec)" GRL '192&#46;0.2.8'; }
+n99c() { MB=${1:-} gs n99c "" "$E" "역슬래시 이스케이프 (agy ems_backslash — 보기는 안 풂 · 가드만)" GRL '192\.0\.2\.8'; }
+# S16 — 파일 이름 인계 꼴 (Codex P2-3 · agy P3-1)
+n99d() { MB=${1:-} gs n99d "${NMF}notes(1).log(파일 이름)" "" "S16 Codex clean_filename 'notes(1).log' (push 뒤 판독이 거부하던 이름)" FW x 'notes(1).log'; }
+n99e() { MB=${1:-} gs n99e "${NMF}-note.txt(파일 이름)" "" "S16 agy dash_filename '-note.txt' (앞 '-')" FW x '-note.txt'; }
+# S9 — 부른 셸 IFS (agy P1-2) · sha256 검사 (h64) · 증명 다시 대조 (proof)
+ifs_ok() {  # ① 줄 숫자 칸 (스냅숏 파일 N 개 · 홈 경로 가린 파일 K 개 — 'read -r NF K' 가 IFS 로 안 갈림)
+  grep -aqE "스냅숏 파일 [0-9]+ 개 \(홈 경로 가린 파일 [0-9]+ 개\)" "$CUR/out.txt" || { echo "      ① 줄 숫자 칸이 깨졌다"; return 1; }; }
+c31() { mk_case c31 gbrlx111 510111; run_block "IFS=\$'\\n\\t'"$'\n'"${1:-$BLOCK}"
+  chk "c31 양성 (GS S9 · agy P1-2 — 부른 셸 IFS=\$'\\n\\t' · 서브셸 머리에서 되돌림 · 명시 read · 증명 4 줄 · 판독 4/4 (전 판은 'OUT_SHA256  raw= red=' 를 push))" pushed_ok 4
+  chk "c31 ① 줄 숫자 칸" ifs_ok; }
+c32() { mk_case c32 gbrlx111 510111; run_block "IFS=:"$'\n'"${1:-$BLOCK}"
+  chk "c32 양성 (GS S9 — 부른 셸 IFS=: (전 판은 ③ 에서 멈춤))" pushed_ok 4; chk "c32 ① 줄 숫자 칸" ifs_ok; }
+c33() { mk_case c33 gbrlx111 510111; run_block "IFS="$'\n'"${1:-$BLOCK}"
+  chk "c33 양성 (GS S9 — 부른 셸 IFS= (빈 값))" pushed_ok 4; chk "c33 ① 줄 숫자 칸" ifs_ok; }
+shaf() { echo "$1" > "$CUR/mock/sha_pat"; printf '%s\n' "$2" > "$CUR/mock/sha_out"; echo "${3:-0}" > "$CUR/mock/sha_rc"; }   # 가짜 sha256sum — 그 경로 꼴 · 찍을 글 · 끝 코드
+n99f() { MB=${1:-} gs n99f "가린 회수 증명 (redaction_proof.txt) 이 결속 목록 · 가린 사본과 다르다" "" "S9 — sha256sum 이 가린 사본에 꼴은 맞는 다른 값을 찍음 (증명 다시 대조가 세운다)" \
+  shaf '*/g/01_rigid_d08p00.out' "$(printf '%064d' 0)  -"; }
+n99g() { mk_case n99g gbrlx111 510111; shaf '*/s/PSEUDO_SHA256' "$(printf '%063d' 0)  -"; run_block "${1:-}"
+  chk "n99g 음성 (GS S9 h64 — sha256 63 자 (전 판은 '| cut' 로 받아 비교 쪽으로 넘겼다)) — ③ 에서 멈춤" stopped_at "③" "PSEUDO_SHA256 의 sha256 을 못 셌다"; }
+n99h() { MB=${1:-} gs n99h "가린 사본 01_rigid_d08p00.out 의 sha256 을 못 셌다" "" "S9 h64 — sha256sum 끝 코드 1 (값은 맞게 찍음 · 전 판은 '| cut' 가 끝 코드를 삼켰다)" \
+  shaf '*/g/01_rigid_d08p00.out' REAL 1; }
+n99i() { mk_case n99i gbrlx111 510111; shaf '*/s/01_rigid_d08p00.in' "$(printf '%063d' 0)g  -"; run_block "${1:-}"
+  chk "n99i 음성 (GS S9 h64 — 64 자인데 16 진 밖 글자) — ③ 에서 멈춤" stopped_at "③" "01_rigid_d08p00.in · 01_rigid_d08p00.out 의 sha256 을 못 셌다"; }
+n99j() { MB=${1:-} gs n99j "가린 사본 01_rigid_d08p00.out 의 sha256 을 못 셌다" "" "S9 h64 — 가린 사본 .out 이 링크 (보통 파일 아님)" eval 'touch "$CUR/mock/g_link"'; }
+n99k() { MB=${1:-} gs n99k "${UNP}03_gb_relax.err(검사본 512 넘음)" "" "검사본 상한 — FF · 문자 참조 · 전각 · 링크 · 경계 · 화면 블록 · 숨김 상자 · 주석 · 강조 넷 · 짝 '__' 가 한 파일에 다 (서식 조합 > 512 · 실패로 닫힘)" \
+  GRL "$(printf 'x\014y &amp; \357\274\241 [a](b) <!-- k --><div>1</div><td>2</td><style>s</style><b>z</b> *a* _b_ ~c~ `d` __e__ **f**')"; }
+# 가드만 (보기 오탐 없음 · 가드는 굳은 서식 (꺾쇠) 이 조각에 닿아 멈춤 — c29 · c30 에서 옮김)
+g02() { mk_case g02 gbrlx111 510111; GRL '<table><tr><td>2</td><td>0.25<br/>0.47</td></tr></table>'; run_block "${1:-}"
+  chk "g02 가드만 (GS · c29 에서 옮김 — 칸 안 '0.25<br/>0.47' (두 토막 수에 태그가 닿음) · 보기는 주소 꼴 아님)" gonly "$E"; }
+g03() { mk_case g03 gbrlx111 510111
   printf '%s\n' '<p>1</p><p>2</p><ul><li>3</li></ul><h2>4.5</h2><hr/>6<pre>7.8</pre><blockquote>9</blockquote><div>10</div><table><tbody><tr><td>11</td></tr></tbody></table>' \
     '<PARAM name="a"/>12<colgroup><col span="2"/></colgroup>13 · <dl><dt>14</dt><dd>15.5</dd></dl> · <section>v 7.4.1</section><footer>2026.12</footer>' \
     '111<span><b>192.0.</b>2.8' '111<pre-x><b>192.0.</b>2.8' '111<para><i>192.0.</i>2.8' '111<colx><b>192.0.</b>2.8' '111<h7><b>192.0.</b>2.8' >> "$(JDOF)/03_gb_relax.err"
   run_block "${1:-}"
-  chk "c30 양성 (GR P1-1 둘째 오탐 막기 — 목록의 블록 태그 (p · ul · li · h2 · hr · pre · blockquote · div · table · tbody · param · colgroup · col · dl · dt · dd · section · footer) 로 갈린 보통 수 · 목록에 없는 태그 ('<span>' · '<pre-x>' · '<para>' · '<colx>' · '<h7>') 는 인라인이라 화면처럼 붙여 봄) — 회수" pushed_ok 4; }
+  chk "g03 가드만 (GS · c30 에서 옮김 — 블록 태그에 닿은 두 토막 수 · 목록에 없는 인라인 태그로 라벨이 붙은 주소 ('111<span><b>192.0.</b>…') — 보기는 화면처럼 붙여 봐 주소 꼴 아님 · 가드는 멈춤)" gonly "$E"; }
+c35() { mk_case c35 gbrlx111 510111; echo node456.example.invalid > "$CUR/mock/hostname"; GRL '4*5*6 · 7*8*9'; run_block "${1:-}"
+  chk "c35 양성 (GS 가드 — 호스트 이름에 숫자 셋 (node456) · 그 숫자를 강조로 가른 보통 수 '4*5*6' 은 이름 조각으로 안 봄 (숫자만인 조각 뺌))" pushed_ok 4; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d n89 n89b n89c n89d n89e n89f n89g n89h n89i n89j n89k n89l n89m n89n n89o n89p n89q n89r c29 n90 n90b n90c n90d n90e n90f n90g n90h n90i n90j n90k n90l c30"
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77b n77c n78 n78b n79 n79b n79c n79d n80 n80b n80c c24 n81 n81b n81c n81d n82 s01 n83 n83b n83c n83d n83e n83f n83g n83h n83i n83j n83k n83l n84 n84b n84c n84d n84e n84f n84g n84h n84i n85 n85b n85c n85d n85e n85f n85g n85h n85i n86 n86b n86c c25 n87 n87b n87c n87d n87e n87f n87g n87h n87i n87j n87k n87l n87m n87n n87o n87p n87q n87r n87s n87t n87u n87v n87w n87x n87y c26 c27 c28 n88 n88b n88c n88d n89 n89b n89c n89d n89e n89f n89g n89h n89i n89j n89k n89l n89m n89n n89o n89p n89q n89r c29 n90 n90b n90c n90d n90e n90f n90g n90h n90i n90j n90k n90l c30 n91 n91b n91c n91d n91e n91f n91g n91h n91i n91j n91k n91l n91m n91n n91o n91p n91q n91r n91s n91t n91u n91v n91w n91x n91y n91z n92 n92b n92c n92d n92e n92f n93 n93b n93c n93d n93e n93f n94 n94b n94c n94d n94e n94f n94g n94h n94i n94j n94k n94l n94m n94n n95 n95b n95c n95d n95e n95f n95g n95h n95i n95j n95k n95l n95m n95n n95o n95p n95q n95r n95s n95t n95u n95v n96 n96b n96c n96d n96e n96f n96g n96j n96k n96h n96i n97 n97b n97c n97d n97e n97f n97g n97h n97i n97j n97k n97l n97m n97n n97o n98 n98b n99 n99b n99c n99d n99e c31 c32 c33 n99f n99g n99h n99i n99j n99k g02 g03 c35"
 
 if [ "$MODE" = --mutate ]; then
-  MT=(); MO=(); MN=(); MO2=(); MN2=()
-  mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MO2+=("${4:-}"); MN2+=("${5:-}"); }
+  MT=(); MO=(); MN=(); MO2=(); MN2=(); MO3=(); MN3=()
+  mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MO2+=("${4:-}"); MN2+=("${5:-}"); MO3+=("${6:-}"); MN3+=("${7:-}"); }   # 바꿀 글 짝 셋까지 (12-21 GS — 보기가 겹쳐 한 보기만 끈 변이는 다른 보기가 잡는다 · 둘 · 셋을 함께 끈다)
   # ① 이름 · 번호 · 봉인 자리 · 계정/호스트/python3 · 큐 · 잡 폴더
   mut n01 '{ [ -n "$I" ] ||' '{ true ||'
   mut n02 '{ printf '\''%s\n'\'' "$J" | grep -qxE '\''[0-9]+'\'' ||' '{ true ||'
@@ -940,14 +1127,14 @@ if [ "$MODE" = --mutate ]; then
   mut n11 '[ "$(grep -c . "$S/STOPPED.txt" 2>/dev/null)" = 1 ] && grep' 'true && grep'
   mut n12 'grep -q '\''^STOP'\'' "$S/STOPPED.txt" ||' 'true ||'
   mut n13 '{ ( cd "$S" && sha256sum -c --quiet SHA256SUMS ) ||' '{ true ||'
-  mut n14 '{ [ "$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)" = "$EXP" ] ||' '{ true ||'
+  mut n14 '{ [ "$(h64 "$S/SHA256SUMS")" = "$EXP" ] ||' '{ true ||'
   mut n15 '{ [ -s "$S/PSEUDO_SHA256" ] ||' '{ true ||'
   # R1 — 스냅숏 대신 잡 폴더를 다시 읽으면 (가림 직후 바꿔치기 = c08 이 잡는다)
   mut c08 'DRC=$(sed -nE '\''s/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p'\'' "$S/done.txt")' 'DRC=$(sed -nE '\''s/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p'\'' "$JD/done.txt")'
   mut c08 '[ "$(grep -c . "$S/done.txt")" = 1 ]' '[ "$(grep -c . "$JD/done.txt")" = 1 ]'
   mut c08 '{ ( cd "$S" && sha256sum -c --quiet SHA256SUMS ) ||' '{ ( cd "$JD" && sha256sum -c --quiet SHA256SUMS ) ||'
-  mut c08 'HI=$(sha256sum < "$S/$n.in" | cut -c1-64)' 'HI=$(sha256sum < "$JD/$n.in" | cut -c1-64)'
-  mut c08 'HO=$(sha256sum < "$S/$n.out" | cut -c1-64)' 'HO=$(sha256sum < "$JD/$n.out" | cut -c1-64)'
+  mut c08 'HI=$(h64 "$S/$n.in")' 'HI=$(h64 "$JD/$n.in")'
+  mut c08 'HO=$(h64 "$S/$n.out")' 'HO=$(h64 "$JD/$n.out")'
   # ② PP 줄 (R7 블록 쪽)
   mut n16 'bad.append(n)' 'pass'
   mut n37 'ok = ok and p.startswith(w) and' 'ok = ok and'                                                         # 이 잡 폴더 이름을 안 봄 (다른 잡의 pseudo_local 통과)
@@ -961,7 +1148,7 @@ if [ "$MODE" = --mutate ]; then
   mut n19 '"$n" "$DRC" "$HI" "$HPP" "$HO" "$RT"' '"$n" "$(sed -n '\''s/^RC=//p'\'' "$S/$r")" "$HI" "$HPP" "$HO" "$RT"'   # 사후 검사 RC 를 자기 값으로 (done RC 대조 끄기)
   mut n18 '"$n" "$HI" "$HPP" "$HO" "$RT"' '"$n" "$HI" "$HPP" "$HO" "$(sed -n '\''s/^RUNTIME_SHA256=//p'\'' "$S/$r")"'  # 영수증 RUNTIME 을 자기 값으로 (정본 대조 끄기)
   mut n20 '[ -f "$S/$n.in" ] && [ -f "$S/$n.out" ] ||' 'true ||'
-  mut n21 'HPP=$(sha256sum < "$S/PSEUDO_SHA256" | cut -c1-64)' 'HPP=$(sed -n '\''s/^PP_SHA256=//p'\'' "$(ls "$S"/*.receipt | head -1)")'   # PP 목록 대조를 영수증 자기 값으로
+  mut n21 'HPP=$(h64 "$S/PSEUDO_SHA256")' 'HPP=$(sed -n '\''s/^PP_SHA256=//p'\'' "$(ls "$S"/*.receipt | head -1)")'   # PP 목록 대조를 영수증 자기 값으로
   mut c01 'printf '\''%s %s %s\n'\'' "$r" "$n.out" "$HO" >> "$TMP/bound"' ':'                                         # 결속 목록을 안 적으면
   mut c02 '"$n" "$DRC" "$HI" "$HPP" "$HO" "$RT"' '"$n" "0" "$HI" "$HPP" "$HO" "$RT"'                                    # 사후 검사 RC 를 0 으로 만들면 c02 가 ③ 에서 선다
   # ④ worktree (R5) · origin
@@ -977,9 +1164,9 @@ if [ "$MODE" = --mutate ]; then
   # ⑤ 증명 · RAW · 누출 (R3) · 잡 폴더 = 스냅숏 (R1)
   mut c01 'if [ "$NB" -gt 0 ]; then' 'if false; then'                                                                     # 증명을 안 쓰면 판독이 거부
   mut c05 'if [ "$NB" -gt 0 ]; then' 'if [ "$NB" -ge 0 ]; then'                                                          # 결속 0 이면 증명 파일을 안 쓴다
-  mut c01 '"$o" "$h" "$(sha256sum < "$G/$o" | cut -c1-64)"' '"$o" "$h" "$h"'                                             # red 에 원본 값
-  mut c01 '"$o" "$h" "$(sha256sum < "$G/$o" | cut -c1-64)"' '"$o" "$(sha256sum < "$G/$o" | cut -c1-64)" "$(sha256sum < "$G/$o" | cut -c1-64)"'   # raw 에 가린 값
-  mut c01 '"$o" "$h" "$(sha256sum < "$G/$o" | cut -c1-64)"' '"$o" "$h" "$(sha256sum < "$JD/$o" | cut -c1-64)"'         # red 를 잡 폴더에서 다시 읽으면 (전 판 R1)
+  mut c01 '"$o" "$h" "$RH"' '"$o" "$h" "$h"'                                             # red 에 원본 값 (12-21 GS — 이제 증명 다시 대조 (proof) 가 ⑤ 에서 세운다)
+  mut c01 '"$o" "$h" "$RH"' '"$o" "$RH" "$RH"'                                           # raw 에 가린 값
+  mut c01 'RH=$(h64 "$G/$o")' 'RH=$(h64 "$JD/$o")'                                       # red 를 잡 폴더에서 다시 읽으면 (전 판 R1)
   mut c01 '( cd "$G" && find . -maxdepth 1 -type f -printf' '( cd "$S" && find . -maxdepth 1 -type f -printf'          # RAW 를 가리기 전 사본으로
   mut n26 ', ("계정 이름이 남았다", wd(u))]' ']'
   mut n32 'rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])"' 'rb"(?<![A-Za-z0-9_])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9_])"'   # '_' 를 글자로 (전 판 grep -w)
@@ -1064,16 +1251,16 @@ if [ "$MODE" = --mutate ]; then
   mut n81c 'git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' 'git -C "$MAIN" update-ref -d "$FR" 2>/dev/null; then'   # 끝 정리가 받은 SHA 를 안 보고 지움
   mut n81c '{ git -C "$MAIN" update-ref -d "$FR" "$FS" ||' '{ git -C "$MAIN" update-ref -d "$FR" ||'               # ④ 가 받은 SHA 를 안 보고 지움 (옮겨진 ref 를 지우고 계속)
   mut n81d '[ "$FRC" = 0 ] && [ -n "$FS" ] ||' '[ -n "$FS" ] ||'                                                  # fetch 실패 끝 코드를 안 봄
-  mut n82 '{ ( FR= && FS= && FOK= && TMP=' '{ ( TMP='                                                          # 붙여 넣는 셸의 FR · FS · FOK 를 물려받음
-  mut n82 '{ ( FR= && FS= && FOK= && TMP=' '{ ( FOK= && TMP='                                                  # FR · FS 만 물려받음 (끝 정리가 남의 ref 이름으로 '정리 실패' 를 찍는다)
+  mut n82 ' && FR= && FS= && FOK= && TMP=' ' && TMP='                                                          # 붙여 넣는 셸의 FR · FS · FOK 를 물려받음
+  mut n82 ' && FR= && FS= && FOK= && TMP=' ' && FOK= && TMP='                                                  # FR · FS 만 물려받음 (끝 정리가 남의 ref 이름으로 '정리 실패' 를 찍는다)
   mut s01 "FR=refs/gbfetch/w\$J-\$(printf '%s' \"\${TMP##*/}\" | tr -c 'A-Za-z0-9' '-')" 'FR=refs/gbfetch/w$J-$$-$RANDOM'   # 셸 번호 + 난수 (전 판 · 같은 셸의 동시 서브셸이 같을 수 있다)
   # ── 12-17 리뷰 GP — P1-1 서식 겹침 · 못 읽은 서식 · 파일 이름 · QE 판 예외 (이 잡 단계 · 확인한 빌드 판) / P2-2 원격 가지 대조 ──
-  mut n83 'k, d = CMT.sub(lambda m: m.group(1), x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움 · 12-18 GR 새 꼴 — 경계 검사본의 주석 꼴도 같이)
+  mut n83 'k, d = CMT.sub(lambda m: m.group(1) or "", x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # 주석 본문을 남긴 검사본이 없으면 (전 판 — 주석째 지움 · 12-18 GR 새 꼴 — 경계 검사본의 주석 꼴도 같이)
   mut n83b 'bs = [a]' 'bs = [c]' 'for z in [t, c, o] + w:' 'for z in [o] + w:'                                          # ANSI 만 · 주석 본문 남긴 바탕이 없으면 (주석 안 색)
-  mut n83c 't, c, o, *w = strips(a)' 't, c, o, *w = strips(s)' '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색 · 강조 먼저 길도 끔)
+  mut n83c 't, c, o, *w = strips(a)' 't, c, o, *w = strips(s)' '(strips(x) if any(sp) and "<" in x and x != bs[0] else [])' '[]'   # 태그를 ANSI 보다 먼저 벗김 (태그 이름 안 색 · 강조 먼저 길도 끔)
   mut n83d 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:' 'TAG = re.compile("</?[A-Za-z][A-Za-z0-9:._-]*(?:[ \t/][^<>\n]*)?>|(?!)(?:'   # 따옴표를 안 보는 태그 (전 판 — 'title="n > 3"' 에서 끊김)
   mut n83e '"*": re.compile("\\*+")' '"*": re.compile("(?!)")'                                                 # '*' 강조를 안 벗김
-  mut n83e 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0)]'   # 강조 벗긴 검사본이 없으면
+  mut n83e 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0)]' 'EMX = ["o", "p"]' 'EMX = []'   # 강조 벗긴 검사본이 없으면   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
   mut n83f '"_": re.compile("_+")' '"_": re.compile("(?!)")'                                                      # '_' 강조
   mut n83g '"~": re.compile("~+")' '"~": re.compile("(?!)")'                                                      # '~~' 지움줄
   mut n83h '"`": re.compile("`+")' '"`": re.compile("(?!)")'                                                      # '`' 글자 표지
@@ -1087,7 +1274,7 @@ if [ "$MODE" = --mutate ]; then
   mut n84d ' + lines3(e, ESC_LEFT)' ''                                                                           # (줄 끝 CSI)
   mut n84e ' + lines3(c, CMT_OPEN)' ''                                                                           # 안 닫힌 · 여러 줄 주석을 안 봄
   mut n84f 'for sfx, nb in vw(n0, nf):' 'for sfx, nb in vw(n0, []):'                                            # 파일 이름의 서식 벗긴 검사본을 안 봄 (강조)
-  mut n84g 'k, d = CMT.sub(lambda m: m.group(1), x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # (파일 이름 · 주석 본문)
+  mut n84g 'k, d = CMT.sub(lambda m: m.group(1) or "", x), CMT.sub("", x)' 'k, d = CMT.sub("", x), CMT.sub("", x)'   # (파일 이름 · 주석 본문)
   mut n84h 'if nbad:' 'if False:'                                                                                # 파일 이름의 못 읽은 서식을 안 봄
   mut n84i '(?:\x1b\\[|[\x9b\udc9b])' '(?:\x1b\\[)'                                                              # (파일 이름 · 8 비트 CSI)
   mut n85 'm = HEAD.match(b) if n in st else None' 'm = HEAD.match(b)' 'return [m.span("v")] if m and m.group("v") == QE_V else []' 'return [m.span("v")] if m else []'   # 전 판처럼 아무 'NN_' · 아무 판 (99_sample.out)
@@ -1100,32 +1287,32 @@ if [ "$MODE" = --mutate ]; then
   mut n85h 'm = HEAD.match(b) if n in st else None' 'm = HEAD.match(b)'                                          # 단계 밖 출력도 예외 (판은 맞음)
   mut n85i 'st = steps(g)' 'st = set(os.listdir(g))'                                                             # 단계를 파일 목록에서 (봉인 기록이 아니라)
   mut n86 '[ -n "$FS" ] && [ "$FS" = "$RS" ] && FOK=1' '[ -n "$FS" ] && FOK=1'                                    # 원격 가지와 안 맞춰 봄 (전 판 — 옮겨진 ref 를 받은 판으로)
-  mut n86 '{ ( FR= && FS= && FOK= && TMP=' '{ ( FR= && FS= && TMP='                                              # 붙여 넣는 셸의 FOK=1 을 물려받음
+  mut n86 ' && FR= && FS= && FOK= && TMP=' ' && FR= && FS= && TMP='                                              # 붙여 넣는 셸의 FOK=1 을 물려받음
   mut n86b 'if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then' 'if [ -n "$FS" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then'   # 끝 정리가 대조 없이 받은 SHA 로 지움 (전 판)
   mut n86c '[ "$FS" = "$RS" ]' '[ "$FS" = "${RS:-$FS}" ]'                                                        # ls-remote 를 못 읽으면 받은 SHA 를 믿음
   mut c25 '$2 == r { n++; s = $1;' '{ n++; s = $1;'                                                              # 이름이 정확히 같은 줄만 세지 않음
   mut s01 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'                                                            # 인증을 물을 수 있는 ls-remote (구조)
   # ── 12-18 리뷰 GQ — P1-2 강조 갈래마다 그대로 · 다 지움 · 낱말 밖만 · 한 갈래만 남김 · 강조 먼저 벗긴 태그 · 낱말 밖 태그 · 안 보이는 글자 · 못 푼 바이트 / P2 ls-remote 끝 코드 · 줄 꼴 ──
-  mut n87 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87b 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87c 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87h 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87i 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87j 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87n 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87y 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]'   # 전 판처럼 강조는 다 지운 꼴 하나만
-  mut n87d ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
-  mut n87e ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
-  mut n87t ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
-  mut n87x ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' ''   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)
-  mut n87m '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]' ' + [(1, 2, 1, 1)]' ''   # 낱말 밖만 지운 꼴 · CommonMark 꼴을 뺌 (둘 다 끝 '_2.8_' 강조를 지운다 · 12-18 GR)
-  mut n87w '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]'   # 낱말 밖만 지운 꼴을 뺌
+  mut n87 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87b 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87c 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87h 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87i 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87j 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87n 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87y 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2)] + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' 'EMS = [(0, 0, 0, 0), (1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 전 판처럼 강조는 다 지운 꼴 하나만   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87d ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = []'   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87e ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = []'   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87t ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = []'   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87x ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)] + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = []'   # 한 갈래만 그대로 두는 꼴 · CommonMark 꼴을 뺌 (둘 다 밑줄 라벨을 남긴다 · 낱말 밖만 지운 꼴은 남음 · 12-18 GR — 한 갈래 꼴 홀로는 n89r)   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
+  mut n87m '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]' ' + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = []'   # 낱말 밖만 지운 꼴 · CommonMark 꼴을 뺌 (둘 다 끝 '_2.8_' 강조를 지운다 · 12-18 GR)
+  mut n87w '(1, 1, 1, 1), (2, 2, 2, 2)]' '(1, 1, 1, 1)]' 'EMX = ["o", "p"]' 'EMX = []'   # 낱말 밖만 지운 꼴을 뺌   (12-21 GS — 'o' · 'p' 도 함께 뺌: 겹치는 보기)
   mut n87m 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김)
   mut n89q 'return 0 < m.start() and m.end() < len(x) and' 'return False and'   # 낱말 사이 자리도 다 지움 (경계를 안 남김 · 12-18 GR — n87v 는 이제 경계 검사본도 잡아 n89q 로 옮김)
   mut n89q 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]'   # 낱말 밖 태그 · 주석만 지운 바탕을 뺌 (12-18 GR — n87v 에서 옮김)
-  mut n87v 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]' 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # 낱말 밖 태그만 지운 바탕 · 경계 검사본을 둘 다 뺌 (둘 다 '<br>' 를 경계로 남긴다 · 12-18 GR)
-  mut n87k '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
-  mut n87l '(strips(x) if any(sp) and "<" in x else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
+  mut n87v 'outer(TAG, outer(CMT, x))]' 'TAG.sub("", CMT.sub("", x))]' 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # 낱말 밖 태그만 지운 바탕 · 경계 검사본을 둘 다 뺌 (둘 다 '<br>' 를 경계로 남긴다 · 12-18 GR)
+  mut n87k '(strips(x) if any(sp) and "<" in x and x != bs[0] else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
+  mut n87l '(strips(x) if any(sp) and "<" in x and x != bs[0] else [])' '[]'   # 강조를 먼저 벗긴 뒤 태그를 안 벗김
   mut n87o '"~": re.compile("~+")' '"~": re.compile("~~")'   # 지움줄 '~~' 만 (GFM '~' 하나를 안 봄 · 전 판)
   mut n87f '\u00ad\u034f' '\u00ad'   # U+034F 를 안 벗김
   mut n87s '\u00ad\u034f' '\u00ad'   # U+034F 를 안 벗김
@@ -1141,54 +1328,167 @@ if [ "$MODE" = --mutate ]; then
   mut n88c 'if (n == 1 && !bad) print s' 'if (n >= 1 && !bad) print s'   # 같은 줄 둘을 받음
   mut c27 'LR=$(GIT_TERMINAL_PROMPT=0 git' 'LR=$(git'   # 묻지 않게 부르지 않으면 (행동 — 가짜 git 끝 코드 47)
   # ── 12-18 리뷰 GR — P1-1 줄 · 셀 경계 태그 검사본 (br · td · th · tr → 빈칸 · 인라인 → 빈 글 · 주석 두 꼴 · 강조 먼저 길 · 안 보이는 글자 뒤) · 강조 CommonMark 꼴 (1,2,1,1) ──
-  mut n89 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # 경계 태그도 빈 글로 (전 판 — 태그를 다 지운 꼴만)
-  mut n89b 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 · Codex table_bold)
-  mut n89c 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (Codex tag_break)
-  mut n89d 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 계정 · Codex table_user)
-  mut n89e 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (표 옆 칸 호스트 이름 · Codex table_host)
-  mut n89i 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (파일 이름)
-  mut n89p 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)'   # (010r1 단계 출력)
-  mut n89 '|br|' '|'   # 'br' 를 경계로 안 봄 (12-18 GR 둘째 고침 — 넓힌 목록에서 이름 하나만 뺌)
-  mut n89b '|td|' '|'   # 'td' 를 경계로 안 봄
-  mut n89l '|th|' '|'   # 'th' 를 경계로 안 봄
-  mut n89m '|tr|' '|'   # 'tr' 를 경계로 안 봄
-  mut n89n '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<BR/>')
-  mut n89l '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<TH>' · '<Th …>')
-  mut n89n '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)'   # 스스로 닫는 꼴 · 속성을 안 봄 ('<BR/>')
-  mut n89o '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)'   # 속성 든 경계 태그를 안 봄 ('<td class=…>')
-  mut n89g 'for z in (k, d) if BRK.search(z)]' 'for z in (d,) if BRK.search(z)]'   # 주석 본문을 남긴 꼴의 경계 검사본을 뺌
-  mut n89h 'for z in (k, d) if BRK.search(z)]' 'for z in (k,) if BRK.search(z)]'   # 주석째 지운 꼴의 경계 검사본을 뺌
-  mut n89j '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 강조를 먼저 벗긴 길에는 경계 검사본이 없으면
-  mut n89k 't, c, o, *w = strips(a)' 't, c, o, *w = strips(a)[:3] + strips(e)[3:]' '(strips(x) if any(sp) and "<" in x else [])' '(strips(x)[:3] if any(sp) and "<" in x else [])'   # 경계 검사본을 안 보이는 글자를 벗기기 전 글에서 만들면
-  mut n89f ' + [(1, 2, 1, 1)]' ''   # CommonMark 꼴 (1,2,1,1) 을 뺌 (전 판)
-  mut n89r ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' ''   # 한 갈래만 그대로 두는 꼴만 뺌 (CommonMark 꼴은 남음 — '*' 라벨은 못 본다)
+  mut n89 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # 경계 태그도 빈 글로 (전 판 — 태그를 다 지운 꼴만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89b 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (표 옆 칸 · Codex table_bold)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89c 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (Codex tag_break)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89d 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (표 옆 칸 계정 · Codex table_user)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89e 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (표 옆 칸 호스트 이름 · Codex table_host)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89i 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (파일 이름)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89p 'return TAG.sub(lambda m: " " if BRK.match(m.group(0)) else "", x)' 'return TAG.sub("", x)' 'return TAG.sub(lambda m: " " if VIS.match(m.group(0)) else "", HID.sub(h, x))' 'return TAG.sub("", HID.sub(h, x))'   # (010r1 단계 출력)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89 '|br|' '|' '|br|button|' '|button|'   # 'br' 를 경계로 안 봄 (12-18 GR 둘째 고침 — 넓힌 목록에서 이름 하나만 뺌)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89b '|td|' '|' '|td|textarea|' '|textarea|'   # 'td' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89l '|th|' '|' '|th|' '|'   # 'th' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89m '|tr|' '|' '|tr|' '|'   # 'tr' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89n '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")' '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<BR/>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89l '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")' '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'   # 대소문자를 가림 ('<TH>' · '<Th …>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89n '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)' '|xmp)(?![A-Za-z0-9:._-])' '|xmp)(?=>)'   # 스스로 닫는 꼴 · 속성을 안 봄 ('<BR/>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89o '|ul)(?![A-Za-z0-9:._-])' '|ul)(?=>)' '|xmp)(?![A-Za-z0-9:._-])' '|xmp)(?=>)'   # 속성 든 경계 태그를 안 봄 ('<td class=…>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89g 'for z in (k, d) if BRK.search(z)]' 'for z in (d,) if BRK.search(z)]' '[rend(z, h) for z in (k, d) if VIS' '[rend(z, h) for z in (d,) if VIS'   # 주석 본문을 남긴 꼴의 경계 검사본을 뺌   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89h 'for z in (k, d) if BRK.search(z)]' 'for z in (k,) if BRK.search(z)]' '[rend(z, h) for z in (k, d) if VIS' '[rend(z, h) for z in (k,) if VIS'   # 주석째 지운 꼴의 경계 검사본을 뺌   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89j '(strips(x) if any(sp) and "<" in x and x != bs[0] else [])' '(strips(x)[:3] if any(sp) and "<" in x and x != bs[0] else [])'   # 강조를 먼저 벗긴 길에는 경계 검사본이 없으면
+  mut n89k 't, c, o, *w = strips(a)' 't, c, o, *w = strips(a)[:3] + strips(e)[3:]' '(strips(x) if any(sp) and "<" in x and x != bs[0] else [])' '(strips(x)[:3] if any(sp) and "<" in x and x != bs[0] else [])'   # 경계 검사본을 안 보이는 글자를 벗기기 전 글에서 만들면
+  mut n89f ' + [(1, 2, 1, 1)]' '' 'EMX = ["o", "p"]' 'EMX = ["p"]'   # CommonMark 꼴 (1,2,1,1) 을 뺌 (전 판)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n89r ' + [tuple(0 if i == j else 1 for i in range(4)) for j in range(4)]' '' 'EMX = ["o", "p"]' 'EMX = ["o"]'   # 한 갈래만 그대로 두는 꼴만 뺌 (CommonMark 꼴은 남음 — '*' 라벨은 못 본다)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
   # ── 12-18 리뷰 GR 둘째 고침 — 경계 태그 목록을 br · pre + CommonMark 0.31.2 HTML 블록 (시작 조건 6) 이름 62 개로 (θ 회수기와 같은 목록) · 이름이 그대로일 때만 · 그 밖은 인라인 ──
-  mut n90 '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90b '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90c '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90d '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90e '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90f '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90g '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90h '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90i '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90j '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90k '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90l '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)
-  mut n90 '|div|' '|'   # 'div' 를 경계로 안 봄
-  mut n90i '|div|' '|'   # ('<DIV CLASS=…>' · '<Div class=row>')
-  mut n90b '|p|' '|'   # 'p' 를 경계로 안 봄 ('param' · 'pre' 는 남음)
-  mut n90c '|li|' '|'   # 'li' 를 경계로 안 봄
-  mut n90d '|h2|' '|'   # 'h2' 를 경계로 안 봄
-  mut n90e '|table|tbody|' '|'   # 'table' · 'tbody' 를 경계로 안 봄
-  mut n90f '|pre|' '|'   # 'pre' 를 경계로 안 봄
-  mut n90g '|blockquote|' '|'   # 'blockquote' 를 경계로 안 봄
-  mut n90h '|hr|' '|'   # 'hr' 를 경계로 안 봄 ('<hr/>')
+  mut n90 '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90b '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90c '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90d '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90e '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90f '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90g '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90h '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90i '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90j '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90k '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90l '(?:address|article|aside|base|basefont|blockquote|body|br|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|pre|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|td|th|tr)' '(?:address|article|aside|blockquote|br|button|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hgroup|hr|iframe|img|input|legend|li|listing|main|menu|nav|noscript|ol|p|pre|search|section|select|summary|svg|table|tbody|td|textarea|tfoot|th|thead|tr|ul|xmp)' '(?:br|td|th|tr)'   # 블록 태그 이름을 통째로 뺌 (첫 GR 고침의 넷만)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90 '|div|' '|' '|div|' '|'   # 'div' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90i '|div|' '|' '|div|' '|'   # ('<DIV CLASS=…>' · '<Div class=row>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90b '|p|' '|' '|p|' '|'   # 'p' 를 경계로 안 봄 ('param' · 'pre' 는 남음)   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90c '|li|' '|' '|li|' '|'   # 'li' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90d '|h2|' '|' '|h2|' '|'   # 'h2' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90e '|table|tbody|' '|' '|table|tbody|' '|'   # 'table' · 'tbody' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90f '|pre|' '|' '|pre|' '|'   # 'pre' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90g '|blockquote|' '|' '|blockquote|' '|'   # 'blockquote' 를 경계로 안 봄   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
+  mut n90h '|hr|' '|' '|hr|' '|'   # 'hr' 를 경계로 안 봄 ('<hr/>')   (12-21 GS — 화면 기준 보기 · 'o' · 'p' 가 겹쳐 같이 끔)
   mut n90j '|param|' '|'   # 'param' 을 경계로 안 봄 ('p' 는 남음 — 이름 그대로)
   mut n90k '|colgroup|' '|'   # 'colgroup' 을 경계로 안 봄 ('col' 은 남음)
   mut n90l '|col|' '|'   # 'col' 을 경계로 안 봄 ('colgroup' 은 남음)
-  mut c30 '|track|ul)' '|track|ul|span)'   # 목록에 없는 인라인 태그 'span' 을 경계로 (오탐 — 화면에선 붙어 보이는 글이 멈춤)
-  mut c30 '|track|ul)(?![A-Za-z0-9:._-])' '|track|ul)'   # 이름 그대로 규칙을 끔 ('<pre-x>' 를 'pre' · '<para>' 를 'p' · '<colx>' 를 'col' 로)
+  mut g03 '|track|ul)' '|track|ul|span)'   # 목록에 없는 인라인 태그 'span' 을 경계로 (오탐 — 화면에선 붙어 보이는 글이 멈춤)
+  mut g03 '|track|ul)(?![A-Za-z0-9:._-])' '|track|ul)'   # 이름 그대로 규칙을 끔 ('<pre-x>' 를 'pre' · '<para>' 를 'p' · '<colx>' 를 'col' 로)
+  # ── 12-21 리뷰 GS — S1 화면 기준 보기 · S2 강조 차례 · S3 링크 · S8 띄움 · S15 원시 HTML · S16 이름 꼴 · S17 '+ w' · NFKC · 문자 참조 · S9 IFS · h64 · 증명 다시 대조 · 검사본 상한 · 가드 ──
+  mut n91 'for z in (k, d) if VIS.search(z) or HID.search(z) for h in' 'for z in () if VIS.search(z) or HID.search(z) for h in'   # 화면 기준 보기를 뺌 (BRK 보기만 — '<link>' 를 띄워 주소를 끊는다)
+  mut n91q 'if VIS.search(z) or HID.search(z) for h in' 'if VIS.search(z) for h in'   # 숨김 상자만 든 줄엔 화면 기준 보기를 안 만듦
+  mut n91b '|header|hgroup|hr|' '|header|hr|'   # 화면 블록에서 hgroup 을 뺌
+  mut n91x '|header|hgroup|hr|' '|header|hr|'
+  mut n91y '|ul|xmp)' '|ul)'   # xmp
+  mut n91z '|li|listing|main|' '|li|main|'   # listing
+  mut n91s '|td|textarea|tfoot|' '|td|tfoot|'   # textarea
+  mut n92 '|section|select|summary|' '|section|summary|'   # select
+  mut n92b '|br|button|caption|' '|br|caption|'   # button
+  mut n92c '|iframe|img|input|' '|iframe|input|'   # img
+  mut n92d '|img|input|legend|' '|img|legend|'   # input
+  mut n92e '|summary|svg|table|' '|summary|table|'   # svg
+  mut n91w '|nav|noscript|ol|' '|nav|ol|'   # noscript
+  mut n91c '|legend|li|listing|' '|legend|li|link|listing|'   # 안 보이는 '<link>' 를 화면 블록으로 (17 개 빼기를 끔)
+  mut n91d '|p|pre|search|' '|p|param|pre|search|'   # param
+  mut n91e '|aside|blockquote|' '|aside|base|blockquote|'   # base
+  mut n91g '|center|dd|' '|center|col|dd|'   # col
+  mut n91o '|ol|p|pre|' '|ol|option|p|pre|'   # option
+  mut n91p 'for h in ((" ", "") if HID.search(z) else (" ",))' 'for h in ((" ",) if HID.search(z) else (" ",))'   # 숨김 상자를 빈 글로 지운 꼴을 뺌 ('192.0.<title>x</title>2.8')
+  mut n91q 'HID.sub(h, x))' 'x)'   # 숨김 상자 (내용째) 를 안 지움
+  mut n91r 'HID.sub(h, x))' 'x)'
+  mut n91t 'HID.sub(h, x))' 'x)'
+  mut n93 'EMX = ["o", "p"]' 'EMX = ["p"]'   # 'o' 꼴을 뺌 (백틱 · 물결을 먼저 벗긴 뒤 낱말 안 '_')
+  mut n93b 'EMX = ["o", "p"]' 'EMX = ["p"]'
+  mut n93c 'return outer(EMR["_"], EMR["`"].sub("", EMR["~"].sub("", EMR["*"].sub("", x))))' 'return EMR["`"].sub("", EMR["~"].sub("", EMR["*"].sub("", outer(EMR["_"], x))))'   # 'o' 를 전 판 차례로 ('_' 먼저)
+  mut n93d 'EMX = ["o", "p"]' 'EMX = ["o"]'   # 짝 '__x__' 꼴을 뺌
+  mut n93e 'EMX = ["o", "p"]' 'EMX = ["o"]'
+  mut n93f 'PAIR = re.compile("__([^_\n]+)__")' 'PAIR = re.compile("(?!)")'
+  mut n94 'y, k = lnk(z)' 'y, k = z, []'   # 링크 벗김을 뺌
+  mut n94e 'y, k = lnk(z)' 'y, k = z, []'
+  mut n94f 'y, k = lnk(z)' 'y, k = z, []'
+  mut n94b 'elif x[i] == "(":' 'elif False:'   # 목적지 괄호 짝을 안 셈
+  mut n94c 'j = e + 1 if e >= 0 and act else -1' 'j = -1'   # 이름 · 접은 참조를 안 풂
+  mut n94l 'j = e + 1 if e >= 0 and act else -1' 'j = -1'
+  mut n94k 'elif act and norm(t) in refs:' 'elif False:'   # 줄임 참조를 안 풂
+  mut n95 'if j > i and x[j:j + 1] in ("\"", "'"'"'", "("):' 'if False:'   # 제목을 안 읽음
+  mut n95b 'if j > i and x[j:j + 1] in ("\"", "'"'"'", "("):' 'if False:'
+  mut n95h 'LCAP = 1000' 'LCAP = 100'   # 상한을 줄이면 LCAP 안 제목도 못 읽음
+  mut n95i 'x = x[:k + LCAP]' 'x = x'   # 상한 없이 읽음 (넘는 제목이 못 읽은 서식이 아님)
+  mut n95i ' + sorted(set(odd))[:3]' ''   # 링크 못 읽은 줄을 못 읽은 서식에 안 넣음
+  mut n95p 'odd = odd or j < 0' 'odd = odd'   # 안 풀린 '](' (여는 '[' 는 있음) 를 못 읽은 서식으로 안 봄
+  mut n95q 'odd = odd or j < 0' 'odd = odd'
+  mut n95t 'elif c == "]" and x[i + 1:i + 2] == "(":' 'elif False:'   # 여는 '[' 없는 '](' 를 못 읽은 서식으로 안 봄
+  mut n95v 'q[2] = False' 'q[2] = True'   # 링크 글 안 링크를 막지 않음 (바깥 '](' 를 링크로 품)
+  mut n96 'if SPC.search(e):' 'if False:'   # FF · VT · NEL 띄움 꼴을 뺌
+  mut n96c 'if SPC.search(e):' 'if False:'
+  mut n96g 'if SPC.search(e):' 'if False:'
+  mut n94n '    for f in (ent, nfk):' '    for f in (nfk,):'   # 문자 참조 보기를 뺌
+  mut n99b '    for f in (ent, nfk):' '    for f in (nfk,):'
+  mut n99 '    for f in (ent, nfk):' '    for f in (ent,):'   # NFKC 보기를 뺌
+  mut n97 'k, d = RAWH.sub("", k), RAWH.sub("", d)' 'k, d = k, d'   # 원시 HTML 을 안 지움
+  mut n97e 'k, d = RAWH.sub("", k), RAWH.sub("", d)' 'k, d = k, d'
+  mut n97g 'k, d = RAWH.sub("", k), RAWH.sub("", d)' 'k, d = k, d'
+  mut n97d '|<!\\[CDATA\\[.*?\\]\\]>|' '|'   # CDATA 를 안 지움
+  mut n97b '|<![A-Za-z][^>\n]*>")' '")'   # 선언을 안 지움
+  mut n97h 'CMT = re.compile("<!--(?:-?>|(.*?)--!?>)")' 'CMT = re.compile("<!--(?:(.*?)--!?>)")'   # 짧은 주석을 안 봄
+  mut n97i 'CMT = re.compile("<!--(?:-?>|(.*?)--!?>)")' 'CMT = re.compile("<!--(?:>|(.*?)--!?>)")'   # '<!--->' 만 안 봄
+  mut n97j '(.*?)--!?>)")' '(.*?)-->)")'   # HTML5 '--!>' 닫음을 안 봄
+  mut n97k '(?:[ \t/]+|(?<=[\"'"'"']))' '[ \t]+'   # 따옴표 값 뒤 빈칸 없는 속성 · '/' 가름을 안 봄
+  mut n97l '(?:[ \t/]+|(?<=[\"'"'"']))' '(?:[ \t]+|(?<=[\"'"'"']))'   # '/' 가름만 뺌
+  mut n97m '[ \t/]*>")' '[ \t]*/?>")'   # 끝 '/ >' 를 안 봄
+  mut n97o ' + lines3(c, RAWH_OPEN)' ''   # 안 닫힌 원시 HTML 을 못 읽은 서식으로 안 봄
+  mut n99d 'if not NAMEOK.match(n):' 'if False:'   # 파일 이름 인계 꼴을 안 봄
+  mut n99e 'if not NAMEOK.match(n):' 'if False:'
+  mut n99e 'NAMEOK = re.compile("[A-Za-z0-9_.][A-Za-z0-9_.-]*\\Z")' 'NAMEOK = re.compile("[A-Za-z0-9_.-]+\\Z")'   # 앞 '-' 를 받음
+  mut n98 'for z in [t, c, o] + w:' 'for z in [t, c, o]:'   # 기본 목록 경계 '+ w' 를 뺌 (Codex P3-1 · agy P3-2 — 중복이 아니다)
+  mut n98b 'for z in [t, c, o] + w:' 'for z in [t, c, o]:'
+  mut c32 '{ ( IFS=$'"'"' \t\n'"'"' && FR=' '{ ( FR='   # 서브셸 머리에서 IFS 를 안 되돌림 (IFS=: 면 ③ 의 for 가 안 갈림)
+  mut c33 '{ ( IFS=$'"'"' \t\n'"'"' && FR=' '{ ( FR='
+  mut c31 '{ ( IFS=$'"'"' \t\n'"'"' && FR=' '{ ( FR=' 'while IFS='"'"' '"'"' read -r r o h' 'while read -r r o h'   # 머리 · 증명 read 둘 다 IFS 를 안 정함 (전 판 — 깨진 증명)
+  mut c31 '{ ( IFS=$'"'"' \t\n'"'"' && FR=' '{ ( FR=' "IFS=' ' read -r NF K" 'read -r NF K'   # 머리 · NF K read 둘 다 (① 줄 숫자 칸이 깨짐)
+  mut c31 '{ ( IFS=$'"'"' \t\n'"'"' && FR=' '{ ( FR=' 'while IFS='"'"' '"'"' read -r r o h' 'while read -r r o h' 'RH=$(h64 "$G/$o") || { echo' 'RH=$(sha256sum < "$G/$o" | cut -c1-64) || { echo'   # 셋 다 (+ h64 · 증명 대조는 남음 — 증명 다시 대조가 세운다)
+  mut n99f '&& python3 -I "$TMP/rd.py" proof "$G" "$TMP/bound" "$J" "$N"' '&& true'   # 증명 다시 대조를 뺌
+  mut n99f 'if os.path.islink(pf) or not os.path.isfile(pf) or open(pf, "rb").read() != ("\n".join(want) + "\n").encode("utf-8"):' 'if False:'
+  mut c05 'if not rows:' 'if False:'   # 결속 0 인데 증명 파일 없음 길을 끔 (양성 c05 가 멈춘다)
+  mut n99g 'h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '"'"'%s'"'"' "$x"; }' 'h64() { sha256sum < "$1" | cut -c1-64; }'   # 검사 없는 전 판 꼴
+  mut n99h 'h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '"'"'%s'"'"' "$x"; }' 'h64() { sha256sum < "$1" | cut -c1-64; }'
+  mut n99i 'h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '"'"'%s'"'"' "$x"; }' 'h64() { sha256sum < "$1" | cut -c1-64; }'
+  mut n99j 'h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '"'"'%s'"'"' "$x"; }' 'h64() { sha256sum < "$1" | cut -c1-64; }'
+  mut n99g '&& [ ${#x} = 64 ]' ''   # 길이를 안 봄
+  mut n99i '&& case $x in *[!0-9a-f]*) false;; esac' ''   # 16 진을 안 봄
+  mut n99h 'x=$(sha256sum < "$1") &&' 'x=$(sha256sum < "$1"; true) &&'   # 끝 코드를 안 봄
+  mut n99j '&& [ ! -L "$1" ]' ''   # 링크를 안 봄
+  mut n99k 'VCAP = 512' 'VCAP = 10 ** 9'   # 검사본 상한을 끔
+  mut n99k 'if nv > VCAP:' 'if False:'
+  mut n91 'for k in guard(b0.decode("utf-8", "surrogateescape"), g3):' 'for k in []:'   # 내용 가드를 끔
+  mut n94j 'if guard(n0.decode("utf-8", "surrogateescape"), g3):' 'if False:'   # 파일 이름 가드를 끔
+  mut n92f 'for rx in (ESC, ESC_LEFT, CTL, OVER, GH)' 'for rx in (ESC, ESC_LEFT, CTL, OVER)'   # 꺾쇠를 서식 자리로 안 봄
+  mut n96k 'for rx in (ESC, ESC_LEFT, CTL, OVER, GH)' 'for rx in (ESC_LEFT, CTL, OVER, GH)'   # ANSI 를 서식 자리로 안 봄
+  mut n96j 'for rx in (ESC, ESC_LEFT, CTL, OVER, GH)' 'for rx in (ESC, ESC_LEFT, OVER, GH)'   # 제어 글자를 서식 자리로 안 봄
+  mut n99b 'if r != m.group(0):' 'if False:'   # 문자 참조를 서식 자리로 안 봄
+  mut n99c 'sp += [(m.start(), m.end(), m.group(0)[1], False) for m in GB.finditer(x)]' 'sp += []'   # 역슬래시를 서식 자리로 안 봄
+  mut n93 '        if len(rs) > 1:' '        if False:'   # 강조 묶음을 서식 자리로 안 봄
+  mut c26 'if k != "_" or not inner(x, m)]' 'if True]'   # 낱말 안 '_' 도 서식 자리로 (오탐 — 'run_1.5_2.0')
+  mut c26 '        if len(rs) > 1:' '        if len(rs) > 0:'   # 짝 없는 묶음도 (오탐 — '3*0.5')
+  mut n95m 'for f in (lambda z: [(m.start(1), m.end(1), "", False) for m in GLE.finditer(z)], gtok2):' 'for f in (gtok2,):'   # ']' '(' 사이 강조를 안 이음
+  mut n94 'for f in (lambda z: [(m.start(1), m.end(1), "", False) for m in GLE.finditer(z)], gtok2):' 'for f in (lambda z: [(m.start(1), m.end(1), "", False) for m in GLE.finditer(z)],):'   # 가드가 링크 꼴을 안 봄
+  mut n95f '        if m.start() < e:' '        if False:'   # 앞 링크 목적지 안 '](' 를 건너뛰지 않음 (θ 교차 구간)
+  mut n97n 'return soft != 1 and k < len(hd) and hd[k] <= b' 'return False'   # 굳은 서식의 끝 닿음을 안 봄
+  mut n97n 'or (r > 1 and near(m.start(), m.end(), 0)):' 'or (r > 2 and near(m.start(), m.end(), 0)):'   # 굳은 서식도 세 토막 넘게만 (줄 끝 '192.0.<b' 를 놓침)
+  mut c26 'if (r > 2 and near(m.start(), m.end(), 1))' 'if (r > 1 and near(m.start(), m.end(), 1))'   # 무른 서식도 두 토막부터 (오탐 — 'q~~7.8~~9')
+  mut n97n 'rx is GH) for rx in' 'False) for rx in'   # 꺾쇠를 무른 서식으로
+  mut n93 'if soft and k < len(tp) and tp[k] < b:' 'if False:'   # 무른 서식이 조각 안에 든 것을 안 봄
+  mut c26 'sp += [(m.start(), m.end(), "", False) for m in rs]' 'sp += [(m.start(), m.end(), "", True) for m in rs]'   # 강조를 굳은 서식으로 (오탐 — '**0.25**')
+  mut n94 'if (r > 2 and near(m.start(), m.end(), 1)) or (r > 1 and near(m.start(), m.end(), 0)):' 'if False:'   # IPv4 조각을 안 봄
+  mut n93 'if z.count(":") >= 2 and len([y for y in z.split(":") if y]) >= 2 and' 'if False and'   # IPv6 조각을 안 봄
+  mut c26 ' and not (z.count(":") == 2 and m.start() and c[m.start() - 1].isalnum())' ''   # C++ 'a::b' 를 조각으로 (오탐 — 'std::<b>bad</b>_alloc')
+  mut n91l 'return any(0 < p < len(c) and' 'return False and any(0 < p < len(c) and'   # 이름 조각을 안 봄
+  mut n99 '    if re.search("[^\x00-\x7f]", x) and unicodedata.normalize("NFKC", x) != x:' '    if False:'   # 가드가 NFKC 줄을 안 봄
+  mut c35 ' and not w.isdigit())' ')'   # 숫자만인 이름 조각도 (오탐 — 'node456' 의 '456')
+  mut n95i 'sp, e = [(m.start(), m.end(), "", True) for m in re.finditer("!?\\[|\\]", c)], 0' 'sp, e = [(m.start(), m.end(), "", False) for m in re.finditer("!?\\[|\\]", c)], 0' '            sp.append((m.end() - 1, m.end(), "", True))' '            sp.append((m.end() - 1, m.end(), "", False))'   # 링크 꼴 (대괄호 · 안 풀린 '(') 을 무른 서식으로
+  mut n95p 'sp, e = [(m.start(), m.end(), "", True) for m in re.finditer("!?\\[|\\]", c)], 0' 'sp, e = [(m.start(), m.end(), "", False) for m in re.finditer("!?\\[|\\]", c)], 0' '            sp.append((m.end() - 1, m.end(), "", True))' '            sp.append((m.end() - 1, m.end(), "", False))'   # 링크 꼴 (대괄호 · 안 풀린 '(') 을 무른 서식으로
   # ⑥ 커밋 신원 (R3) · push 뒤 정리
   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
   mut c14 ' -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit' ' commit'
@@ -1202,6 +1502,8 @@ if [ "$MODE" = --mutate ]; then
     MB=${BLOCK/"$old"/"$new"}
     o2=${MO2[$i]}; n2=${MN2[$i]}
     if [ -n "$o2" ]; then M1=$MB; MB=${MB/"$o2"/"$n2"}; [ "$MB" != "$M1" ] || { echo "  ⚠ 변이 $tot ($tgt) — 둘째 글이 블록에 없다: $(printf '%s' "$o2" | cut -c1-70)"; continue; }; fi
+    o3=${MO3[$i]}; n3=${MN3[$i]}
+    if [ -n "$o3" ]; then M1=$MB; MB=${MB/"$o3"/"$n3"}; [ "$MB" != "$M1" ] || { echo "  ⚠ 변이 $tot ($tgt) — 셋째 글이 블록에 없다: $(printf '%s' "$o3" | cut -c1-70)"; continue; }; fi
     if [ "$MB" = "$BLOCK" ]; then echo "  ⚠ 변이 $tot ($tgt) — 찾을 글이 블록에 없다: $(printf '%s' "$old" | cut -c1-70)"; continue; fi
     b0=$bad; ok0=$ok; F0=$FAILED
     $tgt "$MB" > "$T/mut_$tot.log" 2>&1
@@ -1256,14 +1558,14 @@ sys.exit(1 if bad else 0)' 2>/dev/null; }
 rd_ok() { local s; s=$(rd_src "$BLOCK0"); [ "$(wc -l <<< "$s")" -gt 50 ] && py36 <<< "$s" \
   && ! py36 <<< "$s"$'\n''z = f"{1}"' && ! py36 <<< "$s"$'\n''if (y := 1): pass'; }
 py_calls_ok() { local b=${BLOCK0//'command -v python3 >/dev/null'/}; b=${b//'python3 중'/}; b=${b//'python3 -I "$TMP/rd.py" '/}
-  ! grep -q python3 <<< "$b" && [ "$(grep -o 'python3 -I "$TMP/rd.py" [a-z]*' <<< "$BLOCK0" | awk '{print $4}' | tr '\n' ' ')" = "redact pp ppid check same final " ]; }
+  ! grep -q python3 <<< "$b" && [ "$(grep -o 'python3 -I "$TMP/rd.py" [a-z]*' <<< "$BLOCK0" | awk '{print $4}' | tr '\n' ' ')" = "redact pp ppid proof check same final " ]; }
 jd_reads_ok() { [ "$(grep -o '"\$JD[^"]*"' <<< "$BLOCK0" | LC_ALL=C sort | uniq -c | awk '{print $1 $2}' | tr '\n' ' ')" = '6"$JD" 3"$JD/pseudo_local" ' ] \
   && [ "$(grep -o '\$JD' <<< "$BLOCK0" | wc -l)" = 9 ]; }
 commit_id_ok() { [ "$(grep -c ' commit -q' <<< "$BLOCK0")" = 1 ] && grep -qF 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W" -c user.name=ibb -c user.email=ibb@localhost -c author.name=ibb -c author.email=ibb@localhost -c committer.name=ibb -c committer.email=ibb@localhost commit -q' <<< "$BLOCK0" \
   && grep -qF '= "ibb <ibb@localhost> ibb <ibb@localhost>" ] ||' <<< "$BLOCK0"; }
 no_rm_w_ok() { ! sed '$d' <<< "$BLOCK0" | grep -qE 'worktree remove|rm -rf? +"?\$W' && grep -qF '{ [ ! -e "$W" ] && [ ! -L "$W" ] ||' <<< "$BLOCK0"; }
 chk "구조 (R3): 내장 python (rd.py) = python 3.6 문법 · f-문자열 없음 (자기 음성: f-문자열 · := 를 붙이면 잡는다)" rd_ok
-chk "구조 (R3): python3 은 'python3 -I \"\$TMP/rd.py\" <redact · pp · ppid · check · same · final>' 로만 부른다 (현재 폴더 · 사용자 site 를 안 읽음)" py_calls_ok
+chk "구조 (R3): python3 은 'python3 -I \"\$TMP/rd.py\" <redact · pp · ppid · proof · check · same · final>' 로만 부른다 (현재 폴더 · 사용자 site 를 안 읽음)" py_calls_ok
 chk "구조 (R1): 잡 폴더 (\$JD) 를 읽는 곳 = 있나 · 목록 둘 · 스냅숏 복사 · pseudo_local 신원 (ppid · 가리기 전) · pseudo_local (정보) · 끝 대조 — 나머지는 다 스냅숏 · 가린 사본" jd_reads_ok
 chk "구조 (R3): 커밋 한 번 = env -u GIT_AUTHOR_* · GIT_COMMITTER_* + -c user · author · committer = ibb · 그 뒤 작성자 · 커미터 확인" commit_id_ok
 chk "구조 (R5): ~/work/wt_fetch 를 push 전에 지우지 않는다 (worktree remove · rm 은 마지막 줄 push 성공 뒤에만) · 있으면 멈춤" no_rm_w_ok
