@@ -113,6 +113,7 @@ function Load-State {
     publish_pending = $false
     stale_macro_date = ""
     stale_macro_attempts = 0
+    stale_macro_successes = 0
     stale_macro_last_epoch = 0
     stale_macro_last_failed = $false
     close_refresh_date = ""
@@ -353,10 +354,11 @@ try {
   $needUsContentPublish = ($usReadyValid -and ($Force -or ($st.us_published_fingerprint -ne $usFp))) -or $needUsPromoteBriefing -or $needUsDailyPublishPending -or $needUsRunPublish
 
   $attemptsToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_attempts } else { 0 }
+  $successesToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_successes } else { 0 }
   $minsSinceStale = if ($st.stale_macro_last_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.stale_macro_last_epoch) / 60) } else { 999 }
   $isStaleOpening = Test-StaleOpeningSnapshot
   $staleLastFailedToday = ($st.stale_macro_date -eq $todayStr) -and [bool]$st.stale_macro_last_failed
-  $needStaleMacroRefresh = $isStaleOpening -and ($Force -or ($attemptsToday -lt 2 -and $minsSinceStale -ge 15))
+  $needStaleMacroRefresh = $isStaleOpening -and ($Force -or ($successesToday -lt 2 -and $minsSinceStale -ge 15))
 
   $needCloseRefresh = $isWeekday -and ($hhmm -ge 1545) -and ($st.close_refresh_date -ne $todayStr)
   $needClosePublish = $isWeekday -and ($hhmm -ge 1545) -and ($st.close_refresh_date -eq $todayStr) -and ($st.close_published_date -ne $todayStr)
@@ -456,6 +458,7 @@ try {
       if ($needStaleMacroRefresh) {
         $st.stale_macro_date = $todayStr
         $st.stale_macro_attempts = $attemptsToday + 1
+        $st.stale_macro_successes = $successesToday + 1
         $st.stale_macro_last_epoch = $nowEpoch
         $st.stale_macro_last_failed = $false
         $staleLastFailedToday = $false
@@ -529,10 +532,11 @@ try {
   }
 
   # P0-F: run_daily / run_us_daily 실패·락 대기·스테일 재시도 쿨다운·전체 재수집 후에도 스테일이 해소되지 않은 경우 통합 배포 보류!
+  # 공휴일 예외는 실패 1회+성공 1회가 아니라 실제 성공 2회($effStaleSuccesses >= 2) 충족 시에만 허용!
   $usBlocked = ($needUsDailyRefresh -or $needUsPromoteBriefing) -and (-not $usRefreshSucceeded)
-  $effStaleAttempts = if ($needStaleMacroRefresh) { $attemptsToday + 1 } else { $attemptsToday }
+  $effStaleSuccesses = if ($needStaleMacroRefresh -and $krMacroRefreshed) { $successesToday + 1 } else { $successesToday }
   $stillStaleOpening = if ($krMacroRefreshed) { Test-StaleOpeningSnapshot } else { $isStaleOpening }
-  $krStalePending = $stillStaleOpening -and (($effStaleAttempts -lt 2) -or $staleLastFailedToday)
+  $krStalePending = $stillStaleOpening -and (($effStaleSuccesses -lt 2) -or $staleLastFailedToday)
   $krBlocked = (($needPromoteBriefing -or $needCloseRefresh -or $needStaleMacroRefresh) -and (-not $refreshSucceeded)) -or $krStalePending
   $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish
   $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $nonUsContentPublish -or $needUsContentPublish

@@ -1057,12 +1057,16 @@ def _fetch_yahoo_macro_item(
         elif meta_prev is not None and meta_prev > 0:
             prev_close = meta_prev
 
-        # P1-G: Use exact ECMA-262 Math.round(v * 100) / 100 (ties toward +infinity) for 1:1 parity with live-macro.js!
+        # P1-G: Exact IEEE-754 operation order + ECMA-262 Math.round parity with functions/api/us/live-macro.js!
         def _js_round2(v: float) -> float:
             return math.floor(v * 100.0 + 0.5) / 100.0
 
         chg = _js_round2(reg_price - prev_close) if (reg_price is not None and prev_close) else None
-        chg_pct = _js_round2(((reg_price - prev_close) / prev_close) * 100.0) if (reg_price is not None and prev_close and prev_close > 0) else None
+        chg_pct = (
+            math.floor(((reg_price - prev_close) / prev_close) * 10000.0 + 0.5) / 100.0
+            if (reg_price is not None and prev_close and prev_close > 0)
+            else None
+        )
 
         mkt_time = meta.get("regularMarketTime")
         obs_str = ""

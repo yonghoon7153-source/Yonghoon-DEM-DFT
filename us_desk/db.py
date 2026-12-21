@@ -664,7 +664,10 @@ def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path = LAT
             pass
     rel_root = data_dir / "releases"
     if rel_root.is_dir():
-        for d in sorted(rel_root.iterdir(), reverse=True):
+        def _rel_sort_key(p: Path) -> tuple[int, str]:
+            m_k = _REL_DIR_RE.match(p.name)
+            return (int(m_k.group(1)) if m_k else -1, p.name)
+        for d in sorted(rel_root.iterdir(), key=_rel_sort_key, reverse=True):
             if d.is_dir() and not (d / ".uncommitted").exists() and (d / "release.json").is_file():
                 return d
     return latest_dir

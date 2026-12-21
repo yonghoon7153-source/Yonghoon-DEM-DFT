@@ -977,11 +977,11 @@ function Test-StaleOpeningSnapshot {{ return $script:mockStillStale }}
 # Case A (Blocked): 5min & 10min cooldown after failure, even if KR -Fast promoted briefing ($refreshSucceeded=$true, $krMacroRefreshed=$false)
 $script:mockStillStale = $true
 foreach ($mins in @(5, 10)) {{
-  $Force = $false; $isStaleOpening = $true; $attemptsToday = 1; $minsSinceStale = $mins
+  $Force = $false; $isStaleOpening = $true; $attemptsToday = 1; $successesToday = 0; $minsSinceStale = $mins
   $staleLastFailedToday = $true; $needPromoteBriefing = $true; $needCloseRefresh = $false
   $needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
   $usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
-  $needUsContentPublish = $true; $fp = ""; $usActiveRunId = 13
+  $needUsContentPublish = $true; $fp = ""; $usActiveRunId = 14
   $st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 0; publish_pending = $true }}
   $refreshSucceeded = $true; $krMacroRefreshed = $false
   . $evalBlock
@@ -989,22 +989,22 @@ foreach ($mins in @(5, 10)) {{
   if ($shouldPublishNow) {{ throw "Case A: expected shouldPublishNow=False at $mins min" }}
 }}
 
-# Case B (Blocked): Full refresh succeeded ($krMacroRefreshed=$true) on attempt 1, BUT Test-StaleOpeningSnapshot is STILL true!
+# Case B (Blocked): 1 prior FAILURE (attemptsToday=1, successesToday=0) followed by 1 SUCCESS ($krMacroRefreshed=$true, still stale) MUST STILL BLOCK!
 $script:mockStillStale = $true
-$Force = $false; $isStaleOpening = $true; $attemptsToday = 0; $minsSinceStale = 999
+$Force = $false; $isStaleOpening = $true; $attemptsToday = 1; $successesToday = 0; $minsSinceStale = 15
 $staleLastFailedToday = $false; $needPromoteBriefing = $false; $needCloseRefresh = $false
 $needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
 $usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
-$needUsContentPublish = $true; $fp = ""; $usActiveRunId = 13
-$st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 13; publish_pending = $false }}
+$needUsContentPublish = $true; $fp = ""; $usActiveRunId = 14
+$st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 14; publish_pending = $false }}
 $refreshSucceeded = $true; $krMacroRefreshed = $true
 . $evalBlock
-if (-not $krBlocked) {{ throw "Case B: expected krBlocked=True when snapshot is still stale after attempt 1" }}
-if ($shouldPublishNow) {{ throw "Case B: expected shouldPublishNow=False when still stale" }}
+if (-not $krBlocked) {{ throw "Case B: expected krBlocked=True after 1 fail + 1 success still stale" }}
+if ($shouldPublishNow) {{ throw "Case B: expected shouldPublishNow=False after 1 fail + 1 success still stale" }}
 
-# Case C (Positive control — MUST allow deploy!): Healthy snapshot + failed prior publish OR unpublished US run 13
+# Case C (Positive control — MUST allow deploy!): Healthy snapshot + failed prior publish OR unpublished US run 14
 $script:mockStillStale = $false
-$Force = $false; $isStaleOpening = $false; $attemptsToday = 0; $minsSinceStale = 999
+$Force = $false; $isStaleOpening = $false; $attemptsToday = 0; $successesToday = 0; $minsSinceStale = 999
 $staleLastFailedToday = $false; $needPromoteBriefing = $false; $needCloseRefresh = $false
 $needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
 $usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
@@ -1251,6 +1251,12 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
     us_db.atomic_write_json(prom_dir / "current_release.json", {"run_id": 12, "release_dir": pr12.name, "as_of_date": "2026-12-18", "analyzed_count": 1})
     resolved_during_race = us_db.resolve_active_release_dir(prom_dir, pr_lat)
     assert resolved_during_race == pr11, f"Expected immutable pr11 during promotion window, got {resolved_during_race}"
+    # Also verify numeric run_id sort (run_13 > run_9) when latest/release.json is absent!
+    pr9 = prom_rels / "run_9_20261221_090000"
+    pr9.mkdir(parents=True, exist_ok=True)
+    us_db.atomic_write_json(pr9 / "release.json", {"run_id": 9, "release_dir": pr9.name, "as_of_date": "2026-12-18", "analyzed_count": 1})
+    (pr_lat / "release.json").unlink()
+    assert us_db.resolve_active_release_dir(prom_dir, pr_lat) == pr11, "Numeric run_id fallback must pick run_11 over run_9!"
     with patch.object(UC, "RELEASES_DIR", prom_rels), patch.object(UC, "DATA_DIR", prom_dir), patch.object(UC, "LATEST_DIR", pr_lat):
         assert UC.resolve_release_dir_for_tag("run11_20261221100000") == pr11
         assert UC.resolve_release_dir_for_tag("run12_20261221100500") is None
@@ -1281,6 +1287,8 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
     assert "Math.round(((price - prev) / prev) * 10000) / 100" in edge_src
     for closes_in, live_px, exp_close, exp_chg, exp_pct in (
         ([4.00, 4.125, None], None, 4.13, 0.13, 3.13),
+        ([4000.0, 4009.0, None], None, 4009.0, 9.0, 0.23),
+        ([800.0, 829.0, None], None, 829.0, 29.0, 3.63),
         ([4.974, 4.971, None], None, 4.97, 0.0, -0.06),
         ([4.96, 4.974, None], 4.973, 4.97, 0.0, -0.02),
     ):

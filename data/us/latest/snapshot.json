@@ -2,9 +2,9 @@
   "meta": {
     "market_desk": "us",
     "currency": "USD",
-    "run_id": 14,
-    "release_tag": "run14_20261221122923",
-    "generated_at": "2026-12-21 12:29 KST",
+    "run_id": 15,
+    "release_tag": "run15_20261221124009",
+    "generated_at": "2026-12-21 12:40 KST",
     "as_of_date": "2026-12-18",
     "quotes_updated_at": "2026-12-18 16:00",
     "is_intraday_snapshot": false,
@@ -155,7 +155,7 @@
     "profiles_collected_count": 450
   },
   "macro": {
-    "updated_at": "2026-12-21 12:29 KST",
+    "updated_at": "2026-12-21 12:39 KST",
     "indices": [
       {
         "id": "SPX",
@@ -1213,11 +1213,11 @@
         "id": "DXY",
         "name": "달러 인덱스",
         "unit": "pt",
-        "close": 106.34,
-        "change": 0.05,
-        "change_pct": 0.05,
+        "close": 106.3,
+        "change": 0.01,
+        "change_pct": 0.01,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 12:19 KST",
+        "observed_at": "12-21 12:29 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1229,18 +1229,18 @@
           106.62,
           106.05,
           106.29,
-          106.34
+          106.3
         ]
       },
       {
         "id": "WTI",
         "name": "WTI 유가",
         "unit": "$",
-        "close": 80.96,
-        "change": -0.29,
-        "change_pct": -0.36,
+        "close": 81.04,
+        "change": -0.21,
+        "change_pct": -0.26,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 12:19 KST",
+        "observed_at": "12-21 12:29 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1252,18 +1252,18 @@
           78.34,
           81.51,
           81.25,
-          80.96
+          81.04
         ]
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
         "unit": "원",
-        "close": 1336.59,
-        "change": -2.21,
-        "change_pct": -0.17,
+        "close": 1336.88,
+        "change": -1.92,
+        "change_pct": -0.14,
         "trade_date": "2026-12-20",
-        "observed_at": "12-21 12:29 KST",
+        "observed_at": "12-21 12:39 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1276,7 +1276,7 @@
           1340.89,
           1353.2,
           1338.8,
-          1336.59
+          1336.88
         ]
       }
     ],
