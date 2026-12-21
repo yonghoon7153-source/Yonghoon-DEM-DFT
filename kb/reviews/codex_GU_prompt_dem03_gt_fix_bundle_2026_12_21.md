@@ -7,7 +7,7 @@ letter: GU
 track: wad
 channel: codex
 kind: prompt
-status: 보낼 준비 (12-21 · GU-C 합친 뒤 채움 — 합친 커밋 a267d11e3 · θ §4 2f4e2bc8dea73e93 · 아직 안 보냄)
+status: 보낼 준비 (12-21 · GU-C 합친 뒤 채움 — 리뷰 대상 7c8400ae7 · θ §4 2f4e2bc8dea73e93 · 아직 안 보냄)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -33,7 +33,7 @@ We are sending this same text to two independent reviewers. Please do not look f
 ## 0. Context, scope and repository pin
 
 - **Science, in one line.** Separation work of Σ1 twin grain boundaries in Li₆PS₅Cl (DFT, QE 7.4.1 GPU) as a DEM input, plus a cheap UMA (`uma-s-1p1`, omat task) curve check ("θ", first gate V1 = 15 UMA single points against stage-1 DFT points). **No separation-work value appears in this letter, and none should appear in your reply.**
-- **Repository** `yonghoon7153-source/Yonghoon-DEM-DFT` · **branch `claude/evac-2026-12-16`** · **code under review = `a267d11e3`** (GU-A merged in `5938a6584`, GU-B in `67fadd9e5`, GU-C in `a267d11e3`). Later commits only add records, this letter, litdb notes from another session, or files of unrelated projects.
+- **Repository** `yonghoon7153-source/Yonghoon-DEM-DFT` · **branch `claude/evac-2026-12-16`** · **code under review = `7c8400ae7`** (GU-A merged in `5938a6584`, GU-B in `67fadd9e5`, GU-C in `a267d11e3`; `7c8400ae7` adds only a one-second wait in one θ test case, f94, and records). Later commits only add records, this letter, litdb notes from another session, or files of unrelated projects.
 - **The previous review (GT)** read `bd8e7d0cf`. Both GT replies and their evidence are in the repository (`kb/reviews/codex_GT_reply_dem03_gs_fix_bundle_2026_12_21.md`, `kb/reviews/agy_GT_reply_dem03_gs_fix_bundle_2026_12_21.md`, `…_evidence_2026_12_21/`); our item-by-item table is `kb/reviews/claude_GT_reconcile_dem03_gs_fix_bundle_2026_12_21.md` (rows U1–U16 and V1–V12; we use those numbers below).
 - **What the user decided after GT.** Formatting parsing had not converged over seven rounds, so the collection route changed: (a) **the collection blocks do not push.** They copy, redact, scan, check the card, make a local commit, record it under a local ref, and print the content digest and a **format-line list** — `file:line` of every line that contains formatting, plus a view command. The user looks at those lines on the machine (their content never comes to the cloud session). (b) **A separate push block** pushes exactly that content. (c) §4 and §5 read the card's **registered V1 record pair** directly. As a consequence, **formatting bypass forms (GT U2, U3, U5–U16, V3, V5) are no longer chased one by one in the scanners**: address and name findings still stop, but any line with formatting is listed for the human, and the guards and unparsed formatting are now listed (information) instead of stopping.
 - **The fixes:**
@@ -65,7 +65,7 @@ We are sending this same text to two independent reviewers. Please do not look f
 | V2 · V12 wording (agy) | documents | stale hashes and the decimal-product sentence corrected (`0.25*0.50 + 1.0*2.0` is now a listed line with a guard information line). | — |
 | not changed | — | V10 (precheck, will not run again); runner S18 / S19 (after the V1 collection). | — |
 
-## 2. What we ran (cloud container, root, 2026-12-21, at `a267d11e3` unless noted)
+## 2. What we ran (cloud container, root, 2026-12-21, at `7c8400ae7`; the mutation first pass, precheck and pins runs at `a267d11e3`, which differs only by the f94 wait)
 
 - Stage 2: collection v2 **602/602** on python 3.11 and 3.12 · preservation 16/16 · e2e (collect → push block → `read --relax`) 79/79 · submit blocks 168/168 (both pythons) · **mutants 448/448 red** (python 3.11, full set, run by GU-A on files byte-identical to the merged tree; first pass 439/448, the 9 green fixed by stronger tests).
 - θ (inside a PID namespace under `setpriv --bounding-set -dac_override,-dac_read_search,-fowner`): block test **491/491** (python 3.11 and 3.12) · precheck 74/74 · runner selftest 201/201 (unchanged file) · pins selftest 81/81 · `--write` no change · `--check` rc 0 · **block mutants, full set 493/493 red** after one test-only fix (first pass 492/493: the green one, 'origin unchanged, re-create the commit anyway' in the §4-1 push block, was missed because a commit re-created in the same second as the collection commit is byte-identical to it; the f94 case now waits one second before the push block, like the human review step; f94's seven mutants 7/7 red; no block changed) · **generator mutants 56/56 red** (the four GU-C re-pointed were run here; the other 52 on the GU-B merge, with the generator and its selftest byte-identical).
