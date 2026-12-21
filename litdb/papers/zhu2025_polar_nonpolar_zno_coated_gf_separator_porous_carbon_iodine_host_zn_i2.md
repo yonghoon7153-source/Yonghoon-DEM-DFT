@@ -5,7 +5,7 @@
      손 크롭 17: 근거 문단 (txt_*) — 전부 열어 보고 위 · 아래 이웃 줄이 섞이거나 글자가 잘린 것을 세 번 고쳐 다시 자름. 번호 붙은 식은 원문에 없다 (Randles–Sevcik · Tafel 은 이름만).
      DFT 좌표 · 입력 파일은 SI 에 없다. 숫자 표지: [인쇄] 원문 글 · [판독] 그림에서 읽음 (= figure-read ≈) · [카드 산술] 식을 같이 적은 재계산 · [카드 해석] 원문이 말하지 않은 이 카드의 읽기 · [미확인] 받은 자료에 없음. -->
 
-# Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma\*, Sun\* (*Small* 2025)
+# Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma, Sun (*Small* 2025)
 
 > slug `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` · DOI `10.1002/smll.202500223` · type `mixed` (실험 주 · 주기 상자 DFT 한 그림) · PDF `litdb/inbox/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.pdf` (+ `…_SI.pdf`) · digested `2026-12-21` · status ✅
 > 축: **Zn 배터리** (topics.json 태그 `Zn-battery` · `INDEX_ZN.md` · `comparison_vs_ours_Zn.md`) · 트랙 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 원고 · 그 원고의 1저자 = 채정 — 이 논문 1저자는 Lingfeng Zhu)

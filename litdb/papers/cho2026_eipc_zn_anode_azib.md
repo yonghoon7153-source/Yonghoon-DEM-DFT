@@ -1,6 +1,6 @@
 # Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB)
 
-> slug `cho2026_eipc_zn_anode_azib` · DOI `10.1016/j.ensm.2026.105186` · type `DEM` · digested `2026-07-28` · status ✅
+> slug `cho2026_eipc_zn_anode_azib` · DOI `10.1016/j.ensm.2026.105186` · type `mixed` · digested `2026-07-28` · status ✅
 >
 > ⓘ **정본 승격 2026-07-28** — 원본 `claude/stoic-knuth-NObVQ:docs/lit_cho2026_eipc_zn_anode_azib.md`.
 > 단일-서랍 규칙(CLAUDE.md)에 따라 이관 — 그전까지 DFT webapp 목록에 안 떴다.

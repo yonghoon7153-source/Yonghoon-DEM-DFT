@@ -7,7 +7,7 @@
      표지: [인쇄] = 원문 글 · 표에 적힌 값 · [인쇄 그림 안] = 그림 안에 찍힌 숫자 · [판독] = 그림 눈금에서 읽은 값 (= figure-read ≈) · [카드 산술] = 식을 밝힌 환산 · [카드 해석] = 원문이 말하지 않은 해석 · [카드 외부 지식] = 원문에 없고 카드가 아는 것 (확인 필요 표지) · [미확인] = 본문 9 쪽 + SI 23 쪽 전수에 없음.
      우리 Zn 계산값은 아직 없다 — 이 카드의 모든 수치는 문헌 소환값이다. -->
 
-# Multi-electron zinc–iodine batteries stabilized by acid-durable selective framework membranes — Kim (Chaejeong), Do (Kyungrok), Jung (Kyu-Nam)\*, Lee (Jong-Won)\* (*Chem. Eng. J.* **2026** · 527 · 171654) — **[우리 그룹 계보]** · 산에 강한 Zr-MOF (MOF-808) 를 PVDF 바인더로 유리섬유 (GF) 분리막 양면에 ≈10 µm 딥코팅해 폴리요오드 (I₃⁻ · I₅⁻) 넘어감을 막고, I⁻/I⁰/I⁺ 다전자 (Cl⁻ 첨가 · 트라이메틸아민 ICl 착물) 고전압 Zn–I₂ 전지를 I₂ 10 mg cm⁻² 에서 300 회 돌린다
+# Multi-electron zinc–iodine batteries stabilized by acid-durable selective framework membranes — Kim (Chaejeong), Do (Kyungrok), Jung (Kyu-Nam), Lee (Jong-Won) (*Chem. Eng. J.* **2026** · 527 · 171654) — **[우리 그룹 계보]** · 산에 강한 Zr-MOF (MOF-808) 를 PVDF 바인더로 유리섬유 (GF) 분리막 양면에 ≈10 µm 딥코팅해 폴리요오드 (I₃⁻ · I₅⁻) 넘어감을 막고, I⁻/I⁰/I⁺ 다전자 (Cl⁻ 첨가 · 트라이메틸아민 ICl 착물) 고전압 Zn–I₂ 전지를 I₂ 10 mg cm⁻² 에서 300 회 돌린다
 
 > slug `kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2` · DOI `10.1016/j.cej.2025.171654` · type `exp` (실험 전용 · DFT 0 · MD 0 · 계산 진동 0) · PDF `litdb/inbox/Zn7_Kim2026_MOF808_main.pdf` (본문 9 쪽 · 원 파일 이름 `7. Multi-electron zinc-iodine batteries stabilized by acid-durable selective framework membranes.pdf`) + SI `litdb/inbox/Zn7_Kim2026_MOF808_SI.pdf` (23 쪽 · 원 이름 `7. Sup …` · 그림 S1–S19 · 표 S1–S2) · digested `2026-12-21` · status 🟡 (메인 세션 대조 전) · Zn-7
 
