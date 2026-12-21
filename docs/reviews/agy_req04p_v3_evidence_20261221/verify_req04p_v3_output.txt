@@ -1,0 +1,22 @@
+REQ04P-V3-1221 INDEPENDENT VERIFICATION EVIDENCE (Antigravity)
+
+[S0. INTEGRITY_DIFF_AND_SOURCES]
+PIN_INTEGRITY: scripts_diff_bytes=0 v1_diff_bytes=0 v1=3c7548d4a94bbcf6 v2=38f819b9b086ce52 v3=58c596707b156c26
+V3_SEC14_AUDIT: identical_sections=15/15 sec2_diff_rows=1(L6) sec9_diff_rows=1(note)
+BPM_MAPPING_W_INDEP: k_r_s_t_b_Tb_identical=True T_n_max=(84.12,134.21,189.80) MPa f_rc_sqrtW_exact=True
+LITDB_CARDS_VERIFIED: zunker=OK var=OK miss=OK go_100MPa_porosity=22.46% (draft=22.5%)
+ARITHMETIC_CHECKS: kr_over_ks=1.276398 preDEM_margin_p10p90=[9.91,53.46] (draft=10-54) preDEM_margin_med=[15.66,43.88] (draft=16-44) cos30=0.8660254
+
+[S1. NEW_P1_COUNTEREXAMPLES]
+P1-01 G-S4-1_NEG_DENOM: sigma_zz=-3.0 MPa |d_sigma|=10.0 MPa draft(|d|/sigma)=-3.3333 (<1e-3 -> PASS_BUG) fixed(|d|/|sigma|)=3.3333 (>1e-3 -> FAIL)
+P1-02 SMALL_N_QUANTILE(n=5): p01(lower/linear/higher)=(5.0/5.20/10.0) p99=(50.0/482.0/500.0, ratio=10.0x) G-S4-6_has_max_excl_cap=False n_tension_0_rule=False template_has_n_break_S4=False
+P1-03 TF_SINGULARITY: comp(t_f=-1e-5,Fn=-0.05)->k_SC=15528.0,sigma*=0.0033MPa | tens(t_f=+1e-4,Fn=+0.05)->k_SC=1552.8,sigma*=0.0330MPa | nu0.045_ratio(tf/Pop)=21.22x
+P1-04 BLANKS_AND_GS44: blanks_sec13=6 skewed_bed(med=0.005,max=1.5,dF=1.5e-04): dF/median=3.00%(>0.5%->FALSE_HOLD) dF/max=0.010%(<0.5%->PASS)
+P1-05 DUMP_RECON_MISSING: s3_saves_ref_quat_dump=False s4_hold_dump_has_box_or_stiffness=False
+
+[S2. NEW_P2_P3_CHECKS]
+P2-01 S5_KE_SCALE: W_S1_400/W_S4_3=77778x 1e-4*W_S1/W_S4=7.78x
+P2-02 ABOND_GT_AGB_AND_SCHEMA: A_GB=0.1<A_bond=0.19635 -> m_f=0.509, T_GB=165.17MPa>T_n_max=84.12MPa | S4_has_inv_col=False S4_unbonded_3class_split=False
+P2-03 DUMP100_AND_S1_TRAVEL: dt_bpm200=8.19ps 100steps=0.50*T_b (Z=7 net ~1.32 cycles) | dt_MDR=20.75ps travel_3e5(0.2/0.5m/s)=(1.24/3.11)um vs need=4.67um
+
+SUMMARY: VERDICT=HOLD PART_A(8_CLOSED,4_PARTIAL,0_OPEN) NEW_P1=5 NEW_P2=3 NEW_P3=2 ALL_PASSED=True
