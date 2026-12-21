@@ -7180,6 +7180,398 @@ class TestR3B2LostCall(unittest.TestCase):
                 self.assertEqual(res["class"], want, (res["class"], res["tech_reasons"][:6]))
 
 
+# ---------------------------------------------------------------------------
+# Tool v2.5 (2026-12-21): the independent recheck of v2.4 (recheck REPORT RC4-01 · RC4-02 = ledger R3RC4-P101 ·
+# R3RC4-P102; with RC4-01 the reopened rest of R3T-P105 · R3V23-P104).  RC4-01: an exception place the arm runner cannot
+# write for that arm's phase schedule (a locked-core IN_STEP place off the schedule or of the wrong form, a PRE_STEP /
+# POST_LOOP record with place fields, a PRE_STEP record after observer calls without an end of the core, a repo line or
+# a timing the writer never gives) is independent record damage (registration L350) = TECH-tool at the attempt stage, so
+# it is neither deterministic-FAIL evidence (twice) nor an honest cut that a clean attempt 2 can replace (once).
+# RC4-02: the environment-change key check uses the tool's own key rule (env_key_problems) on the old and the new
+# software key, and two keys that differ only in whitespace are one software environment (registration L363 · L368).
+# Tests first.
+# ---------------------------------------------------------------------------
+
+_V25_PLACE = "EXCEPTION_PLACE_NOT_ON_SCHEDULE"
+_V25_KEY = "SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE"
+_V25_NOT_ELIGIBLE = "ENV_CHANGE_NOT_ELIGIBLE_" + _V25_KEY
+_R7_REL0 = 61640    # R7: PINCH 54,962 + DWELL 6,678 = the global step before RELEASE phase step 1
+_R7_HF0 = 91964     # R7: + RELEASE 30,324 = the global step before HOLD_FREE phase step 1
+
+
+def _v25_kx(**kw) -> dict:
+    """The locked-core IN_STEP kernel exception record (RELEASE 5 @ 61645, after the increment) with fields replaced."""
+    return dict(_v23_kernel_ex(), **kw)
+
+
+def _v25_place_reasons(res: dict) -> list:
+    """The v2.5 exception-place reasons (RC4-01) of one classified attempt."""
+    return [r for r in (res.get("tech_reasons_tool") or []) if str(r).startswith(_V25_PLACE)]
+
+
+def _v25_exc_att(drv, ex: dict, attempt: int, *, calls, recs=(), obs_extra=None) -> dict:
+    """R7 attempt = an exception receipt (no core result, minimal observer of `calls` real projection calls) + run record."""
+    rec, rr = _v23_exc_receipt(drv, "R7", list(recs), calls=calls, ex=ex, obs_extra=obs_extra, attempt=attempt)
+    return {"attempt": attempt, "receipt": rec, "run_record": rr}
+
+
+def _v25_rr_att(drv, ex: dict, attempt: int, cause: str) -> dict:
+    """R7 attempt = a run record only (no receipt) with this cause and exception record."""
+    return {"attempt": attempt, "receipt": None,
+            "run_record": run_record(drv, "R7", attempt=attempt, env=_V2_OLD_ENV, cause=cause, exception=ex)}
+
+
+def _v25_r7(drv, atts: list) -> dict:
+    """Eight clean arms (attempt 1) + R7 = the given attempts: attempt classes, R7 resolution, verdict, verification."""
+    vals = s202_values()
+    suite = {t: [_v2_att(drv, t, 1, vals=vals)] for t in TAGS if t != "R7"}
+    suite["R7"] = list(atts)
+    spec = drv.spec_by_tag()["R7"]
+    out = _v21_suite(drv, suite)
+    out["att"] = [drv.classify_attempt(a["receipt"], a["run_record"], spec) for a in atts]
+    out["r7"] = out["per_arm"]["R7"]
+    return out
+
+
+class TestR3V25PlaceAndKey(unittest.TestCase):
+    def _rejected(self, drv, label: str, make, code: str | None = None) -> None:
+        """make(attempt) -> attempt dict.  Once + clean attempt 2 and twice: attempt 1 TECH-tool with a place reason,
+        never a deterministic FAIL, never a PASS (TECH_TOOL_RERUN_IN_SAME_PIN -> 3B0_R3_TECH_HOLD)."""
+        with self.subTest(f"once + clean attempt 2: {label}"):
+            r = _v25_r7(drv, [make(1), _v2_att(drv, "R7", 2)])
+            a1 = r["att"][0]
+            self.assertEqual(a1["class"], drv.CLASS_TECH_TOOL, a1["tech_reasons"][:6])
+            pl = _v25_place_reasons(a1)
+            self.assertTrue(pl, a1["tech_reasons_tool"][:6])
+            if code is not None:
+                self.assertIn(f"{_V25_PLACE}:{code}", pl)
+            self.assertEqual(r["att"][1]["class"], drv.CLASS_OK)
+            self.assertEqual(r["r7"]["class"], drv.CLASS_TECH_TOOL, r["r7"].get("tech_reasons"))
+            self.assertIn("TECH_TOOL_RERUN_IN_SAME_PIN", r["r7"]["tech_reasons"])
+            self.assertIs(r["r7"].get("deterministic_fail"), False)
+            self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+            self.assertTrue(r["verified"])
+        with self.subTest(f"twice: {label}"):
+            r = _v25_r7(drv, [make(1), make(2)])
+            self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_TOOL] * 2, r["att"][0]["tech_reasons"][:6])
+            self.assertEqual(r["r7"]["class"], drv.CLASS_TECH_TOOL)
+            self.assertIs(r["r7"].get("deterministic_fail"), False)
+            self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+            self.assertTrue(r["verified"])
+
+    def test_116_locked_core_exception_place_on_the_phase_schedule(self) -> None:
+        """R3RC4-P101 (RC4-01 TECH-arm places; the rest of R3T-P105 · R3V23-P104): a locked-core IN_STEP exception names a
+        place the arm runner writes - attribute_exception reads the core frame's own pname · ph_step · steps_done
+        (3B L1209 loop · L1226 ph_step · L1006 / L1268 steps_done).  The honest places (3B reading, 2026-12-21): before
+        step n's `steps_done += 1` (L1268) = locate(steps_done + 1); after it = locate(steps_done); a phase-preparation
+        line (L1210-L1225, before the inner loop) = (that phase, the earlier phase's last phase step) at that earlier
+        phase's end - e.g. (RELEASE, 6678) @ 61640 and (HOLD_FREE, 30324) @ 91964 (a phase step above its phase's length
+        that is honest); the first preparation = (PINCH, None) @ 0.  Any other place, a phase step that is not a native
+        int >= 1, steps done that is not a counter, or a repo line that is not a native int >= 1 is not a record the arm
+        writes = independent record damage (registration L350) = TECH-tool: twice is no deterministic FAIL, once is no
+        TECH-arm a clean attempt 2 replaces (both v2.4: 3B0_R3_HOLD · 3B0_R3_PASS).  The honest places stay TECH-arm
+        (twice = deterministic FAIL, once + clean = PASS)."""
+        drv = _drv()
+        n = _R7_R5
+        bad = (
+            ("phase 'NOPE' (recheck (가))", _v25_kx(**{"phase": "NOPE"}), n),
+            ("another phase: PINCH at steps done 61645 (recheck (가))", _v25_kx(**{"phase": "PINCH"}), n),
+            ("(RELEASE, 5) at steps done 61640 (recheck (가))", _v25_kx(**{"steps_done": n - 5}), n - 5),
+            ("(RELEASE, 5) at steps done 61650 (recheck (가))", _v25_kx(**{"steps_done": n + 5}), n),
+            ("phase step RELEASE length + 1 = 30325 (recheck (가))", _v25_kx(**{"phase_step": 30325}), n),
+            ("phase step -1", _v25_kx(**{"phase_step": -1}), n),
+            ("phase step 0", _v25_kx(**{"phase_step": 0}), n),
+            ("phase step True", _v25_kx(**{"phase_step": True}), n),
+            ("steps done -1", _v25_kx(**{"steps_done": -1}), n),
+            ("steps done True", _v25_kx(**{"steps_done": True}), n),
+            ("steps done 10**13", _v25_kx(**{"steps_done": 10 ** 13}), n),
+            ("first repo line 0", _v25_kx(**{"first_repo_line": 0}), n),
+            ("first repo line -5", _v25_kx(**{"first_repo_line": -5}), n),
+            ("first preparation (PINCH, None) at steps done 5", _v25_kx(**{"phase": "PINCH", "phase_step": None,
+                                                                                     "steps_done": 5}), 5),
+            ("loop head (None, None) at 0 (a kernel exception cannot stop there)",
+             _v25_kx(**{"phase": None, "phase_step": None, "steps_done": 0}), 0),
+            ("loop head after an early stop (HOLD_FREE, 5) at 61644 (a kernel exception cannot stop there)",
+             _v25_kx(**{"phase": "HOLD_FREE", "phase_step": 5, "steps_done": n - 1}), n - 1),
+        )
+        for label, ex, calls in bad:
+            self._rejected(drv, label, lambda att, ex=ex, calls=calls: _v25_exc_att(drv, ex, att, calls=calls))
+        with self.subTest("the same damaged place in run records without receipts (twice = no deterministic FAIL)"):
+            ex = _v25_kx(**{"steps_done": n + 5})
+            self._rejected(drv, "run records only", lambda att: _v25_rr_att(drv, ex, att, "EXCEPTION"), "IN_STEP_PLACE")
+        honest = (
+            ("after the increment: locate(steps done) = (RELEASE, 5) @ 61645", _v23_kernel_ex(), n),
+            ("before the increment: locate(steps done + 1) = (RELEASE, 6) @ 61645",
+             _v25_kx(**{"phase_step": 6}), n),
+            ("before the increment: (RELEASE, 5) @ 61644", _v25_kx(**{"steps_done": n - 1}), n - 1),
+            ("RELEASE preparation: (RELEASE, 6678) @ 61640",
+             _v25_kx(**{"phase_step": 6678, "steps_done": _R7_REL0}), _R7_REL0),
+            ("HOLD_FREE preparation: (HOLD_FREE, 30324) @ 91964 (phase step > HOLD_FREE length 13,355)",
+             _v25_kx(**{"phase": "HOLD_FREE", "phase_step": 30324, "steps_done": _R7_HF0}), _R7_HF0),
+            ("first step: (PINCH, 1) @ 0", _v25_kx(**{"phase": "PINCH", "phase_step": 1, "steps_done": 0}), 0),
+        )
+        for label, ex, calls in honest:
+            with self.subTest(f"control twice = deterministic FAIL: {label}"):
+                r = _v25_r7(drv, [_v25_exc_att(drv, ex, 1, calls=calls), _v25_exc_att(drv, ex, 2, calls=calls)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_ARM] * 2, r["att"][0]["tech_reasons"][:6])
+                self.assertEqual(_v25_place_reasons(r["att"][0]), [])
+                self.assertEqual((r["r7"]["class"], r["r7"].get("deterministic_fail")), (drv.CLASS_FAIL, True))
+                self.assertEqual(r["verdict"], drv.VERDICT_HOLD)
+            with self.subTest(f"control once + clean attempt 2 = PASS: {label}"):
+                r = _v25_r7(drv, [_v25_exc_att(drv, ex, 1, calls=calls), _v2_att(drv, "R7", 2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_ARM, drv.CLASS_OK])
+                self.assertEqual(r["verdict"], drv.VERDICT_PASS)
+        with self.subTest("control: first preparation (PINCH, None) @ 0 - TECH-arm; twice = incomplete repeat evidence"):
+            ex = _v25_kx(**{"phase": "PINCH", "phase_step": None, "steps_done": 0})
+            r = _v25_r7(drv, [_v25_exc_att(drv, ex, 1, calls=0), _v25_exc_att(drv, ex, 2, calls=0)])
+            self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_ARM] * 2, r["att"][0]["tech_reasons"][:6])
+            self.assertEqual(_v25_place_reasons(r["att"][0]), [])
+            self.assertIn("REPEAT_EVIDENCE_INCOMPLETE", r["r7"]["tech_reasons"])
+            self.assertIs(r["r7"].get("deterministic_fail"), False)
+        with self.subTest("control: honest run records without receipts twice = deterministic FAIL"):
+            ex = _v23_kernel_ex()
+            r = _v25_r7(drv, [_v25_rr_att(drv, ex, 1, "EXCEPTION"), _v25_rr_att(drv, ex, 2, "EXCEPTION")])
+            self.assertEqual((r["r7"]["class"], r["r7"].get("deterministic_fail")), (drv.CLASS_FAIL, True))
+        with self.subTest("the place helper reads the schedule (R7 table, honest set at three boundaries)"):
+            ph = drv.spec_by_tag()["R7"]["phases"]
+            self.assertEqual([(str(p[0]), int(p[1])) for p in ph],
+                             [("PINCH", 54962), ("DWELL", 6678), ("RELEASE", 30324), ("HOLD_FREE", 13355)])
+
+    def test_117_signal_and_writer_forms_without_records(self) -> None:
+        """R3RC4-P101 (RC4-01 signal / writer forms; recheck (나) PRE_STEP rows): attribute_exception writes phase · phase
+        step · steps done only for IN_STEP (PRE_STEP / POST_LOOP: all three null), a timing among the three (the worker's
+        bare MemoryError record alone has none), a repo line that is a native int >= 1 or null.  PRE_STEP = the core
+        frame not on the traceback before the core returned, or the core's lines before its phase loop (3B L1209): the
+        observer (wrapped projection, called only at 3B L1364 after L1268) has no call yet - except when the core had
+        already ended: it returned before its tracker mark (a core return record) or raised and the signal came while
+        that exception was handled (python_cause_type).  IN_STEP signal places: the TECH-arm places of test_116 and two
+        loop-head places only an asynchronous exception can hold - (None, None) @ 0 before the first unpack and, after an
+        early stop (TIME_LIMIT 3B L1227-L1231 · DOMAIN_EXIT L1252-L1266 / L1567-L1579), the next phase's name with the
+        stopped phase step (3B L1209-L1211).  Anything else = TECH-tool (v2.4: TECH-resource, RERUN_ONCE, then PASS).
+        Honest cuts stay TECH-resource (RERUN_ONCE; once + clean attempt 2 = PASS)."""
+        drv = _drv()
+        n = _R7_R5
+        sig = _v23_signal_ex(drv)
+        bad = (
+            ("PRE_STEP signal + place (RELEASE, 5) @ 61645 (recheck (나))",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"phase": "RELEASE", "phase_step": 5, "steps_done": n}), att, calls=None),
+             "PLACE_OUTSIDE_STEP"),
+            ("PRE_STEP signal + phase step -1",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"phase_step": -1}), att, calls=None), "PLACE_OUTSIDE_STEP"),
+            ("PRE_STEP signal + observer calls 61645, no record (recheck (나))",
+             lambda att: _v25_exc_att(drv, sig, att, calls=n), "PRE_STEP_OBSERVER_CALLS"),
+            ("PRE_STEP signal, 0 calls but 2 KE reads",
+             lambda att: _v25_exc_att(drv, sig, att, calls=0, obs_extra={"extra_observation_calls": 2}),
+             "PRE_STEP_OBSERVER_CALLS"),
+            ("POST_LOOP signal + place (RELEASE, 5) @ 61645",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "POST_LOOP", "phase": "RELEASE", "phase_step": 5,
+                                                  "steps_done": n}), att, calls=_R7_PLANNED), "PLACE_OUTSIDE_STEP"),
+            ("IN_STEP signal (RELEASE, 5) @ 61650",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "RELEASE", "phase_step": 5,
+                                                  "steps_done": n + 5}), att, calls=n), "IN_STEP_PLACE"),
+            ("IN_STEP signal phase step True",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "RELEASE", "phase_step": True,
+                                                  "steps_done": n}), att, calls=n), "IN_STEP_FORM"),
+            ("signal timing 'WHENEVER'",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "WHENEVER"}), att, calls=None), "TIMING"),
+            ("SIGNAL run record (no receipt) with a PRE_STEP place",
+             lambda att: _v25_rr_att(drv, dict(sig, **{"phase": "RELEASE", "phase_step": 5, "steps_done": n}), att, "SIGNAL"),
+             "PLACE_OUTSIDE_STEP"),
+            ("MEMORY run record (no receipt): IN_STEP without steps done",
+             lambda att: _v25_rr_att(drv, {"type": "MemoryError", "first_repo_module": None, "timing": "IN_STEP"}, att,
+                                     "MEMORY"), "IN_STEP_FORM"),
+        )
+        for label, make, code in bad:
+            self._rejected(drv, label, make, code)
+        honest = (
+            ("PRE_STEP signal, 0 calls", lambda att: _v25_exc_att(drv, sig, att, calls=0)),
+            ("PRE_STEP signal, calls not reported", lambda att: _v25_exc_att(drv, sig, att, calls=None)),
+            ("PRE_STEP signal after the core raised (python_cause_type), calls 61645",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"python_cause_type": "ArithmeticError"}), att, calls=n)),
+            ("PRE_STEP signal after the core returned (core return record), all calls",
+             lambda att: _v25_exc_att(drv, sig, att, calls=_R7_PLANNED,
+                                      recs=[nf("per_disk_separation[0].separation_ke")])),
+            ("IN_STEP signal before the increment (RELEASE, 6) @ 61645, calls 61645",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "RELEASE", "phase_step": 6,
+                                                  "steps_done": n}), att, calls=n)),
+            ("IN_STEP signal inside step 61645's call (RELEASE, 5) @ 61645, calls 61644",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "RELEASE", "phase_step": 5,
+                                                  "steps_done": n}), att, calls=n - 1)),
+            ("IN_STEP signal in the RELEASE preparation (RELEASE, 6678) @ 61640",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "RELEASE", "phase_step": 6678,
+                                                  "steps_done": _R7_REL0}), att, calls=_R7_REL0)),
+            ("IN_STEP signal in the first preparation (PINCH, None) @ 0",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "PINCH", "phase_step": None,
+                                                  "steps_done": 0}), att, calls=0)),
+            ("IN_STEP signal at the loop head before the first unpack (None, None) @ 0",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": None, "phase_step": None,
+                                                  "steps_done": 0}), att, calls=0)),
+            ("IN_STEP signal at the next loop head after an early stop (HOLD_FREE, 5) @ 61644",
+             lambda att: _v25_exc_att(drv, dict(sig, **{"timing": "IN_STEP", "phase": "HOLD_FREE", "phase_step": 5,
+                                                  "steps_done": n - 1}), att, calls=n - 1)),
+            ("SIGNAL run record (no receipt), the worker's PRE_STEP record",
+             lambda att: _v25_rr_att(drv, sig, att, "SIGNAL")),
+            ("MEMORY run record (no receipt), the worker's bare record",
+             lambda att: _v25_rr_att(drv, {"type": "MemoryError", "first_repo_module": None, "timing": None}, att,
+                                     "MEMORY")),
+        )
+        for label, make in honest:
+            with self.subTest(f"control once = TECH-resource RERUN_ONCE: {label}"):
+                r = _v25_r7(drv, [make(1)])
+                self.assertEqual(r["att"][0]["class"], drv.CLASS_TECH_RESOURCE, r["att"][0]["tech_reasons"][:6])
+                self.assertEqual(_v25_place_reasons(r["att"][0]), [])
+                self.assertEqual(r["r7"].get("next_action"), "RERUN_ONCE")
+            with self.subTest(f"control once + clean attempt 2 = PASS: {label}"):
+                r = _v25_r7(drv, [make(1), _v2_att(drv, "R7", 2)])
+                self.assertEqual([a["class"] for a in r["att"]], [drv.CLASS_TECH_RESOURCE, drv.CLASS_OK])
+                self.assertEqual(r["verdict"], drv.VERDICT_PASS)
+
+    def test_118_env_change_key_uses_the_tool_key_rule(self) -> None:
+        """R3RC4-P102 (RC4-02): the nine-arm environment change needs a changed Python / NumPy / BLAS (registration L363
+        '기록된 열쇠로 돌릴 수 없음'), read on the recorded key (L368).  Both the old and the new software key must pass the
+        tool's own key rule (env_key_problems - the --check stop line: not empty, not blank, not '미기록', of its type)
+        on the four software fields, and keys that differ only in whitespace are one software environment.  Otherwise
+        the permission before the work refuses (SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE) and the evaluation after it
+        makes every second-run arm TECH-tool (ENV_CHANGE_NOT_ELIGIBLE_...) -> 3B0_R3_TECH_HOLD.  v2.4: a whitespace-padded,
+        blank or '미기록' new key was 'different and complete' -> PASS (the first run's FAIL dropped).  Both checks run
+        through env_change_eligibility (the one function, v2.4 Q1)."""
+        drv = _drv()
+        vals = s202_values()
+        old = _V2_OLD_ENV
+        seen: list = []
+        real = drv.env_change_eligibility
+
+        def spy(*a, **k):
+            seen.append(k.get("recorded"))
+            return real(*a, **k)
+
+        def run(env1: dict, env2: dict) -> dict:
+            s = {u: [_v2_att(drv, u, 1, vals=vals, env=env1),
+                     _v2_att(drv, u, 2, vals=vals, env=env2, reason="synthetic_change")] for u in TAGS}
+            s["R1"][0] = _v2_nan_load(drv, "R1", 1, env=env1)
+            s["R3"][0] = _v2_att(drv, "R3", 1, vals={**vals, "R3": {**vals["R3"], "P_dwell": 0.0}}, env=env1)
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td)
+                _v2_write(drv, p, {k: v[:1] for k, v in s.items()})
+                one = drv.load_out(p)
+                pre = drv.env_change_allowed_now(one, current_key=drv.env_key(env2))
+                _v2_write(drv, p, {k: v[1:] for k, v in s.items()})
+                two = drv.load_out(p)
+                summ = drv.make_summary(p, wall_s=0)
+                per = drv.resolve_suite(two)["per_arm"]
+                return {"pre": pre, "verdict": summ["verdict"], "per": {t: per[drv.spec_by_tag()[t]["arm_id"]] for t in TAGS},
+                        "verified": drv.verify_summary(summ, two)["pass"]}
+
+        blas = old["blas_lapack"]["blas"]
+        refused = (
+            ("new key = old key with python + trailing space (recheck)", old, dict(old, python_version="3.10.0 ")),
+            ("new key = old key with python leading space (recheck)", old, dict(old, python_version=" 3.10.0")),
+            ("new key python blank '   ' (recheck)", old, dict(old, python_version="   ")),
+            ("new key python '미기록' (recheck)", old, dict(old, python_version="미기록")),
+            ("new key = old key with numpy + trailing space (recheck)", old, dict(old, numpy_version="1.26.0 ")),
+            ("new key = old key with a space inside the python version", old, dict(old, python_version="3.10. 0")),
+            ("new key = old key with BLAS name + trailing space", old,
+             dict(old, blas_lapack={"blas": dict(blas, name="synthetic ")})),
+            ("new key = old key with a BLAS version part + trailing space", old,
+             dict(old, blas_lapack={"blas": dict(blas, version_parts=["1 "])})),
+            ("old key with python + trailing space, new = the stripped old key", dict(old, python_version="3.10.0 "), old),
+            ("old key python '미기록', new key a genuine other python (v2.5 해석: the old key must be complete too)",
+             dict(old, python_version="미기록"), _V2_NEW_ENV),
+            ("same key (control - v2.4 refused it too)", old, old),
+        )
+        for label, env1, env2 in refused:
+            with self.subTest(f"not eligible: {label}"):
+                with mock.patch.object(drv, "env_change_eligibility", spy):
+                    seen.clear()
+                    r = run(env1, env2)
+                self.assertIs(r["pre"]["allowed"], False, r["pre"])
+                self.assertIn(_V25_KEY, r["pre"]["errors"])
+                self.assertEqual(r["verdict"], drv.VERDICT_TECH)
+                for t in TAGS:
+                    self.assertEqual(r["per"][t]["class"], drv.CLASS_TECH_TOOL, (t, r["per"][t].get("tech_reasons")))
+                    self.assertEqual(r["per"][t]["tech_reasons"][0], _V25_NOT_ELIGIBLE, t)
+                self.assertTrue(r["verified"])
+                # v2.4 Q1: the permission before the work (recorded=False) and the evaluation after it (recorded=True)
+                # both went through the one function
+                self.assertIn(False, seen)
+                self.assertIn(True, seen)
+        allowed = (
+            ("a genuine new environment (python 3.11.0)", old, _V2_NEW_ENV),
+            ("old key with python + trailing space, new key a genuine other python", dict(old, python_version="3.10.0 "),
+             _V2_NEW_ENV),
+        )
+        for label, env1, env2 in allowed:
+            with self.subTest(f"eligible (control): {label}"):
+                r = run(env1, env2)
+                self.assertIs(r["pre"]["allowed"], True, r["pre"])
+                self.assertEqual(r["verdict"], drv.VERDICT_PASS)
+                self.assertTrue(r["verified"])
+        with self.subTest("the key rule is the tool's own (env_key_problems) on the four software fields"):
+            for v in ("", "   ", "미기록", None, 3.1, True):
+                self.assertFalse(drv.software_key_complete(drv.software_key(drv.env_key(dict(old, python_version=v)))), v)
+            self.assertTrue(drv.software_key_complete(drv.software_key(drv.env_key(old))))
+            self.assertTrue(drv.software_key_complete(drv.software_key(drv.env_key(dict(old, blas_core="미기록")))))
+
+    def test_119_runner_guards_refuse_a_whitespace_only_key_change(self) -> None:
+        """R3RC4-P102 (RC4-02, the recheck's [미확인] run path): the runner's two entries ask the same function before any
+        work - the --run guard (run_attempt_problems -> env_change_allowed_now -> env_change_eligibility, the current
+        machine's key) and rerun-env (r3_run.sh -> --env-change-check, the same call).  First runs whose recorded key is
+        this machine's key with a trailing space on the Python version (a hand-edited receipt: env_record never writes
+        it) are the same software environment, so both refuse with SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE (v2.4: --run
+        went on to the nine workers, rerun-env submitted)."""
+        drv = _drv()
+        vals = s202_values()
+
+        def first_runs(out: Path, env: dict) -> None:
+            pad = dict(env, python_version=str(env["python_version"]) + " ")
+            suite = {t: [_v2_att(drv, t, 1, vals=vals, env=pad)] for t in TAGS}
+            suite["R1"] = [_v2_nan_load(drv, "R1", 1, env=pad)]    # one TECH-arm -> the old run is TECH
+            _v2_write(drv, out, suite)
+
+        with self.subTest("--run --env-change-reason: refused before any worker starts"):
+            with tempfile.TemporaryDirectory() as td:
+                o = Path(td) / "out"
+                first_runs(o, drv.env_record())
+                started: list = []
+
+                def stub(task):
+                    started.append(task[0]["arm_id"])
+                    return task[0]["arm_id"], "STUB_NOT_RUN"
+
+                err = io.StringIO()
+                with mock.patch.object(drv, "_run_one_worker", stub), \
+                        mock.patch.object(s3b, "_run_multifield_7disk_core", _fake_core_factory()), \
+                        contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                    rc = drv.main(["--run", "--out", str(o), "--workers", "1", "--limit-s", "1", "--attempt", "2",
+                                   "--arms", "all", "--env-change-reason", "synthetic_change"])
+                self.assertEqual((rc, started), (2, []), err.getvalue()[-600:])
+                self.assertIn(_V25_KEY, err.getvalue())
+                self.assertEqual(sorted(p.name for p in o.glob("*/attempt_2")), [])
+        with self.subTest("runner rerun-env (fake Slurm): refused, nothing submitted"):
+            py = _key_py()
+            code = ("import json, sys; sys.path.insert(0, sys.argv[1]); import coating_mpm_stage3b0_r3 as d; "
+                    "print(json.dumps(d.env_record()))")
+            child = subprocess.run([py, "-I", "-B", "-c", code, str(SCRIPTS)], capture_output=True, text=True, timeout=600)
+            self.assertEqual(child.returncode, 0, child.stderr[-600:])
+            env_child = json.loads(child.stdout.strip().splitlines()[-1])
+            go = ("--confirm-first-author-go", "--confirm-dft-notified", "--confirm-env-change")
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                fake = _FakeSlurm(tdp)
+                run_dir = tdp / "r3run"
+                run_dir.mkdir()
+                env = _renv(tdp, fake, run_dir)
+                p0 = _rsh(env, "check")
+                self.assertEqual(p0.returncode, 0, p0.stdout[-600:])
+                first_runs(run_dir / "out", env_child)
+                (run_dir / "jobid.txt").write_text("999000\n", encoding="utf-8")
+                p = _rsh(env, "rerun-env", *go, "--reason", "synthetic_change")
+                self.assertEqual(p.returncode, 2, p.stdout[-800:])
+                self.assertEqual(fake.calls(), 0)
+                self.assertIn(_V25_KEY, p.stdout)
+                self.assertFalse((run_dir / "rerun_env.jobid").exists())
+
+
 class TestR3Readme(unittest.TestCase):
     def test_52_readme_states_rules_labels_and_scope(self) -> None:
         txt = README.read_text(encoding="utf-8")
