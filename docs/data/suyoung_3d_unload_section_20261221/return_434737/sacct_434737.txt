@@ -1,0 +1,2 @@
+434737|ulsec_8c|COMPLETED|02:37:46|12:00:00|0:0|billing=20,cpu=20,gres/gpu:rtx3090=1,node=1
+434737.batch|batch|COMPLETED|02:37:46||0:0|cpu=20,gres/gpu:rtx3090=1,mem=0,node=1

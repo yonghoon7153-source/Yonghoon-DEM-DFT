@@ -1,0 +1,8 @@
+arm=ulsec_m3_mu25_v0025_8c_s101
+npz_rel=out_ulsec/ulsec_m3_mu25_v0025_8c_s101_state.npz
+present=yes
+npz_bytes=267066228
+npz_sha256=546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57
+receipt_state_npz_sha256=546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57
+match=yes
+note=the state npz stays on the server; only its sha256 is recorded here

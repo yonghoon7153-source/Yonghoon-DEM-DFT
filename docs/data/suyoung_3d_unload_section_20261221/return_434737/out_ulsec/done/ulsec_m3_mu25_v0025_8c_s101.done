@@ -1,0 +1,8 @@
+arm=ulsec_m3_mu25_v0025_8c_s101
+rc=0
+wall_s=9448
+ru_maxrss_kb=5275628
+json_sha256=cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df
+npz_bytes=267066228
+npz_sha256=546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57
+slurm_job_id=434737

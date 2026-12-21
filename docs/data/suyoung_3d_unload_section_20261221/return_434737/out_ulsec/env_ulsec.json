@@ -1,0 +1,28 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_GRID_UNCONVERGED_LAB20261014",
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "slurm_job_id": "434737",
+  "cuda_visible_devices": "0",
+  "slurm_cpus_per_task": "20",
+  "utc_time": "2026-12-21T04:26:16Z",
+  "interpreter": "$HOME/gpu-venv/bin/python (fixed; shell interpreter variables ignored, SELF-237)",
+  "python_version": "3.10.20",
+  "numpy_version": "1.26.4",
+  "taichi_version": "1.7.3",
+  "module_cuda_rc": 0,
+  "venv_activated": true,
+  "nvidia_smi_rc": 0,
+  "nvidia_smi_rows": 1,
+  "nvidia_smi_row0_name_total_free_driver": [
+    "NVIDIA GeForce RTX 3090",
+    "24576",
+    "24135",
+    "570.124.06"
+  ],
+  "note": "producer GPU cap reads nvidia-smi row 0 (W1GT-05 class); row count recorded, no VRAM gate"
+}

@@ -1,0 +1,37 @@
+# 수영 3D 가압 → 탈압 (언로딩 단면용 런) — 잡 434737 회수 기록 (2026-12-21)
+
+> **표지** — `DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_GRID_UNCONVERGED_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `grid_converged: false` · 끝 표지 *"통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님"*.
+> **실행 근거** — 계획 `docs/reviews/suyoung_3d_unload_section_20261221/plan.md` · 실행 안내 `docs/reviews/suyoung_3d_unload_section_20261221/README.md` · 블록 `docs/reviews/suyoung_3d_unload_section_20261221/ulsec_block.txt` (md5 `618093aefcc867497d95f1595472c8ae`) · 실행기 `docs/reviews/suyoung_3d_unload_section_20261221/ulsec_run.sh` · 생성기 `scripts/make_suyoung_3d_ulsec_block.py` · 잠근 생산자 `scripts/suyoung_3d_am_benchmark.py` (고치지 않음 · 서버 코드 대조 4 파일 OK = `return_434737/out_ulsec/code_check.txt`).
+> **이 폴더가 말하지 않는 것** — 물리 결과 · 격자 수렴 · 실험과의 비교.  되튐 값 (아래) 은 개발 자료이고 판정에 쓰지 않는다.
+
+## 1. 잡
+
+| 칸 | 값 | 근거 |
+|---|---|---|
+| 잡 | 434737 · `ulsec_8c` · COMPLETED · 걸린 시간 02:37:46 (한도 12:00:00) · 종료 0:0 | `return_434737/sacct_434737.txt` |
+| 자원 | RTX 3090 1 장 · CPU 20 · 노드 1 | 같은 줄 |
+| 팔 | `ulsec_m3_mu25_v0025_8c_s101` · 8 셀 · 시드 101 | `return_434737/out_ulsec/end_check.json` |
+
+## 2. 끝 판정 (서버 `endcheck` · `collect`)
+
+| 칸 | 값 |
+|---|---|
+| 부류 | **PASS** · end_rc 0 · 자동 재제출 없음 (`auto_resubmit: false`) |
+| 영수증 상태 | `AM_3WAY_PASS` · `reached_target` true · `detached` true · `detach_stabilization_complete` true · `recontact_after_detach` false |
+| 시간 · 메모리 | wall_s 9,448 · run_s 9,424.1 · ru_maxrss 5,275,628 kB |
+| 걸음 | steps_load 162,260 |
+| 되튐 (개발 자료) | springback_pct 10.905 |
+| 영수증 sha256 | `cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df` |
+| 상태 파일 | **서버에 남김** · 267,066,228 B · sha256 `546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57` · 영수증 값과 같음 (`return_434737/state_npz_record.txt` · match=yes) |
+
+## 3. 반입
+
+- 받은 묶음 `ulsec_return_434737.tgz` · 39,666 B · sha256 `c5614acf3aa3dbf7825d6aa06aac6a6b8717f6a8df84c23241a0a3419046e414` (1저자 12-21 16:2x 첨부).
+- 17 개 모두 보통 파일 · 절대 경로 · `..` 없음 → 새 임시 폴더에 풀고 (`python3 -I` · tarfile `filter='data'`) `SHA256SUMS` 16/16 OK (본 폴더에서 다시 대조해도 같음).
+- 위생 검사 = 실행 계정 · 호스트 이름 · 홈 · 노드 이름 · 주소 0 건 (맞은 것은 sbatch 안의 bash 배열 `@` 하나).
+- 상태 파일 (`.npz`) 은 묶음에 없다 (`collect_manifest.json` `state_npz_in_tarball: false`).
+
+## 4. 다음
+
+- 서버 단면 블록 (`--no-render` · CPU 큐) → 작은 결과 넷 (`summary.json` · `section_data.npz` · `void_fraction_z.csv` · `caption.txt`) 회수 → PC 에서 `--render-from` 으로 그림.  도구 = `scripts/suyoung_3d_unload_section.py` (`9668dfed6` · 시험 30/30) · 안내 `docs/reviews/suyoung_3d_unload_section_20261221/TOOL.md`.
+- 단면 블록의 입력 관문 = 영수증 sha256 `cc95c9ea…` · 상태 파일 sha256 `546de3e9…` (`--expect-sha256`).

@@ -1,0 +1,93 @@
+{
+  "gate": "ULSEC_COLLECT",
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_GRID_UNCONVERGED_LAB20261014",
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "slurm_job_id": "434737",
+  "class": "PASS",
+  "end_rc": 0,
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "state_npz_in_tarball": false,
+  "auto_resubmit": false,
+  "files": [
+    {
+      "path": "out_ulsec/arm_logs/ulsec_m3_mu25_v0025_8c_s101.log",
+      "bytes": 11235,
+      "sha256": "7142f177feae48b65952231a6e9950ee6a793f185e1f43f2c1d1483f8c8af608"
+    },
+    {
+      "path": "out_ulsec/code_check.txt",
+      "bytes": 154,
+      "sha256": "583fa7ada5e4a393565068fa69ffd02182be7e7c4753c572c251c6f445f25b38"
+    },
+    {
+      "path": "out_ulsec/code_manifest.sha256",
+      "bytes": 402,
+      "sha256": "53b45097d54a611b8b76a3c54ddd60c1ef1f5537b66931fb22183a0b7979545e"
+    },
+    {
+      "path": "out_ulsec/done/ulsec_m3_mu25_v0025_8c_s101.done",
+      "bytes": 263,
+      "sha256": "68224c91ab99a613359b9ecb2668d428ed9aec88c47866fb0b42bbd7bf287bfa"
+    },
+    {
+      "path": "out_ulsec/end_check.json",
+      "bytes": 1555,
+      "sha256": "71a65f4b2fdf94b8a1bd3cc9e6493e9fa87e6736cd0b0d4246a53146e65fedf0"
+    },
+    {
+      "path": "out_ulsec/env_ulsec.json",
+      "bytes": 920,
+      "sha256": "038686e535da0b1ed1da160293fde70a436dbf483a9ccfed42b848910948c8d8"
+    },
+    {
+      "path": "out_ulsec/u10_cuda.json",
+      "bytes": 259,
+      "sha256": "f862f1e189611aa05b2c6073aa82992c99fb0a628f93780249465ebde541c61c"
+    },
+    {
+      "path": "out_ulsec/u10_cuda.log",
+      "bytes": 366,
+      "sha256": "d731663960c89cc3fb9b7ac0f5d658df308560efa2bed29ddacd507faedb5f99"
+    },
+    {
+      "path": "out_ulsec/ulsec_job.log",
+      "bytes": 885,
+      "sha256": "722053fe2f6d4dc7afc94fd7392d6b1519b3c4d89fc6504ee140ddc1b9c5742a"
+    },
+    {
+      "path": "out_ulsec/ulsec_m3_mu25_v0025_8c_s101.json",
+      "bytes": 246984,
+      "sha256": "cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df"
+    },
+    {
+      "path": "sacct_434737.txt",
+      "bytes": 174,
+      "sha256": "e50a12c0547ae8d1585ab224267efe4461a4900db99106f5ece1c267de5935f2"
+    },
+    {
+      "path": "slurm_stdout_record.txt",
+      "bytes": 222,
+      "sha256": "5406975b91a677419cd8c2679db5e332d415762f58d77cb5d699e6b625260e34"
+    },
+    {
+      "path": "state_npz_record.txt",
+      "bytes": 369,
+      "sha256": "b05d1e0548bb829d219e9ba1e494122fbaa554bfa5f2402b7fd23fc3969f49bf"
+    },
+    {
+      "path": "ulsec_job.sbatch",
+      "bytes": 9947,
+      "sha256": "fddb5fa710ecf2d0077315eef54f69235f891545368f0ea78f939680c47d648c"
+    },
+    {
+      "path": "ulsec_jobid.txt",
+      "bytes": 28,
+      "sha256": "45a2a24ecad0b4b915ec5d62bbee8a942e01dfd7e749b89543358c24e03a7399"
+    }
+  ],
+  "utc_time": "2026-12-21T07:26:58Z"
+}

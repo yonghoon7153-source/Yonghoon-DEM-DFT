@@ -3,7 +3,7 @@
 - 범위: v2.4 독립 재확인 (`docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/REPORT.md`) 의 새 P1 둘.  RC4-01 = 원장 `R3RC4-P101` (같이 다시 열린 `R3T-P105` · `R3V23-P104` 의 남은 칸) · RC4-02 = 원장 `R3RC4-P102`.  그 밖 (`R3R2-P203` 나머지 등) 은 손대지 않았다.
 - 가지 `tmp/coat-r3-v25-1221` (기반 `048b80800`) · push 없음.  원장 · 클레임 · 진행 기록 · CLAUDE.md · README · 등록 초안 · v24 기록 · 재확인 폴더 = 0 줄.
 - 환경: 이 컨테이너 Python 3.13.18 · NumPy 2.5.3 · threadpoolctl 3.8.0 · 서버 0 · 실제 제출 0 (가짜 Slurm) · GPU 0 · 네트워크 0 · OS 신호 0 (신호 = 같은 프로세스 안의 `TerminationSignal`).  스레드 1 · `python3 -B` · `__pycache__` 지움.
-- 적색 기록 = `tests_first_red_20261221.md` (시험만 바꾼 커밋 `4412c4fbe` 를 v2.4 도구로 돌린 결과).
+- 적색 기록 = `tests_first_red_20261221.md` (시험만 바꾼 커밋 `385e6d34e` 를 v2.4 도구로 돌린 결과).
 
 ## 0. 한 줄 요약
 
@@ -13,12 +13,12 @@ RC4-01 고침 · RC4-02 고침 · 가벼운 묶음 120 개 OK (건너뜀 1 = 무
 
 | # | 커밋 | 무엇 | 바뀐 줄 |
 |---|---|---|---|
-| 1 | `4412c4fbe` | 시험 먼저 — test_116 – test_119 (새 반 `TestR3V25PlaceAndKey`) | 시험 +392 / −0 |
-| 2 | `49157c628` | 적색 기록 (v2.4 도구 · 새 시험 함수 4 개 실패 · 하위 실패 67 · 옛 116 통과) | 기록 +34 |
-| 3 | `d4999256e` | 옛 기대 하나 바꿈 (test_107 'in step -1' · §5) | 시험 +6 / −2 |
-| 4 | `6c1074fe3` | RC4-01 도구 고침 + 생성기 다시 돌림 (실행기 · 블록) | 도구 +119 / −2 · 실행기 1 줄 · 블록 2 줄 |
-| 5 | `2debf1cfa` | RC4-02 도구 고침 + 생성기 다시 돌림 | 도구 +28 / −7 · 실행기 1 줄 · 블록 2 줄 |
-| 6 | `d99f579a8` | 변이 전에 시험 입력 하나 더 (PRE_STEP · 단계별 호출만 3 · §7) | 시험 +3 |
+| 1 | `385e6d34e` | 시험 먼저 — test_116 – test_119 (새 반 `TestR3V25PlaceAndKey`) | 시험 +392 / −0 |
+| 2 | `ab39ec3a8` | 적색 기록 (v2.4 도구 · 새 시험 함수 4 개 실패 · 하위 실패 67 · 옛 116 통과) | 기록 +34 |
+| 3 | `dcbf7ec24` | 옛 기대 하나 바꿈 (test_107 'in step -1' · §5) | 시험 +6 / −2 |
+| 4 | `5da001b89` | RC4-01 도구 고침 + 생성기 다시 돌림 (실행기 · 블록) | 도구 +119 / −2 · 실행기 1 줄 · 블록 2 줄 |
+| 5 | `397e58124` | RC4-02 도구 고침 + 생성기 다시 돌림 | 도구 +28 / −7 · 실행기 1 줄 · 블록 2 줄 |
+| 6 | `f92c33dcc` | 변이 전에 시험 입력 하나 더 (PRE_STEP · 단계별 호출만 3 · §7) | 시험 +3 |
 | 7 | (이 기록 커밋) | 이 노트 · `evidence/` · `mutants_v25.py` | 기록만 |
 
 - 실행기 · 블록은 도구 커밋마다 생성기 (`python3 -B scripts/make_coating_stage3b0_r3_block.py` · 인자 없음) 로만 다시 썼다.  기반과의 차이 = 도구 sha256 핀 한 줄 + md5 관문 한 줄뿐 (`git diff 048b80800 HEAD -- r3_run.sh r3_block.txt`).
@@ -78,7 +78,7 @@ RC4-01 고침 · RC4-02 고침 · 가벼운 묶음 120 개 OK (건너뜀 1 = 무
 
 ## 5. 바꾼 옛 기대
 
-- test_107 (L6405) 하위 "Codex 'in step -1'" (커밋 `d4999256e`):
+- test_107 (L6405) 하위 "Codex 'in step -1'" (커밋 `dcbf7ec24`):
   - v2.4 기대: 시도 1 = TECH-팔 · 마지막 = TECH-도구 `REPEAT_EVIDENCE_INCOMPLETE` (결정적 FAIL 아님).
   - v2.5 기대: 시도 1 = TECH-도구 (`EXCEPTION_PLACE_NOT_ON_SCHEDULE:IN_STEP_FORM`) · 마지막 = (TECH-도구, 결정적 FAIL 아님) · `TECH_TOOL_RERUN_IN_SAME_PIN`.
   - 이유: 단계 걸음 −1 은 실행기가 쓸 수 없는 자리 = 독립 기록 훼손 (L350) → TECH-도구.  여전히 FAIL 이 아니다 (옛 시험의 뜻 = 'FAIL 이 아니다' 는 그대로).
@@ -87,7 +87,7 @@ RC4-01 고침 · RC4-02 고침 · 가벼운 묶음 120 개 OK (건너뜀 1 = 무
 
 ## 6. 재확인 탐침 v2.4 → v2.5 (`evidence/probe_verdicts_v24_v25.txt` · 원 출력 `evidence/probes/`)
 
-- 사본: v24 = `git archive 048b80800` (도구 `18dbea2e…`) · v25 = `git archive 2debf1cfa` (도구 `4002af75…` · 시험만 다른 `d99f579a8` 와 도구 · 실행기 같음).  탐침 = `docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/scripts/` 의 `<탐침>.py` · 같은 폴더 `run_in.sh` 로 (RC_COPIES = `<scratch>/v25_work/rc_copies` · RC_TMP = `<scratch>/v25_work/rc_tmp`).
+- 사본: v24 = `git archive 048b80800` (도구 `18dbea2e…`) · v25 = `git archive 397e58124` (도구 `4002af75…` · 시험만 다른 `f92c33dcc` 와 도구 · 실행기 같음).  탐침 = `docs/reviews/coating_stage3b0_r3_run_20261216/v24/recheck_20261221/scripts/` 의 `<탐침>.py` · 같은 폴더 `run_in.sh` 로 (RC_COPIES = `<scratch>/v25_work/rc_copies` · RC_TMP = `<scratch>/v25_work/rc_tmp`).
 - 바뀜 36 줄 · 같음 14 줄 · `cuts_any` · `cuts_pos` = 각 22 줄 바이트 같음.
 
 | 탐침 | v2.4 → v2.5 |
@@ -103,7 +103,7 @@ RC4-01 고침 · RC4-02 고침 · 가벼운 묶음 120 개 OK (건너뜀 1 = 무
 
 - 방법: r3 변이 도구 (`docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` 의 `_copy_tree` · `_env` · `_clear_pyc` · `_maker`) 로 스크래치 사본을 만들고, 변이마다 도구 한 곳을 지우거나 약하게 한 뒤 사본에서 생성기를 다시 돌린다 (실행기 핀이 변이 도구를 따라가므로 핀 검사가 판가름하지 않는다).  test_107 · 116 · 117 (RC4-01) 또는 test_118 · 119 (RC4-02) 를 돌리고 사본을 바이트 그대로 되돌린다.
 - 기준 (변이 없음) = 5 개 OK.  결과 = **25 / 25 잡힘** · 살아남음 0 · 못 걸음 0 · 생성기 rc 0 (전부) · 핀 실패 줄 0 (전부).  잡힌 이유 = 모두 노린 하위 시험의 부류 · 사유 단언 (아래).
-- 처음 돌림에서 하나가 남지 않도록 변이 전에 입력 하나를 더했다 (커밋 `d99f579a8` · PRE_STEP · 호출 0 · KE 읽기 0 · PINCH 단계별 호출 3 — V05 를 잡는 입력 · v2.4 에서 두 하위가 `TECH_RESOURCE != TECH_TOOL` 로 실패).
+- 처음 돌림에서 하나가 남지 않도록 변이 전에 입력 하나를 더했다 (커밋 `f92c33dcc` · PRE_STEP · 호출 0 · KE 읽기 0 · PINCH 단계별 호출 3 — V05 를 잡는 입력 · v2.4 에서 두 하위가 `TECH_RESOURCE != TECH_TOOL` 로 실패).
 - 핀 줄 필터 고침: 첫 돌림의 필터가 'PINCH' · 통과 줄 'OK code sha256 pins: 20/20 matched' 까지 잡아 칸이 시끄러웠다 (핀 시험 실패는 0).  실패 줄만 잡게 고친 뒤 새 빈 폴더로 한 번 더 돌린 것이 증거 파일이다 (25 / 25 같음).
 
 | 변이 | 지운 · 약하게 한 것 | 실패 하위 | 잡힌 이유 (단언) |
@@ -173,6 +173,8 @@ RC4-01 고침 · RC4-02 고침 · 가벼운 묶음 120 개 OK (건너뜀 1 = 무
 - [추정] CPython 이 창 (b) (코어 반환 뒤 · 추적기 표시 전) · (None, None) @ 0 · 꼴 (5) 자리에서 신호를 넘겨줄 수 있는지 (평가 차단 지점이 3.8 – 3.10 과 3.13 에서 다르다).  도구는 (None, None) @ 0 · 꼴 (5) 를 정직 자리로 받고 (받지 않으면 정직한 끊김이 TECH-도구가 될 수 있어서), 창 (b) 는 끝 증거가 없으면 TECH-도구로 둔다 (해석 3 · fail-closed).
 
 ## 12. 등록 문장 질문 (고치지 않음 · 보고에만)
+
+> ✅ 1저자 12-21 16:3x *"권고대로"* (세션 Q5) — 1 = 두 문장을 적는다 · 2 = 해석 3 은 한계로 적는다 · v2.6 없음.  등록 문서는 시험 L110 의 동결 핀 (sha256 `e75a0ef7…`) 이라 본문 대신 등록 보충 `docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md` 에 적었다 (세션 · 등록 파일 바이트 그대로).
 
 1. L363 · L368 에 '공백만 다른 열쇠 = 같은 환경' · '옛 열쇠가 불완전하면 자격 없음' 을 적을까?
 2. PRE_STEP 끝 증거 규칙 (해석 3) 을 등록에 적을까, 아니면 도구가 `san.sites` 를 영수증에 남기게 할까 (v2.6 도구 변경)?

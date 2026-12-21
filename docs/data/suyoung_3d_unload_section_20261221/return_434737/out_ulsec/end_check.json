@@ -1,0 +1,43 @@
+{
+  "gate": "ULSEC_END_CHECK",
+  "label": "DEVELOPMENT_DATA_ONLY / ULSEC_M3_8C_UNLOAD_SECTION_GRID_UNCONVERGED_LAB20261014",
+  "arm": "ulsec_m3_mu25_v0025_8c_s101",
+  "class": "PASS",
+  "mark": "통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님",
+  "end_rc": 0,
+  "mode": "collect",
+  "queue_state": "absent",
+  "accounting_state": "COMPLETED",
+  "slurm_job_id": "434737",
+  "files_class": "PASS",
+  "reasons": [],
+  "info": {
+    "wall_s": 9448,
+    "ru_maxrss_kb": 5275628,
+    "receipt_sha256": "cc95c9ea2161635197a40138e5ff63f7a1b7f033d2e31aeaf5db69732ade60df",
+    "state_npz_bytes": 267066228,
+    "state_npz_sha256": "546de3e90c48b55d14f7f7aff3b34e921b7e4e5a974be9c747e6e2bb67005b57",
+    "run_s": 9424.1,
+    "steps_load": 162260,
+    "springback_pct": 10.905
+  },
+  "criteria": [
+    "producer rc 0 (done marker rc=0)",
+    "status == AM_3WAY_PASS",
+    "reached_target is true",
+    "detached is true",
+    "detach_stabilization_complete is true",
+    "recontact_after_detach is false (true: keep the result, mark 탈압 재접촉 = UNLOAD_RECONTACT_HOLD)",
+    "state npz sha256 == receipt state_npz_sha256 (npz stays on the server)",
+    "finished within 12 h (otherwise 시간 제한 끊김 = TIME_LIMIT_CUT, no resubmission)",
+    "no automatic resubmission on any outcome"
+  ],
+  "auto_resubmit": false,
+  "auto_rerun_on_recontact": false,
+  "development_data_only": true,
+  "grid_converged": false,
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "utc_time": "2026-12-21T07:26:56Z"
+}

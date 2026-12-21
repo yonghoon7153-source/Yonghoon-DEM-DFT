@@ -1,0 +1,11 @@
+[2026-12-21T04:26:14Z] === ULSEC START job=434737 arm=ulsec_m3_mu25_v0025_8c_s101 cells=8 seed=101 (development data, grid not converged) ===
+[2026-12-21T04:26:14Z] G1 one assigned GPU (CUDA_VISIBLE_DEVICES=0)
+[2026-12-21T04:26:14Z] G2 code pins 4/4 OK
+[2026-12-21T04:26:16Z] G3 interpreter fixed: python 3.10.20 numpy 1.26.4 taichi 1.7.3 (module cuda rc 0, venv activate 1)
+[2026-12-21T04:26:20Z] U10 cuda unit OK
+[2026-12-21T04:26:20Z] RUN_3WAY start arm=ulsec_m3_mu25_v0025_8c_s101
+[2026-12-21T07:03:49Z] DONE arm=ulsec_m3_mu25_v0025_8c_s101 rc=0 wall_s=9448 ru_maxrss_kb=5275628 npz_bytes=267066228
+[2026-12-21T07:03:49Z] end check (files only; written before launch)
+END_CLASS=PASS end_rc=0 reasons=0 mode=files
+  mark: 통과 — 개발 자료 · 격자 미수렴 · 물리 판정 아님
+[2026-12-21T07:04:00Z] === ULSEC END job=434737 end_rc=0 — no automatic resubmission ===
