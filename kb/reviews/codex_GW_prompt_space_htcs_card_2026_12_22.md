@@ -7,7 +7,7 @@ letter: GW
 track: space-battery
 channel: codex
 kind: prompt
-status: 준비됨 · 보내기 전 (사용자 결정 — 카드 §10 Q7) · 두 곳 (Codex · agy) 에 같은 글
+status: 보냄 12-22 (사용자 '지금 보냈어 반박' · Codex · agy 두 곳에 같은 글 — 본문 sha256 a5c61c2a990f53b8846ad80d665972ea76ea479f0070006c7ece9dbba0aaafef · 리뷰 대상 cd0a03148) · 회신 둘 기다림 → 대조표
 confidence: medium
 verificationStatus: unverified
 explored: false

@@ -8,7 +8,7 @@
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 644건)
 - 2026-12-22 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
-- 2026-12-22 · `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` — GW 프롬프트 — 우주 HTCS 1호 카드 (무엇이 Li₆PS₅Cl 격자에 들어가나 · 녹는 에너지 ⑧ · 알려진 도펀트 시험 · UMA 지도) 반박 — 반박 두 곳 (Codex · agy 같은 글) · 준비됨 · 보내기 전 (사용자 결정 — 카드 §10 Q7) · 두 곳…
+- 2026-12-22 · `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` — GW 프롬프트 — 우주 HTCS 1호 카드 (무엇이 Li₆PS₅Cl 격자에 들어가나 · 녹는 에너지 ⑧ · 알려진 도펀트 시험 · UMA 지도) 반박 — 반박 두 곳 (Codex · agy 같은 글) · 보냄 12-22 (사용자 '지금 보냈어 반박' · Codex · ag…
 - 2026-12-22 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…
 - 2026-12-21 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-21 · `kb/reviews/agy_GS_reply_dem03_gr_fix_bundle_2026_12_21.md` — agy GS 회신 (⚑보조) — DEM 요청문 03 GR 고친 묶음 재확인 (4a09b2d70) — (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 GO · (iv-c) V1 에 쓴 §2 · 실행기 · 개정 6 GO · P0 없음 · P1 8 · P2 7 · P3 6 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
@@ -576,7 +576,7 @@
 - `kb/reviews/codex_GT_reply_dem03_gs_fix_bundle_2026_12_21.md` — Codex GT 회신 — DEM 요청문 03 GS 고친 묶음 재확인 (bd8e7d0cf) — M6 (i) 회수 v2 자동 push NO-GO · (iv-a) θ §4 회수 자동 push NO-GO · (iv-b) §5 등록 ID · SHA 직접 대조 조건부 GO · V1 다시 안 돌림 · P1 4 (목록 완전성 · 코드 구간 양끝 빈칸 · 컨테이너 안 참조 정의 · 등록 쌍 대조) · P2 3 · P3 2  (2026-12-21 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
 - `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` — GU 프롬프트 — DEM 요청문 03 GT 고친 묶음 좁은 재확인: 회수는 push 안 함 · push 블록 따로 · 서식 목록 (두 회수기 같은 규칙) · 영수증 일대일 · 카드 V1 등록 쌍  (2026-12-21 · 보냄 12-21 (사용자가 Codex · agy 두 곳에 같은 글 —…)
 - `kb/reviews/codex_GU_reply_dem03_gt_fix_bundle_2026_12_21.md` — Codex GU 회신 — DEM 요청문 03 GT 고친 묶음 좁은 재확인 (7c8400ae7) — M6 (i) 조건부 GO (로컬 회수 GO · 지금 목록만 보고 push 는 NO-GO) · (iv-a) 조건부 GO (같은 전송 조건 · 등록 쌍 유지) · (iv-b) 조건부 GO (원격 · 판독 HEAD 등록 쌍 같음 · 회수 파일 목록 완전) · P0 없음 · P1 2 (서식 목록이 비는 반례 · 보기 명령을 따라도 빠지는 줄) · P2 2 (원격 기준 · 목록 완전성) · P3 (영수증 집계 · VOID_RUNS)  (2026-12-21 · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
-- `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` — GW 프롬프트 — 우주 HTCS 1호 카드 (무엇이 Li₆PS₅Cl 격자에 들어가나 · 녹는 에너지 ⑧ · 알려진 도펀트 시험 · UMA 지도) 반박 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-22 · 준비됨 · 보내기 전 (사용자 결정 — 카드 §10 Q7) · 두 곳…)
+- `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` — GW 프롬프트 — 우주 HTCS 1호 카드 (무엇이 Li₆PS₅Cl 격자에 들어가나 · 녹는 에너지 ⑧ · 알려진 도펀트 시험 · UMA 지도) 반박 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-22 · 보냄 12-22 (사용자 '지금 보냈어 반박' · Codex · ag…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)
