@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 9편 · 생성 2026-12-21
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 10편 · 생성 2026-12-21
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -16,10 +16,11 @@
 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc–iodine batteries — Cao et al. (Energy & Environmental Science, 2025) | mixed | 2026-12-21 | 🖼 68 |
 | `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | Enhanced lifetime of the zinc–iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes — Wei, Schibli, Chen, Holdcroft (Energy Advances 2022) | mixed | 2026-12-21 | 🖼 39 |
 
-## 폴리요오드 · 요오드종 흡착 · 투과 (3편)
+## 폴리요오드 · 요오드종 흡착 · 투과 (4편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2` | Multi-electron zinc–iodine batteries stabilized by acid-durable selective framework membranes — Kim (Chaejeong), Do (Kyungrok), Jung (Kyu-Nam)\, Lee (Jong-Won)\ (Chem. Eng. J. 2026 | exp | 2026-12-21 | 🖼 48 |
 | `liu2025_tocn_apam_anionic_nanocellulose_separator_zn_i2` | Anionically-Reinforced Nanocellulose Separator Enables Dual Suppression of Zinc Dendrites and Polyiodide Shuttle for Long-Cycle Zn-I₂ Batteries — Liu (Wenhui), Ma, Zhao, Qian, Liu  | exp (+ 보조 DFT — VASP PBE-D2 결합 에너지 4 개 · 진공 · MD 0) | 2026-12-21 | 🖼 50 |
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Electrostatic Confinement of Polyiodides by Cationic Biomass-Binder Toward High-Performance and Sustainable Aqueous Zinc–Iodine Batteries — Wei, Zhang, Liu, Liang, Hou, Du, Huang,  | mixed · exp + 분자 DFT (기체상 덩어리 · Gaussian16 · ESP · 흡착 에너지 ·  | 2026-12-21 | 🖼 52 |

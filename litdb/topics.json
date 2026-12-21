@@ -198,5 +198,12 @@
     ],
     "gloss": "① PPTA 아라미드 하이드로겔 + TFB-TAPT COF 비대칭 준고체 전해질 (Zn–I₂) 에서 [Zn(H₂O)₆]²⁺ 단계 탈용매화 · 물→PPTA 교환을 ORCA 5.0.3 BP86-D3BJ/def2-SVP · C-PCM 물로 계산 (ESP 는 B3LYP/def2-TZVP) + COF 투과 고전 MD (COMPASS II) ② 첫 교환 [Zn(H₂O)₆]²⁺ + PPTA → [Zn(H₂O)₅(PPTA)]²⁺ + H₂O = −0.15 eV (E · 반응식은 카드 재구성) · LE 물 여섯 떼기 합 7.09 eV ↔ PPTA 넷 교환 누적 −0.66 eV (끝 = Zn(PPTA)₄²⁺) ③ 우리 계획 §2 ① 교환 (첫 교환 대조값) · ② 탈용매화 (끝점 규칙의 반면교사) · ③ ESP · ⑤ · ⑦ MD 의 '하지 말 것'",
     "caution": "'−0.66 vs 7.09 eV' 는 끝점이 달라 같은 반응이 아니고 '장벽' 은 TS 없는 반응 에너지 · 반응식 · 자유 리간드 기준 · E/G · BSSE 대상 · C-PCM 적용 단계 원문 없음 · MD 상자 알짜 −32 e · D(Zn²⁺) 1.19 Å²/ps 는 물보다 빠름 → MD 값 인용 금지 · HOMO/LUMO 단위 eV↔Ha 뒤섞임."
+  },
+  "kim2026_mof808_coated_gf_separator_polyiodide_sieve_multielectron_zn_i2": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① 계산 0 · 실험 전용 — MOF-808 (Zr₆ + BTC) : PVDF = 8 : 1 딥코팅 유리섬유 분리막 (양면 ≈10 µm) 의 폴리요오드 확산 (0.1 M ZnI₂ + 0.5 M I₂ ↔ 물 · 60 min I₃⁻ 0.38 ↔ ≈0.02 mM) · 이온전도도 10.7 → 3.1 mS cm⁻¹ · I⁻/I⁰/I⁺ (1 M TAH · (TA)ICl) 셀 · Raman I₃⁻ ≈108 · I₅⁻ ≈164 · I⁺ ≈172 cm⁻¹ (판독) ② 2 M ZnSO₄ pH 4.3 (TAH pH ≈3.8) · 창 0.48 nm (본문 주장) ↔ 평균 기공 0.77 nm (표 S1) ③ 채정 트랙의 '바꾸기 전' (PVDF · GF) 실험 기준점 — §2 모형의 pH · 요오드종 · ⑤ 투과 원액 조성 · 분광 칸",
+    "caution": "계산 · 기구 시험 0 · PVDF 만 입힌 대조 없음 (바인더 몫 미분리) · '0.48 nm 분자체' 근거 없음 (자기 측정 0.77 nm) · MOF 로딩 mg cm⁻² 없음 · 0.02 mM 은 보정선 밖 외삽 · 두께별 자가방전 숫자가 곡선과 안 맞음 · 비용량에 AC 용량 섞임 (5C ≈455 > 422 mAh g⁻¹) · 1저자 Chaejeong Kim 이 트랙의 채정인지 PDF 로 확인 불가"
   }
 }
