@@ -46,7 +46,7 @@ evidenceScope: multi-source-primary
    python3 tools/db/validate_canonical.py                                  → ✅ (결정 258 · 그래프 무결성 ✅)
    python3 tools/convention_check.py                                       → 0 위반
    python3 tools/litdb/build_index.py --check                              → rc 0
-   pytest webapp/tests -q                                                  → 실패 0 (서브 쪽 마지막: 235 통과 · 1 건너뜀 · 반드시 저장소 루트에서)
+   pytest webapp/tests -q                                                  → 실패 0 (서브 세션이 합친 트리에서: 719 통과 · 1 건너뜀 · ≈ 16 분 · 반드시 저장소 루트에서)
    누출 검사 (서브 쪽 추가 줄 · 명령은 카드 §1) → 알려진 가짜 꼴만 (카드 §1 목록 · 서브 세션 12-21 전체 재검 = 그 꼴 말고 0)
 
 3. 원격 블록의 가지 이름 — 지금 블록들 (θ V1 kgy §2 · §4 · §4-1 · §5 · 2 단계 회수 v2 · push 블록 · 제출 v2 · 010r1 · 111 보존 · Li₂S S0) 은 evac 를 받는다.
@@ -98,7 +98,7 @@ git diff de2f1138e origin/claude/evac-2026-12-16 -- . ':!apps/speech-coach' ':!l
 | 도구 | `tools/wad/` 17 (2 단계 회수 v2 · push 블록 시험 · θ V1 kgy 블록 시험 · 확인 블록 시험 · 핀 생성기 · 실행기 `run_gb_theta_uma_kgy.sh` · 드라이버 · 감시) · `tools/doping/` 7 (Li₂S S0 블록 · 변이) · `tools/litdb/build_index.py` (듀엣) | 실행기 `e26c1da7…` 는 V1 회수까지 얼림 |
 | 블록 문서 | θ V1 kgy (§2 `801c2c20fc9261da` · §4 `2f4e2bc8dea73e93` · §4-1 push `c0e6cc973a3afdec` · §5 `86ec08ab97ef187c`) · 확인 블록 `899dd027ce9b9245` · 2 단계 회수 v2 `b940f561ac8b974b` · push 블록 `b0903319a929267e` · 111 보존 `845c7f4960b92b87` · 제출 111 `cfc1197b98d7784b` · 110 `6a5695e56e9ca49c` · 010r1 `48255005215b2b79` · Li₂S S0-3 · S0-4/5 블록 | GU 반박이 이 지문들에 걸려 있다 |
 | 리뷰 | `kb/reviews/` 432 파일 — GL · GM · GN · GP · GQ · GR · GS · GT · GU 편지 · 회신 · 증거 · 대조표 (GL · GS · GT 는 agy 도) · GU = 요청서 + Codex 회신 (agy 대기) | §3 |
-| 화면 | 웹앱 `/zn` (Zn 캠페인) · 공유 보고서 `zn-separator` (`docs/collab/zn_separator_binder_calc_design_2026_12_21.html` · `webapp/data.py` `COLLAB_REPORTS`) · 시험 2 파일 (Zn 축 읽기 · 보고서 수 6) | 웹앱 시험 235 통과 |
+| 화면 | 웹앱 `/zn` (Zn 캠페인) · 공유 보고서 `zn-separator` (`docs/collab/zn_separator_binder_calc_design_2026_12_21.html` · `webapp/data.py` `COLLAB_REPORTS`) · 시험 2 파일 (Zn 축 읽기 · 보고서 수 6) | 웹앱 시험 전체 719 통과 · 1 건너뜀 (합친 트리) |
 | kb | 허브 · 블록 문서 14 (위) · 새 문서 `zn_battery_mof808_paa_track_2026_12_21.md` · `li2s_stage0_s03_kgy_blocks_2026_12_17.md` · `li2s_stage0_s045_kgy_blocks_2026_12_17.md` · `dem_req03_gbrlx111_preserve_block_2026_12_17.md` · `dem_req03_theta_v1_kgy_precheck_2026_12_18.md` · 이 카드 | — |
 | litdb (듀엣) | `litdb/papers` 91 · `litdb/figures` 2,557 · `litdb/_curation` 108 · `INDEX.md` · `INDEX_DEM.md` · **`INDEX_ZN.md` (새 축 · 12-21)** · `comparison_vs_ours*.md` 3 · `README.md` · `topics.json` · `pdf_map.tsv` | 정본 가지는 이제 다시 friendly (아래 §6) |
 | 그림 | `docs/figures/dem_req03_gb/gb_types_2026_12_21.png` + 스크립트 (12-21 입계 논의 · (a) 만 실제 원자) | 허브 §29 |
