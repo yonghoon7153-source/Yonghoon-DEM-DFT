@@ -7,7 +7,7 @@ letter: GT
 track: wad
 channel: codex
 kind: prompt
-status: 보냄 준비 끝 (12-21) — 합친 트리 시험 · 변이 전수 다 채움 (2 단계 385/385 · θ 블록 424/424 · 생성기 49/49 · 확인 블록 55/55) · 반박 두 곳 (Codex · agy · 같은 글) — 사용자가 둘에 보냄
+status: 보냄 (12-21 · 사용자 *'두 곳에 보냄'* — Codex · agy 반박창에 같은 글) · 회신 대기 · 합친 트리 시험 · 변이 전수 다 채움 (2 단계 385/385 · θ 블록 424/424 · 생성기 49/49 · 확인 블록 55/55)
 confidence: medium
 verificationStatus: unverified
 explored: false
