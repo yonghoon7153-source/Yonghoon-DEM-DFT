@@ -191,5 +191,12 @@
     ],
     "gloss": "① Na⁺ · Zn²⁺ · Al³⁺ 와 H₂O · –OH · –COOH · –COO⁻ 의 단분자 결합과 첫 수화 껍질 물 하나를 작용기로 바꾸는 교환 에너지 (NWChem B3LYP/def2-TZVPP/SMD · ΔE), Zn 면 CH₃COO⁻ 흡착 (VASP PBE), 1 M Zn(OTf)₂ + PAA (COOH · COO⁻) 고전 MD 첫 껍질 조성 ② 교환 = [M(H₂O)ₙ] + L → [M(H₂O)ₙ₋₁L] + H₂O (Zn²⁺ n = 6 · 단분자 리간드 · E 만) — Zn²⁺ COO⁻ −0.44 eV · COOH · OH ≈ 0 ③ 우리 §2 ① 교환 (같은 정의 · 재현 점) · ⑥ COO⁻ IR 띠 · MD 길 (가) 선례",
     "caution": "B3LYP 분산 · ΔG · BSSE · 배좌 탐색 · 덩어리 전하 미기재 · 리간드 = 단분자 (덩어리 프로판산 음이온 ↔ 슬랩 아세트산 음이온) · MD 상자 · 자름 · 체류 정의 미기재 · 전해질 Zn(OTf)₂ (우리 ZnSO₄) — 값은 같은 수준 재현 점으로만 쓰고 r2SCAN-3c · ΔG 값과 한 칸에 섞지 않는다"
+  },
+  "cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① PPTA 아라미드 하이드로겔 + TFB-TAPT COF 비대칭 준고체 전해질 (Zn–I₂) 에서 [Zn(H₂O)₆]²⁺ 단계 탈용매화 · 물→PPTA 교환을 ORCA 5.0.3 BP86-D3BJ/def2-SVP · C-PCM 물로 계산 (ESP 는 B3LYP/def2-TZVP) + COF 투과 고전 MD (COMPASS II) ② 첫 교환 [Zn(H₂O)₆]²⁺ + PPTA → [Zn(H₂O)₅(PPTA)]²⁺ + H₂O = −0.15 eV (E · 반응식은 카드 재구성) · LE 물 여섯 떼기 합 7.09 eV ↔ PPTA 넷 교환 누적 −0.66 eV (끝 = Zn(PPTA)₄²⁺) ③ 우리 계획 §2 ① 교환 (첫 교환 대조값) · ② 탈용매화 (끝점 규칙의 반면교사) · ③ ESP · ⑤ · ⑦ MD 의 '하지 말 것'",
+    "caution": "'−0.66 vs 7.09 eV' 는 끝점이 달라 같은 반응이 아니고 '장벽' 은 TS 없는 반응 에너지 · 반응식 · 자유 리간드 기준 · E/G · BSSE 대상 · C-PCM 적용 단계 원문 없음 · MD 상자 알짜 −32 e · D(Zn²⁺) 1.19 Å²/ps 는 물보다 빠름 → MD 값 인용 금지 · HOMO/LUMO 단위 eV↔Ha 뒤섞임."
   }
 }

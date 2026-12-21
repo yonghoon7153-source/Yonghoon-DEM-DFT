@@ -1,0 +1,1422 @@
+{
+ "slug": "cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-21",
+ "sources": [
+  "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+  "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Properties of the skin-QSSE. (a) Electrostatic potential (ESP) distributions of TFB-TAPT. (b) Lowest unoccupied molecular orbital (LUMO) and the highest occupied molecular orbital (HOMO) of Zn2+–H2O (left) and Zn2+–PPTA (right) complexes. (c) Digital photographs of the skin-like QSSE. AFM image (d) and COF layer thickness curve (e) of the skin-like QSSE. SEM images of the (f) QSSE and (g) skin-QSSE surface. (h) Wide-scan XPS spectra of PPTA and TFB-TAPT@PPTA surface (inset: elemental compositions). (i) Powder X-ray diffraction patterns of TFB-TAPT (inset: the chemical structure of TFB-TAPT). (j) Penetration force–displacement curves (inset: testing schematics) of TFB-TAPT@PPTA and glass fiber (GF).",
+   "rotated_deg": 0,
+   "bbox": [
+    75.6,
+    269.6,
+    519.6,
+    666.5
+   ],
+   "w": 1850,
+   "h": 1655,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.669
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Electrochemical performance of symmetric batteries with the skin-QSSE. (a) Nyquist plots and chronopotentiometric curve of the Zn//Zn symmetric batteries before and after polarization (DV = 10 mV) and Zn2+ transference numbers in the skin-QSSE. (b) Ionic conductivity of the LE and skin- QSSE at diﬀerent temperatures (60% humidity). (c) Coulombic eﬃciencies of Zn//Cu batteries with the skin-QSSE and LE at 1 mA cm\u00022 (0.5 mA h cm\u00022). (d) Nucleation overpotentials using Zn//Cu batteries in LE and skin-QSSE (at 0.5 mA cm\u00022). (e) Rate performance of Zn symmetric batteries with the LE and skin-QSSE at diﬀerent current densities. (f) XRD patterns of pristine Zn foils and Zn anodes after 100 h of Zn symmetric batteries with the LE and skin- QSSE at 1 mA cm\u00022. (g) SEM images of the anode surface with LE (up) and skin-QSSE (down). (h) Cycling performance of Zn//Zn symmetric batteries with th",
+   "rotated_deg": 0,
+   "bbox": [
+    69.6,
+    43.8,
+    525.7,
+    400.4
+   ],
+   "w": 1902,
+   "h": 1487,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.668
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Theoretical calculation and mechanism investigation for the skin-QSSE. (a) Binding energies of SO4 2\u0002 in diﬀerent electrolytes. (c) Desolvation energies for the removal of H2O molecules on Zn(H2O)6 2+ in LE (without PPTA) and skin-QSSE (with PPTA). (d) Binding energies and ESP distributions of H2O on the amide groups (–CO–NH–) of PPTA. (e) Arrhenius curves and desolvation activation energies (Ea) of the LE and skin-QSEE. (f) Schematic illustration of the migration of hydrated Zn2+ inside skin-QSSE nanofibers. UV- Vis absorption spectra of the right chamber of H-type glass cell with (g) LE and (h) skin-QSSE. (i) Mechanism diagram of the skin-QSSE for both anode and cathode regulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    75.3,
+    43.8,
+    520.2,
+    353.5
+   ],
+   "w": 1855,
+   "h": 1292,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.661
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Performance evaluation of Zn–I2 batteries with the skin-QSSE. (a) The snapshot extracted from the MD simulations of the ion transport behavior in TFB-TAPT nanolayers at 0 ns (left), 12 ns (right). The white atoms are H, the blue atoms are N, the grey atoms are C, the red atoms are O, the yellow atoms are S, the brown atoms are I and the pink atoms are Zn. (b) Time-dependent mean squared displacements (MSDs) of ions in TFB-TAPT. (c) The cyclic voltammetry (CV) curves and (d) log-linear relationship of oxidation and reduction peak currents versus scan rates of Zn–I2 batteries with the skin- QSSE at different scan rates. (e) Rate performance of Zn–I2 batteries with the LE and skin-QSSE at different C-rates. (f) Long-term cycling performance for Zn–I2 batteries with the LE and skin-QSSE at 5C (1C = 0.211 A g\u00021). (g) The galvanostatic charge–discharge (GCD) curves of the Zn–I2 batterie",
+   "rotated_deg": 0,
+   "bbox": [
+    83.4,
+    43.8,
+    512.0,
+    528.5
+   ],
+   "w": 1787,
+   "h": 2021,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.82
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Performance of the Zn–I2 pouch batteries. Self-discharge performance of the Zn–I2 batteries with (a) LE and (b) skin-QSSE. (c) The voltage–time curves of fast-charging and slow-discharging processes. (d) Fast-charging and slow-discharging cycle performance of the Zn–I2 batteries assembled by the skin-QSSE. (e) Schematic diagram of the Zn–I2 pouch batteries with the skin-QSSE. (f) Cycling performance of the Zn–I2 batteries with the skin-QSSE and (g) the galvanostatic charge–discharge (GCD) curves (1 \u0004 2 cm2 of iodine cathode). (h) Bending and cutting experiments on the Zn–I2 pouch batteries. (i) Optical photograph of pouch batteries with the skin-QSSE in series power a timer.",
+   "rotated_deg": 0,
+   "bbox": [
+    69.3,
+    43.8,
+    526.2,
+    342.6
+   ],
+   "w": 1905,
+   "h": 1246,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.663
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 10,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Fabrication of the PPTA Hydrogel by phase inversion process.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    90.0,
+    511.3,
+    304.3
+   ],
+   "w": 1746,
+   "h": 340,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.845,
+   "recrop": "tool crop kept the 'Supplementary Figures' heading — re-cut below it · opened and checked 2026-12-21"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 11,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Schematic diagram of the COF-PPTA hydrogel at the interface between the hydrophobic region and hydrogel region.",
+   "rotated_deg": 0,
+   "bbox": [
+    107.2,
+    165.4,
+    488.1,
+    321.8
+   ],
+   "w": 1588,
+   "h": 652,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.664
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 12,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Thickness test for (a) the skin-QSSE and (b) glass fiber (GF).",
+   "rotated_deg": 0,
+   "bbox": [
+    116.7,
+    177.3,
+    478.6,
+    293.9
+   ],
+   "w": 1509,
+   "h": 487,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.563
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 13,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Cross-sectional SEM image of the skin-like QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    159.4,
+    178.4,
+    435.9,
+    383.4
+   ],
+   "w": 1153,
+   "h": 855,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.11
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 14,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. The high-resolution XPS spectrum of N 1s for TFB-TAPT@PPTA.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    197.4,
+    417.0,
+    383.0
+   ],
+   "w": 996,
+   "h": 774,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 15,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. XRD patterns of PPTA powder, dry PPTA film, and dry TFB- TAPT@PPTA.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.6,
+    193.5,
+    416.5,
+    398.1
+   ],
+   "w": 1046,
+   "h": 853,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 16,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The (a) chemical structure and (b) FT-IR spectra of TFB-TAPT and their monomers.",
+   "rotated_deg": 0,
+   "bbox": [
+    108.6,
+    178.8,
+    486.1,
+    414.6
+   ],
+   "w": 1574,
+   "h": 983,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.907
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 17,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Tensile stress–strain curves for GF and TFB-TAPT@PPTA.",
+   "rotated_deg": 0,
+   "bbox": [
+    161.6,
+    182.1,
+    416.6,
+    399.0
+   ],
+   "w": 1063,
+   "h": 905,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.946,
+   "weak_gfx": {
+    "ink": 0.0273,
+    "thin": 37,
+    "dots": 0,
+    "items": 39,
+    "side": "up",
+    "order": "up→down"
+   }
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 18,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. The electrochemical impedance spectroscopy (EIS) spectra of Zn//Zn symmetric batteries with LE and the skin-QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    144.0,
+    178.7,
+    451.3,
+    414.6
+   ],
+   "w": 1281,
+   "h": 984,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 19,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Nyquist plots and chronopotentiometric curve of the Zn//Zn symmetric batteries before and after polarization (ΔV=10 mV) and Zn2+ transference numbers in the LE.",
+   "rotated_deg": 0,
+   "bbox": [
+    144.5,
+    178.7,
+    417.8,
+    414.6
+   ],
+   "w": 1141,
+   "h": 984,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 20,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Water content and ionic conductivity of the skin-QSSE after 72 h treatment at different temperatures and humidity.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.9,
+    70.8,
+    445.4,
+    243.0
+   ],
+   "w": 1232,
+   "h": 719,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 21,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Capacity-voltage curves of Zn//Cu batteries using (a) the skin- QSSE and (b) LE.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    163.6,
+    502.1,
+    336.6
+   ],
+   "w": 1742,
+   "h": 722,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 22,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Cycling performance of Zn plating/stripping processes of Zn//Zn symmetric batteries with LE and skin-QSSE at 5 mA cm−2 (5 mAh cm−2).",
+   "rotated_deg": 0,
+   "bbox": [
+    102.6,
+    172.1,
+    493.3,
+    276.3
+   ],
+   "w": 1629,
+   "h": 435,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.79
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 23,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. COMSOL simulations of Zn2+ concentration field with (a) LE and (b) skin- QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    136.2,
+    511.3,
+    304.1
+   ],
+   "w": 1781,
+   "h": 701,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.509
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 24,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Nyquist plots at 30-80 °C with (a) skin-QSSE and (b) LE.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    131.4,
+    492.9,
+    305.4
+   ],
+   "w": 1704,
+   "h": 726,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 25,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. The configurations of hydrated zinc ion dehydration without PPTA.",
+   "rotated_deg": 0,
+   "bbox": [
+    104.8,
+    144.6,
+    490.5,
+    336.6
+   ],
+   "w": 1608,
+   "h": 801,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.949
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 26,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. The configurations of hydrated zinc ion dehydration with PPTA (PPTA saturated coordination). Limited by the spatial steric hindrance of the PPTA molecular chains, up to four PPTAs are coordinated to zinc ions.",
+   "rotated_deg": 0,
+   "bbox": [
+    107.4,
+    135.9,
+    487.9,
+    382.5
+   ],
+   "w": 1586,
+   "h": 1028,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 27,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. The configurations of hydrated zinc ion dehydration with PPTA (PPTA monocoordination). Control of one PPTA coordinated to zinc ions.",
+   "rotated_deg": 0,
+   "bbox": [
+    107.4,
+    135.1,
+    487.9,
+    352.1
+   ],
+   "w": 1586,
+   "h": 906,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 28,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. ESP distributions of SO42− and Zn(H2O)52+ on PPTA.",
+   "rotated_deg": 0,
+   "bbox": [
+    105.3,
+    193.5,
+    490.0,
+    320.9
+   ],
+   "w": 1604,
+   "h": 532,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.752
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 29,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Visual shuttle test by H-type glass cells for (a) LE and (b) Skin-QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    147.1,
+    496.6,
+    367.8
+   ],
+   "w": 1720,
+   "h": 920,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.305
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 30,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. XPS patterns of the back side and front side for skin-like QSSE after visual shuttle test.",
+   "rotated_deg": 0,
+   "bbox": [
+    193.5,
+    178.7,
+    387.4,
+    347.0
+   ],
+   "w": 808,
+   "h": 702,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.669,
+   "weak_gfx": {
+    "ink": 0.0433,
+    "thin": 10,
+    "dots": 0,
+    "items": 14,
+    "side": "up",
+    "order": "up→down"
+   }
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 31,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. (a) UV-Vis absorption spectra of the right chamber and (b) visual shuttle test by H-type glass cells for QSSE without COF nanolayers.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    167.2,
+    501.8,
+    382.4
+   ],
+   "w": 1741,
+   "h": 898,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.683
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 32,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Zeta potentials of PPTA in the pH range of 3-9.",
+   "rotated_deg": 0,
+   "bbox": [
+    148.3,
+    159.4,
+    421.9,
+    389.2
+   ],
+   "w": 1140,
+   "h": 958,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.389
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 33,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. Radial distribution functions (RDFs) for various ions in triazine group of TFB-TAPT.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.9,
+    82.0,
+    445.4,
+    305.4
+   ],
+   "w": 1232,
+   "h": 932,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 34,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. N2 adsorption-desorption isotherms of AC and I2@AC.",
+   "rotated_deg": 0,
+   "bbox": [
+    152.0,
+    91.7,
+    433.2,
+    312.4
+   ],
+   "w": 1172,
+   "h": 920,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 35,
+   "file": "fig_S26.png",
+   "caption": "Figure S26. Thermogravimetric curves of AC and I2@AC.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.7,
+    170.6,
+    423.9,
+    398.2
+   ],
+   "w": 1169,
+   "h": 949,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.947,
+   "weak_gfx": {
+    "ink": 0.0339,
+    "thin": 32,
+    "dots": 0,
+    "items": 36,
+    "side": "up",
+    "order": "up→down"
+   }
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 36,
+   "file": "fig_S27.png",
+   "caption": "Figure S27. The cyclic voltammetry (CV) curves of Zn-I2 batteries with LE and skin- QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    148.6,
+    172.7,
+    410.8,
+    378.0
+   ],
+   "w": 1093,
+   "h": 856,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.936,
+   "weak_gfx": {
+    "ink": 0.0388,
+    "thin": 39,
+    "dots": 0,
+    "items": 44,
+    "side": "up",
+    "order": "up→down"
+   }
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 37,
+   "file": "fig_S28.png",
+   "caption": "Figure S28. (a) The cyclic voltammetry (CV) curves and (b) log-linear relationship of oxidation and reduction peak currents versus scan rates of Zn-I2 batteries with LE at different scan rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    146.1,
+    492.9,
+    321.0
+   ],
+   "w": 1704,
+   "h": 730,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 38,
+   "file": "fig_S29.png",
+   "caption": "Figure S29. The galvanostatic charge–discharge (GCD) curves of the Zn-I2 batteries assembled by (a) LE and (b) skin-QSSE at differences C-rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    161.0,
+    492.9,
+    336.6
+   ],
+   "w": 1704,
+   "h": 733,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 39,
+   "file": "fig_S30.png",
+   "caption": "Figure S30. (a) Rate performance of the Zn-I2 batteries assembled by QSSE without TFB-TAPT nanolayer and (b) the GCD curves at differences C-rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    150.8,
+    492.9,
+    320.8
+   ],
+   "w": 1704,
+   "h": 709,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 40,
+   "file": "fig_S31.png",
+   "caption": "Figure S31. Long-term cycling performance for Zn-I2 batteries with LE and skin- QSSE at 0.5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    120.2,
+    158.8,
+    489.1,
+    349.0
+   ],
+   "w": 1538,
+   "h": 794,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.912
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 41,
+   "file": "fig_S32.png",
+   "caption": "Figure S32. SEM images of different magnifications for the skin-QSSE after cycling in the Zn-I2 battery (inset: optical photograph for the skin-QSSE).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    130.3,
+    507.7,
+    289.8
+   ],
+   "w": 1766,
+   "h": 665,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.167
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 42,
+   "file": "fig_S33.png",
+   "caption": "Figure S33. FT-IR spectra of initial skin-QSSE and used skin-QSSE after 100 h cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    166.4,
+    417.0,
+    352.0
+   ],
+   "w": 996,
+   "h": 774,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.912
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 43,
+   "file": "fig_S34.png",
+   "caption": "Figure S34. High-resolution spectra of PPTA side of initial skin-QSSE (a, b) and used skin-QSSE (c, d) after cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    118.2,
+    492.9,
+    445.8
+   ],
+   "w": 1704,
+   "h": 1366,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.845
+  },
+  {
+   "key": "fS35",
+   "kind": "figure",
+   "label": "S35",
+   "page": 44,
+   "file": "fig_S35.png",
+   "caption": "Figure S35. High-resolution spectra of COF side of initial skin-QSSE (a, b) and used skin-QSSE (c, d) after cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    133.6,
+    492.9,
+    461.4
+   ],
+   "w": 1704,
+   "h": 1367,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.848
+  },
+  {
+   "key": "fS36",
+   "kind": "figure",
+   "label": "S36",
+   "page": 45,
+   "file": "fig_S36.png",
+   "caption": "Figure S36. The GCD curves of the Zn-I2 batteries assembled by skin-QSSE of fast- charging and slow-discharging process.",
+   "rotated_deg": 0,
+   "bbox": [
+    140.8,
+    188.8,
+    428.8,
+    413.5
+   ],
+   "w": 1201,
+   "h": 937,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS37",
+   "kind": "figure",
+   "label": "S37",
+   "page": 46,
+   "file": "fig_S37.png",
+   "caption": "Figure S37. Digital photos of a Zn-I2 pouch battery with skin-QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    175.2,
+    164.0,
+    427.9,
+    367.8
+   ],
+   "w": 1053,
+   "h": 850,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.126
+  },
+  {
+   "key": "fS38",
+   "kind": "figure",
+   "label": "S38",
+   "page": 47,
+   "file": "fig_S38.png",
+   "caption": "Figure S38. A comparison of the material costs for producing skin-QSSE and commercial separators.",
+   "rotated_deg": 0,
+   "bbox": [
+    131.1,
+    130.6,
+    473.6,
+    383.4
+   ],
+   "w": 1428,
+   "h": 1054,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.884
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 2,
+   "file": "sch_1.png",
+   "caption": "Scheme 1 (a) Schematic diagram of human skin and the skin-QSSE. (b) Regulation of the anode and cathode interfaces of Zn–I2 batteries by the asymmetric skin-QSSE.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    512.3,
+    297.9,
+    686.4
+   ],
+   "w": 1090,
+   "h": 727,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "blank": 0.663
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 48,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Comparison of this work with reported performance of Zn/I2 batteries based on electrolyte or separator design. (ESI p.48–49 · 두 쪽을 한 장으로 이음 · 각주 1 C = 0.211 A g−1)",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    87.5,
+    520,
+    767
+   ],
+   "w": 1767,
+   "h": 3294,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (two pages stitched: p.48 rows + p.49 last rows & footnote) · tool had cut the ESI contents page (p.4) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 50,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Estimated primary material costs assessment for production of the skin-QSSE. (ESI p.50)",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    70,
+    520,
+    187
+   ],
+   "w": 1772,
+   "h": 483,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop of the real table on p.50 · tool's tS2 (p.4) was the ESI contents page and tS2p50 is replaced by this file · opened and checked 2026-12-21"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eq_S1_zn_transference_number_bruce_vincent",
+   "page": 7,
+   "file": "eq_S1_zn_transference_number_bruce_vincent.png",
+   "caption": "ESI p.7 (1.4): t_Zn2+ = (ΔV/I0 − R0)/(ΔV/IS − RS), ΔV = 10 mV (Bruce–Vincent 형, 번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    310.3,
+    535.3,
+    474.3
+   ],
+   "w": 2355,
+   "h": 912,
+   "dpi": 400,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "eS2",
+   "kind": "equation",
+   "label": "eq_S2_ionic_conductivity",
+   "page": 7,
+   "file": "eq_S2_ionic_conductivity.png",
+   "caption": "ESI p.7 (1.4): σ = L/(R S) (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    481.9,
+    535.3,
+    591.3
+   ],
+   "w": 2352,
+   "h": 608,
+   "dpi": 400,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "eS3",
+   "kind": "equation",
+   "label": "eq_S3_arrhenius_rct_activation_energy",
+   "page": 7,
+   "file": "eq_S3_arrhenius_rct_activation_energy.png",
+   "caption": "ESI p.7 (1.4): 1/Rct = A exp(−Ea/RT) — Rct 는 Zn//Zn 대칭 셀 EIS (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    598.9,
+    535.3,
+    731.7
+   ],
+   "w": 2357,
+   "h": 738,
+   "dpi": 400,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "eD1",
+   "kind": "equation",
+   "label": "eq_p6_stepwise_water_ppta_exchange_energies",
+   "page": 6,
+   "file": "eq_p6_stepwise_water_ppta_exchange_energies.png",
+   "caption": "본문 p.6 (인쇄 3400): PPTA 포화 배위 4 단계 −0.15 · −0.43 · −1.00 · −0.40 eV (식 번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    140.3,
+    565.3,
+    228.0
+   ],
+   "w": 1192,
+   "h": 488,
+   "dpi": 400,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x8dft",
+   "kind": "text",
+   "label": "txt_esi_p8_dft_methods_orca_b3lyp_bp86_cpcm",
+   "page": 8,
+   "file": "txt_esi_p8_dft_methods_orca_b3lyp_bp86_cpcm.png",
+   "caption": "ESI p.8: ORCA 5.0.3 · ESP = B3LYP/def2-TZVP (RIJCOSX, def2/J) · PES = BP/def2-SVP (RI) · C-PCM 물 ε 78.355 · D3BJ · BSSE · Multiwfn/VMD",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    76.3,
+    535.3,
+    443.1
+   ],
+   "w": 1767,
+   "h": 1530,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x8md",
+   "kind": "text",
+   "label": "txt_esi_p8_md_methods_forcite_compass2",
+   "page": 8,
+   "file": "txt_esi_p8_md_methods_forcite_compass2.png",
+   "caption": "ESI p.8: Forcite (Materials Studio) · COF P1 a=b=35.1154 c=7.0136 Å · 2×1×1 + 20 Å · 88 SO4/88 Zn/16 I−/16 I3−/1800 H2O · NVE 12 ns 298 K · COMPASS II",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    450.7,
+    535.3,
+    770.7
+   ],
+   "w": 1766,
+   "h": 1335,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x9md",
+   "kind": "text",
+   "label": "txt_esi_p9_md_ewald_cutoff_rdf_msd_comsol",
+   "page": 9,
+   "file": "txt_esi_p9_md_ewald_cutoff_rdf_msd_comsol.png",
+   "caption": "ESI p.9: Ewald · 15 Å · RDF(이온–'cyano' 기) · MSD → D · COMSOL 6.2 (D_Zn 2e-9 m²/s · σ LE 4.4 / QSSE 11 mS/cm · 1 mA/cm²)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    76.3,
+    535.3,
+    513.3
+   ],
+   "w": 1768,
+   "h": 1822,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x3homo",
+   "kind": "text",
+   "label": "txt_p3_homo_lumo_gap_0p0136_hartree",
+   "page": 3,
+   "file": "txt_p3_homo_lumo_gap_0p0136_hartree.png",
+   "caption": "본문 p.3 (인쇄 3397): N 자리 음전하 · HOMO 로 Zn2+ 배위 · Zn2+–PPTA 띠틈 0.0136 Hartree",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    49.2,
+    565.3,
+    216.0
+   ],
+   "w": 1079,
+   "h": 697,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x1abs",
+   "kind": "text",
+   "label": "txt_p1_abstract_barrier_0p66_vs_7p09_ev",
+   "page": 1,
+   "file": "txt_p1_abstract_barrier_0p66_vs_7p09_ev.png",
+   "caption": "본문 p.1 초록: '탈용매화 에너지 장벽 0.66 eV vs 7.09 eV (LE)' · 0.0018%/45 000 사이클",
+   "rotated_deg": 0,
+   "bbox": [
+    150.0,
+    320.4,
+    560.0,
+    402.6
+   ],
+   "w": 1622,
+   "h": 343,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x6be",
+   "kind": "text",
+   "label": "txt_p6_binding_so4_57p7_zn_hydrate_20p5",
+   "page": 6,
+   "file": "txt_p6_binding_so4_57p7_zn_hydrate_20p5.png",
+   "caption": "본문 p.6 (인쇄 3400): PPTA–SO4^2− ΔE −57.7 · PPTA–Zn(H2O)5^2+ −20.5 kJ/mol",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    455.6,
+    299.6,
+    598.6
+   ],
+   "w": 1077,
+   "h": 597,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x6lev",
+   "kind": "text",
+   "label": "txt_p6_le_desolvation_7p09_ev",
+   "page": 6,
+   "file": "txt_p6_le_desolvation_7p09_ev.png",
+   "caption": "본문 p.6: LE 탈수 단계 에너지 증가 · Zn(H2O)6^2+ → Zn2+ 7.09 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    599.1,
+    299.6,
+    718.2
+   ],
+   "w": 1078,
+   "h": 497,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x6tot",
+   "kind": "text",
+   "label": "txt_p6_total_minus0p66_single_ppta_h2o_binding_ea",
+   "page": 6,
+   "file": "txt_p6_total_minus0p66_single_ppta_h2o_binding_ea.png",
+   "caption": "본문 p.6: PPTA 영향 총 −0.66 eV · 단일 PPTA (그림 S18) · N/O 자리–물 −24.2/−24.7 kJ/mol · Ea 29.8 vs 60.9 kJ/mol",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    240.4,
+    565.3,
+    538.8
+   ],
+   "w": 1077,
+   "h": 1245,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x7md",
+   "kind": "text",
+   "label": "txt_p7_md_diffusion_coefficients_rdf",
+   "page": 7,
+   "file": "txt_p7_md_diffusion_coefficients_rdf.png",
+   "caption": "본문 p.7 (인쇄 3401): MSD D Zn2+ 1.19 · I3− 0.14 · I− 0.05 Å²/ps · RDF (그림 S24)",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    430.7,
+    565.3,
+    597.6
+   ],
+   "w": 1075,
+   "h": 696,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x7mdset",
+   "kind": "text",
+   "label": "txt_p7_md_model_two_cof_layers",
+   "page": 7,
+   "file": "txt_p7_md_model_two_cof_layers.png",
+   "caption": "본문 p.7: 두 층 TFB-TAPT 확산 모형 · 88 SO4 · 88 Zn · 16 I− · 16 I3− · 1800 H2O",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    622.0,
+    299.6,
+    717.1
+   ],
+   "w": 1077,
+   "h": 398,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x4xps",
+   "kind": "text",
+   "label": "txt_p4_xps_composition_ppta_only_c_n",
+   "page": 4,
+   "file": "txt_p4_xps_composition_ppta_only_c_n.png",
+   "caption": "본문 p.4 (인쇄 3398): C/N/O 79.55/11.69/8.76 % · 'PPTA 표면은 C·N 만' (그림 1h 와 표지 뒤바뀜 — 카드 §원문 문제)",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    467.6,
+    299.6,
+    574.7
+   ],
+   "w": 1079,
+   "h": 447,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x4tn",
+   "kind": "text",
+   "label": "txt_p4_transference_0p429_conductivity",
+   "page": 4,
+   "file": "txt_p4_transference_0p429_conductivity.png",
+   "caption": "본문 p.4: tZn2+ 0.429 (skin-QSSE) · 수분 95.8→90.3 % · σ 10.8→10.3 mS/cm (72 h, 20 °C, 90 % RH)",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    455.6,
+    565.3,
+    658.3
+   ],
+   "w": 1077,
+   "h": 846,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x5nuc",
+   "kind": "text",
+   "label": "txt_p5_ce_nucleation_18p7_vs_36p1_mv",
+   "page": 5,
+   "file": "txt_p5_ce_nucleation_18p7_vs_36p1_mv.png",
+   "caption": "본문 p.5 (인쇄 3399): CE 99.74 % (400 회 · 1 mA/cm²) · 핵생성 과전위 18.7 vs 36.1 mV",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    551.2,
+    299.6,
+    706.2
+   ],
+   "w": 1077,
+   "h": 647,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x8dec",
+   "kind": "text",
+   "label": "txt_p9_decay_0p0072_15000_cycles_5c",
+   "page": 9,
+   "file": "txt_p9_decay_0p0072_15000_cycles_5c.png",
+   "caption": "본문 p.9 (인쇄 3403): 0.5C 201.5 mAh/g · 5C CE 99.9 % · 0.0072 %/15 000 회",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    252.4,
+    299.6,
+    359.5
+   ],
+   "w": 1076,
+   "h": 447,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x9n1s",
+   "kind": "text",
+   "label": "txt_p9_n1s_401p7_n_i_species",
+   "page": 9,
+   "file": "txt_p9_n1s_401p7_n_i_species.png",
+   "caption": "본문 p.9: N 1s 401.7 eV = N–I 종 · C=N 398.7 eV (사이클 뒤 COF 쪽)",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    132.8,
+    565.3,
+    240.0
+   ],
+   "w": 1078,
+   "h": 447,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x9sd",
+   "kind": "text",
+   "label": "txt_p9_self_discharge_66p8_vs_85p0",
+   "page": 9,
+   "file": "txt_p9_self_discharge_66p8_vs_85p0.png",
+   "caption": "본문 p.9: 48 h 휴지 뒤 유지 LE 66.8 % vs skin-QSSE 85.0 %",
+   "rotated_deg": 0,
+   "bbox": [
+    295.6,
+    276.3,
+    565.3,
+    347.6
+   ],
+   "w": 1077,
+   "h": 298,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x29hc",
+   "kind": "text",
+   "label": "txt_esi_p29_h_cell_visual_shuttle_method",
+   "page": 29,
+   "file": "txt_esi_p29_h_cell_visual_shuttle_method.png",
+   "caption": "ESI p.29: H-cell 0.1 M ZnI2 + 0.2 g/L I2 ↔ 증류수 · I3− 흡수 ~288 · 350 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    400.0,
+    535.3,
+    525.0
+   ],
+   "w": 1767,
+   "h": 522,
+   "dpi": 300,
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  },
+  {
+   "key": "x9ir",
+   "kind": "text",
+   "label": "txt_p9_ftir_1642_1540_amide_post_cycling",
+   "page": 9,
+   "file": "txt_p9_ftir_1642_1540_amide_post_cycling.png",
+   "caption": "본문 p.9: 사용 뒤 skin-QSSE FT-IR 1642 · 1540 cm⁻¹ (C=O 신축 · N–H 굽힘+C–N 신축)",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    623.0,
+    299.6,
+    694.2
+   ],
+   "w": 1078,
+   "h": 298,
+   "dpi": 300,
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "manual_crop": "hand crop (search-anchored column clip + ink trim) · opened and checked 2026-12-21"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "Z4. Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "Z4. Sup) Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc-iodine batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "manual_note": "2026-12-21 Zn-4: tool tables tS1/tS2 were the ESI contents page (p.4) — replaced by hand crops of p.48–49 and p.50 · fig_S1 recut · 4 equation + 18 text hand crops added"
+}
