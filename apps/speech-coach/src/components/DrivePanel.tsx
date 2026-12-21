@@ -344,6 +344,7 @@ function Library({ app }: { app: AppApi }) {
           <li key={item.fileId}>
             <strong>
               {kindLabel[item.kind]} · {size(item.bytes)}
+              <span className="drive-filename">{item.filename}</span>
             </strong>
             <span className="muted small">
               {item.created ? new Date(item.created).toLocaleString("ko-KR") : ""} · {item.uploadId.slice(0, 6)}

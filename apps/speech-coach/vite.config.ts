@@ -15,7 +15,10 @@ function pagesAssetHeaders(): Plugin {
       const base = await readFile(new URL("./public/_headers", import.meta.url), "utf8");
       const rules = Object.keys(bundle)
         .filter((name) => /^assets\/[\w.-]+-[\w-]{8,}\.\w+$/.test(name))
-        .sort()
+        // Pages allows 100 rules including the global and two draft rules.
+        // Omitted assets retain the platform default cache policy.
+        .sort((a,b)=>Number(/\.(js|css)$/.test(b))-Number(/\.(js|css)$/.test(a)) || a.localeCompare(b,"en"))
+        .slice(0,Math.max(0,100-base.split("\n").filter(line=>line.startsWith("/")).length))
         .map((name) => `/${name}\n  Cache-Control: public, max-age=31536000, immutable\n`);
       // 로컬 Pages가 쓰는 도중의 빈 파일을 읽지 않도록 완성된 파일을 교체한다.
       const pending = join(dir, "_headers.tmp");

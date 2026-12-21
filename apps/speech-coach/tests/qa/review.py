@@ -46,7 +46,7 @@ with sync_playwright() as w:
  p.wait_for_url('**/#tips/D-FILLER')
  p.reload()
  p.locator('#c-D-FILLER[open]').wait_for()
- assert '4회/분 이하' in p.locator('#c-D-FILLER').inner_text()
+ assert '분당 4회 이하' in p.locator('#c-D-FILLER').inner_text()
  print('tip link PASS')
  tap('홈');tap('목소리 듣기')
  assert not requests,requests

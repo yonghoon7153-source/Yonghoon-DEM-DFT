@@ -1,20 +1,52 @@
 import { SampleReport } from "../components/FirstSteps.tsx";
 import { VideoLibrary } from "../components/VisualReport.tsx";
 import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
-import { hasBridge } from "../lib/deployment.ts";
+import ReviewDialog from "../components/ReviewDialog.tsx";
+import type { SessionRecord } from "../lib/types.ts";
+import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 import RecordingPlayer from "../components/RecordingPlayer.tsx";
 import { cancelSources } from "../lib/drive.ts";
-import { deleteVideo } from "../lib/videoStore.ts";
+import { deleteVideo, getClips } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
   const { data, go, today, update } = app;
   const [fileMsg, setFileMsg] = useState<{id:string; text:string}|null>(null);
   const [sendMsg, setSendMsg] = useState<string | null>(null);
+  const [pending,setPending]=useState<{rec:SessionRecord;target:string;files:Blob[]}>();
+  const [busy,setBusy]=useState(false);
+  const sending=useRef(false);
+  async function prepare(rec:SessionRecord){
+    if(busy || pending)return;
+    setBusy(true);
+    setFileMsg(null);
+    try{
+      const target=bridgeBase(data.settings.bridgeUrl) || location.origin;
+      const files=rec.video ? await getClips(rec.video.key) : [];
+      if(rec.video && (!files.length || files.reduce((sum,b)=>sum+b.size,0)!==rec.video.bytes))throw Error();
+      setPending({rec,target,files});
+    }catch{
+      setFileMsg({id:rec.id,text:"대상 주소 또는 원본 파일을 확인할 수 없어 보내지 않았어요."});
+    }finally{setBusy(false)}
+  }
+  async function confirmSend(){
+    if(!pending || sending.current)return;
+    const {rec,target,files}=pending;
+    sending.current=true;
+    setPending(undefined);
+    setBusy(true);
+    try{
+      const at=await sendForFeedback(target,rec,files);
+      update(d=>({...d,sessions:d.sessions.map(x=>x.id===rec.id?{...x,videoSentAt:at}:x)}));
+      setFileMsg({id:rec.id,text:"PC 리뷰 서버로 보냈어요."});
+    }catch{
+      setFileMsg({id:rec.id,text:"전송을 완료하지 못했어요. 다시 보내기 전에 서버에서 일부 자료가 도착했는지 확인하세요."});
+    }finally{sending.current=false;setBusy(false)}
+  }
   const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
   const days = useMemo(() => practiceDays(data.sessions,data.manualLog), [data.sessions,data.manualLog]);
   const [showAll, setShowAll]=useState(false);
@@ -117,12 +149,25 @@ export default function History({ app }: { app: AppApi }) {
         </section>
       )}
 
+      {pending && <ReviewDialog title={pending.files.length?"원본 파일을 보낼까요?":"연습 내용을 보낼까요?"} cancel={()=>setPending(undefined)}>
+        <p>다음날 피드백을 위해 이 PC 리뷰 서버로 전송해요.</p>
+        <strong className="target-url">{pending.target}</strong>
+        <p>받아쓰기, 지표, 피드백 항목, 질문·답변, 연습 날짜와 발표 유형을 보내요.</p>
+        {pending.files.length>0 && <section>
+          <h3>원본 {pending.files.length}개 · {pending.rec.video!.bytes.toLocaleString("ko-KR")}바이트</h3>
+          <p>{pending.files.every(f=>f.type.startsWith("audio/"))
+            ? "녹음 파일이라 얼굴 영상은 없고 목소리가 포함될 수 있어요."
+            : "얼굴·주변 모습과 본인 또는 다른 사람의 목소리가 포함될 수 있어요."}</p>
+          <p>서버로 보낸 사본은 이 기기에서 삭제해도 남을 수 있어요.</p>
+        </section>}
+        <button className="btn danger" onClick={confirmSend}>{pending.files.length?"원본 포함 전송":"연습 내용 전송"}</button>
+      </ReviewDialog>}
       <details className="card history-panel">
         <summary>다음날 피드백 · 파일 관리</summary>
       <section className="card">
         <h2>다음날 피드백</h2>
         <p className="muted small">{canSend
-          ? "‘피드백 받기’를 누르면 받아쓰기·지표·질문답과 영상이 연결된 PC 리뷰 서버로 전송돼요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
+          ? "‘피드백 받기’에서 전송할 내용과 서버를 먼저 확인하세요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
           : "녹화는 이 기기에 저장돼요. 다음날 피드백은 설정에서 PC 리뷰 서버를 연결하면 요청할 수 있어요."}</p>
 
         <ul className="list">
@@ -145,14 +190,8 @@ export default function History({ app }: { app: AppApi }) {
                 {canSend && !r.videoSentAt && (
                   <button
                     className="btn small"
-                    onClick={() =>
-                      void sendForFeedback(data.settings.bridgeUrl, r, true)
-                        .then((at) => {
-                          update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, videoSentAt: at } : x)) }));
-                          setFileMsg({id:r.id,text:"보냈어요. 오늘 밤 준비 때 피드백이 만들어져요."});
-                        })
-                        .catch(() => setFileMsg({id:r.id,text:"PC 리뷰 서버에 연결되지 않았어요. 설정의 심층 리뷰에서 주소를 확인하세요."}))
-                    }
+                    disabled={busy}
+                    onClick={()=>void prepare(r)}
                   >
                     피드백 받기
                   </button>

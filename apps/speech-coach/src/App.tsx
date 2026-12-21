@@ -25,7 +25,8 @@ import { Notices } from "./components/FirstSteps.tsx";
 import { CRITIQUES } from "./data/kb.ts";
 
 function linkedRoute(): Route {
-  const [name,id] = location.hash.slice(1).split("/");
+  const [name,id,...extra] = location.hash.slice(1).split("/");
+  if(extra.length || (name!=="tips" && id!==undefined))return {name:"home"};
   if(name==="tips") return {name,focus:CRITIQUES.find(c=>c.id===id)?.id};
   if(name==="settings" || name==="history" || name==="live") return {name};
   return {name:"home"};
@@ -33,7 +34,7 @@ function linkedRoute(): Route {
 
 export type Route =
   | { name: "home" }
-  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }
+  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean; devices?: boolean }
   | { name: "report"; id: string; fresh?: boolean }
   | { name: "history" }
   | { name: "tips"; focus?: string }
@@ -84,7 +85,17 @@ export default function App() {
   const reduced = useReducedMotion(data.settings.reduceMotion);
 
   const [saveFailed, setSaveFailed] = useState(false);
-  useEffect(()=>{if(route.name!=="tips"||!route.focus)document.querySelector("main")?.focus({preventScroll:true})},[route]);
+  useEffect(()=>{
+    const name=route.name==="report"?"history":route.name;
+    const hash=route.name==="tips"&&route.focus?"tips/"+route.focus:name;
+    if(location.hash && location.hash!=="#"+hash)history.replaceState(null,"","#"+hash);
+    if(route.name==="tips" && route.focus)return;
+    const main=document.querySelector("main");
+    main?.scrollTo(0,0);
+    const heading=main?.querySelector("h1");
+    if(heading)heading.tabIndex=-1;
+    if(!document.querySelector("dialog[open]")) (heading??main)?.focus({preventScroll:true});
+  },[route]);
   useEffect(() => { setSaveFailed(!save(data)); }, [data]);
   useEffect(() => {
     // 모바일 자동재생 정책 — 첫 터치에서 오디오를 연다
@@ -136,7 +147,9 @@ export default function App() {
   const update = useCallback((fn: (d: AppData) => AppData) => setData((d) => fn(d)), []);
   const go = useCallback((r: Route) => {
     const hash = r.name==="tips" && r.focus ? "tips/"+r.focus : r.name==="report" ? "history" : r.name;
-    history.replaceState(null,"","#"+hash);
+    if(r.name==="live" && currentRoute.current.name!=="live" && location.hash!=="#live")
+      history.pushState(null,"","#live");
+    else history.replaceState(null,"","#"+hash);
     currentRoute.current = r;
     setPlaying(null);
     setRoute(r);
@@ -146,8 +159,8 @@ export default function App() {
 
   useEffect(()=>{
     const navigate=()=>{
-      if(currentRoute.current.name==="live"){
-        history.replaceState(null,"","#live");
+      if(currentRoute.current.name==="live" && history.state?.practiceGuard){
+        history.replaceState({practiceGuard:true},"","#live");
         return;
       }
       go(linkedRoute());
@@ -259,7 +272,7 @@ export default function App() {
         {offline && <p role="status" className="card">네트워크가 끊겼어요. 기기 없이 연습할 수 있어요. 연결 후 음성을 다시 눌러 주세요.</p>}
         {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
-        {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} />}
+        {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} devices={route.devices} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}
         {route.name === "history" && <History app={api} />}
         {route.name === "tips" && <Tips key={route.focus} focus={route.focus} />}

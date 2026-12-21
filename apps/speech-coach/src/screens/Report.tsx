@@ -75,11 +75,14 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   return joinLines(parts);
 }
 
+import { unavailable } from "../lib/coachingChoice.ts";
+
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
   const { data, update, go, today, reduced, events, playEvent, eventContext } = app;
   const idx = data.sessions.findIndex((x) => x.id === id);
   const rec = data.sessions[idx];
-  const s = data.settings;
+  const s = rec?.measurement?.localOnly
+    ? {...data.settings,voiceOn:false} : data.settings;
   const stage = stageFor(data.habit.affinity);
   const leveled = !!data.flags[`levelup:${id}`] && fresh;
   const [talking, setTalking] = useState(false);
@@ -101,7 +104,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
     update(d=>d.recentLines[d.recentLines.length-1]===utt.key ? d : {...d,recentLines:[...d.recentLines,utt.key].slice(-5)});
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fresh || !rec || v.pending || v.speaking || shownFor.current === id || !events.length) return;
+    if (!fresh || !rec || rec.measurement?.localOnly || v.pending || v.speaking || shownFor.current === id || !events.length) return;
     const { show } = pickEvents(events, eventContext("report", { newStageReached: leveled ? stage.level : null }));
     if (!show) return;
     const timer = window.setTimeout(() => {
@@ -184,6 +187,12 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           ))}
         </ul>
       </section>
+      {unavailable(rec).length>0 && <section className="card missing-metrics">
+        <h2>왜 미측정인가요?</h2>
+        {unavailable(rec).map(reason=><p key={reason}>{reason}</p>)}
+        <p>다음 연습 준비에서 카메라와 받아쓰기를 켜고 권한을 확인해 주세요. 설정의 녹화·권한에서 기본값도 바꿀 수 있어요.</p>
+        <button className="btn" onClick={()=>go({name:"live",reprise:{personaId:rec.personaId,talkId:rec.talkId,topic:rec.topic,difficulty:rec.difficulty},devices:true})}>다음 연습 측정 선택</button>
+      </section>}
       <Comparison current={rec} history={data.sessions.slice(0,idx)} />
 
           {Array.from(new Set((rec.timeline??[]).filter(x=>x.kind==="nudge"&&x.ref).map(x=>x.ref!))).map(id=>

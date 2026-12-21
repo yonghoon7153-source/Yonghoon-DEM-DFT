@@ -35,7 +35,7 @@ def save(x):
  for i,(t,l,d,*_) in enumerate(frames):
   open(f'{tag}{x}{i:02}.png','wb').write(base64.b64decode(d.split(',')[1]))
  json.dump([f[:2]+f[3:] for f in frames],open(tag+x+'.json','w'),ensure_ascii=False)
-p.add_init_script("""localStorage.setItem("rehearsal-lab/v1",JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:true,voiceOn:true,useStt:false,saveVideo:false}}))""")
+p.add_init_script("""localStorage.setItem("rehearsal-lab/v1",JSON.stringify({flags:{'measurement:v1':true},lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:true,voiceOn:true,useStt:false,saveVideo:false}}))""")
 print(p.goto('http://127.0.0.1:4173/').headers.get('x-rehearsal-build'))
 def record():
  p.evaluate('()=>{framesLog=[];recording=true;eventsLog=[]}')

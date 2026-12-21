@@ -1,3 +1,5 @@
+import ReviewDialog from "../components/ReviewDialog.tsx";
+import { missingNotice, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { reviewerCue, openingCue, type Opening } from "../lib/relationship.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (30초에 1번 이하 · 질문 카드 중엔 숨김).
@@ -24,9 +26,11 @@ import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/typ
 
 type Phase = "setup" | "starting" | "failed" | "live" | "saving" | "manualDone" | "paused";
 
-export default function Live({ app, missionId, reprise, script }: { app: AppApi; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }) {
+export default function Live({ app, missionId, reprise, script, devices }: { app: AppApi; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean; devices?:boolean }) {
   const { data, update, go, today, reduced } = app;
-  const s = data.settings;
+  const [choosing,setChoosing]=useState(!!devices);
+  const [localOnly,setLocalOnly]=useState(false);
+  const s = localOnly ? {...data.settings,voiceOn:false,sendFrames:false} : data.settings;
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
   const [phase, setPhase] = useState<Phase>("setup");
   const [opening, setOpening] = useState<Opening>();
@@ -94,7 +98,10 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
   const preparation = useVoiceLine(s);
 
   useEffect(()=>{
-    if(phase!=="setup") document.querySelector<HTMLElement>(".screen-live")?.focus({preventScroll:true});
+    if(phase!=="setup"){
+      const target=document.querySelector<HTMLElement>(".screen-live h1")??document.querySelector<HTMLElement>(".screen-live");
+      if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+    }
   },[phase]);
 
   const interrupt = (reason: string) => {
@@ -145,7 +152,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
   }, [question?.q.id, warnings.length]);
 
   // 시작·재시도·재연결 탭에서만 장치를 연다. 효과나 visibilitychange는 권한을 요청하지 않는다.
-  const start = (withoutDevices = false) => {
+  const start = (withoutDevices = false, options:Measurement={camera:cam,speech:stt},deviceOnly=!!data.flags["local-only:v1"]&&!options.camera&&!options.speech) => {
     if (phase === "starting" || sensor.current?.running || document.hidden) return;
     setPauseReason("");
     preparation.stop();
@@ -153,15 +160,20 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     try { localStorage.setItem("rehearsal-lab/own-kw", ownKw); } catch { /* 사설 모드 */ }
     setWarnings([]);
     // Freeze on an explicit start, including time-only mode. Keep it on pause/retry.
-    if (phase === "setup") setSessionOutfit(prepOutfit);
-    if(autoVoice && !withoutDevices) unlockAudio();
+    if (phase === "setup") {
+      setSessionOutfit(prepOutfit);
+      setLocalOnly(!withoutDevices && deviceOnly);
+      if(deviceOnly)setAutoVoice(false);
+    }
+    if(autoVoice && !withoutDevices && !deviceOnly) unlockAudio();
+    if(!history.state?.practiceGuard)history.pushState({practiceGuard:true},"","#live");
     setPhase("starting");
     setManual(withoutDevices);
     const id = ++attempt.current;
     const sn: Sensor = sensor.current ?? new Sensor({
       manual: withoutDevices,
-      useCamera: cam,
-      useStt: stt,
+      useCamera: options.camera,
+      useStt: options.speech,
       record: s.saveVideo,
       keywords,
       onTick: setSnap,
@@ -299,6 +311,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     const transcript = sn.transcript();
     const id = `s${Date.now().toString(36)}`;
     const rec: SessionRecord = {
+      measurement:{camera:cam,speech:stt,localOnly},
       id,
       startedAt: new Date(Date.now() - summary.durationSec * 1000).toISOString(),
       date: today,
@@ -359,6 +372,39 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
     go({ name: "report", id, fresh: true });
   };
 
+  const active=["live","paused","starting","saving"].includes(phase);
+  useLayoutEffect(()=>{
+    if(!active){
+      if(history.state?.practiceGuard)history.replaceState(null,"","#live");
+      return;
+    }
+    const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};
+    const back=()=>{
+      if(!history.state?.practiceGuard) history.pushState({practiceGuard:true},"","#live");
+      if(phase==="saving")return;
+      if(phase==="starting" && sensor.current?.started){
+        interrupt("연습을 잠시 멈췄어요.");
+        return;
+      }
+      if(window.confirm(phase==="starting"?"장치 연결을 취소하고 나갈까요?":
+        "연습을 끝내고 결과를 확인할까요? 취소하면 현재 연습을 계속해요."))finish();
+    };
+    window.addEventListener("beforeunload",warn);
+    window.addEventListener("popstate",back);
+    return ()=>{
+      window.removeEventListener("beforeunload",warn);
+      window.removeEventListener("popstate",back);
+    };
+  });
+  function choose(camera:boolean,speech:boolean){
+    setChoosing(false);
+    setCam(camera);
+    setStt(speech);
+    update(d=>({...d,settings:{...d.settings,useCamera:camera,useStt:speech},
+      flags:{...d.flags,"measurement:v1":true,"local-only:v1":!camera&&!speech}}));
+    start(false,{camera,speech},!camera&&!speech);
+  }
+  const measuredBefore=data.flags["measurement:v1"]===true;
   if (phase === "setup")
     return (
       <>
@@ -438,7 +484,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
           </div>
           <p className="muted small">선택은 자유예요. {s.rememberPractice === false ? "지금은 다음 연습에 기억하지 않아요." : "연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요."}</p>
         </section>
-        {s.voiceOn && s.voiceVolume>0 && <section className="card">
+        {(!data.flags["local-only:v1"]||cam||stt) && s.voiceOn && s.voiceVolume>0 && <section className="card">
           <label className="switch"><input type="checkbox" checked={autoVoice} onChange={e=>setAutoVoice(e.target.checked)} aria-describedby="auto-explain"/>
             <span>이번 연습에서 코칭 자동으로 듣기</span></label>
           <p className="small muted" id="auto-explain">마이크로 연습하다 1.2초 이상 쉬면 안내가 있을 때만 측정과 녹화를 멈추고 읽어요. ‘이어서 하기’로 다시 시작하세요. 꺼 두면 자막만 나와요.</p>
@@ -461,7 +507,24 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
           <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="/terms/" target="_blank" rel="noopener">이용약관</a>
         </section>
         </div>
+        {choosing && <ReviewDialog title="어떻게 연습할까요?" cancel={()=>setChoosing(false)}>
+          <p>처음 한 번 선택하면 카메라와 받아쓰기 기본값으로 기억해요. 설정의 녹화·권한에서 바꿀 수 있어요.</p>
+          <p className="small">마이크를 사용해요. {s.saveVideo?"녹음·녹화는 기기에 저장돼요.":"녹음·녹화 파일은 저장하지 않아요."} 코치 목소리는 별도 선택이에요.</p>
+          <section>
+            <h3>시선·말속도·군말까지 확인</h3>
+            <p id="full-note">카메라는 기기에서 분석해요. MediaPipe 사용·성능 통계는 Google로, 받아쓰기 음성은 브라우저에 따라 Google·Apple 등으로 전송될 수 있어요. 권한을 허용해도 인식 상태에 따라 결과가 달라져요.</p>
+            <button className="btn primary" aria-describedby="full-note" onClick={()=>choose(true,true)}>전체 코칭으로 시작 · 외부 전송 동의</button>
+          </section>
+          <section>
+            <h3>소리 크기·멈춤·시간만 확인</h3>
+            <p id="local-note">카메라와 받아쓰기 없이 기기에서 측정해요. 이번 연습과 결과는 자막만 제공해요.</p>
+            <button className="btn" aria-describedby="local-note" onClick={()=>choose(false,false)}>기기 전용으로 시작</button>
+          </section>
+          {cam!==stt && <button className="btn" onClick={()=>choose(cam,stt)}>현재 선택으로 시작 · {cam?"카메라 통계":"받아쓰기 음성"} 전송 동의</button>}
+          <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
+        </ReviewDialog>}
         <section className="start-bar" aria-label="연습 시작">
+          <p className="small mode-note" id="mode-note">{missingNotice({camera:cam,speech:stt})}</p>
           <button type="button" className="preflight" onClick={() => {
             document.getElementById("device-choices")?.focus({preventScroll:true});
             document.querySelector(".device-notes")?.scrollIntoView({block:"center"});
@@ -470,7 +533,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
             <span aria-hidden="true">⌄</span><span className="visually-off">기기와 권한 확인</span>
           </button>
           <button className="btn ghost" aria-label="기기 없이 시간과 질문만 연습" onClick={() => start(true)}>기기 없이</button>
-        <button className="btn primary big sticky" onClick={() => start()}>
+        <button className="btn primary big sticky" aria-describedby="mode-note" onClick={() => measuredBefore ? start() : setChoosing(true)}>
           시작하기
         </button>
         </section>
@@ -554,6 +617,7 @@ export default function Live({ app, missionId, reprise, script }: { app: AppApi;
           {!hasCamera && mascot}
         </div>
         <div className="live-info" ref={info} role="region" aria-label="연습 안내와 지표" tabIndex={0}>
+          {data.prepMemo?.trim() && <details className="live-memo"><summary>준비 메모</summary><p>{data.prepMemo}</p></details>}
           {nudge && !question && <p className="bubble nudge" role="status">{nudge.text}
             {s.voiceOn && s.voiceVolume>0 && <button className="btn" onClick={()=>listenTo(nudge)}>멈추고 듣기</button>}</p>}
           {question && (

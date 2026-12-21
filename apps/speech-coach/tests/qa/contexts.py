@@ -5,7 +5,7 @@ with sync_playwright() as w:
   p=b.new_page(viewport={'width':390,'height':800},is_mobile=True,has_touch=True,locale='ko-KR',reduced_motion='reduce')
   p.set_default_timeout(18000)
   p.on('pageerror',lambda e:print('ERROR',e))
-  p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:false,voiceOn:false,useStt:true,saveVideo:false}}));
+  p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({flags:{'measurement:v1':true},lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:false,voiceOn:false,useStt:true,saveVideo:false}}));
   const clock=performance.now.bind(performance);window.offset=0;performance.now=()=>clock()+offset;
   AnalyserNode.prototype.getFloatTimeDomainData=a=>a.fill(.12)
   window.SpeechRecognition=class {start(){window.mock=this} stop(){}};

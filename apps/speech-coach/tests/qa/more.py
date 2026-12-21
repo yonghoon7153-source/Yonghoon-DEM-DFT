@@ -3,7 +3,7 @@ with sync_playwright() as w:
  b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
  p=b.new_page(viewport={'width':390,'height':820},is_mobile=True,has_touch=True,reduced_motion='reduce')
  p.set_default_timeout(18000)
- p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{voiceOn:true,useStt:false,saveVideo:false}}))""")
+ p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({flags:{'measurement:v1':true},lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{voiceOn:true,useStt:false,saveVideo:false}}))""")
  print(p.goto('http://127.0.0.1:4173/').headers.get('x-rehearsal-build'))
  def tap(t):p.get_by_text(t,exact=True).first.tap()
  p.locator('.stage-talk button').first.wait_for();p.wait_for_timeout(700)

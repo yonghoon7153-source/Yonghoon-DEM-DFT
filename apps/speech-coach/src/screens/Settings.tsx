@@ -163,7 +163,11 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
     const apply=()=>{
       remember(destructive?null:{key,restore:x=>applyPref(x,before),high,
         detail:level==="low"?undefined:pref.label+"을 "+old+" 상태로 되돌려요. "+detail});
-      update(d=>applyPref(d,patch));
+      update(d=>{
+        const applied=applyPref(d,patch);
+        if(key!=="voiceOn")return applied;
+        return {...applied,flags:{...applied.flags,"voice-choice:v1":!!patch.voiceOn}};
+      });
       announce(destructive?"연습 기억 끔 · 도입 방식 삭제":text);
     };
     if(level==="low")apply();
@@ -239,11 +243,20 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       </div>
       {!searching&&<div className="pref-groups" role="group" aria-label="설정 분류">
         {GROUPS.map(([k,title])=><button type="button" key={k} data-group={k} aria-pressed={group===k} aria-controls="prefs"
-          onClick={()=>{groupBy(k);say("");onGroup?.(k);scroller.current?.scrollTo(0,0);}}>{title}</button>)}
+          onClick={()=>{
+            groupBy(k);say("");onGroup?.(k);
+            requestAnimationFrame(()=>{
+              const box=scroller.current, panel=box?.querySelector<HTMLElement>("#prefs");
+              if(!box || !panel)return;
+              const top=panel.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
+              box.scrollTop=box.clientHeight-top<175 ? Math.max(0,top-12) : 0;
+              panel.focus({preventScroll:true});
+            });
+          }}>{title}</button>)}
       </div>}
       {searching&&<p className="small search-report" role="status">{rows.length ? "찾은 설정을 아래에서 확인하세요." : "일치하는 설정이 없어요. ‘말투’나 ‘녹화’로 찾아보세요."}</p>}
     </div>
-    <div id="prefs" className="prefs" aria-label={searching?"찾은 설정":GROUPS.find(g=>g[0]===group)?.[1]} role="region">
+    <div id="prefs" tabIndex={-1} className="prefs" aria-label={searching?"찾은 설정":GROUPS.find(g=>g[0]===group)?.[1]} role="region">
       {sw("voiceOn",!s.voiceOn?"자막만 보여요. 켜면 인사와 코칭을 들을 수 있어요.":undefined)}
       {!visible("voiceOn")&&volume}
       {choose("reduceMotion",[["system","기기 설정"],["on","줄이기"],["off","움직이기"]])}
@@ -333,9 +346,9 @@ export default function Settings({app,initialGroup="sound",onGroup}:{app:AppApi;
       </>)}
       {visible("erase")&&<details key="wipe" className="pref-more pref-critical"><summary>기기 데이터 삭제</summary>
         {row("erase",<>
-          <p>이 기기의 기록·녹음·대본·설정과 대기 작업을 모두 지워요. Drive 사본은 남아요. 확인 후에는 되돌릴 수 없어요.</p>
+          <p>이 기기의 기록·녹음·대본·준비 메모·설정과 대기 작업을 모두 지워요. Drive 사본은 남아요. 확인 후에는 되돌릴 수 없어요.</p>
           {eraseError&&<p role="alert">{eraseError}</p>}
-          <button type="button" className="btn danger" onClick={()=>ask({title:"기기 데이터를 모두 지울까요?",detail:"기록·녹음·녹화·대본·설정과 대기 작업이 사라져요. Drive 사본은 남아요. 삭제 후에는 복구할 수 없어요.",action:"영구 삭제",high:true,apply:async()=>{
+          <button type="button" className="btn danger" onClick={()=>ask({title:"기기 데이터를 모두 지울까요?",detail:"기록·녹음·녹화·대본·준비 메모·설정과 대기 작업이 사라져요. Drive 사본은 남아요. 삭제 후에는 복구할 수 없어요.",action:"영구 삭제",high:true,apply:async()=>{
             forgetVoice();remember(null);
             const results=await Promise.all([resetDrive(),clearVideos()].map(task=>task.then(()=>true,()=>false)));
             let failed=results.includes(false);

@@ -5,7 +5,7 @@ with sync_playwright() as w:
  p.set_default_timeout(40000)
  p.on('pageerror',lambda e:print('ERROR',e))
  p.on('response',lambda r:print('tts',r.status) if '/api/tts' in r.url else None)
- p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:false,voiceOn:true,useStt:false,saveVideo:false}}));AnalyserNode.prototype.getFloatTimeDomainData=a=>a.fill(0)""")
+ p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({flags:{'measurement:v1':true},lastGreetDate:new Date().toLocaleDateString('sv-SE'),settings:{useCamera:false,voiceOn:true,useStt:false,saveVideo:false}}));AnalyserNode.prototype.getFloatTimeDomainData=a=>a.fill(0)""")
  print(p.goto('http://127.0.0.1:4173/').headers.get('x-rehearsal-build'))
  def tap(t):p.get_by_text(t,exact=True).first.tap()
  tap('연습')

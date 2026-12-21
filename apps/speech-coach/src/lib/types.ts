@@ -104,6 +104,7 @@ export interface ExpertReview {
 }
 
 export interface SessionRecord {
+  measurement?: import("./coachingChoice.ts").Measurement;
   id: string;
   startedAt: string; // ISO
   date: string; // YYYY-MM-DD (로컬)

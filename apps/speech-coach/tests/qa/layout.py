@@ -7,7 +7,7 @@ if True:
  p=b.new_page(viewport={'width':390,'height':800},is_mobile=True,has_touch=True,locale='ko-KR',reduced_motion='reduce')
  p.set_default_timeout(35000)
  p.on('pageerror',lambda e:print("ERROR",str(e)[:140]))
- p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({settings:{voiceOn:false,useStt:false,saveVideo:false}}))""")
+ p.add_init_script("""localStorage.setItem('rehearsal-lab/v1',JSON.stringify({flags:{'measurement:v1':true},settings:{voiceOn:false,useStt:false,saveVideo:false}}))""")
  p.goto('http://127.0.0.1:4173/')
  p.add_script_tag(path='node_modules/axe-core/axe.min.js')
  def tap(t):p.get_by_text(t,exact=True).first.tap()

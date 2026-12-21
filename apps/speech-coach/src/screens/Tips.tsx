@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import { AXIS_LABEL, CRITIQUES, TIPS, type Axis } from "../data/kb.ts";
 
+export function thresholdText(c:typeof CRITIQUES[number]){
+  if(c.id==="C-HOOK")return "첫 1분 안에 결론을 알려 주세요";
+  if(!c.threshold)return "";
+  const {goodMin:min,goodMax:max,unit}=c.threshold;
+  const [count,interval]=unit.split("/");
+  const per=interval==="분"?"분당 ":interval==="3분"?"3분당 ":"";
+  if(min==null && max===0)return "한 번도 하지 않기";
+  if(min==null)return per+max+count+" 이하";
+  if(max==null)return per+min+count+" 이상";
+  return per+min+count+" 이상 "+max+count+" 이하";
+}
+
 export default function Tips({ focus }: { focus?: string }) {
   const [axis, setAxis] = useState<Axis | null>(() => CRITIQUES.find(c=>c.id===focus)?.axis ?? null);
   const [filter, find] = useState("");
@@ -60,9 +72,7 @@ export default function Tips({ focus }: { focus?: string }) {
               {c.measures && <p className="muted small">앱이 실제로 재는 것: {c.measures}</p>}
               {c.threshold && (
                 <p className="muted small">
-                  권장 기준 · {c.id==="C-HOOK" ? "첫 1분 안에 결론을 알려 주세요" : c.threshold.goodMin == null ? `${c.threshold.goodMax}${c.threshold.unit} 이하` :
-                    c.threshold.goodMax == null ? `${c.threshold.goodMin}${c.threshold.unit} 이상` :
-                    `${c.threshold.goodMin}~${c.threshold.goodMax}${c.threshold.unit}`}
+                  권장 기준 · {thresholdText(c)}
                 </p>
               )}
 

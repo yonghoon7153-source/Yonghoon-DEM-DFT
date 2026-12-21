@@ -53,7 +53,7 @@ export default function Home({ app }: { app: AppApi }) {
   const firstGreet = useState(() => data.lastGreetDate !== today)[0];
   const v = useVoiceLine(s);
   useLayoutEffect(() => {
-    if (utt && firstGreet) v.playLines(utt.lines, stage.level); // 음성은 그날 첫 인사에만
+    if (utt && firstGreet && data.flags["voice-choice:v1"]) v.playLines(utt.lines, stage.level); // 음성은 그날 첫 인사에만
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!utt) return;
@@ -87,7 +87,7 @@ export default function Home({ app }: { app: AppApi }) {
       {!data.sessions.length && !data.manualLog?.length && <section className="intro">
         <h2>오늘의 연습</h2>
         <p>기기에서 말속도·군말·시선을 점검하고 질의응답을 연습해요.</p>
-        <p className="small">녹화는 직접 공유하기 전까지 이 기기에만 남아요. <a href="/privacy/" target="_blank" rel="noopener">외부 전송 안내</a></p>
+        <p className="small">녹화는 PC 리뷰 서버나 Google Drive로 직접 전송을 요청하기 전까지 이 기기에만 남아요. <a href="/privacy/" target="_blank" rel="noopener">외부 전송 안내</a></p>
       </section>}
       <section className="stage" aria-label="용순이">
         <div className="stage-stats">
@@ -149,7 +149,7 @@ export default function Home({ app }: { app: AppApi }) {
         <h2>용순이 목소리로 듣기</h2>
         <p className="small">켜면 이름·주제·연습 수치가 담길 수 있는 코칭 문장을 Typecast로 보내요. 설정에서 언제든 끌 수 있어요.</p>
         <div className="row"><button className="btn" onClick={()=>{showVoicePrompt(false);document.querySelector<HTMLButtonElement>(".stage-talk button")?.focus()}}>자막만 보기</button>
-        <button className="btn primary" onClick={()=>{unlockAudio();update(d=>({...d,settings:{...d.settings,voiceOn:true}}))}}>동의하고 켜기</button></div>
+        <button className="btn primary" onClick={()=>{unlockAudio();update(d=>({...d,flags:{...d.flags,"voice-choice:v1":true},settings:{...d.settings,voiceOn:true}}))}}>동의하고 켜기</button></div>
       </section>}
       <section className="plain weekly">
         <h2><LabIcon name="star" size={27} />이번 주</h2>
