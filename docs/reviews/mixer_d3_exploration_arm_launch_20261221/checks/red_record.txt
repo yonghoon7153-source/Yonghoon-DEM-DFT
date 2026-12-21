@@ -1,0 +1,58 @@
+# 시험 먼저 (빨간 기록) — 생성기 · 실행기 · 산출물 없음 상태 · 2026-12-21 08:01:33 UTC · HEAD d25228086
+# 명령: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 -B scripts/test_mixer_d3_r1b3_launch.py
+# 결과: 29 시험 중 통과 0 · 실패 26 · 오류 3 (전부 빨강) — 원인 = 생성기 파일 없음 · 산출물 폴더 없음
+ERROR: test_check_detects_drift
+ERROR: test_committed_block_is_paste_safe_and_public_safe
+ERROR: test_pins_equal_g3_and_g2
+FAIL: test_crash_is_technical_missing
+FAIL: test_happy_path
+FAIL: test_not_terminal
+FAIL: test_sbatch_failure_holds_without_retry
+FAIL: test_short_log_is_technical_missing
+FAIL: test_timeout_is_technical_missing
+FAIL: test_block_md5_broken
+FAIL: test_cpu_sum
+FAIL: test_deck_byte_changed
+FAIL: test_disk_floor
+FAIL: test_live_time_limits
+FAIL: test_output_folder_exists
+FAIL: test_pack_sha_mismatch
+FAIL: test_registration_commit_unset
+FAIL: test_registration_sha
+FAIL: test_runtime_identity
+FAIL: test_same_name_job
+FAIL: test_scheduler_env_present
+FAIL: test_unpack_refuses_foreign_root
+FAIL: test_check_committed_outputs
+FAIL: test_no_resume
+FAIL: test_np_mismatch
+FAIL: test_other_directives
+FAIL: test_runner_ok
+FAIL: test_time_not_72h
+FAIL: test_wall_seconds
+# 원인 줄 (중복 제거):
+     25 raise AssertionError('generator failed: ' + r.stdout + r.stderr)
+     25 AssertionError: generator failed: /usr/local/bin/python3: can't open file '<scratch>/wt_d3_launch/scripts/make_mixer_d3_r1b3_launch.py': [Errno 2] No such file 
+      1 FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/wt_d3_launch/docs/reviews/mixer_d3_exploration_arm_launch_20261221/d3_r1b3_block.txt'
+      1 FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/wt_d3_launch/docs/reviews/mixer_d3_exploration_arm_launch_20261221/d3_r1b3.py'
+      1 FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/outputs/d3_r1b3.py'
+      1 AssertionError: 2 != 0 : /usr/local/bin/python3: can't open file '<scratch>/wt_d3_launch/scripts/make_mixer_d3_r1b3_launch.py': [Errno 2] No such file or direct
+Ran 29 tests in 0.405s
+
+FAILED (failures=26, errors=3)
+
+# 중간 빨강 (구현 중 · 시험 먼저 기록 아님 · 숨기지 않고 적음)
+# 08:0x UTC — 생성기 · 실행기 첫 판에서 29 중 17 실패: 러너 검사가 러너 주석 줄 ("_jobstart 가 확인") 의 낱말을
+#   명령으로 셈 (hits = ['가', case]) → 검사 정규식을 명령 한 줄 전체 (python3 -I -B "$HOME/d3_r1b3.py" _jobstart <case> "$1" "$2") 로 고정 → 29/29.
+# 짐 파일 이름 .tar.gz → .tar (압축 판 차이로 sha 가 흔들리지 않게 · 시험 파일 이름 두 곳만 고침).
+
+# 시험 하나 더 (시험 먼저 · 08:1x UTC)
+# test_root_override_refused — 잡은 제한된 환경 (D3_ 변수 없음) 에서 HOME 으로 자리를 찾으므로 다른 자리 (D3_ROOT) 는 처음부터 거부해야 한다.
+# 고치기 전: FAIL — D3_ROOT=<tmp>/home/elsewhere 에서 UNPACK OK + CHECK PASS 가 나옴 (그대로 start 하면 잡 안 자리 불일치로 잡 시작 검사에서 멈춤).
+# 고친 뒤: root_dir() 가 D3_ROOT 를 거부 (자리 = ~/mixer_d3_r1b3 고정) → 30/30.
+
+
+# 시험 하나 더 (시험 먼저 · 08:1x UTC)
+# test_libraries_not_found — 잡과 같은 제한 환경 (LD_LIBRARY_PATH 없음) 에서 ldd 가 'not found' 를 내면 제출하지 않는다 (start 는 한 번뿐).
+# 고치기 전: FAIL — 관문에 libs 가 없어 CHECK 가 그대로 통과.
+# 고친 뒤: libs 관문 (ldd · 제한 환경) 더함 → 31/31.
