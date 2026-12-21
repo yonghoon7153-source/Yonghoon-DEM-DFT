@@ -17,6 +17,7 @@ from re_desk.config import (
     GEO_MAIN_PATH,
     LATEST_DIR,
     OFFICIAL_PARTIAL_2026_12_CODES,
+    OFFICIAL_REGION_META,
     OFFICIAL_REGION_SIDO_ZONE,
     OFFICIAL_REGULATED_2026_12_CODES,
     POLICY_RULES,
@@ -147,17 +148,21 @@ def active_release_dir() -> Path:
     pinned = _PINNED_RELEASE_DIR.get()
     if pinned is not None:
         return pinned
-    ptr = _load_json(DATA_DIR / "current_release.json", None)
-    if isinstance(ptr, dict):
-        rel = ptr.get("release_dir")
-        if isinstance(rel, str) and rel:
-            cand = (DATA_DIR / rel).resolve()
-            try:
-                cand.relative_to(RELEASES_DIR.resolve())
-                if cand.is_dir() and not (cand / ".uncommitted").exists():
-                    return cand
-            except ValueError:
-                pass
+    ptr_path = DATA_DIR / "current_release.json"
+    if ptr_path.exists():
+        ptr = _load_json(ptr_path, None)
+        if isinstance(ptr, dict):
+            rel = ptr.get("release_dir")
+            if isinstance(rel, str) and rel:
+                cand = (DATA_DIR / rel).resolve()
+                try:
+                    cand.relative_to(RELEASES_DIR.resolve())
+                    if cand.is_dir() and not (cand / ".uncommitted").exists():
+                        return cand
+                except ValueError:
+                    pass
+        # R2-P1-04 (R7): current_release.json이 존재하지만 읽기 장애·손상 시 승격 중일 수 있는 LATEST_DIR로 폴백 금지(fail-closed)!
+        return DATA_DIR / ".unreadable_pointer"
     if (DATA_DIR / ".release_promoting").exists():
         return DATA_DIR / ".no_active_release_promoting"
     return LATEST_DIR
@@ -309,7 +314,9 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return False, f"regions_search_entry_duplicate:{sk[1]}"
         seen_search_keys.add(sk)
 
-    _BAD_REG_LTV_RE = re.compile(r"LTV\s*(?:50|60|70|80|90)\s*%")
+    _CANONICAL_REG_TXT = "투기과열·조정대상지역 (2026-12 유지 · 무주택 LTV 40% / 생애최초 70%)"
+    _CANONICAL_PARTIAL_TXT = "일부 규제지역 — 화성시 동탄구만 투기과열·조정대상지역 지정 (동탄 외 지역 비규제 · 상세 주소 확인 필요)"
+    _CANONICAL_NON_REG_TXT = "비규제지역 (수도권 스트레스 DSR 3.0%p · 무주택 LTV 70%)"
 
     def _check_reg_consistency(kb: str, obj: dict[str, Any], scope: str) -> str | None:
         exp_reg = (
@@ -322,20 +329,24 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return f"{scope}_reg_status_policy_mismatch:{kb}:{reg_status!r}!=expected:{exp_reg}"
         spec = obj.get("speculative_zone")
         adj = obj.get("adjusted_zone")
-        reg_txt = str(obj.get("regulation") or "")
+        reg_txt = str(obj.get("regulation") or "").strip()
+        toheo = str(obj.get("toheoje_note") or "").strip()
         if reg_status == "regulated":
             if spec is not True or adj is not True or "투기과열" not in reg_txt or "비규제" in reg_txt:
                 return f"{scope}_reg_flag_label_mismatch:{kb}:regulated"
-            # R2-P0-04 (R5): 규제지역 문구에 LTV가 표기된 경우 일반 무주택 LTV 40% 정확 표기 필수 (70% 등 오기 차단!)
-            if "LTV" in reg_txt:
-                if "무주택 LTV 40%" not in reg_txt or _BAD_REG_LTV_RE.search(reg_txt):
+            # R2-P0-04 (R7): 규제지역 공식 문구 완전 일치(생애최초 70%→40%·무주택 40%→70% 등 모든 수치 변조 원천 차단!)
+            if toheo:
+                if reg_txt != f"투기과열·조정대상지역 ({toheo})" or "LTV" in reg_txt or "%" in reg_txt:
+                    return f"{scope}_reg_ltv_text_mismatch:{kb}:{reg_txt!r}"
+            else:
+                if reg_txt != _CANONICAL_REG_TXT:
                     return f"{scope}_reg_ltv_text_mismatch:{kb}:{reg_txt!r}"
         elif reg_status == "partial":
-            if spec is not True or adj is not True or "일부" not in reg_txt:
-                return f"{scope}_reg_flag_label_mismatch:{kb}:partial"
+            if spec is not True or adj is not True or reg_txt != _CANONICAL_PARTIAL_TXT:
+                return f"{scope}_reg_flag_label_mismatch:{kb}:partial:{reg_txt!r}"
         else:
-            if spec is not False or adj is not False or "비규제" not in reg_txt or "LTV 40%" in reg_txt or "LTV 70%" not in reg_txt:
-                return f"{scope}_reg_flag_label_mismatch:{kb}:non_regulated"
+            if spec is not False or adj is not False or reg_txt != _CANONICAL_NON_REG_TXT:
+                return f"{scope}_reg_flag_label_mismatch:{kb}:non_regulated:{reg_txt!r}"
         return None
 
     idx_by_code: dict[str, dict[str, Any]] = {}
@@ -359,12 +370,12 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return False, f"index_invalid_complex_prices:{kb}"
         if it.get("reg_status") not in ("regulated", "partial", "non_regulated"):
             return False, f"index_invalid_reg_status:{kb}:{it.get('reg_status')!r}"
-        # R2-P0-04 (R6): KB 지역코드별 독립 공식 시·도 및 권역 대조 (서울×경기 상호 교환 1,050쌍 전수 차단!)
-        exp_sz = OFFICIAL_REGION_SIDO_ZONE.get(kb)
-        if exp_sz is None:
+        # R2-P0-04 (R7): KB 지역코드별 독립 공식 지역명·시·도·권역 3중 완전 대조 (지역명·시도·권역 상호 교환 전건 차단!)
+        exp_meta = OFFICIAL_REGION_META.get(kb)
+        if exp_meta is None:
             return False, f"index_unknown_official_kb_code:{kb}"
-        if (it.get("sido"), it.get("zone")) != exp_sz:
-            return False, f"index_sido_zone_policy_mismatch:{kb}:got={(it.get('sido'), it.get('zone'))!r}!=expected:{exp_sz!r}"
+        if (it.get("name"), it.get("sido"), it.get("zone")) != exp_meta:
+            return False, f"index_sido_zone_policy_mismatch:{kb}:got={(it.get('name'), it.get('sido'), it.get('zone'))!r}!=expected:{exp_meta!r}"
         reg_err = _check_reg_consistency(kb, it, "index")
         if reg_err:
             return False, reg_err
@@ -544,10 +555,12 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 return False, f"snapshot_invalid_gg_gainer:{ekb}"
             if list_key == "top_pullback" and entry.get("dd_2y_pct") is None:
                 return False, f"snapshot_invalid_pullback:{ekb}"
-            # R2-P0-04 (R6): 순위표 내 복사된 모든 공통 필드(regulation·규제 플래그 포함)와 regions_index 100% 일치 검증!
+            # R2-P0-04 & R7-P1-01 (R7): 순위표 필수 14개 필드 존재·자료형·값 필수 검증 + 복사된 전체 필드 완전 일치!
             for skey in ("sido", "name", "zone", "reg_status", "speculative_zone", "adjusted_zone", "regulation", "toheoje_note", "sale_eok", "jeonse_eok", "jeonse_ratio", "wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
-                if skey in entry and entry.get(skey) != idx_ref.get(skey):
+                if skey not in entry or entry.get(skey) != idx_ref.get(skey):
                     return False, f"snapshot_vs_index_mismatch:{list_key}:{ekb}:{skey}:{entry.get(skey)!r}!={idx_ref.get(skey)!r}"
+            if not _is_pos_finite(entry.get("sale_eok")) or not _is_pos_finite(entry.get("jeonse_eok")):
+                return False, f"snapshot_list_invalid_price:{list_key}:{ekb}"
             for skey, sval in entry.items():
                 if skey in idx_ref and sval != idx_ref.get(skey):
                     return False, f"snapshot_vs_index_field_mismatch:{list_key}:{ekb}:{skey}:{sval!r}!={idx_ref.get(skey)!r}"
@@ -699,8 +712,34 @@ def _empty_snapshot() -> dict[str, Any]:
     }
 
 
+def is_snapshot_serving_valid(rel_dir: Path, data: dict[str, Any]) -> bool:
+    """R2-P0-04 (R7): 승격 후 활성 snapshot.json 변조(LTV 0.70 등) 시 손상된 금융 데이터의 런타임 공개 차단."""
+    snap_path = rel_dir / "snapshot.json"
+    man_path = rel_dir / "release.json"
+    if man_path.is_file():
+        man = _load_json(man_path, None)
+        if not isinstance(man, dict):
+            return False
+        checksums = man.get("checksums")
+        if isinstance(checksums, dict) and isinstance(checksums.get("snapshot.json"), str):
+            try:
+                if _sha256_file(snap_path) != checksums["snapshot.json"]:
+                    return False
+            except OSError:
+                return False
+    rates = data.get("rates")
+    if isinstance(rates, dict):
+        if "policy_rules" in rates and rates.get("policy_rules") != POLICY_RULES:
+            return False
+        bonds = rates.get("bonds")
+        if isinstance(bonds, dict) and rates.get("kr5y") is not None and isinstance(bonds.get("kr5y"), dict) and bonds["kr5y"].get("value") is not None:
+            if not _is_pos_finite(rates.get("kr5y")) or abs(float(rates["kr5y"]) - float(bonds["kr5y"]["value"])) > 1e-4:
+                return False
+    return True
+
+
 def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
-    """R2-P1-06 (R3): 빈 객체({})나 불완전 메타데이터에서도 기본 스키마 보강 후 미준비 시 503 안전 반환(HTTP 500 0건)."""
+    """R2-P1-06 & R2-P0-04 (R7): 빈 객체({})·불완전 메타데이터·변조 스냅샷 시 미준비(503) 안전 반환(HTTP 500 0건)."""
     d = rel_dir or active_release_dir()
     data = _load_json(d / "snapshot.json", None)
     base = _empty_snapshot()
@@ -708,6 +747,8 @@ def load_snapshot(rel_dir: Path | None = None) -> dict[str, Any]:
         return base
     meta = data.get("meta")
     if not isinstance(meta, dict) or type(meta.get("run_id")) is not int or meta.get("run_id", 0) <= 0:
+        return base
+    if not is_snapshot_serving_valid(d, data):
         return base
     merged = {
         **base,
@@ -787,13 +828,16 @@ def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
     raw_base = _load_json(d / "briefing.json", None)
     base_b = raw_base if isinstance(raw_base, dict) else {}
     base_dt = str(base_b.get("as_of_date") or "").strip()
+    # R2-P1-04 (R7): 활성 기준일을 읽지 못하거나 유효하지 않으면 fail-closed (미확정 미래 날짜 노출 0건!)
+    if not is_valid_calendar_date(base_dt):
+        return items
 
     for day_dir in sorted(COMICS_DIR.iterdir(), reverse=True):
         if not day_dir.is_dir() or not is_valid_calendar_date(day_dir.name):
             continue
         dt = day_dir.name
         # R2-P1-04 (R6): 활성/고정 릴리스 기준일보다 미래(다음 날짜 미확정 승격 중·실패 잔존) 디렉터리 노출 원천 차단!
-        if base_dt and dt > base_dt:
+        if dt > base_dt:
             continue
         sheet_name = None
         for cand in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
@@ -845,8 +889,8 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
         matched = next((a for a in archive if a["date"] == target_date), None)
         day_brief_path = COMICS_DIR / target_date / f"briefing_{target_date}.json"
         base_dt = str(base.get("as_of_date") or "").strip()
-        # R2-P1-04 (R6): 활성/고정 릴리스 기준일(base_dt) 이후의 다음 날짜 미확정 브리핑 노출 원천 차단!
-        if base_dt and target_date > base_dt:
+        # R2-P1-04 (R7): 활성 기준일을 확인하지 못하거나 기준일 이후 날짜인 경우 무조건 fail-closed (HTTP 404)!
+        if not is_valid_calendar_date(base_dt) or target_date > base_dt:
             return None
 
         def _comic_dates_match(obj: dict[str, Any], want: str) -> bool:

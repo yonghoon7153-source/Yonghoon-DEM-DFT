@@ -1527,3 +1527,297 @@ def test_r6_p1_4_node_static_shard_cache_eviction_and_first_retry_recovery():
     assert res["fetches"] == 2
     assert res["recoveredKb"] == "1135000000" and res["recoveredName"] == "노원구"
     assert res["shardAfterOk"] is True
+
+
+def test_r7_p0_name_swap_canonical_reg_and_runtime_tampered_snapshot_503(tmp_path, monkeypatch):
+    """R2-P0-04 (R7): 동일 권역 내 지역명 교환·생애최초/화성시 LTV 문구 변조 차단 + 활성 스냅샷 변조 시 503 차단."""
+    from re_desk.db import atomic_write_json, detail_bucket
+    import webapp.app as app_mod
+
+    rc = app_mod.RC
+    src_dir = rc.active_release_dir()
+
+    def _clone(name: str) -> Path:
+        dst = tmp_path / name
+        shutil.copytree(src_dir, dst)
+        return dst
+
+    # 1) 동일 권역(경기 남부) 내 규제(기흥구 4146300000) <-> 비규제(처인구 4146100000) 지역명 교환 → 차단!
+    rel1 = _clone("name_swap")
+    idx1 = json.loads((rel1 / "regions_index.json").read_text(encoding="utf-8"))
+    for it in idx1["items"]:
+        if it["kb_code"] == "4146100000":
+            it["name"] = "용인시 기흥구"
+        elif it["kb_code"] == "4146300000":
+            it["name"] = "용인시 처인구"
+    atomic_write_json(rel1 / "regions_index.json", idx1)
+    for kb, nm in (("4146100000", "용인시 기흥구"), ("4146300000", "용인시 처인구")):
+        bk = detail_bucket(kb)
+        sh = json.loads((rel1 / "details" / f"{bk}.json").read_text(encoding="utf-8"))
+        sh[kb]["name"] = nm
+        atomic_write_json(rel1 / "details" / f"{bk}.json", sh)
+    ok, reason = rc.verify_release_logical_integrity(rel1, check_pointer=False)
+    assert not ok and "index_sido_zone_policy_mismatch" in reason
+
+    # 2) 규제지역 생애최초 70% -> 40% 변조 → 차단!
+    rel2 = _clone("first_ltv_40")
+    idx2 = json.loads((rel2 / "regions_index.json").read_text(encoding="utf-8"))
+    nw = next(x for x in idx2["items"] if x["kb_code"] == "1135000000")
+    nw["regulation"] = nw["regulation"].replace("생애최초 70%", "생애최초 40%")
+    atomic_write_json(rel2 / "regions_index.json", idx2)
+    bk_nw = detail_bucket("1135000000")
+    sh2 = json.loads((rel2 / "details" / f"{bk_nw}.json").read_text(encoding="utf-8"))
+    sh2["1135000000"]["regulation"] = nw["regulation"]
+    atomic_write_json(rel2 / "details" / f"{bk_nw}.json", sh2)
+    ok, reason = rc.verify_release_logical_integrity(rel2, check_pointer=False)
+    assert not ok and "reg_ltv_text_mismatch" in reason
+
+    # 3) 화성시(partial) 동탄구 70% / 동탄 외 40% 역전 문구 → 차단!
+    rel3 = _clone("hwaseong_flip")
+    idx3 = json.loads((rel3 / "regions_index.json").read_text(encoding="utf-8"))
+    hs = next(x for x in idx3["items"] if x["kb_code"] == "4159000000")
+    hs["regulation"] = "일부 규제지역 — 화성시 동탄구 LTV 70%, 동탄 외 LTV 40%"
+    atomic_write_json(rel3 / "regions_index.json", idx3)
+    bk_hs = detail_bucket("4159000000")
+    sh3 = json.loads((rel3 / "details" / f"{bk_hs}.json").read_text(encoding="utf-8"))
+    sh3["4159000000"]["regulation"] = hs["regulation"]
+    atomic_write_json(rel3 / "details" / f"{bk_hs}.json", sh3)
+    ok, reason = rc.verify_release_logical_integrity(rel3, check_pointer=False)
+    assert not ok and "reg_flag_label_mismatch" in reason
+
+    # 4) 승격 후 활성 snapshot.json의 ltv_regulated=0.70 변조 시 런타임 /re/, /api/re/snapshot.json, /api/re/release.json 모두 503!
+    rel4 = _clone("runtime_tamper")
+    s4 = json.loads((rel4 / "snapshot.json").read_text(encoding="utf-8"))
+    s4["rates"]["policy_rules"]["ltv_regulated"] = 0.70
+    atomic_write_json(rel4 / "snapshot.json", s4)
+    monkeypatch.setattr(rc, "active_release_dir", lambda: rel4)
+    client = app_mod.app.test_client()
+    assert client.get("/re/").status_code == 503
+    assert client.get("/api/re/snapshot.json").status_code == 503
+    assert client.get("/api/re/release.json").status_code == 503
+
+
+def test_r7_p1_1_fail_closed_on_active_briefing_or_pointer_read_error(tmp_path, monkeypatch):
+    """R2-P1-04 A (R7): 활성 briefing.json·current_release.json 읽기 PermissionError 시 미확정 날짜 전면 404/빈 목록(fail-closed)."""
+    import re_desk.db as rdb
+    import webapp.app as app_mod
+
+    rc = app_mod.RC
+    data_tmp = tmp_path / "re_data"
+    rel_tmp = data_tmp / "releases"
+    lat_tmp = data_tmp / "latest"
+    com_tmp = data_tmp / "comics"
+    rel_tmp.mkdir(parents=True)
+    (com_tmp / "2026-12-21").mkdir(parents=True)
+    (com_tmp / "2026-12-21" / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_tmp.mkdir(parents=True, exist_ok=True))
+    monkeypatch.setattr(rc, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rc, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rc, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rc, "COMICS_DIR", com_tmp)
+    monkeypatch.setattr(app_mod, "RE_COMICS_DIR", com_tmp)
+
+    def _mk(rid: int, dt: str):
+        tag = f"re_run_{rid:04d}_{dt.replace('-', '')}"
+        return {
+            "run_id": rid, "as_of_date": dt, "release_tag": tag,
+            "snapshot": {"meta": {"run_id": rid, "release_tag": tag, "as_of_date": dt}},
+            "regions_payload": {"run_id": rid, "release_tag": tag, "items": []},
+            "region_details": {},
+            "briefing": {"as_of_date": dt, "headline": f"HL_{dt}_{rid}", "stories": [], "comic": {"date": dt, "title": f"CT_{dt}_{rid}"}},
+            "validator": lambda _d: (True, "ok"),
+        }
+
+    rdb.promote_release(**_mk(1, "2026-12-21"))
+    # 미확정 다음 날짜 파일 미리 배치
+    d2 = com_tmp / "2026-12-22"
+    d2.mkdir(parents=True)
+    (d2 / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+    (d2 / "briefing_2026-12-22.json").write_text(json.dumps(_mk(2, "2026-12-22")["briefing"]), encoding="utf-8")
+
+    client = app_mod.app.test_client()
+    orig_read_text = Path.read_text
+
+    # 1) 활성 briefing.json 읽기 PermissionError → fail-closed 404 + 빈 archive!
+    def _deny_active_briefing(self, *a, **kw):
+        if self.name == "briefing.json":
+            raise PermissionError("locked briefing.json")
+        return orig_read_text(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "read_text", _deny_active_briefing)
+    assert client.get("/api/re/briefing/2026-12-22.json").status_code == 404
+    assert client.get("/re/comic/2026-12-22/").status_code == 404
+    assert client.get("/re/comics/2026-12-22/sheet.jpg").status_code == 404
+    assert rc.list_comic_archive() == []
+
+    # 2) current_release.json 읽기 PermissionError → LATEST_DIR 폴백 금지, fail-closed 404 + 빈 archive!
+    def _deny_ptr(self, *a, **kw):
+        if self.name == "current_release.json":
+            raise PermissionError("locked current_release.json")
+        return orig_read_text(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "read_text", _deny_ptr)
+    assert client.get("/api/re/briefing/2026-12-22.json").status_code == 404
+    assert client.get("/re/comic/2026-12-22/").status_code == 404
+    assert client.get("/re/comics/2026-12-22/sheet.jpg").status_code == 404
+    assert rc.list_comic_archive() == []
+
+
+def test_r7_p1_3_freeze_real_pre_snap_sheet_tamper_aborts(tmp_path, monkeypatch):
+    """R2-P1-03 (R7): 정적 빌드 최초 시트 스냅샷 직전 동일 mtime 시트 교체 시 확정 해시 대조로 실제 build_dist() SystemExit 차단."""
+    import os
+    import sys
+    sys.path.insert(0, str(ROOT / "webapp"))
+    import freeze as freeze_mod
+
+    # 실제 RE_COMICS_DIR를 tmp로 복제한 뒤 sheet.jpg 바이트만 교체(mtime 동일 유지!)
+    com_copy = tmp_path / "re_comics"
+    shutil.copytree(freeze_mod.RE_COMICS_DIR, com_copy)
+    dt = json.loads((ROOT / "data" / "re" / "latest" / "release.json").read_text(encoding="utf-8"))["as_of_date"]
+    sheet_p = com_copy / dt / "sheet.jpg"
+    orig_st = sheet_p.stat()
+    sheet_p.write_bytes(b"\xff\xd8\xff\xd9TAMPERED_SHEET_BYTES")
+    os.utime(sheet_p, (orig_st.st_atime, orig_st.st_mtime))
+
+    dist_tmp = tmp_path / "dist_out"
+    stage_tmp = tmp_path / "dist_stage"
+    monkeypatch.setattr(freeze_mod, "RE_COMICS_DIR", com_copy)
+    monkeypatch.setattr(freeze_mod, "DIST", dist_tmp)
+    monkeypatch.setattr(freeze_mod, "STAGING", stage_tmp)
+    monkeypatch.setattr(freeze_mod.RC, "COMICS_DIR", com_copy)
+    monkeypatch.setattr(freeze_mod.A, "RE_COMICS_DIR", com_copy)
+
+    try:
+        freeze_mod.build_dist()
+        assert False, "tampered sheet.jpg must abort build_dist with SystemExit"
+    except SystemExit as exc:
+        assert "해시" in str(exc)
+    assert not dist_tmp.exists()
+    assert not stage_tmp.exists()
+
+
+def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
+    """R2-P1-05 (R7): 동일 버킷 동시 요청(노원구·마포구) 지연 응답 재오염 차단 + 오류 후 HTTP cache:'no-store' 강제 복구."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+
+    js_probe = r"""
+    const fs = require("fs");
+    const path = require("path");
+    const ROOT = process.cwd();
+    const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+    const mParseRid = mapSrc.match(/function parseStrictRunId\([\s\S]*?\n  \}/)[0];
+    const mLoadIdx = mapSrc.match(/async function loadRegionsIndex\([\s\S]*?\n  \}/)[0];
+    const mLoadDet = mapSrc.match(/async function loadRegionDetail\([\s\S]*?\n  \}/)[0];
+    const state = {
+      releaseTag: "re_run_0010_20261221", runId: 10,
+      shardCache: {}, detailCache: {},
+      regionsList: [
+        { kb_code: "1135000000", detail_bucket: "01" },
+        { kb_code: "1144000000", detail_bucket: "01" },
+      ],
+      regionsByCode: {
+        "1135000000": { kb_code: "1135000000", detail_bucket: "01" },
+        "1144000000": { kb_code: "1144000000", detail_bucket: "01" },
+      },
+      regionsReady: true, regionsError: false,
+    };
+    const fakeDoc = { body: { getAttribute: (k) => (k === "data-static-build" ? "1" : "") } };
+    const fakeWin = { dispatchEvent: () => {}, CustomEvent: function(){} };
+
+    const poisonedShard = {
+      "1135000000": { kb_code: "4146100000", detail_bucket: "01", release_tag: "re_run_0010_20261221", run_id: 10, name: "용인시 처인구" },
+      "1144000000": { kb_code: "1144000000", detail_bucket: "01", release_tag: "re_run_0010_20261221", run_id: 10, name: "마포구" },
+    };
+    const cleanShard = {
+      "1135000000": { kb_code: "1135000000", detail_bucket: "01", release_tag: "re_run_0010_20261221", run_id: 10, name: "노원구" },
+      "1144000000": { kb_code: "1144000000", detail_bucket: "01", release_tag: "re_run_0010_20261221", run_id: 10, name: "마포구" },
+    };
+
+    let releaseMapo;
+    const mapoGate = new Promise((r) => { releaseMapo = r; });
+    const calls = [];
+    let callIdx = 0;
+    const fakeFetch = async (url, opts) => {
+      callIdx++;
+      calls.push({ url, cache: (opts && opts.cache) || "default" });
+      if (callIdx === 1) {
+        // 노원구 요청: 즉시 오염된 샤드 반환
+        return { ok: true, json: async () => JSON.parse(JSON.stringify(poisonedShard)) };
+      }
+      if (callIdx === 2) {
+        // 마포구 동시 요청: 노원구 실패 이후에 오염된 지연 샤드 반환!
+        await mapoGate;
+        return { ok: true, json: async () => JSON.parse(JSON.stringify(poisonedShard)) };
+      }
+      // 정상화 후 첫 재시도: 정상 샤드 반환
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(cleanShard)) };
+    };
+
+    const { loadRegionDetail } = new Function(
+      "state", "fetch", "document", "window", "md5Bucket16", "rebuildRegulationLayer", "repaintChoropleth",
+      mParseRid + "\n" + mLoadIdx + "\n" + mLoadDet + "\nreturn { loadRegionDetail };"
+    )(state, fakeFetch, fakeDoc, fakeWin, () => "01", () => {}, () => {});
+
+    (async () => {
+      const pNowon = loadRegionDetail("1135000000", null, false);
+      const pMapo = loadRegionDetail("1144000000", null, false);
+      let err1 = "";
+      try { await pNowon; } catch (e) { err1 = e.message; }
+      // 서버 정상화 시점에 마포구 지연 응답 해제!
+      releaseMapo();
+      const mapoRes = await pMapo;
+      const shardCachedAfterDelayedMapo = Object.prototype.hasOwnProperty.call(state.shardCache, "01");
+      // 노원구 첫 재시도: cache:'no-store' + _r= 로 즉시 복구!
+      const nowonRec = await loadRegionDetail("1135000000", null, false);
+      console.log(JSON.stringify({
+        err1,
+        mapoKb: mapoRes && mapoRes.kb_code,
+        shardCachedAfterDelayedMapo,
+        nowonKb: nowonRec && nowonRec.kb_code,
+        retryUrl: calls[2] && calls[2].url,
+        retryCache: calls[2] && calls[2].cache,
+        totalCalls: calls.length,
+      }));
+    })();
+    """
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout)
+    assert res["err1"] == "REGION_CODE_MISMATCH"
+    assert res["mapoKb"] == "1144000000"
+    assert res["shardCachedAfterDelayedMapo"] is False
+    assert res["nowonKb"] == "1135000000"
+    assert res["retryCache"] == "no-store" and "_r=" in res["retryUrl"]
+    assert res["totalCalls"] == 3
+
+
+def test_r7_p1_5_ranking_missing_required_fields_16_of_16_blocked(tmp_path):
+    """R7-P1-01 (R7): 순위표 16개 행에서 필수 필드(sale_eok·name·reg_status·regulation) 누락 시 64/64 전건 차단."""
+    import copy
+    from re_desk.db import atomic_write_json
+    from webapp.re_content import active_release_dir, verify_release_logical_integrity
+
+    src_dir = active_release_dir()
+    base_rel = tmp_path / "rank_req"
+    shutil.copytree(src_dir, base_rel)
+    orig_snap = json.loads((base_rel / "snapshot.json").read_text(encoding="utf-8"))
+
+    blocked = 0
+    total = 0
+    for list_key in ("top_gainers_seoul", "top_gainers_gg"):
+        for idx in range(len(orig_snap[list_key])):
+            for req_field in ("sale_eok", "name", "reg_status", "regulation"):
+                total += 1
+                mut = copy.deepcopy(orig_snap)
+                del mut[list_key][idx][req_field]
+                atomic_write_json(base_rel / "snapshot.json", mut)
+                ok, reason = verify_release_logical_integrity(base_rel, check_pointer=False)
+                if not ok and req_field in reason:
+                    blocked += 1
+    assert total == 64 and blocked == 64

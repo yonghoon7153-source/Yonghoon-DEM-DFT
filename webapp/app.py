@@ -1660,18 +1660,22 @@ def serve_re_comic_asset(filename: str):
     p = Path(filename)
     if len(p.parts) != 2 or not RC.is_valid_calendar_date(p.parts[0]) or p.parts[1] not in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
         abort(404)
-    # R2-P1-04 (R6): 활성 릴리스 기준일보다 미래(미확정 다음 날짜) 시트 노출 차단!
+    # R2-P1-04 (R7): 활성 릴리스 기준일을 확인하지 못하거나 미래(미확정 다음 날짜) 시트인 경우 fail-closed 404 차단!
     rel_dir = RC.active_release_dir()
-    base_b = RC._load_json(rel_dir / "briefing.json", {})
+    base_b = RC._load_json(rel_dir / "briefing.json", None)
     base_dt = str(base_b.get("as_of_date") or "").strip() if isinstance(base_b, dict) else ""
-    if base_dt and p.parts[0] > base_dt:
+    if not RC.is_valid_calendar_date(base_dt) or p.parts[0] > base_dt:
         abort(404)
     return send_from_directory(RE_COMICS_DIR, filename)
 
 
 @app.route("/api/re/snapshot.json")
 def api_re_snapshot():
-    return _re_json_response(RC.load_snapshot())
+    rel_dir = RC.active_release_dir()
+    snap = RC.load_snapshot(rel_dir=rel_dir)
+    if not (snap.get("meta") or {}).get("run_id"):
+        return _re_json_response({"error": "snapshot_unavailable_or_invalid"}, status=503)
+    return _re_json_response(snap)
 
 
 @app.route("/api/re/regions.json")
@@ -1718,8 +1722,14 @@ def api_re_briefing_by_date(date_str: str):
 
 @app.route("/api/re/release.json")
 def api_re_release():
-    """R2-P1-05: 공개 URL 3개 핵심 + 16개 상세 샤드의 실제 응답 바이트 SHA-256과 19/19 완전 일치하는 공개 매니페스트 반환."""
+    """R2-P1-05 & R2-P0-04 (R7): 매니페스트·논리 무결성 검증 통과 시에만 공개 19/19 SHA-256 매니페스트 발급(변조 시 503 차단!)."""
     rel_dir = RC.active_release_dir()
+    ok_m, _, _ = RC.verify_release_manifest(rel_dir, check_hashes=True)
+    if not ok_m:
+        return _re_json_response({}, status=503)
+    ok_l, _ = RC.verify_release_logical_integrity(rel_dir, check_pointer=False)
+    if not ok_l:
+        return _re_json_response({}, status=503)
     src_man = RC._load_json(rel_dir / "release.json", None)
     if not isinstance(src_man, dict):
         return _re_json_response({}, status=503)
