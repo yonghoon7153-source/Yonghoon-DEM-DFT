@@ -6404,9 +6404,13 @@ class TestR3B2RecordIdentity(unittest.TestCase):
                 self.assertNotEqual(fin["class"], drv.CLASS_FAIL, (fin["class"], fin.get("fail_reasons")))
         with self.subTest("Codex 'in step -1': phase step -1 is not a complete exception place (the repeat is not a FAIL)"):
             r1, fin = _b2_twice_exc(drv, "R7", [], ex=dict(kex, phase_step=-1), calls=_R7_R5)
-            self.assertEqual(r1["class"], drv.CLASS_TECH_ARM, r1["tech_reasons"][:4])
+            # v2.5 (R3RC4-P101) changed expectation: v2.4 classed attempt 1 TECH-arm (the repeat then fell to
+            # REPEAT_EVIDENCE_INCOMPLETE); a phase step the arm runner cannot write is now record damage = TECH-tool,
+            # so attempt 2 in the same pin is TECH_TOOL_RERUN_IN_SAME_PIN (still never a FAIL)
+            self.assertEqual(r1["class"], drv.CLASS_TECH_TOOL, r1["tech_reasons"][:4])
+            self.assertIn(_V25_PLACE + ":IN_STEP_FORM", r1["tech_reasons_tool"])
             self.assertEqual((fin["class"], bool(fin.get("deterministic_fail"))), (drv.CLASS_TECH_TOOL, False))
-            self.assertIn("REPEAT_EVIDENCE_INCOMPLETE", fin.get("tech_reasons_tool") or [])
+            self.assertIn("TECH_TOOL_RERUN_IN_SAME_PIN", fin.get("tech_reasons_tool") or [])
         controls = (
             ("Codex correct_site: a core key's leaf at core_return", {"core_mut": sep_nan, "records": [nf(leaf)]}),
             ("an r2-own key's leaf at r2_return after the core's record",
