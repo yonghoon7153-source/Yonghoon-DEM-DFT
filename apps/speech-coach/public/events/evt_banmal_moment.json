@@ -1,28 +1,70 @@
 {
   "id": "evt_banmal_moment",
   "formatVersion": 1,
-  "title": "늦게까지 남은 날",
-  "trigger": { "type": "streak", "params": { "days": 5 } },
-  "conditions": { "minStage": 4 },
-  "repeat": { "mode": "once" },
+  "title": "조금 더 편하게",
+  "trigger": {
+    "type": "streak",
+    "params": {
+      "days": 5
+    }
+  },
+  "conditions": {
+    "minStage": 4
+  },
+  "repeat": {
+    "mode": "once"
+  },
   "priority": 95,
-  "stage": { "mode": "scene", "scenes": ["evt_banmal_moment_0.webp", "evt_banmal_moment_1.webp"], "fx": "nightglow", "dim": 0.35 },
+  "stage": {
+    "mode": "overlay",
+    "fx": "nightglow",
+    "dim": 0.35
+  },
   "lines": [
-    { "speaker": "narration", "text": "밤 11시가 넘은 연구실. 마지막 연습이 끝나고 모니터 불빛만 남았다." },
-    { "speaker": "yongsuni", "emotion": "professor", "text": "수고하셨습니다. 마지막 장, 근거 순서가 깔끔했어요. 리뷰어 입장에서도 반박할 데가 별로 없었고요.", "scene": 0 },
-    { "speaker": "yongsuni", "emotion": "cheer", "text": "그러니까 제 평가로는… 꽤, 아주, 많이 잘했어요!", "voice": "[[tone happy 1.3]]그러니까 제 평가로는, 꽤, 아주, 많이 잘했어요![[/]]" },
-    { "speaker": "yongsuni", "emotion": "surprised", "text": "…방금 목소리 너무 들떴죠. 지금 거 빼고 다시 할게요. 크흠.", "voice": "[[tone toneup 0.9]]방금 목소리 너무 들떴죠.[[/]] [[pause 0.2]] [[tone tonedown 0.9]]지금 거 빼고 다시 할게요. 크흠.[[/]]" },
-    { "speaker": "yongsuni", "emotion": "professor", "text": "평가, 우수. 이상입니다.", "typing": "fast" },
-    { "speaker": "narration", "text": "용순이가 노트북을 덮다 말고 잠깐 멈춘다." },
-    { "speaker": "yongsuni", "emotion": "thinking", "text": "저기, {name} 님. 이렇게 늦게까지 같이 연습한 게 몇 번째인지 세다가 그만뒀어요.", "scene": 1 },
-    { "speaker": "yongsuni", "emotion": "encourage", "text": "그래서 말인데요. 이제 말 좀 편하게 해도 될까요? 코치가 먼저 이런 거 물어봐도 되는지는 모르겠지만요.", "typing": "slow" },
-    { "type": "choice", "prompt": "용순이가 대답을 기다린다.", "options": [
-      { "label": "편하게 해도 돼", "affinity": 3, "setFlag": "banmal_ok", "goto": "ok" },
-      { "label": "조금만 더 존댓말로", "affinity": 0, "setFlag": "banmal_later", "goto": "later" }
-    ] },
-    { "label": "ok", "speaker": "yongsuni", "emotion": "praise", "text": "…그럼. 오늘 수고했어, {name}." },
-    { "speaker": "yongsuni", "emotion": "cheer", "text": "아, 이거 생각보다 훨씬 어색하다. 그래도 좋네. 내일도 들려줘.", "goto": "end" },
-    { "label": "later", "speaker": "yongsuni", "emotion": "nod", "text": "네, 그럼 조금만 더요. 대신 다음엔 제가 먼저 물어볼 거예요." }
+    {
+      "speaker": "yongsuni",
+      "emotion": "affectionate",
+      "text": "여기까지 같이 연습하니까, 저도 조금 편해졌어요."
+    },
+    {
+      "speaker": "yongsuni",
+      "emotion": "shy",
+      "text": "저… 이제 말 좀 편하게 해도 될까요?",
+      "typing": "slow"
+    },
+    {
+      "type": "choice",
+      "prompt": "말투는 설정에서 언제든 바꿀 수 있어요.",
+      "options": [
+        {
+          "label": "편하게 해도 돼",
+          "setFlag": "banmal_ok",
+          "goto": "ok"
+        },
+        {
+          "label": "지금처럼 존댓말로",
+          "setFlag": "banmal_later",
+          "goto": "later"
+        }
+      ]
+    },
+    {
+      "label": "ok",
+      "speaker": "yongsuni",
+      "emotion": "affectionate",
+      "text": "응, 그럼 다음엔 첫 줄부터 같이 보자.",
+      "goto": "end"
+    },
+    {
+      "label": "later",
+      "speaker": "yongsuni",
+      "emotion": "nod",
+      "text": "네, 지금처럼 할게요.",
+      "goto": "end"
+    }
   ],
-  "rewards": { "affinity": 0, "unlock": ["lines:banmal"] }
+  "film": {
+    "cover": "ma26f52b43adf5e.webp",
+    "clip": "ma26f52b43adf5e.mp4"
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "id": "evt_pi_day",
+  "formatVersion": 1,
+  "title": "세 번 고친 첫 문장",
+  "trigger": {
+    "type": "season",
+    "params": {
+      "from": "03-14",
+      "to": "03-14"
+    }
+  },
+  "conditions": {
+    "point": "report"
+  },
+  "repeat": {
+    "mode": "cooldown",
+    "cooldownDays": 300
+  },
+  "priority": 100,
+  "stage": {
+    "mode": "overlay",
+    "dim": 0.35
+  },
+  "lines": [
+    {
+      "speaker": "yongsuni",
+      "emotion": "shy",
+      "text": "오늘은 제가 첫 문장을 준비했어요. 파이 데이잖아요. …제 생일이기도 하고요."
+    },
+    {
+      "type": "choice",
+      "prompt": "어떻게 답할까요?",
+      "options": [
+        {
+          "label": "생일 축하해요",
+          "goto": "thanks"
+        },
+        {
+          "label": "연습 결과부터 볼게요",
+          "goto": "end"
+        }
+      ]
+    },
+    {
+      "label": "thanks",
+      "speaker": "yongsuni",
+      "emotion": "affectionate",
+      "text": "고마워요. 저, 방금 그 첫 줄도 세 번 고쳤어요.",
+      "goto": "end"
+    }
+  ],
+  "film": {
+    "cover": "m971fe022553112.webp",
+    "clip": "m971fe022553112.mp4"
+  }
+}

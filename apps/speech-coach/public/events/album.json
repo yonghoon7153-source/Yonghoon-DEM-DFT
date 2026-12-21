@@ -1,0 +1,1482 @@
+[
+  {
+    "formatVersion": 1,
+    "id": "evt_maf1a6bcc0f2b8f",
+    "title": "첫 줄의 빈자리",
+    "keepsake": true,
+    "film": {
+      "cover": "maf1a6bcc0f2b8f.webp",
+      "clip": "maf1a6bcc0f2b8f.mp4"
+    },
+    "trigger": {
+      "type": "perf_milestone",
+      "params": {
+        "metric": "first_session",
+        "n": 1
+      }
+    },
+    "priority": 45,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "불이 하나씩 켜진다. 맨 앞줄에 가방 하나가 먼저 와 있다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "여기, 제 자리예요.",
+        "casual": "여기, 내 자리야."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "첫마디가 들리면 이렇게 고개를 끄덕일게요.",
+        "casual": "첫마디가 들리면 이렇게 고개를 끄덕일게."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "한 번 더 들어 줘",
+            "goto": "a"
+          },
+          {
+            "label": "오늘은 여기까지",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "그럼 첫 줄부터. 이번엔 제가 먼저 웃을게요.",
+        "casual": "그럼 첫 줄부터. 이번엔 내가 먼저 웃을게.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "빈 강당인데도 꽤 근사했어요.",
+        "casual": "빈 강당인데도 꽤 근사했어.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m50447ed6ff9889",
+    "title": "유리창 너머로",
+    "keepsake": true,
+    "film": {
+      "cover": "m50447ed6ff9889.webp",
+      "clip": "m50447ed6ff9889.mp4"
+    },
+    "trigger": {
+      "type": "season",
+      "params": {
+        "from": "03-01",
+        "to": "05-17"
+      }
+    },
+    "conditions": {
+      "minPractice": 2
+    },
+    "priority": 43,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "꽃잎 하나가 복도 유리창에 잠깐 붙었다 날아간다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "저거 봤어요?",
+        "casual": "저거 봤어?"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "잠깐 고개를 드니까, 창밖이 다 바뀌어 있네요.",
+        "casual": "잠깐 고개를 드니까, 창밖이 다 바뀌었네."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "잠깐 산책할까",
+            "goto": "a"
+          },
+          {
+            "label": "한 줄 적어 둘래",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "cheer",
+        "text": "좋아요. 대본은 여기 두고 가요.",
+        "casual": "좋아. 대본은 여기 두고 가자.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "그 문장, 나중에 도입부로 들려주세요.",
+        "casual": "그 문장, 나중에 도입부로 들려줘.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m648a6725fb4bb3",
+    "title": "덮어 둔 페이지",
+    "keepsake": true,
+    "film": {
+      "cover": "m648a6725fb4bb3.webp",
+      "clip": "m648a6725fb4bb3.mp4"
+    },
+    "trigger": {
+      "type": "time_of_day",
+      "params": {
+        "fromHour": 11,
+        "toHour": 16
+      }
+    },
+    "conditions": {
+      "minPractice": 2
+    },
+    "priority": 28,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "책을 살짝 덮자, 책등 사이로 고운 먼지가 떠오른다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "thinking",
+        "text": "이 대목, 눈으로 읽을 땐 참 좋았거든요.",
+        "casual": "이 대목, 눈으로 읽을 땐 참 좋았거든."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "그런데 읽어 보니까 숨이 다 차요.",
+        "casual": "그런데 읽어 보니까 숨이 다 차."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "문장을 둘로 나눠 볼까",
+            "goto": "a"
+          },
+          {
+            "label": "더 짧은 말로 바꿔 볼게",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "네. 저는 고개를 드는 곳에 빗금을 그어요.",
+        "casual": "응. 난 고개를 드는 곳에 빗금을 그어.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "그럼 책은 잠깐 덮어 둘게요. 말로 먼저 들어 봐요.",
+        "casual": "그럼 책은 잠깐 덮어 둘게. 말로 먼저 들어 보자.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mdd0a04235f0fe9",
+    "title": "창가의 두 박자",
+    "keepsake": true,
+    "film": {
+      "cover": "mdd0a04235f0fe9.webp",
+      "clip": "mdd0a04235f0fe9.mp4"
+    },
+    "trigger": {
+      "type": "weather",
+      "params": {
+        "sky": "rain"
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 77,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "잔이 탁자에 닿고, 창을 두드리는 빗소리가 잠깐 커진다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "조용해지면 뭔가 말해야 할 것 같죠.",
+        "casual": "조용해지면 뭔가 말해야 할 것 같지."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "근데 방금 그 틈, 저는 좋았어요.",
+        "casual": "근데 방금 그 틈, 난 좋았어."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "조금 더 듣고 싶어",
+            "goto": "a"
+          },
+          {
+            "label": "발표에서도 잠깐 멈춰 볼게",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "좋아요. 차가 식기 전까지만요.",
+        "casual": "좋아. 차가 식기 전까지만.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "중요한 말 직전에요. 그럼 귀가 쫑긋해져요.",
+        "casual": "중요한 말 직전에. 그럼 귀가 쫑긋해져.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mba7c5ccaa746de",
+    "title": "햇빛 한 칸",
+    "keepsake": true,
+    "film": {
+      "cover": "mba7c5ccaa746de.webp",
+      "clip": "mba7c5ccaa746de.mp4"
+    },
+    "trigger": {
+      "type": "time_of_day",
+      "params": {
+        "fromHour": 4,
+        "toHour": 9
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 31,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "실험대 끝에서 시작한 햇빛이 노트 모서리까지 왔다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "sleepy",
+        "text": "저는 이 시간엔 목이 좀 잠겨요.",
+        "casual": "난 이 시간엔 목이 좀 잠겨."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "그래서 인사부터 작게 해 봐요. 좋은 아침이에요.",
+        "casual": "그래서 인사부터 작게 해 봐. 좋은 아침이야."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "좋은 아침, 용순아",
+            "goto": "a"
+          },
+          {
+            "label": "물부터 한 모금",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "네. 두 번째는 좀 더 잘 나올 것 같아요.",
+        "casual": "응. 두 번째는 좀 더 잘 나올 것 같아.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "아, 제 것도 가져올게요. 같이 천천히 시작해요.",
+        "casual": "아, 내 것도 가져올게. 같이 천천히 시작하자.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mfa20888895e6e0",
+    "title": "한 번뿐인 궤적",
+    "keepsake": true,
+    "film": {
+      "cover": "mfa20888895e6e0.webp",
+      "clip": "mfa20888895e6e0.mp4"
+    },
+    "trigger": {
+      "type": "time_of_day",
+      "params": {
+        "fromHour": 19,
+        "toHour": 22
+      }
+    },
+    "conditions": {
+      "minPractice": 3
+    },
+    "priority": 32,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "난간 너머 건물의 불빛 위로 가느다란 선이 스친다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "앗. 지금, 저기요.",
+        "casual": "앗. 지금, 저기."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "뒤늦게 가리키면 늦는다는 게 이런 거구나."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "나도 봤어",
+            "goto": "a"
+          },
+          {
+            "label": "어디로 지나갔어?",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "다행이다. 방금은 설명할 틈도 없었거든요.",
+        "casual": "다행이다. 방금은 설명할 틈도 없었거든.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "thinking",
+        "text": "안테나 바로 위요. 다음엔 보는 곳부터 알려 드릴게요.",
+        "casual": "안테나 바로 위. 다음엔 보는 곳부터 알려 줄게.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m08e6f58fb2601c",
+    "title": "칠판에 남은 자리",
+    "keepsake": true,
+    "film": {
+      "cover": "m08e6f58fb2601c.webp",
+      "clip": "m08e6f58fb2601c.mp4"
+    },
+    "trigger": {
+      "type": "comeback",
+      "params": {
+        "minDaysAway": 4
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 88,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "지우개를 내려놓자 칠판 가운데 한 줄만 남았다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "question",
+        "text": "오랜만에 보면, 뭐부터 해야 할지 막막하더라고요.",
+        "casual": "오랜만에 보면, 뭐부터 해야 할지 막막하더라."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "그래서 한 줄만 남겨 봤어요. 무슨 이야기예요?",
+        "casual": "그래서 한 줄만 남겨 봤어. 무슨 이야기야?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "내가 풀고 싶은 문제",
+            "goto": "a"
+          },
+          {
+            "label": "내가 찾은 답",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "좋아요. 그게 왜 마음에 걸렸는지부터 들어 볼게요.",
+        "casual": "좋아. 그게 왜 마음에 걸렸는지부터 들어 볼게.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "그럼 그 답을 맨 앞에 써 볼까요?",
+        "casual": "그럼 그 답을 맨 앞에 써 볼까?",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mea17f40e002ec5",
+    "title": "아주 작은 잎",
+    "keepsake": true,
+    "film": {
+      "cover": "mea17f40e002ec5.webp",
+      "clip": "mea17f40e002ec5.mp4"
+    },
+    "trigger": {
+      "type": "streak",
+      "params": {
+        "days": 3
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 65,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "온실 창턱, 어제까지 접혀 있던 새잎이 반쯤 펴졌다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "thinking",
+        "text": "한참 들여다봐도 그대로였는데."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "이렇게 나란히 놓고 보니까 달라요.",
+        "casual": "이렇게 나란히 놓고 보니까 달라."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "기록도 같이 볼까",
+            "goto": "a"
+          },
+          {
+            "label": "그냥 좀 더 보고 싶어",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "처음 거랑 오늘 거, 첫 문장씩만 들어 봐요.",
+        "casual": "처음 거랑 오늘 거, 첫 문장씩만 들어 보자.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "저도요. 잎 끝에 아직 물방울이 달려 있어요.",
+        "casual": "나도. 잎 끝에 아직 물방울이 달려 있어.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m64e5c14ac63164",
+    "title": "하얀 여백",
+    "keepsake": true,
+    "film": {
+      "cover": "m64e5c14ac63164.webp",
+      "clip": "m64e5c14ac63164.mp4"
+    },
+    "trigger": {
+      "type": "weather",
+      "params": {
+        "sky": "snow"
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 78,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "창밖에 작은 흰 점들이 쌓인다. 방 안 소리도 조금 낮아졌다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "이럴 때는 말도 작아지네요.",
+        "casual": "이럴 때는 말도 작아지네."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "대신 맨 끝 글자까지 귀 기울이게 돼요.",
+        "casual": "대신 맨 끝 글자까지 귀 기울이게 돼."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "마지막 문장을 들어 줄래?",
+            "goto": "a"
+          },
+          {
+            "label": "잠시 쉬고 싶어",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "네. 뒤에 말을 덧붙이지 말고, 거기서 딱 멈춰 봐요.",
+        "casual": "응. 뒤에 말을 덧붙이지 말고, 거기서 딱 멈춰 봐.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "그럼 여기 이대로, 창밖만 봐요.",
+        "casual": "그럼 여기 이대로, 창밖만 보자.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mb6add549ba86c5",
+    "title": "얇은 책갈피",
+    "keepsake": true,
+    "film": {
+      "cover": "mb6add549ba86c5.webp",
+      "clip": "mb6add549ba86c5.mp4"
+    },
+    "trigger": {
+      "type": "season",
+      "params": {
+        "from": "09-10",
+        "to": "11-30"
+      }
+    },
+    "conditions": {
+      "minPractice": 2
+    },
+    "priority": 42,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "손바닥 위 노란 잎 하나. 반듯한 부채 모양이다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "question",
+        "text": "노트에 끼워 둘까 봐요.",
+        "casual": "노트에 끼워 둘까 봐."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "어느 페이지가 제일 좋을까요?",
+        "casual": "어느 페이지가 제일 좋을까?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "처음 시작한 날",
+            "goto": "a"
+          },
+          {
+            "label": "아직 안 쓴 쪽",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "펼치면 그날로 바로 돌아가겠네요.",
+        "casual": "펼치면 그날로 바로 돌아가겠네.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "그거 좋네요. 다음 이야기가 거기서 시작되잖아요.",
+        "casual": "그거 좋네. 다음 이야기가 거기서 시작되잖아.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m3005387ccb1b5e",
+    "title": "바람이 멎은 뒤",
+    "keepsake": true,
+    "film": {
+      "cover": "m3005387ccb1b5e.webp",
+      "clip": "m3005387ccb1b5e.mp4"
+    },
+    "trigger": {
+      "type": "season",
+      "params": {
+        "from": "06-01",
+        "to": "09-09"
+      }
+    },
+    "conditions": {
+      "minPractice": 2
+    },
+    "priority": 41,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "처마 밑 풍경이 한 번 울린다. 그늘이 소매 끝에서 흔들린다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "thinking",
+        "text": "끝까지 들으니까 생각보다 길죠?",
+        "casual": "끝까지 들으니까 생각보다 길지?"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "마지막 말도 저렇게 남으면 좋겠어요.",
+        "casual": "마지막 말도 저렇게 남으면 좋겠어."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "한 문장으로 끝내 볼까?",
+            "goto": "a"
+          },
+          {
+            "label": "질문을 남기고 싶어",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "네. 다 말한 뒤에도 제가 한 박자 더 기다릴게요.",
+        "casual": "응. 다 말한 뒤에도 내가 한 박자 더 기다릴게.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "그럼 제가 집에 가는 길에 곰곰이 생각해 볼게요.",
+        "casual": "그럼 집에 가는 길에 곰곰이 생각해 볼게.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m691a05c23405b6",
+    "title": "커튼 한 뼘",
+    "keepsake": true,
+    "film": {
+      "cover": "m691a05c23405b6.webp",
+      "clip": "m691a05c23405b6.mp4"
+    },
+    "trigger": {
+      "type": "perf_milestone",
+      "params": {
+        "metric": "first_full_talk",
+        "n": 1
+      }
+    },
+    "priority": 80,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "무대 뒤, 파란 커튼 사이로 얇은 금빛이 비친다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "question",
+        "text": "여기서 보면 무대가 참 넓어요.",
+        "casual": "여기서 보면 무대가 참 넓어."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "처음부터 끝까지 다 해 보니까, 어떤 기분이에요?",
+        "casual": "처음부터 끝까지 다 해 보니까, 어떤 기분이야?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "조금 실감이 나",
+            "goto": "a"
+          },
+          {
+            "label": "아직도 긴장돼",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "이쯤에서 마이크를 내려놓는 연습도 해 볼까요?",
+        "casual": "이쯤에서 마이크를 내려놓는 연습도 해 볼까?",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "그럴 때는 한 걸음씩요. 커튼 너머에 제가 있을게요.",
+        "casual": "그럴 때는 한 걸음씩. 커튼 너머에 내가 있을게.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m4465d2ee7b906d",
+    "title": "풀어 놓은 리본",
+    "keepsake": true,
+    "film": {
+      "cover": "m4465d2ee7b906d.webp",
+      "clip": "m4465d2ee7b906d.mp4"
+    },
+    "trigger": {
+      "type": "anniversary",
+      "params": {
+        "days": 30,
+        "span": 8
+      }
+    },
+    "priority": 91,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "책상 위 작은 꾸러미에서 파란 리본이 스르르 풀린다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "처음 같이 연습한 날을 적어 뒀거든요.",
+        "casual": "처음 같이 연습한 날을 적어 뒀거든."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "첫 장은 일부러 비워 놨어요.",
+        "casual": "첫 장은 일부러 비워 놨어."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "맨 앞에 뭐라고 쓰지?",
+            "goto": "a"
+          },
+          {
+            "label": "우리 둘 이름을 쓸까?",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "그때의 나한테 해 주고 싶은 말, 어때요?",
+        "casual": "그때의 나한테 해 주고 싶은 말, 어때?",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "제 이름도요? 그럼, 옆에 나란히 적어 줘요.",
+        "casual": "내 이름도? 그럼, 옆에 나란히 적어 줘.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m45986a7bddae5f",
+    "title": "빛이 먼저",
+    "keepsake": true,
+    "film": {
+      "cover": "m45986a7bddae5f.webp",
+      "clip": "m45986a7bddae5f.mp4"
+    },
+    "trigger": {
+      "type": "affinity_milestone",
+      "params": {
+        "points": 200
+      }
+    },
+    "conditions": {
+      "minPractice": 3
+    },
+    "priority": 68,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "유리 너머로 밝은 꽃이 피고, 한참 뒤에야 창이 살짝 떨린다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "저 소리 오기 전에 마음속으로 숫자 세 봤어요?",
+        "casual": "저 소리 오기 전에 마음속으로 숫자 세 봤어?"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "surprised",
+        "text": "저는 셋까지 갔어요.",
+        "casual": "난 셋까지 갔어."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "제일 환할 때가 좋았어",
+            "goto": "a"
+          },
+          {
+            "label": "다음 소리도 기다려 볼래",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "전 그때 옆을 봤어요. 똑같이 웃고 있길래요.",
+        "casual": "난 그때 옆을 봤어. 똑같이 웃고 있길래.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "이번엔 같이 세 봐요. 하나, 둘.",
+        "casual": "이번엔 같이 세 보자. 하나, 둘.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m5a89effc2c5bad",
+    "title": "색인 하나",
+    "keepsake": true,
+    "film": {
+      "cover": "m5a89effc2c5bad.webp",
+      "clip": "m5a89effc2c5bad.mp4"
+    },
+    "trigger": {
+      "type": "perf_milestone",
+      "params": {
+        "metric": "qa_answers",
+        "n": 3
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 69,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "세미나실의 남색 파일에서 색색의 종이 끝이 삐죽 나온다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "thinking",
+        "text": "질문 순서대로 붙였다가 다 떼었어요.",
+        "casual": "질문 순서대로 붙였다가 다 뗐어."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "비슷한 질문끼리 두니까 훨씬 찾기 쉬워요.",
+        "casual": "비슷한 질문끼리 두니까 훨씬 찾기 쉬워."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "제일 자주 나온 건?",
+            "goto": "a"
+          },
+          {
+            "label": "제일 어려운 건?",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "question",
+        "text": "왜 이 방법을 골랐냐는 질문이요. 한 줄이면 충분해요.",
+        "casual": "왜 이 방법을 골랐냐는 질문. 한 줄이면 충분해.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "모르는 걸 물어볼 때요. 어디까지 확인했는지만 짚어 봐요.",
+        "casual": "모르는 걸 물어볼 때. 어디까지 확인했는지만 짚어 보자.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_ma33b4fcd3e57f5",
+    "title": "유리병 안쪽",
+    "keepsake": true,
+    "film": {
+      "cover": "ma33b4fcd3e57f5.webp",
+      "clip": "ma33b4fcd3e57f5.mp4"
+    },
+    "trigger": {
+      "type": "streak",
+      "params": {
+        "days": 7
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 72,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "유리병을 살짝 기울이자 작은 종이별들이 한쪽으로 모인다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "저는 연습이 끝나면 종이를 한 번씩 접어요.",
+        "casual": "난 연습이 끝나면 종이를 한 번씩 접어."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "praise",
+        "text": "한 번에 하나씩인데, 어느새 이만큼이에요.",
+        "casual": "한 번에 하나씩인데, 어느새 이만큼이야."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "맨 밑에 있는 건 뭐야?",
+            "goto": "a"
+          },
+          {
+            "label": "오늘 건 어떤 색이야?",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "처음으로 안 떨고 인사했던 날이요. 귀퉁이가 눌렸네요.",
+        "casual": "처음으로 안 떨고 인사했던 날. 귀퉁이가 눌렸네.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "연한 초록이요. 오늘 새로 시도한 걸 기억하려고요.",
+        "casual": "연한 초록. 오늘 새로 시도한 걸 기억하려고.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m4aa51f98fec0b6",
+    "title": "첫 테이크",
+    "keepsake": true,
+    "film": {
+      "cover": "m4aa51f98fec0b6.webp",
+      "clip": "m4aa51f98fec0b6.mp4"
+    },
+    "trigger": {
+      "type": "stage_reached",
+      "params": {
+        "stage": 2
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 71,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "녹음 부스 안, 은빛 마이크가 조용히 두 사람 사이를 가른다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "하나, 둘. 아, 제 목소리 이렇게 들려요?",
+        "casual": "하나, 둘. 아, 내 목소리 이렇게 들려?"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "맨 처음 들을 때는 다들 조금 낯설대요.",
+        "casual": "맨 처음 들을 때는 다들 조금 낯설대."
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "나도 내 목소리가 낯설어",
+            "goto": "a"
+          },
+          {
+            "label": "용순이 목소리 괜찮아",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "그러면 딱 한 구절만요. 제일 편하게 말한 곳부터 들어 봐요.",
+        "casual": "그러면 딱 한 구절만. 제일 편하게 말한 곳부터 들어 보자.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "휴, 다행이다. 저도 이런 말 한 번 듣고 싶었어요.",
+        "casual": "휴, 다행이다. 나도 이런 말 한 번 듣고 싶었어.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mb96c1ab625b8ee",
+    "title": "초점 맞추기",
+    "keepsake": true,
+    "film": {
+      "cover": "mb96c1ab625b8ee.webp",
+      "clip": "mb96c1ab625b8ee.mp4"
+    },
+    "trigger": {
+      "type": "stage_reached",
+      "params": {
+        "stage": 3
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 74,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "천문대 창으로 좁은 달이 보인다. 망원경 손잡이를 조금만 돌린다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "question",
+        "text": "아주 조금만 움직였는데, 윤곽이 또렷해졌어요.",
+        "casual": "아주 조금만 움직였는데, 윤곽이 또렷해졌어."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "이번 발표도 딱 하나만 더 선명하게 해 볼까요?",
+        "casual": "이번 발표도 딱 하나만 더 선명하게 해 볼까?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "결론을 또렷하게",
+            "goto": "a"
+          },
+          {
+            "label": "숫자를 또렷하게",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "encourage",
+        "text": "결론을 먼저 말하고 한 번 쉬어 봐요. 제 눈 보면서요.",
+        "casual": "결론을 먼저 말하고 한 번 쉬어 봐. 내 눈 보면서.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "숫자 뒤에 단위까지 붙여서 한 덩어리로 읽어 봐요.",
+        "casual": "숫자 뒤에 단위까지 붙여서 한 덩어리로 읽어 봐.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_mb8f9f97c3492ce",
+    "title": "천천히 걷는 길",
+    "keepsake": true,
+    "film": {
+      "cover": "mb8f9f97c3492ce.webp",
+      "clip": "mb8f9f97c3492ce.mp4"
+    },
+    "trigger": {
+      "type": "stage_reached",
+      "params": {
+        "stage": 5
+      }
+    },
+    "conditions": {
+      "minPractice": 1
+    },
+    "priority": 84,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "보도에 긴 그림자 둘이 나란히 늘어선다. 걸음이 조금 느려진다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "shy",
+        "text": "오늘은 돌아가는 길이 좀 짧네요.",
+        "casual": "오늘은 돌아가는 길이 좀 짧네."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "아까 못 물어본 게 하나 있는데, 지금 괜찮아요?",
+        "casual": "아까 못 물어본 게 하나 있는데, 지금 괜찮아?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "응, 뭐가 궁금해?",
+            "goto": "a"
+          },
+          {
+            "label": "오늘은 그냥 걸을래",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "발표 끝난 다음에 제일 먼저 누구한테 얘기해 주고 싶어요?",
+        "casual": "발표 끝난 다음에 제일 먼저 누구한테 얘기해 주고 싶어?",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "좋아요. 다음 모퉁이까지, 천천히요.",
+        "casual": "좋아. 다음 모퉁이까지, 천천히.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  },
+  {
+    "formatVersion": 1,
+    "id": "evt_m5d371b8ec3ab1c",
+    "title": "날개를 접는 시간",
+    "keepsake": true,
+    "film": {
+      "cover": "m5d371b8ec3ab1c.webp",
+      "clip": "m5d371b8ec3ab1c.mp4"
+    },
+    "trigger": {
+      "type": "time_of_day",
+      "params": {
+        "fromHour": 22,
+        "toHour": 4
+      }
+    },
+    "conditions": {
+      "minPractice": 2
+    },
+    "priority": 30,
+    "repeat": {
+      "mode": "once"
+    },
+    "stage": {
+      "mode": "overlay"
+    },
+    "lines": [
+      {
+        "speaker": "narration",
+        "text": "스탠드 아래에서 공책을 덮는다. 종이학 그림자가 조금 길어진다.",
+        "typing": "none"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "sleepy",
+        "text": "여기 날개를 펴 두면, 내일 어디까지 했는지 알아요.",
+        "casual": "여기 날개를 펴 두면, 내일 어디까지 했는지 알아."
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "listening",
+        "text": "오늘 마지막으로 남겨 둘 말 있어요?",
+        "casual": "오늘 마지막으로 남겨 둘 말 있어?"
+      },
+      {
+        "type": "choice",
+        "options": [
+          {
+            "label": "오늘도 수고했어",
+            "goto": "a"
+          },
+          {
+            "label": "이어서 할 곳만 표시할래",
+            "goto": "b"
+          }
+        ]
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "affectionate",
+        "text": "그 말은 제가 먼저 하려고 했는데. 정말 수고했어요.",
+        "casual": "그 말은 내가 먼저 하려고 했는데. 정말 수고했어.",
+        "label": "a",
+        "goto": "end"
+      },
+      {
+        "speaker": "yongsuni",
+        "emotion": "nod",
+        "text": "네. 거기까지만 적고, 오늘은 푹 쉬어요.",
+        "casual": "응. 거기까지만 적고, 오늘은 푹 쉬어.",
+        "label": "b",
+        "goto": "end"
+      }
+    ]
+  }
+]

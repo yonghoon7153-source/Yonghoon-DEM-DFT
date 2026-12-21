@@ -1,10 +1,11 @@
 // 공용 타입 — 앱 전체가 같이 쓴다.
 
-/** 용순이 표정 12종 (뮤즈 요청서 파일 이름과 같다) */
+/** 연습과 피드백에 쓰는 표정 16종 */
 export const EMOTIONS = [
   "idle",
   "listening",
   "nod",
+  "proud",
   "praise",
   "cheer",
   "thinking",
@@ -14,6 +15,9 @@ export const EMOTIONS = [
   "professor",
   "encourage",
   "sleepy",
+  "shy",
+  "affectionate",
+  "sulky",
 ] as const;
 export type Emotion = (typeof EMOTIONS)[number];
 
@@ -24,7 +28,9 @@ export interface MetricSummary {
   durationSec: number;
   speakingSec: number;
   sttAvailable: boolean;
+  uncertain?:boolean;
   micAvailable: boolean;
+  volumeAvailable?: boolean; // Web Audio가 없더라도 원음은 저장할 수 있다.
   camAvailable: boolean;
   syllablesPerMin: Measured;
   fillersPerMin: Measured;
@@ -38,6 +44,24 @@ export interface MetricSummary {
   keywordHitPct: Measured;
   hookInFirstMinute: Measured; // 1 | 0 | null
   missedKeywords: string[];
+}
+
+/** 기기 내 표본의 비율과 관찰치. 보이지 않은 신체 부위에는 수치를 매기지 않는다. */
+export interface VisualSummary {
+  source: "live" | "file";
+  durationSec?: number;
+  samples: number;
+  faceSamples: number;
+  bodySamples: number;
+  eyeSamples: number;
+  wristSamples: number;
+  facePresence: Measured;
+  facing: Measured;
+  gaze: Measured;
+  smile: Measured;
+  shoulderTilt: Measured;
+  torsoLean: Measured;
+  gestures: Measured;
 }
 
 export interface TimelineEvent {
@@ -60,7 +84,7 @@ export interface QAAnswer {
   question: string;
   durationSec: number;
   transcript: string;
-  fillersFirst5s: number;
+  fillersFirst5s: Measured;
 }
 
 export interface AxisScore {
@@ -83,7 +107,7 @@ export interface SessionRecord {
   id: string;
   startedAt: string; // ISO
   date: string; // YYYY-MM-DD (로컬)
-  talkId: string;
+  talkId: string; topic?: string; difficulty?: string;
   personaId: string;
   missionId?: string;
   missionMet?: boolean;
@@ -97,7 +121,9 @@ export interface SessionRecord {
   review?: ExpertReview;
   selfRating?: number; // "질문이 그 분야 사람이 할 법했다" 0-10
   affinityGained?: number;
-  video?: { key: string; bytes: number; mime: string }; // 기기(IndexedDB)에만 · 다리 서버로 보내면 sentAt
+  recordingNotice?: string;
+  video?: { key: string; bytes: number; mime: string; parts?: number }; // 기기(IndexedDB)에만 · 다리 서버로 보내면 sentAt
   videoSentAt?: string;
+  visual?: VisualSummary;
   deep?: import("./loop.ts").DeepFeedback; // 다음날 Codex 피드백
 }

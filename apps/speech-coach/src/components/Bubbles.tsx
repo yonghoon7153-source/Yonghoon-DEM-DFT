@@ -1,5 +1,4 @@
-// 말풍선 — 타이핑 표시 뒤 한 개씩. 탭하면 바로 다 보인다.
-
+// 음성 모드에서는 재생기의 인덱스만 사용한다. 타이핑 속도·모션 설정은 대사 시계를 앞지르지 않는다.
 import { useEffect, useState } from "react";
 import { typingMs } from "../lib/dialogue.ts";
 
@@ -8,50 +7,72 @@ export interface BubblesProps {
   speed?: "none" | "fast" | "normal";
   onTalking?: (on: boolean) => void;
   onDone?: () => void;
-  /** 음성 싱크: undefined = 소리 받는 중(타이핑 표시만) · 숫자 = 소리 길이(ms)에 글자 수 비례로 연다 · null/생략 = 평소 타이핑 */
-  audioMs?: number | null;
+  visible?: number | null;
+  onIndex?: (index: number) => void;
 }
 
-export default function Bubbles({ bubbles, speed = "normal", onTalking, onDone, audioMs = null }: BubblesProps) {
+export default function Bubbles({
+  bubbles,
+  speed = "normal",
+  onTalking,
+  onDone,
+  visible = null,
+  onIndex,
+}: BubblesProps) {
   const [n, setN] = useState(speed === "none" ? bubbles.length : 0);
-  const [typing, setTyping] = useState(false);
   const key = bubbles.join("|");
-
+  const synced = visible !== null;
+  const count = visible ?? n;
   useEffect(() => {
-    setN(speed === "none" ? bubbles.length : 0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-
+    if (!synced) setN(speed === "none" ? bubbles.length : 0);
+  }, [key, synced, speed, bubbles.length]);
   useEffect(() => {
-    if (n >= bubbles.length) {
-      setTyping(false);
-      onTalking?.(false);
+    if (!synced && n > 0) onIndex?.(n - 1);
+    onTalking?.(!synced && count < bubbles.length);
+    if (count >= bubbles.length) {
       onDone?.();
       return;
     }
-    setTyping(true);
-    if (audioMs === undefined) return; // 소리를 받는 중 — 타이핑 표시로 기다린다
-    onTalking?.(audioMs === null);
-    const total = bubbles.reduce((a, b) => a + b.length, 0) || 1;
-    const wait = audioMs === null ? typingMs(bubbles[n], speed) : n === 0 ? 150 : (audioMs * bubbles[n - 1].length) / total;
-    const t = setTimeout(() => setN(n + 1), wait);
+    if (synced) return;
+    const t = setTimeout(() => setN(n + 1), typingMs(bubbles[n], speed));
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, key, audioMs]);
+  }, [n, bubbles, count, synced, speed, onTalking, onIndex, onDone]);
 
+  const canReveal = !synced && count < bubbles.length;
   return (
-    <div className="bubbles" aria-live="polite" onClick={() => setN(bubbles.length)}>
-      {bubbles.slice(0, n).map((b, i) => (
-        <p className="bubble" key={i}>
-          {b}
-        </p>
-      ))}
-      {typing && (
-        <p className="bubble typing" aria-label="용순이가 입력 중">
-          <span />
-          <span />
-          <span />
-        </p>
+    <div
+      className={synced ? "bubbles voiced" : "bubbles"}
+      aria-live="polite"
+      role={canReveal ? "button" : undefined}
+      tabIndex={canReveal ? 0 : undefined}
+      onKeyDown={(e) => {
+        if (canReveal && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          setN(bubbles.length);
+        }
+      }}
+      onClick={() => {
+        if (canReveal) setN(bubbles.length);
+      }}
+    >
+      {/* 나중 줄도 같은 글꼴·폭으로 자리만 잡아 둔다. 본문과 접근성 트리에는 발성 시점에 추가한다. */}
+      {bubbles.map((b, i) =>
+        i < count ? (
+          <p className="bubble" key={i}>
+            {b}
+          </p>
+        ) : (
+          <div className="bubble-slot" key={i}>
+            <span className="bubble-measure" aria-hidden="true" data-line={b} />
+            {i === count && (!synced || count === 0) && (
+              <p className="bubble typing" aria-label="용순이가 입력 중">
+                <span />
+                <span />
+                <span />
+              </p>
+            )}
+          </div>
+        ),
       )}
     </div>
   );

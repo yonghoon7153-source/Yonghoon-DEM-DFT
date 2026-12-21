@@ -1,7 +1,8 @@
 {
   "formatVersion": 1,
   "files": [
-    "evt_dummy_template.json",
+    "evt_pi_day.json",
     "evt_banmal_moment.json"
-  ]
+  ],
+  "collection": "album.json"
 }

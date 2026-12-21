@@ -1,20 +1,23 @@
 // 용순이 대화 엔진 — 단계 · 온도 · 상황 · 지표로 대사를 고르고 말풍선으로 나눈다.
-// 규칙 = docs/04_relationship_design.md §3–§6. 대사 원본 = src/data/yongsuni.ts
+// 규칙 = docs/04_relationship_design.md `3–`6. 대사 원본 = src/data/yongsuni.ts
 // 못 하는 것: 자유 대화 (P1 · 다리 서버 경유 LLM) — 여기는 템플릿만.
 
-import { DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
+import { CLOSE_POLITE, DIALOGUE, EMOTION_FALLBACK, MEETUP_DATE, MISSION_CUES, OPEN_EMOTIONS, type Situation } from "../data/yongsuni.ts";
 import type { Emotion } from "./types.ts";
 import type { Temperature } from "./habit.ts";
+import { addressIn, pauseMarkup, spokenText, type VoiceLine } from "./voicePacing.ts";
 
 export interface Utterance {
   emotion: Emotion;
   bubbles: string[];
+  lines: VoiceLine[]; // 말풍선 순서와 일대일. 전체 voice는 기존 내보내기용.
+  faces?: Emotion[]; // 말풍선 경계별 표정
   key: string; // 반복 피하기용
   voice: string; // 음성용 글 (표기 포함 · 맨 바깥에 [[tone preset 세기]]…[[/]])
   tone: Tone;
 }
 
-/** Typecast 가 받는 감정만 (bridge/voice.mjs PRESETS) — 목소리가 지원 안 하면 다리 서버가 NEAREST 로 가까운 것을 쓴다 */
+/** Typecast 가 받는 감정만 (server/speech.mjs PRESETS) — 목소리가 지원 안 하면 서버가 NEAREST 로 가까운 것을 쓴다 */
 export type Preset = "normal" | "happy" | "sad" | "angry" | "whisper" | "toneup" | "tonedown";
 export interface Tone { preset: Preset; intensity: number }
 export const INTENSITY = { min: 0.5, max: 1.5 };
@@ -55,15 +58,20 @@ export function endsWithHonorific(bubble: string, name: string): boolean {
   if (!name.trim()) return / (님|씨)[.,!?…~]*$/.test(bubble);
   const n = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const v = vocative(name.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(${n}( ?(님|씨))?|${v}|님|씨)[.,!?…~]*$`).test(bubble.trim());
+  return new RegExp(`(?:^|\\s)(?:${n}(?: ?(?:님|씨))?|${v})[.,!?…~]*$`).test(bubble.trim());
 }
 
 export interface DialogueCtx {
   stage: number; // 1–5
   temperature?: Temperature;
   name: string;
-  banmal?: boolean; // 5단계 반말 허용 (설정)
+  banmal?: boolean; // 실제 동의가 있을 때만 true
+  allowVocative?: boolean;
   vars?: Record<string, string | number>;
+  hasAdvice?: boolean;
+  missionId?: string;
+  metricAlreadySpoken?: boolean;
+  after?: "first" | "greeting" | "feedback"; // 실제 앞 대사가 있을 때만 연결어를 쓴다.
   recent?: string[]; // 최근에 쓴 key (최근 5개 제외)
   blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
 }
@@ -100,7 +108,9 @@ export function josa(before: string, j: string): string {
 export function applyJosa(text: string): string {
   let out = "";
   let last = 0;
-  for (const m of text.matchAll(/\{~([^}]+)\}/g)) {
+  const particles = /\{~([^}]+)\}/g;
+  let m: RegExpExecArray | null;
+  while ((m = particles.exec(text))) {
     out += text.slice(last, m.index);
     out += josa(out, m[1]);
     last = m.index! + m[0].length;
@@ -124,43 +134,110 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
   return "idle";
 }
 
-/** 쉼 기준 (12-16 청취 뒤): 문장 사이 0.2 · 말풍선 묶음 사이 0.3 · 문장 안 = 표기 없이 쉼표만 (쉼표가 이미 짧게 쉰다) · 상한 0.3 */
-export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
+export function joinLines(parts: Utterance[]): Utterance {
+  const first = parts[0];
+  return {
+    ...first, key: parts.map(p=>p.key).join("+"),
+    bubbles: parts.flatMap(p=>p.bubbles),
+    lines: parts.flatMap((p, i) => p.lines.map((line, j) =>
+      i > 0 && j === 0 ? { ...line, newTopic: true } : line)),
+    faces: parts.flatMap(p=>p.faces ?? p.bubbles.map(()=>p.emotion)),
+    voice: parts.map((p, i) => {
+      if (!i) return p.voice;
+      const previous = parts[i - 1].lines;
+      return pauseMarkup(previous[previous.length - 1], { ...p.lines[0], newTopic: true }) + p.voice;
+    }).join(""),
+  };
+}
+
+// 슬롯에 입력한 기호는 연기 지시·말풍선 경계로 해석하지 않는다.
+export const plainSlot = (s: string) => s.replace(/[\[\]{}|\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
+
+// 설정에 '용훈님'으로 적어 둔 경우도 자막과 발화에서 '님'을 한 번만 붙인다.
+export function nameForLine(template: string, name: string) {
+  const clean = plainSlot(name);
+  return template.includes("{name} 님") ? clean.replace(/^([가-힣]{2,4}) ?님$/, "$1") : clean;
+}
+
+/** 한 대화 안에서 칭찬과 조언이 서로 다른 높임말을 쓰지 않도록 한 번만 뽑는다. */
+export function dialogueTurn(ctx: DialogueCtx): DialogueCtx {
+  return { ...ctx, blendPrev: (ctx.blendPrev ?? 0) > Math.random() ? 1 : 0 };
+}
 
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
-  if (lv >= 4 && ctx.banmal === false) lv = 3; // 반말 끄면 3단계(존댓말 끝)에서 멈춘다
   if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
-  const recent = new Set(ctx.recent ?? []);
-  const vars: Record<string, string | number> = { name: ctx.name, nameV: vocative(ctx.name), ...(ctx.vars ?? {}) };
+  const polite = lv >= 4 && ctx.banmal !== true ? lv as 4|5 : null;
+  if (polite) lv=3;
+  const recent = new Set((ctx.recent ?? []).flatMap(k=>k.split("+")));
+  const vars: Record<string, string | number> = { ...ctx.vars, name: ctx.name,
+    nameV: lv === 5 && ctx.banmal && ctx.allowVocative ? vocative(ctx.name) : "" };
   const has = (k: string) => vars[k] !== undefined && vars[k] !== null && String(vars[k]).trim() !== "";
   // 맥락 슬롯이 비어 있는 줄은 후보에서 뺀다 (없는 기억을 지어내지 않는다) · 다 빠지면 아래 단계 줄로
   let set: (typeof DIALOGUE)[1][Situation] | null = null;
   let options: { t: string; v: string | null; key: string }[] = [];
   for (let l = lv; l >= 1 && !options.length; l--) {
-    const cand = DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
+    const variant = polite && l===3 ? CLOSE_POLITE[polite][sit] : undefined;
+    const cand = variant ?? DIALOGUE[l as 1 | 2 | 3 | 4 | 5][sit];
     if (!cand) continue;
     options = cand.lines
-      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}` }))
-      .filter((o) => [...o.t.matchAll(/\{(\w+)\}/g)].every((m) => has(m[1]))); // {~조사} 는 \w 가 아니라 안 걸린다
+      .map((t, i) => ({ t, v: cand.voice?.[i] ?? null, key: `${sit}:${l}:${i}${variant ? "-p"+polite : ""}` }))
+      .filter((o) => (o.t.match(/\{\w+\}/g) ?? []).every((m) => has(m.slice(1, -1)))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
-  const lastKey = ctx.recent?.at(-1);
-  const notLast = options.filter((o) => o.key !== lastKey);
+  const lastKeys = ctx.recent?.[ctx.recent.length - 1]?.split("+") ?? [];
+  const notLast = options.filter((o) => !lastKeys.includes(o.key));
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
   const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : "")));
+  const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => {
+    if (k === "name") return nameForLine(x, ctx.name);
+    return vars[k] !== undefined ? plainSlot(String(vars[k])) : "";
+  }));
   let text = fill(o.t);
+  if (sit === "praise_effort" && ctx.hasAdvice) text = text.split("|")[0];
+  if (sit === "critique" && has("observation")) text = fill("{observation}|{fix}");
+  const onlyTip = sit === "critique" && ctx.metricAlreadySpoken && has("fix");
+  if (onlyTip) text = fill("{fix}");
+  // 인사 뒤에는 미션을 한 호흡으로 잇는다. 군말을 연습하는 날에는 망설임을 덧붙이지 않는다.
+  if (sit === "mission_intro" && ctx.after && has("mission")) {
+    const mission = plainSlot(String(vars.mission));
+    const focus = lv >= 4 ? "같이 연습해 보자." : "같이 연습해 봐요.";
+    const lead = ctx.after === "first" ? "그럼, " : lv === 3 && /강조 낱말|카메라 쪽 보기/.test(mission) ? "음… " : "";
+    const cue = ctx.missionId && MISSION_CUES[ctx.missionId];
+    text = lead + (cue ? cue + (lv >= 4 ? " 볼까?" : " 볼까요?") : "오늘은 ‘" + mission + "’만 " + focus);
+  }
+  if (sit === "levelup" && ctx.after === "feedback" && !/^아[, …]/.test(text)) text = "아, 그리고 " + text;
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
-  const body = o.v
-    ? fill(o.v)
-    : bubbles.map((b, i) => (i === 0 ? b : (endsWithHonorific(bubbles[i - 1], ctx.name) ? " " : ` [[pause ${PAUSE.between}]] `) + b)).join("");
-  const tone = toneFor(sit, lv, o.key);
-  return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice: `[[tone ${tone.preset} ${tone.intensity}]]${body}[[/]]`, tone };
+  const tone: Tone = onlyTip ? { preset: "normal", intensity: 0.85 } : toneFor(sit, ctx.stage, o.key);
+  if (set.emotion === "shy" || set.emotion === "affectionate") tone.intensity=Math.min(tone.intensity,.85);
+  const emotion = gateEmotion(onlyTip ? "encourage" : set.emotion, ctx.stage);
+  const wrap = (s: string) => `[[tone ${tone.preset} ${tone.intensity}]]${s}[[/]]`;
+  // 별도 낭독문을 쓰려면 말풍선과 같은 개수의 | 경계를 둔다. 문장 안의 쉼 표기는 보존한다.
+  const custom = o.v && !ctx.after ? fill(o.v).split("|") : [];
+  // 측정값을 짚을 때와 다시 시도할 방법을 건넬 때의 표정·어조를 나눈다.
+  const phrases = bubbles.map((bubble, i) => (custom.length === bubbles.length && custom[i].trim()) || bubble);
+  const templates = (o.v && custom.length === bubbles.length ? o.v : o.t).split("|");
+  const lines = phrases.map((phrase, i) => {
+    const advice = sit === "critique" && i === 1;
+    const template = templates[i] ?? "";
+    return {
+      text: advice ? `[[tone normal 0.85]]${phrase}[[/]]` : wrap(phrase),
+      emotion: advice ? gateEmotion("encourage", ctx.stage)
+        : i>0 && (sit==="praise_met"||sit==="praise_improved") && ctx.stage>=3 ? "proud"
+        : i>0 && sit==="before_question" ? "question" : emotion,
+      linked: i > 0 && endsWithHonorific(bubbles[i - 1], ctx.name),
+      address: addressIn(template, phrase, nameForLine(template, ctx.name)),
+    };
+  });
+  const body = lines.map((line, i) => {
+    const phrase = spokenText({ ...line, text: phrases[i] });
+    return (i ? pauseMarkup(lines[i - 1], line) : "") + phrase;
+  }).join("");
+  return { emotion, bubbles, lines, faces: lines.map(line => line.emotion), key: o.key, voice: wrap(body), tone };
 }
 
 /** 맥락 슬롯 값 — 기록·설정에 있는 것만. 없으면 키를 넣지 않는다 (그 줄은 후보에서 빠진다). */

@@ -5,6 +5,7 @@
 
 import type { SessionRecord } from "./types.ts";
 import type { Snapshot } from "./sense.ts";
+import { generalQuestions } from "../data/talks.ts";
 import { PERSONAS } from "../data/personas.ts";
 import { critiqueById } from "../data/kb.ts";
 import { applyJosa } from "./dialogue.ts";
@@ -37,20 +38,20 @@ export type Lamp = "ok" | "warn" | "na";
 export function liveJudge(s: Snapshot | null, pace: { min: number; max: number }): { attitude: Lamp; breaks: Lamp; flow: Lamp } {
   if (!s) return { attitude: "na", breaks: "na", flow: "na" };
   const attitude: Lamp = s.facing === null ? "na" : s.facing && s.facePresent !== false ? "ok" : "warn";
-  const breaks: Lamp = s.silenceSec > 6 || (s.fillersLastMin !== null && s.fillersLastMin >= 8) ? "warn" : "ok";
+  const breaks: Lamp = s.rmsDb === null && s.fillersLastMin === null ? "na" : s.silenceSec > 6 || (s.fillersLastMin !== null && s.fillersLastMin >= 8) ? "warn" : "ok";
   const flow: Lamp = s.pace20s === null ? "na" : s.pace20s > pace.max + 40 || s.pace20s < pace.min - 60 ? "warn" : "ok";
   return { attitude, breaks, flow };
 }
 
 /** 기기에서 만드는 준비 (밤 준비가 없거나 다리 서버가 없을 때) — 기록·설정에 있는 것만 쓴다 */
 export function localPrep(o: { today: string; topic?: string; sessions: SessionRecord[]; feedback?: DeepFeedback | null }): DailyPrep {
-  const last = o.sessions.at(-1);
+  const last = o.sessions[o.sessions.length - 1];
   const lastIssueId = o.feedback?.nextFocus && critiqueById(o.feedback.nextFocus) ? o.feedback.nextFocus : last?.findings[0]?.id;
   const issue = lastIssueId ? critiqueById(lastIssueId) : undefined;
   const topic = o.topic?.trim() || null;
   // 예상 질문: 지난 지적에 걸린 질문 먼저 → 아직 안 받은 질문 → 나머지 (3개)
   const asked = new Set(o.sessions.flatMap((x) => x.qa.map((q) => q.questionId)));
-  const all = PERSONAS.flatMap((p) => p.questions);
+  const all = PERSONAS.flatMap((p) => topic?p.questions:generalQuestions(p.id));
   const linked = issue ? all.filter((q) => q.links.includes(issue.id)) : [];
   const fresh = all.filter((q) => !asked.has(q.id));
   const questions = [...new Set([...linked, ...fresh, ...all].map((q) => q.text))].slice(0, 3);
@@ -58,10 +59,10 @@ export function localPrep(o: { today: string; topic?: string; sessions: SessionR
     date: o.today,
     source: "local",
     topic,
-    why: o.feedback ? "어제 피드백을 반영했어요." : topic ? "설정의 연구 주제예요." : null,
+    why: o.feedback ? "지난 피드백을 반영했어요." : topic ? "설정의 연구 주제예요." : null,
     questions,
-    summaryMission: topic ? applyJosa(`'${topic}'{~을}`) + ` 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.` : "지금 하는 연구를 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.",
-    recheck: issue ? `어제 짚은 '${issue.title}', 오늘 다시 볼게요.` : null,
+    summaryMission: topic ? applyJosa(`'${topic}'{~을}`) + ` 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.` : "내 발표를 1분 안에: 결론 한 문장 → 근거 하나 → 한계 하나.",
+    recheck: issue ? `지난번에 짚은 '${issue.title}', 오늘 다시 볼게요.` : null,
   };
 }
 

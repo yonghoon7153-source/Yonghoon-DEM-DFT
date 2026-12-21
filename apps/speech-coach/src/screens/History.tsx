@@ -1,15 +1,22 @@
+import { VideoLibrary } from "../components/VisualReport.tsx";
+import { MemoryAlbum } from "../components/MemoryAlbum.tsx";
 import { useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import { practiceDays, addDays } from "../lib/habit.ts";
 import { fmt } from "../lib/score.ts";
 import { sendForFeedback } from "../lib/loopSync.ts";
+import { hasBridge } from "../lib/deployment.ts";
+import RecordingPlayer from "../components/RecordingPlayer.tsx";
+import { cancelSources } from "../lib/drive.ts";
 import { deleteVideo } from "../lib/videoStore.ts";
 
 export default function History({ app }: { app: AppApi }) {
-  const { data, go, today, update, events, playEvent } = app;
+  const { data, go, today, update } = app;
+  const [fileMsg, setFileMsg] = useState<{id:string; text:string}|null>(null);
   const [sendMsg, setSendMsg] = useState<string | null>(null);
   const withMedia = [...data.sessions].reverse().filter((r) => r.video || r.deep || !r.videoSentAt).slice(0, 5);
   const days = useMemo(() => practiceDays(data.sessions), [data.sessions]);
+  const [showAll, setShowAll]=useState(false);
   const [month, setMonth] = useState(today.slice(0, 7));
   const first = new Date(month + "-01T00:00:00");
   const lead = first.getDay();
@@ -20,13 +27,56 @@ export default function History({ app }: { app: AppApi }) {
     setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
   };
   const recent = data.sessions.slice(-12);
-  const seen = events.filter((e) => data.seenEvents[e.id]);
+  const canSend = hasBridge(data.settings.bridgeUrl);
 
   return (
     <>
       <header className="top">
         <h1>기록</h1>
       </header>
+      <section className="card ledger">
+        <div className="row between"><h2>최근 연습</h2><span className="ledger-count">총 {data.sessions.length}회</span></div>
+        {data.sessions.length === 0 && <div className="empty">
+          <p>카메라나 마이크를 켜고 연습하면 결과가 여기에 남아요. 기기 없이 잰 시간은 저장되지 않아요.</p>
+          <button className="btn primary empty-start" onClick={() => go({ name:"live" })}>첫 연습 준비하기</button>
+        </div>}
+        <ul className="list" id="practice-ledger">
+          {[...data.sessions].reverse().slice(0,showAll?undefined:3).map((r) => (
+            <li key={r.id}>
+              <button className="link" onClick={() => go({ name: "report", id: r.id })}>
+                <b>{r.topic && r.topic+" · "}{r.date} <span className="link-more">결과 보기 ›</span></b>
+                <span className="muted small">{Math.floor(r.summary.durationSec / 60)}분 {Math.round(r.summary.durationSec % 60)}초 · 속도 {fmt(r.summary.syllablesPerMin)} · 질문 {r.qa.length}개</span>
+              </button>
+              {r.video && <RecordingPlayer media={r.video} />}
+              <button
+                className="btn ghost small"
+                aria-label={`${r.date} 기록 지우기`}
+                onClick={async () => {
+                  if (!confirm("기기에서 이 기록과 녹화·녹음, 대기 중인 전송을 지울까요? Drive 파일은 유지돼요.")) return;
+                  try {
+                    await cancelSources([r.id], true);
+                    if (typeof indexedDB !== "undefined") await deleteVideo(r.video?.key || r.id);
+                    try { sessionStorage.removeItem("frames:" + r.id); } catch { /* 세션 저장소가 막힌 경우 */ }
+                    update(d => ({ ...d, sessions: d.sessions.filter(x=>x.id!==r.id),
+                      openingMemory: d.openingMemory?.sessionId===r.id ? undefined : d.openingMemory }));
+                  } catch { setSendMsg("기기 저장소를 확인한 뒤 다시 시도해 주세요."); }
+                }}
+              >
+                지우기
+              </button>
+            </li>
+          ))}
+        </ul>
+        {data.sessions.length>3&&<button type="button" className="btn small" aria-expanded={showAll} aria-controls="practice-ledger"
+          onClick={()=>setShowAll(!showAll)}>{showAll?"최근 3개만 보기":"이전 기록 "+(data.sessions.length-3)+"개 더 보기"}</button>}
+        {sendMsg&&<p role="status" className="small">{sendMsg}</p>}
+      </section>
+      <details className="card history-panel">
+        <summary>영상 파일 분석</summary>
+      <VideoLibrary app={app} />
+      </details>
+      <details className="card history-panel">
+        <summary>연습 달력 · 이번 달 {[...days].filter(d=>d.startsWith(month)).length}일</summary>
       <section className="card">
         <div className="row between">
           <button className="btn ghost" aria-label="이전 달" onClick={() => shift(-1)}>
@@ -53,7 +103,7 @@ export default function History({ app }: { app: AppApi }) {
           이번 달 {[...days].filter((d) => d.startsWith(month)).length}일 연습 · 지난 4주 {[...days].filter((d) => d > addDays(today, -28)).length}/28일
         </p>
       </section>
-
+      </details>
       {recent.length > 1 && (
         <section className="card">
           <h2>흐름 (최근 {recent.length}회)</h2>
@@ -63,15 +113,19 @@ export default function History({ app }: { app: AppApi }) {
         </section>
       )}
 
+      <details className="card history-panel">
+        <summary>다음날 피드백 · 파일 관리</summary>
       <section className="card">
         <h2>다음날 피드백</h2>
-        <p className="muted small">영상은 이 기기에만 있어요. '피드백 받기' 를 누르면 받아쓰기·지표·질문답과 영상이 이 PC 의 다리 서버로만 가고, 밤에 Codex 가 보고 다음날 여기 들어와요. 지금 Codex 는 영상 화면을 보지 않고 받아쓰기·지표로 판단해요.</p>
-        {sendMsg && <p className="small" role="status">{sendMsg}</p>}
+        <p className="muted small">{canSend
+          ? "‘피드백 받기’를 누르면 받아쓰기·지표·질문답과 영상이 연결된 다리 서버로 전송돼요. Codex는 받아쓰기와 지표를 바탕으로 다음날 피드백을 준비해요."
+          : "녹화는 이 기기에 저장돼요. 다음날 피드백은 설정에서 다리 서버를 연결하면 요청할 수 있어요."}</p>
+
         <ul className="list">
           {withMedia.map((r) => (
             <li key={r.id} className="fb">
               <div>
-                <b>{r.date}</b> <span className="muted small">{r.video ? `영상 ${(r.video.bytes / 1048576).toFixed(1)} MB` : "영상 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
+                <b>{r.topic && r.topic+" · "}{r.date}</b> <span className="muted small">{r.video ? `${r.video.mime.startsWith("audio/") ? "녹음" : "녹화"} ${(r.video.bytes / 1048576).toFixed(1)} MB` : "저장 파일 없음"}{r.videoSentAt ? " · 보냄" : ""}</span>
                 {r.deep ? (
                   <div className="deep">
                     {r.deep.content.length > 0 && <p><span className="tag">내용</span> {r.deep.content[0]}</p>}
@@ -84,16 +138,16 @@ export default function History({ app }: { app: AppApi }) {
                 )}
               </div>
               <div className="row">
-                {!r.videoSentAt && (
+                {canSend && !r.videoSentAt && (
                   <button
                     className="btn small"
                     onClick={() =>
                       void sendForFeedback(data.settings.bridgeUrl, r, true)
                         .then((at) => {
                           update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, videoSentAt: at } : x)) }));
-                          setSendMsg("보냈어요. 오늘 밤 준비 때 피드백이 만들어져요.");
+                          setFileMsg({id:r.id,text:"보냈어요. 오늘 밤 준비 때 피드백이 만들어져요."});
                         })
-                        .catch(() => setSendMsg("다리 서버에 못 닿았어요. PC 에서 npm run bridge 가 켜져 있는지 확인해 주세요."))
+                        .catch(() => setFileMsg({id:r.id,text:"PC 리뷰 서버에 연결되지 않았어요. 설정의 심층 리뷰에서 주소를 확인하세요."}))
                     }
                   >
                     피드백 받기
@@ -102,55 +156,29 @@ export default function History({ app }: { app: AppApi }) {
                 {r.video && (
                   <button
                     className="btn ghost small"
-                    onClick={() => void deleteVideo(r.video!.key).then(() => update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === r.id ? { ...x, video: undefined } : x)) })))}
+                    onClick={async () => {
+                      if (!r.video) return;
+                      try {
+                        await cancelSources([r.video.key]);
+                        await deleteVideo(r.video.key);
+                        update((d) => ({
+                          ...d,
+                          sessions: d.sessions.map((x) => x.id === r.id ? { ...x, video: undefined, recordingNotice: undefined } : x),
+                        }));
+                      } catch { setFileMsg({id:r.id,text:"파일을 지우지 못했어요. 저장소 권한을 확인해 주세요."}); }
+                    }}
                   >
-                    영상 지우기
+                    파일 지우기
                   </button>
                 )}
               </div>
+              {fileMsg?.id===r.id&&<p role="status" className="small">{fileMsg.text}</p>}
             </li>
           ))}
         </ul>
       </section>
-
-      <section className="plain">
-        <h2>연습 목록</h2>
-        {data.sessions.length === 0 && <p className="muted">아직 연습이 없어요. 홈에서 미션을 시작해 보세요.</p>}
-        <ul className="list">
-          {[...data.sessions].reverse().map((r) => (
-            <li key={r.id}>
-              <button className="link" onClick={() => go({ name: "report", id: r.id })}>
-                {r.date} · {Math.round(r.summary.durationSec / 60)}분 · 속도 {fmt(r.summary.syllablesPerMin)} · 질문 {r.qa.length}
-              </button>
-              <button
-                className="btn ghost small"
-                aria-label={`${r.date} 기록 지우기`}
-                onClick={() => update((d) => ({ ...d, sessions: d.sessions.filter((x) => x.id !== r.id) }))}
-              >
-                지우기
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="plain">
-        <h2>추억 앨범</h2>
-        {seen.length === 0 ? (
-          <p className="muted small">아직 본 이벤트가 없어요.</p>
-        ) : (
-          <ul className="list">
-            {seen.map((e) => (
-              <li key={e.id}>
-                <button className="link" onClick={() => playEvent(e, true)}>
-                  {e.title} · {data.seenEvents[e.id]}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {data.eventErrors.length > 0 && <p className="warn-box small">이벤트 파일 오류: {data.eventErrors.join(" / ")}</p>}
-      </section>
+      </details>
+      <MemoryAlbum app={app} />
     </>
   );
 }

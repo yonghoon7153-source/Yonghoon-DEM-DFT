@@ -1,8 +1,14 @@
-// 기기 안 측정 — 마이크(Web Audio) · 받아쓰기(Web Speech) · 얼굴(MediaPipe). 원본 영상·음성은 저장하지 않는다.
-// 못 하는 것: 시선을 '눈 맞춤'으로 재지 않는다 — 얼굴이 카메라 쪽을 향한 비율(대리 지표)만 잰다.
-//             받아쓰기는 브라우저가 Google/Apple 서버로 보낼 수 있다 (설정에서 끌 수 있음 · docs/02_prd.md §6.1).
+// 기기 안 측정 — 마이크(Web Audio) · 받아쓰기(Web Speech) · 얼굴(MediaPipe). 녹화는 설정에 따라 기기에만 저장.
+// 시선은 얼굴 방향과 눈 움직임으로 추정한다. 실제 눈 맞춤·감정은 판정하지 않는다.
+//             받아쓰기는 브라우저가 Google/Apple 서버로 보낼 수 있다 (설정에서 끌 수 있음 · docs/02_prd.md `6.1).
 
+import { LocalVision } from "./videoAnalysis.ts";
+import { VisionStats } from "./visual.ts";
 import type { MetricSummary, TimelineEvent } from "./types.ts";
+
+import { acquireMedia, createAudioContext, live, stopTracks } from "./media.ts";
+import { beginRecording, type Recorder } from "./recording.ts";
+export { mediaErrorMessage } from "./media.ts";
 
 export const FILLERS = ["음", "어", "아", "저", "그", "이제", "약간", "뭐", "그러니까", "막", "좀"];
 const HOOK_WORDS = ["결론", "한 가지", "핵심", "보여드릴", "오늘"];
@@ -23,12 +29,18 @@ export function countFillers(text: string): Record<string, number> {
   return out;
 }
 
+export function reliable(value:unknown){
+  return typeof value==="number" && Number.isFinite(value) && value>=.5 && value<=1;
+}
+
 interface Seg {
+  trusted:boolean;
   t: number; // 시작 기준 초
   text: string;
 }
 
 export interface Snapshot {
+  uncertain?:boolean;
   t: number;
   rmsDb: number | null;
   speaking: boolean;
@@ -49,7 +61,15 @@ export interface SenseOptions {
   keywords: string[];
   onTick: (s: Snapshot) => void;
   record?: boolean; // 연습 영상 녹화 (기기 저장용 · 낮은 비트레이트)
+  manual?: boolean;
+  onInterrupted?: (message: string) => void;
+  onWarning?: (message: string) => void;
 }
+
+export type StartResult = {
+  status: "active" | "audioOnly" | "videoOnly" | "manual" | "failed" | "cancelled";
+  warnings: string[];
+};
 
 type SR = {
   lang: string;
@@ -62,44 +82,40 @@ type SR = {
   stop(): void;
 };
 
-export function sttSupported(): boolean {
-  const w = window as any;
-  return !!(w.SpeechRecognition || w.webkitSpeechRecognition);
+function recognitionAPI() {
+  try {
+    const w = window as any;
+    return typeof w.SpeechRecognition === "function" ? w.SpeechRecognition : w.webkitSpeechRecognition;
+  } catch { return undefined; }
 }
+
+export const sttSupported = () => typeof recognitionAPI() === "function";
 
 export class Sensor {
   private opts: SenseOptions;
-  private t0 = 0;
   private stream: MediaStream | null = null;
-  private recorder: MediaRecorder | null = null;
-  private chunks: Blob[] = [];
-  private videoDone: Promise<Blob | null> = Promise.resolve(null);
   private ctx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private buf = new Float32Array(2048);
   private sr: SR | null = null;
   private srWanted = false;
+  private restart: number | null = null;
+  private stopped = false; // 한 시도에 한 Sensor. 권한 대기 중 취소도 포함한다.
   private segs: Seg[] = [];
   private interim = "";
-  private face: any = null;
-  private faceFrames = 0;
-  private faceSeen = 0;
-  private faceFacing = 0;
-  private smileSum = 0;
-  private lastFace: { present: boolean; facing: boolean } | null = null;
+  private vision: LocalVision | null = null;
+  private visuals = new VisionStats();
+  private lastFace: { present: boolean; gaze: boolean | null } | null = null;
   private volSum = 0;
   private volN = 0;
   private speakingSec = 0;
-  private noiseFloor = -60;
+  private recentLevels: number[] = [];
   private silenceStart: number | null = null;
   private longPauses = 0;
   private pitches: number[] = [];
   private timer: number | null = null;
   private raf: number | null = null;
   private lastFaceAt = 0;
-  private paused = false;
-  private pausedTotal = 0;
-  private pausedAt = 0;
   timeline: TimelineEvent[] = [];
   micOk = false;
   camOk = false;
@@ -109,116 +125,187 @@ export class Sensor {
     this.opts = opts;
   }
 
-  now(): number {
-    const p = this.paused ? performance.now() - this.pausedAt : 0;
-    return (performance.now() - this.t0 - this.pausedTotal - p) / 1000;
+  // 측정 통계는 세션 단위, 장치와 파일은 연결 한 번 단위로 관리한다.
+  private epoch = 0;
+  private activeSince: number | null = null;
+  private elapsed = 0;
+  private micElapsed = 0;
+  private analyserWorked = false;
+  private hadAudio = false;
+  private byteBuf = new Uint8Array(2048);
+  private clips: Promise<Blob | null>[] = [];
+  private recorder: Recorder | null = null;
+  private preview: MediaStream | null = null;
+  private detach: (() => void)[] = [];
+  get recording() { return this.recorder !== null; }
+  get running() { return this.activeSince !== null; }
+  private everStarted = false;
+  get started() { return this.everStarted; }
+
+  private seconds() {
+    return this.activeSince === null ? 0 : (performance.now() - this.activeSince) / 1000;
   }
 
-  async start(): Promise<string[]> {
+  now(): number {
+    return this.elapsed + this.seconds();
+  }
+
+  async start(): Promise<StartResult> {
     const warnings: string[] = [];
-    if (!navigator.mediaDevices?.getUserMedia) {
-      warnings.push(mediaErrorMessage(null, "mic"));
-      this.t0 = performance.now();
-      return warnings;
-    }
-    try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
-        video: this.opts.useCamera ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false,
-      });
-    } catch (e1) {
-      try {
-        this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (this.opts.useCamera) warnings.push(mediaErrorMessage(e1, "camera"));
-      } catch (e2) {
-        warnings.push(mediaErrorMessage(e2, "mic"));
+    const cancelled: StartResult = { status: "cancelled", warnings: [] };
+    if (this.stopped || this.running) return cancelled;
+    const id = ++this.epoch;
+    const current = () => !this.stopped && this.epoch === id;
+    const fail = (messages: string[]): StartResult => {
+      this.disconnect();
+      return { status: "failed", warnings: messages };
+    };
+    if (!this.opts.manual) {
+      // getUserMedia와 AudioContext 재개를 같은 사용자 탭에서 시작한다.
+      const input = acquireMedia(this.opts.useCamera, current);
+      const ctx = this.ctx = createAudioContext();
+      const ready = this.resumeAudio(ctx);
+      const result = await input;
+      if (!current()) {
+        stopTracks(result.stream);
+        return cancelled;
       }
-    }
-    this.t0 = performance.now();
-    if (this.opts.record && this.stream && typeof MediaRecorder !== "undefined") {
-      try {
-        const mime = ["video/webm;codecs=vp9,opus", "video/webm", "video/mp4"].find((m) => MediaRecorder.isTypeSupported?.(m));
-        const rec = new MediaRecorder(this.stream, { mimeType: mime, videoBitsPerSecond: 600_000, audioBitsPerSecond: 48_000 });
-        this.videoDone = new Promise((res) => {
-          rec.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
-          rec.onstop = () => res(this.chunks.length ? new Blob(this.chunks, { type: rec.mimeType || mime || "video/webm" }) : null);
-          rec.onerror = () => res(null);
+      if (!result.stream) return fail(result.warnings);
+      warnings.push(...result.warnings);
+      const stream = this.stream = result.stream;
+      const hasAudio = () => stream.getAudioTracks().some(live);
+      const hasVideo = () => stream.getVideoTracks().some(live);
+      if (ctx && hasAudio() && await ready) {
+        if (!current()) return cancelled;
+        try {
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 2048;
+          ctx.createMediaStreamSource(stream).connect(analyser);
+          this.analyser = analyser;
+        } catch { /* 녹화기와 카메라는 Web Audio 없이도 쓸 수 있다. */ }
+      }
+      if (!current()) return cancelled;
+      this.micOk = hasAudio();
+      this.camOk = hasVideo();
+      if (!this.camOk && !this.micOk) return fail(["장치 연결이 끊어졌어요. 다시 시도해 주세요."]);
+      if (!this.analyser) {
+        this.closeAudio();
+        if (this.micOk) warnings.push("음량과 쉼을 측정할 수 없어요. 다른 앱에서 사용 중인 오디오를 닫고 다시 시도해 주세요.");
+      }
+      if (this.opts.record) {
+        const recorder = beginRecording(stream, (message) => {
+          if (!current()) return;
+          if (!this.running) warnings.push(message);
+          else {
+            this.recorder = null;
+            this.opts.onWarning?.(message);
+          }
         });
-        rec.start(5000);
-        this.recorder = rec;
-      } catch {
-        warnings.push("이 브라우저에서는 영상을 저장할 수 없어요. 측정은 그대로 해요.");
+        this.recorder = recorder;
+        this.clips.push(recorder?.done ?? Promise.resolve(null));
+      }
+      if (!this.camOk && !this.analyser && !this.recorder) return fail(warnings);
+      this.hadAudio ||= this.micOk;
+      for (const track of stream.getTracks()) {
+        if (typeof track.addEventListener !== "function" || !live(track)) continue;
+        const lost = () => {
+          if (!current()) return;
+          this.disconnect();
+          this.opts.onInterrupted?.(`${track.kind === "audio" ? "마이크" : "카메라"} 연결이 끊어졌어요. 장치를 확인하고 다시 연결해 주세요.`);
+        };
+        track.addEventListener("ended", lost);
+        this.detach.push(() => track.removeEventListener("ended", lost));
       }
     }
-    if (this.stream?.getAudioTracks().length) {
-      this.micOk = true;
-      this.ctx = new AudioContext();
-      const src = this.ctx.createMediaStreamSource(this.stream);
-      this.analyser = this.ctx.createAnalyser();
-      this.analyser.fftSize = 2048;
-      src.connect(this.analyser);
-    }
-    if (this.stream?.getVideoTracks().length && this.opts.video) {
-      this.camOk = true;
-      this.opts.video.srcObject = this.stream;
-      this.opts.video.muted = true;
-      await this.opts.video.play().catch(() => undefined);
-      this.loadFace().catch(() => warnings.push("얼굴 인식 모델을 못 불러왔어요. 목소리만 잴게요."));
-    }
-    if (this.opts.useStt) {
-      if (sttSupported()) this.startStt();
-      else warnings.push("이 브라우저는 받아쓰기를 지원하지 않아요. 속도·군말은 '못 잼'으로 남아요.");
+    this.everStarted = true;
+    this.recentLevels.length = 0; // 재연결하면 다른 마이크일 수 있다.
+    this.activeSince = performance.now();
+    this.interim = "";
+    this.sttOk = false;
+    if (this.camOk && this.opts.video) this.attachPreview(this.opts.video);
+    if (this.micOk && this.opts.useStt) {
+      try {
+        if (sttSupported()) this.startStt();
+        else warnings.push("받아쓰기를 지원하지 않아요. 속도·군말은 제외하고 질문과 연습은 계속할 수 있어요.");
+      } catch {
+        this.stopStt();
+        warnings.push("받아쓰기를 시작할 수 없어요. 질문과 연습은 계속할 수 있어요.");
+      }
     }
     this.timer = window.setInterval(() => this.tick(), 100);
-    return warnings;
+    return { status: this.opts.manual ? "manual" : this.camOk ? (this.micOk ? "active" : "videoOnly") : "audioOnly", warnings };
   }
 
-  private async loadFace() {
-    const vision = await import("@mediapipe/tasks-vision");
-    const fileset = await vision.FilesetResolver.forVisionTasks(new URL("mediapipe/wasm", document.baseURI).href);
-    this.face = await vision.FaceLandmarker.createFromOptions(fileset, {
-      baseOptions: { modelAssetPath: new URL("models/face_landmarker.task", document.baseURI).href, delegate: "GPU" },
-      runningMode: "VIDEO",
-      numFaces: 1,
-      outputFaceBlendshapes: true,
-      outputFacialTransformationMatrixes: true,
-    });
+  private async resumeAudio(ctx: AudioContext | null): Promise<boolean> {
+    if (!ctx) return false;
+    if (ctx.state === "running") return true;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        ctx.resume(),
+        new Promise<void>((resolve) => { timeout = setTimeout(resolve, 2000); }),
+      ]);
+      return String(ctx.state) === "running";
+    } catch { return false; }
+    finally { clearTimeout(timeout); }
+  }
+
+  // iOS는 화면에 붙은 음소거 인라인 비디오에서 재생을 시작해야 한다.
+  attachPreview(video: HTMLVideoElement) {
+    if (!this.stream || !this.camOk || !this.running || (this.preview && video.srcObject === this.preview)) return;
+    const id = this.epoch;
+    this.opts.video = video;
+    const warn = () => {
+      if (id === this.epoch) this.opts.onWarning?.("카메라 미리보기를 열 수 없어요. 멈춤을 누른 뒤 다시 연결하거나 카메라를 끄고 연습해 주세요.");
+    };
+    try {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("webkit-playsinline", "");
+      // WebKit은 오디오 첫 패킷이 오지 않으면 영상 디코딩까지 기다릴 수 있다.
+      // 미리보기만 같은 비디오 트랙을 공유한다. 녹화는 원래 오디오+비디오 스트림으로 한다.
+      this.preview = this.stream;
+      if (this.micOk && typeof MediaStream === "function") {
+        try { this.preview = new MediaStream(this.stream.getVideoTracks()); }
+        catch { /* 구형 기기는 원본 스트림으로 재생 */ }
+      }
+      video.srcObject = this.preview;
+      void Promise.resolve(video.play()).then(() => {
+        if (id !== this.epoch) return;
+        void this.loadFace(id).catch(() => {
+          if (id === this.epoch) this.opts.onWarning?.("얼굴 방향 분석을 사용할 수 없어요. 미리보기와 연습은 계속할 수 있어요.");
+        });
+      }, warn);
+    } catch { warn(); }
+  }
+
+  private async loadFace(id: number) {
+    const vision = new LocalVision(message => { if (id === this.epoch) this.opts.onWarning?.(message); });
+    this.vision = vision;
+    await vision.open();
+    if (id !== this.epoch) return vision.close();
+    let lastVideoTime = -1;
+    let interval = 175;
     const loop = () => {
+      if (id !== this.epoch) return;
       this.raf = requestAnimationFrame(loop);
       const v = this.opts.video;
       const t = performance.now();
-      if (!v || this.paused || v.readyState < 2 || t - this.lastFaceAt < 80) return; // ≈12 fps
+      if (!v || v.readyState < 2 || t - this.lastFaceAt < interval || v.currentTime === lastVideoTime) return;
+      lastVideoTime = v.currentTime;
       this.lastFaceAt = t;
-      try {
-        const r = this.face.detectForVideo(v, t);
-        this.faceFrames++;
-        const present = r.faceLandmarks?.length > 0;
-        let facing = false;
-        if (present) {
-          this.faceSeen++;
-          const m = r.facialTransformationMatrixes?.[0]?.data as number[] | undefined;
-          const bs: Record<string, number> = {};
-          for (const c of r.faceBlendshapes?.[0]?.categories ?? []) bs[c.categoryName] = c.score;
-          if (m) {
-            const yaw = (Math.asin(Math.max(-1, Math.min(1, -m[2]))) * 180) / Math.PI;
-            const pitch = (Math.atan2(m[6], m[10]) * 180) / Math.PI;
-            const lookAway = Math.max(bs.eyeLookOutLeft ?? 0, bs.eyeLookOutRight ?? 0, bs.eyeLookDownLeft ?? 0);
-            facing = Math.abs(yaw) < 15 && Math.abs(pitch) < 15 && lookAway < 0.5;
-          }
-          if (facing) this.faceFacing++;
-          this.smileSum += ((bs.mouthSmileLeft ?? 0) + (bs.mouthSmileRight ?? 0)) / 2;
-        }
-        this.lastFace = { present, facing };
-      } catch {
-        /* 한 프레임 실패는 넘긴다 */
-      }
+      this.lastFace = vision.sample(v, Math.round(t), this.visuals);
+      // 느린 기기는 분석 주기를 늘려 녹음·미리보기와 기본 조작에 시간을 남긴다.
+      interval = Math.min(750, Math.max(175, (performance.now()-t)*4));
     };
     loop();
   }
 
+  visualSummary() { return this.visuals.finish("live"); }
+
   private startStt() {
-    const w = window as any;
-    const C = w.SpeechRecognition || w.webkitSpeechRecognition;
+    const C = recognitionAPI();
     const sr: SR = new C();
     sr.lang = "ko-KR";
     sr.continuous = true;
@@ -227,64 +314,112 @@ export class Sensor {
       let interim = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
-        if (res.isFinal) this.segs.push({ t: this.now(), text: res[0].transcript.trim() });
+        if (res.isFinal) this.segs.push({ t: this.now(), text: res[0].transcript.trim(), trusted:reliable(res[0].confidence) });
         else interim += res[0].transcript;
       }
       this.interim = interim;
       this.sttOk = true;
     };
+    const unavailable = () => {
+      if (!this.srWanted) return;
+      this.srWanted = false;
+      this.interim = "";
+      this.sttOk = false;
+      this.opts.onWarning?.("받아쓰기가 중단됐어요. 음성 인식 권한과 네트워크를 확인해 주세요. 질문과 연습은 계속할 수 있어요.");
+    };
     sr.onerror = (e: any) => {
-      if (e?.error === "not-allowed" || e?.error === "service-not-allowed") this.srWanted = false;
+      if (e?.error !== "no-speech") unavailable();
     };
     sr.onend = () => {
-      if (this.srWanted && !this.paused) setTimeout(() => this.srWanted && sr.start(), 250); // 크롬은 몇십 초마다 끊는다
+      if (this.restart !== null) clearTimeout(this.restart);
+      if (this.srWanted) this.restart = window.setTimeout(() => {
+        if (!this.srWanted || this.sr !== sr) return;
+        try { sr.start(); } catch { unavailable(); }
+      }, 250);
     };
     this.sr = sr;
     this.srWanted = true;
-    try {
-      sr.start();
-    } catch {
-      /* 이미 시작됨 */
-    }
+    sr.start();
   }
 
-  pause(on: boolean) {
-    if (on === this.paused) return;
-    this.paused = on;
-    if (on) {
-      this.pausedAt = performance.now();
-      this.ctx?.suspend();
-      try {
-        this.sr?.stop();
-      } catch {
-        /* */
-      }
-    } else {
-      this.pausedTotal += performance.now() - this.pausedAt;
-      this.ctx?.resume();
-      if (this.srWanted)
-        try {
-          this.sr?.start();
-        } catch {
-          /* */
-        }
-    }
+  private stopStt() {
+    this.srWanted = false;
+    if (this.restart !== null) clearTimeout(this.restart);
+    this.restart = null;
+    const sr = this.sr;
+    this.sr = null;
+    if (!sr) return;
+    sr.onend = sr.onerror = sr.onresult = null;
+    try { sr.stop(); } catch { /* 이미 닫힌 인식기 */ }
+  }
+
+  private closeAudio() {
+    const ctx = this.ctx;
+    this.analyser = null;
+    this.ctx = null;
+    try { void ctx?.close?.()?.catch(() => undefined); } catch { /* 종료된 Web Audio */ }
+  }
+
+  // 숨김, 화면 잠금, 장치 분리, 일시정지 모두 동일하게 해제한다. 재획득은 다음 사용자 탭에서만 한다.
+  disconnect() {
+    this.epoch++;
+    if (this.analyser && this.analyserWorked) this.micElapsed += this.seconds();
+    this.elapsed = this.now();
+    this.activeSince = null;
+    if (this.timer !== null) clearInterval(this.timer);
+    if (this.raf !== null) cancelAnimationFrame(this.raf);
+    this.timer = this.raf = null;
+    for (const off of this.detach.splice(0)) off();
+    this.stopStt();
+    this.recorder?.stop();
+    this.recorder = null;
+    const video = this.opts.video;
+    try {
+      if (video && video.srcObject === this.preview) video.srcObject = null;
+    } catch { /* 아래에서 트랙을 직접 종료한다. */ }
+    this.preview = null;
+    this.opts.video = null;
+    stopTracks(this.stream);
+    this.stream = null;
+    this.closeAudio();
+    this.vision?.close();
+    this.vision = this.lastFace = null;
+    this.visuals.resetMovement();
+    this.silenceStart = null;
+    this.micOk = this.camOk = false;
   }
 
   private tick() {
-    if (this.paused) return;
+    if (!this.running) return;
     const t = this.now();
     let rmsDb: number | null = null;
     let level = 0;
     let speaking = false;
     if (this.analyser) {
-      this.analyser.getFloatTimeDomainData(this.buf);
+      try {
+        if (typeof this.analyser.getFloatTimeDomainData === "function") this.analyser.getFloatTimeDomainData(this.buf);
+        else {
+          this.analyser.getByteTimeDomainData(this.byteBuf);
+          for (let i = 0; i < this.buf.length; i++) this.buf[i] = (this.byteBuf[i] - 128) / 128;
+        }
+        this.analyserWorked = true;
+      } catch {
+        this.closeAudio();
+        this.silenceStart = null;
+        this.opts.onWarning?.("이 브라우저에서는 음량과 쉼을 측정할 수 없어요.");
+        return;
+      }
       let s = 0;
       for (const x of this.buf) s += x * x;
       const rms = Math.sqrt(s / this.buf.length);
       rmsDb = 20 * Math.log10(rms + 1e-9);
-      if (t < 2) this.noiseFloor = Math.max(this.noiseFloor, rmsDb); // 처음 2초 = 배경 소음
-      const th = Math.max(this.noiseFloor + 10, -50);
+      // 첫마디나 탭 소리가 커도 나머지 세션이 무음이 되지 않도록
+      // 최근 약 4초에서 가장 조용한 10% 지점을 배경으로 추정한다.
+      this.recentLevels.push(rmsDb);
+      if (this.recentLevels.length > 40) this.recentLevels.shift();
+      const sorted = this.recentLevels.slice().sort((a, b) => a - b);
+      const background = sorted[Math.floor((sorted.length - 1) / 10)];
+      const th = Math.max(-50, Math.min(-32, background + 10));
       speaking = rmsDb > th;
       level = Math.max(0, Math.min(1, (rmsDb - th) / 25));
       if (speaking) {
@@ -303,9 +438,10 @@ export class Sensor {
       } else if (this.silenceStart === null) this.silenceStart = t;
     }
     const recent = this.segs.filter((x) => x.t > t - 20);
-    const pace20s = this.sttOk && t > 10 ? (countSyllables(recent.map((x) => x.text).join(" ")) / Math.min(20, t)) * 60 : null;
+    const uncertain=this.segs.some(x=>!x.trusted && x.t>t-60);
+    const pace20s = !uncertain && recent.length && this.sttOk && t > 10 ? (countSyllables(recent.map((x) => x.text).join(" ")) / Math.min(20, t)) * 60 : null;
     const lastMin = this.segs.filter((x) => x.t > t - 60).map((x) => x.text).join(" ");
-    const fillersLastMin = this.sttOk ? Object.values(countFillers(lastMin)).reduce((a, b) => a + b, 0) : null;
+    const fillersLastMin = this.sttOk && !uncertain && lastMin ? Object.values(countFillers(lastMin)).reduce((a, b) => a + b, 0) : null;
     this.opts.onTick({
       t,
       rmsDb,
@@ -313,18 +449,22 @@ export class Sensor {
       level,
       pace20s,
       fillersLastMin,
-      facing: this.lastFace ? this.lastFace.facing : null,
+      facing: this.lastFace?.gaze ?? null,
       facePresent: this.lastFace ? this.lastFace.present : null,
       silenceSec: this.silenceStart === null ? 0 : t - this.silenceStart,
       interim: this.interim,
-      sttOk: this.sttOk,
+      sttOk: this.sttOk, uncertain,
     });
   }
 
   /** from 초 이후 받아쓰기 */
-  textSince(from: number): { text: string; first5s: string } {
+  textSince(from: number): { text: string; first5s: string; trusted:boolean } {
     const xs = this.segs.filter((s) => s.t >= from);
-    return { text: xs.map((s) => s.text).join(" "), first5s: xs.filter((s) => s.t < from + 7).map((s) => s.text).join(" ") };
+    return { text: xs.map((s) => s.text).join(" "), trusted: xs.every(x=>x.trusted), first5s: xs.filter((s) => s.t < from + 7).map((s) => s.text).join(" ") };
+  }
+
+  reliableTranscript(){
+    return this.segs.every(s=>s.trusted)?this.transcript():"";
   }
 
   transcript(): string {
@@ -338,36 +478,28 @@ export class Sensor {
     const c = document.createElement("canvas");
     c.width = 320;
     c.height = Math.round((320 * v.videoHeight) / v.videoWidth);
-    c.getContext("2d")!.drawImage(v, 0, 0, c.width, c.height);
-    return c.toDataURL("image/jpeg", 0.7);
+    try {
+      c.getContext("2d")!.drawImage(v, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.7);
+    } catch { return null; }
   }
 
   private result: MetricSummary | null = null;
 
-  /** 녹화한 영상 (녹화 안 했거나 실패면 null) — stop() 뒤에 부른다 */
+  recordings() {
+    return Promise.all(this.clips);
+  }
+
   video(): Promise<Blob | null> {
-    return this.videoDone;
+    return this.clips[0] ?? Promise.resolve(null);
   }
 
   stop(excludeFrom?: { from: number; to: number }[]): MetricSummary {
-    if (this.result) return this.result; // 두 번 불려도 한 번만 닫는다
-    if (this.recorder && this.recorder.state !== "inactive") this.recorder.stop();
-    if (this.timer) clearInterval(this.timer);
-    if (this.raf) cancelAnimationFrame(this.raf);
-    this.srWanted = false;
-    try {
-      this.sr?.stop();
-    } catch {
-      /* */
-    }
-    this.stream?.getTracks().forEach((tr) => tr.stop());
-    this.ctx?.close();
-    try {
-      this.face?.close();
-    } catch {
-      /* */
-    }
-    const dur = this.now();
+    if (this.result) return this.result;
+    this.stopped = true;
+    this.disconnect();
+    const dur = this.elapsed;
+    const visual = this.visualSummary();
     const talkSegs = this.segs.filter((s) => !(excludeFrom ?? []).some((r) => s.t >= r.from && s.t <= r.to));
     const text = talkSegs.map((s) => s.text).join(" ");
     const speakMin = Math.max(this.speakingSec, 1) / 60;
@@ -380,22 +512,26 @@ export class Sensor {
     const semis = this.pitches.map((hz) => 12 * Math.log2(hz / 100));
     const mean = semis.reduce((a, b) => a + b, 0) / (semis.length || 1);
     const std = Math.sqrt(semis.reduce((a, b) => a + (b - mean) ** 2, 0) / (semis.length || 1));
-    const stt = this.sttOk && text.length > 0;
+    const uncertain=talkSegs.some(s=>!s.trusted);
+    const stt = text.length > 0 && !uncertain;
+    const timedSpeech = stt && this.speakingSec >= 1;
     return (this.result = {
       durationSec: Math.round(dur),
       speakingSec: Math.round(this.speakingSec),
-      sttAvailable: stt,
-      micAvailable: this.micOk,
-      camAvailable: this.camOk && this.faceFrames > 0,
-      syllablesPerMin: stt ? Math.round(countSyllables(text) / speakMin) : null,
-      fillersPerMin: stt ? +(fillers / speakMin).toFixed(1) : null,
+      sttAvailable: stt, uncertain,
+      micAvailable: this.hadAudio,
+      volumeAvailable: this.analyserWorked,
+      camAvailable: visual.samples > 0,
+      syllablesPerMin: timedSpeech ? Math.round(countSyllables(text) / speakMin) : null,
+      fillersPerMin: timedSpeech ? +(fillers / speakMin).toFixed(1) : null,
       fillerCounts,
-      longPausesPer3Min: this.micOk && dur > 20 ? +((this.longPauses / dur) * 180).toFixed(1) : null,
+      longPausesPer3Min: this.micElapsed > 20 && this.speakingSec > 3 ? +((this.longPauses / this.micElapsed) * 180).toFixed(1) : null,
       meanVolumeDb: this.volN ? +(this.volSum / this.volN).toFixed(1) : null,
       pitchStdSemitones: semis.length >= 20 ? +std.toFixed(2) : null,
-      cameraFacingPct: this.faceSeen ? Math.round((this.faceFacing / this.faceSeen) * 100) : null,
-      facePresentPct: this.faceFrames ? Math.round((this.faceSeen / this.faceFrames) * 100) : null,
-      smileMean: this.faceSeen ? +(this.smileSum / this.faceSeen).toFixed(2) : null,
+      // N-GAZE는 눈을 관찰한 표본만 채점한다. 얼굴 각도만 있으면 별도 관찰치로 보여 준다.
+      cameraFacingPct: visual.gaze,
+      facePresentPct: visual.facePresence,
+      smileMean: visual.smile,
       keywordHitPct: stt && kws.length ? Math.round((hits.length / kws.length) * 100) : null,
       hookInFirstMinute: stt ? (HOOK_WORDS.some((w) => first.includes(w)) ? 1 : 0) : null,
       missedKeywords: stt ? kws.filter((k) => !hits.includes(k)) : [],
@@ -421,16 +557,4 @@ export function pitchHz(buf: Float32Array, rate: number): number | null {
     }
   }
   return best / e0 > 0.5 && bestLag ? rate / bestLag : null;
-}
-
-/** 권한 거부 · 장치 없음 · 사용 중 · 보안 연결 아님 → 사람이 읽는 안내 (실기기에서는 아직 못 봤다) */
-export function mediaErrorMessage(err: unknown, kind: "mic" | "camera"): string {
-  const name = (err as { name?: string } | null)?.name ?? "";
-  const what = kind === "mic" ? "마이크" : "카메라";
-  const tail = kind === "camera" ? " 목소리만 잴게요." : " 기록 없이 화면만 열어 둘게요.";
-  if (!err) return `이 브라우저에서는 ${what}를 열 수 없어요. https 주소로 열었는지 확인해 주세요.${tail}`;
-  if (name === "NotAllowedError" || name === "SecurityError") return `${what} 권한이 꺼져 있어요. 브라우저 주소창 옆 설정에서 허용해 주세요.${tail}`;
-  if (name === "NotFoundError" || name === "OverconstrainedError") return `${what}를 찾지 못했어요. 연결된 장치를 확인해 주세요.${tail}`;
-  if (name === "NotReadableError" || name === "AbortError") return `${what}를 다른 앱이 쓰고 있는 것 같아요. 통화·녹음 앱을 닫고 다시 시작해 주세요.${tail}`;
-  return `${what}를 못 열었어요. 브라우저 권한을 확인해 주세요.${tail}`;
 }

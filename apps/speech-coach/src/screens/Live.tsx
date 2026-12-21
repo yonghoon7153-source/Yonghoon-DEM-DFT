@@ -1,36 +1,53 @@
-// 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (20초에 1번 이하 · 질문 카드 중엔 숨김).
+import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
+import { reviewerCue, openingCue, type Opening } from "../lib/relationship.ts";
+// 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (30초에 1번 이하 · 질문 카드 중엔 숨김).
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
+import { LIVE_SIZES } from "../lib/mascotKeys.ts";
 import Mascot from "../components/Mascot.tsx";
 import { Sensor, countFillers, type Snapshot } from "../lib/sense.ts";
 import { PERSONAS, personaById, type Question } from "../data/personas.ts";
-import { BUILTIN_TALKS } from "../data/talks.ts";
+import { BUILTIN_TALKS, LEVELS, GENERAL, generalQuestions } from "../data/talks.ts";
 import { COMEBACK_MISSION, MISSIONS, applySession, currentStreak, practiceDays, stageFor, missionMet } from "../lib/habit.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
-import { say, type Utterance } from "../lib/dialogue.ts";
-import { stopVoice } from "../lib/voice.ts";
+import { coach, COACHING, type Cue } from "../data/coaching.ts";
+import { useVoiceLine } from "../components/useVoiceLine.ts";
+import { unlockAudio } from "../lib/voice.ts";
 import { liveJudge } from "../lib/loop.ts";
+import { requestScreenLock, releaseScreenLock } from "../lib/media.ts";
+import { RECORD_FAILED, RECORD_UNSUPPORTED, STORAGE_FAILED } from "../lib/recording.ts";
+import { ScriptPad } from "../components/DrivePanel.tsx";
+import { cancelSources } from "../lib/drive.ts";
 import { saveVideo } from "../lib/videoStore.ts";
 import type { Emotion, QAAnswer, SessionRecord, TimelineEvent } from "../lib/types.ts";
 
-type Phase = "setup" | "live" | "saving";
+type Phase = "setup" | "starting" | "failed" | "live" | "saving" | "manualDone" | "paused";
 
-export default function Live({ app, missionId }: { app: AppApi; missionId?: string }) {
+export default function Live({ app, missionId, reprise, script }: { app: AppApi; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }) {
   const { data, update, go, today, reduced } = app;
   const s = data.settings;
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === missionId);
   const [phase, setPhase] = useState<Phase>("setup");
-  const [talkId, setTalkId] = useState(data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id);
-  const [personaId, setPersonaId] = useState(mission?.audience ? "advisor" : "advisor");
-  const [ownKw, setOwnKw] = useState<string>(() => (localStorage.getItem("rehearsal-lab/own-kw") ?? ""));
+  const [opening, setOpening] = useState<Opening>();
+  const [talkId, setTalkId] = useState(() => BUILTIN_TALKS.find(t => t.id === reprise?.talkId)?.id ?? (data.flags["talk:last-free"] ? "free" : BUILTIN_TALKS[0].id));
+  const [personaId, setPersonaId] = useState(() => PERSONAS.find(p => p.id === reprise?.personaId)?.id ?? "advisor");
+  const [ownKw, setOwnKw] = useState<string>(() => {
+    try { return localStorage.getItem("rehearsal-lab/own-kw") ?? ""; } catch { return ""; }
+  });
   const [cam, setCam] = useState(s.useCamera);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [nudge, setNudge] = useState<Utterance | null>(null);
+  const [nudge, setNudge] = useState<Cue | null>(null);
+  const [lastCue,setLastCue]=useState<Cue|null>(null);
+  const nextCue=useRef(coach());
+  const [autoVoice,setAutoVoice]=useState(false);
+  const [topic,setTopic]=useState(reprise?.topic??"");
+  const [difficulty,setDifficulty]=useState(reprise?.difficulty??"normal");
+  const level=LEVELS.find(x=>x.id===difficulty)??LEVELS[1];
+  const research=talkId==="research";
   const [emotion, setEmotion] = useState<Emotion>("listening");
   const [question, setQuestion] = useState<{ q: Question; at: number } | null>(null);
-  const [paused, setPaused] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const sensor = useRef<Sensor | null>(null);
   const lastNudge = useRef(-99);
@@ -40,76 +57,177 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const qaRanges = useRef<{ from: number; to: number }[]>([]);
   const timeline = useRef<TimelineEvent[]>([]);
   const frames = useRef<string[]>([]);
-  const wake = useRef<any>(null);
+  const wake = useRef<WakeLockSentinel | null>(null);
+  const attempt = useRef(0);
+  const info = useRef<HTMLDivElement>(null);
+  const [manual, setManual] = useState(false);
+  const [pauseReason, setPauseReason] = useState("");
+  const [manualSeconds, setManualSeconds] = useState(0);
+  const paused = phase === "paused";
+
+  const releaseWake = () => {
+    const lock = wake.current;
+    wake.current = null;
+    void releaseScreenLock(lock);
+  };
+
+  const discard = () => {
+    attempt.current++;
+    const sn = sensor.current;
+    sensor.current = null;
+    sn?.stop();
+    releaseWake();
+  };
 
   const talk = BUILTIN_TALKS.find((t) => t.id === talkId) ?? BUILTIN_TALKS[0];
   const keywords = [...talk.keywords, ...ownKw.split(/[,\n]/).map((x) => x.trim()).filter(Boolean)];
-  const persona = personaById(personaId);
+  const specialist = personaById(personaId);
+  const persona=research?specialist:{...specialist,...GENERAL[personaId],style:"",questions:generalQuestions(personaId)};
   const plannedSec = (mission?.minutes ?? talk.minutes) * 60;
   const stage = stageFor(data.habit.affinity).level;
-  const ctx = { stage, name: s.name, banmal: s.banmal, recent: data.recentLines };
+  const prepOutfit = wardrobeFor(stage, forAudience(personaId));
+  const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
+  const baseCue = (personaId==="reviewer"?reviewerCue:openingCue)(data,stage,opening);
+  const cue=research?baseCue:{...baseCue,text:opening==="question"?"청중이 궁금해할 질문 하나로 시작해 볼까요?" : opening==="conclusion"?"가장 중요한 결론부터 한 문장으로 말해 보세요.":persona.questions[0].text};
+  const prepFace = cue.emotion;
+  const preparation = useVoiceLine(s);
 
-  // 화면 꺼짐 · 다른 앱으로 가면 멈춘다 (모바일 PWA 제약 · docs/02_prd.md §6.3)
+  useEffect(()=>{
+    if(phase!=="setup") document.querySelector<HTMLElement>(".screen-live")?.focus({preventScroll:true});
+  },[phase]);
+
+  const interrupt = (reason: string) => {
+    const sn = sensor.current;
+    if (!sn) return;
+    attempt.current++;
+    sn.disconnect();
+    releaseWake();
+    setSnap(null);
+    setNudge(null);
+    setPauseReason(reason);
+    setWarnings([]);
+    if (sn.started) setPhase("paused");
+    else {
+      discard();
+      setPhase("setup");
+    }
+  };
+
   useEffect(() => {
-    const f = () => {
-      if (document.hidden && sensor.current) {
-        sensor.current.pause(true);
-        setPaused(true);
-      }
+    const hide = () => interrupt("다른 화면으로 이동해 장치와 녹화를 멈췄어요.");
+    const visibility = () => { if (document.hidden) hide(); };
+    window.addEventListener("pagehide", hide);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      window.removeEventListener("pagehide", hide);
+      document.removeEventListener("visibilitychange", visibility);
+      discard();
     };
-    document.addEventListener("visibilitychange", f);
-    return () => document.removeEventListener("visibilitychange", f);
   }, []);
 
-  useEffect(
-    () => () => {
-      sensor.current?.stop();
-      wake.current?.release?.();
-    },
-    [],
-  );
+  useLayoutEffect(() => {
+    if (phase !== "live") return;
+    if (video.current) sensor.current?.attachPreview(video.current);
+    // 구형 Safari의 vh는 주소창 높이를 포함한다. 회전 잠금이나 방향 권한은 필요 없다.
+    const root = info.current?.closest<HTMLElement>(".live");
+    if (!root) return;
+    try { if (window.CSS?.supports?.("height", "100dvh")) return; }
+    catch { /* 창 높이를 직접 반영한다. */ }
+    const fit = () => root.style.setProperty("--usable-height", `${window.innerHeight}px`);
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [phase]);
 
-  const start = async () => {
-    stopVoice(); // 녹음 중엔 용순이 목소리 없음 (마이크 오염 방지 · 넛지는 글로만)
-    localStorage.setItem("rehearsal-lab/own-kw", ownKw);
-    setPhase("live");
-    await new Promise((r) => setTimeout(r, 60)); // 비디오 요소가 그려질 때까지
-    const sn = new Sensor({
-      video: video.current,
+  useLayoutEffect(() => {
+    if (info.current) info.current.scrollTop = 0;
+  }, [question?.q.id, warnings.length]);
+
+  // 시작·재시도·재연결 탭에서만 장치를 연다. 효과나 visibilitychange는 권한을 요청하지 않는다.
+  const start = (withoutDevices = false) => {
+    if (phase === "starting" || sensor.current?.running || document.hidden) return;
+    setPauseReason("");
+    preparation.stop();
+    setLastCue(null);
+    try { localStorage.setItem("rehearsal-lab/own-kw", ownKw); } catch { /* 사설 모드 */ }
+    setWarnings([]);
+    // Freeze on an explicit start, including time-only mode. Keep it on pause/retry.
+    if (phase === "setup") setSessionOutfit(prepOutfit);
+    if(autoVoice && !withoutDevices) unlockAudio();
+    setPhase("starting");
+    setManual(withoutDevices);
+    const id = ++attempt.current;
+    const sn: Sensor = sensor.current ?? new Sensor({
+      manual: withoutDevices,
       useCamera: cam,
       useStt: s.useStt,
       record: s.saveVideo,
       keywords,
-      onTick: (x) => setSnap(x),
+      onTick: setSnap,
+      onWarning: (message) => {
+        if (sensor.current === sn) setWarnings((prev) => prev.includes(message) ? prev : [...prev, message]);
+      },
+      onInterrupted: interrupt,
     });
     sensor.current = sn;
-    try {
-      setWarnings(await sn.start());
-    } catch {
-      setWarnings(["측정을 시작하지 못했어요. 페이지를 새로 고친 뒤 다시 해 주세요."]); // 앱은 멈추지 않는다
-    }
-    try {
-      wake.current = await (navigator as any).wakeLock?.request("screen");
-    } catch {
-      /* 지원 안 함 */
-    }
+    const current = () => attempt.current === id && sensor.current === sn;
+    const failed = (messages: string[]) => {
+      if (!current()) return;
+      sn.disconnect();
+      setWarnings(messages);
+      setPauseReason("다시 연결하지 못했어요. 여기까지 연습한 내용은 마칠 수 있어요.");
+      if (sn.started) setPhase("paused");
+      else { discard(); setPhase("failed"); }
+    };
+    void sn.start().then(async ({ status, warnings }) => {
+      if (!current() || status === "cancelled") return;
+      if (status === "failed") return failed(warnings);
+      setWarnings((prev) => [...new Set([...warnings, ...prev])]);
+      setPhase("live");
+      const lock = await requestScreenLock();
+      if (current()) wake.current = lock;
+      else void releaseScreenLock(lock);
+    }).catch(() => failed(["측정을 시작하지 못했어요. 브라우저 설정과 장치 연결을 확인하고 다시 시도해 주세요."]));
   };
+
+  // Automatic playback is opt-in for this session. Never reopen devices
+  // without a user gesture, including after a failed or cancelled clip.
+  const listenTo=(cue:Cue)=>{
+    setLastCue(cue);
+    interrupt("코칭을 듣는 동안 측정을 멈췄어요. 준비되면 이어서 하기를 눌러 주세요.");
+    unlockAudio();
+    preparation.play(COACHING[cue.kind].text,cue.face,stage);
+  };
+  useEffect(()=>{
+    if(autoVoice && s.voiceOn && s.voiceVolume>0 && phase==="live" && nudge && !question &&
+       !manual && sensor.current?.running && sensor.current.micOk && snap && !snap.speaking &&
+       snap.silenceSec>=1.2 && !document.hidden) listenTo(nudge);
+  },[autoVoice,phase,nudge,question,snap?.speaking,Math.floor((snap?.silenceSec??0)*5)]);
+  // 발화가 재개되면 침묵 안내를 즉시 걷는다.
+  useEffect(() => {
+    if (snap?.speaking && nudge?.kind==="pause") setNudge(null);
+  }, [snap?.speaking, nudge]);
+  useEffect(() => {
+    if (!nudge) return;
+    const id = window.setTimeout(() => setNudge(null), 8500);
+    return () => clearTimeout(id);
+  }, [nudge]);
 
   // 실시간 규칙 — 1초마다
   useEffect(() => {
-    if (phase !== "live" || !snap || paused) return;
+    if (phase !== "live" || !snap || !sensor.current?.running) return;
     const t = snap.t;
     if (question) {
       setEmotion("listening");
       return;
     }
-    setEmotion(snap.speaking ? (snap.level > 0.5 ? "nod" : "listening") : snap.silenceSec > 4 ? "thinking" : "idle");
-    // 질문: 계획 시간의 20% 뒤 · 45초 간격 · 낱말에 걸리면 그 질문
-    if (t > plannedSec * 0.2 && t - lastQ.current >= 45 && !snap.speaking && snap.silenceSec > 0.8) {
-      const text = sensor.current!.transcript().toLowerCase();
+    setEmotion(snap.speaking && snap.level > 0.5 ? "nod" : "listening");
+    // 자동 질문은 난이도에 따라 발화 사이에만 표시한다.
+    if (!manual && !nudge && t-lastNudge.current>=15 && t<plannedSec-25 && t >= plannedSec * level.first && t - lastQ.current >= level.gap && (level.id!=="easy"||asked.current.size===0) && !snap.speaking && snap.silenceSec > 0.8) {
+      const text = sensor.current!.reliableTranscript().toLowerCase();
       const pool = persona.questions.filter((q) => !asked.current.has(q.id));
       const hit = pool.find((q) => q.triggers.some((w) => text.includes(w.toLowerCase())));
-      const q = hit ?? (t - lastQ.current >= 90 ? pool[0] : undefined);
+      const q = hit ?? pool[0];
       if (q) {
         asked.current.add(q.id);
         lastQ.current = t;
@@ -123,20 +241,14 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         return;
       }
     }
-    if (t - lastNudge.current < 20 || t < 15) return;
-    let sit: "live_fast" | "live_filler" | "live_pause" | "live_mono" | "live_good" | null = null;
-    if (snap.pace20s !== null && snap.pace20s > s.paceMax + 40) sit = "live_fast";
-    else if (snap.fillersLastMin !== null && snap.fillersLastMin >= 8) sit = "live_filler";
-    else if (snap.silenceSec > 6) sit = "live_pause";
-    else if (snap.speaking && snap.pace20s !== null && snap.pace20s >= s.paceMin && snap.pace20s <= s.paceMax && t - lastNudge.current > 60) sit = "live_good";
-    if (sit) {
-      const u = say(sit, ctx);
-      if (u) {
-        lastNudge.current = t;
-        setNudge(u);
-        timeline.current.push({ t: Math.round(t), kind: "nudge", text: u.bubbles.join(" ") });
-        setTimeout(() => setNudge((n) => (n === u ? null : n)), 5000);
-      }
+    if (t-lastQ.current<15) return;
+    const transcript=sensor.current.reliableTranscript().trim().toLowerCase();
+    const missing=snap.sttOk && transcript ? keywords.find(k=>!transcript.includes(k.toLowerCase())) : undefined;
+    const u=nextCue.current(snap,plannedSec,s.paceMin,s.paceMax,!manual && sensor.current.micOk,missing);
+    if(u){
+      lastNudge.current=t;
+      setNudge(u);
+      timeline.current.push({ t:Math.round(t),kind:"nudge",text:u.text,ref:u.tip });
     }
   }, [snap?.t && Math.floor(snap.t)]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -144,6 +256,7 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
     const pool = persona.questions.filter((q) => !asked.current.has(q.id));
     const q = pool[Math.floor(Math.random() * pool.length)];
     if (!q || !sensor.current) return;
+    setNudge(null);
     asked.current.add(q.id);
     lastQ.current = sensor.current.now();
     setQuestion({ q, at: lastQ.current });
@@ -152,43 +265,58 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
   const endAnswer = () => {
     if (!question || !sensor.current) return;
     const to = sensor.current.now();
-    const { text, first5s } = sensor.current.textSince(question.at);
+    const { text, first5s, trusted } = sensor.current.textSince(question.at);
     const f5 = Object.values(countFillers(first5s.split(" ").slice(0, 8).join(" "))).reduce((a, b) => a + b, 0);
-    qa.current.push({ questionId: question.q.id, question: question.q.text, durationSec: Math.round(to - question.at), transcript: text, fillersFirst5s: f5 });
+    qa.current.push({ questionId: question.q.id, question: question.q.text, durationSec: Math.round(to - question.at), transcript: text, fillersFirst5s: text && trusted ? f5 : null });
     qaRanges.current.push({ from: question.at, to });
     setQuestion(null);
     setEmotion("nod");
   };
 
   const finish = () => {
-    if (!sensor.current) return go({ name: "home" });
+    preparation.stop();
+    if ((phase !== "live" && !paused) || !sensor.current?.started) {
+      discard();
+      return go({ name: "home" });
+    }
     if (question) endAnswer();
+    if (manual) {
+      setManualSeconds(Math.round(sensor.current.now()));
+      discard();
+      return setPhase("manualDone");
+    }
     setPhase("saving");
     if (s.sendFrames && frames.current.length < 4) {
       const f = sensor.current.grabFrame();
       if (f) frames.current.push(f);
     }
-    const summary = sensor.current.stop(qaRanges.current);
-    wake.current?.release?.();
-    const transcript = sensor.current.transcript();
+    const sn = sensor.current;
+    const summary = sn.stop(qaRanges.current);
+    sensor.current = null;
+    releaseWake();
+    attempt.current++;
+    const transcript = sn.transcript();
     const id = `s${Date.now().toString(36)}`;
     const rec: SessionRecord = {
       id,
       startedAt: new Date(Date.now() - summary.durationSec * 1000).toISOString(),
       date: today,
-      talkId,
+      talkId, topic:topic.trim().slice(0,80), difficulty,
       personaId,
       missionId: mission?.id,
       isComebackMission: mission?.id === COMEBACK_MISSION.id,
       summary,
+      visual: cam ? sn.visualSummary() : undefined,
       findings: ruleFindings(summary, qa.current),
       axes: axisScores(summary, qa.current),
-      timeline: [...timeline.current, ...sensor.current.timeline].sort((a, b) => a.t - b.t),
+      timeline: [...timeline.current, ...sn.timeline].sort((a, b) => a.t - b.t),
       transcript,
       qa: qa.current,
     };
     if (mission) rec.missionMet = missionMet(mission, rec);
-    sessionStorage.setItem(`frames:${id}`, JSON.stringify(frames.current)); // 탭을 닫으면 사라진다
+    if (frames.current.length) {
+      try { sessionStorage.setItem(`frames:${id}`, JSON.stringify(frames.current)); } catch { /* 저장소가 막혀도 분석은 유지한다. */ }
+    }
     update((d) => {
       const before = d.sessions.filter((x) => x.date === today);
       const days = practiceDays([...d.sessions, rec]);
@@ -198,21 +326,34 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         ...d,
         habit: g.state,
         sessions: [...d.sessions, rec],
+        openingMemory: s.rememberPractice !== false && opening ? { kind: opening, sessionId: id } : undefined,
         flags: { ...d.flags, [`levelup:${id}`]: g.leveledUp, [`unlocks:${id}`]: g.newUnlocks.length > 0, "talk:last-free": talkId === "free" },
         eventQueue: d.eventQueue,
       };
     });
-    // 영상: 기기(IndexedDB)에만 저장 · 서버로는 기록 화면에서 '보내기' 를 눌러야 간다
-    const sn = sensor.current;
-    void sn.video().then(async (blob) => {
-      if (!blob) return;
-      try {
-        const r = await saveVideo(id, blob);
-        if (r.saved)
-          update((d) => ({ ...d, sessions: d.sessions.map((x) => (x.id === id ? { ...x, video: { key: id, bytes: blob.size, mime: blob.type } } : r.evicted.includes(x.id) ? { ...x, video: undefined } : x)) }));
-      } catch {
-        /* 저장 못 함 (IndexedDB 막힘) — 측정 기록은 그대로 */
+    // 연결이 끊긴 구간은 별도 파일로 저장한다. 서로 다른 MP4/WebM 헤더를 이어 붙이지 않는다.
+    if (s.saveVideo) void sn.recordings().then(async (results) => {
+      const clips = results.filter((blob): blob is Blob => !!blob);
+      let media: SessionRecord["video"];
+      let evicted: string[] = [];
+      let notice: string | undefined;
+      if (!clips.length) notice = typeof MediaRecorder === "function" ? RECORD_FAILED : RECORD_UNSUPPORTED;
+      else {
+        try {
+          const result = await saveVideo(id, clips[0], clips.slice(1));
+          if (result.saved) {
+            media = { key: id, bytes: clips.reduce((sum, file) => sum + file.size, 0), mime: clips[0].type, parts: clips.length };
+            evicted = result.evicted;
+            await cancelSources(evicted).catch(() => { notice = "Drive 대기 목록은 다음 전송 때 다시 확인해요."; });
+            if (results.length !== clips.length) notice = "일부 구간은 저장하지 못했어요. 저장된 구간만 재생할 수 있어요.";
+          } else notice = "녹화가 보관 한도인 600 MB를 넘었어요. 다음에는 연습을 짧게 나눠 주세요.";
+        } catch { notice = STORAGE_FAILED; }
       }
+      update((d) => ({
+        ...d,
+        sessions: d.sessions.map((x) => x.id === id ? { ...x, video: media, recordingNotice: notice }
+          : evicted.includes(x.id) ? { ...x, video: undefined } : x),
+      }));
     });
     go({ name: "report", id, fresh: true });
   };
@@ -230,147 +371,227 @@ export default function Live({ app, missionId }: { app: AppApi; missionId?: stri
         {mission && (
           <section className="card mission">
             <h2>{mission.title}</h2>
-            <p className="meta">오늘의 미션</p>
+            <span className="meta">오늘의 미션 · {mission.minutes}분</span>
             <p>{mission.how}</p>
           </section>
         )}
-        <section className="card">
-          <h2>들어 줄 사람</h2>
-          <div className="seg">
-            {PERSONAS.map((p) => (
-              <button key={p.id} className={p.id === personaId ? "on" : ""} aria-pressed={p.id === personaId} onClick={() => setPersonaId(p.id)}>
-                {p.name}
-              </button>
-            ))}
-          </div>
-          <p className="muted small">{persona.role}. {persona.style}</p>
-        </section>
-        <section className="card">
-          <h2>발표</h2>
-          <div className="seg">
+        <section className="card scenario">
+          <h2>발표 상황</h2>
+          <div className="seg" role="group" aria-label="발표 주제">
             {BUILTIN_TALKS.map((t) => (
-              <button key={t.id} className={t.id === talkId ? "on" : ""} aria-pressed={t.id === talkId} onClick={() => setTalkId(t.id)}>
-                {t.id === "free" ? "자유 연습" : "2026-08 세미나"}
+              <button key={t.id} className={t.id === talkId ? "on" : ""} aria-pressed={t.id === talkId} onClick={() => {preparation.stop();setTalkId(t.id)}}>
+                {t.title} · {mission?.minutes??t.minutes}분
               </button>
             ))}
           </div>
           <p className="muted small">{talk.note}</p>
+          <label className="field"><span>발표 주제 (선택)</span>
+            <input maxLength={80} placeholder="예: 동네 도서관을 더 편하게 쓰는 법" value={topic} onChange={e=>setTopic(e.target.value)} />
+          </label>
+          <h3>질문 난이도</h3>
+          <div className="seg" role="group" aria-label="질문 난이도">
+            {LEVELS.map(x=><button className={level.id===x.id?"on":""} aria-pressed={level.id===x.id} key={x.id} onClick={()=>setDifficulty(x.id)}>{x.title}</button>)}
+          </div>
+          <p className="small muted" role="status">{level.note} · 발화가 쉴 때만 자동으로 질문해요. 기기 없이 할 때는 직접 질문을 받으세요.</p>
+        </section>
+        <section className="card audience">
+          <h2>들어 줄 사람</h2>
+          <div className="seg" role="group" aria-label="청중 선택">
+            {PERSONAS.map((p) => (
+              <button key={p.id} className={p.id === personaId ? "on" : ""} aria-pressed={p.id === personaId} onClick={() => {if(personaId!==p.id)preparation.stop();setPersonaId(p.id)}}>
+                {research?p.name:GENERAL[p.id].name}
+              </button>
+            ))}
+          </div>
+          <p className="muted small">{persona.role}. {persona.style}</p>
+          <div className="opening-cue">
+            {!s.mascotHidden && <Mascot immediateOutfit afterLine={preparation.visible !== null && !preparation.pending && !preparation.speaking} outfit={prepOutfit} emotion={prepFace} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced} />}
+            <div className="cue-copy">
+            <p aria-live="polite">{cue.text}</p>
+          {s.voiceOn && s.voiceVolume>0 && <button type="button" className="btn small ghost" onClick={()=>{
+            if(preparation.pending || preparation.speaking)return preparation.halt();
+            unlockAudio();
+            void preparation.play(cue.text.replace(" …"," [[pause 0.25]] "),cue.emotion,stage);
+          }}>{preparation.pending ? "준비 중 · 취소" : preparation.speaking ? "읽기 멈추기" : "코칭 한마디 듣기"}</button>}
+            {s.voiceOn && s.voiceVolume>0 && (preparation.unavailable || preparation.source==="text" || preparation.source==="browser") &&
+              <p className="small" role="status">{preparation.unavailable || preparation.source==="text" ? "자막만 표시 · 설정에서 목소리 연결을 확인해 주세요." : "기기 음성으로 재생"}</p>}
+            </div>
+          </div>
+        </section>
+        <section className="card talk-options" id="talk-options">
+          <h2>대본과 핵심어</h2>
+          <ScriptPad app={app} beginOpen={script} />
+
           <label className="field">
             <span>내 핵심어 (쉼표로)</span>
-            <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 계면, 산화, 4.25 V" />
+            <input value={ownKw} onChange={(e) => setOwnKw(e.target.value)} placeholder="예: 운영 시간, 좌석, 예약" />
           </label>
+          <div className="seg" role="group" aria-label="첫 문장 방식">
+            {(["question", "conclusion"] as const).map((kind) => (
+              <button key={kind} className={opening === kind ? "on" : ""} aria-pressed={opening === kind}
+                onClick={() => { preparation.stop(); setOpening(opening === kind ? undefined : kind); }}>
+                {kind === "question" ? "질문부터" : "결론부터"}
+              </button>
+            ))}
+          </div>
+          <p className="muted small">선택은 자유예요. {s.rememberPractice === false ? "지금은 다음 연습에 기억하지 않아요." : "연습을 마치면 고른 방식만 다음 연습까지 이 기기에 기억해요."}</p>
         </section>
-        <section className="card">
+        {s.voiceOn && s.voiceVolume>0 && <section className="card">
+          <label className="switch"><input type="checkbox" checked={autoVoice} onChange={e=>setAutoVoice(e.target.checked)} aria-describedby="auto-explain"/>
+            <span>이번 연습에서 코칭 자동으로 듣기</span></label>
+          <p className="small muted" id="auto-explain">마이크로 연습하다 1.2초 이상 쉬면 안내가 있을 때만 측정과 녹화를 멈추고 읽어요. ‘이어서 하기’로 다시 시작하세요. 꺼 두면 자막만 나와요.</p>
+        </section>}
+        <section className="card device-notes">
           <label className="switch">
-            <input type="checkbox" checked={cam} onChange={(e) => setCam(e.target.checked)} />
+            <input id="device-choices" type="checkbox" aria-describedby="camera-use" checked={cam} onChange={(e) => setCam(e.target.checked)} />
             <span>카메라로 얼굴 방향 재기</span>
           </label>
-          <p className="muted small">
-            카메라·마이크 원본은 기기 밖으로 나가지 않아요. 받아쓰기는 브라우저가 음성 인식 서버로 보낼 수 있어요 (설정에서 끌 수 있음).
+          <p className="muted small" id="camera-use">
+            카메라를 켜면 얼굴 방향·시선·미소·자세·손동작은 기기에서 분석하고, MediaPipe가 사용량과 성능 통계를 Google에 보내요.
           </p>
+          <p className="muted small">
+            시작할 때 {cam ? "카메라와 마이크를 요청해요. 하나만 허용해도 연습할 수 있어요." : "마이크만 요청해요."}
+            {s.saveVideo ? " 허용한 영상이나 소리는 이 기기에 저장돼요. 설정에서 저장을 끌 수 있어요." : " 녹화와 녹음 저장은 꺼져 있어요."}
+          </p>
+          <p className="muted small">연습 흐름을 지키기 위해 설정은 연습을 닫은 뒤에 바꿀 수 있어요.</p>
+          {s.useStt && <p className="muted small">받아쓰기가 켜져 있어요. 브라우저가 음성을 인식 서버로 보낼 수 있어요. 설정에서 끌 수 있어요.</p>}
         </section>
-        <button className="btn primary big sticky" onClick={start}>
+        <section className="start-bar" aria-label="연습 시작">
+          <button type="button" className="preflight" onClick={() => {
+            document.getElementById("device-choices")?.focus({preventScroll:true});
+            document.querySelector(".device-notes")?.scrollIntoView({block:"center"});
+          }} aria-controls="device-choices">
+            <span>{cam ? "카메라 + 마이크" : "마이크"} · {s.saveVideo ? "기기 저장" : "저장 안 함"}{s.useStt&&<span className="stt-hint"> · 받아쓰기(외부 전송 가능)</span>}</span>
+            <span aria-hidden="true">⌄</span><span className="visually-off">기기와 권한 확인</span>
+          </button>
+          <button className="btn ghost" aria-label="기기 없이 시간과 질문만 연습" onClick={() => start(true)}>기기 없이</button>
+        <button className="btn primary big sticky" onClick={() => start()}>
           시작하기
         </button>
+        </section>
       </>
     );
 
-  const t = snap?.t ?? 0;
+  if (phase === "manualDone")
+    return <section className="card session-status">
+      <h1>수동 연습을 마쳤어요</h1>
+      <p>{Math.floor(manualSeconds / 60)}분 {manualSeconds % 60}초 · 답한 질문 {qa.current.length}개</p>
+      <p className="muted small">기기를 사용하지 않아 녹화와 측정 기록은 남기지 않았어요.</p>
+      <button className="btn primary" onClick={() => go({ name: "home" })}>홈으로</button>
+    </section>;
+
+  if (phase === "failed" || paused)
+    return (
+      <section className="card session-status">
+        <h1>{paused ? "잠시 멈췄어요" : "측정을 시작할 수 없어요"}</h1>
+        {paused && <p role="status">{pauseReason}</p>}
+        {paused && lastCue && <div className="opening-cue">
+          {!s.mascotHidden && <Mascot immediateOutfit outfit={sessionOutfit} emotion={lastCue.face} afterLine={preparation.visible!==null&&!preparation.speaking&&!preparation.pending} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced}/>}
+          <div className="cue-copy"><p role="status">{COACHING[lastCue.kind].text}</p>
+          {preparation.source==="text" && <p>음성 연결을 확인하거나 자막으로 이어 가세요.</p>}
+          <button className="btn" onClick={()=>{
+            if(preparation.pending||preparation.speaking)return preparation.halt();
+            unlockAudio();void preparation.play(COACHING[lastCue.kind].text,lastCue.face,stage);
+          }}>{preparation.pending||preparation.speaking?"읽기 멈추기":"다시 듣기"}</button></div></div>}
+        {paused && !manual && s.saveVideo && <p className="muted small">이어서 녹화하면 같은 기록 안에 구간별로 저장돼요.</p>}
+        {warnings.length > 0 && <p role="alert" className="warn-box">{warnings.join(" ")}</p>}
+        {!manual && <PermissionHelp />}
+        <button className="btn primary big" onClick={() => start(manual)}>{paused ? "이어서 하기" : "다시 시도"}</button>
+        {!paused && <button className="btn" onClick={() => start(true)}>기기 없이 연습</button>}
+        <button className="btn ghost" onClick={finish}>{paused ? "여기까지 끝내기" : "기록 없이 나가기"}</button>
+      </section>
+    );
+
+  if (phase === "starting")
+    return (
+      <div className="card session-status">
+        <p role="status">{cam ? "카메라와 마이크" : "마이크"} 연결을 확인하고 있어요.</p>
+        {sensor.current?.started
+          ? <button className="btn ghost" onClick={() => interrupt("다시 연결하기를 취소했어요.")}>재연결 취소</button>
+          : <button className="btn ghost" onClick={finish}>기록 없이 나가기</button>}
+      </div>
+    );
+
+  const hasCamera = !!sensor.current?.camOk;
+  const hasMic = !!sensor.current?.micOk;
+  const t = snap?.t ?? sensor.current?.now() ?? 0;
   const mm = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-  const paceState = snap?.pace20s == null ? "na" : snap.pace20s > s.paceMax ? "warn" : snap.pace20s < s.paceMin ? "warn" : "ok";
+  const paceState = snap?.pace20s == null ? "na" : snap.pace20s > s.paceMax || snap.pace20s < s.paceMin ? "warn" : "ok";
+  const mode = manual ? "수동 연습" : !hasMic ? "카메라만" : !hasCamera ? "마이크만" : "카메라와 마이크";
+
+  const mascot = !s.mascotHidden && (
+    <div className="live-mascot" data-size={s.mascotSize}>
+      <Mascot outfit={sessionOutfit} emotion={question ? (snap?.speaking ? "listening" : "question") : nudge?.face ?? emotion}
+        presenting listenLevel={snap?.level ?? 0} size={LIVE_SIZES[s.mascotSize]} reduced={reduced} intensity={0.5} dim={!!question} />
+    </div>
+  );
 
   return (
     <div className="live">
-      <video ref={video} className={`preview${cam ? "" : " off"}`} playsInline muted aria-hidden="true" />
-      {!cam && <div className="preview off-note">카메라 꺼짐 · 목소리만 재는 중</div>}
+      <h1 className="visually-off">발표 연습 중</h1>
       <div className="live-top">
-        <span className="rec" aria-label="녹음 중">
-          ● {mm}
-        </span>
-        <span className="muted">{persona.name} 듣는 중</span>
+        <span className={sensor.current?.recording ? "rec recording" : "rec"}>{sensor.current?.recording ? "● " : ""}{mm}</span>
+        <span className="muted">{mode} · {sensor.current?.recording ? hasCamera ? "녹화 중" : "녹음 중" : "연습 중"}</span>
+        {hasCamera && mascot}
       </div>
-      {(() => {
-        const j = liveJudge(snap, { min: s.paceMin, max: s.paceMax });
-        const L = (k: string, v: string) => (
-          <li className={v} key={k}>
-            {k} <b>{v === "ok" ? "좋아요" : v === "warn" ? "살펴요" : "—"}</b>
-          </li>
-        );
-        return <ul className="lamps" aria-label="가벼운 판단">{[L("태도", j.attitude), L("끊김", j.breaks), L("흐름", j.flow)]}</ul>;
-      })()}
-      <ul className="chips" aria-label="실시간 지표">
-        <li className={paceState}>
-          속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b>
-          <small>음절/분</small>
-        </li>
-        <li className={snap?.fillersLastMin == null ? "na" : snap.fillersLastMin >= 6 ? "warn" : "ok"}>
-          군말 <b>{snap?.fillersLastMin ?? "—"}</b>
-          <small>/1분</small>
-        </li>
-        <li className={snap?.facing == null ? "na" : snap.facing ? "ok" : "warn"}>
-          카메라 쪽 <b>{snap?.facing == null ? "—" : snap.facing ? "봄" : "안 봄"}</b>
-        </li>
-        <li className={snap?.rmsDb == null ? "na" : snap.speaking ? "ok" : ""}>
-          소리 <b>{snap?.rmsDb == null ? "—" : snap.speaking ? "말함" : "조용"}</b>
-        </li>
-      </ul>
-      {warnings.length > 0 && (
-        <div className="warn-box" role="status">
-          {warnings.map((w) => (
-            <p key={w}>{w}</p>
-          ))}
+      <div className="live-stage">
+        <div className={`camera-panel${hasCamera ? "" : " audio-mode"}`}>
+          {hasCamera && <video ref={video} className="preview" playsInline muted autoPlay aria-label="내 카메라 미리보기" />}
+          {!hasCamera && <span className="off-note">{topic.trim()||persona.name} · {manual ? "질문 연습" : "듣는 중"}</span>}
+          {!hasCamera && mascot}
         </div>
-      )}
-      {snap?.interim && <p className="interim">{snap.interim}</p>}
-
-      {question && (
-        <section className="qcard" role="dialog" aria-label="전문가 질문">
-          <h2>{question.q.text}</h2>
-          <p className="meta">{persona.name}의 질문</p>
-          <p className="muted small">결론 한 문장 → 근거 → 한계. 다 말하면 눌러 주세요.</p>
-          <button className="btn primary big" onClick={endAnswer}>
-            답변 끝
-          </button>
-        </section>
-      )}
-
-      <div className={`live-mascot${question ? " dim" : ""}${s.mascotHidden ? " hidden" : ""}`}>
-        {nudge && !question && <p className="bubble nudge">{nudge.bubbles.join(" ")}</p>}
-        <Mascot emotion={question ? persona.emotion : nudge?.emotion ?? emotion} level={snap?.level ?? 0} size={96} reduced={reduced} intensity={0.5} dim={!!question} />
+        <div className="live-info" ref={info} role="region" aria-label="연습 안내와 지표" tabIndex={0}>
+          {nudge && !question && <p className="bubble nudge" role="status">{nudge.text}
+            {s.voiceOn && s.voiceVolume>0 && <button className="btn" onClick={()=>listenTo(nudge)}>멈추고 듣기</button>}</p>}
+          {question && (
+            <section className="qcard" role="region" aria-label="전문가 질문" aria-live="polite">
+              <h2>{question.q.text}</h2>
+              <p className="meta">{persona.name}의 질문</p>
+              <p className="muted small">결론 한 문장 → 근거 → 한계. 답변을 마치면 아래의 ‘답변 끝’을 눌러 주세요.</p>
+            </section>
+          )}
+          {warnings.length > 0 && (
+            <div className="warn-box small" role="status">
+              {warnings.map((w) => <p key={w}>{w}</p>)}
+              {(!hasMic || (cam && !hasCamera)) && <PermissionHelp />}
+            </div>
+          )}
+          {manual && !question && <p className="muted">‘질문 받기’로 직접 연습해 보세요. 녹화나 자동 분석 없이 시간만 재요.</p>}
+          {snap?.uncertain && !question && <p className="small" role="status">받아쓰기가 맞나요? 신뢰도가 낮거나 확인되지 않아 속도와 군말 판단을 보류했어요.</p>}
+          {snap?.interim && <p className="interim">{snap.interim}</p>}
+          {!manual && <>
+          {(() => {
+            const j = liveJudge(snap, { min: s.paceMin, max: s.paceMax });
+            const L = (k: string, v: string) => (
+              <li className={v} key={k}>
+                {k} <b>{v === "ok" ? "좋아요" : v === "warn" ? "살펴요" : "—"}</b>
+              </li>
+            );
+            return <ul className="lamps" aria-label="가벼운 판단">{[L("태도", j.attitude), L("끊김", j.breaks), L("흐름", j.flow)]}</ul>;
+          })()}
+          <ul className="chips" aria-label="실시간 지표">
+            <li className={paceState}>속도 <b>{snap?.pace20s == null ? "—" : Math.round(snap.pace20s)}</b><small>음절/분</small></li>
+            <li className={snap?.fillersLastMin == null ? "na" : snap.fillersLastMin >= 6 ? "warn" : "ok"}>군말 <b>{snap?.fillersLastMin ?? "—"}</b><small>/1분</small></li>
+            <li className={snap?.facing == null ? "na" : snap.facing ? "ok" : "warn"}>카메라 쪽 <b>{snap?.facing == null ? "—" : snap.facing ? "봄" : "안 봄"}</b></li>
+            <li className={snap?.rmsDb == null ? "na" : snap.speaking ? "ok" : ""}>소리 <b>{snap?.rmsDb == null ? "—" : snap.speaking ? "말함" : "조용"}</b></li>
+          </ul>
+          </>}
+        </div>
       </div>
-
-      {paused && (
-        <div className="pause-veil">
-          <p>멈췄어요. 화면이 꺼지거나 다른 앱으로 가면 측정이 멈춰요.</p>
-          <button
-            className="btn primary big"
-            onClick={() => {
-              sensor.current?.pause(false);
-              setPaused(false);
-            }}
-          >
-            이어서 하기
-          </button>
-        </div>
-      )}
-
       <div className="live-actions">
-        <button
-          className="btn"
-          onClick={() => {
-            sensor.current?.pause(!paused);
-            setPaused(!paused);
-          }}
-        >
-          {paused ? "이어서" : "멈춤"}
-        </button>
-        <button className="btn" onClick={askNow} disabled={!!question}>
-          질문 받기
-        </button>
-        <button className="btn primary" onClick={finish} disabled={phase === "saving"}>
-          끝내기
-        </button>
+        <button className="btn" onClick={() => interrupt("연습을 잠시 멈췄어요.")}>멈춤</button>
+        <button className="btn" disabled={!question&&asked.current.size>=persona.questions.length} onClick={question ? endAnswer : askNow}>{question ? "답변 끝" : asked.current.size>=persona.questions.length ? "질문 완료" : "질문 받기"}</button>
+        <button className="btn primary" onClick={finish} disabled={phase === "saving"} aria-live="polite">{phase === "saving" ? "저장 중…" : "끝내기"}</button>
       </div>
     </div>
   );
+}
+
+function PermissionHelp() {
+  return <details className="permission-help">
+    <summary>카메라·마이크 허용 방법</summary>
+    <p>Safari에서는 주소창의 페이지 메뉴(가가 또는 aA) → 웹사이트 설정에서 카메라와 마이크를 ‘허용’으로 바꿔 주세요.</p>
+    <p>Chrome과 삼성 인터넷에서는 주소창 옆 사이트 정보 → 권한을 확인해 주세요. Android 설정 → 앱 → 사용 중인 브라우저 → 권한도 확인해 주세요.</p>
+    <p>다른 앱에서 연 링크라면 기본 브라우저로 열어 주세요. 연습 중이라면 ‘멈춤’을 누른 뒤 ‘이어서 하기’로 다시 연결할 수 있어요.</p>
+  </details>;
 }

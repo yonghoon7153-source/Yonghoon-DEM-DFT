@@ -58,6 +58,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "point": { "enum": ["home", "report"] },
         "minStage": {
           "type": "integer",
           "minimum": 1,
@@ -208,7 +209,12 @@
                   "question",
                   "professor",
                   "encourage",
-                  "sleepy"
+                  "sleepy",
+                  "shy",
+                  "affectionate",
+                  "proud", "sulky",
+                  "waiting",
+                  "cheering"
                 ]
               },
               "text": {

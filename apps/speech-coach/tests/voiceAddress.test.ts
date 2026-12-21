@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { endsWithHonorific, say } from "../src/lib/dialogue.ts";
+import { eventLines } from "../src/lib/eventSpeech.ts";
+import { addressIn, spokenText, stripMarkup } from "../src/lib/voicePacing.ts";
+import { locateAddress, renderAddress } from "../src/lib/voiceAddress.ts";
+
+const greeting = { text: "용훈 님, 제가 첫 청중이 될게요.", emotion: "idle", address: "용훈 님" };
+
+test("이름을 자막에는 띄어 쓰고 합성에서는 끊지 않는다. 임의의 '님'과 발화는 그대로", () => {
+  const first = say("greet_first", { name: "용훈", stage: 1, recent: ["greet_first:1:1"] })!;
+  assert.equal(first.bubbles[1], greeting.text);
+  assert.equal(first.lines[1].address, "용훈 님");
+  assert.equal(stripMarkup(spokenText(first.lines[1])), "용훈님 제가 첫 청중이 될게요.");
+  assert.match(first.voice, /\[\[pause 0\.3\]\] 용훈님 제가/);
+  for (const name of ["용훈님", "용훈 님"]) {
+    const repeat = say("greet_first", { name, stage: 1, recent: ["greet_first:1:1"] })!;
+    assert.deepEqual(repeat.bubbles, first.bubbles);
+    assert.equal(repeat.voice, first.voice);
+  }
+  for (const sit of ["greet_4", "farewell"] as const) {
+    const line = say(sit, { stage: 2, name: "용훈" })!;
+    assert.match(stripMarkup(spokenText(line.lines[0])), /^용훈님 [가-힣]/);
+    assert.match(line.voice, /\. \[\[pause 0\.3\]\]/);
+  }
+  assert.equal(addressIn("{topic}", "용훈 님, 발표", "용훈"), undefined);
+  assert.equal(addressIn("{name} 님", "교수님, 먼저", "용훈"), undefined);
+  assert.equal(addressIn("{nameV}", "용훈아, 다음에", "용훈"), undefined);
+  assert.equal(endsWithHonorific("오늘 날씨", "용훈"), false);
+  assert.equal(endsWithHonorific("교수님.", "용훈"), false);
+  const [event] = eventLines([{ speaker: "yongsuni", text: "{name} 님, 반가워요." }], 0, "지민");
+  assert.equal(spokenText(event), "지민님 반가워요.");
+  assert.equal(spokenText({ ...greeting, address: undefined }), greeting.text);
+});
+
+function signal(rate: number, gap = 0.22, level = 0.14) {
+  const samples = new Float32Array(Math.round((2.6 + gap) * rate));
+  for (let i = 0; i < samples.length; i++) {
+    const t = i / rate;
+    if ((t >= 0.2 && t < 0.8) || (t >= 0.8 + gap && t < 2.5 + gap))
+      samples[i] = level * Math.sin(2 * Math.PI * t * 220);
+  }
+  return samples;
+}
+
+test("호칭에만 높낮이·강세, 두 음절 사이의 조용한 여백만 접는다. 원본과 뒷말은 불변", () => {
+  for (const rate of [16000, 44100, 48000]) {
+    const input = signal(rate);
+    const copy = input.slice();
+    const plan = locateAddress(greeting, [input], rate)!;
+    const output = new Float32Array(input.length - plan.skip);
+    renderAddress(input, output, plan);
+    assert.deepEqual(input, copy);
+    assert.ok(Math.abs(0.22 - plan.skip / rate - 0.065) < 0.011);
+    assert.deepEqual(output.subarray(0, plan.start), input.subarray(0, plan.start));
+    assert.deepEqual(output.subarray(plan.join + plan.blend), input.subarray(plan.join + plan.blend + plan.skip));
+    const note = (a: Float32Array, start: number) => {
+      let up = 0, power = 0;
+      for (let i = Math.round(rate * start); i < Math.round(rate * (start + 0.2)); i++) {
+        if (a[i] <= 0 && a[i + 1] > 0) up++;
+        power += a[i] ** 2;
+      }
+      return { up, power };
+    };
+    const a = note(output, 0.26), b = note(input, 0.26);
+    const db = 10 * Math.log10(a.power / b.power);
+    assert.ok(db > 1.8 && db < 2.3);
+    assert.ok(a.up > b.up && note(output, 0.54).up < note(input, 0.54).up);
+  }
+});
+
+test("무음이 짧거나 길 때, 다른 채널의 초성, 지정 쉼, 무음 파일을 자르지 않는다", () => {
+  const rate = 16000;
+  const x = signal(rate);
+  const right = x.slice();
+  right.fill(0.009, 0.8 * rate, 1.02 * rate);
+  assert.equal(locateAddress(greeting, [x, right], rate)!.skip, 0);
+  for (const gap of [0, 0.07, 0.65]) assert.equal(locateAddress(greeting, [signal(rate, gap)], rate)!.skip, 0);
+  assert.equal(locateAddress({ ...greeting, text: "용훈 님 [[pause 0.2]] 제가 첫 청중이 될게요." }, [x], rate)!.skip, 0);
+  assert.equal(locateAddress({ ...greeting, address: undefined }, [x], rate), null);
+  assert.equal(locateAddress(greeting, [new Float32Array(rate)], rate), null);
+  assert.equal(locateAddress(greeting, [signal(rate, 0, 0.99)], rate)!.gain, 1);
+});
+
+test("문장 안에서 호칭 전의 쉼은 그대로 두고 뒷말까지 억양이 침범하지 않는다", () => {
+  const rate = 16000;
+  const line = { ...greeting, text: "요즘 용훈 님 발표 듣는 게 좀 기다려져요." };
+  const input = new Float32Array(rate * 3).fill(0.15);
+  input.fill(0, 0.4 * rate, 0.64 * rate);
+  const plan = locateAddress(line, [input], rate)!;
+  assert.equal(plan.start, 0.64 * rate);
+  assert.ok(plan.end > rate && plan.end < 1.25 * rate);
+  assert.equal(plan.skip, 0);
+});

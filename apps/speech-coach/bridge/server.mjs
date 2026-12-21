@@ -9,7 +9,9 @@ import { mkdtemp, readFile, rm, writeFile, mkdir, readdir } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { synthesize, voiceConfigured, resolveVoice } from "./voice.mjs";
+import { voiceConfigured } from "./voice.mjs";
+import { serveSpeech } from "../server/tts.mjs";
+import { onRequest as publicConfig } from "../functions/api/config.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PORT = +(process.env.PORT ?? 8787);
@@ -117,32 +119,21 @@ function send(res, code, body) {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (req.url === "/api/tts" || req.url === "/api/config") {
+    try {
+      if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) { res.writeHead(401); return res.end(); }
+      const scheme = req.headers.origin?.startsWith("https://") ? "https" : "http";
+      const request = new Request(`${scheme}://${req.headers.host}${req.url}`, {
+        method: req.method, headers: req.headers, body: req.method === "POST" ? req : undefined, duplex: "half",
+      });
+      const r = req.url === "/api/tts" ? await serveSpeech(request, process.env) : publicConfig({request, env: process.env});
+      res.writeHead(r.status, Object.fromEntries(r.headers));
+      return res.end(Buffer.from(await r.arrayBuffer()));
+    } catch { res.writeHead(400); return res.end(); }
+  }
   if (req.method === "OPTIONS") return send(res, 204, {});
   if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) return send(res, 401, { error: "토큰" });
   if (req.url === "/api/health") return send(res, 200, { ok: true, voice: voiceConfigured() });
-  if (req.url === "/api/voice/health") {
-    if (!voiceConfigured()) return send(res, 200, { ok: false, reason: "TYPECAST_API_KEY 없음" });
-    try {
-      const v = await resolveVoice();
-      return send(res, 200, { ok: true, name: v.name, model: v.model, emotions: v.emotions });
-    } catch (e) {
-      return send(res, 200, { ok: false, reason: e.message });
-    }
-  }
-  if (req.url === "/api/voice" && req.method === "POST") {
-    let raw = "";
-    for await (const c of req) raw += c;
-    try {
-      const b = JSON.parse(raw);
-      if (typeof b.text !== "string" || b.text.length > 2400) return send(res, 400, { error: "text" });
-      const r = await synthesize(b.text, b.emotion, b.stage);
-      res.writeHead(200, { "content-type": "audio/mpeg", "x-cache": r.cached ? "hit" : "miss", "access-control-allow-origin": "*", "access-control-expose-headers": "x-cache" });
-      return res.end(r.audio);
-    } catch (e) {
-      console.error("[bridge] 음성 실패:", e.message);
-      return send(res, e.code === "NO_KEY" ? 503 : 502, { error: e.message });
-    }
-  }
   // 매일 루프 — 밤 준비 · 영상 받기 · 다음날 피드백 (만드는 쪽 = tools/nightly.mjs)
   if (req.url === "/api/prep" && req.method === "GET") {
     try {
@@ -169,8 +160,11 @@ const server = http.createServer(async (req, res) => {
       chunks.push(c);
     }
     await mkdir(join(LOOP, "videos"), { recursive: true });
-    const ext = String(req.headers["content-type"] ?? "").includes("mp4") ? "mp4" : "webm";
-    if (n) await writeFile(join(LOOP, "videos", `${id}.${ext}`), Buffer.concat(chunks));
+    const part = new URL(req.url, "http://x").searchParams.get("part");
+    if (part !== null && !/^[1-9][0-9]{0,4}$/.test(part)) return send(res, 400, { error: "part" });
+    const mime = String(req.headers["content-type"] ?? "");
+    const ext = mime.includes("mp4") ? "mp4" : mime.includes("ogg") ? "ogg" : "webm";
+    if (n) await writeFile(join(LOOP, "videos", `${id}${part ? "-" + part : ""}.${ext}`), Buffer.concat(chunks));
     return send(res, 200, { status: "stored", id, bytes: n });
   }
   if (req.url?.startsWith("/api/session?") && req.method === "POST") {

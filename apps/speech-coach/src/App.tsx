@@ -1,22 +1,29 @@
+import { WardrobeHandoff } from "./components/Mascot.tsx";
+import type { Outfit } from "./lib/mascotKeys.ts";
 import { fetchFeedback, fetchPrep } from "./lib/loopSync.ts";
 import { notify, reminderDue } from "./lib/reminder.ts";
 import { say, contextVars } from "./lib/dialogue.ts";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { load, save, type AppData } from "./lib/store.ts";
 import { applyDecay, currentStreak, practiceDays, stageFor, temperature, ymd, daysSinceLast } from "./lib/habit.ts";
 import { loadEvents, pickEvents, type EventScript, type EventContext } from "./lib/events.ts";
+import { BANMAL_EVENT, changeSpeech, speechMode, speechOptions } from "./lib/relationship.ts";
+import { archive, collectionContext, scriptTone } from "./lib/collection.ts";
 import EventPlayer, { type EventResult } from "./components/EventPlayer.tsx";
+import LabIcon from "./components/LabIcon.tsx";
 import Home from "./screens/Home.tsx";
 import Live from "./screens/Live.tsx";
 import Report from "./screens/Report.tsx";
 import History from "./screens/History.tsx";
 import Tips from "./screens/Tips.tsx";
+import {TouchSafety} from "./components/TouchSafety.tsx";
 import Settings from "./screens/Settings.tsx";
+import type { Group } from "./lib/preferenceIndex.ts";
 import { unlockAudio } from "./lib/voice.ts";
 
 export type Route =
   | { name: "home" }
-  | { name: "live"; missionId?: string }
+  | { name: "live"; missionId?: string; reprise?: { personaId: string; talkId: string; topic?: string; difficulty?: string }; script?: boolean }
   | { name: "report"; id: string; fresh?: boolean }
   | { name: "history" }
   | { name: "tips"; focus?: string }
@@ -29,7 +36,8 @@ export interface AppApi {
   today: string;
   reduced: boolean;
   events: EventScript[];
-  playEvent: (e: EventScript, replay?: boolean) => void;
+  playEvent: (e: EventScript, replay?: boolean, reportId?: string) => void;
+  openMemory: (e: EventScript) => void;
   eventContext: (point: "home" | "report", extra?: Partial<EventContext>) => EventContext;
 }
 
@@ -50,17 +58,34 @@ export default function App() {
     const d = load();
     return { ...d, habit: applyDecay(d.habit, today) };
   });
+  const [offline,setOffline]=useState(!navigator.onLine);
+  useEffect(()=>{
+    const sync=()=>setOffline(!navigator.onLine);
+    window.addEventListener("online",sync);window.addEventListener("offline",sync);
+    return ()=>{window.removeEventListener("online",sync);window.removeEventListener("offline",sync)};
+  },[]);
   const [route, setRoute] = useState<Route>({ name: "home" });
+  const currentRoute = useRef(route);
+  // Remember only the open section for this tab. Never retain searches, drafts or expanded actions.
+  const prefGroup = useRef<Group>("sound");
+  const lastOutfit = useRef<Outfit | undefined>(undefined);
   const [events, setEvents] = useState<EventScript[]>([]);
   const [playing, setPlaying] = useState<{ ev: EventScript; replay: boolean } | null>(null);
   const reduced = useReducedMotion(data.settings.reduceMotion);
 
-  useEffect(() => save(data), [data]);
+  const [saveFailed, setSaveFailed] = useState(false);
+  useEffect(()=>{if(route.name!=="tips"||!route.focus)document.querySelector("main")?.focus({preventScroll:true})},[route]);
+  useEffect(() => { setSaveFailed(!save(data)); }, [data]);
   useEffect(() => {
     // 모바일 자동재생 정책 — 첫 터치에서 오디오를 연다
     const f = () => unlockAudio();
-    window.addEventListener("pointerdown", f, { once: true });
-    return () => window.removeEventListener("pointerdown", f);
+    const gesture = "PointerEvent" in window ? "pointerdown" : "touchend";
+    window.addEventListener(gesture, f);
+    window.addEventListener("click", f);
+    return () => {
+      window.removeEventListener(gesture, f);
+      window.removeEventListener("click", f);
+    };
   }, []);
   useEffect(() => {
     loadEvents("events/").then(({ events, errors }) => {
@@ -89,7 +114,7 @@ export default function App() {
         const t = ymd(new Date());
         const r = reminderDue({ now: new Date(), today: t, on: d.settings.remindOn, hour: d.settings.remindHour, practicedToday: practiceDays(d.sessions).has(t), lastPracticeDate: d.habit.lastPracticeDate, lastRemindDate: d.lastRemindDate ?? null });
         if (!r.due || !d.sessions.length) return d;
-        const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, banmal: d.settings.banmal, recent: d.recentLines, vars: { ...contextVars({ topic: d.prep?.topic ?? d.settings.researchTopic, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
+        const u = say(r.situation, { stage: stageFor(d.habit.affinity).level, name: d.settings.name, ...speechOptions(d), recent: d.recentLines, vars: { ...contextVars({ topic: d.settings.researchTopic.trim() ? d.prep?.topic || d.settings.researchTopic : undefined, talkDate: d.settings.talkDate, today: t }), qn: d.prep?.questions.length || "" } });
         if (!u) return d;
         void notify(u.bubbles.join(" "));
         return { ...d, lastRemindDate: t };
@@ -100,6 +125,8 @@ export default function App() {
 
   const update = useCallback((fn: (d: AppData) => AppData) => setData((d) => fn(d)), []);
   const go = useCallback((r: Route) => {
+    currentRoute.current = r;
+    setPlaying(null);
     setRoute(r);
     window.scrollTo(0, 0);
   }, []);
@@ -107,8 +134,9 @@ export default function App() {
   const eventContext = useCallback(
     (point: "home" | "report", extra?: Partial<EventContext>): EventContext => {
       const days = practiceDays(data.sessions);
+      const now = new Date();
       return {
-        now: new Date(),
+        now,
         stage: stageFor(data.habit.affinity).level,
         temperature: temperature(days, today),
         unlocked: data.habit.unlocked,
@@ -117,15 +145,42 @@ export default function App() {
         newStageReached: null,
         streak: currentStreak(days, today),
         affinity: data.habit.affinity,
-        milestones: {},
+        ...collectionContext(data, now, days),
         point,
+        canAskBanmal: speechMode(data) === "ask",
         ...extra,
       };
     },
     [data, today],
   );
 
-  const playEvent = useCallback((ev: EventScript, replay = false) => setPlaying({ ev, replay }), []);
+  const playEvent = useCallback((ev: EventScript, replay = false, reportId?: string) => {
+    const r = currentRoute.current;
+    if (r.name === "live") return;
+    if (replay && ev.id === BANMAL_EVENT) return;
+    if (reportId && (r.name !== "report" || r.id !== reportId || !r.fresh)) return;
+    // A new collection entry never starts a film or takes focus while the user is practising.
+    if (ev.keepsake && !replay) {
+      const date = ymd(new Date());
+      setData(d => archive(d, ev, date));
+      return;
+    }
+    setPlaying((active) => active ?? { ev, replay });
+  }, []);
+
+  const openMemory = useCallback((ev: EventScript) => {
+    if (currentRoute.current.name === "live" || !ev.keepsake) return;
+    if (!data.eventQueue.some(q => q.id === ev.id)) return;
+    setPlaying(active => active ?? { ev, replay: false });
+  }, [data.eventQueue]);
+
+  const currentStory = useMemo(() => {
+    if (!playing) return null;
+    const { ev } = playing;
+    return ev.keepsake ? {
+      ...ev, lines: scriptTone(ev.lines, speechMode(data) === "casual", stageFor(data.habit.affinity).level),
+    } : ev;
+  }, [playing, data.habit.affinity, data.settings.banmal, data.flags, data.seenEvents]);
 
   // 홈 진입 이벤트 — 하루 한 번 · 라이브 중 절대 없음
   useEffect(() => {
@@ -133,7 +188,7 @@ export default function App() {
     const { show } = pickEvents(events, eventContext("home"));
     if (show) {
       setData((d) => ({ ...d, flags: { ...d.flags, [`homeEvent:${today}`]: true } }));
-      setPlaying({ ev: show, replay: false });
+      playEvent(show);
     }
   }, [route.name, events]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -142,12 +197,18 @@ export default function App() {
     setPlaying(null);
     if (p.replay) return;
     update((d) => {
-      const gain = Math.max(0, (p.ev.rewards?.affinity ?? 0) + r.choiceAffinity);
+      if (p.ev.id === BANMAL_EVENT) {
+        const mode = !r.skipped && r.flags.includes("banmal_ok") ? "casual" : "polite";
+        return { ...changeSpeech(d, mode), seenEvents: { ...d.seenEvents, [p.ev.id]: today } };
+      }
+      // 응답·거절·건너뛰기의 점수와 해금은 동일하다.
+      const gain = Math.max(0, p.ev.rewards?.affinity ?? 0);
       const unlock = (p.ev.rewards?.unlock ?? []).filter((u) => !d.habit.unlocked.includes(u));
       return {
         ...d,
-        seenEvents: { ...d.seenEvents, [p.ev.id]: today },
-        flags: { ...d.flags, ...Object.fromEntries(r.flags.map((f) => [f, true])) },
+        seenEvents: { ...d.seenEvents, [p.ev.id]: d.eventQueue.find(q => q.id === p.ev.id)?.queuedAt ?? today },
+        eventQueue: d.eventQueue.filter(q => q.id !== p.ev.id),
+        flags: { ...d.flags, ...r.flags.reduce<Record<string, boolean>>((flags, f) => { flags[f] = true; return flags; }, {}) },
         memoryFacts: p.ev.rewards?.memoryFact ? [...d.memoryFacts, { text: p.ev.rewards.memoryFact, uses: 0, at: today }] : d.memoryFacts,
         habit: {
           ...d.habit,
@@ -160,22 +221,26 @@ export default function App() {
   };
 
   const api: AppApi = useMemo(
-    () => ({ data, update, go, today, reduced, events, playEvent, eventContext }),
-    [data, update, go, today, reduced, events, playEvent, eventContext],
+    () => ({ data, update, go, today, reduced, events, playEvent, openMemory, eventContext }),
+    [data, update, go, today, reduced, events, playEvent, openMemory, eventContext],
   );
 
-  const tab = route.name === "report" || route.name === "settings" ? (route.name === "settings" ? "home" : "history") : route.name;
+  const tab = route.name === "report" ? "history" : route.name;
 
   return (
     <div className={`app${reduced ? " reduce-motion" : ""}`}>
-      <main className={`screen screen-${route.name}`}>
+      <WardrobeHandoff.Provider value={lastOutfit}>
+      <main aria-label={({home:"오늘의 연습",live:"발표 연습",report:"연습 결과",history:"기록",tips:"팁북",settings:"설정"})[route.name]} tabIndex={-1} className={`screen screen-${route.name}`}>
+        {offline && <p role="status" className="card">네트워크가 끊겼어요. 기기 없이 연습할 수 있어요. 연결 후 음성을 다시 눌러 주세요.</p>}
+        {saveFailed && route.name !== "live" && <p className="warn-box" role="alert">기기에 새 내용을 저장할 수 없어요. 탭을 닫기 전에 설정에서 데이터를 내보내 주세요.</p>}
         {route.name === "home" && <Home app={api} />}
-        {route.name === "live" && <Live app={api} missionId={route.missionId} />}
+        {route.name === "live" && <Live app={api} missionId={route.missionId} reprise={route.reprise} script={route.script} />}
         {route.name === "report" && <Report app={api} id={route.id} fresh={!!route.fresh} />}
         {route.name === "history" && <History app={api} />}
         {route.name === "tips" && <Tips focus={route.focus} />}
-        {route.name === "settings" && <Settings app={api} />}
+        {route.name === "settings" && <TouchSafety><Settings app={api} initialGroup={prefGroup.current} onGroup={group=>{prefGroup.current=group}} /></TouchSafety>}
       </main>
+      </WardrobeHandoff.Provider>
       {route.name !== "live" && (
         <nav className="tabbar" aria-label="화면 바꾸기">
           {(
@@ -184,30 +249,17 @@ export default function App() {
               ["live", "연습"],
               ["history", "기록"],
               ["tips", "팁북"],
+              ["settings", "설정"],
             ] as const
           ).map(([k, label]) => (
             <button key={k} className={tab === k ? "on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => go({ name: k } as Route)}>
-              <Icon name={k} />
+              <LabIcon name={k} size={26} />
               <span>{label}</span>
             </button>
           ))}
         </nav>
       )}
-      {playing && <EventPlayer ev={playing.ev} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
+      {route.name !== "live" && playing && currentStory && <EventPlayer ev={currentStory} settings={data.settings} stage={stageFor(data.habit.affinity).level} name={data.settings.name} reduced={reduced} replay={playing.replay} onClose={closeEvent} />}
     </div>
-  );
-}
-
-function Icon({ name }: { name: string }) {
-  const d: Record<string, string> = {
-    home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
-    live: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12z",
-    history: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",
-    tips: "M6 4h9l3 3v13H6zM9 10h6M9 14h6",
-  };
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d={d[name]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
   );
 }

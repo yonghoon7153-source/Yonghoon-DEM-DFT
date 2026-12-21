@@ -1,24 +1,37 @@
+import { dialogueEnded } from "../mascot/smile.ts";
+import { wardrobeFor } from "../lib/wardrobe.ts";
+import { LiveVisual } from "../components/VisualReport.tsx";
+import RecordingPlayer from "../components/RecordingPlayer.tsx";
+import { speechOptions } from "../lib/relationship.ts";
+import { bridgeBase, hasBridge } from "../lib/deployment.ts";
 // 리포트 — 용순이 반응(칭찬은 실제 값 · 지적은 말투만 단계별) · 축별 점수(총점 없음) · 지적 → 팁북 · 질문 답변 · 심층 리뷰.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
+import { MemoryNotice } from "../components/MemoryAlbum.tsx";
 import Bubbles from "../components/Bubbles.tsx";
+import { spokenMetric } from "../lib/spokenFeedback.ts";
+import { unlockAudio } from "../lib/voice.ts";
+import { ReportFiles } from "../components/DrivePanel.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { say, contextVars, PAUSE, type Utterance } from "../lib/dialogue.ts";
+import { dialogueTurn, joinLines, say, contextVars, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, speechBlend, stageFor, temperature, practiceDays } from "../lib/habit.ts";
 import { pickEvents } from "../lib/events.ts";
+import { GENERAL } from "../data/talks.ts";
 import { personaById } from "../data/personas.ts";
 import type { ExpertReview, SessionRecord } from "../lib/types.ts";
 
 function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typeof say>[1], leveled: boolean): Utterance | null {
+  ctx = dialogueTurn(ctx);
+  const casual = !!ctx.banmal && ctx.stage - (ctx.blendPrev ?? 0) >= 4;
   const vals = itemValues(rec.summary, rec.qa);
   const parts: Utterance[] = [];
   const mission = [...MISSIONS, COMEBACK_MISSION].find((m) => m.id === rec.missionId);
-  const unit = (id: string) => critiqueById(id)?.threshold?.unit ?? "";
-  const title = (id: string) => critiqueById(id)?.title ?? id;
+  const metric = (id: string, v: number) => spokenMetric(id, v, casual) ??
+    { title: critiqueById(id)?.title ?? id, value: fmt(v), unit: critiqueById(id)?.threshold?.unit ?? "", fix: critiqueById(id)?.fix[0] ?? "" };
   // 칭찬 — 근거가 있는 값으로만
   let praised = false;
   if (rec.isComebackMission) {
@@ -32,33 +45,34 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
     const last = [...prev].reverse().find((p) => itemValues(p.summary, p.qa)[id] != null);
     const lv = last ? itemValues(last.summary, last.qa)[id] : null;
     if (v != null && lv != null && (itemScore(id, v) ?? 0) > (itemScore(id, lv) ?? 0)) {
-      const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), before: fmt(lv), unit: unit(id) } });
+      const u = say("praise_improved", { ...ctx, vars: { ...ctx.vars, ...metric(id, v), before: metric(id, lv).value } });
       if (u) parts.push(u);
       praised = true;
     } else if (rec.missionMet && v != null) {
-      const u = say("praise_met", { ...ctx, vars: { ...ctx.vars, title: title(id), value: fmt(v), unit: unit(id) } });
+      const u = say("praise_met", { ...ctx, vars: { ...ctx.vars, ...metric(id, v) } });
       if (u) parts.push(u);
       praised = true;
     }
   }
+  const top = rec.findings.find((f) => f.value !== null && critiqueById(f.id)?.threshold);
   if (!praised) {
-    const u = say("praise_effort", ctx);
+    const u = say("praise_effort", { ...ctx, hasAdvice: !!top });
     if (u) parts.push(u);
   }
-  const top = rec.findings.find((f) => f.value !== null && critiqueById(f.id)?.threshold);
-  if (top) {
-    const c = critiqueById(top.id)!;
-    const u = say("critique", { ...ctx, vars: { ...ctx.vars, title: c.title, value: fmt(top.value), unit: unit(top.id), fix: c.fix[0] } });
+  if (top?.value != null) {
+    const u = say("critique", {
+      ...ctx,
+      metricAlreadySpoken: praised && !rec.isComebackMission && mission?.critique === top.id,
+      vars: { ...ctx.vars, ...metric(top.id, top.value) },
+    });
     if (u) parts.push(u);
   }
   if (leveled) {
-    const u = say("levelup", ctx);
+    const u = say("levelup", { ...ctx, after: "feedback" });
     if (u) parts.push(u);
   }
   if (!parts.length) return null;
-  const emotion = leveled ? parts[parts.length - 1].emotion : parts[0].emotion;
-  const bubbles = parts.flatMap((p) => p.bubbles).slice(0, 5);
-  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(` [[pause ${PAUSE.block}]] `), tone: parts[0].tone }; // 음성은 조각마다 제 감정 ([[tone]] 이 안에 있다)
+  return joinLines(parts);
 }
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {
@@ -74,29 +88,39 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
   const utt = useMemo(
     () =>
       rec
-        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, banmal: s.banmal, recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
+        ? reaction(rec, data.sessions.slice(0, idx), { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temperature(practiceDays(data.sessions), today), name: s.name, ...speechOptions(data), recent: data.recentLines, vars: contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: s.rememberPractice === false ? undefined : critiqueById(data.sessions[idx - 1]?.findings[0]?.id ?? "")?.title }) }, leveled)
         : null,
     [id], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const v = useVoiceLine(s);
-  useEffect(() => {
-    if (fresh && utt) void v.play(utt.voice, utt.emotion, stage.level); // 연습이 끝난 뒤에만 말한다
+  const shownFor = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!fresh || !utt) return;
+    v.playLines(utt.lines, stage.level);
+    update(d=>d.recentLines[d.recentLines.length-1]===utt.key ? d : {...d,recentLines:[...d.recentLines,utt.key].slice(-5)});
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fresh || !rec) return;
+    if (!fresh || !rec || v.pending || v.speaking || shownFor.current === id || !events.length) return;
     const { show } = pickEvents(events, eventContext("report", { newStageReached: leveled ? stage.level : null }));
-    if (show) setTimeout(() => playEvent(show), 1200);
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!show) return;
+    const timer = window.setTimeout(() => {
+      shownFor.current = id;
+      playEvent(show, false, id);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [id, fresh, rec, events, eventContext, leveled, stage.level, playEvent, v.speaking, v.pending]);
 
   if (!rec) return <p className="card">기록을 찾을 수 없어요.</p>;
-  const persona = personaById(rec.personaId);
-  const frames: string[] = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]");
+  const original = personaById(rec.personaId);
+  const persona = rec.difficulty && rec.talkId!=="research" ? {...original,...GENERAL[original.id],style:""} : original;
+  let frames: string[] = [];
+  try { frames = JSON.parse(sessionStorage.getItem(`frames:${id}`) ?? "[]"); } catch { /* 사설 모드 */ }
 
   const sendReview = async () => {
     setReview({ state: "busy" });
     try {
-      const res = await fetch(`${s.bridgeUrl || ""}/api/review`, {
+      const res = await fetch(`${bridgeBase(s.bridgeUrl)}/api/review`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -125,14 +149,31 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           기록
         </button>
         <h1>연습 결과</h1>
+
         <span />
       </header>
+      {rec.topic && <p className="small">{rec.topic}</p>}
       <section className="stage compact" aria-label="용순이 반응">
         <div className="stage-cast">
-          <Mascot emotion={utt?.emotion ?? "idle"} talking={talking || v.speaking} level={v.level} size={140} reduced={reduced} />
+          <Mascot immediateOutfit outfit={wardrobeFor(stage.level, "report")} emotion={v.pending ? "idle" : utt?.faces?.[v.index] ?? utt?.emotion ?? "idle"}
+            afterLine={dialogueEnded(v, talking, utt?.lines.length ?? 0)}
+            nextEmotion={v.pending ? utt?.emotion : v.speaking ? utt?.faces?.[v.index + 1] : undefined} talking={v.visible === null && talking} voiceLevel={v.voiceLevel} size={140} reduced={reduced} />
           <div className="stage-talk">
-            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} audioMs={fresh ? v.audioMs : null} />}
+            {utt && <Bubbles bubbles={utt.bubbles} speed={reduced || !fresh ? "none" : s.fastTyping ? "fast" : "normal"} onTalking={setTalking} visible={v.visible} onIndex={v.setIndex} />}
+            {utt && s.voiceOn && s.voiceVolume > 0 && <button type="button" className="btn small" onClick={() => {
+              if (v.pending || v.speaking) v.halt();
+              else { unlockAudio(); v.playLines(utt.lines, stage.level); }
+            }}>{v.pending ? "준비 중 · 취소" : v.speaking ? "읽기 멈추기" : "피드백 듣기"}</button>}
+            {s.voiceOn && s.voiceVolume>0 && (v.unavailable || v.source==="text" || v.source==="browser") &&
+              <p className="small" role="status">{v.unavailable || v.source==="text" ? "자막만 표시 · 설정에서 목소리 연결을 확인해 주세요." : "기기 음성으로 재생"}</p>}
           </div>
+        </div>
+        <div className="action-strip" aria-label="복습">
+        <div className="report-row">
+          <button className="btn primary report-redo" onClick={() => go({name:"live", missionId:rec.missionId, reprise:{talkId:rec.talkId, topic:rec.topic, difficulty:rec.difficulty, personaId:rec.personaId}})}>다시 연습</button>
+        {rec.video && <RecordingPlayer key={rec.video.key} media={rec.video} />}
+        </div>
+        {rec.recordingNotice && <p className="warn-box small" role="status">{rec.recordingNotice}</p>}
         </div>
         <ul className="rings" aria-label="영역별 점수">
           {rec.axes.map((a) => (
@@ -143,49 +184,25 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           ))}
         </ul>
       </section>
+      <Comparison current={rec} history={data.sessions.slice(0,idx)} />
+
+          {Array.from(new Set((rec.timeline??[]).filter(x=>x.kind==="nudge"&&x.ref).map(x=>x.ref!))).map(id=>
+            <button key={id} className="link" onClick={()=>go({name:"tips",focus:id})}>관련 팁 · {rec.timeline.find(x=>x.kind==="nudge"&&x.ref===id)?.text}</button>)}
+
       {fresh && (rec.affinityGained ?? 0) > 0 && (
         <p className="gain">
           사이 +{rec.affinityGained}
-          {leveled && ` · '${stage.name}'이 되었어요`}
+          {leveled && ` · ‘${stage.name}’ 단계에 왔어요`}
         </p>
       )}
 
-      <section className="card">
-        <h2>무엇을 쟀나</h2>
+      <MemoryNotice app={app} onOpen={v.halt} />
+      <section className="card report-actions" aria-label="복습">
         <p className="muted small">
-          {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.speakingSec}초 · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
+          {Math.floor(rec.summary.durationSec / 60)}분 {rec.summary.durationSec % 60}초 · 말한 시간 {rec.summary.micAvailable && rec.summary.volumeAvailable !== false ? `${rec.summary.speakingSec}초` : "못 잼"} · 받아쓰기 {rec.summary.sttAvailable ? "됨" : "안 됨"} · 카메라 {rec.summary.camAvailable ? "됨" : "안 됨"}
         </p>
-        <p className="muted small">총점은 내지 않아요. 항목마다 문턱 안이면 100이고, 못 잰 항목은 빼요.</p>
-        {rec.axes.map((a) => (
-          <div key={a.axis} className="axis">
-            <div className="row between">
-              <h3>{AXIS_LABEL[a.axis]}</h3>
-              <b>{a.score ?? "못 잼"}</b>
-            </div>
-            <table>
-              <tbody>
-                {a.items.map((it) => {
-                  const c = critiqueById(it.id)!;
-                  return (
-                    <tr key={it.id}>
-                      <th scope="row">
-                        <button className="link" onClick={() => go({ name: "tips", focus: it.id })}>
-                          {c.title}
-                        </button>
-                      </th>
-                      <td>
-                        {fmt(it.value)} <small>{it.value != null ? c.threshold?.unit : ""}</small>
-                      </td>
-                      <td className={it.score == null ? "na" : it.score >= 100 ? "ok" : it.score >= 60 ? "mid" : "bad"}>{it.score ?? "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        ))}
+        <ReportFiles rec={rec} />
       </section>
-
       {rec.findings.length > 0 && (
         <section className="card">
           <h2>고칠 점</h2>
@@ -205,7 +222,40 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
           </ul>
         </section>
       )}
-
+      <details className="card score-sheet">
+        <summary>무엇을 쟀나 · 항목별 점수</summary>
+        <p className="muted small">총점은 내지 않아요. 항목마다 문턱 안이면 100이고, 못 잰 항목은 빼요.</p>
+        {rec.axes.map((a) => (
+          <div key={a.axis} className="axis">
+            <div className="row between">
+              <h3>{AXIS_LABEL[a.axis]}</h3>
+              <b>{a.score ?? "못 잼"}</b>
+            </div>
+            <table>
+              <tbody>
+                {(a.items ?? []).map((it) => {
+                  const c = critiqueById(it.id);
+                  if (!c) return <tr key={it.id}><th scope="row">이전 측정 항목</th><td>{fmt(it.value)}</td><td>{it.score ?? "—"}</td></tr>;
+                  return (
+                    <tr key={it.id}>
+                      <th scope="row">
+                        <button className="link" onClick={() => go({ name: "tips", focus: it.id })}>
+                          {c.title}
+                        </button>
+                      </th>
+                      <td>
+                        {fmt(it.value)} <small>{it.value != null ? c.threshold?.unit : ""}</small>
+                      </td>
+                      <td className={it.score == null ? "na" : it.score >= 100 ? "ok" : it.score >= 60 ? "mid" : "bad"}>{it.score ?? "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </details>
+      <LiveVisual app={app} rec={rec} key={rec.id} />
       {rec.qa.length > 0 && (
         <section className="plain">
           <h2>질문과 답</h2>
@@ -215,7 +265,7 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
                 <b>{q.question}</b>
               </p>
               <p className="muted small">
-                {q.durationSec}초 · 첫 5초 군말 {q.fillersFirst5s}번
+                {q.durationSec}초 · 첫 5초 군말 {q.fillersFirst5s == null ? "못 잼" : `${q.fillersFirst5s}번`}
               </p>
               {q.transcript && <p className="small">{q.transcript.slice(0, 240)}</p>}
             </div>
@@ -227,6 +277,8 @@ export default function Report({ app, id, fresh }: { app: AppApi; id: string; fr
         <h2>{persona.name}의 심층 리뷰</h2>
         {rec.review ? (
           <ReviewView r={rec.review} />
+        ) : !hasBridge(s.bridgeUrl) ? (
+          <p className="muted small">기기에서 분석한 결과는 그대로 볼 수 있어요. 심층 리뷰는 설정에서 다리 서버를 연결하면 쓸 수 있어요.</p>
         ) : s.engine === "off" ? (
           <p className="muted small">설정에서 리뷰 엔진(Codex · Claude · 모의)을 고르면 받을 수 있어요.</p>
         ) : review.state === "preview" ? (
@@ -334,4 +386,33 @@ function Ring({ value }: { value: number | null }) {
       <text x="28" y="33" textAnchor="middle">{value ?? "—"}</text>
     </svg>
   );
+}
+
+const compareRows=[
+  ["syllablesPerMin","발화 속도","음절/분"],
+  ["fillersPerMin","군말","회/분"],
+  ["keywordHitPct","핵심어 포함률","%"],
+  ["durationSec","발표 시간","초"],
+] as const;
+
+function Comparison({current,history}:{current:SessionRecord;history:SessionRecord[]}){
+  const title=current.topic?.trim();
+  const previous=title ? history.slice().reverse().find(r=>r.topic?.trim()===title) : undefined;
+  return <section className="card compare">
+    <h2>지난 연습과 비교</h2>
+    <p className="small">{previous ? previous.date+"에 같은 주제로 연습했어요." :
+      title ? "다시 연습하면 같은 주제의 두 기록을 비교할 수 있어요." : "다음에는 주제를 입력해 두세요. 같은 제목의 이전 기록을 찾을 수 있어요."}</p>
+    {current.summary.uncertain && <p role="status">받아쓰기가 정확했나요? 인식 신뢰도가 낮거나 확인되지 않아 발화 지표는 미측정으로 남겼어요.</p>}
+    <table aria-label="같은 주제의 연습 비교">
+      <thead><tr><th scope="col">항목</th><th scope="col">이전</th><th scope="col">이번</th><th scope="col">차이</th></tr></thead>
+      <tbody>{compareRows.map(([key,label,unit])=>{
+        const a=previous?.summary[key],b=current.summary[key];
+        const diff=a==null||b==null?null:Math.round((b-a)*10)/10;
+        return <tr key={key}><th scope="row">{label}<small>{unit}</small></th>
+          <td>{a??(previous?"미측정":"없음")}</td><td>{b??"미측정"}</td>
+          <td>{diff==null?"—":(diff>0?"+":"")+diff+(key==="keywordHitPct"?"%p":"")}</td></tr>
+      })}</tbody>
+    </table>
+    <p className="muted small">속도와 군말은 말한 시간 기준이에요. 핵심어 목록이 다르면 포함률을 직접 비교하기 어려워요. 미측정은 0과 달라요.</p>
+  </section>
 }

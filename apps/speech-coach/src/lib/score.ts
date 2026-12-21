@@ -32,7 +32,8 @@ function clamp(x: number): number {
 /** 요약 지표 → 항목 값 (critique id → 값) */
 export function itemValues(s: MetricSummary, qa: QAAnswer[]): Record<string, Measured> {
   const qaLen = qa.length ? qa.reduce((a, q) => a + q.durationSec, 0) / qa.length : null;
-  const qaFill = qa.length ? qa.reduce((a, q) => a + q.fillersFirst5s, 0) / qa.length : null;
+  const measured = qa.map((q) => q.fillersFirst5s).filter((n): n is number => n != null);
+  const qaFill = measured.length ? measured.reduce((a, n) => a + n, 0) / measured.length : null;
   return {
     "D-PACE": s.syllablesPerMin,
     "D-FILLER": s.fillersPerMin,
