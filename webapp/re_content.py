@@ -17,6 +17,7 @@ from re_desk.config import (
     GEO_MAIN_PATH,
     LATEST_DIR,
     OFFICIAL_PARTIAL_2026_12_CODES,
+    OFFICIAL_REGION_SIDO_ZONE,
     OFFICIAL_REGULATED_2026_12_CODES,
     POLICY_RULES,
     RELEASES_DIR,
@@ -358,6 +359,12 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
             return False, f"index_invalid_complex_prices:{kb}"
         if it.get("reg_status") not in ("regulated", "partial", "non_regulated"):
             return False, f"index_invalid_reg_status:{kb}:{it.get('reg_status')!r}"
+        # R2-P0-04 (R6): KB 지역코드별 독립 공식 시·도 및 권역 대조 (서울×경기 상호 교환 1,050쌍 전수 차단!)
+        exp_sz = OFFICIAL_REGION_SIDO_ZONE.get(kb)
+        if exp_sz is None:
+            return False, f"index_unknown_official_kb_code:{kb}"
+        if (it.get("sido"), it.get("zone")) != exp_sz:
+            return False, f"index_sido_zone_policy_mismatch:{kb}:got={(it.get('sido'), it.get('zone'))!r}!=expected:{exp_sz!r}"
         reg_err = _check_reg_consistency(kb, it, "index")
         if reg_err:
             return False, reg_err
@@ -537,9 +544,13 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
                 return False, f"snapshot_invalid_gg_gainer:{ekb}"
             if list_key == "top_pullback" and entry.get("dd_2y_pct") is None:
                 return False, f"snapshot_invalid_pullback:{ekb}"
-            for skey in ("sido", "name", "zone", "reg_status", "sale_eok", "jeonse_eok", "jeonse_ratio", "wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
-                if entry.get(skey) != idx_ref.get(skey):
+            # R2-P0-04 (R6): 순위표 내 복사된 모든 공통 필드(regulation·규제 플래그 포함)와 regions_index 100% 일치 검증!
+            for skey in ("sido", "name", "zone", "reg_status", "speculative_zone", "adjusted_zone", "regulation", "toheoje_note", "sale_eok", "jeonse_eok", "jeonse_ratio", "wow_sale_pct", "y1_sale_pct", "dd_2y_pct"):
+                if skey in entry and entry.get(skey) != idx_ref.get(skey):
                     return False, f"snapshot_vs_index_mismatch:{list_key}:{ekb}:{skey}:{entry.get(skey)!r}!={idx_ref.get(skey)!r}"
+            for skey, sval in entry.items():
+                if skey in idx_ref and sval != idx_ref.get(skey):
+                    return False, f"snapshot_vs_index_field_mismatch:{list_key}:{ekb}:{skey}:{sval!r}!={idx_ref.get(skey)!r}"
             actual_scores.append(float(entry[score_key]))
         expected_scores = sorted((float(r[score_key]) for r in eligible_rows), reverse=desc)[:exp_len]
         if actual_scores != expected_scores:
@@ -598,8 +609,12 @@ def verify_release_logical_integrity(rel_dir: Path, check_pointer: bool = True) 
     if smacro.get("seoul_falling_count") != exp_s_fall or smacro.get("gg_falling_count") != exp_g_fall:
         return False, f"macro_falling_count_mismatch:s={smacro.get('seoul_falling_count')}!={exp_s_fall},g={smacro.get('gg_falling_count')}!={exp_g_fall}"
 
-    # R2-P0-04 (R5): snapshot.rates ↔ rates.bonds ↔ macro_indices 티커 정합성 교차 검증!
+    # R2-P0-04 (R5/R6): snapshot.rates ↔ rates.bonds ↔ macro_indices 티커 및 공식 policy_rules 정합성 전수 검증!
     srates = snap.get("rates")
+    if not isinstance(srates, dict):
+        return False, "snapshot_rates_missing"
+    if srates.get("policy_rules") != POLICY_RULES:
+        return False, "rates_policy_rules_mismatch"
     if isinstance(srates, dict):
         sbonds = srates.get("bonds") if isinstance(srates.get("bonds"), dict) else {}
         for rk in ("kr1y", "kr3y", "kr5y", "kr10y"):
@@ -776,6 +791,10 @@ def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
     for day_dir in sorted(COMICS_DIR.iterdir(), reverse=True):
         if not day_dir.is_dir() or not is_valid_calendar_date(day_dir.name):
             continue
+        dt = day_dir.name
+        # R2-P1-04 (R6): 활성/고정 릴리스 기준일보다 미래(다음 날짜 미확정 승격 중·실패 잔존) 디렉터리 노출 원천 차단!
+        if base_dt and dt > base_dt:
+            continue
         sheet_name = None
         for cand in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
             if (day_dir / cand).is_file():
@@ -783,7 +802,6 @@ def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
                 break
         if not sheet_name:
             continue
-        dt = day_dir.name
         if dt == base_dt and base_b:
             b = base_b
         else:
@@ -827,6 +845,9 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
         matched = next((a for a in archive if a["date"] == target_date), None)
         day_brief_path = COMICS_DIR / target_date / f"briefing_{target_date}.json"
         base_dt = str(base.get("as_of_date") or "").strip()
+        # R2-P1-04 (R6): 활성/고정 릴리스 기준일(base_dt) 이후의 다음 날짜 미확정 브리핑 노출 원천 차단!
+        if base_dt and target_date > base_dt:
+            return None
 
         def _comic_dates_match(obj: dict[str, Any], want: str) -> bool:
             raw_c = obj.get("comic")

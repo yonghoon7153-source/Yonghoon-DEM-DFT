@@ -1285,3 +1285,245 @@ def test_r5_decimal_wow_boundary_and_composite_integrity_blocks(tmp_path):
     atomic_write_json(rel6 / "details" / f"{bk6}.json", sh6)
     ok, reason = verify_release_logical_integrity(rel6, check_pointer=False)
     assert not ok and "shard_series_wow" in reason
+
+
+def test_r6_p0_2_sido_swap_ranking_regulation_and_policy_rules(tmp_path):
+    """R2-P0-04 (R6): 서울×경기 시도 상호 교환, 순위표 regulation 변조, rates.policy_rules 변조 전건 차단."""
+    from re_desk.db import atomic_write_json, detail_bucket
+    from webapp.re_content import active_release_dir, verify_release_logical_integrity
+
+    src_dir = active_release_dir()
+
+    def _clone(name: str) -> Path:
+        dst = tmp_path / name
+        shutil.copytree(src_dir, dst)
+        return dst
+
+    # 1) 도봉구(1132000000) <-> 광명시(4121000000) sido 동시 상호 교환 → 차단!
+    rel1 = _clone("sido_swap")
+    idx1 = json.loads((rel1 / "regions_index.json").read_text(encoding="utf-8"))
+    for it in idx1["items"]:
+        if it["kb_code"] == "1132000000":
+            it["sido"] = "경기"
+        elif it["kb_code"] == "4121000000":
+            it["sido"] = "서울"
+    atomic_write_json(rel1 / "regions_index.json", idx1)
+    for kb, new_sido in (("1132000000", "경기"), ("4121000000", "서울")):
+        bk = detail_bucket(kb)
+        sh = json.loads((rel1 / "details" / f"{bk}.json").read_text(encoding="utf-8"))
+        sh[kb]["sido"] = new_sido
+        atomic_write_json(rel1 / "details" / f"{bk}.json", sh)
+    ok, reason = verify_release_logical_integrity(rel1, check_pointer=False)
+    assert not ok and "index_sido_zone_policy_mismatch" in reason
+
+    # 2) 순위표(top_gainers_seoul) 내 복사된 regulation LTV 40% -> 70% 변조 → 차단!
+    rel2 = _clone("rank_reg_ltv")
+    s2 = json.loads((rel2 / "snapshot.json").read_text(encoding="utf-8"))
+    s2["top_gainers_seoul"][0]["regulation"] = "투기과열·조정대상지역 (2026-12 유지 · 무주택 LTV 70%)"
+    atomic_write_json(rel2 / "snapshot.json", s2)
+    ok, reason = verify_release_logical_integrity(rel2, check_pointer=False)
+    assert not ok and "snapshot_vs_index_mismatch" in reason and "regulation" in reason
+
+    # 3) snapshot.rates.policy_rules.ltv_regulated 0.40 -> 0.70 변조 → 차단!
+    rel3 = _clone("policy_rules_ltv")
+    s3 = json.loads((rel3 / "snapshot.json").read_text(encoding="utf-8"))
+    s3["rates"]["policy_rules"]["ltv_regulated"] = 0.70
+    atomic_write_json(rel3 / "snapshot.json", s3)
+    ok, reason = verify_release_logical_integrity(rel3, check_pointer=False)
+    assert not ok and "rates_policy_rules_mismatch" in reason
+
+
+def test_r6_p1_1_next_date_uncommitted_briefing_blocked(tmp_path, monkeypatch):
+    """R2-P1-04 A (R6): 다음 날짜(2026-12-22) 승격 중 및 롤백 실패 후 신규 날짜 브리핑·만화·시트 노출 0건."""
+    import re_desk.db as rdb
+    import webapp.app as app_mod
+
+    rc = app_mod.RC
+    data_tmp = tmp_path / "re_data"
+    rel_tmp = data_tmp / "releases"
+    lat_tmp = data_tmp / "latest"
+    com_tmp = data_tmp / "comics"
+    rel_tmp.mkdir(parents=True)
+    (com_tmp / "2026-12-21").mkdir(parents=True)
+    (com_tmp / "2026-12-21" / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_tmp.mkdir(parents=True, exist_ok=True))
+    monkeypatch.setattr(rc, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rc, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rc, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rc, "COMICS_DIR", com_tmp)
+    monkeypatch.setattr(app_mod, "RE_COMICS_DIR", com_tmp)
+
+    def _mk(rid: int, dt: str):
+        tag = f"re_run_{rid:04d}_{dt.replace('-', '')}"
+        return {
+            "run_id": rid,
+            "as_of_date": dt,
+            "release_tag": tag,
+            "snapshot": {"meta": {"run_id": rid, "release_tag": tag, "as_of_date": dt}},
+            "regions_payload": {"run_id": rid, "release_tag": tag, "items": []},
+            "region_details": {},
+            "briefing": {"as_of_date": dt, "headline": f"HL_{dt}_{rid}", "stories": [], "comic": {"date": dt, "title": f"CT_{dt}_{rid}"}},
+            "validator": lambda _d: (True, "ok"),
+        }
+
+    rdb.promote_release(**_mk(1, "2026-12-21"))
+    (com_tmp / "2026-12-21" / "briefing_2026-12-21.json").write_text(json.dumps(_mk(1, "2026-12-21")["briefing"]), encoding="utf-8")
+
+    client = app_mod.app.test_client()
+    mid_statuses = []
+
+    def _next_day_fail_hook(_man):
+        d2 = com_tmp / "2026-12-22"
+        d2.mkdir(parents=True, exist_ok=True)
+        (d2 / "sheet.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+        (d2 / "briefing_2026-12-22.json").write_text(json.dumps(_mk(2, "2026-12-22")["briefing"]), encoding="utf-8")
+        # 포인터 전환 전: 다음 날짜 JSON·HTML·시트 모두 404, archive에도 미포함!
+        mid_statuses.append((
+            client.get("/api/re/briefing/2026-12-22.json").status_code,
+            client.get("/re/comic/2026-12-22/").status_code,
+            client.get("/re/comics/2026-12-22/sheet.jpg").status_code,
+            [a["date"] for a in rc.list_comic_archive()],
+        ))
+        err = RuntimeError("db_and_rb_fail")
+        setattr(err, "_rollback_failed", True)
+        raise err
+
+    try:
+        rdb.promote_release(**_mk(2, "2026-12-22"), post_promote_sync=_next_day_fail_hook)
+        assert False
+    except RuntimeError:
+        pass
+
+    assert mid_statuses == [(404, 404, 404, ["2026-12-21"])]
+    # 롤백 실패 후 파일이 남아있어도 여전히 404!
+    assert client.get("/api/re/briefing/2026-12-22.json").status_code == 404
+    assert client.get("/re/comic/2026-12-22/").status_code == 404
+    assert client.get("/re/comics/2026-12-22/sheet.jpg").status_code == 404
+
+
+def test_r6_p1_2_uncommitted_unlink_permission_error_aborts(tmp_path, monkeypatch):
+    """R2-P1-04 C/D/E (R6): .uncommitted 삭제 PermissionError 시 예외 무시 금지 — 즉시 승격 중단·이전 세대 보존."""
+    import re_desk.db as rdb
+
+    data_tmp = tmp_path / "re_data"
+    rel_tmp = data_tmp / "releases"
+    lat_tmp = data_tmp / "latest"
+    rel_tmp.mkdir(parents=True)
+
+    monkeypatch.setattr(rdb, "DATA_DIR", data_tmp)
+    monkeypatch.setattr(rdb, "RELEASES_DIR", rel_tmp)
+    monkeypatch.setattr(rdb, "LATEST_DIR", lat_tmp)
+    monkeypatch.setattr(rdb, "DB_PATH", data_tmp / "re.db")
+    monkeypatch.setattr(rdb, "ensure_dirs", lambda: rel_tmp.mkdir(parents=True, exist_ok=True))
+
+    def _mk(rid: int):
+        tag = f"re_run_{rid:04d}_20261221"
+        return {
+            "run_id": rid,
+            "as_of_date": "2026-12-21",
+            "release_tag": tag,
+            "snapshot": {"meta": {"run_id": rid, "release_tag": tag, "as_of_date": "2026-12-21"}},
+            "regions_payload": {"run_id": rid, "release_tag": tag, "items": []},
+            "region_details": {},
+            "briefing": {"as_of_date": "2026-12-21"},
+            "validator": lambda _d: (True, "ok"),
+        }
+
+    rdb.promote_release(**_mk(1))
+    orig_unlink = Path.unlink
+
+    def _deny_uncommitted(self, *a, **kw):
+        if self.name == ".uncommitted":
+            raise PermissionError("locked .uncommitted")
+        return orig_unlink(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "unlink", _deny_uncommitted)
+    try:
+        rdb.promote_release(**_mk(2))
+        assert False, "PermissionError on .uncommitted must abort promotion"
+    except PermissionError:
+        pass
+    monkeypatch.setattr(Path, "unlink", orig_unlink)
+
+    assert not (data_tmp / ".release_promoting").exists()
+    assert (rel_tmp / "run_0002" / ".uncommitted").exists()
+    ptr = json.loads((data_tmp / "current_release.json").read_text(encoding="utf-8"))
+    lat_man = json.loads((lat_tmp / "release.json").read_text(encoding="utf-8"))
+    assert ptr["run_id"] == 1 and lat_man["run_id"] == 1
+
+
+def test_r6_p1_3_freeze_guards_concurrent_sheet_and_promotion_source():
+    """R2-P1-03 (R6): freeze.py가 선스냅샷 만화 복사 및 빌드 중 동시 승격·시트 교체 감지 시 즉시 중단하는지 검증."""
+    freeze_src = (ROOT / "webapp" / "freeze.py").read_text(encoding="utf-8")
+    assert "pre_comic_snap = _snapshot_re_comics(re_as_of_pre)" in freeze_src
+    assert "post_comic_snap = _snapshot_re_comics(re_as_of_pre)" in freeze_src
+    assert "빌드 도중 부동산 활성 포인터 세대 변경 감지" in freeze_src
+    assert "빌드 도중 부동산 만화 시트 변경 감지" in freeze_src
+
+
+def test_r6_p1_4_node_static_shard_cache_eviction_and_first_retry_recovery():
+    """R2-P1-05 (R6): 정적 모드 상세 검증 실패 시 오염된 shardCache 즉시 폐기 → 원본 복구 후 첫 재시도로 복구."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+
+    js_probe = r"""
+    const fs = require("fs");
+    const path = require("path");
+    const ROOT = process.cwd();
+    const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+    const mParseRid = mapSrc.match(/function parseStrictRunId\([\s\S]*?\n  \}/)[0];
+    const mLoadIdx = mapSrc.match(/async function loadRegionsIndex\([\s\S]*?\n  \}/)[0];
+    const mLoadDet = mapSrc.match(/async function loadRegionDetail\([\s\S]*?\n  \}/)[0];
+    const state = {
+      releaseTag: "re_run_0009_20261221", runId: 9,
+      shardCache: {}, detailCache: {},
+      regionsList: [{ kb_code: "1135000000", detail_bucket: "01" }],
+      regionsByCode: { "1135000000": { kb_code: "1135000000", detail_bucket: "01" } },
+      regionsReady: true, regionsError: false,
+    };
+    // 정적 모드 강제!
+    const fakeDoc = { body: { getAttribute: (k) => (k === "data-static-build" ? "1" : "") } };
+    const fakeWin = { dispatchEvent: () => {}, CustomEvent: function(){} };
+    let fetches = 0;
+    const fakeFetch = async () => {
+      fetches++;
+      if (fetches === 1) {
+        return { ok: true, json: async () => ({ "1135000000": { kb_code: "4146100000", detail_bucket: "01", release_tag: "re_run_0009_20261221", run_id: 9, name: "용인시 처인구" } }) };
+      }
+      return { ok: true, json: async () => ({ "1135000000": { kb_code: "1135000000", detail_bucket: "01", release_tag: "re_run_0009_20261221", run_id: 9, name: "노원구" } }) };
+    };
+    const { loadRegionDetail } = new Function(
+      "state", "fetch", "document", "window", "md5Bucket16", "rebuildRegulationLayer", "repaintChoropleth",
+      mParseRid + "\n" + mLoadIdx + "\n" + mLoadDet + "\nreturn { loadRegionDetail };"
+    )(state, fakeFetch, fakeDoc, fakeWin, () => "01", () => {}, () => {});
+
+    (async () => {
+      let firstErr = "";
+      try { await loadRegionDetail("1135000000", null, false); } catch (e) { firstErr = e.message; }
+      const shardAfterFail = Object.prototype.hasOwnProperty.call(state.shardCache, "01");
+      const detailAfterFail = Object.prototype.hasOwnProperty.call(state.detailCache, "1135000000");
+      // 서버 정상화 후 첫 재시도로 즉시 복구!
+      const recovered = await loadRegionDetail("1135000000", null, false);
+      const shardAfterOk = Object.prototype.hasOwnProperty.call(state.shardCache, "01");
+      console.log(JSON.stringify({
+        firstErr, shardAfterFail, detailAfterFail, fetches,
+        recoveredKb: recovered && recovered.kb_code,
+        recoveredName: recovered && recovered.name,
+        shardAfterOk,
+      }));
+    })();
+    """
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout)
+    assert res["firstErr"] == "REGION_CODE_MISMATCH"
+    assert res["shardAfterFail"] is False
+    assert res["detailAfterFail"] is False
+    assert res["fetches"] == 2
+    assert res["recoveredKb"] == "1135000000" and res["recoveredName"] == "노원구"
+    assert res["shardAfterOk"] is True

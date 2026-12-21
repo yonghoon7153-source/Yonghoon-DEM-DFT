@@ -300,14 +300,14 @@ def promote_release(
         if not ok_logic:
             raise RuntimeError(f"승격 직전 논리 무결성 검증 실패: {logic_reason}")
 
-    # R2-P1-04 (R5): 기존 포인터 백업을 먼저 확보한 뒤에만 .uncommitted 제거 및 .release_promoting 생성!
+    # R2-P1-04 (R5/R6): 기존 포인터 백업을 먼저 확보하고, .uncommitted 제거 실패 시 절대 무시하지 않고 즉시 승격 중단!
     ptr_path = DATA_DIR / "current_release.json"
     prev_ptr_bytes: bytes | None = ptr_path.read_bytes() if ptr_path.is_file() else None
 
-    try:
+    if marker.exists():
         marker.unlink()
-    except OSError:
-        pass
+    if marker.exists():
+        raise RuntimeError(f".uncommitted 표식 제거 실패로 승격 중단: {marker}")
 
     # P1-14 + R2-P1-03/04 (R5): latest 교체 → post_promote_sync(브리핑·ready·DB확정) → 포인터 최종 원자 전환!
     # Flask는 current_release.json이 최종 전환되기 전까지 직전 불변 releases/run_XXXX를 읽으므로 중간 세대 노출 0건!

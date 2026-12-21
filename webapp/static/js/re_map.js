@@ -917,34 +917,43 @@
         if (err && err.name === "AbortError") throw err;
       }
     }
+    let fetchedShard = null;
     if (!detail) {
-      // P0-01: regions.json의 detail_bucket 우선 + 수정된 md5Bucket16 폴백 (67/67 100% 일치!)
+      // P0-01 + R2-P1-05 (R6): 검증 통과 전에는 정적 샤드를 shardCache에 저장하지 않아 캐시 오염 원천 차단!
       const bkt = expectedBucket;
-      if (!state.shardCache[bkt]) {
+      let shardObj = state.shardCache[bkt];
+      if (!shardObj) {
         const q = state.releaseTag ? `?v=${encodeURIComponent(state.releaseTag)}` : "";
         const r = await fetch(`/api/re/details/${bkt}.json${q}`, { signal });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        state.shardCache[bkt] = await r.json();
+        shardObj = await r.json();
+        fetchedShard = shardObj;
       }
-      detail = state.shardCache[bkt] ? state.shardCache[bkt][kbCode] : null;
+      detail = shardObj && typeof shardObj === "object" && !Array.isArray(shardObj) ? shardObj[kbCode] : null;
+      if (!detail) {
+        delete state.shardCache[bkt];
+      }
     }
     if (detail) {
-      // R2-P1-05 (R5): 상세 응답의 객체 타입·요청 지역코드(kb_code)·버킷 일치 필수 검증 (타 지역 혼입 원천 차단!)
+      // R2-P1-05 (R5/R6): 상세 응답의 객체 타입·요청 지역코드(kb_code)·버킷 일치 필수 검증 (실패 시 해당 샤드 캐시 즉시 폐기!)
       if (typeof detail !== "object" || Array.isArray(detail)) {
+        delete state.shardCache[expectedBucket];
         throw new Error("INVALID_DETAIL_PAYLOAD");
       }
       const detKb = typeof detail.kb_code === "string" ? detail.kb_code.trim() : "";
       const detBucket = typeof detail.detail_bucket === "string" ? detail.detail_bucket.trim() : "";
       if (detKb !== String(kbCode) || detBucket !== String(expectedBucket)) {
+        delete state.shardCache[expectedBucket];
         throw new Error("REGION_CODE_MISMATCH");
       }
-      // R2-P1-05 (R4/R5): 색인·상세 양쪽의 필수 세대 정보 누락·비정상 타입·불일치 전건 차단!
+      // R2-P1-05 (R4/R5/R6): 색인·상세 양쪽의 필수 세대 정보 누락·비정상 타입·불일치 전건 차단!
       const detTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
       const detRunId = parseStrictRunId(detail.run_id);
       const missingGen = !state.releaseTag || state.runId == null || !detTag || detRunId == null;
       const tagMismatch = Boolean(state.releaseTag && detTag && detTag !== String(state.releaseTag));
       const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);
       if (missingGen || tagMismatch || runMismatch) {
+        delete state.shardCache[expectedBucket];
         if (!_retried) {
           state.shardCache = {};
           state.detailCache = {};
@@ -956,6 +965,9 @@
           return loadRegionDetail(kbCode, signal, true);
         }
         throw new Error("RELEASE_MISMATCH");
+      }
+      if (fetchedShard) {
+        state.shardCache[expectedBucket] = fetchedShard;
       }
       state.detailCache[kbCode] = detail;
     }

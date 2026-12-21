@@ -324,8 +324,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4969,126.9543,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동작구+아파트+시세+실거래가",
-    "run_id": 9,
-    "release_tag": "re_run_0009_20261221"
+    "run_id": 10,
+    "release_tag": "re_run_0010_20261221"
   },
   "1121500000": {
     "kb_code": "1121500000",
@@ -654,8 +654,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5438,127.0888,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광진구+아파트+시세+실거래가",
-    "run_id": 9,
-    "release_tag": "re_run_0009_20261221"
+    "run_id": 10,
+    "release_tag": "re_run_0010_20261221"
   },
   "4157000000": {
     "kb_code": "4157000000",
@@ -952,7 +952,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6818,126.6261,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=김포시+아파트+시세+실거래가",
-    "run_id": 9,
-    "release_tag": "re_run_0009_20261221"
+    "run_id": 10,
+    "release_tag": "re_run_0010_20261221"
   }
 }

@@ -554,6 +554,28 @@ def _build_dist_unlocked() -> Path:
         if not ok_rlog:
             raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 논리/세대/샤드 정합성 검증 실패 ({re_log_msg})")
 
+        # R2-P1-03 (R6): 정적 빌드 시작 시점의 확정 릴리스 날짜·포인터·만화 시트(dt <= as_of_date)를 선스냅샷!
+        src_re_man_pre = json.loads((re_rel_dir / "release.json").read_text(encoding="utf-8-sig"))
+        re_as_of_pre = str(src_re_man_pre.get("as_of_date") or "").strip()
+
+        def _snapshot_re_comics(max_date: str) -> dict[tuple[str, str], tuple[bytes, str, int]]:
+            snap_map: dict[tuple[str, str], tuple[bytes, str, int]] = {}
+            if not RE_COMICS_DIR.exists():
+                return snap_map
+            for item in sorted(RE_COMICS_DIR.iterdir()):
+                if not item.is_dir() or not RC.is_valid_calendar_date(item.name):
+                    continue
+                if max_date and item.name > max_date:
+                    continue
+                for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+                    src_img = item / ext
+                    if src_img.is_file():
+                        raw_b = src_img.read_bytes()
+                        snap_map[(item.name, ext)] = (raw_b, hashlib.sha256(raw_b).hexdigest(), int(src_img.stat().st_mtime))
+            return snap_map
+
+        pre_comic_snap = _snapshot_re_comics(re_as_of_pre)
+
         with RC.pin_release_dir(re_rel_dir):
             for re_route, re_rel_out in RE_ROUTES.items():
                 r_re = client.get(re_route)
@@ -612,7 +634,7 @@ def _build_dist_unlocked() -> Path:
             re_brief_dir.mkdir(exist_ok=True)
             for ar in re_archive:
                 dt = str(ar.get("date", "")).strip()
-                if not RC.is_valid_calendar_date(dt):
+                if not RC.is_valid_calendar_date(dt) or (re_as_of_pre and dt > re_as_of_pre):
                     continue
                 r_rh = client.get(f"/re/comic/{dt}/")
                 if r_rh.status_code == 200:
@@ -634,20 +656,30 @@ def _build_dist_unlocked() -> Path:
                         f"({dated_sha[:12]} != {str(pub_checksums.get('briefing.json'))[:12]})"
                     )
 
-        if (RC.DATA_DIR / ".release_promoting").exists():
-            raise SystemExit("정적 빌드 실패: 빌드 종료 시점 부동산 승격 미완료(.release_promoting)")
-
-        if RE_COMICS_DIR.exists():
+        # 선스냅샷된 만화 시트 바이트만 복사 (dt > re_as_of_pre 미래 날짜 혼입 차단!)
+        if pre_comic_snap:
             dst_re_comics = STAGING / "re" / "comics"
             dst_re_comics.mkdir(parents=True, exist_ok=True)
-            for item in RE_COMICS_DIR.iterdir():
-                if not item.is_dir() or not RC.is_valid_calendar_date(item.name):
-                    continue
-                for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
-                    src_img = item / ext
-                    if src_img.exists():
-                        (dst_re_comics / item.name).mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(src_img, dst_re_comics / item.name / ext)
+            for (dt, ext), (raw_b, _sha, _mt) in pre_comic_snap.items():
+                (dst_re_comics / dt).mkdir(parents=True, exist_ok=True)
+                (dst_re_comics / dt / ext).write_bytes(raw_b)
+
+        # R2-P1-03 (R6): 빌드 도중 동시 승격(세대 변경)·시트 교체·표식 발생 시 세대 혼합 방지 위해 빌드 전체 즉시 중단!
+        if (RC.DATA_DIR / ".release_promoting").exists():
+            raise SystemExit("정적 빌드 실패: 빌드 종료 시점 부동산 승격 미완료(.release_promoting)")
+        post_ptr = RC._load_json(RC.DATA_DIR / "current_release.json", None)
+        post_lat = RC._load_json(RC.LATEST_DIR / "release.json", None)
+        if isinstance(post_ptr, dict) and post_ptr.get("run_id") != re_man_rid:
+            raise SystemExit(
+                f"정적 빌드 실패: 빌드 도중 부동산 활성 포인터 세대 변경 감지 ({re_man_rid} -> {post_ptr.get('run_id')})"
+            )
+        if isinstance(post_lat, dict) and post_lat.get("run_id") != re_man_rid:
+            raise SystemExit(
+                f"정적 빌드 실패: 빌드 도중 부동산 latest 릴리스 세대 변경 감지 ({re_man_rid} -> {post_lat.get('run_id')})"
+            )
+        post_comic_snap = _snapshot_re_comics(re_as_of_pre)
+        if {k: (v[1], v[2]) for k, v in post_comic_snap.items()} != {k: (v[1], v[2]) for k, v in pre_comic_snap.items()}:
+            raise SystemExit("정적 빌드 실패: 빌드 도중 부동산 만화 시트 변경 감지 — 세대 혼합 방지를 위해 중단")
 
         # R2-P1-12: RE 공개 브리핑 JSON AND 최종 RE HTML 개인정보·내부메타 독립 전수 검증
         from re_desk.news_youtube import find_pii_leaks

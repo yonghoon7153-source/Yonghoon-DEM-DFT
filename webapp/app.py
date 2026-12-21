@@ -1660,6 +1660,12 @@ def serve_re_comic_asset(filename: str):
     p = Path(filename)
     if len(p.parts) != 2 or not RC.is_valid_calendar_date(p.parts[0]) or p.parts[1] not in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
         abort(404)
+    # R2-P1-04 (R6): 활성 릴리스 기준일보다 미래(미확정 다음 날짜) 시트 노출 차단!
+    rel_dir = RC.active_release_dir()
+    base_b = RC._load_json(rel_dir / "briefing.json", {})
+    base_dt = str(base_b.get("as_of_date") or "").strip() if isinstance(base_b, dict) else ""
+    if base_dt and p.parts[0] > base_dt:
+        abort(404)
     return send_from_directory(RE_COMICS_DIR, filename)
 
 
