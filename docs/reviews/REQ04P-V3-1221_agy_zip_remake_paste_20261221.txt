@@ -1,0 +1,19 @@
+===== agy 반박 창 (Antigravity) — REQ04P-V3-1221 인계 ZIP 다시 만들기 (리뷰 다시 하지 않음) =====
+(쓰는 때 = 1저자 PC 의 AGY_REQ04P-V3-1221_review.zip 이 없거나 sha256 이 e7e0d06ad842fa1952ab657e54eddc14b7f9e307547b2007bd2bd2fccec02a56 과 다를 때만.
+ 원래 ZIP 이 있으면 이 글은 쓰지 않고 그 ZIP 을 Claude 대화에 첨부한다.)
+
+너는 REQ04P-V3-1221 반박 리뷰를 이미 끝낸 agy 반박 창이다. 이번 할 일은 인계 ZIP 다시 만들기 하나다.
+1. 이미 만든 로컬 가지 agy/review-req04p-v3-1221 에서 일한다. 새 리뷰 · 새 커밋 · 판정문이나 증거 고침 · push 를 하지 않는다.
+2. git log --oneline c56802b8e24f7470d256a01879f57329bfc89094..agy/review-req04p-v3-1221 로 반입할 커밋을 확인한다.
+   (판정문 docs/reviews/agy_review_req04p_v3_20261221.md · 증거 docs/reviews/agy_req04p_v3_evidence_20261221/)
+   그 가지가 없거나 커밋이 0 이면 ZIP 을 만들지 말고 1저자에게 "가지 없음" 또는 "커밋 0" 한 줄만 알린다.
+3. ZIP 이름 = AGY_REQ04P-V3-1221_review.zip — 안에:
+   - patches/ = git format-patch c56802b8e24f7470d256a01879f57329bfc89094..agy/review-req04p-v3-1221
+   - PATCH_IDS.txt = 패치마다 git patch-id --stable 한 줄
+   - files/ = 바꾼 파일 사본 (리포 경로 그대로)
+   - SHA256SUMS.txt = ZIP 안 모든 파일의 sha256
+   - REVIEW.md = 첫 줄 [AGY 독립 리뷰] REQ04P-V3-1221 — <판정> · 둘째 줄 요청: docs/reviews/rebuttal_req04p_v3_request_20261221.md · 그 뒤 판정문 요약
+   - NOTE.txt = 바탕 커밋 c56802b8e24f7470d256a01879f57329bfc89094 · 가지 agy/review-req04p-v3-1221 · 반입할 커밋 sha
+4. 리포에 서버 주소 · 포트 · 계정 · 홈 경로 · 동료 이름 · 메일을 쓰지 않는다. Rint σ (verdict_results.json) 를 열지 않는다.
+5. 끝나면 1저자에게 ZIP 이름 · ZIP sha256 · 패치 stable patch-id · 판정 한 줄을 알린다 (다시 만든 ZIP 은 sha256 이 달라도 된다 — 대조는 patch-id 로 한다).
+답은 한국어로 짧게. 확인 안 된 것은 [미확인].

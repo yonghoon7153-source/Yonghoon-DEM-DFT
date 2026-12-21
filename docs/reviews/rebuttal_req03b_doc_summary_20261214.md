@@ -1,5 +1,7 @@
 # 요청 3 회신 .docx 발송 전 반박 — 판정 요약 (REQ03B-DOC-1214)
 
+> ✅ **12-21 닫힘** — 회신 v2 (리포 밖 · 깨끗한 판 sha256 `b7527843…`) 가 23 건을 고침 · 1저자 *"권고대로 발송"* (14:56 무렵) · *"이건 이제 신경쓰지말고 그냥 닫아"* (15:45) = 발송 추적 닫음 · 원장 23 건 `claimed_fixed` (재반박 없음 = verified 아님) · 판정문 전문은 아래 규칙대로 반입하지 않음 (발송 확인 안 됨 · 세션이 더 묻지 않음) · 닫음 기록 = `docs/reviews/req03b_doc_v2_closure_20261221.md`.
+
 - **대상** = 리포 밖 회신 `.docx` (`wad_req03_pellet_result_reply_20261210.docx` · 2,060,892 B · sha256 `0622a699def7e8f1519060a4993170c0be318424e8bc63b85cd7647bcf3d24d0`).
   - agy 실무가 12-10 에 만든 완성본과 해시가 같다 (`docs/collab/agy_to_claude/20261210-0428_practice12-coat3a1-supp-sealed-and-stage3b-v2.md`).
   - 보낼 판이 이 파일인지는 1저자 확인 [미확인].
