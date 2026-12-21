@@ -127,7 +127,8 @@ RECORD_HASHES_HEAD = {"schema": "coating_stage3b0_r3_record_hashes_v1", "label":
 RECORD_HASHES_SUFFIX = ".record_hashes.json"
 ATTEMPT_HASHES_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\.record_hashes\.json\Z")
 BOUND_RECORDS = (RECEIPT_NAME, RUN_RECORD_NAME)
-WRITE_RESERVE_BYTES = 65536   # disk space held while an arm runs, given back before its records are written
+WRITE_RESERVE_BYTES = 262144   # disk space held while an arm runs, given back before its records are written (a receipt of
+#                                C-0's size is about 60 kB)
 
 POSTHOC_NOTE = (
     "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정) · v2.3 → r2 → r3 · "
@@ -1629,43 +1630,43 @@ def classify_exception(ex: Any) -> str:
 # line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
 
 RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
-    "observer.real.init": (1058, "R3Observer.__init__", "self.real_calls = 0"),
-    "observer.real.count": (1130, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
-    "observer.extra.init": (1059, "R3Observer.__init__", "self.extra_calls = 0"),
-    "observer.extra.count": (1111, "R3Observer._extra", "self.extra_calls += 1"),
-    "observer.phase.init": (1153, "R3Observer._stats",
+    "observer.real.init": (1059, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1131, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1060, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1112, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1154, "R3Observer._stats",
                             'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
                             '"sum_w_blade_positive": 0.0,'),
-    "observer.phase.count": (1182, "R3Observer.on_step", 'st["calls"] += 1'),
-    "observer.phase.table": (1318, "R3Observer.report",
+    "observer.phase.count": (1183, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1319, "R3Observer.report",
                              'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
-    "observer.report.real": (1320, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
-    "observer.report.extra": (1321, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
-    "observer.report.phase": (1322, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
-    "observer.report.call": (1986, "run_r3_arm", "rep = obs.report(core)"),
-    "observer.receipt": (1903, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5651, "_run_one_worker",
+    "observer.report.real": (1321, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1322, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1323, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (1987, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1904, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5652, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
-    "exception.frame": (1466, "_first_repo_frame",
+    "exception.frame": (1467, "_first_repo_frame",
                         'return {"first_repo_module": rel, "first_repo_line": int(ln), '
                         '"first_repo_function": fr.f_code.co_name}'),
-    "exception.no_frame": (1467, "_first_repo_frame",
+    "exception.no_frame": (1468, "_first_repo_frame",
                            'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
-    "exception.locked_core": (1595, "attribute_exception",
+    "exception.locked_core": (1596, "attribute_exception",
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
-    "exception.cause_type": (1596, "attribute_exception",
+    "exception.cause_type": (1597, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5614, "_run_one_worker",
+    "exception.bare_memory": (5615, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
-    "key.blas_version": (809, "env_record", 'ver = str(ent.get("version", ""))'),
-    "key.blas": (810, "env_record",
+    "key.blas_version": (810, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (811, "env_record",
                  'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
                  'if p]}'),
-    "key.python": (815, "env_record", '"python_version": platform.python_version(),'),
-    "key.numpy": (817, "env_record", '"numpy_version": str(np.__version__),'),
-    "key.env_key.blas_name": (837, "env_key", '"blas_name": b.get("name") or None,'),
-    "key.env_key.blas_version": (838, "env_key",
+    "key.python": (816, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (818, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (838, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (839, "env_key",
                                  '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
                                  'list) and b.get("version_parts") else None,'),
 }

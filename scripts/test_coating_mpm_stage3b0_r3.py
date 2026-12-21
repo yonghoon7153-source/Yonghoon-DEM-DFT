@@ -8949,6 +8949,7 @@ class TestR3V27Accounting(unittest.TestCase):
                 p = _rsh(env, *go)
                 self.assertEqual((p.returncode, fake.calls()), (2, 0), p.stdout[-600:])
                 self.assertIn("evaluator refused the rerun", p.stdout)
+                self.assertIn("STATUS state=RUNNING", p.stdout, "what the queue answered just now is shown")
             fake.set("jrc", "1")
             with self.subTest("control: the accounting confirms TIMEOUT now: one rerun submitted"):
                 p = _rsh(env, *go)
@@ -8968,6 +8969,7 @@ class TestR3V27Accounting(unittest.TestCase):
                 p = _rsh(env, *genv)
                 self.assertEqual((p.returncode, fake.calls()), (2, 0), p.stdout[-600:])
                 self.assertIn("evaluator refused the environment change", p.stdout)
+                self.assertIn("STATUS state=RUNNING", p.stdout)
             fake.set("jrc", "1")
             with self.subTest("control: the nine-arm change with TIMEOUT confirmed now: one job submitted"):
                 p = _rsh(env, *genv)
@@ -9496,6 +9498,9 @@ class TestR3V27HonestCuts(unittest.TestCase):
                 self.assertEqual(_v27_state(drv, out, "R4")["cls"], drv.CLASS_OK)
         with self.subTest("a disk without a free byte when the arm returns"):
             self.assertTrue(hasattr(drv, "AttemptWriter"), _V27_GONE)
+            real_receipts = [p.stat().st_size for p in C0_RETURN.glob("*/diag_receipt.json")]
+            self.assertEqual(len(real_receipts), 8)
+            self.assertGreater(drv.WRITE_RESERVE_BYTES, 3 * max(real_receipts), "room for a real receipt, not only a synthetic one")
 
             class Full:
                 """A file on a disk whose files under `root` may hold `cap` bytes together."""

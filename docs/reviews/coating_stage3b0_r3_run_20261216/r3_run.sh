@@ -52,7 +52,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-8cdf22358e662eeb5bfa21cde69b1548818f890c5f35f7ea27c73080333419d5  scripts/coating_mpm_stage3b0_r3.py
+19029f336ef8e63f07ab68c58b27f2f3c755fe5c62714e4c93baf53ba08d9502  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -557,7 +557,9 @@ do_rerun() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
-    do_status > /dev/null || { echo "STOP status"; return 2; }
+    local now
+    now="$(do_status)" || { echo "STOP status"; return 2; }
+    printf '%s\n' "$now" | tail -n 1
     local chk chk_rc att
     chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
     chk_rc=$?
@@ -642,7 +644,9 @@ do_rerun_env() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
-    do_status > /dev/null || { echo "STOP status"; return 2; }
+    local now
+    now="$(do_status)" || { echo "STOP status"; return 2; }
+    printf '%s\n' "$now" | tail -n 1
     local chk
     chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" 2>/dev/null | head -n 1)"
     case "$chk" in
