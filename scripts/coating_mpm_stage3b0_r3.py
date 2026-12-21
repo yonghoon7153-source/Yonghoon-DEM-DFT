@@ -524,7 +524,21 @@ def software_key(k: Any) -> tuple[Any, ...] | None:
 
 
 def software_key_complete(sk: Any) -> bool:
-    return isinstance(sk, tuple) and all(v not in (None, "", ()) for v in sk)
+    """v2.5 (R3RC4-P102): the tool's own key rule (env_key_problems, the --check stop line) on the four software
+    fields - each a non-empty recorded string, the BLAS version a non-empty list of them; a blank, '미기록', missing or
+    other-typed field is not a complete key (v2.4 took '   ' and '미기록')."""
+    if not isinstance(sk, tuple) or len(sk) != len(SOFTWARE_KEY_FIELDS):
+        return False
+    k = {f: (list(v) if isinstance(v, tuple) else v) for f, v in zip(SOFTWARE_KEY_FIELDS, sk)}
+    return not set(env_key_problems(k)) & set(SOFTWARE_KEY_FIELDS)
+
+
+def software_key_norm(sk: Any) -> Any:
+    """v2.5 (R3RC4-P102): the software key with every whitespace character removed from its strings (the BLAS version
+    part by part).  Keys equal after this are the same environment: blanks are never part of a version or a name."""
+    if isinstance(sk, tuple):
+        return tuple(software_key_norm(v) for v in sk)
+    return "".join(sk.split()) if isinstance(sk, str) else sk
 
 
 def dwell_window_first_step(n_dwell: int) -> int:
@@ -3710,8 +3724,10 @@ def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None
       (4) the old run in the change pin, else FIRST_RUN_PIN_NOT_CURRENT alone with RERUN_ENV_GUIDE (first runs in an
           older pin are not this change - Codex Q5 (e));
       (5) no reason on an attempt 1; after: the same registered reason on every attempt 2;
-      (6) one software key on the old run and one complete, different software key on the new run (before: the
-          current key) - SOFTWARE_KEYS_NOT_ONE / SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE;
+      (6) one software key on the old run and one software key on the new run (before: the current key), both complete
+          by the tool's own key rule (env_key_problems on the four software fields) and different after whitespace
+          normalisation (v2.5, R3RC4-P102: software_key_complete · software_key_norm) - SOFTWARE_KEYS_NOT_ONE /
+          SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE;
       (7) the old run alone (the nine attempts 1, evaluated as if nothing else existed) is TECH - an unresolved TECH,
           never after a PASS / HOLD (OLD_RUN_NOT_TECH) - and has no TECH-tool (OLD_RUN_TECH_TOOL: a TECH-tool at the
           current pin is fixed in a new pin first, ENV_CHANGE_TOOL_GUIDE - Codex Q5 (e)).
@@ -3775,7 +3791,11 @@ def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None
         errs.append("SOFTWARE_KEYS_NOT_ONE")
     else:
         k_old, k_new = next(iter(old_keys)), next(iter(new_keys))
-        if not software_key_complete(k_new) or k_new == k_old:
+        # v2.5 (R3RC4-P102): both keys complete by the tool's own key rule and different after whitespace
+        # normalisation (L363 / L368: a key changed only in blanks is the same environment; an incomplete old key
+        # cannot show that the environment changed - v2.5 reading)
+        if not software_key_complete(k_new) or not software_key_complete(k_old) \
+                or software_key_norm(k_new) == software_key_norm(k_old):
             errs.append("SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE")
     old_carries = any(_att_rr(a).get("env_change_reason") not in (None, "") for a in first.values() if a is not None)
     if all(a is not None for a in first.values()) and not old_carries:
@@ -3797,7 +3817,8 @@ def env_change_plan(arms_input: dict[str, Any], *, accounting: Any = None) -> di
     """The evaluation's side of env_change_eligibility (v2.4).  None = no run record carries an environment-change
     reason.  Valid = eligible (recorded=True): the nine arms have exactly attempts 1 and 2, the attempts 2 in one pin
     with the first runs, the same reason on every attempt 2 (none on attempt 1), one software key on the first runs and
-    one different, complete software key on the second runs, and the first runs alone were TECH without a TECH-tool.
+    one different, complete software key on the second runs (v2.5: both keys complete by the tool's key rule, different
+    after whitespace normalisation), and the first runs alone were TECH without a TECH-tool.
     The approval itself is the runner's confirmation flags (the code cannot see it)."""
     inp = arms_input if isinstance(arms_input, dict) else {}
     if not any(_att_rr(a).get("env_change_reason") not in (None, "") for atts in inp.values() for a in (atts or [])):
@@ -3945,8 +3966,8 @@ def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None
                            pin: str | None = None) -> dict[str, Any]:
     """Runner rerun-env precondition = env_change_eligibility before the work (v2.4: the same function and the same
     conditions the evaluation applies after it - the attempt limit, only the nine first runs, in the current pin, no
-    reason on them, one old software key and a complete, different current one, the first runs TECH without a
-    TECH-tool).  v2.2 (N2, recheck (e)): first runs in an older pin are refused alone, with RERUN_ENV_GUIDE; v2.4
+    reason on them, one old software key and a different current one, both complete by the tool's key rule and different
+    after whitespace normalisation (v2.5), the first runs TECH without a TECH-tool).  v2.2 (N2, recheck (e)): first runs in an older pin are refused alone, with RERUN_ENV_GUIDE; v2.4
     (Codex Q5 (e)): a TECH-tool at the current pin is refused with ENV_CHANGE_TOOL_GUIDE (the tool fix comes first).
     The approval itself is the runner's --confirm-env-change (the code cannot see it)."""
     el = env_change_eligibility(arms_input, accounting=accounting, recorded=False, pin=pin, new_key=current_key)

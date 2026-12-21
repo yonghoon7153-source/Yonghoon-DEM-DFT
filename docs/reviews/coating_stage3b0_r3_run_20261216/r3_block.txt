@@ -57,7 +57,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-abca635e8c1fd7a5ae268ade8a22819ac0cc2442f09291b04257de865ccd0e7f  scripts/coating_mpm_stage3b0_r3.py
+4002af75c3b0c448afa3faba6a3c660bdbb6b37bde60233ba7b908179d1a0aa2  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -820,4 +820,4 @@ case "$cmd" in
         ;;
 esac
 S3R3_RUN_EOF
-if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = d8a3185a08223f35a6a331767867ab66 ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 044b1a2e255ed696dc9cd1a3738f79ca ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
