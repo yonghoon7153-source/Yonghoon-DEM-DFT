@@ -992,6 +992,9 @@ class R3Observer:
         self.per_phase: dict[str, dict[str, Any]] = {}
         self.pinch_dts: list[float] = []
         self.pinch_ps: list[float] = []
+        # v2.4 bundle 2 (R3FX-P301): the PINCH (dt, p) samples as one pair per call - a signal between the two list
+        # appends above leaves one more dt than samples; the report reads only complete pairs
+        self.pinch_pairs: list[tuple[Any, Any]] = []
         self.dwell_ps: list[float] = []
         self.sum_pos_blade = 0.0
         self.n_viol_b = 0
@@ -1106,6 +1109,7 @@ class R3Observer:
         if name == "PINCH":
             self.pinch_dts.append(dt_ph)
             self.pinch_ps.append(p_bn)
+            self.pinch_pairs.append((dt_ph, p_bn))
         elif name == "DWELL":
             self.dwell_ps.append(p_bn)
             if s_ph == n_ph:
@@ -1214,11 +1218,15 @@ class R3Observer:
         return None, None
 
     def report(self, core: Any = None) -> dict[str, Any]:
-        if self.pinch_ps:
-            w_full = s2c._exact_pinch_window_stats(self.pinch_dts, self.pinch_ps, s3b.W_C309)
-            w_half = s2c._exact_pinch_window_stats(self.pinch_dts, self.pinch_ps, 0.5 * s3b.W_C309)
-            w_dbl = s2c._exact_pinch_window_stats(self.pinch_dts, self.pinch_ps, 2.0 * s3b.W_C309)
-            i_pinch = float(np.sum(np.asarray(self.pinch_ps) * np.asarray(self.pinch_dts)))
+        # v2.4 bundle 2 (R3FX-P301): the complete (dt, p) pairs - the same two lists as before for any call that finished
+        # its PINCH sample, never 3 dt against 2 samples after a signal between the appends
+        pinch_dts = [d for d, _p in self.pinch_pairs]
+        pinch_ps = [q for _d, q in self.pinch_pairs]
+        if pinch_ps:
+            w_full = s2c._exact_pinch_window_stats(pinch_dts, pinch_ps, s3b.W_C309)
+            w_half = s2c._exact_pinch_window_stats(pinch_dts, pinch_ps, 0.5 * s3b.W_C309)
+            w_dbl = s2c._exact_pinch_window_stats(pinch_dts, pinch_ps, 2.0 * s3b.W_C309)
+            i_pinch = float(np.sum(np.asarray(pinch_ps) * np.asarray(pinch_dts)))
         else:
             w_full, w_half, w_dbl, i_pinch = {}, {}, {}, 0.0
         n_dw, dt_dw = self._phase_n("DWELL")
@@ -1255,8 +1263,8 @@ class R3Observer:
             "positive_rows_cap": POS_ROW_CAP,
             "pinch_window": {"W": c0d.DiagObserver._win(w_full), "W_half": c0d.DiagObserver._win(w_half),
                              "W_double": c0d.DiagObserver._win(w_dbl)},
-            "pinch_series": (c0d.DiagObserver._bin_series(self.pinch_ps, dt_pi, n_pi, c0d.PINCH_BIN_W)
-                             if (n_pi is not None and self.pinch_ps) else {}),
+            "pinch_series": (c0d.DiagObserver._bin_series(pinch_ps, dt_pi, n_pi, c0d.PINCH_BIN_W)
+                             if (n_pi is not None and pinch_ps) else {}),
             "dwell_series": (c0d.DiagObserver._bin_series(self.dwell_ps, dt_dw, n_dw, c0d.DWELL_BIN_W)
                              if (n_dw is not None and self.dwell_ps) else {}),
             "ke_over_e_tot_dwell_last_step_start": self.ke_ratio,
@@ -1739,25 +1747,42 @@ def build_run_record(arm_id: str, *, attempt: int, cause: str, env_key: Any, inp
 # 6. Cross checks (C-0 ten + calls / per-phase / e_scale / rows) and L-A judgment
 # ---------------------------------------------------------------------------
 
-def _blade_diag_match(per_phase: Any, bd: Any) -> bool:
+def _count_short_by(got: Any, want: Any, k: int) -> bool:
+    """v2.4 bundle 2 (R3RC-P301): got = want (k = 0: the v2.3 comparison), or at most k short - each located on_step
+    failure of that phase may stop one call before its count (an observer MemoryError = TECH-resource wherever it occurs)."""
+    g, w = _int(got), _int(want)
+    if k <= 0:
+        return g == w
+    return g is not None and w is not None and w - k <= g <= w
+
+
+def _blade_diag_match(per_phase: Any, bd: Any, lost: dict[str, int] | None = None) -> bool:
+    """Observer per-phase calls · positive-j counts · maximum j = r2's blade diagnostics.  v2.4 bundle 2 (R3RC-P301):
+    `lost[p]` located on_step failures of phase p explain at most that many missing calls / positive j counts and a
+    maximum j at or below r2's (both finite); a phase the observer never entered only when all its steps are lost."""
+    lost = lost or {}
     if not isinstance(bd, dict) or not isinstance(per_phase, dict):
         return False
     for name, st in per_phase.items():
         ent = bd.get(name)
         if not isinstance(ent, dict) or not isinstance(st, dict):
             return False
-        if _int(ent.get("steps")) != _int(st.get("calls")):
+        k = lost.get(name, 0)
+        if not _count_short_by(st.get("calls"), ent.get("steps"), k):
             return False
-        if _int(ent.get("n_jbn_positive")) != _int(st.get("n_jbn_positive")):
+        if not _count_short_by(st.get("n_jbn_positive"), ent.get("n_jbn_positive"), k):
             return False
         if not _bit_eq(ent.get("max_jbn"), st.get("max_jbn")):
-            return False
+            mo, mk = _fin(st.get("max_jbn")), _fin(ent.get("max_jbn"))
+            if not (k > 0 and mo is not None and mk is not None and mo <= mk):
+                return False
     for name in ("PINCH", "DWELL", "RELEASE", "HOLD_FREE"):
         if name in per_phase:
             continue
         ent = bd.get(name)
         if isinstance(ent, dict) and _int(ent.get("steps")) not in (0, None):
-            return False
+            if not _int(ent.get("steps")) <= lost.get(name, 0):
+                return False
     return True
 
 
@@ -1976,11 +2001,12 @@ def crosscheck(receipt: dict[str, Any], derived: Any = frozenset()) -> dict[str,
     cc["calls_match_expected"] = bool(exp["s_last"] is not None and _int(obs.get("real_projection_calls")) == exp["s_last"]
                                       and _int(obs.get("unmapped_calls")) == 0)
     cbp = obs.get("calls_by_phase") if isinstance(obs.get("calls_by_phase"), dict) else None
+    lost = on_step_lost(obs, phases)   # v2.4 bundle 2 (R3RC-P301): each may stop one call before its phase count
     cc["calls_by_phase_match_expected"] = bool(
         cbp is not None and set(cbp) <= set(exp["per_phase"])
-        and all(_int(cbp.get(n, 0)) == v for n, v in exp["per_phase"].items())
+        and all(_count_short_by(cbp.get(n, 0), v, lost.get(n, 0)) for n, v in exp["per_phase"].items())
     )
-    cc["blade_steps_match_r2_diag"] = _blade_diag_match(obs.get("per_phase"), core.get("blade_projection_diag"))
+    cc["blade_steps_match_r2_diag"] = _blade_diag_match(obs.get("per_phase"), core.get("blade_projection_diag"), lost)
     lo = obs.get("loads_observed") if isinstance(obs.get("loads_observed"), dict) else {}
     for q in LOADS:
         key = f"{q}_bit_equal"
@@ -2190,6 +2216,22 @@ R2_OWN_TOP_KEYS = frozenset({
     "n_pinched_dwell_end", "u_el_total_release_start_cluster", "u_el_pinched_release_start", "ke_pinched_release_start",
     "ke_over_e_tot_pinched_release_start", "Lambda_jn_pinched_el", "Lambda_theta_pinched_el",
 })
+
+
+def locate_step(phases: Any, k: Any) -> tuple[str, int] | None:
+    """v2.4 bundle 2 (R3R3-P201): (phase, phase step) of global step k in the phase table (the observer's locate), or
+    None for anything but a native int 1 ... total steps."""
+    if type(k) is not int or k < 1:
+        return None
+    lo = 1
+    for p in phases or []:
+        n = _int(p[1]) if isinstance(p, (list, tuple)) and len(p) >= 2 else None
+        if n is None:
+            return None
+        if k <= lo + n - 1:
+            return str(p[0]), k - lo + 1
+        lo += n
+    return None
 
 
 def record_identity_problems(receipt: dict[str, Any], recs: list[dict[str, Any]]) -> list[str]:
@@ -2445,24 +2487,63 @@ def step_chain_problems(placed: list[tuple[int, str, Any]], cut: int | None, obs
     return probs
 
 
-def signal_cut_step(receipt: dict[str, Any], core: dict[str, Any] | None, calls: int | None,
-                    recs: list[dict[str, Any]]) -> int | None:
+def on_step_lost(obs: Any, phases: Any) -> dict[str, int]:
+    """v2.4 bundle 2 (R3RC-P301): located on_step failures per phase (an observer MemoryError / error caught inside its
+    own step bookkeeping, R3PA-P201) - each may have stopped that call's bookkeeping before its phase count, its
+    positive-j count, its maximum j or its PINCH / DWELL sample; {} when the failure list is not well formed."""
+    ok, xf = extra_failures_check(obs, phases) if isinstance(obs, dict) else (False, [])
+    out: dict[str, int] = {}
+    for e in xf if ok else []:
+        if e.get("which") == "on_step" and isinstance(e.get("phase"), str):
+            out[e["phase"]] = out.get(e["phase"], 0) + 1
+    return out
+
+
+def signal_cut_step(receipt: dict[str, Any], core: Any, calls: int | None, recs: list[dict[str, Any]],
+                    phases: Any = None) -> int | None:
     """v2.3 (R3R2-P201, recheck RC2-01): the step whose bookkeeping a signal may have cut, or None.
 
     The worker's SIGTERM handler (TerminationSignal) and Ctrl-C (KeyboardInterrupt) raise wherever Python code runs -
     also inside the observer's bookkeeping of its last projection call: between that call's records (j -> W_b ->
     w_blade), before max(w, 0) joins the observed sum, inside a maximum update.  Both are BaseException: the observer
     wrap catches MemoryError / Exception only, so the signal leaves no counted error and no place record, and the arm
-    runner ends without a core result.  The cut call's step = the observer's real projection calls (counted before
-    on_step runs); a report without them: the last step with a record.  Any other exception, or a core result present
-    (every step finished): None."""
+    runner ends without a core result.  Any other exception, or a core result present (every step finished): None.
+
+    v2.4 bundle 2 (R3R3-P201 P1, Codex signals.py): the waiver is granted only to the call the receipt itself binds -
+    `core` is the receipt's raw stored value (a malformed [] is not a missing result); a signal raised inside the core's
+    step n (timing IN_STEP; steps_done a native int = the observer's real projection calls n; the exception's phase /
+    phase step = step n's place in the schedule); 2n extra KE reads (both reads of call n done - its records come after
+    them); the schedule's calls per phase up to step n, each phase at most its located on_step failures short (such a
+    failure may stop a call before its count); step n's records a prefix of one call's chain (never j with w_blade and
+    no W_b; their uniqueness and order = record_identity_problems).  The record list never picks the cut step (v2.3's
+    fallback dropped): a PRE_STEP / POST_LOOP signal has no cut call to waive, so its step records keep every rule."""
     ex = receipt.get("exception")
     if core is not None or not isinstance(ex, dict) or ex.get("type") not in SIGNAL_EXCEPTION_TYPES:
         return None
-    if calls is not None:
-        return calls
-    steps = [s for s in (_counter(r.get("step")) for r in recs if r.get("site") == "step") if s is not None]
-    return max(steps) if steps else None
+    obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else {}
+    if ex.get("timing") != "IN_STEP" or type(ex.get("steps_done")) is not int or ex.get("steps_done") != calls:
+        return None
+    loc = locate_step(phases, calls)
+    if loc is None or type(ex.get("phase_step")) is not int or (ex.get("phase"), ex.get("phase_step")) != loc:
+        return None
+    if obs.get("extra_observation_calls") != 2 * calls:
+        return None
+    cbp = obs.get("calls_by_phase")
+    table = [(str(p[0]), _int(p[1])) if isinstance(p, (list, tuple)) and len(p) >= 2 else (None, None) for p in phases]
+    names = [nm for nm, _n in table]
+    if not isinstance(cbp, dict) or not set(cbp) <= set(names) or any(n is None for _nm, n in table):
+        return None
+    lost = on_step_lost(obs, phases)
+    pos = names.index(loc[0])
+    for i, (nm, n_ph) in enumerate(table):
+        want = n_ph if i < pos else (loc[1] if i == pos else 0)
+        v = _counter(cbp.get(nm, 0))
+        if v is None or not want - lost.get(nm, 0) <= v <= want:
+            return None
+    at = {r.get("path") for r in recs if r.get("site") == "step" and _counter(r.get("step")) == calls}
+    if at & _STEP_J_FIELDS and "w_blade" in at and "W_b" not in at:
+        return None
+    return calls
 
 
 def unseparated_disk_leaf(core: dict[str, Any] | None, path: Any) -> bool:
@@ -2515,10 +2596,17 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
     has = {r.get("site") for r in recs}
     core_nulls = _null_leaves(core) if (core is not None and has & {"core_return", "r2_return"}) else None
     obs_nulls = _null_leaves(obs) if (obs is not None and "observer" in has) else set()
-    sig_step = signal_cut_step(receipt, core, calls, recs)   # v2.3 (R3R2-P201)
+    # v2.3 (R3R2-P201); v2.4 bundle 2 (R3R3-P201): the raw stored core value, the phase table binds the cut call
+    sig_step = signal_cut_step(receipt, receipt.get("core_result_raw"), calls, recs, phases)
     per_obs = obs.get("per_phase") if (obs is not None and isinstance(obs.get("per_phase"), dict)) else {}
-    cut_leaves = {f"per_phase.{name}.ulp_ratio_at_max" for name, st in per_obs.items()
-                  if sig_step is not None and isinstance(st, dict) and _counter(st.get("max_at_step")) == sig_step}
+    # v2.4 bundle 2 (R3R3-P201): a cut maximum update only in the cut call's own phase, at its own step and phase step,
+    # over an earlier maximum of that phase (n_w_blade_positive >= 2 counts the cut call too) whose ULP may remain
+    cut_loc = locate_step(phases, sig_step) if sig_step is not None else None
+    cut_st = per_obs.get(cut_loc[0]) if cut_loc is not None else None
+    cut_leaves = ({f"per_phase.{cut_loc[0]}.ulp_ratio_at_max"}
+                  if (isinstance(cut_st, dict) and _counter(cut_st.get("max_at_step")) == sig_step
+                      and _counter(cut_st.get("max_at_phase_step")) == cut_loc[1]
+                      and _obs_count(cut_st, "n_w_blade_positive") >= 2) else set())
     placed: list[tuple[int, str, Any]] = []
     n_step, last_step = 0, None
     for r in recs:
@@ -2567,10 +2655,8 @@ def record_receipt_problems(receipt: dict[str, Any], recs: list[dict[str, Any]],
             probs.append("SITE_NOT_AN_ARM_SANITIZER")
     probs.extend(step_kind_problems(placed))   # v2.4 bundle 2 (R3V23-P103): before any waiver
     if sig_step is not None:
-        # v2.3 (R3R2-P201): the call a signal cut may hold any prefix of its chain - never j with w_blade and no W_b
-        at = {p for st, p, _k in placed if st == sig_step}
-        if not (bool(at & _STEP_J_FIELDS) and "w_blade" in at and "W_b" not in at):
-            placed = [x for x in placed if x[0] != sig_step]
+        # v2.3 (R3R2-P201): the call a signal cut may hold any prefix of its chain (signal_cut_step checked the prefix)
+        placed = [x for x in placed if x[0] != sig_step]
     # v2.2 (N1 i-ii): the chain of one projection call; the last step of a list at its cap may be cut mid-chain
     probs.extend(step_chain_problems(placed, last_step if n_step >= NONFINITE_CAP else None, obs, core, phases))
     return sorted(set(probs), key=probs.index)
@@ -3097,13 +3183,21 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     for q in LOADS:
         if q in nf_top or f"loads_observed.{q}" in obs_nf:
             derived.add(f"{q}_bit_equal")
-    if pinch_load_nf:
+    # v2.4 bundle 2 (R3RC-P301): a located on_step failure may stop its call before the PINCH sample (every window
+    # load and I_pinch then miss it) or a DWELL sample inside the second-half window (P_dwell): derived from that cause.
+    # The value rule below is the non-finite cause's (a null needs its record); a lost sample leaves the kernel's own
+    # value as it is (a window it does not cover is null by construction: the types above and the null scan read it)
+    lost_xf = [e for e in xf if e.get("which") == "on_step"] if xf_ok else []
+    pinch_lost = any(e.get("phase") == "PINCH" for e in lost_xf)
+    dwell_lost = any(e.get("phase") == "DWELL" and w_start is not None and (_int(e.get("phase_step")) or 0) >= w_start
+                     for e in lost_xf)
+    if pinch_load_nf or pinch_lost:
         for q in PINCH_DERIVED_LOADS:
-            if not _load_value_ok(core, lo, q, nf_top, obs_nf, early):
+            if pinch_load_nf and not _load_value_ok(core, lo, q, nf_top, obs_nf, early):
                 tool.append(f"LOAD_FIELD_INVALID:{q}")
             derived.add(f"{q}_bit_equal")
-    if dwell_load_nf:
-        if not _load_value_ok(core, lo, "P_dwell", nf_top, obs_nf, early):
+    if dwell_load_nf or dwell_lost:
+        if dwell_load_nf and not _load_value_ok(core, lo, "P_dwell", nf_top, obs_nf, early):
             tool.append("LOAD_FIELD_INVALID:P_dwell")
         derived.add("P_dwell_bit_equal")
     if w_nf or "ledger_summary.sum_pos_blade" in nfp or "sum_pos_blade_observed" in obs_nf or (xf_ok and xf):
