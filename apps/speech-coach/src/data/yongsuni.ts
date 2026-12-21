@@ -26,6 +26,7 @@ export type Situation =
   | "critique" // {title} {value} {unit} {fix}
   | "before_question"
   | "comeback_done"
+  | "done_today" // 오늘 연습을 마친 뒤의 홈. {done} 이룬 미션 · {next} 내일 미션 · {streak} 이틀 이상 이어졌을 때만
   | "levelup"
   | "farewell"
   | "live_fast"
@@ -66,6 +67,7 @@ export const COMMON_DIALOGUE: Dialogue = {
     critique: { emotion: "professor", lines: ["하나만 짚을게요. {title}, {value}{unit}{~이었}어요.|{fix}", "{title}{~은} {value}{unit}{~이에요}.|{fix}"] },
     before_question: { emotion: "question", lines: ["질문 하나 드리겠습니다."] },
     comeback_done: { emotion: "nod", lines: ["다시 시작하셨네요.|오늘은 이걸로 충분해요.", "다시 열었다는 게 제일 커요.|내일은 하나만 더 봐요."] },
+    done_today: { emotion: "nod", lines: ["오늘 연습, 잘 들었어요.|여기까지만 해도 충분해요.", "오늘 몫은 끝났어요.|내일은 ‘{next}’ 차례예요.", "‘{done}’ 목표까지 해내셨어요.|오늘은 편히 쉬세요.", "{streak}일 연속으로 들었어요.|목소리가 조금씩 귀에 익어요."] },
     levelup: { emotion: "nod", lines: ["저도 조금 편해졌어요.|이제 질문을 하나 드려 볼까요?"] },
     farewell: { emotion: "idle", lines: ["오늘 수고하셨습니다.|다음에 뵐게요."] },
     live_fast: { emotion: "worried", lines: ["한 박자만."] },
@@ -87,6 +89,7 @@ export const COMMON_DIALOGUE: Dialogue = {
     critique: { emotion: "professor", lines: ["{title}{~은} {value}{unit}{~이었}어요.|{fix}", "하나만 더 볼까요? {title}{~은} {value}{unit}{~이에요}.|{fix}"] },
     before_question: { emotion: "question", lines: ["질문 하나 할게요."] },
     comeback_done: { emotion: "praise", lines: ["다시 와 줘서 고마워요.|오늘은 이걸로 충분해요."] },
+    done_today: { emotion: "praise", lines: ["오늘 연습 끝났어요. 수고했어요.|이제 따뜻한 거 한 잔 마셔요.", "내일은 ‘{next}’ 해 볼 거예요.|오늘은 여기서 덮어도 돼요.", "오늘 ‘{done}’ 목표 채웠어요.|그 느낌만 기억해 두세요.", "벌써 {streak}일째예요.|꾸준한 건 따로 칭찬할게요."] },
     levelup: { emotion: "praise", lines: ["첫 문장을 같이 다듬는 일이 조금 익숙해졌어요."] },
     farewell: { emotion: "idle", lines: ["{name} 님, 오늘 수고했어요.|내일 봐요."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문이 {qn}개예요.|한 개만 같이 볼까요?", "시간 괜찮을 때 첫 줄부터 해 볼까요?"] },
@@ -106,6 +109,7 @@ export const COMMON_DIALOGUE: Dialogue = {
     critique: { emotion: "professor", lines: ["{title}{~은} {value}{unit}{~이에요}.|{fix}", "이번엔 {title} 한 가지만 볼게요. {value}{unit}.|{fix}"] },
     before_question: { emotion: "question", lines: ["이번엔 제가 리뷰어 할게요.|질문 들어갑니다."] },
     comeback_done: { emotion: "cheer", lines: ["다시 시작하셨네요.|오늘 해 본 만큼만 같이 돌아봐요."] },
+    done_today: { emotion: "praise", lines: ["오늘은 끝까지 했으니 저도 노트 덮을게요.|푹 쉬어요.", "내일은 ‘{next}’ 차례예요.|저도 그건 아직 어려워요.", "‘{done}’ 목표, 오늘 채웠네요.|저는 그거 한참 걸렸는데.", "{streak}일째 같이 하고 있네요.|덕분에 저도 첫 줄을 더 고쳤어요."] },
     levelup: { emotion: "cheer", lines: ["요즘 {name} 님 발표 듣는 게 좀 기다려져요.|…발표가요. 진짜로요."] },
     farewell: { emotion: "praise", lines: ["오늘 수고했어요.|내일도 들려줘요."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 질문 {qn}개를 골랐어요.|편할 때 하나만 볼까요?", "오늘은 첫 줄만 다듬어도 좋아요."] },
@@ -122,6 +126,7 @@ export const COMMON_DIALOGUE: Dialogue = {
     critique: { emotion: "professor", lines: ["여기 하나만 다듬자. {title}{~은} {value}{unit}{~이야}.|{fix}"] },
     before_question: { emotion: "professor", lines: ["리뷰어라면 여기서 꼭 물어.|답해 봐."] },
     comeback_done: { emotion: "praise", lines: ["왔네.|…다시 와 줘서 좋다, 그냥."] },
+    done_today: { emotion: "praise", lines: ["오늘 연습 끝.|이제 좀 쉬자.", "내일은 ‘{next}’ 해 보자.|오늘은 여기까지 해도 돼.", "‘{done}’ 목표 채웠네.|오늘은 그걸로 충분해.", "{streak}일째네.|나도 덩달아 부지런해졌어."] },
     levelup: { emotion: "cheer", lines: ["발표 준비할 땐 나도 조금 떨려.|같이 첫 줄부터 보자."] },
     farewell: { emotion: "praise", lines: ["오늘도 고생했어.|이제 좀 쉬어도 돼."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문 {qn}개를 골랐어.|하나만 같이 볼까?", "편할 때 첫 문장만 맞춰 보자."] },
@@ -140,6 +145,7 @@ export const COMMON_DIALOGUE: Dialogue = {
     critique: { emotion: "professor", lines: ["하나만 더 볼까? {title}{~은} {value}{unit}{~이야}.|{fix}"] },
     before_question: { emotion: "professor", lines: ["질문은 내가 할게.|생각나는 것부터 답해 봐."] },
     comeback_done: { emotion: "cheer", lines: ["다시 시작했네.|오늘은 여기까지 해도 좋아."] },
+    done_today: { emotion: "affectionate", lines: ["오늘 목소리 잘 들었어.|이제 푹 쉬어.", "내일은 ‘{next}’ 차례야.|오늘은 나랑 여기까지.", "‘{done}’ 목표까지 했네.|방금 조금 뿌듯했어.", "벌써 {streak}일째야.|사과파이 하나 먹어도 되는 날이네."] },
     levelup: { emotion: "cheer", lines: ["아까 그 첫 줄 한 번 더 듣고 싶어.|…그냥, 목소리가 좋아서."] },
     farewell: { emotion: "praise", lines: ["오늘도 수고했어.|내일 봐."] },
     remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문 {qn}개를 골랐어.|하나만 볼까?", "시간 괜찮으면 첫 줄만 들려줄래?"] },
@@ -168,12 +174,14 @@ export const CLOSE_POLITE: Record<4 | 5, Table> = {
     greet_0: {emotion:"affectionate",lines:["오늘 첫 줄은 제가 먼저 들어 봐도 될까요?", "저도 발표 전엔 좀 떨려요.|같이 첫 줄부터 볼까요?", "지난번에 짚은 {lastIssue}, 오늘도 같이 볼까요?"]},
     mission_intro: {emotion:"encourage",lines:["오늘은 ‘{mission}’.|제가 옆에서 듣고 있을게요."]},
     praise_effort: {emotion:"affectionate",lines:["끝까지 들었어요.|오늘은 어느 문장이 제일 마음에 드세요?", "수고하셨어요. 저랑 한 군데만 더 볼까요?"]},
+    done_today: {emotion:"affectionate",lines:["오늘 연습 잘 들었어요.|이제 쉬셔도 돼요.", "내일은 ‘{next}’ 차례예요.|오늘은 여기까지 하고 쉬어요.", "‘{done}’ 목표 채우셨네요.|저도 같이 뿌듯했어요.", "{streak}일째예요.|저도 덩달아 부지런해졌어요."]},
     levelup: {emotion:"affectionate",lines:["이제 첫 줄을 들으면 어떤 질문을 드릴지 떠올라요."]},
   },
   5: {
     greet_0: {emotion:"shy",lines:["오늘도 첫 줄이 궁금해요.|…제가 그 목소리 좋아하잖아요.", "창가에 앉아서 라테 한 모금 마셨어요.|이제 들을 준비 됐어요.", "지난번에 짚은 {lastIssue}, 제가 기억하고 있어요."]},
     mission_intro: {emotion:"affectionate",lines:["오늘은 ‘{mission}’.|이번에도 제가 첫 청중이에요."]},
     praise_effort: {emotion:"affectionate",lines:["끝까지 들었어요.|오늘도 저한테 먼저 들려주셔서 고마워요.", "수고하셨어요.|잠깐 쉬었다가 같이 들어 봐요."]},
+    done_today: {emotion:"shy",lines:["오늘도 잘 들었어요.|…아직 귀에 남아 있어요.", "내일은 ‘{next}’ 차례예요.|오늘은 여기까지만 들을게요.", "‘{done}’ 목표까지 하셨네요.|방금 조금 뿌듯했어요.", "벌써 {streak}일째예요.|사과파이 하나 드셔도 되는 날이에요."]},
     levelup: {emotion:"shy",lines:["아까 그 첫 줄, 한 번만 더 들려주실래요?|…목소리가 좋아서요."]},
   },
 };

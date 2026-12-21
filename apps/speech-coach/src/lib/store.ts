@@ -79,6 +79,7 @@ export interface AppData {
   eventQueue: { id: string; queuedAt: string }[];
   memoryFacts: { text: string; uses: number; at: string }[];
   recentLines: string[];
+  homeLines?: { date: string; keys: string[] }; // 그날 홈에서 한 말. 상황이 같으면 다시 고르지 않는다.
   lastGreetDate: string | null;
   flags: Record<string, boolean>;
   eventErrors: string[];

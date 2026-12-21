@@ -41,7 +41,7 @@ export function toneFor(sit: Situation, stage: number, key = ""): Tone {
       case "comeback_done": return { preset: "happy", intensity: 0.8 + 0.1 * s }; // 반가움
       case "praise_improved": case "praise_met": case "levelup": case "live_good":
         return { preset: "happy", intensity: 0.9 + 0.1 * (s - 1) };
-      case "praise_effort": return { preset: "happy", intensity: 0.7 + 0.1 * (s - 1) };
+      case "praise_effort": case "done_today": return { preset: "happy", intensity: 0.7 + 0.1 * (s - 1) };
       case "critique": return { preset: "tonedown", intensity: 1.0 + 0.05 * (s - 1) };
       case "before_question": return { preset: s >= 4 ? "tonedown" : "normal", intensity: 1.0 };
       case "farewell": return s === 1 ? { preset: "normal", intensity: 0.8 } : { preset: "happy", intensity: 0.6 + 0.1 * s };
@@ -75,6 +75,7 @@ export interface DialogueCtx {
   metricAlreadySpoken?: boolean;
   after?: "first" | "greeting" | "feedback"; // 실제 앞 대사가 있을 때만 연결어를 쓴다.
   recent?: string[]; // 최근에 쓴 key (최근 5개 제외)
+  keep?: string; // 이 key 의 줄을 다시 말한다 (같은 날 같은 상황). 지금 쓸 수 없는 줄이면 새로 고른다.
   blendPrev?: number; // 0–1: 이 확률로 한 단계 아래 말투 (단계가 막 오른 직후 — 말이 한 번에 안 풀린다)
 }
 
@@ -194,7 +195,10 @@ export function dialogueTurn(ctx: DialogueCtx): DialogueCtx {
 
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
-  if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
+  const kept = ctx.keep?.match(/^\w+:([1-5]):\d+(?:-p([45]))?$/);
+  const keptLv = kept ? +(kept[2] ?? kept[1]) : Infinity;
+  if (keptLv <= lv) lv = keptLv as typeof lv; // 다시 할 말은 그때 고른 말투에서 찾는다
+  else if (lv > 1 && (ctx.blendPrev ?? 0) > Math.random()) lv = (lv - 1) as 1 | 2 | 3 | 4; // 전환 구간: 이전 단계와 섞인다
   const polite = lv >= 4 && ctx.banmal !== true ? lv as 4|5 : null;
   if (polite) lv=3;
   const recent = new Set((ctx.recent ?? []).flatMap(k=>k.split("+")));
@@ -214,12 +218,14 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
       .filter((o) => (o.t.match(/\{\w+\}/g) ?? []).every((m) => has(m.slice(1, -1)))); // {~조사} 는 \w 가 아니라 안 걸린다
     if (options.length) set = cand;
   }
+  const same = ctx.keep ? options.find((o) => o.key === ctx.keep) : undefined;
+  if (ctx.keep && !same) return say(sit, { ...ctx, keep: undefined });
   if (!set) return null;
   const fresh = options.filter((o) => !recent.has(o.key));
   const lastKeys = ctx.recent?.[ctx.recent.length - 1]?.split("+") ?? [];
   const notLast = options.filter((o) => !lastKeys.includes(o.key));
   const pickFrom = fresh.length ? fresh : notLast.length ? notLast : options; // 다 썼어도 바로 앞 줄은 다시 안 고른다
-  const o = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  const o = same ?? pickFrom[Math.floor(Math.random() * pickFrom.length)];
   const fill = (x: string) => applyJosa(x.replace(/\{(\w+)\}/g, (_, k) => {
     if (k === "name") return nameForLine(x, name);
     return vars[k] !== undefined ? plainSlot(String(vars[k])) : "";

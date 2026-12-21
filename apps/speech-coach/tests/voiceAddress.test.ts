@@ -96,7 +96,7 @@ test("문장 안에서 호칭 전의 쉼은 그대로 두고 뒷말까지 억양
   assert.equal(plan.skip, 0);
 });
 
-const FILLED = { title: "말 속도", value: 300, before: 380, unit: "음절/분", fix: "숨 한 번", topic: "발표", lastIssue: "말 속도", dday: 5, meetDays: 3, mission: "결론 먼저", qn: 3, stage: "친구", streak: 2 };
+const FILLED = { title: "말 속도", value: 300, before: 380, unit: "음절/분", fix: "숨 한 번", topic: "발표", lastIssue: "말 속도", dday: 5, meetDays: 3, mission: "결론 먼저", next: "시선 맞추기", done: "군말 줄이기", qn: 3, stage: "친구", streak: 2 };
 const SITUATIONS = [...new Set(Object.values(DIALOGUE).flatMap(t => Object.keys(t)))] as Situation[];
 
 /** 무작위로 고르는 say()를 '아직 안 쓴 줄 먼저' 규칙으로 돌려 그 상황의 줄을 빠짐없이 모은다. */
