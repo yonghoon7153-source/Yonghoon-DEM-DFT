@@ -1850,8 +1850,8 @@ PY
 if [ "$MODE" = --mutate ]; then
   MRED=0; MTOT=0
   if grp block; then
-    MT=(); MV=(); MO=(); MN=()
-    mut() { MT+=("$1"); MV+=("$2"); MO+=("$3"); MN+=("$4"); }
+    MT=(); MV=(); MO=(); MN=(); MO2=(); MN2=()
+    mut() { MT+=("$1"); MV+=("$2"); MO+=("$3"); MN+=("$4"); MO2+=("${5-}"); MN2+=("${6-}"); }   # 5 · 6 = 둘째 자리 (12-21 GT 합친 뒤 — 경계 태그 보기 · 화면 기준 보기 두 목록을 같이 끄는 변이)
     SLAB_LINE=$(grep -F "  tools/wad/se_sym_slab.py'" <<< "$SUB0")
     # 제출 블록
     mut k11 SUB '! tmux has-session -t =gbthv1 2>/dev/null || { echo "⛔ tmux 세션 gbthv1' 'true || { echo "⛔ tmux 세션 gbthv1'
@@ -2178,14 +2178,14 @@ if [ "$MODE" = --mutate ]; then
     mut s01 FET "while IFS=' ' read -r a b; do [ -n \"\$b\" ] && [ \"\$b\" = \"\$S1\" ]" "while read -r a b; do [ -n \"\$b\" ] && [ \"\$b\" = \"\$S1\" ]"
     mut s01 JUD "while IFS=' ' read -r a b; do { [ -n \"\$a\" ]" "while read -r a b; do { [ -n \"\$a\" ]"
     mut f87 FET 'BRK = re.compile(r"</?(?:br|pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?![A-Za-z0-9:._-])", re.I)'$'\n''HID = re.compile(r"<(style|script|template|title)(?![A-Za-z0-9:._-])[^\n>]*>.*?</\1[ \t]*>", re.I)'$'\n''VIS = re.compile(r"</?(?:br|pre|' 'BRK = re.compile(r"</?(?:pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?![A-Za-z0-9:._-])", re.I)'$'\n''HID = re.compile(r"<(style|script|template|title)(?![A-Za-z0-9:._-])[^\n>]*>.*?</\1[ \t]*>", re.I)'$'\n''VIS = re.compile(r"</?(?:pre|'
-    mut f87b FET '|tbody|td|tfoot|' '|tbody|tfoot|'
-    mut f87b FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
-    mut f90i FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
-    mut f90 FET '(?:br|pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|pre)'
-    mut f90 FET '|dir|div|dl|' '|dir|dl|'
-    mut f90b FET '|option|p|param|' '|option|param|'
-    mut f90c FET '|legend|li|link|' '|legend|link|'
-    mut f90f FET '(?:br|pre|address|' '(?:br|address|'
+    mut f87b FET '|tbody|td|tfoot|' '|tbody|tfoot|' '|tbody|td|tfoot|' '|tbody|tfoot|'
+    mut f87b FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")' '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
+    mut f90i FET '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")' '(?![A-Za-z0-9:._-])", re.I)' '(?![A-Za-z0-9:._-])")'
+    mut f90 FET '(?:br|pre|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)' '(?:br|pre)' '(?:br|pre|address|article|aside|blockquote|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hr|iframe|legend|li|main|menu|nav|ol|p|search|section|summary|table|tbody|td|tfoot|th|thead|tr|ul|hgroup|xmp|listing|textarea|select|button|input|img|svg|noscript)' '(?:br|pre)'
+    mut f90 FET '|dir|div|dl|' '|dir|dl|' '|dir|div|dl|' '|dir|dl|'
+    mut f90b FET '|option|p|param|' '|option|param|' '|ol|p|search|' '|ol|search|'
+    mut f90c FET '|legend|li|link|' '|legend|link|' '|legend|li|main|' '|legend|main|'
+    mut f90f FET '(?:br|pre|address|' '(?:br|address|' '(?:br|pre|address|' '(?:br|address|'
     mut x01 FET '|track|ul)(?![A-Za-z0-9:._-])' '|track|ul)'
     mut f88 FET ', lnk, lno, lambda t: TLD.sub("", t))' ', lambda t: TLD.sub("", t))'
     mut f88b FET '            odd = odd or any(links(s)[1] for s in vs)' '            pass'
@@ -2292,6 +2292,8 @@ if [ "$MODE" = --mutate ]; then
       want "$tgt" || continue
       tot=$((tot+1)); orig=${!var}; mb=${orig/"$old"/"$new"}
       if [ "$mb" = "$orig" ]; then echo "  ⚠ 변이 $tot ($tgt · $var) — 찾을 글이 블록에 없다: $(printf '%s' "$old" | head -c 60)"; continue; fi
+      old2=${MO2[$i]}; new2=${MN2[$i]}
+      if [ -n "$old2" ]; then mb2=${mb/"$old2"/"$new2"}; if [ "$mb2" = "$mb" ]; then echo "  ⚠ 변이 $tot ($tgt · $var) — 둘째 찾을 글이 블록에 없다: $(printf '%s' "$old2" | head -c 60)"; continue; fi; mb=$mb2; fi
       printf -v "$var" '%s' "$mb"
       b0=$bad; ok0=$ok; F0=$FAILED
       $tgt > "$T/mut_$tot.log" 2>&1
