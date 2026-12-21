@@ -1,0 +1,847 @@
+/* re.css — 수도권(서울·경기) 부동산 데스크 전용 스타일 (nihonchizu 영감 크림 도트 지도 + 네이버 부동산급 동/단지 드릴다운) */
+
+/* 3번째 데스크(부동산) 전용 그린·테라코타 포인트 */
+.desk-dot-re { background: #1E7E5C; }
+.desk-tab.active .desk-dot-re { background: #1E7E5C; }
+body[data-market="re"] .desk-tab.active {
+  background: rgba(30, 126, 92, .12);
+  color: #166549;
+  box-shadow: inset 0 0 0 1px rgba(30, 126, 92, .24);
+}
+:root[data-theme="dark"] body[data-market="re"] .desk-tab.active {
+  background: rgba(52, 211, 153, .16);
+  color: #6EE7B7;
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .28);
+}
+
+/* ── 부동산 히어로 & KPI 스트립 ── */
+.re-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.re-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.re-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.re-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: var(--fs-2xs);
+  font-weight: 680;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+.re-badge-live {
+  background: rgba(30, 126, 92, .12);
+  color: #166549;
+  border-color: rgba(30, 126, 92, .25);
+}
+:root[data-theme="dark"] .re-badge-live {
+  background: rgba(52, 211, 153, .14);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, .28);
+}
+.re-badge-inbox {
+  background: rgba(217, 119, 6, .12);
+  color: #B45309;
+  border-color: rgba(217, 119, 6, .28);
+}
+:root[data-theme="dark"] .re-badge-inbox {
+  background: rgba(251, 191, 36, .16);
+  color: #FCD34D;
+}
+.re-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.22rem, 2vw, 1.52rem);
+  line-height: 1.32;
+  letter-spacing: -.025em;
+}
+.re-summary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.re-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.re-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 13px;
+}
+.re-kpi-label {
+  font-size: var(--fs-2xs);
+  color: var(--ink-3);
+  font-weight: 620;
+  margin-bottom: 4px;
+}
+.re-kpi-val {
+  font-size: 1.24rem;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.re-kpi-sub {
+  margin-top: 3px;
+  font-size: var(--fs-2xs);
+  color: var(--ink-2);
+}
+
+/* ── 인터랙티브 수도권 지도 컨테이너 (nihonchizu 감성) ── */
+.re-map-shell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 20px;
+  scroll-margin-top: 86px;
+}
+.re-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.re-map-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.re-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 640;
+  cursor: pointer;
+  transition: background .14s, color .14s, border-color .14s;
+  white-space: nowrap;
+}
+.re-pill:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+.re-pill.active,
+.re-pill[aria-pressed="true"] {
+  background: #166549;
+  color: #fff;
+  border-color: #166549;
+}
+:root[data-theme="dark"] .re-pill.active,
+:root[data-theme="dark"] .re-pill[aria-pressed="true"] {
+  background: #047857;
+  color: #ECFDF5;
+  border-color: #10B981;
+}
+.re-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 지하철 개별 노선 필터 바 */
+.re-subway-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.re-subway-bar[hidden] { display: none; }
+.re-line-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-2xs);
+  font-weight: 660;
+  cursor: pointer;
+  opacity: .56;
+  transition: opacity .12s, transform .12s;
+}
+.re-line-chip.active {
+  opacity: 1;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+.re-line-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* 지도 검색 + 뷰 프리셋 바 */
+.re-map-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.re-map-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+.re-map-search {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px 6px 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+}
+.re-map-search-ic {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.re-map-search-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.re-map-search-results[hidden] { display: none; }
+.re-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  text-align: left;
+  cursor: pointer;
+  font-size: var(--fs-xs);
+}
+.re-search-item:hover { background: var(--surface-2); }
+.re-search-kind {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-weight: 660;
+}
+
+/* 지도 캔버스 (nihonchizu 따뜻한 크림 도트 패턴!) */
+.re-map-stage {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background-color: #FAF6EE;
+  background-image: radial-gradient(rgba(130, 114, 92, .18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+:root[data-theme="dark"] .re-map-stage {
+  background-color: #141921;
+  background-image: radial-gradient(rgba(148, 163, 184, .16) 1px, transparent 1px);
+}
+.re-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.re-map-svg:active { cursor: grabbing; }
+
+/* 지도 SVG 요소 스타일 */
+.re-region-path {
+  stroke: #ffffff;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  transition: fill .16s, opacity .16s;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .re-region-path {
+  stroke: #1E293B;
+}
+.re-region-path:hover {
+  filter: brightness(.95);
+  stroke: #1F2937;
+  stroke-width: 1.8;
+}
+:root[data-theme="dark"] .re-region-path:hover {
+  filter: brightness(1.16);
+  stroke: #F8FAFC;
+}
+.re-region-path.selected {
+  stroke: #166549;
+  stroke-width: 2.6;
+}
+:root[data-theme="dark"] .re-region-path.selected {
+  stroke: #34D399;
+}
+.re-river-halo {
+  fill: none;
+  stroke: rgba(96, 165, 250, .35);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.re-river-core {
+  fill: none;
+  stroke: #60A5FA;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-river-core { stroke: #38BDF8; }
+.re-hw-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 3;
+  opacity: .78;
+  pointer-events: none;
+}
+.re-sub-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .9;
+  pointer-events: none;
+}
+.re-label-region {
+  font-weight: 720;
+  fill: #1F2937;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-label-region {
+  fill: #F1F5F9;
+  stroke: rgba(15, 23, 42, .9);
+}
+.re-label-val {
+  font-weight: 660;
+  fill: #374151;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .92);
+  stroke-width: 2.6px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-label-val {
+  fill: #CBD5E1;
+  stroke: rgba(15, 23, 42, .9);
+}
+.re-bridge-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #1D4ED8;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .95);
+  stroke-width: 2.8px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-bridge-tag {
+  fill: #93C5FD;
+  stroke: rgba(15, 23, 42, .95);
+}
+.re-station-dot {
+  fill: #ffffff;
+  stroke-width: 2px;
+  cursor: pointer;
+}
+.re-station-label {
+  font-size: 9.5px;
+  font-weight: 680;
+  fill: #111827;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .95);
+  stroke-width: 2.6px;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-station-label {
+  fill: #F8FAFC;
+  stroke: rgba(15, 23, 42, .95);
+}
+.re-lm-group { cursor: pointer; }
+.re-lm-label {
+  font-size: 10px;
+  font-weight: 760;
+  fill: #7C2D12;
+  paint-order: stroke;
+  stroke: rgba(255, 251, 235, .95);
+  stroke-width: 3px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .re-lm-label {
+  fill: #FDE68A;
+  stroke: rgba(15, 23, 42, .92);
+}
+
+/* 플로팅 줌 컨트롤 & 범례 & 호버 툴팁 */
+.re-zoom-stack {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  z-index: 10;
+}
+.re-zoom-btn {
+  width: 38px;
+  height: 36px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.re-zoom-btn:last-child { border-bottom: 0; }
+.re-zoom-btn:hover { background: var(--surface-2); }
+
+.re-map-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 10;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 8px 11px;
+  font-size: var(--fs-2xs);
+  color: var(--ink-2);
+  max-width: calc(100% - 80px);
+}
+:root[data-theme="dark"] .re-map-legend {
+  background: rgba(17, 24, 39, .9);
+}
+.re-legend-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.re-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.re-legend-box {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.re-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  padding: 9px 12px;
+  font-size: var(--fs-xs);
+  min-width: 175px;
+}
+.re-map-tooltip[hidden] { display: none; }
+
+/* ── 구·시 상세 드로어 & 동 확장 + 주요 아파트 단지 핀 미니맵 ── */
+.re-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 100vw);
+  z-index: 120;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, .18);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .22s ease;
+}
+.re-drawer.open { transform: translateX(0); }
+.re-drawer[hidden] { display: none; }
+.re-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.re-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 18px 28px;
+  display: grid;
+  gap: 16px;
+}
+.re-dong-minimap-box {
+  background: #FAF6EE;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px;
+}
+:root[data-theme="dark"] .re-dong-minimap-box {
+  background: #141921;
+}
+.re-dong-minimap-svg {
+  width: 100%;
+  height: 225px;
+  display: block;
+}
+.re-dong-poly {
+  fill: #EDE7DA;
+  stroke: #ffffff;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill .14s;
+}
+:root[data-theme="dark"] .re-dong-poly {
+  fill: #243041;
+  stroke: #0F172A;
+}
+.re-dong-poly:hover { fill: #D1FAE5; }
+.re-dong-poly.active { fill: #6EE7B7; stroke: #065F46; stroke-width: 1.8; }
+:root[data-theme="dark"] .re-dong-poly.active { fill: #059669; stroke: #A7F3D0; }
+
+.re-dong-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.re-dong-tab {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 660;
+  cursor: pointer;
+}
+.re-dong-tab.active {
+  background: #166549;
+  color: #fff;
+  border-color: #166549;
+}
+:root[data-theme="dark"] .re-dong-tab.active {
+  background: #047857;
+  color: #ECFDF5;
+  border-color: #34D399;
+}
+
+/* 아파트 단지 카드 */
+.re-complex-grid {
+  display: grid;
+  gap: 10px;
+}
+.re-complex-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  padding: 12px 14px;
+  display: grid;
+  gap: 7px;
+}
+.re-complex-card.highlighted {
+  border-color: #166549;
+  box-shadow: 0 0 0 2px rgba(22, 101, 73, .18);
+}
+.re-complex-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.re-complex-name {
+  font-weight: 760;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.re-complex-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(22, 101, 73, .12);
+  color: #166549;
+}
+:root[data-theme="dark"] .re-complex-tag {
+  background: rgba(52, 211, 153, .16);
+  color: #6EE7B7;
+}
+.re-complex-prices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+  font-size: var(--fs-xs);
+}
+.re-budget-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.re-budget-ok { background: rgba(22, 163, 74, .14); color: #15803D; }
+.re-budget-stretch { background: rgba(217, 119, 6, .14); color: #B45309; }
+.re-budget-over { background: rgba(100, 116, 139, .14); color: var(--ink-3); }
+:root[data-theme="dark"] .re-budget-ok { color: #86EFAC; }
+:root[data-theme="dark"] .re-budget-stretch { color: #FCD34D; }
+
+/* ── 금리·대출 시뮬레이터 & 2단 그리드 ── */
+.re-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.re-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.re-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.re-field label {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: 660;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+.re-field input,
+.re-field select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.re-sim-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px;
+  border-radius: var(--r-md);
+  background: rgba(22, 101, 73, .08);
+  border: 1px solid rgba(22, 101, 73, .22);
+  margin-bottom: 12px;
+}
+:root[data-theme="dark"] .re-sim-result {
+  background: rgba(16, 185, 129, .10);
+  border-color: rgba(52, 211, 153, .26);
+}
+.re-sim-big {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #166549;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="dark"] .re-sim-big { color: #6EE7B7; }
+
+.re-rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+.re-rate-table th,
+.re-rate-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.re-rate-table th {
+  font-size: var(--fs-2xs);
+  color: var(--ink-3);
+  font-weight: 680;
+}
+
+/* ── 권역 히트맵 & 랭킹 카드 ── */
+.re-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.re-zone-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: transform .12s, border-color .12s;
+}
+.re-zone-card:hover {
+  transform: translateY(-2px);
+  border-color: #166549;
+}
+
+/* ── 52주 KB 추이 차트 ── */
+.re-trend-svg {
+  width: 100%;
+  height: 155px;
+  display: block;
+}
+
+/* ── 모바일 반응형 & 큰글자 모드 최적화 (360px / 375px overflow 0 보장) ── */
+@media (max-width: 960px) {
+  .re-hero,
+  .re-two-col {
+    grid-template-columns: 1fr;
+  }
+  .re-map-stage { height: 470px; }
+}
+@media (max-width: 640px) {
+  .re-map-stage { height: 410px; }
+  .re-map-toolbar,
+  .re-map-subbar,
+  .re-subway-bar { padding: 8px 10px; }
+  .re-sim-grid,
+  .re-sim-result,
+  .re-kpi-grid { grid-template-columns: 1fr; }
+  .re-complex-prices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 7px 6px; }
+  .re-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 88vh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+  }
+  .re-drawer.open { transform: translateY(0); }
+}
+
+/* 3개 데스크 탭(국장 | 미장 | 부동산) 360px + 큰글자 ON 완전 1줄 보장 (P2-05: 기존 KR/US 탭 폰트 축소 영향 최소화) */
+body[data-market="re"] .mobile-nav a span {
+  white-space: nowrap;
+}
+body[data-market="re"] .ticker-inner {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body[data-market="re"] .ticker-inner::-webkit-scrollbar { display: none; }
+
+@media (max-width: 430px) {
+  .desk-switcher { gap: 2px; }
+  .desk-tab {
+    padding: 0 7px;
+    font-size: 12px;
+    min-height: 34px;
+    gap: 3px;
+  }
+  .desk-dot { width: 5px; height: 5px; }
+}
+@media (max-width: 375px) {
+  body[data-market="re"] .desk-tab,
+  :root[data-font="large"] body[data-market="re"] .desk-tab {
+    padding: 0 6px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .desk-dot { display: none; }
+}

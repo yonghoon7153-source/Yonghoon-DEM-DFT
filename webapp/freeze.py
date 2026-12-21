@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+import hashlib
 import json
 import math
 import os
@@ -30,9 +31,11 @@ if str(HERE) not in sys.path:
 import app as A  # noqa: E402
 import content as C  # noqa: E402
 import us_content as UC  # noqa: E402
+import re_content as RC  # noqa: E402
 from krx_desk import news_youtube  # noqa: E402
 from krx_desk.config import COMICS_DIR, LATEST_DIR  # noqa: E402
 from us_desk.config import COMICS_DIR as US_COMICS_DIR  # noqa: E402
+from re_desk.config import COMICS_DIR as RE_COMICS_DIR  # noqa: E402
 
 DIST = HERE / "dist"
 STAGING = HERE / f".dist_staging_{os.getpid()}"
@@ -52,6 +55,20 @@ US_ROUTES = {
     "/us/comic": "us/comic.html",
     "/us/guide": "us/guide.html",
 }
+
+RE_ROUTES = {
+    "/re/": "re/index.html",
+    "/re/screener": "re/screener.html",
+    "/re/comic": "re/comic.html",
+    "/re/guide": "re/guide.html",
+}
+
+RE_API_EXPORTS = (
+    "snapshot.json",
+    "regions.json",
+    "briefing.json",
+    "release.json",
+)
 
 API_EXPORTS = (
     "snapshot.json",
@@ -95,6 +112,12 @@ def headers_file(csp: str) -> str:
         "  Cross-Origin-Resource-Policy: same-origin\n"
         "/us/comics/*\n"
         "  Cache-Control: public, max-age=300, must-revalidate\n"
+        "  Cross-Origin-Resource-Policy: same-origin\n"
+        "/re/comics/*\n"
+        "  Cache-Control: public, max-age=300, must-revalidate\n"
+        "  Cross-Origin-Resource-Policy: same-origin\n"
+        "/static/geo/*\n"
+        "  Cache-Control: public, max-age=3600\n"
         "  Cross-Origin-Resource-Policy: same-origin\n"
     )
 
@@ -516,6 +539,117 @@ def _build_dist_unlocked() -> Path:
                     if src_img.exists():
                         (dst_us_comics / item.name).mkdir(parents=True, exist_ok=True)
                         shutil.copy2(src_img, dst_us_comics / item.name / ext)
+
+        # ── Seoul & Gyeonggi Real Estate Desk (/re/* + /api/re/* + 16 shards + /re/comics/*) ──
+        re_has_rel = RC.has_release_artifacts()
+        re_rel_dir = RC.active_release_dir()
+        if not re_has_rel:
+            raise SystemExit("정적 빌드 실패: 부동산 활성 릴리스(current_release.json / latest/release.json)가 없습니다")
+        if (RC.DATA_DIR / ".release_promoting").exists():
+            raise SystemExit("정적 빌드 실패: 부동산 릴리스 승격 진행 중(.release_promoting)")
+        ok_rman, re_man_rid, re_man_msg = RC.verify_release_manifest(re_rel_dir, check_hashes=True)
+        if not ok_rman:
+            raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 매니페스트/SHA-256 검증 실패 ({re_man_msg})")
+        ok_rlog, re_log_msg = RC.verify_release_logical_integrity(re_rel_dir)
+        if not ok_rlog:
+            raise SystemExit(f"정적 빌드 실패: 부동산 릴리스 논리/세대/샤드 정합성 검증 실패 ({re_log_msg})")
+
+        with RC.pin_release_dir(re_rel_dir):
+            for re_route, re_rel_out in RE_ROUTES.items():
+                r_re = client.get(re_route)
+                if r_re.status_code != 200:
+                    raise SystemExit(f"{re_route} -> HTTP {r_re.status_code}")
+                out_p = STAGING / re_rel_out
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_bytes(r_re.data)
+
+            re_api_dir = api_dir / "re"
+            re_api_dir.mkdir(parents=True, exist_ok=True)
+            pub_checksums: dict[str, str] = {}
+            for name in ("snapshot.json", "regions.json", "briefing.json"):
+                r_rapi = client.get(f"/api/re/{name}")
+                if r_rapi.status_code != 200:
+                    raise SystemExit(f"/api/re/{name} -> HTTP {r_rapi.status_code}")
+                # 정규화된 LF UTF-8 JSON으로 기록하고 실제 배포 바이트의 SHA-256을 산출 (P1-13 공개 매니페스트 3/3 일치!)
+                norm_bytes = (json.dumps(json.loads(r_rapi.data.decode("utf-8")), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                (re_api_dir / name).write_bytes(norm_bytes)
+                pub_checksums[name] = hashlib.sha256(norm_bytes).hexdigest()
+
+            re_src_details = re_rel_dir / "details"
+            re_dst_details = re_api_dir / "details"
+            re_dst_details.mkdir(parents=True, exist_ok=True)
+            pub_shard_checksums: dict[str, str] = {}
+            for b_idx in range(16):
+                bk = f"{b_idx:02d}"
+                bname = f"{bk}.json"
+                sf = re_src_details / bname
+                if not sf.exists():
+                    raise SystemExit(f"정적 빌드 실패: 부동산 상세 샤드 누락 details/{bname}")
+                shutil.copy2(sf, re_dst_details / bname)
+                pub_shard_checksums[bk] = hashlib.sha256((re_dst_details / bname).read_bytes()).hexdigest()
+
+            # P1-13: 공개 배포 전용 매니페스트(dist/api/re/release.json) 생성 — 실제 공개 3핵심+16샤드 SHA-256 100% 일치!
+            src_re_man = json.loads((re_rel_dir / "release.json").read_text(encoding="utf-8-sig"))
+            pub_re_man = {
+                "run_id": src_re_man.get("run_id"),
+                "as_of_date": src_re_man.get("as_of_date"),
+                "release_tag": src_re_man.get("release_tag"),
+                "region_count": src_re_man.get("region_count"),
+                "generated_at": src_re_man.get("generated_at"),
+                "checksums": pub_checksums,
+                "shard_checksums": pub_shard_checksums,
+            }
+            base_sha = _git_head_sha()
+            if base_sha:
+                pub_re_man["base_commit"] = base_sha
+            (re_api_dir / "release.json").write_bytes(
+                (json.dumps(pub_re_man, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            )
+
+            re_brief = RC.load_briefing(rel_dir=re_rel_dir) or {}
+            re_archive = re_brief.get("archive") or []
+            re_brief_dir = re_api_dir / "briefing"
+            re_brief_dir.mkdir(exist_ok=True)
+            for ar in re_archive:
+                dt = str(ar.get("date", "")).strip()
+                if not RC.is_valid_calendar_date(dt):
+                    continue
+                r_rh = client.get(f"/re/comic/{dt}/")
+                if r_rh.status_code == 200:
+                    dp = STAGING / "re" / "comic" / dt
+                    dp.mkdir(parents=True, exist_ok=True)
+                    (dp / "index.html").write_bytes(r_rh.data)
+                r_rj = client.get(f"/api/re/briefing/{dt}.json")
+                if r_rj.status_code == 200:
+                    (re_brief_dir / f"{dt}.json").write_bytes(r_rj.data)
+
+        if RE_COMICS_DIR.exists():
+            dst_re_comics = STAGING / "re" / "comics"
+            dst_re_comics.mkdir(parents=True, exist_ok=True)
+            for item in RE_COMICS_DIR.iterdir():
+                if not item.is_dir() or not RC.is_valid_calendar_date(item.name):
+                    continue
+                for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+                    src_img = item / ext
+                    if src_img.exists():
+                        (dst_re_comics / item.name).mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src_img, dst_re_comics / item.name / ext)
+
+        # P1-15: RE 공개 브리핑 JSON 및 HTML 개인정보·내부메타 독립 전수 검증
+        from re_desk.news_youtube import find_pii_leaks
+        re_check_jsons = [re_api_dir / "briefing.json", re_api_dir / "snapshot.json"]
+        if (re_api_dir / "briefing").is_dir():
+            re_check_jsons.extend(sorted((re_api_dir / "briefing").glob("*.json")))
+        for rj in re_check_jsons:
+            if not rj.is_file():
+                continue
+            rtxt = rj.read_text(encoding="utf-8")
+            for forbidden in ('"codex_review"', '"generator"', '"local_dir"', "C:\\Users\\", "G:\\내 드라이브"):
+                if forbidden in rtxt:
+                    raise SystemExit(f"RE 공개 JSON({rj.relative_to(STAGING)})에 내부 메타({forbidden}) 포함")
+            rleaks = find_pii_leaks(json.loads(rtxt))
+            if rleaks:
+                raise SystemExit(f"RE 공개 JSON({rj.relative_to(STAGING)})에 개인정보/안전위반 패턴 검출: {rleaks[:3]}")
 
         (STAGING / "_headers").write_text(headers_file(csp or "default-src 'self'"), encoding="utf-8")
         (STAGING / "robots.txt").write_text(robots_file(), encoding="utf-8")

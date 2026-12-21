@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="re-panel" style="margin-bottom:16px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+    <div>
+      <h1 style="margin:0;font-size:1.3rem;">📊 수도권 67개 구·시 비교 스크리너</h1>
+      <p class="muted" style="margin:4px 0 0;font-size:var(--fs-xs);">서울 25구 + 경기 42시·구를 예산·전세가율·주간 상승률·강남 출퇴근 시간으로 필터링하고, 행을 클릭하면 동별·주요 아파트 단지가 확장됩니다.</p>
+    </div>
+    <span class="re-badge re-badge-live" id="re-screener-count">{{ snap.meta.region_count }}개 지역</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+    <div class="re-field">
+      <label for="re-f-sido">시·도</label>
+      <select id="re-f-sido">
+        <option value="">서울 + 경기 전체</option>
+        <option value="서울">서울특별시 (25구)</option>
+        <option value="경기">경기도 (42시·구)</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-zone">권역</label>
+      <select id="re-f-zone">
+        <option value="">전체 권역</option>
+        <option value="동남권">서울 동남권(강남4구)</option>
+        <option value="도심권">서울 도심권</option>
+        <option value="동북권">서울 동북권</option>
+        <option value="서북권">서울 서북권</option>
+        <option value="서남권">서울 서남권</option>
+        <option value="경기 동남">경기 동남(과천·분당·하남·수지)</option>
+        <option value="경기 남부">경기 남부(수원·화성·용인·평택)</option>
+        <option value="경기 서남">경기 서남(안양·광명·의왕·안산)</option>
+        <option value="경기 서북">경기 서북(고양·파주)</option>
+        <option value="경기 서부">경기 서부(부천·김포)</option>
+        <option value="경기 동북">경기 동북(구리·남양주)</option>
+        <option value="경기 북부">경기 북부(의정부·양주)</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-reg">규제 구분 (2026-12)</label>
+      <select id="re-f-reg">
+        <option value="">전체</option>
+        <option value="regulated">규제지역 (서울25·경기14)</option>
+        <option value="partial">일부 규제 (화성 동탄구)</option>
+        <option value="non_regulated">비규제지역 (LTV 70%)</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-max-price">84㎡ 추정 참고가 상한</label>
+      <select id="re-f-max-price">
+        <option value="">제한 없음</option>
+        <option value="7">7억 이하</option>
+        <option value="10">10억 이하</option>
+        <option value="13">13억 이하</option>
+        <option value="18">18억 이하</option>
+        <option value="25">25억 이하</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-min-jr">최소 전세가율</label>
+      <select id="re-f-min-jr">
+        <option value="">제한 없음</option>
+        <option value="50">50% 이상</option>
+        <option value="55">55% 이상</option>
+        <option value="60">60% 이상</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-sort">정렬 기준</label>
+      <select id="re-f-sort">
+        <option value="wow_desc" selected>주간 매매 상승순</option>
+        <option value="y1_desc">1년 상승률순</option>
+        <option value="price_asc">매매가 낮은순</option>
+        <option value="price_desc">매매가 높은순</option>
+        <option value="jr_desc">전세가율 높은순</option>
+        <option value="gap_asc">갭(매매-전세) 적은순</option>
+        <option value="gbd_asc">강남 출퇴근 빠른순</option>
+      </select>
+    </div>
+    <div class="re-field">
+      <label for="re-f-q">구·동·단지·노선 검색</label>
+      <input type="search" id="re-f-q" placeholder="예: 분당, 9호선, 원베일리">
+    </div>
+  </div>
+</section>
+
+<section class="re-panel" style="padding:0;overflow:hidden;">
+  <div class="table-wrap" style="overflow-x:auto;">
+    <table class="data-table" style="width:100%;min-width:740px;">
+      <thead>
+        <tr>
+          <th style="width:38px;">#</th>
+          <th>지역 · 대표 동 / 단지</th>
+          <th class="num">84㎡ 추정가</th>
+          <th class="num">전세 참고</th>
+          <th class="num">전세가율</th>
+          <th class="num">갭</th>
+          <th class="num">KB 주간</th>
+          <th class="num">1년 변동</th>
+          <th class="num">강남역</th>
+        </tr>
+      </thead>
+      <tbody id="re-screener-tbody">
+        <tr><td colspan="9" class="muted" style="text-align:center;padding:24px;">데이터 불러오는 중…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% include "_re_drawer.html" %}
+{% endblock %}

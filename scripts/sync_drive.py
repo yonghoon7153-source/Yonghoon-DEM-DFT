@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COMICS_DIR = ROOT / "data" / "comics"
 US_COMICS_DIR = ROOT / "data" / "us" / "comics"
+RE_COMICS_DIR = ROOT / "data" / "re" / "comics"
 DRIVE_ROOT_CANDIDATES = [
     Path(r"G:\내 드라이브\국장-반등데스크"),
     Path(r"G:\My Drive\국장-반등데스크"),
@@ -31,12 +32,17 @@ def _find_local_drive_root() -> Path | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="국장·미장 반등데스크 Google Drive 동기화")
+    parser = argparse.ArgumentParser(description="국장·미장·부동산 데스크 Google Drive 동기화")
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
-    parser.add_argument("--market", choices=("kr", "us"), default="kr", help="kr 또는 us")
+    parser.add_argument("--market", choices=("kr", "us", "re"), default="kr", help="kr, us 또는 re")
     args = parser.parse_args()
 
-    base_comics = US_COMICS_DIR if args.market == "us" else COMICS_DIR
+    if args.market == "us":
+        base_comics = US_COMICS_DIR
+    elif args.market == "re":
+        base_comics = RE_COMICS_DIR
+    else:
+        base_comics = COMICS_DIR
     day_dir = base_comics / args.date
     if not day_dir.is_dir():
         print(f"오류: 날짜 폴더가 없습니다: {day_dir}", file=sys.stderr)
@@ -55,7 +61,12 @@ def main() -> int:
 
     drive_root = _find_local_drive_root()
     if drive_root is not None:
-        dst_dir = (drive_root / "US" / args.date) if args.market == "us" else (drive_root / args.date)
+        if args.market == "us":
+            dst_dir = drive_root / "US" / args.date
+        elif args.market == "re":
+            dst_dir = drive_root / "RE" / args.date
+        else:
+            dst_dir = drive_root / args.date
         dst_dir.mkdir(parents=True, exist_ok=True)
         synced = []
         for src in existing:

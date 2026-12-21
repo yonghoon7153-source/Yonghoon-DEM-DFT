@@ -1,0 +1,83 @@
+"""config.py — 수도권 부동산 데스크 경로·스케줄·2026-12 공식 금융/규제 상수 설정 (stdlib only)."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "re"
+RELEASES_DIR = DATA_DIR / "releases"
+LATEST_DIR = DATA_DIR / "latest"
+COMICS_DIR = DATA_DIR / "comics"
+INBOX_DIR = DATA_DIR / "inbox"
+DB_PATH = DATA_DIR / "re_market.db"
+LOCK_PATH = DATA_DIR / "run_daily.lock"
+
+STATIC_GEO_DIR = ROOT_DIR / "webapp" / "static" / "geo"
+GEO_MAIN_PATH = STATIC_GEO_DIR / "capital_re.json"
+GEO_SEOUL_DONGS_PATH = STATIC_GEO_DIR / "seoul_dongs.json"
+
+DRIVE_INBOX_CANDIDATES = [
+    Path(r"G:\내 드라이브\국장-반등데스크\RE\inbox"),
+    Path(r"G:\My Drive\국장-반등데스크\RE\inbox"),
+]
+
+TIMEZONE = "Asia/Seoul"
+SCHEDULE_HOUR = int(os.environ.get("RE_SCHEDULE_HOUR", "10"))
+SCHEDULE_MINUTE = int(os.environ.get("RE_SCHEDULE_MINUTE", "10"))
+
+# 2026년 12월 기준 공식 거시·금리·대출 정책 기준표 (버전·출처·확인일 명시)
+DEFAULT_BOK_BASE_RATE = 3.25
+DEFAULT_BOK_RATE_DATE = "2026-11-26"
+DEFAULT_COFIX_NEW = 3.74
+DEFAULT_COFIX_NEW_CHG_PP = 0.12
+DEFAULT_COFIX_BAL = 3.38
+DEFAULT_COFIX_NEW_BAL = 3.02
+DEFAULT_COFIX_MONTH = "2026-11"
+
+# 금융위 10·15 주택시장 안정화 대책 및 2026-12-10 가계부채 점검회의 기준
+POLICY_RULES = {
+    "version": "2026-12-18",
+    "verified_date": "2026-12-18",
+    "expires_after": "2027-03-31",
+    "summary": "금융위 10·15 대책 및 2026-12 가계부채 관리방안 (수도권·규제지역 구입 목적 일반 은행 주담대)",
+    "source_url": "https://www.fsc.go.kr/no010101/85432",
+    "stress_dsr_capital_pp": 3.00,
+    "stress_dsr_local_pp": 0.75,
+    # 30년 만기 기준 상품별 스트레스 금리 반영 비율 (만기·고정기간에 따라 실제 은행 심사 변동 가능)
+    "stress_ratio_periodic_5y_30y": 0.40,  # +1.20%p
+    "stress_ratio_mixed_5y_30y": 0.80,     # +2.40%p
+    "stress_ratio_variable": 1.00,         # +3.00%p
+    "max_maturity_years": 30,
+    "dsr_bank_cap": 0.40,
+    "ltv_first_home_capital": 0.70,
+    "ltv_non_regulated": 0.70,
+    "ltv_regulated": 0.40,
+    # 시가 구간별 수도권·규제지역 구입 목적 일반 주담대 총액 상한 (억 원)
+    "price_tier_caps_eok": [
+        {"max_price_eok": 15.0, "cap_eok": 6.0, "label": "시가 15억 이하: 최대 6억"},
+        {"max_price_eok": 25.0, "cap_eok": 4.0, "label": "시가 15억 초과~25억 이하: 최대 4억"},
+        {"max_price_eok": None, "cap_eok": 2.0, "label": "시가 25억 초과: 최대 2억"},
+    ],
+    "default_closing_cost_pct": 3.0,
+    "kb_official_seoul_jeonse_ratio_pct": 50.4,
+    "kb_official_seoul_jeonse_ratio_month": "2026-11",
+}
+
+KB_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://data.kbland.kr/",
+    "Origin": "https://data.kbland.kr",
+    "Accept": "application/json",
+}
+
+NAVER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://m.stock.naver.com/",
+    "Accept": "application/json",
+}
+
+
+def ensure_dirs() -> None:
+    for d in (DATA_DIR, RELEASES_DIR, LATEST_DIR, COMICS_DIR, INBOX_DIR, STATIC_GEO_DIR):
+        d.mkdir(parents=True, exist_ok=True)

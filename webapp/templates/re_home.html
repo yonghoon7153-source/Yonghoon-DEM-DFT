@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block content %}
+{% set m = snap.macro or {} %}
+{% set r = snap.rates or {} %}
+{% set inbox = briefing.kei_inbox %}
+
+{# ── 1. 수도권 부동산 브리핑 히어로 & 핵심 KPI ── #}
+<section class="re-hero" aria-label="수도권 부동산 오늘의 핵심 요약">
+  <div class="re-hero-card">
+    <div class="re-badge-row">
+      <span class="re-badge re-badge-live">● KB 주간 실측 {{ snap.meta.kb_week_date or '-' }}</span>
+      <span class="re-badge">서울 {{ snap.meta.seoul_count }}구 · 경기 {{ snap.meta.gg_count }}시·구</span>
+      <span class="re-badge">{{ snap.meta.dong_count }}개 동 · {{ snap.meta.complex_count }}개 대표 단지</span>
+      {% if inbox %}
+      <span class="re-badge re-badge-inbox">📌 모닝 큐레이션 연동 ({{ inbox.as_of_date }})</span>
+      {% endif %}
+    </div>
+    <h1 class="re-hero-title">{{ briefing.headline or '서울·경기 부동산 입지·금리·대출 데스크' }}</h1>
+    <ul class="re-summary-list">
+      {% for line in briefing.summary_3lines %}
+      <li>{{ line }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="re-hero-card">
+    <div class="re-kpi-grid">
+      <div class="re-kpi">
+        <div class="re-kpi-label">서울 아파트 평균 (KB {{ m.kb_sale_month or m.kb_month_date or '-' }})</div>
+        <div class="re-kpi-val">{% if re_ready and m.seoul_avg_sale_eok is not none %}{{ "%.2f"|format(m.seoul_avg_sale_eok) }}억{% else %}집계 중{% endif %}</div>
+        <div class="re-kpi-sub">{% if re_ready and m.gangnam_avg_sale_eok is not none %}강남11구 {{ "%.2f"|format(m.gangnam_avg_sale_eok) }}억 · 강북14구 {{ "%.2f"|format(m.gangbuk_avg_sale_eok) }}억{% else %}KB 월간 데이터 대기 중{% endif %}</div>
+      </div>
+      <div class="re-kpi">
+        <div class="re-kpi-label">경기 평균 · 서울 KB공식 전세가율</div>
+        <div class="re-kpi-val">{% if re_ready and m.gg_avg_sale_eok is not none %}{{ "%.2f"|format(m.gg_avg_sale_eok) }}억{% else %}집계 중{% endif %} <span class="muted" style="font-size:.86rem;">/ {{ "%.1f"|format(m.seoul_kb_official_jeonse_ratio or 50.4) }}%</span></div>
+        <div class="re-kpi-sub">{% if re_ready and m.seoul_simple_price_ratio is not none %}서울 단순 평균비율 {{ "%.1f"|format(m.seoul_simple_price_ratio) }}% (KB가중 50.4%와 산식 구분){% else %}KB 공식 세대수가중 기준{% endif %}</div>
+      </div>
+      <div class="re-kpi">
+        <div class="re-kpi-label">기준금리 · 신규 COFIX ({{ r.cofix_month or '2026-11' }})</div>
+        <div class="re-kpi-val">{{ "%.2f"|format(r.bok_base_rate or 3.25) }}% <span class="muted" style="font-size:.92rem;">/ {{ "%.2f"|format(r.cofix_new or 3.74) }}%</span></div>
+        <div class="re-kpi-sub">수도권 스트레스 DSR +{{ "%.2f"|format(r.stress_dsr_capital or 3.00) }}%p · 시가별 6·4·2억</div>
+      </div>
+      <div class="re-kpi">
+        <div class="re-kpi-label">국고채 5년(주담대 기준) · 주간 흐름</div>
+        <div class="re-kpi-val"><span data-live-bond="KR5Y">{% if r.kr5y is not none %}{{ "%.2f"|format(r.kr5y) }}%{% else %}—{% endif %}</span></div>
+        <div class="re-kpi-sub">{% if re_ready %}서울 상승 {{ m.seoul_rising_count or 0 }}/25구 · 경기 {{ m.gg_rising_count or 0 }}/{{ snap.meta.gg_count or 42 }}곳{% else %}데이터 준비 중{% endif %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ── 2. 인터랙티브 수도권 벡터 지도 (한강·26대교·고속도로·지하철/GTX ON·OFF·랜드마크 + 동/단지 확장) ── #}
+<section class="re-map-shell" id="re-map-shell" aria-label="수도권 인터랙티브 부동산 지도">
+  <div class="re-map-toolbar">
+    <div class="re-map-tool-group" role="group" aria-label="지도 색상 지표 전환">
+      <button type="button" class="re-pill active" data-re-mode="wow" aria-pressed="true">🔥 주간 상승률</button>
+      <button type="button" class="re-pill" data-re-mode="price" aria-pressed="false">🏠 84㎡ 시세</button>
+      <button type="button" class="re-pill" data-re-mode="jeonse" aria-pressed="false">🛡️ 전세가율</button>
+      <button type="button" class="re-pill" data-re-mode="dd" aria-pressed="false">📉 2년 고점비</button>
+      <button type="button" class="re-pill" data-re-mode="budget" aria-pressed="false">💳 내 예산 가능</button>
+    </div>
+
+    <div class="re-map-tool-group" role="group" aria-label="지도 레이어 켜고 끄기">
+      <button type="button" class="re-pill active" data-re-layer="rivers" aria-pressed="true"><span class="re-pill-dot" style="background:#60A5FA;"></span>한강</button>
+      <button type="button" class="re-pill active" data-re-layer="bridges" aria-pressed="true"><span class="re-pill-dot" style="background:#1D4ED8;"></span>대교 26</button>
+      <button type="button" class="re-pill active" data-re-layer="highways" aria-pressed="true"><span class="re-pill-dot" style="background:#C26D1F;"></span>고속도로</button>
+      <button type="button" class="re-pill" data-re-layer="subway" aria-pressed="false"><span class="re-pill-dot" style="background:#00A84D;"></span>지하철·GTX</button>
+      <button type="button" class="re-pill active" data-re-layer="landmarks" aria-pressed="true"><span class="re-pill-dot" style="background:#B45309;"></span>업무지구·랜드마크</button>
+    </div>
+  </div>
+
+  {# 지하철 개별 노선 ON/OFF 바 (지하철 토글 ON 시 표시) #}
+  <div class="re-subway-bar" id="re-subway-bar" hidden></div>
+
+  <div class="re-map-subbar">
+    <div class="re-map-search-wrap">
+      <svg class="re-map-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="re-map-search" class="re-map-search" autocomplete="off" placeholder="구·시·동·아파트 단지·지하철역 검색 (예: 잠실, 원베일리, 판교역, 동탄)">
+      <div class="re-map-search-results" id="re-map-search-results" hidden></div>
+    </div>
+
+    <div class="re-map-tool-group" role="group" aria-label="지역 빠른 확대">
+      <button type="button" class="re-pill" data-re-preset="seoul">서울 25구</button>
+      <button type="button" class="re-pill" data-re-preset="capital">수도권 핵심</button>
+      <button type="button" class="re-pill" data-re-preset="south">강남·판교·수원</button>
+      <button type="button" class="re-pill" data-re-preset="north">강북·고양·구리</button>
+      <button type="button" class="re-pill" data-re-preset="west">서남·광명·부천</button>
+      <button type="button" class="re-pill" data-re-preset="all">경기도 전체</button>
+    </div>
+  </div>
+
+  <div class="re-map-stage" id="re-map-stage">
+    <svg id="re-map-svg" class="re-map-svg" viewBox="0 0 1000 740" role="img" aria-label="서울 25개구 및 경기도 42개 시·구 부동산 인터랙티브 지도"></svg>
+    <div class="re-map-tooltip" id="re-map-tooltip" hidden></div>
+    <div class="re-map-legend" id="re-map-legend"></div>
+    <div class="re-zoom-stack" aria-label="지도 확대 축소">
+      <button type="button" class="re-zoom-btn" id="re-zoom-in" title="확대" aria-label="지도 확대">+</button>
+      <button type="button" class="re-zoom-btn" id="re-zoom-out" title="축소" aria-label="지도 축소">−</button>
+      <button type="button" class="re-zoom-btn" id="re-zoom-home" title="기본 화면" aria-label="지도 기본 위치">⌂</button>
+    </div>
+  </div>
+</section>
+
+{# ── 3. 초보자 스트레스 DSR 3단계 대출 시뮬레이터 + 금리·정책대출 대시보드 ── #}
+<section class="re-two-col" aria-label="대출 한도 시뮬레이터 및 금리 현황">
+  <div class="re-panel">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.12rem;">🧮 내 예산 · 수도권 주담대 시뮬레이터</h2>
+      <span class="re-badge re-badge-inbox">2026-12 규정 · 스트레스 3.0%p · 6·4·2억</span>
+    </div>
+    <p class="muted" style="margin:0 0 10px;font-size:var(--fs-xs);line-height:1.48;">금융위 10·15 대책 및 2026-12 수도권 구입 목적 일반 주담대 기준(스트레스 3.0%p, 30년 이내, 시가 15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억, 매매가 연동 부대비용)을 반영한 교육·참고 계산기입니다.</p>
+    <div id="sim-reg-hint" class="muted" style="font-size:11.5px;margin-bottom:10px;padding:6px 10px;border-radius:8px;background:var(--surface-2);">2026-12-18 기준 서울 25구 전역·경기 15개 시·구는 규제지역(무주택 LTV 40% / 생애최초 70%)입니다.</div>
+
+    <div class="re-sim-grid">
+      <div class="re-field">
+        <label for="sim-cash">보유 현금 / 자기자본 (억 원)</label>
+        <input type="number" id="sim-cash" value="4.0" min="0" max="500" step="0.5">
+      </div>
+      <div class="re-field">
+        <label for="sim-income">세전 연소득 합산 (만 원)</label>
+        <input type="number" id="sim-income" value="10000" min="100" max="500000" step="500">
+      </div>
+      <div class="re-field">
+        <label for="sim-rate">예상 주담대 금리 (%)</label>
+        <input type="number" id="sim-rate" value="4.40" min="1.0" max="15.0" step="0.1">
+      </div>
+      <div class="re-field">
+        <label for="sim-loan-type">금리 유형 (30년 기준 수도권 스트레스 3.0%p)</label>
+        <select id="sim-loan-type">
+          <option value="periodic" selected>5년 주기형 (가산 40% · +1.20%p)</option>
+          <option value="mixed">5년 혼합형 (가산 80% · +2.40%p)</option>
+          <option value="variable">변동형 (가산 100% · +3.00%p)</option>
+        </select>
+      </div>
+      <div class="re-field">
+        <label for="sim-ltv-mode">LTV 주택 요건 (2026-12 수도권 기준)</label>
+        <select id="sim-ltv-mode">
+          <option value="first" selected>수도권 생애최초 (LTV 70%)</option>
+          <option value="general">비규제지역 무주택 (LTV 70%)</option>
+          <option value="regulated">규제지역(서울25구·경기15곳) 무주택 (LTV 40%)</option>
+        </select>
+      </div>
+      <div class="re-field">
+        <label for="sim-term">만기(30년 이내) / 기존부채 연원리금(만원)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <select id="sim-term" aria-label="대출 만기">
+            <option value="30" selected>30년 (최대)</option>
+            <option value="20">20년</option>
+          </select>
+          <input type="number" id="sim-other-debt" value="0" min="0" max="50000" step="100" aria-label="기존 대출 연 원리금">
+        </div>
+      </div>
+      <div class="re-field" style="grid-column:1 / -1;">
+        <label for="sim-closing-pct">매매가 대비 부대비용 추정치 (취득세·중개보수·등기비 합산 %, 기본 3.0%)</label>
+        <input type="number" id="sim-closing-pct" value="3.0" min="0" max="15" step="0.5">
+      </div>
+    </div>
+
+    <div class="re-sim-result">
+      <div>
+        <div class="re-kpi-label">예상 매수 가능 주택가 (매매가 연동 부대비 차감)</div>
+        <div class="re-sim-big" id="sim-out-budget">9.52억 원</div>
+      </div>
+      <div>
+        <div class="re-kpi-label">예상 주담대 가능액 · 신규 월 원리금</div>
+        <div style="font-weight:760;font-size:1.03rem;font-variant-numeric:tabular-nums;"><span id="sim-out-loan">5.81억 원</span> · <span id="sim-out-monthly">신규 월 291만 원</span></div>
+      </div>
+      <div style="grid-column:1 / -1;font-size:12px;color:var(--ink-2);line-height:1.45;" id="sim-out-stress"></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <button type="button" class="re-pill active" id="sim-apply-map">🗺️ 지도에서 내 예산 가능 지역 칠하기</button>
+      <a href="/re/guide" style="font-size:12.5px;font-weight:660;">2026-12 DSR·정책대출 가이드 →</a>
+    </div>
+
+    <div style="font-size:12px;font-weight:680;color:var(--ink-2);margin-bottom:6px;">예산 내 등록 대표 단지가 있는 구·시 (클릭 시 동·단지 확인):</div>
+    <div id="sim-match-list" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+  </div>
+
+  <div class="re-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.12rem;">🏦 오늘의 금리 · 주담대 밴드</h2>
+      <span class="muted" style="font-size:11.5px;">채권 실시간 · COFIX {{ r.cofix_month or '2026-11' }}</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px;">
+      {% for bid, blabel, bval in [('KR1Y','국고 1년',r.kr1y),('KR3Y','국고 3년',r.kr3y),('KR5Y','국고 5년',r.kr5y),('KR10Y','국고 10년',r.kr10y)] %}
+      <div class="re-kpi" style="padding:8px 9px;text-align:center;">
+        <div class="re-kpi-label" style="margin-bottom:2px;">{{ blabel }}</div>
+        <div style="font-weight:760;font-size:1rem;font-variant-numeric:tabular-nums;" data-live-bond="{{ bid }}">{{ "%.2f"|format(bval or 3.60) }}%</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <table class="re-rate-table">
+      <thead>
+        <tr><th>대출 상품</th><th>금리 밴드(참고)</th><th>DSR 가산</th></tr>
+      </thead>
+      <tbody>
+        {% for mb in r.mortgage_bands %}
+        <tr>
+          <td>
+            <strong>{{ mb.kind }}</strong>
+            <div class="muted" style="font-size:11px;">{{ mb.benchmark }}</div>
+          </td>
+          <td class="mono" style="white-space:nowrap;font-weight:700;">{{ "%.2f"|format(mb.low) }}~{{ "%.2f"|format(mb.high) }}%</td>
+          <td style="font-size:11.5px;color:var(--ink-2);">{{ mb.stress_ratio }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:12px;color:var(--ink-2);line-height:1.5;">
+      <strong>정책대출 참고 (2026-12):</strong> 무주택 요건 충족 시 신생아 특례(최대 4억 · 연 1.6~3.3%)·디딤돌(일반 2억·생애최초 2.4억·신혼 3.2억 · 연 2.65~3.95%)·아낌e 보금자리론(2026-12 공시 기본 연 5.00~5.30%) 등을 주택도시기금·HF 공식 사이트에서 자격 대조 후 활용하세요.
+    </div>
+  </div>
+</section>
+
+{# ── 4. 권역별 주간 히트맵 & 서울·경기 상승 TOP ── #}
+<section style="margin-bottom:20px;" aria-label="수도권 권역별 시황 히트맵">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+    <h2 style="margin:0;font-size:1.15rem;">📍 수도권 권역별 흐름 (클릭 시 선도 지역 동·단지 보기)</h2>
+    <a href="/re/screener" style="font-size:13px;font-weight:680;">67개 구·시 전체 스크리너 →</a>
+  </div>
+  <div class="re-zone-grid">
+    {% for z in snap.zone_summary %}
+    <div class="re-zone-card" data-open-re-region="{{ z.leader_kb_code }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+        <strong>{{ z.zone }}</strong>
+        <span class="mono {% if z.avg_wow_pct > 0 %}up{% elif z.avg_wow_pct < 0 %}down{% else %}muted{% endif %}" style="font-weight:760;">{{ "%+.2f"|format(z.avg_wow_pct) }}%</span>
+      </div>
+      <div class="muted" style="font-size:12px;">평균 {{ "%.1f"|format(z.avg_sale_eok) }}억 · 전세가율 {{ "%.0f"|format(z.avg_jeonse_ratio) }}%</div>
+      <div style="margin-top:5px;font-size:12px;">선도: <strong>{{ z.leader_name }}</strong> ({{ "%+.2f"|format(z.leader_wow_pct) }}%)</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── 5. 서울 vs 경기 주간 강세 TOP 6 + 오늘의 부동산 스토리 미리보기 ── #}
+<section class="re-two-col" aria-label="서울·경기 상승 상위 및 오늘의 스토리">
+  <div class="re-panel">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;">🏙️ 서울·경기 이번 주 강세 지역 TOP</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+      <div>
+        <div class="re-kpi-label" style="margin-bottom:6px;">서울 25구 상위</div>
+        {% for row in snap.top_gainers_seoul[:6] %}
+        <button type="button" class="re-search-item" data-open-re-region="{{ row.kb_code }}" style="border-bottom:1px solid var(--line);border-radius:0;padding:7px 4px;">
+          <span><strong>{{ row.name }}</strong> <span class="muted">{{ "%.1f"|format(row.sale_eok) }}억</span></span>
+          <span class="mono {% if row.wow_sale_pct > 0 %}up{% elif row.wow_sale_pct < 0 %}down{% else %}muted{% endif %}" style="font-weight:740;">{{ "%+.2f"|format(row.wow_sale_pct) }}%</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div>
+        <div class="re-kpi-label" style="margin-bottom:6px;">경기도 시·구 상위</div>
+        {% for row in snap.top_gainers_gg[:6] %}
+        <button type="button" class="re-search-item" data-open-re-region="{{ row.kb_code }}" style="border-bottom:1px solid var(--line);border-radius:0;padding:7px 4px;">
+          <span><strong>{{ row.name }}</strong> <span class="muted">{{ "%.1f"|format(row.sale_eok) }}억</span></span>
+          <span class="mono {% if row.wow_sale_pct > 0 %}up{% elif row.wow_sale_pct < 0 %}down{% else %}muted{% endif %}" style="font-weight:740;">{{ "%+.2f"|format(row.wow_sale_pct) }}%</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="re-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">📰 오늘의 부동산 스토리 · 6컷 웹툰</h2>
+      <a href="/re/comic" style="font-size:13px;font-weight:680;">전체 보기 →</a>
+    </div>
+    <div style="display:grid;gap:9px;">
+      {% for st in briefing.stories[:3] %}
+      <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+          <span class="re-badge re-badge-live">{{ st.tag }}</span>
+        </div>
+        <div style="font-weight:720;font-size:var(--fs-sm);margin-bottom:4px;">{{ st.headline }}</div>
+        <div class="muted" style="font-size:12px;line-height:1.45;">{{ st.hook }}</div>
+        {% if st.watch_areas %}
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;">
+          {% for wa in st.watch_areas %}
+          <button type="button" class="re-pill" style="min-height:26px;padding:2px 8px;font-size:11.5px;" data-open-re-region="{{ wa.kb_code }}">📍 {{ wa.name }}</button>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_re_drawer.html" %}
+{% endblock %}

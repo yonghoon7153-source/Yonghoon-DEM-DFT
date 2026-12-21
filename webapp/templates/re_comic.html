@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+{% set comic = briefing.comic or {} %}
+{% set inbox = briefing.kei_inbox %}
+
+<section class="re-panel" style="margin-bottom:18px;">
+  <div class="re-badge-row">
+    <span class="re-badge re-badge-live">오늘의 수도권 부동산 · {{ briefing.as_of_date }}</span>
+    {% if inbox %}
+    <span class="re-badge re-badge-inbox">📌 {{ inbox.source_label }} ({{ inbox.collected_at }})</span>
+    {% endif %}
+  </div>
+  <h1 style="margin:0 0 8px;font-size:1.4rem;">{{ briefing.headline or '오늘의 수도권 부동산 스토리 & 6컷 웹툰' }}</h1>
+  <ul class="re-summary-list">
+    {% for line in briefing.summary_3lines %}
+    <li>{{ line }}</li>
+    {% endfor %}
+  </ul>
+  {% if briefing.archive %}
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+    {% for ar in briefing.archive[:10] %}
+    <a href="/re/comic/{{ ar.date }}/" class="re-pill{% if ar.date == briefing.as_of_date %} active{% endif %}">{{ ar.date }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 6컷 단일 스토리 부동산 만화 ── #}
+<section class="re-panel" style="margin-bottom:18px;" aria-label="오늘의 수도권 부동산 6컷 만화">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+    <div>
+      <h2 style="margin:0;font-size:1.18rem;">🎬 {{ comic.title or '오늘의 부동산 6컷 만화' }}</h2>
+      {% if comic.subtitle %}<div class="muted" style="font-size:var(--fs-xs);margin-top:3px;">{{ comic.subtitle }}</div>{% endif %}
+    </div>
+    {% if comic.sheet_image %}
+    <span class="muted" style="font-size:12px;">클릭하면 크게 확대됩니다</span>
+    {% endif %}
+  </div>
+  {% if comic.sheet_image %}
+  <div style="max-width:760px;margin:0 auto;">
+    <img src="{{ comic.sheet_image }}?v={{ comic.sheet_v or asset_version }}" alt="{{ comic.title or '오늘의 부동산 6컷 만화' }}" class="comic-sheet-img" data-lightbox style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;display:block;">
+  </div>
+  {% else %}
+  <div class="muted" style="padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;">
+    오늘의 부동산 6컷 만화를 준비 중입니다.
+  </div>
+  {% endif %}
+</section>
+
+{# ── Codex Dots `(케이의 부동산)` 모닝 큐레이션 연동 박스 (Drive 인박스 감지 시 표시) ── #}
+{% if inbox and (inbox.highlights or inbox.reference_urls) %}
+<section class="re-panel" style="margin-bottom:18px;border-color:rgba(217,119,6,.35);" aria-label="모닝 큐레이션 연동 브리핑">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+    <h2 style="margin:0;font-size:1.12rem;">📌 모닝 부동산 큐레이션 리포트 (Drive 자동 연동)</h2>
+    <span class="muted" style="font-size:12px;">개인정보·대화 원문 제외 · 핵심 요약 및 공개 참고 링크만 표시</span>
+  </div>
+  {% if inbox.market_mood %}
+  <p style="margin:0 0 10px;font-size:var(--fs-sm);font-weight:620;">{{ inbox.market_mood }}</p>
+  {% endif %}
+  {% if inbox.highlights %}
+  <div style="display:grid;gap:8px;margin-bottom:10px;">
+    {% for h in inbox.highlights %}
+    <div style="padding:9px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);">
+      <strong>{{ h.topic }}</strong>
+      <div class="muted" style="font-size:13px;margin-top:3px;">{{ h.summary }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if inbox.reference_urls %}
+  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+    {% for lnk in inbox.reference_urls %}
+    <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="re-pill">🔗 {{ lnk.title }} ↗</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{# ── 2단 매거진 부동산 스토리 TOP 5 ── #}
+<section style="margin-bottom:20px;" aria-label="오늘의 부동산 스토리 TOP 5">
+  <h2 style="margin:0 0 12px;font-size:1.18rem;">📖 오늘의 부동산 스토리 TOP 5</h2>
+  <div class="story-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+    {% for st in briefing.stories %}
+    <article class="re-panel" style="display:flex;flex-direction:column;gap:9px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <span class="re-badge re-badge-live">{{ loop.index }}. {{ st.tag }}</span>
+        {% if st.source_url %}
+        <a href="{{ st.source_url }}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:var(--ink-3);">{{ st.source_name or '원문' }} ↗</a>
+        {% endif %}
+      </div>
+      <h3 style="margin:0;font-size:1.06rem;line-height:1.38;">{{ st.headline }}</h3>
+      <p class="muted" style="margin:0;font-size:var(--fs-xs);line-height:1.5;">{{ st.hook }}</p>
+      <div style="display:grid;gap:6px;padding:9px 11px;border-radius:10px;background:var(--surface-2);">
+        {% for arc in st.story_arc %}
+        <div style="font-size:12.5px;line-height:1.48;">
+          <strong style="color:#166549;">[{{ arc.step }}]</strong> {{ arc.text }}
+        </div>
+        {% endfor %}
+      </div>
+      {% if st.bull_vs_bear %}
+      <div style="font-size:12px;color:var(--ink-2);line-height:1.45;"><strong>양면 시각:</strong> {{ st.bull_vs_bear }}</div>
+      {% endif %}
+      {% if st.beginner_tip %}
+      <div style="font-size:12px;padding:7px 10px;border-radius:8px;background:rgba(22,101,73,.08);color:var(--ink);">💡 {{ st.beginner_tip }}</div>
+      {% endif %}
+      {% if st.watch_areas %}
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;">
+        {% for wa in st.watch_areas %}
+        <button type="button" class="re-pill" style="min-height:28px;padding:3px 9px;font-size:12px;" data-open-re-region="{{ wa.kb_code }}">🗺️ {{ wa.name }} 동·단지</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── 부동산 유튜브 & 실시간 부동산 뉴스 ── #}
+<section class="re-two-col" aria-label="부동산 유튜브 및 최신 기사">
+  <div class="re-panel">
+    <h2 style="margin:0 0 12px;font-size:1.12rem;">📺 부동산 핵심 유튜브 브리핑</h2>
+    <div style="display:grid;gap:10px;">
+      {% for yt in briefing.youtube[:8] %}
+      <a href="{{ yt.url }}" target="_blank" rel="noopener noreferrer" style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);">
+        <img src="{{ yt.thumbnail }}" alt="" loading="lazy" style="width:112px;height:64px;object-fit:cover;border-radius:7px;background:#111;">
+        <div style="min-width:0;">
+          <div style="font-size:11px;color:var(--ink-3);font-weight:660;">{{ yt.channel }} · {{ yt.published }}</div>
+          <div style="font-size:13px;font-weight:680;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ yt.title }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="re-panel">
+    <h2 style="margin:0 0 12px;font-size:1.12rem;">🗞️ 오늘의 부동산 주요 기사</h2>
+    <div style="display:grid;gap:8px;">
+      {% for n in briefing.news[:14] %}
+      <a href="{{ n.url }}" target="_blank" rel="noopener noreferrer" style="display:block;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+        <div style="font-size:13px;font-weight:660;line-height:1.38;">{{ n.title }}</div>
+        <div class="muted" style="font-size:11.5px;margin-top:3px;">{{ n.source }}{% if n.published %} · {{ n.published }}{% endif %}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_re_drawer.html" %}
+{% endblock %}

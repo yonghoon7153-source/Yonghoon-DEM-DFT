@@ -5,7 +5,8 @@
   var IS_STATIC = Boolean(document.body && document.body.getAttribute("data-static-build") === "1");
   var MARKET_DESK = (document.body && document.body.getAttribute("data-market")) || "kr";
   var IS_US = MARKET_DESK === "us";
-  var API_PREFIX = (document.body && document.body.getAttribute("data-api-prefix")) || (IS_US ? "/api/us" : "/api");
+  var IS_RE = MARKET_DESK === "re";
+  var API_PREFIX = (document.body && document.body.getAttribute("data-api-prefix")) || (IS_US ? "/api/us" : (IS_RE ? "/api/re" : "/api"));
   var WATCH_KEY = IS_US ? "us_watchlist_v1" : "krx_watchlist_v1";
   var state = {
     snapshot: null,
@@ -2877,6 +2878,7 @@
 
   /* ── ⌘K 전종목 초고속 검색 팔레트 ── */
   function initCmdk() {
+    if (IS_RE) return;
     var box = document.getElementById("cmdk");
     var qInput = document.getElementById("cmdk-q");
     var listEl = document.getElementById("cmdk-list");
@@ -3099,7 +3101,7 @@
     var lb = document.getElementById("lightbox");
     var lbImg = document.getElementById("lightbox-img");
     if (lb && lbImg) {
-      document.querySelectorAll(".zoomable-comic, .comic-img-wrap img, .comic-sheet-full img").forEach(function (img) {
+      document.querySelectorAll(".zoomable-comic, .comic-img-wrap img, .comic-sheet-full img, [data-lightbox]").forEach(function (img) {
         img.addEventListener("click", function () {
           lbImg.src = img.src;
           lbImg.alt = img.alt;
@@ -3336,6 +3338,7 @@
   }
 
   function runPublicRefresh(manual) {
+    if (IS_RE) return;
     var btn = document.getElementById("public-refresh-btn");
     var lab = btn ? btn.querySelector(".refresh-label") : null;
     if (manual && btn) {

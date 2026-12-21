@@ -39,11 +39,17 @@ from krx_desk.config import (  # noqa: E402
 )
 import content as C  # noqa: E402
 import us_content as UC  # noqa: E402
+import re_content as RC  # noqa: E402
 from us_desk.config import (  # noqa: E402
     COMICS_DIR as US_COMICS_DIR,
     DB_PATH as US_DB_PATH,
     SCHEDULE_HOUR as US_SCHEDULE_HOUR,
     SCHEDULE_MINUTE as US_SCHEDULE_MINUTE,
+)
+from re_desk.config import (  # noqa: E402
+    COMICS_DIR as RE_COMICS_DIR,
+    SCHEDULE_HOUR as RE_SCHEDULE_HOUR,
+    SCHEDULE_MINUTE as RE_SCHEDULE_MINUTE,
 )
 
 logging.basicConfig(
@@ -86,6 +92,8 @@ def _fmt_macro_val_filter(val: Any, unit: str = "pt", with_krw_suffix: bool = Fa
     u = str(unit or "pt")
     if u == "%":
         return f"{v:,.2f}%"
+    if u == "억":
+        return f"{v:,.2f}억"
     if u == "$":
         return f"${v:,.2f}"
     if u == "pt":
@@ -100,6 +108,10 @@ _job_lock = threading.Lock()
 _job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
 _us_job_lock = threading.Lock()
 _us_job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
+_re_job_lock = threading.Lock()
+_re_job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
+_re_live_rates_cache: dict = {"ts": 0.0, "data": None}
+_re_live_rates_lock = threading.Lock()
 _live_macro_cache: dict = {"ts": 0.0, "data": None}
 _us_live_macro_cache: dict = {"ts": 0.0, "data": None}
 _us_live_macro_lock = threading.Lock()
@@ -186,6 +198,30 @@ def _run_us_background_refresh(fast: bool = False) -> bool:
     return True
 
 
+def _run_re_background_refresh(fast: bool = False) -> bool:
+    if not _re_job_lock.acquire(blocking=False):
+        return False
+    _re_job_state["running"] = True
+    _re_job_state["last_started"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    _re_job_state["last_error"] = None
+
+    def _worker():
+        try:
+            from re_desk import run_daily as re_run_daily  # Lazy import
+            re_run_daily.run_pipeline(fast=fast)
+            _re_job_state["last_finished"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        except Exception as exc:
+            logger.exception("부동산 백그라운드 갱신 오류: %s", exc)
+            _re_job_state["last_error"] = str(exc)
+        finally:
+            _re_job_state["running"] = False
+            _re_job_lock.release()
+
+    t = threading.Thread(target=_worker, name="re-daily-refresh", daemon=True)
+    t.start()
+    return True
+
+
 def _start_scheduler() -> None:
     global _scheduler
     if not ENABLE_SCHEDULER or _scheduler is not None:
@@ -213,11 +249,21 @@ def _start_scheduler() -> None:
             coalesce=True,
             misfire_grace_time=300,
         )
+        sched.add_job(
+            lambda: _run_re_background_refresh(fast=False),
+            trigger=CronTrigger(hour=RE_SCHEDULE_HOUR, minute=RE_SCHEDULE_MINUTE, timezone=TIMEZONE),
+            id="daily_re_1010",
+            replace_existing=True,
+            max_instances=1,
+            coalesce=True,
+            misfire_grace_time=300,
+        )
         sched.start()
         _scheduler = sched
         logger.info(
-            "예약 스케줄러 활성화: 국장 %02d:%02d · 미장 %02d:%02d (%s)",
-            SCHEDULE_HOUR, SCHEDULE_MINUTE, US_SCHEDULE_HOUR, US_SCHEDULE_MINUTE, TIMEZONE,
+            "예약 스케줄러 활성화: 국장 %02d:%02d · 미장 %02d:%02d · 부동산 %02d:%02d (%s)",
+            SCHEDULE_HOUR, SCHEDULE_MINUTE, US_SCHEDULE_HOUR, US_SCHEDULE_MINUTE,
+            RE_SCHEDULE_HOUR, RE_SCHEDULE_MINUTE, TIMEZONE,
         )
     except Exception as exc:
         logger.warning("APScheduler 시작 실패: %s", exc)
@@ -318,12 +364,19 @@ def _og_image_version() -> str:
 def _inject():
     req_path = request.path or "/"
     is_us = req_path == "/us" or req_path.startswith("/us/")
+    is_re = req_path == "/re" or req_path.startswith("/re/")
     snap = getattr(g, "_page_snapshot", None)
     if snap is None:
-        snap = UC.load_snapshot() if is_us else C.load_snapshot()
+        if is_re:
+            snap = RC.load_snapshot()
+        elif is_us:
+            snap = UC.load_snapshot()
+        else:
+            snap = C.load_snapshot()
     next_run = None
     if _scheduler is not None:
-        job = _scheduler.get_job("daily_us_0730" if is_us else "daily_krx_0900")
+        job_id = "daily_re_1010" if is_re else ("daily_us_0730" if is_us else "daily_krx_0900")
+        job = _scheduler.get_job(job_id)
         if job and job.next_run_time:
             next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
     meta = snap.get("meta") if isinstance(snap.get("meta"), dict) else {}
@@ -331,45 +384,66 @@ def _inject():
     og_v = _og_image_version()
     og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
 
-    # Preserve sub-section when toggling between 국장 and 미장 desks
-    if is_us:
-        sub = req_path[3:] or "/"
-        if sub.startswith("/comic/"):
-            kr_switch_url, us_switch_url = "/comic", "/us/comic"
-        elif sub in ("/screener", "/comic", "/guide"):
-            kr_switch_url, us_switch_url = sub, f"/us{sub}"
-        else:
-            kr_switch_url, us_switch_url = "/", "/us/"
+    # Preserve sub-section when toggling across 국장 / 미장 / 부동산 desks (normalize trailing slash!)
+    norm_path = req_path.rstrip("/") or "/"
+    if is_re:
+        sub = norm_path[3:] or "/"
+    elif is_us:
+        sub = norm_path[3:] or "/"
     else:
-        if req_path.startswith("/comic/"):
-            kr_switch_url, us_switch_url = "/comic", "/us/comic"
-        elif req_path in ("/screener", "/comic", "/guide"):
-            kr_switch_url, us_switch_url = req_path, f"/us{req_path}"
-        else:
-            kr_switch_url, us_switch_url = "/", "/us/"
+        sub = norm_path
+    if sub.startswith("/comic/"):
+        kr_switch_url, us_switch_url, re_switch_url = "/comic", "/us/comic", "/re/comic"
+    elif sub in ("/screener", "/comic", "/guide"):
+        kr_switch_url, us_switch_url, re_switch_url = sub, f"/us{sub}", f"/re{sub}"
+    else:
+        kr_switch_url, us_switch_url, re_switch_url = "/", "/us/", "/re/"
 
-    default_desc = (
-        "매일 아침 미장 마감 후, S&P500·나스닥 반등 신호·6컷 웹툰 한눈에"
-        if is_us
-        else "매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에"
-    )
+    if is_re:
+        market_desk = "re"
+        api_prefix = "/api/re"
+        desk_currency = "KRW"
+        desk_brand_title = "수도권 부동산 데스크"
+        desk_og_alt = "수도권 부동산 데스크 — 서울 25구·경기 42시구 인터랙티브 지도, 동·아파트 단지, 주담대 DSR 시뮬레이터 및 6컷 웹툰"
+        nav_items = RC.RE_NAV_ITEMS
+        macro_indices = snap.get("macro_indices") or []
+        schedule_text = RC.schedule_summary()
+        default_desc = "서울 25구·경기 42시구 지도, 한강·지하철·동별 주요 단지, 스트레스 DSR 3단계 대출 시뮬레이터 한눈에"
+    elif is_us:
+        market_desk = "us"
+        api_prefix = "/api/us"
+        desk_currency = "USD"
+        desk_brand_title = "미장 반등 데스크"
+        desk_og_alt = "미장 반등 데스크 — S&P500·나스닥 지수, CNN 공포·탐욕, 업종 히트맵 및 6컷 미국증시 시황 웹툰"
+        nav_items = UC.US_NAV_ITEMS
+        macro_indices = macro_obj.get("indices", [])
+        schedule_text = UC.schedule_summary()
+        default_desc = "매일 아침 미장 마감 후, S&P500·나스닥 반등 신호·6컷 웹툰 한눈에"
+    else:
+        market_desk = "kr"
+        api_prefix = "/api"
+        desk_currency = "KRW"
+        desk_brand_title = "국장 반등 데스크"
+        desk_og_alt = "국장 반등 데스크 — 코스피·코스닥 지수, 업종 히트맵, AI 핫이슈 및 6컷 시황 웹툰 모닝 브리핑"
+        nav_items = C.NAV_ITEMS
+        macro_indices = macro_obj.get("indices", [])
+        schedule_text = C.schedule_summary()
+        default_desc = "매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에"
+
     return {
         "asset_version": _asset_version(),
-        "market_desk": "us" if is_us else "kr",
-        "api_prefix": "/api/us" if is_us else "/api",
-        "desk_currency": "USD" if is_us else "KRW",
-        "desk_brand_title": "미장 반등 데스크" if is_us else "국장 반등 데스크",
-        "desk_og_alt": (
-            "미장 반등 데스크 — S&P500·나스닥 지수, CNN 공포·탐욕, 업종 히트맵 및 6컷 미국증시 시황 웹툰"
-            if is_us
-            else "국장 반등 데스크 — 코스피·코스닥 지수, 업종 히트맵, AI 핫이슈 및 6컷 시황 웹툰 모닝 브리핑"
-        ),
+        "market_desk": market_desk,
+        "api_prefix": api_prefix,
+        "desk_currency": desk_currency,
+        "desk_brand_title": desk_brand_title,
+        "desk_og_alt": desk_og_alt,
         "kr_switch_url": kr_switch_url,
         "us_switch_url": us_switch_url,
-        "nav": UC.US_NAV_ITEMS if is_us else C.NAV_ITEMS,
-        "macro_indices": macro_obj.get("indices", []),
+        "re_switch_url": re_switch_url,
+        "nav": nav_items,
+        "macro_indices": macro_indices,
         "meta": meta,
-        "schedule_text": UC.schedule_summary() if is_us else C.schedule_summary(),
+        "schedule_text": schedule_text,
         "next_run": next_run,
         "is_static_build": bool(app.config.get("STATIC_FREEZE", False)),
         "og_url": og_url,
@@ -1453,6 +1527,234 @@ def api_us_refresh():
     if not started:
         return jsonify({"status": "already_running", "job": _us_job_state}), 202
     return jsonify({"status": "started", "fast": fast, "job": _us_job_state}), 202
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 수도권 부동산 데스크 (/re/* · /api/re/*)
+# ═══════════════════════════════════════════════════════════════════════════
+
+def _re_sanitize_briefing(b: dict | None) -> dict:
+    from re_desk.news_youtube import sanitize_kei_inbox_public
+    if not isinstance(b, dict):
+        return {}
+    raw_comic = b.get("comic") if isinstance(b.get("comic"), dict) else {}
+    safe_comic = {
+        k: raw_comic[k]
+        for k in ("date", "title", "subtitle", "storyline_summary", "sheet_image", "sheet_v", "episode_date")
+        if k in raw_comic
+    }
+    return {
+        "as_of_date": b.get("as_of_date", "-"),
+        "generated_at": b.get("generated_at", ""),
+        "headline": b.get("headline", ""),
+        "summary_3lines": b.get("summary_3lines") or [],
+        "stories": b.get("stories") or [],
+        "comic": safe_comic,
+        "news": b.get("news") or [],
+        "youtube": b.get("youtube") or [],
+        "kei_inbox": sanitize_kei_inbox_public(b.get("kei_inbox")),
+        "archive": b.get("archive") or [],
+    }
+
+
+@app.route("/re")
+@app.route("/re/")
+def re_home():
+    rel_dir = RC.active_release_dir()
+    snap = RC.load_snapshot(rel_dir=rel_dir)
+    g._page_snapshot = snap
+    briefing = RC.load_briefing(rel_dir=rel_dir) or {}
+    return render_template(
+        "re_home.html",
+        active="home",
+        title="수도권 지도·시황",
+        snap=snap,
+        briefing=briefing,
+        re_ready=bool((snap.get("meta") or {}).get("run_id")),
+        og_title="수도권 부동산 데스크 — 서울 25구·경기 42시구 인터랙티브 지도",
+        og_description="한강·대교·고속도로·지하철 노선 ON/OFF, 동별 주요 아파트 단지, 수도권 3.0%p 스트레스 DSR 대출 시뮬레이터 한눈에",
+    )
+
+
+@app.route("/re/screener")
+@app.route("/re/screener/")
+def re_screener():
+    rel_dir = RC.active_release_dir()
+    snap = RC.load_snapshot(rel_dir=rel_dir)
+    g._page_snapshot = snap
+    return render_template(
+        "re_screener.html",
+        active="screener",
+        title="구·동 비교 스크리너",
+        snap=snap,
+        og_title="수도권 구·동 비교 스크리너 — 서울 25구·경기 42시구",
+        og_description="84㎡ 추정 매매·전세·전세가율·갭·KB 주간 상승률·강남 출퇴근 시간으로 수도권 지역을 한눈에 비교",
+    )
+
+
+@app.route("/re/comic")
+@app.route("/re/comic/")
+@app.route("/re/comic/<date_str>/")
+def re_comic(date_str: str | None = None):
+    if date_str is not None and not RC.is_valid_calendar_date(date_str):
+        abort(404)
+    rel_dir = RC.active_release_dir()
+    snap = RC.load_snapshot(rel_dir=rel_dir)
+    g._page_snapshot = snap
+    briefing = RC.load_briefing(target_date=date_str, rel_dir=rel_dir)
+    if briefing is None:
+        abort(404)
+    return render_template(
+        "re_comic.html",
+        active="comic",
+        title="오늘의 부동산",
+        snap=snap,
+        briefing=briefing,
+        og_title="오늘의 부동산 — 6컷 웹툰 & 스토리 브리핑",
+        og_description="금리·대출·규제·서울·경기 핵심 이슈 스토리 TOP 5와 6컷 부동산 만화, 주요 유튜브 요약",
+    )
+
+
+@app.route("/re/guide")
+@app.route("/re/guide/")
+def re_guide():
+    rel_dir = RC.active_release_dir()
+    snap = RC.load_snapshot(rel_dir=rel_dir)
+    g._page_snapshot = snap
+    return render_template(
+        "re_guide.html",
+        active="guide",
+        title="부동산·대출 가이드",
+        snap=snap,
+        glossary=RC.RE_BEGINNER_GLOSSARY,
+        checklists=RC.RE_SAFETY_CHECKLIST,
+        og_title="초보자 부동산·대출 가이드 — 스트레스 DSR·LTV·전세안전",
+        og_description="수도권 3.0%p 스트레스 DSR, 시가별 6·4·2억 한도, 규제지역 LTV, 정책대출, HUG 전세보증 안전 가이드",
+    )
+
+
+@app.route("/re/comics/<path:filename>")
+def serve_re_comic_asset(filename: str):
+    p = Path(filename)
+    if len(p.parts) != 2 or not RC.is_valid_calendar_date(p.parts[0]) or p.parts[1] not in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+        abort(404)
+    return send_from_directory(RE_COMICS_DIR, filename)
+
+
+@app.route("/api/re/snapshot.json")
+def api_re_snapshot():
+    return jsonify(RC.load_snapshot())
+
+
+@app.route("/api/re/regions.json")
+def api_re_regions():
+    return jsonify(RC.load_regions_payload())
+
+
+@app.route("/api/re/details/<bucket>.json")
+def api_re_detail_shard(bucket: str):
+    if not re.match(r"^\d{2}$", bucket):
+        abort(404)
+    rel_dir = RC.active_release_dir()
+    sp = rel_dir / "details" / f"{bucket}.json"
+    if not sp.is_file():
+        abort(404)
+    return jsonify(json.loads(sp.read_text(encoding="utf-8-sig")))
+
+
+@app.route("/api/re/region/<kb_code>")
+def api_re_region_detail(kb_code: str):
+    if not re.match(r"^\d{10}$", kb_code):
+        abort(400)
+    detail = RC.load_region_detail(kb_code)
+    if not detail:
+        abort(404)
+    return jsonify(detail)
+
+
+@app.route("/api/re/briefing.json")
+def api_re_briefing():
+    return jsonify(_re_sanitize_briefing(RC.load_briefing()))
+
+
+@app.route("/api/re/briefing/<date_str>.json")
+def api_re_briefing_by_date(date_str: str):
+    if not RC.is_valid_calendar_date(date_str):
+        abort(404)
+    raw = RC.load_briefing(target_date=date_str)
+    if raw is None:
+        abort(404)
+    return jsonify(_re_sanitize_briefing(raw))
+
+
+@app.route("/api/re/release.json")
+def api_re_release():
+    rel_dir = RC.active_release_dir()
+    man = RC._load_json(rel_dir / "release.json", {})
+    return jsonify(man if isinstance(man, dict) else {})
+
+
+@app.route("/api/re/live-rates")
+def api_re_live_rates():
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"ok": False, "valid_count": 0, "is_fallback": True, "observed_at": "", "updated_at": "", "source": "", "bonds": {}})
+    now = time.time()
+    if _re_live_rates_cache["data"] is not None and (now - _re_live_rates_cache["ts"]) < 60.0:
+        cached = _re_live_rates_cache["data"]
+        resp = jsonify(cached)
+        if not cached.get("ok"):
+            resp.status_code = 502
+            resp.headers["Cache-Control"] = "no-store"
+        return resp
+    with _re_live_rates_lock:
+        now = time.time()
+        if _re_live_rates_cache["data"] is not None and (now - _re_live_rates_cache["ts"]) < 60.0:
+            cached = _re_live_rates_cache["data"]
+            resp = jsonify(cached)
+            if not cached.get("ok"):
+                resp.status_code = 502
+                resp.headers["Cache-Control"] = "no-store"
+            return resp
+        from re_desk import collector as re_collector
+        rates = re_collector.fetch_korean_rates()
+        # P1-10: 실측 성공 채권만 bonds에 포함 (전부 실패 시 502 + ok:false + is_fallback:true — Edge 함수와 100% 동일!)
+        live_bonds = {
+            b["id"]: b
+            for b in (rates.get("bonds") or {}).values()
+            if isinstance(b, dict) and not b.get("is_fallback")
+        }
+        valid_count = len(live_bonds)
+        ok = valid_count > 0
+        payload = {
+            "ok": ok,
+            "valid_count": valid_count,
+            "is_fallback": not ok,
+            "observed_at": rates.get("as_of", ""),
+            "updated_at": rates.get("as_of", ""),
+            "source": "네이버금융 채권" if ok else "수집 실패",
+            "bonds": live_bonds,
+        }
+        if ok:
+            _re_live_rates_cache["ts"] = time.time()
+            _re_live_rates_cache["data"] = payload
+        resp = jsonify(payload)
+        if not ok:
+            resp.status_code = 502
+            resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+
+@app.route("/api/re/refresh", methods=["POST"])
+def api_re_refresh():
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"error": "정적 배포 환경에서는 서버 갱신을 지원하지 않습니다."}), 405
+    if not _is_authorized_refresh():
+        return jsonify({"error": "로컬 관리자 권한이 필요합니다."}), 403
+    fast = bool((request.get_json(silent=True) or {}).get("fast", False))
+    started = _run_re_background_refresh(fast=fast)
+    if not started:
+        return jsonify({"status": "already_running", "job": _re_job_state}), 202
+    return jsonify({"status": "started", "fast": fast, "job": _re_job_state}), 202
 
 
 @app.route("/favicon.svg")

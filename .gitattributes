@@ -4,3 +4,5 @@ data/latest/*.json text eol=lf
 data/latest/**/*.json text eol=lf
 data/us/latest/*.json text eol=lf
 data/us/latest/**/*.json text eol=lf
+data/re/latest/*.json text eol=lf
+data/re/latest/**/*.json text eol=lf

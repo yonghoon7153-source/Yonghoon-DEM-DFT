@@ -25,12 +25,14 @@
 <meta name="twitter:image" content="{{ og_image_url }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/re.css') }}?v={{ asset_version }}">
 <script src="{{ url_for('static', filename='js/boot.js') }}?v={{ asset_version }}"></script>
 </head>
 <body data-static-build="{{ '1' if is_static_build else '0' }}" data-market="{{ market_desk }}" data-api-prefix="{{ api_prefix }}" data-currency="{{ desk_currency }}">
 {# 인라인 SVG 스프라이트 (외부 아이콘 CDN 없음 — strict CSP 준수) #}
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15l3.5-4.5 3 2.5 4-6"/></symbol>
   <symbol id="i-comic" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M12 4v16M3.5 12h17"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v17H7a2.5 2.5 0 0 0-2.5 2.5z"/><path d="M7 17.5h12.5"/></symbol>
@@ -51,11 +53,15 @@
     <div class="tk-pill" data-live-tk="{{ idx.id }}" title="{{ idx.source or '' }} · {{ idx.observed_at or '' }} ({{ idx.session or '' }})">
       <span class="tk-name">{{ idx.name }}</span>
       <span class="tk-val" data-tk-val>{{ idx.close | fmt_macro_val(idx.unit, false) }}</span>
-      <span class="tk-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-tk-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</span>
+      <span class="tk-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-tk-chg>{% if idx.chg_unit == '%p' and idx.change_pct is not none %}{{ '%+.2f'|format(idx.change_pct) }}%p{% else %}{{ idx.change_pct | fmt_pct(true, 2) }}{% endif %}</span>
     </div>
     {% endif %}
     {% endfor %}
+    {% if market_desk == 're' %}
+    <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · KB주간({{ meta.kb_week_date or '-' }}) · 서울 {{ meta.seoul_count or 25 }}구·경기 {{ meta.gg_count or 42 }}시·구</span>
+    {% else %}
     <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · 교육·참고용(지연시세) · 분석 {{ meta.analyzed_count | fmt_int }}종목</span>
+    {% endif %}
   </div>
 </div>
 
@@ -73,14 +79,21 @@
         <span class="desk-full">미장<span class="brand-sep" aria-hidden="true">·</span><span class="desk-accent">반등데스크</span></span>
         <span class="desk-short">미장</span>
       </a>
+      <a href="{{ re_switch_url }}" class="desk-tab{% if market_desk == 're' %} active{% endif %}"{% if market_desk == 're' %} aria-current="true"{% endif %}>
+        <span class="desk-dot desk-dot-re" aria-hidden="true"></span>
+        <span class="desk-full">부동산<span class="brand-sep" aria-hidden="true">·</span><span class="desk-accent">수도권</span></span>
+        <span class="desk-short">부동산</span>
+      </a>
     </nav>
 
     <div class="top-actions">
+      {% if market_desk != 're' %}
       <button type="button" class="search-trigger" data-open-cmdk aria-label="전종목 검색">
         <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
         <span>{{ '티커·종목·업종 빠른 검색…' if market_desk == 'us' else '종목·업종 빠른 검색…' }}</span>
         <kbd class="kbd">⌘K</kbd>
       </button>
+      {% endif %}
 
       {% if is_static_build %}
       <button type="button" class="icon-btn" id="public-refresh-btn" title="1분 실시간 지수·수급 갱신 및 최신 데이터 확인">
@@ -147,13 +160,15 @@
   {% for key, path, label, icon in nav %}
   <a href="{{ path }}"{% if active == key %} class="active" aria-current="page"{% endif %}>
     <svg class="ic" aria-hidden="true"><use href="#{{ icon }}"></use></svg>
-    <span>{{ label.replace('09:00 ', '').replace('초보자 ', '').replace('반등 ', '') }}</span>
+    <span>{{ label.replace('09:00 ', '').replace('초보자 ', '').replace('반등 ', '').replace('수도권 ', '').replace('구·동 ', '').replace('부동산·대출 ', '').replace('오늘의 부동산', '웹툰·이슈') }}</span>
   </a>
   {% endfor %}
+  {% if market_desk != 're' %}
   <button type="button" data-open-cmdk aria-label="종목 검색">
     <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
     <span>검색</span>
   </button>
+  {% endif %}
 </nav>
 
 {# ── 토스식 종목 상세 슬라이드오버 드로어 (모바일=바텀시트) ── #}
@@ -203,8 +218,13 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+{% if market_desk == 're' %}
+<script src="{{ url_for('static', filename='js/re_map.js') }}?v={{ asset_version }}" defer></script>
+<script src="{{ url_for('static', filename='js/re_desk.js') }}?v={{ asset_version }}" defer></script>
+{% else %}
 <script src="{{ url_for('static', filename='js/lightweight-charts.standalone.production.js') }}?v={{ asset_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/tv_chart.js') }}?v={{ asset_version }}" defer></script>
+{% endif %}
 <script src="{{ url_for('static', filename='js/app.js') }}?v={{ asset_version }}" defer></script>
 </body>
 </html>

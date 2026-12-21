@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="re-panel" style="margin-bottom:18px;">
+  <div class="re-badge-row">
+    <span class="re-badge re-badge-live">부동산 입문자 필독 바이블</span>
+    <span class="re-badge">대출 · 금리 · 전세안전 · 입지 체크</span>
+  </div>
+  <h1 style="margin:0 0 8px;font-size:1.4rem;">🧭 수도권 부동산 · 대출 초보자 가이드</h1>
+  <p class="muted" style="margin:0;font-size:var(--fs-sm);line-height:1.55;">
+    내 집 마련이나 첫 전세 계약을 준비하는 초보자를 위해 스트레스 DSR 3단계, LTV, 전세가율, 3대 업무지구 입지 원리, 정책대출, 그리고 전세사기 예방 체크리스트를 한 페이지에 정리했습니다.
+  </p>
+</section>
+
+<section style="margin-bottom:20px;" aria-label="핵심 부동산 용어 사전">
+  <h2 style="margin:0 0 10px;font-size:1.15rem;">📚 핵심 개념 6가지</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+    {% for g in glossary %}
+    <article class="re-panel" style="padding:15px 17px;">
+      <div class="re-badge re-badge-live" style="margin-bottom:6px;">{{ g.badge }}</div>
+      <h3 style="margin:0 0 6px;font-size:1.02rem;">{{ g.term }}</h3>
+      <p class="muted" style="margin:0;font-size:var(--fs-xs);line-height:1.58;">{{ g.desc }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="re-panel" style="margin-bottom:20px;" aria-label="정책대출 비교표">
+  <h2 style="margin:0 0 10px;font-size:1.15rem;">🏛️ 무주택자 정책대출 핵심 비교표 (참고)</h2>
+  <div style="overflow-x:auto;">
+    <table class="re-rate-table" style="min-width:640px;">
+      <thead>
+        <tr>
+          <th>정책 상품</th>
+          <th>지원 대상</th>
+          <th>소득 기준</th>
+          <th>주택가액 기준</th>
+          <th>최대 한도</th>
+          <th>금리 밴드</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pl in snap.rates.policy_loans %}
+        <tr>
+          <td>
+            <strong>{{ pl.name }}</strong>
+            {% if pl.url %}<div style="font-size:11px;margin-top:2px;"><a href="{{ pl.url }}" target="_blank" rel="noopener noreferrer">{{ pl.source or '공식 안내' }} ↗</a></div>{% endif %}
+          </td>
+          <td>{{ pl.target }}</td>
+          <td>{{ pl.income }}</td>
+          <td>{{ pl.house_cap }}</td>
+          <td>{{ pl.limit }}</td>
+          <td class="mono" style="font-weight:700;white-space:nowrap;">{{ pl.rate }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="muted" style="margin-top:8px;font-size:11.5px;">※ 정책대출 한도·금리는 2026년 12월 확인 기준(금융위 정책대출 조정표·주택금융공사 2026-12 공시)이며 신청 전 <a href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener noreferrer">주택도시기금 ↗</a>·<a href="https://www.hf.go.kr/" target="_blank" rel="noopener noreferrer">한국주택금융공사 ↗</a>·<a href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y" target="_blank" rel="noopener noreferrer">HUG 전세보증 ↗</a>에서 공식 최신 기준을 반드시 확인하세요.</div>
+</section>
+
+<section class="re-panel" aria-label="계약 전 5단계 안전 체크리스트">
+  <h2 style="margin:0 0 12px;font-size:1.15rem;">🛡️ 내 집 마련 · 전세 계약 전 5단계 안전 체크리스트</h2>
+  <div style="display:grid;gap:10px;">
+    {% for ck in checklists %}
+    <div style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);">
+      <div style="width:42px;height:42px;border-radius:10px;background:#166549;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;">{{ ck.step }}</div>
+      <div>
+        <div style="font-weight:740;font-size:var(--fs-md);margin-bottom:4px;">{{ ck.title }}</div>
+        <div class="muted" style="font-size:var(--fs-xs);line-height:1.55;">{{ ck.detail }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -110,6 +110,10 @@ function Load-State {
     us_refresh_date = ""
     us_daily_published_date = ""
     us_promoted_briefing_sha = ""
+    re_inbox_sha = ""
+    re_refresh_date = ""
+    re_published_run_id = 0
+    re_synced_fingerprint = ""
     publish_pending = $false
     stale_macro_date = ""
     stale_macro_attempts = 0
@@ -365,18 +369,40 @@ try {
   $unpushedCount = Get-GitUnpushedCount "todaykospi"
   $needUnpushedPush = ($unpushedCount -gt 0)
 
-  $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
-  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush -or $needUsContentPublish -or $needRetryPublish
-  $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh -or $needUsDailyRefresh
+  # P0-08: RE 상태(인박스·일일 10:10·미배포 run_id·Drive 동기화)를 공통 조기 종료(exit 0) 이전에 평가!
+  $reInboxCand = @(
+    ("G:\내 드라이브\국장-반등데스크\RE\inbox\" + $todayStr + "\kei_realestate_" + $todayStr + ".json"),
+    ("G:\My Drive\국장-반등데스크\RE\inbox\" + $todayStr + "\kei_realestate_" + $todayStr + ".json")
+  )
+  $reInboxFile = $null
+  foreach ($cand in $reInboxCand) {
+    if (Test-Path $cand -PathType Leaf) { $reInboxFile = $cand; break }
+  }
+  $reInboxShaNow = if ($reInboxFile) { Get-FileSha256Lower $reInboxFile } else { "" }
+  $needReInbox = (-not [string]::IsNullOrWhiteSpace($reInboxShaNow)) -and ($st.re_inbox_sha -ne $reInboxShaNow)
+  $needReDaily = ($hhmm -ge 1010) -and ($st.re_refresh_date -ne $todayStr)
+  $reActiveRunId = 0
+  $rePtrPath = Join-Path $Root "data\re\current_release.json"
+  if (Test-Path $rePtrPath -PathType Leaf) {
+    try { $reActiveRunId = [int](Get-Content $rePtrPath -Raw -Encoding UTF8 | ConvertFrom-Json).run_id } catch {}
+  }
+  $needReRunPublish = ($reActiveRunId -gt 0) -and ($reActiveRunId -ne [int]$st.re_published_run_id)
+  $reReadyFile = Join-Path $Root ("data\re\comics\" + $todayStr + "\ready_for_codex.json")
+  $reReadyFp = if (Test-Path $reReadyFile -PathType Leaf) { Get-FileSha256Lower $reReadyFile } else { "" }
+  $needReSync = (-not [string]::IsNullOrWhiteSpace($reReadyFp)) -and ($Force -or ($st.re_synced_fingerprint -ne $reReadyFp))
 
-  if (-not $needSync -and -not $needUsSync -and -not $needPublish) {
+  $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
+  $needContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush -or $needUsContentPublish -or $needRetryPublish -or $needReRunPublish
+  $needPublish = $needContentPublish -or $needStaleMacroRefresh -or $needCloseRefresh -or $needUsDailyRefresh -or $needReInbox -or $needReDaily
+
+  if (-not $needSync -and -not $needUsSync -and -not $needReSync -and -not $needPublish) {
     exit 0
   }
 
-  Write-AutoLog "INFO" "실행 조건 감지: KR(date=$dateStr rev=$rev sync=$needSync stale=$needStaleMacroRefresh close=$needCloseRefresh) US(date=$usDateStr rev=$usRev sync=$needUsSync daily=$needUsDailyRefresh promote=$needUsPromoteBriefing) unpushed=$unpushedCount"
+  Write-AutoLog "INFO" "실행 조건 감지: KR(date=$dateStr rev=$rev sync=$needSync stale=$needStaleMacroRefresh close=$needCloseRefresh) US(date=$usDateStr rev=$usRev sync=$needUsSync daily=$needUsDailyRefresh promote=$needUsPromoteBriefing) RE(inbox=$needReInbox daily=$needReDaily sync=$needReSync runPub=$needReRunPublish) unpushed=$unpushedCount"
 
   if ($DryRun) {
-    Write-AutoLog "DRYRUN" "검증 통과. 실행 예정: KR_sync=$needSync, US_sync=$needUsSync, US_daily=$needUsDailyRefresh, publish=$needPublish"
+    Write-AutoLog "DRYRUN" "검증 통과. 실행 예정: KR_sync=$needSync, US_sync=$needUsSync, RE_sync=$needReSync, RE_inbox=$needReInbox, RE_daily=$needReDaily, US_daily=$needUsDailyRefresh, publish=$needPublish"
     exit 0
   }
 
@@ -540,11 +566,51 @@ try {
   $stillStaleOpening = if ($krMacroRefreshed) { Test-StaleOpeningSnapshot } else { $isStaleOpening }
   $krStalePending = $stillStaleOpening -and (($effStaleSuccesses -lt 2) -or $staleLastFailedToday)
   $krBlocked = (($needPromoteBriefing -or $needCloseRefresh -or $needStaleMacroRefresh) -and (-not $refreshSucceeded)) -or $krStalePending
-  $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish
-  $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $nonUsContentPublish -or $needUsContentPublish
-  if ($usBlocked -or $usLockedWait -or $krBlocked) {
+  # ── 수도권 부동산(RE) 데스크: Codex Dots Drive 인박스 감지 + 매일 10:10 이후 독립 갱신 (P1-14) ──
+  $reRefreshed = $false
+  $reLockedWait = $false
+  $reBlocked = $false
+  if ($needReInbox -or $needReDaily) {
+    Write-AutoLog "INFO" "수도권 부동산 데스크 갱신 시작 (inbox=$needReInbox daily=$needReDaily)"
+    $reExit = 1
+    try {
+      & $Py -m re_desk.run_daily
+      $reExit = $LASTEXITCODE
+    } catch {
+      Write-AutoLog "ERROR" "re_desk.run_daily 예외: $($_.Exception.Message)"
+      $reExit = 1
+    }
+    if ($reExit -eq 0) {
+      $reRefreshed = $true
+      Write-AutoLog "OK" "수도권 부동산 데스크 데이터 갱신 완료 ($todayStr)"
+    } elseif ($reExit -eq 2) {
+      $reLockedWait = $true
+      Write-AutoLog "WAIT" "다른 RE 배치 실행 중(exit 2) — 다음 5분 주기에 재시도"
+    } else {
+      $hadError = $true
+      $reBlocked = $true
+      $st.last_error = "re_desk.run_daily failed (exit $reExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+      Save-State $st
+      Write-AutoLog "ERROR" "re_desk.run_daily 실패 (exit $reExit) — 직전 정상 릴리스 보존 · 다음 주기 재시도"
+    }
+  }
+  if ($needReSync -and (-not $reBlocked)) {
+    & $Py (Join-Path $PSScriptRoot "sync_drive.py") --market re --date $todayStr
+    if ($LASTEXITCODE -eq 0) {
+      $st.re_synced_fingerprint = $reReadyFp
+      Save-State $st
+      Write-AutoLog "OK" "Google Drive RE 동기화 완료 ($todayStr)"
+    } else {
+      $hadError = $true
+      Write-AutoLog "ERROR" "Google Drive RE 동기화 실패 (exit $LASTEXITCODE)"
+    }
+  }
+
+  $nonUsContentPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needClosePublish -or $needUnpushedPush -or $needRetryPublish -or $needReRunPublish
+  $shouldPublishNow = $refreshSucceeded -or $usRefreshSucceeded -or $reRefreshed -or $nonUsContentPublish -or $needUsContentPublish
+  if ($usBlocked -or $usLockedWait -or $krBlocked -or $reBlocked -or $reLockedWait) {
     if ($shouldPublishNow) {
-      Write-AutoLog "WAIT" "갱신 미완료/락 대기 상태(usBlocked=$usBlocked usLocked=$usLockedWait krBlocked=$krBlocked) — 구버전 오배포 차단을 위해 통합 배포 보류"
+      Write-AutoLog "WAIT" "갱신 미완료/락 대기 상태(usBlocked=$usBlocked usLocked=$usLockedWait krBlocked=$krBlocked reBlocked=$reBlocked reLocked=$reLockedWait) — 구버전 오배포 차단을 위해 통합 배포 보류"
     }
     $shouldPublishNow = $false
   }
@@ -585,6 +651,19 @@ try {
           $uDistRel = Join-Path $Root "webapp\dist\api\us\release.json"
           if (Test-Path $uDistRel -PathType Leaf) {
             $st.us_published_run_id = [int](Get-Content $uDistRel -Raw -Encoding UTF8 | ConvertFrom-Json).run_id
+          }
+        } catch {}
+      }
+      # P1-14: 배포 성공 후에만 실제 배포된 dist/api/re/release.json 기준으로 RE 상태 커밋!
+      if (-not $reBlocked) {
+        if ($reRefreshed) {
+          $st.re_refresh_date = $todayStr
+          if ($reInboxShaNow) { $st.re_inbox_sha = $reInboxShaNow }
+        }
+        try {
+          $rDistRel = Join-Path $Root "webapp\dist\api\re\release.json"
+          if (Test-Path $rDistRel -PathType Leaf) {
+            $st.re_published_run_id = [int](Get-Content $rDistRel -Raw -Encoding UTF8 | ConvertFrom-Json).run_id
           }
         } catch {}
       }
