@@ -2,9 +2,9 @@
   "meta": {
     "market_desk": "us",
     "currency": "USD",
-    "run_id": 19,
-    "release_tag": "run19_20261222073105",
-    "generated_at": "2026-12-22 07:31 KST",
+    "run_id": 20,
+    "release_tag": "run20_20261222073704",
+    "generated_at": "2026-12-22 07:37 KST",
     "as_of_date": "2026-12-21",
     "quotes_updated_at": "2026-12-21 16:00",
     "is_intraday_snapshot": false,
@@ -150,11 +150,11 @@
         "leader_name": "루멘텀 홀딩스"
       }
     ],
-    "fin_collected_count": 502,
-    "profiles_collected_count": 503
+    "fin_collected_count": 504,
+    "profiles_collected_count": 505
   },
   "macro": {
-    "updated_at": "2026-12-22 07:30 KST",
+    "updated_at": "2026-12-22 07:36 KST",
     "indices": [
       {
         "id": "SPX",
@@ -1212,11 +1212,11 @@
         "id": "DXY",
         "name": "달러 인덱스",
         "unit": "pt",
-        "close": 106.15,
-        "change": -0.14,
-        "change_pct": -0.13,
+        "close": 106.14,
+        "change": -0.15,
+        "change_pct": -0.14,
         "trade_date": "2026-12-21",
-        "observed_at": "12-22 07:20 KST",
+        "observed_at": "12-22 07:26 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1227,7 +1227,7 @@
           106.62,
           106.05,
           106.29,
-          106.15
+          106.14
         ]
       },
       {
@@ -1256,11 +1256,11 @@
         "id": "USDKRW",
         "name": "원/달러",
         "unit": "원",
-        "close": 1332.62,
-        "change": -6.18,
-        "change_pct": -0.46,
+        "close": 1332.41,
+        "change": -6.39,
+        "change_pct": -0.48,
         "trade_date": "2026-12-21",
-        "observed_at": "12-22 07:30 KST",
+        "observed_at": "12-22 07:36 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1273,7 +1273,7 @@
           1340.89,
           1353.2,
           1338.8,
-          1332.62
+          1332.41
         ]
       }
     ],
@@ -1306,7 +1306,7 @@
       "previous_close": 38.6,
       "previous_1_week": 25.8,
       "previous_1_month": 18.6,
-      "timestamp": "2026-12-21T22:12:12",
+      "timestamp": "2026-12-21T22:17:16",
       "source": "CNN Fear & Greed"
     }
   },

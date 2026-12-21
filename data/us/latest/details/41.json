@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "CPRT": {
     "code": "CPRT",
@@ -2022,7 +2022,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "FISV": {
     "code": "FISV",
@@ -2875,7 +2875,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "QNT": {
     "code": "QNT",
@@ -3837,7 +3837,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "APPF": {
     "code": "APPF",
@@ -4690,7 +4690,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "AVT": {
     "code": "AVT",
@@ -5543,7 +5543,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "CPB": {
     "code": "CPB",
@@ -6396,7 +6396,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "WFRD": {
     "code": "WFRD",
@@ -7249,7 +7249,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "OCTV": {
     "code": "OCTV",
@@ -8102,7 +8102,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "MGNI": {
     "code": "MGNI",
@@ -8955,7 +8955,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "FLY": {
     "code": "FLY",
@@ -9607,7 +9607,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "RGC": {
     "code": "RGC",
@@ -10460,7 +10460,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "INTR": {
     "code": "INTR",
@@ -11312,7 +11312,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "KO": {
     "code": "KO",
@@ -12327,7 +12327,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "BNY": {
     "code": "BNY",
@@ -13342,7 +13342,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "TFC": {
     "code": "TFC",
@@ -13358,40 +13358,56 @@
     "is_etn": false,
     "is_spac": false,
     "market_cap": 50180709810.0,
-    "fin_score": 0,
-    "fin_status": "uncollected",
-    "fin_period": "",
-    "fin_basis": "",
+    "fin_score": 3,
+    "fin_status": "collected",
+    "fin_period": "2025.12",
+    "fin_basis": "확정",
     "op_profit_declined": false,
     "rev_up_op_down": false,
     "fin_checks": [
       {
         "key": "profit",
         "label": "흑자 경영",
-        "passed": null,
-        "detail": "재무 데이터 미수집 (0점 불합격과 구분)"
+        "passed": true,
+        "detail": "영업이익 $9,420M · 순이익 $4,974M (2025.12 확정)"
       },
       {
         "key": "growth",
         "label": "실적 성장",
-        "passed": null,
-        "detail": "재무 데이터 미수집"
+        "passed": true,
+        "detail": "매출 YoY -2.1% · 영업이익 $2,709→$9,420M (+6,711M)"
       },
       {
         "key": "roe",
         "label": "자본 효율(ROE/ROA)",
-        "passed": null,
-        "detail": "재무 데이터 미수집"
+        "passed": true,
+        "detail": "ROE 8.1% (SEC 10-K 기준 ≥ 5%) (2025.12 확정)"
       },
       {
         "key": "health",
         "label": "안정·밸류",
-        "passed": null,
-        "detail": "재무 데이터 미수집"
+        "passed": false,
+        "detail": "부채비율 740% · PBR 0.99x · PER 12.3x"
       }
     ],
-    "fin_metrics": {},
-    "consensus": null,
+    "fin_metrics": {
+      "per": 12.35,
+      "pbr": 0.99,
+      "roe": 8.1,
+      "roa": 0.98,
+      "debt_ratio": 739.9,
+      "revenue_yoy": -2.1,
+      "op_income": 9420.0,
+      "net_income": 4974.0,
+      "div_yield": 4.41
+    },
+    "consensus": {
+      "target_mean": 52.98,
+      "target_high": 58.0,
+      "target_low": 43.0,
+      "rating": 3.17,
+      "as_of": "2026-12-17"
+    },
     "profile": {
       "raw_industry": "은행",
       "products": "은행",
@@ -13399,11 +13415,157 @@
       "ceo": "",
       "homepage": "",
       "region": "USA",
-      "overview": [],
+      "overview": [
+        "이 회사는 금융 서비스 회사다. 회사는 상업 은행 자회사인 Truist Bank(이하 은행)를 통해 운영된다.",
+        "은행은 고객과 디지털 플랫폼을 위한 다양한 뱅킹 및 신탁 서비스를 제공한다.",
+        "은행은 소비자 금융 및 자산, 기업 및 상업 금융, 보험 지주 부문으로 구성된다."
+      ],
       "live_val": {},
-      "consensus": null
+      "consensus": {
+        "target_mean": 52.98,
+        "target_high": 58.0,
+        "target_low": 43.0,
+        "rating": 3.17,
+        "as_of": "2026-12-17"
+      }
     },
-    "fin_statement": null,
+    "fin_statement": {
+      "annual": {
+        "cols": [
+          {
+            "key": "2023.12.31",
+            "title": "2023.12",
+            "est": false
+          },
+          {
+            "key": "2024.12.31",
+            "title": "2024.12",
+            "est": false
+          },
+          {
+            "key": "2025.12.31",
+            "title": "2025.12",
+            "est": false
+          }
+        ],
+        "rows": {
+          "매출액": [
+            24456.0,
+            25066.0,
+            24542.0
+          ],
+          "영업이익": [
+            10205.0,
+            2709.0,
+            9420.0
+          ],
+          "당기순이익": [
+            -1452.0,
+            -394.0,
+            4974.0
+          ],
+          "영업이익률": [
+            41.7,
+            10.8,
+            38.4
+          ],
+          "ROA": [
+            -0.19,
+            -0.01,
+            0.98
+          ],
+          "PER": [
+            18.83,
+            null,
+            12.35
+          ],
+          "PBR": [
+            1.09,
+            1.14,
+            0.99
+          ],
+          "배당수익률": [
+            4.86,
+            4.16,
+            4.41
+          ],
+          "ROE": [
+            null,
+            null,
+            8.1
+          ],
+          "부채비율": [
+            null,
+            null,
+            739.9
+          ]
+        },
+        "unit": "백만 달러($M)"
+      },
+      "quarter": {
+        "cols": [
+          {
+            "key": "2025.03.31",
+            "title": "2025.03",
+            "est": false
+          },
+          {
+            "key": "2025.06.30",
+            "title": "2025.06",
+            "est": false
+          },
+          {
+            "key": "2025.09.30",
+            "title": "2025.09",
+            "est": false
+          },
+          {
+            "key": "2025.12.31",
+            "title": "2025.12",
+            "est": false
+          }
+        ],
+        "rows": {
+          "매출액": [
+            6154.0,
+            6154.0,
+            6286.0,
+            6114.0
+          ],
+          "영업이익": [
+            2264.0,
+            2264.0,
+            2586.0,
+            2252.0
+          ],
+          "당기순이익": [
+            1180.0,
+            1180.0,
+            1348.0,
+            1289.0
+          ],
+          "영업이익률": [
+            36.8,
+            36.8,
+            41.1,
+            36.8
+          ],
+          "ROA": [
+            0.92,
+            0.92,
+            1.07,
+            1.0
+          ],
+          "PBR": [
+            0.97,
+            0.93,
+            1.07,
+            0.99
+          ]
+        },
+        "unit": "백만 달러($M)"
+      }
+    },
     "as_of": "2026-12-21",
     "first_date": "2021-10-11",
     "bars_count": 1305,
@@ -14195,7 +14357,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "CPNG": {
     "code": "CPNG",
@@ -15048,7 +15210,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "IP": {
     "code": "IP",
@@ -15901,7 +16063,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "PAYC": {
     "code": "PAYC",
@@ -16754,7 +16916,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "WEX": {
     "code": "WEX",
@@ -17607,7 +17769,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "ENX": {
     "code": "ENX",
@@ -18460,7 +18622,7 @@
       }
     ],
     "is_stale": true,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   },
   "SOXL": {
     "code": "SOXL",
@@ -19072,6 +19234,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run19_20261222073105"
+    "release_tag": "run20_20261222073704"
   }
 }

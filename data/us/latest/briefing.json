@@ -1,12 +1,12 @@
 {
   "date": "2026-12-22",
   "as_of_date": "2026-12-21",
-  "generated_at": "2026-12-22 07:31 KST",
+  "generated_at": "2026-12-22 07:37 KST",
   "market_line": "S&P500 7,349.16 (+0.66%) · 나스닥 25,017.28 (+0.52%) · SOX 10,125.62 (-0.67%) · 미10년 5.01% (+0.62%) · VIX 17.00 (-2.24%) · 공포·탐욕 40(공포) · 기술 5/5 충족 310종목",
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
     "as_of_date": "2026-12-21",
-    "updated_at": "2026-12-22 07:30 KST",
+    "updated_at": "2026-12-22 07:36 KST",
     "indices": [
       {
         "id": "SPX",
@@ -74,10 +74,10 @@
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 106.15,
-        "change_pct": -0.13,
+        "close": 106.14,
+        "change_pct": -0.14,
         "trade_date": "2026-12-21",
-        "observed_at": "12-22 07:20 KST",
+        "observed_at": "12-22 07:26 KST",
         "session": ""
       },
       {
@@ -92,10 +92,10 @@
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1332.62,
-        "change_pct": -0.46,
+        "close": 1332.41,
+        "change_pct": -0.48,
         "trade_date": "2026-12-21",
-        "observed_at": "12-22 07:30 KST",
+        "observed_at": "12-22 07:36 KST",
         "session": ""
       }
     ],
@@ -128,19 +128,20 @@
       "previous_close": 38.6,
       "previous_1_week": 25.8,
       "previous_1_month": 18.6,
-      "timestamp": "2026-12-21T22:12:12",
+      "timestamp": "2026-12-21T22:17:16",
       "source": "CNN Fear & Greed"
     }
   },
   "hot_topics": [
     {
       "topic": "실리콘밸리·AI 빅테크",
-      "headline": "[뉴욕증시] 반도체 쉬어가고 빅테크 질주…3대 지수, 4일째 동반 강세",
-      "hook": "[뉴욕증시] 반도체 쉬어가고 빅테크 질주…3대 지수, 4일째 동반 강세 KB Think",
-      "summary": "[뉴욕증시] 반도체 쉬어가고 빅테크 질주…3대 지수, 4일째 동반 강세 KB Think",
-      "news_count": 7,
+      "headline": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승",
+      "hook": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승 코리아리포트",
+      "summary": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승 코리아리포트",
+      "news_count": 8,
       "video_count": 3,
       "news_urls": [
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE1scGtRelpPaDJyR2R3a21EWklJTjFHSVVwaGhJVzQ3bXFia3dObkhuN0d4MGxDWnFOeEVTZmNJNko1WjNiMXRkaWF3b3Y5Y1dmZlVuUXVQUW42MkJCcDhTV3Z0dEl0UmpSZjE2bFhnMEM?oc=5",
         "https://news.google.com/rss/articles/CBMickFVX3lxTE1BZHRGZjc3M2czLWNuQTdaTWlQTGxISUhNaTB3UXRLdXkwQWZackdLQkw4LThGTHM2ZC12M2hVZkF3aVJ2TENGYWVTaWNSNjB4LUp6VktwQm1iMk5kQTdrb0NfNW1lSmNWUjVOU0d5ZjAwdw?oc=5",
         "https://www.marketwatch.com/story/anthropics-stock-heads-for-worst-day-since-ipo-as-nasdaq-100-inclusion-fails-to-provide-a-lift-3a2d2f85?mod=mw_rss_topstories",
         "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
@@ -154,10 +155,15 @@
         "qe-ivdP4j9o",
         "dqb1ZuLHtUU"
       ],
-      "lead_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1BZHRGZjc3M2czLWNuQTdaTWlQTGxISUhNaTB3UXRLdXkwQWZackdLQkw4LThGTHM2ZC12M2hVZkF3aVJ2TENGYWVTaWNSNjB4LUp6VktwQm1iMk5kQTdrb0NfNW1lSmNWUjVOU0d5ZjAwdw?oc=5",
-      "lead_source": "KB Think",
-      "published": "2026-12-22 06:24",
+      "lead_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1scGtRelpPaDJyR2R3a21EWklJTjFHSVVwaGhJVzQ3bXFia3dObkhuN0d4MGxDWnFOeEVTZmNJNko1WjNiMXRkaWF3b3Y5Y1dmZlVuUXVQUW42MkJCcDhTV3Z0dEl0UmpSZjE2bFhnMEM?oc=5",
+      "lead_source": "코리아리포트",
+      "published": "2026-12-22 07:31",
       "sources": [
+        {
+          "source": "코리아리포트",
+          "title": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1scGtRelpPaDJyR2R3a21EWklJTjFHSVVwaGhJVzQ3bXFia3dObkhuN0d4MGxDWnFOeEVTZmNJNko1WjNiMXRkaWF3b3Y5Y1dmZlVuUXVQUW42MkJCcDhTV3Z0dEl0UmpSZjE2bFhnMEM?oc=5"
+        },
         {
           "source": "KB Think",
           "title": "[뉴욕증시] 반도체 쉬어가고 빅테크 질주…3대 지수, 4일째 동반 강세",
@@ -167,11 +173,6 @@
           "source": "MarketWatch",
           "title": "Anthropic falls below the $2 trillion market-cap mark just one session after hitting the milestone",
           "url": "https://www.marketwatch.com/story/anthropics-stock-heads-for-worst-day-since-ipo-as-nasdaq-100-inclusion-fails-to-provide-a-lift-3a2d2f85?mod=mw_rss_topstories"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
-          "url": "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories"
         }
       ],
       "videos": [
@@ -249,7 +250,7 @@
         },
         {
           "channel": "삼프로TV",
-          "title": "미 상원, AI칩 대중 수출통제 강화법 통과 | 배터리 소부장 줄도산 공포…호황에 발행한 전환사채 발목 | 정프로, 이주호, 권순우, 박병창 [오늘아침 라이브]",
+          "title": "미 의회, 대중 첨단 AI칩 수출통제법 가결 | 배터리 소부장 줄도산 공포…호황에 발행한 전환사채 발목 | 정프로, 이주호, 권순우, 박병창 [오늘아침 라이브]",
           "url": "https://www.youtube.com/watch?v=gXGpylZ0ufc",
           "video_id": "gXGpylZ0ufc"
         }
@@ -366,11 +367,10 @@
       "headline": "삼전닉스 보유 한국이 경제성과 2위…1위는 짐작도 못한 ‘이 나라’",
       "hook": "英 이코노미스트지 선정 韓, AI인프라 투자 붐 특수한국이 영국 시사주간지 이코노미스트가 선정한 올해 가장 뛰어난 경제 성과를 거둔 국가 2위에 올랐다. 인공지능(AI) 인프라스트..",
       "summary": "英 이코노미스트지 선정 韓, AI인프라 투자 붐 특수한국이 영국 시사주간지 이코노미스트가 선정한 올해 가장 뛰어난 경제 성과를 거둔 국가 2위에 올랐다. 인공지능(AI) 인프라스트..",
-      "news_count": 3,
+      "news_count": 2,
       "video_count": 1,
       "news_urls": [
         "https://www.mk.co.kr/news/world/12239667",
-        "https://news.einfomax.co.kr/news/articleView.html?idxno=4450587",
         "https://www.marketwatch.com/story/ast-spacemobiles-stock-just-got-a-huge-boost-from-americas-biggest-wireless-carriers-84d64701?mod=mw_rss_topstories"
       ],
       "video_ids": [
@@ -384,11 +384,6 @@
           "source": "매일경제 국제",
           "title": "삼전닉스 보유 한국이 경제성과 2위…1위는 짐작도 못한 ‘이 나라’",
           "url": "https://www.mk.co.kr/news/world/12239667"
-        },
-        {
-          "source": "연합인포맥스",
-          "title": "자사주 89조 받아냈는데도…삼성전자 외인 지분율 17년 반만에 최저",
-          "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450587"
         },
         {
           "source": "MarketWatch",
@@ -407,6 +402,15 @@
     }
   ],
   "news": [
+    {
+      "title": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1scGtRelpPaDJyR2R3a21EWklJTjFHSVVwaGhJVzQ3bXFia3dObkhuN0d4MGxDWnFOeEVTZmNJNko1WjNiMXRkaWF3b3Y5Y1dmZlVuUXVQUW42MkJCcDhTV3Z0dEl0UmpSZjE2bFhnMEM?oc=5",
+      "source": "코리아리포트",
+      "published": "2026-12-22 07:31",
+      "summary": "구글 AI 공개에 앤스로픽 급락…미국 증시 나흘째 상승 코리아리포트",
+      "topic": "실리콘밸리·AI 빅테크",
+      "lang": "ko"
+    },
     {
       "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
       "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
@@ -562,7 +566,7 @@
     },
     {
       "title": "불확실성 덜어낸 AI株…연말 기술주發 증시 반등 기대↑ [글로벌 레이더]",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Qb2hlMmttN3RZNEVUVmNtSGxRRkhPX1EtMDg4Qml3UzN3NmhBSUY5YjhzMmtjNnV2Q2l6WHE1d2p0aTRzZ1NyX1RXelU4U2lseUFyd1JhLTVQQ20xREJNdnZNQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Id2FkSU5fR2VPOHlGTHpxZjQySjZNY01VODNWLXBrNXplRWpmVjRYNEd4THU3d0VJVWhaQUNMZWd0ZmlUWjVFUzVLUExSSHNhRVV3MEw3TTM0TlU?oc=5",
       "source": "에너지경제신문",
       "published": "2026-12-22 05:00",
       "summary": "불확실성 덜어낸 AI株…연말 기술주發 증시 반등 기대↑ [글로벌 레이더] 에너지경제신문",
@@ -665,15 +669,6 @@
       "source": "매일경제 국제",
       "published": "2026-12-21 20:01",
       "summary": "英 이코노미스트지 선정 韓, AI인프라 투자 붐 특수한국이 영국 시사주간지 이코노미스트가 선정한 올해 가장 뛰어난 경제 성과를 거둔 국가 2위에 올랐다. 인공지능(AI) 인프라스트..",
-      "topic": "원전·우주·월가 머니무브",
-      "lang": "ko"
-    },
-    {
-      "title": "자사주 89조 받아냈는데도…삼성전자 외인 지분율 17년 반만에 최저",
-      "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450587",
-      "source": "연합인포맥스",
-      "published": "2026-12-21 19:44",
-      "summary": "올해 유가증권시장에서 외국인이 230조원에 육박하는 매물을 출회한 가운데 삼성전자 외국인 지분율이 글로벌 금융위기 직후인 2009년 수준까지 주저앉은 것으로 집계됐다.21일 연합인포맥스 외국인 보유율 추이(화면번호 3265)에 따르면 지난 18일 기준 삼성전자 외국인 보유율은 45.61%(26억6,631만주)를 기록했다.",
       "topic": "원전·우주·월가 머니무브",
       "lang": "ko"
     }
@@ -780,7 +775,7 @@
       "topic": "워싱턴·AI 규제·지정학"
     },
     {
-      "title": "미 상원, AI칩 대중 수출통제 강화법 통과 | 배터리 소부장 줄도산 공포…호황에 발행한 전환사채 발목 | 정프로, 이주호, 권순우, 박병창 [오늘아침 라이브]",
+      "title": "미 의회, 대중 첨단 AI칩 수출통제법 가결 | 배터리 소부장 줄도산 공포…호황에 발행한 전환사채 발목 | 정프로, 이주호, 권순우, 박병창 [오늘아침 라이브]",
       "url": "https://www.youtube.com/watch?v=gXGpylZ0ufc",
       "video_id": "gXGpylZ0ufc",
       "channel": "삼프로TV",
