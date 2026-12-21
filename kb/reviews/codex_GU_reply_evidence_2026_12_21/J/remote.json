@@ -1,0 +1,132 @@
+{
+  "A": {
+    "normal": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "outside": {
+      "rc": 1,
+      "called": false,
+      "ref_kept": true,
+      "tip": "parent",
+      "same_collection_tree": false
+    },
+    "wrong_digest": {
+      "rc": 1,
+      "called": false,
+      "ref_kept": true,
+      "tip": "parent",
+      "same_collection_tree": false
+    },
+    "advance": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "parallel",
+      "same_collection_tree": false
+    },
+    "rewind": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "deleted": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "rewind_cas": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "earlier",
+      "same_collection_tree": false
+    },
+    "deleted_cas": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "absent",
+      "same_collection_tree": false
+    },
+    "normal_cas": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    }
+  },
+  "T": {
+    "normal": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "outside": {
+      "rc": 1,
+      "called": false,
+      "ref_kept": true,
+      "tip": "parent",
+      "same_collection_tree": false
+    },
+    "wrong_digest": {
+      "rc": 1,
+      "called": false,
+      "ref_kept": true,
+      "tip": "parent",
+      "same_collection_tree": false
+    },
+    "advance": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "parallel",
+      "same_collection_tree": false
+    },
+    "rewind": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "deleted": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    },
+    "rewind_cas": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "earlier",
+      "same_collection_tree": false
+    },
+    "deleted_cas": {
+      "rc": 1,
+      "called": true,
+      "ref_kept": true,
+      "tip": "absent",
+      "same_collection_tree": false
+    },
+    "normal_cas": {
+      "rc": 0,
+      "called": true,
+      "ref_kept": false,
+      "tip": "collected",
+      "same_collection_tree": true
+    }
+  }
+}

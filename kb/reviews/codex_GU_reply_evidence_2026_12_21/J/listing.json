@@ -1,0 +1,44 @@
+{
+  "samples": {
+    "mail_autolink": [
+      [],
+      [
+        1
+      ]
+    ],
+    "mail_autolink_user": [
+      [],
+      [
+        1
+      ]
+    ],
+    "escaped_title": [
+      [
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "escaped_title_user": [
+      [
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "control_clean": [
+      [],
+      []
+    ]
+  },
+  "gt_files": 77,
+  "core_flines_only": {
+    "different_flines_files": 0,
+    "common_flines": 5395,
+    "only_augmentation": 34
+  }
+}

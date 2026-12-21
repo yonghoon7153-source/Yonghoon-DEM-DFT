@@ -1,0 +1,22 @@
+{
+  "7c8400ae7": {
+    "submit": "801c2c20fc9261dac048cf259a3878f37366e574968c87cd20b9913a211ae354",
+    "collect": "2f4e2bc8dea73e93a7695aaeb7399b0d53024164172285ea2b1504847fe0ac42",
+    "judge": "86ec08ab97ef187c1ea02902ec2c61367423b447b26130caef4963d0ff6bc8c1",
+    "code_sha": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "runner": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651"
+  },
+  "judge_inputs_equal": 19,
+  "4a09b2d70": {
+    "submit": "c382d2de11c1db4e1470208e59e0fa0cf3c065aab588ed9cd37d6c91a3b3ea1f",
+    "collect": "331538d71971cdf2d95ee57e5231c10f55d216b24621c95d75209659e48dcb70",
+    "judge": "9a5819908f2797a4377125f59f4037a7fe13966d72de9a26c6ed5bf4df213b22",
+    "code_sha": "54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418",
+    "runner": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651"
+  },
+  "same_pin_fields": true,
+  "amend6_active": "D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off",
+  "temp_write": 0,
+  "temp_check": 0,
+  "byte_identical_after_write": true
+}

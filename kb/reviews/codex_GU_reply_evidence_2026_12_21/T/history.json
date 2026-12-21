@@ -1,0 +1,162 @@
+{
+  "stop_2": {
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "caller_ifs": {
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "caller_errexit_pipefail": {
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "void_missing": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_seal_missing": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_changed": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_seal_link": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_out_link": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "void_dir_link": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_noglob": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_globignore": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_unlistable": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_out_inaccessible": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_progress": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sidecar": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sidecar_dangling": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_noglob": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_globignore": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_done_0_second_line": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "progress_unreadable": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "progress_fifo": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "done_fifo": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "progress_dangling": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "progress_dir": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "done_dir": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "grep_error_done": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "grep_error_progress": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "sum_error": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_readonly_globignore": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_ifs": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_failglob": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_nullglob": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_globignorefail": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_broken_dir": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_sealed_broken_out": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "other_failure_padded_rc": {
+    "submit_history_pass": true,
+    "collect_history_pass": true
+  },
+  "sum_short": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  },
+  "sum_long": {
+    "submit_history_pass": false,
+    "collect_history_pass": false
+  }
+}

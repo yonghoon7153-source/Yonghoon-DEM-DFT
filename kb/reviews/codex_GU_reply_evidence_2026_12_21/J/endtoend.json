@@ -1,0 +1,99 @@
+{
+  "stage2": {
+    "email_link": {
+      "collection_push_attempts": 0,
+      "collection_remote_unchanged": true,
+      "collection_rc": 0,
+      "injected_calls": 0,
+      "first_push_rc": null,
+      "last_push_rc": 0,
+      "folder_digest_preserved": true,
+      "last_parent_is_fetched_tip": true,
+      "last_commit_changes_outside_folder": 0,
+      "parent_includes_original_base": true,
+      "parent_retains_111_seal": true,
+      "receipts_or_postchecks": 4,
+      "bound_rows": 4,
+      "rejected": 0,
+      "line1_listed": false,
+      "text_in_remote": true
+    },
+    "escaped_title": {
+      "collection_push_attempts": 0,
+      "collection_remote_unchanged": true,
+      "collection_rc": 0,
+      "injected_calls": 0,
+      "first_push_rc": null,
+      "last_push_rc": 0,
+      "folder_digest_preserved": true,
+      "last_parent_is_fetched_tip": true,
+      "last_commit_changes_outside_folder": 0,
+      "parent_includes_original_base": true,
+      "parent_retains_111_seal": true,
+      "receipts_or_postchecks": 4,
+      "bound_rows": 4,
+      "rejected": 0,
+      "line1_listed": false,
+      "text_in_remote": true
+    },
+    "control": {
+      "collection_push_attempts": 0,
+      "collection_remote_unchanged": true,
+      "collection_rc": 0,
+      "injected_calls": 0,
+      "first_push_rc": null,
+      "last_push_rc": 0,
+      "folder_digest_preserved": true,
+      "last_parent_is_fetched_tip": true,
+      "last_commit_changes_outside_folder": 0,
+      "parent_includes_original_base": true,
+      "parent_retains_111_seal": true,
+      "receipts_or_postchecks": 4,
+      "bound_rows": 4,
+      "rejected": 0,
+      "line1_listed": true,
+      "text_in_remote": true
+    }
+  },
+  "theta": {
+    "email_link": {
+      "collect_rc": 0,
+      "collect_origin_unchanged": true,
+      "ref_count": 1,
+      "pair_blocked_at_collect": false,
+      "link_blocked": false,
+      "push_rc": 0,
+      "commit_recreated": false,
+      "content_match": true,
+      "line1_listed": false,
+      "view_mentions_log": false,
+      "text_in_remote": true
+    },
+    "escaped_title": {
+      "collect_rc": 0,
+      "collect_origin_unchanged": true,
+      "ref_count": 1,
+      "pair_blocked_at_collect": false,
+      "link_blocked": false,
+      "push_rc": 0,
+      "commit_recreated": false,
+      "content_match": true,
+      "line1_listed": false,
+      "view_mentions_log": true,
+      "text_in_remote": true
+    },
+    "control": {
+      "collect_rc": 0,
+      "collect_origin_unchanged": true,
+      "ref_count": 1,
+      "pair_blocked_at_collect": false,
+      "link_blocked": false,
+      "push_rc": 0,
+      "commit_recreated": false,
+      "content_match": true,
+      "line1_listed": true,
+      "view_mentions_log": true,
+      "text_in_remote": true
+    }
+  }
+}
