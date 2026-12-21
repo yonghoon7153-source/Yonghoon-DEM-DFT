@@ -1,0 +1,59 @@
+W1HFD-V1-1221 ADVERSARIAL VERIFICATION EVIDENCE
+========================================================================
+
+[1] CODE FINGERPRINTS, CITATIONS, ARITHMETIC & PRE-ATTACK REPLAY
+  locked_6_scripts_sha256_match: True (6/6)
+  code_citations_verified: 26/26
+  clock_030_weight_on_12c_row1: 3/280 (1.071429%) | mid_frame=[0.29343, 0.77100]
+  arithmetic_end_values: G0=0.7915 (exact), G2=0.5318 (exact), round_4dp_mismatches=0
+  preattack_replay cx01_s010_lattice.py: rc=0, stderr=0B, status=BYTE_EQ
+  preattack_replay cx02_band_membership.py: rc=0, stderr=0B, status=BYTE_EQ
+  preattack_replay cx03_r0_decomposition.py: rc=0, stderr=0B, status=BYTE_EQ
+  preattack_replay cx04_edges.py: rc=0, stderr=0B, status=PY314_ZDE_WORDING_ONLY
+  preattack_replay cx05_gates.py: rc=0, stderr=0B, status=BYTE_EQ
+  cx06_hygiene_v1: rc=0, all_zero_hits=True
+
+[2] W1HFDV1-P1-01: (iii) S_R0(v; p) USING z_lid(p)/dx_v (Q-B / PAFD-03 RE-OPENED)
+  kernel_e_p(phi=0.0): e(0.5*dx)=0.2500, e(1.0*dx)=0.0625
+  kernel_e_p(phi=0.5): e(0.5*dx)=0.1250, e(1.0*dx)=0.0000
+  Case 1a (FN on 100% identical physical depth profile g_p):
+    same_z(10.0000,10.0000): real_phi=(0.000,0.000) fict_phi=(0.000,0.000) | v1 rep=(+0.0758,+0.0758) geo=(+0.0000,+0.0000) -> 충족 | grid_fixed rep=(+0.0758,+0.0758) geo=(+0.0000,+0.0000) -> 충족
+    same_real_phi0(10.2500,10.2857): real_phi=(0.000,0.000) fict_phi=(0.500,0.429) | v1 rep=(+0.1730,+0.0515) geo=(+0.0243,-0.0972) -> 분리 불가 | grid_fixed rep=(+0.0758,+0.0758) geo=(+0.0000,+0.0000) -> 충족
+    dz=+0.0417um(10.0000,10.0417): real_phi=(0.000,0.583) fict_phi=(0.000,0.500) | v1 rep=(+0.0758,+0.0106) geo=(+0.1569,+0.0917) -> 분리 불가 | grid_fixed rep=(+0.1675,+0.1675) geo=(+0.0000,+0.0000) -> 충족
+    dz=+0.1250um(10.0000,10.1250): real_phi=(0.000,0.750) fict_phi=(0.000,0.500) | v1 rep=(+0.0758,-0.0153) geo=(+0.1569,+0.0658) -> 분리 불가 | grid_fixed rep=(+0.1416,+0.1416) geo=(+0.0000,+0.0000) -> 충족
+    producer_spheres_identical_geom(dz=+0.0625um): v1 rep=(+0.0405,+0.1450) geo=(-0.2387,-0.1341)
+  Case 1b (FP hiding massive real geometry shift |true_geo| >= 0.10 -> PAFD-03 re-opened):
+    deep->up(z12=10.075,z14=10.040): (ii) dS010=-0.0047<th=0.8370 (미충족) | v1 rep=(+0.0392,+0.0594) geo=(-0.0249,-0.0047) -> 충족 | true_geo=(-0.0995,-0.2122) -> 분리 불가 | total=+0.0344
+    up->deep(z12=10.120,z14=10.360): (ii) dS010=+0.0018<th=0.7404 (미충족) | v1 rep=(+0.1184,+0.1606) geo=(-0.0208,+0.0214) -> 충족 | true_geo=(+0.1151,+0.1152) -> 분리 불가 | total=+0.1398
+  Case 1c (FP on identical g_p with near-zero actual total dS_R0 = +0.0049):
+    z12=10.1450,z14=10.3050: actual_total=+0.0049 | v1 rep=(+0.0270,+0.0289) geo=(-0.0240,-0.0220) -> 충족
+
+[3] W1HFDV1-P1-02: SIGN-BLINDNESS AGAINST Delta_end(s202) = +0.0581
+  Case 2a (i) sign-flip: f_mid=(0.5600,0.5000), Delta_mid=-0.0600, Delta_end=+0.0581, Delta_end-Delta_mid=+0.1181 -> v1 |Delta_mid|>=0.05 classifies (i)=미충족 ('지속 이동')
+  Case 2b (iii) opposite-sign s202 rep: rep=(-0.0758,-0.0758) vs Delta_end=+0.0581 -> v1 (iii)=충족 (flips (iv) to 아님)
+  Case 2c (iii) opposite-sign s101 control: s202 rep=(+0.0758,+0.0758), s101 rep=(-0.0758,-0.0758) -> v1 (iii)=신호 · s202 고유 아님
+
+[4] W1HFDV1-P2-01 & P3-01: (ii) BAND SUPPORT, nu ZERO-DENOM, theta COLLAPSE & PRODUCER SE
+  Zero-denom in S_(0.10-s/2): g_min=0.105um (<0.10+s12/2=0.12083) -> S_0.10=0.5000 (FINITE), S_(0.10-s/2)=nan, nu=nan -> TECH_ERROR
+  F8 exact producer 10c: SE max_z=0.500000 (gap=0, m_per_se=4169, cap_ratio=1.0151), AM m_per_am=904960
+  F8 exact producer 12c: SE max_z=0.500000 (gap=0, m_per_se=7145, cap_ratio=0.9662), AM m_per_am=1563792
+  F8 exact producer 14c: SE max_z=0.500000 (gap=0, m_per_se=11465, cap_ratio=1.0071), AM m_per_am=2482944
+  SE_producer_check(exact_stage4_f32_pvol): dS=['-0.0163', '-0.0169', '-0.0139'], th=['0.0325', '0.0338', '0.0278']
+  SE_producer_check(proxy_f64_noeps_s3): dS=['-0.0246', '-0.0255', '-0.0209'], th=['0.0324', '0.0338', '0.0280']
+  shifted_3d_lattice_witness(identical_geom): dS=-0.0256 (fixed_0.025=FP), theta=0.0346 (v1=BLOCKED)
+  theta_collapse(fill=0.6, AM 4->16): S12=0.0458, S14=0.1574, dS=+0.1116 < theta=0.1330 (fires=False)
+  cx02_exact_v1: dS=+0.0415, nu=(0.0124,0.0244), theta=0.0731 -> (ii)=미충족
+
+[5] W1HFDV1-P2-02: ASYMMETRIC s101 CONTROL IN (iii)
+  s202 clean rep=(+0.0758,+0.0758) geo=(+0.0000,+0.0000) | s101 geom_shift geo=(+0.0258,+0.1016) rep=(+0.0000,+0.0758) -> v1 (iii)=판단 불가 (downgraded from 충족, no 대조 기준 아님 tag)
+
+[6] W1HFDV1-P2-03: KNIFE-EDGE L268 INVARIANT-BRANCH OVERRIDE & N_flip FLOAT SPLIT
+  Case 3a: s202 N_flip=1 (clear), s101 |dS_0.10|=theta+5e-10 -> Side A (ii)=충족/(iii)=분리 불가, Side B (ii)=고유 아님/(iii)=분리 불가; L268 forces (iii)=판단 불가
+  Case 3b: s202 |dS_0.10|=theta+5e-10, s202 |geo|=0.10 -> Side A (ii)=충족/(iii)=분리 불가, Side B (ii)=미충족/(iii)=분리 불가; L268 forces (iii)=판단 불가
+  N_flip_float_split: (z_lid-z_p)*20=0.10000000000000009 (<=0.10: False) vs z_lid*20-z_p*20=0.09999999999999964 (<=0.10: True)
+
+[7] W1HFDV1-P2-04: TRACE STEP-SCHEDULE BYPASS & STRUCT MISSING se_fids
+  TRACE_bypass: normal Delta_mid=+0.015000 ((i)=충족) vs shifted_steps[20,150,300,400,1155] Delta_mid=+0.029236 ((i)=판단 불가)
+  STRUCT_L122_has_se_fids=False, T2_L123_uses_se_fids=True
+
+DONE: ALL CHECKS COMPLETED (0 RESTRICTED FILES ACCESSED)
